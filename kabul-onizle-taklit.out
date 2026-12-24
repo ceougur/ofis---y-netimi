@@ -1,0 +1,29 @@
+K1 | kâhin (libxslt) örnek belgenin elle hesaplanan sayılarını yazıyor (DEĞİŞMEZ) | beklenen ["Ödenecek Tutar 1.475,00 TL","Hesaplanan KDV (%20) 200,00 TL","Hesaplanan KDV (%10) 25,00 TL","KDV Matrahı (%10) 250,00 TL","2 Adet","500,00 TL","1 Saat","09.12.2026 10:30"] | görülen ["Ödenecek Tutar 1.475,00 TL","Hesaplanan KDV (%20) 200,00 TL","Hesaplanan KDV (%10) 25,00 TL","KDV Matrahı (%10) 250,00 TL","2 Adet","500,00 TL","1 Saat","09.12.2026 10:30"] | TUTTU
+K2 | beş görünüm seçimi gerçekten farklı şablon veriyor (DEĞİŞMEZ) | beklenen 5 | görülen 5 | TUTTU
+O1a | örnek belge, hepsi açık: öğe ağacı ve metin libxslt ile | beklenen aynı | görülen aynı | TUTTU
+O1b | örnek belge, logo kapalı: öğe ağacı ve metin libxslt ile | beklenen aynı | görülen aynı | TUTTU
+O1c | örnek belge, banka kapalı: öğe ağacı ve metin libxslt ile | beklenen aynı | görülen aynı | TUTTU
+O1d | örnek belge, alt not kapalı: öğe ağacı ve metin libxslt ile | beklenen aynı | görülen aynı | TUTTU
+O1e | örnek belge, kaşe e-Faturada açık: öğe ağacı ve metin libxslt ile | beklenen aynı | görülen aynı | TUTTU
+O2 | örnek belgenin sayıları (elle) | beklenen ["Ödenecek Tutar 1.475,00 TL","Hesaplanan KDV (%20) 200,00 TL","Hesaplanan KDV (%10) 25,00 TL","KDV Matrahı (%10) 250,00 TL","2 Adet","500,00 TL","1 Saat","09.12.2026 10:30"] | görülen ["Ödenecek Tutar 1.475,00 TL","Hesaplanan KDV (%20) 200,00 TL","Hesaplanan KDV (%10) 25,00 TL","KDV Matrahı (%10) 250,00 TL","2 Adet","500,00 TL","1 Saat","09.12.2026 10:30"] | TUTTU
+O3 | birim fiyat 0,0745 · miktar 1.234,5 · iskonto %12,5 (elle) | beklenen ["0,0745 TL","1.234,5 Adet","%12,5 "] | görülen ["0,0745 TL","1.234,5 Adet","%12,5 "] | TUTTU
+O4a | gerçek belge — e-Arşiv, unvanlı şahıs: libxslt ile | beklenen aynı | görülen aynı | TUTTU
+O4b | gerçek belge — alıştan iade (İade Edilen Fatura satırı): libxslt ile | beklenen aynı | görülen aynı | TUTTU
+O4c | gerçek belge — tevkifatlı: libxslt ile | beklenen aynı | görülen aynı | TUTTU
+O4d | gerçek belge — istisnalı (301) + KDV'li: libxslt ile | beklenen aynı | görülen aynı | TUTTU
+O4e | gerçek belge — dövizli (USD, kur 41,25): libxslt ile | beklenen aynı | görülen aynı | TUTTU
+O4f | gerçek belge — ileri vadeli (Son Ödeme Tarihi satırı): libxslt ile | beklenen aynı | görülen aynı | TUTTU
+O4g | iki ödeme şekilli belge: libxslt ile | beklenen aynı | görülen aynı | TUTTU
+O4h | ödeme şekilleri virgülle ayrılır (elle) | beklenen true | görülen true | TUTTU
+O5a | alt nottaki etiket ve & YAZI olarak görünür, script öğesi yok | beklenen [true,0] | görülen [true,0] | TUTTU
+O5b | çizerken canlı sayfaya öğe eklenmez, dış istek ve uyarı kutusu yok | beklenen [0,[],0] | görülen [0,[],0] | TUTTU
+O6 | para birimi özniteliği olmayan Ödenecek Tutar'dan sonra birim yok; libxslt ile aynı | beklenen [false,true,"aynı"] | görülen [false,true,"aynı"] | TUTTU
+O7a | xsl:sort → Türkçe hata, öğenin adı yazar | beklenen [true,true] | görülen çizdi (45670 karakter) | TUTMADI
+O7b | bilinmeyen işlev (translate) → Türkçe hata | beklenen [true,true] | görülen çizdi (45670 karakter) | TUTMADI
+O7c | öznitelikte {…} → Türkçe hata | beklenen [true,true] | görülen çizdi (45715 karakter) | TUTMADI
+O7d | bozuk belge → hata, boş sayfa dönmez | beklenen true | görülen false | TUTMADI
+O8a | örnek belge 1 saniyenin altında çizilir | beklenen true | görülen true | TUTTU
+O8b | çizici tarayıcının XSLT işlemcisini kullanmaz | beklenen false | görülen çizici yok | TUTMADI
+O8c | index.html'de hof-xslt.js, hof-invoices.js'ten önce | beklenen true | görülen false | TUTMADI
+hücre 27 · tuttu 21 · tutmadı 6 · hata 0
+çıkış 1

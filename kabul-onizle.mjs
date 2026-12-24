@@ -6,7 +6,7 @@ const { chromium } = await imp("node_modules/playwright/index.mjs");
 const { ADMIN_PASSWORD, installPageClock, startTestServer } = await imp("test/helpers.mjs");
 const YAMA = process.env.YAMA === "1";
 // Bugün çizici yok: çizimi isteyen her hücre kırmızı; kâhinin kendi hücreleri (K) yeşil.
-const BUGUN_TUTMAZ = ["O1a", "O1b", "O1c", "O1d", "O1e", "O2", "O3", "O4a", "O4b", "O4c", "O4d", "O4e", "O4f", "O4g", "O4h", "O5a", "O5b", "O6", "O7a", "O7b", "O7c", "O7d", "O8a", "O8b", "O8c"];
+const BUGUN_TUTMAZ = ["O1a", "O1b", "O1c", "O1d", "O1e", "O2", "O3", "O4a", "O4b", "O4c", "O4d", "O4e", "O4f", "O4g", "O4h", "O4i", "O4j", "O5a", "O5b", "O6", "O7a", "O7b", "O7c", "O7d", "O8a", "O8b", "O8c"];
 const D = defter(BUGUN_TUTMAZ), { hucre, bolum } = D;
 const T = path.resolve("tmp"); mkdirSync(T, { recursive: true });
 const W = "/api/workspace", INV = `${W}/invoices`;
@@ -64,10 +64,12 @@ await bolum("O", async tut => {
   const f3 = await belge((await kes("0,0745", { scenario: "service_sale", accountId: F, lines: [K("0.0745", { qty: 1234.5, discountRate: 12.5 })] })).id);
   await hucre("O3", "birim fiyat 0,0745 · miktar 1.234,5 · iskonto %12,5 (elle)", ["0,0745 TL", "1.234,5 Adet", "%12,5 "], async () => { const r = await ciz(f3, gomulu(f3)); if (r.hata) return r.hata.slice(0, 80); const m = await metin(r.html); return ["0,0745 TL", "1.234,5 Adet", "%12,5 "].filter(x => m.includes(x)); });
 
-  const satis = await kes("satış", { scenario: "service_sale", accountId: F, lines: [K(1000), K(250, { vatRate: 10, name: "Kurulum", description: "Yerinde kurulum" })] });
+  // Şablon yalnız satıcısı biz olan belgeye gömülür (alış ve satıştan iade XML'inde satıcı karşı taraftır) → iade belgesi ALIŞTAN iadedir.
+  const TD = await cari({ name: "Tedarik Sanayi A.Ş.", type: "supplier", taxNo: vkn(111222333), taxOffice: "Ulus", address: "Sanayi Cd. 5", district: "Altındağ", city: "Ankara", eInvoice: true, eAlias: "urn:mail:defaultpk@tedarik.com.tr" });
+  const alis = await kes("alış", { scenario: "expense_purchase", accountId: TD, number: "TED2026000000001", issueDate: "2026-12-08", lines: [K(1000), K(250, { vatRate: 10, name: "Kurulum", description: "Yerinde kurulum" })] });
   const BELGELER = [
     ["O4a", "e-Arşiv, unvanlı şahıs", () => kes("e-Arşiv", { scenario: "service_sale", accountId: S, profile: "EARSIVFATURA", lines: [K(500, { qty: 2 })] })],
-    ["O4b", "iade (İade Edilen Fatura satırı)", () => ok("satış oku", c.get(`${INV}/${satis.id}`)).then(d => kes("iade", { kind: "sale_return", originalId: satis.id, lines: [{ originLineId: (d.invoice || d).lines[0].id, qty: 1 }] }))],
+    ["O4b", "alıştan iade (İade Edilen Fatura satırı)", () => ok("alış oku", c.get(`${INV}/${alis.id}`)).then(d => kes("iade", { kind: "purchase_return", originalId: alis.id, lines: [{ originLineId: (d.invoice || d).lines[0].id, qty: 1 }] }))],
     ["O4c", "tevkifatlı", () => kes("tevkifat", { scenario: "service_sale", accountId: F, lines: [K(1000, { name: "Etüt", withholdingCode: "601" })] })],
     ["O4d", "istisnalı (301) + KDV'li", () => kes("istisna", { scenario: "service_sale", accountId: F, lines: [K(100, { vatRate: 0, exemptionCode: "301" }), K(100)] })],
     ["O4e", "dövizli (USD, kur 41,25)", () => kes("döviz", { scenario: "service_sale", accountId: F, currency: "USD", rate: 41.25, lines: [K(100)] })],
@@ -78,6 +80,10 @@ await bolum("O", async tut => {
   const iki = await kes("iki ödeme", { scenario: "service_sale", accountId: F, lines: [K(1000)], payment: { cash: [{ method: "cash", amount: "400", date: "2026-12-09" }, { method: "bank", amount: "300", date: "2026-12-09" }], rest: "open" }, cashForce: true }), xi = await belge(iki.id);
   await hucre("O4g", "iki ödeme şekilli belge: libxslt ile", "aynı", () => ayni(xi, gomulu(xi)));
   await hucre("O4h", "ödeme şekilleri virgülle ayrılır (elle)", true, async () => { const r = await ciz(xi, gomulu(xi)); return r.hata ? r.hata.slice(0, 80) : (await metin(r.html)).includes("Ödeme Şekli Nakit, Havale / EFT"); });
+
+  // Yarım kuruş: 0,50 × 41,05 = 20,525 → 20,53 (toFixed ikili değere bakar: 20,52); 0,29 × 34,50 = 10,004999999999999 → 10,00. Gerçek dövizli belgenin iki sayısı değiştirilir.
+  const yarim = (tutar, kur) => { const a = oku.O4e.replace(/(<cbc:PayableAmount currencyID="USD">)[^<]*/, `$1${tutar}`).replace(/(<cbc:CalculationRate>)[^<]*/, `$1${kur}`); if (a === oku.O4e || !a.includes(`>${tutar}<`) || !a.includes(`>${kur}<`)) throw new Error("O4i kurulamadı"); return a; };
+  for (const [no, tutar, kur, tl] of [["O4i", "0.5", "41.05", "20,53"], ["O4j", "0.29", "34.5", "10,00"]]) await hucre(no, `ödenecek ${tutar} USD × ${kur}: 'Ödenecek Tutar (TL) ${tl} TL'; libxslt ile aynı`, [true, "aynı"], async () => { const b = yarim(tutar, kur), r = await ciz(b, gomulu(b)); if (r.hata) return r.hata.slice(0, 80); return [(await metin(r.html)).includes(`Ödenecek Tutar (TL) ${tl} TL`), await ayni(b, gomulu(b))]; });
 
   // Alt not yazıdır: HTML olarak basan kod script öğesi doğurur; & işaretini iki kez kaçıran kod "&amp;" gösterir.
   await hucre("O5a", "alt nottaki etiket ve & YAZI olarak görünür, script öğesi yok", [true, 0], async () => { const r = await ciz(G.a.xml, G.a.xslt); if (r.hata) return r.hata.slice(0, 80); return [(await metin(r.html)).includes(NOT), await bos.evaluate(h => new DOMParser().parseFromString(h, "text/html").querySelectorAll("script").length, r.html)]; });
