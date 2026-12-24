@@ -4,9 +4,10 @@
 //   node tools/kanit.mjs kos <ad> [--sure <dk>] -- <komut> [arg…]   komutu koşar; docs/kanit/<gün>/<ad>.json + ham çıktı
 //   node tools/kanit.mjs ci [commit]                                  o commit'in GitHub CI işlerini okur (gh gerekir)
 //   node tools/kanit.mjs ozet [klasör]                                kayıtların tablosu; biri bile geçmediyse çıkış 1
-//   node tools/kanit.mjs kapi <klasör> --commit <sha> --beklenen a,b,… [--ayni-sayi önek] [--atlanan-yok önek]
+//   node tools/kanit.mjs kapi <klasör> --commit <sha> --beklenen a,b,… [--ayni-sayi önek] [--atlanan-yok önek] [--parca önek:N]
 //                                     CI'nin "Doğrulama Kapısı" işi: bütün kayıtlar bu commit'te GEÇTİ, beklenenlerin hepsi var,
-//                                     aynı önekli kayıtlar (Linux/Windows npm test) aynı sayıda test koştu, needs işleri başarılı
+//                                     aynı önekli kayıtlar (Linux/Windows npm test) aynı sayıda test koştu, needs işleri başarılı;
+//                                     --parca: N parçaya bölünmüş npm test, her platformda depodaki BÜTÜN test dosyalarını bir kez koştu
 //   node tools/kanit.mjs durum [--hook]                               makine durumu: değişmiş dosya, gönderilmemiş commit, CI;
 //                                     --hook: Claude Code Stop kancası (durum yeşil değilse bir kez durdurur, durumu yanıta dayatır)
 //
@@ -202,6 +203,24 @@ export function failedTests(text, limit = 25) {
   return out;
 }
 
+// PARÇALI npm test (2.5.5; CLAUDE.md "İŞ SÜRESİ SINIRI": GitHub'da bir iş en çok 360 dakika sürer, Windows test işi 2.5.4'te 226 dakikaydı). Test dosyaları her
+// platformda aynı sıraya dizilir (bölü çizgili yol, karakter koduyla) ve sırayla dağıtılır: 1. dosya 1. parçaya, 2. dosya 2. parçaya … — elle tutulan liste yok,
+// yeni dosya kendiliğinden girer, adı benzeyen ağır testler parçalara dağılır. Koşan araç (tools/test-parca.mjs) hangi dosyaları koştuğunu "[parca] {…}" satırıyla
+// yazar; kapı aynı bölmeyi KENDİ çıkardığı dosya listesinden (git ls-files) yeniden kurup karşılaştırır.
+export const parcaDosyalari = (files, no, total) => [...files].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)).filter((_, index) => index % total === no - 1);
+export const listeOzeti = files => createHash("sha256").update(files.join("\n")).digest("hex");
+// İLK satır okunur: koşan araç onu testlerden önce yazar; bir testin kendi çıktısındaki benzer satır parçayı değiştiremez.
+export function parseShard(text) {
+  const m = String(text).replace(/\x1b\[[0-9;]*m/g, "").match(/^\[parca\] (\{.*\})\s*$/m);
+  if (!m) return null;
+  try {
+    const { no, toplam, dosya, depo, ozet } = JSON.parse(m[1]);
+    return [no, toplam, dosya, depo].every(Number.isInteger) && typeof ozet === "string" ? { no, toplam, dosya, depo, ozet } : null;
+  } catch {
+    return null;
+  }
+}
+
 export function verdict({ exitCode, signal, timedOut, summary }) {
   if (timedOut || signal) return { hukum: "YARIDA", neden: timedOut ? "zaman aşımı" : `sinyal ${signal}` };
   if (!summary) return { hukum: exitCode === 0 ? "BELİRSİZ" : "BAŞARISIZ", neden: "özet satırı tanınmadı" };
@@ -288,6 +307,7 @@ async function run(name, command, minutes) {
   const summary = parseSummary(raw.toString("utf8"));
   const result = verdict({ exitCode, signal, timedOut, summary });
   const failures = result.hukum === "GEÇTİ" ? [] : failedTests(raw.toString("utf8"));
+  const parca = parseShard(raw.toString("utf8"));
   const logName = raw.length > GZIP_OVER ? `${name}.log.gz` : `${name}.log`;
   writeFileSync(path.join(dir, logName), raw.length > GZIP_OVER ? gzipSync(raw) : raw);
   const record = {
@@ -300,6 +320,7 @@ async function run(name, command, minutes) {
     sinyal: signal,
     zaman_asimi: timedOut,
     ozet: summary,
+    ...(parca ? { parca } : {}),
     ...result,
     basarisiz_testler: failures,
     ham_cikti: path.relative(WORK, path.join(dir, logName)).split(path.sep).join("/"),
@@ -466,7 +487,37 @@ async function ciCommand(sha, waitMinutes) {
 
 // CI'nin "Doğrulama Kapısı" işi. Kayıtlar test işlerinin yüklediği kanıt dosyalarıdır (tools/kanit.mjs kos); işlerin kendi
 // sonuçları (needs) ayrıca okunur. Çıkış kodu ile kayıt çelişirse, bir platform eksik ya da az test koştuysa kapı kırmızıdır.
-export function gateVerdict({ records, commit, expected = [], sameCount = [], noSkip = [], needs = null }) {
+// shards ({ prefix, total, files }): parçalı npm test — files kapının kendi çıkardığı test dosyaları. Kayıt adı "<önek><parça no>-<platform>".
+function shardProblems(records, { prefix, total, files }) {
+  const problems = [];
+  if (!Number.isInteger(total) || total < 2) return [`${prefix}*: parça sayısı okunamadı (${total})`];
+  if (!files?.length) return [`${prefix}*: depodaki test dosyaları okunamadı — tamlık denetlenemedi`];
+  const lists = Array.from({ length: total }, (_, index) => parcaDosyalari(files, index + 1, total));
+  const covered = lists.flat();
+  if (covered.length !== files.length || new Set(covered).size !== files.length || files.some(file => !covered.includes(file))) problems.push(`${prefix}*: ${total} parça depodaki ${files.length} test dosyasını bir kez ve eksiksiz bölmüyor`);
+  const platforms = new Map();
+  for (const record of records.filter(item => item.ad.startsWith(prefix))) {
+    const name = record.ad.slice(prefix.length).match(/^(\d+)-(.+)$/);
+    if (!name) {
+      problems.push(`${record.ad}: adında parça numarası yok`);
+      continue;
+    }
+    const no = Number(name[1]);
+    if (!platforms.has(name[2])) platforms.set(name[2], new Set());
+    platforms.get(name[2]).add(no);
+    const part = record.parca;
+    const list = lists[no - 1];
+    if (!part) problems.push(`${record.ad}: kayıtta parça bilgisi yok (hangi dosyaların koştuğu bilinmiyor)`);
+    else if (!list || part.no !== no || part.toplam !== total) problems.push(`${record.ad}: ${part.no}/${part.toplam} parçasını koştu`);
+    else if (part.depo !== files.length) problems.push(`${record.ad}: depoda ${files.length} test dosyası var, koşan iş ${part.depo} gördü`);
+    else if (part.dosya !== list.length || part.ozet !== listeOzeti(list)) problems.push(`${record.ad}: koşan dosyalar bu parçanın dosyaları değil (${part.dosya} koştu, ${list.length} beklenir)`);
+  }
+  if (!platforms.size) problems.push(`${prefix}*: hiç parça kaydı yok`);
+  for (const [platform, seen] of platforms) for (let no = 1; no <= total; no += 1) if (!seen.has(no)) problems.push(`${platform}: ${no}/${total} parçası koşmadı`);
+  return problems;
+}
+
+export function gateVerdict({ records, commit, expected = [], sameCount = [], noSkip = [], needs = null, shards = null }) {
   const problems = [];
   const byName = new Map();
   for (const record of records) {
@@ -487,11 +538,15 @@ export function gateVerdict({ records, commit, expected = [], sameCount = [], no
   for (const prefix of noSkip) {
     for (const record of records.filter(item => item.ad.startsWith(prefix) && item.ozet?.atlanan)) problems.push(`${record.ad}: ${record.ozet.atlanan} test atlandı (o platformda doğrulanmadı)`);
   }
+  if (shards) problems.push(...shardProblems(records, shards));
   if (needs) {
     for (const [job, value] of Object.entries(needs)) if (value?.result !== "success") problems.push(`${job} işi: ${value?.result ?? "bilinmiyor"}`);
   }
   return { ok: problems.length === 0, problems };
 }
+
+/** Commit'teki test dosyaları (git ls-files; npm test'in "test/**\/*.test.mjs" deseniyle aynı küme). Okunamazsa boş dizi → kapı kırmızı. */
+export const depoTestleri = (gitFn = git) => (gitFn("ls-files", "-z", "--", "test") || "").split("\0").filter(file => file.endsWith(".test.mjs"));
 
 function readRecords(dir) {
   const out = [];
@@ -523,11 +578,14 @@ function gateCommand(args) {
   const list = name => (opt(name) || "").split(",").map(item => item.trim()).filter(Boolean);
   const records = readRecords(args[0] || "kanit");
   const needs = process.env.NEEDS_JSON ? JSON.parse(process.env.NEEDS_JSON) : null;
-  const result = gateVerdict({ records, commit: opt("--commit"), expected: list("--beklenen"), sameCount: list("--ayni-sayi"), noSkip: list("--atlanan-yok"), needs });
+  const split = opt("--parca")?.match(/^(.+):(\d+)$/);
+  const shards = opt("--parca") === null ? null : { prefix: split?.[1] ?? opt("--parca"), total: split ? Number(split[2]) : NaN, files: depoTestleri() };
+  const result = gateVerdict({ records, commit: opt("--commit"), expected: list("--beklenen"), sameCount: list("--ayni-sayi"), noSkip: list("--atlanan-yok"), needs, shards });
   const lines = [`## ${GATE_JOB}: ${result.ok ? "GEÇTİ" : "GEÇMEDİ"}`, "", "| Kayıt | Hüküm | Test | Geçen | Başarısız | İptal | Atlanan | Çıkış | Platform | Node | Süre |", "|---|---|---|---|---|---|---|---|---|---|---|"];
   for (const r of records.sort((a, b) => a.ad.localeCompare(b.ad))) {
     lines.push(`| ${r.ad} | ${r.hukum} | ${r.ozet?.toplam ?? "-"} | ${r.ozet?.gecen ?? "-"} | ${r.ozet?.basarisiz ?? "-"} | ${r.ozet?.iptal ?? "-"} | ${r.ozet?.atlanan ?? "-"} | ${r.cikis_kodu} | ${r.platform.split(" ")[0]} | ${r.node} | ${r.sure_sn} sn |`);
   }
+  if (shards) lines.push("", `Test dosyası (depoda): ${shards.files.length} · parça sayısı: ${shards.total}`);
   if (!result.ok) lines.push("", "### Sorunlar", ...result.problems.map(item => `- ${item}`));
   const failed = records.filter(r => r.basarisiz_testler?.length);
   if (failed.length) {

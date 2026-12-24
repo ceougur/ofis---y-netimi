@@ -22,6 +22,7 @@ const listOf = (text, key) => {
 function recordNames(text) {
   const os = listOf(text, "os");
   const node = listOf(text, "node");
+  const parca = listOf(text, "parca");
   const names = new Set();
   // Ad "${{ matrix.os }}" gibi boşluklu ifadeler içerebilir; ifade bütün olarak alınır.
   for (const [, name] of text.matchAll(/kanit\.mjs kos ((?:\$\{\{[^}]*\}\}|\S)+)/g)) {
@@ -29,7 +30,7 @@ function recordNames(text) {
       names.add(name);
       continue;
     }
-    for (const o of os) for (const n of node) names.add(name.replaceAll("${{ matrix.os }}", o).replaceAll("${{ matrix.node }}", n));
+    for (const o of os) for (const n of node) for (const p of parca) names.add(name.replaceAll("${{ matrix.os }}", o).replaceAll("${{ matrix.node }}", n).replaceAll("${{ matrix.parca }}", p));
   }
   return names;
 }
@@ -46,6 +47,21 @@ describe("Doğrulama Kapısı — beklenen liste ↔ CI adımları", () => {
     assert.deepEqual(missing, [], `CI'de koşuyor ama kapı beklemiyor (koşmasa fark edilmez): ${missing.join(", ")}`);
     assert.deepEqual(extra, [], `kapı bekliyor ama CI'de koşan adım yok: ${extra.join(", ")}`);
     assert.ok(ran.size >= 16, `en az 4 platform + 12 arayüz kaydı (bulunan ${ran.size})`);
+  });
+
+  // 2.5.5: test işi iki parça. Parça sayısı dört yerde yazılır (matris, koşan komut, iş adı, kapının --parca seçeneği); biri değişip öbürü kalırsa bazı dosyalar hiç
+  // koşmaz ya da kapı yanlış sayıyı bekler. Aynı sayıda test kuralı her parça için ayrı istenir (iki parçanın sayısı birbirinden farklıdır).
+  it("parça sayısı matriste, komutta ve kapıda aynı; her parça --ayni-sayi listesinde", () => {
+    const parca = listOf(ci, "parca");
+    const n = parca.length;
+    assert.deepEqual(parca, Array.from({ length: n }, (_, i) => String(i + 1)));
+    assert.ok(n >= 2, `parça sayısı (${n})`);
+    assert.ok(ci.includes(`node tools/test-parca.mjs \${{ matrix.parca }}/${n}\n`), "koşan komut");
+    assert.ok(ci.includes(`\${{ matrix.parca }}/${n})`), "iş adı");
+    assert.equal(ci.match(/--parca (\S+)/)?.[1], `npm-test-p:${n}`);
+    assert.deepEqual(ci.match(/--ayni-sayi (\S+)/)?.[1].split(","), parca.map(p => `npm-test-p${p}-`));
+    assert.equal(ci.match(/--atlanan-yok (\S+)/)?.[1], "npm-test-");
+    assert.doesNotMatch(ci, /kanit\.mjs kos \S+ npm test\b/, "CI'de bölünmemiş npm test kalmadı");
   });
 
   it("yayın iş akışı CI'nin koştuğu her arayüz senaryosunu koşar", () => {
