@@ -1,0 +1,32 @@
+{
+  "ad": "para-2-dar-liste",
+  "komut": "node --test --test-concurrency=2 --test-reporter=tap test/iki-kart-devir-254.test.mjs test/devir-ktapos.test.mjs test/devir-ktapos2.test.mjs test/devir-kta-x-pos.test.mjs test/devir-ktaiade-a-acik.test.mjs test/devir-ktaiade-b-iade.test.mjs test/devir-ktaiade-b-alis.test.mjs test/devir-ktaiade-b-yenile.test.mjs test/devir-ktaiade-c-iade-kalemi.test.mjs test/birlesik-d-ktaiade-252.test.mjs test/birlesik-d-eiv-pos-bag-252.test.mjs test/d2-yenile-iadeli-fatura-254.test.mjs test/devir-p345e-matris-253.test.mjs test/devir-ktaiade-b-v251.test.mjs test/devir-gecmis-255.test.mjs test/devir-gecmis-rastgele-255.test.mjs test/devir-goz-255.test.mjs test/kart-avans-sirasi-255.test.mjs test/devir-karsiliksiz-255.test.mjs test/kapali-kart-payi-255.test.mjs test/devir-d3-ikinci.test.mjs test/devir-d3-ileti.test.mjs test/devir-d3-plan.test.mjs test/devir-d3-zaman.test.mjs test/devir-d3-uc.test.mjs test/mali-tablo-devir-255.test.mjs test/mali-tablo-arsiv-255.test.mjs test/mali-tablo-rapor-255.test.mjs test/fis-defteri-250.test.mjs test/buyuk-defter-255.test.mjs test/devir-p4a-yaslandirma-253.test.mjs test/p4b-devirli-raporlar-253.test.mjs test/g1-kalan-eki-253.test.mjs test/c6h-bilanco.test.mjs test/c6h-bilanco-uc.test.mjs",
+  "commit": "aab36339f5a3379bf22a46f48202c05ef492a87b",
+  "dal": "worktree-wf_56f3f9bc-d0f-1",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T17:49:59.884Z",
+  "sure_sn": 602.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 616,
+    "gecen": 616,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/para-2/kanit/2026-12-24/para-2-dar-liste.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/wf_56f3f9bc-d0f-1",
+  "ham_cikti_sha256": "cf3180e0af55114e30898efbdfbd4fc58fe70a25928a7a85070c7ad5b86e3a07",
+  "ham_cikti_bayt": 489844
+}
