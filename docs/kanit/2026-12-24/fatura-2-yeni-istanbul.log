@@ -1,0 +1,370 @@
+TAP version 13
+# Subtest: Değersiz tutarın düştüğü kalemler
+    # Subtest: vadesi önce gelen önce; borç yönlü ve şüphelisi olmayan kalem sayılmaz
+    ok 1 - vadesi önce gelen önce; borç yönlü ve şüphelisi olmayan kalem sayılmaz
+      ---
+      duration_ms: 6.616254
+      type: 'test'
+      ...
+    # Subtest: önündeki kaydın kalanı atlanır
+    ok 2 - önündeki kaydın kalanı atlanır
+      ---
+      duration_ms: 0.459039
+      type: 'test'
+      ...
+    # Subtest: eşit vadede borç sırasının kendi sırası; kaleme düşmeyen kısım dışarıda
+    ok 3 - eşit vadede borç sırasının kendi sırası; kaleme düşmeyen kısım dışarıda
+      ---
+      duration_ms: 0.170877
+      type: 'test'
+      ...
+    1..3
+ok 1 - Değersiz tutarın düştüğü kalemler
+  ---
+  duration_ms: 8.228313
+  type: 'suite'
+  ...
+# Subtest: Faturanın payı
+    # Subtest: birikimli yuvarlama: 36,67 + 36,67 + 36,66 → 3,33 + 3,34 + 3,33 = 10,00
+    ok 1 - birikimli yuvarlama: 36,67 + 36,67 + 36,66 → 3,33 + 3,34 + 3,33 = 10,00
+      ---
+      duration_ms: 0.334406
+      type: 'test'
+      ...
+    # Subtest: kısmen tahsil edilmiş fatura: 12.000'in 6.000'i → 1.000 (kalan KDV'nin tamamı değil)
+    ok 2 - kısmen tahsil edilmiş fatura: 12.000'in 6.000'i → 1.000 (kalan KDV'nin tamamı değil)
+      ---
+      duration_ms: 0.09808
+      type: 'test'
+      ...
+    # Subtest: yarım kuruş yukarı; bir kuruşun altı 0
+    ok 3 - yarım kuruş yukarı; bir kuruşun altı 0
+      ---
+      duration_ms: 0.121098
+      type: 'test'
+      ...
+    # Subtest: KDV'siz, toplamı sıfır ya da payı tükenmiş faturada 0 (eksiye inmez)
+    ok 4 - KDV'siz, toplamı sıfır ya da payı tükenmiş faturada 0 (eksiye inmez)
+      ---
+      duration_ms: 5.308963
+      type: 'test'
+      ...
+    # Subtest: çok büyük tutarda kuruşu kuruşuna (kayan nokta yok)
+    ok 5 - çok büyük tutarda kuruşu kuruşuna (kayan nokta yok)
+      ---
+      duration_ms: 0.307656
+      type: 'test'
+      ...
+    # Subtest: saklı dökümler fatura başına toplanır; boş ve bozuk metin sayılmaz
+    ok 6 - saklı dökümler fatura başına toplanır; boş ve bozuk metin sayılmaz
+      ---
+      duration_ms: 0.35664
+      type: 'test'
+      ...
+    1..6
+ok 2 - Faturanın payı
+  ---
+  duration_ms: 6.923787
+  type: 'suite'
+  ...
+# Subtest: Değersiz Alacak'ta KDV payı
+    # Subtest: 1: kutuya dokunmadan kayıt — defter 2.5.4'teki gibi, pay yok
+    ok 1 - 1: kutuya dokunmadan kayıt — defter 2.5.4'teki gibi, pay yok
+      ---
+      duration_ms: 1483.400139
+      type: 'test'
+      ...
+    # Subtest: 2: kutu işaretli — 129 6.000, 191 1.680, 659 2.400 / 128 10.080; KDV Özeti ve mahsup önizlemesi
+    ok 2 - 2: kutu işaretli — 129 6.000, 191 1.680, 659 2.400 / 128 10.080; KDV Özeti ve mahsup önizlemesi
+      ---
+      duration_ms: 846.094623
+      type: 'test'
+      ...
+    # Subtest: 2: KDV Özeti'nin satırı — ayın belgelerinden sonra, kendi alt toplamıyla; aralık dışı gün girmez
+    ok 3 - 2: KDV Özeti'nin satırı — ayın belgelerinden sonra, kendi alt toplamıyla; aralık dışı gün girmez
+      ---
+      duration_ms: 958.639554
+      type: 'test'
+      ...
+    # Subtest: 2: karşılıksız — 191 1.680, 659 8.400
+    ok 4 - 2: karşılıksız — 191 1.680, 659 8.400
+      ---
+      duration_ms: 679.513229
+      type: 'test'
+      ...
+    # Subtest: 3: karşılık KDV'yi de kapsıyorsa payı 644'e gelir; 659 satırı yok, eksi borç yok
+    ok 5 - 3: karşılık KDV'yi de kapsıyorsa payı 644'e gelir; 659 satırı yok, eksi borç yok
+      ---
+      duration_ms: 2209.89685
+      type: 'test'
+      ...
+    # Subtest: 4: iki parça — 4.032 ve 6.048
+    ok 6 - 4: iki parça — 4.032 ve 6.048
+      ---
+      duration_ms: 790.888185
+      type: 'test'
+      ...
+    # Subtest: 5: 6.000'i tahsil edilmiş 12.000'lik fatura — pay 1.000
+    ok 7 - 5: 6.000'i tahsil edilmiş 12.000'lik fatura — pay 1.000
+      ---
+      duration_ms: 775.458897
+      type: 'test'
+      ...
+    # Subtest: 6: iki oranlı belge, %20'lik kalemi iade — kalan 5.500'de pay 500
+    ok 8 - 6: iki oranlı belge, %20'lik kalemi iade — kalan 5.500'de pay 500
+      ---
+      duration_ms: 582.088027
+      type: 'test'
+      ...
+    # Subtest: 7: Borç Yaz 2.000 (vadesi önce) + fatura — 5.000'in 3.000'i faturadan: pay 500
+    ok 9 - 7: Borç Yaz 2.000 (vadesi önce) + fatura — 5.000'in 3.000'i faturadan: pay 500
+      ---
+      duration_ms: 717.854514
+      type: 'test'
+      ...
+    # Subtest: 8: iki fatura, eskiden yeniye — 1.181,82 ve 318,18
+    ok 10 - 8: iki fatura, eskiden yeniye — 1.181,82 ve 318,18
+      ---
+      duration_ms: 483.596218
+      type: 'test'
+      ...
+    # Subtest: 9: iki şüpheli kayıt — yalnız ikincisine yazılan 5.500'ün payı 500
+    ok 11 - 9: iki şüpheli kayıt — yalnız ikincisine yazılan 5.500'ün payı 500
+      ---
+      duration_ms: 572.987549
+      type: 'test'
+      ...
+    # Subtest: 10: üç parça, birikimli yuvarlama — 3,33 + 3,34 + 3,33 = 10,00; işaretsiz parça birikime girmez
+    ok 12 - 10: üç parça, birikimli yuvarlama — 3,33 + 3,34 + 3,33 = 10,00; işaretsiz parça birikime girmez
+      ---
+      duration_ms: 646.164982
+      type: 'test'
+      ...
+    # Subtest: 11: tevkifatlı satış — pay yalnız beyan edilen KDV'den: 200
+    ok 13 - 11: tevkifatlı satış — pay yalnız beyan edilen KDV'den: 200
+      ---
+      duration_ms: 581.178687
+      type: 'test'
+      ...
+    # Subtest: 12: sil → Silinenler'den geri yükle — pay ve dökümü aynen döner
+    ok 14 - 12: sil → Silinenler'den geri yükle — pay ve dökümü aynen döner
+      ---
+      duration_ms: 642.727471
+      type: 'test'
+      ...
+    # Subtest: 13: faturasız alacak — işaretli istek 400, hiçbir şey yazılmaz; kutusuz yazılır
+    ok 15 - 13: faturasız alacak — işaretli istek 400, hiçbir şey yazılmaz; kutusuz yazılır
+      ---
+      duration_ms: 517.266477
+      type: 'test'
+      ...
+    # Subtest: 13: KDV'siz fatura ve payı kuruşun altında kalan tutar kendi nedenini söyler
+    ok 16 - 13: KDV'siz fatura ve payı kuruşun altında kalan tutar kendi nedenini söyler
+      ---
+      duration_ms: 536.158678
+      type: 'test'
+      ...
+    # Subtest: 16: üç taksitli satış — pay faturanın kendi kartından bulunur: 1.000
+    ok 17 - 16: üç taksitli satış — pay faturanın kendi kartından bulunur: 1.000
+      ---
+      duration_ms: 664.862356
+      type: 'test'
+      ...
+    # Subtest: 17: Defter Türü Serbest Meslek — işaretli istek 400
+    ok 18 - 17: Defter Türü Serbest Meslek — işaretli istek 400
+      ---
+      duration_ms: 580.922965
+      type: 'test'
+      ...
+    # Subtest: 17b: Defter Türü seçilmemiş, alacak Serbest Meslek Makbuzu'ndan — 400
+    ok 19 - 17b: Defter Türü seçilmemiş, alacak Serbest Meslek Makbuzu'ndan — 400
+      ---
+      duration_ms: 541.061312
+      type: 'test'
+      ...
+    # Subtest: form okuması: tutarın payı, kapalı kutunun nedeni ve faturasız kısmın notu (7, 13, 17)
+    ok 20 - form okuması: tutarın payı, kapalı kutunun nedeni ve faturasız kısmın notu (7, 13, 17)
+      ---
+      duration_ms: 619.895486
+      type: 'test'
+      ...
+    # Subtest: 18: ayın mahsubundan sonra satır silinir — azalış sonraki mahsupta düşülür (değişmez kural)
+    ok 21 - 18: ayın mahsubundan sonra satır silinir — azalış sonraki mahsupta düşülür (değişmez kural)
+      ---
+      duration_ms: 534.226402
+      type: 'test'
+      ...
+    # Subtest: 19: 2.5.4'ün GERÇEK koduyla yazılmış değersiz satırı — hiçbir sayı değişmez
+    ok 22 - 19: 2.5.4'ün GERÇEK koduyla yazılmış değersiz satırı — hiçbir sayı değişmez
+      ---
+      duration_ms: 981.403337
+      type: 'test'
+      ...
+    # Subtest: 20: aynı adlı iki cari — pay yalnız yazılanın
+    ok 23 - 20: aynı adlı iki cari — pay yalnız yazılanın
+      ---
+      duration_ms: 503.687649
+      type: 'test'
+      ...
+    1..23
+ok 3 - Değersiz Alacak'ta KDV payı
+  ---
+  duration_ms: 17453.927334
+  type: 'suite'
+  ...
+# Subtest: Değersiz KDV payı, devirli dosya — bu kodun devri
+    # Subtest: kurulum: 2026 kayıtları ve devir
+    ok 1 - kurulum: 2026 kayıtları ve devir
+      ---
+      duration_ms: 3536.156099
+      type: 'test'
+      ...
+    # Subtest: 15: arşiv dosyası yok ya da bozuk — kutu kapalı, arşiv cümlesi; kutusuz yazım bugünkü gibi
+    ok 2 - 15: arşiv dosyası yok ya da bozuk — kutu kapalı, arşiv cümlesi; kutusuz yazım bugünkü gibi
+      ---
+      duration_ms: 96.724501
+      type: 'test'
+      ...
+    # Subtest: 14: 2026'nın faturası 20.02.2027'de değersiz — pay arşivden 1.680, Şubat 2027'nin KDV Özeti ve mahsubunda
+    ok 3 - 14: 2026'nın faturası 20.02.2027'de değersiz — pay arşivden 1.680, Şubat 2027'nin KDV Özeti ve mahsubunda
+      ---
+      duration_ms: 131.563726
+      type: 'test'
+      ...
+    # Subtest: 16b: taksitli satışın kartı devirli — bağ arşivdeki karttan, pay 1.000
+    ok 4 - 16b: taksitli satışın kartı devirli — bağ arşivdeki karttan, pay 1.000
+      ---
+      duration_ms: 62.068355
+      type: 'test'
+      ...
+    # Subtest: karışık alacak ve faturasız alacak yeni yılda: 7 ve 13
+    ok 5 - karışık alacak ve faturasız alacak yeni yılda: 7 ve 13
+      ---
+      duration_ms: 19.143311
+      type: 'test'
+      ...
+    # Subtest: 6: devirden önce iade edilmiş fatura — arşivdeki iade düşülür: 500
+    ok 6 - 6: devirden önce iade edilmiş fatura — arşivdeki iade düşülür: 500
+      ---
+      duration_ms: 32.533933
+      type: 'test'
+      ...
+    # Subtest: devirden SONRA iade edilen fatura — yeni yılın iadesi düşülür: 500 (tek fatura ve taksitli satış)
+    ok 7 - devirden SONRA iade edilen fatura — yeni yılın iadesi düşülür: 500 (tek fatura ve taksitli satış)
+      ---
+      duration_ms: 233.473145
+      type: 'test'
+      ...
+    # Subtest: bir kısmı geçen yıl değersiz yazılmış faturanın kalanı: 500
+    ok 8 - bir kısmı geçen yıl değersiz yazılmış faturanın kalanı: 500
+      ---
+      duration_ms: 102.553908
+      type: 'test'
+      ...
+    # Subtest: 14: Şubat mahsubuna girer; geçmiş yıl görünümünde şüpheli listesi, KDV Özeti ve mizan açılır
+    ok 9 - 14: Şubat mahsubuna girer; geçmiş yıl görünümünde şüpheli listesi, KDV Özeti ve mizan açılır
+      ---
+      duration_ms: 71.631842
+      type: 'test'
+      ...
+    # Subtest: Devri Yenile: yeni yılın satırlarının payı ve dökümü aynen kalır
+    ok 10 - Devri Yenile: yeni yılın satırlarının payı ve dökümü aynen kalır
+      ---
+      duration_ms: 1437.012462
+      type: 'test'
+      ...
+    1..10
+ok 4 - Değersiz KDV payı, devirli dosya — bu kodun devri
+  ---
+  duration_ms: 5725.289613
+  type: 'suite'
+  ...
+# Subtest: Değersiz KDV payı, devirli dosya — 2.5.4'ün GERÇEK koduyla devredilmiş dosya
+    # Subtest: kurulum: 2026 kayıtları ve devir
+    ok 1 - kurulum: 2026 kayıtları ve devir
+      ---
+      duration_ms: 3061.910658
+      type: 'test'
+      ...
+    # Subtest: 15: arşiv dosyası yok ya da bozuk — kutu kapalı, arşiv cümlesi; kutusuz yazım bugünkü gibi
+    ok 2 - 15: arşiv dosyası yok ya da bozuk — kutu kapalı, arşiv cümlesi; kutusuz yazım bugünkü gibi
+      ---
+      duration_ms: 86.061798
+      type: 'test'
+      ...
+    # Subtest: 14: 2026'nın faturası 20.02.2027'de değersiz — pay arşivden 1.680, Şubat 2027'nin KDV Özeti ve mahsubunda
+    ok 3 - 14: 2026'nın faturası 20.02.2027'de değersiz — pay arşivden 1.680, Şubat 2027'nin KDV Özeti ve mahsubunda
+      ---
+      duration_ms: 75.799261
+      type: 'test'
+      ...
+    # Subtest: 16b: taksitli satışın kartı devirli — bağ arşivdeki karttan, pay 1.000
+    ok 4 - 16b: taksitli satışın kartı devirli — bağ arşivdeki karttan, pay 1.000
+      ---
+      duration_ms: 58.189928
+      type: 'test'
+      ...
+    # Subtest: karışık alacak ve faturasız alacak yeni yılda: 7 ve 13
+    ok 5 - karışık alacak ve faturasız alacak yeni yılda: 7 ve 13
+      ---
+      duration_ms: 14.639273
+      type: 'test'
+      ...
+    # Subtest: 6: devirden önce iade edilmiş fatura — arşivdeki iade düşülür: 500
+    ok 6 - 6: devirden önce iade edilmiş fatura — arşivdeki iade düşülür: 500
+      ---
+      duration_ms: 31.447273
+      type: 'test'
+      ...
+    # Subtest: devirden SONRA iade edilen fatura — yeni yılın iadesi düşülür: 500 (tek fatura ve taksitli satış)
+    ok 7 - devirden SONRA iade edilen fatura — yeni yılın iadesi düşülür: 500 (tek fatura ve taksitli satış)
+      ---
+      duration_ms: 202.160113
+      type: 'test'
+      ...
+    # Subtest: bir kısmı geçen yıl değersiz yazılmış faturanın kalanı: 500
+    ok 8 - bir kısmı geçen yıl değersiz yazılmış faturanın kalanı: 500
+      ---
+      duration_ms: 62.994231
+      type: 'test'
+      ...
+    # Subtest: 14: Şubat mahsubuna girer; geçmiş yıl görünümünde şüpheli listesi, KDV Özeti ve mizan açılır
+    ok 9 - 14: Şubat mahsubuna girer; geçmiş yıl görünümünde şüpheli listesi, KDV Özeti ve mizan açılır
+      ---
+      duration_ms: 90.009477
+      type: 'test'
+      ...
+    # Subtest: Devri Yenile: yeni yılın satırlarının payı ve dökümü aynen kalır
+    ok 10 - Devri Yenile: yeni yılın satırlarının payı ve dökümü aynen kalır
+      ---
+      duration_ms: 1090.03722
+      type: 'test'
+      ...
+    1..10
+ok 5 - Değersiz KDV payı, devirli dosya — 2.5.4'ün GERÇEK koduyla devredilmiş dosya
+  ---
+  duration_ms: 4775.044718
+  type: 'suite'
+  ...
+# Subtest: Değersiz KDV payı — ikinci devir
+    # Subtest: 2026'nın faturası 2028'de değersiz: iki arşiv, aradaki yılın iadesi düşülür
+    ok 1 - 2026'nın faturası 2028'de değersiz: iki arşiv, aradaki yılın iadesi düşülür
+      ---
+      duration_ms: 3917.133259
+      type: 'test'
+      ...
+    1..1
+ok 6 - Değersiz KDV payı — ikinci devir
+  ---
+  duration_ms: 3917.340244
+  type: 'suite'
+  ...
+1..6
+# tests 53
+# suites 6
+# pass 53
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18694.364164

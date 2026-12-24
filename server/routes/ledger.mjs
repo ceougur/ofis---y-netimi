@@ -150,6 +150,11 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
         const reasons = new Map(all(`SELECT e.id, e.gl_reason AS glReason FROM account_entries e WHERE ${X}e.gl_reason <> ''${where("e", entryKeys, "AND")}`, wanted(set?.parties, set?.entries, set?.cheques)).map(row => [row.id, row.glReason]));
         if (reasons.size) for (const row of out.accountEntries) if (reasons.has(row.id)) row.glReason = reasons.get(row.id);
       }
+      // 2.5.5 (S-MMI-5): Değersiz Alacak satırının KDV payı (vat_minor, göç 69) — aynı kalıp: yalnız payı olan satırlar (kısmi dizin idx_account_entries_vat_minor).
+      if (hasColumn("account_entries", "vat_minor") && out.accountEntries.length) {
+        const shares = new Map(all(`SELECT e.id, e.vat_minor AS vatMinor FROM account_entries e WHERE ${X}e.vat_minor > 0${where("e", entryKeys, "AND")}`, wanted(set?.parties, set?.entries, set?.cheques)).map(row => [row.id, row.vatMinor]));
+        if (shares.size) for (const row of out.accountEntries) if (shares.has(row.id)) row.vatMinor = shares.get(row.id);
+      }
       // 2.5.2 D4a TUR 2 — AÇIK KALEM 519 (tasarım §3.5 madde 2, kitap N-10; d4a2-tasarim.md §1): yıl sonu devrinin yazdığı cari satırı (devir_run dolu — göç 56; net / toplam satırı,
       // açık kalem, ödeme rolündeki açık kalem — BM-6) GELİR / GİDER DEĞİLDİR: türetmeye AÇILIŞ işaretiyle girer (B CH / A 519 ya da B 519 / A CH, açılış sınıfı). Ödeme rolündeki kalem
       // (Tahsilat / Ödeme satırı — kuyruğun sırası için) defterde aynı yönlü açılış satırıdır (Kasa / banka hareketi değildir). Devirsiz dosyada devir satırı yok → dal girilmez.
@@ -645,6 +650,11 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
       out[391] = roundMoney(sums.v391 / 100);
       out[360] = roundMoney(sums.v360 / 100);
       out[193] = roundMoney(sums.v193 / 100);
+    }
+    // 2.5.5 (S-MMI-5; KDVK 29/4): Değersiz Alacak satırlarında indirilen KDV payı 191'in borcundadır.
+    if (has("accounts") && hasColumn("account_entries", "vat_minor")) {
+      const share = Number(store.get("SELECT COALESCE(SUM(e.vat_minor), 0) AS minor FROM account_entries e JOIN accounts a ON a.id = e.account_id AND a.deleted_at IS NULL WHERE e.vat_minor > 0 AND e.source = 'doubtful'")?.minor) || 0;
+      if (share) out[191] = roundMoney((out[191] || 0) + share / 100);
     }
     // 2.5.2 D4a tur 2 (G-3, göç 58): devrin vergi açılışı vergi alt defterinin parçasıdır (faturalar ≤K budandı) — hesabın beklenenine katılır; 190 satırı yalnız açılışı varsa açılır.
     if (has("vat_openings")) {

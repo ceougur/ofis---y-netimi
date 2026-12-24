@@ -574,7 +574,16 @@ export function journal(rows) {
     if (row.source === "doubtful") {
       const n = out.length;
       post(id, row.date, "Değersiz Alacak", row.note || "Değersiz alacak", DOUBTFUL_GL.loss, control, row.amount);
-      if (out.length > n) out[out.length - 1].doubtful = { record: String(row.sourceId || ""), writeOff: true };
+      if (out.length > n) {
+        const entry = out[out.length - 1];
+        entry.doubtful = { record: String(row.sourceId || ""), writeOff: true };
+        // 2.5.5 (S-MMI-5; KDVK 29/4): satırda saklı KDV payı gider değil, İndirilecek KDV'dir (B 191). Karşılıktan büyük kalırsa fazlası 644'e (doubtful-gl applyDoubtfulToJournal).
+        const vat = Math.min(Math.max(0, Number(row.vatMinor) || 0), entry.lines[0].debit);
+        if (vat) {
+          entry.lines[0].debit -= vat;
+          entry.lines.splice(entry.lines[0].debit ? 1 : 0, entry.lines[0].debit ? 0 : 1, { account: "191", debit: vat, credit: 0 });
+        }
+      }
       continue;
     }
     if (row.source === "stock") {

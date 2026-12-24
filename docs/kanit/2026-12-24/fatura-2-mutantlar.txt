@@ -1,0 +1,24 @@
+M1 yuvarlama birikimsiz: YAKALANDI · çıkış 1 · # tests 1 # pass 0 # fail 1 # cancelled 0
+   düşen: ['10: üç parça, birikimli yuvarlama — 3,33 + 3,34 + 3,33 = 10,00; işaretsiz parça birikime girmez', "Değersiz Alacak'ta KDV payı"]
+   neden: ['ayrı yuvarlayan: 9,99', '1 subtest failed']
+M2 644 dalı yok: YAKALANDI · çıkış 1 · # tests 2 # pass 0 # fail 2 # cancelled 0
+   düşen: ["3: karşılık KDV'yi de kapsıyorsa payı 644'e gelir; 659 satırı yok, eksi borç yok", '4: iki parça — 4.032 ve 6.048', "Değersiz Alacak'ta KDV payı"]
+   neden: ['değersiz 10080: 409 {"ok":false,"error":"İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Çift yönlü kayıt (borç = alacak)). Hiçbir değişiklik y', 'değersiz 4032: 409 {"ok":false,"error":"İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Çift yönlü kayıt (borç = alacak)). Hiçbir değişiklik ya']
+M3 kayıt atlanmaz: YAKALANDI · çıkış 1 · # tests 1 # pass 0 # fail 1 # cancelled 0
+   düşen: ["9: iki şüpheli kayıt — yalnız ikincisine yazılan 5.500'ün payı 500", "Değersiz Alacak'ta KDV payı"]
+   neden: ['önündeki kaydı atlamayan: 916,67', '1 subtest failed']
+M4 geri yüklemede pay yok: YAKALANDI · çıkış 1 · # tests 1 # pass 0 # fail 1 # cancelled 0
+   düşen: ["12: sil → Silinenler'den geri yükle — pay ve dökümü aynen döner", "Değersiz Alacak'ta KDV payı"]
+   neden: ['sütunlar geri yüklemede yazılmazsa pay 0', '1 subtest failed']
+M5 tevkifat düşülmez: YAKALANDI · çıkış 1 · # tests 1 # pass 0 # fail 1 # cancelled 0
+   düşen: ["11: tevkifatlı satış — pay yalnız beyan edilen KDV'den: 200", "Değersiz Alacak'ta KDV payı"]
+   neden: ['tevkifatı unutan: 2.000', '1 subtest failed']
+M6 191 beklenenlere eklenmez: YAKALANDI · çıkış 1 · # tests 3 # pass 0 # fail 3 # cancelled 0
+   düşen: ['2: kutu işaretli — 129 6.000, 191 1.680, 659 2.400 / 128 10.080; KDV Özeti ve mahsup önizlemesi', "2: KDV Özeti'nin satırı — ayın belgelerinden sonra, kendi alt toplamıyla; aralık dışı gün girmez", '2: karşılıksız — 191 1.680, 659 8.400']
+   neden: ['değersiz 10080: 409 {"ok":false,"error":"İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (191 İndirilecek KDV: 1.680,00 TL fark). Hiçbir değişik', 'değersiz 5040: 409 {"ok":false,"error":"İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (191 İndirilecek KDV: 840,00 TL fark). Hiçbir değişiklik']
+M7 arşiv kart bağı okunmaz: YAKALANDI · çıkış 1 · # tests 4 # pass 2 # fail 2 # cancelled 0
+   düşen: ['16b: taksitli satışın kartı devirli — bağ arşivdeki karttan, pay 1.000', 'Değersiz KDV payı, devirli dosya — bu kodun devri', '16b: taksitli satışın kartı devirli — bağ arşivdeki karttan, pay 1.000']
+   neden: ['değersiz 6000: 400 {"ok":false,"error":"Bu alacak faturadan doğmadığı için KDV payı yok.","code":"doubtful-vat-share","field":"vatShare"} ', '1 subtest failed']
+M8 arşiv başvurulu iade okunmaz: YAKALANDI · çıkış 1 · # tests 4 # pass 2 # fail 2 # cancelled 0
+   düşen: ['devirden SONRA iade edilen fatura — yeni yılın iadesi düşülür: 500 (tek fatura ve taksitli satış)', 'Değersiz KDV payı, devirli dosya — bu kodun devri', 'devirden SONRA iade edilen fatura — yeni yılın iadesi düşülür: 500 (tek fatura ve taksitli satış)']
+   neden: ['Taksitli İade: yeni yılın iadesini atlayan 717,39', '1 subtest failed']

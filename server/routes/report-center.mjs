@@ -2253,7 +2253,21 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
                WHERE (? = '' OR ${vatDay} >= ?) AND (? = '' OR ${vatDay} <= ?) GROUP BY month, 2, l.vat_rate ORDER BY month, 2, l.vat_rate`,
               range.from, range.from, range.to, range.to,
             );
-        const KIND = { sale: "Satış", smm: "Serbest Meslek Makbuzu", sale_return: "Satıştan İade", purchase: "Alış", purchase_return: "Alıştan İade", "x-sale": "İptal Edilen Satış Faturası", "x-smm": "İptal Edilen Serbest Meslek Makbuzu", "x-sale_return": "İptal Edilen Satıştan İade", "x-purchase": "İptal Edilen Alış Faturası", "x-purchase_return": "İptal Edilen Alıştan İade" };
+        const KIND = { sale: "Satış", smm: "Serbest Meslek Makbuzu", sale_return: "Satıştan İade", purchase: "Alış", purchase_return: "Alıştan İade", "x-sale": "İptal Edilen Satış Faturası", "x-smm": "İptal Edilen Serbest Meslek Makbuzu", "x-sale_return": "İptal Edilen Satıştan İade", "x-purchase": "İptal Edilen Alış Faturası", "x-purchase_return": "İptal Edilen Alıştan İade", "bad-debt": "Değersiz Alacak KDV İndirimi (KDVK 29/4)" };
+        // 2.5.5 (S-MMI-5): Değersiz Alacak satırlarının KDV payı, satırın gününün ayında İndirilecek KDV'dir (defterde B 191). KDV % ve Matrah boş, Belge = satır adedi.
+        const badDebtFrom = store.all("PRAGMA table_info(account_entries)").some(column => column.name === "vat_minor")
+          ? "FROM account_entries e JOIN accounts a ON a.id = e.account_id AND a.deleted_at IS NULL WHERE e.vat_minor > 0 AND e.source = 'doubtful'"
+          : "";
+        const badDebts = badDebtFrom
+          ? store.all(
+              `SELECT substr(e.date, 1, 7) AS month, 'bad-debt' AS kind, SUM(e.vat_minor) AS minor, COUNT(*) AS count ${badDebtFrom} AND (? = '' OR e.date >= ?) AND (? = '' OR e.date <= ?) GROUP BY 1`,
+              range.from, range.from, range.to, range.to,
+            )
+          : [];
+        if (badDebts.length) {
+          list.push(...badDebts);
+          list.sort((a, b) => (a.month < b.month ? -1 : a.month > b.month ? 1 : 0)); // ayın belgelerinden sonra (sıralama kararlı)
+        }
         // Hesaplanan (391) ve indirilecek (191) KDV — Ana Defter'deki tutarların aynısı (faturanın TL başlığından).
         const heads = store.get(
           `SELECT COALESCE(SUM(i.sign * CASE WHEN i.kind IN ('sale', 'smm') THEN i.try_vat - i.try_withheld WHEN i.kind = 'sale_return' THEN -(i.try_vat - i.try_withheld) ELSE 0 END), 0) AS output,
@@ -2275,6 +2289,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           heads.input += extra.input;
           heads.withheld2 += extra.withheld2;
         }
+        heads.input += badDebts.reduce((sum, row) => sum + row.minor, 0) / 100;
         // 2.5.1 M1 (S261 — mali müşavir ara kabulü ORTA-1; kullanıcı 22.11 19:47 "orta bulguyu 2.5.1 de düzeltelim"): ödenecek / devreden KDV, KDV Mahsup Fişi ön izlemesinin
         // AYNI hesabıyla (routes/tax.mjs vatView → monthPosition; rapora ikinci formül yazılmaz). Ay ay: kullanılan devreden = ay başına kadar defterdeki 190 (mahsup fişlerinden),
         // fark = 391 − 191 − devreden; artıysa Ödenecek KDV, eksiyse Sonraki Döneme Devreden KDV. Aralıkta (BAŞ MİMAR KARARI 3): Önceki Dönemden Devreden = aralığın İLK ayından önce
@@ -2305,7 +2320,11 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
               return { positions, startMinor, payableMinor, carryOutMinor, pending, mismatches, staleBefore, deferred, chain: view.mode === "chain" };
             })()
           : null;
-        const docRows = list.map(row => [monthLabel(row.month), KIND[row.kind] || row.kind, `%${row.rate}`, String(row.count), money(roundMoney(row.net)), money(roundMoney(row.vat)), money(roundMoney(row.withheld))]);
+        const docRows = list.map(row =>
+          row.kind === "bad-debt"
+            ? [monthLabel(row.month), KIND[row.kind], "", String(row.count), "", money(roundMoney(row.minor / 100)), ""]
+            : [monthLabel(row.month), KIND[row.kind] || row.kind, `%${row.rate}`, String(row.count), money(roundMoney(row.net)), money(roundMoney(row.vat)), money(roundMoney(row.withheld))],
+        );
         const lira = minor => money(roundMoney(minor / 100));
         const vatLine = (month, label, minor) => [month, label, "", "", "", lira(minor), ""];
         // Çok aylı aralıkta ayın sonuç satırları (ayın belgelerinin hemen altında): kullanılan devreden (varsa) ve Ödenecek KDV ya da Sonraki Döneme Devreden KDV. Yalnız aralığın
@@ -2356,6 +2375,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
               { label: "TOPLAM Satıştan İade", values: [KIND.sale_return, KIND["x-sale_return"]] },
               { label: "TOPLAM Alış", values: [KIND.purchase, KIND["x-purchase"]] },
               { label: "TOPLAM Alıştan İade", values: [KIND.purchase_return, KIND["x-purchase_return"]] },
+              { label: "TOPLAM Değersiz Alacak KDV İndirimi", values: [KIND["bad-debt"]] },
             ],
           },
         });
@@ -2407,6 +2427,10 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
                     range.to,
                     range.to,
                   ),
+              ) ||
+              Boolean(
+                badDebtFrom &&
+                  store.get(`SELECT 1 AS found ${badDebtFrom} AND substr(e.date, 1, 7) IN (?, ?) AND ((? <> '' AND e.date < ?) OR (? <> '' AND e.date > ?)) LIMIT 1`, firstMonth, lastMonth, range.from, range.from, range.to, range.to),
               )
             : false;
         return {
