@@ -8869,6 +8869,26 @@ button.hof-source-card:focus-visible {
 .hof-rc-table tbody tr.is-alt td.is-kalem-ad {
   padding-left: calc(8px + 36px);
 }
+/* Hesap kodu kolonu yazısı kadar; tablo altı iki ya da üç satır (Aktif Toplamı, Pasif Toplamı, Fark): satırlar tek tek yapışınca üst üste biniyordu, bir bütün olarak sabit. */
+.hof-rc-table.is-mali thead th:first-child,
+.hof-rc-table.is-mali tbody td:first-child,
+.hof-rc-table.is-mali tfoot td:first-child {
+  width: 1%;
+  min-width: 0;
+  white-space: nowrap;
+}
+.hof-rc-table.is-mali tfoot {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+}
+.hof-rc-table.is-mali tfoot td {
+  position: static;
+  border-top: 1px solid #cfe0d6;
+}
+.hof-rc-table.is-mali tfoot tr:first-child td {
+  border-top: 2px solid var(--do-ink);
+}
 .hof-rc-table td.hof-rc-link,
 .hof-rc-table th.hof-rc-link {
   width: 1%;

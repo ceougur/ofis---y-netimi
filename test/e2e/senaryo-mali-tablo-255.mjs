@@ -215,6 +215,14 @@ try {
   const sheet = await main.table();
   same(sheet.foot.map(row => [row[1], num(row[2]), num(row[3])]), [["Aktif Toplamı", 4800, 46400], ["Pasif Toplamı", 4800, 46400]], "Aktif = Pasif");
   ok(!(await page.$(`${RC} .hof-rc-uyari`)), "eşit tabloda kırmızı uyarı yok");
+  const rects = await page.evaluate(sel => {
+    const box = document.querySelector(`${sel} .hof-rc-table`);
+    const bottom = box.getBoundingClientRect().bottom;
+    return [...box.querySelectorAll("tfoot tr")].map(tr => tr.children[1].getBoundingClientRect()).map(rect => [Math.round(rect.top), Math.round(rect.bottom), Math.round(bottom)]);
+  }, RC);
+  ok(rects[0][1] <= rects[1][0] + 1 && rects[1][1] <= rects[1][2] + 1, `kaydırmadan iki toplam da görünür, üst üste binmez (${JSON.stringify(rects)})`);
+  const codeWidth = await page.evaluate(sel => document.querySelector(`${sel} .hof-rc-table th`).getBoundingClientRect().width, RC);
+  ok(codeWidth <= 90, `Hesap kolonu yazısı kadar (${Math.round(codeWidth)} px)`);
   await main.shot("bilanco");
   await main.typed("to", "2026-06-30");
   await page.click(`${RC} [data-rc-run]`);
