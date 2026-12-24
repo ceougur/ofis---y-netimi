@@ -771,7 +771,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       for (const [accountId, result] of tyk) {
         if (only && !only.has(accountId)) continue;
         const part = devirSideOf(result);
-        if (part) for (const [id, state] of part) map.set(id, state);
+        if (part) for (const [id, state] of part) map.set(id, { ...state, accountId });
       }
       return map;
     });

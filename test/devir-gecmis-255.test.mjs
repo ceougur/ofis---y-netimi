@@ -73,6 +73,57 @@ describe("2.5.5 para-1 — borç sırası devredilmemiş ikizle aynı", () => {
   });
 });
 
+// P23: satırı veri tabanında olmayan kalem (31.12'de kapalı, yeni yılda yeniden açılan) her listede görünür. SATIRSIZ hücreleri: 01.12 kart 300 (vade 01.03), 05.12 borç 300 (vade 15.01), 20.12 bağsız
+// 300 borcu kapatır; 06.01'de kart 10.01'e alınır → para karta gider, borç yeniden açılır. Yanlış kod (satırı olmayan kalemi atlayan liste) devirlide 0 gösterir.
+const YENIDEN = borc => [kart("01.12", 1, 300, "01.03"), borc, tahsilat("20.12", 300), dagit("06.01", 0, 1, "10.01")];
+const LISTE_HUCRELERI = {
+  P05: HUCRELER.P05, P06: HUCRELER.P06, P10: HUCRELER.P10,
+  SATIRSIZF: { adim: YENIDEN(fatura("05.12", 300, "15.01")), beklenen: [300, 300, "0"] },
+  SATIRSIZB: { adim: YENIDEN(borcYaz("05.12", 300, "15.01")), beklenen: [300, 300, "0"] },
+};
+describe("2.5.5 para-1 — (P23) bütün listeler aynı gecikmişi gösterir", () => {
+  const sonuc = {};
+  before(async () => {
+    const sonra = async ({ p, O }) => {
+      const { rows } = await p.ok("Vade Takip", p.api.get(p.w("overview/vade-takip?from=2026-01-01&to=2028-12-31")));
+      const { items } = await p.ok("takvim", p.api.get(p.w("dues")));
+      return Object.fromEntries(await Promise.all(Object.entries(O).map(async ([no, o]) => {
+        const benim = rows.filter(item => JSON.stringify(item).includes(o.ad));
+        const cari = await p.ok("cari", p.api.get(p.w(`accounts/${o.C}`)));
+        return [no, {
+          vade: Math.round(benim.filter(item => item.direction === "in" && item.state === "overdue").reduce((sum, item) => sum + item.amount, 0) * 100),
+          takvim: Math.round(items.filter(item => JSON.stringify(item).includes(o.ad) && item.days < 0).reduce((sum, item) => sum + (Number(item.amount) || 0), 0) * 100),
+          kart: cari.entries.filter(entry => entry.remaining > 0).map(entry => [entry.note, entry.dueDate, entry.remaining, entry.amount, entry.editable]),
+          defter: cari.ledger.at(-1).balance, secici: (await p.secici(o.C)).map(row => row.kalan),
+        }];
+      })));
+    };
+    for (const devirli of [false, true]) sonuc[devirli ? "devirli" : "devredilmemiş"] = await kos({ devirli, hucreler: LISTE_HUCRELERI, sonra });
+  }, { timeout: 600_000 });
+  for (const dosya of ["devredilmemiş", "devirli"]) for (const [no, h] of Object.entries(LISTE_HUCRELERI)) {
+    it(`(P23 ${no}) ${dosya}`, () => {
+      const [r, ek] = [sonuc[dosya][SUBAT][no], sonuc[dosya].ek[no]];
+      const gecikmis = h.beklenen[1] * 100;
+      assert.deepEqual([r.gecikmis, r.liste.gecikmis, ek.vade], [gecikmis, gecikmis, gecikmis], "cari kartı = Cari Listesi = Vade Takip");
+      assert.equal(ek.takvim, no.startsWith("SATIRSIZ") ? 30000 : sonuc["devredilmemiş"].ek[no].takvim, "takvim (kart kalemleri cari adı taşımaz: ikiziyle karşılaştırılır)");
+      assert.equal(ek.defter * 100, r.bakiye, "cari kartının son satırı = bakiye");
+      const ikiz = sonuc["devredilmemiş"][SUBAT][no];
+      assert.deepEqual(r["alacak-yaslandirma"], ikiz["alacak-yaslandirma"], "Alacak Yaşlandırma");
+      assert.deepEqual(r.acikFaturalar.map(row => [row.no, row.vade, row.gun, row.kalan]), ikiz.acikFaturalar.map(row => [row.no, row.vade, row.gun, row.kalan]), "Açık Faturalar");
+    });
+  }
+  it("(P23) satırı olmayan kalem cari kartında 0,00 TL satırıyla ve Kalan'ıyla görünür, düzeltilemez; Kapatılacak Fatura'da seçilemez", () => {
+    const { SATIRSIZF, SATIRSIZB } = sonuc.devirli.ek;
+    const satirsiz = ek => ek.kart.filter(row => row[0].startsWith("Devir: "));
+    assert.equal(satirsiz(SATIRSIZF).length, 1, JSON.stringify(SATIRSIZF.kart));
+    assert.match(satirsiz(SATIRSIZF)[0][0], /^Devir: .+ \(05\.12\.2026\)$/);
+    assert.deepEqual(satirsiz(SATIRSIZF)[0].slice(1), ["2027-01-15", 300, 0, false]);
+    assert.deepEqual(satirsiz(SATIRSIZB), [["Devir: Borç Yaz (05.12.2026)", "2027-01-15", 300, 0, false]]);
+    assert.deepEqual(SATIRSIZF.secici, []);
+    assert.equal(sonuc["devredilmemiş"][SUBAT].SATIRSIZF.acikFaturalar.length, 1);
+  });
+});
+
 describe("2.5.5 para-1 — geçmişin dosyası", () => {
   const P1 = { P01: { adim: P01 } };
   it("(P26) 'Yalnız Bakiye' devrinde geçmiş yazılmaz", async () => {
