@@ -14,10 +14,10 @@
 - `yerel9` yalnız yerel (gönderilmez).
 
 ## Süren
-- Ekran senaryosu `senaryo-gider-odemesi-255` (9. adım yeni: alınan para): görev ba2ogooqf, çıktı `ek-tmp/e2e-gider.txt`, resimler `ek-tmp/e2e-gider/`. Bitince resimlere BAKILIR (09a, 09b, 09c).
+Yok. (Ekran senaryosu `senaryo-gider-odemesi-255` BİTTİ: 113 geçti, 0 kaldı.)
 
 ## Sırayla
-1. S-255-37'nin kalanı: ekran senaryosunun sonucu ve resimleri; ders 58 tarayıcıları (yeni test dosyası `gider-alinan-para-255`: lisans-servisi-izolasyonu, platform-tasinabilirlik, yazim-duzeni, ci-kapi-listesi, kanit-araci); gizli kabul `go` para / defter / ekran; kılavuz PDF'i (`kilavuz-pdf.sh <aday9>`) ve `npm run test:kilavuz-metin`.
+1. S-255-37'nin kalanı: ders 58 tarayıcıları (yeni test dosyası `gider-alinan-para-255`: lisans-servisi-izolasyonu, platform-tasinabilirlik, yazim-duzeni, ci-kapi-listesi, kanit-araci); gizli kabul `go` para / defter / ekran; kılavuz PDF'i (`kilavuz-pdf.sh <aday9>`) ve `npm run test:kilavuz-metin`.
 2. `kahin-255` → `aday9-255` birleşimi; birleşik ağaçta muhasebe modeli iki saat diliminde (`muh-parca.sh <ağaç> <etiket> <tz> 4`; beklenen kalanlar: s191b–s195b POS iadesi, s207 kuruş, s209k, s174a — 2.5.3'ten beri bilinen; gp05 ve rastgele-* artık 0), cari modelinin `gp` senaryoları + `ek-tmp/zz-alinan-para.json`, `test:kahin-defter` (187 / 187 olmalı).
 3. HIZ (boş makine): `255-ara1/hiz/hiz-255.sh /root/destek-ortam/ana-yk/aday9-255 son1`. Gözler okurken de sürebilir (koşuları sıraya girer).
 4. 21:06'dan sonra DÖRT göz (Workflow): metinler `dk-para-uret-2.py <aday9 son commit>` ile yeniden üretilir; `dk-son-6` metnine S-255-37'nin farkı (84b0e6e35: `payableAt`, `markableOf`, form satırları, devirli dosya) EKLENİR. Ayrıca küçük güvenlik kontrolü (tek ajan; metni özel klasörde hazır, iletisi depoya yazılmaz).
