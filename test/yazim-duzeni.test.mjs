@@ -41,6 +41,8 @@ const SENTENCES = new Set([
     // Fatura Ayarları onay kutuları (v2.0.15): cümle.
     "Fiyatlar varsayılan olarak KDV dahil yazılsın",
     "Kaydedilen e-Belge entegratöre hemen gönderilsin",
+    // Ödeme formunun onay kutusu (2.5.5; kullanıcının onayladığı metin): cümle.
+    "Bu caride hep işaretli gelsin",
     // Banka hesap formu ve Kurulum Sihirbazı onay kutuları (v2.1.0): cümle.
     "Bu tutar bankadaki gerçek bakiyedir (Bakiye Doğrulandı)",
     "Açılış bakiyesi bankadaki gerçek bakiyedir (Bakiye Doğrulandı)",

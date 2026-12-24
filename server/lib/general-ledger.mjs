@@ -16,6 +16,7 @@ import { OPENING_ROLES, effectiveGl } from "./bank/voucher.mjs";
 import { isCovered } from "./bank/opening-cover.mjs";
 import { NO_SHIFT, oldCollection, oldReturnVat } from "./ledger-rule-shift.mjs";
 import { doubtfulPieceOf } from "./devir/doubtful-piece.mjs";
+import { expenseGl } from "./expense-pairs.mjs";
 
 /**
  * Türetme kuralının sürümü (2.5.0 Ç3; docs/erp/C3-DONDURMA-TASARIM.md §5): kilit konunca donan satırlar bu etiketle saklanır (ledger_snapshots.rule_version). Bir olayın
@@ -57,6 +58,10 @@ export const UNCLASSIFIED_GL = Object.freeze({
   saleReturn: Object.freeze({ account: "610", sub: "610.90" }),
   collection: Object.freeze({ account: "336", sub: "336.90" }),
 });
+
+// 2.5.5 (S-MMI-2): müşterideki Alacak Yaz'ın nedeni İndirim / İskonto (account_entries.gl_reason 'discount') — 611 Satış İskontoları; Diğer 770.90. Hesap kaydın yazıldığı nedendendir,
+// carinin sonraki türüne bakılmaz.
+const DISCOUNT_GL = "611";
 
 // ---------- Hesap planı ve sınıflama (2.5.0 Ç1) ----------
 // Kaynak: docs/erp/MUHASEBELESTIRME-KURAL-KITABI.md §2 (hesap planı), §7 (MSUGT bilanço / gelir tablosu kalemleri, ters bakiye); docs/erp/MUHASEBE-CEKIRDEGI-PLANI.md
@@ -580,13 +585,21 @@ export function journal(rows) {
       else post(id, row.date, row.moveReason === "return" ? "Stok (satış iadesi)" : "Stok (açık hesap alım)", row.note, row.moveReason === "return" ? UNCLASSIFIED_GL.saleReturn : "153", control, row.amount);
       continue;
     }
+    // 2.5.5 (S-PG-1, S-PG-2): Gider Ödemesi'nin karşılığı — B gider türünün hesabı (Kira 770, Reklam 760, Diğer Giderler 770.90) / A cari hesabı; KDV satırı yok. Şüpheli alacaktan düşmez
+    // (S-KS35-5 = B; SQL ikizi lib/bank/doubtful.mjs doubtfulCredits).
+    if (row.source === "expense") {
+      const n = out.length;
+      post(id, row.date, "Cari (gider karşılığı)", row.note, expenseGl(row.glReason), control, row.amount);
+      if (out.length > n) out[out.length - 1].doubtful = { skip: true };
+      continue;
+    }
     // 2.5.0 Ç5-A (M-02 / M-03, KG-16, S47; §2.3): açılış işaretten — borçlu B CH / A 519, alacaklı B 519 / A CH, açılış sınıfı; işaretsiz (ya da Açılış Olabilir'de reddedilen)
     // Borç Yaz C-01 B CH / A 602.90, Alacak Yaz C-02 B 770.90 / A CH (2.5.0 Ç7b, KG-4 = A; Ç7b öncesi: 602 / 770 ana hesap).
     if (row.kind === "debt" || row.kind === "credit") {
       const isOpening = isOpeningEntry(row);
       const n = out.length;
       if (row.kind === "debt") post(id, row.date, "Cari (borç yaz)", row.note, control, isOpening ? OPENING_GL : UNCLASSIFIED_GL.debtWrite, row.amount);
-      else post(id, row.date, "Cari (alacak yaz)", row.note, isOpening ? OPENING_GL : UNCLASSIFIED_GL.creditWrite, control, row.amount);
+      else post(id, row.date, "Cari (alacak yaz)", row.note, isOpening ? OPENING_GL : row.glReason === "discount" ? DISCOUNT_GL : UNCLASSIFIED_GL.creditWrite, control, row.amount);
       if (isOpening) opened(n);
     } else if (row.kind === "in") {
       // Karar 15.10.2026 (plan §3.11b/2): "Normal Cari Hesaba İşle" işaretli tahsilat ve fatura peşini şüpheliden düşmez (A 120 kalır); ayırma kuralı bu işareti okur.

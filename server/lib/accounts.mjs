@@ -12,6 +12,7 @@
 // Stok
 //   Mevcut = girişler − çıkışlar (hareketlerden hesaplanır; "kalan" saklanmaz, hareket silinince/düzeltilince doğru kalır).
 //   Kritik: mevcut ≤ kritik seviye (kritik seviye > 0 ise). Değer = mevcut × son birim fiyat.
+import { expenseLabel } from "./expense-pairs.mjs";
 import { roundMoney } from "./money.mjs";
 import { planInLabel } from "./plan-item-no.mjs";
 
@@ -90,7 +91,8 @@ export function accountLedger(entries = [], plans = []) {
     const amount = roundMoney(Number(entry.amount) || 0);
     // 2.2.0 (plan §4.3/2): POS komisyon kesintisi/iadesi (source 'bank') "pos-fee": yalnız bağlandığı komisyon faturasını kapatır, FIFO'ya girmez.
     // 2.3.0 İz 1: Değersiz Alacak satırı (source 'doubtful'; cari kartındaki Şüpheli Alacak işlemlerinden, oradan silinir).
-    const origin = entry.source === "stock" ? "stock" : entry.source === "cheque" ? "cheque" : entry.source === "invoice" ? "invoice" : entry.source === "bank" ? "pos-fee" : entry.source === "doubtful" ? "doubtful" : "account";
+    // 2.5.5 (S-PG-1): Gider Ödemesi'nin karşılığı (source 'expense', source_id = ödeme; ödemesinden düzeltilir / silinir) — borç sırasına çiftiyle birlikte girmez (lib/expense-pairs.mjs).
+    const origin = entry.source === "stock" ? "stock" : entry.source === "cheque" ? "cheque" : entry.source === "invoice" ? "invoice" : entry.source === "bank" ? "pos-fee" : entry.source === "doubtful" ? "doubtful" : entry.source === "expense" ? "expense" : "account";
     lines.push({
       id: entry.id,
       origin,
@@ -99,7 +101,7 @@ export function accountLedger(entries = [], plans = []) {
       at: entry.createdAt || "",
       // Çek/senetten gelen satır (v2.0.7): alınan/ciro/karşılıksız açıklamada yazar; etiket evrak olduğunu söyler.
       // v2.0.15: faturadan gelen borç/alacak "Fatura" olarak görünür (açıklamada fatura türü ve numarası yazar).
-      label: origin === "cheque" ? "Çek / Senet" : origin === "invoice" && !meta.cash ? "Fatura" : origin === "pos-fee" ? (entry.kind === "in" ? "POS Komisyon İadesi" : entry.method === "bank" ? "POS Komisyon Tahsili" : "POS Komisyon Kesintisi") : origin === "doubtful" ? "Değersiz Alacak" : meta.label,
+      label: origin === "cheque" ? "Çek / Senet" : origin === "invoice" && !meta.cash ? "Fatura" : origin === "pos-fee" ? (entry.kind === "in" ? "POS Komisyon İadesi" : entry.method === "bank" ? "POS Komisyon Tahsili" : "POS Komisyon Kesintisi") : origin === "doubtful" ? "Değersiz Alacak" : origin === "expense" ? `Gider Karşılığı · ${expenseLabel(entry.glReason)}` : meta.label,
       sourceId: entry.sourceId || "",
       // v2.0.17: cari kartından girilen tahsilat/ödemenin "Kapatılacak Fatura" bağı (boş = otomatik, en eski açık fatura).
       invoiceId: entry.invoiceId || "",

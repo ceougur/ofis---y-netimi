@@ -151,7 +151,8 @@ const labelOf = table => TABLE_LABEL[table] || table;
 // 2.5.0 Ç7b (B-7): "2.5.1" — kalem istisna kodu girdisi (invoice_lines_export_lock); 2.5.0'ın koşuları kendi tanımıyla karşılaştırılır.
 // 2.5.0 Ç7b tur 2d (tur 2c kararı (2)): "2.5.2" — kural geçiş günü ve eski KDV mahsubunun kural sürümü (rule_shift_lock, vat_offsets_rule_lock); 2.5.1 ve öncesinin koşuları kendi tanımıyla.
 // 2.5.0 Ç7b tur 2e (B-12): aynı sürüme faturanın KDV İndirim Dönemi (invoices_vat_period_lock) — 2.5.2 yayımlanmadığından numara değişmez.
-export const LOCK_SQL_VERSION = "2.5.2";
+// 2.5.5: gider türü / Alacak Yaz nedeni ve Gider Ödemesi'nin açık borca giden kısmı (account_expense_lock); 2.5.2 ve öncesinin koşuları kendi tanımıyla.
+export const LOCK_SQL_VERSION = "2.5.5";
 // Kapanmış dönemin parmak izi: kilit tarihi ve öncesindeki her para satırı (tutar, yön, yol, tarih, cari/kalem bağı) ve
 // o dönemde cariye borç yazan kartlar. Kilit altındaki tek bir satır değişirse, silinirse ya da eklenirse iz değişir.
 const LOCK_SQL = {
@@ -291,6 +292,12 @@ const LOCK_SQL = {
     requires: ["account_entries.source", "account_entries.source_id", "account_entries.doubtful_skip"],
     since: "2.5.0",
     sql: "SELECT id, source, source_id, doubtful_skip FROM account_entries WHERE (source <> '' OR source_id <> '' OR doubtful_skip <> 0) AND date <= ?1 ORDER BY id",
+  },
+  // 2.5.5 (S-PG-1, S-MMI-2): gl_reason yevmiyenin hesabını (770 / 760 / 770.90 / 611), expense_open_minor düzeltmede karşılığın tutarını belirler. Yalnız dolu satırlar: eski veride satır yok.
+  account_expense_lock: {
+    requires: ["account_entries.gl_reason", "account_entries.expense_open_minor"],
+    since: "2.5.5",
+    sql: "SELECT id, gl_reason, expense_open_minor FROM account_entries WHERE (gl_reason <> '' OR expense_open_minor >= 0) AND date <= ?1 ORDER BY id",
   },
   // Taksit satırının evrak bağı (101 / 121 ↔ para hesabı; evrağın "cariye işlenmemiş" sayılması) ve açılış alanı (B 519 ↔ para; yüklenen kartın T − P'si).
   plan_entries_bond_lock: { requires: ["plan_entries.cheque_id", "plan_entries.opening"], since: "2.5.0", sql: "SELECT id, cheque_id, opening FROM plan_entries WHERE (cheque_id <> '' OR opening <> 0) AND date <= ?1 ORDER BY id" },

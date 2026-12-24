@@ -37,6 +37,7 @@ import { fromYear } from "../lib/text-case.mjs";
 import { DOUBTFUL_REASONS, DOUBTFUL_STATUS_LABELS } from "../lib/doubtful-gl.mjs";
 import { NO_GROUP, accountGroupIndex, groupChoice, groupTreeOf, matchesGroup } from "../lib/account-groups.mjs";
 import { COLLECTION_LABELS, COLLECTION_WAYS } from "../lib/account-collections.mjs";
+import { expenseGl } from "../lib/expense-pairs.mjs";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const validDate = value => {
@@ -2561,12 +2562,12 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       id: "gider-raporu",
       group: "Fatura",
       title: "Gider Raporu (Türüne Göre)",
-      description: "Hizmet ve gider alış faturalarının gider türüne (kira, elektrik, internet, danışmanlık, demirbaş…) ve aya göre KDV hariç toplamı.",
+      description: "Hizmet ve gider alış faturalarının ve gider ödemelerinin gider türüne (kira, elektrik, internet, danışmanlık, demirbaş…) ve aya göre KDV hariç toplamı.",
       params: ["range"],
       preset: "thisYear",
       build(query) {
         const range = rangeOf(query, "thisYear");
-        const EXPENSE = { rent: "Kira", utilities: "Elektrik, Su ve Doğalgaz", telecom: "İnternet ve Telefon", office: "Kırtasiye ve Ofis Malzemesi", fuel: "Yakıt ve Ulaşım", repair: "Bakım ve Onarım", advisory: "Danışmanlık, Muhasebe ve Hukuk", food: "Yemek ve İkram", insurance: "Sigorta", software: "Yazılım ve Abonelik", cleaning: "Temizlik ve Güvenlik", marketing: "Reklam ve Pazarlama", freight: "Nakliye ve Kargo", asset: "Demirbaş (Bilgisayar, Mobilya, Cihaz)", bank: "Banka Masrafları", commission: "POS ve Ödeme Kuruluşu Komisyonları", other: "Diğer Giderler" };
+        const EXPENSE = { rent: "Kira", salary: "Maaş ve Personel", utilities: "Elektrik, Su ve Doğalgaz", telecom: "İnternet ve Telefon", office: "Kırtasiye ve Ofis Malzemesi", fuel: "Yakıt ve Ulaşım", repair: "Bakım ve Onarım", advisory: "Danışmanlık, Muhasebe ve Hukuk", food: "Yemek ve İkram", insurance: "Sigorta", software: "Yazılım ve Abonelik", cleaning: "Temizlik ve Güvenlik", marketing: "Reklam ve Pazarlama", freight: "Nakliye ve Kargo", asset: "Demirbaş (Bilgisayar, Mobilya, Cihaz)", bank: "Banka Masrafları", commission: "POS ve Ödeme Kuruluşu Komisyonları", other: "Diğer Giderler" };
         // v2.1.0 (R2): gruplama l.expense_code ile ("GROUP BY code" takma ad yerine invoice_lines.code kolonunu alıyor, bütün türler tek satırda
         // birleşiyordu); KDV'li banka masrafı ve komisyon faturasının türleri adıyla.
         const list = store.all(
@@ -2576,12 +2577,31 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
            WHERE l.goods = 0 AND (? = '' OR i.issue_date >= ?) AND (? = '' OR i.issue_date <= ?) GROUP BY month, l.expense_code ORDER BY month, net DESC`,
           range.from, range.from, range.to, range.to,
         );
+        // 2.5.5 (S-PG-1): Gider Ödemesi'nin karşılığı (cari satırı, source 'expense') ödemenin tarihiyle, ay + tür + hesapla faturaların satırına eklenir; Belge yalnız faturayı, Gider Ödemesi
+        // yalnız ödemeyi sayar; KDV'si yoktur.
+        const keyOf = row => `${row.month}|${row.code || "other"}|${row.account || ""}`;
+        const byKey = new Map(list.map(row => [keyOf(row), row]));
+        for (const row of store.all(
+          `SELECT substr(e.date, 1, 7) AS month, e.gl_reason AS code, SUM(CAST(ROUND(e.amount * 100) AS INTEGER)) AS minor, COUNT(*) AS payments FROM account_entries e
+           WHERE e.source = 'expense' AND (? = '' OR e.date >= ?) AND (? = '' OR e.date <= ?) GROUP BY month, e.gl_reason`,
+          range.from, range.from, range.to, range.to,
+        )) {
+          const own = { month: row.month, code: row.code, account: expenseGl(row.code).account, net: 0, vat: 0, count: 0 };
+          const target = byKey.get(keyOf(own)) || own;
+          if (target === own) {
+            list.push(own);
+            byKey.set(keyOf(own), own);
+          }
+          target.net = roundMoney(target.net + row.minor / 100);
+          target.payments = (target.payments || 0) + row.payments;
+        }
+        list.sort((a, b) => (a.month === b.month ? b.net - a.net : a.month < b.month ? -1 : 1));
         const total = roundMoney(list.reduce((sum, row) => sum + row.net, 0));
         return {
           subtitle: rangeText(range),
-          headers: ["Ay", "Gider Türü", "Hesap", "Belge", "Tutar (KDV Hariç)", "KDV", "Pay"],
-          types: ["", "", "", "number", "money", "money", ""],
-          rows: list.map(row => [monthLabel(row.month), EXPENSE[row.code] || "Diğer Giderler", row.account, String(row.count), money(roundMoney(row.net)), money(roundMoney(row.vat)), percent(row.net, total)]),
+          headers: ["Ay", "Gider Türü", "Hesap", "Belge", "Gider Ödemesi", "Tutar (KDV Hariç)", "KDV", "Pay"],
+          types: ["", "", "", "number", "number", "money", "money", ""],
+          rows: list.map(row => [monthLabel(row.month), EXPENSE[row.code] || "Diğer Giderler", row.account, String(row.count), String(row.payments || 0), money(roundMoney(row.net)), money(roundMoney(row.vat)), percent(row.net, total)]),
           summary: [["Toplam Gider", money(total)]],
         };
       },
