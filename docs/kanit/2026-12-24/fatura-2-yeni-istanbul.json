@@ -1,0 +1,32 @@
+{
+  "ad": "fatura-2-yeni-istanbul",
+  "komut": "node --test --test-reporter=tap test/degersiz-kdv-hesap-255.test.mjs test/degersiz-kdv-payi-255.test.mjs test/degersiz-kdv-payi-devir-255.test.mjs",
+  "commit": "b06f2c87c6bc7f749afb7d91589b25ca866143d0",
+  "dal": "worktree-agent-a971564e99c374cc0",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T14:33:02.304Z",
+  "sure_sn": 18.8,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 53,
+    "gecen": 53,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/fatura-2/kanit/2026-12-24/fatura-2-yeni-istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a971564e99c374cc0",
+  "ham_cikti_sha256": "a55d6e575ea999927e8666ccdfb9514ac5aa8918e7009d124d98802407afc42b",
+  "ham_cikti_bayt": 14355
+}
