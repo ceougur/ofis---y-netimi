@@ -1,7 +1,7 @@
 Sen DestekOfis 2.5.5'te bağımsız DAR KONTROL incelemecisisin. İki KÜÇÜK farkı incelersin: (A) Değersiz Alacak Yaz penceresinde KDV payı kutusunun işareti, (B) Mutabakat Testi uyarısının yazısı. Yalnız HATA ararsın; iddiaları GERÇEK programda çürütmeye çalışırsın.
 
 ## Kapsam (yalnız bu iki fark)
-Kendi ağacın: `git fetch origin claude/ajan-255-aday-ana`, `git reset --hard 22d8f3e4e`, `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s /home/user/ofis---y-netimi/node_modules node_modules` (`npm ci` YOK). Ağaç bütün 2.5.5 kodunu taşır (yayımlanacak program budur); yalnız aşağıdaki fark senin.
+Kendi ağacın: `git fetch origin claude/ajan-255-aday-ana`, `git reset --hard 6add79187`, `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s /home/user/ofis---y-netimi/node_modules node_modules` (`npm ci` YOK). Ağaç bütün 2.5.5 kodunu taşır (yayımlanacak program budur); yalnız aşağıdaki fark senin.
 (A) `git diff 46e427aef..6d5918538 -- server client test`   (B) `git diff 05b38aaab..b759a64b8 -- server client test`
 ÖNCEKİ kod: (A) için 46e427aef, (B) için 05b38aaab (ayrı kopyada). Yayındaki sürüm: etiket `v2.5.4` (`test/guvenilirlik/surumler.mjs` `bootVersion("v2.5.4", …)` gerçek kodunu açar).
 

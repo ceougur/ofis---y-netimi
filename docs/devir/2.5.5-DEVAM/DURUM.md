@@ -1,26 +1,27 @@
-# 2.5.5 — KALDIĞIM YER (ana oturum; 18:48 UTC 24.12.2026; her iş sınırında yenilenir, eskisi silinir)
+# 2.5.5 — KALDIĞIM YER (ana oturum; 19:14 UTC 24.12.2026; her iş sınırında yenilenir, eskisi silinir)
 
-Önce: `docs/devir/2.5.5-IS-LISTESI.md` A tablosu ve en alttaki D kayıtları (BM-255-UC-SAAT, -KART-MAHSUP, -KAPALI-KART, -H34-H35-2, -DK-SON-5, -SORU-YANIT-13, -KUTU-BIRLESTI, -KABUL-A9-2). Son aday kapısının sırası: `SON-ADAY.md`.
+Önce: `docs/devir/2.5.5-IS-LISTESI.md` A tablosu ve en alttaki D kayıtları (BM-255-BELGE-PARA, -GOZ-METIN-4, -KAPI-GOZ, -KB-3, -KAHIN-SURUCU, -KART-GERI-YUKLE, -TAM-TEST-3, -KABUL-A9-3). Son aday kapısının sırası: `SON-ADAY.md`.
 
 ## Kullanıcının süren sözü
-- 18:05:29 UTC, AYNEN: "3 saat yeni ajan başlatma" → **21:05:29 UTC'ye kadar yeni ajan / iş akışı YOK** (zamanlayıcı 21:06'da haber verir). Çalışan TEK ajan `kb-3`tür, sürer.
-- Bekleyen karar sorusu YOK (S-255-36 = A yanıtlandı ve birleşti). İki yayın metnini GitHub'da yapıştırması duruyor (görev #130).
+- 18:05:29 UTC, AYNEN: "3 saat yeni ajan başlatma" → **21:05:29 UTC'ye kadar yeni ajan / iş akışı YOK** (zamanlayıcı 21:06'da haber verir). Çalışan ajan YOK.
+- Bekleyen karar sorusu YOK. İki yayın metnini GitHub'da yapıştırması duruyor (görev #130).
+- 19:00, ajanın süresini sordu: bundan sonra ana yanıtı hazır olup yalnız koşu sırası bekleyen ajan KESİLİR, kalan koşuyu ana oturum yapar.
 
-## BİRLEŞİK AĞAÇ
-`/root/destek-ortam/ana-yk/aday9-255` = dal **claude/ajan-255-aday-ana** (**fd4c21a56**): `t255-birlesim-7` + S-255-33 + KDV payı (46e427aef) ve kutusu (6d5918538) + uyarı yazısı (b759a64b8) + `para-2` + `para-3` + kart düzeltmeleri (kart-ana) + ZEMİN-2 + kılavuz (sürüm 2.5.5). İki küçük özel madde YALNIZ yerelde (`ana-yk/yerel9`; gönderilmez, son birleşimde genel iletiyle).
+## AĞAÇLAR (`/root/destek-ortam/ana-yk/`)
+- `aday9-255` = BİRLEŞİK AĞAÇ, dal claude/ajan-255-aday-ana, uç **6add79187** (kod fd4c21a56 + belgeler, kılavuz PDF'i, bir test beklentisi).
+- `kahin-255` = 22d8f3e4e + iki kâhinin son bakımı + sürücünün Gider Ödemesi adımları, dal claude/ajan-255-kahin-ana (1c908a8d4). Farklar işlenince `aday9`a birleşir (program kodu değişmez).
+- `yerel9` yalnız yerel (gönderilmez).
 
 ## Süren
 | İş | Nerede | Bitince |
 |---|---|---|
-| Tam `npm test` (birleşik ağacın 18:28 hâli + iki yerel madde = yerel fc70db6ae, UTC) | görev btz4f6stw; `/root/destek-ortam/ana-yk/para254-tmp/kapi/a9-tam/ozet-a9-tam.txt` | kırmızıların nedeni okunur; bilinen: `mutabakat-yil-donumu` (tohum 88 ile düzeldi, o commit'te yok). Sonra giren farklar (uyarı yazısı, kutu, tohum) kendi testleriyle yeşil |
-| Beklentisi güncellenen beş kabul seti, son ağaçta | görev bpamm3vg0; `255-dalga1/{go,gunluk,fatura}/*.a9b.txt` | hepsi tutmalı |
-| `kb-3` (cari modelinin küçük eki, öz testi koşuyor) | ajan a80e27c944056c2cb; dal claude/ajan-255-kb-3 | ileti saklanır, bağımsızlık taraması, ana oturumun bir koşusu |
-
-- BİTENLER: `para-2`, `para-3` (raporu ana oturum tamamladı), `dk-son-5`, ayrı güvenlik işinin gözü (YÜKSEK yok; değerlendirme özel klasörde bekliyor).
+| Tam `npm test` (fc70db6ae, UTC) | görev btz4f6stw; `ana-yk/para254-tmp/kapi/a9-tam/ozet-a9-tam.txt` | kırmızıların nedeni; tek bilinen: `tyk-kapanis-250` S129 (177509ab7 ile düzeldi) ve `mutabakat-yil-donumu` tohumu (6fbd94fee) |
+| Cari modeli ↔ program, altı parça | görev bymzdylls; `ana-yk/ek-tmp/cari-hepsi-<n>.txt` | farklar sınıfıyla `BILINEN.json`a: KAPANDI'lar çıkar; hatirlatma, k49-08…10 mizanı, gp05 / gp07 kurgusu, k51-05 nedenleriyle girer (D BM-255-KAHIN-SURUCU, -KART-GERI-YUKLE). Başka fark varsa incelenir |
+| Windows benzetimi (açık dosya taşıma) | görev bvu2s28kn; `ana-yk/ek-tmp/tutamak-a.txt` | açık tutamakla taşınan varsa test / kod düzeltilir (ders 48) |
 
 ## Sırayla
-1. Belge: sürüm belgesi ve kılavuza `taslak/PARA-BELGE.md` satırları (örnekler iki sürümde yürütüldü, `255-ara1/belge-ornek2.mjs`: 900 / 100 → 800; 600'lük kartın 300'ü ödenmiş, yeni 600'lük fatura → sınır 600, önceden 300; Mahsup Et 110 → 590) ve bilinen sınırlar (H34, KDV payının susması, bölünmemiş kalan). KDV maddesi kılavuza GİRMEZ (kullanıcı).
-2. Gözlerin görev metinleri 21:06'ya kadar hazırlanır: `dk-para2`, `dk-para3` (hesap, ekran; kart-ana, bölünmemiş kalan, kapalı kart cümlesi dahil), iki küçük fark (uyarı yazısı b759a64b8, kutu 6d5918538). Taban `t255-birlesim-6` (59d5c7281), baş = birleşik ağaç.
-3. Güvenlik işinin iki orta ve üç düşük notu değerlendirilir (özel klasör).
-4. 21:06'dan sonra gözler; bulgular ana oturumda tek turda, uç durum süzgecinden → son birleşim, etiket `t255-birlesim-8`.
-5. Kâhin ↔ program, hız (boş makine), PDF, SON-ADAY.md §4'ten sonrası.
+1. Üstteki üç koşu okunur. Cari modeli İstanbul saatinde ve mutasyonla (`cari-parca.sh`, `cari-kos.sh`); muhasebe sürücüsü (`surucu-kos.sh`) ve `test:kahin-defter`; hepsi temizse `kahin-255` → `aday9-255`.
+2. Tam test bitince HIZ (boş makine): `255-ara1/hiz/hiz-255.sh <aday9-255> son1`; gözlerden (21:06) ÖNCE bitmeli.
+3. Metin denetimi yeniden (`npm run test:kilavuz-metin`; tek eksik başlık listeye eklendi).
+4. 21:06'dan sonra DÖRT göz (`dk-para2`, `dk-para3-hesap`, `dk-para3-ekran`, `dk-son-6`): metinler `<ad>-istem.txt`, üreten `dk-para-uret-2.py <commit>` — başlatmadan önce birleşik ağacın SON commit'iyle yeniden üretilir ve gönderilir. Ayrıca güvenlik işinin küçük son kontrolü (metni özel klasörde yazılacak).
+5. Bulgular ana oturumda tek turda, uç durum süzgecinden → son birleşim, etiket `t255-birlesim-8` → SON-ADAY.md §4'ten sonrası. Ekran testi listesi hazır: `yedek-ana/255-kapi/ci-e2e.tsv` (172 adım).
