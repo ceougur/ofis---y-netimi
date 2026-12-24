@@ -545,7 +545,7 @@ export function collectHistory(store, input, K) {
   for (const [id, given] of input.batchInputs(K, { history: "all" })) {
     const lines = given.lines.filter(line => line.date <= K && !(line.origin === "plan" && line.kind === "plan"));
     // Önceki devri geçmişsiz (2.5.4 ve öncesi) olan caride eski yıl satırları özet satırlardır: geçmiş yazılmaz, o carinin sayıları önceki sürümdeki yoldan sürer.
-    if (!lines.length || given.lines.some(line => isDevirLine(line) || line.devirCard)) continue;
+    if (!given.lines.some(line => line.date <= K) || given.lines.some(line => isDevirLine(line) || line.devirCard)) continue;
     const old = before.get(id);
     const invoices = given.invoices.filter(invoice => !later.has(invoice.id) && (invoice.status === "issued" || invoice.keptSplits));
     const indexOf = new Map(lines.map((line, index) => [line.id, index]));
@@ -596,7 +596,7 @@ function pictureGap(a, b) {
  * Devrin yeni yıl işleminde, açılışlar yazıldıktan SONRA (collected: collectHistory'nin budamadan önce topladığı). Cari başına TEK satır; önceki devrin satırı budamada silinmiştir.
  * queue: { buildObligations, devirSideOf, nettedAt, openCardPieces } (lib/obligation-queue.mjs), input: yeni yıl kopyasının createObligationInput örneği. Dönüş: { satir, isaretli, nedenler: { alan: adet } }.
  */
-export function writeHistory(store, { input, queue }, { K, runId, at, collected, debug = null }) {
+export function writeHistory(store, { input, queue }, { K, runId, at, collected }) {
   const year = K.slice(0, 4);
   const insert = store.db.prepare("INSERT INTO devir_history (account_id, year, run_id, data, created_at) VALUES (?, ?, ?, ?, ?)");
   const next = new Date(Date.parse(`${K}T00:00:00Z`) + DAY).toISOString().slice(0, 10);
@@ -661,7 +661,6 @@ export function writeHistory(store, { input, queue }, { K, runId, at, collected,
     if (needed) {
       flagged += 1;
       reasons[reason] = (reasons[reason] || 0) + 1;
-      debug?.(id, reason, base, closures, merged);
     }
     insert.run(id, year, runId, encodeHistory({ needed, summary, body: own.body }), at);
     count += 1;

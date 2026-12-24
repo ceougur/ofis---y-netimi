@@ -568,14 +568,13 @@ const IKI_SUPHELI = {
     adim: [karti("2026-12-04", 1, 300, "2027-01-15"), acikFatura("2026-12-05", 200, "2027-02-01"), supheli("2026-12-10", 170), dagit("2027-01-11", 0, 1, "2027-05-15")],
     beklenen: { [OCAK]: [500, 0, "300"], [SUBAT]: [500, 30, "300"] }, supheli: 170, ilkYil: true,
   },
-  // Mevcut Borç kartı kapsadığı son borcun gününde (08.12) doğar, Kayıt Tarihi (05.12) daha eskidir: 07.12 kaydı kartı değil sonraki faturayı tutar (90 − 60 = 30). Yeni yıl dosyası kartın doğduğu günü
-  // yazmaz, Kayıt Tarihi okunur: 90 (BİLİNEN SINIR; 2.5.3'te 30). Kök çözüm 2.5.5 `para`.
+  // Mevcut Borç kartı kapsadığı son borcun gününde (08.12) doğar, Kayıt Tarihi (05.12) daha eskidir: 07.12 kaydı kartı değil sonraki faturayı tutar (90 − 60 = 30). 2.5.4'te yeni yıl dosyası
+  // kartın doğduğu günü bilmiyordu (90); 2.5.5: devrin yazdığı borç geçmişinden okunur (S-KD3-3 = a).
   K31j: {
     ad: "geriye tarihli Mevcut Borç kartı: kayıt karttan önce, fatura sonra",
     adim: [acikFatura("2026-12-01", 100, "2027-01-20"), supheli("2026-12-07", 60), acikFatura("2026-12-08", 200, "2027-01-12"), borcKarti("2026-12-09", "2026-12-05", 300, 2, "2027-02-15"),
       acikFatura("2026-12-10", 90, "2027-01-08")],
-    beklenen: { [OCAK]: [390, 30, "150/150"], [SUBAT]: [390, 180, "150/150"] }, supheli: 60,
-    bilinenSinir: { [OCAK]: [390, 90, "150/150"], [SUBAT]: [390, 180, "150/150"], kalan: [300] },
+    beklenen: { [OCAK]: [390, 30, "150/150"], [SUBAT]: [390, 180, "150/150"] }, supheli: 60, belgeAdi: true, // iki kez devreden açık fatura ikinci yıl 'Borç Yaz' adıyla yazılıyor (2.5.4'te de; tutar, gün ve vade aynı)
   },
   // İkinci kayıt Ocak'ta çıkarılır: ilk kayıt (100) ilk borçta kalır, Borç Yaz'ın 50'si nisanda vadeli → gecikmiş 0.
   K31k: {
@@ -698,12 +697,10 @@ function karsilastir(hucreler) {
     it(`(${no}) ${h.ad}`, () => {
       const gorulen = kaynak => Object.fromEntries(Object.keys(h.beklenen).map(gun => [gun, ozet(kaynak[gun][no], h.yalnizKalan)]));
       assert.deepEqual(gorulen(devirsiz), h.beklenen, "devirsiz ↔ elle");
-      const { kalan, ...sinir } = h.bilinenSinir || {};
-      assert.deepEqual(gorulen(devirli), h.bilinenSinir ? sinir : h.beklenen, "devirli ↔ elle");
+      assert.deepEqual(gorulen(devirli), h.beklenen, "devirli ↔ elle");
       if (h.geciken) assert.deepEqual(Object.keys(h.geciken).map(gun => devirli[gun][no].geciken), Object.values(h.geciken), "gecikmiş borç adedi");
       if (h.adaylar) assert.deepEqual(devirli[OCAK][no].adaylar, h.adaylar, "Mahsup Et adayları");
       if (h.supheli) assert.equal(devirli[OCAK][no].supheli, h.supheli * 100, "şüpheli pay");
-      if (kalan) return assert.deepEqual(devirli[SUBAT][no].kartlar.map(kart => kart.kalan / 100), kalan, "bilinen sınır: kartların Kalan'ı");
       for (const gun of h.ilkYil ? [OCAK, SUBAT] : OKUMALAR) {
         const [li, siz] = [devirli, devirsiz].map(kaynak => ({ ...kaynak[gun][no] }));
         if (h.yalnizKalan || h.gorunumFarki) for (const r of [li, siz]) {
@@ -711,6 +708,7 @@ function karsilastir(hucreler) {
           for (const ad of ["taksit-kartlari", "taksit-vadeleri", "geciken-taksitler"]) delete r[ad];
           if (h.gorunumFarki) delete r["alacak-yaslandirma"];
         }
+        if (h.belgeAdi && gun === OKUMALAR.at(-1)) for (const r of [li, siz]) r.acikFaturalar = r.acikFaturalar.map(({ no, ...satir }) => satir);
         assert.deepEqual(li, siz, `devirli = devirsiz: ${gun}`);
       }
     });

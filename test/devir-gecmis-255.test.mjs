@@ -2,12 +2,20 @@
 // Beklenenler ELLE hesaplıdır (iş emrinin tablosu), her hücre iki dosyada koşar ve ikisi de o sayıya eşit olur. Biçim: Gecikmiş 20.01 / 20.02 · kart kalanları taksit taksit (TL).
 // DERS 59 — hangi yanlış kod hangi hücrede kırmızı: tablonun 'Yanlış kod ne verir' sütunu `yanlis` alanındadır; eski kodda okunan sayı da odur.
 import assert from "node:assert/strict";
-import { before, describe, it } from "node:test";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { after, before, describe, it } from "node:test";
 import { DatabaseSync } from "node:sqlite";
 import { bitir, yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
+import { boot } from "./banka-210-ortak.mjs";
+import { liveOf } from "./fixtures/devir-d4c1-ortak.mjs";
+import { islemler, saat } from "./fixtures/para-254-ortak.mjs";
+import { bootVersion, tagsAvailable } from "./guvenilirlik/surumler.mjs";
+import { removeTestDir } from "./helpers.mjs";
 import { __devirUygulamaTest } from "../server/routes/devir.mjs";
 import {
-  OCAK, SON_GUN, SUBAT, borcKarti, borcYaz, cek, dagit, devret, fatura, faturaya, iade, karsiliksiz, kart, karttan, kos, once, ozet, parcaliFatura, sorgu, supheli, supheliyiCoz, tahsilat, taksitIadesi, taksite, taksitliFatura,
+  DEVIR_GUNU, OCAK, SON_GUN, SUBAT, borcKarti, borcYaz, cek, dagit, devret, fatura, faturaya, gorunum, iade, karsiliksiz, kart, kartiKapat, karttan, kos, once, ozet, parcaliFatura, sorgu, supheli, supheliyiCoz, tahsilat, taksitIadesi, taksite, taksitliFatura,
 } from "./fixtures/ikiz-255-ortak.mjs";
 
 const P01 = [kart("01.12", 3, 300, "01.02"), taksite("10.12", 0, 3, 300)];
@@ -219,4 +227,99 @@ describe("2.5.5 para-1 — kilidin kestiği bağlı tahsilat (S-255-7)", () => {
       if (no === "P25b") assert.match(r.ek[0].ileti, /Tutarı 600,00 TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın\./);
     });
   }
+});
+
+// P27 / P28 — 2.5.4'ün GERÇEK koduyla devredilmiş ve Ocak'ı kilitlenmiş dosya bu kodla açılır: geçmişi yoktur, listeler o sürümdeki gibi kalır; yalnız kapatılmış kartının şüpheli payı yanlış borçta duran
+// müşteri (3.0b) düzelir. Yanlış kod: sayıyı kendiliğinden değiştiren. Devri Yenile'den sonra hepsi ikizi gibidir; cari başına tek geçmiş satırı (eski çalışmanınkini bırakan kod: 2).
+const ESKI = "v2.5.4";
+const P49_ADIM = [fatura("01.12", 400, "10.06"), supheli("02.12", 400), kart("05.12", 1, 300, "10.01"), supheli("10.12", 150), kartiKapat("15.12", 0)];
+const ESKI_DOSYA = {
+  ...Object.fromEntries(["P01", "P05", "P06", "P07", "P08", "P10", "P12", "P17", "P21", "P22"].map(no => [no, HUCRELER[no]])),
+  P48: { adim: [kart("01.12", 1, 100, "12.12"), supheli("02.12", 100), kart("05.12", 1, 300, "10.01"), supheli("10.12", 150), kartiKapat("15.12", 1), dagit("08.01", 0, 1, "10.06")], beklenen: [150, 150] },
+  P49: { adim: P49_ADIM, beklenen: [150, 150] },
+};
+const P49B = { P49b: { adim: [...P49_ADIM, faturaya("12.01", 0, 300)], beklenen: [150, 150] } };
+describe(`2.5.5 para-1 — ${ESKI} ile devredilmiş dosya`, { skip: tagsAvailable([ESKI]) ? false : `${ESKI} etiketi yok` }, () => {
+  const kokler = [];
+  after(() => { for (const kok of kokler) removeTestDir(kok); });
+  /** Dosyayı eski sürümle üretir (Ocak kilitlenir ve donar), bu kodla açar; ikisinde de okur. sonra: bu kodla ek iş. */
+  async function eskiDosya(hucreler, { sonra = null, kilitle = true } = {}) {
+    const kok = mkdtempSync(path.join(tmpdir(), "para1-eski-"));
+    kokler.push(kok);
+    const dizin = { dataDir: path.join(kok, "data"), backupDir: path.join(kok, "backups") };
+    const O = Object.fromEntries(Object.keys(hucreler).map(no => [no, { ad: `Cari ${no}`, k: [], f: [] }]));
+    const s = saat("2026-09-01");
+    const oku = async (p, api) => {
+      const { checks, ok } = await p.ok("Mutabakat Testi", api.get(p.w("ledger/integrity")));
+      return { gorunum: await gorunum(p, O), hesap: [await p.hesap("120"), await p.hesap("128")], ok, fark: checks.filter(row => row.code === "ledger:rule-diff").map(row => [row.count, row.difference]), kirmizi: checks.filter(row => row.ok === false && row.code !== "ledger:rule-diff").map(row => row.code) };
+    };
+    const sonuc = {};
+    let company = "";
+    const eski = await bootVersion(ESKI, { ...dizin, now: s.now, env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
+    try {
+      const api = await eski.login();
+      company = (await api.post("/api/companies", { name: "Eski Devir" })).data.company.id;
+      sonuc.dosya = liveOf({ server: eski }, company);
+      const p = islemler(api, company);
+      for (const o of Object.values(O)) o.C = await p.cari(o.ad);
+      for (const gun of [...new Set([...Object.values(hucreler).flatMap(h => h.adim.map(([g]) => g)), DEVIR_GUNU])].sort()) {
+        s.gun(gun);
+        for (const once of [true, false]) {
+          if (!once && gun === DEVIR_GUNU) {
+            await devret(api, company);
+            for (const o of Object.values(O)) for (const f of o.f) f.arsiv ||= `arsiv:2026:${f.id}`;
+          }
+          for (const [no, h] of Object.entries(hucreler)) for (const [adimGunu, f, ek] of h.adim) if (adimGunu === gun && Boolean(ek?.once) === once) await f(p, O[no]);
+        }
+      }
+      s.gun("2027-02-02");
+      if (kilitle) await p.kilit("2027-01-31");
+      const donmus = () => sorgu(sonuc.dosya, "SELECT state FROM ledger_snapshot_runs ORDER BY no DESC LIMIT 1")[0]?.state === "done";
+      for (let i = 0; kilitle && i < 200 && !donmus(); i += 1) await new Promise(resolve => { setTimeout(resolve, 100); });
+      assert.ok(!kilitle || donmus(), "ön koşul: Ocak donmuş");
+      s.gun(SUBAT);
+      sonuc.once = await oku(p, api);
+      sonuc.cariler = Object.fromEntries(Object.entries(O).map(([no, o]) => [no, o.C]));
+    } finally {
+      await eski.close();
+    }
+    const side = await boot({ ...dizin, now: s.now });
+    try {
+      const p = islemler(side.api, company);
+      sonuc.simdi = await oku(p, side.api);
+      sonuc.gecmis = sorgu(sonuc.dosya, "SELECT COUNT(*) AS n FROM devir_history")[0].n;
+      if (sonra) sonuc.sonra = await sonra({ side, company, p, oku: () => oku(p, side.api), O });
+    } finally {
+      await side.server.app.close();
+    }
+    return sonuc;
+  }
+  it("(P27, P28) listeler o sürümdekiyle aynı, yalnız P48 ve P49 düzelir; 120, 128 ve Mutabakat aynı, uyarı yok; Devri Yenile'den sonra hepsi ikizi gibi", { timeout: 600_000 }, async () => {
+    const r = await eskiDosya(ESKI_DOSYA, { sonra: async ({ side, company, oku }) => {
+      const son = await bitir(side.api, await yenileBaslat(side.api, company));
+      assert.equal(son.state, "done", JSON.stringify(son.nedenler || []).slice(0, 900));
+      return oku();
+    } });
+    assert.equal(r.gecmis, 0, "geçmiş kendiliğinden yazılmaz");
+    const gecikmis = (kaynak, no) => kaynak.gorunum[no].gecikmis / 100;
+    assert.deepEqual([gecikmis(r.once, "P48"), gecikmis(r.once, "P49"), ozet(r.once.gorunum.P01)], [50, 0, "0 · 0,300,300"], "ön koşul: eski sürümde yanlış");
+    for (const no of Object.keys(ESKI_DOSYA)) {
+      if (["P48", "P49"].includes(no)) assert.equal(gecikmis(r.simdi, no), 150, `${no} düzelir`);
+      else assert.deepEqual(r.simdi.gorunum[no], r.once.gorunum[no], `${no}: ${ESKI}'teki gibi`);
+      assert.equal(r.simdi.gorunum[no].bakiye, r.once.gorunum[no].bakiye, `${no}: bakiye`);
+    }
+    assert.deepEqual([r.simdi.hesap, r.simdi.fark, r.simdi.kirmizi], [r.once.hesap, [], []], "120, 128; Kural Değişikliği Farkı ve kırmızı yok");
+    for (const [no, h] of Object.entries(ESKI_DOSYA)) assert.equal(gecikmis(r.sonra, no), h.beklenen[1], `${no}: Devri Yenile'den sonra ikizi gibi`);
+    assert.equal(ozet(r.sonra.gorunum.P01), "300 · 300,300,0");
+    const satirlar = sorgu(r.dosya, "SELECT account_id AS id, run_id AS run FROM devir_history");
+    assert.deepEqual([new Set(satirlar.map(row => row.id)).size, new Set(satirlar.map(row => row.run)).size], [satirlar.length, 1], "cari başına tek satır, yeni çalışma");
+    assert.deepEqual(Object.keys(ESKI_DOSYA).filter(no => !satirlar.some(row => row.id === r.cariler[no])), [], "her carinin geçmişi var");
+  });
+  it("(P27, ikinci dosya) P49b: 128 300 → 250, 120 100 → 150; kilitli Ocak'ta 50,00 TL'lik uyarı", { timeout: 600_000 }, async () => {
+    const [kilitsiz, r] = [await eskiDosya(P49B, { kilitle: false }), await eskiDosya(P49B)];
+    assert.deepEqual([kilitsiz.once.hesap, kilitsiz.simdi.hesap, kilitsiz.simdi.kirmizi], [[10000, 30000], [15000, 25000], []]);
+    // Donmuş Ocak'ın defteri o sürümün sayısını gösterir; fark uyarı olarak yazılır.
+    assert.deepEqual([r.once.fark, r.simdi.fark.map(([, fark]) => fark), r.simdi.kirmizi, r.simdi.hesap], [[], [50], [], r.once.hesap]);
+    assert.equal(r.simdi.gorunum.P49b.bakiye, r.once.gorunum.P49b.bakiye);
+  });
 });
