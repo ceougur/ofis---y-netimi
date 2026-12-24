@@ -2636,6 +2636,12 @@ class BakimB25(unittest.TestCase):
         r = self.kos(B + O + [o("donem_kilitle", tarih="2026-09-06")] + Z)
         self.assertEqual((self.bakiye(r, "770"), self.bakiye(r, "336|D1"), [(x["k"], x["kalan"]) for x in r["raporlar"]["ak"]]), (200000, 500000, [("fatura:F1", 500000)]))
 
+    def test_gider_devirden_once_yazilan(self):
+        # örnek 2 yıl sınırında: 10.01.2027 ödemesi devirden (K = 31.12) ÖNCE, kilitsiz yazılır → A 8.000 sabit, gider 2.000; devirden sonra bakiye −3.000 + 10.000 − 2.000 = 5.000
+        r = self.kos([self.F("F1", "2026-09-01", 500000, c="D1"), o("alis_faturasi", "2026-09-05", id="A1", cari="D1", fatura_turu="gider", gider_turu="satis", M=800000, K=0),
+                      E._od("O1", "2027-01-10", "D1", 1000000, "Kira"), o("devir", K="2026-12-31", ad="d"), E.MZ("mz", "2027-01-01", "2027-01-31")])
+        self.assertEqual((self.bakiye(r, "770"), self.bakiye(r, "336|D1")), (200000, 500000))
+
     def test_gider_ayni_gun_netlesmesi_kesin(self):
         # alış ödemeyle AYNI gün: satış 5.000 o gün alışla netleşir, geri alınmaz → A 3.000, gider 7.000, bakiye 0
         r = self.kos([self.F("F1", "2026-09-01", 500000, c="D1"), o("alis_faturasi", "2026-09-10", id="A1", cari="D1", fatura_turu="gider", gider_turu="satis", M=800000, K=0),

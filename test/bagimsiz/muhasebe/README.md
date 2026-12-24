@@ -10,13 +10,13 @@ ve çelişirse O geçer. Bölüm bulma: satır numarası değil kural numarası 
 | Konu | Geçerli bölüm | Değiştiren / daraltan |
 |---|---|---|
 | Bağsız ödeme, bağ önceliği, vade sırası (TYK) | Bakım 2 R1, R2; Model kapsamı "Tek Yükümlülük Kuyruğu" | Bakım 8 U3 (hedefi sonra doğan bağ) |
-| Kilitli kapanışın korunması, yazılış kilidi | Bakım 2 R3; bakım 4 Y11 – Y14 | Bakım 5 Z1 – Z4 (devir); bakım 15 İ15-6 – İ15-8; bakım 21 İ21-6 (güncel kilit) |
-| İki yönlü bakiyenin netleşmesi, Açık Faturalar görünümü | Bakım 2 R5 | Bakım 14 İ4 (şüpheli fatura); bakım 18 İ18-2; bakım 22 İ22-5 (devirli) |
+| Kilitli kapanışın korunması, yazılış kilidi | Bakım 2 R3; bakım 4 Y11 – Y14 | Bakım 5 Z1 – Z4 (devir); bakım 15 İ15-6 – İ15-8; bakım 21 İ21-6 (güncel kilit); **bakım 25 İ25-1** (bağın gününden önceki son kilit günü; İ21-6'nın "kapsayınca karar (2)" cümlesi yalnız geri almada) |
+| İki yönlü bakiyenin netleşmesi, Açık Faturalar görünümü | Bakım 2 R5 | Bakım 14 İ4 (şüpheli fatura); bakım 18 İ18-2; bakım 22 İ22-5 (devirli); **bakım 25 İ25-2** (Borç Yaz / Alacak Yaz da faturayı kendiliğinden kapatmaz) |
 | Mahsup Et, açık sınırı | Bakım 21 İ21-7 | Bakım 22 İ22-3, İ22-4 (geri yüklenen); K-D 2 KD2-1, K-D 3 KD3-5, bakım 18 İ18-3 (devir) |
 | Satıştan / alıştan iade ve kart küçülmesi | Bakım 2 R4; bakım 13 Ü1 | Bakım 15 İ15-6; bakım 16 İ16-12, İ16-13; bakım 17 İ17-1 – İ17-3; bakım 19 İ19-6 |
 | **Fatura iptali (ters kayıt)** | **Bakım 23 İ23-1 – İ23-6, İ23-8, İ23-9** | Önceki iz bırakmayan iptal yalnız `yedekten: true` için; kart sonucu bakım 4 Y8, Y9 ve bakım 14 İ2, İ3 aynen; bakım 24 İ24-3 (iptal ayı mahsupluysa SUS = bilinen sınır) |
 | Fatura silme | Bakım 2 R9 | Bakım 23 İ23-7; **bakım 24 İ24-2** (alışta ay = KDV İndirim Dönemi, boşsa belge ayı; İ23-7'nin susması kalktı) |
-| Taksit kartı: Kartı Kapat, kapalı karta tahsilat | Bakım 2 R6; bakım 14 İ8 | K-D 3 KD3-2; bakım 23 İ23-16 (tahsilat reddi) |
+| Taksit kartı: Kartı Kapat, kapalı karta tahsilat | Bakım 2 R6; bakım 14 İ8 | K-D 3 KD3-2; bakım 23 İ23-16 (tahsilat reddi); **bakım 25 İ25-5** (kapalı kartın kalanı devirden sonra) |
 | Mevcut Borcu Taksitlendir kartı | Bakım 13 Ü21; bakım 14 İ1 – İ3 | — |
 | Excel kartı (KG-5), günü ve önceden ödeneni | K-D 2 KD2-4 (Kayıt Tarihi) | Bakım 8 W16'nın yerine geçti; bakım 16 İ16-10, İ16-16; bakım 17 İ17-8; bakım 19 İ19-5; bakım 14 İ9 |
 | Karşılıksız evrak | Bakım 2 R20; bakım 3 T1 – T8 | Bakım 4 Y10 – Y12; bakım 5 Z1, Z2 |
@@ -25,7 +25,7 @@ ve çelişirse O geçer. Bölüm bulma: satır numarası değil kural numarası 
 | **Değersiz Alacak: kısmi yazım, KDV payı** | **Bakım 23 İ23-12** | **Bakım 24 İ24-4** (Mevcut Borç kartının içindeki faturada pay 0) |
 | **Alacak Yaz'ın nedeni (611 / 770.90)** | **Bakım 23 İ23-10** | — |
 | Gider türü ve hesabı | Bakım 2 R17; bakım 13 Ü3 | Bakım 23 İ23-11 (Diğer Giderler → 770; boş tür AÇIK SORU); **bakım 24 İ24-1** (soru kapandı: alan yazılmazsa 770; gerçekten boş tür 770.90, dilde yok) |
-| Gider Ödemesi, Karşılığını Yaz | Bakım 15 İ15-1 | Bakım 23 İ23-14 (kutunun sonradan işaretlenmesi) |
+| Gider Ödemesi, Karşılığını Yaz | Bakım 15 İ15-1 | **Bakım 25 İ25-6** (borç sırası, alınan para, iade borcu, sonradan işaretleme, cari değişimi); bakım 23 İ23-14'ün ölçüsü yerine |
 | Ödeme Hatırlatma, Ödeme Sözü | Bakım 2 R13; bakım 8 W12, W13 | Bakım 9 P1 – P4; K-D KD7 (devir) |
 | Açılış eşleştirme, "Açılış Olabilir" (KG-16) | Bakım 2 R18; bakım 8 W1 – W5 | Bakım 13 Ü16; K-D KD3 (devri durdurur) |
 | Kasa açılışı ve açılıştan önceki hareket | Bakım 2 R8; bakım 3 T9 – T13 | Bakım 4 Y15 – Y18; bakım 5 Z9; bakım 6 X7 – X13; bakım 12 Ş16 |
@@ -39,10 +39,11 @@ ve çelişirse O geçer. Bölüm bulma: satır numarası değil kural numarası 
 | Dönem kilidi, Kilidi Aç | K-D 2 KD2-8; K-D 3 KD3-4 | Bakım 15 İ15-4 |
 | Eski sürümde kilitlenmiş dönem (geçiş günü) | Bakım 8 W15; bakım 13 Ü4 – Ü7 | Bakım 13 Ü17 |
 | Kural Farkı Düzeltme Fişi | Bakım 8 W18; bakım 12 Ş10 | Bakım 13 Ü15; K-D KD4, K-D 2 KD2-2, KD2-3 (devir); bakım 16 İ16-9 (öneri raporu); bakım 17 İ17-12 |
-| **Kural Farkı'nın Bilanço / Gelir Tablosu'ndaki yeri** | **Bakım 23 İ23-15** | — |
+| **Kural Farkı'nın Bilanço / Gelir Tablosu'ndaki yeri** | **Bakım 23 İ23-15** | **Bakım 25 İ25-3** ("Kural Farkı Düzeltildi" bilgi satırı) |
+| **Biten ayın mahsupsuz KDV'si (bilgi satırı)** | Bakım 2 (EK-2 34) | **Bakım 25 İ25-4** (ayın son günü dahil) |
 | Cari türü değişikliği | K-D KD21 | Bakım 16 İ16-17; bakım 17 İ17-5 |
 | Devir: açık kalemler, cari satırı, açılış | Bakım 2 R7, R10 – R12; K-D KD5, KD6, KD11 | K-D 3 KD3-12; bakım 17 İ17-7; bakım 20 İ20-5, İ20-6; bakım 22 İ22-5 |
-| Devir: stok, POS, kredi, evrak, 590 / 591 | K-D KD1, KD2, KD12, KD13; K-D 3 KD3-7, KD3-8 | Bakım 16 İ16-5 – İ16-8; bakım 17 İ17-13; **bakım 24 İ24-5** (fiyatı hiç olmayan ürün) |
+| Devir: stok, POS, kredi, evrak, 590 / 591 | K-D KD1, KD2, KD12, KD13; K-D 3 KD3-7, KD3-8 | Bakım 16 İ16-5 – İ16-8; bakım 17 İ17-13; **bakım 24 İ24-5** (fiyatı hiç olmayan ürün); **bakım 25 İ25-7** (son bilinen birim fiyat) |
 | **İkinci ve üçüncü yıl devri: geçmiş yılların kârı / zararı** | K-D KD2; EK-1 M4, EK-2 26 (R11) | **Bakım 24 İ24-6** (kural aynı; üçüncü yıl, zarar + kâr, sonucu 0 olan yıl) |
 | Devir neden durdu (redler), ikinci devir | K-D 2 KD2-5, KD2-7 | Bakım 16 İ16-1; bakım 20 İ20-3 |
 | Devredilmiş yıla düzeltme, Devri Yenile, Geri Al | K-D KD10, KD23 | Bakım 16 İ16-11; bakım 23 İ23-2 (iptal, "Kod sırasında netleşen") |
@@ -3506,3 +3507,43 @@ Sıra: bu bölüm → elle beklenenler (model değişmeden commit) → model →
 - **İki okumalı alt durum:** ödemeden SONRA tarihli borç zaten yazılmışken geriye tarihli ödeme. (b) o borcu görmez, (c) görür; baştan işaretlenen ile sonradan işaretlenen ayrışır. İki metin de kendi yerinde AYNEN uygulanır, senaryo kurulmaz, sorulur.
 
 Sıra: bu bölüm → elle beklenenler (model değişmeden commit) → model → öz test → mutant → eski kâhin kırmızısı → fark → dizin.
+
+### Kaynaklar ve bağımsızlık (bakım 25)
+- Okunan: `CLAUDE.md` (oturum bağlamında), görev metni, girdi (tamamı), bu README'nin dizini, bakım 24 ve İ15-1, İ21-6, İ22-2, İ22-5, İ23-14, Ü15, W18 satırları, `model.py`, `senaryolar_elle.py`, `test_model.py`, `mutasyon.py`, `uretici.py` (gereken yerleri), bakım 23'ün iki kanıt betiği.
+- Okunmayan: `server/`, `client/`, `bulut/`, `packaging/`, `tools/` (yalnız `kanit.mjs` koşuldu), programın testleri, sürücü, iş listeleri, öbür `docs/devir/**`, `docs/erp/BILANCO.md`, öbür kâhinler. Program koşulmadı.
+
+### Kod sırasında netleşen (bakım 25; tablo değiştirilmedi)
+- **İ25-6, netleşmenin geri alınması:** yorumdaki "ödemeye ayrılır ve kuyruk yeniden oynatılır" uygulanmadı. Serbest kalan satış kendi gününde başka bir borca kayıyor, o borcu kapatmış işaretsiz ödeme avansa dönüyor ve A şişiyordu (tohum 3: dört ödemede A 370,21 – 521,21 TL fazla). Netleşme ödeme GÜNÜNDE yerinde geri alınır: borç ödemeyle kapanır, karşısındaki satış o gün yeniden açılır.
+  Ayrı yazılmış formülle (açık borç + önceki günlerin geri alınabilir netleşmesi, P ile sınırlı) dört tohumun 58 ödemesinde A aynı.
+- **İ25-6, devirden önce yazılan Ocak ödemesi:** A kayıtta sabit olduğundan kilitsiz ölçülen A devirden sonra da kalır. Rastgele üreticinin devirsiz eşi kilidi ödemeden önceye koyar, aynı yazılışı anlatamaz (tohum 2: 8.121,02 ↔ 909,10 TL). Üretici bu sınıfı artık üretmez; elle test `test_gider_devirden_once_yazilan`.
+- **İ25-2:** s26a / s26b'nin Açık Faturalar satırı da değişti (75.000 → 80.000; Alacak Yaz 5.000 satışı artık kapatmaz). Girdinin etkilenen listesinde yoktu, modelin ilk koşusunda görüldü; beklenen kuraldan elle yeniden yazıldı.
+- **İ25-4:** ay sonu günlü öbür tablolar: s12, s16, s20, s22 (yalnız bilgi satırı).
+
+### Senaryolar (bakım 25) ve ders 59 — "hangi yanlış kod bu testi geçerdi?" (ayrıntı senaryo yorumlarında)
+| Senaryo | Konu | Eş | Yakalanan yanlış kod |
+|---|---|---|---|
+| s160i / s160id / s160y | kilit yalnız ileri / devirle ileri / geri sonra ileri | s160id devirli | güncel kilit (408); K'yi tek sınır yapan (408); geri almada eski günü silmeyen (280) |
+| s67 | son kilit bağın gününü de kapsar | — | güncel kilit (g2c 10.000) |
+| s239 / s239d, s159, s26a, s26b | Açık Faturalar'da Borç Yaz / Alacak Yaz | s239d devirsiz | yalnız fatura ↔ fatura ayıran; artan Alacak Yaz'ı devirde avansla birleştiren |
+| s30, s49, s229 | Kural Farkı Düzeltildi | — | fişin varlığına ya da tarihine bakmadan yazan |
+| s01, s02, s04, s06, s220 | ay sonu günlü tablo | — | `<` ile karşılaştıran |
+| s127 | kapalı kartın kalanı | — | boş liste; iptalle kapanan karta da kalan yazan |
+| s150 | bilinen birim fiyat | — | uyarı veren; eksi miktarı fiyatla çarpan |
+| gp06 | örnek 1 | — | kuyruğu en eskiden kapatan (Alacak Yaz her ay yeniden ölçülür) |
+| gp07 | örnek 2 (baştan ve sonradan) | — | netleşmiş hâliyle ölçen (gider 7.000) |
+| gp08 | örnek 3 (bağsız ve bağlı tahsilat) | — | serbest kalan tahsilatı alınan para sayan (gider 12.000) |
+| gp09 | örnek 4 | — | yalnız kapanmayan kısmı sayan (6.000) |
+| gp10 | örnek 5 + ödemeden önce de alınan para | — | alınanın tamamını katan (9.000) ya da hiç katmayan (2.000) |
+| gp11 | örnek 6 | — | başka ödemenin kapattığı borcu geri açan (gider 2.000) |
+| gp12 / gp12d | alınan para devirden geçer | gp12d devirsiz | devir satırını tümüyle borç (gider 0) ya da tümüyle alınan para (20.000) sayan |
+
+### SÜRÜCÜ İÇİN (bakım 25)
+- Yeni işlem türü, rapor adı ve red kodu YOK. Yeni `bilgi` değeri: `KURAL_FARKI_DUZELTILDI` ("Kural Farkı Düzeltildi (Fiş <numara>)"; ay ve fiş numarası taşımaz).
+- `duzenle {gider_odemesi: true}` artık ödemenin kalanı olmasa da kabul (gp09); `duzenle {cari}` işaretli ödemede açık borca giden kısım varken de kabul (yalnız birim testi).
+- Devir eşi olan senaryolar: s160i ↔ s160id, s239d ↔ s239, gp12d ↔ gp12; hepsinde tek devir, K 31.12.2026.
+
+### KULLANICIYA SORULMALI / DENENMEYEN / BİLİNEN SINIRLAR (bakım 25)
+- **KULLANICIYA SORULMALI 1 — geriye tarihli ödeme.** 20.10'da 2.000 TL alış yazılmış; sonra 16.10 tarihli 10.000 TL Gider Ödemesi giriliyor. (A) baştan işaretlenirse gider 10.000, alış açık kalır; işaretsiz girilip sonra işaretlenirse gider 8.000, alış kapanır (girdi (b) ve (c) harfiyen; kâhin bugün böyle). (B) iki yolda da sonradan işaretleme ölçüsü: gider 8.000. Öneri B: aynı iş iki yolda aynı sonucu verir.
+- **KULLANICIYA SORULMALI 2 — yıl sınırındaki netleşme.** Örnek 2'nin satışı (5.000) ve alışı (8.000) 2026'da, 10.000 TL işaretli ödeme 10.01.2027'de. (A) kilitli / devredilmiş yılın netleşmesi korunur: gider 7.000, bakiye 0 (kâhin bugün böyle; karar (3)). (B) ödeme kilitli netleşmeyi de geri alır: gider 2.000, müşteri bize 5.000 borçlu. Öneri A. Ödeme devirden / kilitten önce yazılmışsa iki okumada da 2.000.
+- **DENENMEYEN:** aynı caride şüpheli kayıt + Gider Ödemesi (kâhin susar, KS35-5); devirden gelen net satırda alınan para ile Alacak Yaz karışıkken işaretsiz ödeme (susar); yeni yılda fiyatsız girişle artıya dönen ürünün değeri (İ25-7) yalnız koddan okunur, senaryosu yok.
+- **BİLİNEN SINIR:** kapalı kartın kalanı K'den önce kısmen ödenmişse yeni yılda kart satırının tutarı kalan kadardır (devirsizde ilk tutar) — açık kartlarda da böyle.

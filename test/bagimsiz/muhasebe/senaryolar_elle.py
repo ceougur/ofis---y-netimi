@@ -7415,8 +7415,9 @@ S("gp07-b25-gider-onceki-netlesme", _KGP + ["S95 = A", "örnek 2"], [
 # Ders 59: borcu netleşmeden sonraki hâliyle ölçen kod gider 7.000 / bakiye 0 verir; A'yı 8.000 ölçüp kuyruğu yeniden oynatmayan kod satış yerine ödeme avansı gösterir (ak1).
 
 S("gp08-b25-gider-iade-borcu", _KGP + ["örnek 3"], [
-    o("satis_faturasi", "2026-09-01", id="F1", cari="D1", M=1000000, K=0), _th("P1", "2026-09-02", "D1", 1000000), o("satis_iade_faturasi", "2026-09-05", id="I1", cari="D1", M=1000000, K=0, asil_fatura="F1"),
-    o("satis_faturasi", "2026-09-01", id="F2", cari="T2", M=1000000, K=0), _th("P2", "2026-09-02", "T2", 1000000, fatura="F2"),
+    o("satis_faturasi", "2026-09-01", id="F1", cari="D1", M=1000000, K=0), o("satis_faturasi", "2026-09-01", id="F2", cari="T2", M=1000000, K=0),
+    _th("P1", "2026-09-02", "D1", 1000000), _th("P2", "2026-09-02", "T2", 1000000, fatura="F2"),
+    o("satis_iade_faturasi", "2026-09-05", id="I1", cari="D1", M=1000000, K=0, asil_fatura="F1"),
     o("satis_iade_faturasi", "2026-09-05", id="I2", cari="T2", M=1000000, K=0, asil_fatura="F2"),
     _od("O1", "2026-09-10", "D1", 1200000, "Reklam ve Pazarlama"), _od("O2", "2026-09-10", "T2", 1200000, "Kira"),
     MZ("mz", "2026-01-01", "2026-09-30"), R("ak1", "acik_kalemler", cari="D1", tarih="2026-09-30"), R("ak2", "acik_kalemler", cari="T2", tarih="2026-09-30"),
