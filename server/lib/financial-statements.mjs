@@ -374,9 +374,9 @@ export function postedCorrectionsAt(store, date) {
  * okuduğu hesaplar (Gelir Tablosu 6 / 7 ve 153). Planın girdisi anahtar başına tek "madde": plan toplamları (yıl, hesap, alt) bazında delta toplamıdır; madde ayrımı yalnız alt defter
  * dışlamasında kullanılır ve o yalnız bir alt defter anahtarının birikimli farkı ≠ 0 iken başlar → o durumda KALAN ≠ 0 kesin, ayrıntı madde düzeyi ister (yavaş yol) → exact: false (çağıran
  * ham farkı yazar). Etkin fiş yoksa null (davranış eski).
- * day (2.5.5): kilit ve kapsam yokken eşleme yılının günü (tablo günü). Dönüş: { exact, corrected, vouchers: ["Fiş 2026-000001"], lines: [{ account, sub, debit, credit }], over: [{ year, minor }] }.
+ * Kilit ve kapsam yokken bu işlev kullanılmaz (unlockedCorrection). Dönüş: { exact, corrected, vouchers: ["Fiş 2026-000001"], lines: [{ account, sub, debit, credit }], over: [{ year, minor }] }.
  */
-export function ruleDiffRemainder({ diff, posted, subledger, lock = "", cover = "", day = "", accounts = () => true }) {
+export function ruleDiffRemainder({ diff, posted, subledger, lock = "", cover = "", accounts = () => true }) {
   if (!posted?.active?.length) return null;
   const vouchers = posted.active.map(voucher => voucherNoText(voucher.year, voucher.no));
   const cumulative = new Map();
@@ -387,7 +387,7 @@ export function ruleDiffRemainder({ diff, posted, subledger, lock = "", cover = 
   }
   if ([...cumulative.values()].some(minor => minor !== 0)) return { exact: false, corrected: false, vouchers, lines: [], over: [] };
   const entries = (diff?.balances || []).map((row, index) => ({ id: `rule-diff-key:${index}`, date: "", deltas: [{ year: row.year, account: row.account, sub: row.sub || "", party: row.party || "", minor: row.differenceMinor }] }));
-  const plan = ruleDiffCorrectionPlan({ diff: { entries }, subledger, year: ruleDiffCorrectionYear({ lock, cover, today: day }), postedByYear: posted.byYear });
+  const plan = ruleDiffCorrectionPlan({ diff: { entries }, subledger, year: ruleDiffCorrectionYear({ lock, cover }), postedByYear: posted.byYear });
   const lines = plan.lines.filter(line => accounts(line.account));
   const over = plan.ownYearOver || [];
   return { exact: true, corrected: !lines.length && !over.length, vouchers, lines, over };
@@ -409,13 +409,20 @@ function incomeRuleRows(balances) {
 }
 /**
  * 2.5.5 (S-C6ON-1 = A): KİLİTSİZ dosyada (kapsam yok) tablo gününe kadar yazılmış, ters kaydedilmemiş Kural Farkı Düzeltme Fişi — düzeltecek fark yoktur, fişin tutarı tabloda fazladandır:
- * ayrıntı = boş farkın KALANI (fişin tersi).
+ * ayrıntı = tablonun kapsadığı ([from, to]) etkin fişlerin KENDİ satırlarının tersi, hesap × alt hesap toplamı. Yıla göre eşleme (6 / 7 → 671 / 681) YOK: tablodaki fazlalık fişin yazdığı hesaptadır.
  */
-function unlockedCorrection({ store, ledger, from = "", to, accounts }) {
-  const posted = postedCorrectionsAt(store, to);
-  if (!posted.active.some(voucher => voucher.date >= from)) return null;
-  const correction = ruleDiffRemainder({ diff: { balances: [] }, posted, subledger: subledgerOf(ledger), lock: "", cover: "", day: to, accounts });
-  return correction ? { ...correction, unlocked: true } : null;
+function unlockedCorrection({ store, from = "", to, accounts = () => true }) {
+  const active = postedCorrectionsAt(store, to).active.filter(voucher => voucher.date >= from);
+  if (!active.length) return null;
+  const lines = store
+    .all(
+      `SELECT account, COALESCE(sub, '') AS sub, SUM(credit_minor - debit_minor) AS net FROM ledger_voucher_lines
+       WHERE voucher_id IN (SELECT value FROM json_each(?)) GROUP BY 1, 2 HAVING SUM(credit_minor - debit_minor) <> 0 ORDER BY 1, 2`,
+      JSON.stringify(active.map(voucher => voucher.id)),
+    )
+    .map(row => ({ account: String(row.account), sub: row.sub, debit: Math.max(Number(row.net), 0), credit: Math.max(-Number(row.net), 0) }))
+    .filter(line => accounts(line.account));
+  return { exact: true, corrected: !lines.length, unlocked: true, vouchers: active.map(voucher => voucherNoText(voucher.year, voucher.no)), lines, over: [] };
 }
 
 /** Ham fark satırları + KALAN → Kesin Değil ayrıntısı ve bilgi satırı (Gelir Tablosu ve Bilanço AYNI işlev). */
@@ -543,7 +550,7 @@ export function incomeStatementOf({ store, ledger, from, to, live: ready = null 
       correction = remainderOf(fullRuleDiff(part, [], live, cover), posted);
     } else {
       entries = ledger.book({ from: start, to, live: ready });
-      if (!cover) correction = unlockedCorrection({ store, ledger, from, to, accounts: incomeRuleAccount });
+      if (!cover) correction = unlockedCorrection({ store, from, to, accounts: incomeRuleAccount });
     }
   }
   const valuation = createStockValuation(loadValuationInput(store));
@@ -1024,7 +1031,7 @@ export function balanceSheetOf({ store, ledger, date, checked: ready = null, vat
     const lock = ledger.snapshots?.state?.().lock || "";
     correction = ruleDiffRemainder({ diff: through === cover ? ruleDiff : fullRuleDiff(frozen, sums.outside, live, cover), posted, subledger: subledgerOf(ledger), lock, cover });
   }
-  if (!cover) correction = unlockedCorrection({ store, ledger, to: date });
+  if (!cover) correction = unlockedCorrection({ store, to: date });
   const review = { openingReview: openingReviewCount(store, date), vat: vatFacts ? vatFacts({ live, date }) : null };
   const valuation = createStockValuation(loadValuationInput(store));
   const names = new Map();

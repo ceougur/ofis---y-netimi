@@ -78,6 +78,64 @@ describe("2.5.5 3.6/6 — kilitsiz dosyada etkin Kural Farkı Düzeltme Fişi (v
   }
 });
 
+// 2.5.5 tablo-2 H2: kilitsiz dosyada ayrıntı fişin KENDİ satırlarının tersidir; tablonun yılına göre yeniden eşlenmez. BEKLENENLER ELLE: stok sınıfında fiş 600 −400 / 600.90 +400 /
+// 610 +100 / 610.90 −100 ALACAK-BORÇ yönüyle yazılmıştır (test/c6on-bulgu1 KAHIN); kasa sınıfı yukarıdaki listede. DERS 59: yıla göre eşleyen kod ertesi yılın Bilanço'sunda 671 −500 / 681 +500
+// (kasada 770 satırları düşer) · dönem dışındaki fişi de listeleyen kod Ocak Gelir Tablosu'nda iki fiş adı yazar. Eski kodda (1a52d95f9) kırmızı: 15.01.2027 satırları ve Ocak'ın fiş listesi.
+describe("2.5.5 tablo-2 H2 — kilitsiz dosyada düzeltme fişinin ayrıntısı ertesi yılın tablosunda da fişin kendi satırları", () => {
+  const LINES = {
+    stok: ["600: −400,00 TL", "600 (600.90): 400,00 TL", "610: 100,00 TL", "610 (610.90): −100,00 TL"],
+    kasa: ["500: −5.000,00 TL", "519: 5.000,00 TL", "671: 1.000,00 TL", "681: −1.000,00 TL", "770: 300,00 TL", "770 (770.90): −300,00 TL"],
+  };
+  const sheetReason = async (api, day) => reasonOf(await must(`bilanço ${day}`, api.get(`${FS}/balance-sheet?date=${day}`)));
+  const profitReason = async (api, from, to) => reasonOf(await must(`gelir tablosu ${from}`, api.get(`${FS}/income-statement?from=${from}&to=${to}`)));
+  for (const sinif of Object.keys(LINES)) {
+    it(`${sinif}: 31.12.2026 ve 15.01.2027 aynı satırlar; Ocak'ta neden yok; 2027'nin ikinci fişi yalnız kendi dönemine girer; ters kaydedilince neden kalkar`, { timeout: 300_000 }, async () => {
+      const root = mkdtempSync(path.join(tmpdir(), `t2-h2-${sinif}-`));
+      const dataDir = path.join(root, "data");
+      mkdirSync(dataDir, { recursive: true });
+      writeFileSync(path.join(dataDir, "destekofis.sqlite"), gunzipSync(readFileSync(path.join(DIR, `${sinif}-kilitli.sqlite.gz`))));
+      copyFileSync(path.join(DIR, `${sinif}-kilitli.sirketler.json`), path.join(dataDir, "sirketler.json"));
+      const now = JSON.parse(readFileSync(path.join(DIR, "v249.json"), "utf8")).now;
+      const server = await startTestServer({ dataDir, backupDir: path.join(root, "backups"), now: { time: now, fixed: true } });
+      try {
+        await server.app.ledger.snapshots.runPending();
+        const api = apiOf(await loginAdmin(server));
+        const { voucher } = await correct(api);
+        await eskiSurumKilidi(server.app, "");
+        await waitForFreeze(api.client);
+        assert.equal(server.app.ledger.snapshots.state().coverage, "", "ön koşul: kapsam yok");
+        server.clock.set("2027-01-20T10:00:00+03:00");
+        for (const day of ["2026-12-31", "2027-01-15"]) {
+          const reason = await sheetReason(api, day);
+          assert.deepEqual([reason?.ayrinti, reason?.aciklama], [LINES[sinif], sentence], day);
+        }
+        const own = LINES[sinif].filter(text => /^[67]/.test(text));
+        assert.deepEqual((await profitReason(api, "2026-01-01", "2026-12-31"))?.ayrinti, own);
+        assert.equal(await profitReason(api, "2027-01-01", "2027-01-15"), null, "fiş Ocak döneminin dışında");
+        // İkinci etkin fiş 2027'de (programın fiş servisiyle): 31.12.2026 yalnız ilkini, Ocak yalnız ikincisini, 15.01.2027 Bilanço'su ikisini de yazar.
+        const user = server.app.store.get("SELECT id, username, display_name, role FROM users LIMIT 1");
+        const second = server.app.ledger.vouchers.post(user, { type: "rule-diff-correction", date: "2027-01-05", description: "İkinci düzeltme", source: "Kural Farkı Düzeltme", requestKey: "t2-h2-ikinci-00000001", lines: [{ account: "602", debit: 5000 }, { account: "602", sub: "602.90", credit: 5000 }] });
+        const extra = ["602: −50,00 TL", "602 (602.90): 50,00 TL"];
+        const both = sentence.replace("Fiş 2026-000001", "Fiş 2026-000001, Fiş 2027-000001");
+        const at = async day => {
+          const reason = await sheetReason(api, day);
+          return [[...(reason?.ayrinti || [])].sort(), reason?.aciklama];
+        };
+        assert.deepEqual(await at("2026-12-31"), [[...LINES[sinif]].sort(), sentence], "yalnız 2026'nın fişi");
+        assert.deepEqual(await at("2027-01-15"), [[...LINES[sinif], ...extra].sort(), both]);
+        const january = await profitReason(api, "2027-01-01", "2027-01-15");
+        assert.deepEqual([january?.ayrinti, january?.aciklama], [extra, sentence.replace("2026-000001", "2027-000001")], "Ocak: yalnız kendi fişi");
+        for (const [index, id] of [voucher.id, second.id].entries()) await must("ters kayıt", api.post(`/api/admin/ledger/vouchers/${id}/reverse`, { requestId: `t2-h2-ters-0000000${index}`, date: "2027-01-10" }));
+        assert.deepEqual([await sheetReason(api, "2027-01-15"), await profitReason(api, "2027-01-01", "2027-01-15")], [null, null], "ters kaydedilmiş: neden yok");
+        assert.deepEqual(await at("2026-12-31"), [[...LINES[sinif]].sort(), sentence], "ters kayıttan önceki günün tablosu fişi hâlâ taşır");
+      } finally {
+        await server.close();
+        removeTestDir(root);
+      }
+    });
+  }
+});
+
 describe("2.5.5 3.6/7 — alt defter farkı yüzünden kesin hesaplanamayan kalan", () => {
   it("dönemin kendi ham satırı yok → neden kapsamın 6 / 7 satırlarıyla (120 yazılmaz); fiş ve alt defter farkı yokken eskisi gibi", async () => {
     const rule = { step: 0 };
