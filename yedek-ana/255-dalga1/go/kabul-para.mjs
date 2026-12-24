@@ -400,8 +400,8 @@ await hucre("G3", "'hep işaretli' açılır; işaretsiz kaydedilince kapanır",
   await p.ode(C, 100, "2026-10-17", { expense: false, expenseDefault: false });
   return `${ilk} → ${(await p.kart(C)).expenseDefault || "kapalı"}`;
 });
-await hucre("G4", "gider türü listesi: Maaş ve Personel var; Demirbaş, Banka, POS yok", "15 tür · Maaş ve Personel var · yasak 0 · müşteride 0", async () => {
-  // Fatura listesi (15 + Demirbaş, Banka Masrafları, POS Komisyonları çıkar) + Maaş: Kira … Diğer Giderler = 15 ad (S-PG-1 = A).
+await hucre("G4", "gider türü listesi: Maaş ve Personel var; Demirbaş, Banka, POS yok", "16 tür · Maaş ve Personel var · yasak 0 · müşteride 0", async () => {
+  // Fatura listesi (15 + Demirbaş, Banka Masrafları, POS Komisyonları çıkar) + Maaş: Kira … Diğer Giderler = 15 ad (S-PG-1 = A); S-MMI-4 = A ile fatura listesine eklenen "Finansman Gideri" burada da var (D BM-255 iş listesi satır 196) = 16.
   const liste = (await p.kart(await p.cari("Tür Listesi"))).expenseTypes || [];
   const m = (await p.kart(await p.cari("Tür Listesi Müşteri", "customer"))).expenseTypes || [];
   return `${liste.length} tür · Maaş ve Personel ${liste.some(t => t.label === "Maaş ve Personel") ? "var" : "yok"} · yasak ${liste.filter(t => /Demirbaş|Banka Mas|POS/.test(t.label)).length} · müşteride ${m.length}`;
@@ -514,7 +514,7 @@ try {
     const { overdue } = (await d.ok("toplu ileti", d.api.post(d.w("whatsapp/targets"), { kind: "message", ids: [F] }))).recipients[0];
     return `${await d.kalemler(F, { etiket: true })} · ileti ${tl(kurus(overdue.amount))} · kart ${tl(kurus((await d.kart(F)).totals.overdueDebt))}`;
   });
-  await hucre("K4", "devirden sonra karşılık yazılmaz", "devir: Devirden önceki yıl; bu ödemenin karşılığı buradan yazılmaz.", async () => {
+  await hucre("K4", "devirden sonra karşılık yazılmaz", "devir: Bu ödeme devredilen yılın kaydı: karşılığını o yıla yazmak için Yönetim › Yıl Sonu Devri'nde Devri Yenile'yi kullanın; bu yılın gideriyse Alacak Yaz ile girin.", async () => {
     const satir = (await d.ok("aday", d.aday((await d.kart(F)).entries[0].id))).items[0];
     return satir ? `${satir.code}: ${satir.reason}` : "listede yok";
   });

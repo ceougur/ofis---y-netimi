@@ -6,7 +6,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 
 // Yeni davranış; listede olmayan hücre DEĞİŞMEZ.
-const BUGUN_TUTMAZ = "F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 C1 C2 C3 C4 A1 A2 A3 A4 V1 V2 V3 V4 Z1 M1".split(" ");
+const BUGUN_TUTMAZ = "F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 C1 C2 C3 C4 A1 A2 A3 A4 V1 V2 V3 V4 Z1 M1".split(" ");
 const { chromium } = createRequire(path.join(process.env.KOK, "package.json"))("playwright");
 const { ADMIN_PASSWORD, installPageClock } = await kok("test/helpers.mjs");
 const { boot } = await kok("test/banka-210-ortak.mjs");
@@ -153,7 +153,7 @@ await hucre("F5", "Düzelt'te kutu: ödemenin bugünkü avansı (1.000), ödeme 
   await gonder("Kaydet");
   return `satır ${satir} · ${await p.ozet(C)}`;
 });
-await hucre("F6", "'hep işaretli': sonraki formda hazır; kutu kaldırılıp kaydedilince kapanır", "işaretli Kira → işaretsiz · bakiye 100", async () => {
+await hucre("F6", "'hep işaretli': sonraki formda hazır; TEK ödemenin kutusu kaldırılınca seçim değişmez (işleyiş süzgeci İS-1)", "işaretli Kira → işaretli · bakiye 100", async () => {
   const C = await KIRA("Varsayılan Ekranı");
   await form(C, "− Ödeme");
   if (!(await gorunur(kutu()))) return "kutu yok";
@@ -188,15 +188,27 @@ await hucre("F8", "işaretliyken fatura seçilir: kutu gizli, istek gider alanı
   const C = await KIRA("Fatura Seçilir", "supplier");
   const f = await p.alis(C, 4000, "2026-10-10");
   await form(C, "− Ödeme");
+  // 24.12.2026 (D BM-255-GO-GOZ-EKRAN; kullanıcı 28.11): borcu aşmayan tutarda kutu yoktur → kutu 4.500'de işaretlenir, tutar fatura seçildikten sonra 4.000 yapılır.
+  await tutarYaz("4500");
   if (!(await gorunur(kutu()))) return "kutu yok";
-  await tutarYaz("4000");
   await isaretle();
   await ust().getByLabel(/^Kapatılacak Fatura/).selectOption({ index: 1 });
+  await tutarYaz("4000");
   await page.waitForTimeout(150);
   const gizli = (await gorunur(kutu())) ? "görünür" : "gizli";
-  const [istek] = await Promise.all([page.waitForRequest(r => r.method() === "POST" && /\/entries$/.test(r.url())), gonder("Ödeme")]);
+  const [istek] = await Promise.all([page.waitForRequest(r => r.method() === "POST" && /\/entries(\?|$)/.test(r.url())), gonder("Ödeme")]);
   const alan = ["expense", "expenseCode", "expenseDefault"].filter(ad => ad in (istek.postDataJSON() || {}));
   return `kutu ${gizli} · gider alanı ${alan.join() || "yok"} · bakiye ${await p.bakiye(C)} · fatura kalan ${await p.faturaKalan(f)}`;
+});
+await hucre("F12", "kutu yalnız tutar borcu aşınca görünür (borç 4.000)", "4000 yok ‖ 4000,01 var ‖ 3999 yok · bakiye -1 · tek satır", async () => {
+  const C = await KIRA("Borç Kadar", "supplier");
+  await p.alacak(C, 4000, "2026-10-10");
+  await form(C, "− Ödeme");
+  const oku = async tutar => { await tutarYaz(tutar); await page.waitForTimeout(250); return `${tutar} ${(await gorunur(kutu())) ? "var" : "yok"}`; };
+  const uc = [await oku("4000"), await oku("4000,01"), await oku("3999")];
+  await gonder("Ödeme");
+  const k = await p.kart(C);
+  return `${uc.join(" ‖ ")} · bakiye ${await p.bakiye(C)} · ${k.entries.filter(e => e.kind === "credit" && e.source === "expense").length ? "karşılık VAR" : "tek satır"}`;
 });
 /** Pencereyi açıp dokunmadan Kaydet: veri tabanında değişen "tablo.sütun" listesi. */
 const dokunma = async (C, id) => {
@@ -303,7 +315,7 @@ await hucre("C4", "Çek / Senet verirken yönlendirme cümlesi", "cümle var", a
 await hucre("A1", "Müşteride Neden: varsayılan Diğer; İndirim / İskonto seçilir; dokunmadan kaydedilince kalır", "Diğer · neden discount · fark yok · neden discount", async () => {
   const C = await KIRA("Neden Müşterisi", "customer");
   await form(C, "Alacak Yaz");
-  const neden = ust().getByLabel("Neden", { exact: true });
+  const neden = ust().getByLabel(/^Neden/);
   if (!(await gorunur(neden))) return "Neden yok";
   const ilk = await neden.evaluate(el => el.selectedOptions[0].textContent.trim());
   await tutarYaz("1750");

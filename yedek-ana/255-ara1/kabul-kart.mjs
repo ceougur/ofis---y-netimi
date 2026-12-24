@@ -60,15 +60,30 @@ Object.assign(H, {
   A4: { ad: "aynı gün Alacak Yaz 100 ve alış 50, sonra bağsız 300", adim: [...KART900, alacakYaz(G(3), 100), alis(G(3), 50), nakit(G(6), 300)], b: "900/300/0/100/50/450 [0,300,150] · 450 450 450 · 450" },
   A5: { ad: "aynı gün Alacak Yaz 100, sonra 80 daha", adim: [...KART900, alacakYaz(G(3), 100), alacakYaz(G(6), 80)], b: "900/0/0/180/0/720 [220,300,200] · 720 720 720 · 720" },
 });
+// MAHSUP ET (ana oturum, 24.12.2026 18:30): karar (2) — bağ faturayı kapatır, kart o kadar az borç taşır, son taksitten kırpılır (EK-2B 32); üstteki Kalan satırların toplamıdır, adı 'Alış ile Kapanan'.
+// Mahsupsuz alış 300: 0,300,300 = 600 (S-255-9 = A); Mahsup Et sonrası 300,300,0 = 600: toplam aynı kalmalı. Yarım mahsup 100: kart 800 taşır (300,300,200), alışın kalan 200'ü en eski taksite → 100,300,200 = 600.
+const alisAd = (ad, g, t) => [g, async (p, o) => { (o.a ||= {})[ad] = (await p.fatura(o.C, g, 1, { rest: "open" }, { fiyat: t, kind: "purchase" })).id; }];
+const mahsup = (g, f, a, t) => [g, async (p, o) => { (o.m ||= []).push(await p.mahsup(o.fat[f].id, "invoice", o.a[a], t, g)); }];
+const M900 = [...KART900, alisAd("x", G(4), 300)];
+Object.assign(H, {
+  M0: { ad: "kart 900 + alış 300, Mahsup Et'ten önce", adim: M900, b: "900/0/0/0/300/600 [0,300,300] · 600 600 600 · 600" },
+  M1: { ad: "kart 900 + alış 300 + Mahsup Et 300", adim: [...M900, mahsup(G(5), "f", "x", 300)], b: "900/0/0/0/300/600 [300,300,0] · 600 600 600 · 600" },
+  M2: { ad: "yarım Mahsup Et 100", adim: [...M900, mahsup(G(5), "f", "x", 100)], b: "900/0/0/0/300/600 [100,300,200] · 600 600 600 · 600" },
+  // Yeni 400'lük fatura: bakiye 1.000, sınır 1.000 − 600 = 400.
+  M3: { ad: "Mahsup Et'ten sonra yeni kart sınırı", adim: [...M900, mahsup(G(5), "f", "x", 300), fat("y", G(6), 400, ""), dene("400.01", borcKarti("z", G(7), 400.01, 1, "2027-05-01")), dene("400", borcKarti("b", G(7), 400, 1, "2027-05-01"))], b: "900/0/0/0/300/600 [300,300,0] ; 400/0/0/0/0/400 [400] · 1000 1000 1000 · 1000", yanit: { "400.01": "RET 400,00", 400: "KABUL" } },
+  // Bağsız 250 en eski taksite: 50,300,0 = 350.
+  M4: { ad: "Mahsup Et'ten sonra bağsız 250", adim: [...M900, mahsup(G(5), "f", "x", 300), nakit(G(6), 250)], b: "900/250/0/0/300/350 [50,300,0] · 350 350 350 · 350" },
+});
 // Devirli dosyada aynı sayılar (S-KD3-3 = a): adımlar devirden önce; S1'in ikinci kartı devirden SONRA açılır. Kart penceresindeki toplam / tahsil / kapanan da ikizle aynı beklenir.
 const DEV = {
   V1: { ad: "K1 devredilmiş dosyada", adim: H.K1.adim, b: H.K1.b }, V3: { ad: "K3 devredilmiş dosyada", adim: H.K3.adim, b: H.K3.b },
   V4: { ad: "A1 devredilmiş dosyada", adim: H.A1.adim, b: H.A1.b }, V5: { ad: "A4 devredilmiş dosyada", adim: H.A4.adim, b: H.A4.b },
+  V6: { ad: "M1 devredilmiş dosyada", adim: H.M1.adim, b: H.M1.b }, V7: { ad: "M4 devredilmiş dosyada", adim: H.M4.adim, b: H.M4.b },
   V2: { ad: "sınır devredilmiş dosyada", adim: [...SINIR, dene("500.01", borcKarti("x", "2027-01-06", 500.01, 1, "2027-03-01")), dene("500", borcKarti("b", "2027-01-06", 500, 1, "2027-03-01"))], b: H.S1.b, yanit: { "500.01": "RET 500,00", 500: "KABUL" } },
 };
 // Bugün (4dc6c5185), nedeni okunarak: Kalan Alacak Yaz / alış kadar yüksek ve kapanan adları yok (K…); sınır 150,00 (bakiye 850 − kartın kendi kalanı 700) olduğu için ikinci kart açılamaz (S1–S3, S6–S8, V2);
 // S5'te 'Yeni Borç' kartının üstüne 900 KABUL; V1, V3'te kapanan 'Tahsil Edilen' görünür.
-const BUGUN_TUTMAZ = ["A1", "A2", "A3", "A4", "A5", "V4", "V5", "K1", "K2", "K3", "K4", "K5", "K7", "K8", "S1", "S1-yanıt", "S2", "S3", "S5", "S5-yanıt", "S6", "S6-yanıt", "S7", "S7-yanıt", "S8", "S8-yanıt", "V1", "V2", "V2-yanıt", "V3"];
+const BUGUN_TUTMAZ = ["A1", "A2", "A3", "A4", "A5", "V4", "V5", "M0", "M1", "M2", "M3", "M3-yanıt", "M4", "V6", "V7", "K1", "K2", "K3", "K4", "K5", "K7", "K8", "S1", "S1-yanıt", "S2", "S3", "S5", "S5-yanıt", "S6", "S6-yanıt", "S7", "S7-yanıt", "S8", "S8-yanıt", "V1", "V2", "V2-yanıt", "V3"];
 const s = saat("2026-08-30"), side = await boot({ now: s.now }), api = side.api;
 const D = { tek: await dosyaAc(api, "Kart", H), devirli: await dosyaAc(api, "Kart Devirli", DEV, { devir: { "2027-01-05": "2026-12-31" } }) };
 const { at } = await import("./ortak-kabul.mjs"); for (const d of Object.values(D)) { d.p.dosya = liveOf(side, d.co); d.p.adres = u => at(u, d.co); }
@@ -83,7 +98,7 @@ await yurut({ s, api, H, dosyalar: { tek: D.tek }, to: "2026-09-30" }); s.gun("2
 for (const [no, h] of Object.entries(H)) { const o = D.tek.O[no]; await guvenli(no, h.ad, h.b, async () => { if (o.ret.length) throw new Error(o.ret.join(" // ")); return kartlar(D.tek.p, o, h.sil); }); if (h.yanit) await guvenli(`${no}-yanıt`, h.ad, h.yanit, () => Object.fromEntries(Object.keys(h.yanit).map(k => [k, kisa(o.yanit[k])]))); }
 await guvenli("DEĞİŞMEZ-mutabakat", "Mutabakat Testi", "yeşil", () => mutabakat(D.tek.p));
 // Kasa: K2 1.100 + K4 350 + K5 450 + K7 400 + (S1, S2, S3, S6, S7, S8: 6 × 650) + S7 400 = 6.600.
-await guvenli("DEĞİŞMEZ-kasa", "100 Kasa", "6900", async () => String((await D.tek.p.hesap("100")) / 100));
+await guvenli("DEĞİŞMEZ-kasa", "100 Kasa", "7150", async () => String((await D.tek.p.hesap("100")) / 100));
 await yurut({ s, api, H: DEV, dosyalar: { devirli: D.devirli } }); s.gun("2027-01-10");
 for (const [no, h] of Object.entries(DEV)) { const o = D.devirli.O[no]; await guvenli(no, h.ad, h.b, async () => { if (D.devirli.durdu) throw new Error(D.devirli.durdu); if (o.ret.length) throw new Error(o.ret.join(" // ")); return kartlar(D.devirli.p, o); }); if (h.yanit) await guvenli(`${no}-yanıt`, h.ad, h.yanit, () => Object.fromEntries(Object.keys(h.yanit).map(k => [k, kisa(o.yanit[k])]))); }
 await guvenli("DEĞİŞMEZ-mutabakat-devirli", "Mutabakat Testi", "yeşil", () => mutabakat(D.devirli.p));

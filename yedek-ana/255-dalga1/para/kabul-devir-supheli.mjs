@@ -21,7 +21,12 @@ for (const [ek, g] of [["önce", "2027-01-03"], ["sonra", "2027-01-08"]]) Object
   [`Ş2-${ek}`]: { ad: `B'ye 350, açığın altında (${ek})`, adim: ALTI(g, 350), b: b("KABUL", 900, 300, 600) },
   [`Ş3-${ek}`]: { ad: `B'ye 900, açığı 250 aşar (${ek})`, adim: ALTI(g, 900), b: b("KABUL", 350, 0, 350) },
 });
-H["Ş4-sonra"] = { ad: "kullanıcının örneği 600 / 800 / 500", adim: ORNEK("2027-01-08"), b: b("KABUL", 300, 0, 300) };
+H["Ş4-sonra"] = { ad: "kullanıcının örneği 600 / 800 / 500", adim: ORNEK("2027-01-08"), b: b("RET 409", 1100, 0, 1100) };
+// S-255-33 = A (kullanıcı 24.12.2026 16:15): kilitten SONRA yazılan, faturanın kalanını aşan tahsilat 2.5.4'teki gibi ALINMAZ; hiçbir sayı değişmez (Ş1: 1.250'nin hepsi şüpheli; Ş3: 650 normal + 600 şüpheli).
+H["Ş1-sonra"].b = b("RET 409", 1250, 0, 1250);
+H["Ş3-sonra"].b = b("RET 409", 1250, 650, 600);
+// Kilit HİÇ konmamış dosyada S-255-31 = A geçer ("FATURA NEYSE O YAZILSIN", artan sıradaki borçtan düşer): Ş1 500, Ş3 350, Ş4 = kullanıcının örneği 600 / 800 / 500 → 300.
+Object.assign(H["Ş1-sonra"], { kilitsiz: b("KABUL", 500, 0, 500) }); Object.assign(H["Ş3-sonra"], { kilitsiz: b("KABUL", 350, 0, 350) }); Object.assign(H["Ş4-sonra"], { kilitsiz: b("KABUL", 300, 0, 300) });
 H["Ş5-sonra"] = { ad: "iadesiz faturayı düpedüz aşan bağlı tahsilat (S168 = B)", adim: DUZ("2027-01-08"), b: b("RET 409", 1000, 550, 450) };
 // Bugün (4dc6c5185), nedeni okunarak: "önce"de 120 eksiye düşer ve Mutabakat kırmızı; "sonra"da 409; Ş3-önce'de DEVİR DURUR ("Devir Denetimi Tutmadı": yeni yılda 120).
 const BUGUN_TUTMAZ = ["Ş1-önce-ikiz", "Ş3-önce-ikiz", "Ş3-önce-devirli", ...["Ş1", "Ş3", "Ş4"].flatMap(n => [`${n}-sonra-ikiz`, `${n}-sonra-devirli`])];
@@ -30,6 +35,6 @@ for (const [no, h] of Object.entries(H)) {
   const T = { [no]: h }, dosyalar = {}, gor = {}; s.gun("2026-09-30");
   for (const [ad, ek] of [["kilitsiz", {}], ["ikiz", { kilit: { "2027-01-05": K } }], ["devirli", { devir: { "2027-01-05": K } }]]) dosyalar[ad] = await dosyaAc(api, `${no} ${ad}`, T, ek);
   await yurut({ s, api, H: T, dosyalar, gunde: { [SON]: async () => {} } });
-  for (const [ad, d] of Object.entries(dosyalar)) await guvenli(`${no}-${ad}`, h.ad, h.b, async () => { if (d.durdu) throw new Error(d.durdu); const o = d.O[no]; if (o.ret.length) throw new Error(o.ret.join(" // ")); const c = await cariOku(d.p, o); return `${o.yanit.t} · bakiye ${c.bakiye} · 120 ${(await d.p.hesap("120")) / 100} · 128 ${(await d.p.hesap("128")) / 100} · Gecikmiş ${c.gec} · Mutabakat ${await mutabakat(d.p)}`; });
+  for (const [ad, d] of Object.entries(dosyalar)) await guvenli(`${no}-${ad}`, h.ad, (ad === "kilitsiz" && h.kilitsiz) || h.b, async () => { if (d.durdu) throw new Error(d.durdu); const o = d.O[no]; if (o.ret.length) throw new Error(o.ret.join(" // ")); const c = await cariOku(d.p, o); return `${o.yanit.t} · bakiye ${c.bakiye} · 120 ${(await d.p.hesap("120")) / 100} · 128 ${(await d.p.hesap("128")) / 100} · Gecikmiş ${c.gec} · Mutabakat ${await mutabakat(d.p)}`; });
 }
 await side.server.close(); bitis(BUGUN_TUTMAZ);
