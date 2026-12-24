@@ -258,3 +258,5 @@ t255-zemin 822052f80
 t255-fatura f3391ed58
 # t255-birlesim-2: t255-fatura + günlük işin ikinci düzeltme turu (883c0d422) + borç sırası düzeltme turu (898c9edbb); dal claude/ajan-255-birlesim-ana — dk-para-3, dk-gunluk-3 ve go düzeltme turu buradan
 t255-birlesim-2 89abbb2ad
+# t255-go-2: Gider Ödemesi'nin düzeltme turu (taban t255-birlesim-2; dal claude/ajan-255-go-2-ana) — dk-go-3 bunu inceler
+t255-go-2 05e92aa28
