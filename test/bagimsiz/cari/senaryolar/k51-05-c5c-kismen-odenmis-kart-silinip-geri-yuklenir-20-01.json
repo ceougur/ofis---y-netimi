@@ -1,0 +1,91 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k51-05-c5c-kismen-odenmis-kart-silinip-geri-yuklenir-20-01",
+ "bugun": "2027-01-20",
+ "aciklama": "2.5.5 bakım 51 (KARARLAR §63 Y51-6; girdi §2 (1)): Fatura 900, K1 600 (3 × 200), bağsız 600 (fatura 300 + K1 300), ikinci fatura 600, K2 600; bakiye 900. K1 (Kalan 300) silinir, arada para alınmadan geri yüklenir: sınır 900 − K2 Kalan 600 = 300 = K1'in silindiği andaki Kalan'ı → geri gelir, sayılar aynı (K1 600 / 300 / 300, K2 600 / 0 / 600, gecikmiş 0). Arada para alınmış eşi: k50-02 … k50-04 BJ (RET). Beklenenler ELLE. DERS 59: sınırı kartın brüt tutarıyla (600) ölçen yol bu kartı reddeder; BF (600 = 600) bunu ayırt etmez.",
+ "dayanak": "KARARLAR §63 Y51-6; §62 Y50-6",
+ "adimlar": [
+  {
+   "id": "c-BL",
+   "islem": "cari_ac",
+   "ad": "BL",
+   "isim": "Kb51 BL",
+   "tarih": "2026-09-20"
+  },
+  {
+   "id": "f1-BL",
+   "islem": "fatura",
+   "ad": "F1BL",
+   "cari": "BL",
+   "tutar": "900",
+   "tarih": "2026-12-01"
+  },
+  {
+   "id": "k1-BL",
+   "islem": "kart_ac",
+   "ad": "K1BL",
+   "cari": "BL",
+   "tutar": "600",
+   "taksit": 3,
+   "ilkVade": "2027-02-01",
+   "tarih": "2026-12-02",
+   "mevcut": true
+  },
+  {
+   "id": "t1-BL",
+   "islem": "tahsilat",
+   "cari": "BL",
+   "tutar": "600",
+   "tarih": "2026-12-05"
+  },
+  {
+   "id": "f2-BL",
+   "islem": "fatura",
+   "ad": "F2BL",
+   "cari": "BL",
+   "tutar": "600",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "k2-BL",
+   "islem": "kart_ac",
+   "ad": "K2BL",
+   "cari": "BL",
+   "tutar": "600",
+   "taksit": 3,
+   "ilkVade": "2027-02-15",
+   "tarih": "2026-12-10",
+   "mevcut": true
+  },
+  {
+   "id": "ks-BL",
+   "islem": "kart_sil",
+   "kart": "K1BL",
+   "tarih": "2027-01-11"
+  },
+  {
+   "id": "kg-BL",
+   "islem": "kart_geri_yukle",
+   "kart": "K1BL",
+   "tarih": "2027-01-13"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:kg-BL:durum": "ok",
+  "k1:cari:BL:bakiye": 90000,
+  "k1:cari:BL:gecikmis": 0,
+  "k1:kart:K1BL:toplam": 60000,
+  "k1:kart:K1BL:odenen": 30000,
+  "k1:kart:K1BL:kalan": 30000,
+  "k1:kart:K2BL:toplam": 60000,
+  "k1:kart:K2BL:odenen": 0,
+  "k1:kart:K2BL:kalan": 60000
+ },
+ "elleYok": [],
+ "elleBelirsiz": []
+}

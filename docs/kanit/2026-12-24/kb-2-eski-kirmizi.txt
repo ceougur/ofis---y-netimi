@@ -1,0 +1,136 @@
+k50-01-c5c-s k1:cari:GH:gecikmis elle 20000 model —
+k50-01-c5c-s adim:d2-GH:durum elle ok model ret
+k50-02-c5c-k adim:k3-BH:durum elle ok model —
+k50-02-c5c-k k1:cari:BH:gecikmis elle 0 model —
+k50-02-c5c-k k1:kart:K3BH:toplam elle 20000 model —
+k50-02-c5c-k k1:kart:K3BH:odenen elle 0 model —
+k50-02-c5c-k k1:kart:K3BH:kalan elle 20000 model —
+k50-02-c5c-k k1:kart:K3BH:mevcutBorc elle True model —
+k50-02-c5c-k k1:kart:K3BH:taksit1:odenen elle 0 model —
+k50-02-c5c-k YOK olmalı k1:cari:BJ:gecikmis 0
+k50-02-c5c-k YOK olmalı adim:kg-BJ:durum ok
+k50-02-c5c-k YOK olmalı k1:kart:K1BJ:kalan 20000
+k50-02-c5c-k YOK olmalı k1:kart:K2BJ:kalan 30000
+k50-02-c5c-k YOK olmalı k1:fatura:F2BJ:acik 30000
+k50-02-c5c-k YOK olmalı k1:cari:DA:gecikmis 0
+k50-02-c5c-k YOK olmalı k1:kart:K1DA:toplam 30000
+k50-02-c5c-k YOK olmalı k1:kart:K1DA:odenen 15000
+k50-02-c5c-k YOK olmalı k1:kart:K1DA:kalan 15000
+k50-02-c5c-k belirsiz yok ['cari BJ', 'kg-BJ']
+k50-02-c5c-k belirsiz yok ['F2DA', 'S244']
+k50-03-c5c-k adim:k3-BH:durum elle ok model —
+k50-03-c5c-k k1:cari:BH:gecikmis elle 10000 model —
+k50-03-c5c-k k1:kart:K3BH:toplam elle 20000 model —
+k50-03-c5c-k k1:kart:K3BH:odenen elle 0 model —
+k50-03-c5c-k k1:kart:K3BH:kalan elle 20000 model —
+k50-03-c5c-k k1:kart:K3BH:mevcutBorc elle True model —
+k50-03-c5c-k k1:kart:K3BH:taksit1:odenen elle 0 model —
+k50-03-c5c-k YOK olmalı k1:cari:BJ:gecikmis 0
+k50-03-c5c-k YOK olmalı adim:kg-BJ:durum ok
+k50-03-c5c-k YOK olmalı k1:kart:K1BJ:kalan 20000
+k50-03-c5c-k YOK olmalı k1:kart:K2BJ:kalan 30000
+k50-03-c5c-k YOK olmalı k1:fatura:F2BJ:acik 30000
+k50-03-c5c-k YOK olmalı k1:cari:DA:gecikmis 5000
+k50-03-c5c-k YOK olmalı k1:kart:K1DA:toplam 30000
+k50-03-c5c-k YOK olmalı k1:kart:K1DA:odenen 15000
+k50-03-c5c-k YOK olmalı k1:kart:K1DA:kalan 15000
+k50-03-c5c-k belirsiz yok ['cari BJ', 'kg-BJ']
+k50-03-c5c-k belirsiz yok ['F2DA', 'S244']
+k50-04-c5c-k adim:k3-BH:durum elle ok model —
+k50-04-c5c-k k1:cari:BH:gecikmis elle 40000 model —
+k50-04-c5c-k k1:kart:K3BH:toplam elle 20000 model —
+k50-04-c5c-k k1:kart:K3BH:odenen elle 0 model —
+k50-04-c5c-k k1:kart:K3BH:kalan elle 20000 model —
+k50-04-c5c-k k1:kart:K3BH:mevcutBorc elle True model —
+k50-04-c5c-k k1:kart:K3BH:taksit1:odenen elle 0 model —
+k50-04-c5c-k YOK olmalı k1:cari:BJ:gecikmis 10000
+k50-04-c5c-k YOK olmalı adim:kg-BJ:durum ok
+k50-04-c5c-k YOK olmalı k1:kart:K1BJ:kalan 20000
+k50-04-c5c-k YOK olmalı k1:kart:K2BJ:kalan 30000
+k50-04-c5c-k YOK olmalı k1:fatura:F2BJ:acik 30000
+k50-04-c5c-k YOK olmalı k1:cari:DA:gecikmis 15000
+k50-04-c5c-k YOK olmalı k1:kart:K1DA:toplam 30000
+k50-04-c5c-k YOK olmalı k1:kart:K1DA:odenen 15000
+k50-04-c5c-k YOK olmalı k1:kart:K1DA:kalan 15000
+k50-04-c5c-k belirsiz yok ['cari BJ', 'kg-BJ']
+k50-04-c5c-k belirsiz yok ['F2DA', 'S244']
+k50-05-c5c-s YOK olmalı adim:t1-XA:durum ok
+k50-05-c5c-s YOK olmalı k1:cari:XA:bakiye 70000
+k50-05-c5c-s YOK olmalı adim:t1-XB:durum ok
+k50-05-c5c-s YOK olmalı k1:cari:XB:bakiye 20000
+k50-05-c5c-s belirsiz yok ['cari XA', '§62 Y50-2']
+k50-05-c5c-s belirsiz yok ['cari XB', 'S-255-32']
+k50-06-c5c-s YOK olmalı adim:t1-XC:durum ok
+k50-06-c5c-s YOK olmalı k1:cari:XC:bakiye 40000
+k50-06-c5c-s belirsiz yok ['cari XC', '§62 Y50-1']
+k49-04-c5c-s k1:fatura:ASE:acik elle 50000 model 30000
+k49-04-c5c-s k1:fatura:BSE:acik elle 60000 model 0
+k49-04-c5c-s k1:cari:SE:bakiye elle 110000 model 30000
+k49-04-c5c-s k1:fatura:ASG:acik elle 60000 model 0
+k49-04-c5c-s k1:fatura:BSG:acik elle 50000 model 30000
+k49-04-c5c-s k1:cari:SG:bakiye elle 110000 model 30000
+k49-04-c5c-s k2:fatura:ASE:acik elle 50000 model 30000
+k49-04-c5c-s k2:fatura:BSE:acik elle 60000 model 0
+k49-04-c5c-s k2:cari:SE:bakiye elle 110000 model 30000
+k49-04-c5c-s k2:fatura:ASG:acik elle 60000 model 0
+k49-04-c5c-s k2:fatura:BSG:acik elle 50000 model 30000
+k49-04-c5c-s k2:cari:SG:bakiye elle 110000 model 30000
+k49-04-c5c-s adim:t-SE:durum elle ret model ok
+k49-04-c5c-s adim:d2-SE:durum elle ok model ret
+k49-04-c5c-s adim:t-SG:durum elle ret model ok
+k49-04-c5c-s adim:d2-SG:durum elle ok model ret
+k49-04-c5c-s k1:cari:SE:gecikmis elle 60000 model —
+k49-04-c5c-s k1:cari:SG:gecikmis elle 0 model —
+k49-04-c5c-s k2:cari:SE:gecikmis elle 60000 model —
+k49-04-c5c-s k2:cari:SG:gecikmis elle 0 model —
+k49-05-c5c-s k1:fatura:ASE:acik elle 50000 model 30000
+k49-05-c5c-s k1:fatura:BSE:acik elle 60000 model 0
+k49-05-c5c-s k1:cari:SE:bakiye elle 110000 model 30000
+k49-05-c5c-s k1:fatura:ASG:acik elle 60000 model 0
+k49-05-c5c-s k1:fatura:BSG:acik elle 50000 model 30000
+k49-05-c5c-s k1:cari:SG:bakiye elle 110000 model 30000
+k49-05-c5c-s k2:fatura:ASE:acik elle 50000 model 30000
+k49-05-c5c-s k2:fatura:BSE:acik elle 60000 model 0
+k49-05-c5c-s k2:cari:SE:bakiye elle 110000 model 30000
+k49-05-c5c-s k2:fatura:ASG:acik elle 60000 model 0
+k49-05-c5c-s k2:fatura:BSG:acik elle 50000 model 30000
+k49-05-c5c-s k2:cari:SG:bakiye elle 110000 model 30000
+k49-05-c5c-s adim:t-SE:durum elle ret model ok
+k49-05-c5c-s adim:d2-SE:durum elle ok model ret
+k49-05-c5c-s adim:t-SG:durum elle ret model ok
+k49-05-c5c-s adim:d2-SG:durum elle ok model ret
+k49-05-c5c-s k1:cari:SE:gecikmis elle 60000 model —
+k49-05-c5c-s k1:cari:SG:gecikmis elle 0 model —
+k49-05-c5c-s k2:cari:SE:gecikmis elle 60000 model —
+k49-05-c5c-s k2:cari:SG:gecikmis elle 0 model —
+k49-06-c5c-s k1:fatura:ASE:acik elle 50000 model 30000
+k49-06-c5c-s k1:fatura:BSE:acik elle 60000 model 0
+k49-06-c5c-s k1:cari:SE:bakiye elle 110000 model 30000
+k49-06-c5c-s k1:fatura:ASG:acik elle 60000 model 0
+k49-06-c5c-s k1:fatura:BSG:acik elle 50000 model 30000
+k49-06-c5c-s k1:cari:SG:bakiye elle 110000 model 30000
+k49-06-c5c-s adim:t-SE:durum elle ret model ok
+k49-06-c5c-s adim:d2-SE:durum elle ok model ret
+k49-06-c5c-s adim:t-SG:durum elle ret model ok
+k49-06-c5c-s adim:d2-SG:durum elle ok model ret
+k49-06-c5c-s k1:cari:SE:gecikmis elle 60000 model —
+k49-06-c5c-s k1:cari:SG:gecikmis elle 0 model —
+k49-07-c5c-s k1:fatura:ASE:acik elle 50000 model 30000
+k49-07-c5c-s k1:fatura:BSE:acik elle 60000 model 0
+k49-07-c5c-s k1:cari:SE:bakiye elle 110000 model 30000
+k49-07-c5c-s k1:fatura:ASG:acik elle 60000 model 0
+k49-07-c5c-s k1:fatura:BSG:acik elle 50000 model 30000
+k49-07-c5c-s k1:cari:SG:bakiye elle 110000 model 30000
+k49-07-c5c-s adim:t-SE:durum elle ret model ok
+k49-07-c5c-s adim:d2-SE:durum elle ok model ret
+k49-07-c5c-s adim:t-SG:durum elle ret model ok
+k49-07-c5c-s adim:d2-SG:durum elle ok model ret
+k49-07-c5c-s k1:cari:SE:gecikmis elle 60000 model —
+k49-07-c5c-s k1:cari:SG:gecikmis elle 0 model —
+d47-c5-s168- adim:z6t1:durum elle ret model ok
+d47-c5-s168- adim:z6t2:durum elle ok model —
+d47-c5-s168- k1:cari:Z6:bakiye elle 100000 model —
+d47-c5-s168- k1:fatura:FZ6a:acik elle 100000 model —
+d30-c5-s101- adim:kqs:durum elle ret model —
+d30-c5-s101- k1:cari:QS:gecikmis elle 30000 model —
+denetim 1070 fark 135

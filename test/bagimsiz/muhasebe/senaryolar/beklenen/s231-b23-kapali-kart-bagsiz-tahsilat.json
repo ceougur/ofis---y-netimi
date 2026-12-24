@@ -1,0 +1,112 @@
+{
+ "ad": "s231-b23-kapali-kart-bagsiz-tahsilat",
+ "dallar": {
+  "A": {
+   "acilis_olabilir": [],
+   "degismezler": {
+    "canli": {
+     "aktif_pasif": [],
+     "buyuk_defter_mizan": [],
+     "gt_bilanco_kar": [],
+     "kasa_acilis_ilk": [],
+     "kdv_mahsup": [],
+     "madde_dengesi": [],
+     "mizan_dengesi": [],
+     "modul_defter": [],
+     "s127_tek_yazim": [],
+     "tahmini_aylik_toplam": [],
+     "tyk": []
+    }
+   },
+   "devirler": [],
+   "raporlar": {
+    "ak": [
+     {
+      "k": "kart_kalani:TK1",
+      "kalan": 10000,
+      "tarih": "2026-01-15",
+      "tur": "kart_kalani",
+      "vade": "2026-04-01"
+     },
+     {
+      "k": "kart_kalani:TK1",
+      "kalan": 30000,
+      "tarih": "2026-01-15",
+      "tur": "kart_kalani",
+      "vade": "2026-04-10"
+     }
+    ],
+    "g": {
+     "cari": "C1",
+     "detay": [
+      {
+       "kalan": 10000,
+       "kalem": "kart_kalani:TK1",
+       "vade": "2026-04-01"
+      },
+      {
+       "kalan": 30000,
+       "kalem": "kart_kalani:TK1",
+       "vade": "2026-04-10"
+      }
+     ],
+     "gecikmis": 40000,
+     "supheli": 0,
+     "tarih": "2026-04-21"
+    },
+    "mz": {
+     "ana": {
+      "100": {
+       "alacak": 0,
+       "bakiye": 50000,
+       "borc": 50000,
+       "devir": 0
+      },
+      "120": {
+       "alacak": 50000,
+       "bakiye": 40000,
+       "borc": 90000,
+       "devir": 0
+      },
+      "600": {
+       "alacak": 90000,
+       "bakiye": -90000,
+       "borc": 0,
+       "devir": 0
+      }
+     },
+     "bas": "2026-01-01",
+     "satirlar": {
+      "100": {
+       "alacak": 0,
+       "bakiye": 50000,
+       "borc": 50000,
+       "devir": 0
+      },
+      "120|C1": {
+       "alacak": 50000,
+       "bakiye": 40000,
+       "borc": 90000,
+       "devir": 0
+      },
+      "600.90": {
+       "alacak": 90000,
+       "bakiye": -90000,
+       "borc": 0,
+       "devir": 0
+      }
+     },
+     "son": "2026-04-30",
+     "toplam": {
+      "alacak": 140000,
+      "bakiye": 0,
+      "borc": 140000,
+      "devir": 0
+     }
+    }
+   },
+   "redler": []
+  }
+ },
+ "dil": "muhasebe-kahin/1"
+}

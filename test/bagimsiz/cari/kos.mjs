@@ -62,10 +62,6 @@ const GECIKMIS_ALAN = r => r.totals?.overdueDebt; // 2.5.0 Ç5-B: cari kartını
 // 2.5.0 bakım 2 C14.3 (KARARLAR.md §14): carisiz evrakın karşılıksızında programın "cari seç" sorusuna verilen yanıtın gövde alanı — Ç5-A kod ajanı verir
 // (ör. (a, ids) => ({ accountId: ids.cari[a.cari] })); null → `karsiliksiz {cari}` adımı GÖNDERİLMEZ, okuma hatası yazılır (sonuç yeşil sayılmaz)
 const KARSILIKSIZ_CARI = (a, ids) => ({ accountId: ids.cari[a.cari] }); // 2.5.0 Ç5-A (S48 / S66): karşılıksız ucunun isteğe bağlı cari alanı
-// 2.5.2 SE2 (KC-35 köprüsü; se2-rapor.md §1): programda olmayan Gider Ödemesi adımlarının işareti ve paketi; Y35-7 etiketi (G8 — GÖ'nün parçası)
-const GO_PAKET = "Gider Ödemesi (GÖ)";
-const GO_ISARET = `program özelliği yok — ${GO_PAKET}`;
-const GO_ETIKET = { kahin: "Verilen Avans (Karşılığı Girilmedi)", program: "Tahsil Edilecek Borç" };
 const VARSAYILAN = !dosyalar.length && !opt("--tohum");
 if (VARSAYILAN) dosyalar = readdirSync(path.join(HERE, "senaryolar")).filter(f => f.endsWith(".json")).sort().map(f => path.join(HERE, "senaryolar", f));
 const TOHUM = opt("--tohum") || (VARSAYILAN ? "1-2" : null);
@@ -153,6 +149,7 @@ async function kos(senaryo) {
   const P = {};
   const ham = {};
   const hatalar = [];
+  const sorular = []; // programın sorduğu, sürücünün yanıtladığı onaylar (ders 34)
   const ids = { cari: {}, fatura: {}, faturaTutar: {}, faturaAdet: {}, faturaCari: {}, faturaTur: {}, kart: {}, evrak: {}, seri: {}, aktar: {}, anahtar: {}, hareket: {}, kartHareket: {}, kartTahsilat: {}, kayitOdeme: {}, yedek: {}, giris: {}, mizan: {}, anahtarSimdi: senaryo.anahtar };
   let urun = null;
   let seri = 0;
@@ -196,14 +193,28 @@ async function kos(senaryo) {
     if (!ids.posId) hatalar.push(`POS kurulamadı (banka ${b.status}, ayar ${ayar?.status ?? "yok"}, POS ${p?.status ?? "yok"})`);
     return ids.posId;
   };
-  // 2.5.2 SE2 (§47 Y35-1 … Y35-7): Gider Ödemesi programda YOK (paket "Gider Ödemesi (GÖ)") — `odeme {gider: true}`, `odeme_duzenle`, `karsiligini_yaz` ve hedefi karşılık satırı
-  // (`<ödeme>:k`) ya da gönderilmemiş bir GÖ ödemesi olan silme / düzeltme / geri yükleme programa GÖNDERİLMEZ (tahminle düz ödemeye çevrilmez); `adim:<id>:durum` bu işareti
-  // yazar (kâhinin "ok" / "ret"iyle fark → GÖ paketi). Senaryonun ilk GÖ adımından SONRAKİ her fark GÖ paketine gider (yapimPaketi); işaretli adımlar çıktıda ve ozet.json'da listelenir.
-  const goAdimlar = new Map(); // id → işlem
-  const goMu = a => (a.islem === "odeme" && a.gider === true) || a.islem === "odeme_duzenle" || a.islem === "karsiligini_yaz"
-    || (["hareket_sil", "hareket_duzenle", "hareket_geri_yukle"].includes(a.islem) && (String(a.hareket ?? "").endsWith(":k") || goAdimlar.has(String(a.hareket))));
-  const sira = {};
-  let goIlk = -1;
+  // 2.5.5 Gider Ödemesi (KARARLAR.md §47 Y35-1 … Y35-9): `odeme {gider}` → Ödeme'nin kutusu (expense / expenseCode; tür adı programın listesinden, listede yoksa adı olduğu gibi gider →
+  // programın reddi), `odeme_duzenle` → hareketin Düzenle'si, `karsiligini_yaz` → Karşılığını Yaz (kalan programın kendi aday listesinden okunur). `<ödeme>:k` = ödemenin karşılık satırı.
+  // Ret nedeni yanıtın KODUNDAN (ileti metninden değil); G11 = Dönem Kilidi yalnız bu adımlarda (kâhin başka adımda bu nedeni yazmaz).
+  const GIDER_NEDEN = { "expense-linked": "G5", "expense-customer": "G9", "expense-linked-doc": "G9", "expense-code-invalid": "S-PG-1", "period-locked": "G11" };
+  const giderNeden = (adim, r) => { P[`adim:${adim.id}:neden`] = r.status === 200 ? "yok" : GIDER_NEDEN[r.data?.code] ?? NEDEN_KODU[r.data?.code] ?? `kod:${r.data?.code ?? "yok"}`; };
+  let giderTurleri = null;
+  const giderKodu = async ad => {
+    if (ad === undefined) return {};
+    giderTurleri ??= (await api("GET", "/api/workspace/accounts/expense-candidates")).data?.types || [];
+    return { expenseCode: giderTurleri.find(x => x.label === ad)?.code ?? ad };
+  };
+  const giderli = new Set(); // Gider Ödemesi kutusu işaretlenmiş (ya da karşılığı yazılmış) ödemeler: ret nedeni G5 / G11 yalnız bunlarda
+  /** `<ödeme>:k` → ödemenin karşılık satırı (cari kartından, kaynağı ödeme olan "expense" satırı). */
+  const hareketBul = async ad => {
+    if (!String(ad ?? "").endsWith(":k")) return ids.hareket[ad];
+    const odeme = ids.hareket[String(ad).slice(0, -2)];
+    const r = await api("GET", `/api/workspace/accounts/${ids.cari[odeme?.cari]}`);
+    const e = (r.data?.entries || []).find(x => x.source === "expense" && x.sourceId === odeme?.id);
+    if (!e) hatalar.push(`${ad}: karşılık satırı cari kartında bulunamadı`);
+    return e ? { cari: odeme.cari, id: e.id } : undefined;
+  };
+  const giderHareketi = ad => String(ad ?? "").endsWith(":k") || giderli.has(String(ad));
   // /3: hareketin cari kimliği — POST yanıtından sonra cari kartından `note` (= adım id) ile bulunur
   const hareketKaydet = async (ad, cariAd, bul) => {
     const r = await api("GET", `/api/workspace/accounts/${ids.cari[cariAd]}`);
@@ -325,15 +336,8 @@ async function kos(senaryo) {
     if ((await c.login("admin", ADMIN_PASSWORD)).status !== 200) throw new Error("giriş olmadı");
     await api("POST", "/api/workspace/bank/setup/dismiss", {});
     urun = (await api("POST", "/api/workspace/stock", { kind: "service", code: "KAHIN-HZM", name: "Kâhin Hizmeti", unit: "Adet", salePrice: "100" })).data?.id;
-    for (const [no, a] of senaryo.adimlar.entries()) {
+    for (const a of senaryo.adimlar) {
       const t = a.tarih || senaryo.bugun;
-      if (a.id != null) sira[a.id] = no;
-      if (goMu(a)) {
-        goAdimlar.set(String(a.id), a.islem);
-        if (goIlk < 0) goIlk = no;
-        P[`adim:${a.id}:durum`] = GO_ISARET;
-        continue;
-      }
       switch (a.islem) {
         case "tablo_yukle": {
           // Bağ sürekliliği (baş mimar kararı 23.10.2026): "mod": "devam" → Devamı olarak ekle (commit mode "merge"; kara kutu yoklaması), yoksa Yerine koy ("replace").
@@ -449,7 +453,7 @@ async function kos(senaryo) {
           break;
         }
         case "cari_ac": {
-          const body = { name: a.isim, type: a.tur === "tedarikci" ? "supplier" : "customer", phone: a.tel || "", registeredOn: a.tarih || senaryo.bugun };
+          const body = { name: a.isim, type: { tedarikci: "supplier", diger: "other" }[a.tur] ?? "customer", phone: a.tel || "", registeredOn: a.tarih || senaryo.bugun };
           if (a.kayit) Object.assign(body, { caseKey: ids.anahtar[a.kayit], caseTitle: a.isim });
           if (a.tckn) Object.assign(body, { partyKind: "person", firstName: a.isim.split(" ")[0], familyName: a.isim.split(" ").slice(1).join(" ") || a.isim, taxNo: a.tckn, city: "Ankara", district: "Çankaya", similarOk: true });
           if (a.acilis) Object.assign(body, { openingBalance: tlMetin(kurusOf(a.acilis)), openingSide: a.acilisYon === "alacak" ? "credit" : "auto" });
@@ -511,37 +515,82 @@ async function kos(senaryo) {
         case "borc":
         case "alacak": {
           // /3 K6.1: elle Borç (debt) / Alacak (credit) + Vade Tarihi (dueDate) + Beklenen Ödeme Tarihi (expectedDate)
-          const r = await api("POST", `/api/workspace/accounts/${ids.cari[a.cari]}/entries`, { kind: a.islem === "borc" ? "debt" : "credit", amount: tlMetin(kurusOf(a.tutar)), date: t, note: a.id, ...("vade" in a ? { dueDate: a.vade } : {}), ...("beklenen" in a ? { expectedDate: a.beklenen } : {}) });
+          const yol = `/api/workspace/accounts/${ids.cari[a.cari]}/entries`;
+          const govde = { kind: a.islem === "borc" ? "debt" : "credit", amount: tlMetin(kurusOf(a.tutar)), date: t, note: a.id, ...("vade" in a ? { dueDate: a.vade } : {}), ...("beklenen" in a ? { expectedDate: a.beklenen } : {}) };
+          let r = await api("POST", yol, govde);
+          // 2.5.5 S-MMI-7 = A: Değersiz Alacak'lı cariyi alacaklı yapan YENİ Alacak Yaz önce sorulur, onayla aynı deftere yazılır (kâhin dilinde soru yok). Ders 34: yalnız bu kod
+          // yanıtlanır, yanıt nedeni ve tutarıyla senaryonun satırına yazılır.
+          if (a.islem === "alacak" && r.status === 409 && r.data?.code === "credit-over-write-off") {
+            sorular.push(`${a.id}: "${r.data.code}" (${r.data.creditBalance} TL alacaklı) → Yine de Kaydet`);
+            r = await api("POST", yol, { ...govde, writeOffOk: true });
+          }
           durum(a, r);
           if (r.status === 200) await hareketKaydet(a.id, a.cari, e => e.note === a.id);
           break;
         }
         case "odeme": {
-          const r = await api("POST", `/api/workspace/accounts/${ids.cari[a.cari]}/entries`, { kind: "out", amount: tlMetin(kurusOf(a.tutar)), date: t, method: "cash", cashForce: true, similarOk: true, note: a.id, ...(a.fatura ? { invoiceId: ids.fatura[a.fatura] } : {}), ...("vade" in a ? { dueDate: a.vade } : {}) });
+          const r = await api("POST", `/api/workspace/accounts/${ids.cari[a.cari]}/entries`, { kind: "out", amount: tlMetin(kurusOf(a.tutar)), date: t, method: "cash", cashForce: true, similarOk: true, note: a.id, ...(a.fatura ? { invoiceId: ids.fatura[a.fatura] } : {}), ...("vade" in a ? { dueDate: a.vade } : {}),
+            ...(a.gider === true ? { expense: true, ...(await giderKodu(a.giderTuru)) } : {}) });
           durum(a, r);
-          if (r.status === 200) await hareketKaydet(a.id, a.cari, e => e.note === a.id);
+          if (a.gider === true) giderNeden(a, r);
+          // Karşılık satırı ödemenin açıklamasını taşır: kimlik, ödemenin kendi satırından (kaynağı "expense" olmayan)
+          if (r.status === 200) await hareketKaydet(a.id, a.cari, e => e.note === a.id && e.source !== "expense");
+          if (r.status === 200 && a.gider === true) giderli.add(String(a.id));
+          break;
+        }
+        case "odeme_duzenle": {
+          const h = ids.hareket[a.odeme];
+          const govde = { ...("tutar" in a ? { amount: tlMetin(kurusOf(a.tutar)) } : {}), ...("tarih" in a ? { date: a.tarih } : {}), ...("cari" in a ? { accountId: ids.cari[a.cari] } : {}),
+            ...("gider" in a ? { expense: a.gider, ...(a.gider ? await giderKodu(a.giderTuru) : {}) } : {}), cashForce: true };
+          const r = await api("PUT", `/api/workspace/accounts/${ids.cari[h?.cari]}/entries/${h?.id}`, govde);
+          durum(a, r);
+          giderNeden(a, r);
+          if (r.status === 200 && "cari" in a) h.cari = a.cari; // satır yeni carinin kartında okunur
+          if (r.status === 200 && "gider" in a) giderli[a.gider ? "add" : "delete"](String(a.odeme));
+          if (r.status === 200 && a.gider === true) P[`adim:${a.id}:yazilan`] = (await hareketBul(`${a.odeme}:k`)) ? [a.odeme] : []; // sonradan işaretleme de Karşılığını Yaz'dır (Y35-6)
+          break;
+        }
+        case "karsiligini_yaz": {
+          const adaylar = (await api("GET", "/api/workspace/accounts/expense-candidates")).data;
+          const ad = Object.fromEntries(a.odemeler.map(x => [ids.hareket[x]?.id, x]));
+          const items = [];
+          for (const x of a.odemeler) {
+            // Adayda yoksa kalanı 0 gönderilir: neden programın "yazılamayanlar"ından okunur (tahmin edilmez)
+            const aday = (adaylar?.items || []).find(y => y.entryId === ids.hareket[x]?.id);
+            items.push({ entryId: ids.hareket[x]?.id, amount: tlMetin(aday ? kurus(aday.amount) : 0), ...(await giderKodu(a.giderTuru)) });
+          }
+          const r = await api("POST", "/api/workspace/accounts/expense-offsets", { items });
+          durum(a, r);
+          if (r.status === 200) {
+            const yazilan = (r.data?.written || []).map(x => ad[x.entryId] ?? `?${x.entryId}`).sort();
+            P[`adim:${a.id}:yazilan`] = yazilan;
+            for (const x of yazilan) giderli.add(x);
+            for (const x of r.data?.skipped || []) P[`adim:${a.id}:yazilamayan:${ad[x.entryId] ?? `?${x.entryId}`}`] = { locked: "kilit" }[x.code] ?? `kod:${x.code}`;
+          }
           break;
         }
         case "hareket_sil": {
-          const h = ids.hareket[a.hareket];
+          const h = await hareketBul(a.hareket);
           const r = await api("DELETE", `/api/workspace/accounts/${ids.cari[h?.cari]}/entries/${h?.id}?cashForce=1`);
           durum(a, r);
-          nedenYaz(a, r); // SE2: BM-252-YA-1 / -2 (d73 e3s)
+          (giderHareketi(a.hareket) ? giderNeden : nedenYaz)(a, r); // SE2: BM-252-YA-1 / -2 (d73 e3s)
           break;
         }
         case "hareket_geri_yukle": {
           const h = ids.hareket[a.hareket];
           const kalem = await copBul("account-entry", h?.id);
-          durum(a, await api("POST", "/api/admin/trash/restore", { id: kalem?.id || `account-entry:${h?.id}`, cashForce: true }));
+          const r = await api("POST", "/api/admin/trash/restore", { id: kalem?.id || `account-entry:${h?.id}`, cashForce: true });
+          durum(a, r);
+          if (giderHareketi(a.hareket)) giderNeden(a, r);
           break;
         }
         case "hareket_duzenle": {
           // Düzenle: yalnız adımda verilen alanlar gönderilir (kısmi PUT — test çağrı satırları); verilmeyen alanların korunması K6.4
-          const h = ids.hareket[a.hareket];
+          const h = await hareketBul(a.hareket);
           const govde = { ...("tutar" in a ? { amount: tlMetin(kurusOf(a.tutar)) } : {}), ...("tarih" in a ? { date: a.tarih } : {}), ...("vade" in a ? { dueDate: a.vade } : {}), ...("beklenen" in a ? { expectedDate: a.beklenen } : {}) };
           const r = await api("PUT", `/api/workspace/accounts/${ids.cari[h?.cari]}/entries/${h?.id}`, govde);
           durum(a, r);
-          nedenYaz(a, r); // SE2: BM-252-YA-1 / -2 (d73 e4e)
+          (giderHareketi(a.hareket) ? giderNeden : nedenYaz)(a, r); // SE2: BM-252-YA-1 / -2 (d73 e4e)
           break;
         }
         case "donem_kilitle": {
@@ -1280,7 +1329,7 @@ async function kos(senaryo) {
     await server.app.close();
     rmSync(veri, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
   }
-  return { program: P, hatalar, gunluk, ham, go: { adimlar: [...goAdimlar].map(([id, islem]) => ({ id, islem })), ilk: goIlk, sira } };
+  return { program: P, hatalar, gunluk, ham, sorular };
 }
 
 const model = (dosya, mut = 0, kural = KURAL) => JSON.parse(execFileSync(PYTHON, ["-I", path.join(HERE, "model.py"), dosya, "--mutasyon", String(mut), ...(kural === "2.4.4" ? ["--legacy"] : ["--kural", kural])], { encoding: "utf8" }));
@@ -1485,7 +1534,6 @@ function yapimMutantlari() {
 // (tahminle doldurulmaz — ana oturum ayrıştırır). Ölçütler görev metninden (ya-listesi-istem.txt §2): açılış karşılığı 519 / carisiz evrak S49 → Ç5-A;
 // S91–S99 → Ç5-B tur 2; koşucudaki boş eşleme (KARSILIKSIZ_CARI; GECIKMIS_ALAN boşsa okunamayan değer) → eşleme.
 function yapimPaketi(f) {
-  if (f.go) return { paket: GO_PAKET, not: f.go }; // 2.5.2 SE2: GÖ işareti (goIsaretle) kural metninden önce gelir — o adımdan sonraki her fark GÖ paketi
   const metin = `${f.kural ?? ""} ${f.okuma ? f.anahtar : ""}`;
   const isaret = new Set();
   if (/KARSILIKSIZ_CARI|GECIKMIS_ALAN/.test(metin)) isaret.add("eşleme");
@@ -1496,27 +1544,6 @@ function yapimPaketi(f) {
   return isaret.size === 1 ? { paket: [...isaret][0] } : { paket: "AYRIŞTIRILMADI", not: isaret.size ? `kural metni birden çok pakete işaret ediyor: ${[...isaret].join(", ")}` : "kural metni paketi göstermiyor" };
 }
 const YAPIM = yapimYukle();
-// 2.5.2 SE2 — GÖ işareti farka (yalnız etiket; kâhinin beklentisi ve karşılaştırma DEĞİŞMEZ): (1) işaretli GÖ adımının kendi `adim:<id>:*` farkı; (2) senaryonun İLK GÖ adımından
-// SONRA gelen adım / kontrolün farkı (anahtarın ilk parçası kontrol id'si, `adim:<id>:…`'de id); (3) Y35-7 etiketi — kâhin "Verilen Avans (Karşılığı Girilmedi)", program
-// "Tahsil Edilecek Borç" ve öbür alanlar (tutar / gün / durum / cari) AYNI. Başka hiçbir fark GÖ sayılmaz (NB-5).
-const anahtarSirali = o => (o && typeof o === "object" && !Array.isArray(o) ? Object.fromEntries(Object.keys(o).sort().map(k => [k, anahtarSirali(o[k])])) : o);
-function goEtiketFarki(f) {
-  const b = f.beklenen, p = f.program;
-  if (!b || !p || typeof b !== "object" || typeof p !== "object" || b.label !== GO_ETIKET.kahin || p.label !== GO_ETIKET.program) return false;
-  return esit(anahtarSirali({ ...b, label: "" }), anahtarSirali({ ...p, label: "" }));
-}
-function goIsaretle(farklar, go) {
-  const isaretli = new Set(go.adimlar.map(x => x.id));
-  for (const f of farklar) {
-    const p = String(f.anahtar).split(":");
-    const id = p[0] === "adim" ? p[1] : p[0];
-    const n = go.sira[id];
-    if (isaretli.has(id)) f.go = `GÖ adımı ${id} programa gönderilmedi`;
-    else if (go.ilk >= 0 && n !== undefined && n > go.ilk) f.go = `senaryonun ilk GÖ adımından (${go.adimlar[0].id}) sonra`;
-    else if (goEtiketFarki(f)) f.go = "Y35-7 etiketi (G8)";
-  }
-}
-const goHepsi = [];
 
 const GECERSIZ_DENETIM = [];
 const DEGISEN = [];          // <KURAL> kararıyla değişen beklenti (senaryo başına; 2.4.6 ↔ 2.4.5, 2.4.9 ↔ 2.4.6)
@@ -1534,7 +1561,7 @@ const bilinenHepsi = [];
 const ozet = [];
 for (const dosya of dosyalar) {
   const senaryo = JSON.parse(readFileSync(dosya, "utf8"));
-  const { program, hatalar: okumaHatalari, gunluk, ham, go } = await kos(senaryo);
+  const { program, hatalar: okumaHatalari, gunluk, ham, sorular } = await kos(senaryo);
   writeFileSync(path.join(OUT, `${senaryo.ad}.ham.json`), JSON.stringify(ham, null, 1));
   const beklenen = model(dosya);
   // 2.4.5 kararıyla geçersiz DENETİMLER (K4.1, C0): varsayılan kipte /1 /2 senaryosunda 2.4.4 kural setinin yazıp 2.4.5'in yazmadığı denetimler (yalnız --legacy'de koşar)
@@ -1544,8 +1571,6 @@ for (const dosya of dosyalar) {
     if (atlananDenetim.length) GECERSIZ_DENETIM.push({ senaryo: senaryo.ad, adet: atlananDenetim.length, ornek: atlananDenetim.slice(0, 3) });
   }
   const { toplam, farklar: tumFarklar } = karsilastir(beklenen, program);
-  goIsaretle(tumFarklar, go);
-  if (go.adimlar.length) goHepsi.push({ senaryo: senaryo.ad, adimlar: go.adimlar });
   // 2.4.6 kararıyla DEĞİŞEN beklenti (KARARLAR.md §9 C0b): 2.4.5 kâhininin bu anahtardaki beklentisi farklıysa (ya da anahtar yoksa) programla fark "beklenen sınıf"tadır —
   // 2.4.5 kodunda (değişmemiş program) yalnız bu sınıfta fark beklenir; sınıf dışı fark eski kuralın farkıdır (BULGU / İNCELE, ayrıca incelenir)
   let degisen = null;
@@ -1599,6 +1624,7 @@ for (const dosya of dosyalar) {
   writeFileSync(path.join(OUT, `${senaryo.ad}.fark.json`), JSON.stringify({ toplam, farklar, bilinen, hatalar, ...(YAPIM_UYGULANIR ? { yapimAsamasi: yapim } : {}) }, null, 1));
   const paketDagilimi = liste => Object.entries(liste.reduce((s, y) => ({ ...s, [y.paket]: (s[y.paket] || 0) + 1 }), {})).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([p, n]) => `${p} ${n}`).join(", ");
   console.log(`${senaryo.ad}: ${toplam - farklar.length - bilinen.length - yapimDenetim}/${toplam} tuttu${bilinen.length ? ` · BİLİNEN ${bilinen.length}` : ""}${yapim.length ? ` · YAPIM AŞAMASI ${yapim.length} (${paketDagilimi(yapim)})` : ""}${hatalar.length ? ` · OKUMA HATASI ${hatalar.length}: ${hatalar.join("; ")}` : ""}`);
+  for (const soru of sorular) console.log(`  ? sürücünün yanıtladığı onay sorusu — ${soru}`);
   for (const b of bilinen) console.log(`  ≈ [BİLİNEN] ${b.anahtar}: program ${JSON.stringify(b.program)} · kâhin ${JSON.stringify(b.beklenen)} (${b.kaynak})`);
   if (degisen) {
     const ic = farklar.filter(f => f.sinif246 === SINIF_ADI).length;
@@ -1609,8 +1635,7 @@ for (const dosya of dosyalar) {
     SINIF.dis += dis;
     if (degisen.size || farklar.length) console.log(`  ${SINIF_ADI} beklenti: ${degisen.size} denetim · farkların ${ic}/${farklar.length}'i bu sınıfta${k9 ? `, ${k9}'i KS9 (madde 10 yolu)` : ""}${dis ? ` — SINIF DIŞI ${dis}` : ""}`);
   }
-  if (go.adimlar.length) console.log(`  ⊘ ${GO_ISARET}: ${go.adimlar.length} adım programa gönderilmedi (${go.adimlar.map(x => `${x.id} ${x.islem}`).join(", ")}) — sonraki farklar "${GO_PAKET}" paketinde`);
-  for (const f of farklar) console.log(`  ✗ [${f.sinif} ${f.etiket}${f.sinif246 === "SINIF DIŞI" ? " · SINIF DIŞI" : f.sinif246 === "KS9 madde 10 yolu" ? " · KS9" : ""}${f.go ? ` · GÖ: ${f.go}` : ""}] ${f.anahtar}: program ${JSON.stringify(f.program)} · kâhin ${JSON.stringify(f.beklenen)} (${f.kural})${f.anahtar.endsWith(":durum") && program[f.anahtar.replace(/:durum$/, ":yanit")] ? ` · yanıt: ${program[f.anahtar.replace(/:durum$/, ":yanit")]}` : ""}`);
+  for (const f of farklar) console.log(`  ✗ [${f.sinif} ${f.etiket}${f.sinif246 === "SINIF DIŞI" ? " · SINIF DIŞI" : f.sinif246 === "KS9 madde 10 yolu" ? " · KS9" : ""}] ${f.anahtar}: program ${JSON.stringify(f.program)} · kâhin ${JSON.stringify(f.beklenen)} (${f.kural})${f.anahtar.endsWith(":durum") && program[f.anahtar.replace(/:durum$/, ":yanit")] ? ` · yanıt: ${program[f.anahtar.replace(/:durum$/, ":yanit")]}` : ""}`);
   ozet.push({ ad: senaryo.ad, toplam, fark: farklar.length, bulgu: farklar.filter(f => f.sinif === "BULGU").length, bilinen: bilinen.length });
 }
 
@@ -1657,7 +1682,7 @@ if (YAPIM_UYGULANIR) {
     console.log(`  yapım aşaması listesi mutasyonu ${m.n} (${m.ad}): ${m.yakalandi ? "YAKALANDI" : "YAKALANMADI"}`);
   }
 }
-writeFileSync(path.join(OUT, "ozet.json"), JSON.stringify({ kip: LEGACY ? "legacy (2.4.4 kuralları, anahtarlar açık)" : KURAL, ozet, oncekiKural: ONCEKI, degisen: DEGISEN, farkSinifi: ONCEKI ? SINIF : null, genelToplam, genelFark, okumaHatasi, kacan, bilinen: genelBilinen, bilinenKayitlar: bilinenHepsi, bilinenListesiHatalari: BILINEN.hatalar, atlanan: ATLANAN, gecersizDenetim: GECERSIZ_DENETIM, goIsareti: goHepsi, ...(YAPIM_UYGULANIR ? { yapimAsamasi: genelYapim, yapimAsamasiDenetim: genelYapimDenetim, yapimAsamasiKayitlar: yapimHepsi, yapimAsamasiListesiHatalari: YAPIM.hatalar } : {}) }, null, 1));
+writeFileSync(path.join(OUT, "ozet.json"), JSON.stringify({ kip: LEGACY ? "legacy (2.4.4 kuralları, anahtarlar açık)" : KURAL, ozet, oncekiKural: ONCEKI, degisen: DEGISEN, farkSinifi: ONCEKI ? SINIF : null, genelToplam, genelFark, okumaHatasi, kacan, bilinen: genelBilinen, bilinenKayitlar: bilinenHepsi, bilinenListesiHatalari: BILINEN.hatalar, atlanan: ATLANAN, gecersizDenetim: GECERSIZ_DENETIM, ...(YAPIM_UYGULANIR ? { yapimAsamasi: genelYapim, yapimAsamasiDenetim: genelYapimDenetim, yapimAsamasiKayitlar: yapimHepsi, yapimAsamasiListesiHatalari: YAPIM.hatalar } : {}) }, null, 1));
 // --yapim-asamasi-yaz: listeyi bugünkü farklardan yazar (sıralı, zaman damgasız — iki ardışık koşu aynı dosyayı üretmeli). BİLİNEN listesi sorunluysa YAZMAZ.
 if (YAPIM_YAZ) {
   const bilinenSorun = yapimYazilacak.filter(({ f }) => String(f.sinif).startsWith("BİLİNEN"));
@@ -1728,7 +1753,6 @@ console.log(`\nATLANAN (${LEGACY ? "/3 — yalnız varsayılan kipte koşar" : "
 if (KURAL === "2.4.6") console.log(`\n2.4.6 KARARIYLA DEĞİŞEN BEKLENTİ (KARARLAR.md §9 C0b): ${DEGISEN.reduce((t, x) => t + x.adet, 0)} denetim, ${DEGISEN.filter(x => x.adet).length} senaryo · programla farkların ${SINIF.ic}'i bu sınıfta, ${SINIF.ks9}'i KS9 (madde 10: faturasız Alış İadesi yolu 2.4.5'te yok), ${SINIF.dis}'i SINIF DIŞI`);
 if (KURAL === "2.4.9") console.log(`\n2.4.9 KARARIYLA DEĞİŞEN BEKLENTİ (KARARLAR.md §12; 2.4.6 kâhinine göre): ${DEGISEN.reduce((t, x) => t + x.adet, 0)} denetim, ${DEGISEN.filter(x => x.adet).length} senaryo · programla farkların ${SINIF.ic}'i bu sınıfta, ${SINIF.dis}'i SINIF DIŞI`);
 if (KURAL === "2.5.0") console.log(`\n2.5.0 KARARIYLA DEĞİŞEN BEKLENTİ (KARARLAR.md §13; 2.4.9 kâhinine göre): ${DEGISEN.reduce((t, x) => t + x.adet, 0)} denetim, ${DEGISEN.filter(x => x.adet).length} senaryo · programla farkların ${SINIF.ic}'i bu sınıfta, ${SINIF.dis}'i SINIF DIŞI`);
-console.log(`\n${GO_ISARET} (se2-rapor.md §1): ${goHepsi.reduce((t, x) => t + x.adimlar.length, 0)} adım, ${goHepsi.length} senaryo${goHepsi.length ? ` — ${goHepsi.map(x => `${x.senaryo} (${x.adimlar.map(y => y.id).join(", ")})`).join("; ")}` : ""}`);
 const yapimDagilimi = Object.entries(yapimHepsi.reduce((s, y) => ({ ...s, [y.paket]: (s[y.paket] || 0) + 1 }), {})).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([p, n]) => `${p} ${n}`).join(", ");
 console.log(`\nÖZET [${LEGACY ? "legacy" : KURAL}]: ${dosyalar.length} senaryo, ${genelToplam} denetim, ${genelFark} fark (BULGU ${ozet.reduce((s, o) => s + o.bulgu, 0)}), ${genelBilinen} bilinen sınır (BILINEN.json; başarısız sayılmaz), ${YAPIM_UYGULANIR ? `${genelYapim} yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: ${yapimDagilimi || "yok"}; ${genelYapimDenetim} denetim + ${genelYapim - genelYapimDenetim} okuma hatası; geçti de başarısız da sayılmaz — yayın adayında liste BOŞ olmalı), ` : ""}${okumaHatasi} okuma hatası, ${kacan} yakalanmayan mutasyon, ${ATLANAN.length} atlanan senaryo. Ham çıktı: ${OUT}`);
 if (genelBilinen) console.log(`BİLİNEN SINIRLAR (${genelBilinen}): ${bilinenHepsi.map(b => `${b.senaryo} ${b.anahtar}`).join("; ")}`);

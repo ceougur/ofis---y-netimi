@@ -16,13 +16,29 @@ KD = {
     "TAMAMLANMAMIS_ACILIS": "tamamlanmamis-acilis", "SATISLARIN_MALIYETI_TAHMINI": "smm-tahmini", "KAPANMAMIS_ONCEKI_YIL": "kapanmamis-yil", "EKSI_STOK": "eksi-stok",
     "BORCLU_360": "borclu-360", "KURAL_DEGISIKLIGI_FARKI": "kural-farki", "BILGI_AMACLI": "bilgi-amacli", "AKTIF_PASIF_FARKI": "aktif-pasif-farki",
     "EKSI_KASA": "eksi-bakiye", "TERS_BAKIYE": "eksi-bakiye",
-    "ACILIS_OLABILIR_ONAY_BEKLIYOR": None, "SINIFLANDIRILMAMIS_TAHSILAT": None, "ONCEKI_YIL_KDV_MAHSUBU_YAPILMAMIS": None, "KDV_MAHSUBU_GUNCEL_DEGIL": None,
+    # SÜRÜCÜ BAKIMI 9 (2.5.5 Bilanço ekranı): dört neden artık programda
+    "ACILIS_OLABILIR_ONAY_BEKLIYOR": "acilis-onay-bekliyor", "SINIFLANDIRILMAMIS_TAHSILAT": "siniflandirilmamis-tahsilat",
+    "ONCEKI_YIL_KDV_MAHSUBU_YAPILMAMIS": "onceki-yil-kdv", "KDV_MAHSUBU_GUNCEL_DEGIL": "kdv-mahsubu-guncel-degil",
 }
+# Bilgi satırı (Durum'u değiştirmez): kâhin kodu (':' öncesi) → program kodu
+BILGI = {"KDV_MAHSUBU_YAPILMAMIS": "biten-ay-mahsupsuz"}
 KD_TERS = {}
 for _k, _p in KD.items():
     if _p and _p not in KD_TERS:
         KD_TERS[_p] = _k
 UYGULANDI = {"yapildi", "faturada", "onceden", "rapor", "bekleyen", "devir"}
+
+
+def finansman_yok(S):
+    """SÜRÜCÜ BAKIMI 10: programın gider türü listesinde finansman yok (Ç7b B-1 = B: 780 sonraki sürüm; U 2.5.1-Ç7b-B1), sürücü 'other' (770) gönderir. Devirden sonraki raporlarda BUGÜN
+    görünümü olmadığından kâhinin tam koşusu da bu türle (genel) yapılır; devirden önceki raporlarda U satırları AYNEN durur."""
+    s2 = copy.deepcopy(S)
+    n = 0
+    for o in s2["olaylar"]:
+        if o.get("gider_turu") == "finansman":
+            o["gider_turu"] = "genel"
+            n += 1
+    return s2, n
 
 
 def kahin_raporlari(S, P, B, M, DAL, dal_etiket):
@@ -100,7 +116,7 @@ def kd_satirlari(on, m, k):
         out.append((f"{on}_kd", c, "var" if pk.get(c) else "yok", "var" if kk.get(c) else "yok"))
     if on == "bil":
         pb = {x.get("kod"): True for x in m.get("bilgi") or []}
-        kb = {str(x): True for x in k.get("bilgi") or []}
+        kb = {BILGI.get(_kd_kanon(str(x)), str(x)): True for x in k.get("bilgi") or []}
         for c in sorted(set(pb) | set(kb)):
             out.append(("bil_bilgi", c, "var" if pb.get(c) else "yok", "var" if kb.get(c) else "yok"))
     return out
@@ -122,6 +138,8 @@ def bil_satirlari(m, k):
                         key = "GY"
                     elif h.get("hesaplanmis") and not h.get("hesap"):
                         key = "DNK"
+                    elif h.get("yil") and str(h.get("ad") or "").startswith("Önceki Yıl"):
+                        key = "OY:" + str(h["ad"])   # SÜRÜCÜ BAKIMI 10: yeni yıl dosyasında dağıtılmamış geçen yıl kârı / zararı — iki tarafın satır ADI aynı (590 / 591'in yılı)
                     else:
                         key = _ana(h.get("hesap") or "") or ("?" + str(h.get("hesap")))
                     # Ters bakiye brütleştirmesi (kitap §7.3): program satırı karşı kalemin hesabıyla adlandırır (ör. alacaklı 120 → III.D '340') ve kaynağı `kaynaklar`da verir;
@@ -193,7 +211,7 @@ def deg_satirlari(m, k, urun_kimlik):
             kb = round(int(pay) / int(payda or 1) / 100, 4)
         out.append(("deg_birim", u, None if not x else round(float(x.get("unitCost") or 0), 4), kb))
     out.append(("deg_toplam", "-", (m.get("totals") or {}).get("dssMinor"), k.get("toplam")))
-    pe = {urun_kimlik.get(i, "?" + str(i)) for i in m.get("negative") or []}
+    pe = {urun_kimlik.get(i, "?" + str(i)) for i in ((x.get("id") or x.get("itemId") or x.get("productId")) if isinstance(x, dict) else x for x in m.get("negative") or [])}
     ke = set(k.get("eksi") or [])
     for u in sorted(pe | ke):
         out.append(("deg_eksi", u, u in pe, u in ke))
@@ -232,7 +250,7 @@ def gerekli(tur, k):
         req |= {("bil_kalem", c) for side in ("aktif", "pasif") for c, v in (k.get(side) or {}).items() if v}
         req |= {("bil_toplam", c) for c in ("aktif", "pasif", "fark", "donem_net_kari", "gecmis_yillar_kapanmamis", "gecmis_yillar_kar", "gecmis_yillar_zarar")}
         req |= {("bil_kd", c.split(":")[0]) for c in k.get("kesin_degil") or []}
-        req |= {("bil_bilgi", str(c)) for c in k.get("bilgi") or []}
+        req |= {("bil_bilgi", BILGI.get(_kd_kanon(str(c)), str(c))) for c in k.get("bilgi") or []}
         req.add(("bil_bilgi_amacli", "-"))
     elif tur == "degerleme":
         for u in k.get("urunler") or {}:

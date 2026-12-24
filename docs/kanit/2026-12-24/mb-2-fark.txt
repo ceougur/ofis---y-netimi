@@ -1,0 +1,18 @@
+# taban ff0b53021 ↔ 644555359: test/bagimsiz/muhasebe/senaryolar (git diff --name-status)
+A	test/bagimsiz/muhasebe/senaryolar/beklenen/s233-b24-ucuncu-yil-devri-uc-kar.json
+A	test/bagimsiz/muhasebe/senaryolar/beklenen/s234-b24-ikinci-yil-zarar-kar-kar.json
+A	test/bagimsiz/muhasebe/senaryolar/beklenen/s234t-b24-ikinci-yil-tek-devir.json
+A	test/bagimsiz/muhasebe/senaryolar/beklenen/s235-b24-fiyatsiz-urun-devir.json
+A	test/bagimsiz/muhasebe/senaryolar/beklenen/s236-b24-alis-silme-indirim-donemi.json
+A	test/bagimsiz/muhasebe/senaryolar/beklenen/s237-b24-mevcut-borc-karti-kdv-payi-devirli.json
+A	test/bagimsiz/muhasebe/senaryolar/beklenen/s237d-b24-mevcut-borc-karti-kdv-payi-devirsiz.json
+A	test/bagimsiz/muhasebe/senaryolar/beklenen/s238-b24-sonucu-sifir-yil.json
+A	test/bagimsiz/muhasebe/senaryolar/s233-b24-ucuncu-yil-devri-uc-kar.json
+A	test/bagimsiz/muhasebe/senaryolar/s234-b24-ikinci-yil-zarar-kar-kar.json
+A	test/bagimsiz/muhasebe/senaryolar/s234t-b24-ikinci-yil-tek-devir.json
+A	test/bagimsiz/muhasebe/senaryolar/s235-b24-fiyatsiz-urun-devir.json
+A	test/bagimsiz/muhasebe/senaryolar/s236-b24-alis-silme-indirim-donemi.json
+A	test/bagimsiz/muhasebe/senaryolar/s237-b24-mevcut-borc-karti-kdv-payi-devirli.json
+A	test/bagimsiz/muhasebe/senaryolar/s237d-b24-mevcut-borc-karti-kdv-payi-devirsiz.json
+A	test/bagimsiz/muhasebe/senaryolar/s238-b24-sonucu-sifir-yil.json
+# değişen (M) 0, kalkan (D) 0, yeni (A) 16

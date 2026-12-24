@@ -1,0 +1,68 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k49-13-c5c-duzenlenen-fatura-d-ortadaki-azalir",
+ "bugun": "2026-11-20",
+ "aciklama": "2.5.5 bakım 49 (KARARLAR §61 Y49-9; KULLANICI 1.8 A): düzenlenen fatura kayıt sırasındaki yerini korur. Dilde fatura vadesi yok → vade = belge günü 02.11.2026 (gerçek kurguda 02.12), eşitlik korunur. (d) 1.200, 2.400, 600; 10.11 bağsız 1.500; ortadaki 2.000 olur → 0 / 1.700 / 600. Beklenenler ELLE. DERS 59 — hangi yanlış kod bu testi geçerdi? Sona atan yol 0 / 2.000 / 300 verir; başa alan yol 1.200 / 500 / 600.",
+ "dayanak": "KARARLAR §61 Y49-9; §13 C13.4 (2)",
+ "adimlar": [
+  {
+   "id": "c-DD",
+   "islem": "cari_ac",
+   "ad": "DD",
+   "isim": "Kb49 DD",
+   "tarih": "2026-11-01"
+  },
+  {
+   "id": "f1",
+   "islem": "fatura",
+   "ad": "DD1",
+   "cari": "DD",
+   "tutar": "1200",
+   "adet": 12,
+   "tarih": "2026-11-02"
+  },
+  {
+   "id": "f2",
+   "islem": "fatura",
+   "ad": "DD2",
+   "cari": "DD",
+   "tutar": "2400",
+   "adet": 24,
+   "tarih": "2026-11-02"
+  },
+  {
+   "id": "f3",
+   "islem": "fatura",
+   "ad": "DD3",
+   "cari": "DD",
+   "tutar": "600",
+   "adet": 6,
+   "tarih": "2026-11-02"
+  },
+  {
+   "id": "t",
+   "islem": "tahsilat",
+   "cari": "DD",
+   "tutar": "1500",
+   "tarih": "2026-11-10"
+  },
+  {
+   "id": "z",
+   "islem": "fatura_duzenle",
+   "fatura": "DD2",
+   "adet": 20
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "k1:fatura:DD1:acik": 0,
+  "k1:fatura:DD2:acik": 170000,
+  "k1:fatura:DD3:acik": 60000,
+  "k1:cari:DD:bakiye": 230000,
+  "k1:cari:DD:gecikmis": 230000
+ }
+}

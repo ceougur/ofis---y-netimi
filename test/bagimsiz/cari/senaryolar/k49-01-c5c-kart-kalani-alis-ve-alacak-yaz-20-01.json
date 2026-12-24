@@ -1,0 +1,418 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k49-01-c5c-kart-kalani-alis-ve-alacak-yaz-20-01",
+ "bugun": "2027-01-20",
+ "aciklama": "2.5.5 bakım 49 (KARARLAR §61 Y49-1; KULLANICI 1.1 A): taksit kartının Kalan'ı alış ve Alacak Yaz ile de düşer. F 900 (01.12.2026), kendi kartı 3 × 300 (01.02 / 01.03 / 01.04.2027); KH'de taksitsiz fatura + Mevcut Borç kartı 900. Elle: alış / Alacak Yaz kendi tarihinde vadesi en önce gelen taksiti kapatır (KA t1 200); KC'de tahsilat 300 t1'i, 200 mahsup t2'yi → 0 / 100 / 300; KD 1.000 → kart 0, 100 avans; KE 500 → 01.02'lik 300 + 15.02'lik 200; KJ şüpheli 200 Kalan'ı değiştirmez, gecikmişi yazılmaz. Beklenenler ELLE (kâhin koşulmadan). devir eşi: 31.12.2026, KF'de fatura adımından, öbürlerinde 10.12 adımlarından sonra (t-KC, a-KF, i-KG, x-KI devirden SONRA). DERS 59 — hangi yanlış kod bu testi geçerdi? Karşı kalemi saymayan yol Kalan'ı 900 bırakır; son taksitten düşen yol 20.02'de KA 300 verir; vadeden (alışın vadesinden) düşen KF ile ayrılmaz ama KE'de kart sırası ayırır; alışı tahsilat sayan yol EKH Ödenen'i 100 yapar; kart başına ayrı mahsup eden KE'de 400 / 600 verir. 20.01 tek başına gecikmişi ayırt etmez — 20.02 ve 20.03 ayırır.",
+ "dayanak": "KARARLAR §61 Y49-1; §16 C16.2; §18 Y6-3",
+ "adimlar": [
+  {
+   "id": "c-KA",
+   "islem": "cari_ac",
+   "ad": "KA",
+   "isim": "Kb49 KA",
+   "tarih": "2026-11-20"
+  },
+  {
+   "id": "c-KB",
+   "islem": "cari_ac",
+   "ad": "KB",
+   "isim": "Kb49 KB",
+   "tarih": "2026-11-20"
+  },
+  {
+   "id": "c-KC",
+   "islem": "cari_ac",
+   "ad": "KC",
+   "isim": "Kb49 KC",
+   "tarih": "2026-11-20"
+  },
+  {
+   "id": "c-KD",
+   "islem": "cari_ac",
+   "ad": "KD",
+   "isim": "Kb49 KD",
+   "tarih": "2026-11-20"
+  },
+  {
+   "id": "c-KE",
+   "islem": "cari_ac",
+   "ad": "KE",
+   "isim": "Kb49 KE",
+   "tarih": "2026-11-20"
+  },
+  {
+   "id": "c-KF",
+   "islem": "cari_ac",
+   "ad": "KF",
+   "isim": "Kb49 KF",
+   "tarih": "2026-11-20"
+  },
+  {
+   "id": "c-KG",
+   "islem": "cari_ac",
+   "ad": "KG",
+   "isim": "Kb49 KG",
+   "tarih": "2026-11-20"
+  },
+  {
+   "id": "c-KH",
+   "islem": "cari_ac",
+   "ad": "KH",
+   "isim": "Kb49 KH",
+   "tarih": "2026-11-20"
+  },
+  {
+   "id": "c-KI",
+   "islem": "cari_ac",
+   "ad": "KI",
+   "isim": "Kb49 KI",
+   "tarih": "2026-11-20"
+  },
+  {
+   "id": "c-KJ",
+   "islem": "cari_ac",
+   "ad": "KJ",
+   "isim": "Kb49 KJ",
+   "tarih": "2026-11-20"
+  },
+  {
+   "id": "f-KA",
+   "islem": "fatura",
+   "ad": "FKA",
+   "cari": "KA",
+   "tutar": "900",
+   "tarih": "2026-12-01",
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "f-KB",
+   "islem": "fatura",
+   "ad": "FKB",
+   "cari": "KB",
+   "tutar": "900",
+   "tarih": "2026-12-01",
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "f-KC",
+   "islem": "fatura",
+   "ad": "FKC",
+   "cari": "KC",
+   "tutar": "900",
+   "tarih": "2026-12-01",
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "f-KD",
+   "islem": "fatura",
+   "ad": "FKD",
+   "cari": "KD",
+   "tutar": "900",
+   "tarih": "2026-12-01",
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "f-KE",
+   "islem": "fatura",
+   "ad": "FKE",
+   "cari": "KE",
+   "tutar": "900",
+   "tarih": "2026-12-01",
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "f-KF",
+   "islem": "fatura",
+   "ad": "FKF",
+   "cari": "KF",
+   "tutar": "900",
+   "tarih": "2026-12-01",
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "f-KG",
+   "islem": "fatura",
+   "ad": "FKG",
+   "cari": "KG",
+   "tutar": "900",
+   "tarih": "2026-12-01",
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "f-KH",
+   "islem": "fatura",
+   "ad": "FKH",
+   "cari": "KH",
+   "tutar": "900",
+   "tarih": "2026-12-01"
+  },
+  {
+   "id": "f-KI",
+   "islem": "fatura",
+   "ad": "FKI",
+   "cari": "KI",
+   "tutar": "900",
+   "tarih": "2026-12-01",
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "f-KJ",
+   "islem": "fatura",
+   "ad": "FKJ",
+   "cari": "KJ",
+   "tutar": "900",
+   "tarih": "2026-12-01",
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2027-02-01"
+   }
+  },
+  {
+   "id": "k-KE",
+   "islem": "kart_ac",
+   "ad": "EKE",
+   "cari": "KE",
+   "tutar": "600",
+   "taksit": 2,
+   "ilkVade": "2027-02-15",
+   "tarih": "2026-12-01",
+   "mevcut": false
+  },
+  {
+   "id": "k-KH",
+   "islem": "kart_ac",
+   "ad": "EKH",
+   "cari": "KH",
+   "tutar": "900",
+   "taksit": 3,
+   "ilkVade": "2027-02-01",
+   "tarih": "2026-12-01",
+   "mevcut": true
+  },
+  {
+   "id": "a-KA",
+   "islem": "fatura",
+   "ad": "AKA",
+   "cari": "KA",
+   "tur": "alis",
+   "tutar": "100",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "a-KC",
+   "islem": "fatura",
+   "ad": "AKC",
+   "cari": "KC",
+   "tur": "alis",
+   "tutar": "100",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "a-KD",
+   "islem": "fatura",
+   "ad": "AKD",
+   "cari": "KD",
+   "tur": "alis",
+   "tutar": "1000",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "a-KE",
+   "islem": "fatura",
+   "ad": "AKE",
+   "cari": "KE",
+   "tur": "alis",
+   "tutar": "500",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "a-KG",
+   "islem": "fatura",
+   "ad": "AKG",
+   "cari": "KG",
+   "tur": "alis",
+   "tutar": "100",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "a-KH",
+   "islem": "fatura",
+   "ad": "AKH",
+   "cari": "KH",
+   "tur": "alis",
+   "tutar": "100",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "a-KJ",
+   "islem": "fatura",
+   "ad": "AKJ",
+   "cari": "KJ",
+   "tur": "alis",
+   "tutar": "100",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "y-KB",
+   "islem": "alacak",
+   "cari": "KB",
+   "tutar": "100",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "y-KC",
+   "islem": "alacak",
+   "cari": "KC",
+   "tutar": "100",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "y-KI",
+   "islem": "alacak",
+   "cari": "KI",
+   "tutar": "100",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "s-KJ",
+   "islem": "supheli_al",
+   "ad": "SKJ",
+   "cari": "KJ",
+   "tutar": "200",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "t-KC",
+   "islem": "kart_tahsilat",
+   "fatura": "FKC",
+   "cari": "KC",
+   "tutar": "300",
+   "tarih": "2027-01-05"
+  },
+  {
+   "id": "a-KF",
+   "islem": "fatura",
+   "ad": "AKF",
+   "cari": "KF",
+   "tur": "alis",
+   "tutar": "100",
+   "tarih": "2027-01-10"
+  },
+  {
+   "id": "i-KG",
+   "islem": "fatura_iptal",
+   "fatura": "AKG",
+   "tarih": "2027-01-12"
+  },
+  {
+   "id": "x-KI",
+   "islem": "hareket_sil",
+   "cari": "KI",
+   "hareket": "y-KI"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "k1:cari:KA:bakiye": 80000,
+  "k1:cari:KA:gecikmis": 0,
+  "k1:kart:fatura:FKA:kapali": false,
+  "k1:kart:fatura:FKA:toplam": 90000,
+  "k1:kart:fatura:FKA:kalan": 80000,
+  "k1:cari:KB:bakiye": 80000,
+  "k1:cari:KB:gecikmis": 0,
+  "k1:kart:fatura:FKB:kapali": false,
+  "k1:kart:fatura:FKB:toplam": 90000,
+  "k1:kart:fatura:FKB:kalan": 80000,
+  "k1:cari:KC:bakiye": 40000,
+  "k1:cari:KC:gecikmis": 0,
+  "k1:kart:fatura:FKC:kapali": false,
+  "k1:kart:fatura:FKC:toplam": 90000,
+  "k1:kart:fatura:FKC:kalan": 40000,
+  "k1:cari:KD:bakiye": -10000,
+  "k1:cari:KD:gecikmis": 0,
+  "k1:kart:fatura:FKD:kapali": false,
+  "k1:kart:fatura:FKD:toplam": 90000,
+  "k1:kart:fatura:FKD:kalan": 0,
+  "k1:cari:KE:bakiye": 100000,
+  "k1:cari:KE:gecikmis": 0,
+  "k1:kart:fatura:FKE:kapali": false,
+  "k1:kart:fatura:FKE:toplam": 90000,
+  "k1:kart:fatura:FKE:kalan": 60000,
+  "k1:cari:KF:bakiye": 80000,
+  "k1:cari:KF:gecikmis": 0,
+  "k1:kart:fatura:FKF:kapali": false,
+  "k1:kart:fatura:FKF:toplam": 90000,
+  "k1:kart:fatura:FKF:kalan": 80000,
+  "k1:cari:KG:bakiye": 90000,
+  "k1:cari:KG:gecikmis": 0,
+  "k1:cari:KH:bakiye": 80000,
+  "k1:cari:KH:gecikmis": 0,
+  "k1:cari:KI:bakiye": 90000,
+  "k1:cari:KI:gecikmis": 0,
+  "k1:cari:KJ:bakiye": 80000,
+  "k1:kart:fatura:FKJ:kapali": false,
+  "k1:kart:fatura:FKJ:toplam": 90000,
+  "k1:kart:fatura:FKJ:kalan": 80000,
+  "k1:kart:EKE:toplam": 60000,
+  "k1:kart:EKE:odenen": 0,
+  "k1:kart:EKE:kalan": 40000,
+  "k1:kart:EKH:toplam": 90000,
+  "k1:kart:EKH:odenen": 0,
+  "k1:kart:EKH:kalan": 80000,
+  "k1:kart:EKH:mevcutBorc": true,
+  "k1:kart:EKH:taksit1:odenen": 0,
+  "k1:kart:EKH:taksit2:odenen": 0,
+  "k1:kart:EKH:taksit3:odenen": 0,
+  "adim:t-KC:durum": "ok",
+  "k1:fatura:FKG:acik": 90000,
+  "k1:fatura:FKI:acik": 90000
+ },
+ "elleYok": [
+  "k1:fatura:FKA:acik",
+  "k1:fatura:FKB:acik",
+  "k1:fatura:FKC:acik",
+  "k1:fatura:FKD:acik",
+  "k1:fatura:FKE:acik",
+  "k1:fatura:FKF:acik",
+  "k1:fatura:FKH:acik",
+  "k1:fatura:FKJ:acik",
+  "k1:cari:KJ:gecikmis"
+ ],
+ "elleBelirsiz": [
+  [
+   "cari KJ",
+   "gecikmiş"
+  ],
+  [
+   "SK-15"
+  ]
+ ]
+}

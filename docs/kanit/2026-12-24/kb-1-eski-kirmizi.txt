@@ -1,0 +1,312 @@
+d19-c5-s92-okuma-ayrisan.json k1:cari:N4:gecikmis elle 10000 kâhin ANAHTAR YOK
+d19-c5-s92-okuma-ayrisan.json k1:kart:KN4:kalan elle 70000 kâhin ANAHTAR YOK
+d27-c5-s99-taksitli-avans.json k1:cari:P5:gecikmis elle 50000 kâhin ANAHTAR YOK
+d27-c5-s99-taksitli-avans.json k1:kart:fatura:P5F:toplam elle 90000 kâhin ANAHTAR YOK
+d27-c5-s99-taksitli-avans.json k1:kart:fatura:P5F:kalan elle 50000 kâhin ANAHTAR YOK
+d27-c5-s99-taksitli-avans.json k1:kart:fatura:P5F:kapali elle False kâhin ANAHTAR YOK
+d34-c5-s110-kendi-borcu.json k1:cari:E10:gecikmis elle 60000 kâhin ANAHTAR YOK
+d34-c5-s110-kendi-borcu.json k1:kart:KE10:kalan elle 90000 kâhin ANAHTAR YOK
+d43-c5-bilinen-sinir-sus15.json k1:kart:KU3:kalan elle 70000 kâhin ANAHTAR YOK
+d43-c5-bilinen-sinir-sus15.json k1:cari:U3:gecikmis elle 10000 kâhin ANAHTAR YOK
+d47-c5-s168-s181-bagli-tahsilat.json adim:z6t1:durum elle ok kâhin ret
+d47-c5-s168-s181-bagli-tahsilat.json adim:z6t2:durum YOK beklendi, var: ok
+d47-c5-s168-s181-bagli-tahsilat.json k1:cari:Z6:bakiye YOK beklendi, var: 100000
+d47-c5-s168-s181-bagli-tahsilat.json belirsiz yok ['cari Z6', 'SK-38 (a)']
+gp03-c5c-gider-odemesi-karsiligini-yaz.j adim:xd:durum elle ok kâhin ANAHTAR YOK
+gp03-c5c-gider-odemesi-karsiligini-yaz.j k2:cari:M1:bakiye elle 50000 kâhin ANAHTAR YOK
+gp03-c5c-gider-odemesi-karsiligini-yaz.j k2:cari:M1:gecikmis elle 50000 kâhin ANAHTAR YOK
+gp03-c5c-gider-odemesi-karsiligini-yaz.j k2:cari:X1:bakiye elle -300000 kâhin ANAHTAR YOK
+gp03-c5c-gider-odemesi-karsiligini-yaz.j k2:cari:X2:bakiye elle 0 kâhin ANAHTAR YOK
+gp04-c5c-gider-odemesi-carisi-degisir.js k1:cari:G1:bakiye elle -300000 kâhin ANAHTAR YOK
+gp04-c5c-gider-odemesi-carisi-degisir.js k1:cari:G2:bakiye elle -100000 kâhin ANAHTAR YOK
+gp04-c5c-gider-odemesi-carisi-degisir.js k2:cari:G1:bakiye elle -300000 kâhin ANAHTAR YOK
+gp04-c5c-gider-odemesi-carisi-degisir.js k2:cari:G2:bakiye elle -100000 kâhin ANAHTAR YOK
+gp04-c5c-gider-odemesi-carisi-degisir.js k3:cari:G1:bakiye elle -300000 kâhin ANAHTAR YOK
+gp04-c5c-gider-odemesi-carisi-degisir.js k3:cari:G2:bakiye elle -200000 kâhin ANAHTAR YOK
+gp04-c5c-gider-odemesi-carisi-degisir.js adim:z1:durum elle ok kâhin ANAHTAR YOK
+gp05-c5c-gider-odemesi-musteri-ve-suphel k1:cari:GM:bakiye elle 50000 kâhin ANAHTAR YOK
+gp05-c5c-gider-odemesi-musteri-ve-suphel k1:cari:GM:gecikmis elle 50000 kâhin ANAHTAR YOK
+gp05-c5c-gider-odemesi-musteri-ve-suphel k1:kasa elle -90000 kâhin ANAHTAR YOK
+gp05-c5c-gider-odemesi-musteri-ve-suphel adim:o2:durum elle ok kâhin ANAHTAR YOK
+gp06-c5c-gider-odemesi-sonradan-isaretle ÇIKTI odeme_duzenle z1: yalnız etkin, işaretli (Gider Ödemesi) ödemede (§47 Y35-5 — senaryo hatası)
+k48-06-c5c-avans-payi-kilitsiz-ve-mf-20- k1:cari:VC:gecikmis elle 5000 kâhin ANAHTAR YOK
+k48-06-c5c-avans-payi-kilitsiz-ve-mf-20- k1:kart:fatura:FVC:toplam elle 90000 kâhin ANAHTAR YOK
+k48-06-c5c-avans-payi-kilitsiz-ve-mf-20- k1:kart:fatura:FVC:kalan elle 65000 kâhin ANAHTAR YOK
+k49-01-c5c-kart-kalani-alis-ve-alacak-ya k1:cari:KA:gecikmis elle 0 kâhin ANAHTAR YOK
+k49-01-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKA:kapali elle False kâhin ANAHTAR YOK
+k49-01-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKA:toplam elle 90000 kâhin ANAHTAR YOK
+k49-01-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKA:kalan elle 80000 kâhin ANAHTAR YOK
+k49-01-c5c-kart-kalani-alis-ve-alacak-ya k1:cari:KB:gecikmis elle 0 kâhin ANAHTAR YOK
+k49-01-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKB:kapali elle False kâhin ANAHTAR YOK
+k49-01-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKB:toplam elle 90000 kâhin ANAHTAR YOK
+k49-01-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKB:kalan elle 80000 kâhin ANAHTAR YOK
+k49-01-c5c-kart-kalani-alis-ve-alacak-ya k1:cari:KC:gecikmis elle 0 kâhin ANAHTAR YOK
+k49-01-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKC:kapali elle False kâhin ANAHTAR YOK
+k49-01-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKC:toplam elle 90000 kâhin ANAHTAR YOK
+k49-01-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKC:kalan elle 40000 kâhin ANAHTAR YOK
+k49-01-c5c-kart-kalani-alis-ve-alacak-ya k1:cari:KD:gecikmis elle 0 kâhin ANAHTAR YOK
+k49-01-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKD:kapali elle False kâhin ANAHTAR YOK
+k49-01-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKD:toplam elle 90000 kâhin ANAHTAR YOK
+k49-01-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKD:kalan elle 0 kâhin ANAHTAR YOK
+k49-01-c5c-kart-kalani-alis-ve-alacak-ya k1:cari:KE:gecikmis elle 0 kâhin ANAHTAR YOK
+k49-01-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKE:kapali elle False kâhin ANAHTAR YOK
+k49-01-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKE:toplam elle 90000 kâhin ANAHTAR YOK
+k49-01-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKE:kalan elle 60000 kâhin ANAHTAR YOK
+k49-01-c5c-kart-kalani-alis-ve-alacak-ya k1:cari:KF:gecikmis elle 0 kâhin ANAHTAR YOK
+k49-01-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKF:kapali elle False kâhin ANAHTAR YOK
+k49-01-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKF:toplam elle 90000 kâhin ANAHTAR YOK
+k49-01-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKF:kalan elle 80000 kâhin ANAHTAR YOK
+k49-01-c5c-kart-kalani-alis-ve-alacak-ya k1:cari:KH:gecikmis elle 0 kâhin ANAHTAR YOK
+k49-01-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKJ:kapali elle False kâhin ANAHTAR YOK
+k49-01-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKJ:toplam elle 90000 kâhin ANAHTAR YOK
+k49-01-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKJ:kalan elle 80000 kâhin ANAHTAR YOK
+k49-01-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:EKE:kalan elle 40000 kâhin ANAHTAR YOK
+k49-01-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:EKH:kalan elle 80000 kâhin ANAHTAR YOK
+k49-01-c5c-kart-kalani-alis-ve-alacak-ya k1:fatura:FKE:acik YOK beklendi, var: 90000
+k49-01-c5c-kart-kalani-alis-ve-alacak-ya k1:fatura:FKH:acik YOK beklendi, var: 90000
+k49-02-c5c-kart-kalani-alis-ve-alacak-ya k1:cari:KA:gecikmis elle 20000 kâhin ANAHTAR YOK
+k49-02-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKA:kapali elle False kâhin ANAHTAR YOK
+k49-02-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKA:toplam elle 90000 kâhin ANAHTAR YOK
+k49-02-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKA:kalan elle 80000 kâhin ANAHTAR YOK
+k49-02-c5c-kart-kalani-alis-ve-alacak-ya k1:cari:KB:gecikmis elle 20000 kâhin ANAHTAR YOK
+k49-02-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKB:kapali elle False kâhin ANAHTAR YOK
+k49-02-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKB:toplam elle 90000 kâhin ANAHTAR YOK
+k49-02-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKB:kalan elle 80000 kâhin ANAHTAR YOK
+k49-02-c5c-kart-kalani-alis-ve-alacak-ya k1:cari:KC:gecikmis elle 0 kâhin ANAHTAR YOK
+k49-02-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKC:kapali elle False kâhin ANAHTAR YOK
+k49-02-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKC:toplam elle 90000 kâhin ANAHTAR YOK
+k49-02-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKC:kalan elle 40000 kâhin ANAHTAR YOK
+k49-02-c5c-kart-kalani-alis-ve-alacak-ya k1:cari:KD:gecikmis elle 0 kâhin ANAHTAR YOK
+k49-02-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKD:kapali elle False kâhin ANAHTAR YOK
+k49-02-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKD:toplam elle 90000 kâhin ANAHTAR YOK
+k49-02-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKD:kalan elle 0 kâhin ANAHTAR YOK
+k49-02-c5c-kart-kalani-alis-ve-alacak-ya k1:cari:KE:gecikmis elle 10000 kâhin ANAHTAR YOK
+k49-02-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKE:kapali elle False kâhin ANAHTAR YOK
+k49-02-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKE:toplam elle 90000 kâhin ANAHTAR YOK
+k49-02-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKE:kalan elle 60000 kâhin ANAHTAR YOK
+k49-02-c5c-kart-kalani-alis-ve-alacak-ya k1:cari:KF:gecikmis elle 20000 kâhin ANAHTAR YOK
+k49-02-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKF:kapali elle False kâhin ANAHTAR YOK
+k49-02-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKF:toplam elle 90000 kâhin ANAHTAR YOK
+k49-02-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKF:kalan elle 80000 kâhin ANAHTAR YOK
+k49-02-c5c-kart-kalani-alis-ve-alacak-ya k1:cari:KH:gecikmis elle 20000 kâhin ANAHTAR YOK
+k49-02-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKJ:kapali elle False kâhin ANAHTAR YOK
+k49-02-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKJ:toplam elle 90000 kâhin ANAHTAR YOK
+k49-02-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKJ:kalan elle 80000 kâhin ANAHTAR YOK
+k49-02-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:EKE:kalan elle 40000 kâhin ANAHTAR YOK
+k49-02-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:EKH:kalan elle 80000 kâhin ANAHTAR YOK
+k49-02-c5c-kart-kalani-alis-ve-alacak-ya k1:fatura:FKE:acik YOK beklendi, var: 90000
+k49-02-c5c-kart-kalani-alis-ve-alacak-ya k1:fatura:FKH:acik YOK beklendi, var: 90000
+k49-03-c5c-kart-kalani-alis-ve-alacak-ya k1:cari:KA:gecikmis elle 50000 kâhin ANAHTAR YOK
+k49-03-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKA:kapali elle False kâhin ANAHTAR YOK
+k49-03-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKA:toplam elle 90000 kâhin ANAHTAR YOK
+k49-03-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKA:kalan elle 80000 kâhin ANAHTAR YOK
+k49-03-c5c-kart-kalani-alis-ve-alacak-ya k1:cari:KB:gecikmis elle 50000 kâhin ANAHTAR YOK
+k49-03-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKB:kapali elle False kâhin ANAHTAR YOK
+k49-03-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKB:toplam elle 90000 kâhin ANAHTAR YOK
+k49-03-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKB:kalan elle 80000 kâhin ANAHTAR YOK
+k49-03-c5c-kart-kalani-alis-ve-alacak-ya k1:cari:KC:gecikmis elle 10000 kâhin ANAHTAR YOK
+k49-03-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKC:kapali elle False kâhin ANAHTAR YOK
+k49-03-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKC:toplam elle 90000 kâhin ANAHTAR YOK
+k49-03-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKC:kalan elle 40000 kâhin ANAHTAR YOK
+k49-03-c5c-kart-kalani-alis-ve-alacak-ya k1:cari:KD:gecikmis elle 0 kâhin ANAHTAR YOK
+k49-03-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKD:kapali elle False kâhin ANAHTAR YOK
+k49-03-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKD:toplam elle 90000 kâhin ANAHTAR YOK
+k49-03-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKD:kalan elle 0 kâhin ANAHTAR YOK
+k49-03-c5c-kart-kalani-alis-ve-alacak-ya k1:cari:KE:gecikmis elle 70000 kâhin ANAHTAR YOK
+k49-03-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKE:kapali elle False kâhin ANAHTAR YOK
+k49-03-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKE:toplam elle 90000 kâhin ANAHTAR YOK
+k49-03-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKE:kalan elle 60000 kâhin ANAHTAR YOK
+k49-03-c5c-kart-kalani-alis-ve-alacak-ya k1:cari:KF:gecikmis elle 50000 kâhin ANAHTAR YOK
+k49-03-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKF:kapali elle False kâhin ANAHTAR YOK
+k49-03-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKF:toplam elle 90000 kâhin ANAHTAR YOK
+k49-03-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKF:kalan elle 80000 kâhin ANAHTAR YOK
+k49-03-c5c-kart-kalani-alis-ve-alacak-ya k1:cari:KH:gecikmis elle 50000 kâhin ANAHTAR YOK
+k49-03-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKJ:kapali elle False kâhin ANAHTAR YOK
+k49-03-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKJ:toplam elle 90000 kâhin ANAHTAR YOK
+k49-03-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:fatura:FKJ:kalan elle 80000 kâhin ANAHTAR YOK
+k49-03-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:EKE:kalan elle 40000 kâhin ANAHTAR YOK
+k49-03-c5c-kart-kalani-alis-ve-alacak-ya k1:kart:EKH:kalan elle 80000 kâhin ANAHTAR YOK
+k49-03-c5c-kart-kalani-alis-ve-alacak-ya k1:fatura:FKE:acik YOK beklendi, var: 90000
+k49-03-c5c-kart-kalani-alis-ve-alacak-ya k1:fatura:FKH:acik YOK beklendi, var: 90000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:ASA:acik elle 0 kâhin 60000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:BSA:acik elle 30000 kâhin 50000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SA:bakiye elle 30000 kâhin 110000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:ASB:acik elle 0 kâhin 60000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:BSB:acik elle 30000 kâhin 50000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SB:bakiye elle 30000 kâhin 110000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:ASD:acik elle 30000 kâhin 50000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:BSD:acik elle 0 kâhin 60000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SD:bakiye elle 30000 kâhin 110000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:ASE:acik elle 30000 kâhin 50000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:BSE:acik elle 0 kâhin 60000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SE:bakiye elle 30000 kâhin 110000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:ASG:acik elle 0 kâhin 60000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:BSG:acik elle 30000 kâhin 50000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SG:bakiye elle 30000 kâhin 110000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k2:fatura:ASA:acik elle 0 kâhin 60000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k2:fatura:BSA:acik elle 30000 kâhin 50000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k2:cari:SA:bakiye elle 30000 kâhin 110000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k2:fatura:ASB:acik elle 0 kâhin 60000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k2:fatura:BSB:acik elle 30000 kâhin 50000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k2:cari:SB:bakiye elle 30000 kâhin 110000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k2:fatura:ASD:acik elle 30000 kâhin 50000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k2:fatura:BSD:acik elle 0 kâhin 60000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k2:cari:SD:bakiye elle 30000 kâhin 110000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k2:fatura:ASE:acik elle 30000 kâhin 50000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k2:fatura:BSE:acik elle 0 kâhin 60000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k2:cari:SE:bakiye elle 30000 kâhin 110000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k2:fatura:ASG:acik elle 0 kâhin 60000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k2:fatura:BSG:acik elle 30000 kâhin 50000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k2:cari:SG:bakiye elle 30000 kâhin 110000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil adim:t-SA:durum elle ok kâhin ret
+k49-04-c5c-s-255-19-supheli-fazla-tahsil adim:d1-SA:durum elle ret kâhin ok
+k49-04-c5c-s-255-19-supheli-fazla-tahsil adim:t-SB:durum elle ok kâhin ret
+k49-04-c5c-s-255-19-supheli-fazla-tahsil adim:d1-SB:durum elle ret kâhin ok
+k49-04-c5c-s-255-19-supheli-fazla-tahsil adim:t-SD:durum elle ok kâhin ret
+k49-04-c5c-s-255-19-supheli-fazla-tahsil adim:d1-SD:durum elle ret kâhin ok
+k49-04-c5c-s-255-19-supheli-fazla-tahsil adim:d2-SD:durum elle ok kâhin ret
+k49-04-c5c-s-255-19-supheli-fazla-tahsil adim:t-SE:durum elle ok kâhin ret
+k49-04-c5c-s-255-19-supheli-fazla-tahsil adim:d1-SE:durum elle ret kâhin ok
+k49-04-c5c-s-255-19-supheli-fazla-tahsil adim:d2-SE:durum elle ok kâhin ret
+k49-04-c5c-s-255-19-supheli-fazla-tahsil adim:t-SG:durum elle ok kâhin ret
+k49-04-c5c-s-255-19-supheli-fazla-tahsil adim:d1-SG:durum elle ret kâhin ok
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SA:gecikmis YOK beklendi, var: 0
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SB:gecikmis YOK beklendi, var: 0
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SD:gecikmis YOK beklendi, var: 60000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SE:gecikmis YOK beklendi, var: 60000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SG:gecikmis YOK beklendi, var: 0
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k2:cari:SA:gecikmis YOK beklendi, var: 0
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k2:cari:SB:gecikmis YOK beklendi, var: 0
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k2:cari:SD:gecikmis YOK beklendi, var: 60000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k2:cari:SE:gecikmis YOK beklendi, var: 60000
+k49-04-c5c-s-255-19-supheli-fazla-tahsil k2:cari:SG:gecikmis YOK beklendi, var: 0
+k49-04-c5c-s-255-19-supheli-fazla-tahsil belirsiz yok ['cari SA', 'S138']
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:ASA:acik elle 0 kâhin 60000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:BSA:acik elle 30000 kâhin 50000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SA:bakiye elle 30000 kâhin 110000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:ASB:acik elle 0 kâhin 60000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:BSB:acik elle 30000 kâhin 50000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SB:bakiye elle 30000 kâhin 110000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:ASD:acik elle 30000 kâhin 50000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:BSD:acik elle 0 kâhin 60000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SD:bakiye elle 30000 kâhin 110000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:ASE:acik elle 30000 kâhin 50000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:BSE:acik elle 0 kâhin 60000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SE:bakiye elle 30000 kâhin 110000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:ASG:acik elle 0 kâhin 60000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:BSG:acik elle 30000 kâhin 50000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SG:bakiye elle 30000 kâhin 110000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k2:fatura:ASA:acik elle 0 kâhin 60000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k2:fatura:BSA:acik elle 30000 kâhin 50000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k2:cari:SA:bakiye elle 30000 kâhin 110000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k2:fatura:ASB:acik elle 0 kâhin 60000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k2:fatura:BSB:acik elle 30000 kâhin 50000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k2:cari:SB:bakiye elle 30000 kâhin 110000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k2:fatura:ASD:acik elle 30000 kâhin 50000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k2:fatura:BSD:acik elle 0 kâhin 60000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k2:cari:SD:bakiye elle 30000 kâhin 110000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k2:fatura:ASE:acik elle 30000 kâhin 50000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k2:fatura:BSE:acik elle 0 kâhin 60000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k2:cari:SE:bakiye elle 30000 kâhin 110000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k2:fatura:ASG:acik elle 0 kâhin 60000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k2:fatura:BSG:acik elle 30000 kâhin 50000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k2:cari:SG:bakiye elle 30000 kâhin 110000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil adim:t-SA:durum elle ok kâhin ret
+k49-05-c5c-s-255-19-supheli-fazla-tahsil adim:d1-SA:durum elle ret kâhin ok
+k49-05-c5c-s-255-19-supheli-fazla-tahsil adim:t-SB:durum elle ok kâhin ret
+k49-05-c5c-s-255-19-supheli-fazla-tahsil adim:d1-SB:durum elle ret kâhin ok
+k49-05-c5c-s-255-19-supheli-fazla-tahsil adim:t-SD:durum elle ok kâhin ret
+k49-05-c5c-s-255-19-supheli-fazla-tahsil adim:d1-SD:durum elle ret kâhin ok
+k49-05-c5c-s-255-19-supheli-fazla-tahsil adim:d2-SD:durum elle ok kâhin ret
+k49-05-c5c-s-255-19-supheli-fazla-tahsil adim:t-SE:durum elle ok kâhin ret
+k49-05-c5c-s-255-19-supheli-fazla-tahsil adim:d1-SE:durum elle ret kâhin ok
+k49-05-c5c-s-255-19-supheli-fazla-tahsil adim:d2-SE:durum elle ok kâhin ret
+k49-05-c5c-s-255-19-supheli-fazla-tahsil adim:t-SG:durum elle ok kâhin ret
+k49-05-c5c-s-255-19-supheli-fazla-tahsil adim:d1-SG:durum elle ret kâhin ok
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SA:gecikmis YOK beklendi, var: 0
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SB:gecikmis YOK beklendi, var: 0
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SD:gecikmis YOK beklendi, var: 60000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SE:gecikmis YOK beklendi, var: 60000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SG:gecikmis YOK beklendi, var: 0
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k2:cari:SA:gecikmis YOK beklendi, var: 0
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k2:cari:SB:gecikmis YOK beklendi, var: 0
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k2:cari:SD:gecikmis YOK beklendi, var: 60000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k2:cari:SE:gecikmis YOK beklendi, var: 60000
+k49-05-c5c-s-255-19-supheli-fazla-tahsil k2:cari:SG:gecikmis YOK beklendi, var: 0
+k49-05-c5c-s-255-19-supheli-fazla-tahsil belirsiz yok ['cari SA', 'S138']
+k49-06-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:ASA:acik elle 0 kâhin 60000
+k49-06-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:BSA:acik elle 30000 kâhin 50000
+k49-06-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SA:bakiye elle 30000 kâhin 110000
+k49-06-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:ASB:acik elle 0 kâhin 60000
+k49-06-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:BSB:acik elle 30000 kâhin 50000
+k49-06-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SB:bakiye elle 30000 kâhin 110000
+k49-06-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:ASD:acik elle 30000 kâhin 50000
+k49-06-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:BSD:acik elle 0 kâhin 60000
+k49-06-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SD:bakiye elle 30000 kâhin 110000
+k49-06-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:ASE:acik elle 30000 kâhin 50000
+k49-06-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:BSE:acik elle 0 kâhin 60000
+k49-06-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SE:bakiye elle 30000 kâhin 110000
+k49-06-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:ASG:acik elle 0 kâhin 60000
+k49-06-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:BSG:acik elle 30000 kâhin 50000
+k49-06-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SG:bakiye elle 30000 kâhin 110000
+k49-06-c5c-s-255-19-supheli-fazla-tahsil adim:t-SA:durum elle ok kâhin ret
+k49-06-c5c-s-255-19-supheli-fazla-tahsil adim:d1-SA:durum elle ret kâhin ok
+k49-06-c5c-s-255-19-supheli-fazla-tahsil adim:t-SB:durum elle ok kâhin ret
+k49-06-c5c-s-255-19-supheli-fazla-tahsil adim:d1-SB:durum elle ret kâhin ok
+k49-06-c5c-s-255-19-supheli-fazla-tahsil adim:t-SD:durum elle ok kâhin ret
+k49-06-c5c-s-255-19-supheli-fazla-tahsil adim:d1-SD:durum elle ret kâhin ok
+k49-06-c5c-s-255-19-supheli-fazla-tahsil adim:d2-SD:durum elle ok kâhin ret
+k49-06-c5c-s-255-19-supheli-fazla-tahsil adim:t-SE:durum elle ok kâhin ret
+k49-06-c5c-s-255-19-supheli-fazla-tahsil adim:d1-SE:durum elle ret kâhin ok
+k49-06-c5c-s-255-19-supheli-fazla-tahsil adim:d2-SE:durum elle ok kâhin ret
+k49-06-c5c-s-255-19-supheli-fazla-tahsil adim:t-SG:durum elle ok kâhin ret
+k49-06-c5c-s-255-19-supheli-fazla-tahsil adim:d1-SG:durum elle ret kâhin ok
+k49-06-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SA:gecikmis YOK beklendi, var: 0
+k49-06-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SB:gecikmis YOK beklendi, var: 0
+k49-06-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SD:gecikmis YOK beklendi, var: 60000
+k49-06-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SE:gecikmis YOK beklendi, var: 60000
+k49-06-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SG:gecikmis YOK beklendi, var: 0
+k49-06-c5c-s-255-19-supheli-fazla-tahsil belirsiz yok ['cari SA', 'S138']
+k49-07-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:ASA:acik elle 0 kâhin 60000
+k49-07-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:BSA:acik elle 30000 kâhin 50000
+k49-07-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SA:bakiye elle 30000 kâhin 110000
+k49-07-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:ASB:acik elle 0 kâhin 60000
+k49-07-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:BSB:acik elle 30000 kâhin 50000
+k49-07-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SB:bakiye elle 30000 kâhin 110000
+k49-07-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:ASD:acik elle 30000 kâhin 50000
+k49-07-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:BSD:acik elle 0 kâhin 60000
+k49-07-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SD:bakiye elle 30000 kâhin 110000
+k49-07-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:ASE:acik elle 30000 kâhin 50000
+k49-07-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:BSE:acik elle 0 kâhin 60000
+k49-07-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SE:bakiye elle 30000 kâhin 110000
+k49-07-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:ASG:acik elle 0 kâhin 60000
+k49-07-c5c-s-255-19-supheli-fazla-tahsil k1:fatura:BSG:acik elle 30000 kâhin 50000
+k49-07-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SG:bakiye elle 30000 kâhin 110000
+k49-07-c5c-s-255-19-supheli-fazla-tahsil adim:t-SA:durum elle ok kâhin ret
+k49-07-c5c-s-255-19-supheli-fazla-tahsil adim:d1-SA:durum elle ret kâhin ok
+k49-07-c5c-s-255-19-supheli-fazla-tahsil adim:t-SB:durum elle ok kâhin ret
+k49-07-c5c-s-255-19-supheli-fazla-tahsil adim:d1-SB:durum elle ret kâhin ok
+k49-07-c5c-s-255-19-supheli-fazla-tahsil adim:t-SD:durum elle ok kâhin ret
+k49-07-c5c-s-255-19-supheli-fazla-tahsil adim:d1-SD:durum elle ret kâhin ok
+k49-07-c5c-s-255-19-supheli-fazla-tahsil adim:d2-SD:durum elle ok kâhin ret
+k49-07-c5c-s-255-19-supheli-fazla-tahsil adim:t-SE:durum elle ok kâhin ret
+k49-07-c5c-s-255-19-supheli-fazla-tahsil adim:d1-SE:durum elle ret kâhin ok
+k49-07-c5c-s-255-19-supheli-fazla-tahsil adim:d2-SE:durum elle ok kâhin ret
+k49-07-c5c-s-255-19-supheli-fazla-tahsil adim:t-SG:durum elle ok kâhin ret
+k49-07-c5c-s-255-19-supheli-fazla-tahsil adim:d1-SG:durum elle ret kâhin ok
+k49-07-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SA:gecikmis YOK beklendi, var: 0
+k49-07-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SB:gecikmis YOK beklendi, var: 0
+k49-07-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SD:gecikmis YOK beklendi, var: 60000
+k49-07-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SE:gecikmis YOK beklendi, var: 60000
+k49-07-c5c-s-255-19-supheli-fazla-tahsil k1:cari:SG:gecikmis YOK beklendi, var: 0
+k49-07-c5c-s-255-19-supheli-fazla-tahsil belirsiz yok ['cari SA', 'S138']
+k49-11-c5c-karsiligi-yazilmamis-odeme-ha k1:hatirlatma:HA:gider elle False kâhin True
+k49-11-c5c-karsiligi-yazilmamis-odeme-ha k1:hatirlatma:HA:neden elle Gecikmiş Borç Yok kâhin 
+k49-11-c5c-karsiligi-yazilmamis-odeme-ha k1:hatirlatma:HC:gider elle False kâhin True
+k49-11-c5c-karsiligi-yazilmamis-odeme-ha k1:hatirlatma:HC:neden elle Gecikmiş Borç Yok kâhin 
+k49-11-c5c-karsiligi-yazilmamis-odeme-ha k1:hatirlatma:HB:tutar elle 50000 kâhin 950000
+k49-11-c5c-karsiligi-yazilmamis-odeme-ha k1:hatirlatma:HB:kalemSayisi elle 1 kâhin 2
+k49-11-c5c-karsiligi-yazilmamis-odeme-ha k1:hatirlatma:giden elle 3 kâhin 5
+k49-11-c5c-karsiligi-yazilmamis-odeme-ha k1:hatirlatma:elenen:Gecikmiş Borç Yok elle 3 kâhin 1
+k49-11-c5c-karsiligi-yazilmamis-odeme-ha k1:hatirlatma:bilgi:vadesiz elle 1 kâhin 3
+# tests 1037 # fail 311

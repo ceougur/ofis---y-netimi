@@ -1,0 +1,48 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k49-10-c5c-avans-sonra-kart-12-05",
+ "bugun": "2027-05-12",
+ "aciklama": "2.5.5 bakım 49 (KARARLAR §61 Y49-3 (h)): 05.12 bağsız 250, 20.12 elle kart 600 = 300 (10.04) + 300 (10.05), bölünmemiş kalan yok. Elle: avans kart açıldığı gün ilk taksite gider → 50 / 300. Bölünmemiş kalanlı (a)–(g) dilde kurulamaz, elle tabloda. devir eşi: 31.12.2026, kart adımından sonra. DERS 59 — hangi yanlış kod bu testi geçerdi? Avansı kart açılınca unutan yol Kalan 600; ikinci taksitten düşen yol taksit Ödenen'inde ayrılır; avansı gecikmiş borç sayan yol 20.01'de ayrılır.",
+ "dayanak": "KARARLAR §61 Y49-3; §13 C13.4 (4)",
+ "adimlar": [
+  {
+   "id": "c-AH",
+   "islem": "cari_ac",
+   "ad": "AH",
+   "isim": "Kb49 AH",
+   "tarih": "2026-11-20"
+  },
+  {
+   "id": "t-AH",
+   "islem": "tahsilat",
+   "cari": "AH",
+   "tutar": "250",
+   "tarih": "2026-12-05"
+  },
+  {
+   "id": "k-AH",
+   "islem": "kart_ac",
+   "ad": "EAH",
+   "cari": "AH",
+   "tutar": "600",
+   "taksit": 2,
+   "ilkVade": "2027-04-10",
+   "tarih": "2026-12-20",
+   "mevcut": false
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "k1:cari:AH:bakiye": 35000,
+  "k1:cari:AH:gecikmis": 35000,
+  "k1:kart:EAH:toplam": 60000,
+  "k1:kart:EAH:odenen": 25000,
+  "k1:kart:EAH:kalan": 35000,
+  "k1:kart:EAH:taksit1:odenen": 25000,
+  "k1:kart:EAH:taksit2:odenen": 0
+ }
+}

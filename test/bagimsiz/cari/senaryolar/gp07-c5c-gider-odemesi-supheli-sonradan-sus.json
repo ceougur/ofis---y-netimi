@@ -1,0 +1,65 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "gp07-c5c-gider-odemesi-supheli-sonradan-sus",
+ "bugun": "2026-12-20",
+ "aciklama": "2.5.5 bakım 49 (KARARLAR §61 Y49-6; §47 Y35-9 (c) AYNEN): şüpheli kayıtlı caride SONRADAN Karşılığını Yaz — avansın şüpheli payı kararda yok → bakiye (yazılırsa 1.000, yazılmazsa 1.300) ve adımın durumu yazılmaz; Kasa iki okumada −300. DERS 59 — hangi yanlış kod bu testi geçerdi? SUS'u kaldırıp tek okumayı değerle yazan yol (mutant 446) burada ayrılır.",
+ "dayanak": "KARARLAR §47 Y35-9 (c); §61 Y49-6",
+ "adimlar": [
+  {
+   "id": "c-GT",
+   "islem": "cari_ac",
+   "ad": "GT",
+   "isim": "Kb49 GT",
+   "tarih": "2026-09-15",
+   "tur": "diger"
+  },
+  {
+   "id": "b1",
+   "islem": "borc",
+   "cari": "GT",
+   "tutar": "1000",
+   "tarih": "2026-10-01"
+  },
+  {
+   "id": "s1",
+   "islem": "supheli_al",
+   "ad": "SGT",
+   "cari": "GT",
+   "tutar": "1000",
+   "tarih": "2026-10-05"
+  },
+  {
+   "id": "o1",
+   "islem": "odeme",
+   "cari": "GT",
+   "tutar": "300",
+   "tarih": "2026-10-16"
+  },
+  {
+   "id": "z1",
+   "islem": "karsiligini_yaz",
+   "odemeler": [
+    "o1"
+   ],
+   "giderTuru": "Kira"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "k1:kasa": -30000
+ },
+ "elleYok": [
+  "adim:z1:durum",
+  "k1:cari:GT:bakiye"
+ ],
+ "elleBelirsiz": [
+  [
+   "z1",
+   "Y35-9 (c)"
+  ]
+ ]
+}

@@ -105,6 +105,16 @@
    maddedeki kabul geçersiz); mutantlar 499–501 (+ 487, 475, 476, 483) DEĞERLE.
 39. Bakım 48 (§60; S-DKKS413-1 = A, S-MSUX-1 = A, S-P1-IKIKEZ = A, S-KS47-1 = A): k48-01 … k48-11 elle tabloları (yeni yıl tarihli kilitsiz iade, şüpheliye alınmış faturanın belge açığı, kısmi
    kart tahsilatının yerleşimi, kilit kalkınca kartın iade başına BİR KEZ küçülmesi — iki kart ve iki iade dahil); mutantlar 502–506 DEĞERLE.
+40. Bakım 49 (§61; KULLANICI 1.1 A, 1.2 A / S-255-19 = A, 1.4 A, 1.8 A, 1.9 A; girdi 1.5): k49-01 … k49-18 ve gp04 … gp07 elle tabloları (karşı kalemin kart Kalan'ını düşürmesi, faturanın
+    açığını aşan bağlı tahsilatın şüpheliden düşmesi, karşılığı yazılmamış ödemenin hatırlatma dışı kalması, düzenlenen faturanın sırası, Gider Ödemesi'nin kalan dört durumu);
+    mutant 507–514; d19, d27, d34, d43, d47, gp03 ve k48-06'nın elle tablosu §61'e göre güncellendi.
+41. Bakım 50 (§62; KULLANICI S-255-31 = A — S-255-19 / S-255-29 geri alındı; girdi §C1 – §C4): k50-01 (şüpheli müşteride seçilen fatura ve fatura seçilmeden tahsilat), k50-02 … k50-04 (kart Kalan'ı,
+    yeni kartın sınırı = bakiye − kartların gösterilen Kalan'ı, devir eşi kurguları), k50-05 / k50-06 (SUS alanları) elle tabloları; mutantlar 515–518 DEĞERLE, 519–521 SUS kuralı;
+    d30 (QS), d47 (Z6) ve k49-04 … k49-07'nin (SE, SG) elle tablosu §62'ye göre güncellendi.
+42. Bakım 51 (§63; KULLANICI S-255-33 = A — Dönem Kilidi yürürlükteyken faturanın açığından fazla bağlı tahsilat): k51-01 … k51-05 elle tabloları; mutantlar 522–528 ve 519 (yeni anlamıyla) DEĞERLE,
+    529 SUS kuralı; k49-04 / k49-05 (SA, SD), k50-02 … k50-04 (BJ) ve k50-05'in (XA) elle tablosu §63'e göre güncellendi.
+43. Bakım 52 (§64; KULLANICI S-255-37 = A + S-PG-3 = A — Gider Ödemesi önce açık borcu, en son alınan parayı kapatır): gp08 … gp14 elle tabloları; saf_net işaretli ödemenin sırasını
+    ayrıca kurar; mutantlar 530–534 DEĞERLE.
 Çıktı: TAP benzeri sayılar + son satır "N/M denetim geçti". Çıkış 0 yalnız hepsi geçerse.
 """
 import importlib.util
@@ -330,6 +340,9 @@ def saf_net(m, cari, netles=True, kesim=None, zincir=None):
     def anahtar(j):
         return (S[j][3] if S[j][1] else S[j][2], S[j][2], S[j][4])
 
+    # bakım 52 (§64 Y52-1) [KULLANICI S-PG-3 = A + S-255-37 = A]: işaretli ödeme (Gider Ödemesi) önce açık borçları, cariden alınan parayı (tahsilat satırı) EN SON kapatır; işaretsizde S104 A
+    isaretli = {on for on, o in m.odemeler.items() if o.get("gider")}
+
     def uygula(i, gun):
         for j in sorted((j for j in gelen if S[j][0] != S[i][0] and r[j] > 0), key=anahtar):
             if r[i] <= 0:
@@ -352,7 +365,7 @@ def saf_net(m, cari, netles=True, kesim=None, zincir=None):
             gelen.append(i)
             continue
         acilan = []
-        for j in sorted((j for j in gelen if S[j][0] != S[i][0]), key=anahtar):
+        for j in sorted((j for j in gelen if S[j][0] != S[i][0]), key=lambda j: (S[i][6] in isaretli and not S[j][1],) + anahtar(j)):
             if r[i] <= 0:
                 break
             geri = [e for e in defter if j in (e[0], e[1]) and e[4] and e[3] < gun and e[2] > 0]  # S95 + S97 + S102: yalnız ÖNCEKİ günlerin iki kalem netleşmesi
@@ -510,7 +523,7 @@ def main():
         eski_sk = [b for b in _m.son_belirsiz if "SK-9 … SK-12" in b or "(SK-13;" in b]
         denetle("%s SK-9 … SK-13 susması yok (S102–S105 A, S99 A)" % ad, not eski_sk, json.dumps(eski_sk[:2], ensure_ascii=False))
     # 2. mutantlar 200–223 (… bakım 20: 313–316)
-    SUSMA_MUTANTLARI = {316, 324, 353, 357, 361, 364, 366, 375, 406, 410, 415, 420, 425, 445, 446, 447}  # bakım 42 (§54): 479 / 480 KALKTI (KS41-3 = A, KS41-1 = B ile kural oldu)  # bakım 41 (§53): 479 (Y41-6 — 1.6 kendi kart Toplam) ve 480 (Y41-4 — KS41-1) SUS kuralı; 458 KALKTI (KS39-1 = A ile kural oldu — mutant 477 DEĞERLE), 468 KALKTI (S-DKUD4586E-1 → A ile kural oldu — mutant 470 DEĞERLE) · bakım 40 (§52): 468 (Y40-6 — S-DKUD4586E-1 sınıfı) SUS kuralı; 444 KALKTI (Y35-13 (b) SUS KS35-1 = A + S-UD4586-3 = A ile kural oldu) · bakım 39 (§51): 458 (Y39-2 (c) — KS39-1) SUS kuralı; 454 KALKTI (Y38-1 (b) SUS KS38-2 = B ile kural oldu) · bakım 38 (§50): 454 (Y38-1 (b)) SUS kuralıydı · bakım 35 (§47): 444 (S-KLDK-2 (b)), 445 (SK-63 aktar özeti), 446 (Y35-9), 447 (Y35-10 (c)) SUS kuralı · bakım 34 (§46): 413 / 414 artık DEĞERLE (S-M2T2-1 / S-M2T2-2 B), 420 (SK-64) ve 425 (SK-65) SUS kuralı · bakım 33 (§45): 410 (S-DKM2-3), 413 (SK-62), 414 (SK-61), 415 (SK-63) SUS kuralı · bakım 32 (§44 Y32-1): 395 artık DEĞERLE (SK-56 B) · bakım 31 (§43 — SK-56): 395 SUS kuralıydı · bakım 30 (§42 — SK-55): 375 da SUS kuralı · bakım 29 (§41 — SK-54 / S265): 364 / 366 da SUS kuralı · bakım 20 (§31 C10x) / bakım 21b (§33 C10z) / bakım 26 (§38 — SK-47; 347 KALDIRILDI — S243 = A ile kural oldu) / bakım 27 (§39 — SK-51; 351 / 354 S249 / S251 ile DEĞERLE) / bakım 28 (§40 — S254): SUS kuralını değere çeviren mutant — `elleYok` / `elleBelirsiz` ile yakalanır
+    SUSMA_MUTANTLARI = {316, 324, 353, 357, 361, 364, 366, 375, 406, 410, 415, 420, 425, 445, 446, 447, 520, 521, 529}  # bakım 51 (§63): 529 SUS kuralı, 519 artık DEĞERLE  # bakım 50 (§62): 519–521 SUS kuralı  # bakım 42 (§54): 479 / 480 KALKTI (KS41-3 = A, KS41-1 = B ile kural oldu)  # bakım 41 (§53): 479 (Y41-6 — 1.6 kendi kart Toplam) ve 480 (Y41-4 — KS41-1) SUS kuralı; 458 KALKTI (KS39-1 = A ile kural oldu — mutant 477 DEĞERLE), 468 KALKTI (S-DKUD4586E-1 → A ile kural oldu — mutant 470 DEĞERLE) · bakım 40 (§52): 468 (Y40-6 — S-DKUD4586E-1 sınıfı) SUS kuralı; 444 KALKTI (Y35-13 (b) SUS KS35-1 = A + S-UD4586-3 = A ile kural oldu) · bakım 39 (§51): 458 (Y39-2 (c) — KS39-1) SUS kuralı; 454 KALKTI (Y38-1 (b) SUS KS38-2 = B ile kural oldu) · bakım 38 (§50): 454 (Y38-1 (b)) SUS kuralıydı · bakım 35 (§47): 444 (S-KLDK-2 (b)), 445 (SK-63 aktar özeti), 446 (Y35-9), 447 (Y35-10 (c)) SUS kuralı · bakım 34 (§46): 413 / 414 artık DEĞERLE (S-M2T2-1 / S-M2T2-2 B), 420 (SK-64) ve 425 (SK-65) SUS kuralı · bakım 33 (§45): 410 (S-DKM2-3), 413 (SK-62), 414 (SK-61), 415 (SK-63) SUS kuralı · bakım 32 (§44 Y32-1): 395 artık DEĞERLE (SK-56 B) · bakım 31 (§43 — SK-56): 395 SUS kuralıydı · bakım 30 (§42 — SK-55): 375 da SUS kuralı · bakım 29 (§41 — SK-54 / S265): 364 / 366 da SUS kuralı · bakım 20 (§31 C10x) / bakım 21b (§33 C10z) / bakım 26 (§38 — SK-47; 347 KALDIRILDI — S243 = A ile kural oldu) / bakım 27 (§39 — SK-51; 351 / 354 S249 / S251 ile DEĞERLE) / bakım 28 (§40 — S254): SUS kuralını değere çeviren mutant — `elleYok` / `elleBelirsiz` ile yakalanır
     for n, ad in M.MUTASYONLAR.items():
         if n < 200:
             continue
@@ -735,7 +748,10 @@ def main():
                 gec = out.get("%s:cari:%s:gecikmis" % (k, c), {}).get("b")
                 vade = out.get("%s:hatirlatma:%s:vade" % (k, c), {}).get("b")
                 c5c_say += 4
-                denetle("%s %s %s {{4}} = Gecikmiş Borç > 0" % (ad, k, c), tut is not None and tut == gec and tut > 0, "tutar %s · gecikmiş %s" % (tut, gec))
+                # bakım 49 (§61 Y49-4) [KULLANICI 1.4 A]: Diğer türünde karşılığı yazılmamış ödeme çıkar — fark en çok carinin etkin ödemeleri kadar (SAF); ödemesi yoksa ve Müşteri'de TAM eşitlik
+                pay = (sum(o["tutar"] for o in m.odemeler.values() if o["aktif"] and o["cari"] == c) + sum(e["tutar"] for e in m.evraklar.values() if e["durum"] == "ciro" and e["ciroCari"] == c)
+                       if cc.get("tur") == "diger" else 0)
+                denetle("%s %s %s {{4}} = Gecikmiş Borç > 0 (Diğer'de ödemesi çıkmış)" % (ad, k, c), tut is not None and gec is not None and 0 < tut <= gec <= tut + pay, "tutar %s · gecikmiş %s · ödeme %s" % (tut, gec, pay))
                 denetle("%s %s %s {{4}} ≤ net borç" % (ad, k, c), tut is not None and tut <= max(0, m.bakiye(c)), "tutar %s · bakiye %s" % (tut, m.bakiye(c)))
                 denetle("%s %s %s {{3}} < bugün" % (ad, k, c), isinstance(vade, str) and vade < m.bugun, str(vade))
                 # SAF: şüpheli kaydı açık (kayıt kalanı > 0) ya da açık borç yönlü kalemde süren söz (Beklenen ≥ bugün) → yalnız elle eklenince alıcı

@@ -1,0 +1,127 @@
+{
+ "aciklama": "Bakım 24 İ24-5: kartında fiyat olmayan ürün, o yıla tarihli girişin fiyatıyla (10 × 25 = 250 TL).",
+ "ad": "s235-b24-fiyatsiz-urun-devir",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "devir/acilis/stok": {
+    "U3": {
+     "deger": 25000,
+     "miktar": "10"
+    }
+   },
+   "devir/arsiv_kapanis/153": 25000,
+   "devir/kapanis/sonuc": 0,
+   "devir/yeni_acilis/100": 75000,
+   "devir/yeni_acilis/153": 25000,
+   "redler": []
+  }
+ },
+ "kapsam": [
+  "S-255-28 = A",
+  "KG-10",
+  "S-02",
+  "N-01",
+  "M5"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "tarih": "2026-01-01",
+   "tur": "kasa_acilis",
+   "tutar": 100000
+  },
+  {
+   "karsi": "nakit",
+   "miktar": 10,
+   "tarih": "2027-01-05",
+   "tur": "stok_giris",
+   "tutar": 40000,
+   "urun": "U3"
+  },
+  {
+   "karsi": "nakit",
+   "miktar": 10,
+   "tarih": "2026-12-20",
+   "tur": "stok_giris",
+   "tutar": 25000,
+   "urun": "U3"
+  },
+  {
+   "K": "2026-12-31",
+   "ad": "devir",
+   "bugun": "2027-01-10",
+   "tur": "devir"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

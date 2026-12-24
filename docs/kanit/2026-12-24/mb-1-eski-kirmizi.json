@@ -1,0 +1,32 @@
+{
+  "ad": "mb-1-eski-kirmizi",
+  "komut": "bash /root/destek-ortam/mb-1/eskikirmizi.sh",
+  "commit": "0bfe7504d8d0a56760fdd5baa2260b68c1d65c99",
+  "dal": "worktree-agent-a9346bb34fb5cc999",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T02:24:14.646Z",
+  "sure_sn": 0.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 48,
+    "gecen": 16,
+    "basarisiz": 32,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 32 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/mb-1/kanit/2026-12-24/mb-1-eski-kirmizi.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a9346bb34fb5cc999",
+  "ham_cikti_sha256": "a269b4035ea390116e4378113cef1747c02b74f109b3049547da2bf3af2c3846",
+  "ham_cikti_bayt": 32058
+}

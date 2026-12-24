@@ -1,0 +1,99 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "gp05-c5c-gider-odemesi-musteri-ve-supheli",
+ "bugun": "2026-12-20",
+ "aciklama": "2.5.5 bakım 49 (KARARLAR §61 Y49-6; girdi 1.5 (2)): Müşteri türündeki caride karşılık yazılamaz (GM bakiye 500 kalır; adımın durumu ve neden kodu girdide yok, yazılmaz); şüpheliye alınmış pay açık borç sayılmaz (GS: karşılık 400, bakiye ve şüpheli 1.000 aynı). Beklenenler ELLE. DERS 59 — hangi yanlış kod bu testi geçerdi? Müşteri'de yazan yol GM 0; şüpheli alacağı açık borç sayan yol GS 1.400 verir.",
+ "dayanak": "KARARLAR §61 Y49-6; §47 Y35-1 / Y35-2",
+ "adimlar": [
+  {
+   "id": "c-GM",
+   "islem": "cari_ac",
+   "ad": "GM",
+   "isim": "Kb49 GM",
+   "tarih": "2026-09-15"
+  },
+  {
+   "id": "c-GS",
+   "islem": "cari_ac",
+   "ad": "GS",
+   "isim": "Kb49 GS",
+   "tarih": "2026-09-15",
+   "tur": "diger"
+  },
+  {
+   "id": "b1",
+   "islem": "borc",
+   "cari": "GS",
+   "tutar": "1000",
+   "tarih": "2026-10-01"
+  },
+  {
+   "id": "s1",
+   "islem": "supheli_al",
+   "ad": "SGS",
+   "cari": "GS",
+   "tutar": "1000",
+   "tarih": "2026-10-05"
+  },
+  {
+   "id": "o1",
+   "islem": "odeme",
+   "cari": "GM",
+   "tutar": "500",
+   "tarih": "2026-10-16"
+  },
+  {
+   "id": "o2",
+   "islem": "odeme",
+   "cari": "GS",
+   "tutar": "400",
+   "tarih": "2026-10-16",
+   "gider": true,
+   "giderTuru": "Kira"
+  },
+  {
+   "id": "z1",
+   "islem": "karsiligini_yaz",
+   "odemeler": [
+    "o1"
+   ],
+   "giderTuru": "Kira"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  },
+  {
+   "id": "d1",
+   "islem": "degersiz",
+   "supheli": "SGS",
+   "tutar": "1000,01"
+  },
+  {
+   "id": "d2",
+   "islem": "degersiz",
+   "supheli": "SGS",
+   "tutar": "1000"
+  }
+ ],
+ "elleBeklenen": {
+  "k1:cari:GM:bakiye": 50000,
+  "k1:cari:GM:gecikmis": 50000,
+  "k1:cari:GS:bakiye": 100000,
+  "k1:cari:GS:gecikmis": 0,
+  "k1:kasa": -90000,
+  "adim:o2:durum": "ok",
+  "adim:d1:durum": "ret",
+  "adim:d2:durum": "ok"
+ },
+ "elleYok": [
+  "adim:z1:durum"
+ ],
+ "elleBelirsiz": [
+  [
+   "adım z1",
+   "Müşteri"
+  ]
+ ]
+}

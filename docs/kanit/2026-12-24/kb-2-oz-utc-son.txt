@@ -1,0 +1,30 @@
+  mutasyon 506 (2.5.4 C60 (Y48-6): kilit kalkınca uygulanacak küçülme planı, daha önce kilit varken yazılmış öbür iadeleri yok sayar): DEĞERLE YAKALANDI (1 elle senaryo; ilk: k48-10-c5c-s-p1-ikikez-kilit-kalkar-yeniden.json:k2:cari:PC:gecikmis)
+  mutasyon 507 (2.5.5 C61 (Y49-1 tersi): karşı yönlü kalem (alış, Alacak Yaz) kart taksitlerini kapatmaz — kart Kalan'ı brüt, gecikmiş yazılmaz): DEĞERLE YAKALANDI (11 elle senaryo; ilk: d19-c5-s92-okuma-ayrisan.json:k1:cari:N4:gecikmis)
+  mutasyon 508 (2.5.5 C61 (Y49-1): karşı yönlü kalem kartı vadesi en SON gelen taksitten kapatır): DEĞERLE YAKALANDI (7 elle senaryo; ilk: d19-c5-s92-okuma-ayrisan.json:k1:cari:N4:gecikmis)
+  mutasyon 509 (2.5.5 C61 (Y49-2, S-255-19'un tersi): bağlı tahsilatın faturanın açığını aşan kısmı şüpheliden düşmez): DEĞERLE YAKALANDI (4 elle senaryo; ilk: k49-04-c5c-s-255-19-supheli-fazla-tahsilat-kilitli-20-01.json:k1:fatura:ASA:acik)
+  mutasyon 510 (2.5.5 C61 (Y49-4 tersi): Diğer carinin karşılığı yazılmamış ödemesi hatırlatmaya girer): DEĞERLE YAKALANDI (1 elle senaryo; ilk: k49-11-c5c-karsiligi-yazilmamis-odeme-hatirlatma.json:k1:hatirlatma:HA:gider)
+  mutasyon 511 (2.5.5 C61 (Y49-4 taşar): Müşteri türündeki carinin karşılığı yazılmamış ödemesi de hatırlatmadan çıkar): DEĞERLE YAKALANDI (1 elle senaryo; ilk: k49-11-c5c-karsiligi-yazilmamis-odeme-hatirlatma.json:k1:hatirlatma:HF:gider)
+  mutasyon 512 (2.5.5 C61 (Y49-5 tersi): işaretli ödemenin carisi değişince açık borca giden kısım yeniden ölçülmez, eski tutar taşınır): DEĞERLE YAKALANDI (2 elle senaryo; ilk: gp03-c5c-gider-odemesi-karsiligini-yaz.json:k2:cari:X2:bakiye)
+  mutasyon 513 (2.5.5 C61 (Y49-7 (3 b) tersi): işaretli ödemede yeniden doğan avans için Karşılığını Yaz karşılığı büyütmez): DEĞERLE YAKALANDI (1 elle senaryo; ilk: gp06-c5c-gider-odemesi-sonradan-isaretlenir.json:k1:cari:GB:bakiye)
+  mutasyon 514 (2.5.5 C61 (Y49-9 tersi): Düzenle faturayı kayıt sırasının sonuna atar): DEĞERLE YAKALANDI (4 elle senaryo; ilk: k49-12-c5c-duzenlenen-fatura-b-ilki-artar.json:k1:fatura:DB1:acik)
+  mutasyon 515 (2.5.5 C62 (Y50-1 tersi, bakım 49): bağlı tahsilatın fazlası her durumda şüpheliden düşer — faturanın tutarını aşan kayıt da alınır): DEĞERLE YAKALANDI (6 elle senaryo; ilk: d47-c5-s168-s181-bagli-tahsilat.json:adim:z6t1:durum)
+  mutasyon 516 (2.5.5 C62 (Y50-6): yeni kartın sınırında Borçta Kalsın ile kapatılmış kartın Kalan'ı düşülmez): DEĞERLE YAKALANDI (3 elle senaryo; ilk: k50-02-c5c-kart-kalani-ve-yeni-kart-siniri-20-01.json:adim:k3r1-BE:durum)
+  mutasyon 517 (2.5.5 C62 (Y50-6): yeni kartın sınırı kartların BRÜT Kalan'ından (Alacak Yaz / alış düşülmeden)): DEĞERLE YAKALANDI (3 elle senaryo; ilk: k50-02-c5c-kart-kalani-ve-yeni-kart-siniri-20-01.json:adim:k3-BH:durum)
+  mutasyon 518 (2.5.5 C62 (Y50-6): yeni kartın sınırında 'yeni borç' kartının Kalan'ı düşülmez): DEĞERLE YAKALANDI (4 elle senaryo; ilk: d38-c5-s128-ozge-kalemli-kart.json:adim:km14:durum)
+  mutasyon 519 (2.5.5 C62 (Y50-6 (f) SUS kuralı): arada para alınmışken kart geri yüklemesinde susulmaz): DEĞERLE YAKALANDI (3 elle senaryo; ilk: k50-02-c5c-kart-kalani-ve-yeni-kart-siniri-20-01.json:k1:cari:BJ:gecikmis)
+  mutasyon 520 (2.5.5 C62 (Y50-7 SUS kuralı): kart dışını faturaya bağlı para kapatmışken çok kalemli kartlı iadede susulmaz): DEĞERLE YAKALANDI (3 elle senaryo; ilk: k50-02-c5c-kart-kalani-ve-yeni-kart-siniri-20-01.json:k1:cari:DA:gecikmis)
+  mutasyon 521 (2.5.5 C62 (Y50-1 / Y50-2 SUS kuralı): açığı aşan bağlı tahsilatın üç SUS alanında susulmaz): DEĞERLE YAKALANDI (2 elle senaryo; ilk: k50-05-c5c-s-255-31-sus-alanlari-kilitli-20-01.json:adim:t1-XA:durum)
+  çapraz denetim (saf TYK): 279 kalem · tarih sıralı alanda 2.4.9 = 2.5.0: 146 kalem
+  bakım 4 + 5 + 6 çapraz denetim: saf net 192 kalem (karşı yönlü kalemli caride) + 1328 kalem (tek yönde; 137 taksit) · saf belge durumu 290 fatura · avans 483 cari · (ii) 581 cari · gecikmiş (i) 1242 cari · susulan: okuma ayrışan (SK-17) 3, tanım alanı dışı 71 · S98 ile kendi tarafından ayrışan 21 cari
+  G1 (bakım 7): 237 elle senaryo, 1221 seriden numara alan belge adımı tarih sırasıyla denetlendi
+  M2 (bakım 30): rastgele m2 tohum 1–3 × 120 — 4101 değişmez denetimi
+  C5C (bakım 31): 10 senaryo (elle + rastgele c5c tohum 1–5 × 120) — 691 değişmez denetimi
+  M28 (bakım 32): 9 senaryo (elle d66 + rastgele m28 tohum 1–5 × 120) — 778 değişmez denetimi
+  S-DKM2-2 (bakım 33 + 34): 24 değişiklik adımı saf denetlendi
+  S-KSEML-1 (bakım 34): 12 Mahsup Et adımı saf denetlendi
+  K40 (bakım 40): rastgele k40 tohum 1–20 × 60 — 1743 değişmez denetimi; 1.6 ADAYI satırı 0; Y40-3'te istisnasız karşılaştırılan kendi kart Toplam'ı 155 (§59 Y47-3)
+  K41 (bakım 41): kendi karta Taksit Tahsilatı 66, silinen 30, iki iadeli fatura 11
+# tests 24174
+# pass 24174
+# fail 0
+24174/24174 denetim geçti

@@ -1,0 +1,103 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "gp14-c5c-gider-odemesi-ayni-gun-ve-cari-degisir",
+ "bugun": "2026-12-20",
+ "aciklama": "2.5.5 bakım 52 (KARARLAR §64; ders 59 için ek kurgu): ZA'da aynı gün Borç Yaz 5.000 ve Alacak Yaz 8.000 netleşir (kesin, S97 = A), aynı gün işaretli 10.000: A 3.000, gider 7.000, bakiye 0. ZB'nin işaretli 20.000'i (A 0) ZC'ye taşınır: ZC'den 50.000 alınmış, Alacak Yaz 8.000 açık → A 8.000, gider 12.000, ZC −50.000. Beklenenler ELLE. Devir eşi: 31.12.2026, d1 adımından sonra. DERS 59 — hangi yanlış kod bu testi geçerdi? ZA: borç tarafını tek başına toplayan yol A 8.000, bakiye +5.000 verir. ZC: eski A'yı taşıyan yol −58.000 verir; alınan parayı borç sayan yol −38.000.",
+ "dayanak": "KARARLAR §64 Y52-2, Y52-6; S97 = A, S-PG-8 = A",
+ "adimlar": [
+  {
+   "id": "c-ZA",
+   "islem": "cari_ac",
+   "ad": "ZA",
+   "isim": "Kb52 Zafer Aynı Gün",
+   "tarih": "2026-08-15",
+   "tur": "diger"
+  },
+  {
+   "id": "c-ZB",
+   "islem": "cari_ac",
+   "ad": "ZB",
+   "isim": "Kb52 Zehra Eski",
+   "tarih": "2026-08-15",
+   "tur": "diger"
+  },
+  {
+   "id": "c-ZC",
+   "islem": "cari_ac",
+   "ad": "ZC",
+   "isim": "Kb52 Zeki Yeni",
+   "tarih": "2026-08-15",
+   "tur": "diger"
+  },
+  {
+   "id": "t1",
+   "islem": "tahsilat",
+   "cari": "ZC",
+   "tutar": "50000",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "y2",
+   "islem": "alacak",
+   "cari": "ZC",
+   "tutar": "8000",
+   "tarih": "2026-09-05"
+  },
+  {
+   "id": "b1",
+   "islem": "borc",
+   "cari": "ZA",
+   "tutar": "5000",
+   "tarih": "2026-09-10"
+  },
+  {
+   "id": "y1",
+   "islem": "alacak",
+   "cari": "ZA",
+   "tutar": "8000",
+   "tarih": "2026-09-10"
+  },
+  {
+   "id": "o1",
+   "islem": "odeme",
+   "cari": "ZA",
+   "tutar": "10000",
+   "tarih": "2026-09-10",
+   "gider": true,
+   "giderTuru": "Kira"
+  },
+  {
+   "id": "o2",
+   "islem": "odeme",
+   "cari": "ZB",
+   "tutar": "20000",
+   "tarih": "2026-09-10",
+   "gider": true,
+   "giderTuru": "Kira"
+  },
+  {
+   "id": "d1",
+   "islem": "odeme_duzenle",
+   "odeme": "o2",
+   "cari": "ZC"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:o1:durum": "ok",
+  "adim:o2:durum": "ok",
+  "adim:d1:durum": "ok",
+  "k1:cari:ZA:bakiye": 0,
+  "k1:cari:ZA:gecikmis": 0,
+  "k1:hareket:b1:kalan": 0,
+  "k1:hareket:y1:kalan": 0,
+  "k1:cari:ZB:bakiye": 0,
+  "k1:cari:ZC:bakiye": -5000000,
+  "k1:hareket:y2:kalan": 0,
+  "k1:kasa": 2000000
+ }
+}

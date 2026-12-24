@@ -1,0 +1,202 @@
+{
+ "aciklama": "Bakım 23 İ23-11: finansman 780 (Gelir Tablosu H), Diğer Giderler 770, tanınmayan 770.90; iade asıl kalemin hesabını alacaklandırır; Düzenle ile tür değişir.",
+ "ad": "s223-b23-gider-turleri-ve-iadeleri",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "gt/kalemler/DNK": -285000,
+   "gt/kalemler/E": 75000,
+   "gt/kalemler/H": 210000,
+   "mz/satirlar/191/bakiye": 50000,
+   "mz/satirlar/320|T1/bakiye": -325000,
+   "mz/satirlar/391/bakiye": -10000,
+   "mz/satirlar/770.90/bakiye": 25000,
+   "mz/satirlar/770/bakiye": 50000,
+   "mz/satirlar/780/bakiye": 210000,
+   "mz0/satirlar/191/bakiye": 50000,
+   "mz0/satirlar/770.90/bakiye": 30000,
+   "mz0/satirlar/770/bakiye": 70000,
+   "mz0/satirlar/780/bakiye": 250000
+  }
+ },
+ "kapsam": [
+  "S-MMI-4 = A",
+  "F-06",
+  "F-08",
+  "M14"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "K": 50000,
+   "M": 250000,
+   "cari": "T1",
+   "fatura_turu": "gider",
+   "gider_turu": "finansman",
+   "id": "A1",
+   "tarih": "2026-03-05",
+   "tur": "alis_faturasi"
+  },
+  {
+   "K": 0,
+   "M": 70000,
+   "cari": "T1",
+   "fatura_turu": "gider",
+   "gider_turu": "diger",
+   "id": "A2",
+   "tarih": "2026-03-06",
+   "tur": "alis_faturasi"
+  },
+  {
+   "K": 0,
+   "M": 30000,
+   "cari": "T1",
+   "fatura_turu": "gider",
+   "gider_turu": "bilinmeyen_tur",
+   "id": "A3",
+   "tarih": "2026-03-07",
+   "tur": "alis_faturasi"
+  },
+  {
+   "ad": "mz0",
+   "bas": "2026-01-01",
+   "rapor": "mizan",
+   "son": "2026-03-31",
+   "tur": "rapor"
+  },
+  {
+   "K": 10000,
+   "M": 50000,
+   "asil_fatura": "A1",
+   "cari": "T1",
+   "fatura_turu": "gider",
+   "gider_turu": "finansman",
+   "id": "I1",
+   "tarih": "2026-03-10",
+   "tur": "alis_iade_faturasi"
+  },
+  {
+   "K": 0,
+   "M": 20000,
+   "asil_fatura": "A2",
+   "cari": "T1",
+   "fatura_turu": "gider",
+   "gider_turu": "diger",
+   "id": "I2",
+   "tarih": "2026-03-11",
+   "tur": "alis_iade_faturasi"
+  },
+  {
+   "K": 0,
+   "M": 5000,
+   "asil_fatura": "A3",
+   "cari": "T1",
+   "fatura_turu": "gider",
+   "gider_turu": "bilinmeyen_tur",
+   "id": "I3",
+   "tarih": "2026-03-12",
+   "tur": "alis_iade_faturasi"
+  },
+  {
+   "K": 0,
+   "M": 10000,
+   "cari": "T1",
+   "fatura_turu": "gider",
+   "gider_turu": "genel",
+   "id": "A4",
+   "tarih": "2026-03-20",
+   "tur": "alis_faturasi"
+  },
+  {
+   "degisiklik": {
+    "gider_turu": "finansman"
+   },
+   "kaynak": "A4",
+   "tur": "duzenle"
+  },
+  {
+   "ad": "mz",
+   "bas": "2026-01-01",
+   "rapor": "mizan",
+   "son": "2026-03-31",
+   "tur": "rapor"
+  },
+  {
+   "ad": "gt",
+   "bas": "2026-01-01",
+   "rapor": "gelir_tablosu",
+   "son": "2026-03-31",
+   "tur": "rapor"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

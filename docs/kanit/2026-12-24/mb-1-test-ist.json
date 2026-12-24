@@ -1,0 +1,32 @@
+{
+  "ad": "mb-1-test-ist",
+  "komut": "python3 -I test/bagimsiz/muhasebe/test_model.py",
+  "commit": "0bfe7504d8d0a56760fdd5baa2260b68c1d65c99",
+  "dal": "worktree-agent-a9346bb34fb5cc999",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T02:24:35.391Z",
+  "sure_sn": 132.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 462,
+    "gecen": 462,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/mb-1/kanit/2026-12-24/mb-1-test-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a9346bb34fb5cc999",
+  "ham_cikti_sha256": "1f3c29a613f82c8951da4c3acd42e52eb2b28067adceead78487f668c1d0622d",
+  "ham_cikti_bayt": 616
+}

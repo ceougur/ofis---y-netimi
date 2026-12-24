@@ -400,10 +400,11 @@ def calistir(ctx):
                     pf = -sum(fis_tutar(f"onceki-yil-{y}", h) for h in (f"570.{y}", f"580.{y}"))
                     ekle("kapanis", f"onceki_yil {y} fiş (570 / 580.{y})", pf if f"onceki-yil-{y}" in {f.get('kod') for f in fisler} else None, (kah_oy.get(y) or {}).get("R"))
                 if kap.get("aktarim"):
+                    # SÜRÜCÜ BAKIMI 10 (S-1 = A): geçen yılın kârının 570.Y / 580.Y'ye aktarımı — Önceki Yıl Sonucu Fişi (aktarim-Y): 590 borç (kâr +) / 591 alacak (zarar −)
                     for y, v in sorted(kap["aktarim"].items()):
-                        ekle("kapanis", f"aktarim {y}", None, v)
+                        ekle("kapanis", f"aktarim {y}", fis_tutar(f"aktarim-{y}", "590") + fis_tutar(f"aktarim-{y}", "591") if any(f.get("kod") == f"aktarim-{y}" for f in fisler) else None, v)
                 kodlar = [f.get("kod") for f in fisler]
-                onceki = sorted(k for k in kodlar if str(k).startswith("onceki-yil-"))
+                onceki = sorted(k for k in kodlar if str(k).startswith(("onceki-yil-", "aktarim-")))
                 beklenen_sira = onceki + [k for k in KAPANIS_SIRASI if k in kodlar]
                 ekle("kapanis", "fiş sırası", kodlar, beklenen_sira if set(beklenen_sira) == set(kodlar) else kodlar + ["?bilinmeyen kod"])
                 dengesiz = [f.get("kod") for f in fisler if sum(int(ln.get("debit") or 0) - int(ln.get("credit") or 0) for ln in f.get("lines") or []) != 0 or f.get("date") != kah.get("K")]
@@ -461,7 +462,7 @@ def calistir(ctx):
 
                 # ---- ekstre (K+1 satırları; iki seçenek)
                 ke = kah.get("acilis", {}).get("ekstre") or {}
-                ekle("ekstre_cariler", "küme", sorted(c for c, v in pc.items() if v.get("satirlar")), sorted(kah.get("acilis", {}).get("ekstre_cariler") or []))
+                ekle("ekstre_cariler", "küme", sorted(c for c, v in pc.items() if any(not gizli(s_) for s_ in v.get("satirlar") or [])), sorted(kah.get("acilis", {}).get("ekstre_cariler") or []))
                 for c in sorted(set(ke) | {c for c, v in pc.items() if v.get("satirlar")}):
                     satirlar = [s_ for s_ in (pc.get(c) or {}).get("satirlar") or [] if not gizli(s_)]
                     ptop = {}
