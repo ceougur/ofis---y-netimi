@@ -13,7 +13,6 @@ import { rebuildHeldCuts } from "./held-replay.mjs";
 import { isFullDate } from "./insight/validators.mjs";
 import { mergeFloor } from "./number-floor.mjs";
 import { verifyPassword } from "./passwords.mjs";
-import { BEGIN_KEY } from "./stock-price.mjs";
 import { unitLabel } from "./units.mjs";
 
 const columnExists = (store, table, column) => store.all(`PRAGMA table_info(${table})`).some(item => item.name === column);
@@ -1984,16 +1983,13 @@ export const MIGRATIONS = [
   },
   {
     version: 69,
-    name: "v2.5.5 Gider Ödemesi, iptalin ters kaydı ve Değersiz Alacak KDV payının alanları; fiyat geçmişinin sahibi; devrin borç sırası geçmişi (devir_history; yalnız ekleyici)",
-    up(store, { now = systemClock } = {}) {
+    name: "v2.5.5 Gider Ödemesi, iptalin ters kaydı ve Değersiz Alacak KDV payının alanları; devrin borç sırası geçmişi (devir_history; yalnız ekleyici)",
+    up(store) {
       // 2.5.5 (docs/devir/2.5.5-DEVAM/zemin-girdi.md Z1) — sürümün bütün paketlerinin alanları TEK adımda; hiçbir satır doldurulmaz, eski satırlar bugünkü sayıları verir:
       //   account_entries.gl_reason '' = bugünkü defter hesabı; expense_open_minor −1 = Gider Ödemesi değil; accounts.expense_default '' = varsayılan kapalı (S-PG-1…9).
       //   invoices.cancel_date '' = iptal değil ya da 2.5.4 ve öncesinin iptali (deftere girmez; S-255-1).
       //   account_entries.vat_minor 0, vat_detail '' = Değersiz Alacak satırında KDV payı yok.
       //   devir_history: devrin borç sırası geçmişi, cari başına yıl satırı; yalnız devir yazar (year = devredilen yıl; satırın günü yeni yılın ilk günüdür — plan-reader DEVIR_TABLE_CLASSES).
-      //   stock_price_history.source_*: fiyat satırının sahibi (kural ve değerler lib/stock-price.mjs); NULL = 2.5.4 ve öncesinin satırı, tetikleyicinin satırı '' (elle / Excel).
-      //   settings 'stock.price.begin': 2.5.5'ten önceki fiyat geçmişinin ilk anı (geçmiş boşsa yazılmaz). Eski alışlara sahip satırları ürün ürün, ilk gerektiğinde eklenir; o satırlar eski tarihli
-      //   olduğundan sınır sonradan tablodan okunamaz (lib/stock-price.mjs oldOwnersOf).
       // Kısmi dizinler: boş değer yer tutmaz (alanı kullanmayan dosyada okuma süresi değişmez). Eşgüçlü.
       store.raw("migration.v69", () => {
         const table = name => Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = ?", name));
@@ -2020,23 +2016,6 @@ export const MIGRATIONS = [
             PRIMARY KEY (account_id, year)
           );
         `);
-        if (table("stock_price_history")) {
-          addColumn(store, "stock_price_history", "source_id", "TEXT");
-          addColumn(store, "stock_price_history", "source_price", "REAL");
-          addColumn(store, "stock_price_history", "source_was", "REAL");
-          const begin = store.get("SELECT MIN(changed_at) AS at FROM stock_price_history WHERE changed_at <> ''")?.at;
-          if (begin && table("settings")) store.run("INSERT OR IGNORE INTO settings (key, value, updated_at) VALUES (?, ?, ?)", BEGIN_KEY, begin, now().toISOString());
-          if (store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'trigger' AND name = 'trg_stock_price_history'")) {
-            store.exec(`
-              DROP TRIGGER trg_stock_price_history;
-              CREATE TRIGGER trg_stock_price_history AFTER UPDATE OF unit_price ON stock_items
-              WHEN OLD.unit_price IS NOT NEW.unit_price AND NEW.updated_at IS NOT OLD.updated_at
-              BEGIN
-                INSERT INTO stock_price_history (item_id, old_price, new_price, changed_at, source_id) VALUES (NEW.id, OLD.unit_price, NEW.unit_price, COALESCE(NEW.updated_at, ''), '');
-              END;
-            `);
-          }
-        }
       });
     },
   },
