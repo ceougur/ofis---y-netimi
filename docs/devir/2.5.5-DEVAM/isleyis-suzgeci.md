@@ -13,6 +13,12 @@ Yöntem: aynı adımlar, aynı sırayla, 2.5.4'ün yayındaki koduyla ve `t255-b
 | İS-4 | Kiranın bir kısmı gelecek ayın avansıysa (kira 9.000, ödenen 10.000) kutu 10.000'in hepsini gider yazar. | Kod aynı (form tutarı önceden söyler); kılavuza cümle: "Bir kısmı avanssa iki ayrı ödeme girin: gider olanı kutuyla, avansı kutusuz" |
 | İS-5 | Diğer türündeki kişiye ÖDÜNÇ verilen para da "Verilen Avans" görünür ve ona hatırlatma gitmez (S-255-6 = A'nın sonucu). Müşteri türündeki caride davranış bugünkü gibi. | Kod aynı; kılavuza cümle: "Ödünç verdiğiniz kişiyi Müşteri türüyle açın, hatırlatma listesine girer" |
 
+## Kod yazılmadan önce süzülenler
+| Paket | Bugün (2.5.4, denendi) | Süzgecin bulduğu | Sonuç |
+|---|---|---|---|
+| `para-3`: kartın Kalan'ı ve yeni kart sınırı | Müşteriyle yeniden anlaşma: "Yeni Borç" kartı kapatılıp aynı borca Mevcut Borç kartı açılabiliyor; iki kart 700 + 700 görünüyor, bakiye 700. Mevcut Borç kartında zaten reddediliyor. Doğru yol ikisinde de çalışıyor: Yeniden Aç + Otomatik Dağıt (5 × 180, Gecikmiş 0) | İS-6: yeni sınır birinci yolu kapatıyor, ret cümlesi yol göstermiyordu | İş emrine yol cümlesi ve L24–L26 eklendi |
+| `para-3`: kartın üstündeki Kalan 900 → 800 | Taksit satırları zaten 200 · 300 · 300 yazıyor, üstteki toplam 900 kalıyordu | Tahsilat formu birinci taksiti 300 önermeyi sürdürür (S118 = B) ve yanında 100'ünün kapalı göründüğünü yazar | Değişiklik iki sayıyı aynı yapar; L26 bunu tutar |
+
 ## Tablo
 "Aynı" = 2.5.4 ile kuruşu kuruşuna aynı çıktı.
 
