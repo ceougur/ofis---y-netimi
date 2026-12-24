@@ -8677,3 +8677,74 @@ devir eşi: 31.12.2026 — k50-02 … k50-04'te CA, BA, DA, DB, DC (hangi adımd
 ### DENENMEYEN / BİLİNEN SINIRLAR (bakım 50)
 - Senaryosuz, yalnız elle: 1.6 (c), (g)'nin "5 taksite bölünür" yarısı, C4 (a)'nın fatura vadeli hâli (DA yer değiştirmiş günlerle), C4 (b)'nin "birinci taksite sayılan" bağı (bağsız çekle), S-255-32'nin Şüpheliden Çıkar yarısı.
 - "Alacak Yaz ile kapanan" / "alışla kapanan" göstergelerinin anahtarı yok; elle: CA 100 / 50, CB 400 / 0, CC 50 / 0, CD 100 / 0.
+
+## 63. 2.5.5 — Cari kâhini bakımı 51 (küçük ek): S-255-33 = A (Dönem Kilidi yürürlükteyken faturanın açığından fazla bağlı tahsilat S181 = B / S155 = A'ya döner — S-255-7 = A daraldı), kart geri yükleme sınırı (B), bakım 50'nin sorularına yanıtlar (24.12.2026; girdi `docs/devir/2.5.5-DEVAM/kahin-2-ek.md`; kodu görmeyen AYRI el) — kural seti `2.5.0` = §13 + … + §62 + bu bölüm
+
+Okuma kuralı §61 / §62'deki gibi (seçilen şıkkın kendi cümlesi kuraldır). Bu bölümün ilk hâli KODDAN ÖNCE yazıldı (ders 40).
+
+### Kural başına yorum (Y51-1 … Y51-8)
+
+| No | Girdi | Bugünkü okuma (bakım 50) | Ne değişir | Etkilenen senaryo / anahtar | Dayanak | Okuma |
+|---|---|---|---|---|---|---|
+| Y51-1 | §1, S-255-33 = A | §62 Y50-1 (3): N = 0 ve tutar faturanın tutarını aşmıyorsa fazla şüpheliden düşer; kilit fark etmez | Tahsilat YAZILIRKEN yürürlükteki kilit günü ≥ faturanın günü ise bu kol kapanır: fazla N'den düşer, N yetmezse kayıt ALINMAZ. N = carinin başka normal borcu | k49-04 / k49-05 SA ((a)) ve SD ((d)): RET; k50-05 XA: değer (aşağıda); yeni k51-01, k51-02 | "Fazlasını almasın … 600'ü faturaya, 200'ü fatura seçmeden girersiniz"; S181 = B, S155 = A | TEK. 0 < N < fazla kilitliyken artık SUS değil, RET ("yetmiyorsa kayıt ALINMAZ"); kilitsizde SUS sürer (§62 Y50-1) |
+| Y51-2 | §1 "Yürürlükte" | kavram yok | Ölçü faturanın günü ↔ kilidin günü (eşitlik dahil); tahsilatın günü değil. Kilit faturadan önceki bir günse kilitsiz gibi | k51-01 TE (eşit gün → RET), TN (fatura kilitten sonra → KABUL) | "kilidin günü, faturanın gününe eşit ya da sonra" | TEK |
+| Y51-3 | §1, kilitten ÖNCE yazılmış tahsilat | kilit fark etmez; geri yüklemede pay yeniden ölçülür (§31 Y20-7) | Kayıt "yazıldığında kilit yürürlükte miydi" bilgisini TAŞIR: sonradan konan kilit, silip geri yükleme bunu değiştirmez | k49-04 / k49-05 SB değişmez; yeni k51-01 TR | "yalnız tahsilat kilitten ÖNCE yazılmışsa geçerlidir"; "Silinip geri yüklenirse sayılar aynı döner" | TEK |
+| Y51-4 | §1 (b2) | dilde tahsilat düzeltme yok (`hareket_duzenle` yalnız Borç / Alacak) | `hareket_duzenle {hareket: <tahsilat>, tutar?, tarih?}` YALNIZ kilitten önce yazılmış, kilitli faturaya bağlı tahsilatta: aşan kısım büyürse RET; küçülme / gün değişikliği alınır, Y51-3 bilgisi kalır | yeni k51-04 | "aşan kısım BÜYÜTÜLEMEZ (ret); … alınır" | TEK. Kilitsiz ya da kilit altında yazılmış tahsilatın düzeltilmesi girdide yok → senaryo kurulmaz |
+| Y51-5 | §1 SUS | §62 Y50-2 (i): kilit varken yazılan + N > 0 → SUS; (ii) S-255-32 → SUS | (i) KALKAR (a3 değer verir). Yeni: kilitten ÖNCE yazılmış, açığı aşan bağlı tahsilat + (carinin başka normal borcu var ya da tahsilattan sonra iki ayrı kilit günü kondu) → kilit yürürlükteyken SUS. (ii) sürer, kilitliyken de | k50-05 XB SUS kalır; yeni k51-03 | girdi SUS satırı | TEK |
+| Y51-6 | §2 (1) | §62 Y50-6 (f): arada para alınmışsa SUS | Kart geri yüklenirken sınır (bakiye − öbür kartların gösterilen Kalan'ı) kartın SİLİNDİĞİ andaki Kalan'ından azsa RET. Arada para yoksa sınır ≥ Kalan → geri gelir | k50-02 … k50-04 BJ; yeni k51-05 BL | "taksitlendirilebilecek borç kartın kalanından azsa kart geri YÜKLENMEZ"; "Arada para alınmadıysa geri gelir" | TEK. "Kartın kalanı" brüt tutar okunsaydı BL (kart 600, Kalan 300, sınır 300) para alınmadan reddedilirdi — girdinin ikinci cümlesine aykırı |
+| Y51-7 | §2 (2), (8) | §62 Y50-3, Y50-1 | (2) ilk okuma DOĞRULANDI: "ödenmiş taksit" = üstünde ödeme olan taksit → 0 / 300 / 200. (8) A1'in sınırı (ayıran, faturanın iadeden önceki tutarı) yalnız kilit yokken ya da kayıt kilitten önce yazılmışken (Y51-1) | senaryo yok (dilde yok) | girdi | TEK |
+| Y51-8 | §2 (3) – (7) | §62 | Değişmez: (3) C4 (a) kart Toplam'ı SUS kalır; (4) S254 = C geçer, yalnız bakiye; (5) Borçta Kalsın kartın borcu yeni kartla değil Yeniden Aç ile taksitlenir; (6) d30 QS RET; (7) A1 (h) A 300, C 400 | — | girdi | TEK |
+
+### Elle sayılar (KODDAN ÖNCE; model koşulmadan)
+
+**§1 — ortak kurgu (a):** 01.10.2026 A 1.000, 02.10 B 500, 05.10 A'dan iade 400, 06.10 şüpheli 1.100 (bakiye 1.100; A açığı 600; N = 1.100 − 1.100 = 0). Kilit 31.12.2026; tahsilat 05.01.2027; bugün 20.01.2027. (d): A 500, B 1.000, B'den iade 400, şüpheli 500 (N = 1.100 − 500 − 600 = 0).
+
+| Senaryo / cari | Kurgu | Adım | A / B açık | Bakiye | Şüpheli | Gecikmiş |
+|---|---|---|---|---|---|---|
+| k49-04, -05 SA | (a) | 800 RET | 600 / 500 | 1.100 | 1.100 | 0 |
+| k49-04, -05 SB | (b) | KABUL (değişmez) | 0 / 300 | 300 | 300 | SUS S138 |
+| k49-04, -05 SC | (c) | KABUL (değişmez) | 500 / 300 | 800 | 500 | 300 |
+| k49-04, -05 SD | (d) | 800 RET | 500 / 600 | 1.100 | 500 | 600 |
+| k51-01 TA | (a2): A'ya 600 + bağsız 200 | KABUL, KABUL | 0 / 300 | 300 | 1.100 − 600 − 200 = 300 | SUS S138 (elle 0) |
+| k51-01 TB | (a3): + 10.12 elle borç 500 (N = 500) | 800 KABUL | 0 / 300 (borç 500 açık) | 1.600 − 800 = 800 | 1.100 − 600 = 500 | SUS S138 (elle 300) |
+| k51-01 TS | (a) + elle borç 200 (N = fazla) | 800 KABUL | 0 / 300 | 1.300 − 800 = 500 | 500 | SUS (elle 0) |
+| k51-01 TM | (a) + elle borç 199,99 (N < fazla) | 800 RET | 600 / 500 | 1.299,99 | 1.100 | 199,99 |
+| k51-01 TE | (a), bütün belgeler 31.12.2026 (kilit günüyle aynı) | 800 RET | 600 / 500 | 1.100 | 1.100 | 0 |
+| k51-01 TN | (a), bütün belgeler 02.01.2027 (kilitten sonra) | 800 KABUL | 0 / 300 | 300 | 300 | SUS (elle 0) |
+| k51-01 TR | (b); kilitten sonra tahsilat silinir, geri yüklenir | KABUL ×3 | 0 / 300 | 300 | 300 | SUS (elle 0) |
+| k51-02 FA | (f): (a), 800 RET; kilit kalkar (k1); yine 800 (k2) | RET, KABUL | k1 600 / 500; k2 0 / 300 | 1.100; 300 | 1.100; 300 | k1 0; k2 SUS |
+| k51-02 FD | (f): (d), 800 RET; kilit kalkar (k1); yine 800 (k2) | RET, KABUL | k1 500 / 600; k2 300 / 0 | 1.100; 300 | 500; 300 | k1 600; k2 SUS |
+| k51-03 UA | (a3) ama tahsilat kilitten ÖNCE | KABUL | SUS | SUS | SUS | SUS |
+| k51-03 UB | (b), sonra kilit 31.10.2026, sonra 31.12.2026 | KABUL | SUS | SUS | SUS | SUS |
+| k51-04 VA | (b2): 900 denemesi, sonra 800,01 | RET, RET | 0 / 300 | 300 | 300 | SUS (elle 0) |
+| k51-04 VB | (b2): 700'e indirilir | KABUL | 0 / 400 | 400 | 1.100 − 700 = 400 | SUS (elle 0) |
+| k51-04 VC | (b), günü 07.01'e alınır | KABUL | 0 / 300 | 300 | 300 | SUS (elle 0) |
+| k50-05 XA | A 500, şüpheli 500, B 600, C 400; kilit; B'ye 800 (N = 400) | KABUL | A 300 / B 0 / C 400 | 700 | 500 | 200 |
+
+XA, §62 GH'nin kilitli eşidir; faturaların açığı S25 (b) ile okunur (girdi §2 (7)).
+
+**§2 (1) — k50-02 / -03 / -04 BJ:** geri yükleme anında bakiye 500 − K1 Kalan'ı 300 = sınır 200 < K2'nin silindiği andaki Kalan'ı 600 → RET. K1 600 / 300 / 300 (0 / 100 / 200), F2 açığı 200 (bağsız 400, vadesi 10.12 olan F2'ye; K1'in açık taksitleri 01.03 ve 01.04), bakiye 500, gecikmiş 20.01'de 200, 20.02'de 200, 20.03'te 200 + 100 = 300.
+**k51-05 BL (20.01):** §62 BA kurgusu; K1 (600 / 300 / 300) 11.01'de silinir, para alınmadan 13.01'de geri yüklenir. Sınır 900 − 600 = 300 = K1'in silindiği andaki Kalan'ı → KABUL; K1 600 / 300 / 300, K2 600 / 0 / 600, bakiye 900, gecikmiş 0.
+
+devir eşi: 31.12.2026, şu adımdan sonra — k51-01: TA, TM s-*; TB, TS b-*; TE s-TE (devir kilidi 31.12.2026'dır, "yıl sonu devrinin koyduğu kilit de sayılır": 05.01 tahsilatları devirden SONRA); k51-02: s-FA, s-FD. Eş yalnız kilit devirden kalkmayacaksa kurulabilir (k51-02'nin kilidi kaldırması devirde yok). Kilitten önce yazılmış 05.01 tahsilatlı cariler (TR, k51-03, k51-04) 2027 tahsilatı devirden önce girilmiş dosyadır.
+
+### Mutantlar (KODDAN ÖNCE planlandı)
+- **522** (Y51-1 tersi, bakım 50): yazılırken yürürlükte olan kilide bakılmaz → k51-01 TE ve k49-04 SA KABUL (beklenen RET).
+- **523** (Y51-3): geri yüklemede kaydın kendi bilgisi değil o anki kilit okunur → k51-01 TR geri yükleme RET (beklenen KABUL).
+- **524** (Y51-1): kilitliyken açığı aşan her bağlı tahsilat reddedilir → k51-01 TB RET (beklenen KABUL).
+- **525** (Y51-2): kilidin günü faturadan önce olsa da yürürlükte sayılır → k51-01 TN RET (beklenen KABUL). **526**: eşit gün sayılmaz → TE KABUL.
+- **527** (Y51-4): düzeltmede aşan kısım büyütülebilir → k51-04 VA 900 KABUL (beklenen RET).
+- **528** (Y51-6): sınır kartın brüt tutarıyla → k51-05 BL RET (beklenen KABUL). **519** anlam değiştirir: sınır denetlenmez → k50-02 BJ KABUL (beklenen RET).
+- **529** (Y51-5 SUS kuralı): susulmaz → k51-03.
+
+### Ders 59 — hangi yanlış kod bu testi geçerdi?
+| Kurgu | Yanlış yol ve verdiği sayı |
+|---|---|
+| SA, SD | kilidi görmeyen yol 800'ü alır (300 / 300). Kilitli dönemde her bağlı tahsilatı reddeden yol SA'yı geçer; SC (300) ve TA (600) ayırır |
+| TA | bağsız 200'ü avans yazan yol bakiyeyi yine 300 bırakır; B açığı (500) ve şüpheli (500) ayırır |
+| TB | fazlayı şüpheliden düşen yol bakiyeyi yine 800 bırakır; yalnız şüpheli sınırı ayırır (300 ↔ 500) |
+| TS / TM | sınırı "≤" yerine "<" okuyan yol TS'yi reddeder; N'i hiç ölçmeyen "normal borç varsa al" yolu TM'yi alır |
+| TE / TN | kilidi tahsilatın günüyle (05.01) karşılaştıran yol TE'yi alır; "kilit varsa" diyen yol TN'yi reddeder |
+| TR | geri yüklemeyi yeni kayıt sayan yol 800'ü reddeder (bakiye 1.100) |
+| VA / VB | her düzeltmeyi reddeden yol VA'yı geçer, VB ayırır; VB'de eski payı (800) koruyan yol şüpheliyi 300, bakiyeyi 400 bırakır |
+| BJ / BL | hiç denetlemeyen yol BJ'yi alır (K2 300); brüt tutarla ölçen yol BL'yi reddeder. BF (600 = 600) ikisini de AYIRT ETMEZ |
