@@ -109,7 +109,8 @@ function decodeBody(data) {
 // ---------- Okuma ----------
 // Okuma sayacı YALNIZ testler içindir (P38: olayı olmayan caride geçmiş hiç okunmaz).
 export const HISTORY_READS = { count: 0 };
-const hasTable = store => {
+/** Dosyada devrin borç sırası geçmişi var mı (2.5.5'ten önce devredilmiş ve devredilmemiş dosyada yok). */
+export const hasHistory = store => {
   try {
     return Boolean(store.get("SELECT 1 AS found FROM devir_history LIMIT 1"));
   } catch {
@@ -200,7 +201,7 @@ export function cardPrint(total, closed, schedule = []) {
  * Dönüş: { needed: Set, closures: Map(kart → Map(taksit → [kuruş × 4])), refs: Map(tablo|satır|alan → eski kimlik), lateRefunds: Map(iade satırı → asıl POS satışı) } ya da null (geçmiş yok).
  */
 export function historyNeeds(store, accountId = null, { schedules = new Map(), all = false } = {}) {
-  if (!hasTable(store)) return null;
+  if (!hasHistory(store)) return null;
   const memo = all ? null : memoOf(store);
   const known = memo?.needs.get(accountId || "");
   if (known) return known;
@@ -285,8 +286,7 @@ export function historyNeeds(store, accountId = null, { schedules = new Map(), a
 // ---------- Birleştirme ----------
 /** Yeni yılın bağ değeri (devir kalemi) → eski yıl belgesinin kimliği. */
 const originalOf = (value, history) => {
-  let id = String(value || "");
-  for (let match = KALEM.exec(id); match; match = KALEM.exec(id)) id = match[1];
+  const id = sourceOf(value);
   return isDevirId(id) ? history.aliases.get(id) || id : id;
 };
 const pick = (map, lines) => {
@@ -394,7 +394,7 @@ function devirIndex(rows, history) {
     return byLine.get(item.lineId) || (item.sign < 0 && !item.due ? net : "") || `devir-${history.year}-kalem-line:${item.lineId}`;
   };
   const keyOf = (item, rowId) => `${item.kind === "invoice" ? "inv" : "line"}:${rowId}`;
-  return { rowOf, keyOf, invoices, year: history.year };
+  return { rowOf, keyOf, invoices, year: history.year, cards: new Set(rows.filter(line => line.devirCard).map(line => line.planId)) };
 }
 /** Fatura durumu geçişinin kalemi için devir satırının kimliği; devir kalemi değilse "". */
 export const devirRowOf = (input, item) => (input.devir ? input.devir.rowOf(item) : "");
@@ -422,8 +422,10 @@ export function withOldNetting(input, net) {
 }
 /**
  * Geçmişle hesaplanan sonuç → okuyucuların beklediği devir biçimi. Eski yıl faturası `invoices`'tan çıkar, kalemi kendi satırıyla "entry" olur; net: net geçiş (kalemlerin yönü ve rolü). Taksitler aynen.
+ * sides: fatura durumu (devirSideOf). Devir kaleminin durumu devrin taşıdığı NET açıktır; en çok yeni yılın satış ↔ alış
+ * netleşmesi kadar üstünde olabilir (yeni yılda iki yön ayrı gösterilir, S-K4B2-4 = A).
  */
-export function translateDevir(result, input, net) {
+export function translateDevir(result, input, net, sides) {
   const { devir } = input;
   if (!devir) return result;
   const rows = new Map(); // kuyruk anahtarı → { id, key }
@@ -455,6 +457,16 @@ export function translateDevir(result, input, net) {
     result.invoices.delete(id);
     result.invoiceNet.delete(id);
   }
+  const K = `${devir.year}-12-31`;
+  for (const item of sides ? net.items : []) {
+    const row = rows.get(item.key);
+    if (!row || !KALEM.test(row.id)) continue;
+    const state = sides.get(row.id) || { side: item.sign > 0 ? "receivable" : "payable", remaining: 0, covered: 0 };
+    const open = result.entries.get(row.id) || { remaining: 0, covered: 0 };
+    const later = item.closures.reduce((sum, { payer, amount, mode, date, reverse }) => (!reverse && payer?.due && mode !== "offset" && mode !== "linked" && date > K ? sum + amount : sum), 0);
+    const minor = Math.max(cents(open.remaining), Math.min(cents(state.remaining), cents(open.remaining) + later));
+    if (minor !== cents(state.remaining)) sides.set(row.id, { ...state, remaining: roundMoney(minor / 100), covered: open.covered });
+  }
   // Devir planının okuyucuları (sayılmayan alanlar) aynı anahtarlarla sorar.
   const keyFor = new Map([...rows].map(([from, { key }]) => [key, from]));
   const shares = map => new Map([...map].map(([id, own]) => [id, new Map([...own].map(([key, minor]) => [rows.get(key)?.key || key, minor]))]));
@@ -469,6 +481,19 @@ export function translateDevir(result, input, net) {
 }
 
 // ---------- Geçmişten salt okunur satırlar ----------
+/** Devir kaleminin kimliği → eski yıl belgesinin / hareketinin kimliği (iç içe devirlerde de); devir kalemi değilse kendisi. */
+export const sourceOf = value => {
+  let id = String(value || "");
+  for (let match = KALEM.exec(id); match; match = KALEM.exec(id)) id = match[1];
+  return id;
+};
+/** Kartın eski yıldaki tahsilat ve iadeleri, taksitleriyle: [{ id, itemId, kind, amount, date }]; carinin geçmişi yoksa null. */
+export function historyCardEntries(store, accountId, planId) {
+  const history = accountId ? readHistory(store, accountId) : null;
+  return history && history.lines.filter(line => line.planId === planId && (line.kind === "plan-in" || line.kind === "plan-out")).map(line => ({ id: line.id, itemId: line.itemId || "", kind: line.kind === "plan-in" ? "in" : "out", amount: line.credit || line.debit, date: line.date }));
+}
+/** Geçmişi olan cariler. */
+export const historyAccounts = store => new Set(hasHistory(store) ? store.all("SELECT DISTINCT account_id AS id FROM devir_history").map(row => row.id) : []);
 /** Carinin faturasız borç hareketleri (Alacak Yaşlandırma'nın gün dayanağı), yeniden eskiye: [{ id, date, amount }]. Geçmişi olmayan caride null. */
 export function historyMovements(store, accountId) {
   const history = readHistory(store, accountId);
@@ -479,6 +504,7 @@ export function historyMovements(store, accountId) {
     .sort((a, b) => (a.line.date !== b.line.date ? (a.line.date < b.line.date ? 1 : -1) : a.line.at !== b.line.at ? (a.line.at < b.line.at ? 1 : -1) : b.index - a.index))
     .map(({ line }) => ({ id: line.id, date: line.date, amount: line.debit }));
 }
+const RETURN_ROW = /^Devir: .+ (?:Alıştan|Satıştan) İade \(/;
 const DOC_TITLES = Object.freeze({ sale_return: "Satıştan İade", purchase_return: "Alıştan İade" });
 const dayText = day => day.split("-").reverse().join(".");
 /**
@@ -487,7 +513,7 @@ const dayText = day => day.split("-").reverse().join(".");
  */
 export function historyRows(store, wanted) {
   const out = new Map();
-  for (const { id, accountId } of wanted) {
+  for (const { id, accountId } of hasHistory(store) ? wanted : []) {
     const history = KALEM.test(id) ? readHistory(store, accountId) : null;
     if (!history) continue;
     const source = originalOf(id, history);
@@ -540,22 +566,37 @@ export function collectHistory(store, input, K) {
   return accounts;
 }
 
-// Açık yükümlülük dizisi (K+1): sıra, kalem / taksit, vade, kalan, şüpheli pay; yükümlülük olmayan alacağın yalnız toplamı; devir kalemlerinin fatura durumu. Kalemin kendi günü karşılaştırılmaz.
-const openPicture = (result, sideOf) => {
-  let advance = 0;
+// Açık yükümlülük dizisi (K+1): sıra, kalem / taksit, vade, kalan, şüpheli pay; yükümlülük olmayan alacağın yalnız toplamı; taksitlerin kapanışı; devir kalemlerinin fatura durumu. Kalemin kendi günü karşılaştırılmaz.
+const openPicture = (result, sideOf, documents) => {
+  let avans = 0;
   const rows = [];
   for (const item of result.items) {
-    if (item.side === "payable" && !item.due) advance += cents(item.remaining);
+    if (item.side === "payable" && !item.due) avans += cents(item.remaining);
     else rows.push([item.lineId || `${item.planId}:${item.itemId}`, item.vade, cents(item.remaining), cents(item.doubtful)]);
   }
-  const side = [...(sideOf(result) || [])].filter(([, state]) => cents(state.remaining)).map(([id, state]) => [id, cents(state.remaining), cents(state.covered)]).sort((a, b) => (a[0] < b[0] ? -1 : 1));
-  return JSON.stringify([advance, rows, side]);
+  // Fatura durumunu yalnız fatura ve iade belgesi kalemleri okur (devir/open-items.mjs, routes/invoices.mjs Kapatılacak Fatura ve Mahsup Et); Borç Yaz kaleminin Kalan'ı `rows`tadır.
+  const side = [...(sideOf(result) || [])].filter(([id, state]) => cents(state.remaining) && documents.has(id)).map(([id, state]) => [id, cents(state.remaining), cents(state.covered)]).sort((a, b) => (a[0] < b[0] ? -1 : 1));
+  // Taksitlerin kapanışı (tahsilat / iade): kısa bölümün taşıdığı tutarlar kart penceresinde aynı görünmeli.
+  const items = [...result.installments].flatMap(([planId, own]) => [...own].filter(([itemId, row]) => itemId !== "rest" || row.remaining).map(([itemId, row]) => [`${planId}:${itemId}`, cents(row.collected), cents(row.returned)])).sort((a, b) => (a[0] < b[0] ? -1 : 1));
+  return { avans, rows, side, items };
 };
+/** İki resmin ayrıştığı ilk alan; aynıysa "". Devir sonucunda sınıf sınıf sayılır (gecmis.nedenler). */
+function pictureGap(a, b) {
+  if (a.avans !== b.avans) return "avans";
+  const same = (x, y, at) => x.length === y.length && x.every((row, index) => row[at] === y[index][at]);
+  const ids = list => list.map(row => row[0]).sort().join();
+  if (ids(a.rows) !== ids(b.rows)) return "kalem";
+  if (!same(a.rows, b.rows, 0)) return "sira";
+  for (const [at, ad] of [[1, "vade"], [2, "kalan"], [3, "supheli"]]) if (!same(a.rows, b.rows, at)) return ad;
+  if (!same(a.items, b.items, 0) || !same(a.items, b.items, 1) || !same(a.items, b.items, 2)) return "taksit";
+  if (!same(a.side, b.side, 0)) return "fatura";
+  return !same(a.side, b.side, 1) ? "fatura-kalan" : !same(a.side, b.side, 2) ? "fatura-kapsanan" : "";
+}
 /**
  * Devrin yeni yıl işleminde, açılışlar yazıldıktan SONRA (collected: collectHistory'nin budamadan önce topladığı). Cari başına TEK satır; önceki devrin satırı budamada silinmiştir.
- * queue: { buildObligations, devirSideOf, nettedAt, openCardPieces } (lib/obligation-queue.mjs), input: yeni yıl kopyasının createObligationInput örneği. Dönüş: { satir, isaretli }.
+ * queue: { buildObligations, devirSideOf, nettedAt, openCardPieces } (lib/obligation-queue.mjs), input: yeni yıl kopyasının createObligationInput örneği. Dönüş: { satir, isaretli, nedenler: { alan: adet } }.
  */
-export function writeHistory(store, { input, queue }, { K, runId, at, collected }) {
+export function writeHistory(store, { input, queue }, { K, runId, at, collected, debug = null }) {
   const year = K.slice(0, 4);
   const insert = store.db.prepare("INSERT INTO devir_history (account_id, year, run_id, data, created_at) VALUES (?, ?, ?, ?, ?)");
   const next = new Date(Date.parse(`${K}T00:00:00Z`) + DAY).toISOString().slice(0, 10);
@@ -567,6 +608,7 @@ export function writeHistory(store, { input, queue }, { K, runId, at, collected 
   const inputs = input.batchInputs(next, { history: "none" });
   const lockAt = input.lockResolver({ devir: true }); // okurken de böyle (obligation-input.mjs withExtras)
   let flagged = 0;
+  const reasons = {};
   let count = 0;
   for (const [id, own] of collected) {
     const given = inputs.get(id);
@@ -612,11 +654,17 @@ export function writeHistory(store, { input, queue }, { K, runId, at, collected 
       if (piece) own.body.a.push([piece.id, line.id]);
     }
     // Şüpheli kaydı olan caride geçmiş zaten okunur; öbürlerinde K+1 günü iki yol aynı açık kalemleri vermeli.
-    let needed = own.always;
-    if (!needed && !doubtful.has(id)) needed = openPicture(queue.buildObligations({ ...base, devirClosures: closures }), queue.devirSideOf) !== openPicture(merged, queue.devirSideOf);
-    if (needed) flagged += 1;
+    const documents = new Set(base.lines.filter(line => line.id.includes("-kalem-inv:") || RETURN_ROW.test(line.note || "")).map(line => line.id));
+    const picture = given => openPicture(queue.buildObligations(given), queue.devirSideOf, documents);
+    const reason = own.always ? "tutulan-kapsam" : doubtful.has(id) ? "" : pictureGap(picture({ ...base, devirClosures: closures }), openPicture(merged, queue.devirSideOf, documents));
+    const needed = Boolean(reason);
+    if (needed) {
+      flagged += 1;
+      reasons[reason] = (reasons[reason] || 0) + 1;
+      debug?.(id, reason, base, closures, merged);
+    }
     insert.run(id, year, runId, encodeHistory({ needed, summary, body: own.body }), at);
     count += 1;
   }
-  return { satir: count, isaretli: flagged };
+  return { satir: count, isaretli: flagged, nedenler: reasons };
 }

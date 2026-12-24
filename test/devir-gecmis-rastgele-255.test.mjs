@@ -6,7 +6,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { createObligationInput } from "../server/lib/obligation-input.mjs";
-import { buildObligations } from "../server/lib/obligation-queue.mjs";
+import { buildObligations, devirSideOf } from "../server/lib/obligation-queue.mjs";
 import * as ikizAdimlari from "./fixtures/ikiz-255-ortak.mjs";
 
 const { MAYIS, OCAK, SUBAT, devret, gorunum, kos, sorgu } = ikizAdimlari;
@@ -114,7 +114,9 @@ const girdi = input => {
     taksit: kartlar.map(id => (input.schedules.get(id) || []).map(row => [row.id, row.seq, row.dueDate, row.amount])),
   });
 };
-const resim = r => ({
+const resim = (r, belgeler) => ({
+  // Açık Faturalar'ın okuduğu fatura durumu (devrin yazdığı fatura ve iade belgesi kalemleri): kalan ve kapsanan.
+  fatura: [...(devirSideOf(r) || [])].filter(([id, row]) => row.remaining && belgeler.has(id)).map(([id, row]) => [id, row.remaining, row.covered]).sort((a, b) => (a[0] < b[0] ? -1 : 1)),
   // Yükümlülük olmayan alacakta (avans, fazla ödeme) yalnız TOPLAM karşılaştırılır (iş emri 3.4 (S)); yükümlülüklerde sıra, vade, kalan ve şüpheli pay.
   avans: Math.round(r.items.filter(item => item.side === "payable" && !item.due).reduce((sum, item) => sum + item.remaining, 0) * 100),
   kalemler: r.items.filter(item => item.side !== "payable" || item.due).map(({ key, side, vade, remaining, doubtful, due }) => ({ key, side, vade, remaining, doubtful, due })),
@@ -123,8 +125,9 @@ const resim = r => ({
 const girdiler = (dosya, gun = MAYIS) => okuyucu(dosya, store => {
   const input = createObligationInput({ store });
   const oku = history => new Map([...input.batchInputs(gun, { history })].map(([id, own]) => [id, own]));
+  const belgeler = new Set(store.all("SELECT id FROM account_entries WHERE id LIKE 'devir-____-kalem-inv:%' OR (id LIKE 'devir-____-kalem-line:%' AND note LIKE 'Devir: % İade (%')").map(row => row.id));
   const [gerek, hepsi] = [oku("needed"), oku("all")];
-  return new Map([...gerek].map(([id, own]) => [id, { girdi: girdi(hepsi.get(id)), gerek: resim(buildObligations(own)), hepsi: resim(buildObligations(hepsi.get(id))) }]));
+  return new Map([...gerek].map(([id, own]) => [id, { girdi: girdi(hepsi.get(id)), gerek: resim(buildObligations(own), belgeler), hepsi: resim(buildObligations(hepsi.get(id)), belgeler) }]));
 });
 
 for (const tohum of TOHUMLAR) {

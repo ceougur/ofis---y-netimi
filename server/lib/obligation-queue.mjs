@@ -555,7 +555,7 @@ export function buildObligations(given) {
   if (input.devirLoose) DEVIR_LOOSE.set(result, input.devirLoose);
   if (net.oldNetting) OLD_NETTING.add(result);
   // 2.5.5: devrin geçmişiyle hesaplanan caride sonuç, okuyucuların bildiği devir kimlikleriyle.
-  return translateDevir(result, input, net);
+  return translateDevir(result, input, net, DEVIR_SIDE.get(result));
 }
 
 const offsetIdOf = ({ mode, payer }) => (mode === "offset" && String(payer?.key || "").startsWith("offset:") ? payer.key.slice(7) : "");
@@ -1795,7 +1795,7 @@ function holdDoubtful(net, doubtfulRecords = []) {
  * tahsilat tahsilat ilerleyerek okur. Kesit: girdinin satırlarından kuyruğun KENDİ olay anahtarıyla (tarih → gün sınıfı → kayıt anı → yazım sırası) `lineId` satırından ÖNCE gelenler; satırın
  * kendisi dahil değil. include(line) → true / false verirse o satır için anahtarın yerine geçer (ayırıcının aynı gün işlediği alacaklar; undefined → anahtar). Şüpheli kalanları girdinin
  * `doubtfulRecords`'undan ([{ id, date, remainingMinor }] — çağıran o anki durumu verir). Kuyruğun KAPAMA KURALI aynıdır (net görünüm; implicitRefunds + runQueue); buildObligations'ın
- * çıktısına dokunmaz. Dönüş: Map(kalem anahtarı — `inv:<fatura>`, `line:<satır>` … → { minor, records: [{ recordId, minor }] }).
+ * çıktısına dokunmaz. Dönüş: Map(kalem anahtarı — `inv:<fatura>`, `line:<satır>` … → { minor, records: [{ recordId, minor }] }); lockCut: satırın kilidin kestiği kısmı.
  */
 export function doubtfulBefore(given, { lineId, include = null } = {}) {
   const plain = withEditCuts(given); // S241 = A (§20.1): kuyrukla aynı girdi
@@ -1842,6 +1842,8 @@ export function doubtfulBefore(given, { lineId, include = null } = {}) {
   const { held, byRecord } = holdDoubtful(view, input.doubtfulRecords || []);
   const out = new Map();
   for (const [key, minor] of held) out.set(key, { minor, records: byRecord.get(key) || [] });
+  // Kesit satırının kilit yüzünden faturaya yazılamayan kısmı (kuruş): bağsız para gibi sıradaki borca gider.
+  out.lockCut = net.items.reduce((sum, item) => (item.lineId === lineId ? sum + (item.lockCut || 0) : sum), 0);
   return out;
 }
 
@@ -1864,6 +1866,8 @@ function assemble(input, side, net) {
       for (const { target, take } of card.consumedFrom) {
         const settled = Math.min(paid, take);
         paid -= settled;
+        // Devirle taşınan kartın payı kartın kendi satırındadır; devir kaleminin satırı onu taşımaz.
+        if (input.devir?.cards.has(card.planId) && devirRowOf(input, target)) continue;
         const row = out.get(target.key) || { left: 0, byCard: {}, closers: [] };
         row.left += take - settled;
         row.byCard[card.planId] = (row.byCard[card.planId] || 0) + (take - settled);
