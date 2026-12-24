@@ -4627,7 +4627,7 @@ class Model:
             r_ = self._gider_denetle(a, a["cari"], t, a.get("fatura"), a.get("giderTuru"))
             if r_ is not None:
                 return r_
-            A_ = self._gider_acik(a["cari"], t, x)
+            A_ = self._gider_acik(a["cari"], t, x, a["id"], a["id"])
             gk = max(0, x - A_)
         self.odemeler[a["id"]] = {"cari": a["cari"], "tutar": x, "tarih": t, "seq": self.yeni_seq(), "fatura": a.get("fatura"), "aktif": True}
         self.hareketler[a["id"]] = {"cari": a["cari"], "tur": "odeme", "ref": self.odemeler[a["id"]], "aktif": True, "gonderilen": bool(a.get("vade") or a.get("beklenen"))}
@@ -4711,14 +4711,14 @@ class Model:
             return None
         return dict(pay[0], acik=P - sum(pay[0].values()))
 
-    def _gider_acik(self, cari, t, P, hn="?gider"):
+    def _gider_acik(self, cari, t, P, hn, adim):
         """Bakım 52 (§64 Y52-2 / Y52-3 / Y52-6): A = bu ödeme, gününün SONUNDA (yalnız o güne kadarki kayıtlarla) sıraya işaretli konsaydı açık borçlardan (alış, Alacak Yaz, alacaklı Açılış, iade borcu)
         kapatacağı tutar; alınan paraya giden kısım A değildir. §47 Y35-2'nin "borç tarafının tek başına toplamı" ölçüsünün YERİNE. Mutant 531: eski ölçü; 534: alınan para açık borç sayılır."""
         if not self.k250 or self.mut in (426, 531):
             return self._gider_tek_taraf(cari, t)
         y = self._gider_yer(cari, hn, P, t, 10 ** 12, True)
         if y is None:
-            self.sus_dkm.append(("?", cari, "Y52-2", "işaretli ödemenin (%s) açık borca giden kısmı okumaya bağlı (SK-17) — kâhinin sınırı (§64)" % t))
+            self.sus_dkm.append((adim, cari, "Y52-2", "işaretli ödemenin (%s) açık borca giden kısmı okumaya bağlı (SK-17) — kâhinin sınırı (§64)" % t))
             return self._gider_tek_taraf(cari, t)
         return y["acik"] + (y["once"] if self.mut == 534 else 0)
 
@@ -4784,7 +4784,7 @@ class Model:
             o["tutar"] = P2
         else:
             # bakım 52 (§64 Y52-6): cari değişince A yeni caride Y52-2'nin ölçüsüyle
-            A_ = o["acik"] if (self.mut != 428 and not yeniden_) else (self._gider_acik(yc, yt, P2, hn) if yeniden_ else self._gider_tek_taraf(yc, yt))
+            A_ = o["acik"] if (self.mut != 428 and not yeniden_) else (self._gider_acik(yc, yt, P2, hn, a["id"]) if yeniden_ else self._gider_tek_taraf(yc, yt))
             K2 = max(0, P2 - A_)
             o.update(acik=A_)
             self._gider_kur(o, P2, K2, o.get("giderTuru"))
