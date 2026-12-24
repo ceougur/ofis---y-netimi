@@ -50,6 +50,14 @@
    "not": "Bakiyeden Netleşsin: Alacak Yaz 300 satış borcuna kendi tarihinde; net görünüm Kalan / takvim / Vade Takip'te (son taksit 500 → 200)"
   },
   {
+   "cari": "TYKF E Karşı Yönlü",
+   "alan": "kart1.gosterge",
+   "eski": "\"0|1000\"",
+   "yeni": "\"0|700\"",
+   "karar": "S-254-KART-KALAN = B",
+   "not": "2.5.5: Alacak Yaz 300 taksiti kapatır, kartın üstündeki Kalan da düşer (1.000 − 300 = 700 = bakiye = taksit satırlarının toplamı 500 + 200); Tahsil Edilen 0 kalır (Alacak Yaz tahsilat değildir, S129 = A)."
+  },
+  {
    "cari": "TYKF H İleri Kart",
    "alan": "gecikmis",
    "eski": "0",

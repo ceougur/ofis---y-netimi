@@ -396,7 +396,9 @@ describe("2.0.23 gözden geçirme: kapamanın kalan yolları", () => {
     assert.match(String(off.data?.error || ""), /taksit/i);
     const off2 = await api.post(`/api/workspace/invoices/${p.id}/offsets`, { counterType: "invoice", counterId: f.id, amount: "1000", date: "2025-06-03" });
     assert.equal(off2.status, 409, `karşı taraftan da reddedilmeli (${off2.status})`);
-    assert.deepEqual([(await inv(f.id)).open, (await card(f.planId)).totals.remaining], [3000, 3000]);
+    // 2.5.5 (S-254-KART-KALAN = B): mahsup yazılmadı, faturanın açığı ve kartın kendi kalanı 3.000; aynı kişiden 1.000'lik alış kartın gösterilen Kalan'ından düşer (3.000 − 1.000 = bakiye 2.000; önce 3.000 gösteriyordu).
+    const totals = (await card(f.planId)).totals;
+    assert.deepEqual([(await inv(f.id)).open, totals.ownRemaining, totals.remaining], [3000, 3000, 2000]);
   });
 
   test("#6: eski veride taksitli faturaya bağlı cari tahsilatı düzeltilebilir (bağ değişmeden)", async () => {
