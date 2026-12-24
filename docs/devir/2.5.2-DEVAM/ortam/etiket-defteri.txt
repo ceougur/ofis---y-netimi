@@ -244,3 +244,5 @@ t254-son4b 7155d1512
 t254-son5 ace3aad17
 # 2.5.4'ün SON ADAYI (son yerel kapı bu commit'te; dal claude/ajan-254-son; t254-son5 ile aynı commit) — YEREL etiket, 23.12.2026
 t254-son ace3aad17
+# t255-taban: 2.5.5 kodunun başladığı nokta (2.5.4 son adayı GitHub koşusunda; DALGA-1) — YEREL etiket, 24.12.2026
+t255-taban b1d28b5cc
