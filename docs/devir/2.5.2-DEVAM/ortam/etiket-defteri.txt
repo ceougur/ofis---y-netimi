@@ -254,3 +254,5 @@ t255-iskelet d0d66d622
 t255-onizle 3b3d29103
 # t255-zemin: 2.5.5 ortak zemininin program kısmı (Z1–Z5: göç 69, Devri Yenile kapısı, hesap adları, Gelir Tablosu nedeni, gider çifti kancası; dal claude/ajan-255-zemin) — go-sunucu ve para-1 buradan başlar; YEREL etiket, 24.12.2026
 t255-zemin 822052f80
+# t255-fatura: birleşim ağacı (gunluk eded8bbdf + go 3b2a12b9a + tablo-2 50c21c86e + kucuk ad1dbef87 + onizle 3b3d29103; dal claude/ajan-255-birlesim-ana) — fatura-1 buradan başlar, dk-gunluk-2 burada inceler; YEREL etiket, 24.12.2026
+t255-fatura f3391ed58

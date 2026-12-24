@@ -1,6 +1,6 @@
-# İŞ EMRİ `para-2` — ikinci yıl devri: bekleyen POS, iade sınırı, faturanın adı ve tutarı, geçen yılın kârı
+# İŞ EMRİ `para-2` — ikinci yıl devri: bekleyen POS, iade sınırı, faturanın adı ve tutarı, geçen yılın kârı, bankadaki çek
 
-Amaç: 2026 ve 2027 ardı ardına devredilen şirkette (en erken Ocak 2028) devir bekleyen POS yüzünden durmasın, fatura miktarından çok iade alınmasın, iki yıl taşınan fatura kendi numarası ve tutarıyla görünsün.
+Amaç: 2026 ve 2027 ardı ardına devredilen şirkette (en erken Ocak 2028) devir bekleyen POS ya da bankada tahsildeki çek yüzünden durmasın, fatura miktarından çok iade alınmasın, iki yıl taşınan fatura kendi numarası ve tutarıyla görünsün.
 Bu paket `para-1` birleştikten ve onun bağımsız kontrolü temiz çıktıktan sonra, YENİ ajanla başlar. Satır numaraları 4dc6c5185 ağacındandır; önceki paketlerden sonra kayar, işlev adıyla bul.
 K1 = 31.12.2026, K2 = 31.12.2027. "Devir kalemi" = devrin yeni yıla yazdığı açık borç satırı: `devir-<yıl>-kalem-inv:<fatura>` / `…-kalem-line:<satır>`; ikinci devirde iç içe: `devir-2027-kalem-inv:devir-2026-kalem-inv:<fatura>`.
 
@@ -15,6 +15,8 @@ K1 = 31.12.2026, K2 = 31.12.2027. "Devir kalemi" = devrin yeni yıla yazdığı 
 - **İade sınırı.** Geçen yılın faturasına iade, arşivden okunur: `server/lib/devir/archive-invoices.mjs` `readArchiveInvoice` (:~78) ve `archiveReturnCandidates` (:~98) iade miktarını yalnız O faturanın arşivinden, onun kesim gününe kadar sayar; çağıran `routes/invoices.mjs` (:674, :1437, :2034, :3994) buna açık dosyanın iadelerini ekler. 2027'de yazılmış iade 2028'de ne açık dosyadadır ne 2026 arşivinde (2027 arşivindedir) → sayılmaz.
 - **Ad ve tutar.** `server/lib/devir/plan.mjs` `itemText` (:332) numarayı `docs.get(item.invoiceId)`'den okur; ikinci devirde kalemin `invoiceId`'si boş, sınıfı "elle"dir → "Devir: Borç Yaz (gün)". `server/lib/devir/open-items.mjs` `withOriginalPayables` (:187; `KALEM_ID` :182) iç içe kimlikte yılı 2027, kaynağı `devir-2026-…` sanır, arşivde bulamaz → Fatura Tutarı yerine kalan görünür.
 - **Geçen yılın kârı.** Devir, yılın kârını 590'da (zararı 591'de) açar; ikinci devrin kapanışı (`plan.mjs`, `Önceki Yıl Sonucu Fişi` ve N-01 … N-07'yi yazan işlev) gelen 590'ı olduğu gibi bırakıp yenisini üstüne yazar → 2028'de 590 = 180.000 ve Bilanço tek satırda "Önceki Yıl Kârı — Dağıtılmamış (2027) 180.000" yazar (50c21c86e'de denendi).
+- **Bankada tahsildeki çek (YAYIMLANMIŞ 2.5.4'te de var; ana oturum üretti).** Çekin kendi durumu bankaya verilince değişmez (`cheques.status` = 'portfolio'; bankada oluşu `cheque_collections`'tan bilinir). Devir, açık evrak için tek olay yazar (`apply.mjs` `writeOpenings` 6. adım: tür `devir`, `to_status` = planın durumu) ve bankadaki çekte bu değer 'bank'tır. İkinci devirde iki yer onu çekin durumu sanır:
+  `apply.mjs` arşiv budaması (`cheques.durum`: son olayın `to_status`'u `cheques.status`'a yazılır; tablo 'bank'ı kabul etmez → "beklenmeyen bir sorun") ve `plan-reader.mjs` `chequesAt` (2027'de bankadan geri alınmış çeki hâlâ bankada sayar → Ön Denetim'de 101.01 / 101.02 farkı). Olayın öbür okuyucuları ('portfolio' ile 'bank'ı aynı sayar: `ledger-opening.mjs`, `bank/collections.mjs`, `routes/ledger.mjs`) doğrudur.
 - Faturasız borcun kendi günü ikinci devirde doğrudur (`test/iki-kart-devir-254.test.mjs` K30–K30g). Şüpheliden çıkarılmış kart payının ikinci devirde eksik kalması (400 yerine 200) kabul koşusunda yeniden ÜRETİLEMEDİ (400 okundu): H14 yalnız gerileme bekçisidir.
 
 ## 3. YAPILACAK
@@ -36,6 +38,10 @@ K1 = 31.12.2026, K2 = 31.12.2027. "Devir kalemi" = devrin yeni yıla yazdığı 
    - Yeni yılın açılışında 570.Y / 580.Y kendi yıl alt hesabıyla, 590 / 591'de yalnız K yılının sonucu açılır. Açılış Eşleştirme'yle yıl içinde 590'a yazılan tutar (S-DKDV-1 = B) O YILIN kârıdır, aktarılmaz.
    - Ön İzleme ve Devir Raporu: aktarım satırı var olan "Önceki Yıl <Y>" satırının biçimindedir (hesap adı ve tutar). İlk yılın devrinde pay yoktur: çıktısı bayt bayt aynıdır.
    - Devri Geri Al ve 2027'nin Devri Yenile'si bu fişleri öbür devir fişleri gibi kaldırır; yeniden yazılınca TEK fiş kalır.
+
+9. **Bankadaki çek:** OKUYAN iki yer düzelir, yazan DEĞİŞMEZ (2.5.4 ile devredilmiş dosyalarda bu olay zaten 'bank' yazılıdır; okuma düzelince onlar da düzelir, ilk yılın çıktısı bayt bayt aynı kalır).
+   - `apply.mjs` arşiv budaması: son olayın `to_status`'u 'bank' ise 'portfolio' okunur (hem atamada hem `WHERE` karşılaştırmasında; `status_date` aynen).
+   - `plan-reader.mjs` `chequesAt`: `stateK` 'bank' ise 'portfolio' sayılır; 'bank' kararını bugünkü gibi yalnız `inBank` (K'de açık `cheque_collections` kaydı) verir. Verilme kaydı, tahsil fişinin numarası ve arşiv başvurusu (6b) aynen.
 
 ## 4. DOKUNULMAZ
 Devir satırlarının kimlikleri, tutarları, vadeleri; açılış fişi; bekleyen POS'un tutarı, valörü ve bankaya geçişi; ilk yıl devrinin bütün çıktısı; `history.mjs`'in biçimi ve ölçütü; durma cümleleri; kuyruk. `renew.mjs` `brokenReturns` AYNEN (yalnız yenilenen yılın faturalarını sınar).
@@ -72,11 +78,16 @@ Her hücre: hiç devredilmemiş ikiz ve iki kez devredilmiş dosya (05.01.2027 v
 | H26 | 2026: satış 5.000, gider 5.000 (sonuç 0); iki devir | aktarım fişi yok, 570 / 580 satırı yok; 590 yalnız 2027 | 0 tutarlı fiş yazan kod |
 | H27 | v2.5.4'ün gerçek koduyla: 01.03.2025 Kasa açılışı 50.000, Açılış Eşleştirme 500: 40.000 / 590: 10.000; 2025 girişi 700; 2026 girişi 5.000; 31.12.2026 devri | bu kodda 01.01.2027 Bilanço'su: "(2025)" 10.000 ve "(2026)" 5.000 | tek satır "(2026)" 15.000 |
 | H28 | H27'nin dosyası, 2026 arşivi testte ulaşılmaz | tek satır "2026 ve Öncesi" 15.000 | "(2026)" 15.000 ya da hata |
+| H29 | 01.12.2026 fatura 800 (vade 10.02.2027); 05.12 alınan çek 500 (vade 10.02.2028); 20.12'de bankaya tahsile verilir; iki devir | ikinci devir biter; 20.01.2028'de cari 300, çek Bankada Tahsilde; 10.02.2028'de tahsil edilince banka 500, cari 300; Mutabakat yeşil | bugün devir durur ("beklenmeyen bir sorun") |
+| H30 | H29'un çeki 01.03.2027'de bankadan geri alınır; ikinci devir | Ön Denetim temiz; cari 300, çek Portföyde; Çek / Senet portföyü 500, bankadaki 0 | bugün Ön Denetim'de iki neden (101.01 ve 101.02, 500'er TL); yalnız budamayı düzelten kod da burada durur |
+| H31 | H29'un çeki bankaya 01.03.2027'de verilir; ikinci devir | cari 300, çek Bankada Tahsilde (bugün de doğru: bekçi) | 'bank'ı her zaman 'portfolio' sayan kod: çek Portföyde |
+| H32 | H29'un çeki 10.06.2027'de karşılıksız çıkar; ikinci devir | cari 800, çek Karşılıksız (bekçi) | — |
+| H33 | H29 ve H30, ilk devir v2.5.4'ün GERÇEK koduyla, ikinci devir bu kodla | H29 ve H30'un sonuçları | yalnız YAZAN yeri düzelten kod: ikisi de durur |
 "Hangi yanlış kod geçerdi?" H1'i, bütün bağları silen kod da geçer: H12'deki 500'ün bağı ve H11'in numarası onu düşürür. H6'yı, geçen yılın faturasına iadeyi tümden kapatan kod da geçer: H5 ve H7 düşürür.
 
 ## 6. TESTLER
-- Yeni: `test/devir-ikinci-yil-255.test.mjs` (H1–H28; göreli tarih ve sahte saat, `test/fixtures/para-254-ortak.mjs` yardımcıları).
-- Eski kodda KIRMIZI ve nedeni okunur: H1, H2, H3, H6, H8, H11, H12, H13, H18, H19–H25, H27, H28. Gerileme bekçisi: H4, H5, H7, H14, H15, H16, H26.
+- Yeni: `test/devir-ikinci-yil-255.test.mjs` (H1–H33; göreli tarih ve sahte saat, `test/fixtures/para-254-ortak.mjs` yardımcıları).
+- Eski kodda KIRMIZI ve nedeni okunur: H1, H2, H3, H6, H8, H11, H12, H13, H18, H19–H25, H27–H30, H33. Gerileme bekçisi: H4, H5, H7, H14, H15, H16, H26, H31, H32.
 - Beklentisi değişen: `iki-kart-devir-254` K30, K30b, K30c, K30f'deki `ilkYil: true` (yalnız ilk yıl karşılaştırılıyordu; neden "belge numarası 'Borç Yaz' görünür") → kaldırılır, 2028 de tam karşılaştırılır (dayanak S-KD3-3 = a). Başka beklenti değişecekse DUR, rapor et.
 - Dar liste: yeni dosya; `iki-kart-devir-254`, `devir-ktapos`, `devir-ktapos2`, `devir-kta-x-pos`, `devir-ktaiade-a-acik`, `devir-ktaiade-b-iade`, `devir-ktaiade-b-alis`, `devir-ktaiade-b-yenile`, `devir-ktaiade-c-iade-kalemi`, `birlesik-d-ktaiade-252`, `d2-yenile-iadeli-fatura-254`, `devir-p345e-matris-253`, `para-1`'in dört dosyası; `npm run test:kahin-defter`; `lisans-servisi-izolasyonu`, `platform-tasinabilirlik`, `yazim-duzeni`, `ci-kapi-listesi`, `kanit-araci`.
 
@@ -91,10 +102,10 @@ Yok (kullanıcının yaptığı iş değişmez). Görüntüsü değişen ekran: 
 - Geçmişi olmayan (ilk devri 2.5.4'te yapılmış) dosyada ikinci devirde kart payı eksik kalırsa ilk yılın Devri Yenile'si düzeltir (hazırlıkta yeniden üretilemedi; karşılaşılırsa adımları rapora yazılır).
 
 ## 10. DOSYA ALANI
-`server/lib/devir/apply.mjs` (yalnız `posTraceBondsOf` ve `voucherResultOf` denetimi), `server/lib/financial-statements.mjs` (yalnız `priorResultsOf`), `server/lib/devir/report.mjs` (yalnız aktarım satırı), `server/lib/devir/archive-invoices.mjs`, `server/lib/devir/open-items.mjs` (`withOriginalPayables`, kalıpların dışarı açılması), `server/lib/devir/plan.mjs` (`accountRows` açıklaması; :272 payın kartı), `server/lib/devir/plan-reader.mjs` (`itemNotes`), `server/routes/invoices.mjs` (yalnız `archivedOriginal` ve arama listesinin çağrısı; bu dosyada `fatura` paketleri varsa onlardan sonra), yeni test dosyası. Ekran, göç, `ci.yml`, kılavuz YOK.
+`server/lib/devir/apply.mjs` (yalnız `posTraceBondsOf`, `voucherResultOf` denetimi ve arşiv budamasının `cheques.durum` deyimi), `server/lib/financial-statements.mjs` (yalnız `priorResultsOf`), `server/lib/devir/report.mjs` (yalnız aktarım satırı), `server/lib/devir/archive-invoices.mjs`, `server/lib/devir/open-items.mjs` (`withOriginalPayables`, kalıpların dışarı açılması), `server/lib/devir/plan.mjs` (`accountRows` açıklaması; :272 payın kartı), `server/lib/devir/plan-reader.mjs` (`itemNotes`, `chequesAt`), `server/routes/invoices.mjs` (yalnız `archivedOriginal` ve arama listesinin çağrısı; bu dosyada `fatura` paketleri varsa onlardan sonra), yeni test dosyası. Ekran, göç, `ci.yml`, kılavuz YOK.
 
 ## 11. HIZ
 İade kaydı ve arama listesi sonraki yıl arşivi başına BİR salt okunur açılış ekler. 100 bin satırlık dosyada iki yıl devredilmişken Satıştan İade araması önce / sonra ölçülür; saniye düzeyinde kötüleşen birleşmez. Devir süresi değişmez (bir ek toplu sorgu).
 
 ## 12. SIRA (her parça commit + kendi yedek dalı)
-1) yeni testin H1–H3, H6, H11, H12 hücreleri eski kodda kırmızı · 2) 3.1 (POS) · 3) 3.4 (iade sınırı) + H5–H10 · 4) 3.5–3.6 (ad, tutar) + H11–H13 · 5) 3.8 (geçen yılın kârı) + H19–H28 · 6) H14–H17 ve `ilkYil` beklentileri · 7) komşular. DÖNGÜ FRENİ: tek tur; tur sonunda ana oturum tam test koşar; aile başına en çok iki tur.
+1) yeni testin H1–H3, H6, H11, H12 hücreleri eski kodda kırmızı · 2) 3.1 (POS) · 3) 3.4 (iade sınırı) + H5–H10 · 4) 3.5–3.6 (ad, tutar) + H11–H13 · 5) 3.8 (geçen yılın kârı) + H19–H28 · 6) 3.9 (bankadaki çek) + H29–H33 · 7) H14–H17 ve `ilkYil` beklentileri · 8) komşular (çek için ayrıca `git grep -ln "cheque_collections\|bank-deposit" -- test`'in devirli dosyaları). DÖNGÜ FRENİ: tek tur; tur sonunda ana oturum tam test koşar; aile başına en çok iki tur.
