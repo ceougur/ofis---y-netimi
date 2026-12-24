@@ -551,6 +551,20 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     if (!(cutTotal > 0.005)) return null;
     return { cut: cutTotal, ledger: allocate({ total: roundMoney((Number(plan.total) || 0) - cutTotal), status: plan.status }, virtual, entries, { today: today() }) };
   }
+  // 2.5.5: devirle gelen kartın tek açılış satırı parayı en eski taksitten doldurur; geçmişi varsa eski yılın tahsilatları kendi taksitleriyle okunur. Yalnız 'hangi taksit açık' sorusunda (taksit
+  // seçerek tahsilat ve kart penceresinin satır düğmesi / önerisi); kartın toplamları değişmez.
+  function withPastEntries(planId, accountId, entries) {
+    const past = entries.some(isDevirCardEntry) ? historyCardEntries(store, accountId, planId) : null;
+    return past ? [...past, ...entries.filter(entry => !isDevirCardEntry(entry) && !past.some(old => old.id === `plan-entry:${entry.id}`))] : entries;
+  }
+  function withPast(plan, view) {
+    const entries = entriesOf(plan.id);
+    const all = withPastEntries(plan.id, plan.accountId, entries);
+    if (all === entries) return view;
+    const own = allocate(plan, itemsOf(plan.id), all, { today: today() });
+    const left = new Map(own.items.map(item => [item.id, item.remaining]));
+    return { ...view, items: view.items.map(item => ({ ...item, ownRemaining: left.get(item.id) ?? item.ownRemaining })), ownNext: own.next || null };
+  }
   // Tek kartın ayrıntısı: kartın KENDİ hesabının dört alanı (formun okuduğu — sıradaki taksit, satırın kendi kalanı, kendi kalan, fazla tahsilat) tutulan payla; gösterilen sayılar (S129 = A) aynen.
   function withHeld(plan, view) {
     const held = invoices()?.ownCardHeld?.(plan.id);
@@ -580,7 +594,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const plan = planRow(id);
     const shaped = shape(plan, user);
     const view = withQueue(plan, shaped, queueFor(plan.accountId));
-    return numberedView(withRoom(plan, withHeld(plan, view === shaped ? shaped : { ...shaped, ...view })), itemNumbers(shaped.items));
+    return numberedView(withRoom(plan, withHeld(plan, withPast(plan, view === shaped ? shaped : { ...shaped, ...view }))), itemNumbers(shaped.items));
   };
   // 2.5.3 G1b — açık nokta (a) (S118 = B; KS41-2 = B / KS42-1 = A; dk-g1 ön kapsam (6)): Tahsilat formunun sınırı ve önerisi sunucunun tahsilat sınırıyla AYNI hesaptan (roomOf —
   // assertRoom'un kalanı; cari kartının seçicisindeki collectLeft ile aynı küme ve hesap). Yalnız sınırın kartın kendi hesabından ayrılabildiği AÇIK kartlarda: Mevcut Borç kartı
@@ -1530,10 +1544,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       }
     }
     if (itemId) {
-      let entries = entriesOf(planId).filter(entry => entry.id !== exceptId);
-      // 2.5.5: devirle gelen kartın tek açılış satırı parayı en eski taksitten doldurur; geçmişi varsa eski yılın tahsilatları kendi taksitleriyle okunur (yalnız bu denetim).
-      const past = entries.some(isDevirCardEntry) ? historyCardEntries(store, row.accountId, planId) : null;
-      if (past) entries = [...past, ...entries.filter(entry => !isDevirCardEntry(entry) && !past.some(old => old.id === `plan-entry:${entry.id}`))];
+      const entries = withPastEntries(planId, row.accountId, entriesOf(planId).filter(entry => entry.id !== exceptId));
       const rows = itemsOf(planId);
       const item = (own ? own.ledger : allocate({ total: row.total, status: row.status }, rows, entries, { today: today() })).items.find(candidate => candidate.id === itemId);
       const no = item ? itemNumbers(rows).get(item.id) : null;
@@ -2128,7 +2139,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
         if (!plan.accountId) return numberedView(shaped, numbers);
         if (!queues.has(plan.accountId)) queues.set(plan.accountId, queueFor(plan.accountId));
         const view = withQueue(plan, shaped, queues.get(plan.accountId));
-        return numberedView(withRoom(plan, withHeld(plan, view === shaped ? shaped : { ...shaped, ...view })), numbers);
+        return numberedView(withRoom(plan, withHeld(plan, withPast(plan, view === shaped ? shaped : { ...shaped, ...view }))), numbers);
       });
   }
   // Kayda bağlı kartların hareketleri: kişinin işlem geçmişinde tahsilat / ödeme olarak listelenir.

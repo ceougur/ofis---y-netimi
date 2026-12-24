@@ -53,7 +53,12 @@ const hucreler = Object.fromEntries(Object.entries(HUCRELER).map(([no, h]) => [n
 describe("2.5.5 para-1 — borç sırası devredilmemiş ikizle aynı", () => {
   const sonuc = {};
   before(async () => {
-    const sonra = async ({ O, dosya }) => ({ O, gecmis: Object.fromEntries(sorgu(dosya, "SELECT account_id AS id, year, run_id AS run, substr(data, 1, 2) AS bas FROM devir_history").map(row => [row.id, row])) });
+    // Kart penceresinin satır düğmesi ve önerisi kartın KENDİ açık taksitinden (ownRemaining, ownNext).
+    const pencere = async (p, o) => Promise.all(o.k.filter(Boolean).map(async id => {
+      const { items, ownNext } = await p.ok("kart penceresi", p.api.get(p.w(`plans/${id}`)));
+      return `${items.map(item => item.ownRemaining).join(",")} · ${ownNext?.dueDate || ""}`;
+    }));
+    const sonra = async ({ p, O, dosya }) => ({ O, pencere: Object.fromEntries(await Promise.all(Object.entries(O).map(async ([no, o]) => [no, await pencere(p, o)]))), gecmis: Object.fromEntries(sorgu(dosya, "SELECT account_id AS id, year, run_id AS run, substr(data, 1, 2) AS bas FROM devir_history").map(row => [row.id, row])) });
     sonuc["devredilmemiş"] = await kos({ devirli: false, hucreler, sonra });
     sonuc.devirli = await kos({ devirli: true, hucreler, sonra });
   }, { timeout: 600_000 });
@@ -72,6 +77,10 @@ describe("2.5.5 para-1 — borç sırası devredilmemiş ikizle aynı", () => {
       });
     }
   }
+  it("kart penceresi: satırın tahsilat düğmesi ve önerilen taksit devredilmemiş dosyadaki taksitte (P01: 1. taksit; yanlış kod 2.)", () => {
+    assert.deepEqual(sonuc.devirli.ek.pencere.P01, ["300,300,0 · 2027-02-01"]);
+    assert.deepEqual(sonuc.devirli.ek.pencere, sonuc["devredilmemiş"].ek.pencere);
+  });
   it("(P38) işaret '-': başka olayı olmayan caride geçmiş okunmaz; her carinin TEK geçmiş satırı vardır", () => {
     const { O, gecmis } = sonuc.devirli.ek;
     assert.equal(gecmis[O.P38.C]?.bas, "-1");
