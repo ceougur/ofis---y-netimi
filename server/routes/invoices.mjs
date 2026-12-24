@@ -38,7 +38,7 @@ import { parseAmount, roundMoney } from "../lib/money.mjs";
 import { METHODS, METHODS_IN, METHODS_OUT, methodLabel, methodInput } from "../lib/pay-method.mjs";
 import { bankForm, negativeConfirmed } from "../lib/bank/module-ref.mjs";
 import { posMetaOf } from "../lib/bank/pos.mjs";
-import { doubtfulState, writeOffBalanceGuard } from "../lib/bank/doubtful.mjs";
+import { doubtfulState, ledgerBalanceMinor, writeOffBalanceGuard } from "../lib/bank/doubtful.mjs";
 import { canUser } from "../lib/permissions.mjs";
 import { createSecretBox } from "../lib/secret-box.mjs";
 import { addMonths, dayText, isoDay } from "../lib/plans.mjs";
@@ -1475,7 +1475,19 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       canManage: false, canEdit: false, canModify: false, canIssue: false, canDelete: false, canCancel: false, canSend: false, canRepeat: false,
     };
   }
-  function detail(id, user, { excludeReturnId = "" } = {}) {
+  // 2.5.5 G1 (S-255-17 = A): tahsilat kutusu faturanın açığıyla dolar; müşterinin borcu bundan küçükse (Alacak Yaz, açık alış) form borcu ve Mahsup Et ile düşülebilecek tutarı söyler.
+  // Yalnız ekrana tek kart döndüren yanıtlarda (detail payHint seçeneği): cari defteri okunur. balance: cari kartının bakiyesi; offset: mahsup edilebilecek tutar.
+  function payHintOf(row, open, user) {
+    if (row.status !== "issued" || !["sale", "smm"].includes(row.kind) || row.planId || !(open > 0.004) || !row.accountId || !canUser(user, "accounts.view")) return null;
+    const balance = ledgerBalanceMinor(store, row.accountId) / 100;
+    if (balance >= open - 0.004) return null;
+    const { invoices, entries } = offsetCandidates(row, user);
+    const room = invoices.reduce((sum, item) => sum + item.shownOpen, 0) + entries.reduce((sum, item) => sum + item.left, 0);
+    const offset = roundMoney(Math.min(open - Math.max(balance, 0), room));
+    if (offset <= 0.004) return null;
+    return { balance, offset: canUser(user, "invoices.manage") ? offset : 0 };
+  }
+  function detail(id, user, { excludeReturnId = "", payHint = false } = {}) {
     const row = invoiceRow(id);
     const lines = linesOf(row.id);
     const returned = returnedQty(lines.map(line => line.id), excludeReturnId);
@@ -1577,6 +1589,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // Resmî görüntü (entegratörün ürettiği PDF): entegratöre ulaşmış belge (hata alanlar hariç).
       canOfficial: edocEnabled && sendKind(row.kind, row.profile) && row.profile !== "KAGIT" && E_VIEWABLE.has(row.eStatus) && Boolean(row.ettn),
       edocEnabled,
+      ...(payHint ? { payHint: payHintOf(row, shaped.open, user) } : {}),
     };
   }
   const vatBreakdown = lines => {
@@ -4399,7 +4412,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     });
     if (prior) {
       if (!store.get("SELECT 1 AS found FROM invoices WHERE id = ?", prior.refId)) throw gone();
-      return ok(res, { ...detail(prior.refId, user), replayed: true });
+      return ok(res, { ...detail(prior.refId, user, { payHint: true }), replayed: true });
     }
     // Kimlik belgeyle AYNI işlemde yazılır (v2.1.0): biri geri alınırsa (kapı sapması, kimlik yazılamadı) ikisi birden.
     if (body.status === "draft") {
@@ -4423,7 +4436,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       return written;
     });
     const autoSend = loginHold ? loginHoldResult(loginHold) : result.orderHeld ? orderHeldResult(result.orderHeld) : await sendChoice(user, result.id, body.eSend);
-    ok(res, { ...detail(result.id, user), ...(autoSend ? { autoSend } : {}) });
+    ok(res, { ...detail(result.id, user, { payHint: true }), ...(autoSend ? { autoSend } : {}) });
   });
   router.put("/api/workspace/invoices/:id", async ({ req, res, params }) => {
     const user = requireManage(req);
@@ -4438,7 +4451,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // Taslağı kes: gövdedeki alanlar taslağın üstüne yazılır (Düzenle ve Kes); toplu kesmede yalnız zorlama ve e-Belge seçimi gelir.
   // access (isteğe bağlı; Seçilenleri Kaydet): aynı istekteki taslakların ortak erişim sonucu. Giriş reddedildi ya da EDM'ye ulaşılamadıysa
   // öbür taslaklar için entegratöre YENİDEN gidilmez (dar kontrol 2.4.3: EDM hesabı ardışık hatalı girişte kilitlenebilir).
-  async function issueDraft(user, id, body, access = null) {
+  async function issueDraft(user, id, body, access = null, { payHint = false } = {}) {
     const existing = invoiceRow(id);
     if (existing.status !== "draft") throw new HttpError(409, "Bu fatura zaten kaydedilmiş.", { code: "invoice-not-draft" });
     const lines = linesOf(existing.id).map(line => ({ itemId: line.itemId, name: line.name, code: line.code, description: line.description, unit: line.unit, qty: line.qty, unitPrice: line.unitPrice, discountRate: line.discountRate, vatRate: line.vatRate, withholdingCode: line.withholdingCode, exemptionCode: line.exemptionCode, expenseCode: line.expenseCode, originLineId: line.originLineId }));
@@ -4452,7 +4465,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const payment = paymentInput(merged, doc, user);
     const written = writeIssued(user, doc, payment, { id: existing.id, force: forceOf(body), defer: body.eSend === "later" || Boolean(loginHold) });
     const autoSend = loginHold ? loginHoldResult(loginHold) : written.orderHeld ? orderHeldResult(written.orderHeld) : await sendChoice(user, existing.id, body.eSend);
-    return { ...detail(existing.id, user), ...(autoSend ? { autoSend } : {}) };
+    return { ...detail(existing.id, user, { payHint }), ...(autoSend ? { autoSend } : {}) };
   }
   // Portaldaki taslak (İz 7.3) EDM portalından gönderilmiş olabilir (bitiş turu, eleştirmen E2: taslak portaldan 1.200 TL gönderildi, programda
   // 6.000 TL'ye düzenlendi — defter ile yasal belge ayrıştı). Taslaktaki belge düzenlenmeden / iptal edilmeden önce EDM'ye sorulur: artık taslak
@@ -4484,12 +4497,12 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     } finally {
       release();
     }
-    ok(res, detail(result.id, user));
+    ok(res, detail(result.id, user, { payHint: true }));
   });
   router.post("/api/workspace/invoices/:id/issue", async ({ req, res, params }) => {
     const user = requireManage(req);
     const body = await readJson(req, { limit: 2_000_000 });
-    ok(res, await issueDraft(user, params.id, body));
+    ok(res, await issueDraft(user, params.id, body, null, { payHint: true }));
   });
   // Toplu işlemler (v2.0.15, QA A6): seçilen taslaklar tarih sırasıyla kesilir, seçilen belgeler iptal edilir. Her belge
   // kendi işleminde (biri düşerse diğerleri etkilenmez); sonuç belge belge döner. En çok 200 belge.
@@ -5103,13 +5116,13 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const row = invoiceRow(params.id);
     const body = await readJson(req);
     const offsetId = addOffset(user, row, body);
-    ok(res, { ...detail(row.id, user), offsetId });
+    ok(res, { ...detail(row.id, user, { payHint: true }), offsetId });
   });
   router.delete("/api/workspace/invoices/:id/offsets/:offsetId", async ({ req, res, params }) => {
     const user = requireManage(req);
     const row = invoiceRow(params.id);
     removeOffset(user, row, params.offsetId);
-    ok(res, detail(row.id, user));
+    ok(res, detail(row.id, user, { payHint: true }));
   });
 
   // ---------- Belge çıktıları ----------
@@ -6501,7 +6514,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   router.get("/api/workspace/invoices/:id", async ({ req, res, params, url }) => {
     const user = requireView(req);
     const excludeReturnId = text(url.searchParams.get("excludeReturn")).slice(0, 120);
-    ok(res, parseArchiveInvoiceId(params.id) ? archivedDetail(params.id, user, { excludeReturnId }) : detail(params.id, user, { excludeReturnId }));
+    ok(res, parseArchiveInvoiceId(params.id) ? archivedDetail(params.id, user, { excludeReturnId }) : detail(params.id, user, { excludeReturnId, payHint: true }));
   });
 
   // ---------- Diğer modüller için ----------

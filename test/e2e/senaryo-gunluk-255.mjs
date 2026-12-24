@@ -1,0 +1,280 @@
+// 2.5.5 — günlük iş incelemesinin bulguları (G1–G10) EKRANDAN; sunucu yanı ve "nasıl bozulur" listesi test/gunluk-255.test.mjs'te.
+// Her bölüm: gerçek tıklama ve yazım, yanıt kodu, ekrandaki yazı, veri tabanındaki satır; sonda Mutabakat Testi. Sahte saat 08.12.2026 (ders 13), lisans servisi ölü adres (ders 30).
+// Çalıştırma: node test/e2e/senaryo-gunluk-255.mjs [G1 G5 …] — çıkış: "N geçti, M kaldı" (kaldıysa 1).
+import fs, { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { chromium } from "playwright";
+import { createApp } from "../../server/app.mjs";
+import { createClient, createUser, installPageClock } from "../helpers.mjs";
+import { escClose } from "./esc-kapat.mjs";
+
+process.env.HUKUK_LICENSE_URL = "http://127.0.0.1:9";
+const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "artifacts", "senaryo-gunluk-255");
+fs.mkdirSync(OUT, { recursive: true });
+const PASS = "Prova-Admin-2026!";
+const GUN = "2026-12-08";
+const W = "/api/workspace";
+const BANK = `${W}/bank`;
+const modal = ".hof-modal-backdrop.is-visible";
+const top = `${modal}:nth-last-child(1 of ${modal})`;
+const form = `${top} form.hof-form`;
+const yalniz = process.argv.slice(2);
+
+let passed = 0;
+let failed = 0;
+const ok = (cond, what) => {
+  if (cond) passed += 1;
+  else failed += 1;
+  console.log(`  ${cond ? "✓" : "✗"} ${what}`);
+  return Boolean(cond);
+};
+const esit = (got, want, what) => ok(JSON.stringify(got) === JSON.stringify(want), `${what}: ${JSON.stringify(got)}${JSON.stringify(got) === JSON.stringify(want) ? "" : ` (beklenen ${JSON.stringify(want)})`}`);
+const icinde = (metin, parca, what) => ok(String(metin).includes(parca), `${what}: ${String(metin).includes(parca) ? `“${parca}”` : `“${String(metin).slice(0, 400)}” (beklenen “${parca}”)`}`);
+const unwrap = r => (r.data && typeof r.data === "object" && "ok" in r.data ? (r.data.ok ? r.data.data : r.data) : r.data);
+const must = async (label, promise) => {
+  const res = await promise;
+  if (res.status !== 200) throw new Error(`${label}: ${res.status} ${JSON.stringify(res.data).slice(0, 400)}`);
+  return unwrap(res);
+};
+const browser = await chromium.launch();
+
+/** Yeni ofis (ayrı veri klasörü) + yöneticinin sayfası. */
+async function ofis(ad) {
+  const root = mkdtempSync(path.join(tmpdir(), "destekofis-gunluk-255-"));
+  const app = createApp({ dataDir: path.join(root, "data"), backupDir: path.join(root, "backups"), logLevel: "warn", scheduleBackups: false, now: `${GUN}T10:00:00+03:00`, maxCompanies: 2, env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0", HUKUK_LICENSE_URL: "http://127.0.0.1:9" }, license: { enforce: false } });
+  const { port } = await app.listen(0, "127.0.0.1");
+  const base = `http://127.0.0.1:${port}`;
+  const api = createClient(base);
+  await api.login("admin", PASS);
+  await must("sihirbaz", api.post(`${BANK}/setup/dismiss`, {}));
+  const o = {
+    ad,
+    app,
+    api,
+    store: app.store,
+    cari: (name, type = "customer") => must(`cari ${name}`, api.post(`${W}/accounts`, { name, type, registeredOn: "2026-10-01" })),
+    fatura: (accountId, tutar, ek = {}) => must("fatura", api.post(`${W}/invoices`, { scenario: "service_sale", accountId, issueDate: GUN, lines: [{ name: "Hizmet", qty: 1, unitPrice: tutar, vatRate: 0 }], payment: { rest: "open" }, ...ek })),
+    hareket: (accountId, body) => must("hareket", api.post(`${W}/accounts/${accountId}/entries`, { date: GUN, method: "cash", ...body })),
+    banka: (bankName, date = "2026-12-01", ek = {}) => must(`banka ${bankName}`, api.post(`${BANK}/accounts`, { bankName, name: "Ana Hesap", kind: "demand", currency: "TRY", opening: { date, amount: "10.000", confirmed: true }, ...ek })),
+    oku: id => must("fatura oku", api.get(`${W}/invoices/${id}`)),
+    sonHareket: accountId => ({ ...app.store.get("SELECT kind, amount, date, method, fin_ref AS hesap, note, invoice_id AS fatura FROM account_entries WHERE account_id = ? ORDER BY rowid DESC LIMIT 1", accountId) }),
+    kullanici: async (username, role, yetki = null) => {
+      await createUser({ client: () => createClient(base) }, api, { username, role });
+      if (yetki) {
+        const user = (await must("kullanıcılar", api.get("/api/admin/users"))).find(item => item.username === username);
+        await must("yetki", api.patch(`/api/admin/users/${user.id}`, { grants: { add: [], remove: [], ...yetki } }));
+      }
+      return sayfa(o, base, username, "Personel-2026!");
+    },
+    kapat: async () => {
+      for (const s of o.sayfalar) await s.page.context().close();
+      const r = await must("Mutabakat Testi", api.get(`${W}/ledger/integrity`));
+      ok(r.ok === true, `${ad}: Mutabakat Testi temiz${r.ok ? "" : ` — ${JSON.stringify(r.failures).slice(0, 300)}`}`);
+      await app.close();
+      fs.rmSync(root, { recursive: true, force: true });
+    },
+    sayfalar: [],
+  };
+  o.ana = await sayfa(o, base, "admin", PASS);
+  return o;
+}
+/** Bir kullanıcının tarayıcı penceresi ve üstündeki işler. */
+async function sayfa(o, base, username, password, viewport = { width: 1440, height: 1000 }) {
+  const context = await browser.newContext({ viewport, locale: "tr-TR" });
+  const page = await context.newPage();
+  const s = { page, yanitlar: [] };
+  page.on("pageerror", e => ok(false, `sayfa hatası (${username}): ${e.message}`));
+  page.on("response", async res => {
+    const req = res.request();
+    if (req.method() === "GET" || !res.url().includes(`${W}/`)) return;
+    const body = await res.text().catch(() => "");
+    s.yanitlar.push({ method: req.method(), url: new URL(res.url()).pathname, status: res.status(), sent: JSON.parse(req.postData() || "{}"), body });
+  });
+  s.bekle = ms => page.waitForTimeout(ms);
+  s.metin = sel => page.$eval(sel, n => n.innerText.replace(/\s+/g, " ").trim()).catch(() => "");
+  s.gorunur = sel => page.$eval(sel, n => n.getClientRects().length > 0).catch(() => false);
+  s.deger = sel => page.$eval(sel, n => n.value).catch(() => null);
+  s.yaz = async (sel, value) => {
+    await page.click(sel);
+    await page.fill(sel, "");
+    await page.type(sel, value, { delay: 30 });
+  };
+  s.tarih = async (sel, value) => {
+    await page.fill(sel, value);
+    await page.$eval(sel, n => n.dispatchEvent(new Event("change", { bubbles: true })));
+    await s.bekle(500);
+  };
+  s.sec = async (sel, value) => {
+    await page.selectOption(sel, value);
+    await s.bekle(600);
+  };
+  s.cek = async name => {
+    await page.screenshot({ path: path.join(OUT, `${o.ad}-${name}.png`) }).catch(() => null);
+  };
+  s.pencereMetni = () => s.metin(`${top} .hof-modal-text`);
+  s.kapatHepsi = async () => {
+    for (let i = 0; i < 8 && (await page.$(modal)); i += 1) {
+      await escClose(page);
+      await s.bekle(250);
+    }
+  };
+  /** Kaydet'e basar; son yazan isteğin yanıtını (yoksa formdaki hatayı) döndürür. */
+  s.gonder = async (sel = `${form} button[type="submit"]`, hataSel = `${top} .hof-form-error`) => {
+    const mark = s.yanitlar.length;
+    await page.click(sel);
+    for (let i = 0; i < 40 && s.yanitlar.length === mark; i += 1) {
+      await s.bekle(100);
+      if (await s.metin(hataSel)) break;
+    }
+    await s.bekle(700);
+    const res = s.yanitlar.length > mark ? s.yanitlar.at(-1) : null;
+    return { status: res?.status ?? 0, sent: res?.sent || {}, body: res?.body || "", hata: await s.metin(hataSel) };
+  };
+  s.faturaAc = async id => {
+    await page.evaluate(no => HOF.invoices.openDoc(no), id);
+    await page.waitForSelector(`${top} .hof-inv-sum`, { timeout: 15000 });
+    await s.bekle(400);
+  };
+  s.tahsilatAc = async id => {
+    await s.faturaAc(id);
+    await page.click(`${top} [data-act="pay"]`);
+    await page.waitForSelector(`${form} input[name="amount"]`, { timeout: 10000 });
+    await s.bekle(600);
+  };
+  await installPageClock(page, o.app.config.now);
+  await page.goto(`${base}/`);
+  await page.fill("#hof-auth input[name=username]", username);
+  await page.fill("#hof-auth input[name=password]", password);
+  await Promise.all([page.waitForEvent("load"), page.click('#hof-auth button[type="submit"]')]);
+  await page.waitForSelector("#hof-sidecard", { timeout: 60000 });
+  await s.bekle(600);
+  o.sayfalar.push(s);
+  return s;
+}
+const bolumler = [];
+const bolum = (ad, baslik, fn) => bolumler.push({ ad, baslik, fn });
+
+bolum("G1", "Faturadan tahsilat: POS, borç bilgisi", async o => {
+  const s = o.ana;
+  const hesap = await o.banka("Ziraat Bankası", "2026-12-01", { usePos: true });
+  const posAc = (name, rates) => must(`POS ${name}`, o.api.post(`${BANK}/pos`, { name, bankAccountId: hesap.id, kind: "physical", providerKind: "bank", tax: "bsmv_incl", valorRule: "business", valorDays: 1, installmentPayout: "monthly", provisionDays: 0, refundCommission: "none", validFrom: "2026-12-01", rates })).then(data => data.pos);
+  const satis = () => ({ ...o.store.get("SELECT pos_id AS posId, installments, auth_code AS prov, card_last4 AS son4, commission_minor AS komisyon FROM pos_sales WHERE status = 'active' ORDER BY rowid DESC LIMIT 1") });
+
+  // G1-3: tek POS %3,40 — 1.840,00.
+  const tek = await posAc("Dükkân POS", [{ installments: 1, rate: "3,40" }]);
+  const a = await o.cari("Tek POS Müşterisi");
+  const f3 = await o.fatura(a.id, 1840);
+  await s.tahsilatAc(f3.id);
+  await s.sec(`${form} select[name="method"]`, "card");
+  icinde(await s.metin(form), "Dükkân POS POS'una yazılır.", "[G1-3] tek POS yazısı");
+  await s.cek("tek-pos");
+  let r = await s.gonder();
+  ok(r.status === 200, `[G1-3] kaydedildi (${r.status} ${r.body.slice(0, 160)})`);
+  esit([satis().posId === tek.id, satis().komisyon], [true, 6256], "[G1-3] komisyon 62,56 (net 1.777,44)");
+  await s.kapatHepsi();
+
+  // G1-1, G1-2: iki POS.
+  const ikinci = await posAc("Mobil POS", [{ installments: 1, rate: "2,5" }, { installments: 3, rate: "3,5" }]);
+  const b = await o.cari("İki POS Müşterisi");
+  const f1 = await o.fatura(b.id, 300);
+  await s.tahsilatAc(f1.id);
+  await s.sec(`${form} select[name="method"]`, "card");
+  ok(await s.gorunur(`${form} select[name="posId"]`), "[G1-1] POS kutusu görünür");
+  await s.cek("iki-pos");
+  await s.sec(`${form} select[name="posId"]`, ikinci.id);
+  r = await s.gonder();
+  ok(r.status === 200, `[G1-1] kaydedildi (${r.status} ${r.hata} ${r.body.slice(0, 160)})`);
+  esit(satis(), { posId: ikinci.id, installments: 1, prov: "", son4: "", komisyon: 750 }, "[G1-1] seçilen POS, komisyon 7,50");
+  esit((await o.oku(f1.id)).open, 0, "[G1-1] fatura kapandı");
+  await s.kapatHepsi();
+
+  // G1-2 + G1-5: Takvim'in / zilin açtığı yol (payDoc) ve SMM.
+  const f2 = await o.fatura(b.id, 300.5, { scenario: "smm", lines: [{ name: "Danışmanlık", qty: 1, unitPrice: 300.5, vatRate: 0 }], stoppageRate: 0 }).catch(error => console.log(`  · SMM açılamadı: ${error.message}`));
+  const f2b = await o.fatura(b.id, 300);
+  for (const [doc, ad] of [[f2, "SMM"], [f2b, "Takvim yolu"]]) {
+    if (!doc) {
+      ok(false, `[G1-5] ${ad} belgesi`);
+      continue;
+    }
+    await s.page.evaluate(id => HOF.invoices.payDoc(id), doc.id);
+    await s.page.waitForSelector(`${form} input[name="amount"]`, { timeout: 15000 });
+    await s.bekle(600);
+    await s.sec(`${form} select[name="method"]`, "card");
+    ok(await s.gorunur(`${form} select[name="posId"]`), `[G1-5] ${ad}: POS kutusu var`);
+    if (doc === f2b) {
+      await s.sec(`${form} select[name="posId"]`, ikinci.id);
+      await s.sec(`${form} select[name="posInstallments"]`, "3");
+      await s.yaz(`${form} input[name="authCode"]`, "445566");
+      await s.yaz(`${form} input[name="cardLast4"]`, "1234");
+      r = await s.gonder();
+      if (/bank-similar/.test(r.body)) r = await s.gonder(`${top} [data-answer="yes"]`);
+      ok(r.status === 200, `[G1-2] kaydedildi (${r.status} ${r.body.slice(0, 160)})`);
+      esit(satis(), { posId: ikinci.id, installments: 3, prov: "445566", son4: "1234", komisyon: 1050 }, "[G1-2] üç bilgi ve komisyon 10,50");
+      esit(o.store.all("SELECT DISTINCT i.value_date AS d FROM pos_items i JOIN pos_sales p ON p.id = i.sale_id WHERE p.auth_code = '445566'").length, 3, "[G1-2] üç ayrı valör günü");
+    }
+    await s.kapatHepsi();
+  }
+
+  // G1-4 (değişmez): nakit, havale (ikinci banka), alışta kredi kartı.
+  const garanti = await o.banka("Garanti BBVA");
+  const kart = await must("kart", o.api.post(`${BANK}/accounts`, { bankName: "Garanti BBVA", name: "Bonus", kind: "card", parentId: garanti.id, creditLimit: "50.000", opening: { date: "2026-12-01", amount: "0", confirmed: true } }));
+  const c = await o.cari("Değişmeyen Yollar");
+  const f4 = await o.fatura(c.id, 200);
+  await s.tahsilatAc(f4.id);
+  await s.yaz(`${form} input[name="amount"]`, "100");
+  r = await s.gonder();
+  esit([r.status, o.sonHareket(c.id).method, o.sonHareket(c.id).hesap, o.sonHareket(c.id).amount, o.sonHareket(c.id).fatura], [200, "cash", "", 100, f4.id], "[G1-4] nakit 100");
+  await s.kapatHepsi();
+  await s.tahsilatAc(f4.id);
+  await s.sec(`${form} select[name="method"]`, "bank");
+  await s.sec(`${form} select[name="bankAccountId"]`, garanti.id);
+  r = await s.gonder();
+  if (/bank-similar/.test(r.body)) r = await s.gonder(`${top} [data-answer="yes"]`);
+  esit([r.status, o.sonHareket(c.id).method, o.sonHareket(c.id).hesap === garanti.id, o.sonHareket(c.id).amount], [200, "bank", true, 100], "[G1-4] havale ikinci bankaya");
+  await s.kapatHepsi();
+  const t = await o.cari("Kartla Ödenen", "supplier");
+  const alis = await must("alış", o.api.post(`${W}/invoices`, { scenario: "expense_purchase", accountId: t.id, number: "KRT-1", issueDate: GUN, lines: [{ name: "Gider", qty: 1, unitPrice: 250, vatRate: 0, expenseCode: "other" }], payment: { rest: "open" } }));
+  await s.tahsilatAc(alis.id);
+  await s.sec(`${form} select[name="method"]`, "card");
+  r = await s.gonder();
+  esit([r.status, o.sonHareket(t.id).method, o.sonHareket(t.id).hesap === kart.id, o.sonHareket(t.id).kind], [200, "card", true, "out"], "[G1-4] alışta kredi kartı 250");
+  await s.kapatHepsi();
+
+  // G1-6: borç açıktan küçük.
+  const d = await o.cari("Alacak Yazılmış");
+  const f6 = await o.fatura(d.id, 400);
+  await o.hareket(d.id, { kind: "credit", amount: "100", method: undefined });
+  await s.tahsilatAc(f6.id);
+  esit(await s.deger(`${form} input[name="amount"]`), "400", "[G1-6] kutu faturanın açığı");
+  const cumle = "Müşterinin borcu ₺300,00, ₺100,00'yi Mahsup Et ile bu faturadan düşebilirsiniz.";
+  icinde(await s.pencereMetni(), cumle, "[G1-6] cümle (nakit)");
+  await s.cek("borc-bilgisi");
+  for (const yol of ["card", "bank"]) {
+    await s.sec(`${form} select[name="method"]`, yol);
+    icinde(await s.pencereMetni(), cumle, `[G1-6] cümle durur (${yol})`);
+  }
+  await s.kapatHepsi();
+  await o.hareket(d.id, { kind: "credit", amount: "400", method: undefined });
+  await s.tahsilatAc(f6.id);
+  icinde(await s.pencereMetni(), "Müşterinin borcu yok, ₺400,00'yi Mahsup Et ile bu faturadan düşebilirsiniz.", "[G1-7] borç yok");
+  await s.kapatHepsi();
+});
+
+for (const { ad, baslik, fn } of bolumler) {
+  if (yalniz.length && !yalniz.includes(ad)) continue;
+  console.log(`\n══════ ${ad} · ${baslik}`);
+  const o = await ofis(ad);
+  try {
+    await fn(o);
+  } catch (error) {
+    failed += 1;
+    console.log(`  ✗ beklenmeyen hata: ${error.stack || error.message}`);
+    await o.ana.cek("hata");
+  }
+  await o.kapat().catch(error => ok(false, `kapanış: ${error.message}`));
+}
+await browser.close();
+console.log(`\n${passed} geçti, ${failed} kaldı`);
+process.exit(failed ? 1 : 0);
