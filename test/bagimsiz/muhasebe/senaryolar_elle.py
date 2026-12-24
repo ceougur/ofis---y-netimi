@@ -685,7 +685,9 @@ for _sec, _ad in (("borc_alacak", "s26a-devir-borc-ve-alacaklari-aktar"), ("sade
         "devir/yeni_acilis/590": -115000, "devir/acilis/cariler/C1/acilis": 0,
         "devir/acilis/acik_kalemler/0/k": "fatura:F1", "devir/acilis/acik_kalemler/1/k": "borc:BY",
         "devir/acilis/acik_kalemler/1/vade": "2026-04-01",
-        "acik/0/kalan": 75000, "acik/0/fatura": "F1",
+        # bakım 25 — karar (5) = A + S-KTAH-1 = A (README İ25-2; ELLE, modelin ilk koşusundan SONRA fark edildi — girdinin etkilenen listesinde yoktu): Açık Faturalar'da Alacak Yaz
+        # satışı kendiliğinden kapatmaz → F1 100.000 − 20.000 (tahsilatın açılıştan artanı) = 80.000; net görünümde (devir açık kalemi) 75.000 aynı. Eski: "acik/0/kalan": 75000
+        "acik/0/kalan": 80000, "acik/0/fatura": "F1", "devir/acilis/acik_kalemler/0/kalan": 75000,
         # S1: vadesiz Borç Yaz ertesi günden gecikmiş → 75000 + 20000; devirden sonra aynı (M2)
         "gec_once/gecikmis": 95000, "gec_sonra/gecikmis": 95000,
     }, **_ekstre)}, aciklama="Borç ve Alacakları Aktar / Sadece Bakiyeyi Aktar: defter aynı (cari başına net), ekstre farklı.")
