@@ -182,6 +182,9 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
 3. "Kişi bir kez girilir" → kayıt ↔ cari ↔ taksit zinciri tek girişle kurulur; isim eşleşmesi önerilir, çift cari açılmaz.
    (2.0.18 nihai kararıyla kayıt → cari OTOMATİK zinciri kalktı; cari elle/Excel'den açılır, isim eşleşmesi önerisi sürer.)
 4. "Dediklerimi gerçekten yap" → istenen her madde için yapılan iş ve kanıtı (test adı / ekran görüntüsü) yazılır.
+5. "BİR ÖNERİ YADA YENİLİK YAPARKEN PROGRAMIN GENEL İŞLEŞİYİNİ BİLMEK GEREKİYOR AMA, BEN YAKALAYAMAM Kİ HER SEFERİNDE BÖYLE" (24.12.2026) → ÖNERİ SÜZGECİ: öneri, soru ya da yeni davranış
+   kullanıcıya yazılmadan ÖNCE (1) aynı iş BUGÜNKÜ programda baştan sona yürütülür: eksik, tam ve FAZLA tutar (avans), taksitli, iadeli, davalık cari; (2) "bu, hangi günlük işi bozar ya da yanıltır?"
+   yazılı yanıtlanır; (3) kılavuz ve eski kararlar aranır. Üçü yapılmadıysa öneri yazılmaz; öneriyle birlikte programın bugün ne yaptığı bir cümleyle söylenir. Ajanların önerileri de bu süzgeçten geçer.
 
 ## Yazım düzeni (kullanıcı kararı, 30.09.2026 — bundan sonraki her eklemede)
 - Programın ürettiği adlar — pencere başlığı, düğme, sekme, menü, kolon başlığı, gösterge, form alanı, açılır liste
