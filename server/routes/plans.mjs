@@ -582,14 +582,15 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     return numberedView(withRoom(plan, withHeld(plan, view === shaped ? shaped : { ...shaped, ...view })), itemNumbers(shaped.items));
   };
   // 2.5.3 G1b — açık nokta (a) (S118 = B; KS41-2 = B / KS42-1 = A; dk-g1 ön kapsam (6)): Tahsilat formunun sınırı ve önerisi sunucunun tahsilat sınırıyla AYNI hesaptan (roomOf —
-  // assertRoom'un kalanı; cari kartının seçicisindeki totals.collectLeft ile aynı küme ve hesap). Yalnız sınırın kartın kendi hesabından ayrılabildiği AÇIK kartlarda: Mevcut Borç kartı
+  // assertRoom'un kalanı; cari kartının seçicisindeki collectLeft ile aynı küme ve hesap). Yalnız sınırın kartın kendi hesabından ayrılabildiği AÇIK kartlarda: Mevcut Borç kartı
   // (içine aldığı faturaya kilit varken iadesi yazılınca sınır görünen Kalan) ve kilit varken iadesi kartta pay tutan kart. Önceden form kartın kendi kalanını (ör. 900) önerip
   // "Kalan 900" diyordu, sunucu 900'ü görünen Kalan 600'le reddediyordu; aradaki iade de "carinin avansı" diye yazılıyordu. Gösterilen sayılar (Tahsil Edilen / Kalan / taksit
   // satırları), 409 kuralı ve bakiye DEĞİŞMEZ; yalnız formun okuduğu alan eklenir (kart penceresi ve kayıttaki Taksit Planı — aynı görünüm, S129 = A).
+  // 2.5.4 d4: alan kartın ÜST düzeyinde (collectLeft) — toplamların içinde değil: gösterilen bir toplam değildir, formun sınırıdır.
   function withRoom(plan, view) {
     if (!view || plan?.status !== "active" || !((plan.coversBalance && !plan.invoiceId) || invoices()?.ownCardHeld?.(plan.id))) return view;
     const room = roomOf(plan.id);
-    return room ? { ...view, totals: { ...view.totals, collectLeft: room.left } } : view;
+    return room ? { ...view, collectLeft: room.left } : view;
   }
   // 2.5.0 Ç7b aday düzeltme turu (YB-1): kart penceresinin GÖSTERDİĞİ kalan (detailView ile aynı kural — S129 = A tek kuyruk: totals.remaining) işlemin İÇİNDE, güncel kartla.
   // Önceden denetim detail() → shape() okuyordu: işlem içinde kuyruk kurulmadığı için kartın KENDİ hesabı (allocate) çıkıyordu — cari kartından tahsilat girilmiş kartta pencere
@@ -1038,10 +1039,18 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // 2.5.3 P1b — KS41-2 = B / KS42-1 = A (KULLANICI KARARLARI 12.12.2026 07:57 / 10:43 UTC; S-KLDK-2 = A AYNEN): keep — kilit VARKEN yazılmış (kuralına giren) iadenin asıl faturasını içine alan
   // Mevcut Borç kartları KÜÇÜLMEZ (iade ve kart seçilmeden alınan paranın payı kartın GÖRÜNEN Kalan'ını düşer, kartın tutarını değil). Bu kartlar kırpmaya girmez; carinin borcundan kalan
   // kısım öbür kartlara bu kartların GÖRÜNEN (tek kuyruk) kalanı düşülerek ölçülür. keep boşsa davranış AYNEN.
-  function trimCovers(accountId, user, note = "", { closed = true, keep = [] } = {}) {
+  // 2.5.4 P1 EKİ — S-P1-IKIKEZ = A (KULLANICI 22.12.2026, AYNEN: "önerini uygula" — 900'lük kartta doğrusu 600; kilit kalkınca kart ikinci kez küçülmez): kilit varken yazılmış iadenin karttaki
+  // payı, kilit kalkınca kartın tutarından düşmek üzere BEKLER (invoices.pendingCoverCuts → relockCovers). Kırpma bekleyen payı saymazsa aynı para karttan iki kez düşer (900 → 600 → 300; iki kartta
+  // ilk kart 0 olur, tahsilatı reddedilir). Bu yüzden her kart, bekleyen payı düşüldükten SONRA kalacak tutarıyla ölçülür. keepShare: yazılmakta olan iadenin kart başına payı (kaydı henüz yok).
+  function trimCovers(accountId, user, note = "", { closed = true, keep = [], keepShare = {} } = {}) {
     const account = accounts()?.detail ? accounts().detail(accountId, user, { withRemaining: false }) : null;
     if (!account) return [];
     const kept = new Set(keep);
+    let pending;
+    const leftOf = (plan, share = 0) => {
+      pending ??= invoices()?.pendingCoverCuts?.(accountId) || new Map();
+      return Math.max(0, roundMoney((Number(plan.totals?.total) || 0) - Math.max(0, Number(plan.totals?.paid) || 0) - (pending.get(plan.id) || 0) - share));
+    };
     let keptShown = 0;
     let queue;
     const covering = [];
@@ -1050,13 +1059,14 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       if (kept.has(plan.id)) {
         if (queue === undefined) queue = openByQueue(accountId, account.ledger);
         const open = queue?.get(plan.id);
-        keptShown = roundMoney(keptShown + (open ? [...open.values()].reduce((sum, row) => sum + Math.max(0, Number(row.remaining) || 0), 0) : Math.max(0, (Number(plan.totals?.total) || 0) - Math.max(0, Number(plan.totals?.paid) || 0))));
+        const left = leftOf(plan, Number(keepShare[plan.id]) || 0);
+        keptShown = roundMoney(keptShown + (open ? Math.min(left, [...open.values()].reduce((sum, row) => sum + Math.max(0, Number(row.remaining) || 0), 0)) : left));
         continue;
       }
       const row = store.get("SELECT covers_balance AS c, total, status, close_rule AS closeRule, created_at AS createdAt, invoice_id AS invoiceId FROM plans WHERE id = ?", plan.id);
       if (!shrinkable(row)) continue;
       // v2.0.24: faturanın kendi kartı faturanın açığını izler (iade faturasıyla küçülür); bakiyeye göre kırpılmaz.
-      if (row?.c && !row.invoiceId) covering.push({ id: plan.id, name: plan.name, total: Number(row.total) || 0, createdAt: row.createdAt, left: Math.min(Number(row.total) || 0, Math.max(0, (Number(plan.totals?.total) || 0) - Math.max(0, Number(plan.totals?.paid) || 0))) });
+      if (row?.c && !row.invoiceId) covering.push({ id: plan.id, name: plan.name, total: Number(row.total) || 0, createdAt: row.createdAt, left: Math.min(Number(row.total) || 0, leftOf(plan)) });
     }
     const covered = covering.reduce((sum, plan) => roundMoney(sum + plan.left), 0);
     let excess = roundMoney(covered - Math.max(0, (Number(account.totals?.balance) || 0) - keptShown));
@@ -2101,6 +2111,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // Kayda bağlı kartlar (v2.0.6): kişinin kartı için taksitleriyle; açık olanlar önce.
   // Birleşik tur 8 (S129 = A — dar kontrol Ç5-B kapanış 2 ORTA-A): kaydın detayındaki "Taksit Planı" bölümü ve oradan açılan Tahsilat penceresi kart penceresiyle AYNI görünüm
   // (detailView: kartın kendi hesabı + kuyruk görünümü; formun sınırı ownRemaining / ownNext — S118 = B). Carinin kuyruğu cari başına bir kez kurulur.
+  // 2.5.4 d4: kilitli iadenin kartta tuttuğu pay da kart penceresindeki sırayla (withHeld → withRoom) — sıradaki taksit ve ₺ düğmesi iki yerde aynı.
   function forCase(caseKey, caseSource, user) {
     if (!caseKey) return [];
     const queues = new Map();
@@ -2113,7 +2124,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
         if (!plan.accountId) return numberedView(shaped, numbers);
         if (!queues.has(plan.accountId)) queues.set(plan.accountId, queueFor(plan.accountId));
         const view = withQueue(plan, shaped, queues.get(plan.accountId));
-        return numberedView(withRoom(plan, view === shaped ? shaped : { ...shaped, ...view }), numbers);
+        return numberedView(withRoom(plan, withHeld(plan, view === shaped ? shaped : { ...shaped, ...view })), numbers);
       });
   }
   // Kayda bağlı kartların hareketleri: kişinin işlem geçmişinde tahsilat / ödeme olarak listelenir.
@@ -2187,6 +2198,8 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     if (!accountId) return [];
     const cutsOf = returnCuts();
     const imported = new Set(store.all("SELECT id FROM plans WHERE account_id = ? AND import_id <> ''", accountId).map(row => row.id));
+    // 2.5.4 (BM-254-IKI-KART): devirle gelen kartın devrin net satırındaki payı (lib/account-lines.mjs ile aynı alan) — yalnız devir kartında; öbür kartların yanıtı değişmez.
+    const devirShares = new Map(store.all("SELECT id, devir_open_minor AS share FROM plans WHERE account_id = ? AND devir_run <> ''", accountId).map(row => [row.id, row.share]));
     const rows = store.all(`${PLAN_SQL} WHERE p.deleted_at IS NULL AND p.account_id = ? ORDER BY (p.status = 'active') DESC, p.created_at`, accountId);
     const sales = saleSources(rows.filter(plan => plan.coversBalance && !imported.has(plan.id)).map(plan => plan.id));
     // 2.5.2 D4a TUR 13 — O1 (S-DKA611-1 = A): Ana Defter'in eski kural kararı (lib/ledger-opening.mjs oldRulePinnedPlans) — cari defteri (lib/accounts.mjs excelPaid) aynı kartı aynı yerde tutar.
@@ -2195,7 +2208,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     return rows.map(plan => {
       const shaped = shape(plan, user);
       const seqOf = new Map(shaped.items.map(item => [item.id, item.seq]));
-      return { ...shaped, itemCount: shaped.items.length, returnCuts: cutsOf.get(plan.id) || 0, importId: imported.has(plan.id) ? "import" : "", saleMoveId: sales.get(plan.id) || "", entries: shaped.entries.map(entry => ({ ...entry, itemSeq: entry.itemId ? seqOf.get(entry.itemId) || null : null })), ...(pinned.has(plan.id) ? { pinnedOld: 1 } : {}) };
+      return { ...shaped, itemCount: shaped.items.length, returnCuts: cutsOf.get(plan.id) || 0, importId: imported.has(plan.id) ? "import" : "", saleMoveId: sales.get(plan.id) || "", entries: shaped.entries.map(entry => ({ ...entry, itemSeq: entry.itemId ? seqOf.get(entry.itemId) || null : null })), ...(pinned.has(plan.id) ? { pinnedOld: 1 } : {}), ...(devirShares.has(plan.id) ? { devirOpenMinor: devirShares.get(plan.id) } : {}) };
     });
   }
   // Carinin toplu taksitlendirmesi (routes/accounts.mjs): kartı cariye bağlı açar, isterse taksitleri dağıtır.

@@ -31,6 +31,7 @@ after(async () => {
   }
 });
 const open = { cash: [], cheques: [], endorse: [], rest: "open" };
+const faturalar = {}; // şüpheli payın fatura kimliği (2.5.4 D1: parça eki `i.<fatura>`)
 const inv = (api, label, body) => must(label, api.post("/api/workspace/invoices", { payment: open, force: true, cashForce: true, ...body }));
 const cari = async (api, name, type = "customer") => (await must(name, api.post("/api/workspace/accounts", { name, type, registeredOn: "2026-01-01" }))).id;
 const hizmet = (unitPrice, qty = 1) => [{ name: "Hizmet", qty, unitPrice, discountRate: 0, vatRate: 0 }];
@@ -48,15 +49,15 @@ export async function veri(api) {
   for (const [key, ad, type] of [["T1", ADLAR.T1, "supplier"], ["T2", ADLAR.T2, "supplier"], ["T3", ADLAR.T3, "supplier"], ["M1", ADLAR.M1], ["M2", ADLAR.M2], ["M3", ADLAR.M3], ["D1", ADLAR.D1], ["D2", ADLAR.D2], ["D3", ADLAR.D3]]) ids[key] = await cari(api, ad, type);
   const line0 = async id => (await must("fatura oku", api.get(`/api/workspace/invoices/${id}`))).lines[0].id;
   // Satış serisindeki belgeler tarih sırasıyla (numara ↔ tarih sırası).
-  await inv(api, "D3 satış 1", { kind: "sale", accountId: ids.D3, issueDate: "2026-07-15", lines: hizmet(1000), payment: { ...open, dueDate: "2026-07-15" } });
+  faturalar.D3f1 = (await inv(api, "D3 satış 1", { kind: "sale", accountId: ids.D3, issueDate: "2026-07-15", lines: hizmet(1000), payment: { ...open, dueDate: "2026-07-15" } })).id;
   await must("D1 Borç Yaz 1", api.post(`/api/workspace/accounts/${ids.D1}/entries`, { kind: "debt", amount: "1000", date: "2026-08-20", note: "Borç Dekontu", similarOk: true }));
-  await inv(api, "D2 satış 1", { kind: "sale", accountId: ids.D2, issueDate: "2026-08-20", lines: hizmet(1000), payment: { ...open, dueDate: "2026-08-20" } });
+  faturalar.D2f1 = (await inv(api, "D2 satış 1", { kind: "sale", accountId: ids.D2, issueDate: "2026-08-20", lines: hizmet(1000), payment: { ...open, dueDate: "2026-08-20" } })).id;
   await must("M3 Borç Yaz", api.post(`/api/workspace/accounts/${ids.M3}/entries`, { kind: "debt", amount: "400", date: "2026-09-01", note: "Borç Dekontu", similarOk: true }));
   const s2 = await inv(api, "M2 satış", { kind: "sale", accountId: ids.M2, issueDate: "2026-10-10", lines: hizmet(100, 8), payment: { ...open, dueDate: "2026-10-10" } });
-  await inv(api, "D3 satış 2", { kind: "sale", accountId: ids.D3, issueDate: "2026-10-20", lines: hizmet(1000), payment: { ...open, dueDate: "2026-10-20" } });
+  faturalar.D3f2 = (await inv(api, "D3 satış 2", { kind: "sale", accountId: ids.D3, issueDate: "2026-10-20", lines: hizmet(1000), payment: { ...open, dueDate: "2026-10-20" } })).id;
   await inv(api, "M1 satış", { kind: "sale", accountId: ids.M1, issueDate: "2026-11-01", lines: hizmet(500), payment: { ...open, dueDate: "2026-11-20" } });
   // D2'nin ikinci faturası: belge 01.11, VADE 20.11 (ders 59 — kalem payının günü vade mi belge günü mü: belge günü 65 gün → '61–90', vade 46 gün → '31–60').
-  await inv(api, "D2 satış 2", { kind: "sale", accountId: ids.D2, issueDate: "2026-11-01", lines: hizmet(1000), payment: { ...open, dueDate: "2026-11-20" } });
+  faturalar.D2f2 = (await inv(api, "D2 satış 2", { kind: "sale", accountId: ids.D2, issueDate: "2026-11-01", lines: hizmet(1000), payment: { ...open, dueDate: "2026-11-20" } })).id;
   const a2 = await inv(api, "T2 alış", { kind: "purchase", accountId: ids.T2, number: "AL-P4A-2", issueDate: "2026-11-10", lines: hizmet(100, 10) });
   await must("D1 Borç Yaz 2", api.post(`/api/workspace/accounts/${ids.D1}/entries`, { kind: "debt", amount: "1000", date: "2026-11-20", note: "Borç Dekontu 2", similarOk: true }));
   await must("T2 bağsız ödeme", api.post(`/api/workspace/accounts/${ids.T2}/entries`, { kind: "out", amount: "1000", date: "2026-11-20", method: "cash", cashForce: true }));
@@ -174,8 +175,8 @@ describe("2.5.3 P4a — devirli Alacak Yaşlandırma = devirsiz (B 235 iade belg
     const parca = id => devirli.store.all("SELECT id, amount, due_date AS vade FROM account_entries WHERE id LIKE 'devir-%-supheli-%' AND account_id = ? ORDER BY id", id)
       .map(r => [r.id.replace(/^devir-\d{4}-supheli-[^:]+/, ""), Math.round(r.amount * 100) / 100, r.vade]);
     assert.deepEqual(parca(ids.D1), [[":1f", 1000, "2026-08-20"], [":2f", 500, "2026-11-20"]], "D1 faturasız kalemler");
-    assert.deepEqual(parca(ids.D2), [[":1k", 1000, "2026-08-20"], [":2k", 500, "2026-11-20"]], "D2 fatura kalemleri");
-    assert.deepEqual(parca(ids.D3), [[":1k", 1000, "2026-07-15"], [":2k", 400, "2026-10-20"]], "D3 birini tam, birini kısmen");
+    assert.deepEqual(parca(ids.D2), [[`:1i.${faturalar.D2f1}`, 1000, "2026-08-20"], [`:2i.${faturalar.D2f2}`, 500, "2026-11-20"]], "D2 fatura kalemleri (2.5.4 D1: faturası yazılı)");
+    assert.deepEqual(parca(ids.D3), [[`:1i.${faturalar.D3f1}`, 1000, "2026-07-15"], [`:2i.${faturalar.D3f2}`, 400, "2026-10-20"]], "D3 birini tam, birini kısmen");
     for (const k of ["M1", "M2", "M3", "T1", "T2", "T3"]) assert.deepEqual(parca(ids[k]), [], `${k} şüpheli yok`);
   });
   it("Mizan 120 / 128 / 129 ve cari bakiyeleri iki dosyada aynı", async () => {
@@ -208,7 +209,7 @@ describe("2.5.3 P4a — devirli Alacak Yaşlandırma = devirsiz (B 235 iade belg
 const NOW2 = { time: "2028-01-05T10:00:00+03:00", fixed: true };
 const K2 = "2027-12-31";
 const parcalar = (store, id) => store.all("SELECT id, amount, due_date AS vade, devir_run AS run FROM account_entries WHERE id LIKE 'devir-%-supheli-%' AND account_id = ? ORDER BY id", id)
-  .map(r => [r.id.replace(/^devir-(\d{4})-supheli-[^:]+(?::\d+[kf])?$/, "$1"), Math.round(r.amount * 100) / 100, r.vade]);
+  .map(r => [r.id.replace(/^devir-(\d{4})-supheli-[^:]+(?::\d+(?:[kf]|[ti]\.[^:]+))?$/, "$1"), Math.round(r.amount * 100) / 100, r.vade]);
 const supheliRapor = data => (data.rapor?.rows || data.rapor?.satirlar || []).filter(r => r.includes("Şüpheli Alacak")).map(r => r.slice(1, 3).join(" | "));
 async function devirYap(api, cutoff) {
   const started = await must("ön izleme", api.post("/api/admin/devir/preview", { company: "sirket-001", cutoff, option: "borc-alacak" }));
@@ -361,7 +362,7 @@ export async function taksitVeri(api) {
   ids.S2kart = k2.id || k2.plan?.id;
   await must("S2 taksit 1", api.post(`/api/workspace/plans/${ids.S2kart}/items`, { dueDate: "2026-07-10", amount: "1000" }));
   await must("S2 taksit 2", api.post(`/api/workspace/plans/${ids.S2kart}/items`, { dueDate: "2026-11-25", amount: "1000" }));
-  await inv(api, "S2 satış", { kind: "sale", accountId: ids.S2, issueDate: "2026-09-01", lines: hizmet(1000), payment: { ...open, dueDate: "2026-10-20" } });
+  faturalar.S2f = (await inv(api, "S2 satış", { kind: "sale", accountId: ids.S2, issueDate: "2026-09-01", lines: hizmet(1000), payment: { ...open, dueDate: "2026-10-20" } })).id;
   await must("S1 şüpheli", api.post(`/api/workspace/accounts/${ids.S1}/doubtful`, { amount: "2000", date: "2026-12-10", reason: "lawsuit", note: "Dava" }));
   await must("S2 şüpheli", api.post(`/api/workspace/accounts/${ids.S2}/doubtful`, { amount: "2500", date: "2026-12-10", reason: "lawsuit", note: "Dava" }));
   return ids;
@@ -421,7 +422,7 @@ describe("2.5.3 P345b — taksit kartındaki şüpheli payı kalemlere bölünü
   });
   it("devirli veri tabanı: şüpheli devir satırı taksit / fatura kalemlerine bölünmüş, her parça kalemin vadesiyle (kartın kayıt günü YOK)", () => {
     assert.deepEqual(parcaT(devirli.store, ids.S1), [[":1t", 1000, "2026-09-20"], [":2t", 1000, "2026-10-20"]], "S1 iki taksit");
-    assert.deepEqual(parcaT(devirli.store, ids.S2), [[":1t", 1000, "2026-07-10"], [":2k", 1000, "2026-10-20"], [":3t", 500, "2026-11-25"]], "S2 taksit + fatura + taksit (kısmen)");
+    assert.deepEqual(parcaT(devirli.store, ids.S2), [[":1t", 1000, "2026-07-10"], [`:2i.${faturalar.S2f}`, 1000, "2026-10-20"], [":3t", 500, "2026-11-25"]], "S2 taksit + fatura + taksit (kısmen)");
   });
   it("Devir Raporu şüpheli satırında aynı kırılım (kalem vadeleri)", () => {
     console.log("# P345b rapor", JSON.stringify(rapor));
@@ -714,9 +715,9 @@ export async function p345dVeri(api) {
   for (const k of ["R1", "R2", "R8", "C"]) ids[`${k}kart`] = await kart(`${k} kart`, ids[k], "2026-10-01", 2000, [["2026-11-20", 1000], ["2027-01-20", 1000]]);
   // R6 / R7 / X2: kart 3.000 (01.09; 20.09 / 20.10 / 20.02.2027), şüpheli 2.000 → iki parça (20.09, 20.10).
   for (const k of ["R6", "R7", "X2"]) ids[`${k}kart`] = await kart(`${k} kart`, ids[k], "2026-09-01", 3000, [["2026-09-20", 1000], ["2026-10-20", 1000], ["2027-02-20", 1000]]);
-  // R9 (YÜKSEK-1): kart 2.000 (01.09; 20.11 / 20.01.2027) + satış faturası 1.000 (01.10, vade 20.11); K'de bağsız 1.000 (01.12) kartın 1. taksitini kapatır; şüpheli 1.000 faturada (parça `k`).
+  // R9 (YÜKSEK-1): kart 2.000 (01.09; 20.11 / 20.01.2027) + satış faturası 1.000 (01.10, vade 20.11); K'de bağsız 1.000 (01.12) kartın 1. taksitini kapatır; şüpheli 1.000 faturada (parça `i.<fatura>`; 2.5.3'te `k`).
   ids.R9kart = await kart("R9 kart", ids.R9, "2026-09-01", 2000, [["2026-11-20", 1000], ["2027-01-20", 1000]]);
-  await inv(api, "R9 satış", { kind: "sale", accountId: ids.R9, issueDate: "2026-10-01", lines: hizmet(1000), payment: { ...open, dueDate: "2026-11-20" } });
+  faturalar.R9f = (await inv(api, "R9 satış", { kind: "sale", accountId: ids.R9, issueDate: "2026-10-01", lines: hizmet(1000), payment: { ...open, dueDate: "2026-11-20" } })).id;
   await must("R9 bağsız", api.post(`/api/workspace/accounts/${ids.R9}/entries`, { kind: "in", amount: "1000", date: "2026-12-01", method: "cash", cashForce: true }));
   // X1: kart 2.000 (01.09; 20.12 / 20.01.2027), şüpheli 1.000 (10.12) → parça vadesi 20.12; şüpheliden SONRA kesilen satış faturası 500 (15.12, vade 15.12 — parçadan ERKEN, şüphesiz).
   ids.X1kart = await kart("X1 kart", ids.X1, "2026-09-01", 2000, [["2026-12-20", 1000], ["2027-01-20", 1000]]);
@@ -877,11 +878,11 @@ describe("2.5.3 P345d — devirli kart parçası kalem kimliğiyle; bağlı tahs
       assert.deepEqual(s.devirli.ozet, s.devirsiz.ozet, `${ad} Alacak Yaşlandırma özeti`);
     }
   });
-  it("devrin parça kimliği: kart kaleminin payı `t.<taksit>` (o taksitin kimliği), fatura payı `k`", () => {
+  it("devrin parça kimliği: kart kaleminin payı `t.<taksit>` (o taksitin kimliği), fatura payı `i.<fatura>`", () => {
     const parca = id => devirli.store.all("SELECT id, amount, due_date AS vade FROM account_entries WHERE id LIKE 'devir-%-supheli-%' AND account_id = ? ORDER BY id", id).map(r => [r.id.replace(/^devir-\d{4}-supheli-[^:]+/, ""), Math.round(r.amount * 100) / 100, r.vade]);
     const items = key => devirsiz.store.all("SELECT id, due_date AS vade FROM plan_items WHERE plan_id = ? ORDER BY seq", ids[`${key}kart`]);
     const [r6a, r6b] = items("R6");
     assert.deepEqual(parca(ids.R6), [[`:1t.${r6a.id}`, 1000, "2026-09-20"], [`:2t.${r6b.id}`, 1000, "2026-10-20"]], "R6 iki taksit parçası");
-    assert.deepEqual(parca(ids.R9), [[":1k", 1000, "2026-11-20"]], "R9 fatura payı (karta eşlenmez)");
+    assert.deepEqual(parca(ids.R9), [[`:1i.${faturalar.R9f}`, 1000, "2026-11-20"]], "R9 fatura payı (karta eşlenmez)");
   });
 });

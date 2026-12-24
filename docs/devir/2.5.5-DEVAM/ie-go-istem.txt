@@ -1,0 +1,13 @@
+Sen DestekOfis 2.5.5'in İŞ EMRİNİ yazan mühendissin; program kodu YAZMIYORSUN. Yazdığını, 2.5.4 yayımlanınca kodu yazacak ajan TEK KAYNAK olarak okuyacak.
+ÖNCE baştan sona oku ve AYNEN uygula: `/home/user/ofis---y-netimi/docs/devir/2.5.5-DEVAM/is-emri-ortak-dolu.md` (kararlar, kaynaklar, sınırlar, biçim §5).
+
+PAKET `go` — Gider Ödemesi ('Karşılığını da Yaz'), Alacak Yaz'ın nedeni (S-MMI-2 = A), Değersiz Alacak'lı caride uyarı (S-MMI-7 = A)
+TESLİM (`/root/destek-ortam/255-dalga1/go/`): `go-sozlesme.md` (sunucu ile ekranın ORTAK sözleşmesi: istek / yanıt alanları, türleri, hata kodları ve cümleleri, örnek gövdeler; iki ajan da okur), `go-sunucu-girdi.md`, `go-ekran-girdi.md`
+KARARLAR: S-PG-1 … S-PG-8 = A, S-PG-9 = B ve BM-PG-1 … BM-PG-3 (`docs/2.5.2-IS-LISTESI.md` satır 396–397; :446 ve :489'daki dört bağlı karar: S-KS35-3 = A, -4 = A, -5 = B, S-DKKCSE-1 = A); S-MMI-2, S-MMI-7 (`docs/devir/2.5.3-DEVAM/mmi-rapor.md` 269–279, 310–316); S-255-6 = A.
+DİKKAT:
+- Zemin Z1, Z3, Z5 hazır sayılır: göç, 611 ve `withoutExpensePairs`'ın iki çağrısı vardır; gövdesini `go-sunucu` yazar, borç girdisi dosyasına GİRMEZ.
+- Bölünme: `go-sunucu` (kural modülü, istekler, defter dalı, Gider Raporu, kapı / kilit izi, ekstre adı, hatırlatma istisnası) ile `go-ekran` (ödeme formu, Alacak Yaz formu, cari kartı grubu, zil, Vade Takip, mobil) AYNI ANDA yazılır: iki ajan aynı dosyaya girmez; ekran ajanı sunucu bitmeden sözleşmeye göre sahte yanıtla dener.
+- Çürütmenin 'Yanlış sayı / çıkmaz' ve 'Karara aykırı / eksik kural' bölümlerindeki HER madde ya iş emrine girer ya da nedeniyle reddedilir (listesi son yanıtta).
+- Devir: işaretli çift devredilince ne olduğu (S-PG-9 = B'nin bilgi satırı) `para-1` birleşince girecek SON adımdır; ayrı başlıkta yaz.
+- Yeni düzenleme penceresi ya da alanı: DOKUNMADAN KAYDET listesine kendi satırı (docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md §2 2b; test/fixtures/duzenleme-para.mjs).
+SON YANITIN (en çok 25 satır): dosyaların yolu ve satır sayısı; iş emrine tasarımdan FARKLI giren her şey (tek satır, nedeniyle); bölünme ve dosya alanı; KULLANICIYA SORULMALI varsa tam metni; eksik kalan.

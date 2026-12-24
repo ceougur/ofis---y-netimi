@@ -34,6 +34,9 @@ export const HTML_CSP = [
   "base-uri 'self'",
   "form-action 'self'",
 ].join("; ");
+// 2.5.4 MI-2: yalnız ana sayfa (client/index.html) — WhatsApp'a kopyalanacak görsel, düğmeye basılmadan önce gizli bir blob: çerçevede hazır durur (ofis ağı
+// adresinde panoya yazmanın tek yolu). 'self': belge önizleme ve yazdırma çerçeveleri. Öbür sayfalar HTML_CSP ile kalır.
+export const APP_CSP = `${HTML_CSP}; frame-src 'self' blob:`;
 
 export function send(res, status, payload, headers = {}) {
   if (res.headersSent) return;

@@ -14,6 +14,8 @@ const SAMPLE = 4000;
 export const CASE_NO = /^\s*(?:\S+\s+)?(?:19|20)\d{2}\/\d+(?:\s*[a-zçğıöşü.]{1,6})?\s*$/i;
 export const isCaseNo = value => String(value ?? "").length <= 64 && CASE_NO.test(String(value ?? ""));
 // Satırın kendi alanı (kolon adı "constructor" gibi bir ad olsa bile nesnenin kalıtılan özelliği okunmaz).
+// Hücre satırda var mı: programda eklenen kaydın hiç doldurulmamış alanı (2.5.4: görünüm onu "" ile verir) yok sayılır; karttan boşaltılan alan vardır.
+export const hasCell = (row, column) => Object.hasOwn(row, column) && !(row.__hofRecord && row[column] === "" && !row.__hofBlank?.includes(column));
 export const cell = (row, column) => (row && Object.hasOwn(row, column) ? row[column] : undefined);
 // Biçim denetimleri bu uzunluğa kadar yapılır: daha uzun değer kimlik, tarih, tutar, telefon… olamaz; denetimi
 // atlamak kötü niyetli ya da bozuk uzun hücrelerin analizi yavaşlatmasını da önler.
@@ -146,7 +148,7 @@ function sampleValues(rows, column) {
   let present = 0;
   let nonEmpty = 0;
   for (const row of rows) {
-    if (!Object.hasOwn(row, column)) continue;
+    if (!hasCell(row, column)) continue;
     present += 1;
     const value = String(row[column] ?? "").trim();
     if (isBlank(value)) continue;
@@ -407,6 +409,15 @@ export function analyzeColumns(rows, columns, options = {}) {
     return { ...analysis, importance: analysis.ignored ? 0 : importance(analysis) };
   });
   inferAcrossColumns(rows, analyses);
+  // 2.5.4 (K8): elle eklenen kayıt ile kaynaktan gelen satır birlikteyken kişi sütunu yalnız KAYNAK satırların tekilliği ve doluluğuyla seçilir.
+  const source = rows.filter(row => !row.__hofRecord);
+  if (source.length && source.length < rows.length) {
+    for (const item of analyses) {
+      if (item.role !== "person" && item.role !== "org") continue;
+      const { values, nonEmpty } = sampleValues(source, item.column);
+      item.source = { nonEmpty, uniqueness: values.length ? round(new Set(values).size / values.length) : 0 };
+    }
+  }
   for (const item of analyses) {
     item.evidence = explain(item);
     item.certainty = certaintyOf(item);
@@ -501,7 +512,7 @@ export function primaryColumns(analyses) {
     return winner ? winner.column : null;
   };
   const filled = item => item.stats.nonEmpty;
-  const person = best(item => item.role === "person" || item.role === "org", item => (item.header.includes("party") ? 2e9 : 0) + (item.header.includes("person") ? 1e9 : 0) + item.stats.uniqueness * 1e6 + filled(item));
+  const person = best(item => item.role === "person" || item.role === "org", item => (item.header.includes("party") ? 2e9 : 0) + (item.header.includes("person") ? 1e9 : 0) + (item.source || item.stats).uniqueness * 1e6 + (item.source || item.stats).nonEmpty);
   // Ad ve soyad ayrı kolonlarda (personel/öğrenci rehberi: "Adı", "Soyadı"): kayıt adı ikisinden kurulur (v2.0.11).
   // Önceden kayıt listelerinde yalnız ad ("Ahmet") ya da iç kimlik ("satir:…") görünüyordu. Ayrı bir "Ad Soyad" kolonu
   // varsa o kullanılır.

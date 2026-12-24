@@ -7,6 +7,9 @@
 //      Kalan ₺600,00 ve 10.11 taksiti geri gelmiş (iade öncesiyle aynı satırlar; tabanda 10.12 600) → Yeniden Aç → Kartı Kapat sorusu 'Kalan ₺600,00'.
 //   C) BULGU-1: iki Mevcut Borç kartı aynı caride, ilk faturaya iade 300 → ikinci kartın taksitleri 'Ödendi' DEĞİL (tabanda Ödendi), Kalan ₺300,00; carinin gecikmişi 0 (API).
 //   D) S234-c: fatura 900 → Mevcut Borç kartı 900 → fatura kartı → Düzenle → Miktar 3 → 1 (klavye) → Kaydet → kart penceresi Kalan ₺300,00 (tabanda ₺900,00); kart tutarı 300 (veri tabanı).
+//   E) 2.5.4 (BM-254-MS-UX) — VADE KORUNUR: açık hesaplı faturanın Düzenle'sinde Vade Tarihi kutusu kayıtlı vadeyle gelir (tabanda boş; kaydedince vade fatura tarihine, vade günü olan caride ona dönüyordu):
+//      satış 900 (01.10, vade 15.12) yalnız notu değişip kaydedilir → vade 15.12, Gecikmiş 0 (tabanda 900); alış (02.10, vade 20.11) aynen; vade günü 30 olan caride 05.12 aynen (tabanda 31.10); elle
+//      değiştirilen vade kaydedilir; vadesi fatura tarihiyle aynı faturada (07.10) tarih 08.10'a alınınca vade onu izler, kayıt durmaz.
 // Çıkış: "N geçti, M kaldı".
 import fs from "node:fs";
 import { mkdtempSync, rmSync } from "node:fs";
@@ -133,12 +136,13 @@ async function openPlanCard(planId, status = "all") {
 }
 const kpi = () => text(".hof-plans .hof-plans-kpis .hof-cash-balance strong");
 // Düzenle → (isteğe bağlı: Miktar) → Tab ile gezinme → Değişiklikleri Kaydet → onay → Kaydet. Açılıştaki kalan ödeme seçimi `opened` olarak döner.
-async function modifySave(id, { qty = "" } = {}) {
-  await openInvoiceCard(id);
+async function modifySave(id, { qty = "", tab = "sale", tweak = null } = {}) {
+  await openInvoiceCard(id, tab);
   await page.click(`${inv} [data-act="modify"]`);
   await page.waitForSelector(`${inv} [data-act="issue"]`, { timeout: 15000 });
   await human();
   const opened = await page.evaluate(sel => document.querySelector(`${sel} input[name="hof-inv-rest"]:checked`)?.dataset.rest || "", inv);
+  const due = await page.$eval(`${inv} [data-payf="dueDate"]`, input => input.value).catch(() => "kutu yok");
   const field = `${inv} [data-l="0"][data-f="qty"]`;
   await page.click(field);
   await human();
@@ -152,6 +156,11 @@ async function modifySave(id, { qty = "" } = {}) {
   await page.keyboard.press("Tab");
   await human();
   await page.waitForTimeout(800); // ön hesap (calc)
+  if (tweak) {
+    await tweak();
+    await human();
+    await page.waitForTimeout(800);
+  }
   await page.click(`${inv} [data-act="issue"]`);
   await page.waitForSelector(`${topSel} [data-answer="yes"]`, { timeout: 15000 });
   await human();
@@ -159,7 +168,7 @@ async function modifySave(id, { qty = "" } = {}) {
   console.log(`    [soru] "Değişiklikler Kaydedilsin mi?" → Değişiklikleri Kaydet (beklenen soru)`);
   await page.click(`${topSel} [data-answer="yes"]`);
   await page.waitForTimeout(1500);
-  return { opened, ask };
+  return { opened, ask, due };
 }
 
 try {
@@ -175,6 +184,14 @@ try {
   await page.waitForSelector("#hof-sidecard", { timeout: 60000 });
 
   // Kurulum (API): fatura numarası ve tarih sırası uyuşmalı (kronoloji) — eski tarihli faturalar önce, kartlar kendi faturalarından sonra (kart yalnız açıldığı ana kadar doğmuş borcu kapsar).
+  const E = await acc("Ekran İzt Vade Müşterisi");
+  const eF = await goods(E, "2026-10-01", 3, { rest: "open", dueDate: "2026-12-15" });
+  const G = await acc("Ekran İzt Vade Günü 30 Müşterisi");
+  await must("vade günü", api.put(`${W}/accounts/${G}`, { name: "Ekran İzt Vade Günü 30 Müşterisi", type: "customer", dueDays: 30 }));
+  const gF = await goods(G, "2026-10-01", 1, { rest: "open", dueDate: "2026-12-05" });
+  tick();
+  const S = (await must("tedarikçi", api.post(`${W}/accounts`, { name: "Ekran İzt Vade Tedarikçisi", type: "supplier", registeredOn: "2026-08-01" }))).id;
+  const sF = (await must("alış", api.post(`${W}/invoices`, { scenario: "goods_purchase", accountId: S, number: "VADE-1", issueDate: "2026-10-02", lines: [{ name: "Mal", qty: 1, unitPrice: 200, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "open", dueDate: "2026-11-20" }, force: true }))).id;
   const C = await acc("Ekran İzt İki Kart Müşterisi");
   const cG = await goods(C, "2026-10-05", 3, { rest: "account" });
   await cover(C, 900, "2026-10-10", "2026-10-05", "Ekran İzt Birinci Kart");
@@ -186,6 +203,8 @@ try {
   const D = await acc("Ekran İzt Düzenle Müşterisi");
   const dF = await goods(D, "2026-10-07", 3, { rest: "account" });
   const dP = await cover(D, 900, "2026-10-10", "2026-10-07", "Ekran İzt Düzenle Kartı");
+  const V = await acc("Ekran İzt Vadesiz Müşteri");
+  const vF = await goods(V, "2026-10-07", 1, { rest: "open" });
 
   await step("A) BULGU-2 — kartı açık taksitli fatura: Düzenle 'Taksitli' açılır; değiştirmeden Kaydet kartı ve taksitleri aynen bırakır", async () => {
     const A = await acc("Ekran İzt Taksitli Müşteri");
@@ -256,6 +275,36 @@ try {
     await openPlanCard(p, "active");
     ok(/₺300,00/.test(await kpi()), `kart penceresi Kalan ₺300,00 (tabanda ₺900,00): ${await kpi()}`);
     await shot("s234c-duzenle-sonrasi-kart");
+  });
+
+  await step("E) Vade korunur — Düzenle kayıtlı vadeyle açılır; not değiştirip kaydetmek vadeyi ve Gecikmiş Borç'u değiştirmez", async () => {
+    const dueOf = id => app.store.get("SELECT due_date AS d FROM invoices WHERE id = ?", id).d;
+    const rowOf = id => app.store.get("SELECT due_date AS d, issue_date AS t, note AS n FROM invoices WHERE id = ?", id);
+    const box = () => page.$eval(`${inv} [data-payf="dueDate"]`, input => input.value);
+    const note = value => () => page.fill(`${inv} [data-f="note"]`, value);
+    ok((await totals(E)).overdueDebt === 0, "kurulum: vadesi gelmemiş, gecikmiş 0");
+    const sale = await modifySave(eF, { tweak: async () => { await note("yalnız not değişti")(); await shot("vade-duzenle-formu"); } });
+    ok(sale.opened === "open" && sale.due === "2026-12-15", `satış: kutu kayıtlı vadeyle açıldı 2026-12-15 (tabanda boş): '${sale.due}'`);
+    ok(rowOf(eF).n === "yalnız not değişti" && dueOf(eF) === "2026-12-15", `satış: not kaydedildi, vade aynı (veri tabanı; tabanda 2026-10-01): ${dueOf(eF)}`);
+    const t = await totals(E);
+    ok(t.balance === 900 && t.overdueDebt === 0, `satış: bakiye 900, gecikmiş 0 (tabanda 900): ${t.balance} / ${t.overdueDebt}`);
+    const purchase = await modifySave(sF, { tab: "purchase" });
+    ok(purchase.due === "2026-11-20" && dueOf(sF) === "2026-11-20", `alış: kutu ve vade 2026-11-20 (tabanda boş, 2026-10-02): '${purchase.due}' / ${dueOf(sF)}`);
+    const term = await modifySave(gF);
+    ok(term.due === "2026-12-05" && dueOf(gF) === "2026-12-05", `vade günü 30 olan cari: elle verilmiş vade 2026-12-05 aynen (tabanda 2026-10-31): '${term.due}' / ${dueOf(gF)}`);
+    await modifySave(gF, { tweak: () => page.fill(`${inv} [data-payf="dueDate"]`, "2026-12-20") });
+    ok(dueOf(gF) === "2026-12-20", `Düzenle'de değiştirilen vade kaydedildi: ${dueOf(gF)}`);
+    let followed = "";
+    const same = await modifySave(vF, {
+      tweak: async () => {
+        await page.fill(`${inv} [data-f="issueDate"]`, "2026-10-08");
+        await page.keyboard.press("Tab");
+        await human();
+        followed = await box();
+      },
+    });
+    ok(same.due === "2026-10-07" && followed === "2026-10-08", `vadesi fatura tarihiyle aynı: kutu 2026-10-07 geldi, tarih 08.10'a alınınca onu izledi (tabanda ikisi de boş): '${same.due}' → '${followed}'`);
+    ok(rowOf(vF).t === "2026-10-08" && rowOf(vF).d === "2026-10-08", `kayıt durmadı: tarih ve vade 2026-10-08: ${rowOf(vF).t} / ${rowOf(vF).d}`);
   });
 
   const integrity = await must("Mutabakat Testi", api.get(`${W}/ledger/integrity`));

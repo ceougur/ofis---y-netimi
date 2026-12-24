@@ -73,6 +73,8 @@ const READ_ONLY_ALLOWED = [
   /^\/api\/workspace\/insight\/intro$/,
   // 2.4.4 (KÖ3): Başlarken listesini gizlemek / yeniden göstermek (görünüm tercihi; veri değiştirmez).
   /^\/api\/workspace\/getting-started$/,
+  // 2.5.4 MI-2: WhatsApp görseline girecek kart alanlarının işaretleri (kişinin görünüm tercihi; veri değiştirmez). Yalnız bu tek uç (tam yol).
+  /^\/api\/workspace\/document-share\/fields$/,
   // Oturumlar arasında geçiş veri değiştirmez (v2.0.1).
   /^\/api\/workspace\/sessions\/select$/,
   // 2.5.0 WhatsApp tur 2 — KULLANICI KARARI S62 = A: KVKK silme talebi salt okunur lisansta da AÇIK (KVKK yükümlülüğü lisanstan bağımsız; yalnız siler, yeni iş / ileti
@@ -263,7 +265,7 @@ export function createLicenseService({
   requestTimeoutMs = 15_000,
   autoTrial = true,
   autoTrialDelaysMs = [3_000, 2 * 60_000, 10 * 60_000],
-  contactAfterDays = 2,
+  contactAfterDays = 0,
   onChange = () => {},
   // 2.4.7 E5 (EDM iş ortaklığı B2): /v1/check gövdesine eklenen kullanım özeti — () => { edoc: [{ month, env, efatura, earsiv, esmm }] } | null
   // (app.mjs: şirketlerin e-Belge sayaçlarının son 3 ay TOPLAMI; lib/einvoice/kullanim.mjs). Yalnız sayılar: belge içeriği, alıcı, tutar, VKN/TCKN,
@@ -554,9 +556,10 @@ export function createLicenseService({
     return status();
   }
 
-  // ---------- Denemenin 3. gününde iletişim bilgisi ----------
-  // Programı denemenin 3. gününde hâlâ açan yöneticiye firma adı ve iletişim bilgisi sorulur (kullanmaya devam etme
-  // isteğinin işareti). Bilgi doğrulama isteğiyle lisans servisine gider ve operatör merkezinde görünür.
+  // ---------- Denemede iletişim bilgisi ----------
+  // Yöneticiye firma adı ve iletişim bilgisi denemenin ilk açılışından başlayarak sorulur (2.5.4; "Daha Sonra" denince
+  // tarayıcı 3 gün susar — hof-license.js). Bilgi doğrulama isteğiyle lisans servisine gider ve operatör merkezinde görünür.
+  // Eşik 0 iken süreye bakılmaz: başlangıç anı servisin saatidir, bu bilgisayarın saati birkaç saniye bile geriyse fark eksi çıkar ve soru ilk gün gelmezdi.
   const contactInfo = () => {
     try {
       return JSON.parse(store.setting(S.contact, "") || "null");
@@ -567,7 +570,7 @@ export function createLicenseService({
   function askContact(current = evaluate()) {
     if (!enforce || !token || token.kind !== "trial" || current.state !== "trial" || contactInfo()) return false;
     const started = toTime(token.startsAt);
-    return started != null && now() - started >= contactAfterDays * DAY;
+    return started != null && (contactAfterDays <= 0 || now() - started >= contactAfterDays * DAY);
   }
   async function submitContact(details = {}, user) {
     if (!token) throw new HttpError(409, "Önce ücretsiz denemenin başlaması gerekir.");

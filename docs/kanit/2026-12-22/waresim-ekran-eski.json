@@ -1,0 +1,158 @@
+{
+  "ad": "waresim-ekran-eski",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-wa-resim-254.mjs",
+  "commit": "0643dcaa1af3a32da4563f25a8fbd4fcb465a729",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 4,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T14:30:55.362Z",
+  "sure_sn": 417,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 21,
+    "gecen": 5,
+    "basarisiz": 16,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 16 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "beklenmeyen hata: page.click: Timeout 30000ms exceeded. Call log:   - waiting for locator('#hof-documents input[aria-label=\"Seç: resim-4.png\"]')",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: page.click: Timeout 30000ms exceeded. Call log:   - waiting for locator('#hof-documents [data-doc-pick-clear]')",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: page.waitForSelector: Timeout 10000ms exceeded. Call log:   - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) .hof-doc-share-modal') to be visible",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: page.click: Timeout 30000ms exceeded. Call log:   - waiting for locator('.hof-doc-share-modal [data-share-copy]')",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: page.click: Timeout 30000ms exceeded. Call log:   - waiting for locator('#hof-documents input[aria-label=\"Seç: resim-2.png\"]')",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: page.click: Timeout 30000ms exceeded. Call log:   - waiting for locator('#hof-documents [data-doc-pick-clear]')",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: page.click: Timeout 30000ms exceeded. Call log:   - waiting for locator('#hof-documents li[data-kind=\"pdf\"] .hof-mini[data-doc-view]')",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: page.waitForFunction: Timeout 15000ms exceeded.     at kart (/root/destek-ortam/waresim/eski/test/e2e/senaryo-wa-resim-254.mjs:181:31)     at async file:///root/destek-ortam/waresim/eski/test/e2e/senaryo-wa-resim-254.mjs:523:5     at async adim (/root/destek-ortam/waresim/eski/test",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: page.click: Timeout 30000ms exceeded. Call log:   - waiting for locator('#hof-documents input[aria-label=\"Seç: resim-1.png\"]')",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: page.click: Timeout 30000ms exceeded. Call log:   - waiting for locator('#hof-documents input[aria-label=\"Seç: resim-1.png\"]')",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: page.click: Timeout 30000ms exceeded. Call log:   - waiting for locator('#hof-documents input[aria-label=\"Seç: resim-1.png\"]')",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: page.click: Timeout 30000ms exceeded. Call log:   - waiting for locator('#hof-documents input[aria-label=\"Seç: resim-1.png\"]')",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: page.waitForSelector: Timeout 10000ms exceeded. Call log:   - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) .hof-doc-share-modal') to be visible",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: page.click: Timeout 30000ms exceeded. Call log:   - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) [data-bulk-whatsapp]')",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: page.click: Timeout 30000ms exceeded. Call log:   - waiting for locator('#hof-documents input[aria-label=\"Seç: resim-4.png\"]')",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "beklenmeyen hata: page.evaluate: TypeError: Cannot read properties of undefined (reading 'open')     at eval (eval at evaluate (:290:30), <anonymous>:1:27)     at UtilityScript.evaluate (<anonymous>:292:16)     at UtilityScript.<anonymous> (<anonymous>:1:44)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Hücre 1, 13 — 4, 1, 2 sırasıyla tikle, kopyala, Ctrl+V: tek PNG, resimler belge sırasında, yazı yok: beklenmeyen hata",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Hücre 3 — 'Ekranı Doldur' açık / kapalı; tek resimde yok: beklenmeyen hata",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Hücre 4 — 'WhatsApp'ta Aç' iki ayrı numarayla: iki sekme, adreste yalnız phone: beklenmeyen hata",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Hücre 5 — kopya zorla düşer: hata yazısı, sekme 0, pano eski: beklenmeyen hata",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Hücre 6 — hazırlanırken tik değişir: düğmeler aynı anda pasif, yapışan son hâl: beklenmeyen hata",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Hücre 7, 8, 22 — 'Belgeler' penceresi ile kart aynı küme; yalnız PDF tikli; düğme görünümü: beklenmeyen hata",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Hücre 21 — güvenlik satırı değişince PDF önizleme çerçevesi açılır: beklenmeyen hata",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Hücre 9, 10, 12 — resim + PDF + TIFF + bozuk jpg; EXIF yön 6; pencere açıkken silinen resim: beklenmeyen hata",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Hücre 14, 15 — işaretlenen bilgiler resmin en altında, kart sırasıyla, tablodaki biçimle; hatırlanır: beklenmeyen hata",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-22/waresim-ekran-eski.log",
+  "klasor": "/root/destek-ortam/waresim/eski",
+  "ham_cikti_sha256": "057972e6700670f2f9bb61ffd4ac995fe4062ef9d5cb0021b955022900b0435a",
+  "ham_cikti_bayt": 6628
+}

@@ -16,6 +16,9 @@
   };
   const AMOUNT_FORMAT = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const amountText = value => AMOUNT_FORMAT.format(Number(value) || 0);
+  // Birim fiyat (fatura kalemiyle aynı kural): kayıtta dört hane durur (KDV dahil alıştan 83,3333; küçük parça 0,0745) — kutuya iki haneyle gelirse Kaydet fiyatı ve tutarı değiştirir.
+  const PRICE_FORMAT = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+  const priceText = value => PRICE_FORMAT.format(Number(value) || 0);
   // 2.5.0 Ç5-B tur 2b-2 (ekran yürüyüşü 1 Y2): kartın gecikmiş taksitlendirilmemiş kalanı / Taksit İadesi (sunucu totals.overdueExtras) Geciken kutusunda taksit sayısından ayrı.
   const lateExtrasText = totals => (totals.overdueExtras || []).map(row => ` · ${String(row.label || "").toLocaleLowerCase("tr-TR")} ${money(row.amount)}`).join("");
   const STATUS_TABS = [
@@ -154,8 +157,10 @@
   // (2) açık ad kolonu (Ad Soyad, İsim, Unvan) — eşya adı değilse, (3) kişi/taraf sözcüğü geçen kolon (Müşteri, Borçlu,
   // Başvuru Sahibi, Mükellef…), (4) analizin ad + soyad parçaları. Eskiden (2) öndeydi ve eşya adlarını elemiyordu:
   // "Marka / Buluş Adı" cari adı oluyordu.
+  // Programın "Kayıt Adı" sütunu (2.5.4) kaydın adıdır, kişinin değil: cari adına geçmez. Excel'in başka yazılmış kendi sütunu (KAYIT ADI) kişi olabilir.
+  const isRecordName = key => key === "Kayıt Adı";
   const nameColumn = row => {
-    const all = Object.keys(row).filter(key => !key.startsWith("__"));
+    const all = Object.keys(row).filter(key => !key.startsWith("__") && !isRecordName(key));
     const primary = primaryColumns();
     if (primary.person && all.includes(primary.person) && !isItemName(primary.person)) return primary.person;
     const keys = all.filter(key => !NOT_NAME.test(key) && !isItemName(key));
@@ -187,13 +192,20 @@
     }
     return value;
   };
+  // labelParts: kaydın etiketi (kimlik, kişi). plainLabel cari adını doldurur; recordLabel listede görünür, kullanıcının yazdığı Kayıt Adı başta.
   const recordLabel = row => {
+    const parts = labelParts(row);
+    const own = HOF.recordName?.(row);
+    return (own && !parts.some(part => part.replace(/\s+/g, " ") === own) ? [own, ...parts] : parts).join(" · ");
+  };
+  const plainLabel = row => labelParts(row).join(" · ");
+  const labelParts = row => {
     const primary = primaryColumns();
     const idColumn = primary.id && !RUNNING_NO.test(String(primary.id).trim()) ? primary.id : "";
     // Kayıt başlığı: kimlik + kişi adı (Adı + Soyadı ayrıysa birleşik; personOf ile aynı kural).
     const parts = [idColumn ? String(row[idColumn] ?? "").trim() : "", personOf(row)].filter(Boolean);
-    if (parts.length) return [...new Set(parts)].join(" · ");
-    return Object.entries(row).filter(([key, value]) => !key.startsWith("__") && String(value ?? "").trim()).slice(0, 2).map(([, value]) => String(value).trim()).join(" · ");
+    if (parts.length) return [...new Set(parts)];
+    return Object.entries(row).filter(([key, value]) => !key.startsWith("__") && !isRecordName(key) && String(value ?? "").trim()).slice(0, 2).map(([, value]) => String(value).trim());
   };
   const phoneOf = row => {
     const column = Object.keys(row).find(key => !key.startsWith("__") && /(telefon|tel\b|gsm|cep)/i.test(key));
@@ -273,7 +285,7 @@
       // Ad ve telefon boşsa kayıttan gelir.
       const form = picker.closest("form");
       const name = form?.querySelector('input[name="name"]');
-      if (name && !name.value.trim() && row) name.value = personOf(row) || recordLabel(row);
+      if (name && !name.value.trim() && row) name.value = personOf(row) || plainLabel(row);
       const phone = form?.querySelector('input[name="phone"]');
       if (phone && !phone.value.trim() && row) phone.value = phoneOf(row);
     });
@@ -529,9 +541,18 @@
       { name: "subgroupName", label: "Yeni Alt Grup Adı", placeholder: "Ör. 15 Temmuz", maxlength: 80 },
     ];
   };
-  const groupFields = (plan = {}) => groupFieldsFor(view.groups, plan);
+  // Kaydın kendi grubu ve alt grubu listede yoksa (Taksitler yetkisi olmayan kullanıcı, okunamayan ya da eskimiş liste) seçenek olarak kalır; yoksa Kaydet grubu sessizce siliyordu.
+  const withOwnGroup = (groups, owner) => {
+    if (!owner?.groupId || !owner.groupName) return groups;
+    const listed = groups.find(item => item.id === owner.groupId);
+    const own = listed || { id: owner.groupId, name: owner.groupName, subgroups: [] };
+    const missing = owner.subgroupId && owner.subgroupName && !own.subgroups.some(item => item.id === owner.subgroupId);
+    if (listed && !missing) return groups;
+    const full = missing ? { ...own, subgroups: [...own.subgroups, { id: owner.subgroupId, name: owner.subgroupName }] } : own;
+    return listed ? groups.map(item => (item === listed ? full : item)) : [...groups, full];
+  };
   // Grup seçimi değişince alt grup listesi yenilenir; "Yeni … yaz" seçilince ad kutusu görünür.
-  const wireGroupFields = (dialog, groups = view.groups) => {
+  const wireGroupFields = (dialog, groups) => {
     const groupSelect = dialog.querySelector('select[name="groupId"]');
     const subSelect = dialog.querySelector('select[name="subgroupId"]');
     const groupName = dialog.querySelector('input[name="groupName"]').closest(".hof-field");
@@ -560,6 +581,7 @@
   // preset (v2.0.6): kişinin kartından "taksit planı oluştur" ile gelince kayıt bağı, ad ve telefon hazır gelir.
   function editPlan(plan, preset = null) {
     const link = { caseKey: plan?.caseKey || preset?.caseKey || "", caseSource: plan?.caseSource || preset?.caseSource || "", caseTitle: plan?.caseTitle || preset?.caseTitle || "" };
+    const groups = withOwnGroup(view.groups, plan);
     // Cari (v2.0.6): kart bir cariye aittir. Seçilmezse kart açılırken bu ad ve telefonla yeni cari açılır.
     const owner = { id: plan?.accountId || preset?.accountId || "", name: plan?.accountName || preset?.accountName || "" };
     // Borcun kaynağı alanı yalnız borcu olan cari seçiliyken görünür; mevcut borç seçilince tutar borçla dolar.
@@ -607,7 +629,7 @@
               { name: "count", label: "Taksit Sayısı", inputmode: "numeric", value: "" },
               { name: "firstDue", label: "İlk Vade", type: "date", value: "" },
             ]),
-        ...groupFields(plan || { groupId: preset?.groupId || "", subgroupId: preset?.subgroupId || "" }),
+        ...groupFieldsFor(groups, plan || { groupId: preset?.groupId || "", subgroupId: preset?.subgroupId || "" }),
         { name: "note", label: "Bilgi Notu", type: "textarea", rows: 3, maxlength: 1000, value: plan?.note || "", placeholder: "Adres, okul, sınıf, özel durum…" },
       ],
       submitLabel: plan ? "Kaydet" : "Kartı Aç",
@@ -687,7 +709,7 @@
           nameInput.addEventListener("input", suggest);
           if (nameInput.value.trim()) suggest();
         }
-        wireGroupFields(dialog);
+        wireGroupFields(dialog, groups);
         syncSource(owner.id ? { balance: preset?.balance } : null);
         dialog.querySelector('select[name="source"]')?.addEventListener("change", () => syncSource(lastAccount, true));
         const items = dialog.querySelector('select[name="items"]');
@@ -793,11 +815,11 @@
     // 2.5.0 Ç5-B kapanış düzeltmesi (S129 = A + dar kontrol DÜŞÜK-4): kart penceresinin göstergeleri ve satırın Ödenen / Kalan'ı Tek Yükümlülük Kuyruğu'ndan
     // (plan.totals.paid / remaining, item.paid / remaining); bu formun sınırı, sorusu, önerisi ve "Hangi Taksite" listesi kartın KENDİ hesabından (S118 = B — sunucunun
     // sınırıyla aynı sayı: plan.totals.ownRemaining, item.ownRemaining, plan.ownNext). Carinin avansıyla kapalı görünen ama kartın kendi hesabında açık taksit seçilebilir.
-    // 2.5.3 G1b — açık nokta (a): sunucunun tahsilat sınırı (totals.collectLeft — routes/plans.mjs roomOf; yalnız sınırın kartın kendi hesabından ayrılabildiği kartlarda) varsa formun
+    // 2.5.3 G1b — açık nokta (a): sunucunun tahsilat sınırı (plan.collectLeft — routes/plans.mjs roomOf; yalnız sınırın kartın kendi hesabından ayrılabildiği kartlarda) varsa formun
     // sınırı, sorusu ve önerisi onu okur: içine aldığı faturaya kilit varken iadesi yazılmış Mevcut Borç kartında görünen Kalan (ör. 600; kartın kendi kalanı 900 önerilip sunucu
     // reddediyordu). Yoksa kartın kendi kalanı (S118 = B — önceki gibi). Önerilen tutar ve listedeki taksit kalanı sınırı aşmaz.
     const ownLeft = row => row.ownRemaining ?? row.remaining;
-    const ownTotalLeft = plan.totals.collectLeft ?? plan.totals.ownRemaining ?? plan.totals.remaining ?? 0;
+    const ownTotalLeft = plan.collectLeft ?? plan.totals.ownRemaining ?? plan.totals.remaining ?? 0;
     const capLeft = value => Math.round(Math.max(0, Math.min(Number(value) || 0, ownTotalLeft)) * 100) / 100;
     const capText = value => (capLeft(value) > 0.005 ? amountText(capLeft(value)) : "");
     const openItems = plan.items.filter(row => ownLeft(row) > 0.005 || row.id === entry?.itemId);
@@ -805,20 +827,34 @@
     // KENDİ kalanından gelir … taksit satırlarındaki kuyruk kalanı 'cari avansı düşülmüş' gösterimi olarak kalır; forma tek satırlık bilgi notu eklenir"): önerilen tutar ve
     // sıradaki taksit kartın kendi hesabından (ownNext / ownRemaining — sunucu sınırıyla aynı sayı); kuyruk kalanı küçükse aradaki fark bilgi notunda.
     const ownNext = plan.ownNext || plan.next;
-    const suggested = entry ? amountText(entry.amount) : amount ? amountText(amount) : item ? capText(item.ownRemaining ?? item.remaining) : ownNext ? capText(ownNext.remaining) : "";
+    const suggested = entry ? amountText(entry.amount) : amount ? capText(amount) : item ? capText(item.ownRemaining ?? item.remaining) : ownNext ? capText(ownNext.remaining) : "";
     const covered = incoming && !entry && Number.isFinite(plan.totals?.queueRemaining) ? Math.round((ownTotalLeft - plan.totals.queueRemaining) * 100) / 100 : 0;
-    // Sıradaki taksit (kartın kendi hesabı) satırda avansla kapalı görünüyorsa açıklama bunu söyler — "40 gün gecikti" ↔ satırda "Ödendi" çelişmesin (DÜŞÜK-4).
-    // 2.5.3 G1c (dk-g1b B-1; S-G1-FREN = A): satır kilitten sonra yazılan iadeyle de kapalı görünür — kapsayan kartta sınır görünen Kalan olduğundan kapsama farkı 0 kalır ve cümle
-    // "5 gün gecikti"ye düşüyordu. Dal kapsama farkından bağımsız: satırın kuyruktaki kalanı kartın kendi kalanından küçükse kapalı görünen kısım yazılır; neden SATIRDAN okunur:
-    // farkın satırın kuyrukta tahsil edilen kısmı (paid) ile kartın kendi tahsilatı (ownPaid) arasındaki payı carinin avansı, kalanı — satırda iade / değersiz varsa — iade / değersiz
-    // (kendi kartında iade kartı da küçülttüğünden farka girmez; kapsayan kartta girer). İkisi birden varsa ikisi; iade yoksa önceki gibi carinin avansı.
+    // Formda yazan taksit kalanının kuyrukta (satırda) kapalı görünen kısmı ve NEDENİ — "40 gün gecikti" ↔ satırda "Ödendi" çelişmesin (DÜŞÜK-4; G1c). 2.5.4 d4: açıklama
+    // cümlesi ile "Hangi Taksite" listesi aynı yardımcıdan; ölçü formda GÖRÜNEN sayıdır (tahsilat sınırıyla kesilmiş kalan satırdakine eşitse — tek taksit 900, iade 300: ikisi de
+    // 600 — neden yazılmaz: "600 (300 kadarı kapalı)" 300 kaldı diye okunurdu). Fark önce carinin avansı (satırın kuyrukta tahsil edileni − kartın kendi tahsilatı; kartın toplam avans payını aşmaz —
+    // iade kart tahsilatını başka taksite kaydırınca satırda fark görünür ama avans yoktur), sonra satırın iade / değersizi, artanı carinin alacağı (alış netleşmesi, Alacak Yaz).
+    const cents = value => Math.round(Math.max(0, value) * 100) / 100;
+    const advanceOf = own => cents((Number(own.paid) || 0) - (Number(own.ownPaid ?? own.paid) || 0));
+    const cardAdvance = advanceOf(plan.totals);
+    const rowState = row => {
+      const gap = cents(capLeft(ownLeft(row)) - row.remaining);
+      if (!(gap > 0.005)) return "";
+      const advance = Math.min(gap, cardAdvance, advanceOf(row));
+      const returned = Math.min(cents(gap - advance), Number(row.returned) || 0);
+      const credit = cents(gap - advance - returned) > 0.005;
+      const byAccount = advance > 0.005 ? (credit ? "carinin avansı ve alacağıyla" : "carinin avansıyla") : credit ? "carinin alacağıyla" : "";
+      const by = returned > 0.005 ? (byAccount ? `iade / değersiz${advance > 0.005 && credit ? "," : " ve"} ${byAccount}` : "iade / değersiz ile") : byAccount;
+      return `${row.remaining <= 0.005 ? "" : `${money(gap)} kadarı `}${by} kapalı görünüyor`;
+    };
     const nextRow = ownNext ? plan.items.find(row => row.id === ownNext.id) : null;
-    const nextGap = nextRow ? Math.round((ownNext.remaining - nextRow.remaining) * 100) / 100 : 0;
-    const nextAdv = nextRow ? Math.min(nextGap, Math.max(0, Math.round(((Number(nextRow.paid) || 0) - (Number(nextRow.ownPaid) || 0)) * 100) / 100)) : 0;
-    const nextRet = nextRow && nextRow.returned > 0.005 ? Math.round((nextGap - nextAdv) * 100) / 100 : 0;
-    const nextBy = nextRet > 0.005 ? (nextAdv > 0.005 ? "iade / değersiz ve carinin avansıyla" : "iade / değersiz ile") : "carinin avansıyla";
-    const nextState = !ownNext ? "" : nextGap > 0.005 && nextRow.remaining <= 0.005 ? `${nextBy} kapalı görünüyor` : nextGap > 0.005 ? `${money(nextGap)} kadarı ${nextBy} kapalı görünüyor` : dayLabel(ownNext.days);
-    const coverNote = covered > 0.005 ? `<p class="hof-inline-note" data-cover-note>Carinin avansı bu kartın ${esc(amountText(covered))} TL'sini kapatıyor.</p>` : "";
+    const nextState = !ownNext ? "" : (nextRow && rowState(nextRow)) || dayLabel(ownNext.days);
+    const itemLabel = row => {
+      const state = rowState(row);
+      return `${row.no}. taksit · ${HOF.formatDate(row.dueDate)} · kalan ${money(capLeft(ownLeft(row)))}${state ? ` (${state})` : ""}`;
+    };
+    // Not YALNIZ avansı söyler (2.5.4 d4): iade / değersiz ve alış netleşmesi de sınır ile kuyruk kalanını ayırır ama avans değildir.
+    const coverAdvance = Math.min(covered, cardAdvance);
+    const coverNote = coverAdvance > 0.005 ? `<p class="hof-inline-note" data-cover-note>Carinin avansı bu kartın ${esc(amountText(coverAdvance))} TL'sini kapatıyor.</p>` : "";
     // v2.1.0 Aşama 8: istek kimliği form açılışında (aynı gönderim ikinci kez yazılmaz); Havale / EFT seçilince Banka Hesabı (tek hesapta gizli).
     const requestId = HOF.requestId();
     // K8 (2.3.0, plan §3.10/3): ödenmiş kartta yeni tahsilat 409 plan-paid, kalanı aşan tutar 409 plan-overpay; yönetici/uzman/muhasebe
@@ -839,7 +875,7 @@
         { name: "date", label: "Tarih", type: "date", required: true, max: "today", value: entry?.date || todayIso() },
         // v2.0.13: tahsilat / ödeme yolu (Nakit, Havale / EFT, Kredi Kartı). Çekle/senetle ödeme Çek / Senet Al'dan "Taksite Say" ile.
         HOF.methodField(entry?.method || "cash", { incoming }),
-        ...(incoming ? [{ name: "itemId", label: "Hangi Taksite", type: "select", value: entry?.itemId || item?.id || "", options: [{ value: "", label: "En Eski Açık Taksite (önerilen)" }, ...openItems.map(row => ({ value: row.id, label: `${row.no}. taksit · ${HOF.formatDate(row.dueDate)} · kalan ${money(capLeft(ownLeft(row)))}` }))] }] : []),
+        ...(incoming ? [{ name: "itemId", label: "Hangi Taksite", type: "select", value: entry?.itemId || item?.id || "", options: [{ value: "", label: "En Eski Açık Taksite (önerilen)" }, ...openItems.map(row => ({ value: row.id, label: itemLabel(row) }))] }] : []),
         { name: "note", label: "Açıklama", maxlength: 300, value: entry?.note || "", placeholder: incoming ? "Ör. Ekim taksidi" : "Ne için", list: incoming ? [] : ["İade", "Fazla Alınan", "İndirim"] },
       ],
       submitLabel: entry ? "Kaydet" : incoming ? "Tahsilatı Kaydet" : "Ödemeyi Kaydet",
@@ -1497,7 +1533,7 @@
   }
 
   // Ortak araçlar (v2.0.6): Cari ve Stok da aynı Excel okuyucuyu, yazdırmayı ve grup alanlarını kullanır.
-  HOF.office = { parseExcel: parseInWorker, pickSheet, chooseSheet, printPdf, outputButtons, groupFields: groupFieldsFor, wireGroupFields, groupBody, amountText, todayIso };
+  HOF.office = { parseExcel: parseInWorker, pickSheet, chooseSheet, printPdf, outputButtons, groupFields: groupFieldsFor, wireGroupFields, withOwnGroup, groupBody, amountText, priceText, todayIso };
   HOF.whenReady(() => {
     // v2.0.22: canlı olaylar ve defter değişiklikleri tek yenileme kapısından (HOF.refresher; açık pencere başına tek yükleme).
     const refreshOpen = HOF.refresher(async () => {

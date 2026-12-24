@@ -43,7 +43,7 @@ kalabilmesi için iki komşu iş (devirde gönderimi durdurma, yeni kart sınır
 
 ### 2.4 Eski / devredilmiş dosya, göç
 - Kime ve tutar her okumada yeniden hesaplanır → 2.5.2 / 2.5.3 ile oluşmuş, güncellenmiş ya da devredilmiş dosyada ek iş YOK.
-- TAM'da tek göç: `wa_jobs`'a boş varsayılanlı bir sütun (son göç bugün 68 — `migrations.mjs:1972`; numarayı ana oturum verir, D paketleri de isteyebilir). Eski işte boş = elle seçilmemiş (güvenli yön: ileti gitmez).
+- **GEÇERSİZ (BM-254-SEMA, 22.12.2026): 2.5.4'te göç YOK; elle izi `wa_jobs`'un var olan JSON alanında saklanır.** Eski öneri: TAM'da tek göç: `wa_jobs`'a boş varsayılanlı bir sütun (son göç bugün 68 — `migrations.mjs:1972`; numarayı ana oturum verir, D paketleri de isteyebilir). Eski işte boş = elle seçilmemiş (güvenli yön: ileti gitmez).
 - Kuyrukta bekleyen eski iş gönderim anında yeni kuralla değerlendirilir (T 7.3); `prepared_at` dolu işin metni donuk kalır (Q:1777-1783) → eski tutarla gidebilir (T 5.2'ye uygun).
 
 ### 2.5 KİME KAÇ KEZ

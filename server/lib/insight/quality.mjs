@@ -7,7 +7,7 @@
 // hücreler ("ertelendi", "yok") tarih/tutar/telefon hatası sayılmaz; iki telefonlu ya da telefonun yanında not olan
 // hücre geçerlidir; "10000000146 (eşi)" gibi yazılmış T.C. numarasının sağlaması yapılır.
 import { embeddedDates, isEmptyCell, phonesIn, readCell } from "./cells.mjs";
-import { cell } from "./columns.mjs";
+import { cell, hasCell } from "./columns.mjs";
 import { isIban, isTckn, isVkn } from "./validators.mjs";
 
 const LIST_LIMIT = 50;
@@ -18,6 +18,8 @@ const KEY_LIMIT = 200_000;
 const SPARSE_ID = 0.5;
 
 export function recordTitle(row, primary) {
+  // Kullanıcının yazdığı Kayıt Adı (2.5.4; dataset.mjs view "__hofName") önce gelir.
+  if (row.__hofName) return String(row.__hofName);
   // Ad ve soyad ayrı kolonlardaysa (v2.0.11) ikisi birleşir: "Ahmet" + "Yılmaz" → "Ahmet Yılmaz".
   const parts = primary.personParts ? primary.personParts.map(column => String(cell(row, column) ?? "").trim()).filter(Boolean).join(" ") : "";
   const person = parts || (primary.person ? String(cell(row, primary.person) ?? "").trim() : "");
@@ -147,7 +149,7 @@ export function assessQuality(rows, analyses, primary) {
 
   const idColumn = primary.id;
   const personColumn = primary.person;
-  const idEmpty = idColumn ? rows.filter(row => Object.hasOwn(row, idColumn) && isEmptyCell(row[idColumn])).length : 0;
+  const idEmpty = idColumn ? rows.filter(row => hasCell(row, idColumn) && isEmptyCell(row[idColumn])).length : 0;
   const sparseId = Boolean(idColumn) && rows.length >= 10 && idEmpty / rows.length > SPARSE_ID;
   const emptyId = idColumn
     ? sparseId
@@ -189,7 +191,7 @@ export function assessQuality(rows, analyses, primary) {
   let idFilled = 0;
   for (const row of rows) {
     if (shifted && shiftedRow(row)) shifted.add(row, primary, 0);
-    if (idColumn && Object.hasOwn(row, idColumn)) {
+    if (idColumn && hasCell(row, idColumn)) {
       const value = String(row[idColumn] ?? "").trim();
       if (isEmptyCell(value)) {
         if (sparseId) emptyId.add(row, primary, 0);
@@ -204,7 +206,7 @@ export function assessQuality(rows, analyses, primary) {
         ids.get(key).push(row);
       }
     }
-    if (personColumn && Object.hasOwn(row, personColumn)) {
+    if (personColumn && hasCell(row, personColumn)) {
       const blank = isEmptyCell(row[personColumn]);
       count(!blank);
       if (blank) emptyPerson.add(row, primary);

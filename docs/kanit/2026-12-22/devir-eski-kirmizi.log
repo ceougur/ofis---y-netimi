@@ -1,0 +1,699 @@
+TAP version 13
+# (node:16205) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.4 devir 3.4 — Devri Geri Al'ın sonucu
+    # Subtest: 9, 13 (yeniden devir, sıfırlama), 14, 14a: 002 tamam → 002'de satır, 001'de yok; bilinmeyen iş; yetkisiz 403; yeniden devirden ve sıfırlamadan sonra satır yok
+    not ok 1 - 9, 13 (yeniden devir, sıfırlama), 14, 14a: 002 tamam → 002'de satır, 001'de yok; bilinmeyen iş; yetkisiz 403; yeniden devirden ve sıfırlamadan sonra satır yok
+      ---
+      duration_ms: 1908.064851
+      type: 'test'
+      location: '/root/destek-ortam/devir/eski/test/devir-geri-al-sonuc-254.test.mjs:57:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        sonuç: 404 {"ok":false,"error":"İstenen devri geri alma işi bulunamadı (program yeniden başlatılmış olabilir). Geri alma işleri yalnız program açıkken saklanır. Yapılacak: Yıl Sonu Devri'nde devrin ve arşivin durumuna bakın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","code":"devir-geri-al-yok","ileti":{"kod":"devir-geri-al-yok","seviye":"durdurur","baslik":"Geri Alma İşi Bulunamadı","neOldu":"İstenen devri geri alma işi bulunamadı (program yeniden başlatılmış olabilir).","neden":"Geri alma işleri yalnız program açıkken saklanır.","neYapmali":["Yıl Sonu Devri'nde devrin ve arşivin du
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///root/destek-ortam/devir/eski/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/devir/eski/test/devir-geri-al-sonuc-254.test.mjs:60:22)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# (node:16205) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 10: 002 geri alma yarıda kesilir → 'uygulanamadi' + yarıda kesildi (dört alan), arşiv durur; sonraki geri alma satırı 'tamam' yapar
+    not ok 2 - 10: 002 geri alma yarıda kesilir → 'uygulanamadi' + yarıda kesildi (dört alan), arşiv durur; sonraki geri alma satırı 'tamam' yapar
+      ---
+      duration_ms: 2734.381257
+      type: 'test'
+      location: '/root/destek-ortam/devir/eski/test/devir-geri-al-sonuc-254.test.mjs:116:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        sonuç: 404 {"ok":false,"error":"İstenen devri geri alma işi bulunamadı (program yeniden başlatılmış olabilir). Geri alma işleri yalnız program açıkken saklanır. Yapılacak: Yıl Sonu Devri'nde devrin ve arşivin durumuna bakın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","code":"devir-geri-al-yok","ileti":{"kod":"devir-geri-al-yok","seviye":"durdurur","baslik":"Geri Alma İşi Bulunamadı","neOldu":"İstenen devri geri alma işi bulunamadı (program yeniden başlatılmış olabilir).","neden":"Geri alma işleri yalnız program açıkken saklanır.","neYapmali":["Yıl Sonu Devri'nde devrin ve arşivin du
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///root/destek-ortam/devir/eski/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/devir/eski/test/devir-geri-al-sonuc-254.test.mjs:119:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:16205) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 11, 14b: 001 hazırlandı → 'bekliyor'; bakım iletisi geri almanın sonucunu söyler; açılıştan sonra 'tamam'; 002 sıfırlanınca 001'in satırı durur
+    not ok 3 - 11, 14b: 001 hazırlandı → 'bekliyor'; bakım iletisi geri almanın sonucunu söyler; açılıştan sonra 'tamam'; 002 sıfırlanınca 001'in satırı durur
+      ---
+      duration_ms: 2349.091157
+      type: 'test'
+      location: '/root/destek-ortam/devir/eski/test/devir-geri-al-sonuc-254.test.mjs:135:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        sonuç: 404 {"ok":false,"error":"İstenen devri geri alma işi bulunamadı (program yeniden başlatılmış olabilir). Geri alma işleri yalnız program açıkken saklanır. Yapılacak: Yıl Sonu Devri'nde devrin ve arşivin durumuna bakın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","code":"devir-geri-al-yok","ileti":{"kod":"devir-geri-al-yok","seviye":"durdurur","baslik":"Geri Alma İşi Bulunamadı","neOldu":"İstenen devri geri alma işi bulunamadı (program yeniden başlatılmış olabilir).","neden":"Geri alma işleri yalnız program açıkken saklanır.","neYapmali":["Yıl Sonu Devri'nde devrin ve arşivin du
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///root/destek-ortam/devir/eski/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/devir/eski/test/devir-geri-al-sonuc-254.test.mjs:140:20)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:16205) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 12: 001 yeniden başlar ama hazırlık uygulanamaz → 'uygulanamadi'; 'tamam' değil, arşiv durur
+    not ok 4 - 12: 001 yeniden başlar ama hazırlık uygulanamaz → 'uygulanamadi'; 'tamam' değil, arşiv durur
+      ---
+      duration_ms: 2434.552399
+      type: 'test'
+      location: '/root/destek-ortam/devir/eski/test/devir-geri-al-sonuc-254.test.mjs:155:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        sonuç: 404 {"ok":false,"error":"İstenen devri geri alma işi bulunamadı (program yeniden başlatılmış olabilir). Geri alma işleri yalnız program açıkken saklanır. Yapılacak: Yıl Sonu Devri'nde devrin ve arşivin durumuna bakın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","code":"devir-geri-al-yok","ileti":{"kod":"devir-geri-al-yok","seviye":"durdurur","baslik":"Geri Alma İşi Bulunamadı","neOldu":"İstenen devri geri alma işi bulunamadı (program yeniden başlatılmış olabilir).","neden":"Geri alma işleri yalnız program açıkken saklanır.","neYapmali":["Yıl Sonu Devri'nde devrin ve arşivin du
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///root/destek-ortam/devir/eski/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/devir/eski/test/devir-geri-al-sonuc-254.test.mjs:170:15)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:16205) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16205) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: 13 (yedekten geri yükleme): iz taşıyan yedek geri yüklenince satır görünmez
+    not ok 5 - 13 (yedekten geri yükleme): iz taşıyan yedek geri yüklenince satır görünmez
+      ---
+      duration_ms: 2411.489034
+      type: 'test'
+      location: '/root/destek-ortam/devir/eski/test/devir-geri-al-sonuc-254.test.mjs:177:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        sonuç: 404 {"ok":false,"error":"İstenen devri geri alma işi bulunamadı (program yeniden başlatılmış olabilir). Geri alma işleri yalnız program açıkken saklanır. Yapılacak: Yıl Sonu Devri'nde devrin ve arşivin durumuna bakın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","code":"devir-geri-al-yok","ileti":{"kod":"devir-geri-al-yok","seviye":"durdurur","baslik":"Geri Alma İşi Bulunamadı","neOldu":"İstenen devri geri alma işi bulunamadı (program yeniden başlatılmış olabilir).","neden":"Geri alma işleri yalnız program açıkken saklanır.","neYapmali":["Yıl Sonu Devri'nde devrin ve arşivin du
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///root/destek-ortam/devir/eski/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/devir/eski/test/devir-geri-al-sonuc-254.test.mjs:189:15)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: iletiler: 'sonuc-okunamadi' dört alanlı; 'yeniden başlatma bekliyor'un ikinci adımı bekleyen işe göre
+    not ok 6 - iletiler: 'sonuc-okunamadi' dört alanlı; 'yeniden başlatma bekliyor'un ikinci adımı bekleyen işe göre
+      ---
+      duration_ms: 1.995734
+      type: 'test'
+      location: '/root/destek-ortam/devir/eski/test/devir-geri-al-sonuc-254.test.mjs:194:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + "Açılışta Yıl Sonu Devri'nde sonucu ve Devir Raporu'nu kontrol edin."
+        - "Açılışta Yıl Sonu Devri'nde geri almanın sonucunu kontrol edin."
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: "Açılışta Yıl Sonu Devri'nde geri almanın sonucunu kontrol edin."
+      actual: "Açılışta Yıl Sonu Devri'nde sonucu ve Devir Raporu'nu kontrol edin."
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/devir/eski/test/devir-geri-al-sonuc-254.test.mjs:197:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..6
+not ok 1 - 2.5.4 devir 3.4 — Devri Geri Al'ın sonucu
+  ---
+  duration_ms: 11840.760855
+  type: 'suite'
+  location: '/root/destek-ortam/devir/eski/test/devir-geri-al-sonuc-254.test.mjs:56:1'
+  failureType: 'subtestsFailed'
+  error: '6 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:16207) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.4 devir 3.1 — tek düğme adı
+    # Subtest: 3: devirle ilgili hiçbir sunucu ve ekran metninde 'Ön İzleme'yi (yeniden) başlat' yok (saklı kayıtları tanıyan kalıplar hariç)
+    not ok 1 - 3: devirle ilgili hiçbir sunucu ve ekran metninde 'Ön İzleme'yi (yeniden) başlat' yok (saklı kayıtları tanıyan kalıplar hariç)
+      ---
+      duration_ms: 10.452324
+      type: 'test'
+      location: '/root/destek-ortam/devir/eski/test/devir-metin-254.test.mjs:45:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + [
+        +   `iletiler.mjs: neYapmali: ["Ön İzleme'yi yeniden başlatın", "Sorun sürerse Mutabakat Testi'ni çalıştırın ve sonucunu destek ekibine iletin"],`,
+        +   'iletiler.mjs: return devirIletisi({ kod: code, baslik: "Cari Bakiye Tipi Seçilmedi", neOldu: "Cari Bakiye Tipi geçerli bir seçenek değil", neden: "Carilerin açılış satırları ',
+        +   `iletiler.mjs: neYapmali: ["Yıl Sonu Devri'nde Ön İzleme'yi yeniden başlatın", "Yeni ön izlemenin sayılarını ve Devir Raporu'nu inceleyin", "Sayılar doğruysa devri yeniden ona`,
+        +   `iletiler.mjs: neYapmali: ["Yıl Sonu Devri'nde Ön İzleme'yi başlatın", "Ön izleme bitince sayıları ve Devir Raporu'nu inceleyin", "Aynı şirket, tarih ve Cari Bakiye Tipi ile d`,
+        +   `iletiler.mjs: neYapmali: ["Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın", "Ön İzleme'yi yeniden başlatın", "Durduran neden kalmayınca devri yeniden onaylayın"],`,
+        +   'iletiler.mjs: ? [`Mutabakat Testi\'nde kırmızı maddeyi (${liveList}) açın ve gösterdiği kayıtları düzeltin`, "Mutabakat Testi\'ni yeniden çalıştırın; kırmızı madde kalmasın", "',
+        +   `iletiler.mjs: : ["Mutabakat Testi'ni çalıştırın; kırmızı madde varsa gösterdiği kayıtları düzeltin", "Ön İzleme'yi yeniden başlatıp devri yeniden deneyin", "Mutabakat Testi y`,
+        +   `iletiler.mjs: neYapmali: ["Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın", "Ön İzleme'yi yeniden başlatın", "Sorun sürerse destek ekibine haber verin"],`,
+        +   `iletiler.mjs: "Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın",`,
+        +   `iletiler.mjs: "Sonra Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın",`,
+        +   `iletiler.mjs: neYapmali: ["Geri yüklemeyi istiyorsanız programı yeniden başlatın; istemiyorsanız Yönetim › Yedekler'de bekleyen geri yüklemeyi iptal edin", "Sonra Ön İzleme'y`,
+        +   `iletiler.mjs: neYapmali: ["Yıl Sonu Devri'nde Ön İzleme'yi yeniden başlatın", "Devri yeniden onaylayın"],`,
+        +   `preflight.mjs: const RESTART = "Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın";`,
+        +   `preflight.mjs: "Dondurma bitince Ön İzleme'yi yeniden başlatın",`,
+        +   'preflight.mjs: neYapmali: [...reverseFirst("kaldırılamaz"), "Yönetim › Sistem › Dönem Kilidi\'nde Kilidi Kaldır\'ı seçin", `Sonra ${lockDay(rule.kilit || rule.kapsam || K)}; kil',
+        +   `preflight.mjs: neYapmali: [...(rule.kilitPlani ? reverseFirst("", dayBefore(K)) : ["Yönetim › Sistem › Kural Farkı Düzeltme'de bu fişi Ters Kaydet ile geri alın"]), ...lockSte`,
+        +   `preflight.mjs: neYapmali: ["Bu fişlerin listesini Fiş Defteri'nde inceleyin", "Ters kaydın eski yılın içinde yazılması gerekir; ters kayıt fişi silinemediği için destek ekibin`,
+        +   'devir.mjs: throw refuse(404, devirIletisi({ kod: "devir-preview-not-found", baslik: "Ön İzleme Bulunamadı", neOldu: "İstenen devir ön izlemesi bulunamadı (süresi dolmuş ya',
+        +   'devir.mjs: throw refuse(409, devirIletisi({ kod: "devir-preview-running", baslik: "Ön İzleme Henüz Bitmedi", neOldu: entry.state === "failed" ? "Ön izleme tamamlanamadığı '
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0: `iletiler.mjs: neYapmali: ["Ön İzleme'yi yeniden başlatın", "Sorun sürerse Mutabakat Testi'ni çalıştırın ve sonucunu destek ekibine iletin"],`
+        1: 'iletiler.mjs: return devirIletisi({ kod: code, baslik: "Cari Bakiye Tipi Seçilmedi", neOldu: "Cari Bakiye Tipi geçerli bir seçenek değil", neden: "Carilerin açılış satırları '
+        2: `iletiler.mjs: neYapmali: ["Yıl Sonu Devri'nde Ön İzleme'yi yeniden başlatın", "Yeni ön izlemenin sayılarını ve Devir Raporu'nu inceleyin", "Sayılar doğruysa devri yeniden ona`
+        3: `iletiler.mjs: neYapmali: ["Yıl Sonu Devri'nde Ön İzleme'yi başlatın", "Ön izleme bitince sayıları ve Devir Raporu'nu inceleyin", "Aynı şirket, tarih ve Cari Bakiye Tipi ile d`
+        4: `iletiler.mjs: neYapmali: ["Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın", "Ön İzleme'yi yeniden başlatın", "Durduran neden kalmayınca devri yeniden onaylayın"],`
+        5: 'iletiler.mjs: ? [`Mutabakat Testi\'nde kırmızı maddeyi (${liveList}) açın ve gösterdiği kayıtları düzeltin`, "Mutabakat Testi\'ni yeniden çalıştırın; kırmızı madde kalmasın", "'
+        6: `iletiler.mjs: : ["Mutabakat Testi'ni çalıştırın; kırmızı madde varsa gösterdiği kayıtları düzeltin", "Ön İzleme'yi yeniden başlatıp devri yeniden deneyin", "Mutabakat Testi y`
+        7: `iletiler.mjs: neYapmali: ["Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın", "Ön İzleme'yi yeniden başlatın", "Sorun sürerse destek ekibine haber verin"],`
+        8: `iletiler.mjs: "Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın",`
+        9: `iletiler.mjs: "Sonra Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın",`
+        10: `iletiler.mjs: neYapmali: ["Geri yüklemeyi istiyorsanız programı yeniden başlatın; istemiyorsanız Yönetim › Yedekler'de bekleyen geri yüklemeyi iptal edin", "Sonra Ön İzleme'y`
+        11: `iletiler.mjs: neYapmali: ["Yıl Sonu Devri'nde Ön İzleme'yi yeniden başlatın", "Devri yeniden onaylayın"],`
+        12: `preflight.mjs: const RESTART = "Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın";`
+        13: `preflight.mjs: "Dondurma bitince Ön İzleme'yi yeniden başlatın",`
+        14: 'preflight.mjs: neYapmali: [...reverseFirst("kaldırılamaz"), "Yönetim › Sistem › Dönem Kilidi\'nde Kilidi Kaldır\'ı seçin", `Sonra ${lockDay(rule.kilit || rule.kapsam || K)}; kil'
+        15: `preflight.mjs: neYapmali: [...(rule.kilitPlani ? reverseFirst("", dayBefore(K)) : ["Yönetim › Sistem › Kural Farkı Düzeltme'de bu fişi Ters Kaydet ile geri alın"]), ...lockSte`
+        16: `preflight.mjs: neYapmali: ["Bu fişlerin listesini Fiş Defteri'nde inceleyin", "Ters kaydın eski yılın içinde yazılması gerekir; ters kayıt fişi silinemediği için destek ekibin`
+        17: 'devir.mjs: throw refuse(404, devirIletisi({ kod: "devir-preview-not-found", baslik: "Ön İzleme Bulunamadı", neOldu: "İstenen devir ön izlemesi bulunamadı (süresi dolmuş ya'
+        18: 'devir.mjs: throw refuse(409, devirIletisi({ kod: "devir-preview-running", baslik: "Ön İzleme Henüz Bitmedi", neOldu: entry.state === "failed" ? "Ön izleme tamamlanamadığı '
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/devir/eski/test/devir-metin-254.test.mjs:49:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: uygulama iletileri: adımlar yeni adla, öbür adımlar aynen
+    not ok 2 - uygulama iletileri: adımlar yeni adla, öbür adımlar aynen
+      ---
+      duration_ms: 1.459377
+      type: 'test'
+      location: '/root/destek-ortam/devir/eski/test/devir-metin-254.test.mjs:51:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            'Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın.',
+        +   "Ön İzleme'yi yeniden başlatın.",
+        -   "Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın.",
+            'Durduran neden kalmayınca devri yeniden onaylayın.'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın.'
+        1: "Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın."
+        2: 'Durduran neden kalmayınca devri yeniden onaylayın.'
+      actual:
+        0: 'Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın.'
+        1: "Ön İzleme'yi yeniden başlatın."
+        2: 'Durduran neden kalmayınca devri yeniden onaylayın.'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/devir/eski/test/devir-metin-254.test.mjs:52:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: 2 ve 16: ön izlemesiz (409), bayat (409) ve bellekten düşen (404) ön izleme Ön Denetim'deki Yeniden Denetle'yi söyler; o düğme ekranda var
+    not ok 3 - 2 ve 16: ön izlemesiz (409), bayat (409) ve bellekten düşen (404) ön izleme Ön Denetim'deki Yeniden Denetle'yi söyler; o düğme ekranda var
+      ---
+      duration_ms: 731.966673
+      type: 'test'
+      location: '/root/destek-ortam/devir/eski/test/devir-metin-254.test.mjs:54:3'
+      failureType: 'testCodeFailure'
+      error: 'ön izlemesiz'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: `{"ok":false,"error":"Devir, onaylanmış bir ön izleme olmadan başlatılmak istendi (ön izleme yok, bitmemiş ya da başka bir şirketin, tarihin veya Cari Bakiye Tipi'nin). Devir yalnız incelediğiniz ön izlemenin sayılarıyla yapılır. Yapılacaklar: (1) Yıl Sonu Devri'nde Ön İzleme'yi başlatın. (2) Ön izleme bitince sayıları ve Devir Raporu'nu inceleyin. (3) Aynı şirket, tarih ve Cari Bakiye Tipi ile devri yeniden onaylayın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","code":"on-izleme-gerekli","ileti":{"kod":"on-izleme-gerekli","seviye":"durdurur","baslik":"Önce Ön İzleme Gerekli","neOldu":"Devir, onaylanmış bir ön izleme olmadan başlatılmak istendi (ön izleme yok, bitmemiş ya da başka bir şirketin, tarihin veya Cari Bakiye Tipi'nin).","neden":"Devir yalnız incelediğiniz ön izlemenin sayılarıyla yapılır.","neYapmali":["Yıl Sonu Devri'nde Ön İzleme'yi başlatın.","Ön izleme bitince sayıları ve Devir Raporu'nu inceleyin.","Aynı şirket, tarih ve Cari Bakiye Tipi ile devri yeniden onaylayın."],"nereye":{"ekran":"Yönetim › Yıl Sonu Devri","hedef":"devir:wizard"},"git":{"ekran":"Yönetim › Yıl Sonu Devri","hedef":"devir:wizard"},"metin":"Devir, onaylanmış bir ön izleme olmadan başlatılmak istendi (ön izleme yok, bitmemiş ya da başka bir şirketin, tarihin veya Cari Bakiye Tipi'nin). Devir yalnız incelediğiniz ön izlemenin sayılarıyla yapılır. Yapılacaklar: (1) Yıl Sonu Devri'nde Ön İzleme'yi başlatın. (2) Ön izleme bitince sayıları ve Devir Raporu'nu inceleyin. (3) Aynı şirket, tarih ve Cari Bakiye Tipi ile devri yeniden onaylayın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","guvence":"Verileriniz değişmedi."}}`
+      operator: 'doesNotMatch'
+      stack: |-
+        adimVar (file:///root/destek-ortam/devir/eski/test/devir-metin-254.test.mjs:61:14)
+        TestContext.<anonymous> (file:///root/destek-ortam/devir/eski/test/devir-metin-254.test.mjs:64:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 2 - 2.5.4 devir 3.1 — tek düğme adı
+  ---
+  duration_ms: 744.869953
+  type: 'suite'
+  location: '/root/destek-ortam/devir/eski/test/devir-metin-254.test.mjs:44:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 2.5.4 devir 3.2 — yenileAdimi (hücre 4)
+    # Subtest: Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın
+    not ok 1 - Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın
+      ---
+      duration_ms: 0.683148
+      type: 'test'
+      location: '/root/destek-ortam/devir/eski/test/devir-metin-254.test.mjs:89:57'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + "Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın"
+        - "Düzeltme oturumunda Bitir'e yeniden basın"
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: "Düzeltme oturumunda Bitir'e yeniden basın"
+      actual: "Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın"
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/devir/eski/test/devir-metin-254.test.mjs:89:79)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın.
+    not ok 2 - Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın.
+      ---
+      duration_ms: 0.19266
+      type: 'test'
+      location: '/root/destek-ortam/devir/eski/test/devir-metin-254.test.mjs:89:57'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + "Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın."
+        - "Düzeltme oturumunda Bitir'e yeniden basın"
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: "Düzeltme oturumunda Bitir'e yeniden basın"
+      actual: "Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın."
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/devir/eski/test/devir-metin-254.test.mjs:89:79)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Dondurma bitince Ön Denetim adımında Yeniden Denetle'ye basın
+    not ok 3 - Dondurma bitince Ön Denetim adımında Yeniden Denetle'ye basın
+      ---
+      duration_ms: 0.103779
+      type: 'test'
+      location: '/root/destek-ortam/devir/eski/test/devir-metin-254.test.mjs:89:57'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + "Dondurma bitince Ön Denetim adımında Yeniden Denetle'ye basın"
+        - "Dondurma bitince düzeltme oturumunda Bitir'e yeniden basın"
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: "Dondurma bitince düzeltme oturumunda Bitir'e yeniden basın"
+      actual: "Dondurma bitince Ön Denetim adımında Yeniden Denetle'ye basın"
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/devir/eski/test/devir-metin-254.test.mjs:89:79)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Düzeltmeden sonra Ön Denetim adımında Yeniden Denetle'ye basın
+    not ok 4 - Düzeltmeden sonra Ön Denetim adımında Yeniden Denetle'ye basın
+      ---
+      duration_ms: 0.187981
+      type: 'test'
+      location: '/root/destek-ortam/devir/eski/test/devir-metin-254.test.mjs:89:57'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + "Düzeltmeden sonra Ön Denetim adımında Yeniden Denetle'ye basın"
+        - "Düzeltmeden sonra düzeltme oturumunda Bitir'e yeniden basın"
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: "Düzeltmeden sonra düzeltme oturumunda Bitir'e yeniden basın"
+      actual: "Düzeltmeden sonra Ön Denetim adımında Yeniden Denetle'ye basın"
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/devir/eski/test/devir-metin-254.test.mjs:89:79)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Ön Denetim adımında Yeniden Denetle'ye basın ve devri yeniden onaylayın
+    not ok 5 - Ön Denetim adımında Yeniden Denetle'ye basın ve devri yeniden onaylayın
+      ---
+      duration_ms: 0.250912
+      type: 'test'
+      location: '/root/destek-ortam/devir/eski/test/devir-metin-254.test.mjs:89:57'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + "Ön Denetim adımında Yeniden Denetle'ye basın ve devri yeniden onaylayın"
+        - "Düzeltme oturumunda Bitir'e yeniden basın"
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: "Düzeltme oturumunda Bitir'e yeniden basın"
+      actual: "Ön Denetim adımında Yeniden Denetle'ye basın ve devri yeniden onaylayın"
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/devir/eski/test/devir-metin-254.test.mjs:89:79)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Sonra Ön Denetim adımında Yeniden Denetle'ye basın ve devri yeniden onaylayın
+    not ok 6 - Sonra Ön Denetim adımında Yeniden Denetle'ye basın ve devri yeniden onaylayın
+      ---
+      duration_ms: 0.216296
+      type: 'test'
+      location: '/root/destek-ortam/devir/eski/test/devir-metin-254.test.mjs:89:57'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + "Sonra Ön Denetim adımında Yeniden Denetle'ye basın ve devri yeniden onaylayın"
+        - "Sonra düzeltme oturumunda Bitir'e yeniden basın"
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: "Sonra düzeltme oturumunda Bitir'e yeniden basın"
+      actual: "Sonra Ön Denetim adımında Yeniden Denetle'ye basın ve devri yeniden onaylayın"
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/devir/eski/test/devir-metin-254.test.mjs:89:79)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın
+    ok 7 - Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın
+      ---
+      duration_ms: 0.234571
+      type: 'test'
+      ...
+    # Subtest: Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın.
+    ok 8 - Yıl Sonu Devri'ne dönüp Ön İzleme'yi yeniden başlatın.
+      ---
+      duration_ms: 0.059822
+      type: 'test'
+      ...
+    # Subtest: Dondurma bitince Ön İzleme'yi yeniden başlatın
+    ok 9 - Dondurma bitince Ön İzleme'yi yeniden başlatın
+      ---
+      duration_ms: 0.044323
+      type: 'test'
+      ...
+    # Subtest: Düzeltmeden sonra Ön İzleme'yi yeniden başlatın.
+    ok 10 - Düzeltmeden sonra Ön İzleme'yi yeniden başlatın.
+      ---
+      duration_ms: 0.104131
+      type: 'test'
+      ...
+    # Subtest: Faturalar'da belgeyi açın
+    ok 11 - Faturalar'da belgeyi açın
+      ---
+      duration_ms: 0.047067
+      type: 'test'
+      ...
+    1..11
+not ok 3 - 2.5.4 devir 3.2 — yenileAdimi (hücre 4)
+  ---
+  duration_ms: 2.572913
+  type: 'suite'
+  location: '/root/destek-ortam/devir/eski/test/devir-metin-254.test.mjs:74:1'
+  failureType: 'subtestsFailed'
+  error: '6 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 2.5.4 devir 3.3 — rapor ve PDF
+    # Subtest: 5: Kapanış satırları: ad 'Kapanış Tutarı' ile biter; 602 −10.000 / 0 / −10.000, 770 4.000 / 0 / 4.000, 590 0 / −6.000 / 6.000; Not kısa
+    not ok 1 - 5: Kapanış satırları: ad 'Kapanış Tutarı' ile biter; 602 −10.000 / 0 / −10.000, 770 4.000 / 0 / 4.000, 590 0 / −6.000 / 6.000; Not kısa
+      ---
+      duration_ms: 780.506998
+      type: 'test'
+      location: '/root/destek-ortam/devir/eski/test/devir-metin-254.test.mjs:114:3'
+      failureType: 'testCodeFailure'
+      error: 'Dönem Net Kârı — Kapanış Öncesi / Sonrası'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/devir/eski/test/devir-metin-254.test.mjs:137:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 6: 2.5.2'nin saklı raporu yeni adla okunur; sayılar aynı, girdi değişmez
+    not ok 2 - 6: 2.5.2'nin saklı raporu yeni adla okunur; sayılar aynı, girdi değişmez
+      ---
+      duration_ms: 0.894451
+      type: 'test'
+      location: '/root/destek-ortam/devir/eski/test/devir-metin-254.test.mjs:141:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        0 !== 9
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 9
+      actual: 0
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/devir/eski/test/devir-metin-254.test.mjs:150:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 7: sığmayan değer kesilmez — dikeyde de yatayda da ikinci satıra iner; tek uzun sözcük bölünür; iki satıra da sığmayan ikinci satırda '…' ile kısalır
+    not ok 3 - 7: sığmayan değer kesilmez — dikeyde de yatayda da ikinci satıra iner; tek uzun sözcük bölünür; iki satıra da sığmayan ikinci satırda '…' ile kısalır
+      ---
+      duration_ms: 18.238124
+      type: 'test'
+      location: '/root/destek-ortam/devir/eski/test/devir-metin-254.test.mjs:154:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        dikey: Deneme Raporu
+        01.01.2026 – 31.12.2026
+        Oluşturma: 22.12.2026 10:00
+        Şirket
+        001 · A
+        Hazırlayan
+        Ali
+        Gün
+        31.12.2026
+        Açılış
+        01.01.2027
+        Cari Bakiye Tipi
+        Borç ve Alacak Ayrı Ayrı Devre…
+        Tür
+        İşletme
+        Veri Sürümü
+        devir-2026-0123456789abcdef0…
+        Not
+        Kâr / zarar vergi öncesidir.
+        Ad
+        Tutar
+        Satır Bir
+        1500
+        DestekOfis · Deneme Raporu
+        Sayfa 1 / 1
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: 'DenemeRaporu01.01.2026–31.12.2026Oluşturma:22.12.202610:00Şirket001·AHazırlayanAliGün31.12.2026Açılış01.01.2027CariBakiyeTipiBorçveAlacakAyrıAyrıDevre…TürİşletmeVeriSürümüdevir-2026-0123456789abcdef0…NotKâr/zararvergiöncesidir.AdTutarSatırBir1500DestekOfis·DenemeRaporuSayfa1/1'
+      operator: 'doesNotMatch'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/devir/eski/test/devir-metin-254.test.mjs:159:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 8: değeri sığan 3 ve 12 kutulu raporun çizimi 2.5.3'ünkiyle aynı
+    ok 4 - 8: değeri sığan 3 ve 12 kutulu raporun çizimi 2.5.3'ünkiyle aynı
+      ---
+      duration_ms: 27.578113
+      type: 'test'
+      ...
+    1..4
+not ok 4 - 2.5.4 devir 3.3 — rapor ve PDF
+  ---
+  duration_ms: 827.408339
+  type: 'suite'
+  location: '/root/destek-ortam/devir/eski/test/devir-metin-254.test.mjs:113:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:16207) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.4 devir 3.8 — kilitli faturanın nedeni (hücre 25)
+    # Subtest: çalışma yılında bugünkü cümle; Devri Yenile oturumunda oturumun şeridi
+    not ok 1 - çalışma yılında bugünkü cümle; Devri Yenile oturumunda oturumun şeridi
+      ---
+      duration_ms: 2053.472996
+      type: 'test'
+      location: '/root/destek-ortam/devir/eski/test/devir-metin-254.test.mjs:175:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /Düzenlemek için bu oturumun üstündeki şeritte Dönem Kilidi'ni geriye alın\./. Input:
+        
+        '{"id":"invoice-af3001ca-305f-4c3a-ba15-4a36a0cae1de","kind":"sale","kindLabel":"Satış Faturası","scenario":"service_sale","scenarioLabel":"Hizmet Satışı","status":"issued","statusLabel":"Kaydedildi","number":"FIS2026000000001","displayNo":"FIS2026000000001","internalNumber":false,"ettn":"8627dcf1-95c3-4f60-8794-59b555b307dd","issueDate":"2026-12-10","issueTime":"07:00","accountId":"account-3e4551d8-3311-4bd7-ac4b-031ac1114287","accountName":"Fatura Cari","accountRef":"1","accountPhone":"","profile":"KAGIT","profileLabel":"Kâğıt Fatura","typeCode":"SATIS","currency":"TRY","rate":1,"netTotal":100,"vatTotal":0,"withheldTotal":0,"stoppageTotal":0,"payableTotal":100,"tryNet":100,"tryVat":0,"tryPayable":100,"dueDate":"2026-12-10","planId":"","originalId":"","originalNumber":"","originalDate":"","note":"","eStatus":"none","eStatusLabel":"Gönderilmedi","eUnsent":false,"eTestLive":false,"eTest":false,"actorName":"Ofis yöneticisi","createdAt":"2027-01-05T07:00:00.000Z","payState":"overdue","payStateLabel":"Vadesi Geçti","paid":0,"open":100,"closers":[],"party":{"id":"account-3e4551d8-3311-4bd7-ac4b-031ac1114287","name":"Fatura Cari","partyKind":"person","firstName":"Fatura","familyName":"Cari","taxNo":"","taxOffice":"","mersisNo":"","tradeRegistry":"","address":"","district":"","city":"","postalCode":"","country":"Türkiye","phone":"","email":"","website":"","iban":"","eInvoice":false,"eAlias":""},"seller":{"name":"Kilitli Fatura","partyKind":"company","firstName":"","familyName":"","taxNo":"","taxOffice":"","mersisNo":"","tradeRegistry":"","address":"","district":"","city":"","postalCode":"","country":"Türkiye","phone":"","email":"","website":"","banks":[]},"pricesIncludeVat":false,"discountRate":0,"stoppageRate":0,"baseTotal":100,"discountTotal":0,"baseNetTotal":100,"discountNetTotal":0,"goodsNet":0,"serviceNet":100,"grossTotal":100,"tryWithheld":0,"tryStoppage":0,"gl":[{"account":"600","net":10000}],"orderNo":"","orderDate":"","despatchNo":"","despatchDate":"","paperNo":"","returnRef":"","vatPeriod":"","payment":{"cash":[],"cheques":[],"endorse":[],"mode":"open","installments":null,"rest":100},"eMessage":"","eAt":"","eAdapter":"","cancelledAt":null,"cancelReason":"","amountInWords":"Yalnız Yüz Türk Lirası","byRate":[{"rate":0,"net":100,"vat":0,"withheld":0}],"lines":[{"id":"iline-1f7aa7b6-912f-4cbb-b183-c0126936a7ff","invoiceId":"invoice-af3001ca-305f-4c3a-ba15-4a36a0cae1de","seq":1,"itemId":"","goods":false,"code":"","name":"Hizmet","description":"","unit":"Adet","qty":1,"unitPrice":100,"discountRate":0,"base":100,"discount":0,"net":100,"vatRate":0,"vat":0,"withholdingCode":"","withholdingNum":0,"withholdingDen":0,"withheld":0,"exemptionCode":"351","gross":100,"payable":100,"glAccount":"600","expenseCode":"","unitCost":0,"originLineId":"","moveId":"","serialNo":"","lotNo":"","returned":0,"expenseLabel":""}],"returnable":[{"id":"iline-1f7aa7b6-912f-4cbb-b183-c0126936a7ff","left":1}],"returns":[],"cheques":[],"plan":null,"inPlans":[],"payments":[],"posCash":false,"canManage":true,"canEdit":false,"canModify":false,"modifyBlock":"Belge 10.12.2026 tarihli; 31.12.2026 ve öncesi kilitli dönem. Düzenlemek için dönem kilidi açılmalı.","canIssue":false,"canDelete":false,"deleteBlock":"Belge 10.12.2026 tarihli; 31.12.2026 ve öncesi kilitli dönem. Silmek için dönem kilidi açılmalı.","canCancel":true,"cancelWindow":null,"cancelDeadline":"","canLocalCancel":false,"cancelNotice":"","cancelBlock":"","cancelRecheck":false,"canReturn":true,"returnBlock":"","repeat":null,"canRepeat":true,"canSend":false,"canWithdraw":false,"sendBlock":"","canRefresh":false,"canDraft":false,"draftStale":false,"canOfficial":false,"edocEnabled":false}'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: '{"id":"invoice-af3001ca-305f-4c3a-ba15-4a36a0cae1de","kind":"sale","kindLabel":"Satış Faturası","scenario":"service_sale","scenarioLabel":"Hizmet Satışı","status":"issued","statusLabel":"Kaydedildi","number":"FIS2026000000001","displayNo":"FIS2026000000001","internalNumber":false,"ettn":"8627dcf1-95c3-4f60-8794-59b555b307dd","issueDate":"2026-12-10","issueTime":"07:00","accountId":"account-3e4551d8-3311-4bd7-ac4b-031ac1114287","accountName":"Fatura Cari","accountRef":"1","accountPhone":"","profile":"KAGIT","profileLabel":"Kâğıt Fatura","typeCode":"SATIS","currency":"TRY","rate":1,"netTotal":100,"vatTotal":0,"withheldTotal":0,"stoppageTotal":0,"payableTotal":100,"tryNet":100,"tryVat":0,"tryPayable":100,"dueDate":"2026-12-10","planId":"","originalId":"","originalNumber":"","originalDate":"","note":"","eStatus":"none","eStatusLabel":"Gönderilmedi","eUnsent":false,"eTestLive":false,"eTest":false,"actorName":"Ofis yöneticisi","createdAt":"2027-01-05T07:00:00.000Z","payState":"overdue","payStateLabel":"Vadesi Geçti","paid":0,"open":100,"closers":[],"party":{"id":"account-3e4551d8-3311-4bd7-ac4b-031ac1114287","name":"Fatura Cari","partyKind":"person","firstName":"Fatura","familyName":"Cari","taxNo":"","taxOffice":"","mersisNo":"","tradeRegistry":"","address":"","district":"","city":"","postalCode":"","country":"Türkiye","phone":"","email":"","website":"","iban":"","eInvoice":false,"eAlias":""},"seller":{"name":"Kilitli Fatura","partyKind":"company","firstName":"","familyName":"","taxNo":"","taxOffice":"","mersisNo":"","tradeRegistry":"","address":"","district":"","city":"","postalCode":"","country":"Türkiye","phone":"","email":"","website":"","banks":[]},"pricesIncludeVat":false,"discountRate":0,"stoppageRate":0,"baseTotal":100,"discountTotal":0,"baseNetTotal":100,"discountNetTotal":0,"goodsNet":0,"serviceNet":100,"grossTotal":100,"tryWithheld":0,"tryStoppage":0,"gl":[{"account":"600","net":10000}],"orderNo":"","orderDate":"","despatchNo":"","despatchDate":"","paperNo":"","returnRef":"","vatPeriod":"","payment":{"cash":[],"cheques":[],"endorse":[],"mode":"open","installments":null,"rest":100},"eMessage":"","eAt":"","eAdapter":"","cancelledAt":null,"cancelReason":"","amountInWords":"Yalnız Yüz Türk Lirası","byRate":[{"rate":0,"net":100,"vat":0,"withheld":0}],"lines":[{"id":"iline-1f7aa7b6-912f-4cbb-b183-c0126936a7ff","invoiceId":"invoice-af3001ca-305f-4c3a-ba15-4a36a0cae1de","seq":1,"itemId":"","goods":false,"code":"","name":"Hizmet","description":"","unit":"Adet","qty":1,"unitPrice":100,"discountRate":0,"base":100,"discount":0,"net":100,"vatRate":0,"vat":0,"withholdingCode":"","withholdingNum":0,"withholdingDen":0,"withheld":0,"exemptionCode":"351","gross":100,"payable":100,"glAccount":"600","expenseCode":"","unitCost":0,"originLineId":"","moveId":"","serialNo":"","lotNo":"","returned":0,"expenseLabel":""}],"returnable":[{"id":"iline-1f7aa7b6-912f-4cbb-b183-c0126936a7ff","left":1}],"returns":[],"cheques":[],"plan":null,"inPlans":[],"payments":[],"posCash":false,"canManage":true,"canEdit":false,"canModify":false,"modifyBlock":"Belge 10.12.2026 tarihli; 31.12.2026 ve öncesi kilitli dönem. Düzenlemek için dönem kilidi açılmalı.","canIssue":false,"canDelete":false,"deleteBlock":"Belge 10.12.2026 tarihli; 31.12.2026 ve öncesi kilitli dönem. Silmek için dönem kilidi açılmalı.","canCancel":true,"cancelWindow":null,"cancelDeadline":"","canLocalCancel":false,"cancelNotice":"","cancelBlock":"","cancelRecheck":false,"canReturn":true,"returnBlock":"","repeat":null,"canRepeat":true,"canSend":false,"canWithdraw":false,"sendBlock":"","canRefresh":false,"canDraft":false,"draftStale":false,"canOfficial":false,"edocEnabled":false}'
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/devir/eski/test/devir-metin-254.test.mjs:192:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 5 - 2.5.4 devir 3.8 — kilitli faturanın nedeni (hücre 25)
+  ---
+  duration_ms: 2053.72572
+  type: 'suite'
+  location: '/root/destek-ortam/devir/eski/test/devir-metin-254.test.mjs:174:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..5
+# tests 25
+# suites 5
+# pass 6
+# fail 19
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12385.027349

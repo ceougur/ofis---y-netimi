@@ -132,7 +132,10 @@ describe("Çoklu şirket: ayrı veri, ortak lisans/kullanıcı; göç, yetki, s�
     const xlsx = await admin.raw("GET", "/api/companies/report.xlsx");
     assert.equal(xlsx.status, 200);
     assert.ok(xlsx.buffer.length > 1000);
-    // Personel yalnız yetkili olduğu şirketi görür.
+    // Finans Raporları yetkisi olmayan personel raporu açamaz (2.5.4); yetki verilince yalnız yetkili olduğu şirketi görür.
+    assert.equal((await staffApi.get("/api/companies/report")).status, 403);
+    const staffId = (await staffApi.get("/api/auth/me")).data.id;
+    assert.equal((await admin.patch(`/api/admin/users/${staffId}`, { grants: { add: ["cash.view", "overview.view"], remove: [] } })).status, 200);
     const staffReport = (await staffApi.get(`/api/companies/report?ids=${second.id},sirket-001`)).data;
     assert.deepEqual(staffReport.rows.map(row => row.code), ["001"]);
   });

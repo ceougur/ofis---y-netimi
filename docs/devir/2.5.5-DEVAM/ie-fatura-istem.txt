@@ -1,0 +1,13 @@
+Sen DestekOfis 2.5.5'in İŞ EMRİNİ yazan mühendissin; program kodu YAZMIYORSUN. Yazdığını, 2.5.4 yayımlanınca kodu yazacak ajan TEK KAYNAK olarak okuyacak.
+ÖNCE baştan sona oku ve AYNEN uygula: `/home/user/ofis---y-netimi/docs/devir/2.5.5-DEVAM/is-emri-ortak-dolu.md` (kararlar, kaynaklar, sınırlar, biçim §5).
+
+PAKET `fatura` — İptalde ters kayıt, finansman gideri türü, KDV indirim dönemi etiketi (F1); Değersiz Alacak'ta KDV payı (F2)
+TESLİM (`/root/destek-ortam/255-dalga1/fatura/`): `fatura-1-girdi.md` (F1), `fatura-2-girdi.md` (F2)
+KARARLAR: S-MMI-1 = A, S-MMI-4 = A, S-MMI-5 = A (tam metin `docs/devir/2.5.3-DEVAM/mmi-rapor.md` 252–308); S-255-1, -2, -3 = A; EK-3 kural kitabı.
+DİKKAT:
+- Zemin Z1 (cancel_date, vat_minor, vat_detail) ve Z3 hazır sayılır. `fatura-1`, `go-sunucu` birleşince başlar (aynı defter dosyaları).
+- YIL DÖNÜMÜ (S-255-1): 'Aralık açık' = 31.12 kilitli değil VE Aralık'ın KDV mahsubu yapılmamış. Bu iki koşulun dört birleşiminde ne olduğu (ters kaydın günü / red cümlesi / nereye gidilecek) tablo olarak; yıl devredilmişse bugünkü 'geçen yıl kapalı' yolu ve Devri Yenile oturumu.
+- Çürütmenin 1.1 – 1.7'si ve 2. bölümü: STOKLU ALIŞ iptali (değerleme okumasının dar düzeltmesi mi, sayısıyla BİLİNEN SINIR mı — ikisini de yaz, birini öner; Gelir Tablosu aynı sürümde çıkıyor), iadeli ve çok oranlı faturada pay, aynı gün iptalde madde sırası, KDV'li banka masrafının ters kaydı, `INVOICE_SQL`'e sütun EKLENMEZ, 'Diğer Giderler' adı.
+- EDM (e-Belge) iptal yolları DEĞİŞMEZ: hangi adımda `cancel_date` yazıldığı ve yarıda kalan iptal ayrı satırda.
+- S-255-3: 'Sil' engelinin cümlesi ve nereye gidileceği; Silinenler'den dönüşte sütunların taşınması (TUZAK 5).
+SON YANITIN (en çok 25 satır): dosyaların yolu ve satır sayısı; iş emrine tasarımdan FARKLI giren her şey (tek satır, nedeniyle); bölünme ve dosya alanı; KULLANICIYA SORULMALI varsa tam metni; eksik kalan.

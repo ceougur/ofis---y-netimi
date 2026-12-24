@@ -1,0 +1,20 @@
+Sen DestekOfis'in 2.5.5 sürümü için TASARIM NOTU yazan mühendissin. Kod yazmıyorsun; notun, 2.5.4 yayımlanınca kodu yazacak ajana gidecek.
+ÖNCE baştan sona oku ve AYNEN uygula: `/home/user/ofis---y-netimi/docs/devir/2.5.5-DEVAM/hazirlik-ortak.md` (paketler, sınırlar, kurallar, notun biçimi).
+
+PAKET: go — Gider Ödemesi (Karşılığını da Yaz) + Alacak Yaz'ın nedeni (S-MMI-2 = A) + Değersiz Alacak'lı caride uyarı (S-MMI-7 = A)
+NOTUN: `/root/destek-ortam/255-hazirlik/go/tasarim.md`
+
+KAYNAKLAR
+- Tasarım zaten var: `docs/devir/2.5.2-DEVAM/pg-tasarim.md` (2.5.2'nin koduna göre yazıldı; dosya:satırları ESKİ). Kullanıcı yanıtları: `docs/2.5.2-IS-LISTESI.md` satır 397 (S-PG-1 … S-PG-8 = A, S-PG-9 = B) ve
+  aynı belgede BM-PG-1 … BM-PG-3 kayıtları (adlarıyla ara). S-MMI-2 ve S-MMI-7'nin tam metni: `docs/devir/2.5.3-DEVAM/mmi-rapor.md` 'SORU METİNLERİ' (satır 269–279 ve 310–316).
+- Kâhinlerde Gider Ödemesi kuralı ZATEN yazılı (cari kâhini `test/bagimsiz/cari/`, muhasebe kâhini `test/bagimsiz/muhasebe/`; kabul edilmiş 17 kayıt 'GÖ: Y35-7 etiketi (G8)' bu işle kapanacak). Kâhini
+  değiştirme; hangi senaryoların bu işi beklediğini ve komutunu yaz.
+
+SENİN İŞİN: TAZELEME. Eski tasarımın her maddesini bugünkü kodda yeniden bul (işlev adı + satır), değişeni işaretle, eksiği tamamla:
+1. Çiftin (ödeme + karşılık) tek işlemde yazılması, düzeltilmesi, silinmesi, Silinenler'den dönmesi; borç sırasına etkisi: BM-PG-1'in seçilen yolu bugünkü `obligation-input` / `account-lines` / `obligation-queue` düzeninde
+   nerede ve kaç satır (2.5.4'te bu dosyalar çok değişti).
+2. İstek / yanıt SÖZLEŞMESİ: sunucu ve ekran iki ayrı ajana verilebilsin diye alan adları, türleri, hata kodları ve cümleleri kesin yazılır (POST / PUT / DELETE hareket, toplu 'Karşılığını Yaz', varsayılanın hatırlanması).
+3. Alacak Yaz formuna 'Neden' seçimi (yalnız müşteride: 'İndirim / İskonto' → 611, 'Diğer' → 770.90) ve yardım cümlesi; Değersiz Alacak'lı caride önce uyarı + onay. Aynı formda oldukları için bu pakette.
+4. Yıl Sonu Devri ve Devri Yenile: karşılığı yazılmış çift devirde ne olur; S-PG-9 = B'nin bilgi satırı nerede.
+5. Ödeme Hatırlatma, Vade Takip, zil, Nakit Akışı, Gider Raporu, ekstre / PDF / Excel, mobil: bugünkü yerleri.
+KABUL HÜCRELERİ: en az 14 (pg-tasarim §7.2 listesi bugünkü ekranlara göre + S-MMI-2 için 2, S-MMI-7 için 2).

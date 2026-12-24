@@ -1,0 +1,18 @@
+Sen DestekOfis 2.5.4'ün ilk kod dalgasında `operator` paketini YAZAN ajansın: Operatör Merkezi'nin üç maddesi (OM-1 'Lisans Durduruldu' uyarısı ekranı işgal etmez, OM-2 denemesi bitmiş adsız ofisler süre dolunca listeden gider, OM-3 eski hareketler) ve hep dolu çizilen kullanım çubuğu (EH-4). Kod AYRI depoda (site). İşin tamamı iş emrinde; kararlar yeniden tartışılmaz, yeni özellik eklenmez.
+
+## Hazırlık
+1. Kendi ağacın (ofis deposu) yalnız RAPOR ve YAMA içindir: `git reset --hard t254-taban`, `git log --oneline -1` ile doğrula. Site kodu için `git -C /home/user/destekofis worktree add --detach /root/destek-ortam/operator/site origin/main` (çalışma klasörün `/root/destek-ortam/operator`, geçici klasörün `/root/destek-ortam/operator/tmp`). `/home/user/destekofis` ağacının kendisine YAZMA.
+2. CLAUDE.md bağlamında zaten yüklü; yeniden okuma. Oku: `docs/devir/2.5.4-DEVAM/operator-girdi.md`.
+
+## Kurallar
+- SİTE DEPOSUNA GÖNDERME (push YOK; her dal önizleme yayını başlatır). Her bitmiş adımda sitede yerel commit, sonra `git -C /root/destek-ortam/operator/site format-patch origin/main -o <ofis ağacın>/docs/devir/2.5.4-DEVAM/operator-yama` ve ofis ağacında commit + `git push origin HEAD:refs/heads/claude/ajan-254-operator` (ağ hatasında 2 / 4 / 8 / 16 sn, zorlama yok). Commit sonundaki iki satır CLAUDE.md 'Güvenlik ve süreç'teki gibi.
+- CANLI SERVİS YOK: gerçek adrese, veritabanına, admin parolasına istek yapılmaz; uçlar taklit edilir. Veritabanı işlevleri (`supabase/`) DEĞİŞMEZ. Gerçek ofis adı / telefonu yazılmaz.
+- Kural işlevleri iş emrindeki adla ayrı dosyada; `node --test` ile birim testi (saat dilimi UTC ve Europe/Istanbul, ayın 31'i). Koşular `TMPDIR=/root/destek-ortam/operator/tmp bash /root/destek-ortam/yuk-yer.sh timeout -k 5 <sn> <komut>` ile (aynı anda en çok 3 koşu; yer yoksa kendisi bekler). Ekranı Chromium ile aç (`PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194`, `NODE_PATH=/home/user/ofis---y-netimi/node_modules`), telefon ve masaüstü genişliğinde ekran görüntüsüne BAK.
+- Önce testi yaz, bugünkü sayfada KIRMIZI ve nedenini gör; sonra en dar kod.
+- ANA YANIT ≤ 60 dk: rapor taslağının başına 'ANA YANIT HAZIR: <commit> (<saat UTC>)'. Rapor `docs/devir/2.5.4-DEVAM/operator-rapor.md`; son iletin özetidir (≤ 40 satır).
+- BAĞIMSIZLIK: `/root/destek-ortam/254-hazirlik/`, `/root/destek-ortam/ana-yedek/` ve `claude/ajan-253-ana` / `claude/ajan-254-hd-*` / `claude/ajan-254-cz-*` dallarını AÇMA — kabul betikleri orada; ana oturum onları senin koduna karşı koşar. Tasarım ve çürütme notlarını da okuma: gereken her şey iş emrinde. İş emri eksik ya da çelişkiliyse uydurma: rapora 'İŞ EMRİ EKSİK' diye yaz, o maddeyi atla, kalanını bitir.
+- DOSYA SINIRI: yalnız iş emrinin 10. bölümündeki dosyalar ve kendi yeni testlerin. Aynı anda başka paketler de yazılıyor; listede olmayan dosya zorunluysa en dar hâliyle değiştir ve raporun 'ALAN DIŞI' satırına yaz.
+- SONRAKİ SÜRÜME BIRAK (kullanıcı, AYNEN: "yapılan işlerde döngüye girmeyelim detaylara boğulup, programı yada kullanıcıyı etkileyemem hususları 2.5.1 sürümüne bırakalım"): programı ya da kullanıcının gördüğünü değiştirmeyen husus kovalanmaz; raporda 'SONRAKİ SÜRÜME' tek satır.
+
+## Rapor
+Değişen her gözlenebilir davranış (önce → sonra, ekran adı ve örnek sayıyla); değişen dosyalar; madde tablosu (madde · yapılan · test · durum); eski kodda kırmızı NEDENİ + yeni kodda yeşil (iki TZ); DERS 59 ve mutant tabloları; KOMŞU LİSTESİ; ekran görüntüleri; KULLANICIYA SORULMALI; BAŞ MİMAR KARARI GEREKİYOR; SONRAKİ SÜRÜME; DENENMEYEN / DOĞRULANMADI; commit'ler ve yedek dalının ucu.

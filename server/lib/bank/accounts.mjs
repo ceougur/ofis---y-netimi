@@ -871,14 +871,17 @@ export function createBankAccounts({ store, bank, period, money, ledger, now = s
   function choices() {
     const rows = store.all("SELECT * FROM bank_accounts WHERE deleted_at IS NULL AND status = 'active' ORDER BY position, created_at");
     // v2.2.0 (İz 2.3): bağlı bankası ve son 4 hanesi kart seçicisinde ("Yapı Kredi · World (•••• 1234)"); işaretler Çek Hesabı ve senet önerisi için.
-    const accounts = rows.map(row => ({ id: row.id, code: row.code, label: labelOf(row), bankName: row.bank_name, name: row.name, kind: row.kind, kindLabel: ACCOUNT_KINDS[row.kind]?.label || row.kind, currency: row.currency, glSub: row.gl_sub, parentId: row.parent_id || "", cardLast4: row.card_last4 || "", useCard: Boolean(row.use_card), useCheque: Boolean(row.use_cheque), useNote: Boolean(row.use_note), usePos: Boolean(row.use_pos), openingDate: row.opening_date }));
+    const view = row => ({ id: row.id, code: row.code, label: labelOf(row), bankName: row.bank_name, name: row.name, kind: row.kind, kindLabel: ACCOUNT_KINDS[row.kind]?.label || row.kind, currency: row.currency, glSub: row.gl_sub, parentId: row.parent_id || "", cardLast4: row.card_last4 || "", useCard: Boolean(row.use_card), useCheque: Boolean(row.use_cheque), useNote: Boolean(row.use_note), usePos: Boolean(row.use_pos), openingDate: row.opening_date });
+    const accounts = rows.map(view);
+    // Pasife alınanlar yeni kayda önerilmez; düzeltme penceresi kaydın kendi hesabını gösterebilsin diye ayrı gelir (yoksa Kaydet kaydı başka hesaba geçiriyor ya da duruyordu).
+    const passive = store.all("SELECT * FROM bank_accounts WHERE deleted_at IS NULL AND status = 'passive' ORDER BY position, created_at").map(row => ({ ...view(row), passive: true }));
     const preferred = settings.read().account.defaultAccountId;
     const formOf = (filter, preferId = "") => {
       const ids = rows.filter(filter).map(row => row.id);
       const fallback = rows.find(row => filter(row) && row.kind === "demand")?.id || ids[0] || "";
       return { ids, single: ids.length === 1, required: ids.length > 0, defaultId: preferId && ids.includes(preferId) ? preferId : fallback };
     };
-    const posChoices = posService ? posService.choices() : { pos: [], form: { ids: [], single: false, required: false, defaultId: "" } };
+    const posChoices = posService ? posService.choices() : { pos: [], passive: [], form: { ids: [], single: false, required: false, defaultId: "" } };
     return {
       accounts,
       forms: {
@@ -892,6 +895,7 @@ export function createBankAccounts({ store, bank, period, money, ledger, now = s
       },
       // 2.2.0: POS seçicisi (taksit oranları; bakiye dönmez).
       pos: posChoices.pos,
+      passive: { accounts: passive, pos: posChoices.passive },
     };
   }
   // 2.2.0: POS servisi (routes/bank.mjs kurar): özetin POS Bekleyen'i ve seçicinin POS listesi.

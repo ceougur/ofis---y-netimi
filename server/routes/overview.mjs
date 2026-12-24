@@ -266,10 +266,9 @@ export function registerOverviewRoutes(router, { store, auth, audit, events, dat
     const list = ledgers.accounts.filter(account => (!type || account.type === type) && hit(account));
     const result = trialBalance(list, ledgers.lines, { ...range, includeIdle });
     let rows = result.rows;
-    // v2.0.24: "Geciken Taksiti Olan" (ekran bu seçeneği sunuyordu; sunucu yok sayıp bütün carileri listeliyordu). 2.5.0 Ç5-B: anlam (taksit) ve ad Rapor Merkezi'yle birlikte
-    // değişir (report-center.mjs SIDE_FILTER + hof-report-center.js; C5-ACILIS §0 "report-center satırı sonra") — kimliksiz iç çağıran TYK okumaz (accounts list()).
+    // v2.0.24: ekran bu seçeneği sunuyordu; sunucu yok sayıp bütün carileri listeliyordu. 2.5.4: "Gecikmiş Borcu Olanlar" — Cari ekranının süzgeciyle aynı cariler (withOverdue).
     if (side === "overdue") {
-      const late = new Set((accounts()?.list ? accounts().list({ id: "", role: "admin" }, { status: "all", balance: "overdue", limit: 1e9 }).accounts : []).map(account => account.id));
+      const late = new Set((accounts()?.list ? accounts().list({ id: "", role: "admin" }, { status: "all", balance: "overdue", limit: 1e9, withOverdue: true }).accounts : []).map(account => account.id));
       rows = rows.filter(row => late.has(row.id));
     } else if (side) rows = rows.filter(row => (side === "nonzero" ? row.side !== "zero" : row.side === side));
     rows.sort((a, b) => collator.compare(String(a.refNo || "~"), String(b.refNo || "~")) || collator.compare(a.name, b.name));
@@ -284,7 +283,7 @@ export function registerOverviewRoutes(router, { store, auth, audit, events, dat
   });
   // Durum (v2.0.10): muhasebe programlarındaki gibi yalın — Borçlu (cari bize borçlu) · Alacaklı (biz cariye borçluyuz).
   const sideText = value => (value > 0.005 ? "Borçlu" : value < -0.005 ? "Alacaklı" : "Kapalı");
-  const SIDE_FILTER = { debtor: "Borçlular", creditor: "Alacaklılar", nonzero: "Sadece bakiyesi olanlar", zero: "Bakiyesi sıfır", overdue: "Geciken taksiti olan" };
+  const SIDE_FILTER = { debtor: "Borçlular", creditor: "Alacaklılar", nonzero: "Sadece bakiyesi olanlar", zero: "Bakiyesi sıfır", overdue: "Gecikmiş borcu olanlar" };
   const mizanTable = data => ({
     headers: ["Cari No", "Cari", "Tür", "Devir", "Borç", "Alacak", "Bakiye", "Durum"],
     types: ["", "", "", "money", "money", "money", "money", ""],
@@ -386,7 +385,7 @@ export function registerOverviewRoutes(router, { store, auth, audit, events, dat
     // 2.5.2 KTB (d)(b) — TUR 11'in doğrulanmamış kabulü (devirli = devirsiz; S-D4A11-3 = A): devirli dosyada K'de açık kalan faturanın yeni yıldaki kalemi (lib/devir/open-items.mjs)
     // Cari görüntüleme yetkisi OLMAYAN kişinin projeksiyonunda devirsizdeki faturası gibi — vadesinde Satış / Alış faturası (giriş / çıkış). Önceden satış kalemi 'Faturasız Cari
     // Alacağı' sayılıyor, alış kalemi (tedarikçiye borç) projeksiyondan HİÇ çıkmıyordu. Yetkili kişide kalem cari kalemidir (Vade Takip'le aynı — değişmedi). Devirsiz dosyada liste boş.
-    const devirKalemleri = !seesAccounts && invoices()?.allEntryStates ? devirOpenInvoiceItems(store, day, { entryStates: () => invoices().allEntryStates() }) : [];
+    const devirKalemleri = !seesAccounts && invoices()?.allObligations ? devirOpenInvoiceItems(store, day, { obligations: () => invoices().allObligations(), withoutDoubtful: true }) : [];
     // 2.5.3 G1 madde 3 (B 212 (3) (c), BM-P3A-4; yalnız etiket): '(kalan)' eki devirsizdeki gibi belgenin ÖZGÜN tutarına göre (invoiceFlow: open < payable) — kalem yalnız devredilen açığı
     // taşır, özgün tutar P4b'nin arşiv okumasından (withOriginalPayables; arşiv yılı başına bir salt okunur açılış, öğe başına okuma yok). Tutar / gün / yön AYNEN; kalem yoksa arşive dokunulmaz.
     const devirInvoices = devirKalemleri.length ? withOriginalPayables(devirKalemleri, archiveYearsOf(companies, companyId)) : devirKalemleri;

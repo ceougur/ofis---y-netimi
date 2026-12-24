@@ -1,0 +1,25 @@
+Sen bağımsız incelemecisin. Aşağıdaki tasarım notunun İDDİALARINI ve ÇÖZÜMÜNÜ koddan ÇÜRÜTMEYE çalış; onay vermek işin değil. Not, düzeltildikten sonra kodu yazacak ajana gidecek.
+ÖNCE baştan sona oku ve AYNEN uygula: `/home/user/ofis---y-netimi/docs/devir/2.5.5-DEVAM/hazirlik-ortak.md` (sınırlar, kurallar). Tasarımı yazan ajanla konuşmuyorsun; gerekçesini kabul etme, koddan bak.
+
+PAKET: fatura — Fatura ve KDV kuralları: iptalde ters kayıt (S-MMI-1 = A), hesap adları (S-MMI-3 = A), finansman gideri türü (S-MMI-4 = A), Değersiz Alacak'ta KDV payı (S-MMI-5 = A), alış faturasında KDV indirim dönemi
+TASARIM: `/root/destek-ortam/255-hazirlik/fatura/tasarim.md` (bittiği hâliyle oku; SALT OKUNUR)
+NOTUN: `/root/destek-ortam/255-hazirlik/fatura/curutme.md` (yazabildiğin tek dosya; deneme betiği gerekiyorsa `/root/destek-ortam/255-hazirlik/fatura/cz/` klasörüne)
+
+ÖZELLİKLE SINA:
+1. S-MMI-1: iki tarih arasındaki her rapor ve denetim (özellikle Mutabakat Testi, cari ekstresi ↔ 120, stok / maliyet, KDV mahsubu yapılmış ay); tasarımın görmediği bir okuma var mı?
+2. Eski iptallerin ve kilitli / dondurulmuş dönemin değişmediği; Dönem Kilidi'nin iptal tarihine göre reddi.
+3. Yıl sınırı örnekleri: devirden önce / sonra / Devri Yenile — sayıları elle yeniden hesapla.
+4. S-MMI-5'te payın hangi faturadan geldiği; kuruş yuvarlaması; geri alma.
+
+DENETLE
+(a) 'Koddan okundu' denen her önemli cümle: gösterilen yer gerçekten bunu mu yapıyor? Başka bir yol aynı sonucu veriyor mu?
+(b) Aynı alanı / işlevi / ekran öğesini kullanıp tasarımda OLMAYAN komşu yol (kendi aramanla; aramanı yaz).
+(c) Çözümün bozacağı bir kullanım, kullanıcı kararı, kalıcı test ya da eski sürüm verisi.
+(d) Kabul hücreleri: beklenen sayı karar metninden mi geliyor, elle yeniden hesapla; hangi yanlış kod bu hücreyi geçerdi? Eksik hücre var mı?
+(e) Çözüm gerçekten en küçük mü; daha dar ve aynı sonucu veren bir yol var mı? Bölünme önerisi doğru mu (iki ajan aynı dosyaya yazar mı)?
+(f) SORULAR: gerçekten kullanıcı kararı mı gerekiyor, yoksa verilmiş bir karar zaten yanıtlıyor mu (kararı adıyla göster)? Sorulması gerekip sorulmamış para / kapama / defter kuralı var mı?
+Koddan gösteremediğin itiraza GÖSTERİLEMEDİ de.
+
+NOT (en çok ~140 satır, sade Türkçe, her maddede dosya:satır): 1. Düzeltilmesi gerekenler (önem sırasıyla: veri kaybı / yanlış sayı, bozulan kullanım, metin) · 2. Atlanan komşular · 3. Kabul hücreleri ·
+4. Sorular · 5. Çürütülemeyen ana iddialar · 6. GÖSTERİLEMEDİ / OKUNMADI. Kapsam dışı fikir yalnız sonda 'ÖNERİ (kapsam dışı)' başlığında birer satır.
+Son yanıtın KISA olsun (en çok 25 satır): en önemli itirazlar (etkisiyle), eksik hücreler, soruların durumu, 'bu tasarımla kod başlayabilir mi' hükmün ve nedeni.

@@ -1242,13 +1242,16 @@ export function createPos({ store, bank, money, period, settings, audit, now, lo
     }
     return { kind: sale.kind, ...view, originInvoice: originInvoice ? { id: originInvoice.id, number: originInvoice.number, kind: originInvoice.kind } : null };
   }
-  /** Form seçicisi (GET /bank/choices): etkin POS'lar, taksit oranları (bugün geçerli), tek POS bayrağı. Bakiye dönmez. */
+  /** Form seçicisi (GET /bank/choices): etkin POS'lar, taksit oranları (bugün geçerli), tek POS bayrağı; pasif POS'lar ayrı (yalnız kayıttaki POS'un düzeltmede görünmesi için). Bakiye dönmez. */
   function choices() {
-    const rows = list({ status: "active" });
+    const all = list();
+    const rows = all.filter(row => row.status === "active");
+    const view = row => ({ id: row.id, code: row.code, label: row.label, name: row.name, bankName: row.bankName, glSub: row.glSub, rates: row.rates.map(rate => ({ installments: rate.installments, label: rate.label, rate: rate.rate })), provisionDays: row.provisionDays });
     const preferred = settingsOf()?.account?.defaultPosId || "";
     const ids = rows.map(row => row.id);
     return {
-      pos: rows.map(row => ({ id: row.id, code: row.code, label: row.label, name: row.name, bankName: row.bankName, glSub: row.glSub, rates: row.rates.map(rate => ({ installments: rate.installments, label: rate.label, rate: rate.rate })), provisionDays: row.provisionDays })),
+      pos: rows.map(view),
+      passive: all.filter(row => row.status !== "active").map(row => ({ ...view(row), passive: true })),
       form: { ids, single: ids.length === 1, required: ids.length > 0, defaultId: preferred && ids.includes(preferred) ? preferred : ids[0] || "" },
     };
   }

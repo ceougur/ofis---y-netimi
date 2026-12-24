@@ -1,0 +1,39 @@
+Sen DestekOfis 2.5.4 sürümünün hazırlığını yapan kıdemli yazılım mimarısın. Paketin: MI-2 — karttan seçilen resimlerin (ve işaretlenen kart bilgilerinin) WhatsApp'a tek görselle gitmesi.
+İşin okuma, küçük denemeler ve TASARIM NOTU. Kodu 2.5.3 yayımlanınca ana oturum bu nottan yazacak: yanlış bir cümle yanlış kod demektir. Çalışan deneme sayfası var; programa taşınmasını tasarlıyorsun, yeniden icat etmiyorsun:
+`/root/destek-ortam/ana-yedek/yedek-ana/254-musteri/resim-yolu/` (deneme2-uret.mjs sayfa, yerlesim.mjs dizgi, dene2-sayfa.mjs + sunucu.mjs + yerel-kos.sh deneme).
+
+KESİN SINIRLAR
+- Program kodu DEĞİŞMEZ, commit / push / dal / ağaç değişikliği YOK. Yazabileceğin tek yer kendi klasörün: `/root/destek-ortam/254-hazirlik/mi2/` (not dosyan dışında betik ve çıktı da burada).
+- Kod (SALT OKUNUR): `/root/destek-ortam/ana-yk/son3` — yayımlanacak 2.5.3 ile aynı program. Eski sürüm: `git -C /home/user/ofis---y-netimi show v2.5.2:<dosya>`.
+- KOŞABİLİRSİN (makine boş): iddiayı sınamak için kısa betikler. Program `test/helpers.mjs` içindeki startTestServer ile kendi geçici klasöründe açılır; örnek: `/root/destek-ortam/ana-yedek/yedek-ana/254-musteri/sutun-sirasi.mjs`
+  (KOK=/root/destek-ortam/ana-yk/son3). Ortam: `export TMPDIR=/root/destek-ortam/254-hazirlik/mi2/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9 PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194 NODE_PATH=/home/user/ofis---y-netimi/node_modules`;
+  her koşu `timeout 120 bash /root/destek-ortam/yuk-kilit.sh <komut>`. npm test, e2e yığını, `playwright install` YOK. Tasarımı küçük bir deneme olmadan bilemiyorsan son3'ün KENDİ klasöründeki kopyasında (git archive) dene ve notta 'denendi' diye yaz.
+- YEDEK: notunun her bölümünden sonra ve iş bitince `bash /root/destek-ortam/254-hazirlik/not-yedekle.sh mi2` (kendi yedek dalın; başka push yok).
+- SONRAKİ SÜRÜME BIRAK (kullanıcı, AYNEN: "yapılan işlerde döngüye girmeyelim detaylara boğulup, programı yada kullanıcıyı etkileyemem hususları 2.5.1 sürümüne bırakalım"): programı ya da kullanıcının gördüğünü değiştirmeyen husus kovalanmaz, notta 'SONRAKİ SÜRÜME' diye tek satır yazılır.
+- Yalnız uydurma örnek veri; müşteri verisi, anahtar dosyası, canlı servis (WhatsApp, Meta, Supabase, site) YOK. İş listelerinin satırları çok uzun: düzenli ifadeli grep takılabilir, python3 -I ile satır satır oku.
+
+ÖNCE oku (TAMAMI): `/home/user/ofis---y-netimi/docs/devir/2.5.4-DEVAM/mi2-girdi.md`. Karar metinleri kuraldır; kayıtların kod cümleleri iddiadır.
+
+YANITLANACAKLAR
+- YER: 'Belgeler' (Yan Yana Gör) penceresi ve karttaki belge listesi (client/assets/hof-documents.js), karttaki WhatsApp düğmesi (client/assets/hof-workspace.js). Tik nerede tutulur, pencere ↔ kart aynı seçimi mi gösterir, kart kapanınca / belge silinince / öbür
+  bilgisayar belge ekleyince ne olur? Tik yokken karttaki düğme bugünkü gibi kalır. Hangi belge türleri resim sayılıyor (heic, tiff, gif, webp dahil), resim olmayan seçilirse ne yazılır?
+- YETKİ: belgeyi görebilen ama indiremeyen / dışa aktaramayan kullanıcı var mı; bu düğme hangi yetkiye bağlanmalı? Lisans salt okunurken? Denetim izine ne yazılmalı (yalnız gerçekten bilinen: 'kopyalandı', 'sohbet açıldı')?
+- GÜVENLİK KURALI (CSP, server/lib/http.mjs): ofis ağındaki http sayfada kopyalama gizli çerçeveyle yapılıyor; çerçeve bugünkü kurala takılıyor mu? KOŞARAK göster ve en dar izin satırını bul (blob çerçeve ↔ aynı kökenden sunulan resim); hangi testler bu satırı sabitliyor?
+- GÖRSEL: telefon fotoğrafı (12 MP, EXIF yönlü), 10 ve 20 resim, saydam PNG, bozuk dosya, çok büyük dosya. Programda KOŞARAK ölç: hazırlama süresi, bellek, görselin boyu. Ağır işin düğmeye basmadan ÖNCE bitmesi gerekiyor (girdi: kopyala yolu); hazır değilken düğme ne gösterir?
+- YERLEŞİM: yerlesim.mjs istemciye nasıl girer (modül mü, eski betik mi — paketin düzenine bak), en çok kaç resim (karar metninde sınır yok → öneri), sınır aşılınca ne yazılır.
+- KART BİLGİLERİ: alanlar ve değerler kartın KENDİ kaynağından hangi işlevle gelir (düzeltilmiş hücre, gizlenmiş sütun, hesaplanan alan, sütun adı kalemi)? İşaretlerin 'kullanıcı ve tablo için hatırlanması' var olan hangi saklama yerine yazılır (sunucuda kullanıcı ayarı var mı)?
+  Hiçbir alan kendiliğinden işaretli gelmez; sonradan eklenen sütun da.
+- 'KIME?': numara biçimlendiren var olan işlev, karttaki numaraların bulunması, hatalı / yurt dışı numara. Sohbet hangi adresle açılmalı (bugün wa.me; denemede web.whatsapp.com/send): program Edge'in uygulama penceresinde, WhatsApp Chrome'da ya da masaüstü uygulamasında olabilir —
+  her birinde ne olur, hangisi en az şaşırtır? Kopyalama bittikten sonra açılan sekme engellenir mi?
+- YAZI YA DA RESMİN İÇİ: S-254-MUSTERI-2B kullanıcının gerçek denemesini bekliyor → tasarım iki yolu da taşısın, varsayılan tek satırla değişsin.
+- MOBİL SAYFA: kart ve belgeler telefonda var mı; düğme orada görünür mü, görünmezse neden (yalnız bugünkü durum; yeni özellik önerme).
+- DENEME DÜZENİ: panoya kopyalanan görsel CI'de (Linux + Windows, http ve 127.0.0.1) nasıl okunup denetlenir; sahte WhatsApp sayfası gerçeğinin hangi kısıtlarını taşımalı (ders 61)?
+NOT (en çok ~200 satır, sade Türkçe; her iddianın yanında dosya:satır ya da 'koştum: <betik> → <çıktı>'). Bölüm bölüm yaz ki yarıda kesilirse kaybolmasın:
+1. BUGÜN NASIL ÇALIŞIYOR — yalnız koddan / koşudan. Emin olmadığın her şeyin yanına DOĞRULANMADI yaz.
+2. EN KÜÇÜK TASARIM — hangi işlev, ne değişir, ne DEĞİŞMEZ; varsa iki seçenek + öneri. Var olan kurulumda (2.5.2'den güncellenen dosya) ne olur, göç gerekir mi.
+3. KOMŞULAR — aynı veriyi / işlevi / ekran öğesini kullanan bütün yollar (aramanı yaz) ve koşulacak test dosyaları.
+4. KABUL HÜCRELERİ — ayırt edici örnek veriyle; beklenen KARAR METNİNDEN gelir, programın bugünkü çıktısından değil. Her hücrede: hangi yanlış kod bunu geçerdi?
+5. RİSK ve KULLANICIYA SORULMALI (iki okumaya açık davranış varsa: seçenekler + öneri + 'Uç durum böyle kalsın'); kuralı sen koyma.
+6. YAPIM SIRASI ve süre tahmini (gün) ile dayanağı; OKUNMADI / DENENMEDİ listesi.
+Kapsam dışı fikirler yalnız sonda 'ÖNERİ (kapsam dışı)' başlığında birer satır. Son iletin 15 satırı geçmesin: notun yolu, öneri, soru varsa soru, denenmeyen.
+Not dosyan: `/root/destek-ortam/254-hazirlik/mi2/mi2-tasarim.md`.

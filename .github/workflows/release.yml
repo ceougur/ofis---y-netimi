@@ -140,6 +140,17 @@ jobs:
       - run: npm run test:senaryo-banka-h1-253
       - run: npm run test:senaryo-g1-kart-253
       - run: npm run test:senaryo-msux-253
+      - run: npm run test:senaryo-ekran-254
+      - run: npm run test:senaryo-sutun-sirasi-254
+      - run: npm run test:senaryo-wa-resim-254
+      - run: npm run test:senaryo-devir-254
+      - run: npm run test:senaryo-kilit-bekleme-254
+      - run: npm run test:senaryo-devirwa-254
+      - run: npm run test:senaryo-odeme-hatirlatma-254
+      - run: npm run test:senaryo-iki-kart-devir-254
+      - run: npm run test:senaryo-dokunmadan-fatura
+      - run: npm run test:senaryo-dokunmadan-para
+      - run: npm run test:senaryo-dokunmadan-genel
       - run: npm run test:senaryo-ui251-gorunum
       - run: npm run test:senaryo-mi1-251
       - run: npm run test:senaryo-mi2-251

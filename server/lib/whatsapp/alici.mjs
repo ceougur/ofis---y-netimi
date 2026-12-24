@@ -2,21 +2,29 @@
 // okur: numara biçimi ve "Bu Ay / Geçen Ay / Son 3 Ay / Tüm Hareketler" dönemi (metin ile PDF aynı dönem). Kod routes/whatsapp.mjs'ten AYNEN taşındı.
 const pad = value => String(value).padStart(2, "0");
 
-// Telefon → wa.me biçimi (ülke kodlu, yalnız rakam). Türkiye cep: 05xx… / 5xx… / +90 5xx… → 905xxxxxxxxx.
+// 2.5.4 EH-3: numaranın başında "+" ya da "00" ve HEMEN ardından 1–9 varsa ülke koduyla yazılmıştır (+47 912…, 0047 912…). Öbek = artıdan sonraki bitişik rakamlar.
+const COUNTRY_CODED = /^[^\d+]*(?:\+|00)([1-9]\d*)/;
+
+// Telefon → wa.me biçimi (ülke kodlu, yalnız rakam). Türkiye cep: 05xx… / 5xx… / +90 5xx… → 905xxxxxxxxx. Ülke koduyla yazılmış numara rakamı rakamına.
 export function waNumber(phone) {
   // Hücrede birden çok numara olabilir ("0537… / 0532…"): ilki kullanılır.
-  let digits = (String(phone || "").split(/[,;/|\n]/).find(part => /\d/.test(part)) || "").replace(/\D/g, "");
+  const first = String(phone || "").split(/[,;/|\n]/).find(part => /\d/.test(part)) || "";
+  let digits = first.replace(/\D/g, "");
   if (!digits) return { wa: "", valid: false, reason: "Telefon yok" };
+  const coded = COUNTRY_CODED.exec(first);
   if (digits.startsWith("00")) digits = digits.slice(2);
-  // Başında 0 ya da 5 olan numara yurt içidir (hane sayısı yanlış olsa bile: "eksik" diye söylenir).
+  // Başında 0 ya da (ülke kodu yazılmamışsa) 5 olan numara yurt içidir (hane sayısı yanlış olsa bile: "eksik" diye söylenir).
   else if (digits.startsWith("0")) digits = `90${digits.slice(1)}`;
-  else if (digits.startsWith("5") && digits.length <= 11) digits = `90${digits}`;
+  else if (!coded && digits.startsWith("5") && digits.length <= 11) digits = `90${digits}`;
+  // 90'ı unutulmuş Türk cebi (+500 111 22 33): 5 ile başlayan tam on hane. İlk öbeği iki hane olan (+53 5001 1122) gerçekten ülke kodludur.
+  if (coded && digits.length === 10 && digits.startsWith("5") && coded[1].length !== 2) digits = `90${digits}`;
   if (digits.startsWith("90")) {
     if (digits.length !== 12) return { wa: digits, valid: false, reason: "Numara eksik ya da fazla haneli" };
     if (digits[2] !== "5") return { wa: digits, valid: false, reason: "Sabit hat (WhatsApp cep numarası değil)" };
     return { wa: digits, valid: true, reason: "" };
   }
-  return digits.length >= 11 && digits.length <= 15 ? { wa: digits, valid: true, reason: "" } : { wa: digits, valid: false, reason: "Numara biçimi tanınmadı" };
+  // Ülke kodu açıkça yazılmışsa en kısa numara sekiz hanedir; yazılmamışsa on bir haneden kısası tahmin edilmez.
+  return digits.length >= (coded ? 8 : 11) && digits.length <= 15 ? { wa: digits, valid: true, reason: "" } : { wa: digits, valid: false, reason: "Numara biçimi tanınmadı" };
 }
 
 /**

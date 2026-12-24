@@ -197,7 +197,7 @@ export function beklenmeyenHataIletisi({ is = "Devir ön izlemesi", veriDegismed
     baslik: "Hesap Tamamlanamadı",
     neOldu: `${is} hesaplanırken beklenmeyen bir sorun çıktı ve hesap tamamlanamadı`,
     neden: "Hesabın sonucu bilinmeden devir başlatılmaz",
-    neYapmali: ["Ön İzleme'yi yeniden başlatın", "Sorun sürerse Mutabakat Testi'ni çalıştırın ve sonucunu destek ekibine iletin"],
+    neYapmali: ["Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın", "Sorun sürerse Mutabakat Testi'ni çalıştırın ve sonucunu destek ekibine iletin"],
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: veriDegismedi ? "Verileriniz değişmedi" : "",
   });
@@ -212,7 +212,7 @@ export function onIzlemeReddiIletisi(code, { cutoff = "", today = "" } = {}) {
     case "DEVIR_K_GELECEK":
       return devirIletisi({ kod: code, baslik: "Yıl Henüz Bitmedi", neOldu: `Seçilen son işlem tarihi (${chosen}) bu yılın ya da gelecek bir yılın sonu${dayText(today) ? ` (bugün ${dayText(today)})` : ""}`, neden: "Devir yalnız bitmiş bir yıl için yapılır; yıl bitmeden devredilirse yılın kalan kayıtları yanlış yıla düşer", neYapmali: ["Geçmiş bir yılın 31 Aralık'ını seçin", "Bu yılı devretmek için yıl bittikten sonra yeniden deneyin"], nereye: DEVIR_TARGETS.yilSonuDevri, guvence: "Verileriniz değişmedi" });
     case "DEVIR_SECENEK":
-      return devirIletisi({ kod: code, baslik: "Cari Bakiye Tipi Seçilmedi", neOldu: "Cari Bakiye Tipi geçerli bir seçenek değil", neden: "Carilerin açılış satırları bu seçime göre hesaplanır", neYapmali: ["Borç ve Alacakları Aktar ya da Sadece Bakiyeyi Aktar'ı seçin", "Ön İzleme'yi yeniden başlatın"], nereye: DEVIR_TARGETS.yilSonuDevri, guvence: "Verileriniz değişmedi" });
+      return devirIletisi({ kod: code, baslik: "Cari Bakiye Tipi Seçilmedi", neOldu: "Cari Bakiye Tipi geçerli bir seçenek değil", neden: "Carilerin açılış satırları bu seçime göre hesaplanır", neYapmali: ["Borç ve Alacakları Aktar ya da Sadece Bakiyeyi Aktar'ı seçin", "Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın"], nereye: DEVIR_TARGETS.yilSonuDevri, guvence: "Verileriniz değişmedi" });
     default:
       return beklenmeyenHataIletisi();
   }
@@ -231,7 +231,7 @@ export function onIzlemeBayatIletisi({ onIzlemeAni = "" } = {}) {
     baslik: "Ön İzlemeden Sonra Kayıt Girildi",
     neOldu: `Onayladığınız ön izlemeden${at} sonra şirkette kayıt girildi ya da bir kayıt değişti`,
     neden: "Devir, onayladığınız ön izlemenin sayılarıyla yapılmalı; araya giren kayıt açılış bakiyelerini değiştirir, bu yüzden devir durdu",
-    neYapmali: ["Yıl Sonu Devri'nde Ön İzleme'yi yeniden başlatın", "Yeni ön izlemenin sayılarını ve Devir Raporu'nu inceleyin", "Sayılar doğruysa devri yeniden onaylayın"],
+    neYapmali: ["Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın", "Yeni ön izlemenin sayılarını ve Devir Raporu'nu inceleyin", "Sayılar doğruysa devri yeniden onaylayın"],
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: "Verileriniz değişmedi",
   });
@@ -251,7 +251,7 @@ const DEVIR_UYGULAMA_NEDENLERI = Object.freeze({
     baslik: "Önce Ön İzleme Gerekli",
     neOldu: "Devir, onaylanmış bir ön izleme olmadan başlatılmak istendi (ön izleme yok, bitmemiş ya da başka bir şirketin, tarihin veya Cari Bakiye Tipi'nin)",
     neden: "Devir yalnız incelediğiniz ön izlemenin sayılarıyla yapılır",
-    neYapmali: ["Yıl Sonu Devri'nde Ön İzleme'yi başlatın", "Ön izleme bitince sayıları ve Devir Raporu'nu inceleyin", "Aynı şirket, tarih ve Cari Bakiye Tipi ile devri yeniden onaylayın"],
+    neYapmali: ["Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın", "Ön izleme bitince sayıları ve Devir Raporu'nu inceleyin", "Aynı şirket, tarih ve Cari Bakiye Tipi ile devri yeniden onaylayın"],
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: "Verileriniz değişmedi",
   }),
@@ -259,7 +259,7 @@ const DEVIR_UYGULAMA_NEDENLERI = Object.freeze({
     baslik: "Ön Denetim Devri Durdurdu",
     neOldu: `Ön denetimde devri durduran ${countText(adet)} neden var (her biri aşağıda ayrıca yazılı)`,
     neden: "Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı",
-    neYapmali: ["Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın", "Ön İzleme'yi yeniden başlatın", "Durduran neden kalmayınca devri yeniden onaylayın"],
+    neYapmali: ["Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın", "Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın", "Durduran neden kalmayınca devri yeniden onaylayın"],
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: "Verileriniz değişmedi",
   }),
@@ -313,10 +313,10 @@ const DEVIR_UYGULAMA_NEDENLERI = Object.freeze({
           ? `${base}. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır`
           : base,
       neYapmali: liveRed
-        ? [`Mutabakat Testi'nde kırmızı maddeyi (${liveList}) açın ve gösterdiği kayıtları düzeltin`, "Mutabakat Testi'ni yeniden çalıştırın; kırmızı madde kalmasın", "Ön İzleme'yi yeniden başlatıp devri yeniden deneyin", "Mutabakat Testi yeşilken devir yine durursa Devir Raporu'nu (PDF) destek ekibine iletin"]
+        ? [`Mutabakat Testi'nde kırmızı maddeyi (${liveList}) açın ve gösterdiği kayıtları düzeltin`, "Mutabakat Testi'ni yeniden çalıştırın; kırmızı madde kalmasın", "Ön Denetim adımında Yeniden Denetle'ye basıp devri yeniden deneyin", "Mutabakat Testi yeşilken devir yine durursa Devir Raporu'nu (PDF) destek ekibine iletin"]
         : live
           ? ["Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur", "Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde"]
-          : ["Mutabakat Testi'ni çalıştırın; kırmızı madde varsa gösterdiği kayıtları düzeltin", "Ön İzleme'yi yeniden başlatıp devri yeniden deneyin", "Mutabakat Testi yeşilken devir yine durursa Devir Raporu'nu (PDF) destek ekibine iletin"],
+          : ["Mutabakat Testi'ni çalıştırın; kırmızı madde varsa gösterdiği kayıtları düzeltin", "Ön Denetim adımında Yeniden Denetle'ye basıp devri yeniden deneyin", "Mutabakat Testi yeşilken devir yine durursa Devir Raporu'nu (PDF) destek ekibine iletin"],
       nereye: liveRed || !live ? DEVIR_TARGETS.mutabakatTesti : DEVIR_TARGETS.devirRaporu,
       guvence: KOPYA_GUVENCE,
     };
@@ -349,7 +349,7 @@ const DEVIR_UYGULAMA_NEDENLERI = Object.freeze({
     baslik: "Açılış Kayıtları Yazılamadı",
     neOldu: "Yeni yılın açılış kayıtları kopyaya yazılırken bir kayıt programın kuralına uymadı",
     neden: "Eksik yazılan açılış yeni yılın bakiyelerini bozar; devir uygulanmadı",
-    neYapmali: ["Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın", "Ön İzleme'yi yeniden başlatın", "Sorun sürerse destek ekibine haber verin"],
+    neYapmali: ["Mutabakat Testi'ni çalıştırın; kırmızı madde kalmasın", "Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın", "Sorun sürerse destek ekibine haber verin"],
     nereye: DEVIR_TARGETS.mutabakatTesti,
     guvence: KOPYA_GUVENCE,
   }),
@@ -388,7 +388,7 @@ const DEVIR_TAKAS_NEDENLERI = Object.freeze({
     neYapmali: [
       "Banka › Hesaplar'da bu alt hesabın banka hesabını, kredi kartını ya da kredisini yeniden tanımlayıp bakiyeyi ona aktarın; bakiye artık geçerli değilse ödeme ya da kapatma kaydıyla sıfırlayıp hesabı kapatın",
       "Kayıtlar kilitli dönemdeyse önce Dönem Kilidi'ni bu kayıtların tarihinden önceye çekin",
-      "Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın",
+      "Ön Denetim adımında Yeniden Denetle'ye basın ve devri yeniden onaylayın",
     ],
     nereye: DEVIR_TARGETS.bankaHesaplari,
     guvence: "Verileriniz değişmedi",
@@ -427,7 +427,7 @@ const DEVIR_TAKAS_NEDENLERI = Object.freeze({
         ...(reasons.has("banka-fisi") ? ["Banka Fişi'nden yazılmış POS tahsilatı için: fişi ters kaydedip tahsilatı cari ekranından ya da faturadan POS ile yeniden girin (kayıt Dönem Kilidi altındaysa önce kilidi o günün öncesine çekin)"] : []),
         ...(stuck.length && late ? [`${stuck.join(", ").replace(/^./, letter => letter.toLocaleUpperCase("tr-TR"))} alınmış POS tahsilatını program bu sürümde yeni yıla taşıyamıyor ve bunu ekrandan giderecek bir yol yok; destek ekibine başvurun`] : []),
         ...(mismatch ? ["Mutabakat Testi'ni çalıştırın; POS hesabına elle yazılmış Banka Fişi satırı varsa ters kaydedip POS ekranından yeniden girin"] : []),
-        "Sonra Ön İzleme'yi yeniden başlatın ve devri yeniden onaylayın",
+        "Sonra Ön Denetim adımında Yeniden Denetle'ye basın ve devri yeniden onaylayın",
       ],
       nereye: DEVIR_TARGETS.pos,
       guvence: "Verileriniz değişmedi",
@@ -441,7 +441,7 @@ const DEVIR_TAKAS_NEDENLERI = Object.freeze({
       baslik: "Bekleyen Geri Yükleme Var",
       neOldu: `İlk şirkette (001) program yeniden başlayınca uygulanacak bir yedekten geri yükleme bekliyor${detail ? ` (${detail})` : ""}`,
       neden: "Devir de ilk şirketin dosyasını program yeniden başlarken değiştirir; ikisi birlikte hazırlanırsa biri öbürünü ezer, bu yüzden devir başlatılmadı",
-      neYapmali: ["Geri yüklemeyi istiyorsanız programı yeniden başlatın; istemiyorsanız Yönetim › Yedekler'de bekleyen geri yüklemeyi iptal edin", "Sonra Ön İzleme'yi yeniden başlatıp devri yeniden onaylayın"],
+      neYapmali: ["Geri yüklemeyi istiyorsanız programı yeniden başlatın; istemiyorsanız Yönetim › Yedekler'de bekleyen geri yüklemeyi iptal edin", "Sonra Ön Denetim adımında Yeniden Denetle'ye basıp devri yeniden onaylayın"],
       nereye: DEVIR_TARGETS.yedekler,
       guvence: "Verileriniz değişmedi",
     };
@@ -506,7 +506,7 @@ const DEVIR_TAKAS_NEDENLERI = Object.freeze({
     baslik: "Devir Program Açılırken Uygulanamadı",
     neOldu: `İlk şirketin (001) ${yil ? `${yil} yılı ` : ""}devri program açılırken uygulanamadı (devir yarıda kesilmiş, program o sırada güncelleniyor ya da hazırlanan dosya okunamıyor olabilir)`,
     neden: "Yarım devir uygulanmaz; arşiv kaydı geri alındı, şirket devirden önceki hâliyle açıldı",
-    neYapmali: ["Yıl Sonu Devri'nde Ön İzleme'yi yeniden başlatın", "Devri yeniden onaylayın"],
+    neYapmali: ["Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın", "Devri yeniden onaylayın"],
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: "Şirketin verisi devirden önceki hâlinde; arşiv dosyası silinmedi, kaldırılmış arşivlere taşındı",
   }),
@@ -720,6 +720,18 @@ const DEVIR_GERI_AL_NEDENLERI = Object.freeze({
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: GERI_AL_GUVENCE,
   }),
+  // 2.5.4 (3.4): sonuç ne kayıttan ne bellekten okunabildi — 'geri alındı' DENMEZ, nereden bakılacağı söylenir (güvence yazılmaz: şirketin hâli bilinmiyor).
+  "sonuc-okunamadi": ({ yil = "" } = {}) => {
+    const year = yearOf(yil);
+    return {
+      baslik: "Geri Almanın Sonucu Okunamadı",
+      neOldu: `${year ? `${year} yılının devrini` : "Devri"} geri alma işinin sonucu okunamadı (program yeniden başlamış olabilir)`,
+      neden: "Sonucu okunmadan devrin geri alındığı söylenemez",
+      neYapmali: [`Yıl Sonu Devri'nin Durum kutusunda ${year ? `${year} yılının` : "son devredilen yılın"} arşiv listesinde olup olmadığına bakın`, "Listede değilse devir geri alınmıştır; listedeyse devri geri almayı yeniden başlatın", "Emin olamazsanız destek ekibine haber verin"],
+      nereye: DEVIR_TARGETS.yilSonuDevri,
+      guvence: "",
+    };
+  },
   // Uyarı / bilgi (geri alma UYGULANDI).
   "yeniden-baslatma": ({ sirket = "", yil = "", istendi = false } = {}) => ({
     seviye: "uyarir",
@@ -769,15 +781,50 @@ export function devirGeriAlIletisi(kod, ayrinti = {}) {
 // ---------- 2.5.2 D4c TUR 2 — DEVRİ YENİLE (DEVİR NEDEN DURDU: dört alan; iç kod / İngilizce / ISO tarih yok) ----------
 const YENILE_GUVENCE = "Şirketin verisi ve arşivi değişmedi; düzeltme oturumunda yaptıklarınız uygulanmadı";
 const kalemNedeni = row => {
-  const ilk = (row.satirlar || [])[0];
+  // 2.5.4: iade faturasının ve çekin / senedin bağı tutarsızdır; tutarı olan kayıt varsa o yazılır, yoksa tutar yazılmaz ('kayıt 0,00 TL' bir şey söylemiyordu).
+  const satirlar = row.satirlar || [];
+  const ilk = satirlar.find(item => item.minor) || satirlar.find(item => item.tablo !== "invoices") || satirlar[0];
   // 2.5.2 D4c TUR 4 — İş 7 (BM-D5T3-1 (4)): kalem carinin adı ve belgenin numarasıyla başlar (aynı adlı iki cari belge no ile ayrışır); alanlar yoksa (eski iş kaydı) cümle AYNEN.
   const kim = [row.cariAd || "", row.belgeNo ? `${row.belgeNo} numaralı belge` : ""].filter(Boolean).join(", ");
-  const kayit = `${kim ? `${kim} — ` : ""}${ilk ? `${dayText(ilk.tarih) || "tarihsiz"} tarihli ${ilk.tablo === "invoice_offsets" ? "mahsup" : ilk.tur === "in" ? "tahsilat" : ilk.tur === "out" ? "ödeme" : "kayıt"} ${tlText(row.bagliMinor)}` : `bağlı kayıtlar ${tlText(row.bagliMinor)}`}`;
+  const ad = ilk && (ilk.tablo === "invoice_offsets" ? "mahsup" : ilk.tablo === "invoices" ? "iade faturası" : ilk.tablo === "cheque_events" ? "çek / senet" : ilk.tur === "in" ? "tahsilat" : ilk.tur === "out" ? "ödeme" : "kayıt");
+  const tutar = ["invoices", "cheque_events"].includes(ilk?.tablo) && !row.bagliMinor ? "" : ` ${tlText(row.bagliMinor)}`;
+  const kayit = `${kim ? `${kim} — ` : ""}${ilk ? `${dayText(ilk.tarih) || "tarihsiz"} tarihli ${ad}${tutar}` : `bağlı kayıtlar${tutar}`}`;
   if (row.neden === "kalem-yok") return `${kayit}: bağlı olduğu devir kalemi düzeltmeden sonra kalmıyor (önceki tutar ${tlText(row.eskiMinor || 0)})`;
   if (row.neden === "cari-degisti") return `${kayit}: bağlı olduğu devir kalemi düzeltmede başka bir cariye geçiyor`;
   return `${kayit}, düzeltilen kalem ${tlText(row.yeniMinor || 0)} (önceki ${tlText(row.eskiMinor || 0)})`;
 };
 const TASINAN = { evrak: "yeni yıla taşınan açık çek / senet", supheli: "yeni yıla taşınan şüpheli alacak", pos: "bankaya geçmemiş POS satışı", tablo: "yeni yılda da duran kayıt" };
+// 2.5.4 yenile (DEVİR NEDEN DURDU): durak kaydın adıyla, tutarıyla ve günüyle yazılır.
+const posSatislari = kalemler => {
+  const rows = kalemler.flatMap(row => row.satislar || []);
+  const adet = kalemler.reduce((sum, row) => sum + (row.satislar ? Number(row.adet) || 0 : 0), 0);
+  if (!rows.length) return "";
+  const list = rows.map(row => `${dayText(row.tarih)} tarihli ${tlText(row.minor)} POS satışı (${row.cari ? `cari “${row.cari}”, ` : ""}bankaya geçiş günü ${dayText(row.valor) || "belli değil"})`);
+  return `: ${listText(list)}${adet > rows.length ? ` ve ${countText(adet - rows.length)} satış daha` : ""}`;
+};
+const KART_ADI = { plans: "taksit kartı", accounts: "cari kartı", stock_items: "ürün kartı", bank_accounts: "banka hesabı" };
+const ikiYerdeAdlari = (adlar, adet) => {
+  if (!adlar.length) return "";
+  const names = adlar.map(row => `“${row.ad}” ${KART_ADI[row.tur] || "kartı"}${row.cari ? ` (cari “${row.cari}”)` : ""}`);
+  const rest = adet - adlar.length;
+  return rest > 0 ? `${names.join(", ")} ve ${countText(rest)} kart daha` : listText(names);
+};
+const kalkanTaksit = row => {
+  const kart = `“${row.kart}” taksit kartı${row.cari ? ` (cari “${row.cari}”)` : ""}`;
+  const bagli = (row.tahsilatlar || []).slice(0, 5).map(item => `${dayText(item.tarih)} günü ${tlText(item.minor)} ${item.evrak ? "çek / senet" : "tahsilat"}`);
+  const fazla = (row.tahsilatlar || []).length - bagli.length;
+  const ona = `yeni yılda ${listText(bagli)}${fazla > 0 ? ` ve ${countText(fazla)} tahsilat daha` : ""} bağlanmış`;
+  return row.kartKalkiyor ? `${kart} düzeltme oturumunda kaldırılıyor, ama bu karta ${ona}` : `${kart}: ${dayText(row.vade)} vadeli ${tlText(row.tutarMinor)} taksit düzeltme oturumunda kalkıyor, ama bu taksite ${ona}`;
+};
+// 2.5.4: yeni yılda iadesi olan ve düzeltme oturumunda iptal edilen / düzenlenen / miktarından çok iade edilen fatura.
+const miktarText = (miktar, birim) => `${QTY.format(Number(miktar) || 0)}${birim ? ` ${birim}` : ""}`;
+const iadeliFatura = ({ no, tarih, cari, neden, iadeler = [], asan }) => {
+  const fatura = `${dayText(tarih)} tarihli${no ? ` ${no} numaralı` : ""} fatura${cari ? ` (cari “${cari}”)` : ""}`;
+  const list = iadeler.slice(0, 5).map(row => `${dayText(row.tarih)} tarihli${row.no ? ` ${row.no} numaralı` : ""} iade (${miktarText(row.miktar, row.birim)}${row.ad ? ` “${row.ad}”` : ""})`);
+  const belgeler = `${listText(list)}${iadeler.length > list.length ? ` ve ${countText(iadeler.length - list.length)} iade daha` : ""}`;
+  if (!asan) return `${fatura} düzeltme oturumunda ${neden === "iptal" ? "iptal edilmiş" : "düzenlenmiş"}, ama bu faturanın yeni yılda iadesi var: ${belgeler}`;
+  return `${fatura}: ${asan.ad ? `“${asan.ad}” ` : ""}faturada ${miktarText(asan.faturada, asan.birim)}, önceki yılda iade edilen ${miktarText(asan.once, asan.birim)} (oturumda girdikleriniz dahil), yeni yılda iade edilen ${miktarText(asan.sonra, asan.birim)} — iadelerin toplamı faturayı aşıyor: ${belgeler}`;
+};
 const DEVIR_YENILE_NEDENLERI = Object.freeze({
   // 2.5.2 D4c TUR 3 (İş 1): 001'in Devri Yenile'si takasın 001 deseniyle (yeniden başlatmada uygulanır) — önceki "yenile-001" reddi kalktı.
   "bekleyen-hazirlik": () => ({
@@ -800,12 +847,13 @@ const DEVIR_YENILE_NEDENLERI = Object.freeze({
     guvence: "Program yeniden başlayana kadar şirketin dosyası yenilemeden önceki hâlinde; yenilemeden önce alınan yedek Yönetim › Yedekler › Devir Yedekleri'nde",
   }),
   // Durum yanıtı (Yıl Sonu Devri › Devri Yenile düğmesinin nedeni): 001'de yenileme / devir / geri alma hazırlandı, yeniden başlatma bekleniyor.
-  "yeniden-baslatma-bekliyor": ({ sirket = "" } = {}) => ({
+  // bekleyen (2.5.4): bekleyen işin türü — Devri Geri Al'da Devir Raporu yoktur; sonuç Yıl Sonu Devri'nin Durum kutusunda yazar.
+  "yeniden-baslatma-bekliyor": ({ sirket = "", bekleyen = "" } = {}) => ({
     seviye: "uyarir",
     baslik: "Program Yeniden Başlatılınca Uygulanacak",
     neOldu: `${sirket ? `“${sirket}” şirketinde` : "Bu şirkette"} hazırlanmış bir yıl sonu devri işlemi program yeniden başlatılınca uygulanacak`,
     neden: "İlk şirketin (001) dosyası yalnız program yeniden başlarken değiştirilebilir; o zamana kadar yeni bir devir işlemi başlatılamaz",
-    neYapmali: ["Programı yeniden başlatın", "Açılışta Yıl Sonu Devri'nde sonucu ve Devir Raporu'nu kontrol edin"],
+    neYapmali: ["Programı yeniden başlatın", bekleyen === "devri-geri-al" ? "Açılışta Yıl Sonu Devri'nde geri almanın sonucunu kontrol edin" : "Açılışta Yıl Sonu Devri'nde sonucu ve Devir Raporu'nu kontrol edin"],
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: "Şirketin dosyası program yeniden başlayana kadar değişmez",
   }),
@@ -914,13 +962,22 @@ const DEVIR_YENILE_NEDENLERI = Object.freeze({
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: "Verileriniz değişmedi",
   }),
-  "k-sonrasi": ({ tablolar = [], kesim = "" } = {}) => ({
+  "k-sonrasi": ({ tablolar = [], kayit = 0, kesim = "" } = {}) => ({
     baslik: "Düzeltme Yeni Yıla Dokunuyor",
-    neOldu: `Düzeltme oturumunda ${dayText(kesim) ? `${dayText(kesim)} tarihinden` : "kesim gününden"} sonra tarihli ${countText(tablolar.reduce((sum, row) => sum + (Number(row.adet) || 0), 0))} kayıt eklendi, değiştirildi ya da silindi`,
+    neOldu: `Düzeltme oturumunda ${dayText(kesim) ? `${dayText(kesim)} tarihinden` : "kesim gününden"} sonra tarihli ${countText(Number(kayit) || tablolar.reduce((sum, row) => sum + (Number(row.adet) || 0), 0))} kayıt eklendi, değiştirildi ya da silindi`,
     neden: "Devri Yenile yalnız devredilen yılı (kesim gününe kadar) düzeltir; yeni yılın kayıtları şirketin kendi ekranlarında düzeltilir",
     neYapmali: ["Oturumu Vazgeç ile kapatın", "Yeni yılın kayıtlarını şirketin olağan ekranlarında düzeltin", "Devredilen yılın düzeltmesi için Devri Yenile'yi yeniden başlatın"],
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: YENILE_GUVENCE,
+  }),
+  // 2.5.4 yenile: Bitir oturumda geriye alınan kilidi geri koyamadı → Bitir başlamadı (engel: Dönem Kilidi'nin kendi ret cümlesi).
+  "kilit-konamadi": ({ kilit = "", engel = "" } = {}) => ({
+    baslik: "Dönem Kilidi Geri Konamadı",
+    neOldu: `Düzeltme oturumunda geriye alınan Dönem Kilidi ${dayText(kilit) || "devirdeki"} gününe geri konamadı${engel ? `: ${String(engel).trim().replace(/\.$/, "")}` : ""}`,
+    neden: "Geçen yıl kilitli devredilmişti; kilit geri konmadan düzeltmeler uygulanmaz",
+    neYapmali: [`${OTURUMA_DON}; şeritteki Dönem Kilidi'nden kilidi elle geri koyun`, YENILE_BITIR_ADIMI, "Sorun sürerse oturumu Vazgeç ile kapatın ve bu iletiyi destek ekibine iletin"],
+    nereye: DEVIR_TARGETS.oturumKilidi,
+    guvence: YENILE_ACIK_GUVENCE,
   }),
   cakisma: ({ cakisma = [] } = {}) => ({
     baslik: "Yeni Yıldaki Bağlı Kayıt Çakışıyor",
@@ -932,18 +989,35 @@ const DEVIR_YENILE_NEDENLERI = Object.freeze({
   }),
   "tasinan-kalem": ({ kalemler = [] } = {}) => ({
     baslik: "Düzeltme Yeni Yıla Taşınan Kalemi Değiştiriyor",
-    neOldu: `Düzeltme ${listText([...new Set(kalemler.map(row => TASINAN[row.tur] || "yeni yıla taşınan kalem"))])} kümesini değiştiriyor`,
+    neOldu: `Düzeltme ${listText([...new Set(kalemler.map(row => TASINAN[row.tur] || "yeni yıla taşınan kalem"))])} kümesini değiştiriyor${posSatislari(kalemler)}`,
     neden: "Açık çek / senet, şüpheli alacak ve bekleyen POS satışı yeni yıl dosyasında da durur; bunların Aralık düzeltmesi bu sürümde Devri Yenile ile yapılamaz",
     neYapmali: ["Oturumu Vazgeç ile kapatın", "Bu düzeltmeyi yeni yılda ilgili ekrandan yapın ya da Devri Geri Al ile devri geri alıp Aralık'ı düzeltin"],
     nereye: DEVIR_TARGETS.yilSonuDevri,
     guvence: YENILE_GUVENCE,
   }),
-  "iki-yerde": ({ adet = 0 } = {}) => ({
+  "iki-yerde": ({ adet = 0, adlar = [] } = {}) => ({
     baslik: "Aynı Kayıt İki Yerde Değişti",
-    neOldu: `${countText(adet)} kart (cari, ürün, banka hesabı ya da taksit kartı) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş`,
+    neOldu: `${ikiYerdeAdlari(adlar, adet) || `${countText(adet)} kart (cari, ürün, banka hesabı ya da taksit kartı)`} hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş`,
     neden: "Hangi değişikliğin geçerli olacağı bilinmeden birleştirme yapılırsa biri sessizce kaybolurdu",
     neYapmali: ["Oturumda bu kartlara dokunmadan yalnız Aralık kayıtlarını düzeltin", "Kartın bilgisini yeni yılda düzeltin"],
     nereye: DEVIR_TARGETS.cari,
+    guvence: YENILE_GUVENCE,
+  }),
+  // 2.5.4 yenile (S-254-D2-1 = A): oturumdaki iade / iptal bir taksiti (ya da kartı) kaldırıyor, yeni yılda ona tahsilat bağlanmış.
+  "taksit-tahsilati": ({ taksitler = [], adet = 0 } = {}) => ({
+    baslik: "Kalkan Taksite Yeni Yılda Tahsilat Bağlı",
+    neOldu: taksitler.length ? `${taksitler.map(kalkanTaksit).join("; ")}${adet > taksitler.length ? `; ayrıca ${countText(adet - taksitler.length)} taksit daha` : ""}` : "Düzeltme oturumunda kalkan bir taksite yeni yılda tahsilat bağlanmış",
+    neden: "Taksit ya da kart kalkarsa ona bağlı tahsilat karşılıksız kalır; hangi taksiti kapatacağına program karar veremez",
+    neYapmali: ["Oturumda bu kartı küçülten düzeltmeyi (iade / iptal) yapmadan öbür Aralık kayıtlarını düzeltin", "Bu iadeyi ya da iptali yeni yılda girin"],
+    nereye: DEVIR_TARGETS.taksitler,
+    guvence: YENILE_GUVENCE,
+  }),
+  "iadeli-fatura": ({ faturalar = [], adet = 0 } = {}) => ({
+    baslik: "Yeni Yılda İadesi Olan Fatura Değişmiş",
+    neOldu: faturalar.length ? `${faturalar.map(iadeliFatura).join("; ")}${adet > faturalar.length ? `; ayrıca ${countText(adet - faturalar.length)} fatura daha` : ""}` : "Yeni yılda iadesi olan bir fatura düzeltme oturumunda değiştirilmiş",
+    neden: "İadesi olan fatura iptal edilir, düzenlenir ya da miktarından çok iade edilirse iade karşılıksız kalır; carinin bakiyesi ve stok yanlış olur. Program devredilmemiş yılda da buna izin vermez",
+    neYapmali: ["Fatura düzeltilecekse önce yeni yıldaki iadeyi iptal edin, sonra Devri Yenile'yi yeniden başlatın; yenileme bitince iadeyi yeniden girin", "Fatura düzeltilmeyecekse ona dokunmadan öbür Aralık kayıtlarını düzeltin"],
+    nereye: DEVIR_TARGETS.faturalar,
     guvence: YENILE_GUVENCE,
   }),
   "fis-ters": () => ({
@@ -1035,19 +1109,23 @@ const YENILE_TAKAS_GUVENCE = "Canlı veriniz ve arşiv değişmedi (yenilemeden 
 export const YENILE_BITIR_ADIMI = "Düzeltme oturumunda Bitir'e yeniden basın";
 const YENILE_OTURUMA_DON = Object.freeze({ ekran: "Yönetim › Yıl Sonu Devri › Düzeltme Oturumuna Dön", hedef: DEVIR_TARGETS.yilSonuDevri.hedef });
 const OTURUMA_DON = "Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin";
+// 2.5.4 yenile: iptal edilmiş fatura geri alınamaz → o durakta tek çıkış Vazgeç'tir (ileti yazar).
+const GERI_ALINAMIYORSA = "Değişiklik geri alınamıyorsa (ör. iptal edilmiş fatura) oturumu Vazgeç ile kapatıp Devri Yenile'yi yeniden başlatın";
 const VAZGEC_DESTEK = "Sorun sürerse oturumu Vazgeç ile kapatın ve bu iletiyi destek ekibine iletin";
 const YENILE_TAKAS_KODLARI = Object.freeze(["kilitli-dosya", "takas-kesildi", "bekleyen-hazirlik", "beklenmeyen"]);
 const YENILE_ACIK_ADIMLAR = Object.freeze({
-  "k-sonrasi": [`${OTURUMA_DON}; kesim gününden sonra tarihli eklediğiniz ya da değiştirdiğiniz kayıtları silin ya da eski hâline getirin`, "Yeni yılın kayıtlarını oturumu bitirdikten sonra şirketin olağan ekranlarında düzeltin", YENILE_BITIR_ADIMI, "Silinmiş bir kaydı geri getiremiyorsanız oturumu Vazgeç ile kapatıp Devri Yenile'yi yeniden başlatın"],
+  "k-sonrasi": [`${OTURUMA_DON}; kesim gününden sonra tarihli eklediğiniz ya da değiştirdiğiniz kayıtları silin ya da eski hâline getirin`, "Yeni yılın kayıtlarını oturumu bitirdikten sonra şirketin olağan ekranlarında düzeltin", YENILE_BITIR_ADIMI, "Silinmiş bir kaydı geri getiremiyorsanız ya da kaydı sildiğiniz hâlde bu ileti sürüyorsa (ters kaydedilmiş fiş, iptal edilmiş fatura) oturumu Vazgeç ile kapatıp Devri Yenile'yi yeniden başlatın"],
   cakisma: [`${OTURUMA_DON}; Aralık düzeltmesini bağlı tutarı karşılayacak biçimde yapın`, YENILE_BITIR_ADIMI, "Yeni yıldaki bağlı kaydı değiştirmeniz gerekiyorsa oturumu Vazgeç ile kapatın, yeni yılda bu kalemlere bağlı kayıtları düzeltin ve Devri Yenile'yi yeniden başlatın"],
-  "tasinan-kalem": [`${OTURUMA_DON}; yeni yıla taşınan kalemlere (açık çek / senet, şüpheli alacak, bekleyen POS satışı) yaptığınız değişikliği geri alın`, YENILE_BITIR_ADIMI, "Bu düzeltme gerekiyorsa oturumu Vazgeç ile kapatın ve düzeltmeyi yeni yılda ilgili ekrandan yapın ya da Devri Geri Al ile devri geri alıp Aralık'ı düzeltin"],
-  "iki-yerde": [`${OTURUMA_DON}; bu kartlara oturumda yaptığınız değişikliği geri alın ve yalnız Aralık kayıtlarını düzeltin`, YENILE_BITIR_ADIMI, "Kartın bilgisini oturumu bitirdikten sonra yeni yılda düzeltin"],
+  "tasinan-kalem": [`${OTURUMA_DON}; yeni yıla taşınan kalemlere (açık çek / senet, şüpheli alacak, bekleyen POS satışı) yaptığınız değişikliği geri alın`, YENILE_BITIR_ADIMI, "Bu düzeltme gerekiyorsa ya da geri alınamıyorsa (ör. bankaya geçiş fişi yazılmış POS satışı) oturumu Vazgeç ile kapatın ve düzeltmeyi yeni yılda ilgili ekrandan yapın ya da Devri Geri Al ile devri geri alıp Aralık'ı düzeltin"],
+  "iki-yerde": [`${OTURUMA_DON}; bu kartlara oturumda yaptığınız değişikliği (kart düzeltmesi, iade) geri alın ve yalnız Aralık kayıtlarını düzeltin`, YENILE_BITIR_ADIMI, "Kartın bilgisini ya da iadeyi oturumu bitirdikten sonra yeni yılda girin", GERI_ALINAMIYORSA],
+  "taksit-tahsilati": [`${OTURUMA_DON}; bu kartı küçülten düzeltmeyi (iade / iptal) geri alın`, YENILE_BITIR_ADIMI, "Düzeltmeyi oturum bittikten sonra yeni yılda girin", GERI_ALINAMIYORSA],
+  "iadeli-fatura": [`${OTURUMA_DON}; bu faturaya oturumda iade girdiyseniz o iadeyi iptal edin`, YENILE_BITIR_ADIMI, "Faturayı oturumda iptal ettiyseniz ya da düzenlediyseniz oturumu Vazgeç ile kapatın, Devri Yenile'yi yeniden başlatın ve bu faturaya dokunmadan öbür düzeltmeleri yapın", "Fatura mutlaka düzeltilecekse Devri Yenile'den önce yeni yıldaki iadeyi iptal edin; yenileme bitince iadeyi yeniden girin"],
   "fis-ters": ["Açılış fişinin ters kaydı yeni yılda duruyor; oturumu Vazgeç ile kapatın ve fişin ters kaydını Ana Defter'den kaldırın", "Sonra Devri Yenile'yi yeniden başlatıp düzeltmeleri yeniden girin"],
   mutabakat: [`${OTURUMA_DON}; oturumdaki düzeltmeleri gözden geçirin`, YENILE_BITIR_ADIMI, VAZGEC_DESTEK],
   "sema-farki": [YENILE_BITIR_ADIMI, VAZGEC_DESTEK],
   beklenmeyen: [YENILE_BITIR_ADIMI, VAZGEC_DESTEK],
 });
-const YENILE_ACIK_HEDEF = Object.freeze({ "k-sonrasi": YENILE_OTURUMA_DON, "tasinan-kalem": YENILE_OTURUMA_DON, "iki-yerde": YENILE_OTURUMA_DON, mutabakat: YENILE_OTURUMA_DON, "sema-farki": YENILE_OTURUMA_DON, beklenmeyen: YENILE_OTURUMA_DON });
+const YENILE_ACIK_HEDEF = Object.freeze({ "k-sonrasi": YENILE_OTURUMA_DON, "tasinan-kalem": YENILE_OTURUMA_DON, "iki-yerde": YENILE_OTURUMA_DON, "taksit-tahsilati": YENILE_OTURUMA_DON, "iadeli-fatura": YENILE_OTURUMA_DON, mutabakat: YENILE_OTURUMA_DON, "sema-farki": YENILE_OTURUMA_DON, beklenmeyen: YENILE_OTURUMA_DON });
 
 /**
  * Yenile'nin Bitir'i devrin iş parçacığında durdu (takas başlamadan) — oturum AÇIK. kod: devrin durma kodu (on-denetim, degismez, yenile-denetim, disk-dolu, yazim-reddedildi; öbürü

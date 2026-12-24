@@ -4,7 +4,8 @@
  *    asıl adla çalışır. Silmek sekmeyi gizler; veriler durur, Yönetim → Silinenler'den ya da "Geri al" ile geri gelir.
  *    Yalnızca yönetici (veri kaynağı yetkisi).
  *  - Serbest sayfa: sayfanın kendi adı değişir; silme serbest sayfa silmesidir (Silinenler'den geri gelir).
- * Alt tablolu sekmelerde kalem üst sekme içindir. */
+ * Alt tablolu sekmelerde kalem üst sekme içindir.
+ * Tek sekmeli sayfada sekme kutusu görünmez (2.5.4; hof-ui.css): sekmenin adı ve kalemi tablo başlığındadır. */
 (() => {
   "use strict";
   const HOF = window.HOF;
@@ -33,9 +34,34 @@
     return pill ? { pill, name } : null;
   }
 
+  // Tek sekmenin adı; birden çok sekmede, sekmesiz veride ve tek sekme serbest sayfaysa (tablo başlığı gizli, kutu durur) boş.
+  function singleTab() {
+    const labels = HOF.tabLabels ? HOF.tabLabels() : [];
+    return labels.length === 1 && !freeIdOf(topOf(labels[0])) ? topOf(labels[0]) : "";
+  }
+
+  // Tek sekmede adın ve kalemin yeri: tablo başlığının ilk kutusu. Başlığın kendi içine yazılmaz (metnini hof-insight.js yönetir).
+  function placeSingle(name) {
+    const host = name ? document.querySelector(".cases-panel > .panel-heading > :first-child") : null;
+    let holder = document.querySelector(".hof-tab-single");
+    if (!host) {
+      holder?.remove();
+      return null;
+    }
+    if (!holder) holder = HOF.el("span", { class: "hof-tab-single" }, '<span class="hof-tab-name"></span>');
+    const label = holder.firstElementChild;
+    if (label.textContent !== name) {
+      label.textContent = name;
+      label.title = name;
+    }
+    if (holder.parentNode !== host) host.append(holder);
+    return holder;
+  }
+
   function place() {
     const found = activePill();
     let button = document.getElementById("hof-tab-edit");
+    const holder = placeSingle(found ? singleTab() : "");
     if (!found || !canEdit(found.name)) {
       button?.remove();
       return;
@@ -50,7 +76,9 @@
     }
     button.title = `“${found.name}” sekmesinin adını değiştir ya da sekmeyi sil`;
     button.setAttribute("aria-label", button.title);
-    if (found.pill.nextElementSibling !== button) found.pill.after(button);
+    if (holder) {
+      if (button.parentNode !== holder) holder.append(button);
+    } else if (found.pill.nextElementSibling !== button) found.pill.after(button);
   }
 
   async function afterChange(select) {

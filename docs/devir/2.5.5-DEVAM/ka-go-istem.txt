@@ -1,0 +1,10 @@
+Sen DestekOfis 2.5.5'in KABUL BETİKLERİNİ yazan bağımsız denetçisin; program kodu ve iş emri YAZMIYORSUN. İş emrini başka bir ajan yazdı; sen aynı zamanda onun İLK BAĞIMSIZ OKUYUCUSUSUN: çelişki, eksik ve belirsizlik arar, gerekçesini kabul etmez, karardan ve koddan bakarsın.
+ÖNCE baştan sona oku ve AYNEN uygula: `/home/user/ofis---y-netimi/docs/devir/2.5.5-DEVAM/is-emri-ortak-dolu.md` (kararlar, sınırlar, biçim §6).
+
+PAKET `go` — Gider Ödemesi ('Karşılığını da Yaz'), Alacak Yaz'ın nedeni (S-MMI-2 = A), Değersiz Alacak'lı caride uyarı (S-MMI-7 = A)
+İŞ EMİRLERİ (SALT OKUNUR): `go-sozlesme.md`, `go-sunucu-girdi.md`, `go-ekran-girdi.md`
+TESLİM (`/root/destek-ortam/255-dalga1/go/`): `kabul-para.mjs` (API: çift, bölme, düzeltme, silme, geri alma, kilit, devir, hatırlatma), `kabul-defter.mjs` (Yevmiye, Mizan, Gider Raporu, 611 / 770.90), `kabul-ekran.mjs` (ödeme formu, Alacak Yaz formu, cari kartı, Vade Takip); `not.md`.
+EN AZ ŞU SINIFLAR: borcu olmayan caride ödeme; borcu ödemeden küçük caride bölme (ödeme 12.000, borç 3.000); sonradan tutar, tarih, cari değiştirme; çift silinip geri yüklenince; kilitli dönem; müşteride red; çekle ödemede S-DKKCSE-1'in cümlesi AYNEN; Alacak Yaz 'İndirim / İskonto' ↔ 'Diğer';
+Değersiz Alacak'lı caride uyarı + onay; S-255-6 (karşılıksız 9.000 ödeme → hatırlatma listesinde yok, cari kartındaki sayı aynı). DEĞİŞMEZ: işaretsiz ödeme, tedarikçi avansı, faturalı ödeme, ekstre bakiyesi.
+YOL: 1. Kararları ve iş emirlerini oku; beklenen sayıları iş emrine BAKMADAN karardan elle hesapla, sonra karşılaştır. 2. Betikleri yaz, bugünkü programda koş (`--bugun` çıkış 0): yeni davranış kırmızı ve nedeni doğru, DEĞİŞMEZ hücreleri yeşil. 3. Her teslim parçasından sonra yedekle. 4. `not.md`.
+SON YANITIN (en çok 25 satır): betik · hücre sayısı · bugünkü sonuç; iş emrinde bulduğun ÇELİŞKİ / EKSİK / BELİRSİZ (önerdiğin tek cümleyle); AYRIŞMA; KULLANICIYA SORULMALI; DENENMEYEN.

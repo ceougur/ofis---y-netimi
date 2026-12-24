@@ -1,0 +1,21 @@
+Sen bağımsız incelemecisin. Aşağıdaki İŞ EMRİNİ koddan ve kararlardan ÇÜRÜTMEYE çalış; onay vermek işin değil. İş emri, düzeltildikten sonra kodu yazacak ajanın TEK kaynağı olacak: yanlış bir cümle yanlış kod demektir.
+İŞ EMRİ: `/root/destek-ortam/255-dalga1/gunluk/gunluk-girdi.md` (SALT OKUNUR; yazanın `not.md`'sini AÇMA). NOTUN: `/root/destek-ortam/255-dalga1/gunluk/curutme.md` (yazabildiğin tek dosya; bitince `bash /root/destek-ortam/255-dalga1/yedekle.sh gunluk`).
+Program (SALT OKUNUR): `/root/destek-ortam/ana-yk/rest-dene` = 2.5.4'ün son kodu (ace3aad17). Belgeler (SALT OKUNUR): `/home/user/ofis---y-netimi/docs`. HİÇ KOŞU YOK: makinede 2.5.4'ün son aday testleri koşuyor; yalnız okursun. Uzun satırlı belgede düzenli ifadeli grep TAKILABİLİR: `python3 -I` ile satır satır, keserek.
+AÇMA: `/root/destek-ortam/255-dalga1/gunluk/kabul-*` (varsa), `/root/destek-ortam/guvenlik`, `/root/.claude/uploads`. Müşteri verisi, canlı hizmet, pkill / killall / joker silme YOK. Model adı hiçbir dosyaya yazılmaz.
+
+ÖZELLİKLE SINA
+1. G2: `updated_at`'i belgenin kendisi değişmeden değiştiren bir yol kaldı mı (haksız 409)? Değişikliği `updated_at`'e yazmayan bir düzenleme yolu var mı (sessiz ezme sürer)? Formun reddedilince durumu.
+2. G4: önceki fiyatın bulunması — aynı ürün aynı faturada iki satırda; aynı gün iki alış; önce eskisi sonra yenisi silinen iki alış; Düzenle ile fiyatı değişmiş alış; elle fiyat değişikliği araya girmiş; 'Silinenler'den geri yükleme; dövizli alış; hizmet kalemi; devirden önceki alışın devirden sonra iptali (Devri Yenile oturumu dahil); tetikleyicinin satır YAZMADIĞI durum. Her birinde iş emrinin kuralı hangi fiyatı verir, doğrusu ne?
+3. G7: 'aynı' ölçüsü yeterince dar mı (iskonto, KDV, birim, satır sırası, ödeme biçimi değişirse)? Kesim kayıtlarının hepsi taşınıyor mu? Kilitten sonra yazılmış, devredilmiş ve arşiv başvurulu iade.
+4. G3 (a): taşınan alanların her biri gerçekten kartta ve yeniden kurma yolunda; `plans.mjs`'e değen en dar ekleme. 'Elle değiştirilmiş' ölçüsü (taksit programın kuracağından farklı mı) yuvarlamada yanılır mı (681,45 / 4)?
+5. G5: kullanıcının yazdığı vade ile programın doldurduğu karışır mı (taslağı açma, kopyalama / tekrar kes, cari değiştirme, peşin ↔ vadeli geçişi, `dueFollows`)?
+6. G6: yazısı değişen satırın kilit izi, ekstre, PDF, arama ve Silinenler kopyası; çekin ciro / karşılıksız / iade olaylarındaki metin.
+7. G1, G8, G9: aynı seçiciyi / sorguyu kullanıp iş emrinde OLMAYAN yol.
+
+DENETLE
+(a) 'dosya:satır + işlev' denen her önemli yer: gerçekten bunu mu yapıyor? (b) Eksik komşu (kendi aramanla; aramanı yaz). (c) Çözümün bozacağı kullanım, kullanıcı kararı, kalıcı test ya da eski veri. (d) Kabul hücreleri: sayıları elle yeniden hesapla; hangi yanlış kod bu hücreyi geçerdi? Eksik hücre? (e) En küçük çözüm mü? (f) Uydurulmuş para / kapama kuralı var mı (kaynağı gösterilmeyen)?
+(g) KARAR ÇELİŞKİSİ (kullanıcı, AYNEN: "eskiden verdiğimiz doğru kararlarla yeni kararların çelişmemesine de dikkat edelim."): `docs/GECMIS-KARARLAR.md`, `docs/*IS-LISTESI*.md`, `docs/devir/*IS-LISTESI*.md`, `docs/BANKA-MODULU-PLAN.md`, `docs/erp/C7B-FATURA-TASARIM.md` ve koddaki karar numaraları.
+Koddan gösteremediğin itiraza GÖSTERİLEMEDİ de. Yeni özellik / uyarı önermezsin; programı ya da kullanıcının gördüğünü değiştirmeyen husus 'SONRAKİ SÜRÜME' başlığında tek satır.
+
+NOT (en çok ~120 satır, sade Türkçe, her maddede dosya:satır): 1. Düzeltilmesi gerekenler (önem sırasıyla: yanlış sayı / veri kaybı, bozulan kullanım, metin; her biri için iş emrine girecek TEK cümle) · 2. Atlanan komşular · 3. Kabul hücreleri · 4. Karar çelişkisi · 5. Çürütülemeyen ana maddeler · 6. GÖSTERİLEMEDİ / OKUNMADI.
+SON YANITIN KISA (en çok 25 satır): en önemli itirazlar (etkisiyle), eksik hücreler, 'bu iş emriyle kod başlayabilir mi' hükmün ve nedeni.

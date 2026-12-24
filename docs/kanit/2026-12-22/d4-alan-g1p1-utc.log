@@ -1,0 +1,1352 @@
+TAP version 13
+# (node:17846) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17846) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17846) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.4 D5 — kilitli iade, karttan tahsilat yapılmış olsa da en eski taksiti kapatır
+    # Subtest: (K1) karttan tahsilat yok
+    ok 1 - (K1) karttan tahsilat yok
+      ---
+      duration_ms: 1.24353
+      type: 'test'
+      ...
+    # Subtest: (K2) iade, sonra karttan 100
+    ok 2 - (K2) iade, sonra karttan 100
+      ---
+      duration_ms: 0.171416
+      type: 'test'
+      ...
+    # Subtest: (K3) iade, sonra karttan 1
+    ok 3 - (K3) iade, sonra karttan 1
+      ---
+      duration_ms: 0.09326
+      type: 'test'
+      ...
+    # Subtest: (K4) karttan 100 iadeden ÖNCE
+    ok 4 - (K4) karttan 100 iadeden ÖNCE
+      ---
+      duration_ms: 0.068606
+      type: 'test'
+      ...
+    # Subtest: (K5) iade, sonra kart seçilmeden 100
+    ok 5 - (K5) iade, sonra kart seçilmeden 100
+      ---
+      duration_ms: 0.058564
+      type: 'test'
+      ...
+    # Subtest: (K6) ayrıca Ocak faturası 900 (vade 20.01), karttan 100
+    ok 6 - (K6) ayrıca Ocak faturası 900 (vade 20.01), karttan 100
+      ---
+      duration_ms: 0.060968
+      type: 'test'
+      ...
+    # Subtest: (K7) ayrıca Ocak faturası 900 (vade 10.01), karttan 100
+    ok 7 - (K7) ayrıca Ocak faturası 900 (vade 10.01), karttan 100
+      ---
+      duration_ms: 0.158745
+      type: 'test'
+      ...
+    # Subtest: (K8) iade yok, karttan 100
+    ok 8 - (K8) iade yok, karttan 100
+      ---
+      duration_ms: 0.106386
+      type: 'test'
+      ...
+    1..8
+ok 1 - 2.5.4 D5 — kilitli iade, karttan tahsilat yapılmış olsa da en eski taksiti kapatır
+  ---
+  duration_ms: 5935.235992
+  type: 'suite'
+  ...
+# (node:17847) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17847) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 G1 madde 4 — kilitli döneme ait faturaya kilitten sonra yazılan iadenin kapattığı kısım kartta ayrı (S-K4B3-1 = C)
+    # Subtest: iade 300 → Tahsil Edilen 300 · İade ile Kapanan 300 · Kalan 300; taksit 2 'İade ile Kapandı'; Hareketler'de iade satırı; cari özeti ve liste aynı; bakiye AYNEN
+    ok 1 - iade 300 → Tahsil Edilen 300 · İade ile Kapanan 300 · Kalan 300; taksit 2 'İade ile Kapandı'; Hareketler'de iade satırı; cari özeti ve liste aynı; bakiye AYNEN
+      ---
+      duration_ms: 1341.926705
+      type: 'test'
+      ...
+    # {"pencere":{"toplam":90000,"tahsil":30000,"iade":30000,"kalan":30000,"geciken":0},"taksit":["1:30000/0/0/paid","2:0/30000/0/İade ile Kapandı","3:0/0/30000/open"],"iadeSatiri":["2027-01-10:2:30000:iade"],"hareket":["2026-12-10:in:30000"],"cariOzet":[30000,30000,30000],"liste":[30000,30000,30000],"bakiye":30000,"gecikmis":0,"taksittenKalan":30000,"kendi":[30000,30000],"kartDb":900}
+# (node:17847) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17847) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: iade 600 → Tahsil Edilen 300 · İade ile Kapanan 600 · Kalan 0; taksit 2 ve 3 'İade ile Kapandı'; iki iade satırı; bakiye 0
+    ok 2 - iade 600 → Tahsil Edilen 300 · İade ile Kapanan 600 · Kalan 0; taksit 2 ve 3 'İade ile Kapandı'; iki iade satırı; bakiye 0
+      ---
+      duration_ms: 1129.951785
+      type: 'test'
+      ...
+    # {"pencere":{"toplam":90000,"tahsil":30000,"iade":60000,"kalan":0,"geciken":0},"taksit":["1:30000/0/0/paid","2:0/30000/0/İade ile Kapandı","3:0/30000/0/İade ile Kapandı"],"iadeSatiri":["2027-01-10:2:30000:iade","2027-01-10:3:30000:iade"],"hareket":["2026-12-10:in:30000"],"cariOzet":[30000,60000,0],"liste":[30000,60000,0],"bakiye":0,"gecikmis":0,"taksittenKalan":0,"kendi":[30000,0],"kartDb":900}
+# (node:17847) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (B) kısmen: kart tahsilatı 450 + iade 300 → Tahsil Edilen 450 · İade ile Kapanan 300 · Kalan 150; taksit 2 parayla + iadeyle kapandı (durumu Ödendi — 'İade ile Kapandı' DEĞİL)
+    ok 3 - (B) kısmen: kart tahsilatı 450 + iade 300 → Tahsil Edilen 450 · İade ile Kapanan 300 · Kalan 150; taksit 2 parayla + iadeyle kapandı (durumu Ödendi — 'İade ile Kapandı' DEĞİL)
+      ---
+      duration_ms: 849.146888
+      type: 'test'
+      ...
+    # {"pencere":{"toplam":90000,"tahsil":45000,"iade":30000,"kalan":15000,"geciken":0},"taksit":["1:30000/0/0/paid","2:15000/15000/0/paid","3:0/15000/15000/open"],"iadeSatiri":["2027-01-10:2:15000:iade","2027-01-10:3:15000:iade"],"hareket":["2026-12-10:in:45000"],"cariOzet":[45000,30000,15000],"liste":[45000,30000,15000],"bakiye":15000,"gecikmis":0,"taksittenKalan":15000,"kendi":[45000,15000],"kartDb":900}
+# (node:17847) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (C) kart seçilmeden 100 (05.01) + iade 300: Tahsil Edilen 400 (yalnız para) · İade ile Kapanan 300 · Kalan 200 (= 900 − 300 − 100 − 300, AYNEN)
+    ok 4 - (C) kart seçilmeden 100 (05.01) + iade 300: Tahsil Edilen 400 (yalnız para) · İade ile Kapanan 300 · Kalan 200 (= 900 − 300 − 100 − 300, AYNEN)
+      ---
+      duration_ms: 782.136817
+      type: 'test'
+      ...
+    # {"pencere":{"toplam":90000,"tahsil":40000,"iade":30000,"kalan":20000,"geciken":0},"taksit":["1:30000/0/0/paid","2:0/30000/0/İade ile Kapandı","3:10000/0/20000/open"],"iadeSatiri":["2027-01-10:2:30000:iade"],"hareket":["2026-12-10:in:30000"],"cariOzet":[40000,30000,20000],"liste":[40000,30000,20000],"bakiye":20000,"gecikmis":0,"taksittenKalan":20000,"kendi":[30000,30000],"kartDb":900}
+    # Subtest: gerileme: kilitsiz iade 300 (kart küçülür) → İade ile Kapanan 0, iade satırı yok, 'İade ile Kapandı' yok
+    ok 5 - gerileme: kilitsiz iade 300 (kart küçülür) → İade ile Kapanan 0, iade satırı yok, 'İade ile Kapandı' yok
+      ---
+      duration_ms: 750.669789
+      type: 'test'
+      ...
+    # {"pencere":{"toplam":60000,"tahsil":30000,"iade":0,"kalan":30000,"geciken":0},"taksit":["1:30000/0/0/paid","2:0/0/30000/open"],"iadeSatiri":[],"hareket":["2026-12-10:in:30000"],"cariOzet":[30000,0,30000],"liste":[30000,0,30000],"bakiye":30000,"gecikmis":0,"taksittenKalan":30000,"kendi":[30000,30000],"kartDb":600}
+    1..5
+ok 2 - 2.5.3 G1 madde 4 — kilitli döneme ait faturaya kilitten sonra yazılan iadenin kapattığı kısım kartta ayrı (S-K4B3-1 = C)
+  ---
+  duration_ms: 4854.951948
+  type: 'suite'
+  ...
+# (node:18055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# G1-KALAN-YONETICI {"devirsiz":["G1K Müşteri A|2027-01-08|700|in|Satış faturası FIS2026000000001 (kalan)","G1K Müşteri B|2027-01-09|900|in|Satış faturası FIS2026000000002","G1K Tedarikçi C|2027-01-10|500|out|Alış faturası TED2026000000091 (kalan)"],"devirli":["G1K Müşteri A|2027-01-08|700|in|Satış faturası FIS2026000000001 (kalan)","G1K Müşteri B|2027-01-09|900|in|Satış faturası FIS2026000000002","G1K Tedarikçi C|2027-01-10|500|out|Alış faturası TED2026000000091 (kalan)"]}
+# Subtest: 2.5.3 G1 madde 3 — devirli devir fatura kaleminde '(kalan)' eki devirsizdeki gibi (B 212 (3) (c))
+    # Subtest: yönetici gözü Nakit Akış: devirli = devirsiz; A ve C '(kalan)', B eksiz
+    ok 1 - yönetici gözü Nakit Akış: devirli = devirsiz; A ve C '(kalan)', B eksiz
+      ---
+      duration_ms: 42.329592
+      type: 'test'
+      ...
+# G1-KALAN-VADE {"devirsiz":["G1K Müşteri A|2027-01-08|700|in|Satış faturası FIS2026000000001 (kalan)","G1K Müşteri B|2027-01-09|900|in|Satış faturası FIS2026000000002","G1K Tedarikçi C|2027-01-10|500|out|Alış faturası TED2026000000091 (kalan)"],"devirli":["G1K Müşteri A|2027-01-08|700|in|Satış faturası FIS2026000000001 (kalan)","G1K Müşteri B|2027-01-09|900|in|Satış faturası FIS2026000000002","G1K Tedarikçi C|2027-01-10|500|out|Alış faturası TED2026000000091 (kalan)"]}
+    # Subtest: Vade Takip (yönetici): devirli = devirsiz
+    ok 2 - Vade Takip (yönetici): devirli = devirsiz
+      ---
+      duration_ms: 31.390676
+      type: 'test'
+      ...
+# G1-KALAN-TAKVIM {"devirsiz":["G1K Müşteri A|2027-01-08|700|in|kalan","G1K Müşteri B|2027-01-09|900|in|tam","G1K Tedarikçi C|2027-01-10|500|out|kalan"],"devirli":["G1K Müşteri A|2027-01-08|700|in|kalan","G1K Müşteri B|2027-01-09|900|in|tam","G1K Tedarikçi C|2027-01-10|500|out|kalan"]}
+    # Subtest: takvim / zil kalemi: '(kalan)' bayrağı (partial) devirli = devirsiz; gün / tutar / yön aynen
+    ok 3 - takvim / zil kalemi: '(kalan)' bayrağı (partial) devirli = devirsiz; gün / tutar / yön aynen
+      ---
+      duration_ms: 23.158946
+      type: 'test'
+      ...
+# G1-KALAN-YETKISIZ {"devirsiz":["G1K Müşteri A|2027-01-08|700|in|Satış faturası FIS2026000000001 (kalan)","G1K Müşteri B|2027-01-09|900|in|Satış faturası FIS2026000000002","G1K Tedarikçi C|2027-01-10|500|out|Alış faturası TED2026000000091 (kalan)"],"devirli":["G1K Müşteri A|2027-01-08|700|in|Satış faturası FIS2026000000001 (kalan)","G1K Müşteri B|2027-01-09|900|in|Satış faturası FIS2026000000002","G1K Tedarikçi C|2027-01-10|500|out|Alış faturası TED2026000000091 (kalan)"]}
+    # Subtest: Cari görüntüleme yetkisi olmayan göz (Nakit Akış): devirli = devirsiz; A ve C '(kalan)', B eksiz
+    ok 4 - Cari görüntüleme yetkisi olmayan göz (Nakit Akış): devirli = devirsiz; A ve C '(kalan)', B eksiz
+      ---
+      duration_ms: 336.35079
+      type: 'test'
+      ...
+    1..4
+ok 3 - 2.5.3 G1 madde 3 — devirli devir fatura kaleminde '(kalan)' eki devirsizdeki gibi (B 212 (3) (c))
+  ---
+  duration_ms: 4848.87214
+  type: 'suite'
+  ...
+# (node:18083) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18083) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: G1 madde 6 — iadenin Kapatanlar verisinde boş taksit satırı yok (B 258)
+    # Subtest: iade 600 (kartın kalanının tamamı): iki satır 2. ve 3. taksit adıyla, toplam 600 AYNEN
+    ok 1 - iade 600 (kartın kalanının tamamı): iki satır 2. ve 3. taksit adıyla, toplam 600 AYNEN
+      ---
+      duration_ms: 1597.397696
+      type: 'test'
+      ...
+# (node:18083) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18083) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: iade 300: bir satır 2. taksit, toplam 300
+    ok 2 - iade 300: bir satır 2. taksit, toplam 300
+      ---
+      duration_ms: 1364.11726
+      type: 'test'
+      ...
+    1..2
+ok 4 - G1 madde 6 — iadenin Kapatanlar verisinde boş taksit satırı yok (B 258)
+  ---
+  duration_ms: 2962.420535
+  type: 'suite'
+  ...
+# (node:18083) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18083) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: G1 madde 7 — kilit kesimi notunun verisi: faturanın kart dışı kısmı (B 179)
+    # Subtest: kilit3-zincir (kilit 31.12): G3 'Selim' lockCutRest true; tamamı kapanmış 'Tülin' / 'Ferda' alan YOK — cari kartı ve fatura penceresi
+    ok 1 - kilit3-zincir (kilit 31.12): G3 'Selim' lockCutRest true; tamamı kapanmış 'Tülin' / 'Ferda' alan YOK — cari kartı ve fatura penceresi
+      ---
+      duration_ms: 1748.109859
+      type: 'test'
+      ...
+    1..1
+ok 5 - G1 madde 7 — kilit kesimi notunun verisi: faturanın kart dışı kısmı (B 179)
+  ---
+  duration_ms: 1748.291537
+  type: 'suite'
+  ...
+# (node:18083) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: G1b B1 — kilit kesimi notu kilit günündeki duruma göre (dk-g1 B1, B 179)
+    # Subtest: Selim: kart bugün TAMAMEN ödenince (600) de 'kart dışı kısmı' — cari kartı ve fatura penceresi; tutarlar AYNEN
+    ok 1 - Selim: kart bugün TAMAMEN ödenince (600) de 'kart dışı kısmı' — cari kartı ve fatura penceresi; tutarlar AYNEN
+      ---
+      duration_ms: 1452.951145
+      type: 'test'
+      ...
+# (node:18083) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18083) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: Selim: kısmi kart tahsilatı (200) — 'kart dışı kısmı' sürer
+    ok 2 - Selim: kısmi kart tahsilatı (200) — 'kart dışı kısmı' sürer
+      ---
+      duration_ms: 1751.332705
+      type: 'test'
+      ...
+# (node:18083) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: Kart Önce Ödenmiş: kart kilitten ÖNCE ödendi — kilit gününde faturanın tamamı kapalı → alan YOK (cümle AYNEN), kesilen 300
+    ok 3 - Kart Önce Ödenmiş: kart kilitten ÖNCE ödendi — kilit gününde faturanın tamamı kapalı → alan YOK (cümle AYNEN), kesilen 300
+      ---
+      duration_ms: 1037.189823
+      type: 'test'
+      ...
+    1..3
+ok 6 - G1b B1 — kilit kesimi notu kilit günündeki duruma göre (dk-g1 B1, B 179)
+  ---
+  duration_ms: 4241.972368
+  type: 'suite'
+  ...
+# (node:18624) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18624) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18624) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: G1 madde 1 — ayrı POS İadesi kaleminin cari kartındaki Kalan'ı (BM-KALEM-KALAN)
+    # Subtest: açık kalem (kilit 31.10): Kalan 100 = takvim; bakiye 100, gecikmiş 100
+    ok 1 - açık kalem (kilit 31.10): Kalan 100 = takvim; bakiye 100, gecikmiş 100
+      ---
+      duration_ms: 1308.219884
+      type: 'test'
+      ...
+# (node:18624) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18624) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18624) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kâhin d94 (kilit 31.10 → 03.10 → 31.10): Kalan 100; bakiye 100, gecikmiş 100
+    ok 2 - kâhin d94 (kilit 31.10 → 03.10 → 31.10): Kalan 100; bakiye 100, gecikmiş 100
+      ---
+      duration_ms: 1676.38578
+      type: 'test'
+      ...
+# (node:18624) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18624) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kâhin k41-07 (kilit 31.10 → 03.10 → 01.11): Kalan 100; bakiye 100, gecikmiş 100
+    ok 3 - kâhin k41-07 (kilit 31.10 → 03.10 → 01.11): Kalan 100; bakiye 100, gecikmiş 100
+      ---
+      duration_ms: 1561.608434
+      type: 'test'
+      ...
+# (node:18624) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kısmen kapanmış (08.11 bağsız 40): Kalan 60 (tutar 100 değil); bakiye 60
+    ok 4 - kısmen kapanmış (08.11 bağsız 40): Kalan 60 (tutar 100 değil); bakiye 60
+      ---
+      duration_ms: 866.866933
+      type: 'test'
+      ...
+# (node:18624) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18624) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kısmen kapanmış + vadesi ileride F3 300 (ikinci veri — ders 59): Kalan 60 (bakiye 360 değil)
+    ok 5 - kısmen kapanmış + vadesi ileride F3 300 (ikinci veri — ders 59): Kalan 60 (bakiye 360 değil)
+      ---
+      duration_ms: 954.132537
+      type: 'test'
+      ...
+# (node:18624) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kapanmış (08.11 bağsız 100): Kalan 0 ('Kapandı'); takvimde kalem yok; bakiye 0
+    ok 6 - kapanmış (08.11 bağsız 100): Kalan 0 ('Kapandı'); takvimde kalem yok; bakiye 0
+      ---
+      duration_ms: 1211.146772
+      type: 'test'
+      ...
+    # Subtest: kilitsiz (gerileme — S-SUR-1 = B): iade tahsilattan düşer, satır kalem değil → remaining alanı YOK; F2 100 açılır
+    ok 7 - kilitsiz (gerileme — S-SUR-1 = B): iade tahsilattan düşer, satır kalem değil → remaining alanı YOK; F2 100 açılır
+      ---
+      duration_ms: 748.915903
+      type: 'test'
+      ...
+    1..7
+ok 7 - G1 madde 1 — ayrı POS İadesi kaleminin cari kartındaki Kalan'ı (BM-KALEM-KALAN)
+  ---
+  duration_ms: 8328.625522
+  type: 'suite'
+  ...
+# (node:18770) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18770) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 G1 madde 5 — Tahsilat seçicisinin kalanı = sunucunun tahsilat sınırı (B 262)
+    # Subtest: (A) kendi kartı, kilitli iade 600 → collectLeft 0 (kart seçicide önerilmez), 0,01 → 409 plan-paid; gösterilen sayılar AYNEN
+    ok 1 - (A) kendi kartı, kilitli iade 600 → collectLeft 0 (kart seçicide önerilmez), 0,01 → 409 plan-paid; gösterilen sayılar AYNEN
+      ---
+      duration_ms: 1117.622801
+      type: 'test'
+      ...
+    # {"collectLeft":0,"secici":0,"gosterilen":[90000,90000,0],"ayrim":[30000,60000],"pencere":[0,0],"bakiye":0}
+    # +0,01 (0,01) → 409 {"ok":false,"error":"Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \\"Fazlasını Av
+# (node:18770) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (B) kendi kartı, kilitli iade 300 → collectLeft 300 = kart penceresinin kendi kalanı; 300,01 → 409 plan-overpay; 300 kabul
+    ok 2 - (B) kendi kartı, kilitli iade 300 → collectLeft 300 = kart penceresinin kendi kalanı; 300,01 → 409 plan-overpay; 300 kabul
+      ---
+      duration_ms: 1229.402027
+      type: 'test'
+      ...
+    # {"collectLeft":30000,"secici":30000,"gosterilen":[90000,60000,30000],"ayrim":[30000,30000],"pencere":[30000,30000],"bakiye":30000}
+    # +0,01 (300,01) → 409 {"ok":false,"error":"Tutar kartın kalanını aşıyor: kartın kendi tahsilatlarına göre kalan 300,00 TL, girilen 300,01 TL, fazlası 0,01 TL; yeni tahsilat yazılmaz. Kalan kadar yazın; fazlasını sonraki ka
+# (node:18770) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (B2) kendi kartı, kart seçilmeden 100 + kilitli iade 300 → collectLeft 300 (kartın kendi kalanı — S118 = B; kart seçilmeden alınan sayılmaz), gösterilen Kalan ondan küçük
+    ok 3 - (B2) kendi kartı, kart seçilmeden 100 + kilitli iade 300 → collectLeft 300 (kartın kendi kalanı — S118 = B; kart seçilmeden alınan sayılmaz), gösterilen Kalan ondan küçük
+      ---
+      duration_ms: 988.902855
+      type: 'test'
+      ...
+    # {"collectLeft":30000,"secici":30000,"gosterilen":[90000,70000,20000],"ayrim":[40000,30000],"pencere":[20000,30000],"bakiye":20000}
+    # +0,01 (300,01) → 409 {"ok":false,"error":"Tutar kartın kalanını aşıyor: kartın kendi tahsilatlarına göre kalan 300,00 TL, girilen 300,01 TL, fazlası 0,01 TL; yeni tahsilat yazılmaz. Kalan kadar yazın; fazlasını sonraki ka
+# (node:18770) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (C) Mevcut Borç kartı, kilitli iade 300 → collectLeft = görünen Kalan 600; 600,01 → 409; 600 kabul
+    ok 4 - (C) Mevcut Borç kartı, kilitli iade 300 → collectLeft = görünen Kalan 600; 600,01 → 409; 600 kabul
+      ---
+      duration_ms: 944.545721
+      type: 'test'
+      ...
+    # {"collectLeft":60000,"secici":60000,"gosterilen":[90000,30000,60000],"ayrim":[0,30000],"pencere":[60000,90000],"bakiye":60000}
+    # +0,01 (600,01) → 409 {"ok":false,"error":"Tutar kartın Kalan'ını aşıyor: kartın görünen Kalan'ı 600,00 TL (kilitli dönemdeki faturaya yazılan iade ve kart seçilmeden alınan tahsilatlar kartın taksitlerini kapattı), girile
+# (node:18770) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (D) Mevcut Borç kartı, kart seçilmeden 100 + kilitli iade 300 → collectLeft 500; 500,01 → 409; 500 kabul
+    ok 5 - (D) Mevcut Borç kartı, kart seçilmeden 100 + kilitli iade 300 → collectLeft 500; 500,01 → 409; 500 kabul
+      ---
+      duration_ms: 905.655326
+      type: 'test'
+      ...
+    # {"collectLeft":50000,"secici":50000,"gosterilen":[90000,40000,50000],"ayrim":[10000,30000],"pencere":[50000,90000],"bakiye":50000}
+    # +0,01 (500,01) → 409 {"ok":false,"error":"Tutar kartın Kalan'ını aşıyor: kartın görünen Kalan'ı 500,00 TL (kilitli dönemdeki faturaya yazılan iade ve kart seçilmeden alınan tahsilatlar kartın taksitlerini kapattı), girile
+    # Subtest: (E) gerileme: iadesiz kendi kartında alan yok (seçici kartın kendi kalanı 600); iadesiz Mevcut Borç kartında collectLeft = kendi kalanı 900
+    ok 6 - (E) gerileme: iadesiz kendi kartında alan yok (seçici kartın kendi kalanı 600); iadesiz Mevcut Borç kartında collectLeft = kendi kalanı 900
+      ---
+      duration_ms: 1508.796903
+      type: 'test'
+      ...
+    # {"collectLeft":"alan yok","secici":60000,"gosterilen":[90000,30000,60000],"ayrim":[30000,0],"pencere":[60000,60000],"bakiye":60000}
+    # +0,01 (600,01) → 409 {"ok":false,"error":"Tutar kartın kalanını aşıyor: kartın kendi tahsilatlarına göre kalan 600,00 TL, girilen 600,01 TL, fazlası 0,01 TL; yeni tahsilat yazılmaz. Kalan kadar yazın; fazlasını sonraki ka
+    # {"collectLeft":90000,"secici":90000,"gosterilen":[90000,0,90000],"ayrim":[0,0],"pencere":[90000,90000],"bakiye":90000}
+    # +0,01 (900,01) → 409 {"ok":false,"error":"Tutar kartın kalanını aşıyor: kartın kendi tahsilatlarına göre kalan 900,00 TL, girilen 900,01 TL, fazlası 0,01 TL; yeni tahsilat yazılmaz. Kalan kadar yazın; fazlasını sonraki ka
+    1..6
+ok 8 - 2.5.3 G1 madde 5 — Tahsilat seçicisinin kalanı = sunucunun tahsilat sınırı (B 262)
+  ---
+  duration_ms: 6696.243508
+  type: 'suite'
+  ...
+# (node:18770) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 G1b açık nokta (a) — kart penceresinin Tahsilat formu sunucunun sınırını okur (S118 = B; KS41-2 = B / KS42-1 = A)
+    # Subtest: (a1) kapsayan kart (tek taksit 900) + kilitli iade 300 → collectLeft 600 = cari kartınınki; öneri 600 (G1: 900), kapsama notu yok; 600,01 → 409, 600 kabul
+    ok 1 - (a1) kapsayan kart (tek taksit 900) + kilitli iade 300 → collectLeft 600 = cari kartınınki; öneri 600 (G1: 900), kapsama notu yok; 600,01 → 409, 600 kabul
+      ---
+      duration_ms: 992.992385
+      type: 'test'
+      ...
+    # {"f":{"alan":60000,"sinir":60000,"oneri":60000,"kapsamaNotu":false},"totals":{"total":900,"planned":900,"unplanned":0,"paidIn":0,"paidOut":0,"paid":0,"remaining":600,"ownPaid":0,"ownRemaining":900,"extra":0,"overdue":0,"overdueCount":0,"returned":300,"queueRemaining":600,"accountPaid":0,"overdueRest":0,"overdueExtras":[],"ownOverdue":0},"ownNext":{"id":"item-0691b963-8e13-4b8c-9f0e-8a585c1f1020","seq":1,"dueDate":"2027-02-01","remaining":900,"days":12,"state":"open","no":1}}
+# (node:18770) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (a2) kapsayan kart + kart seçilmeden 100 + kilitli iade 300 → collectLeft 500, öneri 500, kapsama notu yok
+    ok 2 - (a2) kapsayan kart + kart seçilmeden 100 + kilitli iade 300 → collectLeft 500, öneri 500, kapsama notu yok
+      ---
+      duration_ms: 772.292152
+      type: 'test'
+      ...
+    # {"alan":50000,"sinir":50000,"oneri":50000,"kapsamaNotu":false}
+# (node:18770) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (a3) kayıttaki Taksit Planı (aynı görünüm — S129 = A) aynı alanı taşır: collectLeft 600, öneri 600
+    ok 3 - (a3) kayıttaki Taksit Planı (aynı görünüm — S129 = A) aynı alanı taşır: collectLeft 600, öneri 600
+      ---
+      duration_ms: 762.498628
+      type: 'test'
+      ...
+    # {"alan":60000,"sinir":60000,"oneri":60000,"kapsamaNotu":false}
+# (node:18770) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18770) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (a4) gerileme: iadesiz kendi kartında kart penceresinde alan yok (öneri sıradaki taksit 300); iadesiz kapsayan kartta collectLeft = kendi kalanı 900
+    ok 4 - (a4) gerileme: iadesiz kendi kartında kart penceresinde alan yok (öneri sıradaki taksit 300); iadesiz kapsayan kartta collectLeft = kendi kalanı 900
+      ---
+      duration_ms: 1072.503362
+      type: 'test'
+      ...
+    # {"alan":"alan yok","sinir":60000,"oneri":30000,"kapsamaNotu":false}
+    # {"alan":90000,"sinir":90000,"oneri":90000,"kapsamaNotu":false}
+# (node:18770) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (a5) kendi kartı + kart seçilmeden 100 + kilitli iade 300 → kart penceresinde collectLeft 300 (sınır; gösterilen Kalan ondan küçük — kapsama notu carinin parasını söyler)
+    ok 5 - (a5) kendi kartı + kart seçilmeden 100 + kilitli iade 300 → kart penceresinde collectLeft 300 (sınır; gösterilen Kalan ondan küçük — kapsama notu carinin parasını söyler)
+      ---
+      duration_ms: 776.628799
+      type: 'test'
+      ...
+    # {"f":{"alan":30000,"sinir":30000,"oneri":30000,"kapsamaNotu":true},"remaining":200,"queueRemaining":200}
+    1..5
+ok 9 - 2.5.3 G1b açık nokta (a) — kart penceresinin Tahsilat formu sunucunun sınırını okur (S118 = B; KS41-2 = B / KS42-1 = A)
+  ---
+  duration_ms: 4377.537494
+  type: 'suite'
+  ...
+# (node:18877) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18877) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18877) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18877) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18877) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P1 — devirli dosyada kesim kaydı ve K8 (devirli = devirsiz)
+    # Subtest: (DV1) B 261 — K2: 10.12 kart tahsilatı 300, iade 300 (10.01): kartın kendi kalanı 300 → 600 TL 'plan-overpay', 300 TL kabul; sonra kart 900 / 900 / 0, bakiye 1.000 (devirli = devirsiz)
+    ok 1 - (DV1) B 261 — K2: 10.12 kart tahsilatı 300, iade 300 (10.01): kartın kendi kalanı 300 → 600 TL 'plan-overpay', 300 TL kabul; sonra kart 900 / 900 / 0, bakiye 1.000 (devirli = devirsiz)
+      ---
+      duration_ms: 4077.941152
+      type: 'test'
+      ...
+    # {"devirsiz":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":100000,"gecikmis":100000},"devirli":{"kart":[90000,90000,0],"acikTaksit":"","bakiye":100000,"gecikmis":100000},"sonuc":{"devirsiz":["plan-overpay","kabul"],"devirli":["plan-overpay","kabul"]}}
+    # G1 ayrım devirsiz [60000,30000,"2:30000"]
+# (node:18877) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (DV2) hayalet7 devirli: R1 10.01, R2 20.01, R1 iptal → R2 yazıldığı andaki taksitte (01.03); açık 01.02 + 01.04, 15.02 gecikmiş 1.300 (devirli = devirsiz)
+    ok 2 - (DV2) hayalet7 devirli: R1 10.01, R2 20.01, R1 iptal → R2 yazıldığı andaki taksitte (01.03); açık 01.02 + 01.04, 15.02 gecikmiş 1.300 (devirli = devirsiz)
+      ---
+      duration_ms: 3325.074693
+      type: 'test'
+      ...
+    # {"devirsiz":{"kart":[90000,30000,60000],"acikTaksit":"2027-02-01:30000 2027-04-01:30000","bakiye":160000,"gecikmis":130000},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-02-01:30000 2027-04-01:30000","bakiye":160000,"gecikmis":130000},"sonuc":{"devirsiz":{"r2":"2027-03-01:30000"},"devirli":{"r2":"2027-03-01:30000"}}}
+    # G1 ayrım devirsiz [0,30000,"2:30000"]
+# (node:18877) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18877) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (DV3) k41-02 SA devirli: kart tahsilatı 05.01 300, iade 10.01 (kayıt t2), tahsilat silinir → açık t1 + t3, 15.02 gecikmiş 1.300 (devirli = devirsiz)
+    ok 3 - (DV3) k41-02 SA devirli: kart tahsilatı 05.01 300, iade 10.01 (kayıt t2), tahsilat silinir → açık t1 + t3, 15.02 gecikmiş 1.300 (devirli = devirsiz)
+      ---
+      duration_ms: 3078.111823
+      type: 'test'
+      ...
+    # {"devirsiz":{"kart":[90000,30000,60000],"acikTaksit":"2027-02-01:30000 2027-04-01:30000","bakiye":160000,"gecikmis":130000},"devirli":{"kart":[90000,30000,60000],"acikTaksit":"2027-02-01:30000 2027-04-01:30000","bakiye":160000,"gecikmis":130000},"sonuc":{"devirsiz":{"r":"2027-03-01:30000"},"devirli":{"r":"2027-03-01:30000"}}}
+    # G1 ayrım devirsiz [0,30000,"2:30000"]
+    1..3
+ok 10 - 2.5.3 P1 — devirli dosyada kesim kaydı ve K8 (devirli = devirsiz)
+  ---
+  duration_ms: 10482.265555
+  type: 'suite'
+  ...
+# (node:19280) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19280) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P1 — göç 68: 2.5.2'nin işaretli iadelerinin kesim kaydı olay sırasından (F-5 = A; okunamayanda B + cümle)
+    # Subtest: (G1) hayalet7 v2.5.2'de (kilit dururken R1 iptal; 2.5.2 15.02 gecikmiş 1.000) → güncelleme: R2'nin kaydı t2, açık 01.02 + 01.04, gecikmiş 1.300
+    ok 1 - (G1) hayalet7 v2.5.2'de (kilit dururken R1 iptal; 2.5.2 15.02 gecikmiş 1.000) → güncelleme: R2'nin kaydı t2, açık 01.02 + 01.04, gecikmiş 1.300
+      ---
+      duration_ms: 1826.190732
+      type: 'test'
+      ...
+    # v2.5.2: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-03-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":160000,"gecikmis":100000}
+    # güncel: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-02-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":160000,"gecikmis":130000}
+# (node:19280) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19280) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19280) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (G2) hayalet7 v2.5.2'de kilit kaldırılmış (2.5.2 kartı en eski açıktan kesti) → güncelleme: kart kayıttan (t1 + t3 kalır), gecikmiş 1.300; 31.12 → 900
+    ok 2 - (G2) hayalet7 v2.5.2'de kilit kaldırılmış (2.5.2 kartı en eski açıktan kesti) → güncelleme: kart kayıttan (t1 + t3 kalır), gecikmiş 1.300; 31.12 → 900
+      ---
+      duration_ms: 1225.114977
+      type: 'test'
+      ...
+    # v2.5.2 kaldır: {"toplam":60000,"taksit":"2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-03-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":160000,"gecikmis":100000}
+    # güncel: {"toplam":60000,"taksit":"2027-02-01:30000 2027-04-01:30000","acikTaksit":"2027-02-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":160000,"gecikmis":130000}
+# (node:19280) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (G3) v2.5.2'de R1 yazılıp iptal edildi, SONRA R2 → güncelleme: R2'nin kaydı t1 (R1 o anda yürürlükte değildi), açık 01.03 + 01.04, gecikmiş 1.000
+    ok 3 - (G3) v2.5.2'de R1 yazılıp iptal edildi, SONRA R2 → güncelleme: R2'nin kaydı t1 (R1 o anda yürürlükte değildi), açık 01.03 + 01.04, gecikmiş 1.000
+      ---
+      duration_ms: 952.634748
+      type: 'test'
+      ...
+    # güncel: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-03-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":160000,"gecikmis":100000}
+# (node:19280) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (G4) k41-02 SA v2.5.2'de: kart tahsilatı 05.01, iade 10.01, tahsilat silindi → güncelleme: kayıt t2, açık t1 + t3, 02.02 gecikmiş 300
+    ok 4 - (G4) k41-02 SA v2.5.2'de: kart tahsilatı 05.01, iade 10.01, tahsilat silindi → güncelleme: kayıt t2, açık t1 + t3, 02.02 gecikmiş 300
+      ---
+      duration_ms: 898.722172
+      type: 'test'
+      ...
+    # güncel: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-02-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":60000,"gecikmis":30000}
+# (node:19280) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19280) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19280) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (G5) k41-03 KR v2.5.2'de: tahsilat t1, iade, kilit kaldır, tahsilat sil → güncelleme (kilitsiz): açık t1 + t3, gecikmiş 300; 31.12 → kart 900, açık t1 + t3
+    ok 5 - (G5) k41-03 KR v2.5.2'de: tahsilat t1, iade, kilit kaldır, tahsilat sil → güncelleme (kilitsiz): açık t1 + t3, gecikmiş 300; 31.12 → kart 900, açık t1 + t3
+      ---
+      duration_ms: 1219.003858
+      type: 'test'
+      ...
+    # güncel: {"toplam":60000,"taksit":"2027-02-01:30000 2027-04-01:30000","acikTaksit":"2027-02-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":60000,"gecikmis":30000}
+# (node:19280) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19280) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19280) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (G6) okunamayan dosya (iadenin yazılış kaydı işlem geçmişinde yok — geri yüklenmiş yedek): B — kayıt güncelleme anındaki dağıtımdan (t1), gecikmiş 1.000; Mutabakat Günlüğü'nde açık Türkçe cümle; bir kez
+    ok 6 - (G6) okunamayan dosya (iadenin yazılış kaydı işlem geçmişinde yok — geri yüklenmiş yedek): B — kayıt güncelleme anındaki dağıtımdan (t1), gecikmiş 1.000; Mutabakat Günlüğü'nde açık Türkçe cümle; bir kez
+      ---
+      duration_ms: 1304.001522
+      type: 'test'
+      ...
+    # güncel: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-03-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":160000,"gecikmis":100000}
+    # cümle: P1 Goc Okunamayan carisinin FIS2026000000002 numaralı 01.12.2026 tarihli satış faturasına 20.01.2027 günü yazılmış IAD2027000000002 numaralı iadenin kestiği taksitler 2.5.3 güncellemesinde işlem geçmişinden yeniden kurulamadı, çünkü iadenin ya da faturanın yazılış kaydı işlem geçmişinde yok (dosya eski bir yedekten geri yüklenmiş olabilir). İade güncelleme anında kapattığı taksitlerde (01.02.2027 vadeli 300,00 TL) bırakıldı. Taksit kartını açıp taksitleri denetleyin; iadenin başka bir taksiti kapatması gerekiyorsa iadeyi iptal edip yeniden yazın.
+# (node:19280) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (G7) v2.5.1 dosyası (işaretsiz iadeler): göç hiçbir şey yazmaz; sayılar 2.5.1'deki gibi (15.02 gecikmiş 1.300)
+    ok 7 - (G7) v2.5.1 dosyası (işaretsiz iadeler): göç hiçbir şey yazmaz; sayılar 2.5.1'deki gibi (15.02 gecikmiş 1.300)
+      ---
+      duration_ms: 1425.471504
+      type: 'test'
+      ...
+    # güncel: {"toplam":60000,"taksit":"2027-02-01:30000 2027-04-01:30000","acikTaksit":"2027-02-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":160000,"gecikmis":130000}
+# (node:19280) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19280) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (G8) karta dışarıdan para değen 2.5.2 dosyası (bağsız tahsilat 10.12 kartın t1'ini kapattı, D 11.12, kilit 31.12, iade 10.01 — kâhin k40-05 LK2) → güncelleme: B (2.5.2'nin gösterdiği t2), kart kalanı 300, gecikmiş 1.000 DEĞİŞMEZ; açık Türkçe cümle; bir kez
+    ok 8 - (G8) karta dışarıdan para değen 2.5.2 dosyası (bağsız tahsilat 10.12 kartın t1'ini kapattı, D 11.12, kilit 31.12, iade 10.01 — kâhin k40-05 LK2) → güncelleme: B (2.5.2'nin gösterdiği t2), kart kalanı 300, gecikmiş 1.000 DEĞİŞMEZ; açık Türkçe cümle; bir kez
+      ---
+      duration_ms: 1048.680401
+      type: 'test'
+      ...
+    # v2.5.2: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-04-01:30000","kalan":30000,"f":30000,"bakiye":130000,"gecikmis":100000}
+    # güncel: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-04-01:30000","kalan":30000,"f":30000,"bakiye":130000,"gecikmis":100000}
+    # cümle: P1f Goc Bagsiz carisinin FIS2026000000001 numaralı 01.12.2026 tarihli satış faturasına 10.01.2027 günü yazılmış IAD2027000000001 numaralı iadenin kestiği taksitler 2.5.3 güncellemesinde işlem geçmişinden yeniden kurulamadı, çünkü carinin bu taksit kartına bağlı olmayan bir ödemesi (kart seçilmeden alınan tahsilat, avans ya da mahsup) kartın taksitlerinden birini de kapatıyor; o ödemenin iadenin yazıldığı gün hangi taksiti kapattığı işlem geçmişinden okunamıyor. İade güncelleme anında kapattığı taksitlerde (01.03.2027 vadeli 300,00 TL) bırakıldı. Taksit kartını açıp taksitleri denetleyin; iadenin başka bir taksiti kapatması gerekiyorsa iadeyi iptal edip yeniden yazın.
+# (node:19280) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (G9) bağsız para karta DEĞMİYOR (vadesi önce gelen eski borç D 01.11'i kapattı) → güncelleme: olay sırası (aday kayıt olur), kayıt t1, gecikmiş 700; cümle YOK
+    ok 9 - (G9) bağsız para karta DEĞMİYOR (vadesi önce gelen eski borç D 01.11'i kapattı) → güncelleme: olay sırası (aday kayıt olur), kayıt t1, gecikmiş 700; cümle YOK
+      ---
+      duration_ms: 876.683461
+      type: 'test'
+      ...
+    # v2.5.2: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-03-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":130000,"gecikmis":70000}
+    # güncel: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-03-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":130000,"gecikmis":70000}
+# (node:19280) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19280) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (G10) kartın KENDİ tahsilatı (dışarıdan para değil) 10.12 + D 11.12 + R1 R2, R1 iptal → güncelleme: olay sırası (F-5 = A) R1 t2, R2 t3; 15.03 açık t2, gecikmiş 1.300 (2.5.2 1.000); cümle YOK
+    ok 10 - (G10) kartın KENDİ tahsilatı (dışarıdan para değil) 10.12 + D 11.12 + R1 R2, R1 iptal → güncelleme: olay sırası (F-5 = A) R1 t2, R2 t3; 15.03 açık t2, gecikmiş 1.300 (2.5.2 1.000); cümle YOK
+      ---
+      duration_ms: 911.564606
+      type: 'test'
+      ...
+    # v2.5.2: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-04-01:30000","kalan":30000,"f":30000,"bakiye":130000,"gecikmis":100000}
+    # güncel: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-03-01:30000","kalan":30000,"f":30000,"bakiye":130000,"gecikmis":130000}
+# (node:19280) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19280) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (G11) iki carinin iadesi B'ye düşer (ikisinde de bağsız para karta değiyor) → Mutabakat Günlüğü'nde HER İADE AYRI SATIR, cümle kesilmeden (kendi fatura / iade numarası, tarih ve 'ne yapmalı' kısmıyla); sayılar değişmez; bir kez
+    ok 11 - (G11) iki carinin iadesi B'ye düşer (ikisinde de bağsız para karta değiyor) → Mutabakat Günlüğü'nde HER İADE AYRI SATIR, cümle kesilmeden (kendi fatura / iade numarası, tarih ve 'ne yapmalı' kısmıyla); sayılar değişmez; bir kez
+      ---
+      duration_ms: 1027.068119
+      type: 'test'
+      ...
+    # v2.5.2: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-04-01:30000","kalan":30000,"f":30000,"bakiye":130000,"gecikmis":100000}
+    # v2.5.2: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-04-01:30000","kalan":30000,"f":30000,"bakiye":130000,"gecikmis":100000}
+    # güncel: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-04-01:30000","kalan":30000,"f":30000,"bakiye":130000,"gecikmis":100000}
+    # güncel: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-04-01:30000","kalan":30000,"f":30000,"bakiye":130000,"gecikmis":100000}
+    # cümleler: P1f Goc Iki A carisinin FIS2026000000001 numaralı 01.12.2026 tarihli satış faturasına 10.01.2027 günü yazılmış IAD2027000000001 numaralı iadenin kestiği taksitler 2.5.3 güncellemesinde işlem geçmişinden yeniden kurulamadı, çünkü carinin bu taksit kartına bağlı olmayan bir ödemesi (kart seçilmeden alınan tahsilat, avans ya da mahsup) kartın taksitlerinden birini de kapatıyor; o ödemenin iadenin yazıldığı gün hangi taksiti kapattığı işlem geçmişinden okunamıyor. İade güncelleme anında kapattığı taksitlerde (01.03.2027 vadeli 300,00 TL) bırakıldı. Taksit kartını açıp taksitleri denetleyin; iadenin başka bir taksiti kapatması gerekiyorsa iadeyi iptal edip yeniden yazın. | P1f Goc Iki B carisinin FIS2026000000002 numaralı 01.12.2026 tarihli satış faturasına 12.01.2027 günü yazılmış IAD2027000000002 numaralı iadenin kestiği taksitler 2.5.3 güncellemesinde işlem geçmişinden yeniden kurulamadı, çünkü carinin bu taksit kartına bağlı olmayan bir ödemesi (kart seçilmeden alınan tahsilat, avans ya da mahsup) kartın taksitlerinden birini de kapatıyor; o ödemenin iadenin yazıldığı gün hangi taksiti kapattığı işlem geçmişinden okunamıyor. İade güncelleme anında kapattığı taksitlerde (01.03.2027 vadeli 300,00 TL) bırakıldı. Taksit kartını açıp taksitleri denetleyin; iadenin başka bir taksiti kapatması gerekiyorsa iadeyi iptal edip yeniden yazın.
+# (node:19280) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (G12) taksit kartı OLMAYAN faturaya kilit altında yazılmış 2.5.2 iadesi (2.5.2 onu da işaretler) → güncelleme: göç ve açılış iadenin ödeme alanına hiçbir şey yazmaz, bakiye 600 DEĞİŞMEZ; Mutabakat Günlüğü'nde cümle YOK (S-P1F-KARTSIZ = A)
+    ok 12 - (G12) taksit kartı OLMAYAN faturaya kilit altında yazılmış 2.5.2 iadesi (2.5.2 onu da işaretler) → güncelleme: göç ve açılış iadenin ödeme alanına hiçbir şey yazmaz, bakiye 600 DEĞİŞMEZ; Mutabakat Günlüğü'nde cümle YOK (S-P1F-KARTSIZ = A)
+      ---
+      duration_ms: 878.308623
+      type: 'test'
+      ...
+    # güncel ödeme: {"cash":[],"cheques":[],"endorse":[],"mode":"offset","installments":null,"rest":300,"lockAwareReturn":true}
+    # cümle: 
+# (node:19280) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (G13) faturası dosyada OLMAYAN işaretli 2.5.2 iadesi (devirle arşive taşınmışın benzetimi: iadenin fatura bağı dosyada olmayan bir faturayı gösterir) → güncelleme: 'fatura bu dosyada yok' cümlesi AYNEN, bir kez
+    ok 13 - (G13) faturası dosyada OLMAYAN işaretli 2.5.2 iadesi (devirle arşive taşınmışın benzetimi: iadenin fatura bağı dosyada olmayan bir faturayı gösterir) → güncelleme: 'fatura bu dosyada yok' cümlesi AYNEN, bir kez
+      ---
+      duration_ms: 1096.699143
+      type: 'test'
+      ...
+    # cümle: bir satış faturasına 10.01.2027 günü yazılmış IAD2027000000001 numaralı iadenin kestiği taksitler 2.5.3 güncellemesinde işlem geçmişinden yeniden kurulamadı, çünkü iadenin bağlı olduğu satış faturası bu dosyada yok (devirle arşive taşınmış olabilir). İade bugünkü gibi kartın en eski açık taksitine dağılmaya devam eder. Taksit kartını açıp taksitleri denetleyin; iadenin başka bir taksiti kapatması gerekiyorsa iadeyi iptal edip yeniden yazın.
+    1..13
+ok 11 - 2.5.3 P1 — göç 68: 2.5.2'nin işaretli iadelerinin kesim kaydı olay sırasından (F-5 = A; okunamayanda B + cümle)
+  ---
+  duration_ms: 14692.063551
+  type: 'suite'
+  ...
+# (node:19401) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19401) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19401) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P1 — iade yazıldığı anda kestiği taksitleri tutar (S-DKUD4586E-1 öneri A, S-FARK251-1 = B)
+    # Subtest: (H1) hayalet7 kilit hiç değişmeden: R1 iptal → kalan R2 yazıldığı andaki taksitte (01.03) kalır; 15.02 gecikmiş 1.300; kaldır → kart kayıttan küçülür; 31.12 → geri; kayıt hiç değişmez
+    ok 1 - (H1) hayalet7 kilit hiç değişmeden: R1 iptal → kalan R2 yazıldığı andaki taksitte (01.03) kalır; 15.02 gecikmiş 1.300; kaldır → kart kayıttan küçülür; 31.12 → geri; kayıt hiç değişmez
+      ---
+      duration_ms: 1471.144988
+      type: 'test'
+      ...
+    # R1 iptal: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-02-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":160000,"gecikmis":130000}
+    # kaldır: {"toplam":60000,"taksit":"2027-02-01:30000 2027-04-01:30000","acikTaksit":"2027-02-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":160000,"gecikmis":130000}
+    # 31.12: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-02-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":160000,"gecikmis":130000}
+# (node:19401) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19401) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (H2) hayalet7 kaldır → R1 iptal → 31.12 → kaldır: her adımda açık 01.02 + 01.04 ve 15.02 gecikmiş 1.300 (2.5.1 ile aynı); kapat → aç aynı
+    ok 2 - (H2) hayalet7 kaldır → R1 iptal → 31.12 → kaldır: her adımda açık 01.02 + 01.04 ve 15.02 gecikmiş 1.300 (2.5.1 ile aynı); kapat → aç aynı
+      ---
+      duration_ms: 1297.787103
+      type: 'test'
+      ...
+    # kaldır → R1 iptal: {"toplam":60000,"taksit":"2027-02-01:30000 2027-04-01:30000","acikTaksit":"2027-02-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":160000,"gecikmis":130000}
+    # → 31.12: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-02-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":160000,"gecikmis":130000}
+    # → kaldır: {"toplam":60000,"taksit":"2027-02-01:30000 2027-04-01:30000","acikTaksit":"2027-02-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":160000,"gecikmis":130000}
+# (node:19401) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19401) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (H3) k41-02: kart tahsilatı silinir — SA (tahsilat iadeden önce: kayıt t2, silince t1 açık, 02.02 gecikmiş 300), SB (sonra: kayıt t1), SC (kayıtlı iade tahsilattan önce)
+    ok 3 - (H3) k41-02: kart tahsilatı silinir — SA (tahsilat iadeden önce: kayıt t2, silince t1 açık, 02.02 gecikmiş 300), SB (sonra: kayıt t1), SC (kayıtlı iade tahsilattan önce)
+      ---
+      duration_ms: 1058.313276
+      type: 'test'
+      ...
+    # SA {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-02-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":60000,"gecikmis":30000} · SB {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-03-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":60000,"gecikmis":0} · SC {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-04-01:30000","kalan":30000,"f":30000,"bakiye":130000,"gecikmis":100000}
+# (node:19401) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19401) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19401) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (H4) k41-03 KR: tahsilat t1, iade (kayıt t2), kilit kaldır (kart kayıttan 600), tahsilat sil, yeniden 31.12 → kart 900, açık t1 + t3, 02.02 gecikmiş 300
+    ok 4 - (H4) k41-03 KR: tahsilat t1, iade (kayıt t2), kilit kaldır (kart kayıttan 600), tahsilat sil, yeniden 31.12 → kart 900, açık t1 + t3, 02.02 gecikmiş 300
+      ---
+      duration_ms: 1128.425866
+      type: 'test'
+      ...
+    # k1 {"toplam":60000,"taksit":"2027-02-01:30000 2027-04-01:30000","acikTaksit":"2027-04-01:30000","kalan":30000,"f":30000,"bakiye":30000,"gecikmis":0}
+    # k2 {"toplam":60000,"taksit":"2027-02-01:30000 2027-04-01:30000","acikTaksit":"2027-02-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":60000,"gecikmis":30000}
+    # k3 {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-02-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":60000,"gecikmis":30000}
+    1..4
+ok 12 - 2.5.3 P1 — iade yazıldığı anda kestiği taksitleri tutar (S-DKUD4586E-1 öneri A, S-FARK251-1 = B)
+  ---
+  duration_ms: 4956.811165
+  type: 'suite'
+  ...
+# (node:19534) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19534) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19534) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19534) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19534) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.4 P1 EKİ — kilit kalkınca kart iade payını ikinci kez kaybetmez
+    # Subtest: (T1) tek kart, ikinci olay yok
+    ok 1 - (T1) tek kart, ikinci olay yok
+      ---
+      duration_ms: 1.476399
+      type: 'test'
+      ...
+    # Subtest: (T2) Ocak satışı 300 ve onun iadesi
+    ok 2 - (T2) Ocak satışı 300 ve onun iadesi
+      ---
+      duration_ms: 0.172764
+      type: 'test'
+      ...
+    # Subtest: (T3) Ocak satışı 300 ve iptali
+    ok 3 - (T3) Ocak satışı 300 ve iptali
+      ---
+      duration_ms: 0.147534
+      type: 'test'
+      ...
+    # Subtest: (T4) Ocak satışı 300, kart seçilmeden tahsilat 300, Ocak satışının iadesi
+    ok 4 - (T4) Ocak satışı 300, kart seçilmeden tahsilat 300, Ocak satışının iadesi
+      ---
+      duration_ms: 0.072554
+      type: 'test'
+      ...
+    # Subtest: (IK) iki kart, her birinin faturasına 300 iade
+    ok 5 - (IK) iki kart, her birinin faturasına 300 iade
+      ---
+      duration_ms: 0.130051
+      type: 'test'
+      ...
+    # Subtest: (T7) faturaya iade YOK: Ocak satışı, tahsilat 300, satışın iptali — kart bir kez küçülür
+    ok 6 - (T7) faturaya iade YOK: Ocak satışı, tahsilat 300, satışın iptali — kart bir kez küçülür
+      ---
+      duration_ms: 0.081764
+      type: 'test'
+      ...
+    # Subtest: (S) ikinci olay kilit KALKTIKTAN sonra: tahsilat 300 ve Ocak satışının iadesi
+    ok 7 - (S) ikinci olay kilit KALKTIKTAN sonra: tahsilat 300 ve Ocak satışının iadesi
+      ---
+      duration_ms: 0.136142
+      type: 'test'
+      ...
+    # Subtest: (Z) kart var, iade yok (kilit gidip gelir)
+    ok 8 - (Z) kart var, iade yok (kilit gidip gelir)
+      ---
+      duration_ms: 0.125583
+      type: 'test'
+      ...
+    # Subtest: (S) kilit kalktıktan sonraki tahsilat ve iade kartı hiç kilitlenmemiş dosyadaki gibi küçültür
+    ok 9 - (S) kilit kalktıktan sonraki tahsilat ve iade kartı hiç kilitlenmemiş dosyadaki gibi küçültür
+      ---
+      duration_ms: 0.245031
+      type: 'test'
+      ...
+    # Subtest: (IK) kilit kalkınca ilk karttan 200 tahsilat kabul edilir: 600 → 400
+    ok 10 - (IK) kilit kalkınca ilk karttan 200 tahsilat kabul edilir: 600 → 400
+      ---
+      duration_ms: 0.238615
+      type: 'test'
+      ...
+    1..10
+ok 13 - 2.5.4 P1 EKİ — kilit kalkınca kart iade payını ikinci kez kaybetmez
+  ---
+  duration_ms: 4533.077932
+  type: 'suite'
+  ...
+# (node:19668) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19668) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19668) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P1 — kesim kaydının komşuları (Otomatik Dağıt, B 263, B 259, B 257 / B 213)
+    # Subtest: (KH1) kilit altında Otomatik Dağıt (kaydın taksiti silinir, yeni taksitler yazılır): iade en eski açığı kapatmayı sürdürür — açık 01.03 + 01.04, gecikmiş 1.000; kaldır → kart 600; 31.12 → 900
+    ok 1 - (KH1) kilit altında Otomatik Dağıt (kaydın taksiti silinir, yeni taksitler yazılır): iade en eski açığı kapatmayı sürdürür — açık 01.03 + 01.04, gecikmiş 1.000; kaldır → kart 600; 31.12 → 900
+      ---
+      duration_ms: 1388.939871
+      type: 'test'
+      ...
+    # dağıt: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-03-01:30000 2027-04-01:30000","kalan":60000,"bakiye":160000,"gecikmis":100000}
+    # kaldır: {"toplam":60000,"taksit":"2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-03-01:30000 2027-04-01:30000","kalan":60000,"bakiye":160000,"gecikmis":100000}
+    # 31.12: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-03-01:30000 2027-04-01:30000","kalan":60000,"bakiye":160000,"gecikmis":100000}
+# (node:19668) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19668) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19668) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19668) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (KH2) B 263 — kilit kalkıkken kart yeniden dağıtıldı (2 × 300, 01.03 / 01.04), kilit yeniden konunca kayıttaki taksit (01.02) geri gelir: çift sıra no YOK; açık 01.03 + 01.04
+    ok 2 - (KH2) B 263 — kilit kalkıkken kart yeniden dağıtıldı (2 × 300, 01.03 / 01.04), kilit yeniden konunca kayıttaki taksit (01.02) geri gelir: çift sıra no YOK; açık 01.03 + 01.04
+      ---
+      duration_ms: 1105.982245
+      type: 'test'
+      ...
+    # 31.12: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-03-01:30000 2027-04-01:30000","kalan":60000,"bakiye":60000,"gecikmis":0} · sıra 2027-02-01\#3 2027-03-01\#1 2027-04-01\#2
+# (node:19668) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (KH3) B 259 — carinin kart listesi: kilit altında iade 300 → planOwnRemaining (kartın kendi kalanı) = planRemaining = 600
+    ok 3 - (KH3) B 259 — carinin kart listesi: kilit altında iade 300 → planOwnRemaining (kartın kendi kalanı) = planRemaining = 600
+      ---
+      duration_ms: 733.059069
+      type: 'test'
+      ...
+    # planRemaining 600 · planOwnRemaining 600
+# (node:19668) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19668) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19668) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (KH4) B 257 / B 213 — alış faturası kendi taksit kartını AÇAMAZ (kilit uzantısının ön koşulu yok); alış iadesi + Dönem Kilidi: iadeye yazım anı işareti / kesim kaydı yazılmaz, tedarikçi bakiyesi −600, kilit kaldır / koy sayıları değiştirmez
+    ok 4 - (KH4) B 257 / B 213 — alış faturası kendi taksit kartını AÇAMAZ (kilit uzantısının ön koşulu yok); alış iadesi + Dönem Kilidi: iadeye yazım anı işareti / kesim kaydı yazılmaz, tedarikçi bakiyesi −600, kilit kaldır / koy sayıları değiştirmez
+      ---
+      duration_ms: 1062.753584
+      type: 'test'
+      ...
+    # alış: {"bakiye":-60000,"acik":60000}
+# (node:19668) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (KH5) B 254 (4) — kilit altında iade 300'ün 200'ü BANKADAN (havale) geri ödenir: kayıt t1 100; kart 900 / 100 / 800, 15.02 gecikmiş 1.200, bakiye 1.800 — nakit geri ödemeli eşiyle AYNI; kaldır → kart 800
+    ok 5 - (KH5) B 254 (4) — kilit altında iade 300'ün 200'ü BANKADAN (havale) geri ödenir: kayıt t1 100; kart 900 / 100 / 800, 15.02 gecikmiş 1.200, bakiye 1.800 — nakit geri ödemeli eşiyle AYNI; kaldır → kart 800
+      ---
+      duration_ms: 1064.980721
+      type: 'test'
+      ...
+    # {"nakit":{"kayit":"2027-02-01:10000","toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-02-01:20000 2027-03-01:30000 2027-04-01:30000","kalan":80000,"bakiye":180000,"gecikmis":120000},"banka":{"kayit":"2027-02-01:10000","toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-02-01:20000 2027-03-01:30000 2027-04-01:30000","kalan":80000,"bakiye":180000,"gecikmis":120000}}
+    1..5
+ok 14 - 2.5.3 P1 — kesim kaydının komşuları (Otomatik Dağıt, B 263, B 259, B 257 / B 213)
+  ---
+  duration_ms: 5357.074433
+  type: 'suite'
+  ...
+# (node:19795) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P1 — B 269: motorun K8 dalı kilitli hâlde kartın kendi kalanını kullanır (programın gerçek yanıtıyla)
+    # Subtest: k8Left modeli: tam iadeli kart 0, 1 adet iadeli 600, kilitsiz yazılmış iade payı düşülmez (kart küçülmüş sayılır — motor Toplam'ı syncOwn'la küçültür), geri ödenen kısım düşülmez
+    ok 1 - k8Left modeli: tam iadeli kart 0, 1 adet iadeli 600, kilitsiz yazılmış iade payı düşülmez (kart küçülmüş sayılır — motor Toplam'ı syncOwn'la küçültür), geri ödenen kısım düşülmez
+      ---
+      duration_ms: 0.978478
+      type: 'test'
+      ...
+# (node:19795) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19795) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: program ↔ motor: tam iadeli kart (100 TL ret 'plan-paid'), 1 adet iadeli kart (600 kabul, 700 'plan-overpay'), kilitsizken yazılmış iade (kart küçülür; 600 kabul)
+    ok 2 - program ↔ motor: tam iadeli kart (100 TL ret 'plan-paid'), 1 adet iadeli kart (600 kabul, 700 'plan-overpay'), kilitsizken yazılmış iade (kart küçülür; 600 kabul)
+      ---
+      duration_ms: 1345.087647
+      type: 'test'
+      ...
+    # tam iadeli: motor kalan 0, tutar 100 → beklenen plan-paid, program plan-paid | 1 adet, kalan kadar: motor kalan 600, tutar 600 → beklenen kabul, program kabul | 1 adet, kalanı aşan: motor kalan 600, tutar 700 → beklenen plan-overpay, program plan-overpay | kilitsizken yazılmış iade: motor kalan 600, tutar 600 → beklenen kabul, program kabul
+    1..2
+ok 15 - 2.5.3 P1 — B 269: motorun K8 dalı kilitli hâlde kartın kendi kalanını kullanır (programın gerçek yanıtıyla)
+  ---
+  duration_ms: 1346.922843
+  type: 'suite'
+  ...
+# Subtest: 2.5.3 — motorun kapsayan Mevcut Borç kartı sınıfı (KS41-2 = B, KS42-1 = A, S118 = B; Uzun Doğrulama \#6003 tohum 2 ve 3)
+    # Subtest: aday: kart açılırken açık olabilecek faturaya, kart açıldıktan sonra, kilit varken yazılmış etkin iade; kesin dışarıda olanlar aday değil
+    ok 1 - aday: kart açılırken açık olabilecek faturaya, kart açıldıktan sonra, kilit varken yazılmış etkin iade; kesin dışarıda olanlar aday değil
+      ---
+      duration_ms: 0.466714
+      type: 'test'
+      ...
+    # Subtest: sınır: formun sınırı kartın kendi kalanı ya da daha küçük görünen Kalan; üçüncü bir sayı uyuşmazlıktır
+    ok 2 - sınır: formun sınırı kartın kendi kalanı ya da daha küçük görünen Kalan; üçüncü bir sayı uyuşmazlıktır
+      ---
+      duration_ms: 0.36496
+      type: 'test'
+      ...
+# (node:19795) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19795) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: program ↔ motor: içine alan kartta sınır görünen Kalan 500; peşin ödenmiş ve kart açılmadan kapanmış faturada kartın kendi kalanı 1.000
+    ok 3 - program ↔ motor: içine alan kartta sınır görünen Kalan 500; peşin ödenmiş ve kart açılmadan kapanmış faturada kartın kendi kalanı 1.000
+      ---
+      duration_ms: 1208.49024
+      type: 'test'
+      ...
+    # içinde 550: aday true, kendi kalan 900, pencere 500 / görünen 500, motor sınırı 500, tutar 550 → beklenen plan-overpay, program plan-overpay | içinde 500: aday true, kendi kalan 900, pencere 500 / görünen 500, motor sınırı 500, tutar 500 → beklenen kabul, program kabul | peşin 1.000,01: aday false, kendi kalan 1000, pencere 1000 / görünen 700, motor sınırı 1000, tutar 1000,01 → beklenen plan-overpay, program plan-overpay | peşin 950: aday false, kendi kalan 1000, pencere 1000 / görünen 700, motor sınırı 1000, tutar 950 → beklenen kabul, program kabul | önce kapanmış 1.000,01: aday true, kendi kalan 1000, pencere 1000 / görünen 700, motor sınırı 1000, tutar 1000,01 → beklenen plan-overpay, program plan-overpay | önce kapanmış 950: aday true, kendi kalan 1000, pencere 1000 / görünen 700, motor sınırı 1000, tutar 950 → beklenen kabul, program kabul
+    1..3
+ok 16 - 2.5.3 — motorun kapsayan Mevcut Borç kartı sınıfı (KS41-2 = B, KS42-1 = A, S118 = B; Uzun Doğrulama \#6003 tohum 2 ve 3)
+  ---
+  duration_ms: 1209.599447
+  type: 'suite'
+  ...
+# (node:19956) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19956) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P1 — v2.5.1 ile aynı sonuç (iade yazıldığı anda kestiği taksitte kalır)
+    # Subtest: (V1) hayalet7 kilit dururken R1 iptal → 15.02: açık 01.02 + 01.04, gecikmiş 1.300; kaldır → aynı ve kart Toplam 600
+    ok 1 - (V1) hayalet7 kilit dururken R1 iptal → 15.02: açık 01.02 + 01.04, gecikmiş 1.300; kaldır → aynı ve kart Toplam 600
+      ---
+      duration_ms: 1059.798957
+      type: 'test'
+      ...
+    # kilitli iptal: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-02-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":160000,"gecikmis":130000}
+    # kaldır: {"toplam":60000,"taksit":"2027-02-01:30000 2027-04-01:30000","acikTaksit":"2027-02-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":160000,"gecikmis":130000}
+# (node:19956) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19956) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (V2) hayalet7 kaldır → R1 iptal → 31.12 → kaldır: her adımda açık 01.02 + 01.04, gecikmiş 1.300
+    ok 2 - (V2) hayalet7 kaldır → R1 iptal → 31.12 → kaldır: her adımda açık 01.02 + 01.04, gecikmiş 1.300
+      ---
+      duration_ms: 1228.674837
+      type: 'test'
+      ...
+    # iptal: {"toplam":60000,"taksit":"2027-02-01:30000 2027-04-01:30000","acikTaksit":"2027-02-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":160000,"gecikmis":130000}
+    # 2026-12-31: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-02-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":160000,"gecikmis":130000}
+    # kaldır: {"toplam":60000,"taksit":"2027-02-01:30000 2027-04-01:30000","acikTaksit":"2027-02-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":160000,"gecikmis":130000}
+# (node:19956) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (V3) k41-02 SA (kart tahsilatı iadeden önce, sonra silinir) → 02.02: açık 01.02 + 01.04, gecikmiş 300
+    ok 3 - (V3) k41-02 SA (kart tahsilatı iadeden önce, sonra silinir) → 02.02: açık 01.02 + 01.04, gecikmiş 300
+      ---
+      duration_ms: 829.745102
+      type: 'test'
+      ...
+    # SA: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-02-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":60000,"gecikmis":30000}
+# (node:19956) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:19956) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (V4) k41-03 KR (tahsilat, iade, kaldır, tahsilat sil, yeniden 31.12) → 02.02: açık 01.02 + 01.04, gecikmiş 300
+    ok 4 - (V4) k41-03 KR (tahsilat, iade, kaldır, tahsilat sil, yeniden 31.12) → 02.02: açık 01.02 + 01.04, gecikmiş 300
+      ---
+      duration_ms: 1097.215263
+      type: 'test'
+      ...
+    # k3: {"toplam":90000,"taksit":"2027-02-01:30000 2027-03-01:30000 2027-04-01:30000","acikTaksit":"2027-02-01:30000 2027-04-01:30000","kalan":60000,"f":60000,"bakiye":60000,"gecikmis":30000}
+    1..4
+ok 17 - 2.5.3 P1 — v2.5.1 ile aynı sonuç (iade yazıldığı anda kestiği taksitte kalır)
+  ---
+  duration_ms: 4217.827019
+  type: 'suite'
+  ...
+# (node:20044) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P1b — iade ↔ taksit kartı (KS41-1 = B, KS41-3 = B) ve kapalı kart (KS41-5 = A, KS42-3 = A)
+    # Subtest: (A) KS41-3 = B — kilit yok, AB2 bağsız 300, D 1.000, tam iade → kart yalnız kendi tahsilatı kadar kalır, Kalan 0; bağsız para D'ye (iade belgesi açık 0)
+    ok 1 - (A) KS41-3 = B — kilit yok, AB2 bağsız 300, D 1.000, tam iade → kart yalnız kendi tahsilatı kadar kalır, Kalan 0; bağsız para D'ye (iade belgesi açık 0)
+      ---
+      duration_ms: 721.197079
+      type: 'test'
+      ...
+    # {"toplam":0,"odenen":0,"kalan":0,"iadeAcik":0,"bakiye":70000}
+    # Subtest: (A) KS41-3 = B — kilit yok, AB4 bağsız 150 (t1'in yarısı), D 1.000, tam iade → kart yalnız kendi tahsilatı kadar kalır, Kalan 0; bağsız para D'ye (iade belgesi açık 0)
+    ok 2 - (A) KS41-3 = B — kilit yok, AB4 bağsız 150 (t1'in yarısı), D 1.000, tam iade → kart yalnız kendi tahsilatı kadar kalır, Kalan 0; bağsız para D'ye (iade belgesi açık 0)
+      ---
+      duration_ms: 645.461776
+      type: 'test'
+      ...
+    # {"toplam":0,"odenen":0,"kalan":0,"iadeAcik":0,"bakiye":85000}
+    # Subtest: (A) KS41-3 = B — kilit yok, AB5 kendi kartına 300 (tabanda da yeşil — koruma), D 1.000, tam iade → kart yalnız kendi tahsilatı kadar kalır, Kalan 0; bağsız para D'ye (iade belgesi açık 0)
+    ok 3 - (A) KS41-3 = B — kilit yok, AB5 kendi kartına 300 (tabanda da yeşil — koruma), D 1.000, tam iade → kart yalnız kendi tahsilatı kadar kalır, Kalan 0; bağsız para D'ye (iade belgesi açık 0)
+      ---
+      duration_ms: 592.806264
+      type: 'test'
+      ...
+    # {"toplam":30000,"odenen":30000,"kalan":0,"iadeAcik":0,"bakiye":70000}
+# (node:20044) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (B) KS41-1 = B — kilit 31.12: D 200, F 900, karttan 300 (10.12), 10.01 tam iade → 100 artar: carinin avansı (iade belgesi açık 0); kart küçülmez (Toplam 900); bakiye −100
+    ok 4 - (B) KS41-1 = B — kilit 31.12: D 200, F 900, karttan 300 (10.12), 10.01 tam iade → 100 artar: carinin avansı (iade belgesi açık 0); kart küçülmez (Toplam 900); bakiye −100
+      ---
+      duration_ms: 758.327627
+      type: 'test'
+      ...
+    # {"toplam":90000,"odenen":30000,"kalan":0,"iadeAcik":0,"bakiye":-10000}
+    # Subtest: (C) KS41-5 = A / KS42-3 = A — Kartı Kapat → karta 300 RET (açık Türkçe cümle, kayıt yazılmaz); Yeniden Aç → 300 KABUL, Kalan 600
+    ok 5 - (C) KS41-5 = A / KS42-3 = A — Kartı Kapat → karta 300 RET (açık Türkçe cümle, kayıt yazılmaz); Yeniden Aç → 300 KABUL, Kalan 600
+      ---
+      duration_ms: 550.994162
+      type: 'test'
+      ...
+    # 409 {"ok":false,"error":"Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açın.","code":"plan-closed","planId":"plan-924bef66-5659-4376-b6a4-6253a2719082","amount":300}
+    # {"toplam":90000,"odenen":30000,"kalan":60000,"bakiye":60000}
+    1..5
+ok 18 - 2.5.3 P1b — iade ↔ taksit kartı (KS41-1 = B, KS41-3 = B) ve kapalı kart (KS41-5 = A, KS42-3 = A)
+  ---
+  duration_ms: 3269.952678
+  type: 'suite'
+  ...
+# Subtest: 2.5.3 P1b — WhatsApp {Son Ödeme}: devir açılış satırı (BM-253-P345E-WA, öneri A)
+    # Subtest: (D1) tutar 0 açılış satırı sayılmaz — başka tahsilat yoksa {Son Ödeme} yok; varsa o tahsilat
+    ok 1 - (D1) tutar 0 açılış satırı sayılmaz — başka tahsilat yoksa {Son Ödeme} yok; varsa o tahsilat
+      ---
+      duration_ms: 0.50771
+      type: 'test'
+      ...
+    # Subtest: (D2) tutar > 0 açılış satırının gösterimi değişmez (son tahsilat o satır)
+    ok 2 - (D2) tutar > 0 açılış satırının gösterimi değişmez (son tahsilat o satır)
+      ---
+      duration_ms: 0.288976
+      type: 'test'
+      ...
+    1..2
+ok 19 - 2.5.3 P1b — WhatsApp {Son Ödeme}: devir açılış satırı (BM-253-P345E-WA, öneri A)
+  ---
+  duration_ms: 1.014748
+  type: 'suite'
+  ...
+# (node:20214) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20214) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20214) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P1c — B 259 devirli kart: Cari Listesi / kart listesinde kartın kendi kalanı (devirli = devirsiz)
+    # Subtest: (B1) iade 300 (10.01, kilit altında): kartın kendi kalanı = Taksitten Kalan = 600; devirli = devirsiz
+    ok 1 - (B1) iade 300 (10.01, kilit altında): kartın kendi kalanı = Taksitten Kalan = 600; devirli = devirsiz
+      ---
+      duration_ms: 4091.017779
+      type: 'test'
+      ...
+    # {"devirsiz":{"liste":{"taksittenKalan":60000,"kendiKalan":60000,"bakiye":160000},"kartListesi":[90000,30000,60000],"kart":[90000,30000,60000],"kartKendi":[0,60000]},"devirli":{"liste":{"taksittenKalan":60000,"kendiKalan":60000,"bakiye":160000},"kartListesi":[90000,30000,60000],"kart":[90000,30000,60000],"kartKendi":[0,60000]}}
+# (node:20214) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20214) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20214) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (B2) 10.12 kart tahsilatı 300 + iade 300 (10.01): kartın kendi kalanı = Taksitten Kalan = 300; devirli = devirsiz
+    ok 2 - (B2) 10.12 kart tahsilatı 300 + iade 300 (10.01): kartın kendi kalanı = Taksitten Kalan = 300; devirli = devirsiz
+      ---
+      duration_ms: 3763.330718
+      type: 'test'
+      ...
+    # {"devirsiz":{"liste":{"taksittenKalan":30000,"kendiKalan":30000,"bakiye":130000},"kartListesi":[90000,60000,30000],"kart":[90000,60000,30000],"kartKendi":[30000,30000]},"devirli":{"liste":{"taksittenKalan":30000,"kendiKalan":30000,"bakiye":130000},"kartListesi":[90000,60000,30000],"kart":[90000,60000,30000],"kartKendi":[30000,30000]}}
+    1..2
+ok 20 - 2.5.3 P1c — B 259 devirli kart: Cari Listesi / kart listesinde kartın kendi kalanı (devirli = devirsiz)
+  ---
+  duration_ms: 7855.202555
+  type: 'suite'
+  ...
+# (node:20223) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20223) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20223) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P1c — kapsayan Mevcut Borç kartı (KS41-2 = B, KS42-1 = A, KS42-2 = A, KS42-4 = A, KS43-1 = A)
+    # Subtest: (K1) k42-02-c5c-ks41-2-kapsayan-kart-gorunen-kalan-siniri — kart küçülmez (Toplam 900), sınır görünen Kalan 600: 700 RET, 600 KABUL, 600,01 RET
+    ok 1 - (K1) k42-02-c5c-ks41-2-kapsayan-kart-gorunen-kalan-siniri — kart küçülmez (Toplam 900), sınır görünen Kalan 600: 700 RET, 600 KABUL, 600,01 RET
+      ---
+      duration_ms: 1220.460583
+      type: 'test'
+      ...
+    # {"adim:t-M1:durum":"ret","adim:t-M2:durum":"ok","adim:t-M3:durum":"ret","k1:cari:M1:bakiye":60000,"k1:cari:M1:gecikmis":30000,"k1:kart:KM1:toplam":90000,"k1:kart:KM1:kalan":60000,"k1:kart:KM1:odenen":0,"k1:kart:KM1:taksit3":0,"k1:cari:M2:bakiye":0,"k1:cari:M2:gecikmis":0,"k1:kart:KM2:toplam":90000,"k1:kart:KM2:kalan":0,"k1:kart:KM2:odenen":60000,"k1:kart:KM2:taksit3":0,"k1:cari:M3:bakiye":60000,"k1:cari:M3:gecikmis":30000,"k1:kart:KM3:toplam":90000,"k1:kart:KM3:kalan":60000,"k1:kart:KM3:taksit3":0,"k1:kasa":60000}
+    # 409 {"ok":false,"error":"Tutar kartın Kalan'ını aşıyor: kartın görünen Kalan'ı 600,00 TL (kilitli dönemdeki faturaya yazılan iade ve kart seçilmeden alınan tahsilatlar kartın taksitlerini kapattı), girilen 700,00 TL, fazlası 100,00 TL; yeni tahsilat yazılmaz. Kalan kadar yazın; fazlasını cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \\"Fazlasını Avans Yaz\\" ile kaydedin.","code":"plan-overpay","planId":"plan-ba2d896e-1a86-4450-95c4-1e24c5c01874","remaining":600,"amount":700,"excess":100}
+# (node:20223) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (K2) k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03 — kilit 31.12 → iade 10.01 → kilit 15.12 (fatura hâlâ kilitli): kart 900, sınır görünen Kalan 600 → 700 RET
+    ok 2 - (K2) k40-16-c5c-kilit-c-fatura-ile-iade-arasi-15-03 — kilit 31.12 → iade 10.01 → kilit 15.12 (fatura hâlâ kilitli): kart 900, sınır görünen Kalan 600 → 700 RET
+      ---
+      duration_ms: 1326.097016
+      type: 'test'
+      ...
+    # {"adim:kt-M2:durum":"ret","k1:cari:M:bakiye":60000,"k1:cari:M:gecikmis":30000,"k1:kart:KM:toplam":90000,"k1:kart:KM:kalan":60000,"k1:kart:KM:taksit3":0}
+# (node:20223) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20223) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (K2) k40-17-c5c-kilit-c-fatura-ile-iade-arasi-15-04 — kilit 31.12 → iade 10.01 → kilit 15.12 (fatura hâlâ kilitli): kart 900, sınır görünen Kalan 600 → 700 RET
+    ok 3 - (K2) k40-17-c5c-kilit-c-fatura-ile-iade-arasi-15-04 — kilit 31.12 → iade 10.01 → kilit 15.12 (fatura hâlâ kilitli): kart 900, sınır görünen Kalan 600 → 700 RET
+      ---
+      duration_ms: 1430.223998
+      type: 'test'
+      ...
+    # {"adim:kt-M2:durum":"ret","k1:cari:M:bakiye":60000,"k1:cari:M:gecikmis":60000,"k1:kart:KM:toplam":90000,"k1:kart:KM:kalan":60000,"k1:kart:KM:taksit3":0}
+# (node:20223) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (K3) k42-03-c5c-ks42-sus-siniflari — M4 kart dışı 100 + iade: görünen Kalan 500, 550 RET; M5 700 'Fazlasını Avans Yaz' KABUL (600 karta, 100 avans; Tahsil Edilen 700); K4 Yeniden Aç
+    ok 4 - (K3) k42-03-c5c-ks42-sus-siniflari — M4 kart dışı 100 + iade: görünen Kalan 500, 550 RET; M5 700 'Fazlasını Avans Yaz' KABUL (600 karta, 100 avans; Tahsil Edilen 700); K4 Yeniden Aç
+      ---
+      duration_ms: 1402.168421
+      type: 'test'
+      ...
+    # {"adim:t-M4:durum":"ret","k1:cari:M4:bakiye":50000,"k1:cari:M4:gecikmis":20000,"k1:kart:KM4:toplam":90000,"k1:kart:KM4:kalan":50000,"k1:kart:KM4:odenen":10000,"k1:kart:KM4:taksit1":10000,"adim:t-M5:durum":"ok","k1:cari:M5:bakiye":-10000,"k1:cari:M5:gecikmis":0,"k1:kart:KM5:toplam":90000,"k1:kart:KM5:kalan":0,"k1:fatura:IM5:acik":0,"k1:kart:KM5:taksit1":30000,"k1:kart:KM5:taksit2":30000,"k1:kart:KM5:taksit3":0,"k1:kart:KM5:odenen":70000,"adim:t-K4:durum":"ok","k1:cari:K4:bakiye":60000,"k1:cari:K4:gecikmis":30000,"k1:kart:fatura:FK4:kalan":60000,"k1:kart:fatura:FK4:kapali":false,"k1:kasa":110000}
+# (node:20223) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (K4) k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay — görünen Kalan 500 (900 − 100 − 300): 550 RET, 500 KABUL, 500,01 RET, 600 RET
+    ok 5 - (K4) k43-01-c5c-ks42-1-gorunen-kalan-kart-disi-pay — görünen Kalan 500 (900 − 100 − 300): 550 RET, 500 KABUL, 500,01 RET, 600 RET
+      ---
+      duration_ms: 1391.754232
+      type: 'test'
+      ...
+    # {"adim:t-N1:durum":"ret","adim:t-N2:durum":"ok","adim:t-N3:durum":"ret","adim:t-N4:durum":"ret","k1:cari:N1:bakiye":50000,"k1:cari:N1:gecikmis":20000,"k1:kart:KN1:toplam":90000,"k1:kart:KN1:kalan":50000,"k1:kart:KN1:odenen":10000,"k1:kart:KN1:taksit1":10000,"k1:cari:N2:bakiye":0,"k1:cari:N2:gecikmis":0,"k1:kart:KN2:toplam":90000,"k1:kart:KN2:kalan":0,"k1:kart:KN2:odenen":60000,"k1:kart:KN2:taksit2":30000,"k1:kart:KN2:taksit3":0,"k1:cari:N3:bakiye":50000,"k1:cari:N3:gecikmis":20000,"k1:kart:KN3:toplam":90000,"k1:kart:KN3:kalan":50000,"k1:kart:KN3:odenen":10000,"k1:kart:KN3:taksit1":10000,"k1:cari:N4:bakiye":50000,"k1:cari:N4:gecikmis":20000,"k1:kart:KN4:toplam":90000,"k1:kart:KN4:kalan":50000,"k1:kart:KN4:odenen":10000,"k1:kart:KN4:taksit1":10000,"k1:fatura:IN1:acik":0,"k1:fatura:IN2:acik":0,"k1:kasa":90000}
+# (node:20223) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20223) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (K5) k43-02-c5c-ks42-2-fazla-gorunen-kalandan-avans — 700 'Fazlasını Avans Yaz': A1 600 karta + 100 avans (DA2 60, DA1 40); A2 500 karta + 200 avans; Tahsil Edilen 700 / 700
+    ok 6 - (K5) k43-02-c5c-ks42-2-fazla-gorunen-kalandan-avans — 700 'Fazlasını Avans Yaz': A1 600 karta + 100 avans (DA2 60, DA1 40); A2 500 karta + 200 avans; Tahsil Edilen 700 / 700
+      ---
+      duration_ms: 1322.340714
+      type: 'test'
+      ...
+    # {"adim:t-A1:durum":"ok","adim:t-A2:durum":"ok","k1:cari:A1:bakiye":2000,"k1:cari:A1:gecikmis":0,"k1:fatura:IA1:acik":0,"k1:kart:KA1:toplam":90000,"k1:kart:KA1:kalan":0,"k1:kart:KA1:taksit1":30000,"k1:kart:KA1:taksit2":30000,"k1:kart:KA1:taksit3":0,"k1:kart:KA1:odenen":70000,"k1:cari:A2:bakiye":-20000,"k1:cari:A2:gecikmis":0,"k1:fatura:IA2:acik":0,"k1:kart:KA2:toplam":90000,"k1:kart:KA2:kalan":0,"k1:kart:KA2:taksit2":30000,"k1:kart:KA2:taksit3":0,"k1:kart:KA2:odenen":70000,"k1:kasa":150000}
+# (node:20223) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (K6) k43-04-c5c-ks43-2-avansli-tahsilattan-sonra-kilit-kalkar — KS42-4: kilit kalkınca kart iade kaydıyla 600'e küçülür (Ödenen 700 > Toplam 600); bölünme yazıldığı andaki gibi
+    ok 7 - (K6) k43-04-c5c-ks43-2-avansli-tahsilattan-sonra-kilit-kalkar — KS42-4: kilit kalkınca kart iade kaydıyla 600'e küçülür (Ödenen 700 > Toplam 600); bölünme yazıldığı andaki gibi
+      ---
+      duration_ms: 1161.346031
+      type: 'test'
+      ...
+    # {"adim:t-S1:durum":"ok","k1:cari:S1:bakiye":-10000,"k1:cari:S1:gecikmis":0,"k1:kart:KS1:toplam":60000,"k1:kart:KS1:kalan":0,"k1:kart:KS1:odenen":70000,"k1:fatura:IS1:acik":0,"k1:kasa":70000}
+    1..7
+ok 21 - 2.5.3 P1c — kapsayan Mevcut Borç kartı (KS41-2 = B, KS42-1 = A, KS42-2 = A, KS42-4 = A, KS43-1 = A)
+  ---
+  duration_ms: 9257.27017
+  type: 'suite'
+  ...
+# (node:20223) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P1c — iade iptali (KS43-2 = A, KS44-1 = A)
+    # Subtest: (K7) k44-01-c5c-ks43-2-iade-iptal-baska-acik-borc — avanslı 700'den sonra iade İPTAL: bölünme değişmez (600 karta, 100 avans → D); t3 açık 300; Tahsil Edilen 700
+    ok 1 - (K7) k44-01-c5c-ks43-2-iade-iptal-baska-acik-borc — avanslı 700'den sonra iade İPTAL: bölünme değişmez (600 karta, 100 avans → D); t3 açık 300; Tahsil Edilen 700
+      ---
+      duration_ms: 985.99849
+      type: 'test'
+      ...
+    # {"adim:t-P1:durum":"ok","adim:x-IP1:durum":"ok","k1:cari:P1:bakiye":35000,"k1:cari:P1:gecikmis":5000,"k1:kart:KP1:toplam":90000,"k1:kart:KP1:kalan":30000,"k1:kart:KP1:taksit1":30000,"k1:kart:KP1:taksit2":30000,"k1:kart:KP1:taksit3":0,"k1:kasa":70000,"k1:kart:KP1:odenen":70000}
+# (node:20223) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (K8) k45-01-c5c-ks44-1-iade-iptal-kart-disi-pay-avans-karta-doner — kart dışı 100, avanslı 700 (500 karta, 200 avans), iade İPTAL: avans karta döner (t3 200), Kalan 100; Tahsil Edilen 700
+    ok 2 - (K8) k45-01-c5c-ks44-1-iade-iptal-kart-disi-pay-avans-karta-doner — kart dışı 100, avanslı 700 (500 karta, 200 avans), iade İPTAL: avans karta döner (t3 200), Kalan 100; Tahsil Edilen 700
+      ---
+      duration_ms: 1068.261211
+      type: 'test'
+      ...
+    # {"adim:t-Q1:durum":"ok","adim:x-IQ1:durum":"ok","k1:cari:Q1:bakiye":10000,"k1:cari:Q1:gecikmis":10000,"k1:kart:KQ1:toplam":90000,"k1:kart:KQ1:kalan":10000,"k1:kart:KQ1:taksit1":30000,"k1:kart:KQ1:taksit2":30000,"k1:kart:KQ1:taksit3":20000,"k1:kart:KQ1:odenen":70000,"k1:kasa":80000}
+    1..2
+ok 22 - 2.5.3 P1c — iade iptali (KS43-2 = A, KS44-1 = A)
+  ---
+  duration_ms: 2054.694532
+  type: 'suite'
+  ...
+# (node:20578) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20578) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P1d — kilit kalkınca kapsayan kart iade KAYDINA göre küçülür (KS42-4 = A; P1c gerilemesi)
+    # Subtest: (D1) k40-10-c5c-kilit-a-kaldirilir-15-03 — cari M: kilit 31.12 → iade 10.01 → kilit kaldırılır: kart 600 (iade kaydıyla), 15.03 gecikmiş 300; 700 Taksit Tahsilatı RET
+    ok 1 - (D1) k40-10-c5c-kilit-a-kaldirilir-15-03 — cari M: kilit 31.12 → iade 10.01 → kilit kaldırılır: kart 600 (iade kaydıyla), 15.03 gecikmiş 300; 700 Taksit Tahsilatı RET
+      ---
+      duration_ms: 1244.26106
+      type: 'test'
+      ...
+    # {"k1:cari:M:bakiye":60000,"k1:cari:M:gecikmis":30000,"k1:kart:KM:toplam":60000,"k1:kart:KM:kalan":60000,"adim:kt-M2:durum":"ret"}
+# (node:20578) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (D2) k40-13-c5c-kilit-b-faturadan-once-15-03 — cari M: kilit 31.12 → iade 10.01 → kilit 2026-11-30: kart 600 (iade kaydıyla), 15.03 gecikmiş 300; 700 Taksit Tahsilatı RET
+    ok 2 - (D2) k40-13-c5c-kilit-b-faturadan-once-15-03 — cari M: kilit 31.12 → iade 10.01 → kilit 2026-11-30: kart 600 (iade kaydıyla), 15.03 gecikmiş 300; 700 Taksit Tahsilatı RET
+      ---
+      duration_ms: 1198.262127
+      type: 'test'
+      ...
+    # {"k1:cari:M:bakiye":60000,"k1:cari:M:gecikmis":30000,"k1:kart:KM:toplam":60000,"k1:kart:KM:kalan":60000,"adim:kt-M2:durum":"ret"}
+    1..2
+ok 23 - 2.5.3 P1d — kilit kalkınca kapsayan kart iade KAYDINA göre küçülür (KS42-4 = A; P1c gerilemesi)
+  ---
+  duration_ms: 2443.371774
+  type: 'suite'
+  ...
+# (node:20578) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20578) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20578) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P1d — kilit yeniden konunca kart ilk kilitteki hâline döner (S-P1C-1 = B)
+    # Subtest: (D3) d71-c5c-mahsup-kilit-komsular — cari IK: k1 kart 900 (Ödenen 300, Kalan 300), k2 kilit kaldırıldı 600, k3 kilit yeniden 31.12 → 900 (k1 ile aynı)
+    ok 1 - (D3) d71-c5c-mahsup-kilit-komsular — cari IK: k1 kart 900 (Ödenen 300, Kalan 300), k2 kilit kaldırıldı 600, k3 kilit yeniden 31.12 → 900 (k1 ile aynı)
+      ---
+      duration_ms: 1603.470084
+      type: 'test'
+      ...
+    # {"k1:kart:KIK:toplam":90000,"k1:kart:KIK:odenen":30000,"k1:kart:KIK:kalan":30000,"k1:cari:IK:bakiye":30000,"k1:cari:IK:gecikmis":0,"k1:kart:KIK:taksit1":30000,"k1:kart:KIK:taksit2":0,"k1:kart:KIK:taksit3":0,"k1:kartTam:KIK":"{\\"toplam\\":90000,\\"odenen\\":30000,\\"kalan\\":30000,\\"iade\\":30000,\\"durum\\":\\"active\\",\\"taksitler\\":[[1,\\"2027-02-01\\",30000,30000,0,\\"\\"],[2,\\"2027-03-01\\",30000,0,0,\\"\\"],[3,\\"2027-04-01\\",30000,0,30000,\\"\\"]]}","k1:kalemler:KIK":"2027-02-01 30000 | 2027-03-01 30000 | 2027-04-01 30000","k2:kart:KIK:toplam":60000,"k2:cari:IK:bakiye":30000,"k3:kart:KIK:toplam":90000,"k3:kart:KIK:odenen":30000,"k3:kart:KIK:kalan":30000,"k3:cari:IK:bakiye":30000,"k3:cari:IK:gecikmis":0,"k3:kart:KIK:taksit1":30000,"k3:kart:KIK:taksit2":0,"k3:kart:KIK:taksit3":0,"k3:kartTam:KIK":"{\\"toplam\\":90000,\\"odenen\\":30000,\\"kalan\\":30000,\\"iade\\":30000,\\"durum\\":\\"active\\",\\"taksitler\\":[[1,\\"2027-02-01\\",30000,30000,0,\\"\\"],[2,\\"2027-03-01\\",30000,0,0,\\"\\"],[3,\\"2027-04-01\\",30000,0,30000,\\"\\"]]}","k3:kalemler:KIK":"2027-02-01 30000 | 2027-03-01 30000 | 2027-04-01 30000"}
+# (node:20578) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20578) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20578) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (D4) S-P1C-1 = B — kilit 31.12 → iade → 30.11 → kaldır → 31.12 → kaldır: kA = kB = kD (600, kayıtla), kC = k0 (900); ikinci kez kesilmez, iki kez büyümez
+    ok 2 - (D4) S-P1C-1 = B — kilit 31.12 → iade → 30.11 → kaldır → 31.12 → kaldır: kA = kB = kD (600, kayıtla), kC = k0 (900); ikinci kez kesilmez, iki kez büyümez
+      ---
+      duration_ms: 1735.647775
+      type: 'test'
+      ...
+    # {"k0:kart:KG:toplam":90000,"k0:kart:KG:kalan":60000,"k0:cari:G:bakiye":60000,"k0:cari:G:gecikmis":30000,"k0:kartTam:KG":"{\\"toplam\\":90000,\\"odenen\\":0,\\"kalan\\":60000,\\"iade\\":30000,\\"durum\\":\\"active\\",\\"taksitler\\":[[1,\\"2027-02-01\\",30000,0,0,\\"\\"],[2,\\"2027-03-01\\",30000,0,30000,\\"\\"],[3,\\"2027-04-01\\",30000,0,30000,\\"\\"]]}","k0:kalemler:KG":"2027-02-01 30000 | 2027-03-01 30000 | 2027-04-01 30000","kA:kart:KG:toplam":60000,"kA:kart:KG:kalan":60000,"kA:cari:G:gecikmis":30000,"kA:kartTam:KG":"{\\"toplam\\":60000,\\"odenen\\":0,\\"kalan\\":60000,\\"iade\\":0,\\"durum\\":\\"active\\",\\"taksitler\\":[[2,\\"2027-03-01\\",30000,0,30000,\\"\\"],[3,\\"2027-04-01\\",30000,0,30000,\\"\\"]]}","kA:kalemler:KG":"2027-03-01 30000 | 2027-04-01 30000","kB:kart:KG:toplam":60000,"kB:cari:G:bakiye":60000,"kB:cari:G:gecikmis":30000,"kB:kartTam:KG":"{\\"toplam\\":60000,\\"odenen\\":0,\\"kalan\\":60000,\\"iade\\":0,\\"durum\\":\\"active\\",\\"taksitler\\":[[2,\\"2027-03-01\\",30000,0,30000,\\"\\"],[3,\\"2027-04-01\\",30000,0,30000,\\"\\"]]}","kC:kart:KG:toplam":90000,"kC:kart:KG:kalan":60000,"kC:cari:G:gecikmis":30000,"kC:kartTam:KG":"{\\"toplam\\":90000,\\"odenen\\":0,\\"kalan\\":60000,\\"iade\\":30000,\\"durum\\":\\"active\\",\\"taksitler\\":[[1,\\"2027-02-01\\",30000,0,0,\\"\\"],[2,\\"2027-03-01\\",30000,0,30000,\\"\\"],[3,\\"2027-04-01\\",30000,0,30000,\\"\\"]]}","kC:kalemler:KG":"2027-02-01 30000 | 2027-03-01 30000 | 2027-04-01 30000","kD:kart:KG:toplam":60000,"kD:cari:G:bakiye":60000,"kD:cari:G:gecikmis":30000,"kD:kartTam:KG":"{\\"toplam\\":60000,\\"odenen\\":0,\\"kalan\\":60000,\\"iade\\":0,\\"durum\\":\\"active\\",\\"taksitler\\":[[2,\\"2027-03-01\\",30000,0,30000,\\"\\"],[3,\\"2027-04-01\\",30000,0,30000,\\"\\"]]}","kD:kalemler:KG":"2027-03-01 30000 | 2027-04-01 30000"}
+# (node:20578) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20578) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20578) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (D5) k43-04-c5c-ks43-2-avansli-tahsilattan-sonra-kilit-kalkar + yeniden kilit — kL (kilitli) = kY (yeniden 31.12): Toplam 900, Kalan 0, Ödenen 700; kK (kalkık) Toplam 600
+    ok 3 - (D5) k43-04-c5c-ks43-2-avansli-tahsilattan-sonra-kilit-kalkar + yeniden kilit — kL (kilitli) = kY (yeniden 31.12): Toplam 900, Kalan 0, Ödenen 700; kK (kalkık) Toplam 600
+      ---
+      duration_ms: 1550.070774
+      type: 'test'
+      ...
+    # {"kL:kart:KS1:toplam":90000,"kL:kart:KS1:kalan":0,"kL:kart:KS1:odenen":70000,"kL:cari:S1:bakiye":-10000,"kL:cari:S1:gecikmis":0,"kL:fatura:IS1:acik":0,"kL:kartTam:KS1":"{\\"toplam\\":90000,\\"odenen\\":70000,\\"kalan\\":0,\\"iade\\":30000,\\"durum\\":\\"active\\",\\"taksitler\\":[[1,\\"2027-02-01\\",30000,30000,0,\\"\\"],[2,\\"2027-03-01\\",30000,30000,0,\\"\\"],[3,\\"2027-04-01\\",30000,0,0,\\"\\"]]}","kL:kalemler:KS1":"2027-02-01 30000 | 2027-03-01 30000 | 2027-04-01 30000","kK:kart:KS1:toplam":60000,"kK:kart:KS1:kalan":0,"kK:kart:KS1:odenen":70000,"kK:cari:S1:bakiye":-10000,"kK:cari:S1:gecikmis":0,"kK:fatura:IS1:acik":0,"kY:kart:KS1:toplam":90000,"kY:kart:KS1:kalan":0,"kY:kart:KS1:odenen":70000,"kY:cari:S1:bakiye":-10000,"kY:cari:S1:gecikmis":0,"kY:fatura:IS1:acik":0,"kY:kartTam:KS1":"{\\"toplam\\":90000,\\"odenen\\":70000,\\"kalan\\":0,\\"iade\\":30000,\\"durum\\":\\"active\\",\\"taksitler\\":[[1,\\"2027-02-01\\",30000,30000,0,\\"\\"],[2,\\"2027-03-01\\",30000,30000,0,\\"\\"],[3,\\"2027-04-01\\",30000,0,0,\\"\\"]]}","kY:kalemler:KS1":"2027-02-01 30000 | 2027-03-01 30000 | 2027-04-01 30000","adim:t-S1:durum":"ok"}
+# (node:20578) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20578) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20578) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20578) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (D6) d71-c5c-mahsup-kilit-komsular cari IK + yedek — k2'de yedek, geri yükle, kilit 31.12: kart k1'deki hâliyle aynı (900); açılışta ikinci kesim yok
+    ok 4 - (D6) d71-c5c-mahsup-kilit-komsular cari IK + yedek — k2'de yedek, geri yükle, kilit 31.12: kart k1'deki hâliyle aynı (900); açılışta ikinci kesim yok
+      ---
+      duration_ms: 2193.252491
+      type: 'test'
+      ...
+    # {"k1:kartTam:KIK":"{\\"toplam\\":90000,\\"odenen\\":30000,\\"kalan\\":30000,\\"iade\\":30000,\\"durum\\":\\"active\\",\\"taksitler\\":[[1,\\"2027-02-01\\",30000,30000,0,\\"\\"],[2,\\"2027-03-01\\",30000,0,0,\\"\\"],[3,\\"2027-04-01\\",30000,0,30000,\\"\\"]]}","k1:kalemler:KIK":"2027-02-01 30000 | 2027-03-01 30000 | 2027-04-01 30000","k1:kart:KIK:toplam":90000,"k1:cari:IK:bakiye":30000,"k1:cari:IK:gecikmis":0,"k2:kartTam:KIK":"{\\"toplam\\":60000,\\"odenen\\":30000,\\"kalan\\":30000,\\"iade\\":0,\\"durum\\":\\"active\\",\\"taksitler\\":[[2,\\"2027-03-01\\",30000,30000,0,\\"\\"],[3,\\"2027-04-01\\",30000,0,30000,\\"\\"]]}","k2:kalemler:KIK":"2027-03-01 30000 | 2027-04-01 30000","k2:kart:KIK:toplam":60000,"k2:cari:IK:bakiye":30000,"k2:cari:IK:gecikmis":0,"kR0:kartTam:KIK":"{\\"toplam\\":60000,\\"odenen\\":30000,\\"kalan\\":30000,\\"iade\\":0,\\"durum\\":\\"active\\",\\"taksitler\\":[[2,\\"2027-03-01\\",30000,30000,0,\\"\\"],[3,\\"2027-04-01\\",30000,0,30000,\\"\\"]]}","kR0:kalemler:KIK":"2027-03-01 30000 | 2027-04-01 30000","kR0:kart:KIK:toplam":60000,"kR0:cari:IK:bakiye":30000,"kR0:cari:IK:gecikmis":0,"kR:kartTam:KIK":"{\\"toplam\\":90000,\\"odenen\\":30000,\\"kalan\\":30000,\\"iade\\":30000,\\"durum\\":\\"active\\",\\"taksitler\\":[[1,\\"2027-02-01\\",30000,30000,0,\\"\\"],[2,\\"2027-03-01\\",30000,0,0,\\"\\"],[3,\\"2027-04-01\\",30000,0,30000,\\"\\"]]}","kR:kalemler:KIK":"2027-02-01 30000 | 2027-03-01 30000 | 2027-04-01 30000","kR:kart:KIK:toplam":90000,"kR:cari:IK:bakiye":30000,"kR:cari:IK:gecikmis":0}
+    1..4
+ok 24 - 2.5.3 P1d — kilit yeniden konunca kart ilk kilitteki hâline döner (S-P1C-1 = B)
+  ---
+  duration_ms: 7083.032755
+  type: 'suite'
+  ...
+# (node:20670) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20670) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P1e — tutulan paylı kartlar: carilerin listesiyle dar okuma = listesiz okumanın kesişimi
+    # Subtest: devirsiz: A (kilit altında iade) · B (iade kilitten önce) · C (iade iptal) · D (iadesiz) · E (kartsız fatura, kilit altında iade)
+    ok 1 - devirsiz: A (kilit altında iade) · B (iade kilitten önce) · C (iade iptal) · D (iadesiz) · E (kartsız fatura, kilit altında iade)
+      ---
+      duration_ms: 1597.851818
+      type: 'test'
+      ...
+# (node:20670) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20670) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20670) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: devirli: arşivdeki faturanın kartı (A, kilit altında iade) · B (iadesiz)
+    ok 2 - devirli: arşivdeki faturanın kartı (A, kilit altında iade) · B (iadesiz)
+      ---
+      duration_ms: 3815.657205
+      type: 'test'
+      ...
+    1..2
+ok 25 - 2.5.3 P1e — tutulan paylı kartlar: carilerin listesiyle dar okuma = listesiz okumanın kesişimi
+  ---
+  duration_ms: 5414.448982
+  type: 'suite'
+  ...
+# (node:20828) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P1f B4 — Kartı Kapat'la kapanmış kartta var olan tahsilat büyütülemez; küçültme, silme, tutarı değişmeyen düzeltme serbest; Yeniden Aç'ta normal sınır
+    # Subtest: kapalı kart: büyütme (Fazlasını Avans Yaz ile de) 409 ve hiçbir şey yazılmaz; tutarı aynı not düzeltmesi, küçültme ve silme serbest; Silinenler'den geri yükleme 409 (KS41-5 aynen)
+    ok 1 - kapalı kart: büyütme (Fazlasını Avans Yaz ile de) 409 ve hiçbir şey yazılmaz; tutarı aynı not düzeltmesi, küçültme ve silme serbest; Silinenler'den geri yükleme 409 (KS41-5 aynen)
+      ---
+      duration_ms: 295.557598
+      type: 'test'
+      ...
+    # Subtest: Yeniden Aç görmüş kart açık sayılır (KS42-3 = A): aynı büyütme normal sınırla yazılır
+    ok 2 - Yeniden Aç görmüş kart açık sayılır (KS42-3 = A): aynı büyütme normal sınırla yazılır
+      ---
+      duration_ms: 159.596345
+      type: 'test'
+      ...
+    1..2
+ok 26 - 2.5.3 P1f B4 — Kartı Kapat'la kapanmış kartta var olan tahsilat büyütülemez; küçültme, silme, tutarı değişmeyen düzeltme serbest; Yeniden Aç'ta normal sınır
+  ---
+  duration_ms: 985.284403
+  type: 'suite'
+  ...
+# (node:20847) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20847) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P1f — tutulan paylı kartlar Cari Listesi'nde TEK okumayla (hız; ders 47): okuma biçimi + toplu = tek kart okuması
+    # Subtest: devirsiz: A (kilit altında iade) · B (iade kilitten önce) · C (iade iptal) · D (iadesiz) · E (kartsız fatura) · F (kilit altında iki iade)
+    ok 1 - devirsiz: A (kilit altında iade) · B (iade kilitten önce) · C (iade iptal) · D (iadesiz) · E (kartsız fatura) · F (kilit altında iki iade)
+      ---
+      duration_ms: 1358.735142
+      type: 'test'
+      ...
+# (node:20847) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: devirli: arşivdeki faturanın kartı (A, kilit altında iade) · B (iadesiz) — toplu okumada faturası canlı dosyada olmayan kart arşiv yolundan
+    ok 2 - devirli: arşivdeki faturanın kartı (A, kilit altında iade) · B (iadesiz) — toplu okumada faturası canlı dosyada olmayan kart arşiv yolundan
+      ---
+      duration_ms: 2516.917568
+      type: 'test'
+      ...
+    1..2
+ok 27 - 2.5.3 P1f — tutulan paylı kartlar Cari Listesi'nde TEK okumayla (hız; ders 47): okuma biçimi + toplu = tek kart okuması
+  ---
+  duration_ms: 3876.434115
+  type: 'suite'
+  ...
+# (node:20876) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.3 P1f B1 — WhatsApp / Ödeme Hatırlatma'nın gecikmişi kart penceresinin dağılımından (bağsız tahsilat, tam iade, taksitsiz kalan)
+    # Subtest: W2 — iadesiz bağsız tahsilat: ileti 2 taksit / 600 TL, en eski gecikmiş vade 01.03.2027 (kart penceresi ve Gecikmiş Borç ile aynı); önizleme, kişi listesi ve gönderim anı
+    ok 1 - W2 — iadesiz bağsız tahsilat: ileti 2 taksit / 600 TL, en eski gecikmiş vade 01.03.2027 (kart penceresi ve Gecikmiş Borç ile aynı); önizleme, kişi listesi ve gönderim anı
+      ---
+      duration_ms: 170.834347
+      type: 'test'
+      ...
+    # Subtest: W1 — tam iade sonrası bize alacaklı müşteri: gecikmiş 0, ekstre iletisinde 'Vadesi geçen' / 'Sıradaki taksit' yok, hatırlatma elenir; iadeden ÖNCE kuyruğa alınmış hatırlatma gönderim anında elenir
+    ok 2 - W1 — tam iade sonrası bize alacaklı müşteri: gecikmiş 0, ekstre iletisinde 'Vadesi geçen' / 'Sıradaki taksit' yok, hatırlatma elenir; iadeden ÖNCE kuyruğa alınmış hatırlatma gönderim anında elenir
+      ---
+      duration_ms: 122.315353
+      type: 'test'
+      ...
+    # Subtest: K2 — taksitsiz ayrı kart (taksitlendirilmemiş kalan 800 gecikmiş): kart penceresi Geciken 800 aynen; eski anlam (taksit) 0 — ileti 'Vadesi geçen' demez, hatırlatma elenir
+    ok 3 - K2 — taksitsiz ayrı kart (taksitlendirilmemiş kalan 800 gecikmiş): kart penceresi Geciken 800 aynen; eski anlam (taksit) 0 — ileti 'Vadesi geçen' demez, hatırlatma elenir
+      ---
+      duration_ms: 35.306856
+      type: 'test'
+      ...
+    # Subtest: K3 — Kartı Kapat'la (Borçta Kalsın) kapanmış kart: kart penceresi gecikmişi aynen; eski anlam yalnız açık kartlar (2.5.2 ile aynı) — ileti 'Vadesi geçen' / 'Sıradaki taksit' demez, hatırlatma elenir
+    ok 4 - K3 — Kartı Kapat'la (Borçta Kalsın) kapanmış kart: kart penceresi gecikmişi aynen; eski anlam yalnız açık kartlar (2.5.2 ile aynı) — ileti 'Vadesi geçen' / 'Sıradaki taksit' demez, hatırlatma elenir
+      ---
+      duration_ms: 88.618409
+      type: 'test'
+      ...
+    1..4
+ok 28 - 2.5.3 P1f B1 — WhatsApp / Ödeme Hatırlatma'nın gecikmişi kart penceresinin dağılımından (bağsız tahsilat, tam iade, taksitsiz kalan)
+  ---
+  duration_ms: 956.959089
+  type: 'suite'
+  ...
+1..28
+# tests 119
+# suites 28
+# pass 119
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 72270.257684

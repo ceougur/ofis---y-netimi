@@ -179,6 +179,8 @@ function ensureHookApp(db) {
 /** Kanca kaydının uygulaması bağlantı kipinden: WhatsApp'ı Bağla → 'embedded' (DestekOfis uygulaması), öbürü → 'manual' (Elle Bağla — müşterinin uygulaması). */
 export const hookAppOf = mode => (mode === "embedded" ? "embedded" : "manual");
 export const HOOK_APPS = Object.freeze(["manual", "embedded"]);
+// devirwa (2.5.4): devrin durdurduğu iş "devir:<runId>" nedenini taşır (kimlik değişir) → sorguda tek ad "devir".
+const stopReasonSql = column => `CASE WHEN ${column} LIKE 'devir:%' THEN 'devir' ELSE ${column} END`;
 // R3 sorgusu (aşağıdaki q.sentBefore açıklaması). outer / tail: gruplanmış (cari → son an) ya da İş Q1'in satır satır biçimi (eşleşen anahtarlarla).
 // İş Z (2.4.8, T9 ORTA; yalnız sorgu PLANI, sonuç aynı): claim_keys üyeliğinde `+k.period_key` — tekli + değeri ve harmanlamayı değiştirmez (SQLite: "no-op"), yalnız
 // (job_id, attempt, period_key=?) dizin yoklamasını kapatır. Yoksa "Tüm Hareketler"in kişiye özel ~2.000 anahtarı HER talepte birer birer yoklanıyordu
@@ -196,8 +198,8 @@ const SENT_BEFORE_SQL = (outer, tail) => `${outer} FROM (SELECT c.account_id AS 
               AND (EXISTS (SELECT 1 FROM outcomes o WHERE o.job_id = c.job_id AND o.attempt = c.attempt AND o.outcome = 'accepted')
                 OR EXISTS (SELECT 1 FROM learned_wamids l WHERE l.job_id = c.job_id AND l.attempt = c.attempt))
               AND NOT (EXISTS (SELECT 1 FROM releases r WHERE r.job_id = c.job_id AND r.attempt = c.attempt)
-                AND (COALESCE((SELECT l.event || ':' || l.reason FROM batch_log l WHERE l.batch_id = c.batch_id ORDER BY l.seq DESC LIMIT 1),
-                  (SELECT 'stop:' || s.reason FROM batch_events s WHERE s.batch_id = c.batch_id AND s.event = 'stop'), '') IN ('stop:canceled', 'stop:restored', 'stop:moved', 'stop:reset', 'stop:removed')
+                AND (COALESCE((SELECT l.event || ':' || ${stopReasonSql("l.reason")} FROM batch_log l WHERE l.batch_id = c.batch_id ORDER BY l.seq DESC LIMIT 1),
+                  (SELECT 'stop:' || ${stopReasonSql("s.reason")} FROM batch_events s WHERE s.batch_id = c.batch_id AND s.event = 'stop'), '') IN ('stop:canceled', 'stop:restored', 'stop:moved', 'stop:reset', 'stop:removed', 'stop:devir')
                   OR EXISTS (SELECT 1 FROM job_stops js WHERE js.job_id = c.job_id))))
           OR EXISTS (SELECT 1 FROM deliveries d WHERE d.job_id = c.job_id))
       ${tail}`;
@@ -324,6 +326,8 @@ function buildWaLedger(db, { file, dir, log, fault }) {
     // test/whatsapp-dk9-ilke-248.test.mjs.
     // 2.5.0 W-2 (plan WHATSAPP-PAKETI-2.5.0 §1 W-2, İLKEYLE ilke 1): Bağlantıyı Kaldır ('stop:removed'; bekleyen işler "Durduruldu") ile duran Meta Bekletti de aynı
     // kuralla SAYILMAZ (bir daha denenmeyecek); geç teslim sayılır. Test: test/whatsapp-w2-kaldir-250.test.mjs.
+    // 2.5.4 devirwa (S-C5C-9 = A, kullanıcı 27.11.2026; ilke 1): yıl sonu devrinin durdurduğu ('stop:devir:<runId>') Meta Bekletti de aynı kuralla SAYILMAZ; geç teslim
+    // sayılır. Test: test/devir-whatsapp-durma-254.test.mjs.
     // KULLANICI KARARI ("KİME KAÇ KEZ" ilkesi, S4): kabul SON DENEME bazında — son deneme Meta'ca kabul edilmiş (eşzamanlı ya da sonradan öğrenilen wamid) olmalı; Meta
     // Bekletti'den sonra 2. deneme Sonucu Belirsiz / sonuçsuzsa 1. denemenin kabulü kişiyi "aldı" saymaz (almış olabilir → unsettled; işteki Yine de Gönder çıkmazsız).
     // "after" (asıl işin "Yine de Gönder" sınırı, yerel saatle açılış anı) TALEP anıyla (claims.at, yerel saat, istekten hemen önce) karşılaştırılır, kabul anıyla
@@ -495,7 +499,7 @@ function buildWaLedger(db, { file, dir, log, fault }) {
       guard("open", { batchId });
       q.open.run(String(batchId), String(companyId), String(at));
     },
-    /** Toplu işi durdurur (bitti, iptal, geri yükleme, sıfırlama, taşınma). Zaten durmuşsa yazılmaz (ilk neden kalır); yeniden açılmışsa (131049) yeni durdurma günlüğe. */
+    /** Toplu işi durdurur (bitti, iptal, geri yükleme, sıfırlama, taşınma, yıl sonu devri "devir:<runId>"). Zaten durmuşsa yazılmaz (ilk neden kalır); yeniden açılmışsa (131049) yeni durdurma günlüğe. */
     stopBatch(batchId, companyId, reason, at) {
       try {
         const state = this.batchState(batchId);
@@ -511,7 +515,7 @@ function buildWaLedger(db, { file, dir, log, fault }) {
     },
     /**
      * T2 dar kontrol ORTA-1: durmuş toplu işi yeniden açar (yalnız "done" — bütün işleri kabul edilmişken bir işine kancayla 131049 geldi; plan §7a 14). Başka nedenle
-     * (iptal, geri yükleme, sıfırlama, taşınma) durmuş toplu iş açılmaz. Dönüş: açıldı mı (yazılamazsa false + günlük).
+     * (iptal, geri yükleme, sıfırlama, taşınma, devir) durmuş toplu iş açılmaz. Dönüş: açıldı mı (yazılamazsa false + günlük).
      */
     reopenBatch(batchId, companyId, at) {
       try {
@@ -538,7 +542,7 @@ function buildWaLedger(db, { file, dir, log, fault }) {
     },
     liveBatches: companyId => q.liveOf.all(String(companyId)).map(row => row.batchId),
     liveCompanies: () => q.liveCompanies.all().map(row => row.companyId),
-    /** Şirketin bütün canlı toplu işlerini durdurur (geri yükleme, sıfırlama); durdurulanların kimlikleri. */
+    /** Şirketin bütün canlı toplu işlerini durdurur (geri yükleme, sıfırlama, yıl sonu devri); durdurulanların kimlikleri. */
     stopCompany(companyId, reason, at) {
       const ids = q.liveOf.all(String(companyId)).map(row => row.batchId);
       for (const batchId of ids) this.stopBatch(batchId, companyId, reason, at);

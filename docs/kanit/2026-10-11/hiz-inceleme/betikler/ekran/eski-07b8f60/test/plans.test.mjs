@@ -90,7 +90,7 @@ describe("taksit motoru (saf)", () => {
   it("Excel başlıklarını ve tarihleri tanır", () => {
     assert.deepEqual(mapHeaders(["Grup", "Alt Grup", "Adı Soyadı", "Bilgi Notu", "Telefonu", "Toplam Tutar", "Taksit Sayısı", "İlk Vade"]), { 0: "group", 1: "subgroup", 2: "name", 3: "note", 4: "phone", 5: "total", 6: "count", 7: "firstDue" });
     assert.deepEqual(mapHeaders(["PLAKA", "GÜZERGAH", "ÖĞRENCİ", "VELİ TELEFONU", "ÜCRET", "TAKSİT"]), { 0: "group", 1: "subgroup", 2: "name", 3: "phone", 4: "total", 5: "count" });
-    // Müşteri dosyası (Şahin Turizm): parantezli, noktalı ve çok kelimeli başlıklar (v2.0.5).
+    // Müşteri dosyası: parantezli, noktalı ve çok kelimeli başlıklar (v2.0.5).
     assert.deepEqual(mapHeaders(["S.N", "ADI SOYADI", "GRUBU (Plaka)", "ARA GRUBU (Okulu)", "TELEFONU", "Bilgi Notu - Adres", "TOPLAM TAKSİT TUTARI", "TEK TAKSİT ÜCRETİ", "TOPLAM TAKSİT ADETİ"]), { 0: "seq", 1: "name", 2: "group", 3: "subgroup", 4: "phone", 5: "note", 6: "total", 7: "installment", 8: "count" });
     assert.deepEqual(mapHeaders(["Sıra No", "Okul", "Öğrenci Adı", "Taksit Tutarı", "İlk Taksit Tarihi", "Açıklama"]), { 0: "seq", 1: "group", 2: "name", 3: "installment", 4: "firstDue", 5: "note" }, "tek alt grup kolonu grup sayılır");
     assert.equal(mapHeaders(["Telefon No", "Ad"])[0], "phone", "telefon numarası sıra no sayılmaz");
@@ -223,12 +223,12 @@ describe("taksit modülü API (v2.0.4)", () => {
     assert.match(text, /TAHSİLAT MAKBUZU/);
     assert.match(text, /Selin Kaya/, "tahsil eden");
     assert.ok(!/DestekOfis/i.test(text), text);
-    server.app.store.setSetting("office.name", "Şahin Turizm");
+    server.app.store.setSetting("office.name", "Örnek Şirket Turizm");
     text = pdfText((await personel.raw("GET", `/api/workspace/plans/${plan.id}/entries/${entry.id}/makbuz.pdf`)).buffer);
-    assert.match(text, /Şahin Turizm/);
+    assert.match(text, /Örnek Şirket Turizm/);
     assert.ok(!/DestekOfis/i.test(text));
     const statementText = pdfText((await admin.raw("GET", `/api/workspace/plans/${plan.id}/ekstre.pdf`)).buffer);
-    assert.match(statementText, /Şahin Turizm · Taksit ekstresi/);
+    assert.match(statementText, /Örnek Şirket Turizm · Taksit ekstresi/);
     assert.ok(!/DestekOfis/i.test(statementText), "ekstre de program adı taşımaz");
     server.app.store.setSetting("office.name", "");
   });

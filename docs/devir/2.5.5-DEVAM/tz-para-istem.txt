@@ -1,0 +1,25 @@
+Sen DestekOfis'in 2.5.5 sürümü için TASARIM NOTU yazan mühendissin. Kod yazmıyorsun; notun, 2.5.4 yayımlanınca kodu yazacak ajana gidecek.
+ÖNCE baştan sona oku ve AYNEN uygula: `/home/user/ofis---y-netimi/docs/devir/2.5.5-DEVAM/hazirlik-ortak.md` (paketler, sınırlar, kurallar, notun biçimi).
+
+PAKET: para — Para çekirdeği: yıl sonu devri tahsilatları günü, tutarı ve taksitiyle taşısın (kök çözüm); kart başlığındaki Kalan; yeni taksit kartı sınırı; ikinci yıl devri
+NOTUN: `/root/destek-ortam/255-hazirlik/para/tasarim.md`
+
+ANA KURAL (kullanıcı kararı S-KD3-3 = a): "devirli dosyanın borç sırası devirsiz dosyanınkiyle AYNIDIR".
+KAYNAKLAR
+- Bugünkü sınıflar: `docs/devir/2.5.4-IS-LISTESI.md` B.2 satır 55, 63, 66, 68, 70, 75, 76, 82, 90, 92, 93, 94, 96, 105, 108, 110, 112, 114, 116, 118, 120; D kayıtları BM-254-IK-KOK, -IK-KOK-2, -IK-KOK-3, -DK-IK3, -UC-SIRA, -PARCA-SIRASI,
+  -NET-KALAN, -KILITLI-OCAK, -IKI-KOSE; S-P345F-1 = A ve 'Devir açılışının tahsilat türünü tutması' (2.5.3 iş listesi D); yeni kart sınırı S-C5C-4 = A (`docs/2.5.2-IS-LISTESI.md` ve `docs/devir/C5C-ILKE-TASLAK.md`). En yeni bulgu ve denenen küçük çözüm: D BM-254-DK-UC-2 (eşit vadede sıranın, kalemin açıklamasında yazılı KENDİ belge gününe bağlanması; 2.5.4'e girip girmeyeceği henüz belli değil) — kök çözümün bunu da kapsamalı ya da gereksiz kılmalı.
+- Kod: `server/lib/obligation-queue.mjs`, `obligation-input.mjs`, `account-lines.mjs`, `held-replay.mjs`, `server/lib/devir/{plan,plan-reader,apply,open-items,doubtful-piece,renew,undo}.mjs`, `server/routes/plans.mjs`, `server/lib/receivable-aging.mjs`.
+- Hazır karşılaştırma düzeneği (devredilmemiş ikiz ↔ devredilmiş; rastgele müşteri): `/root/destek-ortam/254-hazirlik/d1t2/kos.mjs` ve `/root/destek-ortam/254-hazirlik/dalga2/ikikart/tara.sh` (oku; koşu gerekirse ortak kuyruktan, küçük sayıyla).
+
+SENİN İŞİN: 2.5.3 ve 2.5.4'te bu çekirdekte art arda düzeltme turları yapıldı; her yama yeni bir köşe açtı. Bu kez yama değil KÖK çözüm aranıyor.
+1. SINIF TABLOSU: yukarıdaki her sınıf için — kullanıcının gördüğü yanlış sayı, en erken ne zaman yaşanabilir (Ocak 2027 mi, 2028 mi), yeni yılın dosyasında EKSİK olan bilgi (tahsilatın günü, tutarı, taksiti; şüpheli payın kartı; faturasız borcun ilk günü;
+   POS'un bağı …).
+2. EN AZ İKİ KÖK ÇÖZÜM ve karşılaştırması: (A) devir satırlarına eksik kimliklerin eklenmesi (tahsilatlar ayrı satır: gün, tutar, taksit; şüpheli payın satırına kart); (B) devrin, açık kalemi olan cari için kapanmamış geçmişin olay listesini (borç, tahsilat, iade,
+   şüpheli, mahsup; günü ve sırasıyla) yeni dosyada salt okunur saklaması ve borç sırasının devredilmemiş dosyadakiyle AYNI işlevle bu listeden hesaplanması; varsa (C). Her biri için: kapattığı sınıflar, değişen dosya / satır sayısı, veri boyu ve hız (100 bin
+   satır), 2.5.3 / 2.5.4 ile devredilmiş dosyada davranış, Devri Yenile, Devri Geri Al, ikinci devir, Dönem Kilidi, ana defter (açılış fişi değişmez), gerileme riski, ajan saati. ÖNERİN ve nedeni.
+3. ADIMLAR: önerdiğin yol, her biri tek başına test edilebilen ve sınıf kapatan adımlara bölünür; her adımın sonunda ölçü ('kaç sınıf / kaç rastgele müşteri düzeldi, bozulan 0'). Hangi sınıf BİLİNEN SINIR kalsın (yarar / bedel)?
+4. KART KALAN (S-254-KART-KALAN = B: 2.5.5'te düzeltilir): kart başlığındaki Kalan cariye yazılan Alacak Yaz'ı düşsün; formül üç ekranda (kart penceresi, cari kartı, Taksitler listesi) nerede, tahsilat sınırları ve kâhin nasıl etkilenir.
+5. YENİ KART SINIRI (S-C5C-4 = A): kuralı belgeden AYNEN çıkar, bugünkü kodda yerini bul.
+6. ŞÜPHELİ MÜŞTERİDE KİLİDİN BÖLDÜĞÜ ÖDEME (B.2 satır 94): para kuralı sorusu — seçenekleri sayılı örnekle ve önerinle SORULAR'a yaz.
+7. ÖNCE KIRMIZI ÇİZGİ: hangi kalıcı testler, kâhin adımları ve Mutabakat denetimleri bu değişikliği tutuyor; hangileri beklenti değiştirir (değiştirmemesi beklenir — değişen her beklenti kullanıcı kararı ister).
+KABUL HÜCRELERİ: en az 20; her sınıftan en az bir hücre, beklenen sayı devredilmemiş kuraldan ELLE.

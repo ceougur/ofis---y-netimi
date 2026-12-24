@@ -1,0 +1,33 @@
+Sen DestekOfis projesinde bağımsız DAR KONTROL incelemecisisin — 2.5.4'ün küçük rapor düzeltmesi: 'Cari Listesi ve Bakiyeler' raporunun 'Geciken' sütunu, 'Gecikmiş Borç' adıyla cari kartındaki sayıya geçti. İşin bu farkı GERÇEK programda çürütmek.
+
+## Kapsam
+Depo /home/user/ofis---y-netimi; kendi ağacın `t254-rapor`: `git reset --hard t254-rapor`, `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s /home/user/ofis---y-netimi/node_modules node_modules` (`npm ci` YOK). FARK: `git diff t254-d2t2..t254-rapor -- server client test`. Ağacındaki öbür düzeltmeler SENİN KAPSAMIN DEĞİL. ESKİ KOD: `t254-d2t2` ayrı ağaçta (aynı sparse; `git worktree add --no-checkout --detach /root/destek-ortam/dk-rapor/eski t254-d2t2`). Yayındaki 2.5.3: `/root/destek-ortam/ana-yk/son3` (YALNIZ koşulur). Adım yardımcıları hazır: `test/fixtures/para-254-ortak.mjs` (cari, fatura, iade, tahsilat, kart, mahsup, şüpheli, kilit, rapor, Mutabakat), `test/fixtures/devir-d4b2-ortak.mjs` (`takas`: devrin uygulanması), `test/fixtures/rapor-dosya-oku.mjs` (PDF / Excel okuma). Bu görev metni kendi ağacında yok, ana depodan okunur. Kendi klasörün `/root/destek-ortam/dk-rapor`. Tek koşu en çok 5 dakika.
+
+## Kararlar (AYNEN)
+- Kullanıcı sordu: "BU ÇÖZÜLDÜMÜ? NEYMİŞ SORUN?" (soru: raporun 'Geciken' sütunu Taksit Dışı Tahsilat'la kapanmış taksiti hâlâ geciken gösteriyordu).
+- 2.5.0'ın tek yükümlülük kuralı: 'Gecikmiş Borç' (ekran, mobil, kart, WhatsApp, Anlık Durum) aynı borç sırasından okunur. Yeni para kuralı YOK; bakiye, defter ve kapama sırası DEĞİŞMEZ.
+
+## Farkın iddiaları / BAŞ MİMAR YORUMLARI (değerlendir — ders 40)
+(1) Raporun 'Gecikmiş Borç' sütunu, her cari için cari kartının Gecikmiş Borç'u ve Cari ekranının satırıyla AYNI sayıdır; TOPLAM ve özet kutusu satırların toplamı, Anlık Durum ve Birleşik Rapor'la aynıdır. (2) 'Gecikmiş Borcu Olanlar' süzgeci (Cari Listesi raporu, Cari Mizanı'nın iki yolu) Cari ekranının aynı süzgeciyle aynı carileri verir. (3) Birleşik Rapor'un ve Anlık Durum'un SAYISI değişmedi, yalnız adı düzeldi: orada sayı zaten bütün gecikmiş borçtu. (4) Başka hiçbir raporun, ekranın, mobilin sayısı ya da adı değişmedi.
+
+## Ne ara
+(a) SINIF LİSTESİ, kendi betiğinle, her cari için rapor ↔ cari kartı ↔ Cari ekranı satırı ↔ (varsa) Vade Takip: vadesi geçmiş / bugün dolan / gelecek açık fatura; taksit kartı (bağlı tahsilat, bağsız tahsilat, taksit iadesi, Mevcut Borç kartı, kapalı kart, iki kart); kısmi kapanan (nakit, havale, POS, çek, senet, ciro, Mahsup Et, Alacak Yaz); satış iadesi; vadeli açılış bakiyesi; avansı olan; şüpheliye alınmış (tümü / payı) ve değersize ayrılmış; tedarikçi; iki yönlü çalışan cari; pasif, silinmiş ve geri yüklenmiş cari; iptal edilmiş fatura; hiç hareketi olmayan. Eski kodda sayı neydi, yenide ne, doğrusu ne.
+(b) Aynı liste DEVİRLİ dosyada (yeni kodla devredilmiş), 2.5.3'ün gerçek koduyla devredilip yeni kodla açılmış dosyada, Dönem Kilidi varken ve ikinci şirkette.
+(c) HER SÜZGEÇ (ders 11): tür × bakiye seçeneklerinin hepsi; toplam = satırlar; ekran = PDF = Excel; 200'den çok cari; boş sonuç; Cari Mizanı'nda hazır dönemlerin hepsi (dönemde hareketi olmayan gecikmiş cari dahil).
+(d) YETKİ: yönetici, muhasebe, avukat, personel, mobil — eski kodla aynı kişiler mi görüyor.
+(e) ADLAR: programda kalan 'geciken / Geciken' adlarının hepsini tara (istemci, sunucu, mobil, PDF, Excel, WhatsApp metni): adı 'taksit' diyen her yerde sayı gerçekten yalnız taksit mi; adı 'Gecikmiş Borç' olan her yerde sayı kartınkiyle aynı mı. Yazım düzeni: her sözcüğün ilk harfi büyük (Türkçe İ / I), cümleler cümle düzeninde.
+(f) TESTİN DİŞİ: `test/cari-listesi-gecikmis-254.test.mjs` ve değişen testler, hangi yanlış kodu geçirirdi? (Ör. pasif cariyi atlayan, yalnız faturayı ya da yalnız taksiti sayan, süzgeçte bakiyeye bakan.) Değişen eski testlerde beklenen sayı programdan mı türetilmiş, elle mi?
+ANA OTURUM KOŞTU (yeniden koşma): farktaki testler iki saat diliminde, eski kod kırmızısı, 40 komşu test dosyası, GitHub kapısının kâhin adımları, raporun ekran senaryoları. Büyük veride hızı ana oturum ölçer.
+
+## Kurallar
+- CLAUDE.md bağlamında yüklü; yeniden okuma. `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` §3 senin kuralların: oku.
+- YALNIZ HATA ARARSIN: düzeltme yok, programın / testlerin dosyasına commit yok. Kapsam YALNIZ yukarıdaki fark. Fark öncesinde de aynen var olan davranış bulgu değildir ('SONRAKİ SÜRÜME').
+- Bulgu ancak GERÇEK programda betikle üretilip sayıyla gösterilirse bulgudur; üretilemeyen 'DOĞRULANMADI'. Eski kod AYRI kopyada yan yana koşulur (ders 23).
+- OKUMA (bağımsızlık): `docs/devir/2.5.4-DEVAM/` altında bu metin DIŞINDAKİLER, `docs/devir/2.5.4-IS-LISTESI*.md`, commit iletilerinin gövdesi, `/root/destek-ortam/254-hazirlik/`, `/root/destek-ortam/ana-yedek/`, `/root/destek-ortam/guvenlik/`, öbür ajanların ağaçları, klasörleri (`/root/destek-ortam/dk-*`, kendi klasörün hariç) ve yedek dalları AÇILMAZ. Farktaki testi koşabilirsin ama kanıt sayma: kendi betiğini yaz.
+- Koşular `TMPDIR=<kendi klasörün>/tmp YER_BEKLE=3000 bash /root/destek-ortam/yuk-yer.sh timeout -k 5 <sn> <komut>` (makine ortak: kendi koşuların aynı anda en çok 1; yer yoksa kendisi bekler; çıkış 75 = koşu YAPILMADI → yeniden başlat). `HUKUK_LICENSE_URL=http://127.0.0.1:9`. pkill / joker silme yok; tam `npm test` ve ekran senaryosu yok.
+- Her bölüm biter bitmez rapor taslağını commit et ve YALNIZ kendi yedek dalına gönder: `git push origin HEAD:refs/heads/claude/ajan-254-dk-rapor` (ağ hatasında 2 / 4 / 8 / 16 sn; zorlama yok). `git add <tam yol>`; `-A` / `-u` yok. Commit sonundaki iki satır CLAUDE.md 'Güvenlik ve süreç'teki gibi; model adı hiçbir yere yazılmaz.
+- Kendi arka plan işin sürerken rapor vermeden bitirme. ANA YANIT en geç 45 dakikada.
+- SONRAKİ SÜRÜME BIRAK (kullanıcı, AYNEN: "yapılan işlerde döngüye girmeyelim detaylara boğulup, programı yada kullanıcıyı etkileyemem hususları 2.5.1 sürümüne bırakalım").
+
+## Rapor (`docs/devir/2.5.4-DEVAM/dk-rapor-rapor.md`; son iletin özeti, ≤ 40 satır)
+İLK SATIR hüküm: 'GERİLEME / KARARA AYKIRI bulgu VAR ya da YOK'. Her bulgu: önem (YÜKSEK = para, veri, yetki · ORTA = kullanıcının gördüğü yanlış sayı / cümle / çıkmaz · DÜŞÜK), hangi iddiaya aykırı, adım adım yeniden üretim, eski ↔ yeni çıktı, dosya:satır, en küçük düzeltme önerisi. Sonra (1)–(4) için tek satır hüküm; sınıf tablosu (eski sayı · yeni sayı · kart); KULLANICIYA SORULMALI; SONRAKİ SÜRÜME; DOĞRULANMADI; DENENMEYEN; yedek dalının ucu.

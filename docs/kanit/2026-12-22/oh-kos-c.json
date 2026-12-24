@@ -1,0 +1,38 @@
+{
+  "ad": "oh-kos-c",
+  "komut": "node --test test/devir-d3-wa.test.mjs test/devir-d4c1-whatsapp.test.mjs test/tyk-api-250.test.mjs test/yazim-duzeni.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs",
+  "commit": "c4715356647d432440b20c7ab58c434bba9fc08e",
+  "dal": "worktree-agent-ab0c0d0e024f8ab2c",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T17:18:07.602Z",
+  "sure_sn": 9.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 102,
+    "gecen": 101,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "aynı süreçte gerçek programı açan her createApp çağrısı (test/ + tools/) lisans servisine deneme atamaz",
+      "konum": "test/lisans-servisi-izolasyonu.test.mjs:72:1",
+      "hata": "lisans uygulaması açık, zamanlayıcısı açık createApp çağrıları (startLicenseTimers: false ya da license: { enforce: false } verin) · + actual - expected · + [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/oh/kanit/2026-12-22/oh-kos-c.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-ab0c0d0e024f8ab2c",
+  "ham_cikti_sha256": "805eb846344c959eabf54f7642240d753048ad0246f85a129055995a9e6985e0",
+  "ham_cikti_bayt": 37256
+}

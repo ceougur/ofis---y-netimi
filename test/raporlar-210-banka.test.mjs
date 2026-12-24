@@ -299,6 +299,11 @@ describe("2.1.0 Rapor Merkezi BANKALI veriyle: bütün para raporları × bütü
   const allBalance = acc => balanceOf(acc, null);
   // S229 = A (20.11.2026): "Carinin Mevcut Borcu" kartının aldığı ve henüz ödenmemiş kısım (kartın kalanı) Açık Faturalar'da faturadan düşer — o kısım kartın taksitlerinde.
   const coverLeft = acc => sum(E.plans.filter(p => p.cover && p.acc === acc), p => sum(p.items, it => it.remaining));
+  // 2.5.4: carinin gecikmiş borcu = vadesi geçen taksitler + karta alınmamış açık fatura (bu defterde açık faturaların hepsinin vadesi geçmiştir; taksit kartlarının kalanı faturadan ayrı sayılır).
+  const lateDebt = acc => {
+    const items = E.plans.filter(p => p.acc === acc).flatMap(p => p.items);
+    return r2(sum(items.filter(it => it.due < TODAY), it => it.remaining) + Math.max(0, allBalance(acc) - sum(items, it => it.remaining)));
+  };
   const live = () => E.inv.filter(r => !r.cancelled);
   const KEYS = ["A", "B", "C", "S", "D", "X"];
   const movement = (list, range) => ({
@@ -545,10 +550,9 @@ describe("2.1.0 Rapor Merkezi BANKALI veriyle: bütün para raporları × bütü
       for (const row of data.rows) assert.ok(keys.map(k => accName[k]).includes(row[name]), `mizan type=${c.type}: ${row[name]}`);
     },
     "cari-listesi"(data, c) {
-      const overdueOf = key => sum(E.plans.filter(p => p.acc === key).flatMap(p => p.items).filter(it => it.due < TODAY), it => it.remaining);
       const keys = KEYS.filter(k => !c.type || accType[k] === c.type).filter(k => {
         const b = allBalance(k);
-        return !c.side || (c.side === "debtor" ? b > 0 : c.side === "creditor" ? b < 0 : c.side === "zero" ? b === 0 : c.side === "nonzero" ? b !== 0 : overdueOf(k) > 0);
+        return !c.side || (c.side === "debtor" ? b > 0 : c.side === "creditor" ? b < 0 : c.side === "zero" ? b === 0 : c.side === "nonzero" ? b !== 0 : lateDebt(k) > 0);
       });
       const name = col(data, "Cari");
       assert.deepEqual(data.rows.map(r => r[name]).sort(), keys.map(k => accName[k]).sort(), `cari listesi type=${c.type} side=${c.side}`);
@@ -558,7 +562,7 @@ describe("2.1.0 Rapor Merkezi BANKALI veriyle: bütün para raporları × bütü
         assert.equal(moneyOf(row[col(data, "Borç")]), sum(list, r => r.debit), `borç ${key}`);
         assert.equal(moneyOf(row[col(data, "Alacak")]), sum(list, r => r.credit), `alacak ${key}`);
         assert.equal(moneyOf(row[col(data, "Bakiye")]), Math.abs(allBalance(key)), `bakiye ${key}`);
-        assert.equal(moneyOf(row[col(data, "Geciken")]) || 0, overdueOf(key), `geciken ${key}`);
+        assert.equal(moneyOf(row[col(data, "Gecikmiş Borç")]) || 0, lateDebt(key), `gecikmiş borç ${key}`);
       }
     },
     "cari-ekstre"(data, c, range) {

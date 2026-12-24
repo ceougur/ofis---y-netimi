@@ -1,0 +1,21 @@
+import subprocess, sys, os, re
+D="/root/destek-ortam/devirwa"; W=D+"/mutant"
+M=[
+("m1-liste","server/lib/whatsapp/defter.mjs",", 'stop:devir')",")"),
+("m2-dosyaya-bakmaz","server/lib/whatsapp/queue.mjs",'if (runId && devirYearsOfSetting(store.setting(DEVIR_YEARS_KEY, "")).some(item => item.runId === runId)) {','if (runId) {'),
+("m3-son-devir","server/lib/whatsapp/queue.mjs",'devirYearsOfSetting(store.setting(DEVIR_YEARS_KEY, "")).some(','devirYearsOfSetting(store.setting(DEVIR_YEARS_KEY, "")).slice(-1).some('),
+("m4-yenile-durdurur","server/app.mjs","stagedRestore?.ok && !stagedRestore.devir?.yenile)","stagedRestore?.ok)"),
+("m5-kip-cikisi-yok","server/app.mjs","if (inMaintenance()) queueRecoverPending = true;","if (inMaintenance()) queueRecoverPending = false;"),
+("m6-hep-toparlar","server/app.mjs","if (!on && queueRecoverPending)","if (!on)"),
+("m7-ok-bakmaz","server/app.mjs","if (!hub && stagedRestore?.ok && !stagedRestore.devir?.yenile)","if (!hub && stagedRestore && !stagedRestore.devir?.yenile)"),
+("m8-takasta-erken","server/routes/devir.mjs","    await terminatePreviews(company.id);\n    if (isRoot) {","    await terminatePreviews(company.id);\n    if (!isRoot) stopWhatsapp(entry, company);\n    if (isRoot) {"),
+("m9-hepsi-durur","server/routes/devir.mjs","whatsapp?.ledger.stopCompany(company.id, `devir:${entry.runId}`, clockNow().toISOString());","for (const item of companies.list()) whatsapp?.ledger.stopCompany(item.id, `devir:${entry.runId}`, clockNow().toISOString());"),
+]
+for ad,f,a,b in M:
+    p=os.path.join(W,f); s=open(p,encoding="utf-8",newline="").read()
+    if s.count(a)!=1: print(ad,"UYGULANAMADI",s.count(a),flush=True); continue
+    open(p,"w",encoding="utf-8",newline="").write(s.replace(a,b))
+    r=subprocess.run(["bash",D+"/kos.sh",W,ad,"UTC","600","--","test/devir-whatsapp-durma-254.test.mjs"],capture_output=True,text=True)
+    open(p,"w",encoding="utf-8",newline="").write(s)
+    out=r.stdout+r.stderr; open(f"{D}/{ad}.log","w").write(out)
+    print(ad,"cikis",r.returncode,re.findall(r"(\d+/\d+ geçti)",out)[-1:],[re.sub(r".*› ","",x)[:60] for x in re.findall(r"^\s*✖ (.*)$",out,re.M)],flush=True)

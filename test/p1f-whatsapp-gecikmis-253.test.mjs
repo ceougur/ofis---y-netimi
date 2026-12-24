@@ -22,6 +22,8 @@
 //   yalnız gönderim anını düzeltip önizlemeyi düzeltmeyen kod: W1 önizleme / kişi listesi 1 / 300.
 //   kapatılmış (Kartı Kapat — Borçta Kalsın) kartın görünen gecikmişini sayan kod: K3 600 ≠ 0 (eski anlam: yalnız AÇIK kartlar; 2.5.2 ile aynı).
 // Gerçek program + yerel sahte Meta (ders 30), elle işçi (ders 20), akan sahte saat (ders 13 / 14).
+// 2.5.4 oh (kullanıcı kararı S-C5C-1 = B: hatırlatma cari kartının Gecikmiş Borç'unu okur) — bilerek güncellendi: metin "N taksit" → "N kalem"; K2 0 → 1 / 800 gider; K3 0 → 2 / 600 gider
+// ("Sıradaki taksit" yalnız AÇIK kartlardan, aynen yok). W1 / W2 sayıları değişmedi (eski anlam ile Gecikmiş Borç bu iki durumda aynı). Yukarıdaki K2 / K3 = 0 satırları önceki sürümün anlamıdır.
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { OFFICE, URLS, startWa } from "./whatsapp-248-ortak.mjs";
@@ -84,7 +86,7 @@ describe("2.5.3 P1f B1 — WhatsApp / Ödeme Hatırlatma'nın gecikmişi kart pe
   it("W2 — iadesiz bağsız tahsilat: ileti 2 taksit / 600 TL, en eski gecikmiş vade 01.03.2027 (kart penceresi ve Gecikmiş Borç ile aynı); önizleme, kişi listesi ve gönderim anı", async () => {
     const c = await installmentSale("B1 W2 Bağsız Tahsilatlı", "0533 253 20 02");
     assert.deepEqual(await screens(c), { kartGeciken: 600, kartGecikenAdet: 2, gecikmisBorc: 600, bakiye: 600 }, "ekranlar (kâhin: 300 en eski taksiti öder)");
-    assert.deepEqual(await manual(c.id), { overdue: { count: 2, amount: 600 }, next: "2027-03-01:300", satirlar: ["Vadesi geçen: 2 taksit, 600,00 TL", "Sıradaki taksit: 01.03.2027 · 300,00 TL"] }, "elle gönderim iletisi");
+    assert.deepEqual(await manual(c.id), { overdue: { count: 2, amount: 600 }, next: "2027-03-01:300", satirlar: ["Vadesi geçen: 2 kalem, 600,00 TL", "Sıradaki taksit: 01.03.2027 · 300,00 TL"] }, "elle gönderim iletisi");
     const cari = await must("cari kartı", api.get(`/api/workspace/accounts/${c.id}`));
     assert.deepEqual([cari.totals.overdue, cari.totals.overdueCount, cari.totals.overdueInstallments], [600, 2, 900], "cari kartının eski anlam alanı görünen dağılımdan; kartların kendi hesabı overdueInstallments'ta aynen");
     assert.equal(await reminderPreview(c.id), "", "önizlemede gönderilecek");
@@ -113,16 +115,16 @@ describe("2.5.3 P1f B1 — WhatsApp / Ödeme Hatırlatma'nın gecikmişi kart pe
     assert.deepEqual(sentTo(c.name), [], "alacaklı müşteriye Ödeme Hatırlatma gitti");
   });
 
-  it("K2 — taksitsiz ayrı kart (taksitlendirilmemiş kalan 800 gecikmiş): kart penceresi Geciken 800 aynen; eski anlam (taksit) 0 — ileti 'Vadesi geçen' demez, hatırlatma elenir", async () => {
+  it("K2 — taksitsiz ayrı kart (taksitlendirilmemiş kalan 800 gecikmiş): kart penceresi Geciken 800; ileti 1 kalem / 800, hatırlatma gider (2.5.4 oh)", async () => {
     const acc = await customer("B1 K2 Taksitsiz Kart", "0533 253 30 03");
     const plan = await must("taksitsiz kart", api.post("/api/workspace/plans", { name: "B1 K2 Kart", accountId: acc.id, registeredOn: "2027-03-16", total: "800" }));
     const kart = await must("kart penceresi", api.get(`/api/workspace/plans/${plan.id}`));
     assert.deepEqual([kart.totals.overdue, kart.totals.overdueCount, kart.totals.overdueRest], [800, 0, 800], "kart penceresi (ön koşul): Geciken = taksitlendirilmemiş kalan");
-    assert.deepEqual(await manual(acc.id), { overdue: { count: 0, amount: 0 }, next: null, satirlar: [] }, "eski anlam yalnız taksit");
-    assert.equal(await reminderPreview(acc.id), "Gecikmiş Borç Yok");
+    assert.deepEqual(await manual(acc.id), { overdue: { count: 1, amount: 800 }, next: null, satirlar: ["Vadesi geçen: 1 kalem, 800,00 TL"] }, "taksitlendirilmemiş kalan da Gecikmiş Borç");
+    assert.equal(await reminderPreview(acc.id), "");
   });
 
-  it("K3 — Kartı Kapat'la (Borçta Kalsın) kapanmış kart: kart penceresi gecikmişi aynen; eski anlam yalnız açık kartlar (2.5.2 ile aynı) — ileti 'Vadesi geçen' / 'Sıradaki taksit' demez, hatırlatma elenir", async () => {
+  it("K3 — Kartı Kapat'la (Borçta Kalsın) kapanmış kart: kart penceresi gecikmişi aynen; ileti 2 kalem / 600 der, 'Sıradaki taksit' demez, hatırlatma gider (2.5.4 oh)", async () => {
     const acc = await customer("B1 K3 Kapalı Kart", "0533 253 40 04");
     const f = await must("satış faturası", api.post("/api/workspace/invoices", { kind: "sale", accountId: acc.id, issueDate: "2026-12-01", lines: [{ name: "Hizmet", qty: 3, unitPrice: 300, discountRate: 0, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "installments", installments: { count: 3, firstDue: "2027-02-01" } }, force: true, cashForce: true }));
     const planId = f.planId || f.plan?.id;
@@ -130,7 +132,7 @@ describe("2.5.3 P1f B1 — WhatsApp / Ödeme Hatırlatma'nın gecikmişi kart pe
     await must("Kartı Kapat", api.put(`/api/workspace/plans/${planId}`, { status: "closed", closeRemaining: 600 }));
     const kart = await must("kart penceresi", api.get(`/api/workspace/plans/${planId}`));
     assert.deepEqual([kart.status ?? kart.plan?.status, kart.totals.overdue], ["closed", 600], "kart penceresi (ön koşul): kapalı kartın kalanı gecikmiş görünür (Borçta Kalsın)");
-    assert.deepEqual(await manual(acc.id), { overdue: { count: 0, amount: 0 }, next: null, satirlar: [] }, "kapalı kart eski anlamda sayılmaz");
-    assert.equal(await reminderPreview(acc.id), "Gecikmiş Borç Yok");
+    assert.deepEqual(await manual(acc.id), { overdue: { count: 2, amount: 600 }, next: null, satirlar: ["Vadesi geçen: 2 kalem, 600,00 TL"] }, "Borçta Kalsın: kalan carinin gecikmiş borcu");
+    assert.equal(await reminderPreview(acc.id), "");
   });
 });

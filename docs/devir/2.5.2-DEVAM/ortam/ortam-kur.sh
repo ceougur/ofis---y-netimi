@@ -17,7 +17,7 @@ if [ ! -e $P/chromium_headless_shell-1194/chrome-linux/headless_shell ]; then
   ln -sfn /opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell $P/chromium_headless_shell-1194/chrome-linux/headless_shell || exit 1
   for d in chromium-1194 chromium_headless_shell-1194; do touch $P/$d/INSTALLATION_COMPLETE $P/$d/DEPENDENCIES_VALIDATED; done
 fi
-cp $D/yuk-kilit.sh $O/yuk-kilit.sh || exit 1
+cp $D/yuk-kilit.sh $O/yuk-kilit.sh && cp $D/yuk-yer.sh $O/yuk-yer.sh || exit 1
 [ -e $O/olcum.lock ] || touch $O/olcum.lock; [ -e $O/tam-npm-test.lock ] || touch $O/tam-npm-test.lock
 PLAYWRIGHT_BROWSERS_PATH=$P node -e "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();console.log('tarayıcı açıldı',b.version());await b.close()})().catch(e=>{console.error('TARAYICI AÇILMADI',e.message.slice(0,200));process.exit(1)})" || exit 1
 bash $O/yuk-kilit.sh echo "yük sarıcısı çalıştı"

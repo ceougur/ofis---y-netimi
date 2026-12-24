@@ -2756,9 +2756,11 @@
   const debtText = (minor, currency = "TRY") => (minor > 0 ? `Alacak ${fmt(minor, currency)}` : `Borç ${fmt(-minor, currency)}`);
   const balanceOf = (data, id) => (id && id !== "none" ? data?.balances?.accounts?.[id] || null : null);
   const accountOf = (data, id) => data?.accounts?.find(account => account.id === id) || null;
+  // Kaydın kendi hesabı: pasife alınmışsa listede yoktur (sunucu choices().passive); düzeltmede yine seçili görünür ki kayıt değişmeden kaydedilebilsin.
+  const recordedAccount = (data, id) => accountOf(data, id) || data?.passive?.accounts?.find(account => account.id === id) || null;
   /** Seçenek adı: "Ziraat Bankası · Ana TL (ZIR-TL) — 18.160,00 ₺"; kartta "Yapı Kredi · World •••• 1234 (YK-K1) — Borç 3.000,00 ₺". */
   function optionText(account, data) {
-    const base = `${account.label}${account.cardLast4 ? ` •••• ${account.cardLast4}` : ""} (${account.code})`;
+    const base = `${account.label}${account.cardLast4 ? ` •••• ${account.cardLast4}` : ""} (${account.code})${account.passive ? " · Pasif" : ""}`;
     const b = balanceOf(data, account.id);
     if (!b) return base;
     return `${base} — ${account.kind === "card" ? debtText(b.atMinor, b.currency) : plainMoney(b.atMinor, b.currency)}`;
@@ -2940,10 +2942,11 @@
   // K2 (plan §3.5, §4.6, §8.9 "'Kredi Kartı' seçilince Kurumsal Kart"): form "card" = Kurumsal Kredi Kartı hesapları. Kartta varsayılan ön seçim
   // yoktur (preselect false): birden çok kartta kullanıcı kartı kendisi seçer (çokta seçim zorunlu); tek kartta bilgi satırı.
   // none (2.5): "Hesapsız (Açılıştan Önce)" seçeneği (para satırı formları; çek hesabında yok). required (2.6): senet önerisi zorunlu değil.
-  function pickerHtml(data, { form = "bank", value = "", name = "bankAccountId", label = "Banka Hesabı", keepLabel = "", note = null, choose = "Hesap Seçin", preselect = true, define: defineKind = "", defineHint = null, none: noneOption = true, required = true } = {}) {
+  // recorded: false (yeni kayıt): value yalnız öneridir; hesap pasife alınmışsa listeye gelmez, etkin hesaplardan seçilir.
+  function pickerHtml(data, { form = "bank", value = "", name = "bankAccountId", label = "Banka Hesabı", keepLabel = "", note = null, choose = "Hesap Seçin", preselect = true, define: defineKind = "", defineHint = null, none: noneOption = true, required = true, recorded = true } = {}) {
     const meta = data?.forms?.[form];
     const accounts = (meta?.ids || []).map(id => data.accounts.find(account => account.id === id)).filter(Boolean);
-    const current = value ? data?.accounts?.find(account => account.id === value) : null;
+    const current = value ? (recorded ? recordedAccount : accountOf)(data, value) : null;
     if (!accounts.length && !current) return defineKind && DEFINES.has(defineKind) ? { mode: "define", accountId: "", html: defineHtml(defineKind, { hint: defineHint }) } : { mode: "none", accountId: "", html: "" };
     // Tek hesap: yalnız bilgi satırı; kimlik GÖNDERİLMEZ (m1: ekranın eski görünümü sunucunun seçimini ezmesin). Düzeltmede satırın bağı
     // sunucuda korunur (pickRef: önceki bağ), yeni satırda sunucu tek uygun hesabı kendisi seçer.
@@ -3229,10 +3232,11 @@
       form.querySelectorAll("[data-cheque-pick]").forEach(node => node.remove());
       const instrument = form.querySelector(`[name="${instrumentName}"]`)?.value || cheque?.instrument || "cheque";
       const note = instrument === "note";
+      // Düzeltmede kayıttaki değer gelir: önerisi olmayan senede hesap kendiliğinden seçilmez (preselect yalnız yeni senette).
       const value = forced || (cheque && cheque.instrument === instrument ? cheque.bankAccountId || "" : "");
       // Çok hesapta ön seçim yok (kart gibi): kullanıcı çekin hangi karneden verildiğini kendisi seçer.
       const keepLabel = cheque && !cheque.bankAccountId && !forced && !note ? `Değiştirme (Mevcut: ${cheque.bank || "—"})` : "";
-      const picked = pickerHtml(data, note ? { form: "note", name: "bankAccountId", label: "Ödeme Hesabı (Öneri)", choose: "Önerilmez", required: false, none: false, value } : { form: "cheque", name: "bankAccountId", label: "Çek Hesabı", define: "cheque", none: false, preselect: false, value, keepLabel, note: label => `${label} hesabının karnesinden verilir.` });
+      const picked = pickerHtml(data, note ? { form: "note", name: "bankAccountId", label: "Ödeme Hesabı (Öneri)", choose: "Önerilmez", required: false, none: false, preselect: cheque?.instrument !== instrument, value } : { form: "cheque", name: "bankAccountId", label: "Çek Hesabı", define: "cheque", none: false, preselect: false, value, keepLabel, note: label => `${label} hesabının karnesinden verilir.` });
       const input = textField.querySelector("input");
       // Çek hesabı seçilebiliyorsa "Banka / Şube" metni gizlenir ve gönderilmez (sunucu hesabın adını yazar); senette metin kalır.
       const hideText = !note && (picked.mode === "single" || picked.mode === "many");
@@ -3363,6 +3367,7 @@
     attachChequePicker,
     // v2.2.0 (İz 2.7): seçicide bakiye (fatura peşin satırı da kullanır): seçenek adı, seçilenin bakiye satırı, Nakit Kasa satırı, tarihe göre bakiye.
     optionText,
+    recordedAccount,
     balanceLine,
     cashLine,
     balances,

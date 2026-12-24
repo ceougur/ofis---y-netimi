@@ -428,7 +428,7 @@
         // v2.2.0 (İz 2.5–2.6): verilen çekin ödemesinde hesap çekin Çek Hesabı; senette önerilen hesap (yoksa Senet Kullan işaretli ilk hesap).
         const own = action === "pay" ? cheque.bankAccountId || "" : "";
         // 2.7: seçicide bakiye — tutar evrakın tutarı (ödemede hesaptan çıkar, tahsilde girer).
-        if (moneyAction && HOF.bank?.attachPicker) HOF.bank.attachPicker(dialog.querySelector("form"), { methodName: "method", value: own, ...(action === "pay" && cheque.instrument === "note" && !own ? { suggest: "note" } : {}), direction: action === "pay" ? "out" : "in", amount: () => Number(cheque.amount) || 0 });
+        if (moneyAction && HOF.bank?.attachPicker) HOF.bank.attachPicker(dialog.querySelector("form"), { methodName: "method", value: own, recorded: false, ...(action === "pay" && cheque.instrument === "note" && !own ? { suggest: "note" } : {}), direction: action === "pay" ? "out" : "in", amount: () => Number(cheque.amount) || 0 });
         // 2.5.0 Ç5-A (S48 = A, S66 = A): cariye işlenmemiş (carisiz) alınan evrak karşılıksız dönünce program cariyi sorar — seçilirse cari borçlanır, seçilmezse açılış geri alınmış
         // (açılış evrakı) ya da evrakın geliri geri alınmış sayılır. Seçim isteğe bağlı.
         if (action === "bounce" && cheque.direction === "in" && !cheque.accountId && !cheque.planId) {

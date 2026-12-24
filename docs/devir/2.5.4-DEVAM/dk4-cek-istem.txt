@@ -1,0 +1,43 @@
+Sen DestekOfis projesinde bağımsız DAR KONTROL incelemecisisin — 2.5.4'ün son küçük farkı: Faturayı Düzenle'de aynı numaralı çek / senet denetimi, iki kılavuz cümlesi, sürüm belgesinin iki maddesi. Önceki düzeltmelerin bazıları gerileme getirmişti; onları bağımsız kontrol yakaladı. İşin bu farkı GERÇEK programda çürütmek.
+
+## Kapsam
+Depo /home/user/ofis---y-netimi; kendi ağacın `t254-son4b`: `git reset --hard t254-son4b`, `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s /home/user/ofis---y-netimi/node_modules node_modules` (`npm ci` YOK). FARK: `git diff t254-son4a..t254-son4b -- server/routes/cheques.mjs server/routes/invoices.mjs test/duzenle-korunur-254.test.mjs docs/kilavuz/DestekOfis-Kullanim-Kilavuzu.html docs/2.5.4-DEGISIKLIKLER.md CHANGELOG.md`
+- `server/routes/cheques.mjs` (`invoiceCheques.create`, `assertDistinct`), `server/routes/invoices.mjs` (`writeIssued`'in çek döngüsü);
+- `test/duzenle-korunur-254.test.mjs` (K7'nin kardeş evrak bölümü);
+- kılavuzun iki cümlesi (Anlık Durum › Toplam Alacak; Yıl Sonu Devri › Devir Raporu) ve sürüm belgesinin §7'sindeki 'Faturanın ya da taslağın carisi değiştirilince …' maddesi.
+Aynı aralıktaki öbür dosyalar SENİN KAPSAMIN DEĞİL (ayrı incelemeci bakıyor). ESKİ KOD: `t254-son4a` ayrı ağaçta (`git -C /home/user/ofis---y-netimi worktree add --no-checkout --detach /root/destek-ortam/dk4-cek/eski t254-son4a`, aynı sparse ayarı, `git checkout`, aynı node_modules bağı). Yayındaki 2.5.3: `/root/destek-ortam/ana-yk/son3` (YALNIZ koşulur, içinde hiçbir şey değiştirilmez). Karşılaştırmanın asıl ölçüsü `t254-son3` (`/root/destek-ortam/ana-yk/aday2-254`, YALNIZ koşulur) ve 2.5.3'tür: eski ağaçta bu denetim eksikti. Yardımcılar: `test/banka-210-ortak.mjs` (`boot`), `test/banka-210-hesap-ortak.mjs` (`bootBank`; sabit saat 08.10.2026). Bu görev metni kendi ağacında yok, ana depodan okunur. Kendi klasörün `/root/destek-ortam/dk4-cek`. Tek koşu en çok 4 dakika.
+
+## Kararlar (AYNEN)
+- Aynı numaralı evrak: çek kartı ve yeni evrak formu 409 `cheque-duplicate` ile sorar, "Yine de" denirse (`allowDuplicate: true`) kabul eder; fatura formunda "Yine de" yoktur, aynı no reddedilir.
+- Kullanıcı (23.12.2026): "bu test modelini etkin haliyle son aday standart testlerine ekleyelim, prensiplere kaydet" — kural (prensip §2 2b): düzenleme penceresi dolu bir kayıtla açılır, hiçbir şey değiştirilmeden kaydedilir; veri tabanında hiçbir bilgi değişmez.
+- Kullanıcı (23.12.2026): "uç nokta  bulguları 2.5.5 sürümünde ele alabiliriz" — yayındaki 2.5.3'te de olan ender fark bu sürümde düzeltilmez; bu sürümün getirdiği hata uç durum sayılmaz.
+- Kullanıcı (23.12.2026): "eskiden verdiğimiz doğru kararlarla yeni kararların çelişmemesine de dikkat edelim."
+
+## Farkın iddiaları / BAŞ MİMAR YORUMLARI (değerlendir — ders 40)
+(1) Aynı no denetimi faturanın bütün evrakı yazıldıktan sonra, yalnız YENİ ya da no'su / türü / bankası DEĞİŞEN satırlar için yapılır; aynı faturadaki öbür evrakla da, başka evrakla da karşılaştırır. Kabul / ret sonucu 2.5.3 ve t254-son3 ile aynıdır; tek fark: çek kartında onaylanmış ve değişmeyen aynı no artık yeniden sorulmaz.
+(2) Reddedilen kayıttan geriye hiçbir şey kalmaz (cari, Kasa, banka, stok, evrak, belge numarası, sayaç).
+(3) Aynı evrak kimliği iki satırda gelirse ilki eski evrakın yerine geçer, ikincisi yeni evraktır.
+(4) Yeni kaydedilen fatura, taslağı kaydetme, Seçilenleri Kaydet, tekrarlayan ve kopyalanan faturada davranış değişmez.
+(5) Kılavuzun iki cümlesi programın yaptığını anlatır; sürüm belgesindeki 'başka bir cari seçip kaydedin, sonra doğru cariyi yeniden seçip kaydedin' yolu eski alıcıyla kalmış bir belgeyi gerçekten düzeltir.
+
+## Ne ara
+(a) Satış (alınan) ve alış (verilen: banka adı hesaptan gelir; hesabı değişen, pasif hesap, tek hesap) tarafında: iki ve üç evraklı faturada bütün sıra ve değişiklik birleşimleri (no, tür, banka, hesap, yer değiştirme, üçlü döndürme, satır silip aynı no ile yenisini ekleme, boş no, boşluklu / büyük-küçük harf farklı no ve banka), ciro satırıyla birlikte; 2.5.3 ↔ son3 ↔ yeni sonuç tablosu.
+(b) Onaylı aynı no'lu çift: aynı faturada ve iki ayrı faturada; yalnız biri değişince ne olur.
+(c) Ret anında yazılmış olanlar: Kasa / cari / stok / `invoice` sayaçları önce = sonra; olay (publish) ve hareket kaydı.
+(d) (5)'in iki kısmı ekrandan ya da API'den.
+(e) TESTİN DİŞİ: K7 hangi yanlış kodu geçirirdi?
+ANA OTURUM KOŞTU / KOŞUYOR (yeniden koşma): farktaki testler ve eski kod kırmızısı, komşu testler, kılavuz PDF denetimi, tam `npm test`, bütün ekran senaryoları.
+
+## Kurallar
+- CLAUDE.md bağlamında yüklü; yeniden okuma. `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` §3 senin kuralların: oku.
+- YALNIZ HATA ARARSIN: düzeltme yok, programın / testlerin dosyasına commit yok. Kapsam YALNIZ yukarıdaki fark. Fark öncesinde de aynen var olan davranış bulgu değildir ('SONRAKİ SÜRÜME').
+- Bulgu ancak GERÇEK programda betikle üretilip sayıyla gösterilirse bulgudur; üretilemeyen 'DOĞRULANMADI'. Eski kod AYRI kopyada yan yana koşulur (ders 23).
+- OKUMA (bağımsızlık): `docs/devir/2.5.4-DEVAM/` altında bu metin DIŞINDAKİLER, `docs/devir/2.5.4-IS-LISTESI*.md`, `docs/devir/2.5.5-DEVAM/`, `docs/devir/2.5.5-*.md`, commit iletilerinin gövdesi, `/root/destek-ortam/254-hazirlik/`, `/root/destek-ortam/255-*/`, `/root/destek-ortam/ana-yedek/`, `/root/destek-ortam/ana-yk/ek-tmp/`, `/root/destek-ortam/guvenlik/`, öbür ajanların ağaçları ve klasörleri (`/root/destek-ortam/dk*`; kendi klasörün hariç) ve yedek dalları AÇILMAZ. Farktaki testleri koşabilirsin ama kanıt sayma: kendi betiğini yaz.
+- Koşular `TMPDIR=<kendi klasörün>/tmp ONCELIK=3 YER_BEKLE=3000 bash /root/destek-ortam/yuk-yer.sh timeout -k 5 <sn> <komut>` (makine ortak: aynı anda en çok 2 koşun; yer yoksa kendisi bekler, beklerken okumayı sürdür; çıkış 75 = koşu YAPILMADI → yeniden başlat). `HUKUK_LICENSE_URL=http://127.0.0.1:9`. pkill / joker silme yok; tam `npm test` yok.
+- Her bölüm biter bitmez rapor taslağını commit et ve YALNIZ kendi yedek dalına gönder: `git push origin HEAD:refs/heads/claude/ajan-254-dk4-cek` (ağ hatasında 2 / 4 / 8 / 16 sn; zorlama yok). `git add <tam yol>`; `-A` / `-u` yok. Commit sonundaki iki satır CLAUDE.md 'Güvenlik ve süreç'teki gibi; model adı hiçbir yere yazılmaz.
+- Kendi arka plan işin sürerken rapor vermeden bitirme. ANA YANIT en geç 25 dakikada; YÜKSEK / ORTA bulduğun an, işin bitmesini beklemeden taslağa yazıp gönder.
+- SONRAKİ SÜRÜME BIRAK (kullanıcı, AYNEN: "yapılan işlerde döngüye girmeyelim detaylara boğulup, programı yada kullanıcıyı etkileyemem hususları 2.5.1 sürümüne bırakalım").
+- KARAR ÇELİŞKİSİ: iddiaların her biri için eski kararları ara (`docs/GECMIS-KARARLAR.md`, `docs/2.*-IS-LISTESI.md` C / D, `docs/DURUM-VE-DEVAM.md`, `docs/fatura/`, koddaki karar numaraları); aykırı olan varsa kararın metnini AYNEN yaz.
+
+## Rapor (`docs/devir/2.5.4-DEVAM/dk4-cek-rapor.md`; son iletin özeti, ≤ 25 satır)
+İLK SATIR hüküm: 'GERİLEME / KARARA AYKIRI bulgu VAR ya da YOK'. Her bulgu: önem (YÜKSEK = para, veri, yetki, kabul / ret farkı · ORTA = kullanıcının gördüğü yanlış sayı / cümle / çıkmaz · DÜŞÜK), hangi karar ya da iddia cümlesine aykırı, en küçük örnek adım adım, 2.5.3 ↔ eski ↔ yeni çıktı, dosya:satır, en küçük düzeltme önerisi. Sonra iddiaların her biri için tek satır hüküm; karar çelişkisi sonucu; KULLANICIYA SORULMALI; SONRAKİ SÜRÜME; DOĞRULANMADI; DENENMEYEN; yedek dalının ucu.

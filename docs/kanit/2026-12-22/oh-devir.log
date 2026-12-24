@@ -1,0 +1,20 @@
+TAP version 13
+# (node:21943) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21943) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: H18 — devirli dosyada hatırlatma devirsizle aynı (tutar, vade, kalem sayısı, neden, etiket); iz canlıda kalır, arşivde silinir; Yeniden Dene ve Yine de Ekle devirden sonra da çalışır
+ok 1 - H18 — devirli dosyada hatırlatma devirsizle aynı (tutar, vade, kalem sayısı, neden, etiket); iz canlıda kalır, arşivde silinir; Yeniden Dene ve Yine de Ekle devirden sonra da çalışır
+  ---
+  duration_ms: 2018.441544
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2335.97846

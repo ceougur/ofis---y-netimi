@@ -8,6 +8,7 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { escClose } from "../../test/e2e/esc-kapat.mjs";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const R = path.resolve(HERE, "..", "..");
 const S = path.join(HERE, "ornek");
@@ -41,7 +42,8 @@ const box = async (selector, on = page) => on.$eval(selector, n => { const r = n
 const topBox = async (on = page) => on.$$eval(".hof-modal-backdrop.is-visible .hof-modal", list => { const r = list.at(-1).getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; });
 const pad = (r, p = 12) => ({ x: Math.max(0, r.x - p), y: Math.max(0, r.y - p), width: r.width + 2 * p, height: r.height + 2 * p });
 const api = (url, body, method = body ? "POST" : "GET") => page.evaluate(async ([url, body, method]) => { const r = await fetch(url, { method, headers: { "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined }); return { status: r.status, ...(await r.json().catch(() => ({}))) }; }, [url, body, method]);
-const closeTop = async () => { await page.keyboard.press("Escape"); await page.waitForTimeout(350); };
+// Dolu form Esc'te "Kaydedilmemiş Değişiklik" sorar (2.4.3); escClose soruyu "Kaydetmeden Kapat" ile yanıtlar.
+const closeTop = async () => { await escClose(page); await page.waitForTimeout(350); };
 const closeAll = async () => { for (let i = 0; i < 4 && await page.$(".hof-modal-backdrop.is-visible"); i += 1) await closeTop(); };
 const step = async (name, fn) => { try { await fn(); } catch (error) { failed.push(`${name}: ${error.message.split("\n")[0]}`); console.log("✗", name, error.message.split("\n")[0]); await page.screenshot({ path: path.join(tmpdir(), `kilavuz-hata-${name}.png`) }).catch(() => {}); await closeAll().catch(() => {}); } };
 const day = offset => { const d = new Date(app.config.now.ms()); d.setDate(d.getDate() + offset); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
@@ -86,8 +88,11 @@ await step("k05", async () => {
   const pill = page.locator('.detail-panel .hof-choice-pill').first();
   await pill.click();
   await page.waitForTimeout(400);
+  // Açılır liste dar kartın sağına taşabilir: kare kartı ve listeyi birlikte alır.
   const detail = await box(".detail-panel");
-  await shot("k05-detay-acilir-liste", { clip: { x: detail.x - 8, y: Math.max(0, detail.y - 8), width: detail.width + 16, height: Math.min(640, 860 - detail.y) } });
+  const list = await box(".hof-choice-menu");
+  const right = Math.min(1360, Math.max(detail.x + detail.width, list.x + list.width) + 8);
+  await shot("k05-detay-acilir-liste", { clip: { x: detail.x - 8, y: Math.max(0, detail.y - 8), width: right - detail.x + 8, height: Math.min(640, 860 - detail.y) } });
   await page.keyboard.press("Escape");
 });
 
@@ -119,20 +124,6 @@ await step("k16", async () => {
   await page.waitForTimeout(1200);
   await quiet();
   await shot("k16-raporlar-bos-defter");
-  await closeAll();
-});
-
-// Tablodaki ödeme planı Taksitler'e.
-await step("k14", async () => {
-  await page.click('#hof-sidecard [data-action="plans"]');
-  await page.waitForSelector('.hof-plans [data-act="transfer"]', { timeout: 10000 });
-  await page.click('.hof-plans [data-act="transfer"]');
-  await page.waitForSelector(".hof-transfer-modal .hof-transfer-table", { timeout: 30000 });
-  await page.waitForTimeout(800);
-  await quiet();
-  await shot("k14-tablodan-aktar");
-  await page.click(".hof-transfer-modal [data-commit]");
-  await page.waitForTimeout(2500);
   await closeAll();
 });
 
@@ -306,9 +297,9 @@ await step("k23", async () => {
   await api("/api/workspace/dataset/commit", { stageId: staged.data.stageId, mode: "session" });
   await page.waitForTimeout(1500);
   await page.goto(`${base}/`, { waitUntil: "load" });
-  await page.waitForSelector('#hof-summary [data-kpi="quality"]', { timeout: 20000 });
+  await page.waitForSelector("#hof-toolbar-health", { timeout: 20000 });
   await page.evaluate(() => document.querySelectorAll(".hof-notice, .hof-toast, .hof-modal-backdrop").forEach(n => n.remove()));
-  await page.click('#hof-summary [data-kpi="quality"]');
+  await page.click("#hof-toolbar-health");
   await page.waitForSelector(".hof-modal-backdrop.is-visible .hof-issue[data-issue]", { timeout: 10000 });
   await page.waitForTimeout(600);
   await shot("k23-veri-sagligi", { clip: pad(await topBox(), 4) });
@@ -339,6 +330,13 @@ await step("k17-k20", async () => {
   await page.click("#adm-company-report");
   await page.waitForSelector("#adm-company-report-out tfoot", { timeout: 15000 });
   await page.waitForTimeout(300);
+  // Kılavuzda geçici klasör değil, Windows'taki varsayılan kurulumun yolu görünür (packaging/windows/setup.iss → C:\\DestekOfis).
+  await page.$$eval('.adm-panel[data-panel="companies"] code', (nodes, from) => {
+    for (const node of nodes) {
+      const text = node.textContent;
+      if (text.startsWith(from)) node.textContent = `C:\\DestekOfis${text.slice(from.length).replace(/^\/b(?=\/|$)/, "/backups").replaceAll("/", "\\")}`;
+    }
+  }, root);
   const panel = await page.$eval('.adm-panel[data-panel="companies"]', node => { const b = node.getBoundingClientRect(); return { x: b.x, y: b.y + window.scrollY, width: b.width, height: b.height }; });
   await shot("k26-sirketler", { fullPage: true, clip: { x: Math.max(0, panel.x - 6), y: Math.max(0, panel.y - 6), width: panel.width + 12, height: Math.min(panel.height + 12, 1400) } });
 });

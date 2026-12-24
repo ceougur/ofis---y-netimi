@@ -536,7 +536,7 @@ describe("2.1.0 Aşama 14 — Banka raporları ve K10 (bağımsız beklenenle, h
     }
   });
 
-  it("R9: Birleşik Rapor banka sütunları ANLIK DURUM'la aynı adlar ve aynı sayılar; PDF ve Excel aynı adlar; yetkisize boş", async () => {
+  it("R9: Birleşik Rapor banka sütunları ANLIK DURUM'la aynı adlar ve aynı sayılar; PDF ve Excel aynı adlar; yetkisize kapalı", async () => {
     const overview = await must("ANLIK DURUM", api.get("/api/workspace/overview"));
     const report = await must("birleşik", api.get("/api/companies/report"));
     for (const name of [overview.cash.bank.labels.realBank, overview.cash.bank.labels.debt, overview.cash.bank.labels.unassigned]) assert.ok(report.headers.includes(name), `Birleşik Rapor sütunu "${name}"`);
@@ -549,11 +549,8 @@ describe("2.1.0 Aşama 14 — Banka raporları ve K10 (bağımsız beklenenle, h
     const sheet = Object.values(xlsxSheets((await api.raw("GET", "/api/companies/report.xlsx")).buffer))[0];
     for (const name of Object.values(K10)) assert.ok(sheet[0].includes(name), `Excel "${name}"`);
     const personel = apiOf(await createUser(ctx.server, api.client, { username: "birlesik-personel", role: "personel" }));
-    const hidden = await must("personel birleşik", personel.get("/api/companies/report"));
-    const mine = hidden.rows.find(row => row.code === "001");
-    assert.deepEqual([mine.realBank, mine.bankDebt, mine.bankUnassigned], [null, null, null], "yetkisize banka sütunları boş");
-    const xlsx = Object.values(xlsxSheets((await personel.raw("GET", "/api/companies/report.xlsx")).buffer))[0];
-    assert.equal(xlsx[1][xlsx[0].indexOf(K10.realBank)], "—", "Excel'de yetkisize —");
+    // 2.5.4: rapor Finans Raporları yetkisi ister (önceden personele banka sütunları boş, öbürleri dolu geliyordu).
+    for (const file of ["report", "report.pdf", "report.xlsx"]) assert.equal((await personel.raw("GET", `/api/companies/${file}`)).status, 403, file);
   });
 
   it("R10: açık ANLIK DURUM yeni sayıyı gösterir (önbellek); banka ve fatura yazımı overview.changed yayımlar", async () => {

@@ -57,7 +57,6 @@
   };
 
   const ICONS = {
-    records: '<path d="M4 7h16M4 12h16M4 17h10"/>',
     money: '<rect x="3" y="6" width="18" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v.01M17.5 14.5v.01"/>',
     calendar: '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
     pulse: '<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>',
@@ -258,17 +257,60 @@
         const text = row ? Object.entries(row).find(([field, value]) => !field.startsWith("__") && /\p{L}/u.test(String(value ?? "")) && !/^#/.test(String(value)))?.[1] : "";
         titleCache = { key: cacheKey, name: String(text ?? "").replace(/\s+/g, " ").trim(), eyebrow: row ? `${row.__sheet || ""} · ${row.__hofRow || "?"}. satır`.toLocaleUpperCase("tr-TR") : "" };
       } else {
-        const row = person && key ? rows.find(item => item.__hofKey === key && (!tab || item.__sheet === tab)) || rows.find(item => item.__hofKey === key) : null;
-        titleCache = { key: cacheKey, name: row ? String(row[person] ?? "").replace(/\s+/g, " ").trim() : "", eyebrow: "" };
+        const row = key ? rows.find(item => item.__hofKey === key && (!tab || item.__sheet === tab)) || rows.find(item => item.__hofKey === key) : null;
+        // Kullanıcının yazdığı Kayıt Adı (2.5.4) önce gelir; yoksa kişi. Programın kendi "Kayıt Adı" sütunu kişi sayılmaz.
+        const columns = row ? HOF.tabColumns(String(row.__sheet || "").trim()) : null;
+        const plain = row && person && person !== "Kayıt Adı" ? String(row[person] ?? "").replace(/\s+/g, " ").trim() : "";
+        titleCache = { key: cacheKey, name: HOF.recordName(row) || plain, own: HOF.recordName(row), plain, eyebrow: "", pencil: Boolean(row) && !columns.nameHidden };
       }
     }
     const name = titleCache.name;
     const id = HOF.labels.original(title);
-    const useName = Boolean(name) && name.length <= 80 && name !== id && !/^[-—–?]+$/.test(name);
+    const usable = text => Boolean(text) && text.length <= 80 && !/^[-—–?]+$/.test(text);
+    const useName = usable(name) && name !== id;
+    titleCache.plainTitle = usable(titleCache.plain) ? titleCache.plain : id;
+    titleCache.caseKey = key;
+    ensureNamePencil(title, Boolean(titleCache.pencil) && HOF.can("records.edit"));
     writeText(title, () => (useName ? name : null));
     if (eyebrowNode) writeText(eyebrowNode, () => (titleCache.eyebrow ? titleCache.eyebrow : useName && id ? `${HOF.vocab.Record} · ${id}`.toLocaleUpperCase("tr-TR") : null));
   }
   let titleCache = { key: "", name: "", eyebrow: "" };
+  HOF.plainTitle = key => (titleCache.caseKey === key && !key.startsWith("serbest:") ? titleCache.plainTitle : undefined);
+
+  // ---------- Kayıt adı (2.5.4) ----------
+  function ensureNamePencil(title, wanted) {
+    let pencil = title.querySelector(":scope > .hof-name-pencil");
+    if (!wanted) return pencil?.remove();
+    if (pencil && pencil === title.lastChild) return;
+    if (!pencil) {
+      pencil = HOF.el("button", { type: "button", class: "hof-name-pencil", title: "Kayıt Adını Değiştir", "aria-label": "Kayıt Adını Değiştir" }, icon("pencil", 13));
+      pencil.addEventListener("click", event => {
+        event.preventDefault();
+        event.stopPropagation();
+        openNameEditor();
+      });
+    }
+    title.appendChild(pencil);
+  }
+  function openNameEditor() {
+    const selected = HOF.selectedCase();
+    if (!selected) return;
+    const current = titleCache.caseKey === selected.key ? titleCache.own || "" : "";
+    HOF.formModal({
+      title: "Kayıt Adını Değiştir",
+      eyebrow: selected.title,
+      fields: [{ name: "name", label: "Kayıt Adı", value: current, autofocus: true, help: "En çok 80 karakter. Boş bırakırsanız program adı kendisi seçer." }],
+      submitLabel: "Kaydet",
+      onOpen: dialog => dialog.querySelector('input[name="name"]')?.select(),
+      onSubmit: async data => {
+        const value = String(data.name || "").replace(/\s+/g, " ").trim();
+        if (value === current) return;
+        await HOF.api("/api/workspace/overrides", { method: "POST", body: { sourceName: HOF.sourceName(), caseKey: selected.key, field: "Kayıt Adı", value } });
+        HOF.toast("Kayıt adı kaydedildi.", { type: "success" });
+        HOF.refreshData();
+      },
+    });
+  }
 
   let labelsQueued = false;
   function labelsTouched() {
@@ -480,8 +522,8 @@
 
   // ---------- Akıllı özet kartları ----------
   // v1.7.0: kartlar açık sekmenin kapsamındandır ve sunucuda hücre hücre doğrulanmıştır; doğrulanamayan kart gelmez.
-  // Her kartın penceresinde "Nasıl hesaplandı?" açıklaması, "Toplam" kartında sekmenin kart raporu (gösterilmeyen
-  // kartların nedenleriyle) vardır.
+  // Her kartın penceresinde "Nasıl hesaplandı?" açıklaması vardır; sekmenin kart raporu (gösterilmeyen kartların nedenleriyle)
+  // Veri Sağlığı penceresinden açılır.
   const LEVELS = { iyi: "İyi", orta: "Orta", zayif: "Zayıf" };
   const scopeKeys = () => insight?.kpis?.order || [];
   const multiScope = () => scopeKeys().length > 1;
@@ -518,19 +560,46 @@
     return { id: card.id, icon: "status", label, value: `${number(first.count)} ${first.value}`, help: extras.join(" · ") };
   }
 
-  function kpiCards(scope, key) {
-    const V = HOF.vocab;
-    const cards = [{ id: "total", icon: "records", label: `Toplam ${V.record}`, value: number(scope.total), help: multiScope() ? `${scopeName(key)} sekmesi · ${number(scope.columnCount)} kolon` : `${number(scope.columnCount)} kolon` }];
-    // Kart adları başlık yazımıyla (v2.0.11): "Takip çıktısı toplamı" → "Takip Çıktısı Toplamı", "Toplam Dosya".
-    for (const card of scope.cards.slice(0, 2)) {
+  // 2.5.4 (kullanıcı, EK-5): şeritte yalnız sekmenin ilk iki kartı durur; "Toplam …" kalktı, Veri Sağlığı tablo başlığındaki düğmededir.
+  // Kart adları başlık yazımıyla (v2.0.11): "Takip çıktısı toplamı" → "Takip Çıktısı Toplamı".
+  const kpiCards = scope =>
+    scope.cards.slice(0, 2).map(card => {
       const view = cardView(card);
-      cards.push({ ...view, label: HOF.titleCase(view.label) });
+      return { ...view, label: HOF.titleCase(view.label) };
+    });
+
+  // Veri Sağlığı düğmesi: Dışa Aktar'ın sağında, Yenile'nin solunda. Dışa Aktar kendini "ilk yabancı düğme"nin (yani bunun) önüne
+  // koyar; bu yüzden bu düğme onun soluna konmaz (iki yerleştirici birbirini sonsuza dek taşırdı) ve yeri doğruysa DOM'a dokunulmaz.
+  // Serbest sayfada tablo başlığı gizlidir: düğme sayfanın kendi başlığındaki simgelerin arasında durur (hof-free.js).
+  const HEALTH_TONES = { iyi: "good", orta: "warn", zayif: "bad" };
+  function renderHealth(scope) {
+    const free = document.body.classList.contains("hof-free-mode");
+    const heading = document.querySelector(free ? "#hof-free .hof-free-corner-tools" : ".cases-panel > .panel-heading");
+    let button = document.getElementById("hof-toolbar-health");
+    if (!heading || !scope) {
+      button?.remove();
+      return;
     }
-    cards[0].label = HOF.titleCase(cards[0].label);
     const quality = scope.quality;
     const warnings = quality.issues.filter(issue => issue.severity === "warn").length;
-    cards.push({ id: "quality", icon: "pulse", label: "Veri Sağlığı", value: `${LEVELS[quality.level] || "—"} · %${quality.score}`, help: [quality.issues.length ? `${warnings ? `${number(warnings)} uyarı · ` : ""}${number(quality.issues.length)} bulgu` : "", insight?.reasoning?.count ? `${number(insight.reasoning.count)} akıllı denetim bulgusu` : ""].filter(Boolean).join(" · ") || "Sorun bulunmadı", tone: quality.level === "iyi" ? "good" : quality.level === "zayif" ? "bad" : "warn" });
-    return cards;
+    // Rozet: açık sekmenin uyarı grupları + sayfanın Akıllı Denetim uyarıları; bilgi düzeyindeki bulgu sayılmaz.
+    const count = warnings + (insight.reasoning?.warn || 0);
+    const summary = `Veri Sağlığı: ${LEVELS[quality.level] || "—"} · %${quality.score}`;
+    const detail = [quality.issues.length ? `${warnings ? `${number(warnings)} uyarı · ` : ""}${number(quality.issues.length)} bulgu` : "", insight.reasoning?.count ? `${number(insight.reasoning.count)} akıllı denetim bulgusu` : ""].filter(Boolean).join(" · ") || "Sorun bulunmadı";
+    if (!button) {
+      button = HOF.el("button", { type: "button", id: "hof-toolbar-health" });
+      button.addEventListener("click", () => openKpi("quality"));
+    }
+    const signature = JSON.stringify([quality.level, count, summary, detail, free]);
+    if (button.dataset.signature !== signature) {
+      button.dataset.signature = signature;
+      button.className = `${free ? "hof-free-tool hof-free-icon" : "hof-toolbar-export"} is-${HEALTH_TONES[quality.level] || "warn"}`;
+      button.title = `${summary}\n${detail}`;
+      button.setAttribute("aria-label", `${summary} · ${detail}`);
+      button.innerHTML = `${icon("pulse", 16)}${count ? `<b class="hof-toolbar-count">${count > 99 ? "99+" : count}</b>` : ""}`;
+    }
+    const before = heading.querySelector(free ? ':scope > [data-act="wide"]' : ":scope > button:not(#hof-toolbar-export):not(#hof-toolbar-new):not(#hof-toolbar-health)");
+    if (button.parentNode !== heading || button.nextElementSibling !== before) heading.insertBefore(button, before);
   }
 
   function renderKpis() {
@@ -540,22 +609,30 @@
     const hasTable = Boolean(document.querySelector(".dynamic-table-wrap"));
     if (!welcome || !insight || !insight.rowCount || !hasTable || !insight.kpis?.scopes) {
       strip?.remove();
+      renderHealth(null);
       return;
     }
     // Açık sekme analizde henüz yoksa (ör. yeni eklenen kaydın sekmesi) başka sekmenin kartları gösterilmez.
     const open = HOF.activeTab ? HOF.activeTab() : "";
     if (open && !scopeKeys().includes(open)) {
       strip?.remove();
+      renderHealth(null);
       refreshInsightSoon(800);
       return;
     }
     const key = activeScope();
     const scope = scopeFor(key);
     if (!scope) return;
-    const cards = kpiCards(scope, key);
-    const signature = JSON.stringify([insight.generatedAt, key, cards.map(card => [card.id, card.label, card.value, card.help, card.tone]), HOF.vocab.records]);
+    renderHealth(scope);
+    const cards = kpiCards(scope);
+    // Sayfanın başka sekmesinde kart varsa satırın yeri boş durur: sekme değişince sayfa zıplamaz.
+    if (!cards.length && !scopeKeys().some(item => scopeFor(item)?.cards?.length)) {
+      strip?.remove();
+      return;
+    }
+    const signature = JSON.stringify([insight.generatedAt, key, cards.map(card => [card.id, card.label, card.value, card.help, card.tone])]);
     if (!strip) {
-      strip = HOF.el("section", { id: "hof-summary", class: "hof-summary", "aria-label": "Akıllı özet" });
+      strip = HOF.el("section", { id: "hof-summary", "aria-label": "Akıllı özet" });
       strip.addEventListener("click", event => {
         const card = event.target.closest("[data-kpi]");
         if (card) openKpi(card.dataset.kpi);
@@ -564,12 +641,12 @@
     if (welcome.nextElementSibling !== strip) welcome.after(strip);
     if (strip.dataset.signature === signature) return;
     strip.dataset.signature = signature;
-    strip.style.setProperty("--hof-summary-count", String(cards.length));
+    strip.className = `hof-summary${cards.length ? "" : " is-empty"}`;
     strip.innerHTML = cards
       .map(
-        card => `<button type="button" class="hof-summary-card ${card.tone ? `is-${card.tone}` : ""}" data-kpi="${card.id}" title="${esc(card.id === "total" ? "Bu sekmenin kart raporu" : "Ayrıntılar ve nasıl hesaplandığı")}">
-          <span class="hof-summary-icon" aria-hidden="true">${icon(card.icon)}</span>
-          <span class="hof-summary-text"><span class="hof-summary-label">${esc(card.label)}</span><strong class="hof-summary-value" title="${esc(card.value)}">${esc(card.value)}</strong><small class="hof-summary-help">${esc(card.help)}</small></span>
+        card => `<button type="button" class="hof-summary-card ${card.tone ? `is-${card.tone}` : ""}" data-kpi="${card.id}" title="Ayrıntılar ve nasıl hesaplandığı">
+          <span class="hof-summary-icon" aria-hidden="true">${icon(card.icon, 16)}</span>
+          <span class="hof-summary-label">${esc(card.label)}</span><strong class="hof-summary-value" title="${esc(card.value)}">${esc(card.value)}</strong><small class="hof-summary-help">${esc(card.help)}</small>
         </button>`,
       )
       .join("");
@@ -613,7 +690,6 @@
     const scope = scopeFor(key);
     if (!scope) return undefined;
     if (id === "quality") return openQuality(scope.quality, key);
-    if (id === "total") return openScopeReport([key]);
     const card = cardOf(scope, id);
     if (!card) return undefined;
     const title = nice(card.column);
@@ -688,7 +764,7 @@
         return `<section class="hof-scope-report">
             ${keys.length > 1 ? `<h3>${esc(key || "Tablo")}</h3>` : ""}
             <p class="hof-muted">${number(scope.total)} kayıt · ${number(scope.columnCount)} kolon</p>
-            ${shown.length ? `<p class="hof-report-title">Doğrulanan kartlar</p><ul class="hof-report-list">${shown.join("")}</ul>` : '<p class="hof-empty">Bu sekmede doğrulanabilen özet kartı yok; yalnızca kayıt sayısı ve veri sağlığı gösterilir.</p>'}
+            ${shown.length ? `<p class="hof-report-title">Doğrulanan kartlar</p><ul class="hof-report-list">${shown.join("")}</ul>` : '<p class="hof-empty">Bu sekmede doğrulanabilen özet kartı yok.</p>'}
             ${hidden.length ? `<p class="hof-report-title">Gösterilmeyen kartlar ve nedenleri</p><ul class="hof-report-list">${hidden.join("")}</ul>` : ""}
           </section>`;
       })
@@ -739,11 +815,13 @@
       body: `<p class="hof-modal-text">Kontrol edilen <b>${number(quality.checked)}</b> hücrenin <b>${percentWord(quality.score)}</b> sorunsuz. Kontroller: kimlik ve kişi kolonlarının doluluğu, kimliğin aynı sekmede tekrar etmemesi, T.C./IBAN/VKN sağlaması ve telefon, tarih, tutar biçimleri. Not olarak yazılmış hücreler (ör. “ertelendi”) hata sayılmaz. Kaynak veriniz değiştirilmez; düzeltmeyi tablodan yapabilirsiniz${manage ? "; bilerek böyle olan bir uyarıyı <b>Yok Say</b> ile kapatabilirsiniz" : ""}.</p>
         ${issues || '<p class="hof-empty">Biçim ve doluluk sorunu bulunmadı.</p>'}
         ${ignoredHtml}
+        <button type="button" class="hof-link" data-card-report>Özet Kartları Raporu</button>
         <section class="hof-fixes" data-fixes><h3>${icon("sparkle", 16)} Toplu Düzeltmeler</h3><p class="hof-empty">Öneriler hazırlanıyor…</p></section>
         ${reasoningHtml(insight?.reasoning)}`,
     });
     wireOpen(modal);
     loadFixes(modal);
+    modal.dialog.querySelector("[data-card-report]").addEventListener("click", () => (key ? openScopeReport([key]) : HOF.openCardReport()));
     // Yok say / geri al: sunucuya yazılır, analiz yeniden alınır ve pencere yeni puanla yenilenir.
     const reopen = async message => {
       const fresh = await loadInsight();

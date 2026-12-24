@@ -190,7 +190,7 @@ describe("kanıt aracı: gerçek koşu kaydı", () => {
 });
 
 // ---- Doğrulama kapısı (10.10.2026; kullanıcı: "yapmadığı işi yapılmış, doğrulamadığı sonucu doğrulanmış gösteremeyen süreç") ----
-const { ciState, gateVerdict, machineState, hookDecision, releaseGate, GATE_JOB, BELGE_YOLLARI, yalnizBelge, belgeDeseni } = await import(pathToFileURL(TOOL).href);
+const { ciState, gateVerdict, machineState, hookDecision, releaseGate, GATE_JOB, BELGE_YOLLARI, yalnizBelge, belgeDeseni, jobMinutes, longJobs } = await import(pathToFileURL(TOOL).href);
 const SHA = "a".repeat(40);
 const fakeGit = (over = {}) => (...args) => {
   const key = args.join(" ");
@@ -312,6 +312,16 @@ describe("doğrulama kapısı: CI okuma (yalnız ci.yml, kapı işi şart)", () 
   it("başka iş akışlarının koşuları (ör. yayın) hükme girmez", () => {
     const gh = args => (args[0].includes("head_sha") ? { workflow_runs: [{ id: 1, path: ".github/workflows/ci.yml", name: "CI", status: "completed", conclusion: "success" }, { id: 2, path: ".github/workflows/release.yml", name: "R", status: "in_progress" }] } : { jobs: args[0].includes("runs/1/") ? ALL : [job("x", "in_progress", null)] });
     assert.equal(ciState(SHA, { gh, gitFn: fakeGit() }).result, "YEŞİL");
+  });
+  // İŞ SÜRESİ SINIRI (kullanıcı 22.12.2026): GitHub'da iş başına sınır 360 dakika; 240'ı aşan iş adıyla ve süresiyle okunur, hüküm değişmez.
+  it("240 dakikayı aşan iş adı ve süresiyle uyarılır, hüküm değişmez; süresi okunamayan iş 'yok' sayılmaz, süresiz kalır", () => {
+    const sureli = (name, dakika) => ({ ...job(name), started_at: "2026-12-23T01:00:00Z", completed_at: new Date(Date.parse("2026-12-23T01:00:00Z") + dakika * 60_000).toISOString() });
+    const jobs = [sureli("Test (windows-latest, Node 24)", 241), sureli("Test (windows-latest, Node 22)", 240), sureli("Uçtan uca (Chromium)", 148), job("Test (ubuntu-latest, Node 22)"), job(GATE_JOB)];
+    const result = state([{ jobs }]);
+    assert.equal(result.result, "YEŞİL");
+    assert.deepEqual(longJobs(result), [{ run: 500, name: "Test (windows-latest, Node 24)", minutes: 241 }]);
+    assert.deepEqual(result.runs[0].jobs.map(item => item.minutes), [241, 240, 148, null, null]);
+    assert.equal(jobMinutes({ status: "in_progress", started_at: "2026-12-23T01:00:00Z" }, Date.parse("2026-12-23T05:10:00Z")), 250, "süren işte geçen süre");
   });
   it("GitHub okunamazsa ya da koşu yoksa BELİRSİZ (asla YEŞİL değil)", () => {
     assert.equal(ciState(SHA, { gh: () => { throw new Error("403"); }, gitFn: fakeGit() }).result, "BELİRSİZ");

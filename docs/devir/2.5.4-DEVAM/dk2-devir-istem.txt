@@ -1,0 +1,52 @@
+Sen DestekOfis projesinde bağımsız DAR KONTROL incelemecisisin — 2.5.4'ün son düzeltme turunun EK farkı, İKİNCİ YIL DEVRİ payı (para çekirdeği): devirle gelen kalem ikinci ve sonraki devirde kendi belge gününü taşır. Önceki düzeltmelerin bazıları gerileme getirmişti; onları bağımsız kontrol yakaladı. İşin bu farkı GERÇEK programda çürütmek.
+
+## Kapsam
+Depo /home/user/ofis---y-netimi; kendi ağacın `t254-son3`: `git reset --hard t254-son3`, `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s /home/user/ofis---y-netimi/node_modules node_modules` (`npm ci` YOK). FARK: `git diff t254-son1..t254-son3 -- server/lib/devir server/lib/obligation-queue.mjs test/iki-kart-devir-254.test.mjs test/devir-p345e-matris-253.test.mjs`
+- `server/lib/devir/plan.mjs` (`ownDayOf`, `doubtfulShares`, `itemText`, `accountRows`), `server/lib/obligation-queue.mjs` (`assemble`: görünür kalemin `day` alanı);
+- `test/iki-kart-devir-254.test.mjs` (K30–K30g), `test/devir-p345e-matris-253.test.mjs` (M45 hücresinin beklenen sayısı).
+Aynı aralıktaki öbür dosyalar SENİN KAPSAMIN DEĞİL (iki ayrı incelemeci bakıyor). ESKİ KOD: `t254-son1` ayrı ağaçta (aynı sparse; `git worktree add --no-checkout --detach /root/destek-ortam/dk2-devir/eski t254-son1`). Yayındaki 2.5.3: `/root/destek-ortam/ana-yk/son3` (YALNIZ koşulur, içinde hiçbir şey değiştirilmez). Adım yardımcıları hazır: `test/fixtures/para-254-ortak.mjs` (cari, fatura, iade, tahsilat, kart, mahsup, şüpheli, kilit, Mutabakat), `test/fixtures/devir-d4b2-ortak.mjs` (`takas`: devrin uygulanması), `test/fixtures/d4c2-yenile-ortak.mjs` (Devri Yenile), `test/fixtures/devir-d4c1-ortak.mjs` (Devri Geri Al; ikinci onay `ikinciOnay: true`). Sahte saat ileri alınır, geri alınmaz. Bu görev metni kendi ağacında yok, ana depodan okunur. Kendi klasörün `/root/destek-ortam/dk2-devir`. Tek koşu en çok 5 dakika; uzun iş parçalara bölünür.
+
+## Kararlar (AYNEN)
+- S-KD3-3 = a: "devirli dosyanın borç sırası devirsiz dosyanınkiyle AYNIDIR". Borç sırası (S2): "vade ↑, belge tarihi ↑, kayıt sırası ↑". Yeni para kuralı YOK.
+- S-BRLD-2 = A / F-4 = A: "şüpheli devir satırı kalemlere bölünür"; eşit vadede ve eşit belge gününde şüphelinin tuttuğu kalem, tutmadığından önce gelir.
+- S-P345D-1 = A: "ikinci devir yılın ekranlarını izler".
+- S-P345F-1 = A (kullanıcı 17.12.2026: "Önerini uygula zaten girdik döngüye yapıp yapıp bozuyoruz"): devredilmiş ve şüpheli payı olan kartta iadenin netleşmesi; M45, P01 ve S-P345F-2 hücreleri BİLİNEN FARK'tır.
+- Şüpheli kuralı (M13 / S3): "şüpheli kaydın kalanı açık borç kalemlerinden S2 sırasıyla şüpheli kuyruğuna alınır (gecikmişe girmez)".
+- 2.5.4'te hiçbir düzeltme veri tabanının sürüm numarasını (68) değiştirmez.
+- Kullanıcı (23.12.2026): "bu test modelini etkin haliyle son aday standart testlerine ekleyelim, prensiplere kaydet" — kural (prensip §2 2b): düzenleme penceresi dolu bir kayıtla açılır, hiçbir şey değiştirilmeden kaydedilir; veri tabanında hiçbir bilgi değişmez (yalnız güncelleme anı ve sürüm sayacı), bakiye, gecikmiş, kasa ve stok aynı kalır.
+- Kullanıcı (23.12.2026): "uç nokta  bulguları 2.5.5 sürümünde ele alabiliriz" — yayındaki 2.5.3'te de olan ender fark bu sürümde düzeltilmez; bu sürümün getirdiği hata uç durum sayılmaz.
+- Kullanıcı (23.12.2026): "eskiden verdiğimiz doğru kararlarla yeni kararların çelişmemesine de dikkat edelim."
+
+## Farkın iddiaları / BAŞ MİMAR YORUMLARI (değerlendir — ders 40)
+(1) İkinci ve sonraki devir, önceki devirden gelen kalemin (fatura, kart kalanı, Borç Yaz / Alacak Yaz, geri ödeme, şüpheli pay) açıklamasına ve belge gününe kalemin KENDİ belge gününü yazar; önceki devrin gününü yazmaz. Eşit vadede sıra ve şüphelinin payı devredilmemiş dosyadaki gibi olur (önceki kodda kart Kalan'ı 300 yerine 200 görünebiliyordu).
+(2) Faturasız borcun yaşı ikinci devirden sonra Alacak Yaşlandırma'da kendi gününden sayılır (devredilmemiş dosyayla aynı: 591 gün; önceki kod ve 2.5.3: ilk devrin gününden, 384 gün).
+(3) Hiç devredilmemiş ve BİR kez devredilmiş dosyada hiçbir sayı, metin ya da sıra değişmez.
+(4) İlk devri 2.5.3 (ya da 2.5.2) ile yapılmış dosyanın ikinci devri bu sürümle yapılınca: günü bilinen kalem kendi gününü taşır, bilinmeyen kalemde önceki davranış sürer; devir durmaz.
+(5) Devri Yenile, Devri Geri Al ve ikinci yılda yazılan iade / iptal / tahsilat aynen.
+(6) M45'in beklenen sayısı (Nakit Akışı'nda şüpheli carinin beklenen tahsilatı 800 ↔ 400) (1)'in değil, t254-son1'de sınanmış eşit vade kuralının sonucudur; devredilmemiş dosyada, yayındaki 2.5.3'ün koduyla da 800'dür.
+
+## Bilinenler (bulgu sayma, yeniden üretme; hepsi 2.5.3'te de var, 2.5.5'e yazıldı)
+- İkinci devirden sonra Açık Faturalar'da faturanın numarası yerine "Borç Yaz" yazması ve tutar sütununun kalanı göstermesi; aynı faturaya ikinci yılda yazılan iadenin birinci yılın iadesini görmemesi; şüpheliden çıkmış payın karta geri yazılmaması; POS'lu tahsilat bağlı devreden faturanın ikinci yıl devri; alışla satışın yıl sonunda netleşmesi.
+- Aynı gün yazılmış, payı olmayan devreden fatura ile kart aynı gün vadeliyse kart önce. Rapor ucu en çok ilk 200 satırı döndürür (`total` hepsini sayar).
+
+## Ne ara
+(a) KENDİ SERİN: en az 100 müşteri, İKİ devir (31.12.2026 ve 31.12.2027), 15'inde ÜÇ devir: 0–3 fatura, 0–2 taksit kartı, Borç Yaz / Alacak Yaz, geri ödeme, şüpheliye alma (tam / kısmi / iki kez / birinci devirden sonra), tedarikçi tarafı; vadeler BİLEREK çakışık, 2028'e sarkan vadeler; birinci devirden sonra yeni yıl kalemleri. İkiz (hiç devredilmemiş) ↔ 2.5.3 ↔ eski ↔ yeni; 2028'de üç günde: bakiye, Gecikmiş, kart ve taksit kalanları, 120 / 128, Açık Faturalar, Alacak Yaşlandırma (gün ve dilim), Geciken Taksitler, takvim, Mutabakat. İkizle eskide AYNI, yenide farklı olan her sayı gerilemedir.
+(b) TEK DEVİR: aynı veri bir kez devredilince eski ↔ yeni bütün satırlar (açıklama metinleri dahil) aynı mı.
+(c) GÜNÜ OKUYANLAR: devrin yazdığı belge gününü ve açıklamadaki günü okuyan BÜTÜN yollar (Devir Raporu, ön izleme, arşiv başvurulu iade, iade sınırı, Mahsup Et, ekstre, Excel / PDF, WhatsApp / hatırlatma, Devri Yenile'nin bağları): ikinci yılda gün değişince yanlış belgeye bağlanan / bulunamayan var mı.
+(d) İlk devri 2.5.3'ün GERÇEK koduyla yapılmış dosya (`test/guvenilirlik/surumler.mjs` `bootVersion("2.5.3", …)` ya da `/root/destek-ortam/ana-yk/son3`), sonra bu kodla ikinci devir; ayrıca ikinci devirden sonra Devri Yenile ve Devri Geri Al.
+(e) TESTİN DİŞİ: K30–K30g hangi yanlış kodu geçirirdi?
+ANA OTURUM KOŞTU / KOŞUYOR (yeniden koşma): farktaki testler ve eski kod kırmızısı, 115 + 114 komşu test dosyası, üç ekran taramasının tamamı, sekiz kâhin adımı, tam `npm test`, bütün ekran senaryoları.
+
+## Kurallar
+- CLAUDE.md bağlamında yüklü; yeniden okuma. `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` §3 senin kuralların: oku.
+- YALNIZ HATA ARARSIN: düzeltme yok, programın / testlerin dosyasına commit yok. Kapsam YALNIZ yukarıdaki fark. Fark öncesinde de aynen var olan davranış bulgu değildir ('SONRAKİ SÜRÜME').
+- Bulgu ancak GERÇEK programda betikle üretilip sayıyla gösterilirse bulgudur; üretilemeyen 'DOĞRULANMADI'. Eski kod AYRI kopyada yan yana koşulur (ders 23).
+- OKUMA (bağımsızlık): `docs/devir/2.5.4-DEVAM/` altında bu metin DIŞINDAKİLER, `docs/devir/2.5.4-IS-LISTESI*.md`, `docs/devir/2.5.5-DEVAM/`, commit iletilerinin gövdesi, `/root/destek-ortam/254-hazirlik/`, `/root/destek-ortam/255-*/`, `/root/destek-ortam/ana-yedek/`, `/root/destek-ortam/guvenlik/`, öbür ajanların ağaçları, klasörleri (`/root/destek-ortam/dk*`, `/root/destek-ortam/dokunmadan-*`; kendi klasörün hariç) ve yedek dalları AÇILMAZ. Farktaki testleri koşabilirsin ama kanıt sayma: kendi betiğini yaz.
+- Koşular `TMPDIR=<kendi klasörün>/tmp YER_BEKLE=3000 bash /root/destek-ortam/yuk-yer.sh timeout -k 5 <sn> <komut>` (makine ortak: kendi koşuların aynı anda en çok 2; yer yoksa kendisi bekler, beklerken okumayı sürdür; çıkış 75 = koşu YAPILMADI → yeniden başlat; bu sürede iki ajan ve ana oturum da koşuyor). `HUKUK_LICENSE_URL=http://127.0.0.1:9`. pkill / joker silme yok; tam `npm test` yok.
+- Her bölüm biter bitmez rapor taslağını commit et ve YALNIZ kendi yedek dalına gönder: `git push origin HEAD:refs/heads/claude/ajan-254-dk2-devir` (ağ hatasında 2 / 4 / 8 / 16 sn; zorlama yok). `git add <tam yol>`; `-A` / `-u` yok. Commit sonundaki iki satır CLAUDE.md 'Güvenlik ve süreç'teki gibi; model adı hiçbir yere yazılmaz.
+- Kendi arka plan işin sürerken rapor vermeden bitirme. ANA YANIT en geç 50 dakikada; YÜKSEK / ORTA bulduğun an, işin bitmesini beklemeden taslağa yazıp gönder.
+- SONRAKİ SÜRÜME BIRAK (kullanıcı, AYNEN: "yapılan işlerde döngüye girmeyelim detaylara boğulup, programı yada kullanıcıyı etkileyemem hususları 2.5.1 sürümüne bırakalım").
+- KARAR ÇELİŞKİSİ: iddiaların her biri için eski kararları ara (`docs/GECMIS-KARARLAR.md`, `docs/2.*-IS-LISTESI.md` C / D, `docs/DURUM-VE-DEVAM.md`, `docs/fatura/`, plan ve tasarım belgeleri, koddaki karar numaraları); aykırı olan varsa kararın metnini AYNEN yaz.
+
+## Rapor (`docs/devir/2.5.4-DEVAM/dk2-devir-rapor.md`; son iletin özeti, ≤ 35 satır)
+İLK SATIR hüküm: 'GERİLEME / KARARA AYKIRI bulgu VAR ya da YOK'. Her bulgu: önem (YÜKSEK = para, veri, yetki, kabul / ret farkı · ORTA = kullanıcının gördüğü yanlış sayı / cümle / çıkmaz · DÜŞÜK), hangi karar ya da iddia cümlesine aykırı, en küçük örnek adım adım, 2.5.3 ↔ eski ↔ yeni çıktı, dosya:satır, en küçük düzeltme önerisi. Sonra iddiaların her biri için tek satır hüküm; karar çelişkisi sonucu; KULLANICIYA SORULMALI; SONRAKİ SÜRÜME; DOĞRULANMADI; DENENMEYEN; yedek dalının ucu.

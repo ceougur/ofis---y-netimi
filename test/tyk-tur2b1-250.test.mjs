@@ -66,11 +66,9 @@ async function harness({ fixed = false } = {}) {
   return h;
 }
 // Bir kartın karşılaştırılan görünümü (yanıt / okuma / liste satırı).
-const view = p => JSON.stringify({ state: p.state, totals: p.totals, next: p.next, items: (p.items || []).map(i => [i.id, i.remaining, i.state, i.accountPaid]) });
-// 2.5.3 G1d (S-G1-TAM-FREN = A — program değişmez): totals.collectLeft tahsilat formunun sınırıdır (routes/plans.mjs withRoom) — kartın kendi okumasında, yazım yanıtında ve kaydın
-// Taksit Planı'nda var; Taksitler listesi bu alanı taşımaz, form her açılışta kartın tam okumasını çeker → liste satırı eşdeğerliğinin dışında (yanıt = okuma karşılaştırması — view —
-// alanı içerir). 2.5.4: alan toplamların dışına taşınınca bu istisna kalkar.
-const head = p => JSON.stringify({ state: p.state, totals: { ...p.totals, collectLeft: undefined }, next: p.next });
+const view = p => JSON.stringify({ state: p.state, collectLeft: p.collectLeft, totals: p.totals, next: p.next, items: (p.items || []).map(i => [i.id, i.remaining, i.state, i.accountPaid]) });
+// 2.5.4 d4: tahsilat formunun sınırı (collectLeft) toplamların dışında, kartın üst düzeyinde — Taksitler listesi taşımaz; toplamlar istisnasız karşılaştırılır, alan view'da (yanıt = okuma).
+const head = p => JSON.stringify({ state: p.state, totals: p.totals, next: p.next });
 // Bir carinin kuyruğunun özeti (önbellek ↔ baştan; test/tyk-onbellek-250 digest'iyle aynı alanlar + fatura tutarı).
 const digest = result => JSON.stringify([
   result.overdue(TODAY).amount, result.items.map(i => [i.key, i.remaining, i.vade]),
@@ -405,6 +403,37 @@ describe("2.5.0 Ç5-B tur 2b-1 — G-1: kart yanıtı / okuması tek cari kuyru�
     await same("personel: kart tahsilatı", await staff.post(`/api/workspace/plans/${pid}/entries`, { kind: "in", amount: "20", date: day(-1), method: "cash", cashForce: true }), pid, staff);
     const cached = h.ctx().invoices.allObligations().get(acc.id);
     assert.equal(digest(cached), digest(h.fresh(acc)), "carinin önbellekli kuyruğu = baştan kurulan");
+  });
+  // 2.5.4 d4 — sınırı kartın kendi hesabından ayrılan KENDİ kartı. ELLE: fatura kartı 900 (3 × 300; −10 / +20 / +51), kilit −12, kilitli faturaya iade 300 (−5) kartta pay tutar → sınır 600;
+  // 100 tahsilat → 500; tahsilat 150'ye düzeltilince 450; silinince yine 600. Gösterilen Kalan sınırla aynı iner; liste satırının gösterdiği sayılar kart penceresiyle aynı.
+  it("kilitli iadeli kendi kartı: yanıt = okuma (collectLeft dahil: 500 / 450 / 600); gösterilen toplamlar = liste satırı", async () => {
+    const acc = await h.account("G1 Kilitli İade");
+    const inv = await h.must("kendi kartlı fatura", h.api.post("/api/workspace/invoices", { kind: "sale", accountId: acc.id, issueDate: day(-30), lines: [{ name: "Hizmet", qty: 3, unitPrice: 300, discountRate: 0, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "installments", installments: { count: 3, firstDue: day(-10) } }, force: true, cashForce: true }));
+    const pid = inv.planId || inv.plan?.id;
+    const lineId = (await h.must("fatura", h.api.get(`/api/workspace/invoices/${inv.id}`))).lines[0].id;
+    await h.must("kilit", h.api.put("/api/admin/period-lock", { lockedUntil: day(-12), force: true }));
+    try {
+      await h.must("iade", h.api.post("/api/workspace/invoices", { kind: "sale_return", accountId: acc.id, originalId: inv.id, issueDate: day(-5), lines: [{ originLineId: lineId, qty: 1 }], payment: {}, force: true, cashForce: true }));
+      h.tick();
+      assert.equal((await h.plan(pid)).collectLeft, 600, "iadeden sonra sınır");
+      const shown = p => [p.state, p.totals.total, p.totals.paid, p.totals.returned, p.totals.remaining, p.totals.overdue, p.next?.id, p.next?.remaining];
+      const check = async (label, res, limit) => {
+        assert.equal(res.status, 200, `${label}: ${res.status} ${JSON.stringify(res.data).slice(0, 200)}`);
+        const got = await h.plan(pid);
+        assert.equal(view(res.data), view(got), `${label}: yanıt = okuma`);
+        assert.deepEqual([got.collectLeft, got.totals.remaining], [limit, limit], `${label}: sınır ve gösterilen Kalan`);
+        assert.deepEqual(shown(got), shown(await h.listRow(pid)), `${label}: gösterilen sayılar = liste satırı`);
+        return got;
+      };
+      const entryBody = amount => ({ kind: "in", amount, date: day(-2), method: "cash", cashForce: true, similarOk: true });
+      const got = await check("kart tahsilatı 100", await h.api.post(`/api/workspace/plans/${pid}/entries`, entryBody("100")), 500);
+      const entryId = got.entries.find(e => e.amount === 100).id;
+      await check("tahsilat 150", await h.api.put(`/api/workspace/plans/${pid}/entries/${entryId}`, entryBody("150")), 450);
+      await check("tahsilat sil", await h.api.del(`/api/workspace/plans/${pid}/entries/${entryId}?cashForce=1`), 600);
+    } finally {
+      await h.lock("");
+      h.tick();
+    }
   });
   it("cariler arası: taksite sayılıp tedarikçiye ciro edilen çek ve carisi değiştirilen tahsilat — iki carinin kartı da okuma = liste satırı", async () => {
     const a = await h.account("G1 Ciro Müşteri");

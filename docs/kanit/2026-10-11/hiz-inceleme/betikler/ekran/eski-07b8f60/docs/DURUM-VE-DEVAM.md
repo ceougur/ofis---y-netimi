@@ -75,7 +75,7 @@ Yeni bir oturum bu belgeyi okuyarak kaldığı yerden devam eder. Son güncellem
   - Doğrulama: birim ve uçtan uca testler, 2.0.1 → 2.0.2 ve eski sürümlerden güncelleme provası (ayrıntı `CHANGELOG.md`).
 
 ### 2.0.18 — teslim hazır 02.10.2026 (PR/yayın kullanıcı onayıyla)
-Müşteri bildirimi: marka/patent tablosunda kayıttan açılan cari adı "Marka / Buluş Adı" kolonundan geliyordu (FURRA).
+Müşteri bildirimi: marka/patent tablosunda kayıttan açılan cari adı "Marka / Buluş Adı" kolonundan geliyordu (FİRMAL).
 Kök neden ve program geneli düzeltme (`client/assets/hof-plans.js` personOf → analizin kişi kolonu; öğe adı kolonları
 ad sayılmaz; Adı + Soyadı birleşik). Kullanıcı kararı ("çok özellik çok hata doğuruyor"): kayıt ile cari AYRILDI —
 Yeni Kayıt'taki "cari kartı da aç", Cari'deki Tablodan Al, Raporlar'daki "Tablodaki Kişileri Cari Yap", detay kartındaki

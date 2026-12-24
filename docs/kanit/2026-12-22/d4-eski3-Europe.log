@@ -1,0 +1,816 @@
+TAP version 13
+# (node:32600) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:32600) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.4 d4 — taksit tahsilat formu: sınır tek alandan, listede neden, not yalnız avans
+    # Subtest: E1 — avans notu: 100,00 TL
+    not ok 1 - E1 — avans notu: 100,00 TL
+      ---
+      duration_ms: 7.376997
+      type: 'test'
+      location: '/root/destek-ortam/d4/eski/test/d4-tahsilat-formu-254.test.mjs:143:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + "Carinin avansı bu kartın 400,00 TL'sini kapatıyor."
+        - "Carinin avansı bu kartın 100,00 TL'sini kapatıyor."
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: "Carinin avansı bu kartın 100,00 TL'sini kapatıyor."
+      actual: "Carinin avansı bu kartın 400,00 TL'sini kapatıyor."
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/d4/eski/test/d4-tahsilat-formu-254.test.mjs:147:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # {"f":{"tutar":"300,00","cumle":"Kartın kendi tahsilatlarına göre kalanı ₺900,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ile kapalı görünüyor)","liste":["1. taksit · 01.02.2027 · kalan ₺300,00","2. taksit · 01.03.2027 · kalan ₺300,00","3. taksit · 01.04.2027 · kalan ₺300,00"],"not":"Carinin avansı bu kartın 400,00 TL'sini kapatıyor."},"totals":{"paid":100,"ownPaid":0,"returned":300,"queueRemaining":500}}
+    # Subtest: E2 — avans notu: yok
+    not ok 2 - E2 — avans notu: yok
+      ---
+      duration_ms: 4.689787
+      type: 'test'
+      location: '/root/destek-ortam/d4/eski/test/d4-tahsilat-formu-254.test.mjs:143:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + "Carinin avansı bu kartın 300,00 TL'sini kapatıyor."
+        - ''
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: ''
+      actual: "Carinin avansı bu kartın 300,00 TL'sini kapatıyor."
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/d4/eski/test/d4-tahsilat-formu-254.test.mjs:147:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"f":{"tutar":"300,00","cumle":"Kartın kendi tahsilatlarına göre kalanı ₺900,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ile kapalı görünüyor)","liste":["1. taksit · 01.02.2027 · kalan ₺300,00","2. taksit · 01.03.2027 · kalan ₺300,00","3. taksit · 01.04.2027 · kalan ₺300,00"],"not":"Carinin avansı bu kartın 300,00 TL'sini kapatıyor."},"totals":{"paid":0,"ownPaid":0,"returned":300,"queueRemaining":600}}
+    # Subtest: E3 — avans notu: yok
+    not ok 3 - E3 — avans notu: yok
+      ---
+      duration_ms: 4.112696
+      type: 'test'
+      location: '/root/destek-ortam/d4/eski/test/d4-tahsilat-formu-254.test.mjs:143:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + "Carinin avansı bu kartın 300,00 TL'sini kapatıyor."
+        - ''
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: ''
+      actual: "Carinin avansı bu kartın 300,00 TL'sini kapatıyor."
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/d4/eski/test/d4-tahsilat-formu-254.test.mjs:147:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"f":{"tutar":"300,00","cumle":"Kartın kendi tahsilatlarına göre kalanı ₺900,00 · sıradaki 1. taksit ₺300,00 (carinin avansıyla kapalı görünüyor)","liste":["1. taksit · 01.02.2027 · kalan ₺300,00","2. taksit · 01.03.2027 · kalan ₺300,00","3. taksit · 01.04.2027 · kalan ₺300,00"],"not":"Carinin avansı bu kartın 300,00 TL'sini kapatıyor."},"totals":{"paid":0,"ownPaid":0,"returned":0,"queueRemaining":600}}
+    # Subtest: E4 — avans notu: 300,00 TL
+    ok 4 - E4 — avans notu: 300,00 TL
+      ---
+      duration_ms: 4.17127
+      type: 'test'
+      ...
+    # {"f":{"tutar":"300,00","cumle":"Kartın kendi tahsilatlarına göre kalanı ₺900,00 · sıradaki 1. taksit ₺300,00 (carinin avansıyla kapalı görünüyor)","liste":["1. taksit · 01.02.2027 · kalan ₺300,00","2. taksit · 01.03.2027 · kalan ₺300,00","3. taksit · 01.04.2027 · kalan ₺300,00"],"not":"Carinin avansı bu kartın 300,00 TL'sini kapatıyor."},"totals":{"paid":300,"ownPaid":0,"returned":0,"queueRemaining":600}}
+    # Subtest: E5 — avans notu: 100,00 TL
+    ok 5 - E5 — avans notu: 100,00 TL
+      ---
+      duration_ms: 5.7511
+      type: 'test'
+      ...
+    # {"f":{"tutar":"300,00","cumle":"Kartın kendi tahsilatlarına göre kalanı ₺600,00 · sıradaki 2. taksit ₺300,00 (₺100,00 kadarı carinin avansıyla kapalı görünüyor)","liste":["2. taksit · 01.03.2027 · kalan ₺300,00","3. taksit · 01.04.2027 · kalan ₺300,00"],"not":"Carinin avansı bu kartın 100,00 TL'sini kapatıyor."},"totals":{"paid":100,"ownPaid":0,"returned":300,"queueRemaining":500}}
+    # Subtest: E6 — avans notu: yok
+    not ok 6 - E6 — avans notu: yok
+      ---
+      duration_ms: 6.083044
+      type: 'test'
+      location: '/root/destek-ortam/d4/eski/test/d4-tahsilat-formu-254.test.mjs:143:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + "Carinin avansı bu kartın 250,00 TL'sini kapatıyor."
+        - ''
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: ''
+      actual: "Carinin avansı bu kartın 250,00 TL'sini kapatıyor."
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/d4/eski/test/d4-tahsilat-formu-254.test.mjs:147:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # {"f":{"tutar":"250,00","cumle":"Kartın kendi tahsilatlarına göre kalanı ₺250,00 · sıradaki 3. taksit ₺250,00 (iade / değersiz ve carinin avansıyla kapalı görünüyor)","liste":["3. taksit · 01.04.2027 · kalan ₺250,00"],"not":"Carinin avansı bu kartın 250,00 TL'sini kapatıyor."},"totals":{"paid":350,"ownPaid":350,"returned":550,"queueRemaining":0}}
+    # Subtest: E1–E4 — cümle ve listedeki neden: iade, avans ve alacak ayrı ayrı adıyla
+    not ok 7 - E1–E4 — cümle ve listedeki neden: iade, avans ve alacak ayrı ayrı adıyla
+      ---
+      duration_ms: 2.697025
+      type: 'test'
+      location: '/root/destek-ortam/d4/eski/test/d4-tahsilat-formu-254.test.mjs:149:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + '1. taksit · 01.02.2027 · kalan ₺300,00'
+        - '1. taksit · 01.02.2027 · kalan ₺300,00 (iade / değersiz ile kapalı görünüyor)'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: '1. taksit · 01.02.2027 · kalan ₺300,00 (iade / değersiz ile kapalı görünüyor)'
+      actual: '1. taksit · 01.02.2027 · kalan ₺300,00'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/d4/eski/test/d4-tahsilat-formu-254.test.mjs:151:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: E6 — avans yokken satırdaki neden de avans demez (kart tahsilatı iade yüzünden başka taksite kaymış görünür)
+    not ok 8 - E6 — avans yokken satırdaki neden de avans demez (kart tahsilatı iade yüzünden başka taksite kaymış görünür)
+      ---
+      duration_ms: 4.771812
+      type: 'test'
+      location: '/root/destek-ortam/d4/eski/test/d4-tahsilat-formu-254.test.mjs:158:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   '3. taksit · 01.04.2027 · kalan ₺250,00'
+        -   '3. taksit · 01.04.2027 · kalan ₺250,00 (iade / değersiz ile kapalı görünüyor)'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: '3. taksit · 01.04.2027 · kalan ₺250,00 (iade / değersiz ile kapalı görünüyor)'
+      actual:
+        0: '3. taksit · 01.04.2027 · kalan ₺250,00'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/d4/eski/test/d4-tahsilat-formu-254.test.mjs:162:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # [[0,0,150,300,150],[0,0,150,50,150],[0,250,50,0,250]]
+    # Subtest: E7 — listede yalnız iadenin kapattığı taksitin yanında neden yazar; sıra ve kalan aynı
+    not ok 9 - E7 — listede yalnız iadenin kapattığı taksitin yanında neden yazar; sıra ve kalan aynı
+      ---
+      duration_ms: 5.002955
+      type: 'test'
+      location: '/root/destek-ortam/d4/eski/test/d4-tahsilat-formu-254.test.mjs:164:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   '1. taksit · 01.02.2027 · kalan ₺300,00',
+        -   '1. taksit · 01.02.2027 · kalan ₺300,00 (₺150,00 kadarı iade / değersiz ile kapalı görünüyor)',
+            '2. taksit · 01.03.2027 · kalan ₺300,00',
+            '3. taksit · 01.04.2027 · kalan ₺300,00'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: '1. taksit · 01.02.2027 · kalan ₺300,00 (₺150,00 kadarı iade / değersiz ile kapalı görünüyor)'
+        1: '2. taksit · 01.03.2027 · kalan ₺300,00'
+        2: '3. taksit · 01.04.2027 · kalan ₺300,00'
+      actual:
+        0: '1. taksit · 01.02.2027 · kalan ₺300,00'
+        1: '2. taksit · 01.03.2027 · kalan ₺300,00'
+        2: '3. taksit · 01.04.2027 · kalan ₺300,00'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/d4/eski/test/d4-tahsilat-formu-254.test.mjs:165:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: E10 / E11 — kayıttaki Taksit Planı: sıradaki 2. taksit; ₺ düğmesinin okuduğu kalan yalnız 2. ve 3. taksitte
+    not ok 10 - E10 / E11 — kayıttaki Taksit Planı: sıradaki 2. taksit; ₺ düğmesinin okuduğu kalan yalnız 2. ve 3. taksitte
+      ---
+      duration_ms: 6.461024
+      type: 'test'
+      location: '/root/destek-ortam/d4/eski/test/d4-tahsilat-formu-254.test.mjs:171:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + 'Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ile kapalı görünüyor)'
+        - 'Kalan ₺600,00 · sıradaki 2. taksit ₺300,00 (40 gün kaldı)'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'Kalan ₺600,00 · sıradaki 2. taksit ₺300,00 (40 gün kaldı)'
+      actual: 'Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ile kapalı görünüyor)'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/d4/eski/test/d4-tahsilat-formu-254.test.mjs:174:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: forCase = kart penceresi (iadeli): form alanları birebir
+    not ok 11 - forCase = kart penceresi (iadeli): form alanları birebir
+      ---
+      duration_ms: 6.199292
+      type: 'test'
+      location: '/root/destek-ortam/d4/eski/test/d4-tahsilat-formu-254.test.mjs:179:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        ... Skipped lines
+        
+          {
+            collectLeft: undefined,
+            items: [
+              {
+                accountPaid: 0,
+        ...
+                ownPaid: 0,
+        +       ownRemaining: 300,
+        -       ownRemaining: 0,
+                paid: 0,
+                partial: false,
+                remaining: 0,
+                returnClosed: true,
+                returned: 300,
+        ...
+            ownNext: {
+        +     days: 12,
+        +     dueDate: '2027-02-01',
+        +     id: 'item-3faea89a-9152-4b25-a3f7-32e5b5dbc531',
+        +     no: 1,
+        -     days: 40,
+        -     dueDate: '2027-03-01',
+        -     id: 'item-6deffa0b-93f6-4be3-85a4-d0f1e848315f',
+        -     no: 2,
+              remaining: 300,
+        +     seq: 1,
+        -     seq: 2,
+              state: 'open'
+            },
+            totals: {
+              accountPaid: 0,
+              collectLeft: 600,
+        ...
+              ownPaid: 0,
+        +     ownRemaining: 900,
+        -     ownRemaining: 600,
+              paid: 0,
+              paidIn: 0,
+              paidOut: 0,
+              planned: 900,
+              queueRemaining: 600,
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        ownNext:
+          id: 'item-6deffa0b-93f6-4be3-85a4-d0f1e848315f'
+          seq: 2
+          dueDate: '2027-03-01'
+          remaining: 300
+          days: 40
+          state: 'open'
+          no: 2
+        next:
+          id: 'item-6deffa0b-93f6-4be3-85a4-d0f1e848315f'
+          seq: 2
+          dueDate: '2027-03-01'
+          remaining: 300
+          days: 40
+          state: 'open'
+          no: 2
+        totals:
+          total: 900
+          planned: 900
+          unplanned: 0
+          paidIn: 0
+          paidOut: 0
+          paid: 0
+          remaining: 600
+          ownPaid: 0
+          ownRemaining: 600
+          extra: 0
+          overdue: 0
+          overdueCount: 0
+          returned: 300
+          queueRemaining: 600
+          accountPaid: 0
+          overdueRest: 0
+          overdueExtras:
+          ownOverdue: 0
+          collectLeft: 600
+        items:
+          0:
+            id: 'item-3faea89a-9152-4b25-a3f7-32e5b5dbc531'
+            seq: 1
+            dueDate: '2027-02-01'
+            amount: 300
+            note: ''
+            updatedAt: '2027-01-20T07:00:00.857Z'
+            paid: 0
+            remaining: 0
+            ownPaid: 0
+            ownRemaining: 0
+            partial: false
+            days: 12
+            state: 'paid'
+            returned: 300
+            held: 0
+            accountPaid: 0
+            returnClosed: true
+            no: 1
+          1:
+            id: 'item-6deffa0b-93f6-4be3-85a4-d0f1e848315f'
+            seq: 2
+            dueDate: '2027-03-01'
+            amount: 300
+            note: ''
+            updatedAt: '2027-01-20T07:00:00.857Z'
+            paid: 0
+            remaining: 300
+            ownPaid: 0
+            ownRemaining: 300
+            partial: false
+            days: 40
+            state: 'open'
+            returned: 0
+            held: 0
+            accountPaid: 0
+            no: 2
+          2:
+            id: 'item-eccdf27d-6a34-4602-a392-679a6542e612'
+            seq: 3
+            dueDate: '2027-04-01'
+            amount: 300
+            note: ''
+            updatedAt: '2027-01-20T07:00:00.857Z'
+            paid: 0
+            remaining: 300
+            ownPaid: 0
+            ownRemaining: 300
+            partial: false
+            days: 71
+            state: 'open'
+            returned: 0
+            held: 0
+            accountPaid: 0
+            no: 3
+      actual:
+        ownNext:
+          id: 'item-3faea89a-9152-4b25-a3f7-32e5b5dbc531'
+          seq: 1
+          dueDate: '2027-02-01'
+          remaining: 300
+          days: 12
+          state: 'open'
+          no: 1
+        next:
+          id: 'item-6deffa0b-93f6-4be3-85a4-d0f1e848315f'
+          seq: 2
+          dueDate: '2027-03-01'
+          remaining: 300
+          days: 40
+          state: 'open'
+          no: 2
+        totals:
+          total: 900
+          planned: 900
+          unplanned: 0
+          paidIn: 0
+          paidOut: 0
+          paid: 0
+          remaining: 600
+          ownPaid: 0
+          ownRemaining: 900
+          extra: 0
+          overdue: 0
+          overdueCount: 0
+          returned: 300
+          queueRemaining: 600
+          accountPaid: 0
+          overdueRest: 0
+          overdueExtras:
+          ownOverdue: 0
+          collectLeft: 600
+        items:
+          0:
+            id: 'item-3faea89a-9152-4b25-a3f7-32e5b5dbc531'
+            seq: 1
+            dueDate: '2027-02-01'
+            amount: 300
+            note: ''
+            updatedAt: '2027-01-20T07:00:00.857Z'
+            paid: 0
+            remaining: 0
+            ownPaid: 0
+            ownRemaining: 300
+            partial: false
+            days: 12
+            state: 'paid'
+            returned: 300
+            held: 0
+            accountPaid: 0
+            returnClosed: true
+            no: 1
+          1:
+            id: 'item-6deffa0b-93f6-4be3-85a4-d0f1e848315f'
+            seq: 2
+            dueDate: '2027-03-01'
+            amount: 300
+            note: ''
+            updatedAt: '2027-01-20T07:00:00.857Z'
+            paid: 0
+            remaining: 300
+            ownPaid: 0
+            ownRemaining: 300
+            partial: false
+            days: 40
+            state: 'open'
+            returned: 0
+            held: 0
+            accountPaid: 0
+            no: 2
+          2:
+            id: 'item-eccdf27d-6a34-4602-a392-679a6542e612'
+            seq: 3
+            dueDate: '2027-04-01'
+            amount: 300
+            note: ''
+            updatedAt: '2027-01-20T07:00:00.857Z'
+            paid: 0
+            remaining: 300
+            ownPaid: 0
+            ownRemaining: 300
+            partial: false
+            days: 71
+            state: 'open'
+            returned: 0
+            held: 0
+            accountPaid: 0
+            no: 3
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/d4/eski/test/d4-tahsilat-formu-254.test.mjs:183:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: forCase = kart penceresi (kilitliAvans): form alanları birebir
+    not ok 12 - forCase = kart penceresi (kilitliAvans): form alanları birebir
+      ---
+      duration_ms: 8.288277
+      type: 'test'
+      location: '/root/destek-ortam/d4/eski/test/d4-tahsilat-formu-254.test.mjs:179:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        ... Skipped lines
+        
+          {
+            collectLeft: undefined,
+            items: [
+              {
+                accountPaid: 0,
+        ...
+                ownPaid: 0,
+        +       ownRemaining: 300,
+        -       ownRemaining: 0,
+                paid: 0,
+                partial: false,
+                remaining: 0,
+                returnClosed: true,
+                returned: 300,
+        ...
+            ownNext: {
+        +     days: 12,
+        +     dueDate: '2027-02-01',
+        +     id: 'item-78f8b08f-f66c-42b7-92c1-bddc039a4a57',
+        +     no: 1,
+        -     days: 40,
+        -     dueDate: '2027-03-01',
+        -     id: 'item-26559e03-9da2-48dc-b815-aad2c50926a7',
+        -     no: 2,
+              remaining: 300,
+        +     seq: 1,
+        -     seq: 2,
+              state: 'open'
+            },
+            totals: {
+              accountPaid: 100,
+              collectLeft: 600,
+        ...
+              ownPaid: 0,
+        +     ownRemaining: 900,
+        -     ownRemaining: 600,
+              paid: 100,
+              paidIn: 0,
+              paidOut: 0,
+              planned: 900,
+              queueRemaining: 500,
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        ownNext:
+          id: 'item-26559e03-9da2-48dc-b815-aad2c50926a7'
+          seq: 2
+          dueDate: '2027-03-01'
+          remaining: 300
+          days: 40
+          state: 'open'
+          no: 2
+        next:
+          id: 'item-26559e03-9da2-48dc-b815-aad2c50926a7'
+          seq: 2
+          dueDate: '2027-03-01'
+          remaining: 200
+          days: 40
+          state: 'open'
+          no: 2
+        totals:
+          total: 900
+          planned: 900
+          unplanned: 0
+          paidIn: 0
+          paidOut: 0
+          paid: 100
+          remaining: 500
+          ownPaid: 0
+          ownRemaining: 600
+          extra: 0
+          overdue: 0
+          overdueCount: 0
+          returned: 300
+          queueRemaining: 500
+          accountPaid: 100
+          overdueRest: 0
+          overdueExtras:
+          ownOverdue: 0
+          collectLeft: 600
+        items:
+          0:
+            id: 'item-78f8b08f-f66c-42b7-92c1-bddc039a4a57'
+            seq: 1
+            dueDate: '2027-02-01'
+            amount: 300
+            note: ''
+            updatedAt: '2027-01-20T07:00:00.887Z'
+            paid: 0
+            remaining: 0
+            ownPaid: 0
+            ownRemaining: 0
+            partial: false
+            days: 12
+            state: 'paid'
+            returned: 300
+            held: 0
+            accountPaid: 0
+            returnClosed: true
+            no: 1
+          1:
+            id: 'item-26559e03-9da2-48dc-b815-aad2c50926a7'
+            seq: 2
+            dueDate: '2027-03-01'
+            amount: 300
+            note: ''
+            updatedAt: '2027-01-20T07:00:00.887Z'
+            paid: 100
+            remaining: 200
+            ownPaid: 0
+            ownRemaining: 300
+            partial: true
+            days: 40
+            state: 'open'
+            returned: 0
+            held: 0
+            accountPaid: 100
+            no: 2
+          2:
+            id: 'item-4d635615-f757-451e-afb2-e543597c0c60'
+            seq: 3
+            dueDate: '2027-04-01'
+            amount: 300
+            note: ''
+            updatedAt: '2027-01-20T07:00:00.887Z'
+            paid: 0
+            remaining: 300
+            ownPaid: 0
+            ownRemaining: 300
+            partial: false
+            days: 71
+            state: 'open'
+            returned: 0
+            held: 0
+            accountPaid: 0
+            no: 3
+      actual:
+        ownNext:
+          id: 'item-78f8b08f-f66c-42b7-92c1-bddc039a4a57'
+          seq: 1
+          dueDate: '2027-02-01'
+          remaining: 300
+          days: 12
+          state: 'open'
+          no: 1
+        next:
+          id: 'item-26559e03-9da2-48dc-b815-aad2c50926a7'
+          seq: 2
+          dueDate: '2027-03-01'
+          remaining: 200
+          days: 40
+          state: 'open'
+          no: 2
+        totals:
+          total: 900
+          planned: 900
+          unplanned: 0
+          paidIn: 0
+          paidOut: 0
+          paid: 100
+          remaining: 500
+          ownPaid: 0
+          ownRemaining: 900
+          extra: 0
+          overdue: 0
+          overdueCount: 0
+          returned: 300
+          queueRemaining: 500
+          accountPaid: 100
+          overdueRest: 0
+          overdueExtras:
+          ownOverdue: 0
+          collectLeft: 600
+        items:
+          0:
+            id: 'item-78f8b08f-f66c-42b7-92c1-bddc039a4a57'
+            seq: 1
+            dueDate: '2027-02-01'
+            amount: 300
+            note: ''
+            updatedAt: '2027-01-20T07:00:00.887Z'
+            paid: 0
+            remaining: 0
+            ownPaid: 0
+            ownRemaining: 300
+            partial: false
+            days: 12
+            state: 'paid'
+            returned: 300
+            held: 0
+            accountPaid: 0
+            returnClosed: true
+            no: 1
+          1:
+            id: 'item-26559e03-9da2-48dc-b815-aad2c50926a7'
+            seq: 2
+            dueDate: '2027-03-01'
+            amount: 300
+            note: ''
+            updatedAt: '2027-01-20T07:00:00.887Z'
+            paid: 100
+            remaining: 200
+            ownPaid: 0
+            ownRemaining: 300
+            partial: true
+            days: 40
+            state: 'open'
+            returned: 0
+            held: 0
+            accountPaid: 100
+            no: 2
+          2:
+            id: 'item-4d635615-f757-451e-afb2-e543597c0c60'
+            seq: 3
+            dueDate: '2027-04-01'
+            amount: 300
+            note: ''
+            updatedAt: '2027-01-20T07:00:00.887Z'
+            paid: 0
+            remaining: 300
+            ownPaid: 0
+            ownRemaining: 300
+            partial: false
+            days: 71
+            state: 'open'
+            returned: 0
+            held: 0
+            accountPaid: 0
+            no: 3
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/d4/eski/test/d4-tahsilat-formu-254.test.mjs:183:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: forCase = kart penceresi (avansli): form alanları birebir
+    ok 13 - forCase = kart penceresi (avansli): form alanları birebir
+      ---
+      duration_ms: 10.918318
+      type: 'test'
+      ...
+    # Subtest: forCase = kart penceresi (tek): form alanları birebir
+    ok 14 - forCase = kart penceresi (tek): form alanları birebir
+      ---
+      duration_ms: 5.926014
+      type: 'test'
+      ...
+    # Subtest: collectLeft kartın ÜST düzeyinde (kart penceresi, kayıt, cari kartı); toplamların içinde eski ad yok; sınırı kendi kalanı olan kartta alan yok
+    not ok 15 - collectLeft kartın ÜST düzeyinde (kart penceresi, kayıt, cari kartı); toplamların içinde eski ad yok; sınırı kendi kalanı olan kartta alan yok
+      ---
+      duration_ms: 7.371705
+      type: 'test'
+      location: '/root/destek-ortam/d4/eski/test/d4-tahsilat-formu-254.test.mjs:186:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        NaN !== 60000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 60000
+      actual: NaN
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/d4/eski/test/d4-tahsilat-formu-254.test.mjs:188:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: E12–E16 — dört yoldan (kart penceresi, satırın ₺'si, kayıt, cari kartı seçicisi, zil) önerilen 600,00; 600,01 yazılmaz, 600 yazılır
+    not ok 16 - E12–E16 — dört yoldan (kart penceresi, satırın ₺'si, kayıt, cari kartı seçicisi, zil) önerilen 600,00; 600,01 yazılmaz, 600 yazılır
+      ---
+      duration_ms: 15.442464
+      type: 'test'
+      location: '/root/destek-ortam/d4/eski/test/d4-tahsilat-formu-254.test.mjs:193:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        E15 zil / Vade Takip (tutar 900 ile gelir)
+        
+        '900,00' !== '600,00'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: '600,00'
+      actual: '900,00'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/d4/eski/test/d4-tahsilat-formu-254.test.mjs:201:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..16
+not ok 1 - 2.5.4 d4 — taksit tahsilat formu: sınır tek alandan, listede neden, not yalnız avans
+  ---
+  duration_ms: 1925.130095
+  type: 'suite'
+  location: '/root/destek-ortam/d4/eski/test/d4-tahsilat-formu-254.test.mjs:64:1'
+  failureType: 'subtestsFailed'
+  error: '12 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 16
+# suites 1
+# pass 4
+# fail 12
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2243.409341

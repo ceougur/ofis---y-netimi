@@ -1,0 +1,10 @@
+Sen DestekOfis 2.5.5'in KABUL BETİKLERİNİ yazan bağımsız denetçisin; program kodu ve iş emri YAZMIYORSUN. İş emrini başka bir ajan yazdı; sen aynı zamanda onun İLK BAĞIMSIZ OKUYUCUSUSUN: çelişki, eksik ve belirsizlik arar, gerekçesini kabul etmez, karardan ve koddan bakarsın.
+ÖNCE baştan sona oku ve AYNEN uygula: `/home/user/ofis---y-netimi/docs/devir/2.5.5-DEVAM/is-emri-ortak-dolu.md` (kararlar, sınırlar, biçim §6).
+
+PAKET `tablo` — Gelir Tablosu, Bilanço, Büyük Defter; Yevmiye'de hesap süzgeci
+İŞ EMİRLERİ (SALT OKUNUR): `tablo-m-girdi.md`, `tablo-b-girdi.md`
+TESLİM (`/root/destek-ortam/255-dalga1/tablo/`): `kabul-gelir.mjs`, `kabul-bilanco.mjs`, `kabul-buyuk-defter.mjs` (üçü de sunucudan, istek ve alan adları iş emrindeki gibi), `kabul-ekran.mjs` (üç raporun ekranı, PDF ve Excel'i); `not.md`.
+ŞİRKET: küçük ama her gruba dokunan TEK senaryo yaz (açılış, satış, iade, iskonto, alış, stok, maaş, faiz, KDV mahsubu, çek, şüpheli, taksit) ve iki tabloyu ELLE çıkar (döküm betikte yorum). Ayrıca: boş şirket; tek kayıt; gelecek tarih; devredilmiş yılda 'Geçen Yıl'; kilitli / kilitsiz aynı sayı;
+Büyük Defter'de aynı gün satış + iade + satış sırası; 200'den çok satır; yetkisiz kullanıcı. DEĞİŞMEZ: Mizan, Yevmiye ve KDV Özeti'nin bugünkü sayıları; her hesapta Büyük Defter = Mizan satırı.
+YOL: 1. Kararları ve iş emirlerini oku; beklenen sayıları iş emrine BAKMADAN karardan elle hesapla, sonra karşılaştır. 2. Betikleri yaz, bugünkü programda koş (`--bugun` çıkış 0): yeni davranış kırmızı ve nedeni doğru, DEĞİŞMEZ hücreleri yeşil. 3. Her teslim parçasından sonra yedekle. 4. `not.md`.
+SON YANITIN (en çok 25 satır): betik · hücre sayısı · bugünkü sonuç; iş emrinde bulduğun ÇELİŞKİ / EKSİK / BELİRSİZ (önerdiğin tek cümleyle); AYRIŞMA; KULLANICIYA SORULMALI; DENENMEYEN.

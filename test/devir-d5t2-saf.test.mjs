@@ -170,6 +170,28 @@ describe("D5 TUR 2 saf — çakışma listesi (sunucunun renewConflicts çıktı
   it("boş liste → hiçbir şey", () => assert.equal(fn("cakismaHtml")([]), ""));
 });
 
+// 2.5.4 D1b tur 2: çakışma KULLANICININ düzeltmesindendir. unchangedItems = düzeltilmemiş tabandan bugünkü kodla çıkan kalemler; kalem yalnız sürüm farkıyla azaldıysa / kalktıysa bağ bozulmuş sayılmaz.
+describe("D5 TUR 2 saf — çakışma yalnız düzeltmeden (sürüm farkı çakışma değildir)", () => {
+  const K = "devir-2026-kalem-inv:F";
+  const map = minor => new Map(minor === null ? [] : [[K, { cari: "c1", minor }]]);
+  /** bag: kullanıcının kaleme bağladığı; eski: yeni yıldaki kalem; taban: aynı veriden bugünkü kod; yeni: düzeltmeden sonra. null = kalem yok. */
+  const neden = ({ bag, eski, taban, yeni, cari = "c1" }) => {
+    const newItems = map(yeni);
+    if (newItems.has(K)) newItems.get(K).cari = cari;
+    return renewConflicts({ bonds: new Map([[K, { minor: bag, satirlar: [] }]]), oldItems: map(eski), newItems, unchangedItems: map(taban) }).map(row => row.neden);
+  };
+  it("düzeltme yok, kalem sürüm farkıyla azaldı → çakışma yok", () => assert.deepEqual(neden({ bag: 100000, eski: 100000, taban: 70000, yeni: 70000 }), []));
+  it("düzeltme yok, kalem sürüm farkıyla kalktı → çakışma yok", () => assert.deepEqual(neden({ bag: 30000, eski: 30000, taban: null, yeni: null }), []));
+  it("sürüm farkının üstüne düzeltme de azalttı → tutar düştü", () => assert.deepEqual(neden({ bag: 60000, eski: 100000, taban: 70000, yeni: 50000 }), ["tutar-dustu"]));
+  it("sürüm farkıyla azalan kalemi düzeltme kaldırdı → kalem yok", () => assert.deepEqual(neden({ bag: 60000, eski: 100000, taban: 70000, yeni: null }), ["kalem-yok"]));
+  it("sürüm farkı yok, düzeltme azalttı → tutar düştü; bağ sığıyorsa çakışma yok", () => {
+    assert.deepEqual(neden({ bag: 60000, eski: 100000, taban: 100000, yeni: 50000 }), ["tutar-dustu"]);
+    assert.deepEqual(neden({ bag: 50000, eski: 100000, taban: 100000, yeni: 50000 }), []);
+  });
+  it("düzeltme kalemi başka cariye taşıdı → cari değişti", () => assert.deepEqual(neden({ bag: 10000, eski: 100000, taban: 100000, yeni: 100000, cari: "c2" }), ["cari-degisti"]));
+  it("bağ, yeni yılda hiç yazılmamış kaleme gidiyorsa → kalem yok (eskisi gibi)", () => assert.deepEqual(neden({ bag: 10000, eski: null, taban: null, yeni: null }), ["kalem-yok"]));
+});
+
 describe("D5 TUR 2 saf — Nereye: Şüpheli Alacaklar cari kartının bölümüne iner", () => {
   it("accounts:doubtful", () => assert.deepEqual(plain(D5.hedefOf("accounts:doubtful")), { yer: "ana", ac: "cari", bolum: "supheli" }));
 });

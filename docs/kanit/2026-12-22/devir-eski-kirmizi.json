@@ -1,0 +1,128 @@
+{
+  "ad": "devir-eski-kirmizi",
+  "komut": "node --test test/devir-metin-254.test.mjs test/devir-geri-al-sonuc-254.test.mjs",
+  "commit": "0643dcaa1af3a32da4563f25a8fbd4fcb465a729",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T13:38:48.044Z",
+  "sure_sn": 12.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 25,
+    "gecen": 6,
+    "basarisiz": 19,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 19 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.4 devir 3.4 — Devri Geri Al'ın sonucu › 9, 13 (yeniden devir, sıfırlama), 14, 14a: 002 tamam → 002'de satır, 001'de yok; bilinmeyen iş; yetkisiz 403; yeniden devirden ve sıfırlamadan sonra satır yok",
+      "konum": "test/devir-geri-al-sonuc-254.test.mjs:57:3",
+      "hata": "sonuç: 404 {\"ok\":false,\"error\":\"İstenen devri geri alma işi bulunamadı (program yeniden başlatılmış olabilir). Geri alma işleri yalnız program açıkken saklanır. Yapılacak: Yıl Sonu Devri'nde devrin ve arşivin durumuna bakın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.\",\"code\":\"devir-geri-al-yok\",\"ileti\":{\"kod\":\"devir-geri-al-yok\",\"seviye\":\"durdurur\",\"baslik\":\"Geri Alma İşi Bulunamadı\",\"neOldu\":\"İstenen devri geri alma işi bulunamadı (program yeniden başlatılmış olabilir).\",\"neden\":\"Geri alma işleri yalnız program açıkken saklanır.\",\"neYapmali\":[\"Yıl Sonu Devri'nde devrin ve arşivin du · 404 !== 200 (beklenen 200, gelen 404)"
+    },
+    {
+      "ad": "2.5.4 devir 3.4 — Devri Geri Al'ın sonucu › 10: 002 geri alma yarıda kesilir → 'uygulanamadi' + yarıda kesildi (dört alan), arşiv durur; sonraki geri alma satırı 'tamam' yapar",
+      "konum": "test/devir-geri-al-sonuc-254.test.mjs:116:3",
+      "hata": "sonuç: 404 {\"ok\":false,\"error\":\"İstenen devri geri alma işi bulunamadı (program yeniden başlatılmış olabilir). Geri alma işleri yalnız program açıkken saklanır. Yapılacak: Yıl Sonu Devri'nde devrin ve arşivin durumuna bakın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.\",\"code\":\"devir-geri-al-yok\",\"ileti\":{\"kod\":\"devir-geri-al-yok\",\"seviye\":\"durdurur\",\"baslik\":\"Geri Alma İşi Bulunamadı\",\"neOldu\":\"İstenen devri geri alma işi bulunamadı (program yeniden başlatılmış olabilir).\",\"neden\":\"Geri alma işleri yalnız program açıkken saklanır.\",\"neYapmali\":[\"Yıl Sonu Devri'nde devrin ve arşivin du · 404 !== 200 (beklenen 200, gelen 404)"
+    },
+    {
+      "ad": "2.5.4 devir 3.4 — Devri Geri Al'ın sonucu › 11, 14b: 001 hazırlandı → 'bekliyor'; bakım iletisi geri almanın sonucunu söyler; açılıştan sonra 'tamam'; 002 sıfırlanınca 001'in satırı durur",
+      "konum": "test/devir-geri-al-sonuc-254.test.mjs:135:3",
+      "hata": "sonuç: 404 {\"ok\":false,\"error\":\"İstenen devri geri alma işi bulunamadı (program yeniden başlatılmış olabilir). Geri alma işleri yalnız program açıkken saklanır. Yapılacak: Yıl Sonu Devri'nde devrin ve arşivin durumuna bakın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.\",\"code\":\"devir-geri-al-yok\",\"ileti\":{\"kod\":\"devir-geri-al-yok\",\"seviye\":\"durdurur\",\"baslik\":\"Geri Alma İşi Bulunamadı\",\"neOldu\":\"İstenen devri geri alma işi bulunamadı (program yeniden başlatılmış olabilir).\",\"neden\":\"Geri alma işleri yalnız program açıkken saklanır.\",\"neYapmali\":[\"Yıl Sonu Devri'nde devrin ve arşivin du · 404 !== 200 (beklenen 200, gelen 404)"
+    },
+    {
+      "ad": "2.5.4 devir 3.4 — Devri Geri Al'ın sonucu › 12: 001 yeniden başlar ama hazırlık uygulanamaz → 'uygulanamadi'; 'tamam' değil, arşiv durur",
+      "konum": "test/devir-geri-al-sonuc-254.test.mjs:155:3",
+      "hata": "sonuç: 404 {\"ok\":false,\"error\":\"İstenen devri geri alma işi bulunamadı (program yeniden başlatılmış olabilir). Geri alma işleri yalnız program açıkken saklanır. Yapılacak: Yıl Sonu Devri'nde devrin ve arşivin durumuna bakın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.\",\"code\":\"devir-geri-al-yok\",\"ileti\":{\"kod\":\"devir-geri-al-yok\",\"seviye\":\"durdurur\",\"baslik\":\"Geri Alma İşi Bulunamadı\",\"neOldu\":\"İstenen devri geri alma işi bulunamadı (program yeniden başlatılmış olabilir).\",\"neden\":\"Geri alma işleri yalnız program açıkken saklanır.\",\"neYapmali\":[\"Yıl Sonu Devri'nde devrin ve arşivin du · 404 !== 200 (beklenen 200, gelen 404)"
+    },
+    {
+      "ad": "2.5.4 devir 3.4 — Devri Geri Al'ın sonucu › 13 (yedekten geri yükleme): iz taşıyan yedek geri yüklenince satır görünmez",
+      "konum": "test/devir-geri-al-sonuc-254.test.mjs:177:3",
+      "hata": "sonuç: 404 {\"ok\":false,\"error\":\"İstenen devri geri alma işi bulunamadı (program yeniden başlatılmış olabilir). Geri alma işleri yalnız program açıkken saklanır. Yapılacak: Yıl Sonu Devri'nde devrin ve arşivin durumuna bakın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.\",\"code\":\"devir-geri-al-yok\",\"ileti\":{\"kod\":\"devir-geri-al-yok\",\"seviye\":\"durdurur\",\"baslik\":\"Geri Alma İşi Bulunamadı\",\"neOldu\":\"İstenen devri geri alma işi bulunamadı (program yeniden başlatılmış olabilir).\",\"neden\":\"Geri alma işleri yalnız program açıkken saklanır.\",\"neYapmali\":[\"Yıl Sonu Devri'nde devrin ve arşivin du · 404 !== 200 (beklenen 200, gelen 404)"
+    },
+    {
+      "ad": "2.5.4 devir 3.4 — Devri Geri Al'ın sonucu › iletiler: 'sonuc-okunamadi' dört alanlı; 'yeniden başlatma bekliyor'un ikinci adımı bekleyen işe göre",
+      "konum": "test/devir-geri-al-sonuc-254.test.mjs:194:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + \"Açılışta Yıl Sonu Devri'nde sonucu ve Devir Raporu'nu kontrol edin.\" (beklenen Açılışta Yıl Sonu Devri'nde geri almanın sonucunu kontrol edin., gelen Açılışta Yıl Sonu Devri'nde sonucu ve Devir Raporu'nu kontrol edin.)"
+    },
+    {
+      "ad": "2.5.4 devir 3.1 — tek düğme adı › 3: devirle ilgili hiçbir sunucu ve ekran metninde 'Ön İzleme'yi (yeniden) başlat' yok (saklı kayıtları tanıyan kalıplar hariç)",
+      "konum": "test/devir-metin-254.test.mjs:45:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 devir 3.1 — tek düğme adı › uygulama iletileri: adımlar yeni adla, öbür adımlar aynen",
+      "konum": "test/devir-metin-254.test.mjs:51:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 devir 3.1 — tek düğme adı › 2 ve 16: ön izlemesiz (409), bayat (409) ve bellekten düşen (404) ön izleme Ön Denetim'deki Yeniden Denetle'yi söyler; o düğme ekranda var",
+      "konum": "test/devir-metin-254.test.mjs:54:3",
+      "hata": "ön izlemesiz (beklenen , gelen `{\"ok\":false,\"error\":\"Devir, onaylanmış bir ön izleme olmadan başlatılmak istendi (ön izleme yok, bitmemiş ya da başka bir şirketin, tarihin veya Cari Bakiye Tipi'nin). Devir yalnız incelediğiniz ön izlemenin sayılarıyla yapılır. Yapılacaklar: (1) Yıl Sonu Devri'nde Ön İzleme'yi başlatın. (2) Ön izleme bitince sayıları ve Devir Raporu'nu inceleyin. (3) Aynı şirket, tarih ve Cari Bakiye Tipi ile devri yeniden onaylayın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.\",\"code\":\"on-izleme-gerekli\",\"ileti\":{\"kod\":\"on-izleme-gerekli\",\"seviye\":\"durdurur\",\"baslik\":\"Önce Ön İzleme Gerekli\",\"neOldu\":\"Devir, onaylanmış bir ön izleme olmadan başlatılmak istendi (ön izleme yok, bitmemiş ya da başka bir şirketin, tarihin veya Cari Bakiye Tipi'nin).\",\"neden\":\"Devir yalnız incelediğiniz ön izlemenin sayılarıyla yapılır.\",\"neYapmali\":[\"Yıl Sonu Devri'nde Ön İzleme'yi başlatın.\",\"Ön izleme bitince sayıları ve Devir Raporu'nu inceleyin.\",\"Aynı şirket, tarih ve Cari Bakiye Tipi ile devri yeniden onaylayın.\"],\"nereye\":{\"ekran\":\"Yönetim › Yıl Sonu Devri\",\"hedef\":\"devir:wizard\"},\"git\":{\"ekran\":\"Yönetim › Yıl Sonu Devri\",\"hedef\":\"devir:wizard\"},\"metin\":\"Devir, onaylanmış bir ön izleme olmadan başlatılmak istendi (ön izleme yok, bitmemiş ya da başka bir şirketin, tarihin veya Cari Bakiye Tipi'nin). Devir yalnız incelediğiniz ön izlemenin sayılarıyla yapılır. Yapılacaklar: (1) Yıl Sonu Devri'nde Ön İzleme'yi başlatın. (2) Ön izleme bitince sayıları ve Devir Raporu'nu inceleyin. (3) Aynı şirket, tarih ve Cari Bakiye Tipi ile devri yeniden onaylayın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.\",\"guvence\":\"Verileriniz değişmedi.\"}}`)"
+    },
+    {
+      "ad": "2.5.4 devir 3.2 — yenileAdimi (hücre 4) › Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın",
+      "konum": "test/devir-metin-254.test.mjs:89:57",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + \"Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın\" (beklenen Düzeltme oturumunda Bitir'e yeniden basın, gelen Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın)"
+    },
+    {
+      "ad": "2.5.4 devir 3.2 — yenileAdimi (hücre 4) › Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın.",
+      "konum": "test/devir-metin-254.test.mjs:89:57",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + \"Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın.\" (beklenen Düzeltme oturumunda Bitir'e yeniden basın, gelen Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın.)"
+    },
+    {
+      "ad": "2.5.4 devir 3.2 — yenileAdimi (hücre 4) › Dondurma bitince Ön Denetim adımında Yeniden Denetle'ye basın",
+      "konum": "test/devir-metin-254.test.mjs:89:57",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + \"Dondurma bitince Ön Denetim adımında Yeniden Denetle'ye basın\" (beklenen Dondurma bitince düzeltme oturumunda Bitir'e yeniden basın, gelen Dondurma bitince Ön Denetim adımında Yeniden Denetle'ye basın)"
+    },
+    {
+      "ad": "2.5.4 devir 3.2 — yenileAdimi (hücre 4) › Düzeltmeden sonra Ön Denetim adımında Yeniden Denetle'ye basın",
+      "konum": "test/devir-metin-254.test.mjs:89:57",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + \"Düzeltmeden sonra Ön Denetim adımında Yeniden Denetle'ye basın\" (beklenen Düzeltmeden sonra düzeltme oturumunda Bitir'e yeniden basın, gelen Düzeltmeden sonra Ön Denetim adımında Yeniden Denetle'ye basın)"
+    },
+    {
+      "ad": "2.5.4 devir 3.2 — yenileAdimi (hücre 4) › Ön Denetim adımında Yeniden Denetle'ye basın ve devri yeniden onaylayın",
+      "konum": "test/devir-metin-254.test.mjs:89:57",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + \"Ön Denetim adımında Yeniden Denetle'ye basın ve devri yeniden onaylayın\" (beklenen Düzeltme oturumunda Bitir'e yeniden basın, gelen Ön Denetim adımında Yeniden Denetle'ye basın ve devri yeniden onaylayın)"
+    },
+    {
+      "ad": "2.5.4 devir 3.2 — yenileAdimi (hücre 4) › Sonra Ön Denetim adımında Yeniden Denetle'ye basın ve devri yeniden onaylayın",
+      "konum": "test/devir-metin-254.test.mjs:89:57",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + \"Sonra Ön Denetim adımında Yeniden Denetle'ye basın ve devri yeniden onaylayın\" (beklenen Sonra düzeltme oturumunda Bitir'e yeniden basın, gelen Sonra Ön Denetim adımında Yeniden Denetle'ye basın ve devri yeniden onaylayın)"
+    },
+    {
+      "ad": "2.5.4 devir 3.3 — rapor ve PDF › 5: Kapanış satırları: ad 'Kapanış Tutarı' ile biter; 602 −10.000 / 0 / −10.000, 770 4.000 / 0 / 4.000, 590 0 / −6.000 / 6.000; Not kısa",
+      "konum": "test/devir-metin-254.test.mjs:114:3",
+      "hata": "Dönem Net Kârı — Kapanış Öncesi / Sonrası (beklenen true, gelen false)"
+    },
+    {
+      "ad": "2.5.4 devir 3.3 — rapor ve PDF › 6: 2.5.2'nin saklı raporu yeni adla okunur; sayılar aynı, girdi değişmez",
+      "konum": "test/devir-metin-254.test.mjs:141:3",
+      "hata": "Expected values to be strictly equal: · 0 !== 9 (beklenen 9, gelen 0)"
+    },
+    {
+      "ad": "2.5.4 devir 3.3 — rapor ve PDF › 7: sığmayan değer kesilmez — dikeyde de yatayda da ikinci satıra iner; tek uzun sözcük bölünür; iki satıra da sığmayan ikinci satırda '…' ile kısalır",
+      "konum": "test/devir-metin-254.test.mjs:154:3",
+      "hata": "dikey: Deneme Raporu · 01.01.2026 – 31.12.2026 · Oluşturma: 22.12.2026 10:00 (beklenen , gelen DenemeRaporu01.01.2026–31.12.2026Oluşturma:22.12.202610:00Şirket001·AHazırlayanAliGün31.12.2026Açılış01.01.2027CariBakiyeTipiBorçveAlacakAyrıAyrıDevre…TürİşletmeVeriSürümüdevir-2026-0123456789abcdef0…NotKâr/zararvergiöncesidir.AdTutarSatırBir1500DestekOfis·DenemeRaporuSayfa1/1)"
+    },
+    {
+      "ad": "2.5.4 devir 3.8 — kilitli faturanın nedeni (hücre 25) › çalışma yılında bugünkü cümle; Devri Yenile oturumunda oturumun şeridi",
+      "konum": "test/devir-metin-254.test.mjs:175:3",
+      "hata": "The input did not match the regular expression /Düzenlemek için bu oturumun üstündeki şeritte Dönem Kilidi'ni geriye alın\\./. Input: · '{\"id\":\"invoice-af3001ca-305f-4c3a-ba15-4a36a0cae1de\",\"kind\":\"sale\",\"kindLabel\":\"Satış Faturası\",\"scenario\":\"service_sale\",\"scenarioLabel\":\"Hizmet Satışı\",\"status\":\"issued\",\"statusLabel\":\"Kaydedildi\",\"number\":\"FIS2026000000001\",\"displayNo\":\"FIS2026000000001\",\"internalNumber\":false,\"ettn\":\"8627dcf1-95c3-4f60-8794-59b555b307dd\",\"issueDate\":\"2026-12-10\",\"issueTime\":\"07:00\",\"accountId\":\"account-3e4551d8-3311-4bd7-ac4b-031ac1114287\",\"accountName\":\"Fatura Cari\",\"accountRef\":\"1\",\"accountPhone\":\"\",\"profile\":\"KAGIT\",\"profileLabel\":\"Kâğıt Fatura\",\"typeCode\":\"SATIS\",\"currency\":\"TRY\",\"rate\":1,\"netTotal\":100,\"vatTotal\":0,\"withheldTotal\":0,\"stoppageTotal\":0,\"payableTotal\":100,\"tryNet\":100,\"tryVat\":0,\"tryPayable\":100,\"dueDate\":\"2026-12-10\",\"planId\":\"\",\"originalId\":\"\",\"originalNumber\":\"\",\"originalDate\":\"\",\"note\":\"\",\"eStatus\":\"none\",\"eStatusLabel\":\"Gönderilmedi\",\"eUnsent\":false,\"eTestLive\":false,\"eTest\":false,\"actorName\":\"Ofis yöneticisi\",\"createdAt\":\"2027-01-05T07:00:00.000Z\",\"payState\":\"overdue\",\"payStateLabel\":\"Vadesi Geçti\",\"paid\":0,\"open\":100,\"closers\":[],\"party\":{\"id\":\"account-3e4551d8-3311-4bd7-ac4b-031ac1114287\",\"name\":\"Fatura Cari\",\"partyKind\":\"person\",\"firstName\":\"Fatura\",\"familyName\":\"Cari\",\"taxNo\":\"\",\"taxOffice\":\"\",\"mersisNo\":\"\",\"tradeRegistry\":\"\",\"address\":\"\",\"district\":\"\",\"city\":\"\",\"postalCode\":\"\",\"country\":\"Türkiye\",\"phone\":\"\",\"email\":\"\",\"website\":\"\",\"iban\":\"\",\"eInvoice\":false,\"eAlias\":\"\"},\"seller\":{\"name\":\"Kilitli Fatura\",\"partyKind\":\"company\",\"firstName\":\"\",\"familyName\":\"\",\"taxNo\":\"\",\"taxOffice\":\"\",\"mersisNo\":\"\",\"tradeRegistry\":\"\",\"address\":\"\",\"district\":\"\",\"city\":\"\",\"postalCode\":\"\",\"country\":\"Türkiye\",\"phone\":\"\",\"email\":\"\",\"website\":\"\",\"banks\":[]},\"pricesIncludeVat\":false,\"discountRate\":0,\"stoppageRate\":0,\"baseTotal\":100,\"discountTotal\":0,\"baseNetTotal\":100,\"discountNetTotal\":0,\"goodsNet\":0,\"serviceNet\":100,\"grossTotal\":100,\"tryWithheld\":0,\"tryStoppage\":0,\"gl\":[{\"account\":\"600\",\"net\":10000}],\"orderNo\":\"\",\"orderDate\":\"\",\"despatchNo\":\"\",\"despatchDate\":\"\",\"paperNo\":\"\",\"returnRef\":\"\",\"vatPeriod\":\"\",\"payment\":{\"cash\":[],\"cheques\":[],\"endorse\":[],\"mode\":\"open\",\"installments\":null,\"rest\":100},\"eMessage\":\"\",\"eAt\":\"\",\"eAdapter\":\"\",\"cancelledAt\":null,\"cancelReason\":\"\",\"amountInWords\":\"Yalnız Yüz Türk Lirası\",\"byRate\":[{\"rate\":0,\"net\":100,\"vat\":0,\"withheld\":0}],\"lines\":[{\"id\":\"iline-1f7aa7b6-912f-4cbb-b183-c0126936a7ff\",\"invoiceId\":\"invoice-af3001ca-305f-4c3a-ba15-4a36a0cae1de\",\"seq\":1,\"itemId\":\"\",\"goods\":false,\"code\":\"\",\"name\":\"Hizmet\",\"description\":\"\",\"unit\":\"Adet\",\"qty\":1,\"unitPrice\":100,\"discountRate\":0,\"base\":100,\"discount\":0,\"net\":100,\"vatRate\":0,\"vat\":0,\"withholdingCode\":\"\",\"withholdingNum\":0,\"withholdingDen\":0,\"withheld\":0,\"exemptionCode\":\"351\",\"gross\":100,\"payable\":100,\"glAccount\":\"600\",\"expenseCode\":\"\",\"unitCost\":0,\"originLineId\":\"\",\"moveId\":\"\",\"serialNo\":\"\",\"lotNo\":\"\",\"returned\":0,\"expenseLabel\":\"\"}],\"returnable\":[{\"id\":\"iline-1f7aa7b6-912f-4cbb-b183-c0126936a7ff\",\"left\":1}],\"returns\":[],\"cheques\":[],\"plan\":null,\"inPlans\":[],\"payments\":[],\"posCash\":false,\"canManage\":true,\"canEdit\":false,\"canModify\":false,\"modifyBlock\":\"Belge 10.12.2026 tarihli; 31.12.2026 ve öncesi kilitli dönem. Düzenlemek için dönem kilidi açılmalı.\",\"canIssue\":false,\"canDelete\":false,\"deleteBlock\":\"Belge 10.12.2026 tarihli; 31.12.2026 ve öncesi kilitli dönem. Silmek için dönem kilidi açılmalı.\",\"canCancel\":true,\"cancelWindow\":null,\"cancelDeadline\":\"\",\"canLocalCancel\":false,\"cancelNotice\":\"\",\"cancelBlock\":\"\",\"cancelRecheck\":false,\"canReturn\":true,\"returnBlock\":\"\",\"repeat\":null,\"canRepeat\":true,\"canSend\":false,\"canWithdraw\":false,\"sendBlock\":\"\",\"canRefresh\":false,\"canDraft\":false,\"draftStale\":false,\"canOfficial\":false,\"edocEnabled\":false}' (beklenen , gelen {\"id\":\"invoice-af3001ca-305f-4c3a-ba15-4a36a0cae1de\",\"kind\":\"sale\",\"kindLabel\":\"Satış Faturası\",\"scenario\":\"service_sale\",\"scenarioLabel\":\"Hizmet Satışı\",\"status\":\"issued\",\"statusLabel\":\"Kaydedildi\",\"number\":\"FIS2026000000001\",\"displayNo\":\"FIS2026000000001\",\"internalNumber\":false,\"ettn\":\"8627dcf1-95c3-4f60-8794-59b555b307dd\",\"issueDate\":\"2026-12-10\",\"issueTime\":\"07:00\",\"accountId\":\"account-3e4551d8-3311-4bd7-ac4b-031ac1114287\",\"accountName\":\"Fatura Cari\",\"accountRef\":\"1\",\"accountPhone\":\"\",\"profile\":\"KAGIT\",\"profileLabel\":\"Kâğıt Fatura\",\"typeCode\":\"SATIS\",\"currency\":\"TRY\",\"rate\":1,\"netTotal\":100,\"vatTotal\":0,\"withheldTotal\":0,\"stoppageTotal\":0,\"payableTotal\":100,\"tryNet\":100,\"tryVat\":0,\"tryPayable\":100,\"dueDate\":\"2026-12-10\",\"planId\":\"\",\"originalId\":\"\",\"originalNumber\":\"\",\"originalDate\":\"\",\"note\":\"\",\"eStatus\":\"none\",\"eStatusLabel\":\"Gönderilmedi\",\"eUnsent\":false,\"eTestLive\":false,\"eTest\":false,\"actorName\":\"Ofis yöneticisi\",\"createdAt\":\"2027-01-05T07:00:00.000Z\",\"payState\":\"overdue\",\"payStateLabel\":\"Vadesi Geçti\",\"paid\":0,\"open\":100,\"closers\":[],\"party\":{\"id\":\"account-3e4551d8-3311-4bd7-ac4b-031ac1114287\",\"name\":\"Fatura Cari\",\"partyKind\":\"person\",\"firstName\":\"Fatura\",\"familyName\":\"Cari\",\"taxNo\":\"\",\"taxOffice\":\"\",\"mersisNo\":\"\",\"tradeRegistry\":\"\",\"address\":\"\",\"district\":\"\",\"city\":\"\",\"postalCode\":\"\",\"country\":\"Türkiye\",\"phone\":\"\",\"email\":\"\",\"website\":\"\",\"iban\":\"\",\"eInvoice\":false,\"eAlias\":\"\"},\"seller\":{\"name\":\"Kilitli Fatura\",\"partyKind\":\"company\",\"firstName\":\"\",\"familyName\":\"\",\"taxNo\":\"\",\"taxOffice\":\"\",\"mersisNo\":\"\",\"tradeRegistry\":\"\",\"address\":\"\",\"district\":\"\",\"city\":\"\",\"postalCode\":\"\",\"country\":\"Türkiye\",\"phone\":\"\",\"email\":\"\",\"website\":\"\",\"banks\":[]},\"pricesIncludeVat\":false,\"discountRate\":0,\"stoppageRate\":0,\"baseTotal\":100,\"discountTotal\":0,\"baseNetTotal\":100,\"discountNetTotal\":0,\"goodsNet\":0,\"serviceNet\":100,\"grossTotal\":100,\"tryWithheld\":0,\"tryStoppage\":0,\"gl\":[{\"account\":\"600\",\"net\":10000}],\"orderNo\":\"\",\"orderDate\":\"\",\"despatchNo\":\"\",\"despatchDate\":\"\",\"paperNo\":\"\",\"returnRef\":\"\",\"vatPeriod\":\"\",\"payment\":{\"cash\":[],\"cheques\":[],\"endorse\":[],\"mode\":\"open\",\"installments\":null,\"rest\":100},\"eMessage\":\"\",\"eAt\":\"\",\"eAdapter\":\"\",\"cancelledAt\":null,\"cancelReason\":\"\",\"amountInWords\":\"Yalnız Yüz Türk Lirası\",\"byRate\":[{\"rate\":0,\"net\":100,\"vat\":0,\"withheld\":0}],\"lines\":[{\"id\":\"iline-1f7aa7b6-912f-4cbb-b183-c0126936a7ff\",\"invoiceId\":\"invoice-af3001ca-305f-4c3a-ba15-4a36a0cae1de\",\"seq\":1,\"itemId\":\"\",\"goods\":false,\"code\":\"\",\"name\":\"Hizmet\",\"description\":\"\",\"unit\":\"Adet\",\"qty\":1,\"unitPrice\":100,\"discountRate\":0,\"base\":100,\"discount\":0,\"net\":100,\"vatRate\":0,\"vat\":0,\"withholdingCode\":\"\",\"withholdingNum\":0,\"withholdingDen\":0,\"withheld\":0,\"exemptionCode\":\"351\",\"gross\":100,\"payable\":100,\"glAccount\":\"600\",\"expenseCode\":\"\",\"unitCost\":0,\"originLineId\":\"\",\"moveId\":\"\",\"serialNo\":\"\",\"lotNo\":\"\",\"returned\":0,\"expenseLabel\":\"\"}],\"returnable\":[{\"id\":\"iline-1f7aa7b6-912f-4cbb-b183-c0126936a7ff\",\"left\":1}],\"returns\":[],\"cheques\":[],\"plan\":null,\"inPlans\":[],\"payments\":[],\"posCash\":false,\"canManage\":true,\"canEdit\":false,\"canModify\":false,\"modifyBlock\":\"Belge 10.12.2026 tarihli; 31.12.2026 ve öncesi kilitli dönem. Düzenlemek için dönem kilidi açılmalı.\",\"canIssue\":false,\"canDelete\":false,\"deleteBlock\":\"Belge 10.12.2026 tarihli; 31.12.2026 ve öncesi kilitli dönem. Silmek için dönem kilidi açılmalı.\",\"canCancel\":true,\"cancelWindow\":null,\"cancelDeadline\":\"\",\"canLocalCancel\":false,\"cancelNotice\":\"\",\"cancelBlock\":\"\",\"cancelRecheck\":false,\"canReturn\":true,\"returnBlock\":\"\",\"repeat\":null,\"canRepeat\":true,\"canSend\":false,\"canWithdraw\":false,\"sendBlock\":\"\",\"canRefresh\":false,\"canDraft\":false,\"draftStale\":false,\"canOfficial\":false,\"edocEnabled\":false})"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-22/devir-eski-kirmizi.log",
+  "klasor": "/root/destek-ortam/devir/eski",
+  "ham_cikti_sha256": "1c481a6847c2187d19975df043561df999d472f7df6129e70fefd4d8602ff3fa",
+  "ham_cikti_bayt": 49771
+}

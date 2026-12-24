@@ -2,7 +2,7 @@
 //  1. Taksitli satış (3 × 1.000, 3 taksit) + aynı cariye taksitsiz açık satış (2.000) → fatura kartından 1 adet Satıştan İade →
 //     Taksitler'de faturanın kendi kartı Kalan 2.000; öbür fatura Açık 2.000; cari bakiye 4.000. İade iptal edilince kart 3.000.
 //  5. İade avansa taşmış taksit kartında (tahsilat 2.500, iade 1.000) tahsilat silinir → kart Kalan = fatura Açık (2.000).
-//  3. Raporlar → Cari Mizanı → Bakiye "Geciken Taksiti Olan" → yalnız geciken taksiti olan cari listelenir.
+//  3. Raporlar → Cari Mizanı → Bakiye "Gecikmiş Borcu Olanlar" → yalnız vadesi geçmiş borcu olan cari listelenir (2.5.4'e kadar "Geciken Taksiti Olan").
 //  4. Raporlar → Ürün Satış Kârlılığı → özet "Brüt Kâr (Stoklu Ürünler)" = TOPLAM satırının Brüt Kâr'ı; hizmet satışı ayrı satır.
 //  2. Çek/Senet: ileri tarihli Tahsil Et reddedilir (ekranda neden, Kasa aynı); dönem kilidinden önce tahsil edilmiş çekte
 //     Geri Al reddedilir (durum aynı); kilit kaldırılınca Geri Al çalışır. 2c (2.4.7): Çek / Senet Al'da yanıt kaybolup yeniden Portföye Al'a
@@ -411,7 +411,7 @@ try {
     }
     return page.$eval(`${main} .hof-rc-scope`, n => n.innerText).catch(() => "");
   };
-  await step("3. Cari Mizanı → Bakiye: Geciken Taksiti Olan → yalnız geciken taksiti olan cari", async () => {
+  await step("3. Cari Mizanı → Bakiye: Gecikmiş Borcu Olanlar → yalnız vadesi geçmiş borcu olan cari", async () => {
     await closeAll();
     await page.click("#hof-sidecard [data-action=analytics]");
     await page.waitForSelector(`${modal} .hof-rep-tab[data-tab="all"]`, { timeout: 15000 });
@@ -424,14 +424,14 @@ try {
     // Hareketi olan 5 cari (Çek Müşteri'nin henüz hareketi yok): tedarikçi, geciken, kârlılık, iade, avans.
     ok(allRows.length === 5, `süzgeçsiz mizanda ${allRows.length} cari (${allRows.map(r => r[1]).join(", ")})`);
     await page.selectOption(`${main} [data-param="side"]`, "overdue");
-    const scope = await waitScope(/Geciken/);
+    const scope = await waitScope(/Gecikmiş borcu olanlar/);
     await page.waitForTimeout(500);
     const rows = await tableRows();
     const s = await summary();
     await shot("3-mizan-geciken");
     const names = rows.map(r => r[1]);
-    ok(/Geciken/.test(scope), `rapor kapsamında süzgeç yazıyor ("${scope}")`);
-    ok(names.length === 1 && names[0] === lateAcc.name, `yalnız geciken taksiti olan cari listelendi (${names.join(", ") || "boş"})`);
+    ok(/Gecikmiş borcu olanlar/.test(scope), `rapor kapsamında süzgeç yazıyor ("${scope}")`);
+    ok(names.length === 1 && names[0] === lateAcc.name, `yalnız gecikmiş borcu olan cari listelendi (${names.join(", ") || "boş"})`);
     ok(s["Cari Sayısı"] === "1", `özet Cari Sayısı ${s["Cari Sayısı"]} (beklenen 1)`);
     ok(moneyOf(rows[0]?.[6]) === 3000, `Geciken Müşteri bakiyesi ${rows[0]?.[6]} (beklenen 3.000,00)`);
     const apiData = await must("mizan geciken", api.get("/api/workspace/report-center/mizan?preset=all&side=overdue"));

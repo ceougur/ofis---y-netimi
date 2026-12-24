@@ -5,6 +5,8 @@
 > Dosya adı: kullanıcının istediği "bilanço" adı, depodaki belge adlandırmasıyla Türkçe harfsiz yazıldı (Windows / zip / git uyumu).
 
 ## 0. Karar ve bugünkü durum (04.12.2026)
+- KULLANICI KARARI 23.12.2026 (AYNEN: "2.5.5 sürümünde bilanço işleri de vardı. Kontrol et o işlerde dahil"): bu iş 2.5.5'te yapılır (2.5.4 iş listesi D, BM-254-BILANCO-255); plan 2.5.4'ün GitHub koşuları
+  başlayınca yazılır (D BM-254-PLAN-255). Aşağıdaki "sonraki sürüm" artık 2.5.5 demektir; dalın tabanı eskidir, yeni koda taşınması §5.2.
 - KULLANICI KARARI 04.12.2026 09:30 UTC (AYNEN: "bilanço işini sonraki sürüme bırak, yapılan ve sıradaki yapılacak işleri bilanço adlı doya oluşturup kaydet"):
   Gelir Tablosu / Bilanço işi — 2.5.2 iş listesi A, BAĞIMLILIK 18 (Ç6-ÖN: Gelir Tablosu / Bilanço düzeltmesi) ve 19 (Ç6-EKRAN: ekranlar) — 2.5.2'den ÇIKTI, sonraki sürüme.
   2.5.2 KESME ÇİZGİSİ'nin 4. adımı (S-252-1 = A; bir işi çıkarma kararı kullanıcının). Karar satırı: 2.5.2 iş listesi D, BM-BILANCO-1.

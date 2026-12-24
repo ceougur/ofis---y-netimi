@@ -1,0 +1,67 @@
+
+■ Sütun sırası
+  ✓ yüklenen tablo Excel sırasında: ["TARİH","ADRES","MÜLK SAHİBİ","TELEFON","KAT NO"]
+  ✓ Yeni Kayıt: en üstte Kayıt Adı, altında Excel sırası: ["Kayıt Adı","TARİH","ADRES","MÜLK SAHİBİ","TELEFON","KAT NO"]
+  ✓ H1: yalnız KAT NO'su dolu kayıt sırayı bozmaz: ["TARİH","ADRES","MÜLK SAHİBİ","TELEFON","KAT NO"]
+  ✓ H1: kart: ["TARİH","ADRES","MÜLK SAHİBİ","TELEFON","KAT NO"]
+  ✓ H17: kişisi ve adresi boş kayıt "Kayıt 1"
+  ✓ H17: yalnız adresi olan kayıt: "Çam Sok. 9"
+  ✓ H27: önceki sürümde verilmiş genişlik: "222px"
+  ✓ ön koşul: ADRES elle genişletildi (178px)
+  ✓ başlık çubuğu: ["+ Ekle","⇄ Sırala","× Sil"]
+  ✓ üç düğmenin yazısı ve yüksekliği aynı: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif · 11px · 600 · 20px · 999px
+  ✓ pencere bugünkü sırayla açılır: ["TARİH","ADRES","MÜLK SAHİBİ","TELEFON","KAT NO"]
+  ✓ H4: Vazgeç değiştirmez: ["TARİH","ADRES","MÜLK SAHİBİ","TELEFON","KAT NO"]
+  ✓ Alt+↓: odak taşınan satırda kalır: "TARİH"
+  ✓ Başa Al + Alt+↓: ["KAT NO","ADRES","TARİH","MÜLK SAHİBİ","TELEFON"]
+  ✓ H2: tablo yeni sırada: ["KAT NO","TARİH","ADRES","MÜLK SAHİBİ","TELEFON"]
+  ✓ H2: kart yeni sırada: ["KAT NO","TARİH","ADRES","MÜLK SAHİBİ","TELEFON"]
+  ✓ H2: başka kullanıcının açık ekranı yenilemeden değişti: ["KAT NO","TARİH","ADRES","MÜLK SAHİBİ","TELEFON"]
+  ✓ H27: elle verilen genişlik sıradan sonra durur: "178px"
+  ✓ H27: önceki sürümün genişliği de durur: "222px"
+  ✓ H17: KAT NO başa alınınca başlık yine adres: "Çam Sok. 9"
+  ✓ H17: boş kaydın başlığı yine "Kayıt 2" (kat numarası değil)
+  ✓ H3: personelde sütun çubuğu yok
+  ✓ H4: Geri Al önceki sırayı getirir: ["TARİH","ADRES","MÜLK SAHİBİ","TELEFON","KAT NO"]
+  ✓ H3: ikinci yönetici: "Siz bakarken sütunlar değişti. Yeni sıra yüklendi; yeniden dizip kaydedin."
+  ✓ H3: pencerede yeni sıra: ["KAT NO","TARİH","ADRES","MÜLK SAHİBİ","TELEFON"]
+  ✓ Excel'deki Sıraya Dön düğmesi
+  ✓ H4: Excel'deki Sıraya Dön: ["TARİH","ADRES","MÜLK SAHİBİ","TELEFON","KAT NO"]
+  ✓ H27: genişlik durur: "178px"
+
+■ Kayıt Adı
+  ✓ H16: 81 karakter kırpılmaz, söylenir: "Kayıt Adı en çok 80 karakter olabilir."
+  ✓ H15: kartın başlığı yazılan ad: "Köşe Portföy Deniz Manzaralı"
+  ✓ H15: Kayıt Adı sütunu tabloda sonda: ["TARİH","ADRES","MÜLK SAHİBİ","TELEFON","KAT NO","Kayıt Adı"]
+  ✓ H15: Mülk Sahibi aynen: "Leyla Mert"
+  ✓ H27: ilk ad yazılınca genişlik durur: "178px"
+  ✓ H15: formda yalnız en üstte: ["Kayıt Adı","TARİH","ADRES","MÜLK SAHİBİ","TELEFON","KAT NO"]
+  ✓ H23: arama bulur: ["case-504b2d37-3de8-4cc1-b99d-49e278972372"]
+  ✓ adsız kaydın başlığı kişi: "Fatma Şen"
+  ✓ ✎ ile ad: "Sarı Dükkân"
+  ✓ bildirim
+  ✓ H16: boş kaydetmek adı siler, başlık kişiye döner: "Fatma Şen"
+
+■ Cari yolları adı kullanmaz (H22)
+  ✓ adsız başlık kişi: "Fatma Şen"
+  ✓ Tahsilat → cari formu: Cari Adı kişi: "Fatma Şen"
+  ✓ 'Tablodaki Kayıt' listesinde ad · bugünkü etiket: "Mavi Kapı · Çam Sok. 9"
+  ✓ Cari Adı'na Kayıt Adı dolmaz: "Çam Sok. 9"
+
+■ WhatsApp numarası (H24, H26)
+  ✓ +49 numarası: ["https://wa.me/4915123456789"]
+  ✓ soldaki numara: ["https://wa.me/905001112233"]
+  ✓ +53 numarası: ["https://wa.me/5350011122"]
+  ✓ sabit hatta WhatsApp açılmaz: []
+  ✓ telefon penceresi: ["0500 111 22 33","+15051234567"]
+
+■ Ayarlar ve sütun silme
+  ✓ Kayıt Adı da dizilebilir: ["TARİH","ADRES","MÜLK SAHİBİ","TELEFON","KAT NO","Kayıt Adı"]
+  ✓ H21: × Sil 3 dolu hücreyi söyler
+  ✓ H21: sütun kalktı: ["TARİH","ADRES","MÜLK SAHİBİ","TELEFON","KAT NO"]
+  ✓ H21: ad başlıktan kalktı: "Fatma Şen"
+  ✓ H21: ✎ yok
+  ✓ H21: formda kutu yok
+
+SONUÇ: 54 geçti, 0 kaldı
+cikis 0

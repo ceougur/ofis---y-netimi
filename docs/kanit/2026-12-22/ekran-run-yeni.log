@@ -1,0 +1,13 @@
+DestekOfis e2e — http://127.0.0.1:39423
+  ✓ giriş ekranı açılır, hatalı parola reddedilir (874 ms)
+  ✗ yönetici giriş yapar, uygulama ve operasyon kartı yüklenir
+    page.waitForFunction: Timeout 20000ms exceeded.
+    at /home/user/ofis---y-netimi/.claude/worktrees/agent-a05d6a986d8452cdb/test/e2e/run.mjs:138:17
+    at async step (/home/user/ofis---y-netimi/.claude/worktrees/agent-a05d6a986d8452cdb/test/e2e/run.mjs:65:5)
+    at async file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a05d6a986d8452cdb/test/e2e/run.mjs:130:3
+    sayfa 0: {"url":"http://127.0.0.1:39423/","auth":false,"modals":["Ücretsiz deneme henüz başlamadı"],"splash":false,"root":2,"badge":"","user":"Ofis yöneticisi","tasks":{"ok":true,"data":[]}}
+
+Konsol kayıtları:
+[yönetici] console: Failed to load resource: the server responded with a status of 401 (Unauthorized) http://127.0.0.1:39423/api/auth/me
+[yönetici] console: Failed to load resource: the server responded with a status of 401 (Unauthorized) http://127.0.0.1:39423/api/auth/login
+[yönetici] console: Failed to load resource: the server responded with a status of 401 (Unauthorized) http://127.0.0.1:39423/api/auth/me

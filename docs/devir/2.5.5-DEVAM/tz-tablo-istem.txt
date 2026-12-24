@@ -1,0 +1,21 @@
+Sen DestekOfis'in 2.5.5 sürümü için TASARIM NOTU yazan mühendissin. Kod yazmıyorsun; notun, 2.5.4 yayımlanınca kodu yazacak ajana gidecek.
+ÖNCE baştan sona oku ve AYNEN uygula: `/home/user/ofis---y-netimi/docs/devir/2.5.5-DEVAM/hazirlik-ortak.md` (paketler, sınırlar, kurallar, notun biçimi).
+
+PAKET: tablo — Gelir Tablosu ve Bilanço ekranları, Büyük Defter ekranı, yevmiyede hesap süzgeci; hazır Ç6-ÖN düzeltmesinin yeni koda taşınması
+NOTUN: `/root/destek-ortam/255-hazirlik/tablo/tasarim.md`
+
+KAYNAKLAR
+- `docs/erp/BILANCO.md` (tamamı): tarihçe, hazır iş (dal `origin/claude/ajan-252-c6on`, uç 575ebee66; raporu `git -C /home/user/ofis---y-netimi show 575ebee66:docs/devir/2.5.2-DEVAM/c6on-rapor.md`), verilmiş kararlar §4, sıradaki işler §5.
+- `docs/erp/C6-HESAP-TASARIM.md`; bugünkü kod: `server/lib/financial-statements.mjs`, `financial-statements-worker.mjs`, `server/routes/financial-statements.mjs`, `server/routes/ledger.mjs`, `server/lib/general-ledger.mjs`, `server/routes/report-center.mjs`,
+  `server/lib/report-pdf.mjs`, `server/lib/xlsx-write.mjs`, istemcide `client/assets/hof-report-center.js`, `hof-reports.js`, `hof-export.js`. Ç6-EKRAN'a bağlanmış eski görünüm maddeleri 2.5.0 / 2.5.1 iş listelerinin B bölümünde ('Ç6-EKRAN' diye ara).
+
+SENİN İŞİN
+1. HAZIR İŞİN TAŞINMASI: `git merge-tree` ile kuru birleşim (dal ↔ son aday 2ea74165c); çakışan dosyalar, her birinin çözümü, yeniden koşulacak testler. Bugünkü kodda hâlâ gerekli mi (BULGU-1 yalnız 2.5.1 verisinde)?
+2. EKRANLAR: Gelir Tablosu ve Bilanço nerede açılır (Rapor Merkezi / Finans Raporları), satırlar (Tek Düzen biçimi), 'Önceki Dönem / Cari Dönem' sütunları, alt hesap açılımı, 'Kesin Değil' kutusu ve nedenleri (BM-C6ON-1 (2), (7); S-C6ON-1 = A), boş dönem,
+   yanıt vermeyen büyük dosya, devredilmiş dosya (yeni yıl ile arşiv yılının karşılaştırılması), iki şirket, yetkisiz kullanıcı. Ekran = PDF = Excel aynı veriden nasıl çıkar.
+3. BÜYÜK DEFTER ekranı: hesap seçimi, dönem, devreden bakiye, satır → kaynağa git, PDF / Excel, sayfalama; YEVMİYE'de hesap süzgeci. Bugün hangi uç var, ne eksik.
+4. HIZ: Gelir Tablosu ve Bilanço 100 bin satırda bugün ne kadar sürüyor (S224 notu; ölçme, belgedeki son sayıyı yaz), hangi yol göç istemeden kısaltır (HIZ İLKESİ: saniye düzeyi).
+5. BÖLÜNME: iki ya da üç ajan aynı anda çalışabilsin (ör. mali tablolar ↔ Büyük Defter / yevmiye): hangi ortak dosyaya kim yazar, ortak parça (ör. Rapor Merkezi kaydı) önceden kim tarafından açılır.
+6. Hangi rol görür: Muhasebe rolü bugün Finans Raporları'nı görüyor; öneri yaz (ekran yetkisi kararı SORULAR'a yalnız iki okuma varsa).
+7. BAĞIMLILIK: Gider Ödemesi ve fatura kuralları (S-MMI-1 … 5) bu tabloların HANGİ satırlarını değiştirir; ekran kodu onları beklemeden yazılabilir mi, hangi kabul hücresi onlar birleşince koşulur?
+KABUL HÜCRELERİ: en az 16 (küçük bir şirketin bir yılı: satış, alış, iade, gider, maaş, kredi faizi, amortismansız demirbaş, KDV mahsubu, şüpheli / değersiz, kapanış; Bilanço aktif = pasif; Büyük Defter satır toplamı = Mizan; önceki dönem sütunu).

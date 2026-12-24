@@ -1,0 +1,36 @@
+Sen DestekOfis projesinde bağımsız DAR KONTROL incelemecisisin — 2.5.4'ün Devri Yenile düzeltmesinin İKİNCİ ve SON turu: geçerliliği kalmamış kayıt (iptal edilmiş yeni yıl iadesi, silinmiş çek / senet) yenilemeyi durdurmaz. Fark çok küçük ama para kapısında. İşin bu farkı GERÇEK programda çürütmek.
+
+## Kapsam
+Depo /home/user/ofis---y-netimi; kendi ağacın `t254-yen3`: `git reset --hard t254-yen3`, `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s /home/user/ofis---y-netimi/node_modules node_modules` (`npm ci` YOK). FARK: `git diff t254-d1t2..t254-yen3 -- server test` — `server/lib/devir/renew.mjs` (`LIVE_BOND`, `bondsOfNewYear`), `server/lib/devir/iletiler.mjs` (`kalemNedeni`), `test/d2-yenile-iadeli-fatura-254.test.mjs`. Ağacındaki öbür düzeltmeler SENİN KAPSAMIN DEĞİL. ESKİ KOD: `t254-d1t2` ayrı ağaçta (aynı sparse; `git worktree add --no-checkout --detach /root/destek-ortam/dk-d2t2/eski t254-d1t2`). Yayındaki 2.5.3: `/root/destek-ortam/ana-yk/son3` (YALNIZ koşulur). Adım yardımcıları hazır: `test/fixtures/para-254-ortak.mjs` (cari, fatura, iade, tahsilat, kart, mahsup, şüpheli, kilit, Mutabakat), `test/fixtures/devir-d4b2-ortak.mjs` (`takas`: devrin uygulanması), `test/fixtures/d4c2-yenile-ortak.mjs` (Devri Yenile). Bu görev metni kendi ağacında yok, ana depodan okunur. Kendi klasörün `/root/destek-ortam/dk-d2t2`. Tek koşu en çok 5 dakika.
+
+## Kararlar (AYNEN)
+- S-KD3-3 = a: devirli = devirsiz ("devirli dosyanın borç sırası devirsiz dosyanınkiyle AYNIDIR"). Yeni para kuralı YOK.
+- S-YEN-1 = A: Devri Yenile, kullanıcının devirden sonra değiştirdiğini korur (yeni yılda bağlı kaydı olan kalem, düzeltmeden sonra bağlı tutarın altına inerse ya da kalkarsa Bitir durur).
+- DEVİR NEDEN DURDU (kullanıcı 27.11.2026, AYNEN): "devir yapılırken bir sebeple duruyorya, nedenini kullanıcıya açıkça türkçe yazsın program" — her neden: ne oldu (kayıt / cari / tutar / tarih), neden duruyor, ne yapmalı, nereye gidilecek; iç kod ve İngilizce ileti yok; birden çok neden birlikte.
+
+## Farkın iddiaları / BAŞ MİMAR YORUMLARI (değerlendir — ders 40)
+(1) Yeni yıldaki iadesi İPTAL edilmiş ya da çeki / senedi SİLİNMİŞ kayıt, geçen yılın faturasından gelen devir kalemini artık tutmaz: fatura oturumda iptal edilir, tamamı iade ya da tahsil edilirse Bitir geçer ve sonuç devredilmemiş dosyayla aynıdır. (2) Süren her bağ eskisi gibi durdurur: tahsilat, ödeme, mahsup, iptal edilmemiş iade, duran çek / senet. (3) İleti, tutarı olan bağlı kayıt varsa onu, yoksa kaydı adıyla (iade faturası, çek / senet) yazar; '0,00 TL' yazmaz.
+
+## Bilinenler (bulgu sayma)
+- Karşılıksız çıkan ya da müşteriye iade edilen (silinmemiş) çek / senedin bağı da durdurur; yeni yılda alınmış çekin TUTARI koruma hesabına girmez (yalnız kalemin kalkması durdurur) — ikisi de 2.5.3'te aynı.
+- Devirden sonra 'Hangi Taksite' ile tahsil edilmiş taksiti oturumda bitiren iade ve valörü Ocak'a düşen Aralık POS'u Bitir'i durdurur (S-254-D2-1, -2 = A).
+
+## Ne ara
+(a) SINIF LİSTESİ, kendi betiğinle: yeni yıl kaydı (satış iadesi: açık / taksitli / peşin / Mevcut Borç kartlı fatura; alış iadesi; alınan, verilen, ciro edilen çek; senet; nakit, havale, POS tahsilat; ödeme; Mahsup Et iki yön; Alacak Yaz / Borç Yaz) × hâli (duruyor · iptal · silinmiş · silinip AYNI tutarla yeniden girilmiş) × oturumda yapılan (fatura iptali · tam iade · tam tahsil · tutarı küçülten düzenleme · carisi değişmiş) → eski kod ↔ yeni kod ↔ devredilmemiş ikiz. 'Eskide durup yenide geçen' HER hücrede: cari bakiyesi, Açık Faturalar, + Tahsilat'ın Kapatılacak Fatura listesi, kart kalanları, 120 / 121 / 128 / 320, kasa, stok, Mutabakat Testi, Devir Raporu ikizle aynı mı. Yenide geçip ikizle ayrışan, ya da süren bir kaydı açıkta bırakan TEK hücre YÜKSEK bulgudur.
+(b) Aynı faturaya bağlı İKİ kayıt, biri geçersiz biri süren (iki iade; iade + çek; çek + tahsilat): durmalı ve SÜREN kaydı yazmalı.
+(c) Yenileme bittikten sonra: iptal edilmiş iadenin sayfası, silinmiş çekin Silinenler'deki hâli (varsa geri yükleme), ikinci Devri Yenile, Devri Geri Al, ikinci yıl devri; ilk (kök) şirkette yenileme programın açılışında uygulanır.
+(d) İletilerin bütün hâlleri ekrandaki gibi okunur (kart, açık hesap, çek, senet, mahsup, ödeme; birden çok kayıt birlikte).
+ANA OTURUM KOŞTU (yeniden koşma): farktaki test ve eski kod kırmızısı, beş mutant, komşu testler, ekran yürüyüşü (iletinin 'Ne Yapmalı' adımları), tam `npm test`, kâhin karşılaştırması.
+
+## Kurallar
+- CLAUDE.md bağlamında yüklü; yeniden okuma. `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` §3 senin kuralların: oku.
+- YALNIZ HATA ARARSIN: düzeltme yok, programın / testlerin dosyasına commit yok. Kapsam YALNIZ yukarıdaki fark. Fark öncesinde de aynen var olan davranış bulgu değildir ('SONRAKİ SÜRÜME').
+- Bulgu ancak GERÇEK programda betikle üretilip sayıyla gösterilirse bulgudur; üretilemeyen 'DOĞRULANMADI'. Eski kod AYRI kopyada yan yana koşulur (ders 23).
+- OKUMA (bağımsızlık): `docs/devir/2.5.4-DEVAM/` altında bu metin DIŞINDAKİLER, `docs/devir/2.5.4-IS-LISTESI*.md`, commit iletilerinin gövdesi, `/root/destek-ortam/254-hazirlik/`, `/root/destek-ortam/ana-yedek/`, `/root/destek-ortam/guvenlik/`, öbür ajanların ağaçları, klasörleri (`/root/destek-ortam/dk-*`) ve yedek dalları AÇILMAZ. Farktaki testi koşabilirsin ama kanıt sayma: kendi betiğini yaz.
+- Koşular `TMPDIR=<kendi klasörün>/tmp YER_BEKLE=3000 bash /root/destek-ortam/yuk-yer.sh timeout -k 5 <sn> <komut>` (makine ortak: kendi koşuların aynı anda en çok 2; yer yoksa kendisi bekler; çıkış 75 = koşu YAPILMADI → yeniden başlat). `HUKUK_LICENSE_URL=http://127.0.0.1:9`. pkill / joker silme yok; tam `npm test` yok.
+- Her bölüm biter bitmez rapor taslağını commit et ve YALNIZ kendi yedek dalına gönder: `git push origin HEAD:refs/heads/claude/ajan-254-dk-d2t2` (ağ hatasında 2 / 4 / 8 / 16 sn; zorlama yok). `git add <tam yol>`; `-A` / `-u` yok. Commit sonundaki iki satır CLAUDE.md 'Güvenlik ve süreç'teki gibi; model adı hiçbir yere yazılmaz.
+- Kendi arka plan işin sürerken rapor vermeden bitirme. ANA YANIT en geç 45 dakikada.
+- SONRAKİ SÜRÜME BIRAK (kullanıcı, AYNEN: "yapılan işlerde döngüye girmeyelim detaylara boğulup, programı yada kullanıcıyı etkileyemem hususları 2.5.1 sürümüne bırakalım").
+
+## Rapor (`docs/devir/2.5.4-DEVAM/dk-d2t2-rapor.md`; son iletin özeti, ≤ 40 satır)
+İLK SATIR hüküm: 'GERİLEME / KARARA AYKIRI bulgu VAR ya da YOK'. Her bulgu: önem (YÜKSEK = para, veri, yetki, kabul / ret farkı · ORTA = kullanıcının gördüğü yanlış sayı / cümle / çıkmaz · DÜŞÜK), hangi karar cümlesine aykırı (AYNEN), adım adım yeniden üretim, eski ↔ yeni çıktı, dosya:satır, en küçük düzeltme önerisi. Sonra (1), (2), (3) için tek satır hüküm; sınıf tablosu; KULLANICIYA SORULMALI; SONRAKİ SÜRÜME; DOĞRULANMADI; DENENMEYEN; yedek dalının ucu.

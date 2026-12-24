@@ -1,0 +1,24 @@
+00:28 BAŞLADI 312ca06dd · 22 senaryo
+00:28 senaryo-msux-253 · çıkış 0 · 00:28 · senaryo-msux-253: 24 denetim geçti, 0 başarısız
+00:28 senaryo-iki-kart-devir-254 · çıkış 0 · 00:28 · 12 geçti, 0 kaldı
+00:29 senaryo-kilit-iletileri-253 · çıkış 0 · 00:29 · SONUÇ: 24 geçti, 0 kaldı (çıktı /root/destek-ortam/ana-yk/para254-kapi/test/e2e/artifacts/senaryo-kilit-iletileri-253)
+00:29 senaryo-d5t2-yenile · çıkış 0 · 00:29 · senaryo-d5t2-yenile: 75 denetim geçti, 0 başarısız
+00:30 senaryo-donem-kilidi-ilerleme-250 · çıkış 0 · 00:30 · senaryo-donem-kilidi-ilerleme-250: 39 geçti, 0 kaldı
+00:30 senaryo-devir-254 · çıkış 0 · 00:30 · senaryo-devir-254: 24 denetim geçti, 0 başarısız
+00:31 senaryo-kilit-bekleme-254 · çıkış 0 · 00:31 · senaryo-kilit-bekleme-254: 28 denetim geçti, 0 başarısız
+00:31 senaryo-devirwa-254 · çıkış 0 · 00:31 · 16 geçti, 0 kaldı
+00:32 senaryo-odeme-hatirlatma-254 · çıkış 0 · 00:32 · 39 geçti, 0 kaldı
+00:32 senaryo-grup-raporu-252 · çıkış 0 · 00:32 · Senaryo Mİ-2 (d) (Rapor Merkezi gruba göre rapor): 50 geçti, 0 kaldı. Ekranlar: test/e2e/artifacts/senaryo-grup-raporu-252
+00:33 senaryo-g1-kart-253 · çıkış 0 · 00:33 · SONUÇ: 57 geçti, 0 kaldı (görüntüler /root/destek-ortam/ana-yk/para254-kapi/test/e2e/artifacts/senaryo-g1-kart-253)
+00:35 senaryo-sutun-sirasi-254 · çıkış 0 · 00:35 · SONUÇ: 61 geçti, 0 kaldı
+00:35 senaryo-ekran-254 · çıkış 0 · 00:35 · Senaryo ekran 2.5.4: 111 geçti, 0 kaldı. Ekranlar: test/e2e/artifacts/senaryo-ekran-254
+00:37 senaryo-wa-resim-254 · çıkış 0 · 00:37 · SONUÇ: 130 geçti, 0 kaldı (görüntüler /root/destek-ortam/ana-yk/para254-kapi/test/e2e/artifacts/senaryo-wa-resim-254)
+00:38 senaryo-d5-devir-252 · çıkış 0 · 00:38 · senaryo-d5-devir-252: 76 denetim geçti, 0 başarısız
+00:38 senaryo-son-mm1 · çıkış 0 · 00:38 · senaryo-son-mm1: 25 denetim geçti, 0 başarısız
+00:38 senaryo-p3a-devir-253 · çıkış 0 · 00:38 · senaryo-p3a-devir-253: 30 denetim geçti, 0 başarısız
+00:39 senaryo-kta-x-pos-devir-252 · çıkış 0 · 00:39 · senaryo-kta-x-pos-devir-252: 23 denetim geçti, 0 başarısız
+00:39 senaryo-ktapos-devir-252 · çıkış 0 · 00:39 · senaryo-ktapos-devir-252: 18 denetim geçti, 0 başarısız
+00:40 senaryo-ktaiade-iade-devir-252 · çıkış 0 · 00:40 · senaryo-ktaiade-iade-devir-252: 19 denetim geçti, 0 başarısız
+00:40 senaryo-kta2-ileti-252 · çıkış 0 · 00:40 · senaryo-kta2-ileti-252: 13 denetim geçti, 0 başarısız
+00:40 sirket-canli-yetki-244 · çıkış 0 · 00:40 · ✓ sirket-canli-yetki-244: 8 geçti, 0 kaldı
+00:40 BİTTİ yük 4.28 4.13 2.70

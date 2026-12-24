@@ -1,0 +1,31 @@
+21:16:47 tam BAŞLADI 312ca06dd P 3 yük 0.60 1.32 2.24
+    927 dosya
+21:30:08 tam-p01 çıkış 0 · [kanit] tam-p01: GEÇTİ · çıkış 0 · 1292/1292 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 312ca06 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+21:31:57 tam-p00 çıkış 0 · [kanit] tam-p00: GEÇTİ · çıkış 0 · 1386/1386 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 312ca06 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+21:38:34 tam-p02 çıkış 0 · [kanit] tam-p02: GEÇTİ · çıkış 0 · 1457/1457 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 312ca06 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+21:44:09 tam-p03 çıkış 0 · [kanit] tam-p03: GEÇTİ · çıkış 0 · 1730/1730 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 312ca06 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+21:47:54 tam-p04 çıkış 0 · [kanit] tam-p04: GEÇTİ · çıkış 0 · 1287/1287 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 312ca06 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+21:54:39 tam-p05 çıkış 0 · [kanit] tam-p05: GEÇTİ · çıkış 0 · 1303/1303 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 312ca06 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+    tam-p00                        GEÇTİ · çıkış 0 · 1386/1386 · kırmızı 0 · atlanan 0 · 909.2 sn
+    tam-p01                        GEÇTİ · çıkış 0 · 1292/1292 · kırmızı 0 · atlanan 0 · 798.6 sn
+    tam-p02                        GEÇTİ · çıkış 0 · 1457/1457 · kırmızı 0 · atlanan 0 · 1302.8 sn
+    tam-p03                        GEÇTİ · çıkış 0 · 1730/1730 · kırmızı 0 · atlanan 0 · 840.6 sn
+    tam-p04                        GEÇTİ · çıkış 0 · 1287/1287 · kırmızı 0 · atlanan 0 · 956.4 sn
+    tam-p05                        GEÇTİ · çıkış 0 · 1303/1303 · kırmızı 0 · atlanan 0 · 962.7 sn
+    TOPLAM tam: 8455/8455 · kırmızı 0 · iptal 0 · atlanan 0
+21:54:39 tam BİTTİ yük 0.93 1.69 2.85
+00:24:06 kahin BAŞLADI 312ca06dd P 2 yük 0.45 0.21 0.08
+00:24:12 kahin-defter çıkış 0 · [kanit] kahin-defter: GEÇTİ · çıkış 0 · 187/187 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 312ca06 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+00:41:01 kahin-cari çıkış 0 · [kanit] kahin-cari: GEÇTİ · çıkış 0 · 37960/37960 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 312ca06 +1 izlenmeyen · linux 6.18.44-fc-v4990 x64 · Node v22.23.5
+    == kahin-cari
+2.5.0 KARARIYLA DEĞİŞEN BEKLENTİ (KARARLAR.md §13; 2.4.9 kâhinine göre): 16248 denetim, 201 senaryo · programla farkların 0'i bu sınıfta, 0'i SINIF DIŞI
+ÖZET [2.5.0]: 201 senaryo, 37960 denetim, 0 fark (BULGU 0), 616 bilinen sınır (BILINEN.json; başarısız sayılmaz), 0 yapım aşaması (YAPIM-ASAMASI.json; paketlere göre: yok; 0 denetim + 0 okuma hatası; geçti de başarısız da sa
+BİLİNEN SINIRLAR (616): b3y-taahhut-alacak-bakiye k1:k4:akis; b3y-taahhut-alacak-bakiye k1:k4:kisiler; b3y-taahhut-alacak-bakiye k1:k4:vade; b3y-taahhut-alacak-bakiye k1:rapor:2026/1012:borc; b3y-taahhut-alacak-bakiye k1:rapor:2026/1012:g
+37960/37960 denetim geçti (616 bilinen sınır dahil)
+    == kahin-defter
+187/187 denetim tuttu.
+ÖZET: 187 denetim, 0 fark, 0 atlanan olay, 0 reddedilen olay, 0 yakalanmayan mutasyon. Ham çıktı: /root/destek-ortam/ana-yk/para254-tmp/kapi/birlesik7/tmp-kahin-defter/kahin-defter-vzD2W4
+    kahin-cari                     GEÇTİ · çıkış 0 · 37960/37960 · kırmızı 0 · atlanan 0 · 1014.7 sn
+    kahin-defter                   GEÇTİ · çıkış 0 · 187/187 · kırmızı 0 · atlanan 0 · 3.7 sn
+    TOPLAM kahin: 38147/38147 · kırmızı 0 · iptal 0 · atlanan 0
+00:41:01 kahin BİTTİ yük 4.40 4.17 2.75

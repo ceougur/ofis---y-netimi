@@ -70,6 +70,9 @@ export const tableName = table => TABLE_NAMES[table] || "Diğer Kayıtlar";
 const stockCode = code => (code ? `Stok · ${code}` : "Stok");
 const INTERNAL_NAME = /^[a-z]+(?:_[a-z]+)*$/;
 const INTERNAL_STOCK_CODE = /^Stok · stock-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+/** 2.5.4 (3.3): 'Kapanış' satırının adı üç sayı sütununu da adlandırır; eski ad (≤ 2.5.3) yalnız saklı raporu okurken tanınır. */
+const CLOSING_NAME = "Kapanış Öncesi / Kapanış Sonrası / Kapanış Tutarı";
+const OLD_CLOSING_NAME = "Kapanış Öncesi / Sonrası";
 const LINK_LABELS = new Set(["Bağı Arşiv Başvurusuna Çevrilen Ödeme", "Bağı Açık Kaleme Yönelen Ödeme"]);
 /**
  * 2.5.3 DZ1 (M2 / M4 — DKB DÜŞÜK-1 / -3; BAŞ MİMAR KARARI K1): SAKLI Devir Raporu (arsiv/<yıl>/devir-raporu.json) OKUNURKEN — 2.5.2 ve önceki sürümlerin yazdığı raporda
@@ -83,6 +86,7 @@ export function readableStoredReport(rapor) {
     if (!Array.isArray(row)) return row;
     const [section, code, name] = row;
     if (section === "Hareketler" && typeof code === "string" && INTERNAL_NAME.test(code)) return [section, tableName(code), ...row.slice(2)];
+    if (section === "Kapanış" && typeof name === "string" && name.endsWith(` — ${OLD_CLOSING_NAME}`)) return [section, code, `${name.slice(0, -OLD_CLOSING_NAME.length)}${CLOSING_NAME}`, ...row.slice(3)];
     if (section === "Modüller" && typeof code === "string" && INTERNAL_STOCK_CODE.test(code)) return [section, stockCode(""), ...row.slice(2)];
     if (section === "Listeler" && LINK_LABELS.has(code) && typeof name === "string") {
       const m = /^([a-z]+(?:_[a-z]+)*) /.exec(name);
@@ -281,7 +285,7 @@ export function devirReport(plan, preflight = null, { companyLabel = "", measure
   total(`${OPENING_GL} ${accountName(OPENING_GL)}`, closingOf.get(`${OPENING_GL}||`) || 0, opening.get(`${OPENING_GL}||`) || 0, true, withMeasure ? planned.get(`${OPENING_GL}||`) || 0 : null);
   // 2. Kapanış: fişlerin dokunduğu hesaplar (kapanış öncesi ↔ sonrası); 590 / 591 = Ç6 Dönem Net Kârı; önceki yıl sonuçları.
   open("kapanis", "Kapanış");
-  for (const item of plan.archive.kapanisEtkisi) row(`${item.hesap}${item.alt ? ` · ${item.alt}` : ""}`, `${accountName(item.hesap)} — Kapanış Öncesi / Sonrası`, item.onceMinor, item.sonraMinor, item.onceMinor - item.sonraMinor);
+  for (const item of plan.archive.kapanisEtkisi) row(`${item.hesap}${item.alt ? ` · ${item.alt}` : ""}`, `${accountName(item.hesap)} — ${CLOSING_NAME}`, item.onceMinor, item.sonraMinor, item.onceMinor - item.sonraMinor);
   for (const item of plan.archive.oncekiYillar) row(`Önceki Yıl ${item.yil}`, `Önceki Yıl Sonucu Fişi (${item.yil}) — ${item.tutarMinor >= 0 ? "570 Geçmiş Yıllar Kârları" : "580 Geçmiş Yıllar Zararları"}`, item.tutarMinor, item.tutarMinor, 0);
   const result = plan.archive.donemSonucuMinor ?? 0;
   const expected = plan.degismezler.find(item => item.kod === "donem-sonucu")?.beklenenMinor ?? result;
@@ -308,7 +312,7 @@ export function devirReport(plan, preflight = null, { companyLabel = "", measure
   for (const item of plan.newYear.stok) moduleRow(stockCode(item.kod), `${item.ad} — ${String(item.miktar).replace(".", ",")} ${item.birim}${item.eksi ? " (Eksi Stok)" : ""}`, item.degerMinor);
   for (const item of plan.newYear.vergi) moduleRow(item.hesap, `${accountName(item.hesap)}${item.donem ? ` — ${monthText(item.donem)}` : ""}`, item.minor);
   // 2.5.3 P4a (S-BRLD-2 = A): şüpheli devir satırı kalemlere bölündüyse kırılım adda ("Kalemler: <tutar> (<gün>), …" — yeni yılda yazılan parçalarla aynı); tutar sütunları ve toplam AYNEN.
-  const piecesText = item => ((item.parcalar || []).length > 1 ? ` — Kalemler: ${item.parcalar.map(piece => `${tl(piece.minor)}${piece.vade ? ` (${dayText(piece.vade)})` : ""}`).join(", ")}` : "");
+  const piecesText = item => ((item.parcalar || []).length > 1 ? ` — Kalemler: ${item.parcalar.map(piece => `${tl(piece.minor)}${piece.vade ? ` (${dayText(piece.gun || piece.vade)})` : ""}`).join(", ")}` : "");
   for (const item of plan.newYear.supheli) moduleRow("Şüpheli Alacak", `${partyLabel(item.cari)} — Karşılık ${tl(item.karsilikMinor)}${piecesText(item)}`, item.kalanMinor);
   for (const item of plan.newYear.digerAltDefter || []) moduleRow(`${item.hesap}${item.alt ? ` · ${item.alt}` : ""}`, item.neden === "kayit-tahsilati" ? "Kayıt Tahsilatları (Carisiz)" : `${accountName(item.hesap)} (Carisiz)`, item.minor);
   // 3a. KTA-POS (S-KTAX-1 = A): "Bekleyen POS" bölümü — K'de bankaya geçmemiş, yeni yıla taşınan POS tahsilatları — POS başına brüt, K'ye kadar yazılan komisyon (yeni yılda ters satırla açılır; ödeme
@@ -373,7 +377,7 @@ export function devirReport(plan, preflight = null, { companyLabel = "", measure
     ["Devri Durduran Neden", stopCount ? count(stopCount) : "Yok"],
     ["Uyarı", warnCount ? count(warnCount) : "Yok"],
     ["Dönem Net Kârı (Zararı)", tl(result)],
-    ["Not", "590 / 591 vergi öncesi dönem sonucudur."],
+    ["Not", "Kâr / zarar vergi öncesidir."],
   ];
   // pdfCellLines (D3 tur 3): devri durduran nedenlerin cümleleri PDF'te kesilmez (varsayılan 4 satırdan sonra "…" olurdu) — ekran = PDF = Excel aynı cümle.
   const headers = withMeasure ? [...REPORT_HEADERS.slice(0, 4), "Yeni Yıl Ölçümü (Açılış Günü)", "Fark", ...MEASURED_EXTRA_HEADERS] : [...REPORT_HEADERS];

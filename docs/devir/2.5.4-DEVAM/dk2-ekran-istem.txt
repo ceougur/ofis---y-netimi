@@ -1,0 +1,54 @@
+Sen DestekOfis projesinde bağımsız DAR KONTROL incelemecisisin — 2.5.4'ün son düzeltme turunun EK farkı, PENCERELER payı: stok, cari hareketi, taksit, çek / senet, cari kartı, tablo hücresi ve serbest sayfa pencereleri; banka seçicisinin pasif hesapları. Önceki düzeltmelerin bazıları gerileme getirmişti; onları bağımsız kontrol yakaladı. İşin bu farkı GERÇEK programda çürütmek.
+
+## Kapsam
+Depo /home/user/ofis---y-netimi; kendi ağacın `t254-son3`: `git reset --hard t254-son3`, `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s /home/user/ofis---y-netimi/node_modules node_modules` (`npm ci` YOK). FARK: `git diff t254-son1..t254-son3 -- server/lib/bank client/assets test/e2e/senaryo-dokunmadan-para.mjs test/e2e/senaryo-dokunmadan-genel.mjs test/fixtures ":(exclude)client/assets/hof-invoices.js"`
+- `server/lib/bank/accounts.mjs` ve `server/lib/bank/pos.mjs` (`choices`: pasif hesaplar ayrı liste);
+- `client/assets/hof-bank.js`, `hof-bank-pos.js` (hesap / POS seçicisi), `hof-plans.js`, `hof-stock.js`, `hof-accounts.js`, `hof-core.js` (`formModal`), `hof-table.js`, `hof-choices.js`, `hof-free.js`; taramanın iki ekran senaryosu ve listeleri.
+Aynı aralıktaki öbür dosyalar SENİN KAPSAMIN DEĞİL (iki ayrı incelemeci bakıyor). ESKİ KOD: `t254-son1` ayrı ağaçta (aynı sparse; `git worktree add --no-checkout --detach /root/destek-ortam/dk2-ekran/eski t254-son1`). Yayındaki 2.5.3: `/root/destek-ortam/ana-yk/son3` (YALNIZ koşulur, içinde hiçbir şey değiştirilmez). Örnek ekran betikleri: `test/e2e/senaryo-dokunmadan-para.mjs`, `test/e2e/senaryo-dokunmadan-genel.mjs`; `test/e2e/dokunmadan-ortak.mjs` (`oku` / `fark`: veri tabanının bütün tabloları önce / sonra). Tarayıcı: `PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194`. Bu görev metni kendi ağacında yok, ana depodan okunur. Kendi klasörün `/root/destek-ortam/dk2-ekran`. Tek koşu en çok 5 dakika; uzun iş parçalara bölünür.
+
+## Kararlar (AYNEN)
+- docs/GECMIS-KARARLAR.md:1290: birim fiyat en çok dört, miktar en çok üç ondalık.
+- client/assets/hof-bank.js (eski yorum): "Satırın hesabı artık seçilemiyorsa (pasif) seçenek olarak kalır: değiştirilmeden kaydedilebilsin."
+- docs/2.2.0-IS-LISTESI.md:33 ve docs/GECMIS-KARARLAR.md:1410–1420: senette 'Senet Kullan' işaretli hesap yalnız ÖNERİDİR.
+- Tablo hücresinin elle düzeltmesi, sonraki Excel / Sheets yüklemesinin getirdiği değerin ÜSTÜNDE kalır (elle düzeltme korunur); düzeltilmemiş hücre yeni değeri gösterir.
+- Kullanıcıya yazılan sınır (23.12.2026): günlük işte veri ya da sayı bozan eski hata 2.5.4'te düzeltilir, çok seyrek olan 2.5.5'e kalır.
+- Kullanıcı (23.12.2026): "bu test modelini etkin haliyle son aday standart testlerine ekleyelim, prensiplere kaydet" — kural (prensip §2 2b): düzenleme penceresi dolu bir kayıtla açılır, hiçbir şey değiştirilmeden kaydedilir; veri tabanında hiçbir bilgi değişmez (yalnız güncelleme anı ve sürüm sayacı), bakiye, gecikmiş, kasa ve stok aynı kalır.
+- Kullanıcı (23.12.2026): "uç nokta  bulguları 2.5.5 sürümünde ele alabiliriz" — yayındaki 2.5.3'te de olan ender fark bu sürümde düzeltilmez; bu sürümün getirdiği hata uç durum sayılmaz.
+- Kullanıcı (23.12.2026): "eskiden verdiğimiz doğru kararlarla yeni kararların çelişmemesine de dikkat edelim."
+
+## Farkın iddiaları / BAŞ MİMAR YORUMLARI (değerlendir — ders 40)
+(1) Stok pencereleri birim fiyatı 2–4 haneyle gösterir; kuruşun altındaki fiyat (0,0745) ve 83,3333 gibi alış fiyatı değiştirilmeden kaydedilince aynı kalır. Fiyat yazma biçimi (virgül, nokta, binlik) önceki gibi.
+(2) Pasife alınmış hesap, kredi kartı ya da POS ile yazılmış cari / taksit / stok hareketi düzeltilirken kendi hesabı listede "· Pasif" diye durur ve seçili gelir; değiştirilmeden kaydedilince hesap, POS, taksit sayısı, bekleyen net ve geçiş günü aynı kalır. Tutar, tarih ya da yol değişecekse etkin hesap istenir. YENİ kayıtta pasif hesap / POS hiçbir listede görünmez.
+(3) Verilen senedin boş Ödeme Hesabı (Öneri) kutusu Düzenle'de kendiliğinden dolmaz; yeni senette önseçim ve türü değiştirilen evrak önceki gibi.
+(4) Taksit yetkisi olmayan kullanıcı ya da grup listesi okunamayan ekran cariyi düzenleyince carinin grubu ve alt grubu silinmez; grubu bilerek değiştirmek / boşaltmak çalışır.
+(5) Tablo hücresinin ✎ penceresi ve karttaki bilgi: değer değişmeden kaydedilince hiçbir şey yazılmaz (sonraki Excel'in değeri görünür); değişen, boşaltılan ve elle düzeltilmişken eski değerine döndürülen hücre önceki gibi yazılır; çok satırlı bilgide yanlış "siz bakarken değişti" sorusu çıkmaz, gerçek değişiklikte çıkar.
+(6) Serbest sayfada çok satırlı hücre dokunulmadan geçilince satırları birleşmez; düzenlenince önceki gibi yazılır.
+(7) Ortak pencere işlevinin (`formModal`) eklenen üçüncü bilgisi ve `choices` yanıtına eklenen `passive` listesi başka hiçbir pencerenin, mobil ekranın ya da yetkinin davranışını değiştirmez (banka adını görme yetkisi olmayan kullanıcıya yeni bilgi açılmaz).
+
+## Bilinenler (bulgu sayma, yeniden üretme; hepsi 2.5.3'te de var, 2.5.5'e yazıldı)
+- Açılış stoku satırı düzeltilince tutar yazılması; pasif varsayılan hesap / POS'un başka bir banka ayarı kaydedilince boşalması; POS İadesi satırının düzenlenememesi; kapanmış kartın 'Taksite Say' listesinde görünmemesi; boş Ülke'nin 'Türkiye' yazılması; ayarlardan kaldırılmış masraf türünün EFT açılması; İadeyi Düzelt'in, iadeden sonra tahsilat alınmış kartın açık taksitlerini yeniden bölmesi; 'Taksite Say' → 'Hayır' seçiminin çekin kaydını değiştirmemesi.
+- Karttaki 'Notu Kaydet'in tablodaki açıklamayı nota yazması (haciz takipli sektör); Sistem kartlarının değer gelmeden kaydedilirse varsayılan yazması.
+
+## Ne ara
+(a) PASİF HESAP / POS: tahsilat, ödeme, avans, POS iadesi, karttan tahsilat, Taksit İadesi, stok giriş / çıkış, kasa hareketi, çek tahsil / ödeme pencereleri; pasif hesap + pasif kart + pasif POS; etkin hiç hesap / tek hesap / çok hesap; yolu değiştirip geri dönme (Havale → Nakit → Havale); hesabı değiştirip kaydetme; pasif hesabı yeniden etkinleştirme; silinmiş hesap; yeni kayıt pencerelerinde pasif hesap görünüyor mu (bütün pencereler, toplu tahsilat dahil).
+(b) FİYAT KUTULARI: 0,01'in altı, 4 hane, tam sayı, binlik ayraçlı, yapıştırılan "1.234,5678", nokta ile yazım, boş, 0; KDV dahil / hariç geçişi; tutar kutusunun fiyatla birlikte değişmesi.
+(c) CARİ GRUBU: rolü dar kullanıcı, listede olmayan (yeniden adlandırılmış / silinmiş) grup, alt gruplu ve grupsuz cari, yeni cari penceresi, taksit kartının grubu.
+(d) TABLO HÜCRESİ: sayı, tarih, çok satırlı, baş / sonda boşluk, seçmeli sütun, formül sütunu, boş hücre, elle düzeltilmiş hücre, başka kullanıcının aynı anda değiştirmesi, Excel yeniden yükleme ve Google Sheets eşitlemesi; karttaki ✎ ile listedeki ✎.
+(e) SERBEST SAYFA: Enter, Tab, Esc, tıklayıp çıkma, yapıştırma, çok satırlı hücreyi düzenleme, geri al.
+(f) `formModal` çağıran bütün pencerelerin kayıt işlevi (kodda tara; ikinci / üçüncü parametreyi başka amaçla kullanan var mı); `choices` yanıtını okuyan bütün yerler (mobil dahil) ve yetki.
+(g) TESTİN DİŞİ: iki ekran senaryosunun ilgili adımları hangi yanlış kodu geçirirdi?
+ANA OTURUM KOŞTU / KOŞUYOR (yeniden koşma): farktaki testler ve eski kod kırmızısı, 115 + 114 komşu test dosyası, üç ekran taramasının tamamı, sekiz kâhin adımı, tam `npm test`, bütün ekran senaryoları.
+
+## Kurallar
+- CLAUDE.md bağlamında yüklü; yeniden okuma. `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` §3 senin kuralların: oku.
+- YALNIZ HATA ARARSIN: düzeltme yok, programın / testlerin dosyasına commit yok. Kapsam YALNIZ yukarıdaki fark. Fark öncesinde de aynen var olan davranış bulgu değildir ('SONRAKİ SÜRÜME').
+- Bulgu ancak GERÇEK programda betikle üretilip sayıyla gösterilirse bulgudur; üretilemeyen 'DOĞRULANMADI'. Eski kod AYRI kopyada yan yana koşulur (ders 23).
+- OKUMA (bağımsızlık): `docs/devir/2.5.4-DEVAM/` altında bu metin DIŞINDAKİLER, `docs/devir/2.5.4-IS-LISTESI*.md`, `docs/devir/2.5.5-DEVAM/`, commit iletilerinin gövdesi, `/root/destek-ortam/254-hazirlik/`, `/root/destek-ortam/255-*/`, `/root/destek-ortam/ana-yedek/`, `/root/destek-ortam/guvenlik/`, öbür ajanların ağaçları, klasörleri (`/root/destek-ortam/dk*`, `/root/destek-ortam/dokunmadan-*`; kendi klasörün hariç) ve yedek dalları AÇILMAZ. Farktaki testleri koşabilirsin ama kanıt sayma: kendi betiğini yaz.
+- Koşular `TMPDIR=<kendi klasörün>/tmp YER_BEKLE=3000 bash /root/destek-ortam/yuk-yer.sh timeout -k 5 <sn> <komut>` (makine ortak: kendi koşuların aynı anda en çok 2; yer yoksa kendisi bekler, beklerken okumayı sürdür; çıkış 75 = koşu YAPILMADI → yeniden başlat; bu sürede iki ajan ve ana oturum da koşuyor). `HUKUK_LICENSE_URL=http://127.0.0.1:9`. pkill / joker silme yok; tam `npm test` yok.
+- Her bölüm biter bitmez rapor taslağını commit et ve YALNIZ kendi yedek dalına gönder: `git push origin HEAD:refs/heads/claude/ajan-254-dk2-ekran` (ağ hatasında 2 / 4 / 8 / 16 sn; zorlama yok). `git add <tam yol>`; `-A` / `-u` yok. Commit sonundaki iki satır CLAUDE.md 'Güvenlik ve süreç'teki gibi; model adı hiçbir yere yazılmaz.
+- Kendi arka plan işin sürerken rapor vermeden bitirme. ANA YANIT en geç 60 dakikada; YÜKSEK / ORTA bulduğun an, işin bitmesini beklemeden taslağa yazıp gönder.
+- SONRAKİ SÜRÜME BIRAK (kullanıcı, AYNEN: "yapılan işlerde döngüye girmeyelim detaylara boğulup, programı yada kullanıcıyı etkileyemem hususları 2.5.1 sürümüne bırakalım").
+- KARAR ÇELİŞKİSİ: iddiaların her biri için eski kararları ara (`docs/GECMIS-KARARLAR.md`, `docs/2.*-IS-LISTESI.md` C / D, `docs/DURUM-VE-DEVAM.md`, `docs/fatura/`, plan ve tasarım belgeleri, koddaki karar numaraları); aykırı olan varsa kararın metnini AYNEN yaz.
+
+## Rapor (`docs/devir/2.5.4-DEVAM/dk2-ekran-rapor.md`; son iletin özeti, ≤ 35 satır)
+İLK SATIR hüküm: 'GERİLEME / KARARA AYKIRI bulgu VAR ya da YOK'. Her bulgu: önem (YÜKSEK = para, veri, yetki, kabul / ret farkı · ORTA = kullanıcının gördüğü yanlış sayı / cümle / çıkmaz · DÜŞÜK), hangi karar ya da iddia cümlesine aykırı, en küçük örnek adım adım, 2.5.3 ↔ eski ↔ yeni çıktı, dosya:satır, en küçük düzeltme önerisi. Sonra iddiaların her biri için tek satır hüküm; karar çelişkisi sonucu; KULLANICIYA SORULMALI; SONRAKİ SÜRÜME; DOĞRULANMADI; DENENMEYEN; yedek dalının ucu.

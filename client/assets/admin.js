@@ -1054,6 +1054,12 @@
   // (kalıcı ürün kararı: pasif düğmenin nedeni görünür). Sunucu da korur: aynı güne yinelenen kilit süren dondurmanın satırlarına dokunmaz, temizlik sürerken yeni kilit 409.
   let lockBusy = "";
   let lockSaving = false;
+  // 2.5.4 (devir 3.7): lockView son okunan kilit görünümü (ret gelince İSTEKSİZ yeniden çizilir); lockTurn her kilit isteğinde artar — istekten önce yola çıkan okuma sonucu yazılmaz;
+  // lockUnread: belirsiz istekten sonra kilit hiç okunamadı (eski gün yazılmaz, üç denetim kapalı); lockMissed: istek sürerken atlanan kart yenilemesi var.
+  let lockView = null;
+  let lockTurn = 0;
+  let lockUnread = false;
+  let lockMissed = false;
   const freezing = freeze => Boolean(freeze?.pending && freeze.active);
   const cleaning = freeze => Boolean(freeze?.cleanup?.running) && !freezing(freeze);
   function freezeText(freeze) {
@@ -1066,8 +1072,10 @@
   const busyReason = freeze => (freezing(freeze) ? "Kilitle, kilitli dönemin defteri dondurulurken kullanılamaz; dondurma bitince açılır." : cleaning(freeze) ? "Kilitle, önceki dönemin defter temizliği sürerken kullanılamaz; temizlik bitince açılır." : "");
   function syncLockButton() {
     const save = $("#adm-period-save");
-    save.disabled = lockSaving || Boolean(lockBusy);
+    save.disabled = lockSaving || lockUnread || Boolean(lockBusy);
     save.title = lockBusy;
+    $("#adm-period-date").disabled = lockSaving || lockUnread;
+    $("#adm-period-clear").disabled = lockSaving || lockUnread || Boolean(unlockReason(lockView));
     let note = $("#adm-period-busy");
     if (!note && lockBusy) {
       note = document.createElement("p");
@@ -1077,15 +1085,15 @@
     }
     if (note) {
       note.textContent = lockBusy;
-      note.hidden = !lockBusy;
+      note.hidden = !lockBusy || lockSaving;
     }
   }
   // 2.5.1 KİLİT PAKETİ — S-KD2-3 = A: etkin Kural Farkı Düzeltme Fişi varken Kilidi Kaldır pasif; nedeni (sunucunun dört alanlı cümlesi) düğmenin altında görünür yazı (kalıcı
   // ürün kararı: pasif düğmenin nedeni görünür). Sunucu PUT'ta da reddeder (kilidi daha erken güne almak dahil — ret iletisi bildirimde).
+  const unlockReason = view => (view?.lockedUntil && view.unlock?.allowed === false ? String(view.unlock.reason || "") : "");
   function renderUnlock(view) {
     const clear = $("#adm-period-clear");
-    const reason = view?.lockedUntil && view.unlock?.allowed === false ? String(view.unlock.reason || "") : "";
-    clear.disabled = Boolean(reason);
+    const reason = unlockReason(view);
     clear.title = reason;
     let note = $("#adm-period-unlock-note");
     if (!note && reason) {
@@ -1120,6 +1128,20 @@
     const unlockNote = $("#adm-period-unlock-note");
     if (unlockNote) unlockNote.hidden = refusedShown || !unlockNote.textContent;
   }
+  // Yanıtı gelmeyen kilit isteği (belirsiz sonuç): kalıcı yazı; yeni istekte ve kart yeniden okununca silinir.
+  function renderLockUncertain(text) {
+    let note = $("#adm-period-belirsiz");
+    if (!note && text) {
+      note = document.createElement("p");
+      note.className = "adm-muted adm-warn-text";
+      note.id = "adm-period-belirsiz";
+      $("#adm-period-status").before(note);
+    }
+    if (note) {
+      note.textContent = text;
+      note.hidden = !text;
+    }
+  }
   function renderLock({ lockedUntil, freeze }) {
     const status = $("#adm-period-status");
     const extra = lockedUntil ? freezeText(freeze) : "";
@@ -1141,38 +1163,63 @@
       }
       return;
     }
+    const turn = lockTurn;
     freezeTimer = setTimeout(async () => {
       freezeTimer = null;
       try {
-        const next = await HOF.api("/api/workspace/ledger/lock", { background: true });
+        const next = await HOF.periodLock.view();
+        if (turn !== lockTurn) return; // bu arada kilit isteği başladı: kartı o istek çizer
         freezeFailures = 0;
         if (freezing(next.freeze)) freezeLong = true;
-        renderLock(next);
+        if (next.lockedUntil === lockView?.lockedUntil) {
+          lockView = next;
+          renderLock(next);
+        } else {
+          renderLockUncertain("");
+          showPeriod(next);
+        }
         watchFreeze(next, FREEZE_POLL_MS);
       } catch {
+        if (turn !== lockTurn) return;
         // Yoklama düştü (ağ, oturum): birkaç tur yeniden denenir, sonra durur (kart yeniden açılınca sürer).
         freezeFailures += 1;
         if (freezeFailures < FREEZE_POLL_FAILURES) watchFreeze(view, FREEZE_POLL_MS);
       }
     }, delay);
   }
-  async function loadPeriod() {
-    const status = $("#adm-period-status");
+  /** Okunan kilit durumunu karta çizer. keepDate: yazılan gün silinmez (ret). */
+  function showPeriod(view, { keepDate = false } = {}) {
+    lockView = view;
+    lockUnread = false;
+    const input = $("#adm-period-date");
+    input.max = view.today || "";
+    if (!keepDate && document.activeElement !== input) input.value = view.lockedUntil || "";
+    $("#adm-period-clear").hidden = !view.lockedUntil;
+    renderUnlock(view);
+    renderLock(view);
+  }
+  async function loadLock({ keepDate = false } = {}) {
+    // Kilit isteği sürerken (sekme dönüşü, kural farkı bildirimi) bekleme yazısına dokunulmaz; kart istek bitince yenilenir.
+    if (lockSaving) {
+      lockMissed = true;
+      return;
+    }
+    const turn = lockTurn;
     try {
       const view = await HOF.api("/api/workspace/ledger/lock");
-      const input = $("#adm-period-date");
-      input.max = view.today;
-      if (document.activeElement !== input) input.value = view.lockedUntil || "";
-      renderLock(view);
-      $("#adm-period-clear").hidden = !view.lockedUntil;
-      renderUnlock(view);
+      if (turn !== lockTurn) return;
+      showPeriod(view, { keepDate });
       renderLockRefused("");
+      renderLockUncertain("");
       freezeFailures = 0;
       watchFreeze(view);
     } catch (error) {
-      status.textContent = error.message;
+      if (turn === lockTurn) $("#adm-period-status").textContent = error.message;
     }
-    await loadIntegrity();
+  }
+  async function loadPeriod() {
+    await loadLock();
+    if (!lockSaving) await loadIntegrity();
   }
   async function loadIntegrity() {
     const health = $("#adm-integrity-status");
@@ -1213,16 +1260,59 @@
     }
   }
   async function savePeriod(value) {
+    if (lockSaving) return;
     lockSaving = true;
+    lockTurn += 1;
+    lockMissed = false;
+    clearTimeout(freezeTimer);
+    freezeTimer = null;
+    renderLockUncertain("");
     syncLockButton();
-    try {
-      const { lockedUntil } = await HOF.api("/api/admin/period-lock", { method: "PUT", body: { lockedUntil: value } });
+    const status = $("#adm-period-status");
+    status.textContent = HOF.periodLock.bekleme(value);
+    status.classList.remove("adm-warn-text");
+    const saved = async lockedUntil => {
       HOF.toast(lockedUntil ? `${dayText(lockedUntil)} ve öncesi kilitlendi.` : "Dönem kilidi kaldırıldı.", { type: "success" });
-      await loadPeriod();
+      // Kilit durumu okununca denetimler açılır; okunamazsa sunucunun döndürdüğü gün yazılır.
+      const view = await HOF.periodLock.view().catch(() => ({ ...lockView, lockedUntil, freeze: null, unlock: null }));
+      lockSaving = false;
+      showPeriod(view);
+      renderLockRefused("");
+      freezeFailures = 0;
+      watchFreeze(view);
+      loadIntegrity(); // beklenmez: büyük dosyada uzun sürer
+    };
+    try {
+      await saved((await HOF.periodLock.save(value)).lockedUntil);
     } catch (error) {
+      if (!HOF.periodLock.reddedildi(error)) {
+        const { durum, view } = await HOF.periodLock.sonucuOku(value);
+        if (durum === "tamam") return await saved(view.lockedUntil);
+        lockSaving = false;
+        renderLockRefused("");
+        if (durum === "eski") {
+          showPeriod(view);
+          renderLockUncertain(HOF.periodLock.BELIRSIZ);
+          freezeFailures = 0;
+          watchFreeze(view);
+          return;
+        }
+        lockUnread = true;
+        $("#adm-period-date").value = "";
+        status.textContent = HOF.periodLock.OKUNAMADI;
+        status.classList.add("adm-warn-text");
+        return;
+      }
       HOF.toastError(error);
+      lockSaving = false;
       // Temizlik sürüyor (409 ledger-cleanup-running): kart ilerlemeyi gösterir, Kilitle temizlik bitince açılır.
-      if (error?.data?.code === "ledger-cleanup-running") await loadPeriod();
+      if (error?.data?.code === "ledger-cleanup-running" || lockMissed || !lockView) {
+        await loadLock({ keepDate: true });
+        loadIntegrity();
+      } else {
+        showPeriod(lockView, { keepDate: true });
+        watchFreeze(lockView);
+      }
       // 2.5.3 P3b (B 190 (d)): başka türde bir hata (geçersiz / gelecek tarih, devir tabanı, temizlik) gelince önceki ret yazısı kartta KALMAZ — yalnız kendi reddi yazılır.
       const unlockText = $("#adm-period-unlock-note")?.textContent || "";
       if (error?.data?.code === "rule-diff-correction-active") renderLockRefused(`${value ? `Kilit ${dayText(value)} gününe alınamadı` : "Kilit kaldırılamadı"}${value && unlockText ? " (Kilidi Kaldır da aynı nedenle kullanılamıyor)" : ""}: ${error.message}`);

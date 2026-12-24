@@ -31,3 +31,7 @@ export function titleCase(text) {
     })
     .join("");
 }
+
+// Yılın ayrılma ekiyle okunuşu: "2026'dan", "2027'den", "2024'ten" — ek, son okunan sözcüğe göre (altı-dan, yedi-den, dört-ten, otuz-dan, kırk-tan).
+const YEAR_FROM = Object.freeze({ 0: "den", 1: "den", 2: "den", 3: "ten", 4: "ten", 5: "ten", 6: "dan", 7: "den", 8: "den", 9: "dan", 10: "dan", 20: "den", 30: "dan", 40: "tan", 50: "den", 60: "tan", 70: "ten", 80: "den", 90: "dan" });
+export const fromYear = year => `${year}'${YEAR_FROM[Number(year) % 10 || Number(year) % 100]}`;

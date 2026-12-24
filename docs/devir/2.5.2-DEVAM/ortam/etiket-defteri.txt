@@ -174,3 +174,73 @@ t253-son-aday2-brl 03d5ff53a
 t253-ks413-taban 544a68ffb
 # t253-ks413-aday: 2.5.3 S-KS413-1 = A — iade taksitli faturanın kartını 2.5.2'deki gibi küçültür (ana oturum); yedek dalı claude/ajan-253-ks413 — YEREL etiket, 22.12.2026
 t253-ks413-aday f45a9515d
+# t254-taban: 2.5.4 kodunun başladığı nokta (2.5.3 yayımlandı; DALGA-1) — YEREL etiket, 22.12.2026
+t254-taban 0643dcaa1
+# t254-d1b: 2.5.4 ilk para turu D1b (ana oturum); yedek dalı claude/ajan-254-para — YEREL etiket, 22.12.2026
+t254-d1b 0fa34f4db
+# t254-dalga1: 2.5.4 ilk dalganın beş paketi + EH-3 + ortak numara okuyucusu birlikte; yedek dalı claude/ajan-254-dalga1 — YEREL etiket, 22.12.2026
+t254-dalga1 112c03d62
+# t254-d1b2: D1b ikinci tur + kâhin bakım 48 (kapı ağacı; D1 testi yok); yedek dalı claude/ajan-254-para-kapi — YEREL etiket, 22.12.2026
+t254-d1b2 ea173a854
+# t254-d1b3: D1b ikinci tur, kapı ağacı (= t254-d1b2 + D3 bağ listesinin elle beklentisi); yedek dalı claude/ajan-254-para-kapi — YEREL etiket, 22.12.2026
+t254-d1b3 fecd94e01
+# t254-dalga1b: 2.5.4 ilk dalga birleşik ağacı, ilk dar kontrollerin bulguları düzeltilmiş (yedek dalı claude/ajan-254-dalga1) — YEREL etiket, 22.12.2026
+t254-dalga1b 5d1f90d79
+# t254-d5p1: para taslakları D1b ilk tur + D1 + D5 + P1 EKİ, `d4` paketinin tabanı (yedek dalı claude/ajan-254-para-d5) — YEREL etiket, 22.12.2026
+t254-d5p1 c836045ea
+# t254-d1b4: D1b üçüncü tur (cd25f1a3b) + EH-5 eksi kasa, tek tam test ve dar kontrol ağacı (yedek dalı claude/ajan-254-para) — YEREL etiket, 22.12.2026
+t254-d1b4 735a6be26
+# t254-d1m4: D1 taslağı + t254-d1b4 (yedek dalı claude/ajan-254-para-d1) — YEREL etiket, 22.12.2026
+t254-d1m4 2843d793f
+# t254-birlesik1: ilk dalga (t254-dalga1b) + t254-d1m4 + kart ailesi (c836045ea); D2 ve IK ajanlarının tabanı (yedek dalı claude/ajan-254-birlesik) — YEREL etiket, 22.12.2026
+t254-birlesik1 2b0404655
+# t254-birlesik2: t254-birlesik1 + sütun sırası testinin lisans denetimi düzeltmesi; D2 ve IK ajanlarının GERÇEK tabanı (yedek dalı claude/ajan-254-birlesik) — YEREL etiket, 22.12.2026
+t254-birlesik2 f314aa47c
+# t254-birlesik3: t254-birlesik2 + kâhin bakım 48 (kb-1); TEK tam testin koştuğu ağaç (yedek dalı claude/ajan-254-birlesik) — YEREL etiket, 22.12.2026
+t254-birlesik3 05a6c3f20
+# t254-d4: 2.5.4 D4 (tahsilat formu) + baş mimar söz düzeltmesi; taban t254-d5p1 (yedek dalı claude/ajan-254-para-d4) — YEREL etiket, 22.12.2026
+t254-d4 63bc6b475
+# t254-numara: karttaki yurt dışı numara kuralının sade hâli (yedek dalı claude/ajan-254-numara) — YEREL etiket, 22.12.2026
+t254-numara 8f550c96b
+# t254-birlesik4: t254-birlesik3 + D4 (tahsilat formu) + sade numara kuralı; kart ailesinin dar kontrolü bu ağaçta (yedek dalı claude/ajan-254-birlesik) — YEREL etiket, 22.12.2026
+t254-birlesik4 7ad1981a7
+# t254-birlesik5: t254-birlesik4 + Ödeme Hatırlatma (25c749fac) + EH-5 testinin son hücresi; OH dar kontrolü ve kâhin adımı bu ağaçta (yedek dalı claude/ajan-254-birlesik) — YEREL etiket, 22.12.2026
+t254-birlesik5 4c11bbc1f
+# t254-ikikart: iki taksit kartlı müşteri paketi (IK; kod f39c1dc12 + ekran senaryosu 70496c080), dar kontrolünün yeni kodu (yedek dalı claude/ajan-254-ikikart) — YEREL etiket, 22.12.2026
+t254-ikikart 70496c080
+# t254-yenile: Devri Yenile'nin iki durağı + oturum kilidi (D2; kod 63afe8652), dar kontrolünün yeni kodu (yedek dalı claude/ajan-254-yenile) — YEREL etiket, 22.12.2026
+t254-yenile 63afe8652
+# t254-birlesik7: birlesik6 + tam testin beş kırmızı dosyasının düzeltmeleri + şirket yetkisi + Birleşik Rapor yetkisi (yedek dalı claude/ajan-254-birlesik7) — YEREL etiket, 22.12.2026
+t254-birlesik7 312ca06dd
+# t254-birlesik6: birlesik5 + D2 + iki kart (yedek dalı claude/ajan-254-birlesik6) — dk-b7'nin eski kodu; YEREL etiket, 23.12.2026
+t254-birlesik6 7b76f552b
+# Son düzeltme turunun üç adımı (hepsi yedek dalı claude/ajan-254-d1t2) — YEREL etiketler, 23.12.2026: d1son = şüpheli alacak ikinci tur + yaşlandırma / nakit akışı; yen2 = Devri Yenile iadeli fatura; ik2 = iki kart payı
+t254-d1son 4cfa120d7
+t254-yen2 004f4f6a7
+t254-ik2 02f270c8b
+# Son düzeltme turunun SON HÂLİ (tam test, kâhin adımı ve üç bağımsız kontrol bu etikette; yedek dalı claude/ajan-254-d1t2) — YEREL etiket, 23.12.2026
+t254-d1t2 71c647f21
+# Devri Yenile (iadeli fatura) ikinci ve SON düzeltmesi: bağımsız kontrolü (dk-d2t2) bu etikette, öncesi t254-d1t2 — YEREL etiket, 23.12.2026
+t254-yen3 670ea388c
+# İki taksit kartlı müşteri, SON düzeltme turu (program kodu 705bd70d4 + kalıcı testler): tam test ve bağımsız kontrolü (dk-ik3; öncesi t254-yen3) bu etikette — YEREL etiket, 23.12.2026
+t254-d2t2 5820ee129
+# 'Cari Listesi ve Bakiyeler' raporunun Gecikmiş Borç sütunu (küçük düzeltme): bağımsız kontrolü (dk-rapor) bu etikette, öncesi t254-d2t2 — YEREL etiket, 23.12.2026
+t254-rapor db97a174d
+# Üç küçük düzeltme (iki kart eşit gün, iki kart yeniden dağıtılınca şüpheli pay, geri yükleme cümlesi): bağımsız kontrolü (dk-uc) bu etikette, öncesi t254-rapor — YEREL etiket, 23.12.2026
+t254-uc 4cf9b9fa1
+# 2.5.4 SON ADAY (program + kılavuz + sürüm belgesi): mali müşavir ve ekran incelemesi (ms-254, ux-254) bu etikette — YEREL etiket, 23.12.2026
+t254-aday 2ea74165c
+# SON DÜZELTME TURU'nun dört düzeltmesi (eşit vadede sıra, fatura vadesi, ilk açılıştaki pencere, kartın şüpheli payı): bağımsız kontrolü (dk-son) bu etikette, öncesi t254-aday — YEREL etiket, 23.12.2026
+t254-son1 5671a9c67
+# SON DÜZELTME TURU'nun ekleri (ikinci yıl devrinde kalemin kendi günü; dokunmadan kaydedilen hücre yazılmaz): dar kontrolü t254-son1..t254-son2 farkına — YEREL etiket, 23.12.2026
+t254-son2 4dc6c5185
+# SON DÜZELTME TURU'nun taramadan gelen payı (fatura çeki / alış fiyatı / satış maliyeti, stok birim fiyatı, pasif hesap ve POS, cari grubu) + üç kalıcı ekran taraması: dar kontrolleri t254-son1..t254-son3 farkına — YEREL etiket, 23.12.2026
+t254-son3 7b69ed95c
+# üç bağımsız kontrolden sonraki küçük düzeltmeler (Ödeme Yap, çek vadesi / no, belgenin alıcısı; dal claude/ajan-254-son4): dar kontrolü t254-son3..t254-son4a farkına — YEREL etiket, 23.12.2026
+t254-son4a 024fd56da
+# iki şüpheli kaydın dağıtımı (S-254-IKI-SUPHELI = A), aynı no'lu kardeş evrak denetimi, kılavuzun iki cümlesi (dal claude/ajan-254-son4): iki dar kontrolü t254-son4a..t254-son4b farkına — YEREL etiket, 23.12.2026
+t254-son4b 7155d1512
+# şüpheli tutarın dağılımı yalnız günleri kesin caride borcun kendi gününü okur (dk4-supheli'nin bulgusu; dal claude/ajan-254-son4): dar kontrolü t254-son4a..t254-son5 farkına — YEREL etiket, 23.12.2026
+t254-son5 ace3aad17
+# 2.5.4'ün SON ADAYI (son yerel kapı bu commit'te; dal claude/ajan-254-son; t254-son5 ile aynı commit) — YEREL etiket, 23.12.2026
+t254-son ace3aad17

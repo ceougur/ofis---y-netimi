@@ -660,6 +660,37 @@
     return HOF.archiveYear ? HOF.archiveReadOnly(path, result) : result;
   };
 
+  // ---------- Dönem Kilidi isteği (2.5.4; Yönetim › Sistem kartı ve devir düzeltme oturumunun penceresi) ----------
+  // Büyük dosyada kilit bir dakikayı bulabilir: ortak 30 sn sınırı yalnız bu istekte 3 dakikadır. Yanıt gelmezse 'olmadı' denmez — sonuç kilidin kendisinden okunur (sonucuOku).
+  const kilitBekle = ms => new Promise(resolve => setTimeout(resolve, ms));
+  HOF.periodLock = {
+    save: gun => HOF.api("/api/admin/period-lock", { method: "PUT", body: { lockedUntil: gun }, timeoutMs: 180000 }),
+    view: () => HOF.api("/api/workspace/ledger/lock", { background: true }),
+    bekleme: gun => `${gun ? "Kilit uygulanıyor" : "Kilit kaldırılıyor"}… Büyük dosyada bir dakikayı bulabilir; bu sırada program geç yanıt verebilir. Pencereyi kapatsanız da işlem sürer.`,
+    BELIRSIZ: "Sunucudan yanıt alınamadı; istediğiniz değişiklik uygulanmamış ya da hâlâ sürüyor olabilir. Bir iki dakika sonra sayfayı yenileyip kilit gününü kontrol edin.",
+    OKUNAMADI: "Kilit durumu okunamadı; bağlantıyı denetleyip sayfayı yenileyin.",
+    /** Sunucu isteği açıkça reddetti mi (4xx ya da nedenli 5xx). Yanıtsız, nedensiz 5xx ve güncelleme kapısının MAINTENANCE 503'ü ret DEĞİLDİR: kilit yazılmış olabilir. */
+    reddedildi: error => {
+      const status = Number(error?.status) || 0;
+      if (status >= 400 && status < 500) return true;
+      return status >= 500 && error.data?.code !== "MAINTENANCE" && Boolean(error.data?.code || error.data?.ileti);
+    },
+    /** Belirsiz istekten sonra kilidi 3 sn arayla en çok 5 kez okur. durum: tamam (istenen gün okundu) | eski (hâlâ başka gün) | okunamadi; view: son okunan kilit durumu. */
+    sonucuOku: async gun => {
+      let view = null;
+      for (let i = 0; i < 5; i += 1) {
+        if (i) await kilitBekle(3000);
+        try {
+          view = await HOF.periodLock.view();
+          if (String(view.lockedUntil || "") === String(gun || "")) return { durum: "tamam", view };
+        } catch {
+          // okunamadı: bir sonraki turda yeniden bakılır
+        }
+      }
+      return { durum: view ? "eski" : "okunamadi", view };
+    },
+  };
+
   // ---------- Arama katlaması (31f; hof-chips.js zaten HOF.fold'u arar) ----------
   // Türkçe harf duyarsız: "Ayşe" ↔ "ayse" ↔ "AYŞE", "İsmail" ↔ "ismail", "Irmak" ↔ "ırmak"; harf ve rakam dışı karakterler boşluk. hof-chips.js'in
   // kendi yedek katlamasıyla aynı sonuç (yalnız â/î/û da a/i/u olur).
@@ -1682,7 +1713,14 @@
         const form = modal.dialog.querySelector("form");
         const error = form.querySelector(".hof-form-error");
         form.querySelector("[data-cancel]").onclick = () => modal.close();
+        const read = () => {
+          const data = {};
+          for (const input of form.querySelectorAll("[name]")) data[input.name] = input.type === "checkbox" ? input.checked : input.value;
+          return data;
+        };
         if (afterOpen) afterOpen(modal.dialog, modal);
+        // 2.5.4: kutuların açılışta GÖSTERDİĞİ değerler (tek satırlı kutu satır sonunu göstermez) — onSubmit'in üçüncü parametresi; hiçbir şey değişmeden Kaydet'e basılınca pencere hiçbir şey yazmaz.
+        const opened = read();
         form.addEventListener("change", event => {
           const select = event.target.closest?.("select[data-choice]");
           if (select && select.value === OTHER_CHOICE) HOF.freeChoice(select);
@@ -1698,13 +1736,12 @@
             missing.focus();
             return;
           }
-          const data = {};
-          for (const input of form.querySelectorAll("[name]")) data[input.name] = input.type === "checkbox" ? input.checked : input.value;
+          const data = read();
           const button = form.querySelector('button[type="submit"]');
           button.disabled = true;
           button.classList.add("is-busy");
           try {
-            const keepOpen = await onSubmit(data, modal);
+            const keepOpen = await onSubmit(data, modal, opened);
             if (keepOpen !== true) modal.close(true);
           } catch (failure) {
             error.textContent = failure.message || "İşlem tamamlanamadı.";
@@ -1793,13 +1830,24 @@
         // freeTabs: serbest sayfaların sekme adı → sayfa kimliği (v2.0.1, hof-free.js).
         const freeTabs = new Map((data.tabs || []).filter(tab => tab && tab.free && tab.title).map(tab => [tab.title, tab.free]));
         // choices: Excel/Sheets açılır listeleri, sekme → kolon → {options, strict} (v2.0.2, hof-choices.js).
-        HOF.data = { rows: data.rows, tabs: (data.tabs || []).map(tab => tab.title).filter(Boolean), freeTabs, choices: data.choices && typeof data.choices === "object" ? data.choices : {}, at: Date.now() };
+        // columns: sekme → { order: sütunların görünen sırası, name: kaydın adını taşıyan sütun } (2.5.4); sekmesiz veride anahtar "".
+        HOF.data = { rows: data.rows, tabs: (data.tabs || []).map(tab => tab.title).filter(Boolean), freeTabs, choices: data.choices && typeof data.choices === "object" ? data.choices : {}, columns: data.columns && typeof data.columns === "object" ? data.columns : {}, at: Date.now() };
         HOF.emit("rows", HOF.data);
       })
       .catch(() => {});
     return promise;
   };
-  HOF.data = { rows: [], tabs: [], freeTabs: new Map(), choices: {}, at: 0 };
+  HOF.data = { rows: [], tabs: [], freeTabs: new Map(), choices: {}, columns: {}, at: 0 };
+  // Sekmenin sütun bilgisi (sekme şeridi yoksa tek sekmeninki) ve kullanıcının o kayda yazdığı ad (2.5.4).
+  HOF.tabColumns = tab => {
+    const all = HOF.data?.columns || {};
+    const names = Object.keys(all);
+    return (Object.hasOwn(all, tab || "") ? all[tab || ""] : !tab && names.length === 1 ? all[names[0]] : null) || { order: [], name: "" };
+  };
+  HOF.recordName = row => {
+    const column = row && !row.__hofFree ? HOF.tabColumns(String(row.__sheet || "").trim()).name : "";
+    return column ? String(row[column] ?? "").replace(/\s+/g, " ").trim() : "";
+  };
   // Kaydın sekmesi (tabloda birden çok satırı olan kayıtta ilk satırınki); bilinmiyorsa null.
   HOF.tabOfKey = key => {
     const row = HOF.data.rows.find(item => item.__hofKey === key);
@@ -1849,7 +1897,9 @@
     const key = panel.dataset.hofKey || (panel.innerText.match(CASE_PATTERN) || [])[0] || panel.dataset.hofCase || "";
     if (!key) return null;
     const title = panel.querySelector(".detail-title")?.textContent?.trim() || key;
-    return { key, title, panel };
+    // plainTitle: kullanıcının yazdığı Kayıt Adı hiç yokmuş gibi başlık (cari adı ön dolumu; hof-insight.js applyDetailTitle).
+    const plainTitle = panel.dataset.hofKey ? (HOF.plainTitle?.(panel.dataset.hofKey) ?? title) : title;
+    return { key, title, plainTitle, panel };
   };
   // Kolonun asıl (Excel/Sheets'teki) adı: başlık ekranda ofisin verdiği adla görünse bile (v2.0.1, hof-columns.js)
   // düzeltmeler, formüller ve eşleştirmeler asıl adla çalışır.

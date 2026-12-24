@@ -4,6 +4,7 @@
 //   ORTA-2: geçen yılı yıl sonuna kadar kilitleyip devreden dosyada Devri Yenile oturumu: kilitli günün kaydı uygulanabilir adımlarla reddedilir → şeritteki Dönem Kilidi (yalnız oturumun
 //     kopyası) → aynı kayıt kabul → Bitir onayında kilit hatırlatması → kilit geri konunca hatırlatma yok, hemen Bitir → yeni yılın açılışı düzeltilmiş (yarıda kalan dondurmayı
 //     Bitir tamamlar — dar kontrol dk-msux BULGU 1; test/msux-oturum-kilidi-253). Etkin düzeltme fişinin reddi pencerede okunur, 'Nereye' oturumun kartını açar (BULGU 2; sunucunun cümlesi ve yürüyen yol: test/msux-oturum-kilidi-253).
+//   2.5.4 yenile: Bitir onayı kilidi kendisinin geri koyacağını söyler ve koyar; 'iki yerde' durağı kartın adını yazar, oturumdaki iade geri alınınca Bitir geçer.
 // DERS 59 — HANGİ YANLIŞ KOD BU TESTİ GEÇERDİ? Kartı bir kez ekleyip yeniden çizimde silen kod: kart ön izleme BİTTİKTEN 2 sn sonra da aranır. Kilidi çalışma yılında değiştiren kod: oturumdan
 //   sonra yeni yılın kilidi 31.12.2026 olmalı (veri tabanı). Oturumda kilit düğmesi olup kaydı kabul etmeyen kod: Zeta'nın açılışı 1.200 (1.100 değil).
 // Çalıştırma: LANG=tr_TR.UTF-8 node test/e2e/senaryo-msux-253.mjs   (EKRAN_DIR=<klasör> ekran görüntüleri; DEPO=<eski kod kopyası> eski kodla)
@@ -92,6 +93,10 @@ try {
   await api.post("/api/companies/select", { id: co });
   const zeta = (await api.post(at("/api/workspace/accounts", co), { name: "Zeta Kırtasiye", type: "customer" })).id;
   await api.post(at(`/api/workspace/accounts/${zeta}/entries`, co), { kind: "debt", amount: "1100", date: "2026-12-10", note: "Aralık" });
+  // 2.5.4 yenile (S-254-D2-1 = A): taksitli satış 1.000 = 500 (15.01) + 500 (15.02); ikinci oturumda 600 iade, yeni yılda Şubat taksiti 28.02'ye alınmış → Bitir kartın adıyla durur.
+  const kartli = (await api.post(at("/api/workspace/accounts", co), { name: "Kartlı Müşteri", type: "customer" })).id;
+  const satis = await api.post(at("/api/workspace/invoices", co), { kind: "sale", accountId: kartli, issueDate: "2026-12-01", lines: [{ name: "Hizmet", qty: 10, unitPrice: 100, discountRate: 0, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "installments", installments: { count: 2, firstDue: "2027-01-15", everyMonths: 1 } }, force: true });
+  const satisSatiri = (await api.get(at(`/api/workspace/invoices/${satis.id}`, co))).lines[0].id;
   await api.put(at("/api/admin/period-lock", co), { lockedUntil: K });
 
   // ---------- ORTA-3: sihirbaz Onay adımına, başka pencerede kayıt, Devri Başlat ----------
@@ -145,19 +150,22 @@ try {
   await shot("03-devir-tamam");
 
   // ---------- ORTA-2: Devri Yenile oturumunda kilitli günün kaydı ----------
-  await page.goto("about:blank");
-  await page.goto(`${BASE}/admin.html#devir`);
-  await page.waitForSelector(`#adm-devir [data-devir-yenile="${YIL}"]`);
-  await page.click(`#adm-devir [data-devir-yenile="${YIL}"]`);
-  await page.waitForSelector(`${TOP} [data-devir-yenile-form]`);
-  await page.click(`${TOP} textarea[name=gerekce]`);
-  await page.keyboard.type("Aralık faturası eksik", { delay: 40 });
-  await page.click(`${TOP} input[type=checkbox]`);
-  await page.waitForSelector(`${TOP} [data-devir-yenile-onay]:not([disabled])`);
-  await page.click(`${TOP} [data-devir-yenile-onay]`);
-  await page.waitForSelector('#adm-devir [data-devir-yenile-durum="oturum"]', { timeout: 120000 });
-  await Promise.all([page.waitForURL(/yenile=yenile-/), page.click("#adm-devir [data-devir-yenile-git]")]);
-  await page.waitForSelector("#hof-archive-bar[data-renew-bar] [data-renew-lock]");
+  const oturumAc = async () => {
+    await page.goto("about:blank");
+    await page.goto(`${BASE}/admin.html#devir`);
+    await page.waitForSelector(`#adm-devir [data-devir-yenile="${YIL}"]`);
+    await page.click(`#adm-devir [data-devir-yenile="${YIL}"]`);
+    await page.waitForSelector(`${TOP} [data-devir-yenile-form]`);
+    await page.click(`${TOP} textarea[name=gerekce]`);
+    await page.keyboard.type("Aralık faturası eksik", { delay: 40 });
+    await page.click(`${TOP} input[type=checkbox]`);
+    await page.waitForSelector(`${TOP} [data-devir-yenile-onay]:not([disabled])`);
+    await page.click(`${TOP} [data-devir-yenile-onay]`);
+    await page.waitForSelector('#adm-devir [data-devir-yenile-durum="oturum"]', { timeout: 120000 });
+    await Promise.all([page.waitForURL(/yenile=yenile-/), page.click("#adm-devir [data-devir-yenile-git]")]);
+    await page.waitForSelector("#hof-archive-bar[data-renew-bar] [data-renew-lock]");
+  };
+  await oturumAc();
   await page.waitForFunction(() => /'(a|e|ya|ye) kadar/.test(document.querySelector("#hof-archive-bar [data-renew-until]")?.textContent || ""));
   const [kilitS, bitirS, vazgecS] = [await style("#hof-archive-bar [data-renew-lock]"), await style("#hof-archive-bar [data-renew-finish]"), await style("#hof-archive-bar [data-renew-cancel]")];
   ok(sameStyle(kilitS, bitirS) && sameStyle(kilitS, vazgecS), `ders 57: Dönem Kilidi şeritteki komşularıyla aynı (${kilitS.size} / ${kilitS.height} px)`);
@@ -207,12 +215,14 @@ try {
   await uyu(400);
   await shot("05b-fis-reddi");
   await page.unroute(/\/api\/admin\/period-lock/);
-  await Promise.all([page.waitForURL(/admin\.html/), page.click(`${TOP} [data-renew-lock-hata] [data-devir-git]`)]);
-  await page.waitForSelector('#adm-devir [data-devir-yenile-durum="oturum"] [data-devir-yenile-vazgec]', { timeout: 60000 });
-  ok(true, "'Nereye' oturumun kartını açar (Vazgeç orada)");
-  await Promise.all([page.waitForURL(/yenile=yenile-/), page.click("#adm-devir [data-devir-yenile-git]")]);
-  await page.waitForSelector("#hof-archive-bar[data-renew-bar] [data-renew-lock]");
-  await page.waitForFunction(() => /'(a|e|ya|ye) kadar/.test(document.querySelector("#hof-archive-bar [data-renew-until]")?.textContent || ""));
+  // 2.5.4 (devir 3.6-2): 'Nereye' yeni sekmede açılır, düzeltme oturumu yerinde kalır (önceden aynı sekmeyi Yönetim'e götürüyordu).
+  const oturumAdresi = page.url();
+  const [kartSekmesi] = await Promise.all([context.waitForEvent("page"), page.click(`${TOP} [data-renew-lock-hata] [data-devir-git]`)]);
+  await kartSekmesi.waitForSelector('#adm-devir [data-devir-yenile-durum="oturum"] [data-devir-yenile-vazgec]', { timeout: 60000 });
+  ok(page.url() === oturumAdresi && Boolean(await page.$(`${TOP} [data-renew-lock-hata]`)), "'Nereye' oturumun kartını yeni sekmede açar (Vazgeç orada); oturum penceresi yerinde");
+  await kartSekmesi.close();
+  await page.click(`${TOP} [data-renew-lock-close]`);
+  await page.waitForFunction(() => !document.querySelector(".hof-modal-backdrop.is-visible"));
   await page.click("#hof-archive-bar [data-renew-lock]");
   await page.waitForSelector(`${TOP} [data-renew-lock-form] input[name=kilit]`);
   await tarihYaz(`${TOP} [data-renew-lock-form] input[name=kilit]`, "2026-12-29");
@@ -233,7 +243,7 @@ try {
   await page.click("#hof-archive-bar [data-renew-finish]");
   await page.waitForSelector(`${TOP} [data-answer="yes"]`);
   const onay = await text(TOP);
-  ok(onay.includes("Bu oturumda Dönem Kilidi 31.12.2026 gününden 29.12.2026 gününe alınmış durumda"), "Bitir onayı kilidi hatırlatır");
+  ok(onay.includes("Bu oturumda Dönem Kilidi 31.12.2026 gününden 29.12.2026 gününe alınmış durumda; Bitir, kilidi yeniden 31.12.2026 gününe alır."), "Bitir onayı kilidi hatırlatır ve kendisinin geri koyacağını söyler");
   await uyu(400); // pencere açılışının geçişi (görüntü için)
   await shot("07-bitir-hatirlatma");
   await page.click(`${TOP} [data-answer="no"]`);
@@ -253,6 +263,40 @@ try {
   const acilis1 = read(liveOf(co), "SELECT SUM(amount) AS n FROM account_entries WHERE account_id = ? AND devir_run <> ''", zeta)[0]?.n;
   ok(Number(acilis1) === 1250 && lockOf(liveOf(co)) === K, `Bitir: yeni yılın açılışı ${acilis1} (1.200 + 50), kilit ${lockOf(liveOf(co))}`);
   await shot("08-yenilendi");
+
+  // ---------- 2.5.4 yenile: Bitir kilidi kendisi geri koyar; 'iki yerde' durağı kartın adını yazar, iade geri alınınca Bitir geçer ----------
+  const plan = (await api.get(at(`/api/workspace/accounts/${kartli}`, co))).plans[0].id;
+  const subat = (await api.get(at(`/api/workspace/plans/${plan}`, co))).items[1];
+  await api.put(at(`/api/workspace/plans/${plan}/items/${subat.id}`, co), { dueDate: "2027-02-28", amount: "500", rowVersion: subat.rowVersion });
+  await oturumAc();
+  const oturumda = (url, method, body) => page.evaluate(([u, m, b]) => HOF.api(u, { method: m, body: b }), [url, method, body]);
+  const kilidiAl = gun => oturumda("/api/admin/period-lock", "PUT", { lockedUntil: gun });
+  await kilidiAl("2026-11-30");
+  const iade = await oturumda("/api/workspace/invoices", "POST", { kind: "sale_return", accountId: kartli, originalId: satis.id, issueDate: "2026-12-20", lines: [{ originLineId: satisSatiri, name: "Hizmet", qty: 6, unitPrice: 100, discountRate: 0, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true, cashForce: true });
+  const bitir = async durum => {
+    await page.click("#hof-archive-bar [data-renew-finish]");
+    await page.waitForSelector(`${TOP} [data-answer="yes"]`);
+    ok((await text(TOP)).includes("30.11.2026 gününe alınmış durumda; Bitir, kilidi yeniden 31.12.2026 gününe alır."), "Bitir onayı: kilidi Bitir geri alır");
+    await Promise.all([page.waitForURL(/admin\.html/), page.click(`${TOP} [data-answer="yes"]`)]);
+    await page.waitForSelector(durum, { timeout: 180000 });
+  };
+  await bitir("#adm-devir [data-devir-yenile-don]");
+  await page.waitForFunction(() => document.querySelector("#adm-devir")?.textContent.includes("İki Yerde Değişti"), null, { timeout: 60000 });
+  const durma = await text("#adm-devir");
+  ok(durma.includes("“Kartlı Müşteri") && durma.includes("taksit kartı (cari “Kartlı Müşteri”) hem düzeltme oturumunda hem devirden sonra yeni yılda değiştirilmiş"), "durma iletisi kartın ve carinin adını yazar");
+  ok(/geri alın .*Bitir'e yeniden basın.*Vazgeç ile kapatıp/s.test(durma), "ne yapmalı: geri al, Bitir'e bas; geri alınamıyorsa Vazgeç");
+  await page.evaluate(() => [...document.querySelectorAll("#adm-devir *")].find(node => !node.children.length && node.textContent.includes("İki Yerde"))?.scrollIntoView({ block: "center" }));
+  await uyu(400);
+  await shot("09-iki-yerde-durdu");
+  await Promise.all([page.waitForURL(/yenile=yenile-/), page.click("#adm-devir [data-devir-yenile-don]")]);
+  await page.waitForSelector("#hof-archive-bar[data-renew-bar] [data-renew-lock]");
+  ok((await oturumda("/api/workspace/ledger/lock", "GET")).lockedUntil === K, "duran Bitir'den sonra oturumun kilidi 31.12.2026'da");
+  await kilidiAl("2026-11-30");
+  await oturumda(`/api/workspace/invoices/${iade.id}/cancel`, "POST", { reason: "vazgeçildi", force: true, cashForce: true, stockForce: true });
+  await bitir('#adm-devir [data-devir-yenile-durum="done"]');
+  const kartSonra = (await api.get(at(`/api/workspace/plans/${plan}`, co))).items.map(item => `${item.dueDate}:${item.amount}`).join(" ");
+  ok(kartSonra === "2027-01-15:500 2027-02-28:500" && lockOf(liveOf(co)) === K, `iade geri alınınca Bitir geçti; kart ${kartSonra}`);
+  await shot("10-iade-geri-alindi-yenilendi");
   ok(errors.length === 0, `sayfa hatası yok${errors.length ? `: ${errors.join(" | ").slice(0, 300)}` : ""}`);
 } catch (error) {
   failed += 1;

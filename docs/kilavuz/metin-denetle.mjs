@@ -45,6 +45,8 @@ const NOT_LABEL = new Set([
   "Defter türünü seçmek",
   // 2.5.1 aday: yeni madde başı vurguları (kılavuzun kendi sözü).
   "Hangi taksit gecikti", "Değersiz Alacak yazılmış caride değişiklik", "Taksit numarası", "KDV Özeti'nde notlar",
+  // 2.5.4: madde başı vurguları ve sayısı seçime göre değişen düğme adı.
+  "Resimleri WhatsApp ile gönderme", "Sütunları sıralama", "Sütun genişliği", "WhatsApp (3 Resim)",
 ]);
 // Program dışı ekranlar (Windows, Meta Geliştirici Paneli, Excel, telefonun tarayıcısı) ve örnek değerler: aranmaz, listede ayrıca yazılır.
 const DIS_EKRAN = new Set([
@@ -107,7 +109,12 @@ export function kaynakMetni(root = path.resolve(HERE, "..", "..")) {
 // Ekranda büyük harfle görünen ad (pencere üst başlığı "PERSONEL ÖZETİ", "+ SAYFA"): kılavuzda her sözcüğün ilk harfi büyük yazılır; Türkçe büyük harfle de aranır.
 const upper = term => term.toLocaleUpperCase("tr-TR");
 // Parçalardan kurulan düğme adı: kılavuzdaki ad ekranda bu parçaların birleşimidir ("<belge türü> - PDF"); kaynakta her parça ayrı aranır.
-const BILESIK = new Map([["Satış Faturası - PDF", ["Satış Faturası", "} - PDF`"]]]);
+const BILESIK = new Map([
+  ["Satış Faturası - PDF", ["Satış Faturası", "} - PDF`"]],
+  // 2.5.4 Sütunları Sırala: düğme adı dosyaya göre kurulur ("Excel'deki" / "Sheets'teki" + " Sıraya Dön"); ↑ ve ↓ yan yana iki düğmedir.
+  ["Excel'deki Sıraya Dön", ["\"Excel'deki\"} Sıraya Dön</button>"]],
+  ["↑ ↓", ["aria-label=\"Yukarı Al\">↑</button>", "aria-label=\"Aşağı Al\">↓</button>"]],
+]);
 /** Kılavuzdaki bölüm numaraları (<h2>N. …). */
 export const bolumler = html => [...html.matchAll(/<h2>(\d+)\. /g)].map(match => Number(match[1]));
 

@@ -1,0 +1,53 @@
+{
+  "ad": "waresim-mut-e2-gec-pasif",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-wa-resim-254.mjs",
+  "commit": "ad8102c0026abf4592e8bebf73e786f1daeff365",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T14:37:45.268Z",
+  "sure_sn": 55.8,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 115,
+    "gecen": 113,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "tik değişince düğmeler aynı anda pasif — gelen [false,false], beklenen [true,true]",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "hazırken alan işareti kalkınca aynı anda pasif — gelen [false,false], beklenen [true,true]",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "tik değişince düğmeler aynı anda pasif — gelen [false,false], beklenen [true,true]",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "hazırken alan işareti kalkınca aynı anda pasif — gelen [false,false], beklenen [true,true]",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-22/waresim-mut-e2-gec-pasif.log",
+  "klasor": "/root/destek-ortam/waresim/mut",
+  "ham_cikti_sha256": "c9129d7b6b838425036a3db01a49c4048492980730245a61d5dd9f8785b1d312",
+  "ham_cikti_bayt": 6711
+}

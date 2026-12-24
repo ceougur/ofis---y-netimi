@@ -1,0 +1,158 @@
+{
+  "ad": "ekran-sen-eski",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-ekran-254.mjs",
+  "commit": "0643dcaa1af3a32da4563f25a8fbd4fcb465a729",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T14:19:19.738Z",
+  "sure_sn": 216,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 73,
+    "gecen": 22,
+    "basarisiz": 51,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 51 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "özet satırı yok",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "ANLIK DURUM altı → Takvim üstü 128 px (18)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Veri Sağlığı düğmesi kartsız tabloda da var",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "küçültülmüş ANLIK DURUM (166 → 48 px): ara 128 px (18)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "sekme kutusu görünmüyor",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Sayfalar → tablo 134 px (≤ 40)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "başlıkta sekme adı ve kalem: null",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "hücre yarıda kaldı: Cannot read properties of null (reading 'mids')",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "kaydın sekmesi: Araçlar",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "kutu gizli kaldı",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "silinince kutu yeniden gizli, ad yine başlıkta (sayfa yenilenmeden)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "hücre yarıda kaldı: page.click: Timeout 30000ms exceeded. Call log:   - waiting for locator('.category-bar .category-tab[title=\"Filo\"]')",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "kartlar: total,money,deadline,quality",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "metin: Toplam Kayıt 24 6 kolon || Tutar Toplamı ₺435.000 24 kayıtta tutar || Son Ödeme Tarihi · 7 Gün İçinde 3 Bugün 0 · 30 gün içinde 3 · tarihi geçen 0 || Veri Sağlığı İyi · %100 Sorun bulunmadı",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "tek satır, yükseklik 96,96,96,96",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "ANLIK DURUM → Takvim 128 px (76; önceden 128)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "arama boşken kartlar ve düğme duruyor",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "sıra: hof-toolbar-new | hof-toolbar-export | Verileri yenile | density",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Veri Sağlığı komşusuyla aynı çerçeve ve yazı ailesi (34 × 34)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "hücre yarıda kaldı: page.click: Timeout 5000ms exceeded. Call log:   - waiting for locator('#hof-toolbar-health')",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "1366 px: iki kart tek satırda, ad (72,96,165,89 px) ve değer görünür",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "1366 px: beş düğme tek hizada, tablo adı 124 px",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "390 px: iki kart tek satırda, ad (72,87,207,86 px) ve değer görünür",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "390 px: beş düğme tek hizada, tablo adı 124 px",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "kart: Toplam Kayıt 20 2 kolon || Durum 12 Açık Kapalı 5 · Beklemede 3 || Veri Sağlığı İyi · %100 Sorun bulunmadı",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-22/ekran-sen-eski.log",
+  "klasor": "/root/destek-ortam/ekran/eski",
+  "ham_cikti_sha256": "65f362362e786cb46f8ab1ff56430c01dbfc7a00564d38279cf81b4b6539d35a",
+  "ham_cikti_bayt": 6904
+}

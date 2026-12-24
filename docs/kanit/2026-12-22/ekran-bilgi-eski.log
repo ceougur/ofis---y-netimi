@@ -1,0 +1,78 @@
+TAP version 13
+# Subtest: firma bilgisi ilk açılışta da sorulur (2.5.4)
+    # Subtest: hücre 23: deneme başlar başlamaz yöneticiye sorulur; bilgi verilmedikçe deneme boyunca sorulmaya devam eder
+    not ok 1 - hücre 23: deneme başlar başlamaz yöneticiye sorulur; bilgi verilmedikçe deneme boyunca sorulmaya devam eder
+      ---
+      duration_ms: 484.507217
+      type: 'test'
+      location: '/root/destek-ortam/ekran/eski/test/ekran-bilgi-254.test.mjs:40:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        denemenin ilk anı
+        + actual - expected
+        
+          [
+            'trial',
+        +   false
+        -   true
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'trial'
+        1: true
+      actual:
+        0: 'trial'
+        1: false
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ekran/eski/test/ekran-bilgi-254.test.mjs:45:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: hücre 24: bilgi verilince, personele, deneme bitince ve lisanslıda sorulmaz
+    not ok 2 - hücre 24: bilgi verilince, personele, deneme bitince ve lisanslıda sorulmaz
+      ---
+      duration_ms: 782.693834
+      type: 'test'
+      location: '/root/destek-ortam/ekran/eski/test/ekran-bilgi-254.test.mjs:55:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        ön koşul: deneme sürerken sorulur
+        
+        false !== true
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/ekran/eski/test/ekran-bilgi-254.test.mjs:64:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 1 - firma bilgisi ilk açılışta da sorulur (2.5.4)
+  ---
+  duration_ms: 1315.421075
+  type: 'suite'
+  location: '/root/destek-ortam/ekran/eski/test/ekran-bilgi-254.test.mjs:17:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 2
+# suites 1
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1689.796769

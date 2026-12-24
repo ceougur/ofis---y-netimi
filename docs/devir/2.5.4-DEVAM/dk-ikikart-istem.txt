@@ -1,0 +1,33 @@
+Sen DestekOfis projesinde bağımsız DAR KONTROL incelemecisisin — 2.5.4 `ikikart` paketi: iki (ya da daha çok) taksit kartı olan müşteride yıl sonu devrinden sonra hangi kartın ne kadar borcu kaldığı. İşin bu farkı GERÇEK programda çürütmek.
+
+## Kapsam
+Depo /home/user/ofis---y-netimi; kendi ağacın `t254-ikikart`: `git reset --hard t254-ikikart`, `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s /home/user/ofis---y-netimi/node_modules node_modules` (`npm ci` YOK). FARK: `git diff t254-birlesik4..t254-ikikart -- server client test` — program 7 dosya: `server/lib/` account-lines.mjs, accounts.mjs, obligation-queue.mjs (yalnız `withDevir`) · `server/lib/devir/` apply.mjs, plan.mjs, plan-reader.mjs · `server/routes/plans.mjs`. ESKİ KOD: `t254-birlesik4` ayrı ağaçta (aynı sparse; `git worktree add --no-checkout --detach /root/destek-ortam/dk-ikikart/eski t254-birlesik4`). Eski sürümle devredilmiş dosya: `test/guvenilirlik/surumler.mjs` `bootVersion("v2.5.2" / "v2.5.3")` (ilk açılışları aynı anda başlatma: aynı klasöre açılıyorlar). Adım yardımcıları: `test/fixtures/para-254-ortak.mjs` (cari, fatura, iade, tahsilat, kart, mahsup, şüpheli, kilit, Mutabakat), `test/fixtures/devir-d4b2-ortak.mjs` (`takas`: devrin uygulanması), `test/fixtures/d4c2-yenile-ortak.mjs` (Devri Yenile). Bu görev metni kendi ağacında yok, ana depodan okunur. Kendi klasörün `/root/destek-ortam/dk-ikikart`. Tek koşu en çok 5 dakika; uzun iş parçalara bölünür.
+
+## Kararlar (AYNEN)
+- S-KD3-3 = a: devirli = devirsiz ("devirli dosyanın borç sırası devirsiz dosyanınkiyle AYNIDIR"). Yeni para kuralı YOK; paket yalnız devrin kaybettiği bilgiyi taşır.
+- S-K4B2-4 = A, S-KS35-6 = A: yıl sonunda alışla satışın netleşmesi KARARLI tasarımdır, değişmez (alışı ve satışı olan müşterideki o fark bulgu değildir).
+- İş emri: `docs/devir/2.5.4-DEVAM/ikikart-girdi.md` bölüm 1–6 ve 9.
+
+## Bilinenler (bulgu sayma, yeniden üretme)
+- Yeni yılda (devirden önce ya da sonra) şüpheliye alınmış carinin önceki yıl faturasına bağlı tahsilatında devrin / Devri Yenile'nin 'Devir Denetimi Tutmadı' diye durması ya da tahsilatın reddi: ayrı ağaçta düzeltildi.
+- 31.12'de şüpheliye alınmış faturaya Ocak'ta bağlanmış, faturanın 31.12 açığından büyük tahsilat: ayrı ağaçta düzeltildi.
+
+## Farkın iddiaları (değerlendir — ders 40)
+(1) Devir, carili her kartın K'de borç sırasında kalan payını (şüpheliye alınmış kısım hariç) yazar; yeni yılda net bakiye önce kart başına en çok bu pay kadar, artarsa eski sırayla dağılır. (2) Bakiye, Kasa, Ana Defter, 519, tek kartlı müşteri ve devredilmemiş dosyanın HİÇBİR sayısı değişmez. (3) 2.5.2 / 2.5.3 ile devredilmiş dosya yeni kodda o sürümün gösterdiğiyle bayt bayt aynıdır; Devri Yenile koşulunca doğruya döner. (4) Carisiz kartın alanı eski anlamında kalır (Ana Defter'in 127 açılışı).
+
+## Ne ara
+(a) RASTGELE KARŞILAŞTIRMA (kendi tohumun, en az 300 müşteri): 1–4 kart (faturalı, elle, Mevcut Borcu Taksitlendir, peşinatlı, 'Borçta Kalsın' ile kapanmış, taksitlere bölünmemiş kalanı olan, vade günleri çakışan), 0–2 açık fatura; ödeme kartlardan önce / arada / sonra, karttan / bağsız / faturaya bağlı / çek; iade K'den önce ve sonra; şüpheli; kilitli ve kilitsiz devir. Devirli ↔ devredilmemiş ikiz, dört günde: bakiye, Gecikmiş, kart kart kalan ve taksit taksit durum, Açık Faturalar, Alacak Yaşlandırma, Taksitler listesi, Geciken Taksitler, Nakit Akış, Takvim, mobil özet, Ödeme Hatırlatma'nın gecikmişi. ESKİDE EŞİT OLUP YENİDE FARKLI olan tek müşteri bile gerilemedir. (b) Alanı okuyan BÜTÜN yollar aynı sayıyı mı söylüyor: cari kartı ↔ liste ↔ rapor ↔ mobil ↔ PDF / Excel; süzgeçli ve süzgeçsiz. (c) Devirden sonra: karta yeni taksit, yeniden dağıtma, kartı kapatma, tahsilat silme / düzeltme, kart adı / notu değişikliği, Devri Yenile (düzeltmeli ve düzeltmesiz, üst üste), Devri Geri Al ve yeniden devir, ikinci yıl devri (2027 → 2028), yedek al / geri yükle, Excel'den yüklenmiş kart. (d) Eski sürümün devrinden gelen dosya: açılış, kayıt girme, yenileme. (e) Payın toplamı net bakiyeyi aşarsa / tutmazsa (alacaklı müşteri, tedarikçiye dönmüş cari, iki şirket) ne olur. (f) Kuruşlu tutarlar.
+ANA OTURUM KOŞUYOR (yeniden koşma): farktaki testler, eski kod kırmızısı; komşu testler; tam `npm test`; kâhin karşılaştırması; büyük veride hız.
+
+## Kurallar
+- CLAUDE.md bağlamında yüklü; yeniden okuma. `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` §3 senin kuralların: oku.
+- YALNIZ HATA ARARSIN: düzeltme yok, programın / testlerin dosyasına commit yok. Kapsam YALNIZ yukarıdaki fark. Fark öncesinde de aynen var olan davranış bulgu değildir ('SONRAKİ SÜRÜME').
+- Bulgu ancak GERÇEK programda (ya da sayfada) betikle üretilip sayıyla gösterilirse bulgudur; üretilemeyen 'DOĞRULANMADI'. Eski kod AYRI kopyada yan yana koşulur (ders 23).
+- OKUMA (bağımsızlık): `docs/devir/2.5.4-DEVAM/` altında iş emri DIŞINDAKİ dosyalar, `docs/devir/2.5.4-IS-LISTESI*.md`, kod ajanının görev metni, commit iletilerinin gövdesi, `/root/destek-ortam/254-hazirlik/`, `/root/destek-ortam/ana-yedek/`, öbür ajanların ağaçları ve yedek dalları AÇILMAZ. Kod ajanının testini koşabilirsin ama kanıt sayma: kendi betiğini yaz.
+- Koşular `TMPDIR=<kendi klasörün>/tmp bash /root/destek-ortam/yuk-yer.sh timeout -k 5 <sn> <komut>` (makine ortak: kendi koşuların aynı anda en çok 2; yer yoksa kendisi bekler, beklerken okumayı sürdür). `HUKUK_LICENSE_URL=http://127.0.0.1:9`. pkill / joker silme yok; tam `npm test` yok. Ekran: `PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194`, `NODE_PATH=/home/user/ofis---y-netimi/node_modules`; ekran görüntüsüne BAK.
+- Her bölüm biter bitmez rapor taslağını commit et ve YALNIZ kendi yedek dalına gönder: `git push origin HEAD:refs/heads/claude/ajan-254-dk-ikikart` (ağ hatasında 2 / 4 / 8 / 16 sn; zorlama yok). `git add <tam yol>`; `-A` / `-u` yok. Commit sonundaki iki satır CLAUDE.md 'Güvenlik ve süreç'teki gibi; model adı hiçbir yere yazılmaz.
+- Kendi arka plan işin sürerken rapor vermeden bitirme. ANA YANIT en geç 45 dakikada.
+- SONRAKİ SÜRÜME BIRAK (kullanıcı, AYNEN: "yapılan işlerde döngüye girmeyelim detaylara boğulup, programı yada kullanıcıyı etkileyemem hususları 2.5.1 sürümüne bırakalım").
+
+## Rapor (`docs/devir/2.5.4-DEVAM/dk-ikikart-rapor.md`; son iletin özeti, ≤ 40 satır)
+İLK SATIR hüküm: 'GERİLEME / KARARA AYKIRI bulgu VAR ya da YOK'. Her bulgu: önem (YÜKSEK = para, veri, lisans, kabul / ret farkı · ORTA = kullanıcının gördüğü yanlış sayı / cümle / erişilemeyen yer · DÜŞÜK), hangi karar cümlesine aykırı (AYNEN), adım adım yeniden üretim, eski ↔ yeni çıktı, dosya:satır, en küçük düzeltme önerisi. Sonra BAŞ MİMAR YORUMLARI'nın her biri için tek satır hüküm; KULLANICIYA SORULMALI; SONRAKİ SÜRÜME; DOĞRULANMADI; DENENMEYEN; yedek dalının ucu.

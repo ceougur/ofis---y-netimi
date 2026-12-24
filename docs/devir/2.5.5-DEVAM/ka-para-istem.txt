@@ -1,0 +1,10 @@
+Sen DestekOfis 2.5.5'in KABUL BETİKLERİNİ yazan bağımsız denetçisin; program kodu ve iş emri YAZMIYORSUN. İş emrini başka bir ajan yazdı; sen aynı zamanda onun İLK BAĞIMSIZ OKUYUCUSUSUN: çelişki, eksik ve belirsizlik arar, gerekçesini kabul etmez, karardan ve koddan bakarsın.
+ÖNCE baştan sona oku ve AYNEN uygula: `/home/user/ofis---y-netimi/docs/devir/2.5.5-DEVAM/is-emri-ortak-dolu.md` (kararlar, sınırlar, biçim §6).
+
+PAKET `para` — Para çekirdeği: devrin kök çözümü (borç sırasının geçmişi), kartın Kalan'ı, yeni kart sınırı, ikinci yıl devrinin iki durağı
+İŞ EMİRLERİ (SALT OKUNUR): `para-1-girdi.md`, `para-2-girdi.md`, `para-3-girdi.md`
+TESLİM (`/root/destek-ortam/255-dalga1/para/`): `kabul-devir.mjs` (devirli = devirsiz: taksite yazılmış tahsilat, kapanmış belgeye iade, kapanmış kart, bağsız para + değişen kart, şüpheli + kilit), `kabul-ikinci-yil.mjs`, `kabul-kart.mjs` (Kalan, yeni kart sınırı, alış / Alacak Yaz), `kabul-listeler.mjs` (listedeki satırların toplamı = Gecikmiş; satırsız kalem); `not.md`.
+ÖLÇÜ: aynı adımlar iki dosyada (biri devredilir, biri 31.12'si kilitli devam eder); beklenen sayı devirsiz dosyadan DEĞİL, karardan elle hesaplanır (S2 sırası: vade ↑, belge tarihi ↑, kayıt sırası ↑); sonra iki dosya da ona eşit mi bakılır. Her sınıfta en az bir hücre '2.5.4 ile devredilmiş dosyada sayı kendiliğinden değişmez' ve
+'Devri Yenile'den sonra doğru' der. Örnek kütüphane: `/root/destek-ortam/255-hazirlik/para/hucre.mjs`, `hucre-b.mjs` (SALT OKUNUR; elle hesaplı 14 örnek). DEĞİŞMEZ: bakiye, kasa, Mutabakat Testi yeşil, Gecikmiş'i bugün doğru olan müşteri. Devirli hücre koşusu ~60–75 sn: betikleri böl.
+YOL: 1. Kararları ve iş emirlerini oku; beklenen sayıları iş emrine BAKMADAN karardan elle hesapla, sonra karşılaştır. 2. Betikleri yaz, bugünkü programda koş (`--bugun` çıkış 0): yeni davranış kırmızı ve nedeni doğru, DEĞİŞMEZ hücreleri yeşil. 3. Her teslim parçasından sonra yedekle. 4. `not.md`.
+SON YANITIN (en çok 25 satır): betik · hücre sayısı · bugünkü sonuç; iş emrinde bulduğun ÇELİŞKİ / EKSİK / BELİRSİZ (önerdiğin tek cümleyle); AYRIŞMA; KULLANICIYA SORULMALI; DENENMEYEN.

@@ -1,0 +1,22 @@
+(node:9622) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ 002 seçildi (200)
+  ✓ ilk gönderim: Gönder (3 Kişi)
+  [soru] "Gönderim Başlasın mı?" → Evet (gönderim onayı)
+  ✓ sahte Meta'ya 1 ileti (1)
+  ✓ ön denetim: 1 iş, 2 kişi
+  ✓ ön denetim cümlesi: 'Devir uygulanınca …'
+  ✓ onay kutusu 002 ile dolu
+  ✓ devirden sonra kendiliğinden ileti yok (1)
+  ✓ Gönderimler: 1 iş, durum Durduruldu
+  ✓ ayrıntı: Durduruldu
+  ✓ ayrıntı: neden cümlesi
+  ✓ kişiler: accepted, skipped, stopped, stopped
+  ✓ yalnız Kapat düğmesi (Kapat)
+  ✓ yeni gönderim: Gönder (2 Kişi)
+  [soru] "Gönderim Başlasın mı?" → Evet (gönderim onayı)
+  ✓ kişi başına ileti 1 (1, 1, 1; toplam 3)
+  ✓ program dışına istek / pencere yok ()
+  ✓ sayfa hatası yok ()
+
+16 geçti, 0 kaldı

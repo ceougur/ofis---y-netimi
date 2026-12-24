@@ -1,0 +1,93 @@
+{
+  "ad": "d4-eski3-UTC",
+  "komut": "node --test test/d4-tahsilat-formu-254.test.mjs",
+  "commit": "c836045ea579ac405fee329fdcd19b6939719204",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v4990 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-22T17:11:18.987Z",
+  "sure_sn": 2.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 16,
+    "gecen": 4,
+    "basarisiz": 12,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 12 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.4 d4 — taksit tahsilat formu: sınır tek alandan, listede neden, not yalnız avans › E1 — avans notu: 100,00 TL",
+      "konum": "test/d4-tahsilat-formu-254.test.mjs:143:5",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + \"Carinin avansı bu kartın 400,00 TL'sini kapatıyor.\" (beklenen Carinin avansı bu kartın 100,00 TL'sini kapatıyor., gelen Carinin avansı bu kartın 400,00 TL'sini kapatıyor.)"
+    },
+    {
+      "ad": "2.5.4 d4 — taksit tahsilat formu: sınır tek alandan, listede neden, not yalnız avans › E2 — avans notu: yok",
+      "konum": "test/d4-tahsilat-formu-254.test.mjs:143:5",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + \"Carinin avansı bu kartın 300,00 TL'sini kapatıyor.\" (beklenen , gelen Carinin avansı bu kartın 300,00 TL'sini kapatıyor.)"
+    },
+    {
+      "ad": "2.5.4 d4 — taksit tahsilat formu: sınır tek alandan, listede neden, not yalnız avans › E3 — avans notu: yok",
+      "konum": "test/d4-tahsilat-formu-254.test.mjs:143:5",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + \"Carinin avansı bu kartın 300,00 TL'sini kapatıyor.\" (beklenen , gelen Carinin avansı bu kartın 300,00 TL'sini kapatıyor.)"
+    },
+    {
+      "ad": "2.5.4 d4 — taksit tahsilat formu: sınır tek alandan, listede neden, not yalnız avans › E6 — avans notu: yok",
+      "konum": "test/d4-tahsilat-formu-254.test.mjs:143:5",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + \"Carinin avansı bu kartın 250,00 TL'sini kapatıyor.\" (beklenen , gelen Carinin avansı bu kartın 250,00 TL'sini kapatıyor.)"
+    },
+    {
+      "ad": "2.5.4 d4 — taksit tahsilat formu: sınır tek alandan, listede neden, not yalnız avans › E1–E4 — cümle ve listedeki neden: iade, avans ve alacak ayrı ayrı adıyla",
+      "konum": "test/d4-tahsilat-formu-254.test.mjs:149:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + '1. taksit · 01.02.2027 · kalan ₺300,00' (beklenen 1. taksit · 01.02.2027 · kalan ₺300,00 (iade / değersiz ile kapalı görünüyor), gelen 1. taksit · 01.02.2027 · kalan ₺300,00)"
+    },
+    {
+      "ad": "2.5.4 d4 — taksit tahsilat formu: sınır tek alandan, listede neden, not yalnız avans › E6 — avans yokken satırdaki neden de avans demez (kart tahsilatı iade yüzünden başka taksite kaymış görünür)",
+      "konum": "test/d4-tahsilat-formu-254.test.mjs:158:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 d4 — taksit tahsilat formu: sınır tek alandan, listede neden, not yalnız avans › E7 — listede yalnız iadenin kapattığı taksitin yanında neden yazar; sıra ve kalan aynı",
+      "konum": "test/d4-tahsilat-formu-254.test.mjs:164:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.4 d4 — taksit tahsilat formu: sınır tek alandan, listede neden, not yalnız avans › E10 / E11 — kayıttaki Taksit Planı: sıradaki 2. taksit; ₺ düğmesinin okuduğu kalan yalnız 2. ve 3. taksitte",
+      "konum": "test/d4-tahsilat-formu-254.test.mjs:171:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + 'Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ile kapalı görünüyor)' (beklenen Kalan ₺600,00 · sıradaki 2. taksit ₺300,00 (40 gün kaldı), gelen Kalan ₺600,00 · sıradaki 1. taksit ₺300,00 (iade / değersiz ile kapalı görünüyor))"
+    },
+    {
+      "ad": "2.5.4 d4 — taksit tahsilat formu: sınır tek alandan, listede neden, not yalnız avans › forCase = kart penceresi (iadeli): form alanları birebir",
+      "konum": "test/d4-tahsilat-formu-254.test.mjs:179:5",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · ... Skipped lines"
+    },
+    {
+      "ad": "2.5.4 d4 — taksit tahsilat formu: sınır tek alandan, listede neden, not yalnız avans › forCase = kart penceresi (kilitliAvans): form alanları birebir",
+      "konum": "test/d4-tahsilat-formu-254.test.mjs:179:5",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · ... Skipped lines"
+    },
+    {
+      "ad": "2.5.4 d4 — taksit tahsilat formu: sınır tek alandan, listede neden, not yalnız avans › collectLeft kartın ÜST düzeyinde (kart penceresi, kayıt, cari kartı); toplamların içinde eski ad yok; sınırı kendi kalanı olan kartta alan yok",
+      "konum": "test/d4-tahsilat-formu-254.test.mjs:186:3",
+      "hata": "Expected values to be strictly equal: · NaN !== 60000 (beklenen 60000, gelen NaN)"
+    },
+    {
+      "ad": "2.5.4 d4 — taksit tahsilat formu: sınır tek alandan, listede neden, not yalnız avans › E12–E16 — dört yoldan (kart penceresi, satırın ₺'si, kayıt, cari kartı seçicisi, zil) önerilen 600,00; 600,01 yazılmaz, 600 yazılır",
+      "konum": "test/d4-tahsilat-formu-254.test.mjs:193:3",
+      "hata": "E15 zil / Vade Takip (tutar 900 ile gelir) · '900,00' !== '600,00' (beklenen 600,00, gelen 900,00)"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-22/d4-eski3-UTC.log",
+  "klasor": "/root/destek-ortam/d4/eski",
+  "ham_cikti_sha256": "15bb83875b5bf56229a1d3974b87aff82832fead64160c3d6dfcff8913c49288",
+  "ham_cikti_bayt": 30302
+}

@@ -1,0 +1,17 @@
+Sen DestekOfis'in 2.5.5 sürümü için TASARIM NOTU yazan mühendissin. Kod yazmıyorsun; notun, 2.5.4 yayımlanınca kodu yazacak ajana gidecek.
+ÖNCE baştan sona oku ve AYNEN uygula: `/home/user/ofis---y-netimi/docs/devir/2.5.5-DEVAM/hazirlik-ortak.md` (paketler, sınırlar, kurallar, notun biçimi).
+
+PAKET: kucuk — 2.5.4'ten kalan küçük maddelerin ayıklanması ve paketlere dağıtılması
+NOTUN: `/root/destek-ortam/255-hazirlik/kucuk/tasarim.md`
+
+KAYNAK: `docs/devir/2.5.4-IS-LISTESI.md` B.2 satır 52, 54, 57, 59, 60, 61, 62, 64, 67, 71, 72, 73, 77, 79, 86, 91, 95, 96, 97, 101, 103, 104, 106, 112, 118 ve 2.5.4 planının C / H bölümleri. (Para çekirdeğinin sınıfları `para` paketinde; güvenlik maddesi 84 ve 88
+ayrı işte — onlara dokunma, yazma.)
+
+SENİN İŞİN (not biçimi bu pakette farklı; hazirlik-ortak §5 yerine bu geçer):
+1. Her maddeyi bugünkü kodda BUL (dosya:satır) ve durumunu yaz: HÂLÂ VAR / DÜZELMİŞ / GÖSTERİLEMEDİ.
+2. Her madde için: kullanıcı ne görüyor (bir cümle), etkisi (yanlış bilgi / yalnız görünüm / yalnız iç iş), en küçük değişiklik (dosya, işlev, kaç satır), hangi testlerin beklentisi değişir, süre.
+3. ÖNERİ: 2.5.5'e al / alma. ÖLÇÜT (20.11 kuralı): programı ya da kullanıcıyı etkilemeyen alınmaz; yeni özellik ve yeni uyarı önerilmez.
+4. Alınacakları ORTAK DOSYASI OLMAYAN en çok üç küçük pakete topla (ör. ekran küçükleri, WhatsApp küçükleri, Operatör Merkezi küçükleri — sonuncusu ayrı depo `/home/user/destekofis`, SALT OKUNUR) ve `go`, `fatura`, `tablo`, `para` paketleriyle çakışan dosyayı işaretle; çakışan madde o
+   pakete verilir.
+5. Her alınan madde için bir kabul cümlesi (adım → ekranda görülecek yazı / sayı).
+NOT en çok ~160 satır, tablo olarak.

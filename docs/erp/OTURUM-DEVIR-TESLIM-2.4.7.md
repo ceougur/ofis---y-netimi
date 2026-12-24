@@ -58,7 +58,7 @@
 **Dil ve iletişim**
 - Kullanıcıya giden HER şey Türkçe.
 - KISA yaz. Kullanıcı bu oturumda "kısa cevapla yoruldum" dedi. Uzun anlatım, tablo yığını, tekrar istemiyor.
-- Konuşulmuş bir şeyi yeniden iş olarak yükleme. Örnek: "portaldan görebiliyoruz" denmişken "Alper Bey'e sor"u ilk adım yazmak
+- Konuşulmuş bir şeyi yeniden iş olarak yükleme. Örnek: "portaldan görebiliyoruz" denmişken "EDM'ye sor"u ilk adım yazmak
   kullanıcıyı endişelendirdi. Önce kendi yapabileceğini, sonra gerekiyorsa kullanıcıya düşeni yaz.
 - Belirsiz ifade kullanma. Olmayan bir "lisans sözleşmesi"nden söz etmek kafa karıştırdı; doğru ad "sitedeki KVKK Aydınlatma Metni".
 
@@ -253,7 +253,7 @@ göstermeye devam eder.
   - EDM yeni bir test hesabı verdi: kullanıcı adı `destekofis`. Parola kullanıcıda, HİÇBİR dosyaya yazılmaz; programa kullanıcı girer.
   - Adresler programdakiyle AYNI: test servis `…/EFaturaEDM21ea/EFaturaEDM.svc`, test portal `…/EFaturaUI21ea`.
   - ÖNCE EDM portalına bakılır; `destekofis30` ya da uygulama adı görünüyorsa tamam.
-  - Görünmüyorsa İş Geliştirme Uzmanı Alper Demir'e BİR KEZ sorulur. Kullanıcı uyarısı: "portaldan görebiliyoruz dedik"; sormak ilk
+  - Görünmüyorsa İş Geliştirme Uzmanı'na BİR KEZ sorulur. Kullanıcı uyarısı: "portaldan görebiliyoruz dedik"; sormak ilk
     adım DEĞİL.
 - **B1. Sayaç.**
   - EDM'nin KABUL ETTİĞİ gönderimler ay × tür sayılır: e-Fatura (TEMEL/TİCARİ), e-Arşiv, e-SMM.
@@ -337,7 +337,7 @@ NS `mallory` / `nick`.
 **Google Search Console.** Alan adı mülkü doğrulandı.
 
 **E-posta.**
-- Email Routing: `destek@destekofis.net` → `bilgi.ugurcetin@gmail.com`; hedef Verified, Catch-all kapalı.
+- Email Routing: `destek@destekofis.net` → `(kullanıcının Gmail adresi)`; hedef Verified, Catch-all kapalı.
 - Gmail "Farklı gönder" destek@ (smtp.gmail.com:587 TLS; uygulama şifresi hiçbir yere yazılmadı).
 - Test postası spam'a düşmedi.
 

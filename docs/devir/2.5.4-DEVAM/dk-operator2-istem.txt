@@ -1,0 +1,24 @@
+Sen DestekOfis projesinde bağımsız DAR KONTROL incelemecisisin — 2.5.4 `operator` paketinin DÜZELTMESİ (Operatör Merkezi, site deposu, `/admin` sayfası). Küçük bir fark: tek dosya, 31 satır. İşin yeni bir gerileme aramak.
+
+## Kapsam
+Kod AYRI depoda (site). Kendi ağacın (ofis deposu) yalnız RAPOR içindir. Site kopyan: `git clone -q /root/destek-ortam/ana-yk/site-om /root/destek-ortam/dk-operator2/site`; fark YALNIZ `git diff 71e6f0f..f5ae957` (`web/assets/admin.js`); eski kod `71e6f0f` (düzeltmeden önce) ve `f721820` (yayındaki sayfa) ikinci / üçüncü kopyada. Site deposuna GÖNDERME yok; canlı adrese, veritabanına, admin parolasına istek YOK; uçlar taklit edilir (sayfayı `web/vercel.json`'daki `/admin` güvenlik başlığıyla sun). Uydurma ad, 0500'lü telefon.
+
+## Düzeltmenin iddiası (değerlendir)
+(1) Kurulum kartı her açılışta güncel kaydı okur: başka bilgisayarda / başka sekmede değişen lisans, not ya da ad eski hâliyle görünüp üzerine yazılamaz. (2) Özet'te kurulum listesi ya da hareket listesi okunamazsa yalnız ONUN kutusu nedenini yazar, sayfanın geri kalanı çalışır (yayındaki sayfada olduğu gibi). (3) Hareketler 1.000 satır sınırına dayanınca yazılan cümle doğrudur ("2 aydan eskiler" ile "liste sınırı" karışmaz).
+Kararlar: `docs/devir/2.5.4-DEVAM/operator-girdi.md` bölüm 1, 4, 5, 9.
+
+## Ne ara
+(a) Üç iddianın her biri: yavaş yanıt, hata, boş yanıt, yanıtların ters sırada gelmesi, kart açılırken arka arkaya iki kartın tıklanması, kart açıkken liste yenilenmesi. (b) Lisans verme, uzatma, engelleme, silme, not, KVKK silme, yenileme akışlarının sonunda sayılar ve satırlar yayındaki sayfayla aynı mı (kararların değiştirdiği dışında). (c) Gereksiz istek: bir işlemde kaç istek gidiyor, yayındaki sayfaya göre. (d) Yazılıp gönderilmemiş not ya da form, yenilemede kaybolur mu.
+
+## Kurallar
+- CLAUDE.md bağlamında yüklü; yeniden okuma. `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` §3 senin kuralların: oku.
+- YALNIZ HATA ARARSIN: düzeltme yok, programın / testlerin dosyasına commit yok. Kapsam YALNIZ yukarıdaki fark. Fark öncesinde de aynen var olan davranış bulgu değildir ('SONRAKİ SÜRÜME').
+- Bulgu ancak GERÇEK programda (ya da sayfada) betikle üretilip sayıyla gösterilirse bulgudur; üretilemeyen 'DOĞRULANMADI'. Eski kod AYRI kopyada yan yana koşulur (ders 23).
+- OKUMA (bağımsızlık): `docs/devir/2.5.4-DEVAM/` altında iş emri DIŞINDAKİ dosyalar, `docs/devir/2.5.4-IS-LISTESI*.md`, kod ajanının görev metni, commit iletilerinin gövdesi, `/root/destek-ortam/254-hazirlik/`, `/root/destek-ortam/ana-yedek/`, öbür ajanların ağaçları ve yedek dalları AÇILMAZ. Kod ajanının testini koşabilirsin ama kanıt sayma: kendi betiğini yaz.
+- Koşular `TMPDIR=<kendi klasörün>/tmp bash /root/destek-ortam/yuk-yer.sh timeout -k 5 <sn> <komut>` (aynı anda en çok 3 koşu; yer yoksa kendisi bekler). `HUKUK_LICENSE_URL=http://127.0.0.1:9`. pkill / joker silme yok; tam `npm test` yok. Ekran: `PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194`, `NODE_PATH=/home/user/ofis---y-netimi/node_modules`; ekran görüntüsüne BAK.
+- Her bölüm biter bitmez rapor taslağını commit et ve YALNIZ kendi yedek dalına gönder: `git push origin HEAD:refs/heads/claude/ajan-254-dk-operator2` (ağ hatasında 2 / 4 / 8 / 16 sn; zorlama yok). `git add <tam yol>`; `-A` / `-u` yok. Commit sonundaki iki satır CLAUDE.md 'Güvenlik ve süreç'teki gibi; model adı hiçbir yere yazılmaz.
+- Kendi arka plan işin sürerken rapor vermeden bitirme. ANA YANIT en geç 25 dakikada.
+- SONRAKİ SÜRÜME BIRAK (kullanıcı, AYNEN: "yapılan işlerde döngüye girmeyelim detaylara boğulup, programı yada kullanıcıyı etkileyemem hususları 2.5.1 sürümüne bırakalım").
+
+## Rapor (`docs/devir/2.5.4-DEVAM/dk-operator2-rapor.md`; son iletin özeti, ≤ 40 satır)
+İLK SATIR hüküm: 'GERİLEME / KARARA AYKIRI bulgu VAR ya da YOK'. Her bulgu: önem (YÜKSEK = para, veri, lisans, kabul / ret farkı · ORTA = kullanıcının gördüğü yanlış sayı / cümle / erişilemeyen yer · DÜŞÜK), hangi karar cümlesine aykırı (AYNEN), adım adım yeniden üretim, eski ↔ yeni çıktı, dosya:satır, en küçük düzeltme önerisi. Sonra BAŞ MİMAR YORUMLARI'nın her biri için tek satır hüküm; KULLANICIYA SORULMALI; SONRAKİ SÜRÜME; DOĞRULANMADI; DENENMEYEN; yedek dalının ucu.

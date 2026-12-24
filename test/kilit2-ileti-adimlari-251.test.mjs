@@ -35,7 +35,7 @@ describe("BM (b) — Dönem Kilidi adımları ekrandaki adlarla", () => {
     assert.deepEqual(steps, [
       `Yönetim › Sistem › Dönem Kilidi'nde ${buttonText("adm-period-clear")}'ı seçin.`,
       `Sonra ${fieldText} alanına 31.12.2026 yazıp ${buttonText("adm-period-save")}'yi seçin; kilitli dönem güncel kuralla yeniden donar.`,
-      "Dondurma bitince Ön İzleme'yi yeniden başlatın.",
+      "Dondurma bitince Ön Denetim adımında Yeniden Denetle'ye basın.",
     ]);
   });
   it("S-KD-2 (fiş yeni yıla düşecek) iletisi: kilit geriye 'Son Kapalı Gün (Dahil) … Kilitle' ile, fiş, sonra yeniden K", () => {
@@ -43,7 +43,7 @@ describe("BM (b) — Dönem Kilidi adımları ekrandaki adlarla", () => {
       `Yönetim › Sistem › Dönem Kilidi'nde ${fieldText} alanına 30.12.2026 yazıp ${buttonText("adm-period-save")}'yi seçin (kilit geriye alınır).`,
       "Yönetim › Sistem › Kural Farkı Düzeltme Fişi'nde ön izlemedeki fişi kaydedin (tarihi 31.12.2026, tutarı 3.000,00 TL).",
       `Dönem Kilidi'nde yeniden ${fieldText} alanına 31.12.2026 yazıp ${buttonText("adm-period-save")}'yi seçin.`,
-      "Dondurma bitince Ön İzleme'yi yeniden başlatın.",
+      "Dondurma bitince Ön Denetim adımında Yeniden Denetle'ye basın.",
     ]);
   });
 });
