@@ -3547,3 +3547,26 @@ Sıra: bu bölüm → elle beklenenler (model değişmeden commit) → model →
 - **KULLANICIYA SORULMALI 2 — yıl sınırındaki netleşme.** Örnek 2'nin satışı (5.000) ve alışı (8.000) 2026'da, 10.000 TL işaretli ödeme 10.01.2027'de. (A) kilitli / devredilmiş yılın netleşmesi korunur: gider 7.000, bakiye 0 (kâhin bugün böyle; karar (3)). (B) ödeme kilitli netleşmeyi de geri alır: gider 2.000, müşteri bize 5.000 borçlu. Öneri A. Ödeme devirden / kilitten önce yazılmışsa iki okumada da 2.000.
 - **DENENMEYEN:** aynı caride şüpheli kayıt + Gider Ödemesi (kâhin susar, KS35-5); devirden gelen net satırda alınan para ile Alacak Yaz karışıkken işaretsiz ödeme (susar); yeni yılda fiyatsız girişle artıya dönen ürünün değeri (İ25-7) yalnız koddan okunur, senaryosu yok.
 - **BİLİNEN SINIR:** kapalı kartın kalanı K'den önce kısmen ödenmişse yeni yılda kart satırının tutarı kalan kadardır (devirsizde ilk tutar) — açık kartlarda da böyle.
+
+## Kâhin bakımı 26 / K-D 14 (2.5.5)
+24.12.2026; kodu görmeyen ajan; TEK konu: Gider Ödemesi'nin ölçüsü (bakım 25'e verilen yorumun üç yeri geri alındı). Girdi: `docs/devir/2.5.5-DEVAM/kahin-4-girdi.md` (§1 – §4) ve `kahin-3-girdi.md`nin §6'sı.
+
+### Kural başına yorum (İ26-1 … İ26-6; önce yorum, sonra kod — ders 40; bu bölüm KODDAN ÖNCE commit'lendi)
+P = ödeme, A = borca giden kısım, K = P − A = gider.
+
+| # | Girdi (kararın sözü) | Modelde bugün (bakım 25) | Kâhin yorumu (ne değişir) | Etkilenen | Okuma |
+|---|---|---|---|---|---|
+| İ26-1 | §3 (b), S-PG-3 = A: "ödeme − ödeme tarihinde carinin açık 'ödenecek' kalemlerinin toplamı (alt sınır 0)"; S-255-37 = A | Ödeme kuyruğa konuyor, önceki günlerin netleşmesini geri alıyor, kapattığı borç A oluyor | A = min(P, ödeme gününün sonunda, bu ödeme YOKKEN net görünümde açık ödenecek kalemler; alınan para hariç). Ödeme hiçbir çifti açmaz. Denetim: açık borç + alınan para = carinin alacaklı bakiyesi | gp07 (`760`, `770.90`, `336\|D1`, `320\|T2`, `ak1`, `ak2`, `af1`, `g1`); gp14; rastgele tohumlardaki işaretli ödemeler | tek |
+| İ26-2 | §3 (b): "İade borcu, kişiden o satış için gerçekten alınmış para kadardır" | İadenin serbest bıraktığı tahsilat iade borcu; bağlı tahsilatta iadenin artanı | AYNEN; ölçü artık ödemesiz kuyruktan. Satışın tahsil edilmemiş kısmını kapatan iade bağdır, açık kalmaz | gp08 AYNEN; yeni gp16 | tek |
+| İ26-3 | §3 (c): "sıraya BAŞTAN İŞARETLENMİŞ gibi konur" | Ödeme kendi sırasında, netleşmeyi geri alarak | Ödeme kendi GÜNÜNÜN SONUNDA konur: önce açık borç, sonra o güne kadar alınmış para, artanı avans; avansı sonraki borç ve geri gelen para kapatır. K = avansın bugünkü kalanı + ödeme gününde ya da önce alınmış parayı kapatan kısım | gp07 (T2); gp08 – gp11, s228 AYNEN; yeni gp14, gp16, gp17 | tek: aynı gün başka ödeme varsa (b) "o güne kadarki bütün kayıtlarla, bu ödeme YOKKEN" dediği için o ödeme önce kapatır |
+| İ26-4 | §3 (a): "Kayıt anında … hiçbir netleşme geri alınmaz; kapattığı borç SONRADAN silinir … genel sıra kuralı (S95 dahil) işler" | Yazılmış ödeme kuyruğa girdiği anda netleşmeyi geri alıyor | Geri alma yazılmış ödemede kalır ama GÜN SONUNDA ve yalnız A'nın açık borç bulamayan kısmı için (aynı günün borcu önce kapanır) | yalnız borcu sonradan silinen / değişen ödeme; birim testi | tek |
+| İ26-5 | §4 örnek 8: "S95 = A ile §3 (b)'den ELLE sen hesapla" | S95 yalnız işaretli ödemede | Net görünümde S95 bütün paraya uygulanır: tahsilat (ya da ödeme) kendi gününde açık karşı kalem bulamadığı kısmıyla ÖNCEKİ günlerin netleşmesini geri alır ve o kalemi kapatır; karşısındaki kalem yeniden açılır (aynı gün — S97 — ve kilitli dönem hariç; paranın kapattığı kalem açılmaz). Yalnız ÖLÇÜDE uygulanır (b, c, devirle taşınan alınan para); açık kalem, gecikmiş ve Karşılığını Yaz raporları AYNEN | yeni gp15, gp15v, gp15k | S95 = A'nın TAM METNİ verilmedi; girdideki "önceki günlerin netleşmesi geri alınınca açılanlar" sözünden okundu. S95 yalnız ödemeyi kapsıyorsa örnek 8'in sonucu farklıdır (aşağıda) → raporda teyit istenir |
+| İ26-6 | §3 son satır: yıl sınırının "konusu KALKTI" | Kilitli netleşme korunur (7.000), kilitten önce yazılan ödeme 2.000 | Kilitli, devredilmiş ve ikisi de olmayan dosyada gider aynı; ödeme devirden / kilitten önce yazılmışsa da aynı | yeni gp13, gp13k, gp13v; `test_gider_kilitli_netlesme_korunur`, `test_gider_devirden_once_yazilan` | tek |
+
+Geriye tarihli ödeme (bakım 25'in 1. sorusu): okuma (A) KALIR, kod değişmez. (d) cari değişimi: A yeni caride İ26-1 ile.
+
+**Örnek 8'in elle hesabı.** 01.09 Borç Yaz 5.000 ↔ 03.09 Alacak Yaz 5.000 netleşir. 05.09 Tahsilat 50.000 açık alacağımız bulamaz; S95 = A ile 03.09'un netleşmesi geri alınır: tahsilatın 5.000'i Borç Yaz'ı kapatır, Alacak Yaz 5.000 yeniden açılır, 45.000 alınan para olarak durur.
+10.10'un sonunda açık borç 5.000 + alınan para 45.000 = alacaklı bakiye 50.000 (denetim tutar). P 8.000 → A 5.000, gider 3.000, bakiye −50.000 + 8.000 − 3.000 = −45.000 (45.000 borcumuz).
+Öbür okuma (S95 tahsilata uygulanmaz): A 0, gider 8.000, borcumuz 50.000.
+
+Sıra: bu bölüm → elle beklenenler (model değişmeden commit) → model → öz test → mutant → eski kâhin kırmızısı → fark → dizin.
