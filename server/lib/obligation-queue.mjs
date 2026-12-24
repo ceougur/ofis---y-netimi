@@ -2014,9 +2014,18 @@ function assemble(input, side, net) {
       keptCoverOriginals.get(String(planId)).add(String(invoice.originalId || ""));
     }
   }
+  // 2.5.5 (S-254-KART-KALAN = B, S-255-9 = A): kartın gününe ya da öncesine, karttan SONRA yazılmış Alacak Yaz / alış kart açılmadan netleşir (S97 = A); kart o kadar az borç taşır, son taksitleri
+  // kırpılır (EK-2B 32). Kırpılan payı kapatan o satırdır. Dönüş: kartın { alacak, alis } payı (kuruş). YALNIZ GÖSTERİM — kapama sırası, kalan, gecikmiş değişmez.
+  const lateNetting = card => {
+    const left = { alacak: 0, alis: 0 };
+    if (card.kind !== "cover" || !card.installments.some(inst => (inst.amount0 ?? inst.amount) > inst.amount)) return left;
+    for (const item of net.items) if (item.sign < 0 && item.due && item.date <= card.date && item.recorded > card.at) left[closureTypeOf(item)] += item.amount0 ?? item.amount;
+    return left;
+  };
   const installments = new Map();
   for (const card of net.cards.values()) {
     const map = new Map();
+    const late = lateNetting(card);
     for (const inst of card.installments) {
       const byAccount = inst.closures.filter(c => !c.reverse && c.mode !== "linked").reduce((sum, c) => sum + c.amount, 0);
       // collected (Ç5-B kapanış düzeltmesi, S129 = A): taksitin TAHSİL EDİLEN kısmı — kart tahsilatı (bağlı) + kart seçilmeden gelen bağsız ödemenin payı (tahsilat, evrak,
@@ -2036,7 +2045,13 @@ function assemble(input, side, net) {
       if (inClass) returned += Math.max(0, (inst.amount0 ?? inst.amount) - inst.amount);
       // S-254-KART-KALAN = B, S-255-9 = A: Alacak Yaz (nettedNote) ve alış (nettedBuy) ile kapanan pay — ne tahsilat ne iade, kartın Kalan'ından düşer (routes/plans.mjs shownTotals).
       const netted = type => inst.closures.reduce((sum, c) => (!c.reverse && closureTypeOf(c.payer) === type ? sum + c.amount : sum), 0);
-      const [nettedNote, nettedBuy] = [netted("alacak"), netted("alis")];
+      let cut = inClass ? 0 : Math.max(0, (inst.amount0 ?? inst.amount) - inst.amount);
+      const [nettedNote, nettedBuy] = ["alacak", "alis"].map(type => {
+        const share = Math.min(cut, late[type] || 0);
+        late[type] -= share;
+        cut -= share;
+        return netted(type) + share;
+      });
       // 2.5.3 P1: taksiti kapatan satış iadelerinin payı (iade kimliği → TL) — iadenin YAZILDIĞI ANDAKİ kesim kaydı bundan okunur (routes/invoices.mjs captureHeld; yalnız iade varsa alan var).
       let byNote = null;
       for (const c of inst.closures) {
