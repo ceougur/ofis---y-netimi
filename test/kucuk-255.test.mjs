@@ -1,11 +1,22 @@
 // 2.5.5 kucuk-e (docs/devir/2.5.5-DEVAM/kucuk-e-girdi.md §5): sunucu ve okuyucu hücreleri. Ekran hücreleri test/e2e/senaryo-kucuk-255.mjs'te.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { after, before, describe, test } from "node:test";
+import vm from "node:vm";
+import { periodLockedIletisi } from "../server/lib/period.mjs";
 import { kartNumaralari, kutuNumarasi, pencereNumaralari, sunucuNumarasi } from "./fixtures/numara-okuyucular.mjs";
 import { ADMIN_PASSWORD, loginAdmin, startTestServer } from "./helpers.mjs";
 
 const NOW = "2026-12-24T09:00:00Z";
 const PAROLA = "Kucuk-Paket-2026!";
+const kaynak = yol => readFileSync(new URL(`../${yol}`, import.meta.url), "utf8").replace(/\r\n/g, "\n");
+// Devir ekranının saf kısmı, kaynaktan (test/devir-d5-saf.test.mjs ile aynı düzen).
+const D5 = (() => {
+  const metin = kaynak("client/assets/hof-devir.js");
+  const kutu = { Intl, URLSearchParams };
+  vm.runInNewContext(`${metin.slice(metin.indexOf("/* D5-SAF-BASLA */"), metin.indexOf("/* D5-SAF-BITIS */"))}\nthis.D5 = D5;`, kutu);
+  return kutu.D5;
+})();
 const govde = yanit => (yanit.data && typeof yanit.data === "object" && "ok" in yanit.data && yanit.data.ok ? yanit.data.data : yanit.data);
 const must = async (ad, istek) => {
   const yanit = await istek;
@@ -197,5 +208,64 @@ describe("E5: ülke kodundan sonraki '(0)' numaraya girmez", () => {
       assert.deepEqual(kartNumaralari(yazi), [beklenen], `kart: ${yazi}`);
       assert.deepEqual(pencereNumaralari(yazi), [beklenen], `pencere: ${yazi}`);
     }
+  });
+});
+
+describe("E4, E16, E17: devir düzeltme oturumunun cümleleri", () => {
+  const BITIR = "Düzeltmeyi yapın ve Bitir'e basın; Bitir, kilidi oturumdan önceki gününe kendisi geri alır.";
+  test("E4-1, 2 kilit 31.12'deyken de oturumda 25.12'ye çekilmişken de aynı son adım; o anki kilit günü adımlarda geçmez", () => {
+    for (const lock of ["2026-12-31", "2026-12-25"]) {
+      const ileti = periodLockedIletisi({ date: "2026-12-20", lock, oturum: true });
+      assert.equal(ileti.neYapmali.length, 2);
+      assert.match(ileti.neYapmali[0], /Son Kapalı Gün \(Dahil\) alanına 19\.12\.2026 yazıp Kilitle'ye basın/);
+      assert.equal(ileti.neYapmali[1], BITIR);
+      assert.doesNotMatch(ileti.neYapmali.join(" "), /25\.12\.2026|31\.12\.2026/);
+    }
+    // Oturum dışında kilidi kullanıcı geri alır: adım aynen.
+    assert.match(periodLockedIletisi({ date: "2026-12-20", lock: "2026-12-31" }).neYapmali[1], /kilidi yeniden 31\.12\.2026 gününe almalı/);
+  });
+  test("E16 kullanıcının kendi Vazgeç'i 'Neden Duruyor' diye yazılmaz; öbür kartların başlığı aynen", () => {
+    const { iletiHtml } = D5;
+    const ileti = { baslik: "Düzeltmeden Vazgeçildi", neOldu: "Oturum kapatıldı", neden: "Vazgeçildi", seviye: "durdurur" };
+    assert.match(iletiHtml(ileti, { nedenAdi: "Açıklama" }), /<dt>Açıklama<\/dt><dd>Vazgeçildi<\/dd>/);
+    assert.doesNotMatch(iletiHtml(ileti, { nedenAdi: "Açıklama" }), /Neden Duruyor/);
+    assert.match(iletiHtml(ileti), /<dt>Neden Duruyor<\/dt>/);
+    assert.match(iletiHtml({ ...ileti, seviye: "uyarir" }), /<dt>Neden Önemli<\/dt>/);
+  });
+  test("E17 durduran neden yokken bölüm 'is-bos'; bir neden ya da özet varken değil", () => {
+    const durdurur = html => /<section class="([^"]*)" data-devir-nedenler="durdurur"/.exec(html)[1];
+    assert.equal(durdurur(D5.nedenlerHtml([], [])), "hof-devir-nedenler is-durdurur is-bos");
+    assert.equal(durdurur(D5.nedenlerHtml([{ baslik: "Neden", metin: "x" }], [])), "hof-devir-nedenler is-durdurur");
+    assert.equal(durdurur(D5.nedenlerHtml([{ kod: "on-denetim", metin: "özet" }], [])), "hof-devir-nedenler is-durdurur");
+  });
+});
+
+describe("W1, W2, W4: elle gönderilen hazır WhatsApp metinleri bakiyeye uyar", () => {
+  const { TEMPLATES, VARIABLES, render } = (() => {
+    const metin = kaynak("client/assets/hof-whatsapp.js");
+    const lira = value => `₺${new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2 }).format(value)}`;
+    const HOF = { formatMoney: lira, formatDate: iso => iso.split("-").reverse().join(".") };
+    return vm.runInNewContext(`(() => { ${metin.slice(metin.indexOf("  const money = "), metin.indexOf("  const waUrl = "))}\nreturn { TEMPLATES, VARIABLES, render }; })()`, { HOF });
+  })();
+  const yaz = (id, person) => render(TEMPLATES.find(item => item.id === id).text, { name: "Nil Er", ...person }, "Çınar Ofis");
+
+  test("W1 Gecikmiş Borç: gecikmesi olmayana gecikme cümlesi yazılmaz; olana kalem ve tutarla yazılır", () => {
+    assert.equal(yaz("overdue", { balance: 900 }), "Sayın Nil Er, Güncel borcunuz ₺900,00. Bilginize sunarız. Çınar Ofis");
+    assert.equal(yaz("overdue", { balance: 900, overdue: { count: 2, amount: 500 } }), "Sayın Nil Er, 2 kalem (₺500,00) vadesi geçmiş ödemeniz bulunmaktadır. Güncel borcunuz ₺900,00. Bilginize sunarız. Çınar Ofis");
+    assert.equal(render("{Vadesi Geçen}", { name: "x", balance: 0 }, ""), "yok", "{Vadesi Geçen} değişkeni aynen");
+  });
+  test("W2 bakiyesi sıfır ve alacaklı cari", () => {
+    assert.equal(render("Güncel {Borç Durumu} {Bakiye}.", { name: "x", balance: 0 }, ""), "Güncel bakiyeniz ₺0,00.");
+    assert.equal(render("Güncel {Borç Durumu} {Bakiye}.", { name: "x", balance: -120 }, ""), "Güncel alacağınız ₺120,00.");
+  });
+  test("W4 Ödeme Hatırlatma: teşekkür yalnız borçluya; sıradaki taksit cümlesi aynen", () => {
+    const next = { dueDate: "2027-01-15", amount: 300 };
+    assert.equal(yaz("reminder", { balance: 900, next }), "Sayın Nil Er, Çınar Ofis hesabınızda güncel borcunuz ₺900,00. Sıradaki taksit: 15.01.2027 · ₺300,00. Ödemeniz için teşekkür ederiz.");
+    assert.equal(yaz("reminder", { balance: 900 }), "Sayın Nil Er, Çınar Ofis hesabınızda güncel borcunuz ₺900,00. Ödemeniz için teşekkür ederiz.");
+    assert.equal(yaz("reminder", { balance: -1250 }), "Sayın Nil Er, Çınar Ofis hesabınızda güncel alacağınız ₺1.250,00. Bilginize sunarız.");
+    assert.equal(yaz("reminder", { balance: 0 }), "Sayın Nil Er, Çınar Ofis hesabınızda güncel bakiyeniz ₺0,00. Bilginize sunarız.");
+  });
+  test("hazır metnin iç yer tutucuları kullanıcının değişken düğmelerine eklenmez", () => {
+    assert.deepEqual([...VARIABLES], ["{Ad}", "{Bakiye}", "{Borç Durumu}", "{Sıradaki Taksit}", "{Vadesi Geçen}", "{Son Ödeme}", "{Firma}"]);
   });
 });

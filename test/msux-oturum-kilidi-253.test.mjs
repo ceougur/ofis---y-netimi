@@ -164,7 +164,7 @@ describe("MS / UX ORTA-2 — oturumun Dönem Kilidi (kâhin: aynı adımlar devi
     assert.equal(red.data.lockedUntil, K);
     assert.deepEqual(red.data.ileti.neYapmali, [
       "Düzeltme oturumunun üstündeki şeritte Dönem Kilidi'ni seçin; Son Kapalı Gün (Dahil) alanına 29.12.2026 yazıp Kilitle'ye basın (kilit yalnız bu oturumda geriye alınır).",
-      "Düzeltmeyi yapın; sonra aynı yerden kilidi yeniden 31.12.2026 gününe alın ve Bitir'e basın.",
+      "Düzeltmeyi yapın ve Bitir'e basın; Bitir, kilidi oturumdan önceki gününe kendisi geri alır.",
     ]);
     assert.deepEqual(red.data.ileti.nereye, { ekran: "Devir Düzeltme Oturumu şeridi › Dönem Kilidi", hedef: "oturum:donem-kilidi" });
     assert.match(red.data.error, /31\.12\.2026 ve öncesi kapatılmış \(kilitli\) dönemdir/);

@@ -197,7 +197,7 @@ try {
   await page.click("#hof-archive-bar [data-renew-lock]");
   await page.waitForSelector(`${TOP} [data-renew-lock-form] input[name=kilit]`);
   const durum = await text(`${TOP} [data-renew-lock-durum]`);
-  ok(durum.startsWith("Bu oturumda 31.12.2026 ve öncesi kilitli.") && durum.includes("yeniden 31.12.2026 gününe alın") && durum.includes("Çalışma yılının kilidi değişmez."), `kilit penceresi: ${durum}`);
+  ok(durum.startsWith("Bu oturumda 31.12.2026 ve öncesi kilitli.") && durum.includes("Düzeltme bitince Bitir, kilidi yeniden 31.12.2026 gününe alır.") && durum.includes("Çalışma yılının kilidi değişmez."), `kilit penceresi: ${durum}`);
   ok(sameStyle(await style(`${TOP} [data-renew-lock-save]`), await style(`${TOP} [data-renew-lock-close]`)), "ders 57: Kilitle ve Kapat aynı görünür");
   // Etkin Kural Farkı Düzeltme Fişi'nin reddi (yanıt ZORLA — ders 20): neden pencerede kalır, 'Nereye' oturumun kartını (Vazgeç, Bitir, Devri Geri Al) açar.
   const fisReddi = {

@@ -1031,6 +1031,18 @@
     else HOF.toast("Kopyalanamadı; adresi seçip elle kopyalayın.", { type: "error" });
   });
 
+  // 2.5.5 E11: Ofis Adı, Eksi Bakiye ve Ağ formunun Kaydet düğmesi, kayıtlı değer kutuya İLK kez yazılınca açılır (önce basılırsa boş / varsayılan değer
+  // kaydediliyordu). Bir kez okunduktan sonra yenileme düşerse düğme kapanmaz.
+  const savedValueRead = (form, ok) => {
+    const note = $(`${form} [data-okunan]`);
+    if (note.hidden) return;
+    if (!ok) {
+      note.textContent = "Kayıtlı değer okunamadı; sayfayı yenileyin.";
+      return;
+    }
+    note.hidden = true;
+    $(`${form}-save`).disabled = false;
+  };
   $("#adm-office").addEventListener("submit", async event => {
     event.preventDefault();
     const input = $("#adm-office-name");
@@ -1351,7 +1363,9 @@
       const policy = await HOF.api("/api/admin/negative-policy");
       // v2.0.17: Banka modülü gelene kadar yalnız Nakit Kasa denetlenir (banka/POS ayarı yok).
       $("#adm-negative-cash").value = policy.cash;
+      savedValueRead("#adm-negative", true);
     } catch (error) {
+      savedValueRead("#adm-negative", false);
       HOF.toastError(error);
     }
   }
@@ -1518,7 +1532,9 @@
   async function loadNetwork() {
     try {
       renderNetwork(await HOF.api("/api/admin/network"));
+      savedValueRead("#adm-network", true);
     } catch (error) {
+      savedValueRead("#adm-network", false);
       $("#adm-network-summary").textContent = error.message;
     }
   }
@@ -1574,7 +1590,10 @@
     try {
       const info = await HOF.api("/api/admin/system");
       const nameInput = $("#adm-office-name");
-      if (document.activeElement !== nameInput) nameInput.value = info.officeName || "";
+      // İlk okumada kutu seçiliyken de yazılır (kullanıcı yazmaya başlamadıysa); yoksa düğme boş kutuyla açılırdı.
+      const firstRead = !$("#adm-office [data-okunan]").hidden;
+      if (document.activeElement !== nameInput || (firstRead && !nameInput.value)) nameInput.value = info.officeName || "";
+      savedValueRead("#adm-office", true);
       renderAddresses(info);
       const tile = (label, value, hint = "") => `<div class="adm-card adm-tile"><span>${esc(label)}</span><strong>${esc(value)}</strong>${hint ? `<small>${esc(hint)}</small>` : ""}</div>`;
       const hours = Math.floor(info.uptimeSeconds / 3600);
@@ -1589,6 +1608,7 @@
         info.chatArchive ? tile("Mesaj arşivi", info.chatArchive.files ? `${info.chatArchive.files} dosya · ${formatSize(info.chatArchive.bytes)}` : "Henüz yok", `${info.chatArchive.days} günden eski sohbet mesajları programdan kaldırılır ve buraya ay ay metin dosyası olarak yazılır (Not Defteri ile açılır): ${info.chatArchive.dir}. Kişiler kendi yazışmalarının arşivini sohbet penceresinden de indirebilir.`) : "",
       ].join("");
     } catch (error) {
+      savedValueRead("#adm-office", false);
       target.innerHTML = `<div class="adm-card">${esc(error.message)}</div>`;
     }
   }
