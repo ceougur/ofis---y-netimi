@@ -1,20 +1,22 @@
 # mb-1 — Muhasebe kâhini bakımı 23 / K-D 11 raporu
 ANA YANIT HAZIR: 57d59a7b4 (02:29 UTC; ilk işaret 9aae24a59, 02:27 UTC). README bölünmesi ayrı commit: 00f80e535.
-SÜREN KOŞU: mutant dilimi 485: (UTC, sonra Europe/Istanbul) ve son öz test (Europe/Istanbul).
 
 ## Sonuç
 Girdinin 1.1 – 1.11 maddeleri kâhine işlendi; boş gider türü eski kararla çeliştiği için atlandı ve soruldu. 26 yeni elle senaryo ilk koşuda değişmeden geçti (elle sayılar modelden önce commit'lendi: 8a7cd681b).
-Öz test iki saat diliminde yeşil (ilk tam koşu 462 / 462; son commit'te UTC 462 / 462, Istanbul sürüyor). 32 yeni mutantın koşusu sürüyor. Tabana göre 8 eski senaryonun beklenen sayıları değişti; hepsi açıklandı, BEKLENMEYEN 0.
+Öz test iki saat diliminde yeşil (462 / 462). 32 yeni mutantın hepsi iki saat diliminde öldü. Tabana göre 8 eski senaryonun beklenen sayıları değişti; hepsi açıklandı, BEKLENMEYEN 0.
 Dört soru kullanıcıya gidiyor; kâhin o alanlarda susuyor (boş türde 770'te kalıyor).
 
 ## Kanıt (`docs/kanit/2026-12-24/mb-1-*`)
 | Koşu | Çıkış | Sayı |
 |---|---|---|
 | Öz test, ilk tam koşu (0bfe7504d), UTC / Europe/Istanbul | 0 / 0 | 462 / 462, atlanan 0 |
+| Öz test, son hâl (57d59a7b4), UTC / Europe/Istanbul | 0 / 0 | 462 / 462, atlanan 0 |
+| Mutant dilimi 485: (B230 … B23H), UTC / Europe/Istanbul | 0 / 0 | 32 / 32 öldü |
 | Eski kâhin (t255-taban modeli) × yeni testler | 1 (beklenen) | 48 test: 30 kırmızı, 18 yeşil |
 | `uret_beklenen.py --denetle` | 0 | 304 senaryo güncel |
 
 - Eski modelde `kdv_ozeti` raporunun adı yok; kırmızı bu yüzden olmasın diye eski kopyaya YALNIZ o okuma raporu eklendi (`mb-1-eski-kirmizi.sh`). Raporsuz ilk koşu 48'de 32 kırmızıydı; aradaki iki fark yalnız rapor adındandı (s230, s230d).
+- UTC mutant koşusunun kaydında commit 00f80e535 yazar; koşu sıradayken test dosyası 57d59a7b4'e geçti ve o okundu (B23E'yi öldüren test orada). Istanbul koşusu temiz commit'te (137302723).
 - B23E ilk hâliyle sağ kalıyordu (kutusuz parçanın birikime girmesi 1 kuruşluk fark); ayırt eden test eklendi, öldü.
 - B41'in çapası yeni iptal koduna taşındı, anlamı aynı, ölü. Çapa denetimi: 517 mutantta 0 kopuk. TAM mutasyon ana oturumun.
 
