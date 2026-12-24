@@ -1,5 +1,6 @@
 // 2.5.5 gunluk — KABUL (API), İKİNCİ BETİK: G1 cümlesinin verisi, G2 kendi çeki, G3 (500'e düşme, tarihle birlikte), G4 (toplu silme, iki kez girilmiş alış, yıl sonu, sonradan eklenen kalem, iskonto, düzeltilmiş hareket, eski belge, rastgele diziler), G7 köşeleri, G10-1. Beklenenler karar metninden ELLE; tutarlar TL.
-import { ac, defter, kalem, ret } from "./kabul-ortak.mjs";
+import { ac, defter, imp, kalem, ret } from "./kabul-ortak.mjs";
+const { createUser } = await imp("test/helpers.mjs");
 const BUGUN_TUTMAZ = ["N1", "N3", "N4", "H1", "H2", "L1", "L2", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "M1", "M2", "S1", "S2"];
 const D = defter(BUGUN_TUTMAZ), { hucre, bolum } = D;
 const parca = new Set((process.env.BOLUM || "").split(",").filter(Boolean)), B = (ad, fn) => (!parca.size || parca.has(ad[0]) ? bolum(ad, fn) : null);
@@ -32,6 +33,8 @@ await B("N", async tut => {
   await hucre("N5", "400 fatura, 100 serbest tahsilat: açık 300, cümle yok (DEĞİŞMEZ)", [300, null], () => ipucu(fe));
   const t = await x.cari("Tedarikçi", "supplier"), ft = await S("", 200, "purchase", t);
   await hucre("N6", "alış faturasında cümle yok (DEĞİŞMEZ)", [200, null], () => ipucu(ft));
+  // Cari yetkisi olmayan kullanıcı müşterinin borcunu buradan öğrenemez (yetkiye bakmayan kod 300 / 100 yazar).
+  await hucre("N7", "accounts.view yetkisi olmayan kullanıcıda payHint yok, açık yine 400 (DEĞİŞMEZ)", [400, null], async () => { const rol = await x.ok("rol", x.api.post("/api/admin/roles", { name: "Yalnız Fatura", permissions: ["invoices.view"] })); const u = await createUser(x.s.server, x.api, { username: "yalnizfatura", role: (rol.data || rol).id }); const d = (await u.get(`${W}/invoices/${fa}`)).data, v = d.invoice || d; return [tl(v.open), v.payHint ? [tl(v.payHint.balance), tl(v.payHint.offset)] : null]; });
 });
 
 // H) G2-7 — faturanın kendi çeki: form açıkken çekin vadesi kartından 15.12 → 30.12 yapılır; faturada yalnız not yazılır.
