@@ -209,6 +209,67 @@ for (const [ad, surum] of [["bu kodun devri", ""], ["2.5.4'ün GERÇEK koduyla d
   });
 }
 
+// Devirden ÖNCE de Değersiz yazılmış müşteri. Devir, kalanı borç sırasının bıraktığı kalemlerle taşır (Değersiz satırı en eski borçtan düşmüş olarak); kaydın kendi borcu başka olabilir. Oran farklıysa
+// yanlış sayı yerine nedeni yazılır. DERS 59: devrin kalemlerine güvenen kod → İki Kayıt 583,33 · Borç Yaz 1.180,00 · Eşit Tutar 600,00 · Silinen İlk Satır 583,33; hep susan kod → Tek Kayıt 0 · Aynı Oran 0.
+const DEVIR = "Yıl sonu devrinden önce de Değersiz Alacak yazıldığı için kalanın hangi faturadan geldiği ayrılamıyor; KDV payı yok.";
+for (const [ad, surum] of [["bu kodun devri", ""], ["2.5.4'ün GERÇEK koduyla devredilmiş dosya", ESKI]]) {
+  describe(`Değersiz KDV payı, devirden önce de Değersiz yazılmış — ${ad}`, { concurrency: false, skip: ad.startsWith("2.5.4") && !ESKI ? "v2.5.4 etiketi yok" : false }, () => {
+    it("oran farklıysa pay hesaplanmaz, nedeni yazılır; tek kayıtta ve aynı oranda pay doğrudur", { timeout: 300_000 }, async () => {
+      const yer = klasor();
+      const E = await ac("2026-11-01", { ...(surum ? { surum } : {}), yer });
+      const company = await sirket(E, "Önceki Değersiz");
+      let p = dosyasi(E, company);
+      const o = {};
+      const fatura = (C, net, kdv, vade) => p.fatura(C, GUN, { net, kdv, vade });
+      const kur = async (kim, borclar, kayitlar) => {
+        p.gun(GUN);
+        const C = await p.cari(kim);
+        await borclar(C);
+        p.gun(SUP);
+        o[kim] = { C, did: [] };
+        for (const tutar of kayitlar) o[kim].did.push(await p.supheliAl(C, tutar, SUP));
+      };
+      const iki = async C => { await fatura(C, 5000, 20, "2026-11-15"); await fatura(C, 5000, 10, "2026-11-20"); };
+      await kur("İki Kayıt", iki, [6000, 5500]);
+      await kur("Borç Yaz", async C => { await p.kayit(C, "debt", 3000, GUN, { dueDate: "2026-12-31" }); await fatura(C, 8400, 20, "2026-11-20"); }, [10080, 3000]);
+      await kur("Eşit Tutar", async C => { await fatura(C, 5500, 20, "2026-11-15"); await fatura(C, 6000, 10, "2026-11-20"); }, [6600, 6600]);
+      await kur("Aynı Oran", async C => { await fatura(C, 5000, 20, "2026-11-15"); await fatura(C, 5000, 20, "2026-11-20"); }, [6000, 6000]);
+      await kur("Tek Kayıt", iki, [11500]);
+      await kur("Silinen İlk Satır", iki, [11500]);
+      const YAZ = "2026-12-10";
+      const kutu = surum ? {} : { vatShare: true };
+      p.gun(YAZ);
+      for (const [kim, tutar] of [["İki Kayıt", 5500], ["Borç Yaz", 3000], ["Eşit Tutar", 6600], ["Aynı Oran", 6000]]) await p.degersiz(o[kim].C, o[kim].did[1], tutar, YAZ);
+      await p.degersiz(o["Tek Kayıt"].C, o["Tek Kayıt"].did[0], 6000, YAZ, kutu);
+      const { C: S, did: [s] } = o["Silinen İlk Satır"];
+      await p.degersiz(S, s, 6000, YAZ);
+      const ilk = p.satir(s);
+      await p.degersiz(S, s, 5500, YAZ, kutu);
+      await p.sil2(S, s, ilk);
+      await yilSonu(p);
+      await devret(E, company, "2026-12-31");
+      let D = E;
+      if (surum) {
+        await E.close();
+        D = await ac("2027-01-05", { yer });
+        p = dosyasi(D, company);
+      }
+      D.gun("2027-02-20");
+      const beklenen = { "İki Kayıt": [6000, 0, DEVIR], "Borç Yaz": [10080, 0, DEVIR], "Eşit Tutar": [6600, 0, DEVIR], "Aynı Oran": [6000, 100000, ""], "Tek Kayıt": [5500, 50000, ""] };
+      if (!surum) beklenen["Silinen İlk Satır"] = [6000, 0, DEVIR]; // 2.5.4'te kutu yok: silinen satırın izi dökümde kalmaz (BİLİNEN SINIR)
+      for (const [kim, [tutar, pay, neden]] of Object.entries(beklenen)) {
+        const q = await p.form(o[kim].C, o[kim].did[0], "2027-02-20", String(tutar));
+        assert.deepEqual([q.vatShareMinor, q.vatShareWhy], [pay, neden], kim);
+      }
+      await p.reddedilir(o["İki Kayıt"].C, o["İki Kayıt"].did[0], 6000, "2027-02-20", /^Yıl sonu devrinden önce de Değersiz Alacak yazıldığı için/);
+      await p.degersiz(o["İki Kayıt"].C, o["İki Kayıt"].did[0], 6000, "2027-02-20");
+      await p.degersiz(o["Tek Kayıt"].C, o["Tek Kayıt"].did[0], 5500, "2027-02-20", { vatShare: true });
+      assert.deepEqual([p.paylar(o["İki Kayıt"].did[0]).at(-1), p.paylar(o["Tek Kayıt"].did[0]).at(-1)], [0, 50000], "kutusuz yazım bugünkü gibi; kutulu 500,00");
+      await p.mutabakat("devirden önce Değersiz");
+    });
+  });
+}
+
 describe("Değersiz KDV payı — ikinci devir", { concurrency: false }, () => {
   it("2026'nın faturası 2028'de değersiz: iki arşiv, aradaki yılın iadesi düşülür", { timeout: 400_000 }, async () => {
     const D = await ac("2026-11-01");

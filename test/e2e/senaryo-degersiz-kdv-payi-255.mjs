@@ -206,6 +206,26 @@ try {
     await shot("17-serbest-meslek");
   });
 
+  await adim("18 Tarih elle yazılır: ara tarihler sorulmaz, işaret durur", async () => {
+    // Yanlış kod: "10/20/2026" tuş tuş yazılırken 0002, 0020, 0202 yılları sorulur, pay 0 döner ve kullanıcının işareti sessizce kalkar.
+    await must("defter türü", api.put(`${W}/invoices/settings`, { bookType: "balance" }));
+    await ac(karisik); // kalan 3.000, hepsi faturadan
+    await page.click(KUTU);
+    const gunler = [];
+    const izle = istek => { const gun = /write-off\?.*date=([^&]*)/.exec(istek.url())?.[1]; if (gun) gunler.push(gun); };
+    page.on("request", izle);
+    await page.focus(`${UST} [name="date"]`);
+    await page.keyboard.type("10202026", { delay: 180 });
+    await page.keyboard.press("Tab");
+    await page.waitForTimeout(1000);
+    await okundu();
+    page.off("request", izle);
+    esit([await o.deger("date"), [...new Set(gunler)]], ["2026-10-20", ["2026-10-20"]], "yalnız yazılan tarih soruldu");
+    esit(await kutu(), { isaret: true, kapali: false, yazi: "KDV payı: 500,00 TL" }, "işaret durur");
+    await shot("18-tarih");
+    await o.kapat();
+  });
+
   await adim("Mutabakat Testi", async () => {
     const sonuc = await must("mutabakat", api.get(`${W}/ledger/integrity`));
     esit([sonuc.ok, sonuc.checks.length > 10], [true, true], "yeşil");
