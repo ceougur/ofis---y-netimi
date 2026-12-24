@@ -265,3 +265,75 @@ describe(`2.5.5 — ${ESKI} ile yazılmış, kilitle kesilen bağlı tahsilat: t
       await is.kilit();
     }, { once: [[330, [510]]], sorun: /^doubtful:balance \["Açık Kalan: 120 = -180\.00/, sonra: [[330, [330]]] }), { timeout: 300_000 });
 });
+
+// S-255-33 = A (kullanıcı 24.12.2026; "FATURA NEYSE O YAZILSIN"): Dönem Kilidi yürürlükteyken seçilen faturanın kalanından fazlası ALINMAZ, 2.5.4'ün cümlesi yol gösterir. Kilitten önce yazılmış kayıt
+// (S-255-7) dokunulmadan kaydedilir, silinip geri yüklenir, ama BÜYÜTÜLEMEZ. Yanlış kod: kilitten sonra alan (nakitte 200, çekte 200) · eskisini de reddeden (dokunmadan kaydet 409) · artışı alan (900).
+describe("2.5.5 — Dönem Kilidi'nden sonra davalık müşteride faturanın kalanından fazla tahsilat alınmaz (S-255-33 = A)", () => {
+  let side;
+  let api;
+  let simdi = "2026-10-01";
+  const C = {};
+  const satir = (tutar, ek = {}) => [{ name: "Mal", qty: tutar / 10, unitPrice: 10, vatRate: 0, ...ek }];
+  const oku = async ad => {
+    const { totals } = await must("cari", api.get(`${W}/accounts/${C[ad].id}`));
+    const { records } = await must("şüpheli kayıtlar", api.get(`${W}/accounts/${C[ad].id}/doubtful`));
+    const { ok } = await must("Mutabakat Testi", api.get(`${W}/ledger/integrity`));
+    return [totals.balance, records.reduce((sum, row) => sum + (row.status === "open" ? row.remainingMinor / 100 : 0), 0), ok];
+  };
+  const tahsilat = (ad, tutar) => api.post(`${W}/accounts/${C[ad].id}/entries`, { kind: "in", amount: String(tutar), method: "cash", date: simdi, note: "ilk", invoiceId: C[ad].fatura, similarOk: true });
+  const ret = (yanit, kod, tutar) => {
+    assert.deepEqual([yanit.status, yanit.code ?? yanit.data?.code], [409, kod], JSON.stringify(yanit.data).slice(0, 300));
+    assert.match(String(yanit.error || yanit.data?.error), new RegExp(`Tutarı ${tutar} TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın\\.`));
+  };
+  before(async () => {
+    side = await boot({ now: () => new Date(`${simdi}T09:00:00Z`) });
+    api = side.api;
+    for (const ad of ["nakit", "cek", "once"]) {
+      C[ad] = { id: (await must("cari", api.post(`${W}/accounts`, { name: `Kilit ${ad}`, type: "customer", registeredOn: "2026-09-01" }))).id };
+      await must("borç", api.post(`${W}/accounts/${C[ad].id}/entries`, { kind: "debt", amount: "500", date: simdi, note: "eski borç" }));
+    }
+    simdi = "2026-10-05";
+    for (const cari of Object.values(C)) {
+      cari.fatura = (await must("fatura", api.post(`${W}/invoices`, { kind: "sale", accountId: cari.id, issueDate: simdi, lines: satir(1000), payment: { rest: "open" } }))).id;
+      const { lines } = await must("oku", api.get(`${W}/invoices/${cari.fatura}`));
+      await must("iade", api.post(`${W}/invoices`, { kind: "sale_return", accountId: cari.id, originalId: cari.fatura, issueDate: simdi, lines: satir(400, { originLineId: lines[0].id }), payment: { rest: "open" } }));
+    }
+    simdi = "2026-10-06";
+    for (const cari of Object.values(C)) await must("şüpheli", api.post(`${W}/accounts/${cari.id}/doubtful`, { amount: "500", date: simdi, reason: "lawsuit" }));
+    simdi = "2027-01-14";
+    C.once.kayit = (await must("kilitten önce 800", tahsilat("once", 800))).entry?.id;
+    C.once.kayit ||= (await must("cari", api.get(`${W}/accounts/${C.once.id}`))).entries.find(row => row.kind === "in").id;
+    simdi = "2027-01-20";
+    await must("kilit", api.put("/api/admin/period-lock", { lockedUntil: "2026-12-31", force: true }));
+  }, { timeout: 120_000 });
+  after(() => side.server.close());
+
+  it("nakit 800: alınmaz, 600 önerilir; 600 faturaya + 200 faturasız alınır", async () => {
+    ret(await tahsilat("nakit", 800), "doubtful-normal-exceeds", "600,00");
+    assert.deepEqual(await oku("nakit"), [1100, 500, true], "hiçbir şey yazılmadı");
+    await must("600 faturaya", tahsilat("nakit", 600));
+    await must("200 faturasız", api.post(`${W}/accounts/${C.nakit.id}/entries`, { kind: "in", amount: "200", method: "cash", date: simdi, similarOk: true }));
+    assert.deepEqual(await oku("nakit"), [300, 300, true]);
+  });
+
+  it("çek 800: alınmaz, 600 önerilir", async () => {
+    ret(await api.post(`${W}/cheques`, { direction: "in", instrument: "cheque", amount: "800", issueDate: simdi, dueDate: "2027-03-20", accountId: C.cek.id, serialNo: "KLT-1", invoiceId: C.cek.fatura }), "ledger-integrity", "600,00");
+    assert.deepEqual(await oku("cek"), [1100, 500, true], "hiçbir şey yazılmadı");
+  });
+
+  it("kilitten önce yazılmış 800: dokunmadan kaydedilir, silinip geri yüklenir; büyütülemez", async () => {
+    const adres = `${W}/accounts/${C.once.id}/entries/${C.once.kayit}`;
+    const govde = (tutar, note) => ({ kind: "in", amount: String(tutar), method: "cash", date: "2027-01-14", note, invoiceId: C.once.fatura, similarOk: true });
+    assert.deepEqual(await oku("once"), [300, 300, true], "kilitlenince bozulmadı");
+    await must("dokunmadan kaydet", api.put(adres, govde(800, "ilk")));
+    await must("yalnız açıklama", api.put(adres, govde(800, "açıklama")));
+    assert.deepEqual(await oku("once"), [300, 300, true]);
+    ret(await api.put(adres, govde(900, "açıklama")), "doubtful-normal-exceeds", "800,00");
+    assert.deepEqual(await oku("once"), [300, 300, true], "artış yazılmadı");
+    await must("sil", api.del(adres));
+    assert.deepEqual(await oku("once"), [1100, 500, true]);
+    const silinenler = await must("Silinenler", api.get("/api/admin/trash"));
+    await must("geri yükle", api.post("/api/admin/trash/restore", { id: silinenler[0].id }));
+    assert.deepEqual(await oku("once"), [300, 300, true], "geri yüklenince aynı");
+  });
+});

@@ -214,18 +214,21 @@ describe("2.5.5 para-1 — geçmişin dosyası", () => {
 });
 
 // 3.8 — S-255-7: kilidin kestiği bağlı tahsilat kuyrukta sıradaki borcu kapatır; 120 / 128 ayrımı da aynı kısmı şüpheliden düşer. Beklenen: [bakiye, 128]; 120 = bakiye − 128.
+// S-255-33 = A (kullanıcı 24.12.2026): bu yalnız kilitten ÖNCE yazılmış tahsilattadır; kilitten sonra yazılan, faturanın kalanını aşan tahsilat alınmaz. Alınınca Ocak ayı da kilitlenip yapılan devir duruyordu.
 describe("2.5.5 para-1 — kilidin kestiği bağlı tahsilat (S-255-7)", () => {
   const P24 = [parcaliFatura("01.10", 1000), fatura("02.10", 500), iade("05.10", 0, 400), supheli("06.10", 1100)];
   const P25 = [fatura("01.10", 500), parcaliFatura("02.10", 1000), iade("05.10", 1, 400), supheli("06.10", 500)];
+  const FAZLA = { red: "doubtful-normal-exceeds" };
   // [no, ad, adımlar, { kilit, devirli }, bakiye, 128]
   const KOSULAR = [
     ["P24", "önce tahsilat, sonra kilit", [...P24, once(faturaya("05.01", 0, 800))], {}, 300, 300],
-    ["P24", "önce kilit, sonra tahsilat", [...P24, faturaya("05.01", 0, 800)], {}, 300, 300],
+    ["P24", "önce kilit, sonra 800: 2.5.4'teki gibi alınmaz (S-255-33 = A)", [...P24, faturaya("05.01", 0, 800, FAZLA)], {}, 1100, 1100],
+    ["P24", "önce kilit, sonra 600 faturaya + 200 faturasız", [...P24, faturaya("05.01", 0, 600), tahsilat("05.01", 200)], {}, 300, 300],
     ["P24", "kilitsiz", [...P24, faturaya("05.01", 0, 800)], { kilit: false }, 300, 300],
     ["P25", "300, önce tahsilat, sonra kilit", [...P25, once(faturaya("05.01", 1, 300))], {}, 800, 500],
     ["P25", "800, önce tahsilat, sonra kilit", [...P25, once(faturaya("05.01", 1, 800))], {}, 300, 300],
     ["P25", "800, devredilir, tahsilat devirden ÖNCE", [...P25, once(faturaya("05.01", 1, 800))], { devirli: true }, 300, 300],
-    ["P25", "800, devredilir, tahsilat devirden SONRA", [...P25, faturaya("05.01", 1, 800)], { devirli: true }, 300, 300],
+    ["P25", "800, devredilir, tahsilat devirden SONRA: alınmaz (S-255-33 = A)", [...P25, faturaya("05.01", 1, 800, FAZLA)], { devirli: true }, 1100, 500],
   ];
   for (const [no, ad, adim, { kilit = true, devirli = false }, bakiye, supheli128] of KOSULAR) {
     it(`(${no}) ${ad}`, async () => {
@@ -234,6 +237,24 @@ describe("2.5.5 para-1 — kilidin kestiği bağlı tahsilat (S-255-7)", () => {
       assert.deepEqual([x.bakiye / 100, x.supheli / 100, (x.bakiye - x.supheli) / 100], [bakiye, supheli128, bakiye - supheli128], "bakiye, 128, 120");
     });
   }
+
+  it("(P24) 31 Aralık ve 31 Ocak kilitliyken 2026 devri: 800 alınmaz, 600 + 200 ile devir tamamlanır", async () => {
+    let sonuc = null;
+    await kos({
+      devirli: false, kilit: true, raporlu: false, okumalar: ["2027-01-20"], hucreler: { X: { adim: [...P24, faturaya("06.01", 0, 800, FAZLA), faturaya("06.01", 0, 600), tahsilat("06.01", 200)] } },
+      sonra: async ({ p, O, side, company, s }) => {
+        s.gun("2027-02-05");
+        await p.kilit("2027-01-31");
+        s.gun("2027-02-10");
+        await devret(side.api, company); // durursa nedeniyle hata verir
+        const { totals } = await p.ok("cari", p.api.get(p.w(`accounts/${O.X.C}`)));
+        const { records } = await p.ok("şüpheli", p.api.get(p.w(`accounts/${O.X.C}/doubtful`)));
+        const { ok } = await p.ok("Mutabakat Testi", p.api.get(p.w("ledger/integrity")));
+        sonuc = [totals.balance, records.reduce((sum, row) => sum + (row.status === "open" ? row.remainingMinor / 100 : 0), 0), ok];
+      },
+    });
+    assert.deepEqual(sonuc, [300, 300, true]);
+  });
 });
 
 // P27 / P28 — 2.5.4'ün GERÇEK koduyla devredilmiş ve Ocak'ı kilitlenmiş dosya bu kodla açılır: geçmişi yoktur, listeler o sürümdeki gibi kalır; yalnız kapatılmış kartının şüpheli payı yanlış borçta duran
