@@ -21,3 +21,9 @@ Bozuk satır kaydın tutarını da aşıyorsa (alınan 500, satır 600) ya da ta
 ## K4 — ORTA adayı (form.mjs, yeni kod, çıkış 0)
 F2: kutu işaretlenir, Tarih tuş arası 900 ms ile 20.10.2026 yazılır → 05.01, 05.10, 02.10, 20.10 soruldu; ara günler kayıttan önce → pay 0 → işaret kalktı; Kaydet: 8.000 yazıldı, vat_minor 0 (elle 1.000,00). Onayda KDV cümlesi yok. Neden: HOF.dateEntry bekleme 700 ms (hof-core.js:334) + refresh() typing=false (hof-accounts.js:1882).
 Doğru: 180 ms + doğrudan Enter; 1,5 sn yavaş ağda kutu → tutar → tarih → hemen Kaydet (500,00 / 500,00); tutar → tarih → kutu; tutar yavaş + Enter; tarihten hemen tutara; ok tuşları. Takvimden geçersiz gün seçilince kutu nedenini yazarak kapanır, geçerli güne dönünce işaretsiz açılır (önceden de böyle).
+
+## K3 (geri.mjs, yeni kod, çıkış 0)
+Hücre 4: 409, yazılan yol çalışıyor (916,67 + 537,88). Hücre 5: 500 / 500. Kutusuz silinen, kutulu silinip kutusuz yazılan, sade, kuruşlu üç satır, cari hareketi: 200. Aynı oranlı iki fatura: 409, yolu çalışıyor (toplam 1.833,33).
+G8 (DÜŞÜK): karışık oranlı fatura (%20 + %1) → 5.000 kutulu → silinir → %20'lik kalem iade → geri yükle: 409; cümle "silindikten sonra yazılan Değersiz Alacak satırında alındı" yanlış (öyle satır yok). Yeniden yazmak çalışıyor (49,50). Dört şart.
+## K5 kilit yolu
+Üç dosyada (tek ay, iki ay ileride, önceki kilit Kasım sonu) yazılan adımlar zorlamasız uygulandı: Mutabakat ok=true.
