@@ -1,0 +1,27 @@
+// P1 hedefli örnekler: elle yazılmış beklenen = "belge hiç yazılmamış"
+import { ofis, must, W, govde } from "./ortak.mjs";
+const o = await ofis("2026-12-20T09:00:00+03:00"); const t = await o.cari("Toptancı", "supplier"); let no = 0;
+const d0 = await o.urun("Dolgu", 1, 5); const st = (i, q, p) => ({ itemId: i.id, name: i.name, qty: q, unitPrice: p, vatRate: 20 });
+const alis = (l, d = o.bugun()) => must("alış", o.api.post(`${W}/invoices`, { scenario: "goods_purchase", accountId: t.id, number: `AL-${++no}`, issueDate: d, pricesIncludeVat: false, lines: l, payment: { rest: "open" } }));
+const duz = async (id, l) => must("düzenle", o.api.post(`${W}/invoices/${id}/edit`, { ...govde(await o.oku(id)), lines: l, force: true }));
+const iptal = id => must("iptal", o.api.post(`${W}/invoices/${id}/cancel`, { reason: "x", force: true }));
+const elle = (i, p) => must("elle", o.api.put(`${W}/stock/${i.id}`, { unitPrice: String(p).replace(".", ",") }));
+await alis([st(d0, 1, 6)]);
+let n = 0; const dene = async (ad, bekle, f, ilk = 100) => { const i = await o.urun(`Halı ${++n}`, 20, ilk); const iz = []; const yaz = () => iz.push(o.kart(i.id)); await f(i, yaz); const s = o.kart(i.id); const deger = (await must("s", o.api.get(`${W}/stock/${i.id}`))).value;
+  console.log(`${Math.abs(s - bekle) < 0.005 ? "TAMAM" : "FARK "} ${ad}: kart ${s} (beklenen ${bekle}) · stok değeri ${deger} · yol ${iz.join(" → ")} · geçmiş ${o.hep("SELECT old_price a,new_price b FROM stock_price_history WHERE item_id=? ORDER BY changed_at,id", i.id).map(x => `${x.a}→${x.b}`).join(", ")}`); };
+o.gun("2026-12-28");
+await dene("a) alış kartın fiyatından (100), yanlışlıkla 1.000'e düzeltildi, geri 100'e düzeltildi, sonra iptal", 100, async (i, y) => { const a = await alis([st(i, 1, 100)]); y(); await duz(a.id, [st(i, 1, 1000)]); y(); await duz(a.id, [st(i, 1, 100)]); y(); await iptal(a.id); });
+await dene("b) alış 100'den, 1.000'e, sonra 900'e düzeltildi, iptal", 100, async (i, y) => { const a = await alis([st(i, 1, 100)]); y(); await duz(a.id, [st(i, 1, 1000)]); y(); await duz(a.id, [st(i, 1, 900)]); y(); await iptal(a.id); });
+await dene("b2) aynısı, tek düzeltme (1.000), iptal", 100, async (i, y) => { const a = await alis([st(i, 1, 100)]); await duz(a.id, [st(i, 1, 1000)]); y(); await iptal(a.id); });
+await dene("c) doğru alış 100, yanlış alış 1.000, doğru alış 110'a düzeltildi, yanlış iptal", 110, async (i, y) => { const a = await alis([st(i, 1, 100)]); y(); const w = await alis([st(i, 1, 1000)]); y(); await duz(a.id, [st(i, 1, 110)]); y(); await iptal(w.id); }, 90);
+await dene("d) yanlış 1.000, kart elle 120, alış 130'a düzeltildi (kart 120 kalır), iptal", 120, async (i, y) => { const w = await alis([st(i, 1, 1000)]); await elle(i, 120); await duz(w.id, [st(i, 1, 130)]); y(); await iptal(w.id); });
+await dene("e) alış 100'den; elle 120; alış 1.000'e düzeltildi (kart 120), iptal", 120, async (i, y) => { const w = await alis([st(i, 1, 100)]); await elle(i, 120); await duz(w.id, [st(i, 1, 1000)]); y(); await iptal(w.id); });
+await dene("f) yanlış 1.000; ürün belgeden çıkarıldı, yeniden eklendi 950; iptal", 100, async (i, y) => { const w = await alis([st(i, 1, 1000), st(d0, 1, 6)]); await duz(w.id, [st(d0, 1, 6)]); y(); await duz(w.id, [st(d0, 1, 6), st(i, 1, 950)]); y(); await iptal(w.id); });
+await dene("g) yanlış 1.000; ürün çıkarıldı, 950 eklendi, 940'a düzeltildi; iptal", 100, async (i, y) => { const w = await alis([st(i, 1, 1000), st(d0, 1, 6)]); await duz(w.id, [st(d0, 1, 6)]); y(); await duz(w.id, [st(d0, 1, 6), st(i, 1, 950)]); y(); await duz(w.id, [st(d0, 1, 6), st(i, 1, 940)]); y(); await iptal(w.id); });
+await dene("h) yanlış alış başka ürünle yazıldı, halı sonradan 1.000 eklendi, 900'e düzeltildi, iptal", 100, async (i, y) => { const w = await alis([st(d0, 1, 6)]); await duz(w.id, [st(d0, 1, 6), st(i, 1, 1000)]); y(); await duz(w.id, [st(d0, 1, 6), st(i, 1, 900)]); y(); await iptal(w.id); });
+await dene("i) Stok › Giriş 100'den, sonra 1.000 giriş sil", 100, async (i, y) => { await must("g", o.api.post(`${W}/stock/${i.id}/moves`, { kind: "in", qty: "1", unitPrice: "1000", pay: "none", date: o.bugun() })); y(); const m = o.say("SELECT id FROM stock_moves WHERE item_id=? ORDER BY rowid DESC LIMIT 1", i.id).id; await must("sil", o.api.del(`${W}/stock/${i.id}/moves/${m}`)); });
+await dene("j) alıştan iade: yanlış 1.000 alış, tam alış iadesi, iade iptal, alış iptal", 100, async (i, y) => { const w = await alis([st(i, 2, 1000)]); y(); await iptal(w.id); });
+await dene("k) h'nin arasında elle fiyat: sonradan eklendi 1.000, elle 120, iptal", 120, async (i, y) => { const w = await alis([st(d0, 1, 6)]); await duz(w.id, [st(d0, 1, 6), st(i, 1, 1000)]); await elle(i, 120); y(); await iptal(w.id); });
+await dene("l) kart 0 TL, alış 1.000, iptal", 0, async (i, y) => { const w = await alis([st(i, 1, 1000)]); y(); await iptal(w.id); }, 0);
+await o.mutabakat("p1b");
+process.exit(0);

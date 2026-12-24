@@ -1,0 +1,27 @@
+09:15:31 yer ve kilit alındı · eski ea8f0bf28 · yeni 2bf8999d2 · sıra eski yeni
+09:15:32 === eski · başta yük 0.12 · GEÇERLİ
+09:17:42 eski çıkış 0 · 130 sn · bitti · yük 0.12 0.78 1.77 → 0.98 0.90 1.68 · sonda yük 0.98 0.90 1.68
+09:17:43 === yeni · başta yük 0.98 · GEÇERLİ
+09:20:09 yeni çıkış 0 · 146 sn · bitti · yük 0.98 0.90 1.68 → 1.63 1.21 1.68 · sonda yük 1.63 1.21 1.68
+ölçüm (ms; ilk / orta)            eski            yeni            fark(ilk)
+  once-cariListesi                1730 / 1730       1720 / 1720    -10 · döngü 1711 → 1697
+  devir-onIzleme                 19210 / 19210     20632 / 20632   +1422 · döngü 138 → 145
+  devir-uygula                   57872 / 57872     71500 / 71500   +13628 · döngü 566 → 571
+  devirli-acilis                  6899 / 6899       7899 / 7899    +1000 · döngü 44 → 56
+  devirli-cariListesi              922 / 650         906 / 608     -16 · döngü 640 → 600
+  devirli-cariKarti                 24 / 24           30 / 19      +6 · döngü 26 → 29
+  devirli-acikFaturalar            161 / 136         207 / 169     +46 · döngü 129 → 169
+  devirli-yaslandirma             1492 / 1433       1744 / 1349    +252 · döngü 1433 → 1341
+  devirli-takvim                  1728 / 263        1655 / 281     -73 · döngü 262 → 1257
+  devirli-nakitAkisi              2299 / 2299       2540 / 2430    +241 · döngü 2181 → 2408
+  devirli-mizanGecikmis           1147 / 1104       1141 / 1127    -6 · döngü 1144 → 1140
+  devirli-anlikDurum               709 / 55          725 / 56      +16 · döngü 55 → 56
+(a) devirden sonraki İLK Cari Listesi farkı -16 ms → TUTTU (sınır 1.000 ms)
+(b) yeni yıl dosyası 277.77 MB → 277.77 MB (%0.00) → TUTTU (sınır %10) · günlük 0 → 0
+(c) devir ön izleme + uygulama 77.1 sn → 92.1 sn
+geçmiş {'satir': 1484, 'harf': 10498539, 'okunur': 0, 'enUzun': 12647}
+devredilmemiş: eski ↔ yeni: 1484 / 1484 cari · FARK YOK
+eski: devredilmemiş ↔ devirli: 1484 / 1484 cari · kart 318 (ör. [('Müşteri 5 T11', 34885.34, 0), ('Müşteri 5 T11', 34885.34, 0), ('Müşteri 5 T11', 34885.34, 0)])
+yeni: devredilmemiş ↔ devirli: 1484 / 1484 cari · FARK YOK
+devirli: eski ↔ yeni: 1484 / 1484 cari · kart 318 (ör. [('Müşteri 5 T11', 0, 34885.34), ('Müşteri 5 T11', 0, 34885.34), ('Müşteri 5 T11', 0, 34885.34)])
+yük 0.12 0.78 1.77 → 0.98 0.90 1.68 | 0.98 0.90 1.68 → 1.63 1.21 1.68
