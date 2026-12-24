@@ -123,7 +123,7 @@ export function doubtfulRows(store, { parties = null } = {}) {
 /**
  * İkinci yükleyici: carinin kontrol hesabını alacaklandıran satırlar SQL'den (yevmiyenin kuralıyla aynı; lib/general-ledger.mjs journal):
  *   cari satırı: tahsilat ("Normal Cari Hesaba İşle" işaretli ve fatura peşini HARİÇ — karar 15.10.2026; Kapatılacak Fatura bağlısı 2.5.0 Ç5-A tur 3c'den beri dahil) ve
- *   alacak (fatura kaynaklı hariç; Değersiz Alacak satırı hedefli) · taksit tahsilatı (silinmemiş kart; kartın açılış tarihi openedOn) ·
+ *   alacak (fatura kaynaklı ve gider karşılığı — 2.5.5, S-KS35-5 = B — hariç; Değersiz Alacak satırı hedefli) · taksit tahsilatı (silinmemiş kart; kartın açılış tarihi openedOn) ·
  *   kapatılan kartın vazgeçilen kalanı (689; kapanış günü; openedOn) · kesilmiş satıştan iade ve alış faturası (ödenecek).
  */
 export function doubtfulCredits(store, parties) {
@@ -137,7 +137,7 @@ export function doubtfulCredits(store, parties) {
     `SELECT 'account:' || e.id AS key, e.account_id AS party, e.date, ${c("e.amount")} AS minor, CASE WHEN e.source = 'doubtful' THEN e.source_id ELSE '' END AS target, '' AS openedOn,
             COALESCE(e.created_at, '') AS at, e.rowid AS seq
      FROM json_each(?1) j CROSS JOIN account_entries e ON e.account_id = j.value
-     WHERE ((e.kind = 'in' AND e.doubtful_skip = 0 AND e.source <> 'invoice') OR (e.kind = 'credit' AND e.source <> 'invoice')) AND substr(e.id, 1, 6) <> 'devir-'`,
+     WHERE ((e.kind = 'in' AND e.doubtful_skip = 0 AND e.source <> 'invoice') OR (e.kind = 'credit' AND e.source NOT IN ('invoice', 'expense'))) AND substr(e.id, 1, 6) <> 'devir-'`,
   ];
   if (has("plans") && has("plan_entries")) {
     // openedOn: kartın açılış tarihi — şüpheli kaydından SONRA açılan kartın taksiti / vazgeçilen kalanı o kayıttan düşmez (doubtful-gl).

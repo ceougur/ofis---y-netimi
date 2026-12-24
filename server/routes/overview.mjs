@@ -596,6 +596,7 @@ export function registerOverviewRoutes(router, { store, auth, audit, events, dat
     id: item.id,
     entryId: item.entryId,
     ref: { type: "account", id: item.accountId, entryId: item.entryId },
+    ...(item.avans ? { avans: true } : {}), // 2.5.5: karşılığı girilmemiş ödeme (Yalnız avanslar süzgeci, Karşılığını Yaz)
     // Birleşik tur 7 (S52, S67, S69 = A): durum ve gün sayısı takvim kalemininki (calendarState) — Vade Takip tarihten yeniden türetmez (lib/finance-report.mjs dueList).
     calendar: { state: item.state, days: item.days },
   });
@@ -663,7 +664,8 @@ export function registerOverviewRoutes(router, { store, auth, audit, events, dat
     if (to && !validDate(to)) throw new HttpError(400, "Bitiş tarihi geçerli değil.");
     if (from && to && from > to) throw new HttpError(400, "Başlangıç tarihi bitiş tarihinden sonra olamaz.");
     const late = params.get("late") === "0" ? false : named.late !== false;
-    const direction = ["in", "out"].includes(text(params.get("direction"))) ? text(params.get("direction")) : "";
+    // avans (2.5.5; go-sozlesme.md §7): yalnız karşılığı girilmemiş ödemeler; şüpheli alacak kutusu ve kesilmiş ödeme listesi bu süzgeçte boştur.
+    const direction = ["in", "out", "avans"].includes(text(params.get("direction"))) ? text(params.get("direction")) : "";
     const allowed = visibleSources(user);
     const asked = text(params.get("sources")).split(",").map(item => item.trim()).filter(item => allowed.includes(item));
     const sources = new Set(asked.length ? asked : allowed);
@@ -693,7 +695,7 @@ export function registerOverviewRoutes(router, { store, auth, audit, events, dat
       if (sources.has("table")) dormant = (calendar.dormant || []).map(item => ({ party: item.person || item.caseNo || "", lastPaid: item.lastPaid, lastPaidText: item.lastPaidText, emptyMonths: item.emptyMonths, detail: tableDetail(item), ref: recordRef(item) }));
     }
     const matches = item => {
-      if (direction && item.direction !== direction) return false;
+      if (direction === "avans" ? item.avans !== true : direction && item.direction !== direction) return false;
       if (!needle) return true;
       if (foldText(`${item.party || ""} ${item.label || ""} ${item.detail || ""} ${item.accountName || ""}`).includes(needle)) return true;
       return digits.length >= 3 && String(item.phone || "").replace(/\D/g, "").includes(digits);
@@ -717,9 +719,9 @@ export function registerOverviewRoutes(router, { store, auth, audit, events, dat
     if (needle) dormant = dormant.filter(item => foldText(`${item.party} ${item.detail}`).includes(needle));
     // 2.3.0 İz 1.6 (plan §3.11b/5 "hatırlatmalar şüpheli tutarı ayrı gösterir"): vade kalemlerinin DIŞINDA, açık şüpheli alacak toplamı
     // (bütün cariler; tarih süzgecine girmez — şüpheli alacağın vadesi yoktur). Yalnız tahsil yönü; Ödenecek süzgecinde 0.
-    const doubtfulTotals = direction !== "out" && doubtfulApi()?.openByAccount ? doubtfulApi().openByAccount().totals : null;
+    const doubtfulTotals = direction !== "out" && direction !== "avans" && doubtfulApi()?.openByAccount ? doubtfulApi().openByAccount().totals : null;
     const doubtful = { amount: roundMoney((doubtfulTotals?.openMinor || 0) / 100), accountCount: doubtfulTotals?.accountCount || 0 };
-    return { ...result, preset, direction, sources: [...sources], allowed, dormant: direction === "out" ? [] : dormant, doubtful };
+    return { ...result, preset, direction, sources: [...sources], allowed, dormant: direction === "out" || direction === "avans" ? [] : dormant, doubtful };
   }
   router.get("/api/workspace/overview/vade-takip", async ({ req, res, url }) => {
     const user = requireDues(req);
@@ -748,7 +750,7 @@ export function registerOverviewRoutes(router, { store, auth, audit, events, dat
     const pdf = tablePdf({
       now: clock(),
       title: "Vade Takip",
-      subtitle: [vadeRange(data), data.direction === "in" ? "Tahsil edilecekler" : data.direction === "out" ? "Ödenecekler" : "", clipped ? "ilk 20.000 satır (tamamı Excel'de)" : ""].filter(Boolean).join(" · "),
+      subtitle: [vadeRange(data), data.direction === "in" ? "Tahsil edilecekler" : data.direction === "out" ? "Ödenecekler" : data.direction === "avans" ? "Verilen avanslar" : "", clipped ? "ilk 20.000 satır (tamamı Excel'de)" : ""].filter(Boolean).join(" · "),
       headers: ["Vade", "Durum", "Kimden / Kime", "Kaynak", "Açıklama", "Tahsil Edilecek", "Ödenecek"],
       types: ["", "", "", "", "", "money", "money"],
       rows: vadeRows({ rows: data.rows.slice(0, PDF_ROWS) }),

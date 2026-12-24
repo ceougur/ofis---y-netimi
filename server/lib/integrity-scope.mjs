@@ -59,7 +59,7 @@ const LOCK_FIELDS = {
   // 2.5.0 Ç5-A tur 1f (§16): transfer_id (cash_transfer_lock), source / source_id / doubtful_skip (account_source_lock), reason (stock_reason_lock),
   // cheque_id / opening (plan_entries_bond_lock), gl_json / try_withheld / try_stoppage (invoices_gl_lock).
   cash_entries: { date: row => row.date, fields: ["kind", "amount", "date", "method", "fin_ref", "event_id", "tax_json", "is_opening", "transfer_id"] },
-  account_entries: { date: row => row.date, fields: ["account_id", "kind", "amount", "date", "method", "fin_ref", "event_id", "fx_currency", "fx_minor", "fx_rate_e6", "fx_source", "is_opening", "source", "source_id", "doubtful_skip"] },
+  account_entries: { date: row => row.date, fields: ["account_id", "kind", "amount", "date", "method", "fin_ref", "event_id", "fx_currency", "fx_minor", "fx_rate_e6", "fx_source", "is_opening", "source", "source_id", "doubtful_skip", "gl_reason", "expense_open_minor"] },
   stock_moves: { date: row => row.date, fields: ["item_id", "kind", "qty", "amount", "date", "pay", "method", "account_id", "fin_ref", "event_id", "unit_price", "is_opening", "reason"] },
   plan_entries: { date: row => row.date, fields: ["plan_id", "kind", "amount", "date", "method", "fin_ref", "event_id", "cheque_id", "opening"] },
   cheque_events: { date: row => row.date, fields: ["cheque_id", "kind", "amount", "date", "method", "fin_ref", "event_id"] },
@@ -69,8 +69,9 @@ const LOCK_FIELDS = {
   fin_events: { date: row => row.date, fields: ["type", "date", "reversal_of", "bank_ref", "counter_ref", "amount_minor", "try_minor"] },
 };
 // Cari satırının kaynakları: '' (elle), fatura, çek/senet, stok, banka (POS kesintisi, Aşama 10). Kaynaklı satır kaynağına bağlıdır.
-const ENTRY_SOURCES = new Set(["", "invoice", "cheque", "stock", "bank"]);
-const LINKED_SOURCES = new Set(["invoice", "cheque", "stock"]);
+// 2.5.5: gider karşılığı ('expense'; source_id = ödemenin kimliği) — cari alanında kalır (para satırı değil); tanınmasa her Gider Ödemesi tam denetime düşerdi.
+const ENTRY_SOURCES = new Set(["", "invoice", "cheque", "stock", "bank", "expense"]);
+const LINKED_SOURCES = new Set(["invoice", "cheque", "stock", "expense"]);
 // Kimliği değişen satır (UPDATE … SET id): bağlı satırlar (cari, kart, ürün, kilit izi) yetim kalır; bu yol modellemez (gözden geçirme D8).
 const day = value => String(value || "").slice(0, 10);
 // Satırın yevmiye para hesabı (lib/general-ledger.mjs moneyAccount ile aynı kural; hesaba bağlı satırda hesabın türü bilinmez: "*").

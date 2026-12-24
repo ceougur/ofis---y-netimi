@@ -51,7 +51,7 @@ describe("2.5.5 go — hatırlatma ve ekstre iletisi", () => {
     const admin = { id: "", role: "admin", permissions: [] };
     for (const [key, sayilar] of Object.entries(beklenen)) {
       esit(alanlar((await oh.kart(c[key])).totals), sayilar, key);
-      esit(alanlar(oh.ctx.app.context.accounts.waFacts(c[key].id, admin).totals), sayilar, `${key} waFacts`);
+      esit(alanlar(oh.ctx.server.app.context.accounts.waFacts(c[key].id, admin).totals), sayilar, `${key} waFacts`);
     }
     const vade = await oh.must("Vade Takip", oh.ctx.api.get("/api/workspace/overview/vade-takip?preset=open"));
     esit(vade.rows.filter(row => row.ref?.id === c.cek.id).map(row => [row.label, row.avans, row.amount]), [[AVANS, true, 9000]]);

@@ -143,6 +143,12 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
           }
         }
       }
+      // 2.5.5 (S-PG-1, S-MMI-2): gider türü / Alacak Yaz nedeni (gl_reason, göç 69) — aynı kalıp: yalnız dolu satırlar, AYNI süzgeçle ayrı küçük sorgu (kısmi dizin idx_account_entries_gl_reason;
+      // süzgeçliyken satırın kimliği seçer).
+      if (hasColumn("account_entries", "gl_reason") && out.accountEntries.length) {
+        const reasons = new Map(all(`SELECT e.id, e.gl_reason AS glReason FROM account_entries e WHERE ${X}e.gl_reason <> ''${where("e", entryKeys, "AND")}`, wanted(set?.parties, set?.entries, set?.cheques)).map(row => [row.id, row.glReason]));
+        if (reasons.size) for (const row of out.accountEntries) if (reasons.has(row.id)) row.glReason = reasons.get(row.id);
+      }
       // 2.5.2 D4a TUR 2 — AÇIK KALEM 519 (tasarım §3.5 madde 2, kitap N-10; d4a2-tasarim.md §1): yıl sonu devrinin yazdığı cari satırı (devir_run dolu — göç 56; net / toplam satırı,
       // açık kalem, ödeme rolündeki açık kalem — BM-6) GELİR / GİDER DEĞİLDİR: türetmeye AÇILIŞ işaretiyle girer (B CH / A 519 ya da B 519 / A CH, açılış sınıfı). Ödeme rolündeki kalem
       // (Tahsilat / Ödeme satırı — kuyruğun sırası için) defterde aynı yönlü açılış satırıdır (Kasa / banka hareketi değildir). Devirsiz dosyada devir satırı yok → dal girilmez.
