@@ -1,0 +1,5 @@
+import { readFileSync } from "node:fs"; const o = f => JSON.parse(readFileSync(f)); let t = 0, ayni = 0;
+for (const a of process.argv.slice(2)) { const [i, d, e] = ["ni", "nd", "od"].map(t => o(`p7-${a}-${t}.json`)); const f = [];
+ for (const k of Object.keys(i.sonra)) { if (!d.sonra[k]) continue; const no = k.split("/")[0]; if (i.iz[no].some(([y], q) => (y === "tamam") !== (d.iz[no][q][0] === "tamam"))) continue; t += 1; const kod = x => x.split(" ").slice(0, 4).join(" "); const [x, y] = [i.sonra[k], d.sonra[k]]; const fr = x.L.map((l, q) => [l, y.L[q], e.sonra[k]?.L[q]]).filter(([p, q]) => kod(p) !== kod(q || "") || (p.includes("→ 200") && p !== q)); if (fr.length || x.gorunen !== y.gorunen) f.push([k, x.gorunen, y.gorunen, fr]); else ayni += 1; }
+ console.log(`== ${a}: ayrışan kart ${f.length}`); for (const [k, x, y, fr] of f.slice(0, 8)) { console.log(`  ${k} görünen/kendi: ikiz ${x} | devirli ${y}`); for (const [p, q, r] of fr.slice(0, 4)) console.log(`     ikiz    ${p}\n     devirli ${q}\n     eski    ${r}`); } }
+console.log("kart", t, "aynı", ayni);
