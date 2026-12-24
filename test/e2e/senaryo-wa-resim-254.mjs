@@ -573,12 +573,12 @@ try {
     await sayfa.click(kutuKart(R2.ad));
     await hazirla();
     es(await isaretli(), [], "hiçbir alan kendiliğinden işaretli değil");
-    es(await sayfa.$$eval(`${PEN} [data-share-fields] label`, l => l.map(d => `${d.querySelector("b").textContent}=${d.querySelector("span").textContent}`)), ["DOSYA NO=2026/1", "EMLAK TİPİ=Satılık Daire", "ODA=3+1", "FİYAT=4.750.000,00", "DEPOZİTO=25000", "EV SAHİBİ=Örnek Kişi (eşi 0500 777 88 99)", "TELEFON=0500 111 22 33 - 0500 444 55 66", "AÇIKLAMA=Randevu 09:00, yedek +49 1512 3456789", "BALKON=—"], "alan listesi kartın sırasıyla; boş alan '—'");
+    es(await sayfa.$$eval(`${PEN} [data-share-fields] label`, l => l.map(d => `${d.querySelector("b").textContent}=${d.querySelector("span").textContent}`)), ["DOSYA NO=2026/1", "EMLAK TİPİ=Satılık Daire", "ODA=3+1", "FİYAT=4.750.000,00", "DEPOZİTO=25.000,00", "EV SAHİBİ=Örnek Kişi (eşi 0500 777 88 99)", "TELEFON=0500 111 22 33 - 0500 444 55 66", "AÇIKLAMA=Randevu 09:00, yedek +49 1512 3456789", "BALKON=—"], "alan listesi kartın sırasıyla; boş alan '—'");
     es(await sayfa.textContent('.dynamic-table tbody tr:has-text("2026/1") td:nth-child(4)'), "4.750.000,00", "tablodaki fiyat aynı yazı");
     for (const ad of ["DEPOZİTO", "BALKON", "FİYAT", "ODA"]) await isaretle(ad);
     const cizilen = await sayfa.evaluate(() => window.sonYazilar);
     const satirlar = [...new Set(cizilen.map(c => c.y))].sort((a, b) => a - b).map(y => cizilen.filter(c => c.y === y).sort((a, b) => a.x - b.x).map(c => c.t).join(": "));
-    es(satirlar, ["ODA: 3+1", "FİYAT: 4.750.000,00", "DEPOZİTO: 25000"], "görselde üç satır, kart sırasıyla; boş BALKON yazılmaz, kart başlığı yok");
+    es(satirlar, ["ODA: 3+1", "FİYAT: 4.750.000,00", "DEPOZİTO: 25.000,00"], "görselde üç satır, kart sırasıyla; boş BALKON yazılmaz, kart başlığı yok");
     await goruntu("bilgili");
     await kopyala();
     const y = await yapistir(sohbetim);
@@ -595,7 +595,7 @@ try {
     await sayfa.click(kutuKart("b-resim-1.png"));
     await hazirla();
     es(await isaretli(), ["ODA", "FİYAT", "DEPOZİTO"], "başka kartta aynı üç işaret");
-    es(await sayfa.evaluate(() => window.sonYazilar.map(c => c.t).filter(t => /\d/.test(t)).sort()), ["18000", "2+0", "3.200.000,00"].sort(), "başka kartın kendi değerleri");
+    es(await sayfa.evaluate(() => window.sonYazilar.map(c => c.t).filter(t => /\d/.test(t)).sort()), ["18.000,00", "2+0", "3.200.000,00"].sort(), "başka kartın kendi değerleri");
     await kapat();
     await sekme("Kiralık");
     await kart(K, 1);
@@ -652,7 +652,7 @@ try {
     const adlar = await sayfa.$$eval(`${PEN} [data-share-fields] b`, l => l.map(d => d.textContent));
     ok(adlar.includes("KAT") && !adlar.includes("EMLAK TİPİ"), `KAT listede ve işaretsiz, silinen sütun yok: ${adlar}`);
     const yazilar = await sayfa.evaluate(() => window.sonYazilar.map(c => c.t));
-    ok(["4+1", "Satış Fiyatı", "4.750.000,00", "25000"].every(t => yazilar.includes(t)) && !yazilar.includes("3+1"), `görselde yeni değerler: ${yazilar}`);
+    ok(["4+1", "Satış Fiyatı", "4.750.000,00", "25.000,00"].every(t => yazilar.includes(t)) && !yazilar.includes("3+1"), `görselde yeni değerler: ${yazilar}`);
     await kapat();
   });
 
