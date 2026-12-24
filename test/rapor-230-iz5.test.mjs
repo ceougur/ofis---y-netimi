@@ -3,7 +3,7 @@
 //       bank.view yeter (kullanıcı yalnız gördüğü satırları indirir).
 //   5.2 "Tüm Zamanlar": ekran/PDF/Excel başlığında "1976" ve "19xx" geçmez (her rapor); dönem metni "Tüm Zamanlar"; POS Ödeme Takvimi boşken ipucu + bağ.
 //   5.3 POS Satış Raporu / POS Komisyon Raporu (plan §8.10; müşteri "provizyon kesintisi"): kip ve vergi ayrımı, iade ayrı satır, her süzgeç, TOPLAM, PDF/Excel.
-//   5.4 Rapor Merkezi grup sırası: Cari · Kasa · Stok · Fatura · Çek / Senet · Taksit · Banka · Ana Defter · Kayıtlar · Ofis.
+//   5.4 Rapor Merkezi grup sırası: Cari · Kasa · Stok · Fatura · Çek / Senet · Taksit · Banka · Mali Tablolar · Ana Defter · Kayıtlar · Ofis.
 // Beklenen sayılar testin kendi defterinden (POS kuralı: BSMV Dahil → kesinti = brüt × oran; BSMV = kesinti − kesinti / 1,05; komisyon = kesinti − BSMV;
 // net = brüt − kesinti; İade Edilmez → iadede komisyon 0) — programın kodu çağrılmadan (ders 5). Sahte saat (ders 13).
 import assert from "node:assert/strict";
@@ -13,7 +13,7 @@ import { apiOf, pdfText, xlsxSheets } from "./banka-210-ortak.mjs";
 import { BANK, TODAY, acceptanceBase, bootBank, kurus, must, openPos, posInvoice, ziraatPos } from "./banka-220-pos-ortak.mjs";
 
 const RC = "/api/workspace/report-center";
-const GROUP_ORDER = ["Cari", "Kasa", "Stok", "Fatura", "Çek / Senet", "Taksit", "Banka", "Ana Defter", "Kayıtlar", "Ofis"];
+const GROUP_ORDER = ["Cari", "Kasa", "Stok", "Fatura", "Çek / Senet", "Taksit", "Banka", "Mali Tablolar", "Ana Defter", "Kayıtlar", "Ofis"];
 const moneyOf = cell => {
   const match = /^(-|−)?((?:\d{1,3}(?:\.\d{3})*|\d+)),(\d{2}) TL$/.exec(String(cell ?? "").trim());
   return match ? Math.round(Number(`${match[2].replace(/\./g, "")}.${match[3]}`) * 100) * (match[1] ? -1 : 1) : null;
@@ -111,7 +111,7 @@ describe("2.3.0 İz 5 — Hareketler PDF/Excel, Tüm Zamanlar, POS Satış / Kom
     });
   }
 
-  it("5.4 katalog grup sırası: Cari · Kasa · Stok · Fatura · Çek / Senet · Taksit · Banka · Ana Defter · Kayıtlar · Ofis (tanım sırasından bağımsız)", async () => {
+  it("5.4 katalog grup sırası: Cari · Kasa · Stok · Fatura · Çek / Senet · Taksit · Banka · Mali Tablolar · Ana Defter · Kayıtlar · Ofis (tanım sırasından bağımsız)", async () => {
     const catalog = await must("katalog", api.get(RC));
     const groups = [...new Set(catalog.reports.map(report => report.group))];
     assert.deepEqual(groups, GROUP_ORDER.filter(name => groups.includes(name)), `grup sırası: ${groups.join(" · ")}`);
@@ -282,6 +282,11 @@ describe("2.3.0 İz 5 — Hareketler PDF/Excel, Tüm Zamanlar, POS Satış / Kom
     for (const report of catalog.reports) {
       const query = { ...all, ...(report.accountRequired ? { account: base.abc.id } : {}) };
       const res = await api.get(`${RC}/${report.id}?${qs(query)}`);
+      // 2.5.5 (S208 = B): Gelir Tablosu tek mali yıl içindedir; iki yıla taşan aralık reddedilir.
+      if (report.id === "gelir-tablosu") {
+        assert.deepEqual([res.status, res.data.code], [400, "gelir-tablosu-tek-yil"]);
+        continue;
+      }
       assert.equal(res.status, 200, `${report.id}: ${res.status} ${JSON.stringify(res.data).slice(0, 200)}`);
       const head = `${res.data.title} ${res.data.subtitle}`;
       assert.ok(!/\b19\d\d\b/.test(head), `${report.id}: başlıkta 19xx (${head})`);

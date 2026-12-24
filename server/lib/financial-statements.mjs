@@ -928,6 +928,15 @@ export function balanceSheetOf({ store, ledger, date }) {
   return balanceSheet({ entries, valuation, date, bookType: bookTypeOf(store), closedOn: closingDayOf(store, date), ruleDiff, reconciliation: checked.reconciliation, partyNames, frozen, correction });
 }
 
+/** Gelir Tablosu sütunları: columns [{ from, to }] → aynı sırada incomeStatementOf sonuçları. */
+export function incomeColumnsOf({ store, ledger, columns }) {
+  return columns.map(({ from, to }) => incomeStatementOf({ store, ledger, from, to }));
+}
+/** Bilanço sütunları: columns [{ date }] → aynı sırada balanceSheetOf sonuçları. */
+export function balanceColumnsOf({ store, ledger, columns }) {
+  return columns.map(({ date }) => balanceSheetOf({ store, ledger, date }));
+}
+
 /** Değerleme okuma ucu (D3 / D4 / sürücü): t günü sonu, ürün ayrıntısıyla; önceki yıl sonunun toplamları (DBS). */
 export function stockValuationOf({ store, date }) {
   if (!isDay(date)) throw Object.assign(new Error("Geçerli bir tarih seçin."), { status: 400, code: "degerleme-tarih" });

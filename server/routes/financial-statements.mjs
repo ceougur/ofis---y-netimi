@@ -8,7 +8,8 @@ import { Worker } from "node:worker_threads";
 import { HttpError, ok, text } from "../lib/http.mjs";
 import { systemClock } from "../lib/clock.mjs";
 import { presetRange } from "../lib/finance-report.mjs";
-import { balanceSheetOf, incomeStatementOf, stockValuationOf } from "../lib/financial-statements.mjs";
+import { accountLedgerOf } from "../lib/account-ledger.mjs";
+import { balanceColumnsOf, balanceSheetOf, incomeColumnsOf, incomeStatementOf, stockValuationOf } from "../lib/financial-statements.mjs";
 
 const BASE = "/api/workspace/financial-statements";
 const ENTRY = new URL("../lib/financial-statements-worker.mjs", import.meta.url);
@@ -54,12 +55,15 @@ export function registerFinancialStatementRoutes(router, { store, auth, ledger, 
     return counters ? JSON.stringify([counters.version, counters.total, today(), period?.lockedUntil?.() || "", job]) : "";
   };
   const asHttp = error => (error instanceof HttpError ? error : error?.status && error.status < 500 ? new HttpError(error.status, error.message, { code: error.code }) : error);
-  const inline = job =>
-    job.kind === "valuation"
-      ? stockValuationOf({ store, date: job.date })
-      : job.kind === "balance"
-        ? balanceSheetOf({ store, ledger: ledger(), date: job.date })
-        : incomeStatementOf({ store, ledger: ledger(), from: job.from, to: job.to });
+  // İş türleri (iş parçacığı da aynısını bilir: lib/financial-statements-worker.mjs).
+  const inline = job => {
+    if (job.kind === "valuation") return stockValuationOf({ store, date: job.date });
+    if (job.kind === "balance") return balanceSheetOf({ store, ledger: ledger(), date: job.date });
+    if (job.kind === "balance-columns") return balanceColumnsOf({ store, ledger: ledger(), columns: job.columns });
+    if (job.kind === "income-columns") return incomeColumnsOf({ store, ledger: ledger(), columns: job.columns });
+    if (job.kind === "account-ledger") return accountLedgerOf({ store, ledger: ledger(), hesap: job.hesap, cari: job.cari, from: job.from, to: job.to });
+    return incomeStatementOf({ store, ledger: ledger(), from: job.from, to: job.to });
+  };
   async function compute(job) {
     const key = keyOf(job);
     if (key && cache.has(key)) return cache.get(key);
