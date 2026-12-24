@@ -40,7 +40,9 @@ const STOCK_RETURNS = new Set(["return", "preturn"]);
 // Birleşik tur 8 (S151 = B, S158 = A): kartın göstergesinde TAHSİLAT sayılmayan bağsız kapatıcılar — faturasız stok iadesi ve Değersiz Alacak satırı (yalnız gösterim).
 const isReturnPayer = payer => Boolean(payer?.line) && ((payer.line.origin === "stock" && STOCK_RETURNS.has(payer.line.stockReason)) || payer.line.origin === "doubtful");
 // Taksiti kapatanın türü (lib/devir/history.mjs CLOSURE_KINDS): iki yükümlülüğün netleşmesi (alış, Alacak Yaz) ne tahsilat ne iadedir. devirKapanis: devrin açılış ödemesinin türü yazılı parçası (withDevir).
-const closureTypeOf = payer => payer?.devirKapanis || (payer?.due ? (payer.kind === "invoice" ? "alis" : "alacak") : isReturnPayer(payer) ? "iade" : "tahsilat");
+const closureTypeOf = payer => payer?.devirKapanis || (payer?.due ? (isCreditNote(payer) ? "alacak" : "alis") : isReturnPayer(payer) ? "iade" : "tahsilat");
+// Alacak Yaz satırı; devirle gelen alacak kaleminde kalemin türü (lib/devir/plan.mjs itemText "Devir: Alacak Yaz (…)"). Öbür yükümlülükler alıştır (fatura, alış kartı, faturasız alış).
+const isCreditNote = ({ line }) => line?.origin === "account" && line.kind === "credit" && (!DEVIR_ITEM_LINE.test(String(line.id)) || String(line.note || "").startsWith("Devir: Alacak Yaz ("));
 const EPS = 0; // kuruşla çalışılır
 
 /** Denetim izinden kilit geçmişi: [{ at, value }] (yazım sırasıyla). rows: audit_events (ledger.period.locked / unlocked) { at, payload }. */
@@ -2032,6 +2034,9 @@ function assemble(input, side, net) {
       const collected = inst.closures.filter(c => !c.reverse && typeOf(c.payer) === "tahsilat").reduce((sum, c) => sum + c.amount, 0);
       let returned = inst.closures.filter(c => !c.reverse && typeOf(c.payer) === "iade").reduce((sum, c) => sum + c.amount, 0);
       if (inClass) returned += Math.max(0, (inst.amount0 ?? inst.amount) - inst.amount);
+      // S-254-KART-KALAN = B, S-255-9 = A: Alacak Yaz (nettedNote) ve alış (nettedBuy) ile kapanan pay — ne tahsilat ne iade, kartın Kalan'ından düşer (routes/plans.mjs shownTotals).
+      const netted = type => inst.closures.reduce((sum, c) => (!c.reverse && closureTypeOf(c.payer) === type ? sum + c.amount : sum), 0);
+      const [nettedNote, nettedBuy] = [netted("alacak"), netted("alis")];
       // 2.5.3 P1: taksiti kapatan satış iadelerinin payı (iade kimliği → TL) — iadenin YAZILDIĞI ANDAKİ kesim kaydı bundan okunur (routes/invoices.mjs captureHeld; yalnız iade varsa alan var).
       let byNote = null;
       for (const c of inst.closures) {
@@ -2040,7 +2045,7 @@ function assemble(input, side, net) {
         (byNote ||= {})[id] = (byNote[id] || 0) + c.amount;
       }
       if (byNote) for (const id of Object.keys(byNote)) byNote[id] = tl(byNote[id]);
-      map.set(inst.itemId || "rest", { remaining: tl(inst.left), doubtful: tl(held.get(inst.key) || 0), paid: tl(inst.amount - inst.left), collected: tl(collected), returned: tl(returned), byAccount: tl(byAccount), amount: tl(inst.amount), vade: inst.vade, seq: inst.seq || 0, ...(byNote ? { byNote } : {}) });
+      map.set(inst.itemId || "rest", { remaining: tl(inst.left), doubtful: tl(held.get(inst.key) || 0), paid: tl(inst.amount - inst.left), collected: tl(collected), returned: tl(returned), byAccount: tl(byAccount), amount: tl(inst.amount), vade: inst.vade, seq: inst.seq || 0, ...(byNote ? { byNote } : {}), ...(nettedNote > 0 ? { nettedNote: tl(nettedNote) } : {}), ...(nettedBuy > 0 ? { nettedBuy: tl(nettedBuy) } : {}) });
     }
     // Ç5-B tur 2a (O-3, S91 = A): kartın "Taksit İadesi" kalemi (iadeler tahsilatı aşınca; kartın borcudur) — takvim / zil / Vade Takip / nakit akışı kalemi (routes/plans.mjs).
     // 2.5.3 P1c — KS42-1 = A (S129 = A, S50; kâhin k43-01 N2 / k43-02 A2): sınıftaki kartın içine aldığı asıl faturayı DOĞRUDAN kapatan bağsız PARA (kart seçilmeden alınan tahsilat — kartın
