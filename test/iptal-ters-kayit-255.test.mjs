@@ -30,6 +30,8 @@ async function saglam(D, ad) {
   await D.mutabakat(ad);
   const { reconciliation } = await D.oku("ledger");
   assert.equal(reconciliation.ok, true, `${ad}: Defter Mutabakatı ${JSON.stringify(reconciliation).slice(0, 500)}`);
+  // Yazım hızlı kapıda kalır: dokunulan belgenin iki maddesi birlikte okunur, "bulgu" ile bütün defterin denetimine düşülmez (iş emri §11).
+  assert.equal(D.app.integrity.stats().tally.bulgu || 0, 0, `${ad}: hızlı kapı ${JSON.stringify(D.app.integrity.stats().tally)}`);
   const entries = D.app.ledger.build();
   const byId = new Map(entries.map(entry => [entry.id, entry]));
   const tersler = entries.filter(entry => entry.id.startsWith("invoice-cancel:"));

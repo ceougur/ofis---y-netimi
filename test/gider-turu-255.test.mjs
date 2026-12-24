@@ -78,6 +78,19 @@ describe("Gider türü: Finansman Gideri ve Sınıflandırılmamış (S-MMI-4)",
     await D.mutabakat("dokunmadan");
   });
 
+  it("sunucunun kayıtlı kalemden yazdığı belge (taslağın kaydı, tekrarlanan fatura): eski 770'li kalem 770'te, 770.90'lı kalem 770.90'da kalır", async () => {
+    const D = await ac("2026-02-12");
+    const S = await D.cari("Satıcı", "supplier");
+    const satirlar = [kalem("Eski", 90, { expenseCode: "other" }), kalem("Türsüz", 30)];
+    const taslak = await D.fatura(S, "2026-02-12", { kind: "purchase", scenario: "expense_purchase", status: "draft", lines: satirlar });
+    // 2.5.3 ve öncesinde yazılabilmiş eski kalem: türü boş, hesabı 770.
+    D.app.db.prepare("UPDATE invoice_lines SET expense_code = '' WHERE invoice_id = ? AND name = 'Eski'").run(taslak);
+    await D.yaz("taslağı kaydet", `invoices/${taslak}/issue`, { force: true });
+    assert.deepEqual(D.satirlar("SELECT name, expense_code AS kod, gl_account AS hesap FROM invoice_lines WHERE invoice_id = ? ORDER BY seq", taslak).map(row => ({ ...row })), [{ name: "Eski", kod: "other", hesap: "770" }, { name: "Türsüz", kod: "", hesap: "770.90" }]);
+    assert.deepEqual(madde(D, `invoice:${taslak}`).filter(line => /^7/.test(line)), ["770 B 90", "770.90 B 30"]);
+    await D.mutabakat("taslak");
+  });
+
   it("Gider Ödemesi: Finansman Gideri seçilir → 780, alt hesap yok; Gider Raporu'nda aynı adla", async () => {
     const D = await ac("2026-02-12");
     const S = await D.cari("Leasing Şirketi", "supplier");
