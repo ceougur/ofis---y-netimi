@@ -252,3 +252,5 @@ t255-kucuk 4794e10e1
 t255-iskelet d0d66d622
 # t255-onizle: onizle paketi + çağrı satırı (dal claude/ajan-255-onizle-ana); dar kontrolü t255-taban..t255-onizle farkına — YEREL etiket, 24.12.2026
 t255-onizle 3b3d29103
+# t255-zemin: 2.5.5 ortak zemininin program kısmı (Z1–Z5: göç 69, Devri Yenile kapısı, hesap adları, Gelir Tablosu nedeni, gider çifti kancası; dal claude/ajan-255-zemin) — go-sunucu ve para-1 buradan başlar; YEREL etiket, 24.12.2026
+t255-zemin 822052f80
