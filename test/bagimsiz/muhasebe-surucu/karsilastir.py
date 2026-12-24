@@ -605,6 +605,33 @@ for x in P["olaylar"]:
         adim_farklari.append(kayit)
         onceki_fark = f_b
 
+# SÜRÜCÜ BAKIMI 10 — POS İADESİNİN İADE VALÖRÜ (plan docs/BANKA-MODULU-PLAN.md §4.6, "Valörden sonra", AYNEN: "İade satırı A 108.01 3.000. `refund` kalemi iade valörüne yazılır; o gün B 108.01
+# 3.000 / A 102.01 3.000"). Program iade günü 108'i, iade valöründe (sonraki gün adımı) 102'yi azaltır; kâhinin D-04'ü iade günü 102 der (iade valörü dilinde yok). Fark yalnız ARA adımdadır:
+# iade adımının farkı {102.B: +t, 108.P: −t} sonraki gün adımında BİREBİR ters dönüyorsa iki adım "AYNI" (kod IADE-VALORU); tutmayan her şey sınıfsız kalır. Önceki sürücü bakımları bunu
+# senaryo senaryo elle listeliyordu (OLC-POS-IADE-ADIM/*).
+def iade_valoru_esle(liste):
+    bekleyen, eslenen = [], 0
+    for a in liste:
+        d = {alan: dict(x) for alan, x in a["degisim"].items() if x}
+        if a["olay_turu"] == "pos_iade" and a["sinif"] == "SINIFLANMADI" and set(d) == {"alt", "ana"} and set(d["ana"]) == {"102", "108"}:
+            t = d["ana"]["102"]
+            if t > 0 and d["ana"]["108"] == -t and sorted(d["alt"].values()) == [-t, t] and all(k.startswith("102.") if v > 0 else k.startswith("108.") for k, v in d["alt"].items()):
+                bekleyen.append(a)
+            continue
+        if bekleyen and a["tur"] == "gun" and a["sinif"] == "SINIFLANMADI":
+            top = {}
+            for b in bekleyen:
+                top = topla(top, b["degisim"]) if top else topla(b["degisim"], None)
+            if topla({alan: d.get(alan, {}) for alan in ("ana", "alt", "cari")}, top) == {"ana": {}, "alt": {}, "cari": {}}:
+                for x in [*bekleyen, a]:
+                    x["sinif"], x["kod"], x["aciklama"] = "AYNI", "IADE-VALORU", f"POS iadesi iade valörüne kadar 108'de bekler (plan §4.6): iade adımı + {a['no']} birbirini götürür"
+                eslenen += len(bekleyen)
+                bekleyen = []
+    return eslenen
+
+
+IADE_VALORU = iade_valoru_esle(adim_farklari)
+
 # ------------------------------------------------------------------------------------------------ 4. kâhinin red kararları (tam, devirsiz)
 tam = Izli(S, DAL)
 tamb = Izli(S, BUGUN)
@@ -1179,6 +1206,7 @@ tum = [x for r in raporlar.values() for x in r["satirlar"]] + son
 ozet = {s: sum(1 for x in tum if (x["sinif"] == s if s in ("AYNI", "U", "SINIFLANMADI", "OLCULEMEDI", "SUSMA") else s in x["sinif"].split("/"))) for s in ("AYNI", "U", "P", "K", "R", "SINIFLANMADI", "OLCULEMEDI", "SUSMA")}
 ozet["adim_susma"] = sum(1 for a in adim_farklari if a.get("sinif") == "SUSMA")
 ozet["ara_susma"] = len(ARA_SUSMA)
+ozet["adim_iade_valoru"] = IADE_VALORU   # SÜRÜCÜ BAKIMI 10: iade valöründe birebir kapanan POS iadesi adımları
 ozet["adim_sinifsiz"] = sum(1 for a in adim_farklari if a.get("sinif") == "SINIFLANMADI")
 sonuc = {
     "senaryo": S["ad"], "tz": P.get("tz"), "dal": A.dal, "bugun_dal": BUGUN.etiket(), "oz_denetim": {k: v for k, v in OZ.items() if k != "kahin_redler"},

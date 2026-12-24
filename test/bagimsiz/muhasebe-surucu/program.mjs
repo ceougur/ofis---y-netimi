@@ -140,10 +140,13 @@ async function kur(ad, method, url, body) {
 // Bütün olayların ilk tarihi (yoksa senaryonun ilk günü): tanımı açılış olayıyla gelmeyen banka / kart / kredi bu günle 0 açılışlı açılır.
 const acilisGunu = (tur, alan, anahtar) => s.olaylar.find(o => o.tur === tur && o[alan] === anahtar);
 
+// SÜRÜCÜ BAKIMI 10 (s209k): tanım Dönem Kilidi'nden sonra gerekiyorsa açılış günü kilidin ertesi günüdür (kullanıcı kilitli güne hesap açamaz: 409 period-locked). Önceki sürücü hesabı
+// ilk olay gününe açmayı deniyor, ret alıyor, tahsilat hesapsız bankaya (102.00) düşüyordu.
+const tanimGunu = () => (program.kilit && ilkTarih <= program.kilit ? ertesiGun(program.kilit) : ilkTarih);
 async function bankaAc(b, acilis = null) {
   if (ids.banka[b]) return ids.banka[b];
   const tutar = acilis ? acilis.tutar : 0;
-  const tarih = acilis ? acilis.tarih : ilkTarih;
+  const tarih = acilis ? acilis.tarih : tanimGunu();
   const body = { bankName: "Ziraat Bankası", name: s.bankalar?.[b]?.ad || b, kind: "demand", currency: "TRY", ...(tutar < 0 ? { creditLimit: tl(-tutar * 3) } : {}), opening: { date: tarih, amount: tl(tutar), confirmed: true } };
   const r = await kur(`banka:${b}`, "POST", "/api/workspace/bank/accounts", body);
   const id = r.data?.id || r.data?.account?.id;
@@ -154,7 +157,7 @@ async function bankaAc(b, acilis = null) {
 }
 async function kartAc(k, acilis = null) {
   if (ids.kart[k]) return ids.kart[k];
-  const tarih = acilis ? acilis.tarih : ilkTarih;
+  const tarih = acilis ? acilis.tarih : tanimGunu();
   const body = { bankName: "Garanti BBVA", name: s.kartlar?.[k]?.ad || k, kind: "card", currency: "TRY", creditLimit: tl(100000000), opening: { date: tarih, amount: tl(acilis ? acilis.tutar : 0), confirmed: true } };
   const r = await kur(`kart:${k}`, "POST", "/api/workspace/bank/accounts", body);
   const id = r.data?.id || r.data?.account?.id;
@@ -166,7 +169,7 @@ async function kartAc(k, acilis = null) {
 }
 async function krediAc(k, acilis = null) {
   if (ids.kredi[k]) return ids.kredi[k];
-  const tarih = acilis ? acilis.tarih : ilkTarih;
+  const tarih = acilis ? acilis.tarih : tanimGunu();
   const body = { bankName: "Ziraat Bankası", name: s.krediler?.[k]?.ad || k, kind: "loan", currency: "TRY", creditLimit: tl(100000000), opening: { date: tarih, amount: tl(acilis ? acilis.tutar : 0), confirmed: true } };
   const r = await kur(`kredi:${k}`, "POST", "/api/workspace/bank/accounts", body);
   const id = r.data?.id || r.data?.account?.id;
@@ -174,12 +177,16 @@ async function krediAc(k, acilis = null) {
   return id || null;
 }
 // POS: valör kuralı Takvim Günü; oran ve valör günü satış başına (oran ızgarası validFrom = satış günü) — kâhinin komisyonu ve valörü satış başına verilir.
+// SÜRÜCÜ BAKIMI 10 (s195a / s195b): programda bir POS'un aynı günkü oranı ve valör günü tektir (pos-rate-exists). Kâhinin aynı POS'ta aynı güne verdiği ikinci oran / valör İKİNCİ bir POS
+// tanımıyla kurulur ("POS1#2", aynı banka); iki tanımın 108 alt hesabı kâhinin tek anahtarında (108.POS1) toplanır.
 const posDurum = {};
+const posAdi = p => p.split("#")[0];
 async function posAc(p) {
   if (ids.pos[p]) return ids.pos[p];
-  const b = s.poslar?.[p]?.banka || "B1";
+  const tanim = s.poslar?.[posAdi(p)];
+  const b = tanim?.banka || "B1";
   const bankaId = await bankaAc(b, acilisOlayi("banka_acilis", "banka", b));
-  const body = { name: s.poslar?.[p]?.ad || p, bankAccountId: bankaId, providerKind: "bank", tax: "bsmv_incl", valorRule: "calendar", valorDays: 1, installmentPayout: "monthly", refundCommission: "none", provisionDays: 0, validFrom: oncekiGun(ilkTarih), rates: [{ installments: 1, rate: "2", valorDays: 1 }] };
+  const body = { name: `${tanim?.ad || posAdi(p)}${p.includes("#") ? ` ${p.split("#")[1]}` : ""}`, bankAccountId: bankaId, providerKind: "bank", tax: "bsmv_incl", valorRule: "calendar", valorDays: 1, installmentPayout: "monthly", refundCommission: "none", provisionDays: 0, validFrom: oncekiGun(ilkTarih), rates: [{ installments: 1, rate: "2", valorDays: 1 }] };
   const r = await kur(`pos:${p}`, "POST", "/api/workspace/bank/pos", body);
   const id = r.data?.id || r.data?.pos?.id;
   if (id) {
@@ -285,6 +292,10 @@ function bol(tutar, miktar) {
   return [{ qty: q, fiyat: tutar / q }];
 }
 const fiyat = k => (Number.isInteger(k) ? tl(k) : String(Math.round(k * 100) / 10000).replace(".", ","));
+// SÜRÜCÜ BAKIMI 10 (s207, KB2-4 = A "matrah önce yuvarlanır, KDV = toplam − matrah"): programda KDV dahil tutarı bölen yol "Fiyatlar KDV Dahil" belgesidir; iade asıl faturanın ayarını alır
+// (test/p2b-kalemsiz-iade-bolme-253). Kalemsiz iadesinin KDV'si matrahtan değil toplamdan geliyorsa (833,33 + 166,66; matrahtan 166,67 olurdu) asıl satış faturası KDV dahil girilir.
+const toplamdanKdv = (M, K, oran) => oran > 0 && Math.round((M * oran) / 100) !== K && Math.round(((M + K) * 100) / (100 + oran)) === M;
+const kdvDahilFatura = (o, oran) => o.tur === "satis_faturasi" && !(o.kalemler || []).length && !o.T && s.olaylar.some(x => x.tur === "satis_iade_faturasi" && x.asil_fatura === o.id && !(x.kalemler || []).length && toplamdanKdv(x.M, x.K || 0, oran));
 
 // Fatura gövdesi (satış / alış / iade / SMM). Dönüş { body } ya da { eslenemez }.
 function faturaGovdesi(o, kind) {
@@ -303,6 +314,7 @@ function faturaGovdesi(o, kind) {
   if (tev.yuvarlama) faturaGovdesi.uyari = tev.yuvarlama;
   const ortak = { vatRate: k.oran, discountRate: 0, ...(tev.kod ? { withholdingCode: tev.kod } : {}), ...(k.oran === 0 ? { exemptionCode: o.ihracat ? "301" : "351" } : {}) };
   const lines = [];
+  const dahil = !iki && kdvDahilFatura(o, k.oran);
   if (kalemler.length && mal) {
     const toplamMiktar = kalemler.reduce((a, x) => a + Number(x.miktar), 0);
     let kalan = M;
@@ -326,7 +338,7 @@ function faturaGovdesi(o, kind) {
     // routes/invoices.mjs return lines); önceki 1 × M satırında 0,333 × 90,00 = 29,97 (3 kuruş eşleme farkı) çıkıyordu, şimdi tam sayı miktar.
     for (const x of iki || [{ oran: k.oran, M }]) {
       const satir = iki ? { ...ortak, vatRate: x.oran, ...(x.oran === 0 ? { exemptionCode: "351" } : {}) } : ortak;
-      lines.push({ name: kind === "sale" || kind === "smm" ? "Hizmet" : "Gider", qty: x.M, unitPrice: "0,01", ...satir, ...(kind === "purchase" && gider ? { expenseCode: gider } : {}) });
+      lines.push({ name: kind === "sale" || kind === "smm" ? "Hizmet" : "Gider", qty: x.M + (dahil ? K : 0), unitPrice: "0,01", ...satir, ...(kind === "purchase" && gider ? { expenseCode: gider } : {}) });
     }
   }
   const stopaj = S ? Math.round((S * 10000) / M) / 100 : 0;
@@ -336,6 +348,7 @@ function faturaGovdesi(o, kind) {
     ...(kind === "purchase" ? { number: `${o.id || "A"}-${o.tarih}` } : {}),
     ...(kind === "purchase" && !mal ? { scenario: "expense_purchase" } : {}),
     ...(stopaj ? { stoppageRate: stopaj } : {}),
+    ...(dahil ? { pricesIncludeVat: true } : {}),
     force: true,
   };
   return { body };
@@ -368,8 +381,7 @@ async function cariGiris(c, body) {
 }
 const YOL = { nakit: "cash", havale: "bank", pos: "card", kart: "card" };
 
-async function posOraniAyarla(o) {
-  const p = o.pos || "POS1";
+async function posOraniAyarla(o, p = o.pos || "POS1") {
   const posId = await posAc(p);
   const d = posDurum[p];
   const valorGun = Math.round((Date.parse(o.valor || o.tarih) - Date.parse(o.tarih)) / 86400000);
@@ -383,7 +395,7 @@ async function posOraniAyarla(o) {
   }
   if (ppm === undefined) ppm = o.tutar ? Math.round((kom / o.tutar) * 1e6) : 0;
   if (ppm !== d.ppm || valorGun !== d.valor) {
-    if (d.gun === o.tarih) return { posId, uyari: `aynı gün (${o.tarih}) ikinci oran yazılamaz: ${d.ppm} ppm / ${d.valor} gün kaldı (kâhin ${ppm} ppm / ${valorGun} gün)` };
+    if (d.gun === o.tarih) return posOraniAyarla(o, `${posAdi(p)}#${Number(p.split("#")[1] || 1) + 1}`);
     const r = await api("POST", `/api/workspace/bank/pos/${posId}/rates`, { validFrom: o.tarih, rates: [{ installments: 1, rate: String(ppm / 10000).replace(".", ","), valorDays: valorGun }] }, "pos-oran");
     if (!r.ok) return { hata: r };
     Object.assign(d, { ppm, valor: valorGun, gun: o.tarih });
@@ -440,7 +452,8 @@ async function iadeSatirlari(v, asil) {
   } else if (satirlar.length >= 1) {
     // Kalemsiz iade: matrah M asıl satırların birim fiyatlarından açgözlü (önce tam adet, kalan son satırdan oranla; miktar en çok 3 ondalık).
     lines = [];
-    let kalan = v.M;
+    // SÜRÜCÜ BAKIMI 10: asıl fatura "Fiyatlar KDV Dahil" ise satırın birim fiyatı KDV dahildir → iade edilecek tutar da KDV dahil.
+    let kalan = v.M + (kart?.data?.pricesIncludeVat ? v.K || 0 : 0);
     // Birim fiyat kuruş cinsinden KESİRLİ (program 4 ondalıklı TL fiyatı saklar; tamsayıya yuvarlamak kısmi iadede kuruş kaydırıyordu).
     const birimOf = sat => Number(String(sat.unitPrice).replace(",", ".")) * 100;
     for (const sat of satirlar) {
@@ -1570,7 +1583,7 @@ async function altHesaplariOku() {
   const p = await api("GET", "/api/workspace/bank/pos?status=all", undefined, "oku:alt");
   for (const t of p.data?.pos || []) {
     const sub = t.glSub || t.gl_sub;
-    for (const [k, id] of Object.entries(ids.pos)) if (id === t.id && sub) altHesap[sub] = `108.${k}`;
+    for (const [k, id] of Object.entries(ids.pos)) if (id === t.id && sub) altHesap[sub] = `108.${posAdi(k)}`;
   }
 }
 const rapor = async (id, q) => {
