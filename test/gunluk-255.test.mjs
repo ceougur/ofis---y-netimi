@@ -15,7 +15,7 @@ import { after, describe, it } from "node:test";
 import { resetEdmCaches } from "../server/lib/einvoice/edm.mjs";
 import { OUR_VKN, startMockEdm } from "./einvoice-mock.mjs";
 import { createUser } from "./helpers.mjs";
-import { apiOf, integrityOk } from "./banka-210-ortak.mjs";
+import { apiOf, integrityOk, pdfText, xlsxSheets } from "./banka-210-ortak.mjs";
 import { BANK, bootBank, expectStatus, must, openAccount } from "./banka-210-hesap-ortak.mjs";
 import { ziraatPos } from "./banka-220-pos-ortak.mjs";
 
@@ -857,6 +857,59 @@ describe("G8 banka özetinin Giriş / Çıkış / Transfer sütunları", () => {
     const faiz = await must("faiz", o.api.post(`${BANK}/vouchers`, { type: "interest_in", accountId: o.hesap.id, amount: "200", date: GUN }));
     await must("düzelt", o.api.post(`${BANK}/events/${faiz.id || faiz.event?.id}/correct`, { amount: "210" }));
     assert.deepEqual((await o.akis()).bugun, [410, 200, 0, 0]);
+    await o.kapat();
+  });
+});
+
+describe("G10 mahsup edilmiş fatura", () => {
+  it("[G10-1] mahsup tutarının altına düşürülmez, carisi değişmez; üstünde kalan düzeltme kaydedilir", async () => {
+    const o = await ofis();
+    const c = await o.cari("Mahsuplu Müşteri", "customer");
+    const obur = await o.cari("Öbür Müşteri");
+    const f = await o.fatura(c.id, 400);
+    const alis = await must("alış", o.api.post(`${W}/invoices`, { scenario: "expense_purchase", accountId: c.id, number: "MHS-1", issueDate: GUN, lines: [{ name: "Gider", qty: 1, unitPrice: 338.8, vatRate: 0, expenseCode: "other" }], payment: { rest: "open" } }));
+    await must("mahsup", o.api.post(`${W}/invoices/${f.id}/offsets`, { counterType: "invoice", counterId: alis.id, amount: "338,80", date: GUN }));
+    const duzelt = async (id, ek) => {
+      const doc = await o.oku(id);
+      const asil = govde(doc);
+      return o.api.post(`${W}/invoices/${id}/edit`, { ...asil, force: true, ...ek(asil) });
+    };
+    const fiyat = unitPrice => asil => ({ lines: [{ ...asil.lines[0], unitPrice }] });
+    const son = "Önce fatura kartındaki Bu Faturayı Kapatanlar'da mahsubu Kaldır ile kaldırın, sonra faturayı düzeltin.";
+    let res = await duzelt(f.id, fiyat(300));
+    assert.deepEqual([res.status, res.data.error], [409, `Bu faturanın 338,80 TL'si mahsup edilmiş; tutarı 300,00 TL'ye düşürülemez. ${son}`]);
+    res = await duzelt(f.id, () => ({ accountId: obur.id }));
+    assert.deepEqual([res.status, res.data.error], [409, `Bu faturanın 338,80 TL'si mahsup edilmiş; carisi değiştirilemez. ${son}`]);
+    // Karşı belge (alış) tarafından da aynı.
+    res = await duzelt(alis.id, asil => ({ lines: [{ ...asil.lines[0], unitPrice: 300, expenseCode: "other" }] }));
+    assert.deepEqual([res.status, res.data.error], [409, `Bu faturanın 338,80 TL'si mahsup edilmiş; tutarı 300,00 TL'ye düşürülemez. ${son}`]);
+    assert.equal((await o.oku(f.id)).tryPayable, 400, "hiçbir şey yazılmadı");
+    // Sınır ve üstü.
+    for (const tutar of [338.8, 350]) {
+      res = await duzelt(f.id, fiyat(tutar));
+      assert.equal(res.status, 200, JSON.stringify(res.data).slice(0, 300));
+      assert.equal(res.data.tryPayable, tutar);
+    }
+    await integrityOk(o.api, "G10-1");
+    await o.kapat();
+  });
+  it("[G10-2] birim fiyat 0,0745: stok Excel'i dört hane, stok kartının PDF'inde Stok › Giriş satırı dört hane; tutarlar iki hane", async () => {
+    const o = await ofis();
+    const t = await o.cari("Vidacı", "supplier");
+    const vida = await o.urun("Vida", 0, 0);
+    await o.alis(t.id, "VD-1", [{ itemId: vida.id, name: "Vida", qty: 4000, unitPrice: 0.0745, vatRate: 0 }]);
+    assert.equal(o.kart(vida.id), 0.0745);
+    await must("giriş", o.api.post(`${W}/stock/${vida.id}/moves`, { kind: "in", qty: "1000", unitPrice: "0,0745", pay: "none", date: GUN, note: "elden" }));
+    const ham = async url => {
+      const res = await o.api.client.raw("GET", url);
+      assert.equal(res.status, 200, url);
+      return res.buffer;
+    };
+    const [basliklar, satir] = xlsxSheets(await ham(`${W}/stock/export.xlsx`)).Stok;
+    assert.deepEqual([satir[basliklar.indexOf("Birim Fiyat")], satir[basliklar.indexOf("Değer")]], [0.0745, 372.5]);
+    const pdf = pdfText(await ham(`${W}/stock/${vida.id}/hareketler.pdf`)).split("\n");
+    assert.ok(pdf.includes("0,0745 TL"), pdf.join("|").slice(0, 900));
+    assert.ok(pdf.includes("74,50 TL") && pdf.includes("298,00 TL"), `tutarlar iki hane: ${pdf.join("|").slice(0, 900)}`);
     await o.kapat();
   });
 });

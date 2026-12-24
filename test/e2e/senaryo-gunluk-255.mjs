@@ -623,6 +623,67 @@ bolum("G9", "Açılıştan önceki tarih: cümle hesabın yanında", async o => 
   await s.kapatHepsi();
 });
 
+bolum("G10", "Birim fiyat, taslağın ödemesi, iade sayısı, vadesiz evrak", async o => {
+  const s = o.ana;
+  // G10-2: 0,0745.
+  const t = await o.cari("Vidacı", "supplier");
+  const vida = await must("ürün", o.api.post(`${W}/stock`, { name: "Vida", unit: "Adet" }));
+  const alis = await must("alış", o.api.post(`${W}/invoices`, { scenario: "goods_purchase", accountId: t.id, number: "VD-1", issueDate: GUN, pricesIncludeVat: false, lines: [{ itemId: vida.id, name: "Vida", qty: 4000, unitPrice: 0.0745, vatRate: 0 }], payment: { rest: "open" } }));
+  await must("giriş", o.api.post(`${W}/stock/${vida.id}/moves`, { kind: "in", qty: "1000", unitPrice: "0,0745", pay: "none", date: GUN, note: "elden" }));
+  await s.faturaAc(alis.id);
+  icinde(await s.metin(`${top} .hof-inv-doc-lines`), "₺0,0745", "[G10-2] fatura kartı");
+  icinde(await s.metin(`${top} .hof-inv-doc-lines`), "₺298,00", "[G10-2] fatura kartının tutarı iki hane");
+  await s.kapatHepsi();
+  await s.page.evaluate(() => HOF.stock.open());
+  await s.page.waitForSelector(`${top} tr[data-item="${vida.id}"]`, { timeout: 10000 });
+  icinde(await s.metin(`${top} tr[data-item="${vida.id}"]`), "₺0,0745 ₺372,50", "[G10-2] stok listesi");
+  await s.cek("stok-listesi");
+  await s.page.click(`${top} tr[data-item="${vida.id}"]`);
+  await s.page.waitForSelector(`${top} .hof-plans-entries tr[data-kind]`, { timeout: 10000 });
+  icinde(await s.metin(`${top} .hof-kpis`), "Birim Fiyat ₺0,0745", "[G10-2] stok kartı göstergesi");
+  icinde(await s.metin(`${top} .hof-plans-entries`), "₺0,0745 ₺74,50", "[G10-2] Stok › Giriş satırı");
+  await s.cek("stok-karti");
+  await s.kapatHepsi();
+
+  // G10-3: taslak.
+  const c = await o.cari("Taslak Müşterisi");
+  const dolu = await o.fatura(c.id, 1200, { status: "draft", payment: { cash: [{ amount: "500", method: "cash" }], cheques: [{ instrument: "note", amount: "700", dueDate: "2027-01-10", serialNo: "S-1" }], endorse: [], rest: "open", dueDate: "2027-01-20" } });
+  await s.faturaAc(dolu.id);
+  esit(await s.metin(`${top} .hof-inv-pay > p`), "Taslakta girilen ödeme: Nakit 500,00 TL · 1 senet 700,00 TL (vade 10.01.2027). Kaydedilince işlenir.", "[G10-3] dolu taslak");
+  icinde(await s.metin(`${top} .hof-chq-facts`), "20.01.2027", "[G10-3] taslağın vadesi");
+  await s.cek("taslak");
+  await s.kapatHepsi();
+  const bos = await o.fatura(c.id, 1200, { status: "draft", payment: {} });
+  await s.faturaAc(bos.id);
+  esit(await s.metin(`${top} .hof-inv-pay > p`), "Peşin ödeme yok.", "[G10-3] boş taslak");
+  await s.kapatHepsi();
+
+  // G10-4: iki iade, biri iptal.
+  const f = await o.fatura(c.id, 100, { lines: [{ name: "Hizmet", qty: 5, unitPrice: 100, vatRate: 0 }] });
+  const iade = () => must("iade", o.api.post(`${W}/invoices`, { kind: "sale_return", originalId: f.id, issueDate: GUN, lines: [{ originLineId: f.lines[0].id, qty: 1 }], payment: { rest: "open" }, force: true }));
+  const bir = await iade();
+  await iade();
+  await must("iptal", o.api.post(`${W}/invoices/${bir.id}/cancel`, { reason: "vazgeçildi", force: true }));
+  await s.faturaAc(f.id);
+  icinde(await s.metin(`${top} .hof-inv-pills [data-act="return"]`), "1 iade", "[G10-4] iade sayısı");
+  icinde(await s.metin(`${top} .hof-inv-pay`), "iptal edildi", "[G10-4] İadeler listesi aynı");
+  await s.kapatHepsi();
+
+  // G10-5: vadesiz çek.
+  const taslak = await o.fatura(c.id, 300, { status: "draft", payment: { cash: [], cheques: [{ instrument: "cheque", amount: "300", dueDate: "", serialNo: "" }], endorse: [], rest: "open" } });
+  await s.duzenleAc(taslak.id);
+  const say = s.yanitlar.length;
+  await s.page.click(`${top} [data-act="issue"]`);
+  await s.bekle(900);
+  esit(await s.metin(`${modal} [data-form-error]`), "1. evrakın (çek) vadesi yazılmadı. Vade Tarihi'ni girin ya da satırı × ile silin.", "[G10-5] cümle");
+  esit([Boolean(await s.page.$(`${top} [data-answer="yes"]`)), await s.page.evaluate(() => document.activeElement?.dataset.f || ""), s.yanitlar.slice(say).some(item => /\/invoices(\/[^/]+\/(issue|edit))?$/.test(item.url))], [false, "dueDate", false], "[G10-5] onay açılmadı, odak vade kutusunda, istek yok");
+  await s.cek("vadesiz");
+  await s.page.click(`${top} [data-act="save-draft"]`);
+  await s.bekle(1000);
+  esit([s.yanitlar.at(-1).method, s.yanitlar.at(-1).status], ["PUT", 200], "[G10-5] taslak kaydedilir");
+  await s.kapatHepsi();
+});
+
 for (const { ad, baslik, fn } of bolumler) {
   if (yalniz.length && !yalniz.includes(ad)) continue;
   console.log(`\n══════ ${ad} · ${baslik}`);

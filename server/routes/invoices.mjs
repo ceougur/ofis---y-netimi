@@ -1279,6 +1279,12 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const bonded = bondedCheques(existing.id);
       if (entries || bonded) fail400(`Bu faturaya cari kartından Kapatılacak Fatura olarak bağlanmış ${[entries ? `${entries} tahsilat/ödeme` : "", bonded ? `${bonded} çek/senet` : ""].filter(Boolean).join(" ve ")} var; cari değiştirilemez. Önce o kayıtlarda Kapatılacak Fatura'yı Otomatik yapın ya da faturayı iptal edip doğru cariye yeniden kaydedin.`, "accountId", { code: "invoice-bonded" });
     }
+    // 2.5.5 G10: mahsup edilmiş tutarın altına inen ya da carisi değişen fatura yazılmadan reddedilir (önceden yalnız genel denetim, nedeni söylemeden).
+    const offset = roundMoney(store.get("SELECT COALESCE(SUM(amount), 0) AS n FROM invoice_offsets WHERE invoice_id = ? OR (counter_type = 'invoice' AND counter_id = ?)", existing.id, existing.id).n);
+    if (offset > 0.004) {
+      const why = doc.account?.id && doc.account.id !== existing.accountId ? "carisi değiştirilemez" : offset > c2(doc.money.payable) + 0.004 ? `tutarı ${tl(c2(doc.money.payable))}'ye düşürülemez` : "";
+      if (why) throw new HttpError(409, `Bu faturanın ${tl(offset)}'si mahsup edilmiş; ${why}. Önce fatura kartındaki Bu Faturayı Kapatanlar'da mahsubu Kaldır ile kaldırın, sonra faturayı düzeltin.`, { code: "invoice-offset" });
+    }
     // 2.4.4 (UX15): kural tek yerde (editChronologyProblem); formun ön hesabı (calc) aynı fonksiyonla onaydan önce söyler.
     const chronology = editChronologyProblem(existing, doc);
     if (chronology) fail400(chronology, "issueDate", { code: "chronology" });
