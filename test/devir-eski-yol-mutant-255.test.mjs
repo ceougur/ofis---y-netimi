@@ -1,9 +1,9 @@
 // 2.5.5 para-1 5b (docs/devir/2.5.5-DEVAM/para-1-girdi.md) — yaşayan mutantların hücreleri: devrin ön geçişi (withDevir) GEÇMİŞSİZ dosyada (2.5.4 ile devredilmiş). Yalnız test; program değişmez.
-// Girdiler elle kurulmuştur (ek denetim), beklenenler iş emrinin tablosundan. Her hücre adını taşıyan mutantla KIRMIZI görülür (rapor).
+// Girdiler elle kurulmuştur (ek denetim), beklenenler iş emrinin tablosundan (d5-bos: elle). Her hücre adını taşıyan mutantla KIRMIZI görülür (rapor).
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { describe, it } from "node:test";
-import { withDevir } from "../server/lib/obligation-queue.mjs";
+import { buildObligations, lockAtOf, withDevir } from "../server/lib/obligation-queue.mjs";
 import { SUBAT, dagit, fatura, kart, kos, ozet, supheli, tahsilat } from "./fixtures/ikiz-255-ortak.mjs";
 
 const GUN = "2027-01-01";
@@ -61,5 +61,24 @@ describe("2.5.5 5b — geçmişsiz yolun mutant hücreleri", () => {
     const okunan = [];
     for (const devirli of [false, true]) okunan.push(ozet((await kos({ devirli, hucreler: { V: { adim } }, okumalar: [SUBAT], devirdenSonra, raporlu: false }))[SUBAT].V).split(" · ")[1]);
     assert.deepEqual(okunan, ["300 / 300", "300 / 300"]);
+  });
+  // Tohumlu aramayla (tohum 255, 20.000 girdi; 9'unda fark) bulunan en küçük girdi. Beklenen elle: 100 avans F1'in 100'ünü kilitli dönemde kapattı; kart F1'in kalan 50'sini taşır. F1'e bağlı 200'ün
+  // 50'si F1'i (kartı) kapatır, 150'si bağsız para gibi F2'ye gider: kart 0, F2 150.
+  it("d5-bos: kilitten sonra bağlı tahsilat, faturanın kalanını taşıyan Mevcut Borç kartını kapatır", () => {
+    const satir = (id, origin, kind, date, ek) => ({ id, origin, kind, date, at: `${date}T10:00:00.000Z`, debit: 0, credit: 0, ...ek });
+    const belge = (id, payable, date) => ({ id, kind: "sale", status: "issued", payable, dueDate: date, planId: "", issuedAt: `${date}T10:00:00.000Z` });
+    const r = buildObligations({
+      lines: [
+        satir("P1", "account", "in", "2026-01-16", { credit: 100 }),
+        satir("F1", "invoice", "debt", "2026-01-21", { sourceId: "F1", debit: 150 }),
+        satir("F2", "invoice", "debt", "2026-01-22", { sourceId: "F2", debit: 300 }),
+        satir("plan:C", "plan", "plan", "2026-02-18", { planId: "C", covers: true, coverTotal: 50, coverGross: 50 }),
+        satir("P2", "account", "in", "2026-02-19", { credit: 200 }),
+      ],
+      invoices: [belge("F1", 150, "2026-01-21"), belge("F2", 300, "2026-01-22")], links: new Map([["P2", "F1"]]), schedules: new Map([["C", [taksit("C1", 1, "2026-03-10", 50)]]]), today: "2026-04-30",
+      lockAt: lockAtOf([{ at: "2026-02-12T00:00:00.000Z", value: "2026-02-07" }]),
+    });
+    assert.deepEqual(r.items.map(item => [item.key, item.side, item.remaining]), [["inv:F2", "receivable", 150]]);
+    assert.equal(r.installments.get("C").get("C1").remaining, 0);
   });
 });
