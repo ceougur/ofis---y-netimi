@@ -30,6 +30,9 @@ const HUCRELER = {
     await p.ok("birinci taksite 200", p.api.post(p.w(`plans/${o.k[0]}/entries`), { kind: "in", amount: "200", method: "cash", date: g("15.01"), itemId: items[0].id, similarOk: true, cashForce: true }));
     await p.ok("kalan 400", p.api.post(p.w(`plans/${o.k[0]}/entries`), { kind: "in", amount: "400", method: "cash", date: g("15.01"), similarOk: true, cashForce: true }));
   })] },
+};
+// Ayrı dosyada: eski kodda özet satırının mahsubu veri tabanını bozar (sonraki her kayıt 500), çek hücrelerinin sonucu okunamazdı.
+const MAHSUP = {
   L23: { adim: [fatura("10.11", 500, "10.12"), tahsilat("20.12", 200), alis("08.01", 150), elle("08.01", async (p, o) => {
     const adres = p.w(`invoices/${o.f[1].id}/offsets`);
     const bir = await p.ok("Mahsup Et adayları", p.api.get(adres));
@@ -55,16 +58,16 @@ const BEKLENEN = {
   YENIDEN: { [SONRA]: [0, 0, 0, [0, 0, 0]] },
 };
 
-describe("2.5.5 para-3 — geçen yılın çeki ve devrin özet satırı", { timeout: 600_000 }, () => {
+describe("2.5.5 para-3 — geçen yılın çeki", { timeout: 600_000 }, () => {
   const r = {};
-  const ortak = { hucreler: HUCRELER, okumalar: [DONUS, SONRA], raporlu: false, sonra: async ({ p, O, dosya }) => {
+  const ortak = { hucreler: HUCRELER, okumalar: [DONUS, SONRA], raporlu: false, sonra: async ({ p, O }) => {
     const kartlar = {};
     for (const [no, o] of Object.entries(O)) if (o.k.length) {
       const { totals: t, items } = await p.ok("kart", p.api.get(p.w(`plans/${o.k[0]}`)));
       // KISMI: devir kartının kendi tahsilatı K'ye kadarki bağsız payı da taşır (para-1'in bilinen sınırı); öbürlerinde kartın kendi hesabı da ikizinkidir.
       kartlar[no] = [t.total, t.paid, t.returned, t.remaining, ...(no === "KISMI" ? [] : [t.ownPaid, t.ownRemaining]), ...items.map(item => item.ownRemaining)];
     }
-    return { O, kartlar, hesap120: await p.hesap("120"), mahsup: sorgu(dosya, "SELECT amount FROM invoice_offsets") };
+    return { kartlar, hesap120: await p.hesap("120") };
   } };
   before(async () => {
     r.ikiz = await kos({ devirli: false, ...ortak });
@@ -80,12 +83,20 @@ describe("2.5.5 para-3 — geçen yılın çeki ve devrin özet satırı", { tim
     });
   }
   it("her hücrede devirli dosya ikizin aynısı: borç sırası, kartın kendi hesabı, Alıcılar (120)", () => {
-    for (const gun of [DONUS, SONRA]) for (const no of Object.keys(HUCRELER)) if (no !== "L23") {
+    for (const gun of [DONUS, SONRA]) for (const no of Object.keys(HUCRELER)) {
       const [x, y] = ["ikiz", "devirli"].map(taraf => { const { bakiye, gecikmis, geciken, kartlar } = r[taraf][gun][no]; return { bakiye, gecikmis, geciken, kartlar }; });
       assert.deepEqual(y, x, `${no} ${gun}`);
     }
     assert.deepEqual(r.devirli.ek.kartlar, r.ikiz.ek.kartlar);
     assert.equal(r.devirli.ek.hesap120, r.ikiz.ek.hesap120);
+  });
+});
+
+describe("2.5.5 para-3 — devrin özet satırı Mahsup Et'e girmez", { timeout: 600_000 }, () => {
+  const r = {};
+  before(async () => {
+    const ortak = { hucreler: MAHSUP, okumalar: [DONUS], raporlu: false, sonra: ({ O, dosya }) => ({ O, mahsup: sorgu(dosya, "SELECT amount FROM invoice_offsets") }) };
+    for (const devirli of [false, true]) r[devirli ? "devirli" : "ikiz"] = await kos({ devirli, ...ortak });
   });
   it("L23 Mahsup Et: aday yalnız devreden 300'lük açık kalem; özet satırı 409, satır yazılmaz; açık kalemle 150 kabul", () => {
     for (const taraf of ["ikiz", "devirli"]) {
