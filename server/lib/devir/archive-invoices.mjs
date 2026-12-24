@@ -24,8 +24,8 @@ export function parseKalemInvoiceId(value) {
 
 // Arşivin kesim günü (K); bilinmiyorsa yılın son günü.
 const cutoffOf = entry => (/^\d{4}-\d{2}-\d{2}$/.test(String(entry.cutoff || "")) ? entry.cutoff : `${entry.year}-12-31`);
-/** Şirketin arşiv dosyası olan yılları (yeniden eskiye). companies: kayıt defteri (archivesOf, dirsOf, get); devirsiz şirkette []. */
-export function archiveYearsOf(companies, companyId) {
+/** Şirketin arşiv dosyası olan yılları (yeniden eskiye). companies: kayıt defteri (archivesOf, dirsOf, get); devirsiz şirkette []. missing: dosyası bulunamayan yıllar da. */
+export function archiveYearsOf(companies, companyId, { missing = false } = {}) {
   if (!companies?.archivesOf || !companyId) return [];
   let entries = [];
   try {
@@ -39,9 +39,12 @@ export function archiveYearsOf(companies, companyId) {
   if (!dataDir) return [];
   return entries
     .map(entry => ({ year: String(entry.year), cutoff: entry.cutoff || "", runId: entry.runId || "", file: archiveFileOf(dataDir, entry.year) }))
-    .filter(entry => existsSync(entry.file))
+    .filter(entry => missing || existsSync(entry.file))
     .sort((a, b) => (a.year < b.year ? 1 : -1));
 }
+
+/** Açık dosyadan ÖNCE devredilmiş yıllar (dosyası bulunamayan dahil). base: dosyanın devir tabanı — Devri Yenile oturumunda açık olan yıl kendi arşivinden ikinci kez sayılmaz. */
+export const closedArchives = (companies, companyId, base) => (base ? archiveYearsOf(companies, companyId, { missing: true }).filter(entry => cutoffOf(entry) <= base) : []);
 
 /** Arşiv dosyasını SALT OKUNUR açıp fn(db)'yi çalıştırır; her durumda kapatır. Açılamazsa null döner (çağıran açık Türkçe iletiyle durur). */
 export function withArchiveDb(file, fn) {
@@ -66,11 +69,34 @@ export function withArchiveDb(file, fn) {
 }
 
 /**
- * Arşivdeki faturanın satırı + kalemleri + ARŞİVDE kesilmiş iadelerin kalem başına miktarı. invoiceSql / lineSql: routes/invoices.mjs'in okuma sorguları (aynı biçim — `original` nesnesi
- * canlı faturayla aynı alanlar). Fatura arşivde yoksa false; arşiv açılamazsa null (çağıran ikisini ayrı iletiyle söyler).
+ * 2.5.5: fatura arşive ayrıldıktan sonraki devredilmiş yıllarda (later: sonraki arşivler) o faturanın kalemlerine kesilmiş iadeler — kalem → miktar; her arşivden kendi kesim gününe kadar,
+ * arşiv başına bir açılış ve bir toplu sorgu. Arşiv açılamazsa o yıl ({ unreadable: yıl }).
  */
-export function readArchiveInvoice(entry, id, { invoiceSql, lineSql }) {
-  return withArchiveDb(entry.file, db => {
+function returnedInLaterArchives(entries, entry, lineIds) {
+  const returned = new Map();
+  for (const later of lineIds.length ? entries.filter(item => item.year > entry.year) : []) {
+    const rows = withArchiveDb(later.file, db =>
+      db.all(
+        `SELECT r.origin_line_id AS originId, SUM(r.qty) AS qty FROM invoice_lines r JOIN invoices i ON i.id = r.invoice_id AND i.status = 'issued' AND i.issue_date <= ?
+         WHERE r.origin_line_id IN (SELECT value FROM json_each(?)) GROUP BY r.origin_line_id`,
+        cutoffOf(later), JSON.stringify(lineIds),
+      ));
+    if (!rows) return { unreadable: later.year };
+    for (const row of rows) returned.set(row.originId, (returned.get(row.originId) || 0) + (Number(row.qty) || 0));
+  }
+  return { returned };
+}
+const addReturned = (returned, extra) => {
+  for (const [id, qty] of extra) returned.set(id, (returned.get(id) || 0) + qty);
+};
+
+/**
+ * Arşivdeki faturanın satırı + kalemleri + ARŞİVDE kesilmiş iadelerin kalem başına miktarı. invoiceSql / lineSql: routes/invoices.mjs'in okuma sorguları (aynı biçim — `original` nesnesi
+ * canlı faturayla aynı alanlar). Fatura arşivde yoksa false; arşiv açılamazsa null (çağıran ikisini ayrı iletiyle söyler). later: sonraki devredilmiş yılların arşivleri — iadeleri `returned`'a
+ * eklenir; açılamayan yıl `unreadable`'da.
+ */
+export function readArchiveInvoice(entry, id, { invoiceSql, lineSql, later = [] }) {
+  const found = withArchiveDb(entry.file, db => {
     const row = db.get(`${invoiceSql} WHERE i.id = ?`, id);
     if (!row) return false;
     const lines = db.all(`${lineSql} WHERE l.invoice_id = ? ORDER BY l.seq`, id);
@@ -85,14 +111,20 @@ export function readArchiveInvoice(entry, id, { invoiceSql, lineSql }) {
     }
     return { row, lines, returned };
   });
+  if (!found) return found;
+  const after = returnedInLaterArchives(later, entry, found.lines.map(line => line.id));
+  if (after.unreadable) return { ...found, unreadable: after.unreadable };
+  addReturned(found.returned, after.returned);
+  return found;
 }
 
 /**
  * İade arama listesi için carinin (ya da bütün carilerin) arşivdeki kaydedilmiş faturaları (yeni → eski; en çok `limit`). kind: "sale" | "purchase".
- * Dönüş: [{ row, lines, returned }] — çağıran canlı arama ile AYNI süzgeci (aranan sözcük, iade edilebilir kalem) uygular.
+ * Dönüş: [{ row, lines, returned }] — çağıran canlı arama ile AYNI süzgeci (aranan sözcük, iade edilebilir kalem) uygular. later: sonraki devredilmiş yılların arşivleri (iadeleri düşülür);
+ * biri açılamazsa miktar bilinmez → [].
  */
-export function archiveReturnCandidates(entry, { kind, accountId = "", invoiceSql, lineSql, limit = 2000 }) {
-  return (
+export function archiveReturnCandidates(entry, { kind, accountId = "", invoiceSql, lineSql, limit = 2000, later = [] }) {
+  const found =
     withArchiveDb(entry.file, db => {
       const rows = db.all(`${invoiceSql} WHERE i.kind = ? AND i.status = 'issued' AND i.issue_date <= ?${accountId ? " AND i.account_id = ?" : ""} ORDER BY i.issue_date DESC, i.issue_time DESC LIMIT ${Number(limit) || 2000}`, kind, cutoffOf(entry), ...(accountId ? [accountId] : []));
       if (!rows.length) return [];
@@ -109,8 +141,12 @@ export function archiveReturnCandidates(entry, { kind, accountId = "", invoiceSq
         cutoffOf(entry), JSON.stringify(ids),
       )) returned.set(item.originId, Number(item.qty) || 0);
       return rows.map(row => ({ row, lines: linesOf.get(row.id) || [], returned }));
-    }) || []
-  );
+    }) || [];
+  if (!found.length) return found;
+  const after = returnedInLaterArchives(later, entry, found.flatMap(item => item.lines.map(line => line.id)));
+  if (after.unreadable) return [];
+  addReturned(found[0].returned, after.returned); // aynı harita bütün faturalarda
+  return found;
 }
 
 /**
