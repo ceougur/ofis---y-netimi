@@ -41,7 +41,7 @@ await B("20", async tut => {
 // 22–23) Anlık Durum'un çek yazısı ve Nakit Akış'ın kaynak adları.
 await B("22", async tut => {
   const x = await ac("2026-12-08"); tut(x); const T = await x.cari("Vadi İçecek", "supplier"), M = await x.cari("POS'la Ödeyen");
-  const zir = (await x.ok("Ziraat", x.api.post(`${BNK}/accounts`, { bankName: "Ziraat", name: "Vadesiz", kind: "demand", currency: "TRY", opening: { date: "2026-11-02", amount: "5000", confirmed: true } }))); const hesap = (zir.account || zir).id;
+  const zir = (await x.ok("Ziraat", x.api.post(`${BNK}/accounts`, { bankName: "Ziraat", name: "Vadesiz", kind: "demand", currency: "TRY", useCheque: true, opening: { date: "2026-11-02", amount: "5000", confirmed: true } }))); const hesap = (zir.account || zir).id;
   await x.ok("pos izni", x.api.put(`${BNK}/accounts/${hesap}`, { usePos: true })).catch(() => null);
   const pos = await x.ok("POS", x.api.post(`${BNK}/pos`, { name: "Ziraat POS", bankAccountId: hesap, kind: "physical", providerKind: "bank", tax: "bsmv_incl", valorRule: "business", valorDays: 1, installmentPayout: "monthly", provisionDays: 0, refundCommission: "none", merchantNo: "1", terminalNo: "2", validFrom: "2026-10-01", rates: [{ installments: 1, rate: "2,5" }, { installments: 3, rate: "3,5" }] })); const posId = (pos.pos || pos).id;
   await x.ok("çek ver", x.api.post(`${W}/cheques`, { direction: "out", instrument: "cheque", amount: "1720", issueDate: "2026-11-10", dueDate: "2026-11-30", serialNo: "VR-1", accountId: T }));
@@ -53,8 +53,8 @@ await B("22", async tut => {
   await hucre("G22-1", "vadesi 8 gün geçmiş 1.720 TL'lik verilen çek: '₺1.720 çek vadesi geçmiş ya da 7 gün içinde' (bugün '7 gün içinde')", true, async () => /₺\s?1\.720 çek vadesi geçmiş ya da 7 gün içinde/.test((await p.evaluate(() => document.body.innerText)).replace(/\s+/g, " ")));
   await p.evaluate(() => window.HOF.overview.openReports("flow")); await p.waitForFunction(s => document.querySelectorAll(`${s} .hof-rep-src`).length > 2, UST, { timeout: 9000 }); await cek(p, "g23-nakit-akis");
   const ekran = async () => [...new Set(await p.$$eval(`${UST} .hof-rep-src`, n => n.map(e => e.textContent.trim())))];
-  await hucre("G23-1", "Nakit Akış satırlarında 'POS', 'Komisyon Tahsili', 'Tahsildeki Çek ve Senet'; 'pos', 'posFee', 'deposit' yok", [true, true, true, false], async () => { const e = await ekran(); return ["POS", "Komisyon Tahsili", "Tahsildeki Çek ve Senet"].map(ad => e.includes(ad)).concat(e.some(ad => /^(pos|posFee|posBlocked|deposit)$/.test(ad))); });
-  await hucre("G23-2", "PDF aynı üç adı yazar (DEĞİŞMEZ)", [true, true, true], async () => { const r = await x.api.raw("GET", `${W}/overview/nakit-akisi.pdf?from=2026-12-08&to=2027-01-07`); const t = pdfText(r.buffer); return ["POS", "Komisyon Tahsili", "Tahsildeki Çek ve Senet"].map(ad => t.includes(ad)); });
+  await hucre("G23-1", "Nakit Akış satırlarında 'POS', 'Komisyon Tahsili'; tahsile verilmiş çek 'Çek' olarak KALIR (2.2.0 kararı); 'pos', 'posFee', 'deposit' yok", [true, true, true, false], async () => { const e = await ekran(); return ["POS", "Komisyon Tahsili", "Çek"].map(ad => e.includes(ad)).concat(e.some(ad => /^(pos|posFee|posBlocked|deposit)$/.test(ad))); });
+  await hucre("G23-2", "PDF aynı üç adı yazar (DEĞİŞMEZ)", [true, true, true], async () => { const r = await x.api.raw("GET", `${W}/overview/nakit-akisi.pdf?from=2026-12-08&to=2027-01-07`); const t = pdfText(r.buffer).replace(/\s+/g, " "); return ["POS", "Komisyon Tahsili", "Tahsildeki Çek ve Senet"].map(ad => t.includes(ad)); });
   await hucre("G23-3", "sayfa hatası yok (DEĞİŞMEZ)", [], () => p.hatalar); await p.context().close();
 });
 
@@ -77,7 +77,7 @@ await B("24", async tut => {
 await B("25", async tut => {
   let x = await ac("2026-12-09"); tut(x); const A = await x.cari("Devreden Faturalı"), F = await x.cari("Faturasız Cari");
   await x.fatura("sale", A, "2026-11-10", [kalem(1200, { vatRate: 0 })], { payment: { cash: [], cheques: [], endorse: [], rest: "open", dueDate: "2027-01-20" } }); await x.kayit(F, "debt", 300, "2026-11-10");
-  x = await x.devret("2027-01-05"); tut(x); const p = await oturumAc(x);
+  x.git("2027-01-05"); x = await x.devret("2027-01-05"); tut(x); const p = await oturumAc(x);
   const cumle = async id => { await kapat(p); await p.evaluate(i => window.HOF.accounts.open(i), id); await p.locator(UST).getByRole("button", { name: "Alacak Yaz", exact: true }).waitFor(); await p.waitForFunction(s => /faturası yok|Hareketler/.test(document.querySelector(s)?.innerText || ""), UST, { timeout: 5000 }).catch(() => null); await p.waitForTimeout(700); return yazi(p, UST); };
   const a = await cumle(A); await cek(p, "g25-devreden"); const f = await cumle(F);
   await hucre("G25-1", "geçen yıldan açık faturası devreden cari: 'Bu yıl faturası yok. Geçen yıldan devreden faturası Hareketler'deki devir satırında.'", [true, false], () => [/Bu yıl faturası yok\. Geçen yıldan devreden faturası Hareketler['’]deki devir satırında\./.test(a), /Bu carinin faturası yok/.test(a)]);

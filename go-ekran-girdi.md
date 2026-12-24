@@ -11,6 +11,7 @@ Kullanıcı (02.12.2026, "önerilerini uygula"; 03.12.2026, "ÖNERİLERİNİ UYG
 - **S-MMI-2** Müşterideki Alacak Yaz'da **Neden**: İndirim / İskonto, Diğer (varsayılan). **S-MMI-7** Değersiz Alacak'lı cariyi alacaklı yapan yeni Alacak Yaz'da uyarı + onay.
 - **DOKUNMADAN KAYDET** (23.12.2026): düzenleme penceresi açılıp değişiklik yapılmadan kaydedilince veri tabanında hiçbir bilgi değişmez.
 - **S-255-6** Ödeme Hatırlatma avansı saymaz: tamamı sunucuda, ekranda iş yok.
+- **Günlük iş incelemesinden kalanlar** (kullanıcı 23.12.2026, AYNEN: "Önerini uygula, 2.5.5 e bırak, tasnif et ve sıralamasını ve yapacak ajanı, betiğini belirle"): eskiden beri var olan beş küçük ekran kusuru bu paketindir (3.11, 3.12); hiçbiri tutar, bakiye ya da kayıt kuralı değiştirmez.
 
 Baş mimar (kullanıcıya gösterilir): Düzelt'te kutunun değeri KAYDIN kendisinden gelir, carinin varsayılanından değil; varsayılan yalnız kullanıcı kutusuna dokunursa gönderilir · Düzelt'te gösterilen sayı ödemenin bugünkü avansıdır, ödeme gününün açık borcu değil · çekle verilen avans da aynı etiketi ve grubu alır ·
 toplu pencerede kutular işaretsiz gelir (yanlışlıkla topluca gider yazılmasın), "Tümünü Seç" bir onay kutusudur · cümlelerdeki tutar "3.000,00 TL" biçiminde AYNEN yazılır, liste ve toplamlardaki tutar ekranın para yazımıyla (₺).
@@ -68,6 +69,14 @@ Kutu işaretliyken not: "Açık borcunuz varsa önce o kapanır, kalanı gider y
 
 **3.10 Görünüm.** Kutu "Kredi Kartına İade" kutusuyla, Gider Türü ve Neden "Ödeme Yolu" seçicisiyle aynı yazı ailesi, punto, yükseklik ve çerçevede (e2e'de hesaplanmış stille). Görünen adlar her sözcüğü büyük, cümleler cümle düzeninde; "Bu caride hep işaretli gelsin" kullanıcının onayladığı metindir, cümle düzeninde kalır ve test/yazim-duzeni.test.mjs'in onay kutusu istisna listesine eklenir.
 
+**3.11 Tahsilat / Ödeme formundan evrak penceresine tarih ve açıklama.** Bugün Tahsilat Yolu › Çek / Senet seçilip kaydedilince açılan evrak penceresine yalnız cari, tutar ve fatura geçiyor; formda yazılan tarih ve açıklama düşüyor (Alış Tarihi bugün, Açıklama boş). `HOF.cheques.newFor` (hof-cheques.js:746) iki yeni alan alır: `date` ("YYYY-AA-GG") ve `note`; ikisi `preset`'e girer. `chequeForm`: `issueDate` başlangıcı `cheque?.issueDate || preset?.date || todayIso()`, `note` başlangıcı `cheque?.note || preset?.note || ""`. HA:1356'daki çağrı `date: data.date, note: data.note` verir. Fatura kartındaki aynı çağrıyı `gunluk` paketi yazar; ALAN ADLARI bunlardır, değiştirme. Vade Tarihi önceden dolmaz (evrakın kendi vadesidir); verilmeyen alanda bugünkü davranış.
+
+**3.12 Dört küçük yazı.**
+- Anlık Durum, Toplam Borç kutusu (hof-overview.js:163): "₺1.720 çek 7 gün içinde" → "₺1.720 çek vadesi geçmiş ya da 7 gün içinde" (sayı zaten geciken + bugün + 7 gündür; sayı AYNEN).
+- Nakit Akış satırının kaynak adı (`ROW_LABELS`, hof-overview.js:302): eksik üç ad eklenir, sunucudaki `SOURCE_TEXT` (server/routes/overview.mjs:43) ile AYNEN: `pos` "POS", `posBlocked` "Blokeli POS", `posFee` "Komisyon Tahsili". Süzgeç kutuları (`SOURCE_LABELS`) DEĞİŞMEZ. Bankaya tahsile verilmiş çek ve senet ekranda "Çek" / "Senet" olarak KALIR (satırın kaynağı `cheque` / `note`; 2.2.0 kararı, server/routes/cheques.mjs:1012: 'ekrandaki kaynak etiketi bugünkü gibi çalışır'; satırın metninde zaten "Bankada Tahsilde · <banka>" yazar; PDF ve Excel "Tahsildeki Çek ve Senet" yazar): `row.flow` ekranda KULLANILMAZ.
+- Cari kartında ve taksit kartında "· Kayda git" (HA:582, hof-plans.js:518) bağlantının DIŞINDA duran bir yazı, tıklanmıyor: aynı `<a data-act="reveal">` içine alınır, "Kayda Git" yazılır. Başka sayfadaki ve tabloda bulunamayan kaydın yazıları AYNEN.
+- Devredilmiş caride Faturalar bölümü (HA:644) boşken: carinin hareketlerinde (`account.ledger`) kimliği `devir-<yıl>-kalem-inv:` ile başlayan satır varsa cümlenin başı "Bu yıl faturası yok. Geçen yıldan devreden faturası Hareketler'deki devir satırında." olur; öbür carilerde "Bu carinin faturası yok." AYNEN. "Üstteki … ile kesin." ucu iki hâlde de kalır.
+
 ## 4. DOKUNULMAZ
 Tahsilat formu · Kredi Kartına İade davranışı · Kapatılacak Fatura listesi · hof-bank.js · takvim / zil sayıları ve tutarları · Müşteri carisinin "Tahsilat Gir" düğmesi · cari kartındaki Gecikmiş Borç · WhatsApp ekranları · mobil Tahsilat ve Stok formları.
 
@@ -93,15 +102,22 @@ Tahsilat formu · Kredi Kartına İade davranışı · Kapatılacak Fatura liste
 | 17 | Müşteri satış 1.000, tamamı Değersiz; Borç Yaz 200; Alacak Yaz 500 → Vazgeç; yeniden → Yine de Kaydet | soruda "300 TL"; Vazgeç'te 200 borçlu ve satır yok; onayda 300 alacaklı | yeni istek kimliğiyle çift tıklama: 800 alacaklı |
 | 18 | KENDİ carisinde (Diğer; 16.10 nakit Ödeme 9.000, kutu, Kira, "hep" işaretli kaydedilmiş) telefondan Ödeme 1.250 | kutu işaretli, Kira; bakiye 0; bu carinin 770'i 10.250 | alan düşerse 1.250 borçlu |
 | 19 | Müşteri carisinde Ödeme (masaüstü ve telefon) | kutu yok; masaüstünde "Müşteriye ödeme iade ya da avans olarak yazılır." | — |
+| 20 | Tahsilat 640,00, tarih 02.11.2026, açıklama "kapora", yol Çek / Senet, Kaydet · aynısı Ödeme'de (tarih 03.11.2026) | evrak penceresinde Alış Tarihi 02.11.2026 (Ödeme'de Veriliş Tarihi 03.11.2026), Açıklama "kapora", tutar 640,00, Vade boş; vade 10.01.2027 yazılıp kaydedilince cari satırının tarihi 02.11.2026 | bugün 05.11.2026 ve boş açıklama |
+| 21 | DEĞİŞMEZ: Çek / Senet sayfasından Çek / Senet Al · kayıtlı çek Düzenle | Alış Tarihi bugün, Açıklama boş · çekin kendi tarihi ve açıklaması | varsayılanı öne alan kod kayıtlı çeki değiştirir |
+| 22 | Tedarikçiye verilen çek 1.720,00, vadesi 8 gün geçmiş; Anlık Durum | "₺1.720 çek vadesi geçmiş ya da 7 gün içinde" | bugün "7 gün içinde" |
+| 23 | Nakit Akış: ileri tarihli POS geçişi, komisyonu ayrı çekilen POS, tahsile verilmiş çek | satırlarda "POS", "Komisyon Tahsili"; tahsile verilmiş çekin satırında "Çek" (bugünkü gibi); PDF DEĞİŞMEZ ("POS", "Komisyon Tahsili", "Tahsildeki Çek ve Senet") | bugün "pos", "posFee" |
+| 24 | Kayda bağlı caride ve taksit kartında "Kayda Git" yazısına tıklanır | pencere kapanır, kayıt tabloda açılır | bugün hiçbir şey olmaz |
+| 25 | Devredilmiş dosyada geçen yıldan açık faturası devreden cari · hiç faturası olmayan cari | "Bu yıl faturası yok. Geçen yıldan devreden faturası …" · "Bu carinin faturası yok." | — |
 
 ## 6. TESTLER
-Yeni e2e: `test/e2e/senaryo-gider-odemesi-255.mjs` (1–14, 18, 19; insan hızında tıklama + Tab, kayıttan sonra veri tabanı okunur; pencere seçicisi en üstteki pencereye bağlanır, beklenen soru `if (varsa)` ile atlanmaz) ve `test/e2e/senaryo-alacak-nedeni-255.mjs` (15–17). Birim: `test/gider-formu-255.test.mjs` (gönderim tablosu; sahte sunucu sözleşme §10'daki retleri verir).
+Yeni e2e: `test/e2e/senaryo-gider-odemesi-255.mjs` (1–14, 18, 19; insan hızında tıklama + Tab, kayıttan sonra veri tabanı okunur; pencere seçicisi en üstteki pencereye bağlanır, beklenen soru `if (varsa)` ile atlanmaz) ve `test/e2e/senaryo-alacak-nedeni-255.mjs` (15–17, 20–25). Birim: `test/gider-formu-255.test.mjs` (gönderim tablosu; sahte sunucu sözleşme §10'daki retleri verir).
 **DOKUNMADAN KAYDET listesi** test/fixtures/duzenleme-para.mjs'e (aynı PUT çağrısının ek satırları, `cagri: 0`): `{ dosya: "hof-accounts.js", pencere: "Ödemeyi Düzelt › Gider Ödemesi (Karşılığını da Yaz)", adim: "gider-odemesi", cagri: 0 }` ve
 `{ dosya: "hof-accounts.js", pencere: "Alacak Kaydını Düzelt › Neden", adim: "alacak-nedeni", cagri: 0 }`. İki adım `test/e2e/senaryo-dokunmadan-para.mjs`'te hücre 6, 7 ve 15 ile yazılır; dosya başlangıç ağacında yoksa `senaryo-dokunmadan-genel.mjs` kalıbıyla açılır ve ana oturuma yazılır.
 Beklentisi değişir: zilde / takvimde tedarikçi ya da diğer carinin ödeme avansını "Tahsilat alınmadı", "Tahsil Edilecek Borç" ya da "Tahsilat Gir" ile bekleyen e2e'ler → yeni grup / etiket / düğme (S-PG-6); müşteri kalemleri DEĞİŞMEZ.
 Dar liste: duzenleme-pencereleri, yazim-duzeni, lisans-servisi-izolasyonu, platform-tasinabilirlik, ci-kapi-listesi (yeni e2e'lerin ci.yml satırı ana oturumda), kanit-araci; e2e senaryo-cari-vade-245, senaryo-pil-karti-245, senaryo-tyk-tur2a-250, senaryo-211, senaryo-mobil-yazma-247. Uçtan uca koşu `go-sunucu` birleşince; o güne dek e2e "denenmedi" yazılır.
 
 ## 7. KOMŞULAR (`grep -rlE -- "<desen>" test | wc -l`, 2.5.4 ağacı)
+3.11 / 3.12 için: `git grep -nE "Kayda git|7 gün içinde|faturası yok|cheques\.newFor|ROW_LABELS" -- test` (bugün bekleyen ekran testi yok; bulursan rapora yaz).
 `hof-accounts` 38 · `hof-alerts` 9 · `hof-overview` 7 · `chequeForm|hof-cheques` 15 · `Tahsil Edilecek Borç` 49 · `Tahsilat alınmadı` 3 · `Kapatılacak Fatura` 97 · `Alacak Yaz` 92 · `mobile-write|mobil/yazma` 6. Bugünkü yardım metnini ("alınan mal, hizmet faturası") bekleyen test 0.
 
 ## 8. KILAVUZA GİRECEK CÜMLE (ana oturum işler; `docs/kilavuz/…Kilavuzu.html:242`'deki eski gider maddesinin yerine)
@@ -116,10 +132,10 @@ Görüntüsü değişen ekranlar: Ödeme formu (kutu, bilgi satırı), Alacak Ya
 - Sıkışırsa düşebilecekler (yalnız ana oturum kararıyla, sırayla): "Bu caride hep işaretli gelsin", "Verilen Avanslar" süzgeci.
 
 ## 10. DOSYA ALANI
-client/assets: hof-accounts.js, hof-promises.js, hof-alerts.js, hof-overview.js, hof-cheques.js, hof-ui.css (yalnız kendi bölümün); client/mobil/yazma.js ve gerekiyorsa mobil stil dosyası; §6'daki testler, test/fixtures/duzenleme-para.mjs, test/yazim-duzeni.test.mjs (yalnız istisna satırı). Başka dosya YOK (server/, hof-bank.js, package.json, ci.yml, kılavuz, CHANGELOG). hof-accounts.js'te değişikliğini `editEntry` + kendi işlevinde topla: `fatura-2` aynı dosyaya senden sonra girer.
+client/assets: hof-accounts.js, hof-promises.js, hof-alerts.js, hof-overview.js, hof-cheques.js, hof-plans.js (YALNIZ :518'deki bağlantı; dosyanın kalanı başka paketin), hof-ui.css (yalnız kendi bölümün); client/mobil/yazma.js ve gerekiyorsa mobil stil dosyası; §6'daki testler, test/fixtures/duzenleme-para.mjs, test/yazim-duzeni.test.mjs (yalnız istisna satırı). Başka dosya YOK (server/, hof-bank.js, package.json, ci.yml, kılavuz, CHANGELOG). hof-accounts.js'te değişikliğini `editEntry` + kendi işlevinde topla: `fatura-2` aynı dosyaya senden sonra girer.
 
 ## 11. HIZ
 Kart açılışında ek istek yok. Ödeme formu açılışında bir küçük istek (`open-payable`), formun açılmasını bekletmez. 500 kalemlik toplu pencere tek seferde çizilir, tür değişince yalnız o satır güncellenir.
 
 ## 12. SIRA (her adım ayrı commit)
-1 Ödeme formu kutusu, gönderim tablosu, bilgi satırları → 2 kart satırları + Karşılığını Yaz penceresi → 3 zil, takvim, Vade Takip → 4 Alacak Yaz Neden, yardım metinleri, Değersiz sorusu, çek cümlesi → 5 mobil → 6 DOKUNMADAN KAYDET satırları ve e2e.
+1 Ödeme formu kutusu, gönderim tablosu, bilgi satırları → 2 kart satırları + Karşılığını Yaz penceresi → 3 zil, takvim, Vade Takip → 4 Alacak Yaz Neden, yardım metinleri, Değersiz sorusu, çek cümlesi → 5 mobil → 6 evrak penceresine tarih ve açıklama, dört küçük yazı (3.11, 3.12) → 7 DOKUNMADAN KAYDET satırları ve e2e.
