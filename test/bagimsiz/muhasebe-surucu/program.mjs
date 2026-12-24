@@ -132,7 +132,9 @@ const istekKimligi = () => randomUUID().replace(/-/g, "");
 const altHesap = {}; // program alt hesap kodu → kâhin anahtarı (102.B1, 108.POS1, 309.KK1, 300.KR1)
 const CARI_TUR = { musteri: "customer", tedarikci: "supplier", diger: "other" };
 const olaylar = [];
-const program = { senaryo: s.ad, tz: process.env.TZ || "", program: PROGRAM === ROOT ? "bu-depo" : PROGRAM, ilk_tarih: ilkTarih, olaylar, raporlar: {}, kurulum: [], alt_hesap: altHesap, cari_kimlik: {}, cari_no: {}, adim: ADIM };
+// SÜRÜCÜ BAKIMI 10e: Finansman Gideri türü (780) 2.5.5'te geldi (S-MMI-4 = A); tür programın kendi listesinden okunur — tanımayan sürümde eskisi gibi türsüz gönderilir ve karşılaştırıcı 770 bekler.
+const FINANSMAN_VAR = Boolean((await import(pathToFileURL(path.join(PROGRAM, "server", "lib", "invoice-math.mjs")).href)).EXPENSES?.finance);
+const program = { finansman: FINANSMAN_VAR, senaryo: s.ad, tz: process.env.TZ || "", program: PROGRAM === ROOT ? "bu-depo" : PROGRAM, ilk_tarih: ilkTarih, olaylar, raporlar: {}, kurulum: [], alt_hesap: altHesap, cari_kimlik: {}, cari_no: {}, adim: ADIM };
 
 async function kur(ad, method, url, body) {
   const r = await api(method, url, body, `kurulum:${ad}`);
@@ -335,7 +337,7 @@ function faturaGovdesi(o, kind) {
       else for (const parca of bol(tutar, x.miktar)) lines.push({ itemId: ids.urun[x.urun], goods: true, name: s.urunler?.[x.urun]?.ad || x.urun, qty: parca.qty, unitPrice: fiyat(parca.fiyat), ...ortak });
     });
   } else {
-    const gider = { genel: "other", satis: "marketing", finansman: "", demirbas: "asset" }[o.gider_turu || "genel"];
+    const gider = { genel: "other", satis: "marketing", finansman: FINANSMAN_VAR ? "finance" : "", demirbas: "asset", diger: "other" }[o.gider_turu || "genel"];
     // Kalemsiz belge (hizmet / gider): miktar = kuruş sayısı, birim fiyat 0,01 TL — satır toplamı aynı (M), KDV aynı satırdan. Sürücü bakımı 2: kâhinin
     // kalemsiz KISMİ iadesi (ör. s57 I1 30,00 / F1 90,00) asıl satırdan miktarla seçilir (iade birim fiyatı asıl satırınki, miktar en çok 3 ondalık —
     // routes/invoices.mjs return lines); önceki 1 × M satırında 0,333 × 90,00 = 29,97 (3 kuruş eşleme farkı) çıkıyordu, şimdi tam sayı miktar.
@@ -376,6 +378,8 @@ async function pesinSatirlari(fatura) {
 const benzer = { similarOk: true, cashForce: true, force: true, exceedOk: true };
 const sonuc = (o, r, ek = {}) => ({ durum: r.ok ? "yapildi" : "red", status: r.status, ...(r.ok ? {} : { kod: r.kod, ileti: r.ileti }), ...ek });
 const apiYok = (neden, is = "") => ({ durum: "api_yok", neden, ...(is ? { is } : {}) });
+// SÜRÜCÜ BAKIMI 10f: o olayda "Kapatılacak Fatura" listesinde bulunmayan (devredilmiş dosyada 31 Aralık'ta kapanmış) fatura; olay kaydına `fatura_listede_yok` yazılır.
+let listedeYok = "";
 const uygulanmadi = (is, neden) => ({ durum: "uygulanmadi", is, neden });
 
 async function cariGiris(c, body) {
@@ -954,8 +958,10 @@ async function uygula(o, no) {
         return sonuc(o, r, { yol: v.kaynak === "kayit" ? "kayıt kartı › Tahsilat (Kart = POS)" : "Stok › Çıkış (Satış, Peşin Kart = POS)", ...(p.uyari ? { uyari: p.uyari } : {}) });
       }
       await cariAc(v.cari);
+      // SÜRÜCÜ BAKIMI 10f: 31 Aralık'ta kapanmış fatura yeni yılda listede çıkmaz; kullanıcı fatura seçmeden girer ('Önce en eski borcu kapat'). Modele göre o gün AÇIK olan bir fatura
+      // listede yoksa karşılaştırıcı bunu ayrı fark yazar (redler: LISTEDE_YOK).
       const bag = v.fatura && ids.olay[v.fatura] ? await bagKimligi(v.fatura, v.cari, giris ? "sale" : "purchase") : "";
-      if (bag === null) return { durum: "red", status: "ekran", kod: "devir-kalem-yok", ileti: `${v.fatura} "Kapatılacak Fatura" listesinde yok (devredilmiş ve kapanmış; istek gönderilmedi)`, yol: "ekran ön koşulu" };
+      if (bag === null) listedeYok = v.fatura;
       const fatura = bag ? { invoiceId: bag } : {};
       // SÜRÜCÜ BAKIMI 9: evrak formunda (Çek / Senet Ver, Ciro Et) Gider Ödemesi kutusu yok → ekran ön koşulu reddi (istek gönderilmez — ders 3)
       if (v.gider_odemesi && EVRAK_YOLU.has(v.yol)) return { durum: "red", status: "ekran", kod: "expense-linked-doc", ileti: "çek / senet formunda Gider Ödemesi kutusu yok (istek gönderilmedi)", yol: "ekran ön koşulu" };
@@ -1937,6 +1943,10 @@ try {
     program.olayTarihi = o.tarih || program.saat;
     try {
       r = await uygula(o, no);
+      if (listedeYok) {
+        r.fatura_listede_yok = listedeYok;
+        listedeYok = "";
+      }
     } catch (e) {
       r = { durum: "surucu_hatasi", ileti: String(e?.stack || e).slice(0, 600) };
     }

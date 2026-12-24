@@ -71,6 +71,27 @@ OZ = oz_denetim()
 # SÜRÜCÜ BAKIMI 8: devir dışı kâhin redleri (tam koşu; olay no → red) — Izli'nin devirden sonrasını göremediği olay türleri için (yalnız kdv_sirayla_mahsup).
 TAM_KAHIN_RED = {int(r_["olay"]): {"kod": r_["kod"], "neden": r_.get("neden", "")} for r_ in OZ.get("kahin_redler") or [] if r_.get("tur") == "kdv_sirayla_mahsup" and r_.get("olay")}
 
+# SÜRÜCÜ BAKIMI 10e — EXCEL KARTININ VADE DÜZENİ: Excel / Sheets yüklemesi kartı "Toplam + Taksit Sayısı + İlk Vade"den AYLIK taksitlerle kurar; düzensiz vadeli kart programa girilemez.
+# Modele programa GERÇEKTEN girilen kart verilir (ilk vade + n ay, tutarlar aynı) ve beklenen raporlar modelin kendi koşusundan alınır (öz denetim yukarıda senaryonun kendi hâliyle koştu;
+# yalnız bellekteki kopya, kâhinin dosyasına yazılmaz). Önceki bakımlar bu satırları ÖLÇÜLEMEDİ sayıyordu.
+def ay_sonrasi(gun, n):
+    y, a, g = (int(x) for x in gun.split("-"))
+    y, a = y + (a - 1 + n) // 12, (a - 1 + n) % 12 + 1
+    son = [31, 29 if y % 4 == 0 and (y % 100 or y % 400 == 0) else 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][a - 1]
+    return f"{y:04d}-{a:02d}-{min(g, son):02d}"
+
+
+VADE_ESLE = {}
+for i_, o_ in enumerate(S["olaylar"], start=1):
+    t_ = o_.get("taksitler") or []
+    y_ = [dict(x_, vade=ay_sonrasi(t_[0]["vade"], n_)) for n_, x_ in enumerate(t_)]
+    if o_["tur"] == "taksit_excel" and y_ != t_:
+        VADE_ESLE[i_] = {"senaryo": [x_["vade"] for x_ in t_], "programa_girilen": [x_["vade"] for x_ in y_]}
+        S["olaylar"][i_ - 1] = dict(o_, taksitler=y_)
+if VADE_ESLE:
+    for d_ in list(B["dallar"]):
+        B["dallar"][d_] = dict(B["dallar"][d_], **json.loads(json.dumps(M.Model(json.loads(json.dumps(S)), M.Kurallar.etiketten(d_)).kos())))
+
 # ------------------------------------------------------------------------------------------------ 1. bugünkü kural değişimleri (DEĞİŞİM tablosu)
 # Her satır: etiket → (dayanak metni, iş). Dayanaklar AYNEN plan / kitap / iş listesinden; program kodundan değil.
 ETIKET = {
@@ -125,7 +146,8 @@ def degistir(m, k, d):
         # 12 108.90'ı kaldırdı) programda (14.11.2026): BUGÜN dönüşümleri kalktı.
         # SÜRÜCÜ BAKIMI 4: KG2-H03 / KG3-KAYIT / KG8-IADE-KDV / KG24-IHRACAT / F06-GIDER-TURU dönüşümleri kalktı (Ç7b tur 2–2e programda). Finansman gider türü (780) Ç7b B-1 = B
         # ile 2.5.1'de: BUGÜN görünümünde 770 (U, kimlik 2.5.1-Ç7b-B1).
-        elif h == "780" and tur in ("alis_faturasi", "alis_iade_faturasi") and v.get("gider_turu") == "finansman":
+        # SÜRÜCÜ BAKIMI 10e: tür 2.5.5'te programda (S-MMI-4 = A) → dönüşüm yalnız türü tanımayan sürümde.
+        elif h == "780" and tur in ("alis_faturasi", "alis_iade_faturasi") and v.get("gider_turu") == "finansman" and not P.get("finansman"):
             n = "770"
             et.add("F06-FINANSMAN-251")
         # SÜRÜCÜ BAKIMI 3: C1-ALT-90 kalktı — program '.90' alt hesaplarını yazar (general-ledger.mjs 600.90 / 602.90 / 649.90 / 770.90); karşılaştırma ana hesap düzeyinde.
@@ -552,7 +574,7 @@ devir_sonrasi = []   # devirden sonraki rapor olayları
 def kahin_tam():
     uygulandi = {"yapildi", "faturada", "onceden", "rapor", "devir", "red"}
     cikar = {i for i in range(1, len(S["olaylar"]) + 1) if (padim.get(str(i)) or {}).get("durum") not in uygulandi and str(i) in padim}
-    s2, fin = MK.finansman_yok(S)
+    s2, fin = (json.loads(json.dumps(S)), 0) if P.get("finansman") else MK.finansman_yok(S)   # SÜRÜCÜ BAKIMI 10e
     sira = [i for i in range(1, len(S["olaylar"]) + 1) if i not in cikar]
     s2["olaylar"] = [s2["olaylar"][i - 1] for i in sira]
     try:
@@ -704,9 +726,21 @@ def devir_kodlari(x):
     return sorted({k2 for k in str(x.get("kod") or "").split(",") if k for k2 in DEVIR_KOD.get(k, [k])})
 
 
+def kahin_acik_kalan(i, o):
+    """SÜRÜCÜ BAKIMI 10f: modelin o olaydan HEMEN ÖNCEKİ Açık Faturalar'ında bu faturanın kalanı (kuruş; listede yoksa 0)."""
+    s2 = json.loads(json.dumps(S))
+    s2["olaylar"] = s2["olaylar"][: i - 1] + [{"tur": "rapor", "rapor": "acik_faturalar", "ad": "_liste", "cari": o["cari"], "tarih": o["tarih"]}]
+    return sum(x["kalan"] for x in M.Model(s2, DAL).kos()["raporlar"]["_liste"] if x["fatura"] == o["fatura"])
+
+
 redler = []
 for i, o in enumerate(olaylar, start=1):
     x = padim.get(str(i), {})
+    if x.get("fatura_listede_yok"):   # SÜRÜCÜ BAKIMI 10f
+        kalan_ = kahin_acik_kalan(i, o)
+        if kalan_:
+            redler.append({"no": i, "tur": o["tur"], "id": o.get("id", ""), "kahin": {"kod": "", "neden": f"{o['fatura']} o gün açık, kalanı {kalan_} kuruş"},
+                           "program": {"status": "ekran", "kod": "devir-kalem-yok", "ileti": f"{o['fatura']} \"Kapatılacak Fatura\" listesinde yok; işlem fatura seçmeden girildi"}, "sonuc": "LISTEDE_YOK"})
     pr = x.get("durum") == "red"
     kr = i in kred
     if x.get("durum") in ("uygulanmadi", "api_yok", "bekleyen"):
@@ -939,6 +973,11 @@ def mali_satirlar(o, r, ad, var_olan, kaynak=None):
         if cikar:
             x["kahin_kosusu"] = f"programın uygulamadığı olaylar çıkarılarak ({len(cikar)} olay)"
         out.append(x)
+    # SÜRÜCÜ BAKIMI 10e: arşiv bilançosunda kapanış fişi yazılıdır, dönem sonucu 590 / 591'de HESAP satırıdır; farkı 153'ün kalemsiz iade farkına kuruşu kuruşuna eşitse aynı sınırdır.
+    d153 = [x["program"] - x["kahin"] for x in out if x["alan"] == "bil_hesap" and str(x["anahtar"]).endswith("|153") and x["sinif"] == "OLCULEMEDI" and None not in (x["program"], x["kahin"])]
+    for x in out:
+        if d153 and x["sinif"] == "SINIFLANMADI" and x["alan"] == "bil_hesap" and str(x["anahtar"]).split("|")[-1] in ("590", "591") and None not in (x["program"], x["kahin"]) and x["program"] - x["kahin"] == sum(d153):
+            x["sinif"], x["aciklama"] = "OLCULEMEDI", f"{MK.IADE_ACIKLAMA}; arşivde dönem sonucu yazılıdır, farkı 153'ün farkına ({sum(d153)} kuruş) birebir eşit"
     # İkinci geçiş: türev satırlar (kalem / toplam / hesaplanmış Dönem Net Kârı) önce aynı raporun mali hesap satırlarından, dayanak yoksa var olan karşılaştırmadan.
     for x in out:
         if x["sinif"] == "SINIFLANMADI" and MK.turev_satiri(x["alan"], x["anahtar"]):
@@ -1292,6 +1331,7 @@ sonuc = {
     # SÜRÜCÜ BAKIMI 5: "atlandi" = programın Excel'den atladığı satır (kâhine uygulanmadı — kâhin bakımı 14 A6); sessizce geçmez: elle sınıf yoksa SINIFLANMADI (kâhinin her
     # cari anahtarı ayrı kişidir — sürücü her cariye ayrı telefon yazar — S219 = A ile atlanmamalı).
     "uyarilar": [{"no": x["no"], "tur": x["tur"], "uyari": x.get("uyari") or x.get("eksik")} for x in P["olaylar"] if x.get("uyari") or x.get("eksik")],
+    **({"vade_esleme": VADE_ESLE} if VADE_ESLE else {}),
     "redler": redler, "adim_farklari": adim_farklari, "raporlar": raporlar, "son": son, "degismezler": degismez, "ozet": ozet,
     "etiketler": {k: {"dayanak": v[0], "is": v[1]} for k, v in ETIKET.items()},
     "bekleyen_olay": sum(1 for x in P["olaylar"] if x.get("durum") == "bekleyen"),
