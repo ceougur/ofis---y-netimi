@@ -17,4 +17,9 @@ B-3 (taslak) işaretli ödemenin kapattığı borcun tarihi ödemeden sonraya (y
 
 G4: 11 hücre devirli = devredilmemiş, Devri Yenile sonrası AYNI (devir.mjs, çıkış 0). G2/G3: tohum 1, 30 cari × 2 yol, 554 istek, 0 fark, Mutabakat yeşil, Σ kalan = bakiye.
 
-SÜREN KOŞU: is2 (ek hücreler yeni / önceki, ekran), is3 (kutusuz rastgele yeni ↔ önceki; ikiz tohum 2).
+EKRANDAN (B-1): yeni kod "kutu görünür: false", bildirim "Ödeme kaydedildi. Bakiye 3.000,00 Borçlu"; önceki kod kutu görünür, gider 3.000, bakiye 0.
+Ek hücreler (yeni ↔ önceki): satış 5.000 tam iade, kira 3.000 → gider 0 / iade edilmiş fatura 3.000 açık ↔ 3.000 / 0 · tedarikçi satış 10.000 ↔ alış 10.000, beş ay 3.000 kira → toplam gider 5.000, bakiye +10.000 ↔ 15.000, 0
+ · satış 8.000 + alış 5.000, kira 3.000 → gider 0 ↔ 3.000 · satış 10.000 + 6.000 tahsil + tam iade, 12.000 → gider 2.000, bakiye +4.000 ↔ 12.000, −6.000 (doğrusu 6.000, 0).
+G2/G3 tohum 2: 40 cari × 2 yol, 722 istek, 0 fark.
+
+SÜREN KOŞU: is4 (öneri tek satırının ayrı kopyada sınanması), hız.
