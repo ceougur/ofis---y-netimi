@@ -1,0 +1,1205 @@
+TAP version 13
+# (node:24047) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: G1 faturadan tahsilat
+    # Subtest: [G1-1, G1-2] iki POS: seçilen POS, taksit, provizyon ve son 4 hane faturaya bağlı kayıtta
+    ok 1 - [G1-1, G1-2] iki POS: seçilen POS, taksit, provizyon ve son 4 hane faturaya bağlı kayıtta
+      ---
+      duration_ms: 658.554345
+      type: 'test'
+      ...
+    # Subtest: [G1-6, G1-7, G1-8] payHint: müşterinin borcu ve mahsup edilebilecek tutar
+    not ok 2 - [G1-6, G1-7, G1-8] payHint: müşterinin borcu ve mahsup edilebilecek tutar
+      ---
+      duration_ms: 352.000463
+      type: 'test'
+      location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:101:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        kaydeden yanıtta alan var, fark yok
+        + actual - expected
+        
+        + undefined
+        - null
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: ~
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:109:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 1 - G1 faturadan tahsilat
+  ---
+  duration_ms: 1011.9756
+  type: 'suite'
+  location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:81:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: G2 aynı faturayı iki kişinin düzenlemesi
+    # Subtest: [G2-1, G2-3, G2-4] kaydedilmiş fatura: ikinci kişinin eski formu reddedilir; tahsilat, mahsup ve bağlanan çek ret nedeni değildir
+    not ok 1 - [G2-1, G2-3, G2-4] kaydedilmiş fatura: ikinci kişinin eski formu reddedilir; tahsilat, mahsup ve bağlanan çek ret nedeni değildir
+      ---
+      duration_ms: 456.785487
+      type: 'test'
+      location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:156:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        eski form: 200 {"id":"invoice-9450d1bf-06d1-428a-8fdc-e9b7be6264af","kind":"sale","kindLabel":"Satış Faturası","scenario":"service_sale","scenarioLabel":"Hizmet Satışı","status":"issued","statusLabel":"Kaydedildi","number":"FIS2026000000001","displayNo":"FIS2026000000001","internalNumber":false,"ettn":"0650c785-20e4-4802-afd5-393161d8fcc1","issueDate":"2026-12-08","issueTime":"07:00","accountId":"account-bc6f164 
+        
+        200 !== 409
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 409
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        expectStatus (file:///root/destek-ortam/gunluk/eski/test/banka-210-hesap-ortak.mjs:57:10)
+        reddet (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:153:5)
+        TestContext.<anonymous> (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:165:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: [G2-2, G2-4] taslak: PUT ve Kaydet eski sürümle reddedilir, numara verilmez; sürümsüz istek ve toplu kaydetme geçer
+    not ok 2 - [G2-2, G2-4] taslak: PUT ve Kaydet eski sürümle reddedilir, numara verilmez; sürümsüz istek ve toplu kaydetme geçer
+      ---
+      duration_ms: 346.300942
+      type: 'test'
+      location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:185:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        taslak PUT: 200 {"id":"invoice-69ef7db6-c1a6-4f06-a796-10a69709bc99","kind":"sale","kindLabel":"Satış Faturası","scenario":"service_sale","scenarioLabel":"Hizmet Satışı","status":"draft","statusLabel":"Taslak","number":"","displayNo":"Taslak","internalNumber":false,"ettn":"481a847b-2944-440c-8c12-41ec79725634","issueDate":"2026-12-08","issueTime":"07:00","accountId":"account-5657aaf8-75e2-4d6d-a3ea-26520b546381", 
+        
+        200 !== 409
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 409
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        expectStatus (file:///root/destek-ortam/gunluk/eski/test/banka-210-hesap-ortak.mjs:57:10)
+        reddet (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:153:5)
+        TestContext.<anonymous> (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:192:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: [G2-7] faturanın çeki kendi kartından düzeltilirse açık fatura formu onu geri almaz
+    not ok 3 - [G2-7] faturanın çeki kendi kartından düzeltilirse açık fatura formu onu geri almaz
+      ---
+      duration_ms: 387.602964
+      type: 'test'
+      location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:209:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        çeki değişmiş fatura: 200 {"id":"invoice-668adc06-a245-4375-bc99-ea5c69b63011","kind":"sale","kindLabel":"Satış Faturası","scenario":"service_sale","scenarioLabel":"Hizmet Satışı","status":"issued","statusLabel":"Kaydedildi","number":"FIS2026000000001","displayNo":"FIS2026000000001","internalNumber":false,"ettn":"d5856ce1-06c5-479e-8d17-8ccbad4d804d","issueDate":"2026-12-08","issueTime":"07:00","accountId":"account-aa05fa9 
+        
+        200 !== 409
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 409
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        expectStatus (file:///root/destek-ortam/gunluk/eski/test/banka-210-hesap-ortak.mjs:57:10)
+        reddet (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:153:5)
+        TestContext.<anonymous> (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:216:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: [G2-5, G2-6] portal taslağı EDM'den silinmiş: Düzenle tek seferde, Kasa / stok sorusundan sonra da geçer
+    ok 4 - [G2-5, G2-6] portal taslağı EDM'den silinmiş: Düzenle tek seferde, Kasa / stok sorusundan sonra da geçer
+      ---
+      duration_ms: 554.881129
+      type: 'test'
+      ...
+    1..4
+not ok 2 - G2 aynı faturayı iki kişinin düzenlemesi
+  ---
+  duration_ms: 1746.041524
+  type: 'suite'
+  location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:150:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: G4 silinen / iptal edilen alışın fiyatı
+    # Subtest: rastgele dizi: 2–6 alış, 1–3'ü rastgele sırayla silinir; kart ve her günün fiyatı ikizle aynı (4.000 dizi)
+    not ok 1 - rastgele dizi: 2–6 alış, 1–3'ü rastgele sırayla silinir; kart ve her günün fiyatı ikizle aynı (4.000 dizi)
+      ---
+      duration_ms: 1.192176
+      type: 'test'
+      location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:286:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot find module '/root/destek-ortam/gunluk/eski/server/lib/stock-price.mjs' imported from /root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs"
+      code: 'ERR_MODULE_NOT_FOUND'
+      stack: |-
+        finalizeResolution (node:internal/modules/esm/resolve:275:11)
+        moduleResolve (node:internal/modules/esm/resolve:865:10)
+        defaultResolve (node:internal/modules/esm/resolve:989:11)
+        #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+        ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+        ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+        onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:680:36)
+        TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+        ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+        defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31)
+      ...
+    # Subtest: [G4-1, G4-2] iptal ve silme: fiyat, stok değeri ve sonraki satışın maliyeti
+    not ok 2 - [G4-1, G4-2] iptal ve silme: fiyat, stok değeri ve sonraki satışın maliyeti
+      ---
+      duration_ms: 389.045783
+      type: 'test'
+      location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:351:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        iptal
+        + actual - expected
+        
+          [
+        +   971,
+        +   20391
+        -   99.1,
+        -   2081.1
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 99.1
+        1: 2081.1
+      actual:
+        0: 971
+        1: 20391
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:358:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: [G4-3, G4-4, G4-5, G4-10, G4-15] önce / sonra başka alış, Düzenle ile değişen fiyat, aynı alış iki kez, iskonto ve iki kalem
+    not ok 3 - [G4-3, G4-4, G4-5, G4-10, G4-15] önce / sonra başka alış, Düzenle ile değişen fiyat, aynı alış iki kez, iskonto ve iki kalem
+      ---
+      duration_ms: 385.768527
+      type: 'test'
+      location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:373:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        önce 61,40
+        
+        512.5 !== 61.4
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 61.4
+      actual: 512.5
+      operator: 'strictEqual'
+      stack: |-
+        kontrol (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:378:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:380:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: [G4-6, G4-14] Düzenle ile çıkarılan ürün; eski faturaya sonradan eklenen ürün
+    not ok 4 - [G4-6, G4-14] Düzenle ile çıkarılan ürün; eski faturaya sonradan eklenen ürün
+      ---
+      duration_ms: 459.474037
+      type: 'test'
+      location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:417:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   512.5,
+        -   43.25,
+            12.5
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 43.25
+        1: 12.5
+      actual:
+        0: 512.5
+        1: 12.5
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:423:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: [G4-14] geçmişin ilk satırını belgenin öbür kalemi yazmışsa belge geçmişten eski sayılmaz
+    not ok 5 - [G4-14] geçmişin ilk satırını belgenin öbür kalemi yazmışsa belge geçmişten eski sayılmaz
+      ---
+      duration_ms: 435.6719
+      type: 'test'
+      location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:435:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   512.5,
+        +   13.5
+        -   61.4,
+        -   10
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 61.4
+        1: 10
+      actual:
+        0: 512.5
+        1: 13.5
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:444:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: [G4] silinen alıştan sonra elle verilen fiyat durur (silinen alışın fiyatıyla aynı olsa da)
+    not ok 6 - [G4] silinen alıştan sonra elle verilen fiyat durur (silinen alışın fiyatıyla aynı olsa da)
+      ---
+      duration_ms: 478.05294
+      type: 'test'
+      location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:448:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot find module '/root/destek-ortam/gunluk/eski/server/lib/stock-price.mjs' imported from /root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs"
+      code: 'ERR_MODULE_NOT_FOUND'
+      stack: |-
+        finalizeResolution (node:internal/modules/esm/resolve:275:11)
+        moduleResolve (node:internal/modules/esm/resolve:865:10)
+        defaultResolve (node:internal/modules/esm/resolve:989:11)
+        #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+        ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+        ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+        onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:680:36)
+        TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+        ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+        defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31)
+      ...
+    # Subtest: [G4-7, G4-16] Stok › Giriş silinir, Silinenler'den geri yüklenir; Düzelt ile fiyatı değişmiş giriş
+    not ok 7 - [G4-7, G4-16] Stok › Giriş silinir, Silinenler'den geri yüklenir; Düzelt ile fiyatı değişmiş giriş
+      ---
+      duration_ms: 426.518216
+      type: 'test'
+      location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:462:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        512.5 !== 43.25
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 43.25
+      actual: 512.5
+      operator: 'strictEqual'
+      stack: |-
+        silGeri (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:469:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:474:17)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: [G4-8, G4-9] toplu silme sırası belge tarihiyle; Silinenler'den dönen iptal edilmiş fatura fiyat yazmaz
+    not ok 8 - [G4-8, G4-9] toplu silme sırası belge tarihiyle; Silinenler'den dönen iptal edilmiş fatura fiyat yazmaz
+      ---
+      duration_ms: 466.219931
+      type: 'test'
+      location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:490:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   530,
+        +   9010
+        -   43.25,
+        -   735.25
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 43.25
+        1: 735.25
+      actual:
+        0: 530
+        1: 9010
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:497:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: [G4-17] fiyat geçmişinden eski belge: ondan önceki alışın fiyatı; öyle alış yoksa fiyat değişmez
+    not ok 9 - [G4-17] fiyat geçmişinden eski belge: ondan önceki alışın fiyatı; öyle alış yoksa fiyat değişmez
+      ---
+      duration_ms: 674.284951
+      type: 'test'
+      location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:505:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   530,
+        +   530
+        -   512.5,
+        -   512.5
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 512.5
+        1: 512.5
+      actual:
+        0: 530
+        1: 530
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:514:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: [G4-11, G4-12, G4-13] Aralık alışı Ocak'ta iptal edilir: yıl sonu devrinin açılış değeri belge yazılmamış gibi
+    not ok 10 - [G4-11, G4-12, G4-13] Aralık alışı Ocak'ta iptal edilir: yıl sonu devrinin açılış değeri belge yazılmamış gibi
+      ---
+      duration_ms: 587.514988
+      type: 'test'
+      location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:521:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   971,
+        +   1000,
+        -   99.1,
+        -   100,
+            120
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 99.1
+        1: 100
+        2: 120
+      actual:
+        0: 971
+        1: 1000
+        2: 120
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:534:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..10
+not ok 3 - G4 silinen / iptal edilen alışın fiyatı
+  ---
+  duration_ms: 4304.8108
+  type: 'suite'
+  location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:285:1'
+  failureType: 'subtestsFailed'
+  error: '10 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: G6 çekin yazısı
+    # Subtest: [G6-1, G6-5] alınan çek ve faturadaki çek: ekstre, Bu Faturayı Kapatanlar; başka hiçbir şey değişmez
+    not ok 1 - [G6-1, G6-5] alınan çek ve faturadaki çek: ekstre, Bu Faturayı Kapatanlar; başka hiçbir şey değişmez
+      ---
+      duration_ms: 560.155457
+      type: 'test'
+      location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:561:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+        +     'Çek alındı · Akbank Kızılay · vade 17.02.2027'
+        -     'Çek alındı · No AK-900 · Akbank Kızılay · vade 19.02.2027'
+            ],
+            [
+        +     'Çek alındı · Akbank Kızılay · vade 17.02.2027 · FIS2026000000001'
+        -     'Çek alındı · No AK-901 · Akbank Kızılay · vade 19.02.2027 · FIS2026000000001'
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'Çek alındı · No AK-900 · Akbank Kızılay · vade 19.02.2027'
+        1:
+          0: 'Çek alındı · No AK-901 · Akbank Kızılay · vade 19.02.2027 · FIS2026000000001'
+      actual:
+        0:
+          0: 'Çek alındı · Akbank Kızılay · vade 17.02.2027'
+        1:
+          0: 'Çek alındı · Akbank Kızılay · vade 17.02.2027 · FIS2026000000001'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:573:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: [G6-2] taksite sayılmış senet: cari ve kart satırı
+    not ok 2 - [G6-2] taksite sayılmış senet: cari ve kart satırı
+      ---
+      duration_ms: 619.93334
+      type: 'test'
+      location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:586:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+        +     'Senet alındı · No SN-70 · vade 09.03.2027'
+        -     'Senet alındı · No SN-70 · vade 19.03.2027'
+            ],
+            [
+        +     'Senet alındı · No SN-70 · vade 09.03.2027'
+        -     'Senet alındı · No SN-70 · vade 19.03.2027'
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'Senet alındı · No SN-70 · vade 19.03.2027'
+        1:
+          0: 'Senet alındı · No SN-70 · vade 19.03.2027'
+      actual:
+        0:
+          0: 'Senet alındı · No SN-70 · vade 09.03.2027'
+        1:
+          0: 'Senet alındı · No SN-70 · vade 09.03.2027'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:596:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: [G6-3, G6-4] ciro, karşılıksız, tahsile verme; kullanıcı notu, elle yazılmış açıklama, kilitli dönem
+    not ok 3 - [G6-3, G6-4] ciro, karşılıksız, tahsile verme; kullanıcı notu, elle yazılmış açıklama, kilitli dönem
+      ---
+      duration_ms: 685.708874
+      type: 'test'
+      location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:601:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   'Çek alındı · No CR-1 · Eski Banka · vade 10.01.2027',
+        +   'Çek ciro edildi · No CR-1 · Eski Banka · vade 10.01.2027 · acele',
+        +   'Çek karşılıksız / iade · No CR-1 · Eski Banka · vade 10.01.2027 · imza tutmadı',
+        +   'Çek karşılıksız / iade · No CR-1 · Eski Banka · vade 10.01.2027 · imza tutmadı'
+        -   'Çek alındı · No CR-2 · Yeni Banka · vade 10.01.2027',
+        -   'Çek ciro edildi · No CR-2 · Yeni Banka · vade 10.01.2027 · acele',
+        -   'Çek karşılıksız / iade · No CR-2 · Yeni Banka · vade 10.01.2027 · imza tutmadı',
+        -   'Çek karşılıksız / iade · No CR-2 · Yeni Banka · vade 10.01.2027 · imza tutmadı'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'Çek alındı · No CR-2 · Yeni Banka · vade 10.01.2027'
+        1: 'Çek ciro edildi · No CR-2 · Yeni Banka · vade 10.01.2027 · acele'
+        2: 'Çek karşılıksız / iade · No CR-2 · Yeni Banka · vade 10.01.2027 · imza tutmadı'
+        3: 'Çek karşılıksız / iade · No CR-2 · Yeni Banka · vade 10.01.2027 · imza tutmadı'
+      actual:
+        0: 'Çek alındı · No CR-1 · Eski Banka · vade 10.01.2027'
+        1: 'Çek ciro edildi · No CR-1 · Eski Banka · vade 10.01.2027 · acele'
+        2: 'Çek karşılıksız / iade · No CR-1 · Eski Banka · vade 10.01.2027 · imza tutmadı'
+        3: 'Çek karşılıksız / iade · No CR-1 · Eski Banka · vade 10.01.2027 · imza tutmadı'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:613:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 4 - G6 çekin yazısı
+  ---
+  duration_ms: 1866.348622
+  type: 'suite'
+  location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:550:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: G7 iadenin yalnız açıklaması
+    # Subtest: [G7-1] stok iadesi: yalnız açıklama taksitlere dokunmaz
+    not ok 1 - [G7-1] stok iadesi: yalnız açıklama taksitlere dokunmaz
+      ---
+      duration_ms: 602.876639
+      type: 'test'
+      location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:678:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            '2026-09-16 300 (150)',
+        +   '2026-10-16 150 (150)',
+        +   '2026-11-16 150 (150)'
+        -   '2026-11-16 300 (300)'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: '2026-09-16 300 (150)'
+        1: '2026-11-16 300 (300)'
+      actual:
+        0: '2026-09-16 300 (150)'
+        1: '2026-10-16 150 (150)'
+        2: '2026-11-16 150 (150)'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:683:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: [G7-5, değişmez] stok iadesi: miktar, fiyat, tarih ya da cari değişince yeniden kesilir (2.5.4 ile aynı)
+    ok 2 - [G7-5, değişmez] stok iadesi: miktar, fiyat, tarih ya da cari değişince yeniden kesilir (2.5.4 ile aynı)
+      ---
+      duration_ms: 1219.821389
+      type: 'test'
+      ...
+    # Subtest: [G7-2, G7-4] iade faturası, Mevcut Borç kartı; sonra iade iptal edilir
+    not ok 3 - [G7-2, G7-4] iade faturası, Mevcut Borç kartı; sonra iade iptal edilir
+      ---
+      duration_ms: 921.146805
+      type: 'test'
+      location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:713:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   '2026-09-16 150 (0)',
+        +   '2026-10-16 150 (150)',
+        -   '2026-10-16 300 (150)',
+            '2026-11-16 300 (300)'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: '2026-10-16 300 (150)'
+        1: '2026-11-16 300 (300)'
+      actual:
+        0: '2026-09-16 150 (0)'
+        1: '2026-10-16 150 (150)'
+        2: '2026-11-16 300 (300)'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:718:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: [G7-3] iade faturası, faturanın kendi kartı
+    not ok 4 - [G7-3] iade faturası, faturanın kendi kartı
+      ---
+      duration_ms: 772.012744
+      type: 'test'
+      location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:738:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   '2026-10-10 100 (0)',
+        +   '2026-11-10 200 (200)',
+        -   '2026-11-10 300 (200)',
+            '2026-12-10 300 (300)',
+            '2027-01-10 300 (300)'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: '2026-11-10 300 (200)'
+        1: '2026-12-10 300 (300)'
+        2: '2027-01-10 300 (300)'
+      actual:
+        0: '2026-10-10 100 (0)'
+        1: '2026-11-10 200 (200)'
+        2: '2026-12-10 300 (300)'
+        3: '2027-01-10 300 (300)'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:742:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:24047) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24047) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: [G7-5, değişmez] iade faturası: miktar, tarih, kalem değişince ve kilitli dönemde bugünkü yol (2.5.4 ile aynı)
+    ok 5 - [G7-5, değişmez] iade faturası: miktar, tarih, kalem değişince ve kilitli dönemde bugünkü yol (2.5.4 ile aynı)
+      ---
+      duration_ms: 1630.668208
+      type: 'test'
+      ...
+# (node:24047) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24047) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24047) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24047) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:24047) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: [G7-6] kilit varken yazılmış iade ve arşivdeki faturaya iade: yalnız açıklama, sonra kilit kalkar — hiç düzeltilmemiş ikiziyle aynı
+    not ok 6 - [G7-6] kilit varken yazılmış iade ve arşivdeki faturaya iade: yalnız açıklama, sonra kilit kalkar — hiç düzeltilmemiş ikiziyle aynı
+      ---
+      duration_ms: 5050.79616
+      type: 'test'
+      location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:779:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        kilitli: kesim kaydı aynen
+        + actual - expected
+        
+          {
+            heldCutItems: {
+              'plan-f3ce2570-aa48-4a9f-86b2-df6738998fc6': [
+                {
+        +         dueDate: '2027-03-01',
+        +         id: 'item-edc554f6-68a8-45bb-9f1d-405ad27556dd',
+        -         dueDate: '2027-02-01',
+        -         id: 'item-3171df47-d25d-40f3-9039-a4223e5b2be3',
+                  note: '',
+        +         seq: 2,
+        -         seq: 1,
+                  take: 300
+                }
+              ]
+            },
+            lockAwareReturn: true
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        lockAwareReturn: true
+        heldCutItems:
+          plan-f3ce2570-aa48-4a9f-86b2-df6738998fc6:
+            0:
+              id: 'item-3171df47-d25d-40f3-9039-a4223e5b2be3'
+              seq: 1
+              dueDate: '2027-02-01'
+              note: ''
+              take: 300
+      actual:
+        lockAwareReturn: true
+        heldCutItems:
+          plan-f3ce2570-aa48-4a9f-86b2-df6738998fc6:
+            0:
+              id: 'item-edc554f6-68a8-45bb-9f1d-405ad27556dd'
+              seq: 2
+              dueDate: '2027-03-01'
+              note: ''
+              take: 300
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:809:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..6
+not ok 5 - G7 iadenin yalnız açıklaması
+  ---
+  duration_ms: 10198.040671
+  type: 'suite'
+  location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:638:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: G8 banka özetinin Giriş / Çıkış / Transfer sütunları
+    # Subtest: [G8-1, G8-2] POS geçişi net transferdir; bankalar arası ücret Çıkış kalır
+    not ok 1 - [G8-1, G8-2] POS geçişi net transferdir; bankalar arası ücret Çıkış kalır
+      ---
+      duration_ms: 673.628155
+      type: 'test'
+      location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:839:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        G8-1
+        + actual - expected
+        
+          [
+            0,
+        +   62.56,
+        -   0,
+            1777.44,
+        +   -62.56
+        -   0
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 0
+        1: 0
+        2: 1777.44
+        3: 0
+      actual:
+        0: 0
+        1: 62.56
+        2: 1777.44
+        3: -62.56
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:843:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: [G8-4] geçişin ters kaydı aynı gün: Giriş ve Çıkış 0, iki transfer sütunu eşit
+    not ok 2 - [G8-4] geçişin ters kaydı aynı gün: Giriş ve Çıkış 0, iki transfer sütunu eşit
+      ---
+      duration_ms: 636.053937
+      type: 'test'
+      location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:850:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   62.56,
+        +   62.56,
+        +   1714.88,
+        +   1714.88
+        -   0,
+        -   0,
+        -   1777.44,
+        -   1777.44
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 0
+        1: 0
+        2: 1777.44
+        3: 1777.44
+      actual:
+        0: 62.56
+        1: 62.56
+        2: 1714.88
+        3: 1714.88
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:858:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: [G8-3] üç taksitli çekimin aynı aya düşen iki geçişi
+    not ok 3 - [G8-3] üç taksitli çekimin aynı aya düşen iki geçişi
+      ---
+      duration_ms: 546.287509
+      type: 'test'
+      location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:861:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+            ay: [
+              0,
+        +     28,
+        -     0,
+              772,
+        +     -28
+        -     0
+            ],
+            bugun: [
+              0,
+        +     14,
+        -     0,
+              386,
+        +     -14
+        -     0
+            ]
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        bugun:
+          0: 0
+          1: 0
+          2: 386
+          3: 0
+        ay:
+          0: 0
+          1: 0
+          2: 772
+          3: 0
+      actual:
+        bugun:
+          0: 0
+          1: 14
+          2: 386
+          3: -14
+        ay:
+          0: 0
+          1: 28
+          2: 772
+          3: -28
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:866:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: [G8-5, değişmez] faiz 200 yazılıp 210 olarak düzeltilir
+    ok 4 - [G8-5, değişmez] faiz 200 yazılıp 210 olarak düzeltilir
+      ---
+      duration_ms: 680.512686
+      type: 'test'
+      ...
+    1..4
+not ok 6 - G8 banka özetinin Giriş / Çıkış / Transfer sütunları
+  ---
+  duration_ms: 2536.87002
+  type: 'suite'
+  location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:823:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: G10 mahsup edilmiş fatura
+    # Subtest: [G10-1] mahsup tutarının altına düşürülmez, carisi değişmez; üstünde kalan düzeltme kaydedilir
+    not ok 1 - [G10-1] mahsup tutarının altına düşürülmez, carisi değişmez; üstünde kalan düzeltme kaydedilir
+      ---
+      duration_ms: 741.652331
+      type: 'test'
+      location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:879:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            409,
+        +   'İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Fatura kapama bağı ve mahsup fişleri). Hiçbir değişiklik yazılmadı; yöneticinize bildirin.'
+        -   "Bu faturanın 338,80 TL'si mahsup edilmiş; tutarı 300,00 TL'ye düşürülemez. Önce fatura kartındaki Bu Faturayı Kapatanlar'da mahsubu Kaldır ile kaldırın, sonra faturayı düzeltin."
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 409
+        1: "Bu faturanın 338,80 TL'si mahsup edilmiş; tutarı 300,00 TL'ye düşürülemez. Önce fatura kartındaki Bu Faturayı Kapatanlar'da mahsubu Kaldır ile kaldırın, sonra faturayı düzeltin."
+      actual:
+        0: 409
+        1: 'İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Fatura kapama bağı ve mahsup fişleri). Hiçbir değişiklik yazılmadı; yöneticinize bildirin.'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:894:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: [G10-2] birim fiyat 0,0745: stok Excel'i dört hane, stok kartının PDF'inde Stok › Giriş satırı dört hane; tutarlar iki hane
+    not ok 2 - [G10-2] birim fiyat 0,0745: stok Excel'i dört hane, stok kartının PDF'inde Stok › Giriş satırı dört hane; tutarlar iki hane
+      ---
+      duration_ms: 582.371266
+      type: 'test'
+      location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:910:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   0.07,
+        -   0.0745,
+            372.5
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 0.0745
+        1: 372.5
+      actual:
+        0: 0.07
+        1: 372.5
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:923:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 7 - G10 mahsup edilmiş fatura
+  ---
+  duration_ms: 1324.355658
+  type: 'suite'
+  location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:878:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: G3 taksitli faturanın tutarı düzeltilince
+    # Subtest: [G3-1] kart yeniden kurulurken kart no, ad, not, telefon ve grup taşınır; programın yazdığı ad ve not yenilenir
+    not ok 1 - [G3-1] kart yeniden kurulurken kart no, ad, not, telefon ve grup taşınır; programın yazdığı ad ve not yenilenir
+      ---
+      duration_ms: 660.026125
+      type: 'test'
+      location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:954:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+        +   grup: null,
+        -   grup: 'group-48fb34e7-c1fe-46fd-ac95-947ed47430e3',
+            gun: '2026-12-08',
+            id: '',
+        +   name: 'Kefilli Müşteri',
+        +   no: '3',
+        +   note: 'Satış Faturası FIS2026000000001',
+        +   phone: '',
+        -   name: "Ali'nin Kartı",
+        -   no: '1',
+        -   note: 'kefil: Ali',
+        -   phone: '0532 111 22 33',
+            total: 0
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        id: ''
+        no: '1'
+        name: "Ali'nin Kartı"
+        note: 'kefil: Ali'
+        phone: '0532 111 22 33'
+        grup: 'group-48fb34e7-c1fe-46fd-ac95-947ed47430e3'
+        gun: '2026-12-08'
+        total: 0
+      actual:
+        id: ''
+        no: '3'
+        name: 'Kefilli Müşteri'
+        note: 'Satış Faturası FIS2026000000001'
+        phone: ''
+        grup: ~
+        gun: '2026-12-08'
+        total: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:968:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: [G3-2] elle verilen vade ve açıklama durur; fark son taksite (960, 840, 500)
+    not ok 2 - [G3-2] elle verilen vade ve açıklama durur; fark son taksite (960, 840, 500)
+      ---
+      duration_ms: 599.325064
+      type: 'test'
+      location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:976:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        960
+        + actual - expected
+        
+          [
+        +   '2026-12-12 320',
+        +   '2027-01-12 320',
+        +   '2027-02-12 320'
+        -   '2026-12-12 300',
+        -   '2027-01-25 300 söz verdi',
+        -   '2027-02-12 360'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: '2026-12-12 300'
+        1: '2027-01-25 300 söz verdi'
+        2: '2027-02-12 360'
+      actual:
+        0: '2026-12-12 320'
+        1: '2027-01-12 320'
+        2: '2027-02-12 320'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:988:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: [G3-3] kuruşlu plan: tutarı da elle değiştirilmiş taksitler
+    not ok 3 - [G3-3] kuruşlu plan: tutarı da elle değiştirilmiş taksitler
+      ---
+      duration_ms: 583.451043
+      type: 'test'
+      location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:1000:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   '2026-12-12 173.25',
+        +   '2027-01-12 173.25',
+        +   '2027-02-12 173.25',
+        +   '2027-03-12 173.25'
+        -   '2026-12-12 170.36',
+        -   '2027-01-03 120.36 maaş gününde',
+        -   '2027-02-12 170.36',
+        -   '2027-03-12 231.92'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: '2026-12-12 170.36'
+        1: '2027-01-03 120.36 maaş gününde'
+        2: '2027-02-12 170.36'
+        3: '2027-03-12 231.92'
+      actual:
+        0: '2026-12-12 173.25'
+        1: '2027-01-12 173.25'
+        2: '2027-02-12 173.25'
+        3: '2027-03-12 173.25'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:1007:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: [G3-4, değişmez] dokunulmamış kart, yalnız not, tahsilat, sayı ve cari değişimi (2.5.4 ile aynı)
+    ok 4 - [G3-4, değişmez] dokunulmamış kart, yalnız not, tahsilat, sayı ve cari değişimi (2.5.4 ile aynı)
+      ---
+      duration_ms: 1221.650105
+      type: 'test'
+      ...
+    # Subtest: [G3-5] tutar ve tarih birlikte değişir
+    not ok 5 - [G3-5] tutar ve tarih birlikte değişir
+      ---
+      duration_ms: 544.225292
+      type: 'test'
+      location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:1047:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        kart: 404 {"ok":false,"error":"Taksit kartı bulunamadı. Silinmiş olabilir."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///root/destek-ortam/gunluk/eski/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async satirlar (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:936:35)
+        async Object.taksitler (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:937:36)
+        async TestContext.<anonymous> (file:///root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:1051:52)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: [G3-5, değişmez] tarih ilk vadeyi ya da elle verilen bir vadeyi geçer: bugünkü yol (2.5.4 ile aynı)
+    ok 6 - [G3-5, değişmez] tarih ilk vadeyi ya da elle verilen bir vadeyi geçer: bugünkü yol (2.5.4 ile aynı)
+      ---
+      duration_ms: 810.356103
+      type: 'test'
+      ...
+    1..6
+not ok 8 - G3 taksitli faturanın tutarı düzeltilince
+  ---
+  duration_ms: 4419.636214
+  type: 'suite'
+  location: '/root/destek-ortam/gunluk/eski/test/gunluk-255.test.mjs:931:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..8
+# tests 37
+# suites 8
+# pass 7
+# fail 30
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 30091.563087

@@ -1,0 +1,110 @@
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+══════ G1 · Faturadan tahsilat: POS, borç bilgisi
+  ✗ [G1-3] tek POS yazısı: “Tutar (₺) * Tarih * Tahsilat Yolu Nakit Havale / EFT POS Çek / Senet (portföye alınır) Açıklama Vazgeç Tahsilatı Kaydet” (beklenen “Dükkân POS POS'una yazılır.”)
+  ✓ [G1-3] kaydedildi (200 {"ok":true,"data":{"id":"account-0957fd2f-f2df-4e9d-895d-a876f92f101d","refNo":"1","type":"customer","name":"Tek POS Müşterisi","phone":"","email":"","address":)
+  ✓ [G1-3] komisyon 62,56 (net 1.777,44): [true,6256]
+  ✗ [G1-1] POS kutusu görünür
+  ✗ beklenmeyen hata: page.selectOption: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) form.hof-form select[name="posId"]')[22m
+
+    at s.sec (/root/destek-ortam/gunluk/eski/test/e2e/senaryo-gunluk-255.mjs:110:16)
+    at /root/destek-ortam/gunluk/eski/test/e2e/senaryo-gunluk-255.mjs:208:11
+    at async file:///root/destek-ortam/gunluk/eski/test/e2e/senaryo-gunluk-255.mjs:692:5
+  ✓ G1: Mutabakat Testi temiz
+
+══════ G2 · Aynı faturayı iki kişi düzenler
+  ✓ [G2-1] birinci kişi 640 (200 )
+  ✗ [G2-1] ikinci kişi reddedilir: [200,""] (beklenen [409,"Bu fatura siz bakarken değişti. Kartı yenileyip yeniden deneyin."])
+  ✗ [G2-1] formdaki yazı durur: null (beklenen "İkinci kişinin notu")
+  ✗ [G2-1] borç 640: 500 (beklenen 640)
+  ✗ [G2-1] yeniden açıp kaydeder: [200,500,"İkinci kişinin notu"] (beklenen [200,640,"İkinci kişinin notu"])
+  ✓ [G2-4] Kopyala'dan yeni belge (200, sürüm undefined)
+  ✓ [G2-2] birinci kişi 1.375 (200 )
+  ✗ [G2-2] ikinci kişi save-draft: [200,""] (beklenen [409,"Bu fatura siz bakarken değişti. Kartı yenileyip yeniden deneyin."])
+  ✗ beklenmeyen hata: page.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) [data-act="issue"]')[22m
+
+    at s.formKaydet (/root/destek-ortam/gunluk/eski/test/e2e/senaryo-gunluk-255.mjs:156:16)
+    at async file:///root/destek-ortam/gunluk/eski/test/e2e/senaryo-gunluk-255.mjs:329:9
+    at async file:///root/destek-ortam/gunluk/eski/test/e2e/senaryo-gunluk-255.mjs:692:5
+  ✓ G2: Mutabakat Testi temiz
+
+══════ G4 · Yanlış alış iptal edilince Alış Fiyatı geri gelir
+  ✓ [G4-1] alıştan sonra kart: “971,00”
+  ✓ [G4-1] iptal edildi (200  {"ok":true,"data":{"id":"invoice-1e1dfd3d-b804-4576-afda-ee1e5d166b2d","kind":"purchase","kindLabel":"Alış Faturası","sc)
+  ✓ [G4-1] kart eski Alış Fiyatı'nda: “99,10”
+  ✗ [G4-1] stok değeri: “× OPERASYON Stok ← Liste Halı Kategorisiz · birim: Adet + Giriş − Çıkış ↩ Müşteri İadesi ↪ Tedarikçiye İade Stok Kartı - PDF Yazdır Düzenle Sil 21 Adet Mevcut 21 Toplam Giriş · ₺0,00 0 Toplam Çıkış · ₺0,00 ₺20.391,00 Değer · Birim Fiyat ₺971,00 HAREKETLER 1 TARİH İŞLEM GİRİŞ ÇIKIŞ KALAN BİRİM FİYAT TUTAR 08.12.2026 Giriş Açılış sto
+  ✓ G4: Mutabakat Testi temiz
+
+══════ G5 · Vade fatura tarihini izler
+  ✓ [G5-1] vade günü 12: "2026-12-20"
+  ✗ [G5-1] tarih değişince vade: "2026-12-20" (beklenen "2026-11-22")
+  ✗ [G5-3] 30 günlük cari: "2026-12-20" (beklenen "2026-12-10")
+  ✗ [G5-3] vade günü olmayan cari: "2026-12-20" (beklenen "")
+  ✗ [G5-3] yeniden 12 gün: "2026-12-20" (beklenen "2026-11-22")
+  ✗ [G5-1] kayıtta: [200,"2026-12-20","2026-11-10"] (beklenen [200,"2026-11-22","2026-11-10"])
+  ✗ [G5-6] Düzenle'de kayıtlı vade: "2026-12-20" (beklenen "2026-11-22")
+  ✓ [G5-6] vade = fatura tarihi kaydedildi (200 )
+  ✓ [G5-6] vadesi fatura tarihiyle aynı olan izler: "2026-11-14"
+  ✓ [G5-4] elle yazılan vade: "2027-01-15"
+  ✓ [G5-4] boşaltılan kutu yeniden dolar: "2026-12-11"
+  ✓ [G5-5] İlk Vade: "2027-01-08"
+  ✗ [G5-5] tarihi izler: "2027-01-08" (beklenen "2026-12-10")
+  ✓ [G5-5] elle yazılan durur: "2027-01-25"
+  ✗ [G5-2] alış, 30 gün: "2027-01-07" (beklenen "2026-12-31")
+  ✗ [G5-2] tarih 05.11: "2027-01-07" (beklenen "2026-12-05")
+  ✗ [G5-7] ayarlardaki Vade Günü 15: "2026-12-23" (beklenen "2026-11-25")
+  ✓ G5: Mutabakat Testi temiz
+
+══════ G6 · Çek kartında düzeltilen vade ve no ekstrede de yenilenir
+  ✓ [G6-1] çek düzeltildi (200 )
+  ✗ [G6-1] cari ekstresinde: “× OPERASYON Cari ← Liste No 1 Çek Veren Müşteri Grupsuz + Tahsilat Borç Yaz Alacak Yaz − Ödeme + Taksit Planı Cari Ekstre - PDF Yazdır Ayrıntılı Ekstre Düzenle Pasife Al Sil Silinemez: Bu carinin 1 çek / senet var. Hareketi olan cari silinmez; kullanmayacaksanız Pasife Al ile pasife alın (hareketleri ve bakiyesi korunur, cari listede Pasif altında durur). Satış 
+  ✓ G6: Mutabakat Testi temiz
+
+══════ G9 · Açılıştan önceki tarih: cümle hesabın yanında
+  ✓ [G9-1] bugünün tarihinde “… kartına yazılır.” durur
+  ✓ [G9-1] bugünün tarihinde İşlemden Sonra durur
+  ✗ [G9-1] kart cümlesi: "" (beklenen "Kartın açılış tarihi 24.11.2026. Bu tarihten önceki ödeme karta yazılmaz; Banka › Hesabı Atanmamış Eski Hareketler'de görünür.")
+  ✗ [G9-1] “… yazılır.” ve İşlemden Sonra yok: [true,true] (beklenen [false,false])
+  · üst açıklama: Cariye kredi kartıyla ödendi: seçilen kredi kartının borcuna yazılır; bankadan, kart ekstresi ödenince çıkar.
+  ✗ [G9-1] üst açıklama kartın borcuna yazıldığını söylemez (§13 yaması ana oturumda)
+  ✓ [G9-2] açılış gününde eski satır döner: [false,true,true]
+  ✗ [G9-2] 23.11'de cümle yeniden: "" (beklenen "Kartın açılış tarihi 24.11.2026. Bu tarihten önceki ödeme karta yazılmaz; Banka › Hesabı Atanmamış Eski Hareketler'de görünür.")
+  ✓ [G9-1] kayıt hesapsız yazıldı: [200,"","2026-11-20"]
+  ✓ [G9-1] Hesabı Atanmamış Eski Hareketler'de: “2026-11-20”
+  ✗ [G9-3] hesap cümlesi: "" (beklenen "Hesabın açılış tarihi 01.12.2026. Bu tarihten önceki tahsilat hesaba yazılmaz; Banka › Hesabı Atanmamış Eski Hareketler'de görünür.")
+  ✗ [G9-3] “… hesabına yazılır.” yok
+  ✓ [G9-3] hesapsız yazıldı: [200,""]
+  ✗ [G9-1] faturadan ödemede kart cümlesi: "" (beklenen "Kartın açılış tarihi 24.11.2026. Bu tarihten önceki ödeme karta yazılmaz; Banka › Hesabı Atanmamış Eski Hareketler'de görünür.")
+  ✗ [G9-5] fatura formu, havale satırı: ["",true,true] (beklenen ["Hesabın açılış tarihi 01.12.2026. Bu tarihten önceki tahsilat hesaba yazılmaz; Banka › Hesabı Atanmamış Eski Hareketler'de görünür.",false,false])
+  ✗ beklenmeyen hata: page.$eval: Failed to find element matching selector ".hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) [data-bank-before]"
+    at /root/destek-ortam/gunluk/eski/test/e2e/senaryo-gunluk-255.mjs:554:16
+    at async file:///root/destek-ortam/gunluk/eski/test/e2e/senaryo-gunluk-255.mjs:692:5
+  ✓ G9: Mutabakat Testi temiz
+
+══════ G10 · Birim fiyat, taslağın ödemesi, iade sayısı, vadesiz evrak
+  ✗ [G10-2] fatura kartı: “# ÜRÜN / HİZMET MİKTAR BİRİM FİYAT İSK. KDV TUTAR 1 Vida 4000 Adet ₺0,07 %0 ₺298,00” (beklenen “₺0,0745”)
+  ✓ [G10-2] fatura kartının tutarı iki hane: “₺298,00”
+  ✗ [G10-2] stok listesi: “Vida Kategorisiz 5.000 Adet — ₺0,07 ₺372,50 08.12.2026 + Giriş− Çıkış” (beklenen “₺0,0745 ₺372,50”)
+  ✗ [G10-2] stok kartı göstergesi: “5.000 Adet Mevcut 5.000 Toplam Giriş · ₺372,50 0 Toplam Çıkış · ₺0,00 ₺372,50 Değer · Birim Fiyat ₺0,07” (beklenen “Birim Fiyat ₺0,0745”)
+  ✗ [G10-2] Stok › Giriş satırı: “TARİH İŞLEM GİRİŞ ÇIKIŞ KALAN BİRİM FİYAT TUTAR 08.12.2026 Giriş Alış Faturası VD-1 · Vidacı · Ofis yöneticisi 4.000 4.000 ₺0,07 ₺298,00 VD-1 08.12.2026 Giriş elden · Ofis yöneticisi 1.000 5.000 ₺0,07 ₺74,50 ✎×” (beklenen “₺0,0745 ₺74,50”)
+  ✗ [G10-3] dolu taslak: "Peşin ödeme yok." (beklenen "Taslakta girilen ödeme: Nakit 500,00 TL · 1 senet 700,00 TL (vade 10.01.2027). Kaydedilince işlenir.")
+  ✗ [G10-3] taslağın vadesi: “TARİH VE SAAT 08.12.2026 07:00 CARİ Taslak Müşterisi BELGE TÜRÜ Müşteri Fişi (resmî hükmü yok) KAYDEDEN Ofis yöneticisi” (beklenen “20.01.2027”)
+  ✓ [G10-3] boş taslak: "Peşin ödeme yok."
+  ✗ [G10-4] iade sayısı: “İade 2 iade” (beklenen “1 iade”)
+  ✓ [G10-4] İadeler listesi aynı: “iptal edildi”
+  ✗ [G10-5] cümle: "" (beklenen "1. evrakın (çek) vadesi yazılmadı. Vade Tarihi'ni girin ya da satırı × ile silin.")
+  ✗ [G10-5] onay açılmadı, odak vade kutusunda, istek yok: [true,"",false] (beklenen [false,"dueDate",false])
+  ✗ beklenmeyen hata: page.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) [data-act="save-draft"]')[22m
+
+    at /root/destek-ortam/gunluk/eski/test/e2e/senaryo-gunluk-255.mjs:681:16
+    at async file:///root/destek-ortam/gunluk/eski/test/e2e/senaryo-gunluk-255.mjs:692:5
+  ✓ G10: Mutabakat Testi temiz
+
+32 geçti, 40 kaldı
+çıkış=1

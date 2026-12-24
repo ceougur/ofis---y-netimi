@@ -1,0 +1,1368 @@
+(node:28183) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+■ cari-karti — Cariyi Düzenle: her alanı dolu müşteri (iki telefon, vergi, IBAN, Vade Günü, ek alan, grup, kayıt bağı, açılışın vadesi)
+  ✓ Cariyi Düzenle (1. kayıt): kutular kayıttaki değeri gösteriyor (26 kutu)
+    [bakılmayan kutu] caseTitle="Kayıtlı Kişi"
+  ✓ Cariyi Düzenle (1. kayıt): kaydederken soru çıkmadı
+  ✓ Cariyi Düzenle (1. kayıt): kaydedildi (PUT /api/workspace/accounts/… 200)
+  ✓ Cariyi Düzenle (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Cariyi Düzenle (1. kayıt): ekrandaki sayılar aynı
+  ✓ Cariyi Düzenle (2. kayıt): kutular kayıttaki değeri gösteriyor (26 kutu)
+  ✓ Cariyi Düzenle (2. kayıt): kaydederken soru çıkmadı
+  ✓ Cariyi Düzenle (2. kayıt): kaydedildi (PUT /api/workspace/accounts/… 200)
+  ✓ Cariyi Düzenle (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Cariyi Düzenle (2. kayıt): ekrandaki sayılar aynı
+
+■ cari-karti-pasif — Cariyi Düzenle: pasif tedarikçi (T.C. no, gerçek kişi, grupsuz) — pasif kalır; Tür Diğer olan cari
+  ✓ Cariyi Düzenle (pasif) (1. kayıt): kutular kayıttaki değeri gösteriyor (14 kutu)
+    [bakılmayan kutu] email="", address="", caseTitle="", groupId="", district="", postalCode="", mersisNo="", tradeRegistry="", website="", iban="", note=""
+  ✓ Cariyi Düzenle (pasif) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Cariyi Düzenle (pasif) (1. kayıt): kaydedildi (PUT /api/workspace/accounts/… 200)
+  ✓ Cariyi Düzenle (pasif) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Cariyi Düzenle (pasif) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Cariyi Düzenle (pasif) (2. kayıt): kutular kayıttaki değeri gösteriyor (14 kutu)
+  ✓ Cariyi Düzenle (pasif) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Cariyi Düzenle (pasif) (2. kayıt): kaydedildi (PUT /api/workspace/accounts/… 200)
+  ✓ Cariyi Düzenle (pasif) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Cariyi Düzenle (pasif) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Cariyi Düzenle (Diğer, alacaklı açılış) (1. kayıt): kutular kayıttaki değeri gösteriyor (4 kutu)
+    [bakılmayan kutu] name="Diğer Türden Cari", refNo="3", phone="", email="", address="", caseTitle="", groupId="", partyKind="", taxNo="", taxOffice="", district="", city="", postalCode="", country="Türkiye", mersisNo="", tradeRegistry="", website="", iban="", dueDays="", note="", waOptOut=false
+  ✓ Cariyi Düzenle (Diğer, alacaklı açılış) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Cariyi Düzenle (Diğer, alacaklı açılış) (1. kayıt): kaydedildi (PUT /api/workspace/accounts/… 200)
+  ✓ Cariyi Düzenle (Diğer, alacaklı açılış) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Cariyi Düzenle (Diğer, alacaklı açılış) (1. kayıt): ekrandaki sayılar aynı
+
+■ cari-karti-ulke — Cariyi Düzenle: Ülke'si boş cari (Excel'den, karttan ya da API'den açılan) — pencere boş alanı doldurmaz
+  ✓ Cariyi Düzenle (Ülke boş) (1. kayıt): BİLİNEN, 2.5.5'te düzelir (boş Ülke kutusu Türkiye diye açılıyor): yalnız 1 kutu farklı — country: kutuda "Türkiye", kayıtta ""
+    [bakılmayan kutu] type="customer", refNo="4", phone="0535 200 30 41", email="", address="", caseTitle="", groupId="", partyKind="", taxNo="", taxOffice="", district="", city="", postalCode="", mersisNo="", tradeRegistry="", website="", iban="", dueDays="", note="", waOptOut=false
+  ✓ Cariyi Düzenle (Ülke boş) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Cariyi Düzenle (Ülke boş) (1. kayıt): kaydedildi (PUT /api/workspace/accounts/… 200)
+  ✓ Cariyi Düzenle (Ülke boş) (1. kayıt): BİLİNEN, 2.5.5'te düzelir (boş Ülke kutusu Türkiye diye açılıyor): veri tabanında yalnız 1 fark — accounts.country: "" → "Türkiye"
+  ✓ Cariyi Düzenle (Ülke boş) (1. kayıt): BİLİNEN, 2.5.5'te düzelir (boş Ülke kutusu Türkiye diye açılıyor): ekranda yalnız bu 1 fark — accounts/account-55fadd16-939a-43ef-bb40-0aaef3f67b40.country: "" → "Türkiye"
+
+■ hareket-borc-alacak — Borç Yaz / Alacak Yaz / açılış satırının Düzelt'i: vade ve beklenen ödeme tarihi
+  ✓ Borç Yaz düzelt (1. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ Borç Yaz düzelt (1. kayıt): kaydederken soru çıkmadı
+  ✓ Borç Yaz düzelt (1. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Borç Yaz düzelt (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Borç Yaz düzelt (1. kayıt): ekrandaki sayılar aynı
+  ✓ Borç Yaz düzelt (2. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ Borç Yaz düzelt (2. kayıt): kaydederken soru çıkmadı
+  ✓ Borç Yaz düzelt (2. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Borç Yaz düzelt (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Borç Yaz düzelt (2. kayıt): ekrandaki sayılar aynı
+  ✓ Alacak Yaz düzelt (1. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ Alacak Yaz düzelt (1. kayıt): kaydederken soru çıkmadı
+  ✓ Alacak Yaz düzelt (1. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Alacak Yaz düzelt (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Alacak Yaz düzelt (1. kayıt): ekrandaki sayılar aynı
+  ✓ Alacak Yaz düzelt (2. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ Alacak Yaz düzelt (2. kayıt): kaydederken soru çıkmadı
+  ✓ Alacak Yaz düzelt (2. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Alacak Yaz düzelt (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Alacak Yaz düzelt (2. kayıt): ekrandaki sayılar aynı
+  ✓ Açılış satırı düzelt (1. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+    [bakılmayan kutu] note="Açılış bakiyesi"
+  ✓ Açılış satırı düzelt (1. kayıt): kaydederken soru çıkmadı
+  ✓ Açılış satırı düzelt (1. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Açılış satırı düzelt (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Açılış satırı düzelt (1. kayıt): ekrandaki sayılar aynı
+  ✓ Açılış satırı düzelt (2. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+  ✓ Açılış satırı düzelt (2. kayıt): kaydederken soru çıkmadı
+  ✓ Açılış satırı düzelt (2. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Açılış satırı düzelt (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Açılış satırı düzelt (2. kayıt): ekrandaki sayılar aynı
+
+■ hareket-tahsilat — Tahsilat düzelt: nakit + kapanmış faturaya bağlı, havale (varsayılan olmayan hesap), hesabı pasif olmuş havale, hesapsız eski havale
+  ✓ Tahsilat (nakit, bağlı fatura) (1. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+  ✓ Tahsilat (nakit, bağlı fatura) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilat (nakit, bağlı fatura) (1. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Tahsilat (nakit, bağlı fatura) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilat (nakit, bağlı fatura) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilat (nakit, bağlı fatura) (2. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+  ✓ Tahsilat (nakit, bağlı fatura) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilat (nakit, bağlı fatura) (2. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Tahsilat (nakit, bağlı fatura) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilat (nakit, bağlı fatura) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilat (havale) (1. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ Tahsilat (havale) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilat (havale) (1. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Tahsilat (havale) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilat (havale) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilat (havale) (2. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ Tahsilat (havale) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilat (havale) (2. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Tahsilat (havale) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilat (havale) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilat (pasif hesaba havale) (1. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+    [bakılmayan kutu] invoiceId=""
+  ✓ Tahsilat (pasif hesaba havale) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilat (pasif hesaba havale) (1. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Tahsilat (pasif hesaba havale) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilat (pasif hesaba havale) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilat (pasif hesaba havale) (2. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+  ✓ Tahsilat (pasif hesaba havale) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilat (pasif hesaba havale) (2. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Tahsilat (pasif hesaba havale) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilat (pasif hesaba havale) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilat (hesapsız havale) (1. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+    [bakılmayan kutu] invoiceId=""
+  ✓ Tahsilat (hesapsız havale) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilat (hesapsız havale) (1. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Tahsilat (hesapsız havale) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilat (hesapsız havale) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilat (hesapsız havale) (2. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+  ✓ Tahsilat (hesapsız havale) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilat (hesapsız havale) (2. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Tahsilat (hesapsız havale) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilat (hesapsız havale) (2. kayıt): ekrandaki sayılar aynı
+
+■ hareket-tahsilat-pos — Tahsilat düzelt: POS (varsayılan olmayan POS, 3 taksit, provizyon, son 4 hane) ve POS'u sonradan pasife alınmış satış
+  ✓ Tahsilat (POS, 3 taksit) (1. kayıt): kutular kayıttaki değeri gösteriyor (8 kutu)
+  ✓ Tahsilat (POS, 3 taksit) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilat (POS, 3 taksit) (1. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Tahsilat (POS, 3 taksit) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilat (POS, 3 taksit) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilat (POS, 3 taksit) (2. kayıt): kutular kayıttaki değeri gösteriyor (8 kutu)
+  ✓ Tahsilat (POS, 3 taksit) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilat (POS, 3 taksit) (2. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Tahsilat (POS, 3 taksit) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilat (POS, 3 taksit) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilat (POS, 6 taksit) (1. kayıt): kutular kayıttaki değeri gösteriyor (7 kutu)
+    [bakılmayan kutu] note="Altı çekim"
+  ✓ Tahsilat (POS, 6 taksit) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilat (POS, 6 taksit) (1. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Tahsilat (POS, 6 taksit) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilat (POS, 6 taksit) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilat (POS, 6 taksit) (2. kayıt): kutular kayıttaki değeri gösteriyor (7 kutu)
+  ✓ Tahsilat (POS, 6 taksit) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilat (POS, 6 taksit) (2. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Tahsilat (POS, 6 taksit) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilat (POS, 6 taksit) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilat (POS'un kuralı ve oranı satıştan sonra değişmiş) (1. kayıt): kutular kayıttaki değeri gösteriyor (4 kutu)
+    [bakılmayan kutu] amount="610,00", method="card", date="2026-10-06", note="Altı çekim"
+  ✓ Tahsilat (POS'un kuralı ve oranı satıştan sonra değişmiş) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilat (POS'un kuralı ve oranı satıştan sonra değişmiş) (1. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Tahsilat (POS'un kuralı ve oranı satıştan sonra değişmiş) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilat (POS'un kuralı ve oranı satıştan sonra değişmiş) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilat (pasif POS, etkin iki POS var) (1. kayıt): kutular kayıttaki değeri gösteriyor (7 kutu)
+    [bakılmayan kutu] note="Eski POS'tan"
+  ✓ Tahsilat (pasif POS, etkin iki POS var) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilat (pasif POS, etkin iki POS var) (1. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Tahsilat (pasif POS, etkin iki POS var) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilat (pasif POS, etkin iki POS var) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilat (pasif POS, etkin iki POS var) (2. kayıt): kutular kayıttaki değeri gösteriyor (7 kutu)
+  ✓ Tahsilat (pasif POS, etkin iki POS var) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilat (pasif POS, etkin iki POS var) (2. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Tahsilat (pasif POS, etkin iki POS var) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilat (pasif POS, etkin iki POS var) (2. kayıt): ekrandaki sayılar aynı
+
+■ hareket-pasif-pos-tek — Tahsilat düzelt: satışın POS'u pasif, geriye TEK etkin POS kalmış
+  ✓ Tahsilat (pasif POS, etkin tek POS var) (1. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+    [bakılmayan kutu] posId="pos-84f52174-f54a-43b3-be7e-fcff95429fc2", note="Eski POS'tan, ay başı"
+  ✓ Tahsilat (pasif POS, etkin tek POS var) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilat (pasif POS, etkin tek POS var) (1. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Tahsilat (pasif POS, etkin tek POS var) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilat (pasif POS, etkin tek POS var) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilat (pasif POS, etkin tek POS var) (2. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ Tahsilat (pasif POS, etkin tek POS var) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilat (pasif POS, etkin tek POS var) (2. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Tahsilat (pasif POS, etkin tek POS var) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilat (pasif POS, etkin tek POS var) (2. kayıt): ekrandaki sayılar aynı
+
+■ hareket-odeme — Ödeme düzelt: kredi kartı (ikinci kart), havale; Kredi Kartına İade; iade geri ödemesi; şüpheli müşteride 'Normal Cari Hesaba İşle'
+  ✓ Ödeme (kredi kartı) (1. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+  ✓ Ödeme (kredi kartı) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Ödeme (kredi kartı) (1. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Ödeme (kredi kartı) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ödeme (kredi kartı) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Ödeme (kredi kartı) (2. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+  ✓ Ödeme (kredi kartı) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Ödeme (kredi kartı) (2. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Ödeme (kredi kartı) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ödeme (kredi kartı) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Ödeme (havale) (1. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+  ✓ Ödeme (havale) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Ödeme (havale) (1. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Ödeme (havale) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ödeme (havale) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Ödeme (havale) (2. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+  ✓ Ödeme (havale) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Ödeme (havale) (2. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Ödeme (havale) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ödeme (havale) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Kredi Kartına İade (1. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+    [bakılmayan kutu] note="Karta geri verdi"
+  ✓ Kredi Kartına İade (1. kayıt): kaydederken soru çıkmadı
+  ✓ Kredi Kartına İade (1. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Kredi Kartına İade (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Kredi Kartına İade (1. kayıt): ekrandaki sayılar aynı
+  ✓ Kredi Kartına İade (2. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+  ✓ Kredi Kartına İade (2. kayıt): kaydederken soru çıkmadı
+  ✓ Kredi Kartına İade (2. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Kredi Kartına İade (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Kredi Kartına İade (2. kayıt): ekrandaki sayılar aynı
+  ✓ kurulum: ödeme iadeye bağlı
+  ✓ Ödeme (İade Geri Ödemesi) (1. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+  ✓ Ödeme (İade Geri Ödemesi) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Ödeme (İade Geri Ödemesi) (1. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Ödeme (İade Geri Ödemesi) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ödeme (İade Geri Ödemesi) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Ödeme (İade Geri Ödemesi) (2. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+  ✓ Ödeme (İade Geri Ödemesi) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Ödeme (İade Geri Ödemesi) (2. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Ödeme (İade Geri Ödemesi) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ödeme (İade Geri Ödemesi) (2. kayıt): ekrandaki sayılar aynı
+
+■ hareket-pos-iadesi — Ödeme düzelt: POS İadesi — Asıl POS İşlemi elle eski satışa bağlanmış (aynı cari, aynı POS, iki satış)
+  ✓ kurulum: iade eski satış kaydına bağlı
+  ✓ Ödeme (POS İadesi, eski satış) (1. kayıt): BİLİNEN, 2.5.5'te düzelir (POS İadesi satırı kredi kartı ödemesi gibi açılıyor; silip yeniden girilir): yalnız 2 kutu farklı — posId: kutu yok (kayıtta "pos-d5c75c59-2703-4834-bdd1-ca73388f4e53"); posRefundOf: kutu yok (kayıtta "psale-6256a1df-468f-4e40-ad13-3e7c40f4d8c7")
+    [bakılmayan kutu] cardAccountId=""
+  ✓ Ödeme (POS İadesi, eski satış) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Ödeme (POS İadesi, eski satış) (1. kayıt): BİLİNEN, 2.5.5'te düzelir (POS İadesi satırı kredi kartı ödemesi gibi açılıyor; silip yeniden girilir): kaydedilmiyor — formda: "Kredi Kartı" alanı boş bırakılamaz.
+  ✓ Ödeme (POS İadesi, eski satış) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ödeme (POS İadesi, eski satış) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Ödeme (POS İadesi, eski satış) (2. kayıt): BİLİNEN, 2.5.5'te düzelir (POS İadesi satırı kredi kartı ödemesi gibi açılıyor; silip yeniden girilir): yalnız 2 kutu farklı — posId: kutu yok (kayıtta "pos-d5c75c59-2703-4834-bdd1-ca73388f4e53"); posRefundOf: kutu yok (kayıtta "psale-6256a1df-468f-4e40-ad13-3e7c40f4d8c7")
+  ✓ Ödeme (POS İadesi, eski satış) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Ödeme (POS İadesi, eski satış) (2. kayıt): BİLİNEN, 2.5.5'te düzelir (POS İadesi satırı kredi kartı ödemesi gibi açılıyor; silip yeniden girilir): kaydedilmiyor — formda: "Kredi Kartı" alanı boş bırakılamaz.
+  ✓ Ödeme (POS İadesi, eski satış) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ödeme (POS İadesi, eski satış) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Ödeme (POS İadesi, eski satış; zorunlu Kredi Kartı kutusunda kart seçilir) (1. kayıt): kutular kayıttaki değeri gösteriyor (0 kutu)
+    [bakılmayan kutu] amount="115,00", method="card", cardAccountId="", date="2026-08-29", note="Karta iade"
+  ✓ Ödeme (POS İadesi, eski satış; zorunlu Kredi Kartı kutusunda kart seçilir) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Ödeme (POS İadesi, eski satış; zorunlu Kredi Kartı kutusunda kart seçilir) (1. kayıt): BİLİNEN, 2.5.5'te düzelir (POS İadesi satırı kredi kartı ödemesi gibi açılıyor; silip yeniden girilir): kaydedilmiyor — formda: POS tahsilatı ve POS iadesi banka hesabına bağlanmaz; POS seçin (banka hesabı alanını boş bırakın).
+  ✓ Ödeme (POS İadesi, eski satış; zorunlu Kredi Kartı kutusunda kart seçilir) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ödeme (POS İadesi, eski satış; zorunlu Kredi Kartı kutusunda kart seçilir) (1. kayıt): ekrandaki sayılar aynı
+  ✓ kurulum: iade yeni satış kaydına bağlı
+  ✓ Ödeme (POS İadesi, yeni satış) (1. kayıt): BİLİNEN, 2.5.5'te düzelir (POS İadesi satırı kredi kartı ödemesi gibi açılıyor; silip yeniden girilir): yalnız 2 kutu farklı — posId: kutu yok (kayıtta "pos-d5c75c59-2703-4834-bdd1-ca73388f4e53"); posRefundOf: kutu yok (kayıtta "psale-71897c79-4b53-4096-a166-e9f013995717")
+    [bakılmayan kutu] cardAccountId=""
+  ✓ Ödeme (POS İadesi, yeni satış) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Ödeme (POS İadesi, yeni satış) (1. kayıt): BİLİNEN, 2.5.5'te düzelir (POS İadesi satırı kredi kartı ödemesi gibi açılıyor; silip yeniden girilir): kaydedilmiyor — formda: "Kredi Kartı" alanı boş bırakılamaz.
+  ✓ Ödeme (POS İadesi, yeni satış) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ödeme (POS İadesi, yeni satış) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Ödeme (POS İadesi, yeni satış) (2. kayıt): BİLİNEN, 2.5.5'te düzelir (POS İadesi satırı kredi kartı ödemesi gibi açılıyor; silip yeniden girilir): yalnız 2 kutu farklı — posId: kutu yok (kayıtta "pos-d5c75c59-2703-4834-bdd1-ca73388f4e53"); posRefundOf: kutu yok (kayıtta "psale-71897c79-4b53-4096-a166-e9f013995717")
+  ✓ Ödeme (POS İadesi, yeni satış) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Ödeme (POS İadesi, yeni satış) (2. kayıt): BİLİNEN, 2.5.5'te düzelir (POS İadesi satırı kredi kartı ödemesi gibi açılıyor; silip yeniden girilir): kaydedilmiyor — formda: "Kredi Kartı" alanı boş bırakılamaz.
+  ✓ Ödeme (POS İadesi, yeni satış) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ödeme (POS İadesi, yeni satış) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Ödeme (POS İadesi, yeni satış; zorunlu Kredi Kartı kutusunda kart seçilir) (1. kayıt): kutular kayıttaki değeri gösteriyor (0 kutu)
+    [bakılmayan kutu] amount="125,00", method="card", cardAccountId="", date="2026-08-29", note="Karta iade"
+  ✓ Ödeme (POS İadesi, yeni satış; zorunlu Kredi Kartı kutusunda kart seçilir) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Ödeme (POS İadesi, yeni satış; zorunlu Kredi Kartı kutusunda kart seçilir) (1. kayıt): BİLİNEN, 2.5.5'te düzelir (POS İadesi satırı kredi kartı ödemesi gibi açılıyor; silip yeniden girilir): kaydedilmiyor — formda: POS tahsilatı ve POS iadesi banka hesabına bağlanmaz; POS seçin (banka hesabı alanını boş bırakın).
+  ✓ Ödeme (POS İadesi, yeni satış; zorunlu Kredi Kartı kutusunda kart seçilir) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ödeme (POS İadesi, yeni satış; zorunlu Kredi Kartı kutusunda kart seçilir) (1. kayıt): ekrandaki sayılar aynı
+
+■ hareket-supheli — Şüpheli carisi: normal hesaba işlenen tahsilat, şüpheliden düşen tahsilat; şüpheli kapandıktan sonra da aynı
+  ✓ kurulum: Normal Cari Hesaba İşle kayıtlı
+  ✓ Tahsilat (Normal Cari Hesaba İşle) (1. kayıt): kutular kayıttaki değeri gösteriyor (4 kutu)
+    [bakılmayan kutu] method="cash"
+  ✓ Tahsilat (Normal Cari Hesaba İşle) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilat (Normal Cari Hesaba İşle) (1. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Tahsilat (Normal Cari Hesaba İşle) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilat (Normal Cari Hesaba İşle) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilat (Normal Cari Hesaba İşle) (2. kayıt): kutular kayıttaki değeri gösteriyor (4 kutu)
+  ✓ Tahsilat (Normal Cari Hesaba İşle) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilat (Normal Cari Hesaba İşle) (2. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Tahsilat (Normal Cari Hesaba İşle) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilat (Normal Cari Hesaba İşle) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilat (şüpheliden düşen) (1. kayıt): kutular kayıttaki değeri gösteriyor (3 kutu)
+    [bakılmayan kutu] method="cash", note="Şüpheliden"
+  ✓ Tahsilat (şüpheliden düşen) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilat (şüpheliden düşen) (1. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Tahsilat (şüpheliden düşen) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilat (şüpheliden düşen) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilat (şüpheliden düşen) (2. kayıt): kutular kayıttaki değeri gösteriyor (3 kutu)
+  ✓ Tahsilat (şüpheliden düşen) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilat (şüpheliden düşen) (2. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Tahsilat (şüpheliden düşen) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilat (şüpheliden düşen) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilat (şüpheli kapandıktan sonra Normal satırı) (1. kayıt): kutular kayıttaki değeri gösteriyor (3 kutu)
+    [bakılmayan kutu] method="cash"
+  ✓ Tahsilat (şüpheli kapandıktan sonra Normal satırı) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilat (şüpheli kapandıktan sonra Normal satırı) (1. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Tahsilat (şüpheli kapandıktan sonra Normal satırı) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilat (şüpheli kapandıktan sonra Normal satırı) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilat (şüpheli kapandıktan sonra Normal satırı) (2. kayıt): kutular kayıttaki değeri gösteriyor (3 kutu)
+  ✓ Tahsilat (şüpheli kapandıktan sonra Normal satırı) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilat (şüpheli kapandıktan sonra Normal satırı) (2. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Tahsilat (şüpheli kapandıktan sonra Normal satırı) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilat (şüpheli kapandıktan sonra Normal satırı) (2. kayıt): ekrandaki sayılar aynı
+
+■ taksit-karti — Kartı Düzenle: kısmen ödenmiş (adı, telefonu, Kayıt Tarihi carininkinden farklı), fatura kartı, Mevcut Borç kartı, kapalı kart
+  ✓ Kartı Düzenle (kısmen ödenmiş) (1. kayıt): kutular kayıttaki değeri gösteriyor (10 kutu)
+    [bakılmayan kutu] caseTitle="Öbür Kişi"
+  ✓ Kartı Düzenle (kısmen ödenmiş) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Kartı Düzenle (kısmen ödenmiş) (1. kayıt): kaydedildi (PUT /api/workspace/plans/… 200)
+  ✓ Kartı Düzenle (kısmen ödenmiş) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Kartı Düzenle (kısmen ödenmiş) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Kartı Düzenle (kısmen ödenmiş) (2. kayıt): kutular kayıttaki değeri gösteriyor (10 kutu)
+  ✓ Kartı Düzenle (kısmen ödenmiş) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Kartı Düzenle (kısmen ödenmiş) (2. kayıt): kaydedildi (PUT /api/workspace/plans/… 200)
+  ✓ Kartı Düzenle (kısmen ödenmiş) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Kartı Düzenle (kısmen ödenmiş) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Kartı Düzenle (kapalı kart) (1. kayıt): kutular kayıttaki değeri gösteriyor (7 kutu)
+    [bakılmayan kutu] caseTitle=""
+  ✓ Kartı Düzenle (kapalı kart) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Kartı Düzenle (kapalı kart) (1. kayıt): kaydedildi (PUT /api/workspace/plans/… 200)
+  ✓ Kartı Düzenle (kapalı kart) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Kartı Düzenle (kapalı kart) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Kartı Düzenle (kapalı kart) (2. kayıt): kutular kayıttaki değeri gösteriyor (7 kutu)
+  ✓ Kartı Düzenle (kapalı kart) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Kartı Düzenle (kapalı kart) (2. kayıt): kaydedildi (PUT /api/workspace/plans/… 200)
+  ✓ Kartı Düzenle (kapalı kart) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Kartı Düzenle (kapalı kart) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Kartı Düzenle (fatura kartı) (1. kayıt): kutular kayıttaki değeri gösteriyor (7 kutu)
+    [bakılmayan kutu] caseTitle="", refNo="1"
+  ✓ Kartı Düzenle (fatura kartı) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Kartı Düzenle (fatura kartı) (1. kayıt): kaydedildi (PUT /api/workspace/plans/… 200)
+  ✓ Kartı Düzenle (fatura kartı) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Kartı Düzenle (fatura kartı) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Kartı Düzenle (fatura kartı) (2. kayıt): kutular kayıttaki değeri gösteriyor (7 kutu)
+  ✓ Kartı Düzenle (fatura kartı) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Kartı Düzenle (fatura kartı) (2. kayıt): kaydedildi (PUT /api/workspace/plans/… 200)
+  ✓ Kartı Düzenle (fatura kartı) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Kartı Düzenle (fatura kartı) (2. kayıt): ekrandaki sayılar aynı
+
+■ taksit-satiri — Taksiti düzelt: vade, tutar, açıklama (kısmen ödenmiş ve ödenmemiş satır)
+  ✓ Taksiti düzelt (2.) (1. kayıt): kutular kayıttaki değeri gösteriyor (3 kutu)
+  ✓ Taksiti düzelt (2.) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Taksiti düzelt (2.) (1. kayıt): kaydedildi (PUT /api/workspace/plans/…/items/… 200)
+  ✓ Taksiti düzelt (2.) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Taksiti düzelt (2.) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Taksiti düzelt (2.) (2. kayıt): kutular kayıttaki değeri gösteriyor (3 kutu)
+  ✓ Taksiti düzelt (2.) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Taksiti düzelt (2.) (2. kayıt): kaydedildi (PUT /api/workspace/plans/…/items/… 200)
+  ✓ Taksiti düzelt (2.) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Taksiti düzelt (2.) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Taksiti düzelt (son; kuruş farkı) (1. kayıt): kutular kayıttaki değeri gösteriyor (3 kutu)
+  ✓ Taksiti düzelt (son; kuruş farkı) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Taksiti düzelt (son; kuruş farkı) (1. kayıt): kaydedildi (PUT /api/workspace/plans/…/items/… 200)
+  ✓ Taksiti düzelt (son; kuruş farkı) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Taksiti düzelt (son; kuruş farkı) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Taksiti düzelt (son; kuruş farkı) (2. kayıt): kutular kayıttaki değeri gösteriyor (3 kutu)
+  ✓ Taksiti düzelt (son; kuruş farkı) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Taksiti düzelt (son; kuruş farkı) (2. kayıt): kaydedildi (PUT /api/workspace/plans/…/items/… 200)
+  ✓ Taksiti düzelt (son; kuruş farkı) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Taksiti düzelt (son; kuruş farkı) (2. kayıt): ekrandaki sayılar aynı
+
+■ taksit-tahsilat — Karttan Tahsilatı / Ödemeyi Düzelt: seçili taksit, havale, POS 3 taksit, nakit iade, POS iadesi
+  ✓ Tahsilatı Düzelt (havale, seçili taksit) (1. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ Tahsilatı Düzelt (havale, seçili taksit) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilatı Düzelt (havale, seçili taksit) (1. kayıt): kaydedildi (PUT /api/workspace/plans/…/entries/… 200)
+  ✓ Tahsilatı Düzelt (havale, seçili taksit) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilatı Düzelt (havale, seçili taksit) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilatı Düzelt (havale, seçili taksit) (2. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ Tahsilatı Düzelt (havale, seçili taksit) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilatı Düzelt (havale, seçili taksit) (2. kayıt): kaydedildi (PUT /api/workspace/plans/…/entries/… 200)
+  ✓ Tahsilatı Düzelt (havale, seçili taksit) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilatı Düzelt (havale, seçili taksit) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilatı Düzelt (nakit, kapanmış taksit) (1. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+  ✓ Tahsilatı Düzelt (nakit, kapanmış taksit) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilatı Düzelt (nakit, kapanmış taksit) (1. kayıt): kaydedildi (PUT /api/workspace/plans/…/entries/… 200)
+  ✓ Tahsilatı Düzelt (nakit, kapanmış taksit) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilatı Düzelt (nakit, kapanmış taksit) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilatı Düzelt (nakit, kapanmış taksit) (2. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+  ✓ Tahsilatı Düzelt (nakit, kapanmış taksit) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilatı Düzelt (nakit, kapanmış taksit) (2. kayıt): kaydedildi (PUT /api/workspace/plans/…/entries/… 200)
+  ✓ Tahsilatı Düzelt (nakit, kapanmış taksit) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilatı Düzelt (nakit, kapanmış taksit) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilatı Düzelt (POS) (1. kayıt): kutular kayıttaki değeri gösteriyor (9 kutu)
+  ✓ Tahsilatı Düzelt (POS) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilatı Düzelt (POS) (1. kayıt): kaydedildi (PUT /api/workspace/plans/…/entries/… 200)
+  ✓ Tahsilatı Düzelt (POS) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilatı Düzelt (POS) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilatı Düzelt (POS) (2. kayıt): kutular kayıttaki değeri gösteriyor (9 kutu)
+  ✓ Tahsilatı Düzelt (POS) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilatı Düzelt (POS) (2. kayıt): kaydedildi (PUT /api/workspace/plans/…/entries/… 200)
+  ✓ Tahsilatı Düzelt (POS) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilatı Düzelt (POS) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Ödemeyi Düzelt (nakit iade) (1. kayıt): kutular kayıttaki değeri gösteriyor (4 kutu)
+  ✓ Ödemeyi Düzelt (nakit iade) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Ödemeyi Düzelt (nakit iade) (1. kayıt): kaydedildi (PUT /api/workspace/plans/…/entries/… 200)
+  ✓ Ödemeyi Düzelt (nakit iade) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ödemeyi Düzelt (nakit iade) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Ödemeyi Düzelt (nakit iade) (2. kayıt): kutular kayıttaki değeri gösteriyor (4 kutu)
+  ✓ Ödemeyi Düzelt (nakit iade) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Ödemeyi Düzelt (nakit iade) (2. kayıt): kaydedildi (PUT /api/workspace/plans/…/entries/… 200)
+  ✓ Ödemeyi Düzelt (nakit iade) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ödemeyi Düzelt (nakit iade) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Ödemeyi Düzelt (POS iadesi) (1. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+    [bakılmayan kutu] posRefundOf=""
+  ✓ Ödemeyi Düzelt (POS iadesi) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Ödemeyi Düzelt (POS iadesi) (1. kayıt): kaydedildi (PUT /api/workspace/plans/…/entries/… 200)
+  ✓ Ödemeyi Düzelt (POS iadesi) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ödemeyi Düzelt (POS iadesi) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Ödemeyi Düzelt (POS iadesi) (2. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+  ✓ Ödemeyi Düzelt (POS iadesi) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Ödemeyi Düzelt (POS iadesi) (2. kayıt): kaydedildi (PUT /api/workspace/plans/…/entries/… 200)
+  ✓ Ödemeyi Düzelt (POS iadesi) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ödemeyi Düzelt (POS iadesi) (2. kayıt): ekrandaki sayılar aynı
+
+■ taksit-pasif-hesap — Karttan Tahsilatı Düzelt: havalenin hesabı ve satışın POS'u sonradan pasife alınmış
+  ✓ Tahsilatı Düzelt (pasif hesaba havale) (1. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+    [bakılmayan kutu] itemId=""
+  ✓ Tahsilatı Düzelt (pasif hesaba havale) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilatı Düzelt (pasif hesaba havale) (1. kayıt): kaydedildi (PUT /api/workspace/plans/…/entries/… 200)
+  ✓ Tahsilatı Düzelt (pasif hesaba havale) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilatı Düzelt (pasif hesaba havale) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilatı Düzelt (pasif hesaba havale) (2. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+  ✓ Tahsilatı Düzelt (pasif hesaba havale) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilatı Düzelt (pasif hesaba havale) (2. kayıt): kaydedildi (PUT /api/workspace/plans/…/entries/… 200)
+  ✓ Tahsilatı Düzelt (pasif hesaba havale) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilatı Düzelt (pasif hesaba havale) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilatı Düzelt (pasif POS) (1. kayıt): kutular kayıttaki değeri gösteriyor (8 kutu)
+    [bakılmayan kutu] itemId=""
+  ✓ Tahsilatı Düzelt (pasif POS) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilatı Düzelt (pasif POS) (1. kayıt): kaydedildi (PUT /api/workspace/plans/…/entries/… 200)
+  ✓ Tahsilatı Düzelt (pasif POS) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilatı Düzelt (pasif POS) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilatı Düzelt (pasif POS) (2. kayıt): kutular kayıttaki değeri gösteriyor (8 kutu)
+  ✓ Tahsilatı Düzelt (pasif POS) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilatı Düzelt (pasif POS) (2. kayıt): kaydedildi (PUT /api/workspace/plans/…/entries/… 200)
+  ✓ Tahsilatı Düzelt (pasif POS) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilatı Düzelt (pasif POS) (2. kayıt): ekrandaki sayılar aynı
+
+■ kart-grubu — Grubun Adı / Alt Grubun Adı
+  ✓ Grubun Adı (1. kayıt): kutular kayıttaki değeri gösteriyor (1 kutu)
+  ✓ Grubun Adı (1. kayıt): kaydederken soru çıkmadı
+  ✓ Grubun Adı (1. kayıt): kaydedildi (PUT /api/workspace/plans/groups/… 200)
+  ✓ Grubun Adı (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Grubun Adı (1. kayıt): ekrandaki sayılar aynı
+  ✓ Grubun Adı (2. kayıt): kutular kayıttaki değeri gösteriyor (1 kutu)
+  ✓ Grubun Adı (2. kayıt): kaydederken soru çıkmadı
+  ✓ Grubun Adı (2. kayıt): kaydedildi (PUT /api/workspace/plans/groups/… 200)
+  ✓ Grubun Adı (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Grubun Adı (2. kayıt): ekrandaki sayılar aynı
+  ✓ Alt Grubun Adı (1. kayıt): kutular kayıttaki değeri gösteriyor (1 kutu)
+  ✓ Alt Grubun Adı (1. kayıt): kaydederken soru çıkmadı
+  ✓ Alt Grubun Adı (1. kayıt): kaydedildi (PUT /api/workspace/plans/groups/… 200)
+  ✓ Alt Grubun Adı (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Alt Grubun Adı (1. kayıt): ekrandaki sayılar aynı
+  ✓ Alt Grubun Adı (2. kayıt): kutular kayıttaki değeri gösteriyor (1 kutu)
+  ✓ Alt Grubun Adı (2. kayıt): kaydederken soru çıkmadı
+  ✓ Alt Grubun Adı (2. kayıt): kaydedildi (PUT /api/workspace/plans/groups/… 200)
+  ✓ Alt Grubun Adı (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Alt Grubun Adı (2. kayıt): ekrandaki sayılar aynı
+
+■ cek-alinan — Alınan çek / senet Düzenle: portföyde (faturaya bağlı; taksite sayılmış), carisiz, ciro edilmiş, tahsile verilmiş, tahsil edilmiş, karşılıksız
+  ✓ Çek Düzenle (faturaya bağlı) (1. kayıt): kutular kayıttaki değeri gösteriyor (11 kutu)
+  ✓ Çek Düzenle (faturaya bağlı) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Çek Düzenle (faturaya bağlı) (1. kayıt): kaydedildi (PUT /api/workspace/cheques/… 200)
+  ✓ Çek Düzenle (faturaya bağlı) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Çek Düzenle (faturaya bağlı) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Çek Düzenle (faturaya bağlı) (2. kayıt): kutular kayıttaki değeri gösteriyor (11 kutu)
+  ✓ Çek Düzenle (faturaya bağlı) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Çek Düzenle (faturaya bağlı) (2. kayıt): kaydedildi (PUT /api/workspace/cheques/… 200)
+  ✓ Çek Düzenle (faturaya bağlı) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Çek Düzenle (faturaya bağlı) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Senet Düzenle (taksite sayılmış) (1. kayıt): kutular kayıttaki değeri gösteriyor (9 kutu)
+    [bakılmayan kutu] drawer="Mehmet Keşideci"
+  ✓ Senet Düzenle (taksite sayılmış) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Senet Düzenle (taksite sayılmış) (1. kayıt): kaydedildi (PUT /api/workspace/cheques/… 200)
+  ✓ Senet Düzenle (taksite sayılmış) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Senet Düzenle (taksite sayılmış) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Senet Düzenle (taksite sayılmış) (2. kayıt): kutular kayıttaki değeri gösteriyor (9 kutu)
+  ✓ Senet Düzenle (taksite sayılmış) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Senet Düzenle (taksite sayılmış) (2. kayıt): kaydedildi (PUT /api/workspace/cheques/… 200)
+  ✓ Senet Düzenle (taksite sayılmış) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Senet Düzenle (taksite sayılmış) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Çek Düzenle (carisiz) (1. kayıt): kutular kayıttaki değeri gösteriyor (8 kutu)
+    [bakılmayan kutu] instrument="cheque"
+  ✓ Çek Düzenle (carisiz) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Çek Düzenle (carisiz) (1. kayıt): kaydedildi (PUT /api/workspace/cheques/… 200)
+  ✓ Çek Düzenle (carisiz) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Çek Düzenle (carisiz) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Çek Düzenle (carisiz) (2. kayıt): kutular kayıttaki değeri gösteriyor (8 kutu)
+  ✓ Çek Düzenle (carisiz) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Çek Düzenle (carisiz) (2. kayıt): kaydedildi (PUT /api/workspace/cheques/… 200)
+  ✓ Çek Düzenle (carisiz) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Çek Düzenle (carisiz) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Çek Düzenle (ciro edilmiş) (1. kayıt): kutular kayıttaki değeri gösteriyor (4 kutu)
+    [bakılmayan kutu] drawer="Mehmet Keşideci"
+  ✓ Çek Düzenle (ciro edilmiş) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Çek Düzenle (ciro edilmiş) (1. kayıt): kaydedildi (PUT /api/workspace/cheques/… 200)
+  ✓ Çek Düzenle (ciro edilmiş) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Çek Düzenle (ciro edilmiş) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Çek Düzenle (ciro edilmiş) (2. kayıt): kutular kayıttaki değeri gösteriyor (4 kutu)
+  ✓ Çek Düzenle (ciro edilmiş) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Çek Düzenle (ciro edilmiş) (2. kayıt): kaydedildi (PUT /api/workspace/cheques/… 200)
+  ✓ Çek Düzenle (ciro edilmiş) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Çek Düzenle (ciro edilmiş) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Çek Düzenle (tahsile verilmiş) (1. kayıt): kutular kayıttaki değeri gösteriyor (3 kutu)
+    [bakılmayan kutu] drawer="Mehmet Keşideci"
+  ✓ Çek Düzenle (tahsile verilmiş) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Çek Düzenle (tahsile verilmiş) (1. kayıt): kaydedildi (PUT /api/workspace/cheques/… 200)
+  ✓ Çek Düzenle (tahsile verilmiş) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Çek Düzenle (tahsile verilmiş) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Çek Düzenle (tahsile verilmiş) (2. kayıt): kutular kayıttaki değeri gösteriyor (3 kutu)
+  ✓ Çek Düzenle (tahsile verilmiş) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Çek Düzenle (tahsile verilmiş) (2. kayıt): kaydedildi (PUT /api/workspace/cheques/… 200)
+  ✓ Çek Düzenle (tahsile verilmiş) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Çek Düzenle (tahsile verilmiş) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Çek Düzenle (tahsil edilmiş) (1. kayıt): kutular kayıttaki değeri gösteriyor (4 kutu)
+    [bakılmayan kutu] drawer="Mehmet Keşideci"
+  ✓ Çek Düzenle (tahsil edilmiş) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Çek Düzenle (tahsil edilmiş) (1. kayıt): kaydedildi (PUT /api/workspace/cheques/… 200)
+  ✓ Çek Düzenle (tahsil edilmiş) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Çek Düzenle (tahsil edilmiş) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Çek Düzenle (tahsil edilmiş) (2. kayıt): kutular kayıttaki değeri gösteriyor (4 kutu)
+  ✓ Çek Düzenle (tahsil edilmiş) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Çek Düzenle (tahsil edilmiş) (2. kayıt): kaydedildi (PUT /api/workspace/cheques/… 200)
+  ✓ Çek Düzenle (tahsil edilmiş) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Çek Düzenle (tahsil edilmiş) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Çek Düzenle (karşılıksız) (1. kayıt): kutular kayıttaki değeri gösteriyor (4 kutu)
+    [bakılmayan kutu] drawer="Mehmet Keşideci"
+  ✓ Çek Düzenle (karşılıksız) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Çek Düzenle (karşılıksız) (1. kayıt): kaydedildi (PUT /api/workspace/cheques/… 200)
+  ✓ Çek Düzenle (karşılıksız) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Çek Düzenle (karşılıksız) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Çek Düzenle (karşılıksız) (2. kayıt): kutular kayıttaki değeri gösteriyor (4 kutu)
+  ✓ Çek Düzenle (karşılıksız) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Çek Düzenle (karşılıksız) (2. kayıt): kaydedildi (PUT /api/workspace/cheques/… 200)
+  ✓ Çek Düzenle (karşılıksız) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Çek Düzenle (karşılıksız) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Senet Düzenle (sayıldığı taksit kartı kapalı) (1. kayıt): BİLİNEN, 2.5.5'te düzelir (kapanmış kart Taksite Say listesinde yok; kayıt değişmiyor): yalnız 1 kutu farklı — planId: kutuda "", kayıtta "plan-868c9429-9e93-4e0f-924a-2718bcd71114"
+    [bakılmayan kutu] instrument="note", drawer="Mehmet Keşideci"
+  ✓ Senet Düzenle (sayıldığı taksit kartı kapalı) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Senet Düzenle (sayıldığı taksit kartı kapalı) (1. kayıt): kaydedildi (PUT /api/workspace/cheques/… 200)
+  ✓ Senet Düzenle (sayıldığı taksit kartı kapalı) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Senet Düzenle (sayıldığı taksit kartı kapalı) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Senet Düzenle (sayıldığı taksit kartı kapalı) (2. kayıt): BİLİNEN, 2.5.5'te düzelir (kapanmış kart Taksite Say listesinde yok; kayıt değişmiyor): yalnız 1 kutu farklı — planId: kutuda "", kayıtta "plan-868c9429-9e93-4e0f-924a-2718bcd71114"
+  ✓ Senet Düzenle (sayıldığı taksit kartı kapalı) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Senet Düzenle (sayıldığı taksit kartı kapalı) (2. kayıt): kaydedildi (PUT /api/workspace/cheques/… 200)
+  ✓ Senet Düzenle (sayıldığı taksit kartı kapalı) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Senet Düzenle (sayıldığı taksit kartı kapalı) (2. kayıt): ekrandaki sayılar aynı
+
+■ cek-verilen — Verilen çek / senet Düzenle: Çek Hesabı (ikinci hesap), Ödeme Hesabı önerisi, ödenmiş çek, hesabı pasif / işareti kalkmış çek, faturaya bağlı
+  ✓ Verilen Çek Düzenle (1. kayıt): kutular kayıttaki değeri gösteriyor (10 kutu)
+  ✓ Verilen Çek Düzenle (1. kayıt): kaydederken soru çıkmadı
+  ✓ Verilen Çek Düzenle (1. kayıt): kaydedildi (PUT /api/workspace/cheques/… 200)
+  ✓ Verilen Çek Düzenle (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Verilen Çek Düzenle (1. kayıt): ekrandaki sayılar aynı
+  ✓ Verilen Çek Düzenle (2. kayıt): kutular kayıttaki değeri gösteriyor (10 kutu)
+  ✓ Verilen Çek Düzenle (2. kayıt): kaydederken soru çıkmadı
+  ✓ Verilen Çek Düzenle (2. kayıt): kaydedildi (PUT /api/workspace/cheques/… 200)
+  ✓ Verilen Çek Düzenle (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Verilen Çek Düzenle (2. kayıt): ekrandaki sayılar aynı
+  ✓ Verilen Senet Düzenle (1. kayıt): kutular kayıttaki değeri gösteriyor (8 kutu)
+    [bakılmayan kutu] drawer="", invoiceId=""
+  ✓ Verilen Senet Düzenle (1. kayıt): kaydederken soru çıkmadı
+  ✓ Verilen Senet Düzenle (1. kayıt): kaydedildi (PUT /api/workspace/cheques/… 200)
+  ✓ Verilen Senet Düzenle (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Verilen Senet Düzenle (1. kayıt): ekrandaki sayılar aynı
+  ✓ Verilen Senet Düzenle (2. kayıt): kutular kayıttaki değeri gösteriyor (8 kutu)
+  ✓ Verilen Senet Düzenle (2. kayıt): kaydederken soru çıkmadı
+  ✓ Verilen Senet Düzenle (2. kayıt): kaydedildi (PUT /api/workspace/cheques/… 200)
+  ✓ Verilen Senet Düzenle (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Verilen Senet Düzenle (2. kayıt): ekrandaki sayılar aynı
+  ✓ Verilen Senet Düzenle (ödeme hesabı önerilmemiş) (1. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+    [bakılmayan kutu] issueDate="2026-08-20", bank="", drawer="", invoiceId="", note="Kendi çekimiz"
+  ✓ Verilen Senet Düzenle (ödeme hesabı önerilmemiş) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Verilen Senet Düzenle (ödeme hesabı önerilmemiş) (1. kayıt): kaydedildi (PUT /api/workspace/cheques/… 200)
+  ✓ Verilen Senet Düzenle (ödeme hesabı önerilmemiş) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Verilen Senet Düzenle (ödeme hesabı önerilmemiş) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Verilen Senet Düzenle (ödeme hesabı önerilmemiş) (2. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+  ✓ Verilen Senet Düzenle (ödeme hesabı önerilmemiş) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Verilen Senet Düzenle (ödeme hesabı önerilmemiş) (2. kayıt): kaydedildi (PUT /api/workspace/cheques/… 200)
+  ✓ Verilen Senet Düzenle (ödeme hesabı önerilmemiş) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Verilen Senet Düzenle (ödeme hesabı önerilmemiş) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Verilen Çek Düzenle (ödenmiş) (1. kayıt): kutular kayıttaki değeri gösteriyor (4 kutu)
+    [bakılmayan kutu] drawer=""
+  ✓ Verilen Çek Düzenle (ödenmiş) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Verilen Çek Düzenle (ödenmiş) (1. kayıt): kaydedildi (PUT /api/workspace/cheques/… 200)
+  ✓ Verilen Çek Düzenle (ödenmiş) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Verilen Çek Düzenle (ödenmiş) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Verilen Çek Düzenle (ödenmiş) (2. kayıt): kutular kayıttaki değeri gösteriyor (4 kutu)
+  ✓ Verilen Çek Düzenle (ödenmiş) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Verilen Çek Düzenle (ödenmiş) (2. kayıt): kaydedildi (PUT /api/workspace/cheques/… 200)
+  ✓ Verilen Çek Düzenle (ödenmiş) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Verilen Çek Düzenle (ödenmiş) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Verilen Senet Düzenle (önerilen hesap pasif) (1. kayıt): kutular kayıttaki değeri gösteriyor (4 kutu)
+    [bakılmayan kutu] issueDate="2026-08-19", serialNo="V-202", bank="Akbank Senet", drawer="", invoiceId="", note="Kendi çekimiz"
+  ✓ Verilen Senet Düzenle (önerilen hesap pasif) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Verilen Senet Düzenle (önerilen hesap pasif) (1. kayıt): kaydedildi (PUT /api/workspace/cheques/… 200)
+  ✓ Verilen Senet Düzenle (önerilen hesap pasif) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Verilen Senet Düzenle (önerilen hesap pasif) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Verilen Senet Düzenle (önerilen hesap pasif) (2. kayıt): kutular kayıttaki değeri gösteriyor (4 kutu)
+  ✓ Verilen Senet Düzenle (önerilen hesap pasif) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Verilen Senet Düzenle (önerilen hesap pasif) (2. kayıt): kaydedildi (PUT /api/workspace/cheques/… 200)
+  ✓ Verilen Senet Düzenle (önerilen hesap pasif) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Verilen Senet Düzenle (önerilen hesap pasif) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Verilen Çek Düzenle (Çek Hesabı pasif) (1. kayıt): kutular kayıttaki değeri gösteriyor (4 kutu)
+    [bakılmayan kutu] issueDate="2026-08-22", serialNo="V-205", drawer="", invoiceId="", note="Kendi çekimiz"
+  ✓ Verilen Çek Düzenle (Çek Hesabı pasif) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Verilen Çek Düzenle (Çek Hesabı pasif) (1. kayıt): kaydedildi (PUT /api/workspace/cheques/… 200)
+  ✓ Verilen Çek Düzenle (Çek Hesabı pasif) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Verilen Çek Düzenle (Çek Hesabı pasif) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Verilen Çek Düzenle (Çek Hesabı pasif) (2. kayıt): kutular kayıttaki değeri gösteriyor (4 kutu)
+  ✓ Verilen Çek Düzenle (Çek Hesabı pasif) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Verilen Çek Düzenle (Çek Hesabı pasif) (2. kayıt): kaydedildi (PUT /api/workspace/cheques/… 200)
+  ✓ Verilen Çek Düzenle (Çek Hesabı pasif) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Verilen Çek Düzenle (Çek Hesabı pasif) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Ödeme Yap (çek): pasif hesap listede yok, etkin hesap seçili (Hesap Seçin | » Ziraat Bankası · Ana TL (ZIR-TL) — ₺90.725,00 | Garanti BBVA · Ticari TL (GAR-TL) — ₺72.787,27 | Hesapsız (Açılıştan Önce))
+  ✓ Ödeme Yap (çek): dokunmadan kaydedilince ödendi — hata yok
+  ✓ Ödeme Yap (senet): pasif hesap listede yok, etkin hesap seçili (Hesap Seçin | » Ziraat Bankası · Ana TL (ZIR-TL) — ₺90.537,65 | Garanti BBVA · Ticari TL (GAR-TL) — ₺72.787,27 | Hesapsız (Açılıştan Önce))
+  ✓ Ödeme Yap (senet): dokunmadan kaydedilince ödendi — hata yok
+
+■ stok-karti — Ürünü Düzenle: ürün (kod, birim, kategori, kritik seviye, iki fiyat, KDV) ve hizmet
+  ✓ Ürünü Düzenle (1. kayıt): kutular kayıttaki değeri gösteriyor (10 kutu)
+  ✓ Ürünü Düzenle (1. kayıt): kaydederken soru çıkmadı
+  ✓ Ürünü Düzenle (1. kayıt): kaydedildi (PUT /api/workspace/stock/… 200)
+  ✓ Ürünü Düzenle (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ürünü Düzenle (1. kayıt): ekrandaki sayılar aynı
+  ✓ Ürünü Düzenle (2. kayıt): kutular kayıttaki değeri gösteriyor (10 kutu)
+  ✓ Ürünü Düzenle (2. kayıt): kaydederken soru çıkmadı
+  ✓ Ürünü Düzenle (2. kayıt): kaydedildi (PUT /api/workspace/stock/… 200)
+  ✓ Ürünü Düzenle (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ürünü Düzenle (2. kayıt): ekrandaki sayılar aynı
+  ✓ Hizmeti Düzenle (1. kayıt): kutular kayıttaki değeri gösteriyor (9 kutu)
+    [bakılmayan kutu] minQty=""
+  ✓ Hizmeti Düzenle (1. kayıt): kaydederken soru çıkmadı
+  ✓ Hizmeti Düzenle (1. kayıt): kaydedildi (PUT /api/workspace/stock/… 200)
+  ✓ Hizmeti Düzenle (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Hizmeti Düzenle (1. kayıt): ekrandaki sayılar aynı
+  ✓ Hizmeti Düzenle (2. kayıt): kutular kayıttaki değeri gösteriyor (9 kutu)
+  ✓ Hizmeti Düzenle (2. kayıt): kaydederken soru çıkmadı
+  ✓ Hizmeti Düzenle (2. kayıt): kaydedildi (PUT /api/workspace/stock/… 200)
+  ✓ Hizmeti Düzenle (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Hizmeti Düzenle (2. kayıt): ekrandaki sayılar aynı
+
+■ stok-hareketi — Girişi / Çıkışı / İadeyi Düzelt: havale, kredi kartı, açık hesap, POS satışı, müşteri iadesi, tedarikçiye iade, açılış stoku
+  ✓ Girişi Düzelt (açılış stoku) (1. kayıt): kutular kayıttaki değeri gösteriyor (4 kutu)
+    [bakılmayan kutu] note="Açılış stoku"
+  ✓ Girişi Düzelt (açılış stoku) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Girişi Düzelt (açılış stoku) (1. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ Girişi Düzelt (açılış stoku) (1. kayıt): BİLİNEN, 2.5.5'te düzelir (açılış stoku satırına tutar yazılıyor; Toplam Giriş artıyor): veri tabanında yalnız 1 fark — stock_moves.amount: 0 → 480
+  ✓ Girişi Düzelt (açılış stoku) (1. kayıt): BİLİNEN, 2.5.5'te düzelir (açılış stoku satırına tutar yazılıyor; Toplam Giriş artıyor): ekranda yalnız bu 2 fark — stock/stock-e152adf1-a47d-4e7f-a29d-031cb0061c7a.moves[smove-620e2caa-147f-4d87-8923-875630cf48ec].amount: 0 → 480 ; stock/stock-e152adf1-a47d-4e7f-a29d-031cb0061c7a.inAmount: 1619.68 → 2099.68
+  ✓ Girişi Düzelt (açılış stoku) (2. kayıt): kutular kayıttaki değeri gösteriyor (4 kutu)
+  ✓ Girişi Düzelt (açılış stoku) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Girişi Düzelt (açılış stoku) (2. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ Girişi Düzelt (açılış stoku) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Girişi Düzelt (açılış stoku) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Girişi Düzelt (havale) (1. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ Girişi Düzelt (havale) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Girişi Düzelt (havale) (1. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ Girişi Düzelt (havale) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Girişi Düzelt (havale) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Girişi Düzelt (havale) (2. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ Girişi Düzelt (havale) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Girişi Düzelt (havale) (2. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ Girişi Düzelt (havale) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Girişi Düzelt (havale) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Girişi Düzelt (kredi kartı) (1. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ Girişi Düzelt (kredi kartı) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Girişi Düzelt (kredi kartı) (1. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ Girişi Düzelt (kredi kartı) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Girişi Düzelt (kredi kartı) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Girişi Düzelt (kredi kartı) (2. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ Girişi Düzelt (kredi kartı) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Girişi Düzelt (kredi kartı) (2. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ Girişi Düzelt (kredi kartı) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Girişi Düzelt (kredi kartı) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Girişi Düzelt (açık hesap) (1. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ Girişi Düzelt (açık hesap) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Girişi Düzelt (açık hesap) (1. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ Girişi Düzelt (açık hesap) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Girişi Düzelt (açık hesap) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Girişi Düzelt (açık hesap) (2. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ Girişi Düzelt (açık hesap) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Girişi Düzelt (açık hesap) (2. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ Girişi Düzelt (açık hesap) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Girişi Düzelt (açık hesap) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Çıkışı Düzelt (veresiye) (1. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ Çıkışı Düzelt (veresiye) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Çıkışı Düzelt (veresiye) (1. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ Çıkışı Düzelt (veresiye) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Çıkışı Düzelt (veresiye) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Çıkışı Düzelt (veresiye) (2. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ Çıkışı Düzelt (veresiye) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Çıkışı Düzelt (veresiye) (2. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ Çıkışı Düzelt (veresiye) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Çıkışı Düzelt (veresiye) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Çıkışı Düzelt (POS) (1. kayıt): kutular kayıttaki değeri gösteriyor (9 kutu)
+  ✓ Çıkışı Düzelt (POS) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Çıkışı Düzelt (POS) (1. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ Çıkışı Düzelt (POS) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Çıkışı Düzelt (POS) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Çıkışı Düzelt (POS) (2. kayıt): kutular kayıttaki değeri gösteriyor (9 kutu)
+  ✓ Çıkışı Düzelt (POS) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Çıkışı Düzelt (POS) (2. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ Çıkışı Düzelt (POS) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Çıkışı Düzelt (POS) (2. kayıt): ekrandaki sayılar aynı
+  ✓ İadeyi Düzelt (müşteri, açık hesap) (1. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ İadeyi Düzelt (müşteri, açık hesap) (1. kayıt): kaydederken soru çıkmadı
+  ✓ İadeyi Düzelt (müşteri, açık hesap) (1. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ İadeyi Düzelt (müşteri, açık hesap) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ İadeyi Düzelt (müşteri, açık hesap) (1. kayıt): ekrandaki sayılar aynı
+  ✓ İadeyi Düzelt (müşteri, açık hesap) (2. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ İadeyi Düzelt (müşteri, açık hesap) (2. kayıt): kaydederken soru çıkmadı
+  ✓ İadeyi Düzelt (müşteri, açık hesap) (2. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ İadeyi Düzelt (müşteri, açık hesap) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ İadeyi Düzelt (müşteri, açık hesap) (2. kayıt): ekrandaki sayılar aynı
+  ✓ İadeyi Düzelt (tedarikçiye) (1. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ İadeyi Düzelt (tedarikçiye) (1. kayıt): kaydederken soru çıkmadı
+  ✓ İadeyi Düzelt (tedarikçiye) (1. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ İadeyi Düzelt (tedarikçiye) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ İadeyi Düzelt (tedarikçiye) (1. kayıt): ekrandaki sayılar aynı
+  ✓ İadeyi Düzelt (tedarikçiye) (2. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ İadeyi Düzelt (tedarikçiye) (2. kayıt): kaydederken soru çıkmadı
+  ✓ İadeyi Düzelt (tedarikçiye) (2. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ İadeyi Düzelt (tedarikçiye) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ İadeyi Düzelt (tedarikçiye) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Çıkışı Düzelt (yalnız miktar, fiyatsız) (1. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+  ✓ Çıkışı Düzelt (yalnız miktar, fiyatsız) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Çıkışı Düzelt (yalnız miktar, fiyatsız) (1. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ Çıkışı Düzelt (yalnız miktar, fiyatsız) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Çıkışı Düzelt (yalnız miktar, fiyatsız) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Çıkışı Düzelt (yalnız miktar, fiyatsız) (2. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+  ✓ Çıkışı Düzelt (yalnız miktar, fiyatsız) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Çıkışı Düzelt (yalnız miktar, fiyatsız) (2. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ Çıkışı Düzelt (yalnız miktar, fiyatsız) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Çıkışı Düzelt (yalnız miktar, fiyatsız) (2. kayıt): ekrandaki sayılar aynı
+
+■ stok-pasif-hesap — Girişi / Çıkışı Düzelt: ödemenin hesabı, kredi kartı ve satışın POS'u sonradan pasife alınmış
+  ✓ Girişi Düzelt (pasif hesaptan havale) (1. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ Girişi Düzelt (pasif hesaptan havale) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Girişi Düzelt (pasif hesaptan havale) (1. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ Girişi Düzelt (pasif hesaptan havale) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Girişi Düzelt (pasif hesaptan havale) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Girişi Düzelt (pasif hesaptan havale) (2. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ Girişi Düzelt (pasif hesaptan havale) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Girişi Düzelt (pasif hesaptan havale) (2. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ Girişi Düzelt (pasif hesaptan havale) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Girişi Düzelt (pasif hesaptan havale) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Girişi Düzelt (pasif kredi kartı) (1. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ Girişi Düzelt (pasif kredi kartı) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Girişi Düzelt (pasif kredi kartı) (1. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ Girişi Düzelt (pasif kredi kartı) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Girişi Düzelt (pasif kredi kartı) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Girişi Düzelt (pasif kredi kartı) (2. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ Girişi Düzelt (pasif kredi kartı) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Girişi Düzelt (pasif kredi kartı) (2. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ Girişi Düzelt (pasif kredi kartı) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Girişi Düzelt (pasif kredi kartı) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Çıkışı Düzelt (pasif POS) (1. kayıt): kutular kayıttaki değeri gösteriyor (9 kutu)
+  ✓ Çıkışı Düzelt (pasif POS) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Çıkışı Düzelt (pasif POS) (1. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ Çıkışı Düzelt (pasif POS) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Çıkışı Düzelt (pasif POS) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Çıkışı Düzelt (pasif POS) (2. kayıt): kutular kayıttaki değeri gösteriyor (9 kutu)
+  ✓ Çıkışı Düzelt (pasif POS) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Çıkışı Düzelt (pasif POS) (2. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ Çıkışı Düzelt (pasif POS) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Çıkışı Düzelt (pasif POS) (2. kayıt): ekrandaki sayılar aynı
+
+■ stok-kurus-alti — Birim fiyatı kuruşun altında (4 hane; vida, akaryakıt): Ürünü Düzenle ve veresiye / peşin hareketin Düzelt'i — fiyat, tutar ve cari bakiyesi aynı
+  ✓ Ürünü Düzenle (kuruş altı fiyat) (1. kayıt): kutular kayıttaki değeri gösteriyor (3 kutu)
+    [bakılmayan kutu] kind="product", code="VD-3", name="Vida", unit="Adet", category="", vatRate="", note=""
+  ✓ Ürünü Düzenle (kuruş altı fiyat) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Ürünü Düzenle (kuruş altı fiyat) (1. kayıt): kaydedildi (PUT /api/workspace/stock/… 200)
+  ✓ Ürünü Düzenle (kuruş altı fiyat) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ürünü Düzenle (kuruş altı fiyat) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Ürünü Düzenle (kuruş altı fiyat) (2. kayıt): kutular kayıttaki değeri gösteriyor (3 kutu)
+  ✓ Ürünü Düzenle (kuruş altı fiyat) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Ürünü Düzenle (kuruş altı fiyat) (2. kayıt): kaydedildi (PUT /api/workspace/stock/… 200)
+  ✓ Ürünü Düzenle (kuruş altı fiyat) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ürünü Düzenle (kuruş altı fiyat) (2. kayıt): ekrandaki sayılar aynı
+  ✓ kurulum: faturanın yazdığı Alış Fiyatı 83,3333 (83.3333)
+  ✓ Ürünü Düzenle (Alış Fiyatı KDV Dahil faturadan) (1. kayıt): kutular kayıttaki değeri gösteriyor (2 kutu)
+    [bakılmayan kutu] kind="product", code="KD-1", name="KDV Dahil Alınan Ürün", unit="Adet", category="", minQty="", vatRate="", note=""
+  ✓ Ürünü Düzenle (Alış Fiyatı KDV Dahil faturadan) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Ürünü Düzenle (Alış Fiyatı KDV Dahil faturadan) (1. kayıt): kaydedildi (PUT /api/workspace/stock/… 200)
+  ✓ Ürünü Düzenle (Alış Fiyatı KDV Dahil faturadan) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ürünü Düzenle (Alış Fiyatı KDV Dahil faturadan) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Ürünü Düzenle (Alış Fiyatı KDV Dahil faturadan) (2. kayıt): kutular kayıttaki değeri gösteriyor (2 kutu)
+  ✓ Ürünü Düzenle (Alış Fiyatı KDV Dahil faturadan) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Ürünü Düzenle (Alış Fiyatı KDV Dahil faturadan) (2. kayıt): kaydedildi (PUT /api/workspace/stock/… 200)
+  ✓ Ürünü Düzenle (Alış Fiyatı KDV Dahil faturadan) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ürünü Düzenle (Alış Fiyatı KDV Dahil faturadan) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Çıkışı Düzelt (kuruş altı, veresiye) (1. kayıt): kutular kayıttaki değeri gösteriyor (2 kutu)
+    [bakılmayan kutu] pay="account", date="2026-08-13", note="Veresiye"
+  ✓ Çıkışı Düzelt (kuruş altı, veresiye) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Çıkışı Düzelt (kuruş altı, veresiye) (1. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ Çıkışı Düzelt (kuruş altı, veresiye) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Çıkışı Düzelt (kuruş altı, veresiye) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Çıkışı Düzelt (kuruş altı, veresiye) (2. kayıt): kutular kayıttaki değeri gösteriyor (2 kutu)
+  ✓ Çıkışı Düzelt (kuruş altı, veresiye) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Çıkışı Düzelt (kuruş altı, veresiye) (2. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ Çıkışı Düzelt (kuruş altı, veresiye) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Çıkışı Düzelt (kuruş altı, veresiye) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Girişi Düzelt (kuruş altı, açık hesap) (1. kayıt): kutular kayıttaki değeri gösteriyor (2 kutu)
+    [bakılmayan kutu] pay="account", date="2026-08-11", note="Koli"
+  ✓ Girişi Düzelt (kuruş altı, açık hesap) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Girişi Düzelt (kuruş altı, açık hesap) (1. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ Girişi Düzelt (kuruş altı, açık hesap) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Girişi Düzelt (kuruş altı, açık hesap) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Girişi Düzelt (kuruş altı, açık hesap) (2. kayıt): kutular kayıttaki değeri gösteriyor (2 kutu)
+  ✓ Girişi Düzelt (kuruş altı, açık hesap) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Girişi Düzelt (kuruş altı, açık hesap) (2. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ Girişi Düzelt (kuruş altı, açık hesap) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Girişi Düzelt (kuruş altı, açık hesap) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Çıkışı Düzelt (kuruş altı, peşin) (1. kayıt): kutular kayıttaki değeri gösteriyor (2 kutu)
+    [bakılmayan kutu] pay="cash", date="2026-08-12", note="Peşin"
+  ✓ Çıkışı Düzelt (kuruş altı, peşin) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Çıkışı Düzelt (kuruş altı, peşin) (1. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ Çıkışı Düzelt (kuruş altı, peşin) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Çıkışı Düzelt (kuruş altı, peşin) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Çıkışı Düzelt (kuruş altı, peşin) (2. kayıt): kutular kayıttaki değeri gösteriyor (2 kutu)
+  ✓ Çıkışı Düzelt (kuruş altı, peşin) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Çıkışı Düzelt (kuruş altı, peşin) (2. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ Çıkışı Düzelt (kuruş altı, peşin) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Çıkışı Düzelt (kuruş altı, peşin) (2. kayıt): ekrandaki sayılar aynı
+
+■ stok-iade-kart — İadeyi Düzelt: müşteri iadesi Mevcut Borç kartının taksitlerini kesmişken (kart kalanı ve taksitler aynı kalır)
+    [taksitler, önce] 2026-09-16 300 · 2026-11-16 300
+  ✓ İadeyi Düzelt (kart kesilmiş, iadeden sonra tahsilat yok) (1. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ İadeyi Düzelt (kart kesilmiş, iadeden sonra tahsilat yok) (1. kayıt): kaydederken soru çıkmadı
+  ✓ İadeyi Düzelt (kart kesilmiş, iadeden sonra tahsilat yok) (1. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ İadeyi Düzelt (kart kesilmiş, iadeden sonra tahsilat yok) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ İadeyi Düzelt (kart kesilmiş, iadeden sonra tahsilat yok) (1. kayıt): ekrandaki sayılar aynı
+  ✓ İadeyi Düzelt (kart kesilmiş, iadeden sonra tahsilat yok) (2. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ İadeyi Düzelt (kart kesilmiş, iadeden sonra tahsilat yok) (2. kayıt): kaydederken soru çıkmadı
+  ✓ İadeyi Düzelt (kart kesilmiş, iadeden sonra tahsilat yok) (2. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ İadeyi Düzelt (kart kesilmiş, iadeden sonra tahsilat yok) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ İadeyi Düzelt (kart kesilmiş, iadeden sonra tahsilat yok) (2. kayıt): ekrandaki sayılar aynı
+    [taksitler, sonra] 2026-09-16 300 · 2026-11-16 300
+    [taksitler, önce] 2026-09-16 300 · 2026-11-16 300
+  ✓ İadeyi Düzelt (kart kesilmiş, iadeden sonra 150 tahsilat) (1. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ İadeyi Düzelt (kart kesilmiş, iadeden sonra 150 tahsilat) (1. kayıt): kaydederken soru çıkmadı
+  ✓ İadeyi Düzelt (kart kesilmiş, iadeden sonra 150 tahsilat) (1. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ İadeyi Düzelt (kart kesilmiş, iadeden sonra 150 tahsilat) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ İadeyi Düzelt (kart kesilmiş, iadeden sonra 150 tahsilat) (1. kayıt): ekrandaki sayılar aynı
+  ✓ İadeyi Düzelt (kart kesilmiş, iadeden sonra 150 tahsilat) (2. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ İadeyi Düzelt (kart kesilmiş, iadeden sonra 150 tahsilat) (2. kayıt): kaydederken soru çıkmadı
+  ✓ İadeyi Düzelt (kart kesilmiş, iadeden sonra 150 tahsilat) (2. kayıt): kaydedildi (PUT /api/workspace/stock/…/moves/… 200)
+  ✓ İadeyi Düzelt (kart kesilmiş, iadeden sonra 150 tahsilat) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ İadeyi Düzelt (kart kesilmiş, iadeden sonra 150 tahsilat) (2. kayıt): ekrandaki sayılar aynı
+    [taksitler, sonra] 2026-09-16 300 · 2026-11-16 300
+
+■ kasa-hareketi — Kasa: Ödemeyi / Tahsilatı Düzelt, Transferi Düzelt (varsayılan olmayan banka), Kasa Açılış Bakiyesini Düzelt
+  ✓ Ödemeyi Düzelt (1. kayıt): kutular kayıttaki değeri gösteriyor (3 kutu)
+    [bakılmayan kutu] methodLabel="Nakit"
+  ✓ Ödemeyi Düzelt (1. kayıt): kaydederken soru çıkmadı
+  ✓ Ödemeyi Düzelt (1. kayıt): kaydedildi (PUT /api/workspace/cash/… 200)
+  ✓ Ödemeyi Düzelt (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ödemeyi Düzelt (1. kayıt): ekrandaki sayılar aynı
+  ✓ Ödemeyi Düzelt (2. kayıt): kutular kayıttaki değeri gösteriyor (3 kutu)
+  ✓ Ödemeyi Düzelt (2. kayıt): kaydederken soru çıkmadı
+  ✓ Ödemeyi Düzelt (2. kayıt): kaydedildi (PUT /api/workspace/cash/… 200)
+  ✓ Ödemeyi Düzelt (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ödemeyi Düzelt (2. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilatı Düzelt (1. kayıt): kutular kayıttaki değeri gösteriyor (3 kutu)
+    [bakılmayan kutu] methodLabel="Nakit"
+  ✓ Tahsilatı Düzelt (1. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilatı Düzelt (1. kayıt): kaydedildi (PUT /api/workspace/cash/… 200)
+  ✓ Tahsilatı Düzelt (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilatı Düzelt (1. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilatı Düzelt (2. kayıt): kutular kayıttaki değeri gösteriyor (3 kutu)
+  ✓ Tahsilatı Düzelt (2. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilatı Düzelt (2. kayıt): kaydedildi (PUT /api/workspace/cash/… 200)
+  ✓ Tahsilatı Düzelt (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilatı Düzelt (2. kayıt): ekrandaki sayılar aynı
+  ✓ Transferi Düzelt (1. kayıt): kutular kayıttaki değeri gösteriyor (3 kutu)
+    [bakılmayan kutu] methodLabel="Nakit (kasadan bankaya yatırma)", bankAccountId=""
+  ✓ Transferi Düzelt (1. kayıt): kaydederken soru çıkmadı
+  ✓ Transferi Düzelt (1. kayıt): kaydedildi (PUT /api/workspace/cash/… 200)
+  ✓ Transferi Düzelt (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Transferi Düzelt (1. kayıt): ekrandaki sayılar aynı
+  ✓ Transferi Düzelt (2. kayıt): kutular kayıttaki değeri gösteriyor (3 kutu)
+  ✓ Transferi Düzelt (2. kayıt): kaydederken soru çıkmadı
+  ✓ Transferi Düzelt (2. kayıt): kaydedildi (PUT /api/workspace/cash/… 200)
+  ✓ Transferi Düzelt (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Transferi Düzelt (2. kayıt): ekrandaki sayılar aynı
+  ✓ Kasa Açılış Bakiyesini Düzelt (1. kayıt): kutular kayıttaki değeri gösteriyor (2 kutu)
+  ✓ Kasa Açılış Bakiyesini Düzelt (1. kayıt): kaydederken soru çıkmadı
+  ✓ Kasa Açılış Bakiyesini Düzelt (1. kayıt): kaydedildi (POST /api/workspace/cash/opening 200)
+  ✓ Kasa Açılış Bakiyesini Düzelt (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Kasa Açılış Bakiyesini Düzelt (1. kayıt): ekrandaki sayılar aynı
+  ✓ Kasa Açılış Bakiyesini Düzelt (2. kayıt): kutular kayıttaki değeri gösteriyor (2 kutu)
+  ✓ Kasa Açılış Bakiyesini Düzelt (2. kayıt): kaydederken soru çıkmadı
+  ✓ Kasa Açılış Bakiyesini Düzelt (2. kayıt): kaydedildi (POST /api/workspace/cash/opening 200)
+  ✓ Kasa Açılış Bakiyesini Düzelt (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Kasa Açılış Bakiyesini Düzelt (2. kayıt): ekrandaki sayılar aynı
+
+■ islem-gecmisi — İşlem Geçmişi: Not, Telefon, Haciz Düzelt
+  ✓ Not Düzelt (1. kayıt): kutular kayıttaki değeri gösteriyor (1 kutu)
+  ✓ Not Düzelt (1. kayıt): kaydederken soru çıkmadı
+  ✓ Not Düzelt (1. kayıt): kaydedildi (PUT /api/workspace/notes/… 200)
+  ✓ Not Düzelt (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Not Düzelt (1. kayıt): ekrandaki sayılar aynı
+  ✓ Not Düzelt (2. kayıt): kutular kayıttaki değeri gösteriyor (1 kutu)
+  ✓ Not Düzelt (2. kayıt): kaydederken soru çıkmadı
+  ✓ Not Düzelt (2. kayıt): kaydedildi (PUT /api/workspace/notes/… 200)
+  ✓ Not Düzelt (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Not Düzelt (2. kayıt): ekrandaki sayılar aynı
+  ✓ Telefon Düzelt (1. kayıt): kutular kayıttaki değeri gösteriyor (2 kutu)
+  ✓ Telefon Düzelt (1. kayıt): kaydederken soru çıkmadı
+  ✓ Telefon Düzelt (1. kayıt): kaydedildi (PUT /api/workspace/phones/… 200)
+  ✓ Telefon Düzelt (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Telefon Düzelt (1. kayıt): ekrandaki sayılar aynı
+  ✓ Telefon Düzelt (2. kayıt): kutular kayıttaki değeri gösteriyor (2 kutu)
+  ✓ Telefon Düzelt (2. kayıt): kaydederken soru çıkmadı
+  ✓ Telefon Düzelt (2. kayıt): kaydedildi (PUT /api/workspace/phones/… 200)
+  ✓ Telefon Düzelt (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Telefon Düzelt (2. kayıt): ekrandaki sayılar aynı
+  ✓ Haciz Düzelt (1. kayıt): kutular kayıttaki değeri gösteriyor (2 kutu)
+  ✓ Haciz Düzelt (1. kayıt): kaydederken soru çıkmadı
+  ✓ Haciz Düzelt (1. kayıt): kaydedildi (PUT /api/workspace/liens/… 200)
+  ✓ Haciz Düzelt (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Haciz Düzelt (1. kayıt): ekrandaki sayılar aynı
+  ✓ Haciz Düzelt (2. kayıt): kutular kayıttaki değeri gösteriyor (2 kutu)
+  ✓ Haciz Düzelt (2. kayıt): kaydederken soru çıkmadı
+  ✓ Haciz Düzelt (2. kayıt): kaydedildi (PUT /api/workspace/liens/… 200)
+  ✓ Haciz Düzelt (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Haciz Düzelt (2. kayıt): ekrandaki sayılar aynı
+
+■ banka-hesabi — Hesabı Düzenle: ticari (IBAN, şube, denetim, işaretler), KMH'li vadesiz, vadeli, kredi, kredi kartı; pasif hesap
+  ✓ Hesabı Düzenle (ticari) (1. kayıt): kutular kayıttaki değeri gösteriyor (15 kutu)
+    [bakılmayan kutu] kind="commercial"
+  ✓ Hesabı Düzenle (ticari) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Hesabı Düzenle (ticari) (1. kayıt): kaydedildi (PUT /api/workspace/bank/accounts/… 200)
+  ✓ Hesabı Düzenle (ticari) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Hesabı Düzenle (ticari) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Hesabı Düzenle (ticari) (2. kayıt): kutular kayıttaki değeri gösteriyor (15 kutu)
+  ✓ Hesabı Düzenle (ticari) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Hesabı Düzenle (ticari) (2. kayıt): kaydedildi (PUT /api/workspace/bank/accounts/… 200)
+  ✓ Hesabı Düzenle (ticari) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Hesabı Düzenle (ticari) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Hesabı Düzenle (KMH, eksi açılış) (1. kayıt): kutular kayıttaki değeri gösteriyor (9 kutu)
+    [bakılmayan kutu] kind="demand", iban="", branchName="", branchCode="", accountNo="", negativePolicy="", showOnInvoice=false, balanceConfirmed=true
+  ✓ Hesabı Düzenle (KMH, eksi açılış) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Hesabı Düzenle (KMH, eksi açılış) (1. kayıt): kaydedildi (PUT /api/workspace/bank/accounts/… 200)
+  ✓ Hesabı Düzenle (KMH, eksi açılış) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Hesabı Düzenle (KMH, eksi açılış) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Hesabı Düzenle (KMH, eksi açılış) (2. kayıt): kutular kayıttaki değeri gösteriyor (9 kutu)
+  ✓ Hesabı Düzenle (KMH, eksi açılış) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Hesabı Düzenle (KMH, eksi açılış) (2. kayıt): kaydedildi (PUT /api/workspace/bank/accounts/… 200)
+  ✓ Hesabı Düzenle (KMH, eksi açılış) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Hesabı Düzenle (KMH, eksi açılış) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Hesabı Düzenle (vadeli) (1. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+    [bakılmayan kutu] kind="time", iban="", branchCode="", accountNo="", negativePolicy="", showOnInvoice=false, balanceConfirmed=true
+  ✓ Hesabı Düzenle (vadeli) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Hesabı Düzenle (vadeli) (1. kayıt): kaydedildi (PUT /api/workspace/bank/accounts/… 200)
+  ✓ Hesabı Düzenle (vadeli) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Hesabı Düzenle (vadeli) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Hesabı Düzenle (vadeli) (2. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+  ✓ Hesabı Düzenle (vadeli) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Hesabı Düzenle (vadeli) (2. kayıt): kaydedildi (PUT /api/workspace/bank/accounts/… 200)
+  ✓ Hesabı Düzenle (vadeli) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Hesabı Düzenle (vadeli) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Hesabı Düzenle (kredi) (1. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+    [bakılmayan kutu] kind="loan", iban="", branchName="", branchCode="", accountNo="", negativePolicy="", showOnInvoice=false, balanceConfirmed=true
+  ✓ Hesabı Düzenle (kredi) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Hesabı Düzenle (kredi) (1. kayıt): kaydedildi (PUT /api/workspace/bank/accounts/… 200)
+  ✓ Hesabı Düzenle (kredi) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Hesabı Düzenle (kredi) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Hesabı Düzenle (kredi) (2. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+  ✓ Hesabı Düzenle (kredi) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Hesabı Düzenle (kredi) (2. kayıt): kaydedildi (PUT /api/workspace/bank/accounts/… 200)
+  ✓ Hesabı Düzenle (kredi) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Hesabı Düzenle (kredi) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Kredi Kartını Düzenle (1. kayıt): kutular kayıttaki değeri gösteriyor (8 kutu)
+    [bakılmayan kutu] parentId="bacc-958af09e-2c7c-49b7-902c-e348bb4c6ebf", balanceConfirmed=true
+  ✓ Kredi Kartını Düzenle (1. kayıt): kaydederken soru çıkmadı
+  ✓ Kredi Kartını Düzenle (1. kayıt): kaydedildi (PUT /api/workspace/bank/accounts/… 200)
+  ✓ Kredi Kartını Düzenle (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Kredi Kartını Düzenle (1. kayıt): ekrandaki sayılar aynı
+  ✓ Kredi Kartını Düzenle (2. kayıt): kutular kayıttaki değeri gösteriyor (8 kutu)
+  ✓ Kredi Kartını Düzenle (2. kayıt): kaydederken soru çıkmadı
+  ✓ Kredi Kartını Düzenle (2. kayıt): kaydedildi (PUT /api/workspace/bank/accounts/… 200)
+  ✓ Kredi Kartını Düzenle (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Kredi Kartını Düzenle (2. kayıt): ekrandaki sayılar aynı
+  ✓ Kredi Kartını Düzenle (öbür kart) (1. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+    [bakılmayan kutu] parentId="bacc-00e666b6-3fdb-462e-82d0-5800cc9a06ac", code="ZIR-KART", negativePolicy="", description="", balanceConfirmed=true
+  ✓ Kredi Kartını Düzenle (öbür kart) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Kredi Kartını Düzenle (öbür kart) (1. kayıt): kaydedildi (PUT /api/workspace/bank/accounts/… 200)
+  ✓ Kredi Kartını Düzenle (öbür kart) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Kredi Kartını Düzenle (öbür kart) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Kredi Kartını Düzenle (öbür kart) (2. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+  ✓ Kredi Kartını Düzenle (öbür kart) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Kredi Kartını Düzenle (öbür kart) (2. kayıt): kaydedildi (PUT /api/workspace/bank/accounts/… 200)
+  ✓ Kredi Kartını Düzenle (öbür kart) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Kredi Kartını Düzenle (öbür kart) (2. kayıt): ekrandaki sayılar aynı
+
+■ banka-acilis — Açılışı Düzelt: artı, KMH'de eksi, kredi kartı borcu — tutar, işaret, gün ve Bakiye Doğrulandı aynı
+    [açılış ticari] [7234567,"2026-07-14","2026-07-14",true,7353230]
+  ✓ Açılışı Düzelt (ticari) (1. kayıt): kutular kayıttaki değeri gösteriyor (3 kutu)
+  ✓ Açılışı Düzelt (ticari) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Açılışı Düzelt (ticari) (1. kayıt): kaydedildi (POST /api/workspace/bank/accounts/…/opening 200)
+  ✓ Açılışı Düzelt (ticari) (1. kayıt): açılış tutarı, günü, Bakiye Doğrulandı ve bakiye aynı
+  ✓ Açılışı Düzelt (ticari) (1. kayıt): banka alt hesapları aynı
+  ✓ Açılışı Düzelt (ticari) (2. kayıt): kutular kayıttaki değeri gösteriyor (3 kutu)
+  ✓ Açılışı Düzelt (ticari) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Açılışı Düzelt (ticari) (2. kayıt): kaydedildi (POST /api/workspace/bank/accounts/…/opening 200)
+  ✓ Açılışı Düzelt (ticari) (2. kayıt): açılış tutarı, günü, Bakiye Doğrulandı ve bakiye aynı
+  ✓ Açılışı Düzelt (ticari) (2. kayıt): banka alt hesapları aynı
+    [açılış KMH, eksi] [-432109,"2026-07-15","2026-07-15",true,-432109]
+  ✓ Açılışı Düzelt (KMH, eksi) (1. kayıt): kutular kayıttaki değeri gösteriyor (3 kutu)
+  ✓ Açılışı Düzelt (KMH, eksi) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Açılışı Düzelt (KMH, eksi) (1. kayıt): kaydedildi (POST /api/workspace/bank/accounts/…/opening 200)
+  ✓ Açılışı Düzelt (KMH, eksi) (1. kayıt): açılış tutarı, günü, Bakiye Doğrulandı ve bakiye aynı
+  ✓ Açılışı Düzelt (KMH, eksi) (1. kayıt): banka alt hesapları aynı
+  ✓ Açılışı Düzelt (KMH, eksi) (2. kayıt): kutular kayıttaki değeri gösteriyor (3 kutu)
+  ✓ Açılışı Düzelt (KMH, eksi) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Açılışı Düzelt (KMH, eksi) (2. kayıt): kaydedildi (POST /api/workspace/bank/accounts/…/opening 200)
+  ✓ Açılışı Düzelt (KMH, eksi) (2. kayıt): açılış tutarı, günü, Bakiye Doğrulandı ve bakiye aynı
+  ✓ Açılışı Düzelt (KMH, eksi) (2. kayıt): banka alt hesapları aynı
+    [açılış kredi kartı] [275040,"2026-07-20","2026-07-20",true,-345560]
+  ✓ Açılışı Düzelt (kredi kartı) (1. kayıt): kutular kayıttaki değeri gösteriyor (3 kutu)
+  ✓ Açılışı Düzelt (kredi kartı) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Açılışı Düzelt (kredi kartı) (1. kayıt): kaydedildi (POST /api/workspace/bank/accounts/…/opening 200)
+  ✓ Açılışı Düzelt (kredi kartı) (1. kayıt): açılış tutarı, günü, Bakiye Doğrulandı ve bakiye aynı
+  ✓ Açılışı Düzelt (kredi kartı) (1. kayıt): banka alt hesapları aynı
+  ✓ Açılışı Düzelt (kredi kartı) (2. kayıt): kutular kayıttaki değeri gösteriyor (3 kutu)
+  ✓ Açılışı Düzelt (kredi kartı) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Açılışı Düzelt (kredi kartı) (2. kayıt): kaydedildi (POST /api/workspace/bank/accounts/…/opening 200)
+  ✓ Açılışı Düzelt (kredi kartı) (2. kayıt): açılış tutarı, günü, Bakiye Doğrulandı ve bakiye aynı
+  ✓ Açılışı Düzelt (kredi kartı) (2. kayıt): banka alt hesapları aynı
+
+■ banka-duzelt — İşlemi Düzelt: masraf (BSMV, KDV'li faturalı, vergisiz), faiz, diğer gelir / gider, kart borcu, kredi, ücretli ve valörlü transfer; Açıklamayı Düzelt
+  ✓ İşlemi Düzelt (masraf, BSMV %4) (1. kayıt): kutular kayıttaki değeri gösteriyor (7 kutu)
+    [bakılmayan kutu] tax="bsmv_incl"
+  ✓ İşlemi Düzelt (masraf, BSMV %4) (1. kayıt): kaydederken soru çıkmadı
+  ✓ İşlemi Düzelt (masraf, BSMV %4) (1. kayıt): kaydedildi (POST /api/workspace/bank/events/ev-0my0zp6u40000-94f4bd9c-7092-4262/correct 200)
+  ✓ İşlemi Düzelt (masraf, BSMV %4) (1. kayıt): cari, taksit, stok, kasa ve çek sayıları aynı
+  ✓ İşlemi Düzelt (masraf, BSMV %4) (1. kayıt): düzeltilmiş yeni işlem yazıldı
+  ✓ İşlemi Düzelt (masraf, BSMV %4) (1. kayıt): yeni işlem eskisinin aynısı (form, fiş satırları, gün, valör, fatura)
+  ✓ İşlemi Düzelt (masraf, BSMV %4) (1. kayıt): hesap bakiyeleri aynı
+  ✓ İşlemi Düzelt (masraf, BSMV %4) (2. kayıt): kutular kayıttaki değeri gösteriyor (7 kutu)
+  ✓ İşlemi Düzelt (masraf, BSMV %4) (2. kayıt): kaydederken soru çıkmadı
+  ✓ İşlemi Düzelt (masraf, BSMV %4) (2. kayıt): kaydedildi (POST /api/workspace/bank/events/ev-0my0zp89f0000-0be6b57f-a941-40da/correct 200)
+  ✓ İşlemi Düzelt (masraf, BSMV %4) (2. kayıt): cari, taksit, stok, kasa ve çek sayıları aynı
+  ✓ İşlemi Düzelt (masraf, BSMV %4) (2. kayıt): düzeltilmiş yeni işlem yazıldı
+  ✓ İşlemi Düzelt (masraf, BSMV %4) (2. kayıt): yeni işlem eskisinin aynısı (form, fiş satırları, gün, valör, fatura)
+  ✓ İşlemi Düzelt (masraf, BSMV %4) (2. kayıt): hesap bakiyeleri aynı
+  ✓ İşlemi Düzelt (masraf, KDV'li faturalı) (1. kayıt): kutular kayıttaki değeri gösteriyor (9 kutu)
+  ✓ İşlemi Düzelt (masraf, KDV'li faturalı) (1. kayıt): kaydederken soru çıkmadı
+  ✓ İşlemi Düzelt (masraf, KDV'li faturalı) (1. kayıt): kaydedildi (POST /api/workspace/bank/events/ev-0my0zp6v40000-6739acf0-5639-44b1/correct 200)
+  ✓ İşlemi Düzelt (masraf, KDV'li faturalı) (1. kayıt): cari, taksit, stok, kasa ve çek sayıları aynı
+  ✓ İşlemi Düzelt (masraf, KDV'li faturalı) (1. kayıt): düzeltilmiş yeni işlem yazıldı
+  ✓ İşlemi Düzelt (masraf, KDV'li faturalı) (1. kayıt): yeni işlem eskisinin aynısı (form, fiş satırları, gün, valör, fatura)
+  ✓ İşlemi Düzelt (masraf, KDV'li faturalı) (1. kayıt): hesap bakiyeleri aynı
+  ✓ İşlemi Düzelt (masraf, KDV'li faturalı) (2. kayıt): kutular kayıttaki değeri gösteriyor (9 kutu)
+  ✓ İşlemi Düzelt (masraf, KDV'li faturalı) (2. kayıt): kaydederken soru çıkmadı
+  ✓ İşlemi Düzelt (masraf, KDV'li faturalı) (2. kayıt): kaydedildi (POST /api/workspace/bank/events/ev-0my0zpbkz0000-c00f894d-1101-4ef1/correct 200)
+  ✓ İşlemi Düzelt (masraf, KDV'li faturalı) (2. kayıt): cari, taksit, stok, kasa ve çek sayıları aynı
+  ✓ İşlemi Düzelt (masraf, KDV'li faturalı) (2. kayıt): düzeltilmiş yeni işlem yazıldı
+  ✓ İşlemi Düzelt (masraf, KDV'li faturalı) (2. kayıt): yeni işlem eskisinin aynısı (form, fiş satırları, gün, valör, fatura)
+  ✓ İşlemi Düzelt (masraf, KDV'li faturalı) (2. kayıt): hesap bakiyeleri aynı
+  ✓ İşlemi Düzelt (masraf, vergisiz) (1. kayıt): kutular kayıttaki değeri gösteriyor (7 kutu)
+  ✓ İşlemi Düzelt (masraf, vergisiz) (1. kayıt): kaydederken soru çıkmadı
+  ✓ İşlemi Düzelt (masraf, vergisiz) (1. kayıt): kaydedildi (POST /api/workspace/bank/events/ev-0my0zp6w20000-7804ec78-15c2-4567/correct 200)
+  ✓ İşlemi Düzelt (masraf, vergisiz) (1. kayıt): cari, taksit, stok, kasa ve çek sayıları aynı
+  ✓ İşlemi Düzelt (masraf, vergisiz) (1. kayıt): düzeltilmiş yeni işlem yazıldı
+  ✓ İşlemi Düzelt (masraf, vergisiz) (1. kayıt): yeni işlem eskisinin aynısı (form, fiş satırları, gün, valör, fatura)
+  ✓ İşlemi Düzelt (masraf, vergisiz) (1. kayıt): hesap bakiyeleri aynı
+  ✓ İşlemi Düzelt (masraf, vergisiz) (2. kayıt): kutular kayıttaki değeri gösteriyor (7 kutu)
+  ✓ İşlemi Düzelt (masraf, vergisiz) (2. kayıt): kaydederken soru çıkmadı
+  ✓ İşlemi Düzelt (masraf, vergisiz) (2. kayıt): kaydedildi (POST /api/workspace/bank/events/ev-0my0zpezn0000-dbdd5933-781a-456d/correct 200)
+  ✓ İşlemi Düzelt (masraf, vergisiz) (2. kayıt): cari, taksit, stok, kasa ve çek sayıları aynı
+  ✓ İşlemi Düzelt (masraf, vergisiz) (2. kayıt): düzeltilmiş yeni işlem yazıldı
+  ✓ İşlemi Düzelt (masraf, vergisiz) (2. kayıt): yeni işlem eskisinin aynısı (form, fiş satırları, gün, valör, fatura)
+  ✓ İşlemi Düzelt (masraf, vergisiz) (2. kayıt): hesap bakiyeleri aynı
+  ✓ İşlemi Düzelt (faiz geliri, stopaj) (1. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+    [bakılmayan kutu] stoppageRate="17,4992"
+  ✓ İşlemi Düzelt (faiz geliri, stopaj) (1. kayıt): kaydederken soru çıkmadı
+  ✓ İşlemi Düzelt (faiz geliri, stopaj) (1. kayıt): kaydedildi (POST /api/workspace/bank/events/ev-0my0zp6wr0000-bad8b22e-d996-4789/correct 200)
+  ✓ İşlemi Düzelt (faiz geliri, stopaj) (1. kayıt): cari, taksit, stok, kasa ve çek sayıları aynı
+  ✓ İşlemi Düzelt (faiz geliri, stopaj) (1. kayıt): düzeltilmiş yeni işlem yazıldı
+  ✓ İşlemi Düzelt (faiz geliri, stopaj) (1. kayıt): yeni işlem eskisinin aynısı (form, fiş satırları, gün, valör, fatura)
+  ✓ İşlemi Düzelt (faiz geliri, stopaj) (1. kayıt): hesap bakiyeleri aynı
+  ✓ İşlemi Düzelt (faiz geliri, stopaj) (2. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+  ✓ İşlemi Düzelt (faiz geliri, stopaj) (2. kayıt): kaydederken soru çıkmadı
+  ✓ İşlemi Düzelt (faiz geliri, stopaj) (2. kayıt): kaydedildi (POST /api/workspace/bank/events/ev-0my0zpi780000-076f94c5-b34f-4062/correct 200)
+  ✓ İşlemi Düzelt (faiz geliri, stopaj) (2. kayıt): cari, taksit, stok, kasa ve çek sayıları aynı
+  ✓ İşlemi Düzelt (faiz geliri, stopaj) (2. kayıt): düzeltilmiş yeni işlem yazıldı
+  ✓ İşlemi Düzelt (faiz geliri, stopaj) (2. kayıt): yeni işlem eskisinin aynısı (form, fiş satırları, gün, valör, fatura)
+  ✓ İşlemi Düzelt (faiz geliri, stopaj) (2. kayıt): hesap bakiyeleri aynı
+  ✓ İşlemi Düzelt (faiz gideri, BSMV) (1. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ İşlemi Düzelt (faiz gideri, BSMV) (1. kayıt): kaydederken soru çıkmadı
+  ✓ İşlemi Düzelt (faiz gideri, BSMV) (1. kayıt): kaydedildi (POST /api/workspace/bank/events/ev-0my0zp6xe0000-d66a79ce-7370-4d0f/correct 200)
+  ✓ İşlemi Düzelt (faiz gideri, BSMV) (1. kayıt): cari, taksit, stok, kasa ve çek sayıları aynı
+  ✓ İşlemi Düzelt (faiz gideri, BSMV) (1. kayıt): düzeltilmiş yeni işlem yazıldı
+  ✓ İşlemi Düzelt (faiz gideri, BSMV) (1. kayıt): yeni işlem eskisinin aynısı (form, fiş satırları, gün, valör, fatura)
+  ✓ İşlemi Düzelt (faiz gideri, BSMV) (1. kayıt): hesap bakiyeleri aynı
+  ✓ İşlemi Düzelt (faiz gideri, BSMV) (2. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ İşlemi Düzelt (faiz gideri, BSMV) (2. kayıt): kaydederken soru çıkmadı
+  ✓ İşlemi Düzelt (faiz gideri, BSMV) (2. kayıt): kaydedildi (POST /api/workspace/bank/events/ev-0my0zplf70000-59a6fbe5-522b-4707/correct 200)
+  ✓ İşlemi Düzelt (faiz gideri, BSMV) (2. kayıt): cari, taksit, stok, kasa ve çek sayıları aynı
+  ✓ İşlemi Düzelt (faiz gideri, BSMV) (2. kayıt): düzeltilmiş yeni işlem yazıldı
+  ✓ İşlemi Düzelt (faiz gideri, BSMV) (2. kayıt): yeni işlem eskisinin aynısı (form, fiş satırları, gün, valör, fatura)
+  ✓ İşlemi Düzelt (faiz gideri, BSMV) (2. kayıt): hesap bakiyeleri aynı
+  ✓ İşlemi Düzelt (diğer gelir) (1. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ İşlemi Düzelt (diğer gelir) (1. kayıt): kaydederken soru çıkmadı
+  ✓ İşlemi Düzelt (diğer gelir) (1. kayıt): kaydedildi (POST /api/workspace/bank/events/ev-0my0zp6y30000-e4442b4f-32bd-4d9a/correct 200)
+  ✓ İşlemi Düzelt (diğer gelir) (1. kayıt): cari, taksit, stok, kasa ve çek sayıları aynı
+  ✓ İşlemi Düzelt (diğer gelir) (1. kayıt): düzeltilmiş yeni işlem yazıldı
+  ✓ İşlemi Düzelt (diğer gelir) (1. kayıt): yeni işlem eskisinin aynısı (form, fiş satırları, gün, valör, fatura)
+  ✓ İşlemi Düzelt (diğer gelir) (1. kayıt): hesap bakiyeleri aynı
+  ✓ İşlemi Düzelt (diğer gelir) (2. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ İşlemi Düzelt (diğer gelir) (2. kayıt): kaydederken soru çıkmadı
+  ✓ İşlemi Düzelt (diğer gelir) (2. kayıt): kaydedildi (POST /api/workspace/bank/events/ev-0my0zpp2r0001-3f5031c3-6464-4ea0/correct 200)
+  ✓ İşlemi Düzelt (diğer gelir) (2. kayıt): cari, taksit, stok, kasa ve çek sayıları aynı
+  ✓ İşlemi Düzelt (diğer gelir) (2. kayıt): düzeltilmiş yeni işlem yazıldı
+  ✓ İşlemi Düzelt (diğer gelir) (2. kayıt): yeni işlem eskisinin aynısı (form, fiş satırları, gün, valör, fatura)
+  ✓ İşlemi Düzelt (diğer gelir) (2. kayıt): hesap bakiyeleri aynı
+  ✓ İşlemi Düzelt (diğer gider) (1. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ İşlemi Düzelt (diğer gider) (1. kayıt): kaydederken soru çıkmadı
+  ✓ İşlemi Düzelt (diğer gider) (1. kayıt): kaydedildi (POST /api/workspace/bank/events/ev-0my0zp6yr0000-15189286-07a9-46d4/correct 200)
+  ✓ İşlemi Düzelt (diğer gider) (1. kayıt): cari, taksit, stok, kasa ve çek sayıları aynı
+  ✓ İşlemi Düzelt (diğer gider) (1. kayıt): düzeltilmiş yeni işlem yazıldı
+  ✓ İşlemi Düzelt (diğer gider) (1. kayıt): yeni işlem eskisinin aynısı (form, fiş satırları, gün, valör, fatura)
+  ✓ İşlemi Düzelt (diğer gider) (1. kayıt): hesap bakiyeleri aynı
+  ✓ İşlemi Düzelt (diğer gider) (2. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ İşlemi Düzelt (diğer gider) (2. kayıt): kaydederken soru çıkmadı
+  ✓ İşlemi Düzelt (diğer gider) (2. kayıt): kaydedildi (POST /api/workspace/bank/events/ev-0my0zpsay0000-1632ce5b-71d2-4c6e/correct 200)
+  ✓ İşlemi Düzelt (diğer gider) (2. kayıt): cari, taksit, stok, kasa ve çek sayıları aynı
+  ✓ İşlemi Düzelt (diğer gider) (2. kayıt): düzeltilmiş yeni işlem yazıldı
+  ✓ İşlemi Düzelt (diğer gider) (2. kayıt): yeni işlem eskisinin aynısı (form, fiş satırları, gün, valör, fatura)
+  ✓ İşlemi Düzelt (diğer gider) (2. kayıt): hesap bakiyeleri aynı
+  ✓ İşlemi Düzelt (kart borcu, kartın bankası olmayan hesaptan) (1. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ İşlemi Düzelt (kart borcu, kartın bankası olmayan hesaptan) (1. kayıt): kaydederken soru çıkmadı
+  ✓ İşlemi Düzelt (kart borcu, kartın bankası olmayan hesaptan) (1. kayıt): kaydedildi (POST /api/workspace/bank/events/ev-0my0zp6zf0000-235530a0-a8ca-46da/correct 200)
+  ✓ İşlemi Düzelt (kart borcu, kartın bankası olmayan hesaptan) (1. kayıt): cari, taksit, stok, kasa ve çek sayıları aynı
+  ✓ İşlemi Düzelt (kart borcu, kartın bankası olmayan hesaptan) (1. kayıt): düzeltilmiş yeni işlem yazıldı
+  ✓ İşlemi Düzelt (kart borcu, kartın bankası olmayan hesaptan) (1. kayıt): yeni işlem eskisinin aynısı (form, fiş satırları, gün, valör, fatura)
+  ✓ İşlemi Düzelt (kart borcu, kartın bankası olmayan hesaptan) (1. kayıt): hesap bakiyeleri aynı
+  ✓ İşlemi Düzelt (kart borcu, kartın bankası olmayan hesaptan) (2. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+  ✓ İşlemi Düzelt (kart borcu, kartın bankası olmayan hesaptan) (2. kayıt): kaydederken soru çıkmadı
+  ✓ İşlemi Düzelt (kart borcu, kartın bankası olmayan hesaptan) (2. kayıt): kaydedildi (POST /api/workspace/bank/events/ev-0my0zpvdm0001-51a45281-8471-4e28/correct 200)
+  ✓ İşlemi Düzelt (kart borcu, kartın bankası olmayan hesaptan) (2. kayıt): cari, taksit, stok, kasa ve çek sayıları aynı
+  ✓ İşlemi Düzelt (kart borcu, kartın bankası olmayan hesaptan) (2. kayıt): düzeltilmiş yeni işlem yazıldı
+  ✓ İşlemi Düzelt (kart borcu, kartın bankası olmayan hesaptan) (2. kayıt): yeni işlem eskisinin aynısı (form, fiş satırları, gün, valör, fatura)
+  ✓ İşlemi Düzelt (kart borcu, kartın bankası olmayan hesaptan) (2. kayıt): hesap bakiyeleri aynı
+  ✓ İşlemi Düzelt (kredi geri ödemesi) (1. kayıt): kutular kayıttaki değeri gösteriyor (7 kutu)
+  ✓ İşlemi Düzelt (kredi geri ödemesi) (1. kayıt): kaydederken soru çıkmadı
+  ✓ İşlemi Düzelt (kredi geri ödemesi) (1. kayıt): kaydedildi (POST /api/workspace/bank/events/ev-0my0zp70u0000-e7e64e41-75ab-487f/correct 200)
+  ✓ İşlemi Düzelt (kredi geri ödemesi) (1. kayıt): cari, taksit, stok, kasa ve çek sayıları aynı
+  ✓ İşlemi Düzelt (kredi geri ödemesi) (1. kayıt): düzeltilmiş yeni işlem yazıldı
+  ✓ İşlemi Düzelt (kredi geri ödemesi) (1. kayıt): yeni işlem eskisinin aynısı (form, fiş satırları, gün, valör, fatura)
+  ✓ İşlemi Düzelt (kredi geri ödemesi) (1. kayıt): hesap bakiyeleri aynı
+  ✓ İşlemi Düzelt (kredi geri ödemesi) (2. kayıt): kutular kayıttaki değeri gösteriyor (7 kutu)
+  ✓ İşlemi Düzelt (kredi geri ödemesi) (2. kayıt): kaydederken soru çıkmadı
+  ✓ İşlemi Düzelt (kredi geri ödemesi) (2. kayıt): kaydedildi (POST /api/workspace/bank/events/ev-0my0zpyjy0001-9eebdc8d-7831-44aa/correct 200)
+  ✓ İşlemi Düzelt (kredi geri ödemesi) (2. kayıt): cari, taksit, stok, kasa ve çek sayıları aynı
+  ✓ İşlemi Düzelt (kredi geri ödemesi) (2. kayıt): düzeltilmiş yeni işlem yazıldı
+  ✓ İşlemi Düzelt (kredi geri ödemesi) (2. kayıt): yeni işlem eskisinin aynısı (form, fiş satırları, gün, valör, fatura)
+  ✓ İşlemi Düzelt (kredi geri ödemesi) (2. kayıt): hesap bakiyeleri aynı
+  ✓ İşlemi Düzelt (transfer: ücret, valör, kanal) (1. kayıt): kutular kayıttaki değeri gösteriyor (10 kutu)
+    [bakılmayan kutu] feeTax="bsmv_incl", feeRate="5"
+  ✓ İşlemi Düzelt (transfer: ücret, valör, kanal) (1. kayıt): kaydederken soru çıkmadı
+  ✓ İşlemi Düzelt (transfer: ücret, valör, kanal) (1. kayıt): kaydedildi (POST /api/workspace/bank/events/ev-0my0zp71m0000-8e0132d5-3260-4f30/correct 200)
+  ✓ İşlemi Düzelt (transfer: ücret, valör, kanal) (1. kayıt): cari, taksit, stok, kasa ve çek sayıları aynı
+  ✓ İşlemi Düzelt (transfer: ücret, valör, kanal) (1. kayıt): düzeltilmiş yeni işlem yazıldı
+  ✓ İşlemi Düzelt (transfer: ücret, valör, kanal) (1. kayıt): yeni işlem eskisinin aynısı (form, fiş satırları, gün, valör, fatura)
+  ✓ İşlemi Düzelt (transfer: ücret, valör, kanal) (1. kayıt): hesap bakiyeleri aynı
+  ✓ İşlemi Düzelt (transfer: ücret, valör, kanal) (2. kayıt): kutular kayıttaki değeri gösteriyor (10 kutu)
+  ✓ İşlemi Düzelt (transfer: ücret, valör, kanal) (2. kayıt): kaydederken soru çıkmadı
+  ✓ İşlemi Düzelt (transfer: ücret, valör, kanal) (2. kayıt): kaydedildi (POST /api/workspace/bank/events/ev-0my0zq1u10000-842cd8fc-2599-4ca3/correct 200)
+  ✓ İşlemi Düzelt (transfer: ücret, valör, kanal) (2. kayıt): cari, taksit, stok, kasa ve çek sayıları aynı
+  ✓ İşlemi Düzelt (transfer: ücret, valör, kanal) (2. kayıt): düzeltilmiş yeni işlem yazıldı
+  ✓ İşlemi Düzelt (transfer: ücret, valör, kanal) (2. kayıt): yeni işlem eskisinin aynısı (form, fiş satırları, gün, valör, fatura)
+  ✓ İşlemi Düzelt (transfer: ücret, valör, kanal) (2. kayıt): hesap bakiyeleri aynı
+  ✓ Açıklamayı Düzelt (1. kayıt): kutular kayıttaki değeri gösteriyor (2 kutu)
+  ✓ Açıklamayı Düzelt (1. kayıt): kaydederken soru çıkmadı
+  ✓ Açıklamayı Düzelt (1. kayıt): kaydedildi (PUT /api/workspace/bank/events/ev-0my0zp7060000-a24a66f6-1a79-4265/info 200)
+  ✓ Açıklamayı Düzelt (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Açıklamayı Düzelt (1. kayıt): ekrandaki sayılar aynı
+  ✓ Açıklamayı Düzelt (2. kayıt): kutular kayıttaki değeri gösteriyor (2 kutu)
+  ✓ Açıklamayı Düzelt (2. kayıt): kaydederken soru çıkmadı
+  ✓ Açıklamayı Düzelt (2. kayıt): kaydedildi (PUT /api/workspace/bank/events/ev-0my0zp7060000-a24a66f6-1a79-4265/info 200)
+  ✓ Açıklamayı Düzelt (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Açıklamayı Düzelt (2. kayıt): ekrandaki sayılar aynı
+  ✓ İşlemi Düzelt (masraf türü ayarlardan kaldırılmış) (1. kayıt): BİLİNEN, 2.5.5'te düzelir (ayarlardan kaldırılmış masraf türü EFT'ye dönüyor, hesabı 653 yerine 770): yalnız 1 kutu farklı — feeType: kutuda "eft", kayıtta "kiralık-kasa"
+    [bakılmayan kutu] tax="bsmv_incl", taxRate="5"
+  ✓ İşlemi Düzelt (masraf türü ayarlardan kaldırılmış) (1. kayıt): kaydederken soru çıkmadı
+  ✓ İşlemi Düzelt (masraf türü ayarlardan kaldırılmış) (1. kayıt): kaydedildi (POST /api/workspace/bank/events/ev-0my0zq6rd0000-58e76d8c-a259-4a4b/correct 200)
+  ✓ İşlemi Düzelt (masraf türü ayarlardan kaldırılmış) (1. kayıt): cari, taksit, stok, kasa ve çek sayıları aynı
+  ✓ İşlemi Düzelt (masraf türü ayarlardan kaldırılmış) (1. kayıt): düzeltilmiş yeni işlem yazıldı
+  ✓ İşlemi Düzelt (masraf türü ayarlardan kaldırılmış) (1. kayıt): BİLİNEN, 2.5.5'te düzelir (ayarlardan kaldırılmış masraf türü EFT'ye dönüyor, hesabı 653 yerine 770): yeni işlemde yalnız 3 fark — .form.feeType: "" → "eft" ; .satirlar[0]: "{\"seq\":1,\"role\":\"expense\",\"gl\":\"653\",\"sub\":\"\",\"ref\":\"\",\"side\":\"D\",\"try_minor\":6014,\"currency\":\"TRY\",\"fx_minor\":6014,\"rate_e6\":1000000,\"rate_source\":\"\",\"memo\":\"Kiralık Kasa\"}" → "{\"seq\":1,\"role\":\"expense\",\"gl\":\"770\",\"sub\":\"\",\"ref\":\"\",\"side\":\"D\",\"try_minor\":6014,\"currency\":\"TRY\",\"fx_minor\":6014,\"rate_e6\":1000000,\"rate_source\":\"\",\"memo\":\"EFT\"}" ; .satirlar[1]: "{\"seq\":2,\"role\":\"tax\",\"gl\":\"653\",\"sub\":\"\",\"ref\":\"\",\"side\":\"D\",\"try_minor\":301,\"currency\":\"TRY\",\"fx_minor\":301,\"rate_e6\":1000000,\"rate_source\":\"\",\"memo\":\"BSMV %5\"}" → "{\"seq\":2,\"role\":\"tax\",\"gl\":\"770\",\"sub\":\"\",\"ref\":\"\",\"side\":\"D\",\"try_minor\":301,\"currency\":\"TRY\",\"fx_minor\":301,\"rate_e6\":1000000,\"rate_source\":\"\",\"memo\":\"BSMV %5\"}"
+  ✓ İşlemi Düzelt (masraf türü ayarlardan kaldırılmış) (1. kayıt): hesap bakiyeleri aynı
+  ✓ İşlemi Düzelt (masraf türü ayarlardan kaldırılmış) (2. kayıt): BİLİNEN, 2.5.5'te düzelir (ayarlardan kaldırılmış masraf türü EFT'ye dönüyor, hesabı 653 yerine 770): yalnız 1 kutu farklı — feeType: kutuda "eft", kayıtta "kiralık-kasa"
+  ✓ İşlemi Düzelt (masraf türü ayarlardan kaldırılmış) (2. kayıt): kaydederken soru çıkmadı
+  ✓ İşlemi Düzelt (masraf türü ayarlardan kaldırılmış) (2. kayıt): kaydedildi (POST /api/workspace/bank/events/ev-0my0zq88g0001-8df6d400-0dbb-4701/correct 200)
+  ✓ İşlemi Düzelt (masraf türü ayarlardan kaldırılmış) (2. kayıt): cari, taksit, stok, kasa ve çek sayıları aynı
+  ✓ İşlemi Düzelt (masraf türü ayarlardan kaldırılmış) (2. kayıt): düzeltilmiş yeni işlem yazıldı
+  ✓ İşlemi Düzelt (masraf türü ayarlardan kaldırılmış) (2. kayıt): yeni işlem eskisinin aynısı (form, fiş satırları, gün, valör, fatura)
+  ✓ İşlemi Düzelt (masraf türü ayarlardan kaldırılmış) (2. kayıt): hesap bakiyeleri aynı
+
+■ pos-karti — POS'u Düzenle (her alanı standarttan farklı; komisyon vergisi sağlayıcının standardı değil) ve Komisyon Oranları
+  ✓ POS'u Düzenle (sanal, ödeme kuruluşu) (1. kayıt): kutular kayıttaki değeri gösteriyor (17 kutu)
+  ✓ POS'u Düzenle (sanal, ödeme kuruluşu) (1. kayıt): kaydederken soru çıkmadı
+  ✓ POS'u Düzenle (sanal, ödeme kuruluşu) (1. kayıt): kaydedildi (PUT /api/workspace/bank/pos/… 200)
+  ✓ POS'u Düzenle (sanal, ödeme kuruluşu) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ POS'u Düzenle (sanal, ödeme kuruluşu) (1. kayıt): ekrandaki sayılar aynı
+  ✓ POS'u Düzenle (sanal, ödeme kuruluşu) (2. kayıt): kutular kayıttaki değeri gösteriyor (17 kutu)
+  ✓ POS'u Düzenle (sanal, ödeme kuruluşu) (2. kayıt): kaydederken soru çıkmadı
+  ✓ POS'u Düzenle (sanal, ödeme kuruluşu) (2. kayıt): kaydedildi (PUT /api/workspace/bank/pos/… 200)
+  ✓ POS'u Düzenle (sanal, ödeme kuruluşu) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ POS'u Düzenle (sanal, ödeme kuruluşu) (2. kayıt): ekrandaki sayılar aynı
+  ✓ POS'u Düzenle (mobil, BSMV Hariç) (1. kayıt): kutular kayıttaki değeri gösteriyor (9 kutu)
+    [bakılmayan kutu] installmentPayout="monthly", blockDays="0", provisionDays="0", refundCommission="none", settleMode="inherit", fixedFee="", description=""
+  ✓ POS'u Düzenle (mobil, BSMV Hariç) (1. kayıt): kaydederken soru çıkmadı
+  ✓ POS'u Düzenle (mobil, BSMV Hariç) (1. kayıt): kaydedildi (PUT /api/workspace/bank/pos/… 200)
+  ✓ POS'u Düzenle (mobil, BSMV Hariç) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ POS'u Düzenle (mobil, BSMV Hariç) (1. kayıt): ekrandaki sayılar aynı
+  ✓ POS'u Düzenle (mobil, BSMV Hariç) (2. kayıt): kutular kayıttaki değeri gösteriyor (9 kutu)
+  ✓ POS'u Düzenle (mobil, BSMV Hariç) (2. kayıt): kaydederken soru çıkmadı
+  ✓ POS'u Düzenle (mobil, BSMV Hariç) (2. kayıt): kaydedildi (PUT /api/workspace/bank/pos/… 200)
+  ✓ POS'u Düzenle (mobil, BSMV Hariç) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ POS'u Düzenle (mobil, BSMV Hariç) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Komisyon Oranları (dokunmadan) (1. kayıt): kutular kayıttaki değeri gösteriyor (0 kutu)
+  ✓ Komisyon Oranları (dokunmadan) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Komisyon Oranları (dokunmadan) (1. kayıt): kaydedildi (POST /api/workspace/bank/pos/…/rates 200)
+  ✓ Komisyon Oranları (dokunmadan) (1. kayıt): geçerli oranlar ve valör günleri aynı
+
+■ banka-ayarlari — Banka Ayarları: her ayar standarttan farklı; dokunmadan kaydedince aynı; varsayılan hesabı / POS'u pasif olmuş ayarda da
+    [ayarlar] account.defaultAccountId=bacc-a01532c8-f66d-49f0-9ac1-040b65f59688, account.defaultPosId=pos-63435297-99e2-401f-971e-aba103a652b3, negative.policy=block, similar.enabled=false, pos.valorRule=calendar, pos.valorDays=3, pos.taxMode=bsmv_incl, pos.refundCommission=proportional, fee.tax=bsmv_excl, posAdvanced.settlement=manual, posAdvanced.installmentPayout=single, posAdvanced.blockDays=2, posAdvanced.provisionDays=2, posAdvanced.commissionInvoice=manual, holidayAdvanced.weekend=sun, holidayAdvanced.halfDay=holiday, gl.fee=653, gl.commission=770, gl.interestIncome=646, gl.interestExpense=653, gl.otherIncome=642, gl.otherExpense=653, other.eventPrefix=ABC
+  ✓ Banka Ayarları (hepsi standarttan farklı) (1. kayıt): kutular kayıttaki değeri gösteriyor (23 kutu)
+    [bakılmayan kutu] fee.types=""
+  ✓ Banka Ayarları (hepsi standarttan farklı) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Banka Ayarları (hepsi standarttan farklı) (1. kayıt): kaydedildi (PUT /api/workspace/bank/settings 200)
+  ✓ Banka Ayarları (hepsi standarttan farklı) (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Banka Ayarları (hepsi standarttan farklı) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Banka Ayarları (hepsi standarttan farklı) (2. kayıt): kutular kayıttaki değeri gösteriyor (23 kutu)
+  ✓ Banka Ayarları (hepsi standarttan farklı) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Banka Ayarları (hepsi standarttan farklı) (2. kayıt): kaydedildi (PUT /api/workspace/bank/settings 200)
+  ✓ Banka Ayarları (hepsi standarttan farklı) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Banka Ayarları (hepsi standarttan farklı) (2. kayıt): ekrandaki sayılar aynı
+  ✓ Banka Ayarları (varsayılan hesap ve POS pasif) (1. kayıt): BİLİNEN, 2.5.5'te düzelir (pasife alınmış varsayılan hesap ve POS, başka bir ayar kaydedilince boşalıyor): yalnız 2 kutu farklı — account.defaultAccountId: kutuda "", kayıtta "bacc-a01532c8-f66d-49f0-9ac1-040b65f59688"; account.defaultPosId: kutuda "", kayıtta "pos-63435297-99e2-401f-971e-aba103a652b3"
+    [bakılmayan kutu] fee.types=""
+  ✓ Banka Ayarları (varsayılan hesap ve POS pasif) (1. kayıt): kaydederken soru çıkmadı
+  ✓ Banka Ayarları (varsayılan hesap ve POS pasif) (1. kayıt): kaydedildi (PUT /api/workspace/bank/settings 200)
+  ✓ Banka Ayarları (varsayılan hesap ve POS pasif) (1. kayıt): BİLİNEN, 2.5.5'te düzelir (pasife alınmış varsayılan hesap ve POS, başka bir ayar kaydedilince boşalıyor): veri tabanında yalnız 1 fark — settings.value: {"account":{"defaultAccountId":"bacc-a01532c8-f66d-49f0-9ac1-040b65f59688","defaultPosId":"pos-63435297-99e2-401f-971e-aba103a652b3"},"fee":{"tax":"bsmv_excl"," → {"account":{"defaultAccountId":"","defaultPosId":""},"fee":{"tax":"bsmv_excl","types":[{"gl":"770","key":"eft","name":"EFT"},{"gl":"770","key":"fast","name":"FA
+  ✓ Banka Ayarları (varsayılan hesap ve POS pasif) (1. kayıt): ekrandaki sayılar aynı
+  ✓ Banka Ayarları (varsayılan hesap ve POS pasif) (2. kayıt): BİLİNEN, 2.5.5'te düzelir (pasife alınmış varsayılan hesap ve POS, başka bir ayar kaydedilince boşalıyor): yalnız 2 kutu farklı — account.defaultAccountId: kutuda "", kayıtta "bacc-a01532c8-f66d-49f0-9ac1-040b65f59688"; account.defaultPosId: kutuda "", kayıtta "pos-63435297-99e2-401f-971e-aba103a652b3"
+  ✓ Banka Ayarları (varsayılan hesap ve POS pasif) (2. kayıt): kaydederken soru çıkmadı
+  ✓ Banka Ayarları (varsayılan hesap ve POS pasif) (2. kayıt): kaydedildi (PUT /api/workspace/bank/settings 200)
+  ✓ Banka Ayarları (varsayılan hesap ve POS pasif) (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Banka Ayarları (varsayılan hesap ve POS pasif) (2. kayıt): ekrandaki sayılar aynı
+
+■ maliyet-karti — Maliyet Hesap Kartı: dolu kart (adı değişmiş kart, miktar, fiyat, küsurlu sayı) dokunmadan kaydedilir
+  ✓ Maliyet Hesap Kartı (1. kayıt): kutular kayıttaki değeri gösteriyor (0 kutu)
+  ✓ Maliyet Hesap Kartı (1. kayıt): kaydederken soru çıkmadı
+  ✓ Maliyet Hesap Kartı (1. kayıt): kaydedildi (PUT /api/maliyet 200)
+  ✓ Maliyet Hesap Kartı (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Maliyet Hesap Kartı (1. kayıt): ekrandaki sayılar aynı
+  ✓ Maliyet Hesap Kartı (2. kayıt): kutular kayıttaki değeri gösteriyor (0 kutu)
+  ✓ Maliyet Hesap Kartı (2. kayıt): kaydederken soru çıkmadı
+  ✓ Maliyet Hesap Kartı (2. kayıt): kaydedildi (PUT /api/maliyet 200)
+  ✓ Maliyet Hesap Kartı (2. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Maliyet Hesap Kartı (2. kayıt): ekrandaki sayılar aynı
+
+■ yetki — Aynı pencereler, alanlardan bazısını görmeyen kullanıcıyla: fatura / banka / çek / taksit yetkisi olmayan muhasebe, yalnız kendi tahsilatını girebilen personel, avukat
+  ✓ Tahsilat (faturaya bağlı) — Fatura yetkisi yok (1. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+    [bakılmayan kutu] invoiceId="invoice-7e8e31bc-5d26-4e96-9ae4-9a0701af60c8"
+  ✓ Tahsilat (faturaya bağlı) — Fatura yetkisi yok (1. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilat (faturaya bağlı) — Fatura yetkisi yok (1. kayıt): kaydedildi (POST /api/workspace/stock/alerts/notified 200, PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Tahsilat (faturaya bağlı) — Fatura yetkisi yok (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilat (faturaya bağlı) — Fatura yetkisi yok (1. kayıt): ekrandaki sayılar aynı
+  ✓ Çek Düzenle — Fatura yetkisi yok (1. kayıt): kutular kayıttaki değeri gösteriyor (4 kutu)
+    [bakılmayan kutu] instrument="cheque", dueDate="2026-11-30", issueDate="2026-08-20", bank="Ziraat", drawer="Keşideci", planId="", invoiceId="invoice-7e8e31bc-5d26-4e96-9ae4-9a0701af60c8"
+  ✓ Çek Düzenle — Fatura yetkisi yok (1. kayıt): kaydederken soru çıkmadı
+  ✓ Çek Düzenle — Fatura yetkisi yok (1. kayıt): kaydedildi (PUT /api/workspace/cheques/… 200)
+  ✓ Çek Düzenle — Fatura yetkisi yok (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Çek Düzenle — Fatura yetkisi yok (1. kayıt): ekrandaki sayılar aynı
+  ✓ Cariyi Düzenle — Fatura yetkisi yok (1. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+    [bakılmayan kutu] type="customer", refNo="27", registeredOn="2026-08-02", phone="0535 717 27 37", email="", address="", caseTitle="Yetki Kişisi", partyKind="company", taxOffice="Meram", district="", city="", postalCode="", country="Türkiye", mersisNo="", tradeRegistry="", website="", iban="TR330006100519786457841326", waOptOut=false
+  ✓ Cariyi Düzenle — Fatura yetkisi yok (1. kayıt): kaydederken soru çıkmadı
+  ✓ Cariyi Düzenle — Fatura yetkisi yok (1. kayıt): kaydedildi (PUT /api/workspace/accounts/… 200)
+  ✓ Cariyi Düzenle — Fatura yetkisi yok (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Cariyi Düzenle — Fatura yetkisi yok (1. kayıt): ekrandaki sayılar aynı
+  ✓ İşlemi Düzelt (KDV'li masraf) — Fatura yetkisi yok: Düzelt kapalı, nedeni yazılı
+  ✓ Tahsilat (havale) — Banka yetkisi yok (1. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+    [bakılmayan kutu] date="2026-08-18"
+  ✓ Tahsilat (havale) — Banka yetkisi yok (1. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilat (havale) — Banka yetkisi yok (1. kayıt): kaydedildi (POST /api/workspace/stock/alerts/notified 200, PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Tahsilat (havale) — Banka yetkisi yok (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilat (havale) — Banka yetkisi yok (1. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilat (POS) — Banka yetkisi yok (1. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+    [bakılmayan kutu] date="2026-08-19", invoiceId="", note="Kartla"
+  ✓ Tahsilat (POS) — Banka yetkisi yok (1. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilat (POS) — Banka yetkisi yok (1. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Tahsilat (POS) — Banka yetkisi yok (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilat (POS) — Banka yetkisi yok (1. kayıt): ekrandaki sayılar aynı
+  ✓ Karttan Tahsilat (havale) — Banka yetkisi yok (1. kayıt): kutular kayıttaki değeri gösteriyor (4 kutu)
+    [bakılmayan kutu] date="2026-08-26", note="Taksite"
+  ✓ Karttan Tahsilat (havale) — Banka yetkisi yok (1. kayıt): kaydederken soru çıkmadı
+  ✓ Karttan Tahsilat (havale) — Banka yetkisi yok (1. kayıt): kaydedildi (PUT /api/workspace/plans/…/entries/… 200)
+  ✓ Karttan Tahsilat (havale) — Banka yetkisi yok (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Karttan Tahsilat (havale) — Banka yetkisi yok (1. kayıt): ekrandaki sayılar aynı
+  ✓ Çek Düzenle — Banka yetkisi yok (1. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+    [bakılmayan kutu] instrument="cheque", dueDate="2026-11-30", issueDate="2026-08-20", bank="Ziraat", drawer="Keşideci", planId=""
+  ✓ Çek Düzenle — Banka yetkisi yok (1. kayıt): kaydederken soru çıkmadı
+  ✓ Çek Düzenle — Banka yetkisi yok (1. kayıt): kaydedildi (PUT /api/workspace/cheques/… 200)
+  ✓ Çek Düzenle — Banka yetkisi yok (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Çek Düzenle — Banka yetkisi yok (1. kayıt): ekrandaki sayılar aynı
+  ✓ Çıkışı Düzelt (veresiye) — Cari yetkisi yok (1. kayıt): kutular kayıttaki değeri gösteriyor (4 kutu)
+    [bakılmayan kutu] pay="account"
+  ✓ Çıkışı Düzelt (veresiye) — Cari yetkisi yok (1. kayıt): kaydederken soru çıkmadı
+  ✓ Çıkışı Düzelt (veresiye) — Cari yetkisi yok (1. kayıt): kaydedildi (POST /api/workspace/stock/alerts/notified 200, PUT /api/workspace/stock/…/moves/… 200)
+  ✓ Çıkışı Düzelt (veresiye) — Cari yetkisi yok (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Çıkışı Düzelt (veresiye) — Cari yetkisi yok (1. kayıt): ekrandaki sayılar aynı
+  ✓ Çek Düzenle — Cari yetkisi yok (1. kayıt): kutular kayıttaki değeri gösteriyor (3 kutu)
+    [bakılmayan kutu] instrument="cheque", dueDate="2026-11-30", issueDate="2026-08-20", bank="Ziraat", drawer="Keşideci", invoiceId="invoice-7e8e31bc-5d26-4e96-9ae4-9a0701af60c8"
+  ✓ Çek Düzenle — Cari yetkisi yok (1. kayıt): kaydederken soru çıkmadı
+  ✓ Çek Düzenle — Cari yetkisi yok (1. kayıt): kaydedildi (PUT /api/workspace/cheques/… 200)
+  ✓ Çek Düzenle — Cari yetkisi yok (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Çek Düzenle — Cari yetkisi yok (1. kayıt): ekrandaki sayılar aynı
+  ✓ Kartı Düzenle — Cari yetkisi yok (1. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+    [bakılmayan kutu] caseTitle="Yetki Kişisi", registeredOn="2026-08-04", note=""
+  ✓ Kartı Düzenle — Cari yetkisi yok (1. kayıt): kaydederken soru çıkmadı
+  ✓ Kartı Düzenle — Cari yetkisi yok (1. kayıt): kaydedildi (PUT /api/workspace/plans/… 200)
+  ✓ Kartı Düzenle — Cari yetkisi yok (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Kartı Düzenle — Cari yetkisi yok (1. kayıt): ekrandaki sayılar aynı
+  ✓ Senet Düzenle (taksite sayılmış) — Taksit yetkisi yok (1. kayıt): kutular kayıttaki değeri gösteriyor (3 kutu)
+    [bakılmayan kutu] instrument="note", dueDate="2026-11-29", issueDate="2026-08-21", bank="Ziraat", drawer="Keşideci", planId="plan-93ecd895-1a0d-44c7-a8e8-88a68b210a32", invoiceId=""
+  ✓ Senet Düzenle (taksite sayılmış) — Taksit yetkisi yok (1. kayıt): kaydederken soru çıkmadı
+  ✓ Senet Düzenle (taksite sayılmış) — Taksit yetkisi yok (1. kayıt): kaydedildi (POST /api/workspace/stock/alerts/notified 200, PUT /api/workspace/cheques/… 200)
+  ✓ Senet Düzenle (taksite sayılmış) — Taksit yetkisi yok (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Senet Düzenle (taksite sayılmış) — Taksit yetkisi yok (1. kayıt): ekrandaki sayılar aynı
+  ✓ Cariyi Düzenle (Cari listesinden açılmış) — Taksit yetkisi yok (1. kayıt): kutular kayıttaki değeri gösteriyor (4 kutu)
+    [bakılmayan kutu] type="customer", refNo="27", registeredOn="2026-08-02", phone="0535 717 27 37", email="", address="", caseTitle="Yetki Kişisi", partyKind="company", taxNo="4840847211", taxOffice="Meram", district="", city="", postalCode="", country="Türkiye", mersisNo="", tradeRegistry="", website="", iban="TR330006100519786457841326", note="Risk notu", waOptOut=false
+  ✓ Cariyi Düzenle (Cari listesinden açılmış) — Taksit yetkisi yok (1. kayıt): kaydederken soru çıkmadı
+  ✓ Cariyi Düzenle (Cari listesinden açılmış) — Taksit yetkisi yok (1. kayıt): kaydedildi (PUT /api/workspace/accounts/… 200)
+  ✓ Cariyi Düzenle (Cari listesinden açılmış) — Taksit yetkisi yok (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Cariyi Düzenle (Cari listesinden açılmış) — Taksit yetkisi yok (1. kayıt): ekrandaki sayılar aynı
+  ✓ Cariyi Düzenle (doğrudan açılmış) — Taksit yetkisi yok (1. kayıt): kutular kayıttaki değeri gösteriyor (4 kutu)
+    [bakılmayan kutu] type="customer", refNo="27", registeredOn="2026-08-02", phone="0535 717 27 37", email="", address="", caseTitle="Yetki Kişisi", partyKind="company", taxNo="4840847211", taxOffice="Meram", district="", city="", postalCode="", country="Türkiye", mersisNo="", tradeRegistry="", website="", iban="TR330006100519786457841326", note="Risk notu", waOptOut=false
+  ✓ Cariyi Düzenle (doğrudan açılmış) — Taksit yetkisi yok (1. kayıt): kaydederken soru çıkmadı
+  ✓ Cariyi Düzenle (doğrudan açılmış) — Taksit yetkisi yok (1. kayıt): kaydedildi (PUT /api/workspace/accounts/… 200)
+  ✓ Cariyi Düzenle (doğrudan açılmış) — Taksit yetkisi yok (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Cariyi Düzenle (doğrudan açılmış) — Taksit yetkisi yok (1. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilat (havale) — Avukat (1. kayıt): kutular kayıttaki değeri gösteriyor (4 kutu)
+    [bakılmayan kutu] date="2026-08-18", note="Faturaya"
+  ✓ Tahsilat (havale) — Avukat (1. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilat (havale) — Avukat (1. kayıt): kaydedildi (POST /api/workspace/stock/alerts/notified 200, PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Tahsilat (havale) — Avukat (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilat (havale) — Avukat (1. kayıt): ekrandaki sayılar aynı
+  ✓ Ürünü Düzenle — Avukat (1. kayıt): kutular kayıttaki değeri gösteriyor (6 kutu)
+    [bakılmayan kutu] kind="product", name="Yetki Ürünü", unit="Adet", note=""
+  ✓ Ürünü Düzenle — Avukat (1. kayıt): kaydederken soru çıkmadı
+  ✓ Ürünü Düzenle — Avukat (1. kayıt): kaydedildi (PUT /api/workspace/stock/… 200)
+  ✓ Ürünü Düzenle — Avukat (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Ürünü Düzenle — Avukat (1. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilat (havale, faturaya bağlı) — Personel, kendi tahsilatı (1. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+    [bakılmayan kutu] invoiceId="invoice-7e8e31bc-5d26-4e96-9ae4-9a0701af60c8"
+  ✓ Tahsilat (havale, faturaya bağlı) — Personel, kendi tahsilatı (1. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilat (havale, faturaya bağlı) — Personel, kendi tahsilatı (1. kayıt): kaydedildi (POST /api/workspace/stock/alerts/notified 200, PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Tahsilat (havale, faturaya bağlı) — Personel, kendi tahsilatı (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilat (havale, faturaya bağlı) — Personel, kendi tahsilatı (1. kayıt): ekrandaki sayılar aynı
+  ✓ Tahsilat (POS) — Personel, kendi tahsilatı (1. kayıt): kutular kayıttaki değeri gösteriyor (7 kutu)
+    [bakılmayan kutu] date="2026-08-30"
+  ✓ Tahsilat (POS) — Personel, kendi tahsilatı (1. kayıt): kaydederken soru çıkmadı
+  ✓ Tahsilat (POS) — Personel, kendi tahsilatı (1. kayıt): kaydedildi (PUT /api/workspace/accounts/…/entries/… 200)
+  ✓ Tahsilat (POS) — Personel, kendi tahsilatı (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Tahsilat (POS) — Personel, kendi tahsilatı (1. kayıt): ekrandaki sayılar aynı
+  ✓ kurulum: satışı olmayan kullanıcıda stock.sell yok
+  ✓ Çıkışı Düzelt (veresiye) — Stok satışı yetkisi yok (1. kayıt): kutular kayıttaki değeri gösteriyor (5 kutu)
+    [bakılmayan kutu] note="Veresiye"
+  ✓ Çıkışı Düzelt (veresiye) — Stok satışı yetkisi yok (1. kayıt): kaydederken soru çıkmadı
+  ✓ Çıkışı Düzelt (veresiye) — Stok satışı yetkisi yok (1. kayıt): kaydedildi (POST /api/workspace/stock/alerts/notified 200, PUT /api/workspace/stock/…/moves/… 200)
+  ✓ Çıkışı Düzelt (veresiye) — Stok satışı yetkisi yok (1. kayıt): veri tabanında hiçbir bilgi değişmedi
+  ✓ Çıkışı Düzelt (veresiye) — Stok satışı yetkisi yok (1. kayıt): ekrandaki sayılar aynı
+  ✓ Mutabakat Testi temiz
+  ✓ sayfa hatası yok
+
+✓ senaryo-dokunmadan-para: 1216 geçti, 0 kaldı (599 sn)

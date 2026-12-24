@@ -1,0 +1,122 @@
+(node:15558) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+══════ G1 · Faturadan tahsilat: POS, borç bilgisi
+  ✓ [G1-3] tek POS yazısı: “Dükkân POS POS'una yazılır.”
+  ✓ [G1-3] kaydedildi (200 {"ok":true,"data":{"id":"account-775a7aec-d157-46a7-92b2-73ed70ac6ccd","refNo":"1","type":"customer","name":"Tek POS Müşterisi","phone":"","email":"","address":)
+  ✓ [G1-3] komisyon 62,56 (net 1.777,44): [true,6256]
+  ✓ [G1-1] POS kutusu görünür
+  ✓ [G1-1] kaydedildi (200  {"ok":true,"data":{"id":"account-17e5c78c-3f37-4220-a077-3fca33d2988d","refNo":"2","type":"customer","name":"İki POS Müşterisi","phone":"","email":"","address":)
+  ✓ [G1-1] seçilen POS, komisyon 7,50: {"posId":"pos-60f1932b-1a7e-4baf-9dcc-0e09dad6f8a6","installments":1,"prov":"","son4":"","komisyon":750}
+  ✓ [G1-1] fatura kapandı: 0
+  ✓ [G1-5] SMM: POS kutusu var
+  ✓ [G1-5] Takvim yolu: POS kutusu var
+  ✓ [G1-2] kaydedildi (200 {"ok":true,"data":{"id":"account-17e5c78c-3f37-4220-a077-3fca33d2988d","refNo":"2","type":"customer","name":"İki POS Müşterisi","phone":"","email":"","address":)
+  ✓ [G1-2] üç bilgi ve komisyon 10,50: {"posId":"pos-60f1932b-1a7e-4baf-9dcc-0e09dad6f8a6","installments":3,"prov":"445566","son4":"1234","komisyon":1050}
+  ✓ [G1-2] üç ayrı valör günü: 3
+  ✓ [G1-4] nakit 100: [200,"cash","",100,"invoice-9ab09801-be22-44f4-a45e-8563c44ed56e"]
+  ✓ [G1-4] havale ikinci bankaya: [200,"bank",true,100]
+  ✓ [G1-4] alışta kredi kartı 250: [200,"card",true,"out"]
+  ✓ [G1-6] kutu faturanın açığı: "400"
+  ✓ [G1-6] cümle (nakit): “Müşterinin borcu ₺300,00, ₺100,00'yi Mahsup Et ile bu faturadan düşebilirsiniz.”
+  ✓ [G1-6] cümle durur (card): “Müşterinin borcu ₺300,00, ₺100,00'yi Mahsup Et ile bu faturadan düşebilirsiniz.”
+  ✓ [G1-6] cümle durur (bank): “Müşterinin borcu ₺300,00, ₺100,00'yi Mahsup Et ile bu faturadan düşebilirsiniz.”
+  ✓ [G1-7] borç yok: “Müşterinin borcu yok, ₺400,00'yi Mahsup Et ile bu faturadan düşebilirsiniz.”
+  ✓ G1: Mutabakat Testi temiz
+
+══════ G2 · Aynı faturayı iki kişi düzenler
+  ✓ [G2-1] birinci kişi 640 (200 )
+  ✓ [G2-1] ikinci kişi reddedilir: [409,"Bu fatura siz bakarken değişti. Kartı yenileyip yeniden deneyin."]
+  ✓ [G2-1] formdaki yazı durur: "İkinci kişinin notu"
+  ✓ [G2-1] borç 640: 640
+  ✓ [G2-1] yeniden açıp kaydeder: [200,640,"İkinci kişinin notu"]
+  ✓ [G2-4] Kopyala'dan yeni belge (200, sürüm undefined)
+  ✓ [G2-2] birinci kişi 1.375 (200 )
+  ✓ [G2-2] ikinci kişi save-draft: [409,"Bu fatura siz bakarken değişti. Kartı yenileyip yeniden deneyin."]
+  ✓ [G2-2] ikinci kişi issue: [409,"Bu fatura siz bakarken değişti. Kartı yenileyip yeniden deneyin."]
+  ✓ [G2-2] taslak 1.375, numara yok: ["draft","",1375]
+  ✓ G2: Mutabakat Testi temiz
+
+══════ G4 · Yanlış alış iptal edilince Alış Fiyatı geri gelir
+  ✓ [G4-1] alıştan sonra kart: “971,00”
+  ✓ [G4-1] iptal edildi (200  {"ok":true,"data":{"id":"invoice-2ff4a3e9-2110-4263-b77f-0a6c243a387f","kind":"purchase","kindLabel":"Alış Faturası","sc)
+  ✓ [G4-1] kart eski Alış Fiyatı'nda: “99,10”
+  ✓ [G4-1] stok değeri: “2.081,10”
+  ✓ G4: Mutabakat Testi temiz
+
+══════ G5 · Vade fatura tarihini izler
+  ✓ [G5-1] vade günü 12: "2026-12-20"
+  ✓ [G5-1] tarih değişince vade: "2026-11-22"
+  ✓ [G5-3] 30 günlük cari: "2026-12-10"
+  ✓ [G5-3] vade günü olmayan cari: ""
+  ✓ [G5-3] yeniden 12 gün: "2026-11-22"
+  ✓ [G5-1] kayıtta: [200,"2026-11-22","2026-11-10"]
+  ✓ [G5-6] Düzenle'de kayıtlı vade: "2026-11-22"
+  ✓ [G5-6] vade = fatura tarihi kaydedildi (200 )
+  ✓ [G5-6] vadesi fatura tarihiyle aynı olan izler: "2026-11-14"
+  ✓ [G5-4] elle yazılan vade: "2027-01-15"
+  ✓ [G5-4] boşaltılan kutu yeniden dolar: "2026-12-11"
+  ✓ [G5-5] İlk Vade: "2027-01-08"
+  ✓ [G5-5] tarihi izler: "2026-12-10"
+  ✓ [G5-5] elle yazılan durur: "2027-01-25"
+  ✓ [G5-2] alış, 30 gün: "2026-12-31"
+  ✓ [G5-2] tarih 05.11: "2026-12-05"
+  ✓ [G5-7] ayarlardaki Vade Günü 15: "2026-11-25"
+  ✓ G5: Mutabakat Testi temiz
+
+══════ G6 · Çek kartında düzeltilen vade ve no ekstrede de yenilenir
+  ✓ [G6-1] çek düzeltildi (200 )
+  ✓ [G6-1] cari ekstresinde: “Çek alındı · No AK-900 · Akbank Kızılay · vade 19.02.2027”
+  ✓ G6: Mutabakat Testi temiz
+
+══════ G9 · Açılıştan önceki tarih: cümle hesabın yanında
+  ✓ [G9-1] bugünün tarihinde “… kartına yazılır.” durur
+  ✓ [G9-1] bugünün tarihinde İşlemden Sonra durur
+  ✓ [G9-1] kart cümlesi: "Kartın açılış tarihi 24.11.2026. Bu tarihten önceki ödeme karta yazılmaz; Banka › Hesabı Atanmamış Eski Hareketler'de görünür."
+  ✓ [G9-1] “… yazılır.” ve İşlemden Sonra yok: [false,false]
+  · üst açıklama: Cariye kredi kartıyla ödendi: seçilen kredi kartının borcuna yazılır; bankadan, kart ekstresi ödenince çıkar.
+  ✗ [G9-1] üst açıklama kartın borcuna yazıldığını söylemez (§13 yaması ana oturumda)
+  ✓ [G9-2] açılış gününde eski satır döner: [false,true,true]
+  ✓ [G9-2] 23.11'de cümle yeniden: "Kartın açılış tarihi 24.11.2026. Bu tarihten önceki ödeme karta yazılmaz; Banka › Hesabı Atanmamış Eski Hareketler'de görünür."
+  ✓ [G9-1] kayıt hesapsız yazıldı: [200,"","2026-11-20"]
+  ✓ [G9-1] Hesabı Atanmamış Eski Hareketler'de: “2026-11-20”
+  ✓ [G9-3] hesap cümlesi: "Hesabın açılış tarihi 01.12.2026. Bu tarihten önceki tahsilat hesaba yazılmaz; Banka › Hesabı Atanmamış Eski Hareketler'de görünür."
+  ✓ [G9-3] “… hesabına yazılır.” yok
+  ✓ [G9-3] hesapsız yazıldı: [200,""]
+  ✓ [G9-1] faturadan ödemede kart cümlesi: "Kartın açılış tarihi 24.11.2026. Bu tarihten önceki ödeme karta yazılmaz; Banka › Hesabı Atanmamış Eski Hareketler'de görünür."
+  ✓ [G9-5] fatura formu, havale satırı: ["Hesabın açılış tarihi 01.12.2026. Bu tarihten önceki tahsilat hesaba yazılmaz; Banka › Hesabı Atanmamış Eski Hareketler'de görünür.",false,false]
+  ✓ [G9-5] açılış gününde eski satır: [false,true,true]
+  ✓ [G9-5] kaydedildi, satır hesapsız : [200,""]
+  ✓ [G9-5] alış formu, kart satırı: "Kartın açılış tarihi 24.11.2026. Bu tarihten önceki ödeme karta yazılmaz; Banka › Hesabı Atanmamış Eski Hareketler'de görünür."
+  ✓ [G9-6] bakiye satırı bu kullanıcıda yok
+  ✓ [G9-6] kart cümlesi yine görünür: "Kartın açılış tarihi 24.11.2026. Bu tarihten önceki ödeme karta yazılmaz; Banka › Hesabı Atanmamış Eski Hareketler'de görünür."
+  ✓ [G9-6] hesap cümlesi yine görünür: "Hesabın açılış tarihi 01.12.2026. Bu tarihten önceki tahsilat hesaba yazılmaz; Banka › Hesabı Atanmamış Eski Hareketler'de görünür."
+  ✓ [G9-7] düzeltmede: "Hesabın açılış tarihi 01.12.2026. Bu tarihten önceki ödeme hesaba yazılmaz; tarihi düzeltin."
+  ✓ [G9-7] kayıt 409 (409 İşlem tarihi (28.11.2026) Garanti BBVA · Ana Hesap hesabının açılışından (01.12.2026) önce; o tarihteki para açılış baki)
+  ✓ [G9-7] verilen çekin ödemesinde: "Hesabın açılış tarihi 01.12.2026. Bu tarihten önceki ödeme hesaba yazılmaz; tarihi düzeltin."
+  ✓ [G9-4] elle seçilen kart: "Kartın açılış tarihi 07.12.2026. Bu tarihten önceki ödeme karta yazılmaz; listeden “Hesapsız (Açılıştan Önce)” seçin."
+  ✓ [G9-4] seçeneğin adı aynı
+  ✓ [G9-4] kayıt 409 (409)
+  ✓ [G9-4] “Hesapsız” seçilince cümle kalkar
+  ✓ [G9-4] varsayılan hesap kendiliğinden seçili
+  ✓ [G9-4] kendiliğinden seçili hesap: “; listeden “Hesapsız (Açılıştan Önce)” seçin.”
+  ✓ [G9-4] kayıt 409 (409)
+  ✓ G9: Mutabakat Testi temiz
+
+══════ G10 · Birim fiyat, taslağın ödemesi, iade sayısı, vadesiz evrak
+  ✓ [G10-2] fatura kartı: “₺0,0745”
+  ✓ [G10-2] fatura kartının tutarı iki hane: “₺298,00”
+  ✓ [G10-2] stok listesi: “₺0,0745 ₺372,50”
+  ✓ [G10-2] stok kartı göstergesi: “Birim Fiyat ₺0,0745”
+  ✓ [G10-2] Stok › Giriş satırı: “₺0,0745 ₺74,50”
+  ✓ [G10-3] dolu taslak: "Taslakta girilen ödeme: Nakit 500,00 TL · 1 senet 700,00 TL (vade 10.01.2027). Kaydedilince işlenir."
+  ✓ [G10-3] taslağın vadesi: “20.01.2027”
+  ✓ [G10-3] boş taslak: "Peşin ödeme yok."
+  ✓ [G10-4] iade sayısı: “1 iade”
+  ✓ [G10-4] İadeler listesi aynı: “iptal edildi”
+  ✓ [G10-5] cümle: "1. evrakın (çek) vadesi yazılmadı. Vade Tarihi'ni girin ya da satırı × ile silin."
+  ✓ [G10-5] onay açılmadı, odak vade kutusunda, istek yok: [false,"dueDate",false]
+  ✓ [G10-5] taslak kaydedilir: ["PUT",200]
+  ✓ G10: Mutabakat Testi temiz
+
+102 geçti, 1 kaldı

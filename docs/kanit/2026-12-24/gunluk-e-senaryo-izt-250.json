@@ -1,0 +1,32 @@
+{
+  "ad": "gunluk-e-senaryo-izt-250",
+  "komut": "node test/e2e/senaryo-izt-250.mjs",
+  "commit": "8c32a3ae02c74e9d78e790a091d473eb9b451b9b",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T05:01:38.163Z",
+  "sure_sn": 265.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 29,
+    "gecen": 29,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../kanit/2026-12-24/gunluk-e-senaryo-izt-250.log",
+  "klasor": "/root/destek-ortam/gunluk/sinama",
+  "ham_cikti_sha256": "7bbd6ef9962627047d9004d1c3d5764916cbd711b44393381032d9092bb85a12",
+  "ham_cikti_bayt": 3762
+}

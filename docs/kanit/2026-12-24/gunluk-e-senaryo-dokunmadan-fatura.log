@@ -1,0 +1,742 @@
+(node:1058) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+■ [fatura-duzenle] açık hesap: kesirli stoklu, tevkifatlı, istisnalı, iskontolu kalemler; vade 23.11
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle] KDV dahil, zor yuvarlama; vade 24.11
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle] vadesi geçmiş, kısmen tahsil edilmiş
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle] vadesi fatura günü (carinin vade günü 30)
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle] vade günü 30, elle verilmiş vade 05.12
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle] peşin nakit (tamamı ödenmiş)
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle] bir kısmı havale + nakit, kalanı açık
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle] POS, 3 taksit, provizyon ve son 4 hane
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle] alınan çek + senet, kalanı açık
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle] bir kısmı peşin, kalanı taksitli
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle] taksit kartı elle değiştirilmiş
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle] serbest meslek makbuzu
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle] makbuz: gerçek kişi, stopajsız
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle] fiyat farkı
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle] mal alışı: KDV dönemi, havale + açık
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle] gider alışı: stopaj, kredi kartı + açık
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle] verilen çek + senet
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle] satıştan iade: havaleyle kısmi ödeme
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle] satıştan iade: müşteri numara vermemiş
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle] alıştan iade: nakit
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle] mahsup edilmiş satış
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle] mahsup edilmiş alış
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle] şüpheliye alınmış
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle] Mevcut Borç kartının içinde
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle] tekrarlanan faturanın şablonu
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle] aynı gün aynı vadeli iki faturadan ilki, bağsız tahsilat onda
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart yalnız beklenen 10 farkla aynı (BİLİNEN, 2.5.5'te düzelir: bağsız 90 aynı gün aynı vadeli öbür faturaya geçiyor; toplamlar aynı) — 10 fark:
+      api fatura.invoices.closers: [] → [{"amount":90,"date":"2026-10-06","id":"aentry-a7156959-3973-4d1e-bdb7-1c04430d0767","label":"Tahsilat","method":"cash","methodLabel":"Nakit","mode":"auto","mod
+      api fatura.invoices.open: 240 → 150
+      api fatura.invoices.paid: 0 → 90
+      api fatura.invoices.payState: "open" → "partial"
+      api fatura.invoices.payStateLabel: "Açık" → "Kısmen Ödendi"
+      api fatura.invoices.closers: [{"amount":90,"date":"2026-10-06","id":"aentry-a7156959-3973-4d1e-bdb7-1c04430d0767","label":"Tahsilat","method":"cash","methodLabel":"Nakit","mode":"auto","mod → []
+      api fatura.invoices.open: 30 → 120
+      api fatura.invoices.paid: 90 → 0
+      api fatura.invoices.payState: "partial" → "open"
+      api fatura.invoices.payStateLabel: "Kısmen Ödendi" → "Açık"
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle] portföyden ciro: çek formda görünür
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: BİLİNEN, 2.5.5'te düzelir: ciro edilen çek (PRT-1, 250,25) formda görünmüyor, kalan 949,75 yerine 1.200,00: 'ÖDEME + Nakit + Havale / EFT + Kredi Kartı + Çek / Senet Portföyden Ciro Et Kalanın Tamamını Öde Kalan ₺1.200,00: Açık Hesap (Vadeli) Vade Tarihi Tedarikçiye bo'
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: BİLİNEN, 2.5.5'te düzelir: ciro edilen çek (PRT-1, 250,25) formda görünmüyor, kalan 949,75 yerine 1.200,00: 'ÖDEME + Nakit + Havale / EFT + Kredi Kartı + Çek / Senet Portföyden Ciro Et Kalanın Tamamını Öde Kalan ₺1.200,00: Açık Hesap (Vadeli) Vade Tarihi Tedarikçiye bo'
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle] stoğu zaten eksi olan ürün: değişiklik yokken 'Stok Eksiye Düşecek' sorulmaz
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: BİLİNEN, 2.5.5'te kalkar: değişiklik yokken bir kez soruldu (1): /Stok Eksiye Düşecek/
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: BİLİNEN, 2.5.5'te kalkar: değişiklik yokken bir kez soruldu (1): /Stok Eksiye Düşecek/
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle] aynı günün Kasa sırası: satırların yürüyen bakiyesi
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: BİLİNEN, 2.5.5'te düzelir: yalnız Kasa'nın aynı günkü satır sırası (3 satır): api kasa.entries.balance: 20480 → 20702.23 · api kasa.entries.balance: 20502.22 → 20022.22 · api kasa.entries.balance: 20702.23 → 20222.23
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: BİLİNEN, 2.5.5'te düzelir: yalnız Kasa'nın aynı günkü satır sırası (0 satır): 
+
+■ [fatura-duzenle-sonradan-degisen] çek kartında düzeltilmiş vade, no, banka, keşideci ve not
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı yalnız beklenen 1 farkla aynı (doğrusu bu: faturadaki kopya, çek kartında düzeltilmiş çeke uyar (cari hareketinin açıklaması çek düzeltilirken yenilendi)) — 1 fark:
+      invoices.payment_json: {"cash":[],"cheques":[{"amount":1200,"bank":"Eski Banka","dueDate":"2026-12-15","instrument":"cheque","serialNo":"CK-ESKİ"}],"endorse":[],"installments":null,"m → {"cash":[],"cheques":[{"amount":1200,"bank":"Yeni Banka","dueDate":"2026-12-30","instrument":"cheque","serialNo":"CK-YENİ"}],"endorse":[],"installments":null,"m
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle-sonradan-degisen] eski alış düzenlenince ürünün son alış fiyatı
+  ✓ kurulum: son alış 80 (06.10); düzenlenen alış 60 (04.10): 80
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle-sonradan-degisen] carinin adresi değişti: kesilmiş belgenin alıcı bilgisi
+  ✓ kurulum: belgede 'Eski Adres 1', cari kartında 'Yeni Adres 99'
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle-sonradan-degisen] ürünün alış fiyatı değişti: eski satışın maliyeti
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle-sonradan-degisen] VKN'li carinin adresi değişti: Düzenle alıcı bilgisini cari kartından yeniler, başka bilgi değişmez
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ belgenin alıcı adresi cari kartından yenilendi
+
+■ [fatura-duzenle-sonradan-degisen] verilen çekin hesabı ve vadesi çek kartında düzeltilmiş
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı yalnız beklenen 1 farkla aynı (doğrusu bu: faturadaki kopya, çek kartında düzeltilmiş çeke uyar (cari hareketinin açıklaması çek düzeltilirken yenilendi)) — 1 fark:
+      invoices.payment_json: {"cash":[],"cheques":[{"amount":500.5,"bank":"","bankAccountId":"bacc-a6e47387-a67f-46ea-b83e-c4bed6b424dc","dueDate":"2026-12-21","instrument":"cheque","serial → {"cash":[],"cheques":[{"amount":500.5,"bank":"","bankAccountId":"bacc-3482fa43-e21c-47d4-875a-268ebd482e7c","dueDate":"2027-01-21","instrument":"cheque","serial
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle-sonradan-degisen] havalenin hesabı ve satışın POS'u sonradan pasife alınmış
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle-sonradan-degisen] verilen çekin, senedin ve kredi kartı ödemesinin hesabı sonradan pasife alınmış
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle-sonradan-degisen] firmanın adresi değişti: kesilmiş belgenin satıcı bilgisi
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı yalnız beklenen 1 farkla aynı (BİLİNEN, 2.5.5'te düzelir: belgenin satıcı adresi bugünkü firma bilgisine döner) — 1 fark:
+      invoices.seller_json: {"address":"Bağdat Cad. 12","banks":[],"city":"İstanbul","country":"Türkiye","district":"Kadıköy","email":"firma@ornek.com","familyName":"","firstName":"","mers → {"address":"Yeni Firma Adresi 5","banks":[],"city":"İstanbul","country":"Türkiye","district":"Kadıköy","email":"firma@ornek.com","familyName":"","firstName":"",
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle-sonradan-degisen] tutarı azaltılmış faturada Mevcut Borç kartının kesim kaydı
+  ✓ kurulum: 900 → 600, kesim kaydı yazıldı 
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ kart duruyor
+
+■ [fatura-acan-yollar] cari kartındaki fatura satırı
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-acan-yollar] taksit kartındaki fatura bağlantısı
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-acan-yollar] Banka › POS İşlemleri'ndeki fatura bağlantısı
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [taslak-kaydet] satış: havale + senet + vade
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: taslağın vadesi kutuda 2027-01-05: '2027-01-05'
+  ✓ 1. kayıt: taslağın evrakı kutularda
+  ✓ 1. kayıt: taslak kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: taslağın vadesi kutuda 2027-01-05: '2027-01-05'
+  ✓ 2. kayıt: taslağın evrakı kutularda
+  ✓ 2. kayıt: taslak kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [taslak-kaydet] taksitli satış
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: taslak kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: taslak kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [taslak-kaydet] serbest meslek makbuzu
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: taslağın vadesi kutuda 2027-01-06: '2027-01-06'
+  ✓ 1. kayıt: taslak kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: taslağın vadesi kutuda 2027-01-06: '2027-01-06'
+  ✓ 2. kayıt: taslak kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [taslak-kaydet] gider alışı: KDV dönemi, stopaj, kredi kartı
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: taslağın vadesi kutuda 2027-01-07: '2027-01-07'
+  ✓ 1. kayıt: taslak kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: taslağın vadesi kutuda 2027-01-07: '2027-01-07'
+  ✓ 2. kayıt: taslak kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [taslak-kaydet] satıştan iade
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: taslak kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: taslak kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [taslak-kaydet] ileri tarihli
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: taslağın vadesi kutuda 2027-01-08: '2027-01-08'
+  ✓ 1. kayıt: taslak kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: taslağın vadesi kutuda 2027-01-08: '2027-01-08'
+  ✓ 2. kayıt: taslak kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [taslak-kaydet] tekrarlanan faturadan doğmuş
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: taslak kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: taslağın vadesi kutuda 2026-10-24: '2026-10-24'
+  ✓ 2. kayıt: taslak kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-ayarlari] bütün alanlar dolu
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: ayarlar kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: ayarlar kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-ayarlari] stopaj oranı kesirli (17,5)
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: BİLİNEN, 2.5.5'te düzelir: ayar kaydedilmiyor — Stopaj oranı 0 ile 40 arasında olmalı.
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [yetkisi-az-kullanici] stoklu açık hesap satışı (Stok, Banka görüntüleme yok)
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [yetkisi-az-kullanici] havaleli satış (hesap listesini göremez)
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [yetkisi-az-kullanici] POS'lu satış
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [yetkisi-az-kullanici] mal alışı: havale + açık
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [yetkisi-az-kullanici] gider: kredi kartı + açık
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [yetkisi-az-kullanici] satıştan iade: havale
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [yetkisi-az-kullanici] yalnız fatura yetkisiyle açık hesap satışı
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [yetkisi-az-kullanici] yalnız fatura yetkisiyle havaleli satış: kayıt durur, bilgi değişmez
+  ✓ kayıt nedeniyle durdu: 'Bu hareket bir banka hesabına bağlı; tutarını, tarihini, yolunu ya da hesabını değiştirmek (ya da geri yüklemek, taşımak) için "Banka Hareketi Girme ve Bankadan Çıkış" yetkisi gerekir. Açıklama değiştirilebilir.'
+  ✓ durduktan sonra: veri tabanı aynı
+  ✓ durduktan sonra: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [yetkisi-az-kullanici] yalnız fatura yetkisiyle kredi kartlı gider: kayıt durur, bilgi değişmez
+  ✓ kayıt nedeniyle durdu: 'Bu hareket bir banka hesabına bağlı; tutarını, tarihini, yolunu ya da hesabını değiştirmek (ya da geri yüklemek, taşımak) için "Banka Hareketi Girme ve Bankadan Çıkış" yetkisi gerekir. Açıklama değiştirilebilir.'
+  ✓ durduktan sonra: veri tabanı aynı
+  ✓ durduktan sonra: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [yetkisi-az-kullanici] yalnız fatura yetkisiyle çekli satış: kayıt durur, bilgi değişmez
+  ✓ kayıt nedeniyle durdu: 'Çek/senetle ödeme için Çek / Senet İşlemleri yetkisi gerekir.'
+  ✓ durduktan sonra: veri tabanı aynı
+  ✓ durduktan sonra: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [yetkisi-az-kullanici] yalnız fatura yetkisiyle taksitli satış: kayıt durur, bilgi değişmez
+  ✓ kayıt nedeniyle durdu: 'Satışı taksitlendirmek taksit yönetimi yetkisidir.'
+  ✓ durduktan sonra: veri tabanı aynı
+  ✓ durduktan sonra: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ Mutabakat Testi temiz
+
+■ [fatura-duzenle-ebelge] Gönderilecekler'deki e-Arşiv faturası
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [fatura-duzenle-ebelge] Gönderilecekler'deki e-SMM
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+
+■ [entegrator-ayarlari] beş sekmesi dolu
+  ✓ 1. kayıt: beş sekmenin her kutusu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: beş sekmenin her kutusu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+(node:1058) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ kurulum: asıl fatura arşivde (2026)
+
+■ [fatura-duzenle-devirli] arşivdeki faturaya satıştan iade
+  ✓ 1. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 1. kayıt: kaydedildi
+  ✓ 1. kayıt: veri tabanı aynı
+  ✓ 1. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ 2. kayıt: her kutu kayıttaki değeri gösteriyor
+  ✓ 2. kayıt: kaydedildi
+  ✓ 2. kayıt: veri tabanı aynı
+  ✓ 2. kayıt: bakiye / gecikmiş / açık / Kasa / banka / stok / kart aynı
+  ✓ sayfa hatası yok
+
+ÖZET (adım · belge · sonuç · sn)
+  yeşil   fatura-duzenle · açık hesap: kesirli stoklu, tevkifatlı, istisnalı, iskontolu kalemler; vade 23.11 · 8 sn
+  yeşil   fatura-duzenle · KDV dahil, zor yuvarlama; vade 24.11 · 8 sn
+  yeşil   fatura-duzenle · vadesi geçmiş, kısmen tahsil edilmiş · 7 sn
+  yeşil   fatura-duzenle · vadesi fatura günü (carinin vade günü 30) · 8 sn
+  yeşil   fatura-duzenle · vade günü 30, elle verilmiş vade 05.12 · 8 sn
+  yeşil   fatura-duzenle · peşin nakit (tamamı ödenmiş) · 8 sn
+  yeşil   fatura-duzenle · bir kısmı havale + nakit, kalanı açık · 8 sn
+  yeşil   fatura-duzenle · POS, 3 taksit, provizyon ve son 4 hane · 8 sn
+  yeşil   fatura-duzenle · alınan çek + senet, kalanı açık · 9 sn
+  yeşil   fatura-duzenle · bir kısmı peşin, kalanı taksitli · 10 sn
+  yeşil   fatura-duzenle · taksit kartı elle değiştirilmiş · 9 sn
+  yeşil   fatura-duzenle · serbest meslek makbuzu · 8 sn
+  yeşil   fatura-duzenle · makbuz: gerçek kişi, stopajsız · 8 sn
+  yeşil   fatura-duzenle · fiyat farkı · 8 sn
+  yeşil   fatura-duzenle · mal alışı: KDV dönemi, havale + açık · 8 sn
+  yeşil   fatura-duzenle · gider alışı: stopaj, kredi kartı + açık · 8 sn
+  yeşil   fatura-duzenle · verilen çek + senet · 8 sn
+  yeşil   fatura-duzenle · satıştan iade: havaleyle kısmi ödeme · 8 sn
+  yeşil   fatura-duzenle · satıştan iade: müşteri numara vermemiş · 8 sn
+  yeşil   fatura-duzenle · alıştan iade: nakit · 8 sn
+  yeşil   fatura-duzenle · mahsup edilmiş satış · 8 sn
+  yeşil   fatura-duzenle · mahsup edilmiş alış · 8 sn
+  yeşil   fatura-duzenle · şüpheliye alınmış · 8 sn
+  yeşil   fatura-duzenle · Mevcut Borç kartının içinde · 8 sn
+  yeşil   fatura-duzenle · tekrarlanan faturanın şablonu · 8 sn
+  yeşil   fatura-duzenle · aynı gün aynı vadeli iki faturadan ilki, bağsız tahsilat onda · 8 sn
+  yeşil   fatura-duzenle · portföyden ciro: çek formda görünür · 8 sn
+  yeşil   fatura-duzenle · stoğu zaten eksi olan ürün: değişiklik yokken 'Stok Eksiye Düşecek' sorulmaz · 10 sn
+  yeşil   fatura-duzenle · aynı günün Kasa sırası: satırların yürüyen bakiyesi · 7 sn
+  yeşil   fatura-duzenle-sonradan-degisen · çek kartında düzeltilmiş vade, no, banka, keşideci ve not · 8 sn
+  yeşil   fatura-duzenle-sonradan-degisen · eski alış düzenlenince ürünün son alış fiyatı · 8 sn
+  yeşil   fatura-duzenle-sonradan-degisen · carinin adresi değişti: kesilmiş belgenin alıcı bilgisi · 8 sn
+  yeşil   fatura-duzenle-sonradan-degisen · ürünün alış fiyatı değişti: eski satışın maliyeti · 8 sn
+  yeşil   fatura-duzenle-sonradan-degisen · VKN'li carinin adresi değişti: Düzenle alıcı bilgisini cari kartından yeniler, başka bilgi değişmez · 8 sn
+  yeşil   fatura-duzenle-sonradan-degisen · verilen çekin hesabı ve vadesi çek kartında düzeltilmiş · 8 sn
+  yeşil   fatura-duzenle-sonradan-degisen · havalenin hesabı ve satışın POS'u sonradan pasife alınmış · 8 sn
+  yeşil   fatura-duzenle-sonradan-degisen · verilen çekin, senedin ve kredi kartı ödemesinin hesabı sonradan pasife alınmış · 8 sn
+  yeşil   fatura-duzenle-sonradan-degisen · firmanın adresi değişti: kesilmiş belgenin satıcı bilgisi · 8 sn
+  yeşil   fatura-duzenle-sonradan-degisen · tutarı azaltılmış faturada Mevcut Borç kartının kesim kaydı · 13 sn
+  yeşil   fatura-acan-yollar · cari kartındaki fatura satırı · 8 sn
+  yeşil   fatura-acan-yollar · taksit kartındaki fatura bağlantısı · 9 sn
+  yeşil   fatura-acan-yollar · Banka › POS İşlemleri'ndeki fatura bağlantısı · 8 sn
+  yeşil   taslak-kaydet · satış: havale + senet + vade · 9 sn
+  yeşil   taslak-kaydet · taksitli satış · 10 sn
+  yeşil   taslak-kaydet · serbest meslek makbuzu · 10 sn
+  yeşil   taslak-kaydet · gider alışı: KDV dönemi, stopaj, kredi kartı · 10 sn
+  yeşil   taslak-kaydet · satıştan iade · 10 sn
+  yeşil   taslak-kaydet · ileri tarihli · 10 sn
+  yeşil   taslak-kaydet · tekrarlanan faturadan doğmuş · 10 sn
+  yeşil   fatura-ayarlari · bütün alanlar dolu · 6 sn
+  yeşil   fatura-ayarlari · stopaj oranı kesirli (17,5) · 3 sn
+  yeşil   yetkisi-az-kullanici · stoklu açık hesap satışı (Stok, Banka görüntüleme yok) · 8 sn
+  yeşil   yetkisi-az-kullanici · havaleli satış (hesap listesini göremez) · 8 sn
+  yeşil   yetkisi-az-kullanici · POS'lu satış · 9 sn
+  yeşil   yetkisi-az-kullanici · mal alışı: havale + açık · 10 sn
+  yeşil   yetkisi-az-kullanici · gider: kredi kartı + açık · 8 sn
+  yeşil   yetkisi-az-kullanici · satıştan iade: havale · 8 sn
+  yeşil   yetkisi-az-kullanici · yalnız fatura yetkisiyle açık hesap satışı · 7 sn
+  yeşil   yetkisi-az-kullanici · yalnız fatura yetkisiyle havaleli satış: kayıt durur, bilgi değişmez · 4 sn
+  yeşil   yetkisi-az-kullanici · yalnız fatura yetkisiyle kredi kartlı gider: kayıt durur, bilgi değişmez · 4 sn
+  yeşil   yetkisi-az-kullanici · yalnız fatura yetkisiyle çekli satış: kayıt durur, bilgi değişmez · 4 sn
+  yeşil   yetkisi-az-kullanici · yalnız fatura yetkisiyle taksitli satış: kayıt durur, bilgi değişmez · 4 sn
+  yeşil   fatura-duzenle-ebelge · Gönderilecekler'deki e-Arşiv faturası · 8 sn
+  yeşil   fatura-duzenle-ebelge · Gönderilecekler'deki e-SMM · 8 sn
+  yeşil   entegrator-ayarlari · beş sekmesi dolu · 9 sn
+  yeşil   fatura-duzenle-devirli · arşivdeki faturaya satıştan iade · 7 sn
+
+✓ senaryo-dokunmadan-fatura: 523 geçti, 0 kaldı

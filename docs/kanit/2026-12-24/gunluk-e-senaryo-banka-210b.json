@@ -1,0 +1,32 @@
+{
+  "ad": "gunluk-e-senaryo-banka-210b",
+  "komut": "node test/e2e/senaryo-banka-210b.mjs",
+  "commit": "69f55fecb559c4a9667eb074267e1f6c8c4a65bb",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T04:00:19.019Z",
+  "sure_sn": 100,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 90,
+    "gecen": 90,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../kanit/2026-12-24/gunluk-e-senaryo-banka-210b.log",
+  "klasor": "/root/destek-ortam/gunluk/sinama",
+  "ham_cikti_sha256": "139882935591c93566c5a0c81b7d8ec83bbd4e96d5e18fd0a4c2886d61b41b08",
+  "ham_cikti_bayt": 8960
+}

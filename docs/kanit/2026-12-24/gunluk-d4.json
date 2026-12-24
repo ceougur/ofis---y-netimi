@@ -1,0 +1,32 @@
+{
+  "ad": "gunluk-d4",
+  "komut": "node --test --test-concurrency=2 test/mutabakat-213.test.mjs test/mutabakat-cekirdek.test.mjs test/mutabakat-yil-donumu.test.mjs test/mutabakat-araci-uyari-250.test.mjs test/banka-210-mutabakat-araci.test.mjs test/guvenilirlik-221-ariza.test.mjs test/guvenilirlik-221-bulgular.test.mjs test/guvenilirlik-221-goc.test.mjs test/guvenilirlik-221-rastgele.test.mjs test/guvenilirlik-221-tatbikat.test.mjs",
+  "commit": "8c32a3ae02c74e9d78e790a091d473eb9b451b9b",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T05:11:04.403Z",
+  "sure_sn": 160.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 60,
+    "gecen": 60,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../kanit/2026-12-24/gunluk-d4.log",
+  "klasor": "/root/destek-ortam/gunluk/sinama",
+  "ham_cikti_sha256": "b6c59923807177f6a2b3df8f2e4bd88a8a37bf4e5829c75a9e910854c4f0610d",
+  "ham_cikti_bayt": 25638
+}
