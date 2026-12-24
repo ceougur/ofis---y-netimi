@@ -1,0 +1,32 @@
+{
+  "ad": "para-1-son-p40-utc",
+  "komut": "node --test test/devir-gecmis-rastgele-255.test.mjs",
+  "commit": "2bf8999d2ac6e2547012d2a3bf850b36a1b0856f",
+  "dal": "worktree-agent-aafe20be2f3e02f57",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T08:05:46.728Z",
+  "sure_sn": 424.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 8,
+    "gecen": 8,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/para-1/kanit/2026-12-24/para-1-son-p40-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aafe20be2f3e02f57",
+  "ham_cikti_sha256": "66caeb6b62bc9914ed02ac55c6c7b20b1cd49a7ff991d0fdc19a2905ab66db2a",
+  "ham_cikti_bayt": 8834
+}

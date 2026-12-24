@@ -1,0 +1,32 @@
+{
+  "ad": "para-1-mutabakat-1500",
+  "komut": "npm run test:mutabakat -- --islem 1500 --tohum 3 --tohumlar 1",
+  "commit": "b3799f87bc1a5170669ee751928ede5454add3c4",
+  "dal": "worktree-agent-aafe20be2f3e02f57",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T08:30:30.727Z",
+  "sure_sn": 303.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "mutabakat",
+    "toplam": 1,
+    "gecen": 1,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/para-1/kanit/2026-12-24/para-1-mutabakat-1500.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aafe20be2f3e02f57",
+  "ham_cikti_sha256": "76888587adeb0ababd374e3263c8280fb541e8ccbab0911cd9686fcb131a729d",
+  "ham_cikti_bayt": 2922
+}

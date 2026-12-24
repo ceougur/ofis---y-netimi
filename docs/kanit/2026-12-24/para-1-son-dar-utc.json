@@ -1,0 +1,32 @@
+{
+  "ad": "para-1-son-dar-utc",
+  "komut": "node --test test/d1-supheli-sinif-254.test.mjs test/d1-supheli-fatura-devir-254.test.mjs test/d1b-ocak-iadesi-devir-254.test.mjs test/d1-ocak-tahsilati-devir-254.test.mjs test/d2-yenile-durak-254.test.mjs test/d2-yenile-iadeli-fatura-254.test.mjs test/devir-d4a11-yaslandirma.test.mjs test/devir-p4a-yaslandirma-253.test.mjs test/devir-d4a7-yenile-okuyucu.test.mjs test/supheli-kuyruk-defter-250.test.mjs test/supheli-degersiz-hiz-m2t2-251.test.mjs",
+  "commit": "b3799f87bc1a5170669ee751928ede5454add3c4",
+  "dal": "worktree-agent-aafe20be2f3e02f57",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T08:14:43.047Z",
+  "sure_sn": 162.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 214,
+    "gecen": 214,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/para-1/kanit/2026-12-24/para-1-son-dar-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aafe20be2f3e02f57",
+  "ham_cikti_sha256": "f6ded99cfcc850e05cc81d57cf6e81c7c5b17888288adb8d95eba52af7dd3486",
+  "ham_cikti_bayt": 111965
+}

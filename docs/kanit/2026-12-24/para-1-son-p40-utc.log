@@ -1,0 +1,126 @@
+TAP version 13
+# (node:8383) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:8383) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:8383) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:8383) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# P40 tohum 1: 61 cari karşılaştırıldı (adımı ayrışan bilinen sınır: 3, yalnız kartı karşılaştırılmayan: 0); fark adim: 0, a: 0, b: 0, c: 0
+# Subtest: P40 rastgele ikiz, tohum 1: devirli dosya devredilmemiş ikiziyle aynı, ölçüt müşteri kaçırmıyor
+ok 1 - P40 rastgele ikiz, tohum 1: devirli dosya devredilmemiş ikiziyle aynı, ölçüt müşteri kaçırmıyor
+  ---
+  duration_ms: 53561.575264
+  type: 'test'
+  ...
+# (node:8383) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:8383) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:8383) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:8383) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:8383) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:8383) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# P40 tohum 2: 61 cari karşılaştırıldı (adımı ayrışan bilinen sınır: 3, yalnız kartı karşılaştırılmayan: 2); fark adim: 0, a: 0, b: 0, c: 0
+# Subtest: P40 rastgele ikiz, tohum 2: devirli dosya devredilmemiş ikiziyle aynı, ölçüt müşteri kaçırmıyor
+ok 2 - P40 rastgele ikiz, tohum 2: devirli dosya devredilmemiş ikiziyle aynı, ölçüt müşteri kaçırmıyor
+  ---
+  duration_ms: 52759.110579
+  type: 'test'
+  ...
+# (node:8383) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:8383) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:8383) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:8383) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# P40 tohum 3: 63 cari karşılaştırıldı (adımı ayrışan bilinen sınır: 1, yalnız kartı karşılaştırılmayan: 0); fark adim: 0, a: 0, b: 0, c: 0
+# Subtest: P40 rastgele ikiz, tohum 3: devirli dosya devredilmemiş ikiziyle aynı, ölçüt müşteri kaçırmıyor
+ok 3 - P40 rastgele ikiz, tohum 3: devirli dosya devredilmemiş ikiziyle aynı, ölçüt müşteri kaçırmıyor
+  ---
+  duration_ms: 51865.658018
+  type: 'test'
+  ...
+# (node:8383) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:8383) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:8383) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# P40 tohum 4: 64 cari karşılaştırıldı (adımı ayrışan bilinen sınır: 0, yalnız kartı karşılaştırılmayan: 0); fark adim: 0, a: 0, b: 0, c: 0
+# Subtest: P40 rastgele ikiz, tohum 4: devirli dosya devredilmemiş ikiziyle aynı, ölçüt müşteri kaçırmıyor
+ok 4 - P40 rastgele ikiz, tohum 4: devirli dosya devredilmemiş ikiziyle aynı, ölçüt müşteri kaçırmıyor
+  ---
+  duration_ms: 55108.191924
+  type: 'test'
+  ...
+# (node:8383) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:8383) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# P40 tohum 5: 64 cari karşılaştırıldı (adımı ayrışan bilinen sınır: 0, yalnız kartı karşılaştırılmayan: 1); fark adim: 0, a: 0, b: 0, c: 0
+# Subtest: P40 rastgele ikiz, tohum 5: devirli dosya devredilmemiş ikiziyle aynı, ölçüt müşteri kaçırmıyor
+ok 5 - P40 rastgele ikiz, tohum 5: devirli dosya devredilmemiş ikiziyle aynı, ölçüt müşteri kaçırmıyor
+  ---
+  duration_ms: 52220.866189
+  type: 'test'
+  ...
+# (node:8383) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:8383) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:8383) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:8383) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:8383) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# P40 tohum 6: 64 cari karşılaştırıldı (adımı ayrışan bilinen sınır: 0, yalnız kartı karşılaştırılmayan: 6); fark adim: 0, a: 0, b: 0, c: 0
+# Subtest: P40 rastgele ikiz, tohum 6: devirli dosya devredilmemiş ikiziyle aynı, ölçüt müşteri kaçırmıyor
+ok 6 - P40 rastgele ikiz, tohum 6: devirli dosya devredilmemiş ikiziyle aynı, ölçüt müşteri kaçırmıyor
+  ---
+  duration_ms: 55108.557849
+  type: 'test'
+  ...
+# (node:8383) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:8383) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:8383) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:8383) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# P40 tohum 7: 63 cari karşılaştırıldı (adımı ayrışan bilinen sınır: 1, yalnız kartı karşılaştırılmayan: 3); fark adim: 0, a: 0, b: 0, c: 0
+# Subtest: P40 rastgele ikiz, tohum 7: devirli dosya devredilmemiş ikiziyle aynı, ölçüt müşteri kaçırmıyor
+ok 7 - P40 rastgele ikiz, tohum 7: devirli dosya devredilmemiş ikiziyle aynı, ölçüt müşteri kaçırmıyor
+  ---
+  duration_ms: 54929.187978
+  type: 'test'
+  ...
+# (node:8383) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:8383) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# P40 tohum 8: 64 cari karşılaştırıldı (adımı ayrışan bilinen sınır: 0, yalnız kartı karşılaştırılmayan: 3); fark adim: 0, a: 0, b: 0, c: 0
+# Subtest: P40 rastgele ikiz, tohum 8: devirli dosya devredilmemiş ikiziyle aynı, ölçüt müşteri kaçırmıyor
+ok 8 - P40 rastgele ikiz, tohum 8: devirli dosya devredilmemiş ikiziyle aynı, ölçüt müşteri kaçırmıyor
+  ---
+  duration_ms: 48571.862818
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 424549.051498

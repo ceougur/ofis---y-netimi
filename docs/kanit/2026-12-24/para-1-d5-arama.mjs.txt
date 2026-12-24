@@ -1,0 +1,43 @@
+const T = "/home/user/ofis---y-netimi/.claude/worktrees/agent-aafe20be2f3e02f57";
+const [A, M] = [await import(`${T}/server/lib/obligation-queue.mjs`), await import("/root/destek-ortam/para-1/d5/server/lib/obligation-queue.mjs")];
+let s = 255; const R = () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 2 ** 32);
+const int = (a, b) => a + Math.floor(R() * (b - a + 1)); const pick = x => x[int(0, x.length - 1)];
+const day = n => new Date(Date.UTC(2026, 0, n)).toISOString().slice(0, 10);
+const at = n => `${day(Math.floor(n / 100))}T10:${String(n % 60).padStart(2, "0")}:00.000Z`;
+function make() {
+  const ops = []; const n = int(3, 9); const lock = int(20, 60); let d = 5; const cards = []; const inv = [];
+  for (let i = 0; i < n; i++) {
+    d += int(0, 14); const k = R(); const t = int(1, 6) * 50;
+    if (k < 0.2) ops.push({ t: "borc", d, a: t });
+    else if (k < 0.35) { inv.push(i); ops.push({ t: "fat", d, a: t, i }); }
+    else if (k < 0.55) { cards.push(i); ops.push({ t: "kart", d, a: t, i, p: int(1, 3) }); }
+    else if (k < 0.75) ops.push({ t: "in", d, a: t, back: R() < 0.3 ? int(1, 20) : 0 });
+    else if (k < 0.92 && cards.length) ops.push({ t: "taksit", d, a: t, i: pick(cards), item: R() < 0.5 ? int(1, 3) : 0 });
+    else if (inv.length) ops.push({ t: "bag", d, a: t, i: pick(inv) });
+    else ops.push({ t: "in", d, a: t, back: 0 });
+  }
+  return { ops, lock };
+}
+function input({ ops, lock }) {
+  const lines = [], invoices = [], schedules = new Map(), links = new Map();
+  ops.forEach((o, x) => {
+    const base = { date: day(o.d - (o.back || 0)), at: at(o.d * 100 + x), debit: 0, credit: 0 };
+    if (o.t === "borc") lines.push({ ...base, id: `B${x}`, origin: "account", kind: "debt", debit: o.a });
+    if (o.t === "fat") { lines.push({ ...base, id: `F${o.i}`, origin: "invoice", kind: "debt", sourceId: `F${o.i}`, debit: o.a }); invoices.push({ id: `F${o.i}`, kind: "sale", status: "issued", payable: o.a, dueDate: base.date, planId: "", issuedAt: base.at }); }
+    if (o.t === "kart") { lines.push({ ...base, id: `plan:C${o.i}`, origin: "plan", kind: "plan", planId: `C${o.i}`, covers: true, coverTotal: o.a, coverGross: o.a }); schedules.set(`C${o.i}`, Array.from({ length: o.p }, (_, j) => ({ id: `C${o.i}-${j + 1}`, seq: j + 1, dueDate: day(o.d + 20 * (j + 1)), amount: j < o.p - 1 ? Math.floor(o.a / o.p) : o.a - Math.floor(o.a / o.p) * (o.p - 1) }))); }
+    if (o.t === "in" || o.t === "bag") { lines.push({ ...base, id: `P${x}`, origin: "account", kind: "in", credit: o.a }); if (o.t === "bag" && ops.some(q => q.t === "fat" && q.i === o.i)) links.set(`P${x}`, { invoiceId: `F${o.i}` }); }
+    if (o.t === "taksit" && ops.some(q => q.t === "kart" && q.i === o.i)) lines.push({ ...base, id: `plan-entry:T${x}`, origin: "plan", kind: "plan-in", planId: `C${o.i}`, itemId: o.item ? `C${o.i}-${o.item}` : "", credit: o.a });
+  });
+  return { lines, invoices, schedules, links: new Map([...links].map(([k, v]) => [k, v.invoiceId])), today: day(120), lockAt: A.lockAtOf([{ at: at(lock * 100), value: day(lock - 5) }]) };
+}
+const see = r => JSON.stringify([r.items.filter(i => i.side === "receivable").map(i => [i.key, i.remaining, i.vade]), r.items.filter(i => i.side !== "receivable").reduce((s, i) => s + i.remaining, 0), [...r.installments].map(([p, m]) => [p, [...m].map(([k, v]) => [k, v.remaining])]), [...r.invoiceNet].map(([k, v]) => [k, v.remaining])]);
+const fark = c => { try { const a = see(A.buildObligations(input(c))), b = see(M.buildObligations(input(c))); return a === b ? null : [a, b]; } catch (e) { return hata(e); } };
+let hataSay = 0; const hata = e => { if (!hataSay++) console.log(e.stack.slice(0, 500)); return null; };
+let kilitli = 0, best = null, farkli = 0;
+for (let n = 0; n < 20000; n++) {
+  let c = make(); const r = fark(c); if (!r) continue; farkli++;
+  for (let again = true; again;) { again = false; for (let i = 0; i < c.ops.length; i++) { const k = { ...c, ops: c.ops.filter((_, j) => j !== i) }; if (fark(k)) { c = k; again = true; break; } } }
+  if (!best || c.ops.length < best.ops.length) best = c;
+}
+for (let n = 0; n < 300; n++) if (A.buildObligations(input(make())).prepaidPasses) kilitli++;
+console.log({ farkli, hataSay, kilitli }); if (best) console.log(JSON.stringify(best), "\n", fark(best).join("\n "));

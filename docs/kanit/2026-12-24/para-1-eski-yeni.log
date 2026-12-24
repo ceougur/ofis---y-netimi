@@ -1,0 +1,1373 @@
+TAP version 13
+# (node:13991) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13991) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 para-1 — borç sırası devredilmemiş ikizle aynı
+    # Subtest: (P01) devredilmemiş: üçüncü taksite yazılmış tahsilat
+    ok 1 - (P01) devredilmemiş: üçüncü taksite yazılmış tahsilat
+      ---
+      duration_ms: 2.945548
+      type: 'test'
+      ...
+    # Subtest: (P02) devredilmemiş: P01 + 10.01 birinci taksite 300
+    ok 2 - (P02) devredilmemiş: P01 + 10.01 birinci taksite 300
+      ---
+      duration_ms: 0.257343
+      type: 'test'
+      ...
+    # Subtest: (P03) devredilmemiş: taksite kısmi tahsilat, birinciye tahsilat, Taksit İadesi
+    ok 3 - (P03) devredilmemiş: taksite kısmi tahsilat, birinciye tahsilat, Taksit İadesi
+      ---
+      duration_ms: 0.115024
+      type: 'test'
+      ...
+    # Subtest: (P04) devredilmemiş: bağsız tahsilat, ikinciye tahsilat, Taksit İadesi
+    ok 4 - (P04) devredilmemiş: bağsız tahsilat, ikinciye tahsilat, Taksit İadesi
+      ---
+      duration_ms: 0.404511
+      type: 'test'
+      ...
+    # Subtest: (P05) devredilmemiş: bağsız tahsilat, kart yeni yılda ileri dağıtılır
+    ok 5 - (P05) devredilmemiş: bağsız tahsilat, kart yeni yılda ileri dağıtılır
+      ---
+      duration_ms: 0.51778
+      type: 'test'
+      ...
+    # Subtest: (P06) devredilmemiş: üç kart, ilk kart ileri dağıtılır
+    ok 6 - (P06) devredilmemiş: üç kart, ilk kart ileri dağıtılır
+      ---
+      duration_ms: 0.144674
+      type: 'test'
+      ...
+    # Subtest: (P07) devredilmemiş: aynı günün üç borcu, şüpheli, bağsız tahsilat
+    ok 7 - (P07) devredilmemiş: aynı günün üç borcu, şüpheli, bağsız tahsilat
+      ---
+      duration_ms: 0.157847
+      type: 'test'
+      ...
+    # Subtest: (P08) devredilmemiş: şüpheli, kart ileri dağıtılır
+    ok 8 - (P08) devredilmemiş: şüpheli, kart ileri dağıtılır
+      ---
+      duration_ms: 0.1583
+      type: 'test'
+      ...
+    # Subtest: (P10) devredilmemiş: iki kart, bağsız tahsilat, ikinci kart ileri, karttan tahsilat
+    ok 9 - (P10) devredilmemiş: iki kart, bağsız tahsilat, ikinci kart ileri, karttan tahsilat
+      ---
+      duration_ms: 0.350749
+      type: 'test'
+      ...
+    # Subtest: (P12) devredilmemiş: üçüncü taksite tahsilat, şüpheli konur ve yeni yılda çıkarılır
+    ok 10 - (P12) devredilmemiş: üçüncü taksite tahsilat, şüpheli konur ve yeni yılda çıkarılır
+      ---
+      duration_ms: 0.270867
+      type: 'test'
+      ...
+    # Subtest: (P13) devredilmemiş: kapanmış fatura, devirden önce yazılmış bağlı tahsilat, ikinci taksite tahsilat
+    ok 11 - (P13) devredilmemiş: kapanmış fatura, devirden önce yazılmış bağlı tahsilat, ikinci taksite tahsilat
+      ---
+      duration_ms: 0.102913
+      type: 'test'
+      ...
+    # Subtest: (P16) devredilmemiş: taksitli fatura, ikinci taksite tahsilat, satıştan iade
+    ok 12 - (P16) devredilmemiş: taksitli fatura, ikinci taksite tahsilat, satıştan iade
+      ---
+      duration_ms: 0.088503
+      type: 'test'
+      ...
+    # Subtest: (P17) devredilmemiş: iki fatura, iki şüpheli kayıt, bağsız tahsilat (gerileme)
+    ok 13 - (P17) devredilmemiş: iki fatura, iki şüpheli kayıt, bağsız tahsilat (gerileme)
+      ---
+      duration_ms: 0.07602
+      type: 'test'
+      ...
+    # Subtest: (P18) devredilmemiş: kapanmış faturaya yeni yılda iade (gerileme)
+    ok 14 - (P18) devredilmemiş: kapanmış faturaya yeni yılda iade (gerileme)
+      ---
+      duration_ms: 0.103693
+      type: 'test'
+      ...
+    # Subtest: (P21) devredilmemiş: devirden önce yazılmış bağlı tahsilat, sonra iade (gerileme)
+    ok 15 - (P21) devredilmemiş: devirden önce yazılmış bağlı tahsilat, sonra iade (gerileme)
+      ---
+      duration_ms: 0.157181
+      type: 'test'
+      ...
+    # Subtest: (P22) devredilmemiş: faturasız borcun yaşı (gerileme)
+    ok 16 - (P22) devredilmemiş: faturasız borcun yaşı (gerileme)
+      ---
+      duration_ms: 0.101181
+      type: 'test'
+      ...
+    # Subtest: (P30) devredilmemiş: alınmış çek yeni yılda karşılıksız (S11: kilitli Aralık'ın kapanışı değişmez)
+    ok 17 - (P30) devredilmemiş: alınmış çek yeni yılda karşılıksız (S11: kilitli Aralık'ın kapanışı değişmez)
+      ---
+      duration_ms: 0.076383
+      type: 'test'
+      ...
+    # Subtest: (P47) devredilmemiş: Mevcut Borç kartının günü kapsadığı borçtan eski
+    ok 18 - (P47) devredilmemiş: Mevcut Borç kartının günü kapsadığı borçtan eski
+      ---
+      duration_ms: 0.066071
+      type: 'test'
+      ...
+    # Subtest: (P38) devredilmemiş: başka olay yok: geçmiş okunmaz
+    ok 19 - (P38) devredilmemiş: başka olay yok: geçmiş okunmaz
+      ---
+      duration_ms: 0.0703
+      type: 'test'
+      ...
+    # Subtest: (P01) devirli: üçüncü taksite yazılmış tahsilat
+    not ok 20 - (P01) devirli: üçüncü taksite yazılmış tahsilat
+      ---
+      duration_ms: 1.420519
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:67:7'
+      failureType: 'testCodeFailure'
+      error: |-
+        Gecikmiş 20.01 / 20.02 · kart (yanlış kod: 0/0 · 0,300,300)
+        + actual - expected
+        
+          [
+            0,
+        +   0,
+        +   '0,300,300'
+        -   300,
+        -   '300,300,0'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 0
+        1: 300
+        2: '300,300,0'
+      actual:
+        0: 0
+        1: 0
+        2: '0,300,300'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:72:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (P02) devirli: P01 + 10.01 birinci taksite 300
+    not ok 21 - (P02) devirli: P01 + 10.01 birinci taksite 300
+      ---
+      duration_ms: 0.784062
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:67:7'
+      failureType: 'testCodeFailure'
+      error: |-
+        bütün adımlar kabul edildi
+        + actual - expected
+        
+        + [
+        +   '2027-01-10: kart /entries: 409 {"ok":false,"error":"Seçilen 1. taksit ödendi (kalan 0,00 TL); tahsilatı açık bir taksite ya da \\"En Eski Açık Taksite (önerilen)\\" seçeneğiyle yazın.","code":"installment-paid","planId":"plan-449bfce5-6cc0-46a4-b956-58f29b791fe6","itemId":"'
+        + ]
+        - []
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual:
+        0: '2027-01-10: kart /entries: 409 {"ok":false,"error":"Seçilen 1. taksit ödendi (kalan 0,00 TL); tahsilatı açık bir taksite ya da \\"En Eski Açık Taksite (önerilen)\\" seçeneğiyle yazın.","code":"installment-paid","planId":"plan-449bfce5-6cc0-46a4-b956-58f29b791fe6","itemId":"'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:69:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (P03) devirli: taksite kısmi tahsilat, birinciye tahsilat, Taksit İadesi
+    not ok 22 - (P03) devirli: taksite kısmi tahsilat, birinciye tahsilat, Taksit İadesi
+      ---
+      duration_ms: 0.537464
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:67:7'
+      failureType: 'testCodeFailure'
+      error: |-
+        Gecikmiş 20.01 / 20.02 · kart (yanlış kod: 0/200 · 0,200,300)
+        + actual - expected
+        
+          [
+            0,
+        +   200,
+        +   '0,200,300'
+        -   300,
+        -   '0,300,200'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 0
+        1: 300
+        2: '0,300,200'
+      actual:
+        0: 0
+        1: 200
+        2: '0,200,300'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:72:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (P04) devirli: bağsız tahsilat, ikinciye tahsilat, Taksit İadesi
+    not ok 23 - (P04) devirli: bağsız tahsilat, ikinciye tahsilat, Taksit İadesi
+      ---
+      duration_ms: 0.290029
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:67:7'
+      failureType: 'testCodeFailure'
+      error: |-
+        Gecikmiş 20.01 / 20.02 · kart (yanlış kod: 100/100 · 100,0,300)
+        + actual - expected
+        
+          [
+        -   0,
+            100,
+        +   100,
+        +   '100,0,300'
+        -   '0,100,300'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 0
+        1: 100
+        2: '0,100,300'
+      actual:
+        0: 100
+        1: 100
+        2: '100,0,300'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:72:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (P05) devirli: bağsız tahsilat, kart yeni yılda ileri dağıtılır
+    not ok 24 - (P05) devirli: bağsız tahsilat, kart yeni yılda ileri dağıtılır
+      ---
+      duration_ms: 0.452937
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:67:7'
+      failureType: 'testCodeFailure'
+      error: |-
+        Gecikmiş 20.01 / 20.02 · kart (yanlış kod: 200/200 · 0)
+        + actual - expected
+        
+          [
+        +   200,
+        +   200,
+        +   '0'
+        -   0,
+        -   0,
+        -   '200'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 0
+        1: 0
+        2: '200'
+      actual:
+        0: 200
+        1: 200
+        2: '0'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:72:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (P06) devirli: üç kart, ilk kart ileri dağıtılır
+    not ok 25 - (P06) devirli: üç kart, ilk kart ileri dağıtılır
+      ---
+      duration_ms: 0.171602
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:67:7'
+      failureType: 'testCodeFailure'
+      error: |-
+        Gecikmiş 20.01 / 20.02 · kart (yanlış kod: 400/550 · 0 / 150 / 400)
+        + actual - expected
+        
+          [
+            400,
+        +   550,
+        +   '0 / 150 / 400'
+        -   400,
+        -   '150 / 0 / 400'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 400
+        1: 400
+        2: '150 / 0 / 400'
+      actual:
+        0: 400
+        1: 550
+        2: '0 / 150 / 400'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:72:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (P07) devirli: aynı günün üç borcu, şüpheli, bağsız tahsilat
+    ok 26 - (P07) devirli: aynı günün üç borcu, şüpheli, bağsız tahsilat
+      ---
+      duration_ms: 0.096825
+      type: 'test'
+      ...
+    # Subtest: (P08) devirli: şüpheli, kart ileri dağıtılır
+    ok 27 - (P08) devirli: şüpheli, kart ileri dağıtılır
+      ---
+      duration_ms: 0.055696
+      type: 'test'
+      ...
+    # Subtest: (P10) devirli: iki kart, bağsız tahsilat, ikinci kart ileri, karttan tahsilat
+    not ok 28 - (P10) devirli: iki kart, bağsız tahsilat, ikinci kart ileri, karttan tahsilat
+      ---
+      duration_ms: 0.15765
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:67:7'
+      failureType: 'testCodeFailure'
+      error: |-
+        Gecikmiş 20.01 / 20.02 · kart (yanlış kod: 100/100 · 0 / 0)
+        + actual - expected
+        
+          [
+        +   100,
+        +   100,
+        +   '0 / 0'
+        -   50,
+        -   50,
+        -   '0 / 50'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 50
+        1: 50
+        2: '0 / 50'
+      actual:
+        0: 100
+        1: 100
+        2: '0 / 0'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:72:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (P12) devirli: üçüncü taksite tahsilat, şüpheli konur ve yeni yılda çıkarılır
+    not ok 29 - (P12) devirli: üçüncü taksite tahsilat, şüpheli konur ve yeni yılda çıkarılır
+      ---
+      duration_ms: 0.294136
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:67:7'
+      failureType: 'testCodeFailure'
+      error: |-
+        Gecikmiş 20.01 / 20.02 · kart (yanlış kod: 0/300 · 0,300,300)
+        + actual - expected
+        
+          [
+        +   0,
+            300,
+        +   '0,300,300'
+        -   600,
+        -   '300,300,0'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 300
+        1: 600
+        2: '300,300,0'
+      actual:
+        0: 0
+        1: 300
+        2: '0,300,300'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:72:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (P13) devirli: kapanmış fatura, devirden önce yazılmış bağlı tahsilat, ikinci taksite tahsilat
+    not ok 30 - (P13) devirli: kapanmış fatura, devirden önce yazılmış bağlı tahsilat, ikinci taksite tahsilat
+      ---
+      duration_ms: 0.206985
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:67:7'
+      failureType: 'testCodeFailure'
+      error: |-
+        Gecikmiş 20.01 / 20.02 · kart (yanlış kod: 50/150 · 0,100,100)
+        + actual - expected
+        
+          [
+        +   50,
+            150,
+        +   '0,100,100'
+        -   150,
+        -   '100,0,100'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 150
+        1: 150
+        2: '100,0,100'
+      actual:
+        0: 50
+        1: 150
+        2: '0,100,100'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:72:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (P16) devirli: taksitli fatura, ikinci taksite tahsilat, satıştan iade
+    ok 31 - (P16) devirli: taksitli fatura, ikinci taksite tahsilat, satıştan iade
+      ---
+      duration_ms: 0.073254
+      type: 'test'
+      ...
+    # Subtest: (P17) devirli: iki fatura, iki şüpheli kayıt, bağsız tahsilat (gerileme)
+    ok 32 - (P17) devirli: iki fatura, iki şüpheli kayıt, bağsız tahsilat (gerileme)
+      ---
+      duration_ms: 0.051763
+      type: 'test'
+      ...
+    # Subtest: (P18) devirli: kapanmış faturaya yeni yılda iade (gerileme)
+    ok 33 - (P18) devirli: kapanmış faturaya yeni yılda iade (gerileme)
+      ---
+      duration_ms: 0.054099
+      type: 'test'
+      ...
+    # Subtest: (P21) devirli: devirden önce yazılmış bağlı tahsilat, sonra iade (gerileme)
+    ok 34 - (P21) devirli: devirden önce yazılmış bağlı tahsilat, sonra iade (gerileme)
+      ---
+      duration_ms: 0.059174
+      type: 'test'
+      ...
+    # Subtest: (P22) devirli: faturasız borcun yaşı (gerileme)
+    ok 35 - (P22) devirli: faturasız borcun yaşı (gerileme)
+      ---
+      duration_ms: 0.077248
+      type: 'test'
+      ...
+    # Subtest: (P30) devirli: alınmış çek yeni yılda karşılıksız (S11: kilitli Aralık'ın kapanışı değişmez)
+    ok 36 - (P30) devirli: alınmış çek yeni yılda karşılıksız (S11: kilitli Aralık'ın kapanışı değişmez)
+      ---
+      duration_ms: 0.054486
+      type: 'test'
+      ...
+    # Subtest: (P47) devirli: Mevcut Borç kartının günü kapsadığı borçtan eski
+    not ok 37 - (P47) devirli: Mevcut Borç kartının günü kapsadığı borçtan eski
+      ---
+      duration_ms: 0.212699
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:67:7'
+      failureType: 'testCodeFailure'
+      error: |-
+        Gecikmiş 20.01 / 20.02 · kart (yanlış kod: 90/180)
+        + actual - expected
+        
+          [
+        +   90,
+        -   30,
+            180,
+            '150,150'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 30
+        1: 180
+        2: '150,150'
+      actual:
+        0: 90
+        1: 180
+        2: '150,150'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:72:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (P38) devirli: başka olay yok: geçmiş okunmaz
+    not ok 38 - (P38) devirli: başka olay yok: geçmiş okunmaz
+      ---
+      duration_ms: 0.145795
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:67:7'
+      failureType: 'testCodeFailure'
+      error: |-
+        Gecikmiş 20.01 / 20.02 · kart (yanlış kod: işaret +)
+        + actual - expected
+        
+          [
+            0,
+        +   0,
+        +   '0,300,300'
+        -   300,
+        -   '300,300,0'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 0
+        1: 300
+        2: '300,300,0'
+      actual:
+        0: 0
+        1: 0
+        2: '0,300,300'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:72:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: kart penceresi: satırın tahsilat düğmesi ve önerilen taksit devredilmemiş dosyadaki taksitte (P01: 1. taksit; yanlış kod 2.)
+    not ok 39 - kart penceresi: satırın tahsilat düğmesi ve önerilen taksit devredilmemiş dosyadaki taksitte (P01: 1. taksit; yanlış kod 2.)
+      ---
+      duration_ms: 0.336432
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:80:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   '0,300,300 · 2027-03-01'
+        -   '300,300,0 · 2027-02-01'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: '300,300,0 · 2027-02-01'
+      actual:
+        0: '0,300,300 · 2027-03-01'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:81:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (P38) işaret '-': başka olayı olmayan caride geçmiş okunmaz; her carinin TEK geçmiş satırı vardır
+    not ok 40 - (P38) işaret '-': başka olayı olmayan caride geçmiş okunmaz; her carinin TEK geçmiş satırı vardır
+      ---
+      duration_ms: 0.923533
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:84:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        undefined !== '-1'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: '-1'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:86:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..40
+not ok 1 - 2.5.5 para-1 — borç sırası devredilmemiş ikizle aynı
+  ---
+  duration_ms: 9621.582257
+  type: 'suite'
+  location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:53:1'
+  failureType: 'subtestsFailed'
+  error: '13 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:13991) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13991) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13991) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 para-1 — (P23) bütün listeler aynı gecikmişi gösterir
+    # Subtest: (P23 P05) devredilmemiş
+    ok 1 - (P23 P05) devredilmemiş
+      ---
+      duration_ms: 0.657316
+      type: 'test'
+      ...
+    # Subtest: (P23 P06) devredilmemiş
+    ok 2 - (P23 P06) devredilmemiş
+      ---
+      duration_ms: 0.084012
+      type: 'test'
+      ...
+    # Subtest: (P23 P10) devredilmemiş
+    ok 3 - (P23 P10) devredilmemiş
+      ---
+      duration_ms: 0.140332
+      type: 'test'
+      ...
+    # Subtest: (P23 SATIRSIZF) devredilmemiş
+    ok 4 - (P23 SATIRSIZF) devredilmemiş
+      ---
+      duration_ms: 0.076538
+      type: 'test'
+      ...
+    # Subtest: (P23 SATIRSIZB) devredilmemiş
+    ok 5 - (P23 SATIRSIZB) devredilmemiş
+      ---
+      duration_ms: 0.080181
+      type: 'test'
+      ...
+    # Subtest: (P23 P05) devirli
+    not ok 6 - (P23 P05) devirli
+      ---
+      duration_ms: 1.876269
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:122:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        cari kartı = Cari Listesi = Vade Takip
+        + actual - expected
+        
+          [
+        +   20000,
+        +   20000,
+        +   20000
+        -   0,
+        -   0,
+        -   0
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 0
+        1: 0
+        2: 0
+      actual:
+        0: 20000
+        1: 20000
+        2: 20000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:125:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (P23 P06) devirli
+    not ok 7 - (P23 P06) devirli
+      ---
+      duration_ms: 0.264294
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:122:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        cari kartı = Cari Listesi = Vade Takip
+        + actual - expected
+        
+          [
+        +   55000,
+        +   55000,
+        +   55000
+        -   40000,
+        -   40000,
+        -   40000
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 40000
+        1: 40000
+        2: 40000
+      actual:
+        0: 55000
+        1: 55000
+        2: 55000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:125:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (P23 P10) devirli
+    not ok 8 - (P23 P10) devirli
+      ---
+      duration_ms: 0.173163
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:122:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        cari kartı = Cari Listesi = Vade Takip
+        + actual - expected
+        
+          [
+        +   10000,
+        +   10000,
+        +   10000
+        -   5000,
+        -   5000,
+        -   5000
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 5000
+        1: 5000
+        2: 5000
+      actual:
+        0: 10000
+        1: 10000
+        2: 10000
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:125:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (P23 SATIRSIZF) devirli
+    not ok 9 - (P23 SATIRSIZF) devirli
+      ---
+      duration_ms: 0.117405
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:122:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        takvim (kart kalemleri cari adı taşımaz: ikiziyle karşılaştırılır)
+        
+        0 !== 30000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 30000
+      actual: 0
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:126:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (P23 SATIRSIZB) devirli
+    not ok 10 - (P23 SATIRSIZB) devirli
+      ---
+      duration_ms: 1.013657
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:122:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        takvim (kart kalemleri cari adı taşımaz: ikiziyle karşılaştırılır)
+        
+        0 !== 30000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 30000
+      actual: 0
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:126:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (P23) satırı olmayan kalem cari kartında 0,00 TL satırıyla ve Kalan'ıyla görünür, düzeltilemez; Kapatılacak Fatura'da seçilemez
+    not ok 11 - (P23) satırı olmayan kalem cari kartında 0,00 TL satırıyla ve Kalan'ıyla görünür, düzeltilemez; Kapatılacak Fatura'da seçilemez
+      ---
+      duration_ms: 0.357035
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:133:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        [["Devir — Borç Toplamı","",600,600,false],["Devir — Alacak Toplamı","",300,300,false]]
+        
+        0 !== 1
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 1
+      actual: 0
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:136:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..11
+not ok 2 - 2.5.5 para-1 — (P23) bütün listeler aynı gecikmişi gösterir
+  ---
+  duration_ms: 5292.868743
+  type: 'suite'
+  location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:101:1'
+  failureType: 'subtestsFailed'
+  error: '6 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:13991) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 para-1 — geçmişin dosyası
+    # Subtest: (P26) 'Yalnız Bakiye' devrinde geçmiş yazılmaz
+    ok 1 - (P26) 'Yalnız Bakiye' devrinde geçmiş yazılmaz
+      ---
+      duration_ms: 2273.488481
+      type: 'test'
+      ...
+# (node:13991) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (P29) Devri Yenile iki kez: sayılar aynı, cari başına TEK satır, satır yeni çalışmanın
+    not ok 2 - (P29) Devri Yenile iki kez: sayılar aynı, cari başına TEK satır, satır yeni çalışmanın
+      ---
+      duration_ms: 1936.455328
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:154:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'run')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        devirdenSonra (file:///root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:160:30)
+        kos (file:///root/destek-ortam/para-1/eski/test/fixtures/ikiz-255-ortak.mjs:166:32)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:156:15)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:13991) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (P31) devir yazımın ortasında kesilirse canlı dosyada geçmiş yok, sayılar değişmez
+    ok 3 - (P31) devir yazımın ortasında kesilirse canlı dosyada geçmiş yok, sayılar değişmez
+      ---
+      duration_ms: 2008.168772
+      type: 'test'
+      ...
+    # Subtest: (P32) okunamayan geçmiş: sessizce eski sayıya dönülmez, cari adıyla hata
+    not ok 4 - (P32) okunamayan geçmiş: sessizce eski sayıya dönülmez, cari adıyla hata
+      ---
+      duration_ms: 1986.432405
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:197:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+        +     200,
+        +     undefined,
+        +     undefined
+        -     500,
+        -     'devir-history-unreadable',
+        -     "Carinin devir geçmişi okunamadı (cari “Cari P01”). Yönetim › Yıl Sonu Devri'nden Devri Yenile'yi çalıştırın; sürerse destek ekibine yazın."
+            ],
+            [
+        +     200,
+        +     undefined,
+        +     undefined
+        -     500,
+        -     'devir-history-unreadable',
+        -     "Carinin devir geçmişi okunamadı (cari “Cari P01”). Yönetim › Yıl Sonu Devri'nden Devri Yenile'yi çalıştırın; sürerse destek ekibine yazın."
+            ],
+            [
+        +     200,
+        +     undefined,
+        +     undefined
+        -     500,
+        -     'devir-history-unreadable',
+        -     "Carinin devir geçmişi okunamadı (cari “Cari P01”). Yönetim › Yıl Sonu Devri'nden Devri Yenile'yi çalıştırın; sürerse destek ekibine yazın."
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 500
+          1: 'devir-history-unreadable'
+          2: "Carinin devir geçmişi okunamadı (cari “Cari P01”). Yönetim › Yıl Sonu Devri'nden Devri Yenile'yi çalıştırın; sürerse destek ekibine yazın."
+        1: <Circular>
+        2: <Circular>
+      actual:
+        0:
+          0: 200
+        1:
+          0: 200
+        2:
+          0: 200
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:212:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..4
+not ok 3 - 2.5.5 para-1 — geçmişin dosyası
+  ---
+  duration_ms: 8205.428519
+  type: 'suite'
+  location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:147:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:13991) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 para-1 — kilidin kestiği bağlı tahsilat (S-255-7)
+    # Subtest: (P24) önce tahsilat, sonra kilit
+    not ok 1 - (P24) önce tahsilat, sonra kilit
+      ---
+      duration_ms: 1364.36522
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:235:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        devredilmemiş 2027-01-20: mutabakat bozuk [{"code":"doubtful:balance","name":"Şüpheli Alacak — Carinin Normal Alacağı Eksi Değil (120 = kart − açık şüpheli ≥ 0)","ok":false,"count":1,"sample":["Cari X: 120 = -200.00 (açık şüpheli 500.00; geriye tarihli tahsilat/alacak kaydın tarihinden önce)"],"figures":[{"party":"account-0e0cf0f1-86a1-4ce6-aca8-e370d315adf9","balanceMinor":30000,"openMinor":50000}]}]
+        
+        false !== true
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: 'strictEqual'
+      stack: |-
+        Object.mutabakat (file:///root/destek-ortam/para-1/eski/test/fixtures/para-254-ortak.mjs:107:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async kos (file:///root/destek-ortam/para-1/eski/test/fixtures/ikiz-255-ortak.mjs:172:24)
+        async TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:236:17)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:13991) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13991) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (P24) önce kilit, sonra tahsilat
+    not ok 2 - (P24) önce kilit, sonra tahsilat
+      ---
+      duration_ms: 1309.749688
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:235:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        faturaya bağlı 800: {"ok":false,"error":"Normal cari hesaba işlenecek kısım (200,00 TL; 800,00 TL tahsilatın 600,00 TL'si faturanın şüpheli alacaktaki payından düşüyor) carinin şüpheli dışı borç bakiyesini (0,00 TL) aşıyor; fazlası şüpheli alacaktan düşmek zorunda. Tutarı 600,00 TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın.","code":"doubtful-normal-exceeds","field":"amount","roomMinor":0,"openMinor":110000,
+        
+        409 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 409
+      operator: 'strictEqual'
+      stack: |-
+        file:///root/destek-ortam/para-1/eski/test/fixtures/ikiz-255-ortak.mjs:71:10
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async kosAdim (file:///root/destek-ortam/para-1/eski/test/fixtures/ikiz-255-ortak.mjs:156:148)
+        async kos (file:///root/destek-ortam/para-1/eski/test/fixtures/ikiz-255-ortak.mjs:169:7)
+        async TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:236:17)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (P24) kilitsiz
+    ok 3 - (P24) kilitsiz
+      ---
+      duration_ms: 1033.669359
+      type: 'test'
+      ...
+# (node:13991) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (P25) 300, önce tahsilat, sonra kilit
+    ok 4 - (P25) 300, önce tahsilat, sonra kilit
+      ---
+      duration_ms: 1467.970168
+      type: 'test'
+      ...
+# (node:13991) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (P25) 800, önce tahsilat, sonra kilit
+    not ok 5 - (P25) 800, önce tahsilat, sonra kilit
+      ---
+      duration_ms: 1544.920585
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:235:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        devredilmemiş 2027-01-20: mutabakat bozuk [{"code":"doubtful:balance","name":"Şüpheli Alacak — Carinin Normal Alacağı Eksi Değil (120 = kart − açık şüpheli ≥ 0)","ok":false,"count":1,"sample":["Cari X: 120 = -200.00 (açık şüpheli 500.00; geriye tarihli tahsilat/alacak kaydın tarihinden önce)"],"figures":[{"party":"account-7c11ea6e-e1a3-49f5-8f18-0d75fdcd4b6c","balanceMinor":30000,"openMinor":50000}]}]
+        
+        false !== true
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: 'strictEqual'
+      stack: |-
+        Object.mutabakat (file:///root/destek-ortam/para-1/eski/test/fixtures/para-254-ortak.mjs:107:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async kos (file:///root/destek-ortam/para-1/eski/test/fixtures/ikiz-255-ortak.mjs:172:24)
+        async TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:236:17)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:13991) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (P25) 800, devredilir, tahsilat devirden ÖNCE
+    not ok 6 - (P25) 800, devredilir, tahsilat devirden ÖNCE
+      ---
+      duration_ms: 1978.264612
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:235:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        devir 2026-12-31: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın cari, açılış, KDV ya da gelir / gider bakiyeleri devir yapılmamış hâliyle tutmadı ve yeni yılın Mutabakat Testi kırmızı çıktı. İlk 3 fark: Yeni yılda 120 Alıcılar (Müşteri Carileri) — “Cari X” carisi: beklenen 0,00 TL, bulunan alacak yönünde 200,00 TL; Yeni yılda 128 Şüpheli Ticari Alacaklar — “Cari X” carisi: beklenen borç yönünde 300,00 TL, bulunan borç yönünde 500,00 TL; Yeni yılda Mutabakat Testi'nin “Şüpheli Alacak — Carinin Normal Alacağı Eksi Değil (120 = kart − açık şüpheli ≥ 0)” maddesi 1 kayıtta tutmadı.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında 
+        
+        'stopped' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'stopped'
+      operator: 'strictEqual'
+      stack: |-
+        devret (file:///root/destek-ortam/para-1/eski/test/fixtures/ikiz-255-ortak.mjs:94:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async kos (file:///root/destek-ortam/para-1/eski/test/fixtures/ikiz-255-ortak.mjs:164:11)
+        async TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:236:17)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (P25) 800, devredilir, tahsilat devirden SONRA
+    not ok 7 - (P25) 800, devredilir, tahsilat devirden SONRA
+      ---
+      duration_ms: 1938.219236
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:235:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        faturaya bağlı 800: {"ok":false,"error":"Normal cari hesaba işlenecek tahsilat (800,00 TL) carinin şüpheli dışı borç bakiyesini (600,00 TL) aşıyor; fazlası şüpheli alacaktan düşmek zorunda. Tutarı 600,00 TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın.","code":"doubtful-normal-exceeds","field":"amount","roomMinor":60000,"openMinor":50000,"normalMinor":80000,"shareMinor":0}
+        
+        409 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 409
+      operator: 'strictEqual'
+      stack: |-
+        file:///root/destek-ortam/para-1/eski/test/fixtures/ikiz-255-ortak.mjs:71:10
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async kosAdim (file:///root/destek-ortam/para-1/eski/test/fixtures/ikiz-255-ortak.mjs:156:148)
+        async kos (file:///root/destek-ortam/para-1/eski/test/fixtures/ikiz-255-ortak.mjs:169:7)
+        async TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:236:17)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:13991) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (P25b) kilitle ilgisi olmayan fazla reddedilir (kilitli)
+    ok 8 - (P25b) kilitle ilgisi olmayan fazla reddedilir (kilitli)
+      ---
+      duration_ms: 1386.916508
+      type: 'test'
+      ...
+    # Subtest: (P25b) kilitle ilgisi olmayan fazla reddedilir (kilitsiz)
+    ok 9 - (P25b) kilitle ilgisi olmayan fazla reddedilir (kilitsiz)
+      ---
+      duration_ms: 891.511541
+      type: 'test'
+      ...
+    1..9
+not ok 4 - 2.5.5 para-1 — kilidin kestiği bağlı tahsilat (S-255-7)
+  ---
+  duration_ms: 12916.860161
+  type: 'suite'
+  location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:217:1'
+  failureType: 'subtestsFailed'
+  error: '5 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:13991) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13991) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 para-1 — v2.5.4 ile devredilmiş dosya
+    # Subtest: (P27, P28) listeler o sürümdekiyle aynı, yalnız P48 ve P49 düzelir; 120, 128 ve Mutabakat aynı, uyarı yok; Devri Yenile'den sonra hepsi ikizi gibi
+    not ok 1 - (P27, P28) listeler o sürümdekiyle aynı, yalnız P48 ve P49 düzelir; 120, 128 ve Mutabakat aynı, uyarı yok; Devri Yenile'den sonra hepsi ikizi gibi
+      ---
+      duration_ms: 5583.171619
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:310:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        P48 düzelir
+        
+        50 !== 150
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 150
+      actual: 50
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:321:47)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:13991) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13991) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: (P27, ikinci dosya) P49b: 128 300 → 250, 120 100 → 150; kilitli Ocak'ta 50,00 TL'lik uyarı
+    not ok 2 - (P27, ikinci dosya) P49b: 128 300 → 250, 120 100 → 150; kilitli Ocak'ta 50,00 TL'lik uyarı
+      ---
+      duration_ms: 5284.769901
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:335:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+              10000,
+              30000
+            ],
+            [
+        +     10000,
+        +     30000
+        -     15000,
+        -     25000
+            ],
+            []
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 10000
+          1: 30000
+        1:
+          0: 15000
+          1: 25000
+        2:
+      actual:
+        0:
+          0: 10000
+          1: 30000
+        1:
+          0: 10000
+          1: 30000
+        2:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:337:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 5 - 2.5.5 para-1 — v2.5.4 ile devredilmiş dosya
+  ---
+  duration_ms: 10929.107537
+  type: 'suite'
+  location: '/root/destek-ortam/para-1/eski/test/devir-gecmis-255.test.mjs:255:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:13997) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13997) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 para-1 — Devri Yenile'nin durma nedenleri
+    # Subtest: (P33) yeni yılda iptal edilmiş Ocak iadesi Aralık faturasının iptalini durdurmaz: bakiye 840 azalır
+    not ok 1 - (P33) yeni yılda iptal edilmiş Ocak iadesi Aralık faturasının iptalini durdurmaz: bakiye 840 azalır
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:77:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: (P34) karşılıksız çıkmış çekin bağı faturanın iptalini durdurmaz
+    not ok 2 - (P34) karşılıksız çıkmış çekin bağı faturanın iptalini durdurmaz
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:81:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: yenilemeden sonra cari başına tek geçmiş satırı, yeni çalışmanın kimliğiyle
+    not ok 3 - yenilemeden sonra cari başına tek geçmiş satırı, yeni çalışmanın kimliğiyle
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:85:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: (P35) oturumda Kayıt Tarihi kesim gününden sonra olan taksit kartı durdurur, adıyla
+    not ok 4 - (P35) oturumda Kayıt Tarihi kesim gününden sonra olan taksit kartı durdurur, adıyla
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:89:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: (P36) KDV nedeni ile yeni yılda iadesi olan fatura aynı listede
+    not ok 5 - (P36) KDV nedeni ile yeni yılda iadesi olan fatura aynı listede
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:92:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: (P37) k-sonrasi: kaydın carisi, günü, tutarı; kilit adımı
+    not ok 6 - (P37) k-sonrasi: kaydın carisi, günü, tutarı; kilit adımı
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:96:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: (P37) tasinan-kalem: çek ve şüpheli alacak adıyla
+    not ok 7 - (P37) tasinan-kalem: çek ve şüpheli alacak adıyla
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:101:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: (P37) taksit-tahsilati: düzeltmenin türleri
+    not ok 8 - (P37) taksit-tahsilati: düzeltmenin türleri
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:106:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: (P37) şüphelideki fatura iptal / iade edildi: borç şüphelinin altına indi
+    not ok 9 - (P37) şüphelideki fatura iptal / iade edildi: borç şüphelinin altına indi
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:111:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    1..9
+not ok 6 - 2.5.5 para-1 — Devri Yenile'nin durma nedenleri
+  ---
+  duration_ms: 3239.096029
+  type: 'suite'
+  location: '/root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:28:1'
+  failureType: 'hookFailed'
+  error: 'fatura iptali: 409 {"ok":false,"error":"Bu faturanın 1 iade faturası var; önce iade faturalarını iptal edin.","code":"invoice-has-returns"}'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    ok (file:///root/destek-ortam/para-1/eski/test/fixtures/para-254-ortak.mjs:24:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async yenile (file:///root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:40:11)
+    async sonra (file:///root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:48:9)
+    async kos (file:///root/destek-ortam/para-1/eski/test/fixtures/ikiz-255-ortak.mjs:175:27)
+    async before.timeout (file:///root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:31:5)
+    async TestHook.run (node:internal/test_runner/test:1054:7)
+    async Suite.runHook (node:internal/test_runner/test:965:9)
+    async Suite.run (node:internal/test_runner/test:1436:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..6
+# tests 75
+# suites 6
+# pass 38
+# fail 28
+# cancelled 9
+# skipped 0
+# todo 0
+# duration_ms 47437.613709

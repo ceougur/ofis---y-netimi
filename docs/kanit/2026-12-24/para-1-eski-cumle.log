@@ -1,0 +1,256 @@
+TAP version 13
+# (node:15327) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:15327) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:15327) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:15327) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:15327) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:15327) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:15327) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:15327) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 para-1 — Devri Yenile'nin durma nedenleri
+    # Subtest: (P33) yeni yılda iptal edilmiş Ocak iadesi Aralık faturasının iptalini durdurmaz: bakiye 840 azalır
+    not ok 1 - (P33) yeni yılda iptal edilmiş Ocak iadesi Aralık faturasının iptalini durdurmaz: bakiye 840 azalır
+      ---
+      duration_ms: 2.135276
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:77:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        []
+        
+        'ret' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'ret'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:78:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: (P34) karşılıksız çıkmış çekin bağı faturanın iptalini durdurmaz
+    not ok 2 - (P34) karşılıksız çıkmış çekin bağı faturanın iptalini durdurmaz
+      ---
+      duration_ms: 0.583546
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:81:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        ["Düzeltme, yeni yılda ona bağlı kayıt bulunan 1 devir kalemini bağlı tutarın altına indiriyor ya da kaldırıyor: Cari P34, FIS2026000000002 numaralı belge — 06.01.2027 tarihli çek / senet: bağlı olduğu devir kalemi düzeltmeden sonra kalmıyor (önceki tutar 300,00 TL)."]
+        
+        'oturum' !== 'done'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'done'
+      actual: 'oturum'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:82:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: yenilemeden sonra cari başına tek geçmiş satırı, yeni çalışmanın kimliğiyle
+    not ok 3 - yenilemeden sonra cari başına tek geçmiş satırı, yeni çalışmanın kimliğiyle
+      ---
+      duration_ms: 0.295678
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:85:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        0 !== 1
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 1
+      actual: 0
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:87:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (P35) oturumda Kayıt Tarihi kesim gününden sonra olan taksit kartı durdurur, adıyla
+    not ok 4 - (P35) oturumda Kayıt Tarihi kesim gününden sonra olan taksit kartı durdurur, adıyla
+      ---
+      duration_ms: 0.3775
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:89:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        P35: durdu
+        
+        false !== true
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: 'strictEqual'
+      stack: |-
+        tek (file:///root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:71:12)
+        TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:90:18)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (P36) KDV nedeni ile yeni yılda iadesi olan fatura aynı listede
+    not ok 5 - (P36) KDV nedeni ile yeni yılda iadesi olan fatura aynı listede
+      ---
+      duration_ms: 3.12302
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:92:3'
+      failureType: 'testCodeFailure'
+      error: 'P36: yenile:iadeli-fatura yok — [["kdv-mahsup-yapilmamis","Aralık 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 200,00 TL, İndirilecek KDV 0,00 TL)."]]'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        tek (file:///root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:73:12)
+        TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:94:18)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (P37) k-sonrasi: kaydın carisi, günü, tutarı; kilit adımı
+    not ok 6 - (P37) k-sonrasi: kaydın carisi, günü, tutarı; kilit adımı
+      ---
+      duration_ms: 0.823428
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:96:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /31\.12\.2026 tarihinden sonra tarihli 1 kayıt eklendi, değiştirildi ya da silindi: “Cari ABC” carisinin 05\.01\.2027 tarihli 500,00 TL tahsilatı\.$/. Input:
+        
+        'Düzeltme oturumunda 31.12.2026 tarihinden sonra tarihli 1 kayıt eklendi, değiştirildi ya da silindi.'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: 'Düzeltme oturumunda 31.12.2026 tarihinden sonra tarihli 1 kayıt eklendi, değiştirildi ya da silindi.'
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:98:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (P37) tasinan-kalem: çek ve şüpheli alacak adıyla
+    not ok 7 - (P37) tasinan-kalem: çek ve şüpheli alacak adıyla
+      ---
+      duration_ms: 0.71808
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:101:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + 'Düzeltme yeni yıla taşınan açık çek / senet ve yeni yıla taşınan şüpheli alacak kümesini değiştiriyor.'
+        - 'Düzeltme yeni yıla taşınan kaydı değiştiriyor: “Cari ABC” carisinin 15.03.2027 vadeli 5.000,00 TL çeki (no 123456) · şüphelide: “Cari ABC” carisinin 10.12.2026 tarihli 900,00 TL şüpheli alacağı.'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'Düzeltme yeni yıla taşınan kaydı değiştiriyor: “Cari ABC” carisinin 15.03.2027 vadeli 5.000,00 TL çeki (no 123456) · şüphelide: “Cari ABC” carisinin 10.12.2026 tarihli 900,00 TL şüpheli alacağı.'
+      actual: 'Düzeltme yeni yıla taşınan açık çek / senet ve yeni yıla taşınan şüpheli alacak kümesini değiştiriyor.'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:103:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (P37) taksit-tahsilati: düzeltmenin türleri
+    not ok 8 - (P37) taksit-tahsilati: düzeltmenin türleri
+      ---
+      duration_ms: 1.201177
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:106:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /bu kartın taksitlerini azaltan düzeltmeyi \(iade, iptal, taksitleri yeniden dağıtma, kartı silme\) geri alın\.?$/. Input:
+        
+        "Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; bu kartı küçülten düzeltmeyi (iade / iptal) geri alın."
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: "Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; bu kartı küçülten düzeltmeyi (iade / iptal) geri alın."
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:108:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: (P37) şüphelideki fatura iptal / iade edildi: borç şüphelinin altına indi
+    not ok 9 - (P37) şüphelideki fatura iptal / iade edildi: borç şüphelinin altına indi
+      ---
+      duration_ms: 0.947805
+      type: 'test'
+      location: '/root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:111:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + 'Devir Denetimi Tutmadı'
+        - 'Şüphelideki Tutar Borçtan Büyük Kaldı'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'Şüphelideki Tutar Borçtan Büyük Kaldı'
+      actual: 'Devir Denetimi Tutmadı'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:114:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..9
+not ok 1 - 2.5.5 para-1 — Devri Yenile'nin durma nedenleri
+  ---
+  duration_ms: 11721.292041
+  type: 'suite'
+  location: '/root/destek-ortam/para-1/eski/test/devir-yenile-cumle-255.test.mjs:28:1'
+  failureType: 'subtestsFailed'
+  error: '9 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 9
+# suites 1
+# pass 0
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12150.6351

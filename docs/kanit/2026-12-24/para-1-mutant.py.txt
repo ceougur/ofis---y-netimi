@@ -1,0 +1,37 @@
+import subprocess,sys,os,re
+P='/root/destek-ortam/para-1'; K=P+'/b30/'
+Q='server/lib/obligation-queue.mjs'; H='server/lib/devir/history.mjs'; I='server/lib/obligation-input.mjs'
+E='test/devir-eski-yol-mutant-255.test.mjs'; G='test/devir-gecmis-255.test.mjs'; KK='test/kapali-kart-payi-255.test.mjs'; A='test/kart-avans-sirasi-255.test.mjs'; Y='test/devir-yenile-cumle-255.test.mjs'
+M={
+ 'havuz-biri-yeter':(Q,'shareLines.every(line => line.sourceId)','shareLines.some(line => line.sourceId)',E),
+ 'fold-vade-satirdan':(Q,'vade: dueDates.get(line.id) || line.date, left','vade: line.date, left',E),
+ 'fold-vade-yok':(Q,'.sort((x, y) => text(y.vade, x.vade) || text(y.line.id, x.line.id))','.sort((x, y) => text(y.line.id, x.line.id))',E),
+ 'fold-sira-ters':(Q,'text(y.vade, x.vade) ||','text(x.vade, y.vade) ||',E),
+ 'hareket-gunu-yok':(Q,'movementDayOf(line.note) || vade','vade',E),
+ 'fatura-payi-gunu-tasinmaz':(Q,'if (share || line.devirLead) lastShareDay','if (share) lastShareDay',E),
+ 'en-eskiden-konur':(Q,'const newestFirst = [...sorted].reverse();','const newestFirst = [...sorted];',E),
+ 'vadeye-bakilmaz':(Q,'if (next?.lead && next.vade === inst.vade && next.date','if (next?.lead && next.date',E),
+ 'h-gun-kart-yok':(Q,'holdDays.get(line) ?? line.devirDay','line.devirDay',KK),
+ 'h-sub-yok':(Q,'[...card.installments].sort(s2).forEach((inst, index) => { inst.sub = index + 1; });','',A),
+ 'g-kapanis-yok':(I,'extras.needs?.closures.size ?','false ?',G),
+ 'g-kart-degisimi-gorulmez':(H,'cardPrint(card.total, card.status === "closed", schedule) !== print','false',G),
+ 'g-devir-kilidi-yok':(I,'if (devir) return lockAtOf(lockHistory(withDevirLocks(lockRows())));','',G),
+ 'g-eski-netlesme-yok':(H,'  if (!input.devir) return input;\n  net.oldNetting','  return input;\n  net.oldNetting','test/devir-gecmis-rastgele-255.test.mjs'),
+ 'g-supheli-kaydi-gerekce-degil':(H,"account_id <> ''${own(\"account_id\")}`, ...args)) need(row.id);","account_id <> ''${own(\"account_id\")}`, ...args)) void row;",G),
+ 'g-kilit-kesigi-yok':('server/lib/bank/doubtful.mjs','let cut = held.lockCut || 0;','let cut = 0;',G),
+ 'g-taksit-gecmisi-yok':('server/routes/plans.mjs','entries.some(isDevirCardEntry) ? historyCardEntries(store, row.accountId, planId) : null','null',G),
+ 'g-yas-gecmisi-yok':('server/lib/receivable-aging.mjs','return withHistory.has(accountId) ? [','return false ? [',G),
+ 'g-acilan-kalem-yok':('server/lib/devir/open-items.mjs','if (history) rows.push(','if (false) rows.push(',G),
+}
+sec=sys.argv[1:] or list(M)
+for ad in sec:
+    f,a,b,t=M[ad]; p=K+f; s=open(p).read()
+    if s.count(a)!=1: print(ad,'YER BULUNAMADI',s.count(a),flush=True); continue
+    open(p,'w').write(s.replace(a,b))
+    try:
+        r=subprocess.run(['bash','/root/destek-ortam/yuk-yer.sh','node','--disable-warning=ExperimentalWarning','--test','--test-reporter=tap',t],cwd=K,env={**os.environ,'HUKUK_LICENSE_URL':'http://127.0.0.1:9','TMPDIR':P+'/tmp','TZ':'UTC'},capture_output=True,text=True,timeout=1500)
+        out=r.stdout+r.stderr
+        red=re.findall(r'^\s+not ok \d+ - (.*)$',out,re.M); n=re.findall(r'^# (tests|pass|fail) (\d+)$',out,re.M)
+        print(f"{ad}: çıkış {r.returncode} {dict(n)} kırmızı {len(red)}: "+' | '.join(x[:70] for x in red[:9]),flush=True)
+        open(f'{P}/kanit/2026-12-24/para-1-mutant-{ad}.log','w').write(out[-60000:])
+    finally: open(p,'w').write(s)

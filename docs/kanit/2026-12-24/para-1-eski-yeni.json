@@ -1,0 +1,158 @@
+{
+  "ad": "para-1-eski-yeni",
+  "komut": "node --test test/devir-gecmis-255.test.mjs test/devir-yenile-cumle-255.test.mjs",
+  "commit": "822052f80b4efe673a2935a0e75c5e2298246729",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 7,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T08:29:05.950Z",
+  "sure_sn": 47.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 75,
+    "gecen": 38,
+    "basarisiz": 28,
+    "iptal": 9,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 28 başarısız, 9 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.5 para-1 — borç sırası devredilmemiş ikizle aynı › (P01) devirli: üçüncü taksite yazılmış tahsilat",
+      "konum": "test/devir-gecmis-255.test.mjs:67:7",
+      "hata": "Gecikmiş 20.01 / 20.02 · kart (yanlış kod: 0/0 · 0,300,300) · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 para-1 — borç sırası devredilmemiş ikizle aynı › (P02) devirli: P01 + 10.01 birinci taksite 300",
+      "konum": "test/devir-gecmis-255.test.mjs:67:7",
+      "hata": "bütün adımlar kabul edildi · + actual - expected · + [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 para-1 — borç sırası devredilmemiş ikizle aynı › (P03) devirli: taksite kısmi tahsilat, birinciye tahsilat, Taksit İadesi",
+      "konum": "test/devir-gecmis-255.test.mjs:67:7",
+      "hata": "Gecikmiş 20.01 / 20.02 · kart (yanlış kod: 0/200 · 0,200,300) · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 para-1 — borç sırası devredilmemiş ikizle aynı › (P04) devirli: bağsız tahsilat, ikinciye tahsilat, Taksit İadesi",
+      "konum": "test/devir-gecmis-255.test.mjs:67:7",
+      "hata": "Gecikmiş 20.01 / 20.02 · kart (yanlış kod: 100/100 · 100,0,300) · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 para-1 — borç sırası devredilmemiş ikizle aynı › (P05) devirli: bağsız tahsilat, kart yeni yılda ileri dağıtılır",
+      "konum": "test/devir-gecmis-255.test.mjs:67:7",
+      "hata": "Gecikmiş 20.01 / 20.02 · kart (yanlış kod: 200/200 · 0) · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 para-1 — borç sırası devredilmemiş ikizle aynı › (P06) devirli: üç kart, ilk kart ileri dağıtılır",
+      "konum": "test/devir-gecmis-255.test.mjs:67:7",
+      "hata": "Gecikmiş 20.01 / 20.02 · kart (yanlış kod: 400/550 · 0 / 150 / 400) · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 para-1 — borç sırası devredilmemiş ikizle aynı › (P10) devirli: iki kart, bağsız tahsilat, ikinci kart ileri, karttan tahsilat",
+      "konum": "test/devir-gecmis-255.test.mjs:67:7",
+      "hata": "Gecikmiş 20.01 / 20.02 · kart (yanlış kod: 100/100 · 0 / 0) · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 para-1 — borç sırası devredilmemiş ikizle aynı › (P12) devirli: üçüncü taksite tahsilat, şüpheli konur ve yeni yılda çıkarılır",
+      "konum": "test/devir-gecmis-255.test.mjs:67:7",
+      "hata": "Gecikmiş 20.01 / 20.02 · kart (yanlış kod: 0/300 · 0,300,300) · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 para-1 — borç sırası devredilmemiş ikizle aynı › (P13) devirli: kapanmış fatura, devirden önce yazılmış bağlı tahsilat, ikinci taksite tahsilat",
+      "konum": "test/devir-gecmis-255.test.mjs:67:7",
+      "hata": "Gecikmiş 20.01 / 20.02 · kart (yanlış kod: 50/150 · 0,100,100) · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 para-1 — borç sırası devredilmemiş ikizle aynı › (P47) devirli: Mevcut Borç kartının günü kapsadığı borçtan eski",
+      "konum": "test/devir-gecmis-255.test.mjs:67:7",
+      "hata": "Gecikmiş 20.01 / 20.02 · kart (yanlış kod: 90/180) · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 para-1 — borç sırası devredilmemiş ikizle aynı › (P38) devirli: başka olay yok: geçmiş okunmaz",
+      "konum": "test/devir-gecmis-255.test.mjs:67:7",
+      "hata": "Gecikmiş 20.01 / 20.02 · kart (yanlış kod: işaret +) · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 para-1 — borç sırası devredilmemiş ikizle aynı › kart penceresi: satırın tahsilat düğmesi ve önerilen taksit devredilmemiş dosyadaki taksitte (P01: 1. taksit; yanlış kod 2.)",
+      "konum": "test/devir-gecmis-255.test.mjs:80:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 para-1 — borç sırası devredilmemiş ikizle aynı › (P38) işaret '-': başka olayı olmayan caride geçmiş okunmaz; her carinin TEK geçmiş satırı vardır",
+      "konum": "test/devir-gecmis-255.test.mjs:84:3",
+      "hata": "Expected values to be strictly equal: · undefined !== '-1'"
+    },
+    {
+      "ad": "2.5.5 para-1 — (P23) bütün listeler aynı gecikmişi gösterir › (P23 P05) devirli",
+      "konum": "test/devir-gecmis-255.test.mjs:122:5",
+      "hata": "cari kartı = Cari Listesi = Vade Takip · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 para-1 — (P23) bütün listeler aynı gecikmişi gösterir › (P23 P06) devirli",
+      "konum": "test/devir-gecmis-255.test.mjs:122:5",
+      "hata": "cari kartı = Cari Listesi = Vade Takip · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 para-1 — (P23) bütün listeler aynı gecikmişi gösterir › (P23 P10) devirli",
+      "konum": "test/devir-gecmis-255.test.mjs:122:5",
+      "hata": "cari kartı = Cari Listesi = Vade Takip · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 para-1 — (P23) bütün listeler aynı gecikmişi gösterir › (P23 SATIRSIZF) devirli",
+      "konum": "test/devir-gecmis-255.test.mjs:122:5",
+      "hata": "takvim (kart kalemleri cari adı taşımaz: ikiziyle karşılaştırılır) · 0 !== 30000 (beklenen 30000, gelen 0)"
+    },
+    {
+      "ad": "2.5.5 para-1 — (P23) bütün listeler aynı gecikmişi gösterir › (P23 SATIRSIZB) devirli",
+      "konum": "test/devir-gecmis-255.test.mjs:122:5",
+      "hata": "takvim (kart kalemleri cari adı taşımaz: ikiziyle karşılaştırılır) · 0 !== 30000 (beklenen 30000, gelen 0)"
+    },
+    {
+      "ad": "2.5.5 para-1 — (P23) bütün listeler aynı gecikmişi gösterir › (P23) satırı olmayan kalem cari kartında 0,00 TL satırıyla ve Kalan'ıyla görünür, düzeltilemez; Kapatılacak Fatura'da seçilemez",
+      "konum": "test/devir-gecmis-255.test.mjs:133:3",
+      "hata": "[[\"Devir — Borç Toplamı\",\"\",600,600,false],[\"Devir — Alacak Toplamı\",\"\",300,300,false]] · 0 !== 1 (beklenen 1, gelen 0)"
+    },
+    {
+      "ad": "2.5.5 para-1 — geçmişin dosyası › (P29) Devri Yenile iki kez: sayılar aynı, cari başına TEK satır, satır yeni çalışmanın",
+      "konum": "test/devir-gecmis-255.test.mjs:154:3",
+      "hata": "Cannot read properties of undefined (reading 'run')"
+    },
+    {
+      "ad": "2.5.5 para-1 — geçmişin dosyası › (P32) okunamayan geçmiş: sessizce eski sayıya dönülmez, cari adıyla hata",
+      "konum": "test/devir-gecmis-255.test.mjs:197:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 para-1 — kilidin kestiği bağlı tahsilat (S-255-7) › (P24) önce tahsilat, sonra kilit",
+      "konum": "test/devir-gecmis-255.test.mjs:235:5",
+      "hata": "devredilmemiş 2027-01-20: mutabakat bozuk [{\"code\":\"doubtful:balance\",\"name\":\"Şüpheli Alacak — Carinin Normal Alacağı Eksi Değil (120 = kart − açık şüpheli ≥ 0)\",\"ok\":false,\"count\":1,\"sample\":[\"Cari X: 120 = -200.00 (açık şüpheli 500.00; geriye tarihli tahsilat/alacak kaydın tarihinden önce)\"],\"figures\":[{\"party\":\"account-0e0cf0f1-86a1-4ce6-aca8-e370d315adf9\",\"balanceMinor\":30000,\"openMinor\":50000}]}] · false !== true (beklenen true, gelen false)"
+    },
+    {
+      "ad": "2.5.5 para-1 — kilidin kestiği bağlı tahsilat (S-255-7) › (P24) önce kilit, sonra tahsilat",
+      "konum": "test/devir-gecmis-255.test.mjs:235:5",
+      "hata": "faturaya bağlı 800: {\"ok\":false,\"error\":\"Normal cari hesaba işlenecek kısım (200,00 TL; 800,00 TL tahsilatın 600,00 TL'si faturanın şüpheli alacaktaki payından düşüyor) carinin şüpheli dışı borç bakiyesini (0,00 TL) aşıyor; fazlası şüpheli alacaktan düşmek zorunda. Tutarı 600,00 TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın.\",\"code\":\"doubtful-normal-exceeds\",\"field\":\"amount\",\"roomMinor\":0,\"openMinor\":110000, · 409 !== 200 (beklenen 200, gelen 409)"
+    },
+    {
+      "ad": "2.5.5 para-1 — kilidin kestiği bağlı tahsilat (S-255-7) › (P25) 800, önce tahsilat, sonra kilit",
+      "konum": "test/devir-gecmis-255.test.mjs:235:5",
+      "hata": "devredilmemiş 2027-01-20: mutabakat bozuk [{\"code\":\"doubtful:balance\",\"name\":\"Şüpheli Alacak — Carinin Normal Alacağı Eksi Değil (120 = kart − açık şüpheli ≥ 0)\",\"ok\":false,\"count\":1,\"sample\":[\"Cari X: 120 = -200.00 (açık şüpheli 500.00; geriye tarihli tahsilat/alacak kaydın tarihinden önce)\"],\"figures\":[{\"party\":\"account-7c11ea6e-e1a3-49f5-8f18-0d75fdcd4b6c\",\"balanceMinor\":30000,\"openMinor\":50000}]}] · false !== true (beklenen true, gelen false)"
+    },
+    {
+      "ad": "2.5.5 para-1 — kilidin kestiği bağlı tahsilat (S-255-7) › (P25) 800, devredilir, tahsilat devirden ÖNCE",
+      "konum": "test/devir-gecmis-255.test.mjs:235:5",
+      "hata": "devir 2026-12-31: [{\"kod\":\"degismez\",\"seviye\":\"durdurur\",\"baslik\":\"Devir Denetimi Tutmadı\",\"neOldu\":\"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın cari, açılış, KDV ya da gelir / gider bakiyeleri devir yapılmamış hâliyle tutmadı ve yeni yılın Mutabakat Testi kırmızı çıktı. İlk 3 fark: Yeni yılda 120 Alıcılar (Müşteri Carileri) — “Cari X” carisi: beklenen 0,00 TL, bulunan alacak yönünde 200,00 TL; Yeni yılda 128 Şüpheli Ticari Alacaklar — “Cari X” carisi: beklenen borç yönünde 300,00 TL, bulunan borç yönünde 500,00 TL; Yeni yılda Mutabakat Testi'nin “Şüpheli Alacak — Carinin Normal Alacağı Eksi Değil (120 = kart − açık şüpheli ≥ 0)” maddesi 1 kayıtta tutmadı.\",\"neden\":\"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında · 'stopped' !== 'done' (beklenen done, gelen stopped)"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-24/para-1-eski-yeni.log",
+  "klasor": "/root/destek-ortam/para-1/eski",
+  "ham_cikti_sha256": "ec71067aa0a39bdf3ba6bd373fda89d8e624c50d27d0c5077a3131333fe2d17e",
+  "ham_cikti_bayt": 56927
+}

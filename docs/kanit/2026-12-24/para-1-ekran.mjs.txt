@@ -1,0 +1,113 @@
+// 2.5.4 (BM-254-IKI-KART) — EKRAN: iki taksit kartlı müşteri, yıl sonu devrinden sonra. Aynı kayıtlar iki dosyada (biri devredilmiş, öbürü devredilmemiş): cari kartı, kart pencereleri, Taksitler listesi
+// ve ekrandan girilen + Tahsilat aynı sayıları gösterir. Veri: 01.12 kart A 900 = 3 × 300, 05.12 kart seçilmeden 600, 20.12 kart B 600 = 2 × 300 (15.01, 15.02); ekran günü 20.01.2027.
+// DERS 59: ödemeyi iki karta dağıtan (eski) kod: gecikmiş 300 yerine 0, A 600 / B 300 — kırmızı. Payı yeni yılın parasına da uygulayan: ekrandan girilen 300'den sonra B'nin 15.01'i açık kalır — kırmızı.
+// Çalıştırma: LANG=tr_TR.UTF-8 node test/e2e/senaryo-iki-kart-devir-254.mjs   (EKRAN_DIR=<klasör>)
+import "/home/user/ofis---y-netimi/.claude/worktrees/agent-aafe20be2f3e02f57/test/fixtures/surec-saati-sabah.mjs";
+import fs, { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { chromium } from "/home/user/ofis---y-netimi/.claude/worktrees/agent-aafe20be2f3e02f57/node_modules/playwright/index.mjs";
+import { buildXlsx } from "/home/user/ofis---y-netimi/.claude/worktrees/agent-aafe20be2f3e02f57/server/lib/xlsx-write.mjs";
+import { boot } from "/home/user/ofis---y-netimi/.claude/worktrees/agent-aafe20be2f3e02f57/test/banka-210-ortak.mjs";
+import { ROOT, readAll, restart, takas } from "/home/user/ofis---y-netimi/.claude/worktrees/agent-aafe20be2f3e02f57/test/fixtures/devir-d4b2-ortak.mjs";
+import { islemler, saat } from "/home/user/ofis---y-netimi/.claude/worktrees/agent-aafe20be2f3e02f57/test/fixtures/para-254-ortak.mjs";
+import { dagit, fatura, kart, tahsilat, taksite } from "/home/user/ofis---y-netimi/.claude/worktrees/agent-aafe20be2f3e02f57/test/fixtures/ikiz-255-ortak.mjs";
+import { ADMIN_PASSWORD } from "/home/user/ofis---y-netimi/.claude/worktrees/agent-aafe20be2f3e02f57/test/helpers.mjs";
+
+process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+const OUT = process.env.EKRAN_DIR || path.join(path.dirname(fileURLToPath(import.meta.url)), "artifacts", "senaryo-iki-kart-devir-254");
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(OUT, { recursive: true });
+const gecici = mkdtempSync(path.join(tmpdir(), "iki-kart-ekran-"));
+const tablo = path.join(gecici, "baslangic.xlsx");
+writeFileSync(tablo, buildXlsx([{ name: "Kayıtlar", columns: ["Ad Soyad", "Telefon"], rows: [{ "Ad Soyad": "Örnek Kişi", Telefon: "0532 000 00 09" }] }], { title: "Kayıtlar" }));
+const MODAL = ".hof-modal-backdrop.is-visible";
+const TOP = `${MODAL}:nth-last-child(1 of ${MODAL})`;
+const AD = "Deniz Yapı";
+const taksitli = (count, firstDue) => ({ cash: [], rest: "installments", installments: { count, firstDue, everyMonths: 1 } });
+let gecen = 0;
+let kalan = 0;
+const ok = (kosul, ad) => {
+  if (kosul) gecen += 1;
+  else kalan += 1;
+  console.log(`  ${kosul ? "✓" : "✗"} ${ad}`);
+};
+const duz = metin => metin.replace(/\s+/g, " ").trim();
+const uyu = ms => new Promise(resolve => setTimeout(resolve, ms));
+const browser = await chromium.launch({ env: { ...process.env, LANG: "tr_TR.UTF-8" } });
+
+/** Bir dosya: kayıtlar (programın API'si), istenirse devir, sonra ekran. Dönüş: ekranda okunanlar. */
+async function yuru(devirli) {
+  const ad = devirli ? "devirli" : "devirsiz";
+  const s = saat("2026-12-01");
+  let side = await boot({ now: s.now });
+  const context = await browser.newContext({ viewport: { width: 1366, height: 960 }, locale: "tr-TR", deviceScaleFactor: 1 });
+  try {
+    await context.clock.setFixedTime(s.now());
+    await context.addInitScript(() => {
+      document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" })));
+    });
+    const page = await context.newPage();
+    page.setDefaultTimeout(30000);
+    const hatalar = [];
+    page.on("pageerror", error => hatalar.push(error.message));
+    const gir = async () => {
+      await page.goto(`${side.server.base}/`);
+      await page.waitForSelector("#hof-auth input[name=username], #hof-sidecard");
+      if (!(await page.$("#hof-auth input[name=username]"))) return;
+      await page.fill("#hof-auth input[name=username]", "admin");
+      await page.fill("#hof-auth input[name=password]", ADMIN_PASSWORD);
+      await Promise.all([page.waitForEvent("load"), page.click('#hof-auth button[type="submit"]')]);
+    };
+    await gir();
+    await page.waitForSelector("#hof-start .hof-drop");
+    await (await page.$("#hof-start .hof-drop input[type=file]")).setInputFiles(tablo);
+    await page.waitForSelector(`${MODAL} .hof-mapping`);
+    await Promise.all([page.waitForEvent("load"), page.click(`${MODAL} [data-mode="replace"]`)]);
+    await page.waitForSelector("#hof-sidecard", { timeout: 60000 });
+    // İlk yüklemenin tanıma penceresi kendiliğinden kapanır; kayıtlar ondan sonra girilir.
+    await page.waitForFunction(() => !/Verinizi tanıyoruz/.test(document.body.innerText), null, { timeout: 60000 });
+    await uyu(1500);
+    let p = islemler(side.api, ROOT);
+    const H = { P01: [kart("01.12", 3, 300, "01.02"), taksite("10.12", 0, 3, 300)], YENIDEN: [kart("01.12", 1, 300, "01.03"), fatura("05.12", 300, "15.01"), tahsilat("20.12", 300), dagit("06.01", 0, 1, "10.01")] };
+    const O = {};
+    for (const [no, ad2] of [["P01", "Deniz Yapı"], ["YENIDEN", "Ege Mobilya"]]) O[no] = { ad: ad2, k: [], f: [], C: await p.cari(ad2) };
+    const gunler = [...new Set([...Object.values(H).flat().map(([g]) => g), "2027-01-05"])].sort();
+    for (const gun of gunler) {
+      s.gun(gun);
+      if (gun === "2027-01-05" && devirli) {
+        const { job } = await takas(side.api);
+        if (job.state !== "done") throw new Error(JSON.stringify(job.nedenler).slice(0, 600));
+        side = await restart(side, { now: s.now });
+        p = islemler(side.api, ROOT);
+        for (const o of Object.values(O)) for (const f of o.f) f.arsiv ||= `arsiv:2026:${f.id}`;
+      }
+      for (const [no, adim] of Object.entries(H)) for (const [g, f] of adim) if (g === gun) { try { await f(p, O[no]); } catch (e) { console.log(ad, no, gun, e.message.slice(0, 200)); } }
+    }
+    s.gun("2027-01-20");
+    await side.api.post("/api/workspace/bank/setup/dismiss", {});
+    await context.clock.setFixedTime(s.now());
+    await gir();
+    await page.waitForSelector("#hof-sidecard", { timeout: 60000 });
+    await page.waitForFunction(() => window.HOF?.accounts?.open && window.HOF?.plans?.open);
+    const kapat = async () => { for (let i = 0; i < 6 && (await page.$(MODAL)); i += 1) { await page.keyboard.press("Escape"); await uyu(400); } };
+    for (const [no, o] of Object.entries(O)) {
+      await kapat();
+      await page.evaluate(id => window.HOF.accounts.open(id), o.C);
+      await page.waitForSelector(`${TOP} table`); await uyu(900);
+      await page.screenshot({ path: path.join(OUT, `${no}-cari-${ad}.png`) });
+      await page.$$eval(`${TOP} table`, nodes => nodes.at(-1).scrollIntoView({ block: 'end' })); await uyu(400);
+      await page.screenshot({ path: path.join(OUT, `${no}-hareket-${ad}.png`) });
+      { const d = (await side.api.get(p.w(`accounts/${o.C}`))).data; console.log(ad, no, JSON.stringify((d.ledger || d.account?.ledger || []).map(l => [l.id.slice(0, 30), l.label, l.note])), JSON.stringify((d.entries || []).map(l => [l.id.slice(0, 30), l.remaining]))); }
+      for (const k of o.k) { await kapat(); await page.evaluate(id => window.HOF.plans.open(id), k); await page.waitForSelector(`${TOP} table`); await uyu(700); await page.screenshot({ path: path.join(OUT, `${no}-kart-${ad}.png`) }); }
+    }
+    console.log(ad, "hata", hatalar.length);
+    return {};
+  } finally {
+    await context.close();
+    await side.server.close();
+  }
+}
+
+try { await yuru(false); await yuru(true); } finally { await browser.close(); fs.rmSync(gecici, { recursive: true, force: true }); }

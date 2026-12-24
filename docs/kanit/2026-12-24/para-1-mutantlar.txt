@@ -1,0 +1,10 @@
+g-kapanis-yok: çıkış 1 {'tests': '65', 'pass': '59', 'fail': '6'} kırmızı 6: (P01) devirli: üçüncü taksite yazılmış tahsilat | (P02) devirli: P01 + 10.01 birinci taksite 300 | (P13) devirli: kapanmış fatura, devirden önce yazılmış bağlı tahsilat, | (P38) devirli: başka olay yok: geçmiş okunmaz | (P29) Devri Yenile iki kez: sayılar aynı, cari başına TEK satır, satır | (P27, P28) listeler o sürümdekiyle aynı, yalnız P48 ve P49 düzelir; 12
+g-kart-degisimi-gorulmez: çıkış 1 {'tests': '65', 'pass': '57', 'fail': '8'} kırmızı 8: (P05) devirli: bağsız tahsilat, kart yeni yılda ileri dağıtılır | (P06) devirli: üç kart, ilk kart ileri dağıtılır | (P23 P05) devirli | (P23 P06) devirli | (P23 SATIRSIZF) devirli | (P23 SATIRSIZB) devirli | (P23) satırı olmayan kalem cari kartında 0,00 TL satırıyla ve Kalan'ıy | (P27, P28) listeler o sürümdekiyle aynı, yalnız P48 ve P49 düzelir; 12
+g-devir-kilidi-yok: çıkış 1 {'tests': '65', 'pass': '64', 'fail': '1'} kırmızı 1: (P30) devirli: alınmış çek yeni yılda karşılıksız (S11: kilitli Aralık
+g-eski-netlesme-yok: çıkış 0 {'tests': '65', 'pass': '65', 'fail': '0'} kırmızı 0: 
+g-supheli-kaydi-gerekce-degil: çıkış 1 {'tests': '65', 'pass': '64', 'fail': '1'} kırmızı 1: (P47) devirli: Mevcut Borç kartının günü kapsadığı borçtan eski
+g-kilit-kesigi-yok: çıkış 1 {'tests': '65', 'pass': '60', 'fail': '5'} kırmızı 5: (P24) önce tahsilat, sonra kilit | (P24) önce kilit, sonra tahsilat | (P25) 800, önce tahsilat, sonra kilit | (P25) 800, devredilir, tahsilat devirden ÖNCE | (P25) 800, devredilir, tahsilat devirden SONRA
+g-taksit-gecmisi-yok: çıkış 1 {'tests': '65', 'pass': '64', 'fail': '1'} kırmızı 1: (P02) devirli: P01 + 10.01 birinci taksite 300
+g-yas-gecmisi-yok: çıkış 1 {'tests': '65', 'pass': '63', 'fail': '2'} kırmızı 2: (P22) devirli: faturasız borcun yaşı (gerileme) | (P23 SATIRSIZB) devirli
+g-acilan-kalem-yok: çıkış 1 {'tests': '65', 'pass': '64', 'fail': '1'} kırmızı 1: (P23 SATIRSIZF) devirli
+g-eski-netlesme-yok: çıkış 1 {'tests': '8', 'pass': '4', 'fail': '4'} kırmızı 0: 
