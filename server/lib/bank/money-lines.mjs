@@ -134,7 +134,7 @@ export const FREE_COLUMNS = Object.freeze({
   // 2.4.5 madde 6 (K6.4): borç kaydının Vade Tarihi ve Beklenen Ödeme Tarihi bilgi alanıdır (tutar, yön, tarih, yol değişmez; Ana Defter okumaz).
   // 2.4.6 madde 9 (DB1): iade geri ödemesi bağı (refund_of) — Kapatılacak Fatura bağı gibi yalnız kapamayı belirler (Ana Defter, Kasa okumaz).
   // 2.5.5: Gider Ödemesi'nin işareti (gl_reason, expense_open_minor) ödemenin parasını değiştirmez; gideri ayrı cari satırı yazar (lib/expense-payment.mjs).
-  account_entries: new Set([...COMMON_FREE, "receipt_no", "invoice_id", "due_date", "expected_date", "refund_of", "gl_reason", "expense_open_minor"]),
+  account_entries: new Set([...COMMON_FREE, "receipt_no", "invoice_id", "due_date", "expected_date", "refund_of", "gl_reason", "expense_open_minor", "doubtful_cut"]),
   plan_entries: new Set([...COMMON_FREE, "receipt_no", "item_id"]),
   stock_moves: new Set([...COMMON_FREE]),
   cheque_events: new Set([...COMMON_FREE, "effects_json"]),

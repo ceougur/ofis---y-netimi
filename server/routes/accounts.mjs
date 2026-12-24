@@ -1347,7 +1347,13 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       return null;
     }
     return entryId => {
-      const shareMinor = Math.min(amountMinor, doubtful().allocatedMinor?.(account.id, entryId) ?? 0);
+      const shareOf = () => Math.min(amountMinor, doubtful().allocatedMinor?.(account.id, entryId) ?? 0);
+      let shareMinor = shareOf();
+      const over = amountMinor - shareMinor - previousMinor - room.roomMinor;
+      if (over > 0) {
+        store.run("UPDATE account_entries SET doubtful_cut = doubtful_cut + ? WHERE id = ?", over, entryId);
+        shareMinor = shareOf();
+      }
       dayCheck(amountMinor - shareMinor, shareMinor);
       amountCheck(amountMinor - shareMinor, shareMinor);
     };
@@ -1739,6 +1745,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         const meta = finRef && !corporateOf(input, body, previous) ? posMetaOf(body) : null;
         const eventId = bank.eventFor("account_entries", { kind: input.kind, source: previous.source, date: input.date, method: input.method, event_id: previous.eventId, fin_ref: finRef, ...(meta ? { pos: meta } : {}) });
         store.run("UPDATE account_entries SET kind = ?, amount = ?, date = ?, note = ?, method = ?, invoice_id = ?, fin_ref = ?, event_id = ?, doubtful_skip = ?, due_date = ?, expected_date = ?, refund_of = ?, updated_by = ?, updated_at = ? WHERE id = ?", input.kind, input.amount, input.date, input.note, input.method, input.invoiceId, finRef, eventId, input.doubtfulSkip ? 1 : 0, previous.source ? "" : input.dueDate, previous.source ? "" : input.expectedDate, previous.source ? "" : input.refundOf, user.id, now(), previous.id);
+        if (cariChange || input.amount !== previous.amount || input.date !== previous.date || (input.invoiceId || "") !== (previous.invoiceId || "") || Boolean(input.doubtfulSkip) !== (Number(previous.doubtfulSkip) === 1)) store.run("UPDATE account_entries SET doubtful_cut = 0 WHERE id = ? AND doubtful_cut <> 0", previous.id);
         // Ç5-B: cari değişimi aynı satırda (kimlik, Kasa / banka hareketi ve iz aynı); defterde cari boyutu yeni cariye geçer.
         if (cariChange) store.run("UPDATE account_entries SET account_id = ? WHERE id = ?", targetId, previous.id);
         // 2.5.5 (S-MMI-2): Alacak Yaz'ın nedeni (yalnız borç / alacak satırında; ödemenin gl_reason'ı gider türüdür).

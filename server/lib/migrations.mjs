@@ -2001,6 +2001,7 @@ export const MIGRATIONS = [
           addColumn(store, "account_entries", "gl_reason", "TEXT NOT NULL DEFAULT ''");
           addColumn(store, "account_entries", "expense_open_minor", "INTEGER NOT NULL DEFAULT -1");
           addColumn(store, "account_entries", "vat_minor", "INTEGER NOT NULL DEFAULT 0");
+          addColumn(store, "account_entries", "doubtful_cut", "INTEGER NOT NULL DEFAULT 0");
           addColumn(store, "account_entries", "vat_detail", "TEXT NOT NULL DEFAULT ''");
           store.exec("CREATE INDEX IF NOT EXISTS idx_account_entries_gl_reason ON account_entries(gl_reason) WHERE gl_reason <> ''");
           store.exec("CREATE INDEX IF NOT EXISTS idx_account_entries_vat_minor ON account_entries(vat_minor) WHERE vat_minor > 0");

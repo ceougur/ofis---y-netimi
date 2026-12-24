@@ -217,7 +217,9 @@ export function linkedShares(store, parties) {
         sameDay.get(line.date).push(line);
         if (!dayOf.has(line.id)) dayOf.set(line.id, line.date);
       }
-      entry = { base, dayOf, sameDay, cuts: new Map() };
+      // Bağlı tahsilatın faturasını aşan kısmından şüpheliden düşecek tutar YAZILDIĞI ANDA satıra yazılır (routes/accounts.mjs assertNormalRoom); eski satırda 0.
+      const stored = new Map(store.all("SELECT id, doubtful_cut AS cut FROM account_entries WHERE account_id = ? AND doubtful_cut > 0", party).map(row => [row.id, Number(row.cut)]));
+      entry = { base, dayOf, sameDay, stored, cuts: new Map() };
       memo?.entries.set(party, entry);
     }
     bases.set(party, entry);
@@ -248,7 +250,7 @@ export function linkedShares(store, parties) {
       sameDay.get(item.date).push(item);
       if (!dayOf.has(item.id)) dayOf.set(item.id, item.date);
     }
-    const out = { base, dayOf, sameDay, cuts: new Map() };
+    const out = { base, dayOf, sameDay, stored: plain.stored, cuts: new Map() };
     derived.set(key, out);
     memo?.derived?.set(`${party}|${key}`, out);
     return out;
@@ -276,7 +278,7 @@ export function linkedShares(store, parties) {
       sameDay.get(item.date).push(item);
       if (!dayOf.has(item.id)) dayOf.set(item.id, item.date);
     }
-    const out = { base, dayOf, sameDay, cuts: new Map() };
+    const out = { base, dayOf, sameDay, stored: plain.stored, cuts: new Map() };
     derived.set(key, out);
     memo?.derived?.set(`${party}|${key}`, out);
     return out;
@@ -323,9 +325,7 @@ export function linkedShares(store, parties) {
     for (const { recordId, minor } of held.get(`inv:${invoiceId}`)?.records || []) shares.set(recordId, (shares.get(recordId) || 0) + minor);
     // Bağın faturaya yazamadığı kısım 120'de kalır (S181 = B; önceden kabul edilen kayıt değişmez); carinin o anki şüpheli dışı borcu yetmiyorsa EKSİK kadarı bağsız tahsilat gibi en eski açık
     // kayıttan düşer, kaydın kalanını aşmaz (S-255-7, S-255-19 = A).
-    const sum = rows => rows.reduce((total, row) => total + row, 0);
-    const normal = (held.owed || 0) - sum(view.open.map(record => record.remainingMinor));
-    let cut = Math.min(held.loose || 0, Math.max(0, (held.amount || 0) - sum([...shares.values()]) - Math.max(0, normal)));
+    let cut = Math.min(held.loose || 0, entry.stored.get(lineId) || 0);
     for (const record of view.open) {
       if (cut <= 0) break;
       const take = Math.min(cut, Math.max(0, record.remainingMinor - (shares.get(record.id) || 0)));
