@@ -2,6 +2,7 @@
 // taksit kartı (ad, bilgi notu, telefon, toplam, taksitler), kart üstünde tahsilat/ödeme girişi, gecikme uyarısı,
 // makbuz ve ekstre PDF'i, Excel'den ilk yükleme. Hareketler Kasa'ya kendiliğinden düşer (routes/cash.mjs bu servisi okur).
 // Hesap kuralı server/lib/plans.mjs içinde (saf, testli); burada yalnızca doğrulama, kayıt ve yetki vardır.
+import { historyCardEntries } from "../lib/devir/history.mjs";
 import { assertNotDevirRow, devirClosedError, devirRunOf } from "../lib/devir/kurallar.mjs";
 // 2.5.2 D4a tur 2: devir tabanının ertesi günü (YYYY-MM-DD; UTC takvim aritmetiği).
 const nextDayOfBase = iso => new Date(Date.parse(`${iso}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
@@ -17,7 +18,7 @@ import { allocate, dayText, daysUntil, distribute, isoDay, mapHeaders, parseDay 
 import { createAccountLines } from "../lib/account-lines.mjs";
 import { oldRulePinnedPlans } from "../lib/ledger-opening.mjs";
 import { itemNumbers, itemText, numberedView, planItemNumbers, withNo } from "../lib/plan-item-no.mjs";
-import { waivesRemaining, waivesSql } from "../lib/accounts.mjs";
+import { isDevirCardEntry, waivesRemaining, waivesSql } from "../lib/accounts.mjs";
 import { extractSchedules, spreadPaid } from "../lib/insight/schedules.mjs";
 import { tabContext } from "../lib/insight/dues.mjs";
 import { planStatementPdf, receiptPdf } from "../lib/plan-report.mjs";
@@ -1491,7 +1492,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     return { own, kept, shownRule, left };
   }
   function assertRoom(user, planId, amount, { itemId = null, overpay = false, exceptId = "", op = "create", avans = true } = {}) {
-    const row = store.get("SELECT total, status FROM plans WHERE id = ? AND deleted_at IS NULL", planId);
+    const row = store.get("SELECT total, status, account_id AS accountId FROM plans WHERE id = ? AND deleted_at IS NULL", planId);
     if (!row) return;
     let split = null;
     // 2.5.3 P1b — KS41-5 = A (KULLANICI 12.12.2026 07:57 UTC, AYNEN: "hepsinde önerin" — "kapalı karta Taksit Tahsilatı girilemez; düzenlenmiş kartta sınır düzenlenmiş tutar") + KS42-3 = A
@@ -1529,7 +1530,10 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       }
     }
     if (itemId) {
-      const entries = entriesOf(planId).filter(entry => entry.id !== exceptId);
+      let entries = entriesOf(planId).filter(entry => entry.id !== exceptId);
+      // 2.5.5: devirle gelen kartın tek açılış satırı parayı en eski taksitten doldurur; geçmişi varsa eski yılın tahsilatları kendi taksitleriyle okunur (yalnız bu denetim).
+      const past = entries.some(isDevirCardEntry) ? historyCardEntries(store, row.accountId, planId) : null;
+      if (past) entries = [...past, ...entries.filter(entry => !isDevirCardEntry(entry) && !past.some(old => old.id === `plan-entry:${entry.id}`))];
       const rows = itemsOf(planId);
       const item = (own ? own.ledger : allocate({ total: row.total, status: row.status }, rows, entries, { today: today() })).items.find(candidate => candidate.id === itemId);
       const no = item ? itemNumbers(rows).get(item.id) : null;
