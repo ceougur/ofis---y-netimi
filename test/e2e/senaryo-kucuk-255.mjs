@@ -857,7 +857,10 @@ await step("F5 kutusuna dokunmadan Notu Kaydet, öbür bilgisayarın notunu ezme
   ok(not() === "Sekme iki", `F5-5 birinci sekme dokunmadan basınca ikinci sekmenin notu durur: ${not()}`);
 
   // F5-6 (dk-gunluk-3 B3): birinci sekmenin gidemeyen yazısı tarayıcıda durur; ikinci sekmede AYNI yazı yazılıp basılınca da merkeze gider ("kaydedildi" ancak ondan sonra).
-  const sakin = q => q.waitForFunction(() => !document.querySelector(".hof-toast"), null, { timeout: 20000 });
+  const sakin = async q => {
+    await q.evaluate(() => document.querySelectorAll(".hof-toast-close").forEach(button => button.click())); // uzun uyarı kapatılana kadar durur
+    await q.waitForFunction(() => !document.querySelector(".hof-toast"), null, { timeout: 20000 });
+  };
   const ikisiDe = async metin => {
     await oncekiYaz(a, metin);
     for (const q of [b, sekme]) {
