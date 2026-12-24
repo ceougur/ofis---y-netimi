@@ -115,6 +115,8 @@ describe("İptal ters kaydı ve devir", { concurrency: false }, () => {
     const company = await sirket(E, "Eski Devirli");
     const e = dosyasi(E, company);
     const { M, b } = await aralik(e, E);
+    const eskiIptal = await e.fatura(M, "2026-12-28", { net: 40, kdv: 20 });
+    await e.iptal(eskiIptal);
     E.gun("2027-01-02");
     await e.mahsup("2026-12");
     await devret(E, company);
@@ -122,8 +124,17 @@ describe("İptal ters kaydı ve devir", { concurrency: false }, () => {
     const D = await ac("2027-01-05", { yer });
     // Devredilmiş yılın faturasına bu yıl iade: arşiv, sütunu olmayan şemayla salt okunur okunur (INVOICE_SQL).
     const p = dosyasi(D, company);
-    const arsiv = await p.oku(`invoices/arsiv:2026:${b}`).catch(error => error);
-    assert.ok(!(arsiv instanceof Error), `arşiv faturası okunur: ${arsiv?.message}`);
+    const iade = await D.ok("iade edilebilir (arşiv)", D.api.get(p.w(`invoices/arsiv:2026:${b}`)));
+    assert.ok(iade.lines?.length, "arşiv faturası okunur");
+    // Geçmiş yıl görünümü (2.5.4'ün arşivi, sütun yok): iptal edilmiş belgenin kartı ve iptali okuyan bütün raporlar açılır; 2.5.4'ün iptali defterde yoktur.
+    const g = islemler(D.srv.app, D.api, { adres: url => `${at(url, company)}&hofArchive=2026` });
+    const kart = await g.oku(`invoices/${eskiIptal}`);
+    assert.equal(kart.status, "cancelled");
+    assert.deepEqual((await g.kdv("2026-12-01", "2026-12-31")).satirlar.filter(row => /İptal/.test(row)), []);
+    assert.deepEqual((await g.yevmiye("2026-12-01", "2026-12-30")).map(row => row[1]), ["Satış faturası", "Satış faturası"]);
+    await g.rapor("stopaj-tevkifat", "from=2026-01-01&to=2026-12-31");
+    await g.rapor("buyuk-defter", "from=2026-01-01&to=2026-12-31&glAccount=191");
+    assert.equal((await g.oku("financial-statements/income-statement?from=2026-01-01&to=2026-12-31")).subtotals.netSatislar, 600000);
     await yenile(D, company, b, M);
   });
 
