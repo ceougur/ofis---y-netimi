@@ -3,6 +3,8 @@
 // açılışları ve "Açılış…" açıklamalı eski Borç / Alacak Yaz — göç 48'de aday, onaya kadar 519, S47) yeni kuralda AYNEN 519'dur; öbür hesaplar değişmez. Bu dönüşüm
 // programın kodundan değil karar metninden (açılış karşı hesabı 519; 500 yalnız Açılış Eşleştirme Fişi). KG-5 / açılış evrakı / S49 içeren veride kullanılmaz (o farklar
 // kural kimliğiyle ayrıca yazılır).
+import { bugunkuAdlarla } from "./hesap-adlari-255.mjs";
+
 const NAME_519 = "Eşleştirilecek Açılış Bakiyeleri";
 
 /**
@@ -46,9 +48,9 @@ export function trialKg5As250Defter(trial, entryCount, store) {
   return { trial: { ...trial, accounts, totals: { ...trial.totals, debit: tl(totals.debit), credit: tl(totals.credit) } }, entryCount: entries };
 }
 
-/** trialBalance / GET ledger `trial` biçimi: { accounts: [{ code, name, opening, debit, credit, balance }], totals, balanced, unbalanced } → 500 satırı 519 olur. */
+/** trialBalance / GET ledger `trial` biçimi: { accounts: [{ code, name, opening, debit, credit, balance }], totals, balanced, unbalanced } → 500 satırı 519 olur; 600 ve 602 bugünkü adıyla (hesap-adlari-255). */
 export function trialAs250Defter(trial) {
   if (!trial?.accounts) return trial;
-  const accounts = trial.accounts.map(row => (row.code === "500" ? { ...row, code: "519", name: NAME_519 } : row)).sort((a, b) => a.code.localeCompare(b.code));
+  const accounts = bugunkuAdlarla(trial.accounts).map(row => (row.code === "500" ? { ...row, code: "519", name: NAME_519 } : row)).sort((a, b) => a.code.localeCompare(b.code));
   return { ...trial, accounts };
 }

@@ -11,6 +11,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { bootVersion, tagsAvailable } from "../guvenilirlik/surumler.mjs";
+import { bugunkuAdlarla } from "./hesap-adlari-255.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 export const ESKI = "v2.5.1";
@@ -82,7 +83,7 @@ export function kopya(durum) {
 
 const unwrap = res => (res.data && typeof res.data === "object" && "ok" in res.data ? (res.data.ok ? res.data.data : res.data) : res.data);
 
-/** Durumun KOPYASINI verilen sürümle açar, okumaları yapar (her biri { status, data }), kapatır, kopyayı siler. */
+/** Durumun KOPYASINI verilen sürümle açar, okumaları yapar (her biri { status, data }), kapatır, kopyayı siler. Eski sürümün yanıtında 600 / 602 bugünkü adıyla (hesap-adlari-255). */
 export async function oku(surum, durum, okumalar) {
   const yer = kopya(durum);
   const server = await bootVersion(surum, { dataDir: yer.dataDir, backupDir: yer.backupDir, maxCompanies: 10, now: SAAT, integrityScan: false });
@@ -92,7 +93,7 @@ export async function oku(surum, durum, okumalar) {
     const out = {};
     for (const [ad, url] of Object.entries(okumalar)) {
       const res = await api.get(url);
-      out[ad] = { status: res.status, data: unwrap(res) };
+      out[ad] = { status: res.status, data: surum === ESKI ? bugunkuAdlarla(unwrap(res)) : unwrap(res) };
     }
     out.$durum = { lock: lockOf(server.app), coverage: server.app.ledger.snapshots.state().coverage || "" };
     return out;
