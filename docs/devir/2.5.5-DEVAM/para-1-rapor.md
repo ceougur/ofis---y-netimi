@@ -1,7 +1,7 @@
 # para-1 raporu
 
 ÖLÇÜM KAPISI: 6bcc7e036 (ana oturum koştu, geçti). İKİNCİ ÖLÇÜM HAZIR: ecf2080f3 (ana oturumda; sonucu bana bildirilmedi).
-Taban t255-zemin = 822052f80. SÜREN KOŞU: son dar liste (iki saat dilimi).
+Taban t255-zemin = 822052f80. SÜREN KOŞU: kâhin cari.
 
 ## 1. Sonuç
 Devredilmiş dosyada müşterinin borç sırası hiç devredilmemiş ikizininkiyle aynı: P40 (8 tohum, 504 cari, ikinci yıl devri dahil) fark 0; iş emrinin hücreleri iki dosyada elle hesaba eşit. Para / kapama kuralı değişmedi, kullanıcıya soru yok.
@@ -52,7 +52,22 @@ Açılış işinin sayımı (100 bin satır, 1.484 cari, işçi doğrudan çağr
 Yazım süresi kısaltılmadı: collectHistory 3,3 sn + writeHistory 14,9 sn (cari başına üç kuyruk koşusu, ölçütün kendisi); ucuz yol bulunmadı.
 
 ## 4. Eski kodda kırmızı, yeni kodda yeşil
-@@KOSULAR@@
+Son kod 2bf8999d2 (b3799f87b yalnız rapor). Ham çıktı docs/kanit/2026-12-24/para-1-*.
+| Koşu | Eski kod (822052f80) | Yeni, UTC | Yeni, Europe/Istanbul |
+|---|---|---|---|
+| beş yeni test dosyası | aşağıda | 135/135 | 135/135 |
+| P40 (8 tohum) | 0/8, (a) 137 fark | 8/8 | 8/8 |
+| matris-253 + iki-kart-254 | - | 124/125 (yalnız I12 / K14, bölüm 7) | 124/125 (aynı) |
+| iş emrinin dar listesi (11 dosya) | - | 214/214 | 214/214 |
+| kaynak tarayıcılar (5 dosya) | - | 79/79 | - |
+| güvenilirlik (kısa) · mutabakat 1.500 işlem, tohum 3 · kâhin defter | - | 2/2 · 1/1 · 187/187 | - |
+| kâhin cari | - | @@KAHIN@@ | - |
+Eski kodda kırmızı nedenleri (gelen, beklenen):
+- P01 0/0 · 0,300,300 (300 · 300,300,0) · P02 409 "Seçilen 1. taksit ödendi" · P03 0,200,300 (0,300,200) · P04 100,0,300 (0,100,300) · P05 200 · 0 (0 · 200) · P06 550 · 0/150/400 (400 · 150/0/400) · P10 100 · 0/0 (50 · 0/50) · P12 300 · 0,300,300 (600 · 300,300,0) · P13 50 (150) · P47 90 (30).
+- P23: P05, P06, P10'da Vade Takip eski sayı; satırsız iki kalem takvimde 0 (300), cari kartında yok. P24, P25: "120 = -200,00", 409 "Normal cari hesaba işlenecek kısım", devirde "Devir Denetimi Tutmadı". P27: P48 50 (150); P49b 120/128 100/300 (150/250). P29, P32, P38: geçmiş yok.
+- P33 409 "Bu faturanın 1 iade faturası var" · P34 "devir kalemini bağlı tutarın altına indiriyor" · P35 durmadı · P36 yalnız KDV nedeni · P37 beş hücre eski cümle. İlk koşuda bu dosyanın hücreleri iptal oldu (hazırlık adımı 409 aldı); eski kopyada hazırlık hataya dayanıklı yapılıp 0/9 ayrı ayrı okundu.
+- 3.0a 8/17 (P42 150 · 50,150; beklenen 0 · 200,150) · 3.0b 24/36 (P48 50, P49 0, P48b 250, P49b 0, P50 200; beklenen 150, 150, 300, 150, 300).
+- İş emrinin kırmızı beklediği P07 ve P16 eski kodda bu tabanda YEŞİL: P16'da yanlış olan taksit sayısı değil iadenin kaydı (P27'de 100 / 200, beklenen 300); P07'nin nedeni araştırılmadı, ikisi de gerileme bekçisi olarak kaldı.
 
 ## 5. DERS 59 ve mutantlar (kopyada, tek tek; eklenen satır bozuldu, test koşuldu, geri alındı)
 | Mutant | Kırmızı hücre |
@@ -66,7 +81,7 @@ Yazım süresi kısaltılmadı: collectHistory 3,3 sn + writeHistory 14,9 sn (ca
 | kart değişikliği görülmez | P05, P06, P23 x 4, P27, cari kartı: 8 |
 | devrin kendi kilidi sayılmaz | P30 |
 | şüpheli kayıt okuma gerekçesi değil | P47 |
-| eski yılın satış / alış netleşmesi bilinmez | @@NET@@ |
+| eski yılın satış / alış netleşmesi bilinmez | P40: 8 tohumun 4'ü (hücrelerde yaşıyordu) |
 | kilit kesiği yok (3.8) | P24 x 2, P25 x 3 |
 | taksit geçmişi okunmaz (3.9) | P02 |
 | yaşlandırma geçmişi yok (3.7) | P22, P23 SATIRSIZB |
@@ -74,8 +89,8 @@ Yazım süresi kısaltılmadı: collectHistory 3,3 sn + writeHistory 14,9 sn (ca
 Hücrelerin "yanlış kod ne verir" sayıları test/devir-gecmis-255'in `yanlis` alanında.
 
 ## 6. KOMŞULAR (git grep)
-- `waitJob|devir/uygula`: 36 dosya · `DEVIR_TABLE_CLASSES|APPLY_RULES|LATEST_VERSION`: 54 · `doubtfulBefore|linkedShares|doubtful-normal-exceeds`: 18 · `iletiDenetimi|YENILE_ACIK`: 45. Devirli, şüpheli ve ileti olanlar koşuldu (69 test dosyası):
-@@KOMSU@@
+- `waitJob|devir/uygula`: 36 dosya · `DEVIR_TABLE_CLASSES|APPLY_RULES|LATEST_VERSION`: 54 · `doubtfulBefore|linkedShares|doubtful-normal-exceeds`: 18 · `iletiDenetimi|YENILE_ACIK`: 45. Devirli, şüpheli ve ileti olanlar koşuldu (78 test dosyası, bir kısmı dar listeyle ortak):
+  - komsu-devir (19 dosya) 167/168: tek kırmızı 'Mahsup İki' (bölüm 7) · komsu-ileti (22) 174/174 · komsu-kuyruk (15) 244/244 · Yenile (13) 106/106 · şüpheli / yaşlandırma (9) 212/212.
 - tyk-api-250 ve kasa-acilis-once-250 (S81, S56) AYNEN yeşil.
 - ZEMİNİN BİLİNEN KIRMIZISI (hesap adı 600 / 602): acilis-isareti-246, goc-246-iade-bagi, banka-210-goc-zinciri, c6on-surum-sinif, c6on-bulgu1; koşmadım, dosyalara dokunmadım.
 
@@ -98,7 +113,7 @@ server/app.mjs, kanca satırı (cancelRenewInvoices): 3.10 (c) iadeyi programın
 
 ## 11. DENENMEYEN / DOĞRULANMADI
 - Açılış süresi, 3.6-3.9 ekranlarının 100 binlik veride önce / sonrası, olay döngüsü: ölçülmedi (ana oturumda). Kart penceresi artık devirle gelen kartta bir geçmiş satırı daha okur.
-- Tam npm test, e2e yığını, Windows, komşu dosyaların tamamı, 5.000 x 2 mutabakat: koşulmadı. Devri Yenile'nin yeni cümleleri ekranda görülmedi, API yanıtından okundu.
+- Tam npm test, e2e yığını, Windows, komşu dosyaların tamamı, 5.000 x 2 mutabakat: koşulmadı ya da bitmedi (mutabakat 20 dakika sınırına takıldı, BELİRSİZ; yerine 1.500 işlem koştum). Devri Yenile'nin yeni cümleleri ekranda görülmedi, API yanıtından okundu.
 - Uygulama sırasında birkaç ms'lik birim denemesi yük sırası dışında koşuldu. 3.0a commit'inin (08113eb5d) iletisi kabuk hatasıyla bozuk; doğru açıklama f662a006b iletisinde.
 
 ## 12. Ekran görüntüleri
