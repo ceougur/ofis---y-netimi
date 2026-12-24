@@ -1,3 +1,4 @@
+ANA YANIT HAZIR: b28cdeb7d (03:21 UTC) — SIRA 1 (iskelet), 2 (3.2, 3.4), 3 (3.3), 4 (3.10), 5 (3.5–3.9, zemin gelmeden; M20 zemini bekler) bitti; SÜREN KOŞU: iki TZ + dar liste + senaryo-bkt2
 İSKELET HAZIR: d0d66d622 (02:07 UTC)
 
 # tablo-m raporu
