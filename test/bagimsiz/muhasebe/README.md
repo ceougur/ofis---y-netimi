@@ -14,17 +14,17 @@ ve çelişirse O geçer. Bölüm bulma: satır numarası değil kural numarası 
 | İki yönlü bakiyenin netleşmesi, Açık Faturalar görünümü | Bakım 2 R5 | Bakım 14 İ4 (şüpheli fatura); bakım 18 İ18-2; bakım 22 İ22-5 (devirli) |
 | Mahsup Et, açık sınırı | Bakım 21 İ21-7 | Bakım 22 İ22-3, İ22-4 (geri yüklenen); K-D 2 KD2-1, K-D 3 KD3-5, bakım 18 İ18-3 (devir) |
 | Satıştan / alıştan iade ve kart küçülmesi | Bakım 2 R4; bakım 13 Ü1 | Bakım 15 İ15-6; bakım 16 İ16-12, İ16-13; bakım 17 İ17-1 – İ17-3; bakım 19 İ19-6 |
-| **Fatura iptali (ters kayıt)** | **Bakım 23 İ23-1 – İ23-6, İ23-8, İ23-9** | Önceki iz bırakmayan iptal yalnız `yedekten: true` için; kart sonucu bakım 4 Y8, Y9 ve bakım 14 İ2, İ3 aynen |
-| Fatura silme | Bakım 2 R9 | Bakım 23 İ23-7 |
+| **Fatura iptali (ters kayıt)** | **Bakım 23 İ23-1 – İ23-6, İ23-8, İ23-9** | Önceki iz bırakmayan iptal yalnız `yedekten: true` için; kart sonucu bakım 4 Y8, Y9 ve bakım 14 İ2, İ3 aynen; bakım 24 İ24-3 (iptal ayı mahsupluysa SUS = bilinen sınır) |
+| Fatura silme | Bakım 2 R9 | Bakım 23 İ23-7; **bakım 24 İ24-2** (alışta ay = KDV İndirim Dönemi, boşsa belge ayı; İ23-7'nin susması kalktı) |
 | Taksit kartı: Kartı Kapat, kapalı karta tahsilat | Bakım 2 R6; bakım 14 İ8 | K-D 3 KD3-2; bakım 23 İ23-16 (tahsilat reddi) |
 | Mevcut Borcu Taksitlendir kartı | Bakım 13 Ü21; bakım 14 İ1 – İ3 | — |
 | Excel kartı (KG-5), günü ve önceden ödeneni | K-D 2 KD2-4 (Kayıt Tarihi) | Bakım 8 W16'nın yerine geçti; bakım 16 İ16-10, İ16-16; bakım 17 İ17-8; bakım 19 İ19-5; bakım 14 İ9 |
 | Karşılıksız evrak | Bakım 2 R20; bakım 3 T1 – T8 | Bakım 4 Y10 – Y12; bakım 5 Z1, Z2 |
 | Carisiz evrak | Bakım 8 W6 – W9 | Bakım 8 Q2 (carisiz alınan evrakın karşılıksızı) |
 | Şüpheli alacak (128), 120 / 128 payı | Model kapsamı "Şüpheli caride alacak satırları"; bakım 2 R14 | Bakım 4 Y1 – Y7; bakım 5 Z5 – Z7; bakım 6 X1 – X6; bakım 12 Ş13 – Ş15; bakım 13 Ü12 – Ü14, Ü20 |
-| **Değersiz Alacak: kısmi yazım, KDV payı** | **Bakım 23 İ23-12** | — |
+| **Değersiz Alacak: kısmi yazım, KDV payı** | **Bakım 23 İ23-12** | **Bakım 24 İ24-4** (Mevcut Borç kartının içindeki faturada pay 0) |
 | **Alacak Yaz'ın nedeni (611 / 770.90)** | **Bakım 23 İ23-10** | — |
-| Gider türü ve hesabı | Bakım 2 R17; bakım 13 Ü3 | Bakım 23 İ23-11 (Diğer Giderler → 770; boş tür AÇIK SORU) |
+| Gider türü ve hesabı | Bakım 2 R17; bakım 13 Ü3 | Bakım 23 İ23-11 (Diğer Giderler → 770; boş tür AÇIK SORU); **bakım 24 İ24-1** (soru kapandı: alan yazılmazsa 770; gerçekten boş tür 770.90, dilde yok) |
 | Gider Ödemesi, Karşılığını Yaz | Bakım 15 İ15-1 | Bakım 23 İ23-14 (kutunun sonradan işaretlenmesi) |
 | Ödeme Hatırlatma, Ödeme Sözü | Bakım 2 R13; bakım 8 W12, W13 | Bakım 9 P1 – P4; K-D KD7 (devir) |
 | Açılış eşleştirme, "Açılış Olabilir" (KG-16) | Bakım 2 R18; bakım 8 W1 – W5 | Bakım 13 Ü16; K-D KD3 (devri durdurur) |
@@ -42,11 +42,12 @@ ve çelişirse O geçer. Bölüm bulma: satır numarası değil kural numarası 
 | **Kural Farkı'nın Bilanço / Gelir Tablosu'ndaki yeri** | **Bakım 23 İ23-15** | — |
 | Cari türü değişikliği | K-D KD21 | Bakım 16 İ16-17; bakım 17 İ17-5 |
 | Devir: açık kalemler, cari satırı, açılış | Bakım 2 R7, R10 – R12; K-D KD5, KD6, KD11 | K-D 3 KD3-12; bakım 17 İ17-7; bakım 20 İ20-5, İ20-6; bakım 22 İ22-5 |
-| Devir: stok, POS, kredi, evrak, 590 / 591 | K-D KD1, KD2, KD12, KD13; K-D 3 KD3-7, KD3-8 | Bakım 16 İ16-5 – İ16-8; bakım 17 İ17-13 |
+| Devir: stok, POS, kredi, evrak, 590 / 591 | K-D KD1, KD2, KD12, KD13; K-D 3 KD3-7, KD3-8 | Bakım 16 İ16-5 – İ16-8; bakım 17 İ17-13; **bakım 24 İ24-5** (fiyatı hiç olmayan ürün) |
+| **İkinci ve üçüncü yıl devri: geçmiş yılların kârı / zararı** | K-D KD2; EK-1 M4, EK-2 26 (R11) | **Bakım 24 İ24-6** (kural aynı; üçüncü yıl, zarar + kâr, sonucu 0 olan yıl) |
 | Devir neden durdu (redler), ikinci devir | K-D 2 KD2-5, KD2-7 | Bakım 16 İ16-1; bakım 20 İ20-3 |
 | Devredilmiş yıla düzeltme, Devri Yenile, Geri Al | K-D KD10, KD23 | Bakım 16 İ16-11; bakım 23 İ23-2 (iptal, "Kod sırasında netleşen") |
 | Satış / tahsilat / ödeme toplamları | K-D 3 KD3-3 | Bakım 16 İ16-16 |
-| Modelde olmayan / susulan yerler | "DENENMEYEN / BİLİNEN SINIRLAR (modelin)"; her bakımın DENENMEYEN bölümü | Bakım 9 P9; bakım 12 Ş8; bakım 14 İ5 – İ7; bakım 23 |
+| Modelde olmayan / susulan yerler | "DENENMEYEN / BİLİNEN SINIRLAR (modelin)"; her bakımın DENENMEYEN bölümü | Bakım 9 P9; bakım 12 Ş8; bakım 14 İ5 – İ7; bakım 23; bakım 24 ("zincirleme ikinci yıl devri senaryoda yok" sözü s134, s135, s233 – s238 ile geçersiz) |
 
 ## Dosyalar
 | Dosya | Ne |
@@ -3459,3 +3460,23 @@ açık kalemler). s214a — TYK kalanıyla taşıyan (bakım 21) kod devirli Aç
 | İ24-6 | C5, S-255-21 = A: "2028'de 2026 için 100.000, 2027 için 80.000 ayrı ayrı görünür"; her geçmiş yıl KENDİ yılıyla, netleştirilmez; son yıl 590 / 591; sonucu 0 olan yıl için kayıt yok | K-D KD1, KD2, M4: kapanışın ilk adımı 590 / 591 → 570.Y / 580.Y | AYNEN beklenir (s134, s135 kararın iki yıllık örneğini zaten taşıyor). Üçüncü yıl, zarar + kâr karışımı ve sonucu 0 olan yıl sınanmamıştı → senaryo. Eş: 2026 hiç devredilmeden 31.12.2027'de tek devir (M4 yolu) → 2028 açılışı aynı | yeni s233, s234, s234t, s238 | tek |
 
 Sıra: bu bölüm → elle beklenenler (model değişmeden commit) → model → öz test → mutant → eski kâhin kırmızısı → fark → dizin.
+
+### Senaryolar (bakım 24) ve ders 59 — "hangi yanlış kod bu testi geçerdi?"
+| Senaryo | Konu | Eş | Yakalanan yanlış kod | Eski kâhin |
+|---|---|---|---|---|
+| s233 | üç yıl üst üste kâr | — | geçmişi tek 570 satırında toplayan, aktarımı üçüncü devirde atlayan ya da kapanan yılın adına yazan | yeşil (zaten doğruydu) |
+| s234 / s234t | zarar 30.000, kâr 80.000, kâr 50.000 | s234t: 2026 ayrıca devredilmeden tek devir | zarar ile kârı netleştiren (özkaynak toplamı aynı, satır ayırır) | yeşil (zaten doğruydu) |
+| s235 | fiyatsız ürün, 10 × 25 TL | — | 0 ile açan, sonraki yılın girişini alan (400), iki girişi ortalayan (325). AYIRT EDİLEMEZ: ağırlıklı ortalama ile son giriş (İ24-5 (c)) | yeşil (zaten doğruydu) |
+| s236 | alış silmede bakılan ay | — | belge ayına bakan, iki aydan biri mahsupluysa reddeden | kırmızı (susuyordu) |
+| s237 / s237d | Mevcut Borç kartında KDV payı 0 | s237d devirsiz | kartın içindeki faturadan pay ayıran, bütün kartlara 0 yazan | kırmızı (susuyordu) |
+| s238 | sonucu 0 olan yıl | — | 0 yıl için satır açan, zararı eski kârdan düşen | yeşil (zaten doğruydu) |
+
+### SÜRÜCÜ İÇİN (bakım 24)
+- Yeni işlem türü, rapor adı ve red kodu YOK. `gider_turu` yazılmamış gider alışında `diger` gönderilir (İ24-1).
+- s236'daki `sil` yanıtları: A1, A2 → FATURA_SIL_KDV_MAHSUPLU; A3 ve mahsup geri alındıktan sonra A1 → kabul. s233 – s238 aynı dosyada iki ya da üç devir ister.
+- s235'te U3 kart fiyatı BOŞ açılır; 05.01.2027 girişi 20.12.2026 girişinden ÖNCE yazılır.
+
+### KULLANICIYA SORULMALI / DENENMEYEN / BİLİNEN SINIRLAR (bakım 24)
+- **KULLANICIYA SORULMALI (İ24-5 (c)):** kart fiyatı olmayan ürüne aynı yıl farklı fiyatlı iki faturasız giriş (10 × 25, 10 × 35; K'de 20). (A) kitap §5.1 ağırlıklı ortalama: 600 TL; (B) S-255-28'in sözüyle son giriş: 700 TL. Kâhin senaryo kurmaz; modelin verdiği sayı A'dır, kanıt sayılmaz.
+- **DENENMEYEN / dilde yok:** gerçekten BOŞ gönderilen gider türü; kart fiyatının gün gün değişmesi (31 Aralık'ta boş, sonra dolan kart); tutarı deftere yazılmayan fiyatlı stok girişi.
+- **BİLİNEN SINIR (SUS):** iptal ayı mahsuplu fatura (İ24-3); e-SMM'de KDV payı; faturanın yalnız bir kısmını almış Mevcut Borç kartı; fiyatsız açılış stoklu ya da fiyatlı girişi hiç olmayan kart fiyatsız ürünün devri.
