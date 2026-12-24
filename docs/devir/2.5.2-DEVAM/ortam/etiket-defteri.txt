@@ -248,3 +248,5 @@ t254-son ace3aad17
 t255-taban b1d28b5cc
 # t255-kucuk: t255-taban + derlenmiş paketin beş yaması (kucuk-e'nin başladığı yer) — YEREL etiket, 24.12.2026; commit claude/ajan-255-kucuk-e dalında
 t255-kucuk 4794e10e1
+# t255-iskelet: tablo-m'nin ortak rapor iskeleti (tablo-b buradan başlar; dal claude/ajan-255-tablo-m) — YEREL etiket, 24.12.2026
+t255-iskelet d0d66d622
