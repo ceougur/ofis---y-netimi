@@ -4599,8 +4599,10 @@ class Model:
             cari = o["cari"]
             if self.cariler[cari].get("tur", "musteri") not in ("tedarikci", "diger"):
                 # bakım 49 (§61 Y49-6) [girdi 1.5 (2)]: Müşteri türündeki caride karşılık yazılamaz — hiçbir sayı değişmez; adımın durumu / neden kodu girdide yok → o iki anahtar yazılmaz
-                self._durumsuz.append((a["id"], cari, hn))
-                continue
+                if self.k250:
+                    self._durumsuz.append((a["id"], cari, hn))
+                    continue
+                self.sus_dkm.append((a["id"], cari, "Y35-9 (a)", "Müşteri türlü caride Karşılığını Yaz (%s) — kararda yok — KULLANICIYA SORULMALI (§47 Y35-9 (a))" % hn))
             elif any(sp["cari"] == cari for sp in self.supheliler.values()):
                 self.sus_dkm.append((a["id"], cari, "Y35-9 (c)", "şüpheli kayıtlı caride Karşılığını Yaz (%s) — kâhinin sınırı (§47 Y35-9 (c))" % hn))
             if L and o["tarih"] <= L and self.mut != 435:
