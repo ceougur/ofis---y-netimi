@@ -3,6 +3,8 @@
 C=$1; ANAHTAR=$2; ANA=/home/user/ofis---y-netimi; D=/root/destek-ortam/ana-yk/imzali-254; P=/root/destek-ortam/ana-yedek/yedek-ana/254-paket
 [ -n "$C" ] && [ -s "$ANAHTAR" ] || { echo "commit / anahtar yolu eksik"; exit 2; }
 [ -d "$D" ] || git -C "$ANA" worktree add -q --detach "$D" "$C" || exit 1
+# Ana ağaç 24.12'den beri docs/kanit'siz (seyrek); yeni ağaç bunu devralır. Paket TAM ağaçtan üretilir.
+git -C "$D" sparse-checkout disable 2>/dev/null; [ -d "$D/docs/kanit" ] || { echo "ağaç tam değil"; exit 1; }
 [ "$(git -C "$D" rev-parse HEAD)" = "$(git -C "$ANA" rev-parse "$C")" ] && [ -z "$(git -C "$D" status --porcelain)" ] || { echo "kopya temiz değil ya da başka commit'te"; exit 1; }
 ( cd "$D" && node tools/release.mjs --anahtar "$ANAHTAR" ) || exit 1
 S=$(node -p "require('$D/package.json').version"); G="$D/dist/guncelleme"
