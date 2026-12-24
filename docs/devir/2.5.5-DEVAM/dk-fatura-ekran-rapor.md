@@ -8,7 +8,7 @@ YÜKSEK / ORTA bulgu VAR — 1 YÜKSEK (kilitli ayda cari türü), 2 ORTA (gün 
 - Adım: 10.02 satış 5.000 + KDV → 05.03 İptal Et → Dönem Kilidi 28.02 → Cari › Düzenle, tür Müşteri → Tedarikçi.
 - Yeni: 200. 05.03 mizanı 120 6.000 / 320 −6.000 (olması gereken 0 / 0); 28.02'de 120 6.000. İkinci örnekte Bilanço'da Ticari Alacaklar 7.200, Ticari Borçlar 6.000 (olması gereken 1.200 / 0). Yevmiye'de asıl kayıt 120'de, ters kayıt 320'de. Mutabakat Testi 'Kural Değişikliği Farkı 6.000' uyarısına düşer.
 - Önceki kod: 200, ama defterde iptalin izi olmadığı için 120 1.200, 320 yok, Mutabakat temiz. İptalsiz kontrol carisi iki kodda da 409 period-locked.
-- Kök: server/routes/accounts.mjs:1127 `movedThrough` yalnız account_entries ve plans okur; iptalde faturanın cari satırı silinir, defter maddesi kalır.
+- Kök: server/routes/accounts.mjs:1121 `movedThrough` yalnız account_entries ve plans okur; iptalde faturanın cari satırı silinir, defter maddesi kalır.
 - Düzeltme: aynı EXISTS'e `invoices WHERE account_id = ?1 AND cancel_date <> '' AND issue_date <= ?2` kolu.
 - Betik: b/a2.mjs (eski ↔ yeni), b/a4.mjs (en küçük örnek).
 
@@ -25,7 +25,7 @@ YÜKSEK / ORTA bulgu VAR — 1 YÜKSEK (kilitli ayda cari türü), 2 ORTA (gün 
 - Düzeltme: PDF'te kısa yazı ('191 (KDV 04.2026)') ya da sütuna genişlik. Betik: b/e1.mjs, b/e3.mjs; yevmiye.pdf, yevmiye-191.pdf.
 
 **D1 — DÜŞÜK (E2):** 28.12 faturası, Aralık mahsubu yapılmış, 03.01: Sil 'İptal Et'i kullanın … ters kayıt iptal gününe yazılır' der; İptal Et ise 409 verir ve gün 31.12'dir. İptalin iletisi doğru yolu söylediği için çıkmaz değil. invoices.mjs:4764. Betik b/a3.mjs.
-**D2 — DÜŞÜK (E1):** Aralık'tan sonra Ocak da mahsup edilmişse iptalin iletisi yalnız Aralık'ı geri almayı söyler; o adım 409 'Önce sonraki ayın (Ocak 2027) mahsubunu geri alın' der, onu izleyince yol sonuç verir. invoices.mjs:4014. Betik b/a1.mjs.
+**D2 — DÜŞÜK (E1):** Aralık'tan sonra Ocak da mahsup edilmişse iptalin iletisi yalnız Aralık'ı geri almayı söyler; o adım 409 'Önce sonraki ayın (Ocak 2027) mahsubunu geri alın' der, onu izleyince yol sonuç verir. invoices.mjs:4010. Betik b/a1.mjs.
 **D3 — DÜŞÜK (E3):** Gelir Tablosu ve Büyük Defter'de 770.90'ın adı 'Sınıflandırılmamış Kasa / Banka Giderleri'; artık türü boş fatura kalemi de orada. Dipnot doğru. financial-statements.mjs:45.
 
 ## İddialar
@@ -44,5 +44,5 @@ B1 dışında çelişki bulunmadı. docs/BANKA-MODULU-PLAN.md:1560 (A3) AYNEN: "
 
 KULLANICIYA SORULMALI: yok.
 SONRAKİ SÜRÜME: aynı günün Yevmiye sırası düzenlenen faturanın peşin satırında hâlâ değişiyor (yazım sırası; önceki kodda da). Toplu İptal penceresi ters kaydı, Toplu Sil penceresi iki yeni nedeni saymıyor (sonuç bildirimi doğru). KDV Özeti'nde TOPLAM Belge sayısı iptali ikinci belge sayar.
-DOĞRULANMADI: telefonda Yevmiye tablosu bir görüntüde boş çıktı (TELEFON-SONUC).
+DOĞRULANMADI: telefonda Yevmiye tablosu bir görüntüde boş çıktı; iki kodda ayrı koşuda yinelenmedi (12 satır da göründü, b/e5.mjs) → bulgu değil.
 DENENMEYEN: 2.5.4 ile devredilmiş dosya (yalnız 2.5.4 ile yazılmış, devirsiz dosya denendi), eşli telefonun mobil özeti, e-Fatura onay kutuları, gelen e-Fatura'dan taslak, dövizli belge, hız.
