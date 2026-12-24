@@ -16,8 +16,12 @@ KD = {
     "TAMAMLANMAMIS_ACILIS": "tamamlanmamis-acilis", "SATISLARIN_MALIYETI_TAHMINI": "smm-tahmini", "KAPANMAMIS_ONCEKI_YIL": "kapanmamis-yil", "EKSI_STOK": "eksi-stok",
     "BORCLU_360": "borclu-360", "KURAL_DEGISIKLIGI_FARKI": "kural-farki", "BILGI_AMACLI": "bilgi-amacli", "AKTIF_PASIF_FARKI": "aktif-pasif-farki",
     "EKSI_KASA": "eksi-bakiye", "TERS_BAKIYE": "eksi-bakiye",
-    "ACILIS_OLABILIR_ONAY_BEKLIYOR": None, "SINIFLANDIRILMAMIS_TAHSILAT": None, "ONCEKI_YIL_KDV_MAHSUBU_YAPILMAMIS": None, "KDV_MAHSUBU_GUNCEL_DEGIL": None,
+    # SÜRÜCÜ BAKIMI 9 (2.5.5 Bilanço ekranı): dört neden artık programda
+    "ACILIS_OLABILIR_ONAY_BEKLIYOR": "acilis-onay-bekliyor", "SINIFLANDIRILMAMIS_TAHSILAT": "siniflandirilmamis-tahsilat",
+    "ONCEKI_YIL_KDV_MAHSUBU_YAPILMAMIS": "onceki-yil-kdv", "KDV_MAHSUBU_GUNCEL_DEGIL": "kdv-mahsubu-guncel-degil",
 }
+# Bilgi satırı (Durum'u değiştirmez): kâhin kodu (':' öncesi) → program kodu
+BILGI = {"KDV_MAHSUBU_YAPILMAMIS": "biten-ay-mahsupsuz"}
 KD_TERS = {}
 for _k, _p in KD.items():
     if _p and _p not in KD_TERS:
@@ -100,7 +104,7 @@ def kd_satirlari(on, m, k):
         out.append((f"{on}_kd", c, "var" if pk.get(c) else "yok", "var" if kk.get(c) else "yok"))
     if on == "bil":
         pb = {x.get("kod"): True for x in m.get("bilgi") or []}
-        kb = {str(x): True for x in k.get("bilgi") or []}
+        kb = {BILGI.get(_kd_kanon(str(x)), str(x)): True for x in k.get("bilgi") or []}
         for c in sorted(set(pb) | set(kb)):
             out.append(("bil_bilgi", c, "var" if pb.get(c) else "yok", "var" if kb.get(c) else "yok"))
     return out
@@ -232,7 +236,7 @@ def gerekli(tur, k):
         req |= {("bil_kalem", c) for side in ("aktif", "pasif") for c, v in (k.get(side) or {}).items() if v}
         req |= {("bil_toplam", c) for c in ("aktif", "pasif", "fark", "donem_net_kari", "gecmis_yillar_kapanmamis", "gecmis_yillar_kar", "gecmis_yillar_zarar")}
         req |= {("bil_kd", c.split(":")[0]) for c in k.get("kesin_degil") or []}
-        req |= {("bil_bilgi", str(c)) for c in k.get("bilgi") or []}
+        req |= {("bil_bilgi", BILGI.get(_kd_kanon(str(c)), str(c))) for c in k.get("bilgi") or []}
         req.add(("bil_bilgi_amacli", "-"))
     elif tur == "degerleme":
         for u in k.get("urunler") or {}:

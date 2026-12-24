@@ -461,7 +461,7 @@ def calistir(ctx):
 
                 # ---- ekstre (K+1 satırları; iki seçenek)
                 ke = kah.get("acilis", {}).get("ekstre") or {}
-                ekle("ekstre_cariler", "küme", sorted(c for c, v in pc.items() if v.get("satirlar")), sorted(kah.get("acilis", {}).get("ekstre_cariler") or []))
+                ekle("ekstre_cariler", "küme", sorted(c for c, v in pc.items() if any(not gizli(s_) for s_ in v.get("satirlar") or [])), sorted(kah.get("acilis", {}).get("ekstre_cariler") or []))
                 for c in sorted(set(ke) | {c for c, v in pc.items() if v.get("satirlar")}):
                     satirlar = [s_ for s_ in (pc.get(c) or {}).get("satirlar") or [] if not gizli(s_)]
                     ptop = {}

@@ -172,9 +172,18 @@ try {
         }
         break;
       }
-      case "iptal":
-        await gonder(o, "POST", `/api/workspace/invoices/${ids[o.fatura]}/cancel`, { reason: "Müşteri vazgeçti" }, () => null);
+      case "iptal": {
+        // 2.5.5 S-MMI-1 = A: iptal GÜNÜ deftere yazılır (ters kayıt) ve program onu "bugün"den alır → iptal olayın kendi gününde yapılır, sonra saat eski anına döner. Kâhinin beklentisi değişmedi
+        // (F11 aynı gün iptal: iki madde, net 0).
+        const an = server.clock.ms();
+        server.clock.set(`${t}T12:00:00`);
+        try {
+          await gonder(o, "POST", `/api/workspace/invoices/${ids[o.fatura]}/cancel`, { reason: "Müşteri vazgeçti" }, () => null);
+        } finally {
+          server.clock.set(an);
+        }
         break;
+      }
       case "tahsilat":
       case "odeme": {
         const yol = { nakit: { method: "cash" }, havale: { method: "bank", bankAccountId: ids.B }, pos: { method: "card", posId: ids.POS, installments: 1 }, kart: { method: "card", bankAccountId: ids.K } }[o.yol];

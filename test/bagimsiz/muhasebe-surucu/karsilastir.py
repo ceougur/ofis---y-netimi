@@ -242,6 +242,12 @@ def gorunumler(bak):
     return {"ana": {k: v for k, v in ana.items() if v}, "alt": {k: v for k, v in alt.items() if v}, "cari": {k: v for k, v in cari.items() if v}}
 
 
+def gorunumler_(bak, anlik):
+    """gorunumler + (varsa) kâhinin modül bakiyesinden cari görünümü (SÜRÜCÜ BAKIMI 9)."""
+    g = gorunumler(bak)
+    return {**g, "cari": dict(anlik.modul)} if getattr(anlik, "modul", None) is not None else g
+
+
 def donem(bak):
     """6 / 7 sınıfı dönem hareketi (borç − alacak, devir hariç)."""
     out = defaultdict(int)
@@ -549,6 +555,12 @@ for x in P["olaylar"]:
             tyk_anlik[ro["ad"]] = {"kahin": kah_t, "kartlar": bugun_kartlar(int(no)), **({"susma": hata_t} if hata_t else {})}
         ikili, hata = guvenli(lambda: (mk.kopya_bakiye(), mb.kopya_bakiye()))
         ka, kb_ = ikili if ikili else (None, None)
+        # SÜRÜCÜ BAKIMI 9 (2.5.5 S-MMI-1): raporun gününden SONRA iptal edilmiş fatura Ana Defter'de o gün durur, cari kartında (Cari Mizanı) durmaz — kâhin de ikisini ayrı verir
+        # (`moduller`). Böyle raporda `cari` alanı kâhinin modül bakiyesiyle karşılaştırılır; iptal yoksa eski karşılaştırma.
+        gun_ = ro.get("son") or ro.get("tarih")
+        if ikili and gun_ and any(y["tur"] == "iptal" and not y.get("yedekten") and (y.get("tarih") or "") > gun_ and padim.get(str(n_), {}).get("durum") == "yapildi" for n_, y in enumerate(olaylar[: int(no)], start=1)):
+            for hedef_, m_ in ((ka, mk), (kb_, mb)):
+                hedef_.modul = {k_[1]: v_ for k_, v_ in m_.canli.moduller(gun_).items() if isinstance(k_, tuple) and len(k_) == 2 and k_[0] == "cari" and v_}
         rapor_sirasi.append((x, ka, kb_, list(aciklanan), hata))
         continue
     else:
@@ -624,6 +636,8 @@ for r_ in OZ.get("kahin_redler") or []:
 
 
 RED_KOD_ESLEME = {"POS_IADE_ASIMI": ["pos-refund-exceeds"],
+                  # SÜRÜCÜ BAKIMI 9 (2.5.5 Gider Ödemesi; server/lib/expense-payment.mjs): müşteri carisi · çek / senet · faturaya bağlı ödeme · listede olmayan Gider Türü
+                  "GIDER_ODEMESI_MUSTERI": ["expense-customer"], "GIDER_ODEMESI_EVRAK": ["expense-linked-doc"], "GIDER_ODEMESI_BAGLI": ["expense-linked-doc"], "GIDER_TURU_YOK": ["expense-code-invalid"],
                   "KDV_SIRAYLA_YIL_DEVREDILDI": ["vat-sequence-closed"]}   # SÜRÜCÜ BAKIMI 8 (İ16-3): routes/tax.mjs sequenceGate'in 409'u   # SÜRÜCÜ BAKIMI 8: kâhin red kodu → programın 409 `code`'u (server/lib/bank/pos.mjs writeRefund)
 
 
@@ -1039,7 +1053,7 @@ for x_r, a, b, acik_r, ara_hata in rapor_sirasi:
     if o["rapor"] == "mizan":
         kb, _ = a.bakiye(ufuk=o["son"], bas=o["bas"])
         bb, et = b.bakiye(ufuk=o["son"], bas=o["bas"], ceviri=True)
-        out["satirlar"] = karsilastir_gorunum(prog_rapor_gorunum(r), gorunumler(kb), gorunumler(bb), et, ad, acik_toplam=aciklanan_toplam(acik_r, son=o["son"]))
+        out["satirlar"] = karsilastir_gorunum(prog_rapor_gorunum(r), gorunumler_(kb, a), gorunumler_(bb, b), et, ad, acik_toplam=aciklanan_toplam(acik_r, son=o["son"]))
         # öz denetim: kâhinin KENDİ mizanı (beklenen dosya, dal A) — yalnız dal A ve devirsiz senaryoda birebir beklenir
         out["brut"] = {"program": r.get("mizan_toplam"), "kahin": {"borc": sum(x[1] for x in kb.values()), "alacak": sum(x[2] for x in kb.values())}}
         out["program_dengeli"] = r.get("dengeli")
@@ -1048,7 +1062,7 @@ for x_r, a, b, acik_r, ara_hata in rapor_sirasi:
         t = o["tarih"]
         kb, _ = a.bakiye(ufuk=t)
         bb, et = b.bakiye(ufuk=t, ceviri=True)
-        out["satirlar"] = karsilastir_gorunum(prog_rapor_gorunum(r), gorunumler(kb), gorunumler(bb), et, ad, sadece=lambda alan, k: alan != "ana" or k[0] in "12345", acik_toplam=aciklanan_toplam(acik_r, son=t))
+        out["satirlar"] = karsilastir_gorunum(prog_rapor_gorunum(r), gorunumler_(kb, a), gorunumler_(bb, b), et, ad, sadece=lambda alan, k: alan != "ana" or k[0] in "12345", acik_toplam=aciklanan_toplam(acik_r, son=t))
         out["program_dengeli"] = r.get("dengeli")
         if o["rapor"] == "degerleme":
             st = r.get("stok") or {}
@@ -1104,6 +1118,10 @@ for x_r, a, b, acik_r, ara_hata in rapor_sirasi:
         out["satirlar"] = [tyk_satir("kural_farki", h, prg.get(h, 0), kah_ana.get(h, 0), YOK_BUGUN, {"Ç5-KG15"}, ad)
                            for h in sorted(set(prg) | {h for h, v in kah_ana.items() if v})]
         out["program_denetimleri"] = r.get("denetimler")
+    elif o["rapor"] == "kdv_ozeti":
+        # SÜRÜCÜ BAKIMI 9: KDV Özeti (tek ay) — Hesaplanan KDV (391) ve İndirilecek KDV (191); kâhinin raporu kuruş, mahsup fişleri hariç
+        kah = (B["dallar"].get("A", {}).get("raporlar", {}) or {}).get(ad) or {}
+        out["satirlar"] = [tyk_satir("kdv_" + k, o["ay"], para((r.get("kdv") or {}).get(k)), kah.get(k), "—", {"KDV-ÖZETİ"}, ad) for k in ("hesaplanan", "indirilecek")]
     elif o["rapor"] == "acilis_fisleri":
         kah = (B["dallar"].get("A", {}).get("raporlar", {}) or {}).get(ad)
         out["satirlar"] = [tyk_satir("acilis_fisleri", o.get("tarih", ""), None, json.dumps(kah, ensure_ascii=False), None, {"D4-(7)"}, ad, yok=True)]
@@ -1114,6 +1132,14 @@ for x_r, a, b, acik_r, ara_hata in rapor_sirasi:
         out["mali_eslesme"] = "Ç6-ÖN: kalemler, tahmini SMM, Kesin Değil, bilgi, değerleme karşılaştırıldı (gt_* / bil_* / deg_* satırları)"
     out["ozet"] = {s: sum(1 for x in out["satirlar"] if (x["sinif"] == s if s in ("AYNI", "U", "SINIFLANMADI", "OLCULEMEDI", "SUSMA") else s in x["sinif"].split("/"))) for s in ("AYNI", "U", "P", "K", "R", "SINIFLANMADI", "OLCULEMEDI", "SUSMA")}
     raporlar[ad] = out
+
+# SÜRÜCÜ BAKIMI 9: Karşılığını Yaz'ın sonucu (yazılan / yazılamayan ödemeler ve nedeni) ↔ kâhinin aynı adlı raporu; programa uygulanmayan (eski sürüm, bekleyen) olayda satır yok
+for i_, o in enumerate(olaylar, start=1):
+    if o["tur"] == "karsiligini_yaz" and o.get("ad") in (P.get("karsilik") or {}):
+        kah, prg = (B["dallar"].get("A", {}).get("raporlar", {}) or {}).get(o["ad"]) or {}, P["karsilik"][o["ad"]]
+        sat = [tyk_satir("karsilik_yazilan", o["ad"], prg.get("yazilan"), sorted(kah.get("yazilan") or []), "—", {"GÖ"}, o["ad"]),
+               tyk_satir("karsilik_yazilamayan", o["ad"], prg.get("yazilamayan"), sorted(({"odeme": x["odeme"], "kod": x["kod"]} for x in kah.get("yazilamayan") or []), key=lambda x: x["odeme"]), "—", {"GÖ"}, o["ad"])]
+        raporlar[o["ad"]] = {"tur": "karsiligini_yaz", "dosya": "canli", "satirlar": sat, "ozet": {s_: sum(1 for x in sat if x["sinif"] == s_) for s_ in ("AYNI", "U", "P", "K", "R", "SINIFLANMADI", "OLCULEMEDI", "SUSMA")}}
 
 # SÜRÜCÜ BAKIMI 6: devir ön izlemesi ↔ kâhinin devir raporu (her devir × iki seçenek)
 raporlar.update(DK.calistir({"S": S, "P": P, "B": B, "M": M, "A": A, "tyk_satir": tyk_satir, "YOK_BUGUN": YOK_BUGUN}))
