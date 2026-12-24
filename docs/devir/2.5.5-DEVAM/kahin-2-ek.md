@@ -5,8 +5,9 @@
 ## 1. Dönem Kilidi yürürlükteyken faturanın kalanından fazla tahsilat (S-255-33 = A)
 OLAY (kullanıcıya gösterilen): müşterinin iki faturası var, 1.000 ve 500 TL; ilkinden 400 TL iade edildi (kalan 600); 1.100 TL'nin hepsi davalık. 31 Aralık kilitli. 6 Ocak'ta ilk faturaya 800 yazılmak isteniyor.
 YANIT (kullanıcı 24.12.2026 16:15 UTC, AYNEN: "Önerini uygula"; gösterilen öneri, AYNEN): "A (önerim): Fazlasını almasın. 2.5.5 de 2.5.4 gibi "Tutarı 600'e indirin" desin; 600'ü faturaya, 200'ü fatura seçmeden girersiniz."
-KÂHİNE DÜŞEN: S-255-7 = A DARALDI. İlk bakımın §1.2'sindeki "dönem kilitli de olsa kilitsiz de olsa aynı" yalnız tahsilat kilitten ÖNCE yazılmışsa geçerlidir (kayıt sonradan kilitlenince bozulmaz). Kilit yürürlükteyken yazılan (ya da bağı, tutarı, günü o sırada değiştirilen) bağlı tahsilatta faturanın AÇIĞINI aşan kısım, faturanın tutarını aşan kısım gibi davranır: S181 = B ve S155 = A aynen (normal borç yetiyorsa alınır ve ondan düşer, yetmiyorsa kayıt ALINMAZ).
+KÂHİNE DÜŞEN: S-255-7 = A DARALDI. İlk bakımın §1.2'sindeki "dönem kilitli de olsa kilitsiz de olsa aynı" yalnız tahsilat kilitten ÖNCE yazılmışsa geçerlidir (kayıt sonradan kilitlenince bozulmaz). Kilit yürürlükteyken yazılan (ya da o sırada bir faturaya BAĞLANAN) tahsilatta faturanın AÇIĞINI aşan kısım, faturanın tutarını aşan kısım gibi davranır: S181 = B ve S155 = A aynen (normal borç yetiyorsa alınır ve ondan düşer, yetmiyorsa kayıt ALINMAZ).
 "Yürürlükte": tahsilatın YAZILDIĞI anda konmuş olan kilidin günü, faturanın gününe eşit ya da sonra. Yıl sonu devrinin koyduğu kilit de sayılır.
+Kilitten ÖNCE yazılmış bağlı tahsilat sonradan düzeltilirse: aşan kısım BÜYÜTÜLEMEZ (ret); tutar küçültülürse, günü ya da açıklaması değişirse alınır ve kayıt kilitten önce yazılmış gibi okunmayı sürdürür ((b2)). Silinip geri yüklenirse sayılar aynı döner.
 
 Kurgular (ilk bakımın §1.2'sindeki harflerle; ayrı cari; kilitsiz eşleri DEĞİŞMEZ):
 - (a) → 800 ALINMAZ; hiçbir sayı değişmez (bakiye 1.100, şüpheli 1.100). (b) kilit tahsilattan SONRA konur: DEĞİŞMEZ (bakiye 300, şüpheli 300). (c) 300: DEĞİŞMEZ (faturanın açığını aşmıyor).
