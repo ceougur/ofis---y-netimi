@@ -1,0 +1,1594 @@
+TAP version 13
+# Subtest: kapı süzgeci — sorgu planı veriyle büyümez (EXPLAIN QUERY PLAN)
+    # Subtest: günlük işlerin hiçbirinde büyük tablo baştan sona dolaşılmaz
+    ok 1 - günlük işlerin hiçbirinde büyük tablo baştan sona dolaşılmaz
+      ---
+      duration_ms: 733.50296
+      type: 'test'
+      ...
+    # Subtest: banka hesabı yazımları da süzgeç yolunda ve büyük tablo dolaşılmadan
+    ok 2 - banka hesabı yazımları da süzgeç yolunda ve büyük tablo dolaşılmadan
+      ---
+      duration_ms: 495.66785
+      type: 'test'
+      ...
+    # Subtest: Banka Fişi yazımları da süzgeç yolunda ve büyük tablo dolaşılmadan
+    ok 3 - Banka Fişi yazımları da süzgeç yolunda ve büyük tablo dolaşılmadan
+      ---
+      duration_ms: 397.012594
+      type: 'test'
+      ...
+    # Subtest: Bankaya Tahsile Ver yazımları da süzgeç yolunda ve büyük tablo dolaşılmadan
+    ok 4 - Bankaya Tahsile Ver yazımları da süzgeç yolunda ve büyük tablo dolaşılmadan
+      ---
+      duration_ms: 354.454979
+      type: 'test'
+      ...
+    1..4
+ok 1 - kapı süzgeci — sorgu planı veriyle büyümez (EXPLAIN QUERY PLAN)
+  ---
+  duration_ms: 2882.116013
+  type: 'suite'
+  ...
+# Subtest: Şüpheli Alacaklar — aynı gün açılan kayıtlarda tahsilat önce açılandan düşer
+    # Subtest: çift 1: aynı gün 3.000 + 2.000 şüpheli → 1.500 tahsilat ilk kayıttan düşer
+    ok 1 - çift 1: aynı gün 3.000 + 2.000 şüpheli → 1.500 tahsilat ilk kayıttan düşer
+      ---
+      duration_ms: 234.903042
+      type: 'test'
+      ...
+    # Subtest: çift 2: aynı gün 3.000 + 2.000 şüpheli → 1.500 tahsilat ilk kayıttan düşer
+    ok 2 - çift 2: aynı gün 3.000 + 2.000 şüpheli → 1.500 tahsilat ilk kayıttan düşer
+      ---
+      duration_ms: 161.698014
+      type: 'test'
+      ...
+    # Subtest: çift 3: aynı gün 3.000 + 2.000 şüpheli → 1.500 tahsilat ilk kayıttan düşer
+    ok 3 - çift 3: aynı gün 3.000 + 2.000 şüpheli → 1.500 tahsilat ilk kayıttan düşer
+      ---
+      duration_ms: 146.285357
+      type: 'test'
+      ...
+    # Subtest: çift 4: aynı gün 3.000 + 2.000 şüpheli → 1.500 tahsilat ilk kayıttan düşer
+    ok 4 - çift 4: aynı gün 3.000 + 2.000 şüpheli → 1.500 tahsilat ilk kayıttan düşer
+      ---
+      duration_ms: 150.814944
+      type: 'test'
+      ...
+    # Subtest: çift 5: aynı gün 3.000 + 2.000 şüpheli → 1.500 tahsilat ilk kayıttan düşer
+    ok 5 - çift 5: aynı gün 3.000 + 2.000 şüpheli → 1.500 tahsilat ilk kayıttan düşer
+      ---
+      duration_ms: 165.311844
+      type: 'test'
+      ...
+    # Subtest: çift 6: aynı gün 3.000 + 2.000 şüpheli → 1.500 tahsilat ilk kayıttan düşer
+    ok 6 - çift 6: aynı gün 3.000 + 2.000 şüpheli → 1.500 tahsilat ilk kayıttan düşer
+      ---
+      duration_ms: 169.5741
+      type: 'test'
+      ...
+    # Subtest: çift 7: aynı gün 3.000 + 2.000 şüpheli → 1.500 tahsilat ilk kayıttan düşer
+    ok 7 - çift 7: aynı gün 3.000 + 2.000 şüpheli → 1.500 tahsilat ilk kayıttan düşer
+      ---
+      duration_ms: 171.362469
+      type: 'test'
+      ...
+    # Subtest: çift 8: aynı gün 3.000 + 2.000 şüpheli → 1.500 tahsilat ilk kayıttan düşer
+    ok 8 - çift 8: aynı gün 3.000 + 2.000 şüpheli → 1.500 tahsilat ilk kayıttan düşer
+      ---
+      duration_ms: 170.192786
+      type: 'test'
+      ...
+    1..8
+ok 2 - Şüpheli Alacaklar — aynı gün açılan kayıtlarda tahsilat önce açılandan düşer
+  ---
+  duration_ms: 2459.65323
+  type: 'suite'
+  ...
+# Subtest: Şüpheli Ticari Alacaklar — kabul tablosu (plan §3.11b; sayılar docs/2.3.0-SUPHELI-KABUL.md §2)
+    # Subtest: adım 0: borç 10.000 → 120 = 10.000, 128 = 0, cari 10.000
+    ok 1 - adım 0: borç 10.000 → 120 = 10.000, 128 = 0, cari 10.000
+      ---
+      duration_ms: 19.973559
+      type: 'test'
+      ...
+    # Subtest: adım 1: Şüpheli Alacağa Al 4.000 (05.10, Dava) → B 128 / A 120; 128 = 4.000, 120 = 6.000; cari bakiyesi 10.000 DEĞİŞMEZ
+    ok 2 - adım 1: Şüpheli Alacağa Al 4.000 (05.10, Dava) → B 128 / A 120; 128 = 4.000, 120 = 6.000; cari bakiyesi 10.000 DEĞİŞMEZ
+      ---
+      duration_ms: 123.708715
+      type: 'test'
+      ...
+    # Subtest: adım 2: Karşılık Ayır 2.500 (06.10) → B 654 / A 129; 129 = −2.500, 654 = 2.500; 128 ve cari aynı
+    ok 3 - adım 2: Karşılık Ayır 2.500 (06.10) → B 654 / A 129; 129 = −2.500, 654 = 2.500; 128 ve cari aynı
+      ---
+      duration_ms: 110.136618
+      type: 'test'
+      ...
+    # Subtest: adım 3: tahsilat 3.000 nakit (07.10) → B 100 / A 128 (önce şüpheliden); 644 kuralı B 129 / A 644 1.500; 128 = 1.000, 129 = −1.000, cari 7.000
+    ok 4 - adım 3: tahsilat 3.000 nakit (07.10) → B 100 / A 128 (önce şüpheliden); 644 kuralı B 129 / A 644 1.500; 128 = 1.000, 129 = −1.000, cari 7.000
+      ---
+      duration_ms: 907.333459
+      type: 'test'
+      ...
+    # Subtest: adım 4: Değersiz Alacak Yaz 1.000 (08.10) → B 129 / A 128 (karşılıklı; 659'a 0); 128 = 0, 129 = 0, cari 6.000 (satır cari kartında)
+    ok 5 - adım 4: Değersiz Alacak Yaz 1.000 (08.10) → B 129 / A 128 (karşılıklı; 659'a 0); 128 = 0, 129 = 0, cari 6.000 (satır cari kartında)
+      ---
+      duration_ms: 162.435087
+      type: 'test'
+      ...
+    # Subtest: kapanmış kayıt: değersiz/karşılık/çıkar 409 doubtful-closed; kayıt listede 'Değersiz Yazıldı'
+    ok 6 - kapanmış kayıt: değersiz/karşılık/çıkar 409 doubtful-closed; kayıt listede 'Değersiz Yazıldı'
+      ---
+      duration_ms: 17.114202
+      type: 'test'
+      ...
+    # Subtest: rapor verisi (GET /api/workspace/doubtful): cari, neden, tarih, tutar, karşılık, tahsil edilen, değersiz, kalan; toplamlar = satırlar; süzgeç
+    ok 7 - rapor verisi (GET /api/workspace/doubtful): cari, neden, tarih, tutar, karşılık, tahsil edilen, değersiz, kalan; toplamlar = satırlar; süzgeç
+      ---
+      duration_ms: 11.873072
+      type: 'test'
+      ...
+    1..7
+ok 3 - Şüpheli Ticari Alacaklar — kabul tablosu (plan §3.11b; sayılar docs/2.3.0-SUPHELI-KABUL.md §2)
+  ---
+  duration_ms: 3994.064094
+  type: 'suite'
+  ...
+# Subtest: Şüpheli Ticari Alacaklar — yan senaryolar (kabul §2 B–E, H, K3)
+    # Subtest: B — karşılıksız değersiz: borç 5.000 → al 5.000 → tahsilat 2.000 → değersiz 3.000: 659 = 3.000, 128 = 0, 129 = 0, cari 0
+    ok 1 - B — karşılıksız değersiz: borç 5.000 → al 5.000 → tahsilat 2.000 → değersiz 3.000: 659 = 3.000, 128 = 0, 129 = 0, cari 0
+      ---
+      duration_ms: 325.471282
+      type: 'test'
+      ...
+    # Subtest: C — Şüpheliden Çıkar: borç 8.000 → al 3.000 → karşılık 1.000 → tahsilat 500 → çıkar: B 120 / A 128 2.500, B 129 / A 644 1.000; 120 = 7.500
+    ok 2 - C — Şüpheliden Çıkar: borç 8.000 → al 3.000 → karşılık 1.000 → tahsilat 500 → çıkar: B 120 / A 128 2.500, B 129 / A 644 1.000; 120 = 7.500
+      ---
+      duration_ms: 266.27411
+      type: 'test'
+      ...
+    # Subtest: D — tahsilat şüpheliyi aşınca: al 4.000 → tahsilat 5.000: A 128 4.000 + A 120 1.000; 128 = 0, 120 = 5.000 (tek madde iki alacak satırı)
+    ok 3 - D — tahsilat şüpheliyi aşınca: al 4.000 → tahsilat 5.000: A 128 4.000 + A 120 1.000; 128 = 0, 120 = 5.000 (tek madde iki alacak satırı)
+      ---
+      duration_ms: 140.025894
+      type: 'test'
+      ...
+    # Subtest: E — iki kayıt: al 2.000 (03.10) ve 3.000 (04.10) → tahsilat 2.500 (05.10): en eski önce (kalan 0 ve 2.500); 02.10 tarihli tahsilat şüpheliden düşmez
+    ok 4 - E — iki kayıt: al 2.000 (03.10) ve 3.000 (04.10) → tahsilat 2.500 (05.10): en eski önce (kalan 0 ve 2.500); 02.10 tarihli tahsilat şüpheliden düşmez
+      ---
+      duration_ms: 357.560895
+      type: 'test'
+      ...
+    # Subtest: H — karşılıksız çek kısayolu: borç 1.000 → çek 1.000 alındı → karşılıksız → al (chequeId): neden Karşılıksız Çek, tutar evraktan; 128 = 1.000, 120 = 0
+    ok 5 - H — karşılıksız çek kısayolu: borç 1.000 → çek 1.000 alındı → karşılıksız → al (chequeId): neden Karşılıksız Çek, tutar evraktan; 128 = 1.000, 120 = 0
+      ---
+      duration_ms: 235.963905
+      type: 'test'
+      ...
+    # Subtest: K3 — çekle ödeme ve Alacak Yaz da önce şüpheliden düşer (B 101 / A 128; B 770 / A 128): 120 eksiye düşmez
+    ok 6 - K3 — çekle ödeme ve Alacak Yaz da önce şüpheliden düşer (B 101 / A 128; B 770 / A 128): 120 eksiye düşmez
+      ---
+      duration_ms: 185.461244
+      type: 'test'
+      ...
+    1..6
+ok 4 - Şüpheli Ticari Alacaklar — yan senaryolar (kabul §2 B–E, H, K3)
+  ---
+  duration_ms: 2813.892738
+  type: 'suite'
+  ...
+# Subtest: Ç7b S4 = A — mahsuptan sonra girilen, indirilecek KDV'yi azaltan kayıt girildiği ayın mahsubunda
+    # Subtest: (a) azaltan kalıntı sonraki ayın mahsubuna girer; geçmiş ay Güncel Değil sayılmaz; 191 = 391 = 0
+    ok 1 - (a) azaltan kalıntı sonraki ayın mahsubuna girer; geçmiş ay Güncel Değil sayılmaz; 191 = 391 = 0
+      ---
+      duration_ms: 170.100042
+      type: 'test'
+      ...
+    # Subtest: (b) mahsuptan sonra ikinci azaltan kayıt: birikim çift sayılmaz
+    ok 2 - (b) mahsuptan sonra ikinci azaltan kayıt: birikim çift sayılmaz
+      ---
+      duration_ms: 270.316554
+      type: 'test'
+      ...
+    # Subtest: (c) Kasım mahsubu Geri Al → kalıntı yeniden ön izlemede; 191 alacak bakiyesi taşınmayı bekler
+    ok 3 - (c) Kasım mahsubu Geri Al → kalıntı yeniden ön izlemede; 191 alacak bakiyesi taşınmayı bekler
+      ---
+      duration_ms: 52.630685
+      type: 'test'
+      ...
+    1..3
+ok 5 - Ç7b S4 = A — mahsuptan sonra girilen, indirilecek KDV'yi azaltan kayıt girildiği ayın mahsubunda
+  ---
+  duration_ms: 4398.233212
+  type: 'suite'
+  ...
+# Subtest: Ç7b S4 — ARTIRAN geç kayıt taşınmaz (bugünkü gibi Güncel Değil)
+    # Subtest: (d) Eylül mahsubundan sonra Eylül tarihli geç alış: Eylül Güncel Değil, Ekim ön izlemesi yalnız kendi 191'i
+    ok 1 - (d) Eylül mahsubundan sonra Eylül tarihli geç alış: Eylül Güncel Değil, Ekim ön izlemesi yalnız kendi 191'i
+      ---
+      duration_ms: 55.20993
+      type: 'test'
+      ...
+    1..1
+ok 6 - Ç7b S4 — ARTIRAN geç kayıt taşınmaz (bugünkü gibi Güncel Değil)
+  ---
+  duration_ms: 1244.902204
+  type: 'suite'
+  ...
+# Subtest: 2.5.4 D1 — sınıf listesi: şüpheli alacağın devri, devirsiz ikiz ↔ yeni kod ↔ 2.5.3'ün gerçek kodu
+    # Subtest: ön koşul: 66 sınıfın bütün adımları üç programda da yapıldı
+    ok 1 - ön koşul: 66 sınıfın bütün adımları üç programda da yapıldı
+      ---
+      duration_ms: 2.46571
+      type: 'test'
+      ...
+    # Subtest: yeni kodun devri ikizden yalnız BILINEN'de yazılı yerlerde ayrılır
+    ok 2 - yeni kodun devri ikizden yalnız BILINEN'de yazılı yerlerde ayrılır
+      ---
+      duration_ms: 1.753324
+      type: 'test'
+      ...
+    # Subtest: gerileme yok: 2.5.3'te ikizle aynı olan hiçbir sayı yeni kodda ayrılmaz
+    ok 3 - gerileme yok: 2.5.3'te ikizle aynı olan hiçbir sayı yeni kodda ayrılmaz
+      ---
+      duration_ms: 2.615789
+      type: 'test'
+      ...
+    # Subtest: 2.5.3 sekiz sınıfı devredemiyordu: devir 'Devir Denetimi Tutmadı' diye duruyordu
+    ok 4 - 2.5.3 sekiz sınıfı devredemiyordu: devir 'Devir Denetimi Tutmadı' diye duruyordu
+      ---
+      duration_ms: 0.363845
+      type: 'test'
+      ...
+    # Subtest: testin dişi: 2.5.3 tamamı şüpheli faturayı devirden sonra göstermiyordu
+    ok 5 - testin dişi: 2.5.3 tamamı şüpheli faturayı devirden sonra göstermiyordu
+      ---
+      duration_ms: 1.325091
+      type: 'test'
+      ...
+    1..5
+ok 7 - 2.5.4 D1 — sınıf listesi: şüpheli alacağın devri, devirsiz ikiz ↔ yeni kod ↔ 2.5.3'ün gerçek kodu
+  ---
+  duration_ms: 87724.206069
+  type: 'suite'
+  ...
+# Subtest: Silinen numara göçü (v32 E6): v2.4.3'te silinip Silinenler'de duran belgenin numarası güncellemeden sonra verilmez
+    # Subtest: G1/G3 001: tarama Silinenler'deki son fişi (FIS…003) ve makbuzu (SMM…001) kullanılmış sayar; sıradaki FIS…004 / SMM…002
+    ok 1 - G1/G3 001: tarama Silinenler'deki son fişi (FIS…003) ve makbuzu (SMM…001) kullanılmış sayar; sıradaki FIS…004 / SMM…002
+      ---
+      duration_ms: 99.193866
+      type: 'test'
+      ...
+    # Subtest: G1 Silinenler'deki G (FIS…003) geri yüklenince kendi numarasıyla döner; numara tek belgede
+    ok 2 - G1 Silinenler'deki G (FIS…003) geri yüklenince kendi numarasıyla döner; numara tek belgede
+      ---
+      duration_ms: 31.763144
+      type: 'test'
+      ...
+    # Subtest: G2 2.4.3'te numarası yeniden verilmiş E (FIS…002, şimdi F'de) geri yüklenmez: 409, belge Silinenler'de kalır, FIS…002 tek belgede
+    ok 3 - G2 2.4.3'te numarası yeniden verilmiş E (FIS…002, şimdi F'de) geri yüklenmez: 409, belge Silinenler'de kalır, FIS…002 tek belgede
+      ---
+      duration_ms: 11.44542
+      type: 'test'
+      ...
+    # Subtest: G4 002 ayrı taranır: 002'de silinmiş FIS…001 verilmez (FIS…002), 001'in tabanı 002'ye geçmez
+    ok 4 - G4 002 ayrı taranır: 002'de silinmiş FIS…001 verilmez (FIS…002), 001'in tabanı 002'ye geçmez
+      ---
+      duration_ms: 610.036847
+      type: 'test'
+      ...
+    1..4
+ok 8 - Silinen numara göçü (v32 E6): v2.4.3'te silinip Silinenler'de duran belgenin numarası güncellemeden sonra verilmez
+  ---
+  duration_ms: 3956.703704
+  type: 'suite'
+  ...
+# Subtest: gerçek eski sürüm verisinden güncel sürüme göç
+    # Subtest: v2.0.16 ile üretilmiş veri (zincir kesiti): hiçbir kayıt ve yedek kaybolmaz, eski yedekler geri yüklenir
+    ok 1 - v2.0.16 ile üretilmiş veri (zincir kesiti): hiçbir kayıt ve yedek kaybolmaz, eski yedekler geri yüklenir
+      ---
+      duration_ms: 2309.713406
+      type: 'test'
+      ...
+    # Subtest: v2.0.17 ile üretilmiş veri (zincir kesiti): hiçbir kayıt ve yedek kaybolmaz, eski yedekler geri yüklenir
+    ok 2 - v2.0.17 ile üretilmiş veri (zincir kesiti): hiçbir kayıt ve yedek kaybolmaz, eski yedekler geri yüklenir
+      ---
+      duration_ms: 6031.331822
+      type: 'test'
+      ...
+    # Subtest: v2.0.18 ile üretilmiş veri (zincir kesiti): hiçbir kayıt ve yedek kaybolmaz, eski yedekler geri yüklenir
+    ok 3 - v2.0.18 ile üretilmiş veri (zincir kesiti): hiçbir kayıt ve yedek kaybolmaz, eski yedekler geri yüklenir
+      ---
+      duration_ms: 10235.349874
+      type: 'test'
+      ...
+    # Subtest: v2.0.19 ile üretilmiş veri (zincir kesiti): hiçbir kayıt ve yedek kaybolmaz, eski yedekler geri yüklenir
+    ok 4 - v2.0.19 ile üretilmiş veri (zincir kesiti): hiçbir kayıt ve yedek kaybolmaz, eski yedekler geri yüklenir
+      ---
+      duration_ms: 8178.962834
+      type: 'test'
+      ...
+    # Subtest: v2.0.20 ile üretilmiş veri (zincir kesiti): hiçbir kayıt ve yedek kaybolmaz, eski yedekler geri yüklenir
+    ok 5 - v2.0.20 ile üretilmiş veri (zincir kesiti): hiçbir kayıt ve yedek kaybolmaz, eski yedekler geri yüklenir
+      ---
+      duration_ms: 9384.059049
+      type: 'test'
+      ...
+    1..5
+ok 9 - gerçek eski sürüm verisinden güncel sürüme göç
+  ---
+  duration_ms: 36141.600073
+  type: 'suite'
+  ...
+# Subtest: çok eski kurulum: v1.3.1 → v2.0.16 → v2.0.19 (eski adlı veri dosyası hukuk-ofisi.sqlite)
+    # Subtest: veri dosyası yeniden adlandırılmadan açılır; v1.3.1'in kendi aracıyla aldığı yedek dahil her yedek kendi şirketinde ve geri yüklenir
+    ok 1 - veri dosyası yeniden adlandırılmadan açılır; v1.3.1'in kendi aracıyla aldığı yedek dahil her yedek kendi şirketinde ve geri yüklenir
+      ---
+      duration_ms: 3625.944186
+      type: 'test'
+      ...
+    1..1
+ok 10 - çok eski kurulum: v1.3.1 → v2.0.16 → v2.0.19 (eski adlı veri dosyası hukuk-ofisi.sqlite)
+  ---
+  duration_ms: 3626.229089
+  type: 'suite'
+  ...
+# Subtest: gerçek v2.0.19 hatası: kodu değişen şirketin eski koduyla açılan yeni şirket aynı veri dosyasında
+    # Subtest: güncel sürüm çakışmayı bildirir; Ayır kayıpsız ayırır; sonra veriler karışmaz
+    ok 1 - güncel sürüm çakışmayı bildirir; Ayır kayıpsız ayırır; sonra veriler karışmaz
+      ---
+      duration_ms: 1664.518925
+      type: 'test'
+      ...
+    1..1
+ok 11 - gerçek v2.0.19 hatası: kodu değişen şirketin eski koduyla açılan yeni şirket aynı veri dosyasında
+  ---
+  duration_ms: 1664.843609
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: özet satırları
+    # Subtest: node:test TAP ve spec biçimleri; son özet alınır
+    ok 1 - node:test TAP ve spec biçimleri; son özet alınır
+      ---
+      duration_ms: 3.485858
+      type: 'test'
+      ...
+    # Subtest: projedeki arayüz senaryosu biçimleri
+    ok 2 - projedeki arayüz senaryosu biçimleri
+      ---
+      duration_ms: 2.375666
+      type: 'test'
+      ...
+    # Subtest: mutabakat ve güvenilirlik koşucuları; yarıda kalan tohum iptal sayılır
+    ok 3 - mutabakat ve güvenilirlik koşucuları; yarıda kalan tohum iptal sayılır
+      ---
+      duration_ms: 0.542903
+      type: 'test'
+      ...
+    # Subtest: defter kâhini (test:kahin-defter): fark, atlanan/reddedilen olay ve yakalanmayan mutasyon başarısız sayılır
+    ok 4 - defter kâhini (test:kahin-defter): fark, atlanan/reddedilen olay ve yakalanmayan mutasyon başarısız sayılır
+      ---
+      duration_ms: 0.558517
+      type: 'test'
+      ...
+    # Subtest: tanınmayan ya da boş çıktı özet sayılmaz
+    ok 5 - tanınmayan ya da boş çıktı özet sayılmaz
+      ---
+      duration_ms: 0.27694
+      type: 'test'
+      ...
+    1..5
+ok 12 - kanıt aracı: özet satırları
+  ---
+  duration_ms: 14.233595
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: hüküm
+    # Subtest: GEÇTİ yalnız çıkış 0 + özet temiz + en az bir test
+    ok 1 - GEÇTİ yalnız çıkış 0 + özet temiz + en az bir test
+      ---
+      duration_ms: 0.243077
+      type: 'test'
+      ...
+    # Subtest: çıkış kodu ile özet çelişirse ÇELİŞKİ (geçmedi)
+    ok 2 - çıkış kodu ile özet çelişirse ÇELİŞKİ (geçmedi)
+      ---
+      duration_ms: 0.28925
+      type: 'test'
+      ...
+    # Subtest: başarısız, yarıda, başlatılamayan
+    ok 3 - başarısız, yarıda, başlatılamayan
+      ---
+      duration_ms: 0.303725
+      type: 'test'
+      ...
+    1..3
+ok 13 - kanıt aracı: hüküm
+  ---
+  duration_ms: 1.069811
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: komut kabuksuz çalışır (Windows'ta argüman bölünmez)
+    # Subtest: Linux/macOS: komut olduğu gibi
+    ok 1 - Linux/macOS: komut olduğu gibi
+      ---
+      duration_ms: 0.484947
+      type: 'test'
+      ...
+    # Subtest: Windows: node → bu Node; npm/npx → bu Node'un npm-cli.js/npx-cli.js'i; .cmd/.bat reddedilir
+    ok 2 - Windows: node → bu Node; npm/npx → bu Node'un npm-cli.js/npx-cli.js'i; .cmd/.bat reddedilir
+      ---
+      duration_ms: 1.073682
+      type: 'test'
+      ...
+    # Subtest: gerçek: bu platformda npm aracın içinden çalışır (çıkış 0; özet olmadığı için BELİRSİZ)
+    ok 3 - gerçek: bu platformda npm aracın içinden çalışır (çıkış 0; özet olmadığı için BELİRSİZ)
+      ---
+      duration_ms: 273.488047
+      type: 'test'
+      ...
+    1..3
+ok 14 - kanıt aracı: komut kabuksuz çalışır (Windows'ta argüman bölünmez)
+  ---
+  duration_ms: 275.318041
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: gerçek koşu kaydı
+    # Subtest: alt klasörlü ad: klasör yoksa açılır, kayıt ve ham çıktı alt klasöre yazılır
+    ok 1 - alt klasörlü ad: klasör yoksa açılır, kayıt ve ham çıktı alt klasöre yazılır
+      ---
+      duration_ms: 150.305779
+      type: 'test'
+      ...
+    # Subtest: geçen komut: çıkış 0, kayıt GEÇTİ, ham çıktı ve sha256 yazılır
+    ok 2 - geçen komut: çıkış 0, kayıt GEÇTİ, ham çıktı ve sha256 yazılır
+      ---
+      duration_ms: 181.435983
+      type: 'test'
+      ...
+    # Subtest: özetinde başarısız olan ama 0 ile çıkan komut GEÇMEZ (çelişki), araç 1 döner
+    ok 3 - özetinde başarısız olan ama 0 ile çıkan komut GEÇMEZ (çelişki), araç 1 döner
+      ---
+      duration_ms: 152.614555
+      type: 'test'
+      ...
+    # Subtest: özetsiz 0 çıkış BELİRSİZ; 3 ile çıkan komut BAŞARISIZ ve gerçek kodu kaydedilir
+    ok 4 - özetsiz 0 çıkış BELİRSİZ; 3 ile çıkan komut BAŞARISIZ ve gerçek kodu kaydedilir
+      ---
+      duration_ms: 343.49234
+      type: 'test'
+      ...
+    # Subtest: kapı kanıt klasöründeki kayıt olmayan JSON'u (kâhin fark/ham çıktısı) yok sayar, çökmez (Uzun Doğrulama 19.10.2026)
+    ok 5 - kapı kanıt klasöründeki kayıt olmayan JSON'u (kâhin fark/ham çıktısı) yok sayar, çökmez (Uzun Doğrulama 19.10.2026)
+      ---
+      duration_ms: 237.441054
+      type: 'test'
+      ...
+    1..5
+ok 15 - kanıt aracı: gerçek koşu kaydı
+  ---
+  duration_ms: 1065.652708
+  type: 'suite'
+  ...
+# Subtest: yalnız belge değişen commit (ci.yml paths-ignore, kullanıcı kararı 13.10.2026)
+    # Subtest: yalnız CLAUDE.md değişen commit: hüküm koşusu olan ata commit'ten (YEŞİL)
+    ok 1 - yalnız CLAUDE.md değişen commit: hüküm koşusu olan ata commit'ten (YEŞİL)
+      ---
+      duration_ms: 0.925539
+      type: 'test'
+      ...
+    # Subtest: ata commit kırmızıysa yalnız belge commit'i de KIRMIZI
+    ok 2 - ata commit kırmızıysa yalnız belge commit'i de KIRMIZI
+      ---
+      duration_ms: 0.206376
+      type: 'test'
+      ...
+    # Subtest: kod değişen commit'in koşusu yoksa ata kullanılmaz (BELİRSİZ)
+    ok 3 - kod değişen commit'in koşusu yoksa ata kullanılmaz (BELİRSİZ)
+      ---
+      duration_ms: 0.155629
+      type: 'test'
+      ...
+    # Subtest: testlerin okuduğu plan/kanıt belgesi yalnız belge sayılmaz
+    ok 4 - testlerin okuduğu plan/kanıt belgesi yalnız belge sayılmaz
+      ---
+      duration_ms: 0.13601
+      type: 'test'
+      ...
+    # Subtest: sürüm iş listesi deseni YANLIŞ dosyayı kapsamaz (testlerin okuduğu belge, kanıt, eski kopya, büyük/küçük harf)
+    ok 5 - sürüm iş listesi deseni YANLIŞ dosyayı kapsamaz (testlerin okuduğu belge, kanıt, eski kopya, büyük/küçük harf)
+      ---
+      duration_ms: 0.076654
+      type: 'test'
+      ...
+    # Subtest: desen yalnız GitHub'ın aynı anlama geldiği alt kümeyi kullanır (`?`, `+`, `!` başka anlam — reddedilir)
+    ok 6 - desen yalnız GitHub'ın aynı anlama geldiği alt kümeyi kullanır (`?`, `+`, `!` başka anlam — reddedilir)
+      ---
+      duration_ms: 0.627587
+      type: 'test'
+      ...
+    # Subtest: ci.yml push paths-ignore listesi BELGE_YOLLARI ile aynı; pull_request süzgeçsiz
+    ok 7 - ci.yml push paths-ignore listesi BELGE_YOLLARI ile aynı; pull_request süzgeçsiz
+      ---
+      duration_ms: 0.447934
+      type: 'test'
+      ...
+    1..7
+ok 16 - yalnız belge değişen commit (ci.yml paths-ignore, kullanıcı kararı 13.10.2026)
+  ---
+  duration_ms: 3.335892
+  type: 'suite'
+  ...
+# Subtest: doğrulama kapısı: CI okuma (yalnız ci.yml, kapı işi şart)
+    # Subtest: bütün işler başarılı ve kapı işi var → YEŞİL
+    ok 1 - bütün işler başarılı ve kapı işi var → YEŞİL
+      ---
+      duration_ms: 0.2737
+      type: 'test'
+      ...
+    # Subtest: Windows işi kırmızı → KIRMIZI (Linux yeşili yetmez)
+    ok 2 - Windows işi kırmızı → KIRMIZI (Linux yeşili yetmez)
+      ---
+      duration_ms: 1.804587
+      type: 'test'
+      ...
+    # Subtest: atlanan iş yeşil sayılmaz
+    ok 3 - atlanan iş yeşil sayılmaz
+      ---
+      duration_ms: 0.205635
+      type: 'test'
+      ...
+    # Subtest: kapı işi olmayan (eski) commit YEŞİL değil
+    ok 4 - kapı işi olmayan (eski) commit YEŞİL değil
+      ---
+      duration_ms: 0.142222
+      type: 'test'
+      ...
+    # Subtest: koşu sürüyorsa, listedeki işler yeşil olsa da BEKLİYOR
+    ok 5 - koşu sürüyorsa, listedeki işler yeşil olsa da BEKLİYOR
+      ---
+      duration_ms: 0.167299
+      type: 'test'
+      ...
+    # Subtest: aynı commit'in ikinci koşusu kırmızıysa YEŞİL değil
+    ok 6 - aynı commit'in ikinci koşusu kırmızıysa YEŞİL değil
+      ---
+      duration_ms: 0.22692
+      type: 'test'
+      ...
+    # Subtest: başka iş akışlarının koşuları (ör. yayın) hükme girmez
+    ok 7 - başka iş akışlarının koşuları (ör. yayın) hükme girmez
+      ---
+      duration_ms: 0.192596
+      type: 'test'
+      ...
+    # Subtest: 240 dakikayı aşan iş adı ve süresiyle uyarılır, hüküm değişmez; süresi okunamayan iş 'yok' sayılmaz, süresiz kalır
+    ok 8 - 240 dakikayı aşan iş adı ve süresiyle uyarılır, hüküm değişmez; süresi okunamayan iş 'yok' sayılmaz, süresiz kalır
+      ---
+      duration_ms: 0.607847
+      type: 'test'
+      ...
+    # Subtest: GitHub okunamazsa ya da koşu yoksa BELİRSİZ (asla YEŞİL değil)
+    ok 9 - GitHub okunamazsa ya da koşu yoksa BELİRSİZ (asla YEŞİL değil)
+      ---
+      duration_ms: 0.204807
+      type: 'test'
+      ...
+    1..9
+ok 17 - doğrulama kapısı: CI okuma (yalnız ci.yml, kapı işi şart)
+  ---
+  duration_ms: 4.124054
+  type: 'suite'
+  ...
+# Subtest: doğrulama kapısı: CI'deki kapı işinin hükmü
+    # Subtest: dört platform + e2e, aynı sayı, bu commit → geçer
+    ok 1 - dört platform + e2e, aynı sayı, bu commit → geçer
+      ---
+      duration_ms: 0.424416
+      type: 'test'
+      ...
+    # Subtest: Windows kaydı yoksa geçmez
+    ok 2 - Windows kaydı yoksa geçmez
+      ---
+      duration_ms: 0.348372
+      type: 'test'
+      ...
+    # Subtest: çelişkili kayıt (çıkış 0, özette başarısız) geçmez
+    ok 3 - çelişkili kayıt (çıkış 0, özette başarısız) geçmez
+      ---
+      duration_ms: 0.219464
+      type: 'test'
+      ...
+    # Subtest: Windows Linux'tan az test koştuysa geçmez
+    ok 4 - Windows Linux'tan az test koştuysa geçmez
+      ---
+      duration_ms: 0.233489
+      type: 'test'
+      ...
+    # Subtest: atlanan test varsa geçmez (o platformda doğrulanmadı)
+    ok 5 - atlanan test varsa geçmez (o platformda doğrulanmadı)
+      ---
+      duration_ms: 0.129468
+      type: 'test'
+      ...
+    # Subtest: başka commit'te ya da değişmiş ağaçta koşan kayıt geçmez
+    ok 6 - başka commit'te ya da değişmiş ağaçta koşan kayıt geçmez
+      ---
+      duration_ms: 0.209932
+      type: 'test'
+      ...
+    # Subtest: işin kendisi kırmızıysa (needs) kayıtlar temiz olsa da geçmez
+    ok 7 - işin kendisi kırmızıysa (needs) kayıtlar temiz olsa da geçmez
+      ---
+      duration_ms: 0.106811
+      type: 'test'
+      ...
+    # Subtest: aynı adla iki kayıt (biri eski) geçmez
+    ok 8 - aynı adla iki kayıt (biri eski) geçmez
+      ---
+      duration_ms: 0.089151
+      type: 'test'
+      ...
+    1..8
+ok 18 - doğrulama kapısı: CI'deki kapı işinin hükmü
+  ---
+  duration_ms: 1.982114
+  type: 'suite'
+  ...
+# Subtest: doğrulama kapısı: parçalı npm test (2.5.5)
+    # Subtest: bölme: her dosya tek parçada; sıra dosya sisteminin verdiği sıraya bağlı değil; yeni dosya kendiliğinden girer
+    ok 1 - bölme: her dosya tek parçada; sıra dosya sisteminin verdiği sıraya bağlı değil; yeni dosya kendiliğinden girer
+      ---
+      duration_ms: 0.215714
+      type: 'test'
+      ...
+    # Subtest: dört platformun ikişer parçası, bütün dosyalar → geçer (iki parçanın test sayısı farklı olabilir)
+    ok 2 - dört platformun ikişer parçası, bütün dosyalar → geçer (iki parçanın test sayısı farklı olabilir)
+      ---
+      duration_ms: 2.695295
+      type: 'test'
+      ...
+    # Subtest: depoda olup hiçbir parçada koşmamış dosya varsa geçmez (listeden bilerek düşürülen dosya)
+    ok 3 - depoda olup hiçbir parçada koşmamış dosya varsa geçmez (listeden bilerek düşürülen dosya)
+      ---
+      duration_ms: 0.699461
+      type: 'test'
+      ...
+    # Subtest: parça bilgisi olmayan, başka parçayı ya da başka bölmeyi koşan kayıt geçmez
+    ok 4 - parça bilgisi olmayan, başka parçayı ya da başka bölmeyi koşan kayıt geçmez
+      ---
+      duration_ms: 0.39689
+      type: 'test'
+      ...
+    # Subtest: bir platformun parçası eksikse geçmez — beklenen listesi o kaydı unutsa bile
+    ok 5 - bir platformun parçası eksikse geçmez — beklenen listesi o kaydı unutsa bile
+      ---
+      duration_ms: 1.402609
+      type: 'test'
+      ...
+    # Subtest: dosya listesi ya da parça sayısı okunamazsa geçmez
+    ok 6 - dosya listesi ya da parça sayısı okunamazsa geçmez
+      ---
+      duration_ms: 0.310682
+      type: 'test'
+      ...
+    # Subtest: aynı parçada Windows Linux'tan az test koştuysa geçmez
+    ok 7 - aynı parçada Windows Linux'tan az test koştuysa geçmez
+      ---
+      duration_ms: 0.192706
+      type: 'test'
+      ...
+    # Subtest: kayda giren satır koşan aracın İLK satırıdır; bozuk ya da eksik satır parça sayılmaz
+    ok 8 - kayda giren satır koşan aracın İLK satırıdır; bozuk ya da eksik satır parça sayılmaz
+      ---
+      duration_ms: 0.372947
+      type: 'test'
+      ...
+    # Subtest: gerçek araçlarla: iki parça koşar, kapı geçer; koşudan sonra depoya eklenen test dosyası kapıyı kırmızı yapar
+    ok 9 - gerçek araçlarla: iki parça koşar, kapı geçer; koşudan sonra depoya eklenen test dosyası kapıyı kırmızı yapar
+      ---
+      duration_ms: 1600.5145
+      type: 'test'
+      ...
+    1..9
+ok 19 - doğrulama kapısı: parçalı npm test (2.5.5)
+  ---
+  duration_ms: 1607.139203
+  type: 'suite'
+  ...
+# Subtest: doğrulama kapısı: npm test'in parçasını koşan araç (tools/test-parca.mjs)
+    # Subtest: dosya listesi npm test'in deseniyle aynı kümedir ve iki parça onu bir kez böler
+    ok 1 - dosya listesi npm test'in deseniyle aynı kümedir ve iki parça onu bir kez böler
+      ---
+      duration_ms: 53.626173
+      type: 'test'
+      ...
+    # Subtest: bayraklar package.json'daki npm test'ten alınır; betik değişirse araç durur
+    ok 2 - bayraklar package.json'daki npm test'ten alınır; betik değişirse araç durur
+      ---
+      duration_ms: 0.640108
+      type: 'test'
+      ...
+    # Subtest: parça adresi: 1/2 ve 2/2 geçerli, öbürleri hata
+    ok 3 - parça adresi: 1/2 ve 2/2 geçerli, öbürleri hata
+      ---
+      duration_ms: 0.489677
+      type: 'test'
+      ...
+    1..3
+ok 20 - doğrulama kapısı: npm test'in parçasını koşan araç (tools/test-parca.mjs)
+  ---
+  duration_ms: 54.915637
+  type: 'suite'
+  ...
+# Subtest: doğrulama kapısı: Stop kancası ve imzalı paket kapısı
+    # Subtest: her şey yeşilse kanca durdurmaz
+    ok 1 - her şey yeşilse kanca durdurmaz
+      ---
+      duration_ms: 0.312985
+      type: 'test'
+      ...
+    # Subtest: CI sürerken/kırmızıyken kanca yanıtı BİR KEZ durdurur ve gerçek durumu verir
+    ok 2 - CI sürerken/kırmızıyken kanca yanıtı BİR KEZ durdurur ve gerçek durumu verir
+      ---
+      duration_ms: 0.235072
+      type: 'test'
+      ...
+    # Subtest: CI yeşil ama gönderilmemiş commit ya da değişmiş dosya varsa kanca durdurur
+    ok 3 - CI yeşil ama gönderilmemiş commit ya da değişmiş dosya varsa kanca durdurur
+      ---
+      duration_ms: 0.165002
+      type: 'test'
+      ...
+    # Subtest: imzalı paket kapısı: değişmiş/izlenmeyen dosya ya da yeşil olmayan CI → ret; temiz + YEŞİL → izin
+    ok 4 - imzalı paket kapısı: değişmiş/izlenmeyen dosya ya da yeşil olmayan CI → ret; temiz + YEŞİL → izin
+      ---
+      duration_ms: 0.234582
+      type: 'test'
+      ...
+    # Subtest: tools/release.mjs CI/git okunamayınca anahtarı okumadan reddeder (atlatma seçeneği yok)
+    ok 5 - tools/release.mjs CI/git okunamayınca anahtarı okumadan reddeder (atlatma seçeneği yok)
+      ---
+      duration_ms: 77.84274
+      type: 'test'
+      ...
+    1..5
+ok 21 - doğrulama kapısı: Stop kancası ve imzalı paket kapısı
+  ---
+  duration_ms: 78.958436
+  type: 'suite'
+  ...
+# Subtest: doğrulama kapısı: kanca komutu (Stop / SubagentStop)
+    # Subtest: kancayı tetikleyen klasör (ajanın worktree'si) git deposu değilse durdurur ve nedenini yazar; ikinci denemede bırakır
+    ok 1 - kancayı tetikleyen klasör (ajanın worktree'si) git deposu değilse durdurur ve nedenini yazar; ikinci denemede bırakır
+      ---
+      duration_ms: 167.625924
+      type: 'test'
+      ...
+    # Subtest: depodaki .claude/settings.json Stop ve SubagentStop kancasını bu komuta bağlar
+    ok 2 - depodaki .claude/settings.json Stop ve SubagentStop kancasını bu komuta bağlar
+      ---
+      duration_ms: 0.564085
+      type: 'test'
+      ...
+    1..2
+ok 22 - doğrulama kapısı: kanca komutu (Stop / SubagentStop)
+  ---
+  duration_ms: 168.320037
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: çağrıldığı klasörde koşar (başka worktree'den çağrılınca ana depo değil)
+    # Subtest: komut ve commit, aracın deposu değil çağrılan klasörün deposu
+    ok 1 - komut ve commit, aracın deposu değil çağrılan klasörün deposu
+      ---
+      duration_ms: 286.967471
+      type: 'test'
+      ...
+    1..1
+ok 23 - kanıt aracı: çağrıldığı klasörde koşar (başka worktree'den çağrılınca ana depo değil)
+  ---
+  duration_ms: 287.1423
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: başarısız testlerin adı, yeri ve hatası
+    # Subtest: gerçek node --test (tap): yalnız en içteki düşen testler, üst grup adıyla; yer ve hata; çıktının sonunda
+    ok 1 - gerçek node --test (tap): yalnız en içteki düşen testler, üst grup adıyla; yer ve hata; çıktının sonunda
+      ---
+      duration_ms: 232.434094
+      type: 'test'
+      ...
+    # Subtest: gerçek node --test (spec): yalnız en içteki düşen testler, üst grup adıyla; yer ve hata; çıktının sonunda
+    ok 2 - gerçek node --test (spec): yalnız en içteki düşen testler, üst grup adıyla; yer ve hata; çıktının sonunda
+      ---
+      duration_ms: 190.566509
+      type: 'test'
+      ...
+    # Subtest: Windows yolu kısaltılır; senaryo koşucusunun ✗ satırları; geçen koşuda liste boş
+    ok 3 - Windows yolu kısaltılır; senaryo koşucusunun ✗ satırları; geçen koşuda liste boş
+      ---
+      duration_ms: 2.138548
+      type: 'test'
+      ...
+    # Subtest: kapı özeti başarısız testleri adıyla yazar
+    ok 4 - kapı özeti başarısız testleri adıyla yazar
+      ---
+      duration_ms: 53.286093
+      type: 'test'
+      ...
+    1..4
+ok 24 - kanıt aracı: başarısız testlerin adı, yeri ve hatası
+  ---
+  duration_ms: 478.755974
+  type: 'suite'
+  ...
+# Subtest: kanıt aracı: ci --bekle push'tan hemen sonra koşunun oluşmasını bekler
+    # Subtest: sürüyor ya da henüz koşu yok → bekle; GitHub okunamadı, YEŞİL, KIRMIZI → bekleme
+    ok 1 - sürüyor ya da henüz koşu yok → bekle; GitHub okunamadı, YEŞİL, KIRMIZI → bekleme
+      ---
+      duration_ms: 0.352041
+      type: 'test'
+      ...
+    1..1
+ok 25 - kanıt aracı: ci --bekle push'tan hemen sonra koşunun oluşmasını bekler
+  ---
+  duration_ms: 0.431579
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M1 küçük tur 7 — devreden farkı kolu: önceki 'güncel değil' Şubat (devreden yönde) + eski devredenle kesilmiş Mart (tur 6 s5 vakası AYNEN) / önceki güncel olmayan fiş YOK (cümle AYNEN) + zincirleme uyuşmazlık
+    # Subtest: 001 D0: Ocak–Mayıs 2.400 = 391 4.500 − 191 2.100 (DEĞİŞMEDİ); Mart notu onarımı Şubat'tan söyler (Ocak–Mayıs, Mart tek ay, Nisan tek ay); ekran = PDF = Excel
+    ok 1 - 001 D0: Ocak–Mayıs 2.400 = 391 4.500 − 191 2.100 (DEĞİŞMEDİ); Mart notu onarımı Şubat'tan söyler (Ocak–Mayıs, Mart tek ay, Nisan tek ay); ekran = PDF = Excel
+      ---
+      duration_ms: 231.180164
+      type: 'test'
+      ...
+    # Subtest: 001 tabanın önerdiği onarım (yalnız Mart ve sonrası) notu kaldırmaz; notun YENİ cümlesinin adımları (Şubat'tan) kaldırır: fişler Şubat 1.000 / 0 / 800, Mart 800 / 1.000 / 0, Nisan 0 / 900 / 0; Ocak–Mayıs 2.400 = 391 − 191
+    ok 2 - 001 tabanın önerdiği onarım (yalnız Mart ve sonrası) notu kaldırmaz; notun YENİ cümlesinin adımları (Şubat'tan) kaldırır: fişler Şubat 1.000 / 0 / 800, Mart 800 / 1.000 / 0, Nisan 0 / 900 / 0; Ocak–Mayıs 2.400 = 391 − 191
+      ---
+      duration_ms: 261.98599
+      type: 'test'
+      ...
+    # Subtest: 002 önceki güncel olmayan fiş YOK (yalnız mahsupsuz Şubat): Mart cümlesi AYNEN 'bu ayın ve sonraki …'; zincirleme Nisan (Mart'ın uyuşmayan fişinden) → onarım Mart'tan; adımlarla notlar kalkar
+    ok 3 - 002 önceki güncel olmayan fiş YOK (yalnız mahsupsuz Şubat): Mart cümlesi AYNEN 'bu ayın ve sonraki …'; zincirleme Nisan (Mart'ın uyuşmayan fişinden) → onarım Mart'tan; adımlarla notlar kalkar
+      ---
+      duration_ms: 184.534727
+      type: 'test'
+      ...
+    1..3
+ok 26 - 2.5.1 M1 küçük tur 7 — devreden farkı kolu: önceki 'güncel değil' Şubat (devreden yönde) + eski devredenle kesilmiş Mart (tur 6 s5 vakası AYNEN) / önceki güncel olmayan fiş YOK (cümle AYNEN) + zincirleme uyuşmazlık
+  ---
+  duration_ms: 2411.877221
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M1 küçük tur 7 — iki 'güncel değil' ay (onarım İLKİNDEN), yıl dönümü (Aralık 2026 → Ocak 2027, fiş değişiklikten SONRA)
+    # Subtest: 001 iki 'güncel değil' (Ocak ödenecek yönde, Şubat devreden yönde): Mart notu onarımı İLK aydan (Ocak 2026); notun adımlarıyla kalkar; Ocak–Mart 700 = 391 2.200 − 191 1.500
+    ok 1 - 001 iki 'güncel değil' (Ocak ödenecek yönde, Şubat devreden yönde): Mart notu onarımı İLK aydan (Ocak 2026); notun adımlarıyla kalkar; Ocak–Mart 700 = 391 2.200 − 191 1.500
+      ---
+      duration_ms: 126.469428
+      type: 'test'
+      ...
+    # Subtest: 002 yıl dönümü: Bu Yıl (2027) ve Ocak 2027 notu onarımı '(Aralık 2026)' yılıyla söyler; notun adımlarıyla kalkar; Bu Yıl Ödenecek 800 = 391 1.000 − önceki devreden 200
+    ok 2 - 002 yıl dönümü: Bu Yıl (2027) ve Ocak 2027 notu onarımı '(Aralık 2026)' yılıyla söyler; notun adımlarıyla kalkar; Bu Yıl Ödenecek 800 = 391 1.000 − önceki devreden 200
+      ---
+      duration_ms: 153.046438
+      type: 'test'
+      ...
+    1..2
+ok 27 - 2.5.1 M1 küçük tur 7 — iki 'güncel değil' ay (onarım İLKİNDEN), yıl dönümü (Aralık 2026 → Ocak 2027, fiş değişiklikten SONRA)
+  ---
+  duration_ms: 1997.711396
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M1 küçük tur 8 — ORTA-1 AYNEN (ana oturumun orta1 vakası; bugün 03.08.2026) + fişsiz hareketsiz ay (dar kontrol tohum 86 sınıfı, 002)
+    # Subtest: 001 fişler (veri tabanı) ve iptalden önce Bu Yıl 1.500 = 391 3.900 − 191 2.400 (satır / not yok)
+    ok 1 - 001 fişler (veri tabanı) ve iptalden önce Bu Yıl 1.500 = 391 3.900 − 191 2.400 (satır / not yok)
+      ---
+      duration_ms: 36.684272
+      type: 'test'
+      ...
+    # Subtest: 001 Şubat alışı İptal Et: Bu Yıl Ödenecek 2.000 = 391 3.900 − 191 1.900 (taban 1.500 — 500 KAYIP); Temmuz satırı 'Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026)' 500 + not
+    ok 2 - 001 Şubat alışı İptal Et: Bu Yıl Ödenecek 2.000 = 391 3.900 − 191 1.900 (taban 1.500 — 500 KAYIP); Temmuz satırı 'Önceki Dönem İndirilecek KDV Azalışı (Şubat 2026)' 500 + not
+      ---
+      duration_ms: 184.592254
+      type: 'test'
+      ...
+    # Subtest: 001 Temmuz kayıtsız: rapor 0 / 500 / 0 = ön izleme (taban rapor 0 / 0 / 0); özet satırı 500; Geçen Ay / Son 30 Gün / aralık sonu bugünden sonra; Ağustos (Bu Ay) Mahsup Edilmemiş Ay notuyla
+    ok 3 - 001 Temmuz kayıtsız: rapor 0 / 500 / 0 = ön izleme (taban rapor 0 / 0 / 0); özet satırı 500; Geçen Ay / Son 30 Gün / aralık sonu bugünden sonra; Ağustos (Bu Ay) Mahsup Edilmemiş Ay notuyla
+      ---
+      duration_ms: 109.399072
+      type: 'test'
+      ...
+    # Subtest: 001 Temmuz'a satış KDV 100: rapor 600 = ön izleme, satır + not açıklar (100 + 500); Bu Yıl 2.100 = 391 − 191; Temmuz mahsubu = rapor, sonra Ağustos = ön izleme; defter
+    ok 4 - 001 Temmuz'a satış KDV 100: rapor 600 = ön izleme, satır + not açıklar (100 + 500); Bu Yıl 2.100 = 391 − 191; Temmuz mahsubu = rapor, sonra Ağustos = ön izleme; defter
+      ---
+      duration_ms: 107.86212
+      type: 'test'
+      ...
+    # Subtest: 002 fişsiz hareketsiz Mart (tohum 86 sınıfı): azalıştan önce zincire girmez; Şubat alışı İptal Et → Mart raporu 0 / 300 / 0 = ön izleme (taban 0 / 0 / 0) + satır; Nisan notla
+    ok 5 - 002 fişsiz hareketsiz Mart (tohum 86 sınıfı): azalıştan önce zincire girmez; Şubat alışı İptal Et → Mart raporu 0 / 300 / 0 = ön izleme (taban 0 / 0 / 0) + satır; Nisan notla
+      ---
+      duration_ms: 214.473885
+      type: 'test'
+      ...
+    1..5
+ok 28 - 2.5.1 M1 küçük tur 8 — ORTA-1 AYNEN (ana oturumun orta1 vakası; bugün 03.08.2026) + fişsiz hareketsiz ay (dar kontrol tohum 86 sınıfı, 002)
+  ---
+  duration_ms: 2738.746145
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M1 küçük tur 8 — yıl dönümü (Aralık azalışı Ocak'ta), iki azalış ayı, 27.11 B (hareketsiz sonraki ay tek başına)
+    # Subtest: 001 yıl dönümü: Ocak 2027 kayıtsız 0 / 0 / 0 = ön izleme, satır yok (KB2-1 = A); Kasım 2026 – Ocak 2027 1.200 = 391 − 191; Şubat 2027 (Bu Ay) notsuz; 2026 yılı 1.200 (Aralık 'güncel değil')
+    ok 1 - 001 yıl dönümü: Ocak 2027 kayıtsız 0 / 0 / 0 = ön izleme, satır yok (KB2-1 = A); Kasım 2026 – Ocak 2027 1.200 = 391 − 191; Şubat 2027 (Bu Ay) notsuz; 2026 yılı 1.200 (Aralık 'güncel değil')
+      ---
+      duration_ms: 79.839853
+      type: 'test'
+      ...
+    # Subtest: 002 iki azalış ayı (Ekim + Kasım, sonraki fişler önce kesilmiş): Aralık 2026 'güncel değil' 1.200, satır '(Ekim 2026, Kasım 2026)'; Ocak 2027 0 (KB2-1 = A); Eylül–Ocak = 391 − 191; tek ay ve kısmi aralıkta özet satırı yalnız aralıktan önceki azalış
+    ok 2 - 002 iki azalış ayı (Ekim + Kasım, sonraki fişler önce kesilmiş): Aralık 2026 'güncel değil' 1.200, satır '(Ekim 2026, Kasım 2026)'; Ocak 2027 0 (KB2-1 = A); Eylül–Ocak = 391 − 191; tek ay ve kısmi aralıkta özet satırı yalnız aralıktan önceki azalış
+      ---
+      duration_ms: 151.295777
+      type: 'test'
+      ...
+    # Subtest: 27.11 B: 'güncel değil' ayın (İ arttı) bugünkü devredeni hareketsiz sonraki aya — o ay tek başına seçilince rapor ön izlemeden ayrılır VE 'Güncel Olmayan Önceki Fiş' notu çıkar
+    ok 3 - 27.11 B: 'güncel değil' ayın (İ arttı) bugünkü devredeni hareketsiz sonraki aya — o ay tek başına seçilince rapor ön izlemeden ayrılır VE 'Güncel Olmayan Önceki Fiş' notu çıkar
+      ---
+      duration_ms: 1098.735786
+      type: 'test'
+      ...
+    1..3
+ok 29 - 2.5.1 M1 küçük tur 8 — yıl dönümü (Aralık azalışı Ocak'ta), iki azalış ayı, 27.11 B (hareketsiz sonraki ay tek başına)
+  ---
+  duration_ms: 2676.365631
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M1 küçük tur 5 — S-DKM1K-1 = A: 'güncel değil' (İ artmış) aydan sonra azalan ay — kararın örneği AYNEN, yan etki (Nisan mahsubu), onarım, yıl dönümü
+    # Subtest: 001 kararın örneği: Nisan 700, Ocak–Nisan 1.600 = 391 3.500 − 191 1.900; Şubat 'güncel değil' notu durur; fiş / ön izleme / defter değişmez; ekran = PDF = Excel
+    ok 1 - 001 kararın örneği: Nisan 700, Ocak–Nisan 1.600 = 391 3.500 − 191 1.900; Şubat 'güncel değil' notu durur; fiş / ön izleme / defter değişmez; ekran = PDF = Excel
+      ---
+      duration_ms: 201.450728
+      type: 'test'
+      ...
+    # Subtest: 002 yıl dönümü: Bu Yıl (2027) 1.400 = 391 − 191 (Şubat 2027 700 = ön izleme — KB2-1 = A); 2026 yılı 200; Kasım–Şubat 1.600; 001 etkilenmez
+    ok 2 - 002 yıl dönümü: Bu Yıl (2027) 1.400 = 391 − 191 (Şubat 2027 700 = ön izleme — KB2-1 = A); 2026 yılı 200; Kasım–Şubat 1.600; 001 etkilenmez
+      ---
+      duration_ms: 83.690217
+      type: 'test'
+      ...
+    # Subtest: 001 yan etki: Nisan ön izlemeyle (500) mahsup edilirse fiş zincirle uyuşmaz, rapor 700 ve 1.600 kalır; onarımda (geri al + sırayla) rapor = fişler = 391 − 191
+    ok 3 - 001 yan etki: Nisan ön izlemeyle (500) mahsup edilirse fiş zincirle uyuşmaz, rapor 700 ve 1.600 kalır; onarımda (geri al + sırayla) rapor = fişler = 391 − 191
+      ---
+      duration_ms: 239.955304
+      type: 'test'
+      ...
+    1..3
+ok 30 - 2.5.1 M1 küçük tur 5 — S-DKM1K-1 = A: 'güncel değil' (İ artmış) aydan sonra azalan ay — kararın örneği AYNEN, yan etki (Nisan mahsubu), onarım, yıl dönümü
+  ---
+  duration_ms: 2445.781883
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M1 küçük tur 5 — S-DKM1K-1 = A: iki ardışık 'güncel değil' ay; devreden yönlü 'güncel değil' ay + araya zincirle uyuşmayan ay
+    # Subtest: 001 iki ardışık 'güncel değil': Mayıs 700, Ocak–Mayıs 2.300 = 391 4.500 − 191 2.200 (taban 2.100); notlar; Mayıs ön izlemesi 500 (DEĞİŞMEDİ)
+    ok 1 - 001 iki ardışık 'güncel değil': Mayıs 700, Ocak–Mayıs 2.300 = 391 4.500 − 191 2.200 (taban 2.100); notlar; Mayıs ön izlemesi 500 (DEĞİŞMEDİ)
+      ---
+      duration_ms: 59.858604
+      type: 'test'
+      ...
+    # Subtest: 002 devreden yönlü 'güncel değil' + uyuşmayan Mart: Mayıs 700, Ocak–Mayıs 2.400 = 391 4.500 − 191 2.100 (taban 2.200); Mart uyuşmazlık notu
+    ok 2 - 002 devreden yönlü 'güncel değil' + uyuşmayan Mart: Mayıs 700, Ocak–Mayıs 2.400 = 391 4.500 − 191 2.100 (taban 2.200); Mart uyuşmazlık notu
+      ---
+      duration_ms: 54.844228
+      type: 'test'
+      ...
+    1..2
+ok 31 - 2.5.1 M1 küçük tur 5 — S-DKM1K-1 = A: iki ardışık 'güncel değil' ay; devreden yönlü 'güncel değil' ay + araya zincirle uyuşmayan ay
+  ---
+  duration_ms: 1899.324411
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M1 küçük tur 5 — DEĞİŞMEYENLER (tabanda da yeşil): yalnız İ artışı (azalma yok); azalan ay ÖNCE, 'güncel değil' ay SONRA
+    # Subtest: 001 yalnız İ artışı: Nisan 500, Ocak–Nisan 1.400 = 391 3.500 − 191 2.100 (artış bir kez)
+    ok 1 - 001 yalnız İ artışı: Nisan 500, Ocak–Nisan 1.400 = 391 3.500 − 191 2.100 (artış bir kez)
+      ---
+      duration_ms: 17.835433
+      type: 'test'
+      ...
+    # Subtest: 002 azalan ay önce, 'güncel değil' sonra: Mart azalmayı kendisi düşer (700), Nisan 500; Ocak–Nisan 1.700 = 391 3.500 − 191 1.800
+    ok 2 - 002 azalan ay önce, 'güncel değil' sonra: Mart azalmayı kendisi düşer (700), Nisan 500; Ocak–Nisan 1.700 = 391 3.500 − 191 1.800
+      ---
+      duration_ms: 21.832216
+      type: 'test'
+      ...
+    1..2
+ok 32 - 2.5.1 M1 küçük tur 5 — DEĞİŞMEYENLER (tabanda da yeşil): yalnız İ artışı (azalma yok); azalan ay ÖNCE, 'güncel değil' ay SONRA
+  ---
+  duration_ms: 1616.775337
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M1 tur 2 — KDV Özeti: zincirli devreden KDV (S-M1-1 = B)
+    # Subtest: 001 hiç mahsup fişi yok: ay ay zincir (elle), yıl 0 / 500 / 200, Mart–Mayıs 1.000 / 500 / 400; ön izleme defterden (değişmedi); not bütün mahsupsuz ayları söyler
+    ok 1 - 001 hiç mahsup fişi yok: ay ay zincir (elle), yıl 0 / 500 / 200, Mart–Mayıs 1.000 / 500 / 400; ön izleme defterden (değişmedi); not bütün mahsupsuz ayları söyler
+      ---
+      duration_ms: 256.256115
+      type: 'test'
+      ...
+    # Subtest: 001 aylar SIRAYLA mahsup edilir: her adımda rapor aynı (zincir mahsuptan bağımsız); sonunda rapor = ön izleme = fiş = 190 (A = B)
+    ok 2 - 001 aylar SIRAYLA mahsup edilir: her adımda rapor aynı (zincir mahsuptan bağımsız); sonunda rapor = ön izleme = fiş = 190 (A = B)
+      ---
+      duration_ms: 204.489673
+      type: 'test'
+      ...
+    # Subtest: 002 kopuk zincir: Şubat atlanıp Mart mahsup edilmiş → rapor zinciri gösterir (Mart 1.600 / 0 / 600) + 'Zincirle Uyuşmayan Mahsup Fişi' notu; ön izleme ve defter değişmez
+    ok 3 - 002 kopuk zincir: Şubat atlanıp Mart mahsup edilmiş → rapor zinciri gösterir (Mart 1.600 / 0 / 600) + 'Zincirle Uyuşmayan Mahsup Fişi' notu; ön izleme ve defter değişmez
+      ---
+      duration_ms: 237.555254
+      type: 'test'
+      ...
+    # Subtest: iki şirket karışmaz: 001'in mahsupları 002'nin zincirine, 002'ninki 001'e girmez
+    ok 4 - iki şirket karışmaz: 001'in mahsupları 002'nin zincirine, 002'ninki 001'e girmez
+      ---
+      duration_ms: 21.931055
+      type: 'test'
+      ...
+    # Subtest: 001 mahsuptan sonra artıran kayıt (Haziran 'Güncel Değil'): ay ay rapor = ön izleme (A = B, karar (3)); aralığın sonraki devredeni son KDV'li ayın sonucu
+    ok 5 - 001 mahsuptan sonra artıran kayıt (Haziran 'Güncel Değil'): ay ay rapor = ön izleme (A = B, karar (3)); aralığın sonraki devredeni son KDV'li ayın sonucu
+      ---
+      duration_ms: 113.903999
+      type: 'test'
+      ...
+    1..5
+ok 33 - 2.5.1 M1 tur 2 — KDV Özeti: zincirli devreden KDV (S-M1-1 = B)
+  ---
+  duration_ms: 2406.853622
+  type: 'suite'
+  ...
+# Subtest: mutabakat kapısı
+    # Subtest: günlük iş akışından sonra tüm denetimler tutarlı
+    ok 1 - günlük iş akışından sonra tüm denetimler tutarlı
+      ---
+      duration_ms: 24.391453
+      type: 'test'
+      ...
+    # Subtest: stok hareketi olmayan cari satırı (sızıntı) yazılamaz: işlem geri alınır, günlüğe düşer
+    ok 2 - stok hareketi olmayan cari satırı (sızıntı) yazılamaz: işlem geri alınır, günlüğe düşer
+      ---
+      duration_ms: 14.536145
+      type: 'test'
+      ...
+    # Subtest: kuruştan küçük küsurat: işlem dışı tek satır yazımı da kapıdan geçer ve geri alınır
+    ok 3 - kuruştan küçük küsurat: işlem dışı tek satır yazımı da kapıdan geçer ve geri alınır
+      ---
+      duration_ms: 11.905201
+      type: 'test'
+      ...
+    # Subtest: çok adımlı işlemde bir adım sapma yaratırsa önceki adımlar da yazılmaz
+    ok 4 - çok adımlı işlemde bir adım sapma yaratırsa önceki adımlar da yazılmaz
+      ---
+      duration_ms: 18.650742
+      type: 'test'
+      ...
+    # Subtest: eski sürümden kalan sapma ilgisiz işlemleri engellemez; ama büyütülemez
+    ok 5 - eski sürümden kalan sapma ilgisiz işlemleri engellemez; ama büyütülemez
+      ---
+      duration_ms: 69.66649
+      type: 'test'
+      ...
+    # Subtest: taksitlendirilmiş veresiye satıştan iade: taksit kartı iade kadar küçülür (kart borçtan büyük kalmaz)
+    ok 6 - taksitlendirilmiş veresiye satıştan iade: taksit kartı iade kadar küçülür (kart borçtan büyük kalmaz)
+      ---
+      duration_ms: 113.167315
+      type: 'test'
+      ...
+    # Subtest: Satış Yapma yetkisi: kasiyer ürün yönetimi olmadan nakit/kart satış ve iade girer; alım giremez
+    ok 7 - Satış Yapma yetkisi: kasiyer ürün yönetimi olmadan nakit/kart satış ve iade girer; alım giremez
+      ---
+      duration_ms: 234.83337
+      type: 'test'
+      ...
+    # Subtest: Raporlar: Defter Mutabakatı denetimleri ve Mutabakat Günlüğü
+    ok 8 - Raporlar: Defter Mutabakatı denetimleri ve Mutabakat Günlüğü
+      ---
+      duration_ms: 33.275547
+      type: 'test'
+      ...
+    1..8
+ok 34 - mutabakat kapısı
+  ---
+  duration_ms: 1418.393792
+  type: 'suite'
+  ...
+# Subtest: mutabakat motoru yıl dönümü (2.4.8 MZ; sahte saat 22.01.2027, çizelge 15.12.2026 → 22.01.2027)
+    # Subtest: tohum 39: geçen yıl tarihli, geçen yılın serisinde daha geç belgesi olmayan kronoloji denemesi ret beklemez; her işlem ve iki yılın numara sırası tutarlı
+    ok 1 - tohum 39: geçen yıl tarihli, geçen yılın serisinde daha geç belgesi olmayan kronoloji denemesi ret beklemez; her işlem ve iki yılın numara sırası tutarlı
+      ---
+      duration_ms: 39279.450357
+      type: 'test'
+      ...
+    # Subtest: tohum 29: geçen yılın serisinde daha geç belge varken geçen yıl tarihli belge yine 400 chronology ile reddedilir; her işlem tutarlı
+    ok 2 - tohum 29: geçen yılın serisinde daha geç belge varken geçen yıl tarihli belge yine 400 chronology ile reddedilir; her işlem tutarlı
+      ---
+      duration_ms: 38751.176623
+      type: 'test'
+      ...
+    1..2
+ok 35 - mutabakat motoru yıl dönümü (2.4.8 MZ; sahte saat 22.01.2027, çizelge 15.12.2026 → 22.01.2027)
+  ---
+  duration_ms: 78033.129302
+  type: 'suite'
+  ...
+# Subtest: platform taşınabilirliği: Windows'ta kırılan kalıplar kaynakta yok
+    # Subtest: taranan dosya var
+    ok 1 - taranan dosya var
+      ---
+      duration_ms: 0.574318
+      type: 'test'
+      ...
+    # Subtest: import(path.join/resolve(…)) yerine import(pathToFileURL(…).href)
+    ok 2 - import(path.join/resolve(…)) yerine import(pathToFileURL(…).href)
+      ---
+      duration_ms: 261.894766
+      type: 'test'
+      ...
+    # Subtest: new URL(…, import.meta.url).pathname yerine fileURLToPath(…)
+    ok 3 - new URL(…, import.meta.url).pathname yerine fileURLToPath(…)
+      ---
+      duration_ms: 298.176289
+      type: 'test'
+      ...
+    # Subtest: signal === "SIGKILL" iddiası Windows kolu olmadan (process.platform === "win32")
+    ok 4 - signal === "SIGKILL" iddiası Windows kolu olmadan (process.platform === "win32")
+      ---
+      duration_ms: 301.404336
+      type: 'test'
+      ...
+    # Subtest: path.relative(…) bir alana ayırıcısı çevrilmeden atanmaz (.split(path.sep).join("/"))
+    ok 5 - path.relative(…) bir alana ayırıcısı çevrilmeden atanmaz (.split(path.sep).join("/"))
+      ---
+      duration_ms: 493.974367
+      type: 'test'
+      ...
+    1..5
+ok 36 - platform taşınabilirliği: Windows'ta kırılan kalıplar kaynakta yok
+  ---
+  duration_ms: 1357.14151
+  type: 'suite'
+  ...
+# Subtest: platform taşınabilirliği: depodaki dosya adları Windows'ta açılır
+    # Subtest: dosya adlarında < > : " | ? * yok, ad boşluk ya da noktayla bitmiyor
+    ok 1 - dosya adlarında < > : " | ? * yok, ad boşluk ya da noktayla bitmiyor
+      ---
+      duration_ms: 90.288932
+      type: 'test'
+      ...
+    1..1
+ok 37 - platform taşınabilirliği: depodaki dosya adları Windows'ta açılır
+  ---
+  duration_ms: 90.430018
+  type: 'suite'
+  ...
+# Subtest: platform taşınabilirliği: aynı klasörde yalnız harf büyüklüğüyle ayrışan iki ad yok (ders 33)
+    # Subtest: sentetik listeler: dosya çifti ve klasör çifti çakışır, farklı klasörde aynı ad çakışmaz
+    ok 1 - sentetik listeler: dosya çifti ve klasör çifti çakışır, farklı klasörde aynı ad çakışmaz
+      ---
+      duration_ms: 0.587004
+      type: 'test'
+      ...
+    # Subtest: depodaki (izlenen) adlarda harf büyüklüğü çakışması yok
+    ok 2 - depodaki (izlenen) adlarda harf büyüklüğü çakışması yok
+      ---
+      duration_ms: 226.766528
+      type: 'test'
+      ...
+    1..2
+ok 38 - platform taşınabilirliği: aynı klasörde yalnız harf büyüklüğüyle ayrışan iki ad yok (ders 33)
+  ---
+  duration_ms: 227.655634
+  type: 'suite'
+  ...
+# Subtest: 2.3.0 eleştirmen bulguları — Şüpheli Alacaklar
+    # Subtest: E1: geçen yıl açılmış açık kayıt 'Bu Yıl · Açık' raporunda görünür; TOPLAM Kalan = 128
+    ok 1 - E1: geçen yıl açılmış açık kayıt 'Bu Yıl · Açık' raporunda görünür; TOPLAM Kalan = 128
+      ---
+      duration_ms: 187.96424
+      type: 'test'
+      ...
+    # Subtest: E2: kayıt tarihinden önce tarihli tahsilat 120'yi eksiye düşürecekse KAPI reddeder (doubtful:balance); sayılar değişmez
+    ok 2 - E2: kayıt tarihinden önce tarihli tahsilat 120'yi eksiye düşürecekse KAPI reddeder (doubtful:balance); sayılar değişmez
+      ---
+      duration_ms: 241.895764
+      type: 'test'
+      ...
+    1..2
+ok 39 - 2.3.0 eleştirmen bulguları — Şüpheli Alacaklar
+  ---
+  duration_ms: 1056.283313
+  type: 'suite'
+  ...
+# Subtest: şüpheli kaydı silme: başka kaydın çıkarma başlığını bozacaksa açık 409 doubtful-delete-conflict
+    # Subtest: A silinince tahsilat B'ye kayar, B'nin çıkarma başlığı (500) tutmaz → 409 doubtful-delete-conflict; hiçbir şey yazılmaz
+    ok 1 - A silinince tahsilat B'ye kayar, B'nin çıkarma başlığı (500) tutmaz → 409 doubtful-delete-conflict; hiçbir şey yazılmaz
+      ---
+      duration_ms: 33.551643
+      type: 'test'
+      ...
+    # Subtest: çakışma yoksa silme çalışır: B (çıkarılmış) silinir; A'nın durumu değişmez
+    ok 2 - çakışma yoksa silme çalışır: B (çıkarılmış) silinir; A'nın durumu değişmez
+      ---
+      duration_ms: 42.917984
+      type: 'test'
+      ...
+    1..2
+ok 40 - şüpheli kaydı silme: başka kaydın çıkarma başlığını bozacaksa açık 409 doubtful-delete-conflict
+  ---
+  duration_ms: 944.100512
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M2 tur 2 — S155 dalı ve aradaki bağlı tahsilat günü: kısa yol tam hesapla aynı, elle beklenen sınır / öneri
+    # Subtest: 17.09: sınır 3.000 / öneri 2.923,55; bugün 123,55; en iyi öneri 2.923,55 (en erken gün) ve önerilen tutar o günle kabul
+    ok 1 - 17.09: sınır 3.000 / öneri 2.923,55; bugün 123,55; en iyi öneri 2.923,55 (en erken gün) ve önerilen tutar o günle kabul
+      ---
+      duration_ms: 1202.123413
+      type: 'test'
+      ...
+    1..1
+ok 41 - 2.5.1 M2 tur 2 — S155 dalı ve aradaki bağlı tahsilat günü: kısa yol tam hesapla aynı, elle beklenen sınır / öneri
+  ---
+  duration_ms: 1203.230097
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M2 tur 2 — budama kuralı (saf işlev) tam taramayla aynı: 20.000 rastgele tablo
+    # Subtest: en iyi gün / öneri / sınır ve anyMinor birebir; ilk gün ve bugün hesaplanır
+    ok 1 - en iyi gün / öneri / sınır ve anyMinor birebir; ilk gün ve bugün hesaplanır
+      ---
+      duration_ms: 177.663818
+      type: 'test'
+      ...
+    1..1
+ok 42 - 2.5.1 M2 tur 2 — budama kuralı (saf işlev) tam taramayla aynı: 20.000 rastgele tablo
+  ---
+  duration_ms: 177.971615
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M2 tur 2 — hız dişi: liste ve form ucunun iş sayısı bağlı tahsilat GÜNÜ sayısıyla büyümez
+    # Subtest: 30 bağlı tahsilat günü: liste 2 sınır hesabı + 0 deneme; Değersiz satırından sonra 2 sınır hesabı + ≤ 2 deneme; form ucu ≤ 3 sınır hesabı
+    ok 1 - 30 bağlı tahsilat günü: liste 2 sınır hesabı + 0 deneme; Değersiz satırından sonra 2 sınır hesabı + ≤ 2 deneme; form ucu ≤ 3 sınır hesabı
+      ---
+      duration_ms: 5037.069881
+      type: 'test'
+      ...
+    1..1
+ok 43 - 2.5.1 M2 tur 2 — hız dişi: liste ve form ucunun iş sayısı bağlı tahsilat GÜNÜ sayısıyla büyümez
+  ---
+  duration_ms: 5037.444535
+  type: 'suite'
+  ...
+# \# M2T2 eşdeğerlik tohum 1: {"snapshots":136,"quotes":1810,"txQuotes":867,"monotone":3898,"writes":6,"partial":3,"restored":1,"released":1,"midBest":0,"proposalDiff":0,"laterTarget":20,"s155":0}
+# Subtest: 2.5.1 M2 tur 2 — Değersiz sınırı hız düzeltmesi: tur 1'in tam hesabıyla BİREBİR (liste, form ucu, işlem içi yol; F(S, D) günle artmaz)
+    # Subtest: tohum 1: 8 cari × 16 adım + dönem kilidi — her adımda kısa yol = tam hesap
+    ok 1 - tohum 1: 8 cari × 16 adım + dönem kilidi — her adımda kısa yol = tam hesap
+      ---
+      duration_ms: 18370.167847
+      type: 'test'
+      ...
+# \# M2T2 eşdeğerlik tohum 2: {"snapshots":136,"quotes":1630,"txQuotes":824,"monotone":3658,"writes":8,"partial":2,"restored":1,"released":1,"midBest":0,"proposalDiff":0,"laterTarget":5,"s155":0}
+    # Subtest: tohum 2: 8 cari × 16 adım + dönem kilidi — her adımda kısa yol = tam hesap
+    ok 2 - tohum 2: 8 cari × 16 adım + dönem kilidi — her adımda kısa yol = tam hesap
+      ---
+      duration_ms: 17235.759674
+      type: 'test'
+      ...
+# \# M2T2 eşdeğerlik tohum 3: {"snapshots":136,"quotes":1750,"txQuotes":884,"monotone":3950,"writes":3,"partial":4,"restored":0,"released":1,"midBest":0,"proposalDiff":0,"laterTarget":42,"s155":0}
+    # Subtest: tohum 3: 8 cari × 16 adım + dönem kilidi — her adımda kısa yol = tam hesap
+    ok 3 - tohum 3: 8 cari × 16 adım + dönem kilidi — her adımda kısa yol = tam hesap
+      ---
+      duration_ms: 15146.584559
+      type: 'test'
+      ...
+# \# M2T2 eşdeğerlik tohum 4: {"snapshots":136,"quotes":1460,"txQuotes":757,"monotone":3302,"writes":4,"partial":1,"restored":1,"released":1,"midBest":0,"proposalDiff":0,"laterTarget":16,"s155":0}
+    # Subtest: tohum 4: 8 cari × 16 adım + dönem kilidi — her adımda kısa yol = tam hesap
+    ok 4 - tohum 4: 8 cari × 16 adım + dönem kilidi — her adımda kısa yol = tam hesap
+      ---
+      duration_ms: 14127.920879
+      type: 'test'
+      ...
+    1..4
+ok 44 - 2.5.1 M2 tur 2 — Değersiz sınırı hız düzeltmesi: tur 1'in tam hesabıyla BİREBİR (liste, form ucu, işlem içi yol; F(S, D) günle artmaz)
+  ---
+  duration_ms: 64881.549204
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M2 tur 4 — ORTA-2: formun önerdiği Değersiz tutarı kapıda reddedilmez (S270 'hiçbir sırada'; öneri her zaman kabul)
+    # Subtest: dar kontrolün vakası (S1'in Değersiz satırı Silinenler'den geri yüklenmiş): S2 için öneri 1.500 @19.09 → yazım 200, bakiye 779,85, Mutabakat tamam; 1.500,01 → ret
+    ok 1 - dar kontrolün vakası (S1'in Değersiz satırı Silinenler'den geri yüklenmiş): S2 için öneri 1.500 @19.09 → yazım 200, bakiye 779,85, Mutabakat tamam; 1.500,01 → ret
+      ---
+      duration_ms: 1305.423344
+      type: 'test'
+      ...
+    # Subtest: dar kontrolün vakası (doğrudan yazılmış): S2 için öneri 1.500 @19.09 → yazım 200, bakiye 779,85, Mutabakat tamam; 1.500,01 → ret
+    ok 2 - dar kontrolün vakası (doğrudan yazılmış): S2 için öneri 1.500 @19.09 → yazım 200, bakiye 779,85, Mutabakat tamam; 1.500,01 → ret
+      ---
+      duration_ms: 961.894351
+      type: 'test'
+      ...
+    # Subtest: değişmez (i)'nin dünyası: S1'in Değersiz satırı, SONRA yazılan Değersiz satırını kuyruktan da okumaz (tur 3 hâli = leakLater → aynı yazım kapıda 409)
+    ok 3 - değişmez (i)'nin dünyası: S1'in Değersiz satırı, SONRA yazılan Değersiz satırını kuyruktan da okumaz (tur 3 hâli = leakLater → aynı yazım kapıda 409)
+      ---
+      duration_ms: 1001.957824
+      type: 'test'
+      ...
+    1..3
+ok 45 - 2.5.1 M2 tur 4 — ORTA-2: formun önerdiği Değersiz tutarı kapıda reddedilmez (S270 'hiçbir sırada'; öneri her zaman kabul)
+  ---
+  duration_ms: 3270.878161
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M2 tur 4 — S-DKM2T3-1 = A: Değersiz satırı olan caride Borç Yaz / taksit kartı silme ya da düşürme cariyi eksiye götürüyorsa fatura iptaliyle aynı ret
+    # Subtest: Borç Yaz 3.400 silme → 409 'Borç hareketi silinemez', bakiye 423,55 kalır; ileti S155'i de bilir ve izlenen yol silmeyi kabul ettirir (23,55)
+    ok 1 - Borç Yaz 3.400 silme → 409 'Borç hareketi silinemez', bakiye 423,55 kalır; ileti S155'i de bilir ve izlenen yol silmeyi kabul ettirir (23,55)
+      ---
+      duration_ms: 835.214373
+      type: 'test'
+      ...
+    # Subtest: iletinin öbür yolu: Değersiz satırını sil → Şüpheliden Çıkar → Borç Yaz'ı sil → kabul (23,55)
+    ok 2 - iletinin öbür yolu: Değersiz satırını sil → Şüpheliden Çıkar → Borç Yaz'ı sil → kabul (23,55)
+      ---
+      duration_ms: 951.785231
+      type: 'test'
+      ...
+    # Subtest: Borç Yaz 3.400 → 100 düzeltme → 409 'Borç hareketi düzeltilemez' (yalnız Değersiz yüzünden; ileti eski yol); izlenen yol: Değersiz satırını sil → 100 → kabul (123,55), form 123,55 önerir
+    ok 3 - Borç Yaz 3.400 → 100 düzeltme → 409 'Borç hareketi düzeltilemez' (yalnız Değersiz yüzünden; ileti eski yol); izlenen yol: Değersiz satırını sil → 100 → kabul (123,55), form 123,55 önerir
+      ---
+      duration_ms: 997.87421
+      type: 'test'
+      ...
+    # Subtest: Borç Yaz'ı Alacak'a çevirme (−6.376,45) ve başka cariye taşıma (eski cari −2.976,45) → 409; satır değişmez
+    ok 4 - Borç Yaz'ı Alacak'a çevirme (−6.376,45) ve başka cariye taşıma (eski cari −2.976,45) → 409; satır değişmez
+      ---
+      duration_ms: 757.002463
+      type: 'test'
+      ...
+    # Subtest: bakiyeyi düşürmeyen ya da eksiye götürmeyen düzeltme kabul: 3.500 (523,55), tarih 13.09 (aynı), 3.000 (23,55); Değersiz'siz caride silme bugünkü kural (S155)
+    ok 5 - bakiyeyi düşürmeyen ya da eksiye götürmeyen düzeltme kabul: 3.500 (523,55), tarih 13.09 (aynı), 3.000 (23,55); Değersiz'siz caride silme bugünkü kural (S155)
+      ---
+      duration_ms: 1094.035289
+      type: 'test'
+      ...
+    # Subtest: taksit kartı (aynı sınıf): 3.400'lük kartı silme → 409 'Taksit kartı silinemez'; tutarı 100'e düşürme → 409 'Taksit kartı düzenlenemez'; kart değişmez, bakiye 423,55
+    ok 6 - taksit kartı (aynı sınıf): 3.400'lük kartı silme → 409 'Taksit kartı silinemez'; tutarı 100'e düşürme → 409 'Taksit kartı düzenlenemez'; kart değişmez, bakiye 423,55
+      ---
+      duration_ms: 890.569354
+      type: 'test'
+      ...
+    1..6
+ok 46 - 2.5.1 M2 tur 4 — S-DKM2T3-1 = A: Değersiz satırı olan caride Borç Yaz / taksit kartı silme ya da düşürme cariyi eksiye götürüyorsa fatura iptaliyle aynı ret
+  ---
+  duration_ms: 5527.454311
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M2 tur 4 — DÜŞÜK-1: 'ne yapmalı' S155'i de bilir; izlenen yol işlemi gerçekten kabul ettirir
+    # Subtest: Düzenle 2.900 → 100: Değersiz satırı sil → Düzenle → kabul; bağlı tahsilatın aşan kısmı şüpheliden düşer (kalan 623,55)
+    ok 1 - Düzenle 2.900 → 100: Değersiz satırı sil → Düzenle → kabul; bağlı tahsilatın aşan kısmı şüpheliden düşer (kalan 623,55)
+      ---
+      duration_ms: 867.753608
+      type: 'test'
+      ...
+    # Subtest: Bağlı tahsilatı olmayan fatura 2.900 → 100 (borç 123,55 şüpheli kaydı karşılamaz): ileti şüpheli kaydı da söyler; Değersiz satırı sil → şüpheli kaydı sil → Düzenle → kabul
+    ok 2 - Bağlı tahsilatı olmayan fatura 2.900 → 100 (borç 123,55 şüpheli kaydı karşılamaz): ileti şüpheli kaydı da söyler; Değersiz satırı sil → şüpheli kaydı sil → Düzenle → kabul
+      ---
+      duration_ms: 762.697107
+      type: 'test'
+      ...
+    # Subtest: Değersiz silinince geçen ret (iptal, 123,55): ileti AYNEN eski yol ve yol işe yarar
+    ok 3 - Değersiz silinince geçen ret (iptal, 123,55): ileti AYNEN eski yol ve yol işe yarar
+      ---
+      duration_ms: 782.812963
+      type: 'test'
+      ...
+    1..3
+ok 47 - 2.5.1 M2 tur 4 — DÜŞÜK-1: 'ne yapmalı' S155'i de bilir; izlenen yol işlemi gerçekten kabul ettirir
+  ---
+  duration_ms: 2413.826825
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M2 tur 4 — DÜŞÜK-2: M8 sınıfı (aynı gün, kayıttan SONRA yazılmış bağlı tahsilat + S155) — öneri o günün kesitinden
+    # Subtest: Borç 1.000 + Fatura 2.900, S 3.000 @17.09, sonra aynı gün bağlı 2876,45: @17.09 sınır 1023,55, öneri 1023,55 → yazım 200, bakiye 0
+    ok 1 - Borç 1.000 + Fatura 2.900, S 3.000 @17.09, sonra aynı gün bağlı 2876,45: @17.09 sınır 1023,55, öneri 1023,55 → yazım 200, bakiye 0
+      ---
+      duration_ms: 693.942621
+      type: 'test'
+      ...
+    # Subtest: Borç 1.000 + Fatura 2.900, S 3.000 @17.09, sonra aynı gün bağlı 1000 + 20.09 bağlı 200: @17.09 sınır 2700,00, öneri 2700,00 → yazım 200, bakiye 0
+    ok 2 - Borç 1.000 + Fatura 2.900, S 3.000 @17.09, sonra aynı gün bağlı 1000 + 20.09 bağlı 200: @17.09 sınır 2700,00, öneri 2700,00 → yazım 200, bakiye 0
+      ---
+      duration_ms: 818.145013
+      type: 'test'
+      ...
+    1..2
+ok 48 - 2.5.1 M2 tur 4 — DÜŞÜK-2: M8 sınıfı (aynı gün, kayıttan SONRA yazılmış bağlı tahsilat + S155) — öneri o günün kesitinden
+  ---
+  duration_ms: 1512.385774
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M2 tur 4 — ORTA-1: değişmez (i)'nin Silinenler taraması dizinli ve tam taramayla aynı sonuç
+    # Subtest: sorgu planı: iki Silinenler sorgusunda tablo baştan sona okunmaz (SCAN trash yok)
+    ok 1 - sorgu planı: iki Silinenler sorgusunda tablo baştan sona okunmaz (SCAN trash yok)
+      ---
+      duration_ms: 453.094203
+      type: 'test'
+      ...
+    # Subtest: değişmezin GERÇEKTE koştuğu Silinenler sorguları (iki kol: (i) fatura silme anı, (ii) satırdan sonraki silme) dizinli; 200 silinmiş fatura varken sonuç tam taramayla aynı
+    ok 2 - değişmezin GERÇEKTE koştuğu Silinenler sorguları (iki kol: (i) fatura silme anı, (ii) satırdan sonraki silme) dizinli; 200 silinmiş fatura varken sonuç tam taramayla aynı
+      ---
+      duration_ms: 716.18404
+      type: 'test'
+      ...
+    # Subtest: iki Değersiz satırı arasında silinen fatura: daraltılmış tarama tam taramayla aynı, ihlal yok, Mutabakat tamam
+    ok 3 - iki Değersiz satırı arasında silinen fatura: daraltılmış tarama tam taramayla aynı, ihlal yok, Mutabakat tamam
+      ---
+      duration_ms: 783.824116
+      type: 'test'
+      ...
+    1..3
+ok 49 - 2.5.1 M2 tur 4 — ORTA-1: değişmez (i)'nin Silinenler taraması dizinli ve tam taramayla aynı sonuç
+  ---
+  duration_ms: 1953.533515
+  type: 'suite'
+  ...
+# \# M2T4 tohum 37: {"steps":100,"writes":6,"over":1,"compared":75,"leakOnly":0,"trashInvoices":9,"invDeleted":9,"invRestored":0,"debtDeleted":1,"debtRefused":2,"negativeChecks":0}
+# Subtest: 2.5.1 M2 tur 4 — rastgele: önerinin yazımı kabul, Silinenler taraması eşdeğer, Borç Yaz silmesi eksiye götürmez
+    # Subtest: tohum 37 (5 cari × 20 adım)
+    ok 1 - tohum 37 (5 cari × 20 adım)
+      ---
+      duration_ms: 4097.202917
+      type: 'test'
+      ...
+# \# M2T4 tohum 3: {"steps":100,"writes":7,"over":0,"compared":74,"leakOnly":0,"trashInvoices":9,"invDeleted":9,"invRestored":0,"debtDeleted":0,"debtRefused":1,"negativeChecks":0}
+    # Subtest: tohum 3 (5 cari × 20 adım)
+    ok 2 - tohum 3 (5 cari × 20 adım)
+      ---
+      duration_ms: 3579.798407
+      type: 'test'
+      ...
+# \# M2T4 tohum 11: {"steps":100,"writes":4,"over":1,"compared":71,"leakOnly":0,"trashInvoices":4,"invDeleted":4,"invRestored":0,"debtDeleted":1,"debtRefused":0,"negativeChecks":0}
+    # Subtest: tohum 11 (5 cari × 20 adım)
+    ok 3 - tohum 11 (5 cari × 20 adım)
+      ---
+      duration_ms: 2955.711868
+      type: 'test'
+      ...
+    1..3
+ok 50 - 2.5.1 M2 tur 4 — rastgele: önerinin yazımı kabul, Silinenler taraması eşdeğer, Borç Yaz silmesi eksiye götürmez
+  ---
+  duration_ms: 10633.115488
+  type: 'suite'
+  ...
+# Subtest: S264 = A — Değersiz sınırı aynı günün sırasına uyar (o günün bağlı payından ÖNCE)
+    # Subtest: (a) aynı gün, şüpheliye almadan önce yazılmış BAĞLI tahsilat: Değersiz 3.000 (tam tutar) kabul; kayıt Değersiz Yazıldı, kalan 0; bakiye 423,55
+    ok 1 - (a) aynı gün, şüpheliye almadan önce yazılmış BAĞLI tahsilat: Değersiz 3.000 (tam tutar) kabul; kayıt Değersiz Yazıldı, kalan 0; bakiye 423,55
+      ---
+      duration_ms: 273.958751
+      type: 'test'
+      ...
+    # Subtest: (a′) aynı kurulumda kalanı aşan Değersiz (3.000,01) yine 400 doubtful-writeoff-exceeds — sınır 3.000; hiçbir satır yazılmaz
+    ok 2 - (a′) aynı kurulumda kalanı aşan Değersiz (3.000,01) yine 400 doubtful-writeoff-exceeds — sınır 3.000; hiçbir satır yazılmaz
+      ---
+      duration_ms: 194.521219
+      type: 'test'
+      ...
+    # Subtest: (b) aynı gün BAĞSIZ tahsilat: karar kapsamaz — sınır kalan 123,55; Değersiz 3.000 400 doubtful-writeoff-exceeds (kâhin ve v2.4.9 aynı)
+    ok 3 - (b) aynı gün BAĞSIZ tahsilat: karar kapsamaz — sınır kalan 123,55; Değersiz 3.000 400 doubtful-writeoff-exceeds (kâhin ve v2.4.9 aynı)
+      ---
+      duration_ms: 233.986701
+      type: 'test'
+      ...
+    # Subtest: (e) aynı gün BAĞLI 1.000 + BAĞSIZ 500 tahsilat, sonra Şüpheliye Al 3.000: sınır 3.000 − 500 = 2.500 (yalnız bağlı pay geri sayılır); 2.500,01 400, 2.500 kabul
+    ok 4 - (e) aynı gün BAĞLI 1.000 + BAĞSIZ 500 tahsilat, sonra Şüpheliye Al 3.000: sınır 3.000 − 500 = 2.500 (yalnız bağlı pay geri sayılır); 2.500,01 400, 2.500 kabul
+      ---
+      duration_ms: 289.974311
+      type: 'test'
+      ...
+    # Subtest: (c) bağlı tahsilat kayıttan SONRAKİ bir günde (S25 (c)): payı şüpheliden düşer — ertesi günün Değersiz'inde sınır 123,55 (S264 yalnız aynı günü söyler)
+    ok 5 - (c) bağlı tahsilat kayıttan SONRAKİ bir günde (S25 (c)): payı şüpheliden düşer — ertesi günün Değersiz'inde sınır 123,55 (S264 yalnız aynı günü söyler)
+      ---
+      duration_ms: 211.840692
+      type: 'test'
+      ...
+    # Subtest: (d) komşu yol — (a)'da kabul edilen Değersiz satırı silinip Silinenler'den geri yüklenir (aynı sınır; önceden 409)
+    ok 6 - (d) komşu yol — (a)'da kabul edilen Değersiz satırı silinip Silinenler'den geri yüklenir (aynı sınır; önceden 409)
+      ---
+      duration_ms: 419.23241
+      type: 'test'
+      ...
+    1..6
+ok 51 - S264 = A — Değersiz sınırı aynı günün sırasına uyar (o günün bağlı payından ÖNCE)
+  ---
+  duration_ms: 2283.466629
+  type: 'suite'
+  ...
+# Subtest: Ç5-A tur 3d: 'Normal Cariye İşlendi' etiketi ve fatura iptali bildirimi ayırıcının payından
+    # Subtest: pay = tutar: F2'ye bağlı 300 tamamı şüpheliden (128) → etiket YOK; işaretli 400 → 'Normal Cariye İşlendi'; iptal penceresinde bildirim yok
+    ok 1 - pay = tutar: F2'ye bağlı 300 tamamı şüpheliden (128) → etiket YOK; işaretli 400 → 'Normal Cariye İşlendi'; iptal penceresinde bildirim yok
+      ---
+      duration_ms: 336.521127
+      type: 'test'
+      ...
+    # Subtest: kısmi pay: F2'ye bağlı 500 → 400 128'den, 100 120'den → 'Kısmen Normal Cariye İşlendi' 100; iptal bildirimi 100'ü söyler
+    ok 2 - kısmi pay: F2'ye bağlı 500 → 400 128'den, 100 120'den → 'Kısmen Normal Cariye İşlendi' 100; iptal bildirimi 100'ü söyler
+      ---
+      duration_ms: 382.348585
+      type: 'test'
+      ...
+    # Subtest: pay 0: faturanın kuyrukta şüpheli payı yok (işaretli tahsilat yok) → bağlı 200 tamamı 120 → 'Normal Cariye İşlendi'; iptal bildirimi eski metin
+    ok 3 - pay 0: faturanın kuyrukta şüpheli payı yok (işaretli tahsilat yok) → bağlı 200 tamamı 120 → 'Normal Cariye İşlendi'; iptal bildirimi eski metin
+      ---
+      duration_ms: 173.671142
+      type: 'test'
+      ...
+    1..3
+ok 52 - Ç5-A tur 3d: 'Normal Cariye İşlendi' etiketi ve fatura iptali bildirimi ayırıcının payından
+  ---
+  duration_ms: 1481.008378
+  type: 'suite'
+  ...
+# Subtest: silinenler ve geri yükleme (v2.0.2)
+    # Subtest: personel silinenleri göremez ve geri yükleyemez
+    ok 1 - personel silinenleri göremez ve geri yükleyemez
+      ---
+      duration_ms: 8.29129
+      type: 'test'
+      ...
+    # Subtest: silinen tablo kaydı listede adıyla görünür; geri yüklenince eski yerine döner
+    ok 2 - silinen tablo kaydı listede adıyla görünür; geri yüklenince eski yerine döner
+      ---
+      duration_ms: 32.554235
+      type: 'test'
+      ...
+    # Subtest: tahsilat ve kasa hareketi silinip geri yüklenir; Kasa yeniden hesaplanır
+    ok 3 - tahsilat ve kasa hareketi silinip geri yüklenir; Kasa yeniden hesaplanır
+      ---
+      duration_ms: 232.406777
+      type: 'test'
+      ...
+    # Subtest: serbest sayfa satırı eski sırasına araya eklenir; o arada eklenen satırın üzerine yazılmaz
+    ok 4 - serbest sayfa satırı eski sırasına araya eklenir; o arada eklenen satırın üzerine yazılmaz
+      ---
+      duration_ms: 87.822644
+      type: 'test'
+      ...
+    # Subtest: serbest sayfa kolonu eski sırasına geri eklenir; adı alınmışsa '(geri yüklendi)'
+    ok 5 - serbest sayfa kolonu eski sırasına geri eklenir; adı alınmışsa '(geri yüklendi)'
+      ---
+      duration_ms: 25.559646
+      type: 'test'
+      ...
+    # Subtest: silinen serbest sayfa geri gelir; adı başka bir sekmede kullanılıyorsa yeni adla
+    ok 6 - silinen serbest sayfa geri gelir; adı başka bir sekmede kullanılıyorsa yeni adla
+      ---
+      duration_ms: 15.058938
+      type: 'test'
+      ...
+    # Subtest: silinen belge geri yüklenir
+    ok 7 - silinen belge geri yüklenir
+      ---
+      duration_ms: 28.748721
+      type: 'test'
+      ...
+    # Subtest: 2.0.1'de silinmiş tahsilat göçle silinenlere alınır
+    ok 8 - 2.0.1'de silinmiş tahsilat göçle silinenlere alınır
+      ---
+      duration_ms: 6.61754
+      type: 'test'
+      ...
+    1..8
+ok 53 - silinenler ve geri yükleme (v2.0.2)
+  ---
+  duration_ms: 1243.13007
+  type: 'suite'
+  ...
+1..53
+# tests 201
+# suites 53
+# pass 201
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 188073.191706
