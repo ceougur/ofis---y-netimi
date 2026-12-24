@@ -1126,7 +1126,9 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
                             OR EXISTS (SELECT 1 FROM plan_entries pe WHERE pe.plan_id = p.id AND pe.date <= ?2)
                             -- gözden geçirme G1: kapanmış dönemde kapatılmış kartın vazgeçilen kalanı (689) carinin türüne göre yazılır
                             -- 2.5.0 Ç7b tur 3b: yalnız kalanı düşülen (eski kural) kart — Borçta Kalsın kartının kapanışı defter olayı değil (lib/accounts.mjs waivesSql)
-                            OR (${waivesSql("p")} AND ${closeDaySql("p")} <= ?2)))`,
+                            OR (${waivesSql("p")} AND ${closeDaySql("p")} <= ?2)))
+          -- 2.5.5: iptal edilmiş faturanın cari satırı silinir, Ana Defter kaydı ve ters kaydı (cancel_date) durur; ikisi de carinin türüne göre yazılır
+          OR EXISTS (SELECT 1 FROM invoices i WHERE i.account_id = ?1 AND i.cancel_date <> '' AND i.issue_date <= ?2)`,
       accountId, lock,
     );
     return Boolean(hit);

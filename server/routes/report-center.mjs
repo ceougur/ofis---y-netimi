@@ -865,6 +865,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           headers: ["Tarih", "İşlem", "Açıklama", "Hesap", "Borç", "Alacak"],
           types: ["", "", "", "", "money", "money"],
           rows,
+          pdfCellLines: 6, // 2.5.5: dar Hesap sütununda "191 (KDV İndirim Dönemi: Nisan 2026)" beş satır; dörtte kesilince yılı okunmuyordu
           summary: [["Madde", String(entries)], ["Satır", String(rows.length)]],
         };
       },

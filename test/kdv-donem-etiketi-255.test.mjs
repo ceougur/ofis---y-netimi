@@ -5,7 +5,8 @@
 import assert from "node:assert/strict";
 import { after, describe, it } from "node:test";
 import { dosyaAc, hucre } from "./fixtures/fatura-255-ortak.mjs";
-import { removeTestDir } from "./helpers.mjs";
+import { pdfText } from "./fixtures/rapor-dosya-oku.mjs";
+import { ADMIN_PASSWORD, removeTestDir } from "./helpers.mjs";
 
 const acilan = [];
 const ac = async (...args) => { const D = await dosyaAc(...args); acilan.push(D); return D; };
@@ -45,5 +46,21 @@ describe("KDV indirim dönemi etiketi (§3.10)", () => {
     for (const ay of ["2026-02", "2026-03", "2026-04"]) aylar.push((await D.onizle(ay)).i);
     assert.deepEqual(aylar, [0, 0, 0]);
     await D.mutabakat("7");
+  });
+
+  // Dönem yazısı dar Hesap sütununda beş satıra iner; hücre dört satırda kesilirken yıl "…" oluyordu (ekran ve Excel tamdı). En uzun ay adıyla: Ağustos. DERS 59: sütun ancak başka satırlar
+  // çoksa ve açıklamaları uzunsa bu kadar daralır (genişlik satırların onda dokuzuna göre verilir, artan yer dağıtılır); iki faturalık kısa dosyada kesilme hiç görünmez.
+  it("Yevmiye PDF'inde dönemin ayı ve yılı tam okunur", async () => {
+    const D = await ac("2026-02-12");
+    const S = await D.cari("Satıcı", "supplier");
+    for (let i = 1; i <= 12; i += 1) await D.yaz("borç yaz", `accounts/${S}/entries`, { kind: "credit", amount: String(100 * i), date: "2026-02-12", note: "Şubat 2026 ortak gider payı, ek sözleşmenin üçüncü maddesine göre", similarOk: true });
+    await D.fatura(S, "2026-02-12", { kind: "purchase", net: 2000, kdv: 20, vatPeriod: "2026-04" });
+    await D.fatura(S, "2026-02-12", { kind: "purchase", net: 300, kdv: 20, vatPeriod: "2026-08" });
+    const giris = await fetch(`${D.srv.base}/api/auth/login`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ username: "admin", password: ADMIN_PASSWORD }) });
+    const cookie = giris.headers.getSetCookie().map(value => value.split(";")[0]).join("; ");
+    const yanit = await fetch(`${D.srv.base}${D.w("report-center/yevmiye/pdf?from=2026-02-01&to=2026-02-28")}`, { headers: { cookie } });
+    assert.equal(yanit.status, 200);
+    const metin = pdfText(Buffer.from(await yanit.arrayBuffer())).replace(/\s+/g, " ");
+    for (const ay of ["Nisan", "Ağustos"]) assert.ok(metin.includes(`191 (KDV İndirim Dönemi: ${ay} 2026)`), `${ay}: ${metin.match(/191 \(KDV.{0,60}/g)}`);
   });
 });

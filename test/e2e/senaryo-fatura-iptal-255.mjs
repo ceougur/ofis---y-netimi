@@ -214,6 +214,18 @@ try {
   await closeAll();
   await page.setViewportSize({ width: 1366, height: 900 });
 
+  console.log("D2) Kart gece yarısını geçerse pencere o günü yazar");
+  await moveClock(clock, page, "2026-03-05T23:50:00");
+  await kartAc(ikinci);
+  await moveClock(clock, page, "2026-03-06T08:30:00");
+  await page.click(`${inv} [data-act="cancel"]`);
+  await page.waitForSelector(`${top} [name="reason"]`);
+  ok(/06\.03\.2026 tarihiyle ters kayıt yazılır/.test(await textOf(top)), "dün açılmış kartta İptal Et: pencere bugünün gününü yazar");
+  await page.click(`${top} button[type="submit"]`);
+  await page.waitForFunction(sel => /İptal Edildi/.test(document.querySelector(sel)?.textContent || ""), inv);
+  ok(db("SELECT cancel_date AS d FROM invoices WHERE id = ?", ikinci)[0].d === "2026-03-06", "yazılan gün penceredeki gündür");
+  await closeAll();
+
   console.log("E) Geçen yılın faturası, Aralık mahsubu yapılmış");
   await moveClock(clock, page, "2026-12-28T09:00:00");
   const aralik = await fatura({ kind: "sale", accountId: musteri, issueDate: "2026-12-28", lines: kalem(5000) });
