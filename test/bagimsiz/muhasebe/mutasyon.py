@@ -1018,7 +1018,7 @@ MUTANTLAR = [
     ("B235c devir ekstresinde iptalin izi (borç toplamı)", [('sum(s["b"] for m in arsiv.maddeler() if m.tarih <= K and not m.ek.get("iptal_izi") for s in', 'sum(s["b"] for m in arsiv.maddeler() if m.tarih <= K for s in')]),
     ("B235b şüpheliye al sınırı defter bakiyesinden", [('bak = d.cari_bakiyeler(tarih).get((d.cari_hesap(c), c), 0)', 'bak = d.bakiyeler(tarih).get((d.cari_hesap(c), c), 0)')]),
     ("B236 iptali yazılmış belge silinir", [('if k.tur in FATURA_TURLERI and k.durum == "iptal" and k.iptal:', 'if False:')]),
-    ("B236b mahsuplu aydaki fatura silinir", [('            if m1:\n                raise Red("FATURA_SIL_KDV_MAHSUPLU"', '            if False:\n                raise Red("FATURA_SIL_KDV_MAHSUPLU"')]),
+    ("B236b mahsuplu aydaki fatura silinir", [('raise Red("FATURA_SIL_KDV_MAHSUPLU", k.id)', 'pass')]),
     ("B237 iadeli fatura iptal edilir", [('raise Red("IPTAL_IADELI", f"{k.id}: önce iadesini iptal edin")', 'pass')]),
     ("B237b Değersiz yazılmış caride iptal", [('raise Red("IPTAL_DEGERSIZ", f"{k.v.get(\'cari\')}: Değersiz Alacak yazılmış cari")', 'pass')]),
     ("B238 İndirim / İskonto 610'a", [('ALACAK_YAZ_INDIRIM = "611"', 'ALACAK_YAZ_INDIRIM = "610"')]),
