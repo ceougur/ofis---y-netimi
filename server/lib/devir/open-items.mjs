@@ -204,8 +204,8 @@ export function unlistedDoubtful(store, accountId = "") {
 // kimliğinden (`devir-<yıl>-kalem-inv:<fatura>` / `devir-<yıl>-kalem-line:<iadenin cari satırı>`) yıl ve kaynak çıkar; her arşiv yılı İÇİN BİR KEZ salt okunur açılır (withArchiveDb), o yılın
 // bütün kalemleri TEK sorguyla (json_each) okunur: fatura kalemi → invoices.try_payable (devirsiz invoices().openItems'ın 'payable'ı ile aynı alan), iade kalemi → iadenin cari satırının
 // kaynağı olan belgenin try_payable'ı. Yalnız gösterim: Kalan (open), vade, gün, yön, özet ve bakiye DEĞİŞMEZ; arşiv bulunamaz / açılamaz / belge yoksa kalemin tutarı kalır (bugünkü davranış).
-// BİLİNEN SINIR: iki ardışık devirde K₁'den gelen kalemin ikinci devri (kimlik `devir-<yıl₂>-kalem-line:devir-<yıl₁>-…`) özgün belgeye bağlanmaz — devredilen tutar kalır.
-const KALEM_ID = /^devir-(\d{4})-kalem-(inv|line):(.+)$/;
+// Ardışık devirlerde kimlik iç içedir (`devir-<yıl₂>-kalem-inv:devir-<yıl₁>-kalem-inv:<fatura>`): belge EN İÇTEKİ yılın arşivindedir.
+const KALEM_ID = /^(?:devir-\d{4}-kalem-(?:inv|line):)*devir-(\d{4})-kalem-(inv|line):(.+)$/;
 /**
  * items: devirOpenInvoiceItems çıktısı (ya da onunla karışık liste — devir kalemi olmayan öğe AYNEN döner). archives: [{ year, file }] (lib/devir/archive-invoices.mjs archiveYearsOf).
  * Dönüş: yeni dizi; özgün tutarı arşivde bulunan devir kaleminin 'payable'ı belgenin özgün tutarıdır ('state' ona göre — kısmi / açık).
