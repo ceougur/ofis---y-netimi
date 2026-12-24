@@ -18,9 +18,16 @@ function bankSubNames(store) {
   return out;
 }
 
+/** Devrin geçmiş yıl alt hesapları (fiş satırlarında bulunanlar): 570.<yıl> → "<yıl> Yılı Kârı", 580.<yıl> → "<yıl> Yılı Zararı". */
+function priorYearSubNames(store) {
+  if (!hasTable(store, "ledger_voucher_lines")) return {};
+  const rows = store.all("SELECT DISTINCT sub FROM ledger_voucher_lines WHERE account IN ('570', '580') AND sub GLOB '5[78]0.[0-9][0-9][0-9][0-9]' ORDER BY sub");
+  return Object.fromEntries(rows.map(({ sub }) => [sub, `${sub.slice(4)} Yılı ${sub.startsWith("570") ? "Kârı" : "Zararı"}`]));
+}
+
 /** Alt hesap kodu → ad. 770.90 ve 649.90'da Gelir Tablosu'nun satır adı geçer (GT_SUB_NAMES). */
 export function subNamesOf(store, { banka = true } = {}) {
-  return { ...PLAN_SUBS, ...DOCUMENT_SUB_NAMES, ...UNASSIGNED_SUBS, ...GT_SUB_NAMES, ...(banka ? bankSubNames(store) : {}) };
+  return { ...PLAN_SUBS, ...DOCUMENT_SUB_NAMES, ...UNASSIGNED_SUBS, ...GT_SUB_NAMES, ...priorYearSubNames(store), ...(banka ? bankSubNames(store) : {}) };
 }
 
 /** Hesap seçicisinin seçenekleri: hesap planının bütün ana hesapları, her birinin altında alt hesapları. */
