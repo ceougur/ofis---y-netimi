@@ -3,6 +3,7 @@
 //   E2 yalnız eklemeyi düzelten: silinen sütun öbür ekranda kalır. E3 şirketsiz adres: yeni sekme 001'i açar; çift dinleyici: 2 sekme. E9 yalnız 'nowrap': 390'da taşar.
 //   E10 metni o anki açıklamayla karşılaştıran: açıklama değişince eskisini yazar. E12 yalnız sunucuyu düzelten: 'Sunucuya bağlanılamadı'. E13 yalnız 'satir:'a bakan: 'case-…' kalır;
 //   anahtarı hep gizleyen: 2026/12 de silinir. E16 yalnız kartı düzelten: oturum penceresinde 'Neden Duruyor' kalır. E17 rengi hep kaldıran: 1 neden varken de nötr.
+//   F1 yalnız `add`i taşıyan: kişi iki yetki kazanır; hapı bütün listeden sayan: '−2'; gizli olanı da silen: remove [].
 //   E19 yalnız `remove` yarısını düzelten: göçün eklediği iki yetki silinir. W3 ön eki hep kaldıran: silinen carinin nedeni çıplak kalır.
 // Çalıştırma: LANG=tr_TR.UTF-8 node test/e2e/senaryo-kucuk-255.mjs   (EKRAN_DIR=<klasör>; DEPO=<eski kod kopyası>; YALNIZ=E12,E13…)
 import "../fixtures/surec-saati-sabah.mjs";
@@ -451,6 +452,130 @@ await step("E19 yetki farkı: ekranda olmayan yetki kaldırılmış sayılmaz, e
   const son = (list.users || list).find(item => item.id === eski.id).grants;
   ok(JSON.stringify([...son.add].sort()) === JSON.stringify([...eski.grants.add].sort()) && son.remove.length === 0 && son.add.length === 3, `E19b dokunmadan kaydet: ${JSON.stringify(son)}`);
   await p.context().close();
+});
+
+// 2.5.5 kucuk-e2 F1: yetki paneli dokunulmadan kaydedilince kimse yetki kazanmaz ya da kaybetmez.
+await step("F1 kutusu olmayan yetkinin çıkarılmış hâli de korunur; POS Geçişini Onaylama kutusu", async () => {
+  const GIZLI = ["bank.statement", "bank.reconcile"];
+  const ONAY = "/api/workspace/bank/pos/items/confirm";
+  const kayit = async id => { const list = await must("kullanıcılar", api.get("/api/admin/users")); return (list.users || list).find(user => user.id === id); };
+  const muh = await kisi("eskimuh", "Eski Muhasebe", "muhasebe", { add: [], remove: GIZLI });
+  const once = await kayit(muh.id);
+  // Onay bekleyen gerçek bir POS geçişi: 'Elle Onay' olan POS'ta 20 gün önceki kart tahsilatı.
+  const gun = fark => new Date(Date.now() + fark * 86_400_000).toISOString().slice(0, 10);
+  const hesap = await must("banka hesabı", api.post("/api/workspace/bank/accounts", { bankName: "Ziraat Bankası", name: "TL Vadesiz", kind: "demand", opening: { date: gun(-30), amount: "0" } }));
+  await must("POS Kullan", api.put(`/api/workspace/bank/accounts/${hesap.id}`, { usePos: true }));
+  await must("POS", api.post("/api/workspace/bank/pos", { name: "Mağaza POS", bankAccountId: hesap.id, kind: "physical", providerKind: "bank", tax: "bsmv_incl", valorRule: "business", valorDays: 2, installmentPayout: "monthly", provisionDays: 0, refundCommission: "none", validFrom: gun(-30), settleMode: "manual", rates: [{ installments: 1, rate: "2,5" }] }));
+  await must("kart tahsilatı", api.post(`/api/workspace/accounts/${cari["Borçlu Bir"]}/entries`, { kind: "in", method: "card", amount: "100", date: gun(-20) }));
+  const muhApi = await genel.istemci("eskimuh", KISI);
+  const onayGor = async () => {
+    const m = await giris(genel, "eskimuh", KISI);
+    await m.evaluate(() => window.HOF.bank.open({ tab: "pos" }));
+    await m.click(`${TOP} [data-pos-sub="awaiting"]`);
+    await m.waitForFunction(sel => /Mağaza POS/.test(document.querySelector(`${sel} [data-pos-body]`)?.textContent || ""), TOP);
+    return m;
+  };
+  const m1 = await onayGor();
+  ok((await text(m1, `${TOP} .hof-pos-why`)) === "Onay için POS Geçişini Onaylama yetkisi gerekir." && !(await m1.$(`${TOP} [data-pos-act="confirm"]`)), `yetkisi olmayan: ${await text(m1, `${TOP} .hof-pos-why`)}`);
+  await shot(m1, "f1-pos-yetkisiz");
+  await m1.context().close();
+
+  const p = await giris(genel, "admin", PASS);
+  await p.goto(`${genel.base}/admin.html#users`);
+  const ac = async id => {
+    await p.click(`#adm-users tr[data-id="${id}"] [data-perms]`);
+    await p.waitForSelector(`[data-perm-for="${id}"] [data-perm-save]`);
+  };
+  const kaydet = async id => {
+    await Promise.all([p.waitForResponse(res => res.request().method() === "PATCH"), p.click(`[data-perm-for="${id}"] [data-perm-save]`)]);
+    await p.waitForSelector(`[data-perm-for="${id}"]`, { state: "detached" });
+  };
+  await p.waitForSelector(`#adm-users tr[data-id="${muh.id}"] [data-perms]`);
+  const hap = id => text(p, `#adm-users tr[data-id="${id}"] .adm-perm-diff`);
+  ok((await hap(muh.id)) === "−1", `F1-2 listedeki hap: '${await hap(muh.id)}'`);
+  await ac(muh.id);
+  const KUTU = `[data-perm-for="${muh.id}"] [data-perm="bank.reconcile"]`;
+  const kutu = await p.$eval(KUTU, node => ({ isaretli: node.checked, etiket: node.closest("label").querySelector(".adm-perm-tag").textContent, ad: node.closest("label").querySelector("b").textContent, aciklama: node.closest("label").querySelector("small").textContent })).catch(() => null);
+  ok(kutu && !kutu.isaretli && kutu.etiket === "kaldırıldı" && kutu.ad === "POS Geçişini Onaylama", `F1-2 kutu: ${JSON.stringify(kutu)}`);
+  const ozet = await text(p, `[data-perm-for="${muh.id}"] [data-summary]`);
+  ok(ozet === "Rolden farklı: 1 kaldırıldı", `F1-2 panel özeti: ${ozet}`);
+  if (kutu) await p.locator(KUTU).scrollIntoViewIfNeeded();
+  await shot(p, "f1-panel");
+  await p.setViewportSize({ width: 390, height: 844 });
+  if (kutu) await p.locator(KUTU).scrollIntoViewIfNeeded();
+  await shot(p, "f1-panel-dar");
+  await p.setViewportSize({ width: 1366, height: 768 });
+  await kaydet(muh.id);
+  const sonra = await kayit(muh.id);
+  ok(JSON.stringify(sonra.grants) === JSON.stringify(once.grants) && sonra.grants.remove.length === 2 && JSON.stringify(sonra.permissions) === JSON.stringify(once.permissions), `F1-1 dokunmadan kaydet: ${JSON.stringify(sonra.grants)}, etkin ${once.permissions.length} → ${sonra.permissions.length}`);
+  const red = await muhApi.post(ONAY, {});
+  ok(red.status === 403, `F1-1 onay ucu ${red.status}`);
+  await shot(p, "f1-kaydedildi");
+  if (kutu) {
+    await ac(muh.id);
+    await p.click(KUTU);
+    await kaydet(muh.id);
+  }
+  const acik = await kayit(muh.id);
+  const kapi = await muhApi.post(ONAY, {});
+  ok(JSON.stringify(acik.grants) === '{"add":[],"remove":["bank.statement"]}' && ![401, 403].includes(kapi.status), `F1-3 kutu işaretlenince: ${JSON.stringify(acik.grants)}, onay ucu ${kapi.status}`);
+  ok((await hap(muh.id)) === "", `F1-3 kutusu olmayan fark hapta sayılmaz: '${await hap(muh.id)}'`);
+
+  // F1-4 yeni kullanıcı, dokunmadan.
+  await p.click("#adm-new-user");
+  await p.fill(`${TOP} input[name=name]`, "Yeni Muhasebe");
+  await p.fill(`${TOP} input[name=username]`, "yenimuh");
+  await p.fill(`${TOP} input[name=password]`, KISI);
+  await p.selectOption(`${TOP} select[name=role]`, "muhasebe");
+  await p.uncheck(`${TOP} input[name=mustChangePassword]`);
+  await p.click(`${TOP} button[type=submit]`);
+  await p.waitForFunction(() => /Yeni Muhasebe/.test(document.querySelector("#adm-users").textContent));
+  const list = await must("kullanıcılar", api.get("/api/admin/users"));
+  const yeni = (list.users || list).find(user => user.username === "yenimuh");
+  const yeniKapi = await (await genel.istemci("yenimuh", KISI)).post(ONAY, {});
+  ok(JSON.stringify(yeni.grants) === '{"add":[],"remove":[]}' && ![401, 403].includes(yeniKapi.status), `F1-4 yeni kullanıcı: ${JSON.stringify(yeni.grants)}, onay ucu ${yeniKapi.status}`);
+  ok((await hap(yeni.id)) === "", "F1-4 hapta fark yok");
+
+  // F1-5 kutusu olan + olmayan eklenmişler.
+  const EKLI = ["cash.manage", ...GIZLI];
+  const ekli = await kisi("eklikisi", "Ekli Kişi", "personel", { add: EKLI, remove: [] });
+  await p.reload({ waitUntil: "load" });
+  await p.waitForSelector(`#adm-users tr[data-id="${ekli.id}"] [data-perms]`);
+  const ekliHap = await hap(ekli.id);
+  await ac(ekli.id);
+  await kaydet(ekli.id);
+  const ekliSon = (await kayit(ekli.id)).grants;
+  ok(JSON.stringify([...ekliSon.add].sort()) === JSON.stringify([...EKLI].sort()) && ekliSon.remove.length === 0, `F1-5 eklenmişler: ${JSON.stringify(ekliSon)}; hap '${ekliHap}'`);
+
+  // F1-6 özel rol.
+  const rol = await must("rol", api.post("/api/admin/roles", { name: "Onaycı", description: "", permissions: ["bank.reconcile"] }));
+  const rolYetki = async () => (await must("roller", api.get("/api/admin/roles"))).custom.find(item => item.key === rol.id).permissions;
+  const rolOnce = await rolYetki();
+  await p.reload({ waitUntil: "load" });
+  await p.click(`#adm-role-list [data-role="${rol.id}"] [data-role-edit]`);
+  await p.waitForSelector(`${TOP} [data-grid] [data-perm]`);
+  const isaretli = await p.$$eval(`${TOP} [data-grid] [data-perm]:checked`, nodes => nodes.map(node => node.dataset.perm));
+  await shot(p, "f1-rol");
+  await Promise.all([p.waitForResponse(res => res.request().method() === "PATCH"), p.click(`${TOP} button[type=submit]`)]);
+  await uyu(300);
+  ok(JSON.stringify(await rolYetki()) === JSON.stringify(rolOnce) && rolOnce.includes("bank.reconcile"), `F1-6 rolün yetkileri: ${JSON.stringify(await rolYetki())}`);
+  ok(isaretli.includes("bank.reconcile"), `F1-6 rol penceresinde işaretli: ${JSON.stringify(isaretli)}`);
+  await p.context().close();
+
+  // Yetkisi açılan kişi geçişi ekrandan onaylar.
+  if (![401, 403].includes(kapi.status)) {
+    const m2 = await onayGor();
+    ok(Boolean(await m2.$(`${TOP} [data-pos-act="confirm"]`)), "yetki verilince Onayla düğmesi görünür");
+    await shot(m2, "f1-pos-yetkili");
+    await m2.click(`${TOP} [data-pos-act="confirm"]`);
+    await m2.waitForSelector(`${TOP} input[name=netAmount]`);
+    await shot(m2, "f1-pos-onay");
+    await m2.click(`${TOP} button[type=submit]`);
+    await m2.waitForFunction(() => /Onay bekleyen geçiş yok/.test(document.querySelector("[data-pos-body]")?.textContent || ""));
+    const bakiye = (await must("hesap", api.get(`/api/workspace/bank/accounts/${hesap.id}`))).balanceMinor;
+    ok(bakiye === 9750, `onaylanan net bankaya geçti: ${bakiye / 100} (100 − %2,5)`);
+    await m2.context().close();
+  }
 });
 
 await step("E3 Yönetim'de 'Şirket Bakımda' penceresinin Nereye düğmesi", async () => {

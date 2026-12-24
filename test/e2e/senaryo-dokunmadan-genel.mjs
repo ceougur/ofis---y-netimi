@@ -770,6 +770,17 @@ try {
         await page.waitForSelector(".adm-perm-row", { state: "detached" });
       },
     });
+    // 2.5.5 F1: 2.5.4 ve öncesinin ekranından kaydedilmiş Muhasebe kullanıcısı (kutusu olmayan iki yetki çıkarılmış): kimse yetki kazanmaz.
+    const { roleKey } = kullanici;
+    await patch("çıkarılmış yetki", `/api/admin/users/${deryaId}`, { role: "muhasebe", grants: { add: [], remove: ["bank.statement", "bank.reconcile"] } });
+    await dokunmadan("Kişiye özel yetki (eski ekranın çıkardığı yetkiler)", {
+      ac,
+      kaydet: async () => {
+        await page.click(".adm-perm-row [data-perm-save]");
+        await page.waitForSelector(".adm-perm-row", { state: "detached" });
+      },
+    });
+    await patch("rolü geri", `/api/admin/users/${deryaId}`, { role: roleKey, grants: { add: ["cash.manage"], remove: [] } });
   });
 
   await step("rol", "Yönetim › Roller › Rolü düzenle; o roldeki kişiye özel yetki", async () => {

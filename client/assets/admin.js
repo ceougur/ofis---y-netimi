@@ -272,23 +272,32 @@
     });
     refreshTags(root, base);
   }
-  // 2.5.5 E19: ekranda kutusu olmayan yetki (bu sürümde olmayan özellikler) kaldırılmış sayılmaz; kişiye önceden eklenmişse (saved) aynen kalır.
-  const grantsFrom = (checked, base, saved = []) => {
-    const shown = new Set(roles.groups.flatMap(group => group.items.map(item => item.key)));
+  // 2.5.5 E19, F1: ekranda kutusu olmayan yetkiyi (bu sürümde olmayan özellikler) kaydetmek değiştirmez: kişinin kayıtlı farkı (saved) eklenmişse
+  // eklenmiş, çıkarılmışsa çıkarılmış kalır; kayıtlı fark yoksa rolünki geçerlidir.
+  const shownKeys = () => new Set(roles.groups.flatMap(group => group.items.map(item => item.key)));
+  const grantsFrom = (checked, base, saved = null) => {
+    const shown = shownKeys();
+    const hidden = list => (list || []).filter(key => !shown.has(key));
     return {
-      add: [...[...checked].filter(key => !base.has(key)), ...saved.filter(key => !shown.has(key))],
-      remove: [...base].filter(key => shown.has(key) && !checked.has(key) && !lockedSet().has(key)),
+      add: [...[...checked].filter(key => !base.has(key)), ...hidden(saved?.add)],
+      remove: [...[...base].filter(key => shown.has(key) && !checked.has(key) && !lockedSet().has(key)), ...hidden(saved?.remove)],
     };
+  };
+  // Ekranda söylenen fark yalnız kutusu olan yetkileri sayar (listedeki hap, paneldeki özet ve kaydetme bildirimi aynı sayı).
+  const shownDiff = grants => {
+    const shown = shownKeys();
+    const count = list => (list || []).filter(key => shown.has(key)).length;
+    return { added: count(grants?.add), removed: count(grants?.remove) };
   };
 
   function userRow(user) {
     const self = user.id === me.id;
     const admin = user.roleKey === "admin";
     const total = permissionCount();
-    const diff = (user.grants?.add?.length || 0) + (user.grants?.remove?.length || 0);
+    const { added, removed } = shownDiff(user.grants);
     const pill = admin
       ? '<span class="adm-perm-pill is-full" title="Yönetici tüm yetkilere sahiptir">Tam Yetki</span>'
-      : `<button type="button" class="adm-perm-pill ${openPanelFor === user.id ? "is-open" : ""}" data-perms aria-expanded="${openPanelFor === user.id}" title="Yetkileri gör ve kişiye özel ekle/çıkar">Yetkiler <b>${user.permissions.length}</b><span>/ ${total}</span>${diff ? `<i class="adm-perm-diff">${user.grants.add.length ? `+${user.grants.add.length}` : ""}${user.grants.add.length && user.grants.remove.length ? " " : ""}${user.grants.remove.length ? `−${user.grants.remove.length}` : ""}</i>` : ""}<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`;
+      : `<button type="button" class="adm-perm-pill ${openPanelFor === user.id ? "is-open" : ""}" data-perms aria-expanded="${openPanelFor === user.id}" title="Yetkileri gör ve kişiye özel ekle/çıkar">Yetkiler <b>${user.permissions.length}</b><span>/ ${total}</span>${added || removed ? `<i class="adm-perm-diff">${added ? `+${added}` : ""}${added && removed ? " " : ""}${removed ? `−${removed}` : ""}</i>` : ""}<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`;
     return `<tr data-id="${esc(user.id)}" class="${user.active ? "" : "is-passive"}">
       <td><span class="adm-inline" data-inline="name"><b>${esc(user.name)}</b><button type="button" class="adm-pencil" data-edit="name" title="Adı düzelt" aria-label="${esc(user.name)} adını düzelt">${PENCIL}</button></span>${self ? ' <span class="hof-chip">siz</span>' : ""}${user.mustChangePassword ? ' <span class="hof-chip hof-chip-high">parola bekliyor</span>' : ""}</td>
       <td><span class="adm-inline" data-inline="username"><code>${esc(user.username)}</code><button type="button" class="adm-pencil" data-edit="username" title="Kullanıcı adını (giriş adı) düzelt" aria-label="${esc(user.name)} kullanıcı adını düzelt">${PENCIL}</button></span></td>
@@ -625,9 +634,10 @@
       if ("permSave" in button.dataset) {
         button.disabled = true;
         try {
-          const grants = grantsFrom(checkedIn(panel), base, user.grants?.add);
+          const grants = grantsFrom(checkedIn(panel), base, user.grants);
+          const { added, removed } = shownDiff(grants);
           await HOF.api(`/api/admin/users/${encodeURIComponent(user.id)}`, { method: "PATCH", body: { grants } });
-          HOF.toast(`${user.name}: yetkiler kaydedildi${grants.add.length || grants.remove.length ? ` (${grants.add.length} eklendi, ${grants.remove.length} kaldırıldı)` : " (rolün varsayılanı)"}. Açık ekranı hemen güncellenir.`, { type: "success" });
+          HOF.toast(`${user.name}: yetkiler kaydedildi${added || removed ? ` (${added} eklendi, ${removed} kaldırıldı)` : " (rolün varsayılanı)"}. Açık ekranı hemen güncellenir.`, { type: "success" });
           openPanelFor = "";
           loadUsers();
         } catch (error) {

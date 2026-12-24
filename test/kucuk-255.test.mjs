@@ -269,3 +269,36 @@ describe("W1, W2, W4: elle gönderilen hazır WhatsApp metinleri bakiyeye uyar",
     assert.deepEqual([...VARIABLES], ["{Ad}", "{Bakiye}", "{Borç Durumu}", "{Sıradaki Taksit}", "{Vadesi Geçen}", "{Son Ödeme}", "{Firma}"]);
   });
 });
+
+// ---------- kucuk-e2 (iş emri docs/devir/2.5.5-DEVAM/kucuk-e2-girdi.md §5) ----------
+describe("F1: 'POS Geçişini Onaylama' yetkisi ekranda görünür, kapısı ve kayıtlı değerler aynı", () => {
+  const ONAY = "/api/workspace/bank/pos/items/confirm";
+  let server;
+  let admin;
+  before(async () => {
+    server = await startTestServer({ now: NOW });
+    admin = await loginAdmin(server);
+  });
+  after(() => server.close());
+  const etkin = async id => (await must("kullanıcılar", admin.get("/api/admin/users"))).find(user => user.id === id);
+
+  test("katalog: adı ve açıklaması; ekstre yetkisi gizli kalır", async () => {
+    const roller = await must("roller", admin.get("/api/admin/roles"));
+    const banka = roller.groups.find(group => group.id === "bank").items;
+    const satir = banka.find(item => item.key === "bank.reconcile");
+    assert.deepEqual([satir?.label, satir?.help], ["POS Geçişini Onaylama", "Bankaya Geçiş ayarı “Elle Onay” olan POS'ta valörü gelen tutarı onaylar."]);
+    assert.ok(!roller.groups.some(group => group.items.some(item => item.key === "bank.statement")), "bank.statement görünmez");
+  });
+  test("eski ekranın çıkardığı iki yetki: onay ucu 403; yalnız ekstre çıkarılmışken ve yeni kullanıcıda yetki kapısı geçilir", async () => {
+    const eski = await kisi(server, admin, "eski-muh", "Eski Muhasebe", "muhasebe", { add: [], remove: ["bank.statement", "bank.reconcile"] });
+    const yeni = await kisi(server, admin, "yeni-muh", "Yeni Muhasebe", "muhasebe");
+    assert.equal((await eski.client.post(ONAY, {})).status, 403);
+    assert.notEqual((await yeni.client.post(ONAY, {})).status, 403);
+    await must("kutu işaretlenir", admin.patch(`/api/admin/users/${eski.id}`, { grants: { add: [], remove: ["bank.statement"] } }));
+    const son = await eski.client.post(ONAY, {});
+    assert.ok(![401, 403].includes(son.status), `kapı: ${son.status} ${JSON.stringify(son.data)}`);
+    const kayit = await etkin(eski.id);
+    assert.deepEqual(kayit.grants, { add: [], remove: ["bank.statement"] });
+    assert.ok(kayit.permissions.includes("bank.reconcile") && !kayit.permissions.includes("bank.statement"));
+  });
+});
