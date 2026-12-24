@@ -1,0 +1,15 @@
+14:34:29 tam BAŞLADI 38926025f P 2 yük 4.00 4.24 4.76
+    974 dosya
+15:15:25 tam-p00 çıkış 1 · [kanit] tam-p00: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 1973/1974 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit 3892602 · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+15:26:20 tam-p01 çıkış 1 · [kanit] tam-p01: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 2241/2243 geçti, 2 başarısız, 0 iptal, 0 atlanan · commit 3892602 · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+15:51:49 tam-p02 çıkış 0 · [kanit] tam-p02: GEÇTİ · çıkış 0 · 2381/2381 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 3892602 · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+16:05:17 tam-p03 çıkış 0 · [kanit] tam-p03: GEÇTİ · çıkış 0 · 2529/2529 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 3892602 · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+    tam-p00                        BAŞARISIZ · çıkış 1 · 1973/1974 · kırmızı 1 · atlanan 0 · 2455.2 sn
+        KIRMIZI: {'ad': "D3 tur 3 — tur 2'nin açıkları: K'den sonra Düzenle ile eklenen peşin ve K'den sonra kurulan çek bağı (ikisi de ≤K satırda) › veri tabanı (ders 3): peşin satırı 15.12.2026 tarihli (10.01.2027'de yazıldı); çekin ilk olayı 20
+    tam-p01                        BAŞARISIZ · çıkış 1 · 2241/2243 · kırmızı 2 · atlanan 0 · 3013 sn
+        KIRMIZI: {'ad': '2.5.5 M25 — eski raporların yanıtı ve dosyaları değişmedi › yanıt (satırlar, toplamlar, notlar, alanların kendisi) ve PDF / Excel içeriği tabanla aynı', 'konum': 'test/rapor-cikti-esdegerlik-255.test.mjs:77:3', 'hata': 'ye
+        KIRMIZI: {'ad': '2.5.0 TEK ADAY HIZ (t3hiz): şüpheli ↔ kuyruk ayırıcısının ön denetimi, kuyruk girdisinin sorgu planları ve işlem dışı belleği — davranış AYNEN › H3: bellekli ↔ belleksiz ↔ hakem — ilk durum, kilitli dönem, yazım, kapı redd
+    tam-p02                        GEÇTİ · çıkış 0 · 2381/2381 · kırmızı 0 · atlanan 0 · 2183.7 sn
+    tam-p03                        GEÇTİ · çıkış 0 · 2529/2529 · kırmızı 0 · atlanan 0 · 2282.5 sn
+    TOPLAM tam: 9124/9127 · kırmızı 3 · iptal 0 · atlanan 0
+16:05:19 tam BİTTİ yük 5.18 5.46 5.11
