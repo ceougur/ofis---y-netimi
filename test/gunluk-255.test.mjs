@@ -445,6 +445,20 @@ describe("G4 silinen / iptal edilen alışın fiyatı", () => {
     await o.kapat();
   });
 
+  it("[G4] silinen alıştan sonra elle verilen fiyat durur (silinen alışın fiyatıyla aynı olsa da)", async () => {
+    const o = await depo();
+    const m = await o.mal();
+    const a = await o.al([[m, 5, 971]]);
+    await o.al([[m, 5, 60]]);
+    await must("elle fiyat", o.api.put(`${W}/stock/${m.id}`, { unitPrice: "971" }));
+    await o.iptal(a.id);
+    assert.equal(o.kart(m.id), 971, "başka alıştan sonra elle yazılmış 971 silinen alışın değildir");
+    await o.kapat();
+    // Kart geçmişin son fiyatını taşımıyorsa (geçmişe satır düşmeden değişmiş) karta dokunulmaz; geçmiş düzelir.
+    const { replayPrices } = await import("../server/lib/stock-price.mjs");
+    const satir = { id: 1, oldPrice: 10, newPrice: 12, changedAt: an(0) };
+    assert.deepEqual(replayPrices({ rows: [satir], purchases: [], price: 12, since: an(0), card: 15, oldest: an(0) }), { updates: [{ id: 1, oldPrice: 10, newPrice: 10 }], inserts: [], card: 15 });
+  });
   it("[G4-7, G4-16] Stok › Giriş silinir, Silinenler'den geri yüklenir; Düzelt ile fiyatı değişmiş giriş", async () => {
     const o = await depo();
     const m = await o.mal();
