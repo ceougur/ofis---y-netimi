@@ -94,3 +94,6 @@ Yok.
 
 ## Ekran görüntüleri
 Bakıldı (masaüstü 1366 ve telefon 390): E3, E8, E9 (dört pencere), E10, E11, E12 (masaüstü, dar, mobil), E13–E17, E19, W1, W3, W4. Yeni düğme ve yazılar komşularıyla aynı görünümde. `EKRAN_DIR=<klasör> node test/e2e/senaryo-kucuk-255.mjs` yeniden üretir.
+
+## Commit'ler (yedek dalı `claude/ajan-255-kucuk-e`)
+50cca8fea E12 · aca4e07ad E1, E2, E13–E15 · 869f2bb46 E5, E7, E18, E19, W1–W4 · 05b5db10d E3, E4, E8, E11, E16, E17 · ccc2fc040 E9 (yalnız `hof-ui.css`) · 1598e7803, e4199fff6, e82b883e3 ekran senaryoları ve rapor · 814a52847 kanıt.
