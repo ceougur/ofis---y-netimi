@@ -9,7 +9,9 @@
 //   E adımı (küçük tur 4): ödenecek yönde kesilmiş fişte yalnız satış KDV'si azalır (S-M1K3-1 = A) — üçüncü kurulumda (saat 15.05.2026).
 //   F adımı (küçük tur 5): 'güncel değil' (İ artmış) aydan sonra azalan ay (S-DKM1K-1 = A) + Nisan mahsubunun yan etkisi — dördüncü kurulumda (saat 15.05.2026). Küçük tur 6:
 //   Nisan tek ay kısa notu ve uyuşmazlık notunun TAM cümlesi (yön + onarım ayı), notun söylediği onarımdan sonra notlar kalkar (baş mimar kararı 28.11 07:40 (1)(a)–(c)).
+// S-MMI-1 = A (2.5.5): iptal belgenin ayını artık değiştirmez → fişten sonraki azalış Düzenle (KDV'siz) ile üretilir (test/fixtures/kdv-azalt-255.mjs); aşağıda "İptal Et" denen azalışlar budur.
 // Çıkış: "N geçti, M kaldı". Ekran görüntüleri EKRAN_DIR'e.
+import { kdvKaldir } from "../fixtures/kdv-azalt-255.mjs";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -42,7 +44,7 @@ const sale = (date, net) => must(`satış ${date}`, api.post("/api/workspace/inv
 const janSale = (await sale("2026-01-05", 5000)).id;
 const janBuy = (await must("Ocak alış", api.post("/api/workspace/invoices", { kind: "purchase", scenario: "expense_purchase", accountId: T, issueDate: "2026-01-10", number: "TK-1", lines: [{ name: "Kırtasiye", qty: 1, unitPrice: 2500, vatRate: 20, expenseCode: "office" }], payment: { rest: "open" } }))).id;
 await must("Ocak mahsubu", api.post("/api/workspace/tax/vat-offset", { month: "2026-01" }));
-await must("Ocak alışı İptal Et", api.post(`/api/workspace/invoices/${janBuy}/cancel`, { reason: "Hatalı fatura", force: true }));
+await must("Ocak alışı Düzenle (KDV'siz)", kdvKaldir(api, janBuy));
 await sale("2026-02-10", 1000);
 await must("Şubat mahsubu", api.post("/api/workspace/tax/vat-offset", { month: "2026-02" }));
 await sale("2026-03-10", 2000);
@@ -219,7 +221,7 @@ try {
   // (fiş 0 devredenle 700 → 'Zincirle Uyuşmayan'); Mart 400; Bu Yıl 0 / 600 / 0 = 391 600 − 191 0 (taban: Ocak 0, Şubat fişten 700, toplam 1.100; not "güncel değil").
   console.log("C) Karma ay: Ocak satışı mahsuptan sonra İptal Et → Bu Yıl yeniden (1366 × 900)");
   await page.setViewportSize({ width: 1366, height: 900 });
-  await must("Ocak satışı İptal Et", api.post(`/api/workspace/invoices/${janSale}/cancel`, { reason: "Hatalı fatura", force: true }));
+  await must("Ocak satışı Düzenle (KDV'siz)", kdvKaldir(api, janSale));
   await page.click(`${MODAL} [data-rc-main] .hof-rc-range [data-preset="thisYear"]`);
   await page.waitForTimeout(400);
   await ready();
@@ -350,7 +352,7 @@ try {
   await must("Mart alış (3)", api3.post("/api/workspace/invoices", { kind: "purchase", scenario: "expense_purchase", accountId: T3, issueDate: "2026-03-10", number: "TK-31", lines: [{ name: "Kırtasiye", qty: 1, unitPrice: 2500, vatRate: 20, expenseCode: "office" }], payment: { rest: "open" } }));
   const marFis3 = (await must("Mart mahsubu (3)", api3.post("/api/workspace/tax/vat-offset", { month: "2026-03" }))).offset;
   ok(marFis3.payableMinor === 50000 && marFis3.carryOutMinor === 0, `Mart fişi ödenecek 500 (${JSON.stringify([marFis3.carryInMinor, marFis3.payableMinor, marFis3.carryOutMinor])})`);
-  await must("Mart satışı İptal Et (3)", api3.post(`/api/workspace/invoices/${s800}/cancel`, { reason: "Hatalı fatura", force: true }));
+  await must("Mart satışı Düzenle (KDV'siz) (3)", kdvKaldir(api3, s800));
   await sale3("2026-04-10", 1000);
   const aprFis3 = (await must("Nisan mahsubu (3)", api3.post("/api/workspace/tax/vat-offset", { month: "2026-04" }))).offset;
   ok(aprFis3.carryInMinor === 0 && aprFis3.payableMinor === 20000, `Nisan fişi 0 devredenle 200 (defter DEĞİŞMEDİ) (${JSON.stringify([aprFis3.carryInMinor, aprFis3.payableMinor, aprFis3.carryOutMinor])})`);
@@ -440,7 +442,7 @@ try {
   ok(JSON.stringify(f4) === JSON.stringify(["[0,0,100000]", "[100000,50000,0]", "[0,70000,0]"]), `fişler Ocak 0 / 0 / 1.000, Şubat 1.000 / 500 / 0, Mart 0 / 700 / 0 (${JSON.stringify(f4)})`);
   await sale4("2026-04-10", 2500);
   await buy4("2026-02-20", 1500);
-  await must("Mart alışı İptal Et (4)", api4.post(`/api/workspace/invoices/${marBuy4}/cancel`, { reason: "Hatalı fatura", force: true }));
+  await must("Mart alışı Düzenle (KDV'siz) (4)", kdvKaldir(api4, marBuy4));
   const context4 = await browser.newContext({ viewport: { width: 1366, height: 900 }, deviceScaleFactor: 1, locale: "tr-TR" });
   await context4.addInitScript(() => document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" }))));
   page = await context4.newPage();
