@@ -2,7 +2,7 @@
 // Kullanım: KOK=<ağaç> node kabul-sira.mjs [--bugun]; BOLUM=S,C ile yalnız o bölümler.
 import { ac, sar, imp, kalem, defter, KOK } from "./kabul-ortak.mjs";
 const W = "/api/workspace";
-const BUGUN_TUTMAZ = ["S1", "S2", "S3b", "S4", "S5", "S6", "S7", "S8", "S10", "S13", "S14", "S15", "S16", "S17"];
+const BUGUN_TUTMAZ = ["S1", "S2", "S3b", "S4", "S5", "S6", "S7", "S8", "S10", "S13", "S14", "S15", "S16", "S17", "S18"];
 const D = defter(BUGUN_TUTMAZ);
 const B = (ad, fn) => (!process.env.BOLUM || process.env.BOLUM.split(",").includes(ad) ? D.bolum(ad, fn) : null);
 let dk = 0;
@@ -40,6 +40,11 @@ await B("S", async tut => {
   // Ortadaki fatura: 1.500 → F1 1.200 + F2 300. F2 2.400 → 2.000 olunca 1.700 kalır; başa ya da sona atan kod başka sayı verir (başa: 500 / 1.200 / 600; sona: 0 / 2.000 / 300).
   ileri(x); const C = await x.cari("Orta"), a = await sat(x, C, 1200), b = await sat(x, C, 2400), c = await sat(x, C, 600); await para(x, C, 1500);
   await D.hucre("S7", "üç faturanın ortadakinin tutarı 2.400 → 2.000", [0, 1700, 600], async () => { await duzenle(x, b, fiyat(2000)); return acik(x, a, b, c); });
+  // Şüpheli: 05.11'in 1.200'ü önce yazılan F1'i tutar; F1'e bağlı 900'ün hepsi şüpheliden düşer → şüpheli 300, şüpheli dışı 2.400. Faturayı sona atan kod şüpheliyi F2'ye taşır: 1.200 / 1.500.
+  ileri(x); const S = await x.cari("Şüpheli"), s1 = await sat(x, S, 1200); await sat(x, S, 2400); ileri(x); await x.supheli(S, 1200, "2026-11-05"); ileri(x); await x.kayit(S, "in", 900, "2026-11-10", { invoiceId: s1 });
+  const ayrim = async () => { const t = (await x.ok("cari", x.api.get(`${W}/accounts/${S}`))).totals; return [Number(t.doubtfulQueue), Number(t.balance) - Number(t.doubtfulQueue)]; };
+  await D.hucre("S18a", "şüpheli carinin faturası, düzenlemeden önce: şüpheli / şüpheli dışı", [300, 2400], ayrim);
+  await D.hucre("S18", "yalnız açıklaması düzeltilir: ayrım değişmez", [300, 2400], async () => { await duzenle(x, s1); return ayrim(); });
   await D.hucre("S9", "Mutabakat Testi ve Defter Mutabakatı", [true, true], () => x.denk());
 });
 // Aynı gün fatura + tahsilat: ekstrede önce fatura, sonra tahsilat.

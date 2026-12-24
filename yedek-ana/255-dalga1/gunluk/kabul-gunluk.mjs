@@ -108,10 +108,10 @@ await B("C", async tut => {
   dk(); const M = await x.cari("Işık Yurt"); const maliyet = async I => tl(x.store.get("SELECT unit_cost AS c, qty AS q FROM invoice_lines WHERE item_id = ? AND invoice_id IN (SELECT id FROM invoices WHERE account_id = ?) ORDER BY rowid DESC", I, M)?.c);
   await x.fatura("sale", M, "2026-12-08", [{ itemId: a, name: "Deterjan", unit: "Adet", qty: "2", unitPrice: "150", discountRate: "0", vatRate: "0" }]);
   await hucre("C11", "alış silindikten sonra satılan ürünün birim maliyeti 99,10", 99.1, () => maliyet(a));
-  // Geri yükleme: silmenin döndürdüğü 99,10 kartta duruyor → belgenin fiyatı yeniden yazılır (yalnız geri dönüşü ekleyen kod 99,10'da bırakır).
+  // Geri yükleme: silinen fatura Silinenler'den 'İptal Edildi' olarak döner (stok ve borç etkisi yok) → fiyat 99,10 kalır (fiyatı yazan kod 971 verir).
   const r1 = await urun("Sünger", "99,10", 21); dk(); f = await alis("2026-11-21", [[r1, "Sünger", 6, 971]]); dk(); await x.ok("Sil", x.sil(f)); const ara = (await oku(r1))[1];
   dk(); { const l2 = await x.ok("Silinenler", x.api.get("/api/admin/trash")); const t = (l2.items || l2.trash || l2.rows || l2).find(q => JSON.stringify(q).includes(f)); await x.ok("geri yükle", x.api.post("/api/admin/trash/restore", { id: t.id, cashForce: true, force: true, stockForce: true })); }
-  await hucre("C12", "Silinenler'den geri yüklenen alış: arada 99,10, sonra 27 adet ve 971", [99.1, 27, 971], async () => [ara, ...(await oku(r1)).slice(0, 2)]);
+  await hucre("C12", "Silinenler'den geri yüklenen alış 'İptal Edildi' döner: arada 99,10, sonra 21 adet ve 99,10", [99.1, 21, 99.1, "cancelled"], async () => [ara, ...(await oku(r1)).slice(0, 2), x.durum(f)]);
   await hucre("C13", "Mutabakat yeşil (DEĞİŞMEZ)", [true, true], () => x.denk());
 });
 

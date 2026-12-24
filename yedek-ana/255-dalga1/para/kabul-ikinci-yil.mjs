@@ -1,6 +1,6 @@
 // KABUL — İKİNCİ YIL DEVRİ (S-KD3-3 = a: iki kez devredilmiş dosya hiç devredilmemiş gibi). İkiz: 05.01.2027'de 31.12.2026, 05.01.2028'de 31.12.2027 kilitlenir. Devirli: aynı günlerde programın kendi devri.
 // Bekleyen POS hücreleri ayrı şirketlerde: devir durursa yalnız o hücre düşer. Beklenen ELLE; döküm her hücrenin üstünde.
-import { boot, saat, dosyaAc, yurut, cariOku, mutabakat, guvenli, bitis, dene, kart, fat, nakit, iade, borc, karttan, dagit, supheli, supheliCikar, kimlik, liveOf, read } from "./ortak-kabul.mjs";
+import { boot, saat, dosyaAc, yurut, cariOku, mutabakat, guvenli, bitis, dene, kart, fat, nakit, iade, borc, karttan, dagit, supheli, supheliCikar, kapat, kimlik, liveOf, read } from "./ortak-kabul.mjs";
 const [K1, K2, OCAK, SUBAT] = ["2026-12-31", "2027-12-31", "2028-01-20", "2028-02-20"], KILIT = { "2027-01-05": K1, "2028-01-05": K2 };
 const iadeIptal = (g, sira) => [g, (p, o) => p.iptal(o.iade[sira])];
 const pos = (g, t, taksit, fatura = "") => [g, async (p, o) => { await p.kayit(o.C, "in", t, g, { method: "card", posId: o.pos, posInstallments: taksit, ...(fatura ? { invoiceId: kimlik(o, fatura) } : {}) }); }];
@@ -24,6 +24,8 @@ const H = {
   Y8: { ad: "2027'de açılmış kart, taksite yazılmış", adim: [kart("a", "2027-03-01", 600, 3, "2028-01-15"), karttan("2027-06-10", "a", 3, 200)], b: "200 / 400 · 200@15.01 200@15.02 · 400 · 0" },
   // Y9: kart 450; 150 şüpheliye alınır, 10.02.2027'de çıkarılır → kartın tamamı 450 açık.
   Y9: { ad: "şüpheliden çıkarılmış kart payı", adim: [kart("a", "2026-12-01", 450, 1, "2028-02-01"), supheli("2026-12-10", 150), supheliCikar("2027-02-10")], b: "0 / 450 · 450@01.02 · 450 · 0" },
+  // Y10 (H18): fatura 400'ün tamamı ilk kayıtla (02.12) şüpheli; 10.12'deki 150 kartın 300'ünden. Kart 15.12'de Borçta Kalsın → kalan 150 ertesi günden gecikmiş (S205 = A). Fatura vadesi 10.06.2028, okumalardan sonra. Payın kartını ikinci devirde düşüren kod: 0.
+  Y10: { ad: "kapatılmış kartın şüpheli payı iki devirden geçer", adim: [fat("f", "2026-12-01", 400, "2028-06-10"), supheli("2026-12-02", 400), kart("a", "2026-12-05", 300, 1, "2027-01-10"), supheli("2026-12-10", 150), kapat("2026-12-15", "a")], b: "150 / 150 ·  · 700 · 550" },
 };
 const HP = {
   // P1: 700 − POS 450 = 250 (vade 10.02.2027 geçmiş). 30.12.2027 satışı, valör 2 iş günü → 03.01.2028: 31.12'de bankaya geçmemiş. 07.01'de geçer: 102 = 450, açık yine 250. İki kez düşen −200, düşmeyen 700.
@@ -34,7 +36,7 @@ const HP = {
   P3: { ad: "faturasız borç + bağsız bekleyen POS", adim: [borc("2026-12-01", 500), pos("2027-12-30", 320, 1), aktar("2028-01-07")], b: "180 / 180 ·  · 180 · 0", banka: 320 },
 };
 // Bugün (4dc6c5185), nedeni okunarak: P1, P2'de ikinci devir DURUR (Mutabakat "Fatura kapama bağı ve mahsup fişleri"); Y1'de 5. adet kabul; Y3'te 5; Y4, Y5'te ad 'Borç Yaz'; Y6 409; Y7, Y8 en eskiye yazılır; tablo yok.
-const BUGUN_TUTMAZ = ["Y1-devirli", "Y1-fazla-devirli", "Y3-arama-devirli", "Y4-acik-devirli", "Y5-acik-devirli", "Y6-devirli", "Y7-devirli", "Y8-devirli", "P1-devirli", "P1-banka-devirli", "P2-devirli", "P2-banka-devirli", "Y-geçmiş"];
+const BUGUN_TUTMAZ = ["Y1-devirli", "Y1-fazla-devirli", "Y3-arama-devirli", "Y4-acik-devirli", "Y5-acik-devirli", "Y6-devirli", "Y7-devirli", "Y8-devirli", "Y10-devirli", "Y10-kimlik", "P1-devirli", "P1-banka-devirli", "P2-devirli", "P2-banka-devirli", "Y-geçmiş"];
 const s = saat("2026-10-01"), side = await boot({ now: s.now }), api = side.api, HEPSI = { ...H, ...HP }, D = {};
 D.ikiz = await dosyaAc(api, "İkiz", H, { kilit: KILIT }); D.devirli = await dosyaAc(api, "Devirli", H, { devir: KILIT });
 for (const no in HP) for (const [ad, ek] of [["ikiz", { kilit: KILIT }], ["devirli", { devir: KILIT }]]) {
@@ -57,5 +59,6 @@ for (const ad of ["ikiz", "devirli"]) {
   await guvenli(`DEĞİŞMEZ-mutabakat-${ad}`, "Mutabakat Testi", "yeşil", () => mutabakat(p));
 }
 for (const no in HP) for (const dosya of ["ikiz", "devirli"]) { const d = D[`${no}-${dosya}`]; await guvenli(`${no}-banka-${dosya}`, "102 Bankalar (hepsi geçince) · bekleyen POS · Mutabakat", `${HP[no].banka} · 0 · yeşil`, async () => { hata(d, no); return `${(await d.p.hesap("102")) / 100} · ${read(liveOf(side, d.co), "SELECT COALESCE(SUM(gross_minor), 0) AS t FROM pos_items WHERE status = 'pending'")[0].t / 100} · ${await mutabakat(d.p)}`; }); }
+await guvenli("Y10-kimlik", "ikinci devrin (2027) pay satırlarından biri kartın kimliğini taşır", "1 satır · 150", () => { const d = D.devirli; hata(d, "Y10"); const r = read(liveOf(side, d.co), "SELECT source_id AS k, amount AS t FROM account_entries WHERE id LIKE 'devir-2027-supheli-%' AND source_id = '" + d.O.Y10.kart.a + "'"); return `${r.length} satır · ${r.reduce((t, x) => t + Number(x.t), 0)}`; });
 await guvenli("Y-geçmiş", "ikinci devirden sonra geçmiş: cari başına en çok 1 satır, yıl 2027, Y6 var", "1 · 2027 · Y6 1", () => { const r = read(liveOf(side, D.devirli.co), "SELECT account_id AS c, year AS y FROM devir_history"), n = c => r.filter(x => x.c === c).length; return `${Math.max(0, ...r.map(x => n(x.c)))} · ${[...new Set(r.map(x => x.y))].join(",")} · Y6 ${n(D.devirli.O.Y6.C)}`; });
 await side.server.close(); bitis(BUGUN_TUTMAZ);

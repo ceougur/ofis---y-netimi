@@ -41,7 +41,7 @@ export const H = {
   // (fatura 90, 08.01) tutar → 90 − 60 = 30; 20.02'de + 150. Kartın gününü Kayıt Tarihi sayan kod kaydı karta yazar: 90 / 180 (taban 2.5.4'ün son kodu: ace3aad17).
   D19: { ad: "geriye tarihli Mevcut Borç kartı + şüpheli", adim: [fat("f1", "2026-12-01", 100, "2027-01-20"), supheli("2026-12-07", 60), fat("f2", "2026-12-08", 200, "2027-01-12"), borcKarti("a", "2026-12-09", "2026-12-05", 300, 2, "2027-02-15"), fat("f3", "2026-12-10", 90, "2027-01-08")],
     b: "30 / 180 · 150@15.02 150@15.03 · 390 · 60" },
-  // D20–D25: devirden ÖNCE 'Borçta Kalsın' ile kapatılmış kart (2.5.4 S-254-DK5 = A). Kapanan kartın kendi satırı okunmaz (yalnız Gecikmiş, bakiye, şüpheli ve açık kartlar).
+  // D20–D27: devirden ÖNCE 'Borçta Kalsın' ile kapatılmış kart (2.5.4 S-254-DK5 = A). Kapanan kartın kendi satırı okunmaz (yalnız Gecikmiş, bakiye, şüpheli ve açık kartlar).
   // D20: 02.12'nin 100'ü o gün ortadaki tek borcu (a) tutar; 10.12'nin 150'si kart b'nin (10.01) yarısını. b'nin şüphesiz 150'si gecikir; a 10.06'da ve tamamı şüpheli. Kapalı kartın payını en eski borç sayan kod: 50.
   D20: { ad: "kapatılmış kart + iki şüpheli kayıt + ileri alınan ilk kart", adim: [kart("a", "2026-12-01", 100, 1, "2026-12-12"), supheli("2026-12-02", 100), kart("b", "2026-12-05", 300, 1, "2027-01-10"), supheli("2026-12-10", 150), kapat("2026-12-15", "b"), dagit("2027-01-08", "a", 1, "2027-06-10")], b: "150 / 150 · 100@10.06 · 400 · 250" },
   // D21: 02.12'nin 400'ü faturayı (10.06) tutar, 10.12'nin 150'si kartın yarısını → 300 − 150 = 150. Payı en eski sayan kod ilk kaydı karta yazar: 0.
@@ -54,4 +54,9 @@ export const H = {
   D24: { ad: "kart devirden sonra kapatılır", adim: [fat("f", "2026-12-01", 400, "2027-06-10"), supheli("2026-12-02", 400), kart("a", "2026-12-05", 300, 1, "2027-01-10"), supheli("2026-12-10", 150), kapat("2027-01-08", "a")], b: "150 / 150 ·  · 700 · 550" },
   // D25 (bekçi): D20, ikinci kart hiç kapatılmaz.
   D25: { ad: "iki kart, iki şüpheli kayıt, kapatma yok", adim: [kart("a", "2026-12-01", 100, 1, "2026-12-12"), supheli("2026-12-02", 100), kart("b", "2026-12-05", 300, 1, "2027-01-10"), supheli("2026-12-10", 150), dagit("2027-01-08", "a", 1, "2027-06-10")], b: "150 / 150 · 100@10.06 | 300@10.01 · 400 · 250" },
+  // D26: D21 + 12.01 o faturaya bağlı 300. Fatura 400'ün tamamı şüpheli (02.12) → 300'ün hepsi şüpheliden düşer: 550 − 300 = 250, bakiye 400. Payı en eski sayan kod faturanın payını 250 bulur: şüpheli 300, Gecikmiş 0.
+  D26: { ad: "kapatılmış kart + şüpheli faturaya bağlı tahsilat", adim: [fat("f", "2026-12-01", 400, "2027-06-10"), supheli("2026-12-02", 400), kart("a", "2026-12-05", 300, 1, "2027-01-10"), supheli("2026-12-10", 150), kapat("2026-12-15", "a"), nakit("2027-01-12", 300, "f")], b: "150 / 150 ·  · 400 · 250" },
+  // D27: D20 + 20.12 fatura 500 (05.01) + 22.12 şüpheli 300 + 12.01 faturaya bağlı 200. 300'ün 150'si b'nin kalanını, 150'si faturayı tutar → bağlı 200'ün 150'si şüpheliden: 550 − 150 = 400; bakiye 700.
+  // Gecikmiş = (b 300 + fatura 300) − (150 + 150) = 300; a (10.06) tümüyle şüpheli. Payı en eski sayan kod: şüpheli 350, Gecikmiş 250.
+  D27: { ad: "iki kart + üç şüpheli kayıt + faturaya bağlı tahsilat", adim: [kart("a", "2026-12-01", 100, 1, "2026-12-12"), supheli("2026-12-02", 100), kart("b", "2026-12-05", 300, 1, "2027-01-10"), supheli("2026-12-10", 150), kapat("2026-12-15", "b"), fat("f", "2026-12-20", 500, "2027-01-05"), supheli("2026-12-22", 300), dagit("2027-01-08", "a", 1, "2027-06-10"), nakit("2027-01-12", 200, "f")], b: "300 / 300 · 100@10.06 · 700 · 400" },
 };

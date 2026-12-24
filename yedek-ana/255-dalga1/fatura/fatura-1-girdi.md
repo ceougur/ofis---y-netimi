@@ -138,16 +138,17 @@ Ortak veri O: 10.02.2026 satış 5.000 + 1.000; 12.02 hizmet alışı 2.000 + 40
 | 0h | Y'nin faturaları (tahsilat yok); 03.11 Mevcut Borç kartı 1.200 = 2 × 600 (15.01 / 15.02.2027); F1 düzeltilir | F1 0, F2 2.400 | bugünkü: 1.200 / 1.200 |
 | 0i | Y'nin alış yönü (iki alış, 900 ödeme); ilk alış düzeltilir | 300 / 2.400 | yalnız satışı taşıyan: 1.200 / 1.500 |
 | 0j | F1 taksitli: 600 (02.12) + 600 (02.01); F2 2.400 (02.12); bağsız 900; F1 1.300 yapılır, plan aynı | kart 0 + 650, F2 2.150 | bugünkü: 650 + 650, F2 1.500 |
-| 0k | A carisinin 1.200'lük faturası, B'nin aynı gün aynı vadeli 1.000'lik F3'ü ve B'nin bağsız 900'ü; faturanın carisi B yapılır | F3 100, taşınan fatura 1.200 (bugünkü gibi) | cari koşulunu unutan: 1.000 / 300 |
+| 0k | 02.11'de ÖNCE A carisinin 1.200'lük faturası, SONRA B'nin aynı vadeli 1.000'lik F3'ü; 10.11'de B'nin bağsız 900'ü; A'nın faturasının carisi B yapılır | F3 100, taşınan fatura 1.200 (bugünkü gibi) | cari koşulunu unutan: 1.000 / 300 |
 | 0l | Aynı gün 10 adet alış, sonra 3 adet satış; alışın yalnız açıklaması düzeltilir; stok kartı | +10 → 10, −3 → 7 | bugünkü: −3 → −3, +10 → 7 |
 | 0m | 0l, alışın miktarı 12 | +12 → 12, −3 → 9 | bugünkü: −3 → −3, +12 → 9 |
 | 0n | 0l, alışın satıcısı değişir | +10 → 10, −3 → 7 | stokta da cari koşulu arayan: −3 → −3, +10 → 7 |
 | 0o | Faturayı bir kullanıcı keser, başkası düzeltir; cari satırı | `created_*` ilk kullanıcı ve an, `updated_*` düzenleyen ve an; Cari Listesi yeni tutarı hemen gösterir | `updated_at` yazmayan: iz aynı kalır |
 | 0p | Y, F1 2.5.4'ün GERÇEK koduyla düzeltilmiş (1.200 / 1.500); bu sürümde açılır, F1 dokunmadan kaydedilir | açılışta da kayıttan sonra da 1.200 / 1.500 | `issued_at` kullanan: 300 / 2.400'e kendiliğinden döner |
+| 0s | Y'nin faturaları (tahsilat yok); 05.11 şüpheli 1.200; 10.11 F1'e bağlı 900; F1 dokunmadan kaydedilir | 128 = 300, 120 = 2.400 (düzenlemeden önce de sonra da) | bugünkü: 128 = 1.200, 120 = 1.500 |
 | 0r | Her düzenlemeden sonra | bakiye, Kasa toplamı, stok miktarı aynı; Mutabakat Testi ve Defter Mutabakatı yeşil | — |
 
 ## 6. TESTLER
-Yeni: `test/fatura-duzenle-sira-255.test.mjs` (0a–0r). Dokunmadan taramanın iki 'BİLİNEN' işareti kalkar (test/e2e/senaryo-dokunmadan-fatura.mjs): 'aynı gün aynı vadeli iki faturadan ilki' adımının `siraDegisir` listesi ve `bilinen` alanı; 'aynı günün Kasa sırası' adımının beklentisi 0 farktır ve `KASA_SIRASI` izni silinir.
+Yeni: `test/fatura-duzenle-sira-255.test.mjs` (0a–0s). Dokunmadan taramanın iki 'BİLİNEN' işareti kalkar (test/e2e/senaryo-dokunmadan-fatura.mjs): 'aynı gün aynı vadeli iki faturadan ilki' adımının `siraDegisir` listesi ve `bilinen` alanı; 'aynı günün Kasa sırası' adımının beklentisi 0 farktır ve `KASA_SIRASI` izni silinir.
 Yeni: `test/iptal-ters-kayit-255.test.mjs` (1–11, 13–22, 25), `test/iptal-ters-kayit-devir-255.test.mjs` (8, 12, ikinci devir), `test/gider-turu-255.test.mjs` (23), `test/kdv-donem-etiketi-255.test.mjs` (7, 24); saat sahte (`config.now`), her biri eski kodda KIRMIZI ve nedeni okunmuş. Tevkifatlı satış, ihracatlı (601) satış, SMM ve dövizli faturada "ters madde = asıl maddenin tersi" değişmezi.
 Beklentisi değişebilecekler — yalnız iptalden sonra defter / KDV Özeti / fiş güncelliği ya da iptal belgesinin Sil'i okunan satırlar, yanına "S-MMI-1 / S-255-1 / S-255-3 = A" yazılarak: test/kdv-ozeti-*-251 / -252, c7b-kdv-s4-250, c7b-kdv-donemi-250, banka-230-46-iade-iptal, s160-iptal-yollari-250, stopaj-tevkifat-iade-244, devir-d4a8-kdv-mahsup,
 silinenler-donem-kilidi-244, c7b-eski-surum-sinif-250; tür verilmeden 770 bekleyen alış testleri (S-MMI-4: ana hesap aynı, alt hesap 770.90). S4 ("azaltan kayıt sonraki mahsupta") testleri azalışı İPTALLE üretiyorsa azalış artık iptal ayının kendi satırıdır; kuralı sınamak için azalış Düzenle ile üretilir — S4'ün kodu DEĞİŞMEZ.
