@@ -14,3 +14,6 @@ TASLAK — hüküm sonda yazılacak.
 Yanlış pay: R1 iki kayıt, ikincisi devirden önce yazılmış, ilki yeni yılda çıkarılıp yeniden alınmış: 1.000 → 583,33.
 Doğru çıkanlar: hücre 1, 2, 3; taksitli; sonradan doğan erken vadeli; araya tahsilat; iade; Ocak'ta devirden önce yazılmış; tek kayıt üç yıl.
 SÜREN KOŞU: önceki kod (151fa3e44), 2.5.4 dosyası, Devri Yenile; B betikleri; form betiği.
+
+## B — ORTA adayı (uyari.mjs, yeni kod): hücre 7 tutmuyor
+Bozuk satır kaydın tutarını da aşıyorsa (alınan 500, satır 600) ya da tahsilattan sonraki günlüyse ipucu müşterinin adını YAZMIYOR, "(S270)" iç kodunu yazıyor ve "cari kartındaki Şüpheli Alacak kaydını açıp düzeltin" diyor (kaydın düzeltme yolu değil; satırı silmek 200 ve yeşil). Neden: lib/integrity.mjs doubtfulRecordsHint `!problems.every(item => item.figure)`; ":outside" sorununda figure yok (lib/bank/doubtful.mjs doubtfulProblems).
