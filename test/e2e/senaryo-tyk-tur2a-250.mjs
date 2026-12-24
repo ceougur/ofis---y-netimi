@@ -253,7 +253,7 @@ try {
   //      Borç 1.000 (2 kalem); Vade Takip gecikmiş 1.000; zilde "1. taksit 500" + "Tahsil Edilecek Borç 500" (önceden kart Bitti, gecikmiş 1.500).
   //   E10 (S118 = B): carinin başka karttan 100 avansı (ödenmiş 1.000'lik karta 1.100) varken 1.000'lik karta 300 tahsil edilmiş → "+ Tahsilat" formu kartın KENDİ kalanını
   //      önerir (700,00) ve tek satır "Carinin avansı bu kartın 100,00 TL'sini kapatıyor."; taksit satırı 'avans düşülmüş' kalan 600 gösterir.
-  //   E11 (S96 = A): tedarikçiye verilen çek 700 (−10; karşılığı yok) → Vade Takip ve zilde "Tahsil Edilecek Borç 700" (ödeme gününde; gecikmiş) = cari kartı Gecikmiş Borç 700.
+  //   E11 (S96 = A): tedarikçiye verilen çek 700 (−10; karşılığı yok) → Vade Takip ve zilde "Verilen Avans (Karşılığı Girilmedi) 700" (2.5.5 S-PG-6) (ödeme gününde; gecikmiş) = cari kartı Gecikmiş Borç 700.
   await step("E8 Taksitsiz kart Gecikti: Geciken sekmesi, kart penceresinin Geciken kutusu, liste göstergesi (Y2)", async () => {
     await page.evaluate(() => window.HOF.plans.open());
     await page.waitForSelector(`${TOP} [data-status="overdue"]`, { timeout: 15000 });
@@ -317,7 +317,7 @@ try {
     await closeAll();
   });
 
-  await step("E11 S96: tedarikçiye verilen çek (karşılığı yok) Vade Takip ve zilde 'Tahsil Edilecek Borç 700'", async () => {
+  await step("E11 S96: tedarikçiye verilen çek (karşılığı yok) Vade Takip ve zilde 'Verilen Avans (Karşılığı Girilmedi) 700'", async () => {
     const g = await must("tedarikçi G", api.post("/api/workspace/accounts", { name: "Ekran Çek Tedarikçi", type: "supplier", registeredOn: day(-400), phone: "0500 253 10 07" }));
     await must("verilen çek", api.post("/api/workspace/cheques", { direction: "out", instrument: "cheque", amount: "700", issueDate: day(-10), dueDate: day(30), accountId: g.id, serialNo: "EKR-T2B2" }));
     const card = await must("tedarikçi kartı", api.get(`/api/workspace/accounts/${g.id}`));
@@ -329,11 +329,11 @@ try {
     await page.keyboard.press("Enter");
     await page.waitForTimeout(1500);
     const lines = await page.$$eval(`${TOP} tr`, rows => rows.map(row => row.textContent.replace(/\s+/g, " ").trim()).filter(text => text.includes("Ekran Çek Tedarikçi")));
-    ok(lines.some(text => text.includes("Tahsil Edilecek Borç") && text.includes("700,00")), `Vade Takip: ${JSON.stringify(lines)}`);
+    ok(lines.some(text => text.includes("Verilen Avans (Karşılığı Girilmedi)") && text.includes("700,00")), `Vade Takip: ${JSON.stringify(lines)}`);
     await shot("e11-vade-takip");
     await closeAll();
     const bellItems = (await bell()).filter(text => text.includes("Ekran Çek Tedarikçi"));
-    ok(bellItems.some(text => text.includes("Tahsil Edilecek Borç") && text.includes("700,00")), `zilde: ${JSON.stringify(bellItems)}`);
+    ok(bellItems.some(text => text.includes("Verilen Avans (Karşılığı Girilmedi)") && text.includes("700,00")), `zilde: ${JSON.stringify(bellItems)}`);
   });
 
   //   E12 (S98 = A × S99 = A "fatura listesi, kart, Vade Takip, zil AYNI sayıyı gösterir"): müşteriye Ödeme 200 (−12) → satış faturası 100 (−11, vadesi aynı gün) → tahsilat 150

@@ -145,8 +145,8 @@ describe("Ç7b tur 2d — göç 52, kilit izi eki, Sıfırla eki (v2.4.9 gerçek
         other.close();
       }
       assert.deepEqual(digests(), base, "geri alındı");
-      assert.equal(LOCK_SQL_VERSION, "2.5.2", "kilit izi tanımının sürümü arttı (tur 2c kararı (2))");
-      assert.equal(run.v, "2.5.2", "güncellemedeki dondurma koşusu güncel tanımla");
+      assert.equal(LOCK_SQL_VERSION, "2.5.5", "kilit izi tanımının sürümü arttı (tur 2c kararı (2); BEKLENTİ BİLEREK DEĞİŞTİ, 2.5.5 S-PG-1: gider türü ve açık borç payı)");
+      assert.equal(run.v, "2.5.5", "güncellemedeki dondurma koşusu güncel tanımla");
   });
 
   it("(c) Tüm Hareketleri Sil kural geçiş gününü siler", async () => {
