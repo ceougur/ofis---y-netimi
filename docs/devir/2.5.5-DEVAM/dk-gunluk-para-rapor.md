@@ -12,4 +12,7 @@ Kart 100 TL, 20 halı. 28 Aralık: alış 100 TL'den (kartın fiyatı) → Düze
 ## B2 — önem sonra (P1): doğru alış, araya yanlış alış girdikten sonra düzeltilirse yeni fiyatı kaybolur
 Doğru alış 100 → yanlış alış 1.000 → doğru alış 110'a düzeltildi → yanlış iptal: kart 100 (belge hiç yazılmamış olsaydı 110). Eski kod 1.000.
 
-SÜREN KOŞU: P1 rastgele dizi (p1.mjs)
+Yıl sonu etkisi (B1): kart 100 + fiyatsız Giriş 20 adet; aynı üç adım + 5 Ocak'ta iptal → yeni yıl açılışı eski kodda 2.000, yeni kodda 20.000 (p1d.mjs).
+
+ARA HÜKÜM: P3, P4, P5, P6, P7, P8 (e-Belge taslağı hariç), P9 temiz; 2.5.4 ile devredilmiş dosya temiz (p3 / p4 / p5 / p6 / p8 / dv.mjs, hepsi CIKIS=0).
+SÜREN KOŞU: P2 (mizan, kilit izi), P8 e-Belge taslağı, toplu kaydetme
