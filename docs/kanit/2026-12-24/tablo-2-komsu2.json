@@ -1,0 +1,32 @@
+{
+  "ad": "tablo-2-komsu2",
+  "komut": "node --test --test-concurrency=2 test/defter-243-raporlar.test.mjs test/defter-243-ux24-toplam.test.mjs test/banka-210-raporlar.test.mjs test/devir-p3a-rapor-253.test.mjs test/p4b-devirli-raporlar-253.test.mjs test/raporlar-224.test.mjs test/yazim-duzeni.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/rapor-cikti-esdegerlik-255.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs",
+  "commit": "cad38f06ce79051ee9ad60e3ac6cbb59789b2850",
+  "dal": "worktree-agent-a719392e8b4cb7732",
+  "kirli": 1,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T08:50:23.028Z",
+  "sure_sn": 45,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 169,
+    "gecen": 169,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/tablo-2/kanit/2026-12-24/tablo-2-komsu2.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a719392e8b4cb7732",
+  "ham_cikti_sha256": "0de6588fe891caf7f5b837b30975b6aa0b0e2a336ec889d92d9ffbc3461eaa10",
+  "ham_cikti_bayt": 66028
+}

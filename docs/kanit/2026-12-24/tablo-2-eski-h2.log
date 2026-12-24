@@ -1,0 +1,125 @@
+TAP version 13
+# (node:16212) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16212) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 tablo-2 H2 — kilitsiz dosyada düzeltme fişinin ayrıntısı ertesi yılın tablosunda da fişin kendi satırları
+    # Subtest: stok: 31.12.2026 ve 15.01.2027 aynı satırlar; Ocak'ta neden yok; 2027'nin ikinci fişi yalnız kendi dönemine girer; ters kaydedilince neden kalkar
+    not ok 1 - stok: 31.12.2026 ve 15.01.2027 aynı satırlar; Ocak'ta neden yok; 2027'nin ikinci fişi yalnız kendi dönemine girer; ters kaydedilince neden kalkar
+      ---
+      duration_ms: 1322.048182
+      type: 'test'
+      location: '/root/destek-ortam/tablo-2/eski/test/mali-tablo-kural-farki-255.test.mjs:92:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        2027-01-15
+        + actual - expected
+        
+          [
+            [
+        +     '671: −500,00 TL',
+        +     '681: 500,00 TL'
+        -     '600: −400,00 TL',
+        -     '600 (600.90): 400,00 TL',
+        -     '610: 100,00 TL',
+        -     '610 (610.90): −100,00 TL'
+            ],
+            "Dönem Kilidi yokken Kural Farkı Düzeltme Fişi (Fiş 2026-000001) duruyor; tutarı tabloda fazladan sayılıyor. Fişi Yönetim › Sistem › Kural Farkı Düzeltme'den Ters Kaydedin."
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: '600: −400,00 TL'
+          1: '600 (600.90): 400,00 TL'
+          2: '610: 100,00 TL'
+          3: '610 (610.90): −100,00 TL'
+        1: "Dönem Kilidi yokken Kural Farkı Düzeltme Fişi (Fiş 2026-000001) duruyor; tutarı tabloda fazladan sayılıyor. Fişi Yönetim › Sistem › Kural Farkı Düzeltme'den Ters Kaydedin."
+      actual:
+        0:
+          0: '671: −500,00 TL'
+          1: '681: 500,00 TL'
+        1: "Dönem Kilidi yokken Kural Farkı Düzeltme Fişi (Fiş 2026-000001) duruyor; tutarı tabloda fazladan sayılıyor. Fişi Yönetim › Sistem › Kural Farkı Düzeltme'den Ters Kaydedin."
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo-2/eski/test/mali-tablo-kural-farki-255.test.mjs:110:18)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# (node:16212) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16212) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kasa: 31.12.2026 ve 15.01.2027 aynı satırlar; Ocak'ta neden yok; 2027'nin ikinci fişi yalnız kendi dönemine girer; ters kaydedilince neden kalkar
+    not ok 2 - kasa: 31.12.2026 ve 15.01.2027 aynı satırlar; Ocak'ta neden yok; 2027'nin ikinci fişi yalnız kendi dönemine girer; ters kaydedilince neden kalkar
+      ---
+      duration_ms: 1183.72512
+      type: 'test'
+      location: '/root/destek-ortam/tablo-2/eski/test/mali-tablo-kural-farki-255.test.mjs:92:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        2027-01-15
+        + actual - expected
+        
+          [
+            [
+              '500: −5.000,00 TL',
+              '519: 5.000,00 TL',
+        +     '671: 700,00 TL',
+        +     '681: −700,00 TL'
+        -     '671: 1.000,00 TL',
+        -     '681: −1.000,00 TL',
+        -     '770: 300,00 TL',
+        -     '770 (770.90): −300,00 TL'
+            ],
+            "Dönem Kilidi yokken Kural Farkı Düzeltme Fişi (Fiş 2026-000001) duruyor; tutarı tabloda fazladan sayılıyor. Fişi Yönetim › Sistem › Kural Farkı Düzeltme'den Ters Kaydedin."
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: '500: −5.000,00 TL'
+          1: '519: 5.000,00 TL'
+          2: '671: 1.000,00 TL'
+          3: '681: −1.000,00 TL'
+          4: '770: 300,00 TL'
+          5: '770 (770.90): −300,00 TL'
+        1: "Dönem Kilidi yokken Kural Farkı Düzeltme Fişi (Fiş 2026-000001) duruyor; tutarı tabloda fazladan sayılıyor. Fişi Yönetim › Sistem › Kural Farkı Düzeltme'den Ters Kaydedin."
+      actual:
+        0:
+          0: '500: −5.000,00 TL'
+          1: '519: 5.000,00 TL'
+          2: '671: 700,00 TL'
+          3: '681: −700,00 TL'
+        1: "Dönem Kilidi yokken Kural Farkı Düzeltme Fişi (Fiş 2026-000001) duruyor; tutarı tabloda fazladan sayılıyor. Fişi Yönetim › Sistem › Kural Farkı Düzeltme'den Ters Kaydedin."
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo-2/eski/test/mali-tablo-kural-farki-255.test.mjs:110:18)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 1 - 2.5.5 tablo-2 H2 — kilitsiz dosyada düzeltme fişinin ayrıntısı ertesi yılın tablosunda da fişin kendi satırları
+  ---
+  duration_ms: 2507.477397
+  type: 'suite'
+  location: '/root/destek-ortam/tablo-2/eski/test/mali-tablo-kural-farki-255.test.mjs:84:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 2
+# suites 1
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2966.992619

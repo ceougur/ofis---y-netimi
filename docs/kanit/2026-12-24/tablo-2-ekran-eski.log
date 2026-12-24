@@ -1,0 +1,121 @@
+(node:24550) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+■ Kurulum: yönetici girer, başlangıç tablosu; Örnek Ticaret (Defter Türü seçilmemiş)
+
+■ 1. Raporlar → Tüm Raporlar → Gelir Tablosu: Defter Türü sorusu (M16)
+  ✓ pencere: hiçbiri seçili değil, dört seçenek
+  ✓ seçmeden Kaydet: 'Defter türünü seçin.' ve ayar isteği gitmedi
+  ✓ Vazgeç: pencere kapandı
+  ✓ yeniden açılışta soru gelmiyor
+  ✓ alt başlıkta 'Defter Türü: Seçilmedi — Bilgi Amaçlı'
+
+■ 2. Gelir Tablosu'nun görünümü ve sayıları (M1, M2)
+  ✓ dönem düğmeleri ('Tüm Zamanlar' yok)
+  ✓ ilk açılış Bu Yıl
+  ✓ son satır
+  ✓ ara toplamlar
+  ✓ sık düzene geçmiyor
+  ✓ girinti kalem 8 < hesap 26 < alt 44 px
+  ✓ kalem kalın, hesap ince
+  ✓ satırda 'Büyük Defter' düğmesi
+  ✓ dipnotlar başlığıyla
+
+■ 3. İki yıla taşan ve boş aralık (M12): istek gitmez, nedeni yazılır; kayıtsız yıl (M14)
+  ✓ iki yıla taşan aralıkta istek gitmedi
+  ✓ boş kutuda istek gitmedi
+(node:24550) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ kayıtsız yılda ipucu var, 'Tüm Zamanları Göster' yok
+
+■ 4. 632 satırının 'Büyük Defter' düğmesi 770'i seçilen dönemle açar (M22)
+  ✓ istek: hesap 770, seçilen dönem
+  ✓ dönem düğmesi yanık değil
+
+■ 5. Bilanço: tek Tarih kutusu, 46.400 = 46.400 (M5); başka oturumun kaydında yeniden hesaplanmaz (M24)
+(node:24550) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ Bilanço düğmeleri
+  ✓ tek tarih kutusu
+  ✓ Aktif = Pasif
+  ✓ eşit tabloda kırmızı uyarı yok
+  ✓ kaydırmadan iki toplam da görünür, üst üste binmez ([[848,886,925],[886,924,925]])
+  ✓ Hesap kolonu yazısı kadar (52 px)
+  ✓ geçmiş tarih yazılınca tablo o güne döner (46.600)
+  ✓ yeni istek yok, cümle bir kez
+  ✓ ekrandaki sayı eskisi
+  ✓ Ön İzle'den sonra 46.650 ve cümle kalktı
+
+■ 6. Telefon 390: soru başka tarayıcıda yine gelir; Kaydet yalnız { bookType } gönderir; taşma yok
+(node:24550) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ ayar isteği yalnız Defter Türü
+  ✓ Kaydet'ten sonra tablo yenilendi ('Bilgi Amaçlı' kalktı)
+  ✓ sayfa yana taşmıyor (0 px)
+
+■ 7. KDV mahsubu açık Bilanço'yu uyarır (N1)
+  ✓ ön koşul: satır yok
+  ✗ N1-1: başka kullanıcı mahsubu geri alınca 3 sn içinde 'Kayıtlar değişti…'
+  ✓ N1-1: Ön İzle'ye kadar yeni hesap yok, sayılar eski
+  ✓ Ön İzle'den sonra satır kalktı
+  ✗ N1-2: aynı ekranda mahsup yapılınca satır
+  ✓ Ön İzle: satır kalktı
+  ✗ N1-2: aynı ekranda geri alınınca satır
+  ✗ N1-3: açık Yevmiye kendiliğinden yenilendi (KDV Mahsup satırı 12 → 12)
+
+■ 8. Hesap sürerken girilen kayıt unutulmaz (N2) — yanıt sunucuda hesaplandıktan SONRA kayıt girilir, yanıt sonra bırakılır
+  ✗ N2-1: ilk açılışta tablo gelir gelmez satır görünür (sayı kayıttan öncekiler) — görülen [46650,0], beklenen [46650,1]
+  ✓ N2-1: Ön İzle'den sonra satır kalktı, yeni sayı yazıldı
+(node:24550) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✗ N2-2: Ön İzle sürerken girilen kayıt — görülen [47884,0], beklenen [47884,1]
+  ✓ N2-3: istekten ÖNCE girilen kayıt satır doğurmaz
+
+■ 9. Veri: uzun adlar, çok TOPLAM'lı raporlar
+  ✓ ön koşul: ad 45, açıklama 80 harf
+
+■ 10. TOPLAM satırları üst üste binmez (T1); Büyük Defter sığar (D2); seçici telefonda taşmaz (D1)
+  ✗ T1 stok-hareketleri 1440×900: 4 TOPLAM satırı ayrı, son satır görünür {"rows":4,"overlap":true,"hidden":false,"free":false,"bottom":true}
+  ✓ T1 cek-hareketleri 1440×900: 3 TOPLAM satırı ayrı, son satır görünür {"rows":3,"overlap":false,"hidden":false,"free":false,"bottom":true}
+  ✓ T1 cek-portfoy 1440×900: 2 TOPLAM satırı ayrı, son satır görünür {"rows":2,"overlap":false,"hidden":false,"free":false,"bottom":true}
+  ✗ T1 stok-hareketleri 1366×600: 4 TOPLAM satırı ayrı, son satır görünür {"rows":4,"overlap":true,"hidden":false,"free":false,"bottom":true}
+  ✗ T1 cek-hareketleri 1366×600: 3 TOPLAM satırı ayrı, son satır görünür {"rows":3,"overlap":true,"hidden":false,"free":false,"bottom":true}
+  ✓ T1 cek-portfoy 1366×600: 2 TOPLAM satırı ayrı, son satır görünür {"rows":2,"overlap":false,"hidden":false,"free":false,"bottom":true}
+  ✗ T1 stok-hareketleri 390×844: 4 TOPLAM satırı ayrı, son satır görünür {"rows":4,"overlap":true,"hidden":false,"free":false,"bottom":true}
+  ✗ T1 cek-hareketleri 390×844: 3 TOPLAM satırı ayrı, son satır görünür {"rows":3,"overlap":true,"hidden":false,"free":false,"bottom":true}
+  ✓ T1 cek-portfoy 390×844: 2 TOPLAM satırı ayrı, son satır görünür {"rows":2,"overlap":false,"hidden":false,"free":false,"bottom":true}
+  ✗ D1 buyuk-defter 390 px: seçiciler bölmenin içinde {"over":-13,"sayi":2,"page":0,"modal":355}
+  ✗ D1 yevmiye 390 px: seçiciler bölmenin içinde {"over":-13,"sayi":1,"page":0,"modal":355}
+  ✗ D1 banka-hareket 390 px: seçiciler bölmenin içinde {"over":-13,"sayi":2,"page":0,"modal":361}
+  ✗ D2 hesap 100 1366 px: yatay kaydırma yok, Kayda Git görünür {"over":51,"link":-41,"widths":[152,78,75,170,100,106,87,107,46,84]}
+(node:24550) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✗ D2 hesap 120 1366 px: yatay kaydırma yok, Kayda Git görünür {"over":156,"link":-146,"widths":[152,78,144,170,100,111,114,110,46,84]}
+  ✓ D2 hesap 102.01 1366 px: yatay kaydırma yok, Kayda Git görünür {"over":0,"link":9,"widths":[152,78,76,170,100,86,74,86,46,84]}
+  ✓ D2 hesap 100 1440 px: yatay kaydırma yok, Kayda Git görünür {"over":0,"link":9,"widths":[152,79,95,170,100,106,87,107,46,84]}
+  ✗ D2 hesap 120 1440 px: yatay kaydırma yok, Kayda Git görünür {"over":85,"link":-75,"widths":[152,78,144,170,100,111,114,110,46,84]}
+(node:24550) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ D2 hesap 102.01 1440 px: yatay kaydırma yok, Kayda Git görünür {"over":0,"link":9,"widths":[152,94,132,170,100,86,74,86,46,84]}
+
+■ 11. Kayda Git Kasa'yı kaydın günüyle açar (K1)
+(node:24550) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✗ K1-1: Kasa 05.10.2026 – 05.10.2026 ile açıldı — görülen {"baslik":"Kasa","donem":"Bu Ay","from":"2026-12-01","to":"2026-12-31","kac":1}, beklenen {"baslik":"Kasa","donem":"Tarih Aralığı","from":"2026-10-05","to":"2026-10-05","kac":1}
+  ✗ K1-1: kayıt listede
+  ✓ Kasa kapanınca odak basılan düğmede
+  ✓ argümansız açılış 'Bu Ay'
+  ✗ K1-2: Kasa zaten açıkken o güne geçti, tek pencere, en üstte — görülen {"baslik":"Raporlar","kac":1}, beklenen {"baslik":"Kasa","donem":"Tarih Aralığı","from":"2026-04-30","to":"2026-04-30","kac":1}
+  ✗ K1-2: kayıt listede
+  ✗ Esc yalnız Kasa'yı kapatır, rapor yerinde
+  ✓ K1-3: menüden Kasa 'Bu Ay'
+
+■ 12. Büyük Defter'in cari kutusu yalnız cari hesaplarında (K2)
+  ✓ ön koşul: 120 + cari
+  ✗ K2-1: istekte cari yok — görülen ["100","account-3a3dbb5f-54ec-4837-b7f6-affe1ab18eb6"], beklenen ["100",""]
+  ✗ K2-1: kutu yok, 100'ün hareketleri geldi
+  ✗ K2-1: PDF / Excel bağlantısında cari yok (/api/workspace/report-center/buyuk-defter/pdf?from=2026-01-01&to=2026-12-31&glAccount=100&account=account-3a3dbb5f-54ec-4837-b7f6-affe1ab18eb6)
+  ✗ K2-2: 120'ye dönünce kutu gelir, boş — görülen ["Anadolu Yapı İnşaat Taahhüt ve Ticaret Ltd Şt","account-3a3dbb5f-54ec-4837-b7f6-affe1ab18eb6"], beklenen ["",""]
+  ✓ tarayıcı hatası yok
+
+SONUÇ: 51 geçti, 26 kaldı · ekran görüntüleri /root/destek-ortam/tablo-2/ekran-eski

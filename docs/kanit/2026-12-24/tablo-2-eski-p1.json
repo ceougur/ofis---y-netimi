@@ -1,0 +1,43 @@
+{
+  "ad": "tablo-2-eski-p1",
+  "komut": "node --test test/mali-tablo-cikti-255.test.mjs",
+  "commit": "1a52d95f9aca655001a0b72a7e9db1cfde9d1077",
+  "dal": "HEAD",
+  "kirli": 3,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T08:38:42.060Z",
+  "sure_sn": 1.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 4,
+    "gecen": 2,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.5 tablo-2 P1 — PDF'te TOPLAM satırının etiketi kesilmez › Stok Hareketleri, Çek / Senet Hareketleri, Çek / Senet Portföyü: her etiket ekrandakiyle aynı",
+      "konum": "test/mali-tablo-cikti-255.test.mjs:108:3",
+      "hata": "`stok-hareketleri: PDF'te \"TOPLAM Açılış Stoku\" tam yazılı değil` (beklenen true, gelen false)"
+    },
+    {
+      "ad": "2.5.5 tablo-2 P1 — PDF'te TOPLAM satırının etiketi kesilmez › veri satırının satır sınırı AYNEN: uzun hücre '…' ile biter, toplamınki sonuna kadar yazılır",
+      "konum": "test/mali-tablo-cikti-255.test.mjs:138:3",
+      "hata": "yalnız TOPLAM satırında sonuna kadar · 0 !== 1 (beklenen 1, gelen 0)"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-24/tablo-2-eski-p1.log",
+  "klasor": "/root/destek-ortam/tablo-2/eski",
+  "ham_cikti_sha256": "d17018878f24e87827652b5910c8d10fe079b5e401b829948e23d1e4d7f37ab5",
+  "ham_cikti_bayt": 4066
+}

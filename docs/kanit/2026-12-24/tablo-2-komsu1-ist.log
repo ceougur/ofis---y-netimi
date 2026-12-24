@@ -1,0 +1,3608 @@
+TAP version 13
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 Büyük Defter — Örnek Ticaret (okuma, kilit durumları)
+    # Subtest: B1: 120, Bu Yıl — devreden 4.800 B, dört hareket ve bakiyeleri, iki alt satır, özet, alt başlık
+    ok 1 - B1: 120, Bu Yıl — devreden 4.800 B, dört hareket ve bakiyeleri, iki alt satır, özet, alt başlık
+      ---
+      duration_ms: 475.60503
+      type: 'test'
+      ...
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: B5: her ana hesap, Bu Yıl ve ara aralık — Büyük Defter = Hesap Planı Mizanı; elle sayılar
+    ok 2 - B5: her ana hesap, Bu Yıl ve ara aralık — Büyük Defter = Hesap Planı Mizanı; elle sayılar
+      ---
+      duration_ms: 9532.937271
+      type: 'test'
+      ...
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: B6: 770 ↔ 770.90 — ana hesap alt hesapları kapsar, alt hesap yalnız kendini; 102.01 = 102 ve adı
+    ok 3 - B6: 770 ↔ 770.90 — ana hesap alt hesapları kapsar, alt hesap yalnız kendini; 102.01 = 102 ve adı
+      ---
+      duration_ms: 1111.409292
+      type: 'test'
+      ...
+    # Subtest: B8: cari süzgeci cari hesabı değilse 400, olmayan cari 404, planda olmayan hesap 400
+    ok 4 - B8: cari süzgeci cari hesabı değilse 400, olmayan cari 404, planda olmayan hesap 400
+      ---
+      duration_ms: 31.702442
+      type: 'test'
+      ...
+    # Subtest: B15: kayıtsız dönem → satır yok (ipucu); yalnız devreden varsa Devreden satırı ve 0 / 0
+    ok 5 - B15: kayıtsız dönem → satır yok (ipucu); yalnız devreden varsa Devreden satırı ve 0 / 0
+      ---
+      duration_ms: 474.842464
+      type: 'test'
+      ...
+    # Subtest: B16: Tüm Zamanlar — devreden 0, Yön boş, başlangıç günü yazılmaz
+    ok 6 - B16: Tüm Zamanlar — devreden 0, Yön boş, başlangıç günü yazılmaz
+      ---
+      duration_ms: 236.417227
+      type: 'test'
+      ...
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: B19: Muhasebe görür; Personel ve Avukat 403 ve listede yok; banka adı yalnız Banka Raporları yetkisine
+    ok 7 - B19: Muhasebe görür; Personel ve Avukat 403 ve listede yok; banka adı yalnız Banka Raporları yetkisine
+      ---
+      duration_ms: 909.773371
+      type: 'test'
+      ...
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: B2: 120, 01.08–31.12 — kilitsiz, kilit 31.12.2025, kilit 31.03.2026: üçünde de aynı sayılar
+    ok 8 - B2: 120, 01.08–31.12 — kilitsiz, kilit 31.12.2025, kilit 31.03.2026: üçünde de aynı sayılar
+      ---
+      duration_ms: 11066.42541
+      type: 'test'
+      ...
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: B3: başlangıç kilitli dönemin içinde — devreden yalnız başlangıçtan önce; bitiş de içindeyse; cari ve alt hesapla
+    ok 9 - B3: başlangıç kilitli dönemin içinde — devreden yalnız başlangıçtan önce; bitiş de içindeyse; cari ve alt hesapla
+      ---
+      duration_ms: 6544.436641
+      type: 'test'
+      ...
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: B4: ayrıca bitmemiş 2.4.9 kurallı dondurma koşusu (30.06.2026'ya kadar) — aynı sayılar, ara dilim düşmez
+    ok 10 - B4: ayrıca bitmemiş 2.4.9 kurallı dondurma koşusu (30.06.2026'ya kadar) — aynı sayılar, ara dilim düşmez
+      ---
+      duration_ms: 5464.908588
+      type: 'test'
+      ...
+    1..10
+ok 1 - 2.5.5 Büyük Defter — Örnek Ticaret (okuma, kilit durumları)
+  ---
+  duration_ms: 37041.395733
+  type: 'suite'
+  ...
+# Subtest: 2.5.5 Büyük Defter — yazarak (aynı ad, aynı gün, sil / geri yükle, kaynak bağları)
+    # Subtest: B7: 120 + Çınar; aynı adlı ikinci cari borçlanınca ilki değişmez, Cari hücreleri numarayla ayrışır
+    ok 1 - B7: 120 + Çınar; aynı adlı ikinci cari borçlanınca ilki değişmez, Cari hücreleri numarayla ayrışır
+      ---
+      duration_ms: 785.011412
+      type: 'test'
+      ...
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: B9: aynı gün satış 1.200, iade 200, satış 300 — sıra Yevmiye'ninki; kilitsiz ve o gün kilitli aynı
+    ok 2 - B9: aynı gün satış 1.200, iade 200, satış 300 — sıra Yevmiye'ninki; kilitsiz ve o gün kilitli aynı
+      ---
+      duration_ms: 842.286478
+      type: 'test'
+      ...
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: B13: 250 hareketli hesap — ekranda 200 satır, toplam ve son bakiye bütün satırlardan (Mizan'la aynı)
+    ok 3 - B13: 250 hareketli hesap — ekranda 200 satır, toplam ve son bakiye bütün satırlardan (Mizan'la aynı)
+      ---
+      duration_ms: 8836.826604
+      type: 'test'
+      ...
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: B14: kaynak bağları — fatura, taksit, cari, çek, stok, banka, POS dışı kasa; kaynağı yetkisiz / fiş satırında yok; tablo başına bir sorgu
+    ok 4 - B14: kaynak bağları — fatura, taksit, cari, çek, stok, banka, POS dışı kasa; kaynağı yetkisiz / fiş satırında yok; tablo başına bir sorgu
+      ---
+      duration_ms: 3864.444359
+      type: 'test'
+      ...
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: B18: silinen Borç Yaz satırı kalkar, Silinenler'den gelince bakiye ilk hâli; geri yüklenen kesilmiş fatura Etkisiz döner, satır gelmez
+    ok 5 - B18: silinen Borç Yaz satırı kalkar, Silinenler'den gelince bakiye ilk hâli; geri yüklenen kesilmiş fatura Etkisiz döner, satır gelmez
+      ---
+      duration_ms: 1835.446542
+      type: 'test'
+      ...
+    # Subtest: B20: 002 şirketinde yalnız 002'nin hareketleri
+    ok 6 - B20: 002 şirketinde yalnız 002'nin hareketleri
+      ---
+      duration_ms: 626.423312
+      type: 'test'
+      ...
+    # Subtest: B17: saat 15.01.2027, 500'lük Borç Yaz — 2026 aralığında yok, Tüm Zamanlar'da var
+    ok 7 - B17: saat 15.01.2027, 500'lük Borç Yaz — 2026 aralığında yok, Tüm Zamanlar'da var
+      ---
+      duration_ms: 969.071871
+      type: 'test'
+      ...
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: cari süzgeci, donmuş defterde carisiz (plan:) yazılmış ve sonradan cariye bağlanmış kartı da kapsar; başkasının kartını kapsamaz
+    ok 8 - cari süzgeci, donmuş defterde carisiz (plan:) yazılmış ve sonradan cariye bağlanmış kartı da kapsar; başkasının kartını kapsamaz
+      ---
+      duration_ms: 1329.074035
+      type: 'test'
+      ...
+    1..8
+ok 2 - 2.5.5 Büyük Defter — yazarak (aynı ad, aynı gün, sil / geri yükle, kaynak bağları)
+  ---
+  duration_ms: 20312.121776
+  type: 'suite'
+  ...
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 Büyük Defter — 2026 devredilmiş dosya (B21)
+    # Subtest: Bu Yıl: açılış dönemde, her hesapta Mizan'la aynı; 2026 aralığı da Mizan'la aynı
+    ok 1 - Bu Yıl: açılış dönemde, her hesapta Mizan'la aynı; 2026 aralığı da Mizan'la aynı
+      ---
+      duration_ms: 3094.943793
+      type: 'test'
+      ...
+    1..1
+ok 3 - 2.5.5 Büyük Defter — 2026 devredilmiş dosya (B21)
+  ---
+  duration_ms: 6836.695737
+  type: 'suite'
+  ...
+# (node:16881) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16881) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16881) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.0 Ç6-HESAP tur 4 — ORTA-1: kural farkı alt hesap düzeyinde (v2.4.9 kilitli veri)
+    # Subtest: pos: kilitli 2026 ilk yarı Gelir Tablosu ve Bilanço 'Kural Değişikliği Farkı' 602 ↔ 602.90; tablo donmuş (602), kilitsizde neden yok
+    ok 1 - pos: kilitli 2026 ilk yarı Gelir Tablosu ve Bilanço 'Kural Değişikliği Farkı' 602 ↔ 602.90; tablo donmuş (602), kilitsizde neden yok
+      ---
+      duration_ms: 1627.369613
+      type: 'test'
+      ...
+# (node:16881) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: stok: 600 → 600.90 (400,00) ve 610 → 610.90 (100,00) kilitli kopyada neden; kilitsizde yok
+    ok 2 - stok: 600 → 600.90 (400,00) ve 610 → 610.90 (100,00) kilitli kopyada neden; kilitsizde yok
+      ---
+      duration_ms: 1484.095525
+      type: 'test'
+      ...
+# (node:16881) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16881) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kasa: dipnot 3 kilitli kopyada donmuş (0), neden 770 ↔ 770.90 −300 / 300; 2025'te 649 ↔ 649.90; Bilanço bütün kilitli yılları alt hesapla yazar
+    ok 3 - kasa: dipnot 3 kilitli kopyada donmuş (0), neden 770 ↔ 770.90 −300 / 300; 2025'te 649 ↔ 649.90; Bilanço bütün kilitli yılları alt hesapla yazar
+      ---
+      duration_ms: 2207.949549
+      type: 'test'
+      ...
+    1..3
+ok 4 - 2.5.0 Ç6-HESAP tur 4 — ORTA-1: kural farkı alt hesap düzeyinde (v2.4.9 kilitli veri)
+  ---
+  duration_ms: 5320.75017
+  type: 'suite'
+  ...
+# (node:16945) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: B-a — kapanmış yılın ara dönemi: 31.12'yi içermeyen parça T(b) − T(a − 1), N-01 yalnız 31.12 parçasında
+    # Subtest: yıl [01.01, 31.12] kesin: D = 621 266,67, tahmin yok
+    ok 1 - yıl [01.01, 31.12] kesin: D = 621 266,67, tahmin yok
+      ---
+      duration_ms: 3.144374
+      type: 'test'
+      ...
+    # Subtest: aylar (elle): Ocak 240,00, Şubat–Kasım 0, Aralık 26,67; toplam = yıl = 621
+    ok 2 - aylar (elle): Ocak 240,00, Şubat–Kasım 0, Aralık 26,67; toplam = yıl = 621
+      ---
+      duration_ms: 5.352836
+      type: 'test'
+      ...
+    # Subtest: çeyrekler (elle): Q1 240,00 · Q2 0 · Q3 0 · Q4 26,67; toplam = yıl; yarıyıl + yarıyıl = yıl
+    ok 3 - çeyrekler (elle): Q1 240,00 · Q2 0 · Q3 0 · Q4 26,67; toplam = yıl; yarıyıl + yarıyıl = yıl
+      ---
+      duration_ms: 0.665154
+      type: 'test'
+      ...
+    # Subtest: yıl içi Bilanço (30.06): 153 = DSS_t 360,00 (N-01 31.12'de; t'den sonra), hesaplanmış = Gelir Tablosu [01.01, 30.06]; Aktif = Pasif
+    ok 4 - yıl içi Bilanço (30.06): 153 = DSS_t 360,00 (N-01 31.12'de; t'den sonra), hesaplanmış = Gelir Tablosu [01.01, 30.06]; Aktif = Pasif
+      ---
+      duration_ms: 2.864269
+      type: 'test'
+      ...
+    # Subtest: 31.12 Bilanço (N-01 yazılmış): 153 defterden 733,33 (= DSS), satışların maliyeti kesin; Aktif = Pasif
+    ok 5 - 31.12 Bilanço (N-01 yazılmış): 153 defterden 733,33 (= DSS), satışların maliyeti kesin; Aktif = Pasif
+      ---
+      duration_ms: 0.605392
+      type: 'test'
+      ...
+    1..5
+ok 5 - B-a — kapanmış yılın ara dönemi: 31.12'yi içermeyen parça T(b) − T(a − 1), N-01 yalnız 31.12 parçasında
+  ---
+  duration_ms: 13.623198
+  type: 'suite'
+  ...
+# (node:16953) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Ç6-HESAP Bilanço okuma ucu — API'den girilen veri, iş parçacığı, yetki, kilit, iki şirket, yedek
+    # Subtest: Bilanço 30.09.2026 elle hesaplanan sayılarla; aynı adlı iki cari brüt (biri 120'de, öbürü 340'ta); Aktif = Pasif
+    ok 1 - Bilanço 30.09.2026 elle hesaplanan sayılarla; aynı adlı iki cari brüt (biri 120'de, öbürü 340'ta); Aktif = Pasif
+      ---
+      duration_ms: 269.065804
+      type: 'test'
+      ...
+    # Subtest: hesaplanmış Dönem Net Kârı = aynı t'nin Gelir Tablosu ucu (1 Ocak – t) — ay / çeyrek / yıl sonu, gelecek tarih; Aktif = Pasif her t'de
+    ok 2 - hesaplanmış Dönem Net Kârı = aynı t'nin Gelir Tablosu ucu (1 Ocak – t) — ay / çeyrek / yıl sonu, gelecek tarih; Aktif = Pasif her t'de
+      ---
+      duration_ms: 2470.179355
+      type: 'test'
+      ...
+    # Subtest: iç tutarlılık: hesap başına defter bakiyesi = aynı t'nin Hesap Planı Mizanı (1–5); bilançodaki tutar = defter (153 hariç: DSS_t)
+    ok 3 - iç tutarlılık: hesap başına defter bakiyesi = aynı t'nin Hesap Planı Mizanı (1–5); bilançodaki tutar = defter (153 hariç: DSS_t)
+      ---
+      duration_ms: 307.077347
+      type: 'test'
+      ...
+    # Subtest: iş parçacığı ↔ iş parçacığısız sonuç birebir; varsayılan tarih bugün; geçersiz tarih 400
+    ok 4 - iş parçacığı ↔ iş parçacığısız sonuç birebir; varsayılan tarih bugün; geçersiz tarih 400
+      ---
+      duration_ms: 582.684406
+      type: 'test'
+      ...
+    # Subtest: yetki: Muhasebe görür; Personel ve Avukat 403
+    ok 5 - yetki: Muhasebe görür; Personel ve Avukat 403
+      ---
+      duration_ms: 648.179497
+      type: 'test'
+      ...
+# (node:16953) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16953) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kilitli t DONMUŞ defterden (kural değişikliği benzetiminde değişmez), kilitsiz t canlı
+    ok 6 - kilitli t DONMUŞ defterden (kural değişikliği benzetiminde değişmez), kilitsiz t canlı
+      ---
+      duration_ms: 949.685395
+      type: 'test'
+      ...
+    # Subtest: iki şirket + yedek: ikinci şirketin Bilanço'su birinciyi görmez; 002'de yedek → kayıt → geri yükleme → Bilanço yedekteki gibi; 001'e dönünce sayılar aynı
+    ok 7 - iki şirket + yedek: ikinci şirketin Bilanço'su birinciyi görmez; 002'de yedek → kayıt → geri yükleme → Bilanço yedekteki gibi; 001'e dönünce sayılar aynı
+      ---
+      duration_ms: 2380.337717
+      type: 'test'
+      ...
+    1..7
+ok 6 - Ç6-HESAP Bilanço okuma ucu — API'den girilen veri, iş parçacığı, yetki, kilit, iki şirket, yedek
+  ---
+  duration_ms: 8734.514829
+  type: 'suite'
+  ...
+# Subtest: Ç6-HESAP Bilanço okuma ucu — Kapanış Fişi ve ters kaydı (programın fiş defteri)
+    # Subtest: kapanmamış 2025 → Geçmiş Yıllar 570 kısmı; Kapanış Fişi → 590 (V.F), Geçmiş Yıllar boş; ters kayıt → yeniden kapanmamış; her durumda Aktif = Pasif
+    not ok 1 - kapanmamış 2025 → Geçmiş Yıllar 570 kısmı; Kapanış Fişi → 590 (V.F), Geçmiş Yıllar boş; ters kayıt → yeniden kapanmamış; her durumda Aktif = Pasif
+      ---
+      duration_ms: 570.84369
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a719392e8b4cb7732/test/c6h-bilanco-uc.test.mjs:162:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'tutarMinor')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a719392e8b4cb7732/test/c6h-bilanco-uc.test.mjs:173:81)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 7 - Ç6-HESAP Bilanço okuma ucu — Kapanış Fişi ve ters kaydı (programın fiş defteri)
+  ---
+  duration_ms: 1111.724461
+  type: 'suite'
+  location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a719392e8b4cb7732/test/c6h-bilanco-uc.test.mjs:149:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:17089) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Ç6-HESAP Bilanço — elle hesaplanmış örnek (30.06.2026; kapanmamış 2025)
+    # Subtest: kalemler: brütleştirme (alacaklı 120 → 340, borçlu 320 → 159, KMH 102 → 300, borçlu 360 → 198), düzenleyici 103 eksi, 153 = DSS_t, Aktif = Pasif
+    ok 1 - kalemler: brütleştirme (alacaklı 120 → 340, borçlu 320 → 159, KMH 102 → 300, borçlu 360 → 198), düzenleyici 103 eksi, 153 = DSS_t, Aktif = Pasif
+      ---
+      duration_ms: 11.437068
+      type: 'test'
+      ...
+    # Subtest: hesaplanmış Dönem Net Kârı = aynı t'nin Gelir Tablosu (1 Ocak – t) Dönem Net Kârı; Geçmiş Yıllar — Kapanmamış yıl yıl (2025 kâr → 570 kısmı)
+    ok 2 - hesaplanmış Dönem Net Kârı = aynı t'nin Gelir Tablosu (1 Ocak – t) Dönem Net Kârı; Geçmiş Yıllar — Kapanmamış yıl yıl (2025 kâr → 570 kısmı)
+      ---
+      duration_ms: 1.867758
+      type: 'test'
+      ...
+    # Subtest: Kesin Değil (TEK toplayıcı, kitap §7.4 sırası): açılış, tahmin, borçlu 360, kapanmamış yıl
+    ok 3 - Kesin Değil (TEK toplayıcı, kitap §7.4 sırası): açılış, tahmin, borçlu 360, kapanmamış yıl
+      ---
+      duration_ms: 0.920205
+      type: 'test'
+      ...
+    # Subtest: iç tutarlılık: hesap başına bilançoda gösterilen = defter bakiyesi (153 hariç: DSS_t); brütleştirme yalnız kalem değiştirir
+    ok 4 - iç tutarlılık: hesap başına bilançoda gösterilen = defter bakiyesi (153 hariç: DSS_t); brütleştirme yalnız kalem değiştirir
+      ---
+      duration_ms: 0.919149
+      type: 'test'
+      ...
+    # Subtest: yıl ortası t (2026-02-28): T(t) aynı işlevden; Aktif = Pasif
+    ok 5 - yıl ortası t (2026-02-28): T(t) aynı işlevden; Aktif = Pasif
+      ---
+      duration_ms: 0.904507
+      type: 'test'
+      ...
+    1..5
+ok 8 - Ç6-HESAP Bilanço — elle hesaplanmış örnek (30.06.2026; kapanmamış 2025)
+  ---
+  duration_ms: 17.065715
+  type: 'suite'
+  ...
+# Subtest: Ç6-HESAP Bilanço — kapanmış yıl, ters kayıt, boş veri, tarih
+    # Subtest: kapanmış 2025: Geçmiş Yıllar — Kapanmamış'a GİRMEZ, sonucu 590'da (V.F); Aktif = Pasif; kapanmamis-yil yok
+    ok 1 - kapanmış 2025: Geçmiş Yıllar — Kapanmamış'a GİRMEZ, sonucu 590'da (V.F); Aktif = Pasif; kapanmamis-yil yok
+      ---
+      duration_ms: 0.706126
+      type: 'test'
+      ...
+    # Subtest: kapanış fişi ters kaydedilmiş (closedOn boş): 2025 kapanmamış sayılır, sonucu 570 kısmında; 590 = 0; Aktif = Pasif
+    ok 2 - kapanış fişi ters kaydedilmiş (closedOn boş): 2025 kapanmamış sayılır, sonucu 570 kısmında; 590 = 0; Aktif = Pasif
+      ---
+      duration_ms: 0.843303
+      type: 'test'
+      ...
+    # Subtest: t = 31.12 ve yıl kapanmış: hesaplanmış satır YOK, 153 defterden (N-01 sonrası = DSS)
+    ok 3 - t = 31.12 ve yıl kapanmış: hesaplanmış satır YOK, 153 defterden (N-01 sonrası = DSS)
+      ---
+      duration_ms: 0.600474
+      type: 'test'
+      ...
+    # Subtest: boş veri: bütün kalemler 0, Aktif = Pasif = 0, Kesin Değil yok
+    ok 4 - boş veri: bütün kalemler 0, Aktif = Pasif = 0, Kesin Değil yok
+      ---
+      duration_ms: 0.39353
+      type: 'test'
+      ...
+    # Subtest: tek kayıt: yalnız Kasa açılışı → 100 = 519
+    ok 5 - tek kayıt: yalnız Kasa açılışı → 100 = 519
+      ---
+      duration_ms: 0.523958
+      type: 'test'
+      ...
+    # Subtest: t'den sonraki madde sayılmaz (ileri tarihli hareket); bir gün önce farklı
+    ok 6 - t'den sonraki madde sayılmaz (ileri tarihli hareket); bir gün önce farklı
+      ---
+      duration_ms: 0.80854
+      type: 'test'
+      ...
+    # Subtest: aynı gün kayıtlarının sırası sonucu değiştirmez (ders 31)
+    ok 7 - aynı gün kayıtlarının sırası sonucu değiştirmez (ders 31)
+      ---
+      duration_ms: 4.37229
+      type: 'test'
+      ...
+    # Subtest: geçersiz tarih 400 (29 Şubat 2026 yok); 29 Şubat 2028 geçerli
+    ok 8 - geçersiz tarih 400 (29 Şubat 2026 yok); 29 Şubat 2028 geçerli
+      ---
+      duration_ms: 0.909944
+      type: 'test'
+      ...
+    # Subtest: Bilgi Amaçlı: Defter Türü bilanço esası değil
+    ok 9 - Bilgi Amaçlı: Defter Türü bilanço esası değil
+      ---
+      duration_ms: 0.403542
+      type: 'test'
+      ...
+    1..9
+ok 9 - Ç6-HESAP Bilanço — kapanmış yıl, ters kayıt, boş veri, tarih
+  ---
+  duration_ms: 9.973594
+  type: 'suite'
+  ...
+# Subtest: Ç6-HESAP Bilanço — imkânsız ters bakiye, eksi stok, 127
+    # Subtest: eksi kasa ve borçlu 300 (kesinDegil kuralı): kendi kaleminde işaretli + İmkânsız Ters Bakiye
+    ok 1 - eksi kasa ve borçlu 300 (kesinDegil kuralı): kendi kaleminde işaretli + İmkânsız Ters Bakiye
+      ---
+      duration_ms: 0.366343
+      type: 'test'
+      ...
+    # Subtest: eksi stok (KG-9): ürün değeri 0, Kesin Değil; Aktif = Pasif (fark dönem sonucunda)
+    ok 2 - eksi stok (KG-9): ürün değeri 0, Kesin Değil; Aktif = Pasif (fark dönem sonucunda)
+      ---
+      duration_ms: 0.265111
+      type: 'test'
+      ...
+    # Subtest: alacaklı 127 (carisiz taksit kartı) kart bazında III.D 340'a (EK-2 S. 36; tasarım §10 B-f); borçlu kart 127'de kalır
+    ok 3 - alacaklı 127 (carisiz taksit kartı) kart bazında III.D 340'a (EK-2 S. 36; tasarım §10 B-f); borçlu kart 127'de kalır
+      ---
+      duration_ms: 0.271645
+      type: 'test'
+      ...
+    # Subtest: borçlu 336 cari (iki alt hesaplı satır) TEK grup: I.D 136'ya, kaynak adedi 1, alt hesap kırılımı korunur
+    ok 4 - borçlu 336 cari (iki alt hesaplı satır) TEK grup: I.D 136'ya, kaynak adedi 1, alt hesap kırılımı korunur
+      ---
+      duration_ms: 0.227123
+      type: 'test'
+      ...
+    1..4
+ok 10 - Ç6-HESAP Bilanço — imkânsız ters bakiye, eksi stok, 127
+  ---
+  duration_ms: 1.251855
+  type: 'suite'
+  ...
+# Subtest: Ç6-HESAP Bilanço — Kesin Değil'in tur 2 nedenleri (B-d, Aktif ≠ Pasif, Kural Değişikliği Farkı)
+    # Subtest: dengesiz madde: fark satırı (kayıt değil) + 'Defter Mutabakatı Farkı ya da Dengesiz Madde' + 'Aktif ile Pasif Eşit Değil' (elle: B 100 5,00 / A 600 4,00 → fark 1,00)
+    ok 1 - dengesiz madde: fark satırı (kayıt değil) + 'Defter Mutabakatı Farkı ya da Dengesiz Madde' + 'Aktif ile Pasif Eşit Değil' (elle: B 100 5,00 / A 600 4,00 → fark 1,00)
+      ---
+      duration_ms: 0.641256
+      type: 'test'
+      ...
+    # Subtest: B-d: Defter Mutabakatı başarısızsa (ledger.check() → reconcile) neden + ayrıntı; verilmezse denetlenmemiş (neden yok); başarılıysa yok
+    ok 2 - B-d: Defter Mutabakatı başarısızsa (ledger.check() → reconcile) neden + ayrıntı; verilmezse denetlenmemiş (neden yok); başarılıysa yok
+      ---
+      duration_ms: 1.079782
+      type: 'test'
+      ...
+    # Subtest: Kural Değişikliği Farkı (Ç3): t'ye kadarki yılların satırları; t'den sonraki yıl sayılmaz
+    ok 3 - Kural Değişikliği Farkı (Ç3): t'ye kadarki yılların satırları; t'den sonraki yıl sayılmaz
+      ---
+      duration_ms: 0.496066
+      type: 'test'
+      ...
+    1..3
+ok 11 - Ç6-HESAP Bilanço — Kesin Değil'in tur 2 nedenleri (B-d, Aktif ≠ Pasif, Kural Değişikliği Farkı)
+  ---
+  duration_ms: 2.356687
+  type: 'suite'
+  ...
+# (node:17097) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17097) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17097) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17097) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17097) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17097) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17097) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17097) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17097) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17097) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17097) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17097) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17097) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.0 Ç6-HESAP tur 4 — S236 = A: kilitli dönemin değerlemesi kilit anında dondurulur
+    # Subtest: kart fiyatı / tür / silme / geri alma kilitli 2025'i değiştirmez; açık yıl güncel kartla (dönem başı donmuş); kilit kaldır → güncel kart; yeniden kilit → yeni dondurma
+    ok 1 - kart fiyatı / tür / silme / geri alma kilitli 2025'i değiştirmez; açık yıl güncel kartla (dönem başı donmuş); kilit kaldır → güncel kart; yeniden kilit → yeni dondurma
+      ---
+      duration_ms: 16938.874596
+      type: 'test'
+      ...
+# (node:17097) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17097) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17097) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17097) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: v2.4.9'dan göçle gelen kilitli veri: göç 54 kartları yazar; ürünler Hizmet'e çevrilince kilitli dönem değişmez (kilitsiz kopyada değişir)
+    ok 2 - v2.4.9'dan göçle gelen kilitli veri: göç 54 kartları yazar; ürünler Hizmet'e çevrilince kilitli dönem değişmez (kilitsiz kopyada değişir)
+      ---
+      duration_ms: 5317.813629
+      type: 'test'
+      ...
+    1..2
+ok 12 - 2.5.0 Ç6-HESAP tur 4 — S236 = A: kilitli dönemin değerlemesi kilit anında dondurulur
+  ---
+  duration_ms: 22257.861308
+  type: 'suite'
+  ...
+# (node:17448) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Ç6-HESAP değerleme — hareket sınıfı (defterin 153 maddeleriyle aynı ayrım)
+    # Subtest: açılış / alış / alış iadesi / yalnız miktar
+    ok 1 - açılış / alış / alış iadesi / yalnız miktar
+      ---
+      duration_ms: 0.536206
+      type: 'test'
+      ...
+    1..1
+ok 13 - Ç6-HESAP değerleme — hareket sınıfı (defterin 153 maddeleriyle aynı ayrım)
+  ---
+  duration_ms: 1.321868
+  type: 'suite'
+  ...
+# Subtest: Ç6-HESAP değerleme — dönemsel ağırlıklı ortalama, iki yıl (DBS = önceki yıl DSS, KG-12 A)
+    # Subtest: 2025 yıl sonu: DSS 108,00, SMM 1.242,00
+    ok 1 - 2025 yıl sonu: DSS 108,00, SMM 1.242,00
+      ---
+      duration_ms: 1.307583
+      type: 'test'
+      ...
+    # Subtest: 2026: DBS = 2025 DSS; 31.01 DSS 108,00; 31.03 DSS 448,00, SMM 320,00
+    ok 2 - 2026: DBS = 2025 DSS; 31.01 DSS 108,00; 31.03 DSS 448,00, SMM 320,00
+      ---
+      duration_ms: 0.309358
+      type: 'test'
+      ...
+    # Subtest: yıl sonu ile 31 Aralık 'at' aynı (tek işlev)
+    ok 3 - yıl sonu ile 31 Aralık 'at' aynı (tek işlev)
+      ---
+      duration_ms: 0.152625
+      type: 'test'
+      ...
+    1..3
+ok 14 - Ç6-HESAP değerleme — dönemsel ağırlıklı ortalama, iki yıl (DBS = önceki yıl DSS, KG-12 A)
+  ---
+  duration_ms: 1.917886
+  type: 'suite'
+  ...
+# Subtest: Ç6-HESAP değerleme — G-1 yuvarlama, KG-9, KG-10, M5, 29 Şubat, silinen ürün, eksi birim maliyet
+    # Subtest: G-1: ürün başına kuruşa yarım yukarı, toplam = yuvarlanmış satırlar
+    ok 1 - G-1: ürün başına kuruşa yarım yukarı, toplam = yuvarlanmış satırlar
+      ---
+      duration_ms: 0.406574
+      type: 'test'
+      ...
+    # Subtest: KG-9 A: eksi miktar 0 değer + eksi stok listesi; M5: ertesi yıl eksi dönem başı ortalamada 0, miktar devri eksi dahil
+    ok 2 - KG-9 A: eksi miktar 0 değer + eksi stok listesi; M5: ertesi yıl eksi dönem başı ortalamada 0, miktar devri eksi dahil
+      ---
+      duration_ms: 0.253387
+      type: 'test'
+      ...
+    # Subtest: KG-10 A: alışı ve DBS'si olmayan ürün kartın alış fiyatıyla; fiyat da yoksa 0 + uyarı
+    ok 3 - KG-10 A: alışı ve DBS'si olmayan ürün kartın alış fiyatıyla; fiyat da yoksa 0 + uyarı
+      ---
+      duration_ms: 0.361222
+      type: 'test'
+      ...
+    # Subtest: 29 Şubat (artık yıl 2028): alış 29.02'de; 28.02'de stok yok, 29.02'de 30,00
+    ok 4 - 29 Şubat (artık yıl 2028): alış 29.02'de; 28.02'de stok yok, 29.02'de 30,00
+      ---
+      duration_ms: 0.204944
+      type: 'test'
+      ...
+    # Subtest: silinmiş ürün kartı silindiği günden itibaren envantere girmez (tasarım §3, S-a A); öncesinde girer
+    ok 5 - silinmiş ürün kartı silindiği günden itibaren envantere girmez (tasarım §3, S-a A); öncesinde girer
+      ---
+      duration_ms: 3.192251
+      type: 'test'
+      ...
+    # Subtest: alış iadesi alışlardan değerliyse birim maliyet 0'a kırpılır, kırpılan tutar listede (S209 = B; tur 1'in 'eksi değer + uyarı' beklentisi kararla değişti)
+    ok 6 - alış iadesi alışlardan değerliyse birim maliyet 0'a kırpılır, kırpılan tutar listede (S209 = B; tur 1'in 'eksi değer + uyarı' beklentisi kararla değişti)
+      ---
+      duration_ms: 0.426973
+      type: 'test'
+      ...
+    # Subtest: alış iadesi birim maliyeti DÜŞÜRÜR / YÜKSELTİR (iade fiyatı ortalamadan farklıysa)
+    ok 7 - alış iadesi birim maliyeti DÜŞÜRÜR / YÜKSELTİR (iade fiyatı ortalamadan farklıysa)
+      ---
+      duration_ms: 0.12474
+      type: 'test'
+      ...
+    # Subtest: sonradan açılan ürünün açılışı (M-07) kendi yılının dönem başıdır; boş veri 0
+    ok 8 - sonradan açılan ürünün açılışı (M-07) kendi yılının dönem başıdır; boş veri 0
+      ---
+      duration_ms: 0.09332
+      type: 'test'
+      ...
+    1..8
+ok 15 - Ç6-HESAP değerleme — G-1 yuvarlama, KG-9, KG-10, M5, 29 Şubat, silinen ürün, eksi birim maliyet
+  ---
+  duration_ms: 5.354253
+  type: 'suite'
+  ...
+# (node:17456) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17456) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17456) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Ç6-HESAP tur 3 — B-g (b): donmuş toplamlarla okuma ↔ eski okuma BİREBİR (Bilanço, Gelir Tablosu; kilitli / kilitsiz, kapanış fişi, kural farkı)
+    # Subtest: kilitsiz → boş donmuş dönem → kilit 31.03.2026 (kural farkıyla) → kilit kaldır + Kapanış Fişi 31.12.2025 + yeniden kilit → kilit 30.06.2026: her aşamada BİREBİR
+    not ok 1 - kilitsiz → boş donmuş dönem → kilit 31.03.2026 (kural farkıyla) → kilit kaldır + Kapanış Fişi 31.12.2025 + yeniden kilit → kilit 30.06.2026: her aşamada BİREBİR
+      ---
+      duration_ms: 1371.857076
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a719392e8b4cb7732/test/c6h-esdegerlik.test.mjs:119:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        kilitsiz + Kapanış Fişi: Bilanço 2026-01-15
+        + actual - expected
+        ... Skipped lines
+        
+          {
+            accounts: [
+              {
+                ad: 'Kasa (Nakit)',
+                bilancoMinor: 120000,
+        ...
+                    hesap: '590',
+        +           kalem: 'V.D',
+        -           kalem: 'V.F',
+                    minor: -80000
+                  }
+                ],
+                defterMinor: -80000,
+                hesap: '590'
+        ...
+                      ad: 'Geçmiş Yıllar Kârları',
+        +             hesaplar: [
+        +               {
+        +                 ad: 'Önceki Yıl Kârı — Dağıtılmamış (2025)',
+        +                 altlar: [],
+        +                 hesap: '590',
+        +                 tutarMinor: 80000,
+        +                 yil: 2025
+        +               }
+        +             ],
+        -             hesaplar: [],
+                      kod: 'V.D',
+        +             tutarMinor: 80000
+        -             tutarMinor: 0
+                    },
+                    {
+                      ad: 'Geçmiş Yıllar Zararları (−)',
+                      hesaplar: [],
+                      kod: 'V.E',
+        ...
+                        {
+        -                 ad: 'Dönem Net Kârı',
+        -                 altlar: [],
+        -                 hesap: '590',
+        -                 tutarMinor: 80000
+        -               },
+        -               {
+                          ad: 'Dönem Net Kârı (Zararı)',
+                          altlar: [],
+                          hesap: '',
+                          hesaplanmis: true,
+                          tahmini: true,
+        ...
+                      kod: 'V.F',
+        +             tutarMinor: 0
+        -             tutarMinor: 80000
+                    },
+                    {
+                      ad: 'Geçmiş Yıllar Kârları (Zararları) — Kapanmamış',
+                      hesaplanmis: true,
+                      hesaplar: [],
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        date: '2026-01-15'
+        year: 2026
+        bookType: 'unset'
+        bilgiAmacli: true
+        entryCount: 11
+        aktif:
+          gruplar:
+            0:
+              grup: 'I'
+              ad: 'Dönen Varlıklar'
+              kalemler:
+                0:
+                  kod: 'I.A'
+                  ad: 'Hazır Değerler'
+                  hesaplar:
+                    0:
+                      hesap: '100'
+                      ad: 'Kasa (Nakit)'
+                      tutarMinor: 120000
+                      altlar:
+                    1:
+                      hesap: '102'
+                      ad: 'Bankalar (Havale / EFT)'
+                      tutarMinor: 300000
+                      altlar:
+                        0:
+                          hesap: '102.01'
+                          ad: ''
+                          tutarMinor: 300000
+                  tutarMinor: 420000
+                1:
+                  kod: 'I.C'
+                  ad: 'Ticari Alacaklar'
+                  hesaplar:
+                    0:
+                      hesap: '120'
+                      ad: 'Alıcılar (Müşteri Carileri)'
+                      tutarMinor: 250000
+                      altlar:
+                      cariSayisi: 1
+                  tutarMinor: 250000
+                2:
+                  kod: 'I.D'
+                  ad: 'Diğer Alacaklar'
+                  hesaplar:
+                  tutarMinor: 0
+                3:
+                  kod: 'I.E'
+                  ad: 'Stoklar'
+                  hesaplar:
+                    0:
+                      hesap: '153'
+                      ad: 'Ticari Mallar (Tahmini Değerleme)'
+                      tutarMinor: 28333
+                      tahmini: true
+                      altlar:
+                  tutarMinor: 28333
+                4:
+                  kod: 'I.H'
+                  ad: 'Diğer Dönen Varlıklar'
+                  hesaplar:
+                    0:
+                      hesap: '191'
+                      ad: 'İndirilecek KDV'
+                      tutarMinor: 24000
+                      altlar:
+                  tutarMinor: 24000
+              tutarMinor: 722333
+            1:
+              grup: 'II'
+              ad: 'Duran Varlıklar'
+              kalemler:
+                0:
+                  kod: 'II.D'
+                  ad: 'Maddi Duran Varlıklar'
+                  hesaplar:
+                  tutarMinor: 0
+              tutarMinor: 0
+          tutarMinor: 722333
+        pasif:
+          gruplar:
+            0:
+              grup: 'III'
+              ad: 'Kısa Vadeli Yabancı Kaynaklar'
+              kalemler:
+                0:
+                  kod: 'III.A'
+                  ad: 'Mali Borçlar'
+                  hesaplar:
+                  tutarMinor: 0
+                1:
+                  kod: 'III.B'
+                  ad: 'Ticari Borçlar'
+                  hesaplar:
+                    0:
+                      hesap: '320'
+                      ad: 'Satıcılar (Tedarikçi Carileri)'
+                      tutarMinor: 144000
+                      altlar:
+                      cariSayisi: 1
+                  tutarMinor: 144000
+                2:
+                  kod: 'III.C'
+                  ad: 'Diğer Borçlar'
+                  hesaplar:
+                  tutarMinor: 0
+                3:
+                  kod: 'III.D'
+                  ad: 'Alınan Avanslar'
+                  hesaplar:
+                    0:
+                      hesap: '340'
+                      ad: 'Alınan Sipariş Avansları'
+                      tutarMinor: 40000
+                      altlar:
+                      kaynaklar:
+                        0:
+                          hesap: '120'
+                          ad: 'Alıcılar (Müşteri Carileri)'
+                          adet: 1
+                          tutarMinor: 40000
+                      cariSayisi: 1
+                  tutarMinor: 40000
+                4:
+                  kod: 'III.F'
+                  ad: 'Ödenecek Vergi ve Diğer Yükümlülükler'
+                  hesaplar:
+                  tutarMinor: 0
+                5:
+                  kod: 'III.G'
+                  ad: 'Borç ve Gider Karşılıkları'
+                  hesaplar:
+                  tutarMinor: 0
+                6:
+                  kod: 'III.I'
+                  ad: 'Diğer Kısa Vadeli Yabancı Kaynaklar'
+                  hesaplar:
+                    0:
+                      hesap: '391'
+                      ad: 'Hesaplanan KDV'
+                      tutarMinor: 50000
+                      altlar:
+                  tutarMinor: 50000
+              tutarMinor: 234000
+            1:
+              grup: 'V'
+              ad: 'Özkaynaklar'
+              kalemler:
+                0:
+                  kod: 'V.A'
+                  ad: 'Ödenmiş Sermaye'
+                  hesaplar:
+                    0:
+                      hesap: '500'
+                      ad: 'Sermaye'
+                      tutarMinor: 15000
+                      altlar:
+                  tutarMinor: 15000
+                1:
+                  kod: 'V.B'
+                  ad: 'Sermaye Yedekleri'
+                  hesaplar:
+                  tutarMinor: 0
+                2:
+                  kod: 'V.C'
+                  ad: 'Kâr Yedekleri'
+                  hesaplar:
+                  tutarMinor: 0
+                3:
+                  kod: 'V.D'
+                  ad: 'Geçmiş Yıllar Kârları'
+                  hesaplar:
+                  tutarMinor: 0
+                4:
+                  kod: 'V.E'
+                  ad: 'Geçmiş Yıllar Zararları (−)'
+                  hesaplar:
+                  tutarMinor: 0
+                5:
+                  kod: 'V.F'
+                  ad: 'Dönem Net Kârı (Zararı)'
+                  hesaplar:
+                    0:
+                      hesap: '590'
+                      ad: 'Dönem Net Kârı'
+                      tutarMinor: 80000
+                      altlar:
+                    1:
+                      hesap: ''
+                      hesaplanmis: true
+                      ad: 'Dönem Net Kârı (Zararı)'
+                      tutarMinor: 0
+                      tahmini: true
+                      altlar:
+                  tutarMinor: 80000
+                6:
+                  kod: 'V.GY'
+                  ad: 'Geçmiş Yıllar Kârları (Zararları) — Kapanmamış'
+                  hesaplanmis: true
+                  hesaplar:
+                  tutarMinor: 0
+                7:
+                  kod: 'V.G'
+                  ad: 'Eşleştirilecek Açılış Bakiyeleri (Geçici)'
+                  hesaplar:
+                    0:
+                      hesap: '519'
+                      ad: 'Eşleştirilecek Açılış Bakiyeleri'
+                      tutarMinor: 300000
+                      altlar:
+                  tutarMinor: 300000
+              tutarMinor: 395000
+          tutarMinor: 629000
+        hesaplanmis:
+          donemNetKari:
+            yil: 2026
+            from: '2026-01-01'
+            to: '2026-01-15'
+            tutarMinor: 0
+            tahmini: true
+          gecmisYillar:
+        toplamlar:
+          aktifMinor: 722333
+          pasifMinor: 629000
+          farkMinor: 93333
+        fark:
+          ad: 'Aktif ile Pasif Arasındaki Fark'
+          tutarMinor: 93333
+        accounts:
+          0:
+            hesap: '100'
+            ad: 'Kasa (Nakit)'
+            defterMinor: 120000
+            bilancoMinor: 120000
+            dagilim:
+              0:
+                kalem: 'I.A'
+                hesap: '100'
+                minor: 120000
+          1:
+            hesap: '102'
+            ad: 'Bankalar (Havale / EFT)'
+            defterMinor: 300000
+            bilancoMinor: 300000
+            dagilim:
+              0:
+                kalem: 'I.A'
+                hesap: '102'
+                minor: 300000
+          2:
+            hesap: '120'
+            ad: 'Alıcılar (Müşteri Carileri)'
+            defterMinor: 210000
+            bilancoMinor: 210000
+            dagilim:
+              0:
+                kalem: 'I.C'
+                hesap: '120'
+                minor: 250000
+              1:
+                kalem: 'III.D'
+                hesap: '340'
+                minor: -40000
+          3:
+            hesap: '153'
+            ad: 'Ticari Mallar (Stok Alımları)'
+            defterMinor: 170000
+            bilancoMinor: 28333
+            dagilim:
+              0:
+                kalem: 'I.E'
+                hesap: '153'
+                minor: 28333
+          4:
+            hesap: '191'
+            ad: 'İndirilecek KDV'
+            defterMinor: 24000
+            bilancoMinor: 24000
+            dagilim:
+              0:
+                kalem: 'I.H'
+                hesap: '191'
+                minor: 24000
+          5:
+            hesap: '320'
+            ad: 'Satıcılar (Tedarikçi Carileri)'
+            defterMinor: -144000
+            bilancoMinor: -144000
+            dagilim:
+              0:
+                kalem: 'III.B'
+                hesap: '320'
+                minor: -144000
+          6:
+            hesap: '391'
+            ad: 'Hesaplanan KDV'
+            defterMinor: -50000
+            bilancoMinor: -50000
+            dagilim:
+              0:
+                kalem: 'III.I'
+                hesap: '391'
+                minor: -50000
+          7:
+            hesap: '500'
+            ad: 'Sermaye'
+            defterMinor: -15000
+            bilancoMinor: -15000
+            dagilim:
+              0:
+                kalem: 'V.A'
+                hesap: '500'
+                minor: -15000
+          8:
+            hesap: '519'
+            ad: 'Eşleştirilecek Açılış Bakiyeleri'
+            defterMinor: -300000
+            bilancoMinor: -300000
+            dagilim:
+              0:
+                kalem: 'V.G'
+                hesap: '519'
+                minor: -300000
+          9:
+            hesap: '590'
+            ad: 'Dönem Net Kârı'
+            defterMinor: -80000
+            bilancoMinor: -80000
+            dagilim:
+              0:
+                kalem: 'V.F'
+                hesap: '590'
+                minor: -80000
+        smm:
+          kesin: false
+          dssMinor: 28333
+          defter153Minor: 170000
+          closedYear: 2025
+        kesinDegil:
+          0:
+            kod: 'tamamlanmamis-acilis'
+            baslik: 'Tamamlanmamış Açılış'
+            aciklama: 'Eşleştirilecek Açılış Bakiyeleri (519) sıfır değil; açılış bakiyeleri öz sermayeye dağıtılmadı.'
+          1:
+            kod: 'smm-tahmini'
+            baslik: 'Satışların Maliyeti Tahminidir'
+            aciklama: 'Dönem sonu stok değerlemesi yapılmadı; satışların maliyeti dönemsel ağırlıklı ortalama alış fiyatıyla tahmin edildi.'
+          2:
+            kod: 'aktif-pasif-farki'
+            baslik: 'Aktif ile Pasif Eşit Değil'
+            aciklama: 'Aktif toplamı pasif toplamından 933,33 TL farklı; fark ayrı satırda gösterildi (denkleştirme kaydı yapılmaz).'
+          3:
+            kod: 'bilgi-amacli'
+            baslik: 'Bilgi Amaçlı'
+            aciklama: 'Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır.'
+        footnotes:
+          0:
+            kod: 'yasal-degil'
+            metin: 'Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir.'
+          1:
+            kod: 'donem-sonu'
+            metin: 'Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz.'
+          2:
+            kod: 'kasa-banka-gider'
+            metin: "Sınıflandırılmamış giderler (0,00 TL: Kasa ve Banka 'Diğer Gider' çıkışları, nedeni seçilmemiş ya da 'Diğer' olan Alacak Yaz kayıtları, türü belli olmayan gider faturaları) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir."
+            tutarMinor: 0
+          3:
+            kod: 'kredi-vade'
+            metin: "Krediler vadeye bakılmaksızın Kısa Vadeli Mali Borçlar'da."
+        warnings:
+      actual:
+        date: '2026-01-15'
+        year: 2026
+        bookType: 'unset'
+        bilgiAmacli: true
+        entryCount: 11
+        aktif:
+          gruplar:
+            0:
+              grup: 'I'
+              ad: 'Dönen Varlıklar'
+              kalemler:
+                0:
+                  kod: 'I.A'
+                  ad: 'Hazır Değerler'
+                  hesaplar:
+                    0:
+                      hesap: '100'
+                      ad: 'Kasa (Nakit)'
+                      tutarMinor: 120000
+                      altlar:
+                    1:
+                      hesap: '102'
+                      ad: 'Bankalar (Havale / EFT)'
+                      tutarMinor: 300000
+                      altlar:
+                        0:
+                          hesap: '102.01'
+                          ad: ''
+                          tutarMinor: 300000
+                  tutarMinor: 420000
+                1:
+                  kod: 'I.C'
+                  ad: 'Ticari Alacaklar'
+                  hesaplar:
+                    0:
+                      hesap: '120'
+                      ad: 'Alıcılar (Müşteri Carileri)'
+                      tutarMinor: 250000
+                      altlar:
+                      cariSayisi: 1
+                  tutarMinor: 250000
+                2:
+                  kod: 'I.D'
+                  ad: 'Diğer Alacaklar'
+                  hesaplar:
+                  tutarMinor: 0
+                3:
+                  kod: 'I.E'
+                  ad: 'Stoklar'
+                  hesaplar:
+                    0:
+                      hesap: '153'
+                      ad: 'Ticari Mallar (Tahmini Değerleme)'
+                      tutarMinor: 28333
+                      tahmini: true
+                      altlar:
+                  tutarMinor: 28333
+                4:
+                  kod: 'I.H'
+                  ad: 'Diğer Dönen Varlıklar'
+                  hesaplar:
+                    0:
+                      hesap: '191'
+                      ad: 'İndirilecek KDV'
+                      tutarMinor: 24000
+                      altlar:
+                  tutarMinor: 24000
+              tutarMinor: 722333
+            1:
+              grup: 'II'
+              ad: 'Duran Varlıklar'
+              kalemler:
+                0:
+                  kod: 'II.D'
+                  ad: 'Maddi Duran Varlıklar'
+                  hesaplar:
+                  tutarMinor: 0
+              tutarMinor: 0
+          tutarMinor: 722333
+        pasif:
+          gruplar:
+            0:
+              grup: 'III'
+              ad: 'Kısa Vadeli Yabancı Kaynaklar'
+              kalemler:
+                0:
+                  kod: 'III.A'
+                  ad: 'Mali Borçlar'
+                  hesaplar:
+                  tutarMinor: 0
+                1:
+                  kod: 'III.B'
+                  ad: 'Ticari Borçlar'
+                  hesaplar:
+                    0:
+                      hesap: '320'
+                      ad: 'Satıcılar (Tedarikçi Carileri)'
+                      tutarMinor: 144000
+                      altlar:
+                      cariSayisi: 1
+                  tutarMinor: 144000
+                2:
+                  kod: 'III.C'
+                  ad: 'Diğer Borçlar'
+                  hesaplar:
+                  tutarMinor: 0
+                3:
+                  kod: 'III.D'
+                  ad: 'Alınan Avanslar'
+                  hesaplar:
+                    0:
+                      hesap: '340'
+                      ad: 'Alınan Sipariş Avansları'
+                      tutarMinor: 40000
+                      altlar:
+                      kaynaklar:
+                        0:
+                          hesap: '120'
+                          ad: 'Alıcılar (Müşteri Carileri)'
+                          adet: 1
+                          tutarMinor: 40000
+                      cariSayisi: 1
+                  tutarMinor: 40000
+                4:
+                  kod: 'III.F'
+                  ad: 'Ödenecek Vergi ve Diğer Yükümlülükler'
+                  hesaplar:
+                  tutarMinor: 0
+                5:
+                  kod: 'III.G'
+                  ad: 'Borç ve Gider Karşılıkları'
+                  hesaplar:
+                  tutarMinor: 0
+                6:
+                  kod: 'III.I'
+                  ad: 'Diğer Kısa Vadeli Yabancı Kaynaklar'
+                  hesaplar:
+                    0:
+                      hesap: '391'
+                      ad: 'Hesaplanan KDV'
+                      tutarMinor: 50000
+                      altlar:
+                  tutarMinor: 50000
+              tutarMinor: 234000
+            1:
+              grup: 'V'
+              ad: 'Özkaynaklar'
+              kalemler:
+                0:
+                  kod: 'V.A'
+                  ad: 'Ödenmiş Sermaye'
+                  hesaplar:
+                    0:
+                      hesap: '500'
+                      ad: 'Sermaye'
+                      tutarMinor: 15000
+                      altlar:
+                  tutarMinor: 15000
+                1:
+                  kod: 'V.B'
+                  ad: 'Sermaye Yedekleri'
+                  hesaplar:
+                  tutarMinor: 0
+                2:
+                  kod: 'V.C'
+                  ad: 'Kâr Yedekleri'
+                  hesaplar:
+                  tutarMinor: 0
+                3:
+                  kod: 'V.D'
+                  ad: 'Geçmiş Yıllar Kârları'
+                  hesaplar:
+                    0:
+                      hesap: '590'
+                      yil: 2025
+                      ad: 'Önceki Yıl Kârı — Dağıtılmamış (2025)'
+                      tutarMinor: 80000
+                      altlar:
+                  tutarMinor: 80000
+                4:
+                  kod: 'V.E'
+                  ad: 'Geçmiş Yıllar Zararları (−)'
+                  hesaplar:
+                  tutarMinor: 0
+                5:
+                  kod: 'V.F'
+                  ad: 'Dönem Net Kârı (Zararı)'
+                  hesaplar:
+                    0:
+                      hesap: ''
+                      hesaplanmis: true
+                      ad: 'Dönem Net Kârı (Zararı)'
+                      tutarMinor: 0
+                      tahmini: true
+                      altlar:
+                  tutarMinor: 0
+                6:
+                  kod: 'V.GY'
+                  ad: 'Geçmiş Yıllar Kârları (Zararları) — Kapanmamış'
+                  hesaplanmis: true
+                  hesaplar:
+                  tutarMinor: 0
+                7:
+                  kod: 'V.G'
+                  ad: 'Eşleştirilecek Açılış Bakiyeleri (Geçici)'
+                  hesaplar:
+                    0:
+                      hesap: '519'
+                      ad: 'Eşleştirilecek Açılış Bakiyeleri'
+                      tutarMinor: 300000
+                      altlar:
+                  tutarMinor: 300000
+              tutarMinor: 395000
+          tutarMinor: 629000
+        hesaplanmis:
+          donemNetKari:
+            yil: 2026
+            from: '2026-01-01'
+            to: '2026-01-15'
+            tutarMinor: 0
+            tahmini: true
+          gecmisYillar:
+        toplamlar:
+          aktifMinor: 722333
+          pasifMinor: 629000
+          farkMinor: 93333
+        fark:
+          ad: 'Aktif ile Pasif Arasındaki Fark'
+          tutarMinor: 93333
+        accounts:
+          0:
+            hesap: '100'
+            ad: 'Kasa (Nakit)'
+            defterMinor: 120000
+            bilancoMinor: 120000
+            dagilim:
+              0:
+                kalem: 'I.A'
+                hesap: '100'
+                minor: 120000
+          1:
+            hesap: '102'
+            ad: 'Bankalar (Havale / EFT)'
+            defterMinor: 300000
+            bilancoMinor: 300000
+            dagilim:
+              0:
+                kalem: 'I.A'
+                hesap: '102'
+                minor: 300000
+          2:
+            hesap: '120'
+            ad: 'Alıcılar (Müşteri Carileri)'
+            defterMinor: 210000
+            bilancoMinor: 210000
+            dagilim:
+              0:
+                kalem: 'I.C'
+                hesap: '120'
+                minor: 250000
+              1:
+                kalem: 'III.D'
+                hesap: '340'
+                minor: -40000
+          3:
+            hesap: '153'
+            ad: 'Ticari Mallar (Stok Alımları)'
+            defterMinor: 170000
+            bilancoMinor: 28333
+            dagilim:
+              0:
+                kalem: 'I.E'
+                hesap: '153'
+                minor: 28333
+          4:
+            hesap: '191'
+            ad: 'İndirilecek KDV'
+            defterMinor: 24000
+            bilancoMinor: 24000
+            dagilim:
+              0:
+                kalem: 'I.H'
+                hesap: '191'
+                minor: 24000
+          5:
+            hesap: '320'
+            ad: 'Satıcılar (Tedarikçi Carileri)'
+            defterMinor: -144000
+            bilancoMinor: -144000
+            dagilim:
+              0:
+                kalem: 'III.B'
+                hesap: '320'
+                minor: -144000
+          6:
+            hesap: '391'
+            ad: 'Hesaplanan KDV'
+            defterMinor: -50000
+            bilancoMinor: -50000
+            dagilim:
+              0:
+                kalem: 'III.I'
+                hesap: '391'
+                minor: -50000
+          7:
+            hesap: '500'
+            ad: 'Sermaye'
+            defterMinor: -15000
+            bilancoMinor: -15000
+            dagilim:
+              0:
+                kalem: 'V.A'
+                hesap: '500'
+                minor: -15000
+          8:
+            hesap: '519'
+            ad: 'Eşleştirilecek Açılış Bakiyeleri'
+            defterMinor: -300000
+            bilancoMinor: -300000
+            dagilim:
+              0:
+                kalem: 'V.G'
+                hesap: '519'
+                minor: -300000
+          9:
+            hesap: '590'
+            ad: 'Dönem Net Kârı'
+            defterMinor: -80000
+            bilancoMinor: -80000
+            dagilim:
+              0:
+                kalem: 'V.D'
+                hesap: '590'
+                minor: -80000
+        smm:
+          kesin: false
+          dssMinor: 28333
+          defter153Minor: 170000
+          closedYear: 2025
+        kesinDegil:
+          0:
+            kod: 'tamamlanmamis-acilis'
+            baslik: 'Tamamlanmamış Açılış'
+            aciklama: 'Eşleştirilecek Açılış Bakiyeleri (519) sıfır değil; açılış bakiyeleri öz sermayeye dağıtılmadı.'
+          1:
+            kod: 'smm-tahmini'
+            baslik: 'Satışların Maliyeti Tahminidir'
+            aciklama: 'Dönem sonu stok değerlemesi yapılmadı; satışların maliyeti dönemsel ağırlıklı ortalama alış fiyatıyla tahmin edildi.'
+          2:
+            kod: 'aktif-pasif-farki'
+            baslik: 'Aktif ile Pasif Eşit Değil'
+            aciklama: 'Aktif toplamı pasif toplamından 933,33 TL farklı; fark ayrı satırda gösterildi (denkleştirme kaydı yapılmaz).'
+          3:
+            kod: 'bilgi-amacli'
+            baslik: 'Bilgi Amaçlı'
+            aciklama: 'Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır.'
+        footnotes:
+          0:
+            kod: 'yasal-degil'
+            metin: 'Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir.'
+          1:
+            kod: 'donem-sonu'
+            metin: 'Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz.'
+          2:
+            kod: 'kasa-banka-gider'
+            metin: "Sınıflandırılmamış giderler (0,00 TL: Kasa ve Banka 'Diğer Gider' çıkışları, nedeni seçilmemiş ya da 'Diğer' olan Alacak Yaz kayıtları, türü belli olmayan gider faturaları) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir."
+            tutarMinor: 0
+          3:
+            kod: 'kredi-vade'
+            metin: "Krediler vadeye bakılmaksızın Kısa Vadeli Mali Borçlar'da."
+        warnings:
+      operator: 'deepStrictEqual'
+      stack: |-
+        compare (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a719392e8b4cb7732/test/c6h-esdegerlik.test.mjs:105:14)
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a719392e8b4cb7732/test/c6h-esdegerlik.test.mjs:149:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: uç (iş parçacığı) = iş parçacığısız yeni okuma = eski okuma — kilitli t (30.06.2026 kilidiyle)
+    not ok 2 - uç (iş parçacığı) = iş parçacığısız yeni okuma = eski okuma — kilitli t (30.06.2026 kilidiyle)
+      ---
+      duration_ms: 273.31899
+      type: 'test'
+      location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a719392e8b4cb7732/test/c6h-esdegerlik.test.mjs:171:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        uç ↔ eski okuma 2026-03-31
+        + actual - expected
+        ... Skipped lines
+        
+          {
+            accounts: [
+              {
+                ad: 'Kasa (Nakit)',
+                bilancoMinor: 170000,
+        ...
+                    hesap: '590',
+        +           kalem: 'V.D',
+        -           kalem: 'V.F',
+                    minor: -80000
+                  }
+                ],
+                defterMinor: -80000,
+                hesap: '590'
+        ...
+                      ad: 'Geçmiş Yıllar Kârları',
+        +             hesaplar: [
+        +               {
+        +                 ad: 'Önceki Yıl Kârı — Dağıtılmamış (2025)',
+        +                 altlar: [],
+        +                 hesap: '590',
+        +                 tutarMinor: 80000,
+        +                 yil: 2025
+        +               }
+        +             ],
+        -             hesaplar: [],
+                      kod: 'V.D',
+        +             tutarMinor: 80000
+        -             tutarMinor: 0
+                    },
+                    {
+                      ad: 'Geçmiş Yıllar Zararları (−)',
+                      hesaplar: [],
+                      kod: 'V.E',
+        ...
+                        {
+        -                 ad: 'Dönem Net Kârı',
+        -                 altlar: [],
+        -                 hesap: '590',
+        -                 tutarMinor: 80000
+        -               },
+        -               {
+                          ad: 'Dönem Net Kârı (Zararı)',
+                          altlar: [],
+                          hesap: '',
+                          hesaplanmis: true,
+                          tahmini: true,
+        ...
+                      kod: 'V.F',
+        +             tutarMinor: 60539
+        -             tutarMinor: 140539
+                    },
+                    {
+                      ad: 'Geçmiş Yıllar Kârları (Zararları) — Kapanmamış',
+                      hesaplanmis: true,
+                      hesaplar: [],
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        date: '2026-03-31'
+        year: 2026
+        bookType: 'unset'
+        bilgiAmacli: true
+        entryCount: 15
+        aktif:
+          gruplar:
+            0:
+              grup: 'I'
+              ad: 'Dönen Varlıklar'
+              kalemler:
+                0:
+                  kod: 'I.A'
+                  ad: 'Hazır Değerler'
+                  hesaplar:
+                    0:
+                      hesap: '100'
+                      ad: 'Kasa (Nakit)'
+                      tutarMinor: 170000
+                      altlar:
+                    1:
+                      hesap: '102'
+                      ad: 'Bankalar (Havale / EFT)'
+                      tutarMinor: 300000
+                      altlar:
+                        0:
+                          hesap: '102.01'
+                          ad: ''
+                          tutarMinor: 300000
+                  tutarMinor: 470000
+                1:
+                  kod: 'I.C'
+                  ad: 'Ticari Alacaklar'
+                  hesaplar:
+                    0:
+                      hesap: '120'
+                      ad: 'Alıcılar (Müşteri Carileri)'
+                      tutarMinor: 286000
+                      altlar:
+                      cariSayisi: 1
+                  tutarMinor: 286000
+                2:
+                  kod: 'I.D'
+                  ad: 'Diğer Alacaklar'
+                  hesaplar:
+                  tutarMinor: 0
+                3:
+                  kod: 'I.E'
+                  ad: 'Stoklar'
+                  hesaplar:
+                    0:
+                      hesap: '153'
+                      ad: 'Ticari Mallar (Tahmini Değerleme)'
+                      tutarMinor: 64872
+                      tahmini: true
+                      altlar:
+                  tutarMinor: 64872
+                4:
+                  kod: 'I.H'
+                  ad: 'Diğer Dönen Varlıklar'
+                  hesaplar:
+                    0:
+                      hesap: '191'
+                      ad: 'İndirilecek KDV'
+                      tutarMinor: 38000
+                      altlar:
+                  tutarMinor: 38000
+              tutarMinor: 858872
+            1:
+              grup: 'II'
+              ad: 'Duran Varlıklar'
+              kalemler:
+                0:
+                  kod: 'II.D'
+                  ad: 'Maddi Duran Varlıklar'
+                  hesaplar:
+                  tutarMinor: 0
+              tutarMinor: 0
+          tutarMinor: 858872
+        pasif:
+          gruplar:
+            0:
+              grup: 'III'
+              ad: 'Kısa Vadeli Yabancı Kaynaklar'
+              kalemler:
+                0:
+                  kod: 'III.A'
+                  ad: 'Mali Borçlar'
+                  hesaplar:
+                  tutarMinor: 0
+                1:
+                  kod: 'III.B'
+                  ad: 'Ticari Borçlar'
+                  hesaplar:
+                    0:
+                      hesap: '320'
+                      ad: 'Satıcılar (Tedarikçi Carileri)'
+                      tutarMinor: 214000
+                      altlar:
+                      cariSayisi: 1
+                  tutarMinor: 214000
+                2:
+                  kod: 'III.C'
+                  ad: 'Diğer Borçlar'
+                  hesaplar:
+                  tutarMinor: 0
+                3:
+                  kod: 'III.D'
+                  ad: 'Alınan Avanslar'
+                  hesaplar:
+                    0:
+                      hesap: '340'
+                      ad: 'Alınan Sipariş Avansları'
+                      tutarMinor: 40000
+                      altlar:
+                      kaynaklar:
+                        0:
+                          hesap: '120'
+                          ad: 'Alıcılar (Müşteri Carileri)'
+                          adet: 1
+                          tutarMinor: 40000
+                      cariSayisi: 1
+                  tutarMinor: 40000
+                4:
+                  kod: 'III.F'
+                  ad: 'Ödenecek Vergi ve Diğer Yükümlülükler'
+                  hesaplar:
+                  tutarMinor: 0
+                5:
+                  kod: 'III.G'
+                  ad: 'Borç ve Gider Karşılıkları'
+                  hesaplar:
+                  tutarMinor: 0
+                6:
+                  kod: 'III.I'
+                  ad: 'Diğer Kısa Vadeli Yabancı Kaynaklar'
+                  hesaplar:
+                    0:
+                      hesap: '391'
+                      ad: 'Hesaplanan KDV'
+                      tutarMinor: 56000
+                      altlar:
+                  tutarMinor: 56000
+              tutarMinor: 310000
+            1:
+              grup: 'V'
+              ad: 'Özkaynaklar'
+              kalemler:
+                0:
+                  kod: 'V.A'
+                  ad: 'Ödenmiş Sermaye'
+                  hesaplar:
+                    0:
+                      hesap: '500'
+                      ad: 'Sermaye'
+                      tutarMinor: 15000
+                      altlar:
+                  tutarMinor: 15000
+                1:
+                  kod: 'V.B'
+                  ad: 'Sermaye Yedekleri'
+                  hesaplar:
+                  tutarMinor: 0
+                2:
+                  kod: 'V.C'
+                  ad: 'Kâr Yedekleri'
+                  hesaplar:
+                  tutarMinor: 0
+                3:
+                  kod: 'V.D'
+                  ad: 'Geçmiş Yıllar Kârları'
+                  hesaplar:
+                  tutarMinor: 0
+                4:
+                  kod: 'V.E'
+                  ad: 'Geçmiş Yıllar Zararları (−)'
+                  hesaplar:
+                  tutarMinor: 0
+                5:
+                  kod: 'V.F'
+                  ad: 'Dönem Net Kârı (Zararı)'
+                  hesaplar:
+                    0:
+                      hesap: '590'
+                      ad: 'Dönem Net Kârı'
+                      tutarMinor: 80000
+                      altlar:
+                    1:
+                      hesap: ''
+                      hesaplanmis: true
+                      ad: 'Dönem Net Kârı (Zararı)'
+                      tutarMinor: 60539
+                      tahmini: true
+                      altlar:
+                  tutarMinor: 140539
+                6:
+                  kod: 'V.GY'
+                  ad: 'Geçmiş Yıllar Kârları (Zararları) — Kapanmamış'
+                  hesaplanmis: true
+                  hesaplar:
+                  tutarMinor: 0
+                7:
+                  kod: 'V.G'
+                  ad: 'Eşleştirilecek Açılış Bakiyeleri (Geçici)'
+                  hesaplar:
+                    0:
+                      hesap: '519'
+                      ad: 'Eşleştirilecek Açılış Bakiyeleri'
+                      tutarMinor: 300000
+                      altlar:
+                  tutarMinor: 300000
+              tutarMinor: 455539
+          tutarMinor: 765539
+        hesaplanmis:
+          donemNetKari:
+            yil: 2026
+            from: '2026-01-01'
+            to: '2026-03-31'
+            tutarMinor: 60539
+            tahmini: true
+          gecmisYillar:
+        toplamlar:
+          aktifMinor: 858872
+          pasifMinor: 765539
+          farkMinor: 93333
+        fark:
+          ad: 'Aktif ile Pasif Arasındaki Fark'
+          tutarMinor: 93333
+        accounts:
+          0:
+            hesap: '100'
+            ad: 'Kasa (Nakit)'
+            defterMinor: 170000
+            bilancoMinor: 170000
+            dagilim:
+              0:
+                kalem: 'I.A'
+                hesap: '100'
+                minor: 170000
+          1:
+            hesap: '102'
+            ad: 'Bankalar (Havale / EFT)'
+            defterMinor: 300000
+            bilancoMinor: 300000
+            dagilim:
+              0:
+                kalem: 'I.A'
+                hesap: '102'
+                minor: 300000
+          2:
+            hesap: '120'
+            ad: 'Alıcılar (Müşteri Carileri)'
+            defterMinor: 246000
+            bilancoMinor: 246000
+            dagilim:
+              0:
+                kalem: 'I.C'
+                hesap: '120'
+                minor: 286000
+              1:
+                kalem: 'III.D'
+                hesap: '340'
+                minor: -40000
+          3:
+            hesap: '153'
+            ad: 'Ticari Mallar (Stok Alımları)'
+            defterMinor: 226000
+            bilancoMinor: 64872
+            dagilim:
+              0:
+                kalem: 'I.E'
+                hesap: '153'
+                minor: 64872
+          4:
+            hesap: '191'
+            ad: 'İndirilecek KDV'
+            defterMinor: 38000
+            bilancoMinor: 38000
+            dagilim:
+              0:
+                kalem: 'I.H'
+                hesap: '191'
+                minor: 38000
+          5:
+            hesap: '320'
+            ad: 'Satıcılar (Tedarikçi Carileri)'
+            defterMinor: -214000
+            bilancoMinor: -214000
+            dagilim:
+              0:
+                kalem: 'III.B'
+                hesap: '320'
+                minor: -214000
+          6:
+            hesap: '391'
+            ad: 'Hesaplanan KDV'
+            defterMinor: -56000
+            bilancoMinor: -56000
+            dagilim:
+              0:
+                kalem: 'III.I'
+                hesap: '391'
+                minor: -56000
+          7:
+            hesap: '500'
+            ad: 'Sermaye'
+            defterMinor: -15000
+            bilancoMinor: -15000
+            dagilim:
+              0:
+                kalem: 'V.A'
+                hesap: '500'
+                minor: -15000
+          8:
+            hesap: '519'
+            ad: 'Eşleştirilecek Açılış Bakiyeleri'
+            defterMinor: -300000
+            bilancoMinor: -300000
+            dagilim:
+              0:
+                kalem: 'V.G'
+                hesap: '519'
+                minor: -300000
+          9:
+            hesap: '590'
+            ad: 'Dönem Net Kârı'
+            defterMinor: -80000
+            bilancoMinor: -80000
+            dagilim:
+              0:
+                kalem: 'V.F'
+                hesap: '590'
+                minor: -80000
+        smm:
+          kesin: false
+          dssMinor: 64872
+          defter153Minor: 226000
+          closedYear: 2025
+        kesinDegil:
+          0:
+            kod: 'tamamlanmamis-acilis'
+            baslik: 'Tamamlanmamış Açılış'
+            aciklama: 'Eşleştirilecek Açılış Bakiyeleri (519) sıfır değil; açılış bakiyeleri öz sermayeye dağıtılmadı.'
+          1:
+            kod: 'smm-tahmini'
+            baslik: 'Satışların Maliyeti Tahminidir'
+            aciklama: 'Dönem sonu stok değerlemesi yapılmadı; satışların maliyeti dönemsel ağırlıklı ortalama alış fiyatıyla tahmin edildi.'
+          2:
+            kod: 'aktif-pasif-farki'
+            baslik: 'Aktif ile Pasif Eşit Değil'
+            aciklama: 'Aktif toplamı pasif toplamından 933,33 TL farklı; fark ayrı satırda gösterildi (denkleştirme kaydı yapılmaz).'
+          3:
+            kod: 'bilgi-amacli'
+            baslik: 'Bilgi Amaçlı'
+            aciklama: 'Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır.'
+        footnotes:
+          0:
+            kod: 'yasal-degil'
+            metin: 'Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir.'
+          1:
+            kod: 'donem-sonu'
+            metin: 'Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz.'
+          2:
+            kod: 'kasa-banka-gider'
+            metin: "Sınıflandırılmamış giderler (0,00 TL: Kasa ve Banka 'Diğer Gider' çıkışları, nedeni seçilmemiş ya da 'Diğer' olan Alacak Yaz kayıtları, türü belli olmayan gider faturaları) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir."
+            tutarMinor: 0
+          3:
+            kod: 'kredi-vade'
+            metin: "Krediler vadeye bakılmaksızın Kısa Vadeli Mali Borçlar'da."
+          4:
+            kod: 'siniflandirilmamis'
+            metin: 'Faturasız / sınıflandırılmamış gelir 500,00 TL, gider 0,00 TL (.90 alt hesaplar).'
+            gelirMinor: 50000
+            giderMinor: 0
+        warnings:
+      actual:
+        date: '2026-03-31'
+        year: 2026
+        bookType: 'unset'
+        bilgiAmacli: true
+        entryCount: 15
+        aktif:
+          gruplar:
+            0:
+              grup: 'I'
+              ad: 'Dönen Varlıklar'
+              kalemler:
+                0:
+                  kod: 'I.A'
+                  ad: 'Hazır Değerler'
+                  hesaplar:
+                    0:
+                      hesap: '100'
+                      ad: 'Kasa (Nakit)'
+                      tutarMinor: 170000
+                      altlar:
+                    1:
+                      hesap: '102'
+                      ad: 'Bankalar (Havale / EFT)'
+                      tutarMinor: 300000
+                      altlar:
+                        0:
+                          hesap: '102.01'
+                          ad: ''
+                          tutarMinor: 300000
+                  tutarMinor: 470000
+                1:
+                  kod: 'I.C'
+                  ad: 'Ticari Alacaklar'
+                  hesaplar:
+                    0:
+                      hesap: '120'
+                      ad: 'Alıcılar (Müşteri Carileri)'
+                      tutarMinor: 286000
+                      altlar:
+                      cariSayisi: 1
+                  tutarMinor: 286000
+                2:
+                  kod: 'I.D'
+                  ad: 'Diğer Alacaklar'
+                  hesaplar:
+                  tutarMinor: 0
+                3:
+                  kod: 'I.E'
+                  ad: 'Stoklar'
+                  hesaplar:
+                    0:
+                      hesap: '153'
+                      ad: 'Ticari Mallar (Tahmini Değerleme)'
+                      tutarMinor: 64872
+                      tahmini: true
+                      altlar:
+                  tutarMinor: 64872
+                4:
+                  kod: 'I.H'
+                  ad: 'Diğer Dönen Varlıklar'
+                  hesaplar:
+                    0:
+                      hesap: '191'
+                      ad: 'İndirilecek KDV'
+                      tutarMinor: 38000
+                      altlar:
+                  tutarMinor: 38000
+              tutarMinor: 858872
+            1:
+              grup: 'II'
+              ad: 'Duran Varlıklar'
+              kalemler:
+                0:
+                  kod: 'II.D'
+                  ad: 'Maddi Duran Varlıklar'
+                  hesaplar:
+                  tutarMinor: 0
+              tutarMinor: 0
+          tutarMinor: 858872
+        pasif:
+          gruplar:
+            0:
+              grup: 'III'
+              ad: 'Kısa Vadeli Yabancı Kaynaklar'
+              kalemler:
+                0:
+                  kod: 'III.A'
+                  ad: 'Mali Borçlar'
+                  hesaplar:
+                  tutarMinor: 0
+                1:
+                  kod: 'III.B'
+                  ad: 'Ticari Borçlar'
+                  hesaplar:
+                    0:
+                      hesap: '320'
+                      ad: 'Satıcılar (Tedarikçi Carileri)'
+                      tutarMinor: 214000
+                      altlar:
+                      cariSayisi: 1
+                  tutarMinor: 214000
+                2:
+                  kod: 'III.C'
+                  ad: 'Diğer Borçlar'
+                  hesaplar:
+                  tutarMinor: 0
+                3:
+                  kod: 'III.D'
+                  ad: 'Alınan Avanslar'
+                  hesaplar:
+                    0:
+                      hesap: '340'
+                      ad: 'Alınan Sipariş Avansları'
+                      tutarMinor: 40000
+                      altlar:
+                      kaynaklar:
+                        0:
+                          hesap: '120'
+                          ad: 'Alıcılar (Müşteri Carileri)'
+                          adet: 1
+                          tutarMinor: 40000
+                      cariSayisi: 1
+                  tutarMinor: 40000
+                4:
+                  kod: 'III.F'
+                  ad: 'Ödenecek Vergi ve Diğer Yükümlülükler'
+                  hesaplar:
+                  tutarMinor: 0
+                5:
+                  kod: 'III.G'
+                  ad: 'Borç ve Gider Karşılıkları'
+                  hesaplar:
+                  tutarMinor: 0
+                6:
+                  kod: 'III.I'
+                  ad: 'Diğer Kısa Vadeli Yabancı Kaynaklar'
+                  hesaplar:
+                    0:
+                      hesap: '391'
+                      ad: 'Hesaplanan KDV'
+                      tutarMinor: 56000
+                      altlar:
+                  tutarMinor: 56000
+              tutarMinor: 310000
+            1:
+              grup: 'V'
+              ad: 'Özkaynaklar'
+              kalemler:
+                0:
+                  kod: 'V.A'
+                  ad: 'Ödenmiş Sermaye'
+                  hesaplar:
+                    0:
+                      hesap: '500'
+                      ad: 'Sermaye'
+                      tutarMinor: 15000
+                      altlar:
+                  tutarMinor: 15000
+                1:
+                  kod: 'V.B'
+                  ad: 'Sermaye Yedekleri'
+                  hesaplar:
+                  tutarMinor: 0
+                2:
+                  kod: 'V.C'
+                  ad: 'Kâr Yedekleri'
+                  hesaplar:
+                  tutarMinor: 0
+                3:
+                  kod: 'V.D'
+                  ad: 'Geçmiş Yıllar Kârları'
+                  hesaplar:
+                    0:
+                      hesap: '590'
+                      yil: 2025
+                      ad: 'Önceki Yıl Kârı — Dağıtılmamış (2025)'
+                      tutarMinor: 80000
+                      altlar:
+                  tutarMinor: 80000
+                4:
+                  kod: 'V.E'
+                  ad: 'Geçmiş Yıllar Zararları (−)'
+                  hesaplar:
+                  tutarMinor: 0
+                5:
+                  kod: 'V.F'
+                  ad: 'Dönem Net Kârı (Zararı)'
+                  hesaplar:
+                    0:
+                      hesap: ''
+                      hesaplanmis: true
+                      ad: 'Dönem Net Kârı (Zararı)'
+                      tutarMinor: 60539
+                      tahmini: true
+                      altlar:
+                  tutarMinor: 60539
+                6:
+                  kod: 'V.GY'
+                  ad: 'Geçmiş Yıllar Kârları (Zararları) — Kapanmamış'
+                  hesaplanmis: true
+                  hesaplar:
+                  tutarMinor: 0
+                7:
+                  kod: 'V.G'
+                  ad: 'Eşleştirilecek Açılış Bakiyeleri (Geçici)'
+                  hesaplar:
+                    0:
+                      hesap: '519'
+                      ad: 'Eşleştirilecek Açılış Bakiyeleri'
+                      tutarMinor: 300000
+                      altlar:
+                  tutarMinor: 300000
+              tutarMinor: 455539
+          tutarMinor: 765539
+        hesaplanmis:
+          donemNetKari:
+            yil: 2026
+            from: '2026-01-01'
+            to: '2026-03-31'
+            tutarMinor: 60539
+            tahmini: true
+          gecmisYillar:
+        toplamlar:
+          aktifMinor: 858872
+          pasifMinor: 765539
+          farkMinor: 93333
+        fark:
+          ad: 'Aktif ile Pasif Arasındaki Fark'
+          tutarMinor: 93333
+        accounts:
+          0:
+            hesap: '100'
+            ad: 'Kasa (Nakit)'
+            defterMinor: 170000
+            bilancoMinor: 170000
+            dagilim:
+              0:
+                kalem: 'I.A'
+                hesap: '100'
+                minor: 170000
+          1:
+            hesap: '102'
+            ad: 'Bankalar (Havale / EFT)'
+            defterMinor: 300000
+            bilancoMinor: 300000
+            dagilim:
+              0:
+                kalem: 'I.A'
+                hesap: '102'
+                minor: 300000
+          2:
+            hesap: '120'
+            ad: 'Alıcılar (Müşteri Carileri)'
+            defterMinor: 246000
+            bilancoMinor: 246000
+            dagilim:
+              0:
+                kalem: 'I.C'
+                hesap: '120'
+                minor: 286000
+              1:
+                kalem: 'III.D'
+                hesap: '340'
+                minor: -40000
+          3:
+            hesap: '153'
+            ad: 'Ticari Mallar (Stok Alımları)'
+            defterMinor: 226000
+            bilancoMinor: 64872
+            dagilim:
+              0:
+                kalem: 'I.E'
+                hesap: '153'
+                minor: 64872
+          4:
+            hesap: '191'
+            ad: 'İndirilecek KDV'
+            defterMinor: 38000
+            bilancoMinor: 38000
+            dagilim:
+              0:
+                kalem: 'I.H'
+                hesap: '191'
+                minor: 38000
+          5:
+            hesap: '320'
+            ad: 'Satıcılar (Tedarikçi Carileri)'
+            defterMinor: -214000
+            bilancoMinor: -214000
+            dagilim:
+              0:
+                kalem: 'III.B'
+                hesap: '320'
+                minor: -214000
+          6:
+            hesap: '391'
+            ad: 'Hesaplanan KDV'
+            defterMinor: -56000
+            bilancoMinor: -56000
+            dagilim:
+              0:
+                kalem: 'III.I'
+                hesap: '391'
+                minor: -56000
+          7:
+            hesap: '500'
+            ad: 'Sermaye'
+            defterMinor: -15000
+            bilancoMinor: -15000
+            dagilim:
+              0:
+                kalem: 'V.A'
+                hesap: '500'
+                minor: -15000
+          8:
+            hesap: '519'
+            ad: 'Eşleştirilecek Açılış Bakiyeleri'
+            defterMinor: -300000
+            bilancoMinor: -300000
+            dagilim:
+              0:
+                kalem: 'V.G'
+                hesap: '519'
+                minor: -300000
+          9:
+            hesap: '590'
+            ad: 'Dönem Net Kârı'
+            defterMinor: -80000
+            bilancoMinor: -80000
+            dagilim:
+              0:
+                kalem: 'V.D'
+                hesap: '590'
+                minor: -80000
+        smm:
+          kesin: false
+          dssMinor: 64872
+          defter153Minor: 226000
+          closedYear: 2025
+        kesinDegil:
+          0:
+            kod: 'tamamlanmamis-acilis'
+            baslik: 'Tamamlanmamış Açılış'
+            aciklama: 'Eşleştirilecek Açılış Bakiyeleri (519) sıfır değil; açılış bakiyeleri öz sermayeye dağıtılmadı.'
+          1:
+            kod: 'smm-tahmini'
+            baslik: 'Satışların Maliyeti Tahminidir'
+            aciklama: 'Dönem sonu stok değerlemesi yapılmadı; satışların maliyeti dönemsel ağırlıklı ortalama alış fiyatıyla tahmin edildi.'
+          2:
+            kod: 'aktif-pasif-farki'
+            baslik: 'Aktif ile Pasif Eşit Değil'
+            aciklama: 'Aktif toplamı pasif toplamından 933,33 TL farklı; fark ayrı satırda gösterildi (denkleştirme kaydı yapılmaz).'
+          3:
+            kod: 'bilgi-amacli'
+            baslik: 'Bilgi Amaçlı'
+            aciklama: 'Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır.'
+        footnotes:
+          0:
+            kod: 'yasal-degil'
+            metin: 'Bu tablolar DestekOfis kayıtlarından üretilmiştir; yasal defter (e-Defter) ve beyannameye esas mali tablo, KÜMİ FRS / BOBİ FRS finansal tablosu değildir.'
+          1:
+            kod: 'donem-sonu'
+            metin: 'Amortisman, reeskont, gider / gelir tahakkuku, kur değerlemesi ve dönem kârı vergi karşılığı programda yapılmaz.'
+          2:
+            kod: 'kasa-banka-gider'
+            metin: "Sınıflandırılmamış giderler (0,00 TL: Kasa ve Banka 'Diğer Gider' çıkışları, nedeni seçilmemiş ya da 'Diğer' olan Alacak Yaz kayıtları, türü belli olmayan gider faturaları) Genel Yönetim Giderleri'ne yazılmıştır; içinde demirbaş, ortak / sahip çekişi, müvekkil masraf avansı ya da borç ödemesi bulunabilir."
+            tutarMinor: 0
+          3:
+            kod: 'kredi-vade'
+            metin: "Krediler vadeye bakılmaksızın Kısa Vadeli Mali Borçlar'da."
+          4:
+            kod: 'siniflandirilmamis'
+            metin: 'Faturasız / sınıflandırılmamış gelir 500,00 TL, gider 0,00 TL (.90 alt hesaplar).'
+            gelirMinor: 50000
+            giderMinor: 0
+        warnings:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-a719392e8b4cb7732/test/c6h-esdegerlik.test.mjs:177:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 16 - Ç6-HESAP tur 3 — B-g (b): donmuş toplamlarla okuma ↔ eski okuma BİREBİR (Bilanço, Gelir Tablosu; kilitli / kilitsiz, kapanış fişi, kural farkı)
+  ---
+  duration_ms: 2889.440458
+  type: 'suite'
+  location: '/home/user/ofis---y-netimi/.claude/worktrees/agent-a719392e8b4cb7732/test/c6h-esdegerlik.test.mjs:55:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: Ç6-HESAP tur 3 — B-g (b) saf işlevler: donmuş toplam ↔ madde madde (elle maddeler; sınıf, sıra, dengesiz madde)
+    # Subtest: kapsam 2025-06-01: Bilanço (her t) ve Gelir Tablosu (her dönem) — donmuş toplam + kuyruk = madde madde
+    ok 1 - kapsam 2025-06-01: Bilanço (her t) ve Gelir Tablosu (her dönem) — donmuş toplam + kuyruk = madde madde
+      ---
+      duration_ms: 6.960933
+      type: 'test'
+      ...
+    # Subtest: kapsam 2025-12-31: Bilanço (her t) ve Gelir Tablosu (her dönem) — donmuş toplam + kuyruk = madde madde
+    ok 2 - kapsam 2025-12-31: Bilanço (her t) ve Gelir Tablosu (her dönem) — donmuş toplam + kuyruk = madde madde
+      ---
+      duration_ms: 3.466843
+      type: 'test'
+      ...
+    # Subtest: kapsam 2026-03-31: Bilanço (her t) ve Gelir Tablosu (her dönem) — donmuş toplam + kuyruk = madde madde
+    ok 3 - kapsam 2026-03-31: Bilanço (her t) ve Gelir Tablosu (her dönem) — donmuş toplam + kuyruk = madde madde
+      ---
+      duration_ms: 4.521332
+      type: 'test'
+      ...
+    # Subtest: ön koşul: elle maddelerde ayrıntı sırası ilk görünüş sırası (197, 196 ve 695, 690 — sıralı değil), dengesiz madde sayılır
+    ok 4 - ön koşul: elle maddelerde ayrıntı sırası ilk görünüş sırası (197, 196 ve 695, 690 — sıralı değil), dengesiz madde sayılır
+      ---
+      duration_ms: 1.54198
+      type: 'test'
+      ...
+    1..4
+ok 17 - Ç6-HESAP tur 3 — B-g (b) saf işlevler: donmuş toplam ↔ madde madde (elle maddeler; sınıf, sıra, dengesiz madde)
+  ---
+  duration_ms: 17.652921
+  type: 'suite'
+  ...
+# (node:17472) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Ç6-HESAP Gelir Tablosu — sınıflama hesap önekinden, planla tutarlı
+    # Subtest: planda gelir tablosu kalemi olan her hesap önek sınıflamasıyla AYNI kaleme ve satıra düşer
+    ok 1 - planda gelir tablosu kalemi olan her hesap önek sınıflamasıyla AYNI kaleme ve satıra düşer
+      ---
+      duration_ms: 5.938805
+      type: 'test'
+      ...
+    # Subtest: planda olmayan önekler: 601 A, 611 B, 661 H, 679 I; 690 / 692 / 650 sınıflanamaz; 1–5 sınıfı gelir tablosu dışı; alt hesap ana önekle
+    ok 2 - planda olmayan önekler: 601 A, 611 B, 661 H, 679 I; 690 / 692 / 650 sınıflanamaz; 1–5 sınıfı gelir tablosu dışı; alt hesap ana önekle
+      ---
+      duration_ms: 0.245872
+      type: 'test'
+      ...
+    1..2
+ok 18 - Ç6-HESAP Gelir Tablosu — sınıflama hesap önekinden, planla tutarlı
+  ---
+  duration_ms: 7.015204
+  type: 'suite'
+  ...
+# Subtest: Ç6-HESAP Gelir Tablosu — elle hesaplanmış örnek (Q1, Q2, yıl, aylar)
+    # Subtest: Q1: kalemler, 7/A yansıtma, .90 alt satırlar, ara toplamlar, tahmini satışların maliyeti
+    ok 1 - Q1: kalemler, 7/A yansıtma, .90 alt satırlar, ara toplamlar, tahmini satışların maliyeti
+      ---
+      duration_ms: 12.07001
+      type: 'test'
+      ...
+    # Subtest: Q2: 780 → 660 Finansman Giderleri; satışların maliyeti T(30.06) − T(31.03) = 0; kapanış sınıfı maddesi hiçbir dönemde yok
+    ok 2 - Q2: 780 → 660 Finansman Giderleri; satışların maliyeti T(30.06) − T(31.03) = 0; kapanış sınıfı maddesi hiçbir dönemde yok
+      ---
+      duration_ms: 0.793495
+      type: 'test'
+      ...
+    # Subtest: aylar toplamı = çeyrek = yıl (her kalem, satışların maliyeti dahil — EK-1 M6)
+    ok 3 - aylar toplamı = çeyrek = yıl (her kalem, satışların maliyeti dahil — EK-1 M6)
+      ---
+      duration_ms: 1.690525
+      type: 'test'
+      ...
+    # Subtest: dönem sınırı: 31.03 maddesi Q1'de, 01.04 maddesi Q2'de (bir gün kaydırma yakalanır)
+    ok 4 - dönem sınırı: 31.03 maddesi Q1'de, 01.04 maddesi Q2'de (bir gün kaydırma yakalanır)
+      ---
+      duration_ms: 0.321687
+      type: 'test'
+      ...
+    # Subtest: boş dönem: bütün kalemler 0, Kesin Değil yok (stok etkilenmedi), dipnotlar var
+    ok 5 - boş dönem: bütün kalemler 0, Kesin Değil yok (stok etkilenmedi), dipnotlar var
+      ---
+      duration_ms: 0.338404
+      type: 'test'
+      ...
+    # Subtest: tek kayıt: yalnız bir satış faturası
+    ok 6 - tek kayıt: yalnız bir satış faturası
+      ---
+      duration_ms: 0.240782
+      type: 'test'
+      ...
+    1..6
+ok 19 - Ç6-HESAP Gelir Tablosu — elle hesaplanmış örnek (Q1, Q2, yıl, aylar)
+  ---
+  duration_ms: 15.799012
+  type: 'suite'
+  ...
+# Subtest: Ç6-HESAP Gelir Tablosu — Kesin Değil, dipnotlar, hata
+    # Subtest: dengesiz madde, sınıflandırılmamış hesap (690 olağan maddede), Kural Değişikliği Farkı (yıl satırı), Bilgi Amaçlı — TEK toplayıcı sırası
+    ok 1 - dengesiz madde, sınıflandırılmamış hesap (690 olağan maddede), Kural Değişikliği Farkı (yıl satırı), Bilgi Amaçlı — TEK toplayıcı sırası
+      ---
+      duration_ms: 0.644389
+      type: 'test'
+      ...
+    # Subtest: eksi stok (KG-9) Kesin Değil nedeni
+    ok 2 - eksi stok (KG-9) Kesin Değil nedeni
+      ---
+      duration_ms: 0.314906
+      type: 'test'
+      ...
+    # Subtest: yılda 621 hareketi (N-01 yazılmış) varsa o yıl kesin: tahmin eklenmez, defterdeki 621 D kaleminde
+    ok 3 - yılda 621 hareketi (N-01 yazılmış) varsa o yıl kesin: tahmin eklenmez, defterdeki 621 D kaleminde
+      ---
+      duration_ms: 0.258327
+      type: 'test'
+      ...
+    # Subtest: dipnot 3 (770.90 tutarı) ve dipnot 6 (.90 gelir / gider)
+    ok 4 - dipnot 3 (770.90 tutarı) ve dipnot 6 (.90 gelir / gider)
+      ---
+      duration_ms: 0.387889
+      type: 'test'
+      ...
+    # Subtest: çapraz yıl ve geçersiz aralık 400 (kodlanmadı — tasarım §10 S-b)
+    ok 5 - çapraz yıl ve geçersiz aralık 400 (kodlanmadı — tasarım §10 S-b)
+      ---
+      duration_ms: 0.400759
+      type: 'test'
+      ...
+    # Subtest: dönemin Kural Değişikliği Farkı: donmuş ↔ güncel yıl × hesap toplamı (6 / 7 ve 153); fiş maddesi ve dönem dışı karşılaştırılmaz
+    ok 6 - dönemin Kural Değişikliği Farkı: donmuş ↔ güncel yıl × hesap toplamı (6 / 7 ve 153); fiş maddesi ve dönem dışı karşılaştırılmaz
+      ---
+      duration_ms: 0.513224
+      type: 'test'
+      ...
+    # Subtest: toplayıcı: verilmeyen bulgu neden yazmaz; Bilanço nedenleri aynı işlevden (tur 2)
+    ok 7 - toplayıcı: verilmeyen bulgu neden yazmaz; Bilanço nedenleri aynı işlevden (tur 2)
+      ---
+      duration_ms: 0.142339
+      type: 'test'
+      ...
+    1..7
+ok 20 - Ç6-HESAP Gelir Tablosu — Kesin Değil, dipnotlar, hata
+  ---
+  duration_ms: 2.9348
+  type: 'suite'
+  ...
+# (node:17479) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: S209 = B — alış iadesi alışlardan değerliyse birim maliyet 0'a kırpılır + Kesin Değil (kırpılan tutar görünür)
+    # Subtest: değerleme: ürün değeri 0 (−50,00 değil), kırpılan −50,00 ürün ayrıntısında ve toplu listede
+    ok 1 - değerleme: ürün değeri 0 (−50,00 değil), kırpılan −50,00 ürün ayrıntısında ve toplu listede
+      ---
+      duration_ms: 1.652538
+      type: 'test'
+      ...
+    # Subtest: Gelir Tablosu: satışların maliyeti T = −50,00 − 0 = −50,00; Kesin Değil 'Eksi Birim Maliyet' + ayrıntı
+    ok 2 - Gelir Tablosu: satışların maliyeti T = −50,00 − 0 = −50,00; Kesin Değil 'Eksi Birim Maliyet' + ayrıntı
+      ---
+      duration_ms: 1.872783
+      type: 'test'
+      ...
+    # Subtest: Bilanço aynı değerlemeyi okur: 153 = 0, aynı neden; Aktif = Pasif
+    ok 3 - Bilanço aynı değerlemeyi okur: 153 = 0, aynı neden; Aktif = Pasif
+      ---
+      duration_ms: 3.024506
+      type: 'test'
+      ...
+    1..3
+ok 21 - S209 = B — alış iadesi alışlardan değerliyse birim maliyet 0'a kırpılır + Kesin Değil (kırpılan tutar görünür)
+  ---
+  duration_ms: 7.401625
+  type: 'suite'
+  ...
+# (node:17486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.0 Ç6-HESAP tur 5 — KALAN'ın kapsam okuması tek çağrıda: yanıtlar tur 4 ile BAYT BAYT aynı (13 kilitli fikstür)
+    # Subtest: bos: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 1 - bos: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 640.558593
+      type: 'test'
+      ...
+# (node:17486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: satis-fatura: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 2 - satis-fatura: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 1294.216419
+      type: 'test'
+      ...
+# (node:17486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: alis-fatura: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 3 - alis-fatura: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 615.96845
+      type: 'test'
+      ...
+# (node:17486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kasa: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 4 - kasa: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 1187.09154
+      type: 'test'
+      ...
+# (node:17486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: banka: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 5 - banka: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 1127.64711
+      type: 'test'
+      ...
+# (node:17486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: pos: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 6 - pos: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 1126.274658
+      type: 'test'
+      ...
+# (node:17486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: cek-senet: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 7 - cek-senet: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 1229.866775
+      type: 'test'
+      ...
+# (node:17486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: taksit: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 8 - taksit: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 1194.783578
+      type: 'test'
+      ...
+# (node:17486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: elle-borc-alacak: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 9 - elle-borc-alacak: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 1133.4002
+      type: 'test'
+      ...
+# (node:17486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: acilis: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 10 - acilis: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 646.70317
+      type: 'test'
+      ...
+# (node:17486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: stok: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 11 - stok: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 1052.689611
+      type: 'test'
+      ...
+# (node:17486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: supheli: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 12 - supheli: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 1246.987009
+      type: 'test'
+      ...
+# (node:17486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: vergi: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 13 - vergi: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 725.696812
+      type: 'test'
+      ...
+# (node:17486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kasa: fişten sonra kilit 31.12.2025'e geri çekilir (KALAN ≠ 0) — yeni = tur 4
+    ok 14 - kasa: fişten sonra kilit 31.12.2025'e geri çekilir (KALAN ≠ 0) — yeni = tur 4
+      ---
+      duration_ms: 1245.080305
+      type: 'test'
+      ...
+# (node:17486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17486) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: taksit: fiş ters kaydedilir (20.10.2026) — fiş ile ters kayıt arası ve sonrası yeni = tur 4
+    ok 15 - taksit: fiş ters kaydedilir (20.10.2026) — fiş ile ters kayıt arası ve sonrası yeni = tur 4
+      ---
+      duration_ms: 976.036622
+      type: 'test'
+      ...
+    # Subtest: sınama boş geçmedi: fiş en az dört sınıfta yazıldı, KALAN yolu koştu
+    ok 16 - sınama boş geçmedi: fiş en az dört sınıfta yazıldı, KALAN yolu koştu
+      ---
+      duration_ms: 0.313111
+      type: 'test'
+      ...
+    # fiş yazılan sınıf 9 · KALAN yolunun koştuğu okuma 126
+    1..16
+ok 22 - 2.5.0 Ç6-HESAP tur 5 — KALAN'ın kapsam okuması tek çağrıda: yanıtlar tur 4 ile BAYT BAYT aynı (13 kilitli fikstür)
+  ---
+  duration_ms: 15446.079045
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 Ç6-HESAP tur 5 — frozenSums ruleThrough sınırları
+    # Subtest: ruleThrough < through reddedilir; kapsam yokken outside boş
+    ok 1 - ruleThrough < through reddedilir; kapsam yokken outside boş
+      ---
+      duration_ms: 0.51012
+      type: 'test'
+      ...
+    1..1
+ok 23 - 2.5.0 Ç6-HESAP tur 5 — frozenSums ruleThrough sınırları
+  ---
+  duration_ms: 0.577565
+  type: 'suite'
+  ...
+# (node:17630) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Ç6-HESAP okuma ucu — API'den girilen veri, iş parçacığı, yetki, kilit, iki şirket
+    # Subtest: Gelir Tablosu [01.01, 30.09] elle hesaplanan sayılarla; tahmini satışların maliyeti 1.242,00
+    ok 1 - Gelir Tablosu [01.01, 30.09] elle hesaplanan sayılarla; tahmini satışların maliyeti 1.242,00
+      ---
+      duration_ms: 279.895821
+      type: 'test'
+      ...
+    # Subtest: iç tutarlılık: kalemlerin defter tutarları Hesap Planı Mizanı'nın 6 / 7 hareketleriyle birebir (yıl, çeyrek, ay, boş ay)
+    ok 2 - iç tutarlılık: kalemlerin defter tutarları Hesap Planı Mizanı'nın 6 / 7 hareketleriyle birebir (yıl, çeyrek, ay, boş ay)
+      ---
+      duration_ms: 1313.252892
+      type: 'test'
+      ...
+    # Subtest: iş parçacığı ↔ iş parçacığısız sonuç birebir; değerleme ucu; önbellek veri değişince düşer
+    ok 3 - iş parçacığı ↔ iş parçacığısız sonuç birebir; değerleme ucu; önbellek veri değişince düşer
+      ---
+      duration_ms: 477.915718
+      type: 'test'
+      ...
+    # Subtest: varsayılan dönem Bu Yıl; çapraz yıl 400 gelir-tablosu-tek-yil; geçersiz tarih 400
+    ok 4 - varsayılan dönem Bu Yıl; çapraz yıl 400 gelir-tablosu-tek-yil; geçersiz tarih 400
+      ---
+      duration_ms: 955.525238
+      type: 'test'
+      ...
+    # Subtest: yetki: Muhasebe görür; Personel ve Avukat 403 (Ana Defter raporlarıyla aynı)
+    ok 5 - yetki: Muhasebe görür; Personel ve Avukat 403 (Ana Defter raporlarıyla aynı)
+      ---
+      duration_ms: 579.57426
+      type: 'test'
+      ...
+# (node:17630) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17630) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kilitli dönem DONMUŞ defterden, açık dönem canlı türetmeden; kural farkı Kesin Değil nedeni
+    ok 6 - kilitli dönem DONMUŞ defterden, açık dönem canlı türetmeden; kural farkı Kesin Değil nedeni
+      ---
+      duration_ms: 871.943007
+      type: 'test'
+      ...
+    # Subtest: iki şirket: ikinci şirketin Gelir Tablosu boş, birinci şirketinkini görmez; geri dönünce sayılar aynı
+    ok 7 - iki şirket: ikinci şirketin Gelir Tablosu boş, birinci şirketinkini görmez; geri dönünce sayılar aynı
+      ---
+      duration_ms: 1011.465258
+      type: 'test'
+      ...
+    1..7
+ok 24 - Ç6-HESAP okuma ucu — API'den girilen veri, iş parçacığı, yetki, kilit, iki şirket
+  ---
+  duration_ms: 6426.006738
+  type: 'suite'
+  ...
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# sınıf testi: 13 sınıf × 2 kip; 78 fark; yazılı olmayan 0, değeri değişen 0, kapanmış ama listede duran 0
+#   karar başına: K1 (KG-1 A, M-01…M-07, S47; 30.10 açılış düzeni) 18 · KG-11 A (YÜKSEK-1) 12 · çekirdek §13 + kitap §5.1 (dönemsel ağırlıklı ortalama) 12 · K1 (KG-1 A, M-01…M-07, S47; 30.10 açılış düzeni) + KG-16 A 6 · KG-11 A (YÜKSEK-1) + S-06 12 · BANKA-MODULU-PLAN §3.11b (12.10.2026) 4 · KG-8 / F-08 (Ç7b — iade KDV'si: satıştan iade KDV'si 191, alıştan iade KDV'si 391; BAŞ MİMAR KARARI 05.11 Ç7b, kural kitabı P2) 8 · KG-2 A (Ç7b — taksit kartı 'Yeni Borç' H-03: 602 → 600.90 Belgesiz Satışlar) 6
+# Subtest: 2.5.0 Ç6-HESAP — v2.4.9 GERÇEK verisinde sınıf sınıf (kilitsiz / kilitli) Gelir Tablosu, Bilanço, değerleme ↔ v2.4.9'un kendi sayıları (her fark karar numarasıyla)
+    # Subtest: fikstür bugünkü kodla: bütün farklar beklenen-farklar.json'da, değerleri aynı; listede kapanmış fark yok; her sınıfta Aktif = Pasif
+    ok 1 - fikstür bugünkü kodla: bütün farklar beklenen-farklar.json'da, değerleri aynı; listede kapanmış fark yok; her sınıfta Aktif = Pasif
+      ---
+      duration_ms: 64361.643806
+      type: 'test'
+      ...
+    1..1
+ok 25 - 2.5.0 Ç6-HESAP — v2.4.9 GERÇEK verisinde sınıf sınıf (kilitsiz / kilitli) Gelir Tablosu, Bilanço, değerleme ↔ v2.4.9'un kendi sayıları (her fark karar numarasıyla)
+  ---
+  duration_ms: 64362.540979
+  type: 'suite'
+  ...
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# SINIF TABLOSU kasa: kilitsiz:gt25 AYNI · kilitsiz:gt26a AYNI · kilitsiz:gt26 AYNI · kilitsiz:gt26b AYNI · kilitsiz:bs1231 AYNI · kilitsiz:bs0630 AYNI · kilitsiz:bsNow AYNI · fissiz:gt25 AYNI · fissiz:gt26a AYNI · fissiz:gt26 AYNI · fissiz:gt26b AYNI · fissiz:bs1231 AYNI · fissiz:bs0630 AYNI · fissiz:bsNow AYNI · fis:gt25 AYNI · fis:gt26a AYNI · fis:gt26 AYNI · fis:gt26b AYNI · fis:bs1231 AYNI · fis:bs0630 AYNI · fis:bsNow AYNI · bulgu-1:gt25 AYNI · bulgu-1:gt26a AYNI · bulgu-1:gt26 FARK · bulgu-1:gt26b FARK · bulgu-1:bs1231 AYNI · bulgu-1:bs0630 AYNI · bulgu-1:bsNow AYNI
+# Subtest: 2.5.2 Ç6-ÖN — v2.5.1 ↔ güncel kod sınıf tablosu (Gelir Tablosu / Bilanço; 2.5.1'in koduyla üretilmiş veri)
+    # Subtest: kasa: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+    ok 1 - kasa: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+      ---
+      duration_ms: 17090.209204
+      type: 'test'
+      ...
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# SINIF TABLOSU pos: kilitsiz:gt25 AYNI · kilitsiz:gt26a AYNI · kilitsiz:gt26 AYNI · kilitsiz:gt26b AYNI · kilitsiz:bs1231 AYNI · kilitsiz:bs0630 AYNI · kilitsiz:bsNow AYNI · fissiz:gt25 AYNI · fissiz:gt26a AYNI · fissiz:gt26 AYNI · fissiz:gt26b AYNI · fissiz:bs1231 AYNI · fissiz:bs0630 AYNI · fissiz:bsNow AYNI · fis:gt25 AYNI · fis:gt26a AYNI · fis:gt26 AYNI · fis:gt26b AYNI · fis:bs1231 AYNI · fis:bs0630 AYNI · fis:bsNow AYNI · bulgu-1:gt25 AYNI · bulgu-1:gt26a AYNI · bulgu-1:gt26 FARK · bulgu-1:gt26b FARK · bulgu-1:bs1231 AYNI · bulgu-1:bs0630 AYNI · bulgu-1:bsNow AYNI
+    # Subtest: pos: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+    ok 2 - pos: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+      ---
+      duration_ms: 17139.00107
+      type: 'test'
+      ...
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# SINIF TABLOSU stok: kilitsiz:gt25 AYNI · kilitsiz:gt26a AYNI · kilitsiz:gt26 AYNI · kilitsiz:gt26b AYNI · kilitsiz:bs1231 AYNI · kilitsiz:bs0630 AYNI · kilitsiz:bsNow AYNI · fissiz:gt25 AYNI · fissiz:gt26a AYNI · fissiz:gt26 AYNI · fissiz:gt26b AYNI · fissiz:bs1231 AYNI · fissiz:bs0630 AYNI · fissiz:bsNow AYNI · fis:gt25 AYNI · fis:gt26a AYNI · fis:gt26 AYNI · fis:gt26b AYNI · fis:bs1231 AYNI · fis:bs0630 AYNI · fis:bsNow AYNI · bulgu-1:gt25 AYNI · bulgu-1:gt26a AYNI · bulgu-1:gt26 FARK · bulgu-1:gt26b FARK · bulgu-1:bs1231 AYNI · bulgu-1:bs0630 AYNI · bulgu-1:bsNow AYNI
+    # Subtest: stok: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+    ok 3 - stok: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+      ---
+      duration_ms: 15469.977184
+      type: 'test'
+      ...
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# SINIF TABLOSU elle-borc-alacak: kilitsiz:gt25 AYNI · kilitsiz:gt26a AYNI · kilitsiz:gt26 AYNI · kilitsiz:gt26b AYNI · kilitsiz:bs1231 AYNI · kilitsiz:bs0630 AYNI · kilitsiz:bsNow AYNI · fissiz:gt25 AYNI · fissiz:gt26a AYNI · fissiz:gt26 AYNI · fissiz:gt26b AYNI · fissiz:bs1231 AYNI · fissiz:bs0630 AYNI · fissiz:bsNow AYNI · fis:gt25 AYNI · fis:gt26a AYNI · fis:gt26 AYNI · fis:gt26b AYNI · fis:bs1231 AYNI · fis:bs0630 AYNI · fis:bsNow AYNI · bulgu-1:gt25 AYNI · bulgu-1:gt26a AYNI · bulgu-1:gt26 FARK · bulgu-1:gt26b FARK · bulgu-1:bs1231 AYNI · bulgu-1:bs0630 AYNI · bulgu-1:bsNow AYNI
+    # Subtest: elle-borc-alacak: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+    ok 4 - elle-borc-alacak: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+      ---
+      duration_ms: 14725.233122
+      type: 'test'
+      ...
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:17688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# SINIF TABLOSU satis-fatura: kilitsiz:gt25 AYNI · kilitsiz:gt26a AYNI · kilitsiz:gt26 AYNI · kilitsiz:gt26b AYNI · kilitsiz:bs1231 AYNI · kilitsiz:bs0630 AYNI · kilitsiz:bsNow AYNI · fissiz:gt25 AYNI · fissiz:gt26a AYNI · fissiz:gt26 AYNI · fissiz:gt26b AYNI · fissiz:bs1231 AYNI · fissiz:bs0630 AYNI · fissiz:bsNow AYNI · fis:gt25 AYNI · fis:gt26a AYNI · fis:gt26 AYNI · fis:gt26b AYNI · fis:bs1231 AYNI · fis:bs0630 AYNI · fis:bsNow AYNI · bulgu-1:gt25 AYNI · bulgu-1:gt26a AYNI · bulgu-1:gt26 AYNI · bulgu-1:gt26b AYNI · bulgu-1:bs1231 AYNI · bulgu-1:bs0630 AYNI · bulgu-1:bsNow AYNI
+    # Subtest: satis-fatura: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+    ok 5 - satis-fatura: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+      ---
+      duration_ms: 15640.087829
+      type: 'test'
+      ...
+    1..5
+ok 26 - 2.5.2 Ç6-ÖN — v2.5.1 ↔ güncel kod sınıf tablosu (Gelir Tablosu / Bilanço; 2.5.1'in koduyla üretilmiş veri)
+  ---
+  duration_ms: 80066.058184
+  type: 'suite'
+  ...
+# (node:18252) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 — hesap adları ve hesap seçicisi
+    # Subtest: subNamesOf: plan, evrak, atanmamış, Gelir Tablosu ve banka adları; silinmiş hesabın adı da gelir; bankasız eski dosyada düşmez
+    ok 1 - subNamesOf: plan, evrak, atanmamış, Gelir Tablosu ve banka adları; silinmiş hesabın adı da gelir; bankasız eski dosyada düşmez
+      ---
+      duration_ms: 2.127278
+      type: 'test'
+      ...
+    # Subtest: glChoices: bütün ana hesaplar kod sırasıyla, alt hesaplar altında; tutar yok; yetkisizde banka alt hesabı yalnız kodla
+    ok 2 - glChoices: bütün ana hesaplar kod sırasıyla, alt hesaplar altında; tutar yok; yetkisizde banka alt hesabı yalnız kodla
+      ---
+      duration_ms: 2.350793
+      type: 'test'
+      ...
+    # Subtest: katalog: Mali Tablolar Ana Defter'den hemen önce; Büyük Defter Yevmiye'nin ardında; agir ve presets kataloğa geçer; seçici yetkiye göre
+    ok 3 - katalog: Mali Tablolar Ana Defter'den hemen önce; Büyük Defter Yevmiye'nin ardında; agir ve presets kataloğa geçer; seçici yetkiye göre
+      ---
+      duration_ms: 101.318343
+      type: 'test'
+      ...
+    1..3
+ok 27 - 2.5.5 — hesap adları ve hesap seçicisi
+  ---
+  duration_ms: 695.383174
+  type: 'suite'
+  ...
+# (node:18264) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 mali tablolar — devredilmiş yılın sütunu arşivinden
+    # Subtest: M11: arşiv dosyası rapor hiç istenmeden yerinden alınmış → rapor 200, Önceki sütun BOŞ + cümle, Cari sütun aynı; 'Geçen Yıl' 503
+    ok 1 - M11: arşiv dosyası rapor hiç istenmeden yerinden alınmış → rapor 200, Önceki sütun BOŞ + cümle, Cari sütun aynı; 'Geçen Yıl' 503
+      ---
+      duration_ms: 470.360325
+      type: 'test'
+      ...
+    # Subtest: M8: 2027 dosyasında Gelir Tablosu 'Geçen Yıl' — iki sütun da 2026 arşivinden; ekran, PDF, Excel aynı; satırda düğme yok
+    ok 2 - M8: 2027 dosyasında Gelir Tablosu 'Geçen Yıl' — iki sütun da 2026 arşivinden; ekran, PDF, Excel aynı; satırda düğme yok
+      ---
+      duration_ms: 281.045698
+      type: 'test'
+      ...
+    # Subtest: M9: Bilanço 'Geçen Yıl Sonu' — 46.400 = 46.400, Önceki 4.800 (arşivden)
+    ok 3 - M9: Bilanço 'Geçen Yıl Sonu' — 46.400 = 46.400, Önceki 4.800 (arşivden)
+      ---
+      duration_ms: 240.967313
+      type: 'test'
+      ...
+# (node:18264) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: M10: yeni yılın sütunu bu dosyadan, Önceki Dönem arşivden (5.500; 46.400) — canlı önbelleğe arşiv sonucu girmez
+    ok 4 - M10: yeni yılın sütunu bu dosyadan, Önceki Dönem arşivden (5.500; 46.400) — canlı önbelleğe arşiv sonucu girmez
+      ---
+      duration_ms: 779.469579
+      type: 'test'
+      ...
+    # Subtest: M13: 002'nin raporu 002'nin arşivinden — 500 ve 0,00; 001'in sayıları görünmez
+    ok 5 - M13: 002'nin raporu 002'nin arşivinden — 500 ve 0,00; 001'in sayıları görünmez
+      ---
+      duration_ms: 287.300983
+      type: 'test'
+      ...
+    1..5
+ok 28 - 2.5.5 mali tablolar — devredilmiş yılın sütunu arşivinden
+  ---
+  duration_ms: 5394.211915
+  type: 'suite'
+  ...
+# (node:18347) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18347) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18347) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18347) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18347) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 tablo-2 H1 — devredilmiş dosyada geçen yılın kârı
+    # Subtest: H1-1: 31.01.2027 — Geçmiş Yıllar Kârları 5.000 (2026), Dönem Net Kârı 1.000 = Ocak Gelir Tablosu; Aktif = Pasif
+    ok 1 - H1-1: 31.01.2027 — Geçmiş Yıllar Kârları 5.000 (2026), Dönem Net Kârı 1.000 = Ocak Gelir Tablosu; Aktif = Pasif
+      ---
+      duration_ms: 831.468178
+      type: 'test'
+      ...
+    # Subtest: H1-13: ekran, PDF ve Excel aynı satırlar
+    ok 2 - H1-13: ekran, PDF ve Excel aynı satırlar
+      ---
+      duration_ms: 290.711687
+      type: 'test'
+      ...
+# (node:18347) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: H1-2: 2026 zararı 3.000 → Geçmiş Yıllar Zararları −3.000, Dönem Net Kârı 1.000
+    ok 3 - H1-2: 2026 zararı 3.000 → Geçmiş Yıllar Zararları −3.000, Dönem Net Kârı 1.000
+      ---
+      duration_ms: 529.519039
+      type: 'test'
+      ...
+    # Subtest: H1-3 / H3: 2025 kârı 700 + 2026 kârı 5.000 → 5.700 iki ayrı satırda; 570.2025 '2025 Yılı Kârı' (zararda 580.2025); hesap seçicisinde de
+    ok 4 - H1-3 / H3: 2025 kârı 700 + 2026 kârı 5.000 → 5.700 iki ayrı satırda; 570.2025 '2025 Yılı Kârı' (zararda 580.2025); hesap seçicisinde de
+      ---
+      duration_ms: 1024.722807
+      type: 'test'
+      ...
+    # Subtest: H1-4: devredilen yılın kendi arşivi DEĞİŞMEZ — 31.12.2026'da 590 dönem kaleminde, 30.06.2026'da hesaplanmış sonuç
+    ok 5 - H1-4: devredilen yılın kendi arşivi DEĞİŞMEZ — 31.12.2026'da 590 dönem kaleminde, 30.06.2026'da hesaplanmış sonuç
+      ---
+      duration_ms: 452.18126
+      type: 'test'
+      ...
+# (node:18347) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: H1-8: devirli dosyada 10.01.2027 tarihli Açılış Eşleştirme'nin 400'ü 2027'nin kârıdır → 1.400; iki 590 satırında da düğme yok; ters kaydedilince eski hâl
+    ok 6 - H1-8: devirli dosyada 10.01.2027 tarihli Açılış Eşleştirme'nin 400'ü 2027'nin kârıdır → 1.400; iki 590 satırında da düğme yok; ters kaydedilince eski hâl
+      ---
+      duration_ms: 752.266158
+      type: 'test'
+      ...
+# (node:18347) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: H1-10: Ocak kilitlenince (donmuş defter) aynı satırlar, aynı sayılar
+    ok 7 - H1-10: Ocak kilitlenince (donmuş defter) aynı satırlar, aynı sayılar
+      ---
+      duration_ms: 681.812379
+      type: 'test'
+      ...
+# (node:18347) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: H1-9: devir yapılmadan 31.01.2028 — 5.000 hâlâ (2026); 2027'nin sonucu 'Kapanmamış'ta; dönem kaleminde yalnız Ocak 2028
+    ok 8 - H1-9: devir yapılmadan 31.01.2028 — 5.000 hâlâ (2026); 2027'nin sonucu 'Kapanmamış'ta; dönem kaleminde yalnız Ocak 2028
+      ---
+      duration_ms: 467.488027
+      type: 'test'
+      ...
+    1..8
+ok 29 - 2.5.5 tablo-2 H1 — devredilmiş dosyada geçen yılın kârı
+  ---
+  duration_ms: 10421.823741
+  type: 'suite'
+  ...
+# Subtest: 2.5.5 tablo-2 H1 — devredilmemiş dosyada Açılış Eşleştirme'nin 590'ı
+    # Subtest: H1-5: 31.12.2026 — 590'ın 10.000'i 2026'nın kârıdır (S-DKDV-1 = B): 12.300 = 10.000 + Gelir Tablosu Sonucu 2.300
+    ok 1 - H1-5: 31.12.2026 — 590'ın 10.000'i 2026'nın kârıdır (S-DKDV-1 = B): 12.300 = 10.000 + Gelir Tablosu Sonucu 2.300
+      ---
+      duration_ms: 443.288855
+      type: 'test'
+      ...
+    # Subtest: H1-6: 31.01.2027, devir yok — 10.000 Geçmiş Yıllar Kârları'nda (2026), 2.300 'Kapanmamış'ta, dönem kaleminde yalnız Ocak
+    ok 2 - H1-6: 31.01.2027, devir yok — 10.000 Geçmiş Yıllar Kârları'nda (2026), 2.300 'Kapanmamış'ta, dönem kaleminde yalnız Ocak
+      ---
+      duration_ms: 456.453199
+      type: 'test'
+      ...
+# (node:18347) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18347) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: H1-7: fiş 10.01.2027'de ters kaydedilir (S174 = A: satırı 2026'nındır) — 590 net 0: ne Geçmiş Yıllar'da satır ne dönem kaleminde −10.000
+    ok 3 - H1-7: fiş 10.01.2027'de ters kaydedilir (S174 = A: satırı 2026'nındır) — 590 net 0: ne Geçmiş Yıllar'da satır ne dönem kaleminde −10.000
+      ---
+      duration_ms: 483.749789
+      type: 'test'
+      ...
+    1..3
+ok 30 - 2.5.5 tablo-2 H1 — devredilmemiş dosyada Açılış Eşleştirme'nin 590'ı
+  ---
+  duration_ms: 1853.107515
+  type: 'suite'
+  ...
+# (node:18347) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18347) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 tablo-2 H1-11 — Devri Yenile
+    # Subtest: 2026 kârı 5.000 → 4.500 düzeltilince Geçmiş Yıllar Kârları 4.500, dönem kalemi 1.000 kalır
+    ok 1 - 2026 kârı 5.000 → 4.500 düzeltilince Geçmiş Yıllar Kârları 4.500, dönem kalemi 1.000 kalır
+      ---
+      duration_ms: 2915.842547
+      type: 'test'
+      ...
+    1..1
+ok 31 - 2.5.5 tablo-2 H1-11 — Devri Yenile
+  ---
+  duration_ms: 2953.949002
+  type: 'suite'
+  ...
+# (node:18347) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 tablo-2 H1-12 — v2.5.4'ün gerçek koduyla devredilmiş iki şirket
+    # Subtest: 001 ve 002: 31.01.2027 Bilanço'su H1-1 ile aynı
+    ok 1 - 001 ve 002: 31.01.2027 Bilanço'su H1-1 ile aynı
+      ---
+      duration_ms: 4136.499216
+      type: 'test'
+      ...
+    1..1
+ok 32 - 2.5.5 tablo-2 H1-12 — v2.5.4'ün gerçek koduyla devredilmiş iki şirket
+  ---
+  duration_ms: 4174.824198
+  type: 'suite'
+  ...
+# (node:18437) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18437) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 M23 — mali tablo iş parçacığı
+    # Subtest: 10 eşzamanlı istek tek hesap başlatır; hepsi aynı sayıyı alır; sonraki istek önbellekten
+    ok 1 - 10 eşzamanlı istek tek hesap başlatır; hepsi aynı sayıyı alır; sonraki istek önbellekten
+      ---
+      duration_ms: 660.905242
+      type: 'test'
+      ...
+# (node:18437) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18437) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: hatanın kodu ve cümlesi iş parçacığından aynen; beklenmeyen hata olmadığı sürece 400
+    ok 2 - hatanın kodu ve cümlesi iş parçacığından aynen; beklenmeyen hata olmadığı sürece 400
+      ---
+      duration_ms: 424.067887
+      type: 'test'
+      ...
+# (node:18437) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18437) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: Büyük Defter'in sonucu ayrı, tek sonuçluk önbellekte: aynı hesap önbellekten, sekiz mali tabloyu dışarı itmez
+    ok 3 - Büyük Defter'in sonucu ayrı, tek sonuçluk önbellekte: aynı hesap önbellekten, sekiz mali tabloyu dışarı itmez
+      ---
+      duration_ms: 2040.652589
+      type: 'test'
+      ...
+# (node:18437) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18437) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kilit geri alınıp yeniden donunca önbellek yenilenir
+    ok 4 - kilit geri alınıp yeniden donunca önbellek yenilenir
+      ---
+      duration_ms: 901.783507
+      type: 'test'
+      ...
+    # Subtest: hesap sürerken kapanış: istek 503 ve cümle; kapanıştan sonra canlı iş parçacığı 0, veri dosyası taşınabilir
+    ok 5 - hesap sürerken kapanış: istek 503 ve cümle; kapanıştan sonra canlı iş parçacığı 0, veri dosyası taşınabilir
+      ---
+      duration_ms: 380.47851
+      type: 'test'
+      ...
+    1..5
+ok 33 - 2.5.5 M23 — mali tablo iş parçacığı
+  ---
+  duration_ms: 4870.043773
+  type: 'suite'
+  ...
+# (node:18497) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18497) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18497) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18497) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 3.6/6 — kilitsiz dosyada etkin Kural Farkı Düzeltme Fişi (v2.4.9'un gerçek verisi)
+    # Subtest: kasa: Bilanço'da fişin tersi, Gelir Tablosu'nda onun 6 / 7 ve 153 kısmı; tutar ve fişten önceki gün aynı
+    ok 1 - kasa: Bilanço'da fişin tersi, Gelir Tablosu'nda onun 6 / 7 ve 153 kısmı; tutar ve fişten önceki gün aynı
+      ---
+      duration_ms: 1406.231426
+      type: 'test'
+      ...
+# (node:18497) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18497) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18497) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18497) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: satis-fatura: Bilanço'da fişin tersi, Gelir Tablosu'nda onun 6 / 7 ve 153 kısmı; tutar ve fişten önceki gün aynı
+    ok 2 - satis-fatura: Bilanço'da fişin tersi, Gelir Tablosu'nda onun 6 / 7 ve 153 kısmı; tutar ve fişten önceki gün aynı
+      ---
+      duration_ms: 1401.445285
+      type: 'test'
+      ...
+# (node:18497) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18497) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: banka: Bilanço'da fişin tersi, Gelir Tablosu'nda onun 6 / 7 ve 153 kısmı; tutar ve fişten önceki gün aynı
+    ok 3 - banka: Bilanço'da fişin tersi, Gelir Tablosu'nda onun 6 / 7 ve 153 kısmı; tutar ve fişten önceki gün aynı
+      ---
+      duration_ms: 1370.370533
+      type: 'test'
+      ...
+    1..3
+ok 34 - 2.5.5 3.6/6 — kilitsiz dosyada etkin Kural Farkı Düzeltme Fişi (v2.4.9'un gerçek verisi)
+  ---
+  duration_ms: 4179.26442
+  type: 'suite'
+  ...
+# (node:18497) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18497) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18497) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18497) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 tablo-2 H2 — kilitsiz dosyada düzeltme fişinin ayrıntısı ertesi yılın tablosunda da fişin kendi satırları
+    # Subtest: stok: 31.12.2026 ve 15.01.2027 aynı satırlar; Ocak'ta neden yok; 2027'nin ikinci fişi yalnız kendi dönemine girer; ters kaydedilince neden kalkar
+    ok 1 - stok: 31.12.2026 ve 15.01.2027 aynı satırlar; Ocak'ta neden yok; 2027'nin ikinci fişi yalnız kendi dönemine girer; ters kaydedilince neden kalkar
+      ---
+      duration_ms: 2722.919487
+      type: 'test'
+      ...
+# (node:18497) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kasa: 31.12.2026 ve 15.01.2027 aynı satırlar; Ocak'ta neden yok; 2027'nin ikinci fişi yalnız kendi dönemine girer; ters kaydedilince neden kalkar
+    ok 2 - kasa: 31.12.2026 ve 15.01.2027 aynı satırlar; Ocak'ta neden yok; 2027'nin ikinci fişi yalnız kendi dönemine girer; ters kaydedilince neden kalkar
+      ---
+      duration_ms: 2623.034591
+      type: 'test'
+      ...
+    1..2
+ok 35 - 2.5.5 tablo-2 H2 — kilitsiz dosyada düzeltme fişinin ayrıntısı ertesi yılın tablosunda da fişin kendi satırları
+  ---
+  duration_ms: 5346.481369
+  type: 'suite'
+  ...
+# (node:18497) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 3.6/7 — alt defter farkı yüzünden kesin hesaplanamayan kalan
+    # Subtest: dönemin kendi ham satırı yok → neden kapsamın 6 / 7 satırlarıyla (120 yazılmaz); fiş ve alt defter farkı yokken eskisi gibi
+    ok 1 - dönemin kendi ham satırı yok → neden kapsamın 6 / 7 satırlarıyla (120 yazılmaz); fiş ve alt defter farkı yokken eskisi gibi
+      ---
+      duration_ms: 684.423363
+      type: 'test'
+      ...
+    1..1
+ok 36 - 2.5.5 3.6/7 — alt defter farkı yüzünden kesin hesaplanamayan kalan
+  ---
+  duration_ms: 684.869916
+  type: 'suite'
+  ...
+# (node:18534) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 Gelir Tablosu ve Bilanço — Örnek Ticaret
+    # Subtest: M1, M2: Bu Yıl — Cari Dönem kalemleri ve ara toplamları; Önceki Dönem 4.000, yalnız cari sütunda olan hesap 0,00 ile durur
+    ok 1 - M1, M2: Bu Yıl — Cari Dönem kalemleri ve ara toplamları; Önceki Dönem 4.000, yalnız cari sütunda olan hesap 0,00 ile durur
+      ---
+      duration_ms: 229.153077
+      type: 'test'
+      ...
+# (node:18534) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18534) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: M3, M4: çeyrekler — maliyet dönemlere bölünür; Önceki Dönem aynı üç ay
+    ok 2 - M3, M4: çeyrekler — maliyet dönemlere bölünür; Önceki Dönem aynı üç ay
+      ---
+      duration_ms: 865.843891
+      type: 'test'
+      ...
+    # Subtest: M5, M6: Bilanço 31.12.2026 ve 30.06.2026 — Aktif = Pasif; Önceki Dönem önceki yılın 31 Aralık'ı
+    ok 3 - M5, M6: Bilanço 31.12.2026 ve 30.06.2026 — Aktif = Pasif; Önceki Dönem önceki yılın 31 Aralık'ı
+      ---
+      duration_ms: 467.763806
+      type: 'test'
+      ...
+# (node:18534) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18534) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: M7: ekran = PDF = Excel (M1 ve M5): aynı satırlar, aynı sayılar; Excel'de tutar SAYI, son satır −200
+    ok 4 - M7: ekran = PDF = Excel (M1 ve M5): aynı satırlar, aynı sayılar; Excel'de tutar SAYI, son satır −200
+      ---
+      duration_ms: 724.984586
+      type: 'test'
+      ...
+# (node:18534) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18534) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: M22: satırın kaynağı defterdeki hesaptır — 632 → 770; ana hesap kodlu alt satırda, tahmini ve kalem satırında düğme yok
+    ok 5 - M22: satırın kaynağı defterdeki hesaptır — 632 → 770; ana hesap kodlu alt satırda, tahmini ve kalem satırında düğme yok
+      ---
+      duration_ms: 440.206987
+      type: 'test'
+      ...
+    # Subtest: M12, M14, M27: iki yıla taşan aralık 400; kayıtsız yıl satırsız; ay sonu ve 29 Şubat
+    ok 6 - M12, M14, M27: iki yıla taşan aralık 400; kayıtsız yıl satırsız; ay sonu ve 29 Şubat
+      ---
+      duration_ms: 636.809064
+      type: 'test'
+      ...
+    # Subtest: M15: Muhasebe görür; izinsiz Personel ve Avukat'ta listede yok ve 403; Finans Raporları izni verilen Personel görür, banka adını görmez
+    ok 7 - M15: Muhasebe görür; izinsiz Personel ve Avukat'ta listede yok ve 403; Finans Raporları izni verilen Personel görür, banka adını görmez
+      ---
+      duration_ms: 1264.132292
+      type: 'test'
+      ...
+# (node:18534) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: M17 (a): Temmuz mahsubu geri alınır → yalnız BİLGİ satırı (Durum artmaz), Aktif 46.600; Gelir Tablosu aynı
+    ok 8 - M17 (a): Temmuz mahsubu geri alınır → yalnız BİLGİ satırı (Durum artmaz), Aktif 46.600; Gelir Tablosu aynı
+      ---
+      duration_ms: 719.852315
+      type: 'test'
+      ...
+# (node:18534) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: M18: mahsuptan sonra 10.03'e hizmet satışı → 'KDV Mahsubu Güncel Değil' nedeni eski ve yeni KDV'yle; Gelir Tablosu'nda yok
+    ok 9 - M18: mahsuptan sonra 10.03'e hizmet satışı → 'KDV Mahsubu Güncel Değil' nedeni eski ve yeni KDV'yle; Gelir Tablosu'nda yok
+      ---
+      duration_ms: 696.460421
+      type: 'test'
+      ...
+    # Subtest: M19: 300'lük kayıt tahsilatı ve onay bekleyen bir açılış kaydı → Bilanço'da iki neden; Gelir Tablosu'nda yok
+    ok 10 - M19: 300'lük kayıt tahsilatı ve onay bekleyen bir açılış kaydı → Bilanço'da iki neden; Gelir Tablosu'nda yok
+      ---
+      duration_ms: 732.15679
+      type: 'test'
+      ...
+    # Subtest: KDV olgularının sınırı: içinde bulunulan ay 'biten' sayılmaz (bugün ayın son günü olsa da); mahsuptan sonra yalnız AZALAN İndirilecek KDV neden değildir
+    ok 11 - KDV olgularının sınırı: içinde bulunulan ay 'biten' sayılmaz (bugün ayın son günü olsa da); mahsuptan sonra yalnız AZALAN İndirilecek KDV neden değildir
+      ---
+      duration_ms: 495.08335
+      type: 'test'
+      ...
+    1..11
+ok 37 - 2.5.5 Gelir Tablosu ve Bilanço — Örnek Ticaret
+  ---
+  duration_ms: 8246.092736
+  type: 'suite'
+  ...
+# Subtest: 2.5.5 mali tablolar — Defter Türü, mahsupsuz önceki yıl, fark, ters bakiye
+    # Subtest: M16: Defter Türü seçilmedi → üç çıktının alt başlığında 'Seçilmedi — Bilgi Amaçlı'; soru yalnız ayarı değiştirebilene
+    ok 1 - M16: Defter Türü seçilmedi → üç çıktının alt başlığında 'Seçilmedi — Bilgi Amaçlı'; soru yalnız ayarı değiştirebilene
+      ---
+      duration_ms: 1284.854592
+      type: 'test'
+      ...
+    # Subtest: M17 (b): 2025-11 mahsubu hiç yapılmadı → 'Kasım 2025' nedeni, Aktif 46.400; Gelir Tablosu aynı
+    ok 2 - M17 (b): 2025-11 mahsubu hiç yapılmadı → 'Kasım 2025' nedeni, Aktif 46.400; Gelir Tablosu aynı
+      ---
+      duration_ms: 1188.274252
+      type: 'test'
+      ...
+    # Subtest: M26: defter ↔ tablo farkı (5.500) — denkleştirme yok: üçüncü alt satır ve kırmızı cümle ekranda, PDF'te, Excel'de
+    ok 3 - M26: defter ↔ tablo farkı (5.500) — denkleştirme yok: üçüncü alt satır ve kırmızı cümle ekranda, PDF'te, Excel'de
+      ---
+      duration_ms: 812.595483
+      type: 'test'
+      ...
+    # Subtest: Ters bakiye: alacaklı müşteri 340'ta, altında kaynağı '1 Cari Alacak Bakiyeli'; düğme kaynağın satırında ve 120'yi açar
+    ok 4 - Ters bakiye: alacaklı müşteri 340'ta, altında kaynağı '1 Cari Alacak Bakiyeli'; düğme kaynağın satırında ve 120'yi açar
+      ---
+      duration_ms: 671.758978
+      type: 'test'
+      ...
+    1..4
+ok 38 - 2.5.5 mali tablolar — Defter Türü, mahsupsuz önceki yıl, fark, ters bakiye
+  ---
+  duration_ms: 3958.13719
+  type: 'suite'
+  ...
+# (node:18605) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 Yevmiye Defteri — hesap süzgeci
+    # Subtest: B10: 391 → hesabın geçtiği 4 madde, bütün satırlarıyla (13), dengeli; sıra süzgeçsiz yevmiyenin sırası
+    ok 1 - B10: 391 → hesabın geçtiği 4 madde, bütün satırlarıyla (13), dengeli; sıra süzgeçsiz yevmiyenin sırası
+      ---
+      duration_ms: 16.395399
+      type: 'test'
+      ...
+    # Subtest: alt hesap: 770 iki madde, 770.90 bir madde; hareketsiz hesap boş; geçersiz kod 400
+    ok 2 - alt hesap: 770 iki madde, 770.90 bir madde; hareketsiz hesap boş; geçersiz kod 400
+      ---
+      duration_ms: 29.249783
+      type: 'test'
+      ...
+# (node:18605) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18605) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: B11: süzgeç boşken maddeler AYNEN (aynı dizi); kilitli dönemde de süzgeç aynı maddeleri verir
+    ok 3 - B11: süzgeç boşken maddeler AYNEN (aynı dizi); kilitli dönemde de süzgeç aynı maddeleri verir
+      ---
+      duration_ms: 253.219836
+      type: 'test'
+      ...
+    1..3
+ok 39 - 2.5.5 Yevmiye Defteri — hesap süzgeci
+  ---
+  duration_ms: 1234.453649
+  type: 'suite'
+  ...
+1..39
+# tests 174
+# suites 39
+# pass 171
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 168737.685758

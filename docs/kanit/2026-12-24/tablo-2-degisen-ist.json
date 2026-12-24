@@ -1,0 +1,32 @@
+{
+  "ad": "tablo-2-degisen-ist",
+  "komut": "node --test --test-concurrency=2 test/mali-tablo-cikti-255.test.mjs test/buyuk-defter-255.test.mjs test/c6h-esdegerlik.test.mjs test/c6h-bilanco-uc.test.mjs test/mali-tablo-kural-farki-255.test.mjs",
+  "commit": "50c21c86e7b0ed679b4680800a04540375aee8c4",
+  "dal": "worktree-agent-a719392e8b4cb7732",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T08:51:21.314Z",
+  "sure_sn": 66.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 44,
+    "gecen": 44,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/tablo-2/kanit/2026-12-24/tablo-2-degisen-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a719392e8b4cb7732",
+  "ham_cikti_sha256": "60f1f3c3d3f7a657fc618a02e17adef481679ab8142b5bf441bbaf8a5dbccd53",
+  "ham_cikti_bayt": 31414
+}

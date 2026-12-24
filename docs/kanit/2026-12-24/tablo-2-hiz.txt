@@ -1,0 +1,8 @@
+ölçüm kilidi alınamadı (380 sn beklendi; başka paketlerin koşuları tutuyordu); yük koşusu olarak ölçüldü
+yük önce: 1.00 1.66 2.68 2/193 27952
+eski 1 | Bilanço 30.09.2026: 5137 ms (200, 53 satır) · Bilanço 31.08.2026: 5053 ms (200, 53 satır) · Bilanço 08.10.2026: 5006 ms (200, 53 satır) · Gelir Tablosu 2026: 3207 ms (200, 40 satır) · Büyük Defter 100 (yıl): 2262 ms (200, 200 satır) | çıkış 0 | yük 1.98
+yeni 1 | Bilanço 30.09.2026: 5060 ms (200, 53 satır) · Bilanço 31.08.2026: 5027 ms (200, 53 satır) · Bilanço 08.10.2026: 4983 ms (200, 53 satır) · Gelir Tablosu 2026: 3094 ms (200, 40 satır) · Büyük Defter 100 (yıl): 2202 ms (200, 200 satır) | çıkış 0 | yük 2.35
+eski 2 | Bilanço 30.09.2026: 4891 ms (200, 53 satır) · Bilanço 31.08.2026: 4828 ms (200, 53 satır) · Bilanço 08.10.2026: 4806 ms (200, 53 satır) · Gelir Tablosu 2026: 3017 ms (200, 40 satır) · Büyük Defter 100 (yıl): 2136 ms (200, 200 satır) | çıkış 0 | yük 1.84
+yeni 2 | Bilanço 30.09.2026: 4834 ms (200, 53 satır) · Bilanço 31.08.2026: 5026 ms (200, 53 satır) · Bilanço 08.10.2026: 5260 ms (200, 53 satır) · Gelir Tablosu 2026: 3287 ms (200, 40 satır) · Büyük Defter 100 (yıl): 2371 ms (200, 200 satır) | çıkış 0 | yük 1.75
+eski 3 | Bilanço 30.09.2026: 4841 ms (200, 53 satır) · Bilanço 31.08.2026: 4975 ms (200, 53 satır) · Bilanço 08.10.2026: 5026 ms (200, 53 satır) · Gelir Tablosu 2026: 3418 ms (200, 40 satır) · Büyük Defter 100 (yıl): 2331 ms (200, 200 satır) | çıkış 0 | yük 1.38
+yeni 3 | Bilanço 30.09.2026: 4952 ms (200, 53 satır) · Bilanço 31.08.2026: 4737 ms (200, 53 satır) · Bilanço 08.10.2026: 4953 ms (200, 53 satır) · Gelir Tablosu 2026: 3014 ms (200, 40 satır) · Büyük Defter 100 (yıl): 2138 ms (200, 200 satır) | çıkış 0 | yük 1.47

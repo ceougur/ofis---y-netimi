@@ -1,0 +1,2394 @@
+TAP version 13
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 Büyük Defter — Örnek Ticaret (okuma, kilit durumları)
+    # Subtest: B1: 120, Bu Yıl — devreden 4.800 B, dört hareket ve bakiyeleri, iki alt satır, özet, alt başlık
+    ok 1 - B1: 120, Bu Yıl — devreden 4.800 B, dört hareket ve bakiyeleri, iki alt satır, özet, alt başlık
+      ---
+      duration_ms: 434.83178
+      type: 'test'
+      ...
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: B5: her ana hesap, Bu Yıl ve ara aralık — Büyük Defter = Hesap Planı Mizanı; elle sayılar
+    ok 2 - B5: her ana hesap, Bu Yıl ve ara aralık — Büyük Defter = Hesap Planı Mizanı; elle sayılar
+      ---
+      duration_ms: 8909.740723
+      type: 'test'
+      ...
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: B6: 770 ↔ 770.90 — ana hesap alt hesapları kapsar, alt hesap yalnız kendini; 102.01 = 102 ve adı
+    ok 3 - B6: 770 ↔ 770.90 — ana hesap alt hesapları kapsar, alt hesap yalnız kendini; 102.01 = 102 ve adı
+      ---
+      duration_ms: 857.656358
+      type: 'test'
+      ...
+    # Subtest: B8: cari süzgeci cari hesabı değilse 400, olmayan cari 404, planda olmayan hesap 400
+    ok 4 - B8: cari süzgeci cari hesabı değilse 400, olmayan cari 404, planda olmayan hesap 400
+      ---
+      duration_ms: 25.081895
+      type: 'test'
+      ...
+    # Subtest: B15: kayıtsız dönem → satır yok (ipucu); yalnız devreden varsa Devreden satırı ve 0 / 0
+    ok 5 - B15: kayıtsız dönem → satır yok (ipucu); yalnız devreden varsa Devreden satırı ve 0 / 0
+      ---
+      duration_ms: 424.136713
+      type: 'test'
+      ...
+    # Subtest: B16: Tüm Zamanlar — devreden 0, Yön boş, başlangıç günü yazılmaz
+    ok 6 - B16: Tüm Zamanlar — devreden 0, Yön boş, başlangıç günü yazılmaz
+      ---
+      duration_ms: 211.59933
+      type: 'test'
+      ...
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: B19: Muhasebe görür; Personel ve Avukat 403 ve listede yok; banka adı yalnız Banka Raporları yetkisine
+    ok 7 - B19: Muhasebe görür; Personel ve Avukat 403 ve listede yok; banka adı yalnız Banka Raporları yetkisine
+      ---
+      duration_ms: 801.398399
+      type: 'test'
+      ...
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: B2: 120, 01.08–31.12 — kilitsiz, kilit 31.12.2025, kilit 31.03.2026: üçünde de aynı sayılar
+    ok 8 - B2: 120, 01.08–31.12 — kilitsiz, kilit 31.12.2025, kilit 31.03.2026: üçünde de aynı sayılar
+      ---
+      duration_ms: 9375.528819
+      type: 'test'
+      ...
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: B3: başlangıç kilitli dönemin içinde — devreden yalnız başlangıçtan önce; bitiş de içindeyse; cari ve alt hesapla
+    ok 9 - B3: başlangıç kilitli dönemin içinde — devreden yalnız başlangıçtan önce; bitiş de içindeyse; cari ve alt hesapla
+      ---
+      duration_ms: 5260.88446
+      type: 'test'
+      ...
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: B4: ayrıca bitmemiş 2.4.9 kurallı dondurma koşusu (30.06.2026'ya kadar) — aynı sayılar, ara dilim düşmez
+    ok 10 - B4: ayrıca bitmemiş 2.4.9 kurallı dondurma koşusu (30.06.2026'ya kadar) — aynı sayılar, ara dilim düşmez
+      ---
+      duration_ms: 4515.239022
+      type: 'test'
+      ...
+    1..10
+ok 1 - 2.5.5 Büyük Defter — Örnek Ticaret (okuma, kilit durumları)
+  ---
+  duration_ms: 31866.184017
+  type: 'suite'
+  ...
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 Büyük Defter — yazarak (aynı ad, aynı gün, sil / geri yükle, kaynak bağları)
+    # Subtest: B7: 120 + Çınar; aynı adlı ikinci cari borçlanınca ilki değişmez, Cari hücreleri numarayla ayrışır
+    ok 1 - B7: 120 + Çınar; aynı adlı ikinci cari borçlanınca ilki değişmez, Cari hücreleri numarayla ayrışır
+      ---
+      duration_ms: 680.50893
+      type: 'test'
+      ...
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: B9: aynı gün satış 1.200, iade 200, satış 300 — sıra Yevmiye'ninki; kilitsiz ve o gün kilitli aynı
+    ok 2 - B9: aynı gün satış 1.200, iade 200, satış 300 — sıra Yevmiye'ninki; kilitsiz ve o gün kilitli aynı
+      ---
+      duration_ms: 767.684105
+      type: 'test'
+      ...
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: B13: 250 hareketli hesap — ekranda 200 satır, toplam ve son bakiye bütün satırlardan (Mizan'la aynı)
+    ok 3 - B13: 250 hareketli hesap — ekranda 200 satır, toplam ve son bakiye bütün satırlardan (Mizan'la aynı)
+      ---
+      duration_ms: 7187.736463
+      type: 'test'
+      ...
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: B14: kaynak bağları — fatura, taksit, cari, çek, stok, banka, POS dışı kasa; kaynağı yetkisiz / fiş satırında yok; tablo başına bir sorgu
+    ok 4 - B14: kaynak bağları — fatura, taksit, cari, çek, stok, banka, POS dışı kasa; kaynağı yetkisiz / fiş satırında yok; tablo başına bir sorgu
+      ---
+      duration_ms: 3071.755372
+      type: 'test'
+      ...
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: B18: silinen Borç Yaz satırı kalkar, Silinenler'den gelince bakiye ilk hâli; geri yüklenen kesilmiş fatura Etkisiz döner, satır gelmez
+    ok 5 - B18: silinen Borç Yaz satırı kalkar, Silinenler'den gelince bakiye ilk hâli; geri yüklenen kesilmiş fatura Etkisiz döner, satır gelmez
+      ---
+      duration_ms: 1504.020533
+      type: 'test'
+      ...
+    # Subtest: K2 (tablo-2): ekran cari kutusunu rapor tanımındaki hesap listesinden çizer — listedeki her hesapta cari süzgeci 200, dışındakinde 400
+    ok 6 - K2 (tablo-2): ekran cari kutusunu rapor tanımındaki hesap listesinden çizer — listedeki her hesapta cari süzgeci 200, dışındakinde 400
+      ---
+      duration_ms: 1098.249754
+      type: 'test'
+      ...
+    # Subtest: B20: 002 şirketinde yalnız 002'nin hareketleri
+    ok 7 - B20: 002 şirketinde yalnız 002'nin hareketleri
+      ---
+      duration_ms: 450.879071
+      type: 'test'
+      ...
+    # Subtest: B17: saat 15.01.2027, 500'lük Borç Yaz — 2026 aralığında yok, Tüm Zamanlar'da var
+    ok 8 - B17: saat 15.01.2027, 500'lük Borç Yaz — 2026 aralığında yok, Tüm Zamanlar'da var
+      ---
+      duration_ms: 731.631245
+      type: 'test'
+      ...
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: cari süzgeci, donmuş defterde carisiz (plan:) yazılmış ve sonradan cariye bağlanmış kartı da kapsar; başkasının kartını kapsamaz
+    ok 9 - cari süzgeci, donmuş defterde carisiz (plan:) yazılmış ve sonradan cariye bağlanmış kartı da kapsar; başkasının kartını kapsamaz
+      ---
+      duration_ms: 1026.228753
+      type: 'test'
+      ...
+    1..9
+ok 2 - 2.5.5 Büyük Defter — yazarak (aynı ad, aynı gün, sil / geri yükle, kaynak bağları)
+  ---
+  duration_ms: 17369.358496
+  type: 'suite'
+  ...
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 Büyük Defter — 2026 devredilmiş dosya (B21)
+    # Subtest: Bu Yıl: açılış dönemde, her hesapta Mizan'la aynı; 2026 aralığı da Mizan'la aynı
+    ok 1 - Bu Yıl: açılış dönemde, her hesapta Mizan'la aynı; 2026 aralığı da Mizan'la aynı
+      ---
+      duration_ms: 2472.145406
+      type: 'test'
+      ...
+    1..1
+ok 3 - 2.5.5 Büyük Defter — 2026 devredilmiş dosya (B21)
+  ---
+  duration_ms: 5639.672826
+  type: 'suite'
+  ...
+# (node:28496) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28496) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.0 Ç6-HESAP tur 4 — ORTA-1: kural farkı alt hesap düzeyinde (v2.4.9 kilitli veri)
+    # Subtest: pos: kilitli 2026 ilk yarı Gelir Tablosu ve Bilanço 'Kural Değişikliği Farkı' 602 ↔ 602.90; tablo donmuş (602), kilitsizde neden yok
+    ok 1 - pos: kilitli 2026 ilk yarı Gelir Tablosu ve Bilanço 'Kural Değişikliği Farkı' 602 ↔ 602.90; tablo donmuş (602), kilitsizde neden yok
+      ---
+      duration_ms: 1419.587863
+      type: 'test'
+      ...
+# (node:28496) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28496) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: stok: 600 → 600.90 (400,00) ve 610 → 610.90 (100,00) kilitli kopyada neden; kilitsizde yok
+    ok 2 - stok: 600 → 600.90 (400,00) ve 610 → 610.90 (100,00) kilitli kopyada neden; kilitsizde yok
+      ---
+      duration_ms: 1297.289629
+      type: 'test'
+      ...
+# (node:28496) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28496) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28496) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28496) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28496) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28496) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kasa: dipnot 3 kilitli kopyada donmuş (0), neden 770 ↔ 770.90 −300 / 300; 2025'te 649 ↔ 649.90; Bilanço bütün kilitli yılları alt hesapla yazar
+    ok 3 - kasa: dipnot 3 kilitli kopyada donmuş (0), neden 770 ↔ 770.90 −300 / 300; 2025'te 649 ↔ 649.90; Bilanço bütün kilitli yılları alt hesapla yazar
+      ---
+      duration_ms: 2352.887351
+      type: 'test'
+      ...
+    1..3
+ok 4 - 2.5.0 Ç6-HESAP tur 4 — ORTA-1: kural farkı alt hesap düzeyinde (v2.4.9 kilitli veri)
+  ---
+  duration_ms: 5071.022332
+  type: 'suite'
+  ...
+# (node:28502) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: B-a — kapanmış yılın ara dönemi: 31.12'yi içermeyen parça T(b) − T(a − 1), N-01 yalnız 31.12 parçasında
+    # Subtest: yıl [01.01, 31.12] kesin: D = 621 266,67, tahmin yok
+    ok 1 - yıl [01.01, 31.12] kesin: D = 621 266,67, tahmin yok
+      ---
+      duration_ms: 2.751893
+      type: 'test'
+      ...
+    # Subtest: aylar (elle): Ocak 240,00, Şubat–Kasım 0, Aralık 26,67; toplam = yıl = 621
+    ok 2 - aylar (elle): Ocak 240,00, Şubat–Kasım 0, Aralık 26,67; toplam = yıl = 621
+      ---
+      duration_ms: 4.836151
+      type: 'test'
+      ...
+    # Subtest: çeyrekler (elle): Q1 240,00 · Q2 0 · Q3 0 · Q4 26,67; toplam = yıl; yarıyıl + yarıyıl = yıl
+    ok 3 - çeyrekler (elle): Q1 240,00 · Q2 0 · Q3 0 · Q4 26,67; toplam = yıl; yarıyıl + yarıyıl = yıl
+      ---
+      duration_ms: 0.616045
+      type: 'test'
+      ...
+    # Subtest: yıl içi Bilanço (30.06): 153 = DSS_t 360,00 (N-01 31.12'de; t'den sonra), hesaplanmış = Gelir Tablosu [01.01, 30.06]; Aktif = Pasif
+    ok 4 - yıl içi Bilanço (30.06): 153 = DSS_t 360,00 (N-01 31.12'de; t'den sonra), hesaplanmış = Gelir Tablosu [01.01, 30.06]; Aktif = Pasif
+      ---
+      duration_ms: 2.849485
+      type: 'test'
+      ...
+    # Subtest: 31.12 Bilanço (N-01 yazılmış): 153 defterden 733,33 (= DSS), satışların maliyeti kesin; Aktif = Pasif
+    ok 5 - 31.12 Bilanço (N-01 yazılmış): 153 defterden 733,33 (= DSS), satışların maliyeti kesin; Aktif = Pasif
+      ---
+      duration_ms: 0.525069
+      type: 'test'
+      ...
+    1..5
+ok 5 - B-a — kapanmış yılın ara dönemi: 31.12'yi içermeyen parça T(b) − T(a − 1), N-01 yalnız 31.12 parçasında
+  ---
+  duration_ms: 12.409838
+  type: 'suite'
+  ...
+# (node:28516) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Ç6-HESAP Bilanço okuma ucu — API'den girilen veri, iş parçacığı, yetki, kilit, iki şirket, yedek
+    # Subtest: Bilanço 30.09.2026 elle hesaplanan sayılarla; aynı adlı iki cari brüt (biri 120'de, öbürü 340'ta); Aktif = Pasif
+    ok 1 - Bilanço 30.09.2026 elle hesaplanan sayılarla; aynı adlı iki cari brüt (biri 120'de, öbürü 340'ta); Aktif = Pasif
+      ---
+      duration_ms: 229.834382
+      type: 'test'
+      ...
+# (node:28516) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: hesaplanmış Dönem Net Kârı = aynı t'nin Gelir Tablosu ucu (1 Ocak – t) — ay / çeyrek / yıl sonu, gelecek tarih; Aktif = Pasif her t'de
+    ok 2 - hesaplanmış Dönem Net Kârı = aynı t'nin Gelir Tablosu ucu (1 Ocak – t) — ay / çeyrek / yıl sonu, gelecek tarih; Aktif = Pasif her t'de
+      ---
+      duration_ms: 2009.215219
+      type: 'test'
+      ...
+    # Subtest: iç tutarlılık: hesap başına defter bakiyesi = aynı t'nin Hesap Planı Mizanı (1–5); bilançodaki tutar = defter (153 hariç: DSS_t)
+    ok 3 - iç tutarlılık: hesap başına defter bakiyesi = aynı t'nin Hesap Planı Mizanı (1–5); bilançodaki tutar = defter (153 hariç: DSS_t)
+      ---
+      duration_ms: 291.606803
+      type: 'test'
+      ...
+# (node:28516) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: iş parçacığı ↔ iş parçacığısız sonuç birebir; varsayılan tarih bugün; geçersiz tarih 400
+    ok 4 - iş parçacığı ↔ iş parçacığısız sonuç birebir; varsayılan tarih bugün; geçersiz tarih 400
+      ---
+      duration_ms: 546.649545
+      type: 'test'
+      ...
+# (node:28516) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: yetki: Muhasebe görür; Personel ve Avukat 403
+    ok 5 - yetki: Muhasebe görür; Personel ve Avukat 403
+      ---
+      duration_ms: 553.579764
+      type: 'test'
+      ...
+# (node:28516) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kilitli t DONMUŞ defterden (kural değişikliği benzetiminde değişmez), kilitsiz t canlı
+    ok 6 - kilitli t DONMUŞ defterden (kural değişikliği benzetiminde değişmez), kilitsiz t canlı
+      ---
+      duration_ms: 799.285382
+      type: 'test'
+      ...
+# (node:28516) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28516) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: iki şirket + yedek: ikinci şirketin Bilanço'su birinciyi görmez; 002'de yedek → kayıt → geri yükleme → Bilanço yedekteki gibi; 001'e dönünce sayılar aynı
+    ok 7 - iki şirket + yedek: ikinci şirketin Bilanço'su birinciyi görmez; 002'de yedek → kayıt → geri yükleme → Bilanço yedekteki gibi; 001'e dönünce sayılar aynı
+      ---
+      duration_ms: 2127.6885
+      type: 'test'
+      ...
+    1..7
+ok 6 - Ç6-HESAP Bilanço okuma ucu — API'den girilen veri, iş parçacığı, yetki, kilit, iki şirket, yedek
+  ---
+  duration_ms: 7318.355745
+  type: 'suite'
+  ...
+# (node:28516) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28516) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28516) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Ç6-HESAP Bilanço okuma ucu — Kapanış Fişi ve ters kaydı (programın fiş defteri)
+    # Subtest: kapanmamış 2025 → Geçmiş Yıllar 570 kısmı; Kapanış Fişi → 590 (Geçmiş Yıllar Kârları, 2025), Kapanmamış boş; ters kayıt → yeniden kapanmamış; her durumda Aktif = Pasif
+    ok 1 - kapanmamış 2025 → Geçmiş Yıllar 570 kısmı; Kapanış Fişi → 590 (Geçmiş Yıllar Kârları, 2025), Kapanmamış boş; ters kayıt → yeniden kapanmamış; her durumda Aktif = Pasif
+      ---
+      duration_ms: 1160.473209
+      type: 'test'
+      ...
+    1..1
+ok 7 - Ç6-HESAP Bilanço okuma ucu — Kapanış Fişi ve ters kaydı (programın fiş defteri)
+  ---
+  duration_ms: 1686.19711
+  type: 'suite'
+  ...
+# (node:28574) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Ç6-HESAP Bilanço — elle hesaplanmış örnek (30.06.2026; kapanmamış 2025)
+    # Subtest: kalemler: brütleştirme (alacaklı 120 → 340, borçlu 320 → 159, KMH 102 → 300, borçlu 360 → 198), düzenleyici 103 eksi, 153 = DSS_t, Aktif = Pasif
+    ok 1 - kalemler: brütleştirme (alacaklı 120 → 340, borçlu 320 → 159, KMH 102 → 300, borçlu 360 → 198), düzenleyici 103 eksi, 153 = DSS_t, Aktif = Pasif
+      ---
+      duration_ms: 11.012364
+      type: 'test'
+      ...
+    # Subtest: hesaplanmış Dönem Net Kârı = aynı t'nin Gelir Tablosu (1 Ocak – t) Dönem Net Kârı; Geçmiş Yıllar — Kapanmamış yıl yıl (2025 kâr → 570 kısmı)
+    ok 2 - hesaplanmış Dönem Net Kârı = aynı t'nin Gelir Tablosu (1 Ocak – t) Dönem Net Kârı; Geçmiş Yıllar — Kapanmamış yıl yıl (2025 kâr → 570 kısmı)
+      ---
+      duration_ms: 1.975474
+      type: 'test'
+      ...
+    # Subtest: Kesin Değil (TEK toplayıcı, kitap §7.4 sırası): açılış, tahmin, borçlu 360, kapanmamış yıl
+    ok 3 - Kesin Değil (TEK toplayıcı, kitap §7.4 sırası): açılış, tahmin, borçlu 360, kapanmamış yıl
+      ---
+      duration_ms: 1.002153
+      type: 'test'
+      ...
+    # Subtest: iç tutarlılık: hesap başına bilançoda gösterilen = defter bakiyesi (153 hariç: DSS_t); brütleştirme yalnız kalem değiştirir
+    ok 4 - iç tutarlılık: hesap başına bilançoda gösterilen = defter bakiyesi (153 hariç: DSS_t); brütleştirme yalnız kalem değiştirir
+      ---
+      duration_ms: 1.004398
+      type: 'test'
+      ...
+    # Subtest: yıl ortası t (2026-02-28): T(t) aynı işlevden; Aktif = Pasif
+    ok 5 - yıl ortası t (2026-02-28): T(t) aynı işlevden; Aktif = Pasif
+      ---
+      duration_ms: 0.737365
+      type: 'test'
+      ...
+    1..5
+ok 8 - Ç6-HESAP Bilanço — elle hesaplanmış örnek (30.06.2026; kapanmamış 2025)
+  ---
+  duration_ms: 16.830939
+  type: 'suite'
+  ...
+# Subtest: Ç6-HESAP Bilanço — kapanmış yıl, ters kayıt, boş veri, tarih
+    # Subtest: kapanmış 2025: Geçmiş Yıllar — Kapanmamış'a GİRMEZ, sonucu 590'da (V.F); Aktif = Pasif; kapanmamis-yil yok
+    ok 1 - kapanmış 2025: Geçmiş Yıllar — Kapanmamış'a GİRMEZ, sonucu 590'da (V.F); Aktif = Pasif; kapanmamis-yil yok
+      ---
+      duration_ms: 0.911566
+      type: 'test'
+      ...
+    # Subtest: kapanış fişi ters kaydedilmiş (closedOn boş): 2025 kapanmamış sayılır, sonucu 570 kısmında; 590 = 0; Aktif = Pasif
+    ok 2 - kapanış fişi ters kaydedilmiş (closedOn boş): 2025 kapanmamış sayılır, sonucu 570 kısmında; 590 = 0; Aktif = Pasif
+      ---
+      duration_ms: 0.788549
+      type: 'test'
+      ...
+    # Subtest: t = 31.12 ve yıl kapanmış: hesaplanmış satır YOK, 153 defterden (N-01 sonrası = DSS)
+    ok 3 - t = 31.12 ve yıl kapanmış: hesaplanmış satır YOK, 153 defterden (N-01 sonrası = DSS)
+      ---
+      duration_ms: 0.421702
+      type: 'test'
+      ...
+    # Subtest: boş veri: bütün kalemler 0, Aktif = Pasif = 0, Kesin Değil yok
+    ok 4 - boş veri: bütün kalemler 0, Aktif = Pasif = 0, Kesin Değil yok
+      ---
+      duration_ms: 0.361195
+      type: 'test'
+      ...
+    # Subtest: tek kayıt: yalnız Kasa açılışı → 100 = 519
+    ok 5 - tek kayıt: yalnız Kasa açılışı → 100 = 519
+      ---
+      duration_ms: 0.462209
+      type: 'test'
+      ...
+    # Subtest: t'den sonraki madde sayılmaz (ileri tarihli hareket); bir gün önce farklı
+    ok 6 - t'den sonraki madde sayılmaz (ileri tarihli hareket); bir gün önce farklı
+      ---
+      duration_ms: 0.95052
+      type: 'test'
+      ...
+    # Subtest: aynı gün kayıtlarının sırası sonucu değiştirmez (ders 31)
+    ok 7 - aynı gün kayıtlarının sırası sonucu değiştirmez (ders 31)
+      ---
+      duration_ms: 3.606958
+      type: 'test'
+      ...
+    # Subtest: geçersiz tarih 400 (29 Şubat 2026 yok); 29 Şubat 2028 geçerli
+    ok 8 - geçersiz tarih 400 (29 Şubat 2026 yok); 29 Şubat 2028 geçerli
+      ---
+      duration_ms: 1.059335
+      type: 'test'
+      ...
+    # Subtest: Bilgi Amaçlı: Defter Türü bilanço esası değil
+    ok 9 - Bilgi Amaçlı: Defter Türü bilanço esası değil
+      ---
+      duration_ms: 0.488954
+      type: 'test'
+      ...
+    1..9
+ok 9 - Ç6-HESAP Bilanço — kapanmış yıl, ters kayıt, boş veri, tarih
+  ---
+  duration_ms: 9.543401
+  type: 'suite'
+  ...
+# Subtest: Ç6-HESAP Bilanço — imkânsız ters bakiye, eksi stok, 127
+    # Subtest: eksi kasa ve borçlu 300 (kesinDegil kuralı): kendi kaleminde işaretli + İmkânsız Ters Bakiye
+    ok 1 - eksi kasa ve borçlu 300 (kesinDegil kuralı): kendi kaleminde işaretli + İmkânsız Ters Bakiye
+      ---
+      duration_ms: 0.45398
+      type: 'test'
+      ...
+    # Subtest: eksi stok (KG-9): ürün değeri 0, Kesin Değil; Aktif = Pasif (fark dönem sonucunda)
+    ok 2 - eksi stok (KG-9): ürün değeri 0, Kesin Değil; Aktif = Pasif (fark dönem sonucunda)
+      ---
+      duration_ms: 0.379209
+      type: 'test'
+      ...
+    # Subtest: alacaklı 127 (carisiz taksit kartı) kart bazında III.D 340'a (EK-2 S. 36; tasarım §10 B-f); borçlu kart 127'de kalır
+    ok 3 - alacaklı 127 (carisiz taksit kartı) kart bazında III.D 340'a (EK-2 S. 36; tasarım §10 B-f); borçlu kart 127'de kalır
+      ---
+      duration_ms: 0.295122
+      type: 'test'
+      ...
+    # Subtest: borçlu 336 cari (iki alt hesaplı satır) TEK grup: I.D 136'ya, kaynak adedi 1, alt hesap kırılımı korunur
+    ok 4 - borçlu 336 cari (iki alt hesaplı satır) TEK grup: I.D 136'ya, kaynak adedi 1, alt hesap kırılımı korunur
+      ---
+      duration_ms: 0.285002
+      type: 'test'
+      ...
+    1..4
+ok 10 - Ç6-HESAP Bilanço — imkânsız ters bakiye, eksi stok, 127
+  ---
+  duration_ms: 1.576611
+  type: 'suite'
+  ...
+# Subtest: Ç6-HESAP Bilanço — Kesin Değil'in tur 2 nedenleri (B-d, Aktif ≠ Pasif, Kural Değişikliği Farkı)
+    # Subtest: dengesiz madde: fark satırı (kayıt değil) + 'Defter Mutabakatı Farkı ya da Dengesiz Madde' + 'Aktif ile Pasif Eşit Değil' (elle: B 100 5,00 / A 600 4,00 → fark 1,00)
+    ok 1 - dengesiz madde: fark satırı (kayıt değil) + 'Defter Mutabakatı Farkı ya da Dengesiz Madde' + 'Aktif ile Pasif Eşit Değil' (elle: B 100 5,00 / A 600 4,00 → fark 1,00)
+      ---
+      duration_ms: 0.721908
+      type: 'test'
+      ...
+    # Subtest: B-d: Defter Mutabakatı başarısızsa (ledger.check() → reconcile) neden + ayrıntı; verilmezse denetlenmemiş (neden yok); başarılıysa yok
+    ok 2 - B-d: Defter Mutabakatı başarısızsa (ledger.check() → reconcile) neden + ayrıntı; verilmezse denetlenmemiş (neden yok); başarılıysa yok
+      ---
+      duration_ms: 1.696421
+      type: 'test'
+      ...
+    # Subtest: Kural Değişikliği Farkı (Ç3): t'ye kadarki yılların satırları; t'den sonraki yıl sayılmaz
+    ok 3 - Kural Değişikliği Farkı (Ç3): t'ye kadarki yılların satırları; t'den sonraki yıl sayılmaz
+      ---
+      duration_ms: 0.821029
+      type: 'test'
+      ...
+    1..3
+ok 11 - Ç6-HESAP Bilanço — Kesin Değil'in tur 2 nedenleri (B-d, Aktif ≠ Pasif, Kural Değişikliği Farkı)
+  ---
+  duration_ms: 3.397521
+  type: 'suite'
+  ...
+# (node:28583) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28583) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28583) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28583) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28583) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28583) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28583) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28583) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28583) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28583) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28583) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28583) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28583) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.0 Ç6-HESAP tur 4 — S236 = A: kilitli dönemin değerlemesi kilit anında dondurulur
+    # Subtest: kart fiyatı / tür / silme / geri alma kilitli 2025'i değiştirmez; açık yıl güncel kartla (dönem başı donmuş); kilit kaldır → güncel kart; yeniden kilit → yeni dondurma
+    ok 1 - kart fiyatı / tür / silme / geri alma kilitli 2025'i değiştirmez; açık yıl güncel kartla (dönem başı donmuş); kilit kaldır → güncel kart; yeniden kilit → yeni dondurma
+      ---
+      duration_ms: 14184.993933
+      type: 'test'
+      ...
+# (node:28583) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28583) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28583) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28583) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: v2.4.9'dan göçle gelen kilitli veri: göç 54 kartları yazar; ürünler Hizmet'e çevrilince kilitli dönem değişmez (kilitsiz kopyada değişir)
+    ok 2 - v2.4.9'dan göçle gelen kilitli veri: göç 54 kartları yazar; ürünler Hizmet'e çevrilince kilitli dönem değişmez (kilitsiz kopyada değişir)
+      ---
+      duration_ms: 4378.075306
+      type: 'test'
+      ...
+    1..2
+ok 12 - 2.5.0 Ç6-HESAP tur 4 — S236 = A: kilitli dönemin değerlemesi kilit anında dondurulur
+  ---
+  duration_ms: 18564.195866
+  type: 'suite'
+  ...
+# (node:28632) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Ç6-HESAP değerleme — hareket sınıfı (defterin 153 maddeleriyle aynı ayrım)
+    # Subtest: açılış / alış / alış iadesi / yalnız miktar
+    ok 1 - açılış / alış / alış iadesi / yalnız miktar
+      ---
+      duration_ms: 0.599127
+      type: 'test'
+      ...
+    1..1
+ok 13 - Ç6-HESAP değerleme — hareket sınıfı (defterin 153 maddeleriyle aynı ayrım)
+  ---
+  duration_ms: 1.551241
+  type: 'suite'
+  ...
+# Subtest: Ç6-HESAP değerleme — dönemsel ağırlıklı ortalama, iki yıl (DBS = önceki yıl DSS, KG-12 A)
+    # Subtest: 2025 yıl sonu: DSS 108,00, SMM 1.242,00
+    ok 1 - 2025 yıl sonu: DSS 108,00, SMM 1.242,00
+      ---
+      duration_ms: 1.352293
+      type: 'test'
+      ...
+    # Subtest: 2026: DBS = 2025 DSS; 31.01 DSS 108,00; 31.03 DSS 448,00, SMM 320,00
+    ok 2 - 2026: DBS = 2025 DSS; 31.01 DSS 108,00; 31.03 DSS 448,00, SMM 320,00
+      ---
+      duration_ms: 0.40029
+      type: 'test'
+      ...
+    # Subtest: yıl sonu ile 31 Aralık 'at' aynı (tek işlev)
+    ok 3 - yıl sonu ile 31 Aralık 'at' aynı (tek işlev)
+      ---
+      duration_ms: 0.124414
+      type: 'test'
+      ...
+    1..3
+ok 14 - Ç6-HESAP değerleme — dönemsel ağırlıklı ortalama, iki yıl (DBS = önceki yıl DSS, KG-12 A)
+  ---
+  duration_ms: 2.088069
+  type: 'suite'
+  ...
+# Subtest: Ç6-HESAP değerleme — G-1 yuvarlama, KG-9, KG-10, M5, 29 Şubat, silinen ürün, eksi birim maliyet
+    # Subtest: G-1: ürün başına kuruşa yarım yukarı, toplam = yuvarlanmış satırlar
+    ok 1 - G-1: ürün başına kuruşa yarım yukarı, toplam = yuvarlanmış satırlar
+      ---
+      duration_ms: 0.599789
+      type: 'test'
+      ...
+    # Subtest: KG-9 A: eksi miktar 0 değer + eksi stok listesi; M5: ertesi yıl eksi dönem başı ortalamada 0, miktar devri eksi dahil
+    ok 2 - KG-9 A: eksi miktar 0 değer + eksi stok listesi; M5: ertesi yıl eksi dönem başı ortalamada 0, miktar devri eksi dahil
+      ---
+      duration_ms: 0.448025
+      type: 'test'
+      ...
+    # Subtest: KG-10 A: alışı ve DBS'si olmayan ürün kartın alış fiyatıyla; fiyat da yoksa 0 + uyarı
+    ok 3 - KG-10 A: alışı ve DBS'si olmayan ürün kartın alış fiyatıyla; fiyat da yoksa 0 + uyarı
+      ---
+      duration_ms: 0.518386
+      type: 'test'
+      ...
+    # Subtest: 29 Şubat (artık yıl 2028): alış 29.02'de; 28.02'de stok yok, 29.02'de 30,00
+    ok 4 - 29 Şubat (artık yıl 2028): alış 29.02'de; 28.02'de stok yok, 29.02'de 30,00
+      ---
+      duration_ms: 2.790305
+      type: 'test'
+      ...
+    # Subtest: silinmiş ürün kartı silindiği günden itibaren envantere girmez (tasarım §3, S-a A); öncesinde girer
+    ok 5 - silinmiş ürün kartı silindiği günden itibaren envantere girmez (tasarım §3, S-a A); öncesinde girer
+      ---
+      duration_ms: 0.491943
+      type: 'test'
+      ...
+    # Subtest: alış iadesi alışlardan değerliyse birim maliyet 0'a kırpılır, kırpılan tutar listede (S209 = B; tur 1'in 'eksi değer + uyarı' beklentisi kararla değişti)
+    ok 6 - alış iadesi alışlardan değerliyse birim maliyet 0'a kırpılır, kırpılan tutar listede (S209 = B; tur 1'in 'eksi değer + uyarı' beklentisi kararla değişti)
+      ---
+      duration_ms: 0.40884
+      type: 'test'
+      ...
+    # Subtest: alış iadesi birim maliyeti DÜŞÜRÜR / YÜKSELTİR (iade fiyatı ortalamadan farklıysa)
+    ok 7 - alış iadesi birim maliyeti DÜŞÜRÜR / YÜKSELTİR (iade fiyatı ortalamadan farklıysa)
+      ---
+      duration_ms: 0.169213
+      type: 'test'
+      ...
+    # Subtest: sonradan açılan ürünün açılışı (M-07) kendi yılının dönem başıdır; boş veri 0
+    ok 8 - sonradan açılan ürünün açılışı (M-07) kendi yılının dönem başıdır; boş veri 0
+      ---
+      duration_ms: 0.232781
+      type: 'test'
+      ...
+    1..8
+ok 15 - Ç6-HESAP değerleme — G-1 yuvarlama, KG-9, KG-10, M5, 29 Şubat, silinen ürün, eksi birim maliyet
+  ---
+  duration_ms: 6.172583
+  type: 'suite'
+  ...
+# (node:28639) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28639) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28639) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28639) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28639) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28639) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Ç6-HESAP tur 3 — B-g (b): donmuş toplamlarla okuma ↔ eski okuma BİREBİR (Bilanço, Gelir Tablosu; kilitli / kilitsiz, kapanış fişi, kural farkı)
+    # Subtest: kilitsiz → boş donmuş dönem → kilit 31.03.2026 (kural farkıyla) → kilit kaldır + Kapanış Fişi 31.12.2025 + yeniden kilit → kilit 30.06.2026: her aşamada BİREBİR
+    ok 1 - kilitsiz → boş donmuş dönem → kilit 31.03.2026 (kural farkıyla) → kilit kaldır + Kapanış Fişi 31.12.2025 + yeniden kilit → kilit 30.06.2026: her aşamada BİREBİR
+      ---
+      duration_ms: 2344.003518
+      type: 'test'
+      ...
+# (node:28639) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: uç (iş parçacığı) = iş parçacığısız yeni okuma = eski okuma — kilitli t (30.06.2026 kilidiyle)
+    ok 2 - uç (iş parçacığı) = iş parçacığısız yeni okuma = eski okuma — kilitli t (30.06.2026 kilidiyle)
+      ---
+      duration_ms: 921.578371
+      type: 'test'
+      ...
+    1..2
+ok 16 - Ç6-HESAP tur 3 — B-g (b): donmuş toplamlarla okuma ↔ eski okuma BİREBİR (Bilanço, Gelir Tablosu; kilitli / kilitsiz, kapanış fişi, kural farkı)
+  ---
+  duration_ms: 4231.240871
+  type: 'suite'
+  ...
+# Subtest: Ç6-HESAP tur 3 — B-g (b) saf işlevler: donmuş toplam ↔ madde madde (elle maddeler; sınıf, sıra, dengesiz madde)
+    # Subtest: kapsam 2025-06-01: Bilanço (her t) ve Gelir Tablosu (her dönem) — donmuş toplam + kuyruk = madde madde
+    ok 1 - kapsam 2025-06-01: Bilanço (her t) ve Gelir Tablosu (her dönem) — donmuş toplam + kuyruk = madde madde
+      ---
+      duration_ms: 4.476443
+      type: 'test'
+      ...
+    # Subtest: kapsam 2025-12-31: Bilanço (her t) ve Gelir Tablosu (her dönem) — donmuş toplam + kuyruk = madde madde
+    ok 2 - kapsam 2025-12-31: Bilanço (her t) ve Gelir Tablosu (her dönem) — donmuş toplam + kuyruk = madde madde
+      ---
+      duration_ms: 3.328475
+      type: 'test'
+      ...
+    # Subtest: kapsam 2026-03-31: Bilanço (her t) ve Gelir Tablosu (her dönem) — donmuş toplam + kuyruk = madde madde
+    ok 3 - kapsam 2026-03-31: Bilanço (her t) ve Gelir Tablosu (her dönem) — donmuş toplam + kuyruk = madde madde
+      ---
+      duration_ms: 3.157366
+      type: 'test'
+      ...
+    # Subtest: ön koşul: elle maddelerde ayrıntı sırası ilk görünüş sırası (197, 196 ve 695, 690 — sıralı değil), dengesiz madde sayılır
+    ok 4 - ön koşul: elle maddelerde ayrıntı sırası ilk görünüş sırası (197, 196 ve 695, 690 — sıralı değil), dengesiz madde sayılır
+      ---
+      duration_ms: 0.677277
+      type: 'test'
+      ...
+    1..4
+ok 17 - Ç6-HESAP tur 3 — B-g (b) saf işlevler: donmuş toplam ↔ madde madde (elle maddeler; sınıf, sıra, dengesiz madde)
+  ---
+  duration_ms: 12.014672
+  type: 'suite'
+  ...
+# (node:28703) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Ç6-HESAP Gelir Tablosu — sınıflama hesap önekinden, planla tutarlı
+    # Subtest: planda gelir tablosu kalemi olan her hesap önek sınıflamasıyla AYNI kaleme ve satıra düşer
+    ok 1 - planda gelir tablosu kalemi olan her hesap önek sınıflamasıyla AYNI kaleme ve satıra düşer
+      ---
+      duration_ms: 1.84701
+      type: 'test'
+      ...
+    # Subtest: planda olmayan önekler: 601 A, 611 B, 661 H, 679 I; 690 / 692 / 650 sınıflanamaz; 1–5 sınıfı gelir tablosu dışı; alt hesap ana önekle
+    ok 2 - planda olmayan önekler: 601 A, 611 B, 661 H, 679 I; 690 / 692 / 650 sınıflanamaz; 1–5 sınıfı gelir tablosu dışı; alt hesap ana önekle
+      ---
+      duration_ms: 0.203919
+      type: 'test'
+      ...
+    1..2
+ok 18 - Ç6-HESAP Gelir Tablosu — sınıflama hesap önekinden, planla tutarlı
+  ---
+  duration_ms: 5.894965
+  type: 'suite'
+  ...
+# Subtest: Ç6-HESAP Gelir Tablosu — elle hesaplanmış örnek (Q1, Q2, yıl, aylar)
+    # Subtest: Q1: kalemler, 7/A yansıtma, .90 alt satırlar, ara toplamlar, tahmini satışların maliyeti
+    ok 1 - Q1: kalemler, 7/A yansıtma, .90 alt satırlar, ara toplamlar, tahmini satışların maliyeti
+      ---
+      duration_ms: 3.673601
+      type: 'test'
+      ...
+    # Subtest: Q2: 780 → 660 Finansman Giderleri; satışların maliyeti T(30.06) − T(31.03) = 0; kapanış sınıfı maddesi hiçbir dönemde yok
+    ok 2 - Q2: 780 → 660 Finansman Giderleri; satışların maliyeti T(30.06) − T(31.03) = 0; kapanış sınıfı maddesi hiçbir dönemde yok
+      ---
+      duration_ms: 0.764932
+      type: 'test'
+      ...
+    # Subtest: aylar toplamı = çeyrek = yıl (her kalem, satışların maliyeti dahil — EK-1 M6)
+    ok 3 - aylar toplamı = çeyrek = yıl (her kalem, satışların maliyeti dahil — EK-1 M6)
+      ---
+      duration_ms: 1.767895
+      type: 'test'
+      ...
+    # Subtest: dönem sınırı: 31.03 maddesi Q1'de, 01.04 maddesi Q2'de (bir gün kaydırma yakalanır)
+    ok 4 - dönem sınırı: 31.03 maddesi Q1'de, 01.04 maddesi Q2'de (bir gün kaydırma yakalanır)
+      ---
+      duration_ms: 0.310708
+      type: 'test'
+      ...
+    # Subtest: boş dönem: bütün kalemler 0, Kesin Değil yok (stok etkilenmedi), dipnotlar var
+    ok 5 - boş dönem: bütün kalemler 0, Kesin Değil yok (stok etkilenmedi), dipnotlar var
+      ---
+      duration_ms: 0.30557
+      type: 'test'
+      ...
+    # Subtest: tek kayıt: yalnız bir satış faturası
+    ok 6 - tek kayıt: yalnız bir satış faturası
+      ---
+      duration_ms: 0.248918
+      type: 'test'
+      ...
+    1..6
+ok 19 - Ç6-HESAP Gelir Tablosu — elle hesaplanmış örnek (Q1, Q2, yıl, aylar)
+  ---
+  duration_ms: 7.451055
+  type: 'suite'
+  ...
+# Subtest: Ç6-HESAP Gelir Tablosu — Kesin Değil, dipnotlar, hata
+    # Subtest: dengesiz madde, sınıflandırılmamış hesap (690 olağan maddede), Kural Değişikliği Farkı (yıl satırı), Bilgi Amaçlı — TEK toplayıcı sırası
+    ok 1 - dengesiz madde, sınıflandırılmamış hesap (690 olağan maddede), Kural Değişikliği Farkı (yıl satırı), Bilgi Amaçlı — TEK toplayıcı sırası
+      ---
+      duration_ms: 0.585467
+      type: 'test'
+      ...
+    # Subtest: eksi stok (KG-9) Kesin Değil nedeni
+    ok 2 - eksi stok (KG-9) Kesin Değil nedeni
+      ---
+      duration_ms: 0.367991
+      type: 'test'
+      ...
+    # Subtest: yılda 621 hareketi (N-01 yazılmış) varsa o yıl kesin: tahmin eklenmez, defterdeki 621 D kaleminde
+    ok 3 - yılda 621 hareketi (N-01 yazılmış) varsa o yıl kesin: tahmin eklenmez, defterdeki 621 D kaleminde
+      ---
+      duration_ms: 0.291155
+      type: 'test'
+      ...
+    # Subtest: dipnot 3 (770.90 tutarı) ve dipnot 6 (.90 gelir / gider)
+    ok 4 - dipnot 3 (770.90 tutarı) ve dipnot 6 (.90 gelir / gider)
+      ---
+      duration_ms: 0.35042
+      type: 'test'
+      ...
+    # Subtest: çapraz yıl ve geçersiz aralık 400 (kodlanmadı — tasarım §10 S-b)
+    ok 5 - çapraz yıl ve geçersiz aralık 400 (kodlanmadı — tasarım §10 S-b)
+      ---
+      duration_ms: 0.400684
+      type: 'test'
+      ...
+    # Subtest: dönemin Kural Değişikliği Farkı: donmuş ↔ güncel yıl × hesap toplamı (6 / 7 ve 153); fiş maddesi ve dönem dışı karşılaştırılmaz
+    ok 6 - dönemin Kural Değişikliği Farkı: donmuş ↔ güncel yıl × hesap toplamı (6 / 7 ve 153); fiş maddesi ve dönem dışı karşılaştırılmaz
+      ---
+      duration_ms: 0.467016
+      type: 'test'
+      ...
+    # Subtest: toplayıcı: verilmeyen bulgu neden yazmaz; Bilanço nedenleri aynı işlevden (tur 2)
+    ok 7 - toplayıcı: verilmeyen bulgu neden yazmaz; Bilanço nedenleri aynı işlevden (tur 2)
+      ---
+      duration_ms: 0.126714
+      type: 'test'
+      ...
+    1..7
+ok 20 - Ç6-HESAP Gelir Tablosu — Kesin Değil, dipnotlar, hata
+  ---
+  duration_ms: 2.83892
+  type: 'suite'
+  ...
+# (node:28712) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28712) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28712) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.0 Ç6-HESAP tur 4 — ORTA-2: Kural Farkı Düzeltme Fişi'nden sonra Kesin Değil (Yönetim'in KALAN'ı)
+    # Subtest: kasa: fişten sonra t ≥ fiş günü neden yok + bilgi satırı (Yönetim kalan 0); fişten önceki t'ler AYNEN; Aktif = Pasif
+    ok 1 - kasa: fişten sonra t ≥ fiş günü neden yok + bilgi satırı (Yönetim kalan 0); fişten önceki t'ler AYNEN; Aktif = Pasif
+      ---
+      duration_ms: 2729.784843
+      type: 'test'
+      ...
+# (node:28712) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kasa: hızlı yol ↔ Yönetim planı EŞDEĞER (fişten önce ve sonra)
+    ok 2 - kasa: hızlı yol ↔ Yönetim planı EŞDEĞER (fişten önce ve sonra)
+      ---
+      duration_ms: 471.95956
+      type: 'test'
+      ...
+# (node:28712) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28712) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28712) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28712) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28712) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: satis-fatura: fişten sonra t ≥ fiş günü neden yok + bilgi satırı (Yönetim kalan 0); fişten önceki t'ler AYNEN; Aktif = Pasif
+    ok 3 - satis-fatura: fişten sonra t ≥ fiş günü neden yok + bilgi satırı (Yönetim kalan 0); fişten önceki t'ler AYNEN; Aktif = Pasif
+      ---
+      duration_ms: 2497.458772
+      type: 'test'
+      ...
+# (node:28712) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: satis-fatura: hızlı yol ↔ Yönetim planı EŞDEĞER (fişten önce ve sonra)
+    ok 4 - satis-fatura: hızlı yol ↔ Yönetim planı EŞDEĞER (fişten önce ve sonra)
+      ---
+      duration_ms: 433.04916
+      type: 'test'
+      ...
+# (node:28712) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28712) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: banka: fişten sonra t ≥ fiş günü neden yok + bilgi satırı (Yönetim kalan 0); fişten önceki t'ler AYNEN; Aktif = Pasif
+    ok 5 - banka: fişten sonra t ≥ fiş günü neden yok + bilgi satırı (Yönetim kalan 0); fişten önceki t'ler AYNEN; Aktif = Pasif
+      ---
+      duration_ms: 2442.742157
+      type: 'test'
+      ...
+# (node:28712) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: banka: hızlı yol ↔ Yönetim planı EŞDEĞER (fişten önce ve sonra)
+    ok 6 - banka: hızlı yol ↔ Yönetim planı EŞDEĞER (fişten önce ve sonra)
+      ---
+      duration_ms: 460.995602
+      type: 'test'
+      ...
+# (node:28712) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28712) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: taksit: fişten sonra t ≥ fiş günü neden yok + bilgi satırı (Yönetim kalan 0); fişten önceki t'ler AYNEN; Aktif = Pasif
+    ok 7 - taksit: fişten sonra t ≥ fiş günü neden yok + bilgi satırı (Yönetim kalan 0); fişten önceki t'ler AYNEN; Aktif = Pasif
+      ---
+      duration_ms: 2431.148004
+      type: 'test'
+      ...
+# (node:28712) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: taksit: hızlı yol ↔ Yönetim planı EŞDEĞER (fişten önce ve sonra)
+    ok 8 - taksit: hızlı yol ↔ Yönetim planı EŞDEĞER (fişten önce ve sonra)
+      ---
+      duration_ms: 499.25477
+      type: 'test'
+      ...
+# (node:28712) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28712) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kasa: fişten sonra kilit 31.12.2025'e geri çekilir → fişin 770 / 770.90 satırı fazla → neden KALAN ile (Yönetim ön izlemesinin satırları)
+    ok 9 - kasa: fişten sonra kilit 31.12.2025'e geri çekilir → fişin 770 / 770.90 satırı fazla → neden KALAN ile (Yönetim ön izlemesinin satırları)
+      ---
+      duration_ms: 1066.081743
+      type: 'test'
+      ...
+# (node:28712) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: taksit: fiş ters kaydedilince ters kaydın gününden itibaren neden geri gelir; fiş ile ters kayıt arasında bilgi satırı
+    ok 10 - taksit: fiş ters kaydedilince ters kaydın gününden itibaren neden geri gelir; fiş ile ters kayıt arasında bilgi satırı
+      ---
+      duration_ms: 1193.90168
+      type: 'test'
+      ...
+    1..10
+ok 21 - 2.5.0 Ç6-HESAP tur 4 — ORTA-2: Kural Farkı Düzeltme Fişi'nden sonra Kesin Değil (Yönetim'in KALAN'ı)
+  ---
+  duration_ms: 14228.660118
+  type: 'suite'
+  ...
+# (node:28865) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: S209 = B — alış iadesi alışlardan değerliyse birim maliyet 0'a kırpılır + Kesin Değil (kırpılan tutar görünür)
+    # Subtest: değerleme: ürün değeri 0 (−50,00 değil), kırpılan −50,00 ürün ayrıntısında ve toplu listede
+    ok 1 - değerleme: ürün değeri 0 (−50,00 değil), kırpılan −50,00 ürün ayrıntısında ve toplu listede
+      ---
+      duration_ms: 1.607896
+      type: 'test'
+      ...
+    # Subtest: Gelir Tablosu: satışların maliyeti T = −50,00 − 0 = −50,00; Kesin Değil 'Eksi Birim Maliyet' + ayrıntı
+    ok 2 - Gelir Tablosu: satışların maliyeti T = −50,00 − 0 = −50,00; Kesin Değil 'Eksi Birim Maliyet' + ayrıntı
+      ---
+      duration_ms: 1.845487
+      type: 'test'
+      ...
+    # Subtest: Bilanço aynı değerlemeyi okur: 153 = 0, aynı neden; Aktif = Pasif
+    ok 3 - Bilanço aynı değerlemeyi okur: 153 = 0, aynı neden; Aktif = Pasif
+      ---
+      duration_ms: 2.892803
+      type: 'test'
+      ...
+    1..3
+ok 22 - S209 = B — alış iadesi alışlardan değerliyse birim maliyet 0'a kırpılır + Kesin Değil (kırpılan tutar görünür)
+  ---
+  duration_ms: 7.188488
+  type: 'suite'
+  ...
+# (node:28874) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.0 Ç6-HESAP tur 5 — KALAN'ın kapsam okuması tek çağrıda: yanıtlar tur 4 ile BAYT BAYT aynı (13 kilitli fikstür)
+    # Subtest: bos: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 1 - bos: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 678.401345
+      type: 'test'
+      ...
+# (node:28874) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28874) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: satis-fatura: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 2 - satis-fatura: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 1032.623263
+      type: 'test'
+      ...
+# (node:28874) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: alis-fatura: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 3 - alis-fatura: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 521.825196
+      type: 'test'
+      ...
+# (node:28874) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28874) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kasa: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 4 - kasa: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 920.09329
+      type: 'test'
+      ...
+# (node:28874) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28874) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: banka: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 5 - banka: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 950.254019
+      type: 'test'
+      ...
+# (node:28874) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28874) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: pos: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 6 - pos: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 977.89084
+      type: 'test'
+      ...
+# (node:28874) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28874) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: cek-senet: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 7 - cek-senet: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 923.504432
+      type: 'test'
+      ...
+# (node:28874) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28874) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: taksit: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 8 - taksit: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 964.568315
+      type: 'test'
+      ...
+# (node:28874) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28874) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: elle-borc-alacak: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 9 - elle-borc-alacak: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 934.269888
+      type: 'test'
+      ...
+# (node:28874) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: acilis: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 10 - acilis: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 502.212942
+      type: 'test'
+      ...
+# (node:28874) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28874) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: stok: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 11 - stok: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 985.452622
+      type: 'test'
+      ...
+# (node:28874) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28874) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: supheli: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 12 - supheli: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 977.011246
+      type: 'test'
+      ...
+# (node:28874) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: vergi: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+    ok 13 - vergi: fişten önce / sonra / kilit 30.09.2026 (through < kapsam) — Gelir Tablosu ve Bilanço yeni = tur 4; parçalar eşdeğer
+      ---
+      duration_ms: 496.001252
+      type: 'test'
+      ...
+# (node:28874) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28874) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kasa: fişten sonra kilit 31.12.2025'e geri çekilir (KALAN ≠ 0) — yeni = tur 4
+    ok 14 - kasa: fişten sonra kilit 31.12.2025'e geri çekilir (KALAN ≠ 0) — yeni = tur 4
+      ---
+      duration_ms: 1032.556579
+      type: 'test'
+      ...
+# (node:28874) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28874) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: taksit: fiş ters kaydedilir (20.10.2026) — fiş ile ters kayıt arası ve sonrası yeni = tur 4
+    ok 15 - taksit: fiş ters kaydedilir (20.10.2026) — fiş ile ters kayıt arası ve sonrası yeni = tur 4
+      ---
+      duration_ms: 847.358271
+      type: 'test'
+      ...
+    # Subtest: sınama boş geçmedi: fiş en az dört sınıfta yazıldı, KALAN yolu koştu
+    ok 16 - sınama boş geçmedi: fiş en az dört sınıfta yazıldı, KALAN yolu koştu
+      ---
+      duration_ms: 0.291397
+      type: 'test'
+      ...
+    # fiş yazılan sınıf 9 · KALAN yolunun koştuğu okuma 126
+    1..16
+ok 23 - 2.5.0 Ç6-HESAP tur 5 — KALAN'ın kapsam okuması tek çağrıda: yanıtlar tur 4 ile BAYT BAYT aynı (13 kilitli fikstür)
+  ---
+  duration_ms: 12747.184807
+  type: 'suite'
+  ...
+# Subtest: 2.5.0 Ç6-HESAP tur 5 — frozenSums ruleThrough sınırları
+    # Subtest: ruleThrough < through reddedilir; kapsam yokken outside boş
+    ok 1 - ruleThrough < through reddedilir; kapsam yokken outside boş
+      ---
+      duration_ms: 0.465069
+      type: 'test'
+      ...
+    1..1
+ok 24 - 2.5.0 Ç6-HESAP tur 5 — frozenSums ruleThrough sınırları
+  ---
+  duration_ms: 0.538028
+  type: 'suite'
+  ...
+# (node:28933) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Ç6-HESAP okuma ucu — API'den girilen veri, iş parçacığı, yetki, kilit, iki şirket
+    # Subtest: Gelir Tablosu [01.01, 30.09] elle hesaplanan sayılarla; tahmini satışların maliyeti 1.242,00
+    ok 1 - Gelir Tablosu [01.01, 30.09] elle hesaplanan sayılarla; tahmini satışların maliyeti 1.242,00
+      ---
+      duration_ms: 201.500948
+      type: 'test'
+      ...
+# (node:28933) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28933) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: iç tutarlılık: kalemlerin defter tutarları Hesap Planı Mizanı'nın 6 / 7 hareketleriyle birebir (yıl, çeyrek, ay, boş ay)
+    ok 2 - iç tutarlılık: kalemlerin defter tutarları Hesap Planı Mizanı'nın 6 / 7 hareketleriyle birebir (yıl, çeyrek, ay, boş ay)
+      ---
+      duration_ms: 1116.055976
+      type: 'test'
+      ...
+# (node:28933) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: iş parçacığı ↔ iş parçacığısız sonuç birebir; değerleme ucu; önbellek veri değişince düşer
+    ok 3 - iş parçacığı ↔ iş parçacığısız sonuç birebir; değerleme ucu; önbellek veri değişince düşer
+      ---
+      duration_ms: 426.106078
+      type: 'test'
+      ...
+# (node:28933) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28933) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: varsayılan dönem Bu Yıl; çapraz yıl 400 gelir-tablosu-tek-yil; geçersiz tarih 400
+    ok 4 - varsayılan dönem Bu Yıl; çapraz yıl 400 gelir-tablosu-tek-yil; geçersiz tarih 400
+      ---
+      duration_ms: 775.989859
+      type: 'test'
+      ...
+    # Subtest: yetki: Muhasebe görür; Personel ve Avukat 403 (Ana Defter raporlarıyla aynı)
+    ok 5 - yetki: Muhasebe görür; Personel ve Avukat 403 (Ana Defter raporlarıyla aynı)
+      ---
+      duration_ms: 501.840567
+      type: 'test'
+      ...
+# (node:28933) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kilitli dönem DONMUŞ defterden, açık dönem canlı türetmeden; kural farkı Kesin Değil nedeni
+    ok 6 - kilitli dönem DONMUŞ defterden, açık dönem canlı türetmeden; kural farkı Kesin Değil nedeni
+      ---
+      duration_ms: 655.023106
+      type: 'test'
+      ...
+# (node:28933) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28933) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: iki şirket: ikinci şirketin Gelir Tablosu boş, birinci şirketinkini görmez; geri dönünce sayılar aynı
+    ok 7 - iki şirket: ikinci şirketin Gelir Tablosu boş, birinci şirketinkini görmez; geri dönünce sayılar aynı
+      ---
+      duration_ms: 930.778621
+      type: 'test'
+      ...
+    1..7
+ok 25 - Ç6-HESAP okuma ucu — API'den girilen veri, iş parçacığı, yetki, kilit, iki şirket
+  ---
+  duration_ms: 5384.207959
+  type: 'suite'
+  ...
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:28999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# sınıf testi: 13 sınıf × 2 kip; 78 fark; yazılı olmayan 0, değeri değişen 0, kapanmış ama listede duran 0
+#   karar başına: K1 (KG-1 A, M-01…M-07, S47; 30.10 açılış düzeni) 18 · KG-11 A (YÜKSEK-1) 12 · çekirdek §13 + kitap §5.1 (dönemsel ağırlıklı ortalama) 12 · K1 (KG-1 A, M-01…M-07, S47; 30.10 açılış düzeni) + KG-16 A 6 · KG-11 A (YÜKSEK-1) + S-06 12 · BANKA-MODULU-PLAN §3.11b (12.10.2026) 4 · KG-8 / F-08 (Ç7b — iade KDV'si: satıştan iade KDV'si 191, alıştan iade KDV'si 391; BAŞ MİMAR KARARI 05.11 Ç7b, kural kitabı P2) 8 · KG-2 A (Ç7b — taksit kartı 'Yeni Borç' H-03: 602 → 600.90 Belgesiz Satışlar) 6
+# Subtest: 2.5.0 Ç6-HESAP — v2.4.9 GERÇEK verisinde sınıf sınıf (kilitsiz / kilitli) Gelir Tablosu, Bilanço, değerleme ↔ v2.4.9'un kendi sayıları (her fark karar numarasıyla)
+    # Subtest: fikstür bugünkü kodla: bütün farklar beklenen-farklar.json'da, değerleri aynı; listede kapanmış fark yok; her sınıfta Aktif = Pasif
+    ok 1 - fikstür bugünkü kodla: bütün farklar beklenen-farklar.json'da, değerleri aynı; listede kapanmış fark yok; her sınıfta Aktif = Pasif
+      ---
+      duration_ms: 59765.222825
+      type: 'test'
+      ...
+    1..1
+ok 26 - 2.5.0 Ç6-HESAP — v2.4.9 GERÇEK verisinde sınıf sınıf (kilitsiz / kilitli) Gelir Tablosu, Bilanço, değerleme ↔ v2.4.9'un kendi sayıları (her fark karar numarasıyla)
+  ---
+  duration_ms: 59766.093451
+  type: 'suite'
+  ...
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.2 Ç6-ÖN BULGU-1 — kilit fişin yılından önceye geri çekilmiş (2.5.1 verisi): Gelir Tablosu'nun nedeni KALAN ile
+    # Subtest: kasa: KALAN ≠ 0 — fişi içeren Gelir Tablosu'nda neden KALAN tutarla (Bilanço ve Yönetim ile aynı), dönem dışı ve tutarlar AYNEN
+    ok 1 - kasa: KALAN ≠ 0 — fişi içeren Gelir Tablosu'nda neden KALAN tutarla (Bilanço ve Yönetim ile aynı), dönem dışı ve tutarlar AYNEN
+      ---
+      duration_ms: 4618.473879
+      type: 'test'
+      ...
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kasa: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı
+    ok 2 - kasa: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı
+      ---
+      duration_ms: 4163.28307
+      type: 'test'
+      ...
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kasa: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): iki tabloda neden = fişin tersi (M21), tutarlar 2.5.1 ile AYNEN; yeni kodda bu durum kurulamaz (409)
+    ok 3 - kasa: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): iki tabloda neden = fişin tersi (M21), tutarlar 2.5.1 ile AYNEN; yeni kodda bu durum kurulamaz (409)
+      ---
+      duration_ms: 3991.022088
+      type: 'test'
+      ...
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: pos: KALAN ≠ 0 — fişi içeren Gelir Tablosu'nda neden KALAN tutarla (Bilanço ve Yönetim ile aynı), dönem dışı ve tutarlar AYNEN
+    ok 4 - pos: KALAN ≠ 0 — fişi içeren Gelir Tablosu'nda neden KALAN tutarla (Bilanço ve Yönetim ile aynı), dönem dışı ve tutarlar AYNEN
+      ---
+      duration_ms: 4205.789567
+      type: 'test'
+      ...
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: pos: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı
+    ok 5 - pos: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı
+      ---
+      duration_ms: 4249.363545
+      type: 'test'
+      ...
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: pos: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): iki tabloda neden = fişin tersi (M21), tutarlar 2.5.1 ile AYNEN; yeni kodda bu durum kurulamaz (409)
+    ok 6 - pos: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): iki tabloda neden = fişin tersi (M21), tutarlar 2.5.1 ile AYNEN; yeni kodda bu durum kurulamaz (409)
+      ---
+      duration_ms: 4134.718455
+      type: 'test'
+      ...
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: stok: KALAN ≠ 0 — fişi içeren Gelir Tablosu'nda neden KALAN tutarla (Bilanço ve Yönetim ile aynı), dönem dışı ve tutarlar AYNEN
+    ok 7 - stok: KALAN ≠ 0 — fişi içeren Gelir Tablosu'nda neden KALAN tutarla (Bilanço ve Yönetim ile aynı), dönem dışı ve tutarlar AYNEN
+      ---
+      duration_ms: 4475.735761
+      type: 'test'
+      ...
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: stok: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı
+    ok 8 - stok: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı
+      ---
+      duration_ms: 4595.488166
+      type: 'test'
+      ...
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: stok: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): iki tabloda neden = fişin tersi (M21), tutarlar 2.5.1 ile AYNEN; yeni kodda bu durum kurulamaz (409)
+    ok 9 - stok: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): iki tabloda neden = fişin tersi (M21), tutarlar 2.5.1 ile AYNEN; yeni kodda bu durum kurulamaz (409)
+      ---
+      duration_ms: 4285.316645
+      type: 'test'
+      ...
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: elle-borc-alacak: KALAN ≠ 0 — fişi içeren Gelir Tablosu'nda neden KALAN tutarla (Bilanço ve Yönetim ile aynı), dönem dışı ve tutarlar AYNEN
+    ok 10 - elle-borc-alacak: KALAN ≠ 0 — fişi içeren Gelir Tablosu'nda neden KALAN tutarla (Bilanço ve Yönetim ile aynı), dönem dışı ve tutarlar AYNEN
+      ---
+      duration_ms: 4395.664006
+      type: 'test'
+      ...
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: elle-borc-alacak: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı
+    ok 11 - elle-borc-alacak: iki etkin fiş — t = 20.10.2026 KALAN = 0 (neden yok, ham neden yokken bilgi de yok); t = 30.06.2026 yalnız ikinci fiş yazılmış → neden aynı t'deki Bilanço'nun KALAN'ı
+      ---
+      duration_ms: 4269.40684
+      type: 'test'
+      ...
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: elle-borc-alacak: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): iki tabloda neden = fişin tersi (M21), tutarlar 2.5.1 ile AYNEN; yeni kodda bu durum kurulamaz (409)
+    ok 12 - elle-borc-alacak: KOMŞU — kilit kaldırılmış + etkin fiş (2.5.1 verisi): iki tabloda neden = fişin tersi (M21), tutarlar 2.5.1 ile AYNEN; yeni kodda bu durum kurulamaz (409)
+      ---
+      duration_ms: 4199.786643
+      type: 'test'
+      ...
+# (node:29026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: yeni kod: etkin fiş varken kilidi fişin düzelttiği günden önceye almak ve kaldırmak REDDEDİLİR (409 rule-diff-correction-active) — bu yoldan kurulan durum yalnız 2.5.1 verisinde
+    ok 13 - yeni kod: etkin fiş varken kilidi fişin düzelttiği günden önceye almak ve kaldırmak REDDEDİLİR (409 rule-diff-correction-active) — bu yoldan kurulan durum yalnız 2.5.1 verisinde
+      ---
+      duration_ms: 807.13485
+      type: 'test'
+      ...
+    1..13
+ok 27 - 2.5.2 Ç6-ÖN BULGU-1 — kilit fişin yılından önceye geri çekilmiş (2.5.1 verisi): Gelir Tablosu'nun nedeni KALAN ile
+  ---
+  duration_ms: 52393.848388
+  type: 'suite'
+  ...
+# Subtest: 2.5.5 Z4 — yıl sonu kilitli SIRADAN dosya: fiş 01.01.2026 tarihli, kapsam 31.12.2025; sonraki kural değişikliği Gelir Tablosu'nun nedeninde de görünür
+    # Subtest: fişten sonra neden yok (KALAN 0); kural yeniden değişince Gelir Tablosu 2026 '681: −300,00 TL', Bilanço '255: 300,00 TL' + '681: −300,00 TL'
+    ok 1 - fişten sonra neden yok (KALAN 0); kural yeniden değişince Gelir Tablosu 2026 '681: −300,00 TL', Bilanço '255: 300,00 TL' + '681: −300,00 TL'
+      ---
+      duration_ms: 558.283304
+      type: 'test'
+      ...
+    1..1
+ok 28 - 2.5.5 Z4 — yıl sonu kilitli SIRADAN dosya: fiş 01.01.2026 tarihli, kapsam 31.12.2025; sonraki kural değişikliği Gelir Tablosu'nun nedeninde de görünür
+  ---
+  duration_ms: 558.522097
+  type: 'suite'
+  ...
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# SINIF TABLOSU kasa: kilitsiz:gt25 AYNI · kilitsiz:gt26a AYNI · kilitsiz:gt26 AYNI · kilitsiz:gt26b AYNI · kilitsiz:bs1231 AYNI · kilitsiz:bs0630 AYNI · kilitsiz:bsNow AYNI · fissiz:gt25 AYNI · fissiz:gt26a AYNI · fissiz:gt26 AYNI · fissiz:gt26b AYNI · fissiz:bs1231 AYNI · fissiz:bs0630 AYNI · fissiz:bsNow AYNI · fis:gt25 AYNI · fis:gt26a AYNI · fis:gt26 AYNI · fis:gt26b AYNI · fis:bs1231 AYNI · fis:bs0630 AYNI · fis:bsNow AYNI · bulgu-1:gt25 AYNI · bulgu-1:gt26a AYNI · bulgu-1:gt26 FARK · bulgu-1:gt26b FARK · bulgu-1:bs1231 AYNI · bulgu-1:bs0630 AYNI · bulgu-1:bsNow AYNI
+# Subtest: 2.5.2 Ç6-ÖN — v2.5.1 ↔ güncel kod sınıf tablosu (Gelir Tablosu / Bilanço; 2.5.1'in koduyla üretilmiş veri)
+    # Subtest: kasa: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+    ok 1 - kasa: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+      ---
+      duration_ms: 15198.529639
+      type: 'test'
+      ...
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# SINIF TABLOSU pos: kilitsiz:gt25 AYNI · kilitsiz:gt26a AYNI · kilitsiz:gt26 AYNI · kilitsiz:gt26b AYNI · kilitsiz:bs1231 AYNI · kilitsiz:bs0630 AYNI · kilitsiz:bsNow AYNI · fissiz:gt25 AYNI · fissiz:gt26a AYNI · fissiz:gt26 AYNI · fissiz:gt26b AYNI · fissiz:bs1231 AYNI · fissiz:bs0630 AYNI · fissiz:bsNow AYNI · fis:gt25 AYNI · fis:gt26a AYNI · fis:gt26 AYNI · fis:gt26b AYNI · fis:bs1231 AYNI · fis:bs0630 AYNI · fis:bsNow AYNI · bulgu-1:gt25 AYNI · bulgu-1:gt26a AYNI · bulgu-1:gt26 FARK · bulgu-1:gt26b FARK · bulgu-1:bs1231 AYNI · bulgu-1:bs0630 AYNI · bulgu-1:bsNow AYNI
+    # Subtest: pos: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+    ok 2 - pos: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+      ---
+      duration_ms: 14801.774621
+      type: 'test'
+      ...
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# SINIF TABLOSU stok: kilitsiz:gt25 AYNI · kilitsiz:gt26a AYNI · kilitsiz:gt26 AYNI · kilitsiz:gt26b AYNI · kilitsiz:bs1231 AYNI · kilitsiz:bs0630 AYNI · kilitsiz:bsNow AYNI · fissiz:gt25 AYNI · fissiz:gt26a AYNI · fissiz:gt26 AYNI · fissiz:gt26b AYNI · fissiz:bs1231 AYNI · fissiz:bs0630 AYNI · fissiz:bsNow AYNI · fis:gt25 AYNI · fis:gt26a AYNI · fis:gt26 AYNI · fis:gt26b AYNI · fis:bs1231 AYNI · fis:bs0630 AYNI · fis:bsNow AYNI · bulgu-1:gt25 AYNI · bulgu-1:gt26a AYNI · bulgu-1:gt26 FARK · bulgu-1:gt26b FARK · bulgu-1:bs1231 AYNI · bulgu-1:bs0630 AYNI · bulgu-1:bsNow AYNI
+    # Subtest: stok: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+    ok 3 - stok: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+      ---
+      duration_ms: 14747.347556
+      type: 'test'
+      ...
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# SINIF TABLOSU elle-borc-alacak: kilitsiz:gt25 AYNI · kilitsiz:gt26a AYNI · kilitsiz:gt26 AYNI · kilitsiz:gt26b AYNI · kilitsiz:bs1231 AYNI · kilitsiz:bs0630 AYNI · kilitsiz:bsNow AYNI · fissiz:gt25 AYNI · fissiz:gt26a AYNI · fissiz:gt26 AYNI · fissiz:gt26b AYNI · fissiz:bs1231 AYNI · fissiz:bs0630 AYNI · fissiz:bsNow AYNI · fis:gt25 AYNI · fis:gt26a AYNI · fis:gt26 AYNI · fis:gt26b AYNI · fis:bs1231 AYNI · fis:bs0630 AYNI · fis:bsNow AYNI · bulgu-1:gt25 AYNI · bulgu-1:gt26a AYNI · bulgu-1:gt26 FARK · bulgu-1:gt26b FARK · bulgu-1:bs1231 AYNI · bulgu-1:bs0630 AYNI · bulgu-1:bsNow AYNI
+    # Subtest: elle-borc-alacak: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+    ok 4 - elle-borc-alacak: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+      ---
+      duration_ms: 14689.422217
+      type: 'test'
+      ...
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29246) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# SINIF TABLOSU satis-fatura: kilitsiz:gt25 AYNI · kilitsiz:gt26a AYNI · kilitsiz:gt26 AYNI · kilitsiz:gt26b AYNI · kilitsiz:bs1231 AYNI · kilitsiz:bs0630 AYNI · kilitsiz:bsNow AYNI · fissiz:gt25 AYNI · fissiz:gt26a AYNI · fissiz:gt26 AYNI · fissiz:gt26b AYNI · fissiz:bs1231 AYNI · fissiz:bs0630 AYNI · fissiz:bsNow AYNI · fis:gt25 AYNI · fis:gt26a AYNI · fis:gt26 AYNI · fis:gt26b AYNI · fis:bs1231 AYNI · fis:bs0630 AYNI · fis:bsNow AYNI · bulgu-1:gt25 AYNI · bulgu-1:gt26a AYNI · bulgu-1:gt26 AYNI · bulgu-1:gt26b AYNI · bulgu-1:bs1231 AYNI · bulgu-1:bs0630 AYNI · bulgu-1:bsNow AYNI
+    # Subtest: satis-fatura: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+    ok 5 - satis-fatura: kilitsiz / fişsiz / fiş içinde-dışında / BULGU-1 — fark yalnız BULGU-1'in neden / bilgi alanında
+      ---
+      duration_ms: 14123.477006
+      type: 'test'
+      ...
+    1..5
+ok 29 - 2.5.2 Ç6-ÖN — v2.5.1 ↔ güncel kod sınıf tablosu (Gelir Tablosu / Bilanço; 2.5.1'in koduyla üretilmiş veri)
+  ---
+  duration_ms: 73562.085995
+  type: 'suite'
+  ...
+# (node:29727) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 — hesap adları ve hesap seçicisi
+    # Subtest: subNamesOf: plan, evrak, atanmamış, Gelir Tablosu ve banka adları; silinmiş hesabın adı da gelir; bankasız eski dosyada düşmez
+    ok 1 - subNamesOf: plan, evrak, atanmamış, Gelir Tablosu ve banka adları; silinmiş hesabın adı da gelir; bankasız eski dosyada düşmez
+      ---
+      duration_ms: 1.4325
+      type: 'test'
+      ...
+    # Subtest: glChoices: bütün ana hesaplar kod sırasıyla, alt hesaplar altında; tutar yok; yetkisizde banka alt hesabı yalnız kodla
+    ok 2 - glChoices: bütün ana hesaplar kod sırasıyla, alt hesaplar altında; tutar yok; yetkisizde banka alt hesabı yalnız kodla
+      ---
+      duration_ms: 2.214052
+      type: 'test'
+      ...
+    # Subtest: katalog: Mali Tablolar Ana Defter'den hemen önce; Büyük Defter Yevmiye'nin ardında; agir ve presets kataloğa geçer; seçici yetkiye göre
+    ok 3 - katalog: Mali Tablolar Ana Defter'den hemen önce; Büyük Defter Yevmiye'nin ardında; agir ve presets kataloğa geçer; seçici yetkiye göre
+      ---
+      duration_ms: 102.2365
+      type: 'test'
+      ...
+    1..3
+ok 30 - 2.5.5 — hesap adları ve hesap seçicisi
+  ---
+  duration_ms: 651.747768
+  type: 'suite'
+  ...
+# (node:29745) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29745) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29745) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29745) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29745) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 mali tablolar — devredilmiş yılın sütunu arşivinden
+    # Subtest: M11: arşiv dosyası rapor hiç istenmeden yerinden alınmış → rapor 200, Önceki sütun BOŞ + cümle, Cari sütun aynı; 'Geçen Yıl' 503
+    ok 1 - M11: arşiv dosyası rapor hiç istenmeden yerinden alınmış → rapor 200, Önceki sütun BOŞ + cümle, Cari sütun aynı; 'Geçen Yıl' 503
+      ---
+      duration_ms: 460.85811
+      type: 'test'
+      ...
+    # Subtest: M8: 2027 dosyasında Gelir Tablosu 'Geçen Yıl' — iki sütun da 2026 arşivinden; ekran, PDF, Excel aynı; satırda düğme yok
+    ok 2 - M8: 2027 dosyasında Gelir Tablosu 'Geçen Yıl' — iki sütun da 2026 arşivinden; ekran, PDF, Excel aynı; satırda düğme yok
+      ---
+      duration_ms: 272.923782
+      type: 'test'
+      ...
+    # Subtest: M9: Bilanço 'Geçen Yıl Sonu' — 46.400 = 46.400, Önceki 4.800 (arşivden)
+    ok 3 - M9: Bilanço 'Geçen Yıl Sonu' — 46.400 = 46.400, Önceki 4.800 (arşivden)
+      ---
+      duration_ms: 244.290028
+      type: 'test'
+      ...
+    # Subtest: M10: yeni yılın sütunu bu dosyadan, Önceki Dönem arşivden (5.500; 46.400) — canlı önbelleğe arşiv sonucu girmez
+    ok 4 - M10: yeni yılın sütunu bu dosyadan, Önceki Dönem arşivden (5.500; 46.400) — canlı önbelleğe arşiv sonucu girmez
+      ---
+      duration_ms: 702.112707
+      type: 'test'
+      ...
+    # Subtest: M13: 002'nin raporu 002'nin arşivinden — 500 ve 0,00; 001'in sayıları görünmez
+    ok 5 - M13: 002'nin raporu 002'nin arşivinden — 500 ve 0,00; 001'in sayıları görünmez
+      ---
+      duration_ms: 249.519333
+      type: 'test'
+      ...
+    1..5
+ok 31 - 2.5.5 mali tablolar — devredilmiş yılın sütunu arşivinden
+  ---
+  duration_ms: 5220.449038
+  type: 'suite'
+  ...
+# (node:29783) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 3.4 — mali tablonun PDF ve Excel biçimi
+    # Subtest: Excel: girinti ve kalın yazı hücre stiliyle, tutar sayı; uyarı notlardan önce; dipnotlar bir boş satır sonra, süzgecin dışında
+    ok 1 - Excel: girinti ve kalın yazı hücre stiliyle, tutar sayı; uyarı notlardan önce; dipnotlar bir boş satır sonra, süzgecin dışında
+      ---
+      duration_ms: 11.128793
+      type: 'test'
+      ...
+    # Subtest: PDF: girinti 8 / 16 punto, kalem ve ara toplam kalın, uyarı ve dipnotlar yazılı; dipnot sığmazsa yeni sayfa, kolon başlığı yinelenmez
+    ok 2 - PDF: girinti 8 / 16 punto, kalem ve ara toplam kalın, uyarı ve dipnotlar yazılı; dipnot sığmazsa yeni sayfa, kolon başlığı yinelenmez
+      ---
+      duration_ms: 37.18211
+      type: 'test'
+      ...
+    1..2
+ok 32 - 2.5.5 3.4 — mali tablonun PDF ve Excel biçimi
+  ---
+  duration_ms: 49.077578
+  type: 'suite'
+  ...
+# Subtest: 2.5.5 tablo-2 P1 — PDF'te TOPLAM satırının etiketi kesilmez
+    # Subtest: Stok Hareketleri, Çek / Senet Hareketleri, Çek / Senet Portföyü: her etiket ekrandakiyle aynı
+    ok 1 - Stok Hareketleri, Çek / Senet Hareketleri, Çek / Senet Portföyü: her etiket ekrandakiyle aynı
+      ---
+      duration_ms: 1252.780211
+      type: 'test'
+      ...
+    # Subtest: veri satırının satır sınırı AYNEN: uzun hücre '…' ile biter, toplamınki sonuna kadar yazılır
+    ok 2 - veri satırının satır sınırı AYNEN: uzun hücre '…' ile biter, toplamınki sonuna kadar yazılır
+      ---
+      duration_ms: 4.625282
+      type: 'test'
+      ...
+    1..2
+ok 33 - 2.5.5 tablo-2 P1 — PDF'te TOPLAM satırının etiketi kesilmez
+  ---
+  duration_ms: 1257.692088
+  type: 'suite'
+  ...
+# (node:29803) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 tablo-2 H1 — devredilmiş dosyada geçen yılın kârı
+    # Subtest: H1-1: 31.01.2027 — Geçmiş Yıllar Kârları 5.000 (2026), Dönem Net Kârı 1.000 = Ocak Gelir Tablosu; Aktif = Pasif
+    ok 1 - H1-1: 31.01.2027 — Geçmiş Yıllar Kârları 5.000 (2026), Dönem Net Kârı 1.000 = Ocak Gelir Tablosu; Aktif = Pasif
+      ---
+      duration_ms: 738.815965
+      type: 'test'
+      ...
+    # Subtest: H1-13: ekran, PDF ve Excel aynı satırlar
+    ok 2 - H1-13: ekran, PDF ve Excel aynı satırlar
+      ---
+      duration_ms: 267.270103
+      type: 'test'
+      ...
+    # Subtest: H1-2: 2026 zararı 3.000 → Geçmiş Yıllar Zararları −3.000, Dönem Net Kârı 1.000
+    ok 3 - H1-2: 2026 zararı 3.000 → Geçmiş Yıllar Zararları −3.000, Dönem Net Kârı 1.000
+      ---
+      duration_ms: 500.10504
+      type: 'test'
+      ...
+    # Subtest: H1-3 / H3: 2025 kârı 700 + 2026 kârı 5.000 → 5.700 iki ayrı satırda; 570.2025 '2025 Yılı Kârı' (zararda 580.2025); hesap seçicisinde de
+    ok 4 - H1-3 / H3: 2025 kârı 700 + 2026 kârı 5.000 → 5.700 iki ayrı satırda; 570.2025 '2025 Yılı Kârı' (zararda 580.2025); hesap seçicisinde de
+      ---
+      duration_ms: 977.141352
+      type: 'test'
+      ...
+    # Subtest: H1-4: devredilen yılın kendi arşivi DEĞİŞMEZ — 31.12.2026'da 590 dönem kaleminde, 30.06.2026'da hesaplanmış sonuç
+    ok 5 - H1-4: devredilen yılın kendi arşivi DEĞİŞMEZ — 31.12.2026'da 590 dönem kaleminde, 30.06.2026'da hesaplanmış sonuç
+      ---
+      duration_ms: 470.414485
+      type: 'test'
+      ...
+    # Subtest: H1-8: devirli dosyada 10.01.2027 tarihli Açılış Eşleştirme'nin 400'ü 2027'nin kârıdır → 1.400; iki 590 satırında da düğme yok; ters kaydedilince eski hâl
+    ok 6 - H1-8: devirli dosyada 10.01.2027 tarihli Açılış Eşleştirme'nin 400'ü 2027'nin kârıdır → 1.400; iki 590 satırında da düğme yok; ters kaydedilince eski hâl
+      ---
+      duration_ms: 710.001806
+      type: 'test'
+      ...
+# (node:29803) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: H1-10: Ocak kilitlenince (donmuş defter) aynı satırlar, aynı sayılar
+    ok 7 - H1-10: Ocak kilitlenince (donmuş defter) aynı satırlar, aynı sayılar
+      ---
+      duration_ms: 696.714063
+      type: 'test'
+      ...
+# (node:29803) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: H1-9: devir yapılmadan 31.01.2028 — 5.000 hâlâ (2026); 2027'nin sonucu 'Kapanmamış'ta; dönem kaleminde yalnız Ocak 2028
+    ok 8 - H1-9: devir yapılmadan 31.01.2028 — 5.000 hâlâ (2026); 2027'nin sonucu 'Kapanmamış'ta; dönem kaleminde yalnız Ocak 2028
+      ---
+      duration_ms: 969.172596
+      type: 'test'
+      ...
+    1..8
+ok 34 - 2.5.5 tablo-2 H1 — devredilmiş dosyada geçen yılın kârı
+  ---
+  duration_ms: 10249.352801
+  type: 'suite'
+  ...
+# Subtest: 2.5.5 tablo-2 H1 — devredilmemiş dosyada Açılış Eşleştirme'nin 590'ı
+    # Subtest: H1-5: 31.12.2026 — 590'ın 10.000'i 2026'nın kârıdır (S-DKDV-1 = B): 12.300 = 10.000 + Gelir Tablosu Sonucu 2.300
+    ok 1 - H1-5: 31.12.2026 — 590'ın 10.000'i 2026'nın kârıdır (S-DKDV-1 = B): 12.300 = 10.000 + Gelir Tablosu Sonucu 2.300
+      ---
+      duration_ms: 424.351159
+      type: 'test'
+      ...
+# (node:29803) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: H1-6: 31.01.2027, devir yok — 10.000 Geçmiş Yıllar Kârları'nda (2026), 2.300 'Kapanmamış'ta, dönem kaleminde yalnız Ocak
+    ok 2 - H1-6: 31.01.2027, devir yok — 10.000 Geçmiş Yıllar Kârları'nda (2026), 2.300 'Kapanmamış'ta, dönem kaleminde yalnız Ocak
+      ---
+      duration_ms: 454.442047
+      type: 'test'
+      ...
+    # Subtest: H1-7: fiş 10.01.2027'de ters kaydedilir (S174 = A: satırı 2026'nındır) — 590 net 0: ne Geçmiş Yıllar'da satır ne dönem kaleminde −10.000
+    ok 3 - H1-7: fiş 10.01.2027'de ters kaydedilir (S174 = A: satırı 2026'nındır) — 590 net 0: ne Geçmiş Yıllar'da satır ne dönem kaleminde −10.000
+      ---
+      duration_ms: 475.407614
+      type: 'test'
+      ...
+    1..3
+ok 35 - 2.5.5 tablo-2 H1 — devredilmemiş dosyada Açılış Eşleştirme'nin 590'ı
+  ---
+  duration_ms: 1821.871531
+  type: 'suite'
+  ...
+# (node:29803) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 tablo-2 H1-11 — Devri Yenile
+    # Subtest: 2026 kârı 5.000 → 4.500 düzeltilince Geçmiş Yıllar Kârları 4.500, dönem kalemi 1.000 kalır
+    ok 1 - 2026 kârı 5.000 → 4.500 düzeltilince Geçmiş Yıllar Kârları 4.500, dönem kalemi 1.000 kalır
+      ---
+      duration_ms: 3020.808555
+      type: 'test'
+      ...
+    1..1
+ok 36 - 2.5.5 tablo-2 H1-11 — Devri Yenile
+  ---
+  duration_ms: 3058.17203
+  type: 'suite'
+  ...
+# (node:29803) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29803) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 tablo-2 H1-12 — v2.5.4'ün gerçek koduyla devredilmiş iki şirket
+    # Subtest: 001 ve 002: 31.01.2027 Bilanço'su H1-1 ile aynı
+    ok 1 - 001 ve 002: 31.01.2027 Bilanço'su H1-1 ile aynı
+      ---
+      duration_ms: 3954.434
+      type: 'test'
+      ...
+    1..1
+ok 37 - 2.5.5 tablo-2 H1-12 — v2.5.4'ün gerçek koduyla devredilmiş iki şirket
+  ---
+  duration_ms: 3993.35376
+  type: 'suite'
+  ...
+# (node:29821) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29821) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 M23 — mali tablo iş parçacığı
+    # Subtest: 10 eşzamanlı istek tek hesap başlatır; hepsi aynı sayıyı alır; sonraki istek önbellekten
+    ok 1 - 10 eşzamanlı istek tek hesap başlatır; hepsi aynı sayıyı alır; sonraki istek önbellekten
+      ---
+      duration_ms: 678.519735
+      type: 'test'
+      ...
+# (node:29821) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29821) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: hatanın kodu ve cümlesi iş parçacığından aynen; beklenmeyen hata olmadığı sürece 400
+    ok 2 - hatanın kodu ve cümlesi iş parçacığından aynen; beklenmeyen hata olmadığı sürece 400
+      ---
+      duration_ms: 441.719806
+      type: 'test'
+      ...
+# (node:29821) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29821) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29821) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: Büyük Defter'in sonucu ayrı, tek sonuçluk önbellekte: aynı hesap önbellekten, sekiz mali tabloyu dışarı itmez
+    ok 3 - Büyük Defter'in sonucu ayrı, tek sonuçluk önbellekte: aynı hesap önbellekten, sekiz mali tabloyu dışarı itmez
+      ---
+      duration_ms: 2058.955633
+      type: 'test'
+      ...
+# (node:29821) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29821) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kilit geri alınıp yeniden donunca önbellek yenilenir
+    ok 4 - kilit geri alınıp yeniden donunca önbellek yenilenir
+      ---
+      duration_ms: 877.126723
+      type: 'test'
+      ...
+    # Subtest: hesap sürerken kapanış: istek 503 ve cümle; kapanıştan sonra canlı iş parçacığı 0, veri dosyası taşınabilir
+    ok 5 - hesap sürerken kapanış: istek 503 ve cümle; kapanıştan sonra canlı iş parçacığı 0, veri dosyası taşınabilir
+      ---
+      duration_ms: 427.242927
+      type: 'test'
+      ...
+    1..5
+ok 38 - 2.5.5 M23 — mali tablo iş parçacığı
+  ---
+  duration_ms: 4999.397876
+  type: 'suite'
+  ...
+# (node:29896) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29896) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29896) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29896) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 3.6/6 — kilitsiz dosyada etkin Kural Farkı Düzeltme Fişi (v2.4.9'un gerçek verisi)
+    # Subtest: kasa: Bilanço'da fişin tersi, Gelir Tablosu'nda onun 6 / 7 ve 153 kısmı; tutar ve fişten önceki gün aynı
+    ok 1 - kasa: Bilanço'da fişin tersi, Gelir Tablosu'nda onun 6 / 7 ve 153 kısmı; tutar ve fişten önceki gün aynı
+      ---
+      duration_ms: 1500.362328
+      type: 'test'
+      ...
+# (node:29896) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29896) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: satis-fatura: Bilanço'da fişin tersi, Gelir Tablosu'nda onun 6 / 7 ve 153 kısmı; tutar ve fişten önceki gün aynı
+    ok 2 - satis-fatura: Bilanço'da fişin tersi, Gelir Tablosu'nda onun 6 / 7 ve 153 kısmı; tutar ve fişten önceki gün aynı
+      ---
+      duration_ms: 1309.666534
+      type: 'test'
+      ...
+# (node:29896) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29896) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: banka: Bilanço'da fişin tersi, Gelir Tablosu'nda onun 6 / 7 ve 153 kısmı; tutar ve fişten önceki gün aynı
+    ok 3 - banka: Bilanço'da fişin tersi, Gelir Tablosu'nda onun 6 / 7 ve 153 kısmı; tutar ve fişten önceki gün aynı
+      ---
+      duration_ms: 1320.838159
+      type: 'test'
+      ...
+    1..3
+ok 39 - 2.5.5 3.6/6 — kilitsiz dosyada etkin Kural Farkı Düzeltme Fişi (v2.4.9'un gerçek verisi)
+  ---
+  duration_ms: 4132.356251
+  type: 'suite'
+  ...
+# (node:29896) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29896) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29896) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 tablo-2 H2 — kilitsiz dosyada düzeltme fişinin ayrıntısı ertesi yılın tablosunda da fişin kendi satırları
+    # Subtest: stok: 31.12.2026 ve 15.01.2027 aynı satırlar; Ocak'ta neden yok; 2027'nin ikinci fişi yalnız kendi dönemine girer; ters kaydedilince neden kalkar
+    ok 1 - stok: 31.12.2026 ve 15.01.2027 aynı satırlar; Ocak'ta neden yok; 2027'nin ikinci fişi yalnız kendi dönemine girer; ters kaydedilince neden kalkar
+      ---
+      duration_ms: 2663.824634
+      type: 'test'
+      ...
+# (node:29896) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:29896) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kasa: 31.12.2026 ve 15.01.2027 aynı satırlar; Ocak'ta neden yok; 2027'nin ikinci fişi yalnız kendi dönemine girer; ters kaydedilince neden kalkar
+    ok 2 - kasa: 31.12.2026 ve 15.01.2027 aynı satırlar; Ocak'ta neden yok; 2027'nin ikinci fişi yalnız kendi dönemine girer; ters kaydedilince neden kalkar
+      ---
+      duration_ms: 2772.534784
+      type: 'test'
+      ...
+    1..2
+ok 40 - 2.5.5 tablo-2 H2 — kilitsiz dosyada düzeltme fişinin ayrıntısı ertesi yılın tablosunda da fişin kendi satırları
+  ---
+  duration_ms: 5436.880724
+  type: 'suite'
+  ...
+# (node:29896) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 3.6/7 — alt defter farkı yüzünden kesin hesaplanamayan kalan
+    # Subtest: dönemin kendi ham satırı yok → neden kapsamın 6 / 7 satırlarıyla (120 yazılmaz); fiş ve alt defter farkı yokken eskisi gibi
+    ok 1 - dönemin kendi ham satırı yok → neden kapsamın 6 / 7 satırlarıyla (120 yazılmaz); fiş ve alt defter farkı yokken eskisi gibi
+      ---
+      duration_ms: 725.49395
+      type: 'test'
+      ...
+    1..1
+ok 41 - 2.5.5 3.6/7 — alt defter farkı yüzünden kesin hesaplanamayan kalan
+  ---
+  duration_ms: 725.931627
+  type: 'suite'
+  ...
+# (node:30028) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 Gelir Tablosu ve Bilanço — Örnek Ticaret
+    # Subtest: M1, M2: Bu Yıl — Cari Dönem kalemleri ve ara toplamları; Önceki Dönem 4.000, yalnız cari sütunda olan hesap 0,00 ile durur
+    ok 1 - M1, M2: Bu Yıl — Cari Dönem kalemleri ve ara toplamları; Önceki Dönem 4.000, yalnız cari sütunda olan hesap 0,00 ile durur
+      ---
+      duration_ms: 232.987451
+      type: 'test'
+      ...
+# (node:30028) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30028) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30028) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: M3, M4: çeyrekler — maliyet dönemlere bölünür; Önceki Dönem aynı üç ay
+    ok 2 - M3, M4: çeyrekler — maliyet dönemlere bölünür; Önceki Dönem aynı üç ay
+      ---
+      duration_ms: 833.635973
+      type: 'test'
+      ...
+    # Subtest: M5, M6: Bilanço 31.12.2026 ve 30.06.2026 — Aktif = Pasif; Önceki Dönem önceki yılın 31 Aralık'ı
+    ok 3 - M5, M6: Bilanço 31.12.2026 ve 30.06.2026 — Aktif = Pasif; Önceki Dönem önceki yılın 31 Aralık'ı
+      ---
+      duration_ms: 467.165142
+      type: 'test'
+      ...
+# (node:30028) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: M7: ekran = PDF = Excel (M1 ve M5): aynı satırlar, aynı sayılar; Excel'de tutar SAYI, son satır −200
+    ok 4 - M7: ekran = PDF = Excel (M1 ve M5): aynı satırlar, aynı sayılar; Excel'de tutar SAYI, son satır −200
+      ---
+      duration_ms: 742.317859
+      type: 'test'
+      ...
+    # Subtest: M22: satırın kaynağı defterdeki hesaptır — 632 → 770; ana hesap kodlu alt satırda, tahmini ve kalem satırında düğme yok
+    ok 5 - M22: satırın kaynağı defterdeki hesaptır — 632 → 770; ana hesap kodlu alt satırda, tahmini ve kalem satırında düğme yok
+      ---
+      duration_ms: 448.134744
+      type: 'test'
+      ...
+# (node:30028) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: M12, M14, M27: iki yıla taşan aralık 400; kayıtsız yıl satırsız; ay sonu ve 29 Şubat
+    ok 6 - M12, M14, M27: iki yıla taşan aralık 400; kayıtsız yıl satırsız; ay sonu ve 29 Şubat
+      ---
+      duration_ms: 622.444836
+      type: 'test'
+      ...
+    # Subtest: M15: Muhasebe görür; izinsiz Personel ve Avukat'ta listede yok ve 403; Finans Raporları izni verilen Personel görür, banka adını görmez
+    ok 7 - M15: Muhasebe görür; izinsiz Personel ve Avukat'ta listede yok ve 403; Finans Raporları izni verilen Personel görür, banka adını görmez
+      ---
+      duration_ms: 1210.245997
+      type: 'test'
+      ...
+# (node:30028) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: M17 (a): Temmuz mahsubu geri alınır → yalnız BİLGİ satırı (Durum artmaz), Aktif 46.600; Gelir Tablosu aynı
+    ok 8 - M17 (a): Temmuz mahsubu geri alınır → yalnız BİLGİ satırı (Durum artmaz), Aktif 46.600; Gelir Tablosu aynı
+      ---
+      duration_ms: 671.40238
+      type: 'test'
+      ...
+# (node:30028) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: M18: mahsuptan sonra 10.03'e hizmet satışı → 'KDV Mahsubu Güncel Değil' nedeni eski ve yeni KDV'yle; Gelir Tablosu'nda yok
+    ok 9 - M18: mahsuptan sonra 10.03'e hizmet satışı → 'KDV Mahsubu Güncel Değil' nedeni eski ve yeni KDV'yle; Gelir Tablosu'nda yok
+      ---
+      duration_ms: 683.213336
+      type: 'test'
+      ...
+    # Subtest: M19: 300'lük kayıt tahsilatı ve onay bekleyen bir açılış kaydı → Bilanço'da iki neden; Gelir Tablosu'nda yok
+    ok 10 - M19: 300'lük kayıt tahsilatı ve onay bekleyen bir açılış kaydı → Bilanço'da iki neden; Gelir Tablosu'nda yok
+      ---
+      duration_ms: 685.856111
+      type: 'test'
+      ...
+    # Subtest: KDV olgularının sınırı: içinde bulunulan ay 'biten' sayılmaz (bugün ayın son günü olsa da); mahsuptan sonra yalnız AZALAN İndirilecek KDV neden değildir
+    ok 11 - KDV olgularının sınırı: içinde bulunulan ay 'biten' sayılmaz (bugün ayın son günü olsa da); mahsuptan sonra yalnız AZALAN İndirilecek KDV neden değildir
+      ---
+      duration_ms: 492.510697
+      type: 'test'
+      ...
+    1..11
+ok 42 - 2.5.5 Gelir Tablosu ve Bilanço — Örnek Ticaret
+  ---
+  duration_ms: 8124.231139
+  type: 'suite'
+  ...
+# Subtest: 2.5.5 mali tablolar — Defter Türü, mahsupsuz önceki yıl, fark, ters bakiye
+    # Subtest: M16: Defter Türü seçilmedi → üç çıktının alt başlığında 'Seçilmedi — Bilgi Amaçlı'; soru yalnız ayarı değiştirebilene
+    ok 1 - M16: Defter Türü seçilmedi → üç çıktının alt başlığında 'Seçilmedi — Bilgi Amaçlı'; soru yalnız ayarı değiştirebilene
+      ---
+      duration_ms: 1313.063844
+      type: 'test'
+      ...
+    # Subtest: M17 (b): 2025-11 mahsubu hiç yapılmadı → 'Kasım 2025' nedeni, Aktif 46.400; Gelir Tablosu aynı
+    ok 2 - M17 (b): 2025-11 mahsubu hiç yapılmadı → 'Kasım 2025' nedeni, Aktif 46.400; Gelir Tablosu aynı
+      ---
+      duration_ms: 1299.986984
+      type: 'test'
+      ...
+    # Subtest: M26: defter ↔ tablo farkı (5.500) — denkleştirme yok: üçüncü alt satır ve kırmızı cümle ekranda, PDF'te, Excel'de
+    ok 3 - M26: defter ↔ tablo farkı (5.500) — denkleştirme yok: üçüncü alt satır ve kırmızı cümle ekranda, PDF'te, Excel'de
+      ---
+      duration_ms: 819.764131
+      type: 'test'
+      ...
+    # Subtest: Ters bakiye: alacaklı müşteri 340'ta, altında kaynağı '1 Cari Alacak Bakiyeli'; düğme kaynağın satırında ve 120'yi açar
+    ok 4 - Ters bakiye: alacaklı müşteri 340'ta, altında kaynağı '1 Cari Alacak Bakiyeli'; düğme kaynağın satırında ve 120'yi açar
+      ---
+      duration_ms: 659.58441
+      type: 'test'
+      ...
+    1..4
+ok 43 - 2.5.5 mali tablolar — Defter Türü, mahsupsuz önceki yıl, fark, ters bakiye
+  ---
+  duration_ms: 4093.018581
+  type: 'suite'
+  ...
+# (node:30060) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 Yevmiye Defteri — hesap süzgeci
+    # Subtest: B10: 391 → hesabın geçtiği 4 madde, bütün satırlarıyla (13), dengeli; sıra süzgeçsiz yevmiyenin sırası
+    ok 1 - B10: 391 → hesabın geçtiği 4 madde, bütün satırlarıyla (13), dengeli; sıra süzgeçsiz yevmiyenin sırası
+      ---
+      duration_ms: 14.018957
+      type: 'test'
+      ...
+    # Subtest: alt hesap: 770 iki madde, 770.90 bir madde; hareketsiz hesap boş; geçersiz kod 400
+    ok 2 - alt hesap: 770 iki madde, 770.90 bir madde; hareketsiz hesap boş; geçersiz kod 400
+      ---
+      duration_ms: 28.111348
+      type: 'test'
+      ...
+# (node:30060) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: B11: süzgeç boşken maddeler AYNEN (aynı dizi); kilitli dönemde de süzgeç aynı maddeleri verir
+    ok 3 - B11: süzgeç boşken maddeler AYNEN (aynı dizi); kilitli dönemde de süzgeç aynı maddeleri verir
+      ---
+      duration_ms: 230.47346
+      type: 'test'
+      ...
+    1..3
+ok 44 - 2.5.5 Yevmiye Defteri — hesap süzgeci
+  ---
+  duration_ms: 1332.705235
+  type: 'suite'
+  ...
+1..44
+# tests 203
+# suites 44
+# pass 203
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 129245.025316

@@ -1,0 +1,48 @@
+{
+  "ad": "tablo-2-komsu1-ist",
+  "komut": "node --test --test-concurrency=2 test/c6h-ba.test.mjs test/c6h-alt-hesap-farki.test.mjs test/c6h-bilanco-uc.test.mjs test/c6h-bilanco.test.mjs test/c6h-degerleme-dondurma.test.mjs test/c6h-degerleme.test.mjs test/c6h-esdegerlik.test.mjs test/c6h-gelir-tablosu.test.mjs test/c6h-s209.test.mjs test/c6h-tek-okuma.test.mjs test/c6h-uc.test.mjs test/c6h-v249-sinif.test.mjs test/c6on-surum-sinif.test.mjs test/mali-tablo-arsiv-255.test.mjs test/mali-tablo-rapor-255.test.mjs test/mali-tablo-is-parcacigi-255.test.mjs test/gl-adlari-255.test.mjs test/buyuk-defter-255.test.mjs test/yevmiye-hesap-suzgeci-255.test.mjs test/mali-tablo-devir-255.test.mjs test/mali-tablo-kural-farki-255.test.mjs",
+  "commit": "2a6fe76fedaa8452ab999db17537863ac88162b0",
+  "dal": "worktree-agent-a719392e8b4cb7732",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T08:33:55.738Z",
+  "sure_sn": 168.8,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 174,
+    "gecen": 171,
+    "basarisiz": 3,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 3 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "Ç6-HESAP Bilanço okuma ucu — Kapanış Fişi ve ters kaydı (programın fiş defteri) › kapanmamış 2025 → Geçmiş Yıllar 570 kısmı; Kapanış Fişi → 590 (V.F), Geçmiş Yıllar boş; ters kayıt → yeniden kapanmamış; her durumda Aktif = Pasif",
+      "konum": "test/c6h-bilanco-uc.test.mjs:162:3",
+      "hata": "Cannot read properties of undefined (reading 'tutarMinor')"
+    },
+    {
+      "ad": "Ç6-HESAP tur 3 — B-g (b): donmuş toplamlarla okuma ↔ eski okuma BİREBİR (Bilanço, Gelir Tablosu; kilitli / kilitsiz, kapanış fişi, kural farkı) › kilitsiz → boş donmuş dönem → kilit 31.03.2026 (kural farkıyla) → kilit kaldır + Kapanış Fişi 31.12.2025 + yeniden kilit → kilit 30.06.2026: her aşamada BİREBİR",
+      "konum": "test/c6h-esdegerlik.test.mjs:119:3",
+      "hata": "kilitsiz + Kapanış Fişi: Bilanço 2026-01-15 · + actual - expected · ... Skipped lines"
+    },
+    {
+      "ad": "Ç6-HESAP tur 3 — B-g (b): donmuş toplamlarla okuma ↔ eski okuma BİREBİR (Bilanço, Gelir Tablosu; kilitli / kilitsiz, kapanış fişi, kural farkı) › uç (iş parçacığı) = iş parçacığısız yeni okuma = eski okuma — kilitli t (30.06.2026 kilidiyle)",
+      "konum": "test/c6h-esdegerlik.test.mjs:171:3",
+      "hata": "uç ↔ eski okuma 2026-03-31 · + actual - expected · ... Skipped lines"
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/tablo-2/kanit/2026-12-24/tablo-2-komsu1-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a719392e8b4cb7732",
+  "ham_cikti_sha256": "d5dce7d4e2035c47b7f70108b2e3269adac3f989dc67dadf86b0a39e1584fd16",
+  "ham_cikti_bayt": 178365
+}

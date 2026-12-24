@@ -1,0 +1,92 @@
+TAP version 13
+# (node:19494) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 3.4 — mali tablonun PDF ve Excel biçimi
+    # Subtest: Excel: girinti ve kalın yazı hücre stiliyle, tutar sayı; uyarı notlardan önce; dipnotlar bir boş satır sonra, süzgecin dışında
+    ok 1 - Excel: girinti ve kalın yazı hücre stiliyle, tutar sayı; uyarı notlardan önce; dipnotlar bir boş satır sonra, süzgecin dışında
+      ---
+      duration_ms: 11.928627
+      type: 'test'
+      ...
+    # Subtest: PDF: girinti 8 / 16 punto, kalem ve ara toplam kalın, uyarı ve dipnotlar yazılı; dipnot sığmazsa yeni sayfa, kolon başlığı yinelenmez
+    ok 2 - PDF: girinti 8 / 16 punto, kalem ve ara toplam kalın, uyarı ve dipnotlar yazılı; dipnot sığmazsa yeni sayfa, kolon başlığı yinelenmez
+      ---
+      duration_ms: 33.43395
+      type: 'test'
+      ...
+    1..2
+ok 1 - 2.5.5 3.4 — mali tablonun PDF ve Excel biçimi
+  ---
+  duration_ms: 46.27213
+  type: 'suite'
+  ...
+# Subtest: 2.5.5 tablo-2 P1 — PDF'te TOPLAM satırının etiketi kesilmez
+    # Subtest: Stok Hareketleri, Çek / Senet Hareketleri, Çek / Senet Portföyü: her etiket ekrandakiyle aynı
+    not ok 1 - Stok Hareketleri, Çek / Senet Hareketleri, Çek / Senet Portföyü: her etiket ekrandakiyle aynı
+      ---
+      duration_ms: 1207.000546
+      type: 'test'
+      location: '/root/destek-ortam/tablo-2/eski/test/mali-tablo-cikti-255.test.mjs:108:3'
+      failureType: 'testCodeFailure'
+      error: `stok-hareketleri: PDF'te "TOPLAM Açılış Stoku" tam yazılı değil`
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo-2/eski/test/mali-tablo-cikti-255.test.mjs:131:43)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: veri satırının satır sınırı AYNEN: uzun hücre '…' ile biter, toplamınki sonuna kadar yazılır
+    not ok 2 - veri satırının satır sınırı AYNEN: uzun hücre '…' ile biter, toplamınki sonuna kadar yazılır
+      ---
+      duration_ms: 5.254901
+      type: 'test'
+      location: '/root/destek-ortam/tablo-2/eski/test/mali-tablo-cikti-255.test.mjs:138:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        yalnız TOPLAM satırında sonuna kadar
+        
+        0 !== 1
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 1
+      actual: 0
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo-2/eski/test/mali-tablo-cikti-255.test.mjs:142:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 2 - 2.5.5 tablo-2 P1 — PDF'te TOPLAM satırının etiketi kesilmez
+  ---
+  duration_ms: 1213.269095
+  type: 'suite'
+  location: '/root/destek-ortam/tablo-2/eski/test/mali-tablo-cikti-255.test.mjs:107:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..2
+# tests 4
+# suites 2
+# pass 2
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1618.689632

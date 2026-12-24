@@ -1,0 +1,32 @@
+{
+  "ad": "tablo-2-yeni-h1",
+  "komut": "node --test test/mali-tablo-devir-255.test.mjs",
+  "commit": "1a52d95f9aca655001a0b72a7e9db1cfde9d1077",
+  "dal": "worktree-agent-a719392e8b4cb7732",
+  "kirli": 3,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T08:30:57.800Z",
+  "sure_sn": 22.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 13,
+    "gecen": 13,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/tablo-2/kanit/2026-12-24/tablo-2-yeni-h1.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a719392e8b4cb7732",
+  "ham_cikti_sha256": "f8b2f418902ce2dda46823e05522a2387a40b0d2c2d79f38425cd0fb2a65b0a5",
+  "ham_cikti_bayt": 7719
+}

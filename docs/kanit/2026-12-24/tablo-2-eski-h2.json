@@ -1,0 +1,43 @@
+{
+  "ad": "tablo-2-eski-h2",
+  "komut": "node --test --test-name-pattern=tablo-2 H2 test/mali-tablo-kural-farki-255.test.mjs",
+  "commit": "1a52d95f9aca655001a0b72a7e9db1cfde9d1077",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T08:32:21.620Z",
+  "sure_sn": 3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2,
+    "gecen": 0,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.5 tablo-2 H2 — kilitsiz dosyada düzeltme fişinin ayrıntısı ertesi yılın tablosunda da fişin kendi satırları › stok: 31.12.2026 ve 15.01.2027 aynı satırlar; Ocak'ta neden yok; 2027'nin ikinci fişi yalnız kendi dönemine girer; ters kaydedilince neden kalkar",
+      "konum": "test/mali-tablo-kural-farki-255.test.mjs:92:5",
+      "hata": "2027-01-15 · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 tablo-2 H2 — kilitsiz dosyada düzeltme fişinin ayrıntısı ertesi yılın tablosunda da fişin kendi satırları › kasa: 31.12.2026 ve 15.01.2027 aynı satırlar; Ocak'ta neden yok; 2027'nin ikinci fişi yalnız kendi dönemine girer; ters kaydedilince neden kalkar",
+      "konum": "test/mali-tablo-kural-farki-255.test.mjs:92:5",
+      "hata": "2027-01-15 · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-24/tablo-2-eski-h2.log",
+  "klasor": "/root/destek-ortam/tablo-2/eski",
+  "ham_cikti_sha256": "1b05dfb0142f36d991b699e022485015a46ceeb787b9ee89649345b977a7194a",
+  "ham_cikti_bayt": 6033
+}

@@ -1,0 +1,158 @@
+{
+  "ad": "tablo-2-ekran-eski",
+  "komut": "node test/e2e/senaryo-mali-tablo-255.mjs",
+  "commit": "1a52d95f9aca655001a0b72a7e9db1cfde9d1077",
+  "dal": "HEAD",
+  "kirli": 5,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T08:48:07.481Z",
+  "sure_sn": 134,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 77,
+    "gecen": 51,
+    "basarisiz": 26,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 26 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "N1-1: başka kullanıcı mahsubu geri alınca 3 sn içinde 'Kayıtlar değişti…'",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "N1-2: aynı ekranda mahsup yapılınca satır",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "N1-2: aynı ekranda geri alınınca satır",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "N1-3: açık Yevmiye kendiliğinden yenilendi (KDV Mahsup satırı 12 → 12)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "N2-1: ilk açılışta tablo gelir gelmez satır görünür (sayı kayıttan öncekiler) — görülen [46650,0], beklenen [46650,1]",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "N2-2: Ön İzle sürerken girilen kayıt — görülen [47884,0], beklenen [47884,1]",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "T1 stok-hareketleri 1440×900: 4 TOPLAM satırı ayrı, son satır görünür {\"rows\":4,\"overlap\":true,\"hidden\":false,\"free\":false,\"bottom\":true}",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "T1 stok-hareketleri 1366×600: 4 TOPLAM satırı ayrı, son satır görünür {\"rows\":4,\"overlap\":true,\"hidden\":false,\"free\":false,\"bottom\":true}",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "T1 cek-hareketleri 1366×600: 3 TOPLAM satırı ayrı, son satır görünür {\"rows\":3,\"overlap\":true,\"hidden\":false,\"free\":false,\"bottom\":true}",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "T1 stok-hareketleri 390×844: 4 TOPLAM satırı ayrı, son satır görünür {\"rows\":4,\"overlap\":true,\"hidden\":false,\"free\":false,\"bottom\":true}",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "T1 cek-hareketleri 390×844: 3 TOPLAM satırı ayrı, son satır görünür {\"rows\":3,\"overlap\":true,\"hidden\":false,\"free\":false,\"bottom\":true}",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "D1 buyuk-defter 390 px: seçiciler bölmenin içinde {\"over\":-13,\"sayi\":2,\"page\":0,\"modal\":355}",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "D1 yevmiye 390 px: seçiciler bölmenin içinde {\"over\":-13,\"sayi\":1,\"page\":0,\"modal\":355}",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "D1 banka-hareket 390 px: seçiciler bölmenin içinde {\"over\":-13,\"sayi\":2,\"page\":0,\"modal\":361}",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "D2 hesap 100 1366 px: yatay kaydırma yok, Kayda Git görünür {\"over\":51,\"link\":-41,\"widths\":[152,78,75,170,100,106,87,107,46,84]}",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "D2 hesap 120 1366 px: yatay kaydırma yok, Kayda Git görünür {\"over\":156,\"link\":-146,\"widths\":[152,78,144,170,100,111,114,110,46,84]}",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "D2 hesap 120 1440 px: yatay kaydırma yok, Kayda Git görünür {\"over\":85,\"link\":-75,\"widths\":[152,78,144,170,100,111,114,110,46,84]}",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "K1-1: Kasa 05.10.2026 – 05.10.2026 ile açıldı — görülen {\"baslik\":\"Kasa\",\"donem\":\"Bu Ay\",\"from\":\"2026-12-01\",\"to\":\"2026-12-31\",\"kac\":1}, beklenen {\"baslik\":\"Kasa\",\"donem\":\"Tarih Aralığı\",\"from\":\"2026-10-05\",\"to\":\"2026-10-05\",\"kac\":1}",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "K1-1: kayıt listede",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "K1-2: Kasa zaten açıkken o güne geçti, tek pencere, en üstte — görülen {\"baslik\":\"Raporlar\",\"kac\":1}, beklenen {\"baslik\":\"Kasa\",\"donem\":\"Tarih Aralığı\",\"from\":\"2026-04-30\",\"to\":\"2026-04-30\",\"kac\":1}",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "K1-2: kayıt listede",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Esc yalnız Kasa'yı kapatır, rapor yerinde",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "K2-1: istekte cari yok — görülen [\"100\",\"account-3a3dbb5f-54ec-4837-b7f6-affe1ab18eb6\"], beklenen [\"100\",\"\"]",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "K2-1: kutu yok, 100'ün hareketleri geldi",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "K2-1: PDF / Excel bağlantısında cari yok (/api/workspace/report-center/buyuk-defter/pdf?from=2026-01-01&to=2026-12-31&glAccount=100&account=account-3a3dbb5f-54ec-4837-b7f6-affe1ab18eb6)",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-24/tablo-2-ekran-eski.log",
+  "klasor": "/root/destek-ortam/tablo-2/eski",
+  "ham_cikti_sha256": "b9324b29a2275f28be486d052fa87169d140c1c9e9ea4f1ba8b39a4328687b07",
+  "ham_cikti_bayt": 8547
+}

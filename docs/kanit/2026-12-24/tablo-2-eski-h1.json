@@ -1,0 +1,93 @@
+{
+  "ad": "tablo-2-eski-h1",
+  "komut": "node --test test/mali-tablo-devir-255.test.mjs",
+  "commit": "1a52d95f9aca655001a0b72a7e9db1cfde9d1077",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T08:31:21.985Z",
+  "sure_sn": 14.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 13,
+    "gecen": 1,
+    "basarisiz": 12,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 12 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.5 tablo-2 H1 — devredilmiş dosyada geçen yılın kârı › H1-1: 31.01.2027 — Geçmiş Yıllar Kârları 5.000 (2026), Dönem Net Kârı 1.000 = Ocak Gelir Tablosu; Aktif = Pasif",
+      "konum": "test/mali-tablo-devir-255.test.mjs:96:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 tablo-2 H1 — devredilmiş dosyada geçen yılın kârı › H1-13: ekran, PDF ve Excel aynı satırlar",
+      "konum": "test/mali-tablo-devir-255.test.mjs:108:3",
+      "hata": "PDF sırası -1,-1,782,-1 (beklenen true, gelen false)"
+    },
+    {
+      "ad": "2.5.5 tablo-2 H1 — devredilmiş dosyada geçen yılın kârı › H1-2: 2026 zararı 3.000 → Geçmiş Yıllar Zararları −3.000, Dönem Net Kârı 1.000",
+      "konum": "test/mali-tablo-devir-255.test.mjs:117:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [] (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 tablo-2 H1 — devredilmiş dosyada geçen yılın kârı › H1-3 / H3: 2025 kârı 700 + 2026 kârı 5.000 → 5.700 iki ayrı satırda; 570.2025 '2025 Yılı Kârı' (zararda 580.2025); hesap seçicisinde de",
+      "konum": "test/mali-tablo-devir-255.test.mjs:125:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · ... Skipped lines"
+    },
+    {
+      "ad": "2.5.5 tablo-2 H1 — devredilmiş dosyada geçen yılın kârı › H1-8: devirli dosyada 10.01.2027 tarihli Açılış Eşleştirme'nin 400'ü 2027'nin kârıdır → 1.400; iki 590 satırında da düğme yok; ters kaydedilince eski hâl",
+      "konum": "test/mali-tablo-devir-255.test.mjs:151:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 tablo-2 H1 — devredilmiş dosyada geçen yılın kârı › H1-10: Ocak kilitlenince (donmuş defter) aynı satırlar, aynı sayılar",
+      "konum": "test/mali-tablo-devir-255.test.mjs:162:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 tablo-2 H1 — devredilmiş dosyada geçen yılın kârı › H1-9: devir yapılmadan 31.01.2028 — 5.000 hâlâ (2026); 2027'nin sonucu 'Kapanmamış'ta; dönem kaleminde yalnız Ocak 2028",
+      "konum": "test/mali-tablo-devir-255.test.mjs:172:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [] (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 tablo-2 H1 — devredilmemiş dosyada Açılış Eşleştirme'nin 590'ı › H1-5: 31.12.2026 — 590'ın 10.000'i 2026'nın kârıdır (S-DKDV-1 = B): 12.300 = 10.000 + Gelir Tablosu Sonucu 2.300",
+      "konum": "test/mali-tablo-devir-255.test.mjs:197:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · ... Skipped lines"
+    },
+    {
+      "ad": "2.5.5 tablo-2 H1 — devredilmemiş dosyada Açılış Eşleştirme'nin 590'ı › H1-6: 31.01.2027, devir yok — 10.000 Geçmiş Yıllar Kârları'nda (2026), 2.300 'Kapanmamış'ta, dönem kaleminde yalnız Ocak",
+      "konum": "test/mali-tablo-devir-255.test.mjs:204:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [] (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 tablo-2 H1 — devredilmemiş dosyada Açılış Eşleştirme'nin 590'ı › H1-7: fiş 10.01.2027'de ters kaydedilir (S174 = A: satırı 2026'nındır) — 590 net 0: ne Geçmiş Yıllar'da satır ne dönem kaleminde −10.000",
+      "konum": "test/mali-tablo-devir-255.test.mjs:212:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · ... Skipped lines"
+    },
+    {
+      "ad": "2.5.5 tablo-2 H1-11 — Devri Yenile › 2026 kârı 5.000 → 4.500 düzeltilince Geçmiş Yıllar Kârları 4.500, dönem kalemi 1.000 kalır",
+      "konum": "test/mali-tablo-devir-255.test.mjs:225:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "2.5.5 tablo-2 H1-12 — v2.5.4'ün gerçek koduyla devredilmiş iki şirket › 001 ve 002: 31.01.2027 Bilanço'su H1-1 ile aynı",
+      "konum": "test/mali-tablo-devir-255.test.mjs:255:3",
+      "hata": "sirket-001 · + actual - expected · [ (beklenen , gelen )"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-24/tablo-2-eski-h1.log",
+  "klasor": "/root/destek-ortam/tablo-2/eski",
+  "ham_cikti_sha256": "311620cfa5d05f10985009e43aba9dd007d9d476248d1590a31e3216f127fb06",
+  "ham_cikti_bayt": 29682
+}

@@ -1,0 +1,32 @@
+{
+  "ad": "tablo-2-yeni-h2",
+  "komut": "node --test test/mali-tablo-kural-farki-255.test.mjs test/c6on-bulgu1.test.mjs test/c6h-kural-farki-fis.test.mjs",
+  "commit": "814cbb0eed878eb980732473c081c8d3e6186a12",
+  "dal": "worktree-agent-a719392e8b4cb7732",
+  "kirli": 2,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T08:32:25.634Z",
+  "sure_sn": 78.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 30,
+    "gecen": 30,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/tablo-2/kanit/2026-12-24/tablo-2-yeni-h2.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a719392e8b4cb7732",
+  "ham_cikti_sha256": "4b88c4d934d77623284325088ce660afab718c8e3ace42dad8adccf8d9ac7eb9",
+  "ham_cikti_bayt": 34300
+}

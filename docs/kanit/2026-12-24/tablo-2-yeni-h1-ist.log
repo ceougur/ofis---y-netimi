@@ -1,0 +1,156 @@
+TAP version 13
+# (node:22247) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:22247) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:22247) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 tablo-2 H1 — devredilmiş dosyada geçen yılın kârı
+    # Subtest: H1-1: 31.01.2027 — Geçmiş Yıllar Kârları 5.000 (2026), Dönem Net Kârı 1.000 = Ocak Gelir Tablosu; Aktif = Pasif
+    ok 1 - H1-1: 31.01.2027 — Geçmiş Yıllar Kârları 5.000 (2026), Dönem Net Kârı 1.000 = Ocak Gelir Tablosu; Aktif = Pasif
+      ---
+      duration_ms: 757.755193
+      type: 'test'
+      ...
+# (node:22247) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: H1-13: ekran, PDF ve Excel aynı satırlar
+    ok 2 - H1-13: ekran, PDF ve Excel aynı satırlar
+      ---
+      duration_ms: 300.166717
+      type: 'test'
+      ...
+    # Subtest: H1-2: 2026 zararı 3.000 → Geçmiş Yıllar Zararları −3.000, Dönem Net Kârı 1.000
+    ok 3 - H1-2: 2026 zararı 3.000 → Geçmiş Yıllar Zararları −3.000, Dönem Net Kârı 1.000
+      ---
+      duration_ms: 529.466324
+      type: 'test'
+      ...
+# (node:22247) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:22247) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:22247) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: H1-3 / H3: 2025 kârı 700 + 2026 kârı 5.000 → 5.700 iki ayrı satırda; 570.2025 '2025 Yılı Kârı' (zararda 580.2025); hesap seçicisinde de
+    ok 4 - H1-3 / H3: 2025 kârı 700 + 2026 kârı 5.000 → 5.700 iki ayrı satırda; 570.2025 '2025 Yılı Kârı' (zararda 580.2025); hesap seçicisinde de
+      ---
+      duration_ms: 1099.764828
+      type: 'test'
+      ...
+    # Subtest: H1-4: devredilen yılın kendi arşivi DEĞİŞMEZ — 31.12.2026'da 590 dönem kaleminde, 30.06.2026'da hesaplanmış sonuç
+    ok 5 - H1-4: devredilen yılın kendi arşivi DEĞİŞMEZ — 31.12.2026'da 590 dönem kaleminde, 30.06.2026'da hesaplanmış sonuç
+      ---
+      duration_ms: 471.555816
+      type: 'test'
+      ...
+# (node:22247) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: H1-8: devirli dosyada 10.01.2027 tarihli Açılış Eşleştirme'nin 400'ü 2027'nin kârıdır → 1.400; iki 590 satırında da düğme yok; ters kaydedilince eski hâl
+    ok 6 - H1-8: devirli dosyada 10.01.2027 tarihli Açılış Eşleştirme'nin 400'ü 2027'nin kârıdır → 1.400; iki 590 satırında da düğme yok; ters kaydedilince eski hâl
+      ---
+      duration_ms: 783.076523
+      type: 'test'
+      ...
+# (node:22247) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:22247) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:22247) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: H1-10: Ocak kilitlenince (donmuş defter) aynı satırlar, aynı sayılar
+    ok 7 - H1-10: Ocak kilitlenince (donmuş defter) aynı satırlar, aynı sayılar
+      ---
+      duration_ms: 776.893604
+      type: 'test'
+      ...
+# (node:22247) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:22247) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: H1-9: devir yapılmadan 31.01.2028 — 5.000 hâlâ (2026); 2027'nin sonucu 'Kapanmamış'ta; dönem kaleminde yalnız Ocak 2028
+    ok 8 - H1-9: devir yapılmadan 31.01.2028 — 5.000 hâlâ (2026); 2027'nin sonucu 'Kapanmamış'ta; dönem kaleminde yalnız Ocak 2028
+      ---
+      duration_ms: 1010.38081
+      type: 'test'
+      ...
+    1..8
+ok 1 - 2.5.5 tablo-2 H1 — devredilmiş dosyada geçen yılın kârı
+  ---
+  duration_ms: 10853.398357
+  type: 'suite'
+  ...
+# (node:22247) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 tablo-2 H1 — devredilmemiş dosyada Açılış Eşleştirme'nin 590'ı
+    # Subtest: H1-5: 31.12.2026 — 590'ın 10.000'i 2026'nın kârıdır (S-DKDV-1 = B): 12.300 = 10.000 + Gelir Tablosu Sonucu 2.300
+    ok 1 - H1-5: 31.12.2026 — 590'ın 10.000'i 2026'nın kârıdır (S-DKDV-1 = B): 12.300 = 10.000 + Gelir Tablosu Sonucu 2.300
+      ---
+      duration_ms: 506.663589
+      type: 'test'
+      ...
+    # Subtest: H1-6: 31.01.2027, devir yok — 10.000 Geçmiş Yıllar Kârları'nda (2026), 2.300 'Kapanmamış'ta, dönem kaleminde yalnız Ocak
+    ok 2 - H1-6: 31.01.2027, devir yok — 10.000 Geçmiş Yıllar Kârları'nda (2026), 2.300 'Kapanmamış'ta, dönem kaleminde yalnız Ocak
+      ---
+      duration_ms: 503.968035
+      type: 'test'
+      ...
+    # Subtest: H1-7: fiş 10.01.2027'de ters kaydedilir (S174 = A: satırı 2026'nındır) — 590 net 0: ne Geçmiş Yıllar'da satır ne dönem kaleminde −10.000
+    ok 3 - H1-7: fiş 10.01.2027'de ters kaydedilir (S174 = A: satırı 2026'nındır) — 590 net 0: ne Geçmiş Yıllar'da satır ne dönem kaleminde −10.000
+      ---
+      duration_ms: 463.535927
+      type: 'test'
+      ...
+    1..3
+ok 2 - 2.5.5 tablo-2 H1 — devredilmemiş dosyada Açılış Eşleştirme'nin 590'ı
+  ---
+  duration_ms: 1966.55233
+  type: 'suite'
+  ...
+# (node:22247) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:22247) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:22247) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 tablo-2 H1-11 — Devri Yenile
+    # Subtest: 2026 kârı 5.000 → 4.500 düzeltilince Geçmiş Yıllar Kârları 4.500, dönem kalemi 1.000 kalır
+    ok 1 - 2026 kârı 5.000 → 4.500 düzeltilince Geçmiş Yıllar Kârları 4.500, dönem kalemi 1.000 kalır
+      ---
+      duration_ms: 3277.985112
+      type: 'test'
+      ...
+    1..1
+ok 3 - 2.5.5 tablo-2 H1-11 — Devri Yenile
+  ---
+  duration_ms: 3377.248525
+  type: 'suite'
+  ...
+# (node:22247) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:22247) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:22247) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 tablo-2 H1-12 — v2.5.4'ün gerçek koduyla devredilmiş iki şirket
+    # Subtest: 001 ve 002: 31.01.2027 Bilanço'su H1-1 ile aynı
+    ok 1 - 001 ve 002: 31.01.2027 Bilanço'su H1-1 ile aynı
+      ---
+      duration_ms: 4495.273861
+      type: 'test'
+      ...
+    1..1
+ok 4 - 2.5.5 tablo-2 H1-12 — v2.5.4'ün gerçek koduyla devredilmiş iki şirket
+  ---
+  duration_ms: 4576.819164
+  type: 'suite'
+  ...
+1..4
+# tests 13
+# suites 4
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 21211.582504

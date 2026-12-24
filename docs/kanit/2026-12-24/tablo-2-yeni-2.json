@@ -1,0 +1,32 @@
+{
+  "ad": "tablo-2-yeni-2",
+  "komut": "node --test --test-concurrency=2 test/mali-tablo-cikti-255.test.mjs test/c6h-esdegerlik.test.mjs",
+  "commit": "a44350b08a1ac2adc1e0636c72332043e91a8d0e",
+  "dal": "worktree-agent-a719392e8b4cb7732",
+  "kirli": 12,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T08:38:44.068Z",
+  "sure_sn": 4.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 10,
+    "gecen": 10,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/tablo-2/kanit/2026-12-24/tablo-2-yeni-2.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a719392e8b4cb7732",
+  "ham_cikti_sha256": "25f93a89ef8d31bebe4ba9ad2b329c1496f36dddc5bffb462813464c7700b542",
+  "ham_cikti_bayt": 6212
+}
