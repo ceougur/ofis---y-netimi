@@ -8882,12 +8882,14 @@ button.hof-source-card:focus-visible {
   bottom: 0;
   z-index: 1;
 }
+/* Yapışan satırların çerçevesi tabloda kalır, aralıktan alttaki satır sızardı: çizgi ve dolgu gölgeyle. */
 .hof-rc-table.is-mali tfoot td {
   position: static;
-  border-top: 1px solid #cfe0d6;
+  border: 0;
+  box-shadow: 0 2px 0 #eef6f1;
 }
 .hof-rc-table.is-mali tfoot tr:first-child td {
-  border-top: 2px solid var(--do-ink);
+  box-shadow: 0 -2px 0 var(--do-ink), 0 2px 0 #eef6f1;
 }
 .hof-rc-table td.hof-rc-link,
 .hof-rc-table th.hof-rc-link {

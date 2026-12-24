@@ -46,12 +46,16 @@ describe("2.5.5 3.10 — karışık listede yön / tür başına TOPLAM", () => 
     const only = await must("hareketler", api.get(`${RC}/cek-hareketleri?from=2026-01-01&to=2026-12-31`));
     assert.deepEqual(totals(only), [["TOPLAM", "1.550,50 TL"]], "tek işlem türü: bugünkü tek TOPLAM");
     await must("tahsil", api.post(`/api/workspace/cheques/${ids.senet}/actions`, { action: "collect", date: "2026-12-10", method: "cash" }));
-    const data = await must("hareketler", api.get(`${RC}/cek-hareketleri?from=2026-01-01&to=2026-12-31`));
-    assert.deepEqual(totals(data), [["TOPLAM Alındı", "1.550,50 TL"], ["TOPLAM Tahsil Edildi", "300,10 TL"]]);
-    assert.equal(data.footers[0].indexOf("TOPLAM Alındı"), data.headers.indexOf("İşlem"), "etiket İşlem kolonunda");
-    assert.equal(data.footer, null, "iki TOPLAM satırında tek satırlık alan boş");
-    await sameInFiles(api, "cek-hareketleri", "from=2026-01-01&to=2026-12-31", data);
-    await must("tahsil geri al", api.post(`/api/workspace/cheques/${ids.senet}/undo`, {}));
+    try {
+      const data = await must("hareketler", api.get(`${RC}/cek-hareketleri?from=2026-01-01&to=2026-12-31`));
+      assert.deepEqual(totals(data), [["TOPLAM Alındı", "1.550,50 TL"], ["TOPLAM Tahsil Edildi", "300,10 TL"]]);
+      assert.equal(data.footers[0].indexOf("TOPLAM Alındı"), data.headers.indexOf("İşlem"), "etiket İşlem kolonunda");
+      assert.equal(data.footer, null, "iki TOPLAM satırında tek satırlık alan boş");
+      await sameInFiles(api, "cek-hareketleri", "from=2026-01-01&to=2026-12-31", data);
+    } finally {
+      // Sonraki sınamalar kendi nedenleriyle kırılsın diye geri alma her durumda.
+      await must("tahsil geri al", api.post(`/api/workspace/cheques/${ids.senet}/undo`, {}));
+    }
   });
 
   it("M28: Portföy — 'TOPLAM Alınan' 1.550,50 ve 'TOPLAM Verilen' 730,25; ikisinin toplamı ve farkı yok; Yön Alınan'da tek TOPLAM", async () => {
