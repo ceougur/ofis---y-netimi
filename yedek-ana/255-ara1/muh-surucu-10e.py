@@ -10,7 +10,7 @@ yaz('program.mjs',[
   '// SÜRÜCÜ BAKIMI 10e: Finansman Gideri türü (780) 2.5.5\'te geldi (S-MMI-4 = A); tür programın kendi listesinden okunur — tanımayan sürümde eskisi gibi türsüz gönderilir ve karşılaştırıcı 770 bekler.\n'
   'const FINANSMAN_VAR = Boolean((await import(pathToFileURL(path.join(PROGRAM, "server", "lib", "invoice-math.mjs")).href)).EXPENSES?.finance);\n'
   'const program = { finansman: FINANSMAN_VAR, senaryo: s.ad,'),
- ('satis: "marketing", finansman: "", demirbas: "asset" }','satis: "marketing", finansman: FINANSMAN_VAR ? "finance" : "", demirbas: "asset" }')])
+ ('satis: "marketing", finansman: "", demirbas: "asset" }','satis: "marketing", finansman: FINANSMAN_VAR ? "finance" : "", demirbas: "asset", diger: "other" }')])
 yaz('karsilastir.py',[
  ('        elif h == "780" and tur in ("alis_faturasi", "alis_iade_faturasi") and v.get("gider_turu") == "finansman":',
   '        # SÜRÜCÜ BAKIMI 10e: tür 2.5.5\'te programda (S-MMI-4 = A) → dönüşüm yalnız türü tanımayan sürümde.\n'
