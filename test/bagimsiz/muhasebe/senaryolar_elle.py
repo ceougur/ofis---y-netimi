@@ -7146,3 +7146,126 @@ _E232 = {"redler": [], "af1": [{"fatura": "F1", "kalan": 100000, "vade": "2026-0
 S("s232-b23-devirde-supheli-fatura-devirli", ["S-MSUX-1 = A", "S213 = B", "N-12"], _S232 + [o("devir", K="2026-12-31", bugun="2027-01-05", ad="d")] + _Y232, {"A": dict(_E232)},
   aciklama="Bakım 23 İ23-16: devirden önce şüpheliye alınmış fatura yeni yılda Açık Faturalar'da kendi açığının tamamıyla; açık kalem ve bakiyeye ek tutar yok.")
 S("s232d-b23-devirde-supheli-fatura-devirsiz", ["S-MSUX-1 = A", "S213 = B"], _S232 + _Y232, {"A": dict(_E232)}, aciklama="Bakım 23 İ23-16: s232'nin devirsiz eşi.")
+
+
+# ================================================================================================ kâhin bakımı 24 / K-D 12 (2.5.5; README İ24-1 … İ24-6)
+# Beklenenler ELLE (model koşulmadan) yazıldı; model değişmeden ÖNCE kaydedildi; hesap yorumda.
+# ------------------------------------------------------------------------------------------------ S233 — S-255-21 = A: üç yıl üst üste kâr, üç devir (iki yıllık örnek s134'te)
+S("s233-b24-ucuncu-yil-devri-uc-kar", ["S-255-21 = A", "S-1", "EK-1 M4", "EK-2 26", "N-07", "N-13"], [
+    o("satis_faturasi", "2026-06-01", id="F1", cari="C1", M=10000000, K=0), o("devir", K="2026-12-31", ad="devir26"),
+    o("satis_faturasi", "2027-06-01", id="F2", cari="C1", M=8000000, K=0), o("devir", K="2027-12-31", ad="devir27"),
+    o("satis_faturasi", "2028-06-01", id="F3", cari="C1", M=5000000, K=0), BIL("bil28", "2028-06-30"), o("devir", K="2028-12-31", ad="devir28"),
+    R("yevK", "yevmiye", dosya="arsiv", bas="2028-12-31", son="2028-12-31"), BIL("bil29", "2029-01-01"), MZ("mz29", "2029-01-01", "2029-01-01"),
+], {"A": {
+    "redler": [],
+    # 2028 içinde: 2026 100.000 (570.2026) + 2027 80.000 (Dağıtılmamış) = 180.000; yılın kendi kârı 50.000; alacak 230.000
+    "bil28/pasif/V.D": 18000000, "bil28/detay/V.D/570.2026": 10000000, "bil28/detay/V.D/" + _ONCEKI.format(2027): 8000000, "bil28/pasif/V.F": 5000000, "bil28/pasif_toplam": 23000000,
+    # 31.12.2028: YALNIZ 2027'nin 590'ı aktarılır (2026 zaten 570.2026'da), SONRA 2028 kapanışı
+    "devir28/kapanis/aktarim": {"2027": 8000000}, "devir28/kapanis/sonuc": 5000000, "yevK/0/tur": "onceki_yil_sonucu", "yevK/1/tur": "kapanis",
+    "yevK/0/satirlar/0/h": "590", "yevK/0/satirlar/0/b": 8000000, "yevK/0/satirlar/1/h": "570.2027", "yevK/0/satirlar/1/a": 8000000,
+    "devir28/yeni_acilis": {"120|C1": 23000000, "570.2026": -10000000, "570.2027": -8000000, "590": -5000000},
+    "mz29/satirlar/570.2026/bakiye": -10000000, "mz29/satirlar/570.2027/bakiye": -8000000, "mz29/satirlar/590/bakiye": -5000000,
+    "bil29/pasif/V.D": 23000000, "bil29/detay/V.D/570.2026": 10000000, "bil29/detay/V.D/570.2027": 8000000, "bil29/detay/V.D/" + _ONCEKI.format(2028): 5000000, "bil29/pasif/V.F": 0,
+}}, aciklama="Bakım 24 İ24-6: üçüncü yıl devri — 2026 ve 2027 kârı kendi yılının 570'inde, 2028 kârı 590'da.")
+# Ders 59: bütün geçmişi tek 570 satırında toplayan (18.000.000), aktarımı kapanan yılın adına yazan (570.2028), üçüncü devirde aktarmayı atlayan (590 = 13.000.000) kod kırmızı.
+
+# ------------------------------------------------------------------------------------------------ S234 — S-255-21 = A: 2026 zarar 30.000, 2027 kâr 80.000, 2028 kâr 50.000; t eşi: 2026 hiç devredilmemiş, tek devir 31.12.2027
+_S234 = [o("alis_faturasi", "2026-03-01", id="G1", cari="T1", fatura_turu="gider", gider_turu="genel", M=3000000, K=0)]
+_Y234 = [o("satis_faturasi", "2027-02-01", id="F1", cari="C1", M=8000000, K=0), o("devir", K="2027-12-31", ad="devir27"),
+         BIL("bil28", "2028-01-01"), MZ("mz28", "2028-01-01", "2028-01-01"),
+         o("satis_faturasi", "2028-02-01", id="F2", cari="C1", M=5000000, K=0), o("devir", K="2028-12-31", ad="devir28"), BIL("bil29", "2029-01-01")]
+_E234 = {
+    "redler": [], "devir27/kapanis/sonuc": 8000000,
+    # 2028 açılışı: 580.2026 30.000 borç, 590 80.000 alacak — netleşmiş 50.000 DEĞİL
+    "devir27/yeni_acilis": {"120|C1": 8000000, "320|T1": -3000000, "580.2026": 3000000, "590": -8000000},
+    "mz28/satirlar/580.2026/bakiye": 3000000, "mz28/satirlar/590/bakiye": -8000000,
+    "bil28/pasif/V.E": -3000000, "bil28/detay/V.E/580.2026": -3000000, "bil28/pasif/V.D": 8000000, "bil28/detay/V.D/" + _ONCEKI.format(2027): 8000000, "bil28/pasif/V.F": 0,
+    "bil28/aktif/I.C": 8000000, "bil28/pasif/III.B": 3000000, "bil28/pasif_toplam": 8000000,
+    # 2029 açılışı: 580.2026 30.000 (yerinde), 570.2027 80.000, 590 50.000
+    "devir28/kapanis/aktarim": {"2027": 8000000}, "devir28/kapanis/sonuc": 5000000,
+    "devir28/yeni_acilis": {"120|C1": 13000000, "320|T1": -3000000, "570.2027": -8000000, "580.2026": 3000000, "590": -5000000},
+    "bil29/pasif/V.E": -3000000, "bil29/detay/V.E/580.2026": -3000000, "bil29/pasif/V.D": 13000000, "bil29/detay/V.D/570.2027": 8000000,
+    "bil29/detay/V.D/" + _ONCEKI.format(2028): 5000000, "bil29/pasif/V.F": 0, "bil29/pasif_toplam": 13000000}
+S("s234-b24-ikinci-yil-zarar-kar-kar", ["S-255-21 = A", "S-1", "EK-1 M4", "EK-2 26", "N-13"], _S234 + [o("devir", K="2026-12-31", ad="devir26")] + _Y234,
+  {"A": dict(_E234, **{"devir26/yeni_acilis/591": 3000000, "devir27/kapanis/aktarim": {"2026": -3000000}})},
+  aciklama="Bakım 24 İ24-6: zarar yılı 580.2026'da, kâr yılı 570.2027'de kendi yılıyla; netleştirilmez; üçüncü devirde yerlerinde.")
+S("s234t-b24-ikinci-yil-tek-devir", ["S-255-21 = A", "KG-12", "EK-1 M4", "S-KD3-3 = a"], _S234 + _Y234,
+  {"A": dict(_E234, **{"devir27/kapanis/onceki_yil/2026/R": -3000000})},
+  aciklama="Bakım 24 İ24-6: s234'ün eşi — 2026 ayrıca devredilmeden 31.12.2027'de tek devir; 2028 ve 2029 açılışı aynı.")
+# Ders 59: geçmiş yılları netleştiren kod 570 50.000 verir (özkaynak toplamı AYNI; yalnız hesap satırları ayırır). s135'in zarar 30.000 / kâr 50.000'i de ayırır; burada üçüncü yıl ve tek devir eklendi.
+
+# ------------------------------------------------------------------------------------------------ S235 — S-255-28 = A: kart fiyatı olmayan ürün, o yıla tarihli son girişin fiyatı (10 halı × 25 TL)
+S("s235-b24-fiyatsiz-urun-devir", ["S-255-28 = A", "KG-10", "S-02", "N-01", "M5"], [
+    o("kasa_acilis", "2026-01-01", tutar=100000),
+    o("stok_giris", "2027-01-05", urun="U3", miktar=10, tutar=40000, karsi="nakit"),          # K'den sonra, tanesi 40 TL → değeri ETKİLEMEZ
+    o("stok_giris", "2026-12-20", urun="U3", miktar=10, tutar=25000, karsi="nakit"),          # Ocak'ta Aralık tarihiyle girilir
+    o("devir", K="2026-12-31", bugun="2027-01-10", ad="devir"),
+], {"A": {
+    "redler": [], "devir/acilis/stok": {"U3": {"miktar": "10", "deger": 25000}}, "devir/arsiv_kapanis/153": 25000, "devir/yeni_acilis/153": 25000,
+    "devir/yeni_acilis/100": 75000, "devir/kapanis/sonuc": 0,                                  # 1.000 − 250; stok değeri = 153 → N-01 farkı 0
+}}, aciklama="Bakım 24 İ24-5: kartında fiyat olmayan ürün, o yıla tarihli girişin fiyatıyla (10 × 25 = 250 TL).")
+# Ders 59: fiyatsız ürünü 0 ile açan (sonuç −25.000), en son girişi yılına bakmadan alan (10 × 40 = 40.000), iki girişin ortalamasını alan (32.500) kod kırmızı.
+# Ağırlıklı ortalama ile "son giriş" burada AYNI: aynı yıl farklı fiyatlı giriş iki okumalı (README İ24-5 (c)), kurulmadı.
+
+# ------------------------------------------------------------------------------------------------ S236 — S-255-3 = A: alış silmede ay = KDV İndirim Dönemi doluysa o, boşsa belge ayı
+S("s236-b24-alis-silme-indirim-donemi", ["S-255-3 = A", "KG-7", "V-01", "R-03", "R-04"], [
+    o("satis_faturasi", "2026-11-05", id="F1", cari="C1", M=300000, K=60000),
+    o("alis_faturasi", "2026-10-20", id="A1", cari="T1", fatura_turu="gider", gider_turu="diger", M=100000, K=20000, indirim_ayi="2026-11"),
+    o("alis_faturasi", "2026-11-10", id="A2", cari="T1", fatura_turu="gider", gider_turu="diger", M=50000, K=10000),
+    o("alis_faturasi", "2026-11-20", id="A3", cari="T2", fatura_turu="gider", gider_turu="diger", M=40000, K=8000, indirim_ayi="2026-12"),
+    o("kdv_mahsup", ay="2026-11"), MZ("mz0", "2026-01-01", "2026-12-31"),
+    o("sil", kaynak="A1"),                                                                    # RET: Ekim faturası ama dönemi mahsuplu Kasım
+    o("sil", kaynak="A2"),                                                                    # RET: dönem boş → belge ayı Kasım mahsuplu
+    o("sil", kaynak="A3"),                                                                    # Kasım faturası ama dönemi mahsupsuz Aralık → silinir
+    MZ("mz1", "2026-01-01", "2026-12-31"), R("ko11", "kdv_ozeti", ay="2026-11"), R("ko12", "kdv_ozeti", ay="2026-12"),
+    o("kdv_mahsup_geri_al", ay="2026-11"), o("sil", kaynak="A1"), MZ("mz2", "2026-01-01", "2026-12-31"), R("ko11b", "kdv_ozeti", ay="2026-11"),
+], {"A": {
+    "redler": ["FATURA_SIL_KDV_MAHSUPLU", "FATURA_SIL_KDV_MAHSUPLU"],
+    # Kasım mahsubu: H 600, İ 200 + 100 = 300 → 360 300; 191'de yalnız Aralık dönemli 80
+    "mz0/satirlar/191/bakiye": 8000, "mz0/satirlar/391/bakiye": 0, "mz0/satirlar/360/bakiye": -30000, "mz0/satirlar/320|T1/bakiye": -180000, "mz0/satirlar/320|T2/bakiye": -48000,
+    "mz0/satirlar/770/bakiye": 190000,
+    "mz1/satirlar/191/bakiye": 0, "mz1/satirlar/360/bakiye": -30000, "mz1/satirlar/320|T1/bakiye": -180000, "mz1/satirlar/320|T2/bakiye": 0, "mz1/satirlar/770/bakiye": 150000,
+    "ko11/hesaplanan": 60000, "ko11/indirilecek": 30000, "ko12/indirilecek": 0,
+    # mahsup geri alındı, A1 silindi: 391 600 alacak, 191 yalnız A2'nin 100'ü, 320|T1 600, 770 500
+    "mz2/satirlar/360/bakiye": 0, "mz2/satirlar/391/bakiye": -60000, "mz2/satirlar/191/bakiye": 10000, "mz2/satirlar/320|T1/bakiye": -60000, "mz2/satirlar/770/bakiye": 50000,
+    "ko11b/indirilecek": 10000,
+}}, aciklama="Bakım 24 İ24-2: mahsup edilmiş ayın alışı silinmez; ay = KDV İndirim Dönemi doluysa o, boşsa belge ayı.")
+# Ders 59: belge ayına bakan kod A1'i siler, A3'ü reddeder (red sayısı 2 kalır; mz1 ayırır); "ikisinden biri mahsupluysa ret" diyen kod A3'ü de reddeder.
+
+# ------------------------------------------------------------------------------------------------ S237 — B1 (4): Mevcut Borç kartının içindeki faturada KDV payı 0; faturanın kendi kartı (C3) aynen
+_S237 = [
+    o("satis_faturasi", "2026-03-01", id="F1", cari="C1", M=100000, K=20000), o("satis_faturasi", "2026-03-02", id="F3", cari="C3", M=100000, K=20000), o("kdv_mahsup", ay="2026-03"),
+    o("taksit_karti", "2026-04-01", id="TK1", cari="C1", kaynak="mevcut_borc", toplam=120000, taksitler=[{"vade": "2026-05-01", "tutar": 120000}]),
+    o("taksit_karti", "2026-04-01", id="TK3", cari="C3", kaynak="fatura", fatura="F3", toplam=120000, taksitler=[{"vade": "2026-05-01", "tutar": 120000}]),
+    o("supheliye_al", "2026-06-01", id="S1", cari="C1", tutar=120000), o("supheliye_al", "2026-06-01", id="S3", cari="C3", tutar=120000),
+    o("karsilik_ayir", "2026-06-02", cari="C1", tutar=50000, kayit="S1")]
+_Y237 = [
+    o("degersiz_yaz", "2027-02-10", id="D1", cari="C1", kayit="S1", kdv_payi=True), o("degersiz_yaz", "2027-02-11", id="D3", cari="C3", kayit="S3", kdv_payi=True),
+    R("ko", "kdv_ozeti", ay="2027-02"), GT("gt", "2027-01-01", "2027-02-28"), MZ("mz", "2027-01-01", "2027-02-28")]
+_E237 = {
+    "redler": [],
+    # D1: W 1.200, R 500, P 0 → 659 700. D3: W 1.200, R 0, P 200 → 659 1.000. Şubat İ 200; G 1.700; 360 Mart 400
+    "ko/indirilecek": 20000, "mz/satirlar/191/bakiye": 20000, "gt/kalemler/G": 170000, "gt/kalemler/F": 0, "gt/kalemler/DNK": -170000, "mz/satirlar/360/bakiye": -40000,
+    "mz/satirlar/128|C1/bakiye": 0, "mz/satirlar/128|C3/bakiye": 0, "mz/satirlar/129|C1/bakiye": 0}
+S("s237-b24-mevcut-borc-karti-kdv-payi-devirli", ["S-MMI-5 = A", "B1 (4)", "H-02", "J-05", "S-KD3-3 = a"], _S237 + [o("devir", K="2026-12-31", bugun="2027-01-05", ad="d")] + _Y237,
+  {"A": dict(_E237, **{"d/yeni_acilis/128|C1": 120000, "d/yeni_acilis/129|C1": -50000, "d/yeni_acilis/128|C3": 120000})},
+  aciklama="Bakım 24 İ24-4: Mevcut Borç kartının içindeki faturada KDV payı 0 (kutu işaretli); faturanın kendi kartında pay aynen.")
+S("s237d-b24-mevcut-borc-karti-kdv-payi-devirsiz", ["S-MMI-5 = A", "B1 (4)", "H-02", "J-05"], _S237 + _Y237, {"A": dict(_E237)}, aciklama="Bakım 24 İ24-4: s237'nin devirsiz eşi.")
+# Ders 59: karttaki faturanın KDV'sini ayıran kod 191 400 (659 500); bütün kartlara 0 yazan kod 191 0.
+
+# ------------------------------------------------------------------------------------------------ S238 — S-255-21 = A: kâr 100.000, sonuç 0, zarar 20.000 — sonucu 0 olan yıl için kayıt yok
+S("s238-b24-sonucu-sifir-yil", ["S-255-21 = A", "S-1", "EK-1 M4", "N-07"], [
+    o("satis_faturasi", "2026-06-01", id="F1", cari="C1", M=10000000, K=0), o("devir", K="2026-12-31", ad="devir26"),
+    o("satis_faturasi", "2027-06-01", id="F2", cari="C1", M=4000000, K=0), o("alis_faturasi", "2027-06-02", id="G2", cari="T1", fatura_turu="gider", gider_turu="genel", M=4000000, K=0),
+    o("devir", K="2027-12-31", ad="devir27"),
+    o("alis_faturasi", "2028-06-02", id="G3", cari="T1", fatura_turu="gider", gider_turu="genel", M=2000000, K=0), o("devir", K="2028-12-31", ad="devir28"),
+    R("yevK", "yevmiye", dosya="arsiv", bas="2028-12-31", son="2028-12-31"), BIL("bil29", "2029-01-01"),
+], {"A": {
+    "redler": [], "devir27/kapanis/aktarim": {"2026": 10000000}, "devir27/kapanis/sonuc": 0,
+    "devir27/yeni_acilis": {"120|C1": 14000000, "320|T1": -4000000, "570.2026": -10000000},                             # 590 / 591 / 570.2027 satırı YOK
+    # 31.12.2028: aktarılacak önceki yıl 590 / 591'i yok → ilk fiş doğrudan kapanış
+    "yevK/0/tur": "kapanis", "devir28/kapanis/sonuc": -2000000,
+    "devir28/yeni_acilis": {"120|C1": 14000000, "320|T1": -6000000, "570.2026": -10000000, "591": 2000000},
+    "bil29/pasif/V.D": 10000000, "bil29/pasif/V.E": -2000000, "bil29/detay/V.E/" + _ONCEKI_Z.format(2028): -2000000, "bil29/pasif/V.F": 0,
+}}, aciklama="Bakım 24 İ24-6: sonucu 0 olan yıl ne 570'te ne 580'de satır açar.")
+# Ders 59: 2028 zararını 2026 kârından düşen kod 570.2026 8.000.000 verir; 0 yıl için boş satır yazan kod yeni_acilis kümesinde ve yevK/0'da görünür.
