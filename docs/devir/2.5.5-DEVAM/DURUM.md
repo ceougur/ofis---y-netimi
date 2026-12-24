@@ -10,6 +10,9 @@ KULLANICI İSTEĞİ (≈ 12:08 UTC 24.12, AYNEN: "sıkıştırma hazırlığı y
 - **S-255-19'un kodu (nr-255) HENÜZ BİRLEŞMEZ:** şüpheli ailesi komşuları 334 / 328, 6 kırmızı (12:10; `ek-tmp/nrk1.txt`): supheli-240-k4-iptal (iptal bildirimi), supheli-degersiz-m2t3 (1) ve m2t4 (4; Değersiz sınırı). Hepsi faturası sonradan küçülen ya da tahsilatı faturayı aşan ESKİ kabul edilmiş kayıtlar. Önce her birinin nedeni: beklenti mi değişir, kural mı daralır (yalnız eskiden reddedilen kayıtta uygulanır)?
 - Ağaçlar (/root/destek-ortam/ana-yk): `aday-255` = ccd72833b (birleşim, BURADA sürülür) · `go2-255` = 05e92aa28 = `t255-go-2` (dal claude/ajan-255-go-2-ana) · `nr-255` = fde23d203 (S-255-19; dal claude/ajan-255-nr-ana). Kopyalar (silinebilir): ek-tmp/go2k, go2k2, go2eski, p1mut; nrk1 bitince nrk.
 
+## GELDİ, İŞLENECEK (12:13 UTC)
+- `dk-gunluk-3` BİTTİ: 1 YÜKSEK (B1: 2. Devri Yenile'de geri alınmış elle fiyat yeni yılın fiyatını eziyor), 2 ORTA (B2 aynı ileti yine durduruyor; B3 iki sekmede 'kaydedildi' deyip merkeze yazmıyor), 2 DÜŞÜK, fark öncesinden E1 / E2 (alış iptalinde fiyatın geri dönüşü). Rapor `dk-gunluk-3-rapor.md`, ileti `ana-yanit/dk-gunluk-3.md`. DÖNGÜ FRENİ: `gunluk` ailesi iki turunu kullandı → bulguları ana oturum ÜRETİR, düzeltme turu AÇILMAZ, fren sorusu kullanıcıya sorulur ve beklenir.
+
 ## Sırayla
 1. Geçmiş temizliğinin bugünkü kısmı: üç metnin düzeltilmesi (onaylı; özel not `/root/destek-ortam/guvenlik/gecmis/`; yalnız terimler değişir, sonra yeniden okunur; istek metninin eski hâli GitHub'ın 'edited' geçmişinde kalır → kullanıcıya nasıl sileceği yazılır).
 2. S-255-28'in kodu (`server/lib/devir/plan-reader.mjs` `cutPricesOf`; deneme `ek-tmp/fiyat/f1.mjs`: A, D, E, F sınıfları; `devir-dz1-253` yeşile döner) · S-255-20'nin kodu (`server/routes/invoices.mjs`, taksitli faturanın kartını yeniden kuran yol; deneme `ek-tmp/soru/s1.mjs`).
