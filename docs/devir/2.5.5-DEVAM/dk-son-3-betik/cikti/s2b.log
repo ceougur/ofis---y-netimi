@@ -1,0 +1,25 @@
+=== kilitli
+  başta (bakiye/şüpheli/normal): P24 300/300/0 · N2 800/500/300 · N100 400/400/0 · Mutabakat yeşil
+  kilit açıldı: P24 300/300/0 · N2 800/300/500 · N100 400/300/100 · Mutabakat yeşil
+  yeniden kilitlendi: P24 300/300/0 · N2 800/500/300 · N100 400/400/0 · Mutabakat yeşil
+  tahsilat silindi: P24 1100/1100/0 · N2 1600/1100/500 · N100 1200/1100/100 · Mutabakat yeşil
+  geri yüklendi: P24 300/300/0 · N2 800/500/300 · N100 400/400/0 · Mutabakat yeşil
+  800 → 700 düzeltildi: P24 400/400/0 · N2 900/500/400 · N100 500/500/0 · Mutabakat yeşil
+  31.01 kilitlendi: P24 400/400/0 · N2 900/500/400 · N100 500/500/0 · Mutabakat yeşil
+  HATA AssertionError [ERR_ASSERTION]: devir 2026-12-31: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın cari, açılış, KDV ya da gelir / gider bakiyeleri devir yapılmamış hâliyle tutmadı ve yeni yılın Mutabakat Testi kırmızı çıktı. İlk 3 fark: Yeni yılda 120 Alıcılar (Müşteri Carileri) — “Cari P24” carisi: beklenen 0,00 TL, bulunan alacak yönünde 100,00 TL; Yeni yılda 128 Şüpheli Ticari Alacaklar — “Cari P24” carisi: beklenen borç yönünde 400,00 TL, bulunan borç yönünde 500,00 TL; Yeni yılda Mutabakat Testi'nin “Kural Değişikliği Farkı (Kilitli Dönem: 31.01.2027 ve Öncesi)” maddesi 1
+=== kilitsiz
+  başta (bakiye/şüpheli/normal): P24 300/300/0 · N2 800/300/500 · N100 400/300/100 · Mutabakat yeşil
+  tahsilat silindi: P24 1100/1100/0 · N2 1600/1100/500 · N100 1200/1100/100 · Mutabakat yeşil
+  geri yüklendi: P24 300/300/0 · N2 800/300/500 · N100 400/300/100 · Mutabakat yeşil
+  800 → 700 düzeltildi: P24 400/400/0 · N2 900/400/500 · N100 500/400/100 · Mutabakat yeşil
+  31.01 kilitlendi: P24 400/400/0 · N2 900/400/500 · N100 500/400/100 · Mutabakat yeşil
+=== devirli
+  başta (bakiye/şüpheli/normal): P24 300/300/0 · N2 800/300/500 · N100 400/300/100 · Mutabakat yeşil
+  tahsilat silindi: P24 1100/1100/0 · N2 1600/1100/500 · N100 1200/1100/100 · Mutabakat yeşil
+  geri yüklendi: P24 300/300/0 · N2 800/300/500 · N100 400/300/100 · Mutabakat yeşil
+  800 → 700 düzeltildi: P24 400/400/0 · N2 900/400/500 · N100 500/400/100 · Mutabakat yeşil
+  31.01 kilitlendi: P24 400/400/0 · N2 900/400/500 · N100 500/400/100 · Mutabakat yeşil
+    Yenile done ""
+  Devri Yenile: P24 400/400/0 · N2 900/400/500 · N100 500/400/100 · Mutabakat yeşil
+  2027 devredildi: P24 400/400/0 · N2 900/400/500 · N100 500/400/100 · Mutabakat yeşil
+CIKIS 0
