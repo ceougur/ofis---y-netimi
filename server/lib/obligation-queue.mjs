@@ -25,7 +25,7 @@
 import { roundMoney } from "./money.mjs";
 import { classifyLine, PAY_STATES } from "./invoice-settle.mjs";
 import { chooseCover, ownSaleOf as ownSaleBy, withEditCuts } from "./cover-scope.mjs";
-import { CLOSURE_KINDS, devirRowOf, translateDevir } from "./devir/history.mjs";
+import { CLOSURE_KINDS, devirRowOf, translateDevir, withOldNetting } from "./devir/history.mjs";
 import { cardShareKey, doubtfulPieceOf, invoiceItemKey, invoiceShareKey, movementDayOf } from "./devir/doubtful-piece.mjs";
 
 export { PAY_STATES };
@@ -217,6 +217,9 @@ const DEVIR_ITEM_LINE = /^devir-\d{4}-kalem-/;
 // 2.5.2 KTA-IADE (a): devir kalemlerinin FATURA DURUMU geçişindeki Kalan'ı (assemble) kuyruk sonucunun DIŞINDA tutulur — sonuca alan eklemek sıcak okuyucuların gizli sınıfını
 // değiştirir (hız ölçümü: devirsiz Alacak Yaşlandırma / Açık Faturalar yavaşladı). Okuyucu: devirSideOf(sonuç) → Map(satır kimliği → { side, remaining, covered }) ya da null.
 const DEVIR_SIDE = new WeakMap();
+// 2.5.5: geçmişle okunan caride 31.12'ye kadar satış ↔ alış netleşmesi var mı (lib/devir/history.mjs withOldNetting ölçer, writeHistory yazar); sonucun dışında.
+const OLD_NETTING = new WeakSet();
+export const nettedAt = result => OLD_NETTING.has(result);
 export const devirSideOf = result => (result && DEVIR_SIDE.get(result)) || null;
 // 2.5.4: devir kartlarının payının boş kısmı (keepOnCards loose) — sonraki devrin okuyucusu (lib/devir/plan-reader.mjs); sonucun dışında (aynı gerekçe).
 const DEVIR_LOOSE = new WeakMap();
@@ -533,8 +536,8 @@ export function buildObligations(given) {
   // 2.5.2 D4a TUR 3: devirli dosyanın ön geçişi (withDevir; devir izi yoksa girdi aynen).
   const input = withDevir(withPosRefunds(withEditCuts(given)));
   const pieces = implicitRefunds(input);
-  const side = runQueue(input, "side", pieces);
   const net = runQueue(input, "net", pieces);
+  const side = runQueue(withOldNetting(input, net), "side", pieces);
   const result = assemble(input, side, net);
   if (input.editCutIds) for (const id of input.editCutIds) result.invoices.delete(id);
   // 2.5.2 KİLİT TUR 4b-3 — BM 1 (S-K4B2-4 = A): Mahsup Et'in NET görünümde her kaleme yazdığı pay (mahsup kimliği → kalem anahtarı → kuruş). Devir planı okuyucusu (lib/devir/plan-reader.mjs
@@ -550,6 +553,7 @@ export function buildObligations(given) {
   const closuresOf = key => (net.itemByKey.get(key)?.closures || []).filter(closure => !closure.reverse).map(({ payer, amount, mode, date }) => ({ lineId: payer?.lineId || "", kind: payer?.kind || "", born: payer?.born || "", date: date || "", mode, minor: amount, type: closureTypeOf(payer) }));
   Object.defineProperty(result, "closuresOf", { value: closuresOf, enumerable: false, configurable: true });
   if (input.devirLoose) DEVIR_LOOSE.set(result, input.devirLoose);
+  if (net.oldNetting) OLD_NETTING.add(result);
   // 2.5.5: devrin geçmişiyle hesaplanan caride sonuç, okuyucuların bildiği devir kimlikleriyle.
   return translateDevir(result, input, net);
 }

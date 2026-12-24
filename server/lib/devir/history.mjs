@@ -196,7 +196,7 @@ export function cardPrint(total, closed, schedule = []) {
 /**
  * Geçmişin okunacağı cariler ve okunmayanların taksit kapanışları — toplu SQL, cari başına sorgu yok. Ölçüt (biri yeter): devirde konan işaret · devirle gelen kart değişmiş · K'deki kalanından çok ya da
  * kapanmış hedefe bağ · bağsız parayla kapanmış taksiti olan karta taksitsiz tahsilat · eski yıl belgesine iade / iptal · karttan ya da faturaya geri ödeme, asıl satışı eski yılda olan POS iadesi · eski yıl çekinin sonraki olayı · şüpheli kayıt · eski yıl belgesine
- * Mahsup Et · yeni Mevcut Borç kartı · geçmişinde iade olan caride ters yönde bağsız para.
+ * Mahsup Et · yeni Mevcut Borç kartı · geçmişinde iade olan caride ters yönde, satış ↔ alış netleşmesi olan caride her yönde bağsız para.
  * Dönüş: { needed: Set, closures: Map(kart → Map(taksit → [kuruş × 4])), refs: Map(tablo|satır|alan → eski kimlik), lateRefunds: Map(iade satırı → asıl POS satışı) } ya da null (geçmiş yok).
  */
 export function historyNeeds(store, accountId = null, { schedules = new Map(), all = false } = {}) {
@@ -229,7 +229,7 @@ export function historyNeeds(store, accountId = null, { schedules = new Map(), a
     const head = heads.get(row.accountId);
     if (!head) continue;
     if (row.refundOf || out.refs.has(`account_entries|${row.id}|invoice_id`) || out.refs.has(`account_entries|${row.id}|refund_of`)) need(row.accountId);
-    else if (row.source !== "invoice" && !row.invoiceId && ((row.kind === "out" && head.summary.r & 1) || (row.kind === "in" && head.summary.r & 2))) need(row.accountId);
+    else if (row.source !== "invoice" && !row.invoiceId && (head.summary.n || (row.kind === "out" && head.summary.r & 1) || (row.kind === "in" && head.summary.r & 2))) need(row.accountId);
   }
   // Eski yıl belgesine iade (iptal edilmişi de) ve Mahsup Et.
   for (const row of store.all(`SELECT id, account_id AS accountId, original_id AS originalId FROM invoices WHERE kind IN ('sale_return', 'purchase_return')${own("account_id")}`, ...args)) if (isDevirId(row.originalId) || out.refs.has(`invoices|${row.id}|original_id`)) need(row.accountId);
@@ -399,6 +399,28 @@ function devirIndex(rows, history) {
 /** Fatura durumu geçişinin kalemi için devir satırının kimliği; devir kalemi değilse "". */
 export const devirRowOf = (input, item) => (input.devir ? input.devir.rowOf(item) : "");
 /**
+ * Devir yeni yıla carinin NETLEŞMİŞ açıklarını taşır (S-K4B2-4 = A: ≤K belgenin K'deki netleşmesi yerinde kalır): fatura durumu geçişi (iki yön ayrı) 31.12'ye kadarki netleşmeyi Mahsup Et gibi görür,
+ * yoksa Açık Faturalar yeni yıl dosyasında satırı olmayan alış faturasının kapattığı kısmı yeniden açık sayardı. İki tarafı da faturasız olan ya da taksitle netleşen çift burada yer almaz. net: net geçiş.
+ */
+export function withOldNetting(input, net) {
+  if (!input.devir) return input;
+  net.oldNetting = false;
+  const K = `${input.devir.year}-12-31`;
+  const offsets = [];
+  const sideOf = item => (item.kind === "invoice" ? { invoice: true, id: item.invoiceId } : item.lineId && !item.planId ? { invoice: false, id: item.lineId } : null);
+  for (const item of net.items) {
+    if (!(item.sign > 0) || !item.due) continue;
+    for (const { payer, amount, date, mode, reverse } of item.closures) {
+      if (reverse || !payer?.due || mode === "offset" || mode === "linked" || !(amount > 0) || date > K) continue;
+      net.oldNetting = true;
+      const [own, other] = [sideOf(item), sideOf(payer)].sort((a, b) => Number(Boolean(b?.invoice)) - Number(Boolean(a?.invoice)));
+      if (!own?.invoice || !other) continue;
+      offsets.push({ id: `devir-net-${offsets.length + 1}`, invoiceId: own.id, counterType: other.invoice ? "invoice" : "entry", counterId: other.id, amount: roundMoney(amount / 100), date, note: "", createdAt: "", label: "Mahsup" });
+    }
+  }
+  return offsets.length ? { ...input, offsets: [...(input.offsets || []), ...offsets] } : input;
+}
+/**
  * Geçmişle hesaplanan sonuç → okuyucuların beklediği devir biçimi. Eski yıl faturası `invoices`'tan çıkar, kalemi kendi satırıyla "entry" olur; net: net geçiş (kalemlerin yönü ve rolü). Taksitler aynen.
  */
 export function translateDevir(result, input, net) {
@@ -531,7 +553,7 @@ const openPicture = (result, sideOf) => {
 };
 /**
  * Devrin yeni yıl işleminde, açılışlar yazıldıktan SONRA (collected: collectHistory'nin budamadan önce topladığı). Cari başına TEK satır; önceki devrin satırı budamada silinmiştir.
- * queue: { buildObligations, devirSideOf, openCardPieces } (lib/obligation-queue.mjs), input: yeni yıl kopyasının createObligationInput örneği. Dönüş: { satir, isaretli }.
+ * queue: { buildObligations, devirSideOf, nettedAt, openCardPieces } (lib/obligation-queue.mjs), input: yeni yıl kopyasının createObligationInput örneği. Dönüş: { satir, isaretli }.
  */
 export function writeHistory(store, { input, queue }, { K, runId, at, collected }) {
   const year = K.slice(0, 4);
@@ -554,6 +576,8 @@ export function writeHistory(store, { input, queue }, { K, runId, at, collected 
     const history = historyOf({ year, runId, createdAt: at, summary, body: own.body });
     const merged = queue.buildObligations(mergeHistory(base, history, null));
     const lineOf = new Map(history.lines.map(line => [line.id, line]));
+    // Yıl sonunda satış ↔ alış netleşmiş caride yeni yılın bağsız parası netleşmeyi çözebilir (kuyruk: unnet) — geçmişi olmayan yolda o netleşme bilinmez.
+    if (queue.nettedAt(merged)) summary.n = 1;
     // Taksitlerin K'deki kapanışı, türüyle; tutarın kapanışlarda görünmeyen kısmı (para dışı eksik) Alacak Yaz'la birlikte: ne tahsilat ne iade.
     const closures = new Map();
     for (const card of base.lines.filter(line => line.devirCard)) {
