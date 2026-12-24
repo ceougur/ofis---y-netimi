@@ -1312,7 +1312,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     const previousMinor = previous && previous.kind === "in"
       ? (doubtfulKeepOf({ kind: "in", source: previous.source, doubtfulSkip: previous.doubtfulSkip })
         ? Math.round(Number(previous.amount) * 100)
-        : Math.round(Number(previous.amount) * 100) - (doubtful().allocatedMinor?.(account.id, previous.id) ?? 0))
+        : Math.round(Number(previous.amount) * 100) - (doubtful().allocatedMinor?.(account.id, previous.id, { uncut: true }) ?? 0))
       : 0;
     const amountMinor = Math.round(input.amount * 100);
     const why = flagged ? "“Normal Cari Hesaba İşle” işaretini kaldırın" : "Kapatılacak Fatura bağını kaldırın";
@@ -1338,8 +1338,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     const amountCheck = (normalMinor, shareMinor) => {
       if (normalMinor - previousMinor <= room.roomMinor) return;
       const roomTl = roundMoney(Math.max(0, room.roomMinor) / 100);
-      // Önerilen tutar: işaretli (ya da payı olmayan bağlı) tahsilatta bugünkü gibi şüpheli dışı borç; payı olan bağlı tahsilatta pay + şüpheli dışı borç (+ düzeltmede önceki 120 payı).
-      const most = shareMinor > 0 ? roundMoney(Math.max(0, room.roomMinor + previousMinor + shareMinor) / 100) : roomTl;
+      // Önerilen tutar: şüpheli dışı borç + bağlı tahsilatın şüpheli payı + düzeltmede kaydın zaten 120'de olan kısmı (2.5.5: önceden payı olmayan kaydın düzeltmesinde son kısım sayılmıyor, "0,00 TL'ye indirin" yazıyordu).
+      const most = roundMoney(Math.max(0, room.roomMinor + previousMinor + shareMinor) / 100);
       throw new HttpError(409, `${what(normalMinor, shareMinor)} carinin şüpheli dışı borç bakiyesini (${tl(roomTl)}) aşıyor; fazlası şüpheli alacaktan düşmek zorunda. Tutarı ${tl(most)}'ye indirin ya da ${why}.`, { code: "doubtful-normal-exceeds", field: "amount", roomMinor: room.roomMinor, openMinor: room.openMinor, normalMinor, shareMinor });
     };
     if (flagged) {
@@ -1347,8 +1347,9 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       amountCheck(amountMinor, 0);
       return null;
     }
+    // S-255-33 = A: kabulün ölçüsü 2.5.4'ünkü — Dönem Kilidi'nin faturaya yazdırmadığı kısım şüpheliden düşmüş sayılmaz (düzeltmede iki hâl de öyle ölçülür: eskiden yazılmış tutar korunur, artışı reddedilir).
     return entryId => {
-      const shareMinor = Math.min(amountMinor, doubtful().allocatedMinor?.(account.id, entryId) ?? 0);
+      const shareMinor = Math.min(amountMinor, doubtful().allocatedMinor?.(account.id, entryId, { uncut: true }) ?? 0);
       dayCheck(amountMinor - shareMinor, shareMinor);
       amountCheck(amountMinor - shareMinor, shareMinor);
     };
