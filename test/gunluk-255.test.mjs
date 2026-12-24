@@ -276,224 +276,48 @@ describe("G2 aynı faturayı iki kişinin düzenlemesi", () => {
 });
 
 // ---------- G4 ----------
-// Kuralın rastgele ikizi, Düzenle dizileri ve Devri Yenile: test/alis-fiyati-255.test.mjs. Burada iş emrinin elle yazılmış hücreleri.
-describe("G4 silinen / iptal edilen alışın fiyatı", () => {
-  /** Ofis + tek tedarikçi; alış satırı [ürün, miktar, fiyat]. */
+// Silinen / iptal edilen alışın fiyatını geri almak bu sürümden ÇIKTI (S-255-30 = A, kullanıcı 24.12.2026): kart 2.5.4'teki gibi son yazılan fiyatta kalır. Kalan tek kural: Düzenle'de fiyatlı
+// son kalem ölçülür, bedelsiz kalemin 0'ı değil. Ders 59: son kalemi alan kod [G4-15]'te 150 kalır; geri alan kod [G4-1]'de 43,25 verir.
+describe("G4 alış faturası ve kartın Alış Fiyatı", () => {
   const depo = async () => {
     const o = await ofis();
     const tedarikci = await o.cari("Toptancı", "supplier");
     let no = 0;
-    const satirlar = kalemler => kalemler.map(([item, qty, unitPrice, ek = {}]) => ({ itemId: item.id, name: item.name, qty, unitPrice, vatRate: 20, ...ek }));
+    const satirlar = kalemler => kalemler.map(([item, qty, unitPrice]) => ({ itemId: item.id, name: item.name, qty, unitPrice, vatRate: 20 }));
     return Object.assign(o, {
-      mal: (qty = 17, fiyat = 43.25) => o.urun(`Ürün ${(no += 1)}`, qty, fiyat),
-      al: (kalemler, ek = {}) => o.alis(tedarikci.id, `AL-${(no += 1)}`, satirlar(kalemler), ek),
+      mal: () => o.urun(`Ürün ${(no += 1)}`, 17, 43.25),
+      al: kalemler => o.alis(tedarikci.id, `AL-${(no += 1)}`, satirlar(kalemler)),
       duzelt: async (id, kalemler) => must("düzenle", o.api.post(`${W}/invoices/${id}/edit`, { ...govde(await o.oku(id)), lines: satirlar(kalemler) })),
-      sil: id => must("sil", o.api.del(`${W}/invoices/${id}?force=1`)),
-      iptal: id => must("iptal", o.api.post(`${W}/invoices/${id}/cancel`, { reason: "Yanlış giriş", force: true })),
-      geriYukle: async kind => {
-        const kayit = (await must("silinenler", o.api.get("/api/admin/trash"))).find(item => item.kind === kind);
-        return must("geri yükle", o.api.post("/api/admin/trash/restore", { id: kayit.id }));
-      },
-      deger: async item => (await must("ürün", o.api.get(`${W}/stock/${item.id}`))).value,
-      giris: async (item, qty, unitPrice) => {
-        await must("giriş", o.api.post(`${W}/stock/${item.id}/moves`, { kind: "in", qty: String(qty), unitPrice: String(unitPrice).replace(".", ","), pay: "none", date: GUN }));
-        return o.store.get("SELECT id FROM stock_moves WHERE item_id = ? ORDER BY rowid DESC LIMIT 1", item.id).id;
-      },
     });
   };
 
-  it("[G4-1, G4-2] iptal ve silme: fiyat, stok değeri ve sonraki satışın maliyeti", async () => {
+  it("[G4-15] 10 × 150 + 1 bedelsiz: kart 150; Düzenle ile 160 olunca 160; yalnız bedelsiz kalemin adedi değişince aynı kalır", async () => {
+    const o = await depo();
+    const m = await o.mal();
+    const doc = await o.al([[m, 10, 150], [m, 1, 0]]);
+    assert.equal(o.kart(m.id), 150);
+    await o.duzelt(doc.id, [[m, 10, 160], [m, 1, 0]]);
+    assert.equal(o.kart(m.id), 160);
+    await o.duzelt(doc.id, [[m, 10, 160], [m, 2, 0]]);
+    assert.equal(o.kart(m.id), 160);
+    const sonraki = await o.mal();
+    const eski = await o.al([[sonraki, 1, 500], [sonraki, 1, 0]]);
+    await o.al([[sonraki, 4, 47.8]]);
+    await o.duzelt(eski.id, [[sonraki, 1, 520], [sonraki, 1, 0]]);
+    assert.equal(o.kart(sonraki.id), 47.8, "sonraki alışın fiyatı ezilmez");
+    await o.kapat();
+  });
+
+  it("[G4-1, değişmez] iptal ve silme kartın fiyatına dokunmaz (2.5.4 ile aynı)", async () => {
     const o = await depo();
     for (const yol of ["iptal", "sil"]) {
-      const a = await o.mal(21, 99.1);
-      const doc = await o.al([[a, 6, 971]]);
-      assert.equal(o.kart(a.id), 971);
-      await o[yol](doc.id);
-      assert.deepEqual([o.kart(a.id), await o.deger(a)], [99.1, 2081.1], yol);
+      const m = await o.mal();
+      const doc = await o.al([[m, 6, 971]]);
+      await must(yol, yol === "sil" ? o.api.del(`${W}/invoices/${doc.id}?force=1`) : o.api.post(`${W}/invoices/${doc.id}/cancel`, { reason: "Yanlış giriş", force: true }));
+      assert.equal(o.kart(m.id), 971, yol);
     }
-    const b = await o.mal();
-    const surum = o.store.get("SELECT updated_at AS u FROM stock_items WHERE id = ?", b.id).u;
-    await o.sil((await o.al([[b, 8, 512.5]])).id);
-    assert.deepEqual([o.kart(b.id), await o.deger(b)], [43.25, 735.25]);
-    assert.notEqual(o.store.get("SELECT updated_at AS u FROM stock_items WHERE id = ?", b.id).u, surum, "açık ürün kartının sürümü ilerler");
-    assert.equal(o.store.get("SELECT COUNT(*) AS n FROM audit_events WHERE type = 'stock.price.restored' AND entity_id = ?", b.id).n, 1);
-    const musteri = await o.cari("Alıcı");
-    const satis = await o.fatura(musteri.id, 0, { scenario: "goods_sale", lines: [{ itemId: b.id, name: "x", qty: 3, unitPrice: 100, vatRate: 20 }] });
-    assert.equal(o.store.get("SELECT ROUND(unit_cost * qty, 2) AS c FROM invoice_lines WHERE invoice_id = ?", satis.id).c, 129.75);
     await integrityOk(o.api, "G4-1");
     await o.kapat();
-  });
-
-  it("[G4-3, G4-4, G4-5, G4-10, G4-15] önce / sonra başka alış, Düzenle ile değişen fiyat, aynı alış iki kez, iskonto ve iki kalem", async () => {
-    const o = await depo();
-    const kontrol = async (ad, beklenen, islem) => {
-      const item = await o.mal();
-      await islem(item);
-      assert.equal(o.kart(item.id), beklenen, ad);
-    };
-    await kontrol("önce 61,40", 61.4, async m => {
-      await o.al([[m, 4, 61.4]]);
-      await o.sil((await o.al([[m, 8, 512.5]])).id);
-    });
-    await kontrol("sonra 47,80", 47.8, async m => {
-      const yanlis = await o.al([[m, 8, 512.5]]);
-      await o.al([[m, 4, 47.8]]);
-      await o.sil(yanlis.id);
-    });
-    await kontrol("iki kez düzeltilmiş", 43.25, async m => {
-      const yanlis = await o.al([[m, 8, 512.5]]);
-      await o.duzelt(yanlis.id, [[m, 8, 498]]);
-      await o.duzelt(yanlis.id, [[m, 8, 505]]);
-      assert.equal(o.kart(m.id), 505);
-      await o.sil(yanlis.id);
-    });
-    await kontrol("aynı alış iki kez: önce eskisi, sonra yenisi", 43.25, async m => {
-      const eski = await o.al([[m, 8, 512.5]]);
-      const yeni = await o.al([[m, 8, 512.5]]);
-      await o.sil(eski.id);
-      assert.equal(o.kart(m.id), 512.5, "öbür alış duruyor");
-      await o.sil(yeni.id);
-    });
-    await kontrol("iskontolu", 43.25, async m => {
-      const doc = await o.al([[m, 10, 100, { discountRate: 20 }]]);
-      assert.equal(o.kart(m.id), 80);
-      await o.sil(doc.id);
-    });
-    await kontrol("iki kalemde aynı ürün", 43.25, async m => {
-      const doc = await o.al([[m, 1, 500], [m, 1, 520]]);
-      assert.equal(o.kart(m.id), 520);
-      assert.equal(o.store.get("SELECT COUNT(*) AS n FROM stock_price_history WHERE item_id = ?", m.id).n, 1, "geçmişte tek değişiklik (iki yazım aynı milisaniyede kaybolmasın)");
-      await o.sil(doc.id);
-    });
-    await o.kapat();
-  });
-
-  it("[G4-6, G4-14] Düzenle ile çıkarılan ürün; eski faturaya sonradan eklenen ürün", async () => {
-    const o = await depo();
-    const yanlis = await o.mal();
-    const oteki = await o.mal(5, 10);
-    const doc = await o.al([[yanlis, 8, 512.5], [oteki, 2, 12.5]]);
-    await o.duzelt(doc.id, [[oteki, 2, 12.5]]);
-    assert.deepEqual([o.kart(yanlis.id), o.kart(oteki.id)], [43.25, 12.5]);
-
-    const p = await o.mal();
-    const eski = await o.al([[oteki, 1, 13.5]]);
-    await o.al([[p, 3, 61.4]]);
-    await o.duzelt(eski.id, [[oteki, 1, 13.5], [p, 2, 512.5]]);
-    assert.equal(o.kart(p.id), 512.5);
-    await o.sil(eski.id);
-    assert.deepEqual([o.kart(p.id), o.kart(oteki.id)], [61.4, 12.5]);
-    await o.kapat();
-  });
-
-  it("[G4-14] geçmişin ilk satırını belgenin öbür kalemi yazmışsa belge geçmişten eski sayılmaz", async () => {
-    const o = await depo();
-    const oteki = await o.mal(5, 10);
-    const p = await o.mal();
-    const eski = await o.al([[oteki, 1, 13.5]]);
-    assert.equal(o.store.get("SELECT COUNT(*) AS n FROM stock_price_history").n, 1, "tablonun ilk satırı");
-    await o.al([[p, 3, 61.4]]);
-    await o.duzelt(eski.id, [[oteki, 1, 13.5], [p, 2, 512.5]]);
-    await o.sil(eski.id);
-    assert.deepEqual([o.kart(p.id), o.kart(oteki.id)], [61.4, 10]);
-    await o.kapat();
-  });
-
-  it("[G4] silinen alıştan sonra elle verilen fiyat durur (silinen alışın fiyatıyla aynı olsa da)", async () => {
-    const o = await depo();
-    const m = await o.mal();
-    const a = await o.al([[m, 5, 971]]);
-    await o.al([[m, 5, 60]]);
-    await must("elle fiyat", o.api.put(`${W}/stock/${m.id}`, { unitPrice: "971" }));
-    await o.iptal(a.id);
-    assert.equal(o.kart(m.id), 971, "başka alıştan sonra elle yazılmış 971 silinen alışın değildir");
-    await o.kapat();
-  });
-  it("[G4-7, G4-16] Stok › Giriş silinir, Silinenler'den geri yüklenir; Düzelt ile fiyatı değişmiş giriş", async () => {
-    const o = await depo();
-    const m = await o.mal();
-    const silGeri = async araya => {
-      const id = await o.giris(m, 8, 512.5);
-      assert.equal(o.kart(m.id), 512.5);
-      await must("hareketi sil", o.api.del(`${W}/stock/${m.id}/moves/${id}`));
-      assert.equal(o.kart(m.id), 43.25);
-      if (araya) await must("elle fiyat", o.api.put(`${W}/stock/${m.id}`, { unitPrice: araya }));
-      await o.geriYukle("stock-move");
-      return id;
-    };
-    const ilk = await silGeri("");
-    assert.equal(o.kart(m.id), 512.5, "silinmeden önceki fiyat döner");
-    await must("yeniden sil", o.api.del(`${W}/stock/${m.id}/moves/${ilk}`));
-    assert.equal(o.kart(m.id), 43.25);
-    await silGeri("50");
-    assert.equal(o.kart(m.id), 50, "araya girilen fiyat durur");
-
-    const k = await o.mal();
-    const id = await o.giris(k, 8, 512.5);
-    await must("Düzelt", o.api.put(`${W}/stock/${k.id}/moves/${id}`, { kind: "in", qty: "8", unitPrice: "51,25", pay: "none", date: GUN }));
-    assert.equal(o.kart(k.id), 512.5);
-    await must("sil", o.api.del(`${W}/stock/${k.id}/moves/${id}`));
-    assert.equal(o.kart(k.id), 43.25);
-    await o.kapat();
-  });
-
-  it("[G4-8, G4-9] toplu silme sırası belge tarihiyle; Silinenler'den dönen iptal edilmiş fatura fiyat yazmaz", async () => {
-    const o = await depo();
-    const m = await o.mal();
-    const bir = await o.al([[m, 8, 512.5]], { issueDate: "2026-12-07" });
-    const iki = await o.al([[m, 8, 530]], { issueDate: "2026-12-01" });
-    const sonuc = await must("toplu sil", o.api.post(`${W}/invoices/bulk-delete`, { ids: [bir.id, iki.id], force: true }));
-    assert.deepEqual(sonuc.results.map(row => row.ok), [true, true], JSON.stringify(sonuc.results));
-    assert.deepEqual([o.kart(m.id), await o.deger(m)], [43.25, 735.25]);
-    const doc = await o.al([[m, 8, 512.5]]);
-    await o.sil(doc.id);
-    await o.geriYukle("invoice");
-    assert.deepEqual([(await o.oku(doc.id)).status, o.kart(m.id)], ["cancelled", 43.25]);
-    await o.kapat();
-  });
-
-  it("[G4-17] fiyat geçmişinden eski belge: ondan önceki alışın fiyatı; öyle alış yoksa fiyat değişmez", async () => {
-    const o = await depo();
-    const m = await o.mal();
-    const yalniz = await o.mal();
-    await o.al([[m, 4, 61.4]]);
-    const eski = await o.al([[m, 8, 512.5]]);
-    const eskiYalniz = await o.al([[yalniz, 8, 512.5]]);
-    o.server.app.db.exec("DELETE FROM stock_price_history"); // 2.5.2'den önce yazılmış belgeler: geçmişte satırları yok
-    for (const item of [m, yalniz]) await o.sil((await o.al([[item, 1, 530]])).id);
-    assert.deepEqual([o.kart(m.id), o.kart(yalniz.id)], [512.5, 512.5]);
-    await o.sil(eski.id);
-    await o.sil(eskiYalniz.id);
-    assert.deepEqual([o.kart(m.id), o.kart(yalniz.id)], [61.4, 512.5]);
-    await o.kapat();
-  });
-
-  it("[G4-11, G4-12, G4-13] Aralık alışı Ocak'ta iptal edilir: yıl sonu devrinin açılış değeri belge yazılmamış gibi", async () => {
-    const o = await depo();
-    o.gun("2026-12-28");
-    const al = (item, qty, fiyat, issueDate) => o.al([[item, qty, fiyat]], { issueDate });
-    const u11 = await o.mal(21, 99.1);
-    const u12 = await o.mal(20, 100);
-    const u13 = await o.mal(21, 99.1);
-    const yanlis = [await al(u11, 6, 971, "2026-12-28"), await al(u12, 1, 1000, "2026-12-28"), await al(u13, 6, 971, "2026-12-28")];
-    await al(await o.mal(1, 10), 1, 50, "2026-12-28"); // Aralık'ın KDV'si (mahsup için)
-    o.gun("2027-01-03");
-    await al(u13, 2, 120, "2027-01-03");
-    o.gun("2027-01-05");
-    for (const doc of yanlis) await o.iptal(doc.id);
-    assert.deepEqual([u11, u12, u13].map(item => o.kart(item.id)), [99.1, 100, 120]);
-    await must("Aralık KDV Mahsubu", o.api.post("/api/workspace/tax/vat-offset", { month: "2026-12" }));
-    const { restart, takas } = await import("./fixtures/devir-d4b2-ortak.mjs");
-    const { job } = await takas(o.api);
-    assert.equal(job.state, "done", JSON.stringify(job.nedenler || job.error || {}).slice(0, 800));
-    acik.delete(o.server);
-    const yeni = await restart(o);
-    acik.add(yeni.server);
-    const acilis = id => yeni.app.store.get("SELECT qty, amount FROM stock_moves WHERE item_id = ? AND is_opening = 1", id);
-    assert.deepEqual([u11, u12, u13].map(item => ({ ...acilis(item.id) })), [{ qty: 21, amount: 2081.1 }, { qty: 20, amount: 2000 }, { qty: 21, amount: 2081.1 }]);
-    await integrityOk(yeni.api, "yeni yıl");
-    acik.delete(yeni.server);
-    await yeni.server.close();
   });
 });
 

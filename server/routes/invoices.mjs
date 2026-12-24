@@ -2468,9 +2468,13 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   const cardPriceOf = (netMinor, rate, qty) => (qty > 0 ? Math.round((lineTryNet({ net: netMinor }, rate) / 100 / qty) * 10000) / 10000 : 0);
   // 2.5.4: satış kaleminin maliyeti satış anındaki alış fiyatıdır (kârlılık raporu) — Düzenle'de aynı ürünün kayıtlı maliyeti kalır; maliyeti hiç yazılmamış (0) kalem kartın bugünkü fiyatını alır.
   const saleCostOf = (itemId, recorded) => recorded.get(itemId)?.cost || Number(stock()?.invoiceStock?.itemFor(itemId)?.unitPrice) || 0;
-  // 2.5.4: Düzenle yeni bir alış değildir — kartın Alış Fiyatı yalnız bu faturadaki fiyat değiştiyse ve kart hâlâ bu faturanın önceki fiyatını (was) taşıyorsa yenilenir. Eski alış açılıp
-  // kaydedilince sonraki alışın ya da elle yazılanın yerine eski fiyat geçiyordu. Faturaya yeni eklenen ürün yeni alış sayılır. Dönüş: invoiceStock.takePrice girdisi ya da null.
-  const cardPriceFor = (price, previous) => (!previous ? { price } : price > 0 && price !== previous.price ? { price, was: previous.price } : null);
+  // 2.5.4: Düzenle yeni bir alış değildir — kartın Alış Fiyatı yalnız bu faturadaki fiyat değiştiyse ve kart hâlâ bu faturanın fiyatını taşıyorsa yenilenir (0: yazılmaz). Eski alış açılıp
+  // kaydedilince sonraki alışın ya da elle yazılanın yerine eski fiyat geçiyordu. Faturaya yeni eklenen ürün yeni alış sayılır.
+  function editedCardPrice(itemId, price, previous) {
+    if (!previous) return price;
+    const card = Number(stock().invoiceStock.itemFor(itemId).unitPrice) || 0;
+    return price !== previous.price && Math.abs(card - previous.price) < 0.005 ? price : 0;
+  }
 
   // edit (v2.0.16): kaydedilmiş belgenin satırı; numara, seri, ETTN ve ilk kayıt bilgisi korunur, çağıran (editInvoice)
   // aynı işlemde önce eski etkileri geri alır.
@@ -3759,7 +3763,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // Kalemler ve stok hareketleri.
       const what = `${meta.label} ${number || "(gönderilecek)"}`;
       const noteFor = line => `${what} · ${doc.party.name}${line.description ? ` · ${line.description}` : ""}`.slice(0, 300);
-      // 2.5.5 G4: aynı ürün iki kalemdeyse kartın fiyatını fiyatlı olan sonuncusu yazar ("10 al 1 bedava" kaleminin 0'ı fiyatı örtmez).
+      // Aynı ürün iki kalemdeyse kartın fiyatını fiyatlı olan sonuncusu yazar (2.5.5: Düzenle'de de — "10 al 1 bedava" kaleminin 0'ı fiyatı örtmez).
       const lastLineOf = new Map();
       const linePrices = doc.computed.lines.map(line => cardPriceOf(line.net, doc.rate, line.qty));
       doc.lines.forEach(({ itemId }, index) => {
@@ -3785,7 +3789,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
             reason: stockReason(doc.kind),
             invoiceId,
             force: force.stock === true,
-            cardPrice: doc.kind === "purchase" && index === lastLineOf.get(input.itemId) ? cardPriceFor(linePrices[index], recorded.get(input.itemId)) : null,
+            unitCost: doc.kind !== "purchase" || index !== lastLineOf.get(input.itemId) ? 0 : edit ? editedCardPrice(input.itemId, linePrices[index], recorded.get(input.itemId)) : linePrices[index],
             first: firstMove,
           });
           touched.items.add(input.itemId);
@@ -3798,11 +3802,6 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
           input.originLineId, moveId, input.serialNo || "", input.lotNo || "",
         );
       });
-      // 2.5.5 G4: Düzenle ile alıştan çıkarılan ürünün Alış Fiyatı geri alınır.
-      if (edit && doc.kind === "purchase") {
-        const kept = new Set(doc.lines.map(line => line.itemId));
-        for (const itemId of recorded.keys()) if (!kept.has(itemId)) stock().invoiceStock.dropPrice(itemId, { user, sourceId: invoiceId });
-      }
       // Cari: faturanın borcu/alacağı (TL karşılığı).
       const service = accounts();
       service.invoiceEntry.add(user, doc.account.id, { kind: meta.party, amount: c2(money.payable), date: doc.date, note: `${what}${doc.currency !== "TRY" ? ` (${moneyText(c2(totals.payable), doc.currency)} × ${doc.rate})` : ""}`, invoiceId, first });
@@ -3984,13 +3983,6 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     for (const entry of store.all("SELECT kind, amount, method, date FROM account_entries WHERE source = 'invoice' AND source_id = ? AND kind IN ('in', 'out')", invoice.id)) {
       if (!edit) cash?.guardChange?.({ kind: entry.kind, amount: entry.amount, method: entry.method, date: entry.date }, null, force.cash === true);
       touched.cash = true;
-    }
-    // 2.5.5 G4 (S-255-18 = A): silinen / iptal edilen alışın yazdığı Alış Fiyatı geri alınır. Düzenle'de belgenin eski fiyat satırları (2.5.4 ve öncesi) sahibini bulur; gerisi writeIssued'da.
-    if (invoice.kind === "purchase" && stock()?.invoiceStock) {
-      for (const itemId of new Set(linesOf(invoice.id).filter(line => line.itemId && line.goods).map(line => line.itemId))) {
-        if (edit) stock().invoiceStock.settlePrices(itemId, invoice.id);
-        else stock().invoiceStock.dropPrice(itemId, { user, sourceId: invoice.id });
-      }
     }
     for (const itemId of stock()?.invoiceStock ? stock().invoiceStock.removeFor(invoice.id, { force: edit || force.stock === true }) : []) touched.items.add(itemId);
     accounts().invoiceEntry.removeFor(invoice.id);
