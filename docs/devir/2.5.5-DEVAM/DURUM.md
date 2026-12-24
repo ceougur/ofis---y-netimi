@@ -4,7 +4,7 @@
 
 ## Süren
 - Ajanlar: `dk-para-sira` ve `dk-go-hesap` (yedek dalları claude/ajan-255-dk-…). Biten dört gözün son iletileri `ana-yanit/`.
-- Koşular: `gunluk` paketi (ekran senaryosu + iki saat dilimi) → `ek-tmp/g4/e2e.txt`, `gunluk-UTC.txt`, `gunluk-Istanbul.txt`; `kucuk` paketi (eski kodda F4, F5; yeni kodda iki saat dilimi) → `ek-tmp/kucuk3/*.txt`, `kucuk3-utc.txt`. (`ek-tmp` = /root/destek-ortam/ana-yk/ek-tmp)
+- Koşular: `gunluk` paketi (ekran senaryosu + iki saat dilimi) → `ek-tmp/g4/e2e.txt`, `gunluk-UTC.txt`, `gunluk-Istanbul.txt`; `kucuk` paketi (eski kodda F4, F5; yeni kodda iki saat dilimi; eski kodda F4 + F5 BİTTİ: 21 geçti, 4 kırmızı — beklenen) → `ek-tmp/kucuk3/*.txt`, `kucuk3-utc.txt`. (`ek-tmp` = /root/destek-ortam/ana-yk/ek-tmp)
 
 ## Sırayla
 1. `gunluk` (ağaç ana-yk/gunluk-255, dal claude/ajan-255-gunluk-ana = eded8bbdf): koşuları oku (beklenen tek kırmızı G9-1'in üst açıklaması, §13 yaması go'dan sonra) · 3–5 mutant (stock-price.mjs, renew.mjs mergeCardPrices) · komşular: devir-d3-*, devir-d4a*, devir-d4c*, devir-p345e-matris-253, p4b-devirli-raporlar-253, bank-post-izinli, duzenle-korunur-254, sema-kapisi-bs7 · 200 belge toplu silmenin hızı · `gunluk-girdi.md` madde 10–14 ve §9 yeni kurala göre · dar kontrol metni ve yeni ajan (`dk-gunluk-2`).
