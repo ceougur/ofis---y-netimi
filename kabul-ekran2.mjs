@@ -5,7 +5,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import { defter, imp, KOK } from "./ortak.mjs";
 const { chromium } = createRequire(path.join(KOK, "package.json"))("playwright");
-const BUGUN_TUTMAZ = ["E13-A", "E13-B", "E13-D", "E13-E", "E18-1", "E19-1", "E19-2", "E19-3", "W4-2", "W4-3"];
+const BUGUN_TUTMAZ = ["E13-A", "E13-B", "E13-D", "E13-E", "E13-F", "E18-1", "E19-1", "E19-2", "E19-3", "E19-5", "W4-2", "W4-3"];
 const { hucre, bolum, bitir } = defter(BUGUN_TUTMAZ);
 const { ADMIN_PASSWORD, installPageClock } = await imp("test/helpers.mjs");
 const { bootOH } = await imp("test/odeme-hatirlatma-254-ortak.mjs");
@@ -66,7 +66,7 @@ try {
     await hucre("E13-E", "silinmiş kaydın görevinde iç kod yok, yalnız kayıt sözcüğü", [true, false], () => { const t = bul("Arşive kaldır").yazi; return [new RegExp(`· ${sozcuk} ·`).test(t), /satir:|case-/.test(t)]; });
     await hucre("E13-F", "Kayda Git: pencere kapanır, öbür sekmedeki kayıt açılır (Can Tan)", [0, can], async () => {
       await page.evaluate(() => window.HOF.selectTab("Dosyalar")); await page.waitForFunction(() => window.HOF.activeTab() === "Dosyalar"); await listele();
-      await page.locator(`${TOP} [data-list] article`, { hasText: "Ziyaret et" }).getByRole("button", { name: "Kayda Git" }).click({ timeout: 4000 });
+      if (!await page.locator(`${TOP} [data-list] article`, { hasText: "Ziyaret et" }).getByRole("button", { name: "Kayda Git" }).click({ timeout: 4000 }).then(() => true, () => false)) return ["düğme yok", ""];
       await page.waitForFunction(key => document.querySelector(".detail-panel")?.dataset.hofKey === key, can); await cek("e13-kayda-git");
       return [await page.locator(MODAL).count(), await page.evaluate(() => document.querySelector(".detail-panel").dataset.hofKey)];
     });
@@ -95,17 +95,29 @@ try {
     const kisi = async ad => (await must("kullanıcılar", api.get("/api/admin/users"))).find(user => user.username === ad), fark = async ad => { const g = (await kisi(ad)).grants || {}; return [(g.add || []).length, (g.remove || []).slice().sort()]; };
     await page.click("#adm-new-user"); await page.waitForSelector(`${TOP} input[name="name"]`);
     await page.fill(`${TOP} input[name="name"]`, "Derya Ak"); await page.fill(`${TOP} input[name="username"]`, "derya"); await page.fill(`${TOP} input[name="password"]`, "Prova-Personel-2026!");
+    // Rol Muhasebe: ekranda kutusu olmayan iki yetki (bank.statement, bank.reconcile) Muhasebe ve Uzman rollerinde var, Personel'de yok (Personel bugün de yeşildir).
+    await page.selectOption(`${TOP} select[name="role"]`, "muhasebe");
     await page.getByRole("button", { name: "Kullanıcıyı Oluştur" }).click(); await page.waitForFunction(() => [...document.querySelectorAll("#adm-users tr[data-id] code")].some(node => node.textContent === "derya"));
     const satir = page.locator("#adm-users tr[data-id]", { has: page.locator("code", { hasText: "derya" }) }); await cek("e19-yeni-kullanici");
-    await hucre("E19-1", "Personel, yetkilere dokunmadan kaydedildi: kişiye özel fark yok (bugün görünmeyen iki yetki 'çıkarılmış' yazılıyor)", [0, []], () => fark("derya"));
+    await hucre("E19-1", "Muhasebe, yetkilere dokunmadan kaydedildi: kişiye özel fark yok (bugün görünmeyen iki yetki 'çıkarılmış' yazılıyor)", [0, []], () => fark("derya"));
     await hucre("E19-2", "listede '−' farkı görünmez", false, async () => /[−-]\s?\d/.test(await satir.locator("[data-perms]").innerText()));
     await satir.locator("[data-perms]").click(); const panel = page.locator('#adm-users tr.adm-perm-row .adm-perm-panel'); await panel.waitFor();
     const acik = await panel.locator('[data-perm="notes.write"]').isChecked(); await panel.locator('[data-perm="notes.write"]').uncheck(); await cek("e19-panel"); await panel.locator("[data-perm-save]").click();
     await hucre("E19-3", "yalnız 'Not Yazma' kaldırılıp kaydedildi: çıkarılan tek yetki o", [true, [0, ["notes.write"]]], async () => { for (let i = 0; i < 30 && !(await fark("derya"))[1].includes("notes.write"); i += 1) await page.waitForTimeout(100); return [acik, await fark("derya")]; });
     await hucre("E19-4", "ekranda olmayan yetkisi önceden çıkarılmış ESKİ kullanıcının kaydı kendiliğinden değişmez (DEĞİŞMEZ)", [0, ["bank.reconcile", "bank.statement"]], async () => {
-      await must("eski kullanıcı", api.post("/api/admin/users", { username: "eski", name: "Eski Kullanıcı", role: "personel", password: "Prova-Personel-2026!", mustChangePassword: false, grants: { add: [], remove: ["bank.statement", "bank.reconcile"] } }));
+      await must("eski kullanıcı", api.post("/api/admin/users", { username: "eski", name: "Eski Kullanıcı", role: "muhasebe", password: "Prova-Personel-2026!", mustChangePassword: false, grants: { add: [], remove: ["bank.statement", "bank.reconcile"] } }));
       await page.reload(); await page.waitForFunction(() => [...document.querySelectorAll("#adm-users tr[data-id] code")].some(node => node.textContent === "eski")); return fark("eski");
     });
+  });
+  // E19b: 2.1.0 göçü Kasa yetkili kişiye bank.statement ve bank.reconcile EKLEMİŞTİR; ekranda kutuları yok. Dokunmadan Kaydet onları silmemeli.
+  await bolum("E19b", async () => {
+    const G = ["bank.reconcile", "bank.statement", "cash.manage"], oku2 = async () => { const g = (await must("kullanıcılar", api.get("/api/admin/users"))).find(user => user.username === "kasali").grants || {}; return [(g.add || []).slice().sort(), g.remove || []]; };
+    await must("kasalı", api.post("/api/admin/users", { username: "kasali", name: "Kasalı Personel", role: "personel", password: "Prova-Personel-2026!", mustChangePassword: false, grants: { add: ["cash.manage", "bank.statement", "bank.reconcile"], remove: [] } }));
+    await page.goto(`${server.base}/admin.html`); await page.waitForFunction(() => [...document.querySelectorAll("#adm-users tr[data-id] code")].some(node => node.textContent === "kasali"));
+    await hucre("E19-6", "kurulum: kişiye üç yetki eklenmiş (DEĞİŞMEZ)", [G, []], oku2);
+    const satir = page.locator("#adm-users tr[data-id]", { has: page.locator("code", { hasText: "kasali" }) }); await satir.locator("[data-perms]").click();
+    const panel = page.locator("#adm-users tr.adm-perm-row .adm-perm-panel"); await panel.waitFor(); const [yanit] = await Promise.all([page.waitForResponse(r => /\/api\/admin\/users\//.test(r.url()) && r.request().method() === "PATCH"), panel.locator("[data-perm-save]").click()]); if (yanit.status() !== 200) throw new Error(`kaydet ${yanit.status()}`);
+    await hucre("E19-5", "Yetkiler açılıp DOKUNMADAN kaydedildi: eklenmiş üç yetki de durur (bugün görünmeyen ikisi sessizce silinir)", [G, []], oku2);
   });
   await hucre("SON2", "sayfa hatası yok (DEĞİŞMEZ)", [], async () => hatalar);
 } finally {

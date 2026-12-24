@@ -23,7 +23,7 @@ Ajan: `kucuk-e`. Taban: `t255-taban` (2.5.4'ün son hâli; satırlar 4dc6c5185'e
 - E10 derlenmiş pakette `dt()` ('Notu Kaydet', yalnız haciz takipli sektörde görünür): kutu, not yokken tablodaki açıklamayı gösterir; düğme kutudakini not olarak yazar, tablodaki sonraki değişiklik bir daha görünmez.
 - E11 `client/admin.html:142, 168, 204` ve `C/admin.js` (`#adm-office` :1027, `#adm-negative` :1351, `#adm-network` :1521 kaydetme; okuma `loadSystem` :1561, `loadNegative` :1342, `loadNetwork` :1511): düğmeler değer gelmeden açık; o anda basılırsa Ofis Adı boş, Eksi Bakiye 'Uyar', ağ 'Otomatik' yazılır.
 - E12 `S/lib/companies.mjs:419–431` `accessOf`: kayıtlı şirketlerin hiçbiri kalmadıysa `[001]` döner; `selectedFor` (:434) da 001 verir. ÖLÇÜLDÜ: yalnız 002'ye yetkili kullanıcı, 002 silinince 001'in carilerini görür VE 001'e yeni cari yazar.
-- E13 `hof-workspace.js:858`: Dosya No'suz kaydın görevi 'satir:83c7…' yazar. E14 `C/hof-table.js:292` `deleteRow`: onay, Kayıt Adı yerine satırdaki ilk kalın yazıyı söyler. E15 `C/hof-documents.js:263–285` `one()`: reddedilen dosyanın adı bildirimde yok.
+- E13 `hof-workspace.js:858`: Dosya No'suz kaydın görevi iç kodu yazar: Excel'den gelende 'satir:83c7…', programdan açılanda 'case-1f2e…' (`S/routes/workspace.mjs:156`). Görev satırından kayda gidilmez; zildeki 'Kayda Git' doğru kaydı açar. E14 `C/hof-table.js:292` `deleteRow`: onay, Kayıt Adı yerine satırdaki ilk kalın yazıyı söyler. E15 `C/hof-documents.js:263–285` `one()`: reddedilen dosyanın adı bildirimde yok.
 - W1 `C/hof-whatsapp.js:27, 40`; W2 `:24` ('bakiyeniz yok' → 'Güncel bakiyeniz yok ₺0,00.'); W3 `C/hof-whatsapp-api.js:240` ('Durduruldu: Durduruldu (Devir): …').
 
 ## 3 YAPILACAK
@@ -48,12 +48,14 @@ başarılı olursa açılır. Bir kez okunduktan sonraki yenileme düşerse dü�
 (3) `S/app.mjs` `dispatchApp` (:1184): seçili şirket yoksa hiçbir şirket örneği açılmadan 403 `{ code: "company-none", error: "Yetkili olduğunuz şirket yok; yöneticinize başvurun." }`. `hofCompany` ile gelen istek bugünkü 403 `company-forbidden` / 409 `company-missing` yanıtını alır. (4) `/api/auth/me` 200 kalır: `company: null`, `companies: []`.
 (5) `C/hof-boot.js` `boot()`: zorunlu parola değişiminden SONRA, `loadClientState`'ten ÖNCE `me.companies` boş diziyse tam ekran kart: başlık 'Şirket Yetkisi Yok', cümle 'Yetkili olduğunuz şirket yok; yöneticinize başvurun.', düğmeler 'Tekrar Dene' (sayfayı yeniler) ve 'Çıkış Yap' (`POST /api/auth/logout`, sonra yenile).
 Kart `showFatal`'ın sınıflarıyla çizilir ('Sunucuya bağlanılamadı' DENMEZ); `hof-booting` sınıfı ve açılış perdesi kalkar. (6) `client/mobil/app.js`: şirketi olmayan hesapta da aynı cümle görünür (boş ekran ya da sürekli deneme yok); bak, gerekiyorsa en küçük ekleme.
-**E13.** Görev satırında `caseKey` `satir:` ile başlıyorsa kod yazılmaz: kayıt açık tablodaysa `HOF.plans.recordLabel(row)`, değilse yalnız 'kayıt' sözcüğü (`HOF.vocab.record`). Öbür anahtarlar AYNEN.
+**E13.** Görev satırında `caseKey` `satir:` ya da `case-` ile başlıyorsa kod yazılmaz: kayıt açık tablodaysa (`HOF.data.rows`, `__hofKey`) `HOF.plans.recordLabel(row)`, değilse yalnız 'kayıt' sözcüğü (`HOF.vocab.record`). Öbür anahtarlar AYNEN. Kayıt açık tablodaysa yazının yanına **Kayda Git** (`hof-link-button`) gelir: pencere kapanır, `HOF.revealRecord(caseKey)` çağrılır (zildeki yolun aynısı); kayıt açık tabloda yoksa düğme de yok.
 **E14.** `deleteRow`: ad = `HOF.recordName(satırın verisi)`; boşsa bugünkü yazı. Satırın verisi `HOF.data.rows` içinde `__hofKey` ile bulunur.
 **E15.** `one()`'ın yakaladığı hatada bildirimin başına dosyanın adı: '<ad>: <sunucunun cümlesi>'. Cümle ve red kuralı AYNEN.
+**E18.** `client/admin.html:165`: 'kurumsal kartlar' → 'Banka hesapları ve kredi kartları için denetim …' (kalıcı karar: görünen metinde 'Kurumsal' yok). Cümlenin kalanı AYNEN.
+**E19.** `C/admin.js:275` `grantsFrom`: `remove` listesine yalnız ekranda kutusu OLAN yetki girer. Bugün rolü Uzman ya da Muhasebe olan yeni kullanıcının yetkilerinde, hiç dokunulmadan, ekranda görünmeyen iki yetki (`bank.statement`, `bank.reconcile`) çıkarılmış yazılıyor ve listede '−2' görünüyor; o iki özellik açıldığında bu kullanıcılar göremezdi. Eski kullanıcının kaydı DEĞİŞTİRİLMEZ, yetkisi yeniden kaydedilince düzelir (`S/lib/permissions.mjs:118` 'değerleri korunur' kuralı).
 **W1.** 'Gecikmiş Borç' metni: `Sayın {Ad},{Vadesi Geçen Cümlesi} Güncel {Borç Durumu} {Bakiye}. Bilginize sunarız. {Firma}`. `render`'da `{Vadesi Geçen Cümlesi}`, `{Vadesi Geçen}`'den ÖNCE: kalem varsa ' N kalem (tutar) vadesi geçmiş ödemeniz bulunmaktadır.' (başında boşluk), yoksa boş. `{Vadesi Geçen}` AYNEN ('yok' yazar);
 yeni değişken `VARIABLES` düğmelerine EKLENMEZ.
-**W2.** `side(0)` → `bakiyeniz`. **W3.** Neden `Durduruldu` ile başlıyorsa kalın 'Durduruldu:' ön eki yazılmaz. Sunucunun cümlesi DEĞİŞMEZ.
+**W2.** `side(0)` → `bakiyeniz`. **W4.** 'Ödeme Hatırlatma' şablonunun kapanışı ('Ödemeniz için teşekkür ederiz.') yalnız borçlu caride yazılır; sıradaki taksit cümlesi AYNEN. Alacaklı caride metin: 'Sayın {Ad}, {Firma} hesabınızda güncel alacağınız ₺1.250,00. Bilginize sunarız.'; bakiyesi sıfır caride '… güncel bakiyeniz ₺0,00. Bilginize sunarız.' Yol: şablona `{Kapanış}` yer tutucusu (`VARIABLES` düğmelerine EKLENMEZ), `render` bakiyeye göre doldurur. Elle gönderme serbest kalır, kimin listeye gireceği DEĞİŞMEZ. **W3.** Neden `Durduruldu` ile başlıyorsa kalın 'Durduruldu:' ön eki yazılmaz. Sunucunun cümlesi DEĞİŞMEZ.
 
 ## 4 DOKUNULMAZ
 - `C/app-b419c601a3.js` (ana oturumun; bölüm 13), `client/index.html`, `tools/patch-bundle.mjs` (kimse koşmaz); `package.json`, `ci.yml`, kılavuz, CHANGELOG. `C/hof-cheques.js`, `C/hof-accounts.js` (`go-ekran`); `S/lib/devir/*` (`para`).
@@ -79,15 +81,19 @@ yeni değişken `VARIABLES` düğmelerine EKLENMEZ.
 | E12 | Yalnız 002'ye yetkili kişi, 002 silinir | cari listesi 403 `company-none`; cari yazma 403 ve 001'in cari sayısı aynı; `me.companies` 0; yetki tablosunda kutusu boş; yeni 002 açılınca da 403; 001 işaretlenince 200 | bugün 200 ve 001'e yazar |
 | E12-8 | 001 + 002'ye yetkili · yetki kaydı hiç olmayan · yönetici · kutuları elle boşaltılan | hepsi 001'i görür | `[]`'ı da kapatan sonuncuyu dışarıda bırakır |
 | E12-E | O kişi sayfayı yeniler | cümle, 'Çıkış Yap' ile giriş ekranı; 'bağlanılamadı' yok | yalnız sunucuyu düzelten 'Sunucuya bağlanılamadı' başlığı çizer |
-| E13 | Dosya No'suz 'Nil Er' kaydına görev | 'Nil Er'; `satir:` yok; 2026/12'ye bağlı görev '2026/12' | anahtarı her yerde gizleyen 2026/12'yi de siler |
+| E13 | Dosya No'suz 'Nil Er' kaydına görev (Excel'den gelen) · programdan açılmış 'Can Tan' kaydına görev | 'Nil Er' · 'Can Tan'; `satir:` ve `case-` yok; 2026/12'ye bağlı görev '2026/12' | anahtarı her yerde gizleyen 2026/12'yi de siler; yalnız `satir:`'a bakan ikincide kodu bırakır |
+| E13-2 | O görevde Kayda Git · kaydı silinmiş görev | pencere kapanır, kayıt açılır · düğme yok, 'kayıt' yazar | — |
 | E14 | Kayıt Adı 'Lale Apartmanı 5' olan satır › × | "Lale Apartmanı 5" kaydı … | bugün dosya no / ilk kalın yazı |
 | E15 | Sağlam .png + bozuk 'bozuk-tapu.jpg' | bildirimde 'bozuk-tapu.jpg: …gibi görünmüyor…'; sağlam olan eklenir | — |
 | W1 | 900 borç, gecikme yok · 200 + 300 gecikmiş, bakiye 900 | 'Sayın …, Güncel borcunuz ₺900,00. Bilginize sunarız. …' · '…, 2 kalem (₺500,00) vadesi geçmiş ödemeniz bulunmaktadır. Güncel borcunuz ₺900,00. …' | iki boşluk ya da ', .' bırakan |
 | W2 | Bakiye 0 · −120 | 'Güncel bakiyeniz ₺0,00.' · 'Güncel alacağınız ₺120,00.' | — |
+| W4 | Ödeme Hatırlatma: 900 borçlu · 1.250 alacaklı · 0 | bugünkü metin AYNEN · '… güncel alacağınız ₺1.250,00. Bilginize sunarız.' · '… güncel bakiyeniz ₺0,00. Bilginize sunarız.' | hep teşekkür eden kod alacaklıya 'ödemeniz için teşekkür' yazar |
+| E18 | Yönetim, banka denetimi satırı | 'kredi kartları'; 'kurumsal' sözcüğü yok | — |
+| E19 | Yeni kullanıcı, rolü Muhasebe (Uzman da olur; Personel'de bu iki yetki zaten yok, hücre orada bir şey söylemez), yetkilere dokunmadan Kaydet · bir yetkinin kutusu kaldırılıp kaydedilir | kişiye özel fark yok ('−2' yok) · yalnız o yetki çıkarılmış ('−1') | bugün −2 ve −3 |
 | W3 | Devirde duran gönderim · 'Bu cari silindi.' nedeni | 'Durduruldu (Devir): …' bir kez · 'Durduruldu: Bu cari silindi.' | ön eki hep kaldıran ikincide nedeni çıplak bırakır |
 
 ## 6 TESTLER
-- Yeni: `test/kucuk-255.test.mjs` (E1, E2'nin olay türü, E4, E5 üç okuyucu, E12) ve `test/e2e/senaryo-kucuk-255.mjs` (E3, E8, E9, E11, E12-E, E13–E17, W1–W3, E2 iki kullanıcıyla). ci.yml'ye satırı ana oturum ekler. Sahte saat; `HUKUK_LICENSE_URL=http://127.0.0.1:9`; satır bölme `/\r?\n/`; her yeni hücre eski kodda kırmızı görülür, iletisi okunur.
+- Yeni: `test/kucuk-255.test.mjs` (E1, E2'nin olay türü, E4, E5 üç okuyucu, E12) ve `test/e2e/senaryo-kucuk-255.mjs` (E3, E8, E9, E11, E12-E, E13–E19, W1–W4, E2 iki kullanıcıyla). ci.yml'ye satırı ana oturum ekler. Sahte saat; `HUKUK_LICENSE_URL=http://127.0.0.1:9`; satır bölme `/\r?\n/`; her yeni hücre eski kodda kırmızı görülür, iletisi okunur.
 - Beklentisi değişen: `test/msux-oturum-kilidi-253.test.mjs:167` (E4'ün cümlesi). `test/wa-resim-254.test.mjs:225` ('DEPOZİTO tabloda da biçimlenmez' → '25.000,00'; E7). `test/e2e/senaryo-dokunmadan-genel.mjs` adım `kart-notu`: 2026/13'ün `bilinen` satırı ve yorumu silinir (E10; artık hiçbir bilgi değişmez) — ana oturumun yamasından sonra yeşil olur.
 - Yeni satır eklenen, eski beklentisi aynı kalan: `numara-kurali-254`, `eh3-yurt-disi-numara-254`, `sutun-sirasi-kayit-adi-254` (E5), `tablo-hucre-bicim` (E7), `sirketler-217` (E12), `senaryo-devir-254` (E3: Yönetim adımı).
 - Dar liste: `workspace permissions kullanici-yetki-210 table-columns sutun-sirasi-kayit-adi-254 numara-kurali-254 eh3-yurt-disi-numara-254 mi2-tek-numara-251 whatsapp-213 wa-resim-254 tablo-hucre-bicim msux-oturum-kilidi-253 kilit-iletileri-p3b-253 devir-d4a9-ileti devir-d5-saf devir-d5t2-saf son-mm1-ileti
@@ -115,7 +121,7 @@ yeni değişken `VARIABLES` düğmelerine EKLENMEZ.
 Ölçülecek: `GET /api/workspace/tasks?status=open&mine=1` (rozet dakikada bir okur) ve `status=completed`, 10.000 görevle, önce / sonra; bütçe 200 ms. Sütun ekleme / silme öbür ekranlarda bir tablo yenilemesi başlatır (sıra değiştirmede bugün de öyle).
 
 ## 12 SIRA
-1) E12 (sunucu + açılış kartı; veri sızıntısı, önce) → commit. 2) E1, E2, E13. 3) E5, W1–W3. 4) E3, E4, E8, E16, E17. 5) E10 ve E7'nin testleri (bölüm 13 uygulanmışsa), E11, E14, E15. 6) E9 en son, ayrı commit (`hof-ui.css` birleşim sırası). Her commit'te o parçanın testi. Süre sıkışırsa sırayla çıkar: E9, E17, E16, E8, E7; hangisinin çıktığı rapora yazılır.
+1) E12 (sunucu + açılış kartı; veri sızıntısı, önce) → commit. 2) E1, E2, E13. 3) E5, W1–W4, E18, E19. 4) E3, E4, E8, E16, E17. 5) E10 ve E7'nin testleri (bölüm 13 uygulanmışsa), E11, E14, E15. 6) E9 en son, ayrı commit (`hof-ui.css` birleşim sırası). Her commit'te o parçanın testi. Süre sıkışırsa sırayla çıkar: E9, E17, E16, E8, E7; hangisinin çıktığı rapora yazılır.
 
 ## 13 ANA OTURUMUN YAMASI (derlenmiş paket; ajan DOKUNMAZ)
 `client/assets/app-b419c601a3.js` DOĞRUDAN, her biri tek eşleşen beş küçük yamayla değişir; dosya adı aynı kalır, `index.html` değişmez, sonra `node --check`. `tools/patch-bundle.mjs` KOŞULMAZ ve yama ona EKLENMEZ: araç 2.0.11'den beri paketi yeniden üretemiyor (`docs/2.4.5-IS-LISTESI.md:66`). Denendi: araçla üretilen pakette

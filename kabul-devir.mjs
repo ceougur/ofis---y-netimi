@@ -2,7 +2,7 @@
 import { createRequire } from "node:module";
 import { defter, imp, must } from "./ortak.mjs";
 const { chromium } = createRequire("/home/user/ofis---y-netimi/package.json")("playwright");
-const BUGUN_TUTMAZ = ["E3-1", "E4-E", "E8-1", "E16-1", "E17-1"];
+const BUGUN_TUTMAZ = ["E3-1", "E4-E", "E8-1", "E16-1", "E16-2", "E17-1"];
 const { hucre, bitir } = defter(BUGUN_TUTMAZ);
 const { ADMIN_PASSWORD, installPageClock } = await imp("test/helpers.mjs");
 const { K, NOW, at, boot, takas } = await imp("test/fixtures/devir-d4b2-ortak.mjs");
@@ -77,6 +77,17 @@ try {
   await hucre("E16-1", "kendi Vazgeç'inden sonra 'Neden Duruyor' başlığı yok, cümle duruyor", [false, true], async () => {
     const yazi = (await page.innerText(KART)).replace(/\s+/g, " ");
     return [/Neden Duruyor/i.test(yazi), /Oturumda yapılanlar yalnız oturumun kopyasındaydı/.test(yazi)];
+  });
+  // E16'nın ikinci yeri: oturum şeridindeki Vazgeç'ten sonra açılan pencere (bugün orada da 'Neden Duruyor' yazar).
+  await hucre("E16-2", "oturum şeridinden Vazgeç: açılan 'Düzeltmeden Vazgeçildi' penceresinde de 'Neden Duruyor' yok, cümle duruyor", ["Düzeltmeden Vazgeçildi", false, true], async () => {
+    const ikinci = await yenileBaslat(api, iki);
+    await page.goto(`${server.base}/?hofCompany=${iki}&hofArchive=2026&yenile=${ikinci.id}`);
+    await page.click("#hof-archive-bar [data-renew-cancel]"); await page.click(`${MODAL} [data-answer="yes"]`);
+    const kutu = `${MODAL} [data-devir-oturum-kapandi="kapandi"]`; await page.waitForSelector(kutu);
+    const yazi = (await page.innerText(kutu)).replace(/\s+/g, " "), baslik = await page.evaluate(sec => document.querySelector(sec).closest(".hof-modal-backdrop").querySelector("h2, h3, .hof-modal-title")?.textContent.trim() || "", kutu);
+    const sonuc = [baslik, /Neden Duruyor/i.test(yazi), /Oturumda yapılanlar yalnız oturumun kopyasındaydı/.test(yazi)];
+    await page.goto("about:blank"); await page.goto(`${server.base}/admin.html?sirket=${iki}#devir`); await page.waitForSelector("#adm-company:not([hidden])");
+    return sonuc;
   });
   // ---------- E17: ön denetimde durduran neden yokken '0' kırmızı değil ----------
   const renk = await page.evaluate(() => {

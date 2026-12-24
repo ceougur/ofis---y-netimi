@@ -1,0 +1,23 @@
+E13-A | Excel'den gelen Dosya No'suz kayıt: 'Nil Er' yazar, satir: yok | beklenen [true,false] | görülen [false,true] | TUTMADI
+E13-B | programdan açılan kayıt: 'Can Tan' yazar, case- yok (yalnız satir:'a bakan kod burada kırmızı) | beklenen [true,false] | görülen [false,true] | TUTMADI
+E13-C | numaralı kayıt '2026/12' olarak kalır; kayıtsız görevde kayıt sözü yok (DEĞİŞMEZ) | beklenen [true,false] | görülen [true,false] | TUTTU
+E13-D | Kayda Git düğmesi: açık tablodaki üç kayıtta 1, silinmiş kayıtta ve kayıtsız görevde 0 | beklenen [1,1,1,0,0] | görülen [0,0,0,0,0] | TUTMADI
+E13-E | silinmiş kaydın görevinde iç kod yok, yalnız kayıt sözcüğü | beklenen [true,false] | görülen [false,true] | TUTMADI
+E13-F | Kayda Git: pencere kapanır, öbür sekmedeki kayıt açılır (Can Tan) | beklenen [0,"case-3c278a5b-03cb-44bf-bff1-47de982f83cf"] | görülen ["düğme yok",""] | TUTMADI
+W4-1 | 900 borçlu: bugünkü metin AYNEN (DEĞİŞMEZ) | beklenen Sayın Ayşe Deneme, Örnek Ticaret hesabınızda güncel borcunuz ₺900,00. Ödemeniz için teşekkür ederiz. | görülen Sayın Ayşe Deneme, Örnek Ticaret hesabınızda güncel borcunuz ₺900,00. Ödemeniz için teşekkür ederiz. | TUTTU
+W4-2 | 1.250 alacaklı: teşekkür yok, 'Bilginize sunarız.' | beklenen Sayın Alacaklı Deneme, Örnek Ticaret hesabınızda güncel alacağınız ₺1.250,00. Bilginize sunarız. | görülen Sayın Alacaklı Deneme, Örnek Ticaret hesabınızda güncel alacağınız ₺1.250,00. Ödemeniz için teşekkür ederiz. | TUTMADI
+W4-3 | bakiyesi sıfır: 'güncel bakiyeniz ₺0,00. Bilginize sunarız.' | beklenen Sayın Sıfır Deneme, Örnek Ticaret hesabınızda güncel bakiyeniz ₺0,00. Bilginize sunarız. | görülen Sayın Sıfır Deneme, Örnek Ticaret hesabınızda güncel bakiyeniz yok ₺0,00. Ödemeniz için teşekkür ederiz. | TUTMADI
+W4-4 | taksitli borçlu: sıradaki taksit cümlesi ve teşekkür AYNEN (DEĞİŞMEZ) | beklenen Sayın Taksitli Deneme, Örnek Ticaret hesabınızda güncel borcunuz ₺900,00. Sıradaki taksit: 08.11.2026 · ₺300,00. Ödemeniz için teşekkür ederiz. | görülen Sayın Taksitli Deneme, Örnek Ticaret hesabınızda güncel borcunuz ₺900,00. Sıradaki taksit: 08.11.2026 · ₺300,00. Ödemeniz için teşekkür ederiz. | TUTTU
+W4-5 | değişken düğmeleri aynı yedi ad (DEĞİŞMEZ; {Kapanış} düğme olmaz) | beklenen ["{Ad}","{Bakiye}","{Borç Durumu}","{Sıradaki Taksit}","{Vadesi Geçen}","{Son Ödeme}","{Firma}"] | görülen ["{Ad}","{Bakiye}","{Borç Durumu}","{Sıradaki Taksit}","{Vadesi Geçen}","{Son Ödeme}","{Firma}"] | TUTTU
+W4-6 | elle yazılan '{Kapanış}'sız metin olduğu gibi gider (DEĞİŞMEZ) | beklenen Merhaba Alacaklı Deneme | görülen Merhaba Alacaklı Deneme | TUTTU
+E18-1 | Eksi Bakiye cümlesi 'Banka hesapları ve kredi kartları için denetim …' ('kurumsal' yok), kalanı AYNEN | beklenen [true,false,true] | görülen [false,true,true] | TUTMADI
+E19-1 | Muhasebe, yetkilere dokunmadan kaydedildi: kişiye özel fark yok (bugün görünmeyen iki yetki 'çıkarılmış' yazılıyor) | beklenen [0,[]] | görülen [0,["bank.reconcile","bank.statement"]] | TUTMADI
+E19-2 | listede '−' farkı görünmez | beklenen false | görülen true | TUTMADI
+E19-3 | yalnız 'Not Yazma' kaldırılıp kaydedildi: çıkarılan tek yetki o | beklenen [true,[0,["notes.write"]]] | görülen [true,[0,["bank.reconcile","bank.statement","notes.write"]]] | TUTMADI
+E19-4 | ekranda olmayan yetkisi önceden çıkarılmış ESKİ kullanıcının kaydı kendiliğinden değişmez (DEĞİŞMEZ) | beklenen [0,["bank.reconcile","bank.statement"]] | görülen [0,["bank.reconcile","bank.statement"]] | TUTTU
+E19-6 | kurulum: kişiye üç yetki eklenmiş (DEĞİŞMEZ) | beklenen [["bank.reconcile","bank.statement","cash.manage"],[]] | görülen [["bank.reconcile","bank.statement","cash.manage"],[]] | TUTTU
+E19-5 | Yetkiler açılıp DOKUNMADAN kaydedildi: eklenmiş üç yetki de durur (bugün görünmeyen ikisi sessizce silinir) | beklenen [["bank.reconcile","bank.statement","cash.manage"],[]] | görülen [["cash.manage"],[]] | TUTMADI
+SON2 | sayfa hatası yok (DEĞİŞMEZ) | beklenen [] | görülen [] | TUTTU
+hücre 20 · tuttu 8 · tutmadı 12 · hata 0
+--bugun: listeyle birebir (12 kırmızı)
+çıkış 0
