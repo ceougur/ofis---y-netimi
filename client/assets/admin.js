@@ -272,7 +272,14 @@
     });
     refreshTags(root, base);
   }
-  const grantsFrom = (checked, base) => ({ add: [...checked].filter(key => !base.has(key)), remove: [...base].filter(key => !checked.has(key) && !lockedSet().has(key)) });
+  // 2.5.5 E19: ekranda kutusu olmayan yetki (bu sürümde olmayan özellikler) kaldırılmış sayılmaz; kişiye önceden eklenmişse (saved) aynen kalır.
+  const grantsFrom = (checked, base, saved = []) => {
+    const shown = new Set(roles.groups.flatMap(group => group.items.map(item => item.key)));
+    return {
+      add: [...[...checked].filter(key => !base.has(key)), ...saved.filter(key => !shown.has(key))],
+      remove: [...base].filter(key => shown.has(key) && !checked.has(key) && !lockedSet().has(key)),
+    };
+  };
 
   function userRow(user) {
     const self = user.id === me.id;
@@ -618,7 +625,7 @@
       if ("permSave" in button.dataset) {
         button.disabled = true;
         try {
-          const grants = grantsFrom(checkedIn(panel), base);
+          const grants = grantsFrom(checkedIn(panel), base, user.grants?.add);
           await HOF.api(`/api/admin/users/${encodeURIComponent(user.id)}`, { method: "PATCH", body: { grants } });
           HOF.toast(`${user.name}: yetkiler kaydedildi${grants.add.length || grants.remove.length ? ` (${grants.add.length} eklendi, ${grants.remove.length} kaldırıldı)` : " (rolün varsayılanı)"}. Açık ekranı hemen güncellenir.`, { type: "success" });
           openPanelFor = "";

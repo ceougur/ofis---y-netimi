@@ -59,10 +59,17 @@ test("6b: tutar kolonları para kalır ve biçimlenir (komşular: Alacak Tutarı
     ["TUTAR", "25000.00", "25.000,00"],
     ["Notlar Tutarı", "100", "100,00"],
     ["Cephe Bedeli", "750", "750,00"],
+    ["DEPOZİTO", "25000", "25.000,00"], // 2.5.5 E7
   ]) {
     assert.equal(cT(header, [value]), "money", `${header} kolon türü`);
     assert.equal(cell(header, value), shown, `${header} hücresi`);
   }
+});
+
+test("2.5.5 E7: depozito adlı tarih ve numara kolonları tutar sayılmaz", () => {
+  assert.equal(cT("DEPOZİTO TARİHİ", ["01.03.2026"]), "date");
+  assert.equal(cT("DEPOZİTO NO", ["12500"]), "text");
+  assert.equal(cell("DEPOZİTO NO", "12500"), "12500");
 });
 
 test("6b: tutar kolonunda 10 haneden uzun ayraçsız rakam dizisi para biçimine çevrilmez; 10 hane ve ayraçlı tutar biçimlenir", () => {

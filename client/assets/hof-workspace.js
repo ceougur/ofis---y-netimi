@@ -39,7 +39,12 @@
     return /\d[^\S\r\n]+$/.test(before) ? spaced || /^\d(?!\d)/.test(after) : spaced && /\p{L}$/u.test(before);
   };
   // Metindeki "+" işaretinden sonraki numara: { end, number } ya da null.
-  const phoneAfterPlus = (text, start) => {
+  const phoneAfterPlus = (source, start) => {
+    // "+49 (0) 1512…": ülke kodundan hemen sonraki "(0)" numaraya girmez (2.5.5; sunucudaki TRUNK_ZERO ile aynı kural). Aynı uzunlukta boşluk olur: `end` yazıdaki yeri gösterir.
+    const trunkZero = /([^\S\r\n(]{0,2}\(?[1-9]\d{0,2}[^\S\r\n]*\)?[^\S\r\n]*)\(0\)/y;
+    trunkZero.lastIndex = start;
+    const zero = trunkZero.exec(source);
+    const text = zero ? `${source.slice(0, start)}${zero[1]}   ${source.slice(trunkZero.lastIndex)}` : source;
     // Numaradan sonra gelen oda sayısı ("… 33 2+1") numaraya katılmaz.
     const group = new RegExp(String.raw`(${PHONE_GAP})(\d{3,}|\d{1,2}(?!\d|\+\d(?!\d)|[^\S\r\n]\+[^\S\r\n]\d(?!\d)))`, "y");
     // "+49 1512 3456789 - 0500 …": boşluklu tire ya da başka bir yazının başlaması, tamamlanmış numaradan sonra yeni yazıdır.

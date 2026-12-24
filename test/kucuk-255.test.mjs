@@ -1,6 +1,7 @@
 // 2.5.5 kucuk-e (docs/devir/2.5.5-DEVAM/kucuk-e-girdi.md §5): sunucu ve okuyucu hücreleri. Ekran hücreleri test/e2e/senaryo-kucuk-255.mjs'te.
 import assert from "node:assert/strict";
 import { after, before, describe, test } from "node:test";
+import { kartNumaralari, kutuNumarasi, pencereNumaralari, sunucuNumarasi } from "./fixtures/numara-okuyucular.mjs";
 import { ADMIN_PASSWORD, loginAdmin, startTestServer } from "./helpers.mjs";
 
 const NOW = "2026-12-24T09:00:00Z";
@@ -178,5 +179,23 @@ describe("E2: sütun ekleme, silme ve geri alma açık ekranların tablosunu yen
     assert.ok(sutun, JSON.stringify(cop).slice(0, 300));
     assert.deepEqual(await olay("Silinenler'den geri", admin.post("/api/admin/trash/restore", { id: sutun.id })), [["records", "", true]]);
     assert.deepEqual((await olay("sekme adı", admin.post("/api/workspace/tabs/rename", { tab: "Aktif", name: "Aktif Dosyalar" }))).map(item => item[0]), ["source"]);
+  });
+});
+
+describe("E5: ülke kodundan sonraki '(0)' numaraya girmez", () => {
+  // [yazı, beklenen, kartta okunur mu ("00" ile yazılan yurt dışı numara kartta tanınmaz)]
+  const HUCRELER = [
+    ["+49 (0) 1512 3456789", "4915123456789", true], ["+44 (0)7500 123456", "447500123456", true], ["+90 (0) 500 111 22 33", "905001112233", true], ["0049 (0) 1512 3456789", "4915123456789", false],
+    // değişmeyenler
+    ["+39 (06) 1234 5678", "390612345678", true], ["+39 06 1234 5678", "390612345678", true], ["0 (500) 111 22 33", "905001112233", true], ["+1 (505) 123-4567", "15051234567", true],
+  ];
+  test("E5-1…8 kart, seçilen resimler penceresi, 'Kime?' kutusu ve sunucu aynı numarayı okur", () => {
+    for (const [yazi, beklenen, kartta] of HUCRELER) {
+      assert.equal(sunucuNumarasi(yazi), beklenen, `sunucu: ${yazi}`);
+      assert.equal(kutuNumarasi(yazi), beklenen, `kutu: ${yazi}`);
+      if (!kartta) continue;
+      assert.deepEqual(kartNumaralari(yazi), [beklenen], `kart: ${yazi}`);
+      assert.deepEqual(pencereNumaralari(yazi), [beklenen], `pencere: ${yazi}`);
+    }
   });
 });

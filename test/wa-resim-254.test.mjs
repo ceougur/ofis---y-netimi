@@ -222,7 +222,8 @@ describe("MI-2 tablodaki yazı", () => {
     assert.equal(adet, basliklar.length * degerler.length * 4);
     assert.deepEqual([...turler].sort(), ["date", "money", "number", "text"]);
     assert.equal(bizim.hfCell("4750000", bizim.cT("FİYAT", ["4750000", "3200000"])), "4.750.000,00");
-    assert.equal(bizim.hfCell("25000", bizim.cT("DEPOZİTO", ["25000", "18000"])), "25000", "tabloda da biçimlenmez");
+    assert.equal(bizim.hfCell("25000", bizim.cT("DEPOZİTO", ["25000", "18000"])), "25.000,00", "2.5.5 E7");
+    assert.equal(bizim.hfCell("2500000", bizim.cT("SATIŞ", ["2500000", "1800000"])), "2500000", "SATIŞ biçimlenmez");
   });
 });
 
