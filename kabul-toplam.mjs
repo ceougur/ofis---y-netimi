@@ -1,13 +1,13 @@
 // 2.5.5 tablo-m — KABUL (API + PDF + Excel): M28 Çek / Senet Portföyü, M29 Çek / Senet Hareketleri, M30 Stok Hareketleri — karışık yönde yön başına TOPLAM. Beklenenler iş emrinin sayılarından ELLE; yönler birbirine EKLENMEZ (2.4.3 UX24).
 import { ac, defter, imp } from "../gunluk/kabul-ortak.mjs";
 const { pdfText, xlsxRows } = await imp("test/fixtures/rapor-dosya-oku.mjs");
-const D = defter(["T1", "T2", "T4", "T5", "T7", "T8", "T10", "T11"]), { hucre, bolum } = D, W = "/api/workspace";
-const YIL = ["2026-01-01", "2026-12-31"], bos = s => String(s ?? "").replace(/[\s₺]|TL/g, "");
+const D = defter(["T1", "T2", "T4", "T5", "T7", "T8", "T10", "T11", "T13", "T14"]), { hucre, bolum } = D, W = "/api/workspace";
+const YIL = ["2026-01-01", "2026-12-31"], VADE = ["2026-01-01", "2027-12-31"], aralik = id => (id === "cek-portfoy" ? VADE : YIL), bos = s => String(s ?? "").replace(/[\s₺]|TL/g, "");
 await bolum("TOPLAM", async tut => {
   const x = await ac("2026-12-08"); tut(x);
   /** TOPLAM satırları: [etiket, tutar] — etiket satırdaki TOPLAM ile başlayan hücre, tutar Tutar kolonu. */
-  const toplam = async (id, ek = "", kolon = "Tutar") => { const d = await x.rapor(id, ...YIL, ek), i = d.headers.indexOf(kolon); return (d.footers || (d.footer ? [d.footer] : [])).map(r => [r.find(h => /^TOPLAM/.test(String(h))) || "", bos(r[i])]); };
-  const dosya = async (id, tur) => { const r = await x.api.raw("GET", `${W}/report-center/${id}/${tur}?from=${YIL[0]}&to=${YIL[1]}`); if (r.status !== 200 || !r.buffer.length) throw new Error(`${id} ${tur}: okunamadı ${r.status}`); return r.buffer; };
+  const toplam = async (id, ek = "", kolon = "Tutar") => { const d = await x.rapor(id, ...aralik(id), ek), i = d.headers.indexOf(kolon); return (d.footers || (d.footer ? [d.footer] : [])).map(r => [r.find(h => /^TOPLAM/.test(String(h))) || "", bos(r[i])]); };
+  const dosya = async (id, tur) => { const r = await x.api.raw("GET", `${W}/report-center/${id}/${tur}?from=${aralik(id)[0]}&to=${aralik(id)[1]}`); if (r.status !== 200 || !r.buffer.length) throw new Error(`${id} ${tur}: okunamadı ${r.status}`); return r.buffer; };
   const C = await x.cari("Çekli Müşteri"), T = await x.cari("Vadi İçecek", "supplier"), cek = (yon, tur, tutar, no, cari) => x.ok(`evrak ${no}`, x.api.post(`${W}/cheques`, { direction: yon, instrument: tur, amount: tutar, issueDate: "2026-12-01", dueDate: "2027-02-15", serialNo: no, bank: tur === "cheque" ? "Akbank" : "", drawer: "", accountId: cari })).then(r => (r.cheque || r).id);
   await cek("in", "cheque", "1250,40", "AK-1", C); const senet = await cek("in", "note", "300,10", "SN-1", C); await cek("out", "cheque", "730,25", "ZR-1", T);
   // Hepsini toplayan 2.280,75; farkını alan 820,25.
@@ -29,5 +29,14 @@ await bolum("TOPLAM", async tut => {
   await urun("K-1", "Kg", "7,5", 6);
   await hucre("T11", "Kg'lık ürün girince Açılış satırında Miktar toplamı yazılmaz (10 Adet + 6 Kg = 16 olmaz), tutar 168,50", ["", "168,50"], async () => { const m = (await toplam("stok-hareketleri", "", "Miktar")).find(r => r[0] === "TOPLAM Açılış Stoku"), t = (await toplam("stok-hareketleri")).find(r => r[0] === "TOPLAM Açılış Stoku"); return m ? [m[1], t[1]] : ["TOPLAM yok", ""]; });
   await hucre("T12", "Stopaj raporu ve KDV Özeti'nin toplam satırı sayısı değişmez (DEĞİŞMEZ)", true, async () => { const a = await x.rapor("kdv-ozeti", ...YIL); return Array.isArray(a.rows); });
+});
+// M29b: devir, alınan ve verilen açık evraka AYNI olayı ("Devir") yazar. Yalnız işlem adına bakan kod 1.250,40 + 730,25 = 1.980,65 TL'lik tek satır yazar.
+await bolum("DEVİR", async tut => {
+  const x = await ac("2026-12-08"); tut(x); const C = await x.cari("Çekli Müşteri"), T = await x.cari("Vadi İçecek", "supplier");
+  const cek = (yon, tutar, no, cari) => x.ok(`evrak ${no}`, x.api.post(`${W}/cheques`, { direction: yon, instrument: "cheque", amount: tutar, issueDate: "2026-12-01", dueDate: "2027-02-15", serialNo: no, bank: "Akbank", drawer: "", accountId: cari }));
+  await cek("in", "1250,40", "AK-1", C); await cek("out", "730,25", "ZR-1", T); x.git("2027-01-05"); const y = await x.devret("2027-01-05"); tut(y);
+  const oku = async () => { const d = await y.rapor("cek-hareketleri", "2027-01-01", "2027-12-31"), i = d.headers.indexOf("Tutar"); return (d.footers || (d.footer ? [d.footer] : [])).map(r => [r.find(h => /^TOPLAM/.test(String(h))) || "", bos(r[i])]).sort(); };
+  await hucre("T13", "devirli dosyada yalnız 'Devir' satırları: alınan ve verilen AYRI (1.980,65 yok)", [["TOPLAM Devir (Alınan)", "1.250,40"], ["TOPLAM Devir (Verilen)", "730,25"]], oku);
+  await hucre("T14", "aynı iki satır PDF'te ve Excel'de; 1.980,65 hiçbirinde yok", [true, true], async () => { const g = async tur => { const r = await y.api.raw("GET", `${W}/report-center/cek-hareketleri/${tur}?from=2027-01-01&to=2027-12-31`); if (r.status !== 200) throw new Error(`${tur} ${r.status}`); return r.buffer; }; const p = pdfText(await g("pdf")).replace(/\s+/g, " "), e = xlsxRows(await g("xlsx")).map(r => r.join("|")).join("\n"); return [p, e].map(m => /TOPLAM Devir \(Alınan\)/.test(m) && /TOPLAM Devir \(Verilen\)/.test(m) && !/1\.980,65|1980[.,]65/.test(m)); });
 });
 process.exit(D.bitir());
