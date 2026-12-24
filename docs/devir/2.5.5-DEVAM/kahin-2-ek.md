@@ -1,6 +1,6 @@
 # CARİ KÂHİNİ — KÜÇÜK EK (kb-2 bittikten sonra, temiz bağlamlı yeni ajanla; tek karar) — KARAR GİRDİSİ
 
-> Ana oturum, 24.12.2026 16:50 UTC. Bu dosyaya program dosya / alan adı, kod davranışı ve sınama sayısı YAZILMAZ (ders 5). OKUMA KURALI ikinci bakımın girdisindekiyle aynı: kural, kullanıcının seçtiği şıkkın kendi cümlesidir; beklenenler senaryo koşulmadan ELLE hesaplanır; iki okuma çıkarsa KODLAMA, SUS.
+> Ana oturum, 24.12.2026 16:42 UTC. Bu dosyaya program dosya / alan adı, kod davranışı ve sınama sayısı YAZILMAZ (ders 5). OKUMA KURALI ikinci bakımın girdisindekiyle aynı: kural, kullanıcının seçtiği şıkkın kendi cümlesidir; beklenenler senaryo koşulmadan ELLE hesaplanır; iki okuma çıkarsa KODLAMA, SUS.
 
 ## 1. Dönem Kilidi yürürlükteyken faturanın kalanından fazla tahsilat (S-255-33 = A)
 OLAY (kullanıcıya gösterilen): müşterinin iki faturası var, 1.000 ve 500 TL; ilkinden 400 TL iade edildi (kalan 600); 1.100 TL'nin hepsi davalık. 31 Aralık kilitli. 6 Ocak'ta ilk faturaya 800 yazılmak isteniyor.

@@ -1,4 +1,4 @@
-# 2.5.5 — KALDIĞIM YER (ana oturum; 16:52 UTC 24.12.2026; her iş sınırında yenilenir, eskisi silinir)
+# 2.5.5 — KALDIĞIM YER (ana oturum; 16:43 UTC 24.12.2026; her iş sınırında yenilenir, eskisi silinir)
 
 Önce: `docs/devir/2.5.5-IS-LISTESI.md` A tablosu ve en alttaki D kayıtları (BM-255-PARA-2-3, BM-255-DK-SON-3, BM-255-SORU-YANIT-10, BM-255-FATURA-2-BITTI, BM-255-KILITLIYKEN-FAZLASI, BM-255-KDV-PAYI). Son aday kapısının sırası: `SON-ADAY.md`.
 
