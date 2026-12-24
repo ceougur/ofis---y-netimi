@@ -40,6 +40,7 @@ import { bankForm, negativeConfirmed } from "../lib/bank/module-ref.mjs";
 import { posMetaOf } from "../lib/bank/pos.mjs";
 import { doubtfulState, ledgerBalanceMinor, writeOffBalanceGuard } from "../lib/bank/doubtful.mjs";
 import { canUser } from "../lib/permissions.mjs";
+import { assertRowVersion } from "../lib/row-version.mjs";
 import { createSecretBox } from "../lib/secret-box.mjs";
 import { addMonths, dayText, isoDay } from "../lib/plans.mjs";
 import { createReportHeader, readReportHeader, REPORT_HEADER_KEY, reportHeaderInput } from "../lib/report-header.mjs";
@@ -634,6 +635,13 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     if (!row) throw new HttpError(404, "Fatura bulunamadı.");
     return row;
   };
+  // 2.5.5 G2: faturanın sürümü — kendi güncelleme anı ile kendi çek / senetlerininkilerin en yenisi (evrak kendi kartından düzeltilir; fatura formu onu eski hâline döndürmesin).
+  const versionOfRow = row => {
+    const cheque = store.get("SELECT MAX(updated_at) AS at FROM cheques WHERE invoice_id = ? AND deleted_at IS NULL", row.id)?.at || "";
+    return cheque > (row.updatedAt || "") ? cheque : row.updatedAt || "";
+  };
+  const versionOf = id => versionOfRow(invoiceRow(id));
+  const assertInvoiceVersion = (body, id) => assertRowVersion(body, { updatedAt: versionOf(id) }, { message: "Bu fatura siz bakarken değişti. Kartı yenileyip yeniden deneyin.", code: "invoice-stale" });
   const linesOf = invoiceId => store.all(`${LINE_SQL} WHERE l.invoice_id = ? ORDER BY l.seq`, invoiceId);
   const label = row => INVOICE_KINDS[row.kind]?.label || "Fatura";
   const displayNo = row => row.number || (row.status === "draft" ? "Taslak" : row.eStatus === "waiting" ? "Gönderilecek" : "");
@@ -1512,6 +1520,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     return {
       ...shaped,
       closers: numberedClosers(returnInstallmentClosers(row, shaped.closers)),
+      updatedAt: versionOfRow(row),
       party: parseJson(row.partyJson, {}),
       seller: parseJson(row.sellerJson, {}),
       pricesIncludeVat: Boolean(row.pricesIncludeVat),
@@ -4443,6 +4452,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const existing = invoiceRow(params.id);
     if (existing.status !== "draft") throw new HttpError(409, "Yalnız taslak fatura düzeltilir; kesilmiş fatura iptal edilir ya da iade faturası kesilir.", { code: "invoice-not-draft" });
     const body = await readJson(req, { limit: 2_000_000 });
+    assertInvoiceVersion(body, existing.id);
     const doc = documentInput(body, { mode: "draft", existing });
     doc.paymentDraft = body.payment && typeof body.payment === "object" ? body.payment : parseJson(existing.paymentJson, {});
     writeDraft(user, doc, { id: existing.id });
@@ -4454,6 +4464,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   async function issueDraft(user, id, body, access = null, { payHint = false } = {}) {
     const existing = invoiceRow(id);
     if (existing.status !== "draft") throw new HttpError(409, "Bu fatura zaten kaydedilmiş.", { code: "invoice-not-draft" });
+    assertInvoiceVersion(body, existing.id);
     const lines = linesOf(existing.id).map(line => ({ itemId: line.itemId, name: line.name, code: line.code, description: line.description, unit: line.unit, qty: line.qty, unitPrice: line.unitPrice, discountRate: line.discountRate, vatRate: line.vatRate, withholdingCode: line.withholdingCode, exemptionCode: line.exemptionCode, expenseCode: line.expenseCode, originLineId: line.originLineId }));
     const merged = { kind: existing.kind, scenario: existing.scenario, accountId: existing.accountId, originalId: existing.originalId, lines, payment: parseJson(existing.paymentJson, {}), ...body };
     const doc = documentInput(merged, { mode: "issue", existing });
@@ -4463,6 +4474,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const loginHold = known || (await sendLoginBlock(doc, body));
     if (loginHold && access) access.hold = loginHold;
     const payment = paymentInput(merged, doc, user);
+    assertInvoiceVersion(body, existing.id); // yukarıda EDM beklenmiş olabilir
     const written = writeIssued(user, doc, payment, { id: existing.id, force: forceOf(body), defer: body.eSend === "later" || Boolean(loginHold) });
     const autoSend = loginHold ? loginHoldResult(loginHold) : written.orderHeld ? orderHeldResult(written.orderHeld) : await sendChoice(user, existing.id, body.eSend);
     return { ...detail(existing.id, user, { payHint }), ...(autoSend ? { autoSend } : {}) };
@@ -4479,7 +4491,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       remote = await integrator().status({ invoice: doc });
     } catch (error) {
       if (!remoteMissing(error, row.profile)) throw error;
-      clearE(user, row.id, "Taslak EDM portalında bulunamadı (portaldan silinmiş); belge e-Belge olarak yeniden gönderilebilir.");
+      clearE(user, row.id, "Taslak EDM portalında bulunamadı (portaldan silinmiş); belge e-Belge olarak yeniden gönderilebilir.", { keepVersion: true });
       return;
     }
     if (remote.status === "draft") return;
@@ -4492,6 +4504,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const release = holdInvoice(params.id, "editing");
     let result;
     try {
+      assertInvoiceVersion(body, params.id);
       await confirmDraft(user, params.id);
       result = editInvoice(user, params.id, body);
     } finally {
@@ -5202,10 +5215,11 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     return recordUsage(store, { ettn: previous.ettn, env: liveEnv(settings()) ? "live" : "test", profile, at: decision.at, invoiceId: id, source: action });
   }
   // Entegratörde bulunmayan belge (Durum Sorgula → EDM "Fatura bulunamadı"): e-Belge durumundan çıkar, yeniden gönderilebilir.
-  const clearE = (user, id, message) => {
+  // keepVersion (2.5.5 G2): Düzenle'nin kendi temizliği belgenin sürümünü değiştirmez — Kasa / stok sorusunu onaylayan kullanıcının ikinci gönderimi geçer.
+  const clearE = (user, id, message, { keepVersion = false } = {}) => {
     store.tx(() => {
       const stamp = now();
-      store.run("UPDATE invoices SET e_status = 'none', e_adapter = '', e_message = ?, e_at = ?, updated_at = ? WHERE id = ?", String(message || "").slice(0, 500), stamp, stamp, id);
+      store.run("UPDATE invoices SET e_status = 'none', e_adapter = '', e_message = ?, e_at = ?, updated_at = CASE WHEN ? THEN updated_at ELSE ? END WHERE id = ?", String(message || "").slice(0, 500), stamp, keepVersion ? 1 : 0, stamp, id);
       audit(user, "invoice.e.status", id, { status: "none", missing: true });
     });
     publish(user, { kind: "invoices", invoiceId: id });

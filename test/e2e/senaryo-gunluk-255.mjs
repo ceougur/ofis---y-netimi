@@ -143,6 +143,28 @@ async function sayfa(o, base, username, password, viewport = { width: 1440, heig
     await page.waitForSelector(`${form} input[name="amount"]`, { timeout: 10000 });
     await s.bekle(600);
   };
+  /** Kart açıkken Düzenle; fatura formu. */
+  s.duzenleAc = async id => {
+    await s.faturaAc(id);
+    await page.click(`${top} [data-act="modify"], ${top} [data-act="edit"]`);
+    await page.waitForSelector(`${top} [data-totals]`, { timeout: 10000 });
+    await s.bekle(900);
+  };
+  /** Fatura formunun Kaydet'i (act: issue | draft) ve onayı; yanıt ya da formdaki hata. onay: soru beklenir mi. */
+  s.formKaydet = async (act = "issue", { onay = true } = {}) => {
+    await s.bekle(500);
+    await page.click(`${top} [data-act="${act}"]`);
+    let soru = "";
+    if (act === "issue") {
+      await s.bekle(700);
+      soru = await page.$(`${top} [data-answer="yes"]`) ? await s.metin(top) : "";
+      if (soru && onay) return { ...(await s.gonder(`${top} [data-answer="yes"]`, `${modal} [data-form-error]`)), soru };
+      return { status: 0, body: "", hata: await s.metin(`${modal} [data-form-error]`), soru };
+    }
+    await s.bekle(900);
+    const res = s.yanitlar.at(-1);
+    return { status: res?.status ?? 0, sent: res?.sent || {}, body: res?.body || "", hata: await s.metin(`${modal} [data-form-error]`), soru };
+  };
   await installPageClock(page, o.app.config.now);
   await page.goto(`${base}/`);
   await page.fill("#hof-auth input[name=username]", username);
@@ -260,6 +282,55 @@ bolum("G1", "Faturadan tahsilat: POS, borç bilgisi", async o => {
   await s.tahsilatAc(f6.id);
   icinde(await s.pencereMetni(), "Müşterinin borcu yok, ₺400,00'yi Mahsup Et ile bu faturadan düşebilirsiniz.", "[G1-7] borç yok");
   await s.kapatHepsi();
+});
+
+bolum("G2", "Aynı faturayı iki kişi düzenler", async o => {
+  const bir = o.ana;
+  const iki = await o.kullanici("ikinci", "avukat");
+  const musteri = await o.cari("Ortak Müşteri");
+  const { id } = await o.fatura(musteri.id, 500);
+  await bir.duzenleAc(id);
+  await iki.duzenleAc(id);
+  await bir.yaz(`${top} [data-l="0"][data-f="unitPrice"]`, "640");
+  let r = await bir.formKaydet();
+  ok(r.status === 200, `[G2-1] birinci kişi 640 (${r.status} ${r.hata})`);
+  const notu = `${top} [data-f="note"]:not([data-l])`;
+  await iki.yaz(notu, "İkinci kişinin notu");
+  r = await iki.formKaydet();
+  esit([r.status, r.hata], [409, "Bu fatura siz bakarken değişti. Kartı yenileyip yeniden deneyin."], "[G2-1] ikinci kişi reddedilir");
+  esit(await iki.deger(notu), "İkinci kişinin notu", "[G2-1] formdaki yazı durur");
+  esit((await o.oku(id)).tryPayable, 640, "[G2-1] borç 640");
+  await iki.cek("ikinci-kisi");
+  await iki.kapatHepsi();
+  await iki.duzenleAc(id);
+  await iki.yaz(notu, "İkinci kişinin notu");
+  r = await iki.formKaydet();
+  const son = await o.oku(id);
+  esit([r.status, son.tryPayable, son.note], [200, 640, "İkinci kişinin notu"], "[G2-1] yeniden açıp kaydeder");
+
+  // Kopyala: yeni belge sürüm taşımaz.
+  await iki.faturaAc(id);
+  await iki.page.click(`${top} [data-act="copy"]`);
+  await iki.page.waitForSelector(`${top} [data-totals]`, { timeout: 10000 });
+  await iki.bekle(700);
+  r = await iki.formKaydet();
+  ok(r.status === 200 && !("updatedAt" in r.sent), `[G2-4] Kopyala'dan yeni belge (${r.status}, sürüm ${r.sent.updatedAt})`);
+  await iki.kapatHepsi();
+
+  // G2-2: taslak iki pencerede.
+  const taslak = await o.fatura(musteri.id, 1250, { status: "draft" });
+  await bir.kapatHepsi();
+  await bir.duzenleAc(taslak.id);
+  await iki.duzenleAc(taslak.id);
+  await bir.yaz(`${top} [data-l="0"][data-f="unitPrice"]`, "1375");
+  r = await bir.formKaydet("save-draft");
+  ok(r.status === 200, `[G2-2] birinci kişi 1.375 (${r.status} ${r.hata})`);
+  for (const act of ["save-draft", "issue"]) {
+    r = await iki.formKaydet(act);
+    esit([r.status, r.hata], [409, "Bu fatura siz bakarken değişti. Kartı yenileyip yeniden deneyin."], `[G2-2] ikinci kişi ${act}`);
+  }
+  const t = await o.oku(taslak.id);
+  esit([t.status, t.number, t.tryPayable], ["draft", "", 1375], "[G2-2] taslak 1.375, numara yok");
 });
 
 for (const { ad, baslik, fn } of bolumler) {

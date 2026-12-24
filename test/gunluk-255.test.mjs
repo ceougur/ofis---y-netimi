@@ -12,6 +12,8 @@
 // Beklenen sayılar girilen tutarlardan elle. Saat her yazımda ilerler (donuk saatte iki kaydın güncelleme anı aynı kalır, fiyat geçmişine satır düşmez).
 import assert from "node:assert/strict";
 import { after, describe, it } from "node:test";
+import { resetEdmCaches } from "../server/lib/einvoice/edm.mjs";
+import { OUR_VKN, startMockEdm } from "./einvoice-mock.mjs";
 import { createUser } from "./helpers.mjs";
 import { apiOf, integrityOk } from "./banka-210-ortak.mjs";
 import { BANK, bootBank, expectStatus, must, openAccount } from "./banka-210-hesap-ortak.mjs";
@@ -141,5 +143,117 @@ describe("G1 faturadan tahsilat", () => {
     assert.deepEqual([kaldir.open, kaldir.payHint], [400, { balance: 250, offset: 150 }]);
     await integrityOk(o.api, "G1-6");
     await o.kapat();
+  });
+});
+
+describe("G2 aynı faturayı iki kişinin düzenlemesi", () => {
+  const STALE = "Bu fatura siz bakarken değişti. Kartı yenileyip yeniden deneyin.";
+  const reddet = (res, label) => {
+    expectStatus(res, 409, "invoice-stale", label);
+    assert.equal(res.error, STALE);
+  };
+  it("[G2-1, G2-3, G2-4] kaydedilmiş fatura: ikinci kişinin eski formu reddedilir; tahsilat, mahsup ve bağlanan çek ret nedeni değildir", async () => {
+    const o = await ofis();
+    const musteri = await o.cari("Ortak Müşteri", "other");
+    const { id } = await o.fatura(musteri.id, 500);
+    const acilan = await o.oku(id);
+    const ikinci = await o.kullanici("ikinci");
+    const yaz = (api, doc, ek) => api.post(`${W}/invoices/${id}/edit`, { ...govde(doc), updatedAt: doc.updatedAt, ...ek });
+    const satir = tutar => [{ name: "Hizmet", qty: 1, unitPrice: tutar, vatRate: 0 }];
+    await must("birinci kişi 640", yaz(o.api, acilan, { lines: satir(640) }));
+    reddet(await yaz(ikinci, acilan, { note: "Not" }), "eski form");
+    assert.equal(await o.bakiye(musteri.id), 640);
+    assert.ok(acilan.updatedAt, "yanıtta sürüm var");
+    await must("yeniden açıp kaydeder", yaz(ikinci, await o.oku(id), { note: "Not" }));
+    const son = await o.oku(id);
+    assert.deepEqual([son.tryPayable, son.note], [640, "Not"]);
+
+    // Form açıkken: tahsilat, mahsup, Kapatılacak Fatura ile çek.
+    const acik2 = await o.oku(id);
+    await o.hareket(musteri.id, { kind: "in", amount: "100", invoiceId: id });
+    const alis = await must("gider", o.api.post(`${W}/invoices`, { scenario: "expense_purchase", accountId: musteri.id, number: "MH-1", issueDate: GUN, lines: [{ name: "Gider", qty: 1, unitPrice: 50, vatRate: 0, expenseCode: "other" }], payment: { rest: "open" } }));
+    await must("mahsup", o.api.post(`${W}/invoices/${id}/offsets`, { counterType: "invoice", counterId: alis.id, amount: "50", date: GUN }));
+    await must("çek", o.api.post(`${W}/cheques`, { direction: "in", instrument: "cheque", accountId: musteri.id, amount: "120", issueDate: GUN, dueDate: "2027-01-15", serialNo: "BG-1", bank: "Akbank", invoiceId: id }));
+    await must("bağlar sürümü değiştirmez", yaz(o.api, acik2, { note: "Not 2" }));
+    // Sürümsüz istek (önceki istemci) denetlenmez.
+    await must("sürümsüz düzenle", o.api.post(`${W}/invoices/${id}/edit`, { ...govde(acilan), lines: satir(645) }));
+    await integrityOk(o.api, "G2-1");
+    await o.kapat();
+  });
+
+  it("[G2-2, G2-4] taslak: PUT ve Kaydet eski sürümle reddedilir, numara verilmez; sürümsüz istek ve toplu kaydetme geçer", async () => {
+    const o = await ofis();
+    const musteri = await o.cari("Taslak Müşterisi");
+    const taslak = tutar => o.fatura(musteri.id, tutar, { status: "draft" });
+    const ilk = await taslak(1250);
+    const satir = tutar => [{ name: "Hizmet", qty: 1, unitPrice: tutar, vatRate: 0 }];
+    const yeni = await must("birinci kişi 1.375", o.api.put(`${W}/invoices/${ilk.id}`, { ...govde(ilk), updatedAt: ilk.updatedAt, lines: satir(1375) }));
+    reddet(await o.api.put(`${W}/invoices/${ilk.id}`, { ...govde(ilk), updatedAt: ilk.updatedAt }), "taslak PUT");
+    reddet(await o.api.post(`${W}/invoices/${ilk.id}/issue`, { ...govde(ilk), updatedAt: ilk.updatedAt }), "taslağı kaydet");
+    const son = await o.oku(ilk.id);
+    assert.deepEqual([son.status, son.number, son.tryPayable], ["draft", "", 1375]);
+    assert.equal((await must("güncel sürümle", o.api.post(`${W}/invoices/${ilk.id}/issue`, { ...govde(yeni), updatedAt: yeni.updatedAt }))).status, "issued");
+    const sursuz = await taslak(10);
+    await must("sürümsüz PUT", o.api.put(`${W}/invoices/${sursuz.id}`, govde(sursuz)));
+    await must("sürümsüz kaydet", o.api.post(`${W}/invoices/${sursuz.id}/issue`, govde(sursuz)));
+    const toplu = [await taslak(20), await taslak(30)];
+    const sonuc = await must("toplu", o.api.post(`${W}/invoices/bulk-issue`, { ids: toplu.map(doc => doc.id) }));
+    assert.deepEqual(sonuc.results.map(row => row.ok), [true, true]);
+    await o.api.del(`${W}/invoices/${sursuz.id}`);
+    expectStatus(await o.api.put(`${W}/invoices/yok`, { ...govde(ilk), updatedAt: "x" }), 404, undefined, "silinmiş fatura");
+    await integrityOk(o.api, "G2-2");
+    await o.kapat();
+  });
+
+  it("[G2-7] faturanın çeki kendi kartından düzeltilirse açık fatura formu onu geri almaz", async () => {
+    const o = await ofis();
+    const musteri = await o.cari("Çekli Müşteri");
+    const { id } = await o.fatura(musteri.id, 400, { payment: { rest: "open", cheques: [{ instrument: "cheque", amount: 400, dueDate: "2026-12-15", serialNo: "CK-1", bank: "Akbank", drawer: "" }] } });
+    const acilan = await o.oku(id);
+    const [cek] = o.store.all("SELECT id FROM cheques WHERE invoice_id = ?", id);
+    await must("çek kartı", o.api.put(`${W}/cheques/${cek.id}`, { dueDate: "2026-12-30" }));
+    reddet(await o.api.post(`${W}/invoices/${id}/edit`, { ...govde(acilan), updatedAt: acilan.updatedAt, note: "Not" }), "çeki değişmiş fatura");
+    const vade = () => o.store.get("SELECT due_date AS d FROM cheques WHERE invoice_id = ? AND deleted_at IS NULL", id).d;
+    assert.equal(vade(), "2026-12-30");
+    const guncel = await o.oku(id);
+    await must("yeniden açılan form", o.api.post(`${W}/invoices/${id}/edit`, { ...govde(guncel), updatedAt: guncel.updatedAt, note: "Not" }));
+    assert.equal(vade(), "2026-12-30");
+    await integrityOk(o.api, "G2-7");
+    await o.kapat();
+  });
+
+  it("[G2-5, G2-6] portal taslağı EDM'den silinmiş: Düzenle tek seferde, Kasa / stok sorusundan sonra da geçer", async () => {
+    resetEdmCaches();
+    const edm = await startMockEdm();
+    const o = await ofis({ edocEnabled: true });
+    try {
+      await must("ayarlar", o.api.put(`${W}/invoices/settings`, {
+        seller: { name: "Deneme Ofis Ltd.", taxNo: OUR_VKN, taxOffice: "Çankaya", address: "Atatürk Blv. 1", district: "Çankaya", city: "Ankara", email: "bilgi@deneme.com.tr" },
+        efatura: true, earsiv: true, eOptions: { draftUpload: true },
+        integrator: { env: "test", baseUrl: edm.url, username: "edmkullanici", password: "Gizli-Parola-1", senderAlias: "urn:mail:defaultgb@deneme.com.tr" },
+      }));
+      const kisi = await must("cari", o.api.post(`${W}/accounts`, { name: "Ayşe Demir", type: "customer", partyKind: "person", firstName: "Ayşe", familyName: "Demir", taxNo: "10000000078", city: "İzmir", address: "Karşıyaka 9", district: "Karşıyaka" }));
+      const mal = await o.urun("Masa", 5, 10);
+      const taslakli = async ek => {
+        const doc = await must("satış", o.api.post(`${W}/invoices`, { scenario: "goods_sale", accountId: kisi.id, issueDate: GUN, lines: [{ itemId: mal.id, name: "Masa", qty: 1, unitPrice: 100, vatRate: 20 }], payment: { rest: "open" }, ...ek }));
+        const yuklu = await must("portala taslak", o.api.post(`${W}/invoices/${doc.id}/e-draft`, {}));
+        assert.equal(yuklu.eStatus, "draft");
+        edm.state.drafts.delete(yuklu.ettn);
+        edm.state.statuses.delete(yuklu.ettn);
+        return o.oku(doc.id);
+      };
+      const bir = await taslakli();
+      const kaydedilen = await must("tek seferde", o.api.post(`${W}/invoices/${bir.id}/edit`, { ...govde(bir), updatedAt: bir.updatedAt, note: "Not" }));
+      assert.deepEqual([kaydedilen.eStatus || "none", kaydedilen.note], ["none", "Not"]);
+      const iki = await taslakli();
+      const govde2 = { ...govde(iki), updatedAt: iki.updatedAt, lines: [{ ...govde(iki).lines[0], qty: 50 }] };
+      expectStatus(await o.api.post(`${W}/invoices/${iki.id}/edit`, govde2), 409, "stock-negative", "stok sorusu");
+      await must("Yine de Kaydet", o.api.post(`${W}/invoices/${iki.id}/edit`, { ...govde2, force: true }));
+      assert.equal((await o.oku(iki.id)).lines[0].qty, 50);
+      await integrityOk(o.api, "G2-5");
+    } finally {
+      await o.kapat();
+      await edm.close();
+    }
   });
 });
