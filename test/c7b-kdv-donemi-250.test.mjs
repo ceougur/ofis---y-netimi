@@ -6,6 +6,7 @@
 //   Ocak mahsubu: H 200 / İ 100 + 400 = 500 / D 0 → devreden 300. Sonra 191 = 0, 391 = 0, 190 = 300, 360 = −1.800.
 // NASIL BOZARIM (§14.8): alanı yok saymak (Aralık İ 600, Ocak İ 100); sınırı bir ay kaydırmak (izleyen yılın Aralık'ı reddedilir ya da Ocak'ı kabul edilir; belge ayından önceki ay kabul);
 //   satışta / iadede alanı sessizce kabul etmek; belge ayını '' yerine saklamak; Düzenle'de aralık dışı dönemi kabul etmek; mahsubu yapılmış aydan çıkan KDV'yi iki kez indirmek.
+import { kdvKaldir } from "./fixtures/kdv-azalt-255.mjs";
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { integrityOk, must } from "./banka-210-ortak.mjs";
@@ -17,11 +18,11 @@ const NOW = "2027-02-10T12:00:00+03:00";
 
 const preview = async (api, month) => (await must(`ön izleme ${month}`, api.get(`${TAX}/vat-offset?month=${month}`))).preview;
 const offsets = async api => (await must("liste", api.get(`${TAX}/vat-offset`))).offsets;
-const rejected = async (label, promise, status, code, pattern) => {
+const rejected = async (label, promise, status, code, pattern, { field = "vatPeriod" } = {}) => {
   const res = await promise;
   assert.equal(res.status, status, `${label}: ${res.status} ${JSON.stringify(res.data).slice(0, 300)}`);
   assert.equal(res.data?.code, code, `${label}: kod ${JSON.stringify(res.data)}`);
-  assert.equal(res.data?.field, "vatPeriod", `${label}: alan`);
+  assert.equal(res.data?.field ?? null, field, `${label}: alan`);
   if (pattern) assert.match(String(res.data?.error || res.data?.message || ""), pattern, `${label}: ileti ${JSON.stringify(res.data)}`);
   return res.data;
 };
@@ -126,7 +127,7 @@ describe("Ç7b KG-7 — alış faturasında KDV İndirim Dönemi", () => {
   // 2.5.3 P2 (KB2-1 = A — yıl sınırında taşıma yok; B 241): önceki beklenti Aralık 2026'nın −200'ünü Şubat 2027'ye taşıyordu (Şubat 0 / −300, sonra −400 / −700) ve listede
   // Aralık 2026 'false' idi. Artık Aralık 2026'nın azalışı Şubat'a GEÇMEZ (yalnız Aralık 2026 yeniden mahsupla ya da — devirsiz — Aralık 2027'nin ayrı satırıyla düşer);
   // Aralık 2026 'Mahsuptan Sonra Değişti' (yeniden yapılacak mahsup). Yıl içi taşıma (Ocak → Şubat, S4 = A) AYNEN.
-  it("(4) dönemi yıl sınırının ötesine alınan KDV: Aralık 2026 mahsubu 'Mahsuptan Sonra Değişti' (KB2-1 = A), Şubat'a taşınmaz; yıl içinde (Ocak → Şubat) S4 taşıması; İptal Et dönem ayından düşer", async () => {
+  it("(4) dönemi yıl sınırının ötesine alınan KDV: Aralık 2026 mahsubu 'Mahsuptan Sonra Değişti' (KB2-1 = A), Şubat'a taşınmaz; yıl içinde (Ocak → Şubat) S4 taşıması; İptal Et yıl denetimi, KDV'siz Düzenle dönem ayından düşer", async () => {
     // P1 (Aralık, mahsuplu) → dönem Şubat: Aralık'tan −200 (azaltan; 2026'nın azalışı — 2027'nin Aralık DIŞI mahsubuna katılmaz) + Ocak (şimdi 400 − saklı 500 = −100; aynı yıl).
     await must("P1 dönem Şubat", edit(ids.P1, { vatPeriod: "2027-02" }));
     assert.equal(stored(ids.P1), "2027-02");
@@ -134,8 +135,10 @@ describe("Ç7b KG-7 — alış faturasında KDV İndirim Dönemi", () => {
     // Elle: Şubat kendi İ = P3 100 + P1 200 = 300; yılın birikimi C = 400 − 500 = −100 (Aralık 2026'nın −200'ü ayrı yıl) → İ = 300 − 100 = 200.
     assert.deepEqual([feb.inMinor, feb.carriedInMinor], [20000, -10000], "Şubat: kendi 300 − taşınan 100 (KB2-1 = A)");
     assert.deepEqual((await offsets(api)).map(item => `${item.month} ${item.stale}`), ["2026-12 true", "2027-01 false"], "Aralık 2026 yeniden yapılacak (B 241); Ocak'ın azaltan farkı uyarı değil (S4)");
-    // P2 İptal Et: Ocak'ın İ'si 400 düşer (Ocak dönemi) — Şubat'a taşınır (−400 daha).
-    await must("P2 İptal Et", api.post(`${INV}/${ids.P2}/cancel`, { reason: "Hatalı fatura", payments: "drop", refund: "none" }));
+    // S-255-1 = A (2.5.5): Aralık 2026 mahsup edilmişken P2 (31.12.2026) iptal edilmez — ters kayıt 31.12'ye düşerdi.
+    await rejected("P2 İptal Et", api.post(`${INV}/${ids.P2}/cancel`, { reason: "Hatalı fatura", payments: "drop", refund: "none" }), 409, "invoice-cancel-year-closed", /31\.12\.2026.*Aralık 2026 KDV mahsubu yapılmış/, { field: null });
+    // P2 KDV'siz düzeltilir: Ocak'ın İ'si 400 düşer (Ocak dönemi) — Şubat'a taşınır (−400 daha).
+    await must("P2 Düzenle (KDV'siz)", kdvKaldir(api, ids.P2));
     const feb2 = await preview(api, "2027-02");
     assert.deepEqual([feb2.inMinor, feb2.carriedInMinor], [-20000, -50000], "Şubat: 300 − 500 (Ocak'tan da 400 çıktı; Aralık 2026'nın 200'ü yok)");
     await integrityOk(api, "KG-7 (4)");

@@ -9,6 +9,7 @@
 //   Mahsup fişi, ön izleme ve defter DEĞİŞMEZ (sayılar elle; tabanla birebirlik ayrıca betikle — docs/kanit/2026-11-28/m1k8-*).
 //   Taban (t251-aday-taban) kodunda beklenen kırmızı: Bu Yıl Ödenecek 1.500 (2.000 olmalı), kayıtsız ay 0 / 0 / 0 (ön izleme 0 / 500 / 0), satır / not yok.
 import assert from "node:assert/strict";
+import { kdvKaldir } from "./fixtures/kdv-azalt-255.mjs";
 import { after, before, describe, it } from "node:test";
 import { boot, must, pdfText, xlsxSheets } from "./banka-210-ortak.mjs";
 import { trialBalances } from "./banka-210-hesap-ortak.mjs";
@@ -53,7 +54,8 @@ async function program(now, prefix) {
     api,
     buy: async (tag, date, net) => (await must(`alış ${tag} ${date}`, api.post(amp(INV, q[tag]), { kind: "purchase", scenario: "expense_purchase", accountId: ids[`T${tag}`], issueDate: date, number: `${prefix}-${tag}-A${(n += 1)}`, lines: [{ name: "Kırtasiye", qty: 1, unitPrice: net, vatRate: 20, expenseCode: "office" }], payment: { rest: "open" } }))).id,
     sell: async (tag, date, net) => (await must(`satış ${tag} ${date}`, api.post(amp(INV, q[tag]), { scenario: "service_sale", accountId: ids[`M${tag}`], issueDate: date, lines: [{ name: "Danışmanlık", qty: 1, unitPrice: net, vatRate: 20 }], payment: { rest: "open" } }))).id,
-    cancel: async (tag, id) => must("İptal Et", api.post(amp(`${INV}/${id}/cancel`, q[tag]), { reason: "Hatalı fatura", force: true })),
+    // S-MMI-1 = A (2.5.5): azalış Düzenle ile (iptal belgenin ayını artık değiştirmez).
+    cancel: async (tag, id) => must("Düzenle (KDV'siz)", kdvKaldir(api, id, url => amp(url, q[tag]))),
     /** Mahsup fişi (veri tabanına yazılan sayılar) ya da ret. */
     offset: async (tag, month) => {
       const r = await api.post(amp(`${TAX}/vat-offset`, q[tag]), { month });

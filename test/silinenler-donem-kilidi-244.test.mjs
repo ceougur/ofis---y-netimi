@@ -79,6 +79,9 @@ async function prepare(ctx) {
   inv.cashSale = await sale(LOCKED_DAY, { payment: { cash: [{ amount: 600, method: "cash" }], rest: "open" }, cashForce: true });
   inv.cancelled = await sale(LOCKED_DAY);
   await must("iptal", api.post(`/api/workspace/invoices/${inv.cancelled.id}/cancel`, { reason: "G1 iptal", force: true, cashForce: true }));
+  // S-255-3 = A (2.5.5): iptali deftere yazılmış belge silinmez. Silinip geri yüklenen "iptal edilmiş" belge 2.5.4 ve öncesinin iptalidir (iptal günü boş).
+  await assert.rejects(remove("deftere yazılmış iptal", inv.cancelled.id), /iptali Ana Defter'e yazıldı/);
+  ctx.server.app.db.prepare("UPDATE invoices SET cancel_date = '' WHERE id = ?").run(inv.cancelled.id);
   inv.unlock = await sale(LOCKED_DAY);
   inv.taken = await sale(LOCKED_DAY);
   inv.purchase = await must("alış", api.post("/api/workspace/invoices", { scenario: "expense_purchase", accountId: supplier.id, number: "G1-AL-1", issueDate: LOCKED_DAY, lines: [{ name: "Kira", qty: 1, unitPrice: 1000, vatRate: 20 }], payment: { rest: "open" }, force: true }));

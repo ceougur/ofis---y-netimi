@@ -8,6 +8,7 @@
 // KÂHİN ELLE (karar metni + elle hesap; programın kodundan türetilmedi — ders 5). Veri programın API'sinden; sahte saat (ders 13); KDV %20. Sayılar yanıt gövdesinden ve
 // veri tabanından (mahsup fişi listesi, mizan) okunur (ders 3). Yardımcılar test/kdv-ozeti-yalniz391-251.test.mjs'ten AYNEN (o dosyanın kalıbı).
 import assert from "node:assert/strict";
+import { kdvKaldir } from "./fixtures/kdv-azalt-255.mjs";
 import { after, before, describe, it } from "node:test";
 import { boot, integrityOk, must, pdfText, xlsxSheets } from "./banka-210-ortak.mjs";
 import { trialBalances } from "./banka-210-hesap-ortak.mjs";
@@ -56,7 +57,8 @@ async function program(now, prefix) {
     api,
     buy: async (tag, date, net) => (await must(`alış ${tag} ${date}`, api.post(amp(INV, qOf(tag)), { kind: "purchase", scenario: "expense_purchase", accountId: ids[`T${tag}`], issueDate: date, number: `${prefix}-${tag}-${(n += 1)}`, lines: [{ name: "Kırtasiye", qty: 1, unitPrice: net, vatRate: 20, expenseCode: "office" }], payment: { rest: "open" } }))).id,
     sell: async (tag, date, net) => (await must(`satış ${tag} ${date}`, api.post(amp(INV, qOf(tag)), { scenario: "service_sale", accountId: ids[`M${tag}`], issueDate: date, lines: [{ name: "Danışmanlık", qty: 1, unitPrice: net, vatRate: 20 }], payment: { rest: "open" } }))).id,
-    cancel: async (tag, id) => must(`İptal Et ${tag}`, api.post(amp(`${INV}/${id}/cancel`, qOf(tag)), { reason: "Hatalı fatura", force: true })),
+    // S-MMI-1 = A (2.5.5): azalış Düzenle ile (iptal belgenin ayını artık değiştirmez).
+    cancel: async (tag, id) => must(`Düzenle (KDV'siz) ${tag}`, kdvKaldir(api, id, url => amp(url, qOf(tag)))),
     offset: async (tag, month) => {
       const o = (await must(`mahsup ${tag} ${month}`, api.post(amp(`${TAX}/vat-offset`, qOf(tag)), { month }))).offset;
       return [o.carryInMinor, o.payableMinor, o.carryOutMinor];

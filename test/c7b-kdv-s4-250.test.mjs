@@ -10,6 +10,7 @@
 // NASIL BOZARIM: taşımayı kaldırmak (Ekim İ 60, 191 −40 kalır); azaltan farkı da "Güncel Değil" saymak; artıran farkı da taşımak ((d) Ekim İ 90); birikimi her ay yeniden toplamak
 //   ((b) çift sayım: İ −240); geçmiş ayın saklı mahsubuna yazmak (Eylül fişi değişir).
 import assert from "node:assert/strict";
+import { kdvKaldir } from "./fixtures/kdv-azalt-255.mjs";
 import { after, before, describe, it } from "node:test";
 import { integrityOk, must } from "./banka-210-ortak.mjs";
 import { BANK, bootBank, trialBalances } from "./banka-210-hesap-ortak.mjs";
@@ -31,7 +32,8 @@ async function setup() {
 }
 const preview = async (api, month) => (await must(`ön izleme ${month}`, api.get(`${TAX}/vat-offset?month=${month}`))).preview;
 const offsets = async api => (await must("liste", api.get(`${TAX}/vat-offset`))).offsets;
-const cancel = (api, id) => must("İptal Et", api.post(`/api/workspace/invoices/${id}/cancel`, { reason: "Hatalı fatura", payments: "drop", refund: "none" }));
+// S-MMI-1 = A (2.5.5): azalış Düzenle ile (iptal belgenin ayını artık değiştirmez).
+const cancel = (api, id) => must("Düzenle (KDV'siz)", kdvKaldir(api, id));
 
 describe("Ç7b S4 = A — mahsuptan sonra girilen, indirilecek KDV'yi azaltan kayıt girildiği ayın mahsubunda", () => {
   let ctx;
