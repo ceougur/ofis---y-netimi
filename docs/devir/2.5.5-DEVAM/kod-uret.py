@@ -8,9 +8,9 @@ YOL = """## Yol
 EKRANLI = "Ekranı kullanıcı gibi baştan sona kullan, ekran görüntüsüne BAK (masaüstü ve telefon genişliği; ders 57)."
 SUNUCULU = "Yanıtları gerçek programda (API) kullanıcı sırasıyla yürüt: her adımda yanıt kodu + gövde + veri tabanındaki sayı (ders 3); Mutabakat Testi yeşil."
 P = {
-    "kucuk-e": dict(taban=TABAN, son=EKRANLI, dk=120,
+    "kucuk-e": dict(taban=TABAN, dal="t255-kucuk", son=EKRANLI, dk=120,
         ne="ekran küçükleri, WhatsApp / hatırlatma cümleleri ve şirket yetkisi (E1–E5, E7–E19, W1–W4)",
-        ek="Para sayısı değişmez. İlk iş E12: tek yetkili olduğu şirket kapatılmış kullanıcı başka şirkete düşmez, 'yetkiniz yok' görür. İş emrinin 13. bölümündeki paket yaması sen başlamadan ana oturumca uygulanmıştır (tabanda); derlenmiş pakete dokunma."),
+        ek="Para sayısı değişmez. İlk iş E12: tek yetkili olduğu şirket kapatılmış kullanıcı başka şirkete düşmez, 'yetkiniz yok' görür. İş emrinin 13. bölümündeki paket yaması ana oturumca uygulanmıştır: başladığın `t255-kucuk` = `t255-taban` + yalnız o yama; derlenmiş pakete dokunma."),
     "gunluk": dict(taban=TABAN, son=SUNUCULU + " " + EKRANLI, dk=180,
         ne="günlük iş incelemesinin on bulgusu (G1–G10): faturadan POS ile tahsilat, aynı faturayı iki kişinin düzenlemesi, silinen alışın fiyatı, izleyen vade, çekin yazısı, iade açıklaması, banka özeti, açılıştan önceki tarih, beş küçük düzeltme, taksitli faturanın kartı",
         ek="Bu dosyalara ilk dalgada senden başkası girmez; `fatura-1` senin birleşmeni bekler. G4'ün hesabı saf işlevde ve rastgele dizi testiyle yazılır; öbürlerinde en küçük değişiklik. SIRA kesindir: her iş ayrı commit, bitince kendi yedek dalına; süre yetmezse son sıradakiler kalır, ilk işler yarım bırakılmaz."),
@@ -39,7 +39,7 @@ def yaz(ad, s):
     open(f"{B}/kod-{ad}-istem.txt", "w", encoding="utf-8").write(s.strip() + "\n")
 
 for ad, p in P.items():
-    yaz(ad, "\n\n".join([BASLIK.format(ad=ad, ne=p["ne"], ek=p["ek"]), hazirlik(ad, p["taban"], p.get("oku", ())), YOL.format(son=p["son"]), kurallar(ad, p["taban"], p["dk"]), RAPOR]))
+    yaz(ad, "\n\n".join([BASLIK.format(ad=ad, ne=p["ne"], ek=p["ek"]), hazirlik(ad, p.get("dal", p["taban"]), p.get("oku", ())), YOL.format(son=p["son"]), kurallar(ad, p["taban"], p["dk"]), RAPOR]))
 
 SITE = "/home/user/destekofis"
 yaz("kucuk-o", f"""Sen DestekOfis 2.5.5'in ilk kod dalgasında `kucuk-o` paketini YAZAN ajansın: Operatör Merkezi'nin iki küçük maddesi (O1, O2). Kod AYRI depoda (site). İşin tamamı iş emrinde; kararlar yeniden tartışılmaz, yeni özellik eklenmez.
