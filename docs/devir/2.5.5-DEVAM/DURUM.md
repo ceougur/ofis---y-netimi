@@ -1,21 +1,30 @@
-# 2.5.5 — KALDIĞIM YER (ana oturum; 15:58 UTC 24.12.2026; her iş sınırında yenilenir, eskisi silinir)
+# 2.5.5 — KALDIĞIM YER (ana oturum; 16:14 UTC 24.12.2026; her iş sınırında yenilenir, eskisi silinir)
 
-Önce: `docs/devir/2.5.5-IS-LISTESI.md` A tablosu, C'nin ilk maddesi (S-255-32) ve en alttaki D kayıtları (BM-255-ISLEYIS-1, BM-255-UZAKTA-2, BM-255-KILIT-KESINTI). Son aday kapısının sırası: `SON-ADAY.md`.
+Önce: `docs/devir/2.5.5-IS-LISTESI.md` A tablosu ve en alttaki D kayıtları (BM-255-SORU-YANIT-9, BM-255-PARA-2-3, BM-255-DAVALIK-BIRLESIM). Son aday kapısının sırası: `SON-ADAY.md`.
 
 ## Kullanıcıdan beklenen
-- S-255-32 (FREN SORUSU, beklenir): davalık müşteride yanlış Mutabakat uyarısı düzeltilsin mi (öneri: evet). Aday hazır: dal claude/ajan-255-o5-ana, b681b83bf; ağaç /root/destek-ortam/ana-yk/o5-255; BİRLEŞMEDİ.
+- Karar sorusu YOK (S-255-32 = A uygulandı).
 - İki yayın metnini GitHub'da yapıştırması (görev #130; ayrıntı özel notta).
-- Kullanıcı 15:23–17:30 UTC arası uzakta; dönünce DÖNÜŞ LİSTESİ yazılır.
 
-## Süren
-- Tam test 38926025f = `t255-birlesim-5` (özet: ana-yk/para254-tmp/kapi/255-birlesim-5/). p00 ve p01 bitti: 4.214 / 4.217, üç kırmızının üçü de bilerek değişen davranışın eski beklentisiydi, düzeltildi. p02 ve p03 sürüyor, kırmızı yok.
-- Ajanlar: `dk-son-3` a34a2d33cee999732 (bulguları O1–O5; O1, O2, O4 düzeltildi, O3 bilinen sınır, O5 = S-255-32) · `dk-son-4` a6331fdcd2886bf4a (KDV payı ve süzgeç düzeltmeleri) · `fatura-2` a971564e99c374cc0 (kodu birleşti, raporu sürüyor) · ayrı güvenlik işinin kodu ab35b21e9f8c55e98 (ÖZEL: iletisi depoya yazılmaz).
-- Ağaçlar (/root/destek-ortam/ana-yk): `gunluk-255` = 59d5c7281 = `t255-birlesim-6` · `para-dar-255` = 25a09cc5f (BİRLEŞİM UCU, dal claude/ajan-255-birlesim-ana) · `zemin-255` = 8c546b680 (kılavuz 2.5.5 + iki görüntü, dal claude/ajan-255-kilavuz-ana) · `o5-255` = b681b83bf (aday) · `rest-dene` = ace3aad17 (2.5.4) · `eski-d3` = 457dc9ebf (eski kod).
+## Süren (kapsayıcı değişirse: yedek dalının ucundan, temiz bağlamlı yeni ajanla; görev metni bu klasörde)
+| İş | Nerede | Ne beklenir | Bitince |
+|---|---|---|---|
+| `para-2` (ikinci yıl devri), `para-3` (taksit kartının Kalan'ı) | İş akışı wf_56f3f9bc-d0f (görev wmj6ols7i); dallar claude/ajan-255-para-2, -para-3; taban `t255-birlesim-6` | kod en geç ~19:00 UTC; sonra gözler kendiliğinden (`dk-para2`, `dk-para3-hesap`, `dk-para3-ekran`) | kabulüm + birleşim |
+| `dk-o5-a`, `dk-o5-b` (S-255-32'nin iki gözü) | İş akışı wf_dd2910ec-187 (görev wh6jcl92h) | ~60–90 dk | bulgu yoksa konu kapanır; YÜKSEK / ORTA çıkarsa yeni tur YOK, kullanıcıya sorulur |
+| `kb-2`, `mb-2` (kâhinlerin son bakımı) | ajan ade9d1c75a523623a, a824d6fc658cc20e5; dallar claude/ajan-255-kb-2, -mb-2 | ~60–90 dk | kb-1 + kb-2 ve mb-1 + mb-2 için ana oturumun koşuları bir kez |
+| `dk-son-3` | a34a2d33cee999732 | son raporu (O1–O5 kapandı) | iletisi kaydedilir |
+| `dk-son-4` (KDV payı, süzgeç düzeltmeleri) | a6331fdcd2886bf4a | raporu | bulgular tek turda |
+| `fatura-2` | a971564e99c374cc0 (kodu birleşti) | son raporu ve dar listesi | belge / kanıt commit'leri birleşir |
+| Ayrı güvenlik işinin kodu | ab35b21e9f8c55e98 (ÖZEL; iletisi depoya yazılmaz) | kod raporu ve dağıtım dosyası | ana oturum denetler; canlıya yalnız o gün onayla |
+| Arka plan koşularım | kılavuz metin denetimi `ek-tmp/kil-metin2.txt` · davalık üreteci `ek-tmp/o5u-3.txt` · küçük işlerin iki ekran kabulü `255-dalga1/kucuk/son-ekran.txt`, `son-ekran2.txt` | yeşil | kırmızının nedeni okunur |
+
+- İleti saklama: iş akışındaki ajanlar `python3 -I /root/destek-ortam/ana-yedek/yedek-ana/255-ara1/akis.py kaydet` (durum: `hal`); ötekiler `python3 -I <not defteri>/ana-yanit.py` (yedeği `255-ara1/oturum-arac/`); sonra belge-commit.
+- Ağaçlar (/root/destek-ortam/ana-yk): `para-dar-255` = 746ef549d = `t255-birlesim-7` (BİRLEŞİM UCU, dal claude/ajan-255-birlesim-ana) · `gunluk-255` = `t255-birlesim-6` · `zemin-255` = 44fc47cdc (kılavuz, sürüm 2.5.5, sürüm belgesi; dal claude/ajan-255-kilavuz-ana) · `rest-dene` = ace3aad17 (2.5.4) · `mb-255` = ff0b53021. Hepsi temiz ve yedek dalında.
 
 ## Sırayla
-1. Tam test bitince kırmızıların NEDENİ okunur; açıklanmışsa `para-2` ve `para-3` ajanları birlikte (kod-para-2-istem.txt, kod-para-3-istem.txt; taban `t255-birlesim-6`; `ana-yanit.py`nin AD sözlüğüne eklenir).
-2. S-255-32'nin yanıtı: A → o5-255 birleşir (komşu testleri `ek-tmp/o5-k1.txt`, üreteç `ek-tmp/o5u-3.txt`), bir tam test (para-2 / para-3 ile birlikte), bağımsız göz. B → BİLİNEN SINIR.
-3. `dk-son-3`, `dk-son-4`, `fatura-2` bitince iletileri kaydedilir; bulgular TOPLU, tek turda, ana oturumda.
-4. Kâhin bakımı 2 (`kahin-2-girdi.md` §C para-2 / para-3 birleşince) · hız ölçümleri (boş makine) · kb-1 / mb-1 koşuları.
-5. Güvenlik işi: ajan bitince ana oturumun denetimi; canlıya yalnız o gün kullanıcı onayıyla.
-6. SON-ADAY.md.
+1. `para-2` / `para-3` yazılınca (rapor taslağında 'ANA YANIT HAZIR'): gizli kabul, eski kod kırmızısı, ekranlara bakış, İŞLEYİŞ SÜZGECİ satırları → `t255-birlesim-7`nin üstüne birleşim → gözlerin bulguları tek turda → etiket `t255-birlesim-8`.
+2. BİR tam test (S-255-32, `para-2`, `para-3` birlikte): `ONCELIK=3 bash /root/destek-ortam/ana-yedek/yedek-ana/254-kapi/tam-kapi.sh <commit> <etiket> tam`. Son tam test 38926025f: 9.124 / 9.127 (üç eski beklenti düzeltildi).
+3. Kâhin ↔ program (`test:kahin-cari`, `test:kahin-defter`, muhasebe sürücüsü iki saat diliminde; sürücü dalı claude/ajan-255-zemin-2-ana 1e19dc5dd birleşir), yapım aşaması listesi BOŞ.
+4. Hız ölçümleri (boş makine; liste SON-ADAY.md §2).
+5. Kılavuz dalı birleşir (taksit kartı cümleleri `para-3`ten sonra), PDF yeniden üretilir.
+6. SON-ADAY.md §4'ten sonrası.
