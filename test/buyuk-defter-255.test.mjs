@@ -44,6 +44,11 @@ async function mizanlaAyni(api, aralik, label) {
   const rows = await mizanSatirlari(api, aralik);
   assert.ok(rows.length > 5, "ön koşul: mizan dolu");
   for (const row of rows) {
+    // Devri de hareketi de olmayan hesap (kapanmış 191 …) Mizan'da sıfır satırıdır; Büyük Defter'de satır yok (ipucu çıkar).
+    if ([row[2], row[3], row[4]].every(cell => sayi(cell) === 0)) {
+      assert.deepEqual((await must(row[0], api.get(raporUrl("buyuk-defter", { ...aralik, glAccount: row[0] })))).rows, [], row[0]);
+      continue;
+    }
     const d = await defter(api, row[0], aralik);
     assert.deepEqual(ozetle(d), { devreden: sayi(row[2]) + 0, borc: sayi(row[3]), alacak: sayi(row[4]), son: isaretli(row[5], row[6]) + 0 }, `${label}: ${row[0]} Büyük Defter ≠ Mizan`);
   }
@@ -257,16 +262,17 @@ describe("2.5.5 Büyük Defter — yazarak (aynı ad, aynı gün, sil / geri yü
     await must("çek tahsili", api.post(`/api/workspace/cheques/${cek.id}/actions`, { action: "collect", date: "2026-11-21", method: "cash" }));
     const bag = async (hesap, islemler, client = api, query = {}) => {
       const ham = await must(`bağ ${hesap}`, client.get(raporUrl("buyuk-defter", { ...YIL, glAccount: hesap, ...query })));
+      assert.ok(ham.rows.length, `satır yok: ${hesap}`);
       assert.equal(ham.rowLinks.length, ham.rows.length);
       assert.equal(ham.rowLinks[0], null, "Devreden satırında düğme yok");
       const at = ham.rows.findIndex(row => row[1] !== "Devreden" && islemler(row));
       assert.ok(at > 0, `satır bulunamadı (${hesap}): ${JSON.stringify(ham.rows.map(row => row.slice(0, 4))).slice(0, 900)}`);
       return ham.rowLinks[at];
     };
-    assert.deepEqual(await bag("120", row => row[0] === "05.03.2026"), { tur: "fatura", id: side.ids.satis });
+    assert.deepEqual(await bag("120", row => row[0] === "05.03.2026", api, { account: side.ids.deniz }), { tur: "fatura", id: side.ids.satis });
     assert.deepEqual(await bag("100", row => row[0] === "06.11.2026"), { tur: "taksit", id: plan.id });
     assert.deepEqual(await bag("127", row => row[4] === "Carisiz Kart"), { tur: "taksit", id: carisiz.id });
-    assert.deepEqual(await bag("120", row => row[2].includes("Kaynak Borcu")), { tur: "cari", id: side.ids.deniz });
+    assert.deepEqual(await bag("120", row => row[2].includes("Kaynak Borcu"), api, { account: side.ids.deniz }), { tur: "cari", id: side.ids.deniz });
     assert.deepEqual(await bag("101", row => row[0] === "21.11.2026"), { tur: "cek", id: cek.id });
     assert.deepEqual(await bag("101", row => row[0] === "08.11.2026"), { tur: "cari", id: side.ids.deniz }, "çekin alış satırı carinin satırıdır");
     const olay = side.store.get("SELECT id FROM fin_events WHERE type = 'interest_out'").id;
@@ -284,8 +290,8 @@ describe("2.5.5 Büyük Defter — yazarak (aynı ad, aynı gün, sil / geri yü
     const dar = await createUser(side.server, api.client, { username: "bankasiz", role: (rol.role || rol).id });
     const darApi = { get: async url => { const r = await dar.get(url); return { status: r.status, data: r.data?.data ?? r.data }; } };
     assert.equal(await bag("780", row => row[0] === "15.05.2026", darApi), null, "403 verecek düğme çıkmaz");
-    assert.equal(await bag("120", row => row[2].includes("Kaynak Borcu"), darApi), null);
-    assert.deepEqual(await bag("120", row => row[0] === "05.03.2026", darApi), { tur: "fatura", id: side.ids.satis });
+    assert.equal(await bag("120", row => row[2].includes("Kaynak Borcu"), darApi, { account: side.ids.deniz }), null);
+    assert.deepEqual(await bag("120", row => row[0] === "05.03.2026", darApi, { account: side.ids.deniz }), { tur: "fatura", id: side.ids.satis });
 
     // Sorgu sayısı: ön izlemede kaynak tablosu başına bir sorgu (satır başına değil).
     const asil = side.store.all;
@@ -295,7 +301,7 @@ describe("2.5.5 Büyük Defter — yazarak (aynı ad, aynı gün, sil / geri yü
       return asil.call(side.store, sql, ...args);
     };
     try {
-      await bag("120", () => true);
+      await bag("120", () => true, api, { account: side.ids.deniz });
     } finally {
       side.store.all = asil;
     }
@@ -322,7 +328,7 @@ describe("2.5.5 Büyük Defter — yazarak (aynı ad, aynı gün, sil / geri yü
     };
     await geri(row => row.ref === entry);
     assert.deepEqual(await oku(), [2, 350]);
-    const fatura = await kes(api, "1.000'lik", { scenario: "service_sale", accountId: cari, issueDate: "2026-12-06", pricesIncludeVat: true, lines: [{ name: "Hizmet", qty: 1, unitPrice: 1000, vatRate: 20 }] });
+    const fatura = await kes(api, "1.000'lik", { scenario: "service_sale", accountId: cari, issueDate: "2026-12-22", pricesIncludeVat: true, lines: [{ name: "Hizmet", qty: 1, unitPrice: 1000, vatRate: 20 }] });
     assert.deepEqual(await oku(), [3, 1350]);
     await must("fatura sil", api.del(`/api/workspace/invoices/${fatura.id}`));
     assert.deepEqual(await oku(), [2, 350]);

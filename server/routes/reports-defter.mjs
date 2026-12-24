@@ -140,7 +140,9 @@ export function defterReports(ctx) {
 
 /** Yevmiye Defteri'nin Hesap süzgeci: hesabı (ana ya da alt) taşıyan maddeler, bütün satırlarıyla ve aynı sırayla. Boş süzgeçte maddeler aynen. */
 export function yevmiyeSuz(entries, hesap) {
-  return entries;
+  if (!hesap) return entries;
+  const hesapta = hesapEslesir(gecerliHesap(hesap));
+  return entries.filter(entry => entry.lines.some(hesapta));
 }
 
 /** Hesap hücresinin bağlamı (alt hesap adları vb.); rapor başına bir kez kurulur. banka: kullanıcının Banka Raporları yetkisi (yoksa banka / POS adı yazılmaz — 2.4.3 C14). */
