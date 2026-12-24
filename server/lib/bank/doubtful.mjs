@@ -617,7 +617,8 @@ export function doubtfulProblems(store, { parties = null } = {}) {
   const where = list ? "d.account_id IN (SELECT value FROM json_each(?))" : "1";
   const args = list ? [list] : [];
   const out = [];
-  const fail = (key, sample) => out.push({ key, sample });
+  // extra: Mutabakat Testi'nin yazısı için cari (party) ve kalanı aşan satır (line); kapının ret iletisi yalnız `figure`a bakar (lib/integrity.mjs).
+  const fail = (key, sample, extra = {}) => out.push({ key, sample, ...extra });
   const header = (id, type) => (id ? store.get("SELECT id, type, status, src_table AS srcTable, src_id AS srcId, party_id AS partyId, date, try_minor AS tryMinor FROM fin_events WHERE id = ?", id) : null);
   const control = controlOf(store);
   let provisionDays = null;
@@ -658,23 +659,23 @@ export function doubtfulProblems(store, { parties = null } = {}) {
        WHERE +e.source = 'doubtful'${list ? " AND e.account_id IN (SELECT value FROM json_each(?))" : ""}`,
       ...args,
     )) {
-      if (!row.did || row.status === "cancelled") fail(`${row.id}:record`, `Değersiz Alacak satırı ${row.id}: kaydı yok ya da iptal edilmiş`);
-      else if (row.recordParty !== row.party) fail(`${row.id}:party`, `Değersiz Alacak satırı ${row.id}: kaydın carisi başka`);
-      else if (row.date < row.recordDate) fail(`${row.id}:date`, `Değersiz Alacak satırı ${row.id}: tarihi kaydın tarihinden önce`);
-      if (row.kind !== "credit") fail(`${row.id}:kind`, `Değersiz Alacak satırı ${row.id}: alacak satırı değil (${row.kind})`);
+      if (!row.did || row.status === "cancelled") fail(`${row.id}:record`, `Değersiz Alacak satırı ${row.id}: kaydı yok ya da iptal edilmiş`, { party: row.party });
+      else if (row.recordParty !== row.party) fail(`${row.id}:party`, `Değersiz Alacak satırı ${row.id}: kaydın carisi başka`, { party: row.party });
+      else if (row.date < row.recordDate) fail(`${row.id}:date`, `Değersiz Alacak satırı ${row.id}: tarihi kaydın tarihinden önce`, { party: row.party });
+      if (row.kind !== "credit") fail(`${row.id}:kind`, `Değersiz Alacak satırı ${row.id}: alacak satırı değil (${row.kind})`, { party: row.party });
       const head = store.get("SELECT status, date, try_minor AS tryMinor FROM fin_events WHERE type = 'doubtful_writeoff' AND src_table = 'account_entries' AND src_id = ? ORDER BY CASE status WHEN 'active' THEN 0 ELSE 1 END LIMIT 1", row.id);
-      if (!head || head.status !== "active" || head.date !== row.date || Number(head.tryMinor) !== Number(row.minor)) fail(`${row.id}:event`, `Değersiz Alacak satırı ${row.id}: başlığı yok, etkin değil ya da uyuşmuyor`);
+      if (!head || head.status !== "active" || head.date !== row.date || Number(head.tryMinor) !== Number(row.minor)) fail(`${row.id}:event`, `Değersiz Alacak satırı ${row.id}: başlığı yok, etkin değil ya da uyuşmuyor`, { party: row.party });
     }
   }
   // Kaydı olmayan (ya da kaydı kendisini göstermeyen) etkin şüpheli başlıkları.
   for (const row of store.all(
-    `SELECT e.id, e.no, e.type, e.src_table AS srcTable, e.src_id AS srcId FROM fin_events e
+    `SELECT e.id, e.no, e.type, e.party_id AS party, e.src_table AS srcTable, e.src_id AS srcId FROM fin_events e
      WHERE e.type IN ('doubtful_take', 'doubtful_release', 'doubtful_provision', 'doubtful_writeoff') AND +e.status = 'active'${list ? " AND e.party_id IN (SELECT value FROM json_each(?))" : ""}
        AND NOT EXISTS (SELECT 1 FROM doubtful_receivables d WHERE d.id = e.src_id AND d.status <> 'cancelled' AND ((e.type = 'doubtful_take' AND d.event_id = e.id) OR (e.type = 'doubtful_release' AND d.close_event_id = e.id)))
        AND NOT EXISTS (SELECT 1 FROM doubtful_provisions p WHERE e.type = 'doubtful_provision' AND p.id = e.src_id AND p.status = 'active' AND p.event_id = e.id)
        AND NOT EXISTS (SELECT 1 FROM account_entries x WHERE e.type = 'doubtful_writeoff' AND x.id = e.src_id AND x.source = 'doubtful')`,
     ...args,
-  )) fail(`${row.id}:orphan`, `${row.no}: şüpheli alacak başlığının (${row.type}) kaydı yok ya da kayıt başka başlığı gösteriyor`);
+  )) fail(`${row.id}:orphan`, `${row.no}: şüpheli alacak başlığının (${row.type}) kaydı yok ya da kayıt başka başlığı gösteriyor`, { party: row.party });
   // Türetilmiş durum (yargıç 2.3.0 #2, #3, #8; 15.10.2026): kayıt bazında karşılık ≤ kalan (K5/K6) ve kapanan kayıtta karşılık 0; Değersiz Alacak
   // satırı kaydın kalanı içinde (K7 sonradan da: değersiz satırından önceye düşen geriye tarihli tahsilat satırı kayıt dışına taşırırdı — A 120 /
   // B 659, 120 eksi); Şüpheliden Çıkar başlığının tutarı yevmiyedeki çıkarılan tutar (çıkarma gününden önceye düşen tahsilat kalanı değiştirirdi).
@@ -693,7 +694,11 @@ export function doubtfulProblems(store, { parties = null } = {}) {
     }
   }
   for (const [key, hit] of derived.allocations) {
-    if ((hit.outsideMinor || 0) > 0) fail(`${key}:outside`, `Değersiz Alacak satırı ${key.replace(/^account:/, "")}: kaydın kalanını ${tl(hit.outsideMinor)} aşıyor (değersiz satırından önceye düşen tahsilat kalanı küçülttü); tahsilatı değersiz satırından sonraki tarihe yazın ya da önce değersiz satırını silin`);
+    if (!((hit.outsideMinor || 0) > 0)) continue;
+    const id = key.replace(/^account:/, "");
+    const row = store.get("SELECT account_id AS party, date, CAST(ROUND(amount * 100) AS INTEGER) AS minor FROM account_entries WHERE id = ?", id);
+    fail(`${key}:outside`, `Değersiz Alacak satırı ${id}: kaydın kalanını ${tl(hit.outsideMinor)} aşıyor (değersiz satırından önceye düşen tahsilat kalanı küçülttü); tahsilatı değersiz satırından sonraki tarihe yazın ya da önce değersiz satırını silin`,
+      row ? { line: { kind: "writeoff-limit", party: row.party, date: row.date, minor: row.minor, roomMinor: Math.max(0, row.minor - hit.outsideMinor) } } : {});
   }
   // 2.5.1 M2 — S270 değişmezi (yazım sırasını okuyan iki koşul; writeOffInvariantProblems'in notu).
   for (const item of writeOffInvariantProblems(store, { parties })) out.push(item);

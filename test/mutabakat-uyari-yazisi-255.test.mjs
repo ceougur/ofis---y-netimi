@@ -76,6 +76,34 @@ describe("2.5.5 — Mutabakat Testi hatayı ve çıkış yolunu yazar", () => {
     assert.equal((await denetim("doubtful:records")).ok, true, "satır yerine kondu");
   });
 
+  // Tahsilat yokken satır kaydın tutarını aşıyor: iki denetim aynı satırı söyler, yazı bir kez; "(S270)" gibi iç kod yok. Yazılan yol (satırı sil) gerçekten kapatır.
+  it("satır kaydın tutarını aşıyorsa da carinin adı ve çalışan yol yazılır, iç kod yazılmaz", async () => {
+    const C = await cari("Mehmet Öz (Şube)", 1000);
+    const did = await supheli(C, 500);
+    s.gun("2026-10-25");
+    await must("değersiz", api.post(`${W}/accounts/${C}/doubtful/${did}/write-off`, { amount: "50", date: "2026-10-25" }));
+    const { id } = side.db.prepare("SELECT id FROM account_entries WHERE account_id = ? AND source = 'doubtful'").get(C);
+    await boz([["account_entries", "amount", 600, id], ["fin_events", "try_minor", 60000, baslik("doubtful_writeoff", id)]]);
+    const { ok, hint } = await denetim("doubtful:records");
+    assert.deepEqual([ok, hint], [false, `Mehmet Öz (Şube): 25.10.2026 tarihli 600,00 TL Değersiz Alacak satırı, o gün kayıtta kalan şüpheli tutarı (500,00 TL) aşıyor. Ne yapmalı: önce bu satırı silin (cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi). ${BOL} Şüpheli tutar kalırsa Değersiz Alacak'ı yeniden yazın.`]);
+    await must("satırı sil", api.del(`${W}/accounts/${C}/doubtful/${did}/write-offs/${id}`));
+    assert.equal((await denetim("doubtful:records")).ok, true, "yazılan yol farkı kapattı");
+  });
+
+  it("satırı kaybolmuş başlık: carinin adı yazılır, iç kod yazılmaz", async () => {
+    const C = await cari("Can Ak", 500);
+    const did = await supheli(C, 500);
+    await must("değersiz", api.post(`${W}/accounts/${C}/doubtful/${did}/write-off`, { amount: "50", date: "2026-10-25" }));
+    const satirim = side.db.prepare("SELECT * FROM account_entries WHERE account_id = ? AND source = 'doubtful'").get(C);
+    const { no } = side.db.prepare("SELECT no FROM fin_events WHERE id = ?").get(baslik("doubtful_writeoff", satirim.id));
+    side.db.prepare("DELETE FROM account_entries WHERE id = ?").run(satirim.id);
+    const { ok, hint } = await denetim("doubtful:records");
+    const kolonlar = Object.keys(satirim);
+    side.db.prepare(`INSERT INTO account_entries (${kolonlar.join(",")}) VALUES (${kolonlar.map(() => "?").join(",")})`).run(...Object.values(satirim));
+    assert.deepEqual([ok, hint], [false, `Can Ak: ${no}: şüpheli alacak başlığının kaydı yok ya da kayıt başka başlığı gösteriyor. Ne yapmalı: cari kartındaki Şüpheli Alacak kaydını açıp düzeltin.`]);
+    assert.equal((await denetim("doubtful:records")).ok, true, "satır yerine kondu");
+  });
+
   it("başka bozukluk: iç kimlik yazılmaz, carinin adı yazılır", async () => {
     const C = await cari("Berk Kaya", 400);
     const did = await supheli(C, 400);
@@ -97,6 +125,23 @@ describe("2.5.5 — Mutabakat Testi hatayı ve çıkış yolunu yazar", () => {
     const { ok, hint } = await denetim("doubtful:balance");
     assert.equal(ok, false);
     assert.equal(hint, `Cem Demir: borcu 300,00 TL, açık şüpheli tutarı 500,00 TL. Ne yapmalı: ${BOL} Tahsilat, şüpheliye alma gününden önceki bir tarihle yazılmışsa tarihini düzeltin.`);
+    await geri();
+  });
+
+  it("dört carinin borcu açık şüpheli tutarın altındaysa üçü yazılır, kalanı sayısıyla", async () => {
+    const satirlar = [];
+    for (const ad of ["Eksi Bir", "Eksi İki", "Eksi Üç", "Eksi Dört"]) {
+      const C = await cari(ad, 700);
+      await supheli(C, 500);
+      await hareket(C, "in", "2026-10-25", 400);
+      const { id } = side.db.prepare("SELECT id FROM account_entries WHERE account_id = ? AND kind = 'in'").get(C);
+      const olay = side.db.prepare("SELECT id FROM fin_events WHERE src_id = ? AND status = 'active'").get(id);
+      satirlar.push(["account_entries", "date", "2026-10-05", id], ...(olay ? [["fin_events", "date", "2026-10-05", olay.id]] : []));
+    }
+    const geri = await boz(satirlar);
+    const { count, hint } = await denetim("doubtful:balance");
+    assert.equal(count, 4);
+    assert.match(hint, /^(?:Eksi (?:Bir|İki|Üç|Dört): borcu 300,00 TL, açık şüpheli tutarı 500,00 TL(?:; )?){3} \(ve 1 cari daha\)\. Ne yapmalı: /);
     await geri();
   });
 
