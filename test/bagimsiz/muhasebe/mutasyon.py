@@ -810,7 +810,7 @@ MUTANTLAR = [
      [('                    azalt[(mm.id, ii)] = azalt.get((mm.id, ii), 0) + s["a"]\n                    break', "                    pass\n                    break")]),
     ("B132e İ15-1 S-PG-1: Gider Türü yok sayılır — hep 770.90", [('                gh = GIDER_ODEMESI_HESAP.get(v.get("gider_adi"), SINIFLANDIRILMAMIS_GIDER)', "                gh = SINIFLANDIRILMAMIS_GIDER")]),
     ("B132f İ15-1 S-PG-1: Reklam / Nakliye 760 değil 770", [('+ [(a, "760") for a in ("Reklam ve Pazarlama"', '+ [(a, "770") for a in ("Reklam ve Pazarlama"')]),
-    ("B132g İ15-1 G2: A'ya tahsilat kaynaklı alınan avans da girer", [('return sum(r["n"] for r in x["tahsis"] if not r.get("alinan"))', 'return sum(r["n"] for r in x["tahsis"])')]),
+    ("B132g İ15-1 G2: A'ya tahsilat kaynaklı alınan avans da girer", [('return min(P, Model._gider_olcu(d, c, tarih, kid)[0])', 'return min(P, sum(Model._gider_olcu(d, c, tarih, kid)))')]),
     ("B133 İ15-1 G9: Müşteri türlü caride işaret RET değil", [('        if self.tanim["cariler"][c]["tur"] == "musteri":\n            raise Red("GIDER_ODEMESI_MUSTERI"', '        if False:\n            raise Red("GIDER_ODEMESI_MUSTERI"')]),
     ("B133b İ15-1 S-PG-4: çek / senetle ödemede işaret RET değil", [('        if v.get("yol") in ("cek", "senet", "ciro"):\n            raise Red("GIDER_ODEMESI_EVRAK"', '        if False:\n            raise Red("GIDER_ODEMESI_EVRAK"')]),
     ("B133c İ15-1 G9: bağlı ödemede işaret RET değil", [('        if v.get("fatura") or v.get("taksit_karti") or v.get("fatura_odemesi"):\n            raise Red("GIDER_ODEMESI_BAGLI"',
@@ -1069,12 +1069,21 @@ MUTANTLAR = [
     ("B25F3 iade borcu alınan para sayılır", [('self.yeni_iade[r["a"]["id"]] += min(m, r["n"])', 'self.yeni_iade[r["a"]["id"]] += 0')]),
     ("B25F4 sonradan işarette yalnız kalan gider olur", [('return x["kalan"] + sum(r["n"] for r in x["tahsis"] if r.get("alinan") and r["a"]["tarih"] <= k.tarih)', 'return x["kalan"]')]),
     ("B25F5 ödemeden sonra alınan para da gider olur", [('if r.get("alinan") and r["a"]["tarih"] <= k.tarih)', 'if r.get("alinan"))')]),
-    ("B25F6 başka ödemenin kapattığı borç geri açılır", [('r["b"]["tur"] not in ("odeme", "devir_net")', 'r["b"]["tur"] not in ("devir_net",)')]),
+    ("B25F6 başka ödemenin kapattığı borç geri açılır", [('["tur"] not in PARA_TURLERI + ("devir_net",) and r["t"]', '["tur"] not in ("devir_net",) and r["t"]')]),
     ("B25F7 aynı günün netleşmesi de geri alınır", [('and r["t"] < self.simdi\n', 'and r["t"] <= self.simdi\n')]),
     ("B25F8 kilitli netleşme geri alınır", [('                        and not (L is not None and r["t"] <= L < self.simdi)):', '                        ):')]),
     ("B25F9 devir satırındaki alınan para borç sayılır", [('alinan += o["kalan"] - q.borc_acik(o)', 'alinan += 0')]),
     ("B25F10 cari değişince A eski caridekiyle kalır", [('k.v["gider_A"] = self._gider_A(d, yeni["cari"], dg.get("tarih", k.tarih), yeni["tutar"], k.id)', 'pass')]),
     ("B25F11 iade borcu ikinci kez kapanır", [('if r["b"].get("gider") and not r.get("alinan")))', 'if False))')]),
+    # ---- bakım 26 (README İ26-1 … İ26-6)
+    ("B26A ölçü kapanmış çifti yeniden açar", [('        borc = sum(q.borc_acik(o) for o in A)\n', '        borc = sum(q.borc_acik(o) for o in A) + sum(r["n"] for o in q.ogeler if o["taraf"] == "a" and o["tur"] != "tahsilat" for r in o["tahsis"] if r["rev"] and r["b"]["tur"] not in PARA_TURLERI)\n')]),
+    ("B26A2 sonradan işaretleme kapanmış çifti yeniden açar", [('            x["bekle"] = False\n            self._gider_dagit(x, True)\n', '            x["bekle"] = False\n            self._gider_dagit(x)\n            self._s95(x)\n            self._gider_dagit(x, True)\n')]),
+    ("B26B iadenin tamamı borç sayılır", [('        borc = sum(q.borc_acik(o) for o in A)\n', '        borc = sum(q.borc_acik(o) for o in A) + sum(r["n"] for o in q.ogeler if o["tur"] == "iade" for r in o["tahsis"])\n')]),
+    ("B26C S95 ölçüde tahsilata uygulanmaz", [('        q.olcu = olcu ', '        q.olcu = False ')]),
+    ("B26D deneme gün sonunu beklemez", [('                            o["dene"] = o["bekle"] = True ', '                            o["dene"] = True ')]),
+    ("B26E devirde alınan para açık kalem görünümünden", [('        alinan = q.alinan_of() ', '        pass ')]),
+    ("B26F yazılmış ödeme netleşmeyi girişte geri alır", [('                        if self.kaynaklar[m.kaynak].v.get("gider_dene"):\n', '                        q._gider_dagit(o)\n                        q._s95(o)\n                        if self.kaynaklar[m.kaynak].v.get("gider_dene"):\n')]),
+    ("B26G borcu silinen ödeme netleşmeyi geri almaz", [('            if x["tarih"] == self.simdi:\n                self._s95(x)', '            if False:\n                self._s95(x)')]),
     ("B25G son bilinen birim fiyat unutulur", [('.get("alis_fiyati") or bilinen.get(u)', '.get("alis_fiyati")')]),
     ("B25G2 bilinen birim fiyat devirle taşınmaz", [('yeni.devir_birim = dict(arsiv._bilinen_birim) if dg["urunler"] else dict(arsiv.devir_birim)', 'yeni.devir_birim = {}')]),
 ]
@@ -1104,7 +1113,7 @@ def kos(src):
     tm = yukle(src)
     yukleyici = unittest.defaultTestLoader
     suite = unittest.TestSuite()
-    for sinif in (tm.Yardimci, tm.OlayMaddeleri, tm.Bakim12, tm.Bakim13, tm.Bakim14, tm.BakimKD, tm.BakimKD2, tm.BakimKD3, tm.BakimB16, tm.BakimB18, tm.BakimB20, tm.BakimB21, tm.BakimB23, tm.BakimB24, tm.BakimB25, tm.ElleSenaryolar, tm.Rastgele, tm.DegismezDenetcileri):  # SenaryoHijyeni, Dosyalar hariç (Bakim12 / Bakim13 / Bakim14 / BakimKD / BakimKD2 / BakimKD3: bakım 12 / 13 / 14 / K-D / K-D 2 / K-D 3)
+    for sinif in (tm.Yardimci, tm.OlayMaddeleri, tm.Bakim12, tm.Bakim13, tm.Bakim14, tm.BakimKD, tm.BakimKD2, tm.BakimKD3, tm.BakimB16, tm.BakimB18, tm.BakimB20, tm.BakimB21, tm.BakimB23, tm.BakimB24, tm.BakimB25, tm.BakimB26, tm.ElleSenaryolar, tm.Rastgele, tm.DegismezDenetcileri):  # SenaryoHijyeni, Dosyalar hariç (Bakim12 / Bakim13 / Bakim14 / BakimKD / BakimKD2 / BakimKD3: bakım 12 / 13 / 14 / K-D / K-D 2 / K-D 3)
         suite.addTests(yukleyici.loadTestsFromTestCase(sinif))
     with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
         # K-D 2: MUTASYON_HIZLI=1 ilk kırmızıda durur (failfast; ölü mutantın kırmızı test sayısı 1 görünür, sağ kalan yine bütün testleri koşar) — yüklü makinede

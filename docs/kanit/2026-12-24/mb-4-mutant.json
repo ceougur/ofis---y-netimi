@@ -1,0 +1,32 @@
+{
+  "ad": "mb-4-mutant",
+  "komut": "python3 /root/destek-ortam/mb-4/mut.py",
+  "commit": "7ca1622f8c5c9d032584d657c327e728271e0f27",
+  "dal": "worktree-agent-a25905c41f220ee19",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T23:38:47.707Z",
+  "sure_sn": 464.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 21,
+    "gecen": 21,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/mb-4/kanit/2026-12-24/mb-4-mutant.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a25905c41f220ee19",
+  "ham_cikti_sha256": "67f32061640c66a08f07236ef0b9986e4aa5d48ed205c35a60c93905ae16a0d7",
+  "ham_cikti_bayt": 8194
+}

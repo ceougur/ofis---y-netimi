@@ -7408,11 +7408,13 @@ S("gp07-b25-gider-onceki-netlesme", _KGP + ["S95 = A", "örnek 2"], [
     R("g1", "gecikmis", cari="D1", tarih="2026-09-30"),
 ], {"A": {
     "redler": [],
-    # A 8.000 (alış tamamen), gider 2.000; satış 5.000 açık; bakiye 5.000 − 8.000 + 10.000 − 2.000 = 5.000. D1 baştan işaretli, T2 işaretsiz girilip hemen işaretli: aynı
-    "mz/satirlar/760/bakiye": 200000, "mz/satirlar/770.90/bakiye": 200000, "mz/satirlar/336|D1/bakiye": 500000, "mz/satirlar/320|T2/bakiye": 500000,
-    "ak1": [_ak("fatura:F1", "fatura", 500000, "2026-09-01")], "ak2": [_ak("fatura:F2", "fatura", 500000, "2026-09-01")], "af1": [_af("F1", 500000, "2026-09-01")], "g1/gecikmis": 500000,
-}}, aciklama="Bakım 25 İ25-6 örnek 2: önceki günün satış ↔ alış netleşmesi geri alınır; baştan işaretli = sonradan işaretli.")
-# Ders 59: borcu netleşmeden sonraki hâliyle ölçen kod gider 7.000 / bakiye 0 verir; A'yı 8.000 ölçüp kuyruğu yeniden oynatmayan kod satış yerine ödeme avansı gösterir (ak1).
+    # bakım 26 — S-PG-3 = A (README İ26-1; ELLE): satış 5.000 alışın 5.000'ini kapatmış → açık borç 3.000 (bakiye −3.000, denetim tutar). A 3.000, gider 7.000, bakiye
+    # 5.000 − 8.000 + 10.000 − 7.000 = 0. Açık Faturalar'da satış 5.000 ve alış 8.000 − 3.000 = 5.000 açık (birbirini yalnız Mahsup Et kapatır). D1 baştan, T2 sonradan işaretli: aynı.
+    # Eski satır (bakım 25, geri alınan yorum): A 8.000 (alış tamamen), gider 2.000; satış 5.000 açık; bakiye 5.000; ak1 / ak2 satış 5.000, af1 yalnız satış, g1 5.000
+    "mz/satirlar/760/bakiye": 700000, "mz/satirlar/770.90/bakiye": 700000, "mz/satirlar/336|D1/bakiye": 0, "mz/satirlar/320|T2/bakiye": 0,
+    "ak1": [], "ak2": [], "af1": [_af("F1", 500000, "2026-09-01"), _af("A1", -500000, "2026-09-05")], "g1/gecikmis": 0,
+}}, aciklama="Bakım 26 İ26-1 örnek 2: kapanmış satış ↔ alış çifti yeniden açılmaz (gider 7.000); baştan işaretli = sonradan işaretli.")
+# Ders 59: çifti yeniden açan (bakım 25) kod gider 2.000 / bakiye 5.000 verir; borcu Açık Faturalar görünümünden ölçen kod da (alış 8.000) aynı yanlışı yapar; A'yı bakiyeden değil P'den yazan kod af1'de alışı kapatır.
 
 S("gp08-b25-gider-iade-borcu", _KGP + ["örnek 3"], [
     o("satis_faturasi", "2026-09-01", id="F1", cari="D1", M=1000000, K=0), o("satis_faturasi", "2026-09-01", id="F2", cari="T2", M=1000000, K=0),
@@ -7464,3 +7466,85 @@ _GE12 = {"redler": [], "mz/satirlar/770/bakiye": 1200000, "mz/satirlar/336|D1/ba
 S("gp12-b25-gider-alinan-para-devirli", _KGP + ["S-KD3-3 = a"], _GP12 + [o("devir", K="2026-12-31", ad="d")] + _GY12, {"A": dict(_GE12)}, aciklama="Bakım 25 İ25-6: alınan para devirden sonra da borç kalır.")
 S("gp12d-b25-gider-alinan-para-devirsiz", _KGP, _GP12 + _GY12, {"A": dict(_GE12)}, aciklama="Bakım 25 İ25-6: gp12'nin devirsiz eşi.")
 # Ders 59: devirden gelen avansın tamamını borç sayan kod gider 0 (A 20.000), tamamını alınan para sayan kod gider 20.000 verir.
+
+# ================================================================================================ Kâhin bakımı 26 / K-D 14 (2.5.5) — README İ26-1 … İ26-6. Beklenenler ELLE, model değişmeden yazıldı
+_KGP26 = ["S-PG-3 = A", "S-255-37 = A"]
+
+
+def _ay(id, tarih, cari, tutar):
+    return o("alacak_yaz", tarih, id=id, cari=cari, tutar=tutar, aciklama="Kira payı")
+
+
+def _by(id, tarih, cari, tutar):
+    return o("borc_yaz", tarih, id=id, cari=cari, tutar=tutar, aciklama="Fark")
+
+
+# ------------------------------------------------------------------------------------------------ GP13 — örnek 2 yıl sınırında: iki fatura 2026'da, ödeme 10.01.2027'de; üç dosyada aynı
+_GP13 = [o("satis_faturasi", "2026-09-01", id="F1", cari="D1", M=500000, K=0), o("alis_faturasi", "2026-09-05", id="A1", cari="D1", fatura_turu="gider", gider_turu="genel", M=800000, K=0)]
+_GY13 = [_od("O1", "2027-01-10", "D1", 1000000, "Reklam ve Pazarlama"), MZ("mz", "2027-01-01", "2027-01-31"), R("ak", "acik_kalemler", cari="D1", tarih="2027-01-31"),
+         R("af", "acik_faturalar", cari="D1", tarih="2027-01-31")]
+# açık borç 8.000 − 5.000 = 3.000 → A 3.000, gider 7.000, bakiye −3.000 + 10.000 − 7.000 = 0; Açık Faturalar: satış 5.000, alış 5.000
+_GE13 = {"redler": [], "mz/satirlar/760/bakiye": 700000, "mz/satirlar/336|D1/bakiye": 0, "ak": [], "af": [_af("F1", 500000, "2026-09-01"), _af("A1", -500000, "2026-09-05")]}
+S("gp13-b26-gider-yil-siniri", _KGP26 + ["İ26-6", "örnek 2"], _GP13 + _GY13, {"A": dict(_GE13)}, aciklama="Bakım 26 İ26-6: yıl kilitli de devredilmiş de değilken gider 7.000.")
+S("gp13k-b26-gider-yil-siniri-kilitli", _KGP26 + ["İ26-6", "örnek 2"], _GP13 + [o("donem_kilitle", tarih="2026-12-31")] + _GY13, {"A": dict(_GE13)}, aciklama="Bakım 26 İ26-6: gp13'ün kilitli eşi.")
+S("gp13v-b26-gider-yil-siniri-devirli", _KGP26 + ["S-KD3-3 = a", "İ26-6", "örnek 2"], _GP13 + [o("devir", K="2026-12-31", ad="d")] + _GY13, {"A": dict(_GE13)}, aciklama="Bakım 26 İ26-6: gp13'ün devirli eşi.")
+# Ders 59: çifti yeniden açan kod yalnız gp13'te kırmızıdır (gider 2.000) — kilitli ve devirli eş o kodda da 7.000 verir; üçü birlikte "aynı" sözünü tutar.
+
+# ------------------------------------------------------------------------------------------------ GP14 — örnek 7: Borç Yaz ↔ Alacak Yaz kapanmış, bakiye 0
+S("gp14-b26-gider-kapanmis-borc-alacak-yaz", _KGP26 + ["İ26-1", "İ26-3", "örnek 7"], [
+    _by("B1", "2026-09-01", "D1", 500000), _ay("Y1", "2026-09-05", "D1", 500000), _od("O1", "2026-10-10", "D1", 300000, "Reklam ve Pazarlama"),
+    _by("B2", "2026-09-01", "T2", 500000), _ay("Y2", "2026-09-05", "T2", 500000), _od("O2", "2026-10-10", "T2", 300000), _isaretle("O2", "Kira"),
+    MZ("mz", "2026-01-01", "2026-12-31"), R("ak1", "acik_kalemler", cari="D1", tarih="2026-12-30"), R("ak2", "acik_kalemler", cari="T2", tarih="2026-12-30"),
+], {"A": {
+    # açık borç 0 → A 0, gider 3.000, bakiye 0, açık kalem yok; baştan = sonradan
+    "redler": [], "mz/satirlar/760/bakiye": 300000, "mz/satirlar/770/bakiye": 300000, "mz/satirlar/336|D1/bakiye": 0, "mz/satirlar/320|T2/bakiye": 0, "ak1": [], "ak2": [],
+}}, aciklama="Bakım 26 örnek 7: birbirini kapatmış Borç Yaz ↔ Alacak Yaz açık borç değildir, ödemenin tamamı gider.")
+# Ders 59: çifti yeniden açan kod gider 0, bakiye +3.000 verir. Yalnız fatura ↔ fatura çiftini koruyan kodu gp07 geçirir, bu yakalar.
+
+# ------------------------------------------------------------------------------------------------ GP15 — örnek 8 (sonucu girdide yok; hesap burada)
+# 01.09 Borç Yaz 5.000 ↔ 03.09 Alacak Yaz 5.000 netleşir. 05.09 Tahsilat 50.000 açık alacak bulamaz → S95 = A: 03.09'un netleşmesi geri alınır; tahsilatın 5.000'i Borç Yaz'ı kapatır,
+# Alacak Yaz 5.000 yeniden açılır, alınan para 45.000 kalır. Ödeme gününün sonunda açık borç 5.000 + alınan para 45.000 = alacaklı bakiye 50.000 (denetim tutar).
+# P 8.000 → A 5.000, gider 3.000, bakiye 5.000 − 5.000 − 50.000 + 8.000 − 3.000 = −45.000. Ödemeden sonra açık kalem: tahsilatın 45.000'i.
+# S95 = A'nın tam metni verilmedi (README İ26-5). Tahsilatı kapsamıyorsa A 0, gider 8.000, borcumuz 50.000 olur → raporda teyit istenir.
+_KG15 = _KGP26 + ["S95 = A", "İ26-5", "örnek 8"]
+S("gp15-b26-gider-s95-tahsilat", _KG15, [
+    _by("B1", "2026-09-01", "D1", 500000), _ay("Y1", "2026-09-03", "D1", 500000), _th("P1", "2026-09-05", "D1", 5000000), _od("O1", "2026-10-10", "D1", 800000, "Reklam ve Pazarlama"),
+    _by("B2", "2026-09-01", "T2", 500000), _ay("Y2", "2026-09-03", "T2", 500000), _th("P2", "2026-09-05", "T2", 5000000), _od("O2", "2026-10-10", "T2", 800000), _isaretle("O2", "Kira"),
+    MZ("mz", "2026-01-01", "2026-12-31"), R("ak1", "acik_kalemler", cari="D1", tarih="2026-12-30"), R("ak2", "acik_kalemler", cari="T2", tarih="2026-12-30"),
+], {"A": {
+    "redler": [], "mz/satirlar/760/bakiye": 300000, "mz/satirlar/770/bakiye": 300000, "mz/satirlar/336|D1/bakiye": -4500000, "mz/satirlar/320|T2/bakiye": -4500000,
+    "ak1": [_ak("tahsilat:P1", "tahsilat", -4500000, "2026-09-05")], "ak2": [_ak("tahsilat:P2", "tahsilat", -4500000, "2026-09-05")],
+}}, aciklama="Bakım 26 örnek 8: S95 = A ile tahsilat Borç Yaz'ı kapatır, Alacak Yaz yeniden açık borçtur → A 5.000, gider 3.000.")
+_GP15 = [_by("B1", "2026-09-01", "D1", 500000), _ay("Y1", "2026-09-03", "D1", 500000), _th("P1", "2026-09-05", "D1", 5000000)]
+_GY15 = [_od("O1", "2027-01-10", "D1", 800000, "Reklam ve Pazarlama"), MZ("mz", "2027-01-01", "2027-01-31")]
+_GE15 = {"redler": [], "mz/satirlar/760/bakiye": 300000, "mz/satirlar/336|D1/bakiye": -4500000}
+S("gp15k-b26-gider-s95-tahsilat-kilitli", _KG15, _GP15 + [o("donem_kilitle", tarih="2026-12-31")] + _GY15, {"A": dict(_GE15)}, aciklama="Bakım 26 örnek 8'in yıl sınırındaki kilitli eşi: aynı sayılar.")
+S("gp15v-b26-gider-s95-tahsilat-devirli", _KG15 + ["S-KD3-3 = a"], _GP15 + [o("devir", K="2026-12-31", ad="d")] + _GY15, {"A": dict(_GE15)}, aciklama="Bakım 26 örnek 8'in devirli eşi: aynı sayılar.")
+# Ders 59: Tahsilat'ı S95'in dışında tutan kod gider 8.000 verir. Çifti ÖDEMEYE açan bakım 25 kodu gp15'te aynı sayıyı (3.000) verir — onu gp07 / gp14 yakalar; kilitli ve devirli eş (gp15k, gp15v) o kodda 8.000'dir.
+
+# ------------------------------------------------------------------------------------------------ GP16 — örnek 9: kısmen tahsil edilmiş satışın tam iadesi; iade borcu yalnız alınmış para
+def _gp16(bagli):
+    C = (("D1", "1"), ("T2", "2"))
+    out = [o("satis_faturasi", "2026-09-01", id="F" + n, cari=c, M=1000000, K=0) for c, n in C]
+    out += [_th("P" + n, "2026-09-02", c, 600000, **({"fatura": "F" + n} if bagli else {})) for c, n in C]
+    out += [o("satis_iade_faturasi", "2026-09-05", id="I" + n, cari=c, M=1000000, K=0, asil_fatura="F" + n) for c, n in C]
+    return out + [_od("O1", "2026-09-10", "D1", 1200000, "Reklam ve Pazarlama"), _od("O2", "2026-09-10", "T2", 1200000), _isaretle("O2", "Kira"),
+                  MZ("mz", "2026-01-01", "2026-12-31"), R("ak1", "acik_kalemler", cari="D1", tarih="2026-12-30"), R("ak2", "acik_kalemler", cari="T2", tarih="2026-12-30"),
+                  R("af1", "acik_faturalar", cari="D1", tarih="2026-12-30"), R("af2", "acik_faturalar", cari="T2", tarih="2026-12-30")]
+
+
+# iade 10.000: 4.000'i satışın tahsil edilmemiş kısmını kapatır, 6.000'i kişiden alınmış para → iade borcu 6.000. A 6.000, gider 6.000; bakiye 10.000 − 6.000 − 10.000 + 12.000 − 6.000 = 0
+_GE16 = {"redler": [], "mz/satirlar/760/bakiye": 600000, "mz/satirlar/770/bakiye": 600000, "mz/satirlar/336|D1/bakiye": 0, "mz/satirlar/320|T2/bakiye": 0, "ak1": [], "ak2": [], "af1": [], "af2": []}
+S("gp16-b26-gider-kismi-tahsilatli-iade-bagsiz", _KGP26 + ["İ26-2", "örnek 9"], _gp16(False), {"A": dict(_GE16)}, aciklama="Bakım 26 örnek 9 (bağsız tahsilat): iade borcu alınmış para kadar; baştan = sonradan.")
+S("gp16b-b26-gider-kismi-tahsilatli-iade-bagli", _KGP26 + ["İ26-2", "örnek 9"], _gp16(True), {"A": dict(_GE16)}, aciklama="Bakım 26 örnek 9 (faturaya bağlı tahsilat): aynı sayılar.")
+# Ders 59: iadenin tamamını borç sayan kod gider 2.000 (bakiye +4.000); serbest kalan tahsilatı alınan para sayan kod bağsızda gider 12.000 (bakiye −6.000) verir.
+
+# ------------------------------------------------------------------------------------------------ GP17 — örnek 10: sonradan işaretleme; önce alınan para gider, sonraki alış avanstan
+S("gp17-b26-gider-sonradan-once-alinan-sonra-alis", _KGP26 + ["S-PG-6", "İ26-3", "örnek 10"], [
+    _th("P1", "2026-09-01", "D1", 1000000), _od("O1", "2026-09-16", "D1", 1200000), o("alis_faturasi", "2026-09-20", id="A1", cari="D1", fatura_turu="gider", gider_turu="genel", M=300000, K=0),
+    _isaretle("O1", "Reklam ve Pazarlama"), MZ("mz", "2026-01-01", "2026-12-31"),
+], {"A": {
+    # ödeme günü açık borç yok; 10.000 alınan parayı kapatır, 2.000 avans → alış avansın tamamını kapatır. K = 0 + 10.000; bakiye −10.000 + 12.000 − 3.000 − 10.000 = −11.000
+    "redler": [], "mz/satirlar/760/bakiye": 1000000, "mz/satirlar/336|D1/bakiye": -1100000,
+}}, aciklama="Bakım 26 örnek 10: sonradan işaretlenen ödemede önce alınmış parayı kapatan kısım gider, sonraki alışı kapatan kısım borç ödemesidir.")
+# Ders 59: ödeme gününün ölçüsünü (A 0) yazan kod gider 12.000; bugünkü bütün borcu düşen kod 9.000; yalnız avansın kalanını yazan kod 0 verir.
