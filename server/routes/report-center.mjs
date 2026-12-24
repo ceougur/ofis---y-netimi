@@ -3167,7 +3167,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
     {
       id: "tablo-verisi",
       group: "Kayıtlar",
-      title: "Tablo Verisi (açık veri oturumu)",
+      title: "Tablo Verisi",
       description: "Ortadaki tablonun tüm kayıtları, programda yapılan düzeltmelerle; sekme seçilebilir.",
       params: ["tab"],
       async build(query) {

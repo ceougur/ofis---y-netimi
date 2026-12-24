@@ -39,7 +39,26 @@
   // 2.5.2 Mİ-2 (d): tahsilat raporları (Grup Bazında Tahsilat ve Gecikme, Cari Bazında Tahsilat, Taksit Tahsilatları; sunucu presets: "collection") — müşterinin ilk
   // sorusu "bugün ne kadar ödeme alındı": Bugün / Dün / Bu Hafta (pazartesi–pazar; Cari ekranının dönem seçicisiyle aynı) + öbür düğmeler (üst küme; hatırlanan dönem geçerli).
   const COLLECTION_PRESETS = [["today", "Bugün"], ["yesterday", "Dün"], ["thisWeek", "Bu Hafta"], ...PRESETS];
-  const presetsOf = report => (report?.presets === "future" ? FUTURE_PRESETS : report?.presets === "collection" ? COLLECTION_PRESETS : PRESETS);
+  // 2.5.5: Gelir Tablosu tek mali yıl içindedir (sunucu presets: "fiscal"); Bilanço tek tarihlidir ("asOf": bir "Tarih" kutusu). İkisinde "Tüm Zamanlar" yok.
+  const FISCAL_PRESETS = [
+    ["thisMonth", "Bu Ay"],
+    ["lastMonth", "Geçen Ay"],
+    ["thisQuarter", "Bu Çeyrek"],
+    ["lastQuarter", "Geçen Çeyrek"],
+    ["thisYear", "Bu Yıl"],
+    ["lastYear", "Geçen Yıl"],
+  ];
+  const AS_OF_PRESETS = [
+    ["today", "Bugün"],
+    ["lastMonthEnd", "Geçen Ay Sonu"],
+    ["lastYearEnd", "Geçen Yıl Sonu"],
+  ];
+  const PRESET_SETS = { future: FUTURE_PRESETS, collection: COLLECTION_PRESETS, fiscal: FISCAL_PRESETS, asOf: AS_OF_PRESETS };
+  const presetsOf = report => PRESET_SETS[report?.presets] || PRESETS;
+  const isAsOf = report => report?.presets === "asOf";
+  const isFiscal = report => report?.presets === "fiscal";
+  // Mali tablo satır türleri (sunucu rowMarks): ara toplam, kalem, hesap, alt hesap. Böyle tablo sık düzene geçmez; girinti "Kalem" kolonunda (hof-ui.css).
+  const STATEMENT_MARKS = new Set(["ara", "kalem", "hesap", "alt"]);
   // 2.4.3 (C9): ekranda para biçimi programın öbür pencereleriyle aynı ("₺1.234,56"; HOF.formatMoney). Sunucunun rapor metni ("1.234,56 TL")
   // yalnız ekranda, para kolonlarında, TOPLAM'da ve özet kartlarında çevrilir; PDF ve Excel "TL" kalır (belge biçimi).
   const SCREEN_TL = /([-−]?)(\d{1,3}(?:\.\d{3})*,\d{2}) TL\b/g;
@@ -52,6 +71,7 @@
     const today = todayIso();
     const [y, m, d] = today.split("-").map(Number);
     const iso = (year, month, day) => new Date(Date.UTC(year, month - 1, day)).toISOString().slice(0, 10);
+    const quarter = Math.floor((m - 1) / 3) * 3 + 1; // çeyreğin ilk ayı
     const weekday = (new Date(Date.UTC(y, m - 1, d)).getUTCDay() + 6) % 7; // pazartesi 0
     return (
       {
@@ -62,6 +82,11 @@
         lastMonth: { from: iso(y, m - 1, 1), to: iso(y, m, 0) },
         last30: { from: iso(y, m, d - 30), to: today },
         thisYear: { from: iso(y, 1, 1), to: iso(y, 12, 31) },
+        thisQuarter: { from: iso(y, quarter, 1), to: iso(y, quarter + 3, 0) },
+        lastQuarter: { from: iso(y, quarter - 3, 1), to: iso(y, quarter, 0) },
+        lastYear: { from: iso(y - 1, 1, 1), to: iso(y - 1, 12, 31) },
+        lastMonthEnd: { from: iso(y, m, 0), to: iso(y, m, 0) },
+        lastYearEnd: { from: iso(y - 1, 12, 31), to: iso(y - 1, 12, 31) },
         next7: { from: today, to: iso(y, m, d + 7) },
         next30: { from: today, to: iso(y, m, d + 30) },
         next90: { from: today, to: iso(y, m, d + 90) },
@@ -92,7 +117,33 @@
     doubtfulStatus: { label: "Durum", options: [["open", "Açık"], ["closed", "Kapanan"], ["all", "Tümü"]] },
     doubtfulReason: { label: "Neden", options: [["", "Tüm Nedenler"], ["cheque", "Karşılıksız Çek"], ["note", "Protestolu Senet"], ["lawsuit", "Dava"], ["enforcement", "İcra"], ["other", "Diğer"]] },
   };
-  const DYNAMIC = { bankAccount: "Banka Hesabı", feeAccount: "Banka Hesabı", posTerminal: "POS", anyAccount: "Hesap" };
+  const DYNAMIC = { bankAccount: "Banka Hesabı", feeAccount: "Banka Hesabı", posTerminal: "POS", anyAccount: "Hesap", glAccount: "Hesap" };
+  // 2.5.5: hesap planı seçicisi (Yevmiye Defteri, Büyük Defter). Büyük Defter tek hesabındır: boş seçenek yok, son seçilen hesap hatırlanır (ilk açılışta 100 Kasa). Yevmiye her açılışta
+  // "Tüm Hesaplar" ile gelir. Rapordan gelen kod listede yoksa (yetkisizde adsız hesap, kapanmış hesap) kendi koduyla görünür.
+  const GL_KEY = "hof.rc.gl.v1";
+  const LEDGER_REPORT = "buyuk-defter";
+  const glChoices = () => center?.choices?.glAccount || [];
+  const choicesOf = (report, name, value) => {
+    if (name !== "glAccount") return center.choices?.[name] || [["", "Tümü"]];
+    const list = report.id === LEDGER_REPORT ? glChoices() : [["", "Tüm Hesaplar"], ...glChoices()];
+    return value && !list.some(([code]) => code === value) ? [...list, [value, value]] : list;
+  };
+  const rememberedAccount = () => {
+    let saved = "";
+    try {
+      saved = localStorage.getItem(GL_KEY) || "";
+    } catch {
+      // gizli pencere / kapalı depolama: hafıza olmadan çalışır
+    }
+    return glChoices().some(([code]) => code === saved) ? saved : "100";
+  };
+  const rememberAccount = code => {
+    try {
+      localStorage.setItem(GL_KEY, code);
+    } catch {
+      // gizli pencere / kapalı depolama
+    }
+  };
   // 2.4.5 madde 6d (müşteri isteği M2): açılıp kapanan seçenekler (işaretliyse "1" gider). Cari Ekstre → Fatura Kalemlerini Göster (Ayrıntılı Cari Ekstre).
   const CHECKS = { items: "Fatura Kalemlerini Göster" };
   // 2.5.2 Mİ-2 (d): Grup / Alt Grup süzgeci (Cari Bazında Tahsilat, Geciken Taksitler, Taksit Tahsilatları) — carinin bugünkü grubu; seçenekler sunucunun katalog
@@ -259,6 +310,7 @@
     if (report.params.includes("bankGroup")) params.bankGroup = "real";
     if (report.params.includes("doubtfulStatus")) params.doubtfulStatus = "open";
     if (report.params.includes("group")) Object.assign(params, initialGroup(report));
+    if (report.params.includes("glAccount")) params.glAccount = report.id === LEDGER_REPORT ? rememberedAccount() : "";
     if (report.id === "cek-portfoy") params.status = "open";
     center.account = null;
     if (pending && pending.id === id) {
@@ -268,6 +320,7 @@
     pending = null;
     center.params = params;
     center.rangeNote = "";
+    center.changed = false;
     // 2.4.3 (C4): yer tutucu önceki sonucun yüksekliğinde (rapor değişince pencere çöküp açılmaz).
     center.holdHeight = root()?.querySelector("[data-rc-result]")?.offsetHeight || 0;
     center.preview = null;
@@ -293,12 +346,12 @@
     if (report.params.includes("account")) parts.push('<div class="hof-rc-param hof-rc-account" data-account-slot></div>');
     if (report.params.includes("range")) {
       parts.push(`<div class="hof-rc-param hof-rc-range"><div class="hof-rep-presets">${presetsOf(report).map(([id, label]) => `<button type="button" class="hof-rep-chip ${p.preset === id ? "is-on" : ""}" data-preset="${id}">${esc(label)}</button>`).join("")}</div>
-        <label class="hof-rep-date"><span>Başlangıç</span><input type="date" data-param="from" value="${esc(p.preset === "all" ? "" : p.from || "")}"></label>
-        <label class="hof-rep-date"><span>Bitiş</span><input type="date" data-param="to" value="${esc(p.to || "")}"></label>${center.rangeNote ? `<small class="hof-muted hof-rc-range-note" data-rc-range-note role="status">${esc(center.rangeNote)}</small>` : ""}</div>`);
+        ${isAsOf(report) ? "" : `<label class="hof-rep-date"><span>Başlangıç</span><input type="date" data-param="from" value="${esc(p.preset === "all" ? "" : p.from || "")}"></label>
+        `}<label class="hof-rep-date"><span>${isAsOf(report) ? "Tarih" : "Bitiş"}</span><input type="date" data-param="to" value="${esc(p.to || "")}"></label>${center.rangeNote ? `<small class="hof-muted hof-rc-range-note" data-rc-range-note role="status">${esc(center.rangeNote)}</small>` : ""}</div>`);
     }
     for (const name of report.params) {
       if (DYNAMIC[name]) {
-        const options = center.choices?.[name] || [["", "Tümü"]];
+        const options = choicesOf(report, name, p[name] || "");
         parts.push(`<label class="hof-rc-param"><span>${esc(DYNAMIC[name])}</span><select data-param="${name}">${options.map(([value, label]) => `<option value="${esc(value)}" ${String(p[name] || "") === value ? "selected" : ""}>${esc(label)}</option>`).join("")}</select></label>`);
       } else if (SELECTS[name]) {
         const spec = SELECTS[name];
@@ -365,6 +418,10 @@
   const emptyText = report =>
     report.emptyHint
       ? `${esc(report.emptyHint.text)} ${report.emptyHint.bankTab ? `<button type="button" class="hof-button hof-button-small hof-button-ghost" data-bank-tab="${esc(report.emptyHint.bankTab)}">${esc(report.emptyHint.label || "Banka")}</button>` : ""}`
+      : isFiscal(report)
+      ? "Bu dönemde deftere geçen kayıt yok. Başka bir dönem seçin."
+      : isAsOf(report)
+      ? "Bu tarihte deftere geçen kayıt yok. Başka bir tarih seçin."
       : report.params.includes("range") && center.params.preset !== "all"
       ? `Bu dönemde kayıt yok. <button type="button" class="hof-button hof-button-small hof-button-ghost" data-preset="all">Tüm Zamanları Göster</button>`
       : "Bu süzgeçte kayıt yok.";
@@ -436,18 +493,26 @@
     const card = (item, note) => `<span${note ? ' class="is-note"' : ""}><small>${esc(item[0])}</small><b>${esc(screenMoney(item[1]))}</b></span>`;
     // 2.5.4 D1: raporun kendi not cümleleri (preview.notes) aynı blokta; PDF ve Excel'de de aynı cümle.
     const notes = preview ? [...(preview.summary || []).filter(noteCard).map(item => card(item, true)), ...(preview.notes || []).map(text => `<span class="is-note"><b>${esc(text)}</b></span>`)] : [];
+    // 2.5.5 (mali tablolar, Büyük Defter): satır türleri, satırın kaynağı (rowLinks), kırmızı uyarı ve dipnotlar — yalnız veren raporda.
+    const statement = Boolean(preview?.rowMarks?.some(mark => STATEMENT_MARKS.has(mark)));
+    const dense = Boolean(preview?.rowMarks) && !statement;
+    const kalemAt = statement ? preview.headers.indexOf("Kalem") : -1;
+    const links = Array.isArray(preview?.rowLinks) ? preview.rowLinks : null;
+    const linkCell = rowIndex => (links ? `<td class="hof-rc-link">${links[rowIndex] ? `<button type="button" class="hof-mini hof-mini-text" data-rc-link="${rowIndex}">${links[rowIndex].tur === LEDGER_REPORT ? "Büyük Defter" : "Kayda Git"}</button>` : ""}</td>` : "");
+    const warning = preview?.uyari ? `<p class="hof-rc-uyari" role="alert">${esc(preview.uyari)}</p>` : "";
+    const footnotes = preview?.dipnotlar?.length ? `<section class="hof-rc-dipnot"><h4>Dipnotlar</h4><ul>${preview.dipnotlar.map(text => `<li>${esc(text)}</li>`).join("")}</ul></section>` : "";
     const table = preview
-      ? `<div class="hof-rc-summary">${(preview.summary || []).filter(item => !noteCard(item)).map(item => card(item, false)).join("")}</div>${notes.length ? `<div class="hof-rc-summary is-kdv-notes">${notes.join("")}</div>` : ""}
-        <div class="hof-rep-table hof-rc-table${kdv ? " is-kdv" : ""}"><table class="hof-table${preview.rowMarks ? " is-dense" : ""}${preview.rowMarks && preview.headers.length >= 16 ? " is-wide" : ""}"><thead><tr>${preview.headers.map((header, index) => `<th class="${isNum(index) ? "num" : ""}">${esc(header)}</th>`).join("")}</tr></thead><tbody>${
+      ? `<div class="hof-rc-summary">${(preview.summary || []).filter(item => !noteCard(item)).map(item => card(item, false)).join("")}</div>${warning}${notes.length ? `<div class="hof-rc-summary is-kdv-notes">${notes.join("")}</div>` : ""}
+        <div class="hof-rep-table hof-rc-table${kdv ? " is-kdv" : ""}"><table class="hof-table${dense ? " is-dense" : ""}${dense && preview.headers.length >= 16 ? " is-wide" : ""}"><thead><tr>${preview.headers.map((header, index) => `<th class="${isNum(index) ? "num" : ""}">${esc(header)}</th>`).join("")}${links ? '<th class="hof-rc-link" aria-label="Kaynak"></th>' : ""}</tr></thead><tbody>${
           preview.rows.length
-            ? preview.rows.map((row, rowIndex) => `<tr${preview.rowMarks?.[rowIndex] ? ` class="is-${esc(preview.rowMarks[rowIndex])}"` : ""}>${row.map((cell, index) => `<td class="${cellClass(preview, index)}${index === indentAt ? " is-indent" : ""}${index === noteAt ? " is-note" : ""}">${cellHtml(cell, index)}</td>`).join("")}</tr>`).join("")
-            : `<tr><td colspan="${preview.headers.length}" class="hof-empty">${emptyText(report)}</td></tr>`
+            ? preview.rows.map((row, rowIndex) => `<tr${preview.rowMarks?.[rowIndex] ? ` class="is-${esc(preview.rowMarks[rowIndex])}"` : ""}>${row.map((cell, index) => `<td class="${cellClass(preview, index)}${index === indentAt ? " is-indent" : ""}${index === noteAt ? " is-note" : ""}${index === kalemAt ? " is-kalem-ad" : ""}">${cellHtml(cell, index)}</td>`).join("")}${linkCell(rowIndex)}</tr>`).join("")
+            : `<tr><td colspan="${preview.headers.length + (links ? 1 : 0)}" class="hof-empty">${emptyText(report)}</td></tr>`
         }</tbody>${
           totals.length && preview.rows.length
-            ? `<tfoot>${totals.map(line => `<tr class="hof-rc-total">${line.map((cell, index) => `<td class="${isNum(index) ? "num" : ""}">${esc(shown(cell, index))}</td>`).join("")}</tr>`).join("")}</tfoot>`
+            ? `<tfoot>${totals.map(line => `<tr class="hof-rc-total">${line.map((cell, index) => `<td class="${isNum(index) ? "num" : ""}">${esc(shown(cell, index))}</td>`).join("")}${links ? '<td class="hof-rc-link"></td>' : ""}</tr>`).join("")}</tfoot>`
             : ""
         }</table></div>
-        <p class="hof-rep-note">${preview.total > preview.rows.length ? `Ekranda ilk ${preview.rows.length.toLocaleString("tr-TR")} satır; tamamı (${preview.total.toLocaleString("tr-TR")} satır) PDF ve Excel'de.${totals.length ? " TOPLAM satırı bütün satırları kapsar." : ""}` : `${preview.total.toLocaleString("tr-TR")} satır.`} PDF en çok 20.000 satır yazar; Excel sınırsızdır.</p>`
+        <p class="hof-rep-note">${preview.total > preview.rows.length ? `Ekranda ilk ${preview.rows.length.toLocaleString("tr-TR")} satır; tamamı (${preview.total.toLocaleString("tr-TR")} satır) PDF ve Excel'de.${totals.length ? " TOPLAM satırı bütün satırları kapsar." : ""}` : `${preview.total.toLocaleString("tr-TR")} satır.`} PDF en çok 20.000 satır yazar; Excel sınırsızdır.</p>${footnotes}`
       : `<p class="hof-empty"${hold}>${ready ? "Rapor hazırlanıyor…" : "Önce cariyi seçin."}</p>`;
     // 2.4.3 (C5): açıklama ilk bakışta en çok iki satır (uzun açıklama 1366×768'de tabloyu ekranın altına itiyordu); tam metin üzerine gelince
     // (ipucu) ve açıklamaya tıklayınca açılır.
@@ -457,12 +522,13 @@
           ${HOF.outputButton({ kind: "xlsx", href: ready ? `/api/workspace/report-center/${encodeURIComponent(report.id)}/xlsx?${qs}` : "#", what: preview?.title || report.title, attrs: `download${ready ? "" : ' aria-disabled="true" tabindex="-1"'}` })}
           ${(report.actions || []).map(action => `<button type="button" class="hof-button hof-button-small" data-rc-action="${esc(action.id)}">${esc(action.label)}</button>`).join("")}
         </span></header>
-      ${report.params.length ? `<div class="hof-rc-params">${paramsHtml(report)}${columnsHtml(preview)}<button type="button" class="hof-button hof-button-small" data-rc-run>Ön İzle</button><span class="hof-rc-busy" data-rc-busy role="status" hidden>Güncelleniyor…</span></div>` : ""}
+      ${report.params.length ? `<div class="hof-rc-params">${paramsHtml(report)}${columnsHtml(preview)}<button type="button" class="hof-button hof-button-small" data-rc-run>Ön İzle</button><span class="hof-rc-busy" data-rc-busy role="status" hidden>Güncelleniyor…</span></div>` : ""}${center.changed ? CHANGED_HTML : ""}
       <div class="hof-rc-result" data-rc-result>${table}</div>`;
     if (background) HOF.swapKeeping(main, html, ".hof-rc-params");
     else main.innerHTML = html;
     // 2.5.2 D5 TUR 1 (BM-D4A9-5): dönemi devredilmiş yıla düşen raporda 'bu dönem arşivde' notu (ortak yardımcı hof-devir.js; devirsiz dosyada hiçbir şey eklemez). KDV Özeti de (D5 TUR 2).
-    if (report.params.includes("range")) HOF.devirArsiv?.not(main.querySelector("[data-rc-result]"), { from: center.params.preset === "all" ? "" : center.params.from || "", to: center.params.to || "", rapor: { tur: "rapor-merkezi", id: report.id, params: { ...center.params }, account: center.account } });
+    // Mali tablolarda not YOK: sütunlar gerektiğinde arşivin kendisinden okunur (rapor hangi arşivden okuduğunu kendi yazar).
+    if (report.params.includes("range") && !isFiscal(report) && !isAsOf(report)) HOF.devirArsiv?.not(main.querySelector("[data-rc-result]"), { from: center.params.preset === "all" ? "" : center.params.from || "", to: center.params.to || "", rapor: { tur: "rapor-merkezi", id: report.id, params: { ...center.params }, account: center.account } });
     // Sonuç gelene kadar meşgul (aria-busy): ekran okuyucu ve testler eski sonucu yeni sanmaz.
     setBusy(Boolean(ready && !preview));
     const slot = main.querySelector("[data-account-slot]");
@@ -501,18 +567,30 @@
     const p = center.params;
     const label = presetsOf(current()).find(([id]) => id === p.preset)?.[1];
     if (p.preset === "all") return label || "Tüm Zamanlar";
+    if (isAsOf(current())) return `${label ? `${label}: ` : ""}${dmy(p.to)}`;
     return `${label ? `${label}: ` : ""}${dmy(p.from)} – ${dmy(p.to)}`;
   };
   function typedRange() {
     const main = root()?.querySelector("[data-rc-main]");
     const fromEl = main?.querySelector('[data-param="from"]');
     const toEl = main?.querySelector('[data-param="to"]');
-    if (!center || !fromEl || !toEl) return { state: "none" };
+    const report = center ? current() : null;
+    if (!center || !toEl || (!fromEl && !isAsOf(report))) return { state: "none" };
     const bad = input => Boolean(input.validity?.badInput) || (input.value !== "" && !HOF.fullDate(input.value));
+    // Tek tarihli rapor (Bilanço): başlangıç = bitiş = kutudaki gün.
+    if (isAsOf(report)) {
+      if (bad(toEl)) return { state: "invalid", why: "Tarih eksik ya da hatalı yazıldı" };
+      if (!toEl.value) return { state: "invalid", why: "Tarihi yazın" };
+      return { state: toEl.value === (center.params.to || "") ? "same" : "ok", from: toEl.value, to: toEl.value };
+    }
     if (bad(fromEl) || bad(toEl)) return { state: "invalid", why: "Tarih eksik ya da hatalı yazıldı" };
     const from = fromEl.value;
     const to = toEl.value;
     if (from && to && from > to) return { state: "invalid", why: "Başlangıç tarihi bitiş tarihinden sonra olamaz" };
+    if (isFiscal(report)) {
+      if (!from || !to) return { state: "invalid", why: "Başlangıç ve bitiş tarihini yazın" };
+      if (from.slice(0, 4) !== to.slice(0, 4)) return { state: "invalid", why: "Gelir Tablosu tek mali yıl içinde hazırlanır; başlangıç ve bitişi aynı yıldan seçin" };
+    }
     const p = center.params;
     return { state: from === (p.preset === "all" ? "" : p.from || "") && to === (p.to || "") ? "same" : "ok", from, to };
   }
@@ -564,6 +642,66 @@
   // 2.4.3 (C4): süzgeç / dönem değişiminde de tablo kaldırılmaz (yanıp sönme ve düzen kayması yoktu): eski sonuç soluk durur, "Güncelleniyor…"
   // görünür, yeni sonuç gelince yerine yazılır. Rapor değişince (select) önceki rapor gösterilmez; yer tutucu önceki yüksekliği korur. Geç gelen
   // eski yanıt (ticket) yeni sonucu ezmez.
+  // 2.5.5: hesabı ağır raporda (sunucu agir: true) istek süresi 2 dakika; açık ekran her kayıtta yeniden hesaplanmaz, "Kayıtlar değişti" satırı yazılır.
+  const HEAVY_TIMEOUT_MS = 120000;
+  const CHANGED_HTML = '<p class="hof-rc-degisti" data-rc-changed role="status">Kayıtlar değişti; yeni sayılar için Ön İzle\'ye basın.</p>';
+  function showChanged() {
+    if (!center?.preview || center.changed) return;
+    center.changed = true;
+    const main = root()?.querySelector("[data-rc-main]");
+    if (!main || main.querySelector("[data-rc-changed]")) return;
+    main.querySelector(".hof-rc-params")?.insertAdjacentHTML("afterend", CHANGED_HTML);
+  }
+  /** Satırın kaynağını açar: kayıt kendi penceresinde, hesap Büyük Defter'de (hatırlanan dönemi ve hesabı değiştirmez; dönem düğmesi yanık kalmaz). */
+  function openSource(link) {
+    if (!link) return null;
+    if (link.tur === LEDGER_REPORT) return open(LEDGER_REPORT, { params: { preset: "", from: link.from, to: link.to, glAccount: link.hesap } });
+    const openers = {
+      fatura: () => HOF.invoices?.openDoc(link.id),
+      taksit: () => HOF.plans?.open(link.id),
+      cari: () => HOF.accounts?.open(link.id),
+      cek: () => HOF.cheques?.open({ id: link.id }),
+      stok: () => HOF.stock?.open(link.id),
+      banka: () => HOF.bank?.openEvent(link.id),
+      kasa: () => HOF.workspace?.openCash(),
+    };
+    return openers[link.tur]?.() ?? null;
+  }
+  // Defter Türü sorusu (çekirdek planı §5: sessiz çıkarım yok): Seçilmedi iken ilk Gelir Tablosu / Bilanço açılışında, yalnız Fatura Ayarları yetkilisine (sunucu defterTuru.sor). Vazgeçilirse
+  // bu tarayıcıda bu şirket için yeniden sorulmaz.
+  const BOOK_TYPE_KEY = "hof.rc.booktype.v1";
+  const skippedBookType = () => {
+    try {
+      return JSON.parse(localStorage.getItem(BOOK_TYPE_KEY) || "{}") || {};
+    } catch {
+      return {};
+    }
+  };
+  let askingBookType = false;
+  function askBookType(preview) {
+    if (preview.defterTuru?.sor !== true || HOF.archiveYear || askingBookType || skippedBookType()[HOF.companyId || ""]) return;
+    askingBookType = true;
+    HOF.formModal({
+      title: "Defter Türü",
+      intro: "Gelir Tablosu ve Bilanço'nun biçimi defter türüne göre değişir. Mali müşavirinizin tuttuğu defter türünü seçin. Emin değilseniz Vazgeç'e basın; sonra Fatura Ayarları › Firma Bilgisi'nden seçebilirsiniz.",
+      fields: [{ name: "bookType", label: "Defter Türü", type: "select", value: "", options: [{ value: "", label: "Seçin" }, { value: "balance", label: "Bilanço Esası" }, { value: "operating", label: "İşletme Hesabı Esası" }, { value: "professional", label: "Serbest Meslek Kazanç Defteri" }] }],
+      onSubmit: async data => {
+        if (!data.bookType) throw new Error("Defter türünü seçin.");
+        await HOF.api("/api/workspace/invoices/settings", { method: "PUT", body: { bookType: data.bookType } });
+        if (center) center.ownSettingsAt = Date.now();
+        run();
+      },
+      onClose: saved => {
+        askingBookType = false;
+        if (saved === true) return;
+        try {
+          localStorage.setItem(BOOK_TYPE_KEY, JSON.stringify({ ...skippedBookType(), [HOF.companyId || ""]: 1 }));
+        } catch {
+          // gizli pencere / kapalı depolama: soru bir sonraki açılışta yeniden gelir
+        }
+      },
+    });
+  }
   async function run({ quiet = false } = {}) {
     if (!center) return;
     const report = current();
@@ -578,13 +716,16 @@
       renderMain();
     }
     try {
-      const preview = await HOF.api(`/api/workspace/report-center/${encodeURIComponent(report.id)}?${queryString()}`);
+      const preview = await HOF.api(`/api/workspace/report-center/${encodeURIComponent(report.id)}?${queryString()}`, report.agir ? { timeoutMs: HEAVY_TIMEOUT_MS } : {});
       if (!center || ticket !== center.ticket) return;
       center.preview = preview;
       center.holdHeight = 0;
+      center.changed = false;
       renderMain({ background: quiet });
+      askBookType(preview);
     } catch (error) {
       if (!center || ticket !== center.ticket) return;
+      if (report.agir && error.data?.code === "client-timeout") error.message = "Rapor 2 dakikada hazırlanamadı; hesap sürüyor. Biraz sonra Ön İzle'ye yeniden basın.";
       HOF.toastError(error);
       // Eski sonuç yeni süzgecin sonucu sanılmasın: yer tutucuda hata yazılır.
       center.preview = null;
@@ -607,6 +748,7 @@
     if (target.dataset.report) return select(target.dataset.report);
     // 2.4.3 MM3: raporun iş düğmesi (sunucu katalogda yalnız yetkiliye verir) — KDV Özeti → KDV Mahsup Fişi Oluştur; pencere kapanınca rapor yenilenir.
     if (target.dataset.rcAction === "vat-offset") return HOF.vatOffset?.({ onDone: () => run() });
+    if (target.dataset.rcLink !== undefined) return openSource(center.preview?.rowLinks?.[Number(target.dataset.rcLink)]);
     if (target.dataset.bankTab) return HOF.bank?.open ? HOF.bank.open({ tab: target.dataset.bankTab }) : null;
     if (target.dataset.preset) {
       Object.assign(center.params, { preset: target.dataset.preset }, presetRange(target.dataset.preset));
@@ -616,13 +758,15 @@
     }
     if (target.hasAttribute("data-rc-run")) {
       const main = root().querySelector("[data-rc-main]");
+      const report = current();
       const range = typedRange();
       // 2.5.2 BKT-2 F1: geçersiz aralıkta istek gitmez; neden hem bildirimde hem kutunun yanında (yarım tarih önceden boş tarih sayılıp gönderiliyordu).
       if (range.state === "invalid") {
         setRangeNote(`${range.why}; rapor önceki dönemle (${periodText()}) gösteriliyor.`);
         return HOF.toast(`${range.why}.`, { type: "error" });
       }
-      if (range.state !== "none") {
+      // 2.5.5: ağır raporda değişmemiş tarihle Ön İzle (yalnız yeni sayılar için) dönem düğmesini söndürmez, "Bu Yıl" hatırlanır.
+      if (range.state !== "none" && !(report.agir && range.state === "same")) {
         applyRange(range);
         setRangeNote("");
       }
@@ -640,6 +784,7 @@
     if (name === "category") return;
     takeTypedRange();
     center.params[name] = event.target.type === "checkbox" ? (event.target.checked ? "1" : "") : event.target.value;
+    if (name === "glAccount" && center.id === LEDGER_REPORT) rememberAccount(center.params.glAccount);
     // 2.5.2 Mİ-2 (d): grup değişince alt grup sıfırlanır ve seçicisi yeni grubun alt gruplarıyla kurulur (tablo yerinde kalır); seçim rapor başına hatırlanır.
     if (name === "group" || name === "subgroup") {
       if (name === "group") {
@@ -661,7 +806,14 @@
   // v2.0.22: başka bilgisayardaki değişikliklerde birleştirilerek (en sık 2 sn'de bir; HOF.refresher).
   HOF.whenReady(() => {
     const previewSoon = HOF.refresher(() => (center?.host?.isConnected && center.preview ? run({ quiet: true }) : null), { delay: 400, gap: 2000 });
-    HOF.onLedger(["cash", "accounts", "plans", "stock", "cheques", "bank", "invoices"], detail => (detail?.local ? previewSoon.now() : previewSoon()), 400);
+    HOF.onLedger(["cash", "accounts", "plans", "stock", "cheques", "bank", "invoices"], detail => {
+      if (center && current()?.agir) {
+        // Defter Türü'nü bu pencereden kaydetmek de "kayıt değişti" olayı doğurur: rapor zaten yenileniyor (sayaç değişmediyse önbellekten).
+        if (Date.now() - (center.ownSettingsAt || 0) < 3000) return run({ quiet: true });
+        return showChanged();
+      }
+      return detail?.local ? previewSoon.now() : previewSoon();
+    }, 400);
   });
   HOF.reportCenter = { open, mount };
 })();

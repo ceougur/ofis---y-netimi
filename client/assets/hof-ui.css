@@ -8854,6 +8854,54 @@ button.hof-source-card:focus-visible {
 .hof-rc-table tbody tr.is-invoice td {
   font-weight: 600;
 }
+/* 2.5.5: mali tablolar (Gelir Tablosu, Bilanço) — kalem ve ara toplam kalın, hesap ve alt hesap "Kalem" kolonunda 18 / 36 px içeride; punto öbür raporlarla aynı. */
+.hof-rc-table tbody tr.is-ara td,
+.hof-rc-table tbody tr.is-kalem td {
+  color: var(--do-ink);
+  font-weight: 800;
+}
+.hof-rc-table tbody tr.is-ara td {
+  background: #f6faf7;
+}
+.hof-rc-table tbody tr.is-hesap td.is-kalem-ad {
+  padding-left: calc(8px + 18px);
+}
+.hof-rc-table tbody tr.is-alt td.is-kalem-ad {
+  padding-left: calc(8px + 36px);
+}
+.hof-rc-table td.hof-rc-link,
+.hof-rc-table th.hof-rc-link {
+  width: 1%;
+  text-align: right;
+  white-space: nowrap;
+}
+.hof-rc-uyari {
+  margin: 0;
+  color: var(--do-danger);
+  font: 700 13px/1.45 var(--do-font);
+}
+.hof-rc-degisti {
+  margin: 0;
+  color: var(--do-muted);
+  font: 600 12px/1.4 var(--do-font);
+}
+.hof-rc-dipnot {
+  color: var(--do-muted);
+  font: 400 12px/1.5 var(--do-font);
+}
+.hof-rc-dipnot h4 {
+  margin: 0 0 4px;
+  color: var(--do-ink-soft);
+  font: 700 12px var(--do-font);
+}
+.hof-rc-dipnot ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hof-rc-dipnot li + li {
+  margin-top: 3px;
+}
 /* 2.4.6 (2.4.5 gezinti B4): Ayrıntılı Cari Ekstre 15 kolon — 1366 px ekranda Borç / Alacak / Bakiye sağda kesiliyor, yatay kaydırma gerekiyordu.
    Satır türü taşıyan (rowMarks) tabloda sık düzen: dar hücre boşluğu, başlıklar sarılır; tutarlar yine tek satır (td.num nowrap), açıklama sarılır. */
 .hof-rc-table table.is-dense {
