@@ -635,6 +635,11 @@ MUTASYONLAR = {
     527: "2.5.5 C63 (Y51-4): kilitten önce yazılmış bağlı tahsilatın düzeltmesinde aşan kısım büyütülebilir",
     528: "2.5.5 C63 (Y51-6): kart geri yükleme sınırı kartın silindiği andaki Kalan'ıyla değil brüt tutarıyla",
     529: "2.5.5 C63 (Y51-5 SUS kuralı): kilitten önce yazılmış, açığı aşan bağlı tahsilatta (başka normal borç / iki kilit günü) susulmaz",
+    530: "2.5.5 C64 (Y52-1 tersi): işaretli ödeme cariden alınan parayı açık borçlarla tek vade sırasında kapatır (en son değil)",
+    531: "2.5.5 C64 (Y52-2 tersi): A, borç tarafının tek başına gün sonu toplamıdır (aynı gün netleşmesi, iade borcu görülmez)",
+    532: "2.5.5 C64 (Y52-4 tersi): sonradan işaretlemede yalnız avans kalanı gider; alınan parayı kapatan kısım sayılmaz",
+    533: "2.5.5 C64 (Y52-4 sınırı): sonradan işaretlemede ödemeden SONRA alınan parayla kapanan kısım da gider sayılır",
+    534: "2.5.5 C64 (S-255-37 tersi): baştan işaretlenen ödemede cariden alınan para açık borç sayılır",
 }
 C5C_NEDENLER = ("Cari Silinmiş", "WhatsApp Mesajı İstemiyor", "Pasif Cari", "Numara", "Tedarikçi", "Şüpheli Alacağı Var", "Ödeme Sözü Var", "Gecikmiş Borç Yok",
                 "Zaten Kuyrukta", "Sonucu Belirsiz", "Daha Önce Gönderildi")  # bakım 31 (§43 Y31-5) [KULLANICI 2.5 — öneri uygulandı]: tek neden, bu sırayla
@@ -2700,7 +2705,8 @@ class Model:
             # bakım 29 (§41 Y29-3 (b)) [S266 = A — S104 A]: alınan avans parçası borç tarafının kuyruğunda alacak yönlü kalemlerle TEK vade sırasında (vade = belge = tahsilat günü);
             # her Ödeme yalnız kendi ANINDAKİ açık tutarı kadar (tavan — alacak tarafının zaman çizelgesinden; Y29-2), yalnız kendisinden SONRA gelen Ödeme kapatır (S98 yönü değil — Y29-5)
             for j, (d_j, s_j, t_j) in parca266.items():
-                tv = {q: c_[j] for q, c_ in (st266.get("cap") or {}).items() if j in c_}
+                # bakım 52 (§64 Y52-1): işaretli ödeme alınan parayı tek vade sırasında değil EN SON kapatır (aşağıda)
+                tv = {q: c_[j] for q, c_ in (st266.get("cap") or {}).items() if j in c_ and not self._gider_mi(q)}
                 kalemler["s266:" + j] = {"d": d_j, "v": d_j, "s": s_j, "kalan": t_j, "tur": "v", "kart": None, "tavan": tv}
         ek266 = {"s266kap": {}}
         kalan_q, odenen, _t, iz, _e, *_ = self._tyk(kalemler, [], kaynaklar, {"n": ["d", "o"], "a": ["o"], "v": ["o"]}, tarih_sirasi=self.mut == 214, ek=ek266, kesim=L_ or None)
@@ -2731,6 +2737,15 @@ class Model:
                     if x > 0:
                         kalan_q[qa] -= x
                         kalan_j[j] -= x
+                        alinan266[qa][j] = alinan266[qa].get(j, 0) + x
+        elif kip266 == "a":
+            # bakım 52 (§64 Y52-1): işaretli ödemenin yükümlülüklerden ve iade borcundan (KS8.1 dahil) artanı alınan paraya
+            for _d, _s, qa in sorted((q["d"], q["s"], q["ad"]) for q in kaynaklar if q["havuz"] == "o" and kalan_q[q["ad"]] > 0 and self._gider_mi(q["ad"])):
+                for j in sorted(parca266, key=lambda j_: (parca266[j_][0], parca266[j_][1])):
+                    x = min(kalan_q[qa], (st266.get("cap") or {}).get(qa, {}).get(j, 0), kalemler["s266:" + j]["kalan"])
+                    if x > 0:
+                        kalan_q[qa] -= x
+                        kalemler["s266:" + j]["kalan"] -= x
                         alinan266[qa][j] = alinan266[qa].get(j, 0) + x
         self._son266b = {q: dict(v) for q, v in alinan266.items()}
         G = {ad: g[ad] for _, ad, _ in R}
@@ -3085,7 +3100,7 @@ class Model:
                 ekle(tn, "A", "t", t["tarih"], t["tarih"], t["seq"], t["tutar"], hedef=t["fatura"] if t["fatura"] in satis else None)
         for on, o in self.odemeler.items():
             if o["cari"] == cari and o["aktif"]:
-                ekle(on, "B", "o", o["tarih"], o["tarih"], o["seq"], o["tutar"], hedef=o["fatura"] if o["fatura"] in alis else None)
+                ekle(on, "B", "o", o["tarih"], o["tarih"], o["seq"], o["tutar"], hedef=o["fatura"] if o["fatura"] in alis else None, gider=bool(o.get("gider")))
         if kesim:
             # bakım 32 (§44 Y32-4): L itibarıyla açık kısmın hesabı — yalnız ≤ L satırlar (> L bağ YOK)
             R = [r for r in R if r["d"] <= kesim]
@@ -3188,7 +3203,9 @@ class Model:
         a = self._oncelik5("A", oku)
         bk = self._oncelik5("B", oku)
         bo = self._oncelik5("B", dict(oku, b="yukumluluk" if self.mut == 247 else "s2"))
-        return lambda r: a if r["yon"] == "A" else (bk if r["sinif"] == "y" else bo)
+        # bakım 52 (§64 Y52-1) [KULLANICI S-PG-3 = A + S-255-37 = A]: İŞARETLİ ödeme (Gider Ödemesi) önce açık borçları (aynı sırayla), cariden alınan parayı EN SON kapatır; işaretsizde S104 A AYNEN. Mutant 530
+        bg = lambda o: (1 if self._alinan_para(o["ad"]) else 0,) + bo(o)  # noqa: E731
+        return lambda r: a if r["yon"] == "A" else (bk if r["sinif"] == "y" else (bg if r.get("gider") and self.mut != 530 else bo))
 
     @staticmethod
     def _s99b(r, o):
@@ -3250,12 +3267,12 @@ class Model:
                 acik[r["yon"]].append(i)
         return rows
 
-    def _k2_5(self, rows, oku, d3, yy=True):
+    def _k2_5(self, rows, oku, d3, yy=True, defter=None):
         """Y5-1 biçim K2 ("netleşme kayıtlıdır"; SK-9 A): kalemler gelince açık karşı satırlara uygulanır (defter); bağsız ödeme kendi tarafının satırlarını _oncelik5 sırasıyla kapatır —
         satırın açık kısmı + ÖNCEKİ günlerde netleşmiş kısmı (en yeni netleşmeden başlayarak geri alınır, karşı kalem açılır); ödeme bitince açılan kalemler kalanlarla netleşir (aynı gün)."""
         anah = self._anah5(oku)
         gelmis = {"B": [], "A": []}
-        defter = []
+        defter = [] if defter is None else defter  # bakım 52 (§64): çağıran, ödemenin neyi kapattığını okur
 
         def uygula(i, simdi):
             r = rows[i]
@@ -4610,7 +4627,7 @@ class Model:
             r_ = self._gider_denetle(a, a["cari"], t, a.get("fatura"), a.get("giderTuru"))
             if r_ is not None:
                 return r_
-            A_ = self._gider_acik(a["cari"], t)
+            A_ = self._gider_acik(a["cari"], t, x)
             gk = max(0, x - A_)
         self.odemeler[a["id"]] = {"cari": a["cari"], "tutar": x, "tarih": t, "seq": self.yeni_seq(), "fatura": a.get("fatura"), "aktif": True}
         self.hareketler[a["id"]] = {"cari": a["cari"], "tur": "odeme", "ref": self.odemeler[a["id"]], "aktif": True, "gonderilen": bool(a.get("vade") or a.get("beklenen"))}
@@ -4644,8 +4661,73 @@ class Model:
             return self._ret_neden(a, "G11", "§47 Y35-1 G11: kilitli döneme (%s ≤ %s) Gider Ödemesi yazılmaz — ret" % (t, L))
         return None
 
-    def _gider_acik(self, cari, t):
-        """§47 Y35-2: A = adımın ANINDA borç tarafı kuyruğunun ödeme günü (t) sonundaki açık ödenecekleri (bu ödeme hariç — henüz yazılmadı). Eski kurallarda A = 0 (Y35-15).
+    def _alinan_para(self, ad):
+        """Bakım 52 (§64): satır cariden alınmış para mı (tahsilat, alınan çek / senet; bağının fazlası dahil)."""
+        ad = ad.split(":", 1)[1] if ad.startswith("bagfazla:") else ad
+        return ad in self.tahsilatlar or ad.startswith("evrak:")
+
+    def _gider_yer(self, cari, hn, P, t, seq, gun_sonu):
+        """Bakım 52 (§64 Y52-1 … Y52-4) [KULLANICI S-255-37 = A + S-PG-3 = A]: ödeme (P, brüt) işaretli hâliyle carinin sırasına konur — gun_sonu: yalnız t gününe kadarki kayıtlarla (baştan işaretleme);
+        değilse bugünkü kayıtlarla (sonradan işaretleme). Dönüş {acik: açık borçlara giden, once: t gününde / önce alınmış paraya giden, sonra: sonra alınmış paraya giden, bos: hiçbir şeyi kapatmayan} ya da
+        None (kalan okumalar ayrışıyor). Durum değişmez (kayıtlar kopyayla süzülür, geri konur)."""
+        import copy
+        sakla = {k_: getattr(self, k_) for k_ in ("faturalar", "hareketler", "odemeler", "tahsilatlar", "evraklar", "kapaticilar", "kartlar", "_onbellek")}
+        izler = {k_: copy.deepcopy(getattr(self, k_)) for k_ in ("_iz15", "_iz", "_artik")}
+        try:
+            if gun_sonu:
+                for k_ in ("faturalar", "hareketler", "odemeler", "tahsilatlar", "evraklar", "kapaticilar", "kartlar"):
+                    setattr(self, k_, {n_: r_ for n_, r_ in sakla[k_].items() if r_["cari"] != cari or not r_.get("tarih") or r_["tarih"] <= t})
+            self.odemeler = {n_: r_ for n_, r_ in self.odemeler.items() if n_ != hn}
+            self.odemeler[hn] = {"cari": cari, "tutar": P, "tarih": t, "seq": seq, "fatura": None, "aktif": True, "gider": True}
+            self._onbellek = {}
+            pay = []
+            if self._net_uygun(cari)[0]:
+                temel = self._net_satirlar(cari)
+                for bicim, oku, d3 in self._okumalar5(temel):
+                    rows, defter = [dict(r) for r in temel], []
+                    if bicim == "K1":  # mutant 245: K1 defter tutmaz — görünümden
+                        rows = self._k1_5(rows, oku, d3)
+                    else:
+                        self._k2_5(rows, oku, d3, defter=defter)
+                    i = next(n_ for n_, r in enumerate(rows) if r["ad"] == hn)
+                    y = {"once": 0, "sonra": 0, "bos": rows[i]["kalan"]}
+                    for a_, b_, x, *_ in defter:
+                        if i in (a_, b_):
+                            o = rows[b_ if a_ == i else a_]
+                            if self._alinan_para(o["ad"]):
+                                y["once" if o["d"] <= t else "sonra"] += x
+                    pay.append(y)
+            else:
+                self.kuyruk(cari)
+                self.kuyruk_borc(cari)
+                y = {"once": 0, "sonra": 0, "bos": sum(x for _d, x, _h, ad in self._onbellek[("b250", cari)] if ad == hn)}
+                for j, x in (self._onbellek.get(("s266kap", cari)) or {}).get(hn, {}).items():
+                    y["once" if self._s266_gun(j) <= t else "sonra"] += x
+                pay.append(y)
+        finally:
+            for k_, v_ in list(sakla.items()) + list(izler.items()):
+                setattr(self, k_, v_)
+        if any(y != pay[0] for y in pay[1:]):
+            return None
+        return dict(pay[0], acik=P - sum(pay[0].values()))
+
+    def _gider_acik(self, cari, t, P, hn="?gider"):
+        """Bakım 52 (§64 Y52-2 / Y52-3 / Y52-6): A = bu ödeme, gününün SONUNDA (yalnız o güne kadarki kayıtlarla) sıraya işaretli konsaydı açık borçlardan (alış, Alacak Yaz, alacaklı Açılış, iade borcu)
+        kapatacağı tutar; alınan paraya giden kısım A değildir. §47 Y35-2'nin "borç tarafının tek başına toplamı" ölçüsünün YERİNE. Mutant 531: eski ölçü; 534: alınan para açık borç sayılır."""
+        if not self.k250 or self.mut in (426, 531):
+            return self._gider_tek_taraf(cari, t)
+        y = self._gider_yer(cari, hn, P, t, 10 ** 12, True)
+        if y is None:
+            self.sus_dkm.append(("?", cari, "Y52-2", "işaretli ödemenin (%s) açık borca giden kısmı okumaya bağlı (SK-17) — kâhinin sınırı (§64)" % t))
+            return self._gider_tek_taraf(cari, t)
+        return y["acik"] + (y["once"] if self.mut == 534 else 0)
+
+    def _gider_mi(self, on):
+        """Bakım 52 (§64): kuyruk kaynağı işaretli ödeme mi (mutant 530: sıra ayrılmaz)."""
+        return bool((self.odemeler.get(on) or {}).get("gider")) and self.mut != 530
+
+    def _gider_tek_taraf(self, cari, t):
+        """§47 Y35-2 (bakım 52'den ÖNCEKİ ölçü; artık yalnız eski kurallarda ve mutant 426 / 428 / 531'de): A = adımın ANINDA borç tarafı kuyruğunun ödeme günü (t) sonundaki açık ödenecekleri (bu ödeme hariç — henüz yazılmadı). Eski kurallarda A = 0 (Y35-15).
         Mutant 426 (S-PG-3 B'nin kâhin karşılığı): A = 0 (açık borç kapanmaz, hepsi karşılık)."""
         if not self.k250 or self.mut == 426:
             return 0
@@ -4680,8 +4762,8 @@ class Model:
         h = self.hareketler.get(hn)
         o = self.odemeler.get(hn)
         if h is not None and o is not None and h["aktif"] and not o.get("gider") and a.get("gider") is True and not (set(a) & {"tutar", "tarih", "cari"}):
-            # bakım 49 (§61 Y49-7 (3 a)): işaretsiz ödemede kutuyu sonradan işaretlemek = o ödemenin KALANI kadar Karşılığını Yaz
-            return self.karsiligini_yaz(dict(a, odemeler=[hn]))
+            # bakım 49 (§61 Y49-7 (3 a)): işaretsiz ödemede kutuyu sonradan işaretlemek = o ödemenin KALANI kadar Karşılığını Yaz; bakım 52 (§64 Y52-4): + ödeme gününe kadar alınmış parayı kapatan kısım
+            return self.karsiligini_yaz(dict(a, odemeler=[hn]), kutu=True)
         if h is None or o is None or not h["aktif"] or not o.get("gider"):
             if self.mut:
                 return ("ret", "MUTANT", "mutantın sonucu: senaryo hatası durumu (bakım 35 — mutant çökmez, ret sayılır)")
@@ -4701,7 +4783,8 @@ class Model:
             self._gider_kaldir(o)
             o["tutar"] = P2
         else:
-            A_ = o["acik"] if (self.mut != 428 and not yeniden_) else self._gider_acik(yc, yt)
+            # bakım 52 (§64 Y52-6): cari değişince A yeni caride Y52-2'nin ölçüsüyle
+            A_ = o["acik"] if (self.mut != 428 and not yeniden_) else (self._gider_acik(yc, yt, P2, hn) if yeniden_ else self._gider_tek_taraf(yc, yt))
             K2 = max(0, P2 - A_)
             o.update(acik=A_)
             self._gider_kur(o, P2, K2, o.get("giderTuru"))
@@ -4712,7 +4795,7 @@ class Model:
         self.mizanBilinir = False
         return "ok"
 
-    def karsiligini_yaz(self, a):
+    def karsiligini_yaz(self, a, kutu=False):
         """§47 Y35-6 dil eki `karsiligini_yaz {odemeler: [...], giderTuru?}` (tek / toplu). Her ödeme: tarihi ≤ güncel kilit → YAZILAMAYAN "kilit"; değilse K = ödemenin Verilen Avans kaleminin KALANI
         (adımın anında; hepsi adımdan ÖNCEKİ durumdan), kayıt işaretli ödeme olur (A = P − K). Çıktı `adim:<id>:yazilan` (sıralı liste), `adim:<id>:yazilamayan:<ödeme>`. Müşteri caride / şüpheli caride /
         avansı tanımsız ya da 0 → SUS (Y35-9 (a) / (c); kâhinin sınırı). Mutantlar 435 (kilit denetimi yok), 436 (K = ödemenin tutarı — kısmen kapanmış avans kalanı değil)."""
@@ -4739,6 +4822,14 @@ class Model:
             self._onbellek = {}
             K = o["tutar"] if (self.mut == 436 or not self.k250) else self.avans_kalemi(hn)
             self._onbellek = {}
+            if kutu and K is not None and self.k250 and self.mut not in (436, 532):
+                # bakım 52 (§64 Y52-4) [KULLANICI S-255-37 = A]: ödeme bugünkü kayıtlarla işaretli hâliyle sıraya konur; K = boşta kalan + ödeme gününde / önce alınmış parayı kapatan kısım. Tanımsız avans SUS
+                # AYNEN. Mutantlar 532 (yalnız avans kalanı), 533 (sonra alınmış para da gider)
+                y = self._gider_yer(cari, hn, o["tutar"], o["tarih"], o["seq"], False)
+                K = None if y is None else y["bos"] + y["once"] + (y["sonra"] if self.mut == 533 else 0)
+                if K == 0:
+                    plan.append((hn, o, 0))  # ödemenin tamamı açık borca / sonra alınmış paraya gitti: gider 0, işaret kalır (baştan işaretlenende de böyle)
+                    continue
             if not K:
                 self.sus_dkm.append((a["id"], cari, "Y35-6", "Karşılığını Yaz'da ödemenin (%s) Verilen Avans kalemi %s — kararda yok — kâhinin sınırı (§47 Y35-6)"
                                      % (hn, "tanımsız" if K is None else "yok (0)")))
