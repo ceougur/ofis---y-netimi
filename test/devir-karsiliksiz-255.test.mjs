@@ -66,7 +66,7 @@ describe("Ön Denetim: karşılığı girilmemiş ödeme bilgi satırı (S-PG-9 
     assert.equal(tek.neOldu, "Ahmet Yılmaz: 16.10.2026 tarihli 9.000,00 TL ödemenin karşılığı girilmemiş.");
     assert.equal(tek.neden, "Gider ise devirden sonra bu ödemenin karşılığı yazılamaz; yeni yılda carinin borcu görünür.");
     assert.deepEqual(tek.neYapmali, [KAPAT, AVANS]);
-    assert.equal(tek.nereye.ekran, "Cari");
+    assert.equal(tek.nereye.ekran, "Raporlar › Vade Takip"); // Karşılığını Yaz bu listede; çekle ödemede (Alacak Yaz) Cari
     await p.kayit(C, "credit", 2000, "2026-10-01");
     assert.equal((await satir()).neOldu, "Ahmet Yılmaz: 16.10.2026 tarihli 9.000,00 TL ödemenin 7.000,00 TL tutarındaki kısmının karşılığı girilmemiş.");
     // Karşılığını Yaz ile kapanınca satır kalkar.
@@ -80,6 +80,7 @@ describe("Ön Denetim: karşılığı girilmemiş ödeme bilgi satırı (S-PG-9 
     const cekli = await satir();
     assert.equal(cekli.neOldu, "Çekle Ödenen: 10.11.2026 tarihli 1.500,00 TL ödemenin karşılığı girilmemiş.");
     assert.deepEqual(cekli.neYapmali, [EVRAK, AVANS]);
+    assert.equal(cekli.nereye.ekran, "Cari");
     for (const [ad, tutar] of [["Bora", 600], ["Ceyda", 500], ["Deniz", 400], ["Emre", 300], ["Figen", 200], ["Gaye", 100]]) await p.kayit(await p.cari(ad, "other"), "out", tutar, "2026-12-01");
     await p.kilit("2026-12-31");
     const cok = await satir();

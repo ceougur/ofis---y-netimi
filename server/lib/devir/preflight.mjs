@@ -559,7 +559,7 @@ export function devirPreflight(facts = {}, plan = null, { isRoot = false, today 
         ...(open.evrak ? ["Çek / senetle ödediyseniz borcu devirden önce cari kartında Alacak Yaz ile girin"] : []),
         "Gerçekten avanssa bir şey yapmayın; devir sürer",
       ],
-      nereye: DEVIR_TARGETS.cari, adet: n,
+      nereye: open.elle ? DEVIR_TARGETS.vadeTakip : DEVIR_TARGETS.cari, adet: n,
     });
   }
   if (count(facts.iptalSuresi)) {

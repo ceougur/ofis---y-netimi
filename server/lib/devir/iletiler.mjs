@@ -131,6 +131,7 @@ export const DEVIR_TARGETS = Object.freeze({
   kasa: { ekran: "Kasa", hedef: "cash" },
   cari: { ekran: "Cari", hedef: "accounts" },
   supheli: { ekran: "Cari › Şüpheli Alacaklar", hedef: "accounts:doubtful" },
+  vadeTakip: { ekran: "Raporlar › Vade Takip", hedef: "reports:vade" }, // 2.5.5 (S-PG-9): 'Karşılığını Yaz' düğmesi bu listededir
   whatsapp: { ekran: "WhatsApp › Gönderimler", hedef: "whatsapp:batches" },
   mutabakatTesti: { ekran: "Yönetim › Sistem › Mutabakat Testi", hedef: "admin:integrity" },
   devirRaporu: { ekran: "Devir Raporu", hedef: "devir:report" },
