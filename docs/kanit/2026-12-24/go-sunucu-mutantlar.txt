@@ -1,0 +1,22 @@
+M1-gun-suzgeci-yok çıkış 1 # tests 38 # fail 1 # cancelled 0 
+    not ok 3 - 3 — geriye tarihli ödeme o günün sonundaki açık borçla ölçülür: K 2.000 (bugünkü görüntüden ölçen 5.000)
+M2-A-yeniden-olculur çıkış 1 # tests 38 # fail 4 # cancelled 0 
+    not ok 13 - 16 — işaretli ödeme Müşteri carisine taşınmaz: 409, iki carinin sayısı aynı; türü sonradan Müşteri olan caride düzeltilir
+    not ok 14 - işareti kaldırma: karşılık silinir, ödeme avans olur; hiçbir alan gönderilmezse değişmez (dokunmadan kaydet)
+    not ok 3 - 13 — alış 4.000 sonra Karşılığını Yaz: K 5.000; ödeme 6.000 yapılınca K 2.000, bakiye 0, faturanın Kalan'ı 0
+    not ok 6 - 6 ve 9 — tutar 12.000 → 10.000 → 2.000 → 12.000: K 7.000 → yok → 9.000; K 0 iken sil + geri al işareti korur
+M3-cift-kuyrukta-kalir çıkış 1 # tests 38 # fail 3 # cancelled 0 
+    not ok 19 - 20 — Alacak Yaşlandırma: 2.000 kendi gününden (65 gün), ödeme gününden değil; Nakit Akış'ta avans sayılmaz
+    not ok 4 - 4 — çift ile aynı gün Borç Yaz 2.000: açık kalem Borç Yaz'dır, avans yok
+    not ok 5 - 5 — sonradan girilen alış faturası 4.000 açık kalır (çift onu kapatmaz)
+M4-hesap-hep-77090 çıkış 1 # tests 38 # fail 3 # cancelled 0 
+    not ok 1 - 1 — borcu olmayan caride 9.000 Kira: bakiye 0, Kasa −9.000, 770 = 9.000, Vade Takip'te kalem yok
+    not ok 2 - 2 — açık borç 3.000, ödeme 12.000: A 3.000, K 9.000; Mizan 770 = 12.000 (bölmeyen 15.000)
+    not ok 2 - mobil ödeme: Gider Ödemesi masaüstüyle aynı ucu kullanır (A 3.000, K 6.000); varsayılan mobilden gönderilmez
+M5-supheli-suzgeci-yok çıkış 1 # tests 38 # fail 1 # cancelled 0 
+    not ok 18 - 19 — şüpheli kayıt karşılıktan etkilenmez: şüpheli kalan 1.000, bakiye 1.000
+M6-yaslandirma-cift-yok çıkış 1 # tests 38 # fail 1 # cancelled 0 
+    not ok 19 - 20 — Alacak Yaşlandırma: 2.000 kendi gününden (65 gün), ödeme gününden değil; Nakit Akış'ta avans sayılmaz
+M7-toplu-K-buyumez çıkış 1 # tests 38 # fail 1 # cancelled 0 
+    not ok 2 - 12 — işaretli ödemede yeniden doğan avans: var olan karşılık BÜYÜR (tek satır 12.000); sil + geri al aynı
+ÇIKIŞ 0

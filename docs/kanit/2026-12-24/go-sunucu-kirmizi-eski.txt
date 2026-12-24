@@ -1,0 +1,1431 @@
+TAP version 13
+# (node:26054) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 go — Alacak Yaz'ın nedeni
+    # Subtest: 22 — 1.750 indirim, 400 diğer: 611 = 1.750, 770.90 = 400; Gelir Tablosu Satış İndirimleri 1.750
+    not ok 1 - 22 — 1.750 indirim, 400 diğer: 611 = 1.750, 770.90 = 400; Gelir Tablosu Satış İndirimleri 1.750
+      ---
+      duration_ms: 97.000481
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/alacak-nedeni-255.test.mjs:20:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   0,
+        +   2150,
+        +   0
+        -   1750,
+        -   400,
+        -   1750
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 1750
+        1: 400
+        2: 1750
+      actual:
+        0: 0
+        1: 2150
+        2: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        esit (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255-ortak.mjs:77:57)
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/alacak-nedeni-255.test.mjs:24:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: 23 — sil + geri al nedeni korur; yön Borç'a dönüp yeniden Alacak olunca neden boşalır
+    not ok 2 - 23 — sil + geri al nedeni korur; yön Borç'a dönüp yeniden Alacak olunca neden boşalır
+      ---
+      duration_ms: 83.609615
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/alacak-nedeni-255.test.mjs:31:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   0,
+        +   2150
+        -   1750,
+        -   400
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 1750
+        1: 400
+      actual:
+        0: 0
+        1: 2150
+      operator: 'deepStrictEqual'
+      stack: |-
+        esit (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255-ortak.mjs:77:57)
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/alacak-nedeni-255.test.mjs:35:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 24 — carinin türü sonradan Tedarikçi olur: 611 = 1.750 kalır
+    not ok 3 - 24 — carinin türü sonradan Tedarikçi olur: 611 = 1.750 kalır
+      ---
+      duration_ms: 71.826264
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/alacak-nedeni-255.test.mjs:45:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        
+        0 !== 90
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 90
+      actual: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        esit (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255-ortak.mjs:77:57)
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/alacak-nedeni-255.test.mjs:51:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 24b / 24c — müşteriden müşteriye taşınan neden KORUNUR; Tedarikçi'ye taşınan boşalır
+    not ok 4 - 24b / 24c — müşteriden müşteriye taşınan neden KORUNUR; Tedarikçi'ye taşınan boşalır
+      ---
+      duration_ms: 93.27196
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/alacak-nedeni-255.test.mjs:54:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   0,
+            300,
+        -   0
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 300
+        1: 0
+      actual:
+        0: 0
+        1: 300
+      operator: 'deepStrictEqual'
+      stack: |-
+        esit (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255-ortak.mjs:77:57)
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/alacak-nedeni-255.test.mjs:59:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: dolu neden yalnız müşterinin Alacak Yaz kaydında: 400 reason-invalid; boş neden her türde kabul
+    not ok 5 - dolu neden yalnız müşterinin Alacak Yaz kaydında: 400 reason-invalid; boş neden her türde kabul
+      ---
+      duration_ms: 32.200232
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/alacak-nedeni-255.test.mjs:65:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        beklenen 400 reason-invalid, gelen 200 {"id":"account-15516fa7-93f7-48cd-aae8-6bb94247ba65","refNo":"6","type":"supplier","name":"N Tedarikçi","phone":"","email":"","address":"","registeredOn":"2026-01-02","groupId":null,"subgroupId":null,"note":"","caseKey":"","caseSource":"","caseTitle":"","status":"active","taxNo":"","taxOffice":"","m
+        
+        200 !== 400
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 400
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        red (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255-ortak.mjs:80:10)
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/alacak-nedeni-255.test.mjs:68:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 25 / 26 — Değersiz'li cariyi alacaklı yapan yeni Alacak Yaz sorulur (SONUÇ alacağı 300 TL); onayla kaydedilir
+    not ok 6 - 25 / 26 — Değersiz'li cariyi alacaklı yapan yeni Alacak Yaz sorulur (SONUÇ alacağı 300 TL); onayla kaydedilir
+      ---
+      duration_ms: 134.083786
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/alacak-nedeni-255.test.mjs:75:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        beklenen 409 credit-over-write-off, gelen 200 {"id":"account-a0e25998-3cea-421d-80b5-7c6c254e4523","refNo":"7","type":"customer","name":"N Değersiz","phone":"","email":"","address":"","registeredOn":"2026-01-02","groupId":null,"subgroupId":null,"note":"","caseKey":"","caseSource":"","caseTitle":"","status":"active","taxNo":"","taxOffice":"","me
+        
+        200 !== 409
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 409
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        red (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255-ortak.mjs:80:10)
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/alacak-nedeni-255.test.mjs:85:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..6
+not ok 1 - 2.5.5 go — Alacak Yaz'ın nedeni
+  ---
+  duration_ms: 1056.419896
+  type: 'suite'
+  location: '/root/destek-ortam/go-sunucu/eski/test/alacak-nedeni-255.test.mjs:9:1'
+  failureType: 'subtestsFailed'
+  error: '6 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:26055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 go — hatırlatma ve ekstre iletisi
+    # Subtest: 27 / 28 — hatırlatma 2.000 (vade 01.10); kartta 11.000; yalnız avansı olan elenir; müşteri ödemesi bugünkü gibi
+    not ok 1 - 27 / 28 — hatırlatma 2.000 (vade 01.10); kartta 11.000; yalnız avansı olan elenir; müşteri ödemesi bugünkü gibi
+      ---
+      duration_ms: 32.495295
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/avans-hatirlatma-255.test.mjs:36:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+        +   avans: '',
+        +   cek: '',
+        +   cift: '',
+        -   avans: 'Gecikmiş Borç Yok',
+        -   cek: 'Gecikmiş Borç Yok',
+        -   cift: 'Gecikmiş Borç Yok',
+            eskiAvans: '',
+            karma: '',
+            musteri: '',
+            tedarikci: 'Tedarikçi'
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        karma: ''
+        eskiAvans: ''
+        avans: 'Gecikmiş Borç Yok'
+        cek: 'Gecikmiş Borç Yok'
+        musteri: ''
+        cift: 'Gecikmiş Borç Yok'
+        tedarikci: 'Tedarikçi'
+      actual:
+        karma: ''
+        eskiAvans: ''
+        avans: ''
+        cek: ''
+        musteri: ''
+        cift: ''
+        tedarikci: 'Tedarikçi'
+      operator: 'deepStrictEqual'
+      stack: |-
+        esit (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255-ortak.mjs:77:57)
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/avans-hatirlatma-255.test.mjs:39:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: kart: Gecikmiş Borç AYNEN, hatırlatma alanları ayrı; waFacts = kart
+    not ok 2 - kart: Gecikmiş Borç AYNEN, hatırlatma alanları ayrı; waFacts = kart
+      ---
+      duration_ms: 5.93952
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/avans-hatirlatma-255.test.mjs:48:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        karma
+        + actual - expected
+        
+          [
+            11000,
+            2,
+            '2026-10-01',
+        +   undefined,
+        +   undefined,
+        +   undefined
+        -   2000,
+        -   1,
+        -   '2026-10-01'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 11000
+        1: 2
+        2: '2026-10-01'
+        3: 2000
+        4: 1
+        5: '2026-10-01'
+      actual:
+        0: 11000
+        1: 2
+        2: '2026-10-01'
+      operator: 'deepStrictEqual'
+      stack: |-
+        esit (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255-ortak.mjs:77:57)
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/avans-hatirlatma-255.test.mjs:53:7)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 27b / 27c — toplu Cari Ekstresi iletisi: 'Vadesi geçen: 1 kalem, 2.000,00 TL'; yalnız avansı olanda satır YOK; Güncel bakiye değişmez
+    not ok 3 - 27b / 27c — toplu Cari Ekstresi iletisi: 'Vadesi geçen: 1 kalem, 2.000,00 TL'; yalnız avansı olanda satır YOK; Güncel bakiye değişmez
+      ---
+      duration_ms: 8.291838
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/avans-hatirlatma-255.test.mjs:69:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+        +   amount: 11000,
+        +   count: 2
+        -   amount: 2000,
+        -   count: 1
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        count: 1
+        amount: 2000
+      actual:
+        count: 2
+        amount: 11000
+      operator: 'deepStrictEqual'
+      stack: |-
+        esit (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255-ortak.mjs:77:57)
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/avans-hatirlatma-255.test.mjs:72:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 2 - 2.5.5 go — hatırlatma ve ekstre iletisi
+  ---
+  duration_ms: 1000.153525
+  type: 'suite'
+  location: '/root/destek-ortam/go-sunucu/eski/test/avans-hatirlatma-255.test.mjs:11:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:26061) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 ZEMİN Z2 — 2.5.4'ün gerçek koduyla (ace3aad17) devredilmiş dosyada Devri Yenile
+    # Subtest: ön koşul: canlı dosya 69'a göç etti, devrin kaynağı 68'de; sayılar 2.5.4'ün okuduğuyla aynı
+    ok 1 - ön koşul: canlı dosya 69'a göç etti, devrin kaynağı 68'de; sayılar 2.5.4'ün okuduğuyla aynı
+      ---
+      duration_ms: 157.584079
+      type: 'test'
+      ...
+    # Subtest: boş yer yetmezse nedeni açıkça yazılır ('Beklenmeyen Hata' değil); şirket açık kalır, hiçbir dosya değişmez
+    ok 2 - boş yer yetmezse nedeni açıkça yazılır ('Beklenmeyen Hata' değil); şirket açık kalır, hiçbir dosya değişmez
+      ---
+      duration_ms: 288.910679
+      type: 'test'
+      ...
+    # Subtest: Vazgeç: kopya göç etmiştir (taban ve oturum 69), yedek 68'de ve bayt bayt aynıdır; canlı ve arşiv değişmez, çalışma klasörü silinir
+    ok 3 - Vazgeç: kopya göç etmiştir (taban ve oturum 69), yedek 68'de ve bayt bayt aynıdır; canlı ve arşiv değişmez, çalışma klasörü silinir
+      ---
+      duration_ms: 131.285709
+      type: 'test'
+      ...
+    # Subtest: oturum açıkken program kapanırsa: yeniden açılışta çalışma klasörü silinir, yedek / canlı / arşiv aynıdır; Devri Yenile yeniden başlar
+    ok 4 - oturum açıkken program kapanırsa: yeniden açılışta çalışma klasörü silinir, yedek / canlı / arşiv aynıdır; Devri Yenile yeniden başlar
+      ---
+      duration_ms: 443.319936
+      type: 'test'
+      ...
+    # Subtest: Aralık düzeltmeleri + Bitir: 001 ve 002'de bütün sayılar hiç devredilmemiş dosyayla aynı; Mutabakat yeşil; yedek değişmedi
+    ok 5 - Aralık düzeltmeleri + Bitir: 001 ve 002'de bütün sayılar hiç devredilmemiş dosyayla aynı; Mutabakat yeşil; yedek değişmedi
+      ---
+      duration_ms: 2124.576967
+      type: 'test'
+      ...
+    # Subtest: ikinci yenileme saklanan (göç etmiş) kaynaktan başlar
+    ok 6 - ikinci yenileme saklanan (göç etmiş) kaynaktan başlar
+      ---
+      duration_ms: 249.176082
+      type: 'test'
+      ...
+    1..6
+ok 3 - 2.5.5 ZEMİN Z2 — 2.5.4'ün gerçek koduyla (ace3aad17) devredilmiş dosyada Devri Yenile
+  ---
+  duration_ms: 8685.102945
+  type: 'suite'
+  ...
+# (node:26096) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:26096) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:26096) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 go — kilit izi ve kapı
+    # Subtest: 30 — kilitli eski sürüm verisi güncellenir: Mutabakat Testi uyarısız, eski koşunun izi kendi tanımıyla; sonra gider ödemesi yazılır
+    not ok 1 - 30 — kilitli eski sürüm verisi güncellenir: Mutabakat Testi uyarısız, eski koşunun izi kendi tanımıyla; sonra gider ödemesi yazılır
+      ---
+      duration_ms: 1835.017232
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/gider-kilit-izi-255.test.mjs:20:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   undefined,
+        +   6000
+        -   {
+        -     amount: 5000,
+        -     open: 0
+        -   },
+        -   1000
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          amount: 5000
+          open: 0
+        1: 1000
+      actual:
+        1: 6000
+      operator: 'deepStrictEqual'
+      stack: |-
+        esit (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255-ortak.mjs:77:57)
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/gider-kilit-izi-255.test.mjs:51:9)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: kapı: kaydet / düzelt / sil / toplu yaz kapsam süzgecinde kalır (tam denetime DÜŞMEZ)
+    not ok 2 - kapı: kaydet / düzelt / sil / toplu yaz kapsam süzgecinde kalır (tam denetime DÜŞMEZ)
+      ---
+      duration_ms: 482.057988
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/gider-kilit-izi-255.test.mjs:61:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        
+        0 !== 1
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 1
+      actual: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        esit (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255-ortak.mjs:77:57)
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/gider-kilit-izi-255.test.mjs:75:7)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:26096) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: iki alan kilit izinde: kapı dışı değişiklik güncel izi değiştirir, 2.5.2 tanımının izini değiştirmez; kapıdan geçen yazım reddedilir
+    not ok 3 - iki alan kilit izinde: kapı dışı değişiklik güncel izi değiştirir, 2.5.2 tanımının izini değiştirmez; kapıdan geçen yazım reddedilir
+      ---
+      duration_ms: 746.945621
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/gider-kilit-izi-255.test.mjs:93:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        
+        '2.5.2' !== '2.5.5'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: '2.5.5'
+      actual: '2.5.2'
+      operator: 'deepStrictEqual'
+      stack: |-
+        esit (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255-ortak.mjs:77:57)
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/gider-kilit-izi-255.test.mjs:103:7)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 4 - 2.5.5 go — kilit izi ve kapı
+  ---
+  duration_ms: 3068.356486
+  type: 'suite'
+  location: '/root/destek-ortam/go-sunucu/eski/test/gider-kilit-izi-255.test.mjs:19:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:26103) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 go — Gider Ödemesi: kaydet, düzelt, sil, geri al
+    # Subtest: 1 — borcu olmayan caride 9.000 Kira: bakiye 0, Kasa −9.000, 770 = 9.000, Vade Takip'te kalem yok
+    not ok 1 - 1 — borcu olmayan caride 9.000 Kira: bakiye 0, Kasa −9.000, 770 = 9.000, Vade Takip'te kalem yok
+      ---
+      duration_ms: 125.222162
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:25:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + undefined
+        - {
+        -   amount: 9000,
+        -   open: 0
+        - }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        amount: 9000
+        open: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        esit (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255-ortak.mjs:77:57)
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:30:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: 2 — açık borç 3.000, ödeme 12.000: A 3.000, K 9.000; Mizan 770 = 12.000 (bölmeyen 15.000)
+    not ok 2 - 2 — açık borç 3.000, ödeme 12.000: A 3.000, K 9.000; Mizan 770 = 12.000 (bölmeyen 15.000)
+      ---
+      duration_ms: 88.534164
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:46:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + undefined
+        - {
+        -   amount: 9000,
+        -   open: 3000
+        - }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        amount: 9000
+        open: 3000
+      operator: 'deepStrictEqual'
+      stack: |-
+        esit (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255-ortak.mjs:77:57)
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:49:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 3 — geriye tarihli ödeme o günün sonundaki açık borçla ölçülür: K 2.000 (bugünkü görüntüden ölçen 5.000)
+    not ok 3 - 3 — geriye tarihli ödeme o günün sonundaki açık borçla ölçülür: K 2.000 (bugünkü görüntüden ölçen 5.000)
+      ---
+      duration_ms: 69.009821
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:56:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        open-payable: 404 {"ok":false,"error":"Endpoint bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///root/destek-ortam/go-sunucu/eski/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:60:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 4 — çift ile aynı gün Borç Yaz 2.000: açık kalem Borç Yaz'dır, avans yok
+    not ok 4 - 4 — çift ile aynı gün Borç Yaz 2.000: açık kalem Borç Yaz'dır, avans yok
+      ---
+      duration_ms: 64.981509
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:70:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        
+        11000 !== 2000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 2000
+      actual: 11000
+      operator: 'deepStrictEqual'
+      stack: |-
+        esit (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255-ortak.mjs:77:57)
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:74:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 5 — sonradan girilen alış faturası 4.000 açık kalır (çift onu kapatmaz)
+    not ok 5 - 5 — sonradan girilen alış faturası 4.000 açık kalır (çift onu kapatmaz)
+      ---
+      duration_ms: 73.54741
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:79:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        
+        5000 !== -4000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: -4000
+      actual: 5000
+      operator: 'deepStrictEqual'
+      stack: |-
+        esit (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255-ortak.mjs:77:57)
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:83:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 6 ve 9 — tutar 12.000 → 10.000 → 2.000 → 12.000: K 7.000 → yok → 9.000; K 0 iken sil + geri al işareti korur
+    not ok 6 - 6 ve 9 — tutar 12.000 → 10.000 → 2.000 → 12.000: K 7.000 → yok → 9.000; K 0 iken sil + geri al işareti korur
+      ---
+      duration_ms: 88.887122
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:87:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + undefined
+        - {
+        -   amount: 7000,
+        -   open: 3000
+        - }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        amount: 7000
+        open: 3000
+      operator: 'deepStrictEqual'
+      stack: |-
+        esit (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255-ortak.mjs:77:57)
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:89:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 7 — ödeme boş cariye taşınır: açık borca giden kısım YENİ caride ölçülür (T2'de 0 → K 12.000)
+    not ok 7 - 7 — ödeme boş cariye taşınır: açık borca giden kısım YENİ caride ölçülür (T2'de 0 → K 12.000)
+      ---
+      duration_ms: 107.900586
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:109:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + undefined
+        - {
+        -   amount: 12000,
+        -   open: 0
+        - }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        amount: 12000
+        open: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        esit (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255-ortak.mjs:77:57)
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:113:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 8 — ödeme silinir (Silinenler'de TEK öğe) ve geri alınır: çift birlikte gider, birlikte döner
+    not ok 8 - 8 — ödeme silinir (Silinenler'de TEK öğe) ve geri alınır: çift birlikte gider, birlikte döner
+      ---
+      duration_ms: 89.490121
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:120:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'id')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:123:98)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 10 — karşılık tek başına silinmez / düzeltilmez: 409 expense-linked
+    not ok 9 - 10 — karşılık tek başına silinmez / düzeltilmez: 409 expense-linked
+      ---
+      duration_ms: 35.439924
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:139:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'id')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:142:32)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 11 — kutu sonradan işaretlenir: K kalemin KALANI kadar (7.000), tarihi ödemenin günü
+    not ok 10 - 11 — kutu sonradan işaretlenir: K kalemin KALANI kadar (7.000), tarihi ödemenin günü
+      ---
+      duration_ms: 90.023271
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:151:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + undefined
+        - {
+        -   amount: 7000,
+        -   open: 2000
+        - }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        amount: 7000
+        open: 2000
+      operator: 'deepStrictEqual'
+      stack: |-
+        esit (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255-ortak.mjs:77:57)
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:155:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 14 — tek istekte tutar 6.000 + işaret: K 5.000 (eski tutarla ölçen 4.000)
+    not ok 11 - 14 — tek istekte tutar 6.000 + işaret: K 5.000 (eski tutarla ölçen 4.000)
+      ---
+      duration_ms: 77.348403
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:160:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + undefined
+        - {
+        -   amount: 5000,
+        -   open: 1000
+        - }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        amount: 5000
+        open: 1000
+      operator: 'deepStrictEqual'
+      stack: |-
+        esit (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255-ortak.mjs:77:57)
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:164:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 15 — tek istekte cari T2 + işaret: T2'de A 3.000, K 2.000
+    not ok 12 - 15 — tek istekte cari T2 + işaret: T2'de A 3.000, K 2.000
+      ---
+      duration_ms: 94.609904
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:168:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + undefined
+        - {
+        -   amount: 2000,
+        -   open: 3000
+        - }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        amount: 2000
+        open: 3000
+      operator: 'deepStrictEqual'
+      stack: |-
+        esit (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255-ortak.mjs:77:57)
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:173:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 16 — işaretli ödeme Müşteri carisine taşınmaz: 409, iki carinin sayısı aynı; türü sonradan Müşteri olan caride düzeltilir
+    not ok 13 - 16 — işaretli ödeme Müşteri carisine taşınmaz: 409, iki carinin sayısı aynı; türü sonradan Müşteri olan caride düzeltilir
+      ---
+      duration_ms: 95.119903
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:177:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        beklenen 409 expense-customer, gelen 200 {"id":"account-200b2bb6-be3a-46c8-9259-37eef3e6eb6b","refNo":"16","type":"customer","name":"H16 Müşteri","phone":"","email":"","address":"","registeredOn":"2026-01-02","groupId":null,"subgroupId":null,"note":"","caseKey":"","caseSource":"","caseTitle":"","status":"active","taxNo":"","taxOffice":"","
+        
+        200 !== 409
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 409
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        red (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255-ortak.mjs:80:10)
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:180:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: işareti kaldırma: karşılık silinir, ödeme avans olur; hiçbir alan gönderilmezse değişmez (dokunmadan kaydet)
+    not ok 14 - işareti kaldırma: karşılık silinir, ödeme avans olur; hiçbir alan gönderilmezse değişmez (dokunmadan kaydet)
+      ---
+      duration_ms: 61.559532
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:195:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'code')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:199:194)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: varsayılan ('Bu caride hep işaretli gelsin') carinin bilgi alanıdır: updated_at değişmez; kapanınca '' olur
+    not ok 15 - varsayılan ('Bu caride hep işaretli gelsin') carinin bilgi alanıdır: updated_at değişmez; kapanınca '' olur
+      ---
+      duration_ms: 20.241171
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:206:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        
+        undefined !== ''
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: ''
+      operator: 'deepStrictEqual'
+      stack: |-
+        esit (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255-ortak.mjs:77:57)
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:210:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: girdi denetimi: listede olmayan tür 400, Müşteri 409, faturaya bağlı 409, POS İadesi 409; hiçbiri satır yazmaz
+    not ok 16 - girdi denetimi: listede olmayan tür 400, Müşteri 409, faturaya bağlı 409, POS İadesi 409; hiçbiri satır yazmaz
+      ---
+      duration_ms: 58.544123
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:221:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        beklenen 400 expense-code-invalid, gelen 200 {"id":"account-0e72f852-e84a-409f-81a5-93addc1127a1","refNo":"19","type":"supplier","name":"Girdi","phone":"","email":"","address":"","registeredOn":"2026-01-02","groupId":null,"subgroupId":null,"note":"","caseKey":"","caseSource":"","caseTitle":"","status":"active","taxNo":"","taxOffice":"","mersis
+        
+        200 !== 400
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 400
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        red (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255-ortak.mjs:80:10)
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:226:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: yinelenen istek: ikinci satır ve ikinci karşılık yok; expenseWritten yok
+    not ok 17 - yinelenen istek: ikinci satır ve ikinci karşılık yok; expenseWritten yok
+      ---
+      duration_ms: 45.455969
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:243:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            true,
+            'aentry-381ac26f-867f-43f3-b64b-af0f5616a637',
+            undefined,
+        +   1
+        -   2
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: true
+        1: 'aentry-381ac26f-867f-43f3-b64b-af0f5616a637'
+        3: 2
+      actual:
+        0: true
+        1: 'aentry-381ac26f-867f-43f3-b64b-af0f5616a637'
+        3: 1
+      operator: 'deepStrictEqual'
+      stack: |-
+        esit (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255-ortak.mjs:77:57)
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:248:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 19 — şüpheli kayıt karşılıktan etkilenmez: şüpheli kalan 1.000, bakiye 1.000
+    not ok 18 - 19 — şüpheli kayıt karşılıktan etkilenmez: şüpheli kalan 1.000, bakiye 1.000
+      ---
+      duration_ms: 51.271221
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:251:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        
+        0 !== 9000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 9000
+      actual: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        esit (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255-ortak.mjs:77:57)
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:256:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 20 — Alacak Yaşlandırma: 2.000 kendi gününden (65 gün), ödeme gününden değil; Nakit Akış'ta avans sayılmaz
+    not ok 19 - 20 — Alacak Yaşlandırma: 2.000 kendi gününden (65 gün), ödeme gününden değil; Nakit Akış'ta avans sayılmaz
+      ---
+      duration_ms: 122.287324
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:265:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+              '2026-09-01',
+              2000
+            ],
+        +   [
+        +     '2026-10-16',
+        +     9000
+        +   ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: '2026-09-01'
+          1: 2000
+      actual:
+        0:
+          0: '2026-09-01'
+          1: 2000
+        1:
+          0: '2026-10-16'
+          1: 9000
+      operator: 'deepStrictEqual'
+      stack: |-
+        esit (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255-ortak.mjs:77:57)
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:277:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..19
+not ok 5 - 2.5.5 go — Gider Ödemesi: kaydet, düzelt, sil, geri al
+  ---
+  duration_ms: 1998.048956
+  type: 'suite'
+  location: '/root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:12:1'
+  failureType: 'subtestsFailed'
+  error: '19 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 2.5.5 go — Gider Raporu, Kasa 'Engelle'
+    # Subtest: 21 — Gider Raporu: Kira 10.000, KDV 200, Belge 1, Gider Ödemesi 1; toplam = satırlar
+    not ok 1 - 21 — Gider Raporu: Kira 10.000, KDV 200, Belge 1, Gider Ödemesi 1; toplam = satırlar
+      ---
+      duration_ms: 496.590417
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:283:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            'Ay',
+            'Gider Türü',
+            'Hesap',
+            'Belge',
+        -   'Gider Ödemesi',
+            'Tutar (KDV Hariç)',
+            'KDV',
+            'Pay'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'Ay'
+        1: 'Gider Türü'
+        2: 'Hesap'
+        3: 'Belge'
+        4: 'Gider Ödemesi'
+        5: 'Tutar (KDV Hariç)'
+        6: 'KDV'
+        7: 'Pay'
+      actual:
+        0: 'Ay'
+        1: 'Gider Türü'
+        2: 'Hesap'
+        3: 'Belge'
+        4: 'Tutar (KDV Hariç)'
+        5: 'KDV'
+        6: 'Pay'
+      operator: 'deepStrictEqual'
+      stack: |-
+        esit (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255-ortak.mjs:77:57)
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:292:7)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 29 — Kasa eksiye düşmeyi 'Engelle': 409, caride hiç satır yok (karşılık da geri alınır)
+    not ok 2 - 29 — Kasa eksiye düşmeyi 'Engelle': 409, caride hiç satır yok (karşılık da geri alınır)
+      ---
+      duration_ms: 534.390926
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:304:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            0,
+            0,
+            100,
+        +   undefined
+        -   ''
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 0
+        1: 0
+        2: 100
+        3: ''
+      actual:
+        0: 0
+        1: 0
+        2: 100
+      operator: 'deepStrictEqual'
+      stack: |-
+        esit (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255-ortak.mjs:77:57)
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:312:7)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 6 - 2.5.5 go — Gider Raporu, Kasa 'Engelle'
+  ---
+  duration_ms: 1031.600606
+  type: 'suite'
+  location: '/root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255.test.mjs:282:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:26166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 go — Karşılığını Yaz (kilitsiz)
+    # Subtest: 11 — kalemin KALANI yazılır (7.000), tarihi ödemenin günü; aynı istek iki kez → ikinci satır yok
+    not ok 1 - 11 — kalemin KALANI yazılır (7.000), tarihi ödemenin günü; aynı istek iki kez → ikinci satır yok
+      ---
+      duration_ms: 124.508778
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/gider-odemesi-toplu-255.test.mjs:25:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        adaylar: 404 {"ok":false,"error":"Cari bulunamadı. Silinmiş olabilir."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///root/destek-ortam/go-sunucu/eski/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-toplu-255.test.mjs:29:18)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: 12 — işaretli ödemede yeniden doğan avans: var olan karşılık BÜYÜR (tek satır 12.000); sil + geri al aynı
+    not ok 2 - 12 — işaretli ödemede yeniden doğan avans: var olan karşılık BÜYÜR (tek satır 12.000); sil + geri al aynı
+      ---
+      duration_ms: 100.095136
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/gider-odemesi-toplu-255.test.mjs:45:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   12000,
+        +   undefined
+        -   3000,
+        -   3000
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 3000
+        1: 3000
+      actual:
+        0: 12000
+      operator: 'deepStrictEqual'
+      stack: |-
+        esit (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255-ortak.mjs:77:57)
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-toplu-255.test.mjs:51:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 13 — alış 4.000 sonra Karşılığını Yaz: K 5.000; ödeme 6.000 yapılınca K 2.000, bakiye 0, faturanın Kalan'ı 0
+    not ok 3 - 13 — alış 4.000 sonra Karşılığını Yaz: K 5.000; ödeme 6.000 yapılınca K 2.000, bakiye 0, faturanın Kalan'ı 0
+      ---
+      duration_ms: 82.840216
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/gider-odemesi-toplu-255.test.mjs:63:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        yaz: 405 {"ok":false,"error":"Bu yöntem desteklenmiyor."}
+        
+        405 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 405
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///root/destek-ortam/go-sunucu/eski/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-toplu-255.test.mjs:67:11)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 18 — kalemlerden biri arada silindi: 409 expense-stale, HİÇBİRİ yazılmaz; kalanı değişen de öyle
+    not ok 4 - 18 — kalemlerden biri arada silindi: 409 expense-stale, HİÇBİRİ yazılmaz; kalanı değişen de öyle
+      ---
+      duration_ms: 66.654047
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/gider-odemesi-toplu-255.test.mjs:72:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        beklenen 409 expense-stale, gelen 405 {"ok":false,"error":"Bu yöntem desteklenmiyor."}
+        
+        405 !== 409
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 409
+      actual: 405
+      operator: 'strictEqual'
+      stack: |-
+        red (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255-ortak.mjs:80:10)
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-toplu-255.test.mjs:77:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: girdi: 0 kalem, 501 kalem, aynı ödeme iki kez, listede olmayan tür reddedilir
+    not ok 5 - girdi: 0 kalem, 501 kalem, aynı ödeme iki kez, listede olmayan tür reddedilir
+      ---
+      duration_ms: 37.771383
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/gider-odemesi-toplu-255.test.mjs:83:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        
+        405 !== 400
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 400
+      actual: 405
+      operator: 'deepStrictEqual'
+      stack: |-
+        esit (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-255-ortak.mjs:77:57)
+        TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-toplu-255.test.mjs:86:5)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 16b — Müşteri'ye ÇEKLE ödeme: neden 'Müşteri carisi' (çek nedeninden önce); bağlı ve POS nedenleri
+    not ok 6 - 16b — Müşteri'ye ÇEKLE ödeme: neden 'Müşteri carisi' (çek nedeninden önce); bağlı ve POS nedenleri
+      ---
+      duration_ms: 36.572686
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/gider-odemesi-toplu-255.test.mjs:95:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        adaylar: 404 {"ok":false,"error":"Cari bulunamadı. Silinmiş olabilir."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///root/destek-ortam/go-sunucu/eski/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-toplu-255.test.mjs:98:20)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..6
+not ok 7 - 2.5.5 go — Karşılığını Yaz (kilitsiz)
+  ---
+  duration_ms: 982.64016
+  type: 'suite'
+  location: '/root/destek-ortam/go-sunucu/eski/test/gider-odemesi-toplu-255.test.mjs:18:1'
+  failureType: 'subtestsFailed'
+  error: '6 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:26166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 go — Karşılığını Yaz (Dönem Kilidi)
+    # Subtest: 17 — kilit 31.10: yazılan 1 / 2.500; yazılamayan 3, üç ayrı neden
+    not ok 1 - 17 — kilit 31.10: yazılan 1 / 2.500; yazılamayan 3, üç ayrı neden
+      ---
+      duration_ms: 923.131432
+      type: 'test'
+      location: '/root/destek-ortam/go-sunucu/eski/test/gider-odemesi-toplu-255.test.mjs:108:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        adaylar: 404 {"ok":false,"error":"Cari bulunamadı. Silinmiş olabilir."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///root/destek-ortam/go-sunucu/eski/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/go-sunucu/eski/test/gider-odemesi-toplu-255.test.mjs:120:21)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 8 - 2.5.5 go — Karşılığını Yaz (Dönem Kilidi)
+  ---
+  duration_ms: 923.943705
+  type: 'suite'
+  location: '/root/destek-ortam/go-sunucu/eski/test/gider-odemesi-toplu-255.test.mjs:107:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:26173) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 göç 69 — yeni dosya
+    # Subtest: son göç 69; sütunların türü, varsayılanı, kısmi dizinler ve devir_history
+    ok 1 - son göç 69; sütunların türü, varsayılanı, kısmi dizinler ve devir_history
+      ---
+      duration_ms: 156.880038
+      type: 'test'
+      ...
+    # Subtest: devir_history'de cari ve yıl başına tek satır; boş alan yazılamaz
+    ok 2 - devir_history'de cari ve yıl başına tek satır; boş alan yazılamaz
+      ---
+      duration_ms: 142.307256
+      type: 'test'
+      ...
+    1..2
+ok 9 - 2.5.5 göç 69 — yeni dosya
+  ---
+  duration_ms: 300.188481
+  type: 'suite'
+  ...
+# Subtest: 2.5.5 göç 69 — 2.5.4'ün gerçek koduyla (ace3aad17) üretilmiş dosya: satırlar ve sayılar değişmez
+    # Subtest: göç 69 uygulandı, önce tam yedek alındı; şema yeni dosyayla aynı
+    ok 1 - göç 69 uygulandı, önce tam yedek alındı; şema yeni dosyayla aynı
+      ---
+      duration_ms: 1.41066
+      type: 'test'
+      ...
+    # Subtest: eski satırların hepsi aynı; yalnız açılışın yazdığı tablolar değişebilir
+    ok 2 - eski satırların hepsi aynı; yalnız açılışın yazdığı tablolar değişebilir
+      ---
+      duration_ms: 5.279986
+      type: 'test'
+      ...
+    # Subtest: yeni alanlar 'kullanılmıyor' değerinde: ödeme Gider Ödemesi değil, eski iptal deftere girmez, değersiz satırda KDV payı yok
+    ok 3 - yeni alanlar 'kullanılmıyor' değerinde: ödeme Gider Ödemesi değil, eski iptal deftere girmez, değersiz satırda KDV payı yok
+      ---
+      duration_ms: 0.442679
+      type: 'test'
+      ...
+    # Subtest: cari bakiyeleri, Gecikmiş Borç, taksitler, şüpheli ve hesap mizanı 2.5.4'ün okuduğuyla aynı; Mutabakat yeşil
+    ok 4 - cari bakiyeleri, Gecikmiş Borç, taksitler, şüpheli ve hesap mizanı 2.5.4'ün okuduğuyla aynı; Mutabakat yeşil
+      ---
+      duration_ms: 134.334477
+      type: 'test'
+      ...
+    1..4
+ok 10 - 2.5.5 göç 69 — 2.5.4'ün gerçek koduyla (ace3aad17) üretilmiş dosya: satırlar ve sayılar değişmez
+  ---
+  duration_ms: 1506.835496
+  type: 'suite'
+  ...
+# Subtest: 2.5.5 göç 69 — devir_history sıradan devirde taşınmaz: önceki devrin satırı arşivde kalır, yeni yılda budanır; yeni devrin satırı yeni yılda durur
+    # Subtest: sayım: 2026 devrinin iki satırı kesim gününden önce, 2027 devrininki sonra
+    ok 1 - sayım: 2026 devrinin iki satırı kesim gününden önce, 2027 devrininki sonra
+      ---
+      duration_ms: 190.186174
+      type: 'test'
+      ...
+    # Subtest: arşiv
+    ok 2 - arşiv
+      ---
+      duration_ms: 146.13128
+      type: 'test'
+      ...
+    # Subtest: yeni yıl
+    ok 3 - yeni yıl
+      ---
+      duration_ms: 140.572315
+      type: 'test'
+      ...
+    1..3
+ok 11 - 2.5.5 göç 69 — devir_history sıradan devirde taşınmaz: önceki devrin satırı arşivde kalır, yeni yılda budanır; yeni devrin satırı yeni yılda durur
+  ---
+  duration_ms: 477.22594
+  type: 'suite'
+  ...
+1..11
+# tests 55
+# suites 11
+# pass 15
+# fail 40
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9103.186621
+
+[kanit] başarısız testler (25+):
+  ✖ 2.5.5 go — Alacak Yaz'ın nedeni › 22 — 1.750 indirim, 400 diğer: 611 = 1.750, 770.90 = 400; Gelir Tablosu Satış İndirimleri 1.750 [test/alacak-nedeni-255.test.mjs:20:3] — Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )
+  ✖ 2.5.5 go — Alacak Yaz'ın nedeni › 23 — sil + geri al nedeni korur; yön Borç'a dönüp yeniden Alacak olunca neden boşalır [test/alacak-nedeni-255.test.mjs:31:3] — Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )
+  ✖ 2.5.5 go — Alacak Yaz'ın nedeni › 24 — carinin türü sonradan Tedarikçi olur: 611 = 1.750 kalır [test/alacak-nedeni-255.test.mjs:45:3] — Expected values to be strictly deep-equal: · 0 !== 90 (beklenen 90, gelen 0)
+  ✖ 2.5.5 go — Alacak Yaz'ın nedeni › 24b / 24c — müşteriden müşteriye taşınan neden KORUNUR; Tedarikçi'ye taşınan boşalır [test/alacak-nedeni-255.test.mjs:54:3] — Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )
+  ✖ 2.5.5 go — Alacak Yaz'ın nedeni › dolu neden yalnız müşterinin Alacak Yaz kaydında: 400 reason-invalid; boş neden her türde kabul [test/alacak-nedeni-255.test.mjs:65:3] — beklenen 400 reason-invalid, gelen 200 {"id":"account-15516fa7-93f7-48cd-aae8-6bb94247ba65","refNo":"6","type":"supplier","name":"N Tedarikçi","phone":"","email":"","address":"","registeredOn":"2026-01-02","groupId":null,"subgroupId":null,"note":"","caseKey":"","caseSource":"","caseTitle":"","status":"active","taxNo":"","taxOffice":"","m · 200 !== 400 (beklenen 400, gelen 200)
+  ✖ 2.5.5 go — Alacak Yaz'ın nedeni › 25 / 26 — Değersiz'li cariyi alacaklı yapan yeni Alacak Yaz sorulur (SONUÇ alacağı 300 TL); onayla kaydedilir [test/alacak-nedeni-255.test.mjs:75:3] — beklenen 409 credit-over-write-off, gelen 200 {"id":"account-a0e25998-3cea-421d-80b5-7c6c254e4523","refNo":"7","type":"customer","name":"N Değersiz","phone":"","email":"","address":"","registeredOn":"2026-01-02","groupId":null,"subgroupId":null,"note":"","caseKey":"","caseSource":"","caseTitle":"","status":"active","taxNo":"","taxOffice":"","me · 200 !== 409 (beklenen 409, gelen 200)
+  ✖ 2.5.5 go — hatırlatma ve ekstre iletisi › 27 / 28 — hatırlatma 2.000 (vade 01.10); kartta 11.000; yalnız avansı olan elenir; müşteri ödemesi bugünkü gibi [test/avans-hatirlatma-255.test.mjs:36:3] — Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )
+  ✖ 2.5.5 go — hatırlatma ve ekstre iletisi › kart: Gecikmiş Borç AYNEN, hatırlatma alanları ayrı; waFacts = kart [test/avans-hatirlatma-255.test.mjs:48:3] — karma · + actual - expected · [ (beklenen , gelen )
+  ✖ 2.5.5 go — hatırlatma ve ekstre iletisi › 27b / 27c — toplu Cari Ekstresi iletisi: 'Vadesi geçen: 1 kalem, 2.000,00 TL'; yalnız avansı olanda satır YOK; Güncel bakiye değişmez [test/avans-hatirlatma-255.test.mjs:69:3] — Expected values to be strictly deep-equal: · + actual - expected · { (beklenen , gelen )
+  ✖ 2.5.5 go — kilit izi ve kapı › 30 — kilitli eski sürüm verisi güncellenir: Mutabakat Testi uyarısız, eski koşunun izi kendi tanımıyla; sonra gider ödemesi yazılır [test/gider-kilit-izi-255.test.mjs:20:3] — Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )
+  ✖ 2.5.5 go — kilit izi ve kapı › kapı: kaydet / düzelt / sil / toplu yaz kapsam süzgecinde kalır (tam denetime DÜŞMEZ) [test/gider-kilit-izi-255.test.mjs:61:3] — Expected values to be strictly deep-equal: · 0 !== 1 (beklenen 1, gelen 0)
+  ✖ 2.5.5 go — kilit izi ve kapı › iki alan kilit izinde: kapı dışı değişiklik güncel izi değiştirir, 2.5.2 tanımının izini değiştirmez; kapıdan geçen yazım reddedilir [test/gider-kilit-izi-255.test.mjs:93:3] — Expected values to be strictly deep-equal: · '2.5.2' !== '2.5.5' (beklenen 2.5.5, gelen 2.5.2)
+  ✖ 2.5.5 go — Gider Ödemesi: kaydet, düzelt, sil, geri al › 1 — borcu olmayan caride 9.000 Kira: bakiye 0, Kasa −9.000, 770 = 9.000, Vade Takip'te kalem yok [test/gider-odemesi-255.test.mjs:25:3] — Expected values to be strictly deep-equal: · + actual - expected · + undefined
+  ✖ 2.5.5 go — Gider Ödemesi: kaydet, düzelt, sil, geri al › 2 — açık borç 3.000, ödeme 12.000: A 3.000, K 9.000; Mizan 770 = 12.000 (bölmeyen 15.000) [test/gider-odemesi-255.test.mjs:46:3] — Expected values to be strictly deep-equal: · + actual - expected · + undefined
+  ✖ 2.5.5 go — Gider Ödemesi: kaydet, düzelt, sil, geri al › 3 — geriye tarihli ödeme o günün sonundaki açık borçla ölçülür: K 2.000 (bugünkü görüntüden ölçen 5.000) [test/gider-odemesi-255.test.mjs:56:3] — open-payable: 404 {"ok":false,"error":"Endpoint bulunamadı."} · 404 !== 200 (beklenen 200, gelen 404)
+  ✖ 2.5.5 go — Gider Ödemesi: kaydet, düzelt, sil, geri al › 4 — çift ile aynı gün Borç Yaz 2.000: açık kalem Borç Yaz'dır, avans yok [test/gider-odemesi-255.test.mjs:70:3] — Expected values to be strictly deep-equal: · 11000 !== 2000 (beklenen 2000, gelen 11000)
+  ✖ 2.5.5 go — Gider Ödemesi: kaydet, düzelt, sil, geri al › 5 — sonradan girilen alış faturası 4.000 açık kalır (çift onu kapatmaz) [test/gider-odemesi-255.test.mjs:79:3] — Expected values to be strictly deep-equal: · 5000 !== -4000 (beklenen -4000, gelen 5000)
+  ✖ 2.5.5 go — Gider Ödemesi: kaydet, düzelt, sil, geri al › 6 ve 9 — tutar 12.000 → 10.000 → 2.000 → 12.000: K 7.000 → yok → 9.000; K 0 iken sil + geri al işareti korur [test/gider-odemesi-255.test.mjs:87:3] — Expected values to be strictly deep-equal: · + actual - expected · + undefined
+  ✖ 2.5.5 go — Gider Ödemesi: kaydet, düzelt, sil, geri al › 7 — ödeme boş cariye taşınır: açık borca giden kısım YENİ caride ölçülür (T2'de 0 → K 12.000) [test/gider-odemesi-255.test.mjs:109:3] — Expected values to be strictly deep-equal: · + actual - expected · + undefined
+  ✖ 2.5.5 go — Gider Ödemesi: kaydet, düzelt, sil, geri al › 8 — ödeme silinir (Silinenler'de TEK öğe) ve geri alınır: çift birlikte gider, birlikte döner [test/gider-odemesi-255.test.mjs:120:3] — Cannot read properties of undefined (reading 'id')
+  ✖ 2.5.5 go — Gider Ödemesi: kaydet, düzelt, sil, geri al › 10 — karşılık tek başına silinmez / düzeltilmez: 409 expense-linked [test/gider-odemesi-255.test.mjs:139:3] — Cannot read properties of undefined (reading 'id')
+  ✖ 2.5.5 go — Gider Ödemesi: kaydet, düzelt, sil, geri al › 11 — kutu sonradan işaretlenir: K kalemin KALANI kadar (7.000), tarihi ödemenin günü [test/gider-odemesi-255.test.mjs:151:3] — Expected values to be strictly deep-equal: · + actual - expected · + undefined
+  ✖ 2.5.5 go — Gider Ödemesi: kaydet, düzelt, sil, geri al › 14 — tek istekte tutar 6.000 + işaret: K 5.000 (eski tutarla ölçen 4.000) [test/gider-odemesi-255.test.mjs:160:3] — Expected values to be strictly deep-equal: · + actual - expected · + undefined
+  ✖ 2.5.5 go — Gider Ödemesi: kaydet, düzelt, sil, geri al › 15 — tek istekte cari T2 + işaret: T2'de A 3.000, K 2.000 [test/gider-odemesi-255.test.mjs:168:3] — Expected values to be strictly deep-equal: · + actual - expected · + undefined
+  ✖ 2.5.5 go — Gider Ödemesi: kaydet, düzelt, sil, geri al › 16 — işaretli ödeme Müşteri carisine taşınmaz: 409, iki carinin sayısı aynı; türü sonradan Müşteri olan caride düzeltilir [test/gider-odemesi-255.test.mjs:177:3] — beklenen 409 expense-customer, gelen 200 {"id":"account-200b2bb6-be3a-46c8-9259-37eef3e6eb6b","refNo":"16","type":"customer","name":"H16 Müşteri","phone":"","email":"","address":"","registeredOn":"2026-01-02","groupId":null,"subgroupId":null,"note":"","caseKey":"","caseSource":"","caseTitle":"","status":"active","taxNo":"","taxOffice":""," · 200 !== 409 (beklenen 409, gelen 200)
+
+[kanit] go-sunucu-kirmizi-eski: BAŞARISIZ (çıkış 1; 40 başarısız, 0 iptal) · çıkış 1 · 15/55 geçti, 40 başarısız, 0 iptal, 0 atlanan · commit 822052f +6 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+ÇIKIŞ 1

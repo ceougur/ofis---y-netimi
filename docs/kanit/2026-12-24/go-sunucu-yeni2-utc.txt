@@ -1,0 +1,326 @@
+TAP version 13
+# (node:30160) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30160) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 go — Alacak Yaz'ın nedeni
+    # Subtest: 22 — 1.750 indirim, 400 diğer: 611 = 1.750, 770.90 = 400; Gelir Tablosu Satış İndirimleri 1.750
+    ok 1 - 22 — 1.750 indirim, 400 diğer: 611 = 1.750, 770.90 = 400; Gelir Tablosu Satış İndirimleri 1.750
+      ---
+      duration_ms: 603.830739
+      type: 'test'
+      ...
+    # Subtest: 23 — sil + geri al nedeni korur; yön Borç'a dönüp yeniden Alacak olunca neden boşalır
+    ok 2 - 23 — sil + geri al nedeni korur; yön Borç'a dönüp yeniden Alacak olunca neden boşalır
+      ---
+      duration_ms: 308.640018
+      type: 'test'
+      ...
+    # Subtest: 24 — carinin türü sonradan Tedarikçi olur: 611 = 1.750 kalır
+    ok 3 - 24 — carinin türü sonradan Tedarikçi olur: 611 = 1.750 kalır
+      ---
+      duration_ms: 53.076555
+      type: 'test'
+      ...
+    # Subtest: 24b / 24c — müşteriden müşteriye taşınan neden KORUNUR; Tedarikçi'ye taşınan boşalır
+    ok 4 - 24b / 24c — müşteriden müşteriye taşınan neden KORUNUR; Tedarikçi'ye taşınan boşalır
+      ---
+      duration_ms: 146.310657
+      type: 'test'
+      ...
+    # Subtest: dolu neden yalnız müşterinin Alacak Yaz kaydında: 400 reason-invalid; boş neden her türde kabul
+    ok 5 - dolu neden yalnız müşterinin Alacak Yaz kaydında: 400 reason-invalid; boş neden her türde kabul
+      ---
+      duration_ms: 35.033718
+      type: 'test'
+      ...
+    # Subtest: 25 / 26 — Değersiz'li cariyi alacaklı yapan yeni Alacak Yaz sorulur (SONUÇ alacağı 300 TL); onayla kaydedilir
+    ok 6 - 25 / 26 — Değersiz'li cariyi alacaklı yapan yeni Alacak Yaz sorulur (SONUÇ alacağı 300 TL); onayla kaydedilir
+      ---
+      duration_ms: 420.216638
+      type: 'test'
+      ...
+    1..6
+ok 1 - 2.5.5 go — Alacak Yaz'ın nedeni
+  ---
+  duration_ms: 2572.425836
+  type: 'suite'
+  ...
+# (node:30161) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 go — hatırlatma ve ekstre iletisi
+    # Subtest: 27 / 28 — hatırlatma 2.000 (vade 01.10); kartta 11.000; yalnız avansı olan elenir; müşteri ödemesi bugünkü gibi
+    ok 1 - 27 / 28 — hatırlatma 2.000 (vade 01.10); kartta 11.000; yalnız avansı olan elenir; müşteri ödemesi bugünkü gibi
+      ---
+      duration_ms: 265.730084
+      type: 'test'
+      ...
+    # Subtest: kart: Gecikmiş Borç AYNEN, hatırlatma alanları ayrı; waFacts = kart
+    ok 2 - kart: Gecikmiş Borç AYNEN, hatırlatma alanları ayrı; waFacts = kart
+      ---
+      duration_ms: 142.375778
+      type: 'test'
+      ...
+    # Subtest: 27b / 27c — toplu Cari Ekstresi iletisi: 'Vadesi geçen: 1 kalem, 2.000,00 TL'; yalnız avansı olanda satır YOK; Güncel bakiye değişmez
+    ok 3 - 27b / 27c — toplu Cari Ekstresi iletisi: 'Vadesi geçen: 1 kalem, 2.000,00 TL'; yalnız avansı olanda satır YOK; Güncel bakiye değişmez
+      ---
+      duration_ms: 7.685595
+      type: 'test'
+      ...
+    1..3
+ok 2 - 2.5.5 go — hatırlatma ve ekstre iletisi
+  ---
+  duration_ms: 1591.952069
+  type: 'suite'
+  ...
+# (node:30167) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:30167) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 go — kilit izi ve kapı
+    # Subtest: 30 — kilitli eski sürüm verisi güncellenir: Mutabakat Testi uyarısız, eski koşunun izi kendi tanımıyla; sonra gider ödemesi yazılır
+    ok 1 - 30 — kilitli eski sürüm verisi güncellenir: Mutabakat Testi uyarısız, eski koşunun izi kendi tanımıyla; sonra gider ödemesi yazılır
+      ---
+      duration_ms: 2356.160708
+      type: 'test'
+      ...
+    # Subtest: kapı: kaydet / düzelt / sil / toplu yaz kapsam süzgecinde kalır (tam denetime DÜŞMEZ)
+    ok 2 - kapı: kaydet / düzelt / sil / toplu yaz kapsam süzgecinde kalır (tam denetime DÜŞMEZ)
+      ---
+      duration_ms: 1047.270369
+      type: 'test'
+      ...
+# (node:30167) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: iki alan kilit izinde: kapı dışı değişiklik güncel izi değiştirir, 2.5.2 tanımının izini değiştirmez; kapıdan geçen yazım reddedilir
+    ok 3 - iki alan kilit izinde: kapı dışı değişiklik güncel izi değiştirir, 2.5.2 tanımının izini değiştirmez; kapıdan geçen yazım reddedilir
+      ---
+      duration_ms: 1620.155591
+      type: 'test'
+      ...
+    1..3
+ok 3 - 2.5.5 go — kilit izi ve kapı
+  ---
+  duration_ms: 5024.951688
+  type: 'suite'
+  ...
+# (node:30214) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 go — Gider Ödemesi: kaydet, düzelt, sil, geri al
+    # Subtest: 1 — borcu olmayan caride 9.000 Kira: bakiye 0, Kasa −9.000, 770 = 9.000, Vade Takip'te kalem yok
+    ok 1 - 1 — borcu olmayan caride 9.000 Kira: bakiye 0, Kasa −9.000, 770 = 9.000, Vade Takip'te kalem yok
+      ---
+      duration_ms: 271.282576
+      type: 'test'
+      ...
+    # Subtest: 2 — açık borç 3.000, ödeme 12.000: A 3.000, K 9.000; Mizan 770 = 12.000 (bölmeyen 15.000)
+    ok 2 - 2 — açık borç 3.000, ödeme 12.000: A 3.000, K 9.000; Mizan 770 = 12.000 (bölmeyen 15.000)
+      ---
+      duration_ms: 175.645434
+      type: 'test'
+      ...
+    # Subtest: 3 — geriye tarihli ödeme o günün sonundaki açık borçla ölçülür: K 2.000 (bugünkü görüntüden ölçen 5.000)
+    ok 3 - 3 — geriye tarihli ödeme o günün sonundaki açık borçla ölçülür: K 2.000 (bugünkü görüntüden ölçen 5.000)
+      ---
+      duration_ms: 170.423367
+      type: 'test'
+      ...
+    # Subtest: 4 — çift ile aynı gün Borç Yaz 2.000: açık kalem Borç Yaz'dır, avans yok
+    ok 4 - 4 — çift ile aynı gün Borç Yaz 2.000: açık kalem Borç Yaz'dır, avans yok
+      ---
+      duration_ms: 87.56946
+      type: 'test'
+      ...
+    # Subtest: 5 — sonradan girilen alış faturası 4.000 açık kalır (çift onu kapatmaz)
+    ok 5 - 5 — sonradan girilen alış faturası 4.000 açık kalır (çift onu kapatmaz)
+      ---
+      duration_ms: 78.821287
+      type: 'test'
+      ...
+    # Subtest: 6 ve 9 — tutar 12.000 → 10.000 → 2.000 → 12.000: K 7.000 → yok → 9.000; K 0 iken sil + geri al işareti korur
+    ok 6 - 6 ve 9 — tutar 12.000 → 10.000 → 2.000 → 12.000: K 7.000 → yok → 9.000; K 0 iken sil + geri al işareti korur
+      ---
+      duration_ms: 359.151502
+      type: 'test'
+      ...
+    # Subtest: 7 — ödeme boş cariye taşınır: açık borca giden kısım YENİ caride ölçülür (T2'de 0 → K 12.000)
+    ok 7 - 7 — ödeme boş cariye taşınır: açık borca giden kısım YENİ caride ölçülür (T2'de 0 → K 12.000)
+      ---
+      duration_ms: 291.244993
+      type: 'test'
+      ...
+    # Subtest: 8 — ödeme silinir (Silinenler'de TEK öğe) ve geri alınır: çift birlikte gider, birlikte döner
+    ok 8 - 8 — ödeme silinir (Silinenler'de TEK öğe) ve geri alınır: çift birlikte gider, birlikte döner
+      ---
+      duration_ms: 340.974299
+      type: 'test'
+      ...
+    # Subtest: 10 — karşılık tek başına silinmez / düzeltilmez: 409 expense-linked
+    ok 9 - 10 — karşılık tek başına silinmez / düzeltilmez: 409 expense-linked
+      ---
+      duration_ms: 129.9582
+      type: 'test'
+      ...
+    # Subtest: 11 — kutu sonradan işaretlenir: K kalemin KALANI kadar (7.000), tarihi ödemenin günü
+    ok 10 - 11 — kutu sonradan işaretlenir: K kalemin KALANI kadar (7.000), tarihi ödemenin günü
+      ---
+      duration_ms: 109.171004
+      type: 'test'
+      ...
+    # Subtest: 14 — tek istekte tutar 6.000 + işaret: K 5.000 (eski tutarla ölçen 4.000)
+    ok 11 - 14 — tek istekte tutar 6.000 + işaret: K 5.000 (eski tutarla ölçen 4.000)
+      ---
+      duration_ms: 110.054295
+      type: 'test'
+      ...
+    # Subtest: 15 — tek istekte cari T2 + işaret: T2'de A 3.000, K 2.000
+    ok 12 - 15 — tek istekte cari T2 + işaret: T2'de A 3.000, K 2.000
+      ---
+      duration_ms: 135.902771
+      type: 'test'
+      ...
+    # Subtest: 16 — işaretli ödeme Müşteri carisine taşınmaz: 409, iki carinin sayısı aynı; türü sonradan Müşteri olan caride düzeltilir
+    ok 13 - 16 — işaretli ödeme Müşteri carisine taşınmaz: 409, iki carinin sayısı aynı; türü sonradan Müşteri olan caride düzeltilir
+      ---
+      duration_ms: 389.63174
+      type: 'test'
+      ...
+    # Subtest: işareti kaldırma: karşılık silinir, ödeme avans olur; hiçbir alan gönderilmezse değişmez (dokunmadan kaydet)
+    ok 14 - işareti kaldırma: karşılık silinir, ödeme avans olur; hiçbir alan gönderilmezse değişmez (dokunmadan kaydet)
+      ---
+      duration_ms: 125.987224
+      type: 'test'
+      ...
+    # Subtest: varsayılan ('Bu caride hep işaretli gelsin') carinin bilgi alanıdır: updated_at değişmez; kapanınca '' olur
+    ok 15 - varsayılan ('Bu caride hep işaretli gelsin') carinin bilgi alanıdır: updated_at değişmez; kapanınca '' olur
+      ---
+      duration_ms: 99.098758
+      type: 'test'
+      ...
+    # Subtest: girdi denetimi: listede olmayan tür 400, Müşteri 409, faturaya bağlı 409, POS İadesi 409; hiçbiri satır yazmaz
+    ok 16 - girdi denetimi: listede olmayan tür 400, Müşteri 409, faturaya bağlı 409, POS İadesi 409; hiçbiri satır yazmaz
+      ---
+      duration_ms: 282.030793
+      type: 'test'
+      ...
+    # Subtest: yinelenen istek: ikinci satır ve ikinci karşılık yok; expenseWritten yok
+    ok 17 - yinelenen istek: ikinci satır ve ikinci karşılık yok; expenseWritten yok
+      ---
+      duration_ms: 94.496
+      type: 'test'
+      ...
+    # Subtest: 19 — şüpheli kayıt karşılıktan etkilenmez: şüpheli kalan 1.000, bakiye 1.000
+    ok 18 - 19 — şüpheli kayıt karşılıktan etkilenmez: şüpheli kalan 1.000, bakiye 1.000
+      ---
+      duration_ms: 285.135424
+      type: 'test'
+      ...
+    # Subtest: 20 — Alacak Yaşlandırma: 2.000 kendi gününden (65 gün), ödeme gününden değil; Nakit Akış'ta avans sayılmaz
+    ok 19 - 20 — Alacak Yaşlandırma: 2.000 kendi gününden (65 gün), ödeme gününden değil; Nakit Akış'ta avans sayılmaz
+      ---
+      duration_ms: 154.44553
+      type: 'test'
+      ...
+    1..19
+ok 4 - 2.5.5 go — Gider Ödemesi: kaydet, düzelt, sil, geri al
+  ---
+  duration_ms: 4517.781819
+  type: 'suite'
+  ...
+# Subtest: 2.5.5 go — Gider Raporu, Kasa 'Engelle'
+    # Subtest: 21 — Gider Raporu: Kira 10.000, KDV 200, Belge 1, Gider Ödemesi 1; toplam = satırlar
+    ok 1 - 21 — Gider Raporu: Kira 10.000, KDV 200, Belge 1, Gider Ödemesi 1; toplam = satırlar
+      ---
+      duration_ms: 533.111908
+      type: 'test'
+      ...
+    # Subtest: mobil ödeme: Gider Ödemesi masaüstüyle aynı ucu kullanır (A 3.000, K 6.000); varsayılan mobilden gönderilmez
+    ok 2 - mobil ödeme: Gider Ödemesi masaüstüyle aynı ucu kullanır (A 3.000, K 6.000); varsayılan mobilden gönderilmez
+      ---
+      duration_ms: 510.606223
+      type: 'test'
+      ...
+    # Subtest: 29 — Kasa eksiye düşmeyi 'Engelle': 409, caride hiç satır yok (karşılık da geri alınır)
+    ok 3 - 29 — Kasa eksiye düşmeyi 'Engelle': 409, caride hiç satır yok (karşılık da geri alınır)
+      ---
+      duration_ms: 474.786197
+      type: 'test'
+      ...
+    1..3
+ok 5 - 2.5.5 go — Gider Raporu, Kasa 'Engelle'
+  ---
+  duration_ms: 1519.109649
+  type: 'suite'
+  ...
+# (node:30239) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 go — Karşılığını Yaz (kilitsiz)
+    # Subtest: 11 — kalemin KALANI yazılır (7.000), tarihi ödemenin günü; aynı istek iki kez → ikinci satır yok
+    ok 1 - 11 — kalemin KALANI yazılır (7.000), tarihi ödemenin günü; aynı istek iki kez → ikinci satır yok
+      ---
+      duration_ms: 235.084781
+      type: 'test'
+      ...
+    # Subtest: 12 — işaretli ödemede yeniden doğan avans: var olan karşılık BÜYÜR (tek satır 12.000); sil + geri al aynı
+    ok 2 - 12 — işaretli ödemede yeniden doğan avans: var olan karşılık BÜYÜR (tek satır 12.000); sil + geri al aynı
+      ---
+      duration_ms: 354.407139
+      type: 'test'
+      ...
+    # Subtest: 13 — alış 4.000 sonra Karşılığını Yaz: K 5.000; ödeme 6.000 yapılınca K 2.000, bakiye 0, faturanın Kalan'ı 0
+    ok 3 - 13 — alış 4.000 sonra Karşılığını Yaz: K 5.000; ödeme 6.000 yapılınca K 2.000, bakiye 0, faturanın Kalan'ı 0
+      ---
+      duration_ms: 298.259167
+      type: 'test'
+      ...
+    # Subtest: 18 — kalemlerden biri arada silindi: 409 expense-stale, HİÇBİRİ yazılmaz; kalanı değişen de öyle
+    ok 4 - 18 — kalemlerden biri arada silindi: 409 expense-stale, HİÇBİRİ yazılmaz; kalanı değişen de öyle
+      ---
+      duration_ms: 140.280964
+      type: 'test'
+      ...
+    # Subtest: girdi: 0 kalem, 501 kalem, aynı ödeme iki kez, listede olmayan tür reddedilir
+    ok 5 - girdi: 0 kalem, 501 kalem, aynı ödeme iki kez, listede olmayan tür reddedilir
+      ---
+      duration_ms: 74.69206
+      type: 'test'
+      ...
+    # Subtest: 16b — Müşteri'ye ÇEKLE ödeme: neden 'Müşteri carisi' (çek nedeninden önce); bağlı ve POS nedenleri
+    ok 6 - 16b — Müşteri'ye ÇEKLE ödeme: neden 'Müşteri carisi' (çek nedeninden önce); bağlı ve POS nedenleri
+      ---
+      duration_ms: 139.088863
+      type: 'test'
+      ...
+    1..6
+ok 6 - 2.5.5 go — Karşılığını Yaz (kilitsiz)
+  ---
+  duration_ms: 1984.664454
+  type: 'suite'
+  ...
+# (node:30239) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.5 go — Karşılığını Yaz (Dönem Kilidi)
+    # Subtest: 17 — kilit 31.10: yazılan 1 / 2.500; yazılamayan 3, üç ayrı neden
+    ok 1 - 17 — kilit 31.10: yazılan 1 / 2.500; yazılamayan 3, üç ayrı neden
+      ---
+      duration_ms: 1098.918865
+      type: 'test'
+      ...
+    1..1
+ok 7 - 2.5.5 go — Karşılığını Yaz (Dönem Kilidi)
+  ---
+  duration_ms: 1099.442694
+  type: 'suite'
+  ...
+1..7
+# tests 41
+# suites 7
+# pass 41
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8689.926047
+
+[kanit] go-sunucu-yeni2-utc: GEÇTİ · çıkış 0 · 41/41 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 3288369 · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+ÇIKIŞ 0
