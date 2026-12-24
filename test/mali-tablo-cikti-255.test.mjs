@@ -7,6 +7,8 @@ import { describe, it } from "node:test";
 import { inflateSync } from "node:zlib";
 import { reportPdf, reportXlsx } from "../server/lib/report-files.mjs";
 import { readZip } from "../server/lib/zip.mjs";
+import { boot, must } from "./banka-210-ortak.mjs";
+import { RC, ornekTicaret } from "./fixtures/mali-tablo-255.mjs";
 import { pdfText, xlsxRows } from "./fixtures/rapor-dosya-oku.mjs";
 
 const NOW = new Date(2026, 11, 31, 12, 0, 0);
@@ -97,5 +99,47 @@ describe("2.5.5 3.4 — mali tablonun PDF ve Excel biçimi", () => {
     const many = pdfText(reportPdf({ ...DATA, dipnotlar: Array.from({ length: 90 }, (_, index) => `Dipnot ${index + 1}.`) }, ctx));
     assert.ok(many.includes("Dipnot 90."), "son dipnot yeni sayfada");
     assert.equal(many.split("Önceki Dönem").length, pdfText(reportPdf(DATA, ctx)).split("Önceki Dönem").length, "kolon başlığı yinelenmez");
+  });
+});
+
+// 2.5.5 tablo-2 P1: TOPLAM satırının etiketi dar ilk kolonda (Tarih / Vade) üç satıra iniyor, üçüncüsü çizilmiyordu ("TOPLAM Satış", "TOPLAM Karşılıksız /"). BEKLENEN: PDF'te her TOPLAM etiketi
+// ekrandaki yazıyla AYNEN. Veri satırının satır sınırı durur. Eski kodda (1a52d95f9) kırmızı: etiketlerin sonu PDF'te yok.
+describe("2.5.5 tablo-2 P1 — PDF'te TOPLAM satırının etiketi kesilmez", () => {
+  it("Stok Hareketleri, Çek / Senet Hareketleri, Çek / Senet Portföyü: her etiket ekrandakiyle aynı", async () => {
+    const side = await boot({ now: { time: "2026-12-31T10:00:00+03:00", fixed: true } });
+    try {
+      const { api } = side;
+      const ids = await ornekTicaret(api);
+      // Uzun adlar ilk kolonu gerçek dosyadaki gibi daraltır (kısa adlarda etiket iki satıra sığar, hata görünmez).
+      const uzun = (await must("uzun adlı cari", api.post("/api/workspace/accounts", { name: "Anadolu Yapı İnşaat Taahhüt Sanayi ve Ticaret Limited Şirketi", type: "customer", registeredOn: "2026-01-02" }))).id;
+      const mal = await must("uzun adlı mal", api.post("/api/workspace/stock", { name: "Galvanizli Çelik Raf Ayağı 200 cm Ağır Yük Tipi", code: "GCRA-200-AY-0001", unit: "Adet", unitPrice: "125000", openingQty: "12", openingDate: "2026-01-02" }));
+      await must("uzun açıklamalı giriş", api.post(`/api/workspace/stock/${mal.id}/moves`, { kind: "in", reason: "return", qty: "3", unitPrice: "125000", pay: "account", accountId: uzun, date: "2026-05-05", note: "Şantiye teslimatından fazla çıkan malzemenin depoya geri alınması" }));
+      const cheque = (direction, accountId, serialNo) => must(serialNo, api.post("/api/workspace/cheques", { instrument: "cheque", direction, serialNo, bank: "Test Bankası", accountId, amount: "1250000", issueDate: "2026-11-08", dueDate: "2026-11-20", note: "Şantiye teslimatına karşılık alınan evrak, aslı kasada" }));
+      const open = await cheque("in", uzun, "PORTFOY-000001");
+      await cheque("out", ids.anit, "PO-2");
+      const bounced = await cheque("in", uzun, "KARSILIKSIZ-000003");
+      assert.notEqual(open.id, bounced.id);
+      await must("karşılıksız", api.post(`/api/workspace/cheques/${bounced.id}/actions`, { action: "bounce", date: "2026-11-21" }));
+      await must("açılışlı mal", api.post("/api/workspace/stock", { name: "Açılışlı Mal", unit: "Adet", unitPrice: "10", openingQty: "3", openingDate: "2026-11-09" }));
+      const wanted = { "stok-hareketleri": ["TOPLAM Satış İadesi", "TOPLAM Açılış Stoku"], "cek-hareketleri": ["TOPLAM Karşılıksız / İade"], "cek-portfoy": [] };
+      for (const [id, labels] of Object.entries(wanted)) {
+        const query = "from=2026-01-01&to=2026-12-31";
+        const shown = (await must(id, api.get(`${RC}/${id}?${query}`))).footers.map(row => row.find(cell => String(cell).trim())).map(String);
+        assert.ok(shown.length > 1, `${id}: ön koşul — birden çok TOPLAM satırı (${JSON.stringify(shown)})`);
+        for (const label of labels) assert.ok(shown.includes(label), `${id}: ön koşul — ${label} (${JSON.stringify(shown)})`);
+        const text = pdfText((await api.raw("GET", `${RC}/${id}/pdf?${query}`)).buffer).replace(/\s+/g, " ");
+        for (const label of shown) assert.ok(text.includes(label), `${id}: PDF'te "${label}" tam yazılı değil`);
+      }
+    } finally {
+      await side.server.close();
+    }
+  });
+
+  it("veri satırının satır sınırı AYNEN: uzun hücre '…' ile biter, toplamınki sonuna kadar yazılır", () => {
+    const long = "Bir İki Üç Dört Beş Altı Yedi Sekiz Dokuz On ".repeat(8) + "Bir İki Üç Dört Beş Altı Yedi Sekiz Dokuz On On Bir On İki On Üç On Dört On Beş Son Sözcük";
+    const data = { title: "Deneme", subtitle: "", headers: ["Ad", "A", "B", "C", "D", "E", "F", "G"], types: ["", "money", "money", "money", "money", "money", "money", "money"], rows: [[long, ...Array(7).fill("1.000.000,00 TL")]], footers: [[long, ...Array(7).fill("1.000.000,00 TL")]], summary: [] };
+    const text = pdfText(reportPdf(data, { now: NOW, companyLabel: "001", userName: "Yönetici" })).replace(/\s+/g, " ");
+    assert.equal(text.split("Son Sözcük").length - 1, 1, "yalnız TOPLAM satırında sonuna kadar");
+    assert.ok(text.includes("…"), "veri satırı kısalır");
   });
 });

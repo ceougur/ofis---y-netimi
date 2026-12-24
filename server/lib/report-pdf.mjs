@@ -295,7 +295,7 @@ function drawTablePdf({ title, subtitle = "", headers, rows, types = [], summary
   if (rows.length) for (const [totalIndex, line] of totals.entries()) {
     const wrapped = line.map((value, index) => {
       const lines = doc.wrap(String(value ?? ""), cols[index] - cellPad * 2, "bold", fontSize);
-      return lines.length ? lines.slice(0, 2) : [""];
+      return lines.length ? lines : [""]; // etiket kesilmez ("TOPLAM Satış İadesi"): satır en uzun hücre kadar uzar
     });
     const height = 8 + Math.max(...wrapped.map(lines => lines.length)) * (fontSize + 3);
     if (top + height > bottomLimit) newPage(false);
