@@ -896,6 +896,9 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       card.installments.push(add({ key: `plan:${card.planId}:${row.id}`, kind: "installment", planId: card.planId, itemId: row.id, seq: row.seq, sign: 1, side: "r", due: true, amount, amount0: amount, date, vade: row.dueDate || date, at, rank: rankValue, sub: sub++, cls: card.kind === "cover" ? 2 : 0, born: date, ...placeOf(row.id) }));
     }
     if (room > 0) card.installments.push(add({ key: `plan:${card.planId}:rest`, kind: "plan-rest", planId: card.planId, itemId: "", sign: 1, side: "r", due: true, amount: room, amount0: room, date, vade: date, at, rank: rankValue, sub: sub++, cls: card.kind === "cover" ? 2 : 0, born: date, ...placeOf("") }));
+    // 2.5.5 (karar (1) = A, EK-2B 23: "sonra doğan her borç kalemine doğduğu gün aynı sırayla"): kartın kalemleri birlikte doğar, bekleyen avans onlara S2 sırasıyla uygulanır — bölünmemiş kalanın vadesi
+    // kartın günüdür (S91 = A), sıranın sonu değil başıdır.
+    [...card.installments].sort(s2).forEach((inst, index) => { inst.sub = index + 1; });
   };
   // S101 = A: önceki geçişin ölçtüğü ön ödeme (advance — avansla ödenmiş sayılan) vadesi en önce gelen taksitten kapatılır (kapatan "Avansla kapandı"; S50 payı gibi
   // cari tahsilatıyla kapanan pay sayılır); para dışı kapanan eksik (trim) son taksitlerden kırpılır (EK-2B 32 — taksitler = tüketilen).
