@@ -271,8 +271,8 @@ MUTANTLAR = [
     ("B40f Y3 S14: şüpheli kuyruğunda bağlı kalem değil vadesi ilk gelen kapanır",
      [('key=lambda x: (x["k"] != hedef,) + s2_anahtari(x)):', "key=s2_anahtari):")]),
     ("B41 Y8 S15 B: tahsilatlı kartın faturası iptal edilemez",
-     [('k = self._hedef(o, d)\n        kartlar = self._s210_kartlar(d, k)',   # bakım 14: metin yeni koda taşındı (anlam aynı)
-       'k = self._hedef(o, d)\n        if any(y.tur == "tahsilat" and y.durum == "aktif" and y.v.get("taksit_karti") in {x.id for x in d.kaynaklar.values() '
+     [('        kartlar = self._s210_kartlar(d, k)',   # bakım 14: metin yeni koda taşındı (anlam aynı)
+       '        if any(y.tur == "tahsilat" and y.durum == "aktif" and y.v.get("taksit_karti") in {x.id for x in d.kaynaklar.values() '
        'if x.tur == "taksit_karti" and x.v.get("kaynak") == "fatura" and x.v.get("fatura") == k.id} for y in d.kaynaklar.values()):\n'
        '            raise Red("FATURA_IPTAL_TAHSILATLI_KART", k.id)\n        kartlar = self._s210_kartlar(d, k)')]),
     ("B41b Y8 S15 / S5 B: kart tahsilatları iptal edilen faturayla düşer (avans olmaz)",
