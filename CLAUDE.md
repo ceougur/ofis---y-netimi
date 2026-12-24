@@ -137,6 +137,8 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
 59. KABUL TESTİNİN VERİSİ AYIRT EDİCİ SEÇİLİR: beklenen her sayı, olası yanlış yolların (dağıtım sırası, tarih yerine vade ya da devir günü, yuvarlama) her birinde FARKLI çıkmalı; tek veriyle ayırt edilemiyorsa ikinci veri eklenir; "hangi yanlış kod bu testi geçerdi?" sorusu yazılı yanıtlanır.
 60. PARA ÇEKİRDEĞİNİN KOMŞUSU MUTABAKATTIR: para çekirdeğine dokunan her turun komşu listesine bütün mutabakat ve güvenilirlik testleri girer (ders 10'un taraması bunları dışarıda bıraksa da).
 61. SAHTE DIŞ SDK GERÇEĞİN KISITLARINI TAŞIR: testteki sahte SDK / servis (Facebook SDK, EDM, Meta API) gerçeğinin reddettiği girdiyi / çağrı biçimini o da reddeder; gerçeğin belgesinden ya da gözlenen davranışından yazılır, reddi birim denetimiyle tutulur.
+62. KARŞILAŞTIRILMAYAN SATIR "FARK YOK" DEĞİLDİR: model ↔ program sonucu yalnız "fark 0" diye okunmaz; karşılaştırılmayan, bekleyen ve ölçülemeyen satırların SAYISI ve NEDENİ her sürümde yazılır; bütün bir bölüm (ör. devirden sonrası) dışarıdaysa sonuç eksiktir.
+63. TEKRAR EDEN İŞ İKİ KEZ, İKİ YOL YAN YANA: kabul tablosu her ay yapılan işi (maaş, kira, taksit) en az iki kez yürütür; aynı sonucu vermesi gereken iki yol (baştan işaretli = sonradan işaretli, devirli = devirsiz) ilk testte birlikte sınanır.
 
 ### Verimlilik (kullanıcı, 12.10.2026: "geçmişte yaptığın hatalardan aldığın dersleri göz önüne al; gereksiz zaman ve kullanım limitimi harcayacak işlemlerden uzak dur!")
 - Kanıt için GEREKEN kadar koşulur, fazlası değil: geliştirme sırasında yalnız değişen alanın testleri; tam `npm test` iş başına bir kez (bitişte); uzun koşular
