@@ -12,7 +12,7 @@ DÜŞÜK (testin dişi, program doğru):
 
 ## İddialar
 - A1 DOĞRU: sunucu farkı tek açıklama satırı; view-preview yanıtı (39 önizleme: 32 seçim birleşimi + 7 firma verisi) eski ve yeni kodda bayt bayt aynı.
-- A2 DOĞRU: gerçek API'den 60 kesilmiş belge + 39 önizleme + 45 türetilmiş belge; metin ve öğe ağacı lxml (libxslt 1.1.43) ve Java ile karşılaştırıldı. lxml 141 aynı / 2 farklı, Java 137 aynı / 3 farklı.
+- A2 DOĞRU: gerçek API'den 60 kesilmiş belge + 39 önizleme + 44 türetilmiş belge (bir türetilmiş belge betiğimin bozuk XML'iydi, sayılmadı; çizici onu "Belge okunamadı" diye reddetti); metin ve öğe ağacı lxml (libxslt 1.1.43) ve Java ile karşılaştırıldı. lxml 141 aynı / 2 farklı, Java 137 aynı / 3 farklı.
   Farkların nedeni okundu: ikili yuvarlama (1,005), Java'nın "-0" ve "1e5" yazımı, CR / U+0085'in HTML'e yazılışı. Ölçü elle hesap; çizici doğru. Üç belge dosya adındaki Türkçe harf yüzünden Java'da koşmadı.
   Dal kapsamı: şablonun 98 dalından ilk sette çalışmayan 21'inden birim dalları ve e-Arşiv ELEKTRONIK ek 3 belgeyle sınandı; kalan tek dal ödeme şeklinin "otherwise"ı, seçici yüzünden erişilemez.
 - A3 DOĞRU: 429 sayı × 4 biçim (eksi, sıfır, 20 haneli, 1.005, 2.675, 999.99995, NaN, 400 rastgele) Python Decimal ile fark 0; aynı sette lxml 44, Java 28 fark (bilinen ikili yuvarlama ve yukarıdakiler).
