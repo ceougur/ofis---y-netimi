@@ -4707,7 +4707,8 @@ class Model:
         finally:
             for k_, v_ in list(sakla.items()) + list(izler.items()):
                 setattr(self, k_, v_)
-        if any(y != pay[0] for y in pay[1:]):
+        # kalan okumalar (SK-17) ödemenin gider olan kısmını (boşta kalan + önce alınmış para) değiştiriyorsa ayrışır; ikisinin kendi aralarındaki bölünmesi gideri değiştirmez
+        if any((y["bos"] + y["once"], y["sonra"]) != (pay[0]["bos"] + pay[0]["once"], pay[0]["sonra"]) for y in pay[1:]):
             return None
         return dict(pay[0], acik=P - sum(pay[0].values()))
 
