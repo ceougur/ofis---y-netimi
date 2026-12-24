@@ -280,7 +280,8 @@ export function planItemsOf(plan) {
 const OWN_MERGE = Object.freeze({ stock_items: ["unit_price"] });
 /**
  * Ürün kartının Alış Fiyatı: oturumda düzeltilen / iptal edilen eski alış ile yeni yılda girilen alış TEK geçmişte, yazıldıkları sırayla yeniden yürür — hepsi devredilmemiş dosyada yazılmış gibi.
- * Kesim gününe kadarki alışlar oturumdan (`s`), sonrakiler yeni yıl dosyasından okunur. Fiyat oturumda ELLE değiştirildiyse ve yeni yılda da değiştiyse öbür kart alanları gibi DURUR.
+ * Kesim gününe kadarki alışlar oturumdan (`s`), sonrakiler yeni yıl dosyasından okunur. Fiyat oturumda ELLE değiştirildiyse ve yeni yılda da değiştiyse öbür kart alanları gibi DURUR; oturumdaki fiyat
+ * devirdeki hâline geri alındıysa durmaz ve elle yazılan satırları birleşime girmez.
  */
 function mergeCardPrices(store, K, clash) {
   const lines = schema => `SELECT item_id AS id, changed_at, old_price, new_price FROM ${schema}.stock_price_history`;
@@ -290,12 +291,16 @@ function mergeCardPrices(store, K, clash) {
   for (const id of items) {
     const [live, base, fixed] = ["main", "b", "s"].map(schema => store.get(`SELECT unit_price AS price FROM ${schema}.stock_items WHERE id = ?`, id));
     if (!live || !fixed) continue; // çıkarılmış satır (item_id '') ya da yeni yılda olmayan ürün
-    const session = ownedRowsOf(store, id, "s");
+    let session = ownedRowsOf(store, id, "s");
     const own = ownedRowsOf(store, id, "main");
     const shared = new Set(priceRowsOf(store, id, "b").map(row => row.changedAt));
-    if (base && live.price !== base.price && session.some(row => row.sourceId === "" && !shared.has(row.changedAt))) {
-      clash.push({ tablo: "stock_items", satir: id, neden: "iki-yerde-degisti" });
-      continue;
+    const byHand = row => row.sourceId === "" && !shared.has(row.changedAt);
+    if (base && live.price !== base.price && session.some(byHand)) {
+      if (!near(fixed.price, base.price)) {
+        clash.push({ tablo: "stock_items", satir: id, neden: "iki-yerde-degisti" });
+        continue;
+      }
+      session = session.filter(row => !byHand(row));
     }
     for (const row of session) shared.add(row.changedAt);
     // Devirden önce girilmiş, kesim gününden sonraki tarihli alış yeni yılda silindiyse satırı gelmez.

@@ -1432,6 +1432,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // geri alıyor, keşideciyi siliyordu. Keşideci carinin kendisiyse boş gelir (kutuda "Boşsa cari").
   const paymentView = (row, payments) => {
     const written = parseJson(row.paymentJson, {});
+    // Taslakta ciro edilecek evrakın yalnız kimliği yazılıdır: toplamı evraklardan (kartın Vade'si tamamı ödenen taslakta belge günüdür).
+    if (row.status === "draft" && Array.isArray(written.endorse) && written.endorse.length) return { ...written, endorseTotal: Number(store.get("SELECT SUM(amount) AS n FROM cheques WHERE deleted_at IS NULL AND id IN (SELECT value FROM json_each(?))", JSON.stringify(written.endorse))?.n) || 0 };
     if (row.status !== "issued" || !Array.isArray(written.cash)) return written;
     const own = ownCheques(row.id);
     const partyName = parseJson(row.partyJson, {}).name || "";
@@ -3681,12 +3683,12 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
         issued_by: user.id,
         issued_at: stamp,
       };
-      // Düzenle: ürünlerin bu faturada yazılı satış maliyeti ve alış fiyatı (aynı ürün iki kalemdeyse sonuncusu).
+      // Düzenle: ürünlerin bu faturada yazılı satış maliyeti (aynı ürün iki kalemdeyse sonuncusu) ve alış fiyatı (fiyatlı kalemlerin sonuncusu).
       const recorded = new Map();
       if (edit) {
         delete columns.issued_by;
         delete columns.issued_at;
-        for (const line of linesOf(edit.id)) if (line.itemId) recorded.set(line.itemId, { cost: Number(line.unitCost) || 0, price: line.goods ? cardPriceOf(Math.round(line.net * 100), edit.rate, line.qty) : 0 });
+        for (const line of linesOf(edit.id)) if (line.itemId) recorded.set(line.itemId, { cost: Number(line.unitCost) || 0, price: (line.goods ? cardPriceOf(Math.round(line.net * 100), edit.rate, line.qty) : 0) || recorded.get(line.itemId)?.price || 0 });
         store.run("DELETE FROM invoice_lines WHERE invoice_id = ?", invoiceId);
         store.run(`UPDATE invoices SET ${Object.keys(columns).map(key => `${key} = ?`).join(", ")} WHERE id = ?`, ...Object.values(columns), invoiceId);
         if (edit.eStatus) store.run("UPDATE invoices SET e_status = ? WHERE id = ?", edit.eStatus, invoiceId);
@@ -3716,7 +3718,12 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // Kalemler ve stok hareketleri.
       const what = `${meta.label} ${number || "(gönderilecek)"}`;
       const noteFor = line => `${what} · ${doc.party.name}${line.description ? ` · ${line.description}` : ""}`.slice(0, 300);
-      const lastLineOf = new Map(doc.lines.map((input, index) => [input.itemId, index]));
+      // 2.5.5 G4: aynı ürün iki kalemdeyse kartın fiyatını fiyatlı olan sonuncusu yazar ("10 al 1 bedava" kaleminin 0'ı fiyatı örtmez).
+      const lastLineOf = new Map();
+      const linePrices = doc.computed.lines.map(line => cardPriceOf(line.net, doc.rate, line.qty));
+      doc.lines.forEach(({ itemId }, index) => {
+        if (linePrices[index] > 0 || !(linePrices[lastLineOf.get(itemId)] > 0)) lastLineOf.set(itemId, index);
+      });
       doc.computed.lines.forEach((line, index) => {
         const input = doc.lines[index];
         const lineId = newId("iline");
@@ -3737,8 +3744,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
             reason: stockReason(doc.kind),
             invoiceId,
             force: force.stock === true,
-            // 2.5.5 G4: aynı ürün iki kalemdeyse fiyatı yalnız sonuncusu yazar.
-            cardPrice: doc.kind === "purchase" && index === lastLineOf.get(input.itemId) ? cardPriceFor(cardPriceOf(line.net, doc.rate, line.qty), recorded.get(input.itemId)) : null,
+            cardPrice: doc.kind === "purchase" && index === lastLineOf.get(input.itemId) ? cardPriceFor(linePrices[index], recorded.get(input.itemId)) : null,
           });
           touched.items.add(input.itemId);
         } else if (input.itemId && doc.kind === "sale") unitCost = saleCostOf(input.itemId, recorded);

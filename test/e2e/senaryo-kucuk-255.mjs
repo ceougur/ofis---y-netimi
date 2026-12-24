@@ -766,7 +766,7 @@ await step("F5 kutusuna dokunmadan Notu Kaydet, öbür bilgisayarın notunu ezme
     await q.locator(KUTU).scrollIntoViewIfNeeded();
     await q.click(".note-section .save-note");
     await uyu(900);
-    return tek(await q.evaluate(() => [...document.querySelectorAll("[data-sonner-toast]")].map(node => node.textContent).join(" | ")));
+    return tek(await q.evaluate(() => [...document.querySelectorAll("[data-sonner-toast], .hof-toast")].map(node => node.textContent).join(" | ")));
   };
   const a = await giris(s, "admin", PASS, { height: 960 });
   await kartAc(a);
@@ -774,8 +774,8 @@ await step("F5 kutusuna dokunmadan Notu Kaydet, öbür bilgisayarın notunu ezme
   await kartAc(b);
   ok((await a.inputValue(KUTU)) === "kapatıldı" && (await b.inputValue(KUTU)) === "kapatıldı", "ön koşul: iki oturumda da kutu tablodaki açıklamayı gösterir");
   await a.fill(KUTU, "Not A");
-  await kaydet(a);
-  ok(not() === "Not A", `ön koşul: birincinin notu ${not()}`);
+  const yazildi = await kaydet(a);
+  ok(not() === "Not A" && /Görüşme notu kaydedildi/.test(yazildi), `ön koşul: birincinin notu ${not()} · ${yazildi}`);
   const bildirim = await kaydet(b);
   ok(not() === "Not A", `F5-1 öbürü dokunmadan kaydetti; kayıtlı not: ${not()}`);
   ok(/Not değişmedi/.test(bildirim), `F5-1 bildirim: ${bildirim}`);
@@ -799,10 +799,10 @@ await step("F5 kutusuna dokunmadan Notu Kaydet, öbür bilgisayarın notunu ezme
   for (const [metin, esitle] of [["Müvekkil 5.000 TL ödeyecek", false], ["Müvekkil 6.000 TL ödeyecek", true]]) {
     const onceki = not();
     await b.route(NOTLAR, route => route.abort());
+    await b.waitForFunction(() => !document.querySelector(".hof-toast"), null, { timeout: 20000 });
     await b.fill(KUTU, metin);
-    await kaydet(b);
-    const hata = await b.evaluate(() => document.body.innerText.includes("Not merkezi sunucuya kaydedilemedi"));
-    ok(not() === onceki && hata, `F5-3 ön koşul: bağlantı kesik, not yazılmadı (${not()}), kullanıcı uyarıldı (${hata})`);
+    const kesikken = await kaydet(b);
+    ok(not() === onceki && /Not merkezi sunucuya kaydedilemedi/.test(kesikken) && !/kaydedildi/.test(kesikken), `F5-3 bağlantı kesik, not yazılmadı (${not()}); yalnız kaydedilemediği söylenir: ${kesikken.slice(0, 160)}`);
     await b.unroute(NOTLAR);
     // Eşitleme merkezdeki eski notu tarayıcıya geri yazar (setItem'ı izleyen köprüye değmeden).
     if (esitle) await b.evaluate(([key, eski]) => { const map = JSON.parse(localStorage.getItem("hukuk-ofisi-notlar") || "{}"); map[key] = eski; localStorage["hukuk-ofisi-notlar"] = JSON.stringify(map); }, ["2026/21", onceki]);
@@ -813,6 +813,48 @@ await step("F5 kutusuna dokunmadan Notu Kaydet, öbür bilgisayarın notunu ezme
     const son = await kaydet(b);
     ok(/Not değişmedi/.test(son) && surum() === n, `F5-3 yazıldıktan sonra bir daha basmak kayıt doğurmaz: ${son.slice(0, 80)}`);
   }
+
+  // F5-4: kesikken gidemeyen yazıdan sonra kaydın notunu başkası yazar (dk-gunluk-2 B4). Kutusunda başkasının notu duran kişi dokunmadan basınca da, kendi gidemeyen yazısı duran kişi basınca da o not ezilmez.
+  const kesik = async (q, metin) => {
+    await q.route(NOTLAR, route => route.abort());
+    await q.fill(KUTU, metin);
+    await kaydet(q);
+    await q.unroute(NOTLAR);
+  };
+  const oncekiYaz = async (q, metin) => {
+    await q.fill(KUTU, metin);
+    await kaydet(q);
+    ok(not() === metin, `F5-4 ön koşul: ${metin} yazıldı (${not()})`);
+  };
+  const baskaKayit = async q => {
+    await q.evaluate(() => window.HOF.revealRecord("2026/22"));
+    await uyu(400);
+    await kartAc(q);
+  };
+  const tarayicida = (q, metin) => q.waitForFunction(([key, beklenen]) => JSON.parse(localStorage.getItem("hukuk-ofisi-notlar") || "{}")[key] === beklenen, ["2026/21", metin], { timeout: 20000 });
+  await kesik(b, "Ayşe kesikken");
+  await oncekiYaz(a, "Veli 2");
+  await tarayicida(b, "Veli 2");
+  const uyari = await kaydet(b);
+  ok(not() === "Veli 2" && /Notunuz kaydedilmedi/.test(uyari) && /son nota ekleyin/.test(uyari), `F5-4 kutuda gidemeyen yazı, not başkasınca değişmiş: ezilmez, söylenir (${not()} · ${uyari.slice(0, 160)})`);
+  await shot(b, "f5-baskasi-yazdi");
+  await baskaKayit(b);
+  ok((await b.inputValue(KUTU)) === "Veli 2", `F5-4 kayıt yeniden açılınca son not görünür: ${await b.inputValue(KUTU)}`);
+  await oncekiYaz(a, "Veli 3: ödeme 5 Ocak'ta");
+  await tarayicida(b, "Veli 3: ödeme 5 Ocak'ta");
+  const sessiz = await kaydet(b);
+  ok(not() === "Veli 3: ödeme 5 Ocak'ta" && /Not değişmedi/.test(sessiz), `F5-4 kutuya dokunmadan basınca başkasının notu durur: ${not()} · ${sessiz.slice(0, 80)}`);
+  // F5-5: aynı tarayıcının iki sekmesi.
+  const sekme = await b.context().newPage();
+  await sekme.goto(b.url(), { waitUntil: "load" });
+  await baskaKayit(b);
+  await kesik(b, "Sekme bir kesikken");
+  await kartAc(sekme);
+  await sekme.fill(KUTU, "Sekme iki");
+  await kaydet(sekme);
+  ok(not() === "Sekme iki", `F5-5 ön koşul: ikinci sekme yazdı (${not()})`);
+  await kaydet(b);
+  ok(not() === "Sekme iki", `F5-5 birinci sekme dokunmadan basınca ikinci sekmenin notu durur: ${not()}`);
   await a.context().close();
   await b.context().close();
   await s.app.close();

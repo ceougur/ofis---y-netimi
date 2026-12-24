@@ -2776,8 +2776,8 @@
   // Kâğıt makbuz olarak bırakılmış e-SMM (MM4 alt kararı; sunucu paperReceiptBlockOf): e-SMM olarak hiç gönderilmez, e-Belge XML'i yoktur — kâğıt
   // faturadaki gibi "XML İndir" görünmez (bırakılan e-Arşiv fatura sonradan gönderilebildiği için onda kalır).
   const isPaperReceipt = doc => doc.kind === "smm" && doc.eStatus === "withdrawn";
-  /** Taslağın tamamı peşin ve evrakla ödeniyor mu (kaydedilince vade belge günüdür — sunucu paymentInput). */
-  const draftPaid = doc => [...(doc.payment?.cash || []), ...(doc.payment?.cheques || [])].reduce((sum, item) => sum + (amountNum(item.amount) || 0), 0) > (Number(doc.payableTotal) || 0) - 0.005;
+  /** Taslağın tamamı peşin, evrak ve ciroyla ödeniyor mu (kaydedilince vade belge günüdür — sunucu paymentInput). Ödemeler TL'dir. */
+  const draftPaid = doc => [...(doc.payment?.cash || []), ...(doc.payment?.cheques || [])].reduce((sum, item) => sum + (amountNum(item.amount) || 0), Number(doc.payment?.endorseTotal) || 0) > (Number(doc.tryPayable) || 0) - 0.005;
   const totalLabel = doc => (doc.kind === "smm" ? "Makbuz Tutarı (Net)" : Math.abs((doc.payableTotal || 0) - (doc.grossTotal || 0)) > 0.004 ? "Kesinti Sonrası Toplam" : "Genel Toplam");
   function headAmountLabel(doc) {
     if (doc.status === "cancelled") return "Belge Tutarı (İptal Edildi)";

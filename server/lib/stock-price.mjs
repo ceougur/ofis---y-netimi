@@ -118,10 +118,10 @@ export const FIRST_ROW_SQL = "(source_was IS NULL OR source_was < 0)"; // belgen
 export const priceRowsOf = (store, itemId, schema = "main") =>
   store.all(`SELECT id, old_price AS oldPrice, new_price AS newPrice, changed_at AS changedAt, source_id AS sourceId, source_price AS sourcePrice, source_was AS sourceWas FROM ${schema}.stock_price_history WHERE item_id = ? ORDER BY changed_at, id`, itemId);
 
-/** Ürünün sahipsiz eski satırlarının sahipleri: belgeler stok hareketlerinden, anları denetim izinden (ownOldRows girdisi). Sahipsiz alış yoksa ikisi de boş. */
+/** Ürünün sahipsiz eski satırlarının sahipleri: belgeler stok hareketlerinden, anları denetim izinden (ownOldRows girdisi). Sahipsiz satır da alış da yoksa ikisi de boş. */
 export function oldOwnersOf(store, itemId, schema = "main") {
   const known = new Set(store.all(`SELECT DISTINCT source_id AS id FROM ${schema}.stock_price_history WHERE item_id = ? AND source_id <> '' AND ${FIRST_ROW_SQL}`, itemId).map(row => row.id));
-  const docs = new Map(); // aynı belgede iki kalem: sonuncusu
+  const docs = new Map(); // aynı belgede iki kalem: fiyatlı olanların sonuncusu
   for (const move of store.all(
     `SELECT m.id, m.invoice_id AS invoiceId, m.qty, m.amount, m.unit_price AS unitPrice, COALESCE(NULLIF(i.issued_at, ''), m.created_at) AS since
        FROM ${schema}.stock_moves m LEFT JOIN ${schema}.invoices i ON i.id = m.invoice_id WHERE m.item_id = ? AND m.kind = 'in' AND m.reason = '' AND m.is_opening = 0 ORDER BY m.rowid`,
@@ -129,9 +129,10 @@ export function oldOwnersOf(store, itemId, schema = "main") {
   )) {
     const id = move.invoiceId || move.id;
     const price = move.invoiceId ? (move.qty > 0 ? Math.round((move.amount / move.qty) * 10000) / 10000 : 0) : move.unitPrice;
-    if (!known.has(id)) docs.set(id, { id, price, first: { from: move.since, to: new Date(Date.parse(move.since) + 5000).toISOString() }, edits: [] });
+    if (!known.has(id)) docs.set(id, { id, price: price || docs.get(id)?.price || 0, first: { from: move.since, to: new Date(Date.parse(move.since) + 5000).toISOString() }, edits: [] });
   }
-  if (!docs.size) return { owned: [], added: [] };
+  const rows = priceRowsOf(store, itemId, schema);
+  if (!docs.size && !rows.some(row => row.sourceId === null)) return { owned: [], added: [] };
   const hands = [];
   for (const act of store.all(
     `SELECT type, entity_id AS id, created_at AS at, payload_json AS payload FROM ${schema}.audit_events
@@ -154,7 +155,7 @@ export function oldOwnersOf(store, itemId, schema = "main") {
   }
   const begin = store.get(`SELECT MIN(changed_at) AS at FROM ${schema}.stock_price_history WHERE changed_at <> ''`)?.at || "";
   const card = Number(store.get(`SELECT unit_price AS price FROM ${schema}.stock_items WHERE id = ?`, itemId)?.price) || 0;
-  return ownOldRows({ rows: priceRowsOf(store, itemId, schema), docs: [...docs.values()], hands, card, begin });
+  return ownOldRows({ rows, docs: [...docs.values()], hands, card, begin });
 }
 
 /** Ürünün geçmişi, sahipsiz eski satırlar sahiplenmiş ve boşlukları işaretlenmiş olarak (dosyaya yazılmadan). */

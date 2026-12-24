@@ -874,9 +874,10 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
       for (const id of returned) store.run("UPDATE stock_price_history SET item_id = ? WHERE id = ?", itemId, id);
       replay(itemId, priceRowsOf(store, itemId), { user, sourceId, returned });
     },
-    /** 2.5.4 ve öncesinde yazılmış alışın ilk değişikliğinden önce: ürünün eski fiyat satırlarına sahipleri yazılır (ürün başına bir kez). */
+    /** Ürünün 2.5.4 ve öncesinde yazılmış fiyat satırlarına sahipleri yazılır (ürün başına bir kez): eski alışın ilk değişikliğinden ve eski satırları duran üründe bir alış silinmeden önce. */
     settlePrices(itemId, sourceId) {
-      if (store.get(`SELECT 1 AS found FROM stock_price_history WHERE item_id = ? AND source_id = ? AND ${FIRST_ROW_SQL}`, itemId, sourceId)) return;
+      const own = store.get(`SELECT 1 AS found FROM stock_price_history WHERE item_id = ? AND source_id = ? AND ${FIRST_ROW_SQL}`, itemId, sourceId);
+      if (own && !store.get("SELECT 1 AS found FROM stock_price_history WHERE item_id = ? AND source_id IS NULL", itemId)) return;
       const { owned, added } = oldOwnersOf(store, itemId);
       for (const row of owned) store.run("UPDATE stock_price_history SET new_price = ?, source_id = ?, source_price = ?, source_was = ? WHERE id = ?", row.newPrice, row.sourceId, row.sourcePrice, row.sourceWas, row.id);
       for (const row of added) store.run("INSERT INTO stock_price_history (item_id, old_price, new_price, changed_at, source_id, source_price, source_was) VALUES (?, ?, ?, ?, ?, ?, ?)", itemId, row.oldPrice, row.newPrice, row.changedAt, row.sourceId, row.sourcePrice, row.sourceWas);

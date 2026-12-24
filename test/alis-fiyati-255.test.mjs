@@ -4,7 +4,8 @@
 //   · yanlış alış birden çok kez Düzenle'nir (fiyatı eski değerine de döner), sonra silinir · doğru alış, yanlış alış dururken Düzenle'nir (karta geçmez), sonra yanlış silinir
 //   · aynı fiyatla ikinci alış; ürün belgeden çıkarılır, yeniden eklenir; iki kalemde aynı ürün; fiyatsız alış; ürün yetkisi olmayanın stok girişi; silinen girişin geri yüklenmesi
 //   · elle fiyat araya girer · 2.5.4 ve öncesinin geçmişinde satırın sahibi yok, fiyatı değiştirmeyen alışın satırı yok (2.5.3 Düzenle'de koşulsuz yazıyordu)
-//   · Devri Yenile: geçen yılın alışı oturumda iptal edilir / düzeltilir, aynı ürün yeni yılda da alınmıştır; sonra yeni yılın alışı da silinir; fiyat iki yerde ELLE değişir
+//   · Devri Yenile: geçen yılın alışı oturumda iptal edilir / düzeltilir, aynı ürün yeni yılda da alınmıştır; sonra yeni yılın alışı da silinir; fiyat iki yerde ELLE değişir, oturumdaki geri alınır
+//   · bedelsiz (0 TL) son kalem · 2.5.4'te aynı anda iki kalemle yazılmış alış (geçmişte tek satır), sonra girilen giriş silinip geri yüklenir (dk-gunluk-2 B1–B3)
 // KÂHİN (ders 5): işlemleri yazılış sırasıyla okuyan birkaç satırlık kart (silinen belgenin işlemlerini hiç okumaz); programın geçmişini bilmez.
 // DERS 59 — hangi yanlış kod geçerdi? "Silinen belgeden önceki satıra dön" diyen kod: iki kez Düzenle'nen yanlış alışta ve arada Düzenle'nen doğru alışta kırmızı. Oturumda düzeltilen fiyatı hiç taşımayan
 // yenileme: ocak alışı olmayan üründe kırmızı; ocak fiyatını ezen: ocak alışı olan üründe; geçmişi taşımayan: ocak alışı sonradan silinince.
@@ -13,6 +14,7 @@ import { after, describe, it } from "node:test";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { DatabaseSync } from "node:sqlite";
 import { apiOf, boot, integrityOk } from "./banka-210-ortak.mjs";
 import { must } from "./banka-210-hesap-ortak.mjs";
 import { at, readAll, takas } from "./fixtures/devir-d4b2-ortak.mjs";
@@ -278,6 +280,9 @@ describe("Alış Fiyatı'nın kuralı (dosyasız rastgele ikiz)", () => {
     assert.deepEqual(replayPrices([yanlis], { removed: new Set([1]), card: 15 }), { updates: [], card: 15 });
     assert.deepEqual(replayPrices([yanlis, row(2, 30, 40, "B")], { removed: new Set([1]), card: 40 }), { updates: [], card: 40 }); // 1.000 → 30 geçmişte yok: B'nin eski fiyatı 30 kalır
     assert.deepEqual(replayPrices([yanlis, row(2, 1000, 40, "B")], { removed: new Set([1]), card: 40 }), { updates: [{ id: 2, oldPrice: 10, newPrice: 40 }], card: 40 });
+    // Birleşimde de: 150 → 200 geçmişte yok (gap); sonraki Düzenle karta geçmez, kart 200'den sürer (150'den değil).
+    const birlesik = mergePrices({ session: [row(1, 100, 150, "A")], january: [{ ...row(2, 200, 200, "B"), sourcePrice: 60, sourceWas: 50, gap: true }], start: 100 });
+    assert.deepEqual([birlesik.rows.map(item => [item.oldPrice, item.newPrice]), birlesik.card], [[[100, 150], [200, 200]], 200]);
   });
 });
 
@@ -316,6 +321,7 @@ function isler(ham, clock, url = x => x) {
       return (await must("ürün", get(`${W}/stock/${item.id}`))).moves.find(move => !once.has(move.id)).id;
     },
     girisSil: (item, id) => must("girişi sil", del(`${W}/stock/${item.id}/moves/${id}?force=1`)),
+    geriYukle: async ref => must("geri yükle", post("/api/admin/trash/restore", { id: (await must("silinenler", get("/api/admin/trash"))).find(row => row.ref === ref || row.id.endsWith(ref))?.id || ref })),
     kart: async item => (await must("ürün", get(`${W}/stock/${item.id}`))).unitPrice,
     oku: async item => must("ürün", get(`${W}/stock/${item.id}`)),
   };
@@ -373,6 +379,15 @@ describe("Alış Fiyatı (programda)", () => {
       await o.sil(a.id);
     });
     await dene("kart 0 TL iken alış", 0, async m => o.iptal((await al([[m, 1, 1000]])).id), 0);
+    await dene("10 × 150 + 1 bedelsiz", 150, m => al([[m, 10, 150], [m, 1, 0]]));
+    await dene("1 bedelsiz + 10 × 150 + 1 bedelsiz; 160'a düzeltildi", 160, async m => o.duzelt((await al([[m, 1, 0], [m, 10, 150], [m, 1, 0]])).id, [[m, 1, 0], [m, 10, 160], [m, 1, 0]]));
+    await dene("bedelsiz son kalemli alış, elle 130; fiyatı değişmeyen Düzenle karta geçmez", 130, async m => {
+      const a = await al([[m, 10, 150], [m, 1, 0]]);
+      await o.elle(m, 130);
+      await o.duzelt(a.id, [[m, 12, 150], [m, 1, 0]]);
+    });
+    await dene("bedelsiz son kalemli alış iptal", 100, async m => o.iptal((await al([[m, 10, 150], [m, 1, 0]])).id));
+    await dene("iki kalemin sonuncusu", 160, m => al([[m, 10, 150], [m, 2, 160]]));
     await integrityOk(o.api, "beklenenler");
     await o.kapat();
   });
@@ -525,18 +540,71 @@ describe("Alış Fiyatı ve Devri Yenile", () => {
     const duran = await bitir(side.api, is2);
     assert.notEqual(duran.state, "done", "iki yerde değişti");
     assert.match(JSON.stringify(duran.nedenler), /Halı yalin/);
-    assert.deepEqual(await kartlar(o, v.u), { yalin: 160, ocakli: 100, duzeltilen: 110, elleFiyat: 90, adi: 100, ocakIlk: 100 }, "duran yenileme hiçbir şey yazmadı");
+    const durunca = { yalin: 160, ocakli: 100, duzeltilen: 110, elleFiyat: 90, adi: 100, ocakIlk: 100 };
+    assert.deepEqual(await kartlar(o, v.u), durunca, "duran yenileme hiçbir şey yazmadı");
     await must("vazgeç", side.api.post(`/api/admin/devir/yenile/${is2.id}/vazgec`, {}));
+
+    // Duran cümlenin yazdığı yol: oturumda değişiklik geri alınır, Bitir'e yeniden basılır → biter; yeni yılın fiyatı kalır.
+    const geri = await yenileBaslat(side.api, sirket);
+    const g = isler(side.api, side.server.clock, url => oturum(url, sirket, geri));
+    await g.elle(v.u.yalin, 95);
+    assert.notEqual((await bitir(side.api, geri)).state, "done");
+    await g.elle(v.u.yalin, 100);
+    const biten = await bitir(side.api, geri);
+    assert.equal(biten.state, "done", JSON.stringify(biten.nedenler || {}).slice(0, 900));
+    assert.deepEqual(await kartlar(o, v.u), durunca, "geri alınan elle fiyat yeni yılın fiyatını değiştirmez");
+
+    // Kartın fiyatı geçmişe düşmeden değişmişse (satırı yok) birleşim ona dokunmaz.
+    const db = new DatabaseSync(live);
+    db.prepare("UPDATE stock_items SET unit_price = 175 WHERE id = ?").run(v.u.elleFiyat.id);
+    db.close();
 
     // Vazgeçilen oturumdan sonra yeniden: aynı alış artık iptal edilebilir; ikinci kez yenilenen dosyada ocak satırı bir kez.
     const is3 = await yenileBaslat(side.api, sirket);
     const s3 = isler(side.api, side.server.clock, url => oturum(url, sirket, is3));
     await s3.duzelt(v.b.duzeltilen.id, [[v.u.duzeltilen, 1, 115]]);
+    await s3.al(v.t.id, "AL-gec", "2026-12-29", [[v.u.elleFiyat, 1, 95]]);
     assert.equal((await bitir(side.api, is3)).state, "done");
-    assert.deepEqual(await kartlar(o, v.u), { yalin: 160, ocakli: 100, duzeltilen: 115, elleFiyat: 90, adi: 100, ocakIlk: 100 }, "ikinci yenileme");
+    assert.deepEqual(await kartlar(o, v.u), { yalin: 160, ocakli: 100, duzeltilen: 115, elleFiyat: 175, adi: 100, ocakIlk: 100 }, "ikinci yenileme");
     const satirlar = readAll(live, "SELECT changed_at AS an, COUNT(*) AS n FROM stock_price_history WHERE item_id = ? GROUP BY changed_at HAVING COUNT(*) > 1", v.u.yalin.id);
     assert.deepEqual(satirlar, [], "aynı satır iki kez yok");
     await side.kapat();
+  });
+
+  it(`2.5.4'ün gerçek koduyla (${ESKI}) aynı anda iki kalemle yazılmış alış: sonraki giriş silinip geri yüklenir; bedelsiz son kalemli alış, ondan önceki silinince fiyatını korur`, async () => {
+    const kok = mkdtempSync(path.join(tmpdir(), "alis-fiyati-"));
+    klasorler.push(kok);
+    const dizin = { dataDir: path.join(kok, "data"), backupDir: path.join(kok, "backups") };
+    let anlik = Date.parse("2026-12-28T10:00:00+03:00");
+    const clock = { advance: ({ seconds }) => (anlik += seconds * 1000) };
+    const eski = await bootVersion(ESKI, { ...dizin, now: () => new Date(anlik), env: ENV });
+    const u = {};
+    let ilk;
+    try {
+      const o = isler(await eski.login(), clock);
+      const t = await o.cari("Toptancı");
+      for (const ad of ["iki", "bedelsiz"]) u[ad] = await o.urun(`Halı ${ad}`);
+      await o.al(t.id, "AL-1", "2026-12-28", [[u.iki, 2, 450], [u.iki, 1, 900]]);
+      ilk = await o.al(t.id, "AL-2", "2026-12-28", [[u.bedelsiz, 1, 150]]);
+      await o.al(t.id, "AL-3", "2026-12-28", [[u.bedelsiz, 10, 150], [u.bedelsiz, 1, 0]]);
+      assert.deepEqual(eski.app.store.all("SELECT old_price AS o, new_price AS n FROM stock_price_history WHERE item_id = ?", u.iki.id).map(row => [row.o, row.n]), [[100, 450]], "ön koşul: ikinci kalem geçmişe satır düşürmedi");
+    } finally {
+      await eski.close();
+    }
+    const side = await boot({ ...dizin, now: () => new Date(anlik), env: ENV });
+    acik.add(side.server);
+    const o = isler(side.api, clock);
+    assert.deepEqual([await o.kart(u.iki), await o.kart(u.bedelsiz)], [900, 150]);
+    const g = await o.giris(u.iki, 5, 335, "2026-12-28");
+    await o.girisSil(u.iki, g);
+    assert.equal(await o.kart(u.iki), 900, "giriş silinince");
+    await o.geriYukle(g);
+    const son = await o.oku(u.iki);
+    assert.deepEqual([son.unitPrice, son.qty, son.value], [335, 28, 9380], "geri yüklenince");
+    await o.iptal(ilk.id);
+    assert.equal(await o.kart(u.bedelsiz), 150, "AL-3 de 150 yazmıştı");
+    acik.delete(side.server);
+    await side.server.close();
   });
 
   it(`2.5.4'ün gerçek koduyla (${ESKI}) yazılmış ve devredilmiş dosya: sahipsiz geçmiş`, async () => {

@@ -148,16 +148,27 @@
     }
   }
 
-  // Merkeze gidemeyen notlar (bağlantı kesik). Notu Kaydet, kutu son basıştan beri değişmediyse göndermez (derlenmiş paket, dt); ama o basış merkeze ulaşmadıysa aynı yazı yeniden gönderilir.
-  const unsentNotes = new Set();
-  /** Kayıt no'nun notu merkeze gidemedi mi; gidemediyse tarayıcıdaki değeri de çıkar (aynı yazı yeniden yazılınca pushNotes onu değişmiş görsün). */
-  HOF.noteUnsent = key => {
-    if (!unsentNotes.has(String(key))) return false;
+  // Merkeze gidemeyen notlar (bağlantı kesik): kayıt no → { text: yazı, central: o andaki merkez notu }. Notu Kaydet, kutu son basıştan beri değişmediyse göndermez (derlenmiş paket, dt); ama o basış merkeze ulaşmadıysa aynı yazı yeniden gönderilir.
+  const unsentNotes = new Map();
+  /**
+   * Kutudaki yazı merkeze gidemeyen yazı mı. true: yeniden gönderilir (tarayıcıdaki değer merkezdekine döner ki pushNotes yazıyı değişmiş görsün); false: gidemeyen yazı yok; "degisti": kaydın notu
+   * bu arada başka yerde değişmiş (eşitleme ya da öbür sekme tarayıcıya yeni notu yazmış) — o not ezilmez, kullanıcıya söylenir.
+   */
+  HOF.noteUnsent = (key, text) => {
+    const caseKey = String(key);
+    const unsent = unsentNotes.get(caseKey);
+    if (!unsent || unsent.text !== text) return false;
     const local = parseNotes(localGet(NOTES_KEY));
-    delete local[key];
+    if (local[caseKey] !== text && local[caseKey] !== unsent.central) {
+      HOF.toast("Notunuz kaydedilmedi: bu kaydın notu bu arada başka bir bilgisayarda ya da sekmede değişti. Yazınızı kopyalayın, kaydı kapatıp yeniden açın ve son nota ekleyin.", { type: "error" });
+      return "degisti";
+    }
+    if (unsent.central === undefined) delete local[caseKey];
+    else local[caseKey] = unsent.central;
     localSet(NOTES_KEY, JSON.stringify(local));
     return true;
   };
+  const noteSaved = () => HOF.toast("Görüşme notu kaydedildi; tüm bilgisayarlarda görünür.", { type: "success" });
   async function pushNotes(previousJson, nextJson) {
     const before = parseNotes(previousJson);
     const after = parseNotes(nextJson);
@@ -166,8 +177,10 @@
       try {
         await HOF.api(`/api/workspace/case-notes/${encodeURIComponent(key)}`, { method: "PUT", body: { note: String(after[key] ?? "") } });
         unsentNotes.delete(key);
+        noteSaved();
       } catch (error) {
-        unsentNotes.add(key);
+        const last = unsentNotes.get(key);
+        unsentNotes.set(key, { text: after[key], central: last && last.text === before[key] ? last.central : before[key] });
         HOF.toast(`Not merkezi sunucuya kaydedilemedi: ${error.message}`, { type: "error", timeout: 6000 });
       }
     }
@@ -180,6 +193,7 @@
       rawSet.call(this, key, value);
       if (key in SETTING_KEYS && String(value) !== previous) pushSetting(SETTING_KEYS[key], String(value), previous);
       else if (key === NOTES_KEY && String(value) !== previous) pushNotes(previous, String(value));
+      else if (key === NOTES_KEY) noteSaved(); // yazı merkezdekiyle aynı
     };
     proto.removeItem = function removeItem(key) {
       if (this !== storage) return rawRemove.call(this, key);

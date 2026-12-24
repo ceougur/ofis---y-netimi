@@ -691,6 +691,18 @@ bolum("G10", "Birim fiyat, taslağın ödemesi, iade sayısı, vadesiz evrak", a
   esit(await vadeYazisi(), "20.01.2027", "[G10-3] açık kalanı olan taslağın vadesi");
   await s.kapatHepsi();
   for (const [id, beklenen] of [[dolu.id, "2026-12-08"], [kismi.id, "2027-01-20"]]) esit((await must("taslağı kaydet", o.api.post(`${W}/invoices/${id}/issue`, {}))).dueDate, beklenen, "[G10-3] kaydedilince aynı vade");
+  // Alış taslağı: tamamı portföyden ciro edilen çekle ödeniyor; dövizli taslakta ödenen TL, toplam TL karşılığıyla karşılaştırılır.
+  const satici = await o.cari("Taslak Toptancısı", "supplier");
+  const cek = await must("çek", o.api.post(`${W}/cheques`, { direction: "in", instrument: "cheque", accountId: c.id, amount: "1000", issueDate: "2026-12-08", dueDate: "2027-02-01", serialNo: "Ç-1", bank: "Akbank" }));
+  const alisTaslagi = (number, ek, payment) => must(number, o.api.post(`${W}/invoices`, { status: "draft", scenario: "expense_purchase", accountId: satici.id, number, issueDate: "2026-12-08", pricesIncludeVat: false, lines: [{ name: "Kırtasiye", qty: 1, unitPrice: 1000, vatRate: 0 }], ...ek, payment: { cash: [], cheques: [], endorse: [], rest: "open", dueDate: "2027-01-20", ...payment } }));
+  const cirolu = await alisTaslagi("AL-C1", {}, { endorse: [cek.id] });
+  const dovizli = await alisTaslagi("AL-C2", { currency: "USD", rate: 40 }, { cash: [{ amount: "5000", method: "cash" }] });
+  for (const [id, beklenen, ad] of [[cirolu.id, "08.12.2026", "tamamı ciro edilen"], [dovizli.id, "20.01.2027", "40.000 TL'nin 5.000'i ödenen dövizli"]]) {
+    await s.faturaAc(id);
+    esit(await vadeYazisi(), beklenen, `[G10-3] ${ad} alış taslağının vadesi`);
+    await s.kapatHepsi();
+  }
+  for (const [id, beklenen] of [[cirolu.id, "2026-12-08"], [dovizli.id, "2027-01-20"]]) esit((await must("alış taslağını kaydet", o.api.post(`${W}/invoices/${id}/issue`, { cashForce: true, force: true }))).dueDate, beklenen, "[G10-3] alış kaydedilince aynı vade");
   const bos = await o.fatura(c.id, 1200, { status: "draft", payment: {} });
   await s.faturaAc(bos.id);
   esit(await s.metin(`${top} .hof-inv-pay > p`), "Peşin ödeme yok.", "[G10-3] boş taslak");
