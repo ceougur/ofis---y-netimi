@@ -8565,3 +8565,78 @@ gp06: GI Diğer 16.10 işaretsiz 9.000, 20.10 Alacak Yaz 4.000, sonra kutu işar
 ### DENENMEYEN / BİLİNEN SINIRLAR (bakım 49)
 - Senaryosuz, yalnız elle tablo: 1.3 (a)–(g), 1.6, 1.7, 1.8 (a) (c) (e) (f) (g) (i) (j) (k), 1.9 (a) (b) (c) (e) (f) (g) (h), WhatsApp ekstresi, çek / senet / ciro ödemesinin karşılığı.
 - Müşteri türünde Karşılığını Yaz'ın durumu / neden kodu girdide yok → `adim:<id>:durum` yazılmaz. Şüpheli caride SONRADAN Karşılığını Yaz SUS AYNEN (§47 Y35-9 (c)).
+
+## 62. 2.5.5 — Cari kâhini bakımı 50: S-255-31 = A (S-255-19 ve S-255-29 GERİ ALINDI; S181 = B tahsilatta geri geldi), S-255-22 = A (geri ödeme en geç vadeli ödenmiş taksiti açar), yeni kartın sınırı = bakiye − kartların gösterilen Kalan'ı, yeni kart Kalan'ı ve devir eşi kurguları (24.12.2026; girdi `docs/devir/2.5.5-DEVAM/kahin-2-girdi.md` §A ve §C1 – §C4; kodu görmeyen AYRI el) — kural seti `2.5.0` = §13 + … + §61 + bu bölüm
+
+Okuma kuralı §61'deki gibi (bağlayıcı): seçilen şıkkın kendi cümlesi kuraldır; "KÂHİNE DÜŞEN" ana oturumun yorumudur. Bu bölümün ilk hâli KODDAN ÖNCE yazıldı (ders 40). Yeni dil adımı / alanı YOK.
+
+### Kural başına yorum (Y50-1 … Y50-7)
+
+| No | Girdi | Bugünkü okuma (bakım 49) | Ne değişir | Etkilenen senaryo / anahtar | Dayanak | Okuma |
+|---|---|---|---|---|---|---|
+| Y50-1 | A1, S-255-31 = A | §61 Y49-2: bağlı tahsilatın faturanın açığını aşan kısmı her durumda önce şüpheliden düşer, S181 = B'nin reddi tahsilatta yok | Fazla = tutar − faturanın açığı; N = carinin BAŞKA normal borcu (bakiye − açık şüpheli − faturanın normal kısmı). (1) Fazla ≤ N: alınır, fazla normal borçtan düşer, şüpheli yalnız faturanın payı kadar azalır. (2) Fazla > N ve tutar faturanın TUTARINI da aşıyor: kayıt ALINMAZ. (3) Fazla > N, tutar faturanın tutarını aşmıyor (iadeyle küçülmüş açık) ve N = 0: Y49-2 sürer, fazla şüpheliden düşer | d47 Z6 (600 yine RET, sonraki 500 KABUL); k49-04 … k49-07 SE ve SG (RET); SA, SB, SC, SD, SH değişmez; yeni k50-01 (g1), (g2), (g3), (h) | "600 TL LİK FATURAYI SEÇİP NEDEN 800 YAZALIMKİ, FATURA NEYSE O YAZILSIN"; "FATURA SEÇMEDEN … ESKİDEN BAŞLAYARAK BORCU KAPATSIN"; S181 = B, S155 = A; S-255-7 = A sürer | TEK. (3)'te 0 < N < fazla: hangi kısmın önce düştüğü yalnız kalkan S-255-29'da yazılıydı → SUS |
+| Y50-2 | A1'in iki SUS'u | yok (değer yazılırdı) | (i) Dönem kilidi varken yazılan, kilitli faturanın açığını aşan bağlı tahsilat, N > 0 → SUS (bilinen sınır). (ii) Değersiz Yaz'dan SONRA girilip ondan önceki günün tarihini taşıyan, açığı aşan bağlı tahsilat → SUS (S-255-32). Şüpheliden Çıkar'ın dilde tarihi yok → (ii)'nin o yarısı kurulamaz | yeni anahtar yok; senaryoda kurulu olan yok | girdi "SUS" satırları | TEK |
+| Y50-3 | A2, S-255-22 = A | §61 1.6 (c): karar yok, üç okuma yazılı | Karttan alınan para geri ödenince vadesi en geç olan ÖDENMİŞ taksit açılır. (c) = 0 / 300 / 200 | senaryo YOK (dilde kart geri ödemesi ve taksite yazılmış tahsilat yok); yalnız elle tablo | "böyle kalsın, vadesi en geç olan ÖDENMİŞ taksit açılsın" | "Ödenmiş" = üstünde ödeme olan taksit (3. taksit 200 ödenmiş, 100 açık). Yalnız TAMAMI ödenmiş taksit okunsaydı 1. taksit açılır: 100 / 300 / 100. İkinci okuma kalan 100'ü "en geç" sözüne rağmen en erken taksite yazar; ilk okuma yazıldı, doğrulansın |
+| Y50-4 | A3 | §61 Y49-7 (3 b), 1.3 (g), 1.8 (k), 1.9 (c) | Hiçbiri değişmez; dördü de onaylandı. DEĞERLENDİRME: çelişki görülmedi | — | S-PG-8 = A | TEK |
+| Y50-5 | C1 | §61 Y49-1 | Kural DEĞİŞMEZ; kart "yeni borç" kartı (altında ayrı borç yok) | yeni k50-02 … k50-04 (CA – CD) | S-254-KART-KALAN = B, S-255-9 = A, S118 = B | TEK. "Alacak Yaz ile kapanan" ve "alışla kapanan" göstergelerinin dilde anahtarı yok → elle tabloda |
+| Y50-6 | C2 | §44 Y32-2, §45 Y33-1: sınır = bakiye − öbür kartların ve taksitli faturaların kuyruktaki açık taksitleri; ayrıca kalem okuması; ayrışırsa SUS (SK-18). Karşı yönlü kalemli caride açık taksitler BRÜT (Alacak Yaz / alış düşülmeden) sayılıyor | Sınır = bakiye − bütün kartların GÖSTERİLEN Kalan'ı (en az 0): karşı yönlü kalemli caride Kalan §61 Y49-1'den okunur; orada Kalan SUS ise sınır da SUS. Sınırı aşan kart ALINMAZ — SK-18'in "bakiye sınırı aşıyor, kalem okuması yetiyor" yarısı KALKAR. Tersi (bakiye yetiyor, açık kalem yetmiyor) SUS AYNEN | d30 QS: 600'lük kart, bakiye 300 → RET (SUS'tu); kart geri yüklemesi (f); yeni k50-02 … k50-04 (BA – BH) | S-C5C-4 = A; SK-57 = A ("ikinci kez taksitlendirilmez"); SK-58 = A; SK-59 = A; baş mimar: "yeni borç" kartı da karta girmiş borçtur | TEK; istisna (f)'nin arada para alınan kolu (aşağıda) |
+| Y50-7 | C3, C4 | S140 = A, S151 = B, S158 = A, S162 = B; Y25-3, Y25-4, S8 = A | Kural DEĞİŞMEZ; yalnız yeni eşler | yeni k50-02 … k50-04 (BI, DA, DB, DC) | girdi | TEK; kart Tutarı S162 = B ve S244 = C alanında SUS AYNEN (elle değeri tabloda) |
+
+**Y50-6 DEĞERLENDİRME.**
+- "Yeni borç" kartı kararla çelişmez; model onu baştan karta girmiş sayıyor (§45 Y33-1: kartı olan her kalem).
+- Borçta Kalsın ile kapatılmış kart (e), (g): kapanış Kalan'ı değiştirmez (§36 Y24-2: "Kartın tutarı, 'Tahsil Edilen', 'Kalan' kapanıştan önceki gibi"). "Bütün kartların gösterilen Kalan'ı" sözü kapalı kartı da kapsar → sınır 0, yeni kart ALINMAZ. Kullanıcının yolu Yeniden Aç'tır. Baş mimar görsün: kapalı kartın borcu için yeni kart açılamaz.
+- (f) arada bağsız 400 alınmış: geri yükleme anında sınır = 500 − 300 = 200, kart 600. "Sınırı aşan kart alınmaz" geri yüklemeye uygulanırsa RET; kart kendi gününde hiç silinmemiş gibi dönerse KABUL ve iki kart kalanı 200 + 300 = bakiye 500 (ikinci kez taksitlendirme yok). Karar yalnız yeni karttan söz ediyor → SUS, KULLANICIYA SORULMALI. Arada para yokken sınır 600 = kart 600: iki okuma da KABUL.
+
+**Y50-1 (h) DEĞERLENDİRME.** Önceki girdinin "C 400 → 200" sözü kalkan S-255-29'un örneğiydi. S181 = B'nin hâlinde faturaların KENDİ açığı tek borç sırasından okunur (§32 S25 (b), d49 B1): fazla 200 en eski açık fatura A'yı 500 → 300 yapar, C 400 kalır; açık şüpheli tutar 500 durur ve A 300 + C 200'ü örter. Bakiye 700, gecikmiş 200 iki yazımda da aynıdır.
+
+### Elle sayılar (KODDAN ÖNCE; model koşulmadan)
+
+**A1 — k50-01 (bugün 20.01.2027, kilitsiz) ve değişen k49-04 … k49-07, d47 Z6.**
+
+| Cari | Kurgu | Adım | A / B / C açık | Bakiye | Şüpheli | Gecikmiş |
+|---|---|---|---|---|---|---|
+| SE (e) | A 500, B 600, şüpheli 500, B'ye 800 | RET (fazla 200 > N 0, 800 > 600) | 500 / 600 | 1.100 | 500 | 600 |
+| SG (g) | A 600, B 500, şüpheli 1.100, A'ya 800 | RET | 600 / 500 | 1.100 | 1.100 | 0 |
+| d47 Z6 | 1.000 + 500, şüpheli 1.000, B'ye 600, sonra 500 | RET, sonra KABUL | 1.000 / 0 | 1.000 | 1.000 | 0 |
+| GA (g1) | (g): A'ya 600 + bağsız 200 | KABUL, KABUL | 0 / 300 | 300 | 1.100 − 600 − 200 = 300 | SUS S138 (elle 0) |
+| GB (g2) | (g): bağsız 800 | KABUL | 0 / 300 | 300 | 300 | 0 |
+| GC (g3) | (g): bağsız 1.300; 10.01 fatura 300 | KABUL | 0 / 0 / 100 | −200, sonra 100 | 0 | 100 |
+| GH (h) | 01.10 A 500, 06.10 şüpheli 500, 02.11 B 600, 03.11 C 400; 05.01 B'ye 800 | KABUL (fazla 200 ≤ N 400) | 300 / 0 / 400 | 700 | 500 | 200 |
+
+**A2 — 1.6 (c), senaryosuz.** Kart 3 × 300 (10.01 / 10.02 / 10.03); üçüncüye 200, birinciye 300, 12.01'de karttan 100 geri ödeme: kalanlar 0 / 300 / 200, Kalan ve bakiye 500, gecikmiş 20.01'de 0, 20.02'de 300. (§61 tablosundaki 100 / 300 / 100 satırının YERİNE geçer.)
+
+**C1 – C4 — k50-02 (20.01), k50-03 (20.02), k50-04 (20.03.2027).** Kart satırı Toplam / Ödenen / Kalan.
+C1: "yeni borç" kartı 01.12, 3 × 300 (01.02 / 01.03 / 01.04). C2: F 900 (01.12), K 600 = 3 × 200 (02.12; 01.02 / 01.03 / 01.04), bağsız 600 (05.12: F'nin kart dışı 300'ü, K t1 200, t2 100), F2 600 (10.12), K2 600 = 3 × 200 (10.12; 15.02 / 15.03 / 15.04).
+
+| Cari | Kurgu | Denenen kart | Kartlar | Taksit kalanları | Bakiye | 20.01 | 20.02 | 20.03 |
+|---|---|---|---|---|---|---|---|---|
+| CA | C1 (a): 05.12 Alacak Yaz 100, 10.12 bağsız 200, 12.12 alış 50 | — | 900 / 200 / 550 (Alacak Yaz ile 100, alışla 50) | 0 / 250 / 300 | 550 | 0 | 0 | 250 |
+| CB | C1 (b): 05.12 bağsız 500, 10.12 Alacak Yaz 700 | — | 900 / 500 / 0 (Alacak Yaz ile 400, 300 avans) | 0 / 0 / 0 | −300 | 0 | 0 | 0 |
+| CC | C1 (c): 05.12 Alacak Yaz 100, 10.12 karttan 850 | tahsilat KABUL | 900 / 850 / 0 | 0 / 0 / 0 | −50 | 0 | 0 | 0 |
+| CD | C1 (d): fatura 900 + kart 900, bağsız 500, Alacak Yaz 100 | kart KABUL | 900 / 500 / 300 | 0 / 0 / 300 | 300 | 0 | 0 | 0 |
+| BA | C2 (a) | 900 RET, 600,01 RET, 600 KABUL | K 600 / 300 / 300; K2 600 / 0 / 600 | K 0 / 100 / 200; K2 200 × 3 | 900 | 0 | 200 | 500 |
+| BB | C2 (b): (a) + 20.12 Alacak Yaz 100 | sınır 800 − 800 = 0: 100 RET | K 600 / 300 / 300; K2 600 / 0 / 500 | K2 t1 100 | 800 | 0 | 100 | 400 |
+| BH | (b) + 22.12 fatura 200 (ek kurgu, ders 59) | sınır 1.000 − 800 = 200: 200,01 RET, 200 KABUL (vade 15.05) | K 300, K2 500, K3 200 / 0 / 200 | (b) + 200 | 1.000 | 0 | 100 | 400 |
+| BC | C2 (c): 10.12 fatura 600 + 300 + tek taksitli 300 (vade 01.03) | 1.200 RET, 900,01 RET, 900 KABUL (3 × 300: 15.02 / 15.03 / 15.04) | 900 / 0 / 900 | 300 × 3, fatura taksiti 300 | 1.200 | 0 | 300 | 900 |
+| BD | C2 (d): "yeni borç" kartı 900 (3 × 300: 01.02 …); 12.12 Borç Yaz 200 | 900 RET; borçtan sonra 200,01 RET, 200 KABUL (vade 15.04) | 900 / 0 / 900; 200 / 0 / 200 | 300 × 3; 200 | 1.100 | 0 | 300 | 600 |
+| BE | C2 (e): (a), K2 Borçta Kalsın ile kapatılır (gün = bugün) | 600 RET | K 300; K2 kapalı 600 / 0 / 600 | (a) | 900 | 0 | 200 | 500 |
+| BF | C2 (f), arada para yok: K2 silinir, geri yüklenir | geri yükleme KABUL | (a) | (a) | 900 | 0 | 200 | 500 |
+| BJ | C2 (f), arada 12.01 bağsız 400 | SUS | KABUL okunursa K 200, K2 300; RET okunursa K 300, F2 200 açık | — | 500 | SUS (0 ↔ 200) | SUS (0 ↔ 200) | SUS (100 ↔ 300) |
+| BG | C2 (g): fatura 900 + kart 900 (3 × 300: 01.02 …), 10.12 karttan 200, Borçta Kalsın | 700 RET; Yeniden Aç'tan sonra 100 RET | 900 / 200 / 700, sonra açık | 100 / 300 / 300 | 700 | 0 | 100 | 400 |
+| BI | C3: (a) + 20.12 stoktan faturasız iade 100 | — | K 600 / 300 / 300; K2 Ödenen 0, Kalan 500; K2 Tutarı 500 (100 küçülür; anahtar S162 = B ile SUS) | — | 800 | SUS S162 | SUS | SUS |
+| DA | C4 (a), aşağıda | — | Ödenen + avans 100; Kalan 150 | 0 / 50 / 100 | 150 | 0 | 50 | 150 |
+| DB | C4 (b): 10.11 "yeni borç" kartı 3 × 200 (10.01 / 10.02 / 10.03), 12.12 çek 200, 12.01 karşılıksız | — | 600 / 0 / 600 | 200 × 3 | 600 | 200 | 400 | 600 |
+| DC | C4 (b) eşi: çek 15.01'de tahsil edilir | — | 600 / 200 / 400 | 0 / 200 / 200 | 400 | 0 | 200 | 400 |
+
+(g)'nin "5 taksite bölünür" yarısı dilde yok: bölme parayı değiştirmez → Toplam 900, Ödenen 200, Kalan 700, bakiye 700, sınır yine 0.
+**C4 (a) elle.** Dilde fatura vadesi yok (vade = belge günü). Kart borcu vade sırasıyla içine alır: vadesi 20.12 olan ikinci fatura 250 + vadesi 10.02 olan ilk faturadan 50 → ilk faturanın kart dışı 200'ü. Bağlı 100 kart dışını 100'e indirir; karttan 50 → 50 / 100 / 100. İade 200: önce kart dışı 100 (S239 = A), sonra ilk faturanın
+karttaki 50'si (kart 300 → 250), artan 50 avans → kartın sıradaki taksiti. Kalan 250 − 50 − 50 = 150 = bakiye 500 − 100 − 50 − 200. Senaryo DA: AYNI sıra iki faturanın günü yer değiştirerek kurulur (kartın önce aldığı fatura 11.11, iade edilen 20.11). Kart çok kalemli ve açık borç kart tutarından fazlayken açılmış → göstergeler S244 = C ile SUS, bakiye yazılır.
+**C4 (b).** "Birinci taksite sayılan" çek dilde bağsız çektir; carinin tek açık borcu kart olduğundan birinci taksiti kapatır. Karşılıksız çıkınca taksit kendi vadesiyle açılır (S8 = A).
+
+devir eşi: 31.12.2026 — k50-02 … k50-04'te CA, BA, DA, DB, DC (hangi adımdan sonra: senaryo açıklamasında).
+
+### Mutantlar (KODDAN ÖNCE planlandı)
+- **515** (Y50-1 tersi, bakım 49): faturanın tutarını aşan bağlı tahsilat da alınır → k49-06 SG KABUL (beklenen RET).
+- **516** (Y50-6): Borçta Kalsın ile kapatılmış kartın Kalan'ı sınırdan düşülmez → k50-02 BE 600 KABUL (beklenen RET).
+- **517** (Y50-6): sınır kartların BRÜT Kalan'ından (Alacak Yaz / alış düşülmeden) → k50-02 BH 200 RET (beklenen KABUL).
+- **518** (Y50-6): "yeni borç" kartının taksitleri karta girmiş sayılmaz → k50-02 BD 900 KABUL (beklenen RET).
