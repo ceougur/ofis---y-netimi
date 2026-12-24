@@ -1,13 +1,13 @@
 # DestekOfis 2.5.4 — Teslim notu
 
-TASLAK (23.12.2026). Köşeli ayraçlı satırlar son adayın koşusundan sonra doldurulur; doldurulmamış satır teslim edilmez. Bu dosya arşiv içindir; GitHub yayınına YÜKLENMEZ.
+24.12.2026. Bu dosya arşiv içindir; GitHub yayınına YÜKLENMEZ.
 
 ## DENENEN (son aday)
 
 - Bütün birim ve API testleri, son kodda iki kez: UTC ile 8.639 / 8.639, İstanbul saatiyle 8.638 / 8.639. İkincideki tek kırmızı programdan değil: aynı makinede koşan iki test aynı iç kapıyı seçti;
   dosya tek başına yeniden koşuldu, 9 / 9.
 - GitHub'da Linux ve Windows, Node 22 ve 24: dördünün her birinde 8.639 / 8.639, atlanan yok; ekran ve hesap modeli adımları 172 / 172 (93.946 denetim). CI #1202 (gönderilen kod) ve #1203
-  (birleştirme isteği) bütün işleriyle yeşil; ana dal: [ana dalın CI'si]. Windows kurulumu üç koşu, üçü de yeşil (#99, #100, ana dalda #101).
+  (birleştirme isteği) bütün işleriyle yeşil; ana dalın koşusu #1204 (birleşim 71977e9ca) da bütün işleriyle yeşil, dört ortamda yine 8.639 / 8.639. Windows kurulumu üç koşu, üçü de yeşil (#99, #100, ana dalda #101).
 - Ekran senaryoları bu makinede, müşterilerin bugünkü tarayıcı kuşağıyla (Chromium 158): GitHub'ın 162 adımının hepsi — 161 yeşil, 10.188 / 10.189 denetim; tek kırmızı e-Belge görünümünün
   örnek önizlemesi (BİLİNEN SINIR 15). GitHub'ın listesinde olmayan 24 senaryo: 22'si temiz; ikisi testin kendisinden kırmızı — biri
   arama kutusunun rengini yanlış anda ölçüyor (neden zorla üretildi; düzeltilmiş ölçümle 58 / 58), öbürü bu sürümün bilerek eklediği bir okumayı bilmiyor (düzeltilmiş beklentiyle 23 / 23).
@@ -45,7 +45,7 @@ TASLAK (23.12.2026). Köşeli ayraçlı satırlar son adayın koşusundan sonra 
 - Canlı e-Fatura / e-Arşiv iptali; dövizli ve peşin bölümlü faturada Devri Yenile.
 - 2.5.2 ile devredilmiş dosyada Devri Yenile (program reddeder, neden yazar); üçüncü ve sonraki devirler.
 - İki şirketli kurulumda, iki taksit kartlı müşteride düzeltmeli Devri Yenile; Excel'den yüklenmiş taksit kartı; carisi olmayan kart.
-- Dakikalarca süren gerçek kilit beklemesi ve gerçek disk dolması (yalnız kurularak denendi).
+- Dakikalarca süren gerçek kilit beklemesi (yalnız kurularak denendi).
 - Yönetim sayfası ve Operatör Merkezi: Firefox, Safari, ekran okuyucu, gerçek telefon.
 - Koyu görünüm, bağlantısı kesilmiş lisansla kart bilgileri; yalnız klavyeyle Sütunları Sırala dışındaki yeni pencereler.
 - Günlük iş incelemesinde ekrandan yürünmeyenler (otomatik testleri var): toplu taksit, tevkifatlı satış, fiyat farkı, Nihai Tüketici, dövizli fatura, POS İadesi, Planlı İşlem, Vergi Ödemesi'nin
@@ -84,6 +84,10 @@ Ayrıntı: `docs/2.5.4-DEGISIKLIKLER.md` → Teslim notu.
     düzenlerse sonra kaydeden öncekinin değişikliğini siler; taksitli faturanın tutarı düzeltilince elle verilen vade ve notlar silinir; yanlış fiyatlı alış silinince ürünün Alış Fiyatı geri dönmez; yeni
     faturada tarih sonradan değişirse Vade Tarihi eski güne göre kalır; çekin düzeltilen vadesi cari satırında eski görünür; + Tahsilat › Çek / Senet'e yazılan tarih ve açıklama çek penceresine geçmez;
     Banka › Genel Bakış'ta POS komisyonu iki yerde sayılır (hesap bakiyesi doğru); kartın açılış gününden önceki ödemede formun cümlesi yanlıştır; Görevler'de kaydın adı yerine iç kod yazabilir.
+18. Disk doluyken Devri Yenile başlamaz ama nedenini "beklenmeyen bir hata" diye yazar (gerçek dolu diskte denendi). Yıl Sonu Devri'nde zorunlu yedek yazılamazsa da aynı genel cümle çıkar. Veri değişmez:
+    diskte yer açıp yeniden başlatın. Sonraki sürüm nedeni açık yazar.
+19. Güncelleme kurulurken başka bir program tam o anda programın iç bağlantı noktasını kaparsa sağlam sürüm geri alınabilir (çok seyrek; önceki sürümlerde de). Program eski sürümle çalışmayı sürdürür;
+    Yönetim'deki güncelleme kartında "Yine de Kur" ile kurulur.
 
 ## GÜNCELLEYİNCE DEĞİŞEBİLECEK SAYILAR (kayda dokunulmaz, yalnız hesap)
 
