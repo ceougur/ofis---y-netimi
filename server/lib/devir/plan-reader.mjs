@@ -166,7 +166,8 @@ export function cardPricesAtCut(store, input, K) {
 /**
  * Map(ürün → K günü sonundaki kart fiyatı) — yalnız K'den sonra fiyatı değişmiş ürünler.
  * S-255-28 = A (KULLANICI, 24.12.2026): K günü kartında HİÇ fiyat olmayan ürün, K'ye kadar tarihli son FİYATLI girişinin fiyatıyla devredilir (kart ya da giriş Ocak'ta girilmiş, tarihi Aralık);
- * fiyatlı girişi de yoksa 0 kalır. Kartında fiyat yazan ürün değişmez (S-D4B1-1).
+ * fiyatlı girişi de yoksa 0 kalır. Kartında fiyat yazan ürün değişmez (S-D4B1-1). Yalnız değeri KARTTAN gelen üründe: yıl içi açılışı ya da önceki yıldan kalan miktarı olan ürünün değeri
+ * ağırlıklı ortalamadır (stock-valuation valueOf); fiyatsız açılmış stok 2.5.4'teki gibi 0 ile devredilir, arşivin kartı da değişmez.
  */
 export function cutPricesOf(store, K) {
   const out = new Map();
@@ -179,10 +180,14 @@ export function cutPricesOf(store, K) {
   const bare = store.all("SELECT id FROM stock_items WHERE COALESCE(unit_price, 0) = 0").map(row => row.id).filter(id => !out.has(id));
   for (const [id, price] of out) if (!(price > 0)) bare.push(id);
   if (!bare.length) return out;
+  const yearStart = `${K.slice(0, 4)}-01-01`;
   const price = "CASE WHEN COALESCE(m.invoice_id, '') <> '' THEN m.amount / m.qty ELSE m.unit_price END";
   for (const row of store.all(
-    `SELECT m.item_id AS itemId, ${price} AS price FROM json_each(?) j CROSS JOIN stock_moves m ON m.item_id = j.value
-      WHERE m.kind = 'in' AND m.reason = '' AND m.date <= ? AND m.qty > 0 AND ${price} > 0 ORDER BY m.date, m.rowid`, JSON.stringify(bare), K,
+    `SELECT m.item_id AS itemId, ${price} AS price FROM json_each(?1) j CROSS JOIN stock_moves m ON m.item_id = j.value
+      WHERE m.kind = 'in' AND m.reason = '' AND m.date <= ?2 AND m.qty > 0 AND ${price} > 0
+        AND NOT EXISTS (SELECT 1 FROM stock_moves o WHERE o.item_id = m.item_id AND o.is_opening = 1 AND o.date BETWEEN ?3 AND ?2)
+        AND (SELECT COALESCE(SUM(CASE o.kind WHEN 'in' THEN o.qty ELSE -o.qty END), 0) FROM stock_moves o WHERE o.item_id = m.item_id AND o.date < ?3) <= 0
+      ORDER BY m.date, m.rowid`, JSON.stringify(bare), K, yearStart,
   )) out.set(row.itemId, Math.round(row.price * 10000) / 10000);
   return out;
 }

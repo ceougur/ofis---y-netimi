@@ -159,7 +159,7 @@
     if (!press?.failed || press.text !== text) return false;
     const note = parseNotes(localGet(NOTES_KEY))[String(key)];
     if (note === text || note === centralBefore(press)) return true;
-    HOF.toast("Notunuz kaydedilmedi: bu kaydın notu bu arada başka bir bilgisayarda ya da sekmede değişti. Kutudaki yazınızı seçip kopyalayın; listeden başka bir kayda, sonra yine bu kayda tıklayın ve yazınızı son nota ekleyin.", { type: "error" });
+    HOF.toast("Notunuz kaydedilmedi: bu kaydın notu bu arada değişti (başka bir bilgisayarda, başka sekmede ya da sizin önceki kaydınızla). Kutudaki yazınızı seçip kopyalayın; listeden başka bir kayda, sonra yine bu kayda tıklayın ve yazınızı son nota ekleyin.", { type: "error" });
     return "degisti";
   };
   HOF.saveNote = (key, text) => {

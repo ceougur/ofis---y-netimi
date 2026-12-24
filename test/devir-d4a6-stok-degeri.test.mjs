@@ -6,6 +6,7 @@
 //   Q: faturasız (yalnız miktar) giriş 7 Adet, kart fiyatı 100,00 (K'de); 05.01.2027'de (devirden önce) kart fiyatı 120,00 yapılır → K değeri 700,00 (tabanda 840,00).
 //   2.5.5 (S-255-28 = A; KULLANICI 24.12.2026: "kartında 31.12'de hiç fiyat olmayan ürün, o yıla tarihli son girişin fiyatıyla devredilsin"): kartında fiyat olmayan üç ürün, girişleri 05.01.2027'de yazılır.
 //   A: 29.12 tarihli 10 × 25 → 250,00 (önceden 0,00) · B: 28.12 10 × 25, 29.12 10 × 30, 04.01 10 × 40 → 20 × 30 = 600,00, kartı 40 · C: 29.12 5 Adet fiyatsız → 0,00.
+//   D: 20.12 tarihli 10 Adet açılış stoku fiyatsız, 28.12 1 × 30 → 0,00 (2.5.4'teki gibi: açılışlı ürünün değeri ağırlıklı ortalama); arşivin kartı da fiyatsız (30 yazılırsa arşivin Stok ekranı 330, yeni yıl 0).
 //   Yanlış kod: bugünkü kart fiyatını alan → B 800 · ilk girişi alan → B 500 · 31.12'de fiyatı olanı da değiştiren → Q (05.01'de yazılan 30.12 tarihli 1 × 90 girişiyle 8 × 90 = 720 yerine 8 × 100 = 800)
 // Veri programın API'sinden (ders 17); saat sahte (ders 13); sayılar veri tabanından / yanıttan (ders 3); iki TZ'de koşulur.
 import assert from "node:assert/strict";
@@ -35,8 +36,9 @@ async function build(side, ids) {
   await must("Q kart fiyatı 120", api.put(`/api/workspace/stock/${ids.q}`, { unitPrice: "120" }));
   const giris = (id, qty, unitPrice, date) => must(`giriş ${date}`, api.post(`/api/workspace/stock/${id}/moves`, { kind: "in", qty, unitPrice, pay: "none", date, note: "faturasız" }));
   [ids.a, ids.b, ids.c] = [(await item("Fiyatsız Kart A")).id, (await item("Fiyatsız Kart B")).id, (await item("Fiyatsız Kart C")).id];
+  ids.d = (await must("D açılış", api.post("/api/workspace/stock", { name: "Fiyatsız Açılış D", unit: "Adet", minQty: "", unitPrice: "", openingQty: "10", openingCash: false, openingDate: "2026-12-20" }))).id;
   let saat = 0;
-  for (const [id, ...hareket] of [[ids.a, "10", "25", "2026-12-29"], [ids.b, "10", "25", "2026-12-28"], [ids.b, "10", "30", "2026-12-29"], [ids.b, "10", "40", "2027-01-04"], [ids.c, "5", "", "2026-12-29"], [ids.q, "1", "90", "2026-12-30"]]) {
+  for (const [id, ...hareket] of [[ids.a, "10", "25", "2026-12-29"], [ids.b, "10", "25", "2026-12-28"], [ids.b, "10", "30", "2026-12-29"], [ids.b, "10", "40", "2027-01-04"], [ids.c, "5", "", "2026-12-29"], [ids.d, "1", "30", "2026-12-28"], [ids.q, "1", "90", "2026-12-30"]]) {
     clock.set(`2027-01-05T09:0${(saat += 1)}:00+03:00`);
     await giris(id, ...hareket);
   }
@@ -115,7 +117,7 @@ describe("D4a TUR 6 — İş 2: stok açılışı değeri kuruşu kuruşuna (S-D
   it("31.12'de kartında fiyat olmayan ürün, Aralık tarihli son fiyatlı girişin fiyatıyla açılır (S-255-28 = A)", () => {
     const store = devirli.app.store;
     const of = id => { const row = store.get("SELECT qty, amount FROM stock_moves WHERE is_opening = 1 AND item_id = ?", id); return [row.qty, row.amount, store.get("SELECT unit_price AS p FROM stock_items WHERE id = ?", id).p]; };
-    assert.deepEqual({ a: of(ids.a), b: of(ids.b), c: of(ids.c) }, { a: [10, 250, 25], b: [20, 600, 40], c: [5, 0, 0] });
+    assert.deepEqual({ a: of(ids.a), b: of(ids.b), c: of(ids.c), d: of(ids.d) }, { a: [10, 250, 25], b: [20, 600, 40], c: [5, 0, 0], d: [11, 0, 30] });
   });
 
   it("yeni yıl: Mutabakat YEŞİL (stock:opening ve opening:519 dahil); Ana Defter 153 = 1.000,07 + 800 + 250 + 600 = 2.650,07 (B), 519 = 0", async () => {
@@ -137,7 +139,7 @@ describe("D4a TUR 6 — İş 2: stok açılışı değeri kuruşu kuruşuna (S-D
   it("arşiv: Q'nun kartı K fiyatıyla (100,00) — kapanışta dondurulan kart da 100,00; R'nin kartı değişmez", () => {
     const file = path.join(devirli.server.dataDir, "arsiv", "2026", "destekofis.sqlite");
     assert.equal(readAll(file, "SELECT unit_price AS p FROM stock_items WHERE id = ?", ids.q)[0].p, 100);
-    assert.deepEqual([ids.a, ids.b, ids.c].map(id => readAll(file, "SELECT unit_price AS p FROM stock_items WHERE id = ?", id)[0].p), [25, 30, 0]);
+    assert.deepEqual([ids.a, ids.b, ids.c, ids.d].map(id => readAll(file, "SELECT unit_price AS p FROM stock_items WHERE id = ?", id)[0].p), [25, 30, 0, 0]);
     const frozen = readAll(file, "SELECT c.unit_price AS p FROM ledger_valuation_cards c JOIN ledger_snapshot_runs r ON r.no = c.run WHERE c.item_id = ? ORDER BY r.no DESC LIMIT 1", ids.q);
     assert.equal(frozen[0]?.p, 100, JSON.stringify(frozen));
     assert.equal(readAll(file, "SELECT unit_price AS p FROM stock_items WHERE id = ?", ids.r)[0].p, devirsiz.app.store.get("SELECT unit_price AS p FROM stock_items WHERE name = 'Değer Ürünü R'").p);
