@@ -1,22 +1,21 @@
-# 2.5.5 — KALDIĞIM YER (ana oturum; 14:54 UTC 24.12.2026; her iş sınırında yenilenir, eskisi silinir)
+# 2.5.5 — KALDIĞIM YER (ana oturum; 15:58 UTC 24.12.2026; her iş sınırında yenilenir, eskisi silinir)
 
-Önce: `docs/devir/2.5.5-IS-LISTESI.md` A tablosu ve en alttaki D kayıtları (BM-255-SORU-YANIT-8, BM-255-GOZ-3, BM-255-TUTAR-DOLAR, BM-255-ONERI-SUZGECI).
+Önce: `docs/devir/2.5.5-IS-LISTESI.md` A tablosu, C'nin ilk maddesi (S-255-32) ve en alttaki D kayıtları (BM-255-ISLEYIS-1, BM-255-UZAKTA-2, BM-255-KILIT-KESINTI). Son aday kapısının sırası: `SON-ADAY.md`.
 
 ## Kullanıcıdan beklenen
-- Karar sorusu YOK (S-255-31 = A; Tutar kutusu boş gelir; fatura seçilmeyen tahsilat vadesi en önce gelen borçtan başlar, fazlası avans).
-- Yalnız iki yayın metnini GitHub'da yapıştırması (görev #130; ayrıntı özel notta).
-- Bundan sonra soru: önce günlük olay, sonra TEK soru, sonra kısa şıklar; ÖNERİ SÜZGECİ (CLAUDE.md şikâyet 5) yapılmadan öneri yazılmaz.
+- S-255-32 (FREN SORUSU, beklenir): davalık müşteride yanlış Mutabakat uyarısı düzeltilsin mi (öneri: evet). Aday hazır: dal claude/ajan-255-o5-ana, b681b83bf; ağaç /root/destek-ortam/ana-yk/o5-255; BİRLEŞMEDİ.
+- İki yayın metnini GitHub'da yapıştırması (görev #130; ayrıntı özel notta).
+- Kullanıcı 15:23–17:30 UTC arası uzakta; dönünce DÖNÜŞ LİSTESİ yazılır.
 
 ## Süren
-- Tam test 38926025f = `t255-birlesim-5` (14:34'te başladı; özet: ana-yk/para254-tmp/kapi/255-birlesim-5/ozet-255-birlesim-5.txt). Önceki tam testten bilinen: üç yük kırmızısı (e-Belge, 'fetch failed') tek başına yeşil.
-- Üç ajan: `dk-son-3` (a34a2d33cee999732; t255-birlesim-4..5'in dar kontrolü) · `fatura-2` (a971564e99c374cc0; ANA YANIT HAZIR ac2d9ecf9, raporu bitmedi) · ayrı güvenlik işinin kodu (ab35b21e9f8c55e98; ÖZEL: iletisi depoya yazılmaz, `ana-yanit`e KOYULMAZ; klasörü /root/destek-ortam/guvenlik/kapi).
-- Ağaçlar (/root/destek-ortam/ana-yk, hepsi commit'li ve temiz): `gunluk-255` ve `para-dar-255` = 1bc70389b (birleşim ucu; etiketten sonra yalnız prensip belgesinin bir satırı) · `tablo-255` = 22b75f375 · `aday-255` = 53343c969 · `rest-dene` = ace3aad17 (2.5.4) · `zemin-255`, `kucuk-e-255`, `nr-255`, `go2-255` işi birleşti, boş.
+- Tam test 38926025f = `t255-birlesim-5` (özet: ana-yk/para254-tmp/kapi/255-birlesim-5/). p00 ve p01 bitti: 4.214 / 4.217, üç kırmızının üçü de bilerek değişen davranışın eski beklentisiydi, düzeltildi. p02 ve p03 sürüyor, kırmızı yok.
+- Ajanlar: `dk-son-3` a34a2d33cee999732 (bulguları O1–O5; O1, O2, O4 düzeltildi, O3 bilinen sınır, O5 = S-255-32) · `dk-son-4` a6331fdcd2886bf4a (KDV payı ve süzgeç düzeltmeleri) · `fatura-2` a971564e99c374cc0 (kodu birleşti, raporu sürüyor) · ayrı güvenlik işinin kodu ab35b21e9f8c55e98 (ÖZEL: iletisi depoya yazılmaz).
+- Ağaçlar (/root/destek-ortam/ana-yk): `gunluk-255` = 59d5c7281 = `t255-birlesim-6` · `para-dar-255` = 25a09cc5f (BİRLEŞİM UCU, dal claude/ajan-255-birlesim-ana) · `zemin-255` = 8c546b680 (kılavuz 2.5.5 + iki görüntü, dal claude/ajan-255-kilavuz-ana) · `o5-255` = b681b83bf (aday) · `rest-dene` = ace3aad17 (2.5.4) · `eski-d3` = 457dc9ebf (eski kod).
 
 ## Sırayla
-1. `fatura-2`: kendi kabulüm (`KOK=<ağaç> bash /root/destek-ortam/255-dalga1/fatura-kabul.sh`), eski kod kırmızısı, birleşim, bağımsız göz.
-2. Tam test yeşilse (kırmızının NEDENİ okunur) `para-2` ve `para-3` ajanları birlikte (görev metinleri hazır: kod-para-2-istem.txt, kod-para-3-istem.txt; taban `t255-birlesim-5`; AD sözlüğüne eklenir).
-3. `dk-son-3`ün bulguları TOPLU, tek turda, ana oturumda.
-4. İŞLEYİŞ SÜZGECİ: 2.5.5'in kullanıcının gördüğü HER yeni davranışı bugünkü programla karşılaştırılıp tablo olur (`isleyis-suzgeci.md`; kaynak taslak/DEGISIKLIKLER-taslak.md; eksik / tam / fazla tutar, taksitli, iadeli, davalık; 'hangi günlük işi bozar?'). Makine yükü istemeyen bölümü hemen başlar.
-5. Fatura hız ölçümü (100 bin satır, boş makine) · ZEMİN: Z4 hızı, BILANCO.md · kb-1 / mb-1 koşuları · TEK kâhin bakımı (S181 = B cümlesi geri yazılır; S-255-22, S-255-28, 16. gider türü).
-6. `tablo`: gizli kabul, iki saat dilimi, hız. `kucuk`: gizli kabul uyarlaması. `kucuk-o` ve ayrı güvenlik işi: canlıya yalnız kullanıcının o günkü onayıyla.
-7. `gecmis`: kalan adım yalnız özel notta. Son aday: taslak belgeler son kodla denetlenir (taslak/), tam kapı.
+1. Tam test bitince kırmızıların NEDENİ okunur; açıklanmışsa `para-2` ve `para-3` ajanları birlikte (kod-para-2-istem.txt, kod-para-3-istem.txt; taban `t255-birlesim-6`; `ana-yanit.py`nin AD sözlüğüne eklenir).
+2. S-255-32'nin yanıtı: A → o5-255 birleşir (komşu testleri `ek-tmp/o5-k1.txt`, üreteç `ek-tmp/o5u-3.txt`), bir tam test (para-2 / para-3 ile birlikte), bağımsız göz. B → BİLİNEN SINIR.
+3. `dk-son-3`, `dk-son-4`, `fatura-2` bitince iletileri kaydedilir; bulgular TOPLU, tek turda, ana oturumda.
+4. Kâhin bakımı 2 (`kahin-2-girdi.md` §C para-2 / para-3 birleşince) · hız ölçümleri (boş makine) · kb-1 / mb-1 koşuları.
+5. Güvenlik işi: ajan bitince ana oturumun denetimi; canlıya yalnız o gün kullanıcı onayıyla.
+6. SON-ADAY.md.
