@@ -1,0 +1,120 @@
+tahsilat | karttan eksik 100 | OK
+tahsilat | karttan eksik | bakiye 1100.00 · gecikmiş 0.00 ‖ Karttan 1[active] 1200.00: tahsil 100.00 · KALAN kart 1100.00 / liste 1100.00 / cari 1100.00 · geciken 0.00 · 300.00→200.00 300.00→300.00 300.00→300.00 300.00→300.00
+tahsilat | cariden eksik 100 | OK
+tahsilat | cariden eksik | bakiye 1100.00 · gecikmiş 0.00 ‖ Cariden 2[active] 1200.00: tahsil 100.00 · KALAN kart 1100.00 / liste 1100.00 / cari 1100.00 · geciken 0.00 · 300.00→200.00 300.00→300.00 300.00→300.00 300.00→300.00
+tahsilat | karttan bir taksit 300 | OK
+tahsilat | karttan bir taksit | bakiye 900.00 · gecikmiş 0.00 ‖ Karttan 3[active] 1200.00: tahsil 300.00 · KALAN kart 900.00 / liste 900.00 / cari 900.00 · geciken 0.00 · 300.00→0.00✓ 300.00→300.00 300.00→300.00 300.00→300.00
+tahsilat | cariden bir taksit 300 | OK
+tahsilat | cariden bir taksit | bakiye 900.00 · gecikmiş 0.00 ‖ Cariden 4[active] 1200.00: tahsil 300.00 · KALAN kart 900.00 / liste 900.00 / cari 900.00 · geciken 0.00 · 300.00→0.00✓ 300.00→300.00 300.00→300.00 300.00→300.00
+tahsilat | karttan fazla 500 | OK
+tahsilat | karttan fazla | bakiye 700.00 · gecikmiş 0.00 ‖ Karttan 5[active] 1200.00: tahsil 500.00 · KALAN kart 700.00 / liste 700.00 / cari 700.00 · geciken 0.00 · 300.00→0.00✓ 300.00→100.00 300.00→300.00 300.00→300.00
+tahsilat | cariden fazla 500 | OK
+tahsilat | cariden fazla | bakiye 700.00 · gecikmiş 0.00 ‖ Cariden 6[active] 1200.00: tahsil 500.00 · KALAN kart 700.00 / liste 700.00 / cari 700.00 · geciken 0.00 · 300.00→0.00✓ 300.00→100.00 300.00→300.00 300.00→300.00
+tahsilat | karttan tamamı 1200 | OK
+tahsilat | karttan tamamı | bakiye 0.00 · gecikmiş 0.00 ‖ Karttan 7[active] 1200.00: tahsil 1200.00 · KALAN kart 0.00 / liste 0.00 / cari 0.00 · geciken 0.00 · 300.00→0.00✓ 300.00→0.00✓ 300.00→0.00✓ 300.00→0.00✓
+tahsilat | cariden tamamı 1200 | OK
+tahsilat | cariden tamamı | bakiye 0.00 · gecikmiş 0.00 ‖ Cariden 8[active] 1200.00: tahsil 1200.00 · KALAN kart 0.00 / liste 0.00 / cari 0.00 · geciken 0.00 · 300.00→0.00✓ 300.00→0.00✓ 300.00→0.00✓ 300.00→0.00✓
+tahsilat | karttan tamamından fazla 1500 | 409 plan-overpay — Tutar kartın kalanını aşıyor: kartın kendi tahsilatlarına göre kalan 1.200,00 TL, girilen 1.500,00 TL, fazlası 300,00 TL; yeni tahsilat yazılmaz. Kalan kadar yazın; fazlasını sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa "Fazlasını Avans Yaz" ile kaydedin.
+tahsilat | karttan tamamından fazla | bakiye 1200.00 · gecikmiş 0.00 ‖ Karttan 9[active] 1200.00: hiç · KALAN kart 1200.00 / liste 1200.00 / cari 1200.00 · geciken 0.00 · 300.00→300.00 300.00→300.00 300.00→300.00 300.00→300.00
+tahsilat | cariden tamamından fazla 1500 | OK
+tahsilat | cariden tamamından fazla | bakiye -300.00 · gecikmiş 0.00 ‖ Cariden 10[active] 1200.00: tahsil 1200.00 · KALAN kart 0.00 / liste 0.00 / cari 0.00 · geciken 0.00 · 300.00→0.00✓ 300.00→0.00✓ 300.00→0.00✓ 300.00→0.00✓
+indirim-alis | Alacak Yaz 150 | OK
+indirim-alis | Alacak Yaz 150 | bakiye 1050.00 · gecikmiş 0.00 ‖ Alacak Yaz 11[active] 1200.00: alacak 150.00 · KALAN kart 1050.00 / liste 1050.00 / cari 1050.00 · geciken 0.00 · 300.00→150.00 300.00→300.00 300.00→300.00 300.00→300.00
+indirim-alis | Alacak Yaz 150 sonra karttan 300 | OK
+indirim-alis | Alacak Yaz 150 + karttan 300 | bakiye 750.00 · gecikmiş 0.00 ‖ Alacak Yaz 11[active] 1200.00: tahsil 300.00 + alacak 150.00 · KALAN kart 750.00 / liste 750.00 / cari 750.00 · geciken 0.00 · 300.00→0.00✓ 300.00→150.00 300.00→300.00 300.00→300.00
+indirim-alis | Alacak Yaz 300 | OK
+indirim-alis | Alacak Yaz 300 | bakiye 900.00 · gecikmiş 0.00 ‖ Alacak Yaz 12[active] 1200.00: alacak 300.00 · KALAN kart 900.00 / liste 900.00 / cari 900.00 · geciken 0.00 · 300.00→0.00✓ 300.00→300.00 300.00→300.00 300.00→300.00
+indirim-alis | Alacak Yaz 300 sonra karttan 300 | OK
+indirim-alis | Alacak Yaz 300 + karttan 300 | bakiye 600.00 · gecikmiş 0.00 ‖ Alacak Yaz 12[active] 1200.00: tahsil 300.00 + alacak 300.00 · KALAN kart 600.00 / liste 600.00 / cari 600.00 · geciken 0.00 · 300.00→0.00✓ 300.00→0.00✓ 300.00→300.00 300.00→300.00
+indirim-alis | Alacak Yaz 1200 | OK
+indirim-alis | Alacak Yaz 1200 | bakiye 0.00 · gecikmiş 0.00 ‖ Alacak Yaz 13[active] 1200.00: alacak 1200.00 · KALAN kart 0.00 / liste 0.00 / cari 0.00 · geciken 0.00 · 300.00→0.00✓ 300.00→0.00✓ 300.00→0.00✓ 300.00→0.00✓
+indirim-alis | Alacak Yaz 1200 sonra karttan 300 | OK
+indirim-alis | Alacak Yaz 1200 + karttan 300 | bakiye -300.00 · gecikmiş 0.00 ‖ Alacak Yaz 13[active] 1200.00: tahsil 300.00 + alacak 900.00 · KALAN kart 0.00 / liste 0.00 / cari 0.00 · geciken 0.00 · 300.00→0.00✓ 300.00→0.00✓ 300.00→0.00✓ 300.00→0.00✓
+indirim-alis | Alacak Yaz 1500 | OK
+indirim-alis | Alacak Yaz 1500 | bakiye -300.00 · gecikmiş 0.00 ‖ Alacak Yaz 14[active] 1200.00: alacak 1200.00 · KALAN kart 0.00 / liste 0.00 / cari 0.00 · geciken 0.00 · 300.00→0.00✓ 300.00→0.00✓ 300.00→0.00✓ 300.00→0.00✓
+indirim-alis | Alacak Yaz 1500 sonra karttan 300 | OK
+indirim-alis | Alacak Yaz 1500 + karttan 300 | bakiye -600.00 · gecikmiş 0.00 ‖ Alacak Yaz 14[active] 1200.00: tahsil 300.00 + alacak 900.00 · KALAN kart 0.00 / liste 0.00 / cari 0.00 · geciken 0.00 · 300.00→0.00✓ 300.00→0.00✓ 300.00→0.00✓ 300.00→0.00✓
+indirim-alis | Alış 150 | OK
+indirim-alis | Alış 150 | bakiye 1050.00 · gecikmiş 0.00 ‖ Alış 15[active] 1200.00: alış 150.00 · KALAN kart 1050.00 / liste 1050.00 / cari 1050.00 · geciken 0.00 · 300.00→150.00 300.00→300.00 300.00→300.00 300.00→300.00
+indirim-alis | Alış 150 sonra karttan 300 | OK
+indirim-alis | Alış 150 + karttan 300 | bakiye 750.00 · gecikmiş 0.00 ‖ Alış 15[active] 1200.00: tahsil 300.00 + alış 150.00 · KALAN kart 750.00 / liste 750.00 / cari 750.00 · geciken 0.00 · 300.00→0.00✓ 300.00→150.00 300.00→300.00 300.00→300.00
+indirim-alis | Alış 300 | OK
+indirim-alis | Alış 300 | bakiye 900.00 · gecikmiş 0.00 ‖ Alış 17[active] 1200.00: alış 300.00 · KALAN kart 900.00 / liste 900.00 / cari 900.00 · geciken 0.00 · 300.00→0.00✓ 300.00→300.00 300.00→300.00 300.00→300.00
+indirim-alis | Alış 300 sonra karttan 300 | OK
+indirim-alis | Alış 300 + karttan 300 | bakiye 600.00 · gecikmiş 0.00 ‖ Alış 17[active] 1200.00: tahsil 300.00 + alış 300.00 · KALAN kart 600.00 / liste 600.00 / cari 600.00 · geciken 0.00 · 300.00→0.00✓ 300.00→0.00✓ 300.00→300.00 300.00→300.00
+indirim-alis | Alış 1200 | OK
+indirim-alis | Alış 1200 | bakiye 0.00 · gecikmiş 0.00 ‖ Alış 19[active] 1200.00: alış 1200.00 · KALAN kart 0.00 / liste 0.00 / cari 0.00 · geciken 0.00 · 300.00→0.00✓ 300.00→0.00✓ 300.00→0.00✓ 300.00→0.00✓
+indirim-alis | Alış 1200 sonra karttan 300 | OK
+indirim-alis | Alış 1200 + karttan 300 | bakiye -300.00 · gecikmiş 0.00 ‖ Alış 19[active] 1200.00: tahsil 300.00 + alış 900.00 · KALAN kart 0.00 / liste 0.00 / cari 0.00 · geciken 0.00 · 300.00→0.00✓ 300.00→0.00✓ 300.00→0.00✓ 300.00→0.00✓
+indirim-alis | Alış 1500 | OK
+indirim-alis | Alış 1500 | bakiye -300.00 · gecikmiş 0.00 ‖ Alış 21[active] 1200.00: alış 1200.00 · KALAN kart 0.00 / liste 0.00 / cari 0.00 · geciken 0.00 · 300.00→0.00✓ 300.00→0.00✓ 300.00→0.00✓ 300.00→0.00✓
+indirim-alis | Alış 1500 sonra karttan 300 | OK
+indirim-alis | Alış 1500 + karttan 300 | bakiye -600.00 · gecikmiş 0.00 ‖ Alış 21[active] 1200.00: tahsil 300.00 + alış 900.00 · KALAN kart 0.00 / liste 0.00 / cari 0.00 · geciken 0.00 · 300.00→0.00✓ 300.00→0.00✓ 300.00→0.00✓ 300.00→0.00✓
+iade | iade 200 | OK
+iade | iade 200 | bakiye 1000.00 · gecikmiş 0.00 ‖ İadeli 23[active] 1000.00: hiç · KALAN kart 1000.00 / liste 1000.00 / cari 1000.00 · geciken 0.00 · 100.00→100.00 300.00→300.00 300.00→300.00 300.00→300.00
+iade | iade 200 + Alacak Yaz 100 | OK
+iade | iade 200 + indirim 100 | bakiye 900.00 · gecikmiş 0.00 ‖ İadeli 23[active] 1000.00: alacak 100.00 · KALAN kart 900.00 / liste 900.00 / cari 900.00 · geciken 0.00 · 100.00→0.00✓ 300.00→300.00 300.00→300.00 300.00→300.00
+iade | iade 300 | OK
+iade | iade 300 | bakiye 900.00 · gecikmiş 0.00 ‖ İadeli 24[active] 900.00: hiç · KALAN kart 900.00 / liste 900.00 / cari 900.00 · geciken 0.00 · 300.00→300.00 300.00→300.00 300.00→300.00
+iade | iade 300 + Alacak Yaz 100 | OK
+iade | iade 300 + indirim 100 | bakiye 800.00 · gecikmiş 0.00 ‖ İadeli 24[active] 900.00: alacak 100.00 · KALAN kart 800.00 / liste 800.00 / cari 800.00 · geciken 0.00 · 300.00→200.00 300.00→300.00 300.00→300.00
+iade | iade 1200 | OK
+iade | iade 1200 | bakiye 0.00 · gecikmiş 0.00 ‖ İadeli 25[active] 0.00: hiç · KALAN kart 0.00 / liste 0.00 / cari 0.00 · geciken 0.00 · 
+iade | iade 1200 + Alacak Yaz 100 | OK
+iade | iade 1200 + indirim 100 | bakiye -100.00 · gecikmiş 0.00 ‖ İadeli 25[active] 0.00: hiç · KALAN kart 0.00 / liste 0.00 / cari 0.00 · geciken 0.00 · 
+davalik | Alacak Yaz 100 | OK
+davalik | Şüpheliye Al 500 | OK
+davalik | şüpheli | bakiye 1100.00 · gecikmiş 0.00 ‖ Davalık 26[active] 1200.00: alacak 100.00 · KALAN kart 1100.00 / liste 1100.00 / cari 1100.00 · geciken 0.00 · 300.00→200.00 300.00→300.00 300.00→300.00 300.00→300.00
+davalik | Değersiz 200 | OK
+davalik | değersiz 200 | bakiye 900.00 · gecikmiş 0.00 ‖ Davalık 26[active] 1200.00: iade 200.00 + alacak 100.00 · KALAN kart 900.00 / liste 900.00 / cari 900.00 · geciken 0.00 · 300.00→0.00✓ 300.00→300.00 300.00→300.00 300.00→300.00
+davalik | tahsilat 400 | OK
+davalik | tahsilat 400 | bakiye 500.00 · gecikmiş 0.00 ‖ Davalık 26[active] 1200.00: tahsil 400.00 + iade 200.00 + alacak 100.00 · KALAN kart 500.00 / liste 500.00 / cari 500.00 · geciken 0.00 · 300.00→0.00✓ 300.00→0.00✓ 300.00→200.00 300.00→300.00
+mevcut-borc | tek fatura 1000: Mevcut Borç kartı 1001 | 400 cover-exceeds — Carinin taksitlendirilebilecek borcu 1.000,00 TL; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da "Yeni borç" seçin.
+mevcut-borc | tek fatura 1000: Mevcut Borç kartı 1000 | OK
+mevcut-borc | tek fatura 1000 | bakiye 1000.00 · gecikmiş 0.00 ‖ K1000[active] 1000.00: hiç · KALAN kart 1000.00 / liste 1000.00 / cari 1000.00 · geciken 0.00 · 250.00→250.00 250.00→250.00 250.00→250.00 250.00→250.00
+mevcut-borc | 300 ödenmiş: Mevcut Borç kartı 1000 | 400 cover-exceeds — Carinin taksitlendirilebilecek borcu 700,00 TL; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da "Yeni borç" seçin.
+mevcut-borc | 300 ödenmiş: Mevcut Borç kartı 701 | 400 cover-exceeds — Carinin taksitlendirilebilecek borcu 700,00 TL; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da "Yeni borç" seçin.
+mevcut-borc | 300 ödenmiş: Mevcut Borç kartı 700 | OK
+mevcut-borc | 300 ödenmiş | bakiye 700.00 · gecikmiş 0.00 ‖ K700[active] 700.00: hiç · KALAN kart 700.00 / liste 700.00 / cari 700.00 · geciken 0.00 · 175.00→175.00 175.00→175.00 175.00→175.00 175.00→175.00
+mevcut-borc | 400 avanslı: Mevcut Borç kartı 1000 | 400 cover-exceeds — Carinin taksitlendirilebilecek borcu 600,00 TL; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da "Yeni borç" seçin.
+mevcut-borc | 400 avanslı: Mevcut Borç kartı 601 | 400 cover-exceeds — Carinin taksitlendirilebilecek borcu 600,00 TL; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da "Yeni borç" seçin.
+mevcut-borc | 400 avanslı: Mevcut Borç kartı 600 | OK
+mevcut-borc | 400 avanslı | bakiye 600.00 · gecikmiş 0.00 ‖ K600[active] 600.00: hiç · KALAN kart 600.00 / liste 600.00 / cari 600.00 · geciken 0.00 · 150.00→150.00 150.00→150.00 150.00→150.00 150.00→150.00
+mevcut-borc | 150 indirimli: Mevcut Borç kartı 851 | 400 cover-exceeds — Carinin taksitlendirilebilecek borcu 850,00 TL; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da "Yeni borç" seçin.
+mevcut-borc | 150 indirimli: Mevcut Borç kartı 850 | OK
+mevcut-borc | 150 indirimli | bakiye 850.00 · gecikmiş 0.00 ‖ K850[active] 850.00: hiç · KALAN kart 850.00 / liste 850.00 / cari 850.00 · geciken 0.00 · 212.50→212.50 212.50→212.50 212.50→212.50 212.50→212.50
+mevcut-borc | ikinci alışveriş: önce 700 kart: Mevcut Borç kartı 700 | OK
+mevcut-borc | ikinci alışveriş: önce 700 kart | bakiye 1000.00 · gecikmiş 300.00 ‖ K700[active] 700.00: hiç · KALAN kart 700.00 / liste 700.00 / cari 700.00 · geciken 0.00 · 175.00→175.00 175.00→175.00 175.00→175.00 175.00→175.00
+mevcut-borc | 500 daha aldı | bakiye 1500.00 · gecikmiş 300.00 ‖ K700[active] 700.00: hiç · KALAN kart 700.00 / liste 700.00 / cari 700.00 · geciken 0.00 · 175.00→175.00 175.00→175.00 175.00→175.00 175.00→175.00
+mevcut-borc | kalan borca ikinci kart 801 | 400 cover-exceeds — Carinin taksitlendirilebilecek borcu 800,00 TL; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da "Yeni borç" seçin.
+mevcut-borc | kalan borca ikinci kart 800 | OK
+mevcut-borc | iki kartlı | bakiye 1500.00 · gecikmiş 0.00 ‖ K700[active] 700.00: hiç · KALAN kart 700.00 / liste 700.00 / cari 700.00 · geciken 0.00 · 175.00→175.00 175.00→175.00 175.00→175.00 175.00→175.00 ‖ İkinci 800[active] 800.00: hiç · KALAN kart 800.00 / liste 800.00 / cari 800.00 · geciken 0.00 · 200.00→200.00 200.00→200.00 200.00→200.00 200.00→200.00
+mevcut-borc | cariden 650 | OK
+mevcut-borc | cariden 650 | bakiye 850.00 · gecikmiş 0.00 ‖ K700[active] 700.00: tahsil 350.00 · KALAN kart 350.00 / liste 350.00 / cari 350.00 · geciken 0.00 · 175.00→0.00✓ 175.00→0.00✓ 175.00→175.00 175.00→175.00 ‖ İkinci 800[active] 800.00: tahsil 300.00 · KALAN kart 500.00 / liste 500.00 / cari 500.00 · geciken 0.00 · 200.00→0.00✓ 200.00→100.00 200.00→200.00 200.00→200.00
+yeni-borc | Yeni Borç kartı 1000 | OK
+yeni-borc | açılınca | bakiye 1000.00 · gecikmiş 0.00 ‖ Yeni[active] 1000.00: hiç · KALAN kart 1000.00 / liste 1000.00 / cari 1000.00 · geciken 0.00 · 250.00→250.00 250.00→250.00 250.00→250.00 250.00→250.00
+yeni-borc | indirim 100 | OK
+yeni-borc | indirim 100 | bakiye 900.00 · gecikmiş 0.00 ‖ Yeni[active] 1000.00: alacak 100.00 · KALAN kart 900.00 / liste 900.00 / cari 900.00 · geciken 0.00 · 250.00→150.00 250.00→250.00 250.00→250.00 250.00→250.00
+yeni-borc | aynı borca Mevcut Borç kartı 900 | 400  — Bu carinin taksitlendirilecek borcu yok (bakiye sıfır ya da borcun tamamı zaten bir taksit kartında). Yeni satış ya da hizmet için "Yeni borç" seçin.
+yeni-borc | ikinci kart denemesi | bakiye 900.00 · gecikmiş 0.00 ‖ Yeni[active] 1000.00: alacak 100.00 · KALAN kart 900.00 / liste 900.00 / cari 900.00 · geciken 0.00 · 250.00→150.00 250.00→250.00 250.00→250.00 250.00→250.00
+yeni-borc | yeni 400'lük satışa kart | OK
+yeni-borc | satışa kart | bakiye 1300.00 · gecikmiş 0.00 ‖ Yeni[active] 1000.00: alacak 100.00 · KALAN kart 900.00 / liste 900.00 / cari 900.00 · geciken 0.00 · 250.00→150.00 250.00→250.00 250.00→250.00 250.00→250.00 ‖ Satış Kartı[active] 400.00: hiç · KALAN kart 400.00 / liste 400.00 / cari 400.00 · geciken 0.00 · 100.00→100.00 100.00→100.00 100.00→100.00 100.00→100.00
+toplu | toplu kart (bakiye kadar) | OK
+toplu | toplu sonuç | {"açılan":2,"atlanan":["Taksitlendirilecek borcu yok","Taksitlendirilecek borcu yok","Taksitlendirilecek borcu yok","Taksitlendirilecek borcu yok"]}
+toplu | toplu: borcu 1000 | bakiye 1000.00 · gecikmiş 0.00 ‖ borcu 1000 33[active] 1000.00: hiç · KALAN kart 1000.00 / liste 1000.00 / cari 1000.00 · geciken 0.00 · 500.00→500.00 500.00→500.00
+toplu | toplu: yarısı kartta | bakiye 1000.00 · gecikmiş 0.00 ‖ Eski[active] 600.00: hiç · KALAN kart 600.00 / liste 600.00 / cari 600.00 · geciken 0.00 · 150.00→150.00 150.00→150.00 150.00→150.00 150.00→150.00 ‖ yarısı kartta 34[active] 400.00: hiç · KALAN kart 400.00 / liste 400.00 / cari 400.00 · geciken 0.00 · 200.00→200.00 200.00→200.00
+toplu | toplu: hepsi kartta | bakiye 1200.00 · gecikmiş 0.00 ‖ hepsi kartta 35[active] 1200.00: hiç · KALAN kart 1200.00 / liste 1200.00 / cari 1200.00 · geciken 0.00 · 300.00→300.00 300.00→300.00 300.00→300.00 300.00→300.00
+toplu | toplu: indirimli kart | bakiye 1000.00 · gecikmiş 0.00 ‖ indirimli kart 36[active] 1200.00: alacak 200.00 · KALAN kart 1000.00 / liste 1000.00 / cari 1000.00 · geciken 0.00 · 300.00→100.00 300.00→300.00 300.00→300.00 300.00→300.00
+toplu | toplu: borçsuz | bakiye 0.00 · gecikmiş 0.00 ‖ 
+toplu | toplu: avanslı | bakiye -250.00 · gecikmiş 0.00 ‖ 
+kapat-sil | Kartı Kapat (ilk yanıt) | OK
+kapat-sil | kapalı | bakiye 600.00 · gecikmiş 0.00 ‖ Eski Kart[closed] 900.00: tahsil 200.00 + alacak 100.00 · KALAN kart 600.00 / liste 600.00 / cari 600.00 · geciken 0.00 · 300.00→0.00✓ 300.00→300.00 300.00→300.00
+kapat-sil | yeniden anlaşma 600 | 400  — Bu carinin taksitlendirilecek borcu yok (bakiye sıfır ya da borcun tamamı zaten bir taksit kartında). Yeni satış ya da hizmet için "Yeni borç" seçin. Kapattığınız “Eski Kart” kartında 600,00 TL duruyor; yeniden taksitlendirmek için o kartı Yeniden Aç ile açıp Otomatik Dağıt ile bölün.
+kapat-sil | Yeniden Aç | OK
+kapat-sil | Otomatik Dağıt 900 / 6 | OK
+kapat-sil | yeniden dağıtılmış | bakiye 600.00 · gecikmiş 0.00 ‖ Eski Kart[active] 900.00: tahsil 200.00 + alacak 100.00 · KALAN kart 600.00 / liste 600.00 / cari 600.00 · geciken 0.00 · 150.00→0.00✓ 150.00→0.00✓ 150.00→150.00 150.00→150.00 150.00→150.00 150.00→150.00
+kapat-sil | Alacak Yaz satırını sil | OK
+kapat-sil | indirim silinince | bakiye 700.00 · gecikmiş 0.00 ‖ Eski Kart[active] 900.00: tahsil 200.00 · KALAN kart 700.00 / liste 700.00 / cari 700.00 · geciken 0.00 · 150.00→0.00✓ 150.00→100.00 150.00→150.00 150.00→150.00 150.00→150.00 150.00→150.00
+cek | taksite 300'lük çek | 400  — Tutar sıfırdan büyük geçerli bir sayı olmalı.
+cek | çek alınca | bakiye 1100.00 · gecikmiş 0.00 ‖ Çekli 40[active] 1200.00: alacak 100.00 · KALAN kart 1100.00 / liste 1100.00 / cari 1100.00 · geciken 0.00 · 300.00→200.00 300.00→300.00 300.00→300.00 300.00→300.00
+son | Mutabakat Testi | TEMİZ
