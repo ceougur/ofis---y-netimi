@@ -1,0 +1,34 @@
+▶ Şahıs firmasında ticari unvan e-Belgeye girer
+  ✔ TCKN'li şahıs firması: ad-soyad Person'da, cari adı (ticari unvan) PartyName'de; GİB şematronu ve XSD temiz (16808.448383ms)
+  ✔ unvansız gerçek kişi: PartyName yazılmaz (ad-soyad tekrarlanmaz); belge temiz (340.790102ms)
+✔ Şahıs firmasında ticari unvan e-Belgeye girer (17405.364679ms)
+▶ e-Belge görünüm tasarımı (gömülü XSLT)
+  ✔ görünüm ayarı varsayılanı açık (logo, banka, alt not; kaşe / imza e-Arşivde, e-Faturada kapalı) (1.055139ms)
+  ✔ şablon GİB örnek biçiminde gömülür (fatura no .xslt, base64, application/xml); belge XSD + GİB şematronundan temiz (13691.569739ms)
+  ✔ görünüm belgenin kendi sayılarını gösterir: numara, ETTN, alıcı, kalemler, KDV oranları, ödenecek tutar (Türkçe sayı biçimi) (1300.051647ms)
+  ✔ alıcı (SAYIN) üst bölümün sol sütununda, satıcının altında; bilgi tablosunun yanındaki boşluk kalmaz (kullanıcı 16.10.2026) (15.996925ms)
+  ✔ logo, banka hesabı (IBAN dörderli) ve alt not şablona gömülü; alt nottaki HTML metin olarak kalır (komut çalışmaz) (11.607773ms)
+  ✔ e-Arşiv: başlık GİB ibaresiyle "e-Arşiv Fatura", gönderim şekli ve elektronik iletim ibaresi; belge e-Arşiv şematronundan temiz (1627.913509ms)
+  ✔ alış faturasının XML'inde satıcı karşı taraftır: bizim logomuz ve IBAN'ımızla şablon gömülmez (43.564562ms)
+  ✔ ayar: logo ve banka kapatılınca şablonda yok; görünüm kapatılınca belgeye şablon gömülmez (entegratörün varsayılanı) (1641.990522ms)
+✔ e-Belge görünüm tasarımı (gömülü XSLT) (18373.956657ms)
+▶ Resmî e-Belge görüntüsü (sahte EDM)
+  ✔ gönderilmemiş belgede düğme yok ve uç 409; gönderilen belgede görünüm şablonu (logo dahil) EDM'ye gider (151.387954ms)
+  ✔ Resmî Görüntü: EDM'den PDF alınır; son hâldeki belgede veri klasörüne saklanır, ikinci açılış EDM'ye gitmez (21.413832ms)
+  ✔ fatura görme yetkisi olmayan kullanıcı resmî görüntüyü açamaz (134.45876ms)
+✔ Resmî e-Belge görüntüsü (sahte EDM) (943.247007ms)
+▶ hof-xslt.js: görünüm şablonunun bütün öğeleri destek listesinde
+  ✔ ön koşul: seçenek birleşimleri birbirinden farklı şablonlar üretir ve şablon ifadeleri okunur (0.592834ms)
+  ✔ xsl: öğeleri ve öznitelikleri (30.940152ms)
+  ✔ XPath işlevleri (0.838555ms)
+  ✔ sayı kalıpları çizicinin tanıdığı biçimde (0.6079ms)
+  ✔ index.html çiziciyi hof-invoices.js'ten önce yükler; tarayıcının kaldırılan işlemcisine dal açılmaz (0.471438ms)
+✔ hof-xslt.js: görünüm şablonunun bütün öğeleri destek listesinde (34.316958ms)
+ℹ tests 18
+ℹ suites 4
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 36766.589372
