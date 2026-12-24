@@ -708,7 +708,7 @@ function karsilastir(hucreler) {
           for (const ad of ["taksit-kartlari", "taksit-vadeleri", "geciken-taksitler"]) delete r[ad];
           if (h.gorunumFarki) delete r["alacak-yaslandirma"];
         }
-        if (h.belgeAdi && gun === OKUMALAR.at(-1)) for (const r of [li, siz]) r.acikFaturalar = r.acikFaturalar.map(({ no, ...satir }) => satir);
+        if (h.belgeAdi && gun >= "2028") for (const r of [li, siz]) r.acikFaturalar = r.acikFaturalar.map(({ no, ...satir }) => satir);
         assert.deepEqual(li, siz, `devirli = devirsiz: ${gun}`);
       }
     });

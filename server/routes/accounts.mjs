@@ -118,9 +118,9 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     return { dueDate, expectedDate };
   }
   // 31.12'de kapalıyken yeni yılda yeniden açılan kalemin cari kartındaki satırı: devrin tamamı şüpheliye alınmış fatura kalemi gibi 0,00 TL (tutarı Borç / Alacak Toplamı'nın içindedir, bakiye
-  // değişmez), altında Vade ve Kalan. Devrin satırlarının sonuna girer; düzeltilemez, bağ hedefi değildir (veri tabanında satırı yok — lib/devir/history.mjs historyRows).
-  function reopenedLines(accountId, entries, lines, tyk) {
-    if (!hasHistory(store)) return lines;
+  // değişmez), altında Vade ve Kalan; yalnız ekranda (ekstrede yok — reopened). Devrin satırlarının sonuna girer; düzeltilemez, bağ hedefi değildir (veri tabanında satırı yok — lib/devir/history.mjs historyRows).
+  function withReopened(accountId, entries, lines, tyk) {
+    if (!tyk || !hasHistory(store)) return lines;
     const known = new Set(entries.map(entry => entry.id));
     const open = new Map(tyk.items.filter(item => !item.planId && item.lineId.startsWith("devir-") && !known.has(item.lineId) && item.remaining > EPS).map(item => [item.lineId, item.remaining]));
     if (!open.size) return lines;
@@ -129,7 +129,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     for (const [id, row] of historyRows(store, [...open.keys()].map(id => ({ id, accountId })))) {
       const day = `${Number(id.slice(6, 10)) + 1}-01-01`;
       entries.push({ id, kind: row.kind, amount: 0, date: day, note: row.note, method: "", receiptNo: null, source: "", sourceId: "", invoiceId: "", dueDate: row.dueDate, expectedDate: row.expectedDate, editable: false, remaining: open.get(id) });
-      out.splice(at + 1, 0, { id, origin: "account", kind: row.kind, date: day, at: "", label: ENTRY_KINDS[row.kind].label, sourceId: "", invoiceId: "", method: "", note: row.note, receiptNo: null, debit: 0, credit: 0, balance: lines[at]?.balance || 0 });
+      out.splice(at + 1, 0, { id, origin: "account", kind: row.kind, date: day, at: "", label: ENTRY_KINDS[row.kind].label, sourceId: "", invoiceId: "", method: "", note: row.note, receiptNo: null, debit: 0, credit: 0, balance: lines[at]?.balance || 0, reopened: true });
     }
     return out;
   }
@@ -295,7 +295,6 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     // yoksa kalem ya kapanmıştır (Kalan 0 → 'Kapandı') ya da iade asıl tahsilattan düşmüştür (kalem değil → alan YOK); ayrım kuyruğun kendi girdi kuralıyla (withPosRefunds), yalnız bu durumda.
     // Vade / Beklenen Ödeme alanları ve bakiye / gecikmiş / kalem sayıları DEĞİŞMEZ.
     if (tyk) posRefundRemaining(account.id, entries, ledger.lines, tyk);
-    const lines = devirRows && tyk ? reopenedLines(account.id, entries, ledger.lines, tyk) : ledger.lines;
     // 2.5.1 KİLİT PAKETİ TUR 2 — BM (d) (karar 28 = A "program bunu kayıtta yazar"): faturaya bağlı ödemenin kilit sınırıyla faturaya YAZILAMAYAN kısmı (tek borç sırası — lockCuts);
     // hareket satırında kısa not. Yalnız varsa.
     if (tyk?.invoices) {
@@ -339,6 +338,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         if (left !== null) plan.collectLeft = left;
       }
     }
+    const shownOf = lines => (shown && devirRows ? withReopened(account.id, entries, lines, tyk) : lines);
     return {
       ...account,
       typeLabel: ACCOUNT_TYPES[account.type] || "",
@@ -347,7 +347,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       // 2.5.1 Mİ (S-Mİ1-1 = A): ekrana / ekstreye (PDF, Excel, WhatsApp, Rapor Merkezi'nin Cari Ekstre'si, mobil) giden satırda "Taksit Tahsilatı · N. taksit"in N'i görünen
       // numara (lib/plan-item-no.mjs). withRemaining: false — fatura kapamasının / Tek Yükümlülük Kuyruğu'nun DEFTER OKUMASI (routes/invoices.mjs, routes/plans.mjs queueBuild):
       // satırlar saklanan sırayla AYNEN (kuyruğun girdisi bayt bayt aynı — BAŞ MİMAR KARARI 27.11 (1)). Kuyruk (tyk) yukarıda numarasız satırlardan kuruldu.
-      ledger: withRemaining ? shownLines(lines, numbersOfPlans(planList)) : lines,
+      ledger: withRemaining ? shownOf(shownLines(ledger.lines, numbersOfPlans(planList))) : ledger.lines,
       // totals.overdue / overdueCount: ESKİ anlam (açık taksit kartlarının gecikmişi; okuyanı waOverdueOf açıklamasında). TYK gecikmişi overdueDebt* — ekranda "Gecikmiş Borç",
       // WhatsApp Ödeme Hatırlatma ve elle ileti (2.5.4 oh).
       // 2.5.3 P1f — B1: totals.overdue / overdueCount GÖSTERİLEN dağılımdan (waOverdueOf); kartların kendi hesabıyla toplam overdueInstallments'ta (onarım / göç karşılaştırmaları).
@@ -1712,6 +1712,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
   router.get("/api/workspace/accounts/:id/ekstre.pdf", async ({ req, res, params, url }) => {
     const user = auth.requirePermission(req, "accounts.view");
     const account = viewOf(params.id, user);
+    account.ledger = account.ledger.filter(line => !line.reopened);
     // 2.4.8 W3 (plan §6 W3, S5): WhatsApp penceresinin (wa.me yolu) "Cari Ekstre - PDF"i seçilen DÖNEMLE (?donem=1&from=&to=): ANLIK DURUM ekstresiyle aynı
     // üretici (lib/statement-pdf.mjs) — devir + dönem hareketleri + dönem sonu bakiye, iletideki metinle aynı dönem ve aynı bakiye. Başlangıç boşsa "Tüm Hareketler"
     // (bitiş gününe kadar). Parametresiz çağrı (cari kartı) eskisi gibi bütün hareketleri basar.

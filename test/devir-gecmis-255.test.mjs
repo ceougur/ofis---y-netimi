@@ -101,6 +101,7 @@ describe("2.5.5 para-1 — (P23) bütün listeler aynı gecikmişi gösterir", (
         return [no, {
           vade: Math.round(benim.filter(item => item.direction === "in" && item.state === "overdue").reduce((sum, item) => sum + item.amount, 0) * 100),
           takvim: Math.round(items.filter(item => JSON.stringify(item).includes(o.ad) && item.days < 0).reduce((sum, item) => sum + (Number(item.amount) || 0), 0) * 100),
+          ekran: cari.ledger.filter(line => line.note.startsWith("Devir: ")).map(line => [line.note, line.debit + line.credit, line.balance]),
           kart: cari.entries.filter(entry => entry.remaining > 0).map(entry => [entry.note, entry.dueDate, entry.remaining, entry.amount, entry.editable]),
           defter: cari.ledger.at(-1).balance, secici: (await p.secici(o.C)).map(row => row.kalan),
         }];
@@ -127,6 +128,8 @@ describe("2.5.5 para-1 — (P23) bütün listeler aynı gecikmişi gösterir", (
     assert.match(satirsiz(SATIRSIZF)[0][0], /^Devir: .+ \(05\.12\.2026\)$/);
     assert.deepEqual(satirsiz(SATIRSIZF)[0].slice(1), ["2027-01-15", 300, 0, false]);
     assert.deepEqual(satirsiz(SATIRSIZB), [["Devir: Borç Yaz (05.12.2026)", "2027-01-15", 300, 0, false]]);
+    // Ekranın tablosu (ledger): satır oradadır, bakiyeyi değiştirmez.
+    for (const ek of [SATIRSIZF, SATIRSIZB]) assert.deepEqual(ek.ekran, [[satirsiz(ek)[0][0], 0, 300]]);
     assert.deepEqual(SATIRSIZF.secici, []);
     assert.equal(sonuc["devredilmemiş"][SUBAT].SATIRSIZF.acikFaturalar.length, 1);
   });
