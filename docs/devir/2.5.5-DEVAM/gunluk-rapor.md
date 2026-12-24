@@ -1,7 +1,7 @@
 # 2.5.5 `gunluk` — günlük işin on bulgusu (G1–G10): rapor
 
 ANA YANIT HAZIR: 348032878 (24.12.2026 02:45 UTC) — SIRA'nın onu da bitti: G1 · G2 · G4 · G5 · G6 · G7 · G8 · G9 · G10 · G3
-SÜREN KOŞU: dar liste d3 + ekran listesi (son kod 348032878); sonra güvenilirlik ve mutabakat testleri
+SÜREN KOŞU: ekran listesinin ikinci yarısı, mutabakat ve güvenilirlik testleri, `test:guvenilirlik` (başlangıç 04:16 UTC)
 
 ## 1 Değişen davranış (önce → sonra)
 | İş | Ekran | Önce | Sonra |
@@ -95,3 +95,14 @@ Telefonda G1 + G9 + G10 bölümleri 66 geçti / 0 kaldı (§13 yaması uygulanm�
 ## 13 OLAY
 - 02:14:54 UTC'de istenmeyen kendi ekran görüntümü `mv … /dev/null` ile attım; aygıtın yerine düz dosya geçti ve bütün makineyi etkiledi. Ana oturum 02:30:49'da onardı; 02:32'de aygıtın yeniden karakter aygıtı
   (1,3) olduğunu gördüm. Betiklerimde aynı kalıp yok. O arada başka ajanların koşularının etkilenip etkilenmediğini DENETLEMEDİM; benim koşularım için ana oturum "geçerli" dedi, son kodda yeniden koşuyorum.
+
+## 14 KOŞULAR (ham sayı, gerçek çıkış kodu)
+| Koşu | Commit | Sonuç |
+|---|---|---|
+| Dar liste d3 (fatura, kart, iade, evrak, stok, devir, kaynak tarayıcılar, yeni test) | 348032878 | çıkış 0 · 430/430 |
+| Dar liste d2 (banka, POS, devir zinciri, kaynak tarayıcılar) | 5ffc82e87 (G3'ten önce) | çıkış 0 · 265/265 |
+| `senaryo-dokunmadan-fatura` | b2c302fb6 (G7–G3'ten önce) | çıkış 0 |
+| `senaryo-gunluk-255` | 69f55fecb | çıkış 1 · 102/103 — tek kırmızı G9-1 üst açıklaması (§11) |
+| `senaryo-dokunmadan-para` | 69f55fecb | çıkış 0 · 1.216/1.216 |
+| `senaryo-pos-220` · `-tahsile-ver-220` · `-pos-kart-249` | 69f55fecb | çıkış 0 · 113 · 140 · 383 |
+| `senaryo-banka-210` · `-210b` · `-220` | 69f55fecb | çıkış 0 · 430 · 90 · 76 |
