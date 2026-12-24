@@ -1,11 +1,9 @@
-ORTA bulgu VAR (TASLAK; koşular sürüyor)
+YÜKSEK YOK · ORTA bulgu VAR (4) — TASLAK, son koşular sürüyor
 
-Kapsam: t255-birlesim-4..t255-birlesim-5 (aeeaff31f). Betikler: dk-son-3-betik/.
+Kapsam: t255-birlesim-4..t255-birlesim-5 (aeeaff31f). Betikler ve ham çıktı: dk-son-3-betik/ (cikti/).
 
-B1 (F2) İptal Et'e çift tıklanınca iki pencere üst üste açılıyor; ilki belgeyi iptal ediyor, ikincisi "İptal Edilsin mi?" diye ekranda kalıyor. hof-invoices.js:2908-2913 (f2.mjs adım 6).
-B2 (K1) 'Kartı açıp ... eksikse taksit ekleyin' yolu sonuç vermiyor: eklenen 200 TL'lik taksitin Kalan'ı 0, kartın toplamı 400'de kalıyor (600 olmuyor). iletiler.mjs 'kart-yeni-yilda-kaldi' (k1b.mjs D).
-B3 (F2) Pencere açıkken gün dönerse yazan gün 05.03, yazılan 06.03 (f2.mjs adım 1).
-B4 (F2) Belge bu arada silinmişse İptal Et hiçbir şey söylemiyor (yakalanmamış hata; f2.mjs adım 4) — canlı yenileme açıkken yinelenecek.
-B5 (Ş2) Şüpheli müşterinin normal borcu varken 31.12 kilidi şüpheli tutarı geri çıkarıyor (fuzz1 t503: 790 → 910; 2.5.4 de 910, kilitsiz ikizi 790) — en küçük örnek s2.mjs.
-
-SÜREN KOŞU: s2, a2, fuzz2, f1 (düzeltilmiş kâhin), f2b.
+## ORTA
+O1 (F2; bu farkla geldi) — İptal Et'e çift tıklanınca İKİ iptal penceresi üst üste açılıyor. client/assets/hof-invoices.js:2908-2913. Kart → İptal Et'e çift tıkla → üstteki pencerede İptal Et → "iptal edildi" bildirimi, ama ekranda aynı "… İptal Edilsin mi?" penceresi duruyor (pencere sayısı 2, kayıttan sonra 1; veri tabanı cancelled). İkincisinde İptal Et: "Bu fatura zaten iptal edilmiş." Önceki kodda (t255-birlesim-4) çift tıklama iki pencere açmıyor. Neden: pencere artık bir isteğin yanıtından sonra açılıyor, ikinci tıklama da kendi isteğini başlatıyor. Düzeltme: istek sürerken ikinci tıklamayı yok say (düğmeyi kapat).
+O2 (F2; bu farkla geldi) — Bağlantı düşmüşken / sunucu hata verirken İptal Et HİÇBİR ŞEY yapmıyor: pencere yok, bildirim yok (yakalanmamış hata "Sunucuya ulaşılamadı…"). Önceki kodda pencere açılıyordu. Aynı satırlar; belge silinmişse canlı yenileme yokken de sessiz. Düzeltme: isteği try / catch + HOF.toastError.
+O3 (F2; birlesim-4'te de var) — İptal penceresi açıkken gün dönerse pencerede yazan gün yazılan gün değildir: 31.03 23:58'de açılan pencere "31.03.2026 tarihiyle ters kayıt yazılır" der, 00:02'de İptal Et → cancel_date 2026-04-01 (ay da değişir). Baş mimar kararı "pencerede yazan gün = yazılan gün" bu hâlde tutmuyor. Düzeltme: pencere gördüğü günü istekle göndersin, sunucuda farklıysa 409 + pencere yeni günle yenilensin.
+O4 (K1; cümle birlesim-4'te de var, 2.5.4'te yok) — 'Taksit Kartı Yeni Yıldaki Hâliyle Kaldı' cümlesinin yolu sonuç vermiyor. server/lib/devir/iletiler.mjs neYapmali[0]. 600'lük fatura (2 taksit), 200 iade Aralık'ta, iade Ocak'ta iptal, bir taksitin vadesi değişmiş, Devri Yenile: kart 400, cari 600. "eksikse taksit ekleyin" → 200'lük taksit eklenir (200 OK) ama Kalan'ı 0, kart toplamı yine 400; Toplam Borç'u 600 yapmak 409 (devir açılış satırı), Otomatik Dağıt 600 409. Sonuç veren yol: cari kartında + Taksit Planı → Carinin Mevcut Borcu ile 200'lük yeni kart (denendi: 400 + 200 = 600, Mutabakat yeşil). Düzeltme: cümle bu yolu söylesin.

@@ -1,0 +1,59 @@
+tohum 500 bitti (150 adım, kırık )
+FARK CÜMLE[kilitli]
+  t501 #63 2026-11-12 kilit=2026-10-26 cari1 {"ad":"bağlıTahsilat","tt":437.46,"g":"2026-11-12","j":0,"ek":{}} E=409/doubtful-normal-exceeds Y=409/doubtful-normal-exceeds
+  E: Normal cari hesaba işlenecek tahsilat (437,46 TL) carinin şüpheli dışı borç bakiyesini (0,00 TL) aşıyor; fazlası şüpheli alacaktan düşmek zorunda. Tutarı 0,00 TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın.
+  Y: Normal cari hesaba işlenecek kısım (337,46 TL; 437,46 TL tahsilatın 100,00 TL'si faturanın şüpheli alacaktaki payından düşüyor) carinin şüpheli dışı borç bakiyesini (0,00 TL) aşıyor; fazlası şüpheli alacaktan düşmek zorunda. Tutarı 100,00 TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın.
+FARK DURUM[kilitli]
+  t501 #63 2026-11-12 kilit=2026-10-26 cari1 {"ad":"bağlıTahsilat","tt":437.46,"g":"2026-11-12","j":0,"ek":{}} E=409/doubtful-normal-exceeds Y=409/doubtful-normal-exceeds
+  cari1
+  E {"bakiye":10000,"kuyruk":10000,"kayit":"open:10000:10000","f":"issued:0|issued:10000","h120":0,"h128":10000}
+  Y {"bakiye":0,"kuyruk":0,"kayit":"open:10000:0","f":"issued:0|issued:0","h120":0,"h128":0}
+  K {"bakiye":0,"kuyruk":0,"kayit":"open:10000:0","f":"issued:0|issued:0","h120":0,"h128":0}
+tohum 501 bitti (65 adım, kırık 1)
+tohum 502 bitti (152 adım, kırık )
+FARK İKİZ[kilitli]
+  t503 #112 2027-01-10 kilit=2026-12-31 cari3 {"ad":"kilit","g":"2026-12-31","kilit":true} E=200/ Y=200/
+  cari2
+  Y {"bakiye":219324,"kuyruk":91000,"kayit":"open:100000:91000","f":"issued:0|issued:80000","h120":128324,"h128":91000}
+  K {"bakiye":219324,"kuyruk":79000,"kayit":"open:100000:79000","f":"issued:0|issued:80000","h120":140324,"h128":79000}
+FARK KİLİT-128-OYNADI[kilitli]
+  t503 #112 2027-01-10 kilit=2026-12-31 cari3 {"ad":"kilit","g":"2026-12-31","kilit":true} E=200/ Y=200/
+  cari2 önce {"bakiye":219324,"kuyruk":79000,"kayit":"open:100000:79000","f":"issued:0|issued:80000","h120":140324,"h128":79000}
+  sonra {"bakiye":219324,"kuyruk":91000,"kayit":"open:100000:91000","f":"issued:0|issued:80000","h120":128324,"h128":91000}
+  E {"bakiye":219324,"kuyruk":91000,"kayit":"open:100000:91000","f":"issued:0|issued:80000","h120":128324,"h128":91000}
+tohum 503 bitti (151 adım, kırık k2)
+FARK DURUM-yalnız-fatura-sırası
+  t504 #53 2026-10-25 kilit= cari6 {"ad":"faturaDüzenle","j":1,"tt":750} E=200/ Y=200/
+  cari6
+  E {"bakiye":138023,"kuyruk":20000,"kayit":"open:20000:20000","f":"issued:0|issued:75000|issued:23023|issued:40000","h120":118023,"h128":20000}
+  Y {"bakiye":138023,"kuyruk":20000,"kayit":"open:20000:20000","f":"issued:0|issued:43023|issued:55000|issued:40000","h120":118023,"h128":20000}
+  K {"bakiye":138023,"kuyruk":20000,"kayit":"open:20000:20000","f":"issued:0|issued:43023|issued:55000|issued:40000","h120":118023,"h128":20000}
+tohum 504 bitti (150 adım, kırık 6)
+FARK İKİZ[kilitli]
+  t505 #131 2027-01-17 kilit=2026-12-11 cari1 {"ad":"bağlıTahsilat","tt":500,"g":"2026-12-31","j":0,"ek":{}} E=200/ Y=200/
+  cari1
+  Y {"bakiye":111000,"kuyruk":0,"kayit":"","f":"issued:0|issued:24000|issued:32000","h120":111000,"h128":0}
+  K {"bakiye":111000,"kuyruk":0,"kayit":"","f":"issued:0|issued:0|issued:32000","h120":111000,"h128":0}
+tohum 505 bitti (150 adım, kırık k1)
+FARK YANIT[kilitli]
+  t506 #113 2027-01-26 kilit=2026-12-31 cari5 {"ad":"bağlıTahsilat","tt":100,"g":"2027-01-26","j":0,"ek":{}} E=409/doubtful-normal-exceeds Y=200/
+  E: Normal cari hesaba işlenecek tahsilat (100,00 TL) carinin şüpheli dışı borç bakiyesini (0,00 TL) aşıyor; fazlası şüpheli alacaktan düşmek zorunda. Tutarı 0,00 TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın.
+  Y: 
+FARK DURUM[kilitli]
+  t506 #113 2027-01-26 kilit=2026-12-31 cari5 {"ad":"bağlıTahsilat","tt":100,"g":"2027-01-26","j":0,"ek":{}} E=409/doubtful-normal-exceeds Y=200/
+  cari5
+  E {"bakiye":12321,"kuyruk":12321,"kayit":"open:55000:12321","f":"issued:0|issued:12321","h120":0,"h128":12321}
+  Y {"bakiye":2321,"kuyruk":2321,"kayit":"open:55000:2321","f":"issued:0|issued:2321","h120":0,"h128":2321}
+  K {"bakiye":2321,"kuyruk":2321,"kayit":"open:55000:2321","f":"issued:0|issued:2321","h120":0,"h128":2321}
+tohum 506 bitti (114 adım, kırık 5)
+FARK İKİZ[kilitli]
+  t507 #124 2027-01-15 kilit=2026-12-31 cari3 {"ad":"bağlıTahsilat","tt":95.7,"g":"2027-01-15","j":2,"ek":{}} E=200/ Y=200/
+  cari3
+  Y {"bakiye":133430,"kuyruk":20000,"kayit":"open:8000:0|open:20000:20000","f":"issued:0|issued:0|issued:0|issued:13430|issued:90000|issued:30000","h120":113430,"h128":20000}
+  K {"bakiye":133430,"kuyruk":10430,"kayit":"open:8000:0|open:20000:10430","f":"issued:0|issued:0|issued:0|issued:13430|issued:90000|issued:30000","h120":123000,"h128":10430}
+tohum 507 bitti (150 adım, kırık k3)
+FARK CÜMLE[kilitli]
+  t508 #124 2027-02-11 kilit=2026-12-31 cari4 {"ad":"çek","tt":800,"j":0,"g":"2027-02-11"} E=409/ledger-integrity Y=409/ledger-integrity
+  E: Evrakın normal cari hesaba işlenecek kısmı carinin şüpheli dışı borç bakiyesini 600,00 TL aşıyor (kayıttan sonra borç 750,00 TL, açık şüpheli 1.350,00 TL); fazlası şüpheli alacaktan düşmek zorunda. Tutarı 200,00 TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın.
+  Y: Evrakın normal cari hesaba işlenecek kısmı carinin şüpheli dışı borç bakiyesini 350,00 TL aşıyor (kayıttan sonra borç 750,00 TL, açık şüpheli 1.100,00 TL); fazlası şüpheli alacaktan düşmek zorunda. Tutarı 450,00 TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın.
+CIKIS 124

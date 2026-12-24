@@ -1,0 +1,85 @@
+FARK DURUM[kilitli]
+  t700 #113 2027-02-09 kilit=2026-12-31 cari3 {"ad":"kilit","g":"2026-12-31","kilit":true} E=200/ Y=200/
+  cari0
+  E {"bakiye":115000,"kuyruk":115000,"kayit":"open:23586:23586|open:96414:96414","f":"issued:0|issued:0|issued:20000|issued:0|issued:95000","h120":-5000,"h128":120000}
+  Y {"bakiye":115000,"kuyruk":115000,"kayit":"open:23586:18586|open:96414:96414","f":"issued:0|issued:0|issued:20000|issued:0|issued:95000","h120":0,"h128":115000}
+  K {"bakiye":115000,"kuyruk":115000,"kayit":"open:23586:20000|open:96414:95000","f":"issued:0|issued:0|issued:20000|issued:0|issued:95000","h120":0,"h128":115000}
+FARK İKİZ[kilitli]
+  t700 #113 2027-02-09 kilit=2026-12-31 cari3 {"ad":"kilit","g":"2026-12-31","kilit":true} E=200/ Y=200/
+  cari0
+  Y {"bakiye":115000,"kuyruk":115000,"kayit":"open:23586:18586|open:96414:96414","f":"issued:0|issued:0|issued:20000|issued:0|issued:95000","h120":0,"h128":115000}
+  K {"bakiye":115000,"kuyruk":115000,"kayit":"open:23586:20000|open:96414:95000","f":"issued:0|issued:0|issued:20000|issued:0|issued:95000","h120":0,"h128":115000}
+FARK MUTABAKAT[kilitli]
+  t700 #113 2027-02-09 kilit=2026-12-31 cari3 {"ad":"kilit","g":"2026-12-31","kilit":true} E=200/ Y=200/
+  E: doubtful:balance: · Y: yeşil
+FARK CÜMLE[kilitli]
+  t700 #123 2027-02-22 kilit=2026-12-31 cari1 {"ad":"bağlıTahsilat","tt":875.65,"g":"2027-02-22","j":0,"ek":{}} E=409/doubtful-normal-exceeds Y=409/doubtful-normal-exceeds
+  E: Normal cari hesaba işlenecek kısım (799,58 TL; 875,65 TL tahsilatın 76,07 TL'si faturanın şüpheli alacaktaki payından düşüyor) carinin şüpheli dışı borç bakiyesini (13,04 TL) aşıyor; fazlası şüpheli alacaktan düşmek zorunda. Tutarı 89,11 TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın.
+  Y: Normal cari hesaba işlenecek kısım (275,65 TL; 875,65 TL tahsilatın 600,00 TL'si faturanın şüpheli alacaktaki payından düşüyor) carinin şüpheli dışı borç bakiyesini (13,04 TL) aşıyor; fazlası şüpheli alacaktan düşmek zorunda. Tutarı 613,04 TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın.
+FARK DURUM[kilitli]
+  t700 #123 2027-02-22 kilit=2026-12-31 cari1 {"ad":"bağlıTahsilat","tt":875.65,"g":"2027-02-22","j":0,"ek":{}} E=409/doubtful-normal-exceeds Y=409/doubtful-normal-exceeds
+  cari1
+  E {"bakiye":151304,"kuyruk":150000,"kayit":"open:60000:60000|open:40000:40000|open:50000:50000","f":"issued:0|issued:29936","h120":1304,"h128":150000}
+  Y {"bakiye":90000,"kuyruk":90000,"kayit":"open:60000:0|open:40000:40000|open:50000:50000","f":"issued:0|issued:0","h120":0,"h128":90000}
+  K {"bakiye":90000,"kuyruk":90000,"kayit":"open:60000:0|open:40000:40000|open:50000:50000","f":"issued:0|issued:0","h120":0,"h128":90000}
+tohum 700 bitti (126 adım, kırık 0,k0,m,1)
+tohum 701 bitti (130 adım, kırık )
+tohum 702 bitti (130 adım, kırık )
+FARK İKİZ[kilitli]
+  t703 #119 2027-02-09 kilit=2026-12-31 cari4 {"ad":"kilit","g":"2026-12-31","kilit":true} E=200/ Y=200/
+  cari2
+  Y {"bakiye":155124,"kuyruk":68124,"kayit":"open:80000:20000|open:48124:48124","f":"issued:0|issued:2000|issued:10000|issued:80000|issued:35000","h120":87000,"h128":68124}
+  K {"bakiye":155124,"kuyruk":60124,"kayit":"open:80000:12000|open:48124:48124","f":"issued:0|issued:2000|issued:10000|issued:80000|issued:35000","h120":95000,"h128":60124}
+FARK KİLİT-128-OYNADI[kilitli]
+  t703 #119 2027-02-09 kilit=2026-12-31 cari4 {"ad":"kilit","g":"2026-12-31","kilit":true} E=200/ Y=200/
+  cari2 önce {"bakiye":155124,"kuyruk":60124,"kayit":"open:80000:12000|open:48124:48124","f":"issued:0|issued:2000|issued:10000|issued:80000|issued:35000","h120":95000,"h128":60124}
+  sonra {"bakiye":155124,"kuyruk":68124,"kayit":"open:80000:20000|open:48124:48124","f":"issued:0|issued:2000|issued:10000|issued:80000|issued:35000","h120":87000,"h128":68124}
+  E {"bakiye":155124,"kuyruk":68124,"kayit":"open:80000:20000|open:48124:48124","f":"issued:0|issued:2000|issued:10000|issued:80000|issued:35000","h120":87000,"h128":68124}
+FARK DURUM[kilitli]
+  t703 #120 2027-02-13 kilit=2026-12-31 cari2 {"ad":"iptal","j":3} E=200/ Y=200/
+  cari2
+  E {"bakiye":75124,"kuyruk":68124,"kayit":"open:80000:20000|open:48124:48124","f":"issued:0|issued:2000|issued:10000|cancelled:0|issued:35000","h120":7000,"h128":68124}
+  Y {"bakiye":75124,"kuyruk":60124,"kayit":"open:80000:12000|open:48124:48124","f":"issued:0|issued:2000|issued:10000|cancelled:0|issued:35000","h120":15000,"h128":60124}
+  K {"bakiye":75124,"kuyruk":60124,"kayit":"open:80000:12000|open:48124:48124","f":"issued:0|issued:2000|issued:10000|cancelled:0|issued:35000","h120":15000,"h128":60124}
+tohum 703 bitti (130 adım, kırık k2,2)
+FARK YANIT[kilitli]
+  t704 #61 2026-11-06 kilit=2026-10-10 cari3 {"ad":"bağlıTahsilat","tt":450,"g":"2026-10-12","j":0,"ek":{}} E=409/ledger-integrity Y=200/
+  E: Bu kayıt carinin borcunu açık şüpheli tutarın altına düşürür (borç -500,00 TL, açık şüpheli 270,00 TL); kaydı şüpheliye alma tarihinden sonraya girin ya da önce şüpheli kaydını düzeltin.
+  Y: 
+FARK İKİZ-YANIT[kilitli]
+  t704 #61 2026-11-06 kilit=2026-10-10 cari3 {"ad":"bağlıTahsilat","tt":450,"g":"2026-10-12","j":0,"ek":{}} E=409/ledger-integrity Y=200/
+  K: 409 Bu kayıt carinin borcunu açık şüpheli tutarın altına düşürür (borç -500,00 TL, açık şüpheli 170,00 TL); kaydı şüpheliye alma tarihinden sonraya girin ya da önce şüpheli kaydını düzeltin.
+FARK DURUM[kilitli]
+  t704 #61 2026-11-06 kilit=2026-10-10 cari3 {"ad":"bağlıTahsilat","tt":450,"g":"2026-10-12","j":0,"ek":{}} E=409/ledger-integrity Y=200/
+  cari3
+  E {"bakiye":-5000,"kuyruk":0,"kayit":"open:27000:0","f":"issued:0","h120":-5000,"h128":0}
+  Y {"bakiye":-50000,"kuyruk":0,"kayit":"open:27000:0","f":"issued:0","h120":-50000,"h128":0}
+  K {"bakiye":-5000,"kuyruk":0,"kayit":"open:27000:0","f":"issued:0","h120":-5000,"h128":0}
+FARK İKİZ[kilitli]
+  t704 #61 2026-11-06 kilit=2026-10-10 cari3 {"ad":"bağlıTahsilat","tt":450,"g":"2026-10-12","j":0,"ek":{}} E=409/ledger-integrity Y=200/
+  cari3
+  Y {"bakiye":-50000,"kuyruk":0,"kayit":"open:27000:0","f":"issued:0","h120":-50000,"h128":0}
+  K {"bakiye":-5000,"kuyruk":0,"kayit":"open:27000:0","f":"issued:0","h120":-5000,"h128":0}
+tohum 704 bitti (65 adım, kırık 3,k3)
+tohum 705 bitti (132 adım, kırık )
+FARK CÜMLE[kilitli]
+  t706 #57 2026-11-17 kilit=2026-10-30 cari1 {"ad":"bağlıTahsilat","tt":600,"g":"2026-11-17","j":0,"ek":{}} E=409/doubtful-normal-exceeds Y=409/doubtful-normal-exceeds
+  E: Normal cari hesaba işlenecek kısım (420,00 TL; 600,00 TL tahsilatın 180,00 TL'si faturanın şüpheli alacaktaki payından düşüyor) carinin şüpheli dışı borç bakiyesini (0,00 TL) aşıyor; fazlası şüpheli alacaktan düşmek zorunda. Tutarı 180,00 TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın.
+  Y: Normal cari hesaba işlenecek kısım (300,00 TL; 600,00 TL tahsilatın 300,00 TL'si faturanın şüpheli alacaktaki payından düşüyor) carinin şüpheli dışı borç bakiyesini (0,00 TL) aşıyor; fazlası şüpheli alacaktan düşmek zorunda. Tutarı 300,00 TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın.
+FARK DURUM[kilitli]
+  t706 #57 2026-11-17 kilit=2026-10-30 cari1 {"ad":"bağlıTahsilat","tt":600,"g":"2026-11-17","j":0,"ek":{}} E=409/doubtful-normal-exceeds Y=409/doubtful-normal-exceeds
+  cari1
+  E {"bakiye":128000,"kuyruk":128000,"kayit":"open:128000:128000","f":"issued:18000|issued:35000|issued:75000","h120":0,"h128":128000}
+  Y {"bakiye":98000,"kuyruk":98000,"kayit":"open:128000:98000","f":"issued:0|issued:23000|issued:75000","h120":0,"h128":98000}
+  K {"bakiye":98000,"kuyruk":98000,"kayit":"open:128000:98000","f":"issued:0|issued:23000|issued:75000","h120":0,"h128":98000}
+tohum 706 bitti (60 adım, kırık 1)
+tohum 707 bitti (133 adım, kırık )
+FARK İKİZ[kilitli]
+  t708 #82 2026-11-27 kilit=2026-10-17 cari0 {"ad":"çekbounce","j":0} E=200/ Y=200/
+  cari0
+  Y {"bakiye":231000,"kuyruk":0,"kayit":"","f":"issued:40000|issued:36000|issued:15000","h120":231000,"h128":0}
+  K {"bakiye":231000,"kuyruk":0,"kayit":"","f":"issued:90000|issued:36000|issued:15000","h120":231000,"h128":0}
+tohum 708 bitti (130 adım, kırık k0)
+SINIFLAR {"DURUM[kilitli]":5,"İKİZ[kilitli]":4,"MUTABAKAT[kilitli]":1,"CÜMLE[kilitli]":2,"KİLİT-128-OYNADI[kilitli]":1,"YANIT[kilitli]":1,"İKİZ-YANIT[kilitli]":1}
+İSTATİSTİK {"taksitliFatura:ok":21,"fatura:ok":169,"şüpheli:doubtful-before-debt":7,"borç:ok":66,"kilit:ok":48,"geriYükle:404":64,"tahsilat:ok":55,"iade:ok":89,"bağlıTahsilat:period-locked":18,"şüpheli:ok":46,"değersiz:ok":18,"kayıtDüzelt:ok":23,"değersiz:doubtful-writeoff-exceeds":3,"iadeİptal:ok":4,"bağlıTahsilat:ok":79,"değersiz:doubtful-closed":9,"faturaDüzenle:invoice-locked":16,"iade:doubtful-writeoff-balance":1,"bağlıTahsilat:doubtful-normal-exceeds":13,"öneri denendi":12,"şüpheliÇöz:doubtful-closed":3,"iptal:period-locked":9,"faturaDüzenle:ok":13,"tahsilat:ledger-integrity":1,"kayıtSil:ok":13,"iade:return-exceeds":34,"şüpheliSil:ok":4,"iptal:ok":14,"şüpheli:period-locked":13,"şüpheli:doubtful-exceeds-balance":19,"geriYükle:period-locked":5,"kayıtSil:period-locked":11,"iade:period-locked":5,"borç:period-locked":6,"çek:ok":30,"geriYükle:doubtful-exceeds-balance":7,"iptal:invoice-has-returns":6,"şüpheli:amount-range":14,"kayıtDüzelt:period-locked":9,"geriYükle:ok":6,"değersiz:date-before-record":1,"iade:invoice-invalid":8,"şüpheliÇöz:ok":2,"bağlıTahsilat:409":9,"çekbounce:ok":2,"faturaDüzenle:invoice-not-issued":2,"iadeİptal:period-locked":2,"iade:chronology":3,"tahsilat:period-locked":6,"çekcollect:ok":3,"çek:ledger-integrity":1,"çek:cheque-invoice":2,"şüpheliSil:period-locked":2,"çekreturn:409":2,"kayıtDüzelt:doubtful-normal-exceeds":1,"çek:period-locked":2,"kayıtDüzelt:ledger-integrity":1,"şüpheliÇöz:doubtful-missing":1,"bağlıTahsilat:ledger-integrity":1,"iade:return-before-original":2}
+CIKIS 0

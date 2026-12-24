@@ -1,0 +1,42 @@
+  ! fatura 400 Faturanın ödenecek tutarı sıfırdan büyük olmalı.
+  ! iptal 409 Bu fatura 10.11.2026 tarihli; 30.11.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin deft
+Mutabakat kilitten sonra yeşil
+app anahtarları config log store context companies companyId handleScoped resetData schemaGate archive maintenance openArchive closeArchives archiveView openArchiveIds setMaintenanceGuard integrity ledger period db server migration events license info backups backupDir runDueBackups stagedRestore openCompanyIds openCompany onRestartRequest onInfoChange mobileRemote mobileSync whatsapp listenRemote listen close
+temel {"2026-11-30":"[[\"120\",12100,9700],[\"320\",4800,4800],[\"336\",1200,1200]]","2026-12-03":"[[\"120\",13300,10900],[\"320\",4800,4800],[\"336\",1200,1200]]"}
+tamam eskiİptal254: tür 200 (kâhin: kilitli defter değişmez, bütün defter değişmez) mizan aynı · sil 409 
+tamam eskiAçık254: tür 409 (kâhin: kilitli defter DEĞİŞİR, bütün defter değişir) mizan aynı · sil 409 Bu carinin 30.11.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin
+tamam hiç: tür 200 (kâhin: kilitli defter değişmez, bütün defter değişmez) mizan aynı · sil 200 geri 200 
+tamam taslak: tür 200 (kâhin: kilitli defter değişmez, bütün defter değişmez) mizan aynı · sil 409 
+tamam iptalAynıGün: tür 409 (kâhin: kilitli defter DEĞİŞİR, bütün defter değişir) mizan aynı · sil 409 Bu carinin 30.11.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin
+tamam iptalAlış: tür 409 (kâhin: kilitli defter DEĞİŞİR, bütün defter değişir) mizan aynı · sil 409 Bu carinin 30.11.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin
+tamam iptalAlışDönem: tür 409 (kâhin: kilitli defter DEĞİŞİR, bütün defter değişir) mizan aynı · sil 409 Bu carinin 30.11.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin
+tamam iptalPeşin: tür 409 (kâhin: kilitli defter DEĞİŞİR, bütün defter değişir) mizan aynı · sil 409 Bu carinin 30.11.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin
+tamam iptalDiğer: tür 409 (kâhin: kilitli defter DEĞİŞİR, bütün defter değişir) mizan aynı · sil 409 Bu carinin 30.11.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin
+tamam iadeli: tür 409 (kâhin: kilitli defter DEĞİŞİR, bütün defter değişir) mizan aynı · sil 409 Bu carinin 30.11.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin
+tamam iadeliAlış: tür 409 (kâhin: kilitli defter DEĞİŞİR, bütün defter değişir) mizan aynı · sil 409 Bu carinin 30.11.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin
+tamam silinmiş: tür 200 (kâhin: kilitli defter değişmez, bütün defter değişmez) mizan aynı · sil 200 geri 200 
+tamam silGeri: tür 200 (kâhin: kilitli defter değişmez, bütün defter değişmez) mizan aynı · sil 409 
+tamam carisiDeğişti: tür 200 (kâhin: kilitli defter değişmez, bütün defter değişmez) mizan aynı · sil 200 geri 200 
+tamam yeniCari: tür 409 (kâhin: kilitli defter DEĞİŞİR, bütün defter değişir) mizan aynı · sil 409 Bu carinin 30.11.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin
+tamam makbuz: tür 409 (kâhin: kilitli defter DEĞİŞİR, bütün defter değişir) mizan aynı · sil 409 Bu carinin 30.11.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin
+tamam sıfırFatura: tür 200 (kâhin: kilitli defter değişmez, bütün defter değişmez) mizan aynı · sil 200 geri 200 
+tamam taksitliİptal: tür 409 (kâhin: kilitli defter DEĞİŞİR, bütün defter değişir) mizan aynı · sil 409 Bu carinin 30.11.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin
+tamam çekliİptal: tür 409 (kâhin: kilitli defter DEĞİŞİR, bütün defter değişir) mizan aynı · sil 409 Bu carinin 30.11.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin
+tamam kilitSonraİptal: tür 409 (kâhin: kilitli defter DEĞİŞİR, bütün defter değişir) mizan aynı · sil 409 Bu carinin 30.11.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin
+tamam çekSil: tür 200 (kâhin: kilitli defter değişmez, bütün defter değişmez) mizan aynı · sil 200 geri 200 
+tamam çekİade: tür 409 (kâhin: kilitli defter DEĞİŞİR, bütün defter değişir) mizan aynı · sil 409 Bu carinin 30.11.2026 ve öncesinde (kapatılmış dönem) hareketi var; cari türü değiştirilemez. Kapanmış dönemin
+tamam aralık: tür 200 (kâhin: kilitli defter değişmez, bütün defter değişir) mizan aynı · sil 409 
+Mutabakat tür denemelerinden sonra yeşil
+KDV mahsubu 2026-11 409 Kasım 2026 kapanmış dönemde (30.11.2026 ve öncesi); mahsup fişi yazılamaz.
+KDV mahsubu 2026-12 409 Aralık 2026 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.
+durduran taslak-fatura: 31.12.2026 ve öncesi tarihli 1 taslak fatura var (ör. numarasız belge — taslak, 10.11.2026, 6,00 TL). · kdv-mahsup-yapilmamis: Kasım 2026 KDV mahsubu yapılmamış (Hesaplanan KDV 400,00 TL, İndirilecek KDV 0,00 TL).
+DEVİR HATA AssertionError [ERR_ASSERTION]: devir 2026-12-31: {"ok":false,"error":"Ön denetimde devri durduran 2 neden var (her biri aşağıda ayrıca yazılı). Bu nedenler giderilmeden yapılan devir yeni yılın açılış bakiyelerini yanlış kurar; devir başlatılmadı, yedek de alınmadı. Yapılacaklar: (1) Aşağıdaki her nedenin yapılacaklarını sırayla uygulayın. (2) Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın. (3) Durduran neden kalmayınca devri yeniden onaylayın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","code":"on-denetim","ileti":{"kod":"on-denetim","seviye":"durdurur","baslik":"Ön Denetim Devri Durdurdu","neOldu"
+
+409 !== 200
+
+F3 kısa: PDF 200 34901 bayt, eksik ay: yok · ekranda 10/10 · Excel 200 10/10 · üç nokta 0 · satır 33/33
+F3 dar: PDF 200 36990 bayt, eksik ay: yok · ekranda 10/10 · Excel 200 10/10 · üç nokta 0 · satır 39/39
+F3 geniş: PDF 200 48793 bayt, eksik ay: Temmuz · ekranda 10/10 · Excel 200 10/10 · üç nokta 80 · satır 119/119
+F3 bitişik: PDF 200 60677 bayt, eksik ay: Temmuz · ekranda 10/10 · Excel 200 10/10 · üç nokta 160 · satır 199/199
+F3 uzun: PDF 200 422726 bayt, eksik ay: Temmuz · ekranda 10/10 · Excel 200 10/10 · üç nokta 160 · satır 200/5199
+CIKIS 0

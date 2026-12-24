@@ -1,0 +1,17 @@
+tohum 200 bitti (138 adım, kırık )
+tohum 201 bitti (140 adım, kırık )
+tohum 202 bitti (143 adım, kırık )
+tohum 203 bitti (141 adım, kırık )
+tohum 204 bitti (141 adım, kırık )
+tohum 205 bitti (134 adım, kırık )
+tohum 206 bitti (140 adım, kırık )
+tohum 207 bitti (138 adım, kırık )
+tohum 208 bitti (142 adım, kırık )
+tohum 209 bitti (146 adım, kırık )
+tohum 210 bitti (138 adım, kırık )
+tohum 211 bitti (140 adım, kırık )
+tohum 212 bitti (134 adım, kırık )
+tohum 213 bitti (136 adım, kırık )
+SINIFLAR {}
+İSTATİSTİK {"fatura:ok":345,"şüpheli:doubtful-before-debt":23,"çek:ok":56,"iade:return-before-original":6,"borç:ok":161,"bağlıTahsilat:ok":200,"iade:ok":191,"şüpheli:ok":121,"iade:return-exceeds":55,"kayıtDüzelt:ok":89,"şüpheli:doubtful-exceeds-balance":52,"kayıtSil:ok":56,"geriYükle:ok":41,"iadeİptal:ok":9,"iptal:ok":21,"tahsilat:ok":104,"şüpheliÇöz:doubtful-closed":10,"geriYükle:404":83,"çekcollect:ok":3,"taksitliFatura:ok":42,"iade:chronology":6,"iptal:invoice-cancelled":4,"iade:invoice-invalid":10,"şüpheli:amount-range":47,"çekbounce:ok":3,"bağlıTahsilat:409":46,"değersiz:doubtful-writeoff-exceeds":6,"değersiz:ok":18,"değersiz:doubtful-closed":23,"çekreturn:409":2,"çek:cheque-invoice":8,"şüpheliÇöz:ok":12,"tahsilat:ledger-integrity":3,"kayıtSil:ledger-integrity":6,"kayıtDüzelt:ledger-integrity":3,"iptal:invoice-has-returns":18,"kayıtDüzelt:doubtful-normal-exceeds":2,"şüpheliSil:ok":14,"bağlıTahsilat:ledger-integrity":2,"bağlıTahsilat:doubtful-normal-exceeds":17,"öneri denendi":8,"geriYükle:ledger-integrity":2,"tahsilat:doubtful-normal-exceeds":6,"iptal:ledger-integrity":2,"şüpheliÇöz:doubtful-missing":2,"değersiz:doubtful-missing":1,"şüpheliSil:doubtful-missing":2,"çek:ledger-integrity":3,"iade:doubtful-writeoff-balance":1,"şüpheliSil:doubtful-has-writeoffs":2,"iptal:doubtful-writeoff-balance":2,"kayıtSil:doubtful-writeoff-balance":1,"iadeİptal:ledger-integrity":1}
+CIKIS 0

@@ -1,0 +1,46 @@
+== 1 pencere açıkken gece yarısı
+  pencere: 05.03.2026 tarihiyle ters kayıt
+  gece yarısından sonra pencere: 05.03.2026 tarihiyle ters kayıt
+  yazılan: {"status":"cancelled","iptalGunu":"2026-03-06","tarih":"2026-02-10"} bildirim [
+  'Satış Faturası FIS2026000000001 iptal edildi; etkileri geri alındı.×',
+  'Satış Faturası FIS2026000000001 iptal edildi; etkileri geri alındı.',
+  '×'
+]
+== 2 başkası iptal etmiş
+  pencere sayısı 0 kartta İptal Edildi: true bildirim [
+  'Satış Faturası FIS2026000000001 iptal edildi; etkileri geri alındı.×',
+  'Satış Faturası FIS2026000000001 iptal edildi; etkileri geri alındı.',
+  '×'
+]
+== 3 başkası tarihi / tutarı düzenlemiş (canlı yenileme kapalı)
+  tıklamadan önce kart yenilendi mi: false
+  pencere 1 06.03.2026 tarihiyle ters kayıt karttaki tutar yeni mi: false bildirim [
+  'Satış Faturası FIS2026000000001 iptal edildi; etkileri geri alındı.×',
+  'Satış Faturası FIS2026000000001 iptal edildi; etkileri geri alındı.',
+  '×'
+]
+== 4 başkası silmiş
+SAYFA HATASI Fatura bulunamadı.
+  pencere 0 satır "yok" bildirim [] | kart: × OPERASYON Fatura ← Liste Satış Faturası FIS2026000000004 Vadesi GeçtiAyşe Kaya · 10.02.2026 09:04 · Hizmet Satışı Tahsil Edilecek₺1.200,00 Cari Kart
+== 5 bağlantı düşmüş
+  pencere 1 bildirim []
+== 6 çift tıklama
+  pencere sayısı 2
+  yazılan {"status":"cancelled","iptalGunu":"2026-03-06","tarih":"2026-02-10"} kalan pencere 1 bildirim [
+  'Satış Faturası FIS2026000000006 iptal edildi; etkileri geri alındı.×',
+  'Satış Faturası FIS2026000000006 iptal edildi; etkileri geri alındı.',
+  '×'
+]
+== 7 yavaş yanıt, bu arada kart yenilendi
+  istek 0 pencere 1 bildirim [] kart tutarı yeni: true
+== 8 başka carinin tahsilatı kartı yeniler mi (yavaş yanıt)
+  istek 0 pencere 1 bildirim []
+== 9 yalnız programda iptal (EDM taslağı)
+  düğme true
+  pencere 07.03.2026 tarihiyle ters kayıt
+  yazılan {"status":"cancelled","iptalGunu":"2026-03-07","tarih":"2026-02-10"} [
+  'Satış Faturası FIS2026000000009 yalnız programda iptal edildi; etkileri geri alındı.×',
+  'Satış Faturası FIS2026000000009 yalnız programda iptal edildi; etkileri geri alındı.',
+  '×'
+]
+CIKIS 0

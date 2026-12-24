@@ -1,0 +1,29 @@
+== A canlı yenileme AÇIK: başkası düzenledi, 2 sn sonra
+  kart kendiliğinden yenilendi: true
+  pencere 1 kart tutarı yeni: true
+== B canlı yenileme AÇIK: başkası sildi, 2 sn sonra
+  ekran × OPERASYON Fatura ← Liste Satış Faturası FIS2026000000002 Vadesi GeçtiAyşe Kaya · 10.02.2026 09:02 · Hizmet Satışı Tahsil Edilecek₺1.200,00 Cari KartıAyşe Kaya düğme true []
+  tıklayınca: pencere 1 bildirim [ 'Fatura bulunamadı.Kopyala×', 'Fatura bulunamadı.', 'Kopyala', '×' ]
+== C bağlantı koptu
+  pencere 1 bildirim []
+== D sunucu 500 / oturum
+  pencere 1 bildirim []
+== E çift tıklama
+  pencere sayısı 0
+  HATA TimeoutError: page.click: Timeout 12000ms exceeded.
+Call log:
+[2m  - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) button[type="submit"]')[22m
+
+== F yavaş yanıt; bu arada belge değişti
+  istek 1 pencere 1 bildirim [] kart yeni: false
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+route.continue: Route is already handled!
+    at /root/destek-ortam/dk-son-3/f2b.mjs:30:237 {
+  name: 'Error'
+}
+
+Node.js v22.23.5
+CIKIS 1

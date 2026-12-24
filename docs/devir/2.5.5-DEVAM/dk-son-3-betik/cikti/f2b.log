@@ -1,0 +1,36 @@
+== A canlı yenileme AÇIK: başkası düzenledi, 2 sn sonra
+  kart kendiliğinden yenilendi: true
+  pencere 1 kart tutarı yeni: true
+== B canlı yenileme AÇIK: başkası sildi, 2 sn sonra
+  ekran × OPERASYON Fatura ← Liste Satış Faturası FIS2026000000002 Vadesi GeçtiAyşe Kaya · 10.02.2026 09:02 · Hizmet Satışı Tahsil Edilecek₺1.200,00 Cari KartıAyşe Kaya düğme true []
+SAYFA HATASI Fatura bulunamadı.
+  tıklayınca: pencere 0 bildirim [ 'Fatura bulunamadı.Kopyala×', 'Fatura bulunamadı.', 'Kopyala', '×' ]
+== C bağlantı koptu
+SAYFA HATASI Sunucuya ulaşılamadı. Ağ bağlantısını kontrol edin.
+  pencere 0 bildirim []
+== D sunucu 500 / oturum
+SAYFA HATASI Sunucu meşgul
+  pencere 0 bildirim []
+== E çift tıklama
+  pencere sayısı 2
+  yazılan {"status":"cancelled","iptalGunu":"2026-03-06","tarih":"2026-02-10"} kalan pencere 1 [
+  'Satış Faturası FIS2026000000005 iptal edildi; etkileri geri alındı.×',
+  'Satış Faturası FIS2026000000005 iptal edildi; etkileri geri alındı.',
+  '×'
+]
+  ikinci pencerede İptal Et:  [
+  'Bu fatura zaten iptal edilmiş.×',
+  'Bu fatura zaten iptal edilmiş.',
+  '×'
+]
+== F yavaş yanıt; bu arada belge değişti
+  istek 2 pencere 1 bildirim [] kart yeni: true
+== G yavaş yanıt; bu arada BAŞKA carinin tahsilatı
+  istek 2 pencere 1 bildirim []
+== H pencere açık, ay dönüyor (31.03 23:58 → 01.04)
+  pencere 31.03.2026 tarihiyle ters kayıt yazılan {"status":"cancelled","iptalGunu":"2026-04-01","tarih":"2026-02-10"} [
+  'Satış Faturası FIS2026000000008 iptal edildi; etkileri geri alındı.×',
+  'Satış Faturası FIS2026000000008 iptal edildi; etkileri geri alındı.',
+  '×'
+]
+CIKIS 0

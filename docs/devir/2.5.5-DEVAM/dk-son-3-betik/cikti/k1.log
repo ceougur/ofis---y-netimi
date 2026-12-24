@@ -1,0 +1,68 @@
+  taksit yaz {"amount":"150"} 200 
+  taksit yaz {"note":"taksit notu"} 200 
+  taksit yaz {"expectedDate":"2027-03-15","expectedOn":"2027-03-15","promisedOn":"2027-03-15"} 200 
+  taksit yaz {"dueDate":"2027-02-25"} 200 
+  taksit yaz {"dueDate":"2027-02-10"} 200 
+  kart sil 409 Bu taksit kartı devir açılış satırıdır; silinemez. Devir açılış satırları yıl sonu devrinin arşivdeki kayıtlardan hesapladığı bakiyelerdir; elle değiştirilirse yeni yılın açılışı arşivle tutmaz. Yapılacaklar: (1) Açılış tutarı yanlışsa eski yılın kaydını düzeltmek için yönetici Yıl Sonu Devri'nden D
+  kart carisi 409 Bu taksit kartının carisi devir açılış satırıdır; değiştirilemez. Devir açılış satırları yıl sonu devrinin arşivdeki kayıtlardan hesapladığı bakiyelerdir; elle değiştirilirse yeni yılın açılışı arşivle tutmaz. Yapılacaklar: (1) Açılış tutarı yanlışsa eski yılın kaydını düzeltmek için yönetici Yıl So
+  tahsilat 200
+ÖNCE  degismedi Cari degismedi · ref 1 · active · toplam 400 · taksitler 2027-01-10:100/100 2027-02-10:300/300 · bakiye 600
+ÖNCE  siraNo Cari siraNo · ref R-1 · active · toplam 400 · taksitler 2027-01-10:100/100 2027-02-10:300/300 · bakiye 600
+ÖNCE  ad Yeni Ad · ref 3 · active · toplam 400 · taksitler 2027-01-10:100/100 2027-02-10:300/300 · bakiye 600
+ÖNCE  tel Cari tel · ref 4 · active · toplam 400 · taksitler 2027-01-10:100/100 2027-02-10:300/300 · bakiye 600
+ÖNCE  kapali Cari kapali · ref 5 · closed · toplam 400 · taksitler 2027-01-09:100/100 2027-01-09:300/300 · bakiye 600
+ÖNCE  kapaliAd Kapalı Yeni Ad · ref K-9 · closed · toplam 400 · taksitler 2027-01-10:100/100 2027-01-10:300/300 · bakiye 600
+ÖNCE  acKapa Cari acKapa · ref 7 · active · toplam 400 · taksitler 2027-01-10:100/100 2027-02-10:300/300 · bakiye 600
+ÖNCE  vade Cari vade · ref 8 · active · toplam 400 · taksitler 2027-01-10:100/100 2027-02-25:300/300 · bakiye 600
+ÖNCE  vadeKapali Cari vadeKapali · ref 9 · closed · toplam 400 · taksitler 2027-01-10:100/100 2027-01-10:300/300 · bakiye 600
+ÖNCE  tutar Cari tutar · ref 10 · active · toplam 400 · taksitler 2027-01-10:100/100 2027-02-10:150/150 · bakiye 600
+ÖNCE  taksitNotu Cari taksitNotu · ref 11 · active · toplam 400 · taksitler 2027-01-10:100/100 2027-02-10:300/300 · bakiye 600
+ÖNCE  beklenen Cari beklenen · ref 12 · active · toplam 400 · taksitler 2027-01-10:100/100 2027-02-10:300/300 · bakiye 600
+ÖNCE  vadeGeri Cari vadeGeri · ref 13 · active · toplam 400 · taksitler 2027-01-10:100/100 2027-02-10:300/300 · bakiye 600
+ÖNCE  silindi Cari silindi · ref 14 · active · toplam 400 · taksitler 2027-01-10:100/100 2027-02-10:300/300 · bakiye 600
+ÖNCE  carisi Cari carisi · ref 15 · active · toplam 400 · taksitler 2027-01-10:100/100 2027-02-10:300/300 · bakiye 600
+ÖNCE  tahsilat Cari tahsilat · ref 16 · active · toplam 400 · taksitler 2027-01-10:100/50 2027-02-10:300/300 · bakiye 550
+YENİLE 1 done ""
+{
+ "kod": "yenile:kart-yeni-yilda-kaldi",
+ "seviye": "uyarir",
+ "baslik": "Taksit Kartı Yeni Yıldaki Hâliyle Kaldı",
+ "neOldu": "“Cari vadeKapali” (Cari vadeKapali), “Cari taksitNotu” (Cari taksitNotu), “Cari vade” (Cari vade): taksitlerini yeni yılda değiştirdiğiniz için Devri Yenile karta dokunmadı; “Cari kapali” (Cari kapali), “Kapalı Yeni Ad” (Cari kapaliAd): kartı yeni yılda kapattığınız için Devri Yenile karta dokunmadı; ayrıca 1 kart daha.",
+ "neden": "Kartın faturasına yazılan iade yeni yılda iptal edilmiş; kart iadeden önceki tutarına dönseydi sizin verdiğiniz taksitler silinirdi.",
+ "neYapmali": [
+  "Kartı açıp toplamını faturanın tutarıyla karşılaştırın; eksikse taksit ekleyin.",
+  "Kapattığınız kart öyle kalacaksa bir şey yapmayın; borç cari hesabında durur."
+ ],
+ "nereye": {
+  "ekran": "Taksitler",
+  "hedef": "plans"
+ },
+ "git": {
+  "ekran": "Taksitler",
+  "hedef": "plans"
+ },
+ "metin": "“Cari vadeKapali” (Cari vadeKapali), “Cari taksitNotu” (Cari taksitNotu), “Cari vade” (Cari vade): taksitlerini yeni yılda değiştirdiğiniz için Devri Yenile karta dokunmadı; “Cari kapali” (Cari kapali), “Kapalı Yeni Ad” (Cari kapaliAd): kartı yeni yılda kapattığınız için Devri Yenile karta dokunmadı; ayrıca 1 kart daha. Kartın faturasına yazılan iade yeni yılda iptal edilmiş; kart iadeden önceki tutarına dönseydi sizin verdiğiniz taksitler silinirdi. Yapılacaklar: (1) Kartı açıp toplamını faturanın tutarıyla karşılaştırın; eksikse taksit ekleyin. (2) Kapattığınız kart öyle kalacaksa bir şey yapmayın; borç cari hesabında durur. Gidilecek yer: Taksitler. Yenileme tamamlandı; carinin bakiyesi doğru.",
+ "guvence": "Yenileme tamamlandı; carinin bakiyesi doğru."
+}
+SONRA degismedi Cari degismedi · ref 1 · active · toplam 600 · taksitler 2027-01-10:300/300 2027-02-10:300/300 · bakiye 600
+SONRA siraNo Cari siraNo · ref R-1 · active · toplam 600 · taksitler 2027-01-10:300/300 2027-02-10:300/300 · bakiye 600
+SONRA ad Yeni Ad · ref 3 · active · toplam 600 · taksitler 2027-01-10:300/300 2027-02-10:300/300 · bakiye 600
+SONRA tel Cari tel · ref 4 · active · toplam 600 · taksitler 2027-01-10:300/300 2027-02-10:300/300 · bakiye 600
+SONRA kapali Cari kapali · ref 5 · closed · toplam 400 · taksitler 2027-01-09:100/100 2027-01-09:300/300 · bakiye 600
+SONRA kapaliAd Kapalı Yeni Ad · ref K-9 · closed · toplam 400 · taksitler 2027-01-10:100/100 2027-01-10:300/300 · bakiye 600
+SONRA acKapa Cari acKapa · ref 7 · active · toplam 600 · taksitler 2027-01-10:300/300 2027-02-10:300/300 · bakiye 600
+SONRA vade Cari vade · ref 8 · active · toplam 400 · taksitler 2027-01-10:100/100 2027-02-25:300/300 · bakiye 600
+SONRA vadeKapali Cari vadeKapali · ref 9 · closed · toplam 400 · taksitler 2027-01-10:100/100 2027-01-10:300/300 · bakiye 600
+SONRA tutar Cari tutar · ref 10 · active · toplam 400 · taksitler 2027-01-10:100/100 2027-02-10:150/150 · bakiye 600
+SONRA taksitNotu Cari taksitNotu · ref 11 · active · toplam 400 · taksitler 2027-01-10:100/100 2027-02-10:300/300 · bakiye 600
+SONRA beklenen Cari beklenen · ref 12 · active · toplam 600 · taksitler 2027-01-10:300/300 2027-02-10:300/300 · bakiye 600
+SONRA vadeGeri Cari vadeGeri · ref 13 · active · toplam 600 · taksitler 2027-01-10:300/300 2027-02-10:300/300 · bakiye 600
+SONRA silindi Cari silindi · ref 14 · active · toplam 600 · taksitler 2027-01-10:300/300 2027-02-10:300/300 · bakiye 600
+SONRA carisi Cari carisi · ref 15 · active · toplam 600 · taksitler 2027-01-10:300/300 2027-02-10:300/300 · bakiye 600
+SONRA tahsilat Cari tahsilat · ref 16 · active · toplam 600 · taksitler 2027-01-10:300/250 2027-02-10:300/300 · bakiye 550
+TAKSİT EKLE vade 200 
+  → Cari vade · ref 8 · active · toplam 400 · taksitler 2027-01-10:100/100 2027-02-25:300/300 2027-03-10:200/0 · bakiye 600
+TAKSİT EKLE tutar 200 
+  → Cari tutar · ref 10 · active · toplam 400 · taksitler 2027-01-10:100/100 2027-02-10:150/150 2027-03-10:250/150 · bakiye 600
+Mutabakat yeşil
+CIKIS 0

@@ -1,0 +1,18 @@
+done [
+  'yenile:kart-yeni-yilda-kaldi Kartı açıp toplamını faturanın tutarıyla karşılaştırın; eksikse taksit ekleyin.'
+]
+başta kart toplam 400 kalan 400 · 2027-01-10:100 kalan 100 | 2027-02-25:300 kalan 300 · cari 600 · kartlar Cari A/400
+B: kartın Toplam Borç'unu 600 yap 409 Bu taksit kartının tutarı ve Kayıt Tarihi devir açılış satırıdır; değiştirilemez. Devir açılış satırları yıl sonu devrinin arşivdeki kayıtlardan hesapladığı bakiyelerdir; elle değiştirilirse yeni yılın açılışı arşivle tutmaz. Yapılacaklar: (1) Açılış tutarı yanlışsa eski yılın kaydını düzeltmek için yönetici Yıl Sonu Devri'nden  
+   → kart toplam 400 kalan 400 · 2027-01-10:100 kalan 100 | 2027-02-25:300 kalan 300 · cari 600 · kartlar Cari B/400
+B: Otomatik Dağıt 600 409 Bu kart carinin açıldığı günkü borcunu taksitlendirir; tutarı büyütülemez (küçültülebilir). Sonradan doğan borç için cari kartında + Taksit Planı → Carinin Mevcut Borcu ile yeni kart açın. 
+   → kart toplam 400 kalan 400 · 2027-01-10:100 kalan 100 | 2027-02-25:300 kalan 300 · cari 600 · kartlar Cari B/400
+C: Mevcut Borcu Taksitlendir 200 200  
+   → kart toplam 400 kalan 400 · 2027-01-10:100 kalan 100 | 2027-02-25:300 kalan 300 · cari 600 · kartlar Cari C/400,Eksik/200
+D: taksit ekle 200 200  
+   → kart toplam 400 kalan 400 · 2027-01-10:100 kalan 100 | 2027-02-25:300 kalan 300 | 2027-03-10:200 kalan 0 · cari 600 · kartlar Cari D/400
+D: eklenen taksite 200 tahsilat 200  
+   → kart toplam 400 kalan 200 · 2027-01-10:100 kalan 0 | 2027-02-25:300 kalan 200 | 2027-03-10:200 kalan 0 · cari 400 · kartlar Cari D/400
+adres http://127.0.0.1:38473/?company=sirket-a597cb7b-14e3-4aba-85d6-0e907661acb3
+düğmeler :× | :Devam Eden | :Geciken | :Biten | :Kapalı | :Tümü | new:+ Yeni Kart | bulk:+ Toplu Taksitlendir | import:Excel / Sheets’ten Yükle | imports:Son Aktarımlar | groups:Gruplar | pick:Cari Seç | :Yazdır | :Kapat
+Mutabakat yeşil
+CIKIS 0

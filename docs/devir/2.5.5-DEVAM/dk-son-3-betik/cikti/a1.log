@@ -1,0 +1,24 @@
+tohum 100 bitti (144 adım)
+FARK DURUM
+  t101 #97 2026-12-26 kilit= cari4 {"ad":"kayıtDüzelt","j":2,"tt":700,"g":"2026-12-02","bag":null} E=200/ Y=200/
+  cari4
+  E {"bakiye":80000,"kuyruk":50000,"kayit":"released:45000:0|open:50000:50000","f":"issued:0|issued:0|issued:75000|issued:5000","h120":30000,"h128":50000}
+  Y {"bakiye":80000,"kuyruk":50000,"kayit":"released:45000:0|open:50000:50000","f":"issued:0|issued:0|issued:70000|issued:10000","h120":30000,"h128":50000}
+tohum 101 bitti (142 adım)
+tohum 102 bitti (147 adım)
+tohum 103 bitti (144 adım)
+tohum 104 bitti (144 adım)
+tohum 105 bitti (143 adım)
+tohum 106 bitti (147 adım)
+tohum 107 bitti (142 adım)
+tohum 108 bitti (148 adım)
+tohum 109 bitti (146 adım)
+tohum 110 bitti (142 adım)
+tohum 111 bitti (148 adım)
+tohum 112 bitti (144 adım)
+tohum 113 bitti (143 adım)
+tohum 114 bitti (146 adım)
+tohum 115 bitti (147 adım)
+SINIFLAR {"DURUM":1}
+İSTATİSTİK {"fatura:ok":373,"şüpheli:doubtful-before-debt":30,"bağlıTahsilat:ok":269,"faturaDüzenle:ok":29,"iade:ok":210,"taksitliFatura:ok":43,"faturaDüzenle:invoice-locked":19,"şüpheli:ok":115,"çek:ok":56,"değersiz:doubtful-writeoff-exceeds":15,"borç:ok":163,"geriYükle:404":105,"iade:return-exceeds":82,"bağlıTahsilat:409":43,"iptal:ok":36,"kayıtDüzelt:ok":103,"kayıtSil:ok":75,"şüpheli:amount-range":58,"tahsilat:ok":128,"geriYükle:ok":50,"şüpheli:doubtful-exceeds-balance":75,"iptal:invoice-has-returns":18,"değersiz:ok":6,"şüpheliSil:ok":7,"çekreturn:409":3,"tahsilat:doubtful-normal-exceeds":9,"şüpheliÇöz:ok":18,"iadeİptal:ok":14,"iade:chronology":6,"çekcollect:ok":1,"iade:invoice-invalid":17,"değersiz:doubtful-closed":23,"bağlıTahsilat:doubtful-normal-exceeds":29,"öneri denendi":16,"iptal:ledger-integrity":7,"faturaDüzenle:invoice-not-issued":7,"şüpheliÇöz:doubtful-closed":17,"değersiz:date-before-record":5,"çek:ledger-integrity":6,"kayıtSil:ledger-integrity":4,"kayıtDüzelt:409":1,"iade:return-before-original":7,"çek:cheque-invoice":6,"kayıtDüzelt:ledger-integrity":1,"iadeİptal:ledger-integrity":1,"geriYükle:ledger-integrity":2,"kayıtDüzelt:doubtful-normal-exceeds":3,"iptal:invoice-cancelled":3,"faturaDüzenle:ledger-integrity":1,"tahsilat:ledger-integrity":1,"bağlıTahsilat:ledger-integrity":1}
+CIKIS 0
