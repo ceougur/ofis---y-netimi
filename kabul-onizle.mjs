@@ -24,8 +24,10 @@ const istekler = []; bos.on("request", r => { if (!r.url().startsWith("data:")) 
 let kutu = 0; bos.on("dialog", d => { kutu += 1; d.dismiss(); });
 await bos.evaluate(() => { window.HOF = {}; });
 if (VAR) await bos.addScriptTag({ path: cizici });
+// TAKLIT=1: çizicinin yerine ikinci bağımsız işleyici (SaxonJS) konur. Amaç betiğin dişi: doğru çizimde O1–O6 yeşil olmalı ve iki işleyici aynı sayfayı vermeli (O7, O8 taklitte anlamsız).
+if (process.env.TAKLIT === "1") { const { renderView } = await imp("tools/ebelge/dogrula.mjs"); await bos.exposeFunction("__taklit", (x, y) => renderView(x, y)); await bos.evaluate(() => { window.HOF.xslt = { render: (x, y) => window.__taklit(x, y) }; }); }
 /** Çizicinin yanıtı: { html } ya da { hata }; çizici yoksa hata. */
-const ciz = (xml, xslt) => bos.evaluate(([x, s]) => { const once = document.querySelectorAll("*").length, t = performance.now(); try { const html = window.HOF.xslt.render(x, s); return { html, ms: Math.round(performance.now() - t), sizan: document.querySelectorAll("*").length - once }; } catch (e) { return { hata: String(e?.message || e) }; } }, [xml, xslt]);
+const ciz = (xml, xslt) => bos.evaluate(async ([x, s]) => { const once = document.querySelectorAll("*").length, t = performance.now(); try { const html = await window.HOF.xslt.render(x, s); return { html, ms: Math.round(performance.now() - t), sizan: document.querySelectorAll("*").length - once }; } catch (e) { return { hata: String(e?.message || e) }; } }, [xml, xslt]);
 /** İki çizimin öğe ağacı (ad, sınıf, src, alt, style + metin) aynı HTML ayrıştırıcısıyla; boşluk dizisi tek boşluk, &#160; korunur, <meta> sayılmaz. Dönüş: "aynı" ya da ilk fark. */
 const karsilastir = (a, b) => bos.evaluate(([x, y]) => {
   const dok = h => { const L = []; const git = n => { for (const c of n.childNodes) { if (c.nodeType === 3) { const t = c.nodeValue.replace(/[ \t\r\n]+/g, " ").replace(/^ | $/g, ""); if (t) L.push(`"${t}"`); } else if (c.nodeType === 1 && c.localName !== "meta") { L.push(`<${c.localName}${["class", "src", "alt", "style", "type"].map(k => (c.hasAttribute(k) ? ` ${k}=${c.getAttribute(k)}` : "")).join("")}>`); git(c); L.push(`</${c.localName}>`); } } }; git(new DOMParser().parseFromString(h, "text/html").documentElement); return L; };
