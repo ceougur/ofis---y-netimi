@@ -257,6 +257,7 @@ describe("2.5.5 Büyük Defter — yazarak (aynı ad, aynı gün, sil / geri yü
     const plan = await must("kart", api.post("/api/workspace/plans", { name: "Taksitli", accountId: side.ids.deniz, total: "900", mode: "auto", count: 3, firstDue: "2027-01-15", registeredOn: "2026-11-05" }));
     await must("taksit tahsilatı", api.post(`/api/workspace/plans/${plan.id}/entries`, { kind: "in", amount: "300", date: "2026-11-06", method: "cash" }));
     const carisiz = await must("carisiz kart", api.post("/api/workspace/plans", { name: "Carisiz Kart", total: "450", mode: "auto", count: 1, firstDue: "2027-01-15", registeredOn: "2026-11-05" }));
+    side.db.prepare("UPDATE plans SET account_id = '' WHERE id = ?").run(carisiz.id); // eski sürümün carisiz kartı (bugün her yeni kart cari açar)
     await borcYaz(side.ids.deniz, 111, "2026-11-07", "Kaynak Borcu");
     const cek = await must("çek", api.post("/api/workspace/cheques", { instrument: "cheque", direction: "in", serialNo: "C-1", bank: "Test Bankası", accountId: side.ids.deniz, amount: "222", issueDate: "2026-11-08", dueDate: "2026-11-20" }));
     await must("çek tahsili", api.post(`/api/workspace/cheques/${cek.id}/actions`, { action: "collect", date: "2026-11-21", method: "cash" }));
@@ -309,8 +310,6 @@ describe("2.5.5 Büyük Defter — yazarak (aynı ad, aynı gün, sil / geri yü
       const kac = sorgular.filter(sql => new RegExp(`FROM ${tablo}\\b`).test(sql)).length;
       assert.ok(kac <= 2, `${tablo}: ${kac} sorgu`);
     }
-    const silinen = await api.del(`/api/workspace/plans/${carisiz.id}`);
-    assert.equal(silinen.status, 200);
   });
 
   it("B18: silinen Borç Yaz satırı kalkar, Silinenler'den gelince bakiye ilk hâli; geri yüklenen kesilmiş fatura Etkisiz döner, satır gelmez", async () => {
@@ -355,6 +354,17 @@ describe("2.5.5 Büyük Defter — yazarak (aynı ad, aynı gün, sil / geri yü
     await borcYaz(side.ids.deniz, 500, "2027-01-15");
     assert.equal((await defter(api, "120", { from: "2026-01-01", to: "2026-12-31" })).son, once, "bitiş süzülmezse 500 fazla");
     assert.equal((await defter(api, "120", { from: "", to: "", preset: "all" })).son, once + 500);
+  });
+
+  it("cari süzgeci, donmuş defterde carisiz (plan:) yazılmış ve sonradan cariye bağlanmış kartı da kapsar; başkasının kartını kapsamaz", async () => {
+    await lockAndWait(api.client, "2026-12-31");
+    const kart = side.store.get("SELECT id FROM plans WHERE name = 'Carisiz Kart'").id;
+    assert.equal(side.store.get("SELECT COUNT(*) AS n FROM ledger_snapshots WHERE party = ?", `plan:${kart}`).n, 1, "ön koşul: donmuş satır plan: kimlikli");
+    side.db.prepare("UPDATE plans SET account_id = ? WHERE id = ?").run(side.ids.cinar, kart);
+    assert.deepEqual(ozetle(await defter(api, "127", { account: side.ids.cinar })), { devreden: 0, borc: 450, alacak: 0, son: 450 }, "yalnız party = cari alınırsa satır yok");
+    assert.deepEqual(ozetle(await defter(api, "127", { account: side.ids.cinar, from: "2027-01-01", to: "2027-01-15" })), { devreden: 450, borc: 0, alacak: 0, son: 450 });
+    const baska = await must("başka cari", api.get(raporUrl("buyuk-defter", { ...YIL, glAccount: "127", account: side.ids.deniz })));
+    assert.deepEqual(baska.rows, []);
   });
 });
 
