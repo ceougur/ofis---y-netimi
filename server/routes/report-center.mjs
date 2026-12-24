@@ -3475,10 +3475,11 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
     ok(res, {
       // emptyHint (2.3.0 İz 5.2): boş sonuçta raporun kendi ipucu ve bağı (ör. POS Ödeme Takvimi → Banka → Hareketler).
       // presets (2.4.3 C15): "future" → ekranın dönem düğmeleri ileriye dönük (Önümüzdeki 7/30/90 Gün, Bu Ay, Tüm Beklenenler).
+      // cariHesaplari (2.5.5): cari süzgeci yalnız bu ana hesaplarda geçerli (Büyük Defter); öbür hesapta ekran cari kutusunu çizmez.
       // actions (2.4.3 MM3): raporun yanındaki iş düğmeleri (ör. KDV Özeti → KDV Mahsup Fişi Oluştur) — yalnız yetkisi olana.
-      reports: list.map(({ id, group, title, description, params, preset, presets, agir, accountRequired, emptyHint, actions }) => {
+      reports: list.map(({ id, group, title, description, params, preset, presets, agir, cariHesaplari, accountRequired, emptyHint, actions }) => {
         const own = (actions || []).filter(item => canUser(user, item.permission)).map(({ id: key, label }) => ({ id: key, label }));
-        return { id, group, title, description, params, preset: preset || "", ...(presets ? { presets } : {}), ...(agir ? { agir: true } : {}), accountRequired: accountRequired === true, ...(emptyHint ? { emptyHint } : {}), ...(own.length ? { actions: own } : {}) };
+        return { id, group, title, description, params, preset: preset || "", ...(presets ? { presets } : {}), ...(agir ? { agir: true } : {}), ...(cariHesaplari ? { cariHesaplari } : {}), accountRequired: accountRequired === true, ...(emptyHint ? { emptyHint } : {}), ...(own.length ? { actions: own } : {}) };
       }),
       ...(choices ? { choices } : {}),
       // 2.5.2 Mİ-2 (d): Grup / Alt Grup süzgecinin seçenekleri (cari grupları; Cari ekranıyla aynı sıra) — yalnız süzgeci olan rapor listedeyse.

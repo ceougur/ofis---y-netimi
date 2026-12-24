@@ -8779,6 +8779,12 @@ button.hof-source-card:focus-visible {
   color: var(--do-muted);
   font: 700 10.5px var(--do-font);
 }
+/* Uzun seçenek adı (hesap, banka, cari) kutuyu bölmeden taşırmaz. */
+.hof-rc-param,
+.hof-rc-param select {
+  min-width: 0;
+  max-width: 100%;
+}
 .hof-rc-range {
   display: flex;
   flex-wrap: wrap;
@@ -8896,6 +8902,24 @@ button.hof-source-card:focus-visible {
   width: 1%;
   text-align: right;
   white-space: nowrap;
+}
+/* Büyük Defter: Tarih, Hesap ve Yön metni kadar; uzun açıklama ve cari adı sarılır — Kayda Git sütunu 1366 px'te de görünür. */
+.hof-rc-table.is-defter th:nth-child(4),
+.hof-rc-table.is-defter td:nth-child(4),
+.hof-rc-table.is-defter th:nth-child(9),
+.hof-rc-table.is-defter td:nth-child(9) {
+  width: 1%;
+  min-width: 0;
+  white-space: nowrap;
+}
+/* Alt satırın etiketi ("Dönem Sonu Bakiyesi") Tarih sütununu genişletmez, yanındaki boş hücrelere uzar. */
+.hof-rc-table.is-defter tfoot td:first-child {
+  max-width: 0;
+  overflow: visible;
+}
+.hof-rc-table.is-defter td:nth-child(3),
+.hof-rc-table.is-defter td:nth-child(5) {
+  overflow-wrap: anywhere;
 }
 .hof-rc-uyari {
   margin: 0;
@@ -9028,19 +9052,24 @@ button.hof-source-card:focus-visible {
   font-weight: 600;
 }
 /* 2.5.1 M1 küçük tur (KDV Özeti; baş mimarın ekran yürüyüşü): tablo altı çok satırlı (TOPLAM Satış / Alış … + Önceki Dönemden Devreden, Ödenecek, Sonraki Döneme
-   Devreden). Satırlar tek tek "bottom: 0"a yapışınca üst üste biniyordu: tfoot bir bütün olarak altta sabit; kutunun yarısından yüksekse (dar pencere) sabitlenmez. */
+   Devreden). Satırlar tek tek "bottom: 0"a yapışınca üst üste biniyordu: tfoot bir bütün olarak altta sabit; kutunun yarısından yüksekse (dar pencere) sabitlenmez.
+   2.5.5: birden çok TOPLAM satırı olan öbür raporlar da (is-toplamli: Stok Hareketleri, Çek / Senet Hareketleri …). */
+.hof-rc-table.is-toplamli tfoot,
 .hof-rc-table.is-kdv tfoot {
   position: sticky;
   bottom: 0;
   z-index: 1;
 }
+.hof-rc-table.is-toplamli tfoot td,
 .hof-rc-table.is-kdv tfoot td {
   position: static;
   border-top: 1px solid #cfe0d6;
 }
+.hof-rc-table.is-toplamli tfoot tr:first-child td,
 .hof-rc-table.is-kdv tfoot tr:first-child td {
   border-top: 2px solid var(--do-ink);
 }
+.hof-rc-table.is-toplamli.is-foot-free tfoot,
 .hof-rc-table.is-kdv.is-foot-free tfoot {
   position: static;
 }

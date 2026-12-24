@@ -329,11 +329,13 @@
     if (!needsAccount(report)) run();
   }
   // v2.0.16 (müşteri): yalnız Cari Ekstre cari ister; fatura ve öbür raporlarda cari isteğe bağlı süzgeçtir ("Tüm Cariler").
+  /** Raporun cari süzgeci seçili hesapta geçerli mi (Büyük Defter: yalnız cari hesapları; liste sunucunun rapor tanımından). */
+  const accountApplies = report => !report.cariHesaplari || report.cariHesaplari.includes(String(center.params.glAccount || "").split(".")[0]);
   const needsAccount = report => report.accountRequired === true && !center.account;
   const queryString = () =>
     new URLSearchParams(
       Object.fromEntries(
-        Object.entries({ ...center.params, account: center.account?.id || "" })
+        Object.entries({ ...center.params, account: accountApplies(current()) ? center.account?.id || "" : "" })
           // Dönem düğmeleri açık tarih gönderir; yalnız "Tüm Zamanlar" ayrıca preset=all gider: vade raporları (POS Ödeme Takvimi, Çek /
           // Senet Portföyü, Taksit Vade Listesi) onunla sınırsızdır (sunucu dueRangeOf; ileri valör/vade bugünle kesilmez). Öbür raporlarda
           // açık tarih önceliklidir, sonuç değişmez.
@@ -343,7 +345,7 @@
   function paramsHtml(report) {
     const p = center.params;
     const parts = [];
-    if (report.params.includes("account")) parts.push('<div class="hof-rc-param hof-rc-account" data-account-slot></div>');
+    if (report.params.includes("account") && accountApplies(report)) parts.push('<div class="hof-rc-param hof-rc-account" data-account-slot></div>');
     if (report.params.includes("range")) {
       parts.push(`<div class="hof-rc-param hof-rc-range"><div class="hof-rep-presets">${presetsOf(report).map(([id, label]) => `<button type="button" class="hof-rep-chip ${p.preset === id ? "is-on" : ""}" data-preset="${id}">${esc(label)}</button>`).join("")}</div>
         ${isAsOf(report) ? "" : `<label class="hof-rep-date"><span>Başlangıç</span><input type="date" data-param="from" value="${esc(p.preset === "all" ? "" : p.from || "")}"></label>
@@ -399,7 +401,7 @@
     box.style.maxHeight = room >= 160 ? `${Math.floor(room)}px` : "";
     // 2.5.1 M1 küçük tur (KDV Özeti; baş mimarın ekran yürüyüşü): çok satırlı tablo altı bir bütün olarak altta sabit (satırlar üst üste binmez). Kutuda başlık ve en az iki
     // belge satırına yer kalmıyorsa (çok alçak pencere) sabitlenmez — tablonun sonunda durur, belge satırlarını örtmez.
-    if (box.classList.contains("is-kdv")) {
+    if (box.matches(".is-kdv, .is-toplamli")) {
       const foot = box.querySelector("tfoot");
       box.classList.toggle("is-foot-free", Boolean(foot) && foot.offsetHeight > box.clientHeight - 96);
     }
@@ -496,6 +498,8 @@
     // 2.5.5 (mali tablolar, Büyük Defter): satır türleri, satırın kaynağı (rowLinks), kırmızı uyarı ve dipnotlar — yalnız veren raporda.
     const statement = Boolean(preview?.rowMarks?.some(mark => STATEMENT_MARKS.has(mark)));
     const dense = Boolean(preview?.rowMarks) && !statement;
+    // Birden çok TOPLAM satırı bir bütün olarak altta durur (tek tek yapışınca üst üste biner); KDV Özeti'nin ve mali tabloların kendi biçimi var.
+    const footBlock = totals.length > 1 && !kdv && !statement;
     const kalemAt = statement ? preview.headers.indexOf("Kalem") : -1;
     const links = Array.isArray(preview?.rowLinks) ? preview.rowLinks : null;
     const linkCell = rowIndex => (links ? `<td class="hof-rc-link">${links[rowIndex] ? `<button type="button" class="hof-mini hof-mini-text" data-rc-link="${rowIndex}">${links[rowIndex].tur === LEDGER_REPORT ? "Büyük Defter" : "Kayda Git"}</button>` : ""}</td>` : "");
@@ -503,7 +507,7 @@
     const footnotes = preview?.dipnotlar?.length ? `<section class="hof-rc-dipnot"><h4>Dipnotlar</h4><ul>${preview.dipnotlar.map(text => `<li>${esc(text)}</li>`).join("")}</ul></section>` : "";
     const table = preview
       ? `<div class="hof-rc-summary">${(preview.summary || []).filter(item => !noteCard(item)).map(item => card(item, false)).join("")}</div>${warning}${notes.length ? `<div class="hof-rc-summary is-kdv-notes">${notes.join("")}</div>` : ""}
-        <div class="hof-rep-table hof-rc-table${kdv ? " is-kdv" : ""}${statement ? " is-mali" : ""}"><table class="hof-table${dense ? " is-dense" : ""}${dense && preview.headers.length >= 16 ? " is-wide" : ""}"><thead><tr>${preview.headers.map((header, index) => `<th class="${isNum(index) ? "num" : ""}">${esc(header)}</th>`).join("")}${links ? '<th class="hof-rc-link" aria-label="Kaynak"></th>' : ""}</tr></thead><tbody>${
+        <div class="hof-rep-table hof-rc-table${kdv ? " is-kdv" : ""}${statement ? " is-mali" : ""}${footBlock ? " is-toplamli" : ""}${report.id === LEDGER_REPORT ? " is-defter" : ""}"><table class="hof-table${dense ? " is-dense" : ""}${dense && preview.headers.length >= 16 ? " is-wide" : ""}"><thead><tr>${preview.headers.map((header, index) => `<th class="${isNum(index) ? "num" : ""}">${esc(header)}</th>`).join("")}${links ? '<th class="hof-rc-link" aria-label="Kaynak"></th>' : ""}</tr></thead><tbody>${
           preview.rows.length
             ? preview.rows.map((row, rowIndex) => `<tr${preview.rowMarks?.[rowIndex] ? ` class="is-${esc(preview.rowMarks[rowIndex])}"` : ""}>${row.map((cell, index) => `<td class="${cellClass(preview, index)}${index === indentAt ? " is-indent" : ""}${index === noteAt ? " is-note" : ""}${index === kalemAt ? " is-kalem-ad" : ""}">${cellHtml(cell, index)}</td>`).join("")}${linkCell(rowIndex)}</tr>`).join("")
             : `<tr><td colspan="${preview.headers.length + (links ? 1 : 0)}" class="hof-empty">${emptyText(report)}</td></tr>`
@@ -645,8 +649,16 @@
   // 2.5.5: hesabı ağır raporda (sunucu agir: true) istek süresi 2 dakika; açık ekran her kayıtta yeniden hesaplanmaz, "Kayıtlar değişti" satırı yazılır.
   const HEAVY_TIMEOUT_MS = 120000;
   const CHANGED_HTML = '<p class="hof-rc-degisti" data-rc-changed role="status">Kayıtlar değişti; yeni sayılar için Ön İzle\'ye basın.</p>';
+  // Son değişikliğin anı ile ekrandaki sonucun İSTENDİĞİ an karşılaştırılır (performance.now: sistem saatinden bağımsız): istek sürerken gelen değişiklik unutulmaz, istekten önceki
+  // değişikliğin geç gelen olayı satır doğurmaz. Sunucu "overview.changed" olayını değişiklikten 250 ms sonra yayımlar (routes/overview.mjs).
+  const OVERVIEW_DELAY_MS = 250;
+  const REPORT_KINDS = ["cash", "accounts", "plans", "stock", "cheques", "bank", "invoices", "ledger"];
+  const noteChange = delay => detail => {
+    if (center && (!detail?.kinds?.length || detail.kinds.some(kind => REPORT_KINDS.includes(kind)))) center.changedAt = performance.now() - delay;
+  };
+  const staleNow = () => (center.changedAt || 0) > (center.previewAt || 0);
   function showChanged() {
-    if (!center?.preview || center.changed) return;
+    if (!center?.preview || center.changed || !staleNow()) return;
     center.changed = true;
     const main = root()?.querySelector("[data-rc-main]");
     if (!main || main.querySelector("[data-rc-changed]")) return;
@@ -663,7 +675,7 @@
       cek: () => HOF.cheques?.open({ id: link.id }),
       stok: () => HOF.stock?.open(link.id),
       banka: () => HOF.bank?.openEvent(link.id),
-      kasa: () => HOF.workspace?.openCash(),
+      kasa: () => HOF.workspace?.openCash(link.gun ? { from: link.gun, to: link.gun } : null),
     };
     return openers[link.tur]?.() ?? null;
   }
@@ -707,6 +719,7 @@
     const report = current();
     if (!report || needsAccount(report)) return renderMain();
     const ticket = (center.ticket = (center.ticket || 0) + 1);
+    const startedAt = performance.now();
     const stale = Boolean(center.preview && center.preview.id === report.id);
     if (!quiet && stale) {
       syncControls(report);
@@ -719,9 +732,12 @@
       const preview = await HOF.api(`/api/workspace/report-center/${encodeURIComponent(report.id)}?${queryString()}`, report.agir ? { timeoutMs: HEAVY_TIMEOUT_MS } : {});
       if (!center || ticket !== center.ticket) return;
       center.preview = preview;
+      center.previewAt = startedAt;
       center.holdHeight = 0;
       center.changed = false;
       renderMain({ background: quiet });
+      // Defter Türü'nü bu pencereden kaydetmenin olayı raporu kendiliğinden yeniler (aşağıda); satır yazılmaz.
+      if (report.agir && Date.now() - (center.ownSettingsAt || 0) >= 3000) showChanged();
       askBookType(preview);
     } catch (error) {
       if (!center || ticket !== center.ticket) return;
@@ -785,6 +801,7 @@
     takeTypedRange();
     center.params[name] = event.target.type === "checkbox" ? (event.target.checked ? "1" : "") : event.target.value;
     if (name === "glAccount" && center.id === LEDGER_REPORT) rememberAccount(center.params.glAccount);
+    if (name === "glAccount" && !accountApplies(current())) center.account = null;
     // 2.5.2 Mİ-2 (d): grup değişince alt grup sıfırlanır ve seçicisi yeni grubun alt gruplarıyla kurulur (tablo yerinde kalır); seçim rapor başına hatırlanır.
     if (name === "group" || name === "subgroup") {
       if (name === "group") {
@@ -806,7 +823,14 @@
   // v2.0.22: başka bilgisayardaki değişikliklerde birleştirilerek (en sık 2 sn'de bir; HOF.refresher).
   HOF.whenReady(() => {
     const previewSoon = HOF.refresher(() => (center?.host?.isConnected && center.preview ? run({ quiet: true }) : null), { delay: 400, gap: 2000 });
-    HOF.onLedger(["cash", "accounts", "plans", "stock", "cheques", "bank", "invoices"], detail => {
+    HOF.on("ledger:changed", noteChange(0));
+    HOF.on("live:overview.changed", noteChange(OVERVIEW_DELAY_MS));
+    HOF.on("live:resync", () => noteChange(0)());
+    // Başka kullanıcının yalnız defteri değiştiren yazımı (KDV mahsubu, düzeltme / açılış fişi, ters kayıt): sunucu "ledger" türüyle bildirir, ANLIK DURUM olayı doğurmaz.
+    HOF.on("live:workspace.changed", change => {
+      if (change?.kind === "ledger") HOF.emit("ledger:changed", { kinds: ["ledger"] });
+    });
+    HOF.onLedger(REPORT_KINDS, detail => {
       if (center && current()?.agir) {
         // Defter Türü'nü bu pencereden kaydetmek de "kayıt değişti" olayı doğurur: rapor zaten yenileniyor (sayaç değişmediyse önbellekten).
         if (Date.now() - (center.ownSettingsAt || 0) < 3000) return run({ quiet: true });

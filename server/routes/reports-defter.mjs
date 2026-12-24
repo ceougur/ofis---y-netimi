@@ -62,12 +62,12 @@ const KAYNAKLAR = new Map(Object.entries({
   transfer: KASA,
 }));
 
-/** Madde kimlikleri → hedefler (aynı sırada; yoksa null). Kaynak tablosu başına TEK toplu sorgu. gorur: yetki → kullanıcıda var mı. */
-function kaynakBaglari(store, maddeler, gorur) {
-  const kayitlar = maddeler.map(madde => {
+/** Defter satırları ({ id, tarih }) → hedefler (aynı sırada; yoksa null). Kasa satırının hedefi günüdür (gun). Kaynak tablosu başına TEK toplu sorgu. gorur: yetki → kullanıcıda var mı. */
+function kaynakBaglari(store, satirlar, gorur) {
+  const kayitlar = satirlar.map(({ id: madde, tarih }) => {
     const at = madde.indexOf(":");
     const kaynak = KAYNAKLAR.get(madde.slice(0, at));
-    return kaynak && gorur(kaynak.yetki) ? { kaynak, id: madde.slice(at + 1) } : null;
+    return kaynak && gorur(kaynak.yetki) ? { kaynak, id: madde.slice(at + 1), gun: tarih } : null;
   });
   const istenen = new Map();
   for (const kayit of kayitlar) if (kayit?.kaynak.sql) istenen.set(kayit.kaynak, (istenen.get(kayit.kaynak) || new Set()).add(kayit.id));
@@ -80,7 +80,7 @@ function kaynakBaglari(store, maddeler, gorur) {
   }
   return kayitlar.map(kayit => {
     if (!kayit) return null;
-    if (!kayit.kaynak.sql) return { tur: kayit.kaynak.tur };
+    if (!kayit.kaynak.sql) return { tur: kayit.kaynak.tur, gun: kayit.gun };
     const id = hedefler.get(kayit.kaynak).get(kayit.id);
     return id ? { tur: kayit.kaynak.tur, id } : null;
   });
@@ -98,6 +98,7 @@ export function defterReports(ctx) {
       title: "Büyük Defter",
       description: "Bir hesabın devreden bakiyesi, dönem hareketleri ve her satırdan sonraki bakiyesi.",
       params: ["range", "glAccount", "account"],
+      cariHesaplari: [...PARTY_ACCOUNTS],
       preset: "thisYear",
       agir: true,
       async build(query, user) {
@@ -131,7 +132,7 @@ export function defterReports(ctx) {
           ],
           summary: [["Devreden", harfli(devredenMinor)], ["Dönem Borç", tutar(donem.borcMinor)], ["Dönem Alacak", tutar(donem.alacakMinor)], ["Dönem Sonu Bakiyesi", harfli(sonMinor)]],
           // Yalnız ön izleme çağırır: ilk n satırın kaynağı (Devreden satırınınki yok).
-          rowLinks: n => (bos ? [] : [null, ...kaynakBaglari(store, satirlar.slice(0, Math.max(0, n - 1)).map(satir => satir.id), yetki => ctx.canUser(user, yetki))]),
+          rowLinks: n => (bos ? [] : [null, ...kaynakBaglari(store, satirlar.slice(0, Math.max(0, n - 1)), yetki => ctx.canUser(user, yetki))]),
         };
       },
     },

@@ -278,8 +278,8 @@ describe("2.5.5 Büyük Defter — yazarak (aynı ad, aynı gün, sil / geri yü
     assert.deepEqual(await bag("101", row => row[0] === "08.11.2026"), { tur: "cari", id: side.ids.deniz }, "çekin alış satırı carinin satırıdır");
     const olay = side.store.get("SELECT id FROM fin_events WHERE type = 'interest_out'").id;
     assert.deepEqual(await bag("780", row => row[0] === "15.05.2026"), { tur: "banka", id: olay });
-    assert.deepEqual(await bag("770", row => row[2] === "Maaş"), { tur: "kasa" });
-    assert.deepEqual(await bag("102", row => row[0] === "02.05.2026"), { tur: "kasa" });
+    assert.deepEqual(await bag("770", row => row[2] === "Maaş"), { tur: "kasa", gun: "2026-04-30" });
+    assert.deepEqual(await bag("102", row => row[0] === "02.05.2026"), { tur: "kasa", gun: "2026-05-02" });
     assert.equal(await bag("191", row => row[1] === "KDV Mahsup Fişi"), null);
     assert.equal(await bag("654", () => true), null, "şüpheli alacak karşılığı: tanınmayan önek");
     await must("stok açılışı", api.post("/api/workspace/stock", { name: "Açılışlı Mal", unit: "Adet", unitPrice: "10", openingQty: "3", openingDate: "2026-11-09" }));
@@ -335,6 +335,14 @@ describe("2.5.5 Büyük Defter — yazarak (aynı ad, aynı gün, sil / geri yü
     assert.equal(side.store.get("SELECT status FROM invoices WHERE id = ?", fatura.id).status, "cancelled");
     assert.deepEqual(await oku(), [2, 350], "satırı geri getiren 1.000 fazla gösterir");
     await integrityOk(api, "B18 sonrası");
+  });
+
+  it("K2 (tablo-2): ekran cari kutusunu rapor tanımındaki hesap listesinden çizer — listedeki her hesapta cari süzgeci 200, dışındakinde 400", async () => {
+    const rapor = (await must("katalog", api.get("/api/workspace/report-center"))).reports.find(item => item.id === "buyuk-defter");
+    assert.deepEqual([...rapor.cariHesaplari].sort(), ["120", "127", "128", "320", "336"]);
+    for (const hesap of rapor.cariHesaplari) assert.equal((await api.get(raporUrl("buyuk-defter", { ...YIL, glAccount: hesap, account: side.ids.deniz }))).status, 200, hesap);
+    const red = await api.get(raporUrl("buyuk-defter", { ...YIL, glAccount: "100", account: side.ids.deniz }));
+    assert.deepEqual([red.status, red.code], [400, "buyuk-defter-cari"], "doğrudan adres için sunucunun cümlesi durur");
   });
 
   it("B20: 002 şirketinde yalnız 002'nin hareketleri", async () => {
