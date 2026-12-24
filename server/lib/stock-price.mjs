@@ -1,72 +1,99 @@
-// 2.5.5 G4 (S-255-18 = A): silinen / iptal edilen alışın fiyatı. Kartın Alış Fiyatı'nı alış yazar; alış silinince fiyat geçmişi (stock_price_history) o belge HİÇ YAZILMAMIŞ GİBİ
-// yeniden yürütülür ve kart ona göre döner. Geçmiş de düzelir: yıl sonu devri kesim günündeki fiyatı ondan okur (lib/devir/plan-reader.mjs cutPricesOf).
-// Yalnız hesap (veri tabanı yok); okuma ve yazma routes/stock.mjs invoiceStock.restorePrice.
+// 2.5.5 G4 (S-255-18 = A): ürün kartının Alış Fiyatı'nı alış yazar; alış silinince ya da iptal edilince fiyat, o belge HİÇ YAZILMAMIŞ GİBİ geri döner. Bunun için her alış fiyat geçmişine
+// (stock_price_history) kendi satırını yazar: sahibi, fiyatı ve yazılış biçimi (göç 69). Silinen belgenin satırları geçmişten çıkar, kalanlar baştan yürütülür. Geçmişi yıl sonu devri de okur
+// (kesim günündeki fiyat — lib/devir/plan-reader.mjs cutPricesOf). Yalnız hesap; okuma ve yazma routes/stock.mjs invoiceStock ve lib/devir/renew.mjs renewCardPrices.
+//
+// Satır: { id, oldPrice, newPrice, changedAt, sourceId, sourcePrice, sourceWas }, sıra (changedAt, id).
+//   sourceId: fatura ya da stok girişi · '' = elle / Excel · null = 2.5.4 ve öncesi, sahibi yazılmamış (ownOldRows bulur)
+//   sourceWas: null = ilk yazılış, karta her zaman geçer · 0 ve üstü = Düzenle, belgenin önceki fiyatı: yalnız kart hâlâ onu taşıyorsa geçer · NEVER = karta yazmayan giriş (fiyatsız / yetkisiz)
 
-const WINDOW_MS = 5000; // alışın fiyat satırı alışla aynı işlemde, birkaç ms sonra yazılır
-const near = (a, b) => Math.abs((Number(a) || 0) - (Number(b) || 0)) < 0.005;
-const time = value => Date.parse(value) || 0;
+export const NEVER = -1;
+const EDIT_MS = 10_000; // Düzenle'nin yazımı, izinden en çok bu kadar önce başlar
+export const near = (a, b) => Math.abs((Number(a) || 0) - (Number(b) || 0)) < 0.005;
+
+/** Belgenin fiyatı karta geçer mi (canlı yazım ile yeniden yürütme aynı kuralı okur). 2.5.4: Düzenle yeni bir alış değildir. */
+export const takesPrice = (card, was) => was === null || (was >= 0 && near(card, was));
 
 /**
- * rows: ürünün `since` ve sonrasındaki fiyat satırları, sırayla ({ id, oldPrice, newPrice, changedAt }).
- * purchases: ürünün KALAN, fiyatı olan alışları ({ at, price }); açılış ve devir satırı hariç.
- * price, since: silinen alışın kart fiyatı ve yazıldığı an. card: kartın bugünkü fiyatı. oldest: fiyat geçmişinin (bütün ürünler) ilk anı.
- * Dönüş: { updates: [{ id, oldPrice, newPrice }], inserts: [{ oldPrice, newPrice, changedAt }], card } — geri alınacak bir şey yoksa null.
+ * Geçmişi, çıkarılan (removed) satırlar hiç yazılmamış ya da geri gelen (returned) satırlar hiç silinmemiş gibi yeniden yürütür. rows: ürünün satırları, ikisi de içinde; card: kartın bugünkü fiyatı.
+ * Dönüş: { updates: [{ id, oldPrice, newPrice }], card }.
  */
-export function replayPrices({ rows, purchases, price, since, card, oldest = "" }) {
-  const start = time(since);
-  const lines = rows.map(row => ({ ...row, at: time(row.changedAt) }));
-  const buys = purchases.map(buy => ({ ...buy, ms: time(buy.at) })).sort((a, b) => a.ms - b.ms);
-  const buyTimes = [start, ...buys.map(buy => buy.ms)];
-  // Satır bu alışın mı: alıştan hemen sonra ve arada ürünün başka alışı yazılmamış.
-  const together = (line, at) => line.at >= at && line.at - at <= WINDOW_MS && !buyTimes.some(other => other > at && other <= line.at);
-  const others = new Set(lines.filter(line => buys.some(buy => together(line, buy.ms))));
-  const first = lines.length ? lines[0].oldPrice : card;
-  const last = lines.length ? lines.at(-1).newPrice : card;
-
-  // (a) Belge yazılmadan önceki fiyat.
-  const ownFirst = lines.length > 0 && together(lines[0], start);
-  let value;
-  if (ownFirst || (oldest && time(oldest) <= start + WINDOW_MS)) {
-    if (!lines.length) return null; // belge fiyatı değiştirmemiş
-    value = first;
-  } else {
-    // Belge fiyat geçmişinden eski: ondan önceki son alışın fiyatı.
-    if (!near(first, price)) return null;
-    const before = buys.filter(buy => buy.ms < start).at(-1);
-    if (!before) return null;
-    value = before.price;
-  }
-
-  // (b) Belgenin kendi satırları (yazılışı ve Düzenle'leri).
-  const own = new Set(ownFirst ? [lines[0]] : []);
-  let mark = -1;
-  for (let index = ownFirst ? 1 : 0; index < lines.length; index += 1) {
-    if (others.has(lines[index])) {
-      if (ownFirst) break;
-      continue;
-    }
-    if (near(lines[index].newPrice, price) && !near(lines[index].oldPrice, lines[index].newPrice)) mark = index;
-  }
-  if (mark >= 0) for (const line of ownFirst ? lines.slice(0, mark + 1) : [lines[mark]]) own.add(line);
-
-  // (c) Fiyatı o anki çizgiyle aynı olduğu için satır düşürmemiş sonraki alışlar da olaydır.
-  const lineAt = at => lines.filter(line => line.at <= at).at(-1)?.newPrice ?? first;
-  const silent = buys.filter(buy => buy.ms > start && !lines.some(line => together(line, buy.ms)) && near(buy.price, lineAt(buy.ms)));
-  const events = [...lines.map(line => ({ at: line.at, line })), ...silent.map(buy => ({ at: buy.ms, buy }))].sort((a, b) => a.at - b.at);
-
-  // (d) Yürüt.
+export function replayPrices(rows, { removed = new Set(), returned = new Set(), card }) {
+  const start = rows.findIndex(row => removed.has(row.id) || returned.has(row.id));
+  if (start < 0) return { updates: [], card };
+  const chain = rows.filter(row => !returned.has(row.id)); // değişiklikten önceki geçmiş
+  let value = removed.has(rows[start].id) ? rows[start].oldPrice : start > 0 ? rows[start - 1].newPrice : (chain[0]?.oldPrice ?? card);
+  let before = value;
   const updates = [];
-  const inserts = [];
-  for (const { line, buy } of events) {
-    if (buy) {
-      if (!near(buy.price, value)) inserts.push({ oldPrice: value, newPrice: buy.price, changedAt: buy.at });
-      value = buy.price;
-      continue;
+  for (const row of rows.slice(start)) {
+    if (!returned.has(row.id)) {
+      if (!near(row.oldPrice, before)) value = row.oldPrice; // arada geçmişe düşmemiş bir değişiklik var: ondan sürer
+      before = row.newPrice;
+      if (removed.has(row.id)) continue;
     }
-    const newPrice = own.has(line) || (near(line.oldPrice, line.newPrice) && !others.has(line)) ? value : line.newPrice;
-    if (line.oldPrice !== value || line.newPrice !== newPrice) updates.push({ id: line.id, oldPrice: value, newPrice });
+    const newPrice = takesPrice(value, row.sourceWas) ? (row.sourcePrice ?? row.newPrice) : value;
+    if (row.oldPrice !== value || row.newPrice !== newPrice) updates.push({ id: row.id, oldPrice: value, newPrice });
     value = newPrice;
   }
-  // (e) Kart yalnız geçmişin son fiyatını taşıyorsa döner.
-  return { updates, inserts, card: near(card, last) && !near(card, value) ? value : card };
+  // Kart geçmişin son fiyatını taşımıyorsa ona dokunulmaz.
+  return { updates, card: near(card, chain.at(-1)?.newPrice ?? card) ? value : card };
+}
+
+/**
+ * 2.5.4 ve öncesinin geçmişi (ürün başına bir kez): satırda sahip yoktu ve fiyatı değiştirmeyen alış satır düşürmüyordu. Sahip denetim izinden bulunur — satır, kendisinden sonra izi yazılan İLK
+ * işlemindir; satırı olmayan alış ve Düzenle kendi anına satır alır. Fiyat geçmişi başlamadan (begin; 2.5.2) yazılmış alışların kartı sırayla yazdığı varsayılır.
+ * docs: ürünün dosyadaki, sahipli satırı olmayan alışları [{ id, price, first: { from, to }, edits: [{ at, changed }] }] (price: belgenin bugünkü fiyatı); hands: kartın elle düzeltildiği anlar.
+ * Dönüş: { owned: [{ id, newPrice, sourceId, sourcePrice, sourceWas }], added: [{ oldPrice, newPrice, changedAt, sourceId, sourcePrice, sourceWas }] }.
+ */
+export function ownOldRows({ rows, docs, hands = [], card, begin = "" }) {
+  const lines = rows.map(row => ({ ...row }));
+  // Aynı milisaniyedeki ikinci yazım satır düşürmüyordu (aynı ürün iki kalemde): satırın fiyatı, sonraki satırın devraldığı fiyattır.
+  lines.forEach((line, index) => {
+    if (line.sourceId === null) line.newPrice = index + 1 < lines.length ? lines[index + 1].oldPrice : card;
+  });
+  const early = at => new Date(Date.parse(at) - EDIT_MS).toISOString();
+  const acts = docs.flatMap(doc => [{ doc, ...doc.first }, ...doc.edits.map(edit => ({ doc, edit, from: early(edit.at), to: edit.at }))]).concat(hands.map(at => ({ from: early(at), to: at })));
+  acts.sort((a, b) => (a.to < b.to ? -1 : a.to > b.to ? 1 : 0));
+  const taken = new Map(acts.map(act => [act, []]));
+  for (const line of lines) if (line.sourceId === null) taken.get(acts.find(act => line.changedAt >= act.from && line.changedAt <= act.to))?.push(line);
+  const valueAt = at => lines.filter(line => line.changedAt <= at).at(-1)?.newPrice ?? lines[0]?.oldPrice ?? card;
+
+  const added = [];
+  const own = (line, doc, was) => Object.assign(line, { sourceId: doc.id, sourcePrice: line.newPrice, sourceWas: was });
+  const add = (doc, at, { from, to = from, price = to, was = null }) => added.push({ oldPrice: from, newPrice: to, changedAt: at, sourceId: doc.id, sourcePrice: price, sourceWas: was });
+  let previous = null; // geçmiş başlamadan yazılmış bir önceki alışın fiyatı
+  for (const doc of [...docs].sort((a, b) => (a.first.to < b.first.to ? -1 : a.first.to > b.first.to ? 1 : 0))) {
+    const steps = acts.filter(act => act.doc === doc && act.edit);
+    const start = acts.find(act => act.doc === doc && !act.edit);
+    let price = 0; // belgenin o ana kadar karta yazdığı fiyat
+    if (!begin || doc.first.to < begin) {
+      price = steps.flatMap(act => taken.get(act))[0]?.oldPrice ?? doc.price;
+      if (price > 0) add(doc, doc.first.to, { from: previous ?? price, to: price });
+      previous = price > 0 ? price : previous;
+    } else if (taken.get(start).length) {
+      for (const line of taken.get(start)) own(line, doc, null);
+      price = taken.get(start).at(-1).newPrice;
+    } else {
+      const value = valueAt(doc.first.to);
+      if (doc.price > 0 && (steps.length || near(doc.price, value))) {
+        add(doc, doc.first.to, { from: value });
+        price = value;
+      }
+    }
+    let quiet = null; // satır düşürmemiş son Düzenle (kalemi değişen öncelikli)
+    for (const act of steps) {
+      const written = taken.get(act);
+      if (!written.length) {
+        if (act.edit.changed || !quiet?.edit.changed) quiet = act;
+        continue;
+      }
+      for (const line of written) {
+        own(line, doc, near(line.oldPrice, price) ? price : null);
+        price = line.newPrice;
+      }
+      quiet = null;
+    }
+    if (quiet && doc.price > 0 && !near(doc.price, price) && !near(valueAt(quiet.to), price)) add(doc, quiet.to, { from: valueAt(quiet.to), price: doc.price, was: price });
+  }
+  const unknown = new Set(rows.filter(row => row.sourceId === null).map(row => row.id));
+  return { owned: lines.filter(line => unknown.has(line.id)).map(line => ({ id: line.id, newPrice: line.newPrice, sourceId: line.sourceId ?? "", sourcePrice: line.sourcePrice, sourceWas: line.sourceWas })), added };
 }

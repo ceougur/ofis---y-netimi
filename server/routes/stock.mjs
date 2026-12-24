@@ -23,7 +23,7 @@ import { VAT_RATES } from "../lib/invoice-math.mjs";
 import { systemClock } from "../lib/clock.mjs";
 import { IMPORT_SCOPES, createImportRequests } from "../lib/import-request.mjs";
 import { assertRowVersion, rowVersion, sameFields } from "../lib/row-version.mjs";
-import { replayPrices } from "../lib/stock-price.mjs";
+import { NEVER, ownOldRows, replayPrices, takesPrice } from "../lib/stock-price.mjs";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const validDate = value => DATE.test(value) && !Number.isNaN(new Date(value).getTime());
@@ -490,7 +490,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
       const moveId = insertMove(user, item.id, input);
       touched = syncAccount(user, item, moveId, input);
       // Alımda birim fiyat verildiyse ürünün son birim fiyatı güncellenir (stok değeri güncel kalsın).
-      if (input.kind === "in" && input.reason !== "return" && input.unitPrice > 0 && canUser(user, "stock.manage")) store.run("UPDATE stock_items SET unit_price = ?, updated_at = ? WHERE id = ?", input.unitPrice, now(), item.id);
+      if (input.kind === "in" && input.reason !== "return") invoiceStock.takePrice(item.id, { sourceId: moveId, price: canUser(user, "stock.manage") ? input.unitPrice : 0 });
       audit(user, input.kind === "in" ? (input.reason === "return" ? "stock.return" : "stock.in") : input.reason === "preturn" ? "stock.preturn" : "stock.out", moveId, { itemId: item.id, itemName: item.name, ...input });
       // v2.0.13: veresiye satışı taksitlendir — satış carinin borcunu bir kez yazar; kart bu borcu vadelere böler
       // (mevcut borcu taksitlendiren kart, ikinci kez borç yazmaz).
@@ -624,14 +624,13 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
       guard: k7.guard,
       write: () => {
         k7.capture();
+        // 2.5.5 G4: silinen alış girişinin yazdığı Alış Fiyatı geri alınır (geri yüklenince döner — restoreMove).
+        if (previous.kind === "in" && !previous.reason && !previous.isOpening) invoiceStock.dropPrice(item.id, { user, sourceId: previous.id });
         store.run("DELETE FROM stock_moves WHERE id = ?", previous.id);
         accountId = accounts()?.stockEntry ? accounts().stockEntry.remove(previous.id) : "";
         // 2.5.0 İzleyen tur 2 — İş 5 (S238 = A'nın komşusu; §20.5): silinen müşteri iadesinin kestiği taksitler aynı taksitlere geri büyür (iade iptali gibi).
         if (previous.reason === "return" && previous.pay === "account") cards = undoReturnCuts(user, previous.id, "Stok iadesi silindi");
-        // 2.5.5 G4: silinen alış girişinin yazdığı Alış Fiyatı geri alınır (yazan yolla aynı koşul); geri yüklemede yeniden yazılsın diye Silinenler kaydında durur.
-        const bought = previous.kind === "in" && !previous.reason && !previous.isOpening && previous.unitPrice > 0 && canUser(user, "stock.manage");
-        const cardPrice = bought ? invoiceStock.restorePrice(item.id, { user, price: previous.unitPrice, since: previous.createdAt }) : null;
-        trash?.add({ kind: "stock-move", ref: previous.id, title: item.name, detail: `${previous.kind === "in" ? "Giriş" : "Çıkış"} ${qtyText(previous.qty)} ${item.unit}${previous.note ? ` · ${previous.note}` : ""}`, payload: { ...previous, itemId: item.id, itemName: item.name, unit: item.unit, ...(cardPrice ? { cardPrice } : {}) }, user });
+        trash?.add({ kind: "stock-move", ref: previous.id, title: item.name, detail: `${previous.kind === "in" ? "Giriş" : "Çıkış"} ${qtyText(previous.qty)} ${item.unit}${previous.note ? ` · ${previous.note}` : ""}`, payload: { ...previous, itemId: item.id, itemName: item.name, unit: item.unit }, user });
         audit(user, "stock.move.deleted", previous.id, { itemId: item.id, ...previous });
         return { id: previous.id };
       },
@@ -785,6 +784,23 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
   // v2.0.15: faturanın stoklu kalemleri. Hareket faturaya bağlıdır (invoice_id); para faturadan yazılır (pay = 'none').
   // reason: '' (alış girişi / satış çıkışı), 'return' (satıştan iade: giriş), 'preturn' (alıştan iade: çıkış).
   // Alışta ürünün birim fiyatı (stok değeri ve maliyet) faturanın iskontolu TL birim maliyetiyle güncellenir.
+  const cardPriceOf = itemId => Number(store.get("SELECT unit_price AS price FROM stock_items WHERE id = ?", itemId)?.price) || 0;
+  const priceRows = itemId => store.all("SELECT id, old_price AS oldPrice, new_price AS newPrice, changed_at AS changedAt, source_id AS sourceId, source_price AS sourcePrice, source_was AS sourceWas FROM stock_price_history WHERE item_id = ? ORDER BY changed_at, id", itemId);
+  // İki deyim: fiyat değişirken updated_at aynı kalır (geçmişin tetikleyicisi satır yazmaz, satırı çağıran yazar); sonra kartın sürümü ilerler (açık ürün kartının denetimi görsün).
+  function setCardPrice(itemId, price) {
+    store.run("UPDATE stock_items SET unit_price = ? WHERE id = ?", price, itemId);
+    store.run("UPDATE stock_items SET updated_at = ? WHERE id = ?", now(), itemId);
+  }
+  /** Geçmiş, çıkan ya da dönen satırlarla yeniden yürütülür; çıkan satır üründen ayrılır (item_id ''), silinmez. */
+  function replay(itemId, rows, { user, sourceId, removed = new Set(), returned = new Set() }) {
+    const from = cardPriceOf(itemId);
+    const { updates, card } = replayPrices(rows, { removed, returned, card: from });
+    for (const row of updates) store.run("UPDATE stock_price_history SET old_price = ?, new_price = ? WHERE id = ?", row.oldPrice, row.newPrice, row.id);
+    for (const id of removed) store.run("UPDATE stock_price_history SET item_id = '' WHERE id = ?", id);
+    if (card === from) return;
+    setCardPrice(itemId, card);
+    audit(user, "stock.price.restored", itemId, { from, to: card, sourceId });
+  }
   const invoiceStock = {
     itemFor(itemId) {
       const item = store.get(`${ITEM_SQL} WHERE i.id = ? AND i.deleted_at IS NULL`, String(itemId || ""));
@@ -808,7 +824,8 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
       const moves = movesOf(item.id).filter(move => !exceptInvoiceId || move.invoiceId !== exceptInvoiceId);
       return stockLevel(item, moves).qty;
     },
-    add(user, { itemId, kind, qty, unitPrice, amount, date, note, reason = "", invoiceId, force = false, unitCost = 0 }) {
+    // cardPrice: alış kaleminin karta yazacağı fiyat { price, was } (takePrice); null: yazılmaz.
+    add(user, { itemId, kind, qty, unitPrice, amount, date, note, reason = "", invoiceId, force = false, cardPrice = null }) {
       const item = this.itemFor(itemId);
       if (item.kind === "service") return "";
       const move = { kind, qty: roundQty(qty), unitPrice, amount: roundMoney(amount), date, note: String(note || "").slice(0, 300), pay: "none", reason, accountId: "", invoiceId };
@@ -817,7 +834,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
         if (move.qty > available + 1e-9) throw new HttpError(409, `“${item.name}” stokta ${qtyText(available)} ${item.unit} var; faturadaki ${qtyText(move.qty)} ${item.unit} stoğu eksiye düşürür. ${afterText(roundQty(available - move.qty), item.unit)}`, { code: "stock-negative", available, after: roundQty(available - move.qty), itemId: item.id, itemName: item.name });
       }
       const id = insertMove(user, item.id, move);
-      if (kind === "in" && reason === "" && unitCost > 0) store.run("UPDATE stock_items SET unit_price = ?, updated_at = ? WHERE id = ?", Math.round(unitCost * 10000) / 10000, now(), item.id);
+      if (cardPrice) this.takePrice(item.id, { ...cardPrice, sourceId: invoiceId });
       return id;
     },
     // Fatura iptalinde: faturanın hareketleri silinir. Girişin silinmesi stoğu eksiye düşürecekse (mal satılmış) sorulur.
@@ -834,30 +851,56 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
       store.run("DELETE FROM stock_moves WHERE invoice_id = ?", invoiceId);
       return [...new Set(moves.map(move => move.itemId))];
     },
-    priceHistoryStart: () => store.get("SELECT MIN(changed_at) AS at FROM stock_price_history WHERE changed_at <> ''")?.at || "",
-    /**
-     * 2.5.5 G4 (S-255-18 = A): silinen alışın yazdığı Alış Fiyatı geri alınır — fiyat geçmişi belge hiç yazılmamış gibi yeniden yürütülür (kural lib/stock-price.mjs). Alış
-     * silindikten SONRA aynı işlemde çağrılır. price / since: silinen alışın fiyatı ve yazıldığı an. Dönüş: kart değiştiyse { from, to }, değilse null.
-     */
-    restorePrice(itemId, { user, price, since, oldest = this.priceHistoryStart() }) {
-      const card = store.get("SELECT unit_price AS price FROM stock_items WHERE id = ?", itemId);
-      if (!card || !(price > 0) || !since) return null;
-      const rows = store.all("SELECT id, old_price AS oldPrice, new_price AS newPrice, changed_at AS changedAt FROM stock_price_history WHERE item_id = ? AND changed_at >= ? ORDER BY changed_at, id", itemId, since);
-      const buys = new Map(); // aynı belgede iki kalem: sonuncusu
-      for (const move of store.all("SELECT m.id, m.invoice_id AS invoiceId, m.qty, m.amount, m.unit_price AS unitPrice, COALESCE(i.issued_at, m.created_at) AS at FROM stock_moves m LEFT JOIN invoices i ON i.id = m.invoice_id WHERE m.item_id = ? AND m.kind = 'in' AND m.reason = '' AND m.is_opening = 0 ORDER BY m.rowid", itemId)) {
-        const paid = move.invoiceId ? (move.qty > 0 ? Math.round((move.amount / move.qty) * 10000) / 10000 : 0) : move.unitPrice;
-        if (paid > 0) buys.set(move.invoiceId || move.id, { at: move.at, price: paid });
+    // ---------- Alış Fiyatı ve geçmişi (2.5.5 G4; kural lib/stock-price.mjs) ----------
+    /** Alışın fiyatı karta ve geçmişe yazılır. was: Düzenle'de belgenin önceki fiyatı; ilk yazılışta null. Fiyatsız ya da yetkisiz giriş karta geçmez, satırı yine yazılır (alış geçmişte görünsün). */
+    takePrice(itemId, { sourceId, price, was = null }) {
+      const card = cardPriceOf(itemId);
+      const rule = was === null && !(price > 0) ? NEVER : was;
+      const taken = takesPrice(card, rule);
+      const next = taken ? Math.round(price * 10000) / 10000 : card;
+      store.run("INSERT INTO stock_price_history (item_id, old_price, new_price, changed_at, source_id, source_price, source_was) VALUES (?, ?, ?, ?, ?, ?, ?)", itemId, card, next, now(), sourceId, Math.round(price * 10000) / 10000, rule);
+      if (taken) setCardPrice(itemId, next);
+    },
+    /** Silinen / iptal edilen alışın (Düzenle'de belgeden çıkarılan ürünün) fiyatı geri alınır. Alış silinmeden ÖNCE, aynı işlemde çağrılır. */
+    dropPrice(itemId, { user, sourceId }) {
+      this.settlePrices(itemId, sourceId);
+      const rows = priceRows(itemId);
+      const removed = new Set(rows.filter(row => row.sourceId === sourceId).map(row => row.id));
+      if (removed.size) replay(itemId, rows, { user, sourceId, removed });
+    },
+    /** Silinenler'den dönen stok girişinin fiyatı geçmişteki yerine döner. */
+    returnPrice(itemId, { user, sourceId }) {
+      const returned = new Set(store.all("SELECT id FROM stock_price_history WHERE item_id = '' AND source_id = ?", sourceId).map(row => row.id));
+      if (!returned.size) return;
+      for (const id of returned) store.run("UPDATE stock_price_history SET item_id = ? WHERE id = ?", itemId, id);
+      replay(itemId, priceRows(itemId), { user, sourceId, returned });
+    },
+    /** 2.5.4 ve öncesinde yazılmış alışın ilk değişikliğinden önce: ürünün eski fiyat satırlarına sahipleri yazılır (ürün başına bir kez). */
+    settlePrices(itemId, sourceId) {
+      const FIRST = "source_was IS NULL OR source_was < 0";
+      if (store.get(`SELECT 1 AS found FROM stock_price_history WHERE item_id = ? AND source_id = ? AND (${FIRST})`, itemId, sourceId)) return;
+      const known = new Set(store.all(`SELECT DISTINCT source_id AS id FROM stock_price_history WHERE item_id = ? AND source_id <> '' AND (${FIRST})`, itemId).map(row => row.id));
+      const docs = new Map(); // aynı belgede iki kalem: sonuncusu
+      for (const move of store.all("SELECT m.id, m.invoice_id AS invoiceId, m.qty, m.amount, m.unit_price AS unitPrice, COALESCE(NULLIF(i.issued_at, ''), m.created_at) AS since FROM stock_moves m LEFT JOIN invoices i ON i.id = m.invoice_id WHERE m.item_id = ? AND m.kind = 'in' AND m.reason = '' AND m.is_opening = 0 ORDER BY m.rowid", itemId)) {
+        const id = move.invoiceId || move.id;
+        if (!known.has(id)) docs.set(id, { id, price: move.invoiceId ? (move.qty > 0 ? Math.round((move.amount / move.qty) * 10000) / 10000 : 0) : move.unitPrice, first: { from: move.since, to: new Date(Date.parse(move.since) + 5000).toISOString() }, edits: [] });
       }
-      const next = replayPrices({ rows, purchases: [...buys.values()], price, since, card: card.price, oldest });
-      if (!next) return null;
-      for (const row of next.updates) store.run("UPDATE stock_price_history SET old_price = ?, new_price = ? WHERE id = ?", row.oldPrice, row.newPrice, row.id);
-      for (const row of next.inserts) store.run("INSERT INTO stock_price_history (item_id, old_price, new_price, changed_at) VALUES (?, ?, ?, ?)", itemId, row.oldPrice, row.newPrice, row.changedAt);
-      if (next.card === card.price) return null;
-      // İki deyim: fiyat değişirken updated_at aynı kalır (tetikleyici geçmişe satır yazmaz); sonra kartın sürümü ilerler.
-      store.run("UPDATE stock_items SET unit_price = ? WHERE id = ?", next.card, itemId);
-      store.run("UPDATE stock_items SET updated_at = ? WHERE id = ?", now(), itemId);
-      audit(user, "stock.price.restored", itemId, { from: card.price, to: next.card, price, since });
-      return { from: card.price, to: next.card };
+      if (!docs.size) return;
+      const hands = [];
+      for (const act of store.all("SELECT type, entity_id AS id, created_at AS at, payload_json AS payload FROM audit_events WHERE entity_id IN (SELECT value FROM json_each(?)) AND type IN ('invoice.created', 'invoice.issued', 'invoice.edited', 'stock.in', 'stock.item.updated') ORDER BY rowid", JSON.stringify([...docs.keys(), itemId]))) {
+        const doc = docs.get(act.id);
+        const payload = parseJson(act.payload, {});
+        if (act.type === "stock.item.updated") hands.push(act.at);
+        else if (act.type === "invoice.edited") doc?.edits.push({ at: act.at, changed: JSON.stringify(payload.before?.lines) !== JSON.stringify(payload.after?.lines) });
+        else if (doc) {
+          doc.first.to = act.at;
+          if (act.type === "stock.in") doc.price = Number(payload.unitPrice) || 0; // Düzelt karta yazmaz: yazıldığı andaki fiyat
+        }
+      }
+      const begin = store.get("SELECT MIN(changed_at) AS at FROM stock_price_history WHERE changed_at <> ''")?.at || "";
+      const { owned, added } = ownOldRows({ rows: priceRows(itemId), docs: [...docs.values()], hands, card: cardPriceOf(itemId), begin });
+      for (const row of owned) store.run("UPDATE stock_price_history SET new_price = ?, source_id = ?, source_price = ?, source_was = ? WHERE id = ?", row.newPrice, row.sourceId, row.sourcePrice, row.sourceWas, row.id);
+      for (const row of added) store.run("INSERT INTO stock_price_history (item_id, old_price, new_price, changed_at, source_id, source_price, source_was) VALUES (?, ?, ?, ?, ?, ?, ?)", itemId, row.oldPrice, row.newPrice, row.changedAt, row.sourceId, row.sourcePrice, row.sourceWas);
     },
     publish: (user, itemIds) => itemIds.forEach(itemId => changed(user, { itemId })),
   };
@@ -932,8 +975,8 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
           // 2.5.0 İzleyen tur 2 — İş 5 (§20.5): geri yüklenen müşteri iadesi kartı yeniden küçültür (silmede geri büyümüştü; kayıtla).
           if (move.reason === "return" && move.pay === "account" && plans()?.trimCovers) cards = trimReturn(user, entry.ref, move.accountId, accountNote(item, move)).map(plan => plan.id);
         }
-        // 2.5.5 G4: silinirken geri alınan Alış Fiyatı, kart o günden beri elle değişmediyse olağan fiyat değişikliği olarak yeniden yazılır.
-        if (payload.cardPrice && Math.abs(Number(store.get("SELECT unit_price AS price FROM stock_items WHERE id = ?", item.id).price) - payload.cardPrice.to) < 0.005) store.run("UPDATE stock_items SET unit_price = ?, updated_at = ? WHERE id = ?", payload.cardPrice.from, now(), item.id);
+        // 2.5.5 G4: silinirken geçmişten çıkan Alış Fiyatı kendi yerine döner (sonraki alış ve elle verilen fiyat korunur).
+        invoiceStock.returnPrice(item.id, { user, sourceId: entry.ref });
         trash.markRestored(entry.id, user);
         audit(user, "stock.move.restored", entry.ref, { itemId: item.id, kind: move.kind, qty: move.qty });
       },
