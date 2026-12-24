@@ -1,0 +1,17 @@
+ERROR: test_denetim_acik_borc_arti_alinan_para (__main__.BakimB26.test_denetim_acik_borc_arti_alinan_para)
+AttributeError: type object 'Model' has no attribute '_gider_olcu'. Did you mean: '_gider_dene'?
+FAIL: test_ayni_gun_baska_odeme_once (__main__.BakimB26.test_ayni_gun_baska_odeme_once)
+AssertionError: Tuples differ: (0, 300000, [('odeme:O2', 300000)]) != (300000, 0, [])
+FAIL: test_ayni_gun_borcu_once_kapanir (__main__.BakimB26.test_ayni_gun_borcu_once_kapanir)
+AssertionError: Tuples differ: (0, 100000, [('borc:B1', 100000)], [{'fatu[70 chars]0'}]) != (100000, 0, [], [])
+FAIL: test_s95_satis_alis_ve_ayni_gun (__main__.BakimB26.test_s95_satis_alis_ve_ayni_gun)
+AssertionError: Tuples differ: (0, 100000) != (100000, 0)
+FAIL: test_gider_devirden_once_yazilan (__main__.BakimB25.test_gider_devirden_once_yazilan)
+AssertionError: Tuples differ: (200000, 500000) != (700000, 0)
+FAIL: test_gider_kilitli_netlesme_korunur (__main__.BakimB25.test_gider_kilitli_netlesme_korunur)
+AssertionError: Tuples differ: (200000, 500000, [{'k': 'fatura:F1', 'tur'[70 chars]1'}]) != (700000, 0, [])
+FAILED (failures=5, errors=1)
+# tests 19
+# pass 13
+# fail 6
+# skipped 0

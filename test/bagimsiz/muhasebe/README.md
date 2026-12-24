@@ -25,7 +25,7 @@ ve çelişirse O geçer. Bölüm bulma: satır numarası değil kural numarası 
 | **Değersiz Alacak: kısmi yazım, KDV payı** | **Bakım 23 İ23-12** | **Bakım 24 İ24-4** (Mevcut Borç kartının içindeki faturada pay 0) |
 | **Alacak Yaz'ın nedeni (611 / 770.90)** | **Bakım 23 İ23-10** | — |
 | Gider türü ve hesabı | Bakım 2 R17; bakım 13 Ü3 | Bakım 23 İ23-11 (Diğer Giderler → 770; boş tür AÇIK SORU); **bakım 24 İ24-1** (soru kapandı: alan yazılmazsa 770; gerçekten boş tür 770.90, dilde yok) |
-| Gider Ödemesi, Karşılığını Yaz | Bakım 15 İ15-1 | **Bakım 25 İ25-6** (borç sırası, alınan para, iade borcu, sonradan işaretleme, cari değişimi); bakım 23 İ23-14'ün ölçüsü yerine |
+| Gider Ödemesi, Karşılığını Yaz | Bakım 15 İ15-1; ölçü **bakım 26 İ26-1, İ26-3** | **Bakım 25 İ25-6** (borç sırası, alınan para, iade borcu, sonradan işaretleme, cari değişimi); bakım 23 İ23-14'ün ölçüsü yerine; **bakım 26** İ25-6'nın ölçüdeki "netleşme geri alınır" sözünün ve bakım 25'in 2. sorusunun yerine: kapanmış çift açılmaz (İ26-1), deneme gün sonunda (İ26-3), S95 yalnız borcu sonradan silinen ödemede (İ26-4) ve ölçü görünümünde bütün parada (İ26-5), yıl sınırı aynı (İ26-6) |
 | Ödeme Hatırlatma, Ödeme Sözü | Bakım 2 R13; bakım 8 W12, W13 | Bakım 9 P1 – P4; K-D KD7 (devir) |
 | Açılış eşleştirme, "Açılış Olabilir" (KG-16) | Bakım 2 R18; bakım 8 W1 – W5 | Bakım 13 Ü16; K-D KD3 (devri durdurur) |
 | Kasa açılışı ve açılıştan önceki hareket | Bakım 2 R8; bakım 3 T9 – T13 | Bakım 4 Y15 – Y18; bakım 5 Z9; bakım 6 X7 – X13; bakım 12 Ş16 |
@@ -3570,3 +3570,32 @@ Geriye tarihli ödeme (bakım 25'in 1. sorusu): okuma (A) KALIR, kod değişmez.
 Öbür okuma (S95 tahsilata uygulanmaz): A 0, gider 8.000, borcumuz 50.000.
 
 Sıra: bu bölüm → elle beklenenler (model değişmeden commit) → model → öz test → mutant → eski kâhin kırmızısı → fark → dizin.
+
+### Kaynaklar ve bağımsızlık (bakım 26)
+- Okunan: `CLAUDE.md` (oturum bağlamında), görev metni, girdi (tamamı), `kahin-3-girdi.md` §6, bu README'nin dizini, bakım 25 ve İ15-1; `model.py`, `senaryolar_elle.py`, `test_model.py`, `mutasyon.py`, `uretici.py`, `uret_beklenen.py` (gereken yerleri); kural kitabında yalnız "S95 / S97 / netleşme" araması (S95 metni orada yok).
+- Okunmayan: `server/`, `client/`, `bulut/`, `packaging/`, `tools/` (yalnız `kanit.mjs` koşuldu), programın testleri, sürücü, iş listeleri, öbür `docs/devir/**`, öbür kâhinler. Program koşulmadı.
+
+### Kod sırasında netleşen (bakım 26; tablo değiştirilmedi)
+- `test_ayni_gun_borcu_once_kapanir`: ilk yazılışta çift satış ↔ Alacak Yaz idi. Açık Faturalar görünümünde o Alacak Yaz açıktır (İ25-2) ve ödeme vadesi önce gelen onu kapatır; beklenen yanlıştı. Modelin ilk koşusundan SONRA görüldü, çift Borç Yaz ↔ Alacak Yaz yapıldı.
+- Kilitli dönemdeki netleşmeyi S95 tahsilatta da açmaz (karar (3)'ün ölçüye uygulanışı; `test_s95_kilitli_netlesme_korunur`): çift kilitten önce, tahsilat kilitten sonraysa A farklı çıkar. Örnek 2'nin yıl sınırı bundan etkilenmez (tahsilat yok).
+- Devir satırıyla taşınan alınan para artık ölçü görünümünden hesaplanır (gp15v); satırın kendisi ve öbür sayıları AYNEN.
+- Üreticinin "devirden önce yazılan Ocak ödemesi" kısıtı (bakım 25) İ26-6 ile gereksizleşti; kaldırılmadı (SONRAKİ SÜRÜME).
+
+### Senaryolar (bakım 26) ve ders 59 — "hangi yanlış kod bu testi geçerdi?" (ayrıntı senaryo yorumlarında)
+| Senaryo | Konu | Yakalanan yanlış kod | Tek başına yakalamadığı |
+|---|---|---|---|
+| gp07 (değişti) | örnek 2, baştan ve sonradan | kapanmış satış ↔ alış çiftini açan (gider 2.000) | yalnız fatura çiftini koruyan → gp14 |
+| gp13 / gp13k / gp13v | örnek 2 yıl sınırında | çifti açan (yalnız gp13 kırmızı) | — |
+| gp14 | örnek 7, baştan ve sonradan | Borç Yaz ↔ Alacak Yaz çiftini açan (gider 0) | — |
+| gp15 / gp15k / gp15v | örnek 8, S95 = A tahsilatta | S95'i tahsilata uygulamayan (8.000); devirde alınan parayı açık kalem görünümünden taşıyan | çifti ödemeye açan (gp15'te aynı 3.000) → gp07, gp14 |
+| gp16 / gp16b | örnek 9, bağsız ve bağlı, baştan ve sonradan | iadenin tamamını borç sayan (2.000); tahsilatı alınan para sayan (12.000, yalnız bağsız) | — |
+| gp17 | örnek 10 | ödeme gününü yazan (12.000), bugünkü borcu düşen (9.000), yalnız kalanı yazan (0) | — |
+
+### SÜRÜCÜ İÇİN (bakım 26)
+- Yeni işlem türü, rapor adı, `bilgi` değeri ve red kodu YOK.
+- Devir eşi olan senaryolar: gp13v ↔ gp13 / gp13k, gp15v ↔ gp15k; tek devir, K 31.12.2026, ödeme 10.01.2027.
+
+### KULLANICIYA SORULMALI / DENENMEYEN / BİLİNEN SINIRLAR (bakım 26)
+- **BAŞ MİMAR KARARI GEREKİYOR — S95 = A'nın tam metni.** Örnek 8 "S95 tahsilatta da işler" okumasıyla hesaplandı: A 5.000, gider 3.000, 45.000 borcumuz. S95 yalnız ödemeyi kapsıyorsa A 0, gider 8.000, 50.000 borcumuz. Teyit gp15, gp15k, gp15v ile iki birim testini etkiler; rastgele tohumların 56 ödemesinde iki okuma aynı A'yı verir.
+- **BİLİNEN SINIR:** açık kalem ve gecikmiş raporları S95'i işaretsiz ödeme ve tahsilata uygulamaz (bakım 25'teki gibi); yalnız ölçü uygular.
+- **DENENMEYEN:** tam mutasyon, ölçünün cari kâhiniyle karşılaştırması, programla karşılaştırma (ana oturum).

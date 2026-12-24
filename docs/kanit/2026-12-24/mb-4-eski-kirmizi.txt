@@ -1,0 +1,43 @@
+yeşil   gp01-b15-gider-odemesi-temel A
+yeşil   gp02-b15-gider-odemesi-duzelt-sil-kilit A
+yeşil   gp03-b15-karsiligini-yaz A
+yeşil   gp04-b15-devir-bilgi A
+yeşil   gp05-b15-gider-odemesi-komsular A
+yeşil   s215-b23-iptal-ters-kayit-a0 A
+yeşil   s228-b23-gider-odemesi-sonradan-isaret A
+yeşil   gp06-b25-gider-alinan-para-en-son A
+KIRMIZI gp07-b25-gider-onceki-netlesme A 
+     mz/satirlar/760/bakiye: beklenen 700000 bulunan 200000 
+     mz/satirlar/770.90/bakiye: beklenen 700000 bulunan 200000 
+     mz/satirlar/336|D1/bakiye: beklenen 0 bulunan 500000 
+     mz/satirlar/320|T2/bakiye: beklenen 0 bulunan 500000 
+     ak1: beklenen [] bulunan [{'k': 'fatura:F1', 'tur': 'fatura', 'kalan': 500000, 'vade': '2026-09-01', 'tarih': '2026-09-01'}] 
+     ak2: beklenen [] bulunan [{'k': 'fatura:F2', 'tur': 'fatura', 'kalan': 500000, 'vade': '2026-09-01', 'tarih': '2026-09-01'}] 
+     af1: beklenen [{'fatura': 'F1', 'kalan': 500000, 'vade': '2026-09-01', 'tarih': '2026-09-01'}, {'fatura': 'A1', 'kalan': -500000, 'vade': '2026-09-05', 'tarih': '2026-09-05'}] bulunan [{'fatura': 'F1', 'kalan': 500000, 'vade': '2026-09-01', 'tarih': '2026-09-01'}] 
+     g1/gecikmis: beklenen 0 bulunan 500000
+yeşil   gp08-b25-gider-iade-borcu A
+yeşil   gp09-b25-gider-iki-odeme-sonradan A
+yeşil   gp10-b25-gider-sonradan-alinan-para A
+yeşil   gp11-b25-gider-onceki-avans A
+yeşil   gp12-b25-gider-alinan-para-devirli A
+yeşil   gp12d-b25-gider-alinan-para-devirsiz A
+KIRMIZI gp13-b26-gider-yil-siniri A 
+     mz/satirlar/760/bakiye: beklenen 700000 bulunan 200000 
+     mz/satirlar/336|D1/bakiye: beklenen 0 bulunan 500000 
+     ak: beklenen [] bulunan [{'k': 'fatura:F1', 'tur': 'fatura', 'kalan': 500000, 'vade': '2026-09-01', 'tarih': '2026-09-01'}] 
+     af: beklenen [{'fatura': 'F1', 'kalan': 500000, 'vade': '2026-09-01', 'tarih': '2026-09-01'}, {'fatura': 'A1', 'kalan': -500000, 'vade': '2026-09-05', 'tarih': '2026-09-05'}] bulunan [{'fatura': 'F1', 'kalan': 500000, 'vade': '2026-09-01', 'tarih': '2026-09-01'}]
+yeşil   gp13k-b26-gider-yil-siniri-kilitli A
+yeşil   gp13v-b26-gider-yil-siniri-devirli A
+KIRMIZI gp14-b26-gider-kapanmis-borc-alacak-yaz A 
+     HATA: beklenen KeyError bulunan "mz/satirlar/760/bakiye: '760' yok"
+yeşil   gp15-b26-gider-s95-tahsilat A
+KIRMIZI gp15k-b26-gider-s95-tahsilat-kilitli A 
+     mz/satirlar/760/bakiye: beklenen 300000 bulunan 800000 
+     mz/satirlar/336|D1/bakiye: beklenen -4500000 bulunan -5000000
+KIRMIZI gp15v-b26-gider-s95-tahsilat-devirli A 
+     mz/satirlar/760/bakiye: beklenen 300000 bulunan 800000 
+     mz/satirlar/336|D1/bakiye: beklenen -4500000 bulunan -5000000
+yeşil   gp16-b26-gider-kismi-tahsilatli-iade-bagsiz A
+yeşil   gp16b-b26-gider-kismi-tahsilatli-iade-bagli A
+yeşil   gp17-b26-gider-sonradan-once-alinan-sonra-alis A
+# senaryo 25 kirmizi 5

@@ -1,0 +1,79 @@
+temel 41 0
+ÖLDÜ B132g İ15-1 G2: A'ya tahsilat kaynaklı alınan avans da girer (12/41)
+      test_gider_kismi_iade_ve_fazla_tahsilat → AssertionError: Tuples differ: (0, -30000) != (20000, -50000)
+      test_iade_borcu_iki_odemede_bir_kez → AssertionError: Tuples differ: (0, -30000) != (20000, -50000)
+      test_s95_kilitli_netlesme_korunur → AssertionError: Tuples differ: (0, -4200000) != (800000, -5000000)
+      test_s95_paranin_kapattigi_acilmaz → AssertionError: Tuples differ: (100000, 0, []) != (400000, -300000, [('tahsilat:P1', -300000)])
+ÖLDÜ B23H sonradan işarette ölçü ödeme gününün görüntüsü (8/41)
+      test_gider_sonradan_kalan_yok → AssertionError: Tuples differ: ([], 300000, -300000) != ([], 0, 0)
+      test_gp07_b25_gider_onceki_netlesme → AssertionError: 1000000 != 700000 : gp07-b25-gider-onceki-netlesme [A] mz/satirlar/770.90/bakiye
+      test_gp10_b25_gider_sonradan_alinan_para → AssertionError: 900000 != 500000 : gp10-b25-gider-sonradan-alinan-para [A] mz/satirlar/770/bakiye
+      test_gp15_b26_gider_s95_tahsilat → AssertionError: 800000 != 300000 : gp15-b26-gider-s95-tahsilat [A] mz/satirlar/770/bakiye
+ÖLDÜ B25F alınan para açık borç sayılır (15/41)
+      test_gider_kismi_iade_ve_fazla_tahsilat → AssertionError: Tuples differ: (0, -30000) != (20000, -50000)
+      test_iade_borcu_iki_odemede_bir_kez → AssertionError: Tuples differ: (0, -30000) != (20000, -50000)
+      test_s95_kilitli_netlesme_korunur → AssertionError: Tuples differ: (0, -4200000) != (800000, -5000000)
+      test_s95_paranin_kapattigi_acilmaz → AssertionError: Tuples differ: (100000, 0, []) != (400000, -300000, [('tahsilat:P1', -300000)])
+ÖLDÜ B25F2 önceki günlerin netleşmesi geri alınmaz (6/41)
+      test_borc_sonradan_silinirse_genel_sira → AssertionError: Tuples differ: (0, 300000, [('odeme:O1', 300000)]) != (0, 300000, [('fatura:F1', 300000)])
+      test_s95_kilitli_netlesme_korunur → AssertionError: Tuples differ: (800000, -5000000) != (300000, -4500000)
+      test_s95_satis_alis_ve_ayni_gun → AssertionError: Tuples differ: (400000, -300000) != (100000, 0)
+      test_gp15_b26_gider_s95_tahsilat → AssertionError: 800000 != 300000 : gp15-b26-gider-s95-tahsilat [A] mz/satirlar/760/bakiye
+ÖLDÜ B25F3 iade borcu alınan para sayılır (4/41)
+      test_gider_kismi_iade_ve_fazla_tahsilat → AssertionError: Tuples differ: (80000, -110000) != (20000, -50000)
+      test_iade_borcu_iki_odemede_bir_kez → AssertionError: Tuples differ: (80000, -110000) != (20000, -50000)
+      test_gp08_b25_gider_iade_borcu → AssertionError: 1200000 != 200000 : gp08-b25-gider-iade-borcu [A] mz/satirlar/760/bakiye
+      test_gp16_b26_gider_kismi_tahsilatli_iade_bagsiz → AssertionError: 1200000 != 600000 : gp16-b26-gider-kismi-tahsilatli-iade-bagsiz [A] mz/satirlar/760/bakiye
+ÖLDÜ B25F4 sonradan işarette yalnız kalan gider olur (4/41)
+      test_gp09_b25_gider_iki_odeme_sonradan → AssertionError: 600000 != 800000 : gp09-b25-gider-iki-odeme-sonradan [A] mz/satirlar/770/bakiye
+      test_gp10_b25_gider_sonradan_alinan_para → AssertionError: 200000 != 500000 : gp10-b25-gider-sonradan-alinan-para [A] mz/satirlar/760/bakiye
+      test_gp15_b26_gider_s95_tahsilat → KeyError: "mz/satirlar/770/bakiye: '770' yok"
+      test_gp17_b26_gider_sonradan_once_alinan_sonra_alis → KeyError: "mz/satirlar/760/bakiye: '760' yok"
+ÖLDÜ B25F5 ödemeden sonra alınan para da gider olur (1/41)
+      test_gp10_b25_gider_sonradan_alinan_para → AssertionError: 900000 != 500000 : gp10-b25-gider-sonradan-alinan-para [A] mz/satirlar/770/bakiye
+ÖLDÜ B25F6 başka ödemenin kapattığı borç geri açılır (1/41)
+      test_borc_silinince_baska_odemenin_kapattigi_acilmaz → AssertionError: Tuples differ: (0, 300000, [('odeme:O0', 300000)]) != (0, 300000, [('odeme:O1', 300000)])
+ÖLDÜ B25F7 aynı günün netleşmesi de geri alınır (1/41)
+      test_s95_satis_alis_ve_ayni_gun → AssertionError: Tuples differ: (100000, 0) != (400000, -300000)
+ÖLDÜ B25F8 kilitli netleşme geri alınır (1/41)
+      test_s95_kilitli_netlesme_korunur → AssertionError: Tuples differ: (300000, -4500000) != (800000, -5000000)
+ÖLDÜ B25F9 devir satırındaki alınan para borç sayılır (2/41)
+      test_gp12_b25_gider_alinan_para_devirli → KeyError: "mz/satirlar/770/bakiye: '770' yok"
+      test_gp15v_b26_gider_s95_tahsilat_devirli → KeyError: "mz/satirlar/760/bakiye: '760' yok"
+ÖLDÜ B25F10 cari değişince A eski caridekiyle kalır (1/41)
+      test_gider_cari_degisince_yeniden → AssertionError: Tuples differ: (900000, -300000, 0) != (600000, 0, 0)
+ÖLDÜ B25F11 iade borcu ikinci kez kapanır (1/41)
+      test_iade_borcu_iki_odemede_bir_kez → AssertionError: Tuples differ: (0, -30000) != (20000, -50000)
+ÖLDÜ B26A ölçü kapanmış çifti yeniden açar (10/41)
+      test_gider_ayni_gun_netlesmesi_kesin → AssertionError: Tuples differ: (200000, 500000) != (700000, 0)
+      test_gider_devirden_once_yazilan → AssertionError: Tuples differ: (200000, 500000) != (700000, 0)
+      test_gider_kilitli_netlesme_korunur → AssertionError: Tuples differ: (200000, 500000, [{'k': 'odeme:O1', 'tur':[68 chars]0'}]) != (700000, 0, [])
+      test_ayni_gun_borcu_once_kapanir → AssertionError: Tuples differ: (0, 100000, [('borc:B1', 100000)], []) != (100000, 0, [], [])
+ÖLDÜ B26A2 sonradan işaretleme kapanmış çifti yeniden açar (2/41)
+      test_gp07_b25_gider_onceki_netlesme → AssertionError: 200000 != 700000 : gp07-b25-gider-onceki-netlesme [A] mz/satirlar/770.90/bakiye
+      test_gp14_b26_gider_kapanmis_borc_alacak_yaz → KeyError: "mz/satirlar/770/bakiye: '770' yok"
+ÖLDÜ B26B iadenin tamamı borç sayılır (5/41)
+      test_gider_kismi_iade_ve_fazla_tahsilat → AssertionError: Tuples differ: (0, -30000) != (20000, -50000)
+      test_iade_borcu_iki_odemede_bir_kez → AssertionError: Tuples differ: (0, -30000) != (20000, -50000)
+      test_gp16b_b26_gider_kismi_tahsilatli_iade_bagli → AssertionError: 200000 != 600000 : gp16b-b26-gider-kismi-tahsilatli-iade-bagli [A] mz/satirlar/760/bakiye
+      test_gp08_b25_gider_iade_borcu → KeyError: "mz/satirlar/760/bakiye: '760' yok"
+ÖLDÜ B26C S95 ölçüde tahsilata uygulanmaz (5/41)
+      test_s95_kilitli_netlesme_korunur → AssertionError: Tuples differ: (800000, -5000000) != (300000, -4500000)
+      test_s95_satis_alis_ve_ayni_gun → AssertionError: Tuples differ: (400000, -300000) != (100000, 0)
+      test_gp15_b26_gider_s95_tahsilat → AssertionError: 800000 != 300000 : gp15-b26-gider-s95-tahsilat [A] mz/satirlar/760/bakiye
+      test_gp15k_b26_gider_s95_tahsilat_kilitli → AssertionError: 800000 != 300000 : gp15k-b26-gider-s95-tahsilat-kilitli [A] mz/satirlar/760/bakiye
+ÖLDÜ B26D deneme gün sonunu beklemez (2/41)
+      test_ayni_gun_baska_odeme_once → AssertionError: Tuples differ: (0, 300000, [('odeme:O2', 300000)]) != (300000, 0, [])
+      test_gp17_b26_gider_sonradan_once_alinan_sonra_alis → AssertionError: 900000 != 1000000 : gp17-b26-gider-sonradan-once-alinan-sonra-alis [A] mz/satirlar/760/bakiye
+ÖLDÜ B26E devirde alınan para açık kalem görünümünden (1/41)
+      test_gp15v_b26_gider_s95_tahsilat_devirli → AssertionError: 800000 != 300000 : gp15v-b26-gider-s95-tahsilat-devirli [A] mz/satirlar/760/bakiye
+ÖLDÜ B26F yazılmış ödeme netleşmeyi girişte geri alır (4/41)
+      test_ayni_gun_baska_odeme_once → AssertionError: Tuples differ: (0, 300000, [('odeme:O2', 300000)]) != (300000, 0, [])
+      test_ayni_gun_borcu_once_kapanir → AssertionError: Tuples differ: (100000, 0, [], [{'fatura': 'A1', 'kalan': -300000, 'vade'[35 chars]0'}]) != (100000, 0, [], [])
+      test_gp07_b25_gider_onceki_netlesme → AssertionError: 200000 != 700000 : gp07-b25-gider-onceki-netlesme [A] mz/satirlar/770.90/bakiye
+      test_gp14_b26_gider_kapanmis_borc_alacak_yaz → KeyError: "mz/satirlar/770/bakiye: '770' yok"
+ÖLDÜ B26G borcu silinen ödeme netleşmeyi geri almaz (1/41)
+      test_borc_sonradan_silinirse_genel_sira → AssertionError: Tuples differ: (0, 300000, [('odeme:O1', 300000)]) != (0, 300000, [('fatura:F1', 300000)])
+# tests 21
+# pass 21
+# fail 0
