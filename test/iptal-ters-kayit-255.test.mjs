@@ -330,6 +330,78 @@ describe("İptal ters kaydı: iade, tevkifat, şüpheli, banka masrafı", () => 
   });
 });
 
+describe("İptal ters kaydı: stoklu belge ve Gelir Tablosu / Bilanço (§3.8)", () => {
+  const gelir = async (D, to) => {
+    const r = await D.oku(`financial-statements/income-statement?from=2026-01-01&to=${to}`);
+    return { kar: r.subtotals.donemNetKari / 100, maliyet: r.smm.minor / 100, fark: r.smm.differenceMinor, uyari: r.kesinDegil.map(item => item.kod).filter(kod => /153/.test(kod)) };
+  };
+  const bilancoFark = async (D, date) => (await D.oku(`financial-statements/balance-sheet?date=${date}`)).fark;
+  const kalem = (urun, qty, unitPrice, vatRate = 20) => ({ itemId: urun, name: "Defter", unit: "Adet", qty, unitPrice, discountRate: 0, vatRate });
+
+  it("17: stoklu alış sonraki ay iptal, satış yok — iki tarihte de maliyet 0, kâr 0, 153 farkı uyarısı yok", async () => {
+    const D = await ac("2026-02-12", { fxEnabled: true });
+    const S = await D.cari("Satıcı", "supplier");
+    const urun = await D.urun("Defter");
+    const a = await D.fatura(S, "2026-02-12", { kind: "purchase", scenario: "goods_purchase", lines: [kalem(urun, 10, 200)] });
+    D.gun("2026-03-05");
+    await D.iptal(a);
+    for (const gun of ["2026-02-28", "2026-03-31"]) {
+      assert.deepEqual(await gelir(D, gun), { kar: 0, maliyet: 0, fark: 0, uyari: [] }, `${gun} (§3.8 yoksa 28.02'de kâr −2.000)`);
+      assert.equal(await bilancoFark(D, gun), 0);
+    }
+    assert.deepEqual(await D.stok(urun), [], "stok kartı bugünkü gibi: hareket yok");
+    assert.equal((await D.oku("financial-statements/stock-valuation?date=2026-02-28")).totals.dssMinor, 0, "Stok Değerleme bugünkü hareketleri okur");
+    // Dövizli alış: değer deftere yazılan TL neti (kur × net, kuruşa yuvarlı).
+    const b = await D.fatura(S, "2026-03-05", { kind: "purchase", scenario: "goods_purchase", currency: "USD", rate: 41.2345, lines: [kalem(urun, 3, 7.77)] });
+    D.gun("2026-04-02");
+    await D.iptal(b);
+    assert.deepEqual(await gelir(D, "2026-03-31"), { kar: 0, maliyet: 0, fark: 0, uyari: [] }, "dövizli");
+    await saglam(D, "17");
+  });
+
+  it("18: satılan malın faturası sonraki ay iptal — 28.02 kârı iptalden önceki gibi, 31.03 kârı 0", async () => {
+    const D = await ac("2026-01-10");
+    const S = await D.cari("Satıcı", "supplier");
+    const M = await D.cari("Müşteri");
+    const urun = await D.urun("Defter");
+    await D.fatura(S, "2026-01-10", { kind: "purchase", scenario: "goods_purchase", lines: [kalem(urun, 10, 300)] });
+    D.gun("2026-02-10");
+    const f = await D.fatura(M, "2026-02-10", { lines: [kalem(urun, 10, 500)] });
+    const once = await gelir(D, "2026-02-28");
+    assert.equal(once.kar, 2000);
+    D.gun("2026-03-05");
+    await D.iptal(f);
+    assert.deepEqual(await gelir(D, "2026-02-28"), once, "§3.8 yoksa 5.000");
+    assert.equal((await gelir(D, "2026-03-31")).kar, 0);
+    assert.deepEqual(await D.stok(urun), ["+10 → 10"]);
+    await saglam(D, "18");
+  });
+
+  it("alıştan ve satıştan iadenin iptali: 28.02 kârı iptalden önceki gibi, iptalden sonra iadesiz kâr", async () => {
+    const D = await ac("2026-01-10");
+    const S = await D.cari("Satıcı", "supplier");
+    const M = await D.cari("Müşteri");
+    const urun = await D.urun("Defter");
+    const a = await D.fatura(S, "2026-01-10", { kind: "purchase", scenario: "goods_purchase", lines: [kalem(urun, 10, 300)] });
+    const f = await D.fatura(M, "2026-01-10", { lines: [kalem(urun, 4, 500)] });
+    const iadesiz = await gelir(D, "2026-01-31"); // 2.000 − 4 × 300 = 800
+    assert.equal(iadesiz.kar, 800);
+    const satir = async id => (await D.oku(`invoices/${id}`)).lines[0].id;
+    D.gun("2026-02-10");
+    const ai = await D.fatura(S, "2026-02-10", { kind: "purchase_return", originalId: a, number: "AI-1", lines: [{ originLineId: await satir(a), ...kalem(urun, 2, 300) }] });
+    const si = await D.fatura(M, "2026-02-10", { kind: "sale_return", originalId: f, lines: [{ originLineId: await satir(f), ...kalem(urun, 1, 500) }] });
+    const once = await gelir(D, "2026-02-28"); // satış 2.000 − 500 = 1.500; maliyet 3 × 300 = 900
+    assert.equal(once.kar, 600);
+    D.gun("2026-03-05");
+    await D.iptal(ai);
+    await D.iptal(si);
+    assert.deepEqual(await gelir(D, "2026-02-28"), once);
+    assert.deepEqual([(await gelir(D, "2026-03-31")).kar, (await gelir(D, "2026-03-31")).fark], [800, 0]);
+    assert.equal(await bilancoFark(D, "2026-02-28"), 0);
+    await saglam(D, "iadeler");
+  });
+});
+
 describe("İptal ters kaydı: Sil, geri yükle, eski iptal, yarıda kalan", () => {
   it("21: mahsup yapılmamış ayın faturası Sil → geri yükle — 'İptal Edildi', defterde maddesi yok", async () => {
     const D = await ac("2026-02-10");
