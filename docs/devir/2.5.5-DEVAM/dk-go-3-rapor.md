@@ -12,3 +12,7 @@ Betikler /root/destek-ortam/dk-go-3/betik/{form,toplu,devir}.mjs; çıktılar /r
    "Bu tarihte açık borcunuz yok: ödemenin tamamı gider karşılığı yazılır, sonraki tarihli borcunuz açık kalır." + "Bu ödeme carinin vadesi en önce gelen açık borcundan … başlayarak kapatır".
    Kayıt: karşılık 2.000, borç 3.000 açık (birinci cümle doğru). Kök: syncFifo yalnız formun "change"inde; yanıt gelince ve yazarken ("input") çağrılmıyor. (hücre b; yazarken a)
 3. DÜŞÜK (Z1) — ilk açık borç yanıtı düşer (kutu görünür, işaretlenir), tarih değişir, yeni yanıt gelmeden Kaydet: kutu gizlenir, istekte expense yok, işaret kaybolur. (hücre f)
+4. ORTA (Z4; bu turun kendi kararı "bütün Gider Türü seçimleri durur") — Toplu pencerede yanıtı düşen denemeden sonra tür ve kutu sessizce sıfırlanır: 'Aa Bir' seçili, yanıt düşer (sunucuya yazılmıştır);
+   'Aa Üç' işaretlenir, türü Yakıt yapılır; Karşılığını Yaz → "Önceki denemeniz kaydedilmişti; liste yenilendi…", 'Aa Üç' işaretsiz ve Diğer Giderler. Yeniden işaretlenip basılınca veri tabanı: 3.000 'other' (Yakıt değil).
+   Kök: request-id-reused dalı `load()` ile (seçimler verilmeden) yeniler. (toplu.mjs hücre a)
+5. DÜŞÜK (Z4) — Aynı durumda liste yazılabilir ödemesiz kalırsa (tek ödemelik pencere) "Önceki denemeniz kaydedilmişti" cümlesi hiç görünmez (cümlenin yeri formla birlikte silinir); bildirim de yok. (hücre b)
