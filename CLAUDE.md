@@ -256,7 +256,7 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
   kullanıcıya açıkça söylenir. DÜŞÜK bulgu sonraki sürüme; UD + windows.yml ×2 aynı commit'te.
 
 ## Açık iş (yalnız güncel; eski blokların TAM metni `docs/GECMIS-KARARLAR.md`, son: "Arşiv 24.12.2026 (1)")
-- DURUM 60 — 2.5.4 ANA DALDA (24.12.2026 01:22 UTC; birleşim 71977e9ca, ceougur/ofis---y-netimi#46; son kod t254-son = ace3aad17). KALAN: ana dalın CI'si → imzalı paket + kurulum → dosyalar kullanıcıya →
+- DURUM 60 — 2.5.4 ANA DALDA (24.12.2026 01:22 UTC; birleşim 71977e9ca, ceougur/ofis---y-netimi#46; son kod t254-son = ace3aad17). Ana dalın CI'si yeşil; imzalı paket, kurulum ve arşiv 24.12'de kullanıcıya verildi. KALAN:
   YAYINI KULLANICI AÇAR (v2.5.4) → canlı denetim → site kılavuzu PR'ı. Yayındaki sürüm 2.5.3 (v2.5.3 = b582e780a). Birleştirme onayı yalnız 2.5.4 içindi, sonrakine GEÇMEZ. Teslim notu docs/devir/2.5.4-DEVAM/TESLIM-NOTU.md.
 - SÜREN 2.5.5: plan docs/devir/2.5.5-PLAN-TASLAK.md, iş listesi docs/devir/2.5.5-IS-LISTESI.md (+ -KAYIT), dalga planı docs/devir/2.5.5-DEVAM/DALGA-1.md, iş emirleri ve görev metinleri docs/devir/2.5.5-DEVAM/
   (taban etiketi t255-taban). İLK KOD DALGASI 24.12.2026 02:03 UTC'de AÇILDI (D BM-255-DALGA-1; yedi ajan, ZEMİN ana oturumda); 2.5.5'in kodu çalışma dalına ve GitHub'a son aday kapısından önce girmez (yalnız yedek dalları). 2.5.4'ün kaydı: docs/devir/2.5.4-IS-LISTESI.md (+ -KAYIT).
