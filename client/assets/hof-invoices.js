@@ -3771,15 +3771,15 @@
     const at = last.at ? ` · ${HOF.formatDate(String(last.at).slice(0, 10))} ${String(last.at).slice(11, 16)}` : "";
     return last.ok ? { cls: "is-ok", text: `Bağlantı kuruldu${at}` } : { cls: "is-cancelled", text: `Bağlantı kurulamadı${at}: ${last.message || ""}` };
   }
-  // Görünüm önizlemesi: şablon tarayıcının XSLT işlemcisiyle (XSLTProcessor) işlenir — entegratörün göreceği şablonun aynısı. Çıktı
+  // Görünüm önizlemesi: entegratöre giden şablonun aynısı; 2.5.5'ten beri hof-xslt.js çizer (tarayıcılar kendi XSLT işlemcisini kaldırdı). Çıktı
   // betiksiz (sandbox) çerçevede gösterilir.
   function showViewPreview({ xml, xslt }) {
-    const parser = new DOMParser();
-    const processor = new XSLTProcessor();
-    processor.importStylesheet(parser.parseFromString(xslt, "application/xml"));
-    const result = processor.transformToDocument(parser.parseFromString(xml, "application/xml"));
-    const html = result?.documentElement ? `<!doctype html>${result.documentElement.outerHTML}` : "";
-    if (!html) return HOF.toast("Önizleme hazırlanamadı.", { type: "error" });
+    let html;
+    try {
+      html = HOF.xslt.render(xml, xslt);
+    } catch {
+      return HOF.toast("Önizleme hazırlanamadı.", { type: "error" });
+    }
     const preview = HOF.modal({ title: "e-Belge Görünümü Önizlemesi", eyebrow: "FATURA", size: "wide", body: '<p class="hof-muted">Örnek belge: firma bilgileriniz ve örnek bir müşteriyle. Kayıt yazılmaz, numara harcanmaz.</p><div data-integ-preview></div>' });
     const frame = document.createElement("iframe");
     frame.setAttribute("sandbox", "");

@@ -5218,7 +5218,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     sendBuffer(res, pdf, { type: "application/pdf", name: `${safeName(row.number || "Taslak Fatura")} ${safeName(parseJson(row.partyJson, {}).name || row.accountName)}.pdf`, inline: url.searchParams.get("download") !== "1" });
   });
   // Görünüm önizlemesi (Entegratör Ayarları → Görünüm → Önizle): firmanın bilgisiyle ÖRNEK bir e-Fatura (kayıt yazılmaz, numara harcanmaz) ve
-  // ekrandaki (kaydedilmemiş olabilir) görünüm seçimleriyle şablon. Tarayıcı XSLT'yi kendisi işler (XSLTProcessor) — entegratörün göreceği şablon.
+  // ekrandaki (kaydedilmemiş olabilir) görünüm seçimleriyle şablon — entegratörün göreceği şablon. Çizimi istemcide hof-xslt.js yapar.
   router.post("/api/workspace/invoices/view-preview", async ({ req, res }) => {
     auth.requirePermission(req, "invoices.settings");
     requireEdoc();
