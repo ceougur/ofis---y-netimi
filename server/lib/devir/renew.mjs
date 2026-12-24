@@ -14,6 +14,7 @@ import { nextDayOf, writeOpenings } from "./apply.mjs";
 import { ARCHIVE_ROOT, archiveDirOf, archiveFileOf, readArchiveFacts, readDevirYears } from "./archives.mjs";
 import { ARCHIVE_TRASH_DIR } from "./swap.mjs";
 import { invoiceItemKey, invoiceShareKey } from "./doubtful-piece.mjs";
+import { mergePrices, near, ownedRowsOf, priceRowsOf } from "../stock-price.mjs";
 
 export const RENEW_JOURNAL = "devri-yenile.json";
 export const DEVIR_SOURCE_FILE = "devir-kaynagi.sqlite";
@@ -50,7 +51,7 @@ const ident = name => {
 const minorOf = value => Math.round((Number(value) || 0) * 100);
 
 // Farka girmeyen tablolar: türetilmiş (donmuş defter, Mutabakat Günlüğü), iz / anahtar (denetim izi, istek anahtarı), çöp kutusu (oturumda silmenin izi bugünün tarihiyle — K sonrası sayılırdı),
-// ürün fiyat geçmişi (kartı izler; K'deki fiyat geçmişten okunur), ortak katman (O sınıfı). Ayarlar ayrı (yeni yıla taşınmaz; raporda listelenir).
+// ürün fiyat geçmişi (kartı izler; K'deki fiyat geçmişten okunur; kendi birleşimi var — mergeCardPrices), ortak katman (O sınıfı). Ayarlar ayrı (yeni yıla taşınmaz; raporda listelenir).
 const DIFF_SKIP = new Set(["audit_events", "integrity_log", "request_keys", "ledger_snapshots", "ledger_snapshot_runs", "ledger_valuation_cards", "edoc_usage", "edoc_usage_meta", "edoc_usage_defter", "backup_meta", "trash", "deleted_records", "source_snapshots", "stock_price_history", "settings", "chat_conversations", "chat_members", "chat_messages", "message_sends", "wa_batches", "wa_jobs", "wa_job_pdfs"]);
 // A sınıfının yeni yılda HER ZAMAN duran tabloları (budanmaz): D gibi birleştirilir, devrin işaret sütunları karşılaştırmaya girmez.
 const NEVER_PRUNED = new Set(["plans", "plan_items"]);
@@ -275,6 +276,43 @@ export function planItemsOf(plan) {
   return addInvoiceShares(out, (plan?.newYear?.supheli || []).flatMap(row => (row.parcalar || []).map(piece => [piece.kimlik, piece.minor])));
 }
 
+// Kartın Alış Fiyatı'nı alışlar yazar (S-255-18 = A): genel karşılaştırmaya ve yazmaya girmez, geçmişiyle birleşir (mergeCardPrices).
+const OWN_MERGE = Object.freeze({ stock_items: ["unit_price"] });
+/**
+ * Ürün kartının Alış Fiyatı: oturumda düzeltilen / iptal edilen eski alış ile yeni yılda girilen alış TEK geçmişte, yazıldıkları sırayla yeniden yürür — hepsi devredilmemiş dosyada yazılmış gibi.
+ * Kesim gününe kadarki alışlar oturumdan (`s`), sonrakiler yeni yıl dosyasından okunur. Fiyat oturumda ELLE değiştirildiyse ve yeni yılda da değiştiyse öbür kart alanları gibi DURUR.
+ */
+function mergeCardPrices(store, K, clash) {
+  const lines = schema => `SELECT item_id AS id, changed_at, old_price, new_price FROM ${schema}.stock_price_history`;
+  const items = store.all(`SELECT id FROM (${lines("s")} EXCEPT ${lines("b")}) UNION SELECT id FROM (${lines("b")} EXCEPT ${lines("s")})
+    UNION SELECT x.id FROM s.stock_items x JOIN b.stock_items y ON y.id = x.id WHERE x.unit_price IS NOT y.unit_price`).map(row => row.id);
+  let merged = 0;
+  for (const id of items) {
+    const [live, base, fixed] = ["main", "b", "s"].map(schema => store.get(`SELECT unit_price AS price FROM ${schema}.stock_items WHERE id = ?`, id));
+    if (!live || !fixed) continue; // çıkarılmış satır (item_id '') ya da yeni yılda olmayan ürün
+    const session = ownedRowsOf(store, id, "s");
+    const own = ownedRowsOf(store, id, "main");
+    const shared = new Set(priceRowsOf(store, id, "b").map(row => row.changedAt));
+    if (base && live.price !== base.price && session.some(row => row.sourceId === "" && !shared.has(row.changedAt))) {
+      clash.push({ tablo: "stock_items", satir: id, neden: "iki-yerde-degisti" });
+      continue;
+    }
+    for (const row of session) shared.add(row.changedAt);
+    // Devirden önce girilmiş, kesim gününden sonraki tarihli alış yeni yılda silindiyse satırı gelmez.
+    const source = alias => `COALESCE(NULLIF(${alias}.invoice_id, ''), ${alias}.id)`;
+    const gone = new Set(store.all(
+      `SELECT DISTINCT ${source("m")} AS id FROM s.stock_moves m WHERE m.item_id = ?1 AND m.kind = 'in' AND m.date > ?2 AND NOT EXISTS (SELECT 1 FROM main.stock_moves x WHERE x.item_id = ?1 AND x.kind = 'in' AND ${source("x")} = ${source("m")})`, id, K,
+    ).map(row => row.id));
+    const { rows, card } = mergePrices({ session: session.filter(row => !gone.has(row.sourceId)), january: own.filter(row => !shared.has(row.changedAt)), start: session[0]?.oldPrice ?? fixed.price });
+    store.run("DELETE FROM main.stock_price_history WHERE item_id = ?", id);
+    for (const row of rows) store.run("INSERT INTO main.stock_price_history (item_id, old_price, new_price, changed_at, source_id, source_price, source_was) VALUES (?, ?, ?, ?, ?, ?, ?)", id, row.oldPrice, row.newPrice, row.changedAt, row.sourceId, row.sourcePrice, row.sourceWas);
+    // Kart kendi geçmişinin sonunu taşımıyorsa ona dokunulmaz. updated_at aynı kalır: tetikleyici ikinci bir satır yazmaz.
+    if (near(live.price, own.at(-1)?.newPrice ?? base?.price ?? live.price)) store.run("UPDATE main.stock_items SET unit_price = ? WHERE id = ?", card, id);
+    merged += 1;
+  }
+  return merged;
+}
+
 const sameRow = (store, table, key, cols) => {
   const list = cols.map(col => `"${col}"`).join(", ");
   const t = ident(table);
@@ -435,7 +473,7 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
       if (row.eklenen.length || row.degisen.length) clash.push({ tablo: table, adet: row.eklenen.length + row.degisen.length, neden: "anahtarsiz" });
       continue;
     }
-    const skip = new Set(DEVIR_TOUCHED[table] || []);
+    const skip = new Set([...(DEVIR_TOUCHED[table] || []), ...(OWN_MERGE[table] || [])]);
     const written = cols.filter(col => !skip.has(col));
     const compare = contentCols(table, written);
     const list = cols.map(col => `"${col}"`).join(", ");
@@ -476,6 +514,7 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
     }
     if (added || updated || removed) out.birlestirilen[table] = { eklenen: added, degisen: updated, ...(removed ? { silinen: removed } : {}) };
   }
+  if (has(store, "stock_items") && has(store, "stock_price_history")) out.alisFiyati = mergeCardPrices(store, K, clash);
   if (clash.length) nedenler.push({ kod: "yenile-iki-yerde", ayrinti: { ...clashNames(store, clash), kayitlar: clash.slice(0, 40) } });
   if (held.taksitler.length) nedenler.push({ kod: "yenile-taksit-tahsilati", ayrinti: { taksitler: held.taksitler.slice(0, 5), adet: held.taksitler.length } });
   if (nedenler.length) throw stop(nedenler[0].kod, { ...nedenler[0].ayrinti, ek: nedenler.slice(1) });

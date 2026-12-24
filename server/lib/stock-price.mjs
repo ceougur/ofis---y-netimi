@@ -1,6 +1,6 @@
 // 2.5.5 G4 (S-255-18 = A): ürün kartının Alış Fiyatı'nı alış yazar; alış silinince ya da iptal edilince fiyat, o belge HİÇ YAZILMAMIŞ GİBİ geri döner. Bunun için her alış fiyat geçmişine
 // (stock_price_history) kendi satırını yazar: sahibi, fiyatı ve yazılış biçimi (göç 69). Silinen belgenin satırları geçmişten çıkar, kalanlar baştan yürütülür. Geçmişi yıl sonu devri de okur
-// (kesim günündeki fiyat — lib/devir/plan-reader.mjs cutPricesOf). Yalnız hesap; okuma ve yazma routes/stock.mjs invoiceStock ve lib/devir/renew.mjs renewCardPrices.
+// (kesim günündeki fiyat — lib/devir/plan-reader.mjs cutPricesOf). Bu modül dosyaya yazmaz: canlı yazım routes/stock.mjs invoiceStock, Devri Yenile lib/devir/renew.mjs mergeCardPrices.
 //
 // Satır: { id, oldPrice, newPrice, changedAt, sourceId, sourcePrice, sourceWas }, sıra (changedAt, id).
 //   sourceId: fatura ya da stok girişi · '' = elle / Excel · null = 2.5.4 ve öncesi, sahibi yazılmamış (ownOldRows bulur)
@@ -96,4 +96,71 @@ export function ownOldRows({ rows, docs, hands = [], card, begin = "" }) {
   }
   const unknown = new Set(rows.filter(row => row.sourceId === null).map(row => row.id));
   return { owned: lines.filter(line => unknown.has(line.id)).map(line => ({ id: line.id, newPrice: line.newPrice, sourceId: line.sourceId ?? "", sourcePrice: line.sourcePrice, sourceWas: line.sourceWas })), added };
+}
+
+/**
+ * Devri Yenile: düzeltme oturumunun geçmişi (session) ile yeni yıl dosyasının kendi satırları (january) yazıldıkları sırayla TEK geçmiş olur ve baştan yürütülür — hepsi tek dosyada yazılmış gibi.
+ * start: ilk satırdan önceki fiyat; row.gap: kendi geçmişinde, satırı olmayan bir değişiklikten sonra gelen satır (oradan sürer). Dönüş: { rows, card }.
+ */
+export function mergePrices({ session, january, start }) {
+  let value = start;
+  const rows = byTime([...session, ...january]).map(row => {
+    const oldPrice = row.gap ? row.oldPrice : value;
+    value = takesPrice(oldPrice, row.sourceWas) ? (row.sourcePrice ?? row.newPrice) : oldPrice;
+    return { ...row, oldPrice, newPrice: value };
+  });
+  return { rows, card: value };
+}
+const byTime = rows => rows.sort((a, b) => (a.changedAt < b.changedAt ? -1 : a.changedAt > b.changedAt ? 1 : 0)); // eşitlikte verilen sıra kalır
+
+// ---------- Dosyadan okuma (schema: açık dosya ya da ona eklenmiş kopya) ----------
+export const FIRST_ROW_SQL = "(source_was IS NULL OR source_was < 0)"; // belgenin ilk yazılışının satırı
+export const priceRowsOf = (store, itemId, schema = "main") =>
+  store.all(`SELECT id, old_price AS oldPrice, new_price AS newPrice, changed_at AS changedAt, source_id AS sourceId, source_price AS sourcePrice, source_was AS sourceWas FROM ${schema}.stock_price_history WHERE item_id = ? ORDER BY changed_at, id`, itemId);
+
+/** Ürünün sahipsiz eski satırlarının sahipleri: belgeler stok hareketlerinden, anları denetim izinden (ownOldRows girdisi). Sahipsiz alış yoksa ikisi de boş. */
+export function oldOwnersOf(store, itemId, schema = "main") {
+  const known = new Set(store.all(`SELECT DISTINCT source_id AS id FROM ${schema}.stock_price_history WHERE item_id = ? AND source_id <> '' AND ${FIRST_ROW_SQL}`, itemId).map(row => row.id));
+  const docs = new Map(); // aynı belgede iki kalem: sonuncusu
+  for (const move of store.all(
+    `SELECT m.id, m.invoice_id AS invoiceId, m.qty, m.amount, m.unit_price AS unitPrice, COALESCE(NULLIF(i.issued_at, ''), m.created_at) AS since
+       FROM ${schema}.stock_moves m LEFT JOIN ${schema}.invoices i ON i.id = m.invoice_id WHERE m.item_id = ? AND m.kind = 'in' AND m.reason = '' AND m.is_opening = 0 ORDER BY m.rowid`,
+    itemId,
+  )) {
+    const id = move.invoiceId || move.id;
+    const price = move.invoiceId ? (move.qty > 0 ? Math.round((move.amount / move.qty) * 10000) / 10000 : 0) : move.unitPrice;
+    if (!known.has(id)) docs.set(id, { id, price, first: { from: move.since, to: new Date(Date.parse(move.since) + 5000).toISOString() }, edits: [] });
+  }
+  if (!docs.size) return { owned: [], added: [] };
+  const hands = [];
+  for (const act of store.all(
+    `SELECT type, entity_id AS id, created_at AS at, payload_json AS payload FROM ${schema}.audit_events
+      WHERE entity_id IN (SELECT value FROM json_each(?)) AND type IN ('invoice.created', 'invoice.issued', 'invoice.edited', 'stock.in', 'stock.item.updated') ORDER BY rowid`,
+    JSON.stringify([...docs.keys(), itemId]),
+  )) {
+    const doc = docs.get(act.id);
+    let payload = {};
+    try {
+      payload = JSON.parse(act.payload) || {};
+    } catch {
+      // okunamayan iz: yalnız anı kullanılır
+    }
+    if (act.type === "stock.item.updated") hands.push(act.at);
+    else if (act.type === "invoice.edited") doc?.edits.push({ at: act.at, changed: JSON.stringify(payload.before?.lines) !== JSON.stringify(payload.after?.lines) });
+    else if (doc) {
+      doc.first.to = act.at;
+      if (act.type === "stock.in") doc.price = Number(payload.unitPrice) || 0; // Düzelt karta yazmaz: yazıldığı andaki fiyat
+    }
+  }
+  const begin = store.get(`SELECT MIN(changed_at) AS at FROM ${schema}.stock_price_history WHERE changed_at <> ''`)?.at || "";
+  const card = Number(store.get(`SELECT unit_price AS price FROM ${schema}.stock_items WHERE id = ?`, itemId)?.price) || 0;
+  return ownOldRows({ rows: priceRowsOf(store, itemId, schema), docs: [...docs.values()], hands, card, begin });
+}
+
+/** Ürünün geçmişi, sahipsiz eski satırlar sahiplenmiş ve boşlukları işaretlenmiş olarak (dosyaya yazılmadan). */
+export function ownedRowsOf(store, itemId, schema) {
+  const { owned, added } = oldOwnersOf(store, itemId, schema);
+  const owners = new Map(owned.map(row => [row.id, row]));
+  const rows = byTime([...priceRowsOf(store, itemId, schema).map(row => ({ ...row, ...owners.get(row.id) })), ...added]);
+  return rows.map((row, index) => ({ ...row, gap: index > 0 && !near(row.oldPrice, rows[index - 1].newPrice) }));
 }
