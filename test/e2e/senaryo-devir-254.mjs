@@ -255,6 +255,22 @@ try {
   await ana.screenshot({ path: path.join(OUT, "09-bakim-yonetici.png") });
   await sekme.close();
   await ana.close();
+  // 2.5.5 E3: aynı pencere Yönetim'de de (sunucunun gerçek bakım yanıtıyla): TEK yeni sekme, bu sayfanın şirketiyle; sayfa yerinde.
+  const yonetim = await context.newPage();
+  await yonetim.goto(`${BASE}/admin.html?sirket=${ONE}#system`);
+  await yonetim.waitForSelector("#adm-company:not([hidden])", { timeout: 60000 });
+  await bakimPenceresi(yonetim);
+  const yonetimAdresi = yonetim.url();
+  const acilan = [];
+  const say = item => acilan.push(item);
+  context.on("page", say);
+  await yonetim.click(`${MODAL} [data-devir-bakim] [data-devir-git]`);
+  await uyu(2000);
+  context.off("page", say);
+  const hedefAdres = acilan[0] ? new URL(acilan[0].url()) : null;
+  ok(acilan.length === 1 && hedefAdres.searchParams.get("sirket") === ONE && hedefAdres.hash === "#devir" && yonetim.url() === yonetimAdresi, `E3: Yönetim'de ${acilan.length} yeni sekme (${hedefAdres ? `${hedefAdres.search}${hedefAdres.hash}` : "—"}), sayfa yerinde`);
+  for (const item of acilan) await item.close();
+  await yonetim.close();
   const ctxP = await browser.newContext({ viewport: { width: 1366, height: 960 }, locale: "tr-TR" });
   await ctxP.clock.setFixedTime(new Date(NOW_ISO));
   const personel = await ctxP.newPage();

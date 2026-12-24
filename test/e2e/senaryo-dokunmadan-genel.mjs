@@ -747,14 +747,24 @@ try {
   await step("kisiye-ozel-yetki", "Yönetim › Kullanıcılar › Yetkiler (kişiye özel ekli ve kaldırılmış yetki)", async () => {
     await patch("yetki", `/api/admin/users/${deryaId}`, { grants: { add: ["cash.view", "staff.view"], remove: ["phones.create"] } });
     const kullanici = (await must("kullanıcılar", api.get("/api/admin/users"))).find(user => user.id === deryaId);
+    const ac = async () => {
+      await yonetim("users");
+      await page.click(`${kisi} [data-perms]`);
+      await page.waitForSelector(`.adm-perm-row[data-perm-for="${deryaId}"] [data-perm-save]`);
+      await human();
+    };
     await dokunmadan("Kişiye özel yetki", {
-      ac: async () => {
-        await yonetim("users");
-        await page.click(`${kisi} [data-perms]`);
-        await page.waitForSelector(`.adm-perm-row[data-perm-for="${deryaId}"] [data-perm-save]`);
-        await human();
-      },
+      ac,
       kutu: async () => ({ var: { yetkiler: (await page.$$eval(".adm-perm-row [data-perm]:checked", nodes => nodes.map(node => node.dataset.perm))).sort().join(",") }, beklenen: { yetkiler: [...kullanici.permissions].sort().join(",") } }),
+      kaydet: async () => {
+        await page.click(".adm-perm-row [data-perm-save]");
+        await page.waitForSelector(".adm-perm-row", { state: "detached" });
+      },
+    });
+    // 2.5.5 E19: ekranda kutusu olmayan (bu sürümde gelmemiş özelliğin) kişiye eklenmiş yetkisi de aynen kalır (2.1.0 göçünün yazdığı kayıt).
+    await patch("göç yetkisi", `/api/admin/users/${deryaId}`, { grants: { add: ["cash.manage", "bank.statement", "bank.reconcile"], remove: [] } });
+    await dokunmadan("Kişiye özel yetki (kutusu olmayan ekli yetki)", {
+      ac,
       kaydet: async () => {
         await page.click(".adm-perm-row [data-perm-save]");
         await page.waitForSelector(".adm-perm-row", { state: "detached" });

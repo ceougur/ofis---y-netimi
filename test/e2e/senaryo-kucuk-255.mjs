@@ -237,9 +237,16 @@ await step("E13 görev satırında kaydın adı ve Kayda Git; Verdiğim Görevle
   await p.waitForFunction(() => /Nil Er/.test(document.querySelector("table tr.selected")?.textContent || ""), null, { timeout: 8000 });
   ok(true, "Kayda Git: pencere kapandı, 'Nil Er' satırı seçili");
   await shot(p, "e13-kayda-git");
+  await p.context().close();
+});
 
-  // ---------- E14 ----------
-  console.log("\n■ E14 silme onayı Kayıt Adı'nı söyler");
+const tabloAc = async () => {
+  const p = await giris(genel, "admin", PASS);
+  await p.waitForFunction(() => window.HOF?.data?.rows?.length === 4 && window.HOF.plans?.recordLabel, null, { timeout: 30000 });
+  return p;
+};
+await step("E14 silme onayı Kayıt Adı'nı söyler", async () => {
+  const p = await tabloAc();
   const row = p.locator("table tbody tr", { hasText: "Burak Koç" }).first();
   await row.locator("td").nth(1).hover();
   await p.waitForSelector(".hof-float-delete", { state: "visible" });
@@ -249,10 +256,10 @@ await step("E13 görev satırında kaydın adı ve Kayda Git; Verdiğim Görevle
   ok(onay.startsWith('"Lale Apartmanı 5" kaydı'), `onay: ${onay}`);
   await shot(p, "e14-onay");
   await p.click(`${TOP} [data-answer="no"]`);
-
-  // ---------- E15 ----------
-  console.log("\n■ E15 reddedilen belgenin adı bildirimde");
-  await p.waitForFunction(sel => !document.querySelector(sel), MODAL);
+  await p.context().close();
+});
+await step("E15 reddedilen belgenin adı bildirimde", async () => {
+  const p = await tabloAc();
   await p.evaluate(key => window.HOF.revealRecord(key), "2026/12");
   await p.waitForFunction(() => /Ayşe Kara/.test(document.querySelector("table tr.selected")?.textContent || ""));
   await p.evaluate(() => window.HOF.documents.open());
@@ -398,10 +405,16 @@ await step("E11 kayıtlı değer okunmadan Ofis Adı, Eksi Bakiye ve Ağ kaydedi
   kapi();
   await p.waitForFunction(() => !document.querySelector("#adm-office-save").disabled);
   ok((await p.inputValue("#adm-office-name")) === "Çınar Ofis", "kutu seçiliyken de kayıtlı ad yazılır");
-  const cumle = await text(p, "#adm-negative");
-  ok(/Banka hesapları ve kredi kartları için denetim/.test(cumle) && !/kurumsal/i.test(cumle), "E18: 'kredi kartları'; 'kurumsal' yok");
   await p.setViewportSize({ width: 390, height: 844 });
   await shot(p, "e11-dar");
+  await p.context().close();
+});
+
+await step("E18 Eksi Bakiye Denetimi cümlesinde 'Kurumsal' yok", async () => {
+  const p = await giris(genel, "admin", PASS);
+  await p.goto(`${genel.base}/admin.html#system`);
+  const cumle = await text(p, "#adm-negative");
+  ok(/Banka hesapları ve kredi kartları için denetim/.test(cumle) && !/kurumsal/i.test(cumle), `cümle: ${/Banka hesapları[^.]*/.exec(cumle)?.[0].slice(0, 90)}`);
   await p.context().close();
 });
 
