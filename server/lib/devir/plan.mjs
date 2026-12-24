@@ -112,9 +112,9 @@ const sortedEntries = map => [...map.entries()].sort(([a], [b]) => cmp(a, b));
 
 /**
  * Kapanış fişleri (arşivde, K tarihli). Tutarlar YALNIZ Ç6-HESAP işlevlerinden (incomeStatement, balanceSheet.hesaplanmis, değerleme) ve aynı yevmiyenin hücrelerinden (BAŞ MİMAR
- * 06.11 (2); tek kaynak — ikinci kâr hesabı yok): önceki yıl sonucu fişleri (eskiden yeniye) → N-01 → N-02 / N-03 → N-04 → (N-05 = 0, yazılmaz) → N-06 → N-07.
+ * 06.11 (2); tek kaynak — ikinci kâr hesabı yok): 590 / 591'deki geçmiş yıl paylarının 570 / 580'e aktarımı (S-255-21 = A) → önceki yıl sonucu fişleri (eskiden yeniye) → N-01 → N-02 / N-03 → N-04 → (N-05 = 0, yazılmaz) → N-06 → N-07.
  */
-function closingVouchers({ entries, valuation, K, bookType, closedOn }) {
+function closingVouchers({ entries, valuation, K, bookType, closedOn, priorShares = [] }) {
   const year = Number(K.slice(0, 4));
   const problems = [];
   const bs = balanceSheet({ entries, valuation, date: K, bookType, closedOn });
@@ -127,6 +127,18 @@ function closingVouchers({ entries, valuation, K, bookType, closedOn }) {
     vouchers.push(voucher);
     return voucher;
   };
+  // (0) S-255-21 = A (KULLANICI 24.12.2026): önceki devrin 590 / 591'de açtığı sonuç kendi yılının 570.Y / 580.Y'sine — eskiden yeniye, kâr ile zarar netleştirilmeden (financial-statements.mjs
+  // priorResultsOf). Yıl içinde 590 / 591'e yazılan tutar bu yılındır (S-DKDV-1 = B), paylarda yoktur.
+  const aktarimlar = [];
+  for (const yil of [...new Set(priorShares.map(share => share.year))].sort((a, b) => a - b)) {
+    const lines = [];
+    for (const { account, sub, minor } of priorShares.filter(share => share.year === yil)) {
+      const target = account === "590" ? "570" : "580";
+      lines.push(voucherLine(account, sub, -minor), voucherLine(target, `${target}.${yil}`, minor));
+      aktarimlar.push({ yil, hesap: target, tutarMinor: -minor });
+    }
+    push(`aktarim-${yil}`, "prior-year-result", "closing", `Önceki Yıl Sonucu Fişi (${yil})`, lines, { yil });
+  }
   // (1) Önceki Yıl Sonucu Fişleri (EK-1 M4, EK-2 S26: 570.Y / 580.Y). Yıl listesi Bilanço'nun "Geçmiş Yıllar — Kapanmamış" satırından (tek kaynak).
   const priorResults = [];
   for (const { yil } of bs.hesaplanmis.gecmisYillar) {
@@ -156,7 +168,7 @@ function closingVouchers({ entries, valuation, K, bookType, closedOn }) {
   const current = bs.hesaplanmis.donemNetKari;
   if (!current) {
     problems.push({ kod: "yil-kapanmis", yil: year });
-    return { vouchers, problems, priorResults, result: null, bs };
+    return { vouchers, problems, priorResults, aktarimlar, result: null, bs };
   }
   const is = incomeStatement({ entries, valuation, from: `${year}-01-01`, to: K, bookType });
   const nets = resultNets(entries, year);
@@ -211,7 +223,7 @@ function closingVouchers({ entries, valuation, K, bookType, closedOn }) {
   else if (net692 > 0) push("N-07", "closing", "closing", "Dönem Net Zararının 591 Hesabına Devri", [voucherLine("591", "", net692), voucherLine("692", "", -net692)]);
   const result = -net692;
   if (result !== current.tutarMinor) problems.push({ kod: "donem-sonucu-farki", yil: year, beklenenMinor: current.tutarMinor, bulunanMinor: result });
-  return { vouchers, problems, priorResults, result, bs, is };
+  return { vouchers, problems, priorResults, aktarimlar, result, bs, is };
 }
 
 /** S-1 (DEVIR_DECISIONS.S1): açılışta 590 / 591'in hedefi. A: aynen; B: 570.<yıl> / 580.<yıl>. */
@@ -462,7 +474,7 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
   const entries = (facts.entries || []).filter(entry => entry.date <= K);
   const problems = [...(facts.readProblems || [])];
   // ---------- Arşiv: kapanış ----------
-  const closing = closingVouchers({ entries, valuation: facts.valuation, K, bookType: facts.bookType || "unset", closedOn: facts.closedOn || "" });
+  const closing = closingVouchers({ entries, valuation: facts.valuation, K, bookType: facts.bookType || "unset", closedOn: facts.closedOn || "", priorShares: facts.priorShares });
   problems.push(...closing.problems);
   const before = cellsOf(entries, K);
   const after = new Map([...before].map(([key, cell]) => [key, { debit: cell.debit, credit: cell.credit }]));
@@ -868,6 +880,7 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
       kapanisEtkisi: closingEffect,
       donemSonucuMinor: closing.result,
       oncekiYillar: closing.priorResults,
+      ...(closing.aktarimlar.length ? { aktarimlar: closing.aktarimlar } : {}),
     },
     newYear: { kasa: cash, banka: bank, cariler: accounts, digerAltDefter: other, kartlar: cards, evraklar: cheques, stok: stock, supheli: doubtful, vergi: vat, acilisFisi: openingVoucher, baglar: links, mahsupAyirmalari: offsetPlan, sablonlar: repeats, budama: prune, pos: posCarry },
     degismezler: invariants,

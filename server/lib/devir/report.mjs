@@ -287,6 +287,7 @@ export function devirReport(plan, preflight = null, { companyLabel = "", measure
   // 2. Kapanış: fişlerin dokunduğu hesaplar (kapanış öncesi ↔ sonrası); 590 / 591 = Ç6 Dönem Net Kârı; önceki yıl sonuçları.
   open("kapanis", "Kapanış");
   for (const item of plan.archive.kapanisEtkisi) row(`${item.hesap}${item.alt ? ` · ${item.alt}` : ""}`, `${accountName(item.hesap)} — ${CLOSING_NAME}`, item.onceMinor, item.sonraMinor, item.onceMinor - item.sonraMinor);
+  for (const item of plan.archive.aktarimlar || []) row(`Önceki Yıl ${item.yil}`, `Önceki Yıl Sonucu Fişi (${item.yil}) — ${item.hesap} ${accountName(item.hesap)}`, item.tutarMinor, item.tutarMinor, 0);
   for (const item of plan.archive.oncekiYillar) row(`Önceki Yıl ${item.yil}`, `Önceki Yıl Sonucu Fişi (${item.yil}) — ${item.tutarMinor >= 0 ? "570 Geçmiş Yıllar Kârları" : "580 Geçmiş Yıllar Zararları"}`, item.tutarMinor, item.tutarMinor, 0);
   const result = plan.archive.donemSonucuMinor ?? 0;
   const expected = plan.degismezler.find(item => item.kod === "donem-sonucu")?.beklenenMinor ?? result;

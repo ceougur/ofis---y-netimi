@@ -11,7 +11,7 @@ import { createObligationInput } from "../obligation-input.mjs";
 import { allocateDoubtful } from "../doubtful-gl.mjs";
 import { doubtfulCredits, doubtfulRows } from "../bank/doubtful.mjs";
 import { createStockValuation, loadValuationInput } from "../stock-valuation.mjs";
-import { closingDayOf } from "../financial-statements.mjs";
+import { closingDayOf, priorResultsOf } from "../financial-statements.mjs";
 import { bookTypeOf } from "../book-type.mjs";
 import { LEDGER_RULE_VERSION, localDayOf, reconcile, trialBalance } from "../general-ledger.mjs";
 import { vatCarryWalk, vatOpeningResidue } from "../vat-carry.mjs";
@@ -1026,6 +1026,7 @@ export function readDevirFacts({ store, ledger, K, today, company = null, accoun
     stockQtyK,
     closedOn,
     parties,
+    priorShares: priorResultsOf(store, K),
     obligations,
     invoiceDocs,
     cards,

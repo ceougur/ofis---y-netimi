@@ -5,7 +5,10 @@
 // TEMEL İLKE (çekirdek planı §0): her tutar Ana Defter'in karma yevmiyesinden (routes/ledger.mjs book(): kilitli dönem donmuş defterden, açık dönem canlı türetmeden). Ayrı türetme,
 // ikinci para motoru YOK; değerleme (lib/stock-valuation.mjs) yalnız dönem sonu stokunu (DSS) verir. Sınıflama HESAP ÖNEKİNDEN (Ç7b'nin 601'i ve .90 alt hesapları baştan karşılanır).
 // Tutarlar kuruş tamsayı (…Minor).
+import path from "node:path";
 import { bookTypeOf } from "./book-type.mjs";
+import { withArchiveDb } from "./devir/archive-invoices.mjs";
+import { ARCHIVE_MARK_KEY, archiveFileOf } from "./devir/archives.mjs";
 import { BALANCE_SHEET_ITEMS, CHART, JOURNAL_CLASS, PLAN_SUBS, balanceSheetItemOf, entryClass, reverseBalanceOf } from "./general-ledger.mjs";
 import { ruleDiffCorrectionPlan, ruleDiffCorrectionYear } from "./ledger-opening.mjs";
 import { frozenSums } from "./ledger-snapshots.mjs";
@@ -765,11 +768,11 @@ export function balanceSheet({ entries, valuation, date, bookType = "unset", clo
   // Kalemler.
   const kalemler = new Map(Object.entries(BALANCE_SHEET_ITEMS).map(([kod, item]) => [kod, { kod, ad: item.ad, taraf: item.taraf, grup: item.grup, grupAd: item.grupAd, rows: new Map() }]));
   const sideSign = taraf => (taraf === "aktif" ? 1 : -1); // aktif: borç − alacak; pasif: alacak − borç
-  const rowIn = (kalemKod, hesap, yil = 0) => {
+  const rowIn = (kalemKod, hesap, yil = 0, oncesi = false) => {
     const kalem = kalemler.get(kalemKod);
     const key = yil ? `${hesap}|${yil}` : hesap;
     let row = kalem.rows.get(key);
-    if (!row) kalem.rows.set(key, (row = { hesap, ad: yil ? `${PRIOR_RESULTS[hesap].ad} (${yil})` : accountName(hesap), yil, tutarMinor: 0, altlar: new Map(), kaynaklar: new Map(), cariSayisi: 0 }));
+    if (!row) kalem.rows.set(key, (row = { hesap, ad: yil ? `${PRIOR_RESULTS[hesap].ad} (${yil}${oncesi ? " ve Öncesi" : ""})` : accountName(hesap), yil, tutarMinor: 0, altlar: new Map(), kaynaklar: new Map(), cariSayisi: 0 }));
     return { kalem, row };
   };
   const impossible = [];
@@ -777,7 +780,7 @@ export function balanceSheet({ entries, valuation, date, bookType = "unset", clo
   const distribution = new Map(); // hesap → [{ kalem, minor }] (borç − alacak yönüyle)
   const place = (account, kalemKod, hesap, minor, extra = {}) => {
     if (!minor) return;
-    const { kalem, row } = rowIn(kalemKod, hesap, extra.yil);
+    const { kalem, row } = rowIn(kalemKod, hesap, extra.yil, extra.oncesi);
     const value = sideSign(kalem.taraf) * minor;
     row.tutarMinor += value;
     if (extra.sub) row.altlar.set(extra.sub, (row.altlar.get(extra.sub) || 0) + value);
@@ -832,7 +835,7 @@ export function balanceSheet({ entries, valuation, date, bookType = "unset", clo
     let own = row.minor;
     for (const share of PRIOR_RESULTS[account] ? priorResults : []) {
       if (share.account !== account) continue;
-      place(account, PRIOR_RESULTS[account].kalem, account, share.minor, { sub: share.sub, yil: share.year });
+      place(account, PRIOR_RESULTS[account].kalem, account, share.minor, { sub: share.sub, yil: share.year, oncesi: share.oncesi });
       own -= share.minor;
       if (share.sub) subs.set(share.sub, (subs.get(share.sub) || 0) - share.minor);
     }
@@ -988,22 +991,59 @@ export function closingDayOf(store, date) {
 
 /**
  * 590 / 591'in t'deki GEÇMİŞ YIL payı, fiş tablosundan: [{ account, sub, year, minor }] (borç − alacak; net 0 olan yıl yok). Satırın yılı: devrin Açılış Fişinde fişin yılı − 1 (o yılın
- * sonucunu açar), öbür fişte fişin yılı; ters kayıtta ASIL fişinki (S174 = A). Yılı tablonun yılından önce olan satır geçmiş yılındır; yıl içindeki Açılış Eşleştirme (S-DKDV-1 = B) ve
- * arşivin kapanış fişi kendi yılının sonucudur, burada yoktur.
+ * sonucunu açar), geçmiş yılın sonucunu 570 / 580'e aktaran fişte (S-255-21 = A) aktarılan yıl, öbür fişte fişin yılı; ters kayıtta ASIL fişinki (S174 = A). Yılı tablonun yılından önce olan
+ * satır geçmiş yılındır; yıl içindeki Açılış Eşleştirme (S-DKDV-1 = B) ve arşivin kapanış fişi kendi yılının sonucudur, burada yoktur.
+ * 2.5.4 ve öncesinin devri 590 / 591'i aktarmadan açıyordu: açılış fişinin tutarı birden çok yılın olabilir → yıllara dağılımı devredilen yılın arşivinden (aynı işlevle), kalanı o yılın; arşiv
+ * okunamazsa satır o yıl "ve Öncesi"dir (oncesi).
  */
-function priorResultsOf(store, date) {
+export function priorResultsOf(store, date) {
   if (!hasTableIn(store, "ledger_vouchers") || !hasTableIn(store, "ledger_voucher_lines")) return [];
-  return store
+  const rows = store
     .all(
       `SELECT account, sub, year, SUM(net) AS minor FROM (
          SELECT l.account, COALESCE(l.sub, '') AS sub, l.debit_minor - l.credit_minor AS net,
-           CAST(substr(COALESCE(o.date, v.date), 1, 4) AS INTEGER) - (COALESCE(o.type, v.type) = 'opening' AND COALESCE(o.source, v.source, '') LIKE 'devir:%') AS year
+           CASE WHEN COALESCE(o.type, v.type) = 'prior-year-result'
+             THEN (SELECT CAST(substr(k.sub, 5) AS INTEGER) FROM ledger_voucher_lines k WHERE k.voucher_id = COALESCE(o.id, v.id) AND k.account IN ('570', '580') LIMIT 1)
+             ELSE CAST(substr(COALESCE(o.date, v.date), 1, 4) AS INTEGER) - (COALESCE(o.type, v.type) = 'opening' AND COALESCE(o.source, v.source, '') LIKE 'devir:%') END AS year
          FROM ledger_vouchers v CROSS JOIN ledger_voucher_lines l ON l.voucher_id = v.id LEFT JOIN ledger_vouchers o ON o.id = v.reversal_of
          WHERE v.date <= ?1 AND l.account IN ('590', '591'))
        WHERE year < CAST(substr(?1, 1, 4) AS INTEGER) GROUP BY account, sub, year HAVING SUM(net) <> 0 ORDER BY account, year, sub`,
       date,
     )
     .map(row => ({ account: String(row.account), sub: row.sub, year: Number(row.year), minor: Number(row.minor) }));
+  if (!rows.length) return rows;
+  const openings = store.all(
+    `SELECT DISTINCT v.source, CAST(substr(v.date, 1, 4) AS INTEGER) - 1 AS year FROM ledger_vouchers v JOIN ledger_voucher_lines l ON l.voucher_id = v.id
+     WHERE v.date <= ? AND v.type = 'opening' AND v.source LIKE 'devir:%' AND l.account IN ('590', '591') ORDER BY 2`,
+    date,
+  );
+  const add = (account, sub, year, minor) => {
+    const own = rows.find(row => row.account === account && row.sub === sub && row.year === year);
+    if (own) own.minor += minor;
+    else rows.push({ account, sub, year, minor });
+  };
+  for (const { source, year } of openings) {
+    const older = openedShares(store, Number(year), String(source).slice("devir:".length));
+    if (!older) for (const row of rows) row.oncesi ||= row.year === Number(year);
+    for (const share of older || []) {
+      add(share.account, share.sub, share.year, share.minor);
+      add(share.account, share.sub, Number(year), -share.minor);
+    }
+  }
+  return rows.filter(row => row.minor !== 0).sort((a, b) => a.account.localeCompare(b.account) || a.year - b.year || a.sub.localeCompare(b.sub));
+}
+/** Devredilen yılın arşivinde 590 / 591'in o yıldan ÖNCEKİ yıllara ait payı; o devrin (runId) arşivi bulunamaz ya da okunamazsa null. */
+function openedShares(store, year, runId) {
+  const file = store.all("PRAGMA database_list").find(row => row.name === "main")?.file;
+  // Arşiv, dosyanın şirket klasöründedir; arşiv dosyasından ve Devri Yenile'nin çalışma kopyasından yukarı doğru aranır. Başka şirketin arşivi çalışma kimliğinden ayrılır.
+  for (let dir = file ? path.dirname(file) : "", step = 0; dir && step < 4; dir = path.dirname(dir), step += 1) {
+    const shares = withArchiveDb(archiveFileOf(dir, year), db => {
+      const mark = JSON.parse(db.get("SELECT value FROM settings WHERE key = ?", ARCHIVE_MARK_KEY)?.value || "null");
+      return mark?.runId === runId ? priorResultsOf(db, yearEndOf(year)) : null;
+    });
+    if (shares) return shares;
+  }
+  return null;
 }
 
 /**
