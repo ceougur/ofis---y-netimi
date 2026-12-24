@@ -1,0 +1,32 @@
+{
+  "ad": "tablo-b-yeni-istanbul",
+  "komut": "node --no-warnings --test test/buyuk-defter-255.test.mjs test/yevmiye-hesap-suzgeci-255.test.mjs",
+  "commit": "da853688706c57ac2364895fb833583a1cfa39b2",
+  "dal": "worktree-agent-aeb02bd3cbb7b6293",
+  "kirli": 1,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T03:37:43.282Z",
+  "sure_sn": 57,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 22,
+    "gecen": 22,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/tablo-b/kanit/2026-12-24/tablo-b-yeni-istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aeb02bd3cbb7b6293",
+  "ham_cikti_sha256": "2aa661a2abb2a72667a9b109afab66a211769e0afa83f68568487ea0e52e03f0",
+  "ham_cikti_bayt": 7702
+}

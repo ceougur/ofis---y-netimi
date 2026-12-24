@@ -1,0 +1,493 @@
+TAP version 13
+# Subtest: 2.5.5 Büyük Defter — Örnek Ticaret (okuma, kilit durumları)
+    # Subtest: B1: 120, Bu Yıl — devreden 4.800 B, dört hareket ve bakiyeleri, iki alt satır, özet, alt başlık
+    not ok 1 - B1: 120, Bu Yıl — devreden 4.800 B, dört hareket ve bakiyeleri, iki alt satır, özet, alt başlık
+      ---
+      duration_ms: 8.491055
+      type: 'test'
+      location: '/root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:61:3'
+      failureType: 'testCodeFailure'
+      error: 'satır yok (Büyük Defter 120 {})'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        defter (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:20:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:62:15)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: B5: her ana hesap, Bu Yıl ve ara aralık — Büyük Defter = Hesap Planı Mizanı; elle sayılar
+    not ok 2 - B5: her ana hesap, Bu Yıl ve ara aralık — Büyük Defter = Hesap Planı Mizanı; elle sayılar
+      ---
+      duration_ms: 14.321848
+      type: 'test'
+      location: '/root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:78:3'
+      failureType: 'testCodeFailure'
+      error: 'satır yok (Büyük Defter 100 {"from":"2026-01-01","to":"2026-12-31"})'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        defter (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:20:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async mizanlaAyni (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:47:15)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:79:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B6: 770 ↔ 770.90 — ana hesap alt hesapları kapsar, alt hesap yalnız kendini; 102.01 = 102 ve adı
+    not ok 3 - B6: 770 ↔ 770.90 — ana hesap alt hesapları kapsar, alt hesap yalnız kendini; 102.01 = 102 ve adı
+      ---
+      duration_ms: 5.299742
+      type: 'test'
+      location: '/root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:91:3'
+      failureType: 'testCodeFailure'
+      error: 'satır yok (Büyük Defter 770 {})'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        defter (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:20:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:92:17)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B8: cari süzgeci cari hesabı değilse 400, olmayan cari 404, planda olmayan hesap 400
+    not ok 4 - B8: cari süzgeci cari hesabı değilse 400, olmayan cari 404, planda olmayan hesap 400
+      ---
+      duration_ms: 6.744784
+      type: 'test'
+      location: '/root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:105:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   200,
+        +   undefined,
+        +   undefined
+        -   400,
+        -   'buyuk-defter-cari',
+        -   'Cari süzgeci yalnız cari hesaplarında (120, 127, 128, 320, 336) kullanılır.'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 400
+        1: 'buyuk-defter-cari'
+        2: 'Cari süzgeci yalnız cari hesaplarında (120, 127, 128, 320, 336) kullanılır.'
+      actual:
+        0: 200
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:110:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B15: kayıtsız dönem → satır yok (ipucu); yalnız devreden varsa Devreden satırı ve 0 / 0
+    not ok 5 - B15: kayıtsız dönem → satır yok (ipucu); yalnız devreden varsa Devreden satırı ve 0 / 0
+      ---
+      duration_ms: 5.339534
+      type: 'test'
+      location: '/root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:116:3'
+      failureType: 'testCodeFailure'
+      error: 'satır yok (Büyük Defter 255 {"from":"2026-07-01","to":"2026-12-31"})'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        defter (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:20:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:119:15)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B16: Tüm Zamanlar — devreden 0, Yön boş, başlangıç günü yazılmaz
+    not ok 6 - B16: Tüm Zamanlar — devreden 0, Yön boş, başlangıç günü yazılmaz
+      ---
+      duration_ms: 6.263312
+      type: 'test'
+      location: '/root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:123:3'
+      failureType: 'testCodeFailure'
+      error: 'satır yok (Büyük Defter 120 {"from":"","to":"","preset":"all"})'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        defter (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:20:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:124:15)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B19: Muhasebe görür; Personel ve Avukat 403 ve listede yok; banka adı yalnız Banka Raporları yetkisine
+    not ok 7 - B19: Muhasebe görür; Personel ve Avukat 403 ve listede yok; banka adı yalnız Banka Raporları yetkisine
+      ---
+      duration_ms: 634.70846
+      type: 'test'
+      location: '/root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:130:3'
+      failureType: 'testCodeFailure'
+      error: 'banka hesabı adı yetkisizde yazılmaz (2.4.3 C14)'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: '01.01.2026 – 31.12.2026'
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:144:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B2: 120, 01.08–31.12 — kilitsiz, kilit 31.12.2025, kilit 31.03.2026: üçünde de aynı sayılar
+    not ok 8 - B2: 120, 01.08–31.12 — kilitsiz, kilit 31.12.2025, kilit 31.03.2026: üçünde de aynı sayılar
+      ---
+      duration_ms: 21.738313
+      type: 'test'
+      location: '/root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:156:3'
+      failureType: 'testCodeFailure'
+      error: 'satır yok (Büyük Defter 120 {"from":"2026-08-01","to":"2026-12-31"})'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        defter (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:20:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:157:29)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B3: başlangıç kilitli dönemin içinde — devreden yalnız başlangıçtan önce; bitiş de içindeyse; cari ve alt hesapla
+    not ok 9 - B3: başlangıç kilitli dönemin içinde — devreden yalnız başlangıçtan önce; bitiş de içindeyse; cari ve alt hesapla
+      ---
+      duration_ms: 8.78578
+      type: 'test'
+      location: '/root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:169:3'
+      failureType: 'testCodeFailure'
+      error: 'satır yok (Büyük Defter 120 {"from":"2026-02-01","to":"2026-12-31"})'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        defter (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:20:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:170:15)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B4: ayrıca bitmemiş 2.4.9 kurallı dondurma koşusu (30.06.2026'ya kadar) — aynı sayılar, ara dilim düşmez
+    not ok 10 - B4: ayrıca bitmemiş 2.4.9 kurallı dondurma koşusu (30.06.2026'ya kadar) — aynı sayılar, ara dilim düşmez
+      ---
+      duration_ms: 17.294063
+      type: 'test'
+      location: '/root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:180:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        ön koşul: bekleyen eski kurallı koşu
+        + actual - expected
+        
+          [
+        +   '',
+        -   '2026-03-31',
+            '2.4.9',
+            '2026-06-30'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: '2026-03-31'
+        1: '2.4.9'
+        2: '2026-06-30'
+      actual:
+        0: ''
+        1: '2.4.9'
+        2: '2026-06-30'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:184:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..10
+not ok 1 - 2.5.5 Büyük Defter — Örnek Ticaret (okuma, kilit durumları)
+  ---
+  duration_ms: 2113.44272
+  type: 'suite'
+  location: '/root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:52:1'
+  failureType: 'subtestsFailed'
+  error: '10 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 2.5.5 Büyük Defter — yazarak (aynı ad, aynı gün, sil / geri yükle, kaynak bağları)
+    # Subtest: B7: 120 + Çınar; aynı adlı ikinci cari borçlanınca ilki değişmez, Cari hücreleri numarayla ayrışır
+    not ok 1 - B7: 120 + Çınar; aynı adlı ikinci cari borçlanınca ilki değişmez, Cari hücreleri numarayla ayrışır
+      ---
+      duration_ms: 3.049568
+      type: 'test'
+      location: '/root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:203:3'
+      failureType: 'testCodeFailure'
+      error: 'satır yok (Büyük Defter 120 {"account":"account-df9c4d8d-0325-4c43-9784-dcf9933cd1e7"})'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        defter (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:20:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:204:17)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B9: aynı gün satış 1.200, iade 200, satış 300 — sıra Yevmiye'ninki; kilitsiz ve o gün kilitli aynı
+    not ok 2 - B9: aynı gün satış 1.200, iade 200, satış 300 — sıra Yevmiye'ninki; kilitsiz ve o gün kilitli aynı
+      ---
+      duration_ms: 113.299901
+      type: 'test'
+      location: '/root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:216:3'
+      failureType: 'testCodeFailure'
+      error: 'satır yok (Büyük Defter 120 {"account":"account-c93afe1b-9fc6-4bfc-870b-a84902a08463"})'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        defter (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:20:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:223:18)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B13: 250 hareketli hesap — ekranda 200 satır, toplam ve son bakiye bütün satırlardan (Mizan'la aynı)
+    not ok 3 - B13: 250 hareketli hesap — ekranda 200 satır, toplam ve son bakiye bütün satırlardan (Mizan'la aynı)
+      ---
+      duration_ms: 7106.754046
+      type: 'test'
+      location: '/root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:232:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'length')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:241:64)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B14: kaynak bağları — fatura, taksit, cari, çek, stok, banka, POS dışı kasa; kaynağı yetkisiz / fiş satırında yok; tablo başına bir sorgu
+    not ok 4 - B14: kaynak bağları — fatura, taksit, cari, çek, stok, banka, POS dışı kasa; kaynağı yetkisiz / fiş satırında yok; tablo başına bir sorgu
+      ---
+      duration_ms: 226.619996
+      type: 'test'
+      location: '/root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:251:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'length')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        bag (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:260:33)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:266:22)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B18: silinen Borç Yaz satırı kalkar, Silinenler'den gelince bakiye ilk hâli; geri yüklenen kesilmiş fatura Etkisiz döner, satır gelmez
+    not ok 5 - B18: silinen Borç Yaz satırı kalkar, Silinenler'den gelince bakiye ilk hâli; geri yüklenen kesilmiş fatura Etkisiz döner, satır gelmez
+      ---
+      duration_ms: 75.390045
+      type: 'test'
+      location: '/root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:310:3'
+      failureType: 'testCodeFailure'
+      error: 'satır yok (Büyük Defter 120 {"account":"account-fdeaf7b9-b001-409c-9934-33873af7664b"})'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        defter (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:20:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async oku (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:314:41)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:315:22)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B20: 002 şirketinde yalnız 002'nin hareketleri
+    not ok 6 - B20: 002 şirketinde yalnız 002'nin hareketleri
+      ---
+      duration_ms: 253.433955
+      type: 'test'
+      location: '/root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:335:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading '7')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:341:53)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B17: saat 15.01.2027, 500'lük Borç Yaz — 2026 aralığında yok, Tüm Zamanlar'da var
+    not ok 7 - B17: saat 15.01.2027, 500'lük Borç Yaz — 2026 aralığında yok, Tüm Zamanlar'da var
+      ---
+      duration_ms: 3.136339
+      type: 'test'
+      location: '/root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:344:3'
+      failureType: 'testCodeFailure'
+      error: 'satır yok (Büyük Defter 120 {})'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        defter (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:20:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:345:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..7
+not ok 2 - 2.5.5 Büyük Defter — yazarak (aynı ad, aynı gün, sil / geri yükle, kaynak bağları)
+  ---
+  duration_ms: 8719.361715
+  type: 'suite'
+  location: '/root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:192:1'
+  failureType: 'subtestsFailed'
+  error: '7 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 2.5.5 Büyük Defter — 2026 devredilmiş dosya (B21)
+    # Subtest: Bu Yıl: açılış dönemde, her hesapta Mizan'la aynı; 2026 aralığı da Mizan'la aynı
+    not ok 1 - Bu Yıl: açılış dönemde, her hesapta Mizan'la aynı; 2026 aralığı da Mizan'la aynı
+      ---
+      duration_ms: 3.974116
+      type: 'test'
+      location: '/root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:371:3'
+      failureType: 'testCodeFailure'
+      error: 'satır yok (Büyük Defter 120 {"from":"2027-01-01","to":"2027-12-31"})'
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: '=='
+      stack: |-
+        defter (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:20:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:373:15)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 3 - 2.5.5 Büyük Defter — 2026 devredilmiş dosya (B21)
+  ---
+  duration_ms: 3199.947522
+  type: 'suite'
+  location: '/root/destek-ortam/tablo-b/eski/test/buyuk-defter-255.test.mjs:355:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 2.5.5 Yevmiye Defteri — hesap süzgeci
+    # Subtest: B10: 391 → hesabın geçtiği 4 madde, bütün satırlarıyla (13), dengeli; sıra süzgeçsiz yevmiyenin sırası
+    not ok 1 - B10: 391 → hesabın geçtiği 4 madde, bütün satırlarıyla (13), dengeli; sıra süzgeçsiz yevmiyenin sırası
+      ---
+      duration_ms: 16.069299
+      type: 'test'
+      location: '/root/destek-ortam/tablo-b/eski/test/yevmiye-hesap-suzgeci-255.test.mjs:22:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        süzgeç düşerse 18 / 46; yalnız 391 satırları gelirse 4 satır
+        + actual - expected
+        
+          [
+        +   18,
+        +   46
+        -   4,
+        -   13
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 4
+        1: 13
+      actual:
+        0: 18
+        1: 46
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo-b/eski/test/yevmiye-hesap-suzgeci-255.test.mjs:26:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: alt hesap: 770 iki madde, 770.90 bir madde; hareketsiz hesap boş; geçersiz kod 400
+    not ok 2 - alt hesap: 770 iki madde, 770.90 bir madde; hareketsiz hesap boş; geçersiz kod 400
+      ---
+      duration_ms: 6.944532
+      type: 'test'
+      location: '/root/destek-ortam/tablo-b/eski/test/yevmiye-hesap-suzgeci-255.test.mjs:35:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        18 !== 2
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 2
+      actual: 18
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo-b/eski/test/yevmiye-hesap-suzgeci-255.test.mjs:36:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B11: süzgeç boşken maddeler AYNEN (aynı dizi); kilitli dönemde de süzgeç aynı maddeleri verir
+    ok 3 - B11: süzgeç boşken maddeler AYNEN (aynı dizi); kilitli dönemde de süzgeç aynı maddeleri verir
+      ---
+      duration_ms: 469.561981
+      type: 'test'
+      ...
+    1..3
+not ok 4 - 2.5.5 Yevmiye Defteri — hesap süzgeci
+  ---
+  duration_ms: 2019.11362
+  type: 'suite'
+  location: '/root/destek-ortam/tablo-b/eski/test/yevmiye-hesap-suzgeci-255.test.mjs:11:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..4
+# tests 21
+# suites 4
+# pass 1
+# fail 20
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14514.463016
