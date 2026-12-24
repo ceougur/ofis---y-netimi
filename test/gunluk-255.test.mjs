@@ -913,3 +913,142 @@ describe("G10 mahsup edilmiş fatura", () => {
     await o.kapat();
   });
 });
+
+describe("G3 taksitli faturanın tutarı düzeltilince", () => {
+  /** Taksitli satış (tek hizmet kalemi): ilk vade 12.12.2026, aylık. */
+  async function kur() {
+    const o = await ofis();
+    const oku = id => ({ ...o.store.get("SELECT id, ref_no AS no, name, note, phone, group_id AS grup, registered_on AS gun, total FROM plans WHERE id = ?", id) });
+    const satirlar = async id => (await must("kart", o.api.get(`${W}/plans/${id}`))).items;
+    const taksitler = async id => (await satirlar(id)).map(item => `${item.dueDate} ${item.amount}${item.note ? ` ${item.note}` : ""}`);
+    const satis = async (cari, tutar, count, ek = {}) => {
+      const f = await o.fatura(cari.id, tutar, { payment: { rest: "installments", installments: { count, firstDue: "2026-12-12", everyMonths: 1 } }, ...ek });
+      return { cari, f, kart: f.planId || f.plan.id };
+    };
+    const taksit = async (kart, sira, ek) => must(`taksit ${sira}`, o.api.put(`${W}/plans/${kart}/items/${(await satirlar(kart))[sira - 1].id}`, ek));
+    const duzelt = async (x, tutar, ek = {}) => {
+      const doc = await o.oku(x.f.id);
+      const asil = govde(doc);
+      const res = await o.api.post(`${W}/invoices/${x.f.id}/edit`, { ...asil, lines: [{ ...asil.lines[0], unitPrice: tutar }], payment: { ...asil.payment, installments: { count: (await satirlar(x.kart)).length, firstDue: "2026-12-12", everyMonths: 1, ...(ek.plan || {}) } }, force: true, ...(ek.doc || {}) });
+      if (res.status === 200) x.kart = res.data.planId || res.data.plan.id;
+      return res;
+    };
+    return Object.assign(o, { kartOku: oku, taksitler, satis, taksit, duzelt });
+  }
+  const tamam = res => assert.equal(res.status, 200, JSON.stringify(res.data).slice(0, 400));
+
+  it("[G3-1] kart yeniden kurulurken kart no, ad, not, telefon ve grup taşınır; programın yazdığı ad ve not yenilenir", async () => {
+    const o = await kur();
+    const c = await o.cari("Kefilli Müşteri");
+    const x = await o.satis(c, 900, 3);
+    const ikiz = await o.satis(c, 900, 3);
+    const grup = await must("grup", o.api.post(`${W}/plans/groups`, { name: "Mahalle" }));
+    const eski = o.kartOku(x.kart);
+    await must("kart bilgisi", o.api.put(`${W}/plans/${x.kart}`, { name: "Ali'nin Kartı", note: "kefil: Ali", phone: "0532 111 22 33", groupId: grup.id || grup.groups?.at(-1)?.id }));
+    const once = o.kartOku(x.kart);
+    assert.ok(once.grup && once.note === "kefil: Ali", JSON.stringify(once));
+    tamam(await o.duzelt(x, 960));
+    const sonra = o.kartOku(x.kart);
+    assert.notEqual(sonra.id, eski.id, "elle dokunulmamış taksitlerde yeni plan (bugünkü yol)");
+    assert.deepEqual(await o.taksitler(x.kart), ["2026-12-12 320", "2027-01-12 320", "2027-02-12 320"]);
+    assert.deepEqual({ ...sonra, id: "", total: 0 }, { ...once, id: "", total: 0 });
+    const ikizOnce = o.kartOku(ikiz.kart);
+    tamam(await o.duzelt(ikiz, 960));
+    const ikizSonra = o.kartOku(ikiz.kart);
+    assert.deepEqual([ikizSonra.no, ikizSonra.name, ikizSonra.note], [ikizOnce.no, "Kefilli Müşteri", ikizOnce.note]);
+    await integrityOk(o.api, "G3-1");
+    await o.kapat();
+  });
+  it("[G3-2] elle verilen vade ve açıklama durur; fark son taksite (960, 840, 500)", async () => {
+    const o = await kur();
+    for (const [tutar, beklenen] of [
+      [960, ["2026-12-12 300", "2027-01-25 300 söz verdi", "2027-02-12 360"]],
+      [840, ["2026-12-12 300", "2027-01-25 300 söz verdi", "2027-02-12 240"]],
+      [500, ["2026-12-12 300", "2027-01-25 200 söz verdi"]],
+    ]) {
+      const x = await o.satis(await o.cari(`Sözlü ${tutar}`), 900, 3);
+      await must("not", o.api.put(`${W}/plans/${x.kart}`, { note: "kefil: Ali" }));
+      await o.taksit(x.kart, 2, { dueDate: "2027-01-25", note: "söz verdi" });
+      const once = o.kartOku(x.kart);
+      tamam(await o.duzelt(x, tutar));
+      assert.deepEqual(await o.taksitler(x.kart), beklenen, String(tutar));
+      assert.deepEqual(o.kartOku(x.kart), { ...once, total: tutar }, "aynı kart");
+      const oku = await o.oku(x.f.id);
+      assert.deepEqual([oku.tryPayable, oku.planId || oku.plan?.id], [tutar, x.kart]);
+      if (tutar !== 500) continue;
+      // Taksidi azalmış kart yeniden düzeltilir; form kayıtlı sayıyı (3) gönderir.
+      tamam(await o.duzelt(x, 600, { plan: { count: 3 } }));
+      assert.deepEqual(await o.taksitler(x.kart), ["2026-12-12 300", "2027-01-25 300 söz verdi"], "500 → 600");
+    }
+    await integrityOk(o.api, "G3-2");
+    await o.kapat();
+  });
+  it("[G3-3] kuruşlu plan: tutarı da elle değiştirilmiş taksitler", async () => {
+    const o = await kur();
+    for (const [tutar, son] of [[693, 231.92], [654.5, 193.42]]) {
+      const x = await o.satis(await o.cari(`Maaşlı ${tutar}`), 681.45, 4);
+      await o.taksit(x.kart, 2, { dueDate: "2027-01-03", amount: "120,36", note: "maaş gününde" });
+      await o.taksit(x.kart, 4, { amount: "220,37" });
+      tamam(await o.duzelt(x, tutar));
+      assert.deepEqual(await o.taksitler(x.kart), ["2026-12-12 170.36", "2027-01-03 120.36 maaş gününde", "2027-02-12 170.36", `2027-03-12 ${son}`]);
+    }
+    await integrityOk(o.api, "G3-3");
+    await o.kapat();
+  });
+  it("[G3-4, değişmez] dokunulmamış kart, yalnız not, tahsilat, sayı ve cari değişimi (2.5.4 ile aynı)", async () => {
+    const o = await kur();
+    for (const tutar of [960, 600]) {
+      const x = await o.satis(await o.cari(`Eşit ${tutar}`), 900, 3);
+      tamam(await o.duzelt(x, tutar));
+      assert.deepEqual(await o.taksitler(x.kart), ["2026-12-12", "2027-01-12", "2027-02-12"].map(gun => `${gun} ${tutar / 3}`));
+    }
+    const x = await o.satis(await o.cari("Yalnız Not"), 900, 3);
+    await o.taksit(x.kart, 2, { dueDate: "2027-01-25", note: "söz verdi" });
+    const once = [o.kartOku(x.kart), await o.taksitler(x.kart)];
+    tamam(await o.duzelt(x, 900, { doc: { note: "yeni not" } }));
+    assert.deepEqual([o.kartOku(x.kart), await o.taksitler(x.kart)], once, "yalnız not: kart aynen");
+    tamam(await o.duzelt(x, 960, { plan: { count: 2 } }));
+    assert.deepEqual(await o.taksitler(x.kart), ["2026-12-12 480", "2027-01-12 480"], "sayı değişti: yeni plan");
+    const y = await o.satis(await o.cari("Cari Değişecek"), 900, 3);
+    await must("not", o.api.put(`${W}/plans/${y.kart}`, { note: "kefil: Ali", phone: "0532 111 22 33" }));
+    await o.taksit(y.kart, 2, { dueDate: "2027-01-25", note: "söz verdi" });
+    const yeni = await o.cari("Yeni Cari");
+    tamam(await o.duzelt(y, 960, { doc: { accountId: yeni.id } }));
+    assert.deepEqual(await o.taksitler(y.kart), ["2026-12-12 320", "2027-01-12 320", "2027-02-12 320"], "cari değişti: yeni plan");
+    const tasinan = o.kartOku(y.kart);
+    assert.deepEqual([tasinan.name, tasinan.phone, tasinan.note.includes("kefil")], ["Yeni Cari", "", false], "eski carinin bilgisi taşınmaz");
+    const z = await o.satis(await o.cari("Tahsilatlı"), 900, 3);
+    await o.taksit(z.kart, 2, { dueDate: "2027-01-25", note: "söz verdi" });
+    await must("tahsilat", o.api.post(`${W}/plans/${z.kart}/entries`, { kind: "in", amount: "100", method: "cash", date: GUN }));
+    assert.equal((await o.duzelt(z, 960)).status, 409);
+    await integrityOk(o.api, "G3-4");
+    await o.kapat();
+  });
+  const hazir = async () => {
+    const o = await kur();
+    const x = await o.satis(await o.cari("Tarihli"), 900, 3);
+    await o.taksit(x.kart, 2, { dueDate: "2027-01-25", note: "söz verdi" });
+    return { o, x };
+  };
+  it("[G3-5] tutar ve tarih birlikte değişir", async () => {
+    const { o, x } = await hazir();
+    const kart = x.kart;
+    tamam(await o.duzelt(x, 960, { doc: { issueDate: "2026-12-05" } }));
+    assert.deepEqual([x.kart, o.kartOku(kart).gun, await o.taksitler(kart)], [kart, "2026-12-05", ["2026-12-12 300", "2027-01-25 300 söz verdi", "2027-02-12 360"]]);
+    await integrityOk(o.api, "G3-5");
+    await o.kapat();
+  });
+  it("[G3-5, değişmez] tarih ilk vadeyi ya da elle verilen bir vadeyi geçer: bugünkü yol (2.5.4 ile aynı)", async () => {
+    const iki = await hazir();
+    iki.o.gun("2026-12-16");
+    const once = await iki.o.taksitler(iki.x.kart);
+    expectStatus(await iki.o.duzelt(iki.x, 960, { doc: { issueDate: "2026-12-15" } }), 400, "due-before-start", "ilk vade 12.12");
+    assert.deepEqual(await iki.o.taksitler(iki.x.kart), once, "kart aynen");
+    await iki.o.taksit(iki.x.kart, 1, { dueDate: "2026-12-09" });
+    const res = await iki.o.duzelt(iki.x, 960, { doc: { issueDate: "2026-12-10" } });
+    tamam(res);
+    assert.deepEqual(await iki.o.taksitler(iki.x.kart), ["2026-12-12 320", "2027-01-12 320", "2027-02-12 320"], "elle 09.12 verilmiş taksit 10.12'den önce: yeni plan");
+    await integrityOk(iki.o.api, "G3-5b");
+    await iki.o.kapat();
+  });
+});

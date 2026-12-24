@@ -1362,6 +1362,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
             : null;
       // BULGU-2 (§19.6): faturanın KENDİ kartı açık, tahsilatsız ve yeni ödeme planı kayıtlıyla aynıysa kart kaldırılıp yeniden kurulmaz (writeIssued karar verir).
       const keepPlan = ownPlanToKeep(existing);
+      const oldCard = existing.planId ? store.get("SELECT ref_no AS refNo, name, note, phone, group_id AS groupId, subgroup_id AS subgroupId, case_key AS caseKey, case_source AS caseSource, case_title AS caseTitle FROM plans WHERE id = ? AND invoice_id = ? AND deleted_at IS NULL", existing.planId, existing.id) : null;
       const keepCheques = new Map(ownCheques(existing.id).map(item => [item.id, item]));
       reverseEffects(user, existing, touched, { force, edit: true, keepPlanId: keepPlan?.id || "" });
       const payment = paymentInput(body, doc, user, { previous: previousLines, keepCheques });
@@ -1374,7 +1375,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const recut = existing.kind === "sale_return" && existing.originalId && !sameReturn;
       if (recut) undoReturnCuts(user, existing, touched, `İade düzenlendi ${existing.number}`, { ownWithoutRecord: false });
       const pre = recut ? coverState(existing.originalId) : null;
-      const written = writeIssued(user, doc, payment, { id: existing.id, force, edit: existing, pre, keepEvents, keepPlan, keepCheques, sameReturn });
+      const written = writeIssued(user, doc, payment, { id: existing.id, force, edit: existing, pre, keepEvents, keepPlan, oldCard, keepCheques, sameReturn });
       // 2.5.0 İzleyen tur 2 — S241 = A (tasarım §20.1): Düzenle azalışlarının kaydı (payment_json.editCuts; kuyruk ve kapama defteri her kaydı faturaya gelen iade gibi okur — lib/cover-scope.mjs
       // withEditCuts). writeIssued ödeme alanını formdan yeniden yazar: önceki kayıtlar taşınır (artışta en yeniden geriye azalır — artan tutar kartı büyütmez, faturanın vadesiyle ayrı
       // açık durur: S242 = A); cari değişince ya da fatura taksitliye dönünce kayıtlar düşer (BİLİNEN SINIR §20.1). Yeni azalış kaydı kart payının azalışı ölçüldükten SONRA eklenir
@@ -3515,6 +3516,26 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   const samePlanShape = (keep, payment) =>
     Boolean(keep) && payment.mode === "installments" && Math.abs((Number(payment.rest) || 0) - keep.total) < 0.005 && Number(payment.installments?.count) === Number(keep.installments.count) &&
     String(payment.installments?.firstDue || "") === String(keep.installments.firstDue || "") && Number(payment.installments?.everyMonths || 1) === Number(keep.installments.everyMonths || 1);
+  // 2.5.5 G3 (S-255-10 = B: elle verilen vade ve açıklama durur, tutar farkı son taksite): Düzenle'de elle dokunulmuş kendi kartın yeni kalanla farkı (kuruş farkı 0 olabilir: yalnız fatura
+  // tarihi değişti). null: kart korunmaz, bugünkü yol (yeni plan). keep.total ↔ kayıtlı kalan: kartı başka kayıt (iade) kesmişse korunmaz.
+  function touchedCardDelta(keep, edit, doc, payment) {
+    if (!keep || !edit || payment.mode !== "installments" || doc.account.id !== edit.accountId || !samePlanShape({ ...keep, total: Number(payment.rest) || 0 }, payment)) return null;
+    if (Math.abs((Number(parseJson(edit.paymentJson, {}).rest) || 0) - keep.total) >= 0.005) return null;
+    const items = store.all("SELECT due_date AS dueDate, amount, note FROM plan_items WHERE plan_id = ? ORDER BY due_date, seq", keep.id);
+    if (!items.length || items.some(item => item.dueDate < doc.date)) return null;
+    const shape = list => JSON.stringify(list.map(item => [item.dueDate, Math.round((Number(item.amount) || 0) * 100), item.note || ""]));
+    if (shape(items) === shape(plans().validDistribution(keep.installments, keep.total))) return null;
+    return roundMoney((Number(payment.rest) || 0) - keep.total);
+  }
+  /** 2.5.5 G3: yeniden kurulan karta eski kartın kullanıcı bilgileri (kart no, ad, not, telefon, grup, kayıt bağı); programın yazdığı ad ve not yenilenir. */
+  function carriedCard(card, edit, doc, what) {
+    if (!card || !edit || doc.account.id !== edit.accountId) return { account: doc.account, note: what };
+    const { refNo, name, note, ...fields } = card;
+    const label = INVOICE_KINDS[edit.kind].label;
+    const auto = [`${label} ${edit.number}`, `${label} ${PENDING_TAG}`].includes(note);
+    const ownName = [doc.account.name, parseJson(edit.partyJson, {}).name].includes(name);
+    return { account: { ...doc.account, ...fields }, refNo, name: ownName ? "" : name, note: auto ? what : note };
+  }
   // 2.5.0 İzleyen tur 2 — İş 4 (S238 = A; tasarım §19.3, §20.4): iade iptali ve iade Düzenle'si TEK yardımcıdan — iadenin küçülttüğü kapsayan Mevcut Borç kartları (coverCutItems) ve asıl
   // faturanın KENDİ kartı (ownCutItems) kayıtlı taksitlere geri büyür. Çağrı iadenin eski etkileri geri alındıktan SONRA (kendi kartın hedefi faturanın iadesiz açığıdır — ownTarget).
   // ownWithoutRecord: kendi kartın kesim kaydı yoksa (eski iade) iptalde bugünkü gibi son taksite büyür; Düzenle'de büyütülmez (yeni iadenin farkı retarget → ownCard ile — bugünkü yol).
@@ -3546,7 +3567,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   }
   // MM1: yazılan referans 16 karakter ama harf/rakam dışı (ör. "/") ise ayrıca söylenir.
   const returnRefShape = doc => (doc.returnRef && doc.returnRef.length === 16 && !RETURN_REF.test(doc.returnRef) ? ["İade Edilen Belge No (e-Belge Referansı) yalnız harf (A–Z) ve rakam içermeli."] : []);
-  function writeIssued(user, doc, payment, { id = null, force = {}, defer = false, edit = null, pre = undefined, keepEvents = null, keepPlan = null, keepCheques = null, sameReturn = false } = {}) {
+  function writeIssued(user, doc, payment, { id = null, force = {}, defer = false, edit = null, pre = undefined, keepEvents = null, keepPlan = null, oldCard = null, keepCheques = null, sameReturn = false } = {}) {
     const s = doc.settings;
     const meta = doc.meta;
     // "Kes, Sonra Gönder" (e-Belge): bütün etkiler şimdi işlenir; resmî numara entegratöre gönderilirken verilir.
@@ -3772,15 +3793,24 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       }
       // Kalan: taksit kartı (satış) ya da vadeli açık hesap.
       let planId = "";
+      const delta = touchedCardDelta(keepPlan, edit, doc, payment);
       // BULGU-2 (§19.6): Düzenle'de kart kayıtlıyla aynıysa AYNEN kalır (kimlik, kart no, taksitler); değilse korunmuş eski kart şimdi kaldırılır (bugünkü yol).
       if (keepPlan && edit && doc.date === edit.issueDate && doc.account.id === edit.accountId && samePlanShape(keepPlan, payment)) {
         planId = keepPlan.id;
         store.run("UPDATE invoices SET plan_id = ? WHERE id = ?", planId, invoiceId);
+      } else if (delta !== null) {
+        planId = keepPlan.id;
+        if (delta > 0.004) plans().growForInvoice(user, planId, delta, payment.rest, `Fatura düzenlendi ${number}`);
+        else if (delta < -0.004) plans().shrinkTail(user, planId, -delta, `Fatura düzenlendi ${number}`);
+        if (doc.date !== edit.issueDate) store.run("UPDATE plans SET registered_on = ?, updated_by = ?, updated_at = ? WHERE id = ?", doc.date, user.id, now(), planId);
+        store.run("UPDATE invoices SET plan_id = ? WHERE id = ?", planId, invoiceId);
+        touched.plans.add(planId);
       } else if (keepPlan) {
         for (const removed of plans().removeForInvoice(user, invoiceId, { paid: "reject" })) touched.plans.add(removed);
       }
       if (payment.mode === "installments" && !planId) {
-        planId = plans().createForAccount(user, doc.account, { total: payment.rest, count: payment.installments.count, firstDue: payment.installments.firstDue, everyMonths: payment.installments.everyMonths, note: what, coversBalance: true, registeredOn: doc.date, invoiceId });
+        const { account: cardAccount, ...carried } = carriedCard(oldCard, edit, doc, what);
+        planId = plans().createForAccount(user, cardAccount, { ...carried, total: payment.rest, count: payment.installments.count, firstDue: payment.installments.firstDue, everyMonths: payment.installments.everyMonths, coversBalance: true, registeredOn: doc.date, invoiceId });
         store.run("UPDATE invoices SET plan_id = ? WHERE id = ?", planId, invoiceId);
         touched.plans.add(planId);
       }
