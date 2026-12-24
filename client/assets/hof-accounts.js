@@ -1879,7 +1879,9 @@
             if (mine === ticket) hint?.setAttribute("aria-busy", "false");
           }
         };
-        HOF.dateEntry(dialog, '[name="date"]', () => refresh()); // elle yazılırken oluşan ara tarihler sorulmaz (işareti kaldırırdı)
+        // Elle yazılırken oluşan ara tarih işareti kaldırmaz (yavaş yazımda da: imleç tarihteyken karar verilmez); alandan çıkınca o günün payıyla karar verilir.
+        HOF.dateEntry(dialog, '[name="date"]', input => refresh(document.activeElement === input));
+        dateInput?.addEventListener("blur", () => { if (vatBox.checked) refresh(); });
         let wait = 0;
         amountInput?.addEventListener("input", () => {
           clearTimeout(wait);

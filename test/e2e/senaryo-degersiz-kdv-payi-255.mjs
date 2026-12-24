@@ -226,6 +226,28 @@ try {
     await o.kapat();
   });
 
+  await adim("18b Tarih yavaş yazılır (tuş arası 0,9 sn): işaret durur; payı olmayan günde alandan çıkınca kalkar", async () => {
+    // Yanlış kod: 10.02 gibi ara günler sorulur, o günün payı 0 olduğu için kullanıcının işareti sessizce kalkar ve pay yazılmaz.
+    await ac(karisik);
+    await page.click(KUTU);
+    await page.focus(`${UST} [name="date"]`);
+    await page.keyboard.type("10202026", { delay: 900 });
+    await page.waitForTimeout(900);
+    await okundu();
+    esit([await o.deger("date"), await kutu()], ["2026-10-20", { isaret: true, kapali: false, yazi: "KDV payı: 500,00 TL" }], "yavaş yazımda işaret durur");
+    await page.keyboard.press("Tab");
+    await page.waitForTimeout(300);
+    await okundu();
+    esit(await kutu(), { isaret: true, kapali: false, yazi: "KDV payı: 500,00 TL" }, "alandan çıkınca da");
+    await page.focus(`${UST} [name="date"]`);
+    await page.keyboard.type("09012026", { delay: 60 });
+    await page.keyboard.press("Tab");
+    await page.waitForTimeout(300);
+    await okundu();
+    esit(await kutu(), { isaret: false, kapali: true, yazi: "Bu tarihle değersiz yazılabilecek tutar yok." }, "payı olmayan günde işaret kalkar");
+    await o.kapat();
+  });
+
   await adim("Mutabakat Testi", async () => {
     const sonuc = await must("mutabakat", api.get(`${W}/ledger/integrity`));
     esit([sonuc.ok, sonuc.checks.length > 10], [true, true], "yeşil");
