@@ -283,8 +283,10 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
 - SÜREN ESASLAR (önceki uzun hâlleri 'Arşiv 22.12.2026 (1)', '12.12.2026 (2)' ve '27.11.2026 (1)'):
   DERS 5 KORUMASI: bu dosya kodu GÖRMEYEN kâhin ajanlarına da yüklenir → Açık iş'e programın dosya / alan adı, kod davranışı, sınama SAYISI yazılmaz; onlar KAYIT'ta, iş listesi
   D'de ve arşivde.
-  SIKIŞTIRMADAN SONRA: bu dosya, sürümün iş listesi ve KAYIT'ı (uzunsa: açık kalemler + en yeni kayıtlar) ile `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` okunmadan, ORTAM DENETİMİ yapılmadan
-  iş sürdürülmez; okunmadıysa kullanıcıya açıkça söylenir.
+  SIKIŞTIRMADAN SONRA (kullanıcı 24.12.2026, AYNEN: "zorunlu okumaları her sıkıştırma sonu okuma önce bunu oku, 3 sıkıştırmada dönüşünde 1 oku"): dönüşte ÖNCE bu satır; zorunlu okuma
+  (sürümün iş listesi ve KAYIT'ı — uzunsa açık kalemler + en yeni kayıtlar — ile `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md`) ÜÇ SIKIŞTIRMADA BİR yapılır. Sayaç
+  `/root/destek-ortam/sikistirma-sayaci.txt`: dönüşte bir artırılır, 3 olunca okuma yapılıp 0'lanır; dosya yoksa okuma yapılır. Aradaki dönüşlerde iş kaldığı yerden sürer; ORTAM DENETİMİ
+  yine yapılır, karar gerektiren şey yine belgeden / koddan doğrulanır.
   ORTAM DENETİMİ (kullanıcı 10.11.2026): her olayda `nproc`, /proc/loadavg, `free -g`, `df -h /` okunur, rapora 'Yük X / 4 çekirdek, bellek boş Y GB, disk boş Z GB' yazılır; yük > 4
   ya da boş bellek < 2 GB ise yeni yük başlatılmaz, kullanıcıya söylenir; disk 5 GB'ın altına düşürülmez. LİMİT: kullanıcı "kodlamayı durduralım" / "kod yazmayı durdur" derse ajanlar
   TaskStop ile durdurulur, test koşuları sürer, ana oturum birleştirme yapmaz; verilen saatte (send_later; Türkiye saati) ya da "devam"da sürdürülür.
