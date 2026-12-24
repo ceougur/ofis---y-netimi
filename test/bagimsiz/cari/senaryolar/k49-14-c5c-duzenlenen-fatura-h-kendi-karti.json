@@ -1,0 +1,65 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k49-14-c5c-duzenlenen-fatura-h-kendi-karti",
+ "bugun": "2026-12-10",
+ "aciklama": "2.5.5 bakım 49 (KARARLAR §61 Y49-9; KULLANICI 1.8 A): düzenlenen fatura kayıt sırasındaki yerini korur. Dilde fatura vadesi yok → vade = belge günü 02.11.2026 (gerçek kurguda 02.12), eşitlik korunur. (h) ilki kendi kartıyla 600 + 600 (kartın ilk vadesi de bir ay öne alındı: 02.11 / 02.12), ikincisi 2.400; 10.11 bağsız 900; ilki 1.300, plan aynı → 650 + 650; ödeme 650 + 250. Beklenenler ELLE. DERS 59 — hangi yanlış kod bu testi geçerdi? Sona atan yol DH1 1.300, DH2 1.500; eski planı (600 + 600) tutan yol kart toplamında ayrılır.",
+ "dayanak": "KARARLAR §61 Y49-9; §13 C13.4 (2)",
+ "adimlar": [
+  {
+   "id": "c-DH",
+   "islem": "cari_ac",
+   "ad": "DH",
+   "isim": "Kb49 DH",
+   "tarih": "2026-11-01"
+  },
+  {
+   "id": "f1",
+   "islem": "fatura",
+   "ad": "DH1",
+   "cari": "DH",
+   "tutar": "1200",
+   "adet": 12,
+   "tarih": "2026-11-02",
+   "taksit": {
+    "sayi": 2,
+    "ilkVade": "2026-11-02"
+   }
+  },
+  {
+   "id": "f2",
+   "islem": "fatura",
+   "ad": "DH2",
+   "cari": "DH",
+   "tutar": "2400",
+   "adet": 24,
+   "tarih": "2026-11-02"
+  },
+  {
+   "id": "t",
+   "islem": "tahsilat",
+   "cari": "DH",
+   "tutar": "900",
+   "tarih": "2026-11-10"
+  },
+  {
+   "id": "z",
+   "islem": "fatura_duzenle",
+   "fatura": "DH1",
+   "adet": 13
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "k1:fatura:DH1:acik": 65000,
+  "k1:fatura:DH2:acik": 215000,
+  "k1:kart:fatura:DH1:toplam": 130000,
+  "k1:kart:fatura:DH1:kalan": 65000,
+  "k1:kart:fatura:DH1:kapali": false,
+  "k1:cari:DH:bakiye": 280000,
+  "k1:cari:DH:gecikmis": 280000
+ }
+}

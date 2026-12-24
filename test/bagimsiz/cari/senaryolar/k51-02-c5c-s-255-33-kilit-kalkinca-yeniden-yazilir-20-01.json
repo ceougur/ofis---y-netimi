@@ -1,0 +1,201 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k51-02-c5c-s-255-33-kilit-kalkinca-yeniden-yazilir-20-01",
+ "bugun": "2027-01-20",
+ "aciklama": "2.5.5 bakım 51 (KARARLAR §63 Y51-1; girdi (f)): kilit varken reddedilen 800 (FA = (a), FD = (d)) kilit kalkınca kendiliğinden bir şey değiştirmez (k1: FA 600 / 500, FD 500 / 600, bakiye 1.100); aynı 800 kilit kalktıktan sonra yazılırsa kilitsiz eşi gibi (k2: FA 0 / 300, FD 300 / 0, bakiye 300, şüpheli 300). Gecikmiş k1: FA 0 (hepsi şüpheli), FD 600 (şüpheli dışındaki B); k2 S138 = C ile yazılmaz. devir eşi: 31.12.2026, şu adımdan sonra: s-FA, s-FD — ama kilidin kalkması devirde yok. Beklenenler ELLE. DERS 59: reddi hatırlayan ya da kilidi hiç görmeyen yol k1 ya da k2'de ayrışır.",
+ "dayanak": "KARARLAR §63 Y51-1; §61 Y49-2; §62 Y50-1",
+ "adimlar": [
+  {
+   "id": "c-FA",
+   "islem": "cari_ac",
+   "ad": "FA",
+   "isim": "Kb51 FA",
+   "tarih": "2026-09-20"
+  },
+  {
+   "id": "c-FD",
+   "islem": "cari_ac",
+   "ad": "FD",
+   "isim": "Kb51 FD",
+   "tarih": "2026-09-20"
+  },
+  {
+   "id": "a-FA",
+   "islem": "fatura",
+   "ad": "AFA",
+   "cari": "FA",
+   "tutar": "1000",
+   "tarih": "2026-10-01",
+   "adet": 5
+  },
+  {
+   "id": "a-FD",
+   "islem": "fatura",
+   "ad": "AFD",
+   "cari": "FD",
+   "tutar": "500",
+   "tarih": "2026-10-01",
+   "adet": 5
+  },
+  {
+   "id": "b-FA",
+   "islem": "fatura",
+   "ad": "BFA",
+   "cari": "FA",
+   "tutar": "500",
+   "tarih": "2026-10-02",
+   "adet": 5
+  },
+  {
+   "id": "b-FD",
+   "islem": "fatura",
+   "ad": "BFD",
+   "cari": "FD",
+   "tutar": "1000",
+   "tarih": "2026-10-02",
+   "adet": 5
+  },
+  {
+   "id": "i-FA",
+   "islem": "iade",
+   "ad": "IFA",
+   "fatura": "AFA",
+   "adet": 2,
+   "tarih": "2026-10-05"
+  },
+  {
+   "id": "i-FD",
+   "islem": "iade",
+   "ad": "IFD",
+   "fatura": "BFD",
+   "adet": 2,
+   "tarih": "2026-10-05"
+  },
+  {
+   "id": "s-FA",
+   "islem": "supheli_al",
+   "ad": "SFA",
+   "cari": "FA",
+   "tutar": "1100",
+   "tarih": "2026-10-06"
+  },
+  {
+   "id": "s-FD",
+   "islem": "supheli_al",
+   "ad": "SFD",
+   "cari": "FD",
+   "tutar": "500",
+   "tarih": "2026-10-06"
+  },
+  {
+   "id": "kilit",
+   "islem": "donem_kilitle",
+   "tarih": "2026-12-31"
+  },
+  {
+   "id": "t-FA",
+   "islem": "tahsilat",
+   "cari": "FA",
+   "tutar": "800",
+   "tarih": "2027-01-05",
+   "fatura": "AFA"
+  },
+  {
+   "id": "t-FD",
+   "islem": "tahsilat",
+   "cari": "FD",
+   "tutar": "800",
+   "tarih": "2027-01-05",
+   "fatura": "BFD"
+  },
+  {
+   "id": "kilit-kalkar",
+   "islem": "donem_kilitle",
+   "tarih": ""
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  },
+  {
+   "id": "u-FA",
+   "islem": "tahsilat",
+   "cari": "FA",
+   "tutar": "800",
+   "tarih": "2027-01-05",
+   "fatura": "AFA"
+  },
+  {
+   "id": "u-FD",
+   "islem": "tahsilat",
+   "cari": "FD",
+   "tutar": "800",
+   "tarih": "2027-01-05",
+   "fatura": "BFD"
+  },
+  {
+   "id": "k2",
+   "islem": "kontrol",
+   "gecikmis": true
+  },
+  {
+   "id": "d1-FA",
+   "islem": "degersiz",
+   "supheli": "SFA",
+   "tutar": "300,01"
+  },
+  {
+   "id": "d2-FA",
+   "islem": "degersiz",
+   "supheli": "SFA",
+   "tutar": "300"
+  },
+  {
+   "id": "d1-FD",
+   "islem": "degersiz",
+   "supheli": "SFD",
+   "tutar": "300,01"
+  },
+  {
+   "id": "d2-FD",
+   "islem": "degersiz",
+   "supheli": "SFD",
+   "tutar": "300"
+  }
+ ],
+ "elleBeklenen": {
+  "k1:fatura:AFA:acik": 60000,
+  "k1:fatura:BFA:acik": 50000,
+  "k1:cari:FA:bakiye": 110000,
+  "k1:fatura:AFD:acik": 50000,
+  "k1:fatura:BFD:acik": 60000,
+  "k1:cari:FD:bakiye": 110000,
+  "k2:fatura:AFA:acik": 0,
+  "k2:fatura:BFA:acik": 30000,
+  "k2:cari:FA:bakiye": 30000,
+  "k2:fatura:AFD:acik": 30000,
+  "k2:fatura:BFD:acik": 0,
+  "k2:cari:FD:bakiye": 30000,
+  "k1:cari:FA:gecikmis": 0,
+  "k1:cari:FD:gecikmis": 60000,
+  "adim:t-FA:durum": "ret",
+  "adim:t-FD:durum": "ret",
+  "adim:u-FA:durum": "ok",
+  "adim:u-FD:durum": "ok",
+  "adim:d1-FA:durum": "ret",
+  "adim:d2-FA:durum": "ok",
+  "adim:d1-FD:durum": "ret",
+  "adim:d2-FD:durum": "ok"
+ },
+ "elleYok": [
+  "k2:cari:FA:gecikmis",
+  "k2:cari:FD:gecikmis"
+ ],
+ "elleBelirsiz": [
+  [
+   "cari FA",
+   "S138"
+  ]
+ ]
+}

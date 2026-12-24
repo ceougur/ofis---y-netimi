@@ -1,7 +1,7 @@
 {
  "dil": "destekofis-cari/3",
  "bugun": "2026-06-15",
- "aciklama": "2.5.0 bakım 6 C18 (KULLANICI S99 = A, 10.11 13:27; bugün 15.06): FATURA DURUMU da tek kuyruktan — bağsız avans vade sırasıyla taksitli faturanın taksitlerini de kapatır. P1 kararın örneği (avans 500 → taksitli B 300 → taksitsiz A 500: B Ödendi, A 300 açık; Σ fatura açığı = bakiye). P2 taksitler farklı vadelerde, avans kısmen kapatır (1. taksit 300 + 2. taksitin 100'ü), sonraki tahsilat vade sırasıyla (Borç 10.06 → 2. taksit 20.06): fatura 400 açık. P3 verilen avans (S98) + taksitli fatura: tahsilat önce avansı (vade 01.05) sonra 1. taksiti kapatır — fatura 500 açık, gecikmiş 200 (bakım 5'te Y5-7 ile susuyordu). P4 aynı adlı iki cari. P5 SK-15: taksitli satış + alış — kâhin susar.",
+ "aciklama": "2.5.0 bakım 6 C18 (KULLANICI S99 = A, 10.11 13:27; bugün 15.06): FATURA DURUMU da tek kuyruktan — bağsız avans vade sırasıyla taksitli faturanın taksitlerini de kapatır. P1 kararın örneği (avans 500 → taksitli B 300 → taksitsiz A 500: B Ödendi, A 300 açık; Σ fatura açığı = bakiye). P2 taksitler farklı vadelerde, avans kısmen kapatır (1. taksit 300 + 2. taksitin 100'ü), sonraki tahsilat vade sırasıyla (Borç 10.06 → 2. taksit 20.06): fatura 400 açık. P3 verilen avans (S98) + taksitli fatura: tahsilat önce avansı (vade 01.05) sonra 1. taksiti kapatır — fatura 500 açık, gecikmiş 200 (bakım 5'te Y5-7 ile susuyordu). P4 aynı adlı iki cari. P5 SK-15: taksitli satış + alış — kâhin susar. [Bakım 49, §61: P5: alış 400 taksitleri vade sırasıyla kapatır (Kalan 500, gecikmiş 500); faturanın kendi açığı SUS sürer.]",
  "dayanak": "KARARLAR.md §18 Y6-2, Y6-3, SK-15; S99 A, S98 A, S50 A",
  "elleBeklenen": {
   "k1:fatura:P2F:acik": 40000,
@@ -41,9 +41,17 @@
   "k1:takvim:fatura:P4G": {"amount": 50000, "direction": "in"},
   "k1:cari:P5:bakiye": 50000,
   "k1:takvim:cariKalemSayisi": 0,
-  "k1:projeksiyon:cari": 0
+  "k1:projeksiyon:cari": 0,
+  "k1:cari:P5:gecikmis": 50000,
+  "k1:kart:fatura:P5F:toplam": 90000,
+  "k1:kart:fatura:P5F:kalan": 50000,
+  "k1:kart:fatura:P5F:kapali": false
  },
- "elleYok": ["k1:fatura:P5F:acik", "k1:fatura:P5A:acik", "k1:cari:P5:gecikmis", "k1:cari:P5:acikToplam"],
+ "elleYok": [
+  "k1:fatura:P5F:acik",
+  "k1:fatura:P5A:acik",
+  "k1:cari:P5:acikToplam"
+ ],
  "elleBelirsiz": [
   ["cari P5", "SK-15"]
  ],

@@ -1,0 +1,76 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k49-17-c5c-dokunulmamis-taksitler-esit-bolunur-20-12",
+ "bugun": "2026-12-20",
+ "aciklama": "2.5.5 bakım 49 (KARARLAR §61 Y49-8; KULLANICI 1.9 A): elle dokunulmamış taksitler yeni tutarla eşit bölünür: 900 → 960 = 3 × 320, 900 → 600 = 3 × 200 (12.12 / 12.01 / 12.02). Elle değiştirilmiş taksitli kurgular dilde yok — elle tabloda. Beklenenler ELLE. DERS 59 — hangi yanlış kod bu testi geçerdi? Farkı dokunulmamış kartta da son taksite yazan yol 20.01'de TX 600, TY 600 gecikmiş verir (beklenen 640 / 400).",
+ "dayanak": "KARARLAR §61 Y49-8; §38 Y26-1; §39 Y27-1",
+ "adimlar": [
+  {
+   "id": "c-TX",
+   "islem": "cari_ac",
+   "ad": "TX",
+   "isim": "Kb49 TX",
+   "tarih": "2026-12-01"
+  },
+  {
+   "id": "c-TY",
+   "islem": "cari_ac",
+   "ad": "TY",
+   "isim": "Kb49 TY",
+   "tarih": "2026-12-01"
+  },
+  {
+   "id": "f-TX",
+   "islem": "fatura",
+   "ad": "FTX",
+   "cari": "TX",
+   "tutar": "900",
+   "adet": 15,
+   "tarih": "2026-12-08",
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2026-12-12"
+   }
+  },
+  {
+   "id": "f-TY",
+   "islem": "fatura",
+   "ad": "FTY",
+   "cari": "TY",
+   "tutar": "900",
+   "adet": 15,
+   "tarih": "2026-12-08",
+   "taksit": {
+    "sayi": 3,
+    "ilkVade": "2026-12-12"
+   }
+  },
+  {
+   "id": "z-TX",
+   "islem": "fatura_duzenle",
+   "fatura": "FTX",
+   "adet": 16
+  },
+  {
+   "id": "z-TY",
+   "islem": "fatura_duzenle",
+   "fatura": "FTY",
+   "adet": 10
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "k1:kart:fatura:FTX:toplam": 96000,
+  "k1:kart:fatura:FTX:kalan": 96000,
+  "k1:cari:TX:bakiye": 96000,
+  "k1:cari:TX:gecikmis": 32000,
+  "k1:kart:fatura:FTY:toplam": 60000,
+  "k1:kart:fatura:FTY:kalan": 60000,
+  "k1:cari:TY:bakiye": 60000,
+  "k1:cari:TY:gecikmis": 20000
+ }
+}
