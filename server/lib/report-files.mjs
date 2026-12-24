@@ -16,6 +16,16 @@ export const stampText = value => {
 export const reportFileBase = (title, today) => `${String(title).replace(/[\\/:*?"<>|]+/g, " ").trim()} ${dayText(today)}`;
 
 /**
+ * 2.5.5 (mali tablolar): satır türleri. rowMarks'ta "ara" / "kalem" (kalın) ve "hesap" / "alt" (girintili) varsa satır başına { bold, indent } ve girintinin kolonu ("Kalem"); bu dört
+ * değerden hiçbiri yoksa null (öbür raporların dosyası bayt bayt aynı; "item" / "invoice" yalnız ekranda okunur).
+ */
+const ROW_STYLES = Object.freeze({ ara: Object.freeze({ bold: true, indent: 0 }), kalem: Object.freeze({ bold: true, indent: 0 }), hesap: Object.freeze({ bold: false, indent: 1 }), alt: Object.freeze({ bold: false, indent: 2 }) });
+function rowStylesOf(data) {
+  if (!Array.isArray(data.rowMarks) || !data.rowMarks.some(mark => Object.hasOwn(ROW_STYLES, mark || ""))) return null;
+  return { rowStyles: data.rowMarks.map(mark => (Object.hasOwn(ROW_STYLES, mark || "") ? ROW_STYLES[mark] : null)), indentColumn: data.headers.indexOf("Kalem") };
+}
+
+/**
  * PDF (Buffer). pdfRows: en çok satır; aşılırsa alt başlıkta "ilk N satır (tamamı Excel'de)" yazılır, TOPLAM yine bütün satırlarındır.
  * ctx: { now (Date), companyLabel, userName, brand, header }. header (2.4.5 madde 6c): lib/report-header.mjs createReportHeader — Tabela Adı açıksa
  * başlık bloğunun şirket satırı Tabela Adı (ve seçime göre firma bilgisi) olur; kapalıysa companyLabel (bugünkü).
@@ -39,6 +49,9 @@ export function reportPdf(data, { now, companyLabel = "", userName = "", brand =
     ...(Number.isInteger(data.pdfCellLines) ? { cellLines: data.pdfCellLines } : {}),
     summary: data.summary || [],
     notes: data.notes || [],
+    ...(rowStylesOf(data) || {}),
+    ...(data.uyari ? { warning: data.uyari } : {}),
+    ...(data.dipnotlar?.length ? { footnotes: data.dipnotlar } : {}),
     officeName: companyLabel,
     userName,
     brand,
@@ -74,8 +87,8 @@ export function reportXlsx(data, { now, companyLabel = "", userName = "", header
   const made = stampText(now.toISOString());
   const heads = header ? header.preamble({ withCode: true }) : [{ text: companyLabel, bold: true }];
   const subtitle = signed ? String(data.subtitle || "").replace(/ · B: borçlu · A: alacaklı$/, "").concat(" · Bakiye: artı borçlu, eksi alacaklı") : data.subtitle || "";
-  const preamble = [...heads, { text: data.title, bold: true }, { text: subtitle.replace(/^ · /, "") }, { text: `Oluşturma: ${made}${userName ? ` · Hazırlayan: ${userName}` : ""}` }, ...(data.notes || []).map(text => ({ text }))];
-  const sheets = [{ name: data.title.slice(0, 31), columns: unique, rows, footer, footers, preamble }];
+  const preamble = [...heads, { text: data.title, bold: true }, { text: subtitle.replace(/^ · /, "") }, { text: `Oluşturma: ${made}${userName ? ` · Hazırlayan: ${userName}` : ""}` }, ...(data.uyari ? [{ text: data.uyari, bold: true }] : []), ...(data.notes || []).map(text => ({ text }))];
+  const sheets = [{ name: data.title.slice(0, 31), columns: unique, rows, footer, footers, preamble, ...(rowStylesOf(data) || {}), ...(data.dipnotlar?.length ? { footnotes: data.dipnotlar } : {}) }];
   const summary = data.summary || [];
   if (summary.length) {
     sheets.push({
