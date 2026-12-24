@@ -148,6 +148,16 @@
     }
   }
 
+  // Merkeze gidemeyen notlar (bağlantı kesik). Notu Kaydet, kutu son basıştan beri değişmediyse göndermez (derlenmiş paket, dt); ama o basış merkeze ulaşmadıysa aynı yazı yeniden gönderilir.
+  const unsentNotes = new Set();
+  /** Kayıt no'nun notu merkeze gidemedi mi; gidemediyse tarayıcıdaki değeri de çıkar (aynı yazı yeniden yazılınca pushNotes onu değişmiş görsün). */
+  HOF.noteUnsent = key => {
+    if (!unsentNotes.has(String(key))) return false;
+    const local = parseNotes(localGet(NOTES_KEY));
+    delete local[key];
+    localSet(NOTES_KEY, JSON.stringify(local));
+    return true;
+  };
   async function pushNotes(previousJson, nextJson) {
     const before = parseNotes(previousJson);
     const after = parseNotes(nextJson);
@@ -155,7 +165,9 @@
     for (const key of changed) {
       try {
         await HOF.api(`/api/workspace/case-notes/${encodeURIComponent(key)}`, { method: "PUT", body: { note: String(after[key] ?? "") } });
+        unsentNotes.delete(key);
       } catch (error) {
+        unsentNotes.add(key);
         HOF.toast(`Not merkezi sunucuya kaydedilemedi: ${error.message}`, { type: "error", timeout: 6000 });
       }
     }

@@ -719,6 +719,29 @@ await step("F4 Kayda Git yalnız kayıt kesin aynıysa: tek sayfa, iki sayfa, ok
   await p.context().close();
   await s.app.close();
 });
+await step("F4 tek sayfa, çok sekmeli Excel: iki sekmede geçen Dosya No'da Kayda Git yok, tek sekmedekinde var", async () => {
+  const s = await sunucu("f4s");
+  const sheets = [
+    { name: "Dosyalar", matrix: [["Dosya No", "Müvekkil", "Durum"], ["2026/12", "Nil Er", "Açık"], ["2026/40", "Lale Uz", "Açık"]] },
+    { name: "Arşiv", matrix: [["Dosya No", "Müvekkil", "Durum"], ["2026/12", "Mehmet Başka", "Kapalı"], ["2026/41", "Can Ak", "Kapalı"]] },
+  ];
+  const staged = await must("çok sekmeli", s.api.post("/api/workspace/dataset/stage", { kind: "excel", fileName: "cok.xlsx", sheets }));
+  await must("onay", s.api.post("/api/workspace/dataset/commit", { stageId: staged.stageId, mode: "replace", confirm: true }));
+  const admin = await must("ben", s.api.get("/api/auth/me"));
+  for (const caseKey of ["2026/12", "2026/40", "2026/41"]) await must(caseKey, s.api.post("/api/workspace/tasks", { title: `Görev ${caseKey}`, caseKey, assigneeId: admin.id, priority: "normal" }));
+  const p = await giris(s, "admin", PASS);
+  await p.waitForFunction(() => window.HOF?.data?.rows?.filter(row => row.__hofKey === "2026/12").length === 2 && window.HOF.plans?.recordLabel, null, { timeout: 30000 });
+  await p.evaluate(() => { window.HOF.workspace.openTasks("mine"); });
+  await p.waitForSelector(`${TOP} [data-list] article`);
+  const dugmeler = await p.$$eval(`${TOP} [data-list] article`, nodes => Object.fromEntries(nodes.map(node => [node.querySelector("b").textContent.trim(), Boolean(node.querySelector("[data-go]"))])));
+  ok(JSON.stringify([dugmeler["Görev 2026/12"], dugmeler["Görev 2026/40"], dugmeler["Görev 2026/41"]]) === "[false,true,true]", `F4-5 ${JSON.stringify(dugmeler)}`);
+  await shot(p, "f4-iki-sekme");
+  await p.click(`${TOP} [data-go="2026/41"]`);
+  await p.waitForSelector("table tr.selected", { timeout: 8000 });
+  ok(/Can Ak/.test(await text(p, "table tr.selected")), "F4-5 tek sekmedeki kayıt açılır");
+  await p.context().close();
+  await s.app.close();
+});
 
 // ---------- kucuk-e2 F5: iki bilgisayarda aynı kart ----------
 await step("F5 kutusuna dokunmadan Notu Kaydet, öbür bilgisayarın notunu ezmez", async () => {
@@ -766,6 +789,27 @@ await step("F5 kutusuna dokunmadan Notu Kaydet, öbür bilgisayarın notunu ezme
   await b.fill(KUTU, "Not C");
   await kaydet(b);
   ok(not() === "Not C", `F5-2 öbürü yazınca: ${not()}`);
+
+  // F5-3: bağlantı kesikken kaydedilemeyen not, bağlantı gelince aynı kutuda yeniden basınca yazılır. (1) arada eşitleme dönmez, (2) döner ve tarayıcıya merkezdeki eski notu geri yazar.
+  const NOTLAR = /\/api\/workspace\/case-notes/;
+  const surum = () => s.app.store.get("SELECT version AS n FROM case_notes").n;
+  for (const [metin, esitle] of [["Müvekkil 5.000 TL ödeyecek", false], ["Müvekkil 6.000 TL ödeyecek", true]]) {
+    const onceki = not();
+    await b.route(NOTLAR, route => route.abort());
+    await b.fill(KUTU, metin);
+    await kaydet(b);
+    const hata = await b.evaluate(() => document.body.innerText.includes("Not merkezi sunucuya kaydedilemedi"));
+    ok(not() === onceki && hata, `F5-3 ön koşul: bağlantı kesik, not yazılmadı (${not()}), kullanıcı uyarıldı (${hata})`);
+    await b.unroute(NOTLAR);
+    // Eşitleme merkezdeki eski notu tarayıcıya geri yazar (setItem'ı izleyen köprüye değmeden).
+    if (esitle) await b.evaluate(([key, eski]) => { const map = JSON.parse(localStorage.getItem("hukuk-ofisi-notlar") || "{}"); map[key] = eski; localStorage["hukuk-ofisi-notlar"] = JSON.stringify(map); }, ["2026/21", onceki]);
+    ok((await b.inputValue(KUTU)) === metin, "F5-3 yazılan kutuda durur");
+    await kaydet(b);
+    ok(not() === metin, `F5-3 ${esitle ? "eşitlemeden sonra " : ""}yeniden basınca yazıldı: ${not()}`);
+    const n = surum();
+    const son = await kaydet(b);
+    ok(/Not değişmedi/.test(son) && surum() === n, `F5-3 yazıldıktan sonra bir daha basmak kayıt doğurmaz: ${son.slice(0, 80)}`);
+  }
   await a.context().close();
   await b.context().close();
   await s.app.close();
