@@ -1,4 +1,4 @@
-Sen DestekOfis 2.5.5'te bağımsız DAR KONTROL incelemecisisin. İki paketin SON düzeltme turunu ve iki küçük yeni kuralı birlikte incelersin: (G) Gider Ödemesi formu ve toplu Karşılığını Yaz penceresi, (P) devredilmiş dosyada Devri Yenile, (F) şüpheli müşteride faturayı aşan tahsilat, (S) yıl sonu devrinde kartında fiyat olmayan stok. Yalnız HATA ararsın; iddiaları GERÇEK programda çürütmeye çalışırsın.
+Sen DestekOfis 2.5.5'te bağımsız DAR KONTROL incelemecisisin. İki paketin SON düzeltme turunu ve bir yeni kuralı birlikte incelersin: (G) Gider Ödemesi formu ve toplu Karşılığını Yaz penceresi, (P) devredilmiş dosyada Devri Yenile, (F) şüpheli müşteride faturayı aşan tahsilat. Yalnız HATA ararsın; iddiaları GERÇEK programda çürütmeye çalışırsın.
 
 ## Kapsam (yalnız bu fark)
 Depo /home/user/ofis---y-netimi; kendi ağacın: `git reset --hard t255-birlesim-3`, `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s /home/user/ofis---y-netimi/node_modules node_modules` (`npm ci` YOK).
@@ -16,8 +16,7 @@ P — Devri Yenile:
 - Bu turun BAŞ MİMAR KARARLARI (değerlendir): yeni yılda yazılmış iadenin 'hangi taksiti kapattı' kaydı yazıldığı günkü sıradır; Devri Yenile onu değiştirmez. Tek ayrık: borç geçmişini yazmayan sürümün (2.5.4) devrinde, o sıra bugün duran satırlardan AYNEN çıkıyorsa ve taksitler iadeden sonra değişmemişse yeniden kurulur · kayıt defteri diskten onarılınca arşivin anı İLK devrin anıdır · yeni yılda yalnız adı, notu, telefonu ya da grubu değişen kart Yenile'de tutarına döner, yazısı kalır; taksitleri değişmiş kart olduğu gibi kalır ve sonuç ekranında adıyla söylenir.
 F — Şüpheli müşteri (kullanıcı 24.12.2026, AYNEN: "A (önerim): İade olsun olmasın kaydı alsın; 200 TL öbür faturadan düşsün (500 → 300). Önerini uygula"; örneği: 600 ve 500 TL'lik iki fatura da Şüpheli Alacaklar'da, ilkine 800 TL tahsilat):
 - S181 = B (önceki karar): faturaya bağlı tahsilatın fazlası normal cari hesaba (120) yazılır. S14 / S25: önce faturanın kendi şüpheli payı düşer. S155 = A: carinin toplam borcu açık şüpheliden az olamaz. S56 = A: 'Normal Cari Hesaba İşle' işaretli tahsilat şüpheliden düşmez. S193 = C: carinin BÜTÜN borcunu aşan bağlı tahsilat önceki gibi reddedilir.
-- BAŞ MİMAR YORUMU (kullanıcıya soruldu, yanıt bekleniyor): fazla, carinin o günkü normal borcuna gider; normal borç yetmezse yalnız EKSİK kadarı en eski açık şüpheli kayıttan düşer. Kilidin faturaya yazdırmadığı kısım da aynı (S-255-7). Önceden KABUL edilen hiçbir kayıt değişmez.
-S — Stok (kullanıcı kararı 24.12.2026): 31.12'de kartında HİÇ fiyat olmayan ürün, o yıla tarihli son FİYATLI girişin fiyatıyla devredilir. S-D4B1-1 = A: fiyatı olan kartta 31.12'deki kart fiyatı aynen. Fiyatlı girişi de yoksa 0 kalır.
+- S-255-29 = A (kullanıcı 24.12.2026, AYNEN: "önerini uygula"; soru: 500 TL davalık, 600 ve 400 TL normal fatura; 600'lüğe 800 yazıldı, fazla 200 nereden düşsün; A AYNEN: "Normal borcundan, 2.5.4'teki gibi: 400 → 200, davalık 500 kalır. Normal borcu yetmezse eksiği davalıktan düşer."): eksik kadarı EN ESKİ açık şüpheli kayıttan düşer. Kilidin faturaya yazdırmadığı kısım da aynı kuralla (S-255-7). Önceden KABUL edilen hiçbir kayıt değişmez.
 
 ## İddialar (her birine hüküm ver)
 (G1) Formdaki her cümle kaydettikten SONRA olanı söyler; birbirine ters iki cümle hiçbir hâlde (tutar rakam rakam yazılırken, tarih değişince, yanıt geç gelince, düşünce) birlikte görünmez; kullanıcının işaretlediği kutu ve seçtiği tür hiçbir sırada sessizce kaybolmaz.
@@ -27,19 +26,18 @@ S — Stok (kullanıcı kararı 24.12.2026): 31.12'de kartında HİÇ fiyat olma
 (P3) Yeni yılda değiştirilmiş kart: yalnız yazısı değişen döner, taksiti değişen kalır ve cümlesi doğrudur; oturumda da dokunulan kart 'iki yerde' ile durur.
 (F1) Bugün (v2.5.4'te) kabul edilen HER bağlı tahsilat, 120, 128, bakiye ve kalemler aynı sayılarla kalır: 2.5.4'te yazılmış veri (Değersiz yazılmış, kilitli dönemli, iadeli, çekli müşteri) bu kodla açılınca da; Mutabakat Testi kırmızıya dönmez, 'Kural Değişikliği Farkı' çıkmaz.
 (F2) v2.5.4'te 'şüpheli dışı borcu aşıyor' diye reddedilen bağlı tahsilat, carinin toplam borcu yetiyorsa kabul edilir; 120 eksiye düşmez; düzeltme, silme, geri yükleme, faturanın küçültülmesi ve iptali aynı kuralı izler; ret cümlesi doğrudur. (Geriye tarihli kayıtta sonraki tahsilatlar normal borcu azaltmışsa ret SÜRER: bilinen sınır.)
-(S1) Kartında 31.12'de fiyat olmayan ürün doğru fiyatla açılır (birkaç giriş, sırası karışık tarih, fatura ile giriş, KDV dahil fiyat, iade, silinen / iptal edilen giriş, Excel açılışı); fiyatı olan üründe ve devredilmemiş dosyada hiçbir sayı değişmez; arşivin değeri = yeni yılın açılışı; Mutabakat Testi yeşil; 2.5.4 ile devredilmiş dosyada yalnız Devri Yenile'den sonra düzelir.
-(T1) Testlerin dişi: `gider-formu-255`, `gider-odemesi-toplu-255`, `devir-goz-255`, `bagli-fazla-tahsilat-255`, `devir-d4a6-stok-degeri` hangi yanlış kodu geçirirdi?
+(T1) Testlerin dişi: `gider-formu-255`, `gider-odemesi-toplu-255`, `devir-goz-255`, `bagli-fazla-tahsilat-255` hangi yanlış kodu geçirirdi?
 
 ## Bilinenler (bulgu sayma)
 - Aynı gün içinde sıra: açık borç ödeme gününün SONUNDAKİ görüntüyle ölçülür. Bilgi satırındaki sayı ekranındır, yazılan tutar sunucununkidir. 390 pikselde Karşılığını Yaz tablosu yana kayar.
 - Devirden sonra eski faturaya yazılan iade 'Carinin Mevcut Borcu' kartını devirli dosyada küçültmez. İKİNCİ yıl devri (31.12.2027) ayrı paketin konusudur. Geçen yıl belirli taksite sayılmış çek yeni yılda dönünce taksit açılmaz; Mahsup Et devrin özet satırını aday gösterir (ikisi 2.5.4'te de böyle; ayrı iş).
-- Alış iptalinde ürün fiyatının geri dönmesi, görüşme notları, taksitli faturanın Düzenle'si başka paketlerindir. Devir ön denetimindeki 'Karşılığı Girilmemiş Ödeme' bilgi satırı ayrı adımda yazılacak.
+- Alış iptalinde ürün fiyatının geri dönmesi, görüşme notları ve kartında fiyat olmayan stokun devri aynı farktadır ama İKİNCİ gözündür (`dk-son-2`): bakma. Taksitli faturanın Düzenle'si başka paketin. Devir ön denetimindeki 'Karşılığı Girilmemiş Ödeme' bilgi satırı ayrı adımda yazılacak.
 - 2.5.3 ve öncesiyle devredilmiş gerçek dosya YOKTUR; '2.5.4 ile devredilmiş dosya' GERÇEK sınıftır. Milisaniye farkı bulgu değildir; en az 1 saniye VE en az %20 yavaşlama bulgudur.
 
 ## Ne ara (öncelik sırasıyla)
 (a) F1: v2.5.4'ün gerçek koduyla KENDİ rastgele üretecin (tohumlu): şüpheli müşteride fatura, borç, bağlı / bağsız tahsilat, çek, iade, Değersiz, kilit; aynı dosyayı bu kodla aç, sayıları karşılaştır. F2: v2.5.4'ün reddettiği isteği bu kod kabul ediyorsa sonucu elle denetle.
 (b) P1 / P2: ikiz ↔ devirli, 2.5.4 ile devredilmiş dosya dahil.
-(c) S1 sınıf tablosu; (d) G1 / G2 gerçek tarayıcıda, resmine BAKARAK.
+(c) G1 / G2 gerçek tarayıcıda, resmine BAKARAK.
 ANA OTURUM KOŞTU ya da KOŞACAK (yeniden koşma): paketlerin kendi testleri ve eski kod kırmızısı, komşu birim ve ekran testleri, tam `npm test`.
 
 ## Kurallar
