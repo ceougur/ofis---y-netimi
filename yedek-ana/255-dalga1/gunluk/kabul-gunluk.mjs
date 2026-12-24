@@ -2,7 +2,7 @@
 // Hücre notu: "hangi yanlış kod ne verir" yorumdadır. DEĞİŞMEZ = bugün de tutan davranış.
 import { ac, defter, kalem, ret } from "./kabul-ortak.mjs";
 const BUGUN_TUTMAZ = ["A2", "A3", "A7", "A8", "B1", "B2", "B5", "B6", "C1", "C2", "C3", "C4", "C5", "C9", "C10", "C11", "C12", "D1", "D3", "D4", "D5", "D6", "E1", "E4", "F1", "F2", "F3", "F5"];
-const D = defter(BUGUN_TUTMAZ), { hucre, bolum } = D;
+const D = defter(BUGUN_TUTMAZ, JSON.parse((await import("node:fs")).readFileSync(new URL("./cikti-254.json", import.meta.url), "utf8"))["kabul-gunluk"]), { hucre, bolum } = D;
 const parca = new Set((process.env.BOLUM || "").split(",").filter(Boolean)), B = (ad, fn) => (!parca.size || parca.has(ad[0]) ? bolum(ad, fn) : null);
 const W = "/api/workspace", BNK = `${W}/bank`, tl = v => Math.round((Number(v) || 0) * 100) / 100, gg = d => `${d.slice(8)}.${d.slice(5, 7)}`;
 const saat = (x, t) => x.s.server.clock.set(`${t}:00+03:00`);

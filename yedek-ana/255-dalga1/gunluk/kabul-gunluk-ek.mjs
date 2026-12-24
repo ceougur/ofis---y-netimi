@@ -2,7 +2,7 @@
 import { ac, defter, imp, kalem, ret } from "./kabul-ortak.mjs";
 const { createUser } = await imp("test/helpers.mjs");
 const BUGUN_TUTMAZ = ["N1", "N3", "N4", "H1", "H2", "L1", "L2", "J3", "T1", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "M1", "M2", "S1", "S2"];
-const D = defter(BUGUN_TUTMAZ), { hucre, bolum } = D;
+const D = defter(BUGUN_TUTMAZ, JSON.parse((await import("node:fs")).readFileSync(new URL("./cikti-254.json", import.meta.url), "utf8"))["kabul-gunluk-ek"]), { hucre, bolum } = D;
 const parca = new Set((process.env.BOLUM || "").split(",").filter(Boolean)), B = (ad, fn) => (!parca.size || parca.has(ad[0]) ? bolum(ad, fn) : null);
 const W = "/api/workspace", tl = v => Math.round((Number(v) || 0) * 100) / 100, gg = d => `${d.slice(8)}.${d.slice(5, 7)}`;
 const saat = (x, t) => x.s.server.clock.set(`${t}:00+03:00`), fat = async (x, id) => { const d = await x.faturaOku(id); return d.invoice || d; }, kimlik = r => r.invoice?.id || r.id;

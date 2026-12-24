@@ -11,11 +11,13 @@ const say = v => { const m = String(v ?? "").replace(/−/g, "-").match(/-?[\d.]
 export const j = v => (typeof v === "string" ? v : JSON.stringify(v));
 
 /** Hücre defteri: her hücre bir satır; hata fırlatan hücre öbürlerini durdurmaz. */
-export function defter(BUGUN_TUTMAZ) {
+// cikti: sürümden ÇIKAN davranışın hücreleri (S-255-30 = A: alış silinince ürün fiyatı geri dönmez) — beklenen, 2.5.4'ün gerçek koduyla ölçülen sayı (cikti-254.json, 24.12.2026 18:50).
+export function defter(BUGUN_TUTMAZ, cikti = {}) {
   const sonuc = new Map();
   const ekle = (no, durum) => { if (sonuc.has(no)) throw new Error(`hücre no iki kez: ${no}`); sonuc.set(no, durum); };
   const api = {
     async hucre(no, ad, beklenen, is) {
+      if (cikti[no] !== undefined) { beklenen = cikti[no]; ad = `2.5.4'teki gibi (S-255-30 = A) · eski beklenti: ${ad}`; }
       let gorulen;
       try { gorulen = await is(); } catch (e) {
         ekle(no, "hata"); console.log(`${no} | ${ad} | beklenen ${j(beklenen)} | HATA: ${String(e?.message || e).split("\n")[0].slice(0, 300)}`); return;
