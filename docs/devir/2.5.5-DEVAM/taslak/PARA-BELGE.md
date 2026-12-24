@@ -20,6 +20,6 @@ Birleşimden sonra her satır programda yürütülüp sayısı denetlenir, sonra
 - <li><b>Kartın kutuları:</b> <b>Tahsil Edilen</b> yalnız alınan paradır. Alacak Yaz, alış ya da iadeyle kapanan kısım kendi kutusunda durur ve <b>Kalan</b>'dan düşer.</li>
 - "Kartı Kapat" satırının sonu: "Kapattığınız kartın borcunu yeniden taksitlendirmek için yeni kart açmayın: <b>Yeniden Aç</b> → <b>Otomatik Dağıt</b>."
 
-## BİLİNEN SINIRLAR (KDV payı; S-255-35'in yanıtına göre)
+## BİLİNEN SINIRLAR (KDV payı; S-255-35 = A) — yalnız sürüm belgesine; kılavuza GİRMEZ (kullanıcı, AYNEN: "klavuza ekleme yapma ama")
 - Değersiz Alacak'ta KDV payı iki yıla bölünerek yazılırsa toplam en çok 1 kuruş oynar.
-- (A seçilirse) İki ayrı KDV oranlı faturanın bir kısmı değersiz yazıldıktan sonra yüksek oranlı mal iade edilirse indirilen KDV payı kendiliğinden küçülmez: önce Değersiz satırını silin, iadeyi girin, sonra yeniden yazın.
+- İki ayrı KDV oranlı faturanın bir kısmı değersiz yazıldıktan sonra yüksek oranlı mal iade edilirse indirilen KDV payı kendiliğinden küçülmez: önce Değersiz satırını silin, iadeyi girin, sonra yeniden yazın.
