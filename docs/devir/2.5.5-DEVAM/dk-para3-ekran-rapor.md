@@ -8,7 +8,7 @@ Ağaç 84b0e6e35; karşılaştırma v2.5.4'ün gerçek kodu. Betikler ve ham ç�
 - Adım: "Yeni Borç" kartı 900 → Alacak Yaz 50 → alış 110 → karttan 200 → Makbuz / PDF.
 - Eski (2.5.4): Toplam borç 900 · Tahsil edilen 200 · Kalan borç 700 (toplam tutuyor, ama Kalan yanlış).
 - Yeni: Toplam borç 900 · Tahsil edilen 200 · Kalan borç 540; aradaki 160 hiçbir yerde yazmıyor. Kart PDF'i de aynı; 1. taksit "300 · 200 · 0 · Ödendi". Kalan doğru, kâğıt müşteriye veriliyor ve toplamı tutmuyor.
-- Yer: server/lib/plan-report.mjs:100-103 (PDF) ve :217-221 (makbuz) yalnız totals.returned'ı yazıyor; oradaki yorum "Toplam = Tahsil edilen + Kalan + bu tutar" der.
+- Yer: server/lib/plan-report.mjs:96-99 (PDF) ve :217-221 (makbuz) yalnız totals.returned'ı yazıyor; oradaki yorum "Toplam = Tahsil edilen + Kalan + bu tutar" der.
 - En küçük düzeltme: aynı iki yere totals.nettedNote ("Alacak Yaz ile kapanan") ve totals.nettedBuy ("Alış ile kapanan") satırı, yalnız varsa.
 - Görüntü: ekran/s2-guncel/makbuz.png, kartpdf.png.
 ### 2. DÜŞÜK (belge, B1) — docs/2.5.5-DEGISIKLIKLER.md:77-78 örneği ekrandan yapılamıyor
@@ -22,7 +22,7 @@ Ağaç 84b0e6e35; karşılaştırma v2.5.4'ün gerçek kodu. Betikler ve ham ç�
 - E1 TUTTU: yedi kutunun yazı ailesi, punto (20 / 11 px), çerçevesi tek; aynı satırda yükseklik aynı. 1366 ve 1920 (%100, %125, %150 karşılığı) taşma yok. 390'da yalnız yedi haneli Toplam Tutar kutuya sığmıyor (2.5.4'te de).
 - E2 KISMEN: bakılan bütün yüzeylerde Kalan aynı (tablo aşağıda); makbuz ve PDF'te açıklama satırı eksik (bulgu 1).
 - E3 TUTTU: öneri 300, 850 sorusuz kabul (Kalan 0, bakiye −50), 950'de "Kalanı Aşan Tutar" sorusu 900 / 950 / 50 yazıyor. Form Kalan 800 iken "Kartın kendi tahsilatlarına göre kalanı 900" der.
-- E4 TUTTU: bu yıl kapalı kart, taksitli faturanın kapalı kartı ve iki kapalı kart (cümle sırayla ikisini de söyler) yürüdü. Geçen yıl kapalı kart 2. şirkette ekrandan baştan sona yürüdü: 0 · 160 · 180 · 180 · 180, Kalan 700, Gecikmiş 0. Toplu ekranda "mevcut borç" seçeneği zaten yok (hof-accounts.js:2096), yalnız API.
+- E4 TUTTU: bu yıl kapalı kart, taksitli faturanın kapalı kartı ve iki kapalı kart (cümle sırayla ikisini de söyler) yürüdü. Geçen yıl kapalı kart 2. şirkette ekrandan baştan sona yürüdü: 0 · 160 · 180 · 180 · 180, Kalan 700, Gecikmiş 0. Toplu ekranda "mevcut borç" seçeneği zaten yok (hof-accounts.js:2095), yalnız API.
 - E5 TUTTU: 12 adım iki sürümde; yolsuz kalan meşru iş görülmedi. İki kapalı kartı tek yeni kartta birleştirmek 2.5.4'te kabul görünüyordu ama yeni kartın taksitleri 0 / 0 / 0'dı; bugün yol iki kartı ayrı ayrı bölmek.
 - E6 TUTTU: Kart Düzenle, Taksit ✎, Tahsilat ✎, Alacak Yaz ✎ — altı tabloda fark yok.
 - B1 KISMEN: bulgu 2 dışında §5 satırları, sınırlar ve kılavuzun 10. bölümü bakılan davranışla uyumlu.
