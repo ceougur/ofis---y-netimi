@@ -59,7 +59,7 @@ Eski kodda birimin yeşil kalan tek testi ön koşuldur (96 farklı şablon). Da
 | M5 value-of HTML basar | O4 e-Arşiv |
 | M6 öğe denetimi yok | O7 |
 | M7 sondaki sıfır kalır | O1 |
-| M8 bölünmez boşluk atılır | @@M8@@ |
+| M8 bölünmez boşluk atılır | O1 (tarih ile saat arası), O8 |
 
 ## SaxonJS sınırı (beklenen değerin düzeltildiği tek hücre)
 İskonto %7'de SaxonJS "%7,0" yazıyor (yuvarlamadan sonra sondaki sıfırı tam atmıyor), çizici "%7". İş emrinin madde 6 kuralı "7" der. İki bağımsız işlemci de "7" yazdı: libxslt 1.1.43 ve Java.
