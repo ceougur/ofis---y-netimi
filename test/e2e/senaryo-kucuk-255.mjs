@@ -855,6 +855,50 @@ await step("F5 kutusuna dokunmadan Notu Kaydet, öbür bilgisayarın notunu ezme
   ok(not() === "Sekme iki", `F5-5 ön koşul: ikinci sekme yazdı (${not()})`);
   await kaydet(b);
   ok(not() === "Sekme iki", `F5-5 birinci sekme dokunmadan basınca ikinci sekmenin notu durur: ${not()}`);
+
+  // F5-6 (dk-gunluk-3 B3): birinci sekmenin gidemeyen yazısı tarayıcıda durur; ikinci sekmede AYNI yazı yazılıp basılınca da merkeze gider ("kaydedildi" ancak ondan sonra).
+  const sakin = async q => {
+    await q.evaluate(() => document.querySelectorAll(".hof-toast-close").forEach(button => button.click())); // uzun uyarı kapatılana kadar durur
+    await q.waitForFunction(() => !document.querySelector(".hof-toast"), null, { timeout: 20000 });
+  };
+  const ikisiDe = async metin => {
+    await oncekiYaz(a, metin);
+    for (const q of [b, sekme]) {
+      await tarayicida(q, metin);
+      await baskaKayit(q);
+      ok((await q.inputValue(KUTU)) === metin, `F5-6 ön koşul: kutuda ${metin}`);
+      await sakin(q);
+    }
+  };
+  await ikisiDe("Merkez 6");
+  await kesik(b, "Ödeme 5 Ocak");
+  await sekme.fill(KUTU, "Ödeme 5 Ocak");
+  const ayniYazi = await kaydet(sekme);
+  ok(not() === "Ödeme 5 Ocak" && /Görüşme notu kaydedildi/.test(ayniYazi), `F5-6 ikinci sekmede aynı yazı merkeze gitti: ${not()} · ${ayniYazi}`);
+
+  // F5-7, F5-8 (dk-gunluk-3 B4): iki basış yoldayken (X, sonra Y) Y düşer; X de düşer ya da ulaşır. Sonucu son basış söyler; Y yeniden basınca gider.
+  for (const [no, xUlasir] of [["F5-7", false], ["F5-8", true]]) {
+    await ikisiDe(`Merkez ${no}`);
+    const yolda = [];
+    await b.route(NOTLAR, route => (route.request().method() === "PUT" ? void yolda.push(route) : route.continue()));
+    await b.fill(KUTU, `${no} X`);
+    await kaydet(b);
+    await b.fill(KUTU, `${no} Y`);
+    await kaydet(b);
+    ok(yolda.length === 2, `${no} ön koşul: yolda iki istek (${yolda.length})`);
+    await yolda[1].abort();
+    await uyu(300);
+    await (xUlasir ? yolda[0].continue() : yolda[0].abort());
+    await uyu(700);
+    const sonuc = tek(await b.evaluate(() => [...document.querySelectorAll(".hof-toast")].map(node => node.textContent).join(" | ")));
+    ok(not() === (xUlasir ? `${no} X` : `Merkez ${no}`) && /Not merkezi sunucuya kaydedilemedi/.test(sonuc) && !/kaydedildi/.test(sonuc), `${no} kutudaki yazı gitmedi, yalnız o söylenir: ${not()} · ${sonuc.slice(0, 200)}`);
+    await b.unroute(NOTLAR);
+    if (xUlasir) await tarayicida(b, `${no} X`); // eşitleme merkezdeki notu tarayıcıya yazar; kutuda Y durur
+    ok((await b.inputValue(KUTU)) === `${no} Y`, `${no} yazılan kutuda durur`);
+    await sakin(b);
+    const yeniden = await kaydet(b);
+    ok(not() === `${no} Y` && /Görüşme notu kaydedildi/.test(yeniden), `${no} yeniden basınca gitti: ${not()} · ${yeniden}`);
+  }
   await a.context().close();
   await b.context().close();
   await s.app.close();

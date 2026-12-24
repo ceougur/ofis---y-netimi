@@ -5,13 +5,23 @@
 // Satır: { id, oldPrice, newPrice, changedAt, sourceId, sourcePrice, sourceWas }, sıra (changedAt, id).
 //   sourceId: fatura ya da stok girişi · '' = elle / Excel · null = 2.5.4 ve öncesi, sahibi yazılmamış (ownOldRows bulur)
 //   sourceWas: null = ilk yazılış, karta her zaman geçer · 0 ve üstü = Düzenle, belgenin önceki fiyatı: yalnız kart hâlâ onu taşıyorsa geçer · NEVER = karta yazmayan giriş (fiyatsız / yetkisiz)
+//              · VOID = 2.5.4 ve öncesinde silinmiş alışın satırı: fiyatı kartta kalmıştı; bir alış silinene kadar durur, sonra o da çıkar (removalOf)
 
 export const NEVER = -1;
+export const VOID = -2;
+export const BEGIN_KEY = "stock.price.begin"; // göç 69 yazar: 2.5.5'ten önceki geçmişin ilk anı (geçmiş boşsa ayar yok)
 const EDIT_MS = 10_000; // Düzenle'nin yazımı, izinden en çok bu kadar önce başlar
 export const near = (a, b) => Math.abs((Number(a) || 0) - (Number(b) || 0)) < 0.005;
 
 /** Belgenin fiyatı karta geçer mi (canlı yazım ile yeniden yürütme aynı kuralı okur). 2.5.4: Düzenle yeni bir alış değildir. */
-export const takesPrice = (card, was) => was === null || (was >= 0 && near(card, was));
+export const takesPrice = (card, was) => was === null || was === VOID || (was >= 0 && near(card, was));
+
+/** Belge silinince geçmişten çıkacak satırlar: kendi satırları; fiyatı karta geçmişse, 2.5.4'te silinmiş alışlarınkiler de (iptal edilen alışın fiyatı sayılmaz: S-255-18 = A). */
+export function removalOf(rows, sourceId) {
+  const own = rows.filter(row => row.sourceId === sourceId);
+  const priced = own.some(row => takesPrice(row.oldPrice, row.sourceWas));
+  return new Set([...own, ...(priced ? rows.filter(row => row.sourceWas === VOID) : [])].map(row => row.id));
+}
 
 /**
  * Geçmişi, çıkarılan (removed) satırlar hiç yazılmamış ya da geri gelen (returned) satırlar hiç silinmemiş gibi yeniden yürütür. rows: ürünün satırları, ikisi de içinde; card: kartın bugünkü fiyatı.
@@ -40,7 +50,7 @@ export function replayPrices(rows, { removed = new Set(), returned = new Set(), 
 
 /**
  * 2.5.4 ve öncesinin geçmişi (ürün başına bir kez): satırda sahip yoktu ve fiyatı değiştirmeyen alış satır düşürmüyordu. Sahip denetim izinden bulunur — satır, kendisinden sonra izi yazılan İLK
- * işlemindir; satırı olmayan alış ve Düzenle kendi anına satır alır. Fiyat geçmişi başlamadan (begin; 2.5.2) yazılmış alışların kartı sırayla yazdığı varsayılır.
+ * işlemindir; satırı olmayan alış ve Düzenle kendi anına satır alır. Fiyat geçmişi başlamadan (begin; BEGIN_KEY) yazılmış alışların kartı sırayla yazdığı varsayılır.
  * docs: ürünün dosyadaki, sahipli satırı olmayan alışları [{ id, price, first: { from, to }, edits: [{ at, changed }] }] (price: belgenin bugünkü fiyatı); hands: kartın elle düzeltildiği anlar.
  * Dönüş: { owned: [{ id, newPrice, sourceId, sourcePrice, sourceWas }], added: [{ oldPrice, newPrice, changedAt, sourceId, sourcePrice, sourceWas }] }.
  */
@@ -153,9 +163,30 @@ export function oldOwnersOf(store, itemId, schema = "main") {
       if (act.type === "stock.in") doc.price = Number(payload.unitPrice) || 0; // Düzelt karta yazmaz: yazıldığı andaki fiyat
     }
   }
-  const begin = store.get(`SELECT MIN(changed_at) AS at FROM ${schema}.stock_price_history WHERE changed_at <> ''`)?.at || "";
+  const begin = store.get(`SELECT value FROM ${schema}.settings WHERE key = ?`, BEGIN_KEY)?.value || "";
   const card = Number(store.get(`SELECT unit_price AS price FROM ${schema}.stock_items WHERE id = ?`, itemId)?.price) || 0;
-  return ownOldRows({ rows, docs: [...docs.values()], hands, card, begin });
+  const found = ownOldRows({ rows, docs: [...docs.values()], hands, card, begin });
+  const changedAt = new Map(rows.map(row => [row.id, row.changedAt]));
+  for (const row of found.owned) {
+    if (row.sourceId) continue;
+    const id = goneOwnerOf(store, itemId, changedAt.get(row.id), schema);
+    if (id) Object.assign(row, { sourceId: id, sourcePrice: row.newPrice, sourceWas: VOID });
+  }
+  return found;
+}
+
+/** Dosyadaki belgelerin sahiplenmediği eski satırı yazan alış, 2.5.4 ve öncesinde iptal edilmiş / silinmişse ya da ürün belgesinden çıkarılmışsa onun kimliği; elle ve Excel'den yazılmışsa boş. */
+function goneOwnerOf(store, itemId, at, schema) {
+  const act = store.get(
+    `SELECT type, entity_id AS id FROM ${schema}.audit_events WHERE created_at BETWEEN ?1 AND ?2
+        AND type IN ('invoice.created', 'invoice.issued', 'invoice.edited', 'stock.in', 'stock.item.updated', 'stock.imported') ORDER BY created_at, rowid LIMIT 1`,
+    at, new Date(Date.parse(at) + EDIT_MS).toISOString(),
+  );
+  const lastOf = types => store.get(`SELECT type FROM ${schema}.audit_events WHERE entity_id = ?1 AND type IN (SELECT value FROM json_each(?2)) ORDER BY rowid DESC LIMIT 1`, act.id, JSON.stringify(types))?.type;
+  if (act?.type === "stock.in") return lastOf(["stock.move.deleted", "stock.move.restored"]) === "stock.move.deleted" ? act.id : "";
+  if (!act?.type.startsWith("invoice.")) return "";
+  const dropped = store.get(`SELECT 1 AS found FROM ${schema}.invoices i WHERE i.id = ?1 AND i.status = 'issued' AND NOT EXISTS (SELECT 1 FROM ${schema}.invoice_lines l WHERE l.invoice_id = i.id AND l.item_id = ?2)`, act.id, itemId);
+  return dropped || lastOf(["invoice.cancelled"]) ? act.id : "";
 }
 
 /** Ürünün geçmişi, sahipsiz eski satırlar sahiplenmiş ve boşlukları işaretlenmiş olarak (dosyaya yazılmadan). */

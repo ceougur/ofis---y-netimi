@@ -321,8 +321,9 @@ export function planItemsOf(plan) {
 const OWN_MERGE = Object.freeze({ stock_items: ["unit_price"] });
 /**
  * Ürün kartının Alış Fiyatı: oturumda düzeltilen / iptal edilen eski alış ile yeni yılda girilen alış TEK geçmişte, yazıldıkları sırayla yeniden yürür — hepsi devredilmemiş dosyada yazılmış gibi.
- * Kesim gününe kadarki alışlar oturumdan (`s`), sonrakiler yeni yıl dosyasından okunur. Fiyat oturumda ELLE değiştirildiyse ve yeni yılda da değiştiyse öbür kart alanları gibi DURUR; oturumdaki fiyat
- * devirdeki hâline geri alındıysa durmaz ve elle yazılan satırları birleşime girmez.
+ * Kesim gününe kadarki alışlar oturumdan (`s`), sonrakiler yeni yıl dosyasından okunur. Fiyat oturumda ELLE değiştirildiyse ve yeni yılda da değiştiyse öbür kart alanları gibi DURUR; elle değişiklik
+ * geri alındıysa (kart devirdeki fiyatını ya da oturumdaki alış düzeltmelerinin verdiği fiyatı taşıyorsa) durmaz ve elle yazılan satırlar birleşime girmez — sonraki yenilemelerde de: o satırlar
+ * arşivde kalır, yeni yılın geçmişinde yoktur.
  */
 function mergeCardPrices(store, K, clash) {
   const lines = schema => `SELECT item_id AS id, changed_at, old_price, new_price FROM ${schema}.stock_price_history`;
@@ -332,16 +333,20 @@ function mergeCardPrices(store, K, clash) {
   for (const id of items) {
     const [live, base, fixed] = ["main", "b", "s"].map(schema => store.get(`SELECT unit_price AS price FROM ${schema}.stock_items WHERE id = ?`, id));
     if (!live || !fixed) continue; // çıkarılmış satır (item_id '') ya da yeni yılda olmayan ürün
-    let session = ownedRowsOf(store, id, "s");
+    const history = ownedRowsOf(store, id, "s");
+    const start = history[0]?.oldPrice ?? fixed.price; // ilk satırdan önceki fiyat
     const own = ownedRowsOf(store, id, "main");
+    const kept = new Set(own.map(row => row.changedAt));
     const shared = new Set(priceRowsOf(store, id, "b").map(row => row.changedAt));
+    let session = history.filter(row => row.sourceId !== "" || !shared.has(row.changedAt) || kept.has(row.changedAt)); // önceki yenilemede geri alınmış elle fiyat girmez
     const byHand = row => row.sourceId === "" && !shared.has(row.changedAt);
     if (base && live.price !== base.price && session.some(byHand)) {
-      if (!near(fixed.price, base.price)) {
+      const rest = session.filter(row => !byHand(row));
+      if (!near(fixed.price, base.price) && !near(fixed.price, mergePrices({ session: rest, january: [], start }).card)) {
         clash.push({ tablo: "stock_items", satir: id, neden: "iki-yerde-degisti" });
         continue;
       }
-      session = session.filter(row => !byHand(row));
+      session = rest;
     }
     for (const row of session) shared.add(row.changedAt);
     // Devirden önce girilmiş, kesim gününden sonraki tarihli alış yeni yılda silindiyse satırı gelmez.
@@ -349,7 +354,7 @@ function mergeCardPrices(store, K, clash) {
     const gone = new Set(store.all(
       `SELECT DISTINCT ${source("m")} AS id FROM s.stock_moves m WHERE m.item_id = ?1 AND m.kind = 'in' AND m.date > ?2 AND NOT EXISTS (SELECT 1 FROM main.stock_moves x WHERE x.item_id = ?1 AND x.kind = 'in' AND ${source("x")} = ${source("m")})`, id, K,
     ).map(row => row.id));
-    const { rows, card } = mergePrices({ session: session.filter(row => !gone.has(row.sourceId)), january: own.filter(row => !shared.has(row.changedAt)), start: session[0]?.oldPrice ?? fixed.price });
+    const { rows, card } = mergePrices({ session: session.filter(row => !gone.has(row.sourceId)), january: own.filter(row => !shared.has(row.changedAt)), start });
     store.run("DELETE FROM main.stock_price_history WHERE item_id = ?", id);
     for (const row of rows) store.run("INSERT INTO main.stock_price_history (item_id, old_price, new_price, changed_at, source_id, source_price, source_was) VALUES (?, ?, ?, ?, ?, ?, ?)", id, row.oldPrice, row.newPrice, row.changedAt, row.sourceId, row.sourcePrice, row.sourceWas);
     // Kart kendi geçmişinin sonunu taşımıyorsa ona dokunulmaz. updated_at aynı kalır: tetikleyici ikinci bir satır yazmaz.

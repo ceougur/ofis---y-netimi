@@ -6,6 +6,8 @@
 //   · elle fiyat araya girer · 2.5.4 ve öncesinin geçmişinde satırın sahibi yok, fiyatı değiştirmeyen alışın satırı yok (2.5.3 Düzenle'de koşulsuz yazıyordu)
 //   · Devri Yenile: geçen yılın alışı oturumda iptal edilir / düzeltilir, aynı ürün yeni yılda da alınmıştır; sonra yeni yılın alışı da silinir; fiyat iki yerde ELLE değişir, oturumdaki geri alınır
 //   · bedelsiz (0 TL) son kalem · 2.5.4'te aynı anda iki kalemle yazılmış alış (geçmişte tek satır), sonra girilen giriş silinip geri yüklenir (dk-gunluk-2 B1–B3)
+//   · oturumda geri alınan elle fiyat arşivde kalır, SONRAKİ yenilemede girer; alış iptaliyle birlikte yazılan elle fiyat geri alınır (dk-gunluk-3 B1, B2) · 2.5.4'te iptal edilmiş / silinmiş /
+//     belgeden çıkarılmış alışın fiyatı, doğrusu da iptal edilince geri gelir (E2) · 2.5.1'in alışları: ilk ürünün geri alınması sonrakilerin sınırını kaydırır (E1; iki ürünlü tek faturada da)
 // KÂHİN (ders 5): işlemleri yazılış sırasıyla okuyan birkaç satırlık kart (silinen belgenin işlemlerini hiç okumaz); programın geçmişini bilmez.
 // DERS 59 — hangi yanlış kod geçerdi? "Silinen belgeden önceki satıra dön" diyen kod: iki kez Düzenle'nen yanlış alışta ve arada Düzenle'nen doğru alışta kırmızı. Oturumda düzeltilen fiyatı hiç taşımayan
 // yenileme: ocak alışı olmayan üründe kırmızı; ocak fiyatını ezen: ocak alışı olan üründe; geçmişi taşımayan: ocak alışı sonradan silinince.
@@ -23,8 +25,9 @@ import { bitir, oturum, yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
 import { bootVersion, tagsAvailable } from "./guvenilirlik/surumler.mjs";
 import { createUser, removeTestDir } from "./helpers.mjs";
 
-// Eski kodda modül yok: programdaki denemeler orada da koşar (kırmızının nedeni okunur), dosyasızlar kendi satırında düşer.
-const { NEVER, mergePrices, ownOldRows, replayPrices, takesPrice } = await import("../server/lib/stock-price.mjs").catch(() => ({}));
+// Eski kodda modül (ya da iki yeni adı) yok: programdaki denemeler orada da koşar (kırmızının nedeni okunur), dosyasızlar kendi satırında düşer.
+const { NEVER, VOID = -2, mergePrices, ownOldRows, removalOf = (rows, belge) => new Set(rows.filter(row => row.sourceId === belge).map(row => row.id)), replayPrices, takesPrice } =
+  await import("../server/lib/stock-price.mjs").catch(() => ({}));
 const near = (a, b) => Math.abs((Number(a) || 0) - (Number(b) || 0)) < 0.005;
 
 const W = "/api/workspace";
@@ -59,15 +62,15 @@ const sirala = rows => rows.sort((a, b) => (a.changedAt < b.changedAt ? -1 : a.c
 /** Programın dosyasız eşi: routes/stock.mjs invoiceStock'un kart ve geçmiş yazımı. */
 class Urun {
   constructor(kart, rows = [], begin = "") {
-    Object.assign(this, { kart, rows: rows.map(row => ({ ...row })), cop: [], no: rows.length, belgeler: new Map(), eller: [], begin });
+    Object.assign(this, { kart, rows: rows.map(row => ({ ...row })), cop: [], no: rows.length, belgeler: new Map(), eller: [], gidenler: new Set(), begin });
   }
   satir(row) {
     this.rows.push({ id: (this.no += 1), ...row });
     sirala(this.rows);
   }
-  /** 2.5.4 ve öncesi: satırı yalnız tetikleyici yazar (fiyat değişince; sahipsiz). */
-  eskiYaz(i, fiyat, sourceId = null) {
-    if (fiyat !== this.kart) this.satir({ oldPrice: this.kart, newPrice: fiyat, changedAt: an(i, 3), sourceId, sourcePrice: null, sourceWas: null });
+  /** 2.5.4 ve öncesi: satırı yalnız tetikleyici yazar (fiyat değişince; sahipsiz). yazan: satırı yazan belge — program onu izden bulur. */
+  eskiYaz(i, fiyat, sourceId = null, yazan = "") {
+    if (fiyat !== this.kart) this.satir({ oldPrice: this.kart, newPrice: fiyat, changedAt: an(i, 3), sourceId, sourcePrice: null, sourceWas: null, yazan });
     this.kart = fiyat;
   }
   elle(i, fiyat, eski = false) {
@@ -82,12 +85,16 @@ class Urun {
   }
   sahip(belge) {
     const ilkSatir = row => row.sourceWas === null || row.sourceWas < 0;
-    if (this.rows.some(row => row.sourceId === belge && ilkSatir(row))) return;
+    const sahipsiz = this.rows.some(row => row.sourceId === null);
+    if (!sahipsiz && this.rows.some(row => row.sourceId === belge && ilkSatir(row))) return;
     const bilinen = new Set(this.rows.filter(row => row.sourceId && ilkSatir(row)).map(row => row.sourceId));
     const docs = [...this.belgeler.values()].filter(doc => !bilinen.has(doc.id));
-    if (!docs.length) return;
+    if (!docs.length && !sahipsiz) return;
     const { owned, added } = ownOldRows({ rows: this.rows, docs, hands: this.eller, card: this.kart, begin: this.begin });
-    for (const row of owned) Object.assign(this.rows.find(item => item.id === row.id), row);
+    for (const row of owned) {
+      const satir = this.rows.find(item => item.id === row.id);
+      Object.assign(satir, row, !row.sourceId && this.gidenler.has(satir.yazan) ? { sourceId: satir.yazan, sourcePrice: row.newPrice, sourceWas: VOID } : {});
+    }
     for (const row of added) this.satir(row);
   }
   yurut(degisen) {
@@ -97,7 +104,7 @@ class Urun {
   }
   sil(belge) {
     this.sahip(belge);
-    const removed = new Set(this.rows.filter(row => row.sourceId === belge).map(row => row.id));
+    const removed = removalOf(this.rows, belge);
     if (!removed.size) return;
     this.yurut({ removed });
     this.cop.push(...this.rows.filter(row => removed.has(row.id)));
@@ -127,6 +134,7 @@ function dizi(r, surum) {
   const guncelleme = yeni ? 0 : 1 + Math.floor(r() * adet);
   const [isler, log, silinen, yok, canli] = [[], [`ilk ${ilk}`], [], new Set(), new Map()];
   let no = 0;
+  let geriAlindi = false; // bu kodla bir alış silindi: o ana kadar eski sürümde silinmiş alışların fiyatı kartta durur
   for (let i = 0; i < adet; i += 1) {
     const eski = i < guncelleme;
     const zar = r();
@@ -140,7 +148,7 @@ function dizi(r, surum) {
       canli.set(belge, { fiyat, giris });
       isler[i] = { tur: "ilk", belge, fiyat, yetkisiz };
       urun.belgeler.set(belge, { id: belge, price: fiyat, first: { from: an(i), to: an(i, 5) }, edits: [] });
-      if (eski) urun.eskiYaz(i, fiyat);
+      if (eski) urun.eskiYaz(i, fiyat, null, belge);
       else urun.yaz(i, belge, yetkisiz ? 0 : fiyat);
       log.push(`${eski ? "eski " : ""}${giris ? "giriş" : "alış"} ${belge} ${fiyat}${yetkisiz ? " yetkisiz" : ""}`);
     } else if (zar < 0.62) {
@@ -154,7 +162,7 @@ function dizi(r, surum) {
       if (!eski) {
         urun.sahip(belge);
         if (fiyat > 0 && fiyat !== once) urun.yaz(i, belge, fiyat, once);
-      } else if (kosulsuz || (fiyat !== once && near(urun.kart, once))) urun.eskiYaz(i, fiyat);
+      } else if (kosulsuz || (fiyat !== once && near(urun.kart, once))) urun.eskiYaz(i, fiyat, null, belge);
       const doc = urun.belgeler.get(belge);
       doc.edits.push({ at: an(i, 5), changed: fiyat !== once });
       doc.price = fiyat;
@@ -166,9 +174,17 @@ function dizi(r, surum) {
       if (ayni) urun.eller.push(an(i, 5));
       else urun.elle(i, fiyat, eski);
       log.push(`${eski ? "eski " : ""}elle ${fiyat}`);
+    } else if (eski && zar < 0.84) {
+      const belge = sec(liste); // 2.5.4 ve öncesi: hareketi gider, kartın fiyatı kalır
+      yok.add(belge);
+      urun.gidenler.add(belge);
+      urun.belgeler.delete(belge);
+      canli.delete(belge);
+      log.push(`eski SİL ${belge}`);
     } else if (!eski && zar < 0.92) {
       const belge = sec(liste);
       yok.add(belge);
+      geriAlindi = true;
       urun.sil(belge);
       urun.belgeler.delete(belge);
       if (canli.get(belge).giris) silinen.push([belge, canli.get(belge)]);
@@ -185,9 +201,11 @@ function dizi(r, surum) {
   if (canli.size) {
     const belge = sec([...canli.keys()]);
     yok.add(belge);
+    geriAlindi = true;
     urun.sil(belge);
     log.push(`SİL ${belge}`);
   }
+  if (!geriAlindi) for (const belge of urun.gidenler) yok.delete(belge);
   const dogru = kahin(ilk, isler, yok);
   return { urun, dogru, beklenen: dogru.at(-1) ?? ilk, log: log.join(" | ") };
 }
@@ -208,7 +226,7 @@ function tara(surum, adet, seed, gunler) {
 
 describe("Alış Fiyatı'nın kuralı (dosyasız rastgele ikiz)", () => {
   it("bütün adımlar rastgele sırayla (20.000 dizi): kart ve her adımdan sonraki fiyat ikizle aynı", () => tara("255", 20_000, 2550804, true));
-  it("2.5.4'ün yazdığı sahipsiz geçmiş + bu kodla silme (10.000 dizi): kart ikizle aynı", () => tara("254", 10_000, 254, false));
+  it("2.5.4'ün yazdığı sahipsiz geçmiş (alışların bir kısmı orada silinmiş) + bu kodla silme (10.000 dizi): kart ikizle aynı", () => tara("254", 10_000, 254, false));
   it("2.5.3'ün yazdığı geçmiş (Düzenle koşulsuz yazıyordu; 10.000 dizi): kart ikizle aynı", () => tara("253", 10_000, 253, false));
 
   it("Devri Yenile (10.000 dizi): oturumda ve yeni yılda ayrı ayrı yürüyen adımlar tek dosyadaki ikizle aynı; sonra silinen ocak alışında da", () => {
@@ -337,6 +355,35 @@ async function ofis(now = "2026-12-08T10:00:00+03:00") {
   } });
 }
 
+/** Dosya sırayla eski sürümlerin gerçek koduyla yazılır, sonra bu kodla açılır. hazirla(işler, sürüm, önceki dönüş) → { u, … }; kapanis: son eski sürüm kapanırken kartların fiyatı. */
+async function eskiyleBasla(surumler, hazirla) {
+  const kok = mkdtempSync(path.join(tmpdir(), "alis-fiyati-"));
+  klasorler.push(kok);
+  const dizin = { dataDir: path.join(kok, "data"), backupDir: path.join(kok, "backups") };
+  let anlik = Date.parse("2026-12-08T10:00:00+03:00");
+  const now = () => new Date(anlik);
+  const clock = { advance: ({ seconds }) => (anlik += seconds * 1000) };
+  let v;
+  let kapanis;
+  for (const surum of surumler) {
+    const eski = await bootVersion(surum, { ...dizin, now, env: ENV });
+    try {
+      const o = isler(await eski.login(), clock);
+      v = await hazirla(o, surum, v);
+      kapanis = Object.fromEntries(await Promise.all(Object.keys(v.u).map(async ad => [ad, await o.kart(v.u[ad])])));
+    } finally {
+      await eski.close();
+    }
+    clock.advance({ seconds: 3600 });
+  }
+  const side = await boot({ ...dizin, now, env: ENV });
+  acik.add(side.server);
+  return { ...v, kapanis, o: isler(side.api, clock), kapat: async () => {
+    acik.delete(side.server);
+    await side.server.close();
+  } };
+}
+
 describe("Alış Fiyatı (programda)", () => {
   it("elle yazılmış beklenenler: Düzenle ile gidip gelen fiyat, arada düzeltilen doğru alış, çıkarılıp yeniden eklenen ürün", async () => {
     const o = await ofis();
@@ -407,6 +454,66 @@ describe("Alış Fiyatı (programda)", () => {
     await o.girisSil(m, g2);
     assert.equal(await o.kart(m), 100);
     await o.kapat();
+  });
+
+  it(`2.5.4'ün gerçek koduyla (${ESKI}) iptal edilmiş, silinmiş, belgeden çıkarılmış alışlar: açılışta hiçbir fiyat değişmez; sonra bir alış silinince onların fiyatına dönülmez`, async () => {
+    const { u, id, kapanis, o, kapat } = await eskiyleBasla([ESKI], async o => {
+      const t = await o.cari("Toptancı");
+      const u = {};
+      for (const ad of ["iptal", "yalniz", "elle", "silinen", "cikan", "giris", "duzenlenen", "fiyatsiz", "dolgu"]) u[ad] = await o.urun(`Halı ${ad}`);
+      let no = 0;
+      const al = (...kalemler) => o.al(t.id, `AL-${(no += 1)}`, "2026-12-08", kalemler.map(([ad, fiyat]) => [u[ad], 1, fiyat]));
+      const id = { t: t.id };
+      for (const ad of ["iptal", "yalniz", "elle", "duzenlenen", "fiyatsiz"]) await o.iptal((await al([ad, 1000])).id);
+      await o.sil((await al(["silinen", 1000])).id);
+      await o.duzelt((await al(["cikan", 1000], ["dolgu", 6])).id, [[u.dolgu, 1, 6]]);
+      id.girisi = await o.giris(u.giris, 2, 1000, "2026-12-08");
+      await o.girisSil(u.giris, id.girisi);
+      await o.elle(u.elle, 105);
+      for (const [ad, fiyat] of [["iptal", 110], ["elle", 120], ["silinen", 110], ["cikan", 110], ["giris", 110], ["duzenlenen", 110]]) id[ad] = (await al([ad, fiyat])).id;
+      return { u, id };
+    });
+    const kartlar = async () => Object.fromEntries(await Promise.all(Object.keys(u).map(async ad => [ad, await o.kart(u[ad])])));
+    assert.deepEqual(kapanis, { iptal: 110, yalniz: 1000, elle: 120, silinen: 110, cikan: 110, giris: 110, duzenlenen: 110, fiyatsiz: 1000, dolgu: 6 }, "ön koşul: 2.5.4 iptalde fiyatı kartta bırakıyordu");
+    assert.deepEqual(await kartlar(), kapanis, "açılış hiçbir fiyatı değiştirmez");
+    const al = (ad, fiyat) => o.al(id.t, `YE-${ad}-${fiyat}`, "2026-12-08", [[u[ad], 1, fiyat]]);
+    await o.iptal((await al("yalniz", 140)).id);
+    assert.equal(await o.kart(u.yalniz), 100, "yalnız iptal edilmiş alış: sonraki alış da iptal");
+    await o.iptal((await al("silinen", 130)).id);
+    assert.equal(await o.kart(u.silinen), 110, "doğru alış duruyor");
+    await o.duzelt(id.duzenlenen, [[u.duzenlenen, 1, 115]]);
+    assert.equal(await o.kart(u.duzenlenen), 115);
+    await o.girisSil(u.fiyatsiz, await o.giris(u.fiyatsiz, 3, 0, "2026-12-08"));
+    assert.equal(await o.kart(u.fiyatsiz), 1000, "fiyatı karta geçmemiş giriş silinince kart yerinde");
+    for (const ad of ["iptal", "elle", "silinen", "cikan", "giris", "duzenlenen"]) await o.iptal(id[ad]);
+    assert.deepEqual(await kartlar(), { iptal: 100, yalniz: 100, elle: 105, silinen: 100, cikan: 100, giris: 100, duzenlenen: 100, fiyatsiz: 1000, dolgu: 6 }, "doğru alışlar da iptal: hiçbiri yazılmamış gibi");
+    // 2.5.4'te silinmiş giriş Silinenler'den dönünce yeniden duran bir alıştır: fiyatı gelir, sonraki silmede çıkmaz.
+    await o.geriYukle(id.girisi);
+    assert.equal(await o.kart(u.giris), 1000, "geri yüklenen giriş");
+    await o.iptal((await al("giris", 150)).id);
+    assert.equal(await o.kart(u.giris), 1000, "geri yüklenen giriş artık silinmiş sayılmaz");
+    await kapat();
+  });
+
+  it("2.5.1'in gerçek koduyla yazılmış alışlar (fiyat geçmişi yok): iki ürünlü yanlış fatura iptal edilince ikisinin de, sonra öbür ürünün fiyatı döner", { skip: tagsAvailable(["v2.5.1"]) ? false : "v2.5.1 etiketi yok" }, async () => {
+    for (const baskaDegisti of [false, true]) {
+      const { u, id, o, kapat } = await eskiyleBasla(["v2.5.1", ESKI], async (o, surum, v) => {
+        if (surum === ESKI) {
+          if (baskaDegisti) await o.elle(v.u.baska, 90); // geçmişin ilk satırı başka bir ürünün
+          return v;
+        }
+        const t = await o.cari("Toptancı");
+        const u = {};
+        for (const ad of ["hali", "kilim", "yolluk", "baska"]) u[ad] = await o.urun(`Ürün ${ad}`, 20, 80);
+        for (const ad of ["hali", "kilim", "yolluk"]) await o.al(t.id, `AL-${ad}`, "2026-12-08", [[u[ad], 1, 100]]);
+        const id = { ikili: (await o.al(t.id, "Y-1", "2026-12-08", [[u.hali, 1, 1000], [u.kilim, 1, 900]])).id, tek: (await o.al(t.id, "Y-2", "2026-12-08", [[u.yolluk, 1, 800]])).id };
+        return { u, id };
+      });
+      await o.iptal(id.ikili);
+      await o.iptal(id.tek);
+      assert.deepEqual([await o.kart(u.hali), await o.kart(u.kilim), await o.kart(u.yolluk)], [100, 100, 100], `2.5.4'te başka ürünün fiyatı ${baskaDegisti ? "değişmiş" : "hiç değişmemiş"}`);
+      await kapat();
+    }
   });
 
   it("rastgele dizi (30 dizi, iki ürün): yanlış belgeler sonradan silinen ürün ile hiç yazılmayan ürün aynı kartı ve aynı 31.12 fiyatını taşır", async () => {
@@ -571,6 +678,52 @@ describe("Alış Fiyatı ve Devri Yenile", () => {
     await side.kapat();
   });
 
+  it("oturumda elle yazılıp geri alınan fiyat: alış iptaliyle birlikteyken de durdurmaz; o yenilemede de sonrakinde de yeni yılın fiyatını ezmez", async () => {
+    const side = await ofis("2026-12-28T10:00:00+03:00");
+    const sirket = (await must("şirket", side.api.post("/api/companies", { name: "Fiyat Geri" }))).company.id;
+    const o = isler(side.api, side.server.clock, url => at(url, sirket));
+    const t = await o.cari("Toptancı");
+    const u = {};
+    for (const ad of ["Halı", "Kilim", "Yolluk"]) u[ad] = await o.urun(ad);
+    const al = (no, ad, fiyat, gun = "2026-12-28") => o.al(t.id, no, gun, [[u[ad], 1, fiyat]]);
+    await al("H-1", "Halı", 100);
+    const yanlis = await al("H-2", "Halı", 1000);
+    const kucuk = await al("K-1", "Kilim", 120);
+    await al("K-2", "Kilim", 100);
+    const tek = await al("Y-1", "Yolluk", 1000);
+    side.gun("2027-01-05");
+    const { job } = await takas(side.api, { company: sirket });
+    assert.equal(job.state, "done", JSON.stringify(job.nedenler || {}).slice(0, 600));
+    await o.elle(u.Halı, 170);
+    const ocak = [await al("OC-1", "Kilim", 150, "2027-01-05"), await al("OC-2", "Yolluk", 160, "2027-01-05")];
+    const kartlari = async q => [await q.kart(u.Halı), await q.kart(u.Kilim), await q.kart(u.Yolluk)];
+    side.gun("2027-01-06");
+    const bir = await yenileBaslat(side.api, sirket);
+    const q = isler(side.api, side.server.clock, url => oturum(url, sirket, bir));
+    await q.iptal(tek.id);
+    const once = await kartlari(q);
+    assert.deepEqual(once, [1000, 100, 100], "oturumda: Yolluk'un yanlış alışı iptal");
+    for (const ad of Object.keys(u)) await q.elle(u[ad], 95);
+    const duran = await bitir(side.api, bir);
+    assert.notEqual(duran.state, "done", "üçü de iki yerde değişti");
+    for (const ad of Object.keys(u)) assert.match(JSON.stringify(duran.nedenler), new RegExp(ad));
+    for (const [i, ad] of Object.keys(u).entries()) await q.elle(u[ad], once[i]); // cümlenin yazdığı yol: oturumdaki değişiklik geri alınır
+    const biten = await bitir(side.api, bir);
+    assert.equal(biten.state, "done", JSON.stringify(biten.nedenler || {}).slice(0, 900));
+    assert.deepEqual(await kartlari(o), [170, 150, 160], "birinci yenileme");
+    side.gun("2027-01-08");
+    const iki = await yenileBaslat(side.api, sirket);
+    const s = isler(side.api, side.server.clock, url => oturum(url, sirket, iki));
+    await s.iptal(yanlis.id);
+    await s.iptal(kucuk.id);
+    assert.equal((await bitir(side.api, iki)).state, "done");
+    assert.deepEqual(await kartlari(o), [170, 150, 160], "ikinci yenileme: birincide geri alınmış elle fiyat girmez");
+    assert.deepEqual(Object.values(u).map(item => acilis(liveOf(side, sirket), item)), [2100, 2100, 2000]);
+    for (const doc of ocak) await o.iptal(doc.id);
+    assert.deepEqual(await kartlari(o), [170, 100, 100], "ocak alışları silinince");
+    await side.kapat();
+  });
+
   it(`2.5.4'ün gerçek koduyla (${ESKI}) aynı anda iki kalemle yazılmış alış: sonraki giriş silinip geri yüklenir; bedelsiz son kalemli alış, ondan önceki silinince fiyatını korur`, async () => {
     const kok = mkdtempSync(path.join(tmpdir(), "alis-fiyati-"));
     klasorler.push(kok);
@@ -623,6 +776,8 @@ describe("Alış Fiyatı ve Devri Yenile", () => {
       sirket = (await must("şirket", api.post("/api/companies", { name: "Fiyat Eski" }))).company.id;
       const o = isler(api, clock, url => at(url, sirket));
       v = await aralik(o);
+      v.giden = await o.urun("Halı giden");
+      await o.iptal((await o.al(v.t.id, "AL-giden", "2026-12-28", [[v.giden, 1, 1000]])).id); // 2.5.4'te iptal: kartta 1.000 kalır, yeni yıla da öyle geçer
       clock.set("2027-01-03T10:00:00+03:00");
       ocak.erken = await v.al("OC-0", "ocakIlk", 150, "2027-01-03");
       clock.set("2027-01-05T10:00:00+03:00");
@@ -637,6 +792,7 @@ describe("Alış Fiyatı ve Devri Yenile", () => {
     const o = isler(side.api, clock, url => at(url, sirket));
     for (const [ad, fiyat] of [["duzeltilen", 130], ["adi", 140]]) ocak[ad] = await o.al(v.t.id, `OC-${ad}`, "2027-01-05", [[v.u[ad], 1, fiyat]]); // bu kodla
     await o.iptal(ocak.erken.id);
+    assert.equal(await o.kart(v.u.ocakIlk), 1000, "geçen yılın alışı arşivde duruyor: yeni yılda belgesi olmaması silinmiş demek değildir");
     clock.set("2027-01-06T10:00:00+03:00");
     const is = await yenileBaslat(side.api, sirket);
     await oturumdaDuzelt(isler(side.api, clock, url => oturum(url, sirket, is)), v);
@@ -646,6 +802,9 @@ describe("Alış Fiyatı ve Devri Yenile", () => {
     assert.deepEqual(AD.map(ad => acilis(liveOf(side, sirket), v.u[ad])), [2000, 2000, 2110, 2000, 2000, 2000]);
     for (const ad of ["ocakli", "duzeltilen", "adi"]) await o.iptal(ocak[ad].id);
     assert.deepEqual(await kartlar(o, v.u), { yalin: 100, ocakli: 100, duzeltilen: 110, elleFiyat: 90, adi: 100, ocakIlk: 100 }, "ocak alışları silinince");
+    assert.equal(await o.kart(v.giden), 1000);
+    await o.iptal((await o.al(v.t.id, "OC-giden", "2027-01-06", [[v.giden, 1, 150]])).id);
+    assert.equal(await o.kart(v.giden), 100, "geçen yıl 2.5.4'te iptal edilmiş alışın fiyatına dönülmez");
     acik.delete(side.server);
     await side.server.close();
   });
