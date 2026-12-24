@@ -221,7 +221,7 @@ export function historyNeeds(store, accountId = null, { schedules = new Map(), a
   // Kapanmış belgeye yönelen bağ devirde boşaltıldı, asıl hedefi arşiv başvurusunda (apply.mjs 9b); iade başvuruyu her durumda taşır.
   for (const row of store.all("SELECT src_table AS tbl, src_id AS id, field, archive_id AS target FROM archive_refs WHERE archive_id <> '' AND src_table IN ('account_entries', 'cheque_events', 'invoice_offsets', 'invoices')")) out.refs.set(`${row.tbl}|${row.id}|${row.field}`, row.target);
   // Şüpheli kayıt (kapanmış kayıt devirde budanır: satır varsa kayıt K'de açıktı ya da sonra açıldı).
-  for (const row of store.all(`SELECT DISTINCT party_id AS id FROM doubtful_receivables WHERE party_id <> ''${own("party_id")}`, ...args)) need(row.id);
+  for (const row of store.all(`SELECT DISTINCT account_id AS id FROM doubtful_receivables WHERE account_id <> ''${own("account_id")}`, ...args)) need(row.id);
   // Cari satırları: devir kalemine bağ (toplamı kalemi aşıyorsa), geri ödenen iade / faturaya geri ödeme, ters yönde bağsız para.
   for (const row of store.all(`SELECT e.account_id AS id, SUM(e.amount) AS amount, MAX(t.amount) AS room, MAX(e.kind = 'out' AND t.kind = 'debt' OR e.kind = 'in' AND t.kind = 'credit') AS back
       FROM account_entries e JOIN account_entries t ON t.id = e.invoice_id WHERE e.invoice_id LIKE 'devir-%'${own("e.account_id")} GROUP BY e.account_id, e.invoice_id`, ...args)) if (row.back || cents(row.amount) > cents(row.room)) need(row.id);
@@ -536,7 +536,7 @@ export function writeHistory(store, { input, queue }, { K, runId, at, collected 
   const year = K.slice(0, 4);
   const insert = store.db.prepare("INSERT INTO devir_history (account_id, year, run_id, data, created_at) VALUES (?, ?, ?, ?, ?)");
   const next = new Date(Date.parse(`${K}T00:00:00Z`) + DAY).toISOString().slice(0, 10);
-  const doubtful = new Set(store.all("SELECT DISTINCT party_id AS id FROM doubtful_receivables").map(row => row.id));
+  const doubtful = new Set(store.all("SELECT DISTINCT account_id AS id FROM doubtful_receivables").map(row => row.id));
   const closedCards = new Set(store.all("SELECT id FROM plans WHERE status = 'closed'").map(row => row.id));
   const notes = new Map(store.all("SELECT id, account_id AS party, note, due_date AS due FROM account_entries WHERE id >= 'devir-' AND id < 'devir.' AND id LIKE 'devir-____-supheli-%f'").map(row => [row.id, row]));
   const notesOf = new Map();

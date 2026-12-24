@@ -8,6 +8,7 @@ import { previewOf } from "./devir-d4b1-ortak.mjs";
 import { waitJob } from "./devir-d4b2-ortak.mjs";
 import { liveOf } from "./devir-d4c1-ortak.mjs";
 import { islemler, kurus, saat } from "./para-254-ortak.mjs";
+import { createLogger } from "../../server/lib/logger.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 export const DEVIR_GUNU = "2027-01-05";
@@ -80,6 +81,9 @@ export const araVer = gun => [g(gun), () => new Promise(resolve => { setTimeout(
 export const once = adim => [adim[0], adim[1], { once: true }];
 export const elle = (gun, f) => [g(gun), f];
 
+// Sunucunun uyarı günlüğü: devir beklenmeyen bir hatayla durursa ekrandaki cümle nedeni söylemez, asıl hata günlüktedir.
+const uyarilar = [];
+const gunluk = () => Object.assign(createLogger("silent"), { warn: (...x) => uyarilar.push(x.map(String).join(" ")) });
 export async function devret(api, company, cutoff = SON_GUN, option = "borc-alacak") {
   const govde = { company, cutoff, option };
   const onizleme = await previewOf(api, govde);
@@ -87,7 +91,7 @@ export async function devret(api, company, cutoff = SON_GUN, option = "borc-alac
   const basla = await api.post("/api/admin/devir/uygula", { ...govde, previewId: onizleme.id });
   assert.equal(basla.status, 200, `devir ${cutoff}: ${JSON.stringify(basla.data).slice(0, 600)}`);
   const is = await waitJob(api, basla.data.id);
-  assert.equal(is.state, "done", `devir ${cutoff}: ${JSON.stringify(is.nedenler || is.error || is).slice(0, 900)}`);
+  assert.equal(is.state, "done", `devir ${cutoff}: ${uyarilar.length ? `${uyarilar.at(-1).slice(0, 700)} · ` : ""}${JSON.stringify(is.nedenler || is.error || is).slice(0, 900)}`);
   return is;
 }
 
@@ -140,7 +144,7 @@ export const ozet = r => `${r.gecikmis / 100}${r.kartlar.length ? ` · ${r.kartl
  */
 export async function kos({ devirli, hucreler, okumalar = [OCAK, SUBAT], kilit = true, option = "borc-alacak", devirdenSonra = null, sonra = null, raporlu = true, mutabakat = true, bootAyar = {}, bootIle = null }) {
   const s = saat("2026-09-01");
-  const side = bootIle ? await bootIle({ ...bootAyar, now: s.now }) : await boot({ ...bootAyar, now: s.now });
+  const side = bootIle ? await bootIle({ ...bootAyar, now: s.now }) : await boot({ log: gunluk(), ...bootAyar, now: s.now });
   try {
     const company = (await side.api.post("/api/companies", { name: "İkiz" })).data.company.id;
     const p = islemler(side.api, company);

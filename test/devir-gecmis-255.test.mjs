@@ -3,8 +3,11 @@
 // DERS 59 — hangi yanlış kod hangi hücrede kırmızı: tablonun 'Yanlış kod ne verir' sütunu `yanlis` alanındadır; eski kodda okunan sayı da odur.
 import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
+import { DatabaseSync } from "node:sqlite";
+import { bitir, yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
+import { __devirUygulamaTest } from "../server/routes/devir.mjs";
 import {
-  OCAK, SUBAT, borcYaz, dagit, fatura, faturaya, iade, kart, karttan, kos, once, ozet, parcaliFatura, sorgu, supheli, supheliyiCoz, tahsilat, taksitIadesi, taksite, taksitliFatura,
+  OCAK, SON_GUN, SUBAT, borcKarti, borcYaz, cek, dagit, devret, fatura, faturaya, iade, karsiliksiz, kart, karttan, kos, once, ozet, parcaliFatura, sorgu, supheli, supheliyiCoz, tahsilat, taksitIadesi, taksite, taksitliFatura,
 } from "./fixtures/ikiz-255-ortak.mjs";
 
 const P01 = [kart("01.12", 3, 300, "01.02"), taksite("10.12", 0, 3, 300)];
@@ -26,6 +29,8 @@ const HUCRELER = {
   P18: { ad: "kapanmış faturaya yeni yılda iade (gerileme)", adim: [parcaliFatura("10.11", 300, "10.12"), tahsilat("12.12", 300), kart("16.12", 2, 150, "10.01"), iade("06.01", 0, 100)], beklenen: [50, 200, "50,150"], yanlis: "150/300" },
   P21: { ad: "devirden önce yazılmış bağlı tahsilat, sonra iade (gerileme)", adim: [parcaliFatura("01.12", 600), once(faturaya("03.01", 0, 200)), iade("12.01", 0, 100)], beklenen: [300, 300, ""], acikFatura: ["300"], yanlis: "fazladan 'Borç (Satıştan İade)' satırı" },
   P22: { ad: "faturasız borcun yaşı (gerileme)", adim: [borcYaz("10.11", 300)], beklenen: [300, 300, ""], yas: "71", yanlis: "19 gün" },
+  P30: { ad: "alınmış çek yeni yılda karşılıksız (S11: kilitli Aralık'ın kapanışı değişmez)", adim: [kart("01.12", 2, 300, "10.01"), cek("28.12", 300, "11.01"), karsiliksiz("12.01", 0)], beklenen: [300, 600, "0,300"], bakiye: 600, yanlis: "300,300 ya da 600/900" },
+  P47: { ad: "Mevcut Borç kartının günü kapsadığı borçtan eski", adim: [fatura("01.12", 100, "20.01"), supheli("07.12", 60), fatura("08.12", 200, "12.01"), borcKarti("09.12", "05.12", 300, 2, "15.02"), fatura("10.12", 90, "08.01")], beklenen: [30, 180, "150,150"], yanlis: "90/180" },
   P38: { ad: "başka olay yok: geçmiş okunmaz", adim: P01, beklenen: [0, 300, "300,300,0"], yanlis: "işaret +" },
 };
 const dene = ([gun, f, ek]) => [gun, async (p, o) => {
@@ -52,6 +57,7 @@ describe("2.5.5 para-1 — borç sırası devredilmemiş ikizle aynı", () => {
         const [o, s] = [OCAK, SUBAT].map(gun => r[gun][no]);
         const kartlar = s.kartlar.length ? ozet({ gecikmis: 0, kartlar: s.kartlar }).slice(4) : "";
         assert.deepEqual([o.gecikmis / 100, s.gecikmis / 100, kartlar], h.beklenen, `Gecikmiş 20.01 / 20.02 · kart (yanlış kod: ${h.yanlis})`);
+        if (h.bakiye) assert.equal(s.bakiye / 100, h.bakiye, "bakiye");
         assert.equal(o.liste.gecikmis, o.gecikmis, "Cari Listesi = cari kartı");
         if (h.acikFatura) assert.deepEqual(o.acikFaturalar.map(row => String(row.kalan / 100)), h.acikFatura, "Açık Faturalar'ın satırları");
         if (h.yas) assert.ok(o["alacak-yaslandirma"].some(row => row.includes(h.yas)), `Alacak Yaşlandırma'da ${h.yas} gün: ${JSON.stringify(o["alacak-yaslandirma"])}`);
@@ -65,4 +71,101 @@ describe("2.5.5 para-1 — borç sırası devredilmemiş ikizle aynı", () => {
     assert.deepEqual(Object.keys(HUCRELER).filter(no => !gecmis[O[no].C]), []);
     assert.equal(Object.keys(sonuc["devredilmemiş"].ek.gecmis).length, 0, "devredilmemiş dosyada geçmiş yok");
   });
+});
+
+describe("2.5.5 para-1 — geçmişin dosyası", () => {
+  const P1 = { P01: { adim: P01 } };
+  it("(P26) 'Yalnız Bakiye' devrinde geçmiş yazılmaz", async () => {
+    const r = await kos({ devirli: true, hucreler: P1, option: "sadece-bakiye", raporlu: false, sonra: async ({ dosya }) => sorgu(dosya, "SELECT COUNT(*) AS n FROM devir_history")[0].n });
+    assert.equal(r.ek, 0);
+    assert.deepEqual([r[OCAK].P01.bakiye, r[SUBAT].P01.bakiye], [60_000, 60_000]);
+  });
+  it("(P29) Devri Yenile iki kez: sayılar aynı, cari başına TEK satır, satır yeni çalışmanın", async () => {
+    const satirlar = dosya => sorgu(dosya, "SELECT account_id AS id, year, run_id AS run FROM devir_history ORDER BY account_id");
+    const r = await kos({
+      devirli: true, hucreler: P1, raporlu: false,
+      devirdenSonra: async ({ side, company, dosya, O }) => {
+        const [ilk] = satirlar(dosya);
+        const gorulen = [ilk.run];
+        for (let tur = 0; tur < 2; tur += 1) {
+          const son = await bitir(side.api, await yenileBaslat(side.api, company));
+          assert.equal(son.state, "done", JSON.stringify(son).slice(0, 600));
+          const yeni = satirlar(dosya);
+          assert.deepEqual(yeni.map(row => row.id), [O.P01.C]);
+          assert.ok(!gorulen.includes(yeni[0].run), "run_id yeni çalışmanın");
+          gorulen.push(yeni[0].run);
+        }
+      },
+    });
+    assert.deepEqual([ozet(r[OCAK].P01), ozet(r[SUBAT].P01)], ["0 · 300,300,0", "300 · 300,300,0"]);
+  });
+  it("(P31) devir yazımın ortasında kesilirse canlı dosyada geçmiş yok, sayılar değişmez", async () => {
+    let ileti = "";
+    const r = await kos({
+      devirli: false, hucreler: P1, raporlu: false,
+      bootIle: async ayar => {
+        const { boot } = await import("./banka-210-ortak.mjs");
+        return boot(ayar);
+      },
+      sonra: async ({ side, company, dosya, s }) => {
+        s.gun("2027-02-21");
+        __devirUygulamaTest.kes = "yeni-yil";
+        try {
+          await devret(side.api, company, SON_GUN);
+        } catch (error) {
+          ileti = error.message;
+        } finally {
+          __devirUygulamaTest.kes = "";
+        }
+        return sorgu(dosya, "SELECT (SELECT COUNT(*) FROM devir_history) AS gecmis, (SELECT COUNT(*) FROM plan_entries) AS odeme, (SELECT COUNT(*) FROM archive_refs) AS arsiv")[0];
+      },
+    });
+    assert.match(ileti, /devir/, "devir tamamlanmadı");
+    assert.deepEqual(r.ek, { gecmis: 0, odeme: 1, arsiv: 0 });
+  });
+  it("(P32) okunamayan geçmiş: sessizce eski sayıya dönülmez, cari adıyla hata", async () => {
+    const yanitlar = [];
+    await kos({
+      devirli: true, hucreler: P1, okumalar: [OCAK], raporlu: false,
+      sonra: async ({ p, O, dosya }) => {
+        for (const data of ["+1{}|bozuk", "+9{}|eJyrVsoBAAIsAQE=", "bozuk"]) {
+          const db = new DatabaseSync(dosya);
+          db.prepare("UPDATE devir_history SET data = ?").run(data);
+          db.close();
+          const res = await p.api.get(p.w(`accounts/${O.P01.C}`));
+          yanitlar.push([res.status, res.data.code, res.data.error]);
+        }
+      },
+    });
+    const beklenen = [500, "devir-history-unreadable", "Carinin devir geçmişi okunamadı (cari “Cari P01”). Yönetim › Yıl Sonu Devri'nden Devri Yenile'yi çalıştırın; sürerse destek ekibine yazın."];
+    assert.deepEqual(yanitlar, [beklenen, beklenen, beklenen]);
+  });
+});
+
+// 3.8 — S-255-7: kilidin kestiği bağlı tahsilat kuyrukta sıradaki borcu kapatır; 120 / 128 ayrımı da aynı kısmı şüpheliden düşer. Beklenen: [bakiye, 128]; 120 = bakiye − 128.
+describe("2.5.5 para-1 — kilidin kestiği bağlı tahsilat (S-255-7)", () => {
+  const P24 = [parcaliFatura("01.10", 1000), fatura("02.10", 500), iade("05.10", 0, 400), supheli("06.10", 1100)];
+  const P25 = [fatura("01.10", 500), parcaliFatura("02.10", 1000), iade("05.10", 1, 400), supheli("06.10", 500)];
+  const P25B = [fatura("01.10", 500), fatura("02.10", 600), supheli("06.10", 500)];
+  const RED = { red: "doubtful-normal-exceeds" };
+  // [no, ad, adımlar, { kilit, devirli }, bakiye, 128]
+  const KOSULAR = [
+    ["P24", "önce tahsilat, sonra kilit", [...P24, once(faturaya("05.01", 0, 800))], {}, 300, 300],
+    ["P24", "önce kilit, sonra tahsilat", [...P24, faturaya("05.01", 0, 800)], {}, 300, 300],
+    ["P24", "kilitsiz", [...P24, faturaya("05.01", 0, 800)], { kilit: false }, 300, 300],
+    ["P25", "300, önce tahsilat, sonra kilit", [...P25, once(faturaya("05.01", 1, 300))], {}, 800, 500],
+    ["P25", "800, önce tahsilat, sonra kilit", [...P25, once(faturaya("05.01", 1, 800))], {}, 300, 300],
+    ["P25", "800, devredilir, tahsilat devirden ÖNCE", [...P25, once(faturaya("05.01", 1, 800))], { devirli: true }, 300, 300],
+    ["P25", "800, devredilir, tahsilat devirden SONRA", [...P25, faturaya("05.01", 1, 800)], { devirli: true }, 300, 300],
+    ["P25b", "kilitle ilgisi olmayan fazla reddedilir (kilitli)", [...P25B, faturaya("05.01", 1, 800, RED)], {}, 1100, 500],
+    ["P25b", "kilitle ilgisi olmayan fazla reddedilir (kilitsiz)", [...P25B, faturaya("05.01", 1, 800, RED)], { kilit: false }, 1100, 500],
+  ];
+  for (const [no, ad, adim, { kilit = true, devirli = false }, bakiye, supheli128] of KOSULAR) {
+    it(`(${no}) ${ad}`, async () => {
+      const r = await kos({ devirli, kilit, hucreler: { X: { adim } }, okumalar: [OCAK], raporlu: false, sonra: ({ O }) => O.X.yanit });
+      const x = r[OCAK].X;
+      assert.deepEqual([x.bakiye / 100, x.supheli / 100, (x.bakiye - x.supheli) / 100], [bakiye, supheli128, bakiye - supheli128], "bakiye, 128, 120");
+      if (no === "P25b") assert.match(r.ek[0].ileti, /Tutarı 600,00 TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın\./);
+    });
+  }
 });
