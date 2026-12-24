@@ -482,6 +482,24 @@ describe("2.5.5 para-2 — geçen yılın kârı ikinci devirde Geçmiş Yıllar
     k.p("H23");
     assert.deepEqual(acilisFisi(k.g.H23.dosya(), "2028-01-01"), { "570.2026": -100000, 590: -85000 });
   });
+  it("(H23) Mahsup Fişi'yle 590'dan alınmış kâr ikinci kez aktarılmaz: 100.000'in 40.000'i alınmışsa pay 60.000, 130.000 alınmışsa pay kalmaz, ters kaydedilince yine 100.000", async () => {
+    const { priorResultsOf } = await import("../server/lib/financial-statements.mjs");
+    const db = new DatabaseSync(":memory:");
+    db.exec("CREATE TABLE ledger_vouchers (id TEXT, date TEXT, type TEXT, source TEXT, reversal_of TEXT); CREATE TABLE ledger_voucher_lines (voucher_id TEXT, account TEXT, sub TEXT, debit_minor INTEGER, credit_minor INTEGER)");
+    const fis = (id, date, type, source, borc, ters = null) => {
+      db.prepare("INSERT INTO ledger_vouchers VALUES (?, ?, ?, ?, ?)").run(id, date, type, source, ters);
+      db.prepare("INSERT INTO ledger_voucher_lines VALUES (?, '590', '', ?, ?)").run(id, Math.max(0, borc) * 100, Math.max(0, -borc) * 100);
+    };
+    const paylar = gun => priorResultsOf({ get: (sql, ...a) => db.prepare(sql).get(...a), all: (sql, ...a) => db.prepare(sql).all(...a) }, gun).map(row => [row.year, row.minor / 100]);
+    fis("acilis", "2027-01-01", "opening", "devir:x", -100000);
+    fis("v1", "2027-06-11", "manual", "", 40000);
+    assert.deepEqual([paylar("2027-06-10"), paylar("2027-12-31"), paylar("2028-12-31")], [[[2026, -100000]], [[2026, -60000]], [[2026, -60000]]]);
+    fis("v2", "2027-07-11", "manual", "", 90000);
+    assert.deepEqual([paylar("2027-12-31"), paylar("2028-12-31")], [[], [[2027, 30000]]], "fazlası 2027'nindir");
+    fis("t2", "2027-08-11", "reversal", "", -90000, "v2");
+    fis("t1", "2027-08-11", "reversal", "", -40000, "v1");
+    assert.deepEqual(paylar("2027-12-31"), [[2026, -100000]]);
+  });
   it("(H26) 2026 sonucu 0: aktarım fişi yok, 570 / 580 satırı yok", () => {
     k.p("H26");
     assert.deepEqual([acilisFisi(k.g.H26.dosya(), "2028-01-01"), aktarimlar(arsivDosyasi(k.g.H26, "2027"))], [{ 590: -80000 }, []]);

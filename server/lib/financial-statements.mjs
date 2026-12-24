@@ -995,6 +995,8 @@ export function closingDayOf(store, date) {
  * satır geçmiş yılındır; yıl içindeki Açılış Eşleştirme (S-DKDV-1 = B) ve arşivin kapanış fişi kendi yılının sonucudur, burada yoktur.
  * 2.5.4 ve öncesinin devri 590 / 591'i aktarmadan açıyordu: açılış fişinin tutarı birden çok yılın olabilir → yıllara dağılımı devredilen yılın arşivinden (aynı işlevle), kalanı o yılın; arşiv
  * okunamazsa satır o yıl "ve Öncesi"dir (oncesi).
+ * Kullanıcının Mahsup Fişi 590'ı borçlandırır (591'i alacaklandırır) ise geçmiş yılın payını kullanmıştır (ör. mali müşavirin 590 → 570 virmanı, kâr dağıtımı): yılın kendi sonucu 590'a ancak
+ * kapanışta yazılır. Pay en eski yıldan o kadar azalır — aynı kâr ikinci kez aktarılmaz.
  */
 export function priorResultsOf(store, date) {
   if (!hasTableIn(store, "ledger_vouchers") || !hasTableIn(store, "ledger_voucher_lines")) return [];
@@ -1012,6 +1014,7 @@ export function priorResultsOf(store, date) {
     )
     .map(row => ({ account: String(row.account), sub: row.sub, year: Number(row.year), minor: Number(row.minor) }));
   if (!rows.length) return rows;
+  const tableYear = Number(date.slice(0, 4));
   const openings = store.all(
     `SELECT DISTINCT v.source, CAST(substr(v.date, 1, 4) AS INTEGER) - 1 AS year FROM ledger_vouchers v JOIN ledger_voucher_lines l ON l.voucher_id = v.id
      WHERE v.date <= ? AND v.type = 'opening' AND v.source LIKE 'devir:%' AND l.account IN ('590', '591') ORDER BY 2`,
@@ -1028,6 +1031,23 @@ export function priorResultsOf(store, date) {
     for (const share of older || []) {
       add(share.account, share.sub, share.year, share.minor);
       add(share.account, share.sub, Number(year), -share.minor);
+    }
+  }
+  const manual = store.all(
+    `SELECT l.account, COALESCE(l.sub, '') AS sub, CAST(substr(COALESCE(o.date, v.date), 1, 4) AS INTEGER) AS year, SUM(l.debit_minor - l.credit_minor) AS minor
+     FROM ledger_vouchers v JOIN ledger_voucher_lines l ON l.voucher_id = v.id LEFT JOIN ledger_vouchers o ON o.id = v.reversal_of
+     WHERE v.date <= ? AND l.account IN ('590', '591') AND COALESCE(o.type, v.type) = 'manual' GROUP BY 1, 2, 3 ORDER BY 3, 1, 2`,
+    date,
+  );
+  for (const { account, sub, year, minor } of manual) {
+    const direction = String(account) === "590" ? 1 : -1; // payı azaltan yön: 590 borç, 591 alacak
+    let left = Number(minor) * direction;
+    for (const share of rows.filter(row => row.account === String(account) && row.year < Number(year)).sort((a, b) => a.year - b.year)) {
+      const used = Math.min(left, -share.minor * direction);
+      if (!(used > 0)) continue;
+      left -= used;
+      share.minor += used * direction;
+      if (Number(year) < tableYear) add(share.account, sub, Number(year), -used * direction);
     }
   }
   return rows.filter(row => row.minor !== 0).sort((a, b) => a.account.localeCompare(b.account) || a.year - b.year || a.sub.localeCompare(b.sub));
