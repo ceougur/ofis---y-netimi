@@ -8,7 +8,7 @@ Koşucu: `kos.mjs` · Rastgele üretici: `uretici.py` · Elle senaryolar: `senar
 ## GÜNCEL KURALLAR DİZİNİ (bakım 48'de eklendi, 22.12.2026)
 
 Her satır: konu — geçerli metnin yeri — o metni değiştiren / tamamlayan bölüm. Dizin kural KOYMAZ; metin ile dizin ayrışırsa bölüm metni geçer. Yeni bakım yalnız bu dizini ve kendi bölümünü okur, gereken satırın
-bölümüne gider; dizini aynı commit'te günceller. §0 – §62'nin metinleri aşağıda yerinde ve AYNEN durur (bakım geçmişi).
+bölümüne gider; dizini aynı commit'te günceller. §0 – §63'ün metinleri aşağıda yerinde ve AYNEN durur (bakım geçmişi).
 
 | Konu | Geçerli bölüm | Değiştiren / tamamlayan |
 |---|---|---|
@@ -33,31 +33,32 @@ bölümüne gider; dizini aynı commit'te günceller. §0 – §62'nin metinleri
 | Çok kalemli karta gelen ödemenin dağılımı | §22 Y10-1, §23 Y11-2, §24 Y12-2 | taksitlere bölünmemiş kalan §61 Y49-3 |
 | Şüpheli Alacağa alınan tutarın görünümü | §25 Y14-1 – Y14-8 | §26 Y15-1 – Y15-3; belge açığı değişmez §60 Y48-2 |
 | Şüpheli alacak sınırı (toplam borç ölçüsü) | §27 Y16-1 | §28 Y17-1 |
-| Şüpheliye aktarılmış faturaya bağlı tahsilat / evrak | §31 Y20-1 – Y20-3 | §33 Y21b-5, §42 Y30-1; TAHSİLATTA faturanın açığını aşan kısım §62 Y50-1 / Y50-2 (S-255-31 = A; §61 Y49-2'nin yalnız "tutar faturanın tutarını aşmıyor, başka normal borç yok" kolu sürer); evrakta §31 / §32 AYNEN |
+| Şüpheliye aktarılmış faturaya bağlı tahsilat / evrak | §31 Y20-1 – Y20-3 | §33 Y21b-5, §42 Y30-1; TAHSİLATTA faturanın açığını aşan kısım §62 Y50-1 / Y50-2 (S-255-31 = A; §61 Y49-2'nin yalnız "tutar faturanın tutarını aşmıyor, başka normal borç yok" kolu sürer), bu kol DÖNEM KİLİDİ yürürlükteyken yazılan tahsilatta KAPALI §63 Y51-1 – Y51-3 (S-255-33 = A); evrakta §31 / §32 AYNEN |
+| Kilitten önce yazılmış bağlı tahsilatın düzeltilmesi, silinip geri yüklenmesi | §63 Y51-3, Y51-4 | SUS alanları §63 Y51-5 |
 | Değersiz Alacak sınırı | §42 Y30-2 – Y30-4 | §45 Y33-2, §46 Y34-1 – Y34-3 |
 | Kartın 'Tahsil Edilen'i (iade tahsilat değildir) | §27 Y16-8 | §28 Y17-3, §56 Y44-1, §57 Y45-1 |
 | Karttan tahsilat sınırı, 'Fazlasını Avans Yaz' | §29 Y18-1 | §28 Y17-2; kendi kart §53 Y41-2, §54 Y42-4 |
-| Kartı Kapat 'Borçta Kalsın' | §33 Y21b-3, Y21b-6 | §32 Y21-3, §36 Y24-2; tahsilat §54 Y42-5, §55 Y43-3 |
+| Kartı Kapat 'Borçta Kalsın' | §33 Y21b-3, Y21b-6 | §32 Y21-3, §36 Y24-2; borcu yalnız Yeniden Aç ile taksitlenir §63 Y51-8; tahsilat §54 Y42-5, §55 Y43-3 |
 | Kartın içine aldığı faturanın iptali | §33 Y21b-7 | §32 Y21-4, §34 Y22-1 / Y22-2 |
 | Faturanın GÖSTERİLEN açığı ve 'Taksitte' | §35 Y23-2 – Y23-4 | — |
 | Kilitsiz iade: Mevcut Borç kartı küçülür | §36 Y24-3 | §37 Y25-3 / Y25-4, "bağlar önce" ölçüsü §51 Y39-3 (kart dışını bağlı para kapatmışsa SUS §62 Y50-7) |
 | Kilitsiz iade: taksitli faturanın kendi kartı | §36 Y24-4 | §59 Y47-1 (§54 Y42-3 kalktı); yeni yıl tarihli iade §60 Y48-1 |
 | Faturasız iade: iki Mevcut Borç kartı | §40 Y28-7 (S254 = C, SUS) | tek kartta tutar §28 Y17-5 (S162 = B); §62 Y50-7 |
-| Karttan alınan paranın geri ödenmesi | §62 Y50-3 (dilde yok, elle tablo) | §61 1.6 (c)'nin yerine |
+| Karttan alınan paranın geri ödenmesi | §62 Y50-3 (dilde yok, elle tablo) | §61 1.6 (c)'nin yerine; "ödenmiş taksit" okuması §63 Y51-7 ile doğrulandı |
 | İade iptali (küçülmenin tersi) | §36 Y24-5 | §37 Y25-2 |
 | Kesilmiş faturayı Düzenle — Mevcut Borç kartı | §36 Y24-6, §37 Y25-5 / Y25-6 | — |
 | Kesilmiş faturayı Düzenle — kendi kartı | §38 Y26-1 / Y26-2, §39 Y27-1 | iadesi olan faturada ret §39 Y27-3 |
 | Kartın içine aldığı faturaya bağlı tahsilat (önce gösterilen açık) | §40 Y28-1 – Y28-5 | kilit sınırı §44 Y32-4 |
 | Ödeme Hatırlatma: kime, hangi tutar, hangi vade | §43 Y31-1 – Y31-12 | söz süren §44 Y32-1; Tedarikçi / Diğer'in karşılığı yazılmamış ödemesi §61 Y49-4 |
-| Karta girmemiş açık borç, ikinci kart | §44 Y32-3 | §45 Y33-1, SUS §46 Y34-5; kart geri yükleme §62 Y50-6 (f) |
-| Kilit sınırında bağ, kilit zinciri | §44 Y32-4, §46 Y34-6 | §47 Y35-12, §58 Y46-1 |
+| Karta girmemiş açık borç, ikinci kart | §44 Y32-3 | §45 Y33-1, SUS §46 Y34-5; kart geri yükleme §63 Y51-6 (§62 Y50-6 (f)'nin SUS'u kalktı) |
+| Kilit sınırında bağ, kilit zinciri (faturanın AÇIĞI; şüpheli payının kilidi §63 Y51-1) | §44 Y32-4, §46 Y34-6 | §47 Y35-12, §58 Y46-1 |
 | Mahsup Et | §45 Y33-5, §46 Y34-4 | alış yönü §48 Y36-2, §49 Y37-1 |
 | Gider Ödemesi ve karşılığı | §47 Y35-1 – Y35-7 | §61 Y49-5 (cari değişimi), Y49-6 (Müşteri, şüpheli pay), Y49-7 (sonradan işaretleme); sınırlar §47 Y35-9'un kalanı |
 | POS iadesi | §47 Y35-10 | §50 Y38-1, §51 Y39-1 / Y39-2, §53 Y41-7 |
 | Kilit VARKEN yazılan iade: Mevcut Borç kartı küçülmez | §47 Y35-13 (a) | §54 Y42-2, §55 Y43-1 / Y43-2, §56 Y44-2; yerleşim §60 Y48-5 |
 | Kilit VARKEN yazılan iade: taksitli faturanın kendi kartı | §52 Y40-2 | §53 Y41-1, artanı §54 Y42-1 |
 | Kilit kalkınca kart BİR KEZ küçülür, yeniden konunca geri büyür | §52 Y40-3, Y40-4 | §55 Y43-4, §59 Y47-3, §60 Y48-6 (aynı caride birden çok kilitli iade) |
-| SUS / BİLİNEN SINIR kayıtları | §25 Y14-11 – Y14-14, §26 Y15-10 – Y15-16 | §28 Y17-5 / Y17-6, §29 Y18-4, §40 Y28-7, §41 Y29-6, §45 Y33-3 / Y33-4, §60 Y48-8; §26 Y15-13'ün S143 (a)'sı §61 Y49-1 ile KALKTI |
+| SUS / BİLİNEN SINIR kayıtları | §25 Y14-11 – Y14-14, §26 Y15-10 – Y15-16 | §28 Y17-5 / Y17-6, §29 Y18-4, §40 Y28-7, §41 Y29-6, §45 Y33-3 / Y33-4, §60 Y48-8, §62 Y50-2 (ii) / Y50-7, §63 Y51-5; §26 Y15-13'ün S143 (a)'sı §61 Y49-1 ile KALKTI |
 
 ## 0. Temiz oda
 
