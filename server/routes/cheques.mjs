@@ -763,7 +763,9 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
       }
       const history = eventsOf(cheque.id);
       const receiveEffects = effectsOf(history.find(event => event.kind === "receive"));
-      const endorseEffects = effectsOf(history.filter(event => event.kind === "endorse").at(-1));
+      // 2.5.5: geçen yıl ciro edilmiş evrakın ciro olayı arşivdedir; yeni yıldaki tek olayı devir satırıdır. Ciro edilen carinin alacağı yine geri gelir (ciro her zaman cariye yazılır).
+      const endorsedOn = history.filter(event => event.kind === "endorse").at(-1);
+      const endorseEffects = endorsedOn || cheque.status !== "endorsed" || !history.some(event => event.kind === "devir") ? effectsOf(endorsedOn) : [{ op: "insert", table: "account_entries" }];
       const planned = plannedEffects({ ...cheque }, action, { date, note: noteFor(cheque, action, note), endorseAccountId, receiveEffects, endorseEffects });
       const effects = applyEffects(user, cheque, planned);
       const eventRow = writeEvent(user, cheque, { kind: action, date, amount: cheque.amount, accountId: endorseAccountId || (action === "bounce" ? cheque.accountId : ""), fromStatus: cheque.status, toStatus: rule.to, note, effects, method: rule.cash ? method : "cash", finRef });
