@@ -8,7 +8,7 @@
 // 15.12.2026 → 22.01.2027) yıl sınırını iki dönem kilidinin (%35'te gün − 7 = 18.12, %70'te gün − 3 ≈ 05.01) arasına koyar: Aralık sonu tarihleri
 // kilitlenmeden Ocak'ın ilk günleri denenir. Ders 20: yeşil yalnız ön koşul GERÇEKTEN oluştuğunda sayılır — motorun yıl dönümü sayaçları
 // (report.yilDonumu) ve iki yılın serileri denetlenir. Kronoloji denemesi seyrek (işlemlerin ~%0,2'si); tohumlar bu çizelgede ön koşulu
-// taşıyanlardan seçildi (2.4.8 MZ araması: 40 tohumda Kabul 1, Ret 4). Motorun rastgele sırası değişip ön koşul kaybolursa test kırmızıdır:
+// taşıyanlardan seçildi (2.4.8 MZ araması: 40 tohumda Kabul 1, Ret 4; 2.5.5'te yeni kart sınırı sırayı değiştirdi, 40–92 arası 52 tohumda Kabul 1: 88). Motorun rastgele sırası değişip ön koşul kaybolursa test kırmızıdır:
 // aynı çizelgede tohumu yeniden seçin.
 //   Kabul: son kâğıt belge yeni yılda, denenen tarih geçen yılda ve geçen yılın serisinde ondan geç belge YOK → program kesebilir, motor denemez;
 //          eski motor burada ret bekliyordu (asıl hata; kırmızı kanıt docs/kanit/2026-10-30/248-mz-*).
@@ -45,8 +45,8 @@ async function yilDonumuKosusu(seed) {
 }
 
 describe("mutabakat motoru yıl dönümü (2.4.8 MZ; sahte saat 22.01.2027, çizelge 15.12.2026 → 22.01.2027)", () => {
-  it("tohum 39: geçen yıl tarihli, geçen yılın serisinde daha geç belgesi olmayan kronoloji denemesi ret beklemez; her işlem ve iki yılın numara sırası tutarlı", async () => {
-    const report = await yilDonumuKosusu(39);
+  it("tohum 88: geçen yıl tarihli, geçen yılın serisinde daha geç belgesi olmayan kronoloji denemesi ret beklemez; her işlem ve iki yılın numara sırası tutarlı", async () => {
+    const report = await yilDonumuKosusu(88);
     assert.ok(report.yilDonumu?.kronolojiOncekiYilKabul >= 1, `ön koşul oluşmadı (Kabul): ${JSON.stringify(report.yilDonumu)} — tohumu yeniden seçin`);
   });
   it("tohum 29: geçen yılın serisinde daha geç belge varken geçen yıl tarihli belge yine 400 chronology ile reddedilir; her işlem tutarlı", async () => {
