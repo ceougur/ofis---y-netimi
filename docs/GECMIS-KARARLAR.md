@@ -4390,3 +4390,8 @@ Aşağıdaki metin CLAUDE.md'nin 12.12.2026 temizliğinden önceki hâlinden AYN
 
 ### GECMIS-KARARLAR'dan (master sürümünün başlığı)
 ## Arşiv 05.11.2026 (2) (CLAUDE.md Açık iş — DURUM 17, DURUM 18 + "2.4.9 YAYIMLANDI" yerine geçti; AYNEN)
+
+## Arşiv 24.12.2026 (2) — CLAUDE.md "Açık iş" DURUM 60 (2.5.4 yayımlanınca kaldırıldı, AYNEN)
+
+- DURUM 60 — 2.5.4 ANA DALDA (24.12.2026 01:22 UTC; birleşim 71977e9ca, ceougur/ofis---y-netimi#46; son kod t254-son = ace3aad17). Ana dalın CI'si yeşil; imzalı paket, kurulum ve arşiv 24.12'de kullanıcıya verildi. KALAN:
+  YAYINI KULLANICI AÇAR (v2.5.4) → canlı denetim → site kılavuzu PR'ı. Yayındaki sürüm 2.5.3 (v2.5.3 = b582e780a). Birleştirme onayı yalnız 2.5.4 içindi, sonrakine GEÇMEZ. Teslim notu docs/devir/2.5.4-DEVAM/TESLIM-NOTU.md.
