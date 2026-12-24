@@ -26,10 +26,10 @@ Ağaç 84b0e6e35; önceki kod t255-birlesim-6; yayın v2.5.4. Betikler ve ham ç
 
 ## Hükümler
 - K1 ÇÜRÜTÜLDÜ, dar: O-1, O-2. Ayrıca farktan önce de olan üç sınıf (aşağıda S-1, S-2, S-3). Bunların dışında eşitlik, taksit satırları, dört yer ve yeni kart sınırı tuttu.
-- K2 AYAKTA: eski ↔ c4a177cd7, 491 rastgele cari, her adımda bakiye, Gecikmiş, taksit satırları, tahsilat sınırı ve önerisi aynı; sonda mizan aynı. Tek ayrılan cari D-1. İki Mevcut Borç kartı + iadeli carilerde (K4'ün bilerek değiştirdiği yer) yalnız bakiye karşılaştırıldı.
+- K2 AYAKTA: eski ↔ c4a177cd7 351 rastgele cari, eski ↔ birleşik ağaç 140 cari daha; her adımda bakiye, Gecikmiş, taksit satırları, tahsilat sınırı ve önerisi aynı; sonda mizan aynı. Tek ayrılan cari D-1. İki Mevcut Borç kartı + iadeli carilerde (K4'ün bilerek değiştirdiği yer) yalnız bakiye karşılaştırıldı.
 - K3: sınır her koşuda bakiye − kartların Kalan'ı. İki yönde istisna: O-2 (fazla açar), D-1 (geri yüklemeyi reddeder).
 - K4 AYAKTA: iki Mevcut Borç kartında iadeden fazla kesinti çıkmadı; tek kartta eskiyle aynı (fazla kesinti yalnız bilinen sınıfta).
-- K5: 2.5.5 devrinde 300 rastgele cari; tahsilatın bağlanamadığı cariler dışında yalnız D-2 ailesi (kartın kendi kalanı, 3 cari) ve bir caride kapanış adı (i103 H31) ayrıldı. 2.5.4 ile devredilmiş 90 caride Devri Yenile sonrası bakiye, Kalan ve taksitler ikizle aynı (tahsilatın bağlanamadığı cariler dışında); kapanış adı S-4'te ayrılıyor.
+- K5: 2.5.5 devrinde 300 rastgele cari; tahsilatın bağlanamadığı cariler dışında yalnız D-2 ailesi (kartın kendi kalanı, 3 cari) ve bir caride kapanış adı (i103 H31) ayrıldı. 2.5.4 ile devredilmiş 90 caride Devri Yenile sonrası bakiye, Kalan ve taksitler ikizle aynı (tahsilatın bağlanamadığı cariler dışında); kapanış adı 4 caride ayrılıyor (S-4 ve DOĞRULANMADI 2).
 - K6 AYAKTA: iki devir seçeneğinde satış, alış ve Borç Yaz ile; özet satırı aday değil, istekle 409, açık kalem 200.
 - T1: L20 rastgele testi göstergelerin toplamını yazılan Alacak Yaz / alışla karşılaştırmıyor, O-2 ile yeşil kalır. Ekstre ve makbuz hiçbir yeni testte yok. Mutabakat motoru yeni kart sınırını ve iki kartlı kesinti ölçüsünü programın kendi Kalan'ından okuyor (motor.mjs:211, 782): Kalan'ı yanlış ama tutarlı kod oradan geçer.
 - Hız: 100 kartlı caride kart, liste, sınır, yazım eskiyle aynı düzeyde (en çok ~0,38 sn); bulgu yok.
@@ -49,7 +49,8 @@ Yok.
 - S-6 Ocak'ta "Kapatılacak Fatura" listesi devirli dosyada, borcu karta girmiş ya da kapanmış geçen yıl faturasını göstermiyor, ikiz gösteriyor.
 
 ## DOĞRULANMADI
-i103 H31'in kök nedeni (kart 500: ikiz Tahsil 450 + İade 50, devirli Tahsil 500; Kalan ve bakiye aynı).
+1. i103 H31'in kök nedeni (kart 500: ikiz Tahsil 450 + İade 50, devirli Tahsil 500; Kalan ve bakiye aynı).
+2. 2.5.4 ile devredilmiş dosyada, Devri Yenile'den sonra da "Tahsil Edilen" ile Alacak Yaz / alış payı üç caride ikizden ayrı (e201 H3, H34; e202 H21; ör. H21: ikiz Tahsil 550 + Alacak Yaz 50, yenilenen 350 + 250). Kalan ve bakiye aynı. En küçük örnek bulunamadı: benzer sabit hücreler (M5-M7) Devri Yenile'den sonra ikizle aynı çıktı.
 
 ## DENENMEYEN
 Ekran; mobil özet; Excel; Taksit Vadeleri / Geciken Taksitler raporları; L16'nın para alınan yarısı, L18, L24, L25, L30 (paketin testlerine bırakıldı); 2.5.4 dosyasında eski mahsup kayıtlarının Devri Yenile'si; kısmi şüphelili ikiz; ikinci yıl devri; TZ=UTC / İstanbul ayrımı; c4a177cd7 ↔ 84b0e6e35 dışındaki paketlerin etkisi.
