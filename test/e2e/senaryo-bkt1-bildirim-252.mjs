@@ -5,7 +5,7 @@
 //   B (DÜŞÜK 3) Telefonda (390 × 844, 360 × 640) bildirim görünürken iletinin söylediği düğmeler (Şüpheli Alacak → Değersiz satırının ×'ı, kaydın ×'ı) ve reddedilen
 //     satırın ×'ı kullanıcı onları ekranın altına kaydırdığında (scrollIntoView end) bildirimin ALTINDA kalmaz.
 //   C (DÜŞÜK 4) Kart açıkken uzun bildirimin Kopyala / ×'ına Tab ile ulaşılır (pencerenin son öğesinden sonra), Enter ile kapanır, odak pencereye döner.
-//   D (DÜŞÜK 5) Raporlar → KDV Özeti (Şubat–Mart; Ocak alışı mahsuptan sonra İptal Et → "Önceki Dönem İndirilecek KDV Azalışı (Ocak 2026)" kartı) 360 × 640 ve 390 × 844'te
+//   D (DÜŞÜK 5) Raporlar → KDV Özeti (Şubat–Mart; Ocak alışı mahsuptan sonra Düzenle ile KDV'siz → "Önceki Dönem İndirilecek KDV Azalışı (Ocak 2026)" kartı) 360 × 640 ve 390 × 844'te
 //     her kart satırın içinde, adı kesilmeden.
 //   E (DÜŞÜK 6) KDV Mahsup Fişi → Mahsup Edilen Aylar telefonda (390, 360) yana kaymaz; Geri Al ekranda.
 //   F (DERS 57) 2.5.1'in yeni denetimleri: KDV Özeti parametre satırı, KDV Mahsup Fişi'nin ay seçicisi, Değersiz Alacak Yaz penceresi — satırdaki kutu / seçiciler aynı
@@ -17,6 +17,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
+import { kdvKaldir } from "../fixtures/kdv-azalt-255.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -43,7 +44,7 @@ const must = async (label, promise) => {
 const ACC = "/api/workspace/accounts";
 const INV = "/api/workspace/invoices";
 await must("kurulum geç", api.post("/api/workspace/bank/setup/dismiss", {}));
-// KDV (senaryo-kdv-mahsup-sonrasi-251 ile aynı örnek): Ocak satış KDV 1.000 + alış KDV 500 → Ocak mahsubu; Ocak alışı İptal Et (mahsuptan sonra İ azalır); Şubat satış KDV 200
+// KDV (senaryo-kdv-mahsup-sonrasi-251 ile aynı örnek): Ocak satış KDV 1.000 + alış KDV 500 → Ocak mahsubu; Ocak alışı Düzenle ile KDV'siz (mahsuptan sonra İ azalır); Şubat satış KDV 200
 // → Şubat mahsubu; Mart satış KDV 400 → Mart mahsubu (en yeni → Geri Al). Şubat–Mart aralığında "Önceki Dönem İndirilecek KDV Azalışı (Ocak 2026)" kartı.
 const T = (await must("tedarikçi", api.post(ACC, { name: "Toptancı Kırtasiye", type: "supplier", registeredOn: "2026-01-01" }))).id;
 const M = (await must("müşteri", api.post(ACC, { name: "Ayşe Kaya", type: "customer", registeredOn: "2026-01-01" }))).id;
@@ -51,7 +52,7 @@ const sale = (date, net) => must(`satış ${date}`, api.post(INV, { scenario: "s
 await sale("2026-01-05", 5000);
 const janBuy = (await must("Ocak alış", api.post(INV, { kind: "purchase", scenario: "expense_purchase", accountId: T, issueDate: "2026-01-10", number: "TK-1", lines: [{ name: "Kırtasiye", qty: 1, unitPrice: 2500, vatRate: 20, expenseCode: "office" }], payment: { rest: "open" } }))).id;
 await must("Ocak mahsubu", api.post("/api/workspace/tax/vat-offset", { month: "2026-01" }));
-await must("Ocak alışı İptal Et", api.post(`${INV}/${janBuy}/cancel`, { reason: "Hatalı fatura", force: true }));
+await must("Ocak alışı Düzenle (KDV'siz)", kdvKaldir(api, janBuy)); // S-MMI-1 = A (2.5.5): iptal mahsup edilmiş ayı değiştirmez; azalış Düzenle ile doğar
 await sale("2026-02-10", 1000);
 await must("Şubat mahsubu", api.post("/api/workspace/tax/vat-offset", { month: "2026-02" }));
 await sale("2026-03-10", 2000);
