@@ -40,3 +40,4 @@ Görev metinleri HAZIR (24.12.2026; aday etiketi `t255-aday` konunca başlar): `
 ## 7. Teslim (her adım kullanıcı onayıyla)
 19. PR → "birleştir" → CI → imzalı paket (anahtar yalnız paket anında) → Windows kurulumu → dosyalar tek tek + arşiv zip'i.
 20. Kullanıcı yayımlar → bayt bayt ve güncelleyici denetimi → site kılavuzu PR'ı.
+21. Yayın ve site bitince HEMEN: 2.5.6 listesinin en üstündeki "İLK İŞ — WHATSAPP YENİLEME DENEMESİ" kullanıcıya hatırlatılır (kapıcıya yükleme o gün ayrıca onayla).
