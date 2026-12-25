@@ -1,0 +1,6 @@
+■ 0 kurulum
+  ✗ beklenmeyen hata: Error: /api/workspace/tax/vat-offset: 409 Aralık 2026 henüz bitmedi; mahsup ay sonundan (31.12.2026) sonra yapılır.
+    at gonder (file:///root/destek-ortam/ana-yedek/yedek-ana/255-ara1/ariza/ariza-255.mjs:35:115)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///root/destek-ortam/ana-yedek/yedek-ana/255-ara1/ariza/ariza-255.mjs:68:3
+ariza-255: 0 geçti, 1 kaldı

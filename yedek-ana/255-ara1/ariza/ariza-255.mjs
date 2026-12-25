@@ -23,7 +23,7 @@ const saat = { gun };
 const ac = async () => {
   const app = createApp({ dataDir: `${A}/data`, backupDir: `${B}/backups`, logLevel: "silent", scheduleBackups: false, env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false, machineId: "0123456789abcdef0123456789abcdef" }, startLicenseTimers: false, integrityScan: false, analysisWorker: false, now: { time: `${saat.gun}T12:00:00+03:00`, fixed: true } });
   app.onRestartRequest(async () => { await app.close(); await uyu(800); await ac(); });
-  ({ port: kapi } = await app.listen(kapi, "127.0.0.1"));
+  ({ port: kapi } = await app.listen(0, "127.0.0.1"));
   const client = createClient(`http://127.0.0.1:${kapi}`);
   const g = await client.login("admin", PASS);
   if (g.status !== 200) throw new Error(`giriş ${g.status}`);
@@ -36,7 +36,11 @@ const gonder = async (url, b, yol = "post") => { const r = await P.client[yol](u
 const oku = async url => { const r = await P.client.get(url); if (r.status !== 200) throw new Error(`oku ${url}: ${r.status} ${ileti(r)}`); return govde(r); };
 const bekle = async (url, sn = 240) => { const son = Date.now() + sn * 1000; while (Date.now() < son) { const r = await P.client.get(url).catch(() => null); const x = r && govde(r); if (x?.state && x.state !== "running") return x; await uyu(150); } throw new Error(`bitmedi ${url}`); };
 const bosKB = d => { const s = statfsSync(d); return Math.floor((s.bavail * s.bsize) / 1024); };
-const doldur = (d, birakKB) => { rmSync(`${d}/dolgu`, { force: true }); const n = bosKB(d) - birakKB; if (n > 0) execFileSync("fallocate", ["-l", `${n}K`, `${d}/dolgu`]); return bosKB(d); };
+const doldur = (d, birakKB) => { // yer o sırada başka işçe de kullanılabilir: ölçüp yeniden dene (dosya her turda büyür)
+  rmSync(`${d}/dolgu`, { force: true });
+  for (let i = 0; i < 40; i++) { const n = bosKB(d) - birakKB; if (n <= 0) break; const eski = existsSync(`${d}/dolgu`) ? Math.ceil(statSync(`${d}/dolgu`).size / 1024) : 0; try { execFileSync("fallocate", ["-o", `${eski}K`, "-l", `${Math.max(1, i > 5 ? Math.floor(n * 0.8) : n)}K`, `${d}/dolgu`], { stdio: "ignore" }); } catch { /* ölçümle yazım arasında yer azaldı */ } }
+  return bosKB(d);
+};
 const bosalt = d => rmSync(`${d}/dolgu`, { force: true });
 const sha = v => createHash("sha256").update(JSON.stringify(v)).digest("hex").slice(0, 12);
 const IZ = /^(audit|session|login|devir_|settings|meta|app_|notification|report_|freeze|jobs?$)/;
@@ -65,15 +69,17 @@ try {
   for (let i = 0; i < 40; i++) cariler.push((await gonder(`${W}accounts`, { name: `Arıza Müşteri ${String(i + 1).padStart(2, "0")}`, type: "customer", registeredOn: "2026-10-01" })).id);
   for (let i = 0; i < 160; i++) await gonder(`${W}invoices`, { kind: "sale", accountId: cariler[i % 40], issueDate: "2026-12-05", lines: [{ name: "Hizmet", qty: 1, unitPrice: 1000 + i, discountRate: 0, vatRate: 20 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true });
   for (let i = 0; i < 80; i++) { const r = await tahsilat(cariler[i % 40], 300 + i, "kurulum"); if (r.status > 299) throw new Error(ileti(r)); }
-  await gonder(`${W}tax/vat-offset`, { month: "2026-12" });
   await yenidenAc("2027-01-10");
+  await gonder(`${W}tax/vat-offset`, { month: "2026-12" });
   const S0 = ozet(), B0 = await bakiyeler();
   const vt = P.app.store.get("SELECT file FROM pragma_database_list WHERE name = 'main'").file;
   console.log(`  veri dosyası ${Math.round(statSync(vt).size / 1024)} KB · mutabakat ${await mutabakat()}`);
 
+  let r;
+  if (!process.env.MS) {
   console.log("■ 1 yedek diski dolu");
   console.log("  boş:", doldur(B, 60), "KB");
-  let r = await P.client.post("/api/admin/backups", { scope: "all" });
+  r = await P.client.post("/api/admin/backups", { scope: "all" });
   ok(r.status !== 200 || JSON.stringify(govde(r)).includes("diskte") , "elle yedek: başarı denmiyor", `${r.status} ${ileti(r)}`);
   ok(temizIleti(ileti(r)) && /disk/i.test(ileti(r)), "elle yedek iletisi Türkçe ve nedeni diyor");
   let d = await devirDene();
@@ -96,17 +102,36 @@ try {
   ok((await mutabakat()) === "yeşil", "mutabakat", await mutabakat());
 
   console.log("■ 5 veri dosyası başka süreçte kilitli");
-  const kilitle = sn => new Promise(res => { const c = spawn(process.execPath, ["--no-warnings", "-e", `const{DatabaseSync}=require("node:sqlite");const d=new DatabaseSync(${JSON.stringify(vt)});d.exec("PRAGMA busy_timeout=5000;BEGIN IMMEDIATE");console.log("kilit");setTimeout(()=>{d.exec("ROLLBACK");d.close()},${sn * 1000})`]); c.stdout.once("data", () => res(new Promise(z => c.on("exit", z)))); c.stderr.on("data", x => console.log("  kilit süreci:", String(x).slice(0, 200))); });
+  const kilitle = sn => new Promise(res => { const c = spawn(process.execPath, ["--no-warnings", "-e", `const{DatabaseSync}=require("node:sqlite");const d=new DatabaseSync(${JSON.stringify(vt)});d.exec("PRAGMA busy_timeout=5000;BEGIN IMMEDIATE");console.log("kilit");setTimeout(()=>{d.exec("ROLLBACK");d.close()},${sn * 1000})`]); const son = new Promise(z => c.on("exit", z)); c.stdout.once("data", () => res({ son })); /* nesne döner: söz (promise) dönseydi await kilidin SONUNU beklerdi */ c.stderr.on("data", x => console.log("  kilit süreci:", String(x).slice(0, 200))); });
   for (const sn of [3, 40]) {
-    const bitti = await kilitle(sn), ad = `kilit${sn}`, t0 = Date.now();
+    const { son: bitti } = await kilitle(sn), ad = `kilit${sn}`, t0 = Date.now();
     const x = await tahsilat(cariler[1], 25, ad);
     const sure = ((Date.now() - t0) / 1000).toFixed(1);
     ok(say(ad) === (x.status < 300 ? 1 : 0), `${sn} sn kilit: yanıt ${x.status}, ${sure} sn, satır ${say(ad)}`, x.status < 300 ? "" : ileti(x));
     if (x.status >= 300) ok(temizIleti(ileti(x)), "ileti Türkçe, iç kod yok", ileti(x));
+    ok(Number(sure) > 0.5 || x.status >= 300, "deneme dişli: kilit yanıtı bekletti ya da reddettirdi");
     await bitti;
     const y = await tahsilat(cariler[1], 25, `${ad}-sonra`); ok(y.status < 300 && say(`${ad}-sonra`) === 1, "kilit kalkınca kayıt yazıldı");
   }
 
+  }
+  console.log("■ 3a devir işi ÇALIŞIRKEN disk dolar");
+  const S3 = ozet(), B3 = await bakiyeler();
+  let erken = false;
+  for (const ms of (process.env.MS || "0,40,100,200,400,800,1600").split(",").map(Number)) {
+    const pr = govde(await P.client.post("/api/admin/devir/preview", { company: CO, cutoff: "2026-12-31", option: "borc-alacak" }));
+    await bekle(`/api/admin/devir/preview/${pr.id}`);
+    const st = await P.client.post("/api/admin/devir/uygula", { company: CO, cutoff: "2026-12-31", option: "borc-alacak", previewId: pr.id });
+    if (st.status !== 200) { ok(false, `${ms} ms: devir başlamadı`, ileti(st)); break; }
+    await uyu(ms); doldur(A, 8);
+    const is = await bekle(`/api/admin/devir/uygula/${govde(st).id}`).catch(e => ({ state: "istisna", error: e.message }));
+    await uyu(1500); bosalt(A); await uyu(1500);
+    if (is.state === "done") { erken = true; console.log(`  ${ms} ms: disk dolmadan bitti, devir geçti`); const g = await bakiyeler(); ok(JSON.stringify(g) === JSON.stringify(B3), "bakiyeler aynı"); ok((await mutabakat()) === "yeşil", "mutabakat"); break; }
+    const m = JSON.stringify(is.nedenler || is.error || is), f = fark(S3, ozet());
+    ok(f.length === 0 && temizIleti(m) && /disk|yer/i.test(m), `iş başladıktan ${ms} ms sonra doldu → durdu (${is.phase || is.state}); veri değişmedi, neden yazıyor`, `${f.join(",")} ${m.slice(0, 420)}`);
+    ok((await P.client.get(`${W}accounts/${cariler[0]}`)).status === 200, "  program çalışıyor");
+  }
+  if (erken) throw new Error("SONRAKİ BÖLÜMLER ATLANDI: devir 3a'da geçti (3 ve 4 önceki koşuda denendi)");
   console.log("■ 3 disk devrin ortasında dolar");
   const S1 = ozet(), B1 = await bakiyeler(), vtKB = Math.round(statSync(vt).size / 1024);
   let devredildi = false;

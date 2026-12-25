@@ -1,0 +1,46 @@
+■ 0 kurulum
+  veri dosyası 2256 KB · mutabakat yeşil
+■ 1 yedek diski dolu
+  boş: 60 KB
+  ✓ elle yedek: başarı denmiyor — 500 Yedek alınamadı: 001 · Şirket 1: database or disk is full
+  ✗ elle yedek iletisi Türkçe ve nedeni diyor
+  ✓ devir durdu, neden disk (kip) — [{"kod":"yedek-alinamadi","seviye":"durdurur","baslik":"Devir Öncesi Yedek Alınamadı","neOldu":"Devirden önce alınması zorunlu “Devir Öncesi” yedeği alınamadı (diskte yer kalmadı).","neden":"Devri Geri Al şirketi bu yedeğe döndürür; o olmadan devir yapılmaz.","neYapmali":["Yedeklerin bulunduğu diskte yer açın.","Yıl Sonu Devri'nden devri yeniden başlatın."],"nereye":{"ekran":"Yönetim › Yedekler › Devir Yedekleri","hedef":"admin:backups:devir"},"git":{"ekran":"Yönetim › Yedekler › Devir Yedekleri","hedef":"admin:backups:devir"},"metin":"Devirden önce alınması zorunlu “Devir Öncesi” yedeği alınamadı (diskte yer kalmadı). Devri Geri Al şirketi bu yedeğe döndürür; o olmadan devir yapılmaz. Yapılacaklar: (1) Yedeklerin bulunduğu diskte yer açın. (2) Yıl Sonu Devri'nden devri yeniden başlatın. Gidilecek yer: Yönetim › Yedekler › Devir Yedekleri. Verileriniz değişmedi.","guvence":"Verileriniz değişmedi."}]
+  ✓ veri değişmedi
+  ✓ yer açılınca elle yedek alındı
+■ 2 veri diski dolu: tahsilat yağmuru
+  boş: 40 KB
+  0 tahsilat geçti, sonra: 500 Sunucu işlemi tamamlayamadı.
+  ✓ disk dolunca kayıt reddedildi (deneme dişli)
+  ✓ ret iletisi Türkçe, iç kod yok — Sunucu işlemi tamamlayamadı.
+  ✓ yazılan satır = başarılı yanıt (0 / 0)
+  ✓ dolu diskte okuma sürüyor
+  ✓ yer açılınca aynı tahsilat bir kez yazıldı
+  ✓ mutabakat — yeşil
+■ 5 veri dosyası başka süreçte kilitli
+  ✓ 3 sn kilit: yanıt 200, 3.0 sn, satır 1
+  ✓ deneme dişli: kilit yanıtı bekletti ya da reddettirdi
+  ✓ kilit kalkınca kayıt yazıldı
+  ✓ 40 sn kilit: yanıt 500, 10.2 sn, satır 0 — Sunucu işlemi tamamlayamadı.
+  ✓ ileti Türkçe, iç kod yok — Sunucu işlemi tamamlayamadı.
+  ✓ deneme dişli: kilit yanıtı bekletti ya da reddettirdi
+  ✓ kilit kalkınca kayıt yazıldı
+■ 3a devir işi ÇALIŞIRKEN disk dolar
+  ✓ iş başladıktan 0 ms sonra doldu → durdu (stopped); veri değişmedi, neden yazıyor —  [{"kod":"disk-dolu","seviye":"durdurur","baslik":"Diskte Yer Yok","neOldu":"Devir için diskte en az 13,65 MB boş yer gerekiyor, 0,01 MB var.","neden":"Devir önce şirket dosyasının iki kopyasını hazırlar; yer yetmezse kopyalar tamamlanamaz, devir durdu.","neYapmali":["Programın kurulu olduğu diskte yer açın (gereksiz dosyaları silin ya da başka diske taşıyın).","Yer açtıktan sonra devri yeniden başlatın."],"nereye":{"
+  ✓   program çalışıyor
+  ✓ iş başladıktan 40 ms sonra doldu → durdu (stopped); veri değişmedi, neden yazıyor —  [{"kod":"disk-dolu","seviye":"durdurur","baslik":"Diskte Yer Yok","neOldu":"Devir kopyaları hazırlanırken disk doldu.","neden":"Devir önce şirket dosyasının iki kopyasını hazırlar; yer yetmezse kopyalar tamamlanamaz, devir durdu.","neYapmali":["Programın kurulu olduğu diskte yer açın (gereksiz dosyaları silin ya da başka diske taşıyın).","Yer açtıktan sonra devri yeniden başlatın."],"nereye":{"ekran":"Yönetim › Yıl S
+  ✓   program çalışıyor
+  ✓ iş başladıktan 100 ms sonra doldu → durdu (stopped); veri değişmedi, neden yazıyor —  [{"kod":"disk-dolu","seviye":"durdurur","baslik":"Diskte Yer Yok","neOldu":"Devir kopyaları hazırlanırken disk doldu.","neden":"Devir önce şirket dosyasının iki kopyasını hazırlar; yer yetmezse kopyalar tamamlanamaz, devir durdu.","neYapmali":["Programın kurulu olduğu diskte yer açın (gereksiz dosyaları silin ya da başka diske taşıyın).","Yer açtıktan sonra devri yeniden başlatın."],"nereye":{"ekran":"Yönetim › Yıl S
+  ✓   program çalışıyor
+  ✓ iş başladıktan 200 ms sonra doldu → durdu (stopped); veri değişmedi, neden yazıyor —  [{"kod":"disk-dolu","seviye":"durdurur","baslik":"Diskte Yer Yok","neOldu":"Devir kopyaları hazırlanırken disk doldu.","neden":"Devir önce şirket dosyasının iki kopyasını hazırlar; yer yetmezse kopyalar tamamlanamaz, devir durdu.","neYapmali":["Programın kurulu olduğu diskte yer açın (gereksiz dosyaları silin ya da başka diske taşıyın).","Yer açtıktan sonra devri yeniden başlatın."],"nereye":{"ekran":"Yönetim › Yıl S
+  ✓   program çalışıyor
+fallocate: fallocate failed: No space left on device
+  ✗ beklenmeyen hata: Error: Command failed: fallocate -l 155988K /root/destek-ortam/ariza-255-9551/veri/dolgu
+fallocate: fallocate failed: No space left on device
+
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at execFileSync (node:child_process:952:15)
+    at doldur (file:///root/destek-ortam/ana-yedek/yedek-ana/255-ara1/ariza/ariza-255.mjs:39:114)
+    at file:///root/destek-ortam/ana-yedek/yedek-ana/255-ara1/ariza/ariza-255.mjs:119:20
+ariza-255: 25 geçti, 2 kaldı
