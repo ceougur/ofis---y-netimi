@@ -127,6 +127,11 @@ try {
     await o.doldur("amount", "2.000");
     await okundu();
     esit(await kutu(), { isaret: false, kapali: true, yazi: FATURASIZ }, "2.000: işaret kalkar, kutu kapanır");
+    // Tutar yüzünden kalkan işaret, tarih oynatılınca da geri gelmez (S-255-40 = A yalnız yanlış tarih içindir).
+    await o.tarih("date", "2026-10-09");
+    await tarihtenCik();
+    await o.tarih("date", "2026-11-05");
+    await tarihtenCik();
     await o.doldur("amount", "5.000");
     await okundu();
     esit(await kutu(), { isaret: false, kapali: false, yazi: `KDV payı: 500,00 TL · ${NOT}` }, "yeniden 5.000: açık ama işaretsiz");
@@ -169,7 +174,7 @@ try {
     esit([(await kutu()).isaret, (await kutu()).kapali], [false, true], "şüpheli kaydından önceki tarih: kapalı");
     await o.tarih("date", "2026-11-05");
     await okundu();
-    await page.click(KUTU);
+    esit(await kutu(), { isaret: true, kapali: false, yazi: `KDV payı: 500,00 TL · ${NOT}` }, "tarih düzelince işaret geri gelir (S-255-40 = A)");
     await onaya();
     await onayla();
     esit(pay(karisik), [[5000, 50000]], "veri tabanı");
@@ -253,6 +258,30 @@ try {
     esit(await kutu(), { isaret: true, kapali: false, yazi: "Bu tarihle değersiz yazılabilecek tutar yok." }, "imleç tarihteyken neden yazılı, işaret durur");
     await tarihtenCik();
     esit(await kutu(), { isaret: false, kapali: true, yazi: "Bu tarihle değersiz yazılabilecek tutar yok." }, "payı olmayan günde işaret kalkar");
+    await o.kapat();
+  });
+
+  await adim("18c Yanlış tarih düzeltilince işaret geri gelir (S-255-40 = A); kullanıcının kaldırdığı ve tutar yüzünden kalkan gelmez", async () => {
+    // Yanlış kod: işareti hiç geri koymayan (1.) · kullanıcının kaldırdığını da geri koyan (2.) · tutar yüzünden kalkanı da geri koyan (17c).
+    const tarih = async tuslar => {
+      await page.focus(`${UST} [name="date"]`);
+      await page.keyboard.type(tuslar, { delay: 60 });
+      await tarihtenCik();
+    };
+    const YOK = "Bu tarihle değersiz yazılabilecek tutar yok.";
+    const PAY = "KDV payı: 500,00 TL";
+    await ac(karisik);
+    await tarih("10202026");
+    await page.click(KUTU);
+    await tarih("09012026");
+    esit(await kutu(), { isaret: false, kapali: true, yazi: YOK }, "1. yanlış gün: işaret kalkar, kutu kapanır");
+    await tarih("10202026");
+    esit(await kutu(), { isaret: true, kapali: false, yazi: PAY }, "1. tarih düzelince işaret geri gelir");
+    await shot("18c-geri-geldi");
+    await page.click(KUTU);
+    await tarih("09012026");
+    await tarih("10202026");
+    esit(await kutu(), { isaret: false, kapali: false, yazi: PAY }, "2. kullanıcının kaldırdığı işaret geri gelmez");
     await o.kapat();
   });
 
