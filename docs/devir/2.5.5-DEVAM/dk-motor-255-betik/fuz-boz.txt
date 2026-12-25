@@ -1,0 +1,29 @@
+## a
+{"iade":{"n":32,"cok":29,"kesen":30,"kirmizi":18,"eskiKirmizi":5},"iptal":{"n":16,"cok":12,"kesen":11,"benim":0,"kirmizi":5,"eskiKirmizi":5}}
+iade {"iz":["kart 810 (2 tk, ilk 2026-10-09) 2026-10-06","tahsilat 960 2026-10-11","kart 630 (1 tk, ilk 2026-10-27) 2026-10-12","alacak 950 2026-10-18","İADE 970"],"bakiye":-144000,"once":["81000/81000","63000/15000"],"prog":"0 0","yeni":"81000 15000"}
+iade {"iz":["kart 1120 (3 tk, ilk 2026-10-21) 2026-10-10","kart 1080 (2 tk, ilk 2026-10-14) 2026-10-10","tahsilat 450 2026-10-15","alacak 130 2026-10-17","İADE 830"],"bakiye":79000,"once":["112000/0","108000/45000"],"prog":"79000 0","yeni":"79000 45000"}
+## b
+{"iade":{"n":32,"cok":29,"kesen":27,"kirmizi":13,"eskiKirmizi":20},"iptal":{"n":15,"cok":12,"kesen":10,"benim":0,"kirmizi":7,"eskiKirmizi":7}}
+iade {"iz":["kart 1470 (1 tk, ilk 2026-10-19) 2026-10-09","fatura 300 (o anda 1 kart) 2026-12-05","kart 180 (1 tk, ilk 2026-10-23) 2026-10-18","fatura 740 (o anda 2 kart) 2026-12-05","İADE 1580"],"bakiye":111000,"once":["147000/0","18000/0"],"prog":"93000 180
+iade {"iz":["kart 290 (1 tk, ilk 2026-10-10) 2026-10-09","kart 820 (1 tk, ilk 2026-10-29) 2026-10-09","fatura 60 (o anda 2 kart) 2026-12-05","kart 1000 (1 tk, ilk 2026-11-09) 2026-10-14","İADE 1330"],"bakiye":84000,"once":["29000/0","82000/0","100000/0"],"pro
+## c
+{"iade":{"n":31,"cok":28,"kesen":0,"kirmizi":27,"eskiKirmizi":27},"iptal":{"n":15,"cok":12,"kesen":10,"benim":0,"kirmizi":0,"eskiKirmizi":0}}
+iade {"iz":["kart 1470 (1 tk, ilk 2026-10-19) 2026-10-09","fatura 300 (o anda 1 kart) 2026-12-05","kart 180 (1 tk, ilk 2026-10-23) 2026-10-18","fatura 740 (o anda 2 kart) 2026-12-05","İADE 1580"],"bakiye":111000,"once":["147000/0","18000/0"],"prog":"147000 18
+iade {"iz":["kart 910 (4 tk, ilk 2026-10-20) 2026-10-12","fatura 100 (o anda 1 kart) 2026-12-05","kart 830 (1 tk, ilk 2026-11-14) 2026-10-17","alacak 1120 2026-10-18","İADE 1680"],"bakiye":-96000,"once":["91000/0","83000/0"],"prog":"91000 83000","yeni":"0 0"}
+## d
+{"iade":{"n":30,"cok":27,"kesen":26,"kirmizi":0,"eskiKirmizi":12},"iptal":{"n":15,"cok":12,"kesen":0,"benim":0,"kirmizi":10,"eskiKirmizi":10}}
+iptal {"iz":["kart 440 (1 tk, ilk 2026-10-19) 2026-10-09","alacak 1120 2026-10-12","fatura 1090 (o anda 1 kart) 2026-12-05","alacak 1420 2026-10-18","İPTAL fatura 1090 (1 karttan sonra)"],"bakiye":-210000,"once":["44000/0"],"prog":"44000","yeni":"0K"}
+iptal {"iz":["kart 690 (4 tk, ilk 2026-10-17) 2026-10-09","fatura 420 (o anda 1 kart) 2026-12-05","alacak 380 2026-10-15","alacak 340 2026-10-15","İPTAL fatura 420 (1 karttan sonra)"],"bakiye":-3000,"once":["69000/0"],"prog":"69000","yeni":"0K"}
+## e
+{"iade":{"n":32,"cok":29,"kesen":27,"kirmizi":0,"eskiKirmizi":13},"iptal":{"n":15,"cok":12,"kesen":10,"benim":7,"kirmizi":3,"eskiKirmizi":10}}
+iptal {"iz":["kart 440 (1 tk, ilk 2026-10-19) 2026-10-09","alacak 1120 2026-10-12","fatura 1090 (o anda 1 kart) 2026-12-05","alacak 1420 2026-10-18","İPTAL fatura 1090 (1 karttan sonra)"],"bakiye":-210000,"once":["44000/0"],"prog":"22000","yeni":"0K"}
+iptal {"iz":["kart 690 (4 tk, ilk 2026-10-17) 2026-10-09","fatura 420 (o anda 1 kart) 2026-12-05","alacak 380 2026-10-15","alacak 340 2026-10-15","İPTAL fatura 420 (1 karttan sonra)"],"bakiye":-3000,"once":["69000/0"],"prog":"34500","yeni":"0K"}
+## e2
+{"iade":{"n":32,"cok":29,"kesen":27,"kirmizi":0,"eskiKirmizi":13},"iptal":{"n":17,"cok":13,"kesen":10,"benim":7,"kirmizi":1,"eskiKirmizi":8}}
+iptal {"iz":["kart 610 (3 tk, ilk 2026-10-14) 2026-10-10","kart 1380 (2 tk, ilk 2026-10-13) 2026-10-12","alacak 1140 2026-10-13","fatura 1270 (o anda 2 kart) 2026-12-05","tahsilat 1360 2026-10-21","kart 530 (2 tk, ilk 2026-11-14) 2026-10-25","İPTAL fatura 127
+## i
+{"iade":{"n":35,"cok":32,"kesen":30,"kirmizi":0,"eskiKirmizi":16},"iptal":{"n":17,"cok":13,"kesen":10,"benim":0,"kirmizi":7,"eskiKirmizi":7}}
+iptal {"iz":["kart 1060 (4 tk, ilk 2026-10-30) 2026-10-07","kart 360 (2 tk, ilk 2026-10-12) 2026-10-11","alacak 630 2026-10-16","fatura 130 (o anda 2 kart) 2026-12-05","satış 290 2026-10-20","İPTAL fatura 130 (2 karttan sonra)"],"bakiye":108000,"once":["106
+iptal {"iz":["kart 610 (3 tk, ilk 2026-10-14) 2026-10-10","kart 1380 (2 tk, ilk 2026-10-13) 2026-10-12","alacak 1140 2026-10-13","fatura 1270 (o anda 2 kart) 2026-12-05","tahsilat 1360 2026-10-21","kart 530 (2 tk, ilk 2026-11-14) 2026-10-25","İPTAL fatura 127
+## h
+{"iade":{"n":31,"cok":28,"kesen":27,"kirmizi":0,"eskiKirmizi":13},"iptal":{"n":15,"cok":12,"kesen":10,"benim":8,"kirmizi":0,"eskiKirmizi":8}}
