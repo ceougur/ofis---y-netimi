@@ -283,11 +283,11 @@ try {
     await tarih("10202026");
     esit(await kutu(), { isaret: false, kapali: false, yazi: PAY }, "2. kullanıcının kaldırdığı işaret geri gelmez");
     // 3. (dk-inceleme-1 D-1) tutar elle yazılmışken tarih düzeltilir düzeltilmez Kaydet: onay payı yazar (beklemeyen kod: pay'sız onay, KDV 0). Elle yazılmayan tutarı yanlış gün
-    // boşaltır, form zaten "Tutar" ister; hücre o yolu değil, kaydın gerçekten yazılabildiği yolu dener. 4.400: 2.400 × 20 / 120 = 400,00 (öneri 5.000'in payı 500,00 değil).
-    await o.doldur("amount", "4.400");
+    // boşaltır, form zaten "Tutar" ister; hücre o yolu değil, kaydın gerçekten yazılabildiği yolu dener. 2.400 × 20 / 120 = 400,00 (öneri 3.000'in payı 500,00 değil).
+    await o.doldur("amount", "2.400");
     await tarihtenCik();
     await page.click(KUTU);
-    esit((await kutu()).yazi.startsWith("KDV payı: 400,00 TL"), true, "3. elle yazılan tutarın payı 400,00");
+    esit(await kutu(), { isaret: true, kapali: false, yazi: "KDV payı: 400,00 TL" }, "3. elle yazılan tutarın payı");
     await tarih("09012026");
     esit(await kutu(), { isaret: false, kapali: true, yazi: YOK }, "3. yanlış gün: işaret kalkar");
     await page.focus(`${UST} [name="date"]`);

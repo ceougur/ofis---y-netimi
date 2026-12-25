@@ -1903,7 +1903,7 @@
         showVat(0, "KDV payı hesaplanıyor…");
         const typed = () => String(amountInput?.value || "").trim();
         // Sınır, öneri ve pay tek okumadan (tarih ya da tutar değişince); geç gelen yanıt yenisini ezmez. Kullanıcı tutarı değiştirmediyse pay o günün önerisinden hesaplanır.
-        const refresh = async (typing = false) => {
+        const read = async typing => {
           const date = String(dateInput?.value || "").trim();
           if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
           const mine = ++ticket;
@@ -1925,8 +1925,15 @@
             if (mine === ticket) hint?.setAttribute("aria-busy", "false");
           }
         };
+        let reading = null;
+        const refresh = (typing = false) => (reading = read(typing));
+        // Beklerken başlayan yeni okuma da beklenir: dokunmatik ekranda tarih kutusunun kendi okuması Kaydet'inkinden sonra başlar, önceki okumayı geçersiz kılar.
+        settleVat = async () => {
+          if (!droppedByDate) return;
+          refresh();
+          for (let waited; waited !== reading; ) await (waited = reading);
+        };
         // Elle yazılırken oluşan ara tarih işareti kaldırmaz (yavaş yazımda da: imleç tarihteyken karar verilmez, S-255-36 = A); alandan çıkınca o günün payıyla karar verilir.
-        settleVat = async () => droppedByDate && refresh();
         let undecided = false;
         HOF.dateEntry(dialog, '[name="date"]', input => {
           undecided = document.activeElement === input;
