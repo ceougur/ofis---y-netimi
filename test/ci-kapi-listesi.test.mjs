@@ -56,7 +56,7 @@ describe("Doğrulama Kapısı — beklenen liste ↔ CI adımları", () => {
     const n = parca.length;
     assert.deepEqual(parca, Array.from({ length: n }, (_, i) => String(i + 1)));
     assert.ok(n >= 2, `parça sayısı (${n})`);
-    assert.ok(ci.includes(`node tools/test-parca.mjs \${{ matrix.parca }}/${n}\n`), "koşan komut");
+    assert.ok(ci.split(/\r?\n/).some(line => line.endsWith(`node tools/test-parca.mjs \${{ matrix.parca }}/${n}`)), "koşan komut");
     assert.ok(ci.includes(`\${{ matrix.parca }}/${n})`), "iş adı");
     assert.equal(ci.match(/--parca (\S+)/)?.[1], `npm-test-p:${n}`);
     assert.deepEqual(ci.match(/--ayni-sayi (\S+)/)?.[1].split(","), parca.map(p => `npm-test-p${p}-`));
