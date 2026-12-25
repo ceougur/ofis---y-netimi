@@ -147,7 +147,11 @@ const acilisGunu = (tur, alan, anahtar) => s.olaylar.find(o => o.tur === tur && 
 
 // SÜRÜCÜ BAKIMI 10 (s209k): tanım Dönem Kilidi'nden sonra gerekiyorsa açılış günü kilidin ertesi günüdür (kullanıcı kilitli güne hesap açamaz: 409 period-locked). Önceki sürücü hesabı
 // ilk olay gününe açmayı deniyor, ret alıyor, tahsilat hesapsız bankaya (102.00) düşüyordu.
-const tanimGunu = () => (program.kilit && ilkTarih <= program.kilit ? ertesiGun(program.kilit) : ilkTarih);
+// SÜRÜCÜ BAKIMI 10h (gp13v): devirden SONRA ilk kez kullanılan hesap da öyle: devredilmiş yıla hesap açılmaz, açılış günü yeni yılın ilk günüdür.
+const tanimGunu = () => {
+  const kapali = [program.kilit, program.yeni_yil?.at(-1)?.K].filter(Boolean).sort().at(-1);
+  return kapali && ilkTarih <= kapali ? ertesiGun(kapali) : ilkTarih;
+};
 async function bankaAc(b, acilis = null) {
   if (ids.banka[b]) return ids.banka[b];
   const tutar = acilis ? acilis.tutar : 0;
