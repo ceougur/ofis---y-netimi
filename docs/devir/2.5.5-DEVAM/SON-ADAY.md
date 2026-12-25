@@ -25,12 +25,12 @@ Biten satır ~~üstü çizili~~ olur ve yanına commit / sonuç yazılır.
 Görev metinleri HAZIR (24.12.2026; aday etiketi `t255-aday` konunca başlar): `ms-255-istem.txt` (mali-musavir türü), `ux-255-istem.txt`, `s10-{para1,para2,ekran1,ekran2}-255-istem.txt` (destek-ajan; araç `/root/destek-ortam/s10/arac/s10.sh`). Üreten: `son-inceleme-uret.py`; `para-2` / `para-3` kapsamı değiştirirse yeniden üretilir.
 
 ## 5. Yerel tam kapı (açık bulgu kalmayınca; iki saat dilimi; gün sınırını geçmez: İstanbul 21:00 UTC, UTC 00:00)
-13. `tam-kapi.sh <commit> <etiket> tam` (UTC ve İstanbul). UTC BİTTİ: a16-utc 9.383 / 9.383. SÜRÜYOR: a16-ist (285c4bd35).
+13. `tam-kapi.sh <commit> <etiket> tam` (UTC ve İstanbul). UTC BİTTİ: a16-utc 9.383 / 9.383. İSTANBUL BİTTİ: a16-ist 9.383 / 9.383 (285c4bd35).
 14. `adimlar.py` ile `ci-e2e.tsv` yenilenir → `e2e-kapi.sh <ağaç> <etiket> 2 ci-e2e.tsv` ve `dis-e2e.tsv` (gece yarısı aynı komutla sürer). SÜRÜYOR: e255-son, `ci-e2e-255.tsv` (6ece1a08b).
 15. Kâhinler, komşu (sema-kapisi, geri yükleme), gerçek veri (v2.5.4, v2.5.3, v2.5.1 zincirleme göç), ~~yedek tatbikatı~~ (BİTTİ, D BM-255-TATBIKAT-SON), arıza (disk dolu, kilitli dosya), 2.5.4 ile devredilmiş dosya.
     DEVİRDEN SONRA YEDEK (kullanıcı sordu, 25.12.2026 05:58 UTC): tatbikat devredilmemiş dosyayla birlikte DEVREDİLMİŞ dosyayla da tek akışta yürütülür (büyük dosya; hem 2.5.5 devri hem 2.5.4 devri + güncelleme):
     devir → yedek → çalış → geri yükle → bütün sayılar yedek anındakiyle aynı → yeniden çalış → Devri Yenile ve ikinci devir. Devir öncesi yedeğin reddi ve Devri Geri Al ayrıca denenir.
-    SON BELGE COMMIT'İ HAZIR, duzelt-255'te (11ecff252 banka-210 beklentisi; 8fd1682fd şüpheli kuyruk senaryosu; 8b0ab1c65 kilit cümlesi + ikinci yıl devri sınırı); ekran kapısı bitince `aday-son`a cherry-pick (`aday-son`un HEAD'i kapı koşarken DEĞİŞMEZ). Teslim notuna sayılar ve BİLİNEN SINIRLAR.
+    SON BELGE COMMIT'İ HAZIR, duzelt-255'te (11ecff252 banka-210 beklentisi; 8fd1682fd şüpheli kuyruk senaryosu; 963dd229e bildirim senaryosu; 8b0ab1c65 kilit cümlesi + ikinci yıl devri sınırı); ekran kapısı bitince `aday-son`a cherry-pick (`aday-son`un HEAD'i kapı koşarken DEĞİŞMEZ). Teslim notuna sayılar ve BİLİNEN SINIRLAR.
 16. Ana oturumun ekran yürüyüşü: resimlere BAKILIR, cümleler OKUNUR.
 
 ## 6. GitHub (yerel kapı temizse)
