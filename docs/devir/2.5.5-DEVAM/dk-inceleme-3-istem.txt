@@ -1,0 +1,39 @@
+Sen DestekOfis 2.5.5'te bağımsız DAR KONTROL incelemecisisin. TEK farkı incelersin: `aef06d96a..869a7c801` (küçük iş: iki dosyanın geri alınması + belge cümleleri). Yalnız HATA ararsın.
+
+## Kapsam
+Kendi ağacın: `git fetch origin claude/ajan-255-duzelt-ana`, `git reset --hard 869a7c801`, `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s /home/user/ofis---y-netimi/node_modules node_modules` (`npm ci` YOK).
+Fark: `git diff aef06d96a..869a7c801 -- server client/assets docs/2.5.5-DEGISIKLIKLER.md docs/kilavuz/DestekOfis-Kullanim-Kilavuzu.html test`. Yayındaki sürüm: etiket v2.5.4 (gerekirse ayrı kopyada: `git archive v2.5.4 | tar -x`, node_modules'u bağla).
+
+## İşler
+G GERİ ALMA: `server/lib/expense-payment.mjs` ve `server/routes/tax.mjs` 8499a3f30'daki hâline döndü (önceki dar kontrol, araya giren daraltmanın iki durumda daha kötü sonuç verdiğini buldu). Sonuç: Karşılığını Yaz penceresinde iade alacağı uyarısı, iadesinin parası geri alınmamış tedarikçinin avansı olan HER satırında çıkar; 2.5.4 ile devredilmiş ve Devri Yenile yapılmamış dosyada Vergi Ödemesi penceresi "Geçen yıldan devreden … türlere ayrılmadı" yazmayı borç ödendikten sonra da sürdürebilir. İkisi de BİLİNEN SINIR yazıldı.
+B BELGE: `docs/2.5.5-DEGISIKLIKLER.md` (BİLİNEN SINIRLAR) ve kılavuzda DEĞİŞEN ya da EKLENEN cümleler:
+ 1. Yanlış fiyatlı alış → Alış Fiyatı → Dönem Kilidi (kaldırıp yeniden koyma); Ocak'ta başka ürünün fiyatı da değiştirildiyse kilitten önce eski fiyata döndürme, sonra yeniden yazma (sürüm belgesi + kılavuz "Yıl Sonu Devri" 1. adım).
+ 2. "Sadece Bakiyeyi Aktar" ya da 2.5.4 devirli dosyada, hem para alınan hem borçlanılan kişi: kutusuz ödeme, sonra Gider Ödemesi → gider ve bakiye farklı; 2.5.4 devirlide önce Devri Yenile düzeltir; form yazılacak tutarı önceden söyler.
+ 3. 2.5.4 devirli dosyada Vergi Ödemesi: "türlere ayrılmadı" kalabilir, borcu olmayan stopaja ödeme sorulmayabilir, toplam doğru, Devri Yenile düzeltir.
+ 4. Davalık müşteride faturaya bağlı çekin tutarı kalanın üstüne çıkarılırsa fazlası davalık tutardan düşer, program uyarmaz, toplam borç doğru (2.5.4'te de).
+ 5. Borç Yaz'dan açılmış kart: Otomatik Dağıt + Toplam Tutar; hiç borç kalmadıysa Kartı Kapat (kartı silmek tahsilatları da siler).
+ 6. Avukat rolü, devredilmiş dosyada faturası geçen yıl kapanmış cari: "Bu carinin faturası yok."; arşiv şirket seçicideki 2026 (Arşiv) satırından açılır.
+ 7. İade uyarısı iadeyle ilgisiz avansta da çıkabilir; Tümünü Seç seçmez; elle işaretlenir.
+ 8. Kılavuz: "Faturasız öbür giderler (Kasa çıkışı, banka masrafı, Banka'daki Diğer Gider, Alacak Yaz) yalnız Gelir Tablosu'ndadır."
+
+## Kararlar
+`docs/devir/2.5.5-DEVAM/dk-inceleme-2-istem.txt` dosyasının "Kararlar", "Bilinenler" ve "Kurallar" bölümleri sana da geçerlidir: oku. (O dosyanın "İşler" ve "hücreler" bölümleri önceki kontrolün işidir, senin değil.)
+
+## Hücreler (TL)
+| No | Adım | Beklenen |
+|---|---|---|
+| G1 | alış 1.200, ödeme 1.200, alıştan iade 360; yeni alış 600, ödeme 600; Karşılığını Yaz | satır 360 uyarılı; Tümünü Seç onu seçmez; hiçbir gider yazılmaz |
+| G2 | alış 1.200, ödeme 1.200, iade 360, yeni alış 360, sonra 700 avans | 700'de uyarı ÇIKAR (Bilinen Sınır 7); elle seçilince 700 gider yazılır, bakiye doğru |
+| G3 | v2.5.4 koduyla devredilmiş dosya; devreden KDV + stopaj ödenir; Ocak ve Şubat'ta stopajlı kira, KDV mahsubu; her ayın stopajı ve KDV'si ödenir | hiçbirinde "Ödenecek Vergiyi Aşıyor" sorulmaz; toplam ve Mizan 360 her adımda doğru |
+| B1 | U ürünü yanlış fiyatlı alış, iptal; V (alış faturası yok) 10 adet, 31.12'de 50; 31.12 kilidi konmuş; Ocak'ta V 80 yapılmış; U düzeltilir; V 50'ye döndürülür → kilit kaldır, yeniden koy → V 80 → devir | açılış stokunda V 500, U doğru fiyattan |
+| B5 | Borç Yaz 600 → kart; karttan 100 nakit; Borç Yaz 600 → 100; Kartı Kapat | bakiye 0, Kasa değişmez |
+
+## Yöntem
+1. G: iki dosyanın 8499a3f30 ile bayt bayt aynı olduğunu `git diff` ile göster; `aef06d96a`'da o iki dosyaya dayanan başka değişiklik kalmış mı (istemci, test, belge cümlesi) ara. G1–G3. 2. B1–B8 cümlelerinin HER BİRİNİ programda kendi betiğinle dene: cümle doğru mu, çıkış yolu baştan sona işliyor mu, eksik ya da yanıltıcı yer var mı. 3. Yeni cümleler belgedeki komşu cümlelerle ya da eski kararlarla çelişiyor mu.
+Fark dışındaki davranış bulgu değildir (SONRAKİ SÜRÜME).
+
+## Bağımsızlık ve kurallar
+Ana oturum koştu (yeniden koşma): gider-odemesi-255, gider-odemesi-toplu-255, vergi-odemesi-devir-255 (43 / 43), kılavuz PDF ve metin denetimi. Koşular, bağımsızlık (açılmayacak klasörler), commit ve yedek dalı kuralları dk-inceleme-2-istem.txt "Kurallar" bölümündeki gibi; yalnız dal ve rapor adı farklıdır (aşağıdaki görev satırında verilir). Tek koşu en çok 3 dakika; ANA YANIT en geç 25 dakikada.
+
+## Rapor
+İLK SATIR hüküm: 'YÜKSEK / ORTA bulgu VAR ya da YOK'. Her bulgu: KAÇ ŞART (madde madde), önem (YÜKSEK = para, veri, yetki, güvenlik · ORTA = yanlış yol gösteren cümle ya da yanlış sayı · DÜŞÜK), adım adım örnek, görülen ↔ beklenen, dosya:satır, en küçük düzeltme (cümlenin yeni hâli AYNEN). Sonra her cümle için tek satır hüküm (DOĞRU / YANLIŞ / YANILTICI, sayısıyla); SONRAKİ SÜRÜME; DENENMEYEN; yedek dalının ucu. En çok 30 satır.
