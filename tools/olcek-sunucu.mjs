@@ -24,7 +24,7 @@ if (Number(process.env.OLCEK_BOZ_500) > 0) {
 }
 const loop = monitorEventLoopDelay({ resolution: 10 });
 loop.enable();
-const app = createApp(baseOptions(conf.dataDir, { now: conf.now, ...conf.extra }));
+const app = createApp({ ...baseOptions(conf.dataDir, { now: conf.now, ...conf.extra }), startLicenseTimers: false });
 const { port } = await app.listen(0, "127.0.0.1");
 process.send({ cmd: "ready", port });
 process.on("message", async message => {
