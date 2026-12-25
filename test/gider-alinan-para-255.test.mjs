@@ -315,6 +315,13 @@ describe("2.5.5 Gider Ödemesi — cariden alınmış para açık borç sayılma
       await iadeAl(id, f, 10, "2026-10-14");
       return async () => esit([(await go.gider(id, 12000, "2026-10-30")).expenseWritten, await go.bakiye(id)], [{ amount: 12000, open: 0 }, 0], "ikinci ödeme");
     }, 12000, { gider: 4000, bakiye: 0 });
+    // Tek tahsilat (8.000), iki satış, ikisine de tam iade; iki ay 20.000: ilkinde 8.000 borç kapanır, ikincisinin tamamı giderdir.
+    await ikiYol("A19 iki iade, iki ay", async id => {
+      const satislar = [await adetliSatis(id, 10, "2026-10-14"), await adetliSatis(id, 5, "2026-10-14")];
+      await go.yaz(id, { kind: "in", amount: 8000, date: "2026-10-14" });
+      for (const [n, f] of satislar.entries()) await iadeAl(id, f, n ? 5 : 10, "2026-10-14");
+      return async () => esit([(await go.gider(id, 20000, "2026-10-30")).expenseWritten, await go.bakiye(id)], [{ amount: 20000, open: 0 }, 0], "ikinci ay");
+    }, 20000, { gider: 12000, bakiye: 0 });
     // İadeden sonra alınan 50.000'in 5.000'i kutusuz geri verildi: kalan 45.000 yine alınan paradır.
     await ikiYol("A19 sonradan alınan", async id => {
       await iadeAl(id, await adetliSatis(id, 10, "2026-10-14"), 10, "2026-10-14");
