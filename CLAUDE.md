@@ -139,6 +139,8 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
 61. SAHTE DIŞ SDK GERÇEĞİN KISITLARINI TAŞIR: testteki sahte SDK / servis (Facebook SDK, EDM, Meta API) gerçeğinin reddettiği girdiyi / çağrı biçimini o da reddeder; gerçeğin belgesinden ya da gözlenen davranışından yazılır, reddi birim denetimiyle tutulur.
 62. KARŞILAŞTIRILMAYAN SATIR "FARK YOK" DEĞİLDİR: model ↔ program sonucu yalnız "fark 0" diye okunmaz; karşılaştırılmayan, bekleyen ve ölçülemeyen satırların SAYISI ve NEDENİ her sürümde yazılır; bütün bir bölüm (ör. devirden sonrası) dışarıdaysa sonuç eksiktir.
 63. TEKRAR EDEN İŞ İKİ KEZ, İKİ YOL YAN YANA: kabul tablosu her ay yapılan işi (maaş, kira, taksit) en az iki kez yürütür; aynı sonucu vermesi gereken iki yol (baştan işaretli = sonradan işaretli, devirli = devirsiz) ilk testte birlikte sınanır.
+64. PARA KURALI DÜZELTMESİ RASTGELE DİZİYLE DE SINANIR: elle hücrelerden başka, tohumlu rastgele işlem dizileri düzeltmesiz ve düzeltilmiş kodda bağımsız modele karşı koşulur; düzelenin yanında BOZULAN sayısı da yazılır, bozulan 0 değilse birleşmez.
+65. AJANIN TABANI GÖNDERİLEBİLİR COMMIT OLUR: yalnız yerelde kalması gereken commit (bekleyen yama, deneme) ajana taban verilmez — ajanın raporu tabanıyla birlikte uzağa gider; ana oturum taban vermeden önce tabanın uzakta olduğunu `git branch -r --contains <taban>` ile okur.
 
 ### Verimlilik (kullanıcı, 12.10.2026: "geçmişte yaptığın hatalardan aldığın dersleri göz önüne al; gereksiz zaman ve kullanım limitimi harcayacak işlemlerden uzak dur!")
 - Kanıt için GEREKEN kadar koşulur, fazlası değil: geliştirme sırasında yalnız değişen alanın testleri; tam `npm test` iş başına bir kez (bitişte); uzun koşular
