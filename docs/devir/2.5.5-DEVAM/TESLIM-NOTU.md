@@ -7,8 +7,8 @@ TASLAK (25.12.2026; [köşeli ayraçlar] koşu bitince dolar). Bu dosya arşiv i
 - Bütün birim ve API testleri, son kodda iki kez: UTC ile 9.383 / 9.383, İstanbul saatiyle 9.383 / 9.383; atlanan yok. (Bundan sonra programda yalnız üç raporun alt satırının görünümü değişti: aşağıda, ekran adımları.)
 - GitHub'da Linux ve Windows, Node 22 ve 24: [sayılar]. Uzun Doğrulama: [sayılar]. Windows kurulumu iki kez: [sonuç].
 - Ekran senaryoları bu makinede, müşterilerin bugünkü tarayıcı kuşağıyla (Chromium 158): GitHub'ın 172 adımının hepsi, 11.081 denetim. 168 adım ilk koşuda yeşil. Kalan dördünün üçü eski kurala göre yazılmış testti;
-  biri gerçek görünüm hatası buldu (Büyük Defter'in alt satırında "Dönem Toplamı" kesik okunuyordu; sayılar doğruydu). Dördü de düzeltildi, yeniden koşuldu, yeşil. GitHub'ın listesinde olmayan 24 senaryo: [22 yeşil];
-  ikisi eski kurala göre yazılmıştı, düzeltildi, yeşil (55 / 55, 67 / 67).
+  biri gerçek görünüm hatası buldu (Büyük Defter'in alt satırında "Dönem Toplamı" kesik okunuyordu; sayılar doğruydu). Dördü de düzeltildi, yeniden koşuldu, yeşil. GitHub'ın listesinde olmayan 24 senaryo: 21'i yeşil;
+  üçü eski kurala ya da eski rapor listesine göre yazılmıştı, düzeltildi, yeşil (55 / 55, 67 / 67, 27 / 27).
 - Dokunmadan kaydet: bütün düzenleme pencereleri dolu kayıtla açılıp hiçbir şey değiştirilmeden kaydedildi, veri tabanında hiçbir bilgi değişmedi (son kodda: fatura 523, para 1.257, genel 366 denetim).
 - Programı görmeden yazılmış hesap modelleri: cari 43.055 / 43.055 (412 satır önceden yazılı bilinen sınır); muhasebe 335 senaryo, açıklanmamış fark 0. Son programla yinelenen cari koşusu 38.446 + 4.609.
 - Yıl sonu devri ve yedek, tek akışta: devir → yedek → çalış → geri yükle → bütün ekran, rapor ve tablolar yedek anındakiyle aynı → aynı işi yeniden yap → Devri Yenile. Küçük dosyada ikinci yıl devri ve ikinci geri yükleme
@@ -19,7 +19,7 @@ TASLAK (25.12.2026; [köşeli ayraçlar] koşu bitince dolar). Bu dosya arşiv i
 - Günlük işin TAMAMI altı bağımsız gözle (mali müşavir, ekran ve on başlık) yürüdü; bulguları kapatıldı, son düzeltmelerin bağımsız kontrolünde YÜKSEK / ORTA program hatası kalmadı. Alt satır görünümünün kontrolü: [sonuç].
 - İşleyiş süzgeci: 2.5.4 ile 2.5.5'te aynı günlük adımlar yan yana; farkların hepsi karar numarasıyla açıklandı.
 - Arıza: devir, Devri Yenile ve güncelleme yarıda kesildi, disk doldu, dosya kilitlendi: [sonuç].
-- Ana oturumun ekran yürüyüşü: [sonuç].
+- Ekrandan günlük iş akışı (13 adım, Excel yüklemeden Devri Yenile'ye), sayılar elle hesaplı: 46 / 46; 2.5.4'ün aynı yürüyüşüyle bütün sayılar aynı. 2.5.5'in yenilikleri (Gider Ödemesi üç yolla, iptal, mali tablolar, devir): [sonuç].
 - Kılavuz: ekrandaki adlarla 795 / 795; PDF 39 / 39.
 - Ayrı güvenlik işi 25.12.2026'da canlıya alındı ve canlıda denendi; bu sürüm onun program parçasını taşır.
 
