@@ -43,7 +43,9 @@ kural ve güncel durum yazılır; olay, gerekçe, alıntının tamamı ve kapana
   düzeltmede uygulanır, kullanıcı kararı olmadan değişmez; dar kontrol ve düzeltme ajanının görev metni o belgeyi okutur.
 - SON ADAYIN STANDART TESTLERİ (kullanıcı, 23.12.2026, AYNEN: "bu test modelini etkin haliyle son aday standart testlerine ekleyelim, prensiplere kaydet"; ayrıntı prensip belgesi §2 2a–2b
   ve §10; her sürümde ZORUNLU, atlanmaz): (1) DOKUNMADAN KAYDET — bütün düzenleme pencereleri dolu kayıtla açılır, değişiklik yapılmadan kaydedilir, veri tabanında hiçbir bilgi değişmez;
-  (2) kullanıcı gibi son inceleme (mali müşavir + ekran) yalnız değişen yere değil günlük iş listesinin TAMAMINA bakar.
+  (2) kullanıcı gibi son inceleme (mali müşavir + ekran) yalnız değişen yere değil günlük iş listesinin TAMAMINA bakar;
+  (3) İKİZ KARŞILAŞTIRMASI (kullanıcı, 25.12.2026, AYNEN: "prensiplere ekleyelim bu testi de mantıklıysa?"; 2.5.6'dan başlayarak; prensip §2 2c) — geri alınan işlem hiç yapılmamış gibi olur: aynı dizi iki
+  müşteride yürür, ikizde o işlem hiç yapılmaz, sonuç kuruşu kuruşuna aynı çıkar; ayrılan durum yalnız karar numarasıyla istisnadır.
 - Teslimde üç başlık: DENENEN, DENENMEYEN, BİLİNEN SINIRLAR. "Testler sorunsuz" tek başına yazılmaz.
 - HACİM (kullanıcı, 10.10.2026): işlem adedi ve tekrar KISITI YOK; plan (`docs/BANKA-MODULU-PLAN.md` §10.7, Aşama 16; `test:mutabakat` 5.000 işlem × 2 tohum) ALT
   sınırdır, süre kısıt sayılmaz. BÜTÜN arayüz senaryoları koşulur (senaryo-whatsapp ve ui-ux-217 dahil, atlanmaz); kabul adımları ekrandan.
