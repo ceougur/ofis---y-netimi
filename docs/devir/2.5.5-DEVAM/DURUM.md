@@ -13,7 +13,7 @@
 - `son-eski` = 400441c28'in kopyası (eski kod kırmızıları); iş bitince tam yolla silinir. `yerel9` yalnız yerel (gönderilmez). `kahin-255` = modeller (bbff3edd9), birleşti.
 
 ## Bitti
-- Altı inceleme · dokuz bulgunun düzeltmesi (taksit ✎, vergi, planlı kredi, liste, KDV işareti, çek) testli · komşular 786.
+- Altı inceleme · altı bulgunun düzeltmesi (taksit ✎, vergi, planlı kredi, liste, KDV işareti, çek) testli · komşular 786.
 
 ## Sırayla
 1. TEK dar kontrol (400441c28 → yeni uç; yeni ajan) → birleşik tam test (İstanbul, 21:00 UTC'den önce).
