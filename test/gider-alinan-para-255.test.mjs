@@ -12,7 +12,7 @@ import { after, before, describe, it } from "node:test";
 import { previewOf } from "./fixtures/devir-d4b1-ortak.mjs";
 import { at, waitJob } from "./fixtures/devir-d4b2-ortak.mjs";
 import { dosyaAc, islemler } from "./fixtures/fatura-255-ortak.mjs";
-import { elle, faturaya, iade, kos, parcaliFatura, tahsilat } from "./fixtures/ikiz-255-ortak.mjs";
+import { alis, elle, faturaya, iade, kos, odeme, parcaliFatura, tahsilat } from "./fixtures/ikiz-255-ortak.mjs";
 import { ACC, bootGO, must, red } from "./gider-odemesi-255-ortak.mjs";
 import { removeTestDir } from "./helpers.mjs";
 
@@ -397,6 +397,8 @@ describe("2.5.5 Gider Ödemesi — alınan para devredilmiş dosyada (S-KD3-3 = 
       BAGLI: [[cari("01.11"), parcaliFatura("02.11", 10000), faturaya("03.11", 0, 6000), iade("05.11", 0, 10000)], 12000, [6000, 0], 6000, 0],
       SONRA_ALINAN: [[cari("01.11"), parcaliFatura("02.11", 10000), iade("05.11", 0, 10000), tahsilat("10.11", 50000)], 20000, [0, 50000], 20000, -50000],
       YALNIZ_ALINAN: [[cari("01.11"), tahsilat("10.11", 50000)], 20000, [0, 50000], 20000, -50000],
+      // Geçen yıl 9.000 alındı, 2.000 alış; Ocak'ta 1.000 kutusuz geri verildi: borç 2.000 + alınan 8.000 (sonradan işaretleme de geçen yılı okur).
+      ARADA_KUTUSUZ: [[cari("01.11"), tahsilat("02.11", 9000), alis("05.11", 2000), odeme("10.01", 1000)], 7000, [2000, 8000], 5000, -8000],
     };
     const yollar = Object.keys(hucre).flatMap(ad => [[ad, "bastan"], [ad, "sonradan"]]);
     const hucreler = Object.fromEntries(yollar.map(([ad, yol]) => [`${ad} ${yol}`, { adim: hucre[ad][0] }]));
