@@ -334,8 +334,18 @@ try {
     const idsInUi = await admin.$$eval(`${modal} [data-rc-list] [data-report]`, nodes => nodes.map(node => node.dataset.report));
     ok(idsInUi.length === catalog.length && catalog.length >= 42, `arayüzde ${idsInUi.length} rapor (katalog ${catalog.length})`);
     const failed = [];
+    const asked = [];
     for (const report of catalog) {
       await admin.click(`${modal} [data-rc-list] [data-report="${report.id}"]`);
+      // 2.5.5: Defter Türü seçilmemişken Gelir Tablosu (ya da Bilanço) ilk açılışta bir kez sorar; Vazgeç'ten sonra bir daha sorulmaz, rapor yine açılır.
+      if (["gelir-tablosu", "bilanco"].includes(report.id)) {
+        const question = await admin.waitForSelector(`${modal} select[name="bookType"]`, { timeout: asked.length ? 1500 : 15000 }).catch(() => null);
+        if (question) {
+          asked.push(report.id);
+          await admin.click(`${modal} form:has(select[name="bookType"]) [data-cancel]`);
+          await admin.waitForSelector(`${modal} select[name="bookType"]`, { state: "detached", timeout: 8000 });
+        }
+      }
       if (report.accountRequired) {
         await admin.waitForSelector(`${modal} [data-rc-main] .hof-empty`);
         const empty = await admin.textContent(`${modal} [data-rc-main] .hof-empty`);
@@ -366,6 +376,7 @@ try {
       if (!xlsx || xlsx.status !== 200 || !xlsx.magic.startsWith("PK")) failed.push(`${report.id}: Excel ${xlsx?.status}`);
       if (report.id === "fatura-satis") await shot(admin, "rapor-fatura-satis");
     }
+    ok(JSON.stringify(asked) === '["gelir-tablosu"]', `Defter Türü bir kez, ilk mali tabloda soruldu (${asked.join(", ") || "sorulmadı"})`);
     ok(!failed.length, `${catalog.length} raporun hepsi arayüzden açıldı, PDF ve Excel indi${failed.length ? `: ${failed.join(" | ")}` : ""}`);
     const sales = catalog.filter(report => /^fatura|fatura/.test(report.id)).map(report => report.id);
     ok(sales.length >= 3, `fatura raporları katalogda ve açıldı (${sales.join(", ")})`);
