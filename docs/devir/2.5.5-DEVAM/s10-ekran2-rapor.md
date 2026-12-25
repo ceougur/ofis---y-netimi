@@ -1,4 +1,4 @@
-HÜKÜM: SÜRÜYOR (taslak)
+YÜKSEK / ORTA VAR (1) — YÜKSEK 0, ORTA 1 (B1, eski hata). Taslak; son dakikalar sürüyor.
 
 ## BAĞIMSIZLIK KAYDI — ana oturum karar versin
 - 25.12.2026 ~03:14 UTC: hazırlıkta `/root/destek-ortam/ms-ux-son/arac/baslat.mjs`'i (başlatıcı, ilk 60 satır) OKUDUM. Görev metni §3'e göre bu klasör okunmaz ("dokunulursa tur GEÇERSİZ"); hata benim.
@@ -15,3 +15,17 @@ HÜKÜM: SÜRÜYOR (taslak)
   Aynı pencere planlı Faiz Geliri'nde de net yerine brüt gösterir (100,00; hesaba 85,00 geçer) ve planlı Transfer'de ücreti (8,40) hiç göstermez.
 - 2.5.4: yayında da var (10.000 → 9.345,50; kredi 12.000 → 11.422,75). · Sıklık: kredi taksitini planlı izleyen ofiste ayda bir. · Etki: banka bakiyesi ekstreyi tutmaz, kredi borcu eksik görünür.
 - En küçük öneri: pencerede ve listede "Anapara 500,00 · Faiz 77,25 · Bankadan Çıkan 577,25" yazsın, Faiz Tutarı kutusu da açılsın (+ Diğer İşlem formundaki gibi). · Resim: 01-planli-kredi-gerceklestir.jpg
+
+## §10 SATIRLARI
+Veri: 10 cari, 15 fatura, 3 taksit kartı, 4 çek / senet (Kasım 2026), stok, kasa, 2 banka hesabı, 2 POS, 2 kart, 1 kredi. Saat 26.11.2026 → 28.12 → 05.01.2027.
+
+| Satır | Yürünen | Elle hesap ↔ ekran | Dokunmadan kaydet |
+|---|---|---|---|
+| 6 Kasa ve banka | Açılış, + Tahsilat, − Ödeme, Vergi, Kasa ↔ Banka; masraf, faiz (stopajlı), diğer, kart borcu, transfer (ücretli), kredi kullanımı, taksiti (3 kez), planlı işlem, Ters Kaydet, POS satış / İptal Et / İade / Elle Onay / hesaba geçiş, hesap, kart ve POS tanımı, Pasife Al | Kasa 4.732,80 · 4.382,80; Ziraat 7.625,12 → 8.729,05 → 16.271,41 (POS geçişi) → 15.310,81; Garanti 5.290,00; kart 573,00: TUTAN. Tutmayan: B1 | Kasa (açılış, tahsilat, ödeme, iki aktarım), Banka Düzelt (masraf, faiz geliri / gideri, diğer gelir / gider, kart borcu, transfer, kredi taksiti), Açılışı Düzelt ×3, hesap, kart, POS: bakiye değişmedi. Banka Düzelt her seferinde ters kayıt + yeni kayıt yazar |
+| 7 Stok | Ürün aç / düzenle / sil / geri yükle, giriş, çıkış (nakit, POS, havale, veresiye), iki iade, eksi stok sorusu, fiyat değişikliği, Excel'den yükleme iki kez | 60 → 55 → 48 → 50 → 47 → −13; cari 3.121,50 ve −5.424,55: TUTAN | 7 hareket + ürün kartı: yalnız açılış stoku satırı tutar aldı (294,00; bilinen) |
+| 8 Raporlar | 67 raporun 66'sı açıldı, PDF ve Excel'i indi; süzgeci olanlarda seçenekler (en çok 3'er), 14 raporda boş dönem; Vade Takip, Nakit Akış, Mizan → Ekstre, Büyük Defter Kayda Git (8 hesap) | Ekran TOPLAM = satırlar = PDF = Excel (betikle, 66 / 66). Mizan borç = alacak; Dönem Kârı, Bilanço dengesi TUTAN. Tutmayan: B1'in tahmin satırı | — |
+| 9 Personel, görev, mesaj, WhatsApp | Özlük aç / düzenle / ayır; görev ata, bildirim, tamamla; iki kişi mesaj; elle mesaj ve ekstre ön izlemesi; Ödeme Hatırlatma 10 cari (şüpheli, sözlü, tedarikçi, telefonsuz, borçsuz, istemeyen) | Giden 5 ileti: 1.111,11 · 333,00 · 444,40 · 600,00 · 634,50 = karttaki Gecikmiş Borç: TUTAN. İkinci gönderimde hepsi elendi | Özlük, Yetkiler: değişen yok |
+| 10 Yönetim | 3 kullanıcı, yetki ekleme (açık ekran hemen yenilendi), ilk parola, firma bilgisi, 2. şirket ve Birleşik Rapor, Dönem Kilidi (9 yazma denemesi), yedek / geri yükle, Silinenler, güncelleme kartı, devir, Devri Yenile (durma cümlesi + tamamlama), Arşiv, Devri Geri Al | Geri yükleme, devir ve Devri Geri Al sonrası cari, gecikmiş, kart, kasa, banka AYNI. Yenilemede 590 = 14.822,05 + 249,30 = 15.071,35, kasa 1.332,10: TUTAN | Fatura Ayarları: değişen yok |
+
+Cari ve taksit tahsilatı (nakit, POS, havale, kredi kartı) ile stok satışı, hesabı / POS'u / kartı PASİFKEN de dokunmadan kaydedildi: doğru hesap "Pasif" yazısıyla görünüyor, değişen yok.
+1366 × 768: 27 pencerenin kaydet düğmesine ulaşılıyor. 2.5.5 yenileri (Gelir Tablosu, Bilanço, Büyük Defter, Yevmiye Hesap süzgeci, Verilen Avanslar + Karşılığını Yaz, POS Geçişini Onaylama, Görünüm → Önizle): yürüdü, sayı tuttu.
