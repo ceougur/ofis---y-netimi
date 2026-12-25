@@ -35,7 +35,7 @@ gerilemesini getirebildi; bu yüzden tek tur yetmez, düzeltmeden sonra yalnız 
    (2) İSTİSNA YALNIZ KARARLA: ikizinden bilerek ayrılan durum (ör. iptal edilen faturayı içine almış taksit kartı kapanır — S206 / S210 = A; kilitli dönemde ters kayıt bugünün gününe yazılır; silinen belge
    numarası kullanılmış sayılır) karar numarasıyla listelenir. Listede olmayan fark önce HATADIR (ders 6). İstisna yüzünden karşılaştırılmayan dizinin SAYISI yazılır (ders 62).
    (3) DİŞİ: her sürümde en az bir bozuk programla (tutarı 1 kuruş eksik geri alan) kırmızı görülür.
-   Neden: beklenen sayı elle ya da modelle hesaplanmaz, bu yüzden modelin yanlışı programın yanlışını gizleyemez. 2.5.5'te mutabakat modelinin göremediği 1 kuruşluk eksik küçülmeyi yakaladı.
+   Neden: beklenen sayı elle ya da modelle hesaplanmaz, bu yüzden modelin yanlışı programın yanlışını gizleyemez. 2.5.5'te bilerek bozulmuş programın, mutabakat modelinin göremediği 1 kuruşluk eksiğini yakaladı.
    Yerine geçmez: iki müşteride de aynı yanlışı yapan programı göremez; kâhin ve mutabakat modeli sürer.
 3. **Dar kontrol:** her düzeltmeden SONRA, YALNIZ o düzeltmenin farkına (`git diff <önceki>..<düzeltme>`) yeni bir incelemeci (§3).
 4. **Tam kapı:** tam `npm test` + ci.yml'nin bütün e2e'leri + CI dışı senaryolar (ders 8, 35, 37, 41).

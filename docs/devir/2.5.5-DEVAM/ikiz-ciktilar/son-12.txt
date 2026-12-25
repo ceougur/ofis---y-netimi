@@ -1,0 +1,2 @@
+temiz tohum 12 {"dizi":66,"cokKart":58,"kesen":37,"cokKesen":29,"parali":37,"paraliCokKesen":13,"kurus":34,"s206":0,"s206Kart":0,"karsilastirilmayan":0,"kalanAsan":0,"fark":0}
+cikis 0
