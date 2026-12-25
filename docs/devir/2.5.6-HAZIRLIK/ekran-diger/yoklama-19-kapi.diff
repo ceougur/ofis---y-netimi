@@ -1,0 +1,12 @@
+--- integ-asil.mjs	2026-12-25 11:38:15.895186003 +0000
++++ integ-yama.mjs	2026-12-25 11:38:15.895614814 +0000
+@@ -1231,7 +1231,8 @@
+         const result = run({ events: touched || new Set() });
+         const runMs = performance.now() - gateStarted;
+         // Olay bazlı (scoped) denetim tabana bakmaz: dokunulan olayda eski olmayan her sapma engeller.
+-        const fresh = result.failures.filter(item => (item.scoped ? (item.gateCount ?? item.count ?? 0) > 0 : !baseline.has(signature(item))));
++        const azalan = item => { const n = item.gateCount ?? item.count ?? 0; return [...baseline].some(k => { const [c, d, m] = k.split("|"); return c === item.code && Number(d) === roundMoney(item.difference || 0) && n < Number(m); }); };
++        const fresh = result.failures.filter(item => (item.scoped ? (item.gateCount ?? item.count ?? 0) > 0 : !baseline.has(signature(item)) && !azalan(item)));
+         // Kapanmış dönem: kilit aynıyken kilit altındaki satırlar değişmiş olamaz.
+         const lock = period()?.lockedUntil?.() || "";
+         const lockStarted = performance.now();

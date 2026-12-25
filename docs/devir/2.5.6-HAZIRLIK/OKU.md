@@ -1,0 +1,17 @@
+# 2.5.6 hazırlığı: betikler ve deneme farkları
+
+2.5.6 iş listesindeki kartların (docs/devir/2.5.6-IS-LISTESI.md) "H/…" diye andığı dosyalar. 25.12.2026'da, 2.5.5'in son kodunda (9eb39f78c) koşuldu.
+Buradaki .diff dosyaları DENEMEDİR, teslim edilecek düzeltme değildir: hiçbiri tam testten, kâhinden ve bağımsız kontrolden geçmedi. Yeni kod yine sıfırdan, testiyle yazılır.
+
+| Klasör | Kartlar | İçinde |
+|---|---|---|
+| fiyat/ | 1.1, 2.3 | `kilit2.mjs` 13 örneklik kabul betiği (`ortak.mjs` ister) · `turet.mjs` fiyatı belgelerden hesaplayan deneme kuralı · `ikiz.mjs` ve `devirli.mjs` rastgele ürünler · `deneme-turetme.diff`, `kilit-a.diff`, `kilit-b.diff` |
+| devir-kdv/ | 1.11, 2.1, 2.2 | `ikinci-bag.mjs`, `x21.mjs`, `bag-ayrinti.mjs`, `bag-iki-kok.mjs` (2.1) · `karsi-yon.mjs`, `karsi2.mjs`, `x22.mjs` (2.2) · `s1.mjs`, `dk5-devir.mjs` (1.11) · `deneme-bag.diff`, `deneme-net.diff`, `deneme-kdv.diff` |
+| ekran-diger/ | 1.8, 1.9, 1.10, 2.4, 2.5 | `adim.mjs` + `a20*.json` (2.5; `adim.mjs` 1.7 için de kullanılır) · `yer-iki-bozuk.mjs` (1.9; kopyanın test/ klasöründen koşulur) · `curut-ekran.mjs` (1.8, 1.10) · `yoklama-*.diff` |
+| iade-kart/ | 1.4, 1.5, 1.7 | `kisa.sh`, `hkos.sh`, `say.py`, `kisa-sinav/`, `hakem/` (1.4) · `uyari.mjs` (1.5) · `y51b.json`, `fuzz.mjs`, `onceden-odenmis-kart.json` (1.7 ve A38) · `1.4-…`, `1.5-…`, `1.7-…` farkları |
+
+Koşmadan önce:
+1. Kodun ayrı bir kopyası alınır: `git archive <commit> | tar -x -C <kopya>`; node_modules kopyaya da konur. Ana ağaçta koşulmaz (ders 23, 29).
+2. Betiklerin içinde o günkü makinenin tam yolları var (/root/destek-ortam/…); yeni kapsayıcıda bu yollar kendi klasörünüze çevrilir.
+3. Hepsi `HUKUK_LICENSE_URL=http://127.0.0.1:9` ile ve yük sarıcısının içinde koşulur (dersler 30, 52).
+4. Önce DEĞİŞTİRİLMEMİŞ kodda koşulur ve karttaki "bugün" sayıları görülür; o sayı çıkmıyorsa betik ya da ortam yanlıştır.
