@@ -1,0 +1,32 @@
+makine: {"yuk":"3.21 2.04 1.85 1/183 6732","bosBellekGB":14.4,"bosDiskGB":13.5}
+[001] motor: 2000 işlem, 6 doğrulama, 527 beklenen ret, 45 sn; uyuşmazlık 0
+[002] motor: 1000 işlem, 6 doğrulama, 225 beklenen ret, 18 sn; uyuşmazlık 0
+parça 1: açılış 893 ms, iş günü 2026-11-16, bütçe 85 dk, eşzamanlı 16
+  [002] para satırı 8.706 / 12.000 · 5000 yazım, 74 / sn, yazım başına 13.6 ms işlemci · 68 sn · ortanca ms {"cari tahsilat nakit":207,"Kasa girişi":198,"satış faturası (peşin)":213,"bankalar arası transfer":200,"banka masrafı":203,"cari tahsilat havale":204}
+  [002] para satırı 13.654 / 12.000 · 2995 yazım, 65 / sn, yazım başına 15.2 ms işlemci · 114 sn · ortanca ms {"cari tahsilat nakit":227,"Kasa girişi":225,"satış faturası (peşin)":247,"bankalar arası transfer":235,"cari tahsilat havale":234,"banka masrafı":226}
+  [001] para satırı 8.895 / 100.000 · 5000 yazım, 72 / sn, yazım başına 13.7 ms işlemci · 70 sn · ortanca ms {"cari tahsilat nakit":210,"satış faturası (peşin)":222,"banka masrafı":215,"Kasa girişi":205,"cari tahsilat havale":212,"bankalar arası transfer":210}
+  [001] para satırı 17.201 / 100.000 · 5000 yazım, 61 / sn, yazım başına 15.9 ms işlemci · 151 sn · ortanca ms {"Kasa girişi":240,"satış faturası (peşin)":262,"bankalar arası transfer":249,"cari tahsilat nakit":248,"banka masrafı":247,"cari tahsilat havale":253}
+  [001] para satırı 25.462 / 100.000 · 5000 yazım, 52 / sn, yazım başına 18.4 ms işlemci · 247 sn · ortanca ms {"satış faturası (peşin)":304,"Kasa girişi":278,"cari tahsilat havale":301,"banka masrafı":284,"cari tahsilat nakit":281,"bankalar arası transfer":294}
+  [001] para satırı 33.827 / 100.000 · 5000 yazım, 45 / sn, yazım başına 21.1 ms işlemci · 358 sn · ortanca ms {"Kasa girişi":323,"cari tahsilat havale":337,"satış faturası (peşin)":357,"bankalar arası transfer":350,"cari tahsilat nakit":335,"banka masrafı":336}
+  [001] para satırı 42.205 / 100.000 · 5000 yazım, 41 / sn, yazım başına 23.6 ms işlemci · 479 sn · ortanca ms {"banka masrafı":381,"satış faturası (peşin)":392,"bankalar arası transfer":386,"Kasa girişi":355,"cari tahsilat havale":380,"cari tahsilat nakit":369}
+  [001] para satırı 50.535 / 100.000 · 5000 yazım, 37 / sn, yazım başına 26.3 ms işlemci · 614 sn · ortanca ms {"Kasa girişi":388,"satış faturası (peşin)":435,"cari tahsilat havale":418,"cari tahsilat nakit":398,"bankalar arası transfer":435,"banka masrafı":423}
+  [001] para satırı 58.793 / 100.000 · 5000 yazım, 35 / sn, yazım başına 27.8 ms işlemci · 756 sn · ortanca ms {"Kasa girişi":415,"cari tahsilat havale":443,"satış faturası (peşin)":465,"bankalar arası transfer":451,"banka masrafı":444,"cari tahsilat nakit":420}
+  [001] para satırı 67.129 / 100.000 · 5000 yazım, 31 / sn, yazım başına 31.5 ms işlemci · 916 sn · ortanca ms {"Kasa girişi":463,"satış faturası (peşin)":523,"cari tahsilat nakit":488,"cari tahsilat havale":495,"banka masrafı":488,"bankalar arası transfer":526}
+  [001] para satırı 75.467 / 100.000 · 5000 yazım, 29 / sn, yazım başına 34.6 ms işlemci · 1091 sn · ortanca ms {"cari tahsilat nakit":519,"satış faturası (peşin)":568,"Kasa girişi":506,"bankalar arası transfer":567,"cari tahsilat havale":546,"banka masrafı":549}
+  [001] para satırı 83.813 / 100.000 · 5000 yazım, 28 / sn, yazım başına 35.6 ms işlemci · 1271 sn · ortanca ms {"satış faturası (peşin)":585,"cari tahsilat nakit":543,"Kasa girişi":524,"banka masrafı":569,"bankalar arası transfer":583,"cari tahsilat havale":553}
+  [001] para satırı 92.180 / 100.000 · 5000 yazım, 25 / sn, yazım başına 39 ms işlemci · 1468 sn · ortanca ms {"satış faturası (peşin)":649,"Kasa girişi":582,"cari tahsilat nakit":588,"banka masrafı":636,"bankalar arası transfer":653,"cari tahsilat havale":635}
+  [001] para satırı 100.602 / 100.000 · 5000 yazım, 23 / sn, yazım başına 41.4 ms işlemci · 1683 sn · ortanca ms {"Kasa girişi":620,"satış faturası (peşin)":692,"banka masrafı":672,"cari tahsilat havale":668,"bankalar arası transfer":701,"cari tahsilat nakit":635}
+✓ sunucu süreci üretim boyunca ayakta
+✓ 001 Kasa (100): program 9.064.066,24, defter 9.064.066,24, fark 0,00
+✓ 001 Banka (102): program 10.282.468,61, defter 10.282.468,61, fark 0,00
+✓ 001 banka hesapları: 13 hesabın bakiyesi defterle aynı (farklı 0)
+✓ 001 izli yazım: 59792 yazımın her biri veri tabanında bir kez (eksik 0, çift 0, fazla 0; reddedilen 208)
+✓ 002 Kasa (100): program 1.384.623,17, defter 1.384.623,17, fark 0,00
+✓ 002 Banka (102): program 6.070.617,28, defter 6.070.617,28, fark 0,00
+✓ 002 banka hesapları: 13 hesabın bakiyesi defterle aynı (farklı 0)
+✓ 002 izli yazım: 7962 yazımın her biri veri tabanında bir kez (eksik 0, çift 0, fazla 0; reddedilen 33)
+PARÇA 1: 001 100.602 / 100.000, 002 13.654 / 12.000 para satırı · üretim 1796 sn · veri 327 MB · en yüksek bellek 525 MB · boş disk 12.9 GB · TAMAM
+ret: {"001":{"bankalar arası transfer 409 cash-negative":116,"banka masrafı 409 cash-negative":92},"002":{"banka masrafı 409 cash-negative":13,"bankalar arası transfer 409 cash-negative":20}}
+✓ 001 para satırı 100602 ≥ 100000
+✓ 002 para satırı 13654 ≥ 12000
+11 denetim geçti, 0 başarısız

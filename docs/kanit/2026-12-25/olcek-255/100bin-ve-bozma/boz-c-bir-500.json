@@ -1,0 +1,32 @@
+{
+  "ad": "olcek-prova/boz-c-bir-500",
+  "komut": "node --disable-warning=ExperimentalWarning tools/olcek-210.mjs --klasor /root/destek-ortam/olcek-255/boz --kullanici 30 --sure 20 --pencere 3",
+  "commit": "f323136a0c7757ad84a94b232ae23695d4648822",
+  "dal": "claude/ajan-255-olcek",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-25T14:39:19.713Z",
+  "sure_sn": 37.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 56,
+    "gecen": 55,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/olcek-255/kanit/2026-12-25/olcek-prova/boz-c-bir-500.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a4a28f6341431dea4",
+  "ham_cikti_sha256": "02d7af3a0f9d3d551eff72ec502d161a3a20bcb9810fde58449a0d9533ec8a89",
+  "ham_cikti_bayt": 8832
+}

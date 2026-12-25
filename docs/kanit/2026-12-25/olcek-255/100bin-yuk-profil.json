@@ -1,0 +1,41 @@
+{
+ "genel": {
+  "p50": 5529,
+  "p95": 12358,
+  "enCok": 29303
+ },
+ "sunucuProfil": {
+  "ornek": 329052,
+  "mesgulYuzde": 57.7,
+  "kapsayici": [
+   "40.0% (anon) server/app.mjs:1279",
+   "40.0% dispatch server/app.mjs:1141",
+   "40.0% dispatchApp server/app.mjs:1149",
+   "39.5% scoped server/app.mjs:916",
+   "39.5% runScoped server/lib/session-scope.mjs:9",
+   "39.5% (anon) server/app.mjs:918",
+   "39.5% handle server/app.mjs:858",
+   "35.5% query server/lib/db.mjs:377",
+   "28.0% all server/lib/db.mjs:398",
+   "12.0% run server/routes/report-center.mjs:3479",
+   "11.9% (anon) server/routes/report-center.mjs:3542",
+   "11.3% list server/routes/accounts.mjs:525",
+   "11.1% (anon) server/routes/accounts.mjs:748",
+   "10.7% allSettled server/routes/invoices.mjs:806",
+   "9.7% allObligations server/routes/invoices.mjs:947",
+   "9.1% accountPrints server/routes/invoices.mjs:918",
+   "9.0% build server/routes/report-center.mjs:1706",
+   "7.4% get server/lib/db.mjs:397",
+   "6.1% report server/routes/cash.mjs:135",
+   "4.3% compute server/routes/dues.mjs:57",
+   "4.1% (anon) server/routes/dues.mjs:143",
+   "4.0% rows server/lib/bank/money-lines.mjs:364",
+   "3.9% tx server/lib/db.mjs:493",
+   "3.9% run server/lib/integrity.mjs:541",
+   "3.4% post server/lib/bank/post.mjs:580"
+  ]
+ },
+ "hatalar": [
+  "başkasının kaydı görünmedi: OLCEK-30-my32j8d0-B2 · sunucu listesinde sıra 133 / 200 (0: ilk 200'de yok) · ekran {\"satir\":50,\"ust\":[\"18.11.2026 BNK-2026-094414 Bankalar Arası Transfer Garanti BBVA · Ana TL Hesabı T2101 Karşı Hesap Ziraat Bankası · Ana T\",\"18.11.2026 BNK-2026-094414 Bankalar Arası Transfer Ziraat Bankası · Ana TL Hesabı T2101 Karşı Hesap Garanti BBVA · Ana T\",\"18.11.2026 BNK-2026-094412 Banka Masrafı Ziraat Bankası · Ana TL Hesabı T2101 OLCEK-30-my32j8d0 −₺9,65\"],\"pencere\":1} · istekler [{\"at\":154922,\"url\":\"/summary\",\"method\":\"GET\",\"done\":156372},{\"at\":155557,\"url\":\"/accounts\",\"method\":\"GET\",\"done\":157381},{\"at\":157385,\"url\":\"/voucher-meta\",\"method\":\"GET\",\"done\":158291},{\"at\":158712,\"url\":\"/badge\",\"method\":\"GET\",\"done\":158999},{\"at\":159427,\"url\":\"/pos\",\"method\":\"GET\",\"done\":159635},{\"at\":160083,\"url\":\"/badge\",\"method\":\"GET\",\"done\":160323},{\"at\":160324,\"url\":\"/movements\",\"method\":\"GET\",\"done\":160513},{\"at\":160634,\"url\":\"/summary\",\"method\":\"GET\",\"done\":161431},{\"at\":160637,\"url\":\"/accounts\",\"method\":\"GET\",\"done\":161448},{\"at\":161450,\"url\":\"/pos\",\"method\":\"GET\",\"done\":161452},{\"at\":161453,\"url\":\"/movements\",\"method\":\"GET\",\"done\":161474},{\"at\":209040,\"url\":\"/badge\",\"method\":\"GET\",\"done\":209306}]"
+ ]
+}

@@ -1,0 +1,461 @@
+{
+ "makine": {
+  "yuk": "3.00 2.16 1.92 1/187 4977",
+  "bosBellekGB": 14.3,
+  "bosDiskGB": 13.2
+ },
+ "satir": {
+  "001": 101593,
+  "002": 13653
+ },
+ "veriMB": 332,
+ "olcumler": [
+  {
+   "ad": "Programın açılışı",
+   "ms": 9738,
+   "butceMs": null,
+   "donmaMs": null,
+   "bellekMB": 720,
+   "not": "süreç başlatma dahil"
+  },
+  {
+   "ad": "Cari Listesi (ilk sayfa)",
+   "ms": 481,
+   "butceMs": null,
+   "donmaMs": 483,
+   "bellekMB": 737,
+   "not": "",
+   "kb": 213
+  },
+  {
+   "ad": "Cari Listesi (ikinci açılış)",
+   "ms": 158,
+   "butceMs": null,
+   "donmaMs": 158,
+   "bellekMB": 738,
+   "not": "",
+   "kb": 213
+  },
+  {
+   "ad": "Cari arama",
+   "ms": 44,
+   "butceMs": 1000,
+   "donmaMs": 47,
+   "bellekMB": 738,
+   "not": "",
+   "kb": 6
+  },
+  {
+   "ad": "Banka Hareketleri (ilk sayfa)",
+   "ms": 43,
+   "butceMs": 1000,
+   "donmaMs": 43,
+   "bellekMB": 739,
+   "not": "",
+   "kb": 41
+  },
+  {
+   "ad": "Banka Hareketleri (ana hesap)",
+   "ms": 75,
+   "butceMs": 1000,
+   "donmaMs": 78,
+   "bellekMB": 739,
+   "not": "",
+   "kb": 41
+  },
+  {
+   "ad": "Banka Hareketleri'nde arama",
+   "ms": 148,
+   "butceMs": 1000,
+   "donmaMs": 150,
+   "bellekMB": 739,
+   "not": "",
+   "kb": 1
+  },
+  {
+   "ad": "Kasa (bu yıl)",
+   "ms": 1448,
+   "butceMs": null,
+   "donmaMs": 1242,
+   "bellekMB": 982,
+   "not": "",
+   "kb": 21606
+  },
+  {
+   "ad": "Gelir Tablosu",
+   "ms": 1887,
+   "butceMs": null,
+   "donmaMs": 13,
+   "bellekMB": 1145,
+   "not": "",
+   "kb": 6
+  },
+  {
+   "ad": "Bilanço",
+   "ms": 3159,
+   "butceMs": null,
+   "donmaMs": 12,
+   "bellekMB": 1153,
+   "not": "",
+   "kb": 11
+  },
+  {
+   "ad": "Büyük Defter (100 Kasa, bu yıl)",
+   "ms": 1916,
+   "butceMs": null,
+   "donmaMs": 143,
+   "bellekMB": 1153,
+   "not": "",
+   "kb": 27
+  },
+  {
+   "ad": "Banka Bakiye Raporu",
+   "ms": 486,
+   "butceMs": null,
+   "donmaMs": 11,
+   "bellekMB": 1153,
+   "not": "",
+   "kb": 3
+  },
+  {
+   "ad": "Ekran: giriş",
+   "ms": 1203,
+   "butceMs": null,
+   "donmaMs": 2506,
+   "bellekMB": 1153,
+   "not": ""
+  },
+  {
+   "ad": "Ekran: Cari Listesi açılışı",
+   "ms": 312,
+   "butceMs": null,
+   "donmaMs": 160,
+   "bellekMB": 1153,
+   "not": ""
+  },
+  {
+   "ad": "Ekran: Cari araması",
+   "ms": 485,
+   "butceMs": null,
+   "donmaMs": 171,
+   "bellekMB": 1153,
+   "not": ""
+  },
+  {
+   "ad": "Ekran: Banka Hareketleri açılışı",
+   "ms": 1131,
+   "butceMs": null,
+   "donmaMs": 329,
+   "bellekMB": 1153,
+   "not": ""
+  },
+  {
+   "ad": "Yazım: cari tahsilat (nakit)",
+   "ms": 83,
+   "butceMs": 1000,
+   "donmaMs": 82,
+   "bellekMB": 1153,
+   "not": "",
+   "kb": 42
+  },
+  {
+   "ad": "Yazım: cari tahsilat (havale)",
+   "ms": 65,
+   "butceMs": 1000,
+   "donmaMs": 68,
+   "bellekMB": 1153,
+   "not": "",
+   "kb": 43
+  },
+  {
+   "ad": "Yazım: cari ödeme (nakit)",
+   "ms": 155,
+   "butceMs": 1000,
+   "donmaMs": 156,
+   "bellekMB": 1153,
+   "not": "",
+   "kb": 43
+  },
+  {
+   "ad": "Yazım: Banka Fişi (masraf)",
+   "ms": 61,
+   "butceMs": 1000,
+   "donmaMs": 61,
+   "bellekMB": 1153,
+   "not": "",
+   "kb": 2
+  },
+  {
+   "ad": "Yazım: Banka Fişi (masraf), ana hesap (en kalabalık hesap)",
+   "ms": 60,
+   "butceMs": 1000,
+   "donmaMs": 68,
+   "bellekMB": 1153,
+   "not": "",
+   "kb": 2
+  },
+  {
+   "ad": "Yazım: bankalar arası transfer",
+   "ms": 66,
+   "butceMs": 1000,
+   "donmaMs": 69,
+   "bellekMB": 1153,
+   "not": "",
+   "kb": 3
+  },
+  {
+   "ad": "Yazım: satış faturası (peşin)",
+   "ms": 50,
+   "butceMs": 1000,
+   "donmaMs": 51,
+   "bellekMB": 1153,
+   "not": "",
+   "kb": 4
+  },
+  {
+   "ad": "Elle yedek (Tüm Şirketler)",
+   "ms": 791,
+   "butceMs": null,
+   "donmaMs": 792,
+   "bellekMB": 1153,
+   "not": "",
+   "kb": 1
+  },
+  {
+   "ad": "Mutabakat Testi (001)",
+   "ms": 5209,
+   "butceMs": null,
+   "donmaMs": 5214,
+   "bellekMB": 1171,
+   "not": "",
+   "kb": 13
+  },
+  {
+   "ad": "Mutabakat Testi (002)",
+   "ms": 1701,
+   "butceMs": null,
+   "donmaMs": 1705,
+   "bellekMB": 1191,
+   "not": "",
+   "kb": 13
+  },
+  {
+   "ad": "Programın açılışı (5 Ocak, devirden önce)",
+   "ms": 9716,
+   "butceMs": null,
+   "donmaMs": null,
+   "bellekMB": 694,
+   "not": "süreç başlatma dahil"
+  },
+  {
+   "ad": "Devir hazırlığı: 1 taslak fatura silme (002)",
+   "ms": 14,
+   "butceMs": null,
+   "donmaMs": 14,
+   "bellekMB": 800,
+   "not": "",
+   "kb": 0
+  },
+  {
+   "ad": "Devir hazırlığı: 2026 KDV mahsubu, Sırayla Mahsup Et (002)",
+   "ms": 2557,
+   "butceMs": null,
+   "donmaMs": 425,
+   "bellekMB": 1046,
+   "not": "",
+   "kb": 9
+  },
+  {
+   "ad": "Devir ön denetimi (002)",
+   "ms": 1527,
+   "butceMs": 600000,
+   "donmaMs": 12,
+   "bellekMB": 1188,
+   "not": "ön denetim + devir birlikte 10 dk",
+   "kb": 657
+  },
+  {
+   "ad": "Devir (002)",
+   "ms": 5556,
+   "butceMs": 600000,
+   "donmaMs": 130,
+   "bellekMB": 1327,
+   "not": "",
+   "kb": 20
+  },
+  {
+   "ad": "Devir hazırlığı: 1 taslak fatura silme (001)",
+   "ms": 23,
+   "butceMs": null,
+   "donmaMs": 24,
+   "bellekMB": 1327,
+   "not": "",
+   "kb": 0
+  },
+  {
+   "ad": "Devir hazırlığı: 2026 KDV mahsubu, Sırayla Mahsup Et (001)",
+   "ms": 19308,
+   "butceMs": null,
+   "donmaMs": 3108,
+   "bellekMB": 1527,
+   "not": "",
+   "kb": 9
+  },
+  {
+   "ad": "Devir ön denetimi (001)",
+   "ms": 7100,
+   "butceMs": 600000,
+   "donmaMs": 16,
+   "bellekMB": 1960,
+   "not": "ön denetim + devir birlikte 10 dk",
+   "kb": 3436
+  },
+  {
+   "ad": "Devir (001)",
+   "ms": 39988,
+   "butceMs": 600000,
+   "donmaMs": 751,
+   "bellekMB": 2464,
+   "not": "",
+   "kb": 37
+  },
+  {
+   "ad": "Programın açılışı (devirden sonra)",
+   "ms": 2187,
+   "butceMs": null,
+   "donmaMs": null,
+   "bellekMB": 213,
+   "not": "süreç başlatma dahil"
+  },
+  {
+   "ad": "Mutabakat Testi (002, devirden sonra)",
+   "ms": 48,
+   "butceMs": null,
+   "donmaMs": 48,
+   "bellekMB": 246,
+   "not": "",
+   "kb": 13
+  },
+  {
+   "ad": "Mutabakat Testi (001, devirden sonra)",
+   "ms": 208,
+   "butceMs": null,
+   "donmaMs": 210,
+   "bellekMB": 261,
+   "not": "",
+   "kb": 13
+  }
+ ],
+ "devirler": {
+  "002": {
+   "sureler": {
+    "kopya": 143,
+    "plan": 1208,
+    "arsiv": 729,
+    "yeni-yil": 886,
+    "degismez": 1648
+   },
+   "uyarilar": []
+  },
+  "001": {
+   "sureler": {
+    "kopya": 849,
+    "plan": 8199,
+    "arsiv": 6183,
+    "yeni-yil": 7676,
+    "degismez": 13166
+   },
+   "uyarilar": [
+    "Program Yeniden Başlatılacak"
+   ]
+  }
+ },
+ "yeniYilMB": {
+  "002": 39,
+  "001": 275
+ },
+ "olculemeyen": 0,
+ "denetimler": [
+  {
+   "ok": true,
+   "message": "taşınan 11 dosya üretildiği gibi (boy ve sha256; farklı 0)"
+  },
+  {
+   "ok": true,
+   "message": "elle yedek: 2 dosya (iki şirket)"
+  },
+  {
+   "ok": true,
+   "message": "yedek destekofis-001-2026-12-25T14-40-29-064Z-manuel.sqlite (275 MB) integrity_check: ok"
+  },
+  {
+   "ok": true,
+   "message": "yedek destekofis-002-2026-12-25T14-40-29-064Z-manuel.sqlite (39 MB) integrity_check: ok"
+  },
+  {
+   "ok": true,
+   "message": "001 Mutabakat Testi: TAMAM"
+  },
+  {
+   "ok": true,
+   "message": "002 Mutabakat Testi: TAMAM"
+  },
+  {
+   "ok": true,
+   "message": "001 tek kullanıcılı yazımlardan sonra: Kasa 9.148.783,95 (defter 9.148.783,95), Banka 13.098.279,01 (defter 13.098.279,01), farklı hesap 0 / 13"
+  },
+  {
+   "ok": true,
+   "message": "002 tek kullanıcılı yazımlardan sonra: Kasa 1.383.780,82 (defter 1.383.780,82), Banka 6.433.476,63 (defter 6.433.476,63), farklı hesap 0 / 13"
+  },
+  {
+   "ok": true,
+   "message": "sunucu süreci ölçüm boyunca ayakta"
+  },
+  {
+   "ok": true,
+   "message": "002 devir tamamlandı"
+  },
+  {
+   "ok": true,
+   "message": "001 devir tamamlandı"
+  },
+  {
+   "ok": true,
+   "message": "sunucu süreci devir boyunca ayakta"
+  },
+  {
+   "ok": true,
+   "message": "002 devirden sonra: Kasa 1.383.780,82 (defter 1.383.780,82), Banka 6.433.476,63 (defter 6.433.476,63), farklı hesap 0 / 13"
+  },
+  {
+   "ok": true,
+   "message": "002 devirden sonra Mutabakat Testi: TAMAM"
+  },
+  {
+   "ok": true,
+   "message": "002 yeni yıl dosyası: 16 para satırı (devirden önce 13653)"
+  },
+  {
+   "ok": true,
+   "message": "001 devirden sonra: Kasa 9.148.783,95 (defter 9.148.783,95), Banka 13.098.279,01 (defter 13.098.279,01), farklı hesap 0 / 13"
+  },
+  {
+   "ok": true,
+   "message": "001 devirden sonra Mutabakat Testi: TAMAM"
+  },
+  {
+   "ok": true,
+   "message": "001 yeni yıl dosyası: 16 para satırı (devirden önce 101593)"
+  },
+  {
+   "ok": true,
+   "message": "5xx yanıt: 0"
+  }
+ ],
+ "makineSon": {
+  "yuk": "1.67 1.92 1.86 1/193 5305",
+  "bosBellekGB": 14.4,
+  "bosDiskGB": 11.9
+ }
+}

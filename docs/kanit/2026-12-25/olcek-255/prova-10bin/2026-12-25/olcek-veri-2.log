@@ -1,0 +1,18 @@
+makine: {"yuk":"1.03 1.49 1.70 1/185 5842","bosBellekGB":14.4,"bosDiskGB":13.5}
+✓ taşınan 11 dosya üretildiği gibi (boy ve sha256; farklı 0)
+parça 2: açılış 735 ms, iş günü 2026-11-17, bütçe 15 dk, eşzamanlı 16
+  [001] para satırı 10.442 / 10.000 · 5000 yazım, 73 / sn, yazım başına 13.8 ms işlemci · 68 sn · ortanca ms {"Kasa girişi":201,"cari tahsilat havale":208,"cari tahsilat nakit":208,"satış faturası (peşin)":219,"banka masrafı":211,"bankalar arası transfer":206}
+✓ sunucu süreci üretim boyunca ayakta
+✓ 001 Kasa (100): program 1.110.866,82, defter 1.110.866,82, fark 0,00
+✓ 001 Banka (102): program 5.161.855,10, defter 5.161.855,10, fark 0,00
+✓ 001 banka hesapları: 13 hesabın bakiyesi defterle aynı (farklı 0)
+✓ 001 izli yazım: 5875 yazımın her biri veri tabanında bir kez (eksik 0, çift 0, fazla 0; reddedilen 72)
+✓ 002 Kasa (100): program 311.046,99, defter 311.046,99, fark 0,00
+✓ 002 Banka (102): program 5.400.725,80, defter 5.400.725,80, fark 0,00
+✓ 002 banka hesapları: 13 hesabın bakiyesi defterle aynı (farklı 0)
+✓ 002 izli yazım: 741 yazımın her biri veri tabanında bir kez (eksik 0, çift 0, fazla 0; reddedilen 3)
+PARÇA 2: 001 10.442 / 10.000, 002 1.636 / 1.200 para satırı · üretim 68 sn · veri 41 MB · en yüksek bellek 424 MB · boş disk 13.5 GB · TAMAM
+ret: {"001":{"bankalar arası transfer 409 cash-negative":30,"banka masrafı 409 cash-negative":42},"002":{"banka masrafı 409 cash-negative":2,"bankalar arası transfer 409 cash-negative":1}}
+✓ 001 para satırı 10442 ≥ 10000
+✓ 002 para satırı 1636 ≥ 1200
+12 denetim geçti, 0 başarısız

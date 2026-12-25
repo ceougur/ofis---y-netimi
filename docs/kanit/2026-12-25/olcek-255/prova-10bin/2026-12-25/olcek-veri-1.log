@@ -1,0 +1,18 @@
+makine: {"yuk":"0.70 1.61 1.76 1/188 5566","bosBellekGB":14.4,"bosDiskGB":13.5}
+[001] motor: 2000 işlem, 6 doğrulama, 527 beklenen ret, 45 sn; uyuşmazlık 0
+[002] motor: 1000 işlem, 6 doğrulama, 225 beklenen ret, 17 sn; uyuşmazlık 0
+parça 1: açılış 638 ms, iş günü 2026-11-16, bütçe 1.5 dk, eşzamanlı 16
+  [002] para satırı 1.636 / 1.200 · 744 yazım, 85 / sn, yazım başına 12.3 ms işlemci · 9 sn · ortanca ms {"cari tahsilat nakit":175,"Kasa girişi":168,"satış faturası (peşin)":179,"bankalar arası transfer":154,"banka masrafı":164,"cari tahsilat havale":168}
+  [001] para satırı 2.259 / 10.000 · 947 yazım, 82 / sn, yazım başına 12.6 ms işlemci · 12 sn · ortanca ms {"cari tahsilat nakit":175,"satış faturası (peşin)":198,"banka masrafı":180,"Kasa girişi":178,"cari tahsilat havale":181,"bankalar arası transfer":176}
+✓ sunucu süreci üretim boyunca ayakta
+✓ 001 Kasa (100): program 371.996,05, defter 371.996,05, fark 0,00
+✓ 001 Banka (102): program 4.679.264,16, defter 4.679.264,16, fark 0,00
+✓ 001 banka hesapları: 13 hesabın bakiyesi defterle aynı (farklı 0)
+✓ 001 izli yazım: 926 yazımın her biri veri tabanında bir kez (eksik 0, çift 0, fazla 0; reddedilen 21)
+✓ 002 Kasa (100): program 311.046,99, defter 311.046,99, fark 0,00
+✓ 002 Banka (102): program 5.400.725,80, defter 5.400.725,80, fark 0,00
+✓ 002 banka hesapları: 13 hesabın bakiyesi defterle aynı (farklı 0)
+✓ 002 izli yazım: 741 yazımın her biri veri tabanında bir kez (eksik 0, çift 0, fazla 0; reddedilen 3)
+PARÇA 1: 001 2.259 / 10.000, 002 1.636 / 1.200 para satırı · üretim 20 sn · veri 19 MB · en yüksek bellek 399 MB · boş disk 13.5 GB · SÜRECEK
+ret: {"001":{"bankalar arası transfer 409 cash-negative":6,"banka masrafı 409 cash-negative":15},"002":{"banka masrafı 409 cash-negative":2,"bankalar arası transfer 409 cash-negative":1}}
+9 denetim geçti, 0 başarısız

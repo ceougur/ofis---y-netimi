@@ -1,0 +1,32 @@
+{
+  "ad": "olcek-prova/boz-0-temiz",
+  "komut": "node --disable-warning=ExperimentalWarning tools/olcek-veri.mjs --denetle --klasor /root/destek-ortam/olcek-255/boz",
+  "commit": "f323136a0c7757ad84a94b232ae23695d4648822",
+  "dal": "claude/ajan-255-olcek",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-25T14:39:17.148Z",
+  "sure_sn": 2.4,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 8,
+    "gecen": 8,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/olcek-255/kanit/2026-12-25/olcek-prova/boz-0-temiz.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a4a28f6341431dea4",
+  "ham_cikti_sha256": "8dbd0860f5387221655f3c8daaf6f22be93f85d3316f25e976f19b7ea0c66cc1",
+  "ham_cikti_bayt": 773
+}

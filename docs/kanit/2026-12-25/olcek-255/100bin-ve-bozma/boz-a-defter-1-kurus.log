@@ -1,0 +1,10 @@
+makine: {"yuk":"3.22 2.07 1.88 1/186 4377","bosBellekGB":14.4,"bosDiskGB":13.1}
+✗ 001 Kasa (100): program 1.192.952,90, defter 1.192.952,91, fark -0,01
+✓ 001 Banka (102): program 5.463.304,08, defter 5.463.304,08, fark 0,00
+✓ 001 banka hesapları: 13 hesabın bakiyesi defterle aynı (farklı 0)
+✓ 001 izli yazım: 6389 yazımın her biri veri tabanında bir kez (eksik 0, çift 0, fazla 0; reddedilen 77)
+✓ 002 Kasa (100): program 311.282,47, defter 311.282,47, fark 0,00
+✓ 002 Banka (102): program 5.426.824,85, defter 5.426.824,85, fark 0,00
+✓ 002 banka hesapları: 13 hesabın bakiyesi defterle aynı (farklı 0)
+✓ 002 izli yazım: 741 yazımın her biri veri tabanında bir kez (eksik 0, çift 0, fazla 0; reddedilen 3)
+7 denetim geçti, 1 başarısız

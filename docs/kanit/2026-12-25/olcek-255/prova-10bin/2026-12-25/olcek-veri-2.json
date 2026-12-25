@@ -1,0 +1,32 @@
+{
+  "ad": "olcek-veri-2",
+  "komut": "node --disable-warning=ExperimentalWarning tools/olcek-veri.mjs --surdur --son-parca",
+  "commit": "e00255c7bd26b2b4e1d0ac4eff85282528ca7aed",
+  "dal": "claude/ajan-255-olcek",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-25T14:44:37.158Z",
+  "sure_sn": 70,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 12,
+    "gecen": 12,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/olcek-255/son-kanit/2026-12-25/olcek-veri-2.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a4a28f6341431dea4",
+  "ham_cikti_sha256": "3b545bddd48a40cd3a02fe324a9cb165ce264eb67c269b0b5ec54a505e1348ee",
+  "ham_cikti_bayt": 1663
+}

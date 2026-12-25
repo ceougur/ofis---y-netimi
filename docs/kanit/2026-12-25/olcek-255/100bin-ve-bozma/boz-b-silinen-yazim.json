@@ -1,0 +1,43 @@
+{
+  "ad": "olcek-prova/boz-b-silinen-yazim",
+  "komut": "node --disable-warning=ExperimentalWarning tools/olcek-veri.mjs --denetle --klasor /root/destek-ortam/olcek-255/boz",
+  "commit": "f323136a0c7757ad84a94b232ae23695d4648822",
+  "dal": "claude/ajan-255-olcek",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-25T14:39:14.580Z",
+  "sure_sn": 2.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 8,
+    "gecen": 6,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "001 Kasa (100): program 1.192.388,41, defter 1.192.952,90, fark -564,49",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "001 izli yazım: 6389 yazımın her biri veri tabanında bir kez (eksik 1, çift 0, fazla 0; reddedilen 77)",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/olcek-255/kanit/2026-12-25/olcek-prova/boz-b-silinen-yazim.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a4a28f6341431dea4",
+  "ham_cikti_sha256": "da4c6ab49885c50bce554bc4488e22355c3303c4be0f294e313ac09edf0362e8",
+  "ham_cikti_bayt": 776
+}
