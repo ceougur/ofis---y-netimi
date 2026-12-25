@@ -26,7 +26,7 @@ Yama ikisini de kapatır: 25 sabit hücre + 240 rastgele cari (tohum 2, 4, 5), i
 Yer: server/lib/plan-report.mjs:202-203 (`slice` kalanı atar, `fit` yalnız sığan satırı görür). Öneri: son satıra kalan metnin tamamı verilsin, `fit` '…' koysun.
 
 ## İddialar
-- H1 TUTUYOR: 85 cari × 2 dosya; bakiye, cari kartı, taksit, Cari Listesi, Açık Faturalar, yaşlandırma ve taksit raporları önceki kodla aynı (2 caride yalnız aynı günlü iki faturanın sırası farklı: rastgele kimlik; yeni ↔ yeni koşuda da oynar). Kodda da farkın iki parçası yalnız ölçüm satırında çalışır. Vade Takip ekranı ayrıca okunmadı.
+- H1 TUTUYOR: 85 cari × 2 dosya; bakiye, cari kartı, taksit, Cari Listesi, Açık Faturalar, yaşlandırma ve taksit raporları önceki kodla aynı (2 caride yalnız aynı günlü iki faturanın sırası farklı: rastgele kimlik; yama ↔ yeni koşusunda da oynar). Kodda da farkın iki parçası yalnız ölçüm satırında çalışır. Vade Takip ekranı ayrıca okunmadı.
 - H2 TUTMUYOR (Y-1). Sonradan alınan paranın sayılmaması ve tek paranın iki iadeye sayılmaması İLK ödemede doğru.
 - H3 devirli = devirsiz: ölçü, baştan yolu, taksitli kart, Devri Yenile ve 2028'de 25 / 25 hücrede aynı; sonradan yolu TUTMUYOR (Y-2). 'Sadece Bakiyeyi Aktar'da geçmiş yoktur: alacaklı bakiyenin tamamı alınan para sayılır, hücre 5'te gider 12.000 ve bakiye -10.000 kalır (iki yolda da).
 - H4 TUTUYOR: ilk ödemede cümle = kayıt, bütün koşularda (yanlış ölçüyü de aynen söyler: G1'de formda 6.000 açık borç yazar). Sayı API'den okundu.
