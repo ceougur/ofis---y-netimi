@@ -26,7 +26,7 @@ Hücreler gerçek programda: H1 1.200 / −1.200 / −700 / 1.900; H2 0 / 0 / �
 | f 644 çözümü yok; g 1 kuruş eksik | yakalar (tohum 42 işlem 213: beklenmeyen 409) | koşulmadı |
 Eski motorun sayılarına kendi yalancı kırmızıları karışıktır.
 
-**Tohumlar:** 21–28 8 / 8 yeşil (600 işlem, her işlemde doğrulama). DİKKAT: bu koşular M2 / M3'ü az sınıyor; tohum başına 0–4 kart kesintisi var (21'de sayaç yoktu), 8 tohumda çok kartlı iptal kesintisi 1. Bu yüzden a, d, e, e2, i, h tek tohumluk motor koşusunda da yeşil kaldı; tablodaki paylar kendi dizilerimden.
+**Tohumlar:** 21–28 8 / 8 yeşil (600 işlem, her işlemde doğrulama). DİKKAT: bu koşular M2 / M3'ü az sınıyor; tohum başına 0–4 kart kesintisi var (21'de sayaç yoktu), 8 tohumda çok kartlı iptal kesintisi 1. Bu yüzden a, d, e, e2, i tek tohumluk motor koşusunda da yeşil kaldı (h süre sınırına takıldı, belirsiz); tablodaki paylar kendi dizilerimden.
 **Kalıcı test:** 8 gün (yıl / ay sonu, 29 Şubat, 23:58, 00:01) × 2 saat dilimi 16 / 16; tam dosya Istanbul / UTC / New York 6 / 6; bozuk a, b, c, f, g'de kırmızı (dişi var). Satır sonu ya da dosya yolu okumuyor.
 **Karar çelişkisi:** S206, S226, S234, S-C5C-4, K6 eki ile çelişki görmedim (iş listeleri ve C7B §16.4 arandı, baştan sona okunmadı).
 **SONRAKİ SÜRÜME:** yok. **DOĞRULANMADI:** B1'in motorun kendi rastgele koşusunda çıkması (hedefli 10 tohumda çok kartlı iptal kesintisi yalnız birinde oldu, yeşildi).
