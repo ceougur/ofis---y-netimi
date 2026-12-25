@@ -40,6 +40,8 @@ process.on("message", async message => {
     process.send({ cmd: "auto-backup", ms: performance.now() - started, results, error });
   } else if (message.cmd === "loop-reset") {
     loop.reset();
+    // Sıfırlamadan sonraki ilk örnek yalnız başlangıç anıdır (süre yazılmaz): iki aralık beklenir, yoksa hemen ardından gelen işin donması hiç ölçülmez.
+    await new Promise(resolve => setTimeout(resolve, 40));
     process.send({ cmd: "loop-reset" });
   } else if (message.cmd === "loop") {
     // Son durma ancak bir sonraki zamanlayıcı turunda örneklenir: iki örnekleme aralığı beklenir, yoksa kısa işin donması 0 okunur.

@@ -134,12 +134,15 @@ export function machine(dir) {
 /**
  * HTTP istemcisi (test/helpers.mjs createClient ile aynı yüz): bağlantılar açık tutulur ve ZAMAN AŞIMI YOKTUR. fetch 300 sn'de yanıt başlığı
  * gelmezse bağlantıyı keser; 1.000.000 satırda dakikalarca süren iş "koptu" sanılırdı. Bağlantı gerçekten koparsa istek hata verir.
+ * Tek istisna, tarayıcının da yaptığı: sunucunun boşta diye kapattığı ESKİ bağlantıya denk gelen istek (yanıtın tek baytı gelmeden ECONNRESET) yeni bağlantıyla bir
+ * kez yinelenir; yazımlar istek kimliği taşır, çift kayıt olsaydı iz denetimi (D2) yakalar. Sayısı baglanti.yinelenen'de, sonuca yazılır.
  */
+export const baglanti = { yinelenen: 0 };
 export function createClient(base, { sockets = 64 } = {}) {
   const agent = new http.Agent({ keepAlive: true, maxSockets: sockets });
   const origin = new URL(base);
   let cookie = "";
-  const send = (method, url, body, headers = {}) =>
+  const send = (method, url, body, headers = {}, ikinci = false) =>
     new Promise((resolve, reject) => {
       const request = http.request({ agent, host: origin.hostname, port: origin.port, method, path: url, headers: { ...headers, ...(cookie ? { cookie } : {}), ...(body === undefined ? {} : { "content-length": Buffer.byteLength(body) }) } }, response => {
         const chunks = [];
@@ -151,7 +154,11 @@ export function createClient(base, { sockets = 64 } = {}) {
           resolve({ status: response.statusCode, buffer: Buffer.concat(chunks), type: response.headers["content-type"] || "", headers: new Headers(Object.entries(response.headers).map(([key, value]) => [key, String(value)])) });
         });
       });
-      request.on("error", reject);
+      request.on("error", error => {
+        if (ikinci || !request.reusedSocket || error.code !== "ECONNRESET" || request.res) return reject(error);
+        baglanti.yinelenen += 1;
+        send(method, url, body, headers, true).then(resolve, reject);
+      });
       request.end(body);
     });
   const json = async (method, url, body, extra = {}) => {

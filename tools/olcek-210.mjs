@@ -32,7 +32,7 @@ import os from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { ekranKaydet } from "./olcek-ekran.mjs";
-import { PASS, SCREEN_USERS, STAFF_PASS, amountText, companyFiles, countMoney, createClient, dayStart, log, machine, options, pct, programBalances, r0, scoped, sleep, staffName, startServer, tarayiciSaati, tl, unwrap, at } from "./olcek-ortak.mjs";
+import { PASS, SCREEN_USERS, STAFF_PASS, amountText, baglanti, companyFiles, countMoney, createClient, dayStart, log, machine, options, pct, programBalances, r0, scoped, sleep, staffName, startServer, tarayiciSaati, tl, unwrap, at } from "./olcek-ortak.mjs";
 import { beklenen } from "./olcek-veri.mjs";
 
 const opt = options(process.argv.slice(2));
@@ -263,6 +263,11 @@ async function level(users, info) {
   }
 
   // ---------- Tarayıcı pencereleri ----------
+  // Açık listede kaydın hâli, İşlem No'larla (tasarım D8): göründü; taştı (liste güncel, ondan yeni kayıtlar ilk sayfayı doldurmuş); liste geride (henüz yenilenmedi —
+  // süre konusu); KAYIP (listede hem ondan yeni hem ondan eski kayıt var, kendisi yok — yalnız bu doğruluk hatasıdır).
+  const islemNo = value => Number(/BNK-\d{4}-(\d+)/.exec(typeof value === "string" ? value : JSON.stringify(value ?? ""))?.[1] || 0);
+  const ekrandakiNolar = page => page.$$eval(".hof-bank-modal .hof-bank-moves tbody tr[data-event]", list => list.map(row => Number(/BNK-\d{4}-(\d+)/.exec(row.textContent)?.[1] || 0)).filter(Boolean)).catch(() => []);
+  const listedeki = (nolar, no) => (!no || !nolar.length ? "okunamadı" : nolar.includes(no) ? "göründü" : nolar.every(item => item > no) ? "taştı" : nolar.every(item => item < no) ? "liste geride" : "KAYIP");
   const { chromium } = await import("playwright");
   const browser = await chromium.launch();
   const MODAL = ".hof-modal-backdrop.is-visible";
@@ -497,6 +502,7 @@ async function level(users, info) {
           // SINIR'ın kök nedeni; zorla üretimi test/e2e/banka-230-hareket-yaris.mjs). Yanıtlanan sorular, POST durumları ve formdaki hata kayda girer.
           const saved = await ekranKaydet(page, { submit: 'form.hof-bank-voucher button[type="submit"]', rows: rowsSel, needle: own, timeoutMs: SABIR, modal: MODAL });
           item.kaydetListedeMs = saved.listedeMs;
+          if (saved.listedeMs === -1) item.kaydetNolar = await ekrandakiNolar(page);
           item.kaydetOnay = saved.onaylar;
           item.kaydetDurum = saved.durumlar;
           item.kaydetHata = saved.hata;
@@ -520,9 +526,17 @@ async function level(users, info) {
           item.baskasininDurum = response.status;
           if (response.status === 200) book("001", "bank", -amount, bank.id);
           else screen.hatalar.push(`başkasının masrafı ${response.status} ${JSON.stringify(response.data).slice(0, 160)}`);
-          const seen = await page.waitForFunction(needle => [...document.querySelectorAll(".hof-bank-modal .hof-bank-moves tbody tr[data-event]")].some(row => new RegExp(`${needle}(?![0-9])`).test(row.textContent)), other, { timeout: SABIR }).then(() => true).catch(() => false);
-          item.baskasininKaydiMs = seen ? r0(performance.now() - posted) : -1;
+          const no = islemNo(response.data);
+          await page.waitForFunction(({ needle, no }) => {
+            const rows = [...document.querySelectorAll(".hof-bank-modal .hof-bank-moves tbody tr[data-event]")];
+            if (rows.some(row => new RegExp(`${needle}(?![0-9])`).test(row.textContent))) return true;
+            const nolar = rows.map(row => Number(/BNK-\d{4}-(\d+)/.exec(row.textContent)?.[1] || 0)).filter(Boolean);
+            return Boolean(no && nolar.length && nolar.every(item => item > no));
+          }, { needle: other, no }, { timeout: SABIR }).catch(() => null);
+          item.baskasininListede = response.status === 200 ? listedeki(await ekrandakiNolar(page), no) : "yazılmadı";
+          if (item.baskasininListede === "göründü") item.baskasininKaydiMs = r0(performance.now() - posted);
           item.baskasininApiMs = r0(apiMs);
+          if (item.baskasininListede !== "göründü") screen.hatalar.push(`başkasının kaydı ${other}: ${item.baskasininListede} (${Math.round((performance.now() - posted) / 1000)} sn) · istekler ${JSON.stringify(requestTrail().slice(-8))}`);
         }
       } catch (error) {
         item.hata = String(error.message || error).split("\n")[0].slice(0, 200);
@@ -626,7 +640,10 @@ async function level(users, info) {
     if (rows.length === 1) book("001", "bank", -item.kaydetTutar, item.kaydetHesap);
     else if (rows.length > 1) hatalar.push(`ekrandan masraf ${item.kaydetIz} veritabanında ${rows.length} kez (çift kayıt)`);
     // Görünmeyen kayıt: yazılmış mı (liste gecikmesi) yoksa hiç yazılmamış mı (soru/hata) kayıtta ayrı okunur (13.10.2026 kök neden dersi).
-    if (item.kaydetListedeMs === -1 && rows.length === 1) screen.hatalar.push(`ekrandan masraf ${item.kaydetIz} kaydedildi ama ${SABIR / 1000} sn'de listede görünmedi`);
+    if (item.kaydetListedeMs === -1 && rows.length === 1) {
+      item.kaydetListede = listedeki(item.kaydetNolar || [], islemNo(rows[0]));
+      screen.hatalar.push(`ekrandan masraf ${item.kaydetIz} kaydedildi, ${SABIR / 1000} sn'de listede görünmedi: ${item.kaydetListede}`);
+    }
     if (item.kaydetListedeMs === -1 && rows.length === 0) screen.hatalar.push(`ekrandan masraf ${item.kaydetIz} KAYDEDİLMEDİ (sorular ${JSON.stringify(item.kaydetOnay || [])}, POST ${JSON.stringify(item.kaydetDurum || [])}, form hatası “${item.kaydetHata || ""}”)`);
   }
 
@@ -749,6 +766,7 @@ async function level(users, info) {
   };
   result.sunucu.besyuz = samples.filter(sample => sample.status >= 500).length;
   result.sunucu.kopan = samples.filter(sample => !sample.status).length;
+  result.sunucu.yinelenenBaglanti = baglanti.yinelenen;
   check(!(unexpected.length), `beklenmeyen yanıt: ${JSON.stringify(result.sunucu.beklenmeyen)}`);
   const cariLags = screen.cari.flatMap(item => item.lags);
   const cariSearch = screen.cari.map(item => item.searchMs);
@@ -771,13 +789,16 @@ async function level(users, info) {
     dahaFazlaDurumlari: screen.banka.filter(item => item.dahaFazlaDurum).slice(0, 3).map(item => item.dahaFazlaDurum),
     kaydetListede: stat(field(screen.banka, "kaydetListedeMs")),
     kaydetGorunmedi: screen.banka.filter(item => item.kaydetListedeMs === -1).length,
+    kaydetYazilmadi: screen.banka.filter(item => item.kaydetIz && item.kaydetListedeMs === -1 && !item.veritabaninda).length,
+    kaydetListedeDurum: screen.banka.filter(item => item.kaydetListede).map(item => item.kaydetListede),
     bankaTur: screen.banka.length,
     bankaYenidenAcilis: screen.banka.filter(item => item.yenidenAcildi).length,
     // Ekrandan kaydedilen her masraf: iz, tutar (kuruş), veri tabanında kaç kez (1 olmalı), listede görünme süresi, yanıtlanan sorular
     // (Benzer İşlem / Eksi Bakiye), POST /vouchers durumları, formda kalan hata (boş olmalı).
     kaydedilenler: screen.banka.filter(item => item.kaydetIz).map(item => ({ iz: item.kaydetIz, kurus: item.kaydetTutar, veritabaninda: item.veritabaninda, listedeMs: item.kaydetListedeMs, sorular: item.kaydetOnay || [], post: item.kaydetDurum || [], hata: item.kaydetHata || "" })),
     baskasininKaydiListede: stat(field(screen.banka, "baskasininKaydiMs")),
-    baskasininKaydiGorunmedi: screen.banka.filter(item => item.baskasininKaydiMs === -1).length,
+    baskasininKaydiGorunmedi: screen.banka.filter(item => item.baskasininListede && item.baskasininListede !== "göründü").length,
+    baskasininListedeDurum: screen.banka.filter(item => item.baskasininListede).map(item => item.baskasininListede),
     raporlarAcilis: stat(field(screen.rapor, "raporlarAcilisMs")),
     bankaBakiyeOnIzleme: stat(field(screen.rapor, "onIzlemeMs")),
     pdf: { ...stat(field(screen.rapor, "pdfMs")), durumlar: [...new Set(screen.rapor.map(item => item.pdfDurum).filter(Boolean))], bayt: screen.rapor.find(item => item.pdfBayt)?.pdfBayt ?? null },
@@ -790,7 +811,8 @@ async function level(users, info) {
     hatalar: screen.hatalar,
   };
   check(!(screen.rapor.some(item => item.pdfDurum && item.pdfDurum !== 200) || screen.rapor.some(item => item.excelDurum && item.excelDurum !== 200)), "ekran: PDF/Excel 200 dönmedi");
-  check(!(result.ekran.kaydetGorunmedi || result.ekran.baskasininKaydiGorunmedi), `ekran: kayıt listede görünmedi (kendi ${result.ekran.kaydetGorunmedi}, başkası ${result.ekran.baskasininKaydiGorunmedi})`);
+  const kayip = [...result.ekran.kaydetListedeDurum, ...result.ekran.baskasininListedeDurum].filter(durum => durum === "KAYIP" || durum === "okunamadı").length;
+  check(!(result.ekran.kaydetYazilmadi || kayip), `ekran: kaydedilmeyen masraf ${result.ekran.kaydetYazilmadi}, güncel listede bulunmayan kayıt ${kayip}`);
   result.yedekler = backups;
   result.sonra = after;
   result.paraSatiri = { once: moneyBefore, sonra: moneyAfter };

@@ -47,6 +47,8 @@ DOĞRULUK — biri tutmazsa BAŞARISIZ:
 | D7 | Para satırı | 001 ≥ 1.000.000, 002 ≥ 120.000 |
 | D8 | PDF / Excel yanıtı 200; ekrandan yazılan kayıt listede görünür | hepsi |
 
+D8'in 25.12.2026 netleştirmesi (asıl koşudan önce; 100.000 satır, 30 kullanıcı provasında yanlış kırmızı çıktı): açık liste en yeni 50 satırı gösterir; başkasının kaydı, liste yenilenene kadar ondan yeni 50 satırın gerisine düşebilir (yeniden üretildi: kayıt sunucu listesinde 133. sıradaydı, ekrandaki liste günceldi). Hâl İşlem No'larla okunur: "göründü", "taştı", "liste geride" (süre konusu, yazılır), "KAYIP" (listede hem yenisi hem eskisi var, kendisi yok). Kırmızı yapan: KAYIP, okunamayan ve ekrandan kaydedilip veri tabanında olmayan kayıt.
+
 SÜRE — bulgu değil ölçümdür, bütçeyle yan yana yazılır:
 | Ölçüm | Bütçe (nereden) |
 |---|---|
