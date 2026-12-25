@@ -185,11 +185,11 @@ export function client(base) {
 }
 
 // Servisi ayrı süreçte açar (hizmet.mjs). Günlük (stdout + stderr) kurulum kökünde logs\servis.log'a yazılır (nssm gibi).
-export async function startService(installRoot, { feed, timings, quiet, retryDelays, tz, port = 0 } = {}) {
+export async function startService(installRoot, { feed, timings, quiet, retryDelays, tz, port = 0, portTut } = {}) {
   const logFile = path.join(installRoot, "logs", "servis.log");
   mkdirSync(path.dirname(logFile), { recursive: true });
   let text = "";
-  const env = { ...process.env, GUNCELLEME_TEST: JSON.stringify({ installRoot, feed, trustedKeys: keysOnce().trusted, timings, quiet, retryDelays, port }), HUKUK_ADMIN_PASSWORD: ADMIN_PASSWORD, HUKUK_LOG_LEVEL: "warn", HUKUK_DATASET_AUTOSYNC: "0", HUKUK_LICENSE_URL: "http://127.0.0.1:9", HUKUK_DATA_DIR: "", HUKUK_BACKUP_DIR: "" };
+  const env = { ...process.env, GUNCELLEME_TEST: JSON.stringify({ installRoot, feed, trustedKeys: keysOnce().trusted, timings, quiet, retryDelays, port, portTut }), HUKUK_ADMIN_PASSWORD: ADMIN_PASSWORD, HUKUK_LOG_LEVEL: "warn", HUKUK_DATASET_AUTOSYNC: "0", HUKUK_LICENSE_URL: "http://127.0.0.1:9", HUKUK_DATA_DIR: "", HUKUK_BACKUP_DIR: "" };
   if (tz) env.TZ = tz;
   const child = fork(path.join(HERE, "hizmet.mjs"), [], { env, execArgv: ["--disable-warning=ExperimentalWarning"], stdio: ["ignore", "pipe", "pipe", "ipc"] });
   const sink = chunk => {

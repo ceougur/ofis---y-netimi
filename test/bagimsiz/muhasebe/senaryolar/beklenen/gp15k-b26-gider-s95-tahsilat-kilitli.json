@@ -1,0 +1,102 @@
+{
+ "ad": "gp15k-b26-gider-s95-tahsilat-kilitli",
+ "dallar": {
+  "A": {
+   "acilis_olabilir": [],
+   "degismezler": {
+    "canli": {
+     "aktif_pasif": [],
+     "buyuk_defter_mizan": [],
+     "gt_bilanco_kar": [],
+     "kasa_acilis_ilk": [],
+     "kdv_mahsup": [],
+     "madde_dengesi": [],
+     "mizan_dengesi": [],
+     "modul_defter": [],
+     "s127_tek_yazim": [],
+     "tahmini_aylik_toplam": [],
+     "tyk": []
+    }
+   },
+   "devirler": [],
+   "raporlar": {
+    "mz": {
+     "ana": {
+      "102": {
+       "alacak": 800000,
+       "bakiye": 4200000,
+       "borc": 0,
+       "devir": 5000000
+      },
+      "336": {
+       "alacak": 300000,
+       "bakiye": -4500000,
+       "borc": 800000,
+       "devir": -5000000
+      },
+      "602": {
+       "alacak": 0,
+       "bakiye": -500000,
+       "borc": 0,
+       "devir": -500000
+      },
+      "760": {
+       "alacak": 0,
+       "bakiye": 300000,
+       "borc": 300000,
+       "devir": 0
+      },
+      "770": {
+       "alacak": 0,
+       "bakiye": 500000,
+       "borc": 0,
+       "devir": 500000
+      }
+     },
+     "bas": "2027-01-01",
+     "satirlar": {
+      "102.B1": {
+       "alacak": 800000,
+       "bakiye": 4200000,
+       "borc": 0,
+       "devir": 5000000
+      },
+      "336|D1": {
+       "alacak": 300000,
+       "bakiye": -4500000,
+       "borc": 800000,
+       "devir": -5000000
+      },
+      "602.90": {
+       "alacak": 0,
+       "bakiye": -500000,
+       "borc": 0,
+       "devir": -500000
+      },
+      "760": {
+       "alacak": 0,
+       "bakiye": 300000,
+       "borc": 300000,
+       "devir": 0
+      },
+      "770.90": {
+       "alacak": 0,
+       "bakiye": 500000,
+       "borc": 0,
+       "devir": 500000
+      }
+     },
+     "son": "2027-01-31",
+     "toplam": {
+      "alacak": 1100000,
+      "bakiye": 0,
+      "borc": 1100000,
+      "devir": 0
+     }
+    }
+   },
+   "redler": []
+  }
+ },
+ "dil": "muhasebe-kahin/1"
+}

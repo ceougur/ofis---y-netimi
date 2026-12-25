@@ -13,6 +13,7 @@
 // 2.5.3 P2 — DEĞİŞEN BEKLENTİLER (S-KDVB-1 = A / B 251, KB2-1 = A, KB2-5 = A, S-O1K-1 = A — BM-253-P2-OKU): satırın ayı AZALIŞIN ayı ('bu aya'); KDV Mahsup Fişi listesi yeniden yapılacak
 // Aralık'ı 'Mahsuptan Sonra Değişti' gösterir (B 241); adımsız devirsizde Ocak Aralık'ın azalışını DÜŞMEZ (Ocak 40, 191 −60); (d) iki ay ayrı satır; (f) önceki yılın artığı DURDURUR,
 // 'Aralık 2026'yı mahsup edin'; (j) devirden önce yapılmış Ocak mahsubu azalışı karşılamaz — DURUR. Her değişiklik satırında '2.5.3 P2' notu.
+import { kdvKaldir } from "./fixtures/kdv-azalt-255.mjs";
 import "./fixtures/surec-saati-sabah.mjs";
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
@@ -46,7 +47,8 @@ after(async () => {
 let seq = 0;
 const inv = (api, kind, accountId, issueDate, price, name) =>
   must(`${kind} ${issueDate}`, api.post("/api/workspace/invoices", { kind, accountId, number: kind === "purchase" ? `A-${issueDate}-${(seq += 1)}` : undefined, issueDate, lines: [{ name, qty: 1, unitPrice: price, discountRate: 0, vatRate: 20 }], payment: { cash: [], cheques: [], endorse: [], rest: "open", dueDate: "2027-03-31" }, force: true }));
-const cancel = (api, id) => must(`iptal ${id}`, api.del(`/api/workspace/invoices/${id}?reason=hata&force=1&cashForce=1`));
+// S-255-3 / S-MMI-1 = A (2.5.5): mahsup edilmiş ayın belgesi silinmez, iptali kendi ayını değiştirmez → azalış Düzenle ile.
+const cancel = (api, id) => must(`Düzenle (KDV'siz) ${id}`, kdvKaldir(api, id));
 const offset = async (api, month) => (await must(`mahsup ${month}`, api.post("/api/workspace/tax/vat-offset", { month }))).offset;
 const activeOffsets = async api => ((await must("mahsup listesi", api.get("/api/workspace/tax/vat-offset"))).offsets || []).filter(row => row.status === "active");
 
@@ -345,7 +347,7 @@ describe("son-o1 (h) — Devri Yenile: oturumda mahsuptan sonra azalan İndirile
     sides.push(after);
     roots.push(after.server.root);
     const job = await yenileBaslat(after.api, ROOT);
-    await must("oturumda Aralık alışı iptal", after.api.del(oturumOf(`/api/workspace/invoices/${ids.alis}?reason=hata&force=1&cashForce=1`, ROOT, job)));
+    await must("oturumda Aralık alışı Düzenle (KDV'siz)", kdvKaldir(after.api, ids.alis, url => oturumOf(url, ROOT, job)));
     const bitti = await bitir001(after.api, job);
     const neden = (bitti.nedenler || []).find(row => row.kod === KOD);
     assert.ok(neden, `Bitir bu nedenle durmalı: ${JSON.stringify(bitti.nedenler || bitti).slice(0, 900)}`);

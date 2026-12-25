@@ -1,0 +1,83 @@
+{
+  "ad": "para-2-kahin-defter-eski",
+  "komut": "npm run test:kahin-defter",
+  "commit": "59d5c72818e4edf43d75a1c7854c230cbb6ef766",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T18:04:42.702Z",
+  "sure_sn": 6.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "kahin-defter",
+    "toplam": 187,
+    "gecen": 177,
+    "basarisiz": 10,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 10 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "mizan K_EYLUL_MAHSUP 190: program 721,00 · kâhin 761,00",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "mizan K_EYLUL_MAHSUP 391: program 40,00 · kâhin 0,00",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "mizan K_EKIM_ONCE 190: program 721,00 · kâhin 761,00",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "mizan K_EKIM_ONCE 391: program -9.960,00 · kâhin -10.000,00",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "mizan K_GERI_ALINDI 190: program 721,00 · kâhin 761,00",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "mizan K_GERI_ALINDI 391: program -9.960,00 · kâhin -10.000,00",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "mizan K_SON 360: program 320,00 · kâhin 360,00",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "mizan K_SON 391: program -360,00 · kâhin -400,00",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "KDV 2026-09 hesaplanan (391): program 2.095,00 · kâhin 2.055,00",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "KDV 2026-11 hesaplanan (391): program -840,00 · kâhin -800,00",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-24/para-2-kahin-defter-eski.log",
+  "klasor": "/root/destek-ortam/para-2/eski",
+  "ham_cikti_sha256": "93916eff470c1f41572e6a4b8abd13224fab1c5ace6f2f2198c1a33d2c125f36",
+  "ham_cikti_bayt": 3501
+}

@@ -4,22 +4,26 @@
 // Tek kaynaklar OKUNUR, DEĞİŞTİRİLMEZ: karma yevmiye (routes/ledger.mjs build / book), tek borç sırası (lib/obligation-queue.mjs buildObligations + lib/obligation-input.mjs
 // girdi kurucusu), şüpheli ayırıcısı (lib/doubtful-gl.mjs allocateDoubtful + lib/bank/doubtful.mjs yükleyicileri), stok değerlemesi (lib/stock-valuation.mjs), mali tablo
 // hesabının kapanış günü (lib/financial-statements.mjs closingDayOf), Kural Farkı planı (lib/ledger-opening.mjs). Hiçbir işlevin davranışı değişmedi; dışa açılan işlev yok.
+import { vatPeriodMap } from "../invoice-cancel.mjs";
 import { createHash } from "node:crypto";
 import { buildObligations, devirLooseOf, openCardPieces } from "../obligation-queue.mjs";
 import { createObligationInput } from "../obligation-input.mjs";
 import { allocateDoubtful } from "../doubtful-gl.mjs";
 import { doubtfulCredits, doubtfulRows } from "../bank/doubtful.mjs";
 import { createStockValuation, loadValuationInput } from "../stock-valuation.mjs";
-import { closingDayOf } from "../financial-statements.mjs";
+import { closingDayOf, priorResultsOf } from "../financial-statements.mjs";
 import { bookTypeOf } from "../book-type.mjs";
 import { LEDGER_RULE_VERSION, localDayOf, reconcile, trialBalance } from "../general-ledger.mjs";
+import { taxSharesOfEntries } from "../tax-shares.mjs";
 import { vatCarryWalk, vatOpeningResidue } from "../vat-carry.mjs";
 import { CLOSE_RULE_WAIVE, closeDaySql } from "../accounts.mjs";
 import { postedRuleDiffCorrections, ruleDiffCorrectionPlan, ruleDiffCorrectionYear } from "../ledger-opening.mjs";
 import { INVOICE_KINDS } from "../invoice-math.mjs";
 import { voucherNoText } from "../ledger-vouchers.mjs";
+import { createExpensePayment, isAdvanceItem } from "../expense-payment.mjs";
 import { correctedThrough, createLockGuide } from "../lock-guide.mjs";
 import { doubtfulPieceOf, movementDayOf } from "./doubtful-piece.mjs";
+import { historyRows } from "./history.mjs";
 import { dayAfter } from "./plan.mjs";
 import { DEVIR_YEARS_KEY, devirYearsOfSetting } from "./archives.mjs";
 import { kdvMahsupSonrasiAylar, tersKayitKSonrasiOlgusu } from "./preflight.mjs";
@@ -41,6 +45,8 @@ export const PLAN_IMPORT_DAY = "date(created_at, 'localtime')";
  */
 export const excelLateSql = (e, k = "?") =>
   `(${e}.opening = 1 AND ${e}.kind = 'in' AND COALESCE(${e}.devir_run, '') = '' AND ${e}.date > ${k} AND ${e}.plan_id IN (SELECT x.id FROM plans x WHERE COALESCE(x.import_id, '') <> '' AND COALESCE(x.covers_balance, 0) = 0 AND COALESCE(NULLIF(x.registered_on, ''), substr(x.created_at, 1, 10)) <= ${k}))`;
+/** 2.5.5 (göç 69): devrin borç sırası geçmişinin günü = devredilen yıldan sonraki ilk gün (öbür devir satırları gibi K+1) → sonraki devirde ≤K budanır, arşivde kalır. */
+export const DEVIR_HISTORY_DAY = "((CAST(year AS INTEGER) + 1) || '-01-01')";
 export const DEVIR_TABLE_CLASSES = Object.freeze({
   users: { sinif: "O" }, roles: { sinif: "O" }, sessions: { sinif: "O" }, mobile_access: { sinif: "O" }, mobile_codes: { sinif: "O" }, mobile_devices: { sinif: "O" }, mobile_sessions: { sinif: "O" },
   settings: { sinif: "D" }, records: { sinif: "D" }, overrides: { sinif: "D" }, deleted_records: { sinif: "D" }, notes: { sinif: "D" }, phones: { sinif: "D" }, liens: { sinif: "D" },
@@ -66,6 +72,8 @@ export const DEVIR_TABLE_CLASSES = Object.freeze({
   vat_invoice_openings: { sinif: "B", date: "date" },
   // 2.5.2 D4a TUR 6 (göç 61; S-D4B1-1): ürün kartı fiyat geçmişi para değildir, dokunulmaz (iki dosyada aynen; sonraki devir yalnız kendi K'sinden sonraki değişikliği okur).
   stock_price_history: { sinif: "D" },
+  // 2.5.5 (göç 69): devrin borç sırası geçmişi (cari başına yıl satırı; yalnız devir yazar) eski yılın kaydıdır — sıradan devirde yeni yıla taşınmaz.
+  devir_history: { sinif: "B", date: DEVIR_HISTORY_DAY },
   ledger_snapshots: { sinif: "B", date: "date" }, ledger_snapshot_runs: { sinif: "B", date: "through" }, ledger_valuation_cards: { sinif: "B", date: "(SELECT r.through FROM ledger_snapshot_runs r WHERE r.no = t.run)" },
   pos_sales: { sinif: "A", date: "date" }, pos_items: { sinif: "A", date: "value_date" }, bank_plans: { sinif: "A", date: "planned_date" }, bank_jobs: { sinif: "A", date: "due_date" },
   trash: { sinif: "A", date: "substr(deleted_at, 1, 10)" }, cheques: { sinif: "A", date: "issue_date" }, cheque_events: { sinif: "A", date: "date" }, cheque_collections: { sinif: "A", date: "given_date" },
@@ -157,7 +165,12 @@ export function cardPricesAtCut(store, input, K) {
   if (!prices.size) return input;
   return { ...input, items: input.items.map(item => (prices.has(item.id) ? { ...item, unitPriceE4: Math.round(prices.get(item.id) * 10000) } : item)) };
 }
-/** Map(ürün → K günü sonundaki kart fiyatı) — yalnız K'den sonra fiyatı değişmiş ürünler. */
+/**
+ * Map(ürün → K günü sonundaki kart fiyatı) — yalnız K'den sonra fiyatı değişmiş ürünler.
+ * S-255-28 = A (KULLANICI, 24.12.2026): K günü kartında HİÇ fiyat olmayan ürün, K'ye kadar tarihli son FİYATLI girişinin fiyatıyla devredilir (kart ya da giriş Ocak'ta girilmiş, tarihi Aralık);
+ * fiyatlı girişi de yoksa 0 kalır. Kartında fiyat yazan ürün değişmez (S-D4B1-1). Yalnız değeri KARTTAN gelen üründe: yıl içi açılışı ya da önceki yıldan kalan miktarı olan ürünün değeri
+ * ağırlıklı ortalamadır (stock-valuation valueOf); fiyatsız açılmış stok 2.5.4'teki gibi 0 ile devredilir, arşivin kartı da değişmez.
+ */
 export function cutPricesOf(store, K) {
   const out = new Map();
   if (!has(store, "stock_price_history")) return out;
@@ -166,6 +179,18 @@ export function cutPricesOf(store, K) {
     const day = localDayOf(row.changedAt);
     if (day && day > K) out.set(row.itemId, Number(row.oldPrice) || 0);
   }
+  const bare = store.all("SELECT id FROM stock_items WHERE COALESCE(unit_price, 0) = 0").map(row => row.id).filter(id => !out.has(id));
+  for (const [id, price] of out) if (!(price > 0)) bare.push(id);
+  if (!bare.length) return out;
+  const yearStart = `${K.slice(0, 4)}-01-01`;
+  const price = "CASE WHEN COALESCE(m.invoice_id, '') <> '' THEN m.amount / m.qty ELSE m.unit_price END";
+  for (const row of store.all(
+    `SELECT m.item_id AS itemId, ${price} AS price FROM json_each(?1) j CROSS JOIN stock_moves m ON m.item_id = j.value
+      WHERE m.kind = 'in' AND m.reason = '' AND m.date <= ?2 AND m.qty > 0 AND ${price} > 0
+        AND NOT EXISTS (SELECT 1 FROM stock_moves o WHERE o.item_id = m.item_id AND o.is_opening = 1 AND o.date BETWEEN ?3 AND ?2)
+        AND (SELECT COALESCE(SUM(CASE o.kind WHEN 'in' THEN o.qty ELSE -o.qty END), 0) FROM stock_moves o WHERE o.item_id = m.item_id AND o.date < ?3) <= 0
+      ORDER BY m.date, m.rowid`, JSON.stringify(bare), K, yearStart,
+  )) out.set(row.itemId, Math.round(row.price * 10000) / 10000);
   return out;
 }
 const minor = value => Math.round((Number(value) || 0) * 100);
@@ -288,7 +313,8 @@ function chequesAt(store, K) {
   const out = [];
   for (const row of rows) {
     if (!row.stateK) continue; // K'den sonra alınmış / verilmiş evrak
-    let state = row.stateK;
+    // Önceki devrin olayı bankadaki evrakta "bank" yazar; evrakın kendi durumu portföydür, bankada oluşunu yalnız açık tahsil kaydı söyler.
+    let state = row.stateK === "bank" ? "portfolio" : row.stateK;
     if (state === "portfolio" && Number(row.inBank) > 0) state = "bank";
     const open = ["portfolio", "bank", "endorsed", "bounced", "pending"].includes(state);
     if (!open) continue;
@@ -656,6 +682,34 @@ function linkRowsOf(store, lineIds) {
   return out;
 }
 
+/**
+ * Karşılığı girilmemiş ödemeler (S-PG-9 = B; ön denetimin bilgi satırı): devir gününde açık kalan avans kalemleri — Vade Takip'in etiketiyle AYNI tanım (lib/expense-payment.mjs isAdvanceItem),
+ * devrin kendi kuyruğundan. Silinmiş cari sayılmaz (kullanıcı onda işlem yapamaz). Dönüş: { adet, toplamMinor, cariler (büyükten küçüğe ad), tek, evrak, elle, kilitli }.
+ */
+function unmatchedPayments({ store, parties, obligations }) {
+  const found = [];
+  for (const party of parties) {
+    if (party.deleted) continue;
+    for (const item of obligations.get(party.id) || []) if (isAdvanceItem(item, { type: party.type }) && minor(item.remaining) > 0) found.push({ party, item });
+  }
+  if (!found.length) return { adet: 0 };
+  const refunds = createExpensePayment({ store }).posRefundIds(found.filter(row => row.item.origin === "account").map(row => row.item.lineId));
+  const rows = found.filter(row => !refunds.has(row.item.lineId));
+  const lock = store.get("SELECT value FROM settings WHERE key = 'ledger.lockedUntil'")?.value || "";
+  const sums = new Map();
+  for (const { party, item } of rows) sums.set(party, (sums.get(party) || 0) + minor(item.remaining));
+  const [first] = rows;
+  return {
+    adet: rows.length,
+    toplamMinor: [...sums.values()].reduce((sum, value) => sum + value, 0),
+    cariler: [...sums].sort((a, b) => b[1] - a[1] || a[0].name.localeCompare(b[0].name, "tr")).map(([party]) => party.name),
+    tek: rows.length === 1 ? { ad: first.party.name, tarih: first.item.date, tutarMinor: minor(first.item.amount), acikMinor: minor(first.item.remaining) } : null,
+    evrak: rows.some(row => row.item.origin === "cheque"),
+    elle: rows.some(row => row.item.origin !== "cheque"),
+    kilitli: rows.some(row => lock && row.item.date <= lock),
+  };
+}
+
 /** Ön denetimin olguları (preflight.mjs; plan §5 + G4 + S-2 / S-3) — yalnız sayım ve küçük örnek listeleri. */
 function preflightFacts({ store, ledger, live, K, today, accountList, names = new Map(), archives = [] }) {
   const facts = {};
@@ -807,9 +861,7 @@ function preflightFacts({ store, ledger, live, K, today, accountList, names = ne
 export function kdvMahsupsuzAylar({ store, live, K, tablo = null }) {
   if (!K || !Array.isArray(live)) return [];
   const base = devirYearsOfSetting(store.get("SELECT value FROM settings WHERE key = ?", DEVIR_YEARS_KEY)?.value || "").reduce((max, row) => (/^\d{4}-\d{2}-\d{2}$/.test(row.cutoff) && row.cutoff > max ? row.cutoff : max), "");
-  const periods = has(store, "invoices") && columns(store, "invoices").has("vat_period")
-    ? new Map(store.all("SELECT id, vat_period AS period FROM invoices WHERE kind = 'purchase' AND status = 'issued' AND vat_period <> '' AND vat_period <> substr(issue_date, 1, 7)").map(row => [`invoice:${row.id}`, row.period]))
-    : new Map();
+  const periods = has(store, "invoices") ? vatPeriodMap(store) : new Map();
   const months = new Map();
   for (const entry of live) {
     if (String(entry.id).startsWith("vat-offset")) continue;
@@ -854,8 +906,21 @@ const monthEndOf = ym => {
 function withMovementDays(items, lines) {
   const wanted = new Set(items.filter(item => item.doubtful > 0 && doubtfulPieceOf(item.lineId)).map(item => item.lineId));
   if (!wanted.size) return items;
-  const days = new Map(lines.filter(line => wanted.has(line.id)).map(line => [line.id, movementDayOf(line.note)]));
-  return items.map(item => (days.get(item.lineId) ? { ...item, movementDay: days.get(item.lineId) } : item));
+  const facts = new Map(lines.filter(line => wanted.has(line.id)).map(line => [line.id, { movementDay: movementDayOf(line.note), shareCard: line.sourceId || "" }]));
+  return items.map(item => {
+    const { movementDay, shareCard } = facts.get(item.lineId) || {};
+    return movementDay || shareCard ? { ...item, ...(movementDay ? { movementDay } : {}), ...(shareCard ? { shareCard } : {}) } : item;
+  });
+}
+const KALEM_LINE = /^devir-\d{4}-kalem-/;
+/** Önceki devrin yazdığı açık kalemlerin açıklaması: Map(satır → açıklama); satırı olmayan (geçmişten yeniden açılmış) kalemde aynı biçimde geçmişten. */
+function itemNotesOf(store, obligations) {
+  const wanted = [];
+  for (const [accountId, items] of obligations) for (const item of items) if (KALEM_LINE.test(item.lineId || "")) wanted.push({ id: item.lineId, accountId });
+  if (!wanted.length) return new Map();
+  const notes = new Map(store.all("SELECT id, note FROM account_entries WHERE id IN (SELECT value FROM json_each(?))", JSON.stringify(wanted.map(row => row.id))).map(row => [row.id, row.note || ""]));
+  for (const [id, row] of historyRows(store, wanted.filter(row => !notes.has(row.id)))) notes.set(id, row.note);
+  return notes;
 }
 
 /**
@@ -869,9 +934,7 @@ export function readDevirFacts({ store, ledger, K, today, company = null, accoun
   const dataVersion = dataVersionOf(store);
   const parties = has(store, "accounts") ? store.all("SELECT id, name, type, deleted_at AS deletedAt FROM accounts ORDER BY id").map(row => ({ id: row.id, name: row.name || "", type: row.type || "customer", deleted: Boolean(row.deletedAt) })) : [];
   const invoiceDocs = new Map(has(store, "invoices") ? store.all("SELECT id, number, kind, issue_date AS date FROM invoices WHERE issue_date <= ? AND status = 'issued'", K).map(row => [row.id, { number: row.number || "", kind: row.kind, date: row.date }]) : []);
-  const vatPeriods = has(store, "invoices") && columns(store, "invoices").has("vat_period")
-    ? new Map(store.all("SELECT id, vat_period AS period FROM invoices WHERE kind = 'purchase' AND status = 'issued' AND vat_period <> '' AND vat_period <> substr(issue_date, 1, 7) AND issue_date <= ?", K).map(row => [`invoice:${row.id}`, row.period]))
-    : new Map();
+  const vatPeriods = has(store, "invoices") ? vatPeriodMap(store, K) : new Map();
   const vatOffsetMonths = new Map();
   if (has(store, "vat_offsets")) for (const row of store.all("SELECT id, month FROM vat_offsets WHERE date <= ?", K)) {
     vatOffsetMonths.set(`vat-offset:${row.id}`, row.month);
@@ -914,10 +977,12 @@ export function readDevirFacts({ store, ledger, K, today, company = null, accoun
     // S-T2-1 = B (yukarıda offsetReservations): K sonrası mahsubun ≤K belgeden aldığı pay K kuyruğuna girmeden ayrılır.
     const reservation = offsetReservations({ party: id, lines, own, tables, extras, input, K, today });
     for (const row of reservation.rows) offsetRows.push({ cari: id, ...row });
-    const queued = input.withExtras(input.batchSettleInput(id, reservation.lines, tables, nextDay), extras, id);
+    // Süzgeç geçmiş eklenmeden ÖNCE (2.5.5; lib/devir/history.mjs): ikinci devirde önceki yılın faturalarının bu dosyada satırı yoktur, sonra süzülseler kaybolurlardı.
+    const settled = input.batchSettleInput(id, reservation.lines, tables, nextDay);
     const invoiceIds = new Set(own.filter(line => line.origin === "invoice").map(line => line.sourceId));
-    queued.invoices = queued.invoices.filter(invoice => invoiceIds.has(invoice.id));
-    queued.offsets = queued.offsets.filter(offset => offset.date <= K);
+    settled.invoices = settled.invoices.filter(invoice => invoiceIds.has(invoice.id));
+    settled.offsets = settled.offsets.filter(offset => offset.date <= K);
+    const queued = input.withExtras(settled, extras, id);
     const result = buildObligations(queued);
     const items = withMovementDays(withReserved(result.items, reservation, queued), own);
     obligations.set(id, items);
@@ -949,6 +1014,7 @@ export function readDevirFacts({ store, ledger, K, today, company = null, accoun
   // ---- ön denetimin olguları (Defter Mutabakatı canlı türetmeyle) ----
   start = performance.now();
   const preflight = preflightFacts({ store, ledger, live, K, today, accountList, names: new Map(parties.map(row => [row.id, row.name])), archives });
+  preflight.karsiligiGirilmemis = unmatchedPayments({ store, parties, obligations });
   timings.onDenetim = ms(start);
   return {
     K,
@@ -961,9 +1027,11 @@ export function readDevirFacts({ store, ledger, K, today, company = null, accoun
     valuation,
     stockQtyK,
     closedOn,
+    priorShares: priorResultsOf(store, K),
     parties,
     obligations,
     invoiceDocs,
+    itemNotes: itemNotesOf(store, obligations),
     cards,
     cheques,
     bankAccounts,
@@ -975,6 +1043,8 @@ export function readDevirFacts({ store, ledger, K, today, company = null, accoun
     vatOffsetMonths,
     // 2.5.3 P2 (KB2-5 = A): Aralık mahsubunun ayrı satırla düştüğü önceki yıl payları (fişin defter maddesi → [{ period, minor }]; plan.mjs vatCells).
     vatOffsetPrev: preflight.vatOffsetPrev || new Map(),
+    // 360 bakiyesinin K'deki türleri (KDV / stopaj / diğer): yeni yılın Vergi Ödemesi penceresi geçen yılın borcunu türüyle gösterir.
+    taxShares: taxSharesOfEntries(store, entries),
     repeats,
     links,
     looseLinks: linkRowsOf(store, looseReceipts),

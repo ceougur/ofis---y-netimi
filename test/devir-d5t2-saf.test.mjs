@@ -194,6 +194,7 @@ describe("D5 TUR 2 saf — çakışma yalnız düzeltmeden (sürüm farkı çak�
 
 describe("D5 TUR 2 saf — Nereye: Şüpheli Alacaklar cari kartının bölümüne iner", () => {
   it("accounts:doubtful", () => assert.deepEqual(plain(D5.hedefOf("accounts:doubtful")), { yer: "ana", ac: "cari", bolum: "supheli" }));
+  it("reports:vade (2.5.5, 'Karşılığı Girilmemiş Ödeme'): Raporlar penceresinin Vade Takip sekmesi", () => assert.deepEqual(plain(D5.hedefOf("reports:vade")), { yer: "ana", ac: "vade-takip" }));
 });
 
 describe("D5 TUR 2 — düzeltme oturumu kipi (hof-core.js)", () => {

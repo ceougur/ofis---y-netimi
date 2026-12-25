@@ -1,0 +1,273 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k50-01-c5c-s-255-31-supheli-secilen-fatura-ve-bagsiz-20-01",
+ "bugun": "2027-01-20",
+ "aciklama": "2.5.5 bakım 50 (KARARLAR §62): S-255-31 = A. Faturası 600 ve 500, ikisi de şüpheli. GA: 600'lük faturaya 600 + bağsız 200; GB: fatura seçilmeden 800; ikisinde de öbür fatura 500 → 300, şüpheli 1.100 → 300. GC: fatura seçilmeden 1.300, bütün borçtan 200 fazla → avans; 10.01'de kesilen 300'lük fatura 100 açık kalır. GH: şüpheli 500, seçilen faturanın 200 fazlası carinin başka normal borcu 400'e sığar → alınır, şüpheli 500 durur (açıklar tek borç sırasından: A 300, C 400; gecikmiş 700 − 500 = 200). Şüpheli tutarı Değersiz Yaz'ın kabul / reddiyle ölçülür.",
+ "dayanak": "KARARLAR §62 Y50-1; §31 Y20-2 / Y20-3; §28 Y17-1",
+ "adimlar": [
+  {
+   "id": "c-GA",
+   "islem": "cari_ac",
+   "ad": "GA",
+   "isim": "Kb50 GA",
+   "tarih": "2026-09-20"
+  },
+  {
+   "id": "c-GB",
+   "islem": "cari_ac",
+   "ad": "GB",
+   "isim": "Kb50 GB",
+   "tarih": "2026-09-20"
+  },
+  {
+   "id": "c-GC",
+   "islem": "cari_ac",
+   "ad": "GC",
+   "isim": "Kb50 GC",
+   "tarih": "2026-09-20"
+  },
+  {
+   "id": "c-GH",
+   "islem": "cari_ac",
+   "ad": "GH",
+   "isim": "Kb50 GH",
+   "tarih": "2026-09-20"
+  },
+  {
+   "id": "f1-GA",
+   "islem": "fatura",
+   "ad": "F1GA",
+   "cari": "GA",
+   "tutar": "600",
+   "tarih": "2026-10-01"
+  },
+  {
+   "id": "f1-GB",
+   "islem": "fatura",
+   "ad": "F1GB",
+   "cari": "GB",
+   "tutar": "600",
+   "tarih": "2026-10-01"
+  },
+  {
+   "id": "f1-GC",
+   "islem": "fatura",
+   "ad": "F1GC",
+   "cari": "GC",
+   "tutar": "600",
+   "tarih": "2026-10-01"
+  },
+  {
+   "id": "f1-GH",
+   "islem": "fatura",
+   "ad": "F1GH",
+   "cari": "GH",
+   "tutar": "500",
+   "tarih": "2026-10-01"
+  },
+  {
+   "id": "f2-GA",
+   "islem": "fatura",
+   "ad": "F2GA",
+   "cari": "GA",
+   "tutar": "500",
+   "tarih": "2026-10-02"
+  },
+  {
+   "id": "f2-GB",
+   "islem": "fatura",
+   "ad": "F2GB",
+   "cari": "GB",
+   "tutar": "500",
+   "tarih": "2026-10-02"
+  },
+  {
+   "id": "f2-GC",
+   "islem": "fatura",
+   "ad": "F2GC",
+   "cari": "GC",
+   "tutar": "500",
+   "tarih": "2026-10-02"
+  },
+  {
+   "id": "s-GA",
+   "islem": "supheli_al",
+   "ad": "SGA",
+   "cari": "GA",
+   "tutar": "1100",
+   "tarih": "2026-10-06"
+  },
+  {
+   "id": "s-GB",
+   "islem": "supheli_al",
+   "ad": "SGB",
+   "cari": "GB",
+   "tutar": "1100",
+   "tarih": "2026-10-06"
+  },
+  {
+   "id": "s-GC",
+   "islem": "supheli_al",
+   "ad": "SGC",
+   "cari": "GC",
+   "tutar": "1100",
+   "tarih": "2026-10-06"
+  },
+  {
+   "id": "s-GH",
+   "islem": "supheli_al",
+   "ad": "SGH",
+   "cari": "GH",
+   "tutar": "500",
+   "tarih": "2026-10-06"
+  },
+  {
+   "id": "f2-GH",
+   "islem": "fatura",
+   "ad": "F2GH",
+   "cari": "GH",
+   "tutar": "600",
+   "tarih": "2026-11-02"
+  },
+  {
+   "id": "f3-GH",
+   "islem": "fatura",
+   "ad": "F3GH",
+   "cari": "GH",
+   "tutar": "400",
+   "tarih": "2026-11-03"
+  },
+  {
+   "id": "t1-GA",
+   "islem": "tahsilat",
+   "cari": "GA",
+   "tutar": "600",
+   "tarih": "2027-01-05",
+   "fatura": "F1GA"
+  },
+  {
+   "id": "t2-GA",
+   "islem": "tahsilat",
+   "cari": "GA",
+   "tutar": "200",
+   "tarih": "2027-01-05"
+  },
+  {
+   "id": "t1-GB",
+   "islem": "tahsilat",
+   "cari": "GB",
+   "tutar": "800",
+   "tarih": "2027-01-05"
+  },
+  {
+   "id": "t1-GC",
+   "islem": "tahsilat",
+   "cari": "GC",
+   "tutar": "1300",
+   "tarih": "2027-01-05"
+  },
+  {
+   "id": "t1-GH",
+   "islem": "tahsilat",
+   "cari": "GH",
+   "tutar": "800",
+   "tarih": "2027-01-05",
+   "fatura": "F2GH"
+  },
+  {
+   "id": "f3-GC",
+   "islem": "fatura",
+   "ad": "F3GC",
+   "cari": "GC",
+   "tutar": "300",
+   "tarih": "2027-01-10"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  },
+  {
+   "id": "d1-GA",
+   "islem": "degersiz",
+   "supheli": "SGA",
+   "tutar": "300,01"
+  },
+  {
+   "id": "d2-GA",
+   "islem": "degersiz",
+   "supheli": "SGA",
+   "tutar": "300"
+  },
+  {
+   "id": "d1-GB",
+   "islem": "degersiz",
+   "supheli": "SGB",
+   "tutar": "300,01"
+  },
+  {
+   "id": "d2-GB",
+   "islem": "degersiz",
+   "supheli": "SGB",
+   "tutar": "300"
+  },
+  {
+   "id": "d1-GC",
+   "islem": "degersiz",
+   "supheli": "SGC",
+   "tutar": "0,01"
+  },
+  {
+   "id": "d1-GH",
+   "islem": "degersiz",
+   "supheli": "SGH",
+   "tutar": "500,01"
+  },
+  {
+   "id": "d2-GH",
+   "islem": "degersiz",
+   "supheli": "SGH",
+   "tutar": "500"
+  }
+ ],
+ "elleBeklenen": {
+  "k1:cari:GA:bakiye": 30000,
+  "k1:fatura:F1GA:acik": 0,
+  "k1:fatura:F2GA:acik": 30000,
+  "adim:t1-GA:durum": "ok",
+  "adim:t2-GA:durum": "ok",
+  "adim:d1-GA:durum": "ret",
+  "adim:d2-GA:durum": "ok",
+  "k1:cari:GB:bakiye": 30000,
+  "k1:fatura:F1GB:acik": 0,
+  "k1:fatura:F2GB:acik": 30000,
+  "k1:cari:GB:gecikmis": 0,
+  "adim:t1-GB:durum": "ok",
+  "adim:d1-GB:durum": "ret",
+  "adim:d2-GB:durum": "ok",
+  "k1:cari:GC:bakiye": 10000,
+  "k1:fatura:F1GC:acik": 0,
+  "k1:fatura:F2GC:acik": 0,
+  "k1:fatura:F3GC:acik": 10000,
+  "k1:cari:GC:gecikmis": 10000,
+  "adim:t1-GC:durum": "ok",
+  "adim:d1-GC:durum": "ret",
+  "k1:cari:GH:bakiye": 70000,
+  "k1:fatura:F1GH:acik": 30000,
+  "k1:fatura:F2GH:acik": 0,
+  "k1:fatura:F3GH:acik": 40000,
+  "k1:cari:GH:gecikmis": 20000,
+  "adim:t1-GH:durum": "ok",
+  "adim:d1-GH:durum": "ret",
+  "adim:d2-GH:durum": "ok"
+ },
+ "elleYok": [
+  "k1:cari:GA:gecikmis"
+ ],
+ "elleBelirsiz": [
+  [
+   "cari GA",
+   "S138"
+  ]
+ ]
+}

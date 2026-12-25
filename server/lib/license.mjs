@@ -114,6 +114,7 @@ export function mobileRightOf(status) {
 export function evaluateLicense({
   token = null,
   tokenProblem = null,
+  trialRefused = null,
   machineId,
   local = {},
   now,
@@ -207,6 +208,11 @@ export function evaluateLicense({
     }
     return { ...base, transitionEndsAt: iso(endsAt), reason: "transition-ended", title: "Geçiş dönemi doldu", message: `Lisans geçiş dönemi ${new Date(endsAt).toLocaleDateString("tr-TR")} tarihinde doldu. ${stopped} Yönetici Yönetim → Lisans bölümünden lisansı etkinleştirmeli. Lisans için: ${CONTACT_TEXT}.` };
   }
+  // Bu bilgisayarın lisansı bitmiş ya da engelliyse servis yeni deneme vermez: uyarı gerçek nedeni yazar (internet bağlantısı aranmaz).
+  if (trialRefused === "LICENSE_EXPIRED") {
+    return { ...base, reason: "license-expired", title: "Lisans süresi doldu", message: `Bu bilgisayarın lisans süresi dolmuş. ${stopped} Verileriniz silinmez. Kullanmaya devam etmek için bizimle görüşün: ${CONTACT_TEXT}. Yeni anahtarınız varsa yönetici Yönetim → Lisans bölümüne yazsın.` };
+  }
+  if (trialRefused === "LICENSE_BLOCKED") return { ...base, reason: "license-blocked", title: "Lisans engellendi", message: `Bu bilgisayarın lisansı lisans servisi tarafından engellendi. Bizimle görüşün: ${CONTACT_TEXT}. ${readOnly}` };
   if (tokenProblem) return { ...base, reason: "machine", title: "Lisans bu bilgisayara ait değil", message: `${tokenProblem} ${readOnly}` };
   return {
     ...base,
@@ -357,9 +363,10 @@ export function createLicenseService({
 
   // ---------- Değerlendirme ----------
   let last = null;
+  let trialRefused = null; // Kendiliğinden denemeyi servis bu bilgisayarın bitmiş / engelli lisansı yüzünden geri çevirdiyse kodu.
   function evaluate() {
     const current = now();
-    const status = evaluateLicense({ token, tokenProblem, machineId: machine.id, local, now: current, graceDays, transitionDays });
+    const status = evaluateLicense({ token, tokenProblem, trialRefused, machineId: machine.id, local, now: current, graceDays, transitionDays });
     // Saat ileri gidiyorsa görülen en ileri zaman güncellenir (geri alınmışsa değişmez).
     if (current > (local.highWater ?? 0)) local.highWater = current;
     if (!enforce) status.writable = true;
@@ -618,9 +625,15 @@ export function createLicenseService({
       try {
         await startTrial({}, null);
         autoState.lastError = null;
+        trialRefused = null;
         log.info?.("Ücretsiz deneme kendiliğinden başladı.");
       } catch (error) {
         autoState.lastError = error.message;
+        const code = error.extra?.code;
+        if (["LICENSE_EXPIRED", "LICENSE_BLOCKED"].includes(code) && trialRefused !== code) {
+          trialRefused = code;
+          events?.publish("license.changed", summaryFor(null, evaluate())); // şerit yeni nedeni yenilemeden gösterir
+        }
         log.warn?.(`Ücretsiz deneme başlatılamadı: ${error.message}`);
         scheduleAutoTrial(autoTrialDelaysMs[autoState.attempts] ?? retryMs);
       } finally {
@@ -722,7 +735,7 @@ export function createLicenseService({
       tampered,
       enforced: enforce,
       canStartTrial: !token || current.state === "none",
-      autoTrial: shouldAutoTrial() ? { attempts: autoState.attempts, lastError: autoState.lastError, lastAt: autoState.lastAt } : null,
+      autoTrial: shouldAutoTrial() ? { attempts: autoState.attempts, lastError: trialRefused ? null : autoState.lastError, lastAt: autoState.lastAt } : null,
       askContact: askContact(current),
       contactGiven: Boolean(contactInfo()),
       companyName: String(store.setting("office.name", "") || ""),

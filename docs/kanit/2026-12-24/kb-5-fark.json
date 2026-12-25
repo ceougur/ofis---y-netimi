@@ -1,0 +1,32 @@
+{
+  "ad": "kb-5-fark",
+  "komut": "python3 -I /home/user/ofis---y-netimi/.claude/worktrees/agent-a60edd2677f940088/docs/kanit/2026-12-24/kb-5-fark.py /root/destek-ortam/kb-5/eski/test/bagimsiz/cari /home/user/ofis---y-netimi/.claude/worktrees/agent-a60edd2677f940088/test/bagimsiz/cari",
+  "commit": "29108ced6189e9f62d1f36fd740b7350fc882af0",
+  "dal": "worktree-agent-a60edd2677f940088",
+  "kirli": 1,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T23:48:01.469Z",
+  "sure_sn": 0.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 1,
+    "gecen": 1,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/kb-5/kanit/2026-12-24/kb-5-fark.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a60edd2677f940088",
+  "ham_cikti_sha256": "73a48673350820454862a643819bfc019397ccb70b789acd3e28f1dfd6e7c32d",
+  "ham_cikti_bayt": 5830
+}

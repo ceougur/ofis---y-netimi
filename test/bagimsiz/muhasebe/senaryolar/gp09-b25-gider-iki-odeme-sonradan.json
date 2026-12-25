@@ -1,0 +1,149 @@
+{
+ "aciklama": "Bakım 25 İ25-6 örnek 4: sonradan işaretlenen ödeme alınan parayı kapatmaz; ikinci ödeme kapatır.",
+ "ad": "gp09-b25-gider-iki-odeme-sonradan",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "ak": [
+    {
+     "k": "tahsilat:P1",
+     "kalan": -200000,
+     "tarih": "2026-10-10",
+     "tur": "tahsilat",
+     "vade": "2026-10-10"
+    }
+   ],
+   "mz/satirlar/336|D1/bakiye": -200000,
+   "mz/satirlar/770/bakiye": 800000,
+   "redler": []
+  }
+ },
+ "kapsam": [
+  "S-PG-3 = A",
+  "S-255-37 = A",
+  "İ25-6",
+  "örnek 4"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "banka": "B1",
+   "cari": "D1",
+   "id": "P1",
+   "tarih": "2026-10-10",
+   "tur": "tahsilat",
+   "tutar": 1000000,
+   "yol": "havale"
+  },
+  {
+   "banka": "B1",
+   "cari": "D1",
+   "id": "O1",
+   "tarih": "2026-12-10",
+   "tur": "odeme",
+   "tutar": 800000,
+   "yol": "havale"
+  },
+  {
+   "banka": "B1",
+   "cari": "D1",
+   "id": "O2",
+   "tarih": "2026-12-10",
+   "tur": "odeme",
+   "tutar": 800000,
+   "yol": "havale"
+  },
+  {
+   "degisiklik": {
+    "gider_adi": "Kira",
+    "gider_odemesi": true
+   },
+   "kaynak": "O1",
+   "tur": "duzenle"
+  },
+  {
+   "ad": "mz",
+   "bas": "2026-01-01",
+   "rapor": "mizan",
+   "son": "2026-12-31",
+   "tur": "rapor"
+  },
+  {
+   "ad": "ak",
+   "cari": "D1",
+   "rapor": "acik_kalemler",
+   "tarih": "2026-12-30",
+   "tur": "rapor"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

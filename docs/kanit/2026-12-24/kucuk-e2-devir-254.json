@@ -1,0 +1,32 @@
+{
+  "ad": "kucuk-e2-devir-254",
+  "komut": "node test/e2e/senaryo-devir-254.mjs",
+  "commit": "181d9c5943309f92b64eeaf7889b90ca4ca7a25d",
+  "dal": "worktree-agent-a12531a80d4e42b9a",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T07:26:38.688Z",
+  "sure_sn": 43.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 25,
+    "gecen": 25,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/kucuk-e2/kanit/2026-12-24/kucuk-e2-devir-254.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a12531a80d4e42b9a",
+  "ham_cikti_sha256": "0c519491946c41d19e90beb4054a57a2566a3f794760dd8f3109e3f6b51294eb",
+  "ham_cikti_bayt": 4927
+}

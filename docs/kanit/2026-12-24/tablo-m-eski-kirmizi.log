@@ -1,0 +1,760 @@
+TAP version 13
+# Subtest: 2.5.5 3.6/6 — kilitsiz dosyada etkin Kural Farkı Düzeltme Fişi (v2.4.9'un gerçek verisi)
+    # Subtest: kasa: Bilanço'da fişin tersi, Gelir Tablosu'nda onun 6 / 7 ve 153 kısmı; tutar ve fişten önceki gün aynı
+    not ok 1 - kasa: Bilanço'da fişin tersi, Gelir Tablosu'nda onun 6 / 7 ve 153 kısmı; tutar ve fişten önceki gün aynı
+      ---
+      duration_ms: 1405.368378
+      type: 'test'
+      location: '/root/destek-ortam/tablo-m/eski/test/mali-tablo-kural-farki-255.test.mjs:37:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + []
+        - [
+        -   '500: −5.000,00 TL',
+        -   '519: 5.000,00 TL',
+        -   '671: 1.000,00 TL',
+        -   '681: −1.000,00 TL',
+        -   '770 (770.90): −300,00 TL',
+        -   '770: 300,00 TL'
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: '500: −5.000,00 TL'
+        1: '519: 5.000,00 TL'
+        2: '671: 1.000,00 TL'
+        3: '681: −1.000,00 TL'
+        4: '770 (770.90): −300,00 TL'
+        5: '770: 300,00 TL'
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo-m/eski/test/mali-tablo-kural-farki-255.test.mjs:62:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: satis-fatura: Bilanço'da fişin tersi, Gelir Tablosu'nda onun 6 / 7 ve 153 kısmı; tutar ve fişten önceki gün aynı
+    not ok 2 - satis-fatura: Bilanço'da fişin tersi, Gelir Tablosu'nda onun 6 / 7 ve 153 kısmı; tutar ve fişten önceki gün aynı
+      ---
+      duration_ms: 1261.546697
+      type: 'test'
+      location: '/root/destek-ortam/tablo-m/eski/test/mali-tablo-kural-farki-255.test.mjs:37:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + []
+        - [
+        -   '500: −1.500,00 TL',
+        -   '519: 1.500,00 TL'
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: '500: −1.500,00 TL'
+        1: '519: 1.500,00 TL'
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo-m/eski/test/mali-tablo-kural-farki-255.test.mjs:62:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: banka: Bilanço'da fişin tersi, Gelir Tablosu'nda onun 6 / 7 ve 153 kısmı; tutar ve fişten önceki gün aynı
+    not ok 3 - banka: Bilanço'da fişin tersi, Gelir Tablosu'nda onun 6 / 7 ve 153 kısmı; tutar ve fişten önceki gün aynı
+      ---
+      duration_ms: 979.035891
+      type: 'test'
+      location: '/root/destek-ortam/tablo-m/eski/test/mali-tablo-kural-farki-255.test.mjs:37:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + []
+        - [
+        -   '500: −25.000,00 TL',
+        -   '519: 25.000,00 TL'
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: '500: −25.000,00 TL'
+        1: '519: 25.000,00 TL'
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo-m/eski/test/mali-tablo-kural-farki-255.test.mjs:62:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 1 - 2.5.5 3.6/6 — kilitsiz dosyada etkin Kural Farkı Düzeltme Fişi (v2.4.9'un gerçek verisi)
+  ---
+  duration_ms: 3647.388515
+  type: 'suite'
+  location: '/root/destek-ortam/tablo-m/eski/test/mali-tablo-kural-farki-255.test.mjs:35:1'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 2.5.5 3.6/7 — alt defter farkı yüzünden kesin hesaplanamayan kalan
+    # Subtest: dönemin kendi ham satırı yok → neden kapsamın 6 / 7 satırlarıyla (120 yazılmaz); fiş ve alt defter farkı yokken eskisi gibi
+    not ok 1 - dönemin kendi ham satırı yok → neden kapsamın 6 / 7 satırlarıyla (120 yazılmaz); fiş ve alt defter farkı yokken eskisi gibi
+      ---
+      duration_ms: 1226.346369
+      type: 'test'
+      location: '/root/destek-ortam/tablo-m/eski/test/mali-tablo-kural-farki-255.test.mjs:82:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + undefined
+        - [
+        -   '2025 · 602 (602.90): −100,00 TL',
+        -   '2025 · 649: −1.000,00 TL',
+        -   '2025 · 649 (649.90): 1.000,00 TL'
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: '2025 · 602 (602.90): −100,00 TL'
+        1: '2025 · 649: −1.000,00 TL'
+        2: '2025 · 649 (649.90): 1.000,00 TL'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo-m/eski/test/mali-tablo-kural-farki-255.test.mjs:105:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 2 - 2.5.5 3.6/7 — alt defter farkı yüzünden kesin hesaplanamayan kalan
+  ---
+  duration_ms: 1226.855056
+  type: 'suite'
+  location: '/root/destek-ortam/tablo-m/eski/test/mali-tablo-kural-farki-255.test.mjs:81:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 2.5.5 Gelir Tablosu ve Bilanço — Örnek Ticaret
+    # Subtest: M1, M2: Bu Yıl — Cari Dönem kalemleri ve ara toplamları; Önceki Dönem 4.000, yalnız cari sütunda olan hesap 0,00 ile durur
+    not ok 1 - M1, M2: Bu Yıl — Cari Dönem kalemleri ve ara toplamları; Önceki Dönem 4.000, yalnız cari sütunda olan hesap 0,00 ile durur
+      ---
+      duration_ms: 12.958279
+      type: 'test'
+      location: '/root/destek-ortam/tablo-m/eski/test/mali-tablo-rapor-255.test.mjs:48:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        gelir tablosu preset=thisYear: 404 {"ok":false,"error":"Rapor bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///root/destek-ortam/tablo-m/eski/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo-m/eski/test/mali-tablo-rapor-255.test.mjs:49:18)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: M3, M4: çeyrekler — maliyet dönemlere bölünür; Önceki Dönem aynı üç ay
+    not ok 2 - M3, M4: çeyrekler — maliyet dönemlere bölünür; Önceki Dönem aynı üç ay
+      ---
+      duration_ms: 3.577498
+      type: 'test'
+      location: '/root/destek-ortam/tablo-m/eski/test/mali-tablo-rapor-255.test.mjs:64:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        gelir tablosu from=2026-01-01&to=2026-03-31: 404 {"ok":false,"error":"Rapor bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///root/destek-ortam/tablo-m/eski/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo-m/eski/test/mali-tablo-rapor-255.test.mjs:67:49)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: M5, M6: Bilanço 31.12.2026 ve 30.06.2026 — Aktif = Pasif; Önceki Dönem önceki yılın 31 Aralık'ı
+    not ok 3 - M5, M6: Bilanço 31.12.2026 ve 30.06.2026 — Aktif = Pasif; Önceki Dönem önceki yılın 31 Aralık'ı
+      ---
+      duration_ms: 6.62571
+      type: 'test'
+      location: '/root/destek-ortam/tablo-m/eski/test/mali-tablo-rapor-255.test.mjs:73:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        bilanço preset=today: 404 {"ok":false,"error":"Rapor bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///root/destek-ortam/tablo-m/eski/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo-m/eski/test/mali-tablo-rapor-255.test.mjs:74:18)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: M7: ekran = PDF = Excel (M1 ve M5): aynı satırlar, aynı sayılar; Excel'de tutar SAYI, son satır −200
+    not ok 4 - M7: ekran = PDF = Excel (M1 ve M5): aynı satırlar, aynı sayılar; Excel'de tutar SAYI, son satır −200
+      ---
+      duration_ms: 2.620479
+      type: 'test'
+      location: '/root/destek-ortam/tablo-m/eski/test/mali-tablo-rapor-255.test.mjs:86:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        /api/workspace/report-center/gelir-tablosu: 404 {"ok":false,"error":"Rapor bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///root/destek-ortam/tablo-m/eski/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo-m/eski/test/mali-tablo-rapor-255.test.mjs:89:20)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: M22: satırın kaynağı defterdeki hesaptır — 632 → 770; ana hesap kodlu alt satırda, tahmini ve kalem satırında düğme yok
+    not ok 5 - M22: satırın kaynağı defterdeki hesaptır — 632 → 770; ana hesap kodlu alt satırda, tahmini ve kalem satırında düğme yok
+      ---
+      duration_ms: 2.222505
+      type: 'test'
+      location: '/root/destek-ortam/tablo-m/eski/test/mali-tablo-rapor-255.test.mjs:108:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        gelir tablosu preset=thisYear: 404 {"ok":false,"error":"Rapor bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///root/destek-ortam/tablo-m/eski/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo-m/eski/test/mali-tablo-rapor-255.test.mjs:109:18)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: M12, M14, M27: iki yıla taşan aralık 400; kayıtsız yıl satırsız; ay sonu ve 29 Şubat
+    not ok 6 - M12, M14, M27: iki yıla taşan aralık 400; kayıtsız yıl satırsız; ay sonu ve 29 Şubat
+      ---
+      duration_ms: 7.316361
+      type: 'test'
+      location: '/root/destek-ortam/tablo-m/eski/test/mali-tablo-rapor-255.test.mjs:119:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   404,
+        +   undefined
+        -   400,
+        -   'gelir-tablosu-tek-yil'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 400
+        1: 'gelir-tablosu-tek-yil'
+      actual:
+        0: 404
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo-m/eski/test/mali-tablo-rapor-255.test.mjs:121:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: M15: Muhasebe görür; izinsiz Personel ve Avukat'ta listede yok ve 403; Finans Raporları izni verilen Personel görür, banka adını görmez
+    not ok 7 - M15: Muhasebe görür; izinsiz Personel ve Avukat'ta listede yok ve 403; Finans Raporları izni verilen Personel görür, banka adını görmez
+      ---
+      duration_ms: 169.735055
+      type: 'test'
+      location: '/root/destek-ortam/tablo-m/eski/test/mali-tablo-rapor-255.test.mjs:133:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+        +     404,
+        +     404
+        -     200,
+        -     200
+            ],
+        +   []
+        -   [
+        -     'gelir-tablosu',
+        -     'bilanco'
+        -   ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 200
+          1: 200
+        1:
+          0: 'gelir-tablosu'
+          1: 'bilanco'
+      actual:
+        0:
+          0: 404
+          1: 404
+        1:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo-m/eski/test/mali-tablo-rapor-255.test.mjs:141:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: M17 (a): Temmuz mahsubu geri alınır → yalnız BİLGİ satırı (Durum artmaz), Aktif 46.600; Gelir Tablosu aynı
+    not ok 8 - M17 (a): Temmuz mahsubu geri alınır → yalnız BİLGİ satırı (Durum artmaz), Aktif 46.600; Gelir Tablosu aynı
+      ---
+      duration_ms: 12.216517
+      type: 'test'
+      location: '/root/destek-ortam/tablo-m/eski/test/mali-tablo-rapor-255.test.mjs:155:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        bilanço to=2026-12-31: 404 {"ok":false,"error":"Rapor bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///root/destek-ortam/tablo-m/eski/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo-m/eski/test/mali-tablo-rapor-255.test.mjs:156:20)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: M18: mahsuptan sonra 10.03'e hizmet satışı → 'KDV Mahsubu Güncel Değil' nedeni eski ve yeni KDV'yle; Gelir Tablosu'nda yok
+    not ok 9 - M18: mahsuptan sonra 10.03'e hizmet satışı → 'KDV Mahsubu Güncel Değil' nedeni eski ve yeni KDV'yle; Gelir Tablosu'nda yok
+      ---
+      duration_ms: 9.489355
+      type: 'test'
+      location: '/root/destek-ortam/tablo-m/eski/test/mali-tablo-rapor-255.test.mjs:172:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        bilanço to=2026-12-31: 404 {"ok":false,"error":"Rapor bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///root/destek-ortam/tablo-m/eski/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo-m/eski/test/mali-tablo-rapor-255.test.mjs:173:20)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: M19: 300'lük kayıt tahsilatı ve onay bekleyen bir açılış kaydı → Bilanço'da iki neden; Gelir Tablosu'nda yok
+    not ok 10 - M19: 300'lük kayıt tahsilatı ve onay bekleyen bir açılış kaydı → Bilanço'da iki neden; Gelir Tablosu'nda yok
+      ---
+      duration_ms: 83.420579
+      type: 'test'
+      location: '/root/destek-ortam/tablo-m/eski/test/mali-tablo-rapor-255.test.mjs:185:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        bilanço to=2026-12-31: 404 {"ok":false,"error":"Rapor bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///root/destek-ortam/tablo-m/eski/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo-m/eski/test/mali-tablo-rapor-255.test.mjs:189:18)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: KDV olgularının sınırı: içinde bulunulan ay 'biten' sayılmaz (bugün ayın son günü olsa da); mahsuptan sonra yalnız AZALAN İndirilecek KDV neden değildir
+    not ok 11 - KDV olgularının sınırı: içinde bulunulan ay 'biten' sayılmaz (bugün ayın son günü olsa da); mahsuptan sonra yalnız AZALAN İndirilecek KDV neden değildir
+      ---
+      duration_ms: 42.152591
+      type: 'test'
+      location: '/root/destek-ortam/tablo-m/eski/test/mali-tablo-rapor-255.test.mjs:199:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        bilanço to=2026-12-31: 404 {"ok":false,"error":"Rapor bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///root/destek-ortam/tablo-m/eski/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo-m/eski/test/mali-tablo-rapor-255.test.mjs:201:28)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..11
+not ok 3 - 2.5.5 Gelir Tablosu ve Bilanço — Örnek Ticaret
+  ---
+  duration_ms: 2053.614292
+  type: 'suite'
+  location: '/root/destek-ortam/tablo-m/eski/test/mali-tablo-rapor-255.test.mjs:37:1'
+  failureType: 'subtestsFailed'
+  error: '11 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 2.5.5 mali tablolar — Defter Türü, mahsupsuz önceki yıl, fark, ters bakiye
+    # Subtest: M16: Defter Türü seçilmedi → üç çıktının alt başlığında 'Seçilmedi — Bilgi Amaçlı'; soru yalnız ayarı değiştirebilene
+    not ok 1 - M16: Defter Türü seçilmedi → üç çıktının alt başlığında 'Seçilmedi — Bilgi Amaçlı'; soru yalnız ayarı değiştirebilene
+      ---
+      duration_ms: 734.953422
+      type: 'test'
+      location: '/root/destek-ortam/tablo-m/eski/test/mali-tablo-rapor-255.test.mjs:217:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        gelir tablosu preset=thisYear: 404 {"ok":false,"error":"Rapor bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///root/destek-ortam/tablo-m/eski/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo-m/eski/test/mali-tablo-rapor-255.test.mjs:222:20)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: M17 (b): 2025-11 mahsubu hiç yapılmadı → 'Kasım 2025' nedeni, Aktif 46.400; Gelir Tablosu aynı
+    not ok 2 - M17 (b): 2025-11 mahsubu hiç yapılmadı → 'Kasım 2025' nedeni, Aktif 46.400; Gelir Tablosu aynı
+      ---
+      duration_ms: 1276.040349
+      type: 'test'
+      location: '/root/destek-ortam/tablo-m/eski/test/mali-tablo-rapor-255.test.mjs:242:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        bilanço to=2026-12-31: 404 {"ok":false,"error":"Rapor bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///root/destek-ortam/tablo-m/eski/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo-m/eski/test/mali-tablo-rapor-255.test.mjs:246:20)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: M26: defter ↔ tablo farkı (5.500) — denkleştirme yok: üçüncü alt satır ve kırmızı cümle ekranda, PDF'te, Excel'de
+    not ok 3 - M26: defter ↔ tablo farkı (5.500) — denkleştirme yok: üçüncü alt satır ve kırmızı cümle ekranda, PDF'te, Excel'de
+      ---
+      duration_ms: 1421.075964
+      type: 'test'
+      location: '/root/destek-ortam/tablo-m/eski/test/mali-tablo-rapor-255.test.mjs:258:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        bilanço to=2026-12-31: 404 {"ok":false,"error":"Rapor bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///root/destek-ortam/tablo-m/eski/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo-m/eski/test/mali-tablo-rapor-255.test.mjs:268:20)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Ters bakiye: alacaklı müşteri 340'ta, altında kaynağı '1 Cari Alacak Bakiyeli'; düğme kaynağın satırında ve 120'yi açar
+    not ok 4 - Ters bakiye: alacaklı müşteri 340'ta, altında kaynağı '1 Cari Alacak Bakiyeli'; düğme kaynağın satırında ve 120'yi açar
+      ---
+      duration_ms: 800.706145
+      type: 'test'
+      location: '/root/destek-ortam/tablo-m/eski/test/mali-tablo-rapor-255.test.mjs:283:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        bilanço to=2026-12-31: 404 {"ok":false,"error":"Rapor bulunamadı."}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///root/destek-ortam/tablo-m/eski/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo-m/eski/test/mali-tablo-rapor-255.test.mjs:289:20)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..4
+not ok 4 - 2.5.5 mali tablolar — Defter Türü, mahsupsuz önceki yıl, fark, ters bakiye
+  ---
+  duration_ms: 4233.460305
+  type: 'suite'
+  location: '/root/destek-ortam/tablo-m/eski/test/mali-tablo-rapor-255.test.mjs:216:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 2.5.5 3.10 — karışık listede yön / tür başına TOPLAM
+    # Subtest: M29: iki evrak alındı, biri tahsil edildi → 'TOPLAM Alındı' 1.550,50 ve 'TOPLAM Tahsil Edildi' 300,10; tek işlemde tek TOPLAM
+    not ok 1 - M29: iki evrak alındı, biri tahsil edildi → 'TOPLAM Alındı' 1.550,50 ve 'TOPLAM Tahsil Edildi' 300,10; tek işlemde tek TOPLAM
+      ---
+      duration_ms: 133.064093
+      type: 'test'
+      location: '/root/destek-ortam/tablo-m/eski/test/rapor-toplam-255.test.mjs:45:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + []
+        - [
+        -   [
+        -     'TOPLAM Alındı',
+        -     '1.550,50 TL'
+        -   ],
+        -   [
+        -     'TOPLAM Tahsil Edildi',
+        -     '300,10 TL'
+        -   ]
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'TOPLAM Alındı'
+          1: '1.550,50 TL'
+        1:
+          0: 'TOPLAM Tahsil Edildi'
+          1: '300,10 TL'
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo-m/eski/test/rapor-toplam-255.test.mjs:50:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: M28: Portföy — 'TOPLAM Alınan' 1.550,50 ve 'TOPLAM Verilen' 730,25; ikisinin toplamı ve farkı yok; Yön Alınan'da tek TOPLAM
+    not ok 2 - M28: Portföy — 'TOPLAM Alınan' 1.550,50 ve 'TOPLAM Verilen' 730,25; ikisinin toplamı ve farkı yok; Yön Alınan'da tek TOPLAM
+      ---
+      duration_ms: 46.686452
+      type: 'test'
+      location: '/root/destek-ortam/tablo-m/eski/test/rapor-toplam-255.test.mjs:57:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + []
+        - [
+        -   [
+        -     'TOPLAM Alınan',
+        -     '1.550,50 TL'
+        -   ],
+        -   [
+        -     'TOPLAM Verilen',
+        -     '730,25 TL'
+        -   ]
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'TOPLAM Alınan'
+          1: '1.550,50 TL'
+        1:
+          0: 'TOPLAM Verilen'
+          1: '730,25 TL'
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo-m/eski/test/rapor-toplam-255.test.mjs:60:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: M29b: devredilmiş dosyanın yeni yılında devirle gelen alınan ve verilen evrak → 'TOPLAM Devir (Alınan)' ve 'TOPLAM Devir (Verilen)'
+    not ok 3 - M29b: devredilmiş dosyanın yeni yılında devirle gelen alınan ve verilen evrak → 'TOPLAM Devir (Alınan)' ve 'TOPLAM Devir (Verilen)'
+      ---
+      duration_ms: 12.378783
+      type: 'test'
+      location: '/root/destek-ortam/tablo-m/eski/test/rapor-toplam-255.test.mjs:67:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        tahsil: 409 {"ok":false,"error":"Senet “Tahsil Edildi” durumunda; “Tahsil Edildi” yapılamaz."}
+        
+        409 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 409
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///root/destek-ortam/tablo-m/eski/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/tablo-m/eski/test/rapor-toplam-255.test.mjs:69:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: M30: Stok Hareketleri — tür başına TOPLAM ve miktar; Kg'lık giriş yalnız Giriş satırının miktarını boşaltır
+    not ok 4 - M30: Stok Hareketleri — tür başına TOPLAM ve miktar; Kg'lık giriş yalnız Giriş satırının miktarını boşaltır
+      ---
+      duration_ms: 113.461901
+      type: 'test'
+      location: '/root/destek-ortam/tablo-m/eski/test/rapor-toplam-255.test.mjs:82:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + []
+        - [
+        -   [
+        -     'TOPLAM Açılış Stoku',
+        -     '10',
+        -     '123,50 TL'
+        -   ],
+        -   [
+        -     'TOPLAM Giriş',
+        -     '4',
+        -     '52,00 TL'
+        -   ],
+        -   [
+        -     'TOPLAM Çıkış',
+        -     '3',
+        -     '60,00 TL'
+        -   ],
+        -   [
+        -     'TOPLAM Satış İadesi',
+        -     '1',
+        -     '20,00 TL'
+        -   ]
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'TOPLAM Açılış Stoku'
+          1: '10'
+          2: '123,50 TL'
+        1:
+          0: 'TOPLAM Giriş'
+          1: '4'
+          2: '52,00 TL'
+        2:
+          0: 'TOPLAM Çıkış'
+          1: '3'
+          2: '60,00 TL'
+        3:
+          0: 'TOPLAM Satış İadesi'
+          1: '1'
+          2: '20,00 TL'
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/tablo-m/eski/test/rapor-toplam-255.test.mjs:91:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..4
+not ok 5 - 2.5.5 3.10 — karışık listede yön / tür başına TOPLAM
+  ---
+  duration_ms: 1298.573715
+  type: 'suite'
+  location: '/root/destek-ortam/tablo-m/eski/test/rapor-toplam-255.test.mjs:29:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..5
+# tests 23
+# suites 5
+# pass 0
+# fail 23
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7253.179373

@@ -13,6 +13,7 @@ import { after, afterEach, before, describe, it } from "node:test";
 import * as kapiModulu from "../bulut/kapi/kapi.mjs";
 import { ecdsaImzala, mesaj, sha256Hex } from "../server/lib/kapi-protokol.mjs";
 import { kapiIstemcisi } from "../server/lib/mobile-ozet.mjs";
+import { trGunu } from "../server/lib/kapi-protokol.mjs";
 import { cihaz, lisansAnahtari, ofisAnahtari } from "./kapi-ortak.mjs";
 import { sahteOnbellek, sahteR2 } from "./kapi-yerel.mjs";
 
@@ -26,7 +27,7 @@ const gecmeyen = new Set(["kapi-cihaz", "kapi-ofis-degisti"]);
 
 // Sahte Cloudflare API (tünel + DNS; silme dahil). Genel fetch'in yerine geçer; başka adres reddedilir ve kaydedilir.
 function sahteCloudflare() {
-  const s = { tunnels: [], dns: [], calls: [], disari: [], silmeBozuk: false, seq: 0 };
+  const s = { tunnels: [], dns: [], calls: [], disari: [], silmeBozuk: false, seq: 0, dnsToplam: null };
   const yanit = (result, ok = true, status = 200) => new Response(JSON.stringify({ success: ok, errors: ok ? [] : [{ code: 1000, message: "sahte hata" }], result }), { status, headers: { "content-type": "application/json" } });
   s.fetch = async (input, init = {}) => {
     const u = new URL(typeof input === "string" ? input : input.url);
@@ -56,6 +57,11 @@ function sahteCloudflare() {
       return yanit({ id: m[1] });
     }
     if (u.pathname === "/client/v4/zones/zon/dns_records") {
+      // Kayıt sayısı isteği (ad süzgeci yok): dnsToplam sayı → result_info.total_count; "bozuk" → 503; null → yanıtta sayı yok.
+      if (yontem === "GET" && !u.searchParams.has("name")) {
+        if (s.dnsToplam === "bozuk") return yanit(null, false, 503);
+        return new Response(JSON.stringify({ success: true, errors: [], result: [], ...(s.dnsToplam === null ? {} : { result_info: { page: 1, per_page: 1, total_count: s.dnsToplam } }) }), { status: 200, headers: { "content-type": "application/json" } });
+      }
       if (yontem === "GET") return yanit(s.dns.filter(r => r.name === u.searchParams.get("name") && r.type === u.searchParams.get("type")));
       if (yontem === "POST") {
         const r = { id: `dns${s.calls.length}`, ...govde };
@@ -179,6 +185,7 @@ const makine = i => `${String(i).padStart(4, "0")}${"ab".repeat(14)}`;
 describe("B3 tek lisans (tek makine) → kapıcıda TEK etkin ofis", () => {
   afterEach(() => {
     cf.silmeBozuk = false;
+    cf.dnsToplam = null;
   });
 
   it("aynı makine 4 ofis × 3 cihaz: her yeni ofis kabul, eskisi devre dışı → aynı anda kapıdan geçen cihaz 3 (sınır); eski ofisin canlı isteği 410", async () => {
@@ -349,7 +356,7 @@ describe("B3 tek lisans (tek makine) → kapıcıda TEK etkin ofis", () => {
   });
 
   // 2.4.8 K1 (c) (2.4.7 dar kontrol 2): günlük tavan kayıttan TÜNEL/DNS açılışına taşındı — kayıt (her kurulumun açılış kaydı) tavana takılmaz; yeni tünel takılır.
-  it(`kapıcı genelinde günde ${HIZ.yeniOfisGunluk} yeni TÜNEL; ${HIZ.yeniOfisGunluk + 1}. ofisin kaydı kabul, tüneli 429 kapi-hiz; var olan tünel yeniden verilir; ertesi gün açılır`, async () => {
+  it(`kapıcı genelinde günde ${HIZ.yeniOfisGunluk} ücretli yeni TÜNEL; ${HIZ.yeniOfisGunluk + 1}. ofisin kaydı kabul, tüneli 429 kapi-hiz; var olan tünel yeniden verilir; ertesi gün açılır`, async () => {
     const c = ortam();
     let ilk = null;
     for (let i = 0; i < HIZ.yeniOfisGunluk; i += 1) {
@@ -368,6 +375,101 @@ describe("B3 tek lisans (tek makine) → kapıcıda TEK etkin ofis", () => {
     c.ilerle(14 * SAAT);
     assert.equal((await c.kayit(fazla.ofis, makine(1999))).ok, true, "ertesi gün açılış kaydı (taze lisans belirteci; P9)");
     assert.equal((await c.tunel(fazla.ofis)).status, 200, "ertesi gün yeni tünel açılır");
+  });
+
+  // Günlük tavan: ücretli ve deneme ayrı pay; bir makine ömründe bir kez sayılır; DNS kotasının son bölümü ücretli ofislere ayrılır.
+  const DENEME = { kind: "trial" };
+  const sayacAnahtari = c => `sayac/yeni-ofis/${trGunu(c.now())}.json`;
+  const sayacOku = async c => (await (await c.env.OZET.get(sayacAnahtari(c)))?.json()) ?? null;
+  const sayacYaz = (c, veri) => c.env.OZET.put(sayacAnahtari(c), JSON.stringify(veri));
+  const tunelKodu = async (c, o) => {
+    assert.equal(o.kayit.ok, true, `ön koşul, kayıt: ${JSON.stringify(o.kayit)}`);
+    const r = await c.tunel(o.ofis);
+    return r.status === 200 ? 200 : `${r.status} ${r.code}`;
+  };
+
+  it("5 deneme makinesi × 10 ofis: günlük sayaç 5 olur; aynı gün ilk kez bağlanan ücretli ofis tünel alır", async () => {
+    const c = ortam();
+    for (let m = 0; m < 5; m += 1) for (let i = 0; i < 10; i += 1) assert.equal(await tunelKodu(c, await c.yeniOfis(makine(2000 + m), 0, DENEME)), 200, `${m + 1}. makinenin ${i + 1}. ofisi`);
+    assert.equal(await tunelKodu(c, await c.yeniOfis(makine(2999))), 200, "ücretli müşterinin ilk tüneli");
+    assert.deepEqual(await sayacOku(c), { n: 1, deneme: 5 }, "sayaç makine başına bir artar");
+  });
+
+  it("günde 30 yeni deneme; 31. deneme 429, ücretli ofis 200; ertesi gün açılır", async () => {
+    const c = ortam();
+    for (let i = 0; i < 30; i += 1) assert.equal(await tunelKodu(c, await c.yeniOfis(makine(2100 + i), 0, DENEME)), 200, `${i + 1}. deneme`);
+    const fazla = await c.yeniOfis(makine(2199), 0, DENEME);
+    assert.equal(await tunelKodu(c, fazla), "429 kapi-hiz", "31. deneme");
+    assert.equal(cf.tunnels.some(x => x.name === `destekofis-${fazla.ofis.id}`), false, "reddedilen başvuruda tünel açılmadı");
+    assert.equal(await tunelKodu(c, await c.yeniOfis(makine(2198))), 200, "ücretli ofis deneme payına takılmaz");
+    assert.deepEqual(await sayacOku(c), { n: 1, deneme: 30 });
+    c.ilerle(14 * SAAT);
+    assert.equal((await c.kayit(fazla.ofis, makine(2199), [], DENEME)).ok, true);
+    assert.equal((await c.tunel(fazla.ofis)).status, 200, "ertesi gün");
+  });
+
+  it("tüneli daha önce açılmış makinenin sonraki ofisi tavan doluyken de tünel alır; hiç açmamış makine alamaz", async () => {
+    for (const [i, ek] of [[0, {}], [1, DENEME]]) {
+      const c = ortam();
+      const M = makine(2200 + i);
+      assert.equal(await tunelKodu(c, await c.yeniOfis(M, 0, ek)), 200);
+      await sayacYaz(c, { n: 50, deneme: 30 });
+      cf.dnsToplam = 199;
+      assert.equal(await tunelKodu(c, await c.yeniOfis(M, 0, ek)), 200, `aynı makinenin 2. ofisi (${ek.kind || "ücretli"})`);
+      assert.deepEqual(await sayacOku(c), { n: 50, deneme: 30 }, "yeniden sayılmaz");
+      cf.dnsToplam = null;
+      assert.equal(await tunelKodu(c, await c.yeniOfis(makine(2210 + i), 0, ek)), "429 kapi-hiz", "ilk kez gelen makine");
+    }
+  });
+
+  it("tünelli ofis başka makineye taşınırsa ilk makinenin yeni tüneli yeniden sayılır; DNS payı da ona göre; taşınmayan yine sayılmaz", async () => {
+    const c = ortam();
+    const A = makine(2500);
+    const tasinan = [];
+    const tunelli = o => cf.tunnels.some(x => x.name === `destekofis-${o.ofis.id}`);
+    for (let i = 1; i <= 3; i += 1) {
+      const o = await c.yeniOfis(A, 0, DENEME);
+      tasinan.push(o);
+      assert.equal(await tunelKodu(c, o), 200, `${i}. ofis`);
+      assert.deepEqual(await sayacOku(c), { n: 0, deneme: i }, "taşınan ofisin tüneli yaşıyor: yenisi sayılır");
+      assert.equal((await c.kayit(o.ofis, makine(2500 + i), [], DENEME)).ok, true, "ön koşul: ofis öbür makineye taşındı");
+    }
+    assert.ok(tasinan.every(tunelli), "ön koşul: taşınan üç ofisin tüneli de duruyor");
+    cf.dnsToplam = 150;
+    assert.equal(await tunelKodu(c, await c.yeniOfis(A, 0, DENEME)), "429 kapi-hiz", "ücretliye ayrılan bölüme bu yoldan girilmez");
+    cf.dnsToplam = null;
+    const kalan = await c.yeniOfis(A, 0, DENEME);
+    assert.equal(await tunelKodu(c, kalan), 200);
+    assert.equal(await tunelKodu(c, await c.yeniOfis(A, 0, DENEME)), 200, "önceki ofis bu makinede kaldı: tüneli silinir");
+    assert.deepEqual(await sayacOku(c), { n: 0, deneme: 4 }, "silinen tünelin yerine açılan sayılmaz");
+    assert.equal(tunelli(kalan), false, "önceki ofisin tüneli silindi");
+  });
+
+  it("DNS kotasının son 50 kaydı ücretliye ayrılır: 149 → deneme 200, 150 → deneme 429 / ücretli 200; sayı okunamazsa deneme 200; kota DNS_KOTASI ile değişir", async () => {
+    const c = ortam();
+    let m = 2300;
+    const dene = async (toplam, ek, kota) => {
+      cf.dnsToplam = toplam;
+      if (kota === undefined) delete c.env.DNS_KOTASI;
+      else c.env.DNS_KOTASI = kota;
+      return tunelKodu(c, await c.yeniOfis(makine((m += 1)), 0, ek));
+    };
+    const RET = "429 kapi-hiz";
+    assert.deepEqual([await dene(149, DENEME), await dene(150, DENEME), await dene(150, {}), await dene(199, {})], [200, RET, 200, 200], "149 deneme, 150 deneme, 150 ücretli, 199 ücretli");
+    assert.deepEqual([await dene("bozuk", DENEME), await dene(null, DENEME), await dene(-1, DENEME)], [200, 200, 200], "okunamayan sayı dolu sayılmaz");
+    assert.deepEqual([await dene(249, DENEME, "300"), await dene(250, DENEME, "300"), await dene(150, DENEME, "bozuk"), await dene(150, DENEME, "40")], [200, RET, RET, RET], "kota 300; geçersiz kota → 200");
+  });
+
+  it("önceki biçimdeki sayaç nesnesi ({ n: 50 }): ücretli o gün 429, deneme kendi payından açılır; ertesi gün ücretli açılır", async () => {
+    const c = ortam();
+    await sayacYaz(c, { n: 50 });
+    const o = await c.yeniOfis(makine(2400));
+    assert.equal(await tunelKodu(c, o), "429 kapi-hiz");
+    assert.equal(await tunelKodu(c, await c.yeniOfis(makine(2401), 0, DENEME)), 200);
+    assert.deepEqual(await sayacOku(c), { n: 50, deneme: 1 });
+    c.ilerle(14 * SAAT);
+    assert.equal((await c.kayit(o.ofis, makine(2400))).ok, true);
+    assert.equal((await c.tunel(o.ofis)).status, 200);
   });
 
   it(`makine başına saatte ${HIZ.kayitSaatlik} kayıt; sonraki 429 kapi-hiz; saat dönümünde açılır`, async () => {

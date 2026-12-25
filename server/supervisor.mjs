@@ -21,6 +21,7 @@ import { companiesOnDisk } from "./lib/company-backups.mjs";
 import { resolveDbPath } from "./lib/db-path.mjs";
 import { openDatabase } from "./lib/db.mjs";
 import { startDiscoveryResponder } from "./lib/discovery.mjs";
+import { PORT_BUSY_EXIT } from "./lib/exit-codes.mjs";
 import { createLogger } from "./lib/logger.mjs";
 import { cachedResolver, createProxyFetch, migrateNetworkSettings } from "./lib/net-proxy.mjs";
 import { UpdateError } from "./lib/update-envelope.mjs";
@@ -200,6 +201,7 @@ export async function startSupervisor(options = {}) {
     });
     current.on("exit", (code, signal) => {
       clearTimeout(readyTimer);
+      current.portBusy = code === PORT_BUSY_EXIT;
       settleReady(false);
       if (child === current) child = null;
       if (stopping || expectedExit === current) return;
@@ -389,12 +391,17 @@ export async function startSupervisor(options = {}) {
       hold = true;
       trialMode = true;
       state.crashes = [];
-      const current = await startChild();
-      if (!current) return false;
-      let timer;
-      const ready = await Promise.race([current.readyPromise, new Promise(resolve => (timer = setTimeout(() => resolve(false), timeoutMs)))]);
-      clearTimeout(timer);
-      return ready;
+      // 2.5.5: seçilen iç portu uygulama açılana kadar başka bir program alabilir (freePort ile uygulamanın dinlemeye başlaması arasındaki an). Yeni sürümde kusur yoktur; BİR kez yeni
+      // portla açılır. Önceden sağlam sürüm geri alınıyor ve "bir daha kendiliğinden denenmeyecek" diye işaretleniyordu. Başka her kapanış ve ikinci çakışma eskisi gibi önceki sürüme döner.
+      for (let attempt = 1; ; attempt += 1) {
+        const current = await startChild();
+        if (!current) return false;
+        let timer;
+        const ready = await Promise.race([current.readyPromise, new Promise(resolve => (timer = setTimeout(() => resolve(false), timeoutMs)))]);
+        clearTimeout(timer);
+        if (ready || attempt > 1 || !current.portBusy) return ready;
+        log.warn("Yeni sürümün iç portunu açılışta başka bir program aldı; yeni sürüm yeni portla bir kez daha açılıyor.");
+      }
     },
     async waitReady(timeoutMs) {
       const current = child;

@@ -29,7 +29,9 @@
       "I.C": 240000
      },
      "aktif_toplam": 350000,
-     "bilgi": [],
+     "bilgi": [
+      "KURAL_FARKI_DUZELTILDI"
+     ],
      "bilgi_amacli": false,
      "detay": {
       "I.A": {
@@ -95,7 +97,9 @@
      "gecmis_yillar_kapanmamis": 0,
      "gecmis_yillar_kar": 0,
      "gecmis_yillar_zarar": 0,
-     "kesin_degil": [],
+     "kesin_degil": [
+      "KURAL_DEGISIKLIGI_FARKI"
+     ],
      "pasif": {
       "V.A": 150000,
       "V.F": 150000
@@ -427,7 +431,9 @@
       "K": 0,
       "OK": 200000
      },
-     "kesin_degil": [],
+     "kesin_degil": [
+      "KURAL_DEGISIKLIGI_FARKI"
+     ],
      "son": "2026-04-30",
      "tahmini": false
     },

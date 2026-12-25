@@ -1,0 +1,32 @@
+{
+  "ad": "kb-4-oz-utc",
+  "komut": "env TZ=UTC python3 -I /home/user/ofis---y-netimi/.claude/worktrees/agent-a036ba72c5e0c59bb/docs/kanit/2026-12-24/kb-4-gp-oz.py /home/user/ofis---y-netimi/.claude/worktrees/agent-a036ba72c5e0c59bb/test/bagimsiz/cari",
+  "commit": "56c39af65e79e58d2804c71752c8a3f0a1658dcf",
+  "dal": "worktree-agent-a036ba72c5e0c59bb",
+  "kirli": 0,
+  "izlenmeyen": 11,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T21:55:26.837Z",
+  "sure_sn": 1.2,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 984,
+    "gecen": 984,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-24/kb-4-oz-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a036ba72c5e0c59bb",
+  "ham_cikti_sha256": "ea2affd7cd872d1e1610289178d2ae91e97fc5e5cb89928b792416f7d2568d32",
+  "ham_cikti_bayt": 2882
+}

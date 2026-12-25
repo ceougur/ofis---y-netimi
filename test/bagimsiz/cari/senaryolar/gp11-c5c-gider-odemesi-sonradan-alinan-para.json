@@ -1,0 +1,101 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "gp11-c5c-gider-odemesi-sonradan-alinan-para",
+ "bugun": "2026-12-20",
+ "aciklama": "2.5.5 bakım 52 (KARARLAR §64; girdi §6 örnek 4): 10.000 alınmış; aynı gün iki işaretsiz ödeme 8.000. Biri sonradan işaretlenir: 8.000'in tamamı gider, öbür ödeme alınan paradan düşer, borcumuz 2.000. TH'de ilki, TI'de ikincisi işaretlenir (ikincinin 2.000'i alınan paraya, 6.000'i avansa gitmişti). Beklenenler ELLE. Devir eşi: 31.12.2026, z2 adımından sonra. DERS 59 — hangi yanlış kod bu testi geçerdi? Yalnız avans kalanını gider sayan yol TH'de 0, TI'de 6.000 gider yazar (bakiye +6.000 / 0).",
+ "dayanak": "KARARLAR §64 Y52-4; S-255-37 = A",
+ "adimlar": [
+  {
+   "id": "c-TH",
+   "islem": "cari_ac",
+   "ad": "TH",
+   "isim": "Kb52 Tahir İlki",
+   "tarih": "2026-08-15",
+   "tur": "diger"
+  },
+  {
+   "id": "c-TI",
+   "islem": "cari_ac",
+   "ad": "TI",
+   "isim": "Kb52 Tijen İkincisi",
+   "tarih": "2026-08-15",
+   "tur": "diger"
+  },
+  {
+   "id": "tTH",
+   "islem": "tahsilat",
+   "cari": "TH",
+   "tutar": "10000",
+   "tarih": "2026-10-10"
+  },
+  {
+   "id": "tTI",
+   "islem": "tahsilat",
+   "cari": "TI",
+   "tutar": "10000",
+   "tarih": "2026-10-10"
+  },
+  {
+   "id": "o1TH",
+   "islem": "odeme",
+   "cari": "TH",
+   "tutar": "8000",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "o2TH",
+   "islem": "odeme",
+   "cari": "TH",
+   "tutar": "8000",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "o1TI",
+   "islem": "odeme",
+   "cari": "TI",
+   "tutar": "8000",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "o2TI",
+   "islem": "odeme",
+   "cari": "TI",
+   "tutar": "8000",
+   "tarih": "2026-12-10"
+  },
+  {
+   "id": "k0",
+   "islem": "kontrol",
+   "gecikmis": true
+  },
+  {
+   "id": "z1",
+   "islem": "odeme_duzenle",
+   "odeme": "o1TH",
+   "gider": true
+  },
+  {
+   "id": "z2",
+   "islem": "odeme_duzenle",
+   "odeme": "o2TI",
+   "gider": true
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:z1:durum": "ok",
+  "adim:z2:durum": "ok",
+  "k0:kasa": -1200000,
+  "k1:kasa": -1200000,
+  "k0:cari:TH:bakiye": 600000,
+  "k1:cari:TH:bakiye": -200000,
+  "k1:cari:TH:gecikmis": 0,
+  "k0:cari:TI:bakiye": 600000,
+  "k1:cari:TI:bakiye": -200000,
+  "k1:cari:TI:gecikmis": 0
+ }
+}

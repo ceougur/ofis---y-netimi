@@ -45,6 +45,7 @@ import {
   yolSorunu,
 } from "../../server/lib/kapi-protokol.mjs";
 import { CIHAZ_CEREZI, MOBIL_CEREZLERI, OTURUM_CEREZI, cerezCakisiyor, cerezCikar, cerezOku, cerezSilSatirlari, setCookieAdi, setCookieAlanli } from "../../server/lib/mobil-cerez.mjs";
+import { govdeSinirli } from "./govde.mjs";
 import { KAPI_HIZ, MakineHatasi, guncelMi, kayitSonrasi, makineKaydi, metaAnahtari, ozetAnahtari, silinenBirlestir } from "./makine.mjs";
 import { TUNEL_YOLU, cloudflareVarsa, ofisTuneliniSil, tunelIstegi } from "./tunel.mjs"; // 2.4.7 M4: ofis tüneli (ayrı dosya)
 import { TEMIZLIK, mezarAnahtari, mezarOku, mobilTemizlik, ofisiSil } from "./temizlik.mjs"; // 2.4.8 L1: mobil kaydın kendiliğinden silinmesi (zamanlanmış tur)
@@ -396,11 +397,7 @@ export function createKapi({ now = () => Date.now(), fetchOrigin = request => fe
     return ms;
   }
   async function govdeOku(request, azami) {
-    const boy = Number(request.headers.get("content-length") || 0);
-    if (boy > azami) at("kapi-buyuk");
-    const tampon = await request.arrayBuffer();
-    if (tampon.byteLength > azami) at("kapi-buyuk");
-    return new TextDecoder().decode(tampon);
+    return new TextDecoder().decode((await govdeSinirli(request, azami)) ?? at("kapi-buyuk"));
   }
 
   async function kayit(request, env, ofis, yol) {
@@ -437,8 +434,9 @@ export function createKapi({ now = () => Date.now(), fetchOrigin = request => fe
     if (!iddia) at("kapi-lisans");
     // B3 + dar kontrol K1 (BAŞ MİMAR KARARI "son kaydolan kazanır", yaygın tek kullanımlık lisans düzeni): makineyi geçerli imzalı kaydı olan HER ofis
     // devralabilir — yeni ofis kimliği de, yerini bırakmış ya da devre dışı kalmış ofis de (yeniden kurulumdan sonra eski veri klasörü geri yüklendi, fazla
-    // kurulum kaldırıldı; aksi hâlde asıl kurulumun mobili kalıcı kapanırdı ve programda çaresi yoktu). Her devralma makinenin günlük ofis değişimi
-    // sınırına sayılır (makineKaydi); önceki ofis kayıttan sonra kapatılır (kayitSonrasi); aynı anda yine tek ofis geçer (guncelMi).
+    // kurulum kaldırıldı; aksi hâlde asıl kurulumun mobili kalıcı kapanırdı ve programda çaresi yoktu). Devralma makinenin günlük ofis değişimi
+    // sınırına sayılır; yerleşik ofisin geri dönüşü sayılmaz ve dönüşten sonra 24 saat başka ofis devralamaz (makineKaydi); önceki ofis kayıttan sonra
+    // kapatılır (kayitSonrasi); aynı anda yine tek ofis geçer (guncelMi).
     const cihazlar = Array.isArray(govde.cihazlar) ? govde.cihazlar : at("kapi-istek");
     if (cihazlar.length > 100) at("kapi-istek");
     const temiz = [];
@@ -594,11 +592,7 @@ export function createKapi({ now = () => Date.now(), fetchOrigin = request => fe
 
   // ---------- 2.4.8 W9: WhatsApp durum bildirimi (madde 8) ----------
   async function govdeTampon(request, azami) {
-    const boy = Number(request.headers.get("content-length") || 0);
-    if (boy > azami) at("kapi-buyuk");
-    const tampon = new Uint8Array(await request.arrayBuffer());
-    if (tampon.byteLength > azami) at("kapi-buyuk");
-    return tampon;
+    return (await govdeSinirli(request, azami)) ?? at("kapi-buyuk");
   }
   /** X-Hub-Signature-256 ("sha256=<onaltılık HMAC-SHA256(gövde, uygulama sırrı)>"; D0-16) DestekOfis uygulama sırrıyla doğru mu. Sır yoksa false. */
   async function metaImzasi(env, govde, baslik) {

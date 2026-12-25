@@ -1,0 +1,43 @@
+{
+  "ad": "onizle-mutant-M6-oge-denetimi-yok",
+  "komut": "node test/e2e/senaryo-onizle-255.mjs",
+  "commit": "b1d28b5ccbb57816284b165e40c267539515d862",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T02:19:08.004Z",
+  "sure_sn": 25.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 57,
+    "gecen": 56,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "O7 xsl:sort: “Görünüm şablonunda desteklenmeyen öğe: xsl:sort (yeri)”",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "senaryo-onizle-255: 56 geçti, 1 kaldı",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-24/onizle-mutant-M6-oge-denetimi-yok.log",
+  "klasor": "/root/destek-ortam/onizle/eski",
+  "ham_cikti_sha256": "8dc9c87eefbca186a44535d43331b565ed16e3cbe30818e9276c236d65f1b223",
+  "ham_cikti_bayt": 4255
+}

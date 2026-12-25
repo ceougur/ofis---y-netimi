@@ -1,0 +1,12 @@
+eski yük 1.70 2.41 3.68 1/273 8043
+rozet mine=1 (Derya): ortanca 8.1 ms, en çok 12.3 ms, 0 satır
+rozet mine=1 (yönetici): ortanca 9.7 ms, en çok 11.5 ms, 500 satır
+completed (Derya): ortanca 7.5 ms, en çok 9.7 ms, 50 satır
+completed (yönetici): ortanca 9.6 ms, en çok 11.6 ms, 500 satır
+tüm açık (yönetici): ortanca 9.3 ms, en çok 11.3 ms, 500 satır
+agent-aee2ff51a58fbecef yük 1.70 2.41 3.68 1/255 8093
+rozet mine=1 (Derya): ortanca 21.4 ms, en çok 29.8 ms, 0 satır
+rozet mine=1 (yönetici): ortanca 21.3 ms, en çok 22.3 ms, 500 satır
+completed (Derya): ortanca 20.3 ms, en çok 21.9 ms, 500 satır
+completed (yönetici): ortanca 9.3 ms, en çok 10.5 ms, 500 satır
+tüm açık (yönetici): ortanca 9.1 ms, en çok 11.4 ms, 500 satır

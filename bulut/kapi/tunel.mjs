@@ -15,7 +15,8 @@
 //      başına saatlik başvuru sınırı (429 kapi-hiz); devre dışı kalan eski ofislerin tüneli ve DNS kaydı burada da silinir (ofisTuneliniSil).
 // Yalnız Web standartları (fetch, Request/Response, WebCrypto): Worker'da ve Node 22'de aynı kod; Cloudflare API soyut fetch ile (testte sahte).
 import { KAPI_KURALLARI as K, OFIS_KIMLIGI, ecdsaDogrula, mesaj, sha256Hex } from "../../server/lib/kapi-protokol.mjs";
-import { MakineHatasi, bekleyenleriIsle, metaAnahtari, tunelMakine, yeniOfisDenetle, yeniOfisSay } from "./makine.mjs";
+import { govdeSinirli } from "./govde.mjs";
+import { KAPI_HIZ, MakineHatasi, bekleyenleriIsle, metaAnahtari, tunelIziYaz, tunelMakine, yeniOfisDenetle, yeniOfisSay, yeniTunelSayilir } from "./makine.mjs";
 
 export const TUNEL_YOLU = /^\/v1\/ofis\/([^/]+)\/tunel$/;
 const CF_API = "https://api.cloudflare.com/client/v4";
@@ -51,7 +52,7 @@ const at = (kod, ek) => {
  * Cloudflare API (soyut fetch). Belirteç izinleri: Account → Cloudflare Tunnel: Edit; Zone (alan) → DNS: Edit.
  */
 export function createCloudflareTunnels({ accountId, zoneId, apiToken, fetchImpl = (...args) => fetch(...args) }) {
-  async function call(method, path, body) {
+  async function callTam(method, path, body) {
     let response;
     try {
       response = await fetchImpl(`${CF_API}${path}`, { method, headers: { authorization: `Bearer ${apiToken}`, "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
@@ -65,9 +66,15 @@ export function createCloudflareTunnels({ accountId, zoneId, apiToken, fetchImpl
       data = null;
     }
     if (!response.ok || !data?.success) at("kapi-tunel", { cf: `${method} ${path.split("?")[0]} → ${response.status}` });
-    return data.result;
+    return data;
   }
+  const call = async (...istek) => (await callTam(...istek)).result;
   return {
+    /** Bölgedeki DNS kayıtlarının toplam sayısı; yanıtta yoksa null. */
+    async dnsSayisi() {
+      const toplam = (await callTam("GET", `/zones/${zoneId}/dns_records?per_page=1`)).result_info?.total_count;
+      return Number.isInteger(toplam) && toplam >= 0 ? toplam : null;
+    },
     async findTunnel(name) {
       const list = await call("GET", `/accounts/${accountId}/cfd_tunnel?name=${encodeURIComponent(name)}&is_deleted=false`);
       return (Array.isArray(list) ? list : []).find(item => item?.name === name && !item.deleted_at) || null;
@@ -135,6 +142,22 @@ const cloudflareOf = env => {
 };
 
 /**
+ * DNS kotasının son bölümü (KAPI_HIZ.denemeDnsPayi) ücretli ofislere ayrılır: kayıt sayısı o bölüme girdiyse yeni DENEME tüneli açılmaz (429).
+ * Sayı okunamazsa yol açık kalır (okunamayan "dolu" sayılmaz). Kota [vars] DNS_KOTASI (verilmemişse / geçersizse 200).
+ */
+async function denemeDnsDenetle(cf, env) {
+  const verilen = Number(env.DNS_KOTASI);
+  const kota = Number.isInteger(verilen) && verilen > KAPI_HIZ.denemeDnsPayi ? verilen : 200;
+  let toplam = null;
+  try {
+    toplam = await cf.dnsSayisi();
+  } catch {
+    toplam = null;
+  }
+  if (toplam !== null && toplam >= kota - KAPI_HIZ.denemeDnsPayi) throw new MakineHatasi("kapi-hiz", { sinir: "deneme-dns" });
+}
+
+/**
  * Tünel başvurusu. kapi.mjs fetchHandler'ından: `if (TUNEL_YOLU.test(url.pathname)) return tunelIstegi(request, env, { now, lisansGorunumu });`
  * @param {Request} request
  * @param {object} env Worker ortamı: OZET (R2; M3'ün ofis kaydı ofis/<ofis>/meta.json), OFIS_ALANI, CF_API_TOKEN (gizli), CF_ACCOUNT_ID, CF_ZONE_ID
@@ -151,7 +174,8 @@ export async function tunelIstegi(request, env, { now = () => Date.now(), lisans
     const ofis = eslesme[1];
     if (!OFIS_KIMLIGI.test(ofis)) at("kapi-istek");
     if (Number(request.headers.get("content-length") || 0) > GOVDE_AZAMI) at("kapi-istek");
-    const metin = new TextDecoder().decode(await request.arrayBuffer());
+    // Sınır karakterle sayılır; bir karakter en çok 3 bayttır.
+    const metin = new TextDecoder().decode((await govdeSinirli(request, GOVDE_AZAMI * 3)) ?? at("kapi-istek"));
     if (metin.length > GOVDE_AZAMI) at("kapi-istek");
     const nesne = await env.OZET.get(metaAnahtari(ofis));
     if (!nesne) at("kapi-ofis-yok");
@@ -178,17 +202,25 @@ export async function tunelIstegi(request, env, { now = () => Date.now(), lisans
     const cf = cloudflare || cloudflareOf(env);
     const alan = String(env.OFIS_ALANI || "destekofis.net").toLowerCase();
     // B3: yalnız makinenin güncel ofisi + makine başına saatlik sınır; sonra makinenin devre dışı eski ofislerinin tüneli ve DNS kaydı silinir.
-    await tunelMakine(env, { makine: meta.makine, ofis, simdi: now() });
+    const { veri: makineNesnesi } = await tunelMakine(env, { makine: meta.makine, ofis, simdi: now() });
     await bekleyenleriIsle(env, meta.makine, { simdi: now(), temizle: (eski, devam) => ofisTuneliniSil(cf, eski, alan, devam) });
     const ad = `destekofis-${ofis}`;
     const hostname = `${ofis}.${alan}`;
     let tunel = await cf.findTunnel(ad);
     if (!tunel) {
-      // 2.4.8 K1 (c): kapıcı genelinde günde en çok KAPI_HIZ.yeniOfisGunluk YENİ tünel + DNS kaydı (DNS kotası); var olan tünelin yeniden verilmesi sayılmaz.
-      await yeniOfisDenetle(env, now());
+      // 2.4.8 K1 (c): kapıcı genelinde günlük YENİ tünel + DNS kaydı tavanı (DNS kotası): ücretli (yeniOfisGunluk) ve deneme (yeniDenemeGunluk) ayrı sayılır.
+      // Makine ömründe BİR kez sayılır (tunelIlk): aynı makinenin sonraki ofisinde eskisinin tüneli ve DNS kaydı silinir, toplam artmaz. Eski ofis tüneliyle
+      // başka makineye taşındıysa silinmez → yeniden sayılır (yeniTunelSayilir).
+      const sayilir = await yeniTunelSayilir(env, makineNesnesi);
+      const tur = gorunum.iddia?.kind === "license" ? "ucretli" : "deneme";
+      if (sayilir) {
+        await yeniOfisDenetle(env, now(), tur);
+        if (tur === "deneme") await denemeDnsDenetle(cf, env);
+      }
       try {
         tunel = await cf.createTunnel(ad);
-        await yeniOfisSay(env, now());
+        if (sayilir) await yeniOfisSay(env, now(), tur);
+        await tunelIziYaz(env, meta.makine, ofis, now());
       } catch (error) {
         // Eşzamanlı iki başvuru: ikincisi "ad var" alır → yeniden ara.
         tunel = await cf.findTunnel(ad);

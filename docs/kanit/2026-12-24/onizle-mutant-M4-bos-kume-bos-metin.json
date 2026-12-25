@@ -1,0 +1,48 @@
+{
+  "ad": "onizle-mutant-M4-bos-kume-bos-metin",
+  "komut": "node test/e2e/senaryo-onizle-255.mjs",
+  "commit": "b1d28b5ccbb57816284b165e40c267539515d862",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T02:17:52.225Z",
+  "sure_sn": 27.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 57,
+    "gecen": 55,
+    "basarisiz": 2,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 2 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "O6: SaxonJS ile aynı — satır 180: çizici /html/body/div/table/tbody/tr/td \"1.475,00 TL\" ≠ SaxonJS /html/body/div/table/tbody/tr/td \"1.475,00 \"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O6: satır “Ödenecek Tutar | 1.475,00” yok; Ödenecek Tutar | 1.475,00 TL",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "senaryo-onizle-255: 55 geçti, 2 kaldı",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-24/onizle-mutant-M4-bos-kume-bos-metin.log",
+  "klasor": "/root/destek-ortam/onizle/eski",
+  "ham_cikti_sha256": "a93960e39228a5c9ec26e3834091304c814a987386541f6b21a01eee8bbef835",
+  "ham_cikti_bayt": 4413
+}

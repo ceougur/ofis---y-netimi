@@ -15,6 +15,7 @@ import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { loginAdmin, removeTestDir, startTestServer } from "./helpers.mjs";
 import { waitForFreeze } from "./fixtures/donma-bekle.mjs";
+import { withoutAdded } from "./fixtures/mali-tablo-255.mjs";
 import { eskiSurumKilidi } from "./fixtures/eski-kilit-yolu.mjs";
 // Ad alanıyla (eski kodda — 5ee4d99e — yeni işlevler yok: dosya yine yüklenir, API sınamaları beklenen nedenle kırmızı olur; eşdeğerlik "işlev yok" der).
 import * as financial from "../server/lib/financial-statements.mjs";
@@ -94,7 +95,8 @@ const READS = {
   gt25: `${FS}/income-statement?from=2025-01-01&to=2025-12-31`, gt26a: `${FS}/income-statement?from=2026-01-01&to=2026-06-30`, gt26: `${FS}/income-statement?from=2026-01-01&to=2026-10-20`,
   gt26b: `${FS}/income-statement?from=2026-07-01&to=2026-10-20`,
 };
-const readAll = async get => Object.fromEntries(await Promise.all(Object.entries(READS).map(async ([key, url]) => [key, await get(url)])));
+// 2.5.5 3.6: Bilanço ucunun KDV mahsubu / açılış nedenleri ayrılır (bu testin konusu Kural Değişikliği Farkı; onları test/mali-tablo-rapor-255 tutar).
+const readAll = async get => Object.fromEntries(await Promise.all(Object.entries(READS).map(async ([key, url]) => [key, withoutAdded(await get(url))])));
 
 describe("2.5.0 Ç6-HESAP tur 4 — ORTA-2: Kural Farkı Düzeltme Fişi'nden sonra Kesin Değil (Yönetim'in KALAN'ı)", () => {
   for (const sinif of ["kasa", "satis-fatura", "banka", "taksit"]) {

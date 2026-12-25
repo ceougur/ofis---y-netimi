@@ -1,0 +1,32 @@
+{
+  "ad": "para-2-mali-ve-kart",
+  "komut": "node --test --test-concurrency=2 --test-reporter=tap test/mali-tablo-devir-255.test.mjs test/mali-tablo-arsiv-255.test.mjs test/mali-tablo-rapor-255.test.mjs test/mali-tablo-cikti-255.test.mjs test/mali-tablo-kural-farki-255.test.mjs test/c6h-bilanco.test.mjs test/c6h-bilanco-uc.test.mjs test/c6h-esdegerlik.test.mjs test/fis-defteri-250.test.mjs test/devir-d4a5-donem-sonucu.test.mjs test/iki-kart-devir-254.test.mjs test/devir-goz-255.test.mjs",
+  "commit": "aab36339f5a3379bf22a46f48202c05ef492a87b",
+  "dal": "worktree-wf_56f3f9bc-d0f-1",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T17:43:03.916Z",
+  "sure_sn": 163.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 214,
+    "gecen": 214,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/para-2/kanit/2026-12-24/para-2-mali-ve-kart.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/wf_56f3f9bc-d0f-1",
+  "ham_cikti_sha256": "a4daeff3f24f067d13424eccdb1fa0a3aec81296114386c8a88453c72c573324",
+  "ham_cikti_bayt": 90436
+}

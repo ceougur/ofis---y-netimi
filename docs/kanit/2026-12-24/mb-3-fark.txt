@@ -1,0 +1,119 @@
+YENİ gp06-b25-gider-alinan-para-en-son
+YENİ gp07-b25-gider-onceki-netlesme
+YENİ gp08-b25-gider-iade-borcu
+YENİ gp09-b25-gider-iki-odeme-sonradan
+YENİ gp10-b25-gider-sonradan-alinan-para
+YENİ gp11-b25-gider-onceki-avans
+YENİ gp12-b25-gider-alinan-para-devirli
+YENİ gp12d-b25-gider-alinan-para-devirsiz
+DEĞİŞEN rastgele-1 506
+    /A/raporlar/bil_arsiv/aktif/I.E : 4198374 → 5881645
+    /A/raporlar/bil_arsiv/aktif_toplam : 29912980 → 31596251
+    /A/raporlar/bil_arsiv/detay/I.E/320|T1 : 2622752 → 4306023
+    /A/raporlar/bil_arsiv/detay/V.F/590 : 19728328 → 21411599
+    /A/raporlar/bil_arsiv/pasif/V.F : 19728328 → 21411599
+    /A/raporlar/bil_arsiv/pasif_toplam : 29912980 → 31596251
+    /A/raporlar/bil_canli_K/aktif/I.E : 4198374 → 5881645
+    /A/raporlar/bil_canli_K/aktif_toplam : 29912980 → 31596251
+DEĞİŞEN rastgele-2 558
+    /A/raporlar/bil_arsiv/aktif/I.E : 7288940 → 8434200
+    /A/raporlar/bil_arsiv/aktif_toplam : 22598602 → 23743862
+    /A/raporlar/bil_arsiv/detay/I.E/320|T1 : 4791506 → 5936766
+    /A/raporlar/bil_arsiv/detay/V.F/590 : 11815726 → 12960986
+    /A/raporlar/bil_arsiv/pasif/V.F : 11815726 → 12960986
+    /A/raporlar/bil_arsiv/pasif_toplam : 22598602 → 23743862
+    /A/raporlar/bil_canli_K/aktif/I.E : 7288940 → 8434200
+    /A/raporlar/bil_canli_K/aktif_toplam : 22598602 → 23743862
+DEĞİŞEN rastgele-3 605
+    /A/raporlar/bil_arsiv/aktif/I.E : 4103304 → 6031578
+    /A/raporlar/bil_arsiv/aktif_toplam : 25781101 → 27709375
+    /A/raporlar/bil_arsiv/detay/I.E/320|T1 : 2378316 → 4306590
+    /A/raporlar/bil_arsiv/detay/V.F/590 : 8466722 → 10394996
+    /A/raporlar/bil_arsiv/pasif/V.F : 8466722 → 10394996
+    /A/raporlar/bil_arsiv/pasif_toplam : 25781101 → 27709375
+    /A/raporlar/bil_canli_K/aktif/I.E : 4103304 → 6031578
+    /A/raporlar/bil_canli_K/aktif_toplam : 25781101 → 27709375
+DEĞİŞEN rastgele-7 734
+    /A/raporlar/bil_arsiv/aktif/I.E : 6169722 → 8116116
+    /A/raporlar/bil_arsiv/aktif_toplam : 29105407 → 31051801
+    /A/raporlar/bil_arsiv/detay/I.E/320|T1 : 4674379 → 6620773
+    /A/raporlar/bil_arsiv/detay/V.F/590 : 19247114 → 21193508
+    /A/raporlar/bil_arsiv/pasif/V.F : 19247114 → 21193508
+    /A/raporlar/bil_arsiv/pasif_toplam : 29105407 → 31051801
+    /A/raporlar/bil_canli_K/aktif/I.E : 6169722 → 8116116
+    /A/raporlar/bil_canli_K/aktif_toplam : 29105407 → 31051801
+DEĞİŞEN s01-satis-tahsilat-nakit 2
+    /A/raporlar/bil/bilgi : [] → —
+    /A/raporlar/bil/bilgi/0 : — → KDV_MAHSUBU_YAPILMAMIS:2026-03
+DEĞİŞEN s02-ihracat-tevkifat 2
+    /A/raporlar/bil/bilgi : [] → —
+    /A/raporlar/bil/bilgi/0 : — → KDV_MAHSUBU_YAPILMAMIS:2026-04
+DEĞİŞEN s04-gider-yansitma-stopaj-devir 2
+    /A/raporlar/bil/bilgi : [] → —
+    /A/raporlar/bil/bilgi/0 : — → KDV_MAHSUBU_YAPILMAMIS:2026-05
+DEĞİŞEN s06-esmm-gelen-smm 2
+    /A/raporlar/bil/bilgi : [] → —
+    /A/raporlar/bil/bilgi/0 : — → KDV_MAHSUBU_YAPILMAMIS:2026-06
+DEĞİŞEN s12-banka-islemleri 2
+    /A/raporlar/bil/bilgi : [] → —
+    /A/raporlar/bil/bilgi/0 : — → KDV_MAHSUBU_YAPILMAMIS:2026-02
+DEĞİŞEN s127-kd-kapali-odenmis-kart-devir 7
+    /A/raporlar/kt3/TK2/taksitler : [] → —
+    /A/raporlar/kt3/TK2/taksitler/0/kalan : — → 30000
+    /A/raporlar/kt3/TK2/taksitler/0/tutar : — → 30000
+    /A/raporlar/kt3/TK2/taksitler/0/vade : — → 2026-07-01
+    /A/raporlar/kt3/TK2/taksitler/1/kalan : — → 30000
+    /A/raporlar/kt3/TK2/taksitler/1/tutar : — → 30000
+    /A/raporlar/kt3/TK2/taksitler/1/vade : — → 2026-11-01
+DEĞİŞEN s150-kd3-stok-urun-urun-devir 3
+    /A/raporlar/dg/urunler/U3/birim : 0 → 500
+    /A/raporlar/dg/uyarilar : — → []
+    /A/raporlar/dg/uyarilar/0 : KG10_ALIS_FIYATI_YOK:U3 → —
+DEĞİŞEN s159-b15-sk31-mahsup-kilitten-sonra 4
+    /A/raporlar/af/1/fatura : — → MHA
+    /A/raporlar/af/1/kalan : — → -1000000
+    /A/raporlar/af/1/tarih : — → 2027-01-06
+    /A/raporlar/af/1/vade : — → 2027-01-06
+DEĞİŞEN s16-stok-modulu-kg2-kg11 2
+    /KG2=B/raporlar/bil/bilgi : [] → —
+    /KG2=B/raporlar/bil/bilgi/0 : — → KDV_MAHSUBU_YAPILMAMIS:2026-01
+YENİ s160i-b25-kilit-yalniz-ileri
+YENİ s160id-b25-kilit-yalniz-ileri-devirli
+YENİ s160y-b25-kilit-geri-sonra-ileri
+DEĞİŞEN s20-ters-bakiye-avans-ayni-ad 2
+    /A/raporlar/bil/bilgi : [] → —
+    /A/raporlar/bil/bilgi/0 : — → KDV_MAHSUBU_YAPILMAMIS:2026-06
+DEĞİŞEN s22-devir-temel 2
+    /A/raporlar/bil/bilgi : [] → —
+    /A/raporlar/bil/bilgi/0 : — → KDV_MAHSUBU_YAPILMAMIS:2027-01
+DEĞİŞEN s220-b23-iptal-pesinli-ve-tahsilatli 5
+    /A/raporlar/bil0/bilgi : [] → —
+    /A/raporlar/bil0/bilgi/0 : — → KDV_MAHSUBU_YAPILMAMIS:2026-02
+    /A/raporlar/bil2/bilgi : [] → —
+    /A/raporlar/bil2/bilgi/0 : — → KDV_MAHSUBU_YAPILMAMIS:2026-02
+    /A/raporlar/bil3/bilgi/1 : — → KDV_MAHSUBU_YAPILMAMIS:2026-03
+DEĞİŞEN s229-b23-kural-farki-tablolarda 2
+    /A/raporlar/b1/bilgi : [] → —
+    /A/raporlar/b1/bilgi/0 : — → KURAL_FARKI_DUZELTILDI
+YENİ s239-b25-acik-faturalar-borc-alacak-yaz-devirli
+YENİ s239d-b25-acik-faturalar-borc-alacak-yaz-devirsiz
+DEĞİŞEN s26a-devir-borc-ve-alacaklari-aktar 1
+    /A/raporlar/acik/0/kalan : 75000 → 80000
+DEĞİŞEN s26b-devir-sadece-bakiyeyi-aktar 1
+    /A/raporlar/acik/0/kalan : 75000 → 80000
+DEĞİŞEN s30-kilit-kural-farki-kg15 2
+    /A/raporlar/bil/bilgi : [] → —
+    /A/raporlar/bil/bilgi/0 : — → KURAL_FARKI_DUZELTILDI
+DEĞİŞEN s49-m7-kural-farki-671-681 2
+    /A/raporlar/bil/bilgi : [] → —
+    /A/raporlar/bil/bilgi/0 : — → KURAL_FARKI_DUZELTILDI
+DEĞİŞEN s67-s19-kilit-ilerletme 8
+    /A/raporlar/ak2c/0/k : fatura:F5 → fatura:F4
+    /A/raporlar/ak2c/0/tarih : 2027-01-05 → 2026-12-05
+    /A/raporlar/ak2c/0/vade : 2027-01-05 → 2027-03-31
+    /A/raporlar/g2c/detay : — → []
+    /A/raporlar/g2c/detay/0/kalan : 10000 → —
+    /A/raporlar/g2c/detay/0/kalem : fatura:F5 → —
+    /A/raporlar/g2c/detay/0/vade : 2027-01-05 → —
+    /A/raporlar/g2c/gecikmis : 10000 → 0
+toplam anahtar 2454

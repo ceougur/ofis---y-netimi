@@ -87,6 +87,7 @@ describe("D4b tur 1 — kuru koşu (Borç ve Alacakları Aktar, kilitsiz): iki �
       assert.ok(uzman.some(row => row.opening === 0 && row.kind === "debt" && row.amount === 6000 && row.due === "2026-12-05"), `açık kalem: ${JSON.stringify(uzman)}`);
       // Stok: U1 K'de 7 adet; U2 K'de 0 → açılışsız. DEĞER: kilitsiz yılda devir anındaki kart fiyatıyla (Ç6 S236 = A "kilit anının kartları" — devir arşivi devir günü kilitlenir;
       // kart fiyatı Ocak alışıyla 120'ye çıktı) 7 × 120 = 840 — D3 planının yearEnd(K) değeri; ilk elle beklentim (ortalama 100 → 700) bu kuralı görmüyordu (rapor: DOĞRULANMADI-1).
+      // 2.5.5: kart ile fiyatı bu dosyada aynı anda (donuk saat) yazılır, fiyat geçmişi satır düşürmez. Saat işlerken 31.12'de fiyatı olmayan ürün son fiyatlı girişle açılır (S-255-28 = A): devir-d4a6-stok-degeri.
       assert.deepEqual(db.all("SELECT item_id AS urun, kind, qty, amount FROM stock_moves WHERE devir_run = ?", job.runId), [{ urun: ctx.ids.u1, kind: "in", qty: 7, amount: 840 }]);
       // Taksit kartı: ödenen 400 tek açılış.
       assert.deepEqual(db.all("SELECT plan_id AS kart, amount, opening FROM plan_entries WHERE devir_run = ?", job.runId), [{ kart: ctx.ids.plan, amount: 400, opening: 1 }]);

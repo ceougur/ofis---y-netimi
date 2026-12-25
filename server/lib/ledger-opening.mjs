@@ -97,8 +97,11 @@ export function openingCounterpart(store) {
   if (has(store, "cheques") && hasColumn(store, "cheques", "is_opening")) {
     const planLinked = has(store, "plan_entries") && has(store, "plans") ? "AND NOT EXISTS (SELECT 1 FROM plan_entries pe JOIN plans p ON p.id = pe.plan_id AND p.deleted_at IS NULL WHERE pe.cheque_id = c.id)" : "";
     const posted = "EXISTS (SELECT 1 FROM account_entries e JOIN accounts a ON a.id = e.account_id AND a.deleted_at IS NULL WHERE e.source = 'cheque' AND e.source_id = c.id AND e.account_id = c.account_id AND e.kind = ?)";
+    // 2.5.5: devirle gelen açılış evrakının yeni yıldaki açılışı devir olayıdır (aşağıda devirCheques); işareti (is_opening) durduğu için burada ikinci kez sayılıyordu — "carilere dokunmadan"
+    // yüklenmiş evrak 31 Aralık'ta portföydeyse devrin son denetimi tutmuyor, devir tamamlanmıyordu (2.5.2'den beri). Yeni yıldaki karşılıksızı AYNEN sayılır (routes/ledger.mjs free-bounce).
+    const carried = has(store, "cheque_events") && hasColumn(store, "cheque_events", "devir_run") ? "WHEN EXISTS (SELECT 1 FROM cheque_events d WHERE d.cheque_id = c.id AND d.kind = 'devir' AND d.devir_run <> '') THEN 0 " : "";
     parts.cheques = sum(
-      `SELECT COALESCE(SUM(CASE WHEN c.direction = 'in' THEN -CAST(ROUND(c.amount * 100) AS INTEGER) ELSE CAST(ROUND(c.amount * 100) AS INTEGER) END
+      `SELECT COALESCE(SUM(CASE ${carried}WHEN c.direction = 'in' THEN -CAST(ROUND(c.amount * 100) AS INTEGER) ELSE CAST(ROUND(c.amount * 100) AS INTEGER) END
                           + CASE WHEN c.direction = 'in' AND c.status = 'bounced' AND EXISTS (SELECT 1 FROM cheque_events ev WHERE ev.cheque_id = c.id AND ev.kind = 'bounce') AND NOT ${posted}
                                  THEN CAST(ROUND(c.amount * 100) AS INTEGER) ELSE 0 END), 0) AS n
        FROM cheques c

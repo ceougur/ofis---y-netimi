@@ -459,6 +459,23 @@ try {
     ok(satirOku("account_entries", geri).refund_of === iadeFaturasi, "kurulum: ödeme iadeye bağlı");
     await pencere("Ödeme (İade Geri Ödemesi)", { ac: hareketDuzelt(musteri, geri), kartlar: [cariKarti(musteri)], kutu: { amount: 300, method: "cash", date: "2026-08-26", invoiceId: iadeFaturasi, note: "İade bedeli" } });
   });
+  // 2.5.5: kutu ve tür KAYITTAN gelir, carinin varsayılanından (Yakıt ve Ulaşım, 'hep işaretli') değil; varsayılan da değişmez.
+  await adim("gider-odemesi", "Ödeme düzelt: Gider Ödemesi (Kira) ve eski işaretsiz ödeme — carinin varsayılanı Yakıt ve Ulaşım", async () => {
+    const id = await cari("Gider Carisi", { type: "other" });
+    const eski = await hareket(id, { kind: "out", amount: "480,60", date: "2026-08-20", method: "cash", note: "Karşılığı girilmemiş" });
+    const kira = await hareket(id, { kind: "out", amount: "9.000", date: "2026-08-21", method: "bank", bankAccountId: garanti.id, note: "Ağustos kirası", expense: true, expenseCode: "rent" });
+    await hareket(id, { kind: "out", amount: "350", date: "2026-08-22", method: "cash", expense: true, expenseCode: "fuel", expenseDefault: true });
+    const kart = await must("kart", api.get(cariKarti(id)));
+    ok(kart.expenseDefault === "fuel" && kart.entries.find(entry => entry.id === kira)?.expense?.code === "rent", "kurulum: varsayılan Yakıt ve Ulaşım, ödeme Kira");
+    await pencere("Ödeme (Gider Ödemesi, Kira)", { ac: hareketDuzelt(id, kira), kartlar: [cariKarti(id)], kutu: { amount: 9000, method: "bank", bankAccountId: garanti.id, date: "2026-08-21", note: "Ağustos kirası", expense: true, expenseCode: "rent", expenseDefault: true } });
+    await pencere("Ödeme (işaretsiz)", { ac: hareketDuzelt(id, eski), kartlar: [cariKarti(id)], kutu: { amount: 480.6, method: "cash", date: "2026-08-20", note: "Karşılığı girilmemiş", expense: false } });
+  });
+  await adim("alacak-nedeni", "Alacak Yaz düzelt: Neden İndirim / İskonto (müşteri)", async () => {
+    const id = await cari("İskontolu Müşteri");
+    await hareket(id, { kind: "debt", amount: "2.000", date: "2026-08-14", note: "Satış" });
+    const iskonto = await hareket(id, { kind: "credit", amount: "175,25", date: "2026-08-15", note: "Yıl sonu iskontosu", reason: "discount" });
+    await pencere("Alacak Yaz (İndirim / İskonto)", { ac: hareketDuzelt(id, iskonto), kartlar: [cariKarti(id)], kutu: { amount: 175.25, kind: "credit", reason: "discount", date: "2026-08-15", note: "Yıl sonu iskontosu" } });
+  });
   await adim("hareket-pos-iadesi", "Ödeme düzelt: POS İadesi — Asıl POS İşlemi elle eski satışa bağlanmış (aynı cari, aynı POS, iki satış)", async () => {
     const id = await cari("POS İadesi Müşterisi");
     await hareket(id, { kind: "debt", amount: "2.000", date: "2026-08-05", note: "Veresiye" });
@@ -522,6 +539,13 @@ try {
     const kartlar = [cariKarti(id), taksitKarti(kart)];
     await pencere("Taksiti düzelt (2.)", { ac: taksitTikla(kart, `[data-edit-item="${satirlar[1].id}"]`), kartlar, kutu: { dueDate: "2026-09-09", amount: 333.33, note: "Servis farkı" } });
     await pencere("Taksiti düzelt (son; kuruş farkı)", { ac: taksitTikla(kart, `[data-edit-item="${satirlar[2].id}"]`), kartlar, kutu: { dueDate: satirlar[2].vade, amount: satirlar[2].tutar, note: "" } });
+    // Kapatılmış kartta (Borçta Kalsın) liste kapanış gününü gösterir; pencere taksitin KENDİ vadesiyle açılır, yoksa dokunmadan kaydetmek vadeyi kapanış gününe çeker.
+    const kapaliCari = await cari("Kapalı Satır Carisi");
+    const kapali = await kartAc(kapaliCari, { name: "Kapalı Satır Kartı", total: "900", firstDue: "2026-09-18" });
+    const kapaliSatir = kalemler(kapali);
+    const kalan = (await must("kart", api.get(taksitKarti(kapali)))).totals.remaining;
+    await must("Kartı Kapat", api.put(taksitKarti(kapali), { status: "closed", closeRemaining: kalan }));
+    await pencere("Taksiti düzelt (kapalı kart)", { ac: taksitTikla(kapali, `[data-edit-item="${kapaliSatir[2].id}"]`), kartlar: [cariKarti(kapaliCari), taksitKarti(kapali)], kutu: { dueDate: kapaliSatir[2].vade, amount: kapaliSatir[2].tutar, note: "" } });
   });
   await adim("taksit-tahsilat", "Karttan Tahsilatı / Ödemeyi Düzelt: seçili taksit, havale, POS 3 taksit, nakit iade, POS iadesi", async () => {
     const id = await cari("Kart Tahsilat Carisi");
@@ -736,8 +760,7 @@ try {
       return store.all("SELECT id FROM stock_moves WHERE item_id = ?", urun.id).map(row => row.id).find(value => !eski.has(value));
     };
     const taksitler = id => kalemler(id).map(item => `${item.vade} ${item.tutar}`).join(" · ");
-    // Kesme sırası kullanıcı kararıdır (karar (4), docs/fatura §20.4): 2.5.5'te sorulur. Bakiye, gecikmiş ve kartın toplamı aynı kalır; yalnız açık taksitler yeniden bölünüyor.
-    const yenidenBoluyor = { neden: "iade yeniden kesilince açık taksitler yeniden bölünüyor", db: [/^plan_items\.amount: 300 → 150$/, /^plan_items: null → \{"amount":150,"due_date":"2026-10-16"/], sayi: list => list.length > 0 && list.every(item => /^(plans\b|accounts\/)/.test(item) && (/: undefined → /.test(item) || !/\.(balance|overdue|debit|credit|total|paid)\b/.test(item))) };
+    // 2.5.5 G7 (S-255-11 = A): miktar, fiyat, tarih ve müşteri aynıysa taksitlere dokunulmaz.
     for (const [ad, arada] of [["iadeden sonra tahsilat yok", 0], ["iadeden sonra 150 tahsilat", 150]]) {
       const musteri = await cari(`İadeli Kart Müşterisi (${arada})`);
       await hareketi({ kind: "out", qty: "3", unitPrice: "300", date: "2026-08-15", note: "Veresiye", pay: "account", accountId: musteri });
@@ -745,7 +768,7 @@ try {
       const iade = await hareketi({ kind: "in", reason: "return", qty: "1", unitPrice: "300", date: "2026-08-29", note: "Bir halı geri geldi", pay: "account", accountId: musteri });
       if (arada) await kartTahsil(kart, { kind: "in", amount: String(arada), date: "2026-09-18", method: "cash", note: "İadeden sonra" });
       console.log(`    [taksitler, önce] ${taksitler(kart)}`);
-      await pencere(`İadeyi Düzelt (kart kesilmiş, ${ad})`, { ac: stokTikla(urun.id, `[data-edit-move="${iade}"]`), kartlar: [`${W}/stock/${urun.id}`, cariKarti(musteri), taksitKarti(kart)], kutu: { qty: 1, unitPrice: 300, pay: "account", accountId: musteri, date: "2026-08-29", note: "Bir halı geri geldi" }, bilinen: arada ? [yenidenBoluyor] : [] });
+      await pencere(`İadeyi Düzelt (kart kesilmiş, ${ad})`, { ac: stokTikla(urun.id, `[data-edit-move="${iade}"]`), kartlar: [`${W}/stock/${urun.id}`, cariKarti(musteri), taksitKarti(kart)], kutu: { qty: 1, unitPrice: 300, pay: "account", accountId: musteri, date: "2026-08-29", note: "Bir halı geri geldi" } });
       console.log(`    [taksitler, sonra] ${taksitler(kart)}`);
     }
   });

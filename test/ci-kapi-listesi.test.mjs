@@ -22,6 +22,7 @@ const listOf = (text, key) => {
 function recordNames(text) {
   const os = listOf(text, "os");
   const node = listOf(text, "node");
+  const parca = listOf(text, "parca");
   const names = new Set();
   // Ad "${{ matrix.os }}" gibi boşluklu ifadeler içerebilir; ifade bütün olarak alınır.
   for (const [, name] of text.matchAll(/kanit\.mjs kos ((?:\$\{\{[^}]*\}\}|\S)+)/g)) {
@@ -29,7 +30,7 @@ function recordNames(text) {
       names.add(name);
       continue;
     }
-    for (const o of os) for (const n of node) names.add(name.replaceAll("${{ matrix.os }}", o).replaceAll("${{ matrix.node }}", n));
+    for (const o of os) for (const n of node) for (const p of parca) names.add(name.replaceAll("${{ matrix.os }}", o).replaceAll("${{ matrix.node }}", n).replaceAll("${{ matrix.parca }}", p));
   }
   return names;
 }
@@ -48,11 +49,48 @@ describe("Doğrulama Kapısı — beklenen liste ↔ CI adımları", () => {
     assert.ok(ran.size >= 16, `en az 4 platform + 12 arayüz kaydı (bulunan ${ran.size})`);
   });
 
+  // 2.5.5: test işi iki parça. Parça sayısı dört yerde yazılır (matris, koşan komut, iş adı, kapının --parca seçeneği); biri değişip öbürü kalırsa bazı dosyalar hiç
+  // koşmaz ya da kapı yanlış sayıyı bekler. Aynı sayıda test kuralı her parça için ayrı istenir (iki parçanın sayısı birbirinden farklıdır).
+  it("parça sayısı matriste, komutta ve kapıda aynı; her parça --ayni-sayi listesinde", () => {
+    const parca = listOf(ci, "parca");
+    const n = parca.length;
+    assert.deepEqual(parca, Array.from({ length: n }, (_, i) => String(i + 1)));
+    assert.ok(n >= 2, `parça sayısı (${n})`);
+    assert.ok(ci.includes(`node tools/test-parca.mjs \${{ matrix.parca }}/${n}\n`), "koşan komut");
+    assert.ok(ci.includes(`\${{ matrix.parca }}/${n})`), "iş adı");
+    assert.equal(ci.match(/--parca (\S+)/)?.[1], `npm-test-p:${n}`);
+    assert.deepEqual(ci.match(/--ayni-sayi (\S+)/)?.[1].split(","), parca.map(p => `npm-test-p${p}-`));
+    assert.equal(ci.match(/--atlanan-yok (\S+)/)?.[1], "npm-test-");
+    assert.doesNotMatch(ci, /kanit\.mjs kos \S+ npm test\b/, "CI'de bölünmemiş npm test kalmadı");
+  });
+
   it("yayın iş akışı CI'nin koştuğu her arayüz senaryosunu koşar", () => {
     const scripts = [...ci.matchAll(/kanit\.mjs kos e2e-\S+ npm run (test:\S+)/g)].map(match => match[1]);
     assert.ok(scripts.length >= 12, `CI arayüz senaryoları (${scripts.length})`);
     const missing = scripts.filter(script => !release.includes(`npm run ${script}`));
     assert.deepEqual(missing, [], `release.yml'de koşmayan arayüz senaryosu: ${missing.join(", ")}`);
+  });
+
+  // 2.5.5: kâhinler uçtan uca işten ayrıldı. Kayıt üreten iş kapının needs'inde değilse kapı o işin kırmızısını okumaz; kayıtlarını kapının indirdiği adla yüklemezse kayıtlar eksik sayılır.
+  it("kayıt üreten her iş kapının needs'inde ve kayıtlarını kanit-* adıyla yükler", () => {
+    const jobs = ci.slice(ci.indexOf("\njobs:")).split(/\r?\n(?=  [a-z0-9-]+:\r?\n)/).slice(1).map(text => [text.match(/^ {2}([a-z0-9-]+):/)[1], text]);
+    const needs = jobs.find(([name]) => name === "kapi")[1].match(/^ {4}needs: \[([^\]]*)\]/m)[1].split(",").map(item => item.trim());
+    const recorders = jobs.filter(([, text]) => /kanit\.mjs kos /.test(text));
+    assert.deepEqual(needs, recorders.map(([name]) => name));
+    for (const [name, text] of recorders) assert.match(text, /^ {10}name: kanit-/m, name);
+  });
+
+  // 2.5.5: yayının testleri iki işte (birim, ekran). Biri `needs`ten düşerse kırmızısı yayını durdurmaz.
+  it("yayının birim ve ekran işleri: adımlar tek işte ve bir kez, Windows paketi ikisini de bekler", () => {
+    const jobs = new Map(release.slice(release.indexOf("\njobs:")).split(/\r?\n(?=  [a-z]+:\r?\n)/).slice(1).map(text => [text.match(/^ {2}([a-z]+):/)[1], text]));
+    const steps = name => [...jobs.get(name).matchAll(/^ {6}- run: (npm (?:run )?\S+)/gm)].map(match => match[1]).filter(step => step !== "npm ci");
+    assert.deepEqual([...jobs.keys()], ["test", "ekran", "windows", "publish"]);
+    assert.deepEqual(steps("test"), ["npm run check", "npm test"]);
+    const ekran = steps("ekran");
+    assert.ok(ekran.length >= 160 && ekran.every(step => step.startsWith("npm run test:")), `ekran adımı ${ekran.length}`);
+    assert.equal(new Set(ekran).size, ekran.length, "iki kez koşan adım");
+    assert.match(jobs.get("windows"), /^ {4}needs: \[test, ekran\]\r?$/m);
+    assert.match(jobs.get("publish"), /^ {4}needs: windows\r?$/m);
   });
 });
 

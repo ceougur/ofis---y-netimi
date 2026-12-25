@@ -64,7 +64,9 @@
       "I.E": 84000
      },
      "aktif_toplam": 1610000,
-     "bilgi": [],
+     "bilgi": [
+      "KDV_MAHSUBU_YAPILMAMIS:2027-01"
+     ],
      "bilgi_amacli": false,
      "detay": {
       "I.A": {

@@ -1,0 +1,33 @@
+B230 S-MMI-1 yok: iptal iz bırakmaz (F-15 eski)                | 16 | iptal_maddeleri, iptal_oncesi_raporla, susmalar | AssertionError: Lists differ: [] != [('2026-03-01', 'satis_faturasi', {'120|C1[108 chars]00})]
+B231 S-255-1 tersi: ters madde iptal gününde (EK-3 E3-S2 A)    | 5 | devri_yenile_iptal, yil_siniri_ve_mahsup, s218_b23_iptal_yil_s | AssertionError: kâhin hatası: İ23-2 — F ters maddesi (2027-01-05) dosyanın yılının dışında
+B232 Aralık mahsupluyken iptal kabul                           | 1 | s219_b23_iptal_sil_r | AssertionError: senaryo hatası: İ23-3 — iptalin KDV dönemi (2026-12) zaten mahsup edilmiş; kararda yok — kâhin susar (README İ23-3)
+B232b mahsup koşulu faturanın ayından okunur                   | 3 | yil_siniri_ve_mahsup, s218_b23_iptal_yil_s, s218d_b23_iptal_yil_ | AssertionError: Tuples differ: (['IPTAL_KDV_MAHSUPLU'], '2026-11-30', 'kdv_mahsup') != ([], '2026-12-31', 'fatura_iptal')
+B233 alış iptalinde 191 dönemi hep iptal ayı                   | 2 | yil_siniri_ve_mahsup, s217_b23_alis_iptali | AssertionError: Lists differ: [-80, 80] != [0, 0]
+B233b alış iptalinde 191 dönemi hep faturanın dönemi           | 6 | iptal_oncesi_raporla, s215_b23_iptal_ters_, s216_b23_iptal_ayni_ | AssertionError: {'m1'[2145 chars]an': 15705, 'indirilecek': 21198}, 'm2': {'bas[11836 chars]658}} != {'m1'[2145 chars]an': 0, 'indirilecek': 21198}, '
+B234 iptalde mal fatura gününde geri girer                     | 5 | iptal_oncesi_raporla, s215_b23_iptal_ters_, s218_b23_iptal_yil_s | AssertionError: {'m1'[1183 chars]'D': 2865, 'BSK': 75661, 'E': 0, 'FK': 75661, [12798 chars]658}} != {'m1'[1183 chars]'D': 0, 'BSK': 78526, 'E': 0, 'F
+B234b alış iptalinde yalnız miktar düşer                       | 2 | iptal_oncesi_raporla, s221_b23_iptal_stokl | AssertionError: 698848 != 624006
+B235 iptalin izi kuyruğa / ekstreye girer (EK-3 E3-S1 A)       | 11 | cari_gorunumu_siniri, iptal_oncesi_raporla, s215_b23_iptal_ters_ | AssertionError: False is not true : {'canli': {'madde_dengesi': [], 'mizan_dengesi': [], 'aktif_pasif': [], 'gt_bilanco_kar': [], 'modul_defter': [], 
+B235c devir ekstresinde iptalin izi (borç toplamı)             | 0 |  | SAĞ (bu dilimde)
+B235b şüpheliye al sınırı defter bakiyesinden                  | 1 | cari_gorunumu_siniri | AssertionError: senaryo hatası: S155 — supheliye_al (S) sonrası şüpheli açık carinin (C1) toplam 120'si eksi; kâhin bu kayıt türünde S155'i kurmadı, s
+B236 iptali yazılmış belge silinir                             | 1 | s219_b23_iptal_sil_r | AssertionError: Lists differ: ['FAT[19 chars]U', 'IPTAL_IADELI', 'IPTAL_KDV_MAHSUPLU', 'IPT[68 chars]NEM'] != ['FAT[19 chars]U', 'FATURA_SIL_IPTAL_EDI
+B236b mahsuplu aydaki fatura silinir                           | 1 | s219_b23_iptal_sil_r | AssertionError: Lists differ: ['FATURA_SIL_IPTAL_EDILMIS', 'IPTAL_IADELI', 'IPTAL_KD[63 chars]NEM'] != ['FATURA_SIL_KDV_MAHSUPLU', 'FATURA_SIL_IPTAL_E
+B237 iadeli fatura iptal edilir                                | 2 | iptal_maddeleri, s219_b23_iptal_sil_r | AssertionError: Lists differ: [] != ['IPTAL_IADELI']
+B237b Değersiz yazılmış caride iptal                           | 4 | s224a_b23_degersiz_k, s224b_b23_degersiz_k, s224c_b23_degersiz_k | KeyError: "mz/satirlar/191/bakiye: '191' yok"
+B238 İndirim / İskonto 610'a                                   | 3 | alacak_yaz_indirim_s, s215_b23_iptal_ters_, s222_b23_alacak_yaz_ | AssertionError: {'120|C1': -200, '128|C1': -700, '610': 900} != {'611': 900, '128|C1': -700, '120|C1': -200}
+B238b neden yok sayılır                                        | 3 | alacak_yaz_indirim_s, s215_b23_iptal_ters_, s222_b23_alacak_yaz_ | AssertionError: {'120|C1': -200, '128|C1': -700, '770.90': 900} != {'611': 900, '128|C1': -700, '120|C1': -200}
+B239 Diğer Giderler 770.90'a                                   | 1 | s223_b23_gider_turle | KeyError: "mz0/satirlar/770/bakiye: '770' yok"
+B23A karşılık fazlası 644 yerine 659 alacak                    | 4 | s224c_b23_degersiz_k, s224d_b23_degersiz_k, s227_b23_degersiz_ge | AssertionError: 48000 != 108000 : s224c-b23-degersiz-kdv-payi-karsilik-9000 [A] mz/satirlar/659/bakiye
+B23A2 kısmi yazımda karşılık orantılı                          | 3 | s225_b23_degersiz_ki, s227_b23_degersiz_ge, s227d_b23_degersiz_g | AssertionError: -360000 != -196800 : s225-b23-degersiz-kismi-kurus-karisik [A] mz10/satirlar/129|C1/bakiye
+B23B pay tevkifatı düşmez                                      | 1 | s226_b23_degersiz_te | AssertionError: 120000 != 70000 : s226-b23-degersiz-tevkifat-ve-iade [A] ko/indirilecek
+B23B2 pay iadeyi düşmez                                        | 1 | s226_b23_degersiz_te | AssertionError: 68305 != 70000 : s226-b23-degersiz-tevkifat-ve-iade [A] ko/indirilecek
+B23C pay parça parça yuvarlanır                                | 2 | degersiz_payi_kosele, s225_b23_degersiz_ki | AssertionError: Tuples differ: ([], 5556, 5556) != ([], 5555, 5556)
+B23C2 arşivdeki pay birikimi unutulur                          | 1 | degersiz_payi_kosele | AssertionError: Tuples differ: ([], 5556, 5555) != ([], 5555, 5556)
+B23D faturanın kendi kartında pay 0                            | 1 | degersiz_payi_kosele | AssertionError: Tuples differ: (['DEGERSIZ_FAZLA'], 0) != (['DEGERSIZ_FAZLA'], 100)
+B23E işaretsiz parça da birikime girer                         | 1 | degersiz_payi_kosele | AssertionError: Tuples differ: ([], 5555) != ([], 5556)
+B23F kapalı karta tahsilat kabul (KS41-5 tersi)                | 2 | kapali_kart, s121_a5_s220_kart_ka | AssertionError: Tuples differ: ([], 600) != (['KART_KAPALI', 'KART_KAPALI'], 800)
+B23G K-2 tersi: fişten önceki günde fark yok                   | 1 | s229_b23_kural_farki | AssertionError: Lists differ: [] != ['KURAL_DEGISIKLIGI_FARKI']
+B23G2 K-3 yok: Gelir Tablosu'nda neden yazılmaz                | 1 | s229_b23_kural_farki | AssertionError: Lists differ: [] != ['KURAL_DEGISIKLIGI_FARKI']
+B23G3 S-C6ON-1 yok (Bilanço)                                   | 1 | s229_b23_kural_farki | AssertionError: Lists differ: ['TAMAMLANMAMIS_ACILIS'] != ['KURAL_DEGISIKLIGI_FARKI', 'TAMAMLANMAMIS_ACILIS']
+B23G4 S-C6ON-1 yok (Gelir Tablosu)                             | 1 | s229_b23_kural_farki | AssertionError: Lists differ: [] != ['KURAL_DEGISIKLIGI_FARKI']
+B23H sonradan işarette ölçü ödeme gününün görüntüsü            | 1 | s228_b23_gider_odeme | AssertionError: 1200000 != 700000 : s228-b23-gider-odemesi-sonradan-isaret [A] mz1/satirlar/760/bakiye
+B41 Y8 S15 B: tahsilatlı kartın faturası iptal edilemez        | 2 | s58_r9_kartli_fatura, s69_s15_kartli_fatur | AssertionError: Lists differ: ['FATURA_SIL_TAHSILATLI_KART', 'FATURA_IPTAL_TAHSILATLI_KART'] != ['FATURA_SIL_TAHSILATLI_KART']

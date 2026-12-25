@@ -2489,10 +2489,10 @@ try {
     const groups = await admin.$$eval(`${modal} .hof-rc-group > p`, nodes => nodes.map(node => node.textContent.trim()));
     ok(groups.some(group => group.endsWith("Banka")), `Banka grubu: ${groups.join(", ")}`);
     const items = await admin.$$eval(`${modal} .hof-rc-group`, nodes => nodes.filter(node => node.querySelector("p").textContent.trim().endsWith("Banka")).flatMap(node => [...node.querySelectorAll("[data-report]")].map(item => item.textContent.trim())));
-    // 2.3.0 (bilerek güncellendi): §8.10 kalan raporlar (İz 3.3) ve POS Satış / Komisyon (İz 5.3); grup sırası İz 5.4 (Cari önce, Banka Taksit'ten sonra).
+    // 2.3.0 (bilerek güncellendi): §8.10 kalan raporlar (İz 3.3) ve POS Satış / Komisyon (İz 5.3); grup sırası İz 5.4 (Cari önce, Banka Taksit'ten sonra); 2.5.5: Mali Tablolar grubu Banka'dan sonra.
     ok(items.join("|") === "Banka Bakiye Raporu|Banka Hareket Raporu|Banka Masraf Raporu|Alt Hesap Mizanı|Tahsildeki Çek ve Senetler|POS Ödeme Takvimi|Faturası Beklenen Komisyonlar|POS Satış Raporu|POS Komisyon Raporu|Günlük Banka Raporu|Aylık Banka Raporu|Banka Bazında Bakiye|Para Birimi Bazında Bakiye|Bankalar Arası Transfer Raporu|Kasa ve Banka Transfer Raporu|Cari ve Banka Hareketleri|Fatura ve Banka Hareketleri|Taksit ve Banka Hareketleri|Banka ve POS Hareketleri|Banka Nakit Akış Raporu", `Banka raporları (2.3.0; 2.4.3 C14 Banka ve POS Hareketleri): ${items.join(", ")}`);
     const groupNames = groups.map(group => group.replace(/^[^\p{L}]+/u, "").trim());
-    ok(groupNames.join("|") === "Cari|Kasa|Stok|Fatura|Çek / Senet|Taksit|Banka|Ana Defter|Kayıtlar|Ofis".split("|").filter(name => groupNames.includes(name)).join("|"), `grup sırası (İz 5.4): ${groupNames.join(" · ")}`);
+    ok(groupNames.join("|") === "Cari|Kasa|Stok|Fatura|Çek / Senet|Taksit|Banka|Mali Tablolar|Ana Defter|Kayıtlar|Ofis".split("|").filter(name => groupNames.includes(name)).join("|"), `grup sırası (İz 5.4): ${groupNames.join(" · ")}`);
     await admin.click(`${modal} [data-rc-list] [data-report="banka-bakiye"]`);
     let data = await waitPreview(admin, view => view.rows.length >= 2 && view.footer);
     const byBank = bank => data.rows.find(cells => cells[1] === bank);

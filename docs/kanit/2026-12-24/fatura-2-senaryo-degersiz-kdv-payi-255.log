@@ -1,0 +1,50 @@
+
+■ 1 Kutuya dokunmadan Kaydet: pay yazılmaz, defter bugünkü gibi
+  ✓ kutu işaretsiz ve açık: {"isaret":false,"kapali":false,"yazi":"KDV payı: 1.680,00 TL"}
+  ✓ kutu Tarih ile Açıklama arasında: ["amount","date","vatShare","note"]
+  ✓ kutunun adı, payı ve uyarısı: "KDV Payını İndirilecek KDV'ye Al (KDVK 29/4) KDV payı: 1.680,00 TL Yalnız kazai hüküm ya da kanaat verici vesikayla değersiz hâle gelen alacakta (VUK 322)."
+  ✓ giriş cümlesi
+  ✓ komşu alanla aynı yazı ailesi: ["\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"]
+  ✓ etiket puntosu 13px ↔ komşu 12px
+  ✓ pay satırı ile uyarı aynı biçimde: {"aile":"\"DM Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif","punto":"12px","kalinlik":"500"}
+  ✓ onayda KDV payı yok
+  ✓ bildirimde KDV payı yok
+  ✓ veri tabanı, istek, bakiye: [[[10080,0]],false,0]
+  ✓ 191: 0
+  ✓ 659: 4080
+
+■ 2 Kutu işaretli: onay, bildirim ve kayıt satırında KDV payı 1.680; 191 1.680, 659 +2.400
+  ✓ işaretlendi: true
+  ✓ onay: 10.080,00 ₺ değersiz alacak yazılacak · KDV payı 1.680,00 TL İndirilecek KDV'ye alınacak: Kutulu Müşteri carisinin bakiyesi o tutar kadar ka
+  ✓ bildirim: Değersiz alacak yazıldı: ₺10.080,00 · KDV payı 1.680,00 TL · şüphelide kalan ₺0,00. ×
+  ✓ veri tabanı, istek, bakiye: [[[10080,168000]],true,0]
+  ✓ 191, 659 (4.080 + 2.400), 128 (öbür iki cari), 129: [1680,6480,11000,0]
+  ✓ kayıt satırı: Karşılık 10.10.2026 · ₺6.000,00 · BNK-2026-000004 × | Değersiz 05.11.2026 · ₺10.080,00 · KDV payı 1.680,00 TL · BNK-2026-000008 · Değersiz alacak ×
+  ✓ KDV Özeti: [["Kasım 2026","Değersiz Alacak KDV İndirimi (KDVK 29/4)","","1","","1.680,00 TL"]]
+
+■ 7 ve 17c Karışık alacak: not; 5.000 → 2.000 → 5.000'de işaret geri gelmez; geç gelen yanıt yenisini ezmez
+  ✓ 5.000: 3.000'in payı ve not: {"isaret":false,"kapali":false,"yazi":"KDV payı: 500,00 TL · Tutarın 2.000,00 TL'si faturadan doğmadığı için o kısma KDV payı hesaplanmadı."}
+  ✓ 2.000: işaret kalkar, kutu kapanır: {"isaret":false,"kapali":true,"yazi":"Bu alacak faturadan doğmadığı için KDV payı yok."}
+  ✓ yeniden 5.000: açık ama işaretsiz: {"isaret":false,"kapali":false,"yazi":"KDV payı: 500,00 TL · Tutarın 2.000,00 TL'si faturadan doğmadığı için o kısma KDV payı hesaplanmadı."}
+  ✓ pay artı kaldıkça işaret korunur: {"isaret":true,"kapali":false,"yazi":"KDV payı: 666,67 TL · Tutarın 2.000,00 TL'si faturadan doğmadığı için o kısma KDV payı hesaplanmadı."}
+  ✓ 2.000'in geç yanıtı yok sayılır: [1,{"isaret":true,"kapali":false,"yazi":"KDV payı: 500,00 TL · Tutarın 2.000,00 TL'si faturadan doğmadığı için o kısma KDV payı hesaplanmadı."}]
+  ✓ şüpheli kaydından önceki tarih: kapalı: [false,true]
+  ✓ veri tabanı: [[5000,50000]]
+
+■ 7b Tutar yazılır yazılmaz Kaydet: onaydaki pay yazılan tutarındır
+  ✓ onay 1.200'ün payını gösterir (önerilen 3.000'inki 500)
+  ✓ Vazgeç yazmaz: 1
+
+■ 13 Faturasız alacak: kutu kapalı, nedeni yazılı; kayıt kutusuz geçer (telefon genişliği)
+  ✓ kapalı ve nedenli: {"isaret":false,"kapali":true,"yazi":"Bu alacak faturadan doğmadığı için KDV payı yok."}
+  ✓ telefonda taşma yok: [true,true,true]
+  ✓ veri tabanı: [[3000,0]]
+
+■ 17 Defter Türü Serbest Meslek: kutu kapalı, nedeni yazılı
+  ✓ kapalı ve nedenli: {"isaret":false,"kapali":true,"yazi":"Defter Türü Serbest Meslek Kazanç Defteri olduğu için değersiz alacakta KDV payı indirilmez."}
+
+■ Mutabakat Testi
+  ✓ yeşil: [true,true]
+  ✓ sayfa hatası yok
+
+✓ senaryo-degersiz-kdv-payi-255: 34 geçti, 0 kaldı, 0 denenmedi

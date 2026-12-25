@@ -38,6 +38,9 @@ describe("2.5.4 EH-3 — ülke koduyla yazılmış numara", () => {
   it("öbür yazılışlar bugünkü gibi: iki numaralı hücrede ilki, sabit hat, eksik hane, boş", () => {
     valid("0500 111 22 33 / +49 1512 3456789", TURK); // ikincinin artısı birinciye sayılmaz
     valid("+44 7500 123456 / 0500 111 22 33", "447500123456");
+    valid("+44 (0)7500 123456 / 0500 111 22 33", "447500123456"); // 2.5.5 E5
+    valid("+90 (0) 500 111 22 33", TURK);
+    valid("Tel: +49 (0) 1512 3456789", "4915123456789");
     valid("+49 1512 3456789", "4915123456789");
     valid("4915123456789", "4915123456789");
     valid("+1 (505) 123-4567", "15051234567");

@@ -1,0 +1,53 @@
+{
+  "ad": "onizle-eski-birim-UTC",
+  "komut": "env TZ=UTC node --test test/hof-xslt-255.test.mjs",
+  "commit": "b1d28b5ccbb57816284b165e40c267539515d862",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 2,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T02:12:39.805Z",
+  "sure_sn": 0.2,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 5,
+    "gecen": 1,
+    "basarisiz": 4,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 4 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "hof-xslt.js: görünüm şablonunun bütün öğeleri destek listesinde › xsl: öğeleri ve öznitelikleri",
+      "konum": "test/hof-xslt-255.test.mjs:52:3",
+      "hata": "client/assets/hof-xslt.js yok: önizleme tarayıcının XSLT işlemcisine (XSLTProcessor) bağlı (beklenen true, gelen false)"
+    },
+    {
+      "ad": "hof-xslt.js: görünüm şablonunun bütün öğeleri destek listesinde › XPath işlevleri",
+      "konum": "test/hof-xslt-255.test.mjs:67:3",
+      "hata": "client/assets/hof-xslt.js yok: önizleme tarayıcının XSLT işlemcisine (XSLTProcessor) bağlı (beklenen true, gelen false)"
+    },
+    {
+      "ad": "hof-xslt.js: görünüm şablonunun bütün öğeleri destek listesinde › sayı kalıpları çizicinin tanıdığı biçimde",
+      "konum": "test/hof-xslt-255.test.mjs:74:3",
+      "hata": "client/assets/hof-xslt.js yok: önizleme tarayıcının XSLT işlemcisine (XSLTProcessor) bağlı (beklenen true, gelen false)"
+    },
+    {
+      "ad": "hof-xslt.js: görünüm şablonunun bütün öğeleri destek listesinde › index.html çiziciyi hof-invoices.js'ten önce yükler; tarayıcının kaldırılan işlemcisine dal açılmaz",
+      "konum": "test/hof-xslt-255.test.mjs:83:3",
+      "hata": "index.html'de hof-xslt.js yok (beklenen true, gelen false)"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-24/onizle-eski-birim-UTC.log",
+  "klasor": "/root/destek-ortam/onizle/eski",
+  "ham_cikti_sha256": "c4e2a184985136a97f9fd1916dbb364df62f50a5bb6186b12f446e1e7f02c5d5",
+  "ham_cikti_bayt": 5462
+}

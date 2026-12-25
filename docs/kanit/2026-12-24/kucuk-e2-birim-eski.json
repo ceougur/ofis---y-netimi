@@ -1,0 +1,53 @@
+{
+  "ad": "kucuk-e2-birim-eski",
+  "komut": "bash /root/destek-ortam/kucuk-e2/kosd.sh /root/destek-ortam/kucuk-e2/eski test/kucuk-255.test.mjs test/numara-kurali-254.test.mjs",
+  "commit": "181d9c5943309f92b64eeaf7889b90ca4ca7a25d",
+  "dal": "worktree-agent-a12531a80d4e42b9a",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T07:20:29.443Z",
+  "sure_sn": 9.6,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 24,
+    "gecen": 20,
+    "basarisiz": 4,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 4 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "E5: ülke kodundan sonraki '(0)' numaraya girmez › E5-1…8 kart, seçilen resimler penceresi, 'Kime?' kutusu ve sunucu aynı numarayı okur",
+      "konum": "test/kucuk-255.test.mjs:205:3",
+      "hata": "sunucu: +39 (0)6 1234 5678 · + actual - expected · + '39612345678' (beklenen 390612345678, gelen 39612345678)"
+    },
+    {
+      "ad": "W1, W2, W4: elle gönderilen hazır WhatsApp metinleri bakiyeye uyar › W1 Gecikmiş Borç: gecikmesi olmayana gecikme cümlesi yazılmaz; olana kalem ve tutarla yazılır",
+      "konum": "test/kucuk-255.test.mjs:254:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + 'Sayın Nil Er, Güncel borcunuz ₺900,00. Bilginize sunarız. Çınar Ofis' (beklenen Sayın Nil Er, güncel borcunuz ₺900,00. Bilginize sunarız. Çınar Ofis, gelen Sayın Nil Er, Güncel borcunuz ₺900,00. Bilginize sunarız. Çınar Ofis)"
+    },
+    {
+      "ad": "F1: 'POS Geçişini Onaylama' yetkisi ekranda görünür, kapısı ve kayıtlı değerler aynı › katalog: adı ve açıklaması; ekstre yetkisi gizli kalır",
+      "konum": "test/kucuk-255.test.mjs:290:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "Telefon yazısı → WhatsApp numarası › tek numara: 'Kime?' kutusu ve sunucu her yazımı, kart ve pencere '+' ile yazılanı ve Türk cebini aynı okur",
+      "konum": "test/numara-kurali-254.test.mjs:69:3",
+      "hata": "kutu: +39 (0)6 1234 5678 · + actual - expected · + '39612345678' (beklenen 390612345678, gelen 39612345678)"
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/kucuk-e2/kanit/2026-12-24/kucuk-e2-birim-eski.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a12531a80d4e42b9a",
+  "ham_cikti_sha256": "e21478e3b15480a8fafda3c4de7cdd3d5dfc696e1e3b293732e994f5de380b5a",
+  "ham_cikti_bayt": 14096
+}

@@ -1,0 +1,32 @@
+{
+  "ad": "mb-1-mutant-utc",
+  "komut": "python3 -I test/bagimsiz/muhasebe/mutasyon.py",
+  "commit": "00f80e535546e61046d32f89f46390f40471972b",
+  "dal": "worktree-agent-a9346bb34fb5cc999",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T02:29:41.583Z",
+  "sure_sn": 936,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 32,
+    "gecen": 32,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/mb-1/kanit/2026-12-24/mb-1-mutant-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a9346bb34fb5cc999",
+  "ham_cikti_sha256": "94698c41207961e854c6af58cbfc1dbba69f3725509bf1c8f871d26d3e68c7bd",
+  "ham_cikti_bayt": 5009
+}

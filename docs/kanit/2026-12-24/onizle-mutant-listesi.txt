@@ -1,0 +1,14 @@
+import sys
+M={
+'M1-position-hep-1':('position: index + 1 })','position: 1 })'),
+'M2-toFixed':('    let point = head.length','    if (max === 2 && min.length === 2) return `${Number(value).toFixed(2).replace(".", ",").replace(/\\B(?=(\\d{3})+(?!\\d))/g, whole.includes(".") ? "." : "")}`;\n    let point = head.length'),
+'M3-hane-sayisi-en-az':('const max = min.length + extra.length;','const max = min.length || 2;'),
+'M4-bos-kume-bos-metin':('[context, "(/..)"]','[context, "\'\'"]'),
+'M5-html-basar':('target.append(valueOf(node.getAttribute("select"), state));','target.append(page.createRange().createContextualFragment(valueOf(node.getAttribute("select"), state)));'),
+'M6-oge-denetimi-yok':('if (xsl ? !Object.hasOwn(ELEMENTS, name) : node.namespaceURI) throw','if (xsl && !Object.hasOwn(ELEMENTS, name)) continue;\n      if (!xsl && node.namespaceURI) throw'),
+'M7-sondaki-sifir-kalir':('while (fraction.length > min.length &&','while (false &&'),
+'M8-bolunmez-bosluk-atilir':('!/[^ \\t\\r\\n]/.test(text)','!text.trim()'),
+}
+s=open(sys.argv[1],encoding='utf-8').read()
+a,b=M[sys.argv[3]]; assert s.count(a)==1,sys.argv[3]
+open(sys.argv[2],'w',encoding='utf-8').write(s.replace(a,b))

@@ -16,6 +16,7 @@ import { OPENING_ROLES, effectiveGl } from "./bank/voucher.mjs";
 import { isCovered } from "./bank/opening-cover.mjs";
 import { NO_SHIFT, oldCollection, oldReturnVat } from "./ledger-rule-shift.mjs";
 import { doubtfulPieceOf } from "./devir/doubtful-piece.mjs";
+import { expenseGl } from "./expense-pairs.mjs";
 
 /**
  * Türetme kuralının sürümü (2.5.0 Ç3; docs/erp/C3-DONDURMA-TASARIM.md §5): kilit konunca donan satırlar bu etiketle saklanır (ledger_snapshots.rule_version). Bir olayın
@@ -57,6 +58,10 @@ export const UNCLASSIFIED_GL = Object.freeze({
   saleReturn: Object.freeze({ account: "610", sub: "610.90" }),
   collection: Object.freeze({ account: "336", sub: "336.90" }),
 });
+
+// 2.5.5 (S-MMI-2): müşterideki Alacak Yaz'ın nedeni İndirim / İskonto (account_entries.gl_reason 'discount') — 611 Satış İskontoları; Diğer 770.90. Hesap kaydın yazıldığı nedendendir,
+// carinin sonraki türüne bakılmaz.
+const DISCOUNT_GL = "611";
 
 // ---------- Hesap planı ve sınıflama (2.5.0 Ç1) ----------
 // Kaynak: docs/erp/MUHASEBELESTIRME-KURAL-KITABI.md §2 (hesap planı), §7 (MSUGT bilanço / gelir tablosu kalemleri, ters bakiye); docs/erp/MUHASEBE-CEKIRDEGI-PLANI.md
@@ -196,11 +201,14 @@ export const ACCOUNT_PLAN = Object.freeze({
   580: pasif("Geçmiş Yıllar Zararları (−)", "V.E", null, { duzenleyici: true }),
   590: pasif("Dönem Net Kârı", "V.F"),
   591: pasif("Dönem Net Zararı (−)", "V.F", null, { duzenleyici: true }),
-  600: gelir("Yurt İçi Satışlar (Stok)", "A"),
+  // 2.5.5 (S-MMI-3 = A): 600 ve 602 Tek Düzen adıyla — mal da hizmet de 600'e yazılır (lib/invoice-math.mjs lineAccount). Yalnız ad: hesap, tutar ve saklı kayıt değişmez.
+  600: gelir("Yurt İçi Satışlar", "A"),
   // 2.5.0 Ç7b (KG-24 = A; kural kitabı §2 satır 601, F-02): ihracat istisna kodlu (301 / 302) satış kalemlerinin matrahı.
   601: gelir("Yurt Dışı Satışlar", "A"),
-  602: gelir("Diğer Gelirler (Hizmet, Taksitli Satış, Kayıt Tahsilatları)", "A"),
+  602: gelir("Diğer Gelirler (Taksitli Satış, Kayıt Tahsilatları)", "A"),
   610: gider("Satıştan İadeler", "B"),
+  // 2.5.5 (S-MMI-2 = A; kural kitabı EK-3 §G): Alacak Yaz'ın "İndirim / İskonto" nedeni.
+  611: gider("Satış İskontoları", "B"),
   // 2.5.0 Ç1: dönem sonu stok değerlemesi (satışların maliyeti; kural kitabı §5).
   621: gider("Satılan Ticari Mallar Maliyeti", "D"),
   // 2.5.0 Ç1: 7/A yansıtmasının gelir tablosu hesapları (çekirdek §13).
@@ -566,7 +574,16 @@ export function journal(rows) {
     if (row.source === "doubtful") {
       const n = out.length;
       post(id, row.date, "Değersiz Alacak", row.note || "Değersiz alacak", DOUBTFUL_GL.loss, control, row.amount);
-      if (out.length > n) out[out.length - 1].doubtful = { record: String(row.sourceId || ""), writeOff: true };
+      if (out.length > n) {
+        const entry = out[out.length - 1];
+        entry.doubtful = { record: String(row.sourceId || ""), writeOff: true };
+        // 2.5.5 (S-MMI-5; KDVK 29/4): satırda saklı KDV payı gider değil, İndirilecek KDV'dir (B 191). Karşılıktan büyük kalırsa fazlası 644'e (doubtful-gl applyDoubtfulToJournal).
+        const vat = Math.min(Math.max(0, Number(row.vatMinor) || 0), entry.lines[0].debit);
+        if (vat) {
+          entry.lines[0].debit -= vat;
+          entry.lines.splice(entry.lines[0].debit ? 1 : 0, entry.lines[0].debit ? 0 : 1, { account: "191", debit: vat, credit: 0 });
+        }
+      }
       continue;
     }
     if (row.source === "stock") {
@@ -577,13 +594,21 @@ export function journal(rows) {
       else post(id, row.date, row.moveReason === "return" ? "Stok (satış iadesi)" : "Stok (açık hesap alım)", row.note, row.moveReason === "return" ? UNCLASSIFIED_GL.saleReturn : "153", control, row.amount);
       continue;
     }
+    // 2.5.5 (S-PG-1, S-PG-2): Gider Ödemesi'nin karşılığı — B gider türünün hesabı (Kira 770, Reklam 760, Diğer Giderler 770.90) / A cari hesabı; KDV satırı yok. Şüpheli alacaktan düşmez
+    // (S-KS35-5 = B; SQL ikizi lib/bank/doubtful.mjs doubtfulCredits).
+    if (row.source === "expense") {
+      const n = out.length;
+      post(id, row.date, "Cari (gider karşılığı)", row.note, expenseGl(row.glReason), control, row.amount);
+      if (out.length > n) out[out.length - 1].doubtful = { skip: true };
+      continue;
+    }
     // 2.5.0 Ç5-A (M-02 / M-03, KG-16, S47; §2.3): açılış işaretten — borçlu B CH / A 519, alacaklı B 519 / A CH, açılış sınıfı; işaretsiz (ya da Açılış Olabilir'de reddedilen)
     // Borç Yaz C-01 B CH / A 602.90, Alacak Yaz C-02 B 770.90 / A CH (2.5.0 Ç7b, KG-4 = A; Ç7b öncesi: 602 / 770 ana hesap).
     if (row.kind === "debt" || row.kind === "credit") {
       const isOpening = isOpeningEntry(row);
       const n = out.length;
       if (row.kind === "debt") post(id, row.date, "Cari (borç yaz)", row.note, control, isOpening ? OPENING_GL : UNCLASSIFIED_GL.debtWrite, row.amount);
-      else post(id, row.date, "Cari (alacak yaz)", row.note, isOpening ? OPENING_GL : UNCLASSIFIED_GL.creditWrite, control, row.amount);
+      else post(id, row.date, "Cari (alacak yaz)", row.note, isOpening ? OPENING_GL : row.glReason === "discount" ? DISCOUNT_GL : UNCLASSIFIED_GL.creditWrite, control, row.amount);
       if (isOpening) opened(n);
     } else if (row.kind === "in") {
       // Karar 15.10.2026 (plan §3.11b/2): "Normal Cari Hesaba İşle" işaretli tahsilat ve fatura peşini şüpheliden düşmez (A 120 kalır); ayırma kuralı bu işareti okur.
@@ -678,7 +703,8 @@ export function journal(rows) {
   // Çok satırlı madde (kuruş). Borç ve alacak toplamı eşit değilse madde yine yazılır; mizan "dengesiz" der (kapı yakalar).
   const postLines = (id, date, source, text, lines) => {
     const kept = lines.filter(line => line.amount > 0).map(line => {
-      const out = { account: line.account, debit: line.side === "debit" ? line.amount : 0, credit: line.side === "credit" ? line.amount : 0 };
+      const main = mainOfSub(line.account); // 2.5.5: kalemin hesabı alt hesap olabilir (770.90)
+      const out = { account: main, ...(main === line.account ? {} : { sub: line.account }), debit: line.side === "debit" ? line.amount : 0, credit: line.side === "credit" ? line.amount : 0 };
       return PARTY_ACCOUNTS.has(line.account) && party ? { ...out, party } : out;
     });
     if (kept.length) out.push(stamp({ id, date, source, text, lines: kept }));
@@ -703,6 +729,7 @@ export function journal(rows) {
     const stoppage = cents(row.tryStoppage);
     const payable = cents(row.tryPayable);
     const label = `${row.number || "Taslak"}`;
+    const posted = out.length;
     if (row.kind === "sale" || row.kind === "smm") {
       postLines(`invoice:${row.id}`, row.date, row.kind === "smm" ? "Serbest meslek makbuzu" : "Satış faturası", label, [
         { account: control, side: "debit", amount: payable },
@@ -733,6 +760,17 @@ export function journal(rows) {
         ...nets.map(net => ({ ...net, side: "credit" })),
         { account: oldReturnVat(shift, row.date) ? "191" : "391", side: "credit", amount: vat },
       ]);
+    }
+    // 2.5.5 S-MMI-1 = A: iptal edilen faturanın asıl maddesi yerinde kalır; iptal gününe AYNI satırların tersi yazılır (hesap yeniden seçilmez). Çift cari hesabında bir tahsilat değildir:
+    // şüpheli alacak ayırıcısı ikisini de atlar.
+    if (out.length > posted && row.status === "cancelled" && row.cancelDate) {
+      const origin = out[out.length - 1];
+      origin.doubtful = { skip: true };
+      const [year, month, day] = String(row.date).split("-");
+      out.push(stamp({
+        id: `invoice-cancel:${row.id}`, date: row.cancelDate, source: row.kind === "smm" ? "Makbuz İptali" : "Fatura İptali", text: `İptal — ${label} (${day}.${month}.${year})`,
+        lines: origin.lines.map(line => ({ ...line, debit: line.credit, credit: line.debit })), doubtful: { skip: true },
+      }));
     }
   }
   party = "";
@@ -910,6 +948,8 @@ export const JOURNAL_CLASS = Object.freeze({
   invoice: 20,
   plan: 21,
   "stock-open": 22,
+  // 2.5.5: belgelerden sonra — aynı gün iptalde ters kayıt asıl maddeden önce gelmez.
+  "invoice-cancel": 23,
   payment: 31,
   cash: 32,
   transfer: 32,

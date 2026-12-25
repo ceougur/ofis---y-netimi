@@ -3,7 +3,7 @@
 // üretildi. Bu test aracın o yanlışları yapmadığını sınar (CLAUDE.md → "Geçmiş test hatalarından dersler" 2, 4, 16).
 import { strict as assert } from "node:assert";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { globSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, it } from "node:test";
@@ -11,7 +11,9 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const TOOL = path.join(ROOT, "tools", "kanit.mjs");
-const { parseSummary, verdict, resolveCommand } = await import(pathToFileURL(TOOL).href);
+const { parseSummary, verdict, resolveCommand, parcaDosyalari, listeOzeti, parseShard } = await import(pathToFileURL(TOOL).href);
+const { testDosyalari, testBayraklari, parcaOku } = await import(pathToFileURL(path.join(ROOT, "tools", "test-parca.mjs")).href);
+const TOOL_IN = root => path.join(root, "tools", "kanit.mjs");
 
 describe("kanıt aracı: özet satırları", () => {
   it("node:test TAP ve spec biçimleri; son özet alınır", () => {
@@ -352,6 +354,151 @@ describe("doğrulama kapısı: CI'deki kapı işinin hükmü", () => {
   });
   it("işin kendisi kırmızıysa (needs) kayıtlar temiz olsa da geçmez", () => assert.equal(verdictOf([...four, e2e], { test: { result: "failure" }, e2e: { result: "success" } }).ok, false));
   it("aynı adla iki kayıt (biri eski) geçmez", () => assert.match(verdictOf([...four, four[0], e2e]).problems.join(), /iki kayıt/));
+});
+
+// 2.5.5: Windows test işi 226 dakikaya çıktı (GitHub'ın iş başına sınırı 360). npm test her platformda iki işe bölünür; kapı GEVŞEMEZ: her platformda iki parça da
+// koşmuş olacak, iki parça birlikte depodaki BÜTÜN test dosyalarını bir kez koşmuş olacak. Kapı dosya listesini kendi çıkarır; koşan işin yazdığı sayıya güvenmez.
+describe("doğrulama kapısı: parçalı npm test (2.5.5)", () => {
+  const files = ["test/c.test.mjs", "test/a.test.mjs", "test/b.test.mjs", "test/alt/klasor/a.test.mjs", "test/d.test.mjs"];
+  const platforms = ["ubuntu-latest-node22", "ubuntu-latest-node24", "windows-latest-node22", "windows-latest-node24"];
+  const toplam = { 1: 900, 2: 638 };
+  const parca = (no, over = {}, list = files) => {
+    const own = parcaDosyalari(list, no, 2);
+    return { no, toplam: 2, dosya: own.length, depo: list.length, ozet: listeOzeti(own), ...over };
+  };
+  const rec = (no, platform, over = {}) => ({ ad: `npm-test-p${no}-${platform}`, hukum: "GEÇTİ", commit: SHA, kirli: 0, izlenmeyen: 0, ozet: { toplam: toplam[no], gecen: toplam[no], basarisiz: 0, iptal: 0, atlanan: 0 }, parca: parca(no), ...over });
+  const all = () => [1, 2].flatMap(no => platforms.map(platform => rec(no, platform)));
+  const expected = all().map(item => item.ad);
+  const verdictOf = (records, shards = { prefix: "npm-test-p", total: 2, files }, beklenen = expected) => gateVerdict({ records, commit: SHA, expected: beklenen, sameCount: ["npm-test-p1-", "npm-test-p2-"], noSkip: ["npm-test-"], shards });
+  const swap = record => all().map(item => (item.ad === record.ad ? record : item));
+
+  it("bölme: her dosya tek parçada; sıra dosya sisteminin verdiği sıraya bağlı değil; yeni dosya kendiliğinden girer", () => {
+    assert.deepEqual(parcaDosyalari(files, 1, 2), ["test/a.test.mjs", "test/b.test.mjs", "test/d.test.mjs"]);
+    assert.deepEqual(parcaDosyalari(files, 2, 2), ["test/alt/klasor/a.test.mjs", "test/c.test.mjs"]);
+    assert.deepEqual(parcaDosyalari([...files].reverse(), 1, 2), parcaDosyalari(files, 1, 2));
+    const more = [...files, "test/yeni.test.mjs"];
+    assert.deepEqual([...parcaDosyalari(more, 1, 2), ...parcaDosyalari(more, 2, 2)].sort(), [...more].sort());
+  });
+  it("dört platformun ikişer parçası, bütün dosyalar → geçer (iki parçanın test sayısı farklı olabilir)", () => assert.deepEqual(verdictOf(all()), { ok: true, problems: [] }));
+  it("depoda olup hiçbir parçada koşmamış dosya varsa geçmez (listeden bilerek düşürülen dosya)", () => {
+    const eksik = files.filter(file => file !== "test/d.test.mjs");
+    // Koşan işlerin hepsi aynı eksik listeyle koştu: kendi aralarında tutarlılar, yalnız kapının listesi yakalar.
+    const records = [1, 2].flatMap(no => platforms.map(platform => rec(no, platform, { parca: parca(no, {}, eksik) })));
+    const result = verdictOf(records);
+    assert.equal(result.ok, false);
+    assert.equal(result.problems.length, 8);
+    assert.match(result.problems[0], /depoda 5 test dosyası var, koşan iş 4 gördü/);
+    // Sayı doğru yazılıp liste yanlış koşulsa da geçmez.
+    const baska = verdictOf(swap(rec(1, platforms[2], { parca: parca(1, { ozet: listeOzeti(["test/a.test.mjs", "test/b.test.mjs", "test/c.test.mjs"]) }) })));
+    assert.deepEqual(baska.problems, ["npm-test-p1-windows-latest-node22: koşan dosyalar bu parçanın dosyaları değil (3 koştu, 3 beklenir)"]);
+    assert.match(verdictOf(swap(rec(2, platforms[0], { parca: parca(2, { dosya: 1 }) }))).problems.join(), /1 koştu, 2 beklenir/);
+  });
+  it("parça bilgisi olmayan, başka parçayı ya da başka bölmeyi koşan kayıt geçmez", () => {
+    assert.match(verdictOf(swap(rec(1, platforms[0], { parca: undefined }))).problems.join(), /kayıtta parça bilgisi yok/);
+    assert.match(verdictOf(swap(rec(2, platforms[3], { parca: parca(1) }))).problems.join(), /windows-latest-node24: 1\/2 parçasını koştu/);
+    assert.match(verdictOf(swap(rec(2, platforms[3], { parca: { ...parca(2), toplam: 3 } }))).problems.join(), /2\/3 parçasını koştu/);
+  });
+  it("bir platformun parçası eksikse geçmez — beklenen listesi o kaydı unutsa bile", () => {
+    const records = all().filter(item => item.ad !== "npm-test-p2-windows-latest-node24");
+    assert.match(verdictOf(records).problems.join(), /npm-test-p2-windows-latest-node24: kayıt yok/);
+    assert.deepEqual(verdictOf(records, undefined, records.map(item => item.ad)).problems, ["windows-latest-node24: 2/2 parçası koşmadı"]);
+    assert.match(verdictOf([], undefined, []).problems.join(), /hiç parça kaydı yok/);
+  });
+  it("dosya listesi ya da parça sayısı okunamazsa geçmez", () => {
+    assert.match(verdictOf(all(), { prefix: "npm-test-p", total: 2, files: [] }).problems.join(), /tamlık denetlenemedi/);
+    assert.match(verdictOf(all(), { prefix: "npm-test-p", total: NaN, files }).problems.join(), /parça sayısı okunamadı/);
+  });
+  it("aynı parçada Windows Linux'tan az test koştuysa geçmez", () => {
+    const az = rec(1, "windows-latest-node22", { ozet: { toplam: 899, gecen: 899, basarisiz: 0, iptal: 0, atlanan: 0 } });
+    assert.match(verdictOf(swap(az)).problems.join(), /npm-test-p1-\*: platformlar farklı sayıda test/);
+  });
+  it("kayda giren satır koşan aracın İLK satırıdır; bozuk ya da eksik satır parça sayılmaz", () => {
+    const line = `[parca] ${JSON.stringify(parca(1))}`;
+    assert.deepEqual(parseShard(`${line}\r\nℹ tests 3\n[parca] ${JSON.stringify(parca(2))}\n`), parca(1));
+    assert.equal(parseShard("ℹ tests 3\n"), null);
+    assert.equal(parseShard('[parca] {"no":1,"toplam":2}\n'), null);
+    assert.equal(parseShard("[parca] {bozuk}\n"), null);
+  });
+
+  // Uçtan uca: küçük bir depoda gerçek araç (tools/test-parca.mjs) iki parçayı koşar, gerçek kapı komutu kayıtları ve git'in dosya listesini okur.
+  it("gerçek araçlarla: iki parça koşar, kapı geçer; koşudan sonra depoya eklenen test dosyası kapıyı kırmızı yapar", { timeout: 240_000 }, () => {
+    const repo = mkdtempSync(path.join(os.tmpdir(), "parca-depo-"));
+    const out = mkdtempSync(path.join(os.tmpdir(), "parca-kanit-"));
+    const git = (...args) => {
+      const result = spawnSync("git", ["-c", "user.name=Deneme", "-c", "user.email=deneme@example.com", "-c", "commit.gpgsign=false", "-c", "core.autocrlf=false", ...args], { cwd: repo, encoding: "utf8" });
+      assert.equal(result.status, 0, result.stderr);
+      return result.stdout.trim();
+    };
+    const env = { ...process.env, KANIT_DIR: out, GITHUB_STEP_SUMMARY: "", NEEDS_JSON: "" };
+    delete env.NODE_TEST_CONTEXT;
+    const kos = (...args) => spawnSync(process.execPath, args, { cwd: repo, env, encoding: "utf8", timeout: 100_000 });
+    try {
+      mkdirSync(path.join(repo, "tools"), { recursive: true });
+      mkdirSync(path.join(repo, "test", "alt"), { recursive: true });
+      for (const name of ["kanit.mjs", "test-parca.mjs"]) writeFileSync(path.join(repo, "tools", name), readFileSync(path.join(ROOT, "tools", name)));
+      writeFileSync(path.join(repo, "package.json"), JSON.stringify({ type: "module", scripts: { test: JSON.parse(readFileSync(path.join(ROOT, "package.json"), "utf8")).scripts.test } }));
+      const testFile = count => `import { it } from "node:test";\n${Array.from({ length: count }, (_, i) => `it("d${i}", () => {});\n`).join("")}`;
+      for (const [name, count] of [["bir", 1], ["iki", 2], ["alt/uc", 4]]) writeFileSync(path.join(repo, "test", `${name}.test.mjs`), testFile(count));
+      git("init", "-q");
+      git("add", "-A");
+      git("commit", "-q", "-m", "bir");
+      const parcaKos = sha => [1, 2].map(no => {
+        const run = kos(TOOL_IN(repo), "kos", `npm-test-p${no}-yerel`, process.execPath, path.join(repo, "tools", "test-parca.mjs"), `${no}/2`);
+        assert.equal(run.status, 0, run.stdout + run.stderr);
+        const day = readdirSync(out).sort().at(-1);
+        const record = JSON.parse(readFileSync(path.join(out, day, `npm-test-p${no}-yerel.json`), "utf8"));
+        assert.equal(record.commit, sha);
+        return record;
+      });
+      const kapi = sha => kos(TOOL_IN(repo), "kapi", out, "--commit", sha, "--beklenen", "npm-test-p1-yerel,npm-test-p2-yerel", "--ayni-sayi", "npm-test-p1-,npm-test-p2-", "--atlanan-yok", "npm-test-", "--parca", "npm-test-p:2");
+      const first = git("rev-parse", "HEAD");
+      const records = parcaKos(first);
+      // Sıra: test/alt/uc, test/bir, test/iki → 1. parça alt/uc + iki (4 + 2 test), 2. parça bir (1 test).
+      assert.deepEqual(records.map(item => [item.ozet.toplam, item.parca.no, item.parca.dosya, item.parca.depo]), [[6, 1, 2, 3], [1, 2, 1, 3]]);
+      const yesil = kapi(first);
+      assert.equal(yesil.status, 0, yesil.stdout + yesil.stderr);
+      assert.match(yesil.stdout, /Test dosyası \(depoda\): 3 · parça sayısı: 2/);
+      // Hiçbir parçada koşmamış dosya: kayıtlar aynı commit'e aitmiş gibi okunsa da kapı kendi listesinden görür.
+      writeFileSync(path.join(repo, "test", "zz-yeni.test.mjs"), testFile(1));
+      git("add", "test/zz-yeni.test.mjs");
+      const kirmizi = kapi(first);
+      assert.equal(kirmizi.status, 1, kirmizi.stdout);
+      assert.match(kirmizi.stdout, /npm-test-p1-yerel: depoda 4 test dosyası var, koşan iş 3 gördü/);
+      // Kırmızı test: aracın kendi çıkış kodu 1'dir (yalnız özetten değil, koddan da okunur) ve kayıt BAŞARISIZ olur.
+      writeFileSync(path.join(repo, "test", "zz-yeni.test.mjs"), 'import { it } from "node:test";\nit("düşen", () => { throw new Error("bilerek"); });\n');
+      assert.equal(kos(path.join(repo, "tools", "test-parca.mjs"), "2/2").status, 1, "parça aracının çıkış kodu");
+      assert.equal(kos(TOOL_IN(repo), "kos", "dusen-parca", process.execPath, path.join(repo, "tools", "test-parca.mjs"), "2/2").status, 1);
+      const dusen = JSON.parse(readFileSync(path.join(out, readdirSync(out).sort().at(-1), "dusen-parca.json"), "utf8"));
+      assert.deepEqual([dusen.hukum, dusen.cikis_kodu, dusen.ozet.basarisiz, dusen.parca.dosya], ["BAŞARISIZ", 1, 1, 2]);
+    } finally {
+      for (const dir of [repo, out]) rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+    }
+  });
+});
+
+describe("doğrulama kapısı: npm test'in parçasını koşan araç (tools/test-parca.mjs)", () => {
+  it("dosya listesi npm test'in deseniyle aynı kümedir ve iki parça onu bir kez böler", () => {
+    const own = testDosyalari(ROOT).sort();
+    const pattern = globSync("test/**/*.test.mjs", { cwd: ROOT }).map(file => file.split(path.sep).join("/")).sort();
+    assert.deepEqual(own, pattern);
+    assert.ok(own.length > 900, `test dosyası sayısı ${own.length}`);
+    const parts = [1, 2].map(no => parcaDosyalari(own, no, 2));
+    assert.ok(Math.abs(parts[0].length - parts[1].length) <= 1);
+    assert.deepEqual(parts.flat().sort(), own);
+    // Windows'ta komut satırı sınırı 32.767 karakter; araç 30.000'de durur. Bölünmüş liste rahatça sığar.
+    for (const part of parts) assert.ok(part.join(" ").length < 25_000, `komut satırı ${part.join(" ").length}`);
+  });
+  it("bayraklar package.json'daki npm test'ten alınır; betik değişirse araç durur", () => {
+    const { scripts } = JSON.parse(readFileSync(path.join(ROOT, "package.json"), "utf8"));
+    assert.deepEqual(testBayraklari(scripts.test), ["--disable-warning=ExperimentalWarning", "--test", "--test-concurrency=1"]);
+    assert.throws(() => testBayraklari('node --test "test/*.test.mjs"'), /tanınmadı/);
+    assert.throws(() => testBayraklari('node --test "test/**/*.test.mjs" && echo'), /tanınmadı/);
+    assert.throws(() => testBayraklari(undefined), /tanınmadı/);
+  });
+  it("parça adresi: 1/2 ve 2/2 geçerli, öbürleri hata", () => {
+    assert.deepEqual([parcaOku("1/2"), parcaOku("2/2")], [{ no: 1, toplam: 2 }, { no: 2, toplam: 2 }]);
+    for (const text of ["0/2", "3/2", "2", "", undefined, "1/2/3"]) assert.throws(() => parcaOku(text), /kullanım/, String(text));
+  });
 });
 
 describe("doğrulama kapısı: Stop kancası ve imzalı paket kapısı", () => {

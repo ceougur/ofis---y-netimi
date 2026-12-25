@@ -230,9 +230,11 @@ describe("Bütün raporlar: TOPLAM = satırların toplamı; PDF ve Excel aynı s
     assert.ok(monthly.rows.length <= 2, `aylık kasa ${monthly.rows.length} ay (50 yıllık boş ay yok)`);
   });
 
-  it("yön karışık raporlarda (çek portföyü, açık faturalar) TOPLAM yalnız tek yön süzülünce; stokta farklı birim toplanmaz", async () => {
+  it("yön karışık raporlarda yönler toplanmaz: çek portföyünde her yönün kendi TOPLAM'ı (2.5.5), açık faturalarda tek TOPLAM yok; stokta farklı birim toplanmaz", async () => {
     const both = unwrap(await admin.get("/api/workspace/report-center/cek-portfoy?preset=all&status=all"));
     assert.equal(both.footer, null, "alınan + verilen evrak toplanmaz");
+    assert.deepEqual(both.footers.map(line => line[both.headers.indexOf("Yön")]), ["TOPLAM Alınan", "TOPLAM Verilen"]);
+    assert.equal(tl(both.footers[0][both.headers.indexOf("Tutar")]), 250, "yalnız alınan evrak");
     const incoming = unwrap(await admin.get("/api/workspace/report-center/cek-portfoy?preset=all&status=all&direction=in"));
     assert.equal(tl(incoming.footer[incoming.headers.indexOf("Tutar")]), 250);
     const open = unwrap(await admin.get("/api/workspace/report-center/acik-faturalar"));

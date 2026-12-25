@@ -287,20 +287,20 @@ describe("Ç5-B tur 2b-2 — gerçek program: S96 (çekle verilen avans kalemi),
     await api.post("/api/workspace/bank/setup/dismiss", {});
   });
   after(async () => server?.close());
-  it("S96 = A: tedarikçiye verilen çek (karşılığı gelmemiş avans) Vade Takip / zil / nakit akışında 'Tahsil Edilecek Borç', ödeme gününde vadeli; gecikmiş her ekranda aynı", async () => {
+  it("S96 = A: tedarikçiye verilen çek (karşılığı gelmemiş avans) Vade Takip / zil / nakit akışında 'Verilen Avans (Karşılığı Girilmedi)' (2.5.5 S-PG-6: yalnız ad), ödeme gününde vadeli; gecikmiş her ekranda aynı", async () => {
     const t = await account("S96 Çek Tedarikçi", "supplier");
     await must("verilen çek", api.post("/api/workspace/cheques", { direction: "out", instrument: "cheque", amount: "700", issueDate: day(-10), dueDate: day(30), accountId: t.id, serialNo: "T2B2-1" }));
     const card = await must("cari kartı", api.get(`/api/workspace/accounts/${t.id}`));
     assert.equal(card.totals.overdueDebt, 700, "cari kartı gecikmiş 700");
     const vade = (await must("Vade Takip", api.get(`/api/workspace/overview/vade-takip?from=${day(-100)}&to=${day(100)}`))).rows.filter(r => r.accountId === t.id || r.party === t.name);
     // Çekin kendi çıkışı (vadesinde 'Verilen çek') Vade Takip'te AYRICA durur (portföy); avans kalemi carinin bize borcudur — giriş yönü.
-    assert.deepEqual(vade.filter(r => r.direction === "in").map(r => [r.label, r.amount, r.date]), [["Tahsil Edilecek Borç", 700, day(-10)]], "Vade Takip kalemi (ödeme günü)");
+    assert.deepEqual(vade.filter(r => r.direction === "in").map(r => [r.label, r.amount, r.date]), [["Verilen Avans (Karşılığı Girilmedi)", 700, day(-10)]], "Vade Takip kalemi (ödeme günü)");
     assert.deepEqual(vade.filter(r => r.direction === "out").map(r => [r.amount, r.date]), [[700, day(30)]], "çekin kendi vadesi aynen");
     const dues = (await must("zil", api.get("/api/workspace/dues"))).items.filter(r => r.accountId === t.id);
-    assert.deepEqual(dues.map(r => [r.label, r.amount, r.state]), [["Tahsil Edilecek Borç", 700, "overdue"]], "zil kalemi");
+    assert.deepEqual(dues.map(r => [r.label, r.amount, r.state]), [["Verilen Avans (Karşılığı Girilmedi)", 700, "overdue"]], "zil kalemi");
     const flow = await must("nakit akışı", api.get(`/api/workspace/overview/nakit-akisi?from=${day(-60)}&to=${day(60)}&overdue=1&table=0`));
     const rows = [...(flow.rows || []), ...(flow.overdue || [])].filter(r => (r.party === t.name || r.ref?.id === t.id) && r.direction === "in");
-    assert.deepEqual(rows.map(r => [r.source, r.label, r.amount]), [["account", "Tahsil Edilecek Borç", 700]], "nakit akışı: cari kalemi (Faturasız Cari Alacağı değil, çift sayım yok)");
+    assert.deepEqual(rows.map(r => [r.source, r.label, r.amount]), [["account", "Verilen Avans (Karşılığı Girilmedi)", 700]], "nakit akışı: cari kalemi (Faturasız Cari Alacağı değil, çift sayım yok)");
   });
   it("Y2: taksitsiz ayrı kart (Kayıt −20, 800) ödenmemiş ⇒ 'Gecikti' (Geciken sekmesi), Geciken 800 = taksitlendirilmemiş kalan; zil ile aynı sayı; bugün açılan kart Aktif", async () => {
     const acc = await account("Y2 Taksitsiz");

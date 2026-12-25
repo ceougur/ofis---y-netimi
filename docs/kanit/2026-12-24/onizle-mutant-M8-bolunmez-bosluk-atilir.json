@@ -1,0 +1,153 @@
+{
+  "ad": "onizle-mutant-M8-bolunmez-bosluk-atilir",
+  "komut": "node test/e2e/senaryo-onizle-255.mjs",
+  "commit": "b1d28b5ccbb57816284b165e40c267539515d862",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T02:24:15.677Z",
+  "sure_sn": 22.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 57,
+    "gecen": 34,
+    "basarisiz": 23,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 23 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "O1 hepsi açık: SaxonJS ile aynı — satır 73: çizici /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.202610:30\" ≠ SaxonJS /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.2026 10:30\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O1 logo kapalı: SaxonJS ile aynı — satır 71: çizici /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.202610:30\" ≠ SaxonJS /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.2026 10:30\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O1 banka kapalı: SaxonJS ile aynı — satır 73: çizici /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.202610:30\" ≠ SaxonJS /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.2026 10:30\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O1 alt not kapalı: SaxonJS ile aynı — satır 73: çizici /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.202610:30\" ≠ SaxonJS /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.2026 10:30\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O1 kaşe e-Faturada açık: SaxonJS ile aynı — satır 75: çizici /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.202610:30\" ≠ SaxonJS /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.2026 10:30\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O2: satır “Ödenecek Tutar | 1.475,00 TL” yok; Ödenecek Tutar | 1.475,00TL",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O2: satır “Hesaplanan KDV (%20) | 200,00 TL” yok; Hesaplanan KDV (%20) | 200,00TL",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O2: satır “KDV Matrahı (%10) | 250,00 TL” yok; KDV Matrahı (%10) | 250,00TL",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O2: ilk kalem miktar “2 Adet”, birim fiyat “500,00 TL” — 1 | Örnek Ürün (URN-001) | 2Adet | 500,00TL |  |  | %20 | 200,00TL |  | 1.000,00TL",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O3 küçük birim fiyat: SaxonJS ile aynı — satır 75: çizici /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.202606:00\" ≠ SaxonJS /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.2026 06:00\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O3: miktar “1.234,5Adet”, birim fiyat “0,0745TL”, iskonto “%12,5”",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O3 iskonto %7 (SaxonJS’in “%7,0” yazımı dışında): SaxonJS ile aynı — satır 75: çizici /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.202606:00\" ≠ SaxonJS /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.2026 06:00\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O4 e-Arşiv (şahıs firması): SaxonJS ile aynı — satır 81: çizici /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.202606:00\" ≠ SaxonJS /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.2026 06:00\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O4 iade: SaxonJS ile aynı — satır 75: çizici /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.202606:00\" ≠ SaxonJS /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.2026 06:00\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O4 tevkifatlı: SaxonJS ile aynı — satır 75: çizici /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.202606:00\" ≠ SaxonJS /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.2026 06:00\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O4 istisnalı: SaxonJS ile aynı — satır 75: çizici /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.202606:00\" ≠ SaxonJS /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.2026 06:00\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O4 dövizli: SaxonJS ile aynı — satır 75: çizici /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.202606:00\" ≠ SaxonJS /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.2026 06:00\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O4 iki ödeme şekli: SaxonJS ile aynı — satır 75: çizici /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.202606:00\" ≠ SaxonJS /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.2026 06:00\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O4 çok satırlı, üç KDV oranı: SaxonJS ile aynı — satır 75: çizici /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.202606:00\" ≠ SaxonJS /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.2026 06:00\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O4b 0.5 USD × 41.05: SaxonJS ile aynı — satır 75: çizici /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.202606:00\" ≠ SaxonJS /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.2026 06:00\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O4b 0.29 USD × 34.5: SaxonJS ile aynı — satır 75: çizici /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.202606:00\" ≠ SaxonJS /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.2026 06:00\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O6: SaxonJS ile aynı — satır 73: çizici /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.202610:30\" ≠ SaxonJS /html/body/div/table/tbody/tr/td/table/tbody/tr/td \"24.12.2026 10:30\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O8 390: iç genişlik×yükseklik×görünen — çizici 516×744×374, SaxonJS 525×732×374",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "senaryo-onizle-255: 34 geçti, 23 kaldı",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-24/onizle-mutant-M8-bolunmez-bosluk-atilir.log",
+  "klasor": "/root/destek-ortam/onizle/eski",
+  "ham_cikti_sha256": "1630b99773041e259b5e6e3c40a62c8c4b98b4becb82c509beacbf795ef521fa",
+  "ham_cikti_bayt": 7323
+}

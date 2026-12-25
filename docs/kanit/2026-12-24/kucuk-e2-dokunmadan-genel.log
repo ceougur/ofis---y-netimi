@@ -1,0 +1,437 @@
+(node:7235) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+■ kayit-karti — Kayıt Bilgilerini Düzenle: metin, telefon, listeler, tutar, formül, tarih, çok satırlı metin
+  ✓ kayıt kartı (1): 12 kutu kayıttaki değeri gösteriyor
+  ✓ kayıt kartı (1): kayıt reddedilmedi (yazma isteği yok)
+  ✓ kayıt kartı (1): hiçbir bilgi değişmedi
+  ✓ kayıt kartı (2): 12 kutu kayıttaki değeri gösteriyor
+  ✓ kayıt kartı (2): kayıt reddedilmedi (yazma isteği yok)
+  ✓ kayıt kartı (2): hiçbir bilgi değişmedi
+  ✓ yalnız Açıklama değişti (yeni düzeltme satırı + tablodaki değer): overrides[override-51d5a3b1-4463-4509-8893-dd16717]: null → {"case_key":"2026/11","field":"AÇIKLAMA","id":"#yeniden","source_name":"dataset://ofis","value":"ilk görüşme yapıldı arandı"} | ekran:tablo[2026/11].AÇIKLAMA: "ilk görüşme yapıldı" → "ilk görüşme yapıldı arandı"
+
+■ hucre-metin — Tablodaki hücrenin ✎ penceresi: MÜVEKKİL
+  ✓ hücre MÜVEKKİL (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ hücre MÜVEKKİL (1): kayıt reddedilmedi (yazma isteği yok)
+  ✓ hücre MÜVEKKİL (1): hiçbir bilgi değişmedi
+  ✓ hücre MÜVEKKİL (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ hücre MÜVEKKİL (2): kayıt reddedilmedi (yazma isteği yok)
+  ✓ hücre MÜVEKKİL (2): hiçbir bilgi değişmedi
+
+■ hucre-telefon — Tablodaki hücrenin ✎ penceresi: TELEFON
+  ✓ hücre TELEFON (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ hücre TELEFON (1): kayıt reddedilmedi (yazma isteği yok)
+  ✓ hücre TELEFON (1): hiçbir bilgi değişmedi
+  ✓ hücre TELEFON (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ hücre TELEFON (2): kayıt reddedilmedi (yazma isteği yok)
+  ✓ hücre TELEFON (2): hiçbir bilgi değişmedi
+
+■ hucre-liste — Tablodaki hücrenin ✎ penceresi: DURUM
+  ✓ hücre DURUM (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ hücre DURUM (1): kayıt reddedilmedi (yazma isteği yok)
+  ✓ hücre DURUM (1): hiçbir bilgi değişmedi
+  ✓ hücre DURUM (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ hücre DURUM (2): kayıt reddedilmedi (yazma isteği yok)
+  ✓ hücre DURUM (2): hiçbir bilgi değişmedi
+
+■ hucre-liste-disi — Tablodaki hücrenin ✎ penceresi: ÖDEME TÜRÜ
+  ✓ hücre ÖDEME TÜRÜ (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ hücre ÖDEME TÜRÜ (1): kayıt reddedilmedi (yazma isteği yok)
+  ✓ hücre ÖDEME TÜRÜ (1): hiçbir bilgi değişmedi
+  ✓ hücre ÖDEME TÜRÜ (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ hücre ÖDEME TÜRÜ (2): kayıt reddedilmedi (yazma isteği yok)
+  ✓ hücre ÖDEME TÜRÜ (2): hiçbir bilgi değişmedi
+
+■ hucre-tutar — Tablodaki hücrenin ✎ penceresi: TUTAR
+  ✓ hücre TUTAR (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ hücre TUTAR (1): kayıt reddedilmedi (yazma isteği yok)
+  ✓ hücre TUTAR (1): hiçbir bilgi değişmedi
+  ✓ hücre TUTAR (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ hücre TUTAR (2): kayıt reddedilmedi (yazma isteği yok)
+  ✓ hücre TUTAR (2): hiçbir bilgi değişmedi
+
+■ hucre-formul — Tablodaki hücrenin ✎ penceresi: KALAN
+  ✓ hücre KALAN (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ hücre KALAN (1): kayıt reddedilmedi (yazma isteği yok)
+  ✓ hücre KALAN (1): hiçbir bilgi değişmedi
+  ✓ hücre KALAN (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ hücre KALAN (2): kayıt reddedilmedi (yazma isteği yok)
+  ✓ hücre KALAN (2): hiçbir bilgi değişmedi
+
+■ hucre-tarih — Tablodaki hücrenin ✎ penceresi: SÖZ TARİHİ
+  ✓ hücre SÖZ TARİHİ (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ hücre SÖZ TARİHİ (1): kayıt reddedilmedi (yazma isteği yok)
+  ✓ hücre SÖZ TARİHİ (1): hiçbir bilgi değişmedi
+  ✓ hücre SÖZ TARİHİ (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ hücre SÖZ TARİHİ (2): kayıt reddedilmedi (yazma isteği yok)
+  ✓ hücre SÖZ TARİHİ (2): hiçbir bilgi değişmedi
+
+■ hucre-cok-satirli — Tablodaki hücrenin ✎ penceresi: ADRES
+  ✓ hücre ADRES (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ hücre ADRES (1): kayıt reddedilmedi (yazma isteği yok)
+  ✓ hücre ADRES (1): hiçbir bilgi değişmedi
+  ✓ hücre ADRES (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ hücre ADRES (2): kayıt reddedilmedi (yazma isteği yok)
+  ✓ hücre ADRES (2): hiçbir bilgi değişmedi
+
+■ kart-cok-satirli — Karttaki ✎: çok satırlı adres (düzeltmesi olmayan kayıt)
+  ✓ karttan ADRES (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ değişiklik yokken soru çıkmaz
+  ✓ karttan ADRES (1): kayıt reddedilmedi (yazma isteği yok)
+  ✓ karttan ADRES (1): hiçbir bilgi değişmedi
+  ✓ karttan ADRES (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ değişiklik yokken soru çıkmaz
+  ✓ karttan ADRES (2): kayıt reddedilmedi (yazma isteği yok)
+  ✓ karttan ADRES (2): hiçbir bilgi değişmedi
+
+■ formul-sonrasi — KALAN penceresi dokunmadan kaydedildikten sonra ÖDENEN değişince KALAN yeniden hesaplanır
+  ✓ önce KALAN 5000,00 (8.000 − 3.000)
+  ✓ ÖDENEN 4.500 yazılınca KALAN 3.500 olmalı: 3500,00
+
+■ liste-pili — Karttaki açılır liste: aynı seçenek; 'Başka Bir Değer Yaz…' penceresi
+  ✓ DURUM pili, seçili değere tıklama (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ DURUM pili, seçili değere tıklama (1): kayıt reddedilmedi (yazma isteği yok)
+  ✓ DURUM pili, seçili değere tıklama (1): hiçbir bilgi değişmedi
+  ✓ DURUM pili, seçili değere tıklama (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ DURUM pili, seçili değere tıklama (2): kayıt reddedilmedi (yazma isteği yok)
+  ✓ DURUM pili, seçili değere tıklama (2): hiçbir bilgi değişmedi
+  ✓ ÖDEME TÜRÜ, Başka Bir Değer Yaz (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ ÖDEME TÜRÜ, Başka Bir Değer Yaz (1): kayıt reddedilmedi (yazma isteği yok)
+  ✓ ÖDEME TÜRÜ, Başka Bir Değer Yaz (1): hiçbir bilgi değişmedi
+  ✓ ÖDEME TÜRÜ, Başka Bir Değer Yaz (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ ÖDEME TÜRÜ, Başka Bir Değer Yaz (2): kayıt reddedilmedi (yazma isteği yok)
+  ✓ ÖDEME TÜRÜ, Başka Bir Değer Yaz (2): hiçbir bilgi değişmedi
+
+■ kayit-adi — Kayıt Adını Değiştir
+  ✓ Kayıt Adı (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Kayıt Adı (1): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Kayıt Adı (1): hiçbir bilgi değişmedi
+  ✓ Kayıt Adı (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Kayıt Adı (2): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Kayıt Adı (2): hiçbir bilgi değişmedi
+
+■ gecmis — İşlem geçmişinde Not / Telefon / Haciz Düzelt
+  ✓ geçmişte not (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ geçmişte not (1): kayıt reddedilmedi (PUT /api/workspace/notes/note-3055a13d-533a-4f3c-a78f-ecb5cd063d0c 200)
+  ✓ geçmişte not (1): hiçbir bilgi değişmedi
+  ✓ geçmişte not (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ geçmişte not (2): kayıt reddedilmedi (PUT /api/workspace/notes/note-3055a13d-533a-4f3c-a78f-ecb5cd063d0c 200)
+  ✓ geçmişte not (2): hiçbir bilgi değişmedi
+  ✓ geçmişte telefon (1): 2 kutu kayıttaki değeri gösteriyor
+  ✓ geçmişte telefon (1): kayıt reddedilmedi (PUT /api/workspace/phones/phone-c40dd183-5cf7-431f-b0b1-84f46346894c 200)
+  ✓ geçmişte telefon (1): hiçbir bilgi değişmedi
+  ✓ geçmişte telefon (2): 2 kutu kayıttaki değeri gösteriyor
+  ✓ geçmişte telefon (2): kayıt reddedilmedi (PUT /api/workspace/phones/phone-c40dd183-5cf7-431f-b0b1-84f46346894c 200)
+  ✓ geçmişte telefon (2): hiçbir bilgi değişmedi
+  ✓ geçmişte haciz (1): 2 kutu kayıttaki değeri gösteriyor
+  ✓ geçmişte haciz (1): kayıt reddedilmedi (PUT /api/workspace/liens/lien-84fc52d5-28b7-4817-bca5-88c4d10e2a10 200)
+  ✓ geçmişte haciz (1): hiçbir bilgi değişmedi
+  ✓ geçmişte haciz (2): 2 kutu kayıttaki değeri gösteriyor
+  ✓ geçmişte haciz (2): kayıt reddedilmedi (PUT /api/workspace/liens/lien-84fc52d5-28b7-4817-bca5-88c4d10e2a10 200)
+  ✓ geçmişte haciz (2): hiçbir bilgi değişmedi
+
+■ kolon-adlari — Kolon Adlarını Değiştir
+  ✓ Kolon Adları (1): 4 kutu kayıttaki değeri gösteriyor
+  ✓ Kolon Adları (1): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Kolon Adları (1): hiçbir bilgi değişmedi
+  ✓ Kolon Adları (2): 4 kutu kayıttaki değeri gösteriyor
+  ✓ Kolon Adları (2): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Kolon Adları (2): hiçbir bilgi değişmedi
+
+■ sutun-sirasi — Sütunları Sırala (sıra önceden verilmiş)
+  ✓ Sütun sırası (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Sütun sırası (1): kayıt reddedilmedi (POST /api/workspace/columns/order 200)
+  ✓ Sütun sırası (1): hiçbir bilgi değişmedi
+  ✓ Sütun sırası (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Sütun sırası (2): kayıt reddedilmedi (POST /api/workspace/columns/order 200)
+  ✓ Sütun sırası (2): hiçbir bilgi değişmedi
+
+■ basliklar — Sayfadaki ✎ başlık düzenleyicisi
+  ✓ başlık brand.subtitle (ad verilmemiş) (1): kayıt reddedilmedi (PUT /api/workspace/labels 200)
+  ✓ başlık brand.subtitle (ad verilmemiş) (1): hiçbir bilgi değişmedi
+  ✓ başlık brand.subtitle (ad verilmemiş) (2): kayıt reddedilmedi (PUT /api/workspace/labels 200)
+  ✓ başlık brand.subtitle (ad verilmemiş) (2): hiçbir bilgi değişmedi
+  ✓ başlık page.title (ad verilmemiş) (1): kayıt reddedilmedi (PUT /api/workspace/labels 200)
+  ✓ başlık page.title (ad verilmemiş) (1): hiçbir bilgi değişmedi
+  ✓ başlık page.title (ad verilmemiş) (2): kayıt reddedilmedi (PUT /api/workspace/labels 200)
+  ✓ başlık page.title (ad verilmemiş) (2): hiçbir bilgi değişmedi
+  ✓ başlık categories.title (ad verilmemiş) (1): kayıt reddedilmedi (PUT /api/workspace/labels 200)
+  ✓ başlık categories.title (ad verilmemiş) (1): hiçbir bilgi değişmedi
+  ✓ başlık categories.title (ad verilmemiş) (2): kayıt reddedilmedi (PUT /api/workspace/labels 200)
+  ✓ başlık categories.title (ad verilmemiş) (2): hiçbir bilgi değişmedi
+  ✓ başlık brand.subtitle (ad verilmiş) (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ başlık brand.subtitle (ad verilmiş) (1): kayıt reddedilmedi (PUT /api/workspace/labels 200)
+  ✓ başlık brand.subtitle (ad verilmiş) (1): hiçbir bilgi değişmedi
+  ✓ başlık brand.subtitle (ad verilmiş) (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ başlık brand.subtitle (ad verilmiş) (2): kayıt reddedilmedi (PUT /api/workspace/labels 200)
+  ✓ başlık brand.subtitle (ad verilmiş) (2): hiçbir bilgi değişmedi
+  ✓ başlık page.title (ad verilmiş) (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ başlık page.title (ad verilmiş) (1): kayıt reddedilmedi (PUT /api/workspace/labels 200)
+  ✓ başlık page.title (ad verilmiş) (1): hiçbir bilgi değişmedi
+  ✓ başlık page.title (ad verilmiş) (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ başlık page.title (ad verilmiş) (2): kayıt reddedilmedi (PUT /api/workspace/labels 200)
+  ✓ başlık page.title (ad verilmiş) (2): hiçbir bilgi değişmedi
+  ✓ başlık categories.title (ad verilmiş) (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ başlık categories.title (ad verilmiş) (1): kayıt reddedilmedi (PUT /api/workspace/labels 200)
+  ✓ başlık categories.title (ad verilmiş) (1): hiçbir bilgi değişmedi
+  ✓ başlık categories.title (ad verilmiş) (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ başlık categories.title (ad verilmiş) (2): kayıt reddedilmedi (PUT /api/workspace/labels 200)
+  ✓ başlık categories.title (ad verilmiş) (2): hiçbir bilgi değişmedi
+
+■ sektor — Sektörü Düzenle (kendi sektörü)
+  ✓ kendi sektörü açıldı: ozel-tekne-kiralama
+  ✓ Sektör (1): 8 kutu kayıttaki değeri gösteriyor
+  ✓ Sektör (1): kayıt reddedilmedi (PUT /api/workspace/sectors/custom/ozel-tekne-kiralama 200)
+  ✓ Sektör (1): hiçbir bilgi değişmedi
+  ✓ Sektör (2): 8 kutu kayıttaki değeri gösteriyor
+  ✓ Sektör (2): kayıt reddedilmedi (PUT /api/workspace/sectors/custom/ozel-tekne-kiralama 200)
+  ✓ Sektör (2): hiçbir bilgi değişmedi
+
+■ sekme-adi — Sekmeyi Düzenle (tablo sekmesi) ve Sayfanın Adı
+  ✓ Sekme adı (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Sekme adı (1): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Sekme adı (1): hiçbir bilgi değişmedi
+  ✓ Sekme adı (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Sekme adı (2): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Sekme adı (2): hiçbir bilgi değişmedi
+  ✓ Sayfanın adı (Ayarlar) (1): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Sayfanın adı (Ayarlar) (1): hiçbir bilgi değişmedi
+  ✓ Sayfanın adı (Ayarlar) (2): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Sayfanın adı (Ayarlar) (2): hiçbir bilgi değişmedi
+
+■ serbest — Serbest sayfa: sayfa adı, sütun başlığı, hücreler (metin, sayı, tarih, formül, çok satırlı)
+  ✓ Serbest sayfa adı (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Serbest sayfa adı (1): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Serbest sayfa adı (1): hiçbir bilgi değişmedi
+  ✓ Serbest sayfa adı (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Serbest sayfa adı (2): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Serbest sayfa adı (2): hiçbir bilgi değişmedi
+  ✓ Sayfanın Adını Değiştir (sayfa başlığındaki ✎) (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Sayfanın Adını Değiştir (sayfa başlığındaki ✎) (1): kayıt reddedilmedi (PATCH /api/workspace/free/fse030a9a5f10f4b 200)
+  ✓ Sayfanın Adını Değiştir (sayfa başlığındaki ✎) (1): hiçbir bilgi değişmedi
+  ✓ Sayfanın Adını Değiştir (sayfa başlığındaki ✎) (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Sayfanın Adını Değiştir (sayfa başlığındaki ✎) (2): kayıt reddedilmedi (PATCH /api/workspace/free/fse030a9a5f10f4b 200)
+  ✓ Sayfanın Adını Değiştir (sayfa başlığındaki ✎) (2): hiçbir bilgi değişmedi
+  ✓ Serbest hücre: metin (1): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Serbest hücre: metin (1): hiçbir bilgi değişmedi
+  ✓ Serbest hücre: metin (2): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Serbest hücre: metin (2): hiçbir bilgi değişmedi
+  ✓ Serbest hücre: sayı (1): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Serbest hücre: sayı (1): hiçbir bilgi değişmedi
+  ✓ Serbest hücre: sayı (2): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Serbest hücre: sayı (2): hiçbir bilgi değişmedi
+  ✓ Serbest hücre: tarih (1): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Serbest hücre: tarih (1): hiçbir bilgi değişmedi
+  ✓ Serbest hücre: tarih (2): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Serbest hücre: tarih (2): hiçbir bilgi değişmedi
+  ✓ Serbest hücre: formül (1): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Serbest hücre: formül (1): hiçbir bilgi değişmedi
+  ✓ Serbest hücre: formül (2): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Serbest hücre: formül (2): hiçbir bilgi değişmedi
+  ✓ Serbest hücre: çok satırlı metin (1): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Serbest hücre: çok satırlı metin (1): hiçbir bilgi değişmedi
+  ✓ Serbest hücre: çok satırlı metin (2): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Serbest hücre: çok satırlı metin (2): hiçbir bilgi değişmedi
+  ✓ Serbest sayfa formül çubuğu: çok satırlı metin (1): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Serbest sayfa formül çubuğu: çok satırlı metin (1): hiçbir bilgi değişmedi
+  ✓ Serbest sayfa kaydının kartı: Düzenle (1): 4 kutu kayıttaki değeri gösteriyor
+  ✓ Serbest sayfa kaydının kartı: Düzenle (1): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Serbest sayfa kaydının kartı: Düzenle (1): hiçbir bilgi değişmedi
+  ✓ Serbest sayfa kaydının kartı: Düzenle (2): 4 kutu kayıttaki değeri gösteriyor
+  ✓ Serbest sayfa kaydının kartı: Düzenle (2): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Serbest sayfa kaydının kartı: Düzenle (2): hiçbir bilgi değişmedi
+  ✓ Serbest sütun başlığı (1): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Serbest sütun başlığı (1): hiçbir bilgi değişmedi
+  ✓ Serbest sütun başlığı (2): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Serbest sütun başlığı (2): hiçbir bilgi değişmedi
+
+■ personel-karti — Personel Kartını Düzenle: 15 alan + fotoğraf; çalışan, ayrılacak ve ayrılmış
+  ✓ Personel kartı (ayrılacak) (1): 16 kutu kayıttaki değeri gösteriyor
+  ✓ Personel kartı (ayrılacak) (1): kayıt reddedilmedi (PUT /api/workspace/staff/staff-98d60806-7bdd-402f-b2d2-2e5525b59b10 200)
+  ✓ Personel kartı (ayrılacak) (1): hiçbir bilgi değişmedi
+  ✓ Personel kartı (ayrılacak) (2): 16 kutu kayıttaki değeri gösteriyor
+  ✓ Personel kartı (ayrılacak) (2): kayıt reddedilmedi (PUT /api/workspace/staff/staff-98d60806-7bdd-402f-b2d2-2e5525b59b10 200)
+  ✓ Personel kartı (ayrılacak) (2): hiçbir bilgi değişmedi
+  ✓ Personel kartı (ayrılmış, çoğu alan boş) (1): 5 kutu kayıttaki değeri gösteriyor
+  ✓ Personel kartı (ayrılmış, çoğu alan boş) (1): kayıt reddedilmedi (PUT /api/workspace/staff/staff-fe05e3a8-b8c8-4c20-aa66-7b5e7dfc35e4 200)
+  ✓ Personel kartı (ayrılmış, çoğu alan boş) (1): hiçbir bilgi değişmedi
+  ✓ Personel kartı (ayrılmış, çoğu alan boş) (2): 5 kutu kayıttaki değeri gösteriyor
+  ✓ Personel kartı (ayrılmış, çoğu alan boş) (2): kayıt reddedilmedi (PUT /api/workspace/staff/staff-fe05e3a8-b8c8-4c20-aa66-7b5e7dfc35e4 200)
+  ✓ Personel kartı (ayrılmış, çoğu alan boş) (2): hiçbir bilgi değişmedi
+
+■ profil — Profilim
+  ✓ Profilim (1): kayıt reddedilmedi (POST /api/workspace/profile 200)
+  ✓ Profilim (1): hiçbir bilgi değişmedi
+  ✓ Profilim (2): kayıt reddedilmedi (POST /api/workspace/profile 200)
+  ✓ Profilim (2): hiçbir bilgi değişmedi
+
+■ rapor-sutunlari — Ayrıntılı Cari Ekstre › Sütunlar (bir kolon gizliyken başka kolonu kaldır, geri koy)
+  ✓ Rapor sütunları (1): 16 kutu kayıttaki değeri gösteriyor
+  ✓ Rapor sütunları (1): kayıt reddedilmedi (PUT /api/workspace/report-center/cari-ekstre/columns 200, PUT /api/workspace/report-center/cari-ekstre/columns 200)
+  ✓ Rapor sütunları (1): hiçbir bilgi değişmedi
+  ✓ Rapor sütunları (2): 16 kutu kayıttaki değeri gösteriyor
+  ✓ Rapor sütunları (2): kayıt reddedilmedi (PUT /api/workspace/report-center/cari-ekstre/columns 200, PUT /api/workspace/report-center/cari-ekstre/columns 200)
+  ✓ Rapor sütunları (2): hiçbir bilgi değişmedi
+
+■ personel-gozuyle — Aynı pencereler yetkisi az kullanıcıyla (Personel): kayıt kartı, geçmişte not, Profilim
+  ✓ personel: kayıt kartı (1): kayıt reddedilmedi (yazma isteği yok)
+  ✓ personel: kayıt kartı (1): hiçbir bilgi değişmedi
+  ✓ personel: kayıt kartı (2): kayıt reddedilmedi (yazma isteği yok)
+  ✓ personel: kayıt kartı (2): hiçbir bilgi değişmedi
+  ✓ personel: geçmişte not (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ personel: geçmişte not (1): kayıt reddedilmedi (PUT /api/workspace/notes/note-3bf09e58-2133-497c-8605-e8085a2dc5df 200)
+  ✓ personel: geçmişte not (1): hiçbir bilgi değişmedi
+  ✓ personel: geçmişte not (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ personel: geçmişte not (2): kayıt reddedilmedi (PUT /api/workspace/notes/note-3bf09e58-2133-497c-8605-e8085a2dc5df 200)
+  ✓ personel: geçmişte not (2): hiçbir bilgi değişmedi
+  ✓ personel: Profilim (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ personel: Profilim (1): kayıt reddedilmedi (POST /api/workspace/profile 200)
+  ✓ personel: Profilim (1): hiçbir bilgi değişmedi
+  ✓ personel: Profilim (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ personel: Profilim (2): kayıt reddedilmedi (POST /api/workspace/profile 200)
+  ✓ personel: Profilim (2): hiçbir bilgi değişmedi
+
+■ kullanici — Yönetim › Kullanıcılar: ad, kullanıcı adı, rol listesi, Aktif / Pasif
+  ✓ Kullanıcı name (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Kullanıcı name (1): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Kullanıcı name (1): hiçbir bilgi değişmedi
+  ✓ Kullanıcı name (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Kullanıcı name (2): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Kullanıcı name (2): hiçbir bilgi değişmedi
+  ✓ Kullanıcı username (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Kullanıcı username (1): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Kullanıcı username (1): hiçbir bilgi değişmedi
+  ✓ Kullanıcı username (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Kullanıcı username (2): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Kullanıcı username (2): hiçbir bilgi değişmedi
+
+■ kisiye-ozel-yetki — Yönetim › Kullanıcılar › Yetkiler (kişiye özel ekli ve kaldırılmış yetki)
+  ✓ Kişiye özel yetki (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Kişiye özel yetki (1): kayıt reddedilmedi (PATCH /api/admin/users/user-f148d279-a152-4fea-b505-4cdd2519475a 200)
+  ✓ Kişiye özel yetki (1): hiçbir bilgi değişmedi
+  ✓ Kişiye özel yetki (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Kişiye özel yetki (2): kayıt reddedilmedi (PATCH /api/admin/users/user-f148d279-a152-4fea-b505-4cdd2519475a 200)
+  ✓ Kişiye özel yetki (2): hiçbir bilgi değişmedi
+  ✓ Kişiye özel yetki (kutusu olmayan ekli yetki) (1): kayıt reddedilmedi (PATCH /api/admin/users/user-f148d279-a152-4fea-b505-4cdd2519475a 200)
+  ✓ Kişiye özel yetki (kutusu olmayan ekli yetki) (1): hiçbir bilgi değişmedi
+  ✓ Kişiye özel yetki (kutusu olmayan ekli yetki) (2): kayıt reddedilmedi (PATCH /api/admin/users/user-f148d279-a152-4fea-b505-4cdd2519475a 200)
+  ✓ Kişiye özel yetki (kutusu olmayan ekli yetki) (2): hiçbir bilgi değişmedi
+  ✓ Kişiye özel yetki (eski ekranın çıkardığı yetkiler) (1): kayıt reddedilmedi (PATCH /api/admin/users/user-f148d279-a152-4fea-b505-4cdd2519475a 200)
+  ✓ Kişiye özel yetki (eski ekranın çıkardığı yetkiler) (1): hiçbir bilgi değişmedi
+  ✓ Kişiye özel yetki (eski ekranın çıkardığı yetkiler) (2): kayıt reddedilmedi (PATCH /api/admin/users/user-f148d279-a152-4fea-b505-4cdd2519475a 200)
+  ✓ Kişiye özel yetki (eski ekranın çıkardığı yetkiler) (2): hiçbir bilgi değişmedi
+
+■ rol — Yönetim › Roller › Rolü düzenle; o roldeki kişiye özel yetki
+  ✓ rol 5 yetkiyle açıldı
+  ✓ Rol (1): 3 kutu kayıttaki değeri gösteriyor
+  ✓ Rol (1): kayıt reddedilmedi (PATCH /api/admin/roles/role-154d738d-33d6-4f90-9eff-28053e802e95 200)
+  ✓ Rol (1): hiçbir bilgi değişmedi
+  ✓ Rol (2): 3 kutu kayıttaki değeri gösteriyor
+  ✓ Rol (2): kayıt reddedilmedi (PATCH /api/admin/roles/role-154d738d-33d6-4f90-9eff-28053e802e95 200)
+  ✓ Rol (2): hiçbir bilgi değişmedi
+  ✓ Özel roldeki kişinin yetkisi (1): kayıt reddedilmedi (PATCH /api/admin/users/user-f148d279-a152-4fea-b505-4cdd2519475a 200)
+  ✓ Özel roldeki kişinin yetkisi (1): hiçbir bilgi değişmedi
+  ✓ Özel roldeki kişinin yetkisi (2): kayıt reddedilmedi (PATCH /api/admin/users/user-f148d279-a152-4fea-b505-4cdd2519475a 200)
+  ✓ Özel roldeki kişinin yetkisi (2): hiçbir bilgi değişmedi
+
+■ sirket — Yönetim › Şirketler: Adını / Kodunu Değiştir; şirket yetkisi (kaldır, geri koy)
+  ✓ Şirketin Adı ve Kodu 007 (1): 2 kutu kayıttaki değeri gösteriyor
+  ✓ Şirketin Adı ve Kodu 007 (1): kayıt reddedilmedi (PUT /api/companies/sirket-001 200)
+  ✓ Şirketin Adı ve Kodu 007 (1): hiçbir bilgi değişmedi
+  ✓ Şirketin Adı ve Kodu 007 (2): 2 kutu kayıttaki değeri gösteriyor
+  ✓ Şirketin Adı ve Kodu 007 (2): kayıt reddedilmedi (PUT /api/companies/sirket-001 200)
+  ✓ Şirketin Adı ve Kodu 007 (2): hiçbir bilgi değişmedi
+  ✓ Şirketin Adı ve Kodu 015 (1): 2 kutu kayıttaki değeri gösteriyor
+  ✓ Şirketin Adı ve Kodu 015 (1): kayıt reddedilmedi (PUT /api/companies/sirket-b97e7f76-3a4f-4693-bf08-42b3900b592c 200)
+  ✓ Şirketin Adı ve Kodu 015 (1): hiçbir bilgi değişmedi
+  ✓ Şirketin Adı ve Kodu 015 (2): 2 kutu kayıttaki değeri gösteriyor
+  ✓ Şirketin Adı ve Kodu 015 (2): kayıt reddedilmedi (PUT /api/companies/sirket-b97e7f76-3a4f-4693-bf08-42b3900b592c 200)
+  ✓ Şirketin Adı ve Kodu 015 (2): hiçbir bilgi değişmedi
+  ✓ Şirket yetkisi (1): 2 kutu kayıttaki değeri gösteriyor
+  ✓ Şirket yetkisi (1): kayıt reddedilmedi (PUT /api/companies/access/user-f148d279-a152-4fea-b505-4cdd2519475a 200, PUT /api/companies/access/user-f148d279-a152-4fea-b505-4cdd2519475a 200)
+  ✓ Şirket yetkisi (1): hiçbir bilgi değişmedi
+  ✓ Şirket yetkisi (2): 2 kutu kayıttaki değeri gösteriyor
+  ✓ Şirket yetkisi (2): kayıt reddedilmedi (PUT /api/companies/access/user-f148d279-a152-4fea-b505-4cdd2519475a 200, PUT /api/companies/access/user-f148d279-a152-4fea-b505-4cdd2519475a 200)
+  ✓ Şirket yetkisi (2): hiçbir bilgi değişmedi
+
+■ sistem — Yönetim › Sistem: Ofis Adı, Eksi Bakiye Denetimi, Ağ Bağlantısı, Güncellemeler, Dönem Kilidi
+  ✓ Ofis Adı (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Ofis Adı (1): kayıt reddedilmedi (PUT /api/admin/office 200)
+  ✓ Ofis Adı (1): hiçbir bilgi değişmedi
+  ✓ Ofis Adı (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Ofis Adı (2): kayıt reddedilmedi (PUT /api/admin/office 200)
+  ✓ Ofis Adı (2): hiçbir bilgi değişmedi
+  ✓ Eksi Bakiye Denetimi (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Eksi Bakiye Denetimi (1): kayıt reddedilmedi (PUT /api/admin/negative-policy 200)
+  ✓ Eksi Bakiye Denetimi (1): hiçbir bilgi değişmedi
+  ✓ Eksi Bakiye Denetimi (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Eksi Bakiye Denetimi (2): kayıt reddedilmedi (PUT /api/admin/negative-policy 200)
+  ✓ Eksi Bakiye Denetimi (2): hiçbir bilgi değişmedi
+  ✓ Ağ: elle vekil sunucu (parolalı) (1): 4 kutu kayıttaki değeri gösteriyor
+  ✓ Ağ: elle vekil sunucu (parolalı) (1): kayıt reddedilmedi (PUT /api/admin/network 200)
+  ✓ Ağ: elle vekil sunucu (parolalı) (1): hiçbir bilgi değişmedi
+  ✓ Ağ: elle vekil sunucu (parolalı) (2): 4 kutu kayıttaki değeri gösteriyor
+  ✓ Ağ: elle vekil sunucu (parolalı) (2): kayıt reddedilmedi (PUT /api/admin/network 200)
+  ✓ Ağ: elle vekil sunucu (parolalı) (2): hiçbir bilgi değişmedi
+  ✓ Ağ: vekil sunucu kapalı, kayıtlı adres duruyor (1): 3 kutu kayıttaki değeri gösteriyor
+  ✓ Ağ: vekil sunucu kapalı, kayıtlı adres duruyor (1): kayıt reddedilmedi (PUT /api/admin/network 200)
+  ✓ Ağ: vekil sunucu kapalı, kayıtlı adres duruyor (1): hiçbir bilgi değişmedi
+  ✓ Ağ: vekil sunucu kapalı, kayıtlı adres duruyor (2): 3 kutu kayıttaki değeri gösteriyor
+  ✓ Ağ: vekil sunucu kapalı, kayıtlı adres duruyor (2): kayıt reddedilmedi (PUT /api/admin/network 200)
+  ✓ Ağ: vekil sunucu kapalı, kayıtlı adres duruyor (2): hiçbir bilgi değişmedi
+  ✓ Güncelleme ayarı: Otomatik Güncelleme (kapat, aç) ve kanal (1): 2 kutu kayıttaki değeri gösteriyor
+  ✓ Güncelleme ayarı: Otomatik Güncelleme (kapat, aç) ve kanal (1): kayıt reddedilmedi (PUT /api/admin/update/settings 200, PUT /api/admin/update/settings 200)
+  ✓ Güncelleme ayarı: Otomatik Güncelleme (kapat, aç) ve kanal (1): hiçbir bilgi değişmedi
+  ✓ Güncelleme ayarı: Otomatik Güncelleme (kapat, aç) ve kanal (2): 2 kutu kayıttaki değeri gösteriyor
+  ✓ Güncelleme ayarı: Otomatik Güncelleme (kapat, aç) ve kanal (2): kayıt reddedilmedi (PUT /api/admin/update/settings 200, PUT /api/admin/update/settings 200)
+  ✓ Güncelleme ayarı: Otomatik Güncelleme (kapat, aç) ve kanal (2): hiçbir bilgi değişmedi
+  ✓ Dönem kilidi: aynı günle yeniden Kilitle (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Dönem kilidi: aynı günle yeniden Kilitle (1): kayıt reddedilmedi (PUT /api/admin/period-lock 200)
+  ✓ Dönem kilidi: aynı günle yeniden Kilitle (1): hiçbir bilgi değişmedi
+  ✓ Dönem kilidi: aynı günle yeniden Kilitle (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Dönem kilidi: aynı günle yeniden Kilitle (2): kayıt reddedilmedi (PUT /api/admin/period-lock 200)
+  ✓ Dönem kilidi: aynı günle yeniden Kilitle (2): hiçbir bilgi değişmedi
+
+■ mobil — Yönetim › Mobil Cihazlar: Uzaktan Bağlanabilir (kaldır, geri ver)
+  ✓ Mobil erişim (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Mobil erişim (1): kayıt reddedilmedi (PUT /api/admin/mobile/access/user-f148d279-a152-4fea-b505-4cdd2519475a 200, PUT /api/admin/mobile/access/user-f148d279-a152-4fea-b505-4cdd2519475a 200)
+  ✓ Mobil erişim (1): hiçbir bilgi değişmedi
+  ✓ Mobil erişim (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Mobil erişim (2): kayıt reddedilmedi (PUT /api/admin/mobile/access/user-f148d279-a152-4fea-b505-4cdd2519475a 200, PUT /api/admin/mobile/access/user-f148d279-a152-4fea-b505-4cdd2519475a 200)
+  ✓ Mobil erişim (2): hiçbir bilgi değişmedi
+
+■ whatsapp — Yönetim › WhatsApp: Bilgileri Değiştir (Elle Bağla) ve Gönderim Onayı
+  ✓ WhatsApp bağlantısı (1): 4 kutu kayıttaki değeri gösteriyor
+  ✓ WhatsApp bağlantısı (1): kayıt reddedilmedi (PUT /api/workspace/whatsapp/connection 200, POST /api/workspace/whatsapp/connection/test 200, POST /api/workspace/whatsapp/templates/ensure 200)
+  ✓ WhatsApp bağlantısı (1): hiçbir bilgi değişmedi
+  ✓ WhatsApp bağlantısı (2): 4 kutu kayıttaki değeri gösteriyor
+  ✓ WhatsApp bağlantısı (2): kayıt reddedilmedi (PUT /api/workspace/whatsapp/connection 200, POST /api/workspace/whatsapp/connection/test 200, POST /api/workspace/whatsapp/templates/ensure 200)
+  ✓ WhatsApp bağlantısı (2): hiçbir bilgi değişmedi
+  ✓ WhatsApp gönderim onayı (kaldır, geri ver) (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ WhatsApp gönderim onayı (kaldır, geri ver) (1): kayıt reddedilmedi (PUT /api/workspace/whatsapp/ack 200, PUT /api/workspace/whatsapp/ack 200)
+  ✓ WhatsApp gönderim onayı (kaldır, geri ver) (1): hiçbir bilgi değişmedi
+  ✓ WhatsApp gönderim onayı (kaldır, geri ver) (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ WhatsApp gönderim onayı (kaldır, geri ver) (2): kayıt reddedilmedi (PUT /api/workspace/whatsapp/ack 200, PUT /api/workspace/whatsapp/ack 200)
+  ✓ WhatsApp gönderim onayı (kaldır, geri ver) (2): hiçbir bilgi değişmedi
+
+■ kart-notu — Karttaki not kutusu (haciz takipli sektör): Notu Kaydet — kayıtlı notla ve notsuz
+  ✓ Kart notu (kayıtlı not) (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Kart notu (kayıtlı not) (1): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Kart notu (kayıtlı not) (1): hiçbir bilgi değişmedi
+  ✓ Kart notu (kayıtlı not) (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Kart notu (kayıtlı not) (2): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Kart notu (kayıtlı not) (2): hiçbir bilgi değişmedi
+  ✓ Kart notu (not yazılmamış; kutuda tablodaki açıklama) (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Kart notu (not yazılmamış; kutuda tablodaki açıklama) (1): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Kart notu (not yazılmamış; kutuda tablodaki açıklama) (1): hiçbir bilgi değişmedi
+  ✓ Kart notu (not yazılmamış; kutuda tablodaki açıklama) (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Kart notu (not yazılmamış; kutuda tablodaki açıklama) (2): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Kart notu (not yazılmamış; kutuda tablodaki açıklama) (2): hiçbir bilgi değişmedi
+
+■ yeniden-yukleme — Hücre penceresi dokunmadan kaydedilen kayıtta Excel'in yeni değeri yine gelir
+  ✓ penceresi hiç açılmayan kayıt Excel'in yeni telefonunu gösteriyor: 0555 000 13 13
+  ✓ penceresi dokunmadan kaydedilen kayıt da göstermeli (0555 000 12 12): 0555 000 12 12
+  ✓ sayfada betik hatası yok
+
+Koşulan adım: 33
+366 geçti, 0 kaldı

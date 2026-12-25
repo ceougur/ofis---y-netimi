@@ -20,6 +20,9 @@
 //  H  Görünürlük: Gelişmiş Seçenekler KAPALIYKEN kutu görünür (hesaplanmış stil + kapalı details'in içinde değil); ipucu yalnız Diğer Gider'de;
 //     Kart Borcu / Kredi / Masraf türlerinde kutu yok; kutu komşusuyla aynı yazı ailesi / punto / yükseklik / çerçeve (ders 57).
 //  K  Kasa (komşu): "− Ödeme" ve "+ Tahsilat" formlarında hesap kutusu ve İşlem Türü seçicisi YOK (hata yolu yok).
+//  L  Planlı işlemin tutarına eklenen ikinci tutar (2.5.5 son inceleme): kredi taksiti 500 + 77,25 faiz. Pencere yalnız 500 gösteriyordu; bankanın çektiği 577,25 yazılınca faiz ikinci kez
+//     düşüyordu (654,50). Anapara ve faiz ayrı kutuda, toplam yazılı; dokunmadan 577,25; değişen faizle (80,25) 580,25; boşaltılan faizle 500. "Faizi göndermeyen" kod son ikisinde (577,25)
+//     kırmızı. Ödenen faizin vergisi aynı yoldan; transfer ücreti ve faiz stopajı yazıyla.
 //
 // 2.5.3 H1b (dar kontrol H1-DK-1 ORTA; S-H1DK2-1 = A kullanıcı kararı 12.12.2026 "önerini uygula"; H1-DK-3): Banka Ayarları EKRANDAN değişince
 // SAYFA YENİLENMEDEN açılan formlar ayardaki hesabı kurar (önbellek önceden DOLU — form ayardan önce bir kez açılır; yoksa adım hatayı göremez);
@@ -669,6 +672,63 @@ try {
     await page.keyboard.press("Escape");
     await sleep(400);
   }
+
+  console.log("L) Planlı kredi taksiti: anapara ve faiz ayrı kutularda, bankadan çıkan toplam yazılı; dokunmadan, değişen ve boşaltılan faizle doğru kayıt");
+  const garanti = await must("ikinci hesap", api.post("/api/workspace/bank/accounts", { bankName: "Garanti BBVA", name: "Vadesiz", kind: "demand", opening: { date: "2026-03-01", amount: "1.000", confirmed: true } }));
+  const kredi = await must("borçlu kredi", api.post("/api/workspace/bank/accounts", { bankName: "Garanti BBVA", name: "Taşıt Kredisi", kind: "loan", opening: { date: "2026-03-01", amount: "10.000", confirmed: true } }));
+  const planYaz = (kind, description, ek) => must(`plan ${description}`, api.post("/api/workspace/bank/plans", { kind, accountId: ziraat.id, plannedDate: TODAY, repeat: "monthly", description, ...ek }));
+  const taksit = await planYaz("loan_repay", "H1-L taksit", { loanAccountId: kredi.id, amount: "500", interestAmount: "77,25" });
+  const faizGideri = await planYaz("interest_out", "H1-L faiz", { amount: "200", taxAmount: "10" });
+  const havale = await planYaz("transfer", "H1-L havale", { toAccountId: garanti.id, amount: "300", feeAmount: "6", feeTax: "none" });
+  const mevduat = await planYaz("interest_in", "H1-L mevduat", { amount: "1.000", stoppageRate: "15" });
+  /** Son yazılan fişin banka satırları: "gl tutar" (kuruş; borç artı). */
+  const satirlar = description => {
+    const handle = db();
+    try {
+      const event = handle.prepare("SELECT id FROM fin_events WHERE description = ? ORDER BY rowid DESC LIMIT 1").get(description);
+      return event ? handle.prepare("SELECT gl, SUM(CASE side WHEN 'D' THEN try_minor ELSE -try_minor END) AS n FROM bank_lines WHERE event_id = ? GROUP BY gl ORDER BY gl").all(event.id).map(row => `${row.gl} ${row.n}`).join(" · ") : "yok";
+    } finally {
+      handle.close();
+    }
+  };
+  const planAc = async plan => {
+    if (await page.$(bankWin)) await close();
+    await openBank();
+    if ((await page.getAttribute(`${bankWin} [data-act="mv-planned"]`, "aria-pressed")) !== "true") await page.click(`${bankWin} [data-act="mv-planned"]`);
+    await openRun(plan.id);
+    return page.$eval(top, node => ({
+      kutular: [...node.querySelectorAll(".hof-field")].filter(field => field.querySelector("input:not([type=hidden])")).map(field => `${field.querySelector("span").textContent.replace(/\s*\*\s*$/, "").trim()}=${field.querySelector("input").value}`),
+      toplam: node.querySelector("[data-plan-total]")?.textContent.trim() || "",
+      giris: node.querySelector(".hof-modal-text")?.textContent.trim() || "",
+    }));
+  };
+  const gor = await planAc(taksit);
+  const liste = await page.$eval(`${bankWin} tr[data-plan="${taksit.id}"] [data-plan-extra]`, node => node.textContent.trim()).catch(() => "");
+  ok(liste === "+ Faiz ₺77,25", `L listede faiz de yazılı: "${liste}"`);
+  ok(gor.kutular.includes("Anapara=500,00") && gor.kutular.includes("Faiz Tutarı=77,25"), `L pencerede anapara ve faiz kutusu: ${gor.kutular.join(" · ")}`);
+  ok(gor.toplam === "Bankadan Çıkan ₺577,25 · Anapara ₺500,00 · Faiz ₺77,25" && gor.giris.includes("Taşıt Kredisi · ₺577,25 · planlı tarih"), `L toplam: "${gor.toplam}" · üst satır "${gor.giris}"`);
+  if (SHOTS) await shot("planli-kredi");
+  await submitRun();
+  ok(satirlar("H1-L taksit") === "102 -57725 · 300 50000 · 780 7725", `L dokunmadan: banka −577,25 · kredi −500 · faiz 77,25 (${satirlar("H1-L taksit")})`);
+  for (const [faiz, yazi, beklenen] of [["80,25", "₺580,25", "102 -58025 · 300 50000 · 780 8025"], ["", "₺500,00", "102 -50000 · 300 50000"]]) {
+    await must("plan ileri alınır", api.post("/api/workspace/bank/plans", { kind: "loan_repay", accountId: ziraat.id, loanAccountId: kredi.id, plannedDate: TODAY, amount: "500", interestAmount: "77,25", description: `H1-L taksit ${faiz || "boş"}` }));
+    await planAc(planRow(`H1-L taksit ${faiz || "boş"}`));
+    await page.fill(`${top} form [name="interestAmount"]`, faiz);
+    const toplam = await page.$eval(`${top} [data-plan-total]`, node => node.textContent.trim()).catch(() => "");
+    ok(toplam.startsWith(`Bankadan Çıkan ${yazi} `), `L faiz "${faiz}" yazılınca toplam yenilenir: "${toplam}"`);
+    await submitRun();
+    ok(satirlar(`H1-L taksit ${faiz || "boş"}`) === beklenen, `L faiz "${faiz}": ${satirlar(`H1-L taksit ${faiz || "boş"}`)} (beklenen ${beklenen})`);
+  }
+  const gider = await planAc(faizGideri);
+  ok(gider.kutular.includes("Faiz Tutarı=200,00") && gider.kutular.includes("BSMV / KKDF Tutarı=10,00") && gider.toplam === "Bankadan Çıkan ₺210,00 · Faiz ₺200,00 · BSMV / KKDF ₺10,00", `L ödenen faiz ve vergisi: ${gider.kutular.join(" · ")} · "${gider.toplam}"`);
+  await submitRun();
+  ok(/^102 -21000 /.test(satirlar("H1-L faiz")), `L ödenen faiz: banka −210 (${satirlar("H1-L faiz")})`);
+  const ucret = await planAc(havale);
+  ok(ucret.kutular.includes("Tutar (Alıcıya Giren)=300,00") && ucret.giris.includes("Transfer ücreti (₺6,00) ayrıca çıkar.") && !ucret.toplam, `L transferin ücreti yazıyla: ${ucret.kutular.join(" · ")} · "${ucret.giris}"`);
+  const stopaj = await planAc(mevduat);
+  ok(stopaj.kutular.includes("Brüt Faiz=1.000,00") && stopaj.giris.includes("Stopaj (%15) bu tutardan ayrıca kesilir."), `L gelen faizin stopajı yazıyla: ${stopaj.kutular.join(" · ")} · "${stopaj.giris}"`);
+  await page.keyboard.press("Escape");
+  await sleep(400);
 
   console.log("K) Kasa (komşu): − Ödeme ve + Tahsilat formlarında hesap kutusu ve İşlem Türü seçicisi yok");
   if (await page.$(bankWin)) await close();

@@ -1,0 +1,32 @@
+{
+  "ad": "kucuk-e-e2e-odeme-hatirlatma-254",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-odeme-hatirlatma-254.mjs",
+  "commit": "e4199fff6e24e26b24e7d80837fb5dbec49e88a2",
+  "dal": "worktree-agent-aee2ff51a58fbecef",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T03:03:38.772Z",
+  "sure_sn": 34.6,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 39,
+    "gecen": 39,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/kucuk-e/kanit/2026-12-24/kucuk-e-e2e-odeme-hatirlatma-254.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aee2ff51a58fbecef",
+  "ham_cikti_sha256": "12f1628d6db0ac48e0d69d8c8167bd6fc5b53714ccae764b32b895dfafd3dab9",
+  "ham_cikti_bayt": 3816
+}

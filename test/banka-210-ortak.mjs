@@ -54,7 +54,8 @@ export function insertPos(db, { id, code, glSub, bankAccountId }) {
 }
 
 // ---------- PDF ve Excel okuyucular (raporlar-224 ile aynı yöntem) ----------
-export function pdfText(buffer) {
+/** PDF'in yazıları yerleriyle: [{ text, font, size, x, y }] (pdf-write.mjs her yazıyı kendi konumuyla basar). */
+export function pdfYazilar(buffer) {
   const text = buffer.toString("latin1");
   const objects = new Map([...text.matchAll(/(\d+) 0 obj\n?([\s\S]*?)\nendobj/g)].map(match => [Number(match[1]), match[2]]));
   const stream = body => {
@@ -79,10 +80,14 @@ export function pdfText(buffer) {
   const out = [];
   for (const body of objects.values()) {
     if (!/\/Length/.test(body) || /ToUnicode|FontFile|beginbfchar|DCTDecode/.test(body)) continue;
-    for (const [, font, glyphs] of stream(body).matchAll(/\/(\w+) [\d.]+ Tf [^<]*<([0-9A-F]*)> Tj/g)) out.push((glyphs.match(/.{4}/g) || []).map(gid => fonts.get(font)?.get(gid) ?? "?").join(""));
+    for (const [, font, size, yer, glyphs] of stream(body).matchAll(/\/(\w+) ([\d.]+) Tf ([^<]*)<([0-9A-F]*)> Tj/g)) {
+      const [, x, y] = /1 0 0 1 (-?[\d.]+) (-?[\d.]+) Tm/.exec(yer) || [];
+      out.push({ text: (glyphs.match(/.{4}/g) || []).map(gid => fonts.get(font)?.get(gid) ?? "?").join(""), font, size: Number(size), x: Number(x), y: Number(y) });
+    }
   }
-  return out.join("\n");
+  return out;
 }
+export const pdfText = buffer => pdfYazilar(buffer).map(({ text }) => text).join("\n");
 const xmlText = value => value.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&");
 /** Excel dosyasının sayfaları: { ad: [[hücre…]…] } (hücre metin ya da sayı). */
 export function xlsxSheets(buffer) {

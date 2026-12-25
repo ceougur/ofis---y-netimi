@@ -31,6 +31,8 @@ const MAX_QTY = 1e9;
 const PAY = new Set(["none", "cash", "account"]);
 const qtyFormat = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 3 });
 const moneyFormat = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+// 2.5.5 G10: Birim Fiyat en az iki, en çok dört hane (0,0745); tutarlar iki hane.
+const priceFormat = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 4 });
 const qtyText = value => qtyFormat.format(Number(value) || 0);
 // v2.0.17: eksi stok sorusu sonucu söyler ("Kayıttan sonra stok: −15 Adet olacak").
 const afterText = (qty, unit) => `Kayıttan sonra stok: ${qtyText(qty)} ${unit} olacak.`;
@@ -284,7 +286,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
       subtitle: [query.state === "low" ? "Kritik seviyede" : query.state === "out" ? "Tükenen" : query.state === "negative" ? "Eksi stoktakiler" : "Tüm ürünler", query.category, query.q ? `“${query.q}”` : "", clipped ? `ilk ${PDF_ROWS.toLocaleString("tr-TR")} satır (tamamı Excel'de)` : ""].filter(Boolean).join(" · "),
       headers: ["Stok Kodu", "Ürün", "Kategori", "Mevcut", "Birim", "Kritik Seviye", "Birim Fiyat", "Değer", "Son Hareket", "Durum"],
       types: ["text", "text", "text", "text", "text", "text", "money", "money", "text", "text"],
-      rows: data.items.map(item => [item.code, item.name, item.category, qtyText(item.qty), item.unit, item.minQty ? qtyText(item.minQty) : "", tl(item.unitPrice), tl(item.value), dayText(item.lastMove), item.kind === "service" ? "Hizmet" : item.qty < 0 ? `Eksi (${qtyText(item.qty)} ${item.unit})` : item.qty <= 0 ? "Tükendi" : item.low ? "Kritik" : ""]),
+      rows: data.items.map(item => [item.code, item.name, item.category, qtyText(item.qty), item.unit, item.minQty ? qtyText(item.minQty) : "", `${priceFormat.format(item.unitPrice || 0)} TL`, tl(item.value), dayText(item.lastMove), item.kind === "service" ? "Hizmet" : item.qty < 0 ? `Eksi (${qtyText(item.qty)} ${item.unit})` : item.qty <= 0 ? "Tükendi" : item.low ? "Kritik" : ""]),
       summary: [["Ürün", String(data.totals.count)], ["Kritik", String(data.totals.low)], ["Tükenen", String(data.totals.out)], ["Eksi Stok", String(data.totals.negative)], ["Stok Değeri", tl(data.totals.value)]],
       userName: user.display_name || user.username || "",
       ...header.pdf({ brand: office() }),
@@ -299,7 +301,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
     const number = value => qtyFormat.format(value || 0);
     const money = value => moneyFormat.format(value || 0);
     const columns = ["Stok Kodu", "Ürün", "Kategori", "Birim", "Mevcut", "Toplam Giriş", "Toplam Çıkış", "Kritik Seviye", "Birim Fiyat", "Değer", "Son Hareket", "Not"];
-    const rows = data.items.map(item => ({ Kod: item.code, Ürün: item.name, Kategori: item.category, Birim: item.unit, Mevcut: number(item.qty), "Toplam Giriş": number(item.qtyIn), "Toplam Çıkış": number(item.qtyOut), "Kritik Seviye": number(item.minQty), "Birim Fiyat": money(item.unitPrice), Değer: money(item.value), "Son Hareket": dayText(item.lastMove), Not: item.note }));
+    const rows = data.items.map(item => ({ Kod: item.code, Ürün: item.name, Kategori: item.category, Birim: item.unit, Mevcut: number(item.qty), "Toplam Giriş": number(item.qtyIn), "Toplam Çıkış": number(item.qtyOut), "Kritik Seviye": number(item.minQty), "Birim Fiyat": priceFormat.format(item.unitPrice || 0), Değer: money(item.value), "Son Hareket": dayText(item.lastMove), Not: item.note }));
     const buffer = buildXlsx([{ name: title.slice(0, 31), columns, rows }], { now: clock(), title: `${title} Durumu` });
     audit(user, "stock.list.exported", "xlsx", { count: rows.length });
     sendBuffer(res, buffer, { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", name: `${title}-durumu ${dayText(today())}.xlsx` });
@@ -361,7 +363,8 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
   // (Excel)") olan yalnız miktar girişi. Önceden yalnız önceki işarete bakılıyordu: açılış Düzenle ile peşine çevrilip (işaret düşer) yeniden "yalnız
   // miktar"a çevrilince işaret geri gelmiyor, açılış 153/500'den sessizce düşüyordu (Mutabakat Testi görmüyordu: defter ile işaret kendi içinde tutarlı).
   const openingFlag = move => ((move.isOpening || STOCK_OPENING_NOTES.includes(move.note)) && move.kind === "in" && move.pay === "none" && !move.invoiceId && !move.reason ? 1 : 0);
-  function insertMove(user, itemId, move) {
+  // first (2.5.5 S-255-12): Düzenle ile yeniden yazılan faturanın hareketi stok kartındaki yerinde kalır: ilk yazıldığı an ve yazan { at, by }.
+  function insertMove(user, itemId, move, { first = null } = {}) {
     const id = newId("smove");
     const method = move.pay === "cash" ? methodInput(move.method) : "cash";
     // v2.1.0 (bank.post): peşin (Kasa/banka/POS) hareket para satırıdır ve İşlem No'lu işlem başlığı alır; yalnız miktar ya da açık
@@ -369,8 +372,8 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
     const finRef = move.pay === "cash" ? move.finRef || "" : "";
     const eventId = bank.eventFor("stock_moves", { kind: move.kind, pay: move.pay, amount: move.amount, date: move.date, method, fin_ref: finRef, pos: finRef ? move.pos || null : null });
     store.run(
-      "INSERT INTO stock_moves (id, item_id, kind, qty, unit_price, amount, date, note, pay, reason, method, account_id, invoice_id, fin_ref, event_id, is_opening, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-      id, itemId, move.kind, move.qty, move.unitPrice, move.amount, move.date, move.note, move.pay, move.reason || "", method, move.accountId || "", move.invoiceId || "", finRef, eventId, openingFlag(move), user.id, now(),
+      "INSERT INTO stock_moves (id, item_id, kind, qty, unit_price, amount, date, note, pay, reason, method, account_id, invoice_id, fin_ref, event_id, is_opening, created_by, created_at, updated_by, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      id, itemId, move.kind, move.qty, move.unitPrice, move.amount, move.date, move.note, move.pay, move.reason || "", method, move.accountId || "", move.invoiceId || "", finRef, eventId, openingFlag(move), first ? first.by : user.id, first ? first.at : now(), first ? user.id : null, first ? now() : null,
     );
     return id;
   }
@@ -585,8 +588,11 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
         // 2.5.0 İzleyen tur 2 — İş 5 (§20.5): müşteri iadesinin düzeltmesi iade faturasının Düzenle'si gibi — eski kesim kayıtlı taksitlere geri büyür, yeni iade karar (4) ile yeniden keser.
         // 2.5.0 İzleyen tur 3 (§21.2): kartı küçülten / geri büyüten iade değişen kartları öbür ekranlara bildirir (fatura yolu publishAll gibi).
         cards = new Set();
-        if (previous.reason === "return" && previous.pay === "account") for (const planId of undoReturnCuts(user, previous.id, "Stok iadesi düzeltildi")) cards.add(planId);
-        if (input.reason === "return" && input.pay === "account" && plans()?.trimCovers) for (const plan of trimReturn(user, previous.id, input.accountId, accountNote(product, input))) cards.add(plan.id);
+        // 2.5.5 G7 (S-255-11 = A): miktar, fiyat, tutar, tarih ve cari aynıysa (yalnız açıklama düzeltildi) taksitlere dokunulmaz; kesim izi olduğu gibi kalır.
+        const back = move => move.reason === "return" && move.pay === "account";
+        const same = back(previous) && back(input) && previous.date === input.date && previous.accountId === input.accountId && ["qty", "unitPrice", "amount"].every(key => Math.abs((Number(previous[key]) || 0) - (Number(input[key]) || 0)) < 1e-9);
+        if (!same && previous.reason === "return" && previous.pay === "account") for (const planId of undoReturnCuts(user, previous.id, "Stok iadesi düzeltildi")) cards.add(planId);
+        if (!same && input.reason === "return" && input.pay === "account" && plans()?.trimCovers) for (const plan of trimReturn(user, previous.id, input.accountId, accountNote(product, input))) cards.add(plan.id);
         audit(user, "stock.move.updated", previous.id, { itemId: item.id, previous, ...input, finRef });
         return { id: previous.id };
       },
@@ -644,7 +650,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
       subtitle: [item.code ? `Kod ${item.code}` : "", item.category, `Birim: ${item.unit}`].filter(Boolean).join(" · "),
       headers: ["Tarih", "İşlem", "Açıklama", "Giriş", "Çıkış", "Kalan", "Birim Fiyat", "Tutar", "Ödeme"],
       types: ["text", "text", "text", "text", "text", "text", "money", "money", "text"],
-      rows: item.moves.map(move => [dayText(move.date), move.reason === "return" ? "Satıştan İade" : move.reason === "preturn" ? "Alıştan İade" : move.kind === "in" ? "Giriş" : "Çıkış", move.note || "", move.kind === "in" ? qtyText(move.qty) : "", move.kind === "out" ? qtyText(move.qty) : "", qtyText(move.balance), move.unitPrice ? tl(move.unitPrice) : "", move.amount ? tl(move.amount) : "", payText(move)]),
+      rows: item.moves.map(move => [dayText(move.date), move.reason === "return" ? "Satıştan İade" : move.reason === "preturn" ? "Alıştan İade" : move.kind === "in" ? "Giriş" : "Çıkış", move.note || "", move.kind === "in" ? qtyText(move.qty) : "", move.kind === "out" ? qtyText(move.qty) : "", qtyText(move.balance), move.unitPrice ? `${priceFormat.format(move.unitPrice)} TL` : "", move.amount ? tl(move.amount) : "", payText(move)]),
       summary: [["Mevcut", `${qtyText(item.qty)} ${item.unit}`], ["Toplam Giriş", `${qtyText(item.qtyIn)} ${item.unit}`], ["Toplam Çıkış", `${qtyText(item.qtyOut)} ${item.unit}`], ["Değer", tl(item.value)]],
       userName: user.display_name || user.username || "",
       ...header.pdf({ brand: office() }),
@@ -799,7 +805,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
       const moves = movesOf(item.id).filter(move => !exceptInvoiceId || move.invoiceId !== exceptInvoiceId);
       return stockLevel(item, moves).qty;
     },
-    add(user, { itemId, kind, qty, unitPrice, amount, date, note, reason = "", invoiceId, force = false, unitCost = 0 }) {
+    add(user, { itemId, kind, qty, unitPrice, amount, date, note, reason = "", invoiceId, force = false, unitCost = 0, first = null }) {
       const item = this.itemFor(itemId);
       if (item.kind === "service") return "";
       const move = { kind, qty: roundQty(qty), unitPrice, amount: roundMoney(amount), date, note: String(note || "").slice(0, 300), pay: "none", reason, accountId: "", invoiceId };
@@ -807,7 +813,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
         const available = stockLevel(item, movesOf(item.id)).qty;
         if (move.qty > available + 1e-9) throw new HttpError(409, `“${item.name}” stokta ${qtyText(available)} ${item.unit} var; faturadaki ${qtyText(move.qty)} ${item.unit} stoğu eksiye düşürür. ${afterText(roundQty(available - move.qty), item.unit)}`, { code: "stock-negative", available, after: roundQty(available - move.qty), itemId: item.id, itemName: item.name });
       }
-      const id = insertMove(user, item.id, move);
+      const id = insertMove(user, item.id, move, { first });
       if (kind === "in" && reason === "" && unitCost > 0) store.run("UPDATE stock_items SET unit_price = ?, updated_at = ? WHERE id = ?", Math.round(unitCost * 10000) / 10000, now(), item.id);
       return id;
     },

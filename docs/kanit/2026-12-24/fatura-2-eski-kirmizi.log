@@ -1,0 +1,1287 @@
+TAP version 13
+# node:internal/modules/esm/resolve:275
+#     throw new ERR_MODULE_NOT_FOUND(
+#           ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/root/destek-ortam/fatura-2/eski/server/lib/bank/doubtful-vat.mjs' imported from /root/destek-ortam/fatura-2/eski/test/degersiz-kdv-hesap-255.test.mjs
+#     at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:865:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:989:11)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:182:49) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///root/destek-ortam/fatura-2/eski/server/lib/bank/doubtful-vat.mjs'
+# }
+# Node.js v22.23.5
+# Subtest: test/degersiz-kdv-hesap-255.test.mjs
+not ok 1 - test/degersiz-kdv-hesap-255.test.mjs
+  ---
+  duration_ms: 72.110376
+  type: 'test'
+  location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-hesap-255.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: Değersiz Alacak'ta KDV payı
+    # Subtest: 1: kutuya dokunmadan kayıt — defter 2.5.4'teki gibi, pay yok
+    ok 1 - 1: kutuya dokunmadan kayıt — defter 2.5.4'teki gibi, pay yok
+      ---
+      duration_ms: 798.32946
+      type: 'test'
+      ...
+    # Subtest: 2: kutu işaretli — 129 6.000, 191 1.680, 659 2.400 / 128 10.080; KDV Özeti ve mahsup önizlemesi
+    not ok 2 - 2: kutu işaretli — 129 6.000, 191 1.680, 659 2.400 / 128 10.080; KDV Özeti ve mahsup önizlemesi
+      ---
+      duration_ms: 579.696727
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:50:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        tutarın %20'si: 2016
+        + actual - expected
+        
+          [
+            '129 B 6000',
+        +   '659 B 4080',
+        -   '659 B 2400',
+        -   '191 B 1680',
+            '128 A 10080'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: '129 B 6000'
+        1: '659 B 2400'
+        2: '191 B 1680'
+        3: '128 A 10080'
+      actual:
+        0: '129 B 6000'
+        1: '659 B 4080'
+        2: '128 A 10080'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:54:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 2: KDV Özeti'nin satırı — ayın belgelerinden sonra, kendi alt toplamıyla; aralık dışı gün girmez
+    not ok 3 - 2: KDV Özeti'nin satırı — ayın belgelerinden sonra, kendi alt toplamıyla; aralık dışı gün girmez
+      ---
+      duration_ms: 782.8374
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:72:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        ... Skipped lines
+        
+          [
+            [
+              'Ekim 2026',
+              'Satış',
+              '%20',
+        ...
+            [
+        -     'Ekim 2026',
+        -     'Değersiz Alacak KDV İndirimi (KDVK 29/4)',
+        -     '',
+        -     '2',
+        -     0,
+        -     1680
+        -   ],
+        -   [
+              'Kasım 2026',
+              'Satış',
+              '%20',
+              '1',
+              100,
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'Ekim 2026'
+          1: 'Satış'
+          2: '%20'
+          3: '1'
+          4: 1000
+          5: 200
+        1:
+          0: 'Ekim 2026'
+          1: 'Değersiz Alacak KDV İndirimi (KDVK 29/4)'
+          2: ''
+          3: '2'
+          4: 0
+          5: 1680
+        2:
+          0: 'Kasım 2026'
+          1: 'Satış'
+          2: '%20'
+          3: '1'
+          4: 100
+          5: 20
+      actual:
+        0:
+          0: 'Ekim 2026'
+          1: 'Satış'
+          2: '%20'
+          3: '1'
+          4: 1000
+          5: 200
+        1:
+          0: 'Kasım 2026'
+          1: 'Satış'
+          2: '%20'
+          3: '1'
+          4: 100
+          5: 20
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:82:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 2: karşılıksız — 191 1.680, 659 8.400
+    not ok 4 - 2: karşılıksız — 191 1.680, 659 8.400
+      ---
+      duration_ms: 533.544113
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:93:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   '659 B 10080',
+        -   '659 B 8400',
+        -   '191 B 1680',
+            '128 A 10080'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: '659 B 8400'
+        1: '191 B 1680'
+        2: '128 A 10080'
+      actual:
+        0: '659 B 10080'
+        1: '128 A 10080'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:97:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 3: karşılık KDV'yi de kapsıyorsa payı 644'e gelir; 659 satırı yok, eksi borç yok
+    not ok 5 - 3: karşılık KDV'yi de kapsıyorsa payı 644'e gelir; 659 satırı yok, eksi borç yok
+      ---
+      duration_ms: 462.133079
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:101:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        düz çıkarma: 659 eksi borç
+        + actual - expected
+        
+          [
+            '129 B 10080',
+        -   '191 B 1680',
+            '128 A 10080',
+        -   '644 A 1680'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: '129 B 10080'
+        1: '191 B 1680'
+        2: '128 A 10080'
+        3: '644 A 1680'
+      actual:
+        0: '129 B 10080'
+        1: '128 A 10080'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:106:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 4: iki parça — 4.032 ve 6.048
+    not ok 6 - 4: iki parça — 4.032 ve 6.048
+      ---
+      duration_ms: 494.343483
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:115:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        644 yalnız tam karşılıkta: −672 borç
+        + actual - expected
+        
+          [
+            '129 B 4032',
+        -   '191 B 672',
+            '128 A 4032',
+        -   '644 A 672'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: '129 B 4032'
+        1: '191 B 672'
+        2: '128 A 4032'
+        3: '644 A 672'
+      actual:
+        0: '129 B 4032'
+        1: '128 A 4032'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:121:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 5: 6.000'i tahsil edilmiş 12.000'lik fatura — pay 1.000
+    not ok 7 - 5: 6.000'i tahsil edilmiş 12.000'lik fatura — pay 1.000
+      ---
+      duration_ms: 570.789123
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:127:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        kalan KDV'nin tamamını veren: 2.000
+        + actual - expected
+        
+          [
+        +   '659 B 6000',
+        -   '659 B 5000',
+        -   '191 B 1000',
+            '128 A 6000'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: '659 B 5000'
+        1: '191 B 1000'
+        2: '128 A 6000'
+      actual:
+        0: '659 B 6000'
+        1: '128 A 6000'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:137:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 6: iki oranlı belge, %20'lik kalemi iade — kalan 5.500'de pay 500
+    not ok 8 - 6: iki oranlı belge, %20'lik kalemi iade — kalan 5.500'de pay 500
+      ---
+      duration_ms: 516.890831
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:141:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        iadeyi düşmeyen: 717,39
+        
+        0 !== 50000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 50000
+      actual: 0
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:153:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 7: Borç Yaz 2.000 (vadesi önce) + fatura — 5.000'in 3.000'i faturadan: pay 500
+    not ok 9 - 7: Borç Yaz 2.000 (vadesi önce) + fatura — 5.000'in 3.000'i faturadan: pay 500
+      ---
+      duration_ms: 579.663464
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:157:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        bütün tutara orantı 625; yalnız faturaya yazan 833,33
+        
+        0 !== 50000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 50000
+      actual: 0
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:162:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 8: iki fatura, eskiden yeniye — 1.181,82 ve 318,18
+    not ok 10 - 8: iki fatura, eskiden yeniye — 1.181,82 ve 318,18
+      ---
+      duration_ms: 508.801665
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:176:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        ortalama 1.043,48; yeniden eskiye 916,67
+        + actual - expected
+        
+          [
+        +   0,
+        +   0
+        -   118182,
+        -   31818
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 118182
+        1: 31818
+      actual:
+        0: 0
+        1: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:182:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 9: iki şüpheli kayıt — yalnız ikincisine yazılan 5.500'ün payı 500
+    not ok 11 - 9: iki şüpheli kayıt — yalnız ikincisine yazılan 5.500'ün payı 500
+      ---
+      duration_ms: 533.768144
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:186:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        önündeki kaydı atlamayan: 916,67
+        + actual - expected
+        
+          [
+        +   0
+        -   50000
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 50000
+      actual:
+        0: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:192:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 10: üç parça, birikimli yuvarlama — 3,33 + 3,34 + 3,33 = 10,00; işaretsiz parça birikime girmez
+    not ok 12 - 10: üç parça, birikimli yuvarlama — 3,33 + 3,34 + 3,33 = 10,00; işaretsiz parça birikime girmez
+      ---
+      duration_ms: 606.412893
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:196:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        ayrı yuvarlayan: 9,99
+        + actual - expected
+        
+          [
+        +   0,
+        +   0,
+        +   0
+        -   333,
+        -   334,
+        -   333
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 333
+        1: 334
+        2: 333
+      actual:
+        0: 0
+        1: 0
+        2: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:205:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 11: tevkifatlı satış — pay yalnız beyan edilen KDV'den: 200
+    not ok 13 - 11: tevkifatlı satış — pay yalnız beyan edilen KDV'den: 200
+      ---
+      duration_ms: 518.011516
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:213:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        tevkifatı unutan: 2.000
+        
+        0 !== 20000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 20000
+      actual: 0
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:223:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 12: sil → Silinenler'den geri yükle — pay ve dökümü aynen döner
+    not ok 14 - 12: sil → Silinenler'den geri yükle — pay ve dökümü aynen döner
+      ---
+      duration_ms: 558.197757
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:227:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + undefined
+        - 1680
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 1680
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:238:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 13: faturasız alacak — işaretli istek 400, hiçbir şey yazılmaz; kutusuz yazılır
+    not ok 15 - 13: faturasız alacak — işaretli istek 400, hiçbir şey yazılmaz; kutusuz yazılır
+      ---
+      duration_ms: 465.101021
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:242:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   200,
+        +   undefined
+        -   400,
+        -   'doubtful-vat-share'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 400
+        1: 'doubtful-vat-share'
+      actual:
+        0: 200
+      operator: 'deepStrictEqual'
+      stack: |-
+        Object.reddedilir (file:///root/destek-ortam/fatura-2/eski/test/fixtures/degersiz-kdv-255-ortak.mjs:36:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:250:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 13: KDV'siz fatura ve payı kuruşun altında kalan tutar kendi nedenini söyler
+    not ok 16 - 13: KDV'siz fatura ve payı kuruşun altında kalan tutar kendi nedenini söyler
+      ---
+      duration_ms: 536.234455
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:255:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   200,
+        +   undefined
+        -   400,
+        -   'doubtful-vat-share'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 400
+        1: 'doubtful-vat-share'
+      actual:
+        0: 200
+      operator: 'deepStrictEqual'
+      stack: |-
+        Object.reddedilir (file:///root/destek-ortam/fatura-2/eski/test/fixtures/degersiz-kdv-255-ortak.mjs:36:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:264:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 16: üç taksitli satış — pay faturanın kendi kartından bulunur: 1.000
+    not ok 17 - 16: üç taksitli satış — pay faturanın kendi kartından bulunur: 1.000
+      ---
+      duration_ms: 484.389375
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:269:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        kart kalemini faturasız sayan: 0
+        + actual - expected
+        
+          [
+        +   0
+        -   100000
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 100000
+      actual:
+        0: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:278:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 17: Defter Türü Serbest Meslek — işaretli istek 400
+    not ok 18 - 17: Defter Türü Serbest Meslek — işaretli istek 400
+      ---
+      duration_ms: 501.392598
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:282:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   200,
+        +   undefined
+        -   400,
+        -   'doubtful-vat-share'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 400
+        1: 'doubtful-vat-share'
+      actual:
+        0: 200
+      operator: 'deepStrictEqual'
+      stack: |-
+        Object.reddedilir (file:///root/destek-ortam/fatura-2/eski/test/fixtures/degersiz-kdv-255-ortak.mjs:36:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:286:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 17b: Defter Türü seçilmemiş, alacak Serbest Meslek Makbuzu'ndan — 400
+    not ok 19 - 17b: Defter Türü seçilmemiş, alacak Serbest Meslek Makbuzu'ndan — 400
+      ---
+      duration_ms: 412.167742
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:289:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   200,
+        +   undefined
+        -   400,
+        -   'doubtful-vat-share'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 400
+        1: 'doubtful-vat-share'
+      actual:
+        0: 200
+      operator: 'deepStrictEqual'
+      stack: |-
+        Object.reddedilir (file:///root/destek-ortam/fatura-2/eski/test/fixtures/degersiz-kdv-255-ortak.mjs:36:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:299:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: form okuması: tutarın payı, kapalı kutunun nedeni ve faturasız kısmın notu (7, 13, 17)
+    not ok 20 - form okuması: tutarın payı, kapalı kutunun nedeni ve faturasız kısmın notu (7, 13, 17)
+      ---
+      duration_ms: 577.217114
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:303:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   undefined,
+        +   undefined,
+        +   undefined
+        -   50000,
+        -   '',
+        -   "Tutarın 2.000,00 TL'si faturadan doğmadığı için o kısma KDV payı hesaplanmadı."
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 50000
+        1: ''
+        2: "Tutarın 2.000,00 TL'si faturadan doğmadığı için o kısma KDV payı hesaplanmadı."
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:317:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 18: ayın mahsubundan sonra satır silinir — azalış sonraki mahsupta düşülür (değişmez kural)
+    not ok 21 - 18: ayın mahsubundan sonra satır silinir — azalış sonraki mahsupta düşülür (değişmez kural)
+      ---
+      duration_ms: 537.286788
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:329:3'
+      failureType: 'testCodeFailure'
+      error: 'KDV mahsubu 2026-10: 409 {"ok":false,"error":"Ekim 2026 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.","code":"vat-offset-blocked","blocks":["Ekim 2026 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok."]} '
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        ok (file:///root/destek-ortam/fatura-2/eski/test/fixtures/fatura-255-ortak.mjs:32:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:335:18)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 19: 2.5.4'ün GERÇEK koduyla yazılmış değersiz satırı — hiçbir sayı değişmez
+    ok 22 - 19: 2.5.4'ün GERÇEK koduyla yazılmış değersiz satırı — hiçbir sayı değişmez
+      ---
+      duration_ms: 1119.833853
+      type: 'test'
+      ...
+    # Subtest: 20: aynı adlı iki cari — pay yalnız yazılanın
+    not ok 23 - 20: aynı adlı iki cari — pay yalnız yazılanın
+      ---
+      duration_ms: 513.681588
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:361:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+        +     0
+        -     168000
+            ],
+            []
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 168000
+        1:
+      actual:
+        0:
+          0: 0
+        1:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:367:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..23
+not ok 2 - Değersiz Alacak'ta KDV payı
+  ---
+  duration_ms: 13194.243295
+  type: 'suite'
+  location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-255.test.mjs:32:1'
+  failureType: 'subtestsFailed'
+  error: '21 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: Değersiz KDV payı, devirli dosya — bu kodun devri
+    # Subtest: kurulum: 2026 kayıtları ve devir
+    not ok 1 - kurulum: 2026 kayıtları ve devir
+      ---
+      duration_ms: 1620.422151
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:108:5'
+      failureType: 'testCodeFailure'
+      error: 'KDV mahsubu 2026-12: 409 {"ok":false,"error":"Aralık 2026 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.","code":"vat-offset-blocked","blocks":["Aralık 2026 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok."]} '
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        ok (file:///root/destek-ortam/fatura-2/eski/test/fixtures/fatura-255-ortak.mjs:32:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async yilSonu (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:93:110)
+        async TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:113:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: 15: arşiv dosyası yok ya da bozuk — kutu kapalı, arşiv cümlesi; kutusuz yazım bugünkü gibi
+    not ok 2 - 15: arşiv dosyası yok ya da bozuk — kutu kapalı, arşiv cümlesi; kutusuz yazım bugünkü gibi
+      ---
+      duration_ms: 1.005699
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:124:5'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'company')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:125:32)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: 14: 2026'nın faturası 20.02.2027'de değersiz — pay arşivden 1.680, Şubat 2027'nin KDV Özeti ve mahsubunda
+    not ok 3 - 14: 2026'nın faturası 20.02.2027'de değersiz — pay arşivden 1.680, Şubat 2027'nin KDV Özeti ve mahsubunda
+      ---
+      duration_ms: 0.206711
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:149:5'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'degersiz')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:151:15)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 16b: taksitli satışın kartı devirli — bağ arşivdeki karttan, pay 1.000
+    not ok 4 - 16b: taksitli satışın kartı devirli — bağ arşivdeki karttan, pay 1.000
+      ---
+      duration_ms: 0.100737
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:158:5'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'degersiz')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:160:15)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: karışık alacak ve faturasız alacak yeni yılda: 7 ve 13
+    not ok 5 - karışık alacak ve faturasız alacak yeni yılda: 7 ve 13
+      ---
+      duration_ms: 0.103534
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:164:5'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'form')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:165:25)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 6: devirden önce iade edilmiş fatura — arşivdeki iade düşülür: 500
+    not ok 6 - 6: devirden önce iade edilmiş fatura — arşivdeki iade düşülür: 500
+      ---
+      duration_ms: 0.085026
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:169:5'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'degersiz')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:171:15)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: devirden SONRA iade edilen fatura — yeni yılın iadesi düşülür: 500 (tek fatura ve taksitli satış)
+    not ok 7 - devirden SONRA iade edilen fatura — yeni yılın iadesi düşülür: 500 (tek fatura ve taksitli satış)
+      ---
+      duration_ms: 0.223319
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:174:5'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'oku')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        iadeEt (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:99:26)
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:177:15)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: bir kısmı geçen yıl değersiz yazılmış faturanın kalanı: 500
+    not ok 8 - bir kısmı geçen yıl değersiz yazılmış faturanın kalanı: 500
+      ---
+      duration_ms: 0.096203
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:184:5'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'degersiz')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:186:15)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 14: Şubat mahsubuna girer; geçmiş yıl görünümünde şüpheli listesi, KDV Özeti ve mizan açılır
+    not ok 9 - 14: Şubat mahsubuna girer; geçmiş yıl görünümünde şüpheli listesi, KDV Özeti ve mizan açılır
+      ---
+      duration_ms: 0.279298
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:190:5'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'onizle')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:192:29)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Devri Yenile: yeni yılın satırlarının payı ve dökümü aynen kalır
+    not ok 10 - Devri Yenile: yeni yılın satırlarının payı ve dökümü aynen kalır
+      ---
+      duration_ms: 0.409698
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:199:5'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'satirlar')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        oku (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:200:27)
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:201:28)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..10
+not ok 3 - Değersiz KDV payı, devirli dosya — bu kodun devri
+  ---
+  duration_ms: 1624.165495
+  type: 'suite'
+  location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:104:3'
+  failureType: 'subtestsFailed'
+  error: '10 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: Değersiz KDV payı, devirli dosya — 2.5.4'ün GERÇEK koduyla devredilmiş dosya
+    # Subtest: kurulum: 2026 kayıtları ve devir
+    ok 1 - kurulum: 2026 kayıtları ve devir
+      ---
+      duration_ms: 3275.099706
+      type: 'test'
+      ...
+    # Subtest: 15: arşiv dosyası yok ya da bozuk — kutu kapalı, arşiv cümlesi; kutusuz yazım bugünkü gibi
+    not ok 2 - 15: arşiv dosyası yok ya da bozuk — kutu kapalı, arşiv cümlesi; kutusuz yazım bugünkü gibi
+      ---
+      duration_ms: 6.343007
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:124:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        yok · M14
+        + actual - expected
+        
+          [
+        +   undefined,
+        +   undefined
+        -   0,
+        -   'Alacağın faturası geçen yılın arşivinden okunamadı; KDV payı ayrılamaz.'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 0
+        1: 'Alacağın faturası geçen yılın arşivinden okunamadı; KDV payı ayrılamaz.'
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:135:20)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 14: 2026'nın faturası 20.02.2027'de değersiz — pay arşivden 1.680, Şubat 2027'nin KDV Özeti ve mahsubunda
+    not ok 3 - 14: 2026'nın faturası 20.02.2027'de değersiz — pay arşivden 1.680, Şubat 2027'nin KDV Özeti ve mahsubunda
+      ---
+      duration_ms: 23.853221
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:149:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        döküm asıl faturanın kimliğiyle
+        + actual - expected
+        
+          [
+            [
+              1008000,
+        +     0,
+        +     ''
+        -     168000,
+        -     '[{"fatura":"invoice-026ff3ff-264c-4db9-ae2d-28d2b752ce66","tutar":1008000,"pay":168000}]'
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 1008000
+          1: 168000
+          2: '[{"fatura":"invoice-026ff3ff-264c-4db9-ae2d-28d2b752ce66","tutar":1008000,"pay":168000}]'
+      actual:
+        0:
+          0: 1008000
+          1: 0
+          2: ''
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:152:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 16b: taksitli satışın kartı devirli — bağ arşivdeki karttan, pay 1.000
+    not ok 4 - 16b: taksitli satışın kartı devirli — bağ arşivdeki karttan, pay 1.000
+      ---
+      duration_ms: 22.111556
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:158:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        yalnız canlı plans.invoice_id okuyan: 0
+        + actual - expected
+        
+          [
+        +   0
+        -   100000
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 100000
+      actual:
+        0: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:161:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: karışık alacak ve faturasız alacak yeni yılda: 7 ve 13
+    not ok 5 - karışık alacak ve faturasız alacak yeni yılda: 7 ve 13
+      ---
+      duration_ms: 4.101627
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:164:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   undefined,
+        +   undefined,
+        +   undefined
+        -   50000,
+        -   '',
+        -   "Tutarın 2.000,00 TL'si faturadan doğmadığı için o kısma KDV payı hesaplanmadı."
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 50000
+        1: ''
+        2: "Tutarın 2.000,00 TL'si faturadan doğmadığı için o kısma KDV payı hesaplanmadı."
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:166:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 6: devirden önce iade edilmiş fatura — arşivdeki iade düşülür: 500
+    not ok 6 - 6: devirden önce iade edilmiş fatura — arşivdeki iade düşülür: 500
+      ---
+      duration_ms: 33.867982
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:169:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        arşivdeki iadeyi atlayan: 717,39
+        + actual - expected
+        
+          [
+        +   0
+        -   50000
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 50000
+      actual:
+        0: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:172:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: devirden SONRA iade edilen fatura — yeni yılın iadesi düşülür: 500 (tek fatura ve taksitli satış)
+    not ok 7 - devirden SONRA iade edilen fatura — yeni yılın iadesi düşülür: 500 (tek fatura ve taksitli satış)
+      ---
+      duration_ms: 82.923091
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:174:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Yeni İade: yeni yılın iadesini atlayan 717,39
+        + actual - expected
+        
+          [
+        +   0
+        -   50000
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 50000
+      actual:
+        0: 0
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:180:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: bir kısmı geçen yıl değersiz yazılmış faturanın kalanı: 500
+    not ok 8 - bir kısmı geçen yıl değersiz yazılmış faturanın kalanı: 500
+      ---
+      duration_ms: 30.455155
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:184:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        0 !== 50000
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 50000
+      actual: 0
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:187:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 14: Şubat mahsubuna girer; geçmiş yıl görünümünde şüpheli listesi, KDV Özeti ve mizan açılır
+    not ok 9 - 14: Şubat mahsubuna girer; geçmiş yıl görünümünde şüpheli listesi, KDV Özeti ve mizan açılır
+      ---
+      duration_ms: 10.801812
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:190:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        1000 !== 6680
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 6680
+      actual: 1000
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:192:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Devri Yenile: yeni yılın satırlarının payı ve dökümü aynen kalır
+    not ok 10 - Devri Yenile: yeni yılın satırlarının payı ve dökümü aynen kalır
+      ---
+      duration_ms: 16.26757
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:199:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        0 !== 6
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 6
+      actual: 0
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:202:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..10
+not ok 4 - Değersiz KDV payı, devirli dosya — 2.5.4'ün GERÇEK koduyla devredilmiş dosya
+  ---
+  duration_ms: 3507.052248
+  type: 'suite'
+  location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:104:3'
+  failureType: 'subtestsFailed'
+  error: '9 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: Değersiz KDV payı — ikinci devir
+    # Subtest: 2026'nın faturası 2028'de değersiz: iki arşiv, aradaki yılın iadesi düşülür
+    not ok 1 - 2026'nın faturası 2028'de değersiz: iki arşiv, aradaki yılın iadesi düşülür
+      ---
+      duration_ms: 1394.268091
+      type: 'test'
+      location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:213:3'
+      failureType: 'testCodeFailure'
+      error: 'KDV mahsubu 2026-12: 409 {"ok":false,"error":"Aralık 2026 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok.","code":"vat-offset-blocked","blocks":["Aralık 2026 ayında KDV hareketi (391 / 191) ve devreden KDV yok; mahsup edilecek tutar yok."]} '
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        ok (file:///root/destek-ortam/fatura-2/eski/test/fixtures/fatura-255-ortak.mjs:32:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async yilSonu (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:93:110)
+        async TestContext.<anonymous> (file:///root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:218:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 5 - Değersiz KDV payı — ikinci devir
+  ---
+  duration_ms: 1394.787601
+  type: 'suite'
+  location: '/root/destek-ortam/fatura-2/eski/test/degersiz-kdv-payi-devir-255.test.mjs:212:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..5
+# tests 45
+# suites 4
+# pass 3
+# fail 42
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14222.683677

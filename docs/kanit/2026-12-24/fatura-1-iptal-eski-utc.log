@@ -1,0 +1,385 @@
+▶ İptal ters kaydı: satış ve KDV mahsubu
+  ✖ 1, 2: aynı ay ve aynı gün iptal — dört madde sırayla; ters kayıt asıldan sonra (875.045301ms)
+  ✖ 3, 4, 5: mahsup edilmiş ayın faturası sonraki ay iptal — Şubat aynen, Mart eksi; KDV Özeti defterle aynı (562.056612ms)
+  ✖ 6: mahsup edilmiş alış sonraki ay iptal — azalış iptal ayının kendi satırı, iki kez düşülmez (608.519812ms)
+  ✖ 7: KDV İndirim Dönemi ileri alış iptal ayından önce iptal — üç ayda da 0 (526.310687ms)
+✖ İptal ters kaydı: satış ve KDV mahsubu (2573.604819ms)
+▶ İptal ters kaydı: yıl sınırı, kilit
+  ✖ 8 (devirsiz bölümü): 28.12 faturası 03.01'de iptal — ters kayıt 31.12, mahsup 200 (636.494442ms)
+  ✖ 9, 10: Aralık mahsubu yapılmış — 409, hiçbir kayıt değişmez; kilitliyken önce kilit cümlesi; mahsup geri alınınca iptal olur (583.722829ms)
+  ✖ 9b: iptal 31.12'nin KENDİSİNDE, Aralık mahsubu yapılmış — yine 409; fiş güncel kalır (494.21051ms)
+  ✖ 11: 20.11 faturası 03.01'de iptal — Kasım mahsubu engel değil; ters kayıt 31.12, Kasım fişi güncel, Aralık H −200 (540.802005ms)
+  ✖ iade belgesinin, makbuzun yıl cümlesinde 'iade faturası kesin' yazmaz (548.429703ms)
+  ✔ 13: kilitli ayın faturası — 409; mizan, cari, fiş aynen (986.300568ms)
+✖ İptal ters kaydı: yıl sınırı, kilit (3790.976722ms)
+▶ İptal ters kaydı: iade, tevkifat, şüpheli, banka masrafı
+  ✖ 15: şüpheli alacaklı cari — ters kayıt tahsilat sayılmaz (593.752941ms)
+  ✖ 16: satıştan iadenin iptali — 191'in borcu 191'in alacağıyla kapanır (591.910543ms)
+  ✖ 19: tevkifatlı alış — Stopaj ve Tevkifat Özeti defterle aynı (547.990593ms)
+  ✖ tevkifatlı satış, ihracatlı (601) satış, makbuz ve dövizli fatura: ters madde = asıl maddenin tersi (698.573422ms)
+  ✖ 20: KDV'li banka masrafı Ters Kaydet — ters kayıt masrafın gününde (666.022301ms)
+✖ İptal ters kaydı: iade, tevkifat, şüpheli, banka masrafı (3098.993466ms)
+▶ İptal ters kaydı: Sil, geri yükle, eski iptal, yarıda kalan
+  ✔ 21: mahsup yapılmamış ayın faturası Sil → geri yükle — 'İptal Edildi', defterde maddesi yok (701.286602ms)
+  ✖ 22: mahsup edilmiş ayın faturası Sil → ret; İptal Et; yine Sil → ayrı ret; 28.02 mizanı aynen (667.985814ms)
+  ✔ 14: 2.5.3'ün gerçek koduyla iptal edilmiş fatura — geriye dönük fiş yazılmaz (1343.226054ms)
+✖ İptal ters kaydı: Sil, geri yükle, eski iptal, yarıda kalan (2712.971022ms)
+ℹ tests 18
+ℹ suites 4
+ℹ pass 3
+ℹ fail 15
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13227.052194
+
+✖ failing tests:
+
+test at test/iptal-ters-kayit-255.test.mjs:45:3
+✖ 1, 2: aynı ay ve aynı gün iptal — dört madde sırayla; ters kayıt asıldan sonra (875.045301ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   '10.02.2026 Satış faturası',
+      '12.02.2026 Alış faturası',
+  -   '20.02.2026 Fatura İptali',
+      '28.02.2026 KDV Mahsup Fişi'
+    ]
+  
+      at TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/iptal-ters-kayit-255.test.mjs:53:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '12.02.2026 Alış faturası', '28.02.2026 KDV Mahsup Fişi' ],
+    expected: [ '10.02.2026 Satış faturası', '12.02.2026 Alış faturası', '20.02.2026 Fatura İptali', '28.02.2026 KDV Mahsup Fişi' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/iptal-ters-kayit-255.test.mjs:72:3
+✖ 3, 4, 5: mahsup edilmiş ayın faturası sonraki ay iptal — Şubat aynen, Mart eksi; KDV Özeti defterle aynı (562.056612ms)
+  AssertionError [ERR_ASSERTION]: 28.02 mizanı iptalden önceki gibi
+  + actual - expected
+  
+    {
+  -   '120': 6000,
+      '191': 0,
+      '320': -2400,
+      '360': -600,
+  +   '391': 1000,
+  -   '391': 0,
+  -   '600': -5000,
+      '770': 2000
+    }
+  
+      at TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/iptal-ters-kayit-255.test.mjs:81:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { '191': 0, '320': -2400, '360': -600, '391': 1000, '770': 2000 },
+    expected: { '120': 6000, '191': 0, '320': -2400, '360': -600, '391': 0, '600': -5000, '770': 2000 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/iptal-ters-kayit-255.test.mjs:99:3
+✖ 6: mahsup edilmiş alış sonraki ay iptal — azalış iptal ayının kendi satırı, iki kez düşülmez (608.519812ms)
+  AssertionError [ERR_ASSERTION]: 28.02 (silme: 770 0)
+  + actual - expected
+  
+    [
+  +   0,
+  +   0,
+  -   2000,
+  -   -2400,
+      400
+    ]
+  
+      at TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/iptal-ters-kayit-255.test.mjs:106:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 0, 0, 400 ],
+    expected: [ 2000, -2400, 400 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/iptal-ters-kayit-255.test.mjs:117:3
+✖ 7: KDV İndirim Dönemi ileri alış iptal ayından önce iptal — üç ayda da 0 (526.310687ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'Nisan 2026 · Alış · 400',
+  -   'Nisan 2026 · İptal Edilen Alış Faturası · -400'
+  - ]
+  
+      at TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/iptal-ters-kayit-255.test.mjs:127:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'Nisan 2026 · Alış · 400', 'Nisan 2026 · İptal Edilen Alış Faturası · -400' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/iptal-ters-kayit-255.test.mjs:152:3
+✖ 8 (devirsiz bölümü): 28.12 faturası 03.01'de iptal — ters kayıt 31.12, mahsup 200 (636.494442ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      '05.12.2026 Satış faturası',
+  -   '28.12.2026 Satış faturası',
+  -   '31.12.2026 Fatura İptali'
+    ]
+  
+      at TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/iptal-ters-kayit-255.test.mjs:158:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '05.12.2026 Satış faturası' ],
+    expected: [ '05.12.2026 Satış faturası', '28.12.2026 Satış faturası', '31.12.2026 Fatura İptali' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/iptal-ters-kayit-255.test.mjs:164:3
+✖ 9, 10: Aralık mahsubu yapılmış — 409, hiçbir kayıt değişmez; kilitliyken önce kilit cümlesi; mahsup geri alınınca iptal olur (583.722829ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   200,
+  +   undefined
+  -   409,
+  -   'invoice-cancel-year-closed'
+    ]
+  
+      at TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/iptal-ters-kayit-255.test.mjs:174:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 200, undefined ],
+    expected: [ 409, 'invoice-cancel-year-closed' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/iptal-ters-kayit-255.test.mjs:193:3
+✖ 9b: iptal 31.12'nin KENDİSİNDE, Aralık mahsubu yapılmış — yine 409; fiş güncel kalır (494.21051ms)
+  AssertionError [ERR_ASSERTION]: yalnız 'çekildiyse' denetleyen: iptal eder
+  + actual - expected
+  
+  + undefined
+  - 'invoice-cancel-year-closed'
+  
+      at TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/iptal-ters-kayit-255.test.mjs:200:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invoice-cancel-year-closed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/iptal-ters-kayit-255.test.mjs:207:3
+✖ 11: 20.11 faturası 03.01'de iptal — Kasım mahsubu engel değil; ters kayıt 31.12, Kasım fişi güncel, Aralık H −200 (540.802005ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '' !== '2026-12-31'
+  
+      at TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/iptal-ters-kayit-255.test.mjs:215:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: '2026-12-31',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/iptal-ters-kayit-255.test.mjs:222:3
+✖ iade belgesinin, makbuzun yıl cümlesinde 'iade faturası kesin' yazmaz (548.429703ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'invoice-cancel-year-closed'
+  
+      at TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/iptal-ters-kayit-255.test.mjs:229:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'invoice-cancel-year-closed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/iptal-ters-kayit-255.test.mjs:249:3
+✖ 15: şüpheli alacaklı cari — ters kayıt tahsilat sayılmaz (593.752941ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   0,
+      6000,
+  -   6000
+    ]
+  
+      at TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/iptal-ters-kayit-255.test.mjs:259:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 0, 6000 ],
+    expected: [ 6000, 6000 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/iptal-ters-kayit-255.test.mjs:264:3
+✖ 16: satıştan iadenin iptali — 191'in borcu 191'in alacağıyla kapanır (591.910543ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   12000,
+  +   0,
+  +   0
+  -   6000,
+  -   5000,
+  -   1000
+    ]
+  
+      at TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/iptal-ters-kayit-255.test.mjs:273:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 12000, 0, 0 ],
+    expected: [ 6000, 5000, 1000 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/iptal-ters-kayit-255.test.mjs:283:3
+✖ 19: tevkifatlı alış — Stopaj ve Tevkifat Özeti defterle aynı (547.990593ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   '12.02.2026 · A000001 · Bizim kestiğimiz (360) · 900,00 TL'
+  - ]
+  
+      at TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/iptal-ters-kayit-255.test.mjs:291:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ '12.02.2026 · A000001 · Bizim kestiğimiz (360) · 900,00 TL' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/iptal-ters-kayit-255.test.mjs:297:3
+✖ tevkifatlı satış, ihracatlı (601) satış, makbuz ve dövizli fatura: ters madde = asıl maddenin tersi (698.573422ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 4
+  
+      at TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/iptal-ters-kayit-255.test.mjs:309:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 4,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/iptal-ters-kayit-255.test.mjs:316:3
+✖ 20: KDV'li banka masrafı Ters Kaydet — ters kayıt masrafın gününde (666.022301ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   '10.02.2026 Alış faturası',
+  -   '10.02.2026 Fatura İptali'
+  - ]
+  
+      at TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/iptal-ters-kayit-255.test.mjs:328:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ '10.02.2026 Alış faturası', '10.02.2026 Fatura İptali' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/iptal-ters-kayit-255.test.mjs:352:3
+✖ 22: mahsup edilmiş ayın faturası Sil → ret; İptal Et; yine Sil → ayrı ret; 28.02 mizanı aynen (667.985814ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   200,
+  +   undefined,
+  +   undefined
+  -   409,
+  -   'invoice-locked',
+  -   "Bu belge Şubat 2026 KDV'sine girdi ve o ayın KDV mahsubu yapıldı; silinmez. İptal Et'i kullanın: belge “İptal Edildi” olarak kalır, ters kayıt iptal gününe yazılır."
+    ]
+  
+      at TestContext.<anonymous> (file:///root/destek-ortam/fatura-1/eski/test/iptal-ters-kayit-255.test.mjs:363:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 200, undefined, undefined ],
+    expected: [ 409, 'invoice-locked', "Bu belge Şubat 2026 KDV'sine girdi ve o ayın KDV mahsubu yapıldı; silinmez. İptal Et'i kullanın: belge “İptal Edildi” olarak kalır, ters kayıt iptal gününe yazılır." ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

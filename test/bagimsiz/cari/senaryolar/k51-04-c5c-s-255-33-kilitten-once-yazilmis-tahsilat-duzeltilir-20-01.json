@@ -1,0 +1,259 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k51-04-c5c-s-255-33-kilitten-once-yazilmis-tahsilat-duzeltilir-20-01",
+ "bugun": "2027-01-20",
+ "aciklama": "2.5.5 bakım 51 (KARARLAR §63 Y51-4; girdi (b2)): 800 kilitten ÖNCE A'ya bağlı yazılmış (A açığı 600, fazla 200), sonra dönem kilitlenir. VA: tutar 900'e (sonra 800,01'e) çıkarılmak istenir → fazla büyür, ALINMAZ (bakiye 300, şüpheli 300). VB: 700'e iner → alınır: bakiye 1.100 − 700 = 400, şüpheli 1.100 − 700 = 400, B 500 − 100 = 400. VC: yalnız günü 07.01 olur → alınır, sayılar aynı. Kasa 800 + 700 + 800 = 2.300. YENİ DİL KULLANIMI: `hareket_duzenle` bir tahsilatı düzeltir (tutar / tarih). Gecikmiş S138 = C ile yazılmaz (elle 0). Beklenenler ELLE. DERS 59: her düzeltmeyi reddeden yol VA'yı geçer, VB'de 300 bırakır; düzeltmeyi yeni kayıt sayan yol VB ve VC'yi reddeder.",
+ "dayanak": "KARARLAR §63 Y51-3 / Y51-4; §61 Y49-2",
+ "adimlar": [
+  {
+   "id": "c-VA",
+   "islem": "cari_ac",
+   "ad": "VA",
+   "isim": "Kb51 VA",
+   "tarih": "2026-09-20"
+  },
+  {
+   "id": "c-VB",
+   "islem": "cari_ac",
+   "ad": "VB",
+   "isim": "Kb51 VB",
+   "tarih": "2026-09-20"
+  },
+  {
+   "id": "c-VC",
+   "islem": "cari_ac",
+   "ad": "VC",
+   "isim": "Kb51 VC",
+   "tarih": "2026-09-20"
+  },
+  {
+   "id": "a-VA",
+   "islem": "fatura",
+   "ad": "AVA",
+   "cari": "VA",
+   "tutar": "1000",
+   "tarih": "2026-10-01",
+   "adet": 5
+  },
+  {
+   "id": "a-VB",
+   "islem": "fatura",
+   "ad": "AVB",
+   "cari": "VB",
+   "tutar": "1000",
+   "tarih": "2026-10-01",
+   "adet": 5
+  },
+  {
+   "id": "a-VC",
+   "islem": "fatura",
+   "ad": "AVC",
+   "cari": "VC",
+   "tutar": "1000",
+   "tarih": "2026-10-01",
+   "adet": 5
+  },
+  {
+   "id": "b-VA",
+   "islem": "fatura",
+   "ad": "BVA",
+   "cari": "VA",
+   "tutar": "500",
+   "tarih": "2026-10-02",
+   "adet": 5
+  },
+  {
+   "id": "b-VB",
+   "islem": "fatura",
+   "ad": "BVB",
+   "cari": "VB",
+   "tutar": "500",
+   "tarih": "2026-10-02",
+   "adet": 5
+  },
+  {
+   "id": "b-VC",
+   "islem": "fatura",
+   "ad": "BVC",
+   "cari": "VC",
+   "tutar": "500",
+   "tarih": "2026-10-02",
+   "adet": 5
+  },
+  {
+   "id": "i-VA",
+   "islem": "iade",
+   "ad": "IVA",
+   "fatura": "AVA",
+   "adet": 2,
+   "tarih": "2026-10-05"
+  },
+  {
+   "id": "i-VB",
+   "islem": "iade",
+   "ad": "IVB",
+   "fatura": "AVB",
+   "adet": 2,
+   "tarih": "2026-10-05"
+  },
+  {
+   "id": "i-VC",
+   "islem": "iade",
+   "ad": "IVC",
+   "fatura": "AVC",
+   "adet": 2,
+   "tarih": "2026-10-05"
+  },
+  {
+   "id": "s-VA",
+   "islem": "supheli_al",
+   "ad": "SVA",
+   "cari": "VA",
+   "tutar": "1100",
+   "tarih": "2026-10-06"
+  },
+  {
+   "id": "s-VB",
+   "islem": "supheli_al",
+   "ad": "SVB",
+   "cari": "VB",
+   "tutar": "1100",
+   "tarih": "2026-10-06"
+  },
+  {
+   "id": "s-VC",
+   "islem": "supheli_al",
+   "ad": "SVC",
+   "cari": "VC",
+   "tutar": "1100",
+   "tarih": "2026-10-06"
+  },
+  {
+   "id": "t-VA",
+   "islem": "tahsilat",
+   "cari": "VA",
+   "tutar": "800",
+   "tarih": "2027-01-05",
+   "fatura": "AVA"
+  },
+  {
+   "id": "t-VB",
+   "islem": "tahsilat",
+   "cari": "VB",
+   "tutar": "800",
+   "tarih": "2027-01-05",
+   "fatura": "AVB"
+  },
+  {
+   "id": "t-VC",
+   "islem": "tahsilat",
+   "cari": "VC",
+   "tutar": "800",
+   "tarih": "2027-01-05",
+   "fatura": "AVC"
+  },
+  {
+   "id": "kilit",
+   "islem": "donem_kilitle",
+   "tarih": "2026-12-31"
+  },
+  {
+   "id": "h1-VA",
+   "islem": "hareket_duzenle",
+   "hareket": "t-VA",
+   "tutar": "900"
+  },
+  {
+   "id": "h2-VA",
+   "islem": "hareket_duzenle",
+   "hareket": "t-VA",
+   "tutar": "800,01"
+  },
+  {
+   "id": "h-VB",
+   "islem": "hareket_duzenle",
+   "hareket": "t-VB",
+   "tutar": "700"
+  },
+  {
+   "id": "h-VC",
+   "islem": "hareket_duzenle",
+   "hareket": "t-VC",
+   "tarih": "2027-01-07"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  },
+  {
+   "id": "d1-VA",
+   "islem": "degersiz",
+   "supheli": "SVA",
+   "tutar": "300,01"
+  },
+  {
+   "id": "d2-VA",
+   "islem": "degersiz",
+   "supheli": "SVA",
+   "tutar": "300"
+  },
+  {
+   "id": "d1-VB",
+   "islem": "degersiz",
+   "supheli": "SVB",
+   "tutar": "400,01"
+  },
+  {
+   "id": "d2-VB",
+   "islem": "degersiz",
+   "supheli": "SVB",
+   "tutar": "400"
+  },
+  {
+   "id": "d1-VC",
+   "islem": "degersiz",
+   "supheli": "SVC",
+   "tutar": "300,01"
+  },
+  {
+   "id": "d2-VC",
+   "islem": "degersiz",
+   "supheli": "SVC",
+   "tutar": "300"
+  }
+ ],
+ "elleBeklenen": {
+  "k1:fatura:AVA:acik": 0,
+  "k1:fatura:BVA:acik": 30000,
+  "k1:cari:VA:bakiye": 30000,
+  "k1:fatura:AVB:acik": 0,
+  "k1:fatura:BVB:acik": 40000,
+  "k1:cari:VB:bakiye": 40000,
+  "k1:fatura:AVC:acik": 0,
+  "k1:fatura:BVC:acik": 30000,
+  "k1:cari:VC:bakiye": 30000,
+  "adim:h1-VA:durum": "ret",
+  "adim:h2-VA:durum": "ret",
+  "adim:h-VB:durum": "ok",
+  "adim:h-VC:durum": "ok",
+  "adim:d1-VA:durum": "ret",
+  "adim:d2-VA:durum": "ok",
+  "adim:d1-VB:durum": "ret",
+  "adim:d2-VB:durum": "ok",
+  "adim:d1-VC:durum": "ret",
+  "adim:d2-VC:durum": "ok",
+  "k1:kasa": 230000
+ },
+ "elleYok": [
+  "k1:cari:VA:gecikmis",
+  "k1:cari:VB:gecikmis",
+  "k1:cari:VC:gecikmis"
+ ],
+ "elleBelirsiz": [
+  [
+   "cari VA",
+   "S138"
+  ]
+ ]
+}

@@ -58,7 +58,18 @@
    "kt2/TK3/kapali": true,
    "kt2/TK3/taksitler": [],
    "kt3/TK2/kapali": true,
-   "kt3/TK2/taksitler": [],
+   "kt3/TK2/taksitler": [
+    {
+     "kalan": 30000,
+     "tutar": 30000,
+     "vade": "2026-07-01"
+    },
+    {
+     "kalan": 30000,
+     "tutar": 30000,
+     "vade": "2026-11-01"
+    }
+   ],
    "mod/taksit_odenen|TK1": 60000,
    "mod/taksit_odenen|TK2": 30000,
    "mod/taksit_odenen|TK3": 20000
@@ -212,6 +223,7 @@
   },
   {
    "kaynak": "F3",
+   "tarih": "2026-11-02",
    "tur": "iptal"
   },
   {

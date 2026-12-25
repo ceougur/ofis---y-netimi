@@ -92,7 +92,7 @@ RAPOR: §3 rapor biçimi.
 ```
 
 ## 10. Günlük iş listesi (son incelemenin zorunlu kapsamı; §2 2a)
-Her satır ekrandan, gerçek tıklamayla yürünür; sayı elle hesapla karşılaştırılır, resme bakılır. "Düzenle" yazan her yerde kayıt dolu açılır ve dokunmadan da kaydedilir (2b).
+Para girilen her satırda üç tutar denenir: EKSİK, TAM ve FAZLA (fazlası öbür borca, borç yoksa avansa gider; kullanıcı 24.12.2026). Her satır ekrandan, gerçek tıklamayla yürünür; sayı elle hesapla karşılaştırılır, resme bakılır. "Düzenle" yazan her yerde kayıt dolu açılır ve dokunmadan da kaydedilir (2b).
 1. Kayıt: yeni kayıt, kartı düzenle, belge ekle, görev ver, ödeme sözü, Kayda Git, Excel'den yükleme.
 2. Cari: yeni cari, kartı düzenle, Borç Yaz / Alacak Yaz, Tahsilat / Ödeme (nakit, havale, POS, kart), hareketi düzenle ve sil, ekstre.
 3. Taksit: cariden kart, taksit dağıtma, vade ve tutar düzenleme, karttan tahsilat, kapatma.

@@ -55,7 +55,7 @@
   function sT(n){return T0(n).length>0||/\b(ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık)\b/i.test(n)}
   function oT(n){return/(?:₺|tl|try|€|\$|\b(?:tutar|bedel|ücret|ödeme|avans|alacak|bakiye|borç)\b)/i.test(n)&&/\d/.test(n)}
   const hofIdHeader=n=>/\b(no|numara\w*|kod|kodu|tel|telefon\w*|gsm|cep|tc|tckn|vkn|kimlik|iban)\b/.test(String(n??"").replace(/İ/g,"i").toLowerCase().replace(/[çğıöşüâîû]/g,c=>({ç:"c",ğ:"g",ı:"i",ö:"o",ş:"s",ü:"u",â:"a",î:"i",û:"u"})[c]).replace(/[^a-z0-9]+/g," ").trim());
-  function cT(n,r){const i=od(n);return/(tarih|date|gün|ay|yıl|vade|son ödeme)/.test(i)||r.filter(sT).length>=Math.max(1,Math.ceil(r.length*.55))?"date":hofIdHeader(n)?"text":/(tutar|ödeme|avans|alacak|borç|bakiye|bedel|ücret|fiyat|maaş|maliyet|tl|₺)/.test(i)||r.filter(oT).length>=Math.max(1,Math.ceil(r.length*.45))?"money":r.length>0&&r.every(s=>/^[-+]?\d+(?:[.,]\d+)?$/.test(s.replace(/\s/g,"")))?"number":"text"}
+  function cT(n,r){const i=od(n);return/(tarih|date|gün|ay|yıl|vade|son ödeme)/.test(i)||r.filter(sT).length>=Math.max(1,Math.ceil(r.length*.55))?"date":hofIdHeader(n)?"text":/(tutar|ödeme|avans|alacak|borç|bakiye|bedel|ücret|fiyat|maaş|maliyet|depozito|tl|₺)/.test(i)||r.filter(oT).length>=Math.max(1,Math.ceil(r.length*.45))?"money":r.length>0&&r.every(s=>/^[-+]?\d+(?:[.,]\d+)?$/.test(s.replace(/\s/g,"")))?"number":"text"}
   function hf(n,r){return n?r==="money"||r==="date"?n:n.replace(/\s+/g," ").trim():"—"}
   function hfCell(n,r){if(r!=="money"||!n)return hf(n,r);const t=String(n).replace(/\u00a0/g," ").replace(/₺|\bTL\b/gi,"").trim();if(/^-?\d{11,}$/.test(t))return hf(n,r);let v=null;if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)||/^-?\d+(,\d+)?$/.test(t))v=Number(t.replace(/\./g,"").replace(",","."));else if(/^-?\d+\.\d{1,2}$/.test(t))v=Number(t);return v===null||!Number.isFinite(v)?hf(n,r):new Intl.NumberFormat("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2}).format(v)}
   /* MI2-DEGER-BITIS */
@@ -66,7 +66,8 @@
   const numaraYazisi = no => (/^905\d{9}$/.test(no) ? `0${no.slice(2, 5)} ${no.slice(5, 8)} ${no.slice(8, 10)} ${no.slice(10)}` : /^5\d{9}$/.test(no) ? `+${no.slice(0, 2)} ${no.slice(2)}` : `+${no}`);
   // "Kime?" kutusuna yazılan: { no } ya da { hata }.
   function numaraOku(yazi) {
-    const metin = String(yazi ?? "").trim();
+    // "+49 (0) 1512…": ülke kodundan hemen sonraki "(0)" numaraya girmez (2.5.5; sunucudaki TRUNK_ZERO ile aynı kural); İtalya'da (39) girer.
+    const metin = String(yazi ?? "").trim().replace(/^([^\d+]*(?:\+|00)[\s(]*(?!39(?!\d))[1-9]\d{0,2}\s*\)?\s*)\(0\)/, "$1");
     const eksik = { hata: "Numara eksik ya da fazla haneli." };
     if (!metin) return { hata: "Kime? kutusuna cep telefonu yazın." };
     const ulke = /^(?:\+|00)[\s(]*([1-9]\d*)/.exec(metin);

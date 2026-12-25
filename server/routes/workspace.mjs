@@ -235,6 +235,7 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
     }
     return { key, columns: [...filled.keys()], filled };
   }
+  // 2.5.5 E2: sütun ekleme / gizleme / geri alma tabloyu değiştirir → "records" (açık ekranlar tabloyu yeniler; "source" yalnız sekme ve kaynak bilgisidir).
   router.post("/api/workspace/columns/add", async ({ req, res }) => {
     const user = auth.requirePermission(req, "sources.manage");
     const body = await readJson(req);
@@ -242,7 +243,7 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
     const { columns } = await tabColumnsOf(tab);
     const aliases = Object.values(profile?.profile?.().columns || {});
     const result = dataset.addColumn(user, { tab, after: text(body.after).slice(0, 200), name: body.name, existing: columns, reserved: aliases });
-    changed(user, "source", { column: result.name });
+    changed(user, "records", { column: result.name });
     ok(res, result);
   });
   router.post("/api/workspace/columns/hide", async ({ req, res }) => {
@@ -252,14 +253,14 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
     const column = text(body.column).slice(0, 200);
     const { columns, filled } = await tabColumnsOf(tab);
     const result = dataset.hideColumn(user, { tab, column, existing: columns, filled: filled.get(column) || 0 });
-    changed(user, "source", { column });
+    changed(user, "records", { column });
     ok(res, { ...result, filled: filled.get(column) || 0 });
   });
   router.post("/api/workspace/columns/unhide", async ({ req, res }) => {
     const user = auth.requirePermission(req, "sources.manage");
     const body = await readJson(req);
     const result = dataset.unhideColumn(user, { tab: text(body.tab).slice(0, 300), column: text(body.column).slice(0, 200) });
-    changed(user, "source", { column: result.column });
+    changed(user, "records", { column: result.column });
     ok(res, result);
   });
 
@@ -368,7 +369,8 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
     const user = auth.requireUser(req);
     const key = caseKeyOf(params.key);
     const list = (sql, type) => store.all(sql, key).map(row => ({ ...row, type }));
-    const planEntries = plans()?.entriesForCase ? plans().entriesForCase(key, dataset.currentKey()) : [];
+    // Taksit Kartlarını Görme yetkisi olmayana kartın hareketleri gösterilmez (aşağıdaki cari hareketleriyle aynı kural).
+    const planEntries = canUser(user, "plans.view") && plans()?.entriesForCase ? plans().entriesForCase(key, dataset.currentKey()) : [];
     // 2.4.3 (keşif A2): kayıt bir cariye bağlıysa kayıt kartından girilen tahsilat cari defterine yazılır (hof-workspace.js actions.payment);
     // o carinin tahsilat ve ödemeleri de kişinin geçmişinde görünür ve Toplam Tahsilat'a girer (önceden geçmişte yalnız not görünüyordu).
     // Bağ /cases/:key/account ile aynı kuralla (açık veri oturumu) bulunur; Cari Görüntüleme yetkisi olmayana gösterilmez.
@@ -660,12 +662,17 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
   });
 
   // ---- Görevler ve mesajlar ----
+  const TASK_LIST_LIMIT = 500;
   router.get("/api/workspace/tasks", async ({ req, res, url }) => {
     const user = auth.requireUser(req);
     const status = text(url.searchParams.get("status")) || "open";
     const mine = url.searchParams.get("mine") === "1";
-    const rows = store.all(`SELECT t.id, t.title, t.case_key AS caseKey, COALESCE(a.display_name, t.assignee) AS assignee, t.assignee_id AS assigneeId, t.due_date AS dueDate, t.priority, t.status, t.created_by AS actorId, COALESCE(u.display_name, '') AS actorName, t.created_at AS createdAt, t.completed_at AS completedAt, COALESCE(c.display_name, t.completed_by) AS completedByName FROM tasks t LEFT JOIN users u ON u.id = t.created_by LEFT JOIN users c ON c.id = t.completed_by LEFT JOIN users a ON a.id = t.assignee_id WHERE (? = 'all' OR t.status = ?) ORDER BY CASE t.priority WHEN 'urgent' THEN 0 WHEN 'high' THEN 1 ELSE 2 END, CASE WHEN t.due_date = '' THEN 1 ELSE 0 END, t.due_date, t.created_at DESC LIMIT 500`, status, status);
-    ok(res, mine ? rows.filter(row => assignedTo(user, row)) : visibleTasks(user, rows));
+    const given = !mine && url.searchParams.get("given") === "1";
+    // 2.5.5 E1: kişiye göre süzülen listede sınır SÜZGEÇTEN SONRA uygulanır (ofisin 500 acil görevi kişinin kendi görevlerini gizliyordu).
+    const personal = mine || given || !canUser(user, "tasks.viewAll");
+    const rows = store.all(`SELECT t.id, t.title, t.case_key AS caseKey, COALESCE(a.display_name, t.assignee) AS assignee, t.assignee_id AS assigneeId, t.due_date AS dueDate, t.priority, t.status, t.created_by AS actorId, COALESCE(u.display_name, '') AS actorName, t.created_at AS createdAt, t.completed_at AS completedAt, COALESCE(c.display_name, t.completed_by) AS completedByName FROM tasks t LEFT JOIN users u ON u.id = t.created_by LEFT JOIN users c ON c.id = t.completed_by LEFT JOIN users a ON a.id = t.assignee_id WHERE (? = 'all' OR t.status = ?) ORDER BY CASE t.priority WHEN 'urgent' THEN 0 WHEN 'high' THEN 1 ELSE 2 END, CASE WHEN t.due_date = '' THEN 1 ELSE 0 END, t.due_date, t.created_at DESC LIMIT ?`, status, status, personal ? -1 : TASK_LIST_LIMIT);
+    const shown = mine ? rows.filter(row => assignedTo(user, row)) : given ? rows.filter(row => row.actorId === user.id) : visibleTasks(user, rows);
+    ok(res, shown.slice(0, TASK_LIST_LIMIT));
   });
 
   router.post("/api/workspace/tasks", async ({ req, res }) => {
@@ -869,7 +876,14 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
     const body = await readJson(req);
     const key = liveCaseKey(caseKeyOf(params.key));
     const note = limited(body.note ?? "", 10_000, "Not");
-    const old = store.get("SELECT note, version FROM case_notes WHERE case_key = ?", key);
+    const old = store.get("SELECT note, version, updated_by AS updatedBy, updated_at AS updatedAt FROM case_notes WHERE case_key = ?", key);
+    // 2.5.5 (son inceleme Y-1): base, yazanın kutusunda açılışta duran nottur. Kayıtlı not o değilse bu arada başka biri yazmıştır: üzerine yazılmaz, kayıtlı not döner (istemci ikisini birlikte
+    // kaydetmeyi önerir). Boş not kaybedilecek bir şey değildir; kutuda tablonun kendi metni duruyor olabilir. base göndermeyen eski istemci önceki gibi yazar.
+    const plain = value => text(value).replace(/\r\n/g, "\n");
+    if (typeof body.base === "string" && old?.note && plain(old.note) !== plain(body.base) && plain(old.note) !== plain(note)) {
+      const writer = store.get("SELECT display_name AS name FROM users WHERE id = ?", old.updatedBy || "")?.name || "";
+      throw new HttpError(409, "Bu kaydın notu bu arada değişti; üzerine yazılmadı.", { code: "case-note-stale", note: old.note, by: writer, at: old.updatedAt });
+    }
     const version = (old?.version || 0) + 1;
     store.run("INSERT INTO case_notes (case_key, note, version, updated_by, updated_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(case_key) DO UPDATE SET note = excluded.note, version = excluded.version, updated_by = excluded.updated_by, updated_at = excluded.updated_at", key, note, version, user.id, now());
     audit(user, "case.status_note.updated", key, { caseKey: key, previous: old?.note ?? null, length: note.length });

@@ -7,10 +7,12 @@
 //     özeti silinir, tüneli ve DNS kaydı Cloudflare API'den silinir (bulut/kapi/tunel.mjs ofisTuneliniSil). Silme olmazsa (Cloudflare yanıt vermedi)
 //     `bekleyen`de kalır; makinenin sonraki kaydında / tünel başvurusunda yeniden denenir.
 //   * Son kaydolan kazanır: makineyi geçerli imzalı kaydı olan her ofis devralır (yeni ofis kimliği de, yerini bırakmış / devre dışı ofis de — yeniden
-//     kurulumdan sonra eski veri geri yüklenince asıl kurulum döner); her devralma günlük ofis değişimi sınırına sayılır (kontrol bulut/kapi/kapi.mjs kayit).
+//     kurulumdan sonra eski veri geri yüklenince asıl kurulum döner); devralma günlük ofis değişimi sınırına sayılır (kontrol bulut/kapi/kapi.mjs kayit).
+//   * YERLEŞİK OFİS (`ev`; ilk kaydolan, ya da başka ofis makineyi kesintisiz evGun gün tutarsa o): geri dönüşü günlük sınıra sayılmaz ve makinenin saatlik
+//     sayaçlarını yeniden başlatır; döndükten sonraki evKorumaMs süresince başka ofis kabul edilmez (429 kapi-hiz). Süreler kapıcının saatiyle ölçülür.
 //   * Tünel ucu yalnız makinenin GÜNCEL ofisine tünel verir.
 //   * Hız sınırları (adlı sabit KAPI_HIZ; kapi-protokol KAPI_KURALLARI'ndan ayrı): makine başına saatte kayıt ve tünel başvurusu, günde ofis değişimi;
-//     kapıcı genelinde günde YENİ ofis. Aşılınca 429 kapi-hiz. Deneme belirteci (kind "trial") AYNI kurallarla.
+//     kapıcı genelinde günde YENİ ofis tüneli (ücretli ve deneme ayrı pay). Aşılınca 429 kapi-hiz. Öbür kurallar deneme belirteciyle (kind "trial") de aynı.
 // Eşzamanlı iki kayıt (aynı makine, iki ofis): makine nesnesi koşullu yazılır (biri kazanır; yalnız İLK yazım koşulsuz). Eşleme YETKİLİDİR: canlı kapı,
 // özet okuma/yükleme ve tünel her istekte makinenin eşlemesine bakar (guncelMi) → aynı anda yalnız bir ofis geçer. Ayrıca her kayıt kendi ofis kaydını
 // yazdıktan SONRA eşlemeyi yeniden okur, kendisi güncel değilse kendini kapatır (410); kapatılan her ofis temizlik için `bekleyen`e girer.
@@ -26,7 +28,14 @@ export const KAPI_HIZ = Object.freeze({
   // Makine başına günde ofis değişimi (ilk kayıt dahil: yeniden kurulum yeni ofis kimliği üretir). Her değişim eski tüneli ve DNS kaydını siler.
   ofisDegisimGunluk: 10,
   // Kapıcı genelinde günde YENİ ofis tüneli + DNS kaydı (2.4.8 K1 (c): kayıttan tünel açılışına taşındı; ücretsiz Cloudflare alanında 200 DNS kaydı sınırı).
+  // Ücretli lisans ve deneme ayrı sayılır; bir makine ömründe bir kez sayılır (makine nesnesi tunelIlk), tünelli ofisi başka makineye taşındıysa yeniden (tunelOfis).
   yeniOfisGunluk: 50,
+  yeniDenemeGunluk: 30,
+  // DNS kotasının ücretli ofislere ayrılan son bölümü (yeni deneme tüneli bu bölüme giremez; bulut/kapi/tunel.mjs denemeDnsDenetle).
+  denemeDnsPayi: 50,
+  // Yerleşik ofis: başka ofis kesintisiz bu kadar gün tutarsa yerleşik o olur (ofis haftalarca kapalı kalabilir); dönüşten sonraki koruma süresi.
+  evGun: 60,
+  evKorumaMs: 24 * 3_600_000,
   // Makine nesnesinde en çok kaç devre dışı ofis temizlik bekler; tek çağrıda en çok kaç tanesi işlenir.
   bekleyenAzami: 20,
   bekleyenTur: 3,
@@ -78,45 +87,73 @@ export function silinenBirlestir(yeniler, eskiler = [], guncel = []) {
   return [...new Set([...yeniler, ...(Array.isArray(eskiler) ? eskiler : [])])].filter(id => !etkin.has(id)).slice(0, KAPI_HIZ.silinenAzami);
 }
 
+const YENI_OFIS_TURU = Object.freeze({ ucretli: ["n", "yeniOfisGunluk"], deneme: ["deneme", "yeniDenemeGunluk"] });
 /**
  * Kapıcı genelinde günlük YENİ ofis tüneli sayacı (2.4.8 K1 (c): tünel ucu yeni tünel + DNS kaydı açarken; kayıt sayılmaz). denetle: tavandaysa hiçbir şeyi
  * değiştirmeden 429 (tünel açılmadan ÖNCE); say: açılan tüneli sayar (açıldıktan SONRA; reddedilen başvuru tavanı tüketmez). Eşzamanlı başvurular tavanı birkaç
- * adet aşabilir (sayaç koşullu yazılır, denetim ayrı okumadır).
+ * adet aşabilir (sayaç koşullu yazılır, denetim ayrı okumadır). tur "ucretli" → `n`, "deneme" → `deneme` alanı; her birinin tavanı ayrı.
  */
-export async function yeniOfisDenetle(env, simdi) {
-  const n = Number((await oku(env, yeniOfisAnahtari(trGunu(simdi))))?.veri?.n || 0);
-  if (n >= KAPI_HIZ.yeniOfisGunluk) at("kapi-hiz", { sinir: "yeni-ofis-gunluk" });
+export async function yeniOfisDenetle(env, simdi, tur) {
+  const [alan, tavan] = YENI_OFIS_TURU[tur];
+  const n = Number((await oku(env, yeniOfisAnahtari(trGunu(simdi))))?.veri?.[alan] || 0);
+  if (n >= KAPI_HIZ[tavan]) at("kapi-hiz", { sinir: "yeni-ofis-gunluk" });
 }
-export async function yeniOfisSay(env, simdi) {
+export async function yeniOfisSay(env, simdi, tur) {
+  const [alan] = YENI_OFIS_TURU[tur];
   const anahtar = yeniOfisAnahtari(trGunu(simdi));
   for (let deneme = 0; deneme < 4; deneme += 1) {
     const mevcut = await oku(env, anahtar);
-    if (await yaz(env, anahtar, { n: Number(mevcut?.veri?.n || 0) + 1 }, mevcut)) return;
+    if (await yaz(env, anahtar, { n: 0, deneme: 0, ...mevcut?.veri, [alan]: Number(mevcut?.veri?.[alan] || 0) + 1 }, mevcut)) return;
   }
+}
+/** Makinede açılan tünelin izi: ilk tünelin anı (tunelIlk, bir kez) ve son tüneli alan ofis (tunelOfis). */
+export const tunelIziYaz = (env, makine, ofis, simdi) =>
+  makineGuncelle(env, makine, veri =>
+    veri && (!veri.tunelIlk || veri.tunelOfis !== ofis) ? { yaz: true, veri: { ...veri, tunelIlk: veri.tunelIlk || simdi, tunelOfis: ofis } } : { yaz: false });
+/**
+ * Makinede açılacak yeni tünel günlük tavana sayılır mı: makinenin ilk tüneliyse evet. Sonrakiler sayılmaz, çünkü önceki ofisin tüneli ve DNS kaydı silinir;
+ * ama o ofis tüneliyle birlikte başka makineye taşındıysa silinmez, toplam artar → yine sayılır.
+ */
+export async function yeniTunelSayilir(env, veri) {
+  if (!veri?.tunelIlk) return true;
+  const meta = veri.tunelOfis ? (await oku(env, metaAnahtari(veri.tunelOfis)))?.veri : null;
+  return Boolean(meta && meta.makine !== veri.makine);
 }
 
 /**
  * Kayıt: makinenin güncel ofisini `ofis` yapar ve sayaçları işler (ofis kaydı yazılmadan ÖNCE çağrılır). Dönüş { onceki } (değişimde önceki ofis).
- * Saatlik kayıt ve günlük ofis değişimi sınırı burada; aşan kayıt eşlemeyi değiştirmez.
+ * Saatlik kayıt ve günlük ofis değişimi sınırı ile yerleşik ofis (ev) kuralı burada; reddedilen kayıt eşlemeyi değiştirmez.
  */
 export function makineKaydi(env, { makine, ofis, simdi }) {
   const saat = Math.floor(simdi / SAAT);
   const gun = trGunu(simdi);
   return makineGuncelle(env, makine, veri => {
     const m = veri || { v: 1, makine, ofis: null, bekleyen: [] };
-    const kayitN = m.kayit?.saat === saat ? Number(m.kayit.n || 0) : 0;
-    if (kayitN >= KAPI_HIZ.kayitSaatlik) at("kapi-hiz", { sinir: "kayit-saatlik" });
     const degisim = m.ofis !== ofis;
-    const degisimN = m.degisim?.gun === gun ? Number(m.degisim.n || 0) : 0;
-    if (degisim && degisimN >= KAPI_HIZ.ofisDegisimGunluk) at("kapi-hiz", { sinir: "ofis-degisim-gunluk" });
-    m.kayit = { saat, n: kayitN + 1 };
+    let ev = m.ev || m.ofis || ofis;
+    if (degisim && m.ofis && m.ofis !== ev && simdi - (m.sonDegisim ?? simdi) >= KAPI_HIZ.evGun * 24 * SAAT) ev = m.ofis;
+    // Yerleşik ofisin geri dönüşü: günlük sınıra sayılmaz, araya giren ofisin doldurduğu saatlik sayaçlara takılmaz.
+    const donus = degisim && Boolean(m.ofis) && ofis === ev;
+    const kayitN = !donus && m.kayit?.saat === saat ? Number(m.kayit.n || 0) : 0;
+    if (kayitN >= KAPI_HIZ.kayitSaatlik) at("kapi-hiz", { sinir: "kayit-saatlik" });
     let onceki = null;
     if (degisim) {
+      if (donus) {
+        m.evDonus = simdi;
+        delete m.tunel;
+      } else {
+        const gecen = simdi - (m.evDonus ?? -Infinity);
+        if (ofis !== ev && gecen >= 0 && gecen < KAPI_HIZ.evKorumaMs) at("kapi-hiz", { sinir: "ev-koruma" });
+        const degisimN = m.degisim?.gun === gun ? Number(m.degisim.n || 0) : 0;
+        if (degisimN >= KAPI_HIZ.ofisDegisimGunluk) at("kapi-hiz", { sinir: "ofis-degisim-gunluk" });
+        m.degisim = { gun, n: degisimN + 1 };
+      }
       onceki = m.ofis || null;
-      m.degisim = { gun, n: degisimN + 1 };
       m.ofis = ofis;
       m.sonDegisim = simdi;
     }
+    m.ev = ev;
+    m.kayit = { saat, n: kayitN + 1 };
     m.bekleyen = [...(onceki ? [onceki] : []), ...(Array.isArray(m.bekleyen) ? m.bekleyen : [])].filter((x, i, a) => x !== ofis && a.indexOf(x) === i).slice(0, KAPI_HIZ.bekleyenAzami);
     return { yaz: true, veri: m, onceki };
   });

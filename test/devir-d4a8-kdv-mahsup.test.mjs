@@ -7,6 +7,7 @@
 // Veri programın API'sinden (ders 17); saat sahte (ders 13); sayılar yanıt gövdesinden (ders 3). Beklenen tutarlar ELLE (belgelerin KDV'si %20).
 // TABANDA BEKLENEN KIRMIZI: mahsupsuz Aralık'ta ön izleme DURDURUR boş (yalnız 'Önce Aralık Mahsubunu Yapın' uyarısı) — devir yapılabiliyor, devirli Ocak "Ödenecek KDV 80,00 TL".
 import assert from "node:assert/strict";
+import { kdvKaldir } from "./fixtures/kdv-azalt-255.mjs";
 import { after, describe, it } from "node:test";
 import { boot, must } from "./banka-210-ortak.mjs";
 import { NOW, applyDry, previewOf } from "./fixtures/devir-d4b1-ortak.mjs";
@@ -109,7 +110,8 @@ describe("D4a TUR 8 — İş 2: KDV mahsubu yapılmamış ay devri DURDURUR (S-D
   it("S4: Kasım mahsubundan SONRA Kasım alışı İptal Et (İndirilecek KDV'yi azaltan kayıt) → Aralık'ın İndirilecek KDV'si mahsup ekranındaki gibi 800,00 − 100,00 = 700,00", { timeout: 300_000 }, async () => {
     const side = track(await boot({ now: NOW }));
     const { a11 } = await world(side.api);
-    await must("A-11 İptal Et", side.api.post(`/api/workspace/invoices/${a11}/cancel`, { reason: "Hatalı fatura", payments: "drop", refund: "none" }));
+    // S-MMI-1 = A (2.5.5): azalış Düzenle ile (iptal belgenin ayını artık değiştirmez).
+    await must("A-11 Düzenle (KDV'siz)", kdvKaldir(side.api, a11));
     const preview = await previewOf(side.api, {});
     const items = kdvItems(preview);
     assert.equal(items.length, 1, preview.result.onDenetim.durdurur.map(row => row.kod).join(", "));

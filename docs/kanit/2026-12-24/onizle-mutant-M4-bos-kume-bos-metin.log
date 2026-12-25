@@ -1,0 +1,71 @@
+(node:28444) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ ön koşul: tarayıcıda XSLTProcessor yok, çizici yüklü
+O1 — örnek belge, beş görünüm seçimi
+  ✓ O1 hepsi açık: SaxonJS ile aynı
+  ✓ O1 logo kapalı: SaxonJS ile aynı
+  ✓ O1 banka kapalı: SaxonJS ile aynı
+  ✓ O1 alt not kapalı: SaxonJS ile aynı
+  ✓ O1 kaşe e-Faturada açık: SaxonJS ile aynı
+  ✓ ön koşul: beş seçim beş ayrı sayfa veriyor
+O2 — örnek belgenin sayıları
+  ✓ O2: satır “Ödenecek Tutar | 1.475,00 TL”
+  ✓ O2: satır “Hesaplanan KDV (%20) | 200,00 TL”
+  ✓ O2: satır “KDV Matrahı (%10) | 250,00 TL”
+  ✓ O2: ilk kalem miktar “2 Adet”, birim fiyat “500,00 TL” — 1 | Örnek Ürün (URN-001) | 2 Adet | 500,00 TL |  |  | %20 | 200,00 TL |  | 1.000,00 TL
+O3 — ondalık haneler
+  ✓ O3 küçük birim fiyat: SaxonJS ile aynı
+  ✓ O3: miktar “1.234,5 Adet”, birim fiyat “0,0745 TL”, iskonto “%12,5”
+  ✓ O3 iskonto %7 (SaxonJS’in “%7,0” yazımı dışında): SaxonJS ile aynı
+  ✓ O3: iskonto “%7”
+O4 — gerçek belgeler
+  ✓ O4 e-Arşiv (şahıs firması): SaxonJS ile aynı
+  ✓ O4 e-Arşiv: “e-Arşiv Fatura” (çizici var, SaxonJS var)
+  ✓ O4 e-Arşiv: “Elektronik” (çizici var, SaxonJS var)
+  ✓ O4 e-Arşiv: “Yerinde <kurulum> & destek” (çizici var, SaxonJS var)
+  ✓ O4 iade: SaxonJS ile aynı
+  ✓ O4 iade: “İade Edilen Fatura” (çizici var, SaxonJS var)
+  ✓ O4 iade: “TDR2026000000001” (çizici var, SaxonJS var)
+  ✓ O4 tevkifatlı: SaxonJS ile aynı
+  ✓ O4 tevkifat: “KDV Tevkifatı (%” (çizici var, SaxonJS var)
+  ✓ O4 tevkifat: “Hesaplanan KDV Tevkifatı (%” (çizici var, SaxonJS var)
+  ✓ O4 istisnalı: SaxonJS ile aynı
+  ✓ O4 istisna: “İstisna 304:” (çizici var, SaxonJS var)
+  ✓ O4 dövizli: SaxonJS ile aynı
+  ✓ O4 döviz: satır “Döviz Kuru | 41,2500”
+  ✓ O4 döviz (1.200 USD × 41,25): satır “Ödenecek Tutar (TL) | 49.500,00 TL”
+  ✓ O4 iki ödeme şekli: SaxonJS ile aynı
+  ✓ O4 ödeme: satır “Ödeme Şekli | Nakit, Havale / EFT”
+  ✓ O4 çok satırlı, üç KDV oranı: SaxonJS ile aynı
+  ✓ O4: 12 kalemin 12'si sayfada
+O4b — dövizli tutarın yuvarlanması
+  ✓ O4b 0.5 USD × 41.05: SaxonJS ile aynı
+  ✓ O4b: satır “Ödenecek Tutar (TL) | 20,53 TL”
+  ✓ O4b SaxonJS: satır “Ödenecek Tutar (TL) | 20,53 TL”
+  ✓ O4b 0.29 USD × 34.5: SaxonJS ile aynı
+  ✓ O4b: satır “Ödenecek Tutar (TL) | 10,00 TL”
+  ✓ O4b SaxonJS: satır “Ödenecek Tutar (TL) | 10,00 TL”
+O5 — alt nottaki etiket yazı kalır
+  ✓ O5: “Alt not: <script>alert(1)</script> & 'tek' "çift" {süslü}”, sayfada 0 betik öğesi
+  ✓ O5: canlı sayfaya hiçbir öğe eklenmedi
+O6 — para birimi özniteliği olmayan tutar
+  ✓ ön koşul: öznitelik belgeden çıkarıldı
+  ✗ O6: SaxonJS ile aynı — satır 180: çizici /html/body/div/table/tbody/tr/td "1.475,00 TL" ≠ SaxonJS /html/body/div/table/tbody/tr/td "1.475,00 "
+  ✗ O6: satır “Ödenecek Tutar | 1.475,00” yok; Ödenecek Tutar | 1.475,00 TL
+O7 — desteklenmeyen öğe
+  ✓ O7 xsl:sort: “Görünüm şablonunda desteklenmeyen öğe: xsl:sort”
+  ✓ O7 işlev: “Görünüm şablonunda desteklenmeyen işlev: normalize-space()”
+  ✓ O7 sayı kalıbı: “Görünüm şablonunda desteklenmeyen sayı kalıbı: #.##0,00”
+  ✓ O7 öznitelik: “Görünüm şablonunda desteklenmeyen öznitelik: xsl:value-of/@disable-output-escaping”
+  ✓ O7 öznitelikte süslü ayraç: “Görünüm şablonunda desteklenmeyen öznitelik: div/@class”
+  ✓ O7 değişken ve göreli adres: “Görünüm şablonunda desteklenmeyen ifade: $p/cbc:WebsiteURI or cbc:ID”
+  ✓ O7 bozuk XML: “Görünüm şablonu okunamadı (XML hatalı).”
+O8 — önizleme çerçevesi, iki genişlik
+  ✓ O8 390: iç genişlik×yükseklik×görünen — çizici 525×732×374, SaxonJS 525×732×374
+  ✓ O8 1360: iç genişlik×yükseklik×görünen — çizici 1344×630×1344, SaxonJS 1344×630×1344
+O9 — programın kendi sayfasında (gerçek CSP)
+  ✓ O9: programın sayfasında aynı çıktı (XSLTProcessor undefined)
+  ✓ O9: örnek belge 15 ms'de çizildi (< 1.000)
+  ✓ sayfa hatası yok
+
+✗ senaryo-onizle-255: 55 geçti, 2 kaldı

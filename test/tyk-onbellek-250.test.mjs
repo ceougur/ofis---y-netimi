@@ -241,6 +241,39 @@ describe("2.5.0 Ç5-B tur 2a — TYK önbelleği (Y-3): iz bütün girdileri kap
     });
   }
 
+  // 2.5.5 son inceleme (s10-para1): fatura ya da elle borç bir cariden öbürüne geçince İKİ carinin izi değişir. Artımlı yenileme carileri sırayla siliyor ve yazıyordu: yeni cari listede önceyse
+  // eski carinin silmesi yeni durumu götürüyordu; Fatura listesi ve Açık Faturalar, 500'ü peşin alınmış 1.000'lik faturayı "hiç ödenmemiş" gösteriyordu (kart doğruydu). Hata yalnız bir yönde
+  // çıkar: iki yön de denenir. 8'den çok carisi olan liste toplu yoldan okunur (az carili dosyada hata görünmezdi).
+  it("fatura ve elle borç başka cariye geçip geri dönünce liste ve toplu durum = kart (iki yön)", async () => {
+    const h = await harness({ fixed: false });
+    try {
+      const cari = name => h.must("cari", h.api.post("/api/workspace/accounts", { name, type: "customer", registeredOn: day(-400) }));
+      const govde = (accountId, unitPrice, cash) => ({ scenario: "service_sale", accountId, issueDate: day(-5), lines: [{ name: "Hizmet", qty: 1, unitPrice, vatRate: 0 }], payment: { rest: "open", dueDate: day(20), cash: cash ? [{ method: "cash", amount: cash }] : [] }, force: true });
+      const ilk = await cari("Ali Akın");
+      for (let i = 0; i < 9; i += 1) await h.must("dolgu", h.api.post("/api/workspace/invoices", govde((await cari(`Dolgu ${i}`)).id, "100", "")));
+      const son = await cari("Jale Jan");
+      const fatura = (await h.must("fatura", h.api.post("/api/workspace/invoices", govde(ilk.id, "1000", "500")))).id;
+      const borc = (await h.must("elle borç", h.api.post(`/api/workspace/accounts/${ilk.id}/entries`, { kind: "debt", amount: "300", date: day(-10), dueDate: day(5) }))).entryId;
+      const oku = async () => {
+        const { invoices } = await h.must("liste", h.api.get("/api/workspace/invoices?tab=all&limit=200"));
+        const kart = await h.must("kart", h.api.get(`/api/workspace/invoices/${fatura}`));
+        const [toplu] = [...h.ctx().invoices.paymentStates(invoices.map(row => ({ id: row.id, accountId: row.accountId, tryPayable: row.tryPayable })))].filter(([id]) => id === fatura);
+        return { liste: invoices.find(row => row.id === fatura).open, kart: (kart.invoice || kart).open, toplu: toplu[1].open, elle: h.ctx().invoices.allEntryStates().get(borc)?.remaining };
+      };
+      const BEKLENEN = { liste: 500, kart: 500, toplu: 500, elle: 300 };
+      assert.deepEqual(await oku(), BEKLENEN, "ön koşul");
+      for (const [ad, kimden, kime] of [["ilk → son", ilk, son], ["son → ilk", son, ilk], ["ilk → son (yeniden)", ilk, son], ["son → ilk (yeniden)", son, ilk]]) {
+        h.server.clock.advance({ minutes: 1 });
+        await h.must(`fatura ${ad}`, h.api.post(`/api/workspace/invoices/${fatura}/edit`, govde(kime.id, "1000", "500")));
+        await h.must(`elle borç ${ad}`, h.api.put(`/api/workspace/accounts/${kimden.id}/entries/${borc}`, { accountId: kime.id }));
+        assert.deepEqual(await oku(), BEKLENEN, ad);
+        h.compare(ad);
+      }
+    } finally {
+      await h.server.close();
+    }
+  });
+
   it("yedekten geri yükleme ve Silinenler'den geri alma sonrası önbellek bayat kalmaz (önbellekli = baştan kurulan)", async () => {
     const h = await harness({ fixed: false });
     try {

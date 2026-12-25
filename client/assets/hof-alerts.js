@@ -214,6 +214,7 @@
       // 2.4.6 (2.4.5 SONRAYA): ödeme kalemi (alış faturası, verilen çek, carinin alacağı) "TAHSİLAT ALINMADI" değil — başlık kalemin yönüne göre.
       const paying = item.direction === "out";
       const head = paying ? "ÖDEME YAPILMADI" : "TAHSİLAT ALINMADI";
+      const lead = item.avans ? "KARŞILIĞI GİRİLMEDİ" : head; // 2.5.5 S-PG-6: verilen avans
       const soonWord = paying ? "ÖDEME" : "TAHSİLAT";
       out.push({
         id: `${due ? "unpaid" : "soon"}|${item.id}`,
@@ -221,10 +222,10 @@
         tone: due ? (item.state === "overdue" ? "late" : "soon") : "info",
         eyebrow: due
           ? item.state === "overdue"
-            ? `${head} · ${Math.abs(item.days)} GÜN GECİKTİ`
+            ? `${lead} · ${Math.abs(item.days)} GÜN GECİKTİ`
             : item.state === "month"
-              ? `${head} · BU AYIN ÖDEMESİ`
-              : `${head} · VADESİ BUGÜN`
+              ? `${lead} · BU AYIN ÖDEMESİ`
+              : `${lead} · VADESİ BUGÜN`
           : item.days === 1
             ? `YARIN ${soonWord} VAR`
             : `${item.days} GÜN SONRA ${soonWord} VAR`,
@@ -579,7 +580,9 @@
     const list = alerts();
     const groups = [
       ["Acil görevler", list.filter(item => item.urgent)],
-      ["Tahsilat alınmadı", list.filter(item => item.type === "unpaid" && item.due?.direction !== "out")],
+      ["Tahsilat alınmadı", list.filter(item => item.type === "unpaid" && item.due?.direction !== "out" && !item.due?.avans)],
+      // 2.5.5 S-PG-6: tedarikçiye / diğer cariye yapılmış, karşılığı girilmemiş ödeme.
+      ["Karşılığı Girilmedi", list.filter(item => item.type === "unpaid" && item.due?.avans)],
       ["Ödeme yapılmadı", list.filter(item => item.type === "unpaid" && item.due?.direction === "out")],
       ["Son günü yaklaşan ya da geçen işler", list.filter(item => item.type === "deadline")],
       ["Yaklaşan randevu ve planlı tarihler", list.filter(item => item.type === "event")],

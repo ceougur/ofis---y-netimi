@@ -1,0 +1,1299 @@
+TAP version 13
+# (node:5673) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.1.0 temel sürüm: ertelenen banka özellikleri görünmez ve API'den çağrılamaz
+    # Subtest: Banka Ayarları (ekran verisi): Ekstre, Döviz, Kanal Alanı, Elle Banka Fişi ve Bağdaştırıcılar görünmez; POS'un ertelenen seçenekleri yok
+    ok 1 - Banka Ayarları (ekran verisi): Ekstre, Döviz, Kanal Alanı, Elle Banka Fişi ve Bağdaştırıcılar görünmez; POS'un ertelenen seçenekleri yok
+      ---
+      duration_ms: 37.96489
+      type: 'test'
+      ...
+    # Subtest: gizli ayar API'den değiştirilemez (400 bank-setting-later; kayıt değişmez); aynı (varsayılan) değer ve görünen ayar kaydedilir
+    ok 2 - gizli ayar API'den değiştirilemez (400 bank-setting-later; kayıt değişmez); aynı (varsayılan) değer ve görünen ayar kaydedilir
+      ---
+      duration_ms: 123.701386
+      type: 'test'
+      ...
+    # Subtest: eski kayıtta gizli ayar dolu olsa da etkisiz: Elle Banka Fişi kapalı kalır (409 bank-manual-off), Kambiyo Kârı (646) fişi yazılamaz
+    ok 3 - eski kayıtta gizli ayar dolu olsa da etkisiz: Elle Banka Fişi kapalı kalır (409 bank-manual-off), Kambiyo Kârı (646) fişi yazılamaz
+      ---
+      duration_ms: 71.177561
+      type: 'test'
+      ...
+    # Subtest: döviz, kur ve değerleme: hesap türlerinde ve fiş türlerinde yok; döviz hesabı, döviz fişi ve değerleme API'den 400; Genel Bakış features.fx kapalı
+    ok 4 - döviz, kur ve değerleme: hesap türlerinde ve fiş türlerinde yok; döviz hesabı, döviz fişi ve değerleme API'den 400; Genel Bakış features.fx kapalı
+      ---
+      duration_ms: 99.473809
+      type: 'test'
+      ...
+    # Subtest: POS: hesap türü değil; eksik gövdeli POS istekleri 4xx ve POS tablolarına yazılmaz; POS yokken ANLIK DURUM ve Birleşik Rapor'da POS Bekleyen / Blokeli POS yok
+    ok 5 - POS: hesap türü değil; eksik gövdeli POS istekleri 4xx ve POS tablolarına yazılmaz; POS yokken ANLIK DURUM ve Birleşik Rapor'da POS Bekleyen / Blokeli POS yok
+      ---
+      duration_ms: 37.932104
+      type: 'test'
+      ...
+    # Subtest: ekstre ve mutabakat: uç yok (404), ekstre tablolarına yazılmaz
+    ok 6 - ekstre ve mutabakat: uç yok (404), ekstre tablolarına yazılmaz
+      ---
+      duration_ms: 19.945439
+      type: 'test'
+      ...
+    # Subtest: Bankaya Tahsile Ver: çek işlemlerinde yok; 'deposit' işlemi reddedilir, çek durumu ve cheque_collections değişmez
+    ok 7 - Bankaya Tahsile Ver: çek işlemlerinde yok; 'deposit' işlemi reddedilir, çek durumu ve cheque_collections değişmez
+      ---
+      duration_ms: 119.325158
+      type: 'test'
+      ...
+    # Subtest: Kasa devir: Kasa'ya açılış/devir TÜRÜNDE hareket girilemez (400) ve ayrı devir ucu yok (Kasa açılışı 2.2.0 İz 1.3'te: Açılış Bakiyesi)
+    ok 8 - Kasa devir: Kasa'ya açılış/devir TÜRÜNDE hareket girilemez (400) ve ayrı devir ucu yok (Kasa açılışı 2.2.0 İz 1.3'te: Açılış Bakiyesi)
+      ---
+      duration_ms: 13.905112
+      type: 'test'
+      ...
+    # Subtest: Rapor Merkezi: Banka grubu 20 rapor (2.4.3: Banka ve POS Hareketleri dahil); Mutabakat, Kur Değerleme, POS Bekleyen / Valör listede yok ve 404 (ekran, PDF, Excel)
+    ok 9 - Rapor Merkezi: Banka grubu 20 rapor (2.4.3: Banka ve POS Hareketleri dahil); Mutabakat, Kur Değerleme, POS Bekleyen / Valör listede yok ve 404 (ekran, PDF, Excel)
+      ---
+      duration_ms: 73.300891
+      type: 'test'
+      ...
+    # Subtest: Roller ve Kişiye Özel Yetki kataloğu: ekstre yetkisi görünmez; POS yetkileri görünür
+    ok 10 - Roller ve Kişiye Özel Yetki kataloğu: ekstre yetkisi görünmez; POS yetkileri görünür
+      ---
+      duration_ms: 2.940859
+      type: 'test'
+      ...
+    1..10
+ok 1 - 2.1.0 temel sürüm: ertelenen banka özellikleri görünmez ve API'den çağrılamaz
+  ---
+  duration_ms: 1751.02171
+  type: 'suite'
+  ...
+# (node:5674) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D5 — banka yetkileri eski sürümün rol/kişi kaydında kaybolmaz
+    # Subtest: 2.0.26'da rol açıklaması ve kişi adı düzeltilir → güncel kod açılınca banka yetkileri aynen geri gelir; işaret görünmez
+    ok 1 - 2.0.26'da rol açıklaması ve kişi adı düzeltilir → güncel kod açılınca banka yetkileri aynen geri gelir; işaret görünmez
+      ---
+      duration_ms: 3113.683783
+      type: 'test'
+      ...
+# (node:5674) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: güncel sürümde rol düzeltilir → banka yetkileri yeniden başlatmadan kalır; bankadan çıkış yetkisi kaldırılınca türetilen bank.move düşer
+    ok 2 - güncel sürümde rol düzeltilir → banka yetkileri yeniden başlatmadan kalır; bankadan çıkış yetkisi kaldırılınca türetilen bank.move düşer
+      ---
+      duration_ms: 1097.370436
+      type: 'test'
+      ...
+    1..2
+ok 2 - D5 — banka yetkileri eski sürümün rol/kişi kaydında kaybolmaz
+  ---
+  duration_ms: 4220.806046
+  type: 'suite'
+  ...
+# (node:5677) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: GG2 — Hafta Sonu ayarı iş günü hesabına bağlı (Benzer İşlem)
+    # Subtest: Cumartesi ve Pazar (varsayılan): Cumartesi masrafı ile Pazartesi aynı masraf aynı iş günü → 409 bank-similar
+    ok 1 - Cumartesi ve Pazar (varsayılan): Cumartesi masrafı ile Pazartesi aynı masraf aynı iş günü → 409 bank-similar
+      ---
+      duration_ms: 128.032068
+      type: 'test'
+      ...
+    # Subtest: Yalnız Pazar: Cumartesi iş günü; Cumartesi ↔ Pazartesi benzer değil, Pazar ↔ Pazartesi benzer
+    ok 2 - Yalnız Pazar: Cumartesi iş günü; Cumartesi ↔ Pazartesi benzer değil, Pazar ↔ Pazartesi benzer
+      ---
+      duration_ms: 312.787679
+      type: 'test'
+      ...
+    # Subtest: etkisiz ve ertelenen ayarlar görünmez; Tatil yardımı olmayan listeyi anmaz
+    ok 3 - etkisiz ve ertelenen ayarlar görünmez; Tatil yardımı olmayan listeyi anmaz
+      ---
+      duration_ms: 30.671166
+      type: 'test'
+      ...
+    1..3
+ok 3 - GG2 — Hafta Sonu ayarı iş günü hesabına bağlı (Benzer İşlem)
+  ---
+  duration_ms: 1499.239994
+  type: 'suite'
+  ...
+# Subtest: GG2 — IBAN Faturada Gösterilsin
+    # Subtest: işaretli hesabın IBAN'ı satış faturasının satıcı banka listesinde; işaret kalkınca yeni faturada yok
+    ok 1 - işaretli hesabın IBAN'ı satış faturasının satıcı banka listesinde; işaret kalkınca yeni faturada yok
+      ---
+      duration_ms: 357.298519
+      type: 'test'
+      ...
+    1..1
+ok 4 - GG2 — IBAN Faturada Gösterilsin
+  ---
+  duration_ms: 1267.133488
+  type: 'suite'
+  ...
+# Subtest: GG2 — ertelenen döviz ve POS/Ekstre yetkileri görünmez
+    # Subtest: döviz hesabı açılmaz (400 bank-currency-later); TL hesap açılır
+    ok 1 - döviz hesabı açılmaz (400 bank-currency-later); TL hesap açılır
+      ---
+      duration_ms: 39.833458
+      type: 'test'
+      ...
+    # Subtest: Roller ekranında Ekstre yok (POS Tanımlama ve Komisyon 2.2.0'da, POS Geçişini Onaylama 2.5.5'te var); özel rol düzenlenince gizli yetkinin kayıtlı değeri kalır
+    ok 2 - Roller ekranında Ekstre yok (POS Tanımlama ve Komisyon 2.2.0'da, POS Geçişini Onaylama 2.5.5'te var); özel rol düzenlenince gizli yetkinin kayıtlı değeri kalır
+      ---
+      duration_ms: 18.05711
+      type: 'test'
+      ...
+    1..2
+ok 5 - GG2 — ertelenen döviz ve POS/Ekstre yetkileri görünmez
+  ---
+  duration_ms: 718.378597
+  type: 'suite'
+  ...
+# (node:5763) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Aşama 3 — Banka ve POS yetki grubu
+    # Subtest: katalog: grup Taksitler'in ardından, 11 yetki, başlık yazımı; yerleşik roller §9.1
+    ok 1 - katalog: grup Taksitler'in ardından, 11 yetki, başlık yazımı; yerleşik roller §9.1
+      ---
+      duration_ms: 2.556545
+      type: 'test'
+      ...
+    # Subtest: salt okunurda gizlenen yazma yetkileri: banka yazma yetkileri ve invoices.manage / invoices.settings
+    ok 2 - salt okunurda gizlenen yazma yetkileri: banka yazma yetkileri ve invoices.manage / invoices.settings
+      ---
+      duration_ms: 0.150238
+      type: 'test'
+      ...
+    # Subtest: kişiye özel kaldırma rol matrisine geri düşmez (resolvePermissions)
+    ok 3 - kişiye özel kaldırma rol matrisine geri düşmez (resolvePermissions)
+      ---
+      duration_ms: 0.401197
+      type: 'test'
+      ...
+    1..3
+ok 6 - Aşama 3 — Banka ve POS yetki grubu
+  ---
+  duration_ms: 3.858812
+  type: 'suite'
+  ...
+# Subtest: Aşama 3 — yöneticinin bilinçli kararı yeniden başlatmada korunur
+    # Subtest: rol: banka yetkisi seçilmeden açılan rol ve bank.move'u kaldırılan rol yeniden başlatınca aynı kalır; işaret görünmez
+    ok 1 - rol: banka yetkisi seçilmeden açılan rol ve bank.move'u kaldırılan rol yeniden başlatınca aynı kalır; işaret görünmez
+      ---
+      duration_ms: 55.666226
+      type: 'test'
+      ...
+    # Subtest: kişi: muhasebeden bank.cancel kaldırılır → göç geri eklemez; banka bağlı satırı silemez (403)
+    ok 2 - kişi: muhasebeden bank.cancel kaldırılır → göç geri eklemez; banka bağlı satırı silemez (403)
+      ---
+      duration_ms: 141.000955
+      type: 'test'
+      ...
+    1..2
+ok 7 - Aşama 3 — yöneticinin bilinçli kararı yeniden başlatmada korunur
+  ---
+  duration_ms: 953.607897
+  type: 'suite'
+  ...
+# (node:5777) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Aşama 15 — yetki matrisi: banka uçları ve bankaya bağlı modül uçları × 6 rol
+    # Subtest: kapsam: server/routes/bank.mjs'teki her uç matriste (yeni uç → matrise eklenmeli)
+    ok 1 - kapsam: server/routes/bank.mjs'teki her uç matriste (yeni uç → matrise eklenmeli)
+      ---
+      duration_ms: 1.574608
+      type: 'test'
+      ...
+    # Subtest: banka uçları × yonetici
+    ok 2 - banka uçları × yonetici
+      ---
+      duration_ms: 1109.709067
+      type: 'test'
+      ...
+    # Subtest: bankaya bağlı modül uçları × yonetici
+    ok 3 - bankaya bağlı modül uçları × yonetici
+      ---
+      duration_ms: 1035.968929
+      type: 'test'
+      ...
+    # Subtest: banka uçları × avukat
+    ok 4 - banka uçları × avukat
+      ---
+      duration_ms: 1711.253608
+      type: 'test'
+      ...
+    # Subtest: bankaya bağlı modül uçları × avukat
+    ok 5 - bankaya bağlı modül uçları × avukat
+      ---
+      duration_ms: 1188.75801
+      type: 'test'
+      ...
+    # Subtest: banka uçları × muhasebe
+    ok 6 - banka uçları × muhasebe
+      ---
+      duration_ms: 2278.852012
+      type: 'test'
+      ...
+    # Subtest: bankaya bağlı modül uçları × muhasebe
+    ok 7 - bankaya bağlı modül uçları × muhasebe
+      ---
+      duration_ms: 1304.015696
+      type: 'test'
+      ...
+    # Subtest: banka uçları × personel
+    ok 8 - banka uçları × personel
+      ---
+      duration_ms: 1403.782321
+      type: 'test'
+      ...
+    # Subtest: bankaya bağlı modül uçları × personel
+    ok 9 - bankaya bağlı modül uçları × personel
+      ---
+      duration_ms: 716.323669
+      type: 'test'
+      ...
+    # Subtest: banka uçları × ozel
+    ok 10 - banka uçları × ozel
+      ---
+      duration_ms: 1917.883167
+      type: 'test'
+      ...
+    # Subtest: bankaya bağlı modül uçları × ozel
+    ok 11 - bankaya bağlı modül uçları × ozel
+      ---
+      duration_ms: 939.184514
+      type: 'test'
+      ...
+    # Subtest: banka uçları × kaldirilmis
+    ok 12 - banka uçları × kaldirilmis
+      ---
+      duration_ms: 1425.157214
+      type: 'test'
+      ...
+    # Subtest: bankaya bağlı modül uçları × kaldirilmis
+    ok 13 - bankaya bağlı modül uçları × kaldirilmis
+      ---
+      duration_ms: 1532.869202
+      type: 'test'
+      ...
+# [yetki-matrisi] hücre 354 (izinli 210, izinsiz 144) — 45 banka ucu durumu + 14 modül ucu × 6 rol
+    # Subtest: Y1: kendi girdiği havale tahsilatı (cari, kayıt, taksit): sil → bank.cancel; nakde çevir / başka hesaba taşı → bank.move; açıklama herkese açık
+    ok 14 - Y1: kendi girdiği havale tahsilatı (cari, kayıt, taksit): sil → bank.cancel; nakde çevir / başka hesaba taşı → bank.move; açıklama herkese açık
+      ---
+      duration_ms: 7673.216609
+      type: 'test'
+      ...
+    # Subtest: özet: matris hücre sayısı; Mutabakat Testi tutarlı
+    ok 15 - özet: matris hücre sayısı; Mutabakat Testi tutarlı
+      ---
+      duration_ms: 49.09205
+      type: 'test'
+      ...
+    1..15
+ok 8 - Aşama 15 — yetki matrisi: banka uçları ve bankaya bağlı modül uçları × 6 rol
+  ---
+  duration_ms: 26066.681706
+  type: 'suite'
+  ...
+# Subtest: Aşama 15 — Y3–Y6: eşzamanlılık (iki kullanıcı), ödeme yönünde istek kimliği, kredi/kart hesabından ödeme, şirket ayrımı
+    # Subtest: Y3: iki ayrı muhasebe kullanıcısı (iki oturum, iki bağlantı) aynı anda Engelle'deki Garanti'den XYZ ve KLM'ye 40.000 → biri 200, öbürü 409 cash-blocked
+    ok 1 - Y3: iki ayrı muhasebe kullanıcısı (iki oturum, iki bağlantı) aynı anda Engelle'deki Garanti'den XYZ ve KLM'ye 40.000 → biri 200, öbürü 409 cash-blocked
+      ---
+      duration_ms: 409.754706
+      type: 'test'
+      ...
+    # Subtest: Y4: ödeme yönünde aynı istek kimliği iki kez → tek satır, ikinci yanıt replayed (cari ödeme, alış faturası peşini, çek ödemesi)
+    ok 2 - Y4: ödeme yönünde aynı istek kimliği iki kez → tek satır, ikinci yanıt replayed (cari ödeme, alış faturası peşini, çek ödemesi)
+      ---
+      duration_ms: 330.933026
+      type: 'test'
+      ...
+    # Subtest: Y5: kredi, vadeli ve kurumsal kart hesabından cari ödemesi → 400 bank-account-invalid; hiçbir şey yazılmaz
+    ok 3 - Y5: kredi, vadeli ve kurumsal kart hesabından cari ödemesi → 400 bank-account-invalid; hiçbir şey yazılmaz
+      ---
+      duration_ms: 193.134436
+      type: 'test'
+      ...
+    # Subtest: Y6: ?hofCompany= — yetkisiz şirket 403; başka şirketin hesabı 404; 002'deki işlem 001'i değiştirmez
+    ok 4 - Y6: ?hofCompany= — yetkisiz şirket 403; başka şirketin hesabı 404; 002'deki işlem 001'i değiştirmez
+      ---
+      duration_ms: 399.829143
+      type: 'test'
+      ...
+    1..4
+ok 9 - Aşama 15 — Y3–Y6: eşzamanlılık (iki kullanıcı), ödeme yönünde istek kimliği, kredi/kart hesabından ödeme, şirket ayrımı
+  ---
+  duration_ms: 2060.998327
+  type: 'suite'
+  ...
+# [yetki-matrisi] previous denetlenen banka audit türü: 3
+# Subtest: Aşama 15 — Y2: salt okunur lisansta bankaya bağlı modül havale uçları 403 LICENSE_READ_ONLY
+    # Subtest: veri girilmiş şirket salt okunur açılır: cari/kayıt/taksit/stok/çek/fatura/Kasa ↔ Banka/transfer yazımı 403; okuma 200; hiçbir şey değişmez
+    ok 1 - veri girilmiş şirket salt okunur açılır: cari/kayıt/taksit/stok/çek/fatura/Kasa ↔ Banka/transfer yazımı 403; okuma 200; hiçbir şey değişmez
+      ---
+      duration_ms: 814.714443
+      type: 'test'
+      ...
+    1..1
+ok 10 - Aşama 15 — Y2: salt okunur lisansta bankaya bağlı modül havale uçları 403 LICENSE_READ_ONLY
+  ---
+  duration_ms: 815.033784
+  type: 'suite'
+  ...
+# Subtest: Aşama 15 — Y7: previous alanı olmayan audit (statik tarama)
+    # Subtest: bank.post'a op 'update' | 'delete' | 'move' | 'restore' | 'assign' ile giden her çağrı prev taşır (bank.post prev'siz çağrıyı zaten reddeder; burada kaynakta)
+    ok 1 - bank.post'a op 'update' | 'delete' | 'move' | 'restore' | 'assign' ile giden her çağrı prev taşır (bank.post prev'siz çağrıyı zaten reddeder; burada kaynakta)
+      ---
+      duration_ms: 12.24461
+      type: 'test'
+      ...
+    # Subtest: banka rotalarındaki düzeltme/silme/ters kayıt audit kayıtları previous yazar (kaynak: lib/bank/*.mjs)
+    ok 2 - banka rotalarındaki düzeltme/silme/ters kayıt audit kayıtları previous yazar (kaynak: lib/bank/*.mjs)
+      ---
+      duration_ms: 1.976509
+      type: 'test'
+      ...
+    1..2
+ok 11 - Aşama 15 — Y7: previous alanı olmayan audit (statik tarama)
+  ---
+  duration_ms: 14.41698
+  type: 'suite'
+  ...
+# (node:5792) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: İz 3.1: POS yalnız "POS Kullan" işaretli banka hesabına bağlanır
+    # Subtest: işaretsiz hesaba POS açma → 400 pos-account-flag, hiçbir şey yazılmaz; işaretlenince açılır (108.01)
+    ok 1 - işaretsiz hesaba POS açma → 400 pos-account-flag, hiçbir şey yazılmaz; işaretlenince açılır (108.01)
+      ---
+      duration_ms: 41.168821
+      type: 'test'
+      ...
+    # Subtest: bağlı hesabı işaretsiz hesaba değiştirme ve bekleyenleri işaretsiz hesaba taşıma → 400; yalnız ad düzeltmesi serbest; işaretlenince geçer
+    ok 2 - bağlı hesabı işaretsiz hesaba değiştirme ve bekleyenleri işaretsiz hesaba taşıma → 400; yalnız ad düzeltmesi serbest; işaretlenince geçer
+      ---
+      duration_ms: 77.189674
+      type: 'test'
+      ...
+    # Subtest: "Ekstre ile" bankaya geçiş bu sürümde seçilemez (400 pos-settle-later); Otomatik ve Elle Onay seçilir
+    ok 3 - "Ekstre ile" bankaya geçiş bu sürümde seçilemez (400 pos-settle-later); Otomatik ve Elle Onay seçilir
+      ---
+      duration_ms: 58.296502
+      type: 'test'
+      ...
+    1..3
+ok 12 - İz 3.1: POS yalnız "POS Kullan" işaretli banka hesabına bağlanır
+  ---
+  duration_ms: 933.426491
+  type: 'suite'
+  ...
+# Subtest: Bilinen hata (İz 3.6): yalnız provizyon no / kartın son 4 hanesi değişen POS satırı
+    # Subtest: fatura Düzenle: aynı tutarda provizyon AAA1 → BBB2, son 4 hane 1111 → 2222 → satış kaydı güncellenir (tek etkin satış, takvim aynı)
+    ok 1 - fatura Düzenle: aynı tutarda provizyon AAA1 → BBB2, son 4 hane 1111 → 2222 → satış kaydı güncellenir (tek etkin satış, takvim aynı)
+      ---
+      duration_ms: 132.245427
+      type: 'test'
+      ...
+    # Subtest: başka satışın provizyonuna düzeltme → 409 pos-auth-duplicate; kayıt değişmez
+    ok 2 - başka satışın provizyonuna düzeltme → 409 pos-auth-duplicate; kayıt değişmez
+      ---
+      duration_ms: 79.954928
+      type: 'test'
+      ...
+    # Subtest: cari tahsilatı düzeltme: yalnız provizyon değişince satış kaydı güncellenir; düzeltme formunun POS bilgisi (GET /bank/pos/row)
+    ok 3 - cari tahsilatı düzeltme: yalnız provizyon değişince satış kaydı güncellenir; düzeltme formunun POS bilgisi (GET /bank/pos/row)
+      ---
+      duration_ms: 73.352447
+      type: 'test'
+      ...
+    1..3
+ok 13 - Bilinen hata (İz 3.6): yalnız provizyon no / kartın son 4 hanesi değişen POS satırı
+  ---
+  duration_ms: 1136.654396
+  type: 'suite'
+  ...
+# Subtest: İz 3.2: tahsilat formunun POS önizlemesi ve POS İadesinin asıl işlem önerisi
+    # Subtest: 10.000 Tek Çekim (08.10.2026 Perşembe) → komisyon 250 (%2,50), net 9.750, valör 12.10.2026 (kabul 20–22)
+    ok 1 - 10.000 Tek Çekim (08.10.2026 Perşembe) → komisyon 250 (%2,50), net 9.750, valör 12.10.2026 (kabul 20–22)
+      ---
+      duration_ms: 5.387249
+      type: 'test'
+      ...
+    # Subtest: 12.000 3 Taksit (12.10.2026) → 3 × 3.860; 12.11.2026 · 14.12.2026 (12.12 Cumartesi) · 12.01.2027; komisyon 420 (kabul 25–26)
+    ok 2 - 12.000 3 Taksit (12.10.2026) → 3 × 3.860; 12.11.2026 · 14.12.2026 (12.12 Cumartesi) · 12.01.2027; komisyon 420 (kabul 25–26)
+      ---
+      duration_ms: 3.530566
+      type: 'test'
+      ...
+    # Subtest: tanımsız taksit → 400 pos-rate-missing; personel (tahsilat yetkisi) önizler; yetkisi olmayan rol 403
+    ok 3 - tanımsız taksit → 400 pos-rate-missing; personel (tahsilat yetkisi) önizler; yetkisi olmayan rol 403
+      ---
+      duration_ms: 113.319107
+      type: 'test'
+      ...
+    # Subtest: asıl işlem önerisi: satıştan iade faturasında asıl faturanın POS satışı (kalan 10.000); POS'suz caride boş
+    ok 4 - asıl işlem önerisi: satıştan iade faturasında asıl faturanın POS satışı (kalan 10.000); POS'suz caride boş
+      ---
+      duration_ms: 93.424687
+      type: 'test'
+      ...
+    1..4
+ok 14 - İz 3.2: tahsilat formunun POS önizlemesi ve POS İadesinin asıl işlem önerisi
+  ---
+  duration_ms: 854.695158
+  type: 'suite'
+  ...
+# Subtest: İz 3.4: POS ayarları ve yetkileri açıldı; henüz olmayan seçenekler gizli
+    # Subtest: Banka Ayarları: POS ve Gelişmiş → POS görünür, Varsayılan POS görünür; değer kaydedilir; "Ekstre ile" ve "Her Valörde Taslak" listede yok ve 400
+    ok 1 - Banka Ayarları: POS ve Gelişmiş → POS görünür, Varsayılan POS görünür; değer kaydedilir; "Ekstre ile" ve "Her Valörde Taslak" listede yok ve 400
+      ---
+      duration_ms: 137.522669
+      type: 'test'
+      ...
+    # Subtest: Roller kataloğu: POS Tanımlama (bank.pos) ve Komisyon Oranlarını Değiştirme (bank.commission) ve POS Geçişini Onaylama (bank.reconcile; 2.5.5) görünür; Ekstre hâlâ gizli
+    ok 2 - Roller kataloğu: POS Tanımlama (bank.pos) ve Komisyon Oranlarını Değiştirme (bank.commission) ve POS Geçişini Onaylama (bank.reconcile; 2.5.5) görünür; Ekstre hâlâ gizli
+      ---
+      duration_ms: 6.071161
+      type: 'test'
+      ...
+    1..2
+ok 15 - İz 3.4: POS ayarları ve yetkileri açıldı; henüz olmayan seçenekler gizli
+  ---
+  duration_ms: 1160.070272
+  type: 'suite'
+  ...
+# Subtest: İz 3.3 ve 3.5: Hareketler POS süzgeci, Birleşik Rapor POS sütunları, Rapor Merkezi POS raporları, Banka Masraf Raporu
+    # Subtest: Birleşik Rapor: POS Bekleyen (Net) 9.750 ve Blokeli POS 0 sütunları (ekran, PDF, Excel); Finans Raporları yetkisi olmayana rapor kapalı
+    ok 1 - Birleşik Rapor: POS Bekleyen (Net) 9.750 ve Blokeli POS 0 sütunları (ekran, PDF, Excel); Finans Raporları yetkisi olmayana rapor kapalı
+      ---
+      duration_ms: 265.080449
+      type: 'test'
+      ...
+    # Subtest: POS Ödeme Takvimi raporu: 12.10 9.750 · 12.11 / 14.12 / 12.01 3.860; TOPLAM = satırlar (21.330); Tür ve POS süzgeçleri; PDF ve Excel aynı TOPLAM
+    ok 2 - POS Ödeme Takvimi raporu: 12.10 9.750 · 12.11 / 14.12 / 12.01 3.860; TOPLAM = satırlar (21.330); Tür ve POS süzgeçleri; PDF ve Excel aynı TOPLAM
+      ---
+      duration_ms: 194.331147
+      type: 'test'
+      ...
+    # Subtest: Hareketler ?pos= süzgeci: yalnız bu POS'un gün sonu fişi; bilinmeyen POS 404
+    ok 3 - Hareketler ?pos= süzgeci: yalnız bu POS'un gün sonu fişi; bilinmeyen POS 404
+      ---
+      duration_ms: 27.886031
+      type: 'test'
+      ...
+    # Subtest: Banka Masraf Raporu POS komisyonunu kapsar: 12.10 gün sonu → matrah 238,10 · BSMV 11,90 · toplam 250,00 (653)
+    ok 4 - Banka Masraf Raporu POS komisyonunu kapsar: 12.10 gün sonu → matrah 238,10 · BSMV 11,90 · toplam 250,00 (653)
+      ---
+      duration_ms: 22.573179
+      type: 'test'
+      ...
+    1..4
+ok 16 - İz 3.3 ve 3.5: Hareketler POS süzgeci, Birleşik Rapor POS sütunları, Rapor Merkezi POS raporları, Banka Masraf Raporu
+  ---
+  duration_ms: 1726.840245
+  type: 'suite'
+  ...
+# Subtest: İz 3.5: Faturası Beklenen Komisyonlar (KDV'li kip; plan §4.3 kabul 24)
+    # Subtest: 10.000 KDV Hariç → 12.10 kesinti 300 → Ekim: Faturası Beklenen 300; Şimdi Oluştur → Taslak Hazır; TOPLAM = satırlar
+    ok 1 - 10.000 KDV Hariç → 12.10 kesinti 300 → Ekim: Faturası Beklenen 300; Şimdi Oluştur → Taslak Hazır; TOPLAM = satırlar
+      ---
+      duration_ms: 1211.250821
+      type: 'test'
+      ...
+    1..1
+ok 17 - İz 3.5: Faturası Beklenen Komisyonlar (KDV'li kip; plan §4.3 kabul 24)
+  ---
+  duration_ms: 1211.540194
+  type: 'suite'
+  ...
+# (node:5792) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:5792) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Yargıç Y1: kilitli dönemdeki satışın bekleyenleri yeni hesaba taşınır (409 değil); kilitli mizan değişmez
+    # Subtest: 05.10 satış, kilit 10.10 → Bekleyenleri Taşı 200 (1 satış); mizan/alt hesap aynı; Geri Alındı kaydı yok; Kasım valörü Garanti'ye
+    ok 1 - 05.10 satış, kilit 10.10 → Bekleyenleri Taşı 200 (1 satış); mizan/alt hesap aynı; Geri Alındı kaydı yok; Kasım valörü Garanti'ye
+      ---
+      duration_ms: 2063.116364
+      type: 'test'
+      ...
+    1..1
+ok 18 - Yargıç Y1: kilitli dönemdeki satışın bekleyenleri yeni hesaba taşınır (409 değil); kilitli mizan değişmez
+  ---
+  duration_ms: 2063.405288
+  type: 'suite'
+  ...
+# (node:5804) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.4 EH-3 — ülke koduyla yazılmış numara
+    # Subtest: yurt dışı numara rakamı rakamına okunur; başkasının Türk numarasına dönüşmez, geçersiz sayılmaz
+    ok 1 - yurt dışı numara rakamı rakamına okunur; başkasının Türk numarasına dönüşmez, geçersiz sayılmaz
+      ---
+      duration_ms: 2.213392
+      type: 'test'
+      ...
+    # Subtest: 90'ı unutulmuş Türk cebi Türk numarası kalır (artı ya da 00 yazılmış olsa da)
+    ok 2 - 90'ı unutulmuş Türk cebi Türk numarası kalır (artı ya da 00 yazılmış olsa da)
+      ---
+      duration_ms: 0.316066
+      type: 'test'
+      ...
+    # Subtest: öbür yazılışlar bugünkü gibi: iki numaralı hücrede ilki, sabit hat, eksik hane, boş
+    ok 3 - öbür yazılışlar bugünkü gibi: iki numaralı hücrede ilki, sabit hat, eksik hane, boş
+      ---
+      duration_ms: 0.274926
+      type: 'test'
+      ...
+    1..3
+ok 19 - 2.5.4 EH-3 — ülke koduyla yazılmış numara
+  ---
+  duration_ms: 3.532812
+  type: 'suite'
+  ...
+# Subtest: 2.5.4 EH-3 — gönderim uçtan uca (sahte Meta)
+    # Subtest: elle gönderim listesi ve otomatik kuyruk iletiyi kişinin kendi numarasına yollar
+    ok 1 - elle gönderim listesi ve otomatik kuyruk iletiyi kişinin kendi numarasına yollar
+      ---
+      duration_ms: 1337.952805
+      type: 'test'
+      ...
+    # Subtest: 'Kendime Deneme Gönder' yurt dışı numarayla da çalışır
+    ok 2 - 'Kendime Deneme Gönder' yurt dışı numarayla da çalışır
+      ---
+      duration_ms: 560.669952
+      type: 'test'
+      ...
+    1..2
+ok 20 - 2.5.4 EH-3 — gönderim uçtan uca (sahte Meta)
+  ---
+  duration_ms: 1899.157308
+  type: 'suite'
+  ...
+# (node:5833) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: E12: yetkili olduğu tek şirket silinen kullanıcı başka şirkete düşmez
+    # Subtest: E12-1…3 şirketi silinen kullanıcı 001'in carilerini görmez, 001'e cari yazamaz
+    ok 1 - E12-1…3 şirketi silinen kullanıcı 001'in carilerini görmez, 001'e cari yazamaz
+      ---
+      duration_ms: 24.955918
+      type: 'test'
+      ...
+    # Subtest: E12-4 oturum bilgisi 200, şirketi boş; yetki tablosunda kutusu boş; mobil özet boş; canlı bağlantı 403
+    ok 2 - E12-4 oturum bilgisi 200, şirketi boş; yetki tablosunda kutusu boş; mobil özet boş; canlı bağlantı 403
+      ---
+      duration_ms: 13.668397
+      type: 'test'
+      ...
+    # Subtest: E12 şirket kodlu istek bugünkü yanıtını alır: 001 → 403 company-forbidden, silinmiş 002 → 409 company-missing
+    ok 3 - E12 şirket kodlu istek bugünkü yanıtını alır: 001 → 403 company-forbidden, silinmiş 002 → 409 company-missing
+      ---
+      duration_ms: 12.332677
+      type: 'test'
+      ...
+    # Subtest: E12-8 değişmeyenler: 001 + 002'ye yetkili, yetki kaydı olmayan, kutuları elle boşaltılan ve yönetici 001'i görür
+    ok 4 - E12-8 değişmeyenler: 001 + 002'ye yetkili, yetki kaydı olmayan, kutuları elle boşaltılan ve yönetici 001'i görür
+      ---
+      duration_ms: 65.796473
+      type: 'test'
+      ...
+    # Subtest: E12-6, 7 yeni 002 açılınca kendiliğinden yetki gelmez; 001 işaretlenince 200
+    ok 5 - E12-6, 7 yeni 002 açılınca kendiliğinden yetki gelmez; 001 işaretlenince 200
+      ---
+      duration_ms: 573.627269
+      type: 'test'
+      ...
+    1..5
+ok 21 - E12: yetkili olduğu tek şirket silinen kullanıcı başka şirkete düşmez
+  ---
+  duration_ms: 3414.370299
+  type: 'suite'
+  ...
+# Subtest: E1: görev listesinde 500 sınırı kişinin kendi görevlerini gizlemez
+    # Subtest: E1-1…3 Verdiğim 2, Açık Görevlerim 3 (biri ikisinde de); mine ile given birlikte gelirse mine geçer
+    ok 1 - E1-1…3 Verdiğim 2, Açık Görevlerim 3 (biri ikisinde de); mine ile given birlikte gelirse mine geçer
+      ---
+      duration_ms: 59.431628
+      type: 'test'
+      ...
+    # Subtest: E1-5 yönetici, Tüm Açık Görevler: 500 satır, hepsi acil; satır alanları aynı
+    ok 2 - E1-5 yönetici, Tüm Açık Görevler: 500 satır, hepsi acil; satır alanları aynı
+      ---
+      duration_ms: 15.251665
+      type: 'test'
+      ...
+    # Subtest: E1-4 501 acil görev tamamlanınca Tamamladıklarım'da kendi 1 görevi
+    ok 3 - E1-4 501 acil görev tamamlanınca Tamamladıklarım'da kendi 1 görevi
+      ---
+      duration_ms: 2924.261623
+      type: 'test'
+      ...
+    1..3
+ok 22 - E1: görev listesinde 500 sınırı kişinin kendi görevlerini gizlemez
+  ---
+  duration_ms: 8521.837338
+  type: 'suite'
+  ...
+# Subtest: E2: sütun ekleme, silme ve geri alma açık ekranların tablosunu yeniler
+    # Subtest: E2-1…4 dört yolun olayı 'records' (tabloyu yenileyen tür); sekme uçları 'source' kalır
+    ok 1 - E2-1…4 dört yolun olayı 'records' (tabloyu yenileyen tür); sekme uçları 'source' kalır
+      ---
+      duration_ms: 84.135447
+      type: 'test'
+      ...
+    1..1
+ok 23 - E2: sütun ekleme, silme ve geri alma açık ekranların tablosunu yeniler
+  ---
+  duration_ms: 904.46337
+  type: 'suite'
+  ...
+# Subtest: E5: ülke kodundan sonraki '(0)' numaraya girmez
+    # Subtest: E5-1…8 kart, seçilen resimler penceresi, 'Kime?' kutusu ve sunucu aynı numarayı okur
+    ok 1 - E5-1…8 kart, seçilen resimler penceresi, 'Kime?' kutusu ve sunucu aynı numarayı okur
+      ---
+      duration_ms: 6.981154
+      type: 'test'
+      ...
+    1..1
+ok 24 - E5: ülke kodundan sonraki '(0)' numaraya girmez
+  ---
+  duration_ms: 7.156787
+  type: 'suite'
+  ...
+# Subtest: E4, E16, E17: devir düzeltme oturumunun cümleleri
+    # Subtest: E4-1, 2 kilit 31.12'deyken de oturumda 25.12'ye çekilmişken de aynı son adım; o anki kilit günü adımlarda geçmez
+    ok 1 - E4-1, 2 kilit 31.12'deyken de oturumda 25.12'ye çekilmişken de aynı son adım; o anki kilit günü adımlarda geçmez
+      ---
+      duration_ms: 0.964331
+      type: 'test'
+      ...
+    # Subtest: E16 kullanıcının kendi Vazgeç'i 'Neden Duruyor' diye yazılmaz; öbür kartların başlığı aynen
+    ok 2 - E16 kullanıcının kendi Vazgeç'i 'Neden Duruyor' diye yazılmaz; öbür kartların başlığı aynen
+      ---
+      duration_ms: 0.45791
+      type: 'test'
+      ...
+    # Subtest: E17 durduran neden yokken bölüm 'is-bos'; bir neden ya da özet varken değil
+    ok 3 - E17 durduran neden yokken bölüm 'is-bos'; bir neden ya da özet varken değil
+      ---
+      duration_ms: 0.830445
+      type: 'test'
+      ...
+    1..3
+ok 25 - E4, E16, E17: devir düzeltme oturumunun cümleleri
+  ---
+  duration_ms: 2.399307
+  type: 'suite'
+  ...
+# Subtest: W1, W2, W4: elle gönderilen hazır WhatsApp metinleri bakiyeye uyar
+    # Subtest: W1 Gecikmiş Borç: gecikmesi olmayana gecikme cümlesi yazılmaz; olana kalem ve tutarla yazılır
+    ok 1 - W1 Gecikmiş Borç: gecikmesi olmayana gecikme cümlesi yazılmaz; olana kalem ve tutarla yazılır
+      ---
+      duration_ms: 0.786292
+      type: 'test'
+      ...
+    # Subtest: W2 bakiyesi sıfır ve alacaklı cari
+    ok 2 - W2 bakiyesi sıfır ve alacaklı cari
+      ---
+      duration_ms: 0.198802
+      type: 'test'
+      ...
+    # Subtest: W4 Ödeme Hatırlatma: teşekkür yalnız borçluya; sıradaki taksit cümlesi aynen
+    ok 3 - W4 Ödeme Hatırlatma: teşekkür yalnız borçluya; sıradaki taksit cümlesi aynen
+      ---
+      duration_ms: 6.128736
+      type: 'test'
+      ...
+    # Subtest: hazır metnin iç yer tutucuları kullanıcının değişken düğmelerine eklenmez
+    ok 4 - hazır metnin iç yer tutucuları kullanıcının değişken düğmelerine eklenmez
+      ---
+      duration_ms: 0.21178
+      type: 'test'
+      ...
+    1..4
+ok 26 - W1, W2, W4: elle gönderilen hazır WhatsApp metinleri bakiyeye uyar
+  ---
+  duration_ms: 7.488954
+  type: 'suite'
+  ...
+# Subtest: F1: 'POS Geçişini Onaylama' yetkisi ekranda görünür, kapısı ve kayıtlı değerler aynı
+    # Subtest: katalog: adı ve açıklaması; ekstre yetkisi gizli kalır
+    ok 1 - katalog: adı ve açıklaması; ekstre yetkisi gizli kalır
+      ---
+      duration_ms: 5.227955
+      type: 'test'
+      ...
+    # Subtest: eski ekranın çıkardığı iki yetki: onay ucu 403; yalnız ekstre çıkarılmışken ve yeni kullanıcıda yetki kapısı geçilir
+    ok 2 - eski ekranın çıkardığı iki yetki: onay ucu 403; yalnız ekstre çıkarılmışken ve yeni kullanıcıda yetki kapısı geçilir
+      ---
+      duration_ms: 280.658422
+      type: 'test'
+      ...
+    1..2
+ok 27 - F1: 'POS Geçişini Onaylama' yetkisi ekranda görünür, kapısı ve kayıtlı değerler aynı
+  ---
+  duration_ms: 920.894085
+  type: 'suite'
+  ...
+# (node:5953) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: yetki modeli (birim)
+    # Subtest: havuz her yetkiyi bir kez, açıklamasıyla listeler
+    ok 1 - havuz her yetkiyi bir kez, açıklamasıyla listeler
+      ---
+      duration_ms: 1.343143
+      type: 'test'
+      ...
+    # Subtest: v2.0.7 dizi biçimi eklenen sayılır; yönetime özgü ve bilinmeyen yetkiler atılır
+    ok 2 - v2.0.7 dizi biçimi eklenen sayılır; yönetime özgü ve bilinmeyen yetkiler atılır
+      ---
+      duration_ms: 0.433728
+      type: 'test'
+      ...
+    # Subtest: yönetici her zaman tüm yetkilere sahip; kişiye özel ayar yöneticiye uygulanmaz
+    ok 3 - yönetici her zaman tüm yetkilere sahip; kişiye özel ayar yöneticiye uygulanmaz
+      ---
+      duration_ms: 0.235203
+      type: 'test'
+      ...
+    # Subtest: personel: rol + eklenen − kaldırılan; yönetime özgü yetki eklenemez
+    ok 4 - personel: rol + eklenen − kaldırılan; yönetime özgü yetki eklenemez
+      ---
+      duration_ms: 0.282788
+      type: 'test'
+      ...
+    1..4
+ok 28 - yetki modeli (birim)
+  ---
+  duration_ms: 3.219437
+  type: 'suite'
+  ...
+# Subtest: yetki havuzu ve kullanıcı yönetimi (API)
+    # Subtest: roller: 4 yerleşik rol ve gruplu havuz; yönetim yetkileri kilitli
+    ok 1 - roller: 4 yerleşik rol ve gruplu havuz; yönetim yetkileri kilitli
+      ---
+      duration_ms: 13.990617
+      type: 'test'
+      ...
+    # Subtest: özel rol: oluşturulur, yönetim yetkisi verilemez, ad çakışmaz; kullanıcıya atanınca yetkileri uygulanır
+    ok 2 - özel rol: oluşturulur, yönetim yetkisi verilemez, ad çakışmaz; kullanıcıya atanınca yetkileri uygulanır
+      ---
+      duration_ms: 357.444096
+      type: 'test'
+      ...
+    # Subtest: kişiye özel: rolden yetki kaldırılır ve yetki eklenir; sunucu her uçta uygular
+    ok 3 - kişiye özel: rolden yetki kaldırılır ve yetki eklenir; sunucu her uçta uygular
+      ---
+      duration_ms: 285.752662
+      type: 'test'
+      ...
+    # Subtest: ANLIK DURUM kartı yalnız yönetici; yeni kullanıcı formunda kişiye özel yetkiyle oluşturulur
+    ok 4 - ANLIK DURUM kartı yalnız yönetici; yeni kullanıcı formunda kişiye özel yetkiyle oluşturulur
+      ---
+      duration_ms: 272.20477
+      type: 'test'
+      ...
+    # Subtest: ✎ düzeltme: görünen ad ve kullanıcı adı değişir; yeni adla girilir, eski adla girilmez, oturum açık kalır
+    ok 5 - ✎ düzeltme: görünen ad ve kullanıcı adı değişir; yeni adla girilir, eski adla girilmez, oturum açık kalır
+      ---
+      duration_ms: 383.896641
+      type: 'test'
+      ...
+    # Subtest: silme: kendini ve son yöneticiyi silemez; açık görevde devir sorulur; geçmiş korunur; ad ve kullanıcı adı yeniden kullanılır; geri alınır
+    ok 6 - silme: kendini ve son yöneticiyi silemez; açık görevde devir sorulur; geçmiş korunur; ad ve kullanıcı adı yeniden kullanılır; geri alınır
+      ---
+      duration_ms: 739.349099
+      type: 'test'
+      ...
+    # Subtest: yetkisiz kullanıcı yönetim uçlarına erişemez
+    ok 7 - yetkisiz kullanıcı yönetim uçlarına erişemez
+      ---
+      duration_ms: 181.069454
+      type: 'test'
+      ...
+    # Subtest: Yönetim paneli yalnız yöneticide; işlem geçmişi yetkisi olan uzman denetim kaydını Raporlar'dan görür, finans raporlarını görmez
+    ok 8 - Yönetim paneli yalnız yöneticide; işlem geçmişi yetkisi olan uzman denetim kaydını Raporlar'dan görür, finans raporlarını görmez
+      ---
+      duration_ms: 560.306168
+      type: 'test'
+      ...
+    1..8
+ok 29 - yetki havuzu ve kullanıcı yönetimi (API)
+  ---
+  duration_ms: 3817.47657
+  type: 'suite'
+  ...
+# Subtest: v2.0.7 ek yetki kayıtları göçü
+    # Subtest: ['overview.view'] → { add: ['overview.view'] }: raporlar açık kalır, kart kapanır
+    ok 1 - ['overview.view'] → { add: ['overview.view'] }: raporlar açık kalır, kart kapanır
+      ---
+      duration_ms: 813.637394
+      type: 'test'
+      ...
+    1..1
+ok 30 - v2.0.7 ek yetki kayıtları göçü
+  ---
+  duration_ms: 852.151286
+  type: 'suite'
+  ...
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: MS / UX ORTA-2 — oturumun Dönem Kilidi (kâhin: aynı adımlar devirden önce)
+    # Subtest: ön koşul (ders 59): yenilemeden önceki yeni yıl kâhinden FARKLI; kart ve iade kâhinle aynı
+    ok 1 - ön koşul (ders 59): yenilemeden önceki yeni yıl kâhinden FARKLI; kart ve iade kâhinle aynı
+      ---
+      duration_ms: 192.570489
+      type: 'test'
+      ...
+    # Subtest: oturum açılır; işin görünümünde devirdeki kilit; kilitli günün kaydı oturumun uygulanabilir adımlarıyla reddedilir
+    ok 2 - oturum açılır; işin görünümünde devirdeki kilit; kilitli günün kaydı oturumun uygulanabilir adımlarıyla reddedilir
+      ---
+      duration_ms: 245.013353
+      type: 'test'
+      ...
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kilit yalnız oturumun kopyasında değişir (çalışma yılı ve arşiv aynı); düzeltmeler kabul; gelecek gün 400
+    ok 3 - kilit yalnız oturumun kopyasında değişir (çalışma yılı ve arşiv aynı); düzeltmeler kabul; gelecek gün 400
+      ---
+      duration_ms: 5489.821253
+      type: 'test'
+      ...
+    # Subtest: izinsiz uç yine 403 (Dönem Kilidi dışındaki yönetim uçları kapalı)
+    ok 4 - izinsiz uç yine 403 (Dönem Kilidi dışındaki yönetim uçları kapalı)
+      ---
+      duration_ms: 7.129277
+      type: 'test'
+      ...
+    # Subtest: Bitir: yeni yıl kâhinle AYNI (açılışlar, bakiyeler, kart, Açık Faturalar); arşiv yeniden 31.12'de kilitli
+    ok 5 - Bitir: yeni yıl kâhinle AYNI (açılışlar, bakiyeler, kart, Açık Faturalar); arşiv yeniden 31.12'de kilitli
+      ---
+      duration_ms: 2363.901089
+      type: 'test'
+      ...
+    # Subtest: dondurmayı Bitir tamamladı: yenilemenin kaynağında bekleyen koşu yok, AYNI koşu bitti, donmuş kart fiyatı kilit anındaki 100 (kart 150)
+    ok 6 - dondurmayı Bitir tamamladı: yenilemenin kaynağında bekleyen koşu yok, AYNI koşu bitti, donmuş kart fiyatı kilit anındaki 100 (kart 150)
+      ---
+      duration_ms: 6.033757
+      type: 'test'
+      ...
+    1..6
+ok 31 - MS / UX ORTA-2 — oturumun Dönem Kilidi (kâhin: aynı adımlar devirden önce)
+  ---
+  duration_ms: 17802.204129
+  type: 'suite'
+  ...
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: MS / UX ORTA-2 — kilit geri konmadan Bitir; durma kartının kilit adımı
+    # Subtest: kilidi yeniden ileri almadan Bitir engellenmez: düzeltme taşınır, arşiv ve yeni yıl yine devir gününde kilitli
+    ok 1 - kilidi yeniden ileri almadan Bitir engellenmez: düzeltme taşınır, arşiv ve yeni yıl yine devir gününde kilitli
+      ---
+      duration_ms: 3810.734181
+      type: 'test'
+      ...
+    # Subtest: Bitir'in durma kartı: kilit adımı oturumun şeridini gösterir; durum sözü ve kilitsiz adım aynen
+    ok 2 - Bitir'in durma kartı: kilit adımı oturumun şeridini gösterir; durum sözü ve kilitsiz adım aynen
+      ---
+      duration_ms: 0.870825
+      type: 'test'
+      ...
+    # Subtest: Bitir'in durma kartı: 'Nereye' çalışma yılının Dönem Kilidi değil, oturum; öbür hedefler aynen
+    ok 3 - Bitir'in durma kartı: 'Nereye' çalışma yılının Dönem Kilidi değil, oturum; öbür hedefler aynen
+      ---
+      duration_ms: 0.602062
+      type: 'test'
+      ...
+    1..3
+ok 32 - MS / UX ORTA-2 — kilit geri konmadan Bitir; durma kartının kilit adımı
+  ---
+  duration_ms: 3812.611299
+  type: 'suite'
+  ...
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: MS / UX ORTA-2 — etkin Kural Farkı Düzeltme Fişi (2.4.9 → 2.5.1'in gerçek verisi, 001): oturumun reddi uygulanabilir yolu yazar, o yol yürür
+    # Subtest: fişin düzelttiği güne (30.12) kilit kabul; 19.12 ret — adımlar oturumun; Vazgeç → Devri Geri Al → Ters Kaydet → 20.12 kaydı → yeniden devir: kayıt açılışta
+    ok 1 - fişin düzelttiği güne (30.12) kilit kabul; 19.12 ret — adımlar oturumun; Vazgeç → Devri Geri Al → Ters Kaydet → 20.12 kaydı → yeniden devir: kayıt açılışta
+      ---
+      duration_ms: 7987.608669
+      type: 'test'
+      ...
+    1..1
+ok 33 - MS / UX ORTA-2 — etkin Kural Farkı Düzeltme Fişi (2.4.9 → 2.5.1'in gerçek verisi, 001): oturumun reddi uygulanabilir yolu yazar, o yol yürür
+  ---
+  duration_ms: 7987.930188
+  type: 'suite'
+  ...
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: MS / UX ORTA-2 — oturumda kilit birden çok kez değişir, kart fiyatı da değişir: donmuş değerleme kâhinle aynı (S236 = A)
+    # Subtest: ay ay ileri, arada 150'den alış: ara günün stok değeri 1.000,00 — oturumda ve arşivde kâhinle aynı
+    ok 1 - ay ay ileri, arada 150'den alış: ara günün stok değeri 1.000,00 — oturumda ve arşivde kâhinle aynı
+      ---
+      duration_ms: 11167.297904
+      type: 'test'
+      ...
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: fiyat 150'den sonra kilit 30.12'ye geri, sonra ileri: ara günün stok değeri 1.000,00 — oturumda ve arşivde kâhinle aynı
+    ok 2 - fiyat 150'den sonra kilit 30.12'ye geri, sonra ileri: ara günün stok değeri 1.000,00 — oturumda ve arşivde kâhinle aynı
+      ---
+      duration_ms: 13325.72864
+      type: 'test'
+      ...
+    1..2
+ok 34 - MS / UX ORTA-2 — oturumda kilit birden çok kez değişir, kart fiyatı da değişir: donmuş değerleme kâhinle aynı (S236 = A)
+  ---
+  duration_ms: 24493.645526
+  type: 'suite'
+  ...
+# (node:6055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: MS / UX DÜŞÜK — devirli dosyada Kapatılacak Fatura seçeneğinin Kalan'ı tek borç sırasından
+    # Subtest: bağsız Ocak tahsilatı seçenekte düşülür: Kalan 500 = Açık Faturalar; bütünüyle kapanan kalem listeden çıkar
+    ok 1 - bağsız Ocak tahsilatı seçenekte düşülür: Kalan 500 = Açık Faturalar; bütünüyle kapanan kalem listeden çıkar
+      ---
+      duration_ms: 2466.656119
+      type: 'test'
+      ...
+    1..1
+ok 35 - MS / UX DÜŞÜK — devirli dosyada Kapatılacak Fatura seçeneğinin Kalan'ı tek borç sırasından
+  ---
+  duration_ms: 2466.850582
+  type: 'suite'
+  ...
+# Subtest: Telefon yazısı → WhatsApp numarası
+    # Subtest: tek numara: 'Kime?' kutusu ve sunucu her yazımı, kart ve pencere '+' ile yazılanı ve Türk cebini aynı okur
+    ok 1 - tek numara: 'Kime?' kutusu ve sunucu her yazımı, kart ve pencere '+' ile yazılanı ve Türk cebini aynı okur
+      ---
+      duration_ms: 5.423513
+      type: 'test'
+      ...
+    # Subtest: '+' başka yazının içinde: oda sayısı ve enerji sınıfı ülke kodu sayılmaz; iki numara karışmaz; arkadaki sayı numaraya eklenmez
+    ok 2 - '+' başka yazının içinde: oda sayısı ve enerji sınıfı ülke kodu sayılmaz; iki numara karışmaz; arkadaki sayı numaraya eklenmez
+      ---
+      duration_ms: 1.396716
+      type: 'test'
+      ...
+    # Subtest: '+' olmayan yazı kartta 2.5.3 ile aynı: tesisat no, IBAN, tarih, 00'lı yazım, sabit hat, satır sonu (120.000 tohumlu yazı)
+    ok 3 - '+' olmayan yazı kartta 2.5.3 ile aynı: tesisat no, IBAN, tarih, 00'lı yazım, sabit hat, satır sonu (120.000 tohumlu yazı)
+      ---
+      duration_ms: 1749.353855
+      type: 'test'
+      ...
+    # Subtest: oda sayısı, enerji sınıfı ve yalnız '+' Türk numarasının okunuşunu değiştirmez (60.000 tohumlu yazı)
+    ok 4 - oda sayısı, enerji sınıfı ve yalnız '+' Türk numarasının okunuşunu değiştirmez (60.000 tohumlu yazı)
+      ---
+      duration_ms: 882.439922
+      type: 'test'
+      ...
+    # Subtest: pencere bitişiğinde başka rakam olan yazıyı numara saymaz (kart 2.5.3'teki gibi okur)
+    ok 5 - pencere bitişiğinde başka rakam olan yazıyı numara saymaz (kart 2.5.3'teki gibi okur)
+      ---
+      duration_ms: 0.323178
+      type: 'test'
+      ...
+    1..5
+ok 36 - Telefon yazısı → WhatsApp numarası
+  ---
+  duration_ms: 2640.053554
+  type: 'suite'
+  ...
+# (node:6114) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.4 — şirket yetkisi adresin yazılışından bağımsızdır
+    # Subtest: okuma: hiçbir yazılışta 001'in carisi ya da kasası görünmez; kullanıcı kendi şirketini (002) görür
+    ok 1 - okuma: hiçbir yazılışta 001'in carisi ya da kasası görünmez; kullanıcı kendi şirketini (002) görür
+      ---
+      duration_ms: 106.210614
+      type: 'test'
+      ...
+    # Subtest: 001 açıkça istenirse her yazılışta 403; yönetici aynı yazılışlarla 001'i görür
+    ok 2 - 001 açıkça istenirse her yazılışta 403; yönetici aynı yazılışlarla 001'i görür
+      ---
+      duration_ms: 61.253533
+      type: 'test'
+      ...
+    # Subtest: yazma: hiçbir yazılışta 001'e kayıt girmez
+    ok 3 - yazma: hiçbir yazılışta 001'e kayıt girmez
+      ---
+      duration_ms: 513.445645
+      type: 'test'
+      ...
+    # Subtest: oturumsuz istek her yazılışta 401; okunamayan adres 400
+    ok 4 - oturumsuz istek her yazılışta 401; okunamayan adres 400
+      ---
+      duration_ms: 25.429881
+      type: 'test'
+      ...
+    # Subtest: Birleşik Rapor (ekran, PDF, Excel) Finans Raporları yetkisi ister: Yönetici ve Muhasebe görür; Avukat, Personel ve yetkisiz rol 403
+    ok 5 - Birleşik Rapor (ekran, PDF, Excel) Finans Raporları yetkisi ister: Yönetici ve Muhasebe görür; Avukat, Personel ve yetkisiz rol 403
+      ---
+      duration_ms: 721.613909
+      type: 'test'
+      ...
+    1..5
+ok 37 - 2.5.4 — şirket yetkisi adresin yazılışından bağımsızdır
+  ---
+  duration_ms: 3282.616546
+  type: 'suite'
+  ...
+# (node:6184) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: MI-2 güvenlik satırı
+    # Subtest: blob: çerçeve yalnız ana sayfada; admin, mobil ve 404 değişmez; 'self' durur (PDF önizleme, yazdırma)
+    ok 1 - blob: çerçeve yalnız ana sayfada; admin, mobil ve 404 değişmez; 'self' durur (PDF önizleme, yazdırma)
+      ---
+      duration_ms: 75.332793
+      type: 'test'
+      ...
+    1..1
+ok 38 - MI-2 güvenlik satırı
+  ---
+  duration_ms: 1123.52358
+  type: 'suite'
+  ...
+# Subtest: MI-2 işaretli alanlar
+    # Subtest: kayıt yoksa boş; kişi ve tablo başına ayrı saklanır; yinelenen ad bir kez, verilen sırayla
+    ok 1 - kayıt yoksa boş; kişi ve tablo başına ayrı saklanır; yinelenen ad bir kez, verilen sırayla
+      ---
+      duration_ms: 48.2665
+      type: 'test'
+      ...
+    # Subtest: her şirketin kendi kaydı vardır
+    ok 2 - her şirketin kendi kaydı vardır
+      ---
+      duration_ms: 390.99192
+      type: 'test'
+      ...
+    # Subtest: geçersiz gövde 400 ve hiçbir şey yazılmaz; oturumsuz 401; iz yazılmaz
+    ok 3 - geçersiz gövde 400 ve hiçbir şey yazılmaz; oturumsuz 401; iz yazılmaz
+      ---
+      duration_ms: 107.014484
+      type: 'test'
+      ...
+    # Subtest: salt okunur lisansta yalnız bu tek uç yazabilir
+    ok 4 - salt okunur lisansta yalnız bu tek uç yazabilir
+      ---
+      duration_ms: 0.502635
+      type: 'test'
+      ...
+    # Subtest: salt okunur çalışan sunucuda işaret kaydı 200, not ekleme 403
+    ok 5 - salt okunur çalışan sunucuda işaret kaydı 200, not ekleme 403
+      ---
+      duration_ms: 507.675507
+      type: 'test'
+      ...
+    # Subtest: Tümünü Sıfırla işaretleri siler
+    ok 6 - Tümünü Sıfırla işaretleri siler
+      ---
+      duration_ms: 147.856598
+      type: 'test'
+      ...
+    1..6
+ok 39 - MI-2 işaretli alanlar
+  ---
+  duration_ms: 2226.923359
+  type: 'suite'
+  ...
+# Subtest: MI-2 dizgi
+    # Subtest: programdaki blok onaylı dosyayla 4.000 karışımda birebir aynı
+    ok 1 - programdaki blok onaylı dosyayla 4.000 karışımda birebir aynı
+      ---
+      duration_ms: 2402.203308
+      type: 'test'
+      ...
+    # Subtest: iki yatay resim: 'Ekranı Doldur' açıkken iki yandan tam %10, kapalıyken 0; tek resim kırpılmaz
+    ok 2 - iki yatay resim: 'Ekranı Doldur' açıkken iki yandan tam %10, kapalıyken 0; tek resim kırpılmaz
+      ---
+      duration_ms: 2.059751
+      type: 'test'
+      ...
+    1..2
+ok 40 - MI-2 dizgi
+  ---
+  duration_ms: 2404.505974
+  type: 'suite'
+  ...
+# Subtest: MI-2 tablodaki yazı
+    # Subtest: sütun türü ve hücre yazısı derlenmiş paketle aynı (başlık × değer çaprazı)
+    ok 1 - sütun türü ve hücre yazısı derlenmiş paketle aynı (başlık × değer çaprazı)
+      ---
+      duration_ms: 29.571
+      type: 'test'
+      ...
+    1..1
+ok 41 - MI-2 tablodaki yazı
+  ---
+  duration_ms: 29.710002
+  type: 'suite'
+  ...
+# Subtest: MI-2 numaralar
+    # Subtest: karttaki yazılardan bulunan numaralar (iş emri 3.10 tablosu)
+    ok 1 - karttaki yazılardan bulunan numaralar (iş emri 3.10 tablosu)
+      ---
+      duration_ms: 2.249825
+      type: 'test'
+      ...
+    # Subtest: 'Kime?' kutusu: geçen numara ya da görünür neden
+    ok 2 - 'Kime?' kutusu: geçen numara ya da görünür neden
+      ---
+      duration_ms: 0.685874
+      type: 'test'
+      ...
+    1..2
+ok 42 - MI-2 numaralar
+  ---
+  duration_ms: 3.049398
+  type: 'suite'
+  ...
+# Subtest: yazım düzeni: başlıklarda her sözcüğün ilk harfi büyük
+    # Subtest: arayüz dosyalarında kurala uymayan ad yok
+    ok 1 - arayüz dosyalarında kurala uymayan ad yok
+      ---
+      duration_ms: 96.378471
+      type: 'test'
+      ...
+    # Subtest: hareket türü adları ve programın varsayılan adları kurala uyuyor
+    ok 2 - hareket türü adları ve programın varsayılan adları kurala uyuyor
+      ---
+      duration_ms: 4.950535
+      type: 'test'
+      ...
+    # Subtest: derlenmiş arayüz paketinde (React) alan etiketleri ve başlıklar kurala uyuyor
+    ok 3 - derlenmiş arayüz paketinde (React) alan etiketleri ve başlıklar kurala uyuyor
+      ---
+      duration_ms: 2.574246
+      type: 'test'
+      ...
+    # Subtest: Maliyet Hesap Kartı şablonunun adları kurala uyuyor
+    ok 4 - Maliyet Hesap Kartı şablonunun adları kurala uyuyor
+      ---
+      duration_ms: 5.211165
+      type: 'test'
+      ...
+    # Subtest: mobil görünümde (client/mobil) kurala uymayan ad yok
+    ok 5 - mobil görünümde (client/mobil) kurala uymayan ad yok
+      ---
+      duration_ms: 7.447828
+      type: 'test'
+      ...
+    # Subtest: rapor, PDF ve Excel başlıklarında kurala uymayan ad yok
+    ok 6 - rapor, PDF ve Excel başlıklarında kurala uymayan ad yok
+      ---
+      duration_ms: 61.123226
+      type: 'test'
+      ...
+    1..6
+ok 43 - yazım düzeni: başlıklarda her sözcüğün ilk harfi büyük
+  ---
+  duration_ms: 179.094985
+  type: 'suite'
+  ...
+1..43
+# tests 141
+# suites 43
+# pass 141
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 76723.796029

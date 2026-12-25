@@ -41,6 +41,9 @@
  "elle": {
   "A": {
    "bil/aktif/I.C": 610000,
+   "bil/bilgi": [
+    "KDV_MAHSUBU_YAPILMAMIS:2026-04"
+   ],
    "bil/kesin_degil": [],
    "bil/pasif/III.I": 10000,
    "bil/pasif/V.F": 600000,

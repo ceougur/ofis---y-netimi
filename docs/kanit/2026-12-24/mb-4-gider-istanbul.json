@@ -1,0 +1,32 @@
+{
+  "ad": "mb-4-gider-istanbul",
+  "komut": "python3 test/bagimsiz/muhasebe/test_model.py BakimB26 BakimB25 ElleSenaryolar.test_gp01_b15_gider_odemesi_temel ElleSenaryolar.test_gp02_b15_gider_odemesi_duzelt_sil_kilit ElleSenaryolar.test_gp03_b15_karsiligini_yaz ElleSenaryolar.test_gp04_b15_devir_bilgi ElleSenaryolar.test_gp05_b15_gider_odemesi_komsular ElleSenaryolar.test_s228_b23_gider_odemesi_sonradan_isaret ElleSenaryolar.test_gp06_b25_gider_alinan_para_en_son ElleSenaryolar.test_gp07_b25_gider_onceki_netlesme ElleSenaryolar.test_gp08_b25_gider_iade_borcu ElleSenaryolar.test_gp09_b25_gider_iki_odeme_sonradan ElleSenaryolar.test_gp10_b25_gider_sonradan_alinan_para ElleSenaryolar.test_gp11_b25_gider_onceki_avans ElleSenaryolar.test_gp12_b25_gider_alinan_para_devirli ElleSenaryolar.test_gp12d_b25_gider_alinan_para_devirsiz ElleSenaryolar.test_gp13_b26_gider_yil_siniri ElleSenaryolar.test_gp13k_b26_gider_yil_siniri_kilitli ElleSenaryolar.test_gp13v_b26_gider_yil_siniri_devirli ElleSenaryolar.test_gp14_b26_gider_kapanmis_borc_alacak_yaz ElleSenaryolar.test_gp15_b26_gider_s95_tahsilat ElleSenaryolar.test_gp15k_b26_gider_s95_tahsilat_kilitli ElleSenaryolar.test_gp15v_b26_gider_s95_tahsilat_devirli ElleSenaryolar.test_gp16_b26_gider_kismi_tahsilatli_iade_bagsiz ElleSenaryolar.test_gp16b_b26_gider_kismi_tahsilatli_iade_bagli ElleSenaryolar.test_gp17_b26_gider_sonradan_once_alinan_sonra_alis",
+  "commit": "7ca1622f8c5c9d032584d657c327e728271e0f27",
+  "dal": "worktree-agent-a25905c41f220ee19",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T23:42:15.962Z",
+  "sure_sn": 20.8,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 43,
+    "gecen": 43,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/mb-4/kanit/2026-12-24/mb-4-gider-istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a25905c41f220ee19",
+  "ham_cikti_sha256": "282f7b0b0a51ba3d263b7254c4b07c98871038784ead5b52f999eea7cb1f9e8e",
+  "ham_cikti_bayt": 185
+}

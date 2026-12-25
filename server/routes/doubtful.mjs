@@ -2,23 +2,25 @@
 //   POST   /api/workspace/accounts/:id/doubtful                          Şüpheli Alacağa Al { amount, date, reason, note, chequeId?, requestId? }
 //   POST   /api/workspace/accounts/:id/doubtful/:did/release             Şüpheliden Çıkar { date, note }
 //   POST   /api/workspace/accounts/:id/doubtful/:did/provision           Karşılık Ayır { amount, date, note }
-//   POST   /api/workspace/accounts/:id/doubtful/:did/write-off           Değersiz Alacak Yaz { amount, date, note }
+//   POST   /api/workspace/accounts/:id/doubtful/:did/write-off           Değersiz Alacak Yaz { amount, date, note, vatShare? } (vatShare: KDV payı 191'e — 2.5.5)
 //   DELETE /api/workspace/accounts/:id/doubtful/:did                     Sil (kayıt hatası; Silinenler'e)
 //   DELETE /api/workspace/accounts/:id/doubtful/:did/provisions/:pid      Karşılığı sil
 //   DELETE /api/workspace/accounts/:id/doubtful/:did/write-offs/:entryId  Değersiz Alacak satırını sil
 //   GET    /api/workspace/accounts/:id/doubtful                          carinin kayıtları + özet (Carileri Görme)
-//   GET    /api/workspace/accounts/:id/doubtful/:did/write-off?date=     Değersiz Alacak Yaz formunun sınırı / önerisi (2.5.1 M2; Carileri Görme)
+//   GET    /api/workspace/accounts/:id/doubtful/:did/write-off?date=&amount=  Değersiz Alacak Yaz formunun sınırı / önerisi (2.5.1 M2) ve tutarın KDV payı (2.5.5); Carileri Görme
 //   GET    /api/workspace/doubtful?from=&to=&status=open|closed|all      rapor verisi (Finans raporları)
 // Yetki (plan §3.11b/4 "cari yönetimi + muhasebe"): yazımlar Cari Yönetimi (accounts.manage) + Şüpheli Alacak İşlemleri (accounts.doubtful).
 // Bütün yazımlar bank.post içinde (istek kimliği, işlem geçmişi, dokunulan olaylar; para satırı yok). Değersiz Alacak satırı cari kartına yazılır.
 import { createDoubtful } from "../lib/bank/doubtful.mjs";
+import { createDoubtfulVat } from "../lib/bank/doubtful-vat.mjs";
 import { bankForm } from "../lib/bank/module-ref.mjs";
 import { HttpError, ok, readJson, text } from "../lib/http.mjs";
 import { canUser } from "../lib/permissions.mjs";
 import { isIsoDate } from "../lib/period.mjs";
 
-export function registerDoubtfulRoutes(router, { store, bank, auth, audit, events, period, now, trash, accounts = () => null, bankModule = () => null }) {
-  const doubtful = createDoubtful({ store, bank, period, now, accounts, trash });
+export function registerDoubtfulRoutes(router, { store, bank, auth, audit, events, period, now, trash, accounts = () => null, invoices = () => null, bankModule = () => null, companies = null, companyId = "" }) {
+  const vatShare = createDoubtfulVat({ store, companies, companyId, holdingsOf: (accountId, records) => invoices()?.doubtfulHoldingsOf?.(accountId, records) || new Map() });
+  const doubtful = createDoubtful({ store, bank, period, now, accounts, trash, vatShare });
   const banking = bankForm(bankModule);
   const ACC = "/api/workspace/accounts/:id/doubtful";
   const requireWriter = req => {
@@ -46,7 +48,7 @@ export function registerDoubtfulRoutes(router, { store, bank, auth, audit, event
     auth.requirePermission(req, "accounts.view");
     const date = text(url.searchParams.get("date"));
     if (date && !isIsoDate(date)) throw new HttpError(400, "Geçerli bir tarih seçin.", { code: "date-invalid", field: "date" });
-    ok(res, doubtful.writeOffQuote(text(params.id).slice(0, 120), params.did, date));
+    ok(res, doubtful.writeOffQuote(text(params.id).slice(0, 120), params.did, date, text(url.searchParams.get("amount")).slice(0, 40)));
   });
   router.get("/api/workspace/doubtful", async ({ req, res, url }) => {
     // Rapor Merkezi'ndeki Şüpheli Alacaklar raporuyla aynı kural (routes/report-center.mjs anyOf; yargıç 2.3.0 #11): Şüpheli Alacak İşlemleri ya da Finans Raporları.
@@ -78,9 +80,9 @@ export function registerDoubtfulRoutes(router, { store, bank, auth, audit, event
       let result = null;
       const posted = bank.post({ user, module: "doubtful", op: "create", requestId: banking.requestId(req, body), scope: `doubtful.${name}`, body: { ...body, accountId: params.id, recordId: params.did }, write: ctx => {
         const done = run(ctx, { user, accountId: params.id, did: params.did, body });
-        audit(user, `doubtful.${name}`, params.did, { accountId: params.id, amountMinor: done.minor ?? done.releasedMinor ?? 0, date: done.date, note: done.note, eventNo: done.event?.no, provisionId: done.provisionId, entryId: done.entryId });
+        audit(user, `doubtful.${name}`, params.did, { accountId: params.id, amountMinor: done.minor ?? done.releasedMinor ?? 0, date: done.date, note: done.note, eventNo: done.event?.no, provisionId: done.provisionId, entryId: done.entryId, ...(done.vatMinor ? { vatMinor: done.vatMinor } : {}) });
         // 2.5.1 M2: Değersiz Yaz yanıtı bildirim için bu yazımın tutarını ve aynı tarihle daha yazılabilecek tutarı da taşır (writeOffAfter — sınır işlevinden).
-        result = { record: done.record, ...(done.writeOffAfter ? { writtenMinor: done.minor, writeOffAfter: done.writeOffAfter } : {}) };
+        result = { record: done.record, ...(done.writeOffAfter ? { writtenMinor: done.minor, vatMinor: done.vatMinor, writeOffAfter: done.writeOffAfter } : {}) };
         return { id: params.did };
       } });
       reply(res, user, params.id, posted?.replayed ? posted : result, params.did);

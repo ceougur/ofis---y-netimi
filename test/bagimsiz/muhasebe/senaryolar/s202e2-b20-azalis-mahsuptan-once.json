@@ -96,7 +96,8 @@
   },
   {
    "kaynak": "A1",
-   "tur": "iptal"
+   "tur": "iptal",
+   "yedekten": true
   },
   {
    "ay": "2026-12",

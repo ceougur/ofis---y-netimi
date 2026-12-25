@@ -1,0 +1,32 @@
+{
+  "ad": "kucuk-e-cekirdek-Istanbul",
+  "komut": "node --test test/kucuk-255.test.mjs",
+  "commit": "869f2bb462abaa4b4865d8bab2083cc240e57401",
+  "dal": "worktree-agent-aee2ff51a58fbecef",
+  "kirli": 8,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T02:11:39.229Z",
+  "sure_sn": 5.9,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 17,
+    "gecen": 17,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/kucuk-e/kanit/2026-12-24/kucuk-e-cekirdek-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aee2ff51a58fbecef",
+  "ham_cikti_sha256": "d0f0e1abdea4f3590e3ebb136a0c05c45c0dd73d7987c0428664cf2c3edea694",
+  "ham_cikti_bayt": 6328
+}

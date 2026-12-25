@@ -1,0 +1,76 @@
+
+■ sirket — Yönetim › Şirketler: Adını / Kodunu Değiştir; şirket yetkisi (kaldır, geri koy)
+  ✓ Şirketin Adı ve Kodu 007 (1): 2 kutu kayıttaki değeri gösteriyor
+  ✓ Şirketin Adı ve Kodu 007 (1): kayıt reddedilmedi (PUT /api/companies/sirket-001 200)
+  ✓ Şirketin Adı ve Kodu 007 (1): hiçbir bilgi değişmedi
+  ✓ Şirketin Adı ve Kodu 007 (2): 2 kutu kayıttaki değeri gösteriyor
+  ✓ Şirketin Adı ve Kodu 007 (2): kayıt reddedilmedi (PUT /api/companies/sirket-001 200)
+  ✓ Şirketin Adı ve Kodu 007 (2): hiçbir bilgi değişmedi
+  ✓ Şirketin Adı ve Kodu 015 (1): 2 kutu kayıttaki değeri gösteriyor
+  ✓ Şirketin Adı ve Kodu 015 (1): kayıt reddedilmedi (PUT /api/companies/sirket-4da74c6c-7f71-41d3-8de6-c8fe9c823cf4 200)
+  ✓ Şirketin Adı ve Kodu 015 (1): hiçbir bilgi değişmedi
+  ✓ Şirketin Adı ve Kodu 015 (2): 2 kutu kayıttaki değeri gösteriyor
+  ✓ Şirketin Adı ve Kodu 015 (2): kayıt reddedilmedi (PUT /api/companies/sirket-4da74c6c-7f71-41d3-8de6-c8fe9c823cf4 200)
+  ✓ Şirketin Adı ve Kodu 015 (2): hiçbir bilgi değişmedi
+  ✓ Şirket yetkisi (1): 2 kutu kayıttaki değeri gösteriyor
+  ✓ Şirket yetkisi (1): kayıt reddedilmedi (PUT /api/companies/access/user-a039b5fc-a4ea-46eb-8032-54cd94b8a029 200, PUT /api/companies/access/user-a039b5fc-a4ea-46eb-8032-54cd94b8a029 200)
+  ✓ Şirket yetkisi (1): hiçbir bilgi değişmedi
+  ✓ Şirket yetkisi (2): 2 kutu kayıttaki değeri gösteriyor
+  ✓ Şirket yetkisi (2): kayıt reddedilmedi (PUT /api/companies/access/user-a039b5fc-a4ea-46eb-8032-54cd94b8a029 200, PUT /api/companies/access/user-a039b5fc-a4ea-46eb-8032-54cd94b8a029 200)
+  ✓ Şirket yetkisi (2): hiçbir bilgi değişmedi
+
+■ sistem — Yönetim › Sistem: Ofis Adı, Eksi Bakiye Denetimi, Ağ Bağlantısı, Güncellemeler, Dönem Kilidi
+  ✓ Ofis Adı (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Ofis Adı (1): kayıt reddedilmedi (PUT /api/admin/office 200)
+  ✓ Ofis Adı (1): hiçbir bilgi değişmedi
+  ✓ Ofis Adı (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Ofis Adı (2): kayıt reddedilmedi (PUT /api/admin/office 200)
+  ✓ Ofis Adı (2): hiçbir bilgi değişmedi
+  ✓ Eksi Bakiye Denetimi (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Eksi Bakiye Denetimi (1): kayıt reddedilmedi (PUT /api/admin/negative-policy 200)
+  ✓ Eksi Bakiye Denetimi (1): hiçbir bilgi değişmedi
+  ✓ Eksi Bakiye Denetimi (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Eksi Bakiye Denetimi (2): kayıt reddedilmedi (PUT /api/admin/negative-policy 200)
+  ✓ Eksi Bakiye Denetimi (2): hiçbir bilgi değişmedi
+  ✓ Ağ: elle vekil sunucu (parolalı) (1): 4 kutu kayıttaki değeri gösteriyor
+  ✓ Ağ: elle vekil sunucu (parolalı) (1): kayıt reddedilmedi (PUT /api/admin/network 200)
+  ✓ Ağ: elle vekil sunucu (parolalı) (1): hiçbir bilgi değişmedi
+  ✓ Ağ: elle vekil sunucu (parolalı) (2): 4 kutu kayıttaki değeri gösteriyor
+  ✓ Ağ: elle vekil sunucu (parolalı) (2): kayıt reddedilmedi (PUT /api/admin/network 200)
+  ✓ Ağ: elle vekil sunucu (parolalı) (2): hiçbir bilgi değişmedi
+  ✓ Ağ: vekil sunucu kapalı, kayıtlı adres duruyor (1): 3 kutu kayıttaki değeri gösteriyor
+  ✓ Ağ: vekil sunucu kapalı, kayıtlı adres duruyor (1): kayıt reddedilmedi (PUT /api/admin/network 200)
+  ✓ Ağ: vekil sunucu kapalı, kayıtlı adres duruyor (1): hiçbir bilgi değişmedi
+  ✓ Ağ: vekil sunucu kapalı, kayıtlı adres duruyor (2): 3 kutu kayıttaki değeri gösteriyor
+  ✓ Ağ: vekil sunucu kapalı, kayıtlı adres duruyor (2): kayıt reddedilmedi (PUT /api/admin/network 200)
+  ✓ Ağ: vekil sunucu kapalı, kayıtlı adres duruyor (2): hiçbir bilgi değişmedi
+  ✓ Güncelleme ayarı: Otomatik Güncelleme (kapat, aç) ve kanal (1): 2 kutu kayıttaki değeri gösteriyor
+  ✓ Güncelleme ayarı: Otomatik Güncelleme (kapat, aç) ve kanal (1): kayıt reddedilmedi (PUT /api/admin/update/settings 200, PUT /api/admin/update/settings 200)
+  ✓ Güncelleme ayarı: Otomatik Güncelleme (kapat, aç) ve kanal (1): hiçbir bilgi değişmedi
+  ✓ Güncelleme ayarı: Otomatik Güncelleme (kapat, aç) ve kanal (2): 2 kutu kayıttaki değeri gösteriyor
+  ✓ Güncelleme ayarı: Otomatik Güncelleme (kapat, aç) ve kanal (2): kayıt reddedilmedi (PUT /api/admin/update/settings 200, PUT /api/admin/update/settings 200)
+  ✓ Güncelleme ayarı: Otomatik Güncelleme (kapat, aç) ve kanal (2): hiçbir bilgi değişmedi
+  ✓ Dönem kilidi: aynı günle yeniden Kilitle (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Dönem kilidi: aynı günle yeniden Kilitle (1): kayıt reddedilmedi (PUT /api/admin/period-lock 200)
+  ✓ Dönem kilidi: aynı günle yeniden Kilitle (1): hiçbir bilgi değişmedi
+  ✓ Dönem kilidi: aynı günle yeniden Kilitle (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Dönem kilidi: aynı günle yeniden Kilitle (2): kayıt reddedilmedi (PUT /api/admin/period-lock 200)
+  ✓ Dönem kilidi: aynı günle yeniden Kilitle (2): hiçbir bilgi değişmedi
+
+■ kart-notu — Karttaki not kutusu (haciz takipli sektör): Notu Kaydet — kayıtlı notla ve notsuz
+  ✓ Kart notu (kayıtlı not) (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Kart notu (kayıtlı not) (1): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Kart notu (kayıtlı not) (1): hiçbir bilgi değişmedi
+  ✓ Kart notu (kayıtlı not) (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Kart notu (kayıtlı not) (2): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Kart notu (kayıtlı not) (2): hiçbir bilgi değişmedi
+  ✓ Kart notu (not yazılmamış; kutuda tablodaki açıklama) (1): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Kart notu (not yazılmamış; kutuda tablodaki açıklama) (1): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Kart notu (not yazılmamış; kutuda tablodaki açıklama) (1): hiçbir bilgi değişmedi
+  ✓ Kart notu (not yazılmamış; kutuda tablodaki açıklama) (2): 1 kutu kayıttaki değeri gösteriyor
+  ✓ Kart notu (not yazılmamış; kutuda tablodaki açıklama) (2): kayıt reddedilmedi (yazma isteği yok)
+  ✓ Kart notu (not yazılmamış; kutuda tablodaki açıklama) (2): hiçbir bilgi değişmedi
+  ✓ sayfada betik hatası yok
+
+Koşulan adım: 3
+67 geçti, 0 kaldı

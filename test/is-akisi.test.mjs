@@ -32,7 +32,8 @@ describe("iş akışı (v2.0.7)", () => {
     okk((await get("/api/workspace/overview/ekstre?preset=thisMonth")).status === 400, "cari seçilmeden ekstre anlaşılır hata");
     const catalog = (await get("/api/workspace/report-center")).data.reports;
     for (const r of catalog) {
-      const q = r.params.includes("account") ? "?preset=all&account=yok" : "?preset=all";
+      // 2.5.5 (S208 = B): Gelir Tablosu tek mali yıllıktır; "Tüm Zamanlar" yok.
+      const q = r.presets === "fiscal" ? "?preset=thisYear" : r.params.includes("account") ? "?preset=all&account=yok" : "?preset=all";
       const res = await get(`/api/workspace/report-center/${r.id}${q}`);
       okk(res.status === 200 || (r.params.includes("account") && [400, 404].includes(res.status)), `boş rapor ${r.id}: ${res.status} ${res.error || ""}`);
     }

@@ -13,6 +13,7 @@
 //                  (aynı gün); yalnız en son etkin mahsup geri alınır ve en son mahsuptan önceki aya yeni mahsup yapılmaz (190 zinciri bozulmasın);
 //                  dönem kilidiyle uyumlu (ay sonu kilitliyse 409).
 // Yetki: tax.manage (yönetici + muhasebe; personel değil). Bankadan ödemede ayrıca bank.move, Kasa'dan ödemede cash.manage.
+import { vatPeriodMap } from "../lib/invoice-cancel.mjs";
 import { HttpError, limited, ok, readJson, text } from "../lib/http.mjs";
 import { canUser } from "../lib/permissions.mjs";
 import { parseMinor } from "../lib/minor.mjs";
@@ -20,6 +21,7 @@ import { roundMoney } from "../lib/money.mjs";
 import { TAX_TYPES } from "../lib/bank/voucher.mjs";
 import { taxOf, vatOffsetLines } from "../lib/general-ledger.mjs";
 import { systemClock } from "../lib/clock.mjs";
+import { openingTaxShares, spreadUnsplit, taxTypeOfMemo } from "../lib/tax-shares.mjs";
 import { vatCarryAt, vatCarryWalk, vatOpeningResidue } from "../lib/vat-carry.mjs";
 
 /**
@@ -48,7 +50,6 @@ const dayText = iso => (iso ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slic
 // 2.5.2 D4a tur 2 (G-3): bir önceki gün (YYYY-MM-DD; UTC takvim aritmetiği — saat dilimi yok).
 const previousDay = iso => new Date(Date.parse(`${iso}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
 const tlText = minor => `${new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(minor / 100).replace("-", "−")} TL`;
-const TYPE_OF_LABEL = new Map(Object.entries(TAX_TYPES).map(([key, label]) => [label, key]));
 const bad = (status, message, code, extra = {}) => new HttpError(status, message, { code, ...extra });
 /**
  * 2.5.1 M1 tur 2 — S-M1-1 (kullanıcıya soruldu 27.11.2026; ÖNERİ B uygulanıyor, kullanıcı değiştirebilir): KDV Özeti'nde mahsup fişi kesilmemiş ayların "Önceki Dönemden
@@ -71,10 +72,11 @@ export function registerTaxRoutes(router, { store, auth, audit, events, bank, pe
   // ---------- 360 bakiyesi (türe göre; uyarı için) ----------
   /**
    * Ödenecek vergi (kuruş, alacak artı): KDV = alıcı olarak kesilen tevkifat (2 No.lu) + etkin mahsupların ödenecek KDV'si − ödenen KDV; Muhtasar ve
-   * Stopaj = alış faturalarındaki stopaj − ödenen; toplam = 360'ın alacak bakiyesi (Diğer Vergi bununla karşılaştırılır).
+   * Stopaj = alış faturalarındaki stopaj − ödenen; toplam = 360'ın alacak bakiyesi (Diğer Vergi bununla karşılaştırılır). Devredilmiş dosyada geçen yılın borcu devrin açılışındadır
+   * (lib/tax-shares.mjs) ve türüyle eklenir; türü yazılmamış açılış (2.5.4 ve öncesinin devri) KDV'de gösterilir, stopaj ödemesine de sorulmaz (unsplit: hâlâ kullanılabilen pay).
    */
   function balances() {
-    const out = { kdv: 0, muhtasar: 0, other: 0, total: 0, paid: { kdv: 0, muhtasar: 0, other: 0 } };
+    const out = { kdv: 0, muhtasar: 0, other: 0, total: 0, unsplit: 0, paid: { kdv: 0, muhtasar: 0, other: 0 } };
     if (has("invoices")) {
       const c = column => `CAST(ROUND(${column} * 100) AS INTEGER)`;
       const row = store.get(
@@ -88,8 +90,7 @@ export function registerTaxRoutes(router, { store, auth, audit, events, bank, pe
     if (has("vat_offsets")) out.kdv += Number(store.get("SELECT COALESCE(SUM(payable_minor), 0) AS n FROM vat_offsets WHERE status = 'active'").n) || 0;
     if (has("bank_lines")) {
       for (const row of store.all("SELECT memo, SUM(CASE side WHEN 'D' THEN try_minor ELSE -try_minor END) AS n FROM bank_lines WHERE gl = '360' AND role = 'tax_payable' GROUP BY memo")) {
-        const type = TYPE_OF_LABEL.get(String(row.memo || "").replace(/^Ödenen Vergi · /, "")) || "other";
-        out.paid[type] += Number(row.n) || 0;
+        out.paid[taxTypeOfMemo(row.memo)] += Number(row.n) || 0;
       }
     }
     if (has("cash_entries") && store.all("PRAGMA table_info(cash_entries)").some(column => column.name === "tax_json")) {
@@ -98,18 +99,21 @@ export function registerTaxRoutes(router, { store, auth, audit, events, bank, pe
         if (tax) out.paid[TAX_TYPES[tax.type] ? tax.type : "other"] += tax.taxMinor;
       }
     }
-    const accrued = out.kdv + out.muhtasar;
+    const opening = openingTaxShares(store);
+    const accrued = out.kdv + out.muhtasar + opening.kdv + opening.muhtasar + opening.other + opening.unsplit;
     const paid = out.paid.kdv + out.paid.muhtasar + out.paid.other;
     out.total = accrued - paid;
-    out.kdv -= out.paid.kdv;
-    out.muhtasar -= out.paid.muhtasar;
+    const spread = spreadUnsplit({ kdv: out.kdv + opening.kdv - out.paid.kdv, muhtasar: out.muhtasar + opening.muhtasar - out.paid.muhtasar, unsplit: opening.unsplit });
+    out.kdv = spread.kdv;
+    out.muhtasar = spread.muhtasar;
+    out.unsplit = Math.max(0, Math.min(spread.left, out.total));
     out.other = out.total;
     return out;
   }
   const exceedsCheck = (body, taxMinor, taxType) => {
     if (body?.exceedOk === true) return;
     const b = balances();
-    const room = taxType === "other" ? b.total : b[taxType];
+    const room = taxType === "other" ? b.total : taxType === "muhtasar" ? b.muhtasar + b.unsplit : b[taxType];
     if (taxMinor > room) {
       const label = TAX_TYPES[taxType];
       throw bad(409, `${label} için ödenecek vergi bakiyesi (360) ${tlText(Math.max(0, room))}; ödenen ${tlText(taxMinor)} bu bakiyeyi aşıyor. Tahakkuk programa girilmemiş olabilir (ör. beyanname tutarı). Yine de kaydedilsin mi?`, "tax-exceeds", { balanceMinor: room, amountMinor: taxMinor, taxType });
@@ -123,6 +127,7 @@ export function registerTaxRoutes(router, { store, auth, audit, events, bank, pe
     ok(res, {
       types: Object.entries(TAX_TYPES).map(([key, label]) => ({ key, label, balanceMinor: key === "other" ? b.total : b[key] })),
       totalMinor: b.total,
+      unsplitMinor: b.unsplit,
       offsets: offsetList(),
       today: today(),
     });
@@ -184,8 +189,7 @@ export function registerTaxRoutes(router, { store, auth, audit, events, bank, pe
   // 2.5.0 Ç7b tur 2d (KG-7 = A, KDVK 29/3; EK-1 M8 (2): V-01 satırları dönem etiketine göre; docs/erp/C7B-FATURA-TASARIM.md §14.3): "KDV İndirim Dönemi" belge ayından farklı kesilmiş alış
   // faturaları — maddenin 191'i dönem ayının mahsubuna girer (defter maddesi DEĞİŞMEZ: 191 belge tarihinde). Tek toplu sorgu (ders 47); sütun yoksa (göç 52 öncesi şema) dönem yok.
   function vatPeriods() {
-    if (!has("invoices") || !store.all("PRAGMA table_info(invoices)").some(column => column.name === "vat_period")) return new Map();
-    return new Map(store.all("SELECT id, vat_period AS period FROM invoices WHERE kind = 'purchase' AND status = 'issued' AND vat_period <> '' AND vat_period <> substr(issue_date, 1, 7)").map(row => [`invoice:${row.id}`, row.period]));
+    return has("invoices") ? vatPeriodMap(store) : new Map();
   }
   function figureTable(entries) {
     const months = new Map();
@@ -221,7 +225,8 @@ export function registerTaxRoutes(router, { store, auth, audit, events, bank, pe
     return {
       opening: () => opening,
       // 2.5.1 M1: 391 / 191 satırı olan aylar (mahsup fişleri hariç; "KDV İndirim Dönemi" ayıyla) — KDV Özeti'nin hareketli ayları.
-      months: () => [...months.keys()],
+      // 2.5.5: 391 ve 191 neti ikisi de 0 olan ay (tek faturası aynı ay iptal edilmiş) hareketli değildir — mahsup o ayı zaten "KDV hareketi yok" diye reddeder.
+      months: () => [...months].filter(([, row]) => row.out || row.input).map(([month]) => month),
       oncekiYilMahsupsuz: () => [...oldPeriods].sort(),
       of(month) {
         const from = `${month}-01`;

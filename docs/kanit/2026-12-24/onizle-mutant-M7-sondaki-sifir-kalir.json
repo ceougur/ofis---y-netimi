@@ -1,0 +1,143 @@
+{
+  "ad": "onizle-mutant-M7-sondaki-sifir-kalir",
+  "komut": "node test/e2e/senaryo-onizle-255.mjs",
+  "commit": "b1d28b5ccbb57816284b165e40c267539515d862",
+  "dal": "HEAD",
+  "kirli": 1,
+  "izlenmeyen": 3,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T02:22:45.021Z",
+  "sure_sn": 22.3,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 57,
+    "gecen": 36,
+    "basarisiz": 21,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 21 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "O1 hepsi açık: SaxonJS ile aynı — satır 112: çizici /html/body/div/table/tbody/tr/td \"2,0000 Adet\" ≠ SaxonJS /html/body/div/table/tbody/tr/td \"2 Adet\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O1 logo kapalı: SaxonJS ile aynı — satır 110: çizici /html/body/div/table/tbody/tr/td \"2,0000 Adet\" ≠ SaxonJS /html/body/div/table/tbody/tr/td \"2 Adet\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O1 banka kapalı: SaxonJS ile aynı — satır 112: çizici /html/body/div/table/tbody/tr/td \"2,0000 Adet\" ≠ SaxonJS /html/body/div/table/tbody/tr/td \"2 Adet\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O1 alt not kapalı: SaxonJS ile aynı — satır 112: çizici /html/body/div/table/tbody/tr/td \"2,0000 Adet\" ≠ SaxonJS /html/body/div/table/tbody/tr/td \"2 Adet\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O1 kaşe e-Faturada açık: SaxonJS ile aynı — satır 114: çizici /html/body/div/table/tbody/tr/td \"2,0000 Adet\" ≠ SaxonJS /html/body/div/table/tbody/tr/td \"2 Adet\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O2: ilk kalem miktar “2 Adet”, birim fiyat “500,00 TL” — 1 | Örnek Ürün (URN-001) | 2,0000 Adet | 500,0000 TL |  |  | %20,00 | 200,00 TL |  | 1.000,00 TL",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O3 küçük birim fiyat: SaxonJS ile aynı — satır 114: çizici /html/body/div/table/tbody/tr/td \"1.234,5000 Adet\" ≠ SaxonJS /html/body/div/table/tbody/tr/td \"1.234,5 Adet\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O3: miktar “1.234,5000 Adet”, birim fiyat “0,0745 TL”, iskonto “%12,50”",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O3 iskonto %7 (SaxonJS’in “%7,0” yazımı dışında): SaxonJS ile aynı — satır 114: çizici /html/body/div/table/tbody/tr/td \"2,0000 Adet\" ≠ SaxonJS /html/body/div/table/tbody/tr/td \"2 Adet\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O3: iskonto “%7,00”",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O4 e-Arşiv (şahıs firması): SaxonJS ile aynı — satır 127: çizici /html/body/div/table/tbody/tr/td \"2,0000 Adet\" ≠ SaxonJS /html/body/div/table/tbody/tr/td \"2 Adet\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O4 iade: SaxonJS ile aynı — satır 119: çizici /html/body/div/table/tbody/tr/td \"1,0000 Adet\" ≠ SaxonJS /html/body/div/table/tbody/tr/td \"1 Adet\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O4 tevkifatlı: SaxonJS ile aynı — satır 114: çizici /html/body/div/table/tbody/tr/td \"2,0000 Adet\" ≠ SaxonJS /html/body/div/table/tbody/tr/td \"2 Adet\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O4 istisnalı: SaxonJS ile aynı — satır 114: çizici /html/body/div/table/tbody/tr/td \"2,0000 Adet\" ≠ SaxonJS /html/body/div/table/tbody/tr/td \"2 Adet\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O4 dövizli: SaxonJS ile aynı — satır 114: çizici /html/body/div/table/tbody/tr/td \"2,0000 Adet\" ≠ SaxonJS /html/body/div/table/tbody/tr/td \"2 Adet\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O4 iki ödeme şekli: SaxonJS ile aynı — satır 114: çizici /html/body/div/table/tbody/tr/td \"1,0000 Adet\" ≠ SaxonJS /html/body/div/table/tbody/tr/td \"1 Adet\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O4 çok satırlı, üç KDV oranı: SaxonJS ile aynı — satır 114: çizici /html/body/div/table/tbody/tr/td \"0,7500 Adet\" ≠ SaxonJS /html/body/div/table/tbody/tr/td \"0,75 Adet\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O4b 0.5 USD × 41.05: SaxonJS ile aynı — satır 114: çizici /html/body/div/table/tbody/tr/td \"1,0000 Adet\" ≠ SaxonJS /html/body/div/table/tbody/tr/td \"1 Adet\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O4b 0.29 USD × 34.5: SaxonJS ile aynı — satır 114: çizici /html/body/div/table/tbody/tr/td \"1,0000 Adet\" ≠ SaxonJS /html/body/div/table/tbody/tr/td \"1 Adet\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O6: SaxonJS ile aynı — satır 112: çizici /html/body/div/table/tbody/tr/td \"2,0000 Adet\" ≠ SaxonJS /html/body/div/table/tbody/tr/td \"2 Adet\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "O8 390: iç genişlik×yükseklik×görünen — çizici 573×732×374, SaxonJS 525×732×374",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "senaryo-onizle-255: 36 geçti, 21 kaldı",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-24/onizle-mutant-M7-sondaki-sifir-kalir.log",
+  "klasor": "/root/destek-ortam/onizle/eski",
+  "ham_cikti_sha256": "d6d717469b9fe6828aeaf89f8c44817b48350e5a4011391e44fe0449e396d6b6",
+  "ham_cikti_bayt": 6437
+}

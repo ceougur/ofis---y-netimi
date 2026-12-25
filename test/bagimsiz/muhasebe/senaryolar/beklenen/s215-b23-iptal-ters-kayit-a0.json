@@ -1,0 +1,617 @@
+{
+ "ad": "s215-b23-iptal-ters-kayit-a0",
+ "dallar": {
+  "A": {
+   "acilis_olabilir": [],
+   "degismezler": {
+    "canli": {
+     "aktif_pasif": [],
+     "buyuk_defter_mizan": [],
+     "gt_bilanco_kar": [],
+     "kasa_acilis_ilk": [],
+     "kdv_mahsup": [],
+     "madde_dengesi": [],
+     "mizan_dengesi": [],
+     "modul_defter": [],
+     "s127_tek_yazim": [],
+     "tahmini_aylik_toplam": [],
+     "tyk": []
+    }
+   },
+   "devirler": [],
+   "raporlar": {
+    "bd": {
+     "bas": "2027-03-01",
+     "cari": "C1",
+     "devir": 1560000,
+     "hareketler": [
+      {
+       "alacak": 600000,
+       "bakiye": 960000,
+       "borc": 0,
+       "cari": "C1",
+       "hesap": "120",
+       "madde": "F1#iptal",
+       "tarih": "2027-03-05",
+       "tur": "fatura_iptal"
+      },
+      {
+       "alacak": 60000,
+       "bakiye": 900000,
+       "borc": 0,
+       "cari": "C1",
+       "hesap": "120",
+       "madde": "AY1#0",
+       "tarih": "2027-03-15",
+       "tur": "alacak_yaz"
+      }
+     ],
+     "hesap": "120",
+     "satir_sayisi": 2,
+     "son": "2027-03-31",
+     "son_bakiye": 900000,
+     "toplam_alacak": 660000,
+     "toplam_borc": 0
+    },
+    "bil2": {
+     "aktif": {
+      "I.A": 2000000,
+      "I.C": 1560000,
+      "I.E": 100000
+     },
+     "aktif_toplam": 3660000,
+     "bilgi": [],
+     "bilgi_amacli": false,
+     "detay": {
+      "I.A": {
+       "100": 2000000
+      },
+      "I.C": {
+       "120|C1": 1560000
+      },
+      "I.E": {
+       "153 (Tahmini Değerleme)": 100000
+      },
+      "III.B": {
+       "320|T1": 1200000
+      },
+      "III.F": {
+       "360": 60000
+      },
+      "V.A": {
+       "500": 2000000
+      },
+      "V.F": {
+       "Dönem Net Kârı (Hesaplanmış)": 400000
+      }
+     },
+     "donem_net_kari": 400000,
+     "fark": 0,
+     "gecmis_yillar_kapanmamis": 0,
+     "gecmis_yillar_kar": 0,
+     "gecmis_yillar_zarar": 0,
+     "kesin_degil": [
+      "SATISLARIN_MALIYETI_TAHMINI"
+     ],
+     "pasif": {
+      "III.B": 1200000,
+      "III.F": 60000,
+      "V.A": 2000000,
+      "V.F": 400000
+     },
+     "pasif_toplam": 3660000,
+     "tarih": "2027-02-28"
+    },
+    "bil6": {
+     "aktif": {
+      "I.A": 1640000,
+      "I.C": 900000,
+      "I.E": 500000,
+      "I.H": 100000
+     },
+     "aktif_toplam": 3140000,
+     "bilgi": [],
+     "bilgi_amacli": false,
+     "detay": {
+      "I.A": {
+       "100": 1640000
+      },
+      "I.C": {
+       "120|C1": 900000
+      },
+      "I.E": {
+       "153 (Tahmini Değerleme)": 500000
+      },
+      "I.H": {
+       "190": 100000
+      },
+      "III.B": {
+       "320|T1": 1200000
+      },
+      "V.A": {
+       "500": 2000000
+      },
+      "V.F": {
+       "Dönem Net Kârı (Hesaplanmış)": -60000
+      }
+     },
+     "donem_net_kari": -60000,
+     "fark": 0,
+     "gecmis_yillar_kapanmamis": 0,
+     "gecmis_yillar_kar": 0,
+     "gecmis_yillar_zarar": 0,
+     "kesin_degil": [
+      "SATISLARIN_MALIYETI_TAHMINI"
+     ],
+     "pasif": {
+      "III.B": 1200000,
+      "V.A": 2000000,
+      "V.F": -60000
+     },
+     "pasif_toplam": 3140000,
+     "tarih": "2027-06-30"
+    },
+    "g2": {
+     "cari": "C1",
+     "detay": [
+      {
+       "kalan": 960000,
+       "kalem": "fatura:F2",
+       "vade": "2027-02-20"
+      }
+     ],
+     "gecikmis": 960000,
+     "supheli": 0,
+     "tarih": "2027-02-28"
+    },
+    "gt2": {
+     "bas": "2027-02-01",
+     "bilgi_amacli": false,
+     "hesaplanmadi": false,
+     "hesaplar": {
+      "600": 1300000,
+      "621 (Tahmini)": 900000
+     },
+     "kalemler": {
+      "A": 1300000,
+      "B": 0,
+      "BSK": 400000,
+      "C": 1300000,
+      "D": 900000,
+      "DK": 400000,
+      "DNK": 400000,
+      "E": 0,
+      "F": 0,
+      "FK": 400000,
+      "G": 0,
+      "H": 0,
+      "I": 0,
+      "J": 0,
+      "K": 0,
+      "OK": 400000
+     },
+     "kesin_degil": [
+      "SATISLARIN_MALIYETI_TAHMINI"
+     ],
+     "son": "2027-02-28",
+     "tahmini": true
+    },
+    "gt3": {
+     "bas": "2027-03-01",
+     "bilgi_amacli": false,
+     "hesaplanmadi": false,
+     "hesaplar": {
+      "600": -500000,
+      "611": 60000,
+      "621 (Tahmini)": -400000
+     },
+     "kalemler": {
+      "A": -500000,
+      "B": 60000,
+      "BSK": -160000,
+      "C": -560000,
+      "D": -400000,
+      "DK": -160000,
+      "DNK": -160000,
+      "E": 0,
+      "F": 0,
+      "FK": -160000,
+      "G": 0,
+      "H": 0,
+      "I": 0,
+      "J": 0,
+      "K": 0,
+      "OK": -160000
+     },
+     "kesin_degil": [
+      "SATISLARIN_MALIYETI_TAHMINI"
+     ],
+     "son": "2027-03-31",
+     "tahmini": true
+    },
+    "gt6": {
+     "bas": "2027-01-01",
+     "bilgi_amacli": false,
+     "hesaplanmadi": false,
+     "hesaplar": {
+      "600": 800000,
+      "611": 60000,
+      "621 (Tahmini)": 500000,
+      "770": 300000
+     },
+     "kalemler": {
+      "A": 800000,
+      "B": 60000,
+      "BSK": 240000,
+      "C": 740000,
+      "D": 500000,
+      "DK": -60000,
+      "DNK": -60000,
+      "E": 300000,
+      "F": 0,
+      "FK": -60000,
+      "G": 0,
+      "H": 0,
+      "I": 0,
+      "J": 0,
+      "K": 0,
+      "OK": -60000
+     },
+     "kesin_degil": [
+      "SATISLARIN_MALIYETI_TAHMINI"
+     ],
+     "son": "2027-06-30",
+     "tahmini": true
+    },
+    "ko2": {
+     "ay": "2027-02",
+     "hesaplanan": 260000,
+     "indirilecek": 0
+    },
+    "ko3": {
+     "ay": "2027-03",
+     "hesaplanan": -100000,
+     "indirilecek": 0
+    },
+    "mod2": {
+     "cari|C1": 960000,
+     "cari|T1": -1200000,
+     "kasa": 2000000
+    },
+    "mz2": {
+     "ana": {
+      "100": {
+       "alacak": 0,
+       "bakiye": 2000000,
+       "borc": 2000000,
+       "devir": 0
+      },
+      "120": {
+       "alacak": 0,
+       "bakiye": 1560000,
+       "borc": 1560000,
+       "devir": 0
+      },
+      "153": {
+       "alacak": 0,
+       "bakiye": 1000000,
+       "borc": 1000000,
+       "devir": 0
+      },
+      "190": {
+       "alacak": 200000,
+       "bakiye": 0,
+       "borc": 200000,
+       "devir": 0
+      },
+      "191": {
+       "alacak": 200000,
+       "bakiye": 0,
+       "borc": 200000,
+       "devir": 0
+      },
+      "320": {
+       "alacak": 1200000,
+       "bakiye": -1200000,
+       "borc": 0,
+       "devir": 0
+      },
+      "360": {
+       "alacak": 60000,
+       "bakiye": -60000,
+       "borc": 0,
+       "devir": 0
+      },
+      "391": {
+       "alacak": 260000,
+       "bakiye": 0,
+       "borc": 260000,
+       "devir": 0
+      },
+      "500": {
+       "alacak": 2000000,
+       "bakiye": -2000000,
+       "borc": 0,
+       "devir": 0
+      },
+      "519": {
+       "alacak": 2000000,
+       "bakiye": 0,
+       "borc": 2000000,
+       "devir": 0
+      },
+      "600": {
+       "alacak": 1300000,
+       "bakiye": -1300000,
+       "borc": 0,
+       "devir": 0
+      }
+     },
+     "bas": "2027-01-01",
+     "satirlar": {
+      "100": {
+       "alacak": 0,
+       "bakiye": 2000000,
+       "borc": 2000000,
+       "devir": 0
+      },
+      "120|C1": {
+       "alacak": 0,
+       "bakiye": 1560000,
+       "borc": 1560000,
+       "devir": 0
+      },
+      "153": {
+       "alacak": 0,
+       "bakiye": 1000000,
+       "borc": 1000000,
+       "devir": 0
+      },
+      "190": {
+       "alacak": 200000,
+       "bakiye": 0,
+       "borc": 200000,
+       "devir": 0
+      },
+      "191": {
+       "alacak": 200000,
+       "bakiye": 0,
+       "borc": 200000,
+       "devir": 0
+      },
+      "320|T1": {
+       "alacak": 1200000,
+       "bakiye": -1200000,
+       "borc": 0,
+       "devir": 0
+      },
+      "360": {
+       "alacak": 60000,
+       "bakiye": -60000,
+       "borc": 0,
+       "devir": 0
+      },
+      "391": {
+       "alacak": 260000,
+       "bakiye": 0,
+       "borc": 260000,
+       "devir": 0
+      },
+      "500": {
+       "alacak": 2000000,
+       "bakiye": -2000000,
+       "borc": 0,
+       "devir": 0
+      },
+      "519": {
+       "alacak": 2000000,
+       "bakiye": 0,
+       "borc": 2000000,
+       "devir": 0
+      },
+      "600": {
+       "alacak": 1300000,
+       "bakiye": -1300000,
+       "borc": 0,
+       "devir": 0
+      }
+     },
+     "son": "2027-02-28",
+     "toplam": {
+      "alacak": 7220000,
+      "bakiye": 0,
+      "borc": 7220000,
+      "devir": 0
+     }
+    },
+    "mz3": {
+     "ana": {
+      "100": {
+       "alacak": 60000,
+       "bakiye": 1940000,
+       "borc": 2000000,
+       "devir": 0
+      },
+      "120": {
+       "alacak": 660000,
+       "bakiye": 900000,
+       "borc": 1560000,
+       "devir": 0
+      },
+      "153": {
+       "alacak": 0,
+       "bakiye": 1000000,
+       "borc": 1000000,
+       "devir": 0
+      },
+      "190": {
+       "alacak": 200000,
+       "bakiye": 100000,
+       "borc": 300000,
+       "devir": 0
+      },
+      "191": {
+       "alacak": 200000,
+       "bakiye": 0,
+       "borc": 200000,
+       "devir": 0
+      },
+      "320": {
+       "alacak": 1200000,
+       "bakiye": -1200000,
+       "borc": 0,
+       "devir": 0
+      },
+      "360": {
+       "alacak": 60000,
+       "bakiye": 0,
+       "borc": 60000,
+       "devir": 0
+      },
+      "391": {
+       "alacak": 360000,
+       "bakiye": 0,
+       "borc": 360000,
+       "devir": 0
+      },
+      "500": {
+       "alacak": 2000000,
+       "bakiye": -2000000,
+       "borc": 0,
+       "devir": 0
+      },
+      "519": {
+       "alacak": 2000000,
+       "bakiye": 0,
+       "borc": 2000000,
+       "devir": 0
+      },
+      "600": {
+       "alacak": 1300000,
+       "bakiye": -800000,
+       "borc": 500000,
+       "devir": 0
+      },
+      "611": {
+       "alacak": 0,
+       "bakiye": 60000,
+       "borc": 60000,
+       "devir": 0
+      }
+     },
+     "bas": "2027-01-01",
+     "satirlar": {
+      "100": {
+       "alacak": 60000,
+       "bakiye": 1940000,
+       "borc": 2000000,
+       "devir": 0
+      },
+      "120|C1": {
+       "alacak": 660000,
+       "bakiye": 900000,
+       "borc": 1560000,
+       "devir": 0
+      },
+      "153": {
+       "alacak": 0,
+       "bakiye": 1000000,
+       "borc": 1000000,
+       "devir": 0
+      },
+      "190": {
+       "alacak": 200000,
+       "bakiye": 100000,
+       "borc": 300000,
+       "devir": 0
+      },
+      "191": {
+       "alacak": 200000,
+       "bakiye": 0,
+       "borc": 200000,
+       "devir": 0
+      },
+      "320|T1": {
+       "alacak": 1200000,
+       "bakiye": -1200000,
+       "borc": 0,
+       "devir": 0
+      },
+      "360": {
+       "alacak": 60000,
+       "bakiye": 0,
+       "borc": 60000,
+       "devir": 0
+      },
+      "391": {
+       "alacak": 360000,
+       "bakiye": 0,
+       "borc": 360000,
+       "devir": 0
+      },
+      "500": {
+       "alacak": 2000000,
+       "bakiye": -2000000,
+       "borc": 0,
+       "devir": 0
+      },
+      "519": {
+       "alacak": 2000000,
+       "bakiye": 0,
+       "borc": 2000000,
+       "devir": 0
+      },
+      "600": {
+       "alacak": 1300000,
+       "bakiye": -800000,
+       "borc": 500000,
+       "devir": 0
+      },
+      "611": {
+       "alacak": 0,
+       "bakiye": 60000,
+       "borc": 60000,
+       "devir": 0
+      }
+     },
+     "son": "2027-03-31",
+     "toplam": {
+      "alacak": 8040000,
+      "bakiye": 0,
+      "borc": 8040000,
+      "devir": 0
+     }
+    },
+    "yev": [
+     {
+      "id": "F1#iptal",
+      "kaynak": "F1",
+      "satirlar": [
+       {
+        "a": 600000,
+        "c": "C1",
+        "h": "120"
+       },
+       {
+        "b": 500000,
+        "h": "600"
+       },
+       {
+        "b": 100000,
+        "e": {
+         "donem": "2027-03"
+        },
+        "h": "391"
+       }
+      ],
+      "sinif": 1,
+      "tarih": "2027-03-05",
+      "tur": "fatura_iptal"
+     }
+    ]
+   },
+   "redler": []
+  }
+ },
+ "dil": "muhasebe-kahin/1"
+}

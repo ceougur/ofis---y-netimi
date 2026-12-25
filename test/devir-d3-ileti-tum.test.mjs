@@ -37,6 +37,7 @@ const FACTS = {
   aralikMahsubu: { ay: "2026-12", yapildi: false },
   iceAktarma: { adet: 1 },
   gelenKutusu: { adet: 1 },
+  karsiligiGirilmemis: { adet: 2, toplamMinor: 900000, cariler: ["Ahmet Yılmaz", "Kaya Nakliyat"], tek: null, evrak: true, elle: true, kilitli: true }, // 2.5.5 (S-PG-9 = B)
   iptalSuresi: { adet: 1 },
   // 2.5.2 D4a TUR 8 (İş 2 — S-D4A2-1 = A): KDV mahsubu yapılmamış ay (Dönem Kilidi içinde, sonraki ay mahsup edilmiş — bütün adımlar üretilsin).
   // 2.5.2 D4a TUR 10 (İş 4 — S-D4A8-2 = B): önceki yılın (2025) mahsupsuz ayı — 'Önceki Yıl KDV Mahsubu Yapılmamış' uyarısı da üretilsin (K'nin yılındaki ay durdurur).
@@ -48,6 +49,7 @@ const UYGULAMA_ORNEK = {
   "on-denetim": { adet: 2 },
   "devir-suruyor": { sirket: "002 · Örnek Ltd." },
   bakimda: { sirket: "001 · Merkez" },
+  "yedek-alinamadi": { neden: "diskte yer kalmadı" },
   "disk-dolu": { gerekBayt: 3 * 1024 ** 3, bosBayt: 512 * 1024 ** 2 },
   degismez: { adlar: ["Arşivde Kesim Gününden Sonra Satır Yok", "Tablo Sayıları"] },
   "yenile-denetim": { farklar: [{ tur: "stok-miktar", miktar: true, ad: "“Kalem” ürününün devir açılış miktarı", beklenen: 10500, bulunan: 11000 }, { tur: "kasa", ad: "Kasanın devir açılışı", beklenen: 50000, bulunan: 50100 }], adet: 2 },
@@ -131,7 +133,7 @@ describe("D3 tur 4 — her neden üretilir ve dört alanı temiz (iç kod / İng
       assert.ok(row.neYapmali.length >= 2, `${kod}: en az iki adım`);
       assert.ok(row.neYapmali.some(step => /Ön Denetim adımında Yeniden Denetle'ye basın/.test(step)), `${kod}: Yeniden Denetle adımı`);
     }
-    assert.match(byKod.get("plan-sonuc-hesabi-kaldi").neOldu, /600 Yurt İçi Satışlar \(Stok\) alacak yönünde 15,00 TL ve 770 .* borç yönünde 2,00 TL/);
+    assert.match(byKod.get("plan-sonuc-hesabi-kaldi").neOldu, /600 Yurt İçi Satışlar alacak yönünde 15,00 TL ve 770 .* borç yönünde 2,00 TL/);
     assert.doesNotMatch(byKod.get("plan-onceki-yil-dengesiz").neOldu, /-\d/, "eksi işaretli tutar yok");
     const modules = a.durdurur.filter(row => row.kod === "plan-modul-farki").map(row => /TL, (.+?) açılışında/.exec(row.neOldu)?.[1]);
     assert.deepEqual(modules, ["Kasa'nın", "Çek / Senet'in", "Banka'nın", "Cari'nin", "taksit kartlarının", "Şüpheli Alacaklar'ın", "Stok'un", "Çek / Senet'in"]);

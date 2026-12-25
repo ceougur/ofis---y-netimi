@@ -1,0 +1,83 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k50-06-c5c-s-255-31-sus-alani-kismi-normal-borc-20-01",
+ "bugun": "2027-01-20",
+ "aciklama": "2.5.5 bakım 50 (KARARLAR §62): XC: B 1.000 − iade 400 = 600 açık; B'ye 800 (faturanın tutarını aşmaz); fazla 200, carinin başka normal borcu C 100 → 100'ü mü 0'ı mı önce normal borçtan düşer kararda yok (S-255-29 geri alındı) → SUS.",
+ "dayanak": "KARARLAR §62 Y50-1",
+ "adimlar": [
+  {
+   "id": "c-XC",
+   "islem": "cari_ac",
+   "ad": "XC",
+   "isim": "Kb50 XC",
+   "tarih": "2026-09-20"
+  },
+  {
+   "id": "f1-XC",
+   "islem": "fatura",
+   "ad": "F1XC",
+   "cari": "XC",
+   "tutar": "500",
+   "tarih": "2026-10-01"
+  },
+  {
+   "id": "f2-XC",
+   "islem": "fatura",
+   "ad": "F2XC",
+   "cari": "XC",
+   "tutar": "1000",
+   "tarih": "2026-10-02",
+   "adet": 5
+  },
+  {
+   "id": "i-XC",
+   "islem": "iade",
+   "ad": "IXC",
+   "fatura": "F2XC",
+   "adet": 2,
+   "tarih": "2026-10-05"
+  },
+  {
+   "id": "s-XC",
+   "islem": "supheli_al",
+   "ad": "SXC",
+   "cari": "XC",
+   "tutar": "500",
+   "tarih": "2026-10-06"
+  },
+  {
+   "id": "f3-XC",
+   "islem": "fatura",
+   "ad": "F3XC",
+   "cari": "XC",
+   "tutar": "100",
+   "tarih": "2026-11-03"
+  },
+  {
+   "id": "t1-XC",
+   "islem": "tahsilat",
+   "cari": "XC",
+   "tutar": "800",
+   "tarih": "2027-01-05",
+   "fatura": "F2XC"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:i-XC:durum": "ok"
+ },
+ "elleYok": [
+  "adim:t1-XC:durum",
+  "k1:cari:XC:bakiye"
+ ],
+ "elleBelirsiz": [
+  [
+   "cari XC",
+   "§62 Y50-1"
+  ]
+ ]
+}

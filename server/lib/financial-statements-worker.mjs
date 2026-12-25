@@ -7,7 +7,9 @@ import { createStore, openDatabase } from "./db.mjs";
 import { createPeriod } from "./period.mjs";
 import { createRouter } from "./router.mjs";
 import { createMoneyLines } from "./bank/money-lines.mjs";
-import { balanceSheetOf, incomeStatementOf, stockValuationOf } from "./financial-statements.mjs";
+import { accountLedgerOf } from "./account-ledger.mjs";
+import { vatFactsOf } from "./financial-vat-facts.mjs";
+import { balanceColumnsOf, balanceSheetOf, incomeColumnsOf, incomeStatementOf, stockValuationOf } from "./financial-statements.mjs";
 import { registerAccountRoutes } from "../routes/accounts.mjs";
 import { registerLedgerRoutes } from "../routes/ledger.mjs";
 import { registerPlanRoutes } from "../routes/plans.mjs";
@@ -22,7 +24,7 @@ try {
   db.exec("BEGIN");
   try {
     if (job?.kind === "valuation") reply = { ok: true, data: stockValuationOf({ store, date: job.date }) };
-    else if (job?.kind === "balance") {
+    else if (job?.kind === "balance" || job?.kind === "balance-columns") {
       // Bilanço (tur 2): Defter Mutabakatı'nın beklenenleri cari listesini (taksit kartlarıyla) ve tek kaynağı ister — kurulum integrity-scan-worker'ınkinin aynısı (yalnız okuma).
       const router = createRouter();
       const context = { store, now, audit: () => {}, events: null, trash: null, auth: null, bank: null, config: {} };
@@ -32,16 +34,28 @@ try {
       services.plans = registerPlanRoutes(router, { ...context, period: services.period, accounts: () => services.accounts, cheques: () => null, invoices: () => null });
       services.accounts = registerAccountRoutes(router, { ...context, period: services.period, plans: () => services.plans, cheques: () => null });
       const ledger = registerLedgerRoutes(router, { ...context, period: services.period, accounts: () => services.accounts, integrity: () => null, money: services.money });
-      reply = { ok: true, data: balanceSheetOf({ store, ledger, date: job.date }) };
+      const vatFacts = ({ live, date }) => vatFactsOf({ store, live, date, today: services.period.today?.() || now.today() });
+      reply = { ok: true, data: job.kind === "balance" ? balanceSheetOf({ store, ledger, date: job.date, vatFacts }) : balanceColumnsOf({ store, ledger, columns: job.columns, vatFacts }) };
     } else {
       const ledger = registerLedgerRoutes(createRouter(), { store, now, auth: null, audit: () => {}, events: null, period: createPeriod({ store, now }), integrity: () => null, money: null, config: {} });
-      reply = { ok: true, data: incomeStatementOf({ store, ledger, from: job?.from, to: job?.to }) };
+      const data =
+        job?.kind === "income-columns"
+          ? incomeColumnsOf({ store, ledger, columns: job.columns })
+          : job?.kind === "account-ledger"
+            ? accountLedgerOf({ store, ledger, hesap: job.hesap, cari: job.cari, from: job.from, to: job.to })
+            : incomeStatementOf({ store, ledger, from: job?.from, to: job?.to });
+      reply = { ok: true, data };
     }
   } finally {
     db.exec("COMMIT");
   }
 } catch (error) {
-  reply = { ok: false, status: Number(error?.status) || 500, code: error?.code || "", message: error?.message || String(error), stack: error?.status ? "" : String(error?.stack || "") };
+  // Yanıtın biçimi lib/report-runner.mjs'inki: http (bilinçli hata, durumu 500'den küçük) aynı durum kodu ve cümleyle döner; öbürü düz hata (günlüğe yığınıyla yazılır, kullanıcıya genel ileti).
+  const status = Number(error?.status) || 500;
+  reply =
+    status < 500
+      ? { ok: false, http: true, status, message: error?.message || String(error), extra: { code: error?.code || "" } }
+      : { ok: false, http: false, status, message: error?.message || String(error), name: error?.name || "Error", stack: String(error?.stack || "") };
 } finally {
   try {
     db?.close();

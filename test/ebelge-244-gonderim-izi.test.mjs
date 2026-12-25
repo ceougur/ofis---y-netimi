@@ -551,6 +551,34 @@ describe("E4: iptal EDM'de tamamlandı, yanıt gelmeden program kesildi", () => 
       await ctx.close();
     }
   });
+
+  // 2.5.5 S-MMI-1 (iş emri hücre 25): ters kaydın günü iptalin PROGRAMDA tamamlandığı gün; EDM'nin iptal ettiği an değil. Arada defterde yalnız asıl madde durur.
+  test("K11b yarıda kalan e-Arşiv iptali ertesi gün tamamlanır: ters kayıt ertesi gün, arada yalnız asıl madde", async () => {
+    const ctx = await scene();
+    try {
+      const { a } = await crash(ctx, {
+        hold: { op: "CancelInvoice" },
+        prepare: async api => {
+          const ids = await ctx.setup(api);
+          const doc = await must("e-Arşiv", api.post("/api/workspace/invoices", saleBody(ids.clientId, { eSend: "now" })));
+          assert.equal(doc.eStatus, "sent", doc.eMessage);
+          return { a: doc };
+        },
+        act: (api, docs) => api.post(`/api/workspace/invoices/${docs.a.id}/cancel`, { reason: "deneme" }),
+      });
+      await ctx.reopen(`${day(1)}T10:00:00`);
+      const yevmiye = async () => {
+        const { rows } = await must("Yevmiye", ctx.api.get(`/api/workspace/report-center/yevmiye?from=${TODAY}&to=${day(3)}`));
+        return [...new Set(rows.map(row => `${row[0].slice(0, 2)} ${row[1]}`))];
+      };
+      assert.deepEqual(await yevmiye(), ["17 Satış faturası"], "EDM iptal etti, program kesildi: yalnız asıl madde");
+      const cancelled = await must("İptal Et", ctx.api.post(`/api/workspace/invoices/${a.id}/cancel`, { reason: "deneme" }));
+      assert.equal(cancelled.status, "cancelled");
+      assert.deepEqual(await yevmiye(), ["17 Satış faturası", "18 Fatura İptali"], "EDM anını yazan: 17'sinde ters kayıt");
+    } finally {
+      await ctx.close();
+    }
+  });
 });
 
 describe("E1: EDM 11048 (daha önce gönderildi) — ileti bu belgeyi gösteriyorsa önce durum sorulur", () => {

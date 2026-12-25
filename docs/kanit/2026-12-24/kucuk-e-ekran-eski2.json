@@ -1,0 +1,68 @@
+{
+  "ad": "kucuk-e-ekran-eski2",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-kucuk-255.mjs",
+  "commit": "e4199fff6e24e26b24e7d80837fb5dbec49e88a2",
+  "dal": "worktree-agent-aee2ff51a58fbecef",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T03:19:34.685Z",
+  "sure_sn": 23.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 11,
+    "gecen": 4,
+    "basarisiz": 7,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 7 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "onay: \"2026/13\" kaydı tüm bilgisayarlarda tablodan kaldırılacak. Kaynak dosya değişmez ve işlem geri alınabilir.",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "bildirim: Dosyanın içeriği .jpg dosyası gibi görünmüyor. Dosyayı kendi programında açıp yeniden kaydedin.Kopyala×Belge eklendi: 1 dosya.× | Dosyanın içeriği .jpg dosyası gibi görünmüyor. Dosyayı kendi programın",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "cümle: Banka hesapları ve kurumsal kartlar için denetim Banka → Ayarlar → Eksi Bakiye'dedir (KMH",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "0 neden: rozet rgb(179, 71, 58) / rgb(253, 238, 235), Uyarılar rgb(20, 43, 37) / rgb(244, 249, 245)",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "oturum penceresi: Bu pencerede artık düzeltme yapılamaz. Şirketin verisi değişmedi. Düzeltmeden Vazgeçildi Ne OlduDüzeltme oturumu Vazgeç ile kapatıldı. Neden DuruyorOturumda yapılanlar yalnız oturumun kopyasındaydı. Şirketin verisi ve arşivi değişmedi; düzeltme oturumunda yapt",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "sonuç kartı: Düzeltmeden Vazgeçildi Düzeltme oturumu kapatıldı; oturumda yapılanlar uygulanmadı. Şirketin verisi değişmedi. Düzeltmeden Vazgeçildi Ne OlduDüzeltme oturumu Vazgeç ile kapatıldı. Neden DuruyorOturumda yapılanlar yalnız oturumun kopyasındaydı. Şirketin verisi",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "E8: düğmenin üstündeki boşluk 0 piksel",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/kucuk-e/kanit/2026-12-24/kucuk-e-ekran-eski2.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aee2ff51a58fbecef",
+  "ham_cikti_sha256": "653b731c5cb3271113dacdcfa53b2d5b27c8fc7eab2e07470a22f1cd897ed472",
+  "ham_cikti_bayt": 1763
+}

@@ -1,0 +1,11 @@
+KIRMIZI test_alis_silme_ayi | AssertionError: senaryo hatası: S-255-3 — A: faturanın ayı (True) ile KDV İndirim Dönemi'nin (False) mahsup durumu ayrışıyor; kâhin susar (README İ23-7)
+KIRMIZI test_fiyatsiz_urun_susmalari | AssertionError: AssertionError not raised
+KIRMIZI test_mevcut_borc_kartinda_borc_yaz_ve_fatura | AssertionError: senaryo hatası: İ23-12 — Mevcut Borç kartının (TK) içindeki faturanın KDV payı kararda yok — kâhin susar
+KIRMIZI test_s236_b24_alis_silme_indirim_donemi | AssertionError: senaryo hatası: S-255-3 — A1: faturanın ayı (False) ile KDV İndirim Dönemi'nin (True) mahsup durumu ayrışıyor; kâhin susar (README İ23-7)
+KIRMIZI test_s237_b24_mevcut_borc_karti_kdv_payi_devirli | AssertionError: senaryo hatası: İ23-12 — Mevcut Borç kartının (TK1) içindeki faturanın KDV payı kararda yok — kâhin susar
+KIRMIZI test_s237d_b24_mevcut_borc_karti_kdv_payi_devirsiz | AssertionError: senaryo hatası: İ23-12 — Mevcut Borç kartının (TK1) içindeki faturanın KDV payı kararda yok — kâhin susar
+# tests 12
+# pass 6
+# fail 6
+# skipped 0
+eski cikis=1

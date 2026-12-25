@@ -153,8 +153,12 @@ describe("2.5.1 M2 tur 5 — SK-64 = A: Değersiz'li caride Ödeme silme / Alaca
       assertRefusal(cent, { what: "Alacak hareketi düzeltilemez", act: "düzeltmeden", after: "0,01", then: "alacak hareketini düzeltin" });
       await must("Borç'a çevir", api.put(`${ACC}/${b.a.id}/entries/${credit}`, { kind: "debt", amount: "423,55", date: "2026-10-01", note: "Alacak" }));
       assert.equal(await balanceOf(api, b.a.id), 847.1);
-      // Yeni Alacak Yaz (eksiye götürse de) ve tahsilat artışı avanstır — kabul (BM-M2T4-3).
-      await must("yeni Alacak Yaz 1.000", api.post(`${ACC}/${b.a.id}/entries`, { kind: "credit", amount: "1000", date: "2026-10-02", note: "Alacak" }));
+      // Yeni Alacak Yaz (eksiye götürse de) ve tahsilat artışı avanstır — kabul (BM-M2T4-3). BEKLENTİ BİLEREK DEĞİŞTİ (2.5.5, S-MMI-7): eksiye götüren yeni Alacak Yaz önce sorulur
+      // (409 credit-over-write-off, hiçbir şey yazılmaz), "Yine de Kaydet" (writeOffOk) ile kaydedilir — reddedilmez.
+      const fresh = { kind: "credit", amount: "1000", date: "2026-10-02", note: "Alacak" };
+      const ask = await api.post(`${ACC}/${b.a.id}/entries`, fresh);
+      assert.deepEqual([ask.status, ask.code, ask.data.creditBalance, await balanceOf(api, b.a.id)], [409, "credit-over-write-off", 152.9, 847.1]);
+      await must("yeni Alacak Yaz 1.000 (Yine de Kaydet)", api.post(`${ACC}/${b.a.id}/entries`, { ...fresh, writeOffOk: true }));
       assert.equal(await balanceOf(api, b.a.id), -152.9);
       await must("tahsilat 100", api.post(`${ACC}/${b.a.id}/entries`, pay("100", "2026-10-03")));
       const inId = lastEntry(store, b.a.id, "in");

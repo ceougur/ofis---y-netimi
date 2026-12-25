@@ -1,0 +1,154 @@
+TAP version 13
+# (node:11857) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:11857) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# HATA  | 
+# pos_eksik 2027-12-31 [200,200,0] FIS2026000000001·Alacak (Satış)·01.12.2026·500·200 = ikiz
+# pos_eksik 2028-01-05 [200,200,0] FIS2026000000001·Alacak (Satış)·01.12.2026·500·200 = ikiz
+# pos_eksik 2028-02-20 [200,200,0] FIS2026000000001·Alacak (Satış)·01.12.2026·500·200 = ikiz
+# pos_eksik 2028-03-12 [200,200,0] FIS2026000000001·Alacak (Satış)·01.12.2026·500·200 = ikiz
+# pos_tam 2027-12-31 [0,0,0]  = ikiz
+# pos_tam 2028-01-05 [0,0,0]  = ikiz
+# pos_tam 2028-02-20 [0,0,0]  = ikiz
+# pos_tam 2028-03-12 [0,0,0]  = ikiz
+# pos_fazla 2027-12-31 [-200,0,0]  = ikiz
+# pos_fazla 2028-01-05 [-200,0,0]  = ikiz
+# pos_fazla 2028-02-20 [-200,0,0]  = ikiz
+# pos_fazla 2028-03-12 [-200,0,0]  = ikiz
+# pos_iadeli 2027-12-31 [100,100,0] FIS2026000000004·Alacak (Satış)·01.12.2026·500·100 = ikiz
+# pos_iadeli 2028-01-05 [100,100,0] FIS2026000000004·Alacak (Satış)·01.12.2026·500·100 = ikiz
+# pos_iadeli 2028-02-20 [100,100,0] FIS2026000000004·Alacak (Satış)·01.12.2026·500·100 = ikiz
+# pos_iadeli 2028-03-12 [100,100,0] FIS2026000000004·Alacak (Satış)·01.12.2026·500·100 = ikiz
+# pos_davalik 2027-12-31 [200,200,0] FIS2026000000005·Alacak (Satış)·01.12.2026·500·200 = ikiz
+# pos_davalik 2028-01-05 [200,200,0] FIS2026000000005·Alacak (Satış)·01.12.2026·500·200 = ikiz
+# pos_davalik 2028-02-20 [200,200,0] FIS2026000000005·Alacak (Satış)·01.12.2026·500·200 = ikiz
+# pos_davalik 2028-03-12 [200,200,0] FIS2026000000005·Alacak (Satış)·01.12.2026·500·200 = ikiz
+# pos_davalik_tam 2027-12-31 [0,0,0]  = ikiz
+# pos_davalik_tam 2028-01-05 [0,0,0]  = ikiz
+# pos_davalik_tam 2028-02-20 [0,0,0]  = ikiz
+# pos_davalik_tam 2028-03-12 [0,0,0]  = ikiz
+# pos_taksitli 2027-12-31 [200,0,0]  = ikiz
+# pos_taksitli 2028-01-05 [200,0,0]  = ikiz
+# pos_taksitli 2028-02-20 [200,100,0]  = ikiz
+# pos_taksitli 2028-03-12 [200,200,0]  = ikiz
+# pos_iki 2027-12-31 [200,200,0] FIS2026000000008·Alacak (Satış)·01.12.2026·500·200 = ikiz
+# pos_iki 2028-01-05 [200,200,0] FIS2026000000008·Alacak (Satış)·01.12.2026·500·200 = ikiz
+# pos_iki 2028-02-20 [200,200,0] FIS2026000000008·Alacak (Satış)·01.12.2026·500·200 = ikiz
+# pos_iki 2028-03-12 [200,200,0] FIS2026000000008·Alacak (Satış)·01.12.2026·500·200 = ikiz
+# ad_eksik 2027-12-31 [300,0,0] FIS2026000000009·Alacak (Satış)·01.12.2026·800·300 = ikiz
+# ad_eksik 2028-01-05 [300,0,0] FIS2026000000009·Alacak (Satış)·01.12.2026·800·300 = ikiz
+# ad_eksik 2028-02-20 [300,300,0] FIS2026000000009·Alacak (Satış)·01.12.2026·800·300 = ikiz
+# ad_eksik 2028-03-12 [300,300,0] FIS2026000000009·Alacak (Satış)·01.12.2026·800·300 = ikiz
+# ad_tam 2027-12-31 [0,0,0]  = ikiz
+# ad_tam 2028-01-05 [0,0,0]  = ikiz
+# ad_tam 2028-02-20 [0,0,0]  = ikiz
+# ad_tam 2028-03-12 [0,0,0]  = ikiz
+# ad_fazla 2027-12-31 [-200,0,0]  = ikiz
+# ad_fazla 2028-01-05 [-200,0,0]  = ikiz
+# ad_fazla 2028-02-20 [-200,0,0]  = ikiz
+# ad_fazla 2028-03-12 [-200,0,0]  = ikiz
+# ad_iadeli 2027-12-31 [500,0,0] FIS2026000000012·Alacak (Satış)·01.12.2026·800·500 = ikiz
+# ad_iadeli 2028-01-05 [500,0,0] FIS2026000000012·Alacak (Satış)·01.12.2026·800·500 = ikiz
+# ad_iadeli 2028-02-20 [500,500,0] FIS2026000000012·Alacak (Satış)·01.12.2026·800·500 = ikiz
+# ad_iadeli 2028-03-12 [500,500,0] FIS2026000000012·Alacak (Satış)·01.12.2026·800·500 = ikiz
+# ad_iade_odenmis 2027-12-31 [-200,0,0] IAD2027000000002·Borç (Satıştan İade)·10.03.2027·200·200 = ikiz
+# ad_iade_odenmis 2028-01-05 [-200,0,0] IAD2027000000002·Borç (Satıştan İade)·10.03.2027·200·200 = ikiz
+# ad_iade_odenmis 2028-02-20 [-300,0,0] IAD2027000000002·Borç (Satıştan İade)·10.03.2027·200·200 ; IAD2028000000001·Borç (Satıştan İade)·10.02.2028·100·100 = ikiz
+# ad_iade_odenmis 2028-03-12 [-300,0,0] IAD2027000000002·Borç (Satıştan İade)·10.03.2027·200·200 ; IAD2028000000001·Borç (Satıştan İade)·10.02.2028·100·100 = ikiz
+# ad_davalik 2027-12-31 [800,0,800] FIS2026000000014·Alacak (Satış)·01.12.2026·800·800 = ikiz
+# ad_davalik 2028-01-05 [800,0,800] FIS2026000000014·Alacak (Satış)·01.12.2026·800·800 = ikiz
+# ad_davalik 2028-02-20 [800,0,800] FIS2026000000014·Alacak (Satış)·01.12.2026·800·800 = ikiz
+# ad_davalik 2028-03-12 [800,0,800] FIS2026000000014·Alacak (Satış)·01.12.2026·800·800 = ikiz
+# ad_davalik27 2027-12-31 [800,0,300] FIS2026000000015·Alacak (Satış)·01.12.2026·800·800 = ikiz
+# ad_davalik27 2028-01-05 [800,0,300] FIS2026000000015·Alacak (Satış)·01.12.2026·800·800 = ikiz
+# ad_davalik27 2028-02-20 [400,400,0] FIS2026000000015·Alacak (Satış)·01.12.2026·800·400 = ikiz
+# ad_davalik27 2028-03-12 [400,400,0] FIS2026000000015·Alacak (Satış)·01.12.2026·800·400 = ikiz
+# ad_iki 2027-12-31 [500,0,0] FIS2026000000016·Alacak (Satış)·01.12.2026·800·500 = ikiz
+# ad_iki 2028-01-05 [500,0,0] FIS2026000000016·Alacak (Satış)·01.12.2026·800·500 = ikiz
+# ad_iki 2028-02-20 [500,500,0] FIS2026000000016·Alacak (Satış)·01.12.2026·800·500 = ikiz
+# ad_iki 2028-03-12 [500,500,0] FIS2026000000016·Alacak (Satış)·01.12.2026·800·500 = ikiz
+# ad_2027 2027-12-31 [900,0,0] FIS2027000000001·Alacak (Satış)·05.12.2027·200·100 ; FIS2026000000017·Alacak (Satış)·01.12.2026·800·800 = ikiz
+# ad_2027 2028-01-05 [900,0,0] FIS2027000000001·Alacak (Satış)·05.12.2027·200·100 ; FIS2026000000017·Alacak (Satış)·01.12.2026·800·800 = ikiz
+# ad_2027 2028-02-20 [900,900,0] FIS2027000000001·Alacak (Satış)·05.12.2027·200·100 ; FIS2026000000017·Alacak (Satış)·01.12.2026·800·800 = ikiz
+# ad_2027 2028-03-12 [900,900,0] FIS2027000000001·Alacak (Satış)·05.12.2027·200·100 ; FIS2026000000017·Alacak (Satış)·01.12.2026·800·800 = ikiz
+# ad_karisik 2027-12-31 [850,0,0] FIS2026000000018·Alacak (Satış)·01.12.2026·800·750 = ikiz
+# ad_karisik 2028-01-05 [850,0,0] FIS2026000000018·Alacak (Satış)·01.12.2026·800·750 = ikiz
+# ad_karisik 2028-02-20 [850,850,0] FIS2026000000018·Alacak (Satış)·01.12.2026·800·750 = ikiz
+# ad_karisik 2028-03-12 [850,850,0] FIS2026000000018·Alacak (Satış)·01.12.2026·800·750 = ikiz
+# cek_fazla 2027-12-31 [-200,0,0]  = ikiz
+# cek_fazla 2028-01-05 [-200,0,0]  = ikiz
+# cek_fazla 2028-02-20 [-200,0,0]  = ikiz
+# cek_fazla 2028-03-12 [-200,0,0]  = ikiz
+# cek_tam 2027-12-31 [0,0,0]  = ikiz
+# cek_tam 2028-01-05 [0,0,0]  = ikiz
+# cek_tam 2028-02-20 [500,500,0]  FARK
+#    acik-faturalar: ikiz ["10.02.2027 | FIS2026000000020 | Alacak (Satış) | Cari cek_tam | 01.12.2026 | 500,00 TL | 500,00 TL | 375 gün | 90+ Gün"]
+#                    devirli []
+#    alacak-yaslandirma: ikiz ["Cari cek_tam | 375 | 0,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 500,00 TL |  |  | 500,00 TL | 500,00 TL"]
+#                        devirli ["Cari cek_tam | 10 | 0,00 TL | 500,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 500,00 TL |  | 500,00 TL | 500,00 TL"]
+# cek_tam 2028-03-12 [500,500,0]  FARK
+#    acik-faturalar: ikiz ["10.02.2027 | FIS2026000000020 | Alacak (Satış) | Cari cek_tam | 01.12.2026 | 500,00 TL | 500,00 TL | 396 gün | 90+ Gün"]
+#                    devirli []
+#    alacak-yaslandirma: ikiz ["Cari cek_tam | 396 | 0,00 TL | 0,00 TL | 0,00 TL | 0,00 TL | 500,00 TL |  |  | 500,00 TL | 500,00 TL"]
+#                        devirli ["Cari cek_tam | 31 | 0,00 TL | 0,00 TL | 500,00 TL | 0,00 TL | 0,00 TL | 500,00 TL |  | 500,00 TL | 500,00 TL"]
+# cek_davalik 2027-12-31 [300,0,300] FIS2026000000021·Alacak (Satış)·01.12.2026·800·300 = ikiz
+# cek_davalik 2028-01-05 [300,0,300] FIS2026000000021·Alacak (Satış)·01.12.2026·800·300 = ikiz
+# cek_davalik 2028-02-20 [300,0,300] FIS2026000000021·Alacak (Satış)·01.12.2026·800·300 = ikiz
+# cek_davalik 2028-03-12 [300,0,300] FIS2026000000021·Alacak (Satış)·01.12.2026·800·300 = ikiz
+# cek_ciro_yok 2027-12-31 [300,0,0] FIS2026000000022·Alacak (Satış)·01.12.2026·800·300 = ikiz
+# cek_ciro_yok 2028-01-05 [300,0,0] FIS2026000000022·Alacak (Satış)·01.12.2026·800·300 = ikiz
+# cek_ciro_yok 2028-02-20 [300,300,0] FIS2026000000022·Alacak (Satış)·01.12.2026·800·300 = ikiz
+# cek_ciro_yok 2028-03-12 [300,300,0] FIS2026000000022·Alacak (Satış)·01.12.2026·800·300 = ikiz
+# iade_tam 2027-12-31 [0,0,0]  = ikiz
+# iade_tam 2028-01-05 [0,0,0]  = ikiz
+# iade_tam 2028-02-20 [0,0,0]  = ikiz
+# iade_tam 2028-03-12 [0,0,0]  = ikiz
+# iade_tam {"kod":400,"ileti":"1. kalem (Hizmet): en çok 0 Adet iade edilebilir (faturada 3, önce iade edilen 3).","kayit":0}
+# alis 2027-12-31 [-200,0,0] A6F64366BE8D9-2026-12-01·Borç (Alış)·01.12.2026·600·200 FARK
+#    acik-faturalar: ikiz ["10.02.2027 | FIS2026000000024 | Alacak (Satış) | Cari alis | 01.12.2026 | 500,00 TL | 400,00 TL | 324 gün | 90+ Gün","10.02.2028 | A7B089DF9EDAD-2026-12-01 | Borç (Alış) | Cari alis | 01.12.2026 | 600,00 TL | 600,00 TL |  | Vadesi Gelmemiş"]
+#                    devirli ["10.02.2028 | A6F64366BE8D9-2026-12-01 | Borç (Alış) | Cari alis | 01.12.2026 | 600,00 TL | 200,00 TL |  | Vadesi Gelmemiş"]
+# alis 2028-01-05 [-200,0,0] A6F64366BE8D9-2026-12-01·Borç (Alış)·01.12.2026·600·200 FARK
+#    acik-faturalar: ikiz ["10.02.2027 | FIS2026000000024 | Alacak (Satış) | Cari alis | 01.12.2026 | 500,00 TL | 400,00 TL | 329 gün | 90+ Gün","10.02.2028 | A7B089DF9EDAD-2026-12-01 | Borç (Alış) | Cari alis | 01.12.2026 | 600,00 TL | 600,00 TL |  | Vadesi Gelmemiş"]
+#                    devirli ["10.02.2028 | A6F64366BE8D9-2026-12-01 | Borç (Alış) | Cari alis | 01.12.2026 | 600,00 TL | 200,00 TL |  | Vadesi Gelmemiş"]
+# alis 2028-02-20 [-200,0,0] A6F64366BE8D9-2026-12-01·Borç (Alış)·01.12.2026·600·200 FARK
+#    acik-faturalar: ikiz ["10.02.2027 | FIS2026000000024 | Alacak (Satış) | Cari alis | 01.12.2026 | 500,00 TL | 400,00 TL | 375 gün | 90+ Gün","10.02.2028 | A7B089DF9EDAD-2026-12-01 | Borç (Alış) | Cari alis | 01.12.2026 | 600,00 TL | 600,00 TL | 10 gün | 1–30 Gün"]
+#                    devirli ["10.02.2028 | A6F64366BE8D9-2026-12-01 | Borç (Alış) | Cari alis | 01.12.2026 | 600,00 TL | 200,00 TL | 10 gün | 1–30 Gün"]
+# alis 2028-03-12 [-200,0,0] A6F64366BE8D9-2026-12-01·Borç (Alış)·01.12.2026·600·200 FARK
+#    acik-faturalar: ikiz ["10.02.2027 | FIS2026000000024 | Alacak (Satış) | Cari alis | 01.12.2026 | 500,00 TL | 400,00 TL | 396 gün | 90+ Gün","10.02.2028 | A7B089DF9EDAD-2026-12-01 | Borç (Alış) | Cari alis | 01.12.2026 | 600,00 TL | 600,00 TL | 31 gün | 31–60 Gün"]
+#                    devirli ["10.02.2028 | A6F64366BE8D9-2026-12-01 | Borç (Alış) | Cari alis | 01.12.2026 | 600,00 TL | 200,00 TL | 31 gün | 31–60 Gün"]
+# alis_tek 2027-12-31 [-600,0,0] AE99EA5031C4C-2026-12-01·Borç (Alış)·01.12.2026·600·600 FARK
+#    acik-faturalar: ikiz ["10.02.2028 | A99E8C8453811-2026-12-01 | Borç (Alış) | Cari alis_tek | 01.12.2026 | 600,00 TL | 600,00 TL |  | Vadesi Gelmemiş"]
+#                    devirli ["10.02.2028 | AE99EA5031C4C-2026-12-01 | Borç (Alış) | Cari alis_tek | 01.12.2026 | 600,00 TL | 600,00 TL |  | Vadesi Gelmemiş"]
+# alis_tek 2028-01-05 [-600,0,0] AE99EA5031C4C-2026-12-01·Borç (Alış)·01.12.2026·600·600 FARK
+#    acik-faturalar: ikiz ["10.02.2028 | A99E8C8453811-2026-12-01 | Borç (Alış) | Cari alis_tek | 01.12.2026 | 600,00 TL | 600,00 TL |  | Vadesi Gelmemiş"]
+#                    devirli ["10.02.2028 | AE99EA5031C4C-2026-12-01 | Borç (Alış) | Cari alis_tek | 01.12.2026 | 600,00 TL | 600,00 TL |  | Vadesi Gelmemiş"]
+# alis_tek 2028-02-20 [-600,0,0] AE99EA5031C4C-2026-12-01·Borç (Alış)·01.12.2026·600·600 FARK
+#    acik-faturalar: ikiz ["10.02.2028 | A99E8C8453811-2026-12-01 | Borç (Alış) | Cari alis_tek | 01.12.2026 | 600,00 TL | 600,00 TL | 10 gün | 1–30 Gün"]
+#                    devirli ["10.02.2028 | AE99EA5031C4C-2026-12-01 | Borç (Alış) | Cari alis_tek | 01.12.2026 | 600,00 TL | 600,00 TL | 10 gün | 1–30 Gün"]
+# alis_tek 2028-03-12 [-600,0,0] AE99EA5031C4C-2026-12-01·Borç (Alış)·01.12.2026·600·600 FARK
+#    acik-faturalar: ikiz ["10.02.2028 | A99E8C8453811-2026-12-01 | Borç (Alış) | Cari alis_tek | 01.12.2026 | 600,00 TL | 600,00 TL | 31 gün | 31–60 Gün"]
+#                    devirli ["10.02.2028 | AE99EA5031C4C-2026-12-01 | Borç (Alış) | Cari alis_tek | 01.12.2026 | 600,00 TL | 600,00 TL | 31 gün | 31–60 Gün"]
+# Subtest: suzgec
+    # Subtest: x
+    ok 1 - x
+      ---
+      duration_ms: 13591.730199
+      type: 'test'
+      ...
+    1..1
+ok 1 - suzgec
+  ---
+  duration_ms: 13592.56146
+  type: 'suite'
+  ...
+1..1
+# tests 1
+# suites 1
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14139.650311
+cikis=0

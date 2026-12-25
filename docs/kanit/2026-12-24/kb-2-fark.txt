@@ -1,0 +1,235 @@
+## 2.5.0 d30-c5-s101-bitti-kart.json
+  adim:kqs:durum : "—" -> "ret"
+  k1:cari:QS:acikEsitBakiye : "—" -> true
+  k1:cari:QS:acikToplam : "—" -> 30000
+  k1:cari:QS:gecikmis : "—" -> 30000
+  k1:fatura:QSA:acik : "—" -> 30000
+  k1:fatura:QSA:gosterilen : "—" -> 30000
+  k1:fatura:QSA:kartta : "—" -> 0
+  k1:fatura:QSA:liste:gosterilen : "—" -> 30000
+  k1:fatura:QSA:liste:taksitte : "—" -> false
+  k1:fatura:QSA:taksitte : "—" -> false
+  k1:fatura:QSF:gosterilen : "—" -> 60000
+  k1:fatura:QSF:kartta : "—" -> 0
+  k1:fatura:QSF:liste:gosterilen : "—" -> 60000
+  k1:fatura:QSF:liste:taksitte : "—" -> false
+  k1:fatura:QSF:taksitte : "—" -> false
+  k1:projeksiyon:cariToplam:QS : "—" -> 30000
+  k1:projeksiyon:fatura:QSA : "—" -> "yok"
+  k1:projeksiyon:fatura:QSF : "—" -> {"amount": 30000, "direction": "in"}
+  k1:takvim:cariToplam:QS : "—" -> 30000
+  k1:takvim:fatura:QSA : "—" -> "yok"
+  k1:takvim:fatura:QSF : "—" -> {"amount": 30000, "direction": "in"}
+  k1:vadeTakip:cariToplam:QS : "—" -> 30000
+  k1:vadeTakip:fatura:QSA : "—" -> "yok"
+  k1:vadeTakip:fatura:QSF : "—" -> {"amount": 30000, "direction": "in"}
+  - belirsiz k1: cari QS net görünüm tanımsız (2.5.0 C16.2): karşı yönlü kalemler + taksit kartı — net görünüm kâhinin tanım alanı dışında
+  - belirsiz k1: cari QS gecikmiş tutarı tanımsız (2.5.0 C16.4): net kuyruk kurulamıyor (karşı yönlü kalem / açık satır; yalın değil ya da okumalar ayrışıyor)
+  - belirsiz k1: fatura QSF gösterilen açığı tanımsız (2.5.0 §35 Y23-6 (iii)): Mevcut Borç kartının içine aldığı fatura net görünümlü (karşı yönlü kalemli) caride — kendi açık ile kartın payının birlikte okunuşu k
+  - belirsiz k1: kart KQS göstergeleri kısmen tanımsız (2.5.0 §26): Kalan yazılmadı (S143 = C) — kâhinin sınırı S143 (§61 Y49-1: iki yönlü kuyruk bu caride kurulamıyor)
+  - belirsiz adım kqs: cari QS Carinin Mevcut Borcu kartı KQS kabulü 'taksitlendirilebilecek borç' okumasına bağlı (kalem okuması kabul · bakiye okuması ret) — iki dünyada farklı çıkan denetimler yazılmadı: KULLAN
+## 2.5.0 d47-c5-s168-s181-bagli-tahsilat.json
+  adim:z6t1:durum : "ok" -> "ret"
+  adim:z6t2:durum : "—" -> "ok"
+  k1:cari:Z6:bakiye : "—" -> 100000
+  k1:cari:Z6:gecikmis : "—" -> 0
+  k1:fatura:FZ6a:acik : "—" -> 100000
+  k1:fatura:FZ6a:gosterilen : "—" -> 100000
+  k1:fatura:FZ6a:liste:gosterilen : "—" -> 100000
+  k1:projeksiyon:cariToplam:Z6 : "—" -> 0
+  k1:projeksiyon:fatura:FZ6a : "—" -> "yok"
+  k1:projeksiyon:fatura:FZ6b : "—" -> "yok"
+  k1:takvim:cariToplam:Z6 : "—" -> 0
+  k1:takvim:fatura:FZ6a : "—" -> "yok"
+  k1:takvim:fatura:FZ6b : "—" -> "yok"
+  k1:vadeTakip:cariToplam:Z6 : "—" -> 0
+  k1:vadeTakip:fatura:FZ6a : "—" -> "yok"
+  k1:vadeTakip:fatura:FZ6b : "—" -> "yok"
+  - belirsiz k1: cari Z6 S130 görünümü tanımsız (2.5.0 §25): şüpheliden düşen faturaya bağlı ödeme / iade faturası / elle Alacak (t:z6t1) — düşüşün kalemlere etkisi iki okumalı — BİLİNEN SINIR (kullanıcı kararı S1
+  - belirsiz adım z6t2: cari Z6 S155 — adımın anında Şüpheli Alacak görünümü tanımsız (şüpheliden düşen faturaya bağlı ödeme / iade faturası / elle Alacak (t:z6t1) — düşüşün kalemlere etkisi iki okumalı — BİLİNEN 
+## 2.5.0 k49-04-c5c-s-255-19-supheli-fazla-tahsilat-kilitli-20-01.json
+  adim:d1-SE:durum : "ret" -> "ok"
+  adim:d1-SE:kod : "doubtful-writeoff-exceeds" -> "—"
+  adim:d1-SG:durum : "ret" -> "ok"
+  adim:d1-SG:kod : "doubtful-writeoff-exceeds" -> "—"
+  adim:d2-SE:durum : "ok" -> "ret"
+  adim:d2-SE:kod : "—" -> "doubtful-writeoff-exceeds"
+  adim:t-SE:durum : "ok" -> "ret"
+  adim:t-SG:durum : "ok" -> "ret"
+  k1:cari:SE:bakiye : 30000 -> 110000
+  k1:cari:SE:gecikmis : "—" -> 60000
+  k1:cari:SG:bakiye : 30000 -> 110000
+  k1:cari:SG:gecikmis : "—" -> 0
+  k1:fatura:ASE:acik : 30000 -> 50000
+  k1:fatura:ASE:gosterilen : 30000 -> 50000
+  k1:fatura:ASE:liste:gosterilen : 30000 -> 50000
+  k1:fatura:ASG:acik : 0 -> 60000
+  k1:fatura:ASG:gosterilen : 0 -> 60000
+  k1:fatura:ASG:liste:gosterilen : 0 -> 60000
+  k1:fatura:BSE:acik : 0 -> 60000
+  k1:fatura:BSE:gosterilen : 0 -> 60000
+  k1:fatura:BSE:liste:gosterilen : 0 -> 60000
+  k1:fatura:BSG:acik : 30000 -> 50000
+  k1:fatura:BSG:gosterilen : 30000 -> 50000
+  k1:fatura:BSG:liste:gosterilen : 30000 -> 50000
+  k1:kasa : 480000 -> 320000
+  k1:kasaRapor:giris : 480000 -> 320000
+  k1:takvim:fatura:ASE : "—" -> "yok"
+  k1:takvim:fatura:ASG : "—" -> "yok"
+  k1:takvim:fatura:BSE : "—" -> {"amount": 60000, "direction": "in"}
+  k1:takvim:fatura:BSG : "—" -> "yok"
+  k2:cari:SE:bakiye : 30000 -> 110000
+  k2:cari:SE:gecikmis : "—" -> 60000
+  k2:cari:SG:bakiye : 30000 -> 110000
+  k2:cari:SG:gecikmis : "—" -> 0
+  k2:fatura:ASE:acik : 30000 -> 50000
+  k2:fatura:ASE:gosterilen : 30000 -> 50000
+  k2:fatura:ASE:liste:gosterilen : 30000 -> 50000
+  k2:fatura:ASG:acik : 0 -> 60000
+  k2:fatura:ASG:gosterilen : 0 -> 60000
+  k2:fatura:ASG:liste:gosterilen : 0 -> 60000
+  k2:fatura:BSE:acik : 0 -> 60000
+  k2:fatura:BSE:gosterilen : 0 -> 60000
+  k2:fatura:BSE:liste:gosterilen : 0 -> 60000
+  k2:fatura:BSG:acik : 30000 -> 50000
+  k2:fatura:BSG:gosterilen : 30000 -> 50000
+  k2:fatura:BSG:liste:gosterilen : 30000 -> 50000
+  k2:kasa : 480000 -> 320000
+  k2:kasaRapor:giris : 480000 -> 320000
+  k2:takvim:fatura:ASE : "—" -> "yok"
+  k2:takvim:fatura:ASG : "—" -> "yok"
+  k2:takvim:fatura:BSE : "—" -> {"amount": 60000, "direction": "in"}
+  k2:takvim:fatura:BSG : "—" -> "yok"
+  - belirsiz k1: cari SE S130 görünümü tanımsız (2.5.0 §25): şüpheliden düşen faturaya bağlı ödeme / iade faturası / elle Alacak (t:t-SE) — düşüşün kalemlere etkisi iki okumalı — BİLİNEN SINIR (kullanıcı kararı S1
+  - belirsiz k1: cari SG S130 görünümü tanımsız (2.5.0 §25): şüpheliden düşen faturaya bağlı ödeme / iade faturası / elle Alacak (t:t-SG) — düşüşün kalemlere etkisi iki okumalı — BİLİNEN SINIR (kullanıcı kararı S1
+  - belirsiz k2: cari SE S130 görünümü tanımsız (2.5.0 §25): şüpheliden düşen faturaya bağlı ödeme / iade faturası / elle Alacak (t:t-SE) — düşüşün kalemlere etkisi iki okumalı — BİLİNEN SINIR (kullanıcı kararı S1
+  - belirsiz k2: cari SG S130 görünümü tanımsız (2.5.0 §25): şüpheliden düşen faturaya bağlı ödeme / iade faturası / elle Alacak (t:t-SG) — düşüşün kalemlere etkisi iki okumalı — BİLİNEN SINIR (kullanıcı kararı S1
+## 2.5.0 k49-05-c5c-s-255-19-supheli-fazla-tahsilat-kilitli-20-02.json
+  adim:d1-SE:durum : "ret" -> "ok"
+  adim:d1-SE:kod : "doubtful-writeoff-exceeds" -> "—"
+  adim:d1-SG:durum : "ret" -> "ok"
+  adim:d1-SG:kod : "doubtful-writeoff-exceeds" -> "—"
+  adim:d2-SE:durum : "ok" -> "ret"
+  adim:d2-SE:kod : "—" -> "doubtful-writeoff-exceeds"
+  adim:t-SE:durum : "ok" -> "ret"
+  adim:t-SG:durum : "ok" -> "ret"
+  k1:cari:SE:bakiye : 30000 -> 110000
+  k1:cari:SE:gecikmis : "—" -> 60000
+  k1:cari:SG:bakiye : 30000 -> 110000
+  k1:cari:SG:gecikmis : "—" -> 0
+  k1:fatura:ASE:acik : 30000 -> 50000
+  k1:fatura:ASE:gosterilen : 30000 -> 50000
+  k1:fatura:ASE:liste:gosterilen : 30000 -> 50000
+  k1:fatura:ASG:acik : 0 -> 60000
+  k1:fatura:ASG:gosterilen : 0 -> 60000
+  k1:fatura:ASG:liste:gosterilen : 0 -> 60000
+  k1:fatura:BSE:acik : 0 -> 60000
+  k1:fatura:BSE:gosterilen : 0 -> 60000
+  k1:fatura:BSE:liste:gosterilen : 0 -> 60000
+  k1:fatura:BSG:acik : 30000 -> 50000
+  k1:fatura:BSG:gosterilen : 30000 -> 50000
+  k1:fatura:BSG:liste:gosterilen : 30000 -> 50000
+  k1:kasa : 480000 -> 320000
+  k1:kasaRapor:giris : 480000 -> 320000
+  k1:takvim:fatura:ASE : "—" -> "yok"
+  k1:takvim:fatura:ASG : "—" -> "yok"
+  k1:takvim:fatura:BSE : "—" -> {"amount": 60000, "direction": "in"}
+  k1:takvim:fatura:BSG : "—" -> "yok"
+  k2:cari:SE:bakiye : 30000 -> 110000
+  k2:cari:SE:gecikmis : "—" -> 60000
+  k2:cari:SG:bakiye : 30000 -> 110000
+  k2:cari:SG:gecikmis : "—" -> 0
+  k2:fatura:ASE:acik : 30000 -> 50000
+  k2:fatura:ASE:gosterilen : 30000 -> 50000
+  k2:fatura:ASE:liste:gosterilen : 30000 -> 50000
+  k2:fatura:ASG:acik : 0 -> 60000
+  k2:fatura:ASG:gosterilen : 0 -> 60000
+  k2:fatura:ASG:liste:gosterilen : 0 -> 60000
+  k2:fatura:BSE:acik : 0 -> 60000
+  k2:fatura:BSE:gosterilen : 0 -> 60000
+  k2:fatura:BSE:liste:gosterilen : 0 -> 60000
+  k2:fatura:BSG:acik : 30000 -> 50000
+  k2:fatura:BSG:gosterilen : 30000 -> 50000
+  k2:fatura:BSG:liste:gosterilen : 30000 -> 50000
+  k2:kasa : 480000 -> 320000
+  k2:kasaRapor:giris : 480000 -> 320000
+  k2:takvim:fatura:ASE : "—" -> "yok"
+  k2:takvim:fatura:ASG : "—" -> "yok"
+  k2:takvim:fatura:BSE : "—" -> {"amount": 60000, "direction": "in"}
+  k2:takvim:fatura:BSG : "—" -> "yok"
+  - belirsiz k1: cari SE S130 görünümü tanımsız (2.5.0 §25): şüpheliden düşen faturaya bağlı ödeme / iade faturası / elle Alacak (t:t-SE) — düşüşün kalemlere etkisi iki okumalı — BİLİNEN SINIR (kullanıcı kararı S1
+  - belirsiz k1: cari SG S130 görünümü tanımsız (2.5.0 §25): şüpheliden düşen faturaya bağlı ödeme / iade faturası / elle Alacak (t:t-SG) — düşüşün kalemlere etkisi iki okumalı — BİLİNEN SINIR (kullanıcı kararı S1
+  - belirsiz k2: cari SE S130 görünümü tanımsız (2.5.0 §25): şüpheliden düşen faturaya bağlı ödeme / iade faturası / elle Alacak (t:t-SE) — düşüşün kalemlere etkisi iki okumalı — BİLİNEN SINIR (kullanıcı kararı S1
+  - belirsiz k2: cari SG S130 görünümü tanımsız (2.5.0 §25): şüpheliden düşen faturaya bağlı ödeme / iade faturası / elle Alacak (t:t-SG) — düşüşün kalemlere etkisi iki okumalı — BİLİNEN SINIR (kullanıcı kararı S1
+## 2.5.0 k49-06-c5c-s-255-19-supheli-fazla-tahsilat-kilitsiz-20-01.json
+  adim:d1-SE:durum : "ret" -> "ok"
+  adim:d1-SE:kod : "doubtful-writeoff-exceeds" -> "—"
+  adim:d1-SG:durum : "ret" -> "ok"
+  adim:d1-SG:kod : "doubtful-writeoff-exceeds" -> "—"
+  adim:d2-SE:durum : "ok" -> "ret"
+  adim:d2-SE:kod : "—" -> "doubtful-writeoff-exceeds"
+  adim:t-SE:durum : "ok" -> "ret"
+  adim:t-SG:durum : "ok" -> "ret"
+  k1:cari:SE:bakiye : 30000 -> 110000
+  k1:cari:SE:gecikmis : "—" -> 60000
+  k1:cari:SG:bakiye : 30000 -> 110000
+  k1:cari:SG:gecikmis : "—" -> 0
+  k1:fatura:ASE:acik : 30000 -> 50000
+  k1:fatura:ASE:gosterilen : 30000 -> 50000
+  k1:fatura:ASE:liste:gosterilen : 30000 -> 50000
+  k1:fatura:ASG:acik : 0 -> 60000
+  k1:fatura:ASG:gosterilen : 0 -> 60000
+  k1:fatura:ASG:liste:gosterilen : 0 -> 60000
+  k1:fatura:BSE:acik : 0 -> 60000
+  k1:fatura:BSE:gosterilen : 0 -> 60000
+  k1:fatura:BSE:liste:gosterilen : 0 -> 60000
+  k1:fatura:BSG:acik : 30000 -> 50000
+  k1:fatura:BSG:gosterilen : 30000 -> 50000
+  k1:fatura:BSG:liste:gosterilen : 30000 -> 50000
+  k1:kasa : 480000 -> 320000
+  k1:kasaRapor:giris : 480000 -> 320000
+  k1:takvim:fatura:ASE : "—" -> "yok"
+  k1:takvim:fatura:ASG : "—" -> "yok"
+  k1:takvim:fatura:BSE : "—" -> {"amount": 60000, "direction": "in"}
+  k1:takvim:fatura:BSG : "—" -> "yok"
+  - belirsiz k1: cari SE S130 görünümü tanımsız (2.5.0 §25): şüpheliden düşen faturaya bağlı ödeme / iade faturası / elle Alacak (t:t-SE) — düşüşün kalemlere etkisi iki okumalı — BİLİNEN SINIR (kullanıcı kararı S1
+  - belirsiz k1: cari SG S130 görünümü tanımsız (2.5.0 §25): şüpheliden düşen faturaya bağlı ödeme / iade faturası / elle Alacak (t:t-SG) — düşüşün kalemlere etkisi iki okumalı — BİLİNEN SINIR (kullanıcı kararı S1
+## 2.5.0 k49-07-c5c-s-255-19-supheli-fazla-tahsilat-kilitsiz-20-02.json
+  adim:d1-SE:durum : "ret" -> "ok"
+  adim:d1-SE:kod : "doubtful-writeoff-exceeds" -> "—"
+  adim:d1-SG:durum : "ret" -> "ok"
+  adim:d1-SG:kod : "doubtful-writeoff-exceeds" -> "—"
+  adim:d2-SE:durum : "ok" -> "ret"
+  adim:d2-SE:kod : "—" -> "doubtful-writeoff-exceeds"
+  adim:t-SE:durum : "ok" -> "ret"
+  adim:t-SG:durum : "ok" -> "ret"
+  k1:cari:SE:bakiye : 30000 -> 110000
+  k1:cari:SE:gecikmis : "—" -> 60000
+  k1:cari:SG:bakiye : 30000 -> 110000
+  k1:cari:SG:gecikmis : "—" -> 0
+  k1:fatura:ASE:acik : 30000 -> 50000
+  k1:fatura:ASE:gosterilen : 30000 -> 50000
+  k1:fatura:ASE:liste:gosterilen : 30000 -> 50000
+  k1:fatura:ASG:acik : 0 -> 60000
+  k1:fatura:ASG:gosterilen : 0 -> 60000
+  k1:fatura:ASG:liste:gosterilen : 0 -> 60000
+  k1:fatura:BSE:acik : 0 -> 60000
+  k1:fatura:BSE:gosterilen : 0 -> 60000
+  k1:fatura:BSE:liste:gosterilen : 0 -> 60000
+  k1:fatura:BSG:acik : 30000 -> 50000
+  k1:fatura:BSG:gosterilen : 30000 -> 50000
+  k1:fatura:BSG:liste:gosterilen : 30000 -> 50000
+  k1:kasa : 480000 -> 320000
+  k1:kasaRapor:giris : 480000 -> 320000
+  k1:takvim:fatura:ASE : "—" -> "yok"
+  k1:takvim:fatura:ASG : "—" -> "yok"
+  k1:takvim:fatura:BSE : "—" -> {"amount": 60000, "direction": "in"}
+  k1:takvim:fatura:BSG : "—" -> "yok"
+  - belirsiz k1: cari SE S130 görünümü tanımsız (2.5.0 §25): şüpheliden düşen faturaya bağlı ödeme / iade faturası / elle Alacak (t:t-SE) — düşüşün kalemlere etkisi iki okumalı — BİLİNEN SINIR (kullanıcı kararı S1
+  - belirsiz k1: cari SG S130 görünümü tanımsız (2.5.0 §25): şüpheliden düşen faturaya bağlı ödeme / iade faturası / elle Alacak (t:t-SG) — düşüşün kalemlere etkisi iki okumalı — BİLİNEN SINIR (kullanıcı kararı S1
+== kural 2.5.0 senaryo 231 denetim 36503 farklı senaryo 6
+== kural 2.4.9 senaryo 231 denetim 25460 farklı senaryo 0
+== kural 2.4.6 senaryo 231 denetim 24964 farklı senaryo 0
+== kural 2.4.5 senaryo 231 denetim 22892 farklı senaryo 0
+== kural 2.4.4 senaryo 231 denetim 23233 farklı senaryo 0
+cikis 0

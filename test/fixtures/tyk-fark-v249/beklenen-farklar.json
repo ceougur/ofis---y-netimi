@@ -50,6 +50,14 @@
    "not": "Bakiyeden Netleşsin: Alacak Yaz 300 satış borcuna kendi tarihinde; net görünüm Kalan / takvim / Vade Takip'te (son taksit 500 → 200)"
   },
   {
+   "cari": "TYKF E Karşı Yönlü",
+   "alan": "kart1.gosterge",
+   "eski": "\"0|1000\"",
+   "yeni": "\"0|700\"",
+   "karar": "S-254-KART-KALAN = B",
+   "not": "2.5.5: Alacak Yaz 300 taksiti kapatır, kartın üstündeki Kalan da düşer (1.000 − 300 = 700 = bakiye = taksit satırlarının toplamı 500 + 200); Tahsil Edilen 0 kalır (Alacak Yaz tahsilat değildir, S129 = A)."
+  },
+  {
    "cari": "TYKF H İleri Kart",
    "alan": "gecikmis",
    "eski": "0",
@@ -397,16 +405,16 @@
    "cari": "TYKF T8 Tedarikçiye Avans",
    "alan": "vadeTakip",
    "eski": "[]",
-   "yeni": "[\"account|Tahsil Edilecek Borç|300|2026-09-30|in\"]",
-   "karar": "S93 + S96",
+   "yeni": "[\"account|Verilen Avans (Karşılığı Girilmedi)|300|2026-09-30|in\"]",
+   "karar": "S93 + S96 + S-PG-6 (2.5.5: yalnız ad)",
    "not": "tedarikçiye verilen, karşılığı gelmemiş avans: vadesi geçince Gecikmiş Borç (S93), takvim / zil / Vade Takip'te ayrı kalem (S96)"
   },
   {
    "cari": "TYKF T8 Tedarikçiye Avans",
    "alan": "zil",
    "eski": "[]",
-   "yeni": "[\"account|Tahsil Edilecek Borç|300|overdue\"]",
-   "karar": "S93 + S96",
+   "yeni": "[\"account|Verilen Avans (Karşılığı Girilmedi)|300|overdue\"]",
+   "karar": "S93 + S96 + S-PG-6 (2.5.5: yalnız ad)",
    "not": "tedarikçiye verilen, karşılığı gelmemiş avans: vadesi geçince Gecikmiş Borç (S93), takvim / zil / Vade Takip'te ayrı kalem (S96)"
   },
   {
@@ -485,16 +493,16 @@
    "cari": "TYKF U08 S105 İade ve Avans",
    "alan": "vadeTakip",
    "eski": "[]",
-   "yeni": "[\"account|Tahsil Edilecek Borç|250|2026-09-20|in\"]",
-   "karar": "S105 + S96 + S93 + B1",
+   "yeni": "[\"account|Verilen Avans (Karşılığı Girilmedi)|250|2026-09-20|in\"]",
+   "karar": "S105 + S96 + S93 + B1 + S-PG-6 (2.5.5: yalnız ad)",
    "not": "tur 2b-2 (yeni sınıf, v2.4.9 gerçek koduyla üretildi): S105 = A'nın örneği: alış önce alış iadesinden düşülür → iade alacağı 0, verilen avans 250 'Tahsil Edilecek Borç' (ödeme günü, gecikmiş). v2.4.9: kalem yok, gecikmiş 0."
   },
   {
    "cari": "TYKF U08 S105 İade ve Avans",
    "alan": "zil",
    "eski": "[]",
-   "yeni": "[\"account|Tahsil Edilecek Borç|250|overdue\"]",
-   "karar": "S105 + S96 + S93 + B1",
+   "yeni": "[\"account|Verilen Avans (Karşılığı Girilmedi)|250|overdue\"]",
+   "karar": "S105 + S96 + S93 + B1 + S-PG-6 (2.5.5: yalnız ad)",
    "not": "tur 2b-2 (yeni sınıf, v2.4.9 gerçek koduyla üretildi): S105 = A'nın örneği: alış önce alış iadesinden düşülür → iade alacağı 0, verilen avans 250 'Tahsil Edilecek Borç' (ödeme günü, gecikmiş). v2.4.9: kalem yok, gecikmiş 0."
   },
   {
@@ -509,16 +517,16 @@
    "cari": "TYKF U09 S96 Verilen Çek",
    "alan": "vadeTakip",
    "eski": "[]",
-   "yeni": "[\"account|Tahsil Edilecek Borç|700|2026-10-10|in\"]",
-   "karar": "S96 + S93 + B1",
+   "yeni": "[\"account|Verilen Avans (Karşılığı Girilmedi)|700|2026-10-10|in\"]",
+   "karar": "S96 + S93 + B1 + S-PG-6 (2.5.5: yalnız ad)",
    "not": "tur 2b-2 (yeni sınıf, v2.4.9 gerçek koduyla üretildi): S96 = A: tedarikçiye verilen, karşılığı gelmemiş çek avansı 'Tahsil Edilecek Borç' (ödeme gününde vadeli; gecikmiş 700 her ekranda aynı). v2.4.9: kalem yok, gecikmiş 0."
   },
   {
    "cari": "TYKF U09 S96 Verilen Çek",
    "alan": "zil",
    "eski": "[]",
-   "yeni": "[\"account|Tahsil Edilecek Borç|700|overdue\"]",
-   "karar": "S96 + S93 + B1",
+   "yeni": "[\"account|Verilen Avans (Karşılığı Girilmedi)|700|overdue\"]",
+   "karar": "S96 + S93 + B1 + S-PG-6 (2.5.5: yalnız ad)",
    "not": "tur 2b-2 (yeni sınıf, v2.4.9 gerçek koduyla üretildi): S96 = A: tedarikçiye verilen, karşılığı gelmemiş çek avansı 'Tahsil Edilecek Borç' (ödeme gününde vadeli; gecikmiş 700 her ekranda aynı). v2.4.9: kalem yok, gecikmiş 0."
   },
   {

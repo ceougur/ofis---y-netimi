@@ -6,7 +6,8 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, statfsSync } from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
-import { DEVIR_TABLE_CLASSES, PLAN_IMPORT_DAY, cutPricesOf, excelLateSql } from "./plan-reader.mjs";
+import { DEVIR_HISTORY_DAY, DEVIR_TABLE_CLASSES, PLAN_IMPORT_DAY, cutPricesOf, excelLateSql } from "./plan-reader.mjs";
+import { kalemBelgesi } from "./open-items.mjs";
 import { ARCHIVE_MARK_KEY, DEVIR_YEARS_KEY, devirYearsOfSetting } from "./archives.mjs";
 import { pruneVouchersThrough } from "../ledger-vouchers.mjs";
 import { pruneThrough } from "../ledger-snapshots.mjs";
@@ -72,6 +73,8 @@ export const APPLY_RULES = Object.freeze({
   vat_invoice_openings: { arsiv: "budanir", yeniYil: "budanir" },
   // 2.5.2 D4a TUR 6 (göç 61; S-D4B1-1): ürün kartı fiyat geçmişi iki dosyada aynen (arşivin kart fiyatı K fiyatına çekilir — prepareArchive; geçmişe yazmaz).
   stock_price_history: { arsiv: "aynen", yeniYil: "aynen" },
+  // 2.5.5 (göç 69): devrin borç sırası geçmişi — önceki devrin satırları arşivde kalır, yeni yılda budanır (yerine bu devrinkiler).
+  devir_history: { arsiv: "budanir", yeniYil: "budanir" },
 });
 
 /**
@@ -160,6 +163,8 @@ export function checkFreeSpace({ dir, need, free = null }) {
   }
   return { ok: available >= need, free: available, need };
 }
+/** Hata disk dolduğu için mi (SQLite'ın iletisi / kodu ya da işletim sisteminin ENOSPC'si). */
+export const isDiskFull = error => error?.code === "SQLITE_FULL" || error?.errcode === 13 || /disk is full|ENOSPC/i.test(`${error?.code || ""} ${error?.message || ""}`);
 
 /**
  * TEK tutarlı kopya ve ondan iki çalışma dosyası (tasarım §4.1 adım 3; G1.3 canlı dosya değişmez). openReadOnly: (yol) → salt okunur bağlantı (canlının VACUUM INTO'su; WAL anlık
@@ -228,6 +233,7 @@ export function pruneArchive(store, K) {
     del("plan_entries", `DELETE FROM plan_entries WHERE date > ?1${late}`, K);
   }
   del("plan_imports", `DELETE FROM plan_imports WHERE ${PLAN_IMPORT_DAY} > ?`, K);
+  del("devir_history", `DELETE FROM devir_history WHERE ${DEVIR_HISTORY_DAY} > ?`, K);
   if (has(store, "ledger_vouchers")) {
     const pruned = pruneVouchersThrough(store, K, { keep: "through" });
     out.ledger_vouchers = pruned.ledger_vouchers;
@@ -242,9 +248,11 @@ export function pruneArchive(store, K) {
     if (hasColumn(store, "cheque_collections", "closed_date")) out["cheque_collections.durum"] = changes(store.run("UPDATE cheque_collections SET status = 'pending', closed_date = '', close_event_id = '' WHERE status <> 'pending' AND closed_date > ?", K));
     // Kalan evrakın durumu = K'deki son olayın vardığı durum (olay sırası tarih, yazım anı, rowid — ekranların sırası).
     const last = column => `(SELECT e.${column} FROM cheque_events e WHERE e.cheque_id = cheques.id ORDER BY e.date DESC, e.created_at DESC, e.rowid DESC LIMIT 1)`;
+    // Önceki devrin olayı bankadaki evrakta "bank" yazar; evrakın kendi durumu portföydür (bankada oluşu cheque_collections'ta).
+    const lastStatus = `REPLACE(${last("to_status")}, 'bank', 'portfolio')`;
     out["cheques.durum"] = changes(store.run(
-      `UPDATE cheques SET status = ${last("to_status")}, status_date = ${last("date")}
-        WHERE EXISTS (SELECT 1 FROM cheque_events e WHERE e.cheque_id = cheques.id) AND (status <> ${last("to_status")} OR status_date > ?)`,
+      `UPDATE cheques SET status = ${lastStatus}, status_date = ${last("date")}
+        WHERE EXISTS (SELECT 1 FROM cheque_events e WHERE e.cheque_id = cheques.id) AND (status <> ${lastStatus} OR status_date > ?)`,
       K,
     ));
   }
@@ -402,6 +410,7 @@ function keepPosTrace(store, K, runId) {
  * bağı ve mahsup fişleri') kırmızı, devir 'Devir Denetimi Tutmadı' ile duruyordu. İz satırı K'nin resminin parçasıdır (cari okuyucuları 0 sayar — tahsilat K bakiyesinde, devrin cari
  * açılışında): bağın yeni yılda işlevi yok — 9b'nin 'kapanmış ≤K belgeye yönelen bağ' biçimiyle '' + arşiv başvurusu (B1: bağ sessizce kopmaz; arşivdeki satır AYNEN). Sonuç bağsız eşle
  * (düzen ivB) aynı: devirli = devirsiz. Dönüş (okuma, budamadan ÖNCE): [{ table, rowId, field, invoiceId, no, date }].
+ * 2.5.5 para-2: ikinci devirde bağın hedefi önceki devrin kalemi de olabilir (fatura o yılın arşivindedir): belge no ve gün kalemin açıklamasından.
  */
 function posTraceBondsOf(store, K) {
   if (!has(store, "pos_sales") || !has(store, "pos_items") || !has(store, "invoices")) return [];
@@ -417,6 +426,12 @@ function posTraceBondsOf(store, K) {
         K,
       );
       for (const row of rows) out.push({ table, rowId: row.id, field, invoiceId: row.inv, no: row.no, date: row.day || "" });
+      const kalemler = store.all(
+        `SELECT t.id, t.${field} AS inv, COALESCE(k.note, '') AS note FROM ${table} t LEFT JOIN account_entries k ON k.id = t.${field}
+          WHERE t.${field} LIKE 'devir-____-kalem-%' AND t.date <= ?1 AND t.${key} <> '' AND t.${key} IN (${events}) ORDER BY t.id`,
+        K,
+      );
+      for (const row of kalemler) out.push({ table, rowId: row.id, field, invoiceId: row.inv, ...kalemBelgesi(row.note) });
     }
   }
   return out;
@@ -519,6 +534,7 @@ export function pruneNewYear(store, K, plan, { runId = "", at = "" } = {}) {
   del("bank_lines", `DELETE FROM bank_lines WHERE event_id IN (SELECT id FROM fin_events WHERE date <= ?${notTrace("fin_events")})`, K, ...(notTrace("fin_events") ? [runId] : []));
   for (const table of ["payments", "cash_entries", "account_entries", "stock_moves", "plan_entries", "fin_events", "vat_offsets", "invoice_offsets", "vat_openings", "payment_openings", "vat_invoice_openings"]) del(table, `DELETE FROM ${table} WHERE date <= ?${notTrace(table)}`, K, ...(notTrace(table) ? [runId] : []));
   del("plan_imports", `DELETE FROM plan_imports WHERE ${PLAN_IMPORT_DAY} <= ?`, K);
+  del("devir_history", `DELETE FROM devir_history WHERE ${DEVIR_HISTORY_DAY} <= ?`, K);
   if (has(store, "ledger_vouchers")) {
     const pruned = pruneVouchersThrough(store, K, { keep: "after" });
     out.ledger_vouchers = pruned.ledger_vouchers;
@@ -555,7 +571,7 @@ export function pruneNewYear(store, K, plan, { runId = "", at = "" } = {}) {
  * Planın yazım kümesi (tasarım notu §3). services: { period, ledger, bank } (bank: lib/bank/post.mjs createBank — kasa / banka açılışı tek kaynaktan, işlem başlığıyla). Dış işlemin içinde.
  * Dönüş: { yazilan: { tür: adet }, yazilmadi: [{ tur, adet, neden }], arsivBasvurulari: [...] }.
  */
-export function writeOpenings(store, services, { K, plan, runId, user, at, liveLock = "" }) {
+export function writeOpenings(store, services, { K, plan, runId, user, at, liveLock = "", firstAt = "" }) {
   const { period, ledger, bank } = services;
   const next = nextDayOf(K);
   const dayStart = `${next}T00:00:00.000Z`;
@@ -835,7 +851,8 @@ export function writeOpenings(store, services, { K, plan, runId, user, at, liveL
   }
   // 10. Ayarlar: devir yılları (taban), fatura numara tabanı (seri, K yılı).
   const years = devirYearsOfSetting(settingOf(store, DEVIR_YEARS_KEY)).filter(item => item.year !== String(K.slice(0, 4)));
-  years.push({ year: String(K.slice(0, 4)), cutoff: K, runId, at });
+  // first (2.5.5): Devri Yenile'de yılın İLK devir anı. Kilit K'ye o an konmuştur; borç sırası (lib/obligation-input.mjs withDevirLocks) o anı okur, yenileme anını değil.
+  years.push({ year: String(K.slice(0, 4)), cutoff: K, runId, at, ...(firstAt && firstAt < at ? { first: firstAt } : {}) });
   setSetting(store, DEVIR_YEARS_KEY, JSON.stringify(years), at);
   written.ayar += 1;
   if (has(store, "settings")) {
@@ -907,18 +924,20 @@ const accountOfKey = key => key.split("|")[0];
  * toplu sorgu — ders 47):
  *   · S-DKDV-1 = B (kullanıcı 03.12.2026): Açılış Eşleştirme fişiyle yıl içinde 590 / 591'e yazılan tutar;
  *   · DEVİR PLANI §11 karar 1 (kullanıcı 20.10.2026): önceki devrin Devir Açılış Fişi'yle 590 / 591'in OLDUĞU GİBİ açılan tutarı (ikinci ve sonraki devirlerde);
- *   · yıl içinde fişle yapılan 590 / 591 hareketleri (ör. mali müşavirin 590 → 570 virmanı — 570 / 580'e aktarım mali müşavirin işi, program yapmaz).
+ *   · yıl içinde fişle yapılan 590 / 591 hareketleri (ör. mali müşavirin kâr dağıtımı).
+ * Geçmiş yılın payını 570 / 580'e devrin kendisi aktarır (S-255-21 = A, KULLANICI 24.12.2026): plan verilince (aktarılan pay) beklenenden düşülür.
  * 2.5.3 P5: bunlar 'bu yılın dönem sonucu' DEĞİLDİR — denetim yalnız bu devrin kapanış fişlerinin 590 / 591'e yazdığını planın dönem sonucuyla karşılaştırır. Fiş DIŞI
  * bir yoldan (modül kaydı) 590 / 591'e yazılan tutar sayılmaz — denetim yine durdurur.
  */
-function voucherResultOf(store, K) {
+function voucherResultOf(store, K, plan) {
+  const aktarilan = (plan.archive?.aktarimlar || []).reduce((sum, row) => sum + row.tutarMinor, 0);
   if (!has(store, "ledger_vouchers") || !has(store, "ledger_voucher_lines")) return 0;
   return Number(store.get(
     `SELECT COALESCE(SUM(l.debit_minor - l.credit_minor), 0) AS n FROM ledger_vouchers v CROSS JOIN ledger_voucher_lines l ON l.voucher_id = v.id
      WHERE l.account IN ('590', '591') AND v.date <= ? AND v.type NOT IN ('closing', 'prior-year-result')
        AND NOT (v.type = 'reversal' AND v.reversal_of IN (SELECT id FROM ledger_vouchers WHERE type IN ('closing', 'prior-year-result')))`,
     K,
-  ).n) || 0;
+  ).n) + aktarilan || 0;
 }
 const diffMaps = (want, got) => {
   const out = [];
@@ -978,7 +997,7 @@ export function measureInvariants({ K, plan, live, arsiv, yeniYil, writtenRows =
     // S-DKDV-1 = B (kullanıcı 03.12.2026, BM-SORU-1): Açılış Eşleştirme ile yıl içinde 590 / 591'e yazılan tutar YILIN kârının parçasıdır — arşivde 590'da kalır, denetim planın dönem
     // sonucunu bu açılışla BİRLİKTE karşılaştırır (ters kaydı dahil). 2.5.3 P5 (DEVİR PLANI §11.1): önceki devrin açılış fişiyle gelen 590 / 591 ve yıl içinde fişle yapılan 590 / 591
     // hareketleri de arşivde 590 / 591'de kalır (beklenene eklenir) — ölçülen yalnız bu devrin kapanış fişlerinin yazdığı tutardır (voucherResultOf). Fiş dışı yoldan yazılan tutar yine tutmaz.
-    const want = -result + voucherResultOf(arsiv.store, K);
+    const want = -result + voucherResultOf(arsiv.store, K, plan);
     push("arsiv-donem-sonucu", "Arşiv 590 / 591 = Planın Dönem Sonucu", "arsiv", true, got === want, got === want ? null : { beklenenMinor: want, bulunanMinor: got });
   }
   const planClosing = new Map((plan.archive?.kapanisBakiyeleri || []).map(row => [`${row.hesap}|${row.alt || ""}|${row.cari || ""}`, row.minor]));
