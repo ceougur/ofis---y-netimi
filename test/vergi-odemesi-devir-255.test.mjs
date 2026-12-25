@@ -1,0 +1,150 @@
+// 2.5.5 son inceleme (s10-para2 B1) — VERGİ ÖDEMESİ DEVREDİLMİŞ DOSYADA. Yıl sonu devri geçen yılın 360 bakiyesini açılış satırıyla taşır (Mizan onu sayar); Vergi Ödemesi ekranı
+// saymıyordu: Ocak'ta Aralık KDV'si ödenirken "KDV (Ödenecek 0,00)" yazıyor ve "Ödenecek Vergiyi Aşıyor" diye soruyordu (2.5.4'te de böyle). Kural (S-KD3-3 = a): devirli = devirsiz.
+// KÂHİN (ders 5): (1) elle yazılmış sayılar (aşağıdaki tablo); (2) aynı adımların devredilmemiş ikizi. Tutarlar kuruş.
+//   2026: kira 10.000 (stopaj 2.000) · temizlik 2.000 + 400 KDV (tevkifat 9/10 = 360) · satış KDV 2.000 − alış KDV'leri 400 + 800 → Aralık mahsubu 800 ödenecek · 26.12'de 300 stopaj ödendi
+//   31.12: KDV 360 + 800 = 1.160 · Muhtasar 2.000 − 300 = 1.700 · 360 toplamı 2.860
+//   2027: 15.01 kira 5.000 (stopaj 1.000) · 26.01 bankadan muhtasar 1.700 · 28.01 Kasa'dan KDV 1.160 → kalan KDV 0 · Muhtasar 1.000 · toplam 1.000
+// DERS 59 — hangi yanlış kod hangi hücrede kırmızı: açılışı saymayan: 1, 2 (0 / 1.000) · hepsini KDV'ye yazan: 1 (2.860 / 0) · türü ikinci devirde yitiren: 4 · açılışı iki kez sayan: 1 ·
+//   ayrılmamış eski açılışta (2.5.4'ün devri) türü bilinmeyeni yok sayan: 5 · aşımı hiç sormayan: 3.
+import "./fixtures/surec-saati-sabah.mjs";
+import assert from "node:assert/strict";
+import { after, before, describe, it } from "node:test";
+import { dosyaAc } from "./fixtures/fatura-255-ortak.mjs";
+import { devret } from "./fixtures/ikiz-255-ortak.mjs";
+import { removeTestDir } from "./helpers.mjs";
+
+process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+const VERGI = "tax";
+const acik = { rest: "open" };
+
+/** Vergi Ödemesi penceresinin gösterdiği bakiyeler (kuruş): [KDV, Muhtasar ve Stopaj, Diğer = toplam, toplam]. */
+const ekran = async D => {
+  const veri = await D.oku(VERGI);
+  const tur = Object.fromEntries(veri.types.map(row => [row.key, row.balanceMinor]));
+  return [tur.kdv, tur.muhtasar, tur.other, veri.totalMinor];
+};
+const mizan360 = async D => {
+  const { trial } = await D.oku("ledger");
+  const row = trial.accounts.find(item => item.code === "360");
+  return row ? -Math.round(Number(row.balance) * 100) : 0;
+};
+const kira = (D, gun, no, net) => D.yaz("kira", "invoices", { kind: "purchase", scenario: "expense_purchase", accountId: D.kimlik.kiraci, issueDate: gun, number: no, profile: "KAGIT", stoppageRate: 20, lines: [{ name: "Kira", qty: 1, unitPrice: net, vatRate: 0, exemptionCode: "351", expenseCode: "rent" }], payment: acik, force: true });
+/** Yıl sonu devri ve programın yeniden açılması (yeni yıl dosyası açılışta devreye girer). */
+const devirYap = async (D, gun, kesim) => {
+  D.gun(gun);
+  await devret(D.api, "sirket-001", kesim);
+  await D.close();
+  return Object.assign(await dosyaAc(gun, { yer: D.yer }), { kimlik: D.kimlik });
+};
+const ode = (D, govde) => D.dene(`${VERGI}/payments`, { date: D.saat().toISOString().slice(0, 10), cashForce: true, similarOk: true, ...govde });
+
+async function kur() {
+  const D = await dosyaAc("2026-09-01");
+  D.kimlik = {};
+  D.kimlik.banka = (await D.yaz("banka", "bank/accounts", { name: "Ziraat", kind: "demand", currency: "TRY", bankName: "Ziraat", opening: "50000", openingDate: "2026-09-01" })).id;
+  const musteri = await D.cari("Müşteri Bir");
+  D.kimlik.kiraci = await D.cari("Kiraya Veren", "supplier");
+  const temizlik = await D.cari("Temizlik Ltd.", "supplier");
+  const kirtasiye = await D.cari("Kırtasiyeci", "supplier");
+  D.gun("2026-12-02");
+  await kira(D, "2026-12-02", "KIRA-12", 10_000);
+  await D.yaz("temizlik (tevkifat)", "invoices", { kind: "purchase", scenario: "expense_purchase", accountId: temizlik, issueDate: "2026-12-02", number: "PRL-33", profile: "KAGIT", lines: [{ name: "Temizlik", qty: 1, unitPrice: 2_000, vatRate: 20, withholdingCode: "612", expenseCode: "cleaning" }], payment: acik, force: true });
+  D.gun("2026-12-05");
+  await D.fatura(musteri, "2026-12-05", { net: 10_000, kdv: 20 });
+  await D.yaz("kırtasiye", "invoices", { kind: "purchase", scenario: "expense_purchase", accountId: kirtasiye, issueDate: "2026-12-05", number: "AL-1", lines: [{ name: "Kırtasiye", qty: 1, unitPrice: 4_000, vatRate: 20, expenseCode: "office" }], payment: acik, force: true });
+  D.gun("2026-12-26");
+  await D.yaz("stopaj ödemesi", `${VERGI}/payments`, { way: "bank", accountId: D.kimlik.banka, date: "2026-12-26", taxType: "muhtasar", amount: "300" });
+  D.gun("2026-12-31");
+  await D.yaz("Aralık mahsubu", `${VERGI}/vat-offset`, { month: "2026-12" });
+  return D;
+}
+const BEKLENEN = {
+  kapanis: [116_000, 170_000, 286_000, 286_000],
+  ocak: [116_000, 270_000, 386_000, 386_000],
+  sonra: [0, 100_000, 100_000, 100_000],
+};
+
+for (const devirli of [false, true]) {
+  describe(`Vergi Ödemesi: ${devirli ? "devredilmiş dosya" : "devredilmemiş ikizi"}`, () => {
+    let D;
+    before(async () => {
+      D = await kur();
+      assert.deepEqual(await ekran(D), BEKLENEN.kapanis, "ön koşul: 31.12.2026");
+      if (devirli) D = await devirYap(D, "2027-01-05", "2026-12-31");
+      else D.gun("2027-01-05");
+    });
+    after(async () => {
+      await D?.close();
+      removeTestDir(D?.yer.root);
+    });
+
+    it("1) Ocak'ta pencere geçen yılın KDV ve stopaj borcunu türüyle gösterir (KDV 1.160 · Muhtasar 1.700 · toplam 2.860)", async () => {
+      assert.deepEqual(await ekran(D), BEKLENEN.kapanis);
+      if (devirli) {
+        const satir = D.satirlar("SELECT id, minor FROM vat_openings WHERE account = '360' ORDER BY id").map(row => [row.id, row.minor]);
+        assert.deepEqual(satir, [["devir-2026-vergi-360-kdv", -116_000], ["devir-2026-vergi-360-muhtasar", -170_000]], "ön koşul: açılış satırları türüyle");
+      }
+    });
+
+    it("2) yeni yılın stopajı eklenir; geçen yılın stopajı ve KDV'si soru çıkmadan ödenir; kalan 1.000", async () => {
+      D.gun("2027-01-15");
+      await kira(D, "2027-01-15", "KIRA-01", 5_000);
+      assert.deepEqual(await ekran(D), BEKLENEN.ocak);
+      D.gun("2027-01-26");
+      const stopaj = await ode(D, { way: "bank", accountId: D.kimlik.banka, taxType: "muhtasar", amount: "1.700" });
+      assert.deepEqual([stopaj.status, stopaj.code], [200, undefined], JSON.stringify(stopaj.error));
+      D.gun("2027-01-28");
+      const kdv = await ode(D, { way: "cash", taxType: "kdv", amount: "1.160" });
+      assert.deepEqual([kdv.status, kdv.code], [200, undefined], JSON.stringify(kdv.error));
+      assert.deepEqual(await ekran(D), BEKLENEN.sonra);
+      assert.equal(await mizan360(D), 100_000, "Mizan'daki 360 = penceredeki toplam");
+    });
+
+    it("3) borcu aşan ödeme yine sorar (409 tax-exceeds), iletideki bakiye kalan stopaj; kayıt yazılmaz", async () => {
+      const fazla = await ode(D, { way: "cash", taxType: "muhtasar", amount: "1.000,01" });
+      assert.deepEqual([fazla.status, fazla.code], [409, "tax-exceeds"]);
+      assert.match(fazla.error, /\(360\) 1\.000,00 TL; ödenen 1\.000,01 TL/);
+      const kdv = await ode(D, { way: "cash", taxType: "kdv", amount: "0,01" });
+      assert.deepEqual([kdv.status, kdv.code], [409, "tax-exceeds"], "ödenmiş KDV'ye yeni ödeme sorulur");
+      assert.deepEqual(await ekran(D), BEKLENEN.sonra);
+    });
+
+    it("4) ikinci yıl devrinden sonra da türüyle durur (Muhtasar 1.000)", async () => {
+      if (devirli) D = await devirYap(D, "2028-01-05", "2027-12-31");
+      else D.gun("2028-01-05");
+      assert.deepEqual(await ekran(D), BEKLENEN.sonra);
+      assert.equal(await mizan360(D), 100_000);
+      const odeme = await ode(D, { way: "cash", taxType: "muhtasar", amount: "1.000" });
+      assert.deepEqual([odeme.status, odeme.code], [200, undefined], JSON.stringify(odeme.error));
+      assert.deepEqual(await ekran(D), [0, 0, 0, 0]);
+    });
+  });
+}
+
+describe("2.5.4 ile devredilmiş dosya: açılış satırı türsüz", () => {
+  let D;
+  before(async () => {
+    D = await kur();
+    D = await devirYap(D, "2027-01-05", "2026-12-31");
+    // 2.5.4'ün yazdığı satır: hesap başına tek, kimliğinde tür yok (v2.5.4 lib/devir/plan.mjs: `devir-<yıl>-vergi-360`).
+    D.app.db.prepare("DELETE FROM vat_openings WHERE id = 'devir-2026-vergi-360-muhtasar'").run();
+    D.app.db.prepare("UPDATE vat_openings SET id = 'devir-2026-vergi-360', minor = -286000 WHERE account = '360'").run();
+  });
+  after(async () => {
+    await D?.close();
+    removeTestDir(D?.yer.root);
+  });
+
+  it("5) toplam doğru; devreden KDV satırında görünür ve pencere bunu söyler; geçen yılın stopajı da KDV'si de soru çıkmadan ödenir; toplamı aşan sorar", async () => {
+    const veri = await D.oku(VERGI);
+    assert.deepEqual([await ekran(D), veri.unsplitMinor], [[286_000, 0, 286_000, 286_000], 286_000]);
+    D.gun("2027-01-26");
+    const stopaj = await ode(D, { way: "cash", taxType: "muhtasar", amount: "1.700" });
+    assert.deepEqual([stopaj.status, stopaj.code], [200, undefined], JSON.stringify(stopaj.error));
+    const fazla = await ode(D, { way: "cash", taxType: "muhtasar", amount: "1.160,01" });
+    assert.deepEqual([fazla.status, fazla.code], [409, "tax-exceeds"]);
+    const kdv = await ode(D, { way: "cash", taxType: "kdv", amount: "1.160" });
+    assert.deepEqual([kdv.status, kdv.code], [200, undefined], JSON.stringify(kdv.error));
+    assert.equal((await D.oku(VERGI)).totalMinor, 0);
+  });
+});

@@ -44,7 +44,7 @@
     }
     HOF.formModal({
       title: way === "bank" ? "Vergi Ödemesi (Banka)" : "Vergi Ödemesi (Kasa)",
-      intro: `Ödenecek vergi (360) toplamı ${esc(money(info.totalMinor))}. Tutar ilgili bakiyeyi aşarsa program sorar.`,
+      intro: `Ödenecek vergi (360) toplamı ${esc(money(info.totalMinor))}. ${info.unsplitMinor ? `Geçen yıldan devreden ${esc(money(info.unsplitMinor))} türlere ayrılmadı, KDV'de gösterilir. ` : ""}Tutar ilgili bakiyeyi aşarsa program sorar.`,
       fields,
       submitLabel: "Kaydet",
       onSubmit: async data => {

@@ -14,6 +14,7 @@ import { createStockValuation, loadValuationInput } from "../stock-valuation.mjs
 import { closingDayOf, priorResultsOf } from "../financial-statements.mjs";
 import { bookTypeOf } from "../book-type.mjs";
 import { LEDGER_RULE_VERSION, localDayOf, reconcile, trialBalance } from "../general-ledger.mjs";
+import { taxSharesOfEntries } from "../tax-shares.mjs";
 import { vatCarryWalk, vatOpeningResidue } from "../vat-carry.mjs";
 import { CLOSE_RULE_WAIVE, closeDaySql } from "../accounts.mjs";
 import { postedRuleDiffCorrections, ruleDiffCorrectionPlan, ruleDiffCorrectionYear } from "../ledger-opening.mjs";
@@ -1042,6 +1043,8 @@ export function readDevirFacts({ store, ledger, K, today, company = null, accoun
     vatOffsetMonths,
     // 2.5.3 P2 (KB2-5 = A): Aralık mahsubunun ayrı satırla düştüğü önceki yıl payları (fişin defter maddesi → [{ period, minor }]; plan.mjs vatCells).
     vatOffsetPrev: preflight.vatOffsetPrev || new Map(),
+    // 360 bakiyesinin K'deki türleri (KDV / stopaj / diğer): yeni yılın Vergi Ödemesi penceresi geçen yılın borcunu türüyle gösterir.
+    taxShares: taxSharesOfEntries(store, entries),
     repeats,
     links,
     looseLinks: linkRowsOf(store, looseReceipts),

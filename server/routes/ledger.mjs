@@ -442,7 +442,7 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
     // (fiş defteri gibi: yazımı yalnız devir uygulayıcısı yapar).
     if (!filter && has("vat_openings")) {
       const groups = new Map();
-      for (const row of store.all("SELECT id, rowid AS seq, account, period, minor, date, devir_run AS run FROM vat_openings ORDER BY date, rowid")) {
+      for (const row of store.all("SELECT MIN(rowid) AS seq, account, period, SUM(minor) AS minor, date, devir_run AS run FROM vat_openings GROUP BY date, devir_run, period, account ORDER BY date, seq")) {
         const key = `devir-vat:${row.run}:${row.period || "-"}`;
         if (!groups.has(key)) groups.set(key, { id: key, seq: FREE_SEQ + Number(row.seq), date: row.date, cls: "opening", label: "Devir Açılışı", text: `Devir · KDV açılışı${row.period ? ` (${row.period})` : ""}`, lines: [] });
         const minor = Number(row.minor) || 0;

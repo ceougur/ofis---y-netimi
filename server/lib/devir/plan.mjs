@@ -16,6 +16,7 @@
 import { CHART, JOURNAL_CLASS, OPENING_GL, PLAN_SUBS, UNASSIGNED_SUBS, entryClass } from "../general-ledger.mjs";
 import { balanceSheet, incomeStatement } from "../financial-statements.mjs";
 import { keepOnCards } from "../obligation-queue.mjs";
+import { taxOpeningId } from "../tax-shares.mjs";
 import { UNKNOWN_ITEM, doubtfulPieceOf, isItemPiece } from "./doubtful-piece.mjs";
 import { isReturnNote, kalemBelgesi } from "./open-items.mjs";
 
@@ -743,6 +744,14 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
   for (const [key, minor] of sortedEntries(vatCells)) {
     if (!minor) continue;
     const [account, period] = key.split("|");
+    if (account === "360" && facts.taxShares) {
+      // 360 türüyle açılır (satırların toplamı hesabın bakiyesi; ayrılamayan tutar KDV'de) — Vergi Ödemesi penceresi türü satırın kimliğinden okur.
+      const { muhtasar, other } = facts.taxShares;
+      for (const [tur, tutar] of [["kdv", minor + muhtasar + other], ["muhtasar", -muhtasar], ["other", -other]]) {
+        if (tutar) vat.push({ kimlik: taxOpeningId(year, tur), hesap: account, donem: "", tarih: nextDay, minor: tutar, oncekiYil: false });
+      }
+      continue;
+    }
     vat.push({ kimlik: `devir-${year}-vergi-${account}${period ? `-${period}` : ""}`, hesap: account, donem: period, tarih: nextDay, minor, oncekiYil: Boolean(period) && period <= `${year}-12` });
   }
   for (const row of closingBalances) if (MODULE_ACCOUNTS[row.hesap] === "vergi") cover(row.hesap, row.alt, row.cari, row.minor);
