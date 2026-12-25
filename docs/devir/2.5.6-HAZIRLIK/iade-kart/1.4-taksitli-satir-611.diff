@@ -1,0 +1,11 @@
+--- a/server/lib/obligation-queue.mjs
++++ b/server/lib/obligation-queue.mjs
+@@ -608,7 +608,7 @@
+   for (const item of second.items) if (item.kind === "pseudo") for (const c of item.closures) if (!c.reverse && c.payer?.lineId) give(c.payer.lineId, item.noteKey, c.amount);
+   for (const sideName of ["r", "p"]) {
+     const otherSide = sideName === "r" ? "p" : "r";
+-    const notes = second.items.filter(item => isNote(item) && item.side === otherSide).map(item => ({ key: noteKeyOf(item), item, cap: item.closures.filter(c => c.reverse && c.payer?.due && !c.payer.ownCard && c.payer.kind !== "pseudo").reduce((sum, c) => sum + c.amount, 0) })).filter(note => note.cap > 0).sort((a, b) => eventOrder(a.item, b.item));
++    const notes = second.items.filter(item => isNote(item) && item.side === otherSide).map(item => ({ key: noteKeyOf(item), item, cap: item.closures.filter(c => c.reverse && c.payer?.due && (!c.payer.ownCard || second.items.some(row => row.line?.measure)) && c.payer.kind !== "pseudo").reduce((sum, c) => sum + c.amount, 0) })).filter(note => note.cap > 0).sort((a, b) => eventOrder(a.item, b.item));
+     if (!notes.length) continue;
+     // 2.5.5: ölçüm satırı (line.measure — arrive) iadeyi yalnız karşı tarafın o güne kadar alınmış ve boşta kalmış parası kadar geri öder: iadeden SONRA alınan para o satışın değildir. Fazlası
+     // iadenin kapattığı borcu yeniden açardı, o borç "açık" değildir.

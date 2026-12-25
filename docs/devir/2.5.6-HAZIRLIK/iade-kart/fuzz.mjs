@@ -33,7 +33,7 @@ for (let i = 0; i < adet; i += 1) {
   M.push({ olay: [], i, ad: `Fz ${i}`, adim: [], sat: [], al: [], kart: [], kayit: [], para: [], cokKartIade: false, kirik: {} });
   for (const v of V) { const x = await iste(v, "post", "accounts", { name: `Fz ${i}`, type: "customer" }); v.C.push({ C: x.d.id, sat: [], al: [], kart: [], kayit: [], mah: [], don: [] }); }
 }
-const bulgular = [];
+const bulgular = []; const DOK = [];
 const say = {};
 const bulgu = (tip, m, ek) => { say[tip] = (say[tip] || 0) + 1; const k = `${tip}`; if (m.kirik[k]) return; m.kirik[k] = 1; bulgular.push({ tip, cari: m.i, adim: [...m.adim], ...ek }); };
 const planId = d => d?.id ?? d?.plan?.id;
@@ -130,6 +130,7 @@ try {
       const yazi = await AD[ad](m); if (yazi === "-") continue; m.adim.push(`${gun} ${yazi}`);
       const O = []; for (const [n, v] of V.entries()) { const o = await oku(v, m); O.push(o); kendi(m, v, o);
         const T = o.kart.reduce((s, k) => s + (k && !k.yok ? K(k.t.total) : 0), 0); const once = (m.top ||= [])[n]; const mi = /^(iade|stokİade).* (\d+) 200$/.exec(yazi); if (mi && once !== undefined && once - T > Number(mi[2]) * 100) bulgu(`K4-fazlaKesinti@${v.s}`, m, { once: once / 100, T: T / 100, mb: m.kart.filter(k => k.tur === "mevcut").length }); if (mi) say[`iadeKesinti@${v.s}`] = (say[`iadeKesinti@${v.s}`] || 0) + (once !== T); m.top[n] = T; }
+      DOK.push([m.i, m.adim.length, yazi, O[0].bak, O[0].kart.map(k => k && !k.yok && [k.st, K(k.t.remaining), K(k.t.returned), K(k.t.nettedNote), K(k.t.nettedBuy), k.items.map(i => K(i.remaining))])]);
       if (process.env.KALANFARK) { const q = O.map(o => JSON.stringify(o.kart.map(k => k && !k.yok && [K(k.t.remaining), K(k.t.nettedNote), K(k.t.nettedBuy)]))); if (q.some(z => z !== q[0])) bulgu("KALANFARK", m, { q, bak: O[0].bak, taks: O[0].kart.map(k => k && !k.yok && k.items.map(i => K(i.remaining))) }); }
       if (m.sinir) { V.forEach((v, n) => { /* sınır = bakiye − kartların Kalan'ı (kart açılmadan önceki okuma) */ }); m.sinir = null; }
       if (V.length > 1 && !m.cokKartIade) { const x = O.map(cekirdek); for (let n = 1; n < x.length; n += 1) if (x[n] !== x[0]) bulgu(`fark ${V[0].s}~${V[n].s}`, m, { a: x[0], b: x[n] }); }
@@ -155,4 +156,4 @@ try {
 const ozet = {}; for (const b of bulgular) ozet[b.tip] = (ozet[b.tip] || 0) + 1;
 const adSay = {}; for (const m of M) for (const x of m.adim) { const k = x.split(" ")[1]; adSay[k] = (adSay[k] || 0) + 1; }
 console.log(JSON.stringify({ tohum, adet, gun, ozet, say, adSay }, null, 0));
-if (cikti) writeFileSync(cikti, JSON.stringify(bulgular, null, 1));
+if (cikti) writeFileSync(cikti, JSON.stringify({ bulgular, DOK }));

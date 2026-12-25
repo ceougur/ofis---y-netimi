@@ -12,4 +12,5 @@ C = await go.cari("c2"); f = await bel("purchase", C, 2, 10); await go.odeme(C, 
 const tak = { rest: "installments", installments: { count: 5, firstDue: "2026-12-01", everyMonths: 1 } };
 C = await go.cari("d1"); const C2 = await go.cari("d2"); f = await bel("sale", C, 6, 10, tak); const f2 = await bel("sale", C2, 6, 10, tak); await go.yaz(C, { kind: "in", amount: 4000, date: G(7) }); await iade("sale_return", C, f, 8, 10); await bit("(d) cariden", C, 12000, 20, "8000 / 0");
 C = C2; f = f2; await must("karttan", go.api.post(`/api/workspace/plans/${f.plan}/entries`, { kind: "in", amount: "4000", method: "cash", date: G(7), similarOk: true, cashForce: true })); await iade("sale_return", C, f, 8, 10); await bit("(d) karttan", C, 12000, 20, "8000 / 0");
+C = await go.cari("e1"); f = await bel("sale", C, 8, 10, tak); await iade("sale_return", C, f, 9, 10); await bit("(e) taksitli, para alinmamis, tam iade", C, 12000, 20, "12000 / 0");
 await go.mutabakat("cd"); process.exit(0);
