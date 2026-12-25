@@ -830,6 +830,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
         const tyk = new Map(previous.tyk);
         const pay = new Map(previous.pay);
         const entries = new Map(previous.entries);
+        // Önce değişen BÜTÜN carilerin eski sonucu silinir, yenileri sonra yazılır: belge ya da satır bir cariden öbürüne geçtiyse ikisi de değişmiştir; tek geçişte eski carinin silmesi
+        // yeni carinin az önce yazdığı durumu götürüyordu (liste, peşinatı alınmış faturayı "hiç ödenmemiş" gösteriyordu).
         for (const id of changed) {
           const old = tyk.get(id);
           if (old) {
@@ -838,6 +840,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
           }
           tyk.delete(id);
           for (const row of store.all("SELECT id FROM invoices WHERE account_id = ?", id)) pay.delete(row.id);
+        }
+        for (const id of changed) {
           // Ç5-B son tur (hız): cari bu veri durumunda (aynı anahtar) zaten kurulduysa (kart yazım yanıtı / kart okuması — obligationsOf) yeniden kurulmaz.
           const memo = oneCache.key === key ? oneCache.map.get(id) || null : null;
           let ledger = null;
@@ -3545,10 +3549,11 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   function ownPlanToKeep(existing) {
     if (!existing.planId) return null;
     const plan = store.get("SELECT id, total, status FROM plans WHERE id = ? AND deleted_at IS NULL AND invoice_id = ?", existing.planId, existing.id);
-    if (!plan || plan.status !== "active" || store.get("SELECT 1 AS found FROM plan_entries WHERE plan_id = ? LIMIT 1", plan.id)) return null;
+    if (!plan || !["active", "closed"].includes(plan.status) || store.get("SELECT 1 AS found FROM plan_entries WHERE plan_id = ? LIMIT 1", plan.id)) return null;
     const saved = parseJson(existing.paymentJson, {});
     if (saved.mode !== "installments" || !saved.installments) return null;
-    return { id: plan.id, total: Number(plan.total) || 0, installments: saved.installments };
+    // Kapatılmış kart yalnız hiçbir şey değişmemişse durur (kapalı ve elle yazılmış taksitleriyle); tutar, tarih ya da plan değiştiyse formdaki taksitlerle yeni kart kurulur.
+    return { id: plan.id, total: Number(plan.total) || 0, installments: saved.installments, closed: plan.status === "closed" };
   }
   const samePlanShape = (keep, payment) =>
     Boolean(keep) && payment.mode === "installments" && Math.abs((Number(payment.rest) || 0) - keep.total) < 0.005 && Number(payment.installments?.count) === Number(keep.installments.count) &&
@@ -3556,7 +3561,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // 2.5.5 G3 (S-255-10 = B: elle verilen vade ve açıklama durur, tutar farkı son taksite): Düzenle'de elle dokunulmuş kendi kartın yeni kalanla farkı (kuruş farkı 0 olabilir: yalnız fatura
   // tarihi değişti). null: kart korunmaz, bugünkü yol (yeni plan). keep.total ↔ kayıtlı kalan: kartı başka kayıt (iade) kesmişse korunmaz.
   function touchedCardDelta(keep, edit, doc, payment) {
-    if (!keep || !edit || payment.mode !== "installments" || doc.account.id !== edit.accountId || !samePlanShape({ ...keep, total: Number(payment.rest) || 0 }, payment)) return null;
+    if (!keep || keep.closed || !edit || payment.mode !== "installments" || doc.account.id !== edit.accountId || !samePlanShape({ ...keep, total: Number(payment.rest) || 0 }, payment)) return null;
     if (Math.abs((Number(parseJson(edit.paymentJson, {}).rest) || 0) - keep.total) >= 0.005) return null;
     const items = store.all("SELECT due_date AS dueDate, amount, note FROM plan_items WHERE plan_id = ? ORDER BY due_date, seq", keep.id);
     if (!items.length || items.some(item => item.dueDate < doc.date)) return null;
