@@ -1468,7 +1468,7 @@
       root.querySelector("[data-expense-total]").textContent = money(chosen.reduce((sum, item) => sum + Math.round(item.amount * 100), 0) / 100);
       root.querySelector("[data-expense-count]").textContent = chosen.length ? `${chosen.length} ödeme` : "";
       const all = root.querySelector("[data-expense-all]");
-      if (all) all.checked = chosen.length === writable.length;
+      if (all) all.checked = chosen.length > 0 && writable.every(item => item.returnDue || chosen.includes(item));
       showError(chosen.length > EXPENSE_MAX ? `Bir kerede en çok ${EXPENSE_MAX} ödeme yazılır.` : "");
     };
     // keep: yenilemeden önceki kutular ve türler (ödeme kimliği → { amount, picked, code }); kalanı değişen ödemenin kutusu boş gelir.
@@ -1480,12 +1480,12 @@
         return;
       }
       const typeOptions = code => types.map(item => `<option value="${esc(item.code)}"${item.code === code ? " selected" : ""}>${esc(item.label)}</option>`).join("");
-      const party = item => `<b>${esc(who(item))}</b>${item.note ? `<small>${esc(item.note)}</small>` : ""}`;
+      const party = item => `<b>${esc(who(item))}</b>${item.note ? `<small>${esc(item.note)}</small>` : ""}${item.returnDue ? `<small class="hof-inv-warn" data-expense-return>Alıştan iadeniz var: ${item.returnDue < item.amount ? `bu tutarın ${esc(tlText(item.returnDue))} kısmı` : "bu tutar"} iade alacağınız olabilir; öyleyse seçmeyin.</small>` : ""}`;
       const pickTable = writable.length
         ? `<p class="hof-modal-text">Seçilen ödemelerin karşılığı girilmemiş kısmı seçtiğiniz türde gider yazılır; cari bakiyesi o kadar kapanır, Kasa ve banka değişmez.</p>
           ${entryId ? "" : `<label class="hof-check hof-acc-expense-all"><input type="checkbox" data-expense-all><span>Tümünü Seç</span></label>`}
           <div class="hof-cash-list"><table class="hof-table hof-cash-table hof-acc-expense-table"><thead><tr><th></th><th>Cari</th><th>Tarih</th><th class="num">Kalan</th><th>Gider Türü</th></tr></thead><tbody>${writable
-            .map((item, index) => `<tr><td><input type="checkbox" data-expense-pick="${index}"${entryId || (keep.get(item.entryId)?.picked && keep.get(item.entryId).amount === item.amount) ? " checked" : ""} aria-label="${esc(`${who(item)}, ${HOF.formatDate(item.date)}: seç`)}"></td><td>${party(item)}</td><td>${esc(HOF.formatDate(item.date))}</td><td class="num">${esc(money(item.amount))}</td><td><span class="hof-field"><select data-expense-type="${index}" aria-label="${esc(`${who(item)}: Gider Türü`)}">${typeOptions(item.expenseCode)}</select></span></td></tr>`)
+            .map((item, index) => `<tr><td><input type="checkbox" data-expense-pick="${index}"${(entryId && !item.returnDue) || (keep.get(item.entryId)?.picked && keep.get(item.entryId).amount === item.amount) ? " checked" : ""} aria-label="${esc(`${who(item)}, ${HOF.formatDate(item.date)}: seç`)}"></td><td>${party(item)}</td><td>${esc(HOF.formatDate(item.date))}</td><td class="num">${esc(money(item.amount))}</td><td><span class="hof-field"><select data-expense-type="${index}" aria-label="${esc(`${who(item)}: Gider Türü`)}">${typeOptions(item.expenseCode)}</select></span></td></tr>`)
             .join("")}</tbody><tfoot><tr><td></td><td>Toplam</td><td data-expense-count></td><td class="num" data-expense-total></td><td></td></tr></tfoot></table></div>`
         : "";
       const blockedTable = blocked.length
@@ -1522,7 +1522,8 @@
       onDone?.();
     };
     root.addEventListener("change", event => {
-      if (event.target.matches("[data-expense-all]")) for (const box of root.querySelectorAll("[data-expense-pick]")) box.checked = event.target.checked;
+      // Tümünü Seç, iade alacağı olabilecek satırı seçmez (kullanıcı kendisi işaretler).
+      if (event.target.matches("[data-expense-all]")) for (const box of root.querySelectorAll("[data-expense-pick]")) if (!event.target.checked || !writable[Number(box.dataset.expensePick)].returnDue) box.checked = event.target.checked;
       if (event.target.matches("[data-expense-all], [data-expense-pick]")) sync();
     });
     root.addEventListener("click", event => event.target.closest("[data-expense-close]") && pane.dismiss());

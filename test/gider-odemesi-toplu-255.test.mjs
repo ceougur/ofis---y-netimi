@@ -157,6 +157,59 @@ describe("2.5.5 go — Karşılığını Yaz (Dönem Kilidi)", () => {
   });
 });
 
+// Son inceleme (ms-255 ORTA 2): tedarikçiye iade edilen malın alacağı da "karşılığı girilmemiş ödeme" görünür (iade kendi faturasını kapatır, ödeme açığa çıkar); gider yazılırsa alacak kaybolur.
+// returnDue yalnız uyarıdır, tutar / bakiye / yazma kuralı değişmez. DERS 59 — sayılar: alış 1.000 + 200, iade 300 + 60 = 360 (KDV'siz sayan 300); 1.500 ödemede kalan 660'ın 360'ı; sonradan 100 borç → 260'ın
+// 260'ı (en küçüğü almayan 360); parası geri alınan iade + yeni 500 → uyarı yok (geri alınanı saymayan 360); tamamı iade → 1.200; iptal edilen iade ve iadesiz ödeme → uyarı yok.
+describe("2.5.5 — Karşılığını Yaz: alıştan iade alacağı uyarısı", () => {
+  it("20 — uyarı yalnız geri alınmamış iade kadar; iadesiz avansta, parası alınmış ya da iptal edilmiş iadede yok; yazma kuralı aynı", async () => {
+    const go = await bootGO();
+    try {
+      const { api } = go;
+      const alis = async (ad, odenen) => {
+        const id = await go.cari(ad, "supplier");
+        const lines = [{ name: "Mal", qty: 1000, unitPrice: 1, discountRate: 0, vatRate: 20, expenseCode: "other" }];
+        const fatura = await must("alış", api.post("/api/workspace/invoices", { kind: "purchase", accountId: id, number: ad.replace(/\W/g, ""), issueDate: "2026-10-01", lines, payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true }));
+        if (odenen) await go.odeme(id, odenen, "2026-10-05");
+        return { id, fatura };
+      };
+      const iade = async (fatura, net, cash = []) => {
+        const { lines } = await must("fatura", api.get(`/api/workspace/invoices/${fatura.id}`));
+        return must("iade", api.post("/api/workspace/invoices", { kind: "purchase_return", originalId: fatura.id, issueDate: "2026-10-10", lines: [{ originLineId: lines[0].id, qty: net }], payment: { cash, cheques: [], endorse: [], rest: "open" }, force: true }));
+      };
+      const kisa = await alis("T20 İade", 1200);
+      await iade(kisa.fatura, 300);
+      const fazla = await alis("T20 Fazla", 1500);
+      await iade(fazla.fatura, 300);
+      const borclu = await alis("T20 Borçlu", 1200);
+      await iade(borclu.fatura, 300);
+      await go.alacak(borclu.id, 100, "2026-10-15");
+      const tamami = await alis("T20 Tamamı", 1200);
+      await iade(tamami.fatura, 1000);
+      const alindi = await alis("T20 Alındı", 1200);
+      await iade(alindi.fatura, 300);
+      await go.yaz(alindi.id, { kind: "in", amount: 360, date: "2026-10-12" });
+      await go.odeme(alindi.id, 500, "2026-10-20");
+      const iptal = await alis("T20 İptal", 1500);
+      const vazgecilen = await iade(iptal.fatura, 300);
+      await must("iadeyi iptal et", api.post(`/api/workspace/invoices/${vazgecilen.id}/cancel`, { reason: "Yanlış belge" }));
+      const avans = await go.cari("T20 Avans", "other");
+      await go.odeme(avans, 700, "2026-10-20");
+      const liste = await go.adaylar();
+      const oku = id => liste.items.filter(row => row.accountId === id).map(row => [row.amount, row.returnDue ?? null, row.code]);
+      esit([kisa.id, fazla.id, borclu.id, tamami.id, alindi.id, iptal.id, avans].map(oku), [[[360, 360, ""]], [[660, 360, ""]], [[260, 260, ""]], [[1200, 1200, ""]], [[500, null, ""]], [[300, null, ""]], [[700, null, ""]]]);
+      esit(liste.total, 360 + 660 + 260 + 1200 + 500 + 300 + 700);
+      const [satir] = liste.items.filter(row => row.accountId === kisa.id);
+      esit((await go.adaylar(`?entryId=${satir.entryId}`)).items[0].returnDue, 360);
+      // Uyarıdır, engel değildir: kullanıcı kendisi seçerse yazılır.
+      esit((await must("yaz", go.karsiliginiYaz([kalem(satir.entryId, 360)]))).total, 360);
+      esit(await go.bakiye(kisa.id), 0);
+      await go.mutabakat("T20");
+    } finally {
+      await go.server.close();
+    }
+  });
+});
+
 describe("2.5.5 go — Karşılığını Yaz (devredilmiş dosya)", () => {
   it("geçen yılın avansı yazılmaz, nedeni ne yapılacağını söyler; söylediği iki yol da (Alacak Yaz, Devri Yenile) kalemi kapatır; müşteriye ödemede o yol söylenmez", async () => {
     const avans = (ad, tur, tutar) => ["2026-12-10", async (p, o) => { o.T = await p.cari(ad, tur); await p.kayit(o.T, "out", tutar, "2026-12-10"); }];

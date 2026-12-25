@@ -196,7 +196,19 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
     return [...input().batchInputs(day, { ids }).values()].map(given => buildObligations(given));
   };
   const codeFor = row => (Number(row.expenseOpen) >= 0 ? row.glReason : row.expenseDefault) || "other";
-  /** Avansı olan ödemeler (en eski önce); entryId verilirse yalnız o hareket. */
+  /**
+   * Cari → alıştan iadelerin henüz geri alınmamış tutarı (kuruş). İade kendi faturasını kapatınca o faturaya yapılmış ödeme açığa çıkar: o tutar gider değil, tedarikçiden iade alacağıdır
+   * (S-PG-6 stok alış iadesini de saymaz). Yalnız uyarıdır: tutar, etiket ve yazma kuralı değişmez. Geri alınan: ilk iadenin gününden sonra cariden alınan para (belgede ya da ayrıca).
+   */
+  function returnDues(accountIds) {
+    const out = new Map();
+    for (const row of accountIds.length ? store.all("SELECT i.account_id AS id, SUM(i.try_payable) AS total, MIN(i.issue_date) AS since FROM json_each(?) j CROSS JOIN invoices i ON i.account_id = j.value WHERE i.kind = 'purchase_return' AND i.status = 'issued' GROUP BY i.account_id", JSON.stringify(accountIds)) : []) {
+      const back = store.get("SELECT SUM(amount) AS n FROM account_entries WHERE account_id = ? AND kind = 'in' AND date >= ?", row.id, row.since)?.n;
+      if (cents(row.total) > cents(back)) out.set(row.id, cents(row.total) - cents(back));
+    }
+    return out;
+  }
+  /** Avansı olan ödemeler (en eski önce); entryId verilirse yalnız o hareket. returnDue: kalanın iade alacağı olabilecek kısmı (varsa). */
   function candidates({ entryId = "" } = {}) {
     let list = [];
     if (entryId) {
@@ -207,9 +219,11 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
       const remainings = remainingsOf(all ? all.values() : []);
       if (remainings.size) list = classify(rowsOf([...remainings.keys()]), remainings);
     }
+    const dues = returnDues([...new Set(list.filter(row => !row.block).map(row => row.accountId))]);
+    const dueOf = row => (row.block ? 0 : Math.min(row.remaining, dues.get(row.accountId) || 0));
     return {
       types: EXPENSE_CHOICES.map(({ code, label }) => ({ code, label })),
-      items: list.map(row => ({ entryId: row.id, accountId: row.accountId, accountName: row.name, refNo: row.refNo || "", date: row.date, note: row.note || "", amount: row.remaining / 100, entryAmount: cents(row.amount) / 100, expenseCode: isExpenseCode(codeFor(row)) ? codeFor(row) : "other", code: row.block, reason: row.reason })),
+      items: list.map(row => ({ ...(dueOf(row) ? { returnDue: dueOf(row) / 100 } : {}), entryId: row.id, accountId: row.accountId, accountName: row.name, refNo: row.refNo || "", date: row.date, note: row.note || "", amount: row.remaining / 100, entryAmount: cents(row.amount) / 100, expenseCode: isExpenseCode(codeFor(row)) ? codeFor(row) : "other", code: row.block, reason: row.reason })),
       total: list.reduce((sum, row) => sum + (row.block ? 0 : row.remaining), 0) / 100,
     };
   }

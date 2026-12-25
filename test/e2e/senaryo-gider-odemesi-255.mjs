@@ -421,6 +421,35 @@ try {
     await shot("24b-tek-odeme");
   });
 
+  await adim("25 Toplu, iade alacağı: satırda uyarı var, Tümünü Seç onu seçmez; tek ödemelik pencerede işaretsiz gelir", async () => {
+    // Alış 1.000 + 200, ödeme 1.200, alıştan iade 300 + 60: 360 iade alacağı. Yanında 450 gerçek avans. Eski kodda Tümünü Seç ikisini de seçer (810).
+    const iadeli = await o.cari("İade Tedarik", "supplier");
+    const gercek = await o.cari("Avans Tedarik", "supplier");
+    const alis = await must("alış", api.post(`${W}/invoices`, { kind: "purchase", number: "IAD-2026-1", accountId: iadeli, issueDate: "2026-11-05", lines: [{ name: "Mal", qty: 1000, unitPrice: "1", vatRate: 20, expenseCode: "other" }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true }));
+    const odeme = await o.hareket(iadeli, { kind: "out", amount: "1.200", date: "2026-11-05", method: "cash" });
+    await must("iade", api.post(`${W}/invoices`, { kind: "purchase_return", originalId: alis.id, issueDate: "2026-11-05", lines: [{ originLineId: alis.lines[0].id, qty: 300 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true }));
+    await o.hareket(gercek, { kind: "out", amount: "450", date: "2026-11-05", method: "cash" });
+    await topluAc();
+    esit(await o.metin(`${satir("İade Tedarik")} [data-expense-return]`), "Alıştan iadeniz var: bu tutar iade alacağınız olabilir; öyleyse seçmeyin.", "satırdaki uyarı");
+    ok(!(await page.$(`${satir("Avans Tedarik")} [data-expense-return]`)), "gerçek avansta uyarı yok");
+    await page.click(`${UST} [data-expense-all]`);
+    const secili = async () => (await durum()).filter(text => /^(İade|Avans) Tedarik/.test(text));
+    esit([await secili(), await page.$eval(`${UST} [data-expense-all]`, node => node.checked)], [["Avans Tedarik true other", "İade Tedarik false other"], true], "Tümünü Seç");
+    const toplam = await o.metin(`${UST} [data-expense-total]`);
+    await shot("25-iade-alacagi");
+    await page.check(`${satir("İade Tedarik")} [data-expense-pick]`);
+    const kurus = metin => Math.round(Number(metin.replace(/[^\d,]/g, "").replace(",", ".")) * 100);
+    esit(kurus(await o.metin(`${UST} [data-expense-total]`)) - kurus(toplam), 36000, "elle işaretlenince toplam 360 artar");
+    await page.click(`${UST} [data-expense-all]`);
+    ok((await durum()).every(text => / false /.test(text)) || (await durum()).every(text => / true /.test(text)), "Tümünü Seç kaldırılınca hepsi boşalır");
+    await o.kapat();
+    await page.evaluate(id => void window.HOF.accounts.writeExpense({ entryId: id }), odeme);
+    await page.waitForSelector(`${UST} [data-expense-pick]`);
+    esit([await page.$eval(`${UST} [data-expense-pick]`, node => node.checked), Boolean(await page.$(`${UST} [data-expense-return]`))], [false, true], "tek ödemelik pencere");
+    await shot("25b-tek-odeme");
+    await o.kapat();
+  });
+
   await adim("19 Müşteri carisinde Ödeme: kutu yok, cümle var; Tahsilat'ta kutu yok", async () => {
     await o.form(musteri);
     esit([await o.deger("expense"), await o.metin(`${UST} [data-customer-out-note]`)], [null, "Müşteriye ödeme iade ya da avans olarak yazılır."], "masaüstü");
