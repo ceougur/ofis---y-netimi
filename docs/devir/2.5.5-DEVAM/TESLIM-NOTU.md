@@ -18,7 +18,7 @@ TASLAK (25.12.2026; [köşeli ayraçlar] koşu bitince dolar). Bu dosya arşiv i
 - Hız: 100.000 hareketli dosyada 2.5.4 ile yan yana, ikinci tur ters sırayla: günlük ekran ve raporlarda fark edilir yavaşlama yok. Yıl sonu devri ve Devri Yenile yaklaşık 15 saniye uzadı (yılda bir; bilinen sınır).
 - Günlük işin TAMAMI altı bağımsız gözle (mali müşavir, ekran ve on başlık) yürüdü; bulguları kapatıldı, son düzeltmelerin bağımsız kontrolünde YÜKSEK / ORTA program hatası kalmadı. Alt satır görünümünün kontrolü: [sonuç].
 - İşleyiş süzgeci: 2.5.4 ile 2.5.5'te aynı günlük adımlar yan yana; farkların hepsi karar numarasıyla açıklandı.
-- Arıza: devir, Devri Yenile ve güncelleme yarıda kesildi, disk doldu, dosya kilitlendi: [sonuç].
+- Arıza: gerçekten dolu diskte ve başka programın kilitlediği dosyada tahsilat, yedek, devir ve Devri Yenile denendi; disk devrin 14 ayrı anında doldu. Hiçbirinde veri değişmedi, yarım ya da çift kayıt olmadı; yer açılınca aynı iş geçti. Yarıda kesilme testleri tam testin içinde, yeşil.
 - Ekrandan günlük iş akışı (13 adım, Excel yüklemeden Devri Yenile'ye), sayılar elle hesaplı: 46 / 46; 2.5.4'ün aynı yürüyüşüyle bütün sayılar aynı. 2.5.5'in yenilikleri de tek akışta yürüdü: aynı kira üç ay üç yolla (kutu baştan, sonradan Düzelt, Karşılığını Yaz) aynı sonucu verdi; fatura iptali, Gelir Tablosu, Bilanço, Büyük Defter, KDV Özeti, devir ve Ocak kirası elle hesapla aynı.
 - Kılavuz: ekrandaki adlarla 795 / 795; PDF 39 / 39.
 - Ayrı güvenlik işi 25.12.2026'da canlıya alındı ve canlıda denendi; bu sürüm onun program parçasını taşır.
@@ -38,6 +38,8 @@ Tam liste: `docs/2.5.5-DEGISIKLIKLER.md` → Teslim notu. Öne çıkanlar:
 2. İkinci yıl devri iki durumda durur, dosya değişmez (2.5.4'te de böyle; en erken Ocak 2028, 2.5.6'da düzelir — kullanıcı kararı S-255-44 = A). 2025 ve 2026'yı ardı ardına değil, doğrudan 31.12.2026'yı devredin.
 3. "Sadece Bakiyeyi Aktar" ile devredilmiş dosyada geçen yıldan kalan iade borcu, Gider Ödemesi'nde alınmış para sayılır.
 4. Gelir Tablosu ve Bilanço yasal mali tablo değildir; amortisman, reeskont ve vergi karşılığı hesaplanmaz.
+
+5. Disk doluyken elle yedek alınırsa iletinin sonunda İngilizce bir ek görünür; dolu diskte kayıt reddedilirse cümle nedeni söylemez (2.5.4'te de böyle). Veri etkilenmez; yer açıp yineleyin.
 
 ## GÜNCELLEYİNCE DEĞİŞEBİLECEK SAYILAR
 
