@@ -1,0 +1,69 @@
+# Büyük yük testi — tasarım notu (30 kullanıcı, 1.000.000 para satırı; GitHub'da)
+
+Yalnız test aracı ve iş akışı; ürün kodu değişmez. Bu not koşudan ÖNCE yazıldı: ölçütler sonuç görüldükten sonra değiştirilmez (değişirse eski metin durur, altına tarih ve neden yazılır).
+
+## 1. Nasıl bozulur? (testler ve denetimler bu listeden çıkar)
+
+Üretim (parçalı):
+1. Süre bütçesi dolunca uçuştaki istekler yarıda kalır → veri tabanında var, defterde yok. (Duruş, uçuştaki istekler yanıtlanınca; sunucu düzgün kapanır; sonra defter ve `hazir.json` yazılır.)
+2. İş sert kesilir (koşucu düşer) → eski defter + yeni veri. (`yarim` işareti üretim başında konur, düzgün duruşta kalkar; işaretli klasör sürdürülmez, önceki parçanın dosyası yeniden kullanılır.)
+3. Parça taşınırken dosya eksik / eski kalır (WAL dosyası unutulur, 002 klasörü gelmez, defter önceki parçadan). (`hazir.json` her dosyanın boyunu ve sha256'sını taşır; sürdürmeden önce denetlenir.)
+4. Sürdürülen parça öncekinin izlerini yeniden kullanır → "bir kez" denetimi anlamsızlaşır. (Her yazımın izi artan sıra numarasıdır, sayaç defterde taşınır.)
+5. 200 dönen yazım veri tabanında yok ya da iki kez; 200 dönmeyen yazım veri tabanında var.
+6. Defter ile veri tabanı aynı yanlışı yapar. (Defter yalnız istekteki tutardan toplanır; programın yanıtındaki tutar okunmaz.)
+7. Parçalar gerçek günün gece yarısını geçer (18 saat): "bugün" değişir. (Sabit iş günü, sahte saat; her parça bir sonraki iş gününün 06.00'sından açılır.)
+8. Disk dolar (veri + WAL + yedekler + devir kopyaları). (Her aşama başında ve sonunda boş disk yazılır; alt sınır altında başlamaz.)
+9. Üretim hızı veriyle düşer, zincir hedefe varmadan biter. (Son parça hedefe ulaşmadıysa kırmızı; ulaşan sayı yazılır, "1.000.000 denendi" denmez.)
+
+Ölçüm (tek kullanıcı) ve yük:
+10. Açılış, Mutabakat Testi ya da devir olay döngüsünü dakikalarca tutar; istemci zaman aşımı "çöktü" sanılır ya da gerçek çöküş "yavaş" sanılır. (Sunucu sürecinin çıkışı ayrıca izlenir; ölçülemeyen satır nedeniyle yazılır.)
+11. Bellek yetmez, süreç ölür (yevmiye bütünüyle belleğe alınır). (rss en çok değeri; süreç çıkışı = kopan süreç = başarısız.)
+12. Aynı anda yazan 30 kişi: kayıp ya da çift kayıt, eksi bakiye denetiminin yarışı, benzer işlem sorusu.
+13. Yedek yazım sırasında alınır: yarım işlem yedeğe girer, dosya bozuk. (integrity_check + yedekteki para satırı, yedeğin başındaki ve sonundaki canlı sayı arasında.)
+14. 5xx ya da kopan bağlantı "yavaş yanıt" diye geçer. (Her istek durum koduyla; 200 dışı ve beklenen 409 dışı her yanıt başarısız.)
+15. Yük üreticisi açık kalan kart yerine hep aynı 500 cariyi kullanır; ekran yolları (arama, süzgeç) boş sonuçla hızlı görünür. (Arama terimi var olan carinin adından; dönen satır sayısı > 0.)
+16. Devir ön denetimi durdurur, "ölçüldü" sanılır. (Devir işinin son durumu okunur; durduran nedenler aynen yazılır, satır "ölçülemedi".)
+
+## 2. Boyut ve düzen
+
+- Para satırı: 001'de 1.000.000; 002'de bunun %12'si (120.000; eski koşularla aynı oran). 3.000 + 600 cari, 12 ay.
+- Her satır programın HTTP API'sinden: önce mutabakat motorunun çeşitli işlemleri (2.000 + 1.000 işlem, bağımsız modelle uyuşmazlıksız), sonra doldurma (cari tahsilat nakit / havale, banka masrafı, bankalar arası transfer, az sayıda peşin satış faturası). Kopyalama ve elle satır ekleme yok.
+- Yük: 30 personel (rol Muhasebe, iki şirket, %80 / %20), işlem arası 0,5–1,5 sn, 3 gerçek Chromium penceresi, otomatik ve elle yedek yük altında.
+- Saat: sabit iş günü (varsayılan 16.11.2026), her parça +1 gün; ölçüm ve yük son parçanın ertesi günü; devir ölçümü 05.01.2027'de, kesim günü 31.12.2026 (bir yılın bütün hareketi devredilir).
+
+## 3. Kabul ölçütleri
+
+DOĞRULUK — biri tutmazsa BAŞARISIZ:
+| No | Ölçüt | Sayı |
+|---|---|---|
+| D1 | Kasa (100), Banka (102) ve her banka hesabının bakiyesi = motorun bağımsız modeli + üreticinin defteri; üretim sonunda ve yük sonunda, iki şirkette | fark 0,00 TL |
+| D2 | 200 dönen her yazım veri tabanında tam bir kez; 200 dönmeyen yazım yok | eksik 0, çift 0, fazla 0 |
+| D3 | 5xx yanıt ve beklenmeyen kod | 0 (beklenen 409'lar ayrı sayılır ve yazılır) |
+| D4 | Her yedek dosyasında integrity_check | ok |
+| D5 | Mutabakat Testi, iki şirkette, yükten önce ve sonra | TAMAM |
+| D6 | Kopan bağlantı, çöken sunucu süreci | 0 |
+| D7 | Para satırı | 001 ≥ 1.000.000, 002 ≥ 120.000 |
+| D8 | PDF / Excel yanıtı 200; ekrandan yazılan kayıt listede görünür | hepsi |
+
+SÜRE — bulgu değil ölçümdür, bütçeyle yan yana yazılır:
+| Ölçüm | Bütçe (nereden) |
+|---|---|
+| Tek yazımda kapı | ≤ 1 sn (plan §3.11 madde 5) |
+| Banka Hareketleri ve arama | < 1 sn (aynı yer) |
+| Yıl sonu devri (ön denetim + devir) | ≤ 10 dk (önceden konuşulan) |
+| Açılış, Mutabakat Testi, elle yedek, Cari Listesi, Gelir Tablosu, Bilanço, Büyük Defter | bütçe yazılmamış; ölçülen değer ve olay döngüsünün en çok durduğu süre yazılır |
+Ölçülemeyen satır "ölçülemedi: neden" diye yazılır ve sayısı özette durur.
+
+## 4. Araçta gerçek kurulumdan farklı olan ayarlar
+
+Üretim ve yük ayrı değerlendirilir (ders 14). "Gerçek" = server/server.mjs'in açtığı program.
+| Ayar | Gerçek | Veri üretimi | Ölçüm ve yük | Neden |
+|---|---|---|---|---|
+| gateVerify, moneyStrict | kapalı | kapalı | kapalı | Fark yok: bunlar testlere özgü ek denetimlerdir, kurulumda da kapalıdır. Mutabakat kapısı her yazımda açıktır. |
+| legacyCasePayments, legacyTableTransfer, bankPickLegacy | kapalı | motor tohumunda açık, doldurmada kapalı | kapalı | Motorun eski sürüm verisi üreten yolları |
+| integrityScan (15 dk'lık tarama), analysisWorker, reportWorker | açık | motor tohumunda kapalı, doldurmada tarama kapalı | açık | Üretimde yalnız hız |
+| lisans enforce | açık | kapalı | kapalı | Gerçek lisans anahtarı teste girmez (ders 30, 61); lisans servisi 127.0.0.1:9 |
+| otomatik yedek zamanlayıcısı | açık | kapalı | zamanlayıcı kapalı, turu araç tetikler | Yedeğin yükün ortasına düşmesi için |
+| e-Belge, WhatsApp, mobil kapı, tablo eşitleme | açık | kapalı | kapalı | Dış servise istek gitmez |
+| saat | gerçek | sahte, akan | sahte, akan | §1 madde 7 |
+| servis yöneticisi (supervisor) | var | yok | yok | Çöken süreci yeniden açıp gizlemesin (D6) |
