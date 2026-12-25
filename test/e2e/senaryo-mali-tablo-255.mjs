@@ -363,12 +363,21 @@ try {
 
   console.log("\n■ 8. Hesap sürerken girilen kayıt unutulmaz (N2) — yanıt sunucuda hesaplandıktan SONRA kayıt girilir, yanıt sonra bırakılır");
   const PATH = /\/api\/workspace\/report-center\/bilanco\?/;
+  // Olayın bu ekrana VARDIĞI anlar: sabit bekleme yüklü makinede olaydan önce bitiyor, satır haksız yere eksik sayılıyordu (ders 20).
+  await page.evaluate(() => {
+    window.__olaylar = [];
+    window.HOF.on("live:overview.changed", () => window.__olaylar.push(performance.now()));
+  });
+  const eventCount = () => page.evaluate(() => window.__olaylar.length);
+  const eventAfter = count => page.waitForFunction(count => window.__olaylar.length > count, count, { timeout: 20000 });
   /** Sıradaki Bilanço yanıtını tutar: sunucu hesapladı → iş yapılır → olayı ekrana ulaşır → yanıt bırakılır. */
   const holdNext = async work => {
     await page.route(PATH, async route => {
       const response = await route.fetch();
+      const count = await eventCount();
       await work();
-      await page.waitForTimeout(1100);
+      await eventAfter(count);
+      await page.waitForTimeout(850); // olayları birleştiren yol (400 ms) satırı ESKİ sonuca yazmış olur; yeni sonucun satırını yanıtın kendisi çizmeli
       await route.fulfill({ response });
     }, { times: 1 });
   };
@@ -389,12 +398,29 @@ try {
   await main.settle();
   same([num(await total()), await hasLine()], [base + 1234, 1], "N2-2: Ön İzle sürerken girilen kayıt");
   await runTo(money(base + 2468));
-  await cashOf(second, "1.234", "2026-12-30", "İstekten önce");
-  await page.waitForTimeout(150);
-  await page.click(`${RC} [data-rc-run]`);
-  await main.settle();
-  await page.waitForTimeout(1500);
-  same([num(await total()), await hasLine()], [base + 3702, 0], "N2-3: istekten ÖNCE girilen kayıt satır doğurmaz");
+  // Ön koşul: kayıt → istek → olay; olay sunucunun 250 ms'sinden belirgin geç kalırsa (yüklü makine) deneme sayılmaz, yenisi yapılır.
+  let expected = base + 2468;
+  let formed = false;
+  for (let turn = 1; turn <= 5 && !formed; turn += 1) {
+    if (turn > 1) await runTo(money(expected));
+    const count = await eventCount();
+    await cashOf(second, "1.234", "2026-12-30", `İstekten önce ${turn}`);
+    expected += 1234;
+    await page.waitForTimeout(150);
+    // Tıklama sayfanın içinden: isteğin anı tam ölçülür (dışarıdan tıklama 50–100 ms sürüyor, istek olaydan SONRAYA kayıp denemeyi dişsiz bırakıyordu).
+    const asked = await page.evaluate(sel => {
+      const at = performance.now();
+      document.querySelector(sel).click();
+      return at;
+    }, `${RC} [data-rc-run]`);
+    await main.settle();
+    await eventAfter(count);
+    const arrived = await page.evaluate(count => window.__olaylar[count], count);
+    formed = arrived > asked + 20 && arrived - 250 <= asked;
+    await page.waitForTimeout(1500);
+  }
+  ok(formed, "ön koşul: kayıt istekten önce, olayı istekten sonra geldi");
+  same([num(await total()), await hasLine()], [expected, 0], "N2-3: istekten ÖNCE girilen kayıt satır doğurmaz");
 
   console.log("\n■ 9. Veri: uzun adlar, çok TOPLAM'lı raporlar");
   const LONG_NAME = "Anadolu Yapı İnşaat Taahhüt ve Ticaret Ltd Şt"; // 45 harf
