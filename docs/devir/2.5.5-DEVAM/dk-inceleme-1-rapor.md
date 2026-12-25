@@ -3,3 +3,8 @@
 - BULGU V-1 (aday, ORTA/DÜŞÜK): 2.5.4 ile devredilmiş, Devri Yenile yapılmamış dosyada geçen yılın 1.000'i (200 stopaj + 800 KDV) Ocak'ta TAMAMEN ödendikten sonra
   Ocak mahsubu (400 KDV) kesilince pencere "Geçen yıldan devreden 400,00 TL türlere ayrılmadı" yazar (devreden kalmadı) ve 400'lük Muhtasar ödemesini sormadan alır.
   server/routes/tax.mjs:110 `out.unsplit = min(spread.left, out.total)`: left ödenen KDV'yi düşmez.
+## Ç (API bitti): Ç1, Ç2, Ç3 tuttu; alış / ciro / taksitli / cari değişimi / kilit eski kodla aynı, mutabakat yeşil
+- BULGU Ç-1 (ORTA): faturada karttan önce 100'lük no'suz senet varken, karttan sonra Düzenle ile AYNI tutarlı no'suz ikinci senet eklenince yeni senet eskinin anını alır:
+  bakiye 700, kart Tahsil 0 / Kalan 800 (yayındaki 2.5.4: 100 / 700; 400441c28: 0 / 800). invoices.mjs `keepers.cheque` formda kimliğiyle duran satırı da eşliyor.
+- Ç-2 (400441c28'de de var, 2.5.4'e göre gerileme): karttan önceki çekin tutarı Düzenle ile 120 → 300: bakiye 600, kart Kalan 780 (2.5.4: Tahsil 180 / Kalan 600).
+## L (bitti): 13 adımda liste = kart = yeniden açılan program = Açık Faturalar
