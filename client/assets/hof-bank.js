@@ -1643,7 +1643,7 @@
           ${td("Hesap", `${esc(plan.accountLabel || "—")}${plan.toAccountLabel ? `<small>${esc(plan.toAccountLabel)}</small>` : ""}`)}
           ${td("Tekrar", esc(plan.repeatLabel))}
           ${td("Açıklama", esc(plan.description || "—"))}
-          ${td("Tutar", `<b>${esc(signed(amount))}</b>`, "num")}
+          ${td("Tutar", `<b>${esc(signed(amount))}</b>${planExtraMinor(plan) ? `<small data-plan-extra>+ ${esc(PLAN_EXTRA[plan.kind].short)} ${esc(fmt(planExtraMinor(plan)))}</small>` : ""}`, "num")}
           ${td("Durum", plan.due ? '<span class="hof-plan-badge is-soon">Vadesi Geldi</span>' : '<span class="hof-plan-badge is-info">Planlı</span>')}
           <td class="hof-bank-actions-cell">${actions}</td>
         </tr>`;
@@ -2208,7 +2208,7 @@
       show("stoppageRate", kind === "interest_in");
       show("taxAmount", kind === "interest_out");
       show("interestAmount", kind === "loan_repay");
-      label("amount", fee ? (tax === "none" ? "Tutar" : tax.endsWith("_excl") ? "Tutar (Vergi Hariç)" : "Tutar (Vergi Dahil)") : kind === "interest_in" ? "Brüt Faiz" : kind === "interest_out" ? "Faiz Tutarı" : kind === "loan_repay" ? "Anapara" : transfer ? "Tutar (Alıcıya Giren)" : "Tutar");
+      label("amount", amountLabelOf(kind, tax));
       if (transfer) label("feeAmount", field("feeTax")?.value === "bsmv_excl" ? "Ücret (BSMV Hariç)" : field("feeTax")?.value === "none" ? "Ücret" : "Ücret (BSMV Dahil)");
       const glNode = field("gl")?.closest(".hof-field");
       if (glNode) glNode.hidden = !(kind === "other_in" || kind === "other_out");
@@ -2425,6 +2425,22 @@
   // 2.5.3 H1b (S-H1DK2-1 = A, kullanıcı kararı 12.12.2026): hesabını planın içinde taşıyan türler — Diğer Gelir / Diğer Gider (hesap kutusunun
   // seçimi plana yazılır ve Gerçekleştir'de AYNEN deftere gider). Masraf / Faiz / Kredi planları hesabı Gerçekleştir anında Banka Ayarları'ndan alır.
   const PLAN_GL_KINDS = new Set(["other_in", "other_out"]);
+  /** Tutar kutusunun adı: tutarın vergiyi, faizi ya da ücreti içerip içermediğini söyler (fiş formu ve planı gerçekleştirme aynı ad). */
+  const amountLabelOf = (kind, tax = "none") => {
+    if (kind === "fee") return tax === "none" ? "Tutar" : tax.endsWith("_excl") ? "Tutar (Vergi Hariç)" : "Tutar (Vergi Dahil)";
+    return { interest_in: "Brüt Faiz", interest_out: "Faiz Tutarı", loan_repay: "Anapara", transfer: "Tutar (Alıcıya Giren)" }[kind] || "Tutar";
+  };
+  // Tutara EKLENEN ikinci tutarı olan planlar: kredi taksitinin faizi, ödenen faizin vergisi. Pencere ikisini ayrı kutuda gösterir ve toplamı yazar; yalnız tutarı gösterince kullanıcı
+  // bankanın çektiği toplamı yazıyor, faiz ikinci kez düşüyordu.
+  const PLAN_EXTRA = { loan_repay: { name: "interestAmount", label: "Faiz Tutarı", short: "Faiz" }, interest_out: { name: "taxAmount", label: "BSMV / KKDF Tutarı", short: "BSMV / KKDF" } };
+  const planExtraMinor = plan => (PLAN_EXTRA[plan.kind] ? previewMinor(plan.spec?.[PLAN_EXTRA[plan.kind].name]) || 0 : 0);
+  /** Plan penceresinde kutusu olmayan ek kesinti: transferin ücreti, gelen faizin stopajı. */
+  const planExtraNote = plan => {
+    const fee = plan.kind === "transfer" ? previewMinor(plan.spec?.feeAmount) || 0 : 0;
+    if (fee) return ` Transfer ücreti (${fmt(fee)}) ayrıca çıkar.`;
+    const rate = plan.kind === "interest_in" ? previewPpm(plan.spec?.stoppageRate) || 0 : 0;
+    return rate ? ` Stopaj (%${plan.spec.stoppageRate}) bu tutardan ayrıca kesilir.` : "";
+  };
   async function planRunForm(plan) {
     const today = HOF.localToday();
     const requestId = HOF.requestId();
@@ -2432,19 +2448,35 @@
     const code = PLAN_GL_KINDS.has(plan.kind) ? String(plan.spec?.gl || "") : "";
     const names = code ? (await voucherMeta().catch(() => view.meta))?.glNames || {} : {};
     const glLine = code ? `<p class="hof-modal-text" data-plan-gl>Hesap: ${esc(code)}${names[code] ? ` · ${esc(names[code])}` : ""}</p>` : "";
+    const extra = PLAN_EXTRA[plan.kind];
+    const extraMinor = planExtraMinor(plan);
+    const total = (amount, added) => `Bankadan Çıkan ${fmt(amount + added)} · ${amountLabelOf(plan.kind).replace(" Tutarı", "")} ${fmt(amount)} · ${extra.short} ${fmt(added)}`;
     HOF.formModal({
       title: "Planlı İşlemi Gerçekleştir",
       eyebrow: plan.typeLabel.toLocaleUpperCase("tr-TR"),
-      introHtml: `<p class="hof-modal-text">${esc(plan.accountLabel)}${plan.toAccountLabel ? ` → ${esc(plan.toAccountLabel)}` : ""} · ${esc(fmt(plan.amountMinor))} · planlı tarih ${esc(dateText(plan.plannedDate))}. Bankada gerçekleşen tarih ve tutarla kaydedin.${plan.repeat !== "none" ? " Plan bir sonraki döneme geçer." : ""}</p>${glLine}`,
+      introHtml: `<p class="hof-modal-text">${esc(plan.accountLabel)}${plan.toAccountLabel ? ` → ${esc(plan.toAccountLabel)}` : ""} · ${esc(fmt(plan.amountMinor + extraMinor))} · planlı tarih ${esc(dateText(plan.plannedDate))}. Bankada gerçekleşen tarih ve tutarla kaydedin.${esc(planExtraNote(plan))}${plan.repeat !== "none" ? " Plan bir sonraki döneme geçer." : ""}</p>${glLine}`,
       fields: [
         { name: "date", label: "İşlem Tarihi", type: "date", required: true, max: "today", value: plan.plannedDate <= today ? plan.plannedDate : today },
-        { name: "amount", label: "Tutar", required: true, value: amountInput(plan.amountMinor), inputmode: "decimal" },
+        { name: "amount", label: amountLabelOf(plan.kind, plan.spec?.tax || "none"), required: true, value: amountInput(plan.amountMinor), inputmode: "decimal" },
+        ...(extra ? [{ name: extra.name, label: extra.label, value: extraMinor ? amountInput(extraMinor) : "", inputmode: "decimal" }] : []),
         { name: "description", label: "Açıklama", value: plan.description || "", maxlength: 500 },
       ],
+      extraHtml: extra ? '<p class="hof-rep-note" data-plan-total aria-live="polite"></p>' : "",
       submitLabel: "Gerçekleştir",
+      onOpen: dialog => {
+        const node = dialog.querySelector("[data-plan-total]");
+        if (!node) return;
+        const box = name => dialog.querySelector(`[name="${name}"]`);
+        const show = () => {
+          const amount = previewMinor(box("amount").value);
+          node.textContent = amount === null ? "" : total(amount, previewMinor(box(extra.name).value) || 0);
+        };
+        dialog.addEventListener("input", show);
+        show();
+      },
       onSubmit: async data => {
         // expectedDate (GG2): ekrandaki planlı tarih; plan bu arada ilerlediyse sunucu 409 bank-plan-moved verir (ikinci kez işlenmez).
-        const result = await withConfirms(flags => api(`/plans/${encodeURIComponent(plan.id)}/execute`, { method: "POST", body: { date: data.date, amount: data.amount, description: data.description, expectedDate: plan.plannedDate, ...flags }, requestId }));
+        const result = await withConfirms(flags => api(`/plans/${encodeURIComponent(plan.id)}/execute`, { method: "POST", body: { date: data.date, amount: data.amount, ...(extra ? { [extra.name]: String(data[extra.name] || "").trim() || "0" } : {}), description: data.description, expectedDate: plan.plannedDate, ...flags }, requestId }));
         afterWrite();
         HOF.toast(result.replayed ? "Bu planlı işlem zaten gerçekleştirildi; ikinci kez yazılmadı." : `Gerçekleştirildi: ${result.event?.no || ""}${result.plan?.status === "planned" ? ` · sonraki ${dateText(result.plan.plannedDate)}` : ""}`, { type: "success" });
         await reload();
