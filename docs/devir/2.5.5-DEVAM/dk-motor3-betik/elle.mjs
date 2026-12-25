@@ -1,0 +1,76 @@
+// Dar kontrol (motor 3): aynı rastgele dizi doğru programda ve bozuk programlarda (DK_BOZ) yürür; iptal sonrası sonuç YENİ (HEAD) ve ESKİ (8a7711c32) model kuralına verilir.
+// Kullanım: node test/dkm3-ikiz.mjs <tohum> <sn> [bozuk listesi | yok]
+import "./fixtures/surec-saati-sabah.mjs";
+import { readFileSync } from "node:fs";
+import { loginAdmin, startTestServer } from "./helpers.mjs";
+import * as yeniM from "./mutabakat/motor.mjs";
+import * as eskiM from "./mutabakat/dkm3-eski-motor.mjs";
+const { addDays, motorNow, rng } = yeniM;
+const kes = f => { const s = readFileSync(new URL(f, import.meta.url), "utf8"); return s.slice(s.indexOf("  async function trimCovers("), s.indexOf("  // ---------- Fatura (v2.0.15)")); };
+const G = { yeni: kes("./mutabakat/motor.mjs"), eski: kes("./mutabakat/dkm3-eski-motor.mjs") };
+delete process.env.DK_BOZ;
+// Öneri kuralı (yalnız ölçmek için): para üst sınırı bütün kart tahsilatlarını sayar (fazlası ve S206 ile kapanan kartınki dahil); yeni kartlardaki fazlalık küçülen borcun çekebileceğinden çok olamaz.
+const parca = "Math.max(0, p.paid - p.total)"; if (G.yeni.split(parca).length !== 2) throw new Error("öneri uygulanamadı");
+G.oneri = G.yeni.replace(/cash \+= p\.covers && !p\.invoiceId.*$/m, "cash += Math.max(0, p.paid) + (p.covers && !p.invoiceId ? Math.min(p.total, Math.max(0, p.paid)) : 0);");
+if (G.oneri === G.yeni) throw new Error("öneri uygulanamadı");
+const siki = (rows, bal, cash, gone = 0) => { if (!yeniM.coverSettled(rows, bal, cash, gone)) return false; const cut = rows.filter(x => x.now < x.was); if (!cut.length) return true; const en = Math.min(...cut.map(x => x.order)), own = x => Math.min(x.was, Math.max(0, x.paid)); return rows.filter(x => x.order > en).reduce((t, x) => t + x.now - Math.max(own(x), Math.min(x.now, x.shown || 0)), 0) <= cut.reduce((t, x) => t + x.was - x.now, 0) + gone; };
+const s = await startTestServer({ bankPickLegacy: true, now: motorNow() });
+const api = await loginAdmin(s), W = "/api/workspace", c100 = x => Math.round(Number(x) * 100);
+const ok = async (ad, p) => { const r = await p; if (r.status !== 200) { const e = new Error(ad + " " + r.status + JSON.stringify(r.data).slice(0, 200)); e.ret = r.status; throw e; } return r.data.data ?? r.data; };
+const gun = k => addDays(new Date(motorNow()).toISOString().slice(0, 10), -k);
+const item = (await ok("ürün", api.post(W + "/stock", { name: "Ürün", unit: "Adet", salePrice: "10" }))).id;
+await ok("stok", api.post(`${W}/stock/${item}/moves`, { kind: "in", qty: "9000000", unitPrice: "1", pay: "none", date: gun(100) }));
+await ok("kasa", api.post(W + "/cash", { kind: "in", amount: "9000000", method: "cash", description: "x", date: gun(100) }));
+const seed = Number(process.argv[2] || 1), R = rng(seed), son = Date.now() + Number(process.argv[3] || 60) * 1000;
+const oku = async id => { const d = await ok("cari", api.get(`${W}/accounts/${id}`)); return { b: c100(d.totals.balance), k: new Map(d.plans.map(p => [p.id, { total: c100(p.totals.total), paid: c100(p.totals.paid), left: c100(p.totals.remaining), own: c100(p.totals.ownPaid ?? p.totals.paid), s: p.status }])) }; };
+let no = 0, serial = 0;
+const cari = async () => ({ id: (await ok("cari", api.post(W + "/accounts", { name: `M${seed}-${++no}`, type: "customer", registeredOn: gun(100) }))).id, plans: [], inv: [], entries: [], cheques: [] });
+// Bir işlemi bir carinin üstünde yürütür; modelin izleyeceği kayıtları tutar.
+async function yurut(c, o) {
+  const yeniKart = async extra => { const d = await oku(c.id); const id = [...d.k.keys()].find(x => !c.plans.some(p => p.id === x)); if (!id) throw new Error("kart yok"); c.plans.push({ id, order: c.plans.length + 1, paid: 0, inv: "", ...extra }); };
+  if (o.t === "kartsat" || o.t === "sat") {
+    await ok(o.t, api.post(`${W}/stock/${item}/moves`, { kind: "out", qty: String(o.tl), unitPrice: "1", pay: "account", accountId: c.id, date: gun(o.k), force: true, ...(o.t === "kartsat" ? { installments: o.ins } : {}) }));
+    if (o.t === "kartsat") await yeniKart({ covers: true });
+  } else if (o.t === "kart") { const r = await ok("kart", api.post(W + "/plans", { name: "x", accountId: c.id, total: String(o.tl), ...o.ins, registeredOn: gun(o.k), coversBalance: o.covers })); c.plans.push({ id: r.id, order: c.plans.length + 1, paid: 0, inv: "", covers: o.covers }); }
+  else if (o.t === "fatura") {
+    const f = await ok("fatura", api.post(W + "/invoices", { kind: "sale", accountId: c.id, issueDate: gun(o.k), lines: [{ itemId: item, name: "", qty: o.tl, unitPrice: 1, discountRate: 0, vatRate: 0, withholdingCode: "" }], payment: { cash: o.pesin ? [{ amount: o.pesin, method: "cash" }] : [], cheques: o.cek ? [{ instrument: "cheque", amount: o.cek, dueDate: gun(o.k - 30), serialNo: `S${++serial}`, bank: "Ziraat" }] : [], endorse: [], rest: o.ins ? "installments" : "open", ...(o.ins ? { installments: o.ins } : {}) }, force: true, cashForce: true }));
+    const id = f.id || f.invoice?.id; c.inv.push({ id, seq: c.plans.length, issued: true, pesin: o.pesin || 0, cek: o.cek || 0, planId: f.plan?.id });
+    if (o.ins) c.plans.push({ id: f.plan.id, order: c.plans.length + 1, paid: 0, inv: id, covers: true });
+  } else if (o.t === "cari") { await ok(o.kind, api.post(`${W}/accounts/${c.id}/entries`, { kind: o.kind, amount: String(o.tl), method: "cash", date: gun(o.k), cashForce: true })); c.entries.push({ kind: o.kind, amount: o.tl * 100 }); }
+  else if (o.t === "tahsil") { await ok("tahsil", api.post(`${W}/plans/${c.plans[o.p].id}/entries`, { kind: o.kind, amount: String(o.tl), method: "cash", date: gun(o.k), cashForce: true, overpay: true })); c.plans[o.p].paid += (o.kind === "in" ? 1 : -1) * o.tl * 100; c.plans[o.p].var = 1; }
+  else if (o.t === "iade") await ok("iade", api.post(`${W}/stock/${item}/moves`, { kind: "in", reason: "return", qty: String(o.tl), unitPrice: "1", pay: "account", accountId: c.id, date: gun(o.k) }));
+  else if (o.t === "ftiade") { const d = await ok("fatura", api.get(`${W}/invoices/${c.inv[o.f].id}`)); await ok("ftiade", api.post(W + "/invoices", { kind: "sale_return", originalId: d.id, accountId: c.id, issueDate: gun(o.k), lines: [{ originLineId: d.lines[0].id, qty: o.tl }], payment: { cash: o.pesin ? [{ amount: o.pesin, method: "cash" }] : [], cheques: [], endorse: [], rest: "open" }, force: true, cashForce: true })); c.inv[o.f].iade = 1; }
+  else if (o.t === "kapat") { await ok("kapat", api.put(`${W}/plans/${c.plans[o.p].id}`, { status: "closed" })); c.plans[o.p].kapali = 1; }
+  else if (o.t === "iptal") { await ok("iptal", api.post(`${W}/invoices/${c.inv[o.f].id}/cancel`, { reason: "x", force: true, cashForce: true })); c.inv[o.f].issued = false; }
+}
+async function hukum(ne, c, once, sonra, f) {
+  const say = { adopted: 0, cut: 0 }; let olcu = null;
+  const M = { entries: c.entries.map(e => ({ ...e, accountId: "c" })), cari: new Map([["c", sonra.b]]),
+    cheques: new Map(c.inv.filter(v => v.issued && v.cek).map((v, i) => [i, { accountId: "c", direction: "in", amount: v.cek * 100 }])),
+    invoices: new Map(c.inv.map(v => [v.id, { accountId: "c", status: v.issued ? "issued" : "cancelled", cashRows: v.pesin ? [{ kind: "in", amount: v.pesin * 100 }] : [] }])), plans: new Map() };
+  for (const p of c.plans) {
+    const o = once.k.get(p.id); if (!o) continue;
+    if (p.inv === f.id) { if (p.var) M.plans.set(p.id, { accountId: "c", total: 0, paid: p.paid, covers: true, status: "closed", order: p.order, invoiceId: "" }); continue; }
+    M.plans.set(p.id, { accountId: "c", total: o.total, paid: p.paid, covers: Boolean(p.covers), status: o.s, order: p.order, invoiceId: c.inv.some(v => v.id === p.inv && v.issued) ? p.inv : "" });
+  }
+  const K = ne === "eski" ? eskiM : ne === "oneri" ? { ...yeniM, coverSettled: siki } : yeniM, planLeft = p => Math.max(0, p.total - Math.max(0, p.paid));
+  const fn = new Function("M", "shownPlans", "coverCuts", "coverSettled", "planLeft", "report", G[ne] + "\nreturn { settleCovers };")(M, async () => sonra.k, K.coverCuts, (...a) => { olcu = a; return K.coverSettled(...a); }, planLeft, { coverCancel: say });
+  const adaylar = [...M.plans.entries()].filter(([, p]) => p.covers && !p.invoiceId && p.status === "active");
+  const many = adaylar.length > 1; let gone = 0;
+  for (const [id, m] of adaylar) if (m.order > f.seq) { const g = sonra.k.get(id); if (g.s === "closed" && g.total === g.own && g.own === m.paid) { m.status = "closed"; gone += m.total - g.total; m.total = g.total; } }
+  await fn.settleCovers("c", many, gone);
+  const fark = []; for (const [id, p] of M.plans) { const g = sonra.k.get(id); if (!g) fark.push(`${p.order} yok`); else if (g.total !== p.total || g.s !== p.status) fark.push(`kart ${p.order}: program ${g.total}${g.s === "closed" ? "K" : ""} model ${p.total}${p.status === "closed" ? "K" : ""}`); }
+  return { gone, olcu, fark, many, benim: say.adopted, kart: adaylar.length };
+}
+const iz = d => [...d.k.values()].map(p => `${p.total}${p.s === "closed" ? "K" : ""}/${p.paid}`).join(" ");
+const imza = d => [...d.k.values()].map(p => `${p.total}${p.s === "closed" ? "K" : ""}`).join(" ");
+// Elle verilen diziler: node test/dkm3-elle.mjs 1 1 <dosya.json> [bozuk]
+const { default: L } = await import("node:fs").then(f => ({ default: JSON.parse(f.readFileSync(process.argv[4 + 0], "utf8")) }));
+for (const [ad, ops] of Object.entries(L)) {
+  for (const o of ops) if (o.ins && typeof o.ins.ilk === "number") o.ins = { count: o.ins.count, firstDue: gun(o.ins.ilk) };
+  const c = await cari(); for (const o of ops.slice(0, -1)) { if (o.ins && typeof o.ins.ilk === "number") o.ins = { count: o.ins.count, firstDue: gun(o.ins.ilk) }; await yurut(c, o); }
+  const once = await oku(c.id); if (process.argv[5]) process.env.DK_BOZ = process.argv[5]; await yurut(c, ops.at(-1)); delete process.env.DK_BOZ;
+  const sonra = await oku(c.id), f = c.inv[ops.at(-1).f], y = await hukum("yeni", c, once, sonra, f), e = await hukum("eski", c, once, sonra, f), o3 = await hukum("oneri", c, once, sonra, f);
+  console.log(ad, "| önce", iz(once), "bakiye", once.b, "| sonra", iz(sonra), "bakiye", sonra.b, "| YENİ", y.fark.length ? y.fark.join("; ") : "yeşil", "| ÖNERİ", o3.fark.length ? "kırmızı" : "yeşil", "| ESKİ", e.fark.length ? e.fark.join("; ") : "yeşil", y.olcu ? "| ölçü " + JSON.stringify(y.olcu) : "");
+}
+await s.close(); process.exit(0);
