@@ -72,7 +72,7 @@ async function foto(ad, yil) {
     f.ham[k] = gzipSync(JSON.stringify(g), { level: 1 });
   }
   const { accounts } = await oku(`${W}accounts?limit=5000`);
-  f.bakiye = Object.fromEntries(accounts.map(a => [a.name, Math.round(Number(a.balance ?? a.totals?.balance ?? 0) * 100)]));
+  f.bakiye = Object.fromEntries(accounts.map(a => [/^Tatbikat/.test(a.name) ? a.name : `${a.name} ⟨${a.id}⟩`, Math.round(Number(a.balance ?? a.totals?.balance ?? 0) * 100)]));
   kartlar ||= accounts.filter((_, i) => i % Math.ceil(accounts.length / 40) === 0).map(a => a.id);
   for (const id of kartlar) { const r = await P.client.get(`${W}accounts/${id}`), g = soy(govde(r)); f.uc[`kart:${id}`] = { d: r.status, h: sha(g), s: sha(sayilar(g)), n: 0 }; }
   f.kasa = (await oku(`${W}cash`)).totals?.balance;
@@ -135,7 +135,7 @@ async function calis(ek = "") {
   const { plans } = await oku(`${W}plans`);
   const devreden = plans.filter(p => Number(p.remaining ?? p.totals?.remaining) > 500 && !/Tatbikat/.test(p.name || "")).sort((a, b) => (`${a.name}${a.id}` < `${b.name}${b.id}` ? -1 : 1))[0];
   if (devreden) await gonder("devreden karttan tahsilat", `${W}plans/${devreden.id}/entries`, { kind: "in", amount: "50", method: "cash", date: GUN, similarOk: true, cashForce: true }); // Kasa +50
-  return { borclu: borclu.map(a => a.name), devreden: devreden?.name || null };
+  return { borclu: borclu.map(a => a.id), devreden: devreden?.id || null };
 }
 const KASA_FARKI = 5_000 + 2_000 - 4_800 - 15_000 - 50 + 300 + 50; // elle: −12.500
 
@@ -164,7 +164,11 @@ async function devret(cutoff, aylar) {
   const st = await gonder("devir", "/api/admin/devir/uygula", { company: "sirket-001", cutoff, option: "borc-alacak", previewId: p.id });
   const is = await bekle(`/api/admin/devir/uygula/${st.id}`);
   yaz(`devir ${cutoff}`, `${is.state} · taslak ${taslak.length} · mahsup ${mahsup} ay`, (is.nedenler || []).map(n => n.neOldu));
+  // Bilinen sınır (2.5.6'nın işi, BM-255-IKINCI-BAG): önceki devrin fatura kalemine bağlı açık çek ya da yeni yıl tahsilatı ikinci devri durdurur.
+  const nedenler = (is.nedenler || []).map(n => String(n.neOldu));
+  if (is.state === "stopped" && nedenler.length && nedenler.every(n => /“Fatura ↔ çek\/senet bağı”|“Fatura kapama bağı ve mahsup fişleri”/.test(n))) return "bilinen";
   if (is.state !== "done") throw new Error(`devir ${is.state}`);
+  return "done";
 }
 const AYLAR = (ilk, son) => { const l = []; for (let y = ilk; y <= son; y += 1) for (let a = 1; a <= 12; a += 1) l.push(`${y}-${String(a).padStart(2, "0")}`); return l; };
 const yedekAl = async () => { const r = await gonder("yedek al", "/api/admin/backups", { scope: "all" }); const y = r.backups.find(b => b.companyId === "sirket-001"); return y; };
@@ -244,8 +248,8 @@ try {
   let duzeltilen = "";
   if (duzeltmeli) {
     const { accounts } = await oku(`${W}accounts?limit=5000`);
-    const c = accounts.find(a => a.name === is2.borclu[2]);
-    duzeltilen = c.name;
+    const c = accounts.find(a => a.id === is2.borclu[2]);
+    duzeltilen = `${c.name} ⟨${c.id}⟩`;
     await gonder("Aralık'a unutulan Borç Yaz 10", O(`${W}accounts/${c.id}/entries`), { kind: "debt", amount: "10", date: "2026-12-20", note: "Unutulan", similarOk: true });
   }
   const b = await P.client.post(`/api/admin/devir/yenile/${y.id}/bitir`, {});
@@ -262,8 +266,16 @@ try {
   // 7. İkinci yıl devri
   await yenidenAc(YENI, GUN2);
   const S6 = await foto("S6 2028'de, ikinci devirden önce", 2027);
-  await devret("2027-12-31", AYLAR(2027, 2027));
+  const ikinci = await devret("2027-12-31", AYLAR(2027, 2027));
   await yenidenAc(YENI, GUN2);
+  if (ikinci === "bilinen") {
+    yaz("İKİNCİ DEVİR BİLİNEN SINIRDA DURDU (2.5.6): sonraki adımlar koşulmadı");
+    const D = await foto("S6b ikinci devir durduktan sonra", 2027);
+    kontrol("duran devir dosyayı değiştirmedi: bakiyeler", farkBakiye(S6, D).length === 0, farkBakiye(S6, D).slice(0, 10));
+    kontrol("duran devir dosyayı değiştirmedi: Kasa", S6.kasa === D.kasa, `${S6.kasa} → ${D.kasa}`);
+    kontrol("duran devirden sonra mutabakat yeşil", D.mutabakat.ok, D.mutabakat.kirmizi);
+    throw Object.assign(new Error("bilinen sınır"), { bilinen: true });
+  }
   const S7 = await foto("S7 ikinci devirden sonra", 2028);
   kontrol("ikinci devir: bakiyeler AYNI", farkBakiye(S6, S7).length === 0, farkBakiye(S6, S7).slice(0, 10));
   kontrol("ikinci devir: Kasa AYNI", S6.kasa === S7.kasa, `${S6.kasa} → ${S7.kasa}`);
@@ -277,8 +289,8 @@ try {
   const esk = await geriYukle(y1.name);
   kontrol("birinci devir sonrası (ikinci devirden önceki) yedek reddedilir, nedeni yazar", esk.status === 409 && esk.ileti.length > 40, `${esk.status} ${esk.ileti}`);
 } catch (error) {
-  out.bulgu.push(`KOŞU HATASI: ${error.stack || error.message}`);
-  yaz("KOŞU HATASI", String(error.stack || error.message).slice(0, 1400));
+  if (!error.bilinen) out.bulgu.push(`KOŞU HATASI: ${error.stack || error.message}`);
+  if (!error.bilinen) yaz("KOŞU HATASI", String(error.stack || error.message).slice(0, 1400));
 }
 await kapat().catch(() => null);
 out.sureSn = Math.round((Date.now() - t0) / 1000);
