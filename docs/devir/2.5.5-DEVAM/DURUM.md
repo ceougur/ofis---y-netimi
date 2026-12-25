@@ -5,11 +5,12 @@
 ## Kullanıcının süren sözü
 - 20:55, AYNEN: "Ekran başında olmadığım sürede soruna 5 dk içinde cevap vermezsem baş mimar kararını, önerini uygula" (sınırlar: master, yayın, canlı servisler, müşteri / kimlik bilgisi, para kuralı ve fren sorusu HARİÇ).
 - 05:49, AYNEN: "artık durma devam et, ajanlarıda başlat". 04:01 (25.12), AYNEN: "Önerinş uygula" → S-255-40 = A → BİTTİ.
-- YANIT BEKLEYEN: **S-255-42** (fren sorusu, üç madde: Görüşme Notu, Stoktan Satış, İade Alacağı; öneri A: üçü de şimdi) · S-255-38 (öneri A: 2.5.6'da) · ayrı güvenlik işinin canlıya alınacağı gün · iki yayın metnini GitHub'da yapıştırması (görev #130).
+- **S-255-42 = A** (kullanıcı, 25.12, AYNEN: "A"): Görüşme Notu, Stoktan Satış, iade alacağı 2.5.5'e GİRDİ.
+- YANIT BEKLEYEN: S-255-38 (öneri A: 2.5.6'da) · ayrı güvenlik işinin canlıya alınacağı gün · iki yayın metnini GitHub'da yapıştırması (görev #130).
 
 ## AĞAÇLAR (`/root/destek-ortam/ana-yk/`)
-- `aday9-255` = BİRLEŞİK AĞAÇ, dal claude/ajan-255-aday-ana (uç bf8579915). Son incelemenin bütün düzeltmeleri burada.
-- `yama-255` = aday + ONAY BEKLEYEN üç madde (belge cümleleri dahil), dal claude/ajan-255-not-stok-ana. **A gelirse** bu dal adaya alınır; **B gelirse** bırakılır, `docs/2.5.5-DEGISIKLIKLER.md` §9'daki Görüşme Notu cümlesi ve kılavuz s. 6 gerçeğe göre düzeltilir.
+- `aday9-255` = BİRLEŞİK AĞAÇ, dal claude/ajan-255-aday-ana (uç 8499a3f30). Son incelemenin bütün düzeltmeleri ve onaylanan üç madde burada.
+- `yama-255` = aynı uç (iş bitti; tam yolla `git worktree remove` edilebilir).
 - `son-eski` = 400441c28'in kopyası (eski kod kırmızıları); iş bitince tam yolla silinir. `yerel9` yalnız yerel (gönderilmez). `kahin-255` = modeller (bbff3edd9), birleşti.
 
 ## Bitti
