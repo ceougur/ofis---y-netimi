@@ -6,4 +6,10 @@ HÜKÜM: SÜRÜYOR (taslak)
   Turun geçerli sayılıp sayılmayacağı ana oturumun kararıdır; yürüyüş yine de sürüyor.
 
 ## BULGULAR
-(henüz yok)
+### B1 · ORTA · Banka → Planlı İşlemler → Gerçekleştir (faizli kredi taksiti): banka hesabı ve kredi borcu faiz kadar yanlış
+- Adımlar (26.11.2026): Ziraat TL ve Kredi Hesabı (Taşıt Kredisi) açık. Hareketler → + Planlı İşlem → Kredi Geri Ödemesi, Anapara 500, Faiz Tutarı 77,25, tarih 24.11 → Planla. Planlı İşlemler → Gerçekleştir.
+  Pencere "₺500,00 … Bankada gerçekleşen tarih ve tutarla kaydedin" der; tek kutu "Tutar" (500 dolu), faiz hiçbir yerde görünmez. Bankanın çektiği 577,25 yazılır → Gerçekleştir.
+- Beklenen (elle): banka −577,25, kredi borcu −500 ↔ görülen: banka −654,50 (17.752,85 → 17.098,35), kredi borcu −577,25 (9.279,40 → 8.702,15). Faiz ikinci kez eklendi, uyarı yok.
+  Kutuya dokunulmazsa kayıt doğru (577,25 çıkar), ama pencere ve plan listesi yalnız 500,00 gösterdiği için kullanıcı "yanlış" sanıp düzeltir. Ayrıca her ay değişen anapara / faiz ayrımı bu pencereden girilemiyor.
+- 2.5.4: yayında da var (10.000 → 9.345,50; kredi 12.000 → 11.422,75). · Sıklık: kredi taksitini planlı izleyen ofiste ayda bir. · Etki: banka bakiyesi ekstreyi tutmaz, kredi borcu eksik görünür.
+- En küçük öneri: pencerede ve listede "Anapara 500,00 · Faiz 77,25 · Bankadan Çıkan 577,25" yazsın, Faiz Tutarı kutusu da açılsın (+ Diğer İşlem formundaki gibi). · Resim: 01-planli-kredi-gerceklestir.jpg
