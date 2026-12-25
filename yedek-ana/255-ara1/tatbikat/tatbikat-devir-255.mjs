@@ -67,6 +67,7 @@ async function foto(ad, yil) {
   ];
   for (const [k, url] of uclar) {
     const r = await P.client.get(url), g = soy(govde(r));
+    if (k === "nakitAkışı" && Array.isArray(g.overdue)) g.overdue.sort((x, y) => (JSON.stringify(x) < JSON.stringify(y) ? -1 : 1)); // aynı günlü gecikmiş satırların sırası program yeniden açılınca değişebilir (yalnız görünüm)
     f.uc[k] = { d: r.status, h: sha(g), s: sha(sayilar(g)), n: sayilar(g).length };
     f.ham[k] = gzipSync(JSON.stringify(g), { level: 1 });
   }
@@ -103,26 +104,26 @@ const farkBakiye = (a, b) => Object.keys({ ...a.bakiye, ...b.bakiye }).filter(k 
 
 // ---------- Günlük iş (aynı adımlar iki kez koşulur; tutarlar sabit) ----------
 const bos = { cash: [], cheques: [], endorse: [], rest: "open" };
-async function calis() {
+async function calis(ek = "") {
   const cari = async (name, type) => (await gonder("cari", `${W}accounts`, { name, type, registeredOn: GUN })).id;
   const kayit = (C, kind, amount, ek = {}) => gonder(`${kind} ${amount}`, `${W}accounts/${C}/entries`, { kind, amount: String(amount), date: GUN, method: "cash", note: `tatbikat ${kind}`, similarOk: true, cashForce: true, ...ek });
   const fatura = (kind, C, net, ek = {}) => gonder(`${kind} ${net}`, `${W}invoices`, { kind, accountId: C, issueDate: GUN, lines: [{ name: "Tatbikat Hizmeti", qty: 1, unitPrice: net, discountRate: 0, vatRate: 20, ...(kind === "purchase" ? { expenseCode: "other" } : {}) }], payment: bos, force: true, cashForce: true, ...ek });
-  const M = await cari("Tatbikat Müşteri", "customer"), T = await cari("Tatbikat Tedarikçi", "supplier"), E = await cari("Tatbikat Ev Sahibi", "other");
+  const M = await cari(`Tatbikat Müşteri${ek}`, "customer"), T = await cari(`Tatbikat Tedarikçi${ek}`, "supplier"), E = await cari(`Tatbikat Ev Sahibi${ek}`, "other");
   const f1 = await fatura("sale", M, 10_000);                                                     // +12.000
   await kayit(M, "in", 5_000, { invoiceId: f1.id });                                              // Kasa +5.000
-  const kart = await gonder("taksit kartı", `${W}plans`, { name: "Tatbikat Kartı", registeredOn: GUN, total: "6000", accountId: M, mode: "auto", count: "3", firstDue: "2027-02-10", coversBalance: true });
+  const kart = await gonder("taksit kartı", `${W}plans`, { name: `Tatbikat Kartı${ek}`, registeredOn: GUN, total: "6000", accountId: M, mode: "auto", count: "3", firstDue: "2027-02-10", coversBalance: true });
   await gonder("karttan tahsilat", `${W}plans/${kart.id ?? kart.plan.id}/entries`, { kind: "in", amount: "2000", method: "cash", date: GUN, similarOk: true, cashForce: true }); // Kasa +2.000
-  await fatura("purchase", T, 4_000, { number: "TATB-1" });
+  await fatura("purchase", T, 4_000, { number: `TATB-1${ek}` });
   await kayit(T, "out", 4_800);                                                                   // Kasa −4.800
   await kayit(E, "out", 15_000, { expense: true, expenseCode: "rent" });                          // Kasa −15.000, 770
   const f2 = await fatura("sale", M, 1_000);
   await gonder("fatura düzenle", `${W}invoices/${f2.id}/edit`, { kind: "sale", accountId: M, issueDate: GUN, lines: [{ name: "Tatbikat Hizmeti", qty: 1, unitPrice: 1_500, discountRate: 0, vatRate: 20 }], payment: bos, force: true, cashForce: true });
   const f3 = await fatura("sale", M, 2_000);
   await gonder("fatura iptal", `${W}invoices/${f3.id}/cancel`, { reason: "vazgeçildi", force: true, cashForce: true, stockForce: true });
-  const urun = await gonder("ürün", `${W}stock`, { name: "Tatbikat Ürünü", unit: "Adet" });
+  const urun = await gonder("ürün", `${W}stock`, { name: `Tatbikat Ürünü${ek}`, unit: "Adet" });
   await gonder("stok girişi", `${W}stock/${urun.id}/moves`, { pay: "none", kind: "in", qty: "10", unitPrice: "100", date: GUN, note: "tatbikat" });
   await gonder("stok çıkışı", `${W}stock/${urun.id}/moves`, { pay: "none", kind: "out", qty: "3", date: GUN, note: "tatbikat" });
-  const cek = await gonder("çek al", `${W}cheques`, { direction: "in", instrument: "cheque", serialNo: "TATB-C1", bank: "Akbank", amount: "3000", issueDate: GUN, dueDate: "2027-03-01", accountId: M });
+  const cek = await gonder("çek al", `${W}cheques`, { direction: "in", instrument: "cheque", serialNo: `TATB-C1${ek}`, bank: "Akbank", amount: "3000", issueDate: GUN, dueDate: "2027-03-01", accountId: M });
   await gonder("çek ciro", `${W}cheques/${cek.id ?? cek.cheque?.id}/actions`, { action: "endorse", date: GUN, accountId: T });
   const silinen = await kayit(M, "in", 100);
   await gonder("tahsilat sil", `${W}accounts/${M}/entries/${silinen.entry?.id || silinen.entryId || silinen.id}?cashForce=1`, undefined, "del");
@@ -176,7 +177,8 @@ try {
   if (!(await oku(`${W}accounts?limit=5`)).accounts.length) await tohum();
   for (const month of AYLAR(2021, 2026)) await P.client.post(`${W}tax/vat-offset`, { month });
   for (const { id } of P.app.store.all("SELECT id FROM invoices WHERE status = 'draft' AND issue_date <= ?", K)) await P.client.del(`${W}invoices/${id}`);
-  if (process.env.OCAK === "1") yaz("OCAK", "devirden ÖNCE yeni yılda çalışıldı (alış, satış, tahsilat, taksit, çek, stok, iptal)", await calis());
+  if (process.env.OCAK === "1") P.app.config.now.advance({ minutes: 180 }); // sonraki çalışmayla aynı dakikaya düşen kayıt olmasın (aynı dakikanın sırası kimliğe kalır)
+  if (process.env.OCAK === "1") yaz("OCAK", "devirden ÖNCE yeni yılda çalışıldı (alış, satış, tahsilat, taksit, çek, stok, iptal)", await calis("-O"));
   const S0 = await foto("S0 devir öncesi", 2026);
   const y0 = await yedekAl();
   yaz("devir öncesi yedek", y0.name, `${Math.round(y0.size / 1048576)} MB`);
