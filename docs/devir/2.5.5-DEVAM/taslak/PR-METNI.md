@@ -1,6 +1,6 @@
 DestekOfis 2.5.5 — Gider Ödemesi, Gelir Tablosu ve Bilanço
 
-(TASLAK, 24.12.2026. İlk satır PR başlığıdır; köşeli ayraçlar doldurulmadan PR açılmaz. PR'ı yalnız kullanıcı isteyince ana oturum açar.)
+(25.12.2026: istek kullanıcı onayıyla açıldı, S-255-45 = A. İlk satır başlıktır.)
 
 ## Özet
 
@@ -12,11 +12,11 @@ DestekOfis 2.5.5 — Gider Ödemesi, Gelir Tablosu ve Bilanço
 - **Fatura düzenleme:** iki kişi aynı faturayı düzenlerken kimsenin yazdığı kaybolmaz; taksitli faturanın elle verilen vade ve notları kalır; faturadan POS ile taksitli tahsilat.
 - **Taksit kartı:** üstteki Kalan, Alacak Yaz, alış ve Mahsup Et ile kapanan tutarı da düşer (kendi kutularında yazar); borcu bir kartta olan müşteriye aynı borç için ikinci kart açılmaz.
 - **Yıl Sonu Devri:** Gecikmiş Borç, taksitler ve Alacak Yaşlandırma devredilmemiş dosyadaki gibi; ikinci yıl devrinde yılların kârı ayrı; yedek alınamazsa nedeni yazar.
-- Ayrıntı ve teslim notu: `docs/2.5.5-DEGISIKLIKLER.md`. Sonraki sürüme kalanlar: `docs/devir/2.5.5-IS-LISTESI.md` B.
+- Ayrıntı ve teslim notu: `docs/2.5.5-DEGISIKLIKLER.md`. Sonraki sürüme kalanlar: `docs/devir/2.5.6-IS-LISTESI.md`.
 
 ## Aday kodu ve kapı
 
-- Aday: [commit]; yerel kapının koştuğu ağaçla birebir.
+- Aday: `9eb39f78c` (son kod `686a45f50` + yalnız belge); yerel kapının koştuğu ağaçla birebir.
 - Yerel kapı (ana oturum koştu):
   - tam `npm test`: UTC 9.383 / 9.383, İstanbul saati 9.383 / 9.383;
   - programı görmeden yazılmış hesap modelleri ↔ program: cari 43.055 denetim, muhasebe 335 senaryoda 22.300 satır aynı (program hatası 0; ölçülemeyen ve nedeni yazılı satırlar iş listesinde), maliyet 41.306, tutar 3.559, defter 187, e-Belge 141, mobil yazma 56 (Ekim'den beri yazılı iki bilinen fark dışında);
@@ -27,12 +27,12 @@ DestekOfis 2.5.5 — Gider Ödemesi, Gelir Tablosu ve Bilanço
   - gerçekten dolu disk ve kilitli dosya: tahsilat, yedek, devir ve Devri Yenile veriyi bozmadan duruyor, yer açılınca geçiyor;
   - hız (100.000 hareketli dosya, 2.5.4 ile yan yana, iki tur): günlük ekranlarda ve raporlarda fark edilir yavaşlama yok; yıl sonu devri yaklaşık 15 saniye uzun (55 → 70 sn).
 - Bağımsız inceleme: her paketin farkına ayrı göz; son adayda mali müşavir, ekran ve günlük işin tamamı; bulgular kapatıldı, son farkların kontrolünde yüksek / orta bulgu yok.
-- GitHub: [CI koşusu, işler, en uzun iş]; Windows kurulum paketi iki koşu: [numaralar]; Uzun Doğrulama: [numara, sonuç].
+- GitHub (SÜRÜYOR; sonuçlar bitince buraya yazılır, hepsi yeşil olmadan birleştirilmez): CI #1205, Windows kurulum paketi #102 ve #103, Uzun Doğrulama #7650 (hepsi `9eb39f78c`) ve bu isteğin kendi CI'si.
 
 ## DENENEN / DENENMEYEN / BİLİNEN SINIRLAR
 
 - **DENENEN:** yukarıdaki kapı; devredilmiş dosya ile devredilmemiş ikizinin karşılaştırması; iki kullanıcının aynı kaydı düzenlemesi.
-- **DENENMEYEN:** 30 eşzamanlı kullanıcı ve 1.000.000 satır (planlı ayrı test); üçüncü ve sonraki devir; canlı e-Belge iptali ve canlı WhatsApp gönderimi; gerçek Windows ekran ölçeği (%125 / %150), Firefox ve Safari.
+- **DENENMEYEN:** 30 eşzamanlı kullanıcı ve 1.000.000 satır (GitHub'da ayrıca koşulacak, hazırlığı sürüyor); üçüncü ve sonraki devir; canlı e-Belge iptali ve canlı WhatsApp gönderimi; gerçek Windows ekran ölçeği (%125 / %150), Firefox ve Safari.
 - **BİLİNEN SINIRLAR:** `docs/2.5.5-DEGISIKLIKLER.md` → Teslim notu. Gelir Tablosu ve Bilanço yasal mali tablo değildir.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
