@@ -79,13 +79,13 @@ try {
   await page.waitForSelector(`${card} .hof-plan-head`, { timeout: 10000 });
   await page.waitForTimeout(400);
 
-  console.log("\n■ 1 + Tahsilat → Kapatılacak Fatura = Fatura 2 → 1.300 (carinin 1.100 borcunu aşar; S-255-19 = A'dan beri faturayı aşan kısım şüpheliden düşer): RET, form açık, ileti iki tutarı söyler");
+  console.log("\n■ 1 + Tahsilat → Kapatılacak Fatura = Fatura 2 → 700 (120'ye düşecek 300 > şüpheli dışı borç 100): RET, form açık, ileti iki tutarı söyler");
   await page.click(`${card} [data-entry="in"]`);
   await page.waitForSelector(`${top} .hof-form input[name="amount"]`);
   const help = await textOf(page, `${top} .hof-form`);
   ok(/faturanın şüpheli alacakta sayılan kısmı kadar önce şüpheli alacaktan düşer/.test(help), "formun yardım metni yeni kuralı söyler");
   await page.click(`${top} input[name="amount"]`);
-  await page.keyboard.type("1300", { delay: 120 });
+  await page.keyboard.type("700", { delay: 120 });
   await page.keyboard.press("Tab");
   const option = await page.$eval(`${top} select[name="invoiceId"]`, (node, id) => [...node.options].some(o => o.value === id), f2).catch(() => false);
   ok(option, "Kapatılacak Fatura listesinde Fatura 2 var");
@@ -98,7 +98,7 @@ try {
   const open = Boolean(await page.$(`${top} .hof-form input[name="amount"]`));
   const message = await textOf(page, top);
   ok(open, "form kapanmadı");
-  ok(/Normal cari hesaba işlenecek kısım \(300,00 TL; 1\.300,00 TL tahsilatın 1\.000,00 TL'si şüpheli alacaktan düşüyor\)/.test(message) && /şüpheli dışı borç bakiyesini \(100,00 TL\) aşıyor/.test(message), `ileti: “${(message.match(/Normal cari hesaba[^.]*\./) || [message.slice(0, 200)])[0]}”`);
+  ok(/Normal cari hesaba işlenecek kısım \(300,00 TL; 700,00 TL tahsilatın 400,00 TL'si faturanın şüpheli alacaktaki payından düşüyor\)/.test(message) && /şüpheli dışı borç bakiyesini \(100,00 TL\) aşıyor/.test(message), `ileti: “${(message.match(/Normal cari hesaba[^.]*\./) || [message.slice(0, 200)])[0]}”`);
   ok(rows() === start && JSON.stringify(gl(acc.id)) === JSON.stringify({ b120: 100, b128: 1000 }), `veri tabanı: satır yazılmadı (${rows()} satır, başta ${start}; ${JSON.stringify(gl(acc.id))})`);
   await shot(page, "supheli-kuyruk-1-ret");
 
