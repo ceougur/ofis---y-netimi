@@ -19,7 +19,7 @@ TASLAK (25.12.2026; [köşeli ayraçlar] koşu bitince dolar). Bu dosya arşiv i
 - Günlük işin TAMAMI altı bağımsız gözle (mali müşavir, ekran ve on başlık) yürüdü; bulguları kapatıldı, son düzeltmelerin bağımsız kontrolünde YÜKSEK / ORTA program hatası kalmadı. Alt satır görünümünün kontrolü: [sonuç].
 - İşleyiş süzgeci: 2.5.4 ile 2.5.5'te aynı günlük adımlar yan yana; farkların hepsi karar numarasıyla açıklandı.
 - Arıza: devir, Devri Yenile ve güncelleme yarıda kesildi, disk doldu, dosya kilitlendi: [sonuç].
-- Ekrandan günlük iş akışı (13 adım, Excel yüklemeden Devri Yenile'ye), sayılar elle hesaplı: 46 / 46; 2.5.4'ün aynı yürüyüşüyle bütün sayılar aynı. 2.5.5'in yenilikleri (Gider Ödemesi üç yolla, iptal, mali tablolar, devir): [sonuç].
+- Ekrandan günlük iş akışı (13 adım, Excel yüklemeden Devri Yenile'ye), sayılar elle hesaplı: 46 / 46; 2.5.4'ün aynı yürüyüşüyle bütün sayılar aynı. 2.5.5'in yenilikleri de tek akışta yürüdü: aynı kira üç ay üç yolla (kutu baştan, sonradan Düzelt, Karşılığını Yaz) aynı sonucu verdi; fatura iptali, Gelir Tablosu, Bilanço, Büyük Defter, KDV Özeti, devir ve Ocak kirası elle hesapla aynı.
 - Kılavuz: ekrandaki adlarla 795 / 795; PDF 39 / 39.
 - Ayrı güvenlik işi 25.12.2026'da canlıya alındı ve canlıda denendi; bu sürüm onun program parçasını taşır.
 
