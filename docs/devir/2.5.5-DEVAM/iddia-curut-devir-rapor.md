@@ -1,12 +1,22 @@
-# 2.5.5 — Çürütme: devir gözünün dört bulgusu (ara kayıt)
+# 2.5.5 — Çürütme: devir gözünün dört bulgusu
 
-Program 8499a3f30; kendi betiğim, programın kendi API'si (kos1.mjs). İlk tur 2.5.5'te bitti (çıkış 0).
+SONUÇ: dördü de kendi betiğimle sıfırdan üretildi, hiçbiri çürümedi. Program değişikliği şart değil; dördünde de belge cümlesi düzelmeli. Program 8499a3f30, karşılaştırma v2.5.4.
+Betik `/root/destek-ortam/iddia-255/curut-devir/kos1.mjs` (bulguyu yazanınki açılmadı); çıktılar aynı klasörde c255.txt, c255b.txt, c255c.txt, c254.txt; dört koşu, çıkış 0.
 
-| # | Bulgu | Ara hüküm | Görülen |
+| # | Hüküm | 2.5.5'te görülen | v2.5.4 |
 |---|---|---|---|
-| 1 | Davalık + iadeli fatura + fazla Ocak tahsilatı, Sadece Bakiyeyi Aktar | üretildi | devir durdu: 120 beklenen 0 / alacak 200; 128 beklenen 300 / 500. Öbür seçenek, Kasım tarihi ve 600 + 200 bölme durmuyor |
-| 2 | Borç sırası Sadece Bakiyeyi Aktar'da korunmuyor | üretildi | Gecikmiş 150 (devredilmemiş 350); taksitler 0 / 150 / 200 (200 / 150 / 0) |
-| 3 | İptal edilen Ocak iadesi, Mahsup Et | üretildi | kart Kalan 400, Gecikmiş 0 (ikiz 600 / 200); mahsup adresi 404; Devri Yenile sonrası 600 / 200 |
-| 4 | Fiyatsız ürün | üretildi | 130 (belge 160) ve 100 (belge 180); faturasız girişte 160 |
+| 1 Davalık müşteri, Sadece Bakiyeyi Aktar'da devir duruyor | DOĞRULANDI | 120 beklenen 0, bulunan alacak 200; 128 beklenen 300, bulunan 500. Borç ve Alacakları Aktar tamam | iki seçenekte de aynı farkla durur |
+| 2 Borç sırası Sadece Bakiyeyi Aktar'da korunmuyor | DOĞRULANDI | Gecikmiş 150 (devredilmemişte 350); belgenin kendi örneğinde 200 (400) | iki seçenekte de böyle |
+| 3 İptal edilen Ocak iadesinde "Mahsup Et" çıkışı | DOĞRULANDI | Kalan 400, Gecikmiş 0 (devredilmemişte 600 / 200); Devri Yenile sonrası 600 / 200 | aynı; 2.5.4'ün kendi Devri Yenile'si de düzeltmiyor |
+| 4 Fiyatı olmayan ürün | DOĞRULANDI | alış faturalı: 130 ve 100 (belgeye göre 160 ve 180); faturasız girişte 160 | 130 ve 100; faturasız girişte 0 |
 
-SÜREN KOŞU: v2.5.4 karşılaştırması ve az şartlı komşular.
+## Notlar
+1. Yazılı sınır var ama belge kendisiyle çelişiyor: 2.5.4 teslim notu bu durağı ve çözümünü (tahsilatı bölün) yazıyor, 2.5.5 §8 ise koşulsuz "devir duruyordu, artık çıkmaz" diyor. 600 bağlı + 200 fatura seçmeden
+   girilince iki seçenekte de devir tamam, şüpheli 300, Mutabakat yeşil. İadesiz iki komşu (E1, E2) durmuyor. İletinin "devir yeniden denense de aynı yerde durur" sözü doğru değil: öbür seçenekte biter.
+2. Kodda bilerek böyle (devir-worker.mjs 157–158: bu seçenekte borç sırası geçmişi yazılmaz); kullanıcının kararı ya da 2.5.5'te yazılı sınırı bulunamadı. S-KD3-3 = a "devirli = devirsiz" der.
+3. Sınırın kendisi kayıtlı (2.5.4 iş listesi 56. satır) ama orada "gecikmiş doğru" yazıyor; ölçülen 0, doğrusu 200. Mahsup Et yalnız sonradan girilmiş bir alış faturasından açılıyor; kendi başına çıkış değil.
+4. Ağırlıklı ortalama kullanıcı kararı (DEVIR-PLANI §11.4, 20.10.2026); S-255-28 = A FATURASIZ stok için sorulmuştu. Program iki karara da uyuyor, cümle geniş yazılmış. Alış faturası karta fiyatı kendisi yazdığı
+   için durum ancak fiyat elle silinirse doğar.
+
+## DENENMEYEN
+Ekran (Mahsup Et düğmesinin yeri koddan okundu, tarayıcıyla bakılmadı); 2.5.4 ile devredilmiş dosyanın 2.5.5'te yenilenmesi; bulgu 2'deki K1c örneği.
