@@ -4,9 +4,9 @@
 
 ## Kullanıcının süren sözü
 - 24.12 20:55, AYNEN: "Ekran başında olmadığım sürede soruna 5 dk içinde cevap vermezsem baş mimar kararını, önerini uygula" (sınırlar: master, yayın, canlı servisler, müşteri / kimlik bilgisi, para kuralı ve fren sorusu HARİÇ). 05:49, AYNEN: "artık durma devam et, ajanlarıda başlat".
-- Verilen tahmin (TSİ): yerel son testler ≈ 17.00 · GitHub gece yarısına doğru · paket 26 Aralık sabahı, onayıyla. Kayarsa hemen yazılır.
+- Verilen tahmin (TSİ): yerel son testler ≈ 18.00 · GitHub gece yarısına doğru · paket 26 Aralık sabahı, onayıyla. Kayarsa hemen yazılır.
 - SÖZ: devredilmiş BÜYÜK dosyayla devir → yedek → geri yükleme tatbikatının sonucu ayrıca yazılır (SON-ADAY §5 madde 15).
-- YANIT BEKLEYEN (acele değil): S-255-38 (öneri A: 2.5.6'da) · iki yayın metnini GitHub'da yapıştırması (görev #130).
+- YANIT BEKLEYEN (acele değil; S-255-38 = A yanıtlandı 25.12.2026, 2.5.6'da): iki yayın metnini GitHub'da yapıştırması (görev #130).
 
 ## AĞAÇLAR (`/root/destek-ortam/ana-yk/`)
 - `aday-son` = SON ADAY (yalnız YEREL, 6ece1a08b = 869a7c801 + mobil kapı b3072f060 + program parçası 285c4bd35 + belge). Ekran kapısı BU ağaçta koşuyor: DOKUNULMAZ, HEAD değişmez. Program parçası 2.5.5 GitHub'a giderken gönderilir.
