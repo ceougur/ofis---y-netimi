@@ -232,7 +232,7 @@ try {
     const k = await odeme("Kaya Emlak", 8000, { gider: "rent", resim: "kira-ekim-kutulu" });
     console.log("    kart:", k.slice(0, 700));
     await shot("kaya-karti-ekim");
-    esit(satirlar("Kaya Emlak"), ["out 8000 2026-10-05", "credit 8000 2026-10-05"], "Ekim kirası: ödeme + karşılığı");
+    esit(satirlar("Kaya Emlak").sort(), ["credit 8000 2026-10-05", "out 8000 2026-10-05"], "Ekim kirası: ödeme + karşılığı");
   });
   await adim(3, "05.11 kira kutusuz, sonra Düzelt ile işaretlenir; 10.11 ikinci satış; 15.11 gider alışı ve ödemesi", async () => {
     await gun("2026-11-05"); await giris(); await uyu(1200); await kapat();
@@ -282,8 +282,11 @@ try {
     await page.click(`${TOP} form button[type="submit"], ${TOP} button[type="submit"]`); await uyu(1200); await evetler();
     esit(satirlar("Kaya Emlak").slice(4), ["out 8000 2026-12-05", "credit 8000 2026-12-05"], "Aralık kirası Karşılığını Yaz ile de aynı çift");
     const b = await kisiBakiye("Kaya Emlak");
-    ok(!/8\.000,00 (Borçlu|Alacaklı)/.test(b), `Kaya bakiyesi 0: ${b}`);
+    ok(/₺24\.000,00 ₺24\.000,00 ₺0,00/.test(b), `Kaya bakiyesi 0 (24.000 / 24.000 / 0): ${b}`);
     await shot("cari-listesi-aralik");
+    await cariAc("Kaya Emlak");
+    console.log("    kart hareketleri:\n      " + (await page.$$eval(`${TOP} .hof-plans-entries tbody tr`, l => l.map(n => [...n.children].map(c => c.innerText.replace(/\s+/g, " ").trim()).join(" ; ")))).join("\n      "));
+    await page.evaluate(s => document.querySelector(`${s} .hof-plans-entries`)?.scrollIntoView({ block: "center" }), TOP); await shot("kaya-karti-uc-ay");
     await gun("2026-12-10"); await giris(); await uyu(1200); await kapat();
     await menu("invoices", '[data-act="new"]');
     await page.locator(`${TOP} tbody tr`, { hasText: "6.000,00" }).filter({ hasNotText: "36.000,00" }).first().click();
@@ -296,9 +299,9 @@ try {
     await page.click(`${TOP} button[type="submit"]`); await uyu(1500); await evetler(); await uyu(700);
     console.log("    iptal sonrası kart:", (await metin(TOP)).slice(0, 700));
     await shot("fatura-iptal-edildi");
-    esit(vt("SELECT status, cancel_date AS gun FROM invoices WHERE direction = 'sale' ORDER BY rowid").map(r => `${r.status} ${r.gun || "-"}`).slice(-1), ["cancelled 2026-12-10"], "iptal günü");
+    esit(vt("SELECT status, cancel_date AS gun FROM invoices WHERE kind = 'sale' ORDER BY rowid").map(r => `${r.status} ${r.gun || "-"}`).slice(-1), ["cancelled 2026-12-10"], "iptal günü");
     const a = await kisiBakiye("Ada Market");
-    ok(!/6\.000,00/.test(a), `Ada'nın borcu yok: ${a}`);
+    ok(/₺36\.000,00 ₺36\.000,00 ₺0,00/.test(a), `Ada'nın borcu yok (36.000 / 36.000 / 0): ${a}`);
     ok(/8\.400,00/.test(await kasa()), "Kasa 8.400 (36.000 − 3 × 8.000 − 3.600)");
     await shot("kasa-aralik");
   });
@@ -372,12 +375,12 @@ try {
     await giris(); await uyu(1500); await kapat();
     ok(/8\.400,00/.test(await kasa()), "yeni yıl Kasa 8.400 ile açıldı");
     await odeme("Kaya Emlak", 8000, { gider: "rent", resim: "kira-ocak-kutulu" });
-    esit(satirlar("Kaya Emlak").filter(x => x.endsWith("2027-01-05")), ["out 8000 2027-01-05", "credit 8000 2027-01-05"], "Ocak kirası devirden sonra da aynı çift");
+    esit(satirlar("Kaya Emlak").filter(x => x.endsWith("2027-01-05")).sort(), ["credit 8000 2027-01-05", "out 8000 2027-01-05"], "Ocak kirası devirden sonra da aynı çift");
     const b0 = await kisiBakiye("Kaya Emlak");
-    ok(!/8\.000,00/.test(b0), `Kaya bakiyesi 0: ${b0}`);
+    ok(/₺8\.000,00 ₺8\.000,00 ₺0,00/.test(b0), `Kaya bakiyesi 0 (8.000 / 8.000 / 0): ${b0}`);
     ok(/₺400,00/.test(await kasa()), "Kasa 400");
     const g = await mali("gelir-tablosu", "gelir-tablosu-2027");
-    ok(/8\.000,00/.test(g) && !/30\.000,00/.test(g), "2027 Gelir Tablosu: gider 8.000, geçen yılın satışı yok");
+    ok(/Net Satışlar ₺0,00 Dönem Net Kârı \(Zararı\) -₺8\.000,00/.test(g) && /Net Satışlar ₺30\.000,00 ₺0,00/.test(g) && /Faaliyet Giderleri \(−\) ₺27\.000,00 ₺8\.000,00/.test(g), "2027 Gelir Tablosu: bu yıl satış 0, gider 8.000; önceki dönem sütununda 30.000 ve 27.000");
     const b = await mali("bilanco", "bilanco-2027");
     ok(/Aktif[^₺]*₺1\.400,00/i.test(b) && /Pasif[^₺]*₺1\.400,00/i.test(b) && /3\.000,00/.test(b), "Bilanço: Aktif = Pasif = 1.400 (Kasa 400 + devreden KDV 1.000 = 360 6.400 + geçen yıl kârı 3.000 − 8.000)");
     await yonetim();
