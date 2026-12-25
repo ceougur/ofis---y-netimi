@@ -1,0 +1,26 @@
+# 2.5.5 — İDDİA SINAMASI: ortak kurallar (yedi göz; her biri kendi kapsamında)
+
+AMAÇ: Kullanıcıya YAZDIĞIMIZ her cümle ve kullanıcının VERDİĞİ her karar, çalışan programda DOĞRU mu? Son inceleme sürüm belgesindeki bir cümlenin yanlış olduğunu buldu; başka yanlış cümle kalmasın.
+Yalnız HATA ararsın; düzeltme yapmazsın. Yanıtın Türkçe.
+
+## Program
+Kendi ağacın: `git fetch origin claude/ajan-255-aday-ana`, `git reset --hard 8499a3f30`, `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s /home/user/ofis---y-netimi/node_modules node_modules` (`npm ci` YOK). Bu, yayımlanacak programdır.
+Yayındaki sürüm (karşılaştırma gerekirse): `git archive v2.5.4 | tar -x -C <kendi klasörün>/v254` (docs/kanit'i sil, node_modules'u bağla).
+
+## Yöntem
+1. Kapsamındaki metni CÜMLE CÜMLE iddialara böl (her sayı örneği, her "önceden … / artık …", her pencere / düğme adı, her "çıkış yolu" ayrı iddia). Numara ver.
+2. Her iddiayı GERÇEK programda sına. Sayı ve davranış: programı kendi veri klasörünle açıp API ile (kendi betiğin; `test/fixtures/` ve `test/*-ortak.mjs` yardımcıları kullanılabilir, var olan testin yeşili KANIT DEĞİLDİR). Görünen yazı, düğme, pencere: tarayıcıyla (Playwright); resme BAK, cümleyi OKU. Belgedeki örnek sayılar AYNEN girilir.
+3. Hüküm: DOGRU · YANLIS (program başka davranıyor) · YANILTICI (belgede yazmayan sıradan bir koşulda yanlış; koşulu yaz) · DENENMEDI (nedeni). "Önceden şöyleydi" iddiası yalnız kuşku varsa v2.5.4'te denenir.
+4. BİLİNEN SINIR maddesinde iki şey sınanır: sınır yazıldığı gibi mi, ve yazılan ÇIKIŞ YOLU gerçekten işliyor mu (kullanıcı o cümleyi izlerse sonuç doğru mu).
+5. YANLIS / YANILTICI her madde bir BULGUDUR: en küçük örnek adım adım, beklenen ↔ görülen sayı, kaç şart gerektirdiği, v2.5.4'te nasıl, etkisi, türü (PROGRAM: program yanlış · BELGE: cümle yanlış, program doğru), en küçük öneri. Üretemediğin kuşku bulgu değildir.
+6. UÇ DURUM SÜZGECİ (kullanıcı, AYNEN: "Bu üç durum bilinen sınır olarak kabul edilsin, zorlamak anlamsız"): dört ya da daha çok seyrek şart + borç, Kasa ve defter doğru + çıkış yolu var → önem DUSUK. Para sayısını, veriyi ya da deviri bozan bulgu elemeye girmez.
+7. Sırayı ETKİYE göre kur: önce para / veri / devir iddiaları, sonra görünen adlar. Süre 70 dakika; yetişmeyen iddia DENENMEDI yazılır.
+2.5.3 ve öncesiyle devredilmiş gerçek dosya YOKTUR; '2.5.4 ile devredilmiş dosya' GERÇEK sınıftır (v2.5.4'ün gerçek koduyla üretilir). Milisaniye farkı bulgu değildir.
+
+## Kurallar
+- CLAUDE.md bağlamında yüklü; yeniden okuma. Program saati sahte verilir (test düzeneklerindeki gibi); gerçek dış servis yok.
+- BAĞIMSIZLIK: `docs/devir/2.5.5-DEVAM/` altında bu metin ve görevinde adı geçenler DIŞINDAKİLER, commit iletilerinin gövdesi, `/root/destek-ortam/` altındaki başkalarının klasörleri (`ana-yk/`, `ana-yedek/`, `guvenlik/`, `255-*/`, `dk-*/`, `s10/`, `ms-*/`), öbür ajanların ağaçları ve yedek dalları AÇILMAZ.
+- Kendi klasörün: `/root/destek-ortam/iddia-255/<adın>/`. Koşular `HUKUK_LICENSE_URL=http://127.0.0.1:9 PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194 TMPDIR=<kendi klasörün>/tmp ONCELIK=6 YER=4 YER_BEKLE=7000 bash /root/destek-ortam/yuk-yer.sh timeout -k 5 <sn> <komut>`, arka planda; aynı anda EN ÇOK 1 koşun (makine ortak, tam test sürüyor; yer yoksa kendisi bekler; çıkış 75 = koşu YAPILMADI). Tek koşu en çok 4 dakika; birkaç iddiayı TEK betikte topla. pkill / joker silme yok; tam `npm test` yok; dosya `mv … /dev/null` ile atılmaz. Bitince kendi `tmp` klasörünü tam yoluyla sil.
+- Depo HERKESE AÇIK: yalnız uydurma ad; telefon yalnız 0500 111 22 33, 0532 123 45 67, 0532 111 22 33.
+- Rapor taslağını (`docs/devir/2.5.5-DEVAM/iddia-<adın>-rapor.md`; iddia tablosu + bulgular, en çok 120 satır) her bölümden sonra commit et ve YALNIZ kendi yedek dalına gönder: `git push origin HEAD:refs/heads/claude/ajan-255-iddia-<adın>` (ağ hatasında 2 / 4 / 8 / 16 sn; zorlama yok). `git add <tam yol>`; `-A` / `-u` yok. Commit sonundaki iki satır CLAUDE.md 'Güvenlik ve süreç'teki gibi; model adı hiçbir yere yazılmaz.
+- Kendi arka plan işin sürerken yanıt verme; hüküm için gerekmiyorsa kendi sürecini durdur.
