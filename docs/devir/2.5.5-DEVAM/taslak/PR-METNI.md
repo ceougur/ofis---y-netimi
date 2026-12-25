@@ -7,7 +7,7 @@ DestekOfis 2.5.5 — Gider Ödemesi, Gelir Tablosu ve Bilanço
 - 2.5.5 gider, mali tablo ve düzeltme sürümüdür. Veri dosyası ilk açılışta bir adım ilerler (68 → 69, önce tam yedek); tutar, bakiye ve taksit değişmez.
 - **Gider Ödemesi:** kira ve maaş gibi faturasız gider − Ödeme formundan tek kayıtla yazılır; açık borç varsa önce o kapanır, kişiden alınmış para borç sayılmaz. Kutusu unutulmuş ödemeler Karşılığını Yaz ile tamamlanır.
 - **Mali tablolar:** Gelir Tablosu, Bilanço, Büyük Defter; Yevmiye Defteri'nde hesap süzgeci; satırdan kayda iniş.
-- **Fatura iptali:** iptal gününe ters kayıt yazılır, kapanmış ay değişmez; KDV mahsubu yapılmış ayın faturası silinmez, nedeni kartta yazar.
+- **Fatura iptali:** iptal gününe ters kayıt yazılır, KDV'si mahsup edilmiş ay değişmez; KDV mahsubu yapılmış ayın faturası silinmez, nedeni kartta yazar.
 - **Alacak ve gider:** Alacak Yaz'da İndirim / İskonto nedeni; Değersiz Alacak'ta isteğe bağlı KDV payı (KDVK 29/4); Finansman Gideri türü.
 - **Fatura düzenleme:** iki kişi aynı faturayı düzenlerken kimsenin yazdığı kaybolmaz; taksitli faturanın elle verilen vade ve notları kalır; faturadan POS ile taksitli tahsilat.
 - **Taksit kartı:** üstteki Kalan, Alacak Yaz, alış ve Mahsup Et ile kapanan tutarı da düşer (kendi kutularında yazar); borcu bir kartta olan müşteriye aynı borç için ikinci kart açılmaz.

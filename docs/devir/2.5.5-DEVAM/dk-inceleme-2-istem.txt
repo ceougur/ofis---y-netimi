@@ -6,7 +6,7 @@ Kendi ağacın: `git fetch origin claude/ajan-255-duzelt-ana`, `git reset --hard
 
 ## İşler
 N Görüşme Notu'nda "Bu Kaydın Notu Değişti" penceresi açılana kadar yazmayı sürdüren kullanıcı: öbür not kutudaki yazının önüne girer, giremezse (kutu baştan değişmiş, başka kayda geçilmiş) sonraki basışta yeniden sorulur; boşaltılıp kaydedilen not arada değiştiyse silinmez, bildirim nedenini yazar · Ç faturaya Düzenle ile eklenen çek / senet, formda duran aynı tutarlı ve numarasız eskisiyle karıştırılmaz; tutarı BÜYÜTÜLEN evrak şimdi yazılmış sayılır, aynı kalan ya da küçülen ilk anında durur · V Vergi Ödemesi penceresinde "Geçen yıldan devreden … türlere ayrılmadı" cümlesi, o borç ödenince kalkar (2.5.4 ile devredilmiş, Devri Yenile yapılmamış dosya) · İ Karşılığını Yaz penceresinde iade alacağı uyarısı yalnız iadeli faturayı ödemiş ya da son iade gününe kadar yapılmış ödemede çıkar; iadeden sonraki ayrı avansta çıkmaz · D Değersiz Alacak'ta tarih düzeltilir düzeltilmez Kaydet'e basılınca geri gelecek KDV Payı işareti de onaya girer · S Stoktan Satış'ta iki satırın adı art arda yazılınca Kaydet ikisinin de bağlanmasını bekler.
-@@IDDIA_ISLERI@@
+A ürün araması (`/api/workspace/invoices/items`): önce Stok Kodu tutan, sonra tam adı yazılan ürünler, sonra adında geçenler (en çok 25; önceden adında geçen 25 ürün tam adlısını dışarıda bırakıyordu) · B Stoktan Satış'ta ad aranırken bağlantı koptuysa Kaydet bir kez daha arar, yine yanıt yoksa kaydetmez ve nedenini yazar · C fatura kartındaki "Sil kapalı" cümlesi: geçen yılın mahsup edilmiş belgesinde İptal Et'in gerçek gününü (31 Aralık), Aralık mahsup edilmişse yolunu yazar · E devredilmiş dosyada faturası kapanmış ya da hiç olmamış caride kart "Bu yıl faturası yok. Geçen yıldan faturası varsa arşivdedir." yazar · M Not penceresi, bu arada başka kayda geçilmişse kaydın adını yazar ve "kutuda durur" demez · BELGE `docs/2.5.5-DEGISIKLIKLER.md`de 19, kılavuz HTML'inde 7, CHANGELOG'da 1 cümle çalışan programa göre değişti; üç yeni bilinen sınır.
 
 ## Kararlar
 - S-255-42 = A (KULLANICI, 25.12.2026, AYNEN: "A"; sorulan: "Görüşme Notu, Stoktan Satış ve iade alacağı düzeltmeleri 2.5.5'e girsin mi"): kimsenin notu sorulmadan silinmez · tam adı yazılan TEK ürün listeden seçilmese de bağlanır · Karşılığını Yaz'da iade alacağı olabilecek satırda uyarı yazar, Tümünü Seç onu seçmez (tutar, etiket, bakiye ve yazma kuralı DEĞİŞMEZ).
@@ -15,7 +15,9 @@ N Görüşme Notu'nda "Bu Kaydın Notu Değişti" penceresi açılana kadar yazm
 - S-255-40 = A (KULLANICI, 25.12.2026, AYNEN: "Önerinş uygula"; sorulan: "KDV Payı işareti, tarih düzeltilince geri gelsin mi"): YALNIZ tarih yüzünden kalkan işaret geri gelir; tutar yüzünden kalkan ya da kullanıcının kaldırdığı gelmez. Pay hesabı değişmez.
 - S-KD3-3 = a (KULLANICI): devredilmiş dosya, devredilmemiş dosyayla AYNI davranır (devirli = devirsiz).
 - S-PG-5 / S-PG-6 = A (KULLANICI): karşılığı girilmemiş ödemeye sonradan gider karşılığı yazılır; stok alış iadesi "verilen avans" sayılmaz.
-@@IDDIA_KARARLARI@@
+- S-255-1 = A / S-255-3 = A (KULLANICI): geçen yılın faturası Ocak'ta iptal edilirse ters kayıt 31 Aralık'a yazılır, Aralık'ın KDV mahsubu yapılmışsa program durur ve yolu yazar · KDV'si mahsup edilmiş ayın faturası Sil ile silinmez. (C yalnız cümle; davranış değişmedi.)
+- 2.4.3 UI4 (KULLANICI onaylı tasarım): Stok Kodu / barkod tam eşleşmesi en üstte ve "exact" işaretlidir; Enter, Tab ve barkod okuyucu onu seçer.
+- S-D4B1-1 = A (KULLANICI): devrin stok değerinde 31 Aralık'taki kart fiyatı (BELGE'deki yeni sıra: önce fiyatı düzelt, sonra Dönem Kilidi).
 
 ## Elle hesaplanmış hücreler (TL)
 | No | Adım | Beklenen |
@@ -31,21 +33,26 @@ N Görüşme Notu'nda "Bu Kaydın Notu Değişti" penceresi açılana kadar yazm
 | İ2 | alış 1.200, ödeme 1.200, alıştan iade 360 (geri alınmadı), sonra ayrı 500 avans | uyarı yalnız ilk ödemenin 360'ında; Tümünü Seç toplamı 500 |
 | D1 | müşteri: 03.10 fatura 5.000 + 1.000 KDV; 10.10'da 6.000'i şüpheli; Değersiz Alacak: tarih 20.10, tutar elle 2.400, kutu işaretli; tarih 01.09 yapılır, sonra 20.10 yazılıp beklemeden Kaydet | onay "KDV payı 400,00 TL" yazar |
 | S1 | iki satır: adları yaz, Tab, Tab; ilk ürünün yanıtı ikincisinden geç gelir; hemen Kaydet | iki satırda da stok düşer |
-@@IDDIA_HUCRELERI@@
+| A1 | 26 ürün "Alçı Conta 01…26" ve "Conta" (KDV %10, stok 50); Stoktan Satış'ta "Conta" yaz, Tab; 1 × 10 | listede ilk satır Conta; toplam 11, stok 49 |
+| A2 | 24 ürün "Alçıpan Vida 01…24", "Vida" (Adet) ve "Vida" (Kg); ad + Tab | bağlanmaz (kullanıcı seçer) |
+| B1 | ad yazılıp Tab'a basılırken arama isteği kesik; Kaydet; sonra bağlantı gelir, yeniden Kaydet; 1 × 30, KDV %10 | ilk Kaydet: kayıt yok, "… ürün listesinde aranamadı"; ikincisi 33, stok −1 |
+| C1 | 10.11.2026 satış 1.000 + %20, Kasım mahsubu; 03.01.2027'de kart; sonra Aralık mahsubu da yapılır | önce "ters kayıt 31.12.2026 tarihiyle yazılır" ve İptal Et o günle işler; Aralık mahsubundan sonra cümle geri alma yolunu yazar, İptal Et de aynı nedenle durur |
+| E1 | Aralık'ta faturası tamamen ödenmiş müşteri ve açık faturası olan müşteri; yıl devredilir; kartlar | ilkinde E'deki cümle; ikincisinde "… Geçen yıldan devreden faturası Hareketler'deki devir satırında." |
+| M1 | N3'te Vazgeç | cümle "Vazgeçerseniz yazınız kaydedilmez." diye biter |
 
 ## Yöntem (sırayla)
-1. Ç ve V (para): hücreler + komşular (alış yönü ve verilen çek, ciro, aynı anda birden çok evrakın tutarı değişen Düzenle, çek silinip yenisi eklenen Düzenle, carisi değişen fatura, kilitli dönem, taksitli fatura; V'de devirli = devirsiz, Devri Yenile'den sonra, yarım ödeme, fazla ödeme). 2. İ: birden çok iade, iki tedarikçi, kısmi iade parası, çekle ödeme, tek ödemeden açılan pencere ile toplu pencerenin aynı uyarıyı vermesi. 3. EKRAN (N1–N4, D1, S1'i tarayıcıdan yürü; resme BAK, cümleyi OKU). 4. Bu işlerin DOKUNMADIĞI hâllerde eski ↔ yeni birebir mi.
+1. Ç ve V (para): hücreler + komşular (alış yönü ve verilen çek, ciro, aynı anda birden çok evrakın tutarı değişen Düzenle, çek silinip yenisi eklenen Düzenle, carisi değişen fatura, kilitli dönem, taksitli fatura; V'de devirli = devirsiz, Devri Yenile'den sonra, yarım ödeme, fazla ödeme). 2. İ: birden çok iade, iki tedarikçi, kısmi iade parası, çekle ödeme, tek ödemeden açılan pencere ile toplu pencerenin aynı uyarıyı vermesi. 3. EKRAN (N1–N4, D1, S1, A1, B1'i tarayıcıdan yürü; resme BAK, cümleyi OKU). C, E ve BELGE bundan sonra. 4. Bu işlerin DOKUNMADIĞI hâllerde eski ↔ yeni birebir mi.
 
 ## İddialar (her birine hüküm ver)
 (K1) N: hiçbir durumda kimsenin notu sessizce kaybolmaz; çift ya da sonsuz istek yok. (K2) Ç: önceki kodun VE 2.5.4'ün doğru verdiği hiçbir kart, bakiye, ekstre sayısı bozulmadı. (K3) V: toplam, Mizan ve yazılan kayıt değişmedi; yalnız cümle. (K4) İ: yalnız uyarının yeri değişti; elle seçilen yazılır. (K5) D: kullanıcının kaldırdığı işaret Kaydet'te geri gelmez; pay hesabı değişmedi. (K6) S: yanlış ürün bağlanmaz, Kaydet sonsuza dek beklemez (ürün bulunamazsa, ağ koparsa). (K7) Mutabakat Testi yeşil, Mizan dengeli. (T1) Yeni testlerin dişi: hangi yanlış kodu geçirirdi?
-@@IDDIA_IDDIALARI@@
+(K8) A: barkod / Stok Kodu seçimi, alış ve iade formu, boş arama, 25 sınırı ve ad sırası önceki gibi. (K9) B: sonsuz bekleme, çift satır, yazılan miktar / fiyatın kaybı yok; ağ yokken Taslak Olarak Kaydet de anlaşılır. (K10) C: cümle ile İptal Et'in gerçek davranışı aynı (alış, serbest meslek makbuzu, iade belgesi, 31.12'nin kendisi, kilitli dönem). (K11) BELGE: değişen cümlelerden en az 10'unu kendin seçip programda dene; önce çıkış yolları ("şunu yapın" diyenler) ve üç yeni sınır.
 
 ## Bilinenler (bulgu sayma)
 - `docs/2.5.5-DEGISIKLIKLER.md` BİLİNEN SINIRLAR'ın hepsi (oku). Ayrıca: Borç Yaz satırı düşürülen taksit kartının Kalan'ı; Mevcut Borç kartından sonra Düzenle ile eklenen PEŞİN para; planlı kredi faizinin tahmin raporlarında olmaması.
 - 2.5.3 ve öncesiyle devredilmiş gerçek dosya YOKTUR; '2.5.4 ile devredilmiş dosya' GERÇEK sınıftır. Milisaniye farkı bulgu değildir; en az 1 saniye VE en az %20 yavaşlama bulgudur.
 - UÇ DURUM SÜZGECİ (kullanıcı, 24.12.2026, AYNEN: "Bu üç durum bilinen sınır olarak kabul edilsin, zorlamak anlamsız"): her bulguda KAÇ ŞARTIN bir araya gelmesi gerektiğini madde madde yaz. Borç, Kasa ve defter doğruysa, çıkış yolu varsa ve dört ya da daha çok seyrek şart gerekiyorsa 'BİLİNEN SINIR önerisi' diye işaretle. Para sayısını, veriyi ya da deviri bozan bulgu elemeye GİRMEZ.
 - İŞLEYİŞ SÜZGECİ: değişen her davranış için 'hangi günlük işi bozar ya da yanıltır?' sorusunu da yanıtla.
-- ANA OTURUM KOŞTU (yeniden koşma): farktaki bütün birim ve ekran testleri (senaryo-kucuk-255 178 / 178).
+- ANA OTURUM KOŞTU (yeniden koşma): farktaki bütün birim ve ekran testleri (senaryo-kucuk-255 178 / 178, degersiz-kdv-payi 50 / 50, gider-odemesi 123 / 123, alacak-nedeni 38 / 38).
 
 ## Kurallar
 - CLAUDE.md bağlamında yüklü; yeniden okuma. `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` §3 senin kuralların: oku.
