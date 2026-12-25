@@ -206,6 +206,8 @@ try {
   await main.settle();
   same(main.previews.at(-1), { id: "buyuk-defter", from: "2026-01-01", to: "2026-12-31", preset: "", glAccount: "770", account: "" }, "istek: hesap 770, seçilen dönem");
   ok(await main.lit() === "", "dönem düğmesi yanık değil");
+  // Kısa tabloda alt satır bloğu kaydırma çubuğu çıkarmaz (dolgu tabloyu büyütmez).
+  same(await page.evaluate(sel => { const box = document.querySelector(`${sel} .hof-rc-table`); return [box.scrollWidth - box.clientWidth, box.scrollHeight - box.clientHeight]; }, RC), [0, 0], "kısa Büyük Defter'de yana ve aşağı taşma 0");
   await main.shot("buyuk-defter-770");
 
   console.log("\n■ 5. Bilanço: tek Tarih kutusu, 46.400 = 46.400 (M5); başka oturumun kaydında yeniden hesaplanmaz (M24)");
@@ -460,9 +462,17 @@ try {
       const got = await page.evaluate(sel => {
         const box = document.querySelector(`${sel} .hof-rc-table`);
         const link = box.querySelector("tbody td.hof-rc-link button")?.getBoundingClientRect();
-        return { over: box.scrollWidth - box.clientWidth, link: link ? Math.round(box.getBoundingClientRect().right - link.right) : null, widths: [...box.querySelectorAll("thead th")].map(th => Math.round(th.getBoundingClientRect().width)) };
+        // Alt satırların etiketi ("Dönem Toplamı", "Dönem Sonu Bakiyesi") yanındaki boş hücrenin altında kalmaz: yazının sağ ucundaki öğe etiketin kendi hücresidir.
+        const kesik = [...box.querySelectorAll("tfoot tr")].map(tr => tr.cells[0]).filter(cell => {
+          const range = document.createRange();
+          range.selectNodeContents(cell);
+          const text = range.getBoundingClientRect();
+          return document.elementFromPoint(text.right - 2, text.top + text.height / 2) !== cell;
+        }).map(cell => cell.textContent);
+        return { kesik, etiket: box.querySelectorAll("tfoot tr").length, over: box.scrollWidth - box.clientWidth, link: link ? Math.round(box.getBoundingClientRect().right - link.right) : null, widths: [...box.querySelectorAll("thead th")].map(th => Math.round(th.getBoundingClientRect().width)) };
       }, RC);
       ok(got.over <= 0 && got.link !== null && got.link >= 0, `D2 hesap ${code} ${width} px: yatay kaydırma yok, Kayda Git görünür ${JSON.stringify(got)}`);
+      ok(got.etiket === 2 && !got.kesik.length, `D2 hesap ${code} ${width} px: alt satır etiketleri tam okunur ${JSON.stringify(got.kesik)}`);
       if (code !== "102.01") await main.shot(`buyuk-defter-${code}-${width}`);
     }
   }

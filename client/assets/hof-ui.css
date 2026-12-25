@@ -8901,26 +8901,27 @@ button.hof-source-card:focus-visible {
   min-width: 0;
   white-space: nowrap;
 }
+/* "bottom: -1px": yapışırken kesirli ekran ölçeğinde (%125, %150) altta kalan aralık kapanır, tabloyu büyütmez (kısa tabloda kaydırma çubuğu çıkmaz). */
 .hof-rc-table.is-mali tfoot {
   position: sticky;
-  bottom: 0;
+  bottom: -1px;
   z-index: 1;
 }
-/* Yapışan satırların çerçevesi tabloda kalır, aralıktan alttaki satır sızardı (%125 ve %150 ekran ölçeğinde de); bitişik çerçeveli tabloda hücre gölgesi çizilmez: çizgi ve dolgu ek öğeyle. */
+/* Hücreler konumsuz: Büyük Defter'in alt satır etiketi yanındaki boş hücrelerin üstüne uzar. Yapışan satırların çerçevesi tabloda kalır, bitişik çerçeveli tabloda hücre gölgesi çizilmez: çizgi ve dolgu bloğun ek öğeleriyle. */
 .hof-rc-table.is-mali tfoot td {
-  position: relative;
+  position: static;
   border: 0;
 }
-.hof-rc-table.is-mali tfoot td::after {
+.hof-rc-table.is-mali tfoot::after {
   position: absolute;
   z-index: -1;
-  inset: 0 -1px -4px 0;
+  inset: 0;
   background: #eef6f1;
   content: "";
 }
-.hof-rc-table.is-mali tfoot tr:first-child td::before {
+.hof-rc-table.is-mali tfoot::before {
   position: absolute;
-  inset: -2px -1px auto 0;
+  inset: -2px 0 auto;
   height: 2px;
   background: var(--do-ink);
   content: "";
