@@ -41,3 +41,5 @@ Görev metinleri HAZIR (24.12.2026; aday etiketi `t255-aday` konunca başlar): `
 19. PR → "birleştir" → CI → imzalı paket (anahtar yalnız paket anında) → Windows kurulumu → dosyalar tek tek + arşiv zip'i.
 20. Kullanıcı yayımlar → bayt bayt ve güncelleyici denetimi → site kılavuzu PR'ı.
 21. Yayın ve site bitince HEMEN: 2.5.6 listesinin en üstündeki "İLK İŞ — WHATSAPP YENİLEME DENEMESİ" kullanıcıya hatırlatılır (kapıcıya yükleme o gün ayrıca onayla).
+22. BÜYÜK YÜK TESTİ (30 kullanıcı, 1.000.000 satır) yayından SONRA, GitHub'da süren başka koşu kalmayınca (kullanıcı 25.12.2026, AYNEN: "github büyük test koşusunu, sürümü yayına aldıktan sonra başlatırız. github boşalınca"): önce yayının canlı denetimi yeşil →
+    `gh api "repos/ceougur/ofis---y-netimi/actions/runs?status=in_progress"` ve `status=queued` boş mu → v2.5.5'in koduyla küçük prova → sayıları okunur → asıl koşu (`claude/ajan-255-olcek-kos` dalına gönderilince başlar; o dal o güne kadar AÇILMAZ).
