@@ -7,6 +7,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
+import { gunzipSync, gzipSync } from "node:zlib";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const [YENI, DEVIR, dir, outFile, GERI = ""] = process.argv.slice(2);
@@ -20,7 +21,9 @@ const kontrol = (ad, ok, ek = "") => { yaz(ok ? "  ✓" : "  ✗", ad, ek); if (
 const sha = v => createHash("sha256").update(typeof v === "string" ? v : JSON.stringify(v)).digest("hex").slice(0, 16);
 const govde = r => (r.data && typeof r.data === "object" && r.data.ok === true && "data" in r.data ? r.data.data : r.data);
 const ZAMAN = /(^at$|At$|Ms$|^ms$|duration|elapsed|took|^an$|^now$|clientState|version$|etag)/i;
-const soy = v => (Array.isArray(v) ? v.map(soy) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).filter(([k]) => !ZAMAN.test(k)).map(([k, x]) => [k, soy(x)])) : v);
+/** Yedekten dönen dosyanın Fatura sayfasındaki tek seferlik uyarısı (2.4.4 madde 30b) beklenen farktır: karşılaştırmadan çıkar, ayrıca "var" diye denetlenir. */
+const BEKLENEN = new Set(["restoreNotice"]);
+const soy = v => (Array.isArray(v) ? v.map(soy) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).filter(([k]) => !ZAMAN.test(k) && !BEKLENEN.has(k)).map(([k, x]) => [k, soy(x)])) : v);
 /** Yalnız sayılar ve sayı görünümlü hücreler (kimlik ve ad farkı olmadan iki çalışma karşılaştırılır). */
 const sayilar = v => { const l = []; const gez = x => { if (Array.isArray(x)) x.forEach(gez); else if (x && typeof x === "object") Object.entries(x).forEach(([k, y]) => { if (!ZAMAN.test(k) && !/id$|Id$|ref$|key$|^no$|number|displayNo|serial/i.test(k)) gez(y); }); else if (typeof x === "number") l.push(x); else if (typeof x === "string" && /^-?[\d.]+,\d\d( TL)?$|^−?[\d.]+,\d\d TL$/.test(x)) l.push(x); }; gez(v); return l.map(String).sort(); };
 
@@ -50,11 +53,11 @@ const bekle = async (url, sn = 1800) => { const son = Date.now() + sn * 1000; le
 // ---------- FOTO ----------
 let kartlar = null;
 async function foto(ad, yil) {
-  const s0 = Date.now(), f = { uc: {}, tablo: {} };
+  const s0 = Date.now(), f = { uc: {}, tablo: {}, ham: {} };
   const raporlar = await oku(`${W}report-center`);
   const liste = (raporlar.reports || raporlar.items || raporlar.list || raporlar).map(r => r.id);
   const uclar = [
-    ["cariler", `${W}accounts`], ["defter", `${W}ledger`], ["mutabakat", `${W}ledger/integrity`], ["kasa", `${W}cash`], ["çek", `${W}cheques`], ["taksit", `${W}plans`], ["fatura", `${W}invoices`],
+    ["cariler", `${W}accounts?limit=5000`], ["defter", `${W}ledger`], ["mutabakat", `${W}ledger/integrity`], ["kasa", `${W}cash`], ["çek", `${W}cheques`], ["taksit", `${W}plans`], ["fatura", `${W}invoices`],
     ["stok", `${W}stock`], ["vergi", `${W}tax`], ["mahsup", `${W}tax/vat-offset`], ["takvim", `${W}dues`], ["anlık", `${W}overview`], ["mizan", `${W}overview/mizan?preset=all`],
     ["mizanGecikmiş", `${W}overview/mizan?preset=all&side=overdue`], ["nakitAkışı", `${W}overview/nakit-akisi?preset=next30&overdue=1`], ["vadeTakip", `${W}overview/vade-takip?preset=open`],
     ["banka", `${W}bank/accounts`], ["altMizan", `${W}bank/sub-trial`], ["gelirTablosu", `${W}financial-statements/income-statement?from=${yil}-01-01&to=${yil}-12-31`],
@@ -64,8 +67,9 @@ async function foto(ad, yil) {
   for (const [k, url] of uclar) {
     const r = await P.client.get(url), g = soy(govde(r));
     f.uc[k] = { d: r.status, h: sha(g), s: sha(sayilar(g)), n: sayilar(g).length };
+    f.ham[k] = gzipSync(JSON.stringify(g), { level: 1 });
   }
-  const { accounts } = await oku(`${W}accounts`);
+  const { accounts } = await oku(`${W}accounts?limit=5000`);
   f.bakiye = Object.fromEntries(accounts.map(a => [a.name, Math.round(Number(a.balance ?? a.totals?.balance ?? 0) * 100)]));
   kartlar ||= accounts.filter((_, i) => i % Math.ceil(accounts.length / 40) === 0).map(a => a.id);
   for (const id of kartlar) { const r = await P.client.get(`${W}accounts/${id}`), g = soy(govde(r)); f.uc[`kart:${id}`] = { d: r.status, h: sha(g), s: sha(sayilar(g)), n: 0 }; }
@@ -77,11 +81,22 @@ async function foto(ad, yil) {
     for (const satir of P.app.store.all(`SELECT * FROM "${name}"`)) { n += 1; t = (t + BigInt(`0x${sha(satir)}`)) & 0xffffffffffffffffn; }
     f.tablo[name] = `${n}:${t.toString(16)}`;
   }
+  f.izGeri = P.app.store.get("SELECT COUNT(*) AS n FROM audit_events WHERE type = 'system.backup_restored'").n;
   const kotu = Object.entries(f.uc).filter(([, v]) => v.d !== 200).map(([k, v]) => `${k}=${v.d}`);
   yaz(`FOTO ${ad}`, `${Object.keys(f.uc).length} yanıt, ${Object.keys(f.tablo).length} tablo, ${accounts.length} cari · Kasa ${f.kasa} · mutabakat ${f.mutabakat.ok ? "yeşil" : `KIRMIZI ${f.mutabakat.kirmizi}`} · 200 dışı ${kotu.join(" ") || "yok"} · ${Math.round((Date.now() - s0) / 1000)} sn`);
   return f;
 }
-const farkUc = (a, b, alan = "h") => Object.keys({ ...a.uc, ...b.uc }).filter(k => (a.uc[k] || {})[alan] !== (b.uc[k] || {})[alan]);
+/** İki yanıt arasındaki ilk farklı yerler: "yol: eski → yeni". */
+function yerler(a, b, yol = "", l = []) {
+  if (l.length >= 4 || JSON.stringify(a) === JSON.stringify(b)) return l;
+  if (a && b && typeof a === "object" && typeof b === "object" && Array.isArray(a) === Array.isArray(b)) { for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) yerler(a[k], b[k], `${yol}.${k}`, l); return l; }
+  l.push(`${yol}: ${String(JSON.stringify(a)).slice(0, 90)} → ${String(JSON.stringify(b)).slice(0, 90)}`);
+  return l;
+}
+/** İşlem Geçmişi raporu izin kendisidir: geri yükleme, giriş ve devir orada yeni satır bırakır (tablolardaki audit_events gibi); karşılaştırma dışı, satırları ayrıca denetlenir. */
+const IZ_UCU = new Set(["rapor:islem-gecmisi"]);
+const farkUc = (a, b, alan = "h") => Object.keys({ ...a.uc, ...b.uc }).filter(k => !IZ_UCU.has(k) && (a.uc[k] || {})[alan] !== (b.uc[k] || {})[alan]);
+const nerede = (a, b, alan = "h") => farkUc(a, b, alan).slice(0, 12).map(k => (a.ham[k] && b.ham[k] ? `${k} ⟨${yerler(JSON.parse(gunzipSync(a.ham[k])), JSON.parse(gunzipSync(b.ham[k]))).join(" ¦ ")}⟩` : k));
 const farkTablo = (a, b) => Object.keys({ ...a.tablo, ...b.tablo }).filter(k => a.tablo[k] !== b.tablo[k]).map(k => `${k} ${(a.tablo[k] || "yok").split(":")[0]}→${(b.tablo[k] || "yok").split(":")[0]}`);
 const farkBakiye = (a, b) => Object.keys({ ...a.bakiye, ...b.bakiye }).filter(k => (a.bakiye[k] || 0) !== (b.bakiye[k] || 0));
 
@@ -110,9 +125,9 @@ async function calis() {
   await gonder("çek ciro", `${W}cheques/${cek.id ?? cek.cheque?.id}/actions`, { action: "endorse", date: GUN, accountId: T });
   const silinen = await kayit(M, "in", 100);
   await gonder("tahsilat sil", `${W}accounts/${M}/entries/${silinen.entry?.id || silinen.entryId || silinen.id}?cashForce=1`, undefined, "del");
-  await gonder("Kasa çıkışı", `${W}cash`, { kind: "out", amount: "50", date: GUN, category: "Diğer", note: "tatbikat çay", force: true, cashForce: true }); // Kasa −50
+  await gonder("Kasa çıkışı", `${W}cash`, { kind: "out", amount: "50", date: GUN, category: "Diğer", description: "tatbikat çay", force: true, cashForce: true }); // Kasa −50
   // Devreden cariler: geçen yıldan borçlu ilk üç müşteriden 100'er; devreden açık taksit kartından 50.
-  const { accounts } = await oku(`${W}accounts`);
+  const { accounts } = await oku(`${W}accounts?limit=5000`);
   const borclu = accounts.filter(a => Number(a.balance) > 1_000 && a.type === "customer" && !/^Tatbikat/.test(a.name)).sort((a, b) => (a.name < b.name ? -1 : 1)).slice(0, 3);
   for (const a of borclu) await kayit(a.id, "in", 100);                                           // Kasa +300
   const { plans } = await oku(`${W}plans`);
@@ -121,6 +136,15 @@ async function calis() {
   return { borclu: borclu.map(a => a.name), devreden: devreden?.name || null };
 }
 const KASA_FARKI = 5_000 + 2_000 - 4_800 - 15_000 - 50 + 300 + 50; // elle: −12.500
+
+/** Boş dosyada (hızlı ön deneme) 2026'ya üç borçlu müşteri, bir taksit kartı ve bir tedarikçi yazar; büyük dosyada çalışmaz. */
+async function tohum() {
+  const cari = async (name, type) => (await gonder("cari", `${W}accounts`, { name, type, registeredOn: "2026-02-01" })).id;
+  const borc = (C, kind, amount, date) => gonder(`tohum ${kind}`, `${W}accounts/${C}/entries`, { kind, amount: String(amount), date, method: "cash", note: "tohum", similarOk: true, cashForce: true });
+  for (const [i, ad] of ["Ada Ltd", "Bora Ltd", "Ceren Ltd"].entries()) { const c = await cari(ad, "customer"); await borc(c, "debt", 5_000 + i * 1_000, "2026-05-10"); await borc(c, "in", 700 + i, "2026-06-10"); if (!i) await gonder("tohum kart", `${W}plans`, { name: "Ada Kartı", registeredOn: "2026-06-15", total: "3000", accountId: c, mode: "auto", count: "3", firstDue: "2026-11-15", coversBalance: true }); }
+  const s = await cari("Satıcı AŞ", "supplier"); await borc(s, "credit", 9_000, "2026-07-01"); await borc(s, "out", 2_500, "2026-08-01");
+  yaz("TOHUM", "boş dosyaya örnek kayıt yazıldı");
+}
 
 // ---------- Devir ----------
 async function onIzle(cutoff) {
@@ -148,6 +172,7 @@ try {
   // 0. Devir öncesi: yedek + foto
   await yenidenAc(DEVIR, GUN);
   yaz("AÇILDI", `devir kodu, şema ${P.sema}`);
+  if (!(await oku(`${W}accounts?limit=5`)).accounts.length) await tohum();
   for (const month of AYLAR(2021, 2026)) await P.client.post(`${W}tax/vat-offset`, { month });
   for (const { id } of P.app.store.all("SELECT id FROM invoices WHERE status = 'draft' AND issue_date <= ?", K)) await P.client.del(`${W}invoices/${id}`);
   const S0 = await foto("S0 devir öncesi", 2026);
@@ -165,7 +190,8 @@ try {
     yaz("Devri Geri Al", is.state, (is.nedenler || []).map(n => n.neOldu || n.kod));
     await yenidenAc(DEVIR, GUN);
     const S0b = await foto("Devri Geri Al'dan sonra", 2026);
-    kontrol("Devri Geri Al: bütün ekran ve raporlar devir öncesiyle aynı", farkUc(S0, S0b).length === 0, farkUc(S0, S0b).slice(0, 20));
+    kontrol("Devri Geri Al: bütün ekran ve raporlar devir öncesiyle aynı", farkUc(S0, S0b).length === 0, nerede(S0, S0b));
+    kontrol("Devri Geri Al: Fatura sayfası 'Yedek geri yüklendi' uyarısını gösterir", Boolean((await oku(`${W}invoices`)).restoreNotice?.at));
     kontrol("Devri Geri Al: değişen tablolar yalnız iz / ayar", farkTablo(S0, S0b).every(t => /^(audit_events|settings|sessions|request_keys|integrity_log|ledger_|users|meta|edoc_usage|client_state)/.test(t)), farkTablo(S0, S0b));
     await devret(K, []);
     await yenidenAc(DEVIR, GUN);
@@ -191,15 +217,17 @@ try {
   yaz("geri yükleme", g.status, g.veri?.staged ? "hazırlandı (001: program yeniden açılınca uygulanır)" : g.ileti || g.veri);
   await yenidenAc(YENI, GUN);
   const S3 = await foto("S3 geri yüklendi", 2027);
-  kontrol("geri yüklemeden sonra bütün ekran ve raporlar yedek anındakiyle AYNI", farkUc(S1, S3).length === 0, farkUc(S1, S3).slice(0, 25));
+  kontrol("geri yüklemeden sonra bütün ekran ve raporlar yedek anındakiyle AYNI", farkUc(S1, S3).length === 0, nerede(S1, S3));
+  kontrol("geri yüklemeden sonra Fatura sayfası 'Yedek geri yüklendi' uyarısını gösterir", Boolean((await oku(`${W}invoices`)).restoreNotice?.at));
   kontrol("geri yüklemeden sonra bakiyeler AYNI", farkBakiye(S1, S3).length === 0, farkBakiye(S1, S3).slice(0, 10));
+  kontrol("geri yükleme İşlem Geçmişi'nde bir satırla görünür", S3.izGeri === S1.izGeri + 1, `${S1.izGeri} → ${S3.izGeri}`);
   out.geriYuklemeTablo = farkTablo(S1, S3);
   kontrol("veri tabanı: değişen tablolar yalnız iz / ayar / oturum", farkTablo(S1, S3).every(t => /^(audit_events|settings|sessions|request_keys|integrity_log|ledger_snap|users|edoc_usage)/.test(t)), farkTablo(S1, S3));
   // 5. Aynı işi yeniden yap
   const is2 = await calis();
   const S4 = await foto("S4 yeniden çalışıldı", 2027);
   kontrol("aynı devreden cariler seçildi", JSON.stringify(is1) === JSON.stringify(is2), is2);
-  kontrol("ikinci çalışmanın sayıları ilkiyle AYNI (kimliksiz)", farkUc(S2, S4, "s").length === 0, farkUc(S2, S4, "s").slice(0, 25));
+  kontrol("ikinci çalışmanın sayıları ilkiyle AYNI (kimliksiz)", farkUc(S2, S4, "s").length === 0, nerede(S2, S4, "s"));
   kontrol("ikinci çalışmada bakiyeler ilkiyle AYNI", farkBakiye(S2, S4).length === 0, farkBakiye(S2, S4).slice(0, 10));
   kontrol("Mizan ilkiyle AYNI", JSON.stringify(S2.mizan) === JSON.stringify(S4.mizan));
   // 6. Devri Yenile (2.5.5 devrinde bir düzeltmeyle, 2.5.4 devrinde belgenin söylediği gibi düzeltmesiz)
@@ -211,7 +239,7 @@ try {
   const O = u => `${u}${u.includes("?") ? "&" : "?"}hofCompany=sirket-001&hofArchive=2026&yenile=${y.id}`;
   let duzeltilen = "";
   if (duzeltmeli) {
-    const { accounts } = await oku(`${W}accounts`);
+    const { accounts } = await oku(`${W}accounts?limit=5000`);
     const c = accounts.find(a => a.name === is2.borclu[2]);
     duzeltilen = c.name;
     await gonder("Aralık'a unutulan Borç Yaz 10", O(`${W}accounts/${c.id}/entries`), { kind: "debt", amount: "10", date: "2026-12-20", note: "Unutulan", similarOk: true });
@@ -241,7 +269,7 @@ try {
   const g2 = await geriYukle(y2.name);
   await yenidenAc(YENI, GUN2);
   const S8 = await foto("S8 ikinci devirden sonra geri yüklendi", 2028);
-  kontrol("ikinci devirli dosyada da geri yükleme AYNI", g2.status === 200 && farkUc(S7, S8).length === 0, farkUc(S7, S8).slice(0, 20));
+  kontrol("ikinci devirli dosyada da geri yükleme AYNI", g2.status === 200 && farkUc(S7, S8).length === 0, nerede(S7, S8));
   const esk = await geriYukle(y1.name);
   kontrol("birinci devir sonrası (ikinci devirden önceki) yedek reddedilir, nedeni yazar", esk.status === 409 && esk.ileti.length > 40, `${esk.status} ${esk.ileti}`);
 } catch (error) {
