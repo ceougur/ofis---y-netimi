@@ -26,7 +26,9 @@
       "I.A": 110000
      },
      "aktif_toplam": 110000,
-     "bilgi": [],
+     "bilgi": [
+      "KURAL_FARKI_DUZELTILDI"
+     ],
      "bilgi_amacli": false,
      "detay": {
       "I.A": {

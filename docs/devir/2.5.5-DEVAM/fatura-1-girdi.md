@@ -1,6 +1,15 @@
-# fatura-1 — İŞ EMRİ (2.5.5): iptalde ters kayıt, finansman gideri türü, KDV indirim dönemi etiketi
+# fatura-1 — İŞ EMRİ (2.5.5): düzenlenen faturanın yeri, iptalde ters kayıt, finansman gideri türü, KDV indirim dönemi etiketi
 
-Başlama: `go-sunucu` ana dala birleşince. Zemin hazır sayılır: göç 69'daki `invoices.cancel_date` (TEXT, '' varsayılan) ve hesap adları (600, 602, 611). Göç YAZMA, defter kuralının sürüm numarasını (`LEDGER_RULE_VERSION`) YÜKSELTME.
+Başlama: birleşim ağacının tepesinden, etiket `t255-fatura`. İçinde OLANLAR: zemin (göç 69: `invoices.cancel_date` TEXT, '' varsayılan ve dizini; hesap adları 600, 602, 611), `gunluk`, `go-sunucu` + `go-ekran`, `tablo-m` / `-b` / `-2`, `kucuk-e`, `onizle`. OLMAYAN: `para-1` (ayrı dalda düzeltiliyor; PR'da, accounts.mjs ve INV'de birkaç satırı var — sen oralarda
+yalnız §10'un saydığı işlevlerin içine gir, birleştirmeyi ana oturum yapar). Göç YAZMA, defter kuralının sürüm numarasını (`LEDGER_RULE_VERSION`) YÜKSELTME.
+BİRLEŞİK KODDA DEĞİŞENLER (iş emri 2.5.4'ün son hâline göre yazıldı; satır numarası değil İŞLEV ADI geçerlidir):
+- `gunluk` INV'e sürüm denetimi koydu: `assertInvoiceVersion` düzenleme ve iptal yollarında EDM beklemesinden SONRA bir daha koşar; §3.2'nin denetimleri onun yerini almaz, ondan sonra gelir. Tamamı ödenen taslağın vadesi belge günüdür (`draftPaid`). Fatura Excel'inde birim fiyat dört hanedir.
+- Ürünün Alış Fiyatı artık `server/lib/stock-price.mjs`'ten yürür: her alış `stock_price_history`'ye kendi satırını (sahibi, fiyatı) yazar, belge silinince / iptal edilince satırı çıkar. §3.0'ın `firstMove`'u YALNIZ `stock_moves` satırınındır: fiyat geçmişinin `changed_at`'i, `invoiceStock.add`'in fiyatı karta yazan bölümü ve Düzenle'nin 'yeni alış değildir'
+  kuralı BUGÜNKÜ GİBİ (şimdiki an). Sınaması: 0l ve 0m'den sonra kartın Alış Fiyatı düzenlemeden önceki kuralla aynı (`test/alis-fiyati-255.test.mjs` yeşil kalır).
+- `go-sunucu`: `addEntry`'nin `createdAt` seçeneği vardır. Gider Ödemesi kendi türlerini `server/lib/expense-pairs.mjs` `ORDER`'dan verir; kullanıcının kararı 'faturadaki liste + Maaş ve Personel; Demirbaş, Banka Masrafları, POS Komisyonları yok' (S-PG-1 = A) → §3.9'un `finance` türünü `ORDER`'da `other`dan hemen önceye ekle (adı `EXPENSES`'ten,
+  `expenseGl` → 780, alt hesap yok); boş / tanınmayan türün oradaki hesabı (770.90) değişmez. RC'nin gider raporunda Gider Ödemesi satırları da adını aynı listeden alır (elle yazılmış ikinci liste kalmaz). Tür sayısını sayan go testleri: `git grep -n EXPENSE_CHOICES test`.
+- `tablo-2`: Bilanço'da geçmiş yıl payı ayrı satır; FS'te yalnız §3.8'in iki çağrısına dokunursun. Yevmiye'nin hesap süzgeci ve Büyük Defter `server/routes/reports-defter.mjs`'te (`hesapBaglami`, `hesapHucresi`, `yevmiyeSuz`).
+- `kucuk-e` / `onizle`: hof-invoices.js'te birkaç yazı ve önizleme çağrısı; işine dokunmaz.
 Kısaltma: INV = server/routes/invoices.mjs, LED = server/routes/ledger.mjs, GL = server/lib/general-ledger.mjs, TAX = server/routes/tax.mjs, RC = server/routes/report-center.mjs, ISC / INT = server/lib/integrity-scope.mjs / integrity.mjs, SV = server/lib/stock-valuation.mjs,
 FS = server/lib/financial-statements.mjs, PR / PL = server/lib/devir/plan-reader.mjs / plan.mjs. Satır numaraları 2.5.4'ün son hâlindendir; kayabilir, işlev adıyla bul.
 
@@ -12,7 +21,11 @@ Kullanıcı (23.12.2026, yedi soruya AYNEN: "Hepsinde öneri") → aşağıdaki 
 - **S-255-2 = A:** iptalin izi yalnız Ana Defter'dedir (Yevmiye, Büyük Defter, Mizan, mali tablolar, KDV Özeti). Cari ekstresi, formda girilmiş peşin tahsilat ve kilitli ay kuralı BUGÜNKÜ GİBİ.
 - **S-255-3 = A:** iptali deftere yazılmış belge ve KDV'si mahsup edilmiş aydaki kaydedilmiş fatura 'Sil' ile silinmez; ilki 'İptal Edildi' diye kalır, ikincisinde 'İptal Et'i kullanın' denir. Taslak ve etkisiz belge bugünkü gibi silinir.
 - **S-MMI-4 = A:** "Listeye 'Finansman Gideri (Faiz, Kredi, Leasing, Faktoring)' türü eklensin → 780 … Tanınmayan / boş tür 770.90'a. Eski faturalar değişmez; Düzenle ile türü değiştirilen açık dönem faturası yeniden yazılır."
-BAŞ MİMAR YORUMLARI (teslim notunda gösterilecek; raporunda da yaz): (a) KDV'li banka masrafında Ters Kaydet → ters kaydın günü MASRAFIN günü (§3.2); (b) Stopaj ve Tevkifat Özeti'ne de iptal satırı girer, çünkü rapor "defterle aynı sayı" der (§3.7); (c) değerleme okuması iptal edilmiş stoklu
+- **S-255-12 = A** (kullanıcı, 23.12.2026, dört soruya AYNEN: "Hepsinde öneri"). SORU: "Aynı gün, aynı vadeli iki faturadan birini düzeltince ödeme öbürüne geçiyor. Faturalar 1.200 ve 2.400 TL. Müşteri 900 TL ödedi; ilkinden 300, ikincisinden 2.400 TL kaldı.
+  İlk faturanın yalnız açıklamasını düzeltirseniz ilkinden 1.200, ikincisinden 1.500 TL kalıyor. Toplam borç aynı." YANIT A: "Ödeme ilk faturada kalsın." → §3.0.
+- **S-255-13 = A** (aynı ileti): düzenlenen eski fatura firmanın GÜNCEL bilgisini taşır — bugünkü gibi, kod yok.
+BAŞ MİMAR YORUMLARI (teslim notunda gösterilecek; raporunda da yaz): (0) §3.0'da faturanın satırları düzenlemeden ÖNCE durdukları yeri korur, ilk kesildiği ana geri dönmez (2.5.4'te düzenlenip sırası kaymış fatura kendiliğinden yer değiştirmez); cari değişirse cari
+satırları yeni caride bugünkü gibi sona yazılır, stok satırları yine yerinde kalır; formda sonradan eklenen peşin ya da çek de faturanın yerini alır; (a) KDV'li banka masrafında Ters Kaydet → ters kaydın günü MASRAFIN günü (§3.2); (b) Stopaj ve Tevkifat Özeti'ne de iptal satırı girer, çünkü rapor "defterle aynı sayı" der (§3.7); (c) değerleme okuması iptal edilmiş stoklu
 belgeyi tanır (§3.8); (d) dönem etiketi 191 satırının gününü değil YAZISINI değiştirir (§3.10); (e) alış iptalinde 191'in dönemi = iptal ayı ile KDV İndirim Dönemi'nden geç olan.
 
 ## 2. BUGÜN NASIL
@@ -22,9 +35,19 @@ belgeyi tanır (§3.8); (d) dönem etiketi 191 satırının gününü değil YAZ
 - Şüpheli alacak ayırıcısı carinin kontrol hesabındaki HER alacağı tahsilat sayar (server/lib/doubtful-gl.mjs `applyDoubtfulToJournal`); `entry.doubtful = { skip: true }` taşıyan maddeyi atlar.
 - Hızlı kapı ISC:693 yalnız `invoice:` önekli maddeleri toplar. KDV dönem haritaları yalnız `issued` alışları okur: TAX:188 (`vatPeriods`), PR:811 (`kdvMahsupsuzAylar`), PR:873 (`readDevirFacts`).
 - Satışların maliyeti = dönem başı stok + 153'ün defter hareketi − dönem sonu stok (FS `estimatedCost`); dönem sonu stok `stock_moves`'tan (SV `loadValuationInput`). İptal hareketi sildiği için §3.1'den sonra ikisi ayrışır.
+- Düzenle (`editInvoice` INV:1233) faturanın cari satırlarını, formdaki peşini ve çeki, stok hareketlerini siler (`reverseEffects`), `writeIssued` (INV:3504) yeniden yazar; yeni satırların `created_at`'i DÜZENLEME anıdır. Yazan yerler: `invoiceEntry.add` (accounts.mjs:2415) → `addEntry` (:1168, INSERT
+  :1187); formdaki çek / senet ve ciro `applyEffects` (cheques.mjs:309); stok `insertMove` (stock.mjs:364, `invoiceStock.add` :801). Borç sırası, cari ekstresi, Kasa listesi ve stok kartı aynı günün satırlarını `created_at` ile sıralar → düzenlenen fatura günün sonuna kayar (ödeme öbür faturaya geçer, stok kartı ara satırda eksi görünür).
 - Gider türleri `EXPENSES` (server/lib/invoice-math.mjs:65) ve `lineAccount` (:90); tanınmayan / boş tür sunucuda "other" olur (INV:2079). Ekran, kullanıcı dokunmazsa listede "Diğer Giderler" seçili GÖRÜNÜR ama BOŞ gönderir (hof-invoices.js:600, 1199, 1835).
 
 ## 3. YAPILACAK
+**3.0 Düzenlenen fatura yerinde kalır (S-255-12; İLK ADIM, kendi commit'i ve testi; öbür adımlardan bağımsız).** `editInvoice`, `reverseEffects`'ten ÖNCE faturanın en eski cari satırının anını ve yazanını okur:
+`SELECT created_at AS at, created_by AS by FROM account_entries WHERE source = 'invoice' AND source_id = ? ORDER BY created_at, rowid LIMIT 1` → `first` (satır yoksa null = bugünkü yol). `writeIssued`'a iki seçenek gider:
+- `first`: YALNIZ cari değişmediyse, değiştiyse null. Kullananlar: borç / alacak satırı ve formdaki peşin satırları (`invoiceEntry.add` → `addEntry`), formdaki çek / senedin cari satırı (`invoiceCheques.create` → `insertCheque` → `applyEffects`) ve cironunki (`.endorse` → `applyEffects`).
+- `firstMove`: HER ZAMAN (cari değişse de); faturanın stok hareketleri (`invoiceStock.add` → `insertMove`).
+Bu satırlarda `created_at` / `created_by` = ilk an / ilk yazan, `updated_at` / `updated_by` = şimdi / düzenleyen AYNI INSERT'te yazılır (ayrı UPDATE yazma: para yazımı denetimi `bank-post-izinli` her yeni UPDATE'i sorar): cari listesi ve rapor önbelleklerinin izi `COALESCE(updated_at, created_at)` okur (INV:6588, accounts.mjs:2570 ve :2589, plan-transfer.mjs:93), şüpheli kaydın 'sonrasında hareket var'
+denetimi (`activityAfter`, server/lib/bank/doubtful.mjs) `updated_at`'e de bakar; yazılmazsa eski sayı ekranda kalabilir. `addEntry`'nin `createdAt` seçeneği go-sunucu'dan gelir; `createdBy`'ı sen eklersin. Hepsinin `first`i AYNI andır; aynı andaki satırları `rowid` bugünkü yazım sırasıyla ayırır (fatura → peşin → çek).
+DOKUNMA: çekin kendi kaydı ve olayı (`cheques`, `cheque_events`) bugünkü gibi şimdiki an; `applyEffects`'in öbür çağrıları (çek kartı, tahsil, ciro: cheques.mjs:647, :731, :1100) `first` almaz. TUZAK: faturanın `issued_at`'ini kullanma (hücre 0p) · sil-yaz yolunu güncellemeye çevirme · taslak, ilk kesim, 'Kes, Sonra Gönder', iptal ve
+Silinenler'den dönüş bu yola girmez. Faturanın kendi taksit kartı sırasını fatura satırından alır; ek kod gerekmez (0j).
 **3.1 Defter (LED:293 + GL).** LED sorgusu: `i.status AS status`, `i.cancel_date AS cancelDate` eklenir (`hasColumn("invoices", "cancel_date")` ile; sütun yoksa `''` ve bugünkü koşul — eski arşiv salt okunur açılır); koşul `issued` YA DA (`cancelled` VE `cancel_date <> ''`), süzgeçli yolun `+` düzeni (`X`) korunur.
 GL döngüsü: asıl madde bugünkü koddan; ardından `cancelDate` doluysa AYNI satırların borç / alacağı değiştirilmişi: kimlik `invoice-cancel:<id>`, tarih `cancelDate`, İşlem adı "Fatura İptali" (SMM'de "Makbuz İptali"), açıklama `İptal — <belge no> (<gg.aa.yyyy fatura günü>)`, `seq` asılla aynı.
 Hesaplar asıldan KOPYALANIR, yeniden seçilmez (iade KDV'sinin yönü tarihe bağlı: `oldReturnVat`). İki maddeye de `doubtful: { skip: true }`. `JOURNAL_CLASS`'a `"invoice-cancel": 23` (20 OLMAZ: aynı gün iptalde kimlik sırasıyla ters kayıt asıldan önce gelir).
@@ -111,14 +134,37 @@ Ortak veri O: 10.02.2026 satış 5.000 + 1.000; 12.02 hizmet alışı 2.000 + 40
 | 24 | 20.12.2026 alış 2.000 + 400, dönem Ocak 2027 | Yevmiye 20.12'de etiketli 191; Aralık İ 0, Ocak İ 400; 31.12 mizanı 191 400 B | günü taşıyan: 31.12'de 191 0 |
 | 25 | e-Arşiv: EDM iptali tamam, program kesilir; ertesi gün yeniden İptal Et | arada yalnız asıl madde; sonra ters kayıt ertesi gün | EDM anını yazan: önceki gün |
 
+**§3.0'ın hücreleri** (KDV 0; her kayıttan önce saat ilerler — aynı ana düşen iki kayıtta test dişsizdir). Ortak veri Y: 02.11.2026'da F1 1.200 ve F2 2.400 (vade ikisinde 02.12); 10.11'de bağsız 900 nakit → açık 300 / 2.400.
+| No | Adım | Beklenen | Hangi yanlış kod ne verir |
+|---|---|---|---|
+| 0a | Y; F1'in yalnız açıklaması düzeltilir, sonra bir kez daha | F1 300, F2 2.400 (iki kayıttan sonra da) | bugünkü: 1.200 / 1.500 |
+| 0b | Y; F1'in tutarı 1.300 | 400 / 2.400 | bugünkü: 1.300 / 1.500 |
+| 0c | Y; F2'nin açıklaması | 300 / 2.400 | satırı başa alan: 1.200 / 1.500 |
+| 0d | 02.11'de 1.200, 2.400, 600 (aynı vade); 10.11 bağsız 1.500; ortadakinin tutarı 2.000 | 0 / 1.700 / 600 | bugünkü: 0 / 2.000 / 300; başa alan: 1.200 / 500 / 600 |
+| 0e | 02.11 fatura 1.200, aynı gün 500 tahsilat; fatura düzeltilir; ekstre | +1.200 → 1.200, −500 → 700 | bugünkü: −500 → −500, +1.200 → 700 |
+| 0f | 0e, faturanın formunda 200 peşin | +1.200 → 1.200, −200 → 1.000, −500 → 500 | yalnız borç satırını taşıyan: −500 araya girer |
+| 0g | 02.11 fatura 1.200, formunda 500'lük çek; aynı gün 300 nakit; fatura düzeltilir | +1.200 → 1.200, −500 → 700, −300 → 400 | çeki unutan: −300 → 900, −500 → 400 |
+| 0h | Y'nin faturaları (tahsilat yok); 03.11 Mevcut Borç kartı 1.200 = 2 × 600 (15.01 / 15.02.2027); F1 düzeltilir | F1 0, F2 2.400 | bugünkü: 1.200 / 1.200 |
+| 0i | Y'nin alış yönü (iki alış, 900 ödeme); ilk alış düzeltilir | 300 / 2.400 | yalnız satışı taşıyan: 1.200 / 1.500 |
+| 0j | F1 taksitli: 600 (02.12) + 600 (02.01); F2 2.400 (02.12); bağsız 900; F1 1.300 yapılır, plan aynı | kart 0 + 650, F2 2.150 | bugünkü: 650 + 650, F2 1.500 |
+| 0k | 02.11'de ÖNCE A carisinin 1.200'lük faturası, SONRA B'nin aynı vadeli 1.000'lik F3'ü; 10.11'de B'nin bağsız 900'ü; A'nın faturasının carisi B yapılır | F3 100, taşınan fatura 1.200 (bugünkü gibi) | cari koşulunu unutan: 1.000 / 300 |
+| 0l | Aynı gün 10 adet alış, sonra 3 adet satış; alışın yalnız açıklaması düzeltilir; stok kartı | +10 → 10, −3 → 7 | bugünkü: −3 → −3, +10 → 7 |
+| 0m | 0l, alışın miktarı 12 | +12 → 12, −3 → 9 | bugünkü: −3 → −3, +12 → 9 |
+| 0n | 0l, alışın satıcısı değişir | +10 → 10, −3 → 7 | stokta da cari koşulu arayan: −3 → −3, +10 → 7 |
+| 0o | Faturayı bir kullanıcı keser, başkası düzeltir; cari satırı | `created_*` ilk kullanıcı ve an, `updated_*` düzenleyen ve an; Cari Listesi yeni tutarı hemen gösterir | `updated_at` yazmayan: iz aynı kalır |
+| 0p | Y, F1 2.5.4'ün GERÇEK koduyla düzeltilmiş (1.200 / 1.500); bu sürümde açılır, F1 dokunmadan kaydedilir | açılışta da kayıttan sonra da 1.200 / 1.500 | `issued_at` kullanan: 300 / 2.400'e kendiliğinden döner |
+| 0s | Y'nin faturaları (tahsilat yok); 05.11 şüpheli 1.200; 10.11 F1'e bağlı 900; F1 dokunmadan kaydedilir | 128 = 300, 120 = 2.400 (düzenlemeden önce de sonra da) | bugünkü: 128 = 1.200, 120 = 1.500 |
+| 0r | Her düzenlemeden sonra | bakiye, Kasa toplamı, stok miktarı aynı; Mutabakat Testi ve Defter Mutabakatı yeşil | — |
+
 ## 6. TESTLER
+Yeni: `test/fatura-duzenle-sira-255.test.mjs` (0a–0s). Dokunmadan taramanın iki 'BİLİNEN' işareti kalkar (test/e2e/senaryo-dokunmadan-fatura.mjs): 'aynı gün aynı vadeli iki faturadan ilki' adımının `siraDegisir` listesi ve `bilinen` alanı; 'aynı günün Kasa sırası' adımının beklentisi 0 farktır ve `KASA_SIRASI` izni silinir.
 Yeni: `test/iptal-ters-kayit-255.test.mjs` (1–11, 13–22, 25), `test/iptal-ters-kayit-devir-255.test.mjs` (8, 12, ikinci devir), `test/gider-turu-255.test.mjs` (23), `test/kdv-donem-etiketi-255.test.mjs` (7, 24); saat sahte (`config.now`), her biri eski kodda KIRMIZI ve nedeni okunmuş. Tevkifatlı satış, ihracatlı (601) satış, SMM ve dövizli faturada "ters madde = asıl maddenin tersi" değişmezi.
 Beklentisi değişebilecekler — yalnız iptalden sonra defter / KDV Özeti / fiş güncelliği ya da iptal belgesinin Sil'i okunan satırlar, yanına "S-MMI-1 / S-255-1 / S-255-3 = A" yazılarak: test/kdv-ozeti-*-251 / -252, c7b-kdv-s4-250, c7b-kdv-donemi-250, banka-230-46-iade-iptal, s160-iptal-yollari-250, stopaj-tevkifat-iade-244, devir-d4a8-kdv-mahsup,
 silinenler-donem-kilidi-244, c7b-eski-surum-sinif-250; tür verilmeden 770 bekleyen alış testleri (S-MMI-4: ana hesap aynı, alt hesap 770.90). S4 ("azaltan kayıt sonraki mahsupta") testleri azalışı İPTALLE üretiyorsa azalış artık iptal ayının kendi satırıdır; kuralı sınamak için azalış Düzenle ile üretilir — S4'ün kodu DEĞİŞMEZ.
 Dar liste: yukarıdakiler + defter-kaynak-iz-250, kilit-izi-alanlar-250, banka-210-kapi*, hesap-plani-sinif-250, `test/c6h-*`, `npm run test:kahin-defter`, bütün mutabakat ve güvenilirlik testleri (ders 60), kaynak tarayıcılar (ders 58). e2e: senaryo-kdv-mahsup-sonrasi-251, senaryo-kdv-donemi-250, senaryo-fatura-243.
 
 ## 7. KOMŞULAR
-`grep -rlE --include='*.mjs' '<desen>' test | wc -l`: `/cancel` 140 · `kdv-ozeti` 55 · `vat-offset` 94 · `expenseCode` 76 · `expense_purchase` 77 · `vatPeriod|vat_period` 14 · `stopaj-tevkifat` 7 · `770\.90` 25 · `invoice-locked|deleteBlock` 17.
+`grep -rlE --include='*.mjs' '<desen>' test | wc -l`: `/cancel` 140 · `kdv-ozeti` 55 · `vat-offset` 94 · `expenseCode` 76 · `expense_purchase` 77 · `vatPeriod|vat_period` 14 · `stopaj-tevkifat` 7 · `770\.90` 25 · `invoice-locked|deleteBlock` 17. §3.0 için: `/edit` 78 dosya + dokunmadan taramanın üç senaryosu + banka para kapısı testleri (`bank-post-izinli`).
 Kodda başlamadan `git grep -nE "status *(=|<>) *'issued'" server` listesini gez: Ana Defter'den türeyen sayı söyleyen okuma çifti görür, gerisi §4. go-sunucu'nun eklediği yeni önek ya da okuma varsa aynı ayrım.
 
 ## 8. KILAVUZ (ana oturum yazar)
@@ -126,6 +172,7 @@ Kodda başlamadan `git grep -nE "status *(=|<>) *'issued'" server` listesini gez
 Görüntüsü değişen: İptal Et penceresi, KDV Özeti, Stopaj ve Tevkifat Özeti, gider türü listesi, Yevmiye Defteri.
 
 ## 9. BİLİNEN SINIRLAR
+- 2.5.4 ve öncesinde düzenlenip günün sonuna kaymış fatura eski yerine kendiliğinden dönmez (ödeme öbür faturada kalır; toplam borç aynı). Formda sonradan eklenen peşin, o gün daha önce yazılmış hareketin önünde görünür.
 - Şüpheli alacaklı caride satıştan İADE (ya da müşteriden alış) iptal edilirse, belgenin günü ile iptal günü arasındaki 128 / 129 / 644 geriye dönük değişir. Ölçülmüş örnek: 12.000 şüpheli ve 12.000 karşılık; 25.02 iade 6.000; 05.03 iptal → 28.02 mizanı 120 0 → −6.000, 128 6.000 → 12.000, 644 6.000 → 0. İptal gününden sonra doğru.
 - Formda peşin girilmiş faturanın iptalinde ara tarihli mizanda cari hesap açık görünür (10.02 nakit 6.000, 05.03 iptal → 28.02: kasa 0, 120 6.000 B) — S-255-2 = A. Ara tarihli cari ekstresi ile mizan aynı nedenle ayrışır; Defter Mutabakatı yeşil kalır.
 - Şubat'ın Satış Faturaları raporu ile Gelir Tablosu, sonradan iptal edilen fatura kadar ayrışır. KDV'si sonraki yılın ayına bırakılmış ya da KDV'siz Aralık faturası da mahsup yapılmış Aralık'ta iptal edilmez.
@@ -133,11 +180,11 @@ Görüntüsü değişen: İptal Et penceresi, KDV Özeti, Stopaj ve Tevkifat Öz
 - §3.8 birleşmeden önce çıkarılırsa yazılacak sınır: "Stoklu ALIŞ iptal edilirse alış ile iptal günü arasındaki Gelir Tablosu'nda maliyet alış tutarı kadar fazla (2.000'lik alışta kâr −2.000), stoklu SATIŞ iptalinde kâr maliyet kadar fazla (2.000 yerine 5.000) görünür; iptal gününden sonra doğrudur." Önerilmez: Gelir Tablosu aynı sürümde çıkıyor.
 
 ## 10. DOSYA ALANI
-GL, LED (go-sunucu'dan sonra) · INV · server/lib/invoice-math.mjs · TAX · RC (`tablo-m`, `go-sunucu`'dan sonra: kdv-ozeti, stopaj-tevkifat, gider raporu, yevmiye) · server/routes/reports-defter.mjs (tablo-b'nin dosyası; birleşmişse) · ISC, INT · SV, FS (yalnız iki çağrı; tablo-m'den sonra) · PR (dönem haritası; para-1'den sonra), PL (§3.12) ·
-server/lib/bank/movements.mjs (`cardOf`) · client/assets/hof-invoices.js (:1835, iki iptal penceresi, `blocksHtml`) · testler. server/routes/accounts.mjs'e GİRMEZ (değersiz payının sütunları fatura-2'dedir). package.json, ci.yml, kılavuz, CHANGELOG ana oturumun.
+GL, LED · INV · server/lib/invoice-math.mjs · server/lib/expense-pairs.mjs (yalnız `ORDER`) · TAX · RC (yalnız: kdv-ozeti, stopaj-tevkifat, gider raporu, yevmiye) · server/routes/reports-defter.mjs (yalnız §3.10'un iki kapısı) · ISC, INT · SV, FS (yalnız iki çağrı) · PR (yalnız iki KDV dönem işlevinin içi: `kdvMahsupsuzAylar`, `readDevirFacts`'in dönem haritası; `para-1` aynı dosyada başka işlevlere dokunuyor), PL (§3.12) ·
+server/lib/bank/movements.mjs (`cardOf`) · client/assets/hof-invoices.js (:1835, iki iptal penceresi, `blocksHtml`) · testler. server/routes/accounts.mjs'te YALNIZ `addEntry` ve `invoiceEntry.add`, server/routes/cheques.mjs'te YALNIZ `applyEffects`, `insertCheque`, `invoiceCheques.create`, `.endorse`, server/routes/stock.mjs'te YALNIZ `insertMove` ve `invoiceStock.add` (§3.0'ın `first` seçeneği; değersiz payının sütunları fatura-2'dedir). package.json, ci.yml, kılavuz, CHANGELOG ana oturumun.
 
 ## 11. HIZ (100 bin satır, önce / sonra aynı kopya)
 Hesap Planı Mizanı, KDV Özeti, Gelir Tablosu, İptal Et yazımı (hızlı kapıda kalmalı: kapı "bulgu: gl:…" ile tam denetime düşmez), Cari Listesi. Bütçe: hiçbiri 1 sn VE %20'den fazla yavaşlamaz; Gelir Tablosu ≤ 5 sn. LED:293'teki YA DA koşulunun sorgu planı yazılır (`EXPLAIN QUERY PLAN`).
 
 ## 12. SIRA (her adım kendi testiyle ayrı commit + yedek dalı)
-1 §3.1 + 3.2 + 3.4 + 3.5 + 3.6 + 3.7 BİRLİKTE (bölünürse rapor defterle çelişir) → 2 §3.8 → 3 §3.12 + devir testleri → 4 §3.9 → 5 §3.13 + 3.11 → 6 §3.10 (takvim sıkışırsa ilk çıkan). `fatura-2` bu paket birleşince başlar.
+0 §3.0 (kendi commit'i ve testi) → 1 §3.1 + 3.2 + 3.4 + 3.5 + 3.6 + 3.7 BİRLİKTE (bölünürse rapor defterle çelişir) → 2 §3.8 → 3 §3.12 + devir testleri → 4 §3.9 → 5 §3.13 + 3.11 → 6 §3.10 (takvim sıkışırsa ilk çıkan). `fatura-2` bu paket birleşince başlar.

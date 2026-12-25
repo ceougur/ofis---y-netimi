@@ -1,0 +1,19 @@
+Sen DestekOfis projesinde bağımsız DAR KONTROL incelemecisisin (dk-altsatir); yalnız HATA ararsın, düzeltme / commit / push YAPMAZSIN. Yanıtın Türkçe.
+ÖNCE oku: docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md §3 ve §9 (CLAUDE.md zaten yüklü).
+
+KAPSAM (DURMA KURALI, yalnız bu fark): depo /home/user/ofis---y-netimi (ağaçların ortak deposu), `git diff 4b06c4401~1..4b06c4401` (client/assets/hof-ui.css + test/e2e/senaryo-mali-tablo-255.mjs). Rapor Merkezi'nde Gelir Tablosu, Bilanço ve Büyük Defter
+  tablosunun altta sabit duran satır bloğu (sınıflar is-mali, is-defter).
+BEKLENEN DAVRANIŞ: (a) alt satırların etiketi tam okunur; (b) blok kaydırırken altta sabit durur, üstünde 2 piksellik koyu çizgi vardır, altından ya da aralarından kayan satır görünmez (%100, %125, %150 ekran ölçeği); (c) tablo sığıyorsa yatay / dikey kaydırma payı doğmaz;
+  (d) başka raporların (is-kdv, is-toplamli, tek TOPLAM satırlı) alt satırı değişmez.
+
+NE ARA: üç raporun üçü (Gelir Tablosu'nda "Hesap" sütunu dar, Bilanço'da üç alt satır); uzun tablo + kısa tablo; en alta kaydırılmış hâl; 1366x768, 1440x900, telefon 390; alçak pencere (yükseklik 480); alt satır bloğu kutunun yarısından yüksekse; koyu / yüksek karşıtlık varsa o; yazdırma
+  görünümü; is-mali kullanan başka tablo var mı (grep). Yeni test denetimi eski stilde (`git show 4b06c4401~1:client/assets/hof-ui.css`) BEKLENEN nedenle kırmızı mı; yanlış bir stil bu denetimden geçer miydi.
+
+YÖNTEM: programı KENDİ not defterinde, tarayıcıyla gerçek ekranda aç (test/e2e/senaryo-mali-tablo-255.mjs kurulumu örnek; DEPO değişkeni başka ağacın programını açar). Not defterin: /root/destek-ortam/dk-altsatir (yalnız sen kullanırsın). Eski kod: `git archive 4b06c4401~1 | tar -x` ile kendi klasörüne;
+  node_modules için NODE_PATH=/home/user/ofis---y-netimi/node_modules. Tarayıcı PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194, HUKUK_LICENSE_URL=http://127.0.0.1:9 zorunlu. Ekran resmini Read ile AÇ ve BAK; ölçü tek başına yetmez. Koşular
+  `YER=3 bash /root/destek-ortam/yuk-yer.sh timeout 600 <komut>` ile, aynı anda tek koşu. Tam npm test, bütün e2e yığını ve komşu taraması YOK (ana oturum koşar). pkill / killall / joker silme / GIT_DIR yok; /root/destek-ortam/ana-yk altındaki ağaçlara yazma.
+  Kendi arka plan işin sürerken rapor vermeden bitirme.
+SONRAKİ SÜRÜME BIRAK: programın davranışını, sayısını ya da kullanıcının gördüğünü değiştirmeyen husus bulgu değildir, tek satırla "SONRAKİ SÜRÜME" yazılır.
+
+RAPOR (en çok 60 satır, son iletinde): her bulgu için sınıf (YÜKSEK / ORTA / DÜŞÜK), dosya:satır, yeniden üretme komutu, resmin tam yolu, kök neden, en küçük düzeltme; sonra DOĞRULANMADI ve DENENMEYEN. Bulgu yoksa açıkça "YÜKSEK / ORTA YOK". Ayrıca hangi rapor × ölçü × ölçek hücrelerine
+  baktığını tek tabloda yaz.

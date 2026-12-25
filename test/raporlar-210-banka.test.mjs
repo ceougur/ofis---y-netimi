@@ -390,6 +390,8 @@ describe("2.1.0 Rapor Merkezi BANKALI veriyle: bütün para raporları × bütü
   }
 
   const OPTIONS = {
+    // 2.5.5: hesap süzgeci (Yevmiye Defteri, Büyük Defter) kendi testlerinde; burada yalnız "Tüm Hesaplar".
+    glAccount: [""],
     type: ["", "customer", "supplier", "other"],
     side: ["", "debtor", "creditor", "nonzero", "zero", "overdue"],
     payMethod: ["noncash", "bank", "card"],
@@ -599,7 +601,9 @@ describe("2.1.0 Rapor Merkezi BANKALI veriyle: bütün para raporları × bütü
       invoiceCheck(data, c, range, ["sale_return"], "İade Faturası");
     },
     "kdv-ozeti"(data, c, range) {
-      const list = live().filter(r => within(r.d, range));
+      // S-MMI-1 = A (2.5.5): iptal edilen fatura kendi gününde kalır, iptal gününde (bugün; geçen yılın faturasında 31 Aralık) EKSİ ikinci kez sayılır.
+      const iptalGunu = r => [ago(0), `${r.d.slice(0, 4)}-12-31`].sort()[0];
+      const list = E.inv.flatMap(r => [...(within(r.d, range) ? [r] : []), ...(r.cancelled && within(iptalGunu(r), range) ? [{ ...r, vat: -r.vat }] : [])]);
       assert.equal(summaryOf(data, "Hesaplanan KDV (391) (İadeler Düşülmüş)"), r2(sum(list.filter(r => ["sale", "smm"].includes(r.kind)), r => r.vat) - sum(list.filter(r => r.kind === "sale_return"), r => r.vat)));
       assert.equal(summaryOf(data, "İndirilecek KDV (191) (İadeler Düşülmüş)"), sum(list.filter(r => r.kind === "purchase"), r => r.vat), "191 (KDV'li banka masrafı dahil)");
     },

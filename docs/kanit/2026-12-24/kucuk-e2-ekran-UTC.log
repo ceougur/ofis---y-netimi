@@ -1,0 +1,148 @@
+(node:5007) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+■ Hazırlık
+  ✓ ön koşul: iç kodlar satir:620569…, case-6ad1e…
+
+■ E12-E yalnız 002'ye yetkili kişi, 002 silinince: açık cümle ve Çıkış Yap
+  ✓ ön koşul: kişi 002'de çalışıyor
+  ✓ kart: DestekOfisOfis YönetimiŞirket Yetkisi YokYetkili olduğunuz şirket yok; yöneticinize başvurun.Çıkış YapTekrar Dene
+  ✓ 'bağlanılamadı' denmez; açılış perdesi kalktı
+  ✓ 001'in carisi görünmez
+  ✓ Tekrar Dene sayfayı yeniler, cümle yine görünür
+  ✓ Çıkış Yap giriş ekranını açar
+  ✓ mobil: Yetkili olduğunuz şirket yok; yöneticinize başvurun.
+  ✓ mobilde sürekli deneme yok (0 istek)
+  ✓ yetki verilince ↻ ile açılır (4 cari)
+
+■ E2 yönetici 'Not 2' sütununu ekler, sonra siler; öbür kullanıcının açık tablosu yenilenir
+  ✓ ön koşul: sütun yok
+  ✓ eklenen sütun 6 sn içinde görünür
+  ✓ silinen sütun 6 sn içinde kaybolur
+
+■ E13 görev satırında kaydın adı ve Kayda Git; Verdiğim Görevler
+  ✓ Excel'den gelen: Ofis yöneticisi · kayıt Nil Er Kayda Git · Ofis yöneticisi tarafından
+  ✓ programdan açılan: Ofis yöneticisi · kayıt Can Tan Kayda Git · Ofis yöneticisi tarafından
+  ✓ Dosya No'lu: Ofis yöneticisi · kayıt 2026/12 Kayda Git · Ofis yöneticisi tarafından
+  ✓ kaydı silinmiş: Ofis yöneticisi · kayıt · Ofis yöneticisi tarafından
+  ✓ iç kod hiçbir satırda yok
+  ✓ 390 pikselde taşma yok (0)
+  ✓ Kayda Git: pencere kapandı, 'Nil Er' satırı seçili
+
+■ E14 silme onayı Kayıt Adı'nı söyler
+  ✓ onay: "Lale Apartmanı 5" kaydı tüm bilgisayarlarda tablodan kaldırılacak. Kaynak dosya değişmez ve işlem geri alınabilir.
+
+■ E15 reddedilen belgenin adı bildirimde
+  ✓ bildirim: bozuk-tapu.jpg: Dosyanın içeriği .jpg dosyası gibi görünmüyor. Dosyayı kendi programında açıp yeniden kaydedin.Kopyala×Belge eklendi: 1 dosya.× | bozuk-tapu.jpg: Dosyanın içeriği .jpg dosyası gibi gör
+  ✓ sağlam olan eklendi, bozuk eklenmedi
+
+■ E9 Kasa, Cari, Taksitler ve Stok üst satırı 1366 ve 390 pikselde
+  ✓ kasa 1366: + Tahsilat 32px, − Ödeme 32px, Bankadan Kasaya Aktar 32px, Kasadan Bankaya Yatır 32px, Vergi Ödemesi 32px, Açılış Bakiyesi 32px; taşma 0
+  ✓ kasa 390: + Tahsilat 32px, − Ödeme 32px, Bankadan Kasaya Aktar 32px, Kasadan Bankaya Yatır 32px, Vergi Ödemesi 32px, Açılış Bakiyesi 32px; taşma 0
+  ✓ cari 1366: + Yeni Cari 32px, Excel / Sheets’ten Yükle 32px; taşma 0
+  ✓ cari 390: + Yeni Cari 32px, Excel / Sheets’ten Yükle 32px; taşma 0
+  ✓ taksit 1366: + Yeni Kart 32px, + Toplu Taksitlendir 32px, Excel / Sheets’ten Yükle 32px, Son Aktarımlar 32px, Gruplar 32px; taşma 0
+  ✓ taksit 390: + Yeni Kart 32px, + Toplu Taksitlendir 32px, Excel / Sheets’ten Yükle 32px, Son Aktarımlar 32px, Gruplar 32px; taşma 0
+  ✓ stok 1366: + Yeni Ürün 32px, Excel / Sheets’ten Yükle 32px; taşma 0
+  ✓ stok 390: + Yeni Ürün 32px, Excel / Sheets’ten Yükle 32px; taşma 0
+
+■ W1, W2, W4 elle gönderilen hazır metinler
+  ✓ W1 gecikmesi yok: Sayın Borçlu Bir, güncel borcunuz ₺900,00. Bilginize sunarız.
+  ✓ W1 gecikmiş: Sayın Gecikmiş İki, 2 kalem (₺500,00) vadesi geçmiş ödemeniz bulunmaktadır. Güncel borcunuz ₺900,00. Bilginize sunarız.
+  ✓ W4 borçlu: Sayın Borçlu Bir, hesabınızda güncel borcunuz ₺900,00. Ödemeniz için teşekkür ederiz.
+  ✓ W4 alacaklı: Sayın Alacaklı Üç, hesabınızda güncel alacağınız ₺1.250,00. Bilginize sunarız.
+  ✓ W2 / W4 sıfır: Sayın Sıfır Dört, hesabınızda güncel bakiyeniz ₺0,00. Bilginize sunarız.
+
+■ W3 durdurulan gönderimin nedeni
+  ✓ devir: Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.
+  ✓ cari: Durduruldu: Bu cari silindi.
+
+■ E11 kayıtlı değer okunmadan Ofis Adı, Eksi Bakiye ve Ağ kaydedilemez
+  ✓ değerler gecikirken: [{"kapali":true,"yazi":"Kayıtlı değer okunuyor…"},{"kapali":true,"yazi":"Kayıtlı değer okunuyor…"},{"kapali":true,"yazi":"Kayıtlı değer okunuyor…"}]
+  ✓ üç Kaydet'e ve Enter'a basıldı: istek 0, ayarlar ["Çınar Ofis","block","none"]
+  ✓ okuma 500: [{"kapali":true,"yazi":"Kayıtlı değer okunamadı; sayfayı yenileyin."},{"kapali":true,"yazi":"Kayıtlı değer okunamadı; sayfayı yenileyin."},{"kapali":true,"yazi":"Kayıtlı değer okunamadı; sayfayı yenileyin."}]
+  ✓ sekme yeniden açılıp okununca düğmeler açık, kutular dolu, satır gizli
+  ✓ bir kez okunduktan sonra düşen yenileme düğmeyi kapatmaz
+  ✓ kutu seçiliyken de kayıtlı ad yazılır
+
+■ E18 Eksi Bakiye Denetimi cümlesinde 'Kurumsal' yok
+  ✓ cümle: Banka hesapları ve kredi kartları için denetim Banka → Ayarlar → Eksi Bakiye'dedir (KMH ve
+
+■ E19 yetki farkı: ekranda olmayan yetki kaldırılmış sayılmaz, eklenmişse korunur
+  ✓ dokunmadan: {"add":[],"remove":[]}; listede 'Yetkiler 41/ 57'
+  ✓ bir kutu kaldırıldı: {"add":[],"remove":["stock.manage"]}; listede 'Yetkiler 40/ 57−1'
+  ✓ E19b dokunmadan kaydet: {"add":["cash.manage","bank.statement","bank.reconcile"],"remove":[]}
+
+■ F1 kutusu olmayan yetkinin çıkarılmış hâli de korunur; POS Geçişini Onaylama kutusu
+  ✓ yetkisi olmayan: Onay için POS Geçişini Onaylama yetkisi gerekir.
+  ✓ F1-2 listedeki hap: '−1'
+  ✓ F1-2 kutu: {"isaretli":false,"etiket":"kaldırıldı","ad":"POS Geçişini Onaylama","aciklama":"Bankaya Geçiş ayarı “Elle Onay” olan POS'ta valörü gelen tutarı onaylar."}
+  ✓ F1-2 panel özeti: Rolden farklı: 1 kaldırıldı
+  ✓ F1-1 dokunmadan kaydet: {"add":[],"remove":["bank.statement","bank.reconcile"]}, etkin 39 → 39
+  ✓ F1-1 onay ucu 403
+  ✓ F1-3 kutu işaretlenince: {"add":[],"remove":["bank.statement"]}, onay ucu 404
+  ✓ F1-3 kutusu olmayan fark hapta sayılmaz: ''
+  ✓ F1-4 yeni kullanıcı: {"add":[],"remove":[]}, onay ucu 404
+  ✓ F1-4 hapta fark yok
+  ✓ F1-5 eklenmişler: {"add":["cash.manage","bank.statement","bank.reconcile"],"remove":[]}; hap '+2'
+  ✓ F1-6 rolün yetkileri: ["bank.reconcile"]
+  ✓ F1-6 rol penceresinde işaretli: ["bank.reconcile"]
+  ✓ yetki verilince Onayla düğmesi görünür
+  ✓ onaylanan net bankaya geçti: 97.5 (100 − %2,5)
+
+■ E3 Yönetim'de 'Şirket Bakımda' penceresinin Nereye düğmesi
+  ✓ yeni sekme sayısı 1
+  ✓ yeni sekme: /admin.html#devir, Şirket: 002 · Yeni İkinci
+  ✓ eski sayfa Sistem'de, pencere açık
+
+■ E10 dokunulmamış not kutusu not olarak yazılmaz
+  ✓ ön koşul: kutu tablodaki açıklamayı gösterir
+  ✓ dokunmadan Notu Kaydet: []
+  ✓ kutuda: yeniden açıldı
+  ✓ yazılan not: [{"case_key":"2026/21","note":"Evraklar kasada"}]
+  ✓ kayıtlı not dokunmadan aynı
+  ✓ silinince: [{"case_key":"2026/21","note":""}]
+
+■ F4 Kayda Git yalnız kayıt kesin aynıysa: tek sayfa, iki sayfa, okunamayan sayfa listesi
+  ✓ F4-1 tek sayfa: {"yazi":"Ofis yöneticisi · kayıt 2026/12 Kayda Git · Ofis yöneticisi tarafından","git":true}
+  ✓ F4-1 açılan kart: 2026/12Nil ErAçık
+  ✓ liste henüz okunmamışken okunması beklenir, düğme çizilir
+  ✓ F4-4 sayfa listesi 500: pencere açık, düğme yok: Ofis yöneticisi · kayıt 2026/12 · Ofis yöneticisi tarafından
+  ✓ F4-2 iki sayfa, Rehber açık: Ofis yöneticisi · kayıt 2026/12 · Ofis yöneticisi tarafından; düğme false
+  ✓ F4-3 iki sayfa, Dosyalar açık: numaralı false, dosyasız {"yazi":"Ofis yöneticisi · kayıt Veli Dosyasız Kayda Git · Ofis yöneticisi tarafından","git":true}
+  ✓ F4-3 açılan kart: —Veli DosyasızAçık
+
+■ F5 kutusuna dokunmadan Notu Kaydet, öbür bilgisayarın notunu ezmez
+  ✓ ön koşul: iki oturumda da kutu tablodaki açıklamayı gösterir
+  ✓ ön koşul: birincinin notu Not A
+  ✓ F5-1 öbürü dokunmadan kaydetti; kayıtlı not: Not A
+  ✓ F5-1 bildirim: Not değişmediKutudaki yazıyı değiştirmediniz; not eklemek ya da düzeltmek için yazıyı değiştirin.
+  ✓ F5-2 ön koşul: ikisi de 'Not A'yı görür
+  ✓ F5-2 öbürü dokunmadan kaydetti; kayıtlı not: Not B
+  ✓ F5-2 öbürü yazınca: Not C
+
+■ F2, F3 bakımdaki şirket 002: 'Şirket Bakımda' düğmesi onu açar; kilit cümlelerinde gün yok
+(node:5007) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ F3-1 pencere: Bu oturumda 15.12.2026 ve öncesi kilitli. Kilitli dönemdeki bir kaydı düzeltmek için kilidi o günün bir gün öncesine alın. Düzeltme bitince Bitir, kilidi kendisi geri alır. Çalışma yılının kilidi değişmez.
+(node:5007) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ F3-2 Bitir onayı: × ONAY Düzeltmeyi Bitir Oturumdaki düzeltmeler 2026 arşivine ve yeni yılın açılışına uygulanır; program sonucu önce kopyada denetler, tutmazsa hiçbir şey değişmez. Bu oturumda Dönem Kilidi 15.12.2026 gününden 10.12.2026 gününe alınmış durumda; Bitir, kilidi kendisi geri alır. Bitirilsin mi?VazgeçBitir
+  ✓ 001-yonetim: pencere 002'yi yazar
+  ✓ 001-yonetim (sayfanın şirketi 001): yeni sekme /admin.html?sirket=sirket-f6a2461e-4a1f-4568-93f0-5c5a9912e454#devir, Şirket: 002 · İkinci Şirket
+  ✓ 001-yedek-istegi: pencere 002'yi yazar
+  ✓ 001-yedek-istegi (sayfanın şirketi 001): yeni sekme /admin.html?sirket=sirket-f6a2461e-4a1f-4568-93f0-5c5a9912e454#devir, Şirket: 002 · İkinci Şirket
+  ✓ 002-yonetim: pencere 002'yi yazar
+  ✓ 002-yonetim (sayfanın şirketi 002): yeni sekme /admin.html?sirket=sirket-f6a2461e-4a1f-4568-93f0-5c5a9912e454#devir, Şirket: 002 · İkinci Şirket
+  ✓ 001-ana-sayfa: pencere 002'yi yazar
+  ✓ 001-ana-sayfa (sayfanın şirketi 001): yeni sekme /admin.html?sirket=sirket-f6a2461e-4a1f-4568-93f0-5c5a9912e454#devir, Şirket: 002 · İkinci Şirket
+
+■ E8, E16, E17 Yıl Sonu Devri: Vazgeç penceresi ve kartı, durduran neden rozeti
+  ✓ 0 neden: rozet rgb(20, 43, 37) / rgb(244, 249, 245), Uyarılar rgb(20, 43, 37) / rgb(244, 249, 245)
+    (taslak fatura: 200 draft)
+  ✓ 1 neden: rozet rgb(179, 71, 58) / rgb(253, 238, 235)
+  ✓ oturum penceresi: Bu pencerede artık düzeltme yapılamaz. Şirketin verisi değişmedi. Düzeltmeden Vazgeçildi Ne OlduDüzeltme oturumu Vazgeç ile kapatıldı. AçıklamaOturumda yapılanlar yalnız oturumun kopyasındaydı. Şirketin verisi ve arşivi değişmedi; düzeltme oturumunda yaptıklar
+  ✓ sonuç kartı: Düzeltmeden Vazgeçildi Düzeltme oturumu kapatıldı; oturumda yapılanlar uygulanmadı. Şirketin verisi değişmedi. Düzeltmeden Vazgeçildi Ne OlduDüzeltme oturumu Vazgeç ile kapatıldı. AçıklamaOturumda yapılanlar yalnız oturumun kopyasındaydı. Şirketin verisi ve ar
+  ✓ E8: düğmenin üstündeki boşluk 12 piksel
+  ✓ sayfa hatası yok
+senaryo-kucuk-255: 102 denetim geçti, 0 başarısız

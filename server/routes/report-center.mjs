@@ -7,6 +7,7 @@
 // PDF (tablePdf) ve Excel (buildXlsx) aynı modelden üretilir; bütün raporlar aynı kurumsal başlığı ve hizalamayı taşır.
 // Rakamlar ilgili modülün kendi hesabından okunur (Kasa → cash.report, Cari → accounts.list/allLedgers, Taksit →
 // allocate, Stok → stock.list, Çek → cheques.list); ekrandaki rakamla rapordaki rakam aynıdır.
+import { ledgerInvoicesFrom } from "../lib/invoice-cancel.mjs";
 import { accountLedger } from "../lib/accounts.mjs";
 import { DIRECTIONS, EVENT_LABELS, INSTRUMENTS, STATUSES } from "../lib/cheques.mjs";
 import { isAllTimeStart, presetRange, statement } from "../lib/finance-report.mjs";
@@ -28,7 +29,7 @@ import { coverBounds, isCovered } from "../lib/bank/opening-cover.mjs";
 import { TRANSFER_CHANNELS } from "../lib/bank/vouchers.mjs";
 import { TAX_LABELS, taxChoiceOf } from "../lib/bank/pos-math.mjs";
 import { CHART, stockOpeningValue } from "../lib/general-ledger.mjs";
-import { INVOICE_KINDS } from "../lib/invoice-math.mjs";
+import { EXPENSES, INVOICE_KINDS } from "../lib/invoice-math.mjs";
 import { DETAIL_HEADERS, detailedStatement, projectColumns } from "../lib/statement-detail.mjs";
 import { reconcileReceivables } from "../lib/receivable-aging.mjs";
 import { archiveYearsOf } from "../lib/devir/archive-invoices.mjs";
@@ -37,6 +38,10 @@ import { fromYear } from "../lib/text-case.mjs";
 import { DOUBTFUL_REASONS, DOUBTFUL_STATUS_LABELS } from "../lib/doubtful-gl.mjs";
 import { NO_GROUP, accountGroupIndex, groupChoice, groupTreeOf, matchesGroup } from "../lib/account-groups.mjs";
 import { COLLECTION_LABELS, COLLECTION_WAYS } from "../lib/account-collections.mjs";
+import { EXPENSE_CHOICES, expenseGl } from "../lib/expense-pairs.mjs";
+import { glChoices } from "../lib/gl-names.mjs";
+import { defterReports, hesapBaglami, hesapHucresi, yevmiyeSuz } from "./reports-defter.mjs";
+import { maliReports } from "./reports-mali.mjs";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const validDate = value => {
@@ -205,7 +210,30 @@ export function footerRows({ headers = [], types = [], rows = [], footer, footer
   return out;
 }
 
-export function registerReportCenter(router, { store, auth, audit, dataset, tax = () => null, company = () => null, cash = () => null, accounts = () => null, plans = () => null, stock = () => null, cheques = () => null, invoices = () => null, overview = () => null, ledger = () => null, integrity = () => null, doubtful = () => null, money: moneyApi = null, bankAccounts = null, now: clock = systemClock, offload = null, sharedStore = null, companies = null, companyId = "" }) {
+/** Çek / Senet Hareketleri'nin TOPLAM satırları: grup = (işlem adı, evrakın yönü), ilk göründüğü sırayla; tek grupta tek "TOPLAM". */
+function chequeMoveTotals({ headers, types, rows, directions }) {
+  const at = headers.indexOf("İşlem");
+  const groups = new Map();
+  rows.forEach((row, index) => {
+    const key = `${row[at]}|${directions[index]}`;
+    if (!groups.has(key)) groups.set(key, { name: row[at], direction: directions[index], rows: [] });
+    groups.get(key).rows.push(row);
+  });
+  if (groups.size <= 1) return [footerRow({ headers, types, rows })].filter(Boolean);
+  const out = [];
+  for (const { name, direction, rows: own } of groups.values()) {
+    const line = footerRow({ headers, types, rows: own });
+    if (!line) continue;
+    const auto = line.indexOf("TOPLAM");
+    if (auto >= 0) line[auto] = "";
+    const split = [...groups.values()].some(other => other.name === name && other.direction !== direction);
+    line[at] = `TOPLAM ${name}${split ? ` (${DIRECTIONS[direction]})` : ""}`;
+    out.push(line);
+  }
+  return out;
+}
+
+export function registerReportCenter(router, { store, auth, audit, dataset, tax = () => null, company = () => null, cash = () => null, accounts = () => null, plans = () => null, stock = () => null, cheques = () => null, invoices = () => null, overview = () => null, ledger = () => null, integrity = () => null, doubtful = () => null, money: moneyApi = null, bankAccounts = null, now: clock = systemClock, offload = null, sharedStore = null, companies = null, companyId = "", financialStatements = () => null }) {
   const today = () => isoDay(clock());
   // 2.4.7 (müşteri isteği 6a; kullanıcı 28.10.2026 "hatırlansın"): Ayrıntılı Cari Ekstre'de gizlenen kolonlar KİŞİ BAŞINA, sunucuda hatırlanır — aynı kullanıcı
   // başka bilgisayarda / oturumda / öbür şirkette aynı kolonları görür, başka kullanıcı etkilenmez. Yeni tablo yok: ortak katmanın (001 = kullanıcılar, app.mjs
@@ -534,7 +562,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
   const BANK_FLOW_SOURCE = Object.freeze({ pos: "POS", posBlocked: K10_LABELS.posBlocked, posFee: "Komisyon Tahsili", deposit: "Tahsildeki Çek ve Senet", givenCheque: "Verilen Çek ve Senet", plan: "Planlı Banka İşlemi", transfer: "Planlanan Transfer", cardDue: "Kart Borcu (Son Ödeme Günü)" });
   // Rapor Merkezi grup sırası (2.3.0 İz 5.4; kullanıcı kararı 15.10.2026): tek sıralama listesi — tanım sırasından bağımsız, kararlı sıralama
   // (grubun içindeki rapor sırası tanım sırasıdır). Listede olmayan grup sona gider.
-  const GROUP_ORDER = Object.freeze(["Cari", "Kasa", "Stok", "Fatura", "Çek / Senet", "Taksit", "Banka", "Ana Defter", "Kayıtlar", "Ofis"]);
+  const GROUP_ORDER = Object.freeze(["Cari", "Kasa", "Stok", "Fatura", "Çek / Senet", "Taksit", "Banka", "Mali Tablolar", "Ana Defter", "Kayıtlar", "Ofis"]);
   const groupRank = name => (GROUP_ORDER.includes(name) ? GROUP_ORDER.indexOf(name) : GROUP_ORDER.length);
   // ---------- 2.3.0 İz 5.3: POS Satış / POS Komisyon raporları (tek kaynak pos_sales) ----------
   const POS_SALE_KINDS = Object.freeze({ sale: "POS Satışı", refund: "POS İadesi", cancel: "POS İptal İadesi" });
@@ -668,6 +696,8 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
   }
   // ---------- Rapor kaydı ----------
   // params: "range" (tarih aralığı), "asOf", "account", "type", "side", "status", "direction", "category", "state", "planStatus", "taskStatus", "tab"
+  // 2.5.5: mali tablolar ve defter raporları kendi dosyalarında (routes/reports-mali.mjs, routes/reports-defter.mjs); ortak yardımcılar aynı.
+  const reportCtx = { store, today, rangeOf, rangeText, openingDay, money, dayText, canUser, financialStatements };
   const REPORTS = [
     // ===== Kasa =====
     {
@@ -787,6 +817,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         };
       },
     },
+    ...maliReports(reportCtx),
     // ===== Ana Defter (v2.0.13) =====
     {
       id: "hesap-mizani",
@@ -813,30 +844,33 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       group: "Ana Defter",
       title: "Yevmiye Defteri",
       description: "Aralıktaki her işlemin çift yönlü kaydı: hangi hesap borçlandı, hangi hesap alacaklandı (Kasa, Banka, Cari, Stok, Çek/Senet, Taksit).",
-      params: ["range"],
+      params: ["range", "glAccount"],
       preset: "thisYear",
-      build(query) {
+      build(query, user) {
         const range = rangeOf(query, "thisYear");
         const rows = [];
         // MM8 (2.4.3): özetteki madde sayısı gerçek madde (fiş) sayısıdır — önceden satır / 2 ("Madde 2,5": üç satırlı POS gün sonu maddesi yarım sayılıyordu).
         let entries = 0;
         // 2.5.0 Ç3: kilitli dönem donmuş defterden (aralığın sonu kilitli dönemdeyse canlı türetme yapılmaz); açık dönem canlı.
-        for (const entry of ledger().book({ from: range.from, to: range.to })) {
+        const baglam = hesapBaglami(store, { banka: canUser(user, "bank.reports") });
+        for (const entry of yevmiyeSuz(ledger().book({ from: range.from, to: range.to }), query.glAccount)) {
           if ((range.from && entry.date < range.from) || (range.to && entry.date > range.to)) continue;
           entries += 1;
           // Alt hesap (102.01, 101.02 …) varsa o yazılır (doğrulama T3: Bankaya Tahsile Ver maddesi "101 / 101" görünüyordu; evrakın 101.01'den
           // 101.02'ye geçtiği okunamıyordu). Ana hesap kodu alt hesabın başındadır (Hesap Planı Mizanı ana hesapla toplar).
-          for (const line of entry.lines) rows.push([dayText(entry.date), entry.source, entry.text || "", line.sub || line.account, money(line.debit / 100), money(line.credit / 100)].map((cell, index) => (index >= 4 && cell === money(0) ? "" : cell)));
+          for (const line of entry.lines) rows.push([dayText(entry.date), entry.source, entry.text || "", hesapHucresi(line, entry, baglam), money(line.debit / 100), money(line.credit / 100)].map((cell, index) => (index >= 4 && cell === money(0) ? "" : cell)));
         }
         return {
           subtitle: rangeText(range),
           headers: ["Tarih", "İşlem", "Açıklama", "Hesap", "Borç", "Alacak"],
           types: ["", "", "", "", "money", "money"],
           rows,
+          pdfCellLines: 6, // 2.5.5: dar Hesap sütununda "191 (KDV İndirim Dönemi: Nisan 2026)" beş satır; dörtte kesilince yılı okunmuyordu
           summary: [["Madde", String(entries)], ["Satır", String(rows.length)]],
         };
       },
     },
+    ...defterReports(reportCtx),
     {
       id: "defter-mutabakati",
       group: "Ana Defter",
@@ -857,7 +891,8 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         const legacyOnly = check => !check.ok && check.legacy > 0 && check.legacy >= check.count;
         const onlyLegacy = !ok && reconciliation.ok && extra.filter(check => !check.ok && !notice(check)).every(legacyOnly);
         // 2. gözden geçirme İ8: eski satırda ne yapılacağı (ör. çek/senette Düzenle ile alış tarihini gerçek güne çekmek).
-        const hints = extra.filter(check => (legacyOnly(check) || notice(check)) && check.hint).map(check => check.hint).join(" ");
+        // 2.5.5: gerçek sapmada da (Kural Değişikliği Farkı'nın iletisi alt başlığın kendisidir).
+        const hints = extra.filter(check => !check.ok && check.code !== "ledger:rule-diff" && check.hint).map(check => check.hint).join(" ");
         const noticeText = notices.length ? ` Uyarı (yeni işlemleri engellemez): ${notices.map(check => `${check.name} — ${check.count} hareket`).join(", ")} (aşağıda “Uyarı”).` : "";
         // 2.5.0 Ç3: Kural Değişikliği Farkı (uyarı; kilitli dönemin raporları donmuş defterden okunur, değişmez). Hesap bazında satırlar: Ana Defter = donmuş defter, Alt
         // Defter = güncel kuralla türetme (fark doğuran maddelerin tutarları; Ç5'in Kural Farkı Düzeltme Fişi bunlardan).
@@ -2195,9 +2230,10 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         // 2.5.0 Ç7b tur 2e (B-11 = A — BAŞ MİMAR KARARI 19.11 09:29; KG-7, KDVK 29/3; docs/erp/C7B-FATURA-TASARIM.md §15.1): alış faturasının KDV'si "KDV İndirim Dönemi"nin ayında
         // (KDV Mahsup Fişi ile ay ay aynı — routes/tax.mjs figureTable). Belgenin KDV günü: dönemi belge ayından farklı alış faturasında dönem ayının İLK günü, öbürlerinde belge tarihi;
         // ay grubu ve aralık süzgeci bu güne. Satış / SMM / iadeler belge tarihinde (§14.4). Sütun yoksa (göç 52 öncesi şema) belge tarihi.
-        const vatDay = store.all("PRAGMA table_info(invoices)").some(column => column.name === "vat_period")
-          ? "(CASE WHEN i.kind = 'purchase' AND i.vat_period <> '' AND i.vat_period <> substr(i.issue_date, 1, 7) THEN i.vat_period || '-01' ELSE i.issue_date END)"
-          : "i.issue_date";
+        // 2.5.5 S-MMI-1 = A: iptal edilen belge kendi ayında kalır, iptal ayında aynı tutarlarla EKSİ ikinci satır olur (lib/invoice-cancel.mjs — defterle aynı küme).
+        const from = ledgerInvoicesFrom(store);
+        const vatDay = "i.vat_day";
+        const kindSql = "CASE WHEN i.sign < 0 THEN 'x-' || i.kind ELSE i.kind END";
         // 2.5.2 D4a TUR 6 (göç 63; BAŞ MİMAR KARARI BM-D4A3-1 (3)): devirli dosyada K'den önce tarihli, KDV günü K'den sonraki faturanın satırları devir açılışında
         // (vat_invoice_openings — fatura × oran; başlık KDV'si en düşük oranlı satırda). Tablo DOLUYSA belge satırlarıyla birlikte okunur (fatura iki yerde olamaz: devirde budandı);
         // boşsa (devirsiz dosya) sorgular AYNEN.
@@ -2205,26 +2241,40 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         const list = opened
           ? store.all(
               `SELECT month, kind, rate, SUM(net) AS net, SUM(vat) AS vat, SUM(withheld) AS withheld, COUNT(DISTINCT doc) AS count FROM (
-                 SELECT substr(${vatDay}, 1, 7) AS month, ${vatDay} AS day, i.kind AS kind, l.vat_rate AS rate, l.net * i.rate AS net, l.vat * i.rate AS vat, l.withheld * i.rate AS withheld, i.id AS doc
-                 FROM invoice_lines l JOIN invoices i ON i.id = l.invoice_id AND i.status = 'issued'
+                 SELECT substr(${vatDay}, 1, 7) AS month, ${vatDay} AS day, ${kindSql} AS kind, l.vat_rate AS rate, i.sign * l.net * i.rate AS net, i.sign * l.vat * i.rate AS vat, i.sign * l.withheld * i.rate AS withheld, i.id AS doc
+                 FROM invoice_lines l JOIN ${from} i ON i.id = l.invoice_id
                  UNION ALL
                  SELECT substr(o.date, 1, 7), o.date, o.kind, o.rate, o.net, o.vat, o.withheld, o.invoice_id FROM vat_invoice_openings o
                ) WHERE (? = '' OR day >= ?) AND (? = '' OR day <= ?) GROUP BY month, kind, rate ORDER BY month, kind, rate`,
               range.from, range.from, range.to, range.to,
             )
           : store.all(
-              `SELECT substr(${vatDay}, 1, 7) AS month, i.kind, l.vat_rate AS rate, SUM(l.net * i.rate) AS net, SUM(l.vat * i.rate) AS vat, SUM(l.withheld * i.rate) AS withheld, COUNT(DISTINCT i.id) AS count
-               FROM invoice_lines l JOIN invoices i ON i.id = l.invoice_id AND i.status = 'issued'
-               WHERE (? = '' OR ${vatDay} >= ?) AND (? = '' OR ${vatDay} <= ?) GROUP BY month, i.kind, l.vat_rate ORDER BY month, i.kind, l.vat_rate`,
+              `SELECT substr(${vatDay}, 1, 7) AS month, ${kindSql} AS kind, l.vat_rate AS rate, SUM(i.sign * l.net * i.rate) AS net, SUM(i.sign * l.vat * i.rate) AS vat, SUM(i.sign * l.withheld * i.rate) AS withheld, COUNT(DISTINCT i.id) AS count
+               FROM invoice_lines l JOIN ${from} i ON i.id = l.invoice_id
+               WHERE (? = '' OR ${vatDay} >= ?) AND (? = '' OR ${vatDay} <= ?) GROUP BY month, 2, l.vat_rate ORDER BY month, 2, l.vat_rate`,
               range.from, range.from, range.to, range.to,
             );
-        const KIND = { sale: "Satış", smm: "Serbest Meslek Makbuzu", sale_return: "Satıştan İade", purchase: "Alış", purchase_return: "Alıştan İade" };
+        const KIND = { sale: "Satış", smm: "Serbest Meslek Makbuzu", sale_return: "Satıştan İade", purchase: "Alış", purchase_return: "Alıştan İade", "x-sale": "İptal Edilen Satış Faturası", "x-smm": "İptal Edilen Serbest Meslek Makbuzu", "x-sale_return": "İptal Edilen Satıştan İade", "x-purchase": "İptal Edilen Alış Faturası", "x-purchase_return": "İptal Edilen Alıştan İade", "bad-debt": "Değersiz Alacak KDV İndirimi (KDVK 29/4)" };
+        // 2.5.5 (S-MMI-5): Değersiz Alacak satırlarının KDV payı, satırın gününün ayında İndirilecek KDV'dir (defterde B 191). KDV % ve Matrah boş, Belge = satır adedi.
+        const badDebtFrom = store.all("PRAGMA table_info(account_entries)").some(column => column.name === "vat_minor")
+          ? "FROM account_entries e JOIN accounts a ON a.id = e.account_id AND a.deleted_at IS NULL WHERE e.vat_minor > 0 AND e.source = 'doubtful'"
+          : "";
+        const badDebts = badDebtFrom
+          ? store.all(
+              `SELECT substr(e.date, 1, 7) AS month, 'bad-debt' AS kind, SUM(e.vat_minor) AS minor, COUNT(*) AS count ${badDebtFrom} AND (? = '' OR e.date >= ?) AND (? = '' OR e.date <= ?) GROUP BY 1`,
+              range.from, range.from, range.to, range.to,
+            )
+          : [];
+        if (badDebts.length) {
+          list.push(...badDebts);
+          list.sort((a, b) => (a.month < b.month ? -1 : a.month > b.month ? 1 : 0)); // ayın belgelerinden sonra (sıralama kararlı)
+        }
         // Hesaplanan (391) ve indirilecek (191) KDV — Ana Defter'deki tutarların aynısı (faturanın TL başlığından).
         const heads = store.get(
-          `SELECT COALESCE(SUM(CASE WHEN i.kind IN ('sale', 'smm') THEN i.try_vat - i.try_withheld WHEN i.kind = 'sale_return' THEN -(i.try_vat - i.try_withheld) ELSE 0 END), 0) AS output,
-                  COALESCE(SUM(CASE WHEN i.kind = 'purchase' THEN i.try_vat WHEN i.kind = 'purchase_return' THEN -i.try_vat ELSE 0 END), 0) AS input,
-                  COALESCE(SUM(CASE WHEN i.kind = 'purchase' THEN i.try_withheld WHEN i.kind = 'purchase_return' THEN -i.try_withheld ELSE 0 END), 0) AS withheld2
-           FROM invoices i WHERE i.status = 'issued' AND (? = '' OR ${vatDay} >= ?) AND (? = '' OR ${vatDay} <= ?)`,
+          `SELECT COALESCE(SUM(i.sign * CASE WHEN i.kind IN ('sale', 'smm') THEN i.try_vat - i.try_withheld WHEN i.kind = 'sale_return' THEN -(i.try_vat - i.try_withheld) ELSE 0 END), 0) AS output,
+                  COALESCE(SUM(i.sign * CASE WHEN i.kind = 'purchase' THEN i.try_vat WHEN i.kind = 'purchase_return' THEN -i.try_vat ELSE 0 END), 0) AS input,
+                  COALESCE(SUM(i.sign * CASE WHEN i.kind = 'purchase' THEN i.try_withheld WHEN i.kind = 'purchase_return' THEN -i.try_withheld ELSE 0 END), 0) AS withheld2
+           FROM ${from} i WHERE (? = '' OR ${vatDay} >= ?) AND (? = '' OR ${vatDay} <= ?)`,
           range.from, range.from, range.to, range.to,
         );
         if (opened) {
@@ -2240,6 +2290,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           heads.input += extra.input;
           heads.withheld2 += extra.withheld2;
         }
+        heads.input += badDebts.reduce((sum, row) => sum + row.minor, 0) / 100;
         // 2.5.1 M1 (S261 — mali müşavir ara kabulü ORTA-1; kullanıcı 22.11 19:47 "orta bulguyu 2.5.1 de düzeltelim"): ödenecek / devreden KDV, KDV Mahsup Fişi ön izlemesinin
         // AYNI hesabıyla (routes/tax.mjs vatView → monthPosition; rapora ikinci formül yazılmaz). Ay ay: kullanılan devreden = ay başına kadar defterdeki 190 (mahsup fişlerinden),
         // fark = 391 − 191 − devreden; artıysa Ödenecek KDV, eksiyse Sonraki Döneme Devreden KDV. Aralıkta (BAŞ MİMAR KARARI 3): Önceki Dönemden Devreden = aralığın İLK ayından önce
@@ -2270,7 +2321,11 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
               return { positions, startMinor, payableMinor, carryOutMinor, pending, mismatches, staleBefore, deferred, chain: view.mode === "chain" };
             })()
           : null;
-        const docRows = list.map(row => [monthLabel(row.month), KIND[row.kind] || row.kind, `%${row.rate}`, String(row.count), money(roundMoney(row.net)), money(roundMoney(row.vat)), money(roundMoney(row.withheld))]);
+        const docRows = list.map(row =>
+          row.kind === "bad-debt"
+            ? [monthLabel(row.month), KIND[row.kind], "", String(row.count), "", money(roundMoney(row.minor / 100)), ""]
+            : [monthLabel(row.month), KIND[row.kind] || row.kind, `%${row.rate}`, String(row.count), money(roundMoney(row.net)), money(roundMoney(row.vat)), money(roundMoney(row.withheld))],
+        );
         const lira = minor => money(roundMoney(minor / 100));
         const vatLine = (month, label, minor) => [month, label, "", "", "", lira(minor), ""];
         // Çok aylı aralıkta ayın sonuç satırları (ayın belgelerinin hemen altında): kullanılan devreden (varsa) ve Ödenecek KDV ya da Sonraki Döneme Devreden KDV. Yalnız aralığın
@@ -2317,10 +2372,11 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           footerGroups: {
             column: "Belge Türü",
             groups: [
-              { label: "TOPLAM Satış", values: [KIND.sale, KIND.smm] },
-              { label: "TOPLAM Satıştan İade", values: [KIND.sale_return] },
-              { label: "TOPLAM Alış", values: [KIND.purchase] },
-              { label: "TOPLAM Alıştan İade", values: [KIND.purchase_return] },
+              { label: "TOPLAM Satış", values: [KIND.sale, KIND.smm, KIND["x-sale"], KIND["x-smm"]] },
+              { label: "TOPLAM Satıştan İade", values: [KIND.sale_return, KIND["x-sale_return"]] },
+              { label: "TOPLAM Alış", values: [KIND.purchase, KIND["x-purchase"]] },
+              { label: "TOPLAM Alıştan İade", values: [KIND.purchase_return, KIND["x-purchase_return"]] },
+              { label: "TOPLAM Değersiz Alacak KDV İndirimi", values: [KIND["bad-debt"]] },
             ],
           },
         });
@@ -2353,7 +2409,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         const partial =
           view && ((range.from && range.from.slice(8) !== "01") || (range.to && range.to !== monthEndOf(range.to)))
             ? store.get(
-                `SELECT COUNT(*) AS n FROM invoices i WHERE i.status = 'issued' AND substr(${vatDay}, 1, 7) IN (?, ?) AND ((? <> '' AND ${vatDay} < ?) OR (? <> '' AND ${vatDay} > ?))`,
+                `SELECT COUNT(*) AS n FROM ${from} i WHERE substr(${vatDay}, 1, 7) IN (?, ?) AND ((? <> '' AND ${vatDay} < ?) OR (? <> '' AND ${vatDay} > ?))`,
                 firstMonth,
                 lastMonth,
                 range.from,
@@ -2372,6 +2428,10 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
                     range.to,
                     range.to,
                   ),
+              ) ||
+              Boolean(
+                badDebtFrom &&
+                  store.get(`SELECT 1 AS found ${badDebtFrom} AND substr(e.date, 1, 7) IN (?, ?) AND ((? <> '' AND e.date < ?) OR (? <> '' AND e.date > ?)) LIMIT 1`, firstMonth, lastMonth, range.from, range.from, range.to, range.to),
               )
             : false;
         return {
@@ -2561,27 +2621,48 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       id: "gider-raporu",
       group: "Fatura",
       title: "Gider Raporu (Türüne Göre)",
-      description: "Hizmet ve gider alış faturalarının gider türüne (kira, elektrik, internet, danışmanlık, demirbaş…) ve aya göre KDV hariç toplamı.",
+      description: "Hizmet ve gider alış faturalarının ve gider ödemelerinin gider türüne (kira, elektrik, internet, danışmanlık, demirbaş…) ve aya göre KDV hariç toplamı.",
       params: ["range"],
       preset: "thisYear",
       build(query) {
         const range = rangeOf(query, "thisYear");
-        const EXPENSE = { rent: "Kira", utilities: "Elektrik, Su ve Doğalgaz", telecom: "İnternet ve Telefon", office: "Kırtasiye ve Ofis Malzemesi", fuel: "Yakıt ve Ulaşım", repair: "Bakım ve Onarım", advisory: "Danışmanlık, Muhasebe ve Hukuk", food: "Yemek ve İkram", insurance: "Sigorta", software: "Yazılım ve Abonelik", cleaning: "Temizlik ve Güvenlik", marketing: "Reklam ve Pazarlama", freight: "Nakliye ve Kargo", asset: "Demirbaş (Bilgisayar, Mobilya, Cihaz)", bank: "Banka Masrafları", commission: "POS ve Ödeme Kuruluşu Komisyonları", other: "Diğer Giderler" };
+        // Adlar tek listeden (fatura türleri + Gider Ödemesi'nin Maaş ve Personel'i). Türü yazılmamış kalem 770.90'dadır: "Diğer Giderler" seçilmiş türüyle karışmaz (S-MMI-4 = A).
+        const labels = new Map([...Object.entries(EXPENSES).map(([code, item]) => [code, item.label]), ...EXPENSE_CHOICES.map(item => [item.code, item.label])]);
+        const labelOf = row => labels.get(row.code) || (!row.code && row.account === "770.90" ? "Sınıflandırılmamış" : labels.get("other"));
         // v2.1.0 (R2): gruplama l.expense_code ile ("GROUP BY code" takma ad yerine invoice_lines.code kolonunu alıyor, bütün türler tek satırda
         // birleşiyordu); KDV'li banka masrafı ve komisyon faturasının türleri adıyla.
         const list = store.all(
           `SELECT substr(i.issue_date, 1, 7) AS month, l.expense_code AS code, l.gl_account AS account, SUM(CASE WHEN i.kind = 'purchase_return' THEN -l.net ELSE l.net END * i.rate) AS net,
                   SUM(CASE WHEN i.kind = 'purchase_return' THEN -l.vat ELSE l.vat END * i.rate) AS vat, COUNT(DISTINCT i.id) AS count
            FROM invoice_lines l JOIN invoices i ON i.id = l.invoice_id AND i.status = 'issued' AND i.kind IN ('purchase', 'purchase_return')
-           WHERE l.goods = 0 AND (? = '' OR i.issue_date >= ?) AND (? = '' OR i.issue_date <= ?) GROUP BY month, l.expense_code ORDER BY month, net DESC`,
+           WHERE l.goods = 0 AND (? = '' OR i.issue_date >= ?) AND (? = '' OR i.issue_date <= ?) GROUP BY month, l.expense_code, l.gl_account ORDER BY month, net DESC`,
           range.from, range.from, range.to, range.to,
         );
+        // 2.5.5 (S-PG-1): Gider Ödemesi'nin karşılığı (cari satırı, source 'expense') ödemenin tarihiyle, ay + tür + hesapla faturaların satırına eklenir; Belge yalnız faturayı, Gider Ödemesi
+        // yalnız ödemeyi sayar; KDV'si yoktur.
+        const keyOf = row => `${row.month}|${row.code || "other"}|${row.account || ""}`;
+        const byKey = new Map(list.map(row => [keyOf(row), row]));
+        for (const row of store.all(
+          `SELECT substr(e.date, 1, 7) AS month, e.gl_reason AS code, SUM(CAST(ROUND(e.amount * 100) AS INTEGER)) AS minor, COUNT(*) AS payments FROM account_entries e
+           WHERE e.source = 'expense' AND (? = '' OR e.date >= ?) AND (? = '' OR e.date <= ?) GROUP BY month, e.gl_reason`,
+          range.from, range.from, range.to, range.to,
+        )) {
+          const own = { month: row.month, code: row.code, account: expenseGl(row.code).account, net: 0, vat: 0, count: 0 };
+          const target = byKey.get(keyOf(own)) || own;
+          if (target === own) {
+            list.push(own);
+            byKey.set(keyOf(own), own);
+          }
+          target.net = roundMoney(target.net + row.minor / 100);
+          target.payments = (target.payments || 0) + row.payments;
+        }
+        list.sort((a, b) => (a.month === b.month ? b.net - a.net : a.month < b.month ? -1 : 1));
         const total = roundMoney(list.reduce((sum, row) => sum + row.net, 0));
         return {
           subtitle: rangeText(range),
-          headers: ["Ay", "Gider Türü", "Hesap", "Belge", "Tutar (KDV Hariç)", "KDV", "Pay"],
-          types: ["", "", "", "number", "money", "money", ""],
-          rows: list.map(row => [monthLabel(row.month), EXPENSE[row.code] || "Diğer Giderler", row.account, String(row.count), money(roundMoney(row.net)), money(roundMoney(row.vat)), percent(row.net, total)]),
+          headers: ["Ay", "Gider Türü", "Hesap", "Belge", "Gider Ödemesi", "Tutar (KDV Hariç)", "KDV", "Pay"],
+          types: ["", "", "", "number", "number", "money", "money", ""],
+          rows: list.map(row => [monthLabel(row.month), labelOf(row), row.account, String(row.count), String(row.payments || 0), money(roundMoney(row.net)), money(roundMoney(row.vat)), percent(row.net, total)]),
           summary: [["Toplam Gider", money(total)]],
         };
       },
@@ -2608,17 +2689,19 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         const SIDE = { sale: [THEIRS, 1], smm: [THEIRS, 1], sale_return: [THEIRS, -1], purchase: [OURS, 1], purchase_return: [OURS, -1] };
         const list = store
           .all(
-            `SELECT i.issue_date AS date, i.number, i.kind, COALESCE(json_extract(i.party_json, '$.name'), '') AS name, COALESCE(json_extract(i.party_json, '$.taxNo'), '') AS taxNo,
+            `SELECT i.day AS date, i.number, i.sign, i.kind, COALESCE(json_extract(i.party_json, '$.name'), '') AS name, COALESCE(json_extract(i.party_json, '$.taxNo'), '') AS taxNo,
                     i.try_net AS net, i.stoppage_rate AS stoppageRate, i.try_stoppage AS stoppage, i.try_withheld AS withheld
-             FROM invoices i WHERE i.status = 'issued' AND (i.try_stoppage > 0 OR i.try_withheld > 0) AND (? = '' OR i.issue_date >= ?) AND (? = '' OR i.issue_date <= ?) ORDER BY i.issue_date, i.number`,
+             FROM ${ledgerInvoicesFrom(store)} i WHERE (i.try_stoppage > 0 OR i.try_withheld > 0) AND (? = '' OR i.day >= ?) AND (? = '' OR i.day <= ?) ORDER BY i.day, i.number, i.sign DESC`,
             range.from, range.from, range.to, range.to,
           )
           .filter(row => SIDE[row.kind])
           .map(row => {
-            const [side, sign] = SIDE[row.kind];
+            // 2.5.5 S-MMI-1 = A: iptal satırı iptal gününde, aynı tarafta, ters işaretle — defterle aynı sayı.
+            const [side, direction] = SIDE[row.kind];
+            const sign = direction * row.sign;
             // "|| 0": eksi sıfır "-0,00 TL" yazılmaz.
             const signed = value => roundMoney(sign * (Number(value) || 0)) || 0;
-            return { ...row, side, net: signed(row.net), stoppage: signed(row.stoppage), withheld: signed(row.withheld) };
+            return { ...row, number: row.sign < 0 ? `${row.number} (İptal)`.trim() : row.number, side, net: signed(row.net), stoppage: signed(row.stoppage), withheld: signed(row.withheld) };
           });
         const sum = (side, key) => roundMoney(list.filter(row => row.side === side).reduce((total, row) => total + row[key], 0)) || 0;
         return {
@@ -2845,7 +2928,8 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           types: ["", "", "", "", "", "", "", "money"],
           rows: data.cheques.map(row => [dayText(row.dueDate), row.directionLabel, row.instrumentLabel, row.serialNo, row.bank, row.status === "endorsed" ? `${row.party} → ${row.endorseAccountName}` : row.party, row.statusLabel, money(row.amount)]),
           summary: [["Listelenen", `${data.listed.count} · ${tl(data.listed.amount)}`], ["Portföyde (alınan)", tl(data.summary.in.open.amount)], ["Bankada Tahsilde", tl(deposited.amount)], ["Ödenecek (verilen)", tl(data.summary.out.open.amount)], ["Vadesi Geçmiş Alınan", tl(data.summary.in.overdue.amount)]],
-          footerUniform: "Yön", // alınan ve verilen evrak toplanmaz; Yön süzülünce toplam çıkar
+          // Alınan ve verilen evrak birbirine eklenmez: karışık listede her yönün kendi TOPLAM satırı (Net yok); Yön süzülünce tek TOPLAM.
+          footerGroups: { column: "Yön", groups: ["in", "out"].map(key => ({ label: `TOPLAM ${DIRECTIONS[key]}`, values: [DIRECTIONS[key]] })) },
         };
       },
     },
@@ -2881,13 +2965,17 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           )) list.push({ date: row.date, kind: row.type === "cheque_deposit" ? "bank-deposit" : "bank-withdraw", amount: row.amount, note: row.note, direction: row.direction, instrument: row.instrument, serialNo: row.serialNo, drawer: row.drawer, accountName: row.accountName, eventAccount: row.bankLabel, actorName: row.actorName, createdAt: row.createdAt });
           list.sort((a, b) => (a.date === b.date ? (a.createdAt < b.createdAt ? -1 : a.createdAt > b.createdAt ? 1 : 0) : a.date < b.date ? -1 : 1));
         }
+        const headers = ["Tarih", "Evrak", "No", "Kimden / Kime", "İşlem", "İlgili Cari", "Tutar", "Açıklama", "Giren"];
+        const types = ["", "", "", "", "", "", "money", "", ""];
+        const rows = list.map(row => [dayText(row.date), `${DIRECTIONS[row.direction]} ${INSTRUMENTS[row.instrument].toLocaleLowerCase("tr-TR")}`, row.serialNo, row.accountName || row.drawer, EVENT_LABELS[row.kind] || BANK_EVENT_LABELS[row.kind] || row.kind, row.eventAccount, money(row.amount), row.note, row.actorName]);
         return {
           subtitle: rangeText(range),
-          headers: ["Tarih", "Evrak", "No", "Kimden / Kime", "İşlem", "İlgili Cari", "Tutar", "Açıklama", "Giren"],
-          types: ["", "", "", "", "", "", "money", "", ""],
-          rows: list.map(row => [dayText(row.date), `${DIRECTIONS[row.direction]} ${INSTRUMENTS[row.instrument].toLocaleLowerCase("tr-TR")}`, row.serialNo, row.accountName || row.drawer, EVENT_LABELS[row.kind] || BANK_EVENT_LABELS[row.kind] || row.kind, row.eventAccount, money(row.amount), row.note, row.actorName]),
+          headers,
+          types,
+          rows,
           summary: [["İşlem", String(list.length)]],
-          footerUniform: "İşlem",
+          // 2.5.5 (2.4.3 UX24 — yönler birbirine eklenmez): her işlemin kendi TOPLAM satırı; aynı işlem adında iki yön birlikteyse (devrin açtığı alınan ve verilen evrak) satır yöne bölünür.
+          footers: chequeMoveTotals({ headers, types, rows, directions: list.map(row => row.direction) }),
         };
       },
     },
@@ -2978,7 +3066,8 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           types: ["", "", "", "", "number", "", "money", "money", "", "", "", ""],
           rows: list.map(row => [dayText(row.date), row.code, row.name, row.opening ? "Açılış Stoku" : row.reason === "return" ? "Satış İadesi" : row.reason === "preturn" ? "Alıştan İade" : row.kind === "in" ? "Giriş" : "Çıkış", qty(row.qty), row.unit, money(row.unitPrice), row.amount ? money(row.amount) : "", row.opening ? "Açılış Bakiyesi" : pay[row.pay] || row.pay, row.accountName, row.note, row.actorName]),
           summary: [["Hareket", String(list.length)], ["Giriş Tutarı", money(total.in)], ["Çıkış Tutarı", money(total.out)], ...(total.opening ? [["Açılış Stoku Değeri", money(total.opening)]] : [])],
-          footerUniform: "Hareket", // giriş ve çıkış toplanmaz
+          // Giriş, çıkış, iade ve açılış birbirine eklenmez: her hareket türünün kendi TOPLAM satırı (miktar, o türün satırlarında birim tekse); tek tür kalınca tek TOPLAM.
+          footerGroups: { column: "Hareket", groups: ["Açılış Stoku", "Giriş", "Çıkış", "Satış İadesi", "Alıştan İade"].map(name => ({ label: `TOPLAM ${name}`, values: [name] })) },
         };
       },
     },
@@ -3159,7 +3248,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
     {
       id: "tablo-verisi",
       group: "Kayıtlar",
-      title: "Tablo Verisi (açık veri oturumu)",
+      title: "Tablo Verisi",
       description: "Ortadaki tablonun tüm kayıtları, programda yapılan düzeltmelerle; sekme seçilebilir.",
       params: ["tab"],
       async build(query) {
@@ -3378,7 +3467,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
     // v2.1.0 Aşama 14: Banka raporlarının süzgeçleri (bankAccount, bankMove, bankGroup, feeAccount) — Bulgu 4 dersi: listede olmayan parametre düşer.
     // 2.2.0 (İz 3.5): POS raporlarının süzgeçleri (posTerminal, posKind). 2.3.0 (İz 1.7): Şüpheli Alacaklar (doubtfulStatus, doubtfulReason).
     // 2.3.0 İz 3.3: anyAccount (Banka ve POS Hareketleri, Cari / Fatura / Taksit ve Banka Hareketleri: Hesap süzgeci).
-    for (const key of ["preset", "from", "to", "account", "type", "side", "status", "direction", "category", "state", "planStatus", "taskStatus", "tab", "payMethod", "bankAccount", "bankMove", "bankGroup", "feeAccount", "posTerminal", "posKind", "anyAccount", "posSale", "posPeriod", "doubtfulStatus", "doubtfulReason", "items", "group", "subgroup"]) {
+    for (const key of ["preset", "from", "to", "account", "type", "side", "status", "direction", "category", "state", "planStatus", "taskStatus", "tab", "payMethod", "bankAccount", "bankMove", "bankGroup", "feeAccount", "posTerminal", "posKind", "anyAccount", "posSale", "posPeriod", "doubtfulStatus", "doubtfulReason", "items", "group", "subgroup", "glAccount"]) {
       const value = text(params.get(key));
       if (value) query[key] = value.slice(0, 200);
     }
@@ -3403,8 +3492,16 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
     const footer = footers.length === 1 ? footers[0] : null;
     // rowMarks (2.4.5 madde 6d): satır türü ("item" = fatura kalemi; ekranda girintili). Yalnız veren raporda döner.
     // notes (2.5.4 D1): raporun not cümleleri — ekranda ve PDF'te özet kutularının altında, Excel'de başlık satırlarının sonunda. Yalnız doluysa döner.
-    return { id: report.id, group: report.group, title: result.title || report.title, subtitle: result.subtitle || "", headers: result.headers, types: result.types || [], rows, total: result.rows.length, footer, footers, summary: result.summary || [], tabs: result.tabs || null, query, ...(result.notes?.length ? { notes: result.notes } : {}), ...(Array.isArray(result.rowMarks) ? { rowMarks: result.rowMarks.slice(0, MAX_ROWS) } : {}), ...(result.columns ? { columns: result.columns } : {}), ...(result.pdfWrapHeads ? { pdfWrapHeads: true } : {}), ...(result.pdfCellLines ? { pdfCellLines: result.pdfCellLines } : {}) };
+    return { id: report.id, group: report.group, title: result.title || report.title, subtitle: result.subtitle || "", headers: result.headers, types: result.types || [], rows, total: result.rows.length, footer, footers, summary: result.summary || [], tabs: result.tabs || null, query, ...(result.notes?.length ? { notes: result.notes } : {}), ...(Array.isArray(result.rowMarks) ? { rowMarks: result.rowMarks.slice(0, MAX_ROWS) } : {}), ...(result.columns ? { columns: result.columns } : {}), ...(result.pdfWrapHeads ? { pdfWrapHeads: true } : {}), ...(result.pdfCellLines ? { pdfCellLines: result.pdfCellLines } : {}), ...maliFields(result) };
   }
+  // 2.5.5 (mali tablolar, Büyük Defter): yalnız VEREN raporda döner. dipnotlar: tablonun altındaki cümleler; uyari: tablonun üstündeki kırmızı cümle; defterTuru: { kod, ad, sor };
+  // rowLinks: işlev — rowLinks(n) → ilk n satırın kaynağı (null ya da { tur, id } / { tur: "buyuk-defter", hesap, from, to }); yalnız ön izleme ucu çağırır.
+  const maliFields = result => ({
+    ...(result.dipnotlar?.length ? { dipnotlar: result.dipnotlar } : {}),
+    ...(result.uyari ? { uyari: result.uyari } : {}),
+    ...(result.defterTuru ? { defterTuru: result.defterTuru } : {}),
+    ...(typeof result.rowLinks === "function" ? { rowLinks: result.rowLinks } : {}),
+  });
   router.get("/api/workspace/report-center", async ({ req, res }) => {
     const user = enter(req);
     const list = REPORTS.filter(report => allowed(user, report)).sort((a, b) => groupRank(a.group) - groupRank(b.group));
@@ -3425,13 +3522,16 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         posTerminal: [["", "Tüm POS'lar"], ...(bankService()?.pos?.list?.() || []).map(item => [item.id, `${item.name} (${item.code})${item.status === "passive" ? " (Pasif)" : ""}`])],
       };
     }
+    // 2.5.5: hesap seçicisi (Yevmiye Defteri, Büyük Defter). Banka hesabı ve POS adları yalnız Banka Raporları yetkisiyle (2.4.3 C14); yetkisizde yalnız kod.
+    if (list.some(report => report.params.includes("glAccount"))) choices = { ...(choices || {}), glAccount: glChoices(store, { banka: canUser(user, "bank.reports") }) };
     ok(res, {
       // emptyHint (2.3.0 İz 5.2): boş sonuçta raporun kendi ipucu ve bağı (ör. POS Ödeme Takvimi → Banka → Hareketler).
       // presets (2.4.3 C15): "future" → ekranın dönem düğmeleri ileriye dönük (Önümüzdeki 7/30/90 Gün, Bu Ay, Tüm Beklenenler).
+      // cariHesaplari (2.5.5): cari süzgeci yalnız bu ana hesaplarda geçerli (Büyük Defter); öbür hesapta ekran cari kutusunu çizmez.
       // actions (2.4.3 MM3): raporun yanındaki iş düğmeleri (ör. KDV Özeti → KDV Mahsup Fişi Oluştur) — yalnız yetkisi olana.
-      reports: list.map(({ id, group, title, description, params, preset, presets, accountRequired, emptyHint, actions }) => {
+      reports: list.map(({ id, group, title, description, params, preset, presets, agir, cariHesaplari, accountRequired, emptyHint, actions }) => {
         const own = (actions || []).filter(item => canUser(user, item.permission)).map(({ id: key, label }) => ({ id: key, label }));
-        return { id, group, title, description, params, preset: preset || "", ...(presets ? { presets } : {}), accountRequired: accountRequired === true, ...(emptyHint ? { emptyHint } : {}), ...(own.length ? { actions: own } : {}) };
+        return { id, group, title, description, params, preset: preset || "", ...(presets ? { presets } : {}), ...(agir ? { agir: true } : {}), ...(cariHesaplari ? { cariHesaplari } : {}), accountRequired: accountRequired === true, ...(emptyHint ? { emptyHint } : {}), ...(own.length ? { actions: own } : {}) };
       }),
       ...(choices ? { choices } : {}),
       // 2.5.2 Mİ-2 (d): Grup / Alt Grup süzgecinin seçenekleri (cari grupları; Cari ekranıyla aynı sıra) — yalnız süzgeci olan rapor listedeyse.
@@ -3442,7 +3542,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
   router.get("/api/workspace/report-center/:id", async ({ req, res, params, url }) => {
     const user = enter(req);
     const data = await run(user, params.id, url.searchParams, { limit: PREVIEW_ROWS });
-    ok(res, { ...data, rows: data.rows.slice(0, PREVIEW_ROWS), ...(data.rowMarks ? { rowMarks: data.rowMarks.slice(0, PREVIEW_ROWS) } : {}), total: data.total });
+    ok(res, { ...data, rows: data.rows.slice(0, PREVIEW_ROWS), ...(data.rowMarks ? { rowMarks: data.rowMarks.slice(0, PREVIEW_ROWS) } : {}), ...(data.rowLinks ? { rowLinks: data.rowLinks(PREVIEW_ROWS) } : {}), total: data.total });
   });
   // 2.4.7 (müşteri isteği 6a): Ayrıntılı Cari Ekstre'nin Sütunlar seçimi — bu kullanıcının gizlediği kolonlar (yalnız raporu görebilen; en az bir kolon kalır).
   // Ekran, PDF ve Excel seçimi sunucudan okur (adreste kolon yok): üçü her zaman aynı kolonlar.

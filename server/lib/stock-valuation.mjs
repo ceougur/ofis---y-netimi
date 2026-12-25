@@ -48,11 +48,36 @@ export function classifyMove(row) {
 const hasColumn = (store, table, column) => store.all(`PRAGMA table_info(${table})`).some(row => row.name === column);
 const hasTable = (store, table) => Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = ?", table));
 
+// Belge türü → [asıl hareketin sınıfı, tersinin sınıfı, stok yönü]. Satış ve satıştan iade yalnız miktardır (değer 0).
+const CANCELLED_CLASS = {
+  purchase: [MOVE_CLASS.purchase, MOVE_CLASS.purchaseReturn, 1],
+  purchase_return: [MOVE_CLASS.purchaseReturn, MOVE_CLASS.purchase, -1],
+  sale: [MOVE_CLASS.quantity, MOVE_CLASS.quantity, -1],
+  sale_return: [MOVE_CLASS.quantity, MOVE_CLASS.quantity, 1],
+};
+/** İptali deftere yazılmış stoklu belgelerin kalemleri, TEK sorgu: fatura gününde asıl hareket, iptal gününde tersi. Değer = kalemin TL neti (dövizde × kur, kuruşa yuvarlı — deftere yazılan). */
+function cancelledMoves(store) {
+  const out = [];
+  for (const row of store.all(`SELECT l.item_id AS itemId, l.qty, l.net, i.rate, i.kind, i.issue_date AS date, i.cancel_date AS cancelDate FROM invoices i CROSS JOIN invoice_lines l ON l.invoice_id = i.id
+                               WHERE i.cancel_date <> '' AND i.status = 'cancelled' AND l.goods = 1 AND l.item_id <> '' ORDER BY i.rowid, l.seq`)) {
+    const rule = CANCELLED_CLASS[row.kind];
+    if (!rule) continue;
+    const [cls, reverse, sign] = rule;
+    const net = toMinor(row.net);
+    const valueMinor = cls === MOVE_CLASS.quantity ? 0 : (Number(row.rate) || 1) === 1 ? net : Math.round(net * row.rate);
+    const qtyMilli = sign * toMilli(row.qty);
+    out.push({ itemId: row.itemId, date: row.date, cls, qtyMilli, valueMinor }, { itemId: row.itemId, date: row.cancelDate, cls: reverse, qtyMilli: -qtyMilli, valueMinor });
+  }
+  return out;
+}
+
 /**
  * Değerleme girdisi: İKİ toplu sorgu (ürün başına sorgu yok — ders 47). Hizmet kalemi girdiye alınmaz (S-07). Eski dosyada is_opening kolonu yoksa açılış yok (defterle aynı).
  * Dönüş: { items: [{ id, code, name, unit, unitPriceE4, deletedDay }], moves: [{ itemId, date, cls, qtyMilli, valueMinor }] } (hareketler tarih + yazım sırasıyla).
+ * cancelled (2.5.5 S-MMI-1 = A; yalnız Gelir Tablosu ve Bilanço): iptal edilen stoklu belgenin 153 / 600 maddesi defterde kendi gününde durur, stok hareketi ise silinmiştir — satışların maliyeti
+ * defterle aynı kümeden çıksın diye kalemleri fatura gününde asıl hareket, iptal gününde tersi olarak eklenir. Stok ekranları, Stok Değerleme ve devir bugünkü hareketleri okur.
  */
-export function loadValuationInput(store) {
+export function loadValuationInput(store, { cancelled = false } = {}) {
   if (!hasTable(store, "stock_items") || !hasTable(store, "stock_moves")) return { items: [], moves: [] };
   const itemKind = hasColumn(store, "stock_items", "kind") ? "i.kind" : "'product'";
   // Tur 4 (S236 = A; tasarım §11.3): kilitli dönemin donmuş kartları — güncel türü Hizmet olup donmuş kartı Ürün olan kalem de girdiye alınır (kilitli yılda değerlenir; `service` işaretiyle).
@@ -91,6 +116,13 @@ export function loadValuationInput(store) {
     // 2.5.3 P4b — B 208: devrin stok açılışı (devir izli açılış satırı; giriş ya da eksi stokta çıkış yönlü) işaretlenir — ayrıntılı okumada 'Dönem Başı' (DBS) sütununa yazılır (aşağıda stateAt).
     const devir = Number(row.opening) === 1 && Boolean(row.devirRun) ? { devir: true } : {};
     moves.push({ itemId: row.itemId, date: String(row.date), cls, qtyMilli: sign * toMilli(row.qty), valueMinor, ...devir });
+  }
+  if (cancelled && hasTable(store, "invoice_lines") && hasTable(store, "invoices") && hasColumn(store, "invoices", "cancel_date")) {
+    const added = cancelledMoves(store).filter(move => known.has(move.itemId));
+    if (added.length) {
+      moves.push(...added);
+      moves.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0)); // kararlı: aynı günün gerçek hareketleri yazım sırasını korur
+    }
   }
   if (!frozen.runs.length) return { items, moves };
   const runs = frozen.runs.map(run => ({

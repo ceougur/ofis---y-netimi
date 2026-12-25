@@ -280,7 +280,7 @@ describe("Ç7b tur 2f — kabul D: v2.4.9 gerçek verisinde sınıf sınıf (kil
     await invariants("Ekim yeniden mahsup");
   });
 
-  it("6. Kasım (güncel kod): yeni kayıtlar yeni kuralla; iptal maddesiz; açık düzeltme (E3 2.000 → 2.500, 601); KG-7 kilitli Düzenle 409, açık Düzenle ile dönem; Kasım H 300 / İ 200 / 100", async () => {
+  it("6. Kasım (güncel kod): yeni kayıtlar yeni kuralla; iptalin asıl maddesi Kasım'da, ters kaydı iptal gününde; açık düzeltme (E3 2.000 → 2.500, 601); KG-7 kilitli Düzenle 409, açık Düzenle ile dönem; Kasım H 400 / İ 200 / 200", async () => {
     const store = app.store;
     const last = (table, where = "1 = 1", ...args) => store.get(`SELECT id FROM ${table} WHERE ${where} ORDER BY rowid DESC LIMIT 1`, ...args).id;
     for (const [key, kind, amount] of [["N1", "in", "100"], ["N2", "out", "50"]]) {
@@ -330,9 +330,12 @@ describe("Ç7b tur 2f — kabul D: v2.4.9 gerçek verisinde sınıf sınıf (kil
     assert.deepEqual(lineSet(entryOf(`invoice:${ids.P4}`, list)), ["191:20000:0", "320:0:120000", "770:100000:0"], "KG-7: defter maddesi belge tarihinde (191 Kasım)");
     assert.deepEqual(lineSet(entryOf(`invoice:${ids.E5}`, list)), ["120:100000:0", "601:0:100000"]);
     assert.deepEqual(lineSet(entryOf(`invoice:${ids.E3}`, list)), ["120:250000:0", "601:0:250000"], "açık düzeltme yeni kuralla");
-    assert.equal(list.filter(item => item.id === `invoice:${ids.S5}`).length, 0, "iptal maddesiz");
+    // S-MMI-1 = A (2.5.5): 15.11 faturası 10.12'de iptal — asıl madde Kasım'da kalır, ters kayıt Aralık'ta (önceden iki ayda da madde yoktu).
+    assert.deepEqual(lineSet(entryOf(`invoice:${ids.S5}`, list)), ["120:60000:0", "391:0:10000", "600:0:50000"]);
+    assert.deepEqual(lineSet(entryOf(`invoice-cancel:${ids.S5}`, list)), ["120:0:60000", "391:10000:0", "600:50000:0"]);
+    assert.deepEqual([entryOf(`invoice:${ids.S5}`, list).date, entryOf(`invoice-cancel:${ids.S5}`, list).date], ["2026-11-15", "2026-12-10"]);
     const nov = (await must("Kasım ön izleme", api.get(`${TAX}/vat-offset?month=2026-11`))).preview;
-    assert.deepEqual([nov.outMinor, nov.inMinor, nov.payableMinor], [30000, 20000, 10000], `Kasım H 300 / İ 200 / ödenecek 100: ${JSON.stringify(nov).slice(0, 300)}`);
+    assert.deepEqual([nov.outMinor, nov.inMinor, nov.payableMinor], [40000, 20000, 20000], `Kasım H 400 (300 + iptali Aralık'ta olan S5'in 100'ü — S-MMI-1 = A) / İ 200 / ödenecek 200: ${JSON.stringify(nov).slice(0, 300)}`);
     const offs = (await must("mahsup listesi", api.get(`${TAX}/vat-offset`))).offsets;
     assert.deepEqual(offs.filter(item => item.status !== "reversed").map(item => `${item.month} ${item.stale}`).sort(), ["2026-09 false", "2026-10 false"], "azaltan fark Ekim'i Güncel Değil yapmaz");
     await must("Kasım mahsubu", api.post(`${TAX}/vat-offset`, { month: "2026-11" }));
@@ -347,6 +350,6 @@ describe("Ç7b tur 2f — kabul D: v2.4.9 gerçek verisinde sınıf sınıf (kil
     );
     assert.deepEqual([all.acc["601"], all.acc["602"], all.acc["336"]], [-12500, -2200, -750], "601 · 602 (L10 1.000 eski + 602.90) · 336");
     const novEnd = balances(karma(), "2026-11-30");
-    assert.deepEqual([novEnd.acc["191"] ?? 0, novEnd.acc["391"] ?? 0, novEnd.acc["360"]], [200, 0, -1600], "Kasım sonu: 391 0, 191 +200 (P4 Aralık döneminde), 360 −1.300 − 200 − 100");
+    assert.deepEqual([novEnd.acc["191"] ?? 0, novEnd.acc["391"] ?? 0, novEnd.acc["360"]], [200, 0, -1700], "Kasım sonu: 391 0, 191 +200 (P4 Aralık döneminde), 360 −1.300 − 200 − 200 (S-MMI-1 = A)");
   });
 });

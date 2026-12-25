@@ -1,0 +1,50 @@
+Sen DestekOfis 2.5.5'te bağımsız DAR KONTROL incelemecisisin. İki KÜÇÜK farkı incelersin: (A) Değersiz Alacak Yaz penceresinde KDV payı kutusunun işareti, (B) Mutabakat Testi uyarısının yazısı. Yalnız HATA ararsın; iddiaları GERÇEK programda çürütmeye çalışırsın.
+
+## Kapsam (yalnız bu iki fark)
+Kendi ağacın: `git fetch origin claude/ajan-255-aday-ana`, `git reset --hard 84b0e6e35`, `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s /home/user/ofis---y-netimi/node_modules node_modules` (`npm ci` YOK). Ağaç bütün 2.5.5 kodunu taşır (yayımlanacak program budur); yalnız aşağıdaki fark senin.
+(A) `git diff 46e427aef..6d5918538 -- server client test`   (B) `git diff 05b38aaab..b759a64b8 -- server client test`
+ÖNCEKİ kod: (A) için 46e427aef, (B) için 05b38aaab (ayrı kopyada). Yayındaki sürüm: etiket `v2.5.4` (`test/guvenilirlik/surumler.mjs` `bootVersion("v2.5.4", …)` gerçek kodunu açar).
+
+## Kararlar
+- S-MMI-5 = A (kullanıcı, onaylı metin): "Kutu varsayılan İŞARETSİZ; işaretlenince pay faturadan orantılı (değersiz tutar × faturanın KDV'si / KDV dahil toplamı), yalnız faturalı alacakta. … Borç Yaz / açılıştan doğan alacakta pay 0 (KDV beyan edilmemiş)."
+- S-255-36 = A (kullanıcı, 24.12.2026, AYNEN: "A"): kutu işaretlenip SONRA tarih yavaş yazılınca da işaret durur. Payı olmayan güne geçilirse işaret kalkar; karar tarih alanından çıkınca, o günün payıyla verilir.
+- KULLANICI (24.12.2026, AYNEN): "Hatayı ve çıkış yolunu program söylüyor mu kullanıcıya" → (B) bu soruya yanıttır.
+- BAŞ MİMAR KARARLARI (değerlendir): (1) (B) yalnız YAZIDIR: hiçbir denetimin sonucu, sayısı, rengi, kapının kabulü / reddi değişmez. (2) Uyarı bozuk satırda da müşterinin adını ve ÇALIŞAN yolu yazar, iç kod yazmaz, üçten çok müşteride kalanını sayısıyla söyler.
+
+## Elle hesaplanmış hücreler (tutarlar TL)
+| No | Adım | Beklenen | Önceki kod |
+|---|---|---|---|
+| 1 | Fatura 5.000 + 1.000 KDV, tamamı şüpheli; Değersiz Alacak Yaz; kutu işaretlenir; sonra Tarih elle, tuş arası 0,18 / 0,60 / 0,80 / 1 / 2 sn | hepsinde işaret durur, onayda ve kayıtta pay 1.000 | 0,8 sn ve üstünde işaret kalkar, pay 0 |
+| 2 | 1, tarih faturadan ÖNCEKİ bir güne yazılıp alandan çıkılır | işaret kalkar, neden yazar | — |
+| 3 | 2'den sonra tarih yeniden geçerli güne alınır | kutu açılır ve İŞARETSİZDİR (kullanıcı yeniden işaretler) | aynı |
+| 4 | 1; tarih yazılırken ALANDAN ÇIKMADAN Enter / Kaydet'e tıklama | yazılan gün ile gösterilen pay aynı gününkidir; sessizce paysız ya da yanlış paylı kayıt oluşmaz | — |
+| 5 | Kalanı aşan bozuk Değersiz satırı (yalnız dışarıdan yazımla oluşur; veri tabanına elle konur), 1 ve 5 müşteride | müşterinin adı, satırın günü ve tutarı, ne yapılacağı; 5 müşteride üçü adıyla, "ve 2 cari daha" | "(S270)", ad yok |
+
+## İddialar (her birine hüküm ver)
+(K1) Formda insan hızı: tarih, tutar ve kutu hangi sırayla yazılırsa yazılsın (Tab, Enter, takvimden seçme, yapıştırma, geri silme, yavaş ağ, pencereyi kapatıp açma) kullanıcının işareti sessizce kaybolmaz; onayda görünen pay yazılan paydır; form donmaz, gereksiz istek yağmuru olmaz.
+(K2) Aynı tarih yardımcısını kullanan ÖBÜR formların (tahsilat, ödeme, Borç / Alacak Yaz, taksit, fatura, çek) davranışı değişmez.
+(K3) (B)'de hiçbir denetimin sonucu değişmez; önceden yeşil dosya yeşil, sarı sarı, kırmızı kırmızı kalır. Yazan yol gerçekten uygulanınca uyarı kalkar. Cümlede iç kimlik, İngilizce sözcük, yanlış müşteri adı yoktur.
+(T1) Farktaki yeni testlerin dişi: hangi yanlış kodu geçirirlerdi?
+
+## Bilinenler (bulgu sayma)
+- Payın bilindiği hâlde hesaplanmadığı durum (müşterinin birden çok şüpheli kaydı + birine devirden önce Değersiz) BİLİNEN SINIR'dır.
+- 2.5.3 ve öncesiyle devredilmiş gerçek dosya YOKTUR; '2.5.4 ile devredilmiş dosya' GERÇEK sınıftır. Milisaniye farkı bulgu değildir; en az 1 saniye VE en az %20 yavaşlama bulgudur.
+- Davalık (şüpheli) müşteri + iadeli fatura + o faturaya kalanından fazla tahsilat + ardından kilit: BİLİNEN SINIR, bu sınıfta yeni hata ARAMA.
+- UÇ DURUM SÜZGECİ (kullanıcı, 24.12.2026, AYNEN: "Bence bunlar uç durum sence değil mi?"; "Bu üç durum bilinen sınır olarak kabul edilsin, zorlamak anlamsız"): her bulguda KAÇ ŞARTIN bir araya gelmesi gerektiğini madde madde yaz.
+  Borç, Kasa ve defter doğruysa, çıkış yolu varsa ve dört ya da daha çok seyrek şart gerekiyorsa 'BİLİNEN SINIR önerisi' diye işaretle. Para sayısını, veriyi ya da deviri bozan bulgu elemeye GİRMEZ.
+İŞLEYİŞ SÜZGECİ (kullanıcı, AYNEN: "BİR ÖNERİ YADA YENİLİK YAPARKEN PROGRAMIN GENEL İŞLEŞİYİNİ BİLMEK GEREKİYOR AMA, BEN YAKALAYAMAM Kİ HER SEFERİNDE BÖYLE"): değişen her davranış için 'hangi günlük işi bozar ya da yanıltır?' sorusunu da yanıtla.
+ANA OTURUM KOŞTU (yeniden koşma): farktaki yeni testler ve önceki koddaki kırmızıları, komşu testler, tam `npm test`.
+
+## Kurallar
+- CLAUDE.md bağlamında yüklü; yeniden okuma. `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` §3 senin kuralların: oku.
+- YALNIZ HATA ARARSIN: düzeltme yok, programın / testlerin dosyasına commit yok. Fark öncesinde de aynen var olan davranış bulgu değildir ('SONRAKİ SÜRÜME').
+- Bulgu ancak GERÇEK programda betikle üretilip sayıyla / metinle gösterilirse bulgudur; üretilemeyen 'DOĞRULANMADI'. Eski kod AYRI kopyada yan yana koşulur (ders 23).
+- BAĞIMSIZLIK: `docs/devir/2.5.5-DEVAM/` altında bu metin DIŞINDAKİLER, `docs/devir/2.5.5-*.md`, `docs/devir/2.5.4-*`, commit iletilerinin gövdesi, `/root/destek-ortam/255-*/`, `/root/destek-ortam/254-hazirlik/`, `/root/destek-ortam/ana-yedek/`, `/root/destek-ortam/guvenlik/`, `/root/destek-ortam/dk-*` (kendi klasörün dışındakiler), `/root/destek-ortam/ana-yk/`, öbür ajanların ağaçları ve yedek dalları AÇILMAZ. Farktaki testleri ve `test/fixtures/` yardımcılarını kullanabilirsin ama kanıt sayma: kendi betiğini yaz.
+- Koşular `HUKUK_LICENSE_URL=http://127.0.0.1:9 PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194 TMPDIR=<kendi klasörün>/tmp ONCELIK=5 YER_BEKLE=7000 bash /root/destek-ortam/yuk-yer.sh timeout -k 5 <sn> <komut>`, arka planda (makine ortak ve dolu: aynı anda en çok 2 koşun; yer yoksa kendisi bekler; çıkış 75 = koşu YAPILMADI → yeniden başlat). Tek koşu en çok 5 dakika. Birkaç hücreyi TEK betikte topla. `git` etiketi isteyen koşu gerçek ağacında yapılır (düz kopyada o test sessizce atlanır). pkill / joker silme yok; tam `npm test` yok. Dosya `mv … /dev/null` ile ATILMAZ (aygıtın yerine geçer): kendi dosyanı tam yoluyla `rm` ile sil.
+- Her bölüm biter bitmez rapor taslağını commit et ve YALNIZ kendi yedek dalına gönder: `git push origin HEAD:refs/heads/claude/ajan-255-dk-son-6` (ağ hatasında 2 / 4 / 8 / 16 sn; zorlama yok). `git add <tam yol>`; `-A` / `-u` yok. Commit sonundaki iki satır CLAUDE.md 'Güvenlik ve süreç'teki gibi; model adı hiçbir yere yazılmaz.
+- SIRA İÇİN BEKLEME: hükümlerin hazırsa, sırada bekleyen ya da süren uzun koşunu DURDUR (yalnız kendi sürecin), rapora 'ana oturuma bırakıldı: <komut>' yaz ve bitir. Hükmü değiştirecek koşu sürüyorsa bitirmeden bekle. ANA YANIT en geç 45 dakikada; YÜKSEK / ORTA bulduğun an taslağa yazıp gönder.
+- SONRAKİ SÜRÜME BIRAK (kullanıcı, AYNEN: "yapılan işlerde döngüye girmeyelim detaylara boğulup, programı yada kullanıcıyı etkileyemem hususları 2.5.1 sürümüne bırakalım").
+- KARAR ÇELİŞKİSİ (kullanıcı 23.12.2026, AYNEN: "eskiden verdiğimiz doğru kararlarla yeni kararların çelişmemesine de dikkat edelim."): iddiaların her biri için eski kararları ara (`docs/GECMIS-KARARLAR.md`, `docs/2.*-IS-LISTESI.md` C / D, `docs/BANKA-MODULU-PLAN.md`, `docs/erp/C7B-FATURA-TASARIM.md`, koddaki karar numaraları); aykırı olan varsa kararın metnini AYNEN yaz.
+
+## Rapor (`docs/devir/2.5.5-DEVAM/dk-son-6-rapor.md`; son iletin özeti, ≤ 35 satır)
+İLK SATIR hüküm: 'YÜKSEK / ORTA bulgu VAR ya da YOK'. Her bulgu: KAÇ ŞART gerektirdiği (madde madde), önem (YÜKSEK = para, veri, yetki, güvenlik · ORTA = kullanıcının gördüğü yanlış sayı / cümle / açılmayan ekran · DÜŞÜK), hangi iddiaya aykırı, en küçük örnek adım adım, eski ↔ yeni çıktı, dosya:satır, en küçük düzeltme önerisi. Sonra her iddia için tek satır hüküm; karar çelişkisi sonucu; KULLANICIYA SORULMALI (günlük işten örnek + A / B + önerin); SONRAKİ SÜRÜME; DOĞRULANMADI; DENENMEYEN; yedek dalının ucu.

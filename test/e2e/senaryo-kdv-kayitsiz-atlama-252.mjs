@@ -7,6 +7,7 @@
 // KDV-7 TUR 2 (D) — S-KDV7-1 = B (KULLANICI KARARI 02.12.2026 14:00 UTC "önerini uygula"): V3 — Ağustos fişi (200) kesildikten SONRA Şubat alışı İptal Et; atlanan Temmuz adım almaz,
 //   Ağustos 200 = fiş, azalış Eylül'de (500 = Eylül ön izlemesi). Taban (KDV-7 ucu) ekranında Temmuz 500, Ağustos 200 + 'Zincirle Uyuşmayan' notu, Eylül satırı yok.
 // Çıkış: "N geçti, M kaldı". Ekran görüntüleri EKRAN_DIR'e. (CI listesine eklenecek — ci.yml'ye bu turda eklenmedi.)
+import { kdvKaldir } from "../fixtures/kdv-azalt-255.mjs";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -59,7 +60,8 @@ async function install(now, machine) {
     sell: (date, net) => must(`satış ${date}`, api.post("/api/workspace/invoices", { scenario: "service_sale", accountId: M, issueDate: date, lines: [{ name: "Danışmanlık", qty: 1, unitPrice: net, vatRate: 20 }], payment: { rest: "open" } })),
     buy: async (date, net) => (await must(`alış ${date}`, api.post("/api/workspace/invoices", { kind: "purchase", scenario: "expense_purchase", accountId: T, issueDate: date, number: `TK-${(n += 1)}`, lines: [{ name: "Kırtasiye", qty: 1, unitPrice: net, vatRate: 20, expenseCode: "office" }], payment: { rest: "open" } }))).id,
     offset: async month => (await must(`${month} mahsubu`, api.post("/api/workspace/tax/vat-offset", { month }))).offset,
-    cancel: id => must("İptal Et", api.post(`/api/workspace/invoices/${id}/cancel`, { reason: "Hatalı fatura", force: true })),
+    // S-MMI-1 = A (2.5.5): azalış Düzenle ile (iptal belgenin ayını artık değiştirmez).
+    cancel: id => must("Düzenle (KDV'siz)", kdvKaldir(api, id)),
   };
   return h;
 }

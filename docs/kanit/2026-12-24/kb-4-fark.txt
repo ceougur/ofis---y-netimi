@@ -1,0 +1,63 @@
+gp01-c5c-gider-odemesi-temel denetim 82 fark 0
+gp02-c5c-gider-odemesi-duzelt-sil-kilit denetim 167 fark 0
+gp03-c5c-gider-odemesi-karsiligini-yaz denetim 194 fark 0
+gp04-c5c-gider-odemesi-carisi-degisir denetim 153 fark 0
+gp05-c5c-gider-odemesi-musteri-ve-supheli denetim 33 fark 0
+gp06-c5c-gider-odemesi-sonradan-isaretlenir denetim 39 fark 0
+gp07-c5c-gider-odemesi-supheli-sonradan-sus denetim 12 fark 0
+gp08-c5c-gider-odemesi-alinan-para-ay-ay denetim 97 fark 24
+   DEĞİŞEN    k1:hareket:y1:kalan : 800000 -> 0
+   DEĞİŞEN    k1:projeksiyon:cari : 1 -> 0
+   DEĞİŞEN    k1:projeksiyon:hareket:y1 : {"amount": 800000, "date": "2026-09-05", "direction": "out"} -> "yok"
+   DEĞİŞEN    k1:takvim:cariKalemSayisi : 1 -> 0
+   DEĞİŞEN    k1:takvim:hareket:y1 : {"amount": 800000, "dueDate": "2026-09-05", "direction": "out", "label": "Ödenecek Borç", "state": "overdue", "days": -106, "cari": "KA", "person": "K -> "yok"
+   DEĞİŞEN    k1:vadeTakip:hareket:y1 : {"amount": 800000, "date": "2026-09-05", "direction": "out"} -> "yok"
+   DEĞİŞEN    k2:hareket:y1:kalan : 800000 -> 0
+   DEĞİŞEN    k2:projeksiyon:cari : 1 -> 0
+   DEĞİŞEN    k2:projeksiyon:hareket:y1 : {"amount": 800000, "date": "2026-09-05", "direction": "out"} -> "yok"
+   DEĞİŞEN    k2:takvim:cariKalemSayisi : 1 -> 0
+   DEĞİŞEN    k2:takvim:hareket:y1 : {"amount": 800000, "dueDate": "2026-09-05", "direction": "out", "label": "Ödenecek Borç", "state": "overdue", "days": -106, "cari": "KA", "person": "K -> "yok"
+   DEĞİŞEN    k2:vadeTakip:hareket:y1 : {"amount": 800000, "date": "2026-09-05", "direction": "out"} -> "yok"
+   DEĞİŞEN    k3:hareket:y1:kalan : 800000 -> 0
+   DEĞİŞEN    k3:projeksiyon:cari : 1 -> 0
+   DEĞİŞEN    k3:projeksiyon:hareket:y1 : {"amount": 800000, "date": "2026-09-05", "direction": "out"} -> "yok"
+   DEĞİŞEN    k3:takvim:cariKalemSayisi : 1 -> 0
+   DEĞİŞEN    k3:takvim:hareket:y1 : {"amount": 800000, "dueDate": "2026-09-05", "direction": "out", "label": "Ödenecek Borç", "state": "overdue", "days": -106, "cari": "KA", "person": "K -> "yok"
+   DEĞİŞEN    k3:vadeTakip:hareket:y1 : {"amount": 800000, "date": "2026-09-05", "direction": "out"} -> "yok"
+   DEĞİŞEN    k4:hareket:y1:kalan : 800000 -> 0
+   DEĞİŞEN    k4:projeksiyon:cari : 1 -> 0
+   DEĞİŞEN    k4:projeksiyon:hareket:y1 : {"amount": 800000, "date": "2026-09-05", "direction": "out"} -> "yok"
+   DEĞİŞEN    k4:takvim:cariKalemSayisi : 1 -> 0
+   DEĞİŞEN    k4:takvim:hareket:y1 : {"amount": 800000, "dueDate": "2026-09-05", "direction": "out", "label": "Ödenecek Borç", "state": "overdue", "days": -106, "cari": "KA", "person": "K -> "yok"
+   DEĞİŞEN    k4:vadeTakip:hareket:y1 : {"amount": 800000, "date": "2026-09-05", "direction": "out"} -> "yok"
+gp09-c5c-gider-odemesi-satis-ve-alis denetim 54 fark 0
+gp10-c5c-gider-odemesi-iade-borcu denetim 52 fark 1
+   DEĞİŞEN    k1:cari:IA:bakiye : -1000000 -> 0
+gp11-c5c-gider-odemesi-sonradan-alinan-para denetim 56 fark 11
+   YENİ       adim:z1:durum : "YOK" -> "ok"
+   YENİ       adim:z1:yazilan : "YOK" -> ["o1TH"]
+   DEĞİŞEN    k1:cari:TH:bakiye : 600000 -> -200000
+   DEĞİŞEN    k1:cari:TH:gecikmis : 600000 -> 0
+   DEĞİŞEN    k1:cari:TI:bakiye : 0 -> -200000
+   DEĞİŞEN    k1:projeksiyon:cari : 1 -> 0
+   KALKAN     k1:projeksiyon:cariToplam:TI : 0 -> "YOK"
+   DEĞİŞEN    k1:projeksiyon:hareket:o2TH : {"amount": 600000, "date": "2026-12-10", "direction": "in"} -> "yok"
+   DEĞİŞEN    k1:takvim:cariKalemSayisi : 1 -> 0
+   DEĞİŞEN    k1:takvim:hareket:o2TH : {"amount": 600000, "dueDate": "2026-12-10", "direction": "in", "label": "Verilen Avans (Karşılığı Girilmedi)", "state": "overdue", "days": -10, "cari" -> "yok"
+   DEĞİŞEN    k1:vadeTakip:hareket:o2TH : {"amount": 600000, "date": "2026-12-10", "direction": "in"} -> "yok"
+gp12-c5c-gider-odemesi-sonra-alinan-para denetim 28 fark 0
+gp13-c5c-gider-odemesi-onceki-avans denetim 26 fark 0
+gp14-c5c-gider-odemesi-ayni-gun-ve-cari-degisir denetim 50 fark 11
+   DEĞİŞEN    k1:cari:ZA:bakiye : 500000 -> 0
+   DEĞİŞEN    k1:cari:ZA:gecikmis : 500000 -> 0
+   DEĞİŞEN    k1:hareket:y2:kalan : 800000 -> 0
+   DEĞİŞEN    k1:projeksiyon:cari : 2 -> 0
+   DEĞİŞEN    k1:projeksiyon:hareket:o1 : {"amount": 500000, "date": "2026-09-10", "direction": "in"} -> "yok"
+   DEĞİŞEN    k1:projeksiyon:hareket:y2 : {"amount": 800000, "date": "2026-09-05", "direction": "out"} -> "yok"
+   DEĞİŞEN    k1:takvim:cariKalemSayisi : 2 -> 0
+   DEĞİŞEN    k1:takvim:hareket:o1 : {"amount": 500000, "dueDate": "2026-09-10", "direction": "in", "label": "Verilen Avans (Karşılığı Girilmedi)", "state": "overdue", "days": -101, "cari -> "yok"
+   DEĞİŞEN    k1:takvim:hareket:y2 : {"amount": 800000, "dueDate": "2026-09-05", "direction": "out", "label": "Ödenecek Borç", "state": "overdue", "days": -106, "cari": "ZC", "person": "K -> "yok"
+   DEĞİŞEN    k1:vadeTakip:hareket:o1 : {"amount": 500000, "date": "2026-09-10", "direction": "in"} -> "yok"
+   DEĞİŞEN    k1:vadeTakip:hareket:y2 : {"amount": 800000, "date": "2026-09-05", "direction": "out"} -> "yok"
+k49-11-c5c-karsiligi-yazilmamis-odeme-hatirlatma denetim 116 fark 0
+TOPLAM FARK 47

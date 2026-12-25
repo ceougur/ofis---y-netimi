@@ -1,0 +1,24 @@
+S1 ÖLDÜ · ilk kesim anı (issued_at) · pass 0 fail 1 · AssertionError [ERR_ASSERTION]: dokunmadan kayıttan sonra (issued_at kullanan: 300 / 2.400) · +   300, +   2400 -   1200, -   1500
+S2 ÖLDÜ · cari koşulu yok · pass 0 fail 1 · AssertionError [ERR_ASSERTION]: 0k (cari koşulunu unutan: 1.000 / 300) · +   1000, +   300 -   100, -   1200
+S3 ÖLDÜ · stokta da cari koşulu · pass 0 fail 1 · AssertionError [ERR_ASSERTION]: 0n (stokta da cari koşulu arayan: −3 → −3, +10 → 7) · +   '-3 → -3', +   '+10 → 7' -   '+10 → 10', -   '-3 → 7'
+S4 ÖLDÜ · çek unutulur · pass 0 fail 1 · AssertionError [ERR_ASSERTION]: 0g (çeki unutan: −300 → 900, −500 → 400) · +   '-300 → 900', +   '-500 → 400' -   '-500 → 700', -   '-300 → 400'
+S5 ÖLDÜ · updated_at yazılmaz · pass 0 fail 1 · AssertionError [ERR_ASSERTION]: updated_at yazmayan: iz aynı kalır, eski sayı ekranda kalır · +   ua: null, +   ub: null -   ua: '2026-11-10T09:01:00.000Z', -   ub: 'user-b6361e36-70d4-4134-b89f-7c4095cd32f1'
+D1 ÖLDÜ · ters kayıt sınıfı 20 · pass 0 fail 1 · AssertionError [ERR_ASSERTION]: sınıf 20: ters sıra · +   'Fatura İptali', -   'Fatura İptali'
+D2 ÖLDÜ · şüpheli işareti yok · pass 1 fail 1 · AssertionError [ERR_ASSERTION]: iptal: 500 {"ok":false,"error":"Kapı eşdeğerlik ihlali: dokunulan varlıklar yolu temiz dedi, tam kapı reddetti (gl:120, gl:128). · 
+D3 ÖLDÜ · yıl sınırı yok (iptal günü) · pass 0 fail 2 · AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal: · +   '03.01.2027 Fatura İptali' -   '31.12.2026 Fatura İptali' + '2027-01-03' - '2026-12-31'
+D4 ÖLDÜ · yalnız 'çekildiyse' denetler · pass 0 fail 1 · AssertionError [ERR_ASSERTION]: yalnız 'çekildiyse' denetleyen: iptal eder · + undefined - 'invoice-cancel-year-closed'
+D5 ÖLDÜ · dönemi unutan iptal · pass 1 fail 1 · AssertionError [ERR_ASSERTION]: dönemi unutan 400 / −400 / 0; iptal ayına yazan 0 / −400 / 400 · +   -400, +   400 -   0, -   0
+D6 ÖLDÜ · Sil de deftere yazar · pass 0 fail 1 · AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal: · +   false, +   "Bu belgenin iptali Ana Defter'e yazıldı (ters kayıt 05.03.2026); belge silinmez, “İptal Edildi” olarak kalır. Faturalar › İptal Edilenler sekmes
+D7 ÖLDÜ · cancelled_at okunur · pass 0 fail 1 · AssertionError [ERR_ASSERTION]: cancelled_at okuyan: 120 6.000 · +   6000, -   1000
+D8 YAŞIYOR · kapı yalnız invoice: · pass 1 fail 0 ·  · 
+D9 ÖLDÜ · banka masrafında iptal günü · pass 2 fail 1 · AssertionError [ERR_ASSERTION]: iptal günü: 28.02'de 320 120 A · +   -120, +   100, +   20 -   0, -   0, -   0
+V1 ÖLDÜ · değerleme iptali tanımaz · pass 0 fail 2 · AssertionError [ERR_ASSERTION]: 2026-02-28 (§3.8 yoksa 28.02'de kâr −2.000) · +   fark: 200000, +   kar: -2000, +   maliyet: 2000, -   fark: 0, -   kar: 0, -   maliyet: 0,
+V2 ÖLDÜ · değer kur uygulanmadan · pass 0 fail 1 · AssertionError [ERR_ASSERTION]: dövizli · +   fark: 93787, +   kar: -937.87, +   maliyet: 937.87, -   fark: 0, -   kar: 0, -   maliyet: 0,
+P1 ÖLDÜ · §3.12 yok · pass 0 fail 1 · AssertionError [ERR_ASSERTION]: §3.12 yoksa 7.200 / 6.000 toplam satırları · +   'debt 6000 Devir — Borç Toplamı', +   'credit 6000 Devir — Alacak Toplamı',
+G1 ÖLDÜ · boş tür 770 · pass 0 fail 1 · AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal: · +   '770 B 1300', -   '770 B 1000', -   '770.90 B 300',
+G2 UYGULANAMADI (2) istemci boş yollar
+G3 YAŞIYOR · eski kalem 770.90'a düşer · pass 3 fail 0 ·  · 
+E1 ÖLDÜ · etiket her 191'e · pass 0 fail 1 · AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal: · +   '20.12.2026 191 (KDV İndirim Dönemi: Ocak 2027) B 60' -   '20.12.2026 191 B 60'
+D8 ÖLDÜ · kapı yalnız invoice: · pass 0 fail 1 · AssertionError [ERR_ASSERTION]: 3-5: hızlı kapı {"temiz":4,"bulgu":1} · 
+G2 ÖLDÜ · istemci boş yollar · pass 0 fail 1 · AssertionError [ERR_ASSERTION]: listede 'Diğer Giderler' seçili görünen kalem öyle yollanır (düzeltilmemiş istemci: 770.90 1.300) · 
+G3 ÖLDÜ · eski kalem 770.90'a düşer · pass 3 fail 1 · AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal: · +     hesap: '770.90', +     kod: '', -     hesap: '770', -     kod: 'other',

@@ -702,7 +702,9 @@ describe("2.3.0 İz 3.3 — §8.10 kalan banka raporları (bağımsız beklenenl
     const list = await must("finans katalog", reader.get(RC));
     // 2.4.3 (C14, bilerek güncellendi): Banka grubunda yalnız Banka ve POS Hareketleri (Finans Raporları'yla açılır; eskiden Kasa grubundaydı).
     assert.deepEqual(list.reports.filter(report => report.group === "Banka").map(report => report.id), ["banka-pos-hareketleri"], "Finans Raporları rolü Banka grubunda yalnız Banka ve POS Hareketleri'ni görür");
-    assert.ok(!list.choices, "hesap seçenekleri (Banka Raporları yetkisi) dönmez");
+    // 2.5.5: yalnız hesap planı seçicisi (glAccount) döner; banka hesabı seçenekleri yok, banka alt hesabı adsız.
+    assert.deepEqual(Object.keys(list.choices), ["glAccount"], "hesap seçenekleri (Banka Raporları yetkisi) dönmez");
+    assert.ok(list.choices.glAccount.filter(([code]) => /^(102|300|309)\.0[1-9]/.test(code)).every(([code, label]) => code === label), "banka alt hesapları adsız");
     for (const id of NEW_REPORTS) assert.equal((await reader.get(`${RC}/${id}`)).status, 403, `finans ${id}`);
     // Finans Raporları olan: Banka ve POS Hareketleri'nde Hesap süzgeci kullanabilir (Kasa grubu), ama 001'in hesabı adıyla değil kimliğiyle.
     assert.equal((await reader.get(`${RC}/banka-pos-hareketleri?payMethod=ccard`)).status, 200, "finans: Banka ve POS Hareketleri Kredi Kartı yolu");

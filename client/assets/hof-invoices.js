@@ -131,12 +131,15 @@
   // para biçiminde: "1.249,90" (binlik ayraç, en az 2, en çok 4 ondalık). Önceden "1249,9" yazıyor, hemen altındaki çip "₺1.249,90" diyordu.
   // Okuma aynı: istemci parseTl, sunucu parseAmount "1.249,90"ı 1249,9 okur. Miktar ve öbür tutar kutuları değişmez.
   const PRICE_FORMAT = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+  const AMOUNT_TEXT = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const priceText = value => {
     if (value === "" || value === null || value === undefined) return "";
     const n = typeof value === "number" ? value : parseTl(value);
     return Number.isFinite(n) ? PRICE_FORMAT.format(n) : String(value);
   };
   const curMoney = (value, currency = "TRY") => (currency === "TRY" ? money(value) : `${new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(value) || 0)} ${currency}`);
+  /** 2.5.5 G10: Birim Fiyat gösterimi — en az iki, en çok dört hane (₺0,0745); tutar ve toplamlar curMoney. */
+  const curPrice = (value, currency = "TRY") => (currency === "TRY" ? `₺${priceText(Number(value) || 0)}` : `${priceText(Number(value) || 0)} ${currency}`);
   const kindLabel = kind => meta?.kinds?.[kind]?.label || kind;
   const sideOf = kind => meta?.kinds?.[kind]?.side || (["purchase", "purchase_return"].includes(kind) ? "purchase" : "sale");
   const isReturn = kind => Boolean(meta?.kinds?.[kind]?.return);
@@ -613,7 +616,9 @@
     vatRate: String(line.vatRate ?? 20),
     withholdingCode: line.withholdingCode || "",
     exemptionCode: line.exemptionCode || "",
-    expenseCode: line.expenseCode || "",
+    // Türü boş kayıtlı kalem: 770.90'da (Sınıflandırılmamış) duruyorsa öyle kalır, 770'teki eski kalem "Diğer Giderler"dir — dokunmadan kaydet hesabı değiştirmez.
+    expenseCode: line.expenseCode || (line.glAccount === "770" ? "other" : ""),
+    unclassified: !line.expenseCode && line.glAccount === "770.90",
     originLineId: keepOrigin ? line.originLineId || "" : "",
     more: Boolean(line.description || line.serialNo || line.lotNo || line.withholdingCode || line.exemptionCode),
   });
@@ -632,7 +637,7 @@
       const legacy = issued && (method === "bank" || (method === "card" && corporate)) && !item.bankAccountId;
       const pos = method === "card" && !corporate;
       return {
-        amount: amountText(item.amount), method, lineKey: /^[A-Za-z0-9_-]{1,40}$/.test(String(item.lineKey || "")) ? item.lineKey : `i${index}`, bankAccountId: pos ? "" : item.bankAccountId || "", legacy, legacyMethod: legacy ? method : "",
+        amount: amountText(item.amount), method, lineKey: /^[A-Za-z0-9_-]{1,40}$/.test(String(item.lineKey || "")) ? item.lineKey : `i${index}`, bankAccountId: pos ? "" : item.bankAccountId || "", bound: issued && !pos && item.bankAccountId ? method : "", legacy, legacyMethod: legacy ? method : "",
         ...(pos ? { posId: item.posId || item.bankAccountId || "", recordedPosId: issued ? item.posId || item.bankAccountId || "" : "", posInstallments: String(item.posInstallments || item.installments || 1), authCode: item.authCode || "", cardLast4: item.cardLast4 || "", posRefundOf: item.posSourceless ? SOURCELESS : item.posRefundOf || "" } : {}),
       };
     }),
@@ -649,7 +654,19 @@
   });
 
   // Vade kutusunun değeri: Düzenle'de vadesi fatura tarihiyle aynı kaydedilmiş belgede kutu, elle değiştirilene kadar tarihi izler (startForm).
-  const dueOf = form => (form.pay.dueFollows ? form.issueDate : form.pay.dueDate);
+  // 2.5.5 G5: vadeyi program doldurduysa (dueAuto = carinin ya da Fatura Ayarları'nın Vade Günü) kutu fatura tarihini izler; elle yazılınca durur.
+  const dueOf = form => {
+    if (form.pay.dueFollows) return form.issueDate;
+    if (!(form.pay.dueAuto > 0)) return form.pay.dueDate;
+    return HOF.fullDate(form.issueDate) ? new Date(Date.parse(`${form.issueDate}T00:00:00Z`) + form.pay.dueAuto * 86_400_000).toISOString().slice(0, 10) : "";
+  };
+  // 2.5.5 G5: taksitin İlk Vade'si de aynı — program doldurduysa (firstAuto) fatura tarihinin ertesi ayı (gün en çok 28).
+  const firstDueOf = form => {
+    if (!form.pay.installments.firstAuto) return form.pay.installments.firstDue;
+    if (!HOF.fullDate(form.issueDate)) return "";
+    const [y, m, d] = form.issueDate.split("-").map(Number);
+    return new Date(Date.UTC(y, m, Math.min(d, 28))).toISOString().slice(0, 10);
+  };
 
   // 2.7: Düzenle'de kaydedilmiş belgenin peşin satırları seçilen hesabın bakiyesinde zaten var — "İşlemden Sonra" yeni − eski (hesap başına, kuruş).
   function payOriginalOf(doc) {
@@ -709,6 +726,8 @@
       portfolio: null,
       busy: false,
       modifyId: modify?.id || "",
+      // 2.5.5 G2: formun açıldığı andaki sürüm — arada başkası kaydettiyse sunucu reddeder (Kopyala ve yeni belgede yok).
+      updatedAt: draft?.updatedAt,
       modifyNumber: modify?.number || "",
       // 2.5.0 S235 = B: faturanın KENDİ taksit kartı kapatılmışsa (Kartı Kapat) Düzenle onayı kartın yeniden açılacağını / kaldırılacağını söyler (davranış değişmez).
       modifyPlanClosed: Boolean(modify?.plan && modify.plan.status === "closed"),
@@ -1200,7 +1219,7 @@
           <td><input class="num" data-l="${index}" data-f="unitPrice" inputmode="decimal" value="${esc(line.unitPrice)}" placeholder="0,00" ${ret ? "readonly" : ""} aria-label="Birim fiyat"></td>
           <td><input class="num hof-inv-narrow" data-l="${index}" data-f="discountRate" inputmode="decimal" value="${esc(line.discountRate)}" placeholder="0" ${ret ? "readonly" : ""} aria-label="İskonto yüzdesi"></td>
           <td><select data-l="${index}" data-f="vatRate" ${ret ? "disabled" : ""} aria-label="KDV oranı">${vatOptions(line.vatRate)}</select></td>
-          ${expense ? `<td>${line.itemId ? '<small class="hof-muted">Stok</small>' : `<select data-l="${index}" data-f="expenseCode" aria-label="Gider türü">${(meta.expenses || []).map(item => `<option value="${esc(item.code)}" ${item.code === (line.expenseCode || "other") ? "selected" : ""}>${esc(item.label)}</option>`).join("")}</select>`}</td>` : ""}
+          ${expense ? `<td>${line.itemId ? '<small class="hof-muted">Stok</small>' : `<select data-l="${index}" data-f="expenseCode" aria-label="Gider türü">${line.unclassified ? `<option value="" ${line.expenseCode ? "" : "selected"}>Sınıflandırılmamış</option>` : ""}${(meta.expenses || []).map(item => `<option value="${esc(item.code)}" ${item.code === (line.expenseCode || (line.unclassified ? "" : "other")) ? "selected" : ""}>${esc(item.label)}</option>`).join("")}</select>`}</td>` : ""}
           <td class="num" data-line-net>${line.net === null ? "—" : esc(curMoney(line.net, form.currency))}</td>
           <td class="hof-inv-line-actions">${ret ? (form.lines.length > 1 ? `<button type="button" class="hof-mini hof-mini-danger" data-act="line-remove" data-l="${index}" title="Bu kalemi iade etme (iadeden çıkar)" aria-label="${index + 1}. kalemi iadeden çıkar">×</button>` : "") : `<button type="button" class="hof-mini" data-act="line-more" data-l="${index}" title="Açıklama, tevkifat, istisna" aria-label="Kalem ayrıntısı">⋯</button><button type="button" class="hof-mini hof-mini-danger" data-act="line-remove" data-l="${index}" title="Kalemi sil" aria-label="Kalemi sil">×</button>`}</td>
         </tr>
@@ -1383,6 +1402,21 @@
     const label = refundMethods(kind)[method];
     return typeof label === "string" ? label : label?.label || method;
   };
+  /** 2.5.5 G10: taslakta girilen peşin ödeme ve evrak (deftere işlenmedi); yoksa "". */
+  function draftPayText(doc) {
+    if (doc.status !== "draft") return "";
+    const sums = new Map();
+    const add = (key, amount) => sums.set(key, { count: (sums.get(key)?.count || 0) + 1, total: (sums.get(key)?.total || 0) + amount });
+    for (const item of doc.payment?.cash || []) if (amountNum(item.amount) > 0) add(`way|${item.method}`, amountNum(item.amount));
+    for (const item of doc.payment?.cheques || []) if (amountNum(item.amount) > 0) add(`${item.instrument === "note" ? "senet" : "çek"}|${item.dueDate || ""}`, amountNum(item.amount));
+    const parts = [...sums].map(([key, { count, total }]) => {
+      const [type, value] = key.split("|");
+      const amount = `${AMOUNT_TEXT.format(total)} TL`;
+      return type === "way" ? `${methodLabel(value, doc.kind)} ${amount}` : `${count} ${type} ${amount} (${value ? `vade ${HOF.formatDate(`${value}T12:00:00`)}` : "vadesi yazılmadı"})`;
+    });
+    if (doc.payment?.endorse?.length) parts.push(`ciro edilecek ${doc.payment.endorse.length} evrak`);
+    return parts.length ? `Taslakta girilen ödeme: ${parts.join(" · ")}. Kaydedilince işlenir.` : "";
+  }
   const payWays = kind => Object.keys(refundMethods(kind));
   const paidSum = form => [...form.pay.cash, ...form.pay.cheques].reduce((sum, item) => sum + amountNum(item.amount), 0) + (form.portfolio || []).filter(item => form.pay.endorse.includes(item.id)).reduce((sum, item) => sum + Number(item.amount || 0), 0);
   // 2.8: "Kalanın Tamamını Öde" / "… Tahsil Et" (önceki "Tamamı Peşin"): kalan = ödenecek − girilen bütün ödemeler; tıklanınca yol sorulur.
@@ -1453,7 +1487,7 @@
     // tanım penceresi; kaydedince satırda seçili gelir); tanımlama yetkisi yoksa "… tanımlı değil, yöneticinize başvurun". Önceden hücre GİZLİYDİ.
     if (!list.length && !current) return `<span class="hof-inv-bank" data-bank-cell="${index}" data-bank-kind="${kind}" data-bank-empty${hidden}>${HOF.bank?.defineHtml?.(kind) || ""}</span>`;
     const shown = account => `${account.label}${account.cardLast4 ? ` •••• ${account.cardLast4}` : ""}`;
-    if (list.length === 1 && !legacy && (!item.bankAccountId || item.bankAccountId === list[0].id)) return `<span class="hof-inv-bank hof-bank-pick-note" data-bank-cell="${index}" data-bank-kind="${kind}" data-bank-single${hidden}>${esc(shown(list[0]))} ${card ? "kredi kartına" : "hesabına"} yazılır.</span>`;
+    if (list.length === 1 && !legacy && (!item.bankAccountId || item.bankAccountId === list[0].id)) return `<span class="hof-inv-bank hof-bank-pick-note" data-bank-cell="${index}" data-bank-kind="${kind}" data-bank-single${cellBefore(item, kind) ? " hidden" : hidden}>${esc(shown(list[0]))} ${card ? "kredi kartına" : "hesabına"} yazılır.</span>`;
     const options = current && !list.some(account => account.id === current.id) ? [current, ...list] : list;
     const first = legacy ? "Atanmamış (Eski Hareket)" : card ? "Kart Seçin" : "Hesap Seçin";
     const label = card ? "Kredi Kartı" : "Banka Hesabı";
@@ -1540,8 +1574,20 @@
     const own = form.payOriginal?.refs?.[id] || 0;
     return HOF.bank.balanceLine(data, id, { change, original: own ? { minor: own, date: form.payOriginal.date } : null });
   }
-  /** Satırın bakiye satırı (satırın altında tam genişlik; satırın alanları hizalı kalır). */
-  const rowBalanceHtml = (item, index) => `<div class="hof-inv-balance" data-inv-balance="${index}">${cellKind(item) ? cellBalanceHtml(item, cellKind(item)) : ""}</div>`;
+  /** 2.5.5 G9: fatura tarihi satırın hesabının açılışından önceyse cümle (HOF.bank.beforeOpening); bakiye yetkisinden bağımsız. */
+  function cellBefore(item, kind) {
+    const data = view.bankChoices && view.bankChoices !== "loading" ? view.bankChoices : null;
+    const account = data && kind ? HOF.bank?.recordedAccount?.(data, cellAccount(item, kind)) : null;
+    if (!account || !HOF.bank.beforeOpening) return "";
+    const { list } = bankAccounts(kind);
+    const legacy = item.legacy && item.legacyMethod === item.method;
+    const listed = !(list.length === 1 && !legacy && account.id === list[0].id); // bankCell'in tek hesap koşulu
+    const state = { out: paySign() < 0, listed, linked: item.bound === item.method, own: !listed && Boolean(item.bankAccountId) };
+    return HOF.bank.beforeHtml(HOF.bank.beforeOpening(account, view.form?.issueDate || "", state), state);
+  }
+  /** Satırın bakiye satırı ya da açılıştan önce cümlesi (satırın altında tam genişlik; satırın alanları hizalı kalır). */
+  const rowNoteHtml = item => (cellKind(item) ? cellBefore(item, cellKind(item)) || cellBalanceHtml(item, cellKind(item)) : "");
+  const rowBalanceHtml = (item, index) => `<div class="hof-inv-balance" data-inv-balance="${index}">${rowNoteHtml(item)}</div>`;
   /** Tutar, yol ya da hesap değişince bakiye satırları yerinde güncellenir (satırlar yeniden çizilmez; 2.0.23 Bulgu 1). */
   function syncInvoiceBalances() {
     const form = view.form;
@@ -1551,7 +1597,8 @@
       .forEach(box => {
         const item = form.pay.cash[Number(box.dataset.invBalance)];
         const cell = box.closest(".hof-inv-pay-row")?.querySelector("[data-bank-cell]");
-        const html = item && cell && !cell.hidden ? cellBalanceHtml(item, cell.dataset.bankKind) : "";
+        const html = item && cell ? rowNoteHtml(item) : "";
+        if (cell?.hasAttribute("data-bank-single")) cell.hidden = !cellKind(item) || Boolean(cellBefore(item, cell.dataset.bankKind));
         if (box.innerHTML !== html) box.innerHTML = html;
       });
   }
@@ -1748,7 +1795,7 @@
             ${planOk ? `<label class="hof-rep-check"><input type="radio" name="hof-inv-rest" data-rest="installments" ${form.pay.rest === "installments" ? "checked" : ""}> Taksitlendir</label>` : ""}
             ${
               form.pay.rest === "installments" && planOk
-                ? `<div class="hof-inv-pay-row"><label><span>Taksit Sayısı</span><input data-payf="installments.count" inputmode="numeric" value="${esc(form.pay.installments.count)}"></label><label><span>İlk Vade</span><input type="date" data-payf="installments.firstDue" value="${esc(form.pay.installments.firstDue)}" min="${esc(form.issueDate)}"></label><label><span>Aralık (Ay)</span><input data-payf="installments.everyMonths" inputmode="numeric" value="${esc(form.pay.installments.everyMonths)}"></label></div><small>Taksit kartı açılır; tahsilatlar taksitten düşer.</small>`
+                ? `<div class="hof-inv-pay-row"><label><span>Taksit Sayısı</span><input data-payf="installments.count" inputmode="numeric" value="${esc(form.pay.installments.count)}"></label><label><span>İlk Vade</span><input type="date" data-payf="installments.firstDue" value="${esc(firstDueOf(form))}" min="${esc(form.issueDate)}"></label><label><span>Aralık (Ay)</span><input data-payf="installments.everyMonths" inputmode="numeric" value="${esc(form.pay.installments.everyMonths)}"></label></div><small>Taksit kartı açılır; tahsilatlar taksitten düşer.</small>`
                 : `<div class="hof-inv-pay-row"><label><span>Vade Tarihi</span><input type="date" data-payf="dueDate" value="${esc(dueOf(form))}" min="${esc(form.issueDate)}"></label></div><small>${sale ? "Carinin borcu olarak kalır; Vade Takip'te görünür." : "Tedarikçiye borç olarak kalır; Vade Takip'te görünür."}</small>`
             }
           </div>`
@@ -1841,7 +1888,7 @@
       },
     });
   }
-  const lineBody = line => ({ itemId: line.itemId, name: line.name.trim(), code: line.code, description: line.description, serialNo: line.serialNo || "", lotNo: line.lotNo || "", unit: line.unit, qty: line.qty, unitPrice: line.unitPrice || "0", discountRate: line.discountRate || "0", vatRate: line.vatRate, withholdingCode: line.withholdingCode, exemptionCode: line.exemptionCode, expenseCode: line.expenseCode, originLineId: line.originLineId, ...(line.newItem && !line.itemId ? { newItem: true, newSalePrice: line.newSalePrice || "0" } : {}) });
+  const lineBody = line => ({ itemId: line.itemId, name: line.name.trim(), code: line.code, description: line.description, serialNo: line.serialNo || "", lotNo: line.lotNo || "", unit: line.unit, qty: line.qty, unitPrice: line.unitPrice || "0", discountRate: line.discountRate || "0", vatRate: line.vatRate, withholdingCode: line.withholdingCode, exemptionCode: line.exemptionCode, expenseCode: line.expenseCode || (line.unclassified ? "" : "other"), originLineId: line.originLineId, ...(line.newItem && !line.itemId ? { newItem: true, newSalePrice: line.newSalePrice || "0" } : {}) });
   // 2.4.3 (keşif B2): çok kalemli faturanın kısmi iadesi — miktarı 0 ya da boş bırakılan iade satırı iade edilmez (gönderilmez); satır × ile de çıkarılır.
   const skippedReturnLine = (form, line) => isReturn(form.kind) && Boolean(line.originLineId) && !(amountNum(line.qty) > 0);
   const usedLines = form => form.lines.filter(line => (line.itemId || line.name.trim() || line.originLineId) && !skippedReturnLine(form, line));
@@ -1883,7 +1930,7 @@
     endorse: [...form.pay.endorse],
     rest: form.pay.rest,
     dueDate: dueOf(form),
-    installments: { count: form.pay.installments.count, firstDue: form.pay.installments.firstDue, everyMonths: form.pay.installments.everyMonths },
+    installments: { count: form.pay.installments.count, firstDue: firstDueOf(form), everyMonths: form.pay.installments.everyMonths },
   });
   function scheduleCalc(delay = 300) {
     clearTimeout(calcTimer);
@@ -1953,7 +2000,7 @@
       body()
         ?.querySelectorAll("[data-line-net]")
         .forEach((cell, index) => (cell.textContent = form.lines[index]?.net === null || form.lines[index]?.net === undefined ? "—" : curMoney(form.lines[index].net, calc.currency)));
-      if (!dueOf(form) && calc.dueDays) form.pay.dueDate = new Date(Date.parse(`${form.issueDate}T12:00:00`) + calc.dueDays * 86_400_000).toISOString().slice(0, 10);
+      if (!form.pay.dueFollows && (form.pay.dueAuto || !dueOf(form))) form.pay.dueAuto = calc.dueDays || 0;
       renderProfile();
       renderTotals();
       refreshPayAfterCalc();
@@ -2128,7 +2175,8 @@
       const [group, key] = target.dataset.payf.split(".");
       if (key) form.pay[group][key] = target.value;
       else form.pay[group] = target.value;
-      if (group === "dueDate") form.pay.dueFollows = false;
+      if (group === "dueDate") Object.assign(form.pay, { dueFollows: false, dueAuto: 0 });
+      if (key === "firstDue") form.pay.installments.firstAuto = false;
       return;
     }
     if (target.dataset.f && HEAD_FIELDS.has(target.dataset.f)) {
@@ -2157,6 +2205,13 @@
         const code = target.value.trim();
         if (code && !line.itemId && (!String(line.name || "").trim() || line.name === line.pickedName)) pickByCode(Number(target.dataset.l), code, { leave: true });
         return scheduleCalc(0);
+      }
+      // Ad kutusundan Tab / tıklamayla çıkılınca da (yalnız Enter ya da listeden değil) tam adı yazılan ürün bağlanır; yoksa satır stoksuz hizmet kalemi olarak kalıyor, stok düşmüyordu. (Stoğa Mal Alışı'nda bunun DİKKAT uyarısı var.)
+      if (target.dataset.f === "name" && form.scenario === "goods_sale" && !line.itemId && !line.newItem && !String(line.code || "").trim() && target.value.trim()) {
+        const pick = Promise.all([form.pickPending, pickByName(Number(target.dataset.l), target.value.trim())]).finally(() => {
+          if (form.pickPending === pick) form.pickPending = null;
+        });
+        form.pickPending = pick;
       }
       if (target.dataset.f === "vatRate") {
         if (target.value !== "0") line.exemptionCode = "";
@@ -2198,11 +2253,7 @@
     }
     if (target.dataset.rest) {
       form.pay.rest = target.dataset.rest;
-      if (form.pay.rest === "installments" && !form.pay.installments.firstDue) {
-        const [y, m, d] = form.issueDate.split("-").map(Number);
-        const next = new Date(Date.UTC(y, m, Math.min(d, 28)));
-        form.pay.installments.firstDue = next.toISOString().slice(0, 10);
-      }
+      if (form.pay.rest === "installments" && !firstDueOf(form)) form.pay.installments.firstAuto = true;
       return renderPay();
     }
     if (target.dataset.endorse) {
@@ -2281,6 +2332,29 @@
       else body()?.querySelector(`[data-l="${Number(target.dataset.l) + 1}"][data-f="name"]`)?.focus();
     }
     if (event.key === "Enter" && target.closest?.("li[data-original]")) attachOriginal(target.closest("li[data-original]").dataset.original);
+  }
+  // Adı aranırken yanıt alınamayan kalemler (bağlantı o an koptu): Kaydet bir kez daha arar, yine olmazsa durur — yoksa satır sessizce stoksuz hizmet kalemi olarak kaydedilir.
+  const nameMissed = new WeakSet();
+  /** Tam adı yazılmış TEK ürün satıra bağlanır; aynı adda birden çok ürün varsa ya da satır bu arada değiştiyse dokunulmaz. Odak kullanıcının gittiği yerde kalır. */
+  async function pickByName(index, name) {
+    const form = view.form;
+    const asked = form.lines[index];
+    const plain = value => String(value || "").trim().toLocaleLowerCase("tr-TR");
+    let items = [];
+    try {
+      items = (await HOF.api(`/api/workspace/invoices/items?q=${encodeURIComponent(name)}`)).items;
+      nameMissed.delete(asked);
+    } catch {
+      if (asked) nameMissed.add(asked);
+      return;
+    }
+    const same = items.filter(item => plain(item.name) === plain(name));
+    const line = view.form === form ? form.lines[index] : null;
+    const list = body()?.querySelector(`[data-hits="${index}"]`);
+    if (!line || !list || same.length !== 1 || line.itemId || line.newItem || plain(line.name) !== plain(name)) return;
+    list.dataset.items = JSON.stringify(items);
+    const active = document.activeElement;
+    pickItem(index, same[0].id, { focus: !active || active === document.body });
   }
   // leave (UI4): kod kutusundan Tab / tıklamayla çıkıldı — liste açılmaz; eşleşme yoksa satırda not; odak kullanıcının gittiği yerde kalır (aynı
   // kalemin ad kutusuna geçtiyse Enter'daki gibi Miktar'a). Enter ile aynı kod için süren arama tekrarlanmaz.
@@ -2520,9 +2594,12 @@
     if (error) error.textContent = "";
     // v2.0.23 (2. gözden geçirme): yük, bekleyen hesap ve "Tamamı Peşin" bitmeden kuruluyordu (sunucu yavaşken ekranda peşin
     // görünen fatura 0 peşinle kaydedildi). Önce ikisi biter, kayıt ekranda görünenle yapılır.
-    if (form.payPending || calcPending || calcRunning) {
+    const missed = () => form.lines.filter(line => nameMissed.has(line) && !line.itemId && !line.newItem && String(line.name || "").trim());
+    if (form.payPending || form.pickPending || missed().length || calcPending || calcRunning) {
       form.busy = true;
       try {
+        if (form.pickPending) await form.pickPending;
+        for (const line of missed()) await pickByName(form.lines.indexOf(line), String(line.name).trim());
         if (form.payPending) await form.payPending.catch(() => null);
         await flushCalc();
       } finally {
@@ -2530,6 +2607,7 @@
       }
       if (view.form !== form) return;
     }
+    if (missed().length) return fail(`“${String(missed()[0].name).trim()}” ürün listesinde aranamadı: sunucuya ulaşılamadı. Bağlantı gelince yeniden kaydedin.`);
     if (isReturn(form.kind) && !form.original) return fail("İade edilecek faturayı üstteki arama kutusundan seçin.", () => focusNode(body()?.querySelector("[data-return-q]")));
     if (mode !== "draft" && returnRefBlock(form)) return fail(returnRefBlock(form), () => focusNode(body()?.querySelector("[data-return-ref-input]")));
     if (!form.account) return fail(`${form.side === "purchase" ? "Tedarikçiyi" : "Müşteriyi"} (cariyi) seçin.`, focusAccount);
@@ -2541,13 +2619,17 @@
     if (badCash >= 0) return fail(`${badCash + 1}. ödeme satırındaki (${methodLabel(form.pay.cash[badCash].method, form.kind)}) tutar geçerli değil ("${String(form.pay.cash[badCash].amount).trim()}"). Tutarı düzeltin ya da satırı × ile silin.`, () => focusNode(body()?.querySelector(`[data-pay="cash"][data-i="${badCash}"][data-f="amount"]`)));
     const badCheque = form.pay.cheques.findIndex(item => !amountOk(item.amount));
     if (badCheque >= 0) return fail(`${badCheque + 1}. evrakın (${form.pay.cheques[badCheque].instrument === "note" ? "senet" : "çek"}) tutarı ${String(form.pay.cheques[badCheque].amount ?? "").trim() ? `geçerli değil ("${String(form.pay.cheques[badCheque].amount).trim()}")` : "yazılmadı"}. Tutarı yazın ya da satırı × ile silin.`, () => focusNode(body()?.querySelector(`[data-pay="cheques"][data-i="${badCheque}"][data-f="amount"]`)));
+    // 2.5.5 G10: vadesiz evrak onay sorusundan önce söylenir (sunucu da reddeder); taslakta aranmaz.
+    const undated = mode === "draft" ? -1 : form.pay.cheques.findIndex(item => !item.dueDate);
+    if (undated >= 0) return fail(`${undated + 1}. evrakın (${form.pay.cheques[undated].instrument === "note" ? "senet" : "çek"}) vadesi yazılmadı. Vade Tarihi'ni girin ya da satırı × ile silin.`, () => focusNode(body()?.querySelector(`[data-pay="cheques"][data-i="${undated}"][data-f="dueDate"]`)));
     const payload = { ...docBody(form), payment: payBody(form) };
+    const version = form.updatedAt === undefined ? {} : { updatedAt: form.updatedAt };
     form.busy = true;
     body()?.querySelectorAll(".hof-actions .hof-button").forEach(button => (button.disabled = true));
     try {
       let saved;
       if (mode === "draft") {
-        saved = form.id ? await HOF.api(`/api/workspace/invoices/${encodeURIComponent(form.id)}`, { method: "PUT", body: payload }) : await HOF.api("/api/workspace/invoices", { method: "POST", body: { ...payload, status: "draft" }, requestId: form.requestId });
+        saved = form.id ? await HOF.api(`/api/workspace/invoices/${encodeURIComponent(form.id)}`, { method: "PUT", body: { ...payload, ...version } }) : await HOF.api("/api/workspace/invoices", { method: "POST", body: { ...payload, status: "draft" }, requestId: form.requestId });
         // Aynı formun yinelenen isteği (yanıt kaybolmuştu): taslak o arada kaydedilip deftere işlendiyse bu söylenir.
         HOF.toast(saved?.replayed && saved.status !== "draft" ? `Bu form daha önce kaydedilmiş ve deftere işlenmiş (${saved.number || "kayıtlı belge"}).` : saved?.replayed ? "Taslak zaten kaydedilmişti; ikinci taslak açılmadı." : "Taslak kaydedildi; deftere işlenmedi.", { type: saved?.replayed ? "info" : "success" });
       } else {
@@ -2579,7 +2661,7 @@
             confirmLabel: "Değişiklikleri Kaydet",
           });
           if (!sure) return;
-          saved = await withStockForce(force => HOF.api(`/api/workspace/invoices/${encodeURIComponent(form.modifyId)}/edit`, { method: "POST", body: { ...payload, ...force } }));
+          saved = await withStockForce(force => HOF.api(`/api/workspace/invoices/${encodeURIComponent(form.modifyId)}/edit`, { method: "POST", body: { ...payload, ...version, ...force } }));
           HOF.toast(`${kindLabel(saved.kind)} ${saved.displayNo || saved.number || ""} düzenlendi.`, { type: "success" });
           view.form = null;
           HOF.emit("invoices-changed", saved);
@@ -2592,7 +2674,7 @@
         });
         if (!ok) return;
         // v2.0.22 (madde 5): formun istek kimliğiyle — yanıt gecikip yeniden Kaydet'e basılırsa sunucu ikinci fatura açmaz.
-        saved = await withStockForce(force => (form.id ? HOF.api(`/api/workspace/invoices/${encodeURIComponent(form.id)}/issue`, { method: "POST", body: { ...payload, ...force, ...(eSend ? { eSend } : {}) } }) : HOF.api("/api/workspace/invoices", { method: "POST", body: { ...payload, ...force, ...(eSend ? { eSend } : {}) }, requestId: form.requestId })));
+        saved = await withStockForce(force => (form.id ? HOF.api(`/api/workspace/invoices/${encodeURIComponent(form.id)}/issue`, { method: "POST", body: { ...payload, ...version, ...force, ...(eSend ? { eSend } : {}) } }) : HOF.api("/api/workspace/invoices", { method: "POST", body: { ...payload, ...force, ...(eSend ? { eSend } : {}) }, requestId: form.requestId })));
         // 2.4.4 (uzman UX20): kayıt + e-Belge gönderim sonucu TEK bildirimde (önceden aynı anda başarı ve hata bildirimi çıkıyordu); numara yalnız
         // belge numara aldıysa yazılır (numarasız bekleyende durum adı "Gönderilecek" numara gibi yazılıyordu: "Satış Faturası Gönderilecek kaydedildi.").
         const sent = saved.autoSend;
@@ -2692,8 +2774,10 @@
   // kapattığı (Bağlı: bu faturaya yazılmış; Otomatik: carinin en eski açık faturasına dağıtılmış; Mahsup: mahsup fişi).
   // v2.0.17 (müşteri: "Düzenle pasif, izin vermiyor"): pasif düğmenin nedeni düğmenin altında yazılı — yalnız title değil.
   function blocksHtml(doc) {
-    if (doc.status !== "issued" || !doc.canManage) return "";
-    const items = [
+    const cancelled = doc.status === "cancelled";
+    if (!doc.canManage || (doc.status !== "issued" && !cancelled)) return "";
+    // İptal edilmiş belgede yalnız Sil'in nedeni (öbür düğmeler hiç çizilmez).
+    const items = cancelled ? [!doc.canDelete && doc.deleteBlock ? ["Sil", doc.deleteBlock] : null].filter(Boolean) : [
       !doc.canModify && doc.modifyBlock ? ["Düzenle", doc.modifyBlock] : null,
       !doc.canCancel && doc.cancelBlock ? ["İptal Et", doc.cancelBlock] : null,
       !doc.canDelete && doc.deleteBlock ? ["Sil", doc.deleteBlock] : null,
@@ -2730,6 +2814,8 @@
   // Kâğıt makbuz olarak bırakılmış e-SMM (MM4 alt kararı; sunucu paperReceiptBlockOf): e-SMM olarak hiç gönderilmez, e-Belge XML'i yoktur — kâğıt
   // faturadaki gibi "XML İndir" görünmez (bırakılan e-Arşiv fatura sonradan gönderilebildiği için onda kalır).
   const isPaperReceipt = doc => doc.kind === "smm" && doc.eStatus === "withdrawn";
+  /** Taslağın tamamı peşin, evrak ve ciroyla ödeniyor mu (kaydedilince vade belge günüdür — sunucu paymentInput). Ödemeler TL'dir. */
+  const draftPaid = doc => [...(doc.payment?.cash || []), ...(doc.payment?.cheques || [])].reduce((sum, item) => sum + (amountNum(item.amount) || 0), Number(doc.payment?.endorseTotal) || 0) > (Number(doc.tryPayable) || 0) - 0.005;
   const totalLabel = doc => (doc.kind === "smm" ? "Makbuz Tutarı (Net)" : Math.abs((doc.payableTotal || 0) - (doc.grossTotal || 0)) > 0.004 ? "Kesinti Sonrası Toplam" : "Genel Toplam");
   function headAmountLabel(doc) {
     if (doc.status === "cancelled") return "Belge Tutarı (İptal Edildi)";
@@ -2760,7 +2846,7 @@
     // v2.0.16 (müşteri): Stok Kodu ayrı kolon (kalemlerden birinde kod varsa).
     const hasCodes = doc.lines.some(line => line.code);
     const lineRows = doc.lines
-      .map((line, index) => `<tr><td>${index + 1}</td>${hasCodes ? `<td class="hof-inv-doc-code">${esc(line.code || "")}</td>` : ""}<td><b>${esc(line.name)}</b>${line.description ? `<small>${esc(line.description)}</small>` : ""}${line.serialNo || line.lotNo ? `<small>${esc([line.serialNo ? `Seri No: ${line.serialNo}` : "", line.lotNo ? `Lot No: ${line.lotNo}` : ""].filter(Boolean).join(" · "))}</small>` : ""}${line.expenseLabel ? `<small>${esc(line.expenseLabel)}</small>` : ""}${line.withholdingCode ? `<small>Tevkifat ${esc(line.withholdingCode)} (${line.withholdingNum}/${line.withholdingDen})</small>` : ""}</td><td class="num">${esc(String(line.qty).replace(".", ","))} ${esc(line.unit)}${line.returned ? `<small>${esc(String(line.returned).replace(".", ","))} iade</small>` : ""}</td><td class="num">${esc(curMoney(line.unitPrice, cur))}</td><td class="num">${line.discountRate ? `%${esc(String(line.discountRate).replace(".", ","))}` : ""}</td><td class="num">%${esc(String(line.vatRate))}</td><td class="num"><b>${esc(curMoney(line.net, cur))}</b></td></tr>`)
+      .map((line, index) => `<tr><td>${index + 1}</td>${hasCodes ? `<td class="hof-inv-doc-code">${esc(line.code || "")}</td>` : ""}<td><b>${esc(line.name)}</b>${line.description ? `<small>${esc(line.description)}</small>` : ""}${line.serialNo || line.lotNo ? `<small>${esc([line.serialNo ? `Seri No: ${line.serialNo}` : "", line.lotNo ? `Lot No: ${line.lotNo}` : ""].filter(Boolean).join(" · "))}</small>` : ""}${line.expenseLabel ? `<small>${esc(line.expenseLabel)}</small>` : ""}${line.withholdingCode ? `<small>Tevkifat ${esc(line.withholdingCode)} (${line.withholdingNum}/${line.withholdingDen})</small>` : ""}</td><td class="num">${esc(String(line.qty).replace(".", ","))} ${esc(line.unit)}${line.returned ? `<small>${esc(String(line.returned).replace(".", ","))} iade</small>` : ""}</td><td class="num">${esc(curPrice(line.unitPrice, cur))}</td><td class="num">${line.discountRate ? `%${esc(String(line.discountRate).replace(".", ","))}` : ""}</td><td class="num">%${esc(String(line.vatRate))}</td><td class="num"><b>${esc(curMoney(line.net, cur))}</b></td></tr>`)
       .join("");
     const totals = doc.kind === "smm" ? receiptRows({ baseNet: doc.baseNetTotal ?? doc.baseTotal, discountNet: doc.discountNetTotal ?? doc.discountTotal, net: doc.netTotal, stoppage: doc.stoppageTotal, stoppageRate: doc.stoppageRate, byRate: doc.byRate, vat: doc.vatTotal, withheld: doc.withheldTotal, payable: doc.payableTotal }) : [
       ...totalRows({ includeVat: doc.pricesIncludeVat, base: doc.baseTotal, baseNet: doc.baseNetTotal, discountNet: doc.discountNetTotal, discount: doc.discountTotal, net: doc.netTotal }),
@@ -2779,6 +2865,7 @@
     ]
       .filter(Boolean)
       .join("");
+    const liveReturns = (doc.returns || []).filter(item => item.status !== "cancelled").length;
     const returns = (doc.returns || []).map(item => `<li><a href="#" data-open-invoice="${esc(item.id)}">${esc(item.number || "İade")}</a> · ${esc(HOF.formatDate(item.issueDate))} · ${esc(money(item.tryPayable))}${item.status === "cancelled" ? " · iptal edildi" : ""}</li>`).join("");
     const phone = HOF.workspace?.extractPhones?.(party.phone || doc.accountPhone || "")[0] || "";
     const email = String(party.email || "").trim();
@@ -2802,7 +2889,7 @@
               : doc.originalId
                 ? `<button type="button" class="hof-inv-big-pill" data-open-invoice="${esc(doc.originalId)}"><b>Asıl Fatura</b><small>${esc(doc.originalNumber || "")}</small></button>`
                 : ""
-            : `<button type="button" class="hof-inv-big-pill" data-act="return" ${doc.canReturn ? "" : "disabled"} title="${doc.canReturn ? "Bu faturadan iade oluştur" : doc.kind === "smm" && doc.returnBlock ? esc(doc.returnBlock) : doc.status === "issued" ? "İade edilebilecek kalem kalmadı" : "Yalnız kaydedilmiş faturadan iade oluşturulur"}"><b>İade</b><small>${doc.returns?.length ? `${doc.returns.length} iade` : doc.canReturn ? "Bu Faturadan İade Oluştur" : "İade Yok"}</small></button>`
+            : `<button type="button" class="hof-inv-big-pill" data-act="return" ${doc.canReturn ? "" : "disabled"} title="${doc.canReturn ? "Bu faturadan iade oluştur" : doc.kind === "smm" && doc.returnBlock ? esc(doc.returnBlock) : doc.status === "issued" ? "İade edilebilecek kalem kalmadı" : "Yalnız kaydedilmiş faturadan iade oluşturulur"}"><b>İade</b><small>${liveReturns ? `${liveReturns} iade` : doc.canReturn ? "Bu Faturadan İade Oluştur" : "İade Yok"}</small></button>`
         }
       </div>
       <div class="hof-chq-actions" role="toolbar" aria-label="Belge işlemleri">
@@ -2818,7 +2905,7 @@
       ${edoc() && doc.eMessage ? `<p class="hof-inv-banner is-e">e-Belge: ${esc(doc.eMessage)}${doc.eAt ? ` <small>${esc(HOF.formatDateTime(doc.eAt))}</small>` : ""}</p>` : ""}
       <dl class="hof-chq-facts">
         ${fact("Tarih ve Saat", `${esc(HOF.formatDate(doc.issueDate))} ${esc(doc.issueTime || "")}`)}
-        ${fact("Vade", doc.status === "issued" && doc.dueDate && !ret ? esc(HOF.formatDate(doc.dueDate)) : "")}
+        ${fact("Vade", doc.status === "issued" && doc.dueDate && !ret ? esc(HOF.formatDate(doc.dueDate)) : doc.status === "draft" && !ret && doc.payment?.dueDate && doc.payment.rest !== "installments" ? esc(HOF.formatDate(draftPaid(doc) ? doc.issueDate : `${doc.payment.dueDate}T12:00:00`)) : "")}
         ${fact("Cari", `<a href="#" data-open-account="${esc(doc.accountId)}">${esc(doc.accountName)}</a>`)}
         ${fact(String(party.taxNo || "").length === 11 ? "TC Kimlik No" : "Vergi No", esc(party.taxNo || ""))}
         ${fact("Vergi Dairesi", esc(party.taxOffice || ""))}
@@ -2837,7 +2924,7 @@
       </dl>
       <div class="hof-rep-table"><table class="hof-table hof-inv-doc-lines"><thead><tr><th>#</th>${hasCodes ? "<th>Stok Kodu</th>" : ""}<th>${doc.kind === "smm" ? "Hizmet" : "Ürün / Hizmet"}</th><th class="num">Miktar</th><th class="num">Birim Fiyat</th><th class="num">İsk.</th><th class="num">KDV</th><th class="num">${doc.kind === "smm" ? "Brüt Ücret" : "Tutar"}</th></tr></thead><tbody>${lineRows}</tbody></table></div>
       <div class="hof-inv-bottom">
-        <section class="hof-inv-pay"><h4>Ödeme</h4>${payments ? `<ul class="hof-inv-paylist">${payments}</ul>` : '<p class="hof-muted">Peşin ödeme yok.</p>'}${closersHtml(doc)}${doc.status === "issued" ? `<p class="hof-inv-rest">${restText(doc)}</p>` : ""}${returns ? `<h4>İadeler</h4><ul class="hof-inv-paylist">${returns}</ul>` : ""}</section>
+        <section class="hof-inv-pay"><h4>Ödeme</h4>${payments ? `<ul class="hof-inv-paylist">${payments}</ul>` : `<p class="hof-muted">${esc(draftPayText(doc) || "Peşin ödeme yok.")}</p>`}${closersHtml(doc)}${doc.status === "issued" ? `<p class="hof-inv-rest">${restText(doc)}</p>` : ""}${returns ? `<h4>İadeler</h4><ul class="hof-inv-paylist">${returns}</ul>` : ""}</section>
         <section class="hof-inv-sum"><h4>Toplamlar</h4><dl class="hof-inv-totals">${totals.map(([label, value], index) => `<div class="${index === totals.length - 1 ? "is-total" : ""}"><dt>${esc(label)}</dt><dd>${esc(curMoney(value, cur))}</dd></div>`).join("")}${cur !== "TRY" ? `<div><dt>TL Karşılığı</dt><dd>${esc(money(doc.tryPayable))}</dd></div>` : ""}</dl><p class="hof-inv-words">${esc(doc.amountInWords || "")}</p></section>
       </div>
       ${doc.note ? `<div class="hof-plan-note"><h4>Not</h4><p>${esc(doc.note)}</p></div>` : ""}`,
@@ -2851,8 +2938,20 @@
     if (act === "copy") return startForm({ copyOf: doc });
     if (act === "return") return doc.canReturn ? startReturn(doc.id) : null;
     if (act === "delete") return doc.canDelete ? deleteForm(doc) : HOF.toast(doc.deleteBlock || "Bu belge silinemez.", { type: "error" });
-    if (act === "cancel") return cancelForm(doc);
-    if (act === "local-cancel") return localCancelForm(doc);
+    // 2.5.5: pencere ters kaydın gününü yazar; kart açık kalıp gün döndüyse eldeki gün eskidir → pencere belgenin şimdiki hâliyle açılır.
+    if (act === "cancel" || act === "local-cancel") {
+      target.disabled = true; // belge okunurken ikinci tık ikinci pencereyi açmasın
+      try {
+        const fresh = await HOF.api(`/api/workspace/invoices/${encodeURIComponent(doc.id)}`);
+        if (view.doc?.id !== doc.id) return; // bu arada başka karta geçilmiş
+        if (act === "cancel" ? fresh.status !== "issued" : !fresh.canLocalCancel) return showDoc(fresh); // o arada başkası iptal etmiş
+        return act === "cancel" ? cancelForm(fresh) : localCancelForm(fresh);
+      } catch (error) {
+        return HOF.toastError(error); // belge bu arada silinmiş ya da bağlantı kopmuş
+      } finally {
+        target.disabled = false;
+      }
+    }
     if (act === "pay") return payForm(doc);
     if (act === "offset") return offsetForm(doc);
     if (act === "offset-remove") {
@@ -2882,6 +2981,13 @@
   const canPayDoc = doc => doc.status === "issued" && doc.open > 0.004 && !isReturn(doc.kind) && HOF.can(sideOf(doc.kind) === "sale" ? "accounts.collect" : "accounts.manage");
   // S230 = A: Mevcut Borç kartının aldığı kısım formda önerilmez; kartın taksitlerinden tahsil edilir (sınır ve kapama değişmez).
   const planNote = doc => (doc.inPlan > 0.004 ? ` Taksit kartındaki ${money(doc.inPlan)} kartın taksitlerinden tahsil edilir.` : "");
+  // 2.5.5 G1 (S-255-17 = A): kutu faturanın açığıyla dolar; müşterinin borcu daha azsa (Alacak Yaz, açık alış) tek cümle söyler. Tutarlar sunucudan (payHint).
+  const payHintNote = doc => {
+    const hint = doc.payHint;
+    if (!hint) return "";
+    const debt = hint.balance > 0.004 ? `Müşterinin borcu ${money(hint.balance)}` : "Müşterinin borcu yok";
+    return hint.offset > 0.004 ? ` ${debt}, ${money(hint.offset)}'yi Mahsup Et ile bu faturadan düşebilirsiniz.` : ` ${debt}.`;
+  };
   // Faturaya tahsilat / ödeme: taksitli faturada taksit kartından (taksitten düşer), değilse cariye Kasa hareketi. Cari
   // ödemeleri faturalara en eski açık faturadan başlayarak sayılır (bu faturadan önce açık fatura varsa önce o kapanır).
   function payForm(doc) {
@@ -2898,7 +3004,7 @@
     HOF.formModal({
       title: sale ? "Tahsilat Ekle" : "Ödeme Yap",
       eyebrow: docTitle(doc),
-      intro: `Açık tutar ${money(doc.open)}.${planNote(doc)} Kayıt cariye ve Kasa'ya yazılır; bu faturaya bağlı kapatılır (fazlası carinin vadesi en önce gelen açık borcuna gider).`,
+      intro: `Açık tutar ${money(doc.open)}.${planNote(doc)} Kayıt cariye ve Kasa'ya yazılır; bu faturaya bağlı kapatılır (fazlası carinin vadesi en önce gelen açık borcuna gider).${payHintNote(doc)}`,
       fields: [
         { name: "amount", label: "Tutar (₺)", required: true, inputmode: "decimal", value: amountText(doc.open), autofocus: true },
         { name: "date", label: "Tarih", type: "date", required: true, value: todayIso(), max: "today" },
@@ -2910,9 +3016,9 @@
       // K2 (plan §3.7 #3, #5, §8.9): alış faturasına ödemede "Kredi Kartı" kurumsal kartla ödemedir → Kurumsal Kart seçicisi.
       onOpen: dialog => {
         // 2.7: seçicide bakiye (tahsilat hesaba girer; ödeme hesaptan / kredi kartından çıkar).
-        const picker = HOF.bank?.attachPicker ? HOF.bank.attachPicker(dialog.querySelector("form"), { methodName: "method", card: sale ? null : {}, direction: sale ? "in" : "out" }) : null;
+        const picker = HOF.bank?.attachPicker ? HOF.bank.attachPicker(dialog.querySelector("form"), { methodName: "method", card: sale ? null : {}, pos: sale ? {} : null, direction: sale ? "in" : "out" }) : null;
         // m4 (10.10.2026): açıklama seçilen YOLA göre (cari formundaki metin; önceden yol ne olursa olsun "Kasa'ya yazılır").
-        const help = () => HOF.accounts?.syncEntryHelp?.(dialog, sale ? "in" : "out", text => `Açık tutar ${money(doc.open)}.${planNote(doc)} ${text} Bu faturaya bağlı kapatılır (fazlası carinin vadesi en önce gelen açık borcuna gider).`);
+        const help = () => HOF.accounts?.syncEntryHelp?.(dialog, sale ? "in" : "out", text => `Açık tutar ${money(doc.open)}.${planNote(doc)} ${text} Bu faturaya bağlı kapatılır (fazlası carinin vadesi en önce gelen açık borcuna gider).${payHintNote(doc)}`);
         dialog.querySelector("form")?.addEventListener("change", help);
         help();
         Promise.resolve(picker).then(help).catch(() => null);
@@ -2920,11 +3026,12 @@
       onSubmit: async data => {
         if (data.method === "cheque") {
           // Evrak formu bu formun yerine açılır (Kasa değişmez); kaydedilince fatura kartı kendiliğinden yenilenir (cheques değişikliği).
-          setTimeout(() => HOF.cheques.newFor({ direction: sale ? "in" : "out", account: { id: doc.accountId, name: doc.accountName }, amount: String(data.amount || "").trim(), invoiceId: doc.id, invoiceLabel: `${docTitle(doc)} · açık ${money(doc.open)}` }), 150);
+          setTimeout(() => HOF.cheques.newFor({ direction: sale ? "in" : "out", account: { id: doc.accountId, name: doc.accountName }, amount: String(data.amount || "").trim(), invoiceId: doc.id, invoiceLabel: `${docTitle(doc)} · açık ${money(doc.open)}`, date: data.date, note: data.note }), 150);
           return;
         }
-        const account = data.method === "bank" ? data.bankAccountId : data.method === "card" && !sale ? data.cardAccountId : "";
-        const body = { kind: sale ? "in" : "out", amount: data.amount, date: data.date, method: data.method, invoiceId: doc.id, note: data.note, ...(account ? { bankAccountId: account } : {}) };
+        // 2.5.5 G1: gövde cari formundakiyle aynı yardımcıdan — POS, taksit, provizyon ve son 4 hane de gider.
+        const body = { ...data, kind: sale ? "in" : "out", invoiceId: doc.id };
+        HOF.bank?.accountBody?.(body, data.method);
         const send = flags => HOF.api(`/api/workspace/accounts/${encodeURIComponent(doc.accountId)}/entries`, { method: "POST", body: { ...body, ...flags }, requestId });
         await (HOF.bank?.withConfirms ? HOF.bank.withConfirms(send) : send({}));
         HOF.toast(sale ? "Tahsilat kaydedildi." : "Ödeme kaydedildi.", { type: "success" });
@@ -3016,7 +3123,7 @@
     HOF.formModal({
       title: `${docTitle(doc)} İptal Edilsin mi?`,
       eyebrow: "İPTAL",
-      intro: `Belgenin bütün etkileri birlikte geri alınır: stok, cari borç/alacak, peşin tahsilat/ödeme (Kasa), çek/senet ve taksit kartı. Numara korunur; belge "İptal Edildi" olarak kalır.${doc.cancelNotice ? ` ${doc.cancelNotice}` : ""}${earchive ? " e-Arşiv fatura önce entegratörde (EDM) iptal edilir." : ""}${esmm ? " e-SMM önce entegratörde (EDM) iptal edilir." : ""}`,
+      intro: `Belgenin bütün etkileri birlikte geri alınır: stok, cari borç/alacak, peşin tahsilat/ödeme (Kasa), çek/senet ve taksit kartı. Numara korunur; belge "İptal Edildi" olarak kalır.${doc.cancelNotice ? ` ${doc.cancelNotice}` : ""}${earchive ? " e-Arşiv fatura önce entegratörde (EDM) iptal edilir." : ""}${esmm ? " e-SMM önce entegratörde (EDM) iptal edilir." : ""}${doc.cancelEntryNotice ? ` ${doc.cancelEntryNotice}` : ""}`,
       fields: [
         { name: "reason", label: "İptal Nedeni", maxlength: 300, placeholder: "ör. Müşteri vazgeçti, yanlış tutar", autofocus: true },
         ...(doc.posCash ? [posOutcomeField()] : []),
@@ -3043,7 +3150,7 @@
     HOF.formModal({
       title: `${docTitle(doc)} Yalnız Programda İptal Edilsin mi?`,
       eyebrow: "İPTAL",
-      intro: `Belge entegratöre sorulmadan yalnız programda iptal edilir; stok, cari, Kasa, çek/senet ve taksit etkileri geri alınır. Bunu yalnız entegratöre ulaşılamıyorsa (bağlantı yok, test hesabı kapandı) kullanın. Belge entegratörde duruyorsa orada ayrıca iptal edilmelidir.${doc.eMessage ? ` Son durum: ${doc.eMessage}` : ""}`,
+      intro: `Belge entegratöre sorulmadan yalnız programda iptal edilir; stok, cari, Kasa, çek/senet ve taksit etkileri geri alınır. Bunu yalnız entegratöre ulaşılamıyorsa (bağlantı yok, test hesabı kapandı) kullanın. Belge entegratörde duruyorsa orada ayrıca iptal edilmelidir.${doc.eMessage ? ` Son durum: ${doc.eMessage}${/[.!?]$/.test(doc.eMessage) ? "" : "."}` : ""}${doc.cancelEntryNotice ? ` ${doc.cancelEntryNotice}` : ""}`,
       fields: [
         { name: "reason", label: "İptal Nedeni", maxlength: 300, placeholder: "ör. EDM test hesabı kapandı", autofocus: true },
         ...(doc.posCash ? [posOutcomeField()] : []),
@@ -3714,15 +3821,15 @@
     const at = last.at ? ` · ${HOF.formatDate(String(last.at).slice(0, 10))} ${String(last.at).slice(11, 16)}` : "";
     return last.ok ? { cls: "is-ok", text: `Bağlantı kuruldu${at}` } : { cls: "is-cancelled", text: `Bağlantı kurulamadı${at}: ${last.message || ""}` };
   }
-  // Görünüm önizlemesi: şablon tarayıcının XSLT işlemcisiyle (XSLTProcessor) işlenir — entegratörün göreceği şablonun aynısı. Çıktı
+  // Görünüm önizlemesi: entegratöre giden şablonun aynısı; 2.5.5'ten beri hof-xslt.js çizer (tarayıcılar kendi XSLT işlemcisini kaldırdı). Çıktı
   // betiksiz (sandbox) çerçevede gösterilir.
   function showViewPreview({ xml, xslt }) {
-    const parser = new DOMParser();
-    const processor = new XSLTProcessor();
-    processor.importStylesheet(parser.parseFromString(xslt, "application/xml"));
-    const result = processor.transformToDocument(parser.parseFromString(xml, "application/xml"));
-    const html = result?.documentElement ? `<!doctype html>${result.documentElement.outerHTML}` : "";
-    if (!html) return HOF.toast("Önizleme hazırlanamadı.", { type: "error" });
+    let html;
+    try {
+      html = HOF.xslt.render(xml, xslt);
+    } catch {
+      return HOF.toast("Önizleme hazırlanamadı.", { type: "error" });
+    }
     const preview = HOF.modal({ title: "e-Belge Görünümü Önizlemesi", eyebrow: "FATURA", size: "wide", body: '<p class="hof-muted">Örnek belge: firma bilgileriniz ve örnek bir müşteriyle. Kayıt yazılmaz, numara harcanmaz.</p><div data-integ-preview></div>' });
     const frame = document.createElement("iframe");
     frame.setAttribute("sandbox", "");
@@ -4050,7 +4157,7 @@
         <div><dt>Tarih ve Saat</dt><dd>${esc(HOF.formatDate(p.issueDate))} ${esc(p.issueTime || "")}</dd></div>
         ${p.notes?.length ? `<div class="is-wide"><dt>Not</dt><dd>${esc(p.notes.join(" · "))}</dd></div>` : ""}
       </dl>
-      <div class="hof-rep-table"><table class="hof-table"><thead><tr><th>Kalem</th><th class="num">Miktar</th><th class="num">Birim Fiyat</th><th class="num">KDV</th><th class="num">Tutar</th><th>Stok Kartı</th></tr></thead><tbody>${lines.map(line => `<tr><td><b>${esc(line.name)}</b>${line.code ? `<small>${esc(line.code)}</small>` : ""}</td><td class="num">${esc(String(line.qty).replace(".", ","))} ${esc(line.unit)}</td><td class="num">${esc(curMoney(line.unitPrice, p.currency))}</td><td class="num">%${esc(String(line.vatRate))}</td><td class="num">${esc(curMoney(line.net, p.currency))}</td><td>${line.itemId ? esc(line.itemName) : '<small class="hof-muted">Eşleşmedi: gider / hizmet kalemi olur</small>'}</td></tr>`).join("")}</tbody></table></div>`
+      <div class="hof-rep-table"><table class="hof-table"><thead><tr><th>Kalem</th><th class="num">Miktar</th><th class="num">Birim Fiyat</th><th class="num">KDV</th><th class="num">Tutar</th><th>Stok Kartı</th></tr></thead><tbody>${lines.map(line => `<tr><td><b>${esc(line.name)}</b>${line.code ? `<small>${esc(line.code)}</small>` : ""}</td><td class="num">${esc(String(line.qty).replace(".", ","))} ${esc(line.unit)}</td><td class="num">${esc(curPrice(line.unitPrice, p.currency))}</td><td class="num">%${esc(String(line.vatRate))}</td><td class="num">${esc(curMoney(line.net, p.currency))}</td><td>${line.itemId ? esc(line.itemName) : '<small class="hof-muted">Eşleşmedi: gider / hizmet kalemi olur</small>'}</td></tr>`).join("")}</tbody></table></div>`
           : ""
       }`,
     );

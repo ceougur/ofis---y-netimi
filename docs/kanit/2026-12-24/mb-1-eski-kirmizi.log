@@ -1,0 +1,630 @@
+F.EFFEFFFF.F..EEEEEFEFEEEEEEEEEEFF.EE...........
+======================================================================
+ERROR: test_degersiz_payi_koseleri (__main__.BakimB23.test_degersiz_payi_koseleri)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 2523, in test_degersiz_payi_koseleri
+    r = self.kos([self.F("F", "2026-03-01", 1000, 200), o("taksit_karti", "2026-03-01", id="TK", cari="C1", kaynak="fatura", fatura="F", toplam=1200, taksitler=K),
+                  o("taksit_karti", "2026-03-02", id="TY", cari="C3", kaynak="yeni_borc", toplam=1200, taksitler=K),
+                  o("supheliye_al", "2026-05-01", id="S1", cari="C1", tutar=1200), o("supheliye_al", "2026-05-01", id="S3", cari="C3", tutar=1200),
+                  o("degersiz_yaz", "2026-06-01", cari="C1", kayit="S1", tutar=1201, kdv_payi=True), o("degersiz_yaz", "2026-06-01", cari="C1", kayit="S1", tutar=600),
+                  o("degersiz_yaz", "2026-06-02", cari="C1", kayit="S1", tutar=600, kdv_payi=True), o("degersiz_yaz", "2026-06-02", cari="C3", kayit="S3", kdv_payi=True)] + son)
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 2410, in kos
+    r = M.kos(senaryo(ols, **ek))
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 5265, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3342, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3360, in uygula
+    return self.rapor(o)
+           ~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4151, in rapor
+    self._rapor(o)
+    ~~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4211, in _rapor
+    raise KeyError(r)
+KeyError: 'kdv_ozeti'
+
+======================================================================
+ERROR: test_iptal_oncesi_raporlar_degismez (__main__.BakimB23.test_iptal_oncesi_raporlar_degismez)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 2494, in test_iptal_oncesi_raporlar_degismez
+    once, sonra = self.kos(ols + rap)["raporlar"], self.kos(ols + iptal + rap)["raporlar"]
+                  ~~~~~~~~^^^^^^^^^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 2410, in kos
+    r = M.kos(senaryo(ols, **ek))
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 5265, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3342, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3360, in uygula
+    return self.rapor(o)
+           ~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4151, in rapor
+    self._rapor(o)
+    ~~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4211, in _rapor
+    raise KeyError(r)
+KeyError: 'kdv_ozeti'
+
+======================================================================
+ERROR: test_s215_b23_iptal_ters_kayit_a0 (__main__.ElleSenaryolar.test_s215_b23_iptal_ters_kayit_a0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 1875, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 5265, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3342, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3360, in uygula
+    return self.rapor(o)
+           ~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4151, in rapor
+    self._rapor(o)
+    ~~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4211, in _rapor
+    raise KeyError(r)
+KeyError: 'kdv_ozeti'
+
+======================================================================
+ERROR: test_s216_b23_iptal_ayni_ay_tevkifat_oranli (__main__.ElleSenaryolar.test_s216_b23_iptal_ayni_ay_tevkifat_oranli)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 1875, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 5265, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3342, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3360, in uygula
+    return self.rapor(o)
+           ~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4151, in rapor
+    self._rapor(o)
+    ~~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4211, in _rapor
+    raise KeyError(r)
+KeyError: 'kdv_ozeti'
+
+======================================================================
+ERROR: test_s217_b23_alis_iptali_kdv_donemi (__main__.ElleSenaryolar.test_s217_b23_alis_iptali_kdv_donemi)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 1875, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 5265, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3342, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3360, in uygula
+    return self.rapor(o)
+           ~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4151, in rapor
+    self._rapor(o)
+    ~~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4211, in _rapor
+    raise KeyError(r)
+KeyError: 'kdv_ozeti'
+
+======================================================================
+ERROR: test_s218_b23_iptal_yil_siniri_devirli (__main__.ElleSenaryolar.test_s218_b23_iptal_yil_siniri_devirli)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 1875, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 5265, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3342, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3360, in uygula
+    return self.rapor(o)
+           ~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4151, in rapor
+    self._rapor(o)
+    ~~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4211, in _rapor
+    raise KeyError(r)
+KeyError: 'kdv_ozeti'
+
+======================================================================
+ERROR: test_s218d_b23_iptal_yil_siniri_devirsiz (__main__.ElleSenaryolar.test_s218d_b23_iptal_yil_siniri_devirsiz)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 1875, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 5265, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3342, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3360, in uygula
+    return self.rapor(o)
+           ~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4151, in rapor
+    self._rapor(o)
+    ~~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4211, in _rapor
+    raise KeyError(r)
+KeyError: 'kdv_ozeti'
+
+======================================================================
+ERROR: test_s220_b23_iptal_pesinli_ve_tahsilatli (__main__.ElleSenaryolar.test_s220_b23_iptal_pesinli_ve_tahsilatli)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 1877, in test
+    gercek = yol_al(r, yol, bek)
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 37, in yol_al
+    raise KeyError(f"{yol}: '{seg}' yok")
+KeyError: "bil2/aktif/I.C: 'I.C' yok"
+
+======================================================================
+ERROR: test_s222_b23_alacak_yaz_nedeni (__main__.ElleSenaryolar.test_s222_b23_alacak_yaz_nedeni)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 1875, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 5265, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3342, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3360, in uygula
+    return self.rapor(o)
+           ~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4151, in rapor
+    self._rapor(o)
+    ~~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4211, in _rapor
+    raise KeyError(r)
+KeyError: 'kdv_ozeti'
+
+======================================================================
+ERROR: test_s223_b23_gider_turleri_ve_iadeleri (__main__.ElleSenaryolar.test_s223_b23_gider_turleri_ve_iadeleri)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 1877, in test
+    gercek = yol_al(r, yol, bek)
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 37, in yol_al
+    raise KeyError(f"{yol}: '{seg}' yok")
+KeyError: "mz0/satirlar/770/bakiye: '770' yok"
+
+======================================================================
+ERROR: test_s224a_b23_degersiz_kdv_payi_karsilik_0 (__main__.ElleSenaryolar.test_s224a_b23_degersiz_kdv_payi_karsilik_0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 1875, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 5265, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3342, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3360, in uygula
+    return self.rapor(o)
+           ~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4151, in rapor
+    self._rapor(o)
+    ~~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4211, in _rapor
+    raise KeyError(r)
+KeyError: 'kdv_ozeti'
+
+======================================================================
+ERROR: test_s224b_b23_degersiz_kdv_payi_karsilik_6000 (__main__.ElleSenaryolar.test_s224b_b23_degersiz_kdv_payi_karsilik_6000)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 1875, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 5265, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3342, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3360, in uygula
+    return self.rapor(o)
+           ~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4151, in rapor
+    self._rapor(o)
+    ~~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4211, in _rapor
+    raise KeyError(r)
+KeyError: 'kdv_ozeti'
+
+======================================================================
+ERROR: test_s224c_b23_degersiz_kdv_payi_karsilik_9000 (__main__.ElleSenaryolar.test_s224c_b23_degersiz_kdv_payi_karsilik_9000)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 1875, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 5265, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3342, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3360, in uygula
+    return self.rapor(o)
+           ~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4151, in rapor
+    self._rapor(o)
+    ~~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4211, in _rapor
+    raise KeyError(r)
+KeyError: 'kdv_ozeti'
+
+======================================================================
+ERROR: test_s224d_b23_degersiz_kdv_payi_karsilik_10080 (__main__.ElleSenaryolar.test_s224d_b23_degersiz_kdv_payi_karsilik_10080)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 1875, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 5265, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3342, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3360, in uygula
+    return self.rapor(o)
+           ~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4151, in rapor
+    self._rapor(o)
+    ~~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4211, in _rapor
+    raise KeyError(r)
+KeyError: 'kdv_ozeti'
+
+======================================================================
+ERROR: test_s225_b23_degersiz_kismi_kurus_karisik (__main__.ElleSenaryolar.test_s225_b23_degersiz_kismi_kurus_karisik)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 1875, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 5265, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3342, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3360, in uygula
+    return self.rapor(o)
+           ~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4151, in rapor
+    self._rapor(o)
+    ~~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4211, in _rapor
+    raise KeyError(r)
+KeyError: 'kdv_ozeti'
+
+======================================================================
+ERROR: test_s226_b23_degersiz_tevkifat_ve_iade (__main__.ElleSenaryolar.test_s226_b23_degersiz_tevkifat_ve_iade)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 1875, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 5265, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3342, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3360, in uygula
+    return self.rapor(o)
+           ~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4151, in rapor
+    self._rapor(o)
+    ~~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4211, in _rapor
+    raise KeyError(r)
+KeyError: 'kdv_ozeti'
+
+======================================================================
+ERROR: test_s227_b23_degersiz_gecen_yilin_faturasi_devirli (__main__.ElleSenaryolar.test_s227_b23_degersiz_gecen_yilin_faturasi_devirli)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 1875, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 5265, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3342, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3360, in uygula
+    return self.rapor(o)
+           ~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4151, in rapor
+    self._rapor(o)
+    ~~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4211, in _rapor
+    raise KeyError(r)
+KeyError: 'kdv_ozeti'
+
+======================================================================
+ERROR: test_s227d_b23_degersiz_gecen_yilin_faturasi_devirsiz (__main__.ElleSenaryolar.test_s227d_b23_degersiz_gecen_yilin_faturasi_devirsiz)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 1875, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 5265, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3342, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3360, in uygula
+    return self.rapor(o)
+           ~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4151, in rapor
+    self._rapor(o)
+    ~~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4211, in _rapor
+    raise KeyError(r)
+KeyError: 'kdv_ozeti'
+
+======================================================================
+ERROR: test_s230_b23_kdv_indirim_donemi_devirli (__main__.ElleSenaryolar.test_s230_b23_kdv_indirim_donemi_devirli)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 1875, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 5265, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3342, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3360, in uygula
+    return self.rapor(o)
+           ~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4151, in rapor
+    self._rapor(o)
+    ~~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4211, in _rapor
+    raise KeyError(r)
+KeyError: 'kdv_ozeti'
+
+======================================================================
+ERROR: test_s230d_b23_kdv_indirim_donemi_devirsiz (__main__.ElleSenaryolar.test_s230d_b23_kdv_indirim_donemi_devirsiz)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 1875, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 5265, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3342, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3360, in uygula
+    return self.rapor(o)
+           ~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4151, in rapor
+    self._rapor(o)
+    ~~~~~~~~~~~^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 4211, in _rapor
+    raise KeyError(r)
+KeyError: 'kdv_ozeti'
+
+======================================================================
+FAIL: test_alacak_yaz_indirim_supheli_caride (__main__.BakimB23.test_alacak_yaz_indirim_supheli_caride)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 2542, in test_alacak_yaz_indirim_supheli_caride
+    self.assertEqual(satirlar(yev[-1]), {"611": 900, "128|C1": -700, "120|C1": -200})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'120|C1': -200, '128|C1': -700, '770.90': 900} != {'611': 900, '128|C1': -700, '120|C1': -200}
+- {'120|C1': -200, '128|C1': -700, '770.90': 900}
+?                                   ^^^^^^
+
++ {'120|C1': -200, '128|C1': -700, '611': 900}
+?                                   ^^^
+
+
+======================================================================
+FAIL: test_devri_yenile_iptal (__main__.BakimB23.test_devri_yenile_iptal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 2506, in test_devri_yenile_iptal
+    self.assertEqual(self.redler(r), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['ARSIV_TARIH'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'ARSIV_TARIH'
+
+- ['ARSIV_TARIH']
++ []
+
+======================================================================
+FAIL: test_iptal_maddeleri (__main__.BakimB23.test_iptal_maddeleri)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 2431, in test_iptal_maddeleri
+    self.assertEqual([(m["tarih"], m["tur"], satirlar(m)) for m in yev],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     [("2026-03-01", "satis_faturasi", {"120|C1": 1100, "600": -1000, "391": -100}), ("2026-04-02", "fatura_iptal", {"120|C1": -1100, "600": 1000, "391": 100})])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != [('2026-03-01', 'satis_faturasi', {'120|C1[108 chars]00})]
+
+Second list contains 2 additional elements.
+First extra element 0:
+('2026-03-01', 'satis_faturasi', {'120|C1': 1100, '600': -1000, '391': -100})
+
+- []
++ [('2026-03-01', 'satis_faturasi', {'120|C1': 1100, '391': -100, '600': -1000}),
++  ('2026-04-02', 'fatura_iptal', {'120|C1': -1100, '391': 100, '600': 1000})]
+
+======================================================================
+FAIL: test_kapali_kart (__main__.BakimB23.test_kapali_kart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 2515, in test_kapali_kart
+    self.assertEqual((self.redler(r), r["raporlar"]["mz"]["satirlar"]["120|C1"]["bakiye"]), (["KART_KAPALI", "KART_KAPALI"], 800))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ([], 600) != (['KART_KAPALI', 'KART_KAPALI'], 800)
+
+First differing element 0:
+[]
+['KART_KAPALI', 'KART_KAPALI']
+
+- ([], 600)
++ (['KART_KAPALI', 'KART_KAPALI'], 800)
+
+======================================================================
+FAIL: test_susmalar (__main__.BakimB23.test_susmalar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 2458, in test_susmalar
+    self.sus([F, o("iptal", kaynak="F")], "İ23-1")                                                    # iptal günü yok
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 2420, in sus
+    with self.assertRaises(AssertionError) as c:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+======================================================================
+FAIL: test_yil_siniri_ve_mahsup (__main__.BakimB23.test_yil_siniri_ve_mahsup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 2448, in test_yil_siniri_ve_mahsup
+    self.assertEqual((self.redler(r), yev[-1]["tarih"], yev[-1]["tur"]), ([], "2026-12-31", "fatura_iptal"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ([], '2026-11-30', 'kdv_mahsup') != ([], '2026-12-31', 'fatura_iptal')
+
+First differing element 1:
+'2026-11-30'
+'2026-12-31'
+
+- ([], '2026-11-30', 'kdv_mahsup')
++ ([], '2026-12-31', 'fatura_iptal')
+
+======================================================================
+FAIL: test_s07_duzenle_iptal_sil_kilit (__main__.ElleSenaryolar.test_s07_duzenle_iptal_sil_kilit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 1878, in test
+    self.assertEqual(gercek, bek, f"{s['ad']} [{et}] {yol}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 96000 != 336000 : s07-duzenle-iptal-sil-kilit [A] mz/toplam/borc
+
+======================================================================
+FAIL: test_s121_a5_s220_kart_kapat_onceden_gecikmis (__main__.ElleSenaryolar.test_s121_a5_s220_kart_kapat_onceden_gecikmis)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 1878, in test
+    self.assertEqual(gercek, bek, f"{s['ad']} [{et}] {yol}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['KART_KAPALI']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'KART_KAPALI'
+
+- []
++ ['KART_KAPALI'] : s121-a5-s220-kart-kapat-onceden-gecikmis [A] redler
+
+======================================================================
+FAIL: test_s219_b23_iptal_sil_redleri (__main__.ElleSenaryolar.test_s219_b23_iptal_sil_redleri)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 1878, in test
+    self.assertEqual(gercek, bek, f"{s['ad']} [{et}] {yol}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['KILITLI_DONEM', 'KILITLI_DONEM'] != ['FATURA_SIL_KDV_MAHSUPLU', 'FATURA_SIL_IPT[123 chars]NEM']
+
+First differing element 0:
+'KILITLI_DONEM'
+'FATURA_SIL_KDV_MAHSUPLU'
+
+Second list contains 6 additional elements.
+First extra element 2:
+'IPTAL_IADELI'
+
+- ['KILITLI_DONEM', 'KILITLI_DONEM']
++ ['FATURA_SIL_KDV_MAHSUPLU',
++  'FATURA_SIL_IPTAL_EDILMIS',
++  'IPTAL_IADELI',
++  'IPTAL_KDV_MAHSUPLU',
++  'IPTAL_KDV_MAHSUPLU',
++  'IPTAL_KDV_MAHSUPLU',
++  'KILITLI_DONEM',
++  'KILITLI_DONEM'] : s219-b23-iptal-sil-redleri [A] redler
+
+======================================================================
+FAIL: test_s221_b23_iptal_stoklu (__main__.ElleSenaryolar.test_s221_b23_iptal_stoklu)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 1878, in test
+    self.assertEqual(gercek, bek, f"{s['ad']} [{et}] {yol}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '8' != '14'
+- 8
++ 14
+ : s221-b23-iptal-stoklu [A] d2/urunler/U1/miktar
+
+======================================================================
+FAIL: test_s228_b23_gider_odemesi_sonradan_isaret (__main__.ElleSenaryolar.test_s228_b23_gider_odemesi_sonradan_isaret)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 1875, in test
+    r = M.kos(x, M.Kurallar.etiketten(et))
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 5265, in kos
+    return Model(senaryo, kurallar).kos()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3342, in kos
+    self.uygula(o, self.canli)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3369, in uygula
+    return getattr(self, "_o_" + tur)(o, d)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3628, in _o_duzenle
+    self._gider_duzelt_denetle(d, k, dg)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/root/destek-ortam/mb-1/eski-yeni-test/model.py", line 3636, in _gider_duzelt_denetle
+    raise AssertionError("senaryo hatası: işaretsiz ödemeye düzeltmeyle Gider Ödemesi işareti — dilde yok (Karşılığını Yaz); README İ15-1")
+AssertionError: senaryo hatası: işaretsiz ödemeye düzeltmeyle Gider Ödemesi işareti — dilde yok (Karşılığını Yaz); README İ15-1
+
+======================================================================
+FAIL: test_s229_b23_kural_farki_tablolarda (__main__.ElleSenaryolar.test_s229_b23_kural_farki_tablolarda)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/destek-ortam/mb-1/eski-yeni-test/test_model.py", line 1878, in test
+    self.assertEqual(gercek, bek, f"{s['ad']} [{et}] {yol}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['KURAL_DEGISIKLIGI_FARKI']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'KURAL_DEGISIKLIGI_FARKI'
+
+- []
++ ['KURAL_DEGISIKLIGI_FARKI'] : s229-b23-kural-farki-tablolarda [A] g0/kesin_degil
+
+----------------------------------------------------------------------
+Ran 48 tests in 0.095s
+
+FAILED (failures=12, errors=20)
+# tests 48
+# pass 16
+# fail 32
+# skipped 0

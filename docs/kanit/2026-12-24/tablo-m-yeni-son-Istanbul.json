@@ -1,0 +1,32 @@
+{
+  "ad": "tablo-m-yeni-son-Istanbul",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-concurrency=2 test/mali-tablo-rapor-255.test.mjs test/mali-tablo-arsiv-255.test.mjs test/mali-tablo-kural-farki-255.test.mjs test/mali-tablo-is-parcacigi-255.test.mjs test/mali-tablo-cikti-255.test.mjs test/rapor-toplam-255.test.mjs test/gl-adlari-255.test.mjs test/rapor-cikti-esdegerlik-255.test.mjs",
+  "commit": "c7cde061a48d2a84abe3c2d8cf29e60f16a52755",
+  "dal": "worktree-agent-a0a536f99d2c64548",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T03:41:23.088Z",
+  "sure_sn": 23.7,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 39,
+    "gecen": 39,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/tablo-m/kanit/2026-12-24/tablo-m-yeni-son-Istanbul.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a0a536f99d2c64548",
+  "ham_cikti_sha256": "6a1f1febb5623a53bd131220c9749c545926c5a858da40a30f8183b214e3cd10",
+  "ham_cikti_bayt": 15298
+}

@@ -273,7 +273,7 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
       if (!datasetKey || tab === undefined || !column) throw new HttpError(400, "Sütun tanınmadı.");
       const result = dataset.withKey(datasetKey, () => dataset.unhideColumn(user, { tab, column }));
       profile?.invalidate();
-      publish(user, { kind: "source", datasetKey });
+      publish(user, { kind: "records", datasetKey });
       return ok(res, { restored: "column", message: `“${result.column}” sütunu geri geldi.` });
     }
 

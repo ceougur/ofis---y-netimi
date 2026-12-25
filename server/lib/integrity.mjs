@@ -32,6 +32,7 @@ import { UNASSIGNED_SUBS, partyBalances, subBalances } from "./general-ledger.mj
 import { byEntity, createBankChecks } from "./bank/checks.mjs";
 import { collectionProblems } from "./bank/collections.mjs";
 import { doubtfulProblems, doubtfulSummary, doubtfulUsed } from "./bank/doubtful.mjs";
+import { unreadableHistories } from "./devir/history.mjs";
 import { voucherProblems } from "./ledger-vouchers.mjs";
 import { BANK_SUBS, DOCUMENT_MAINS, DOCUMENT_SUB_NAMES, RECEIVED_MAINS, documentGl, documentWanted } from "./cheque-gl.mjs";
 import { compareVersions } from "./semver.mjs";
@@ -96,6 +97,35 @@ const writeOffText = failures => {
   if (first.kind === "writeoff-balance") return `Bu kayıtla carinin ${what} cariyi alacaklıya (eksi bakiye ${money((first.balanceMinor || 0) / 100)}) düşürür; Değersiz Alacak yazımı cariyi alacaklıya düşüremez. ${fix}`;
   return `Bu kayıtla carinin ${what} şüpheli kaydın kalanını aşar: Değersiz Alacak, kayda düşen tahsilatlar çıkınca kalanı (en çok ${money((first.roomMinor || 0) / 100)}) aşamaz. ${fix}`;
 };
+
+// 2.5.5: Mutabakat Testi'ndeki Şüpheli Alacak sapması hangi cari, hangi satır ve ne yapmalı diye yazar (yalnız yazı; denetim aynen).
+const SPLIT_PAYMENT = "Bir faturaya kalanından fazla tahsilat yazılmışsa ikiye bölün: faturanın kalanı kadarını faturaya, artanını fatura seçmeden girin.";
+const plainSample = sample => String(sample).replace(/ ?\b[a-z]+-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b/g, "").replace(/ ?\((?:S\d+|doubtful_[a-z]+)\)/g, "").replace(/^ ?\((.*?)\): /, "$1: ").trim();
+// Kapı, bozukluk birden çok carideyken tek carinin düzeltmesini de reddeder (sapmanın sayısı değişince yeni sapma sayılır): tek tek düzeltme yolu yazılmaz.
+const MANY_PARTIES = "Birden çok caride olduğu için program tek tek düzeltmeyi kabul etmez; DestekOfis desteğine başvurun.";
+const doubtfulRecordsHint = (problems, nameOf) => {
+  const parties = new Map(); // cari → satır → cümle (aynı satırın iki sapması bir kez yazılır)
+  for (const item of problems) {
+    const figure = item.figure || item.line;
+    const party = figure?.party || item.party || `?${item.sample}`;
+    if (!parties.has(party)) parties.set(party, new Map());
+    const rows = parties.get(party);
+    const key = figure ? `${figure.date}|${figure.minor}` : plainSample(item.sample);
+    if (rows.has(key)) continue;
+    const line = figure && `${nameOf(figure.party)}: ${figure.date.split("-").reverse().join(".")} tarihli ${money(figure.minor / 100)} Değersiz Alacak satırı`;
+    rows.set(key, !figure ? `${item.party ? `${nameOf(item.party)}: ` : ""}${plainSample(item.sample)}`
+      : figure.kind === "writeoff-balance" ? `${line} cariyi alacaklıya düşürüyor (bakiye ${money(figure.balanceMinor / 100)})`
+      : `${line}, o gün kayıtta kalan şüpheli tutarı (${money(figure.roomMinor / 100)}) aşıyor`);
+  }
+  const many = parties.size > 1;
+  const texts = many ? [...parties.values()].map(rows => rows.values().next().value) : [...parties.values()].flatMap(rows => [...rows.values()]);
+  const what = `${texts.slice(0, 3).join("; ")}${texts.length > 3 ? ` (ve ${texts.length - 3} ${many ? "cari" : "satır"} daha)` : ""}`;
+  if (many) return `${what}. Ne yapmalı: ${MANY_PARTIES}`;
+  if (!problems.every(item => item.figure || item.line)) return `${what}. Ne yapmalı: cari kartındaki Şüpheli Alacak kaydını açıp düzeltin.`;
+  return `${what}. Ne yapmalı: önce bu satırı silin (${WRITEOFF_WHERE}). ${SPLIT_PAYMENT} Şüpheli tutar kalırsa Değersiz Alacak'ı yeniden yazın.`;
+};
+const doubtfulBalanceHint = (figures, count, nameOf) =>
+  `${figures.slice(0, 3).map(item => `${nameOf(item.party)}: borcu ${money(item.balanceMinor / 100)}, açık şüpheli tutarı ${money(item.openMinor / 100)}`).join("; ")}${count > 3 ? ` (ve ${count - 3} cari daha)` : ""}. Ne yapmalı: ${count > 1 ? MANY_PARTIES : `${SPLIT_PAYMENT} Tahsilat, şüpheliye alma gününden önceki bir tarihle yazılmışsa tarihini düzeltin.`}`;
 const doubtfulText = failures => {
   const writeOff = writeOffText(failures);
   if (writeOff) return writeOff;
@@ -151,7 +181,8 @@ const labelOf = table => TABLE_LABEL[table] || table;
 // 2.5.0 Ç7b (B-7): "2.5.1" — kalem istisna kodu girdisi (invoice_lines_export_lock); 2.5.0'ın koşuları kendi tanımıyla karşılaştırılır.
 // 2.5.0 Ç7b tur 2d (tur 2c kararı (2)): "2.5.2" — kural geçiş günü ve eski KDV mahsubunun kural sürümü (rule_shift_lock, vat_offsets_rule_lock); 2.5.1 ve öncesinin koşuları kendi tanımıyla.
 // 2.5.0 Ç7b tur 2e (B-12): aynı sürüme faturanın KDV İndirim Dönemi (invoices_vat_period_lock) — 2.5.2 yayımlanmadığından numara değişmez.
-export const LOCK_SQL_VERSION = "2.5.2";
+// 2.5.5: gider türü / Alacak Yaz nedeni ve Gider Ödemesi'nin açık borca giden kısmı (account_expense_lock); 2.5.2 ve öncesinin koşuları kendi tanımıyla.
+export const LOCK_SQL_VERSION = "2.5.5";
 // Kapanmış dönemin parmak izi: kilit tarihi ve öncesindeki her para satırı (tutar, yön, yol, tarih, cari/kalem bağı) ve
 // o dönemde cariye borç yazan kartlar. Kilit altındaki tek bir satır değişirse, silinirse ya da eklenirse iz değişir.
 const LOCK_SQL = {
@@ -292,6 +323,14 @@ const LOCK_SQL = {
     since: "2.5.0",
     sql: "SELECT id, source, source_id, doubtful_skip FROM account_entries WHERE (source <> '' OR source_id <> '' OR doubtful_skip <> 0) AND date <= ?1 ORDER BY id",
   },
+  // 2.5.5 (S-PG-1, S-MMI-2): gl_reason yevmiyenin hesabını (770 / 760 / 770.90 / 611), expense_open_minor düzeltmede karşılığın tutarını belirler. Yalnız dolu satırlar: eski veride satır yok.
+  account_expense_lock: {
+    requires: ["account_entries.gl_reason", "account_entries.expense_open_minor"],
+    since: "2.5.5",
+    sql: "SELECT id, gl_reason, expense_open_minor FROM account_entries WHERE (gl_reason <> '' OR expense_open_minor >= 0) AND date <= ?1 ORDER BY id",
+  },
+  // 2.5.5 (S-MMI-5): Değersiz Alacak satırının KDV payı (B 191). Yalnız payı olan satırlar: eski veride satır yok.
+  account_vat_share_lock: { requires: ["account_entries.vat_minor"], since: "2.5.5", sql: "SELECT id, vat_minor, vat_detail FROM account_entries WHERE vat_minor > 0 AND date <= ?1 ORDER BY id" },
   // Taksit satırının evrak bağı (101 / 121 ↔ para hesabı; evrağın "cariye işlenmemiş" sayılması) ve açılış alanı (B 519 ↔ para; yüklenen kartın T − P'si).
   plan_entries_bond_lock: { requires: ["plan_entries.cheque_id", "plan_entries.opening"], since: "2.5.0", sql: "SELECT id, cheque_id, opening FROM plan_entries WHERE (cheque_id <> '' OR opening <> 0) AND date <= ?1 ORDER BY id" },
   // Stok hareketinin nedeni (peşin ve cari satış / iade / alış iadesi: 600 ↔ 610 ↔ 153).
@@ -327,6 +366,8 @@ const LOCK_SQL = {
   // değiştirir. Sürüme bağlı (since "2.5.2"; tanım sürümü AYNI — 2.5.2 yayımlanmadı): önceki tanımla kaydedilmiş koşu kendi sürümüyle.
   plans_close_rule_lock: { requires: ["plans.close_rule"], since: "2.5.2", sql: `SELECT p.id, p.close_rule FROM plans p WHERE p.close_rule <> '' AND ${closeDaySql("p")} <= ?1 ORDER BY p.id` },
   invoices_vat_period_lock: { requires: ["invoices.vat_period"], since: "2.5.2", sql: "SELECT id, vat_period FROM invoices WHERE status <> 'draft' AND vat_period <> '' AND issue_date <= ?1 ORDER BY id" },
+  // 2.5.5 S-MMI-1 = A: iptalin deftere yazıldığı gün (göç 69). Koşul FATURANIN günüyle: gün boşaltılırsa kilitli aydaki asıl madde de defterden düşer. Yalnız deftere yazılmış iptal satır üretir.
+  invoices_cancel_date_lock: { requires: ["invoices.cancel_date"], since: "2.5.5", sql: "SELECT id, cancel_date FROM invoices WHERE cancel_date <> '' AND issue_date <= ?1 ORDER BY id" },
   // Bankaya Tahsile Ver kaydının işlem başlığı (101.01 / 101.02 maddesinin tutarı).
   cheque_collections_event_lock: { requires: ["cheque_collections.event_id"], since: "2.5.0", sql: "SELECT id, event_id FROM cheque_collections WHERE given_date <= ?1 ORDER BY id" },
   // Kayıt Tarihi BOŞ kartın oluşturma anı (madde tarihi = oluşturma günü; yukarıdaki plans girdisi yalnız dolu Kayıt Tarihli kartları kapsar). API boş Kayıt Tarihi yazmaz,
@@ -496,6 +537,7 @@ export function createIntegrity({ store, ledger, accounts = () => null, stock = 
     return out;
   }
 
+  const nameOf = id => store.get("SELECT name FROM accounts WHERE id = ?", id)?.name || "Cari";
   function run({ events: touched = null, includeHidden = false } = {}) {
     const started = performance.now();
     const noticeKeys = new Map(); // uyarı kodu → Map(kimlik → örnek) (birleşik tur 7; withNoticeKeys)
@@ -595,7 +637,7 @@ export function createIntegrity({ store, ledger, accounts = () => null, stock = 
             if (figures.length < 5) figures.push({ party: row.party, balanceMinor: normal + open, openMinor: open });
           }
         }
-        checks.push({ code: "doubtful:balance", name: "Şüpheli Alacak — Carinin Normal Alacağı Eksi Değil (120 = kart − açık şüpheli ≥ 0)", ok: negatives.length === 0, count: negatives.length, sample: negatives.slice(0, 5), ...(figures.length ? { figures } : {}) });
+        checks.push({ code: "doubtful:balance", name: "Şüpheli Alacak — Carinin Normal Alacağı Eksi Değil (120 = kart − açık şüpheli ≥ 0)", ok: negatives.length === 0, count: negatives.length, sample: negatives.slice(0, 5), ...(figures.length ? { figures, hint: doubtfulBalanceHint(figures, negatives.length, nameOf) } : {}) });
       }
       lap("parties");
     }
@@ -605,7 +647,7 @@ export function createIntegrity({ store, ledger, accounts = () => null, stock = 
       const problems = doubtfulProblems(store);
       // 2.5.1 M2 tur 2: ret yalnız Değersiz Alacak sınırı (S270 — writeoff-limit / writeoff-balance) nedeniyse anlaşılır ileti için rakamlar (doubtfulText); alan yalnız o zaman var.
       const writeOffs = problems.length && problems.every(item => item.figure) ? problems.slice(0, 5).map(item => item.figure) : null;
-      checks.push({ code: "doubtful:records", name: "Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)", ok: problems.length === 0, count: problems.length, sample: problems.slice(0, 5).map(item => item.sample), ...(writeOffs ? { writeOffs } : {}) });
+      checks.push({ code: "doubtful:records", name: "Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)", ok: problems.length === 0, count: problems.length, sample: problems.slice(0, 5).map(item => item.sample), ...(writeOffs ? { writeOffs } : {}), ...(problems.length ? { hint: doubtfulRecordsHint(problems, nameOf) } : {}) });
       lap("doubtful");
     }
     // 2.5.0 Ç3 (lib/ledger-snapshots.mjs checks): donmuş defter ("ledger:snapshot") ve Kural Değişikliği Farkı ("ledger:rule-diff", uyarı). YALNIZ tam taramada (açılış, Mutabakat
@@ -942,6 +984,11 @@ export function createIntegrity({ store, ledger, accounts = () => null, stock = 
         checks.push({ code: "cash:before-opening", name: "Kasa Açılışından Önce Tarihli Hareket", ok: false, count: early.rows.length, severity: "warning", notice: true, opening: early.opening, hint: `Bu nakit hareketleri Kasa açılışından (${opening}) önce tarihli (geri yüklenen yedek, eski sürüm verisi ya da Silinenler'den geri gelen kayıt). Tarihi değişmeden düzeltilebilir; açılıştan önceye yeni hareket girilemez. Hareketler açılışın içinde değilse yönetici Kasa → Açılış Bakiyesi'nin tarihini öne alır; uyarı kalkar.`, sample: early.rows.slice(0, 5).map(item => item.sample), items: early.rows.slice(0, 100).map(({ source, id, date }) => ({ source, id, date })) });
       }
       lap("cash-opening");
+    }
+    // 2.5.5: devrin borç sırası geçmişi bozuk olan cari (lib/devir/history.mjs) — listelerde geçmişsiz dosyanın yolundan okunur; sessiz kalmasın diye burada adıyla yazılır.
+    if (!touched) {
+      const names = unreadableHistories(store);
+      if (names.length) checks.push({ code: "devir:history", name: "Devir Geçmişi Okunamayan Cari", ok: false, count: names.length, severity: "warning", sample: names.slice(0, 5), hint: "Bu carilerin geçen yıldan gelen ödeme sırası okunamadı; Gecikmiş ve Açık Faturalar listelerde farklı görünebilir, bakiye doğrudur. Yönetim › Yıl Sonu Devri'nden Devri Yenile'yi çalıştırın; sürerse destek ekibine yazın." });
     }
     // v2.1.0 (§3.11): banka çekirdeğinin denetimleri. Olay bazlılar (bank:event, money:report) COMMIT'te yalnız dokunulan olaylara
     // (scoped: kapı tabanı değil, "eski olmayan her sapma engeller" kuralı); tam taramada (açılış, Mutabakat Testi, 15 dakikalık tarama)

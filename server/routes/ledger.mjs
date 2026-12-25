@@ -2,6 +2,7 @@
 // Kasa'dan düşen hareket ana defterde de yoktur), yevmiyeyi ve mizanı kurar, mutabakat kapısını çalıştırır.
 //   GET /api/workspace/ledger?from=&to=  → mizan + mutabakat (Finans raporları yetkisi)
 // Rapor merkezi "Hesap Planı Mizanı", "Yevmiye Defteri" ve "Defter Mutabakatı" raporlarını bu servisten üretir.
+import { ledgerInvoiceSql } from "../lib/invoice-cancel.mjs";
 import { ACCOUNT_PLAN, CHART, EXPORT_EXEMPTIONS, journal, moneyAccount, reconcile, trialBalance } from "../lib/general-ledger.mjs";
 import { DOUBTFUL_GL } from "../lib/doubtful-gl.mjs";
 import { doubtfulExpected, doubtfulRows, doubtfulUsed } from "../lib/bank/doubtful.mjs";
@@ -143,6 +144,17 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
           }
         }
       }
+      // 2.5.5 (S-PG-1, S-MMI-2): gider türü / Alacak Yaz nedeni (gl_reason, göç 69) — aynı kalıp: yalnız dolu satırlar, AYNI süzgeçle ayrı küçük sorgu (kısmi dizin idx_account_entries_gl_reason;
+      // süzgeçliyken satırın kimliği seçer).
+      if (hasColumn("account_entries", "gl_reason") && out.accountEntries.length) {
+        const reasons = new Map(all(`SELECT e.id, e.gl_reason AS glReason FROM account_entries e WHERE ${X}e.gl_reason <> ''${where("e", entryKeys, "AND")}`, wanted(set?.parties, set?.entries, set?.cheques)).map(row => [row.id, row.glReason]));
+        if (reasons.size) for (const row of out.accountEntries) if (reasons.has(row.id)) row.glReason = reasons.get(row.id);
+      }
+      // 2.5.5 (S-MMI-5): Değersiz Alacak satırının KDV payı (vat_minor, göç 69) — aynı kalıp: yalnız payı olan satırlar (kısmi dizin idx_account_entries_vat_minor).
+      if (hasColumn("account_entries", "vat_minor") && out.accountEntries.length) {
+        const shares = new Map(all(`SELECT e.id, e.vat_minor AS vatMinor FROM account_entries e WHERE ${X}e.vat_minor > 0${where("e", entryKeys, "AND")}`, wanted(set?.parties, set?.entries, set?.cheques)).map(row => [row.id, row.vatMinor]));
+        if (shares.size) for (const row of out.accountEntries) if (shares.has(row.id)) row.vatMinor = shares.get(row.id);
+      }
       // 2.5.2 D4a TUR 2 — AÇIK KALEM 519 (tasarım §3.5 madde 2, kitap N-10; d4a2-tasarim.md §1): yıl sonu devrinin yazdığı cari satırı (devir_run dolu — göç 56; net / toplam satırı,
       // açık kalem, ödeme rolündeki açık kalem — BM-6) GELİR / GİDER DEĞİLDİR: türetmeye AÇILIŞ işaretiyle girer (B CH / A 519 ya da B 519 / A CH, açılış sınıfı). Ödeme rolündeki kalem
       // (Tahsilat / Ödeme satırı — kuyruğun sırası için) defterde aynı yönlü açılış satırıdır (Kasa / banka hareketi değildir). Devirsiz dosyada devir satırı yok → dal girilmez.
@@ -277,7 +289,8 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
         }
       }
     }
-    // Fatura (v2.0.15): yalnız kesilmiş olanlar (taslak ve iptal deftere girmez). Carisi silinmiş fatura olamaz (silme engelli).
+    // Fatura (v2.0.15): kesilmiş olanlar; taslak deftere girmez. Carisi silinmiş fatura olamaz (silme engelli).
+    // 2.5.5 S-MMI-1 = A: iptal günü yazılmış (cancel_date) iptal de okunur — asıl madde + iptal gününde ters kayıt (journal). 2.5.4 ve öncesinin iptali (cancel_date '') girmez.
     // 2.5.0 Ç7b (KG-24 = A; BAŞ MİMAR KARARI B-3 = A): satış / SMM'nin ihracat istisna kodlu kalem payı (general-ledger exportSplit) — yalnız ihracat kalemi olan faturada, hesap
     // başına [ihracat kalemleri neti, bütün kalemlerin neti] (kuruş, belge para birimi); öbür faturada NULL. invoice_lines(invoice_id, seq) indeksiyle fatura başına bir arama.
     const exportCodes = EXPORT_EXEMPTIONS.map(code => `'${code}'`).join(", ");
@@ -287,10 +300,11 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
                     SUM(CAST(ROUND(l.net * 100) AS INTEGER)) AS t FROM invoice_lines l WHERE l.invoice_id = i.id GROUP BY l.gl_account)) END AS exportJson`
       : "NULL AS exportJson";
     if (has("invoices")) {
+      const cancelDate = hasColumn("invoices", "cancel_date");
       out.invoices = all(
-        `SELECT i.id, i.rowid AS seq, i.kind, i.issue_date AS date, i.number, i.gl_json AS glJson, i.try_vat AS tryVat, i.try_withheld AS tryWithheld, i.try_stoppage AS tryStoppage,
+        `SELECT i.id, ${cancelDate ? "i.status AS status, i.cancel_date AS cancelDate" : "'issued' AS status, '' AS cancelDate"}, i.rowid AS seq, i.kind, i.issue_date AS date, i.number, i.gl_json AS glJson, i.try_vat AS tryVat, i.try_withheld AS tryWithheld, i.try_stoppage AS tryStoppage,
                 i.try_payable AS tryPayable, a.type AS accountType, a.id AS party, ${exportJson}
-         FROM invoices i ${J} accounts a ON a.id = i.account_id AND a.deleted_at IS NULL WHERE ${X}i.status = 'issued'${where("i", [[set?.parties, "SELECT id FROM invoices WHERE account_id IN $"], [set?.invoices, own("invoices")]], "AND")}`,
+         FROM invoices i ${J} accounts a ON a.id = i.account_id AND a.deleted_at IS NULL WHERE ${ledgerInvoiceSql(cancelDate, "i", X)}${where("i", [[set?.parties, "SELECT id FROM invoices WHERE account_id IN $"], [set?.invoices, own("invoices")]], "AND")}`,
         wanted(set?.parties, set?.invoices),
       );
     }
@@ -428,7 +442,7 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
     // (fiş defteri gibi: yazımı yalnız devir uygulayıcısı yapar).
     if (!filter && has("vat_openings")) {
       const groups = new Map();
-      for (const row of store.all("SELECT id, rowid AS seq, account, period, minor, date, devir_run AS run FROM vat_openings ORDER BY date, rowid")) {
+      for (const row of store.all("SELECT MIN(rowid) AS seq, account, period, SUM(minor) AS minor, date, devir_run AS run FROM vat_openings GROUP BY date, devir_run, period, account ORDER BY date, seq")) {
         const key = `devir-vat:${row.run}:${row.period || "-"}`;
         if (!groups.has(key)) groups.set(key, { id: key, seq: FREE_SEQ + Number(row.seq), date: row.date, cls: "opening", label: "Devir Açılışı", text: `Devir · KDV açılışı${row.period ? ` (${row.period})` : ""}`, lines: [] });
         const minor = Number(row.minor) || 0;
@@ -636,6 +650,11 @@ export function registerLedgerRoutes(router, { store, auth, audit = () => {}, ev
       out[391] = roundMoney(sums.v391 / 100);
       out[360] = roundMoney(sums.v360 / 100);
       out[193] = roundMoney(sums.v193 / 100);
+    }
+    // 2.5.5 (S-MMI-5; KDVK 29/4): Değersiz Alacak satırlarında indirilen KDV payı 191'in borcundadır.
+    if (has("accounts") && hasColumn("account_entries", "vat_minor")) {
+      const share = Number(store.get("SELECT COALESCE(SUM(e.vat_minor), 0) AS minor FROM account_entries e JOIN accounts a ON a.id = e.account_id AND a.deleted_at IS NULL WHERE e.vat_minor > 0 AND e.source = 'doubtful'")?.minor) || 0;
+      if (share) out[191] = roundMoney((out[191] || 0) + share / 100);
     }
     // 2.5.2 D4a tur 2 (G-3, göç 58): devrin vergi açılışı vergi alt defterinin parçasıdır (faturalar ≤K budandı) — hesabın beklenenine katılır; 190 satırı yalnız açılışı varsa açılır.
     if (has("vat_openings")) {

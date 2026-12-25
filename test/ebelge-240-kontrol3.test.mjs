@@ -152,6 +152,12 @@ describe("Dar kontrol turu 3 bulguları (sahte EDM; ağa çıkmaz)", () => {
     const slip = (await sale(personId, { eSend: "later" })).data;
     assert.equal((await api.post(`/api/workspace/invoices/${slip.id}/withdraw`, {})).status, 200);
     assert.equal((await api.post(`/api/workspace/invoices/${slip.id}/cancel`, { reason: "x" })).status, 200);
+    // S-255-3 = A (2.5.5): iptali deftere yazılmış belge silinmez (EDM izi olmasa da); iptal edilmeden silinen fiş bugünkü gibi silinir.
+    assert.match((await card(slip.id)).deleteBlock, /iptali Ana Defter'e yazıldı/);
+    assert.equal((await api.del(`/api/workspace/invoices/${slip.id}?reason=x`)).status, 409);
+    const slip2 = (await sale(personId, { eSend: "later" })).data;
+    assert.equal((await api.post(`/api/workspace/invoices/${slip2.id}/withdraw`, {})).status, 200);
+    slip.id = slip2.id;
     assert.equal((await card(slip.id)).canDelete, true, "entegratöre hiç gitmemiş fiş silinir");
   });
 

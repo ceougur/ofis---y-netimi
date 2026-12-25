@@ -1,0 +1,38 @@
+GÖREV: 2.5.5'in sürüm belgesi, sürüm notu ve kılavuz değişikliklerinin TASLAĞI (yalnız metin; program kodu yazılmaz, test ve sunucu KOŞULMAZ — makine dolu)
+
+NEDEN: 2.5.5'in kodu bitmek üzere; son adayda bu üç metin gerekecek. Şimdi taslak yazılır, son koddan sonra ana oturum ekranla karşılaştırıp yerine koyar.
+
+OKUNACAKLAR
+- docs/devir/2.5.5-IS-LISTESI.md: A tablosu, C (sorular ve yanıtlar) ve D (kararlar) baştan sona. -KAYIT yalnız bir maddeyi anlamak gerekirse aranır.
+- Biçim örnekleri: docs/2.5.4-DEGISIKLIKLER.md (baştan sona), CHANGELOG.md (yalnız 2.5.4 ve 2.5.3 blokları).
+- Kılavuzun kaynağı: docs/kilavuz/DestekOfis-Kullanim-Kilavuzu.html (baştan sona; 57 KB).
+- 2.5.5'in kodu, SALT OKUNUR: /root/destek-ortam/ana-yk/gunluk-255 (uç 22b75f375). Ekranda görünen adlar ve cümleler BURADAN alınır: client/assets/*.js, server/routes/*.mjs, server/lib/devir/iletiler.mjs ve ekran senaryoları test/e2e/senaryo-*-255.mjs.
+  Neyin değiştiğini görmek için: git -C /root/destek-ortam/ana-yk/gunluk-255 log --oneline t255-taban..HEAD ve gereken dosyada git diff t255-taban HEAD -- <dosya>.
+
+KAPSAM (kullanıcının göreceği her şey)
+Gider Ödemesi ve Karşılığını Yaz; Alacak Yaz'ın nedeni; Değersiz Alacak'lı caride uyarı; Gelir Tablosu, Bilanço, Büyük Defter, Yevmiye'de Hesap süzgeci; fatura iptalinde ters kayıt, Sil ile İptal Et'in ayrımı, finansman gideri, KDV İndirim Dönemi yazısı;
+taksitli faturanın tutarı değişince elle verilen vade ve notlar, silinen taksitlerin geri gelmesi; kartın Kalan'ı; faturadan tahsilatta POS / taksit seçimi; aynı faturayı iki kişinin düzenlemesi; iade kaydının açıklaması; çek kartında düzeltilen numara;
+Ödeme Hatırlatma ve ekstrede karşılığı yazılmamış ödeme; Görüşme Notu; yıl sonu devrinde düzelenler (borç sırası, 31.12'de fiyatı olmayan ürün, 'Karşılığı Girilmemiş Ödeme' bilgi satırı, zorunlu yedek alınamayınca neden, Devri Yenile); e-Belge görünümü önizlemesi;
+küçük ekran işleri (`kucuk-e`, `kucuk-e2`), yetkiler (Şirket Yetkisi Yok; 'POS Geçişini Onaylama'); Operatör Merkezi maddeleri kullanıcıyı ilgilendirmez, yazılmaz.
+HENÜZ YAZILMAYANLAR — ayrı bir "SON KODA BAĞLI" listesine konur, metne kesin cümleyle girmez: Değersiz Alacak'ta KDV payı (`fatura-2`), `para-2`, `para-3`, şüpheli müşteride faturayı aşan tahsilat (S-255-7, S-255-19, S-255-29: kullanıcıya yeniden soruluyor).
+SÜRÜMDEN ÇIKTI, yazılmaz: iptal edilen ya da silinen alışta Alış Fiyatı'nın geri dönmesi (S-255-18). Onun yerine BİLİNEN SINIR cümlesi: yanlış fiyatla girilip iptal edilen alıştan sonra ürün kartındaki Alış Fiyatı elle düzeltilir; düzeltilmezse yıl sonu devri de o fiyatı kullanır.
+
+YAZIM KURALLARI
+- Kullanıcının diliyle, Türkçe, kısa. İç kod, dosya, işlev, tablo, karar numarası (S-…, BM-…) hiçbir taslak metinde geçmez.
+- Programdaki adlar ekrandaki gibi AYNEN; her adı koddan bul, bulduğun yeri (dosya:satır) yalnız DOĞRULAMA tablosuna yaz. Ekranda karşılığını bulamadığın adı yazma, "BULUNAMADI" listesine koy.
+- Davranışı iş listesinden değil KODDAN ya da onu sınayan testten doğrula. İkisi ayrışırsa metne kodu yaz ve ayrışmayı raporda söyle.
+- Örneklerde yalnız uydurma ad ve sayı (Ahmet Yılmaz, Deniz Yapı); müşteri adı, telefon, adres yazılmaz.
+- Kılavuza yalnız "nasıl yapılır" bilgisi girer: sürüm notu, "2.5.5'te eklendi", altyapı, sunucu, dosya yolu yazılmaz (CLAUDE.md › Kullanım kılavuzu).
+- Sürüm notu KISA: 2.5.4 bloğunun uzunluğunu aşmaz.
+
+TESLİM — docs/devir/2.5.5-DEVAM/taslak/ altında üç dosya + rapor:
+1. DEGISIKLIKLER-taslak.md: docs/2.5.4-DEGISIKLIKLER.md'nin düzeninde (özet, konu başlıkları, sonda BİLİNEN SINIRLAR ve Mali müşavirle kontrol edilecekler).
+2. CHANGELOG-taslak.md: tek blok (başlık + "Yeni" + "İyileştirmeler" + gerekirse "Önemli").
+3. KILAVUZ-taslak.md: bölüm bölüm. Her değişiklik için: bölüm no ve adı, eklenen / değişen / kalkan cümle, yeri (hangi cümleden sonra), hazır HTML parçası (bugünkü işaretleme düzeniyle). Yanlış kalmış bugünkü cümleleri ayrıca listele. Hedef: kılavuz 33 sayfadan en çok 35 sayfaya çıkar.
+4. belge-taslak-rapor.md: DOĞRULAMA tablosu (ad ya da davranış → dosya:satır), BULUNAMADI listesi, iş listesi ile kodun ayrıştığı yerler, SON KODA BAĞLI listesi.
+
+DÜZEN
+- Kendi ağacında çalış; her dosya bitince commit + yedek dalına gönder: claude/ajan-255-belge (yalnız bu dal; ağ hatasında artan beklemeyle 4 kez, zorla gönderme yok). Commit sonu iki satır: "Co-Authored-By: Claude <noreply@anthropic.com>" ve "Claude-Session: https://claude.ai/code/session_01EhegDvmPQ9hx2ibfitm6og". Model adı hiçbir yere yazılmaz.
+- git add yalnız adıyla. Başkasının süreci durdurulmaz, /root/destek-ortam altına yazılmaz.
+- Alınmayacaklar: docs/devir/2.5.5-DEVAM/ içindeki öbür görev metinleri ve raporlar gerekmedikçe açılmaz; /root/destek-ortam/guvenlik açılmaz.
+- Son iletin kısa olsun: üç dosyanın adı, sayfa tahmini, en önemli beş ayrışma ya da belirsizlik.

@@ -407,7 +407,7 @@ export function createCompanyRegistry({ dataDir, backupDir, hubStore, log = { in
     const to = path.join(archive, `${company.code}-${stamp}`);
     if (existsSync(from)) renameSync(from, to);
     save({ companies: registry.companies.filter(item => item.id !== id) });
-    // O şirketi seçmiş kullanıcılar ilk şirkete döner.
+    // O şirketi seçmiş kullanıcılar ilk şirkete döner (001'e yetkisi yoksa selectedFor yetkili olduğu şirketi, o da yoksa "" verir).
     for (const row of hubStore.all("SELECT key FROM settings WHERE key LIKE 'company.user.%' AND value = ?", id)) hubStore.setSetting(row.key, ROOT_COMPANY_ID);
     log.info?.(`Şirket silindi: ${company.code} · ${company.name} (klasör: ${to})`);
     return { ...company, archivedTo: to };
@@ -426,15 +426,19 @@ export function createCompanyRegistry({ dataDir, backupDir, hubStore, log = { in
     } catch {
       ids = [];
     }
+    if (!Array.isArray(ids)) ids = [];
     const known = new Set(list().map(item => item.id));
     const allowed = ids.filter(id => known.has(id));
-    return allowed.length ? allowed : [ROOT_COMPANY_ID];
+    // 2.5.5 E12 (S-255-SIRKET-YETKI): yetkili olduğu şirketlerin hepsi silinmiş kullanıcı 001'e DÜŞMEZ (001'in kayıtlarını görür ve oraya yazardı).
+    // Yetki kaydı hiç olmayan, okunamayan ya da boş (bütün kutuları elle kaldırılmış) kullanıcı eskisi gibi 001'dedir.
+    return allowed.length || ids.length ? allowed : [ROOT_COMPANY_ID];
   }
   const canAccess = (user, id) => accessOf(user).includes(id);
+  // Yetkili olduğu şirket kalmayan kullanıcıda "" (app.mjs dispatchApp 403 company-none verir).
   function selectedFor(user) {
     if (!user) return ROOT_COMPANY_ID;
     const chosen = hubStore.setting(userKey(user.id), "");
-    return chosen && get(chosen) && canAccess(user, chosen) ? chosen : accessOf(user)[0] || ROOT_COMPANY_ID;
+    return chosen && get(chosen) && canAccess(user, chosen) ? chosen : accessOf(user)[0] || "";
   }
   function select(user, id) {
     require(id);

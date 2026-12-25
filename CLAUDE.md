@@ -137,6 +137,10 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
 59. KABUL TESTİNİN VERİSİ AYIRT EDİCİ SEÇİLİR: beklenen her sayı, olası yanlış yolların (dağıtım sırası, tarih yerine vade ya da devir günü, yuvarlama) her birinde FARKLI çıkmalı; tek veriyle ayırt edilemiyorsa ikinci veri eklenir; "hangi yanlış kod bu testi geçerdi?" sorusu yazılı yanıtlanır.
 60. PARA ÇEKİRDEĞİNİN KOMŞUSU MUTABAKATTIR: para çekirdeğine dokunan her turun komşu listesine bütün mutabakat ve güvenilirlik testleri girer (ders 10'un taraması bunları dışarıda bıraksa da).
 61. SAHTE DIŞ SDK GERÇEĞİN KISITLARINI TAŞIR: testteki sahte SDK / servis (Facebook SDK, EDM, Meta API) gerçeğinin reddettiği girdiyi / çağrı biçimini o da reddeder; gerçeğin belgesinden ya da gözlenen davranışından yazılır, reddi birim denetimiyle tutulur.
+62. KARŞILAŞTIRILMAYAN SATIR "FARK YOK" DEĞİLDİR: model ↔ program sonucu yalnız "fark 0" diye okunmaz; karşılaştırılmayan, bekleyen ve ölçülemeyen satırların SAYISI ve NEDENİ her sürümde yazılır; bütün bir bölüm (ör. devirden sonrası) dışarıdaysa sonuç eksiktir.
+63. TEKRAR EDEN İŞ İKİ KEZ, İKİ YOL YAN YANA: kabul tablosu her ay yapılan işi (maaş, kira, taksit) en az iki kez yürütür; aynı sonucu vermesi gereken iki yol (baştan işaretli = sonradan işaretli, devirli = devirsiz) ilk testte birlikte sınanır.
+64. PARA KURALI DÜZELTMESİ RASTGELE DİZİYLE DE SINANIR: elle hücrelerden başka, tohumlu rastgele işlem dizileri düzeltmesiz ve düzeltilmiş kodda bağımsız modele karşı koşulur; düzelenin yanında BOZULAN sayısı da yazılır, bozulan 0 değilse birleşmez.
+65. AJANIN TABANI GÖNDERİLEBİLİR COMMIT OLUR: yalnız yerelde kalması gereken commit (bekleyen yama, deneme) ajana taban verilmez — ajanın raporu tabanıyla birlikte uzağa gider; ana oturum taban vermeden önce tabanın uzakta olduğunu `git branch -r --contains <taban>` ile okur.
 
 ### Verimlilik (kullanıcı, 12.10.2026: "geçmişte yaptığın hatalardan aldığın dersleri göz önüne al; gereksiz zaman ve kullanım limitimi harcayacak işlemlerden uzak dur!")
 - Kanıt için GEREKEN kadar koşulur, fazlası değil: geliştirme sırasında yalnız değişen alanın testleri; tam `npm test` iş başına bir kez (bitişte); uzun koşular
@@ -182,6 +186,9 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
 3. "Kişi bir kez girilir" → kayıt ↔ cari ↔ taksit zinciri tek girişle kurulur; isim eşleşmesi önerilir, çift cari açılmaz.
    (2.0.18 nihai kararıyla kayıt → cari OTOMATİK zinciri kalktı; cari elle/Excel'den açılır, isim eşleşmesi önerisi sürer.)
 4. "Dediklerimi gerçekten yap" → istenen her madde için yapılan iş ve kanıtı (test adı / ekran görüntüsü) yazılır.
+5. "BİR ÖNERİ YADA YENİLİK YAPARKEN PROGRAMIN GENEL İŞLEŞİYİNİ BİLMEK GEREKİYOR AMA, BEN YAKALAYAMAM Kİ HER SEFERİNDE BÖYLE" (24.12.2026) → ÖNERİ SÜZGECİ: öneri, soru ya da yeni davranış
+   kullanıcıya yazılmadan ÖNCE (1) aynı iş BUGÜNKÜ programda baştan sona yürütülür: eksik, tam ve FAZLA tutar (avans), taksitli, iadeli, davalık cari; (2) "bu, hangi günlük işi bozar ya da yanıltır?"
+   yazılı yanıtlanır; (3) kılavuz ve eski kararlar aranır. Üçü yapılmadıysa öneri yazılmaz; öneriyle birlikte programın bugün ne yaptığı bir cümleyle söylenir. Ajanların önerileri de bu süzgeçten geçer.
 
 ## Yazım düzeni (kullanıcı kararı, 30.09.2026 — bundan sonraki her eklemede)
 - Programın ürettiği adlar — pencere başlığı, düğme, sekme, menü, kolon başlığı, gösterge, form alanı, açılır liste
@@ -255,12 +262,11 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
 - KURAL: kullanıcının her isteği, ne kadar küçük olsa da, AYNI ANDA "Açık iş"e ya da sürümün iş listesine yazılır ve commit edilir; "dün konuştuk" denen bir istek listede yoksa
   kullanıcıya açıkça söylenir. DÜŞÜK bulgu sonraki sürüme; UD + windows.yml ×2 aynı commit'te.
 
-## Açık iş (yalnız güncel; eski blokların TAM metni `docs/GECMIS-KARARLAR.md`, son: "Arşiv 22.12.2026 (3)")
-- DURUM 59 — 2.5.3 YAYINDA (22.12.2026; etiket v2.5.3 = b582e780a; canlı denetim yeşil; site kılavuzu ceougur/destekofis#35). Teslim notu docs/devir/2.5.3-DEVAM/TESLIM-NOTU.md. Birleştirme onayı yalnız o
-  sürüm içindi, sonrakine GEÇMEZ.
-- SÜREN 2.5.4 (kullanıcı 22.12.2026, AYNEN: "2.5.4 başlasın"; KODU 2.5.3 yayımlanınca başladı, taban etiketi t254-taban): dalga planı docs/devir/2.5.4-DEVAM/DALGA-1.md, plan docs/devir/2.5.4-PLAN-TASLAK.md,
-  iş listesi docs/devir/2.5.4-IS-LISTESI.md (+ -KAYIT), iş emirleri ve görev metinleri docs/devir/2.5.4-DEVAM/. 2.5.5 AYRI sürüm, hemen arkasından; Ödeme Hatırlatma 2.5.4'ün son incelemesinden önce kendi
-  kontrollerini geçerse 2.5.4'e girer, geçmezse beklenmez.
+## Açık iş (yalnız güncel; eski blokların TAM metni `docs/GECMIS-KARARLAR.md`, son: "Arşiv 24.12.2026 (2)")
+- DURUM 61 — 2.5.4 YAYINDA (24.12.2026 05:44 UTC, yayını kullanıcı açtı; v2.5.4 = 71977e9ca, son kod t254-son = ace3aad17). Canlı denetim yeşil: beş dosya bayt bayt aynı, eski sürümlerin güncelleyicisi görüyor ve
+  indiriyor; site kılavuzu yenilendi (ceougur/destekofis#38, kullanıcı onayıyla). Birleştirme onayı yalnız 2.5.4 içindi, sonrakine GEÇMEZ. Kapı düzeltmeleri CANLIDA (25.12.2026, kullanıcı onayıyla); kalan ayrı iş: eski kayıtlardaki müşteri bilgisi (yazma adımı o gün ayrıca onay). Teslim notu docs/devir/2.5.4-DEVAM/TESLIM-NOTU.md.
+- SÜREN 2.5.5: plan docs/devir/2.5.5-PLAN-TASLAK.md, iş listesi docs/devir/2.5.5-IS-LISTESI.md (+ -KAYIT), dalga planı docs/devir/2.5.5-DEVAM/DALGA-1.md, KALDIĞIM YER docs/devir/2.5.5-DEVAM/DURUM.md, son aday kapısının sırası aynı klasörde SON-ADAY.md, iş emirleri ve görev metinleri docs/devir/2.5.5-DEVAM/
+  (taban etiketi t255-taban). İLK KOD DALGASI 24.12.2026 02:03 UTC'de AÇILDI (D BM-255-DALGA-1; yedi ajan, ZEMİN ana oturumda); 2.5.5'in kodu çalışma dalına ve GitHub'a son aday kapısından önce girmez (yalnız yedek dalları). 2.5.4'ün kaydı: docs/devir/2.5.4-IS-LISTESI.md (+ -KAYIT).
 - AJAN SAYISI SINIRSIZ (kullanıcı 22.12.2026; aksini söyleyene kadar): birbirini BEKLEMEYEN işlerde alt ajanlar aynı anda başlatılır; sayıyı makinenin yükü belirler (ORTAM
   DENETİMİ, ders 52). Kullanıcıya yanıtlar KISA ("cevapların kısa olsun").
 - YEDEK DALI (kullanıcı 02.12 ve 03.12.2026, AYNEN: "ajanların biten işleri hemen kaydetmesi çok önemli"): her ajan her commit'ten sonra ve iş bitince KENDİ yedek dalına gönderir
@@ -276,7 +282,9 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
 - HIZ İLKESİ (kullanıcı 21.12.2026, AYNEN: "Kullanıcının farkedemeyeceği yavaşlıkları düzeltmeye çalışma. Ms niyeleri insan gözü farkedemez"): milisaniye farkı yalnız ölçüm raporuna
   yazılır; saniye düzeyinde fark edilir yavaşlama bulgudur (ders 47 / 53 onlar için AYNEN); hız kabulünde tek geçiş yeter; bütçeyi az aşan BİLİNEN SINIR. Yanıt içeriği farkı hız değil doğruluk konusudur (ders 6).
 - DEVİR BİLGİSİ (kullanıcı 23.12.2026, AYNEN: "Önceki sürümlerde hiç devir yapılmadı. İlk devir yapılan sürümle olacak"): 2.5.3 ve öncesiyle devredilmiş GERÇEK dosya yoktur;
-  yalnız böyle dosyada çıkan fark bulgu sayılmaz, kovalanmaz, sorulmaz. İlk gerçek devir Ocak 2027'de 2.5.4 ile yapılacak → 2.5.5'ten başlayarak '2.5.4 ile devredilmiş dosya' gerçek sınıftır, sınanır.
+  yalnız böyle dosyada çıkan fark bulgu sayılmaz, kovalanmaz, sorulmaz. GÜNCEL (kullanıcı
+  25.12.2026, AYNEN: "2.5.4 sürümünde hiç devredilmiş program yok müşterilerde. ilk güncelleme 2.5.5 sürümünde yapılacak."): ilk gerçek devir 2.5.5 ile → 2.5.4 ile devredilmiş dosya da bu kurala girer; 2.5.6'dan
+  başlayarak '2.5.5 ile devredilmiş dosya' gerçek sınıftır, sınanır.
 - DEVİR NEDEN DURDU (ürün kuralı; kullanıcı 27.11.2026, AYNEN: "devir yapılırken bir sebeple duruyorya, nedenini kullanıcıya açıkça türkçe yazsın program"): devri durduran HER neden
   (ön denetim, hesap tutarsızlığı, uygulama hatası, geri alma / yenileme reddi) açık Türkçe cümleyle yazılır — ne oldu (kayıt / cari / tutar / tarih), devir neden duruyor, ne
   yapmalı, nereye gidilecek; iç kod / İngilizce ileti yok; birden çok neden birlikte; Devir Raporu'nda da. Devirle ilgili HER görev ve dar kontrol metnine girer; ana oturum ekran
@@ -284,8 +292,10 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
 - SÜREN ESASLAR (önceki uzun hâlleri 'Arşiv 22.12.2026 (1)', '12.12.2026 (2)' ve '27.11.2026 (1)'):
   DERS 5 KORUMASI: bu dosya kodu GÖRMEYEN kâhin ajanlarına da yüklenir → Açık iş'e programın dosya / alan adı, kod davranışı, sınama SAYISI yazılmaz; onlar KAYIT'ta, iş listesi
   D'de ve arşivde.
-  SIKIŞTIRMADAN SONRA: bu dosya, sürümün iş listesi ve KAYIT'ı (uzunsa: açık kalemler + en yeni kayıtlar) ile `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` okunmadan, ORTAM DENETİMİ yapılmadan
-  iş sürdürülmez; okunmadıysa kullanıcıya açıkça söylenir.
+  SIKIŞTIRMADAN SONRA (kullanıcı 24.12.2026, AYNEN: "zorunlu okumaları her sıkıştırma sonu okuma önce bunu oku, 3 sıkıştırmada dönüşünde 1 oku"): dönüşte ÖNCE bu satır; zorunlu okuma
+  (sürümün iş listesi ve KAYIT'ı — uzunsa açık kalemler + en yeni kayıtlar — ile `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md`) ÜÇ SIKIŞTIRMADA BİR yapılır. Sayaç
+  `/root/destek-ortam/sikistirma-sayaci.txt`: dönüşte bir artırılır, 3 olunca okuma yapılıp 0'lanır; dosya yoksa okuma yapılır. Aradaki dönüşlerde iş kaldığı yerden sürer; ORTAM DENETİMİ
+  yine yapılır, karar gerektiren şey yine belgeden / koddan doğrulanır.
   ORTAM DENETİMİ (kullanıcı 10.11.2026): her olayda `nproc`, /proc/loadavg, `free -g`, `df -h /` okunur, rapora 'Yük X / 4 çekirdek, bellek boş Y GB, disk boş Z GB' yazılır; yük > 4
   ya da boş bellek < 2 GB ise yeni yük başlatılmaz, kullanıcıya söylenir; disk 5 GB'ın altına düşürülmez. LİMİT: kullanıcı "kodlamayı durduralım" / "kod yazmayı durdur" derse ajanlar
   TaskStop ile durdurulur, test koşuları sürer, ana oturum birleştirme yapmaz; verilen saatte (send_later; Türkiye saati) ya da "devam"da sürdürülür.

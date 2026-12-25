@@ -1199,6 +1199,17 @@ export function createLedgerSnapshots({ store, period = null, now = systemClock,
         breakdown: [...byAccount.values()].filter(row => row.differenceMinor),
         ...(diff.count ? { severity: "warning", hint: ruleDiffHint({ rowsBroken, sourceChanged }) } : {}),
       };
+      // 2.5.5: fark yalnız alt defter hesaplarındaysa düzeltme fişi yazılmaz (ön izleme "Düzeltilecek kural farkı yok" der); yol, kilidi farktan önceye alıp yeniden kilitlemektir.
+      // Nedeni bilinen ayrışma (eksik satır, değişen kaynak) kendi cümlesinde kalır (ruleDiffHint).
+      if (diff.count && !corrections.any && !rowsBroken && !sourceChanged) {
+        const full = ruleDiff({ live, detail: true });
+        const plan = ruleDiffCorrectionPlan({ diff: full, subledger: subledger?.() || new Set(), year: ruleDiffCorrectionYear({ lock, cover, today: period?.today?.() || "" }), postedByYear: corrections.byYear });
+        const first = full.entries.map(entry => entry.date).sort()[0];
+        if (!plan.lines.length && plan.excluded.length && first) {
+          item.relock = { before: new Date(Date.UTC(Number(first.slice(0, 4)), Number(first.slice(5, 7)) - 1, 0)).toISOString().slice(0, 10), lock };
+          item.hint = `Kilitli dönemin raporları donmuş defterden okunur, değişmez; bu fark düzeltme fişiyle kapanmaz. Ne yapmalı: Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün'e ${dayText(item.relock.before)} yazıp Kilitle'ye basın, sonra yeniden ${dayText(lock)} yazıp Kilitle'ye basın.`;
+        }
+      }
       if (corrections.any) {
         // Eşleme yılı (671 / 681) TEK tanımdan — ön izlemeyle aynı (S174 = A, tur 2e); yazılmış fişler kendi yıllarıyla düşülür.
         const year = ruleDiffCorrectionYear({ lock, cover, today: period?.today?.() || "" });

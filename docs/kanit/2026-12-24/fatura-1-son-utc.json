@@ -1,0 +1,32 @@
+{
+  "ad": "fatura-1-son-utc",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-reporter=spec test/fatura-duzenle-sira-255.test.mjs test/iptal-ters-kayit-255.test.mjs test/iptal-ters-kayit-devir-255.test.mjs test/gider-turu-255.test.mjs test/kdv-donem-etiketi-255.test.mjs test/ebelge-244-gonderim-izi.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs",
+  "commit": "b27e9ef15f5323b8f5f3d4f27eec38da22e46e24",
+  "dal": "worktree-agent-a92c8f8c98b1a965d",
+  "kirli": 0,
+  "izlenmeyen": 11,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T12:57:30.955Z",
+  "sure_sn": 68.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 160,
+    "gecen": 160,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/fatura-1/kanit/2026-12-24/fatura-1-son-utc.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a92c8f8c98b1a965d",
+  "ham_cikti_sha256": "abe6523a47774925e78369f98ce25a0637d0ba3b30b80c5905cd2e1bc882922c",
+  "ham_cikti_bayt": 24712
+}

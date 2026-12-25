@@ -1,0 +1,133 @@
+{
+  "ad": "kucuk-e2-ekran-eski",
+  "komut": "env DEPO=/root/destek-ortam/kucuk-e2/eski EKRAN_DIR=/root/destek-ortam/kucuk-e2/ekran-son-eski YALNIZ=Hazır,F1,F2,F3,F4,F5,W1 node test/e2e/senaryo-kucuk-255.mjs",
+  "commit": "181d9c5943309f92b64eeaf7889b90ca4ca7a25d",
+  "dal": "worktree-agent-a12531a80d4e42b9a",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T07:16:43.839Z",
+  "sure_sn": 111,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 41,
+    "gecen": 21,
+    "basarisiz": 20,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 20 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "W1 gecikmesi yok: Sayın Borçlu Bir, Güncel borcunuz ₺900,00. Bilginize sunarız.",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "yetkisi olmayan: Onay için Mutabakat Yapma yetkisi gerekir.",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "F1-2 listedeki hap: '−2'",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "F1-2 kutu: null",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "F1-2 panel özeti: Rolün varsayılan yetkileri",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "F1-1 dokunmadan kaydet: {\"add\":[],\"remove\":[]}, etkin 39 → 41",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "F1-1 onay ucu 404",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "F1-3 kutu işaretlenince: {\"add\":[],\"remove\":[]}, onay ucu 404",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "F1-6 rol penceresinde işaretli: []",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "F4-4 sayfa listesi 500: pencere açık, düğme yok: Ofis yöneticisi · kayıt 2026/12 Kayda Git · Ofis yöneticisi tarafından",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "F4-2 iki sayfa, Rehber açık: Ofis yöneticisi · kayıt 2026/12 Kayda Git · Ofis yöneticisi tarafından; düğme true",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "F4-3 iki sayfa, Dosyalar açık: numaralı true, dosyasız {\"yazi\":\"Ofis yöneticisi · kayıt Veli Dosyasız Kayda Git · Ofis yöneticisi tarafından\",\"git\":true}",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "F5-1 öbürü dokunmadan kaydetti; kayıtlı not: kapatıldı",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "F5-1 bildirim: Görüşme notu kaydedildiMerkezi sunucuya kaydedildi; tüm bilgisayarlarda görünür.",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "F5-2 ön koşul: ikisi de 'Not A'yı görür",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "F5-2 öbürü dokunmadan kaydetti; kayıtlı not: kapatıldı",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "F3-1 pencere: Bu oturumda 15.12.2026 ve öncesi kilitli. Kilitli dönemdeki bir kaydı düzeltmek için kilidi o günün bir gün öncesine alın. Düzeltme bitince Bitir, kilidi yeniden 15.12.2026 gününe alır. Çalışma yılının kilidi değişmez.",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "F3-2 Bitir onayı: × ONAY Düzeltmeyi Bitir Oturumdaki düzeltmeler 2026 arşivine ve yeni yılın açılışına uygulanır; program sonucu önce kopyada denetler, tutmazsa hiçbir şey değişmez. Bu oturumda Dönem Kilidi 15.12.2026 gününden 10.12.2026 gününe alınmış durumda; Bitir, kilidi yeniden 15.12.2026 günün",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "001-yonetim (sayfanın şirketi 001): yeni sekme /admin.html?sirket=sirket-001#devir, Şirket: 001 · Şirket 1",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "adım yarıda kaldı: page.waitForSelector: Timeout 60000ms exceeded. Call log:   - waiting for locator('#adm-devir [data-devir-yenile-durum=\"oturum\"]') to be visible",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/kucuk-e2/kanit/2026-12-24/kucuk-e2-ekran-eski.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a12531a80d4e42b9a",
+  "ham_cikti_sha256": "6d735351f63b9baf7464837dbdaf152b007deb6f269c786c112d9716dc86e2b2",
+  "ham_cikti_bayt": 4581
+}

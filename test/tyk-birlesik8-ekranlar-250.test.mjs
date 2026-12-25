@@ -254,7 +254,8 @@ describe("Birleşik tur 8 — İş 1: kart göstergelerinin yer tablosu kaynakla
       // heldLedger (2.5.2 UD #4586 devam 4 — BM-UD4586E-K8, BAŞ MİMAR KARARI BM-UD4586E-TYK): kilitli hâlde kartın KENDİ hesabı (kuralına giren iadenin kartta tutulan payı) —
       // assertRoom'un sınırı ve tek kartın ayrıntısının kendi alanları (withHeld → detailView: ownNext, satırların ownRemaining'i, totals.ownRemaining, totals.extra); gösterim yeri
       // değil: gösterilen Toplam / Tahsil Edilen / Kalan kuyruktan (S129 = A), detailView kuyruk görünümüne bağlı (yukarıdaki sınama).
-      ["server/routes/plans.mjs", ["assertRoom", "cutTargets", "dueItems", "heldLedger", "list", "openItems", "shape", "summariesByAccount"]],
+      // withPast (2.5.5 para-1; S-KD3-3 = a): devirle gelen kartta 'hangi taksit açık' geçmişle okunur — yalnız ownNext ve satırların ownRemaining'i; gösterilen toplamlar yine kuyruktan.
+      ["server/routes/plans.mjs", ["assertRoom", "cutTargets", "dueItems", "heldLedger", "list", "openItems", "shape", "summariesByAccount", "withPast"]],
     ]);
     // Rapor Merkezi: kartın kendi hesabını kuran HER satır aynı satırda (viewOf) ya da hemen ardından (queueLedger) kuyruk görünümüne geçer.
     const rc = read("server/routes/report-center.mjs").split(/\r?\n/);

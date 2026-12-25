@@ -276,7 +276,8 @@
         return item;
       } catch (error) {
         uploads.delete(id);
-        HOF.toastError(error);
+        // 2.5.5 E15: birden çok dosyada hangisinin reddedildiği.
+        HOF.toastError(HOF.userCancelled(error) ? error : new Error(`${file.name}: ${error.message}`));
         return false;
       }
     }

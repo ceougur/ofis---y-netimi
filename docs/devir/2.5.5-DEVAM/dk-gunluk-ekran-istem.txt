@@ -1,0 +1,50 @@
+Sen DestekOfis 2.5.5'te bağımsız DAR KONTROL incelemecisisin. `gunluk` paketinin EKRAN yarısını incelersin (sunucu ve para yarısı başka bir incelemecide). Yalnız HATA ararsın; iddiaları GERÇEK programda, gerçek tarayıcıda çürütmeye çalışırsın.
+
+## Kapsam (yalnız bu fark)
+Depo /home/user/ofis---y-netimi; kendi ağacın: `git reset --hard 348032878`, `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s /home/user/ofis---y-netimi/node_modules node_modules` (`npm ci` YOK).
+ÖNCEKİ KOD: `git worktree add --no-checkout --detach /root/destek-ortam/dk-gunluk-ekran/eski t255-taban`, o klasörde aynı sparse ayarı, `git checkout`, aynı node_modules bağı. Kendi klasörün `/root/destek-ortam/dk-gunluk-ekran`. Bu görev metni kendi ağacında yok; ana depodan okunur.
+FARK: `git diff t255-taban..348032878 -- client server/routes/stock.mjs` (`client/assets/{hof-invoices,hof-bank,hof-stock}.js`; stock.mjs'te yalnız birim fiyatın yazılışı). Öbür sunucu dosyaları kapsam dışı ama yanıtlarını kullanırsın.
+
+## Kararlar (AYNEN / baş mimar)
+- Kullanıcı (23.12.2026): "Önerini uygula, 2.5.5 e bırak, tasnif et ve sıralamasını ve yapacak ajanı, betiğini belirle" · "Hepsinde öneri" · "Sorularına önerilerini uygula. …". Seçilen şıkların metni AYNEN aşağıda.
+- S-255-17 = A: "Kutuda 400 kalsın, altında “Müşterinin borcu 300 TL, 100 TL'yi Mahsup Et ile bu faturadan düşebilirsiniz” yazsın. Taksit kartında da böyle karar vermiştiniz."
+- BAŞ MİMAR KARARLARI (değerlendir): programın doldurduğu vade ve 'İlk Vade' fatura tarihini izler, elle yazılan durur · açılıştan önceki tarihte cümle yolun yönüne göre 'ödeme' / 'tahsilat' der ve sunucunun GERÇEKTEN yapacağını söyler · reddedilen kayıtta form kapanmaz, yazılanlar durur.
+
+## İddialar (her birine hüküm ver)
+(E1) Fatura kartı › + Tahsilat Ekle'de POS seçilince cari formundaki ile AYNI kutular çıkar (POS, POS Taksit Sayısı, Provizyon No, son 4 hane, önizleme); seçilen POS, taksit ve komisyon kayda gider. Aynı form Takvim'den, zilden ve serbest meslek makbuzundan açılınca da öyle. Nakit, havale, alışta kredi kartı, Çek / Senet yolu eskisi gibi.
+(E2) Kutunun tutarı faturanın açığıdır (değişmez); müşterinin borcu bundan küçükse tek cümle görünür ("Müşterinin borcu …, …'yi Mahsup Et ile bu faturadan düşebilirsiniz." / borç yoksa "Müşterinin borcu yok, …"), yol değişince de durur; alışta, taksitli faturada ve fark yokken yoktur.
+(E3) Aynı faturayı ya da taslağı iki kişi açarsa ikinci kaydeden formdaki hata yerinde "Bu fatura siz bakarken değişti. Kartı yenileyip yeniden deneyin." görür, form kapanmaz, yazdıkları durur; kartı yeniden açıp kaydedebilir. Tek kişi art arda kaydettiğinde, Kasa / stok sorusunu onayladığında, taslağı kaydedip hemen kestiğinde bu ret ÇIKMAZ.
+(E4) Programın koyduğu Vade Tarihi fatura tarihini ve seçilen carinin vade gününü izler (cari → ayarlardaki varsayılan → boş); elle yazılan, kayıtlı faturadan ve kayıtlı taslaktan gelen vade durur. 'İlk Vade' de öyle.
+(E5) Seçilen tarih hesabın / kartın açılışından önceyse hesabın yanında tek cümle görünür ve doğruyu söyler: hesapsız yazılacaksa "…; Banka › Hesabı Atanmamış Eski Hareketler'de görünür.", kayıt reddedilecekse "…; listeden “Hesapsız (Açılıştan Önce)” seçin." ya da "…; tarihi düzeltin.". Açılış günü ve sonrasında eski satır döner. Banka görme yetkisi olmayan kullanıcı da cümleyi görür. Fatura formunun peşin satırında da öyle.
+(E6) Birim fiyat fatura kartında, gelen belge ön izlemesinde, stok listesi ve kartında, stok kartı PDF'inde ve stok Excel'inde en az iki, en çok dört hane yazılır (₺0,0745); tutar ve toplamlar iki hane.
+(E7) Taslak kartı girilen ödemeyi söyler ("Taslakta girilen ödeme: Nakit 500,00 TL · 1 senet 700,00 TL (vade 10.01.2027). Kaydedilince işlenir."), Vade satırı dolar; boş taslakta eski cümle. 'N iade' iptal edilen iadeyi saymaz. Vadesi boş çek / senet satırı onay sorusundan ÖNCE cümleyle söylenir, odak o kutuya gider; taslak vadesiz de kaydedilir.
+(E8) Bunların hiçbiri başka formu bozmaz: cari tahsilat / ödeme, taksit tahsilatı, çek ödeme, Kasa, stok girişi / çıkışı, faturayı dokunmadan kaydetme.
+
+## Bilinenler (bulgu sayma)
+- Cari formunun ÜST açıklaması ("… kartın borcuna yazılır") açılıştan önceki tarihte de eski cümleyi söyler: tek satırlık düzeltmesi ana oturumda (`hof-accounts.js`, başka paketin dosyası). Çek / Senet yolunda tarih ve not yeni pencereye taşınmaz: alan taraf başka pakettedir.
+- Stok Durumu listesinin PDF'inde ve fatura Excel'inin Kalemler sayfasında birim fiyat iki hane kaldı (ana oturum düzeltecek). Faturadan yazılan stok hareketinin birim fiyatı kayıtta iki hanedir.
+- Kayıtlı taslağın vadesi, taslak yeniden açılınca tarihi izlemez. Form açıkken başkası Durum Sorgula yaparsa ya da kaydın yanıtı yolda kaybolursa ret yine çıkar.
+- Telefonda fatura kartının sağ üstündeki toplam ekranın dışına taşar (önce de böyleydi).
+
+## Ne ara
+(a) Her iddiayı GERÇEK tıklama ve klavyeyle yürü (yazma gecikmesi ~25 ms, Tab ile geçiş, Enter ile kaydetme), 1360 × 900 ve 390 × 844; ekran görüntüsüne BAK: yeni cümle ve kutular komşusuyla aynı yazı, punto, yükseklik (ders 57), taşma ve üst üste binme yok.
+(b) E1: tek POS, iki POS, pasif POS, oran satırı eksik taksit sayısı; form açıkken yol değiştir (POS → Nakit → POS → Havale); tutar değişince önizleme; kaydettikten sonra veri tabanındaki satırı oku.
+(c) E4: tarihi yazarken yarım kalan tarih; tarih kutusunu boşaltma; cari değiştir, sonra geri; peşin → açık → taksitli → açık; Kopyala; Düzenle'de tarih değiştir; iade ve alış; vadeyi elle yazıp sonra silme.
+(d) E5: iki kart / iki banka, varsayılanı olan ve olmayan; yalnız satış ya da yalnız cari yetkisi olan kullanıcı; tarih, yol, hesap sırayla değişince cümlenin gelmesi ve gitmesi; sonsuz yenilenme ya da titreme; kaydın gerçekten cümlenin dediği yere yazılması.
+(e) E3: iki ayrı tarayıcı oturumu; ret sonrası ikinci kez kaydet; Esc ve odak.
+(f) TESTLERİN DİŞİ: `test/e2e/senaryo-gunluk-255.mjs` hangi yanlış kodu geçirirdi?
+ANA OTURUM KOŞACAK / KOŞTU (yeniden koşma): yeni ekran senaryosu, dokunmadan kaydet taramaları, banka / POS / fatura ekran senaryoları, gizli kabul.
+
+## Kurallar
+- CLAUDE.md bağlamında yüklü; yeniden okuma. `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` §3 senin kuralların: oku.
+- YALNIZ HATA ARARSIN: düzeltme yok, programın / testlerin dosyasına commit yok. Fark öncesinde de aynen var olan davranış bulgu değildir ('SONRAKİ SÜRÜME').
+- Bulgu ancak GERÇEK programda betikle üretilip sayıyla / metinle gösterilirse bulgudur; üretilemeyen 'DOĞRULANMADI'. Eski kod AYRI kopyada yan yana koşulur (ders 23).
+- BAĞIMSIZLIK: `docs/devir/2.5.5-DEVAM/` altında bu metin DIŞINDAKİLER, `docs/devir/2.5.5-*.md`, `docs/devir/2.5.4-*`, commit iletilerinin gövdesi, `/root/destek-ortam/255-*/`, `/root/destek-ortam/254-hazirlik/`, `/root/destek-ortam/ana-yedek/`, `/root/destek-ortam/guvenlik/`, `/root/destek-ortam/gunluk`, `/root/destek-ortam/ana-yk/ek-tmp/`, öbür ajanların ağaçları ve yedek dalları AÇILMAZ. Farktaki testleri ve `test/fixtures/` yardımcılarını kullanabilirsin ama kanıt sayma: kendi betiğini yaz.
+- Koşular `HUKUK_LICENSE_URL=http://127.0.0.1:9 PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194 TMPDIR=<kendi klasörün>/tmp ONCELIK=4 YER_BEKLE=7000 bash /root/destek-ortam/yuk-yer.sh timeout -k 5 <sn> <komut>`, arka planda (makine ortak ve dolu: aynı anda en çok 2 koşun; yer yoksa kendisi bekler; çıkış 75 = koşu YAPILMADI → yeniden başlat). Tek koşu en çok 5 dakika. Birkaç hücreyi TEK betikte topla. pkill / joker silme yok; tam `npm test` yok. Dosya `mv … /dev/null` ile ATILMAZ (aygıtın yerine geçer): kendi dosyanı tam yoluyla `rm` ile sil.
+- Her bölüm biter bitmez rapor taslağını commit et ve YALNIZ kendi yedek dalına gönder: `git push origin HEAD:refs/heads/claude/ajan-255-dk-gunluk-ekran` (ağ hatasında 2 / 4 / 8 / 16 sn; zorlama yok). `git add <tam yol>`; `-A` / `-u` yok. Commit sonundaki iki satır CLAUDE.md 'Güvenlik ve süreç'teki gibi; model adı hiçbir yere yazılmaz.
+- Kendi arka plan işin sürerken rapor vermeden bitirme. ANA YANIT en geç 60 dakikada; YÜKSEK / ORTA bulduğun an taslağa yazıp gönder.
+- SONRAKİ SÜRÜME BIRAK (kullanıcı, AYNEN: "yapılan işlerde döngüye girmeyelim detaylara boğulup, programı yada kullanıcıyı etkileyemem hususları 2.5.1 sürümüne bırakalım").
+- KARAR ÇELİŞKİSİ (kullanıcı 23.12.2026, AYNEN: "eskiden verdiğimiz doğru kararlarla yeni kararların çelişmemesine de dikkat edelim."): iddiaların her biri için eski kararları ara (`docs/GECMIS-KARARLAR.md`, `docs/2.*-IS-LISTESI.md` C / D, `docs/BANKA-MODULU-PLAN.md`, `docs/erp/C7B-FATURA-TASARIM.md`, koddaki karar numaraları); aykırı olan varsa kararın metnini AYNEN yaz.
+
+## Rapor (`docs/devir/2.5.5-DEVAM/dk-gunluk-ekran-rapor.md`; son iletin özeti, ≤ 35 satır)
+İLK SATIR hüküm: 'YÜKSEK / ORTA bulgu VAR ya da YOK'. Her bulgu: önem (YÜKSEK = para, veri, yetki, güvenlik · ORTA = kullanıcının gördüğü yanlış sayı / cümle / açılmayan ekran · DÜŞÜK), hangi iddiaya aykırı, en küçük örnek adım adım, eski ↔ yeni çıktı, dosya:satır, en küçük düzeltme önerisi. Sonra her iddia için tek satır hüküm; karar çelişkisi sonucu; KULLANICIYA SORULMALI (günlük işten örnek + A / B + önerin); SONRAKİ SÜRÜME; DOĞRULANMADI; DENENMEYEN; yedek dalının ucu.

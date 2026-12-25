@@ -753,6 +753,9 @@
     // v2.1.0: banka yazımları (hesap, açılış, sihirbaz; sonraki aşamalarda hareket, transfer) Banka penceresini ve para gösteren her
     // pencereyi yeniler.
     [/^\/api\/workspace\/bank\b/, ["bank", "cash", "accounts", "invoices", "plans", "cheques"]],
+    // 2.5.5: yalnız ana defteri değiştiren yazımlar (KDV mahsubu ve geri alınması; Yönetim'in fişleri ve ters kaydı) — açık raporu ilgilendirir, öbür pencereler yenilenmez.
+    [/^\/api\/workspace\/tax\/vat-offset\b/, ["ledger"]],
+    [/^\/api\/admin\/ledger\/(vouchers\/[^/]+\/reverse|rule-diff-correction|opening-match)$/, ["ledger"]],
   ];
   // 2.4.3 H2 (fatura yükte hız testi): yalnız hesaplayan / ön izleyen POST istekleri (fatura toplamı, e-Belge görünüm ön izlemesi, Excel
   // ön izlemeleri) hiçbir şey yazmaz. Önceden faturada her Tab / miktar değişikliğinde (POST /invoices/calc) "bu ekranda para/stok değişti"

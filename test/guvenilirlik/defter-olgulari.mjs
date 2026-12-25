@@ -13,6 +13,7 @@ import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { createStore } from "../../server/lib/db.mjs";
 import { CHART } from "../../server/lib/general-ledger.mjs";
+import { DEGISEN_ADLAR } from "../fixtures/hesap-adlari-255.mjs";
 import { apiFacts } from "./olgular.mjs";
 
 const cents = value => Math.round(Number(value || 0) * 100);
@@ -156,6 +157,8 @@ export function normDocumentNames(text) {
   out = out.split("Genel Giderler ve Alış Faturaları").join("770-AD").split("Genel Yönetim Giderleri").join("770-AD");
   // 2.5.0 Ç5-A (§2.1, bilerek): 500'ün adı Tek Düzen adı "Sermaye" (önceden "Açılış ve Devir Bakiyeleri") — yalnız TAM ad (JSON değeri, tırnaklı): "Sermaye Yedekleri" vb. dokunulmaz.
   out = out.split('"Açılış ve Devir Bakiyeleri"').join('"500-AD"').split('"Sermaye"').join('"500-AD"');
+  // 2.5.5 (S-MMI-3 = A, bilerek): 600 "Yurt İçi Satışlar", 602 "Diğer Gelirler (Taksitli Satış, Kayıt Tahsilatları)" — önceden "… (Stok)" ve "(Hizmet, …". Tutar ve kod değişmez.
+  for (const [code, { eski, yeni }] of Object.entries(DEGISEN_ADLAR)) out = out.split(eski).join(`${code}-AD`).split(yeni).join(`${code}-AD`);
   return out;
 }
 /** Mizan hesapları (TL): 121 → 101, 321 → 103 katlanır; ad eski ad. Dönüş aynı biçim (TL), kod sırasıyla. */
@@ -494,6 +497,9 @@ export async function ledgerFacts(api, { fold: foldOf = null } = {}) {
       770: ["Genel Yönetim Giderleri", "Genel Giderler ve Alış Faturaları"],
       // 2.5.0 Ç5-A (§2.1, bilerek): 500'ün adı Tek Düzen adı "Sermaye" (önceden "Açılış ve Devir Bakiyeleri"); açılışlar 519'a (K1) — kod ve tutar katlamayla.
       500: ["Sermaye", "Açılış ve Devir Bakiyeleri"],
+      // 2.5.5 (S-MMI-3 = A, bilerek): 600 ve 602'nin adı değişti; kod ve tutarlar aynı.
+      600: [DEGISEN_ADLAR[600].yeni, DEGISEN_ADLAR[600].eski],
+      602: [DEGISEN_ADLAR[602].yeni, DEGISEN_ADLAR[602].eski],
     };
     const rows = folded ? folded.map(row => (LEGACY_NAMES[String(row[0])]?.[0] === row[1] ? [row[0], LEGACY_NAMES[String(row[0])][1], ...row.slice(2)] : row)) : legacy.rows;
     reports[id] = { total: folded ? folded.length : legacy.total, rows: digest(rows), footer: id === "hesap-mizani" ? c5a.footer : legacy.footer, summary: id === "hesap-mizani" ? c5a.summary : legacy.summary };

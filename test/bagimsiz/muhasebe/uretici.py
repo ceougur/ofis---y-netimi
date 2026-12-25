@@ -446,7 +446,7 @@ class Uretici:
 
     def b20_iptal_ve_adimlar(self, yil, adimsiz=False):
         """Bakım 20 (README İ20-1): Aralık mahsubundan SONRA B20A1 iptal (GERİYE TARİHLİ GİRİŞ — yerinde); adımlar: Aralık Geri Al → yeniden mahsup. Rastgele sayı tüketmez."""
-        self.ekle("iptal", kaynak="B20A1", geriye_tarihli=True)
+        self.ekle("iptal", kaynak="B20A1", geriye_tarihli=True, yedekten=True)      # bakım 23 (README İ23-2): güncellemeden önce iptal edilmiş
         if not adimsiz:
             self.ekle("kdv_mahsup_geri_al", ay=f"{yil}-12", geriye_tarihli=True)
             self.ekle("kdv_mahsup", ay=f"{yil}-12", geriye_tarihli=True)
@@ -532,6 +532,10 @@ class Uretici:
         o = {"cari": c, "yol": "havale", "banka": "B1", "tutar": self.r15.randrange(100000, 2000000, 100), "gider_odemesi": True}
         if tur is not None:
             o["gider_adi"] = tur
+        if t > f"{self.yil}-12-31" and not any(x["tur"] == "devir" for x in self.olaylar):
+            # bakım 25 (README İ25-6): K sonrası tarihli ama devirden ÖNCE yazılan işaretli ödeme üretilmez (rastgele sayılar yine tüketilir). A kayıtta sabittir: devirli dosyada kilit yokken,
+            # devirsiz eşte (`devirsiz`) K kilidinden sonra ölçülür — eş aynı yazılışı anlatamaz; sınıfın elle testi test_gider_devirden_once_yazilan
+            return
         self.no15 = getattr(self, "no15", 0) + 1               # ayrı sayaç: ana akışın kimlikleri değişmez
         self.ekle("odeme", t, id=f"GO{self.no15}", **o)
 

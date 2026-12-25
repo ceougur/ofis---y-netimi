@@ -14,6 +14,7 @@
 //   defterdeki 190'dan — o it'ler chainAndPreview ile iki sayıyı ayrı ayrı (elle) denetler. Tur 1 kodunda (A) kırmızı: Kasım "önceki 1.960" (B 1.560), 002 Haziran 2.000 (B 800),
 //   002 Nisan 800 (B 1.000). Hiç mahsupsuz zincir, kopuk zincir ve A = B değişmezi: test/kdv-ozeti-zincir-251.test.mjs.
 import assert from "node:assert/strict";
+import { kdvKaldir } from "./fixtures/kdv-azalt-255.mjs";
 import { after, before, describe, it } from "node:test";
 import { createUser } from "./helpers.mjs";
 import { apiOf, boot, integrityOk, must, pdfText, xlsxSheets } from "./banka-210-ortak.mjs";
@@ -308,7 +309,8 @@ describe("2.5.1 M1 — KDV Özeti: Önceki Dönemden Devreden KDV ve mahsup form
     const viaApi = id ? null : (await must("fatura listesi", api.get(amp(`${INV}?q=KD-TEV-1`, q2)))).invoices?.find(item => item.number === "KD-TEV-1")?.id;
     const target = id || viaApi;
     assert.ok(target, "tevkifatlı alış bulundu");
-    await must("İptal Et", api.post(amp(`${INV}/${target}/cancel`, q2), { reason: "Hatalı fatura", payments: "drop", refund: "none" }));
+    // S-MMI-1 = A (2.5.5): azalış Düzenle ile (iptal belgenin ayını artık değiştirmez).
+    await must("Düzenle (KDV'siz)", kdvKaldir(api, target, url => amp(url, q2)));
     // Elle: Nisan 191 = 200 (dönemi Nisan'a alınan alış) − 400 (Mart mahsubundan sonra azalan) = −200; devreden 1.000 (Mart mahsubu) → 0 − (−200) − 1.000 = −800.
     const apr = await sameAsPreview("2026-04", q2);
     assert.deepEqual([apr.value("Önceki Dönemden Devreden KDV"), apr.value("Ödenecek KDV"), apr.value("Sonraki Döneme Devreden KDV")], [100000, 0, 80000], "Nisan (S4 taşıması)");

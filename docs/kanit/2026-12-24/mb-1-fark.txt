@@ -1,0 +1,128 @@
+FARK — t255-taban (b1d28b5cc) ↔ bakım 23 beklenenleri; betik: iki klasörün beklenen dosyaları anahtar anahtar
+Her değişen senaryonun açıklaması başlığında; açıklaması olmayan değişen senaryo: 0 (BEKLENMEYEN 0)
+
+kalkan senaryo []
+yeni senaryo 26
+ortak 278
+## s07-duzenle-iptal-sil-kilit girdi_degisti=True fark=14  — iptal ters kaydı (İ23-1): iptal edilen fatura deftere iki maddeyle girer; bakiye aynı, borç / alacak toplamı artar
+   /dallar/A/raporlar/mz/ana/120/alacak 0 → 120000
+   /dallar/A/raporlar/mz/ana/120/borc 96000 → 216000
+   /dallar/A/raporlar/mz/ana/391/alacak 16000 → 36000
+   /dallar/A/raporlar/mz/ana/391/borc 0 → 20000
+   /dallar/A/raporlar/mz/ana/600/alacak 80000 → 180000
+   /dallar/A/raporlar/mz/ana/600/borc 0 → 100000
+   /dallar/A/raporlar/mz/satirlar/120|C1/alacak 0 → 120000
+   /dallar/A/raporlar/mz/satirlar/120|C1/borc 96000 → 216000
+   /dallar/A/raporlar/mz/satirlar/391/alacak 16000 → 36000
+   /dallar/A/raporlar/mz/satirlar/391/borc 0 → 20000
+   /dallar/A/raporlar/mz/satirlar/600/alacak 80000 → 180000
+   /dallar/A/raporlar/mz/satirlar/600/borc 0 → 100000
+   /dallar/A/raporlar/mz/toplam/alacak 96000 → 336000
+   /dallar/A/raporlar/mz/toplam/borc 96000 → 336000
+## s119-a2-s210-s211-kart-kapanir girdi_degisti=True fark=14  — aynı
+   /dallar/A/raporlar/mz/ana/120/alacak 30000 → 230000
+   /dallar/A/raporlar/mz/ana/120/borc 80000 → 280000
+   /dallar/A/raporlar/mz/ana/600/alacak 20000 → 220000
+   /dallar/A/raporlar/mz/ana/600/borc 0 → 200000
+   /dallar/A/raporlar/mz/satirlar/120|C1/alacak 30000 → 80000
+   /dallar/A/raporlar/mz/satirlar/120|C1/borc 40000 → 90000
+   /dallar/A/raporlar/mz/satirlar/120|C2/alacak 0 → 90000
+   /dallar/A/raporlar/mz/satirlar/120|C2/borc 20000 → 110000
+   /dallar/A/raporlar/mz/satirlar/120|C3/alacak 0 → 60000
+   /dallar/A/raporlar/mz/satirlar/120|C3/borc 20000 → 80000
+   /dallar/A/raporlar/mz/satirlar/600/alacak 20000 → 220000
+   /dallar/A/raporlar/mz/satirlar/600/borc 0 → 200000
+   /dallar/A/raporlar/mz/toplam/alacak 110000 → 510000
+   /dallar/A/raporlar/mz/toplam/borc 110000 → 510000
+## s121-a5-s220-kart-kapat-onceden-gecikmis girdi_degisti=True fark=18  — kapalı karta tahsilat reddi (İ23-16): 200,00 tahsilat girmez
+   /dallar/A/raporlar/ak1c/0/kalan 10000 → 30000
+   /dallar/A/raporlar/g1c/detay/0/kalan 10000 → 30000
+   /dallar/A/raporlar/g1c/gecikmis 40000 → 60000
+   /dallar/A/raporlar/mz/ana/100/bakiye 80000 → 60000
+   /dallar/A/raporlar/mz/ana/100/borc 80000 → 60000
+   /dallar/A/raporlar/mz/ana/120/alacak 80000 → 60000
+   /dallar/A/raporlar/mz/ana/120/bakiye 100000 → 120000
+   /dallar/A/raporlar/mz/satirlar/100/bakiye 80000 → 60000
+   /dallar/A/raporlar/mz/satirlar/100/borc 80000 → 60000
+   /dallar/A/raporlar/mz/satirlar/120|C1/alacak 50000 → 30000
+   /dallar/A/raporlar/mz/satirlar/120|C1/bakiye 40000 → 60000
+   /dallar/A/raporlar/mz/toplam/alacak 260000 → 240000
+   /dallar/A/raporlar/mz/toplam/borc 260000 → 240000
+   /dallar/A/redler [] → —
+   /dallar/A/redler/0/kod — → KART_KAPALI
+   /dallar/A/redler/0/neden — → TK1
+   /dallar/A/redler/0/olay — → 13
+   /dallar/A/redler/0/tur — → tahsilat
+## s127-kd-kapali-odenmis-kart-devir girdi_degisti=True fark=0  — yalnız girdi (iptal günü ya da `yedekten: true`); sayı değişmedi
+## s129-kd-k-oncesi-kayit-devir-tabani girdi_degisti=True fark=0  — yalnız girdi (iptal günü ya da `yedekten: true`); sayı değişmedi
+## s198a1-b20-ocak-mahsup-sonra-azalis-buyuk-alis girdi_degisti=True fark=0  — yalnız girdi (iptal günü ya da `yedekten: true`); sayı değişmedi
+## s198a1d-b20-ocak-mahsup-sonra-azalis-buyuk-alis-devirsiz girdi_degisti=True fark=0  — yalnız girdi (iptal günü ya da `yedekten: true`); sayı değişmedi
+## s198a2-b20-ocak-mahsup-sonra-azalis-kucuk-alis girdi_degisti=True fark=0  — yalnız girdi (iptal günü ya da `yedekten: true`); sayı değişmedi
+## s198a2d-b20-ocak-mahsup-sonra-azalis-kucuk-alis-devirsiz girdi_degisti=True fark=0  — yalnız girdi (iptal günü ya da `yedekten: true`); sayı değişmedi
+## s199b1-b20-azalis-ocak-mahsubundan-once girdi_degisti=True fark=0  — yalnız girdi (iptal günü ya da `yedekten: true`); sayı değişmedi
+## s199b1d-b20-azalis-ocak-mahsubundan-once-devirsiz girdi_degisti=True fark=0  — yalnız girdi (iptal günü ya da `yedekten: true`); sayı değişmedi
+## s199b2-b20-azalis-ocak-mahsubundan-once-gec-alis girdi_degisti=True fark=0  — yalnız girdi (iptal günü ya da `yedekten: true`); sayı değişmedi
+## s199b2d-b20-azalis-ocak-mahsubundan-once-gec-alis-devirsiz girdi_degisti=True fark=0  — yalnız girdi (iptal günü ya da `yedekten: true`); sayı değişmedi
+## s200-b20-onceki-yil-azalis-k-mahsuplarindan-sonra girdi_degisti=True fark=0  — yalnız girdi (iptal günü ya da `yedekten: true`); sayı değişmedi
+## s200d-b20-onceki-yil-azalis-devirsiz girdi_degisti=True fark=0  — yalnız girdi (iptal günü ya da `yedekten: true`); sayı değişmedi
+## s201a-b20-aralik-azalis-iptal girdi_degisti=True fark=0  — yalnız girdi (iptal günü ya da `yedekten: true`); sayı değişmedi
+## s202e2-b20-azalis-mahsuptan-once girdi_degisti=True fark=0  — yalnız girdi (iptal günü ya da `yedekten: true`); sayı değişmedi
+## s202e4-b20-onceki-yil-azalis-k-mahsuplarindan-once girdi_degisti=True fark=0  — yalnız girdi (iptal günü ya da `yedekten: true`); sayı değişmedi
+## s205-b21-devirsiz-adimsiz-ocak-mahsubu-aralik-artigini-icermez girdi_degisti=True fark=0  — yalnız girdi (iptal günü ya da `yedekten: true`); sayı değişmedi
+## s206-b21-k2-mahsuplu-ay-azalis-devri-durdurur girdi_degisti=True fark=0  — yalnız girdi (iptal günü ya da `yedekten: true`); sayı değişmedi
+## s208-b21-k-aralik-mahsubu-yok-onceki-yil-artigi girdi_degisti=True fark=0  — yalnız girdi (iptal günü ya da `yedekten: true`); sayı değişmedi
+## s208d-b21-k-aralik-mahsubu-yok-onceki-yil-artigi-devirsiz girdi_degisti=True fark=0  — yalnız girdi (iptal günü ya da `yedekten: true`); sayı değişmedi
+## s212a-b22-k2-azalis-k-araligi-duser-devirli girdi_degisti=True fark=0  — yalnız girdi (iptal günü ya da `yedekten: true`); sayı değişmedi
+## s212d-b22-k2-azalis-k-araligi-duser-devirsiz girdi_degisti=True fark=0  — yalnız girdi (iptal günü ya da `yedekten: true`); sayı değişmedi
+## s30-kilit-kural-farki-kg15 girdi_degisti=False fark=4  — Gelir Tablosu / Bilanço'da Kural Farkı nedeni (İ23-15)
+   /dallar/A/raporlar/bil0331/kesin_degil [] → —
+   /dallar/A/raporlar/bil0331/kesin_degil/0 — → KURAL_DEGISIKLIGI_FARKI
+   /dallar/KG15=B/raporlar/gt/kesin_degil [] → —
+   /dallar/KG15=B/raporlar/gt/kesin_degil/0 — → KURAL_DEGISIKLIGI_FARKI
+## s44-s5-iptalde-avans girdi_degisti=True fark=14  — aynı
+   /dallar/A/raporlar/mz/ana/120/alacak 20000 → 120000
+   /dallar/A/raporlar/mz/ana/120/borc 0 → 100000
+   /dallar/A/raporlar/mz/ana/600/alacak — → 100000
+   /dallar/A/raporlar/mz/ana/600/bakiye — → 0
+   /dallar/A/raporlar/mz/ana/600/borc — → 100000
+   /dallar/A/raporlar/mz/ana/600/devir — → 0
+   /dallar/A/raporlar/mz/satirlar/120|C1/alacak 20000 → 120000
+   /dallar/A/raporlar/mz/satirlar/120|C1/borc 0 → 100000
+   /dallar/A/raporlar/mz/satirlar/600/alacak — → 100000
+   /dallar/A/raporlar/mz/satirlar/600/bakiye — → 0
+   /dallar/A/raporlar/mz/satirlar/600/borc — → 100000
+   /dallar/A/raporlar/mz/satirlar/600/devir — → 0
+   /dallar/A/raporlar/mz/toplam/alacak 20000 → 220000
+   /dallar/A/raporlar/mz/toplam/borc 20000 → 220000
+## s58-r9-kartli-fatura-sil-iptal girdi_degisti=True fark=16  — aynı
+   /dallar/A/raporlar/mz/ana/120/alacak 3000 → 13000
+   /dallar/A/raporlar/mz/ana/120/borc 2000 → 12000
+   /dallar/A/raporlar/mz/ana/600/alacak — → 10000
+   /dallar/A/raporlar/mz/ana/600/bakiye — → 0
+   /dallar/A/raporlar/mz/ana/600/borc — → 10000
+   /dallar/A/raporlar/mz/ana/600/devir — → 0
+   /dallar/A/raporlar/mz/satirlar/120|C2/alacak 0 → 4000
+   /dallar/A/raporlar/mz/satirlar/120|C2/borc 2000 → 6000
+   /dallar/A/raporlar/mz/satirlar/120|C3/alacak 3000 → 9000
+   /dallar/A/raporlar/mz/satirlar/120|C3/borc 0 → 6000
+   /dallar/A/raporlar/mz/satirlar/600/alacak — → 10000
+   /dallar/A/raporlar/mz/satirlar/600/bakiye — → 0
+   /dallar/A/raporlar/mz/satirlar/600/borc — → 10000
+   /dallar/A/raporlar/mz/satirlar/600/devir — → 0
+   /dallar/A/raporlar/mz/toplam/alacak 5000 → 25000
+   /dallar/A/raporlar/mz/toplam/borc 5000 → 25000
+## s69-s15-kartli-fatura-iptal girdi_degisti=True fark=10  — aynı
+   /dallar/A/raporlar/mz/ana/120/alacak 7000 → 19000
+   /dallar/A/raporlar/mz/ana/120/borc 10000 → 22000
+   /dallar/A/raporlar/mz/ana/600/alacak 10000 → 22000
+   /dallar/A/raporlar/mz/ana/600/borc 0 → 12000
+   /dallar/A/raporlar/mz/satirlar/120|C1/alacak 4000 → 16000
+   /dallar/A/raporlar/mz/satirlar/120|C1/borc 4000 → 16000
+   /dallar/A/raporlar/mz/satirlar/600/alacak 10000 → 22000
+   /dallar/A/raporlar/mz/satirlar/600/borc 0 → 12000
+   /dallar/A/raporlar/mz/toplam/alacak 17000 → 41000
+   /dallar/A/raporlar/mz/toplam/borc 17000 → 41000
+## s90-s53-kilitli-gecmis-yil girdi_degisti=False fark=2  — Gelir Tablosu'nda Kural Farkı nedeni (İ23-15, K-3)
+   /dallar/A/raporlar/gt25/kesin_degil [] → —
+   /dallar/A/raporlar/gt25/kesin_degil/0 — → KURAL_DEGISIKLIGI_FARKI
+fark olan senaryo 29

@@ -12,6 +12,8 @@ export const PENCERELER = [
   { dosya: "hof-accounts.js", pencere: "Cari hareketi: Ödeme, Kredi Kartına İade, İade Geri Ödemesi", adim: "hareket-odeme", cagri: 0 },
   { dosya: "hof-accounts.js", pencere: "Cari hareketi: Ödeme (POS İadesi)", adim: "hareket-pos-iadesi", cagri: 0 },
   { dosya: "hof-accounts.js", pencere: "Cari hareketi: şüpheli carisinde tahsilat", adim: "hareket-supheli", cagri: 0 },
+  { dosya: "hof-accounts.js", pencere: "Ödemeyi Düzelt › Gider Ödemesi (Karşılığını da Yaz)", adim: "gider-odemesi", cagri: 0 },
+  { dosya: "hof-accounts.js", pencere: "Alacak Kaydını Düzelt › Neden", adim: "alacak-nedeni", cagri: 0 },
   { dosya: "hof-accounts.js", pencere: "Pasife Al / Etkinleştir", neden: "Tek alan (durum) değiştiren düğme; penceresi ve kutusu yok, gövdesi yalnız { status }." },
   // ---------- Taksitler ----------
   { dosya: "hof-plans.js", pencere: "Kartı Düzenle", adim: "taksit-karti" },

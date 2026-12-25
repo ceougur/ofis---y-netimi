@@ -1,0 +1,32 @@
+{
+  "ad": "fatura-2-dar-3",
+  "komut": "node --test --test-concurrency=2 --test-reporter=tap test/banka-210-kapi.test.mjs test/banka-230-supheli-bozma.test.mjs test/c7b-kdv-donemi-250.test.mjs test/ci-kapi-listesi.test.mjs test/devir-d3-supheli.test.mjs test/guvenilirlik-221-ariza.test.mjs test/guvenilirlik-221-rastgele.test.mjs test/kasa-acilis-silinenler-ozet-b8-250.test.mjs test/kdv-ozeti-karma-251.test.mjs test/kdv-ozeti-mahsup-sonrasi-251.test.mjs test/kdv-ozeti-uyusmazlik-yonu-251.test.mjs test/kilit-izi-alanlar-250.test.mjs test/mutabakat-araci-uyari-250.test.mjs test/numara-silinen-244.test.mjs test/silinenler-donem-kilidi-244.test.mjs test/supheli-230-karar.test.mjs test/supheli-230-yargic.test.mjs test/supheli-degersiz-iptal-iade-m2t2-251.test.mjs test/supheli-degersiz-m2t5-251.test.mjs test/supheli-degersiz-siniri-m2-251.test.mjs test/supheli-ileti-b8-250.test.mjs test/yazim-duzeni.test.mjs",
+  "commit": "ad5e61cbd1087d637d21ec449ffc098236539a11",
+  "dal": "worktree-agent-a971564e99c374cc0",
+  "kirli": 1,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T16:10:38.356Z",
+  "sure_sn": 216.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 257,
+    "gecen": 257,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/fatura-2/kanit/2026-12-24/fatura-2-dar-3.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a971564e99c374cc0",
+  "ham_cikti_sha256": "5d6b8666a0274c27dbedc7db5c9122845821c6be8f37a5867a5f89d81418e4f4",
+  "ham_cikti_bayt": 109831
+}

@@ -1,0 +1,176 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "k49-11-c5c-karsiligi-yazilmamis-odeme-hatirlatma",
+ "bugun": "2027-01-20",
+ "aciklama": "2.5.5 bakım 49 (KARARLAR §61 Y49-4; KULLANICI 1.4 A): Diğer türündeki cariye yapılmış, karşılığı yazılmamış ödeme hatırlatmaya sayılmaz; bakiye ve cari gecikmişi değişmez. HA yalnız ödeme 9.000 → gitmez; HB + 500 vadeli borç → 500 gider; HC 6.000'inin karşılığı Alacak Yaz ile sonradan yazılmış; HD tamamı Karşılığını Yaz ile; HE Müşteri, 500 borç (değişmeyen eş); HF Müşteri, 500 ödeme → görünür. Beklenenler ELLE. DERS 59 — hangi yanlış kod bu testi geçerdi? Ödemeyi sayan yol HA'da 9.000, HB'de 9.500 gönderir; Diğer türünü bütünüyle eleyen yol HB'yi göndermez; bütün ödemeleri çıkaran yol HF'yi göndermez; gecikmişi de düşüren yol HA gecikmişinde ayrılır.",
+ "dayanak": "KARARLAR §61 Y49-4; §43 Y31-2 / Y31-6",
+ "adimlar": [
+  {
+   "id": "c-HA",
+   "islem": "cari_ac",
+   "ad": "HA",
+   "isim": "Kb49 HA",
+   "tarih": "2026-12-01",
+   "tur": "diger"
+  },
+  {
+   "id": "c-HB",
+   "islem": "cari_ac",
+   "ad": "HB",
+   "isim": "Kb49 HB",
+   "tarih": "2026-12-01",
+   "tur": "diger"
+  },
+  {
+   "id": "c-HC",
+   "islem": "cari_ac",
+   "ad": "HC",
+   "isim": "Kb49 HC",
+   "tarih": "2026-12-01",
+   "tur": "diger"
+  },
+  {
+   "id": "c-HD",
+   "islem": "cari_ac",
+   "ad": "HD",
+   "isim": "Kb49 HD",
+   "tarih": "2026-12-01",
+   "tur": "diger"
+  },
+  {
+   "id": "c-HE",
+   "islem": "cari_ac",
+   "ad": "HE",
+   "isim": "Kb49 HE",
+   "tarih": "2026-12-01"
+  },
+  {
+   "id": "c-HF",
+   "islem": "cari_ac",
+   "ad": "HF",
+   "isim": "Kb49 HF",
+   "tarih": "2026-12-01"
+  },
+  {
+   "id": "b-HB",
+   "islem": "borc",
+   "cari": "HB",
+   "tutar": "500",
+   "tarih": "2027-01-02",
+   "vade": "2027-01-02"
+  },
+  {
+   "id": "b-HE",
+   "islem": "borc",
+   "cari": "HE",
+   "tutar": "500",
+   "tarih": "2027-01-02",
+   "vade": "2027-01-02"
+  },
+  {
+   "id": "o-HA",
+   "islem": "odeme",
+   "cari": "HA",
+   "tutar": "9000",
+   "tarih": "2027-01-05"
+  },
+  {
+   "id": "o-HB",
+   "islem": "odeme",
+   "cari": "HB",
+   "tutar": "9000",
+   "tarih": "2027-01-05"
+  },
+  {
+   "id": "o-HC",
+   "islem": "odeme",
+   "cari": "HC",
+   "tutar": "9000",
+   "tarih": "2027-01-05"
+  },
+  {
+   "id": "o-HD",
+   "islem": "odeme",
+   "cari": "HD",
+   "tutar": "9000",
+   "tarih": "2027-01-05"
+  },
+  {
+   "id": "o-HF",
+   "islem": "odeme",
+   "cari": "HF",
+   "tutar": "500",
+   "tarih": "2027-01-05"
+  },
+  {
+   "id": "y-HC",
+   "islem": "alacak",
+   "cari": "HC",
+   "tutar": "6000",
+   "tarih": "2027-01-10"
+  },
+  {
+   "id": "z-HD",
+   "islem": "karsiligini_yaz",
+   "odemeler": [
+    "o-HD"
+   ],
+   "giderTuru": "Kira"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true,
+   "hatirlatma": {
+    "secim": [
+     "HA",
+     "HB",
+     "HC",
+     "HD",
+     "HE",
+     "HF"
+    ],
+    "elle": [],
+    "dis": {}
+   }
+  }
+ ],
+ "elleBeklenen": {
+  "k1:cari:HA:bakiye": 900000,
+  "k1:cari:HA:gecikmis": 900000,
+  "k1:cari:HB:bakiye": 950000,
+  "k1:cari:HB:gecikmis": 950000,
+  "k1:cari:HC:bakiye": 300000,
+  "k1:cari:HC:gecikmis": 300000,
+  "k1:cari:HD:bakiye": 0,
+  "k1:cari:HD:gecikmis": 0,
+  "k1:cari:HE:bakiye": 50000,
+  "k1:cari:HE:gecikmis": 50000,
+  "k1:cari:HF:bakiye": 50000,
+  "k1:cari:HF:gecikmis": 50000,
+  "k1:hatirlatma:HA:gider": false,
+  "k1:hatirlatma:HA:neden": "Gecikmiş Borç Yok",
+  "k1:hatirlatma:HC:gider": false,
+  "k1:hatirlatma:HC:neden": "Gecikmiş Borç Yok",
+  "k1:hatirlatma:HD:gider": false,
+  "k1:hatirlatma:HD:neden": "Gecikmiş Borç Yok",
+  "k1:hatirlatma:HB:gider": true,
+  "k1:hatirlatma:HB:tutar": 50000,
+  "k1:hatirlatma:HB:vade": "2027-01-02",
+  "k1:hatirlatma:HB:bakiye": 950000,
+  "k1:hatirlatma:HB:kalemSayisi": 1,
+  "k1:hatirlatma:HE:gider": true,
+  "k1:hatirlatma:HE:tutar": 50000,
+  "k1:hatirlatma:HE:vade": "2027-01-02",
+  "k1:hatirlatma:HE:bakiye": 50000,
+  "k1:hatirlatma:HE:kalemSayisi": 1,
+  "k1:hatirlatma:HF:gider": true,
+  "k1:hatirlatma:HF:tutar": 50000,
+  "k1:hatirlatma:HF:vade": "2027-01-05",
+  "k1:hatirlatma:HF:bakiye": 50000,
+  "k1:hatirlatma:HF:kalemSayisi": 1,
+  "k1:hatirlatma:giden": 3,
+  "k1:hatirlatma:elenen:Gecikmiş Borç Yok": 3,
+  "k1:hatirlatma:bilgi:vadesiz": 1
+ }
+}

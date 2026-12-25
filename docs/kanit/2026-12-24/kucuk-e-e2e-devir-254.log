@@ -1,0 +1,34 @@
+  ✓ 15: sayfa yenilendikten sonra kutu 001, Devri Başlat açık
+  ✓ 15: 002 yazınca Devri Başlat kapanır
+  ✓ 16: kartın söylediği düğme aynı ekranda: Devir Başlatılmadı Program ön izlemeyi yeniden başlattı; nedeni okuyun, yeni sayıları inceleyip devri yeniden onaylayın. Ön İzlemeden Sonra Kayıt Girildi Ne OlduOnayladığınız ön izlemeden (05.01.2027 …
+  ✓ 9: geri almadan önce satır yok
+  ✓ 14a: disk dolu: pencere 'durdu': Geri alma tamamlanmadı. Şirketin verisi değişmedi.Devri Durduran Nedenler 1 Diskte Yer Yok Ne OlduDevri geri almak için diskte en az 4,58 MB boş yer gerekiyor, 0,00 MB va…
+  ✓ 14a: durmuş işin kendi nedeni
+  ✓ 9: 002 geri alındı: pencere 'tamam': Devir geri alındı. 2026 yılının devri kaldırıldı; şirket devirden önceki hâline döndü.Geri almadan önceki hâlin yedeği: 24.12.2026 06:00 — Devri Geri Al Öncesi Yedek (202…
+  ✓ 9: 002'nin Durum satırı: 2026 yılının devri 05.01.2027 10:02 tarihinde geri alındı; şirket devirden önceki hâline döndü.
+  ✓ 9: 001'de satır yok
+  ✓ 13: yeniden devirden sonra satır görünmez
+  ✓ 10: program kapandı: pencere 'durdu': Geri alma tamamlanmadı. Devri Geri Alma Yarıda Kesildi Ne OlduDevri geri alma, şirketin dosyası değişmeden önce beklenmedik biçimde durdu (program kapandı ya da bilgisaya…
+  ✓ 10: yarıda kesildi, dört alan: Geri alma tamamlanmadı. Devri Geri Alma Yarıda Kesildi Ne OlduDevri geri alma, şirketin dosyası değişmeden önce beklenmedik biçimde durdu (program kapandı ya da bilgisayar yeniden başladı). Neden DuruyorYarım kalan geri alma uygulanmaz; şirket devirli hâlinde …
+  ✓ 10: Durum kartı: Son Devri Geri Alma Uygulanamadı05.01.2027 10:04 Devri Geri Alma Yarıda Kesildi Ne OlduDevri geri alma, şirketin dosyası değişmeden önce bek…
+  ✓ 10: arşiv durur
+  ✓ 11: kendiliğinden başlayamıyor: pencere 'hazirlandi': Devri geri alma hazırlandı. Programı kapatıp yeniden açın; 2026 yılının devri açılışta geri alınacak. O zamana kadar şirket devirli hâlindedir ve kayıt girilemez. Sonucu …
+  ✓ 11: ne yapılacağı yazılı, aynı şeyi söyleyen kart yok
+  ✓ 17: yöneticide yeni sekme (/admin.html#devir), sayfa yerinde
+  ✓ E3: Yönetim'de 1 yeni sekme (?sirket=sirket-001#devir), sayfa yerinde
+  ✓ 17: personelde düz yazı: Yönetim › Yıl Sonu Devri
+  ✓ 11: açılıştan sonra satır: 2026 yılının devri 05.01.2027 10:06 tarihinde geri alındı; şirket devirden önceki hâline döndü.
+2026-12-24T03:00:44.568Z [ERROR] Yedekten geri yükleme yapılamadı (destekofis-001-2026-12-24T03-00-40-393Z-devir-oncesi-2026.sqlite); sunucu mevcut veriyle açılıyor Error: Yedek dosyası okunamadı: file is not a database
+    at inspectBackup (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-aee2ff51a58fbecef/server/lib/company-backups.mjs:116:11)
+    at applyStagedRestore (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-aee2ff51a58fbecef/server/lib/company-backups.mjs:296:5)
+    at buildApp (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-aee2ff51a58fbecef/server/app.mjs:188:38)
+    at createApp (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-aee2ff51a58fbecef/server/app.mjs:126:17)
+    at ac (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-aee2ff51a58fbecef/test/e2e/senaryo-devir-254.mjs:41:9)
+    at yenidenAc (file:///home/user/ofis---y-netimi/.claude/worktrees/agent-aee2ff51a58fbecef/test/e2e/senaryo-devir-254.mjs:49:9)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+  ✓ 12: açılışta uygulanamadı: pencere 'durdu': Geri alma tamamlanmadı. Devri Geri Alma Program Açılırken Uygulanamadı Ne Olduİlk şirketin (001) 2026 devrini geri alma program açılırken uygulanamadı (program o sırada g…
+  ✓ 12: neden: Geri alma tamamlanmadı. Devri Geri Alma Program Açılırken Uygulanamadı Ne Olduİlk şirketin (001) 2026 devrini geri alma program açılırken uygulanamadı (program o sırada güncelleniyor, geri alma yarıda kesilmiş ya da hazı…
+  ✓ 17: oturumda ana hedef yeni sekmede oturumun adresiyle açılır (?hofCompany=sirket-06848e80-f9af-442f-82f8-0809723f7615&hofArchive=2026&yenile=yenile-2026)
+  ✓ 17: kapanmış oturumda 'Nereye' düz yazı
+  ✓ sayfa hatası yok
+senaryo-devir-254: 25 denetim geçti, 0 başarısız

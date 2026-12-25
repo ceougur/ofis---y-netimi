@@ -1,0 +1,158 @@
+{
+  "ad": "kucuk-e-ekran-eski",
+  "komut": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-kucuk-255.mjs",
+  "commit": "1598e7803a945139fa4b79d22ee4f2649bf275e2",
+  "dal": "worktree-agent-aee2ff51a58fbecef",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T02:35:06.276Z",
+  "sure_sn": 156.4,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 48,
+    "gecen": 20,
+    "basarisiz": 28,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 28 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "adım yarıda kaldı: page.waitForSelector: Timeout 20000ms exceeded. Call log:   - waiting for locator('.hof-auth-card h1') to be visible",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "eklenen sütun 6 sn içinde görünür",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Excel'den gelen: Ofis yöneticisi · kayıt satir:6205699c0374ebeb · Ofis yöneticisi tarafından",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "programdan açılan: Ofis yöneticisi · kayıt case-9127a229-5c11-4e82-b81e-59f0406e74a1 · Ofis yöneticisi tarafından",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "Dosya No'lu: Ofis yöneticisi · kayıt 2026/12 · Ofis yöneticisi tarafından",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "kaydı silinmiş: Ofis yöneticisi · kayıt case-0000-silinmis · Ofis yöneticisi tarafından",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "iç kod hiçbir satırda yok",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "adım yarıda kaldı: page.click: Timeout 20000ms exceeded. Call log:   - waiting for locator('.hof-modal-backdrop.is-visible:nth-last-child(1 of .hof-modal-backdrop.is-visible) [data-go=\"satir:6205699c0374ebeb\"]')",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "kasa 1366: + Tahsilat 40px, − Ödeme 40px, Bankadan Kasaya Aktar 40px, Kasadan Bankaya Yatır 40px, Vergi Ödemesi 40px, Açılış Bakiyesi 40px; taşma 0",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "kasa 390: + Tahsilat 52px, − Ödeme 52px, Bankadan Kasaya Aktar 52px, Kasadan Bankaya Yatır 52px, Vergi Ödemesi 52px, Açılış Bakiyesi 52px; taşma 318",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "taksit 390: + Yeni Kart 52px, + Toplu Taksitlendir 52px, Excel / Sheets’ten Yükle 52px, Son Aktarımlar 52px, Gruplar 52px; taşma 83",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "W1 gecikmesi yok: Sayın Borçlu Bir, yok vadesi geçmiş ödemeniz bulunmaktadır. Güncel borcunuz ₺900,00. Bilginize sunarız.",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "W4 alacaklı: Sayın Alacaklı Üç, hesabınızda güncel alacağınız ₺1.250,00. Ödemeniz için teşekkür ederiz.",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "W2 / W4 sıfır: Sayın Sıfır Dört, hesabınızda güncel bakiyeniz yok ₺0,00. Ödemeniz için teşekkür ederiz.",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "devir: Durduruldu: Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "değerler gecikirken: [{\"kapali\":false,\"yazi\":\"\"},{\"kapali\":false,\"yazi\":\"\"},{\"kapali\":false,\"yazi\":\"\"}]",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "üç Kaydet'e ve Enter'a basıldı: istek 4, ayarlar [\"\",\"warn\",\"auto\"]",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "adım yarıda kaldı: page.waitForFunction: Timeout 20000ms exceeded.",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "dokunmadan: {\"add\":[],\"remove\":[\"bank.statement\",\"bank.reconcile\"]}; listede 'Yetkiler 39/ 56−2'",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "bir kutu kaldırıldı: {\"add\":[],\"remove\":[\"bank.statement\",\"bank.reconcile\",\"stock.manage\"]}; listede 'Yetkiler 38/ 56−3'",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "E19b dokunmadan kaydet: {\"add\":[\"cash.manage\"],\"remove\":[]}",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "yeni sekme sayısı 0",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "dokunmadan Notu Kaydet: [{\"case_key\":\"2026/21\",\"note\":\"kapatıldı\"}]",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "kutuda: kapatıldı",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "0 neden: rozet rgb(179, 71, 58) / rgb(253, 238, 235), Uyarılar rgb(20, 43, 37) / rgb(244, 249, 245)",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/kucuk-e/kanit/2026-12-24/kucuk-e-ekran-eski.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aee2ff51a58fbecef",
+  "ham_cikti_sha256": "3eb60802b910395f7ad18f1c8d94840769f80f2168fc4a3dfe9d943c9fb7c4ab",
+  "ham_cikti_bayt": 5592
+}

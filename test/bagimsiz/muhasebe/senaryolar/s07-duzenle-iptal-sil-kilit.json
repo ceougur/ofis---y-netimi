@@ -44,7 +44,8 @@
    "mz/satirlar/120|C1/bakiye": 96000,
    "mz/satirlar/391/bakiye": -16000,
    "mz/satirlar/600/bakiye": -80000,
-   "mz/toplam/borc": 96000,
+   "mz/satirlar/600/borc": 100000,
+   "mz/toplam/borc": 336000,
    "redler": [
     "KILITLI_DONEM",
     "KILITLI_DONEM"
@@ -107,6 +108,7 @@
   },
   {
    "kaynak": "F1",
+   "tarih": "2026-07-02",
    "tur": "iptal"
   },
   {

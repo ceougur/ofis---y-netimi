@@ -1,0 +1,54 @@
+(node:3382) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+■ Hazırlık
+  ✓ ön koşul: iç kodlar satir:620569…, case-42955…
+
+■ E19 yetki farkı: ekranda olmayan yetki kaldırılmış sayılmaz, eklenmişse korunur
+  ✗ dokunmadan: {"add":[],"remove":["bank.statement"]}; listede 'Yetkiler 40/ 57'
+  ✗ bir kutu kaldırıldı: {"add":[],"remove":["bank.statement","stock.manage"]}; listede 'Yetkiler 39/ 57−1'
+  ✓ E19b dokunmadan kaydet: {"add":["cash.manage","bank.statement","bank.reconcile"],"remove":[]}
+
+■ F1 kutusu olmayan yetkinin çıkarılmış hâli de korunur; POS Geçişini Onaylama kutusu
+  ✓ yetkisi olmayan: Onay için POS Geçişini Onaylama yetkisi gerekir.
+  ✓ F1-2 listedeki hap: '−1'
+  ✓ F1-2 kutu: {"isaretli":false,"etiket":"kaldırıldı","ad":"POS Geçişini Onaylama","aciklama":"Bankaya Geçiş ayarı “Elle Onay” olan POS'ta valörü gelen tutarı onaylar."}
+  ✓ F1-2 panel özeti: Rolden farklı: 1 kaldırıldı
+  ✓ F1-1 dokunmadan kaydet: {"add":[],"remove":["bank.statement","bank.reconcile"]}, etkin 39 → 39
+  ✓ F1-1 onay ucu 403
+  ✓ F1-3 kutu işaretlenince: {"add":[],"remove":["bank.statement"]}, onay ucu 404
+  ✓ F1-3 kutusu olmayan fark hapta sayılmaz: ''
+  ✗ F1-4 yeni kullanıcı: {"add":[],"remove":["bank.statement"]}, onay ucu 404
+  ✓ F1-4 hapta fark yok
+  ✓ F1-5 eklenmişler: {"add":["cash.manage","bank.statement","bank.reconcile"],"remove":[]}; hap '+2'
+  ✓ F1-6 rolün yetkileri: ["bank.reconcile"]
+  ✓ F1-6 rol penceresinde işaretli: ["bank.reconcile"]
+  ✓ yetki verilince Onayla düğmesi görünür
+  ✓ onaylanan net bankaya geçti: 97.5 (100 − %2,5)
+
+■ F4 Kayda Git yalnız kayıt kesin aynıysa: tek sayfa, iki sayfa, okunamayan sayfa listesi
+  ✓ F4-1 tek sayfa: {"yazi":"Ofis yöneticisi · kayıt 2026/12 Kayda Git · Ofis yöneticisi tarafından","git":true}
+  ✓ F4-1 açılan kart: 2026/12Nil ErAçık
+  ✓ liste henüz okunmamışken okunması beklenir, düğme çizilir
+  ✗ F4-4 sayfa listesi 500: pencere açık, düğme yok: Ofis yöneticisi · kayıt 2026/12 Kayda Git · Ofis yöneticisi tarafından
+  ✓ F4-2 iki sayfa, Rehber açık: Ofis yöneticisi · kayıt 2026/12 · Ofis yöneticisi tarafından; düğme false
+  ✓ F4-3 iki sayfa, Dosyalar açık: numaralı false, dosyasız {"yazi":"Ofis yöneticisi · kayıt Veli Dosyasız Kayda Git · Ofis yöneticisi tarafından","git":true}
+  ✓ F4-3 açılan kart: —Veli DosyasızAçık
+
+■ F2, F3 bakımdaki şirket 002: 'Şirket Bakımda' düğmesi onu açar; kilit cümlelerinde gün yok
+(node:3382) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3382) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ F3-1 pencere: Bu oturumda 15.12.2026 ve öncesi kilitli. Kilitli dönemdeki bir kaydı düzeltmek için kilidi o günün bir gün öncesine alın. Düzeltme bitince Bitir, kilidi kendisi geri alır. Çalışma yılının kilidi değişmez.
+  ✓ F3-2 Bitir onayı: × ONAY Düzeltmeyi Bitir Oturumdaki düzeltmeler 2026 arşivine ve yeni yılın açılışına uygulanır; program sonucu önce kopyada denetler, tutmazsa hiçbir şey değişmez. Bu oturumda Dönem Kilidi 15.12.2026 gününden 10.12.2026 gününe alınmış durumda; Bitir, kilidi kendisi geri alır. Bitirilsin mi?VazgeçBitir
+  ✓ 001-yonetim: pencere 002'yi yazar
+  ✓ 001-yonetim (sayfanın şirketi 001): yeni sekme /admin.html?sirket=sirket-a9119328-1fc8-41c0-b266-0de1e327a645#devir, Şirket: 002 · İkinci Şirket
+  ✓ 001-yedek-istegi: pencere 002'yi yazar
+  ✓ 001-yedek-istegi (sayfanın şirketi 001): yeni sekme /admin.html?sirket=sirket-a9119328-1fc8-41c0-b266-0de1e327a645#devir, Şirket: 002 · İkinci Şirket
+  ✓ 002-yonetim: pencere 002'yi yazar
+  ✓ 002-yonetim (sayfanın şirketi 002): yeni sekme /admin.html?sirket=sirket-a9119328-1fc8-41c0-b266-0de1e327a645#devir, Şirket: 002 · İkinci Şirket
+  ✓ 001-ana-sayfa: pencere 002'yi yazar
+  ✓ 001-ana-sayfa (sayfanın şirketi 001): yeni sekme /admin.html?sirket=sirket-a9119328-1fc8-41c0-b266-0de1e327a645#devir, Şirket: 002 · İkinci Şirket
+  ✓ sayfa hatası yok
+senaryo-kucuk-255: 33 denetim geçti, 4 başarısız

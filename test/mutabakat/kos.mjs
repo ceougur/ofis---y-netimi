@@ -34,6 +34,7 @@ for (let seed = firstSeed; seed < firstSeed + seeds; seed++) {
     console.log(`  Model: ${JSON.stringify(report.model)}`);
     console.log(`  Fatura: ${JSON.stringify(report.invoices)} · seriler ${JSON.stringify(report.invoiceSeries || {})} · tekil ETTN ${report.ettn ?? "-"}`);
     console.log(`  Kilitliyken iadesi yazılmış faturayı içine alabilecek Mevcut Borç kartına tahsilat: ${report.heldCover.candidates} aday, ${report.heldCover.shown} tanesinde sınır görünen Kalan`);
+    console.log(`  Birden çok Mevcut Borç kartında fatura iptaliyle küçülme: ${report.coverCancel.cut} kez, ${report.coverCancel.adopted} tanesinde programın sayısı sınırlar içinde benimsendi (kuruşu kuruşuna karşılaştırılamadı)`);
     console.log(`  Mutabakat kapısı süresi: ortanca ${ms[Math.floor(ms.length / 2)] ?? 0} ms, en çok ${ms.at(-1) ?? 0} ms`);
     if (report.mismatches.length) {
       failed += 1;

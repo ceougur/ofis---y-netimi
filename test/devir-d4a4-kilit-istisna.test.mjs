@@ -68,7 +68,8 @@ describe("D4a TUR 4 — devir sütunlarının kilit izi / veri damgası istisnas
   // app.mjs'in MOVEMENT_TABLES listesinin satırları ve yalnız app.mjs'in bütün dinamik yazımları DELETE iken (başka bir dinamik INSERT / UPDATE eklenirse istisna düşer, test kırılır).
   // 2.5.2 D4a TUR 13 — BİLEREK GENİŞLEDİ (O2 — BM-DKA611 ORTA-2; BM-D4A12-1 (3)(b)): devrin yazdığı öbür iki açılış tablosu (göç 60 payment_openings, göç 63 vat_invoice_openings) da
   // sıfırlamada silinir — aynı gerekçe, aynı dar istisna (yalnız app.mjs'in MOVEMENT_TABLES satırları, yalnız bütün dinamik yazımlar DELETE iken).
-  const RESET_ALLOWED = new Set(["vat_openings", "payment_openings", "vat_invoice_openings"]);
+  // 2.5.5 — BİLEREK GENİŞLEDİ (göç 69): devrin borç sırası geçmişi (devir_history) aynı gerekçe, aynı dar istisna.
+  const RESET_ALLOWED = new Set(["vat_openings", "payment_openings", "vat_invoice_openings", "devir_history"]);
   function resetListLines(file, text, table) {
     const out = new Set();
     if (rel(file) !== "server/app.mjs" || !RESET_ALLOWED.has(table)) return out;
@@ -87,11 +88,12 @@ describe("D4a TUR 4 — devir sütunlarının kilit izi / veri damgası istisnas
     assert.equal(resetListLines(path.join(SERVER, "app.mjs"), sample, "vat_openings").size, 2);
     assert.equal(resetListLines(path.join(SERVER, "app.mjs"), sample, "payment_openings").size, 2);
     assert.equal(resetListLines(path.join(SERVER, "app.mjs"), sample, "vat_invoice_openings").size, 2);
-    assert.equal(resetListLines(path.join(SERVER, "app.mjs"), sample, "account_entries").size, 0, "istisna yalnız üç açılış tablosu");
+    assert.equal(resetListLines(path.join(SERVER, "app.mjs"), sample, "devir_history").size, 2);
+    assert.equal(resetListLines(path.join(SERVER, "app.mjs"), sample, "account_entries").size, 0, "istisna yalnız devrin yazdığı dört tablo");
     assert.equal(resetListLines(path.join(SERVER, "routes", "x.mjs"), sample, "vat_openings").size, 0);
     assert.equal(resetListLines(path.join(SERVER, "app.mjs"), `${sample}store.run(\`INSERT INTO \${table} VALUES (1)\`);`, "vat_openings").size, 0);
   });
-  for (const table of ["vat_openings", "payment_openings", "vat_invoice_openings"]) {
+  for (const table of ["vat_openings", "payment_openings", "vat_invoice_openings", "devir_history"]) {
     it(`${table}'i yalnız devir uygulayıcısı yazar (lib/devir/ ve göç dışında yazma deyimi ya da dinamik silme listesi yok)`, () => {
       const bad = [];
       const listed = new RegExp(`['"\`]${table}['"\`]`);

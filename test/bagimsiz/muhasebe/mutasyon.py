@@ -135,7 +135,7 @@ MUTANTLAR = [
     ("N13 M2: devir açık kalemi K+1 vadesiyle",
      [('"tarih": o["tarih"],\n                         "vade": o["vade"], "sira": list(o["sira"])})', '"tarih": o["tarih"],\n                         "vade": t, "sira": list(o["sira"])})')]),
     ("N14 M2 B: yalnız faturalar ayrı açık kalem (Borç Yaz / açılış net satırda)",
-     [('elif o["taraf"] == "b" or o["tur"] in ("fatura", "iade"):', 'elif o["tur"] in ("fatura", "iade"):')]),   # bakım 17: satır İ17-7 ile ("fatura", "iade") oldu
+     [('elif o["taraf"] == "b" or o["tur"] in ("fatura", "iade") or', 'elif o["tur"] in ("fatura", "iade") or')]),   # bakım 17: satır İ17-7 ile ("fatura", "iade") oldu
     ("N15 M3 B: defterde her açık kalem ayrı satır",
      [('[L(self.ch(c), t, c, k="devir:" + c, tur="devir_cari"), L(G, -t)])',
        '[L(self.ch(c), x["kalan"] if x["taraf"] == "b" else -x["kalan"], c, k="devir:" + c, tur="devir_cari") for x in k.v.get("kalemler", [])]'
@@ -196,7 +196,7 @@ MUTANTLAR = [
     ("B07 R5 karar (5): fatura durumu net kuyruktan (karşı yönlü fatura kendiliğinden kapatır)",
      [("q = self.kuyruk(c, t, fg=True)\n", "q = self.kuyruk(c, t)\n")]),   # bakım 14: metin yeni koda taşındı (anlam aynı)
     ("B08 R5 karar (5) B: alış faturası gecikmişten düşülmez (yalnız Mahsup Et)",
-     [('if self.fg and a["tur"] == "fatura" and b["tur"] == "fatura":', 'if a["tur"] == "fatura" and b["tur"] == "fatura":')]),
+     [('                if self.fg and (a["tur"], b["tur"]) in FG_KAPANMAZ:', '                if (a["tur"], b["tur"]) in FG_KAPANMAZ:')]),
     ("B09 R6 karar (6): önceden kapatılmış kart da borçta kalır (eski 689 kaybolur)",
      [('if k.v.get("eski") or self.kural == "2.4.9":', 'if self.kural == "2.4.9":')]),
     ("B09b R6 karar (6) B: Kartı Kapat kalanı 689'la borçtan düşer", [('if k.v.get("eski") or self.kural == "2.4.9":', "if True:")]),
@@ -271,8 +271,8 @@ MUTANTLAR = [
     ("B40f Y3 S14: şüpheli kuyruğunda bağlı kalem değil vadesi ilk gelen kapanır",
      [('key=lambda x: (x["k"] != hedef,) + s2_anahtari(x)):', "key=s2_anahtari):")]),
     ("B41 Y8 S15 B: tahsilatlı kartın faturası iptal edilemez",
-     [('k = self._hedef(o, d)\n        kartlar = self._s210_kartlar(d, k)',   # bakım 14: metin yeni koda taşındı (anlam aynı)
-       'k = self._hedef(o, d)\n        if any(y.tur == "tahsilat" and y.durum == "aktif" and y.v.get("taksit_karti") in {x.id for x in d.kaynaklar.values() '
+     [('        kartlar = self._s210_kartlar(d, k)',   # bakım 14: metin yeni koda taşındı (anlam aynı)
+       '        if any(y.tur == "tahsilat" and y.durum == "aktif" and y.v.get("taksit_karti") in {x.id for x in d.kaynaklar.values() '
        'if x.tur == "taksit_karti" and x.v.get("kaynak") == "fatura" and x.v.get("fatura") == k.id} for y in d.kaynaklar.values()):\n'
        '            raise Red("FATURA_IPTAL_TAHSILATLI_KART", k.id)\n        kartlar = self._s210_kartlar(d, k)')]),
     ("B41b Y8 S15 / S5 B: kart tahsilatları iptal edilen faturayla düşer (avans olmaz)",
@@ -423,8 +423,8 @@ MUTANTLAR = [
      [('B = sorted((o for o in self.ogeler if o["taraf"] == "b" and self.avail(o) > 0 and not o.get("bekle")), key=s2_anahtari)',
        'B = sorted((o for o in self.ogeler if o["taraf"] == "b" and self.avail(o) > 0 and not o.get("bekle")), key=lambda o: (bool(o["kart"]),) + s2_anahtari(o))')]),
     ("B101 Q4 S68 B: bağsız ödeme alacak kalemlerini kayıt tarihi + yazım sırasıyla kapatır",
-     [('A = sorted((o for o in self.ogeler if o["taraf"] == "a" and self.avail(o) > 0 and not o.get("bekle")), key=s2_anahtari)',
-       'A = sorted((o for o in self.ogeler if o["taraf"] == "a" and self.avail(o) > 0 and not o.get("bekle")), key=lambda o: (o["tarih"], o["sira"]))')]),
+     [('A = sorted((o for o in self.ogeler if o["taraf"] == "a" and self.avail(o) > 0 and not o.get("bekle")), key=s2_anahtari)\n        if any(',
+       'A = sorted((o for o in self.ogeler if o["taraf"] == "a" and self.avail(o) > 0 and not o.get("bekle")), key=lambda o: (o["tarih"], o["sira"]))\n        if any(')]),
     ("B87 W10 S51 B: başka açılışı olan carinin açılışı Silinenler'den geri alınamaz",
      [("            k.s51 = True                              # S51 A", '            raise Red("ACILIS_VAR", "S51 B")  # S51 A')]),
     ("B87b W10 S51 C: geri alınan ikinci açılış sıradan Borç / Alacak Yaz (aday olmadan gelir / gider)",
@@ -634,8 +634,8 @@ MUTANTLAR = [
      [('        if d.guncelleme_bekliyor:\n            return True', '        if False:\n            return True')]),
     ("B118g Ü5 geçiş günü sonraki 2.5.0 kilidiyle ilerler",
      # bakım 19 (İ19-2): kilit_izi satırı araya girdi — parça ona göre (mutantın anlamı aynı)
-     [('        d.kilit = max(t, d.kilit) if d.kilit else t\n        d.kilit_izi',
-       '        d.kilit = max(t, d.kilit) if d.kilit else t\n        if d.gecis_gunu:\n            d.gecis_gunu = d.kilit\n        d.kilit_izi')]),
+     [('        d.kilit = max(t, d.kilit) if d.kilit else t\n        d.kilit_gunu',
+       '        d.kilit = max(t, d.kilit) if d.kilit else t\n        if d.gecis_gunu:\n            d.gecis_gunu = d.kilit\n        d.kilit_gunu')]),
     ("B119 Ü8 KG-7 B: KDV İndirim Dönemi yok sayılır — hep belge ayı",
      [('ia = e.get("indirim_ayi") if (s["h"] == "191" and kg7 == "A") else None', 'ia = None')]),
     ("B119b Ü8 dönem belge ayından önce kabul",
@@ -810,7 +810,7 @@ MUTANTLAR = [
      [('                    azalt[(mm.id, ii)] = azalt.get((mm.id, ii), 0) + s["a"]\n                    break', "                    pass\n                    break")]),
     ("B132e İ15-1 S-PG-1: Gider Türü yok sayılır — hep 770.90", [('                gh = GIDER_ODEMESI_HESAP.get(v.get("gider_adi"), SINIFLANDIRILMAMIS_GIDER)', "                gh = SINIFLANDIRILMAMIS_GIDER")]),
     ("B132f İ15-1 S-PG-1: Reklam / Nakliye 760 değil 770", [('+ [(a, "760") for a in ("Reklam ve Pazarlama"', '+ [(a, "770") for a in ("Reklam ve Pazarlama"')]),
-    ("B132g İ15-1 G2: A'ya tahsilat kaynaklı alınan avans da girer", [('if a["taraf"] == "a" and a["tur"] != "tahsilat"))', 'if a["taraf"] == "a"))')]),
+    ("B132g İ15-1 G2: A'ya tahsilat kaynaklı alınan avans da girer", [('return min(P, Model._gider_olcu(d, c, tarih, kid)[0])', 'return min(P, sum(Model._gider_olcu(d, c, tarih, kid)))')]),
     ("B133 İ15-1 G9: Müşteri türlü caride işaret RET değil", [('        if self.tanim["cariler"][c]["tur"] == "musteri":\n            raise Red("GIDER_ODEMESI_MUSTERI"', '        if False:\n            raise Red("GIDER_ODEMESI_MUSTERI"')]),
     ("B133b İ15-1 S-PG-4: çek / senetle ödemede işaret RET değil", [('        if v.get("yol") in ("cek", "senet", "ciro"):\n            raise Red("GIDER_ODEMESI_EVRAK"', '        if False:\n            raise Red("GIDER_ODEMESI_EVRAK"')]),
     ("B133c İ15-1 G9: bağlı ödemede işaret RET değil", [('        if v.get("fatura") or v.get("taksit_karti") or v.get("fatura_odemesi"):\n            raise Red("GIDER_ODEMESI_BAGLI"',
@@ -870,7 +870,7 @@ MUTANTLAR = [
     ("B153 İ17-2 S-K4B2-3: devirli dosyada arşivdeki kartı iade küçültmez",
      [('            if a is not None and not any(y["tuketen"] for y in hed)', '            if False and a is not None and not any(y["tuketen"] for y in hed)')]),
     ("B154 İ17-7: devirli dosyada açık iade ayrı devir kalemi değil (karşı kalemle netleşir)",
-     [('        elif o["taraf"] == "b" or o["tur"] in ("fatura", "iade"):', '        elif o["taraf"] == "b" or o["tur"] in ("fatura",):')]),
+     [('        elif o["taraf"] == "b" or o["tur"] in ("fatura", "iade") or', '        elif o["taraf"] == "b" or o["tur"] in ("fatura",) or')]),
     ("B155 İ17-10 S-DKK4A-1 = A: adım dizisinde kilidi önce geri alma adımı yok",
      [('        if self.kilit is not None and dg is not None and self.kilit > dg:', "        if False:")]),
     ("B156 İ17-10: devir reddi adım dizisini taşımaz", [('                ek["adimlar"] = canli.kf_adimlari(("devir", K))', '                ek["adimlar"] = []')]),
@@ -934,7 +934,7 @@ MUTANTLAR = [
     ("B178 İ19-6 KS38-3 = B okuması (bakım 18 sırası): kilitsiz iade önce kartı küçültür, sonra hedefin bağsız kapanmış kısmını geri alır",
      [('        ayir_once = x["tur"] == "iade"', "        ayir_once = False")]),
     ("B179 İ19-7 / İ17-7: K'de açık satıştan iade belgesi devirde net satıra katılır (kendi kalemiyle geçmez)",
-     [('        elif o["taraf"] == "b" or o["tur"] in ("fatura", "iade"):', '        elif o["taraf"] == "b" or o["tur"] == "fatura":')]),
+     [('        elif o["taraf"] == "b" or o["tur"] in ("fatura", "iade") or', '        elif o["taraf"] == "b" or o["tur"] == "fatura" or')]),
     # ---------------------------------------------------------------------------------------------- kâhin bakımı 20 / K-D 8 (README İ20-1 … İ20-12; her yeni / değişen kuralın tersi)
     ('B180 İ20-1 S-DKSON-1 tersi: mahsuptan sonra alış iadesi (azaltan eş) yine SUS (bakım 18 İ18-6)',
      [('        if aylar:\n            out["DEVIR_KDV_MAHSUBU"]', '        for dn in aylar:\n            fs = [f.seq for f in canli.fisler if f.tur == "kdv_mahsup" and f.ek.get("ay") == dn and f.ters is None]\n            if fs and any(x.tur == "alis_iade_faturasi" and x.durum == "aktif" and x.v.get("K") and x.tarih[:7] == dn and x.seq > max(fs) for x in canli.kaynaklar.values()):\n                raise AssertionError("senaryo hatası: İ18-6 (mutant B180)")\n        if aylar:\n            out["DEVIR_KDV_MAHSUBU"]')]),
@@ -1005,6 +1005,87 @@ MUTANTLAR = [
       ('            if any(a != acik for a in alt):', '            if False:')]),
     ("B1A6 İ22-5 tersi: fatura görünümü kalanı ile açık kalem kalanı arasındaki fark (satış yönü) carinin devir bakiyesine yansır",
      [('ekle("devir_cari", {"cari": c, "tutar": ch_bal, "kalemler": kalemler})', 'ekle("devir_cari", {"cari": c, "tutar": ch_bal + sum(o_["kalan"] for o_ in arsiv.kuyruk(c, K, fg=True).ogeler if o_["kalan"] > 0 and o_["tur"] == "fatura" and o_["taraf"] == "b") - sum(o_["kalan"] for o_ in arsiv.kuyruk(c, K).ogeler if o_["kalan"] > 0 and o_["tur"] == "fatura" and o_["taraf"] == "b"), "kalemler": kalemler})')]),
+    # ---- bakım 23 / K-D 11 (README İ23-1 … İ23-16)
+    ("B230 S-MMI-1 yok: iptal iz bırakmaz (F-15 eski)", [('yaz = k.tur in FATURA_TURLERI and k.durum == "aktif" and', 'yaz = False and')]),
+    ("B231 S-255-1 tersi: ters madde iptal gününde (EK-3 E3-S2 A)", [('ters = gun if gun[:4] == y else f"{y}-12-31"', 'ters = gun')]),
+    ("B232 Aralık mahsupluyken iptal kabul", [('if ters == f"{y}-12-31" and d.mahsuplu_ay(f"{y}-12"):', 'if False:')]),
+    ("B232b mahsup koşulu faturanın ayından okunur", [('if ters == f"{y}-12-31" and d.mahsuplu_ay(f"{y}-12"):', 'if ters == f"{y}-12-31" and d.mahsuplu_ay(k.tarih[:7]):')]),
+    ("B233 alış iptalinde 191 dönemi hep iptal ayı", [('{"donem": max(t[:7], s["e"]["donem"])}', '{"donem": t[:7]}')]),
+    ("B233b alış iptalinde 191 dönemi hep faturanın dönemi", [('{"donem": max(t[:7], s["e"]["donem"])}', '{"donem": s["e"]["donem"]}')]),
+    ("B234 iptalde mal fatura gününde geri girer", [('self.stok.append((k.iptal["ters"], 1,', 'self.stok.append((tarih, 1,')]),
+    ("B234b alış iptalinde yalnız miktar düşer", [('None if deger is None else -deger, IPTAL_STOK_TERSI', 'None if deger is None else 0, IPTAL_STOK_TERSI')]),
+    ("B235 iptalin izi kuyruğa / ekstreye girer (EK-3 E3-S1 A)", [('if m.ek.get("iptal_izi"):                 # bakım 23', 'if False:                 # bakım 23')]),
+    ("B235c devir ekstresinde iptalin izi (borç toplamı)", [('sum(s["b"] for m in arsiv.maddeler() if m.tarih <= K and not m.ek.get("iptal_izi") for s in', 'sum(s["b"] for m in arsiv.maddeler() if m.tarih <= K for s in')]),
+    ("B235b şüpheliye al sınırı defter bakiyesinden", [('bak = d.cari_bakiyeler(tarih).get((d.cari_hesap(c), c), 0)', 'bak = d.bakiyeler(tarih).get((d.cari_hesap(c), c), 0)')]),
+    ("B236 iptali yazılmış belge silinir", [('if k.tur in FATURA_TURLERI and k.durum == "iptal" and k.iptal:', 'if False:')]),
+    ("B236b mahsuplu aydaki fatura silinir", [('raise Red("FATURA_SIL_KDV_MAHSUPLU", k.id)', 'pass')]),
+    ("B237 iadeli fatura iptal edilir", [('raise Red("IPTAL_IADELI", f"{k.id}: önce iadesini iptal edin")', 'pass')]),
+    ("B237b Değersiz yazılmış caride iptal", [('raise Red("IPTAL_DEGERSIZ", f"{k.v.get(\'cari\')}: Değersiz Alacak yazılmış cari")', 'pass')]),
+    ("B238 İndirim / İskonto 610'a", [('ALACAK_YAZ_INDIRIM = "611"', 'ALACAK_YAZ_INDIRIM = "610"')]),
+    ("B238b neden yok sayılır", [('if v.get("neden") == "indirim" else', 'if False else')]),
+    ("B239 Diğer Giderler 770.90'a", [('"diger": "770"}', '"diger": "770.90"}')]),
+    ("B23A karşılık fazlası 644 yerine 659 alacak", [('L(DEGERSIZ_KALAN if Z > 0 else KARSILIK_COZULME, Z)', 'L(DEGERSIZ_KALAN, Z)')]),
+    ("B23A2 kısmi yazımda karşılık orantılı", [('R = min(W, r["karsilik"])', 'R = r["karsilik"] * W // r["kalan"]')]),
+    ("B23B pay tevkifatı düşmez", [('kdv = f.v.get("K", 0) - f.v.get("T", 0) - sum(', 'kdv = f.v.get("K", 0) - sum(')]),
+    ("B23B2 pay iadeyi düşmez", [('iade = [x for x in hav.values() if x.tur == "satis_iade_faturasi"', 'iade = [x for x in [] if x.tur == "satis_iade_faturasi"')]),
+    ("B23C pay parça parça yuvarlanır", [('P = yuvarla(Fraction(b[0] * kdv, tutar)) - b[1]', 'P = yuvarla(Fraction(n * kdv, tutar))')]),
+    ("B23C2 arşivdeki pay birikimi unutulur", [('birikim.update({f: list(x) for f, x in a.deg_birikim.items()})', 'pass')]),
+    ("B23D faturanın kendi kartında pay 0", [('if kt is not None and kt.v.get("kaynak") == "fatura":\n                return hav', 'if False:\n                return hav')]),
+    ("B23E işaretsiz parça da birikime girer", [('k.durum == "aktif" and k.v.get("kdv_payi")), key=', 'k.durum == "aktif"), key=')]),
+    ("B23F kapalı karta tahsilat kabul (KS41-5 tersi)", [('raise Red("KART_KAPALI", o["taksit_karti"])', 'pass')]),
+    ("B23G K-2 tersi: fişten önceki günde fark yok", [('return f if f is not None and f.tarih <= t else None', 'return f')]),
+    ("B23G2 K-3 yok: Gelir Tablosu'nda neden yazılmaz", [('if self.kural_farki_gt(a, b):', 'if False:')]),
+    ("B23G3 S-C6ON-1 yok (Bilanço)", [('return self.kilit is None or bool(self.kural_farki(t))', 'return bool(self.kural_farki(t))')]),
+    ("B23G4 S-C6ON-1 yok (Gelir Tablosu)", [('return self.kilit is None and f.tarih >= a and any(', 'return False and any(')]),
+    ("B23H sonradan işarette ölçü ödeme gününün görüntüsü", [('k.v["gider_A"] = k.v["tutar"] - K\n', 'k.v["gider_A"] = self._gider_A(d, k.v["cari"], k.tarih, k.v["tutar"])\n')]),
+    # ---- bakım 24 (README İ24-1 … İ24-6)
+    ("B24A alış silmede belge ayına bakılır", [('if d.mahsuplu_ay(k.v.get("indirim_ayi") or k.tarih[:7]):', 'if d.mahsuplu_ay(k.tarih[:7]):')]),
+    ("B24A2 alış silmede iki aydan biri mahsupluysa ret",
+     [('if d.mahsuplu_ay(k.v.get("indirim_ayi") or k.tarih[:7]):', 'if d.mahsuplu_ay(k.v.get("indirim_ayi") or k.tarih[:7]) or d.mahsuplu_ay(k.tarih[:7]):')]),
+    ("B24B Mevcut Borç kartındaki faturanın KDV'si pay olur",
+     [('kt.v.get("kaynak") == "mevcut_borc":\n                return None',
+       'kt.v.get("kaynak") == "mevcut_borc":\n                return next((x for x in hav.values() if x.tur == "satis_faturasi" and x.v["cari"] == kt.v["cari"]), None)')]),
+    ("B24C fiyatsız ürün devirde susmaz", [("        self._fiyatsiz_urun_susma(arsiv, dg)\n", "")]),
+    ("B24C2 fiyatlı girişi olan üründe fiyatsız açılış susmaz", [("(u in acilis or not x[\"deger\"])", "not x[\"deger\"]")]),
+    ("B24D zarar yılı da 570.<yıl>'a aktarılır", [('L(f"570.{Y}" if h == "590" else f"580.{Y}", v)', 'L(f"570.{Y}", v)')]),
+    ("B24E aktarım yalnız ilk ikinci devirde (570 / 580 varsa atlanır)",
+     [("in sorted(arsiv.onceki_yil_sonuc(K).items(), key", "in sorted(({} if arsiv.ana_bakiye(\"570\", K) or arsiv.ana_bakiye(\"580\", K) else arsiv.onceki_yil_sonuc(K)).items(), key")]),
+    ("B24F yeni yılda geçmiş yıllar tek 570 / 580 satırında",
+     [("                tamam.append(L(h, fark, c))", "                tamam.append(L(ana(h) if ana(h) in (\"570\", \"580\") else h, fark, c))")]),
+    # ---- bakım 25 (README İ25-1 … İ25-7)
+    ("B25A bağın sınırı yine güncel kilit", [('L = self.bag_kilidi(self.simdi) if self.bag_kilidi is not None else self.kilit', 'L = self.kilit')]),
+    ("B25A2 geri alınan kilit eski günleri silmez", [('d.kilit_gunleri = [yeni] if yeni is not None else []', 'd.kilit_gunleri = sorted({g for g in d.kilit_gunleri} | {yeni}) if yeni is not None else []')]),
+    ("B25A3 kilit kaldırılınca eski günler kalır", [('d.kilit_gunleri = [yeni] if yeni is not None else []', 'd.kilit_gunleri = [yeni] if yeni is not None else d.kilit_gunleri')]),
+    ("B25A4 devirde arşivin eski kilit günleri unutulur", [('arsiv.kilit_gunleri = [g for g in canli.kilit_gunleri if g < K] + [K]', 'arsiv.kilit_gunleri = [K]')]),
+    ("B25B Borç Yaz alışı yine kendiliğinden kapatır", [('("fatura", "borc_yaz"), ', '')]),
+    ("B25B2 Alacak Yaz satışı yine kendiliğinden kapatır", [(', ("alacak_yaz", "fatura")}', '}')]),
+    ("B25B3 devirde artan Alacak Yaz avansla birleşir", [(' or (q.fg and o["tur"] == "alacak_yaz")', '')]),
+    ("B25C Kural Farkı Düzeltildi satırı yazılmaz", [('bilgi.append("KURAL_FARKI_DUZELTILDI")', 'pass')]),
+    ("B25C2 satır neden sürerken de yazılır", [('        elif self._etkin_kf(t) is not None:', '        if self._etkin_kf(t) is not None:')]),
+    ("B25D ayın son günü biten ay sayılmaz", [('and ay_sonu(dn) <= t and', 'and ay_sonu(dn) < t and')]),
+    ("B25E kapalı kartın kalanı devirden sonra görünmez", [('kalani = [o for o in q.ogeler if o["k"] == "kart_kalani:" + kid]', 'kalani = []')]),
+    ("B25F alınan para açık borç sayılır", [('            return min(o["kalan"], self._iade_kalan(o))', '            return o["kalan"]')]),
+    ("B25F2 önceki günlerin netleşmesi geri alınmaz", [('                if (n > 0 and r["rev"] and', '                if (False and r["rev"] and')]),
+    ("B25F3 iade borcu alınan para sayılır", [('self.yeni_iade[r["a"]["id"]] += min(m, r["n"])', 'self.yeni_iade[r["a"]["id"]] += 0')]),
+    ("B25F4 sonradan işarette yalnız kalan gider olur", [('return x["kalan"] + sum(r["n"] for r in x["tahsis"] if r.get("alinan") and r["a"]["tarih"] <= k.tarih)', 'return x["kalan"]')]),
+    ("B25F5 ödemeden sonra alınan para da gider olur", [('if r.get("alinan") and r["a"]["tarih"] <= k.tarih)', 'if r.get("alinan"))')]),
+    ("B25F6 başka ödemenin kapattığı borç geri açılır", [('["tur"] not in PARA_TURLERI + ("devir_net",) and r["t"]', '["tur"] not in ("devir_net",) and r["t"]')]),
+    ("B25F7 aynı günün netleşmesi de geri alınır", [('and r["t"] < self.simdi\n', 'and r["t"] <= self.simdi\n')]),
+    ("B25F8 kilitli netleşme geri alınır", [('                        and not (L is not None and r["t"] <= L < self.simdi)):', '                        ):')]),
+    ("B25F9 devir satırındaki alınan para borç sayılır", [('alinan += o["kalan"] - q.borc_acik(o)', 'alinan += 0')]),
+    ("B25F10 cari değişince A eski caridekiyle kalır", [('k.v["gider_A"] = self._gider_A(d, yeni["cari"], dg.get("tarih", k.tarih), yeni["tutar"], k.id)', 'pass')]),
+    ("B25F11 iade borcu ikinci kez kapanır", [('if r["b"].get("gider") and not r.get("alinan")))', 'if False))')]),
+    # ---- bakım 26 (README İ26-1 … İ26-6)
+    ("B26A ölçü kapanmış çifti yeniden açar", [('        borc = sum(q.borc_acik(o) for o in A)\n', '        borc = sum(q.borc_acik(o) for o in A) + sum(r["n"] for o in q.ogeler if o["taraf"] == "a" and o["tur"] != "tahsilat" for r in o["tahsis"] if r["rev"] and r["b"]["tur"] not in PARA_TURLERI)\n')]),
+    ("B26A2 sonradan işaretleme kapanmış çifti yeniden açar", [('            x["bekle"] = False\n            self._gider_dagit(x, True)\n', '            x["bekle"] = False\n            self._gider_dagit(x)\n            self._s95(x)\n            self._gider_dagit(x, True)\n')]),
+    ("B26B iadenin tamamı borç sayılır", [('        borc = sum(q.borc_acik(o) for o in A)\n', '        borc = sum(q.borc_acik(o) for o in A) + sum(r["n"] for o in q.ogeler if o["tur"] == "iade" for r in o["tahsis"])\n')]),
+    ("B26C S95 ölçüde tahsilata uygulanmaz", [('        q.olcu = olcu ', '        q.olcu = False ')]),
+    ("B26D deneme gün sonunu beklemez", [('                            o["dene"] = o["bekle"] = True ', '                            o["dene"] = True ')]),
+    ("B26E devirde alınan para açık kalem görünümünden", [('        alinan = q.alinan_of() ', '        pass ')]),
+    ("B26F yazılmış ödeme netleşmeyi girişte geri alır", [('                        if self.kaynaklar[m.kaynak].v.get("gider_dene"):\n', '                        q._gider_dagit(o)\n                        q._s95(o)\n                        if self.kaynaklar[m.kaynak].v.get("gider_dene"):\n')]),
+    ("B26G borcu silinen ödeme netleşmeyi geri almaz", [('            if x["tarih"] == self.simdi:\n                self._s95(x)', '            if False:\n                self._s95(x)')]),
+    ("B25G son bilinen birim fiyat unutulur", [('.get("alis_fiyati") or bilinen.get(u)', '.get("alis_fiyati")')]),
+    ("B25G2 bilinen birim fiyat devirle taşınmaz", [('yeni.devir_birim = dict(arsiv._bilinen_birim) if dg["urunler"] else dict(arsiv.devir_birim)', 'yeni.devir_birim = {}')]),
 ]
 
 
@@ -1032,7 +1113,7 @@ def kos(src):
     tm = yukle(src)
     yukleyici = unittest.defaultTestLoader
     suite = unittest.TestSuite()
-    for sinif in (tm.Yardimci, tm.OlayMaddeleri, tm.Bakim12, tm.Bakim13, tm.Bakim14, tm.BakimKD, tm.BakimKD2, tm.BakimKD3, tm.BakimB16, tm.BakimB18, tm.BakimB20, tm.BakimB21, tm.ElleSenaryolar, tm.Rastgele, tm.DegismezDenetcileri):  # SenaryoHijyeni, Dosyalar hariç (Bakim12 / Bakim13 / Bakim14 / BakimKD / BakimKD2 / BakimKD3: bakım 12 / 13 / 14 / K-D / K-D 2 / K-D 3)
+    for sinif in (tm.Yardimci, tm.OlayMaddeleri, tm.Bakim12, tm.Bakim13, tm.Bakim14, tm.BakimKD, tm.BakimKD2, tm.BakimKD3, tm.BakimB16, tm.BakimB18, tm.BakimB20, tm.BakimB21, tm.BakimB23, tm.BakimB24, tm.BakimB25, tm.BakimB26, tm.ElleSenaryolar, tm.Rastgele, tm.DegismezDenetcileri):  # SenaryoHijyeni, Dosyalar hariç (Bakim12 / Bakim13 / Bakim14 / BakimKD / BakimKD2 / BakimKD3: bakım 12 / 13 / 14 / K-D / K-D 2 / K-D 3)
         suite.addTests(yukleyici.loadTestsFromTestCase(sinif))
     with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
         # K-D 2: MUTASYON_HIZLI=1 ilk kırmızıda durur (failfast; ölü mutantın kırmızı test sayısı 1 görünür, sağ kalan yine bütün testleri koşar) — yüklü makinede

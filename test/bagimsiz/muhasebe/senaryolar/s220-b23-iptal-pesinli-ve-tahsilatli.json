@@ -1,0 +1,222 @@
+{
+ "aciklama": "Bakım 23 İ23-4, -5: formdaki peşin kendi gününden izsiz kalkar; ayrı girilmiş tahsilat kendi tarihinde kalır ve avans olur.",
+ "ad": "s220-b23-iptal-pesinli-ve-tahsilatli",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "af": [],
+   "bil0/aktif/I.C": 0,
+   "bil0/bilgi": [
+    "KDV_MAHSUBU_YAPILMAMIS:2026-02"
+   ],
+   "bil0/detay/I.A/100": 700000,
+   "bil2/aktif/I.C": 600000,
+   "bil2/aktif_toplam": 1300000,
+   "bil2/bilgi": [
+    "KDV_MAHSUBU_YAPILMAMIS:2026-02"
+   ],
+   "bil2/detay/I.A/100": 100000,
+   "bil2/detay/I.A/102.B1": 600000,
+   "bil2/pasif/III.I": 200000,
+   "bil2/pasif/V.F": 1000000,
+   "bil3/aktif_toplam": 700000,
+   "bil3/bilgi": [
+    "KDV_MAHSUBU_YAPILMAMIS:2026-02",
+    "KDV_MAHSUBU_YAPILMAMIS:2026-03"
+   ],
+   "bil3/pasif/III.D": 600000,
+   "bil3/pasif/V.F": 0,
+   "mod2/cari|C1": 0,
+   "mod2/cari|C3": -600000,
+   "mz2/satirlar/120|C1/bakiye": 600000,
+   "mz2/satirlar/120|C3/bakiye": 0,
+   "mz3/satirlar/100/alacak": 0,
+   "mz3/satirlar/100/bakiye": 100000,
+   "mz3/satirlar/120|C1/bakiye": 0,
+   "mz3/satirlar/120|C3/bakiye": -600000,
+   "yev/0/tur": "fatura_iptal",
+   "yev/1/tur": "fatura_iptal"
+  }
+ },
+ "kapsam": [
+  "S-255-2 = A",
+  "S5 = A",
+  "EK-3 A3.3"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "tarih": "2026-01-01",
+   "tur": "kasa_acilis",
+   "tutar": 100000
+  },
+  {
+   "K": 100000,
+   "M": 500000,
+   "cari": "C1",
+   "id": "F1",
+   "tarih": "2026-02-10",
+   "tur": "satis_faturasi"
+  },
+  {
+   "cari": "C1",
+   "fatura": "F1",
+   "fatura_odemesi": true,
+   "id": "P1",
+   "tarih": "2026-02-10",
+   "tur": "tahsilat",
+   "tutar": 600000,
+   "yol": "nakit"
+  },
+  {
+   "K": 100000,
+   "M": 500000,
+   "cari": "C3",
+   "id": "F2",
+   "tarih": "2026-02-11",
+   "tur": "satis_faturasi"
+  },
+  {
+   "banka": "B1",
+   "cari": "C3",
+   "fatura": "F2",
+   "id": "P2",
+   "tarih": "2026-02-15",
+   "tur": "tahsilat",
+   "tutar": 600000,
+   "yol": "havale"
+  },
+  {
+   "ad": "bil0",
+   "rapor": "bilanco",
+   "tarih": "2026-02-28",
+   "tur": "rapor"
+  },
+  {
+   "kaynak": "F1",
+   "tarih": "2026-03-05",
+   "tur": "iptal"
+  },
+  {
+   "kaynak": "F2",
+   "tarih": "2026-03-05",
+   "tur": "iptal"
+  },
+  {
+   "ad": "bil2",
+   "rapor": "bilanco",
+   "tarih": "2026-02-28",
+   "tur": "rapor"
+  },
+  {
+   "ad": "bil3",
+   "rapor": "bilanco",
+   "tarih": "2026-03-31",
+   "tur": "rapor"
+  },
+  {
+   "ad": "mz2",
+   "bas": "2026-01-01",
+   "rapor": "mizan",
+   "son": "2026-02-28",
+   "tur": "rapor"
+  },
+  {
+   "ad": "mz3",
+   "bas": "2026-01-01",
+   "rapor": "mizan",
+   "son": "2026-03-31",
+   "tur": "rapor"
+  },
+  {
+   "ad": "mod2",
+   "rapor": "moduller",
+   "tarih": "2026-02-28",
+   "tur": "rapor"
+  },
+  {
+   "ad": "af",
+   "cari": "C3",
+   "rapor": "acik_faturalar",
+   "tarih": "2026-03-31",
+   "tur": "rapor"
+  },
+  {
+   "ad": "yev",
+   "bas": "2026-03-05",
+   "rapor": "yevmiye",
+   "son": "2026-03-05",
+   "tur": "rapor"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

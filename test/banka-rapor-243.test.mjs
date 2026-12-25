@@ -10,7 +10,7 @@ import { apiOf } from "./banka-210-ortak.mjs";
 import { BANK, TODAY, bootBank, must, openAccount } from "./banka-210-hesap-ortak.mjs";
 
 const RC = "/api/workspace/report-center";
-const GROUP_ORDER = ["Cari", "Kasa", "Stok", "Fatura", "Çek / Senet", "Taksit", "Banka", "Ana Defter", "Kayıtlar", "Ofis"];
+const GROUP_ORDER = ["Cari", "Kasa", "Stok", "Fatura", "Çek / Senet", "Taksit", "Banka", "Mali Tablolar", "Ana Defter", "Kayıtlar", "Ofis"];
 
 describe("2.4.3 C14 / C15 — Rapor Merkezi kataloğu", () => {
   let ctx;
@@ -48,7 +48,9 @@ describe("2.4.3 C14 / C15 — Rapor Merkezi kataloğu", () => {
     const reader = apiOf(await createUser(ctx.server, api.client, { username: "f243-finans", role: role.id }));
     const list = await must("finans katalog", reader.get(RC));
     assert.deepEqual(list.reports.filter(item => item.group === "Banka").map(item => item.id), ["banka-pos-hareketleri"]);
-    assert.ok(!list.choices, "hesap seçenekleri yalnız Banka Raporları yetkisine");
+    // 2.5.5: hesap planı seçicisi (glAccount) herkese; banka hesabı seçenekleri yok, banka alt hesabı ADSIZ (yalnız kod).
+    assert.deepEqual(Object.keys(list.choices), ["glAccount"], "banka hesabı seçenekleri yalnız Banka Raporları yetkisine");
+    assert.ok(!JSON.stringify(list.choices).includes("Ziraat") && list.choices.glAccount.some(([code, label]) => /^102\.0[1-9]$/.test(code) && label === code), "banka alt hesabı yalnız kodla");
     const data = await must("rapor", reader.get(`${RC}/banka-pos-hareketleri?preset=all`));
     assert.equal(data.group, "Banka");
     assert.ok(data.rows.some(row => row.some(cell => /1\.250,00 TL/.test(cell))), "havale satırı (rapor içeriği değişmedi; dosya biçimi TL)");
@@ -63,7 +65,8 @@ describe("2.4.3 C14 / C15 — Rapor Merkezi kataloğu", () => {
     assert.equal(flow?.presets, "future");
     // 2.5.2 Mİ-2 (d): tahsilat raporlarında "collection" (Bugün / Dün / Bu Hafta düğmeleri); ileriye dönük yalnız Banka Nakit Akış Raporu.
     assert.deepEqual(catalog.reports.filter(item => item.presets === "future").map(item => item.id), ["banka-nakit-akis"]);
-    assert.deepEqual(catalog.reports.filter(item => item.presets && item.presets !== "future").map(item => [item.id, item.presets]).sort(), [["cari-tahsilat", "collection"], ["grup-tahsilat-gecikme", "collection"], ["taksit-tahsilatlari", "collection"]]);
+    // 2.5.5: Gelir Tablosu "fiscal" (tek mali yıl), Bilanço "asOf" (tek tarih).
+    assert.deepEqual(catalog.reports.filter(item => item.presets && item.presets !== "future").map(item => [item.id, item.presets]).sort(), [["bilanco", "asOf"], ["cari-tahsilat", "collection"], ["gelir-tablosu", "fiscal"], ["grup-tahsilat-gecikme", "collection"], ["taksit-tahsilatlari", "collection"]]);
     const next = await must("önümüzdeki 30 gün", api.get(`${RC}/banka-nakit-akis?from=${TODAY}&to=2026-11-07`));
     assert.match(next.subtitle, /08\.10\.2026 itibarıyla · 08\.10\.2026 – 07\.11\.2026/);
     const all = await must("tüm beklenenler", api.get(`${RC}/banka-nakit-akis?preset=all`));

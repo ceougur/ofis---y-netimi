@@ -1,0 +1,103 @@
+{
+  "ad": "kucuk-e-cekirdek-eski",
+  "komut": "node --test test/kucuk-255.test.mjs",
+  "commit": "b1d28b5ccbb57816284b165e40c267539515d862",
+  "dal": "HEAD",
+  "kirli": 6,
+  "izlenmeyen": 1,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T02:11:45.324Z",
+  "sure_sn": 5.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 17,
+    "gecen": 3,
+    "basarisiz": 14,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 14 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "E12: yetkili olduğu tek şirket silinen kullanıcı başka şirkete düşmez › E12-1…3 şirketi silinen kullanıcı 001'in carilerini görmez, 001'e cari yazamaz",
+      "konum": "test/kucuk-255.test.mjs:66:3",
+      "hata": "cari listesi: 200 {\"ok\":true,\"data\":{\"accounts\":[{\"id\":\"account-90e3fb72-4beb-4370-99a1-d9e706343a2f\",\"refNo\":\"1\",\"type\":\"customer\",\"name\":\"Birinci Bir\",\"phone\":\"\",\"email\":\"\",\"address\":\"\",\"note\":\"\",\"registeredOn\":\"2026 · 200 !== 403 (beklenen 403, gelen 200)"
+    },
+    {
+      "ad": "E12: yetkili olduğu tek şirket silinen kullanıcı başka şirkete düşmez › E12-4 oturum bilgisi 200, şirketi boş; yetki tablosunda kutusu boş; mobil özet boş; canlı bağlantı 403",
+      "konum": "test/kucuk-255.test.mjs:76:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "E12: yetkili olduğu tek şirket silinen kullanıcı başka şirkete düşmez › E12 şirket kodlu istek bugünkü yanıtını alır: 001 → 403 company-forbidden, silinmiş 002 → 409 company-missing",
+      "konum": "test/kucuk-255.test.mjs:89:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "E12: yetkili olduğu tek şirket silinen kullanıcı başka şirkete düşmez › E12-6, 7 yeni 002 açılınca kendiliğinden yetki gelmez; 001 işaretlenince 200",
+      "konum": "test/kucuk-255.test.mjs:107:3",
+      "hata": "Expected values to be strictly equal: · 200 !== 403 (beklenen 403, gelen 200)"
+    },
+    {
+      "ad": "E1: görev listesinde 500 sınırı kişinin kendi görevlerini gizlemez › E1-1…3 Verdiğim 2, Açık Görevlerim 3 (biri ikisinde de); mine ile given birlikte gelirse mine geçer",
+      "konum": "test/kucuk-255.test.mjs:143:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [] (beklenen , gelen )"
+    },
+    {
+      "ad": "E1: görev listesinde 500 sınırı kişinin kendi görevlerini gizlemez › E1-4 501 acil görev tamamlanınca Tamamladıklarım'da kendi 1 görevi",
+      "konum": "test/kucuk-255.test.mjs:158:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · + [] (beklenen , gelen )"
+    },
+    {
+      "ad": "E2: sütun ekleme, silme ve geri alma açık ekranların tablosunu yeniler › E2-1…4 dört yolun olayı 'records' (tabloyu yenileyen tür); sekme uçları 'source' kalır",
+      "konum": "test/kucuk-255.test.mjs:183:3",
+      "hata": "Expected values to be strictly deep-equal: · + actual - expected · [ (beklenen , gelen )"
+    },
+    {
+      "ad": "E5: ülke kodundan sonraki '(0)' numaraya girmez › E5-1…8 kart, seçilen resimler penceresi, 'Kime?' kutusu ve sunucu aynı numarayı okur",
+      "konum": "test/kucuk-255.test.mjs:203:3",
+      "hata": "sunucu: +49 (0) 1512 3456789 · + actual - expected · + '49015123456789' (beklenen 4915123456789, gelen 49015123456789)"
+    },
+    {
+      "ad": "E4, E16, E17: devir düzeltme oturumunun cümleleri › E4-1, 2 kilit 31.12'deyken de oturumda 25.12'ye çekilmişken de aynı son adım; o anki kilit günü adımlarda geçmez",
+      "konum": "test/kucuk-255.test.mjs:216:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + \"Düzeltmeyi yapın; sonra aynı yerden kilidi yeniden 31.12.2026 gününe alın ve Bitir'e basın.\" (beklenen Düzeltmeyi yapın ve Bitir'e basın; Bitir, kilidi oturumdan önceki gününe kendisi geri alır., gelen Düzeltmeyi yapın; sonra aynı yerden kilidi yeniden 31.12.2026 gününe alın ve Bitir'e basın.)"
+    },
+    {
+      "ad": "E4, E16, E17: devir düzeltme oturumunun cümleleri › E16 kullanıcının kendi Vazgeç'i 'Neden Duruyor' diye yazılmaz; öbür kartların başlığı aynen",
+      "konum": "test/kucuk-255.test.mjs:227:3",
+      "hata": "The input did not match the regular expression /<dt>Açıklama<\\/dt><dd>Vazgeçildi<\\/dd>/. Input: · '<article class=\"hof-devir-neden is-durdurur\" data-devir-neden=\"durdurur\">\\n' + · '          <h4>Düzeltmeden Vazgeçildi</h4><dl class=\"hof-devir-dort\">\\n' + (beklenen , gelen |-)"
+    },
+    {
+      "ad": "E4, E16, E17: devir düzeltme oturumunun cümleleri › E17 durduran neden yokken bölüm 'is-bos'; bir neden ya da özet varken değil",
+      "konum": "test/kucuk-255.test.mjs:235:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + 'hof-devir-nedenler is-durdurur' (beklenen hof-devir-nedenler is-durdurur is-bos, gelen hof-devir-nedenler is-durdurur)"
+    },
+    {
+      "ad": "W1, W2, W4: elle gönderilen hazır WhatsApp metinleri bakiyeye uyar › W1 Gecikmiş Borç: gecikmesi olmayana gecikme cümlesi yazılmaz; olana kalem ve tutarla yazılır",
+      "konum": "test/kucuk-255.test.mjs:252:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + 'Sayın Nil Er, yok vadesi geçmiş ödemeniz bulunmaktadır. Güncel borcunuz ₺900,00. Bilginize sunarız. Çınar Ofis' (beklenen Sayın Nil Er, Güncel borcunuz ₺900,00. Bilginize sunarız. Çınar Ofis, gelen Sayın Nil Er, yok vadesi geçmiş ödemeniz bulunmaktadır. Güncel borcunuz ₺900,00. Bilginize sunarız. Çınar Ofis)"
+    },
+    {
+      "ad": "W1, W2, W4: elle gönderilen hazır WhatsApp metinleri bakiyeye uyar › W2 bakiyesi sıfır ve alacaklı cari",
+      "konum": "test/kucuk-255.test.mjs:257:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + 'Güncel bakiyeniz yok ₺0,00.' (beklenen Güncel bakiyeniz ₺0,00., gelen Güncel bakiyeniz yok ₺0,00.)"
+    },
+    {
+      "ad": "W1, W2, W4: elle gönderilen hazır WhatsApp metinleri bakiyeye uyar › W4 Ödeme Hatırlatma: teşekkür yalnız borçluya; sıradaki taksit cümlesi aynen",
+      "konum": "test/kucuk-255.test.mjs:261:3",
+      "hata": "Expected values to be strictly equal: · + actual - expected · + 'Sayın Nil Er, Çınar Ofis hesabınızda güncel alacağınız ₺1.250,00. Ödemeniz için teşekkür ederiz.' (beklenen Sayın Nil Er, Çınar Ofis hesabınızda güncel alacağınız ₺1.250,00. Bilginize sunarız., gelen Sayın Nil Er, Çınar Ofis hesabınızda güncel alacağınız ₺1.250,00. Ödemeniz için teşekkür ederiz.)"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-24/kucuk-e-cekirdek-eski.log",
+  "klasor": "/root/destek-ortam/kucuk-e/eski",
+  "ham_cikti_sha256": "e56c69e60d41aaff1cd57f8d863f19daa3073db054bd6a4ea71a062686b0a395",
+  "ham_cikti_bayt": 23797
+}

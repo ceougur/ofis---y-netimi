@@ -7,7 +7,7 @@
 - S-255-2 = A: iptalin izi yalnız Ana Defter'dedir (Yevmiye, Büyük Defter, Mizan, mali tablolar, KDV Özeti). Cari ekstresi, formda girilmiş peşin tahsilat ve kilitli ay kuralı (kilitli aydaki fatura iptal edilmez) BUGÜNKÜ GİBİ.
 - S-255-3 = A: iptali deftere yazılmış belge ve KDV'si mahsup edilmiş aydaki kaydedilmiş fatura 'Sil' ile silinmez; ilki 'İptal Edildi' diye kalır, ikincisinde 'İptal Et'i kullanın' denir. Taslak ve etkisiz belge bugünkü gibi silinir.
 - S-255-6 = A: karşılığı girilmemiş ödeme ('Verilen Avans') Ödeme Hatırlatma'ya ve toplu gecikmiş borç iletisine sayılmaz; cari kartındaki Gecikmiş Borç sayısı DEĞİŞMEZ (S-C5C-2 = A ve OH-1'e TEK istisna).
-- S-255-7 = A: şüpheli müşteride faturanın açığını aşan bağlı tahsilat, Dönem Kilidi varken de kilitsizdeki gibi sıradaki borçtan düşer (fatura açığı 600, tahsilat 800, ikinci fatura 500 → 300 kalır).
+- S-255-7 = A: şüpheli müşteride faturanın açığını aşan bağlı tahsilat, Dönem Kilidi varken de kilitsizdeki gibi sıradaki borçtan düşer (fatura açığı 600, tahsilat 800, ikinci fatura 500 → 300 kalır). S-255-19 = A (24.12.2026): ilk faturada iade olsa da olmasa da aynı; kayıt reddedilmez.
 - S-255-9 = A: carinin alışıyla kapanan taksit kartın Kalan'ından da düşer (kart 900, alış 100 → Kalan 800; Alacak Yaz'da da böyle: S-254-KART-KALAN = B).
 - S-255-10 = A: para, go ve fatura bulgularını ana oturum düzeltir; rapor ve ekran paketlerininkini yeni ajan; her düzeltmeye ayrı bağımsız göz.
 SORULMADAN VERİLEN (plan F, teslim notunda gösterilir): Değersiz Alacak'ta fazla karşılık 644'e gelir (S-MMI-5'in onaylı metni) · faturaya bağlı ödemenin fazlası gider yazılmaz, cümle 'Otomatik'e yönlendirir · eski sürümle devretmiş şirketin sayısı kendiliğinden değişmez,
@@ -23,7 +23,7 @@ Program (SALT OKUNUR): `/root/destek-ortam/ana-yk/taban-255` = 2.5.4'ün son hâ
 - Yazabildiğin TEK yer: `/root/destek-ortam/255-dalga1/<paket>/`. Depoya, program ağacına, başka klasöre yazma; commit / push yalnız `bash /root/destek-ortam/255-dalga1/yedekle.sh <paket>` ile (kendi yedek dalın; her biten parçadan sonra).
 - Betik koş: `bash /root/destek-ortam/255-dalga1/kos.sh <paket> <betik.mjs> [--bugun]` (ortamı kurar, ortak kuyruktan geçer, çıktı `<betik>.out`; başka program kökü için başına `KOK=<yol>`). Bash aracına `timeout: 600000` ver. Aynı anda TEK koşu;
   makinede 2.5.4'ün son testleri önceliklidir, bekleme uzayabilir: beklerken yaz. Tam test, tarayıcı yığını, `npm ci`, `playwright install` YOK.
-- Veri programın kendi API'siyle üretilir; saat sahte (`config.now`; test/fixtures/para-254-ortak.mjs, test/helpers.mjs örnek). Uydurma ad, telefon 0500 111 22 33. Canlı hizmete istek, müşteri verisi, `/root/.claude/uploads`, `/root/destek-ortam/guvenlik` YOK. pkill / killall / joker silme YOK.
+- Veri programın kendi API'siyle üretilir; saat sahte (`config.now`; test/fixtures/para-254-ortak.mjs, test/helpers.mjs örnek). Uydurma ad, telefon 0500 111 22 33. Canlı hizmete istek, müşteri verisi, `/root/.claude/uploads`, `/root/destek-ortam/guvenlik` YOK. pkill / killall / joker silme YOK. Dosya `mv … /dev/null` ile ATILMAZ (aygıtın yerine geçer, makinedeki bütün koşuları bozar): kendi dosyanı tam yoluyla `rm` ile sil.
 - Kendi arka plan işin sürerken rapor verip bitirme. HEDEF 45 dk; 70. dakikada bitmemişse elindekini teslim et, kalanı DENENMEYEN'e yaz.
 
 ## 4. Sınır

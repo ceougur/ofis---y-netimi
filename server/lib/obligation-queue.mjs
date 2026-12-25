@@ -25,6 +25,7 @@
 import { roundMoney } from "./money.mjs";
 import { classifyLine, PAY_STATES } from "./invoice-settle.mjs";
 import { chooseCover, ownSaleOf as ownSaleBy, withEditCuts } from "./cover-scope.mjs";
+import { CLOSURE_KINDS, devirRowOf, translateDevir, withOldNetting } from "./devir/history.mjs";
 import { cardShareKey, doubtfulPieceOf, invoiceItemKey, invoiceShareKey, movementDayOf } from "./devir/doubtful-piece.mjs";
 
 export { PAY_STATES };
@@ -38,6 +39,10 @@ const RETURNS = new Set(["sale_return", "purchase_return"]);
 const STOCK_RETURNS = new Set(["return", "preturn"]);
 // Birleşik tur 8 (S151 = B, S158 = A): kartın göstergesinde TAHSİLAT sayılmayan bağsız kapatıcılar — faturasız stok iadesi ve Değersiz Alacak satırı (yalnız gösterim).
 const isReturnPayer = payer => Boolean(payer?.line) && ((payer.line.origin === "stock" && STOCK_RETURNS.has(payer.line.stockReason)) || payer.line.origin === "doubtful");
+// Taksiti kapatanın türü (lib/devir/history.mjs CLOSURE_KINDS): iki yükümlülüğün netleşmesi (alış, Alacak Yaz) ne tahsilat ne iadedir. devirKapanis: devrin açılış ödemesinin türü yazılı parçası (withDevir).
+const closureTypeOf = payer => payer?.devirKapanis || (payer?.due ? (isCreditNote(payer) ? "alacak" : "alis") : isReturnPayer(payer) ? "iade" : "tahsilat");
+// Alacak Yaz satırı; devirle gelen alacak kaleminde kalemin türü (lib/devir/plan.mjs itemText "Devir: Alacak Yaz (…)"). Öbür yükümlülükler alıştır (fatura, alış kartı, faturasız alış).
+const isCreditNote = ({ line }) => line?.origin === "account" && line.kind === "credit" && (!DEVIR_ITEM_LINE.test(String(line.id)) || String(line.note || "").startsWith("Devir: Alacak Yaz ("));
 const EPS = 0; // kuruşla çalışılır
 
 /** Denetim izinden kilit geçmişi: [{ at, value }] (yazım sırasıyla). rows: audit_events (ledger.period.locked / unlocked) { at, payload }. */
@@ -214,6 +219,9 @@ const DEVIR_ITEM_LINE = /^devir-\d{4}-kalem-/;
 // 2.5.2 KTA-IADE (a): devir kalemlerinin FATURA DURUMU geçişindeki Kalan'ı (assemble) kuyruk sonucunun DIŞINDA tutulur — sonuca alan eklemek sıcak okuyucuların gizli sınıfını
 // değiştirir (hız ölçümü: devirsiz Alacak Yaşlandırma / Açık Faturalar yavaşladı). Okuyucu: devirSideOf(sonuç) → Map(satır kimliği → { side, remaining, covered }) ya da null.
 const DEVIR_SIDE = new WeakMap();
+// 2.5.5: geçmişle okunan caride 31.12'ye kadar satış ↔ alış netleşmesi var mı (lib/devir/history.mjs withOldNetting ölçer, writeHistory yazar); sonucun dışında.
+const OLD_NETTING = new WeakSet();
+export const nettedAt = result => OLD_NETTING.has(result);
 export const devirSideOf = result => (result && DEVIR_SIDE.get(result)) || null;
 // 2.5.4: devir kartlarının payının boş kısmı (keepOnCards loose) — sonraki devrin okuyucusu (lib/devir/plan-reader.mjs); sonucun dışında (aynı gerekçe).
 const DEVIR_LOOSE = new WeakMap();
@@ -355,11 +363,16 @@ const DEVIR_ITEM_DAY = /\((\d{2})\.(\d{2})\.(\d{4})\)$/;
  * Kalemde gün açıklamadadır; faturasız şüpheli payda hareket günü (doubtful-piece.mjs; yazılı değilse Vade Tarihi'dir); taksite geri konan payda kartın günü. Günü bilinmeyen pay (2.5.3'ün fatura / kart payı,
  * taksiti silinmiş pay) aynı vadede kendinden önce yazılmış payın gününü alır, o da yoksa vadesinde ilktir: devir payları devirsizin sırasıyla yazar, şüpheli kuyruğu önce onları tutar.
  * lines: payları kalemlerine konmuş KOPYA satırlar (yerinde değişir). dueDates: satırların Vade Tarihi (defter satırının kendisinde yoktur; kuyruk da buradan okur).
- * Dönüş: carinin günleri KESİN mi — borcu olan her satırın kendi günü, kart payının kartı yazılı (bu sürümün devri). 2.5.3 ve öncesinin payı faturasını / kartını yazmaz: hangi kaydın hangi borcu tuttuğu bilinmez.
+ * 2.5.5 (S-254-DK5 = A): taksite konamayan payın (devirden önce kapatılmış, sonradan küçültülmüş kart) günü şüpheli kayıtlar için KARTININ günüdür (holdDays) — boş gün 'her kayıttan eski' sayılıyor,
+ * ilk kayıt yanlış borcu tutuyordu. Sırayı veren devirDay boş kalır.
+ * Dönüş: sure — carinin günleri KESİN mi: borcu olan her satırın kendi günü, kart payının kartı yazılı ve carinin kartları arasında (bu sürümün devri). 2.5.3 ve öncesinin payı faturasını / kartını yazmaz:
+ * hangi kaydın hangi borcu tuttuğu bilinmez. holdDays: satır → günü (yalnız devirDay'den ayrılanlar).
  */
 function markOwnDays(lines, cardLines, dueDates = new Map()) {
   const cardDay = new Map(cardLines.flatMap(card => [...(card.devirPlaces?.values() || [])].map(lineId => [lineId, card.date])));
+  const planDay = new Map(cardLines.map(card => [card.planId, card.date]));
   const lastShareDay = new Map();
+  const holdDays = new Map();
   let sure = true;
   for (const line of lines) {
     const id = String(line.id);
@@ -376,9 +389,27 @@ function markOwnDays(lines, cardLines, dueDates = new Map()) {
     }
     if (share || line.devirLead) lastShareDay.set(vade, line.devirDay || "");
     // Kart payında ölçüt kartının yazılı olmasıdır: taksitine konduğu için günü bulunan 2.5.3 payı da kesin değildir; kartı küçüldüğü için konamayan pay kesindir.
-    if (cardShareKey(id) !== "" ? !line.sourceId : !own && cents(line.debit) > 0) sure = false;
+    if (cardShareKey(id) !== "") {
+      if (!line.sourceId || (!own && !planDay.has(line.sourceId))) sure = false;
+      else if (!own) holdDays.set(line, planDay.get(line.sourceId));
+    } else if (!own && cents(line.debit) > 0) sure = false;
   }
-  return sure;
+  return { sure, holdDays };
+}
+/** Devrin tek açılış ödemesi → taksit ve tür başına satırlar (yalnız bellekte; toplamı açılışa eşit). closed: taksit → [kuruş × 5] (CLOSURE_KINDS). Silinmiş taksitin kapanışı ve artan bağsızdır.
+ *  "rest": taksitlere bölünmemiş kalan — Mevcut Borç kartında o borç kartın dışında, carinin borcunda durur ("eksik"); hiçbir göstergede sayılmaz. */
+function openingParts(opening, closed, itemIds) {
+  let left = cents(opening.credit);
+  const parts = [];
+  for (const [itemId, kinds] of closed) {
+    for (const [index, minor] of kinds.entries()) {
+      const take = Math.min(minor, left);
+      if (!(take > 0) || !(itemIds.has(itemId) || itemId === "rest")) continue;
+      left -= take;
+      parts.push({ ...opening, id: `${opening.id}:${parts.length + 1}`, itemId, credit: roundMoney(take / 100), devirKapanis: CLOSURE_KINDS[index] });
+    }
+  }
+  return [{ ...opening, credit: roundMoney(left / 100) }, ...parts];
 }
 export function withDevir(input) {
   const lines = input?.lines || [];
@@ -390,9 +421,15 @@ export function withDevir(input) {
   // (2) Kart → net pay: devir kartlarının K'de açık taksit parçaları.
   const cardLines = next.filter(line => line.origin === "plan" && line.kind === "plan" && line.devirCard);
   const openings = new Map(next.filter(line => line.devirOpening).map(line => [line.planId, line]));
+  // 2.5.5: devir her taksitin K'deki kapanışını türüyle yazdıysa (lib/devir/history.mjs) kartın açık parçaları kendi kapanışlarıyla kurulur — en eski vadeden değil.
+  const closedIn = planId => (input.devirClosures?.get(planId)?.size ? input.devirClosures.get(planId) : null);
   const pieces = cardLines.flatMap(card => {
     const total = cents(card.devirTotal);
-    return openCardPieces({ planId: card.planId, date: card.date, at: card.at, total, paid: card.devirClosed ? total : cents(card.devirPaid) }, input.schedules?.get(card.planId));
+    const closed = card.devirClosed ? null : closedIn(card.planId);
+    const own = openCardPieces({ planId: card.planId, date: card.date, at: card.at, total, paid: card.devirClosed ? total : closed ? 0 : cents(card.devirPaid) }, input.schedules?.get(card.planId));
+    if (!closed) return own;
+    for (const piece of own) piece.amount = Math.max(0, piece.amount - (closed.get(piece.itemId || "rest") || []).reduce((sum, minor) => sum + minor, 0));
+    return own.filter(piece => piece.amount > 0);
   });
   let devirLoose = null;
   if (cardLines.length) {
@@ -425,13 +462,14 @@ export function withDevir(input) {
       Object.assign(card, { debit: roundMoney(total / 100), credit: 0, covers: false, coverTotal: 0, coverGross: 0, coverSource: "", coverSale: "" });
       const opening = openings.get(card.planId);
       if (opening) opening.credit = roundMoney((total - (retained.get(card.planId) || 0) - (folded.get(card.planId) || 0)) / 100);
+      if (opening && closedIn(card.planId)) next.splice(next.indexOf(opening), 1, ...openingParts(opening, closedIn(card.planId), new Set((input.schedules?.get(card.planId) || []).map(row => row.id))));
     }
   }
   // 2.5.4 (S-254-IKI-SUPHELI = A): şüpheli kayıt devreden kalemi KENDİ belge günüyle arar (holdDoubtful) — yalnız carinin bütün günleri kesinse. Biri bile kesin değilse (2.5.3 ya da öncesinin payı) dağılım
   // 2.5.3'teki gibidir: pay kaydın gününde, kalem devrin gününde doğmuş. O sürümün devrettiği dosyada doğru sayı ve kilitli ay değişmez; Devri Yenile günleri yazar.
   // BİLİNEN SINIR: Mevcut Borç kartının günü Kayıt Tarihi'dir; kapsadığı borç ondan yeniyse kart o borcun gününde doğar (coverForcing), yeni yıl dosyasında bu gün yazılı değildir.
-  const sure = markOwnDays(next, cardLines, input.dueDates);
-  if (sure) for (const line of next) if (line.devirDay !== undefined) line.devirHoldDay = line.devirDay;
+  const { sure, holdDays } = markOwnDays(next, cardLines, input.dueDates);
+  if (sure) for (const line of next) if (line.devirDay !== undefined) line.devirHoldDay = holdDays.get(line) ?? line.devirDay;
   base.forEach((line, index) => {
     const amount = index === 0 ? net : 0;
     line.debit = amount > 0 ? roundMoney(amount / 100) : 0;
@@ -501,8 +539,8 @@ export function buildObligations(given) {
   // 2.5.2 D4a TUR 3: devirli dosyanın ön geçişi (withDevir; devir izi yoksa girdi aynen).
   const input = withDevir(withPosRefunds(withEditCuts(given)));
   const pieces = implicitRefunds(input);
-  const side = runQueue(input, "side", pieces);
   const net = runQueue(input, "net", pieces);
+  const side = runQueue(withOldNetting(input, net), "side", pieces);
   const result = assemble(input, side, net);
   if (input.editCutIds) for (const id of input.editCutIds) result.invoices.delete(id);
   // 2.5.2 KİLİT TUR 4b-3 — BM 1 (S-K4B2-4 = A): Mahsup Et'in NET görünümde her kaleme yazdığı pay (mahsup kimliği → kalem anahtarı → kuruş). Devir planı okuyucusu (lib/devir/plan-reader.mjs
@@ -512,13 +550,18 @@ export function buildObligations(given) {
   // 2.5.4 D1b (S-DKKS413-1 = A): aynı okuyucu için iadenin asıl faturasından kapattığı pay (iade faturası kimliği → kalem anahtarı → kuruş); aynı düzen (sayılmaz, okununca kurulur).
   let shares = null;
   let returns = null;
-  Object.defineProperty(result, "offsetShares", { get: () => (shares ||= closureShares(net, offsetIdOf)), enumerable: false });
-  Object.defineProperty(result, "returnShares", { get: () => (returns ||= closureShares(net, returnIdOf)), enumerable: false });
+  Object.defineProperty(result, "offsetShares", { get: () => (shares ||= closureShares(net, offsetIdOf)), enumerable: false, configurable: true });
+  Object.defineProperty(result, "returnShares", { get: () => (returns ||= closureShares(net, returnIdOf)), enumerable: false, configurable: true });
   // 2.5.4 D1 tur 2: aynı okuyucu için bir kalemi kapatanlar (NET geçiş, kuyruğun işlediği sırayla; ters kayıt değil). born: kapatan paranın KENDİ günü (avansta kapanış gününden, date, öncedir).
-  const closuresOf = key => (net.itemByKey.get(key)?.closures || []).filter(closure => !closure.reverse).map(({ payer, amount, mode, date }) => ({ lineId: payer?.lineId || "", kind: payer?.kind || "", born: payer?.born || "", date: date || "", mode, minor: amount }));
-  Object.defineProperty(result, "closuresOf", { value: closuresOf, enumerable: false });
+  const closuresOf = key => (net.itemByKey.get(key)?.closures || []).filter(closure => !closure.reverse).map(({ payer, amount, mode, date }) => ({ lineId: payer?.lineId || "", kind: payer?.kind || "", born: payer?.born || "", date: date || "", mode, minor: amount, type: closureTypeOf(payer) }));
+  Object.defineProperty(result, "closuresOf", { value: closuresOf, enumerable: false, configurable: true });
+  // 2.5.5: bir ödeme satırının NET geçişte kapattığı kalemler (lib/expense-payment.mjs): [{ kind, born, minor }]; kind "payment" = cariden alınmış para.
+  const spentOn = lineId => (net.itemByKey.get(`line:${lineId}`)?.closures || []).map(({ payer, amount }) => ({ kind: payer?.kind || "", born: payer?.born || "", minor: amount }));
+  Object.defineProperty(result, "spentOn", { value: spentOn, enumerable: false, configurable: true });
   if (input.devirLoose) DEVIR_LOOSE.set(result, input.devirLoose);
-  return result;
+  if (net.oldNetting) OLD_NETTING.add(result);
+  // 2.5.5: devrin geçmişiyle hesaplanan caride sonuç, okuyucuların bildiği devir kimlikleriyle.
+  return translateDevir(result, input, net, DEVIR_SIDE.get(result));
 }
 
 const offsetIdOf = ({ mode, payer }) => (mode === "offset" && String(payer?.key || "").startsWith("offset:") ? payer.key.slice(7) : "");
@@ -567,13 +610,23 @@ function implicitRefunds(input) {
     const otherSide = sideName === "r" ? "p" : "r";
     const notes = second.items.filter(item => isNote(item) && item.side === otherSide).map(item => ({ key: noteKeyOf(item), item, cap: item.closures.filter(c => c.reverse && c.payer?.due && !c.payer.ownCard && c.payer.kind !== "pseudo").reduce((sum, c) => sum + c.amount, 0) })).filter(note => note.cap > 0).sort((a, b) => eventOrder(a.item, b.item));
     if (!notes.length) continue;
+    // 2.5.5: ölçüm satırı (line.measure — arrive) iadeyi yalnız karşı tarafın o güne kadar alınmış ve boşta kalmış parası kadar geri öder: iadeden SONRA alınan para o satışın değildir. Fazlası
+    // iadenin kapattığı borcu yeniden açardı, o borç "açık" değildir.
+    const idle = second.items.filter(item => isMoney(item) && item.side === otherSide && item.left > 0).sort(eventOrder).map(({ date, left }) => ({ date, left }));
     for (const money of second.items.filter(item => isMoney(item) && item.side === sideName && item.left > 0).sort(eventOrder)) {
       let rest = money.left;
       for (const note of notes) {
         if (!(rest > 0)) break;
-        const take = Math.min(rest, note.cap);
+        const own = money.line?.measure ? idle.reduce((sum, row) => sum + (row.date <= note.item.date ? row.left : 0), 0) : Infinity;
+        const take = Math.min(rest, note.cap, own);
         if (!(take > 0)) continue;
         note.cap -= take;
+        // Her ödemenin iadeye giden payı boştaki en eski paradan düşer: geri verilmiş para sonraki ölçüde yeniden borç sayılmaz.
+        idle.reduce((need, row) => {
+          const part = Math.min(need, row.left);
+          row.left -= part;
+          return need - part;
+        }, take);
         rest -= take;
         give(money.lineId, note.key, take);
       }
@@ -896,6 +949,9 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       card.installments.push(add({ key: `plan:${card.planId}:${row.id}`, kind: "installment", planId: card.planId, itemId: row.id, seq: row.seq, sign: 1, side: "r", due: true, amount, amount0: amount, date, vade: row.dueDate || date, at, rank: rankValue, sub: sub++, cls: card.kind === "cover" ? 2 : 0, born: date, ...placeOf(row.id) }));
     }
     if (room > 0) card.installments.push(add({ key: `plan:${card.planId}:rest`, kind: "plan-rest", planId: card.planId, itemId: "", sign: 1, side: "r", due: true, amount: room, amount0: room, date, vade: date, at, rank: rankValue, sub: sub++, cls: card.kind === "cover" ? 2 : 0, born: date, ...placeOf("") }));
+    // 2.5.5 (karar (1) = A, EK-2B 23: "sonra doğan her borç kalemine doğduğu gün aynı sırayla"): kartın kalemleri birlikte doğar, bekleyen avans onlara S2 sırasıyla uygulanır — bölünmemiş kalanın vadesi
+    // kartın günüdür (S91 = A), sıranın sonu değil başıdır.
+    [...card.installments].sort(s2).forEach((inst, index) => { inst.sub = index + 1; });
   };
   // S101 = A: önceki geçişin ölçtüğü ön ödeme (advance — avansla ödenmiş sayılan) vadesi en önce gelen taksitten kapatılır (kapatan "Avansla kapandı"; S50 payı gibi
   // cari tahsilatıyla kapanan pay sayılır); para dışı kapanan eksik (trim) son taksitlerden kırpılır (EK-2B 32 — taksitler = tüketilen).
@@ -1336,12 +1392,12 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     // Ç5-B tur 2a (O-2 kök nedeni): "Hangi Taksite" bağı (plan_entries.item_id) karar (2) bağıdır — bağlı tahsilat önce KENDİ taksitini kapatır, artanı kartın öbür
     // tahsilatlarıyla vade sırasına girer (kartın kendi hesabı lib/plans.mjs allocate ile aynı sıra). Önceden kuyruk bağı yok sayıyordu: kart ekranı (GET) bağlı tahsilattan
     // sonra seçilen taksiti açık, ilk taksiti kapalı gösteriyordu (yazım yanıtı kartın kendi hesabıydı — O-2).
-    const byItem = new Map(card.installments.filter(inst => inst.itemId).map(inst => [inst.itemId, inst]));
+    const byItem = new Map(card.installments.map(inst => [inst.itemId || "rest", inst])); // "rest": yalnız devrin türü yazılı açılışı (openingParts)
     const targets = [];
     for (const p of card.payments) {
       const inst = p.amount > 0 && p.line.itemId ? byItem.get(p.line.itemId) : null;
       if (!inst) continue;
-      const own = { key: `card:${card.planId}:${p.line.id}`, lineId: `card:${card.planId}`, line: { id: p.line.id, date: p.line.date, label: p.line.label || "Taksit Tahsilatı", note: p.line.note || "", method: p.line.method || "" }, left: p.amount, closures: [], date: p.line.date };
+      const own = { key: `card:${card.planId}:${p.line.id}`, lineId: `card:${card.planId}`, line: { id: p.line.id, date: p.line.date, label: p.line.label || "Taksit Tahsilatı", note: p.line.note || "", method: p.line.method || "" }, left: p.amount, closures: [], date: p.line.date, ...(p.line.devirKapanis ? { devirKapanis: p.line.devirKapanis } : {}) };
       let take = Math.min(inst.left, p.amount);
       const lock = bagLock(p.line.date);
       const linkId = `card:${card.planId}:${inst.key}:${p.line.id}`;
@@ -1655,9 +1711,20 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     if (mode !== "side" || !pairMoney || !freeMoney(item)) return [own];
     return [own, open[`${item.side === "r" ? "p" : "r"}Pay`]];
   };
+  // 2.5.5 (S-PG-3 "önce açık borç kapanır", S-255-37 = A "alınan para borç olarak kalır"): Gider Ödemesi'nin satırı (debtFirst) cariden alınmış parayı, açık borçlar (netleşmesi geri alınanlar dahil)
+  // bittikten sonra kapatır. İşaretsiz ödemenin sırası değişmez: en eski kalem, alınan para dahil.
+  // Ölçüm satırı (line.measure; yazılmaz — lib/expense-payment.mjs) netleşmeyi geri almaz: birbirini kapatmış iki eski kayıt "açık borç" değildir, açık borcu olmayan caride ölçü 0'dır.
+  const moneyLast = item => Boolean(item.line?.debtFirst) && item.kind === "payment";
   const arrive = item => {
     const lists = againstOf(item);
-    const against = lists.length === 1 ? lists[0] : [...lists[0], ...lists[1].filter(other => freeMoney(other))];
+    const all = lists.length === 1 ? lists[0] : [...lists[0], ...lists[1].filter(other => freeMoney(other))];
+    const money = moneyLast(item) ? all.filter(other => other.kind === "payment") : [];
+    meet(item, lists, money.length ? all.filter(other => other.kind !== "payment") : all);
+    if (mode === "net" && item.left > 0 && !item.line?.measure && freePayment(item) && nettings.length) unnet(item);
+    if (money.length && item.left > 0) meet(item, lists, money);
+    if (item.left > 0) listFor(item, true).push(item);
+  };
+  function meet(item, lists, against) {
     if (against.length) {
       if (mode === "net" && item.due && item.sign < 0) against.sort((a, b) => (isPurchaseReturn(a) === isPurchaseReturn(b) ? s2(a, b) : isPurchaseReturn(a) ? -1 : 1));
       else against.sort(s2);
@@ -1676,9 +1743,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       }
       for (const list of lists) for (let i = list.length - 1; i >= 0; i -= 1) if (!(list[i].left > 0)) list.splice(i, 1);
     }
-    if (mode === "net" && item.left > 0 && freePayment(item) && nettings.length) unnet(item);
-    if (item.left > 0) listFor(item, true).push(item);
-  };
+  }
   for (let index = 0; index < events.length; index += 1) {
     const event = events[index];
     if (event.type !== "cover") {
@@ -1751,11 +1816,30 @@ function holdDoubtful(net, doubtfulRecords = []) {
 }
 
 /**
+ * 2.5.5 (S-MMI-5 = A): carinin şüpheli kayıtlarının tuttuğu borçlar, kayıt kayıt — holdDoubtful'un dökümü (net görünüm; buildObligations ile aynı ön geçişler). Değersiz Alacak'ın KDV payı
+ * okur (lib/bank/doubtful-vat.mjs). Dönüş: Map(kayıt kimliği → [{ key, lineId, invoiceId, planId, minor }]), borçlar kapama sırasıyla (S2).
+ */
+export function doubtfulHoldings(given) {
+  const input = withDevir(withPosRefunds(withEditCuts(given)));
+  const net = runQueue(input, "net", implicitRefunds(input));
+  const { byRecord } = holdDoubtful(net, input.doubtfulRecords || []);
+  const out = new Map();
+  for (const { key, lineId = "", invoiceId = "", planId = "" } of net.items.filter(item => byRecord.has(item.key)).sort(s2)) {
+    for (const { recordId, minor } of byRecord.get(key)) {
+      if (!out.has(recordId)) out.set(recordId, []);
+      out.get(recordId).push({ key, lineId, invoiceId, planId, minor });
+    }
+  }
+  return out;
+}
+
+/**
  * 2.5.0 Ç5-A tur 3c (BAŞ MİMAR KARARI K-1; C5-ACILIS-TASARIM §19): belirli bir ANA kadarki şüpheli dağılımı (M13), kalem başına kayıtlarıyla — defter (lib/doubtful-gl.mjs ayırıcı)
  * tahsilat tahsilat ilerleyerek okur. Kesit: girdinin satırlarından kuyruğun KENDİ olay anahtarıyla (tarih → gün sınıfı → kayıt anı → yazım sırası) `lineId` satırından ÖNCE gelenler; satırın
  * kendisi dahil değil. include(line) → true / false verirse o satır için anahtarın yerine geçer (ayırıcının aynı gün işlediği alacaklar; undefined → anahtar). Şüpheli kalanları girdinin
  * `doubtfulRecords`'undan ([{ id, date, remainingMinor }] — çağıran o anki durumu verir). Kuyruğun KAPAMA KURALI aynıdır (net görünüm; implicitRefunds + runQueue); buildObligations'ın
- * çıktısına dokunmaz. Dönüş: Map(kalem anahtarı — `inv:<fatura>`, `line:<satır>` … → { minor, records: [{ recordId, minor }] }).
+ * çıktısına dokunmaz. Dönüş: Map(kalem anahtarı — `inv:<fatura>`, `line:<satır>` … → { minor, records: [{ recordId, minor }] }); amount: satırın tutarı; lockCut: kilidin
+ * faturaya yazdırmadığı ve bağsız para gibi sıradaki borca giden kısmı; owed: satırdan hemen önce carinin borcu.
  */
 export function doubtfulBefore(given, { lineId, include = null } = {}) {
   const plain = withEditCuts(given); // S241 = A (§20.1): kuyrukla aynı girdi
@@ -1802,6 +1886,14 @@ export function doubtfulBefore(given, { lineId, include = null } = {}) {
   const { held, byRecord } = holdDoubtful(view, input.doubtfulRecords || []);
   const out = new Map();
   for (const [key, minor] of held) out.set(key, { minor, records: byRecord.get(key) || [] });
+  // Kilidin faturaya yazdırmadığı kısım (kuruş; S-255-7 = A). Faturanın açığını aşan kısım burada YOK: 2.5.4'teki gibi 120'de kalır, normal borç yetmiyorsa kayıt reddedilir (S181 = B).
+  const mine = net.items.filter(item => item.lineId === lineId);
+  const total = pick => mine.reduce((sum, item) => sum + (pick(item) || 0), 0);
+  out.amount = total(item => item.amount);
+  out.lockCut = total(item => item.lockCut);
+  out.lockCutDay = mine.find(item => item.lockCut)?.lockCutDay || "";
+  // Satırdan hemen önce carinin borcu (kuruş): kuyrukta kalanlar + satırın kendi tutarı.
+  out.owed = net.items.reduce((sum, item) => sum + item.sign * item.left, 0) + out.amount;
   return out;
 }
 
@@ -1824,6 +1916,8 @@ function assemble(input, side, net) {
       for (const { target, take } of card.consumedFrom) {
         const settled = Math.min(paid, take);
         paid -= settled;
+        // Devirle taşınan kartın payı kartın kendi satırındadır; devir kaleminin satırı onu taşımaz.
+        if (input.devir?.cards.has(card.planId) && devirRowOf(input, target)) continue;
         const row = out.get(target.key) || { left: 0, byCard: {}, closers: [] };
         row.left += take - settled;
         row.byCard[card.planId] = (row.byCard[card.planId] || 0) + (take - settled);
@@ -1962,9 +2056,32 @@ function assemble(input, side, net) {
       keptCoverOriginals.get(String(planId)).add(String(invoice.originalId || ""));
     }
   }
+  // 2.5.5 (S-254-KART-KALAN = B, S-255-9 = A): kartın kırpılan payını (EK-2B 32 — paranın kapatmadığı eksik) bir Alacak Yaz ya da alış kapatmıştır: karttan SONRA, kartın gününe / öncesine yazılmış satır kart
+  // açılmadan netleşir (S97 = A); Mahsup Et onu kartın taşıdığı borçla kapatır (karar (2)); sonraki bir bağ borcu tüketince önceki netleşme kartın payına kayar. Dönüş: kartın { alacak, alis }
+  // payı (kuruş); bir kalem kartlara toplam tutarı kadar sayılır. YALNIZ GÖSTERİM — kapama sırası, taksitlerin kalanı, gecikmiş değişmez.
+  const trimLeft = new Map();
+  const trimShares = card => {
+    const shares = { alacak: 0, alis: 0 };
+    let cut = card.kind === "cover" ? card.installments.reduce((sum, inst) => sum + Math.max(0, (inst.amount0 ?? inst.amount) - inst.amount), 0) : 0;
+    const count = (item, limit) => {
+      const left = item ? trimLeft.get(item) ?? item.amount0 ?? item.amount : 0;
+      const take = Math.min(cut, left, limit);
+      if (!(take > 0)) return;
+      trimLeft.set(item, left - take);
+      shares[closureTypeOf(item)] += take;
+      cut -= take;
+    };
+    if (!(cut > 0)) return shares;
+    for (const item of net.items) if (item.sign < 0 && item.due && item.date <= card.date && item.recorded > card.at) count(item, Infinity);
+    const closures = (cut > 0 ? card.measure?.set || [] : []).flatMap(debt => debt.closures.filter(c => !c.reverse).map(c => ({ ...c, debt })));
+    for (const c of closures) if (c.mode === "offset") count(net.items.find(item => item !== c.debt && item.due && item.closures.some(other => other.payer === c.payer)), c.amount);
+    for (const c of closures) if (c.payer?.due) count(c.payer, c.amount);
+    return shares;
+  };
   const installments = new Map();
   for (const card of net.cards.values()) {
     const map = new Map();
+    const trimmed = trimShares(card);
     for (const inst of card.installments) {
       const byAccount = inst.closures.filter(c => !c.reverse && c.mode !== "linked").reduce((sum, c) => sum + c.amount, 0);
       // collected (Ç5-B kapanış düzeltmesi, S129 = A): taksitin TAHSİL EDİLEN kısmı — kart tahsilatı (bağlı) + kart seçilmeden gelen bağsız ödemenin payı (tahsilat, evrak,
@@ -1978,9 +2095,19 @@ function assemble(input, side, net) {
       // EK-2B 32) "Tahsil Edilen" değildir — İade ile Kapanan'da durur: kartın görünen Kalan'ı = taksitlerin kuyruk kalanı. YALNIZ GÖSTERİM; sınıf dışında AYNEN.
       const inClass = keptCoverPlans.has(card.planId);
       const returnPayer = inClass ? payer => isReturnPayer(payer) || (payer?.kind === "note" && payer.line?.origin === "invoice") : isReturnPayer;
-      const collected = inst.closures.filter(c => !c.reverse && !c.payer?.due && !returnPayer(c.payer)).reduce((sum, c) => sum + c.amount, 0);
-      let returned = inst.closures.filter(c => !c.reverse && !c.payer?.due && returnPayer(c.payer)).reduce((sum, c) => sum + c.amount, 0);
+      const typeOf = payer => payer?.devirKapanis || (payer?.due ? "" : returnPayer(payer) ? "iade" : "tahsilat");
+      const collected = inst.closures.filter(c => !c.reverse && typeOf(c.payer) === "tahsilat").reduce((sum, c) => sum + c.amount, 0);
+      let returned = inst.closures.filter(c => !c.reverse && typeOf(c.payer) === "iade").reduce((sum, c) => sum + c.amount, 0);
       if (inClass) returned += Math.max(0, (inst.amount0 ?? inst.amount) - inst.amount);
+      // S-254-KART-KALAN = B, S-255-9 = A: Alacak Yaz (nettedNote) ve alış (nettedBuy) ile kapanan pay — ne tahsilat ne iade, kartın Kalan'ından düşer (routes/plans.mjs shownTotals).
+      const netted = type => inst.closures.reduce((sum, c) => (!c.reverse && closureTypeOf(c.payer) === type ? sum + c.amount : sum), 0);
+      let cut = inClass ? 0 : Math.max(0, (inst.amount0 ?? inst.amount) - inst.amount);
+      const [nettedNote, nettedBuy] = ["alacak", "alis"].map(type => {
+        const share = Math.min(cut, trimmed[type]);
+        trimmed[type] -= share;
+        cut -= share;
+        return netted(type) + share;
+      });
       // 2.5.3 P1: taksiti kapatan satış iadelerinin payı (iade kimliği → TL) — iadenin YAZILDIĞI ANDAKİ kesim kaydı bundan okunur (routes/invoices.mjs captureHeld; yalnız iade varsa alan var).
       let byNote = null;
       for (const c of inst.closures) {
@@ -1989,7 +2116,7 @@ function assemble(input, side, net) {
         (byNote ||= {})[id] = (byNote[id] || 0) + c.amount;
       }
       if (byNote) for (const id of Object.keys(byNote)) byNote[id] = tl(byNote[id]);
-      map.set(inst.itemId || "rest", { remaining: tl(inst.left), doubtful: tl(held.get(inst.key) || 0), paid: tl(inst.amount - inst.left), collected: tl(collected), returned: tl(returned), byAccount: tl(byAccount), amount: tl(inst.amount), vade: inst.vade, seq: inst.seq || 0, ...(byNote ? { byNote } : {}) });
+      map.set(inst.itemId || "rest", { remaining: tl(inst.left), doubtful: tl(held.get(inst.key) || 0), paid: tl(inst.amount - inst.left), collected: tl(collected), returned: tl(returned), byAccount: tl(byAccount), amount: tl(inst.amount), vade: inst.vade, seq: inst.seq || 0, ...(byNote ? { byNote } : {}), ...(nettedNote > 0 ? { nettedNote: tl(nettedNote) } : {}), ...(nettedBuy > 0 ? { nettedBuy: tl(nettedBuy) } : {}) });
     }
     // Ç5-B tur 2a (O-3, S91 = A): kartın "Taksit İadesi" kalemi (iadeler tahsilatı aşınca; kartın borcudur) — takvim / zil / Vade Takip / nakit akışı kalemi (routes/plans.mjs).
     // 2.5.3 P1c — KS42-1 = A (S129 = A, S50; kâhin k43-01 N2 / k43-02 A2): sınıftaki kartın içine aldığı asıl faturayı DOĞRUDAN kapatan bağsız PARA (kart seçilmeden alınan tahsilat — kartın
@@ -2065,11 +2192,14 @@ function assemble(input, side, net) {
   // sonucuna 'side' geçişini kapanışla tutan tembel okuyucu) devirsiz 100 bin veride Açık Faturalar'ı ~%15 yavaşlattı (hız ölçümü, kanıt ktaiade-hiz).
   let devirSide = null;
   for (const item of side.items) {
-    const lineId = item.lineId;
+    const lineId = input.devir ? devirRowOf(input, item) : item.lineId;
     if (typeof lineId !== "string" || !lineId.startsWith("devir-") || !DEVIR_ITEM_LINE.test(lineId)) continue;
     const cov = sideCovered.get(item.key);
-    const left = Math.max(0, item.left - (item.refundExcess || 0));
-    (devirSide ||= new Map()).set(lineId, { side: item.sign > 0 ? "receivable" : "payable", remaining: tl(left + (cov?.left || 0)), covered: tl(cov?.left || 0) });
+    // Taksitli faturanın iadesinden artan carinin AVANSIDIR (yukarıdaki ownCardReturn): iade belgesinin devir kaleminde de açık 0.
+    const doc = input.devir && item.kind === "note" && item.line?.origin === "invoice" ? byId.get(item.line.sourceId) : null;
+    const advance = Boolean(doc && RETURNS.has(doc.kind) && ownCardReturn(doc));
+    const left = advance ? 0 : Math.max(0, item.left - (item.refundExcess || 0));
+    (devirSide ||= new Map()).set(lineId, { side: item.sign > 0 ? "receivable" : "payable", remaining: tl(left + (cov?.left || 0)), covered: tl(cov?.left || 0), ...(advance ? { advance } : {}) });
   }
   if (devirSide) DEVIR_SIDE.set(result, devirSide);
   return result;

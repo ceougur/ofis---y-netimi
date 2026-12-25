@@ -4,6 +4,12 @@
 > kâhine giden karar metinleri ana oturumun yazdığı girdi dosyasından gider. Dosya `docs/erp/` altında: yalnız bu dosyayı değiştiren commit CI başlatmaz (BELGE_YOLLARI).
 > Dosya adı: kullanıcının istediği "bilanço" adı, depodaki belge adlandırmasıyla Türkçe harfsiz yazıldı (Windows / zip / git uyumu).
 
+## DURUM (24.12.2026, 2.5.5): İŞ BİTTİ, BİRLEŞTİ — aşağısı tarihçedir
+- Kod birleşik 2.5.5 dalında (`t255-birlesim-6`; çalışma dalına son adayla girer): Ç6-ÖN taşındı (2.5.5 ZEMİN Z4), ekranlar yazıldı (paketler `tablo-m`, `tablo-b`, `tablo-2`): Gelir Tablosu, Bilanço, Büyük Defter,
+  Yevmiye'de hesap süzgeci; ekran = PDF = Excel; S-C6ON-1 = A ve BM-C6ON-1 (2), (4), (7) uygulandı. Üç bağımsız gözün bulguları kapandı; devredilmiş dosyada geçen yılın kârının ayrı satırı `para-2` §3.8'de.
+- KALAN (2.5.5 iş listesi A, `tablo` satırı): birleşik kodda gizli kabul, iki saat dilimi, hız (100 bin satır: Gelir Tablosu ≤ 5 sn, Bilanço ≤ 7 sn, Büyük Defter ≤ 3 sn); son adayda mali müşavir incelemesi.
+- SÜREN ÖNERİ: Gelir Tablosu ve Bilanço satışta öne çıkarılmadan önce gerçek SMMM incelemesi (§4).
+
 ## 0. Karar ve bugünkü durum (04.12.2026)
 - KULLANICI KARARI 23.12.2026 (AYNEN: "2.5.5 sürümünde bilanço işleri de vardı. Kontrol et o işlerde dahil"): bu iş 2.5.5'te yapılır (2.5.4 iş listesi D, BM-254-BILANCO-255); plan 2.5.4'ün GitHub koşuları
   başlayınca yazılır (D BM-254-PLAN-255). Aşağıdaki "sonraki sürüm" artık 2.5.5 demektir; dalın tabanı eskidir, yeni koda taşınması §5.2.

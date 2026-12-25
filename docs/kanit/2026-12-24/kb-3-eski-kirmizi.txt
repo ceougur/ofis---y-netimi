@@ -1,0 +1,129 @@
+k49-04-c5c-s-255-19-supheli-fazla-tahsilat-kilitli-20-01.json denetim 78 kırmızı 20
+   k1:fatura:ASA:acik: elle 60000 ↔ model 0
+   k1:fatura:BSA:acik: elle 50000 ↔ model 30000
+   k1:cari:SA:bakiye: elle 110000 ↔ model 30000
+   k1:fatura:ASD:acik: elle 50000 ↔ model 30000
+   k1:fatura:BSD:acik: elle 60000 ↔ model 0
+   k1:cari:SD:bakiye: elle 110000 ↔ model 30000
+   k2:fatura:ASA:acik: elle 60000 ↔ model 0
+   k2:fatura:BSA:acik: elle 50000 ↔ model 30000
+   k2:cari:SA:bakiye: elle 110000 ↔ model 30000
+   k2:fatura:ASD:acik: elle 50000 ↔ model 30000
+   k2:fatura:BSD:acik: elle 60000 ↔ model 0
+   k2:cari:SD:bakiye: elle 110000 ↔ model 30000
+   adim:t-SA:durum: elle ret ↔ model ok
+   adim:d2-SA:durum: elle ok ↔ model ret
+   adim:t-SD:durum: elle ret ↔ model ok
+   adim:d2-SD:durum: elle ok ↔ model ret
+   k1:cari:SA:gecikmis: elle 0 ↔ model YOK
+   k1:cari:SD:gecikmis: elle 60000 ↔ model YOK
+   k2:cari:SA:gecikmis: elle 0 ↔ model YOK
+   k2:cari:SD:gecikmis: elle 60000 ↔ model YOK
+k49-05-c5c-s-255-19-supheli-fazla-tahsilat-kilitli-20-02.json denetim 78 kırmızı 20
+   k1:fatura:ASA:acik: elle 60000 ↔ model 0
+   k1:fatura:BSA:acik: elle 50000 ↔ model 30000
+   k1:cari:SA:bakiye: elle 110000 ↔ model 30000
+   k1:fatura:ASD:acik: elle 50000 ↔ model 30000
+   k1:fatura:BSD:acik: elle 60000 ↔ model 0
+   k1:cari:SD:bakiye: elle 110000 ↔ model 30000
+   k2:fatura:ASA:acik: elle 60000 ↔ model 0
+   k2:fatura:BSA:acik: elle 50000 ↔ model 30000
+   k2:cari:SA:bakiye: elle 110000 ↔ model 30000
+   k2:fatura:ASD:acik: elle 50000 ↔ model 30000
+   k2:fatura:BSD:acik: elle 60000 ↔ model 0
+   k2:cari:SD:bakiye: elle 110000 ↔ model 30000
+   adim:t-SA:durum: elle ret ↔ model ok
+   adim:d2-SA:durum: elle ok ↔ model ret
+   adim:t-SD:durum: elle ret ↔ model ok
+   adim:d2-SD:durum: elle ok ↔ model ret
+   k1:cari:SA:gecikmis: elle 0 ↔ model YOK
+   k1:cari:SD:gecikmis: elle 60000 ↔ model YOK
+   k2:cari:SA:gecikmis: elle 0 ↔ model YOK
+   k2:cari:SD:gecikmis: elle 60000 ↔ model YOK
+k50-02-c5c-kart-kalani-ve-yeni-kart-siniri-20-01.json denetim 202 kırmızı 5
+   adim:kg-BJ:durum: elle ret ↔ model YOK
+   k1:cari:BJ:gecikmis: elle 20000 ↔ model YOK
+   k1:kart:K1BJ:odenen: elle 30000 ↔ model YOK
+   k1:kart:K1BJ:kalan: elle 30000 ↔ model YOK
+   k1:fatura:F2BJ:acik: elle 20000 ↔ model YOK
+k50-03-c5c-kart-kalani-ve-yeni-kart-siniri-20-02.json denetim 202 kırmızı 5
+   adim:kg-BJ:durum: elle ret ↔ model YOK
+   k1:cari:BJ:gecikmis: elle 20000 ↔ model YOK
+   k1:kart:K1BJ:odenen: elle 30000 ↔ model YOK
+   k1:kart:K1BJ:kalan: elle 30000 ↔ model YOK
+   k1:fatura:F2BJ:acik: elle 20000 ↔ model YOK
+k50-04-c5c-kart-kalani-ve-yeni-kart-siniri-20-03.json denetim 202 kırmızı 5
+   adim:kg-BJ:durum: elle ret ↔ model YOK
+   k1:cari:BJ:gecikmis: elle 30000 ↔ model YOK
+   k1:kart:K1BJ:odenen: elle 30000 ↔ model YOK
+   k1:kart:K1BJ:kalan: elle 30000 ↔ model YOK
+   k1:fatura:F2BJ:acik: elle 20000 ↔ model YOK
+k50-05-c5c-s-255-31-sus-alanlari-kilitli-20-01.json denetim 12 kırmızı 5
+   adim:t1-XA:durum: elle ok ↔ model YOK
+   k1:cari:XA:bakiye: elle 70000 ↔ model YOK
+   k1:cari:XA:gecikmis: elle 20000 ↔ model YOK
+   k1:fatura:F1XA:acik: elle 30000 ↔ model YOK
+   k1:fatura:F2XA:acik: elle 0 ↔ model YOK
+k51-01-c5c-s-255-33-kilitliyken-faturanin-kalanindan-fazla-20-01.json denetim 53 kırmızı 22
+   k1:fatura:ATB:acik: elle 0 ↔ model YOK
+   k1:fatura:BTB:acik: elle 30000 ↔ model YOK
+   k1:cari:TB:bakiye: elle 80000 ↔ model YOK
+   k1:fatura:ATS:acik: elle 0 ↔ model YOK
+   k1:fatura:BTS:acik: elle 30000 ↔ model YOK
+   k1:cari:TS:bakiye: elle 50000 ↔ model YOK
+   k1:fatura:ATM:acik: elle 60000 ↔ model YOK
+   k1:fatura:BTM:acik: elle 50000 ↔ model YOK
+   k1:cari:TM:bakiye: elle 129999 ↔ model YOK
+   k1:fatura:ATE:acik: elle 60000 ↔ model 0
+   k1:fatura:BTE:acik: elle 50000 ↔ model 30000
+   k1:cari:TE:bakiye: elle 110000 ↔ model 30000
+   k1:cari:TM:gecikmis: elle 19999 ↔ model YOK
+   k1:cari:TE:gecikmis: elle 0 ↔ model YOK
+   adim:t-TB:durum: elle ok ↔ model YOK
+   adim:t-TS:durum: elle ok ↔ model YOK
+   adim:t-TM:durum: elle ret ↔ model YOK
+   adim:t-TE:durum: elle ret ↔ model ok
+   adim:d1-TB:durum: elle ret ↔ model YOK
+   adim:d1-TS:durum: elle ret ↔ model YOK
+   adim:d2-TM:durum: elle ok ↔ model YOK
+   adim:d2-TE:durum: elle ok ↔ model ret
+k51-02-c5c-s-255-33-kilit-kalkinca-yeniden-yazilir-20-01.json denetim 25 kırmızı 18
+   k1:fatura:AFA:acik: elle 60000 ↔ model 0
+   k1:fatura:BFA:acik: elle 50000 ↔ model 30000
+   k1:cari:FA:bakiye: elle 110000 ↔ model 30000
+   k1:fatura:AFD:acik: elle 50000 ↔ model 30000
+   k1:fatura:BFD:acik: elle 60000 ↔ model 0
+   k1:cari:FD:bakiye: elle 110000 ↔ model 30000
+   k2:fatura:BFA:acik: elle 30000 ↔ model YOK
+   k2:cari:FA:bakiye: elle 30000 ↔ model YOK
+   k2:fatura:AFD:acik: elle 30000 ↔ model YOK
+   k2:cari:FD:bakiye: elle 30000 ↔ model YOK
+   k1:cari:FA:gecikmis: elle 0 ↔ model YOK
+   k1:cari:FD:gecikmis: elle 60000 ↔ model YOK
+   adim:t-FA:durum: elle ret ↔ model ok
+   adim:t-FD:durum: elle ret ↔ model ok
+   adim:u-FA:durum: elle ok ↔ model YOK
+   adim:u-FD:durum: elle ok ↔ model YOK
+   adim:d2-FA:durum: elle ok ↔ model YOK
+   adim:d2-FD:durum: elle ok ↔ model YOK
+k51-03-c5c-s-255-33-sus-alanlari-20-01.json denetim 22 kırmızı 6
+   k1:fatura:AUA:acik: elle YAZILMAZ ↔ model 0
+   k1:fatura:AUB:acik: elle YAZILMAZ ↔ model 0
+   k1:fatura:BUA:acik: elle YAZILMAZ ↔ model 30000
+   k1:fatura:BUB:acik: elle YAZILMAZ ↔ model 30000
+   ['cari UA', 'Y51-5']: elle SUS ↔ model yok
+   ['cari UB', 'Y51-5']: elle SUS ↔ model yok
+k51-04-c5c-s-255-33-kilitten-once-yazilmis-tahsilat-duzeltilir-20-01.json denetim 24 kırmızı 6
+   k1:fatura:BVB:acik: elle 40000 ↔ model 30000
+   k1:cari:VB:bakiye: elle 40000 ↔ model 30000
+   adim:h-VB:durum: elle ok ↔ model ret
+   adim:h-VC:durum: elle ok ↔ model ret
+   adim:d2-VB:durum: elle ok ↔ model ret
+   k1:kasa: elle 230000 ↔ model 240000
+k51-05-c5c-kismen-odenmis-kart-silinip-geri-yuklenir-20-01.json denetim 9 kırmızı 5
+   adim:kg-BL:durum: elle ok ↔ model YOK
+   k1:cari:BL:gecikmis: elle 0 ↔ model YOK
+   k1:kart:K1BL:toplam: elle 60000 ↔ model YOK
+   k1:kart:K1BL:odenen: elle 30000 ↔ model YOK
+   k1:kart:K1BL:kalan: elle 30000 ↔ model YOK
+TOPLAM denetim 907 kırmızı 117

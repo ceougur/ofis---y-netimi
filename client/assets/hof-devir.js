@@ -123,6 +123,7 @@
       cash: { yer: "ana", ac: "kasa" },
       accounts: { yer: "ana", ac: "cari" },
       "accounts:doubtful": { yer: "ana", ac: "cari", bolum: "supheli" },
+      "reports:vade": { yer: "ana", ac: "vade-takip" },
       "whatsapp:batches": { yer: "ana", ac: "whatsapp" },
       "admin:opening-review": { yer: "yonetim", sekme: "system/acilis-olabilir" },
       "admin:rule-diff": { yer: "yonetim", sekme: "system" },
@@ -153,8 +154,8 @@
     };
 
     // ---------- İleti (dört alan) ----------
-    /** Bir neden / uyarı kartı. seviye "uyarir" → "Neden Önemli", öbürü "Neden Duruyor". kod HİÇBİR ZAMAN gösterilmez; dört alan yoksa metin (sunucunun birleşik cümlesi). */
-    function iletiHtml(ileti, { sira = 0 } = {}) {
+    /** Bir neden / uyarı kartı. seviye "uyarir" → "Neden Önemli", öbürü "Neden Duruyor". kod HİÇBİR ZAMAN gösterilmez; dört alan yoksa metin (sunucunun birleşik cümlesi). nedenAdi: o başlığın yerine (kullanıcının kendi Vazgeç'i bir duruş nedeni değildir → "Açıklama"; 2.5.5 E16). */
+    function iletiHtml(ileti, { sira = 0, nedenAdi = "" } = {}) {
       const item = ileti && typeof ileti === "object" ? ileti : { metin: String(ileti || "") };
       const uyari = item.seviye === "uyarir";
       const baslik = String(item.baslik || "").trim() || (uyari ? "Uyarı" : "Devri Durduran Neden");
@@ -171,7 +172,7 @@
       const govde = dort
         ? `<dl class="hof-devir-dort">
             ${satir("Ne Oldu", esc(String(item.neOldu || "").trim()))}
-            ${satir(uyari ? "Neden Önemli" : "Neden Duruyor", esc([String(item.neden || "").trim(), String(item.guvence || "").trim()].filter(Boolean).join(" ")))}
+            ${satir(nedenAdi || (uyari ? "Neden Önemli" : "Neden Duruyor"), esc([String(item.neden || "").trim(), String(item.guvence || "").trim()].filter(Boolean).join(" ")))}
             ${satir("Ne Yapmalı", adimlar.length === 1 ? esc(adimlar[0]) : adimlar.length ? `<ol>${adimlar.map(step => `<li>${esc(step)}</li>`).join("")}</ol>` : "")}
             ${satir("Nereye", nereye)}
             ${satir("Ayrıntı", item.tamListe ? `<div class="hof-devir-ayrinti" tabindex="0" role="region" aria-label="${esc(`${baslik} — Ayrıntı`)}">${esc(item.tamListe)}</div>` : "")}
@@ -192,7 +193,7 @@
         const ozet = tur === "durdurur" ? all.filter(ozetMi) : [];
         const list = tur === "durdurur" ? all.filter(item => !ozetMi(item)) : all;
         const ust = ozet.map(item => iletiHtml({ ...item, seviye: item.seviye || "durdurur" }).replace('data-devir-neden="durdurur"', 'data-devir-neden="durdurur" data-devir-neden-ozet')).join("");
-        return `<section class="hof-devir-nedenler is-${tur}" data-devir-nedenler="${tur}" aria-label="${esc(baslik)}"><h3>${esc(baslik)} <span class="hof-devir-sayi">${sayi(list.length)}</span></h3>${ust}${list.length ? list.map((item, index) => iletiHtml({ ...item, seviye: tur === "uyarir" ? "uyarir" : item.seviye || "durdurur" }, { sira: index + 1 })).join("") : ozet.length ? "" : `<p class="hof-muted">${esc(bos)}</p>`}</section>`;
+        return `<section class="hof-devir-nedenler is-${tur}${all.length ? "" : " is-bos"}" data-devir-nedenler="${tur}" aria-label="${esc(baslik)}"><h3>${esc(baslik)} <span class="hof-devir-sayi">${sayi(list.length)}</span></h3>${ust}${list.length ? list.map((item, index) => iletiHtml({ ...item, seviye: tur === "uyarir" ? "uyarir" : item.seviye || "durdurur" }, { sira: index + 1 })).join("") : ozet.length ? "" : `<p class="hof-muted">${esc(bos)}</p>`}</section>`;
       };
       return `${block("Devri Durduran Nedenler", stop, "Devri durduran neden yok.", "durdurur")}${block("Uyarılar", warn, "Uyarı yok.", "uyarir")}`;
     }
@@ -497,7 +498,7 @@
       return karar;
     });
   }
-  HOF.devirArsiv = { not, ac: arsiviAc };
+  HOF.devirArsiv = { not, ac: arsiviAc, taban: devirBase };
 
   // Arşiv kipi: şerit + yazma reddi.
   let refusalOpen = false;
@@ -607,7 +608,7 @@
       title: baslik,
       eyebrow: "DEVİR DÜZELTME OTURUMU",
       size: "small",
-      body: `<div class="hof-devir" data-devir-oturum-kapandi="${surer ? "bitirildi" : "kapandi"}"><p class="hof-modal-text">${esc(cumle)}</p>${surer ? "" : (job.nedenler || []).map(item => D5.iletiHtml({ ...item, seviye: "durdurur" })).join("")}<div class="hof-actions"><a class="hof-button hof-button-ghost" href="/" data-working-year>Çalışma Yılına Dön</a><a class="hof-button" href="/admin.html#devir" data-devir-yonetim>Yıl Sonu Devri'ne Git</a></div></div>`,
+      body: `<div class="hof-devir" data-devir-oturum-kapandi="${surer ? "bitirildi" : "kapandi"}"><p class="hof-modal-text">${esc(cumle)}</p>${surer ? "" : (job.nedenler || []).map(item => D5.iletiHtml({ ...item, seviye: "durdurur" }, { nedenAdi: job.asama === "vazgecildi" ? "Açıklama" : "" })).join("")}<div class="hof-actions"><a class="hof-button hof-button-ghost" href="/" data-working-year>Çalışma Yılına Dön</a><a class="hof-button" href="/admin.html#devir" data-devir-yonetim>Yıl Sonu Devri'ne Git</a></div></div>`,
     });
     return modal;
   }
@@ -659,7 +660,7 @@
       const simdi = okunamadi ? "" : view?.lockedUntil || "";
       const durum = okunamadi ? HOF.periodLock.OKUNAMADI : !view ? "" : simdi ? `Bu oturumda ${kilitGunu(simdi)} ve öncesi kilitli.` : "Bu oturumda kilitli dönem yok.";
       const yol = asil
-        ? `Kilitli dönemdeki bir kaydı düzeltmek için kilidi o günün bir gün öncesine alın; düzeltmeden sonra yeniden ${kilitGunu(asil)} gününe alın. Çalışma yılının kilidi değişmez.`
+        ? "Kilitli dönemdeki bir kaydı düzeltmek için kilidi o günün bir gün öncesine alın. Düzeltme bitince Bitir, kilidi kendisi geri alır. Çalışma yılının kilidi değişmez."
         : "Kilit yalnız bu düzeltme oturumunda değişir; çalışma yılının kilidi değişmez.";
       const kapali = kilitIsi || okunamadi ? " disabled" : "";
       target.innerHTML = `${kilitIsi ? `<p class="hof-devir-surer" role="status" aria-busy="true" data-renew-lock-surer>${esc(HOF.periodLock.bekleme(kilitIsi.gun))}</p>` : `<p class="hof-modal-text" data-renew-lock-durum><b>${esc(durum)}</b> ${esc(yol)}</p>`}
@@ -698,6 +699,7 @@
     cizKilit();
     box()?.querySelector('input[name="kilit"]')?.focus();
   }
+  // 2.5.5 F3: kilidin döneceği gün yazılmaz — kilit devirden önce yıl sonundan geriyse (15.12) yenilenen arşivin kilidi yıl sonudur (31.12).
   /** Bitir onayındaki hatırlatma: devirdeki kilit (işin `kilit` alanı) oturumda geriye alınıp yeniden konmadıysa. Okunamazsa not yok (Bitir engellenmez; kararı sunucu verir). */
   async function kilitNotu() {
     const asil = String(oturum?.kilit || "");
@@ -705,7 +707,7 @@
     try {
       const simdi = String((await HOF.api("/api/workspace/ledger/lock")).lockedUntil || "");
       if (simdi && simdi >= asil) return "";
-      return ` Bu oturumda Dönem Kilidi ${kilitGunu(asil)} gününden ${simdi ? `${kilitGunu(simdi)} gününe` : "geriye"} alınmış durumda; Bitir, kilidi yeniden ${kilitGunu(asil)} gününe alır.`;
+      return ` Bu oturumda Dönem Kilidi ${kilitGunu(asil)} gününden ${simdi ? `${kilitGunu(simdi)} gününe` : "geriye"} alınmış durumda; Bitir, kilidi kendisi geri alır.`;
     } catch {
       return "";
     }
@@ -779,10 +781,12 @@
     if (Date.now() - bakimAt < 30_000 || HOF.hasOpenModal?.()) return;
     bakimAt = Date.now();
     const ileti = payload?.ileti || { metin: payload?.error };
-    HOF.modal({ title: ileti.baslik || "Şirket Bakımda", eyebrow: "BAKIM", size: "small", body: `<div class="hof-devir" data-devir-bakim>${D5.iletiHtml({ ...ileti, seviye: "durdurur", baslik: "" })}</div>` });
+    // Bakımdaki şirket sayfanın şirketi olmayabilir (yedek ve şirket işlerini öbür şirketin bakımı da durdurur): düğme onu açar (2.5.5 F2).
+    const sirket = payload?.maintenance?.companyId || "";
+    HOF.modal({ title: ileti.baslik || "Şirket Bakımda", eyebrow: "BAKIM", size: "small", body: `<div class="hof-devir" data-devir-bakim${sirket ? ` data-devir-sirket="${esc(sirket)}"` : ""}>${D5.iletiHtml({ ...ileti, seviye: "durdurur", baslik: "" })}</div>` });
   });
 
-  // 2.5.4 (3.6): Yönetim dışındaki bütün 'Nereye' düğmelerinin TEK işleyicisi. Hedef yeni sekmede açılır, bu sayfa (açık form, düzeltme oturumu) yerinde kalır.
+  // 2.5.4 (3.6): Yönetim dışındaki bütün 'Nereye' düğmelerinin TEK işleyicisi; Yönetim'de yalnız 'Şirket Bakımda' penceresininki (öbürlerini sihirbaz işler; 2.5.5 E3). Hedef yeni sekmede açılır, bu sayfa (açık form, düzeltme oturumu) yerinde kalır.
   const YONETIMDE = window.location.pathname === "/admin.html";
   D5.hedefKuraliKoy(hedef => {
     if (oturumKapandi) return false;
@@ -791,7 +795,7 @@
     if (yer === "yonetim" || yer === "sihirbaz") return YONETIMDE || yetkiliMi("system.manage");
     return true;
   });
-  function nereyeGit(hedef, kimlik = "") {
+  function nereyeGit(hedef, kimlik = "", sirket = "") {
     const spec = D5.hedefOf(hedef);
     if (!spec || oturumKapandi) return;
     if (spec.yer === "oturum") {
@@ -804,14 +808,19 @@
       const r = HOF.renewSession;
       url = `/?${new URLSearchParams({ hofCompany: r.company, hofArchive: r.year, yenile: r.id }).toString()}&${url.slice(2)}`;
     }
+    const hedefSirket = sirket || (YONETIMDE ? HOF.companyId : "");
+    if (hedefSirket && url?.startsWith("/admin.html")) {
+      // Yönetim'in yeni sekmesi SEÇİLİ şirketi değil bakımdaki şirketi, yoksa bu sayfanın şirketini açar (ana sayfada ikincisini hof-boot.js withCompany yapar).
+      const adres = new URL(url, window.location.origin);
+      adres.searchParams.set("sirket", hedefSirket);
+      url = `${adres.pathname}${adres.search}${adres.hash}`;
+    }
     if (url) window.open(url, "_blank", "noopener");
   }
-  if (!YONETIMDE) {
-    document.addEventListener("click", event => {
-      const button = event.target.closest?.("[data-devir-git]");
-      if (button && !button.disabled) nereyeGit(button.dataset.devirGit, button.dataset.devirKayit || "");
-    });
-  }
+  document.addEventListener("click", event => {
+    const button = event.target.closest?.(YONETIMDE ? "[data-devir-bakim] [data-devir-git]" : "[data-devir-git]");
+    if (button && !button.disabled) nereyeGit(button.dataset.devirGit, button.dataset.devirKayit || "", button.closest("[data-devir-sirket]")?.dataset.devirSirket || "");
+  });
 
   // Nereye: ana ekran hedefi (/?devirGit=<hedef>) — var olan açma işlevleri (dosyaları değişmez).
   function anaHedefAc(hedef, kimlik = "") {
@@ -822,6 +831,7 @@
       banka: () => HOF.bank?.open(spec.eski ? { legacy: true } : { tab: spec.sekme || "" }),
       rapor: () => HOF.reportCenter?.open(spec.rapor),
       "kdv-mahsup": () => HOF.vatOffset?.({}),
+      "vade-takip": () => HOF.overview?.openReports?.("vade"),
       taksitler: () => HOF.plans?.open(),
       stok: () => HOF.stock?.open(),
       kasa: () => HOF.workspace?.openCash(),
@@ -1658,7 +1668,7 @@
     return `<section class="adm-card hof-devir-sonuc-kart" data-devir-yenile-durum="stopped">
         <h3>${esc(baslik)}</h3>
         <p>${esc(vazgec ? "Düzeltme oturumu kapatıldı; oturumda yapılanlar uygulanmadı." : `${yil ? `${yil} yılının` : "Devrin"} yenilenmesi tamamlanmadı.`)}${j.canli?.ayni === true ? " Şirketin verisi değişmedi." : ""}</p>
-        ${vazgec || j.asama === "sure-doldu" ? (j.nedenler || []).map(item => D5.iletiHtml({ ...item, seviye: "durdurur" })).join("") : D5.nedenlerHtml(j.nedenler || [], j.uyarilar || [])}
+        ${vazgec || j.asama === "sure-doldu" ? (j.nedenler || []).map(item => D5.iletiHtml({ ...item, seviye: "durdurur" }, { nedenAdi: vazgec ? "Açıklama" : "" })).join("") : D5.nedenlerHtml(j.nedenler || [], j.uyarilar || [])}
         ${D5.cakismaHtml(j.cakisma)}
         <div class="adm-actions"><button type="button" class="hof-button hof-button-ghost" data-devir-durum-don>Duruma Dön</button></div>
       </section>`;

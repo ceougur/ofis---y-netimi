@@ -12,6 +12,7 @@
 import { createObligationInput } from "./obligation-input.mjs";
 import { buildObligations } from "./obligation-queue.mjs";
 import { MOVEMENT_DAY_GLOB, doubtfulPieceOf, isItemPiece } from "./devir/doubtful-piece.mjs";
+import { historyAccounts, historyMovements, sourceOf } from "./devir/history.mjs";
 
 const cents = value => Math.round((Number(value) || 0) * 100);
 const columnOf = (store, table, column) => store.all(`PRAGMA table_info(${table})`).some(row => row.name === column);
@@ -26,6 +27,7 @@ const isKalemPieceRest = id => KALEM_REST.test(id) && isKalemPiece(id.replace(KA
 // 2.5.4 D1 tur 2 (sınıf listesi, test/d1-supheli-sinif-254; devirli = devirsiz): devreden FATURA kalemi faturadır — devirsiz dosyada fatura satırı gibi hiçbir durumda faturasız hareket sayılmaz. Açık
 // kalem zaten çağıranın kalemlerindedir (skip); yeni yılda KAPANMIŞ kalem ise hareket sayılıyor, carinin kalan faturasız borcu kapanmış faturanın vadesiyle yaşlanıyordu.
 const DEVIR_INVOICE_ITEM = /^devir-\d{4}-kalem-inv:/;
+const DEVIR_RETURN = /^Devir: .+ (?:Alıştan|Satıştan) İade \(/;
 
 /**
  * 2.5.3 P4a (B 235 — S-BRLD-1 = A): borçlu (bakiyesi artı) carilerin AÇIK alıştan iade belgelerinin cari satırları → açık tutar (kuruş). Açık kısım programın tek borç sırasından (cari kartı,
@@ -78,6 +80,14 @@ export function reconcileReceivables(store, { accounts = [], items: given = [], 
   }
   // Faturasız borç hareketleri (tarih yeniden eskiye): fatura satırı faturanın kalemidir; taksit kartının borcu taksit kalemlerindedir (cari satırı değil).
   const moves = new Map();
+  // 2.5.5: devrin geçmişi olan caride hareketler devir satırlarından değil geçmişin asıl hareketlerinden (devredilmemiş dosyadaki gün ve tutar) + yeni yılın satırlarından; şüpheli pay kalemindedir.
+  // Geçmiş yalnız faturasız kalanı olan caride okunur (movesOf). Açık iade belgesi kalemi ve fatura kalemi bugünkü yoldan.
+  const withHistory = historyAccounts(store);
+  const skipped = withHistory.size && skip ? new Set([...skip].map(sourceOf)) : null;
+  const movesOf = accountId => {
+    const own = moves.get(accountId) || [];
+    return withHistory.has(accountId) ? [...own, ...(historyMovements(store, accountId) || []).filter(row => !skipped?.has(row.id))].sort((a, b) => (a.date > b.date ? -1 : a.date < b.date ? 1 : 0)) : own;
+  };
   const hasEntries = Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'account_entries'"));
   if (hasEntries) {
     // 2.5.2 D4a tur 1 — uzmanın ilk kabul testi ("Yaşlandırma raporu da faturanın orijinal vadesini göstermeli"; DEVİRLİ = DEVİRSİZ): yıl sonu devrinin açık kalemi (devir_run dolu,
@@ -107,9 +117,17 @@ export function reconcileReceivables(store, { accounts = [], items: given = [], 
     // dilim. Satış faturası, satıştan iade (alacak satırı), ödeme / tahsilat okuması DEĞİŞMEZ. Borçlu caride açık alıştan iade yoksa sorgu bugünküyle aynı.
     const returnOpen = openPurchaseReturns(store, accounts, day);
     const purchaseReturns = returnOpen.size ? " OR id IN (SELECT value FROM json_each(?))" : "";
-    for (const row of store.all(`SELECT id, account_id AS accountId, ${devir} AS date, amount${hasDevirRows ? ", due_date AS dueDate" : ""} FROM account_entries WHERE kind IN ('debt', 'out') AND (source <> 'invoice'${purchaseReturns}) AND amount > 0 ORDER BY ${summaryLast}${devir} DESC, created_at DESC, rowid DESC`, ...(returnOpen.size ? [JSON.stringify([...returnOpen.keys()])] : []))) {
+    // 2.5.5 (S-PG-1; BM-PG-9): gider karşılığı yalnız KENDİ ödemesini kapatır → ödeme karşılığı kadar küçük hareket sayılır (tamamı kapandıysa hareket değildir). Karşılık yoksa ek iş yok.
+    const paired = new Map(store.all("SELECT source_id AS id, SUM(CAST(ROUND(amount * 100) AS INTEGER)) AS minor FROM account_entries WHERE source = 'expense' GROUP BY source_id").map(row => [row.id, Number(row.minor) || 0]));
+    for (const row of store.all(`SELECT id, account_id AS accountId, ${devir} AS date, amount${hasDevirRows ? ", due_date AS dueDate, devir_run AS devirRun, note" : ""} FROM account_entries WHERE kind IN ('debt', 'out') AND (source <> 'invoice'${purchaseReturns}) AND amount > 0 ORDER BY ${summaryLast}${devir} DESC, created_at DESC, rowid DESC`, ...(returnOpen.size ? [JSON.stringify([...returnOpen.keys()])] : []))) {
       if (skip?.has(row.id) || (hasDevirRows && DEVIR_INVOICE_ITEM.test(row.id))) continue;
+      if (row.devirRun && withHistory.has(row.accountId) && !DEVIR_RETURN.test(row.note)) continue;
       if (returnOpen.has(row.id)) row.amount = returnOpen.get(row.id) / 100;
+      if (paired.has(row.id)) {
+        const left = cents(row.amount) - paired.get(row.id);
+        if (left <= 0) continue;
+        row.amount = left / 100;
+      }
       const rest = names && hasDevirRows && isKalemPieceRest(row.id);
       if (names && hasDevirRows && (rest || isKalemPiece(row.id))) {
         // Kalem payı parçasının kalanı (isKalemPieceRest) parçanın vadesiyle (due_date — kalemin asıl vadesi) yaşlanır; parçanın kendisi AYNEN (tarih ifadesi zaten due_date).
@@ -158,7 +176,8 @@ export function reconcileReceivables(store, { accounts = [], items: given = [], 
       continue;
     }
     if (rest === 0) continue;
-    for (const move of moves.get(account.id) || []) {
+    const hareketler = movesOf(account.id);
+    for (const move of hareketler) {
       if (rest <= 0) break;
       const part = Math.min(cents(move.amount), rest);
       unbilled.push({ accountId: account.id, name: account.name, date: move.date, amount: part / 100 });
@@ -166,7 +185,7 @@ export function reconcileReceivables(store, { accounts = [], items: given = [], 
     }
     // Dağıtılacak faturasız hareket kalmadıysa (ör. taksit/fatura kalemi tahsilatla kapanmış ama cari satırı eksi değil): carinin en eski hareket günü.
     if (rest > 0) {
-      const oldest = (moves.get(account.id) || []).at(-1)?.date || own.map(item => item.date).sort()[0] || day;
+      const oldest = hareketler.at(-1)?.date || own.map(item => item.date).sort()[0] || day;
       unbilled.push({ accountId: account.id, name: account.name, date: oldest, amount: rest / 100 });
     }
   }

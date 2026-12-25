@@ -47,7 +47,7 @@ describe("yetki havuzu ve kullanıcı yönetimi (API)", () => {
     assert.deepEqual(result.builtIn.map(role => role.key), ["admin", "avukat", "personel", "muhasebe"]);
     assert.ok(result.builtIn.every(role => role.builtIn && Array.isArray(role.permissions)));
     const items = result.groups.flatMap(group => group.items);
-    // GG2: bu sürümde olmayan özelliklerin yetkileri (POS, Komisyon, Ekstre, Mutabakat) Roller ekranında görünmez.
+    // GG2: bu sürümde olmayan özelliklerin yetkileri (2.5.5'te yalnız Ekstre) Roller ekranında görünmez.
     assert.equal(items.length, Object.keys(PERMISSIONS).length - NOT_YET_PERMISSIONS.size);
     assert.ok(items.every(item => !NOT_YET_PERMISSIONS.has(item.key)));
     assert.ok(items.filter(item => item.locked).map(item => item.key).sort().join() === [...ADMIN_ONLY].sort().join());

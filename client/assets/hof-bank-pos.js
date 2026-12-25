@@ -599,7 +599,7 @@
           ${td("POS", esc(row.posName))}
           ${td("Kalem", esc(String(row.count)), "num")}
           ${td("Planlanan Net", esc(fmt(row.netMinor)), "num")}
-          ${td("İşlem", canConfirm ? `<button type="button" class="hof-button hof-button-small" data-pos-act="confirm" data-pos="${esc(row.posId)}" data-day="${esc(row.valueDate)}" data-net="${esc(String(row.netMinor))}">Onayla</button>` : `<small class="hof-pos-why">${esc(writable() ? "Onay için Mutabakat Yapma yetkisi gerekir." : READ_ONLY_TEXT)}</small>`)}
+          ${td("İşlem", canConfirm ? `<button type="button" class="hof-button hof-button-small" data-pos-act="confirm" data-pos="${esc(row.posId)}" data-day="${esc(row.valueDate)}" data-net="${esc(String(row.netMinor))}">Onayla</button>` : `<small class="hof-pos-why">${esc(writable() ? "Onay için POS Geçişini Onaylama yetkisi gerekir." : READ_ONLY_TEXT)}</small>`)}
         </tr>`,
       )
       .join("");

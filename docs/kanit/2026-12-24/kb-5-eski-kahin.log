@@ -1,0 +1,26 @@
+yesil   gp01-c5c-gider-odemesi-temel 30 []
+yesil   gp02-c5c-gider-odemesi-duzelt-sil-kilit 41 []
+yesil   gp03-c5c-gider-odemesi-karsiligini-yaz 39 []
+yesil   gp04-c5c-gider-odemesi-carisi-degisir 15 []
+yesil   gp05-c5c-gider-odemesi-musteri-ve-supheli 10 []
+yesil   gp06-c5c-gider-odemesi-sonradan-isaretlenir 8 []
+yesil   gp07-c5c-gider-odemesi-supheli-sonradan-sus 4 []
+yesil   gp08-c5c-gider-odemesi-alinan-para-ay-ay 20 []
+KIRMIZI gp09-c5c-gider-odemesi-satis-ve-alis 11 [('k1:cari:KB:bakiye', 0, 500000), ('k1:cari:KB:gecikmis', 0, 500000), ('k1:fatura:AB:acik', 500000, 0), ('k1:cari:KC:bakiye', 0, 500000), ('k1:cari:KC:gecikmis', 0, 500000), ('k1:fatura:AC:acik', 500000, 0)]
+yesil   gp10-c5c-gider-odemesi-iade-borcu 9 []
+yesil   gp11-c5c-gider-odemesi-sonradan-alinan-para 10 []
+yesil   gp12-c5c-gider-odemesi-sonra-alinan-para 6 []
+yesil   gp13-c5c-gider-odemesi-onceki-avans 5 []
+yesil   gp14-c5c-gider-odemesi-ayni-gun-ve-cari-degisir 11 []
+KIRMIZI gp15-c5c-gider-odemesi-kapanmis-cift 18 [('k0:cari:MA:bakiye', 0, 300000), ('k1:cari:MA:bakiye', 0, 300000), ('k1:cari:MA:gecikmis', 0, 300000), ('k1:cari:MB:bakiye', 0, 300000), ('k1:cari:MB:gecikmis', 0, 300000), ('k1:hareket:bA:kalan', 0, 300000), ('k1:hareket:bB:kalan', 0, 300000)]
+yesil   gp16-c5c-gider-odemesi-kapanmis-cift-ve-alinan-para 16 []
+KIRMIZI gp17-c5c-gider-odemesi-kismi-tahsilatli-iade 22 [('k0:cari:PA:bakiye', 0, 400000), ('k0:cari:PB:bakiye', 0, 400000), ('k1:cari:PA:bakiye', 0, 400000), ('k1:cari:PA:gecikmis', 0, 400000), ('k1:cari:PB:bakiye', 0, 400000), ('k1:cari:PB:gecikmis', 0, 400000), ('k1:cari:PC:bakiye', 0, 400000), ('k1:cari:PC:gecikmis', 0, 400000)]
+KIRMIZI gp18-c5c-gider-odemesi-sonradan-alinan-para-ve-alis 10 [('k1:fatura:ARA:acik', 'yok', 300000), ('belirsiz', ['Y53-7', 'KS53-1'], 'YOK')]
+KIRMIZI gp19-c5c-gider-odemesi-yil-siniri 16 [('adim:z1:durum', 'ok', 'YOK'), ('k1:cari:KD:bakiye', 0, 500000), ('k1:cari:KD:gecikmis', 0, 'YOK'), ('k1:cari:KE:bakiye', 0, 500000), ('k1:cari:KE:gecikmis', 0, 'YOK'), ('k1:cari:KF:bakiye', 0, 700000), ('k1:cari:KF:gecikmis', 0, 'YOK'), ('k1:fatura:AKD:acik', 500000, 0)]
+yesil   k49-11-c5c-karsiligi-yazilmamis-odeme-hatirlatma 36 []
+# tests 337
+# pass 298
+# fail 39
+# cancelled 0
+# skipped 0
+# todo 0

@@ -1,0 +1,6 @@
+temel (bozulmamış model): 468 test, 0 kırmızı
+aralık 497:498: 1 / 525 mutant
+B236b mahsuplu aydaki fatura silinir                                           ÖLDÜ       (3/468 test kırmızı: test_alis_silme_ayi, test_s219_b23_iptal_sil_redleri, test_s236_b24_alis_silme_indirim_donemi)
+# tests 1
+# pass 1
+# fail 0

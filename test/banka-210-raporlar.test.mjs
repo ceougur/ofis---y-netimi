@@ -617,7 +617,7 @@ describe("2.1.0 Aşama 14 — Banka raporları ve K10 (bağımsız beklenenle, h
     const list = await must("finans katalog", reader.get(RC));
     // 2.4.3 (C14, bilerek güncellendi): Banka grubunda yalnız Banka ve POS Hareketleri (Finans Raporları'yla açılır); hesap seçenekleri yine dönmez.
     assert.deepEqual(list.reports.filter(report => report.group === "Banka").map(report => report.id), ["banka-pos-hareketleri"], "Finans Raporları rolü Banka grubunda yalnız Banka ve POS Hareketleri'ni görür");
-    assert.ok(!list.choices, "hesap seçenekleri dönmez");
+    assert.deepEqual(Object.keys(list.choices), ["glAccount"], "banka hesabı seçenekleri dönmez (2.5.5: yalnız hesap planı seçicisi)");
     for (const id of ALL_BANK_REPORTS) assert.equal((await reader.get(`${RC}/${id}`)).status, 403, `finans ${id}`);
   });
 

@@ -135,6 +135,7 @@ describe("D4b tur 1 — DEVİR NEDEN DURDU: uygulayıcının her nedeni dört al
   const samples = {
     "on-izleme-gerekli": {}, "on-denetim": { adet: 3 }, "devir-suruyor": { sirket: "002 · Örnek Ltd." }, bakimda: { sirket: "001 · Merkez" },
     "disk-dolu": { gerekBayt: 3 * 1024 ** 3, bosBayt: 512 * 1024 ** 2 }, degismez: { adlar: ["Arşivde Kesim Gününden Sonra Satır Yok", "Tablo Sayıları", "A", "B", "C", "D", "E"] },
+    "yedek-alinamadi": { neden: "diskte yer kalmadı" }, // 2.5.5 ZEMİN
     kesinti: {}, "yazim-reddedildi": {}, beklenmeyen: {},
     // KTA-2 (d): Devri Yenile'nin denetimi (B1).
     "yenile-denetim": { farklar: [{ tur: "cari", ad: "“Düzeltilecek Cari” carisinin devir açılışı", beklenen: 90000, bulunan: 90100 }], adet: 1 },

@@ -27,7 +27,7 @@ import { HttpError, readJson, send } from "./http.mjs";
 
 const ID = /^[\w-]{1,120}$/;
 const REQUEST_ID = /^[A-Za-z0-9_-]{16,100}$/;
-const FLAGS = new Set(["similarOk", "cashForce", "overpay"]);
+const FLAGS = new Set(["similarOk", "cashForce", "overpay", "expense"]);
 
 // Kapalı alanların nedeni (kullanıcıya görünen ileti; alan adı yanıtta `field`).
 const CLOSED = Object.freeze({
@@ -58,7 +58,7 @@ const ROUTES = Object.freeze([
     name: "odeme",
     path: /^\/api\/mobil\/accounts\/([^/]+)\/odeme$/,
     target: id => `/api/workspace/accounts/${id}/entries`,
-    fields: ["amount", "method", "bankAccountId", "note", "similarOk", "cashForce"],
+    fields: ["amount", "method", "bankAccountId", "note", "similarOk", "cashForce", "expense", "expenseCode"],
     fixed: { kind: "out" },
     methods: ["cash", "bank", "card"],
     view: "account",

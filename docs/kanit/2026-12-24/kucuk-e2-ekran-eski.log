@@ -1,0 +1,60 @@
+(node:3530) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+■ Hazırlık
+  ✓ ön koşul: iç kodlar satir:620569…, case-f9815…
+
+■ W1, W2, W4 elle gönderilen hazır metinler
+  ✗ W1 gecikmesi yok: Sayın Borçlu Bir, Güncel borcunuz ₺900,00. Bilginize sunarız.
+  ✓ W1 gecikmiş: Sayın Gecikmiş İki, 2 kalem (₺500,00) vadesi geçmiş ödemeniz bulunmaktadır. Güncel borcunuz ₺900,00. Bilginize sunarız.
+  ✓ W4 borçlu: Sayın Borçlu Bir, hesabınızda güncel borcunuz ₺900,00. Ödemeniz için teşekkür ederiz.
+  ✓ W4 alacaklı: Sayın Alacaklı Üç, hesabınızda güncel alacağınız ₺1.250,00. Bilginize sunarız.
+  ✓ W2 / W4 sıfır: Sayın Sıfır Dört, hesabınızda güncel bakiyeniz ₺0,00. Bilginize sunarız.
+
+■ F1 kutusu olmayan yetkinin çıkarılmış hâli de korunur; POS Geçişini Onaylama kutusu
+  ✗ yetkisi olmayan: Onay için Mutabakat Yapma yetkisi gerekir.
+  ✗ F1-2 listedeki hap: '−2'
+  ✗ F1-2 kutu: null
+  ✗ F1-2 panel özeti: Rolün varsayılan yetkileri
+  ✗ F1-1 dokunmadan kaydet: {"add":[],"remove":[]}, etkin 39 → 41
+  ✗ F1-1 onay ucu 404
+  ✗ F1-3 kutu işaretlenince: {"add":[],"remove":[]}, onay ucu 404
+  ✓ F1-3 kutusu olmayan fark hapta sayılmaz: ''
+  ✓ F1-4 yeni kullanıcı: {"add":[],"remove":[]}, onay ucu 404
+  ✓ F1-4 hapta fark yok
+  ✓ F1-5 eklenmişler: {"add":["cash.manage","bank.statement","bank.reconcile"],"remove":[]}; hap '+3'
+  ✓ F1-6 rolün yetkileri: ["bank.reconcile"]
+  ✗ F1-6 rol penceresinde işaretli: []
+  ✓ yetki verilince Onayla düğmesi görünür
+  ✓ onaylanan net bankaya geçti: 97.5 (100 − %2,5)
+
+■ F4 Kayda Git yalnız kayıt kesin aynıysa: tek sayfa, iki sayfa, okunamayan sayfa listesi
+  ✓ F4-1 tek sayfa: {"yazi":"Ofis yöneticisi · kayıt 2026/12 Kayda Git · Ofis yöneticisi tarafından","git":true}
+  ✓ F4-1 açılan kart: 2026/12Nil ErAçık
+  ✓ liste henüz okunmamışken okunması beklenir, düğme çizilir
+  ✗ F4-4 sayfa listesi 500: pencere açık, düğme yok: Ofis yöneticisi · kayıt 2026/12 Kayda Git · Ofis yöneticisi tarafından
+  ✗ F4-2 iki sayfa, Rehber açık: Ofis yöneticisi · kayıt 2026/12 Kayda Git · Ofis yöneticisi tarafından; düğme true
+  ✗ F4-3 iki sayfa, Dosyalar açık: numaralı true, dosyasız {"yazi":"Ofis yöneticisi · kayıt Veli Dosyasız Kayda Git · Ofis yöneticisi tarafından","git":true}
+  ✓ F4-3 açılan kart: —Veli DosyasızAçık
+
+■ F5 kutusuna dokunmadan Notu Kaydet, öbür bilgisayarın notunu ezmez
+  ✓ ön koşul: iki oturumda da kutu tablodaki açıklamayı gösterir
+  ✓ ön koşul: birincinin notu Not A
+  ✗ F5-1 öbürü dokunmadan kaydetti; kayıtlı not: kapatıldı
+  ✗ F5-1 bildirim: Görüşme notu kaydedildiMerkezi sunucuya kaydedildi; tüm bilgisayarlarda görünür.
+  ✗ F5-2 ön koşul: ikisi de 'Not A'yı görür
+  ✗ F5-2 öbürü dokunmadan kaydetti; kayıtlı not: kapatıldı
+  ✓ F5-2 öbürü yazınca: Not C
+
+■ F2, F3 bakımdaki şirket 002: 'Şirket Bakımda' düğmesi onu açar; kilit cümlelerinde gün yok
+(node:3530) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3530) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✗ F3-1 pencere: Bu oturumda 15.12.2026 ve öncesi kilitli. Kilitli dönemdeki bir kaydı düzeltmek için kilidi o günün bir gün öncesine alın. Düzeltme bitince Bitir, kilidi yeniden 15.12.2026 gününe alır. Çalışma yılının kilidi değişmez.
+  ✗ F3-2 Bitir onayı: × ONAY Düzeltmeyi Bitir Oturumdaki düzeltmeler 2026 arşivine ve yeni yılın açılışına uygulanır; program sonucu önce kopyada denetler, tutmazsa hiçbir şey değişmez. Bu oturumda Dönem Kilidi 15.12.2026 gününden 10.12.2026 gününe alınmış durumda; Bitir, kilidi yeniden 15.12.2026 gününe alır. Bitirilsin mi?VazgeçBitir
+  ✓ 001-yonetim: pencere 002'yi yazar
+  ✗ 001-yonetim (sayfanın şirketi 001): yeni sekme /admin.html?sirket=sirket-001#devir, Şirket: 001 · Şirket 1
+  ✗ adım yarıda kaldı: page.waitForSelector: Timeout 60000ms exceeded. Call log: [2m  - waiting for locator('#adm-devir [data-devir-yenile-durum="oturum"]') to be visible[22m 
+  ✓ sayfa hatası yok
+senaryo-kucuk-255: 21 denetim geçti, 20 başarısız

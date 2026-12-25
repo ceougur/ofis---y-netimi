@@ -1,0 +1,57 @@
+Sen DestekOfis 2.5.5'te bağımsız DAR KONTROL incelemecisisin. Mali tablolar paketinin HESAP yarısını incelersin: Gelir Tablosu, Bilanço, Büyük Defter, Yevmiye'de hesap süzgeci ve üç raporun TOPLAM satırları. Yalnız HATA ararsın; iddiaları GERÇEK programda çürütmeye çalışırsın.
+
+## Kapsam (yalnız bu fark)
+Depo /home/user/ofis---y-netimi; kendi ağacın: `git reset --hard 1a52d95f9`, `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s /home/user/ofis---y-netimi/node_modules node_modules` (`npm ci` YOK).
+FARK: `git diff t255-zemin..1a52d95f9 -- client server test`. Ekran çizimi, PDF / Excel görünümü başka incelemecinindir; sen sayılara, nedenlere, arşive, yetkiye ve iş parçacığına bakarsın.
+ÖNCEKİ KOD: `git worktree add --no-checkout --detach /root/destek-ortam/dk-tablo-hesap/eski t255-zemin`, o klasörde aynı sparse ayarı, `git checkout`, aynı node_modules bağı. Yayındaki sürüm (2.5.4) `v2.5.4` etiketidir: '2.5.4 ile devredilmiş dosya' onun gerçek koduyla kurulur (`test/guvenilirlik/surumler.mjs` `bootVersion`). Kendi klasörün `/root/destek-ortam/dk-tablo-hesap`. Bu görev metni kendi ağacında yok; ana depodan okunur.
+
+## Kararlar (AYNEN / baş mimar)
+- Kullanıcı 23.12.2026: "2.5.5 sürümünde bilanço işleri de vardı. Kontrol et o işlerde dahil".
+- Çekirdek planı §7 (Büyük Defter): "hesap (ve alt hesap / cari) seçimi, dönem; dönem başı devir + tarih sıralı hareketler + kümülatif bakiye + toplamlar; satırdan kaynağa 'Kayda Git'. Yevmiye Defteri'ne hesap süzgeci." Yetki Ana Defter raporlarıyla aynı (Finans Raporları; Muhasebe görür).
+- S208 = B: iki yıla taşan Gelir Tablosu aralığı reddedilir. S-C6ON-1 = A: Dönem Kilidi yokken etkin Kural Farkı Düzeltme Fişi varsa iki tabloda "Kural Değişikliği Farkı" nedeni fişin tamamıyla + "Fişi Ters Kaydedin".
+- BM-C6ON-1 (2): alt defter farkı yüzünden kalan hesaplanamıyorsa Gelir Tablosu da nedeni ham farkın kendi hesaplarına düşen kısmıyla yazar. (3): kalan 0 ve ham fark yoksa neden de bilgi satırı da yok. (7): onay bekleyen açılış, sınıflandırılmamış tahsilat ve güncel olmayan KDV mahsubu YALNIZ BİLANÇO'nun nedenidir.
+- EK-2 soru 34: önceki yılın mahsupsuz ayı Kesin Değil nedenidir; tablonun kendi yılının biten mahsupsuz ayı yalnız BİLGİdir.
+- Defter Türü (çekirdek planı §5): "Mevcut şirketlerde 'Seçilmedi': ilk Bilanço / Gelir Tablosu açılışında sorulur; sessiz çıkarım yok"; öteki türlerde ve "Seçilmedi"de üst başlıkta "Bilgi Amaçlı". Soru penceresi yalnız Fatura Ayarları yetkilisine; öbürlerine "Seçilmedi — Bilgi Amaçlı".
+- 2.4.3 C14: banka hesabı ve POS adları yalnız Banka Raporları yetkisine görünür; yetkisiz kullanıcıda bu alt hesaplar yalnız kodla yazılır. 2.4.3 UX24: ters yönler tek TOPLAM'da toplanmaz; yön başına bir TOPLAM satırı.
+- S-MMI-3 = A: 600 "Yurt İçi Satışlar", 602 "Diğer Gelirler (Taksitli Satış, Kayıt Tahsilatları)" (fark öncesinde girdi).
+- Kalıcı ürün kararları: ekran = PDF = Excel; altta TOPLAM; ilk açılış "Bu Yıl", son dönem hatırlanır; boş dönemde ipucu; Muhasebe rolü görür; aynı tarihli kayıtlar kimlikle değil olay sınıfı → yazım sırasıyla sıralanır; programın ürettiği adlarda her sözcüğün ilk harfi büyük, bağlaçlar küçük.
+- BAŞ MİMAR KARARLARI (değerlendir): hangi hesabın hangi satıra girdiği, tutar formülleri ve satır adları önceden HAZIRDI, bu fark onları değiştirmez · açık ekran bu raporlarda kendiliğinden yeniden hesaplanmaz, tek satır not yazar · Kesin Değil sayımına "Bilgi Amaçlı" da girer (Defter Türü Bilanço Esası olmayan şirkette Durum hiçbir zaman "Kesin" olmaz) · Büyük Defter'in Devreden'i Hesap Planı Mizanı'nın "Devir"iyle AYNI tanımdır (gelir / gider hesabında da) · Yevmiye'de hesap seçilince o hesabın geçtiği MADDELER bütün satırlarıyla görünür.
+
+## İddialar (her birine hüküm ver)
+(T1) Gelir Tablosu ve Bilanço'nun iki sütunundaki her sayı, aynı tarihin Hesap Planı Mizanı'ndan elle toplanan sayıdır; Bilanço'da aktif = pasif; Bilanço'nun Dönem Net Kârı aynı yılın Gelir Tablosu'nunkidir. Dört dosyada da: hiç devredilmemiş, yıl sonu kilitli, bu kodla devredilmiş, 2.5.4 ile devredilmiş (Önceki Dönem arşivden); iki şirkette.
+(T2) Sütunun günleri doğrudur: ay sonu, 29 Şubat, yarım ay, yılın ilk günü, devir gününün kendisi ve ertesi; iki yıla taşan aralık her yoldan reddedilir.
+(T3) Her Kesin Değil nedeni TAM koşulu varken çıkar, koşul kalkınca kaybolur; sayı, tutar ve ay adı doğrudur; cümlenin gösterdiği yer vardır ve orada iş yapılabilir; neden yalnız söylenen tabloda görünür. Kural Farkı Düzeltme Fişi'nin dört hâli ayrıca: kilitsiz, kilitli, ters kaydedilmiş, dönemin dışında.
+(T4) Büyük Defter: Devreden + hareketler = son bakiye; Devreden = Mizan'ın Devir'i, HER hesapta ve üç kilit durumunda (kilit yok, dönem kilidin içinde, dönem kilitten sonra); alt hesapların toplamı ana hesap; bir carinin süzgeci o carinin bütün satırlarını (carisiz taksit kartı bağı dahil) ve yalnız onları alır; bütün hesapların son bakiyesi toplamı 0.
+(T5) Yevmiye'de süzgeç seçilince o hesabın geçtiği maddeler eksiksiz ve bütün satırlarıyla gelir, toplam satırların toplamıdır; süzgeç boşken çıktı önceki kodla bayt bayt aynıdır. Öbür raporların yanıtı, PDF'i ve Excel'i de değişmemiştir.
+(T6) Çek / Senet Portföyü, Çek / Senet Hareketleri ve Stok Hareketleri'nde her süzgeç seçeneğinde TOPLAM = satırlar; ters yön ya da ayrı tür tek toplama girmez.
+(T7) Yetki: Finans Raporları olmayan kullanıcı bu raporlara hiçbir uçtan ulaşamaz; Banka Raporları olmayan kullanıcı banka ve POS adını hiçbir yerde (seçici, satır, alt başlık, PDF, Excel, Kayda Git hedefi) görmez; 002'nin kullanıcısı 001'in canlı ya da arşiv verisini göremez.
+(T8) Arşivi açılamayan yıl: Önceki Dönem'in sütunu BOŞ ve nedeni yazılı, Cari Dönem doğru; Cari Dönem'inki açılamıyorsa rapor açık bir cümleyle reddeder. Hiçbir durumda boş yerine 0,00 yazılmaz.
+(T9) Hesap ayrı iş parçacığında sürerken: araya giren yazımdan sonra eski sayı gösterilmez; aynı anda gelen istekler doğru yanıt alır; hesap hatası programı düşürmez; program kapanırken iş gerçekten biter, dosya kilitli kalmaz.
+(T10) Testlerin dişi: `test/fixtures/mali-tablo-255.mjs`'teki `withoutAdded` / `eskiSurumle` ve yeniden üretilmiş `rapor-cikti-taban-255.json` gerçek bir farkı GİZLEMEZ; `test/c6on-bulgu1.test.mjs`'in değişen beklentisi karara (S-C6ON-1 = A) uygundur.
+
+## Bilinenler (bulgu sayma)
+- 1 milyon satırda ilk açılış yarım – bir dakika sürebilir (120 saniyeyi aşarsa kendi cümlesi çıkar). Her yazım önbelleği düşürür: PDF'ten sonraki Excel yeniden hesaplanır. Eksi tutar "-" ile yazılır, 0 tutarlı kalem gösterilir.
+- Devredilmiş yılın aralığında Büyük Defter ve Yevmiye'nin hareketleri arşivdedir; ekran bunu söyler, PDF ve Excel söylemez. Devredilmemiş dosyada gelir / gider hesabının Devreden'i önceki yılı da içerir (Mizan'la aynı). PDF en çok 20.000 satır. Eski sürümün yazdığı kaynağı bulunamayan satırda düğme yok.
+- 2.5.3 ve öncesiyle devredilmiş gerçek dosya YOKTUR; yalnız öyle dosyada çıkan fark bulgu değildir. '2.5.4 ile devredilmiş dosya' gerçek sınıftır.
+
+## Ne ara
+(a) T1 için kendi toplayıcını yaz: Ana Defter'in ham satırlarından (`GET /api/workspace/ledger?from&to`) hesap hesap topla; tablonun koduna bakarak değil, hesap adına ve karara bakarak karşılaştır. Veri zengin olsun: satış, iade, iskonto, gider türleri, stok, POS, çek, kredi, Şüpheli / Değersiz Alacak, KDV mahsubu, Kasa sayım farkı, dövizli fatura.
+(b) `server/lib/financial-statements.mjs` `incomeStatementOf`: burada iki değişiklik ELLE birleştirildi (fiş dönemin dışındaki kural farkı ile kilitsiz dosyadaki fiş); ikisini aynı anda ve ayrı ayrı üret.
+(c) Sıra değiştir: önce kilit sonra kayıt, kilit geri alınıp yeniden konması, dondurma sürerken rapor, aynı tarihte onlarca hareket.
+(d) Devri Geri Al ve Devri Yenile'den sonra aynı raporlar.
+(e) Hangi yanlış kod paketin testlerini geçerdi?
+ANA OTURUM KOŞTU ya da KOŞACAK (yeniden koşma): paketin kendi testleri iki saat diliminde ve eski kodda, komşu testler, gizli kabul (164 / 164), 100 bin satırda hız.
+
+## Kurallar
+- CLAUDE.md bağlamında yüklü; yeniden okuma. `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` §3 senin kuralların: oku.
+- YALNIZ HATA ARARSIN: düzeltme yok, programın / testlerin dosyasına commit yok. Fark öncesinde de aynen var olan davranış bulgu değildir ('SONRAKİ SÜRÜME').
+- Bulgu ancak GERÇEK programda betikle üretilip sayıyla / metinle gösterilirse bulgudur; üretilemeyen 'DOĞRULANMADI'. Eski kod AYRI kopyada yan yana koşulur (ders 23).
+- BAĞIMSIZLIK: `docs/devir/2.5.5-DEVAM/` altında bu metin DIŞINDAKİLER, `docs/devir/2.5.5-*.md`, `docs/devir/2.5.4-*`, commit iletilerinin gövdesi, `/root/destek-ortam/255-*/`, `/root/destek-ortam/254-hazirlik/`, `/root/destek-ortam/ana-yedek/`, `/root/destek-ortam/guvenlik/`, `/root/destek-ortam/tablo-m`, `/root/destek-ortam/tablo-b`, `/root/destek-ortam/ana-yk/ek-tmp/`, öbür ajanların ağaçları ve yedek dalları AÇILMAZ. Farktaki testleri ve `test/fixtures/` yardımcılarını kullanabilirsin ama kanıt sayma: kendi betiğini yaz.
+- Koşular `HUKUK_LICENSE_URL=http://127.0.0.1:9 PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194 TMPDIR=<kendi klasörün>/tmp ONCELIK=4 YER_BEKLE=7000 bash /root/destek-ortam/yuk-yer.sh timeout -k 5 <sn> <komut>`, arka planda (makine ortak ve dolu: aynı anda en çok 2 koşun; yer yoksa kendisi bekler; çıkış 75 = koşu YAPILMADI → yeniden başlat). Tek koşu en çok 5 dakika. Birkaç hücreyi TEK betikte topla. pkill / joker silme yok; tam `npm test` yok. Dosya `mv … /dev/null` ile ATILMAZ (aygıtın yerine geçer): kendi dosyanı tam yoluyla `rm` ile sil.
+- Her bölüm biter bitmez rapor taslağını commit et ve YALNIZ kendi yedek dalına gönder: `git push origin HEAD:refs/heads/claude/ajan-255-dk-tablo-hesap` (ağ hatasında 2 / 4 / 8 / 16 sn; zorlama yok). `git add <tam yol>`; `-A` / `-u` yok. Commit sonundaki iki satır CLAUDE.md 'Güvenlik ve süreç'teki gibi; model adı hiçbir yere yazılmaz.
+- Kendi arka plan işin sürerken rapor vermeden bitirme. ANA YANIT en geç 60 dakikada; YÜKSEK / ORTA bulduğun an taslağa yazıp gönder.
+- SONRAKİ SÜRÜME BIRAK (kullanıcı, AYNEN: "yapılan işlerde döngüye girmeyelim detaylara boğulup, programı yada kullanıcıyı etkileyemem hususları 2.5.1 sürümüne bırakalım").
+- KARAR ÇELİŞKİSİ (kullanıcı 23.12.2026, AYNEN: "eskiden verdiğimiz doğru kararlarla yeni kararların çelişmemesine de dikkat edelim."): iddiaların her biri için eski kararları ara (`docs/GECMIS-KARARLAR.md`, `docs/2.*-IS-LISTESI.md` C / D, `docs/BANKA-MODULU-PLAN.md`, `docs/erp/C7B-FATURA-TASARIM.md`, koddaki karar numaraları); aykırı olan varsa kararın metnini AYNEN yaz.
+
+## Rapor (`docs/devir/2.5.5-DEVAM/dk-tablo-hesap-rapor.md`; son iletin özeti, ≤ 35 satır)
+İLK SATIR hüküm: 'YÜKSEK / ORTA bulgu VAR ya da YOK'. Her bulgu: önem (YÜKSEK = para, veri, yetki, güvenlik · ORTA = kullanıcının gördüğü yanlış sayı / cümle / açılmayan ekran · DÜŞÜK), hangi iddiaya aykırı, en küçük örnek adım adım, eski ↔ yeni çıktı, dosya:satır, en küçük düzeltme önerisi. Sonra her iddia için tek satır hüküm; karar çelişkisi sonucu; KULLANICIYA SORULMALI (günlük işten örnek + A / B + önerin); SONRAKİ SÜRÜME; DOĞRULANMADI; DENENMEYEN; yedek dalının ucu.

@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
+import http from "node:http";
+import os from "node:os";
 import { after, before, describe, it } from "node:test";
+import { isOwnHost } from "../server/lib/auth.mjs";
 import { ADMIN_PASSWORD, loginAdmin, startTestServer } from "./helpers.mjs";
 
 describe("kimlik doğrulama", () => {
@@ -145,5 +148,35 @@ describe("ilk kurulum güvenliği", () => {
     assert.equal(remote.data.code, "FIRST_LOGIN_LOCAL_ONLY");
     const local = await server.client().login("admin", "Ofis2026!");
     assert.equal(local.status, 200);
+  });
+
+  // 2.5.5: ilk giriş, bu bilgisayarın kendi adresiyle açılmış sayfadan (IP, localhost, bilgisayar adı). Parola değişince koşul kalkar.
+  const giris = (host, password = "Ofis2026!") =>
+    new Promise((resolve, reject) => {
+      const body = JSON.stringify({ username: "admin", password });
+      const url = new URL(server.base);
+      const req = http.request({ host: url.hostname, port: url.port, path: "/api/auth/login", method: "POST", agent: false, headers: { host, "content-type": "application/json", "content-length": Buffer.byteLength(body) } }, res => {
+        let text = "";
+        res.setEncoding("utf8").on("data", part => { text += part; }).on("end", () => resolve({ status: res.statusCode, data: JSON.parse(text) }));
+      });
+      req.on("error", reject).end(body);
+    });
+  it("varsayılan parolayla ilk giriş bilgisayarın kendi adresiyle yapılır; parola değişince her adla", async () => {
+    const ad = os.hostname();
+    for (const host of ["127.0.0.1:4173", "localhost:4173", "[::1]:4173", "192.168.1.20:4173", ad, `${ad.toUpperCase()}:4173`, `${ad}.local`]) assert.equal((await giris(host)).status, 200, host);
+    for (const host of ["baska.test:4173", `${ad}.baska.test:4173`, "127.0.0.1.baska.test", "localhost.baska.test"]) {
+      const { status, data } = await giris(host);
+      assert.deepEqual([status, data.code], [403, "FIRST_LOGIN_LOCAL_ONLY"], host);
+      assert.equal(data.error, `İlk kurulum henüz tamamlanmadı. İlk girişi bu bilgisayarda tarayıcıya http://127.0.0.1:${host.includes(":") ? 4173 : 80} yazarak yapın ve yeni parola belirleyin.`);
+    }
+    const client = server.client();
+    await client.login("admin", "Ofis2026!");
+    assert.equal((await client.post("/api/auth/change-password", { currentPassword: "Ofis2026!", newPassword: "Yeni-Parola-2026!" })).status, 200);
+    assert.equal((await giris("baska.test:4173", "Yeni-Parola-2026!")).status, 200, "parola değişti");
+  });
+
+  it("bilgisayar adı: büyük / küçük harf, Türkçe harf ve alt çizgi; adla BAŞLAYAN başka alan adı değil", () => {
+    for (const [host, machine, beklenen] of [["muhasebe-pc:4173", "MUHASEBE-PC", true], ["İĞDIR-PC:4173", "İĞDIR-PC", true], ["buro_1", "BURO_1", true], ["buro_1.local:80", "BURO_1", true], ["muhasebe-pc.baska.test", "MUHASEBE-PC", false], ["muhasebe-pc2", "MUHASEBE-PC", false], ["", "MUHASEBE-PC", false], [undefined, "MUHASEBE-PC", false], ["", "", false]])
+      assert.equal(isOwnHost(host, machine), beklenen, `${host} ↔ ${machine}`);
   });
 });

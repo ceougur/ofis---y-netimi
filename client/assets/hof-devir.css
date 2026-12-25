@@ -48,7 +48,8 @@
 .hof-devir-nedenler + .hof-devir-nedenler { margin-top: 10px; }
 .hof-devir-nedenler > h3 { display: flex; align-items: center; gap: 8px; font-size: 1rem; }
 .hof-devir-sayi { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; background: var(--do-surface-soft, #f3f6f4); font-size: 0.8rem; }
-.hof-devir-nedenler.is-durdurur .hof-devir-sayi { background: var(--do-danger-soft, #fde8e6); color: var(--do-danger, #b42318); }
+.hof-devir-sonuc-kart > .adm-actions { margin-top: 12px; }
+.hof-devir-nedenler.is-durdurur:not(.is-bos) .hof-devir-sayi { background: var(--do-danger-soft, #fde8e6); color: var(--do-danger, #b42318); }
 .hof-devir-neden { min-width: 0; padding: 10px 12px; border: 1px solid var(--do-border, #d8e1dc); border-left: 4px solid var(--do-danger, #b42318); border-radius: var(--do-radius-small, 8px); background: var(--do-surface, #fff); }
 .hof-devir-neden.is-uyari { border-left-color: var(--do-warn, #b7791f); }
 .hof-devir-dort { display: grid; gap: 6px; margin: 0; }

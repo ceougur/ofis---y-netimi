@@ -1,0 +1,168 @@
+d62-c5-m2-degersiz-siniri.json [2.5.0] taban metniyle fark 8 
+   k1:hareket:b-a14:kalan: 42355 → —
+   k1:hareket:b-a15:kalan: 42355 → —
+   k1:projeksiyon:hareket:b-a14: {'amount': 42355, 'date': '2026-09-12', 'direction': 'in'} → —
+   k1:projeksiyon:hareket:b-a15: {'amount': 42355, 'date': '2026-09-12', 'direction': 'in'} → —
+   k1:takvim:hareket:b-a14: {'amount': 42355, 'dueDate': '2026-09-12', 'direction': 'in', 'label': 'Tahsil Edilecek Borç', 'state': 'overdue', 'days': -33, 'cari': 'A14', 'person': 'Altı Sıra A14'} → —
+   k1:takvim:hareket:b-a15: {'amount': 42355, 'dueDate': '2026-09-12', 'direction': 'in', 'label': 'Tahsil Edilecek Borç', 'state': 'overdue', 'days': -33, 'cari': 'A15', 'person': 'Altı Sıra A15'} → —
+   k1:vadeTakip:hareket:b-a14: {'amount': 42355, 'date': '2026-09-12', 'direction': 'in'} → —
+   k1:vadeTakip:hareket:b-a15: {'amount': 42355, 'date': '2026-09-12', 'direction': 'in'} → —
+k49-04-c5c-s-255-19-supheli-fazla-tahsilat-kilitli-20-01.json [2.5.0] taban metniyle fark 52 
+   adim:t-SA:durum: ok → ret
+   adim:t-SD:durum: ok → ret
+   k1:cari:SA:bakiye: 30000 → 110000
+   k1:cari:SA:gecikmis: — → 0
+   k1:cari:SD:bakiye: 30000 → 110000
+   k1:cari:SD:gecikmis: — → 60000
+   k1:fatura:ASA:acik: 0 → 60000
+   k1:fatura:ASA:gosterilen: 0 → 60000
+   k1:fatura:ASA:liste:gosterilen: 0 → 60000
+   k1:fatura:ASD:acik: 30000 → 50000
+   k1:fatura:ASD:gosterilen: 30000 → 50000
+   k1:fatura:ASD:liste:gosterilen: 30000 → 50000
+   k1:fatura:BSA:acik: 30000 → 50000
+   k1:fatura:BSA:gosterilen: 30000 → 50000
+   k1:fatura:BSA:liste:gosterilen: 30000 → 50000
+   k1:fatura:BSD:acik: 0 → 60000
+   k1:fatura:BSD:gosterilen: 0 → 60000
+   k1:fatura:BSD:liste:gosterilen: 0 → 60000
+   k1:kasa: 320000 → 160000
+   k1:kasaRapor:giris: 320000 → 160000
+   k1:takvim:fatura:ASA: — → yok
+   k1:takvim:fatura:ASD: — → yok
+   k1:takvim:fatura:BSA: — → yok
+   k1:takvim:fatura:BSD: — → {'amount': 60000, 'direction': 'in'}
+   k2:cari:SA:bakiye: 30000 → 110000
+   k2:cari:SA:gecikmis: — → 0
+   k2:cari:SD:bakiye: 30000 → 110000
+   k2:cari:SD:gecikmis: — → 60000
+   k2:fatura:ASA:acik: 0 → 60000
+   k2:fatura:ASA:gosterilen: 0 → 60000
+   k2:fatura:ASA:liste:gosterilen: 0 → 60000
+   k2:fatura:ASD:acik: 30000 → 50000
+   k2:fatura:ASD:gosterilen: 30000 → 50000
+   k2:fatura:ASD:liste:gosterilen: 30000 → 50000
+   k2:fatura:BSA:acik: 30000 → 50000
+   k2:fatura:BSA:gosterilen: 30000 → 50000
+   k2:fatura:BSA:liste:gosterilen: 30000 → 50000
+   k2:fatura:BSD:acik: 0 → 60000
+   k2:fatura:BSD:gosterilen: 0 → 60000
+   k2:fatura:BSD:liste:gosterilen: 0 → 60000
+   k2:kasa: 320000 → 160000
+   k2:kasaRapor:giris: 320000 → 160000
+   k2:takvim:fatura:ASA: — → yok
+   k2:takvim:fatura:ASD: — → yok
+   k2:takvim:fatura:BSA: — → yok
+   k2:takvim:fatura:BSD: — → {'amount': 60000, 'direction': 'in'}
+k49-05-c5c-s-255-19-supheli-fazla-tahsilat-kilitli-20-02.json [2.5.0] taban metniyle fark 52 
+   adim:t-SA:durum: ok → ret
+   adim:t-SD:durum: ok → ret
+   k1:cari:SA:bakiye: 30000 → 110000
+   k1:cari:SA:gecikmis: — → 0
+   k1:cari:SD:bakiye: 30000 → 110000
+   k1:cari:SD:gecikmis: — → 60000
+   k1:fatura:ASA:acik: 0 → 60000
+   k1:fatura:ASA:gosterilen: 0 → 60000
+   k1:fatura:ASA:liste:gosterilen: 0 → 60000
+   k1:fatura:ASD:acik: 30000 → 50000
+   k1:fatura:ASD:gosterilen: 30000 → 50000
+   k1:fatura:ASD:liste:gosterilen: 30000 → 50000
+   k1:fatura:BSA:acik: 30000 → 50000
+   k1:fatura:BSA:gosterilen: 30000 → 50000
+   k1:fatura:BSA:liste:gosterilen: 30000 → 50000
+   k1:fatura:BSD:acik: 0 → 60000
+   k1:fatura:BSD:gosterilen: 0 → 60000
+   k1:fatura:BSD:liste:gosterilen: 0 → 60000
+   k1:kasa: 320000 → 160000
+   k1:kasaRapor:giris: 320000 → 160000
+   k1:takvim:fatura:ASA: — → yok
+   k1:takvim:fatura:ASD: — → yok
+   k1:takvim:fatura:BSA: — → yok
+   k1:takvim:fatura:BSD: — → {'amount': 60000, 'direction': 'in'}
+   k2:cari:SA:bakiye: 30000 → 110000
+   k2:cari:SA:gecikmis: — → 0
+   k2:cari:SD:bakiye: 30000 → 110000
+   k2:cari:SD:gecikmis: — → 60000
+   k2:fatura:ASA:acik: 0 → 60000
+   k2:fatura:ASA:gosterilen: 0 → 60000
+   k2:fatura:ASA:liste:gosterilen: 0 → 60000
+   k2:fatura:ASD:acik: 30000 → 50000
+   k2:fatura:ASD:gosterilen: 30000 → 50000
+   k2:fatura:ASD:liste:gosterilen: 30000 → 50000
+   k2:fatura:BSA:acik: 30000 → 50000
+   k2:fatura:BSA:gosterilen: 30000 → 50000
+   k2:fatura:BSA:liste:gosterilen: 30000 → 50000
+   k2:fatura:BSD:acik: 0 → 60000
+   k2:fatura:BSD:gosterilen: 0 → 60000
+   k2:fatura:BSD:liste:gosterilen: 0 → 60000
+   k2:kasa: 320000 → 160000
+   k2:kasaRapor:giris: 320000 → 160000
+   k2:takvim:fatura:ASA: — → yok
+   k2:takvim:fatura:ASD: — → yok
+   k2:takvim:fatura:BSA: — → yok
+   k2:takvim:fatura:BSD: — → {'amount': 60000, 'direction': 'in'}
+k50-02-c5c-kart-kalani-ve-yeni-kart-siniri-20-01.json [2.5.0] taban metniyle fark 15 
+   adim:kg-BJ:durum: — → ret
+   k1:cari:BJ:gecikmis: — → 20000
+   k1:fatura:F1BJ:acik: — → 30000
+   k1:fatura:F1BJ:kartta: — → 30000
+   k1:fatura:F2BJ:acik: — → 20000
+   k1:fatura:F2BJ:gosterilen: — → 20000
+   k1:fatura:F2BJ:kartta: — → 0
+   k1:fatura:F2BJ:liste:gosterilen: — → 20000
+   k1:fatura:F2BJ:liste:taksitte: — → False
+   k1:fatura:F2BJ:taksitte: — → False
+   k1:kart:K1BJ:kalan: — → 30000
+   k1:kart:K1BJ:odenen: — → 30000
+   k1:kart:K1BJ:taksit2:odenen: — → 10000
+   k1:kart:K2BJ:var: — → False
+   k1:takvim:fatura:F2BJ: — → {'amount': 20000, 'direction': 'in'}
+k50-03-c5c-kart-kalani-ve-yeni-kart-siniri-20-02.json [2.5.0] taban metniyle fark 15 
+   adim:kg-BJ:durum: — → ret
+   k1:cari:BJ:gecikmis: — → 20000
+   k1:fatura:F1BJ:acik: — → 30000
+   k1:fatura:F1BJ:kartta: — → 30000
+   k1:fatura:F2BJ:acik: — → 20000
+   k1:fatura:F2BJ:gosterilen: — → 20000
+   k1:fatura:F2BJ:kartta: — → 0
+   k1:fatura:F2BJ:liste:gosterilen: — → 20000
+   k1:fatura:F2BJ:liste:taksitte: — → False
+   k1:fatura:F2BJ:taksitte: — → False
+   k1:kart:K1BJ:kalan: — → 30000
+   k1:kart:K1BJ:odenen: — → 30000
+   k1:kart:K1BJ:taksit2:odenen: — → 10000
+   k1:kart:K2BJ:var: — → False
+   k1:takvim:fatura:F2BJ: — → {'amount': 20000, 'direction': 'in'}
+k50-04-c5c-kart-kalani-ve-yeni-kart-siniri-20-03.json [2.5.0] taban metniyle fark 15 
+   adim:kg-BJ:durum: — → ret
+   k1:cari:BJ:gecikmis: — → 30000
+   k1:fatura:F1BJ:acik: — → 30000
+   k1:fatura:F1BJ:kartta: — → 30000
+   k1:fatura:F2BJ:acik: — → 20000
+   k1:fatura:F2BJ:gosterilen: — → 20000
+   k1:fatura:F2BJ:kartta: — → 0
+   k1:fatura:F2BJ:liste:gosterilen: — → 20000
+   k1:fatura:F2BJ:liste:taksitte: — → False
+   k1:fatura:F2BJ:taksitte: — → False
+   k1:kart:K1BJ:kalan: — → 30000
+   k1:kart:K1BJ:odenen: — → 30000
+   k1:kart:K1BJ:taksit2:odenen: — → 10000
+   k1:kart:K2BJ:var: — → False
+   k1:takvim:fatura:F2BJ: — → {'amount': 20000, 'direction': 'in'}
+k50-05-c5c-s-255-31-sus-alanlari-kilitli-20-01.json [2.5.0] taban metniyle fark 11 
+   adim:d1-XA:durum: — → ret
+   adim:d1-XA:kod: — → doubtful-writeoff-exceeds
+   adim:d2-XA:durum: — → ok
+   adim:t1-XA:durum: — → ok
+   k1:cari:XA:bakiye: — → 70000
+   k1:cari:XA:gecikmis: — → 20000
+   k1:fatura:F1XA:acik: — → 30000
+   k1:fatura:F1XA:gosterilen: — → 30000
+   k1:fatura:F1XA:liste:gosterilen: — → 30000
+   k1:fatura:F2XA:acik: — → 0
+   k1:fatura:F2XA:gosterilen: — → 0
+   k1:fatura:F2XA:liste:gosterilen: — → 0
+   k1:takvim:fatura:F2XA: — → yok
+   k1:takvim:fatura:F3XA: — → {'amount': 20000, 'direction': 'in'}
+SENARYO 237, BEKLENMEYEN 0
+CIKIS 0

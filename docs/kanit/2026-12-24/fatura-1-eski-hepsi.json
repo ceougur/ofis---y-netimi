@@ -1,0 +1,73 @@
+{
+  "ad": "fatura-1-eski-hepsi",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-reporter=spec test/iptal-ters-kayit-devir-255.test.mjs test/gider-turu-255.test.mjs test/kdv-donem-etiketi-255.test.mjs",
+  "commit": "f3391ed589f233ba328555b9a9953297367d3cf2",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 7,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T11:19:00.291Z",
+  "sure_sn": 13,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 9,
+    "gecen": 1,
+    "basarisiz": 8,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 8 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "23: üç kalem — 780 2.500; 770 1.300 (alt hesap 770.90'da 300); 191 760; Gider Raporu üç ayrı adla",
+      "konum": "test/gider-turu-255.test.mjs:29:3",
+      "hata": "AssertionError [ERR_ASSERTION]: listede 'Diğer Giderler' seçili görünen kalem öyle yollanır (düzeltilmemiş istemci: 770.90 1.300) · '' !== 'other'"
+    },
+    {
+      "ad": "dokunmadan kaydet ve iade: her kalemin hesabı değişmez; türü değiştirilen açık fatura yeniden yazılır",
+      "konum": "test/gider-turu-255.test.mjs:46:3",
+      "hata": "AssertionError [ERR_ASSERTION]: satırın forma açılışı bulunamadı · at formdan (file:///root/destek-ortam/fatura-1/eski/test/gider-turu-255.test.mjs:60:14)"
+    },
+    {
+      "ad": "Gider Ödemesi: Finansman Gideri seçilir → 780, alt hesap yok; Gider Raporu'nda aynı adla",
+      "konum": "test/gider-turu-255.test.mjs:81:3",
+      "hata": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal: · + actual - expected"
+    },
+    {
+      "ad": "12: bu kodun devri — Devri Yenile oturumunda 28.12 iptal, mahsup yenilenir, Bitir",
+      "konum": "test/iptal-ters-kayit-devir-255.test.mjs:100:3",
+      "hata": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal: · + actual - expected"
+    },
+    {
+      "ad": "12: 2.5.4'ün GERÇEK koduyla devredilmiş dosya — arşivde iptal günü sütunu yokken oturumda iptal ve Bitir",
+      "konum": "test/iptal-ters-kayit-devir-255.test.mjs:112:3",
+      "hata": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal: · + actual - expected"
+    },
+    {
+      "ad": "ikinci devir: 2027'de iptal edilen fatura 2028'e geçmez; toplam satırı yok, sayılar ikizle aynı",
+      "konum": "test/iptal-ters-kayit-devir-255.test.mjs:130:3",
+      "hata": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal: · '' !== '2027-12-31'"
+    },
+    {
+      "ad": "24: 20.12.2026 alışı, dönem Ocak 2027 — etiketli 191 belge gününde; Aralık İ 60, Ocak İ 400; 31.12 mizanı 191 460 B",
+      "konum": "test/kdv-donem-etiketi-255.test.mjs:16:3",
+      "hata": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal: · + actual - expected"
+    },
+    {
+      "ad": "7: dönemi iptal ayından sonra olan alışın iki maddesi de aynı dönemi yazar; dönemi iptal ayından önceyse iptal satırı etiketsiz",
+      "konum": "test/kdv-donem-etiketi-255.test.mjs:32:3",
+      "hata": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal: · + actual - expected"
+    }
+  ],
+  "ham_cikti": "../kanit/2026-12-24/fatura-1-eski-hepsi.log",
+  "klasor": "/root/destek-ortam/fatura-1/eski",
+  "ham_cikti_sha256": "3b2cd7cfbc209ad27b4d3426255ca75b89d88c387025c9ae7166889790f017be",
+  "ham_cikti_bayt": 9925
+}

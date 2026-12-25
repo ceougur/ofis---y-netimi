@@ -1,0 +1,55 @@
+Sen DestekOfis 2.5.5'te bağımsız DAR KONTROL incelemecisisin. TEK bir düzeltmeyi incelersin: Değersiz Alacak Yaz'daki "KDV Payını İndirilecek KDV'ye Al" kutusunun payı hangi faturadan, ne kadar ayrılır. Yalnız HATA ararsın; iddiaları GERÇEK programda çürütmeye çalışırsın.
+
+## Kapsam (yalnız bu fark)
+Kendi ağacın: `git fetch origin claude/ajan-255-kdv-ana`, `git reset --hard 151fa3e44`, `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s /home/user/ofis---y-netimi/node_modules node_modules` (`npm ci` YOK).
+FARK: `git diff t255-birlesim-7..151fa3e44 -- server client test`. Önceki kod: `t255-birlesim-7` (ayrı kopyada). Yayındaki sürüm: etiket `v2.5.4` (`test/guvenilirlik/surumler.mjs` `bootVersion("v2.5.4", …)` gerçek kodunu açar); onda bu kutu YOKTUR.
+
+## Kararlar (AYNEN / baş mimar)
+- S-MMI-5 = A (kullanıcı, onaylı metin): "Kutu varsayılan İŞARETSİZ; işaretlenince pay faturadan orantılı (değersiz tutar × faturanın KDV'si / KDV dahil toplamı), yalnız faturalı alacakta. … Borç Yaz / açılıştan doğan alacakta pay 0 (KDV beyan edilmemiş)."
+- S-254-IKI-SUPHELI = A (kullanıcı 23.12.2026) ve M13: şüpheli kaydın tuttuğu borç, kayıt gününe kadar doğmuş açık borçlardan kapama sırasıyla (vadesi önce gelen), yetmezse sonrakilerden; devreden borç kendi belge günüyle sayılır.
+- S270 = A (kullanıcı, AYNEN): "hiçbir sırada bir şüpheli kaydın Değersiz toplamı, o kayda şüpheliye alınan tutardan kayda düşmüş tahsilatlar çıkınca kalanı aşamaz; Değersiz yazımı cariyi alacaklıya (eksi bakiyeye) düşürmez."
+- BAŞ MİMAR KARARLARI (değerlendir): (1) pay, değersiz yazılan kaydın KENDİ borçlarından ve henüz değersiz yazılmamış kısımdan ayrılır; yazılmış satır kendi saklı dökümündeki faturadan, kutusu işaretsiz satır sırayla düşer. (2) Pay satır yazılırken hesaplanır ve saklanır, sonradan değişmez. (3) Birikimli yuvarlama: aynı faturaya bugüne kadar yazılan toplam × KDV ÷ KDV dahil toplam − önceki paylar.
+  (4) Carinin Mevcut Borcu'ndan açılmış taksit kartındaki faturada pay 0, nedeni söylenir. (5) Tutar yazılırken oluşan ara değer kutunun işaretini kaldırmaz; alandan çıkınca payı olmayan tutar kaldırır, kutu kapanır ve işaret kendiliğinden geri gelmez.
+
+## Elle hesaplanmış hücreler (tutarlar TL)
+| No | Adım | Beklenen | Önceki kod |
+|---|---|---|---|
+| 1 | İki fatura (her biri 8.400 + 1.680), tek kayıt 20.160; kutulu 10.080 ve 10.080; ilk satır silinir, aynısı yeniden yazılır | toplam pay 3.360; her faturaya 10.080 / 1.680; 659 16.800 | 400 "bir kuruşun altında" |
+| 2 | Fatura A 5.000 + 1.000, B 5.000 + 500 (vadesi sonra); aynı gün iki kayıt 6.000 ve 5.500; önce ikincisi, sonra birincisi yazılır | 500 ve 1.000 | 500 ve 83,33 |
+| 3 | 2'nin faturaları, tek kayıt 11.500; 6.000 kutusuz, 5.500 kutulu; ilki silinip kutulu yazılır | 500 ve 1.000 | 500 ve 83,33 |
+| 4 | 03.08 Borç Yaz 3.000 (vade 31.12), 01.09 kayıt 3.000; 15.09 fatura 8.400 + 1.680 (vade 20.09), 01.10 kayıt 10.080 | ilk kayıt: kutu kapalı, "faturadan doğmadığı"; ikinci kayıt 1.680 | 500 ve 1.180 |
+| 5 | A 5.000 + 1.000 (vade 30.06), aynı gün kayıt 6.000; sonra B 5.000 + 500 (vade 20.02), kayıt 5.500; yalnız ikinci kayıt yazılır | 500 | 916,67 |
+| 6 | Üç fatura (%20, %10, %20; her biri 5.000 + KDV), tek kayıt 17.500; ilki kutulu yazılır; sonra faturasız 5.500 tahsilat; sonra 6.000 kutulu | 1.000 ve 1.000 | aynı (bozulmamalı) |
+
+## İddialar (her birine hüküm ver)
+(K1) Bir faturadan alınan payların toplamı o faturanın beyan edilen KDV'sini (tevkifat ve iade düşülmüş) hiçbir sırada aşmaz; alacağın tamamı kutulu yazılınca toplam TAM olarak o KDV'dir. Sıra: yazma, silme, yeniden yazma, Silinenler'den geri yükleme, kayıtların ters sırayla yazılması, arada tahsilat (bağlı, bağsız), karşılık, iade.
+(K2) Kutusu işaretlenmeyen yazımda 2.5.4'e göre defterde, Mizan'da, KDV Özeti'nde, cari kartında ve ekstrede hiçbir sayı değişmez; 2.5.4'ün yazdığı satırlar aynı okunur.
+(K3) Yıl sonu devriyle gelen dosyada (bu kodun devri, 2.5.4'ün devri, iki yıl üst üste devir, Devri Yenile) aynı alacak devredilmemiş ikiziyle aynı payı verir (yıl aşan kısmi yazımda en çok 1 kuruş fark BİLİNEN).
+(K4) Kapalı kutunun cümlesi her durumda GERÇEK nedeni söyler; sunucunun reddiyle ekrandaki cümle aynıdır.
+(K5) Formda insan hızıyla yazma, silip yeniden yazma, Tab, Enter, tarih değiştirme ve yavaş ağda: kullanıcının koyduğu işaret sessizce kaybolmaz, koymadığı işaret oluşmaz; onayda görünen pay yazılan paydır.
+(K6) Kalabalık caride (binlerce satır) form okuması ve yazım fark edilir yavaşlamaz (en az 1 saniye VE en az %20 bulgudur).
+(T1) Farktaki yeni testlerin dişi: hangi yanlış kodu geçirirlerdi?
+
+## Bilinenler (bulgu sayma)
+- Bir kısmı değersiz yazılmış, iki ayrı KDV oranlı faturadan yüksek oranlı mal geri gelirse alınmış pay faturada kalan KDV'yi aşabilir (152,17 örneği); kullanıcıya soruluyor.
+- Yıl aşan kısmi yazımda en çok 1 kuruş. Karşılık KDV ayrılmadan ayrılır; payı aşan karşılık 644'e gelir (S-MMI-5).
+- 2.5.3 ve öncesiyle devredilmiş gerçek dosya YOKTUR; '2.5.4 ile devredilmiş dosya' GERÇEK sınıftır. Milisaniye farkı bulgu değildir.
+
+## Ne ara (öncelik sırasıyla)
+(a) K1 ve K3: KENDİ tohumlu üretecin ve kendi modelin. ANA OTURUM KOŞTU (yeniden koşma): aynı gün kesilmiş 1–4 borç, tek gün şüpheli, 14 tohum. SEN onun BAKMADIĞI yönlere git: farklı günlerde kesilmiş faturalar ve kayıtlar, normal borcu da olan müşteri, çek ve POS tahsilatı, taksitli fatura, iade, Şüpheliden Çıkar, düzeltilen ve iptal edilen fatura, Dönem Kilidi, devir. (b) K2. (c) K4 ve K5 ekrandan. (d) K6.
+İŞLEYİŞ SÜZGECİ (kullanıcı, AYNEN: "BİR ÖNERİ YADA YENİLİK YAPARKEN PROGRAMIN GENEL İŞLEŞİYİNİ BİLMEK GEREKİYOR AMA, BEN YAKALAYAMAM Kİ HER SEFERİNDE BÖYLE"): değişen her davranış için 'hangi günlük işi bozar ya da yanıltır?' sorusunu da yanıtla (eksik, tam ve fazla tutar; taksitli, iadeli, davalık).
+ANA OTURUM KOŞTU ya da KOŞACAK (yeniden koşma): paketin kendi testleri ve eski kod kırmızısı, davalık konusundaki komşu testler, tam `npm test`.
+
+## Kurallar
+- CLAUDE.md bağlamında yüklü; yeniden okuma. `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` §3 senin kuralların: oku.
+- YALNIZ HATA ARARSIN: düzeltme yok, programın / testlerin dosyasına commit yok. Fark öncesinde de aynen var olan davranış bulgu değildir ('SONRAKİ SÜRÜME').
+- Bulgu ancak GERÇEK programda betikle üretilip sayıyla / metinle gösterilirse bulgudur; üretilemeyen 'DOĞRULANMADI'. Eski kod AYRI kopyada yan yana koşulur (ders 23).
+- BAĞIMSIZLIK: `docs/devir/2.5.5-DEVAM/` altında bu metin DIŞINDAKİLER, `docs/devir/2.5.5-*.md`, `docs/devir/2.5.4-*`, commit iletilerinin gövdesi, `/root/destek-ortam/255-*/`, `/root/destek-ortam/254-hazirlik/`, `/root/destek-ortam/ana-yedek/`, `/root/destek-ortam/guvenlik/`, `/root/destek-ortam/dk-*` (kendi klasörün dışındakiler), `/root/destek-ortam/ana-yk/`, öbür ajanların ağaçları ve yedek dalları AÇILMAZ. Farktaki testleri ve `test/fixtures/` yardımcılarını kullanabilirsin ama kanıt sayma: kendi betiğini yaz.
+- Koşular `HUKUK_LICENSE_URL=http://127.0.0.1:9 PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194 TMPDIR=<kendi klasörün>/tmp ONCELIK=4 YER_BEKLE=7000 bash /root/destek-ortam/yuk-yer.sh timeout -k 5 <sn> <komut>`, arka planda (makine ortak ve dolu: aynı anda en çok 2 koşun; yer yoksa kendisi bekler; çıkış 75 = koşu YAPILMADI → yeniden başlat). Tek koşu en çok 5 dakika. Birkaç hücreyi TEK betikte topla. `git` etiketi isteyen koşu gerçek ağacında yapılır (düz kopyada o test sessizce atlanır). pkill / joker silme yok; tam `npm test` yok. Dosya `mv … /dev/null` ile ATILMAZ (aygıtın yerine geçer): kendi dosyanı tam yoluyla `rm` ile sil.
+- Her bölüm biter bitmez rapor taslağını commit et ve YALNIZ kendi yedek dalına gönder: `git push origin HEAD:refs/heads/claude/ajan-255-dk-kdv` (ağ hatasında 2 / 4 / 8 / 16 sn; zorlama yok). `git add <tam yol>`; `-A` / `-u` yok. Commit sonundaki iki satır CLAUDE.md 'Güvenlik ve süreç'teki gibi; model adı hiçbir yere yazılmaz.
+- Kendi arka plan işin sürerken rapor vermeden bitirme. ANA YANIT en geç 60 dakikada; YÜKSEK / ORTA bulduğun an taslağa yazıp gönder.
+- SONRAKİ SÜRÜME BIRAK (kullanıcı, AYNEN: "yapılan işlerde döngüye girmeyelim detaylara boğulup, programı yada kullanıcıyı etkileyemem hususları 2.5.1 sürümüne bırakalım").
+- KARAR ÇELİŞKİSİ (kullanıcı 23.12.2026, AYNEN: "eskiden verdiğimiz doğru kararlarla yeni kararların çelişmemesine de dikkat edelim."): iddiaların her biri için eski kararları ara (`docs/GECMIS-KARARLAR.md`, `docs/2.*-IS-LISTESI.md` C / D, `docs/BANKA-MODULU-PLAN.md`, `docs/erp/C7B-FATURA-TASARIM.md`, koddaki karar numaraları); aykırı olan varsa kararın metnini AYNEN yaz.
+
+## Rapor (`docs/devir/2.5.5-DEVAM/dk-kdv-rapor.md`; son iletin özeti, ≤ 35 satır)
+İLK SATIR hüküm: 'YÜKSEK / ORTA bulgu VAR ya da YOK'. Her bulgu: önem (YÜKSEK = para, veri, yetki, güvenlik · ORTA = kullanıcının gördüğü yanlış sayı / cümle / açılmayan ekran · DÜŞÜK), hangi iddiaya aykırı, en küçük örnek adım adım, eski ↔ yeni çıktı, dosya:satır, en küçük düzeltme önerisi. Sonra her iddia için tek satır hüküm; karar çelişkisi sonucu; KULLANICIYA SORULMALI (günlük işten örnek + A / B + önerin); SONRAKİ SÜRÜME; DOĞRULANMADI; DENENMEYEN; yedek dalının ucu.

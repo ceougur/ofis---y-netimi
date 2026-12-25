@@ -2,6 +2,12 @@
 
 Sürümler [anlamsal sürümleme](https://semver.org/lang/tr/) kurallarına uyar.
 
+## 2.5.5 — Gider Ödemesi, Gelir Tablosu ve Bilanço
+
+- Yeni: cari kartındaki − Ödeme'de Gider Ödemesi kutusu kira ve maaş gibi faturasız gideri ödemeyle birlikte yazar, unutulanlar Karşılığını Yaz ile tamamlanır; Raporlar'a Gelir Tablosu, Bilanço, Büyük Defter geldi, Yevmiye Defteri hesaba göre süzülür; Alacak Yaz'da İndirim / İskonto nedeni; faturadan POS ile taksitli tahsilat.
+- İyileştirmeler: iptal edilen faturaya iptal gününde ters kayıt yazılır, KDV'si mahsup edilmiş ay değişmez; iki kişi aynı faturayı düzenlerken kimsenin yazdığı kaybolmaz; taksitli faturanın tutarı değişince elle verilen vade ve notlar kalır; taksit kartının Kalan'ı Alacak Yaz ve alışla kapanan tutarı da düşer; çek kartında düzeltilen numara ekstrede de yenilenir; Ödeme Hatırlatma karşılığı girilmemiş ödemeyi borç saymaz; yıl sonu devrinden sonra Gecikmiş Borç ve taksitler devredilmemiş dosyadaki gibi görünür, Excel'den yüklenmiş açık çek devri durdurmaz, Vergi Ödemesi geçen yılın KDV ve stopaj borcunu gösterir; planlı kredi taksitinde faiz ayrı yazılır.
+- Önemli: yıl sonu devrinden önce 31 Aralık'a Dönem Kilidi'ni yeni yılın alışlarını girmeden koyun; girdiyseniz kilit koymadan devredin (stok değeri için). Yanlış fiyatla girip iptal ettiğiniz alıştan sonra ürün kartındaki Alış Fiyatı'nı elle düzeltin. 2.5.4 ile devir yaptıysanız, yeni yılda Gider Ödemesi girmeden önce Devri Yenile'yi bir kez çalıştırın. Avukat ve muhasebe kullanıcılarında POS Geçişini Onaylama yetkisini kontrol edin. Ayrıntı: docs/2.5.5-DEGISIKLIKLER.md.
+
 ## 2.5.4 — Müşteri İstekleri, Ödeme Hatırlatma ve Devir Düzeltmeleri
 
 - Yeni: karttan seçilen resimler ve kart bilgileri tek görselde WhatsApp'a hazırlanır; kayda Kayıt Adı yazılır; tablonun sütun sırası bozulmaz, yönetici Sütunları Sırala ile dizer; Görev Ata, Görevler penceresinde; Ödeme Hatırlatma cari kartındaki Gecikmiş Borç'u yazar, tedarikçiye, şüpheli alacağı olana ve ödeme sözü verene kendiliğinden gitmez.

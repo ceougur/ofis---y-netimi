@@ -1,0 +1,32 @@
+{
+  "ad": "kucuk-e-dar",
+  "komut": "node --test --test-concurrency=2 test/workspace.test.mjs test/permissions.test.mjs test/kullanici-yetki-210.test.mjs test/table-columns.test.mjs test/sutun-sirasi-kayit-adi-254.test.mjs test/numara-kurali-254.test.mjs test/eh3-yurt-disi-numara-254.test.mjs test/mi2-tek-numara-251.test.mjs test/whatsapp-213.test.mjs test/wa-resim-254.test.mjs test/tablo-hucre-bicim.test.mjs test/msux-oturum-kilidi-253.test.mjs test/kilit-iletileri-p3b-253.test.mjs test/devir-d4a9-ileti.test.mjs test/devir-d5-saf.test.mjs test/devir-d5t2-saf.test.mjs test/son-mm1-ileti.test.mjs test/sirketler-217.test.mjs test/sirket-listesi-221.test.mjs test/sirket-yetkisi-adres-254.test.mjs test/sirket-canli-olay-244.test.mjs test/mobil-ozet-247.test.mjs test/mobil-eslesme-247.test.mjs test/banka-210-yetki-matrisi.test.mjs test/guvenilirlik-221-bulgular.test.mjs test/yedek-220.test.mjs test/chat.test.mjs test/lisans-servisi-izolasyonu.test.mjs test/platform-tasinabilirlik.test.mjs test/yazim-duzeni.test.mjs test/ci-kapi-listesi.test.mjs test/kanit-araci.test.mjs test/yetki-gorunurluk.test.mjs test/form-izolasyon.test.mjs test/p1f-whatsapp-gecikmis-253.test.mjs test/kucuk-255.test.mjs",
+  "commit": "05b5db10d899d5d7f311bf0565b4cc2b91130618",
+  "dal": "worktree-agent-aee2ff51a58fbecef",
+  "kirli": 2,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T02:12:14.782Z",
+  "sure_sn": 90.5,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 563,
+    "gecen": 563,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/kucuk-e/kanit/2026-12-24/kucuk-e-dar.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aee2ff51a58fbecef",
+  "ham_cikti_sha256": "269583a3ff1cbd97bb876559e5cc2df99c367eec6eac6a904f396715f7594e46",
+  "ham_cikti_bayt": 185375
+}

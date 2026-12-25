@@ -41,6 +41,8 @@ const SENTENCES = new Set([
     // Fatura Ayarları onay kutuları (v2.0.15): cümle.
     "Fiyatlar varsayılan olarak KDV dahil yazılsın",
     "Kaydedilen e-Belge entegratöre hemen gönderilsin",
+    // Ödeme formunun onay kutusu (2.5.5; kullanıcının onayladığı metin): cümle.
+    "Bu caride hep işaretli gelsin",
     // Banka hesap formu ve Kurulum Sihirbazı onay kutuları (v2.1.0): cümle.
     "Bu tutar bankadaki gerçek bakiyedir (Bakiye Doğrulandı)",
     "Açılış bakiyesi bankadaki gerçek bakiyedir (Bakiye Doğrulandı)",
@@ -95,7 +97,10 @@ const SENTENCES = new Set([
     "İncele ve karar ver",
     "Şimdilik yok",
     // Kesin olmayan sektör önerisinin göstergesi: ad + kısa talimat (m3, 10.10.2026; "kontrol edin" cümle düzeninde kalır).
-    "Orta Güven — kontrol edin"
+    "Orta Güven — kontrol edin",
+    // Taksit kartının göstergeleri: ad + açıklama ("tahsilat sayılmaz" cümle düzeninde; komşusu "İade ile Kapanan · iade / değersiz, tahsilat sayılmaz" gibi).
+    "Alacak Yaz ile Kapanan · tahsilat sayılmaz",
+    "Alış ile Kapanan · tahsilat sayılmaz"
   ]);
 
 function eligible(text) {

@@ -244,3 +244,32 @@ t254-son4b 7155d1512
 t254-son5 ace3aad17
 # 2.5.4'ün SON ADAYI (son yerel kapı bu commit'te; dal claude/ajan-254-son; t254-son5 ile aynı commit) — YEREL etiket, 23.12.2026
 t254-son ace3aad17
+# t255-taban: 2.5.5 kodunun başladığı nokta (2.5.4 son adayı GitHub koşusunda; DALGA-1) — YEREL etiket, 24.12.2026
+t255-taban b1d28b5cc
+# t255-kucuk: t255-taban + derlenmiş paketin beş yaması (kucuk-e'nin başladığı yer) — YEREL etiket, 24.12.2026; commit claude/ajan-255-kucuk-e dalında
+t255-kucuk 4794e10e1
+# t255-iskelet: tablo-m'nin ortak rapor iskeleti (tablo-b buradan başlar; dal claude/ajan-255-tablo-m) — YEREL etiket, 24.12.2026
+t255-iskelet d0d66d622
+# t255-onizle: onizle paketi + çağrı satırı (dal claude/ajan-255-onizle-ana); dar kontrolü t255-taban..t255-onizle farkına — YEREL etiket, 24.12.2026
+t255-onizle 3b3d29103
+# t255-zemin: 2.5.5 ortak zemininin program kısmı (Z1–Z5: göç 69, Devri Yenile kapısı, hesap adları, Gelir Tablosu nedeni, gider çifti kancası; dal claude/ajan-255-zemin) — go-sunucu ve para-1 buradan başlar; YEREL etiket, 24.12.2026
+t255-zemin 822052f80
+# t255-fatura: birleşim ağacı (gunluk eded8bbdf + go 3b2a12b9a + tablo-2 50c21c86e + kucuk ad1dbef87 + onizle 3b3d29103; dal claude/ajan-255-birlesim-ana) — fatura-1 buradan başlar, dk-gunluk-2 burada inceler; YEREL etiket, 24.12.2026
+t255-fatura f3391ed58
+# t255-birlesim-2: t255-fatura + günlük işin ikinci düzeltme turu (883c0d422) + borç sırası düzeltme turu (898c9edbb); dal claude/ajan-255-birlesim-ana — dk-para-3, dk-gunluk-3 ve go düzeltme turu buradan
+t255-birlesim-2 89abbb2ad
+# t255-go-2: Gider Ödemesi'nin düzeltme turu (taban t255-birlesim-2; dal claude/ajan-255-go-2-ana) — dk-go-3 bunu inceler
+t255-go-2 05e92aa28
+# t255-birlesim-3: t255-birlesim-2 + Gider Ödemesi'nin, borç sırasının ve günlük işin (alış fiyatı, görüşme notu) SON düzeltme turları + para yazımının izinli listesi; dal claude/ajan-255-birlesim-ana — dk-son-1 ve dk-son-2 bunu inceler
+t255-birlesim-3 7e184a2b3
+# t255-birlesim-4: t255-birlesim-3 + fatura-1 (8daec755c) + S-255-20 (kesilen taksitler geri döner) + iş akışları (kâhinler ve yayının ekran testleri ayrı işte, yedi yeni senaryo); dal claude/ajan-255-birlesim-ana — dk-fatura-hesap ve dk-fatura-ekran bunu inceler
+t255-birlesim-4 53343c969
+# t255-birlesim-5: t255-birlesim-4 + bağımsız gözlerin bulguları (kilitli ay, iptal penceresi, Yevmiye PDF'i, Devri Yenile'nin kart cümlesi, not cümlesi, fiyatsız açılış) + S-255-30 = A (Alış Fiyatı'nın geri dönmesi çıktı) + S-255-31 = A (şüpheli müşteride faturayı aşan tahsilat 2.5.4'teki gibi) + zorunlu yedek nedeni + Ön Denetim bilgi satırı + muhasebe sürücüsü; dal claude/ajan-255-birlesim-ana
+t255-birlesim-5 38926025f
+# t255-birlesim-6: t255-birlesim-5 + fatura-2 (Değersiz Alacak'ta KDV payı) + işleyiş süzgecinin iki düzeltmesi + İptal Et'te çift tık + Devri Yenile'nin kart cümlesi + üç eski beklenti; dal claude/ajan-255-birlesim-ana
+t255-birlesim-6 59d5c7281
+# t255-birlesim-7: t255-birlesim-6 + mali tabloların toplam satırı çizgisi + fatura iptali ekran testinin iki beklemesi + S-255-32 = A (davalık müşteride yanlış Mutabakat uyarısı); dal claude/ajan-255-birlesim-ana
+t255-birlesim-7 746ef549d
+# t255-birlesim-8: t255-birlesim-7 + beş gözün düzeltmeleri + Gider Ödemesi'nin ölçüsü ve iade borcu (S-255-37 / S-255-39 = A) + ikinci yıl devrinde geçmiş yıl kârı + taksit makbuzu + iki modelin son bakımı; dal claude/ajan-255-aday-ana.
+# Son adayın yerel etiketi t255-aday bunun üstüne üç küçük yetki / yazı maddesidir (yalnız bu kapsayıcıda; GitHub'a son aday kapısı temiz bitince gider)
+t255-birlesim-8 400441c28

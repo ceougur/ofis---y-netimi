@@ -1,0 +1,41 @@
+# fatura-1 koşuları (tools/kanit.mjs özet satırları; ham günlükler süre ve yer nedeniyle yalnız kırmızı/yeşil çekirdekte)
+a2: [kanit] fatura-1-a2: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 129/131 geçti, 2 başarısız, 0 iptal, 0 atlanan · commit 99454d7 · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+a3: [kanit] fatura-1-a3: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 2/4 geçti, 2 başarısız, 0 iptal, 0 atlanan · commit 99454d7 · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+a4: [kanit] fatura-1-a4: BAŞARISIZ (çıkış 1; 2 başarısız, 0 iptal) · çıkış 1 · 47/49 geçti, 2 başarısız, 0 iptal, 0 atlanan · commit 99454d7 +2 değişmiş dosya · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+a5: [kanit] fatura-1-a5: GEÇTİ · çıkış 0 · 25/25 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 99454d7 +2 değişmiş dosya · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+arsiv: [kanit] fatura-1-arsiv: GEÇTİ · çıkış 0 · 101/101 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit f89c9a0 +11 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+b1: [kanit] fatura-1-b1: GEÇTİ · çıkış 0 · 25/25 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 8a44395 · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+b2: [kanit] fatura-1-b2: GEÇTİ · çıkış 0 · 68/68 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 555a67d +6 değişmiş dosya +11 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+b3: [kanit] fatura-1-b3: GEÇTİ · çıkış 0 · 119/119 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 555a67d +6 değişmiş dosya +11 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+c1: [kanit] fatura-1-iptal-yeni-utc: GEÇTİ · çıkış 0 · 18/18 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit c905ec6 +9 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+c2: [kanit] fatura-1-sira-yeni-ist: GEÇTİ · çıkış 0 · 13/13 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit f3391ed +4 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+dok0: [kanit] fatura-1-dokunmadan-a0: GEÇTİ · çıkış 0 · 523/523 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit f3391ed +5 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+dokson: [kanit] fatura-1-dokunmadan-son: GEÇTİ · çıkış 0 · 523/523 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit f89c9a0 +11 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+e-fatura-243: [kanit] fatura-1-e-fatura-243: GEÇTİ · çıkış 0 · 61/61 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 555a67d +6 değişmiş dosya +11 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+e-kdv-devreden-251: [kanit] fatura-1-e-kdv-devreden-251: GEÇTİ · çıkış 0 · 14/14 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 555a67d +6 değişmiş dosya +11 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+e-kdv-donemi-250: [kanit] fatura-1-e-kdv-donemi-250: GEÇTİ · çıkış 0 · 23/23 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 555a67d +6 değişmiş dosya +11 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+e-kdv-kayitsiz-atlama-252: [kanit] fatura-1-e-kdv-kayitsiz-atlama-252: GEÇTİ · çıkış 0 · 22/22 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 555a67d +6 değişmiş dosya +11 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+e-kdv-mahsup-sonrasi-251: [kanit] fatura-1-e-kdv-mahsup-sonrasi-251: BAŞARISIZ (çıkış 1; 30 başarısız, 0 iptal) · çıkış 1 · 27/57 geçti, 30 başarısız, 0 iptal, 0 atlanan · commit f89c9a0 +5 değişmiş dosya +11 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+e-kdv-zincir-251: [kanit] fatura-1-e-kdv-zincir-251: GEÇTİ · çıkış 0 · 12/12 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 555a67d +6 değişmiş dosya +11 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+e1: [kanit] fatura-1-iptal-eski-utc: BAŞARISIZ (çıkış 1; 15 başarısız, 0 iptal) · çıkış 1 · 3/18 geçti, 15 başarısız, 0 iptal, 0 atlanan · commit f3391ed +3 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+e2: [kanit] fatura-1-eski-hepsi: BAŞARISIZ (çıkış 1; 8 başarısız, 0 iptal) · çıkış 1 · 1/9 geçti, 8 başarısız, 0 iptal, 0 atlanan · commit f3391ed +7 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+g-c7b-tur3-250: [kanit] fatura-1-g-c7b-tur3-250: GEÇTİ · çıkış 0 · 39/39 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 555a67d +6 değişmiş dosya +11 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+g-degersiz-iptal-m2t2-251: [kanit] fatura-1-g-degersiz-iptal-m2t2-251: GEÇTİ · çıkış 0 · 41/41 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 555a67d +6 değişmiş dosya +11 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+g-kdv-kayitsiz-atlama-252: [kanit] fatura-1-g-kdv-kayitsiz-atlama-252: GEÇTİ · çıkış 0 · 22/22 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 555a67d +6 değişmiş dosya +11 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+g-kdv-mahsup-sonrasi-251: [kanit] fatura-1-g-kdv-mahsup-sonrasi-251: GEÇTİ · çıkış 0 · 57/57 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 555a67d +6 değişmiş dosya +11 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+h25: [kanit] fatura-1-h25: GEÇTİ · çıkış 0 · 2/2 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit c905ec6 +10 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+i1: [kanit] fatura-1-iptal-yeni-ist: GEÇTİ · çıkış 0 · 57/57 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 78640f4 · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+k0: [kanit] fatura-1-komsu-a0: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 196/197 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit f3391ed +5 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+k1: [kanit] fatura-1-komsu-a1: BAŞARISIZ (çıkış 1; 60 başarısız, 26 iptal) · çıkış 1 · 212/298 geçti, 60 başarısız, 26 iptal, 0 atlanan · commit c905ec6 +9 değişmiş dosya +2 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+k2: [kanit] fatura-1-k2: GEÇTİ · çıkış 0 · 117/117 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 34a37ff +12 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+k3: [kanit] fatura-1-k3: GEÇTİ · çıkış 0 · 12/12 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 34a37ff +16 değişmiş dosya +1 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+komsu-00: [kanit] fatura-1-komsu-00: GEÇTİ · çıkış 0 · 517/517 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 8a44395 +2 değişmiş dosya · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+komsu-01: [kanit] fatura-1-komsu-01: BAŞARISIZ (çıkış 1; 25 başarısız, 0 iptal) · çıkış 1 · 408/433 geçti, 25 başarısız, 0 iptal, 0 atlanan · commit f89c9a0 +11 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+komsu-02: [kanit] fatura-1-komsu-02: GEÇTİ · çıkış 0 · 602/602 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit f89c9a0 +11 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+komsu-03: [kanit] fatura-1-komsu-03: BAŞARISIZ (çıkış 1; 4 başarısız, 0 iptal) · çıkış 1 · 482/486 geçti, 4 başarısız, 0 iptal, 0 atlanan · commit f89c9a0 +5 değişmiş dosya +11 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+mt: [kanit] fatura-1-mutabakat: BAŞARISIZ (çıkış 1; 1 başarısız, 0 iptal) · çıkış 1 · 1/2 geçti, 1 başarısız, 0 iptal, 0 atlanan · commit f89c9a0 +11 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+son-ist: [kanit] fatura-1-son-ist: GEÇTİ · çıkış 0 · 121/121 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit b27e9ef +11 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+son-utc: [kanit] fatura-1-son-utc: GEÇTİ · çıkış 0 · 160/160 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit b27e9ef +11 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+x1: [kanit] fatura-1-ekran-iptal: GEÇTİ · çıkış 0 · 22/22 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit c3efc95 · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+x2: [kanit] fatura-1-ekran-iptal-son: GEÇTİ · çıkış 0 · 22/22 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit b27e9ef +11 izlenmeyen · linux 6.18.44-fc-v5705 x64 · Node v22.23.5
+komsu-04: [kanit] fatura-1-komsu-04: GEÇTİ · çıkış 0 · 227/227 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 8bebdd1 · linux 6.18.44-fc-v5705 x64 · Node v22.23.5

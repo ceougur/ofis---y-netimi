@@ -18,6 +18,7 @@
 //       Geri Al'dan sonraki 'Önceki Dönem İndirilecek KDV Azalışı (Aralık 2026)' 50,00 (Ödenecek yine 100 — sayı fişten / ön izlemeden) → kırmızı; yalnız ön izlemede: İ −50 / 90 → kırmızı.
 //   (e) artığı hiç saymayan (P2 tabanı): V0 Ocak değişti / 40 → kırmızı.
 //   AYIRT EDİLEMEYEN: mizan 360 bütün kiplerde aynı yanlış yolu söylemez (yalnız yeniden mahsuptan sonra ayrışır — ayrıca okunur).
+import { kdvKaldir } from "./fixtures/kdv-azalt-255.mjs";
 import "./fixtures/surec-saati-sabah.mjs";
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
@@ -131,7 +132,7 @@ describe("P2c — 2.5.2 ile devredilmiş dosya: açılış artığı yalnız 2.5
     assert.deepEqual(facts.mahsuplar, [["2027-01", 4000, -4000, 8000, "active"]], "ön koşul: 2.5.2 Ocak fişi İ −40 (20 − 60), ödenecek 80");
     const alis = store.get("SELECT id FROM invoices WHERE kind = 'purchase' AND issue_date = '2027-01-04' AND status = 'issued'");
     assert.ok(alis, "Ocak alışı bulunamadı");
-    await must("Ocak alışı iptal", api.del(`/api/workspace/invoices/${alis.id}?reason=hata&force=1&cashForce=1`));
+    await must("Ocak alışı Düzenle (KDV'siz; S-255-3 = A)", kdvKaldir(api, alis.id));
     const ocak = (await activeOffsets(api)).find(row => row.month === "2027-01");
     assert.deepEqual([ocak.inMinor, ocak.payableMinor, ocak.stale], [-4000, 8000, false], "Ocak: azalış uyarı değil");
     const subat = await previewOf(api, "2027-02");
@@ -190,7 +191,7 @@ describe("P2c — madde 2: İndirilecek KDV bu aya kayıt girilmeden arttığın
     at("2026-11-01");
     assert.equal((await offset(api, "2026-10")).payableMinor, 6000);
     at("2026-11-02");
-    await must("Ekim alışı iptal", api.del(`/api/workspace/invoices/${alis}?reason=hata&force=1&cashForce=1`));
+    await must("Ekim alışı Düzenle (KDV'siz; S-255-3 = A)", kdvKaldir(api, alis));
     at("2026-11-10");
     await inv("sale", M, "2026-11-10", 1000, "Kasım satış");
     at("2026-12-01");

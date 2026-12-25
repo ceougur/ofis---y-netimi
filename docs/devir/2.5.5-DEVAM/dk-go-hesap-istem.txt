@@ -1,0 +1,59 @@
+Sen DestekOfis 2.5.5'te bağımsız DAR KONTROL incelemecisisin. Gider Ödemesi paketinin HESAP yarısını incelersin: ödemenin borca ve gidere bölünmesi, düzeltme, silme, geri yükleme, sonradan karşılık yazma, defter, raporlar, hatırlatma ve Alacak Yaz'ın nedeni. Yalnız HATA ararsın; iddiaları GERÇEK programda çürütmeye çalışırsın.
+
+## Kapsam (yalnız bu fark)
+Depo /home/user/ofis---y-netimi; kendi ağacın: `git reset --hard 3b2a12b9a`, `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s /home/user/ofis---y-netimi/node_modules node_modules` (`npm ci` YOK).
+FARK: `git diff t255-zemin..3b2a12b9a -- client server test`. Sunucu ve ekran iki ajan tarafından ayrı yazıldı, burada birleşti. Ekran ve telefon başka incelemecinindir; sen sayılara, deftere, yetkiye ve isteklere bakarsın.
+ÖNCEKİ KOD: `git worktree add --no-checkout --detach /root/destek-ortam/dk-go-hesap/eski t255-zemin`, o klasörde aynı sparse ayarı, `git checkout`, aynı node_modules bağı. Yayındaki sürüm (2.5.4) `v2.5.4` etiketidir: '2.5.4 ile devredilmiş dosya' onun GERÇEK koduyla kurulur (`test/guvenilirlik/surumler.mjs` `bootVersion`; ana şirkette devirden sonra 2.5.4 bir kez yeniden açılır, devir orada yerleşir). Kendi klasörün `/root/destek-ortam/dk-go-hesap`. Bu görev metni kendi ağacında yok; ana depodan okunur.
+
+## Kararlar (AYNEN / baş mimar)
+Kullanıcı (02.12.2026 "önerilerini uygula"; 03.12.2026 "ÖNERİLERİNİ UYGULA"; 04.12.2026 "ÖNERİNİ UYGULA BEKLEYEN SORUN İÇİN"; 23.12.2026 "Hepsinde öneri"):
+- S-PG-1 Gider türü listesi = faturadaki liste + Maaş ve Personel; Demirbaş, Banka Masrafları, POS Komisyonları yok; karşılık türün hesabına (Kira 770, Reklam 760), Diğer Giderler 770.90. S-PG-2 Gider Raporu bu karşılıkları türüyle gösterir; belge sayısı ayrı, KDV 0.
+- S-PG-3 Açık borç varken otomatik bölme: önce açık borç kapanır, kalanı gider karşılığı olur (örnek: 3.000 açık borç, 12.000 ödeme → 3.000 borca, 9.000 Kira; bakiye 0). S-PG-8 Düzeltmede bölünme korunur: açık borca giden kısım SABİT, karşılık = yeni tutar − o kısım (en az 0).
+- S-PG-4 Çek / Senet formunda kutu YOK; yerine cümle. S-PG-5 Toplu yazma ÖDEMENİN tarihiyle; kilitli dönemdeki kalem yazılamayanlarda kalır. S-PG-6 Sonradan yazım kalemin KALANI kadar; etiket "Verilen Avans (Karşılığı Girilmedi)"; pencere açılıp sorulmaz, bilgi satırı vardır. S-PG-7 Mobil Ödeme formunda da var.
+- S-KS35-3 Müşteri carisinde yazılamaz. S-KS35-4 Ödemenin carisi değişince açık borca giden kısım YENİ caride yeniden ölçülür. S-KS35-5 = B Şüpheli pay "ödenecek" tarafına girmez. S-DKKCSE-1 Çek / senetle (ciro dahil) yapılan ödemenin karşılığı buradan yazılmaz.
+- S-255-6 Karşılığı girilmemiş ödeme Ödeme Hatırlatma'ya ve toplu gecikmiş borç iletisine sayılmaz; cari kartındaki Gecikmiş Borç DEĞİŞMEZ. S-255-14 WhatsApp ekstre iletisinin "Vadesi geçen" satırına da sayılmaz.
+- S-MMI-2 Müşterideki Alacak Yaz'a Neden: İndirim / İskonto → 611; Diğer (varsayılan) → 770.90; KDV satırı yok; eski kayıt değişmez. S-MMI-7 Değersiz Alacak'lı cariyi alacaklı yapan yeni Alacak Yaz onayla kaydedilir, defteri aynıdır.
+- DOKUNMADAN KAYDET (23.12.2026): düzenleme penceresi açılıp değişiklik yapılmadan kaydedilince veri tabanında hiçbir bilgi değişmez.
+- BAŞ MİMAR KARARLARI (değerlendir): karşılık yalnız KENDİ ödemesini kapatır, ikisi borç sırasından birlikte çıkar · işaretsiz ödemede kutuyu sonradan işaretlemek tek kalemlik Karşılığını Yaz'dır · işaretli ödemede yeniden avans doğarsa kullanıcı Karşılığını Yaz derse var olan karşılık BÜYÜR · faturaya bağlı ödemenin fazlası yazılmaz · çekle verilen avans da aynı etiketi taşır · tür sonradan Müşteri olursa çift durur · Düzelt'te kutunun değeri KAYDIN kendisinden gelir, carinin varsayılanı yalnız kullanıcı kutusuna dokunursa gönderilir · toplu pencerede kutular işaretsiz gelir · cümlelerdeki tutar "3.000,00 TL", listelerdeki ₺ biçimindedir.
+
+## İddialar (her birine hüküm ver)
+(G1) Kaydet: bölünme S-PG-3'e uyar (açık borç yok, kısmî, ödemeden büyük; vadesi gelmemiş, taksitli alış, çek verilmiş, avanslı, şüpheli kaydı olan, 'Diğer' tipi cari; aynı gün birden çok kayıt; geriye ve ileriye tarih). Bakiye, Gecikmiş ve ödenecekler doğrudur.
+(G2) Düzelt: S-PG-8 ve S-KS35-4 her birleşimde (tutar küçülür / büyür, tarih, tür, cari, yöntem, kutu kalkar / konur) doğrudur; dokunmadan kaydetmek HİÇBİR şeyi değiştirmez; kilitli dönem, eksi kasa, benzer işlem ve çakışan sürüm reddi hem ödemeyi hem karşılığını birlikte geri alır.
+(G3) Sil ve geri yükle: Silinenler'de tek öğe; dönen çift silinmeden önceki hâliyle birebir aynıdır (kimlik, sıra, tutar, tür, defter); karşılık tek başına düzeltilemez / silinemez ve kullanıcıya nedeni söylenir. Eski sürümün silinmiş kaydı da döner.
+(G4) Karşılığını Yaz (tek ve toplu): aday listesi eksiksiz ve doğru; yazılamayanın nedeni doğru; toplu yazım ya hepsini yazar ya hiçbirini; aynı istek iki kez gelince iki kez yazılmaz; iki kullanıcı aynı anda; 500 kalem.
+(G5) Defter: karşılık B gider / A cari hesabı; Alacak Yaz 'İndirim' B 611 / A 120, 'Diğer' ve eski kayıt önceki gibi; Mutabakat Testi her yoldan sonra yeşil; Mizan, Gelir Tablosu, Bilanço, KDV Özeti ve Kasa / Banka tutarlı; Dönem Kilidi altında geçmiş ay değişmez, yanlış 'Kural Değişikliği Farkı' çıkmaz (eski dosyalarda da: v2.5.4 verisini yeni kodla aç).
+(G6) Gider Raporu, Cari Ekstre (ekran, PDF, Excel), Tüm Cari Hareketleri, Vade Takip, Nakit Akışı, takvim, zil, Alacak Yaşlandırma ve Cari Listesi aynı hikâyeyi anlatır: satır toplamı = TOPLAM; karşılık iki kez sayılmaz, ödeme kaybolmaz.
+(G7) Ödeme Hatırlatma, toplu gecikmiş borç iletisi ve ekstre iletisi S-255-6 / S-255-14'e uyar; cari kartının Gecikmiş Borç'u ve kimin listeye girdiği başka hiçbir caride değişmez.
+(G8) Değersiz Alacak'lı cari (S-MMI-7): yalnız alacaklı yapan yeni Alacak Yaz sorar; onaylanınca defter doğru; düzeltme / silmedeki eski red aynen; şüpheli kaydı olan caride 120 / 128 doğru.
+(G9) Yetki: cari görme / tahsilat / kasa / banka yetkileri birbirinden farklı kullanıcılar yeni isteklerle göremeyeceğini göremez, yazamayacağını yazamaz; telefon uygulamasının isteği de; şirketler arası sızma yok.
+(G10) Paketin dokunmadığı her şey aynıdır: işaretsiz ödeme, tahsilat, fatura ödemesi, çek, POS, eski verinin bütün raporları önceki kodla bayt bayt.
+(G11) Testlerin dişi; beklentisi değişen `supheli-degersiz-m2t5-251` ve `odeme-hatirlatma-254` karara uygun mu, gerçek bir farkı gizliyor mu?
+
+## Bilinenler (bulgu sayma)
+- Aynı gün içinde sıra: açık borç ödeme gününün SONUNDAKİ görüntüyle ölçülür. Geriye tarihli Gider Ödemesi eski borcu kapatır, sonraki işaretsiz ödeme avansa döner. Hatırlatma ve ekstre iletisindeki genel bakiye değişmez. Silinenler'den dönen Alacak Yaz'da Değersiz sorusu yoktur. Stopaj, bordro ve KDV hesaplanmaz.
+- Bilgi satırındaki açık borç form açılınca ve tarih değişince okunur; yazılan sayı sunucununkidir. Mobilde varsayılan değiştirilemez, toplu yazma yoktur. 390 pikselde Karşılığını Yaz tablosu yana kayar.
+- Devir ön denetimindeki 'Karşılığı Girilmemiş Ödeme' bilgi satırı henüz YAZILMADI (sonraki adım). Devredilmiş dosyada devrin ödeme olarak taşıdığı satır etiketi ve hatırlatma istisnasını alır.
+- Gider Raporu'nda 'Diğer Giderler' satırının hesabı faturadaki gibi 770 görünür; defterde bu karşılık 770.90'dadır.
+- 2.5.3 ve öncesiyle devredilmiş gerçek dosya YOKTUR; yalnız öyle dosyada çıkan fark bulgu değildir. '2.5.4 ile devredilmiş dosya' GERÇEK sınıftır.
+- Milisaniye farkı bulgu değildir; en az 1 saniye VE en az %20 yavaşlama bulgudur (hız ana oturumda ölçülüyor).
+
+## Ne ara
+(a) KENDİ rastgele üretecin (tohumlu): ödeme, Gider Ödemesi, düzelt, sil, geri yükle, Alacak / Borç Yaz, alış faturası, iade, Mahsup Et, kilit; her adımdan sonra kararlardan elle türettiğin değişmezler (borca giden + karşılık = ödeme; cari bakiyesi = defter; gider toplamı) ve Mutabakat Testi.
+(b) Devirle birlikte: Gider Ödemesi olan dosya bu kodla devredilsin; 2.5.4 ile devredilmiş dosyada yeni kayıt girilsin; Devri Yenile.
+(c) Sınır tutarlar: 0,01; çok büyük; karşılığı 0 kalan ödeme.
+(d) Hangi yanlış kod paketin testlerini geçerdi?
+ANA OTURUM KOŞTU ya da KOŞACAK (yeniden koşma): paketin kendi testleri iki saat diliminde ve eski kodda, komşu testler, kâhinler, gizli kabul hücreleri, hız.
+
+## Kurallar
+- CLAUDE.md bağlamında yüklü; yeniden okuma. `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` §3 senin kuralların: oku.
+- YALNIZ HATA ARARSIN: düzeltme yok, programın / testlerin dosyasına commit yok. Fark öncesinde de aynen var olan davranış bulgu değildir ('SONRAKİ SÜRÜME').
+- Bulgu ancak GERÇEK programda betikle üretilip sayıyla / metinle gösterilirse bulgudur; üretilemeyen 'DOĞRULANMADI'. Eski kod AYRI kopyada yan yana koşulur (ders 23).
+- BAĞIMSIZLIK: `docs/devir/2.5.5-DEVAM/` altında bu metin DIŞINDAKİLER, `docs/devir/2.5.5-*.md`, `docs/devir/2.5.4-*`, commit iletilerinin gövdesi, `/root/destek-ortam/255-*/`, `/root/destek-ortam/254-hazirlik/`, `/root/destek-ortam/ana-yedek/`, `/root/destek-ortam/guvenlik/`, `/root/destek-ortam/go-sunucu`, `/root/destek-ortam/go-ekran`, `/root/destek-ortam/ana-yk/ek-tmp/`, öbür ajanların ağaçları ve yedek dalları AÇILMAZ. Farktaki testleri ve `test/fixtures/` yardımcılarını kullanabilirsin ama kanıt sayma: kendi betiğini yaz.
+- Koşular `HUKUK_LICENSE_URL=http://127.0.0.1:9 PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194 TMPDIR=<kendi klasörün>/tmp ONCELIK=4 YER_BEKLE=7000 bash /root/destek-ortam/yuk-yer.sh timeout -k 5 <sn> <komut>`, arka planda (makine ortak ve dolu: aynı anda en çok 2 koşun; yer yoksa kendisi bekler; çıkış 75 = koşu YAPILMADI → yeniden başlat). Tek koşu en çok 5 dakika. Birkaç hücreyi TEK betikte topla. pkill / joker silme yok; tam `npm test` yok. Dosya `mv … /dev/null` ile ATILMAZ (aygıtın yerine geçer): kendi dosyanı tam yoluyla `rm` ile sil.
+- Her bölüm biter bitmez rapor taslağını commit et ve YALNIZ kendi yedek dalına gönder: `git push origin HEAD:refs/heads/claude/ajan-255-dk-go-hesap` (ağ hatasında 2 / 4 / 8 / 16 sn; zorlama yok). `git add <tam yol>`; `-A` / `-u` yok. Commit sonundaki iki satır CLAUDE.md 'Güvenlik ve süreç'teki gibi; model adı hiçbir yere yazılmaz.
+- Kendi arka plan işin sürerken rapor vermeden bitirme. ANA YANIT en geç 60 dakikada; YÜKSEK / ORTA bulduğun an taslağa yazıp gönder.
+- SONRAKİ SÜRÜME BIRAK (kullanıcı, AYNEN: "yapılan işlerde döngüye girmeyelim detaylara boğulup, programı yada kullanıcıyı etkileyemem hususları 2.5.1 sürümüne bırakalım").
+- KARAR ÇELİŞKİSİ (kullanıcı 23.12.2026, AYNEN: "eskiden verdiğimiz doğru kararlarla yeni kararların çelişmemesine de dikkat edelim."): iddiaların her biri için eski kararları ara (`docs/GECMIS-KARARLAR.md`, `docs/2.*-IS-LISTESI.md` C / D, `docs/BANKA-MODULU-PLAN.md`, `docs/erp/C7B-FATURA-TASARIM.md`, koddaki karar numaraları); aykırı olan varsa kararın metnini AYNEN yaz.
+
+## Rapor (`docs/devir/2.5.5-DEVAM/dk-go-hesap-rapor.md`; son iletin özeti, ≤ 35 satır)
+İLK SATIR hüküm: 'YÜKSEK / ORTA bulgu VAR ya da YOK'. Her bulgu: önem (YÜKSEK = para, veri, yetki, güvenlik · ORTA = kullanıcının gördüğü yanlış sayı / cümle / açılmayan ekran · DÜŞÜK), hangi iddiaya aykırı, en küçük örnek adım adım, eski ↔ yeni çıktı, dosya:satır, en küçük düzeltme önerisi. Sonra her iddia için tek satır hüküm; karar çelişkisi sonucu; KULLANICIYA SORULMALI (günlük işten örnek + A / B + önerin); SONRAKİ SÜRÜME; DOĞRULANMADI; DENENMEYEN; yedek dalının ucu.

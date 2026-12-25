@@ -1,0 +1,179 @@
+// 2.5.5 — mutabakat motorunun iki model kuralı, programın gerçek yanıtına karşı (Uzun Doğrulama #7650 tohum 4 işlem 2304, tohum 5 işlem 4142: program karara uyuyordu, model eksikti / yanlıştı).
+// 1) K6 EKİ (docs/2.3.0-SUPHELI-KABUL.md §1; plan §3.11b/3 — ürün sahibi 15.10.2026: "karşılık ≤ kalan; ayrılırken de, sonradan da"). Kayıt silinince tahsilatı öbür kayda kayar.
+//    Elle: A 1.000 + B 2.000 (01.03), tahsilat 800 (05.03, A'dan), B'ye karşılık 1.900 (10.03); A silinir → 800 B'den düşer, kalan 1.200; karşılık 1.900'ün 700'ü 644'e, 129 = 1.200.
+//    Tahsilatla kapanmış kayıt: tahsilat 2.000 olsa B kapanır (kalan 0), sonraki tarihli karşılık 1.900 aynı gün 644'e → 129 = 0, 654 = 644 = 1.900.
+// 2) S-C5C-4 = A (KULLANICI 27.11.2026): birden çok Mevcut Borç kartında kartın ölçüsü tahsil edilmemiş kısmıdır; iade fazlayı EN YENİ karttan düşer.
+//    Elle: satış 640 (kartsız), kart 1.360 (2 taksit), kart 240 (4 taksit, ilki daha erken vadeli), kart seçmeden tahsilat 911,70 → 640 kapanır, 60 yeni kartın ilk taksitine, 211,70 eski karta. İade 400 → bakiye 928,30. Kartların tahsil edilmemişi 1.328,30; fazla 400:
+//    yeni kart 240 − 60 (tahsil edilmiş) = 180 kesilir → 60; eski kart 220 kesilir → 1.140.
+// DERS 59 — hangi yanlış kod bu testi geçerdi? K6 ekini bilmeyen model 129 = 1.900 der (kırmızı) ve rastgele dizilerde ayrışır (20.000 dizide 79). Ölçüyü iadeden SONRA okuyan model kartları
+// 928,30 / 0 bulur (kırmızı: 2. hücre programın sayısını sabitler). Kart kendi kalanıyla ölçülseydi (2.5.4) 1.328,30 yerine 1.600 → fazla 671,70 → 928,30 / 0 (aynı kırmızı).
+import "./fixtures/surec-saati-sabah.mjs";
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { allocateDoubtful } from "../server/lib/doubtful-gl.mjs";
+import { loginAdmin, startTestServer } from "./helpers.mjs";
+import { addDays, coverCuts, coverSettled, doubtfulModelOf, motorNow, rng } from "./mutabakat/motor.mjs";
+
+process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+const P = [{ id: "p" }];
+const olay = (kind, date, cents, ek = {}) => ({ kind, party: "p", date, cents, ...ek });
+const sirali = events => events.map((e, i) => ({ ...e, seq: i + 1 }));
+// Aynı olay listesi programın ayırıcısına (server/lib/doubtful-gl.mjs) kendi girdi biçimiyle.
+function program(events) {
+  const cikis = id => events.find(e => e.kind === "release" && e.recordId === id);
+  const { state } = allocateDoubtful({
+    records: events.filter(e => e.kind === "take").map(e => ({ id: e.id, party: e.party, date: e.date, amountMinor: e.cents, seq: e.seq, status: cikis(e.id) ? "released" : "open", closedDate: cikis(e.id)?.date || "" })),
+    provisions: events.filter(e => e.kind === "provision").map(e => ({ id: String(e.seq).padStart(5, "0"), recordId: e.recordId, date: e.date, amountMinor: e.cents })),
+    credits: events.filter(e => e.kind === "credit").map(e => ({ key: `k${String(e.seq).padStart(5, "0")}`, party: e.party, date: e.date, minor: e.cents, target: e.target || "", at: "", seq: e.seq })),
+  });
+  const topla = alan => [...state.values()].reduce((sum, s) => sum + s[alan], 0);
+  return { 128: topla("remaining"), 129: topla("provision"), 644: topla("provisionReleased"), 654: topla("provisionAdded") };
+}
+const model = events => {
+  const m = doubtfulModelOf(events, P);
+  return { 128: m.open, 129: m.provision, 644: m.groundless, 654: m.expense };
+};
+
+describe("2.5.5 mutabakat modeli — karşılık ≤ kalan (K6 eki)", () => {
+  const kur = tahsilat => sirali([olay("take", "2026-03-01", 100000, { id: "A" }), olay("take", "2026-03-01", 200000, { id: "B" }), olay("credit", "2026-03-05", tahsilat), olay("provision", "2026-03-10", 190000, { recordId: "B" })]);
+  it("elle: kayıt silinince tahsilatı kayan kayıtta aşan karşılık 644'e (model = program = elle)", () => {
+    const once = { 128: 220000, 129: 190000, 644: 0, 654: 190000 };
+    assert.deepEqual(model(kur(80000)), once);
+    assert.deepEqual(program(kur(80000)), once);
+    const sonra = { 128: 120000, 129: 120000, 644: 70000, 654: 190000 };
+    assert.deepEqual(model(kur(80000).filter(e => e.id !== "A")), sonra);
+    assert.deepEqual(program(kur(80000).filter(e => e.id !== "A")), sonra);
+  });
+  it("elle: kayan tahsilat kaydı kapatırsa sonraki tarihli karşılığın tamamı aynı gün 644'e", () => {
+    const sonra = { 128: 0, 129: 0, 644: 190000, 654: 190000 };
+    assert.deepEqual(model(kur(200000).filter(e => e.id !== "A")), sonra);
+    assert.deepEqual(program(kur(200000).filter(e => e.id !== "A")), sonra);
+  });
+  it("20.000 rastgele dizi (al, karşılık, tahsilat, değersiz, çıkar, kaydı sil): model = program, her adımda", () => {
+    const R = rng(255);
+    let olculen = 0, silinen = 0, asan = 0;
+    for (let t = 0; t < 20000; t++) {
+      let events = [], seq = 0, day = 0;
+      const gun = () => addDays("2026-01-01", day);
+      for (let i = 0, adim = R.int(4, 16); i < adim; i++) {
+        if (R.chance(0.5)) day += R.int(0, 2);
+        const durum = doubtfulModelOf(events, P).records;
+        const kayitlar = events.filter(e => e.kind === "take");
+        const acik = kayitlar.filter(e => !durum.get(e.id).closed);
+        const z = R.int(1, 100);
+        if (z <= 30) events.push(olay("take", gun(), R.int(100, 9000), { id: `r${++seq}`, seq }));
+        else if (z <= 50 && acik.length) {
+          const r = R.pick(acik), oda = durum.get(r.id).remaining - durum.get(r.id).provision;
+          if (oda > 0) events.push(olay("provision", gun(), R.int(1, oda), { recordId: r.id, seq: ++seq }));
+        } else if (z <= 78) events.push(olay("credit", gun(), R.int(1, 5000), { seq: ++seq }));
+        else if (z <= 84 && acik.length) {
+          const r = R.pick(acik);
+          events.push(olay("credit", gun(), R.int(1, durum.get(r.id).remaining), { target: r.id, seq: ++seq }));
+        } else if (z <= 90 && acik.length) events.push(olay("release", gun(), 0, { recordId: R.pick(acik).id, seq: ++seq }));
+        else {
+          // Sil: değersiz satırı olan kayıt silinmez; silme sonrası bir değersiz satırı kalana sığmazsa program reddeder (doubtful-delete-conflict).
+          const aday = kayitlar.filter(r => !events.some(e => e.target === r.id));
+          if (!aday.length) continue;
+          const r = R.pick(aday), kalan = events.filter(e => e.id !== r.id && e.recordId !== r.id);
+          if (doubtfulModelOf(kalan, P).writeOffOverflow > 0) continue;
+          events = kalan;
+          silinen++;
+          if (events.some(e => e.kind === "provision") && doubtfulModelOf(events, P).groundless > 0) asan++;
+        }
+        assert.deepEqual(model(events), program(events), `dizi ${t}: ${JSON.stringify(events)}`);
+        olculen++;
+      }
+    }
+    // Ön koşul gerçekten oluştu (ders 20): silmeler ve 644'e çözülen karşılıklar var.
+    assert.ok(olculen > 100000 && silinen > 3000 && asan > 300, `ölçülen ${olculen}, silinen ${silinen}, aşan ${asan}`);
+  });
+});
+
+describe("2.5.5 mutabakat modeli — birden çok Mevcut Borç kartında iade (S-C5C-4 = A)", () => {
+  const TL = n => Math.round(Number(n) * 100);
+  it("iade 400: kartlar 1.140 ve 60 (model = program = elle); ölçü iadeden sonra okunursa model fazla keser", async t => {
+    const server = await startTestServer({ bankPickLegacy: true, now: motorNow() });
+    t.after(() => server.close());
+    const api = await loginAdmin(server);
+    const ok = async (ad, istek) => {
+      const r = await istek;
+      assert.equal(r.status, 200, `${ad}: ${JSON.stringify(r.data).slice(0, 300)}`);
+      return r.data.data ?? r.data;
+    };
+    const gun = k => addDays(new Date(motorNow()).toISOString().slice(0, 10), -k);
+    const item = (await ok("ürün", api.post("/api/workspace/stock", { name: "Ürün", unit: "Adet", salePrice: "10", code: "U1" }))).id;
+    await ok("stok", api.post(`/api/workspace/stock/${item}/moves`, { kind: "in", qty: "1000", unitPrice: "1", pay: "none", date: gun(90) }));
+    const C = (await ok("cari", api.post("/api/workspace/accounts", { name: "Çok Kartlı Müşteri", type: "customer", registeredOn: gun(90) }))).id;
+    const kartlar = async () => (await ok("cari kartı", api.get(`/api/workspace/accounts/${C}`)));
+    const satis = (qty, k, taksit = null) => ok(`satış ${qty * 10}`, api.post(`/api/workspace/stock/${item}/moves`, { kind: "out", qty: String(qty), unitPrice: "10", pay: "account", accountId: C, date: gun(k), force: true, ...(taksit ? { installments: taksit } : {}) }));
+    const sira = [];
+    const yeniKart = async () => sira.push((await kartlar()).plans.find(p => !sira.includes(p.id)).id);
+    await satis(64, 80);
+    await satis(136, 78, { count: 2, firstDue: gun(60) });
+    await yeniKart();
+    await satis(24, 73, { count: 4, firstDue: gun(68) });
+    await yeniKart();
+    await ok("tahsilat", api.post(`/api/workspace/accounts/${C}/entries`, { kind: "in", amount: "911.70", method: "cash", date: gun(65) }));
+    const oku = async () => {
+      const d = await kartlar();
+      return { bakiye: TL(d.totals.balance), kart: sira.map(id => d.plans.find(p => p.id === id)).map(p => ({ toplam: TL(p.totals.total), tahsil: TL(p.totals.paid) })) };
+    };
+    const once = await oku();
+    assert.deepEqual(once, { bakiye: 132830, kart: [{ toplam: 136000, tahsil: 21170 }, { toplam: 24000, tahsil: 6000 }] });
+    await ok("iade", api.post(`/api/workspace/stock/${item}/moves`, { kind: "in", reason: "return", qty: "40", unitPrice: "10", pay: "account", accountId: C, date: gun(61) }));
+    const sonra = await oku();
+    assert.equal(sonra.bakiye, 92830);
+    assert.deepEqual(sonra.kart.map(k => k.toplam), [114000, 6000]);
+    const kesim = kaynak => {
+      const cards = sira.map((id, i) => [id, { total: once.kart[i].toplam, paid: 0, order: i }]);
+      const cuts = coverCuts(cards, new Map(sira.map((id, i) => [id, kaynak.kart[i].tahsil])), sonra.bakiye);
+      return cards.map(([, p]) => p.total - (cuts.get(p) || 0));
+    };
+    assert.deepEqual(kesim(once), [114000, 6000]);
+    // Tohum 4'ün yanlışı: küçülmeden sonra okunan ölçü.
+    assert.deepEqual(kesim(sonra), [92830, 0]);
+  });
+  it("coverCuts: tek kartta kartın kendi kalanı (gösterilen Tahsil Edilen'e bakılmaz); fazla yoksa kesmez; kendi tahsilatından aşağı inmez", () => {
+    const k = (total, paid, order) => ({ total, paid, order });
+    const [a, b] = [k(100000, 0, 1), k(100000, 30000, 1)];
+    assert.deepEqual([...coverCuts([["a", a]], new Map([["a", 40000]]), 70000).values()], [30000]);
+    assert.deepEqual([...coverCuts([["b", b]], null, 0).values()], [70000]);
+    assert.equal(coverCuts([["a", a]], null, 100000).size, 0);
+  });
+  it("coverSettled (iptal, birden çok kart): karardan çıkan şartların hepsini sağlayan sonuç benimsenir; carinin parası yoksa tek sonuç vardır", () => {
+    // Satış 1.000 (A kartı), satış 500 (B kartı, yeni), fatura 1.000, Alacak Yaz 400, tahsilat 300; fatura iptal → borç 800. Elle: tahsilatın 100'ü A'da, 200'ü B'de sayılır → A 900, B 200.
+    const kart = (a, b) => [{ order: 1, paid: 0, was: 100000, now: a }, { order: 2, paid: 0, was: 50000, now: b }];
+    assert.equal(coverSettled(kart(90000, 20000), 80000, 30000), true);
+    assert.equal(coverSettled(kart(100000, 50000), 80000, 30000), false); // hiç kesmedi
+    assert.equal(coverSettled(kart(100000, 20000), 80000, 30000), false); // eksik kesti: kartlar borçtan 400 fazla, para 300
+    assert.equal(coverSettled(kart(79999, 0), 80000, 30000), false); // borcun altına indi
+    assert.equal(coverSettled(kart(60000, 50000), 80000, 30000), false); // yeni kart dururken eskisini kesti
+    assert.equal(coverSettled(kart(100001, 9999), 80000, 30000), false); // kart büyüdü
+    // Fazla kesen program: kartlar borca iner, oysa kartlarda hâlâ 200 tahsil edilmiş görünür.
+    const gosterilen = (a, b, x, y) => kart(a, b).map((row, i) => ({ ...row, shown: [x, y][i] }));
+    assert.equal(coverSettled(gosterilen(80000, 0, 20000, 0), 80000, 30000), false);
+    assert.equal(coverSettled(gosterilen(90000, 20000, 10000, 10000), 80000, 30000), true);
+    // Uzun Doğrulama 2.5.5, tohum 3 işlem 2908: carinin borcu yok (11.753,65 alacaklı); iptalden sonra, küçülmeden önce kartlarda 5.897,89 ve 8.852,95 tahsil edilmiş (kapanan 307,20'lik fatura
+    // ikisini de 307,20 artırdı). Küçülmeden sonra gösterilen 5.757,78 / 5.737,40: para 3.255,66 kaydı, kesilen ise 3.115,55 — "en çok kesilen kadar kayar" varsayımı yanlıştı.
+    const t3 = (a, b) => [{ order: 1, paid: 0, was: 824551, now: a, shown: 575778 }, { order: 2, paid: 0, was: 962088, now: b, shown: 573740 }];
+    assert.equal(coverSettled(t3(589789, 885295), -1175365, 18610479), true);
+    assert.equal(coverSettled(t3(824551, 962088), -1175365, 18610479), false); // hiç kesmedi (parası çok olan caride de)
+    assert.equal(coverSettled(t3(589789, 962089), -1175365, 18610479), false); // kart büyüdü
+    // Yeni kart 0'a inip kapandı, geriye tek kart kaldı: kartın tamamı tahsil edilmiş görünüyorsa kesilmemesi doğrudur.
+    const tek = shown => [{ order: 1, paid: 0, was: 121000, now: 121000, shown }];
+    assert.equal(coverSettled(tek(121000), -132000, 203000), true);
+    assert.equal(coverSettled(tek(80000), -132000, 203000), false);
+    assert.equal(coverSettled(tek(80000), -132000, 203000, 41000), true); // kapanan kartın borcu para çekti
+    assert.equal(coverSettled(tek(80000), -132000, 203000, 40999), false);
+    // Tahsilat yoksa (borç 1.100) kuruşu kuruşuna: B 100.
+    assert.equal(coverSettled(kart(100000, 10000), 110000, 0), true);
+    for (const b of [10001, 9999, 30000, 50000]) assert.equal(coverSettled(kart(100000, b), 110000, 0), false, String(b));
+    // Kartın kendi tahsilatının altına inilmez (B'nin tahsilatı 200).
+    const kendi = b => [{ order: 1, paid: 0, was: 100000, now: 100000 }, { order: 2, paid: 20000, was: 50000, now: b }];
+    assert.equal(coverSettled(kendi(20000), 100000, 20000), true);
+    assert.equal(coverSettled(kendi(19999), 100000, 20000), false);
+    // Borç kalmadıysa kartlarda yalnız tahsilat kalır.
+    assert.equal(coverSettled(kart(67000, 0), -55000, 74000), true);
+    assert.equal(coverSettled(kart(75000, 0), -55000, 74000), false);
+  });
+});

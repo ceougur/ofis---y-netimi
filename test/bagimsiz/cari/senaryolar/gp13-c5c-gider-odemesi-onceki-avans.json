@@ -1,0 +1,52 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "gp13-c5c-gider-odemesi-onceki-avans",
+ "bugun": "2026-12-20",
+ "aciklama": "2.5.5 bakım 52 (KARARLAR §64; girdi §6 örnek 6): önceki işaretsiz ödeme 5.000 avans; Alacak Yaz 8.000'in 5.000'ini kapatır; işaretli 10.000 kalan 3.000'i kapatır (A 3.000), gider 7.000, bakiye 0. Beklenenler ELLE. Devir eşi: 31.12.2026, o2 adımından sonra. DERS 59 — hangi yanlış kod bu testi geçerdi? Önceki avansı görmeyen yol A 8.000, bakiye +5.000 verir.",
+ "dayanak": "KARARLAR §64 Y52-2; S-PG-3 = A",
+ "adimlar": [
+  {
+   "id": "c-TK",
+   "islem": "cari_ac",
+   "ad": "TK",
+   "isim": "Kb52 Tekin Avans",
+   "tarih": "2026-08-15",
+   "tur": "diger"
+  },
+  {
+   "id": "o1",
+   "islem": "odeme",
+   "cari": "TK",
+   "tutar": "5000",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "y1",
+   "islem": "alacak",
+   "cari": "TK",
+   "tutar": "8000",
+   "tarih": "2026-09-05"
+  },
+  {
+   "id": "o2",
+   "islem": "odeme",
+   "cari": "TK",
+   "tutar": "10000",
+   "tarih": "2026-09-10",
+   "gider": true,
+   "giderTuru": "Kira"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:o2:durum": "ok",
+  "k1:cari:TK:bakiye": 0,
+  "k1:cari:TK:gecikmis": 0,
+  "k1:hareket:y1:kalan": 0,
+  "k1:kasa": -1500000
+ }
+}

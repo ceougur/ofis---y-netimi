@@ -27,7 +27,9 @@
       "I.D": 20000
      },
      "aktif_toplam": 136000,
-     "bilgi": [],
+     "bilgi": [
+      "KDV_MAHSUBU_YAPILMAMIS:2026-06"
+     ],
      "bilgi_amacli": false,
      "detay": {
       "I.A": {

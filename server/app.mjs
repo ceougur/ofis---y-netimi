@@ -603,7 +603,9 @@ function buildApp(overrides, opening) {
   // 2.5.0 D2 (routes/devir.mjs): arşiv kaydı + durum, arşiv bütünlük denetimi, devir yedekleri listesi, bakım kipi durumu — ortak katmanda.
   // 2.5.2 D4b tur 2: dönüş değeri bakım kapısının iletisine "001 yeniden başlatma bekliyor" bilgisini verir.
   // 2.5.2 D4c tur 1: stagedRestore — Devri Geri Al'ın 001 hazırlığı açılışta uygulanamadıysa nedeni yarım Geri Al'ın iletisine (routes/devir.mjs açılış denetimi).
-  devirRoutes = hub ? null : registerDevirRoutes(router, { ...context, archiveView: company => archiveView(company), archiveCache: () => archiveVerifyCache, appFor: company => appFor(company), whatsapp, stagedRestore, closeRenewSession: id => closeRenewChild(id), restoreRenewLock: (company, session, args, geride) => (renewChildren.get(session.id) || (geride ? openRenewChild(company, session) : null))?.context.ledger.restoreSessionLock(args) });
+  devirRoutes = hub ? null : registerDevirRoutes(router, { ...context, archiveView: company => archiveView(company), archiveCache: () => archiveVerifyCache, appFor: company => appFor(company), whatsapp, stagedRestore, closeRenewSession: id => closeRenewChild(id), restoreRenewLock: (company, session, args, geride) => (renewChildren.get(session.id) || (geride ? openRenewChild(company, session) : null))?.context.ledger.restoreSessionLock(args),
+    // Kopya devir anındadır: iptalin yeni yılda yeterli bulduğu stok, kasa ve banka orada eksiye düşebilir. Karar yeni yılda verilmiştir, kopyada yeniden sorulmaz.
+    cancelRenewInvoices: (company, session, user, ids) => { for (const id of ids) openRenewChild(company, session).context.invoices.cancel(user, id, { reason: "Yeni yılda iptal edildi", force: { negative: true, stock: true, cash: true, copy: true }, confirmExternal: true }); } });
   // Hareket tarihi ve dönem kilidi (v2.0.13): Kasa, Cari, Stok ve Taksit aynı kuralla. v2.0.26 (A1): kayıt tahsilatı da
   // (çalışma alanı rotaları) aynı kurala bağlı; bu yüzden onlardan önce kurulur.
   context.period = createPeriod({ store, now: config.now, oturum: renewMode });
@@ -620,7 +622,7 @@ function buildApp(overrides, opening) {
   context.plans = registerPlanRoutes(router, { ...context, accounts: () => context.accounts, cheques: () => context.cheques, invoices: () => context.invoices, bankModule: () => context.bankAccounts?.module });
   context.accounts = registerAccountRoutes(router, { ...context, plans: () => context.plans, cheques: () => context.cheques, invoices: () => context.invoices, bankModule: () => context.bankAccounts?.module, doubtful: () => context.doubtful });
   // Şüpheli Ticari Alacaklar (2.3.0 İz 1; plan §3.11b): cari kartının 128/129 işlemleri; cari servisine (bakiye, Değersiz Alacak satırı) istek anında ulaşır.
-  context.doubtful = registerDoubtfulRoutes(router, { ...context, accounts: () => context.accounts, bankModule: () => context.bankAccounts?.module });
+  context.doubtful = registerDoubtfulRoutes(router, { ...context, accounts: () => context.accounts, invoices: () => context.invoices, bankModule: () => context.bankAccounts?.module });
   context.openingReview = registerOpeningReviewRoutes(router, context); // 2.5.0 Ç5-A: KG-16 "Açılış Olabilir" uçları (routes/opening-review.mjs)
   context.stock = registerStockRoutes(router, { ...context, accounts: () => context.accounts, plans: () => context.plans, bankModule: () => context.bankAccounts?.module });
   // Çek / Senet (v2.0.7): cari ve taksit defterine bağlı; Kasa tahsil/ödeme olaylarını okur.
@@ -744,9 +746,10 @@ function buildApp(overrides, opening) {
   context.reportRunner = reportRunner;
   undo.push(() => reportRunner?.close());
   // sharedStore (2.4.7, müşteri isteği 6a): kişi başına rapor tercihleri ortak katmanda (kullanıcılar orada; 002'de de aynı kişi aynı tercihi görür).
-  context.reportCenter = registerReportCenter(router, { ...context, sharedStore: hub ? hub.store : store, tax: () => context.tax, cash: () => context.cash, accounts: () => context.accounts, plans: () => context.plans, stock: () => context.stock, cheques: () => context.cheques, invoices: () => context.invoices, overview: () => context.overview, ledger: () => context.ledger, integrity: () => context.integrity, doubtful: () => context.doubtful, offload: reportRunner ? job => reportRunner.run({ ...job, dbPath: config.dbPath, fx: config.fxEnabled === true, later: config.bankLater === true }) : null });
+  context.reportCenter = registerReportCenter(router, { ...context, sharedStore: hub ? hub.store : store, tax: () => context.tax, cash: () => context.cash, accounts: () => context.accounts, plans: () => context.plans, stock: () => context.stock, cheques: () => context.cheques, invoices: () => context.invoices, overview: () => context.overview, ledger: () => context.ledger, integrity: () => context.integrity, doubtful: () => context.doubtful, financialStatements: () => context.financialStatements, offload: reportRunner ? job => reportRunner.run({ ...job, dbPath: config.dbPath, fx: config.fxEnabled === true, later: config.bankLater === true }) : null });
   // 2.5.0 Ç6-HESAP (docs/erp/C6-HESAP-TASARIM.md §8): mali tabloların hesabı (Gelir Tablosu, stok değerlemesi) — JSON okuma ucu, rapor iş parçacığında.
-  context.financialStatements = registerFinancialStatementRoutes(router, { ...context, ledger: () => context.ledger });
+  context.financialStatements = registerFinancialStatementRoutes(router, { ...context, ledger: () => context.ledger, openArchive: year => openArchive(selfCompany(), year) });
+  undo.push(() => context.financialStatements?.close());
   registerDueRoutes(router, { ...context, calendar: () => context.tableReports?.calendar });
   const documents = registerDocumentRoutes(router, context);
   undo.push(() => documents.stop());
@@ -1181,7 +1184,14 @@ function buildApp(overrides, opening) {
         send(res, 403, { ok: false, error: "Bu şirketi görme yetkiniz yok; yönetici yetki verebilir.", code: "company-forbidden" });
         return Promise.resolve();
       }
-    } else selected = companies.get(companies.selectedFor(user));
+    } else {
+      selected = companies.get(companies.selectedFor(user));
+      // 2.5.5 E12: yetkili olduğu şirket kalmamış kullanıcının isteği hiçbir şirkete (001'e de) gitmez.
+      if (user && !selected) {
+        send(res, 403, { ok: false, error: "Yetkili olduğunuz şirket yok; yöneticinize başvurun.", code: "company-none" });
+        return Promise.resolve();
+      }
+    }
     // 2.5.0 D2: ?hofArchive=<yıl> → şirketin o yılın arşivi (salt okunur örnek). Oturumsuz istek arşivi açtırmaz (göç / bütünlük denetimi kullanıcı işidir).
     let archiveYear = "";
     try {
@@ -1450,7 +1460,9 @@ function buildApp(overrides, opening) {
     "vat_openings", "archive_refs",
     // 2.5.2 D4a TUR 13 — O2 (BM-DKA611 ORTA-2; BM-D4A12-1 (3)(b)): devrin yazdığı öbür iki açılış — kayıt tahsilatının (göç 60) ve KDV Özeti detayının (göç 63) devir açılışı — yeni yılın
     // hareket kaydıdır; listede yoktu → iki kipte de sıfırlanan devirli dosyada Hesap Mizanı 336 / 519, Ocak yevmiyesi ve Ocak KDV Özeti satırı kalıyordu.
-    "payment_openings", "vat_invoice_openings"];
+    "payment_openings", "vat_invoice_openings",
+    // 2.5.5 (göç 69): devrin borç sırası geçmişi eski yılın hareketlerinden kurulur — hareketle silinir (kalırsa sıfırlanan caride eski borçlar geri gelirdi).
+    "devir_history"];
   const CARD_TABLES = ["accounts", "stock_items", "plan_groups", "dataset_rows", "dataset_imports", "records", "overrides", "deleted_records", "notes", "phones", "liens", "tasks", "case_notes", "case_documents", "source_snapshots", "free_cells", "free_rows", "free_history", "free_sheets", "messages",
     "bank_accounts", "pos_terminals", "pos_rates",
     // 2.4.4 Personel Özlük: çalışan kartları kart verisidir — "Tümünü Sıfırla" siler, "Tüm Hareketleri Sil" dokunmaz.
@@ -1692,6 +1704,8 @@ function buildApp(overrides, opening) {
       }
       await analysisRunner.close();
       await reportRunner?.close({ reason });
+      // 2.5.5: mali tabloların iş parçacıkları da (veri tabanı kapanmadan ÖNCE; dosya tutamağı bırakılır).
+      await context.financialStatements?.close({ reason });
       // 2.5.0 Ç3: süren dondurma işi durur, iş parçacığı sonlanır (dosya tutamağı bırakılır; Windows'ta geri yükleme / silme dosya takası).
       await context.ledger?.snapshots?.close?.();
       for (const child of children.values()) await child.close();

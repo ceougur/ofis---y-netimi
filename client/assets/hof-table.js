@@ -289,7 +289,8 @@
   async function deleteRow(row) {
     const key = HOF.rowKey(row);
     if (!key) return HOF.toast("Bu satırın kimliği bulunamadı.", { type: "error" });
-    const name = row.querySelector("strong")?.textContent?.trim() || key;
+    // 2.5.5 E14: kullanıcının yazdığı Kayıt Adı varsa onay onu söyler.
+    const name = HOF.recordName(rowFor(key)) || row.querySelector("strong")?.textContent?.trim() || key;
     const ok = await HOF.confirm({ title: "Kaydı Sil", message: `"${name}" kaydı tüm bilgisayarlarda tablodan kaldırılacak. Kaynak dosya değişmez ve işlem geri alınabilir.`, confirmLabel: "Sil", danger: true });
     if (!ok) return;
     const sourceName = HOF.sourceName();

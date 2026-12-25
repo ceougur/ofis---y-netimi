@@ -1,0 +1,952 @@
+TAP version 13
+# (node:15150) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.4 EH-3 — ülke koduyla yazılmış numara
+    # Subtest: yurt dışı numara rakamı rakamına okunur; başkasının Türk numarasına dönüşmez, geçersiz sayılmaz
+    ok 1 - yurt dışı numara rakamı rakamına okunur; başkasının Türk numarasına dönüşmez, geçersiz sayılmaz
+      ---
+      duration_ms: 1.452721
+      type: 'test'
+      ...
+    # Subtest: 90'ı unutulmuş Türk cebi Türk numarası kalır (artı ya da 00 yazılmış olsa da)
+    ok 2 - 90'ı unutulmuş Türk cebi Türk numarası kalır (artı ya da 00 yazılmış olsa da)
+      ---
+      duration_ms: 0.267047
+      type: 'test'
+      ...
+    # Subtest: öbür yazılışlar bugünkü gibi: iki numaralı hücrede ilki, sabit hat, eksik hane, boş
+    not ok 3 - öbür yazılışlar bugünkü gibi: iki numaralı hücrede ilki, sabit hat, eksik hane, boş
+      ---
+      duration_ms: 1.09379
+      type: 'test'
+      location: '/root/destek-ortam/kucuk-e/eski/test/eh3-yurt-disi-numara-254.test.mjs:38:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        +44 (0)7500 123456 / 0500 111 22 33
+        + actual - expected
+        
+          {
+            reason: '',
+            valid: true,
+        +   wa: '4407500123456'
+        -   wa: '447500123456'
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        wa: '447500123456'
+        valid: true
+        reason: ''
+      actual:
+        wa: '4407500123456'
+        valid: true
+        reason: ''
+      operator: 'deepStrictEqual'
+      stack: |-
+        valid (file:///root/destek-ortam/kucuk-e/eski/test/eh3-yurt-disi-numara-254.test.mjs:11:10)
+        TestContext.<anonymous> (file:///root/destek-ortam/kucuk-e/eski/test/eh3-yurt-disi-numara-254.test.mjs:41:5)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 1 - 2.5.4 EH-3 — ülke koduyla yazılmış numara
+  ---
+  duration_ms: 3.695031
+  type: 'suite'
+  location: '/root/destek-ortam/kucuk-e/eski/test/eh3-yurt-disi-numara-254.test.mjs:15:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 2.5.4 EH-3 — gönderim uçtan uca (sahte Meta)
+    # Subtest: elle gönderim listesi ve otomatik kuyruk iletiyi kişinin kendi numarasına yollar
+    ok 1 - elle gönderim listesi ve otomatik kuyruk iletiyi kişinin kendi numarasına yollar
+      ---
+      duration_ms: 1912.139442
+      type: 'test'
+      ...
+    # Subtest: 'Kendime Deneme Gönder' yurt dışı numarayla da çalışır
+    ok 2 - 'Kendime Deneme Gönder' yurt dışı numarayla da çalışır
+      ---
+      duration_ms: 758.968759
+      type: 'test'
+      ...
+    1..2
+ok 2 - 2.5.4 EH-3 — gönderim uçtan uca (sahte Meta)
+  ---
+  duration_ms: 2671.54139
+  type: 'suite'
+  ...
+# (node:15151) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: E12: yetkili olduğu tek şirket silinen kullanıcı başka şirkete düşmez
+    # Subtest: E12-1…3 şirketi silinen kullanıcı 001'in carilerini görmez, 001'e cari yazamaz
+    not ok 1 - E12-1…3 şirketi silinen kullanıcı 001'in carilerini görmez, 001'e cari yazamaz
+      ---
+      duration_ms: 49.177038
+      type: 'test'
+      location: '/root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:55:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        cari listesi: 200 {"ok":true,"data":{"accounts":[{"id":"account-4b2d8f39-e445-4cce-ac68-53a247a8eab6","refNo":"1","type":"customer","name":"Birinci Bir","phone":"","email":"","address":"","note":"","registeredOn":"2026
+        
+        200 !== 403
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 403
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:57:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: E12-4 oturum bilgisi 200, şirketi boş; yetki tablosunda kutusu boş; mobil özet boş; canlı bağlantı 403
+    not ok 2 - E12-4 oturum bilgisi 200, şirketi boş; yetki tablosunda kutusu boş; mobil özet boş; canlı bağlantı 403
+      ---
+      duration_ms: 21.16963
+      type: 'test'
+      location: '/root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:65:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   {
+        +     code: '001',
+        +     current: true,
+        +     id: 'sirket-001',
+        +     label: '001 · Şirket 1',
+        +     name: 'Şirket 1',
+        +     root: true
+        +   },
+        +   [
+        +     {
+        +       code: '001',
+        +       current: true,
+        +       id: 'sirket-001',
+        +       label: '001 · Şirket 1',
+        +       name: 'Şirket 1',
+        +       root: true
+        +     }
+        +   ]
+        -   null,
+        -   []
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: ~
+        1:
+      actual:
+        0:
+          id: 'sirket-001'
+          code: '001'
+          name: 'Şirket 1'
+          label: '001 · Şirket 1'
+          root: true
+          current: true
+        1:
+          0:
+            id: 'sirket-001'
+            code: '001'
+            name: 'Şirket 1'
+            label: '001 · Şirket 1'
+            root: true
+            current: true
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:67:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: E12 şirket kodlu istek bugünkü yanıtını alır: 001 → 403 company-forbidden, silinmiş 002 → 409 company-missing
+    not ok 3 - E12 şirket kodlu istek bugünkü yanıtını alır: 001 → 403 company-forbidden, silinmiş 002 → 409 company-missing
+      ---
+      duration_ms: 4.028571
+      type: 'test'
+      location: '/root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:78:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+        +   200,
+        +   undefined
+        -   403,
+        -   'company-forbidden'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 403
+        1: 'company-forbidden'
+      actual:
+        0: 200
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:80:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: E12-8 değişmeyenler: 001 + 002'ye yetkili, yetki kaydı olmayan, kutuları elle boşaltılan ve yönetici 001'i görür
+    ok 4 - E12-8 değişmeyenler: 001 + 002'ye yetkili, yetki kaydı olmayan, kutuları elle boşaltılan ve yönetici 001'i görür
+      ---
+      duration_ms: 63.78592
+      type: 'test'
+      ...
+    # Subtest: E12-6, 7 yeni 002 açılınca kendiliğinden yetki gelmez; 001 işaretlenince 200
+    not ok 5 - E12-6, 7 yeni 002 açılınca kendiliğinden yetki gelmez; 001 işaretlenince 200
+      ---
+      duration_ms: 393.314091
+      type: 'test'
+      location: '/root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:96:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        200 !== 403
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 403
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:99:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..5
+not ok 3 - E12: yetkili olduğu tek şirket silinen kullanıcı başka şirkete düşmez
+  ---
+  duration_ms: 3392.921626
+  type: 'suite'
+  location: '/root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:23:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: E1: görev listesinde 500 sınırı kişinin kendi görevlerini gizlemez
+    # Subtest: E1-1…3 Verdiğim 2, Açık Görevlerim 3 (biri ikisinde de); mine ile given birlikte gelirse mine geçer
+    not ok 1 - E1-1…3 Verdiğim 2, Açık Görevlerim 3 (biri ikisinde de); mine ile given birlikte gelirse mine geçer
+      ---
+      duration_ms: 4.129159
+      type: 'test'
+      location: '/root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:132:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + []
+        - [
+        -   'Verdiğim 1',
+        -   'Verdiğim ve Benim'
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'Verdiğim 1'
+        1: 'Verdiğim ve Benim'
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:133:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: E1-5 yönetici, Tüm Açık Görevler: 500 satır, hepsi acil; satır alanları aynı
+    ok 2 - E1-5 yönetici, Tüm Açık Görevler: 500 satır, hepsi acil; satır alanları aynı
+      ---
+      duration_ms: 6.343616
+      type: 'test'
+      ...
+    # Subtest: E1-4 501 acil görev tamamlanınca Tamamladıklarım'da kendi 1 görevi
+    not ok 3 - E1-4 501 acil görev tamamlanınca Tamamladıklarım'da kendi 1 görevi
+      ---
+      duration_ms: 1240.359132
+      type: 'test'
+      location: '/root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:147:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + []
+        - [
+        -   'Tamamladığım'
+        - ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 'Tamamladığım'
+      actual:
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:149:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 4 - E1: görev listesinde 500 sınırı kişinin kendi görevlerini gizlemez
+  ---
+  duration_ms: 4675.03458
+  type: 'suite'
+  location: '/root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:106:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: E2: sütun ekleme, silme ve geri alma açık ekranların tablosunu yeniler
+    # Subtest: E2-1…4 dört yolun olayı 'records' (tabloyu yenileyen tür); sekme uçları 'source' kalır
+    not ok 1 - E2-1…4 dört yolun olayı 'records' (tabloyu yenileyen tür); sekme uçları 'source' kalır
+      ---
+      duration_ms: 6.319799
+      type: 'test'
+      location: '/root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:172:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            [
+        +     'source',
+        -     'records',
+              'Not 2',
+              true
+            ]
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0:
+          0: 'records'
+          1: 'Not 2'
+          2: true
+      actual:
+        0:
+          0: 'source'
+          1: 'Not 2'
+          2: true
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:173:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..1
+not ok 5 - E2: sütun ekleme, silme ve geri alma açık ekranların tablosunu yeniler
+  ---
+  duration_ms: 391.277909
+  type: 'suite'
+  location: '/root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:154:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: E5: ülke kodundan sonraki '(0)' numaraya girmez
+    # Subtest: E5-1…8 kart, seçilen resimler penceresi, 'Kime?' kutusu ve sunucu aynı numarayı okur
+    not ok 1 - E5-1…8 kart, seçilen resimler penceresi, 'Kime?' kutusu ve sunucu aynı numarayı okur
+      ---
+      duration_ms: 0.864569
+      type: 'test'
+      location: '/root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:192:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        sunucu: +49 (0) 1512 3456789
+        + actual - expected
+        
+        + '49015123456789'
+        - '4915123456789'
+             ^
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: '4915123456789'
+      actual: '49015123456789'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:194:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    1..1
+not ok 6 - E5: ülke kodundan sonraki '(0)' numaraya girmez
+  ---
+  duration_ms: 0.976697
+  type: 'suite'
+  location: '/root/destek-ortam/kucuk-e/eski/test/kucuk-255.test.mjs:185:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: Telefon yazısı → WhatsApp numarası
+    # Subtest: tek numara: 'Kime?' kutusu ve sunucu her yazımı, kart ve pencere '+' ile yazılanı ve Türk cebini aynı okur
+    not ok 1 - tek numara: 'Kime?' kutusu ve sunucu her yazımı, kart ve pencere '+' ile yazılanı ve Türk cebini aynı okur
+      ---
+      duration_ms: 16.489583
+      type: 'test'
+      location: '/root/destek-ortam/kucuk-e/eski/test/numara-kurali-254.test.mjs:67:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        kutu: +49 (0) 1512 3456789
+        + actual - expected
+        
+        + '49015123456789'
+        - '4915123456789'
+             ^
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: '4915123456789'
+      actual: '49015123456789'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/kucuk-e/eski/test/numara-kurali-254.test.mjs:69:14)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: '+' başka yazının içinde: oda sayısı ve enerji sınıfı ülke kodu sayılmaz; iki numara karışmaz; arkadaki sayı numaraya eklenmez
+    not ok 2 - '+' başka yazının içinde: oda sayısı ve enerji sınıfı ülke kodu sayılmaz; iki numara karışmaz; arkadaki sayı numaraya eklenmez
+      ---
+      duration_ms: 11.089935
+      type: 'test'
+      location: '/root/destek-ortam/kucuk-e/eski/test/numara-kurali-254.test.mjs:77:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        kart: "+49 (0) 1512 3456789 - 0500 111 22 33" 
+        + actual - expected
+        
+          [
+        +   '49015123456789',
+        -   '4915123456789',
+            '905001112233'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: '4915123456789'
+        1: '905001112233'
+      actual:
+        0: '49015123456789'
+        1: '905001112233'
+      operator: 'deepStrictEqual'
+      stack: |-
+        ayni (file:///root/destek-ortam/kucuk-e/eski/test/numara-kurali-254.test.mjs:63:10)
+        TestContext.<anonymous> (file:///root/destek-ortam/kucuk-e/eski/test/numara-kurali-254.test.mjs:79:7)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: '+' olmayan yazı kartta 2.5.3 ile aynı: tesisat no, IBAN, tarih, 00'lı yazım, sabit hat, satır sonu (120.000 tohumlu yazı)
+    ok 3 - '+' olmayan yazı kartta 2.5.3 ile aynı: tesisat no, IBAN, tarih, 00'lı yazım, sabit hat, satır sonu (120.000 tohumlu yazı)
+      ---
+      duration_ms: 1512.918585
+      type: 'test'
+      ...
+    # Subtest: oda sayısı, enerji sınıfı ve yalnız '+' Türk numarasının okunuşunu değiştirmez (60.000 tohumlu yazı)
+    ok 4 - oda sayısı, enerji sınıfı ve yalnız '+' Türk numarasının okunuşunu değiştirmez (60.000 tohumlu yazı)
+      ---
+      duration_ms: 726.441103
+      type: 'test'
+      ...
+    # Subtest: pencere bitişiğinde başka rakam olan yazıyı numara saymaz (kart 2.5.3'teki gibi okur)
+    ok 5 - pencere bitişiğinde başka rakam olan yazıyı numara saymaz (kart 2.5.3'teki gibi okur)
+      ---
+      duration_ms: 0.220498
+      type: 'test'
+      ...
+    1..5
+not ok 7 - Telefon yazısı → WhatsApp numarası
+  ---
+  duration_ms: 2268.134714
+  type: 'suite'
+  location: '/root/destek-ortam/kucuk-e/eski/test/numara-kurali-254.test.mjs:66:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:15181) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: sütun sırası (MI-1)
+    # Subtest: H1: yalnız ODA'sı dolu yeni kayıt sırayı bozmaz; kayıt bütün sütunlarla ve Excel sırasıyla gelir
+    ok 1 - H1: yalnız ODA'sı dolu yeni kayıt sırayı bozmaz; kayıt bütün sütunlarla ve Excel sırasıyla gelir
+      ---
+      duration_ms: 1344.869602
+      type: 'test'
+      ...
+    # Subtest: H2 + H4: yönetici KAT'ı başa alır, dört yer değişir; Excel'deki Sıraya Dön ve geri alma
+    ok 2 - H2 + H4: yönetici KAT'ı başa alır, dört yer değişir; Excel'deki Sıraya Dön ve geri alma
+      ---
+      duration_ms: 861.357899
+      type: 'test'
+      ...
+    # Subtest: H3: personel 403; eski listeyle ikinci yönetici 409; eksik / yinelenen / bozuk liste reddedilir, sıra durur
+    ok 3 - H3: personel 403; eski listeyle ikinci yönetici 409; eksik / yinelenen / bozuk liste reddedilir, sıra durur
+      ---
+      duration_ms: 949.880683
+      type: 'test'
+      ...
+    # Subtest: H5: Devamı Olarak Ekle — hepsi yeni satır, başka sıra; yeni CEPHE dosyadaki sol komşusunun (TARİH) sağına
+    ok 4 - H5: Devamı Olarak Ekle — hepsi yeni satır, başka sıra; yeni CEPHE dosyadaki sol komşusunun (TARİH) sağına
+      ---
+      duration_ms: 898.480416
+      type: 'test'
+      ...
+    # Subtest: H6: Yerine Koy ve Veriyi Kaldır + yeniden yükleme yöneticinin sırasını korur; bir yüklemede olmayan CEPHE eski yerine döner
+    ok 5 - H6: Yerine Koy ve Veriyi Kaldır + yeniden yükleme yöneticinin sırasını korur; bir yüklemede olmayan CEPHE eski yerine döner
+      ---
+      duration_ms: 1009.039977
+      type: 'test'
+      ...
+    # Subtest: H7: hiç dizilmemiş sekmeye başka sıralı Excel sırayı değiştirmez; Excel'deki Sıraya Dön yeni dosyanın sırasını getirir
+    ok 6 - H7: hiç dizilmemiş sekmeye başka sıralı Excel sırayı değiştirmez; Excel'deki Sıraya Dön yeni dosyanın sırasını getirir
+      ---
+      duration_ms: 507.667322
+      type: 'test'
+      ...
+    # Subtest: H8: + Ekle seçilen sütunun sağına; TİP silikken dizilir, geri alınınca TARİH'in sağında; öbür sekmenin işlemi sırayı silmez
+    ok 7 - H8: + Ekle seçilen sütunun sağına; TİP silikken dizilir, geri alınınca TARİH'in sağında; öbür sekmenin işlemi sırayı silmez
+      ---
+      duration_ms: 579.319589
+      type: 'test'
+      ...
+    # Subtest: H9: başa alınan METRE yeni dosyada METREKARE olunca başta kalır; sekme adı değişimi sırayı korur
+    ok 8 - H9: başa alınan METRE yeni dosyada METREKARE olunca başta kalır; sekme adı değişimi sırayı korur
+      ---
+      duration_ms: 525.196244
+      type: 'test'
+      ...
+    # Subtest: H10: bütün Excel satırları silinir, yalnız ODA'lı kayıt kalır → bütün sütunlar durur
+    ok 9 - H10: bütün Excel satırları silinir, yalnız ODA'lı kayıt kalır → bütün sütunlar durur
+      ---
+      duration_ms: 466.495519
+      type: 'test'
+      ...
+    # Subtest: H11: değeri karttan yazılmış sütun yeni Excel'de yok → sütun ve değeri görünür
+    ok 10 - H11: değeri karttan yazılmış sütun yeni Excel'de yok → sütun ve değeri görünür
+      ---
+      duration_ms: 540.155934
+      type: 'test'
+      ...
+    1..10
+ok 8 - sütun sırası (MI-1)
+  ---
+  duration_ms: 7684.779039
+  type: 'suite'
+  ...
+# Subtest: sütun sırası: Google Sheets (MI-1)
+    # Subtest: H7: eşitleme hiç dizilmemiş sekmenin sırasını değiştirmez; yeni sütun soldaki komşusunun sağına; Sheets sırasına dönülür
+    ok 1 - H7: eşitleme hiç dizilmemiş sekmenin sırasını değiştirmez; yeni sütun soldaki komşusunun sağına; Sheets sırasına dönülür
+      ---
+      duration_ms: 33.473189
+      type: 'test'
+      ...
+    1..1
+ok 9 - sütun sırası: Google Sheets (MI-1)
+  ---
+  duration_ms: 455.076334
+  type: 'suite'
+  ...
+# Subtest: kişi sütunu: alanı boş kayıt (EH-2, K8)
+    # Subtest: H12: yalnız SATICI'sı dolu kayıt, alanları sonradan dolan kayıt ve ikinci dolu kayıt kişi sütununu ALICI'dan ayırmaz
+    ok 1 - H12: yalnız SATICI'sı dolu kayıt, alanları sonradan dolan kayıt ve ikinci dolu kayıt kişi sütununu ALICI'dan ayırmaz
+      ---
+      duration_ms: 628.186372
+      type: 'test'
+      ...
+    # Subtest: H12: hiç kaynak satırı yoksa bugünkü gibi elle eklenen kayıtlardan seçilir
+    ok 2 - H12: hiç kaynak satırı yoksa bugünkü gibi elle eklenen kayıtlardan seçilir
+      ---
+      duration_ms: 582.370135
+      type: 'test'
+      ...
+    # Subtest: H13: yöneticinin sırası çözümlemeye girmez — kişi, Veri Sağlığı, takvim ve tablo raporları birebir aynı
+    ok 3 - H13: yöneticinin sırası çözümlemeye girmez — kişi, Veri Sağlığı, takvim ve tablo raporları birebir aynı
+      ---
+      duration_ms: 594.072434
+      type: 'test'
+      ...
+    # Subtest: alanı boş kayıt Veri Sağlığı'nda 'kişi boş' diye sayılmaz (puan ve denetim sayısı bugünkü gibi)
+    ok 4 - alanı boş kayıt Veri Sağlığı'nda 'kişi boş' diye sayılmaz (puan ve denetim sayısı bugünkü gibi)
+      ---
+      duration_ms: 618.893592
+      type: 'test'
+      ...
+    # Subtest: H14: boş alanlı kayıt varken yapılan düzeltme ve cari bağı, tutarı değişen yeni yüklemede kopmaz
+    ok 5 - H14: boş alanlı kayıt varken yapılan düzeltme ve cari bağı, tutarı değişen yeni yüklemede kopmaz
+      ---
+      duration_ms: 554.14224
+      type: 'test'
+      ...
+    1..5
+ok 10 - kişi sütunu: alanı boş kayıt (EH-2, K8)
+  ---
+  duration_ms: 2978.326966
+  type: 'suite'
+  ...
+# Subtest: Kayıt Adı (MI-3)
+    # Subtest: H15 + H23: personel formdan ad yazar; sütun tabloda sonda, formda yalnız en üstte; kişi değişmez, arama satırında ad var
+    ok 1 - H15 + H23: personel formdan ad yazar; sütun tabloda sonda, formda yalnız en üstte; kişi değişmez, arama satırında ad var
+      ---
+      duration_ms: 593.432311
+      type: 'test'
+      ...
+    # Subtest: H15: ADI / kişi sütunu olan tabloda ad o sütunlara kaymaz (Excel satırına karttan yazılınca da)
+    ok 2 - H15: ADI / kişi sütunu olan tabloda ad o sütunlara kaymaz (Excel satırına karttan yazılınca da)
+      ---
+      duration_ms: 546.927674
+      type: 'test'
+      ...
+    # Subtest: H16: 80 karakter olur, 81 karakter 400 (kırpılmaz); ad boşaltılınca sütun durur, ad kalkar
+    ok 3 - H16: 80 karakter olur, 81 karakter 400 (kırpılmaz); ad boşaltılınca sütun durur, ad kalkar
+      ---
+      duration_ms: 446.945199
+      type: 'test'
+      ...
+    # Subtest: H18: Excel'in KAYIT ADI (ve ADI) sütunu varken ad KAYIT ADI'na yazılır, ADI değişmez, ikinci sütun açılmaz
+    ok 4 - H18: Excel'in KAYIT ADI (ve ADI) sütunu varken ad KAYIT ADI'na yazılır, ADI değişmez, ikinci sütun açılmaz
+      ---
+      duration_ms: 532.395801
+      type: 'test'
+      ...
+    # Subtest: H18: görünen adı 'Kayıt Adı' yapılmış sütun ad sütunudur
+    ok 5 - H18: görünen adı 'Kayıt Adı' yapılmış sütun ad sütunudur
+      ---
+      duration_ms: 462.10518
+      type: 'test'
+      ...
+    # Subtest: H19: ad yazıldıktan sonra Excel'e KAYIT ADI gelir → tek sütun, yazılan adlar (kayıt + düzeltme) durur
+    ok 6 - H19: ad yazıldıktan sonra Excel'e KAYIT ADI gelir → tek sütun, yazılan adlar (kayıt + düzeltme) durur
+      ---
+      duration_ms: 510.882129
+      type: 'test'
+      ...
+    # Subtest: H20: Excel'e Aktar → Yerine Koy ve yeni sayfa: adlar kendi kaydında; kişi ve Veri Sağlığı aynı
+    ok 7 - H20: Excel'e Aktar → Yerine Koy ve yeni sayfa: adlar kendi kaydında; kişi ve Veri Sağlığı aynı
+      ---
+      duration_ms: 641.492034
+      type: 'test'
+      ...
+    # Subtest: H21: 3 adlı sütunda × Sil 3 dolu hücre söyler, ad ve kutu kalkar; Silinenler'den geri gelince hepsi yerinde
+    ok 8 - H21: 3 adlı sütunda × Sil 3 dolu hücre söyler, ad ve kutu kalkar; Silinenler'den geri gelince hepsi yerinde
+      ---
+      duration_ms: 498.828412
+      type: 'test'
+      ...
+    # Subtest: ad kişi / Vade Takip / Tablodaki Kişiler'e girmez; Veri Sağlığı'nın kayıt listesi adı yazar; raporların Kayıt sütunu adı yazar
+    ok 9 - ad kişi / Vade Takip / Tablodaki Kişiler'e girmez; Veri Sağlığı'nın kayıt listesi adı yazar; raporların Kayıt sütunu adı yazar
+      ---
+      duration_ms: 547.791891
+      type: 'test'
+      ...
+    1..9
+ok 11 - Kayıt Adı (MI-3)
+  ---
+  duration_ms: 4781.848771
+  type: 'suite'
+  ...
+# Subtest: WhatsApp numarası (EH-1)
+    # Subtest: H24: yurt dışı numara rakamlarıyla olduğu gibi; ülke kodu atılıp Türk cebi sayılmaz
+    not ok 1 - H24: yurt dışı numara rakamlarıyla olduğu gibi; ülke kodu atılıp Türk cebi sayılmaz
+      ---
+      duration_ms: 2.309462
+      type: 'test'
+      location: '/root/destek-ortam/kucuk-e/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:448:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        +49 (0) 1512 3456789
+        + actual - expected
+        
+          [
+        +   '49015123456789'
+        -   '4915123456789'
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: '4915123456789'
+      actual:
+        0: '49015123456789'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/kucuk-e/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:456:15)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: H25: Türk cebinin her yazılışı; önünde tutar ya da saat olsa da
+    ok 2 - H25: Türk cebinin her yazılışı; önünde tutar ya da saat olsa da
+      ---
+      duration_ms: 0.918449
+      type: 'test'
+      ...
+    # Subtest: H26: ilk numara soldakidir; sabit hat numara sayılmaz; satır sonu numarayı birleştirmez
+    ok 3 - H26: ilk numara soldakidir; sabit hat numara sayılmaz; satır sonu numarayı birleştirmez
+      ---
+      duration_ms: 0.179149
+      type: 'test'
+      ...
+    1..3
+not ok 12 - WhatsApp numarası (EH-1)
+  ---
+  duration_ms: 3.596605
+  type: 'suite'
+  location: '/root/destek-ortam/kucuk-e/eski/test/sutun-sirasi-kayit-adi-254.test.mjs:442:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 6b: kimlik / iletişim başlıklı kolon metindir; hücre ham değeri gösterir (telefon WhatsApp için okunur)
+ok 13 - 6b: kimlik / iletişim başlıklı kolon metindir; hücre ham değeri gösterir (telefon WhatsApp için okunur)
+  ---
+  duration_ms: 1.527435
+  type: 'test'
+  ...
+# Subtest: 6b: tutar kolonları para kalır ve biçimlenir (komşular: Alacak Tutarı, Kalan Borç, Toplam Borç, Bakiye, TUTAR)
+not ok 14 - 6b: tutar kolonları para kalır ve biçimlenir (komşular: Alacak Tutarı, Kalan Borç, Toplam Borç, Bakiye, TUTAR)
+  ---
+  duration_ms: 14.60116
+  type: 'test'
+  location: '/root/destek-ortam/kucuk-e/eski/test/tablo-hucre-bicim.test.mjs:53:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    DEPOZİTO kolon türü
+    
+    'number' !== 'money'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'money'
+  actual: 'number'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///root/destek-ortam/kucuk-e/eski/test/tablo-hucre-bicim.test.mjs:64:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: 2.5.5 E7: depozito adlı tarih ve numara kolonları tutar sayılmaz
+ok 15 - 2.5.5 E7: depozito adlı tarih ve numara kolonları tutar sayılmaz
+  ---
+  duration_ms: 0.177507
+  type: 'test'
+  ...
+# Subtest: 6b: tutar kolonunda 10 haneden uzun ayraçsız rakam dizisi para biçimine çevrilmez; 10 hane ve ayraçlı tutar biçimlenir
+ok 16 - 6b: tutar kolonunda 10 haneden uzun ayraçsız rakam dizisi para biçimine çevrilmez; 10 hane ve ayraçlı tutar biçimlenir
+  ---
+  duration_ms: 0.355249
+  type: 'test'
+  ...
+# Subtest: 6b: paketteki kimlik başlığı listesi sunucunun IDENTIFIER_HEADER'ı ile aynı (tek liste)
+ok 17 - 6b: paketteki kimlik başlığı listesi sunucunun IDENTIFIER_HEADER'ı ile aynı (tek liste)
+  ---
+  duration_ms: 0.168184
+  type: 'test'
+  ...
+# (node:15345) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: MI-2 güvenlik satırı
+    # Subtest: blob: çerçeve yalnız ana sayfada; admin, mobil ve 404 değişmez; 'self' durur (PDF önizleme, yazdırma)
+    ok 1 - blob: çerçeve yalnız ana sayfada; admin, mobil ve 404 değişmez; 'self' durur (PDF önizleme, yazdırma)
+      ---
+      duration_ms: 49.934848
+      type: 'test'
+      ...
+    1..1
+ok 18 - MI-2 güvenlik satırı
+  ---
+  duration_ms: 624.785603
+  type: 'suite'
+  ...
+# Subtest: MI-2 işaretli alanlar
+    # Subtest: kayıt yoksa boş; kişi ve tablo başına ayrı saklanır; yinelenen ad bir kez, verilen sırayla
+    ok 1 - kayıt yoksa boş; kişi ve tablo başına ayrı saklanır; yinelenen ad bir kez, verilen sırayla
+      ---
+      duration_ms: 39.852613
+      type: 'test'
+      ...
+    # Subtest: her şirketin kendi kaydı vardır
+    ok 2 - her şirketin kendi kaydı vardır
+      ---
+      duration_ms: 492.164967
+      type: 'test'
+      ...
+    # Subtest: geçersiz gövde 400 ve hiçbir şey yazılmaz; oturumsuz 401; iz yazılmaz
+    ok 3 - geçersiz gövde 400 ve hiçbir şey yazılmaz; oturumsuz 401; iz yazılmaz
+      ---
+      duration_ms: 57.629708
+      type: 'test'
+      ...
+    # Subtest: salt okunur lisansta yalnız bu tek uç yazabilir
+    ok 4 - salt okunur lisansta yalnız bu tek uç yazabilir
+      ---
+      duration_ms: 0.393933
+      type: 'test'
+      ...
+    # Subtest: salt okunur çalışan sunucuda işaret kaydı 200, not ekleme 403
+    ok 5 - salt okunur çalışan sunucuda işaret kaydı 200, not ekleme 403
+      ---
+      duration_ms: 628.788005
+      type: 'test'
+      ...
+    # Subtest: Tümünü Sıfırla işaretleri siler
+    ok 6 - Tümünü Sıfırla işaretleri siler
+      ---
+      duration_ms: 158.533486
+      type: 'test'
+      ...
+    1..6
+ok 19 - MI-2 işaretli alanlar
+  ---
+  duration_ms: 2118.572555
+  type: 'suite'
+  ...
+# Subtest: MI-2 dizgi
+    # Subtest: programdaki blok onaylı dosyayla 4.000 karışımda birebir aynı
+    ok 1 - programdaki blok onaylı dosyayla 4.000 karışımda birebir aynı
+      ---
+      duration_ms: 2331.852484
+      type: 'test'
+      ...
+    # Subtest: iki yatay resim: 'Ekranı Doldur' açıkken iki yandan tam %10, kapalıyken 0; tek resim kırpılmaz
+    ok 2 - iki yatay resim: 'Ekranı Doldur' açıkken iki yandan tam %10, kapalıyken 0; tek resim kırpılmaz
+      ---
+      duration_ms: 1.385484
+      type: 'test'
+      ...
+    1..2
+ok 20 - MI-2 dizgi
+  ---
+  duration_ms: 2333.461687
+  type: 'suite'
+  ...
+# Subtest: MI-2 tablodaki yazı
+    # Subtest: sütun türü ve hücre yazısı derlenmiş paketle aynı (başlık × değer çaprazı)
+    not ok 1 - sütun türü ve hücre yazısı derlenmiş paketle aynı (başlık × değer çaprazı)
+      ---
+      duration_ms: 26.143305
+      type: 'test'
+      location: '/root/destek-ortam/kucuk-e/eski/test/wa-resim-254.test.mjs:203:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        2.5.5 E7
+        + actual - expected
+        
+        + '25000'
+        - '25.000,00'
+             ^
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: '25.000,00'
+      actual: '25000'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///root/destek-ortam/kucuk-e/eski/test/wa-resim-254.test.mjs:225:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:466:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:435:3)
+        node:internal/per_context/primordials:466:9
+        Array.map (<anonymous>)
+      ...
+    1..1
+not ok 21 - MI-2 tablodaki yazı
+  ---
+  duration_ms: 26.290473
+  type: 'suite'
+  location: '/root/destek-ortam/kucuk-e/eski/test/wa-resim-254.test.mjs:190:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: MI-2 numaralar
+    # Subtest: karttaki yazılardan bulunan numaralar (iş emri 3.10 tablosu)
+    ok 1 - karttaki yazılardan bulunan numaralar (iş emri 3.10 tablosu)
+      ---
+      duration_ms: 1.918802
+      type: 'test'
+      ...
+    # Subtest: 'Kime?' kutusu: geçen numara ya da görünür neden
+    ok 2 - 'Kime?' kutusu: geçen numara ya da görünür neden
+      ---
+      duration_ms: 0.661839
+      type: 'test'
+      ...
+    1..2
+ok 22 - MI-2 numaralar
+  ---
+  duration_ms: 2.705453
+  type: 'suite'
+  ...
+1..22
+# tests 65
+# suites 17
+# pass 51
+# fail 14
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18822.62683

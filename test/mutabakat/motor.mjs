@@ -142,6 +142,109 @@ export function heldCoverRoom(own, totals) {
   return { left: room, shown: room !== own, problem: room === own || room === shown ? "" : `formun tahsilat sınırı ${room / 100}; kartın kendi kalanı ${own / 100}, görünen Kalan ${shown / 100}` };
 }
 
+/**
+ * Bağımsız model (docs/2.3.0-SUPHELI-KABUL.md §1 K1–K7; programın kodu okunmadı): cari başına olaylar tarih sırasıyla (aynı günde al → karşılık
+ * → alacak satırı → çıkar). al: kalan = tutar · karşılık: karşılık += tutar · alacak satırı: önce en eski açık kayıttan düşer, artan cariye; düşümden
+ * sonra karşılık > kalan ise aşan kısım 644 (konusu kalmayan) · Değersiz Alacak (hedefli): kendi kaydından düşer, borcu önce karşılıktan (129),
+ * kalanı 659 · çıkar: kalan 120'ye döner, karşılık 644'e. Dönüş: { open (128), provision (129 eksi), groundless (644), expense (654), loss (659),
+ * records: Map(id → { remaining, provision, closed }) }.
+ */
+export function doubtfulModelOf(allEvents, parties) {
+  // Aynı gün: al → karşılık → değersiz (hedefli) → tahsilat → çıkar (kâhin dili §4.15; programla aynı — 15.10.2026).
+  const ORDER = { take: 0, provision: 1, writeoff: 2, credit: 3, release: 4 };
+  const orderOf = e => (e.kind === "credit" && e.target ? ORDER.writeoff : ORDER[e.kind]);
+  const state = new Map();
+  const out = { open: 0, provision: 0, groundless: 0, expense: 0, loss: 0, records: state, writeOffOverflow: 0 };
+  for (const party of parties) {
+    const events = allEvents.filter(e => e.party === party.id).sort((a, b) => (a.date === b.date ? orderOf(a) - orderOf(b) || a.seq - b.seq : a.date < b.date ? -1 : 1));
+    const open = [];
+    for (const e of events) {
+      if (e.kind === "take") {
+        state.set(e.id, { remaining: e.cents, provision: 0, closed: false, party: party.id });
+        open.push(e.id);
+      } else if (e.kind === "provision") {
+        // K6 EKİ (docs/2.3.0-SUPHELI-KABUL.md §1 K6; plan §3.11b/3 "karşılık ≤ kalan; ayrılırken de, sonradan da"): kalanı aşan kısım karşılık günü 644'e çözülür. Kayıt silinince
+        // tahsilatı öbür kayda kayar; o kaydın kalanı, sonradan ayrılmış karşılığından küçük kalabilir (Uzun Doğrulama 2.5.5, tohum 5 işlem 4142).
+        const s = state.get(e.recordId);
+        if (s && !s.released) {
+          s.provision += e.cents; out.expense += e.cents;
+          if (s.provision > s.remaining) { out.groundless += s.provision - s.remaining; s.provision = s.remaining; }
+        }
+      } else if (e.kind === "release") {
+        const s = state.get(e.recordId);
+        // releasedCents: çıkarma anındaki kalan = programın "Şüpheliden Çıkar" başlığı (silme benzetiminde karşılaştırılır).
+        // Ürünle aynı (doubtful-gl release): tahsilatla kapanmış kayıtta da çıkar işlenir → çıkarılan 0, çıkarma günü düşen tahsilat toleransa girer.
+        if (s && !s.released) {
+          s.released = true;
+          s.releasedCents = s.remaining;
+          s.collectedOnCloseDay = s.lastCreditDate === e.date ? (s.collectedSameDay || 0) : 0;
+          if (!s.closed) { s.remaining = 0; out.groundless += s.provision; s.provision = 0; s.closed = true; open.splice(open.indexOf(e.recordId), 1); }
+        }
+      } else if (e.target) {
+        const s = state.get(e.target);
+        if (s && !s.closed && s.remaining > 0) {
+          const part = Math.min(e.cents, s.remaining);
+          const used = Math.min(part, s.provision);
+          s.remaining -= part; s.provision -= used; out.loss += part - used;
+          if (e.cents > part) out.writeOffOverflow += e.cents - part;
+          if (s.remaining === 0) { s.closed = true; open.splice(open.indexOf(e.target), 1); }
+        } else { out.loss += e.cents; out.writeOffOverflow += e.cents; }
+      } else {
+        let left = e.cents;
+        for (const id of [...open]) {
+          if (left <= 0) break;
+          const s = state.get(id);
+          const part = Math.min(left, s.remaining);
+          s.remaining -= part; left -= part;
+          s.collectedSameDay = s.lastCreditDate === e.date ? (s.collectedSameDay || 0) + part : part;
+          s.lastCreditDate = e.date;
+          if (s.provision > s.remaining) { out.groundless += s.provision - s.remaining; s.provision = s.remaining; }
+          if (s.remaining === 0) { s.closed = true; open.splice(open.indexOf(id), 1); }
+        }
+      }
+    }
+  }
+  for (const s of state.values()) { out.open += s.remaining; out.provision += s.provision; }
+  return out;
+}
+/**
+ * İade / iptal sonrası Mevcut Borç kartlarının küçülmesi (karar metinlerinden): kartların taşıdığı borç carinin borcundan büyük kalmaz; fazlası en yeni karttan başlayarak düşer.
+ * 2.5.5 (S-C5C-4 = A): birden çok kartta kartın ölçüsü en çok tahsil edilmemiş kısmıdır (kart seçilmeden alınan paranın kapattığı taksit açık sayılmaz); tek kartta kartın kendi kalanı.
+ * cards: [[id, { total, paid, order }]] · shownPaid: Map(id → gösterilen Tahsil Edilen) · balance: carinin bakiyesi (kuruş). Dönüş: Map(kart → kesilecek tutar).
+ */
+export function coverCuts(cards, shownPaid, balance) {
+  const own = p => Math.max(0, p.total - Math.max(0, p.paid));
+  const left = new Map(cards.map(([id, p]) => [p, cards.length > 1 ? Math.min(own(p), Math.max(0, p.total - Math.min(p.total, shownPaid?.get(id) ?? 0))) : Math.min(own(p), p.total)]));
+  const cuts = new Map();
+  let excess = [...left.values()].reduce((sum, n) => sum + n, 0) - Math.max(0, balance);
+  for (const p of [...left.keys()].sort((a, b) => b.order - a.order)) {
+    if (excess <= 0) break;
+    const cut = Math.min(excess, left.get(p));
+    if (cut > 0) cuts.set(p, cut);
+    excess -= cut;
+  }
+  return cuts;
+}
+/**
+ * İptalde, birden çok açık Mevcut Borç kartı kalmışsa: kartın ölçüsü (tahsil edilmemiş kısım, S-C5C-4 = A) iptalden sonra ama kartlar küçülmeden ÖNCEKİ hâldir ve dışarıdan okunamaz; küçülmeden
+ * sonra okunan "Tahsil Edilen", kesilen borç kart dışında para çektiği için başkadır (Uzun Doğrulama 2.5.5, tohum 3 işlem 2908). Kuruşu kuruşuna tutmayan sonuç ancak karardan çıkan şartların
+ * HEPSİNİ sağlıyorsa benimsenir: (1) kart büyümez, kendi tahsilatının altına inmez; (2) kesilen varsa kartların toplamı = borç + kartlara sayılan tahsilat, bu tahsilat kartların kendi
+ * tahsilatından ve küçülmeden sonra gösterilen Tahsil Edilen'den (shown) az, carinin parasından (cash) çok olamaz; (3) en yeni karttan başlanır: kesilen en eski karttan yeni kartlarda yalnız tahsilat kalır.
+ * Hiç kesilmediyse ölçü gösterilen Tahsil Edilen'dir: fazlalık ondan çok olamaz; aynı iptalde kapanan kartın kart dışına çıkan borcu (gone) kadar kayma payı vardır. Carinin parası yoksa (cash = kartların kendi tahsilatı) tek sonuç vardır. rows: [{ order, paid, was: önceki toplam, now: programın toplamı, shown }] · balance, cash, gone: kuruş.
+ */
+export function coverSettled(rows, balance, cash, gone = 0) {
+  const sum = (list, of) => list.reduce((total, row) => total + of(row), 0);
+  const own = row => Math.min(row.was, Math.max(0, row.paid));
+  if (rows.some(row => row.now > row.was || row.now < own(row))) return false;
+  const counted = sum(rows, row => row.now) - Math.max(0, balance);
+  const cut = rows.filter(row => row.now < row.was);
+  const shown = sum(rows, row => Math.max(own(row), Math.min(row.now, row.shown || 0)));
+  if (!cut.length) return counted <= Math.min(cash, shown + gone);
+  if (counted > cash || counted < shown) return false;
+  const oldest = Math.min(...cut.map(row => row.order));
+  return sum(rows.filter(row => row.order > oldest), row => row.now) <= cash;
+}
+
 // pos (2.2.0): POS ekseni isteğe bağlı (varsayılan kapalı) — açılınca motor bir POS tanımlar; o andan sonra kartla tahsilatlar POS'a gider ve
 // rastgele sıra değişir. Kapalıyken işlem sırası ve sonuçları 2.1.0 motoruyla aynı (mevcut tohumlu testler: mutabakat-cekirdek, hiz-esdegerlik…).
 // Uzun koşu (npm run test:mutabakat, kos.mjs) POS'u açar.
@@ -169,7 +272,7 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
   // ---------- Bağımsız model ----------
   // deleted: Silinenler'deki cari hareketleri (Yargıç K2: geri yükleme K7'den ve dönem kilidinden geçer).
   const M = { kasa: { cash: 0, bank: 0, card: 0 }, cari: new Map(), stok: new Map(), plans: new Map(), cash: [], entries: [], moves: [], planEntries: [], invoices: new Map(), drafts: new Map(), cheques: new Map(), invCash: [], chqCash: [], bankLines: [], deleted: [], payments: [], posLines: [], posSales: [], pendingS206: [] };
-  const report = { seed, operations: 0, byKind: {}, rejectedAsExpected: 0, rejections: {}, mismatches: [], checks: 0, reportChecks: 0, integrityMs: [], timeline: { from: D0, to: T }, locks: [], heldCover: { candidates: 0, shown: 0 }, yilDonumu: { kronolojiOncekiYilRet: 0, kronolojiOncekiYilKabul: 0 } };
+  const report = { seed, operations: 0, byKind: {}, rejectedAsExpected: 0, rejections: {}, mismatches: [], checks: 0, reportChecks: 0, integrityMs: [], timeline: { from: D0, to: T }, locks: [], heldCover: { candidates: 0, shown: 0 }, coverCancel: { cut: 0, adopted: 0 }, yilDonumu: { kronolojiOncekiYilRet: 0, kronolojiOncekiYilKabul: 0 } };
   const count = kind => (report.byKind[kind] = (report.byKind[kind] || 0) + 1);
   const accounts = [];
   const items = [];
@@ -205,9 +308,10 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
     const signed = Math.min(left, p.total - Math.max(0, p.paid));
     p.total = open > left ? Math.max(p.total, Math.min(inv.rest, p.total + open - signed)) : p.total - (left - open);
   }
-  // 2.5.0 Ç7b tur 3b (karar (6) "Borçta Kalsın"; routes/plans.mjs uncoveredDebt): Kartı Kapat'la kapatılmış Mevcut Borç kartı borcu taşımayı sürdürür (kalan borçta) — aynı borç ikinci
-  // kez taksitlendirilmez; motorun bütün kartları güncel kodla kapatılır (eski kurallı '2.4.9' kart yok). İptalle kapanan kartın kalanı 0.
-  const uncovered = accountId => Math.max(0, (M.cari.get(accountId) || 0) - [...M.plans.values()].filter(p => p.accountId === accountId && p.covers && (p.status === "active" || p.status === "closed")).reduce((s, p) => s + planLeft(p), 0));
+  // 2.5.5 (S-C5C-4 = A, SK-57 / SK-58 / SK-59 = A): taksitlendirilebilecek borç = modelin bakiyesi − carinin BÜTÜN kartlarının (Mevcut Borç, Yeni Borç, taksitli fatura) GÖSTERİLEN Kalan'ı. Model paranın
+  // taksitlere dağılımını (tek borç sırası) kurmaz: Kalan programın cari kartından okunur (dağılımın kendisi test/kart-kalan-sinir-255 ve cari kâhininde sınanır); bakiye modelindir.
+  const shownPlans = async accountId => new Map((await api("GET", `/api/workspace/accounts/${accountId}`)).data.plans.map(row => [row.id, { total: centsOf(row.totals.total), paid: centsOf(row.totals.paid), left: centsOf(row.totals.remaining) }]));
+  const uncovered = async accountId => Math.max(0, (M.cari.get(accountId) || 0) - [...(await shownPlans(accountId)).values()].reduce((sum, row) => sum + row.left, 0));
   // Kasa'ya etkiler (tarihli): nakit eksi korumasının modeli ve işlem zinciri denetimi bunlardan hesaplanır.
   function cashEffects() {
     const out = [];
@@ -285,13 +389,7 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
       M.cari.set(r.data.id, 0);
     }
   }
-  /**
-   * Bağımsız model (docs/2.3.0-SUPHELI-KABUL.md §1 K1–K7; programın kodu okunmadı): cari başına olaylar tarih sırasıyla (aynı günde al → karşılık
-   * → alacak satırı → çıkar). al: kalan = tutar · karşılık: karşılık += tutar · alacak satırı: önce en eski açık kayıttan düşer, artan cariye; düşümden
-   * sonra karşılık > kalan ise aşan kısım 644 (konusu kalmayan) · Değersiz Alacak (hedefli): kendi kaydından düşer, borcu önce karşılıktan (129),
-   * kalanı 659 · çıkar: kalan 120'ye döner, karşılık 644'e. Dönüş: { open (128), provision (129 eksi), groundless (644), expense (654), loss (659),
-   * records: Map(id → { remaining, provision, closed }) }.
-   */
+  // Bağımsız model: doubtfulModelOf (yukarıda, saf işlev).
   // Teşhis (15.10.2026, Uzun Doğrulama #199 sınıfı): kapı (ledger-integrity) beklenmeyen ret verirse carinin şüpheli kayıtları + kapı örnekleri tam yazılır.
   async function doubtfulDiag(kind, party, r) {
     if (r.status !== 409 || r.code !== "ledger-integrity") return;
@@ -300,59 +398,7 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
     const mine = D.events.filter(e => e.party === party).map(e => ({ kind: e.kind, date: e.date, cents: e.cents, id: e.id || e.recordId || e.target || "", seq: e.seq }));
     throw Object.assign(new Error(`${kind}: beklenmeyen kapı reddi ${JSON.stringify(failures)}\n  program kayıtları: ${JSON.stringify(list.data)}\n  model olayları: ${JSON.stringify(mine)}`), { unexpected: true });
   }
-  function doubtfulModel(allEvents = D.events) {
-    // Aynı gün: al → karşılık → değersiz (hedefli) → tahsilat → çıkar (kâhin dili §4.15; programla aynı — 15.10.2026).
-    const ORDER = { take: 0, provision: 1, writeoff: 2, credit: 3, release: 4 };
-    const orderOf = e => (e.kind === "credit" && e.target ? ORDER.writeoff : ORDER[e.kind]);
-    const state = new Map();
-    const out = { open: 0, provision: 0, groundless: 0, expense: 0, loss: 0, records: state, writeOffOverflow: 0 };
-    for (const party of doubtfulCustomers) {
-      const events = allEvents.filter(e => e.party === party.id).sort((a, b) => (a.date === b.date ? orderOf(a) - orderOf(b) || a.seq - b.seq : a.date < b.date ? -1 : 1));
-      const open = [];
-      for (const e of events) {
-        if (e.kind === "take") {
-          state.set(e.id, { remaining: e.cents, provision: 0, closed: false, party: party.id });
-          open.push(e.id);
-        } else if (e.kind === "provision") {
-          const s = state.get(e.recordId);
-          if (s && !s.closed) { s.provision += e.cents; out.expense += e.cents; }
-        } else if (e.kind === "release") {
-          const s = state.get(e.recordId);
-          // releasedCents: çıkarma anındaki kalan = programın "Şüpheliden Çıkar" başlığı (silme benzetiminde karşılaştırılır).
-          // Ürünle aynı (doubtful-gl release): tahsilatla kapanmış kayıtta da çıkar işlenir → çıkarılan 0, çıkarma günü düşen tahsilat toleransa girer.
-          if (s && !s.released) {
-            s.released = true;
-            s.releasedCents = s.remaining;
-            s.collectedOnCloseDay = s.lastCreditDate === e.date ? (s.collectedSameDay || 0) : 0;
-            if (!s.closed) { s.remaining = 0; out.groundless += s.provision; s.provision = 0; s.closed = true; open.splice(open.indexOf(e.recordId), 1); }
-          }
-        } else if (e.target) {
-          const s = state.get(e.target);
-          if (s && !s.closed && s.remaining > 0) {
-            const part = Math.min(e.cents, s.remaining);
-            const used = Math.min(part, s.provision);
-            s.remaining -= part; s.provision -= used; out.loss += part - used;
-            if (e.cents > part) out.writeOffOverflow += e.cents - part;
-            if (s.remaining === 0) { s.closed = true; open.splice(open.indexOf(e.target), 1); }
-          } else { out.loss += e.cents; out.writeOffOverflow += e.cents; }
-        } else {
-          let left = e.cents;
-          for (const id of [...open]) {
-            if (left <= 0) break;
-            const s = state.get(id);
-            const part = Math.min(left, s.remaining);
-            s.remaining -= part; left -= part;
-            s.collectedSameDay = s.lastCreditDate === e.date ? (s.collectedSameDay || 0) + part : part;
-            s.lastCreditDate = e.date;
-            if (s.provision > s.remaining) { out.groundless += s.provision - s.remaining; s.provision = s.remaining; }
-            if (s.remaining === 0) { s.closed = true; open.splice(open.indexOf(id), 1); }
-          }
-        }
-      }
-    }
-    for (const s of state.values()) { out.open += s.remaining; out.provision += s.provision; }
-    return out;
-  }
+  const doubtfulModel = (events = D.events) => doubtfulModelOf(events, doubtfulCustomers);
   const doubtfulOpenOf = party => [...doubtfulModel().records.values()].filter(s => s.party === party).reduce((sum, s) => sum + s.remaining, 0);
   const doubtfulRoom = party => (M.cari.get(party) || 0) - doubtfulOpenOf(party);
   /**
@@ -454,14 +500,16 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
     if (M.pendingS206.length) {
       const byId = new Map(plans.map(p => [p.id, p]));
       for (const pending of M.pendingS206.splice(0)) {
+        let gone = 0;
         for (const [id, m] of pending.cards) {
           const got = byId.get(id);
           if (got && m.status === "active" && got.status === "closed" && centsOf(got.totals.total) === centsOf(ownPaidOf(got)) && centsOf(ownPaidOf(got)) === m.paid) {
             m.status = "closed";
+            gone += m.total - centsOf(got.totals.total);
             m.total = centsOf(got.totals.total);
           }
         }
-        for (const [pl] of trimCovers(pending.accountId, { closed: false })) if (planLeft(pl) === 0) pl.status = "closed";
+        await settleCovers(pending.accountId, pending.many, gone);
       }
     }
     const seen = new Set();
@@ -700,8 +748,10 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
         else if (sum(rep, "Matrah") !== sumOf("tryNet") || sum(rep, "KDV") !== sumOf("tryVat") || sum(rep, "Ödenecek") !== sumOf("tryPayable")) problems.push(`${id} ${from}–${to}: matrah/KDV/ödenecek ${tl(sum(rep, "Matrah"))}/${tl(sum(rep, "KDV"))}/${tl(sum(rep, "Ödenecek"))} · model ${tl(sumOf("tryNet"))}/${tl(sumOf("tryVat"))}/${tl(sumOf("tryPayable"))}`);
       }
       const kdv = await rc("kdv-ozeti", from, to);
-      const out391 = inRange(["sale", "smm"]).reduce((t, x) => t + x.tryVat - x.tryWithheld, 0) - inRange(["sale_return"]).reduce((t, x) => t + x.tryVat - x.tryWithheld, 0);
-      const in191 = inRange(["purchase"]).reduce((t, x) => t + x.tryVat, 0) - inRange(["purchase_return"]).reduce((t, x) => t + x.tryVat, 0);
+      // 2.5.5 S-MMI-1 = A — BEKLENTİ BİLEREK DEĞİŞTİ: iptal edilen belge kendi gününde kalır, iptal gününde eksi ikinci kez sayılır (önceden iki yerde de yoktu). Fatura raporları AYNEN.
+      const kdvOf = (kinds, of) => [...M.invoices.values()].filter(x => kinds.includes(x.kind) && (x.status === "issued" || x.cancelDate)).reduce((t, x) => t + (x.date >= from && x.date <= to ? of(x) : 0) - (x.cancelDate >= from && x.cancelDate <= to ? of(x) : 0), 0);
+      const out391 = kdvOf(["sale", "smm"], x => x.tryVat - x.tryWithheld) - kdvOf(["sale_return"], x => x.tryVat - x.tryWithheld);
+      const in191 = kdvOf(["purchase"], x => x.tryVat) - kdvOf(["purchase_return"], x => x.tryVat);
       if (centsOfText(kdv.summary.find(([k]) => k.startsWith("Hesaplanan"))?.[1]) !== out391) problems.push(`KDV Özeti ${from}–${to}: hesaplanan ${kdv.summary.find(([k]) => k.startsWith("Hesaplanan"))?.[1]} · model ${tl(out391)}`);
       if (centsOfText(kdv.summary.find(([k]) => k.startsWith("İndirilecek"))?.[1]) !== in191) problems.push(`KDV Özeti ${from}–${to}: indirilecek ${kdv.summary.find(([k]) => k.startsWith("İndirilecek"))?.[1]} · model ${tl(in191)}`);
     }
@@ -770,18 +820,45 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
   // Dönüş: kart → kesilen tutar (iade faturası bunu saklar; iade iptal edilince kart aynı tutarda geri büyür — programın
   // payment_json.coverCuts kuralı, 2.0.24 G3).
   // 2.5.0 S234 = A: iade / stok iadesi yolunda Borçta Kalsın ile kapatılmış kart da kırpılır; İPTAL yolu (closed: false) kapalı kartı bugünkü gibi atlar (S226 = C).
-  function trimCovers(accountId, { closed = true } = {}) {
-    const cuts = new Map();
-    const covering = [...M.plans.values()].filter(p => p.accountId === accountId && p.covers && !p.invoiceId && (p.status === "active" || (closed && p.status === "closed")));
-    let excess = covering.reduce((s, p) => s + planLeft(p), 0) - Math.max(0, M.cari.get(accountId));
-    for (const p of covering.sort((a, b) => b.order - a.order)) {
-      if (excess <= 0) break;
-      const cut = Math.min(excess, planLeft(p), p.total);
-      p.total -= cut;
-      excess -= cut;
-      if (cut > 0) cuts.set(p, (cuts.get(p) || 0) + cut);
-    }
+  // 2.5.5 (S-C5C-4 = A): birden çok kartta kartın ölçüsü en çok tahsil edilmemiş kısmıdır (kart seçilmeden alınan paranın kapattığı taksit açık sayılmaz); tek kartta kartın kendi kalanı.
+  // before: ölçünün iadeden ÖNCE okunmuş hâli (stok iadesi). Kart küçülünce kesilen borç kart dışı kalır ve kart seçilmeden alınan parayı kendine çeker; ölçü iadeden SONRA okunursa kartın
+  // tahsil edilmiş kısmı eksik görünür ve model kartı fazla keser (Uzun Doğrulama 2.5.5, tohum 4 işlem 2304).
+  async function trimCovers(accountId, { closed = true, before = null } = {}) {
+    const cards = [...M.plans.entries()].filter(([, p]) => p.accountId === accountId && p.covers && !p.invoiceId && (p.status === "active" || (closed && p.status === "closed")));
+    const shown = cards.length > 1 ? before || await shownPlans(accountId) : new Map();
+    const cuts = coverCuts(cards, new Map([...shown].map(([id, row]) => [id, row.paid])), M.cari.get(accountId));
+    for (const [p, cut] of cuts) p.total -= cut;
     return cuts;
+  }
+  // Kartlara sayılabilecek para (üst sınır): kart seçilmeden alınan tahsilat ve çek, faturayla peşin alınan (iadesi faturayı aşınca avansa döner), kartların kendi tahsilatı, öbür kartların
+  // fazla tahsilatı (avans).
+  const cashOf = accountId => {
+    let cash = 0;
+    for (const e of M.entries) if (e.accountId === accountId && e.kind === "in") cash += e.amount;
+    for (const c of M.cheques.values()) if (c.accountId === accountId && c.direction === "in") cash += c.amount;
+    for (const inv of M.invoices.values()) if (inv.accountId === accountId && inv.status === "issued") for (const row of inv.cashRows || []) if (row.kind === "in") cash += row.amount;
+    for (const p of M.plans.values()) if (p.accountId === accountId) cash += p.covers && !p.invoiceId && p.status === "active" ? Math.min(p.total, Math.max(0, p.paid)) : Math.max(0, p.paid - p.total);
+    return cash;
+  };
+  const openCovers = accountId => [...M.plans.values()].filter(p => p.accountId === accountId && p.covers && !p.invoiceId && p.status === "active").length;
+  // İptalden sonraki küçülme (S206 = A: kalanı 0'a inen kart kapanır). Tek kartta karşılaştırma kuruşu kuruşuna; birden çok kartta tutmayan sonuç coverSettled'dan geçerse benimsenir ve SAYILIR
+  // (report.coverCancel: kesilen, benimsenen — ders 62). many: iptalden önce birden çok açık kart vardı; kalanı küçülmeyle 0'a inip kapanan aday kart S206 kapanışından ayırt edilemez, o yüzden
+  // geriye tek kart kalsa da ölçü çok kartlı olabilir.
+  async function settleCovers(accountId, many, gone = 0) {
+    const cards = [...M.plans.entries()].filter(([, p]) => p.accountId === accountId && p.covers && !p.invoiceId && p.status === "active");
+    const was = new Map(cards.map(([, p]) => [p, p.total]));
+    const cash = cashOf(accountId);
+    await trimCovers(accountId, { closed: false });
+    if (many && cards.length) {
+      const shown = await shownPlans(accountId);
+      const rows = cards.map(([id, p]) => ({ p, order: p.order, paid: p.paid, was: was.get(p), now: shown.get(id)?.total ?? p.total, shown: shown.get(id)?.paid }));
+      if (rows.some(row => row.now < row.was || row.p.total < row.was)) report.coverCancel.cut += 1;
+      if (rows.some(row => row.now !== row.p.total) && coverSettled(rows, M.cari.get(accountId), cash, gone)) {
+        report.coverCancel.adopted += 1;
+        for (const row of rows) row.p.total = row.now;
+      }
+    }
+    for (const [p, total] of was) if (p.total < total && planLeft(p) === 0) p.status = "closed";
   }
 
   // ---------- Fatura (v2.0.15): bağımsız model ----------
@@ -910,7 +987,7 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
     return null;
   }
   // Kesilen faturanın etkilerini modele yazar (program yanıtındaki kalem, çek ve kart kimlikleriyle).
-  function applyInvoice({ kind, day, accountId, lines, calc, pay, data, opts, number, series, originalId = "" }) {
+  async function applyInvoice({ kind, day, accountId, lines, calc, pay, data, opts, number, series, originalId = "" }) {
     const inv = { id: data.id, kind, accountId, date: day, number: data.number || number || "", series, tryNet: calc.tryNet, tryVat: calc.tryVat, tryWithheld: calc.tryWithheld, tryPayable: calc.tryPayable, status: "issued", lines: [], opts, cariFx: [], cashRows: [], moves: [], chequesCreated: [], endorsed: [], planId: "", rest: pay.left, originalId, returned: new Map() };
     // 2.5.2 KİLİT TUR 4b-4 — MODEL KURALI (yalnız karar metinlerinden; programın kodundan formül / koşul kopyalanmadı — ders 5, 40):
     //   S-KS35-2 = A (KULLANICI 03.12.2026 14:12 UTC, AYNEN: "ÖNERİLERİNİ UYGULA"): "kilitten sonra yazılan bağlı iade kilitli dönemdeki taksitli faturanın KENDİ kartını da küçültmez; iade L
@@ -973,7 +1050,7 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
         pl.slack = (pl.slack || 0) + calc.tryPayable;
         pl.slackBy = inv;
       }
-      inv.coverCuts = trimCovers(accountId);
+      inv.coverCuts = await trimCovers(accountId);
       // Model kapsamı (FIFO) tutmaz: genel kırpmayı en yeni karttan yapar; program önce iadenin asıl faturasını kapsayan kartı küçültür.
       // Modelin kestiği kartı program kesmemiş olabilir → o kartta program değeri model + bu kesinti kadar yukarıda olabilir (over).
       for (const [pl, cut] of inv.coverCuts) pl.over = (pl.over || 0) + cut;
@@ -1027,7 +1104,7 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
     if (bankBlocked) return ["cash-negative"];
     return null;
   }
-  function applyCancel(inv) {
+  async function applyCancel(inv, answer = null) {
     for (const [acc, cents] of inv.cariFx) cariAdd(acc, -cents);
     for (const row of inv.cashRows) { M.kasa[row.method] -= row.kind === "in" ? row.amount : -row.amount; M.invCash.splice(M.invCash.indexOf(row), 1); }
     for (const m of inv.moves) { M.stok.set(m.itemId, M.stok.get(m.itemId) - (m.kind === "in" ? m.qty : -m.qty)); M.moves.splice(M.moves.indexOf(m), 1); }
@@ -1049,8 +1126,9 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
     // ardından kırpma (ikinci yarı — trimCovers) yapılır (programın sırası: önce kapanış, sonra kırpma). Aday olmayan kartta kapanış yine uyuşmazlıktır.
     if (inv.kind === "sale" || inv.kind === "smm") {
       const candidates = [...M.plans.entries()].filter(([, p]) => p.accountId === inv.accountId && p.covers && !p.invoiceId && p.status === "active" && p.order > (inv.planSeqAt ?? Infinity));
-      if (candidates.length) M.pendingS206.push({ accountId: inv.accountId, cards: candidates });
-      else for (const [pl] of trimCovers(inv.accountId, { closed: false })) if (planLeft(pl) === 0) pl.status = "closed";
+      const many = openCovers(inv.accountId) > 1;
+      if (candidates.length) M.pendingS206.push({ accountId: inv.accountId, cards: candidates, many });
+      else await settleCovers(inv.accountId, many);
     }
     // İade iptali: iadenin küçülttüğü Mevcut Borç kartları aynı tutarda geri büyür (silinmiş kart değişmez; 2.5.0 S234 = A: Borçta Kalsın ile kapatılmış kart da büyür —
     // motorun kapalı kartları güncel kodla kapatılır; iptalle kapanmış kartın kalanı 0, kesimi de yok).
@@ -1064,6 +1142,8 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
       for (const l of inv.lines) orig.returned.set(l.originLineId, (orig.returned.get(l.originLineId) || 0) - l.qty);
     }
     inv.status = "cancelled";
+    // Ters kaydın günü: bugün; geçen yılın belgesinde o yılın 31 Aralık'ı (S-255-1 = A). 2.5.4 ve öncesinin kodu (motor onları da sürer) ters kayıt yazmaz: iki yerde de yok.
+    if (answer && "cancelEntryNotice" in answer) inv.cancelDate = [T > inv.date ? T : inv.date, `${inv.date.slice(0, 4)}-12-31`].sort()[0];
     if (inv.kind === "sale_return" && inv.originalId) syncOwn(M.plans.get(M.invoices.get(inv.originalId)?.planId));
   }
   // İade kalemleri: asıl faturanın iade edilebilir kalanından.
@@ -1426,6 +1506,7 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
         // Müşteriye havaleyle iade: satışın hesabından (bağlıysa) ya da %60 bir hesaptan; K7 (bankadan çıkış).
         const b = pay === "cash" && amount > 0 && method === "bank" ? (src.bankId ? banks.find(x => x.id === src.bankId) : bindBank("bank")) : null;
         const kk = k7(b ? [{ bankId: b.id, cents: -amount, date: day }] : [], day);
+        const before = pay === "account" ? await shownPlans(src.accountId) : null;
         const r = await api("POST", `/api/workspace/stock/${src.itemId}/moves`, { kind: "in", reason: "return", qty: qtyText(qty), unitPrice: priceText(src.price4), pay, method, accountId: src.accountId, date: day, cashForce: force, ...boundBody(b, kk.negativeOk) });
         if (amount === 0) return expectReject(r, null, kind);
         if (pay === "cash" && negative(r, [[method, amount, day]], force, kind)) return;
@@ -1435,7 +1516,7 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
         if (pay === "cash") M.kasa[method] -= amount;
         else {
           cariAdd(src.accountId, -amount);
-          trimCovers(src.accountId);
+          await trimCovers(src.accountId, { before });
         }
         M.moves.push({ id: r.data.moveId, itemId: src.itemId, kind: "in", qty, price4: src.price4, pay, method, accountId: src.accountId, amount, stored: amount, reason: "return", date: day, bankId: b?.id || "" });
         return;
@@ -1485,7 +1566,7 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
       case "kart": {
         // Yeni borç kartı ya da mevcut borcu taksitlendiren kart. Kayıt Tarihi bugünkü çizelge günü; ilk vade ondan sonra.
         const covers = R.chance(0.5);
-        const free = uncovered(cust.id);
+        const free = await uncovered(cust.id);
         const firstDue = addDays(day, R.int(0, 40));
         if (covers && free <= 0) {
           const r = await api("POST", "/api/workspace/plans", { name: cust.name, accountId: cust.id, total: "100", count: 2, firstDue, registeredOn: day, coversBalance: true });
@@ -1712,7 +1793,7 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
         const want = cancelRejection(inv, { force, cashForce, bankBlocked: kk.negative && !(kk.negativeOk || cashForce) });
         if (want) return expectReject(r, want, `${kind}/${inv.kind}`);
         mustOk(r, kind);
-        applyCancel(inv);
+        await applyCancel(inv, r.data);
         return;
       }
       case "fatura-taslak": {
@@ -1728,7 +1809,7 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
           if (want) { M.drafts.set(draft.id, draft); return expectReject(r, want, `${kind}/kes`); }
           mustOk(r, kind);
           if (centsOf(r.data.tryPayable) !== draft.calc.tryPayable) throw Object.assign(new Error(`taslaktan kesilen ${r.data.number}: program ${r.data.tryPayable} · model ${tl(draft.calc.tryPayable)}`), { unexpected: true });
-          applyInvoice({ kind: "sale", day, accountId: draft.accountId, lines: draft.lines, calc: draft.calc, pay, data: r.data, opts: draft.opts, series: "paper" });
+          await applyInvoice({ kind: "sale", day, accountId: draft.accountId, lines: draft.lines, calc: draft.calc, pay, data: r.data, opts: draft.opts, series: "paper" });
           return;
         }
         const lines = saleLines(R.int(1, 2));
@@ -2488,10 +2569,10 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
       const opts = { incl: false, disc: 0, stop: 0, rate6: 1_000_000 };
       const calc = modelInvoice(lines, opts);
       const pay = { cash: [{ amount: calc.tryPayable, method: "card" }], cheques: [], endorse: [], rest: "open", installments: null, dueDate: "", left: 0 };
-      jobs.push(api("POST", "/api/workspace/invoices", { kind: "sale", accountId: c.id, issueDate: T, lines: lines.map(linePayload), payment: paymentPayload(pay), force: true }).then(r => {
+      jobs.push(api("POST", "/api/workspace/invoices", { kind: "sale", accountId: c.id, issueDate: T, lines: lines.map(linePayload), payment: paymentPayload(pay), force: true }).then(async r => {
         mustOk(r, "eşzamanlı fatura");
         if (centsOf(r.data.tryPayable) !== calc.tryPayable) throw new Error(`eşzamanlı fatura ${r.data.number}: ${r.data.tryPayable} · model ${tl(calc.tryPayable)}`);
-        applyInvoice({ kind: "sale", day: T, accountId: c.id, lines, calc, pay, data: r.data, opts, series: "paper" });
+        await applyInvoice({ kind: "sale", day: T, accountId: c.id, lines, calc, pay, data: r.data, opts, series: "paper" });
       }));
     }
     const results = await Promise.allSettled(jobs);

@@ -1,0 +1,38 @@
+{
+  "ad": "kucuk-e2-dokunmadan-eski",
+  "komut": "env DEPO=/root/destek-ortam/kucuk-e2/eski EKRAN_DIR=/root/destek-ortam/kucuk-e2/ekran-dge YALNIZ=kisiye-ozel-yetki node test/e2e/senaryo-dokunmadan-genel.mjs",
+  "commit": "181d9c5943309f92b64eeaf7889b90ca4ca7a25d",
+  "dal": "worktree-agent-a12531a80d4e42b9a",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T07:27:27.924Z",
+  "sure_sn": 19.5,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "senaryo",
+    "toplam": 15,
+    "gecen": 14,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "Kişiye özel yetki (eski ekranın çıkardığı yetkiler) (1): hiçbir bilgi değişmedi",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/kucuk-e2/kanit/2026-12-24/kucuk-e2-dokunmadan-eski.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a12531a80d4e42b9a",
+  "ham_cikti_sha256": "818fddbd2aa7bee81bf11b5fe0261a69184f737f1959bd61798f49a3fe380099",
+  "ham_cikti_bayt": 2042
+}

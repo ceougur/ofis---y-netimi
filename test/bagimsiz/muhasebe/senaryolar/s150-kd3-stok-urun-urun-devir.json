@@ -64,8 +64,10 @@
    "dg/urunler/U1/miktar": "5",
    "dg/urunler/U2/deger": 10000,
    "dg/urunler/U2/miktar": "3",
+   "dg/urunler/U3/birim": "500",
    "dg/urunler/U3/deger": 0,
    "dg/urunler/U3/miktar": "-2",
+   "dg/uyarilar": [],
    "redler": []
   }
  },

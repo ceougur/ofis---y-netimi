@@ -1,0 +1,43 @@
+{
+  "ad": "fatura-1-mutabakat",
+  "komut": "node --disable-warning=ExperimentalWarning test/mutabakat/kos.mjs --islem 1200 --tohum 255 --tohumlar 2 --her 25",
+  "commit": "f89c9a0ecc18aa6727609348afae5d367d89cea1",
+  "dal": "worktree-agent-a92c8f8c98b1a965d",
+  "kirli": 0,
+  "izlenmeyen": 11,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T12:19:00.726Z",
+  "sure_sn": 155.9,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "mutabakat",
+    "toplam": 2,
+    "gecen": 1,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "işlem 192 taksit-tahsil: taksit-tahsil: yanlış ret 409 {\"ok\":false,\"error\":\"Bu taksit kartı kapatıldı (Kartı Kapat); kapalı karta tahsilat girilmez, yeni tahsilat yazılmaz. Parayı cari kartından (taksit kartı seçmeden) tahsilat olarak yazın ya da kartı önce Yeniden Aç ile açın.\",\"code\":\"plan-closed\"",
+      "konum": "",
+      "hata": ""
+    },
+    {
+      "ad": "UYUŞMAZLIK (1):",
+      "konum": "",
+      "hata": ""
+    }
+  ],
+  "ham_cikti": "../../../../../../root/destek-ortam/fatura-1/kanit/2026-12-24/fatura-1-mutabakat.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a92c8f8c98b1a965d",
+  "ham_cikti_sha256": "814ab7ef1660a7afe0eb34c82c293296d54d2db339b79f69a2a093a071fc8cce",
+  "ham_cikti_bayt": 5971
+}

@@ -159,7 +159,7 @@ describe("Ç6-HESAP Bilanço okuma ucu — Kapanış Fişi ve ters kaydı (progr
   });
   after(() => ctx?.server.close());
 
-  it("kapanmamış 2025 → Geçmiş Yıllar 570 kısmı; Kapanış Fişi → 590 (V.F), Geçmiş Yıllar boş; ters kayıt → yeniden kapanmamış; her durumda Aktif = Pasif", async () => {
+  it("kapanmamış 2025 → Geçmiş Yıllar 570 kısmı; Kapanış Fişi → 590 (Geçmiş Yıllar Kârları, 2025), Kapanmamış boş; ters kayıt → yeniden kapanmamış; her durumda Aktif = Pasif", async () => {
     const open = await must("kapanmamış", api.get(`${FS}/balance-sheet?date=2026-06-30`));
     assert.deepEqual(open.hesaplanmis.gecmisYillar, [{ yil: 2025, tutarMinor: 80000, tahmini: false }]);
     assert.deepEqual([open.hesaplanmis.donemNetKari.tutarMinor, open.toplamlar.aktifMinor, open.toplamlar.farkMinor], [50000, 130000, 0]);
@@ -170,8 +170,10 @@ describe("Ç6-HESAP Bilanço okuma ucu — Kapanış Fişi ve ters kaydı (progr
     const closed = await must("kapanmış", api.get(`${FS}/balance-sheet?date=2026-06-30`));
     assert.deepEqual(closed.hesaplanmis.gecmisYillar, []);
     assert.equal(closed.smm.closedYear, 2025);
-    assert.equal(itemOf(closed, "V.F").hesaplar.find(row => row.hesap === "590").tutarMinor, 80000);
-    assert.deepEqual([itemOf(closed, "V.F").tutarMinor, closed.toplamlar.farkMinor], [130000, 0]);
+    // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.5 tablo-2 H1; S-1 = A): 2025'in 800'ü 2026'nın tablosunda geçmiş yılın kârıdır; dönem kaleminde yalnız 2026'nın 500'ü. Özkaynak toplamı aynı.
+    const prior = itemOf(closed, "V.D").hesaplar.find(row => row.hesap === "590");
+    assert.deepEqual([prior.tutarMinor, prior.yil, prior.ad], [80000, 2025, "Önceki Yıl Kârı — Dağıtılmamış (2025)"]);
+    assert.deepEqual([itemOf(closed, "V.F").tutarMinor, itemOf(closed, "V.F").hesaplar.some(row => row.hesap === "590"), closed.toplamlar.farkMinor], [50000, false, 0]);
     assert.ok(!closed.kesinDegil.some(row => row.kod === "kapanmamis-yil"));
     ctx.app.context.ledger.vouchers.reverse(USER, voucher.id, { date: "2026-01-05", requestKey: "c6h2-kapanis-2025-ters" });
     const reversed = await must("ters kaydedildi", api.get(`${FS}/balance-sheet?date=2026-06-30`));

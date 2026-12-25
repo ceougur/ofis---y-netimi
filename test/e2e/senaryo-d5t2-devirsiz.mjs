@@ -259,7 +259,23 @@ try {
   yeni = await snapshot("yeni", YENI);
   for (const name of Object.keys(eski.ekran)) {
     const a = JSON.stringify(eski.ekran[name]);
-    const b = JSON.stringify(yeni.ekran[name]);
+    // 2.5.5: Rapor Merkezi'nin sol listesine üç rapor eklendi, bir ad kısaldı. Bilinen farklar tek tek geri alınır (her biri tam bir kez bulunmalı); kalan sayfa eskiyle aynı olmalı.
+    let b = JSON.stringify(yeni.ekran[name]);
+    if (name === "KDV Özeti") {
+      const madde = (id, ad) => JSON.stringify(` <button type="button" class="hof-rc-item " data-report="${id}" aria-current="false">${ad}</button>`).slice(1, -1);
+      const grup = JSON.stringify('<div class="hof-rc-group"><p><span aria-hidden="true">•</span>Mali Tablolar</p>').slice(1, -1);
+      const farklar = [
+        ["<b>67</b> hazır rapor<small>11 bölüm", "<b>64</b> hazır rapor<small>10 bölüm"],
+        [`${grup}${madde("gelir-tablosu", "Gelir Tablosu").trim()}${madde("bilanco", "Bilanço").trim()}</div>`, ""],
+        [madde("buyuk-defter", "Büyük Defter").trim(), ""],
+        [">Tablo Verisi</button>", ">Tablo Verisi (açık veri oturumu)</button>"]
+      ];
+      for (const [simdi, once] of farklar) {
+        const kez = b.split(simdi).length - 1;
+        ok(kez === 1, `KDV Özeti: 2.5.5'in bilinen liste farkı bir kez var (${simdi.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim()}) — ${kez}`);
+        b = b.replace(simdi, () => once);
+      }
+    }
     ok(a === b && !a.includes('"(yok)"') === !b.includes('"(yok)"'), `${name}: DOM eskiyle aynı (${a.length} karakter)`);
     if (a !== b) {
       let i = 0;
@@ -268,7 +284,9 @@ try {
     }
     // İstekler: YENİ kodun her devir isteği ESKİ kodda da var (çoklu küme); bilinçli tek fark yönetici olmayan kullanıcının şirket menüsü (arsiv-bilgi +1).
     const yetkisiz = name === "yetkisiz ana sayfa";
-    const kalan = [...eski.istek[name], ...(yetkisiz ? ["/api/admin/devir/arsiv-bilgi"] : [])];
+    // 2.5.4 (devir 3.4): Yıl Sonu Devri sayfası son Devri Geri Al'ın sonucunu okur (yalnız okuma, +1 istek; başka sayfada OKUNMAZ).
+    const sonucOkur = name === "Yıl Sonu Devri" ? ["/api/admin/devir/geri-al/sonuc"] : [];
+    const kalan = [...eski.istek[name], ...(yetkisiz ? ["/api/admin/devir/arsiv-bilgi"] : []), ...sonucOkur];
     const fazla = yeni.istek[name].filter(url => {
       const at = kalan.indexOf(url);
       if (at < 0) return true;

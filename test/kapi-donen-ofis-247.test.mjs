@@ -6,6 +6,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import * as kapiModulu from "../bulut/kapi/kapi.mjs";
+import { ofisiSil } from "../bulut/kapi/temizlik.mjs";
 import { ecdsaImzala, mesaj, sha256Hex } from "../server/lib/kapi-protokol.mjs";
 import { kapiIstemcisi } from "../server/lib/mobile-ozet.mjs";
 import { cihaz, lisansAnahtari, ofisAnahtari } from "./kapi-ortak.mjs";
@@ -199,13 +200,15 @@ describe("dar kontrol K1 — dönen ofis", () => {
     assert.equal(gecen, 3, "dönen ofisin P5 cihazları geçmeli");
   });
 
-  it("(a/e) aynı makinede iki canlı kurulum sırayla yeniden kaydolur: her an en çok 3 cihaz; günde en çok ofisDegisimGunluk el değişimi, sonra 429; etkin olmayanın tüneli kalmaz", async () => {
+  it("(a/e) aynı makinede iki canlı kurulum sırayla yeniden kaydolur: her an en çok 3 cihaz; ilk kurulan geri döner, dönüşten sonra öbürü 429 alır; etkin olmayanın tüneli kalmaz", async () => {
     const c = ortam();
     const M = makine(4);
     const a = await c.yeniOfis(M, 3);
     const b = await c.yeniOfis(M, 3);
     const t0 = await c.tunel(b.ofis);
     assert.equal(t0.status, 200);
+    // Beklenti 24.12.2026'da değişti (önceden günde ofisDegisimGunluk el değişimi): iki canlı kurulumda ilk kurulan (yerleşik) bir kez geri döner ve kalır;
+    // öbürü sonraki 24 saat makineyi devralamaz. "Aynı anda en çok 3 cihaz" ve "en çok bir tünel" değişmez.
     let kabul = 2; // iki ilk kayıt: ikisi de değişim
     let hiz = 0;
     let sahip = b;
@@ -225,8 +228,9 @@ describe("dar kontrol K1 — dönen ofis", () => {
       assert.ok(gecen <= 3, `tur ${i}: aynı anda ${gecen} cihaz geçiyor`);
     }
     console.log("kabul edilen el değişimi:", kabul, "429:", hiz, "tünel:", cf.tunnels.filter(t => [a, b].some(o => t.name === `destekofis-${o.ofis.id}`)).length);
-    assert.equal(kabul, KAPI_HIZ.ofisDegisimGunluk, "günlük değişim sınırı");
-    assert.equal(hiz, 15 - (KAPI_HIZ.ofisDegisimGunluk - 2) / 2, "sınırdan sonra yalnız sahip olmayan 429 alır");
+    assert.equal(kabul, 3, "a, b ve a'nın dönüşü");
+    assert.equal(sahip, a, "yerleşik ofis kalır");
+    assert.equal(hiz, 15, "dönüşten sonra yalnız öbür kurulum 429 alır");
     assert.ok(cf.tunnels.filter(t => [a, b].some(o => t.name === `destekofis-${o.ofis.id}`)).length <= 1, "en çok bir tünel");
   });
 
@@ -283,5 +287,132 @@ describe("dar kontrol K1 — dönen ofis", () => {
     assert.equal(r.code, "kapi-cihaz");
     assert.equal(CIHAZ_CEREZI in kavanoz, false, "silinen cihazın çerezi silinir");
     assert.equal(await c.gecenCihaz([a, b]), 2);
+  });
+});
+
+describe("yerleşik ofis: geri dönüş ve dönüşten sonraki koruma", () => {
+  const DK = 60_000;
+  const GUN = 86_400_000;
+  const SAAT = 3_600_000;
+  const kod = r => (r.ok ? 200 : `${r.status} ${r.code}`);
+  const RET = "429 kapi-hiz";
+  const kur = async (M, tel = 1) => {
+    const c = ortam();
+    const asil = await c.yeniOfis(M, tel);
+    assert.equal(asil.kayit.ok, true, "ön koşul: asıl ofis kayıtlı");
+    c.ilerle(DK);
+    return { c, asil };
+  };
+  const nesne = async (c, M) => (await c.env.OZET.get(`makine/${M}.json`)).json();
+
+  it("asıl → başka → asıl kabul, sonra başkası 429; asılın telefonları yeniden eşlemesiz geçer", async () => {
+    const M = makine(21);
+    const { c, asil } = await kur(M, 3);
+    const baska = await c.yeniOfis(M, 2);
+    assert.equal(baska.kayit.ok, true, "yeniden kurulum hemen kabul");
+    c.ilerle(DK);
+    assert.equal(kod(await c.kayit(asil.ofis, M, asil.tels)), 200, "asıl ofis döner");
+    c.ilerle(DK);
+    assert.equal(kod(await c.kayit(baska.ofis, M, baska.tels)), RET, "dönüşten sonra öbür kurulum");
+    assert.equal(kod((await c.yeniOfis(M, 1)).kayit), RET, "dönüşten sonra yepyeni kurulum");
+    for (const tel of asil.tels) assert.equal((await c.okuma(asil.ofis, tel)).code, "kapi-ozet-yok", "asıl ofisin telefonu kapıdan geçer");
+    assert.equal(await c.gecenCihaz([asil, baska]), 3);
+  });
+
+  it("başka kurulumlar günlük değişim hakkını bitirse de asıl ofis döner; dönüşü hakka sayılmaz", async () => {
+    const M = makine(22);
+    const { c, asil } = await kur(M);
+    for (let i = 1; i < KAPI_HIZ.ofisDegisimGunluk; i += 1) assert.equal((await c.yeniOfis(M)).kayit.ok, true, `${i + 1}. değişim`);
+    assert.equal(kod((await c.yeniOfis(M)).kayit), RET, "ön koşul: günlük hak bitti");
+    assert.equal(kod(await c.kayit(asil.ofis, M, asil.tels)), 200, "asıl ofis hak bitmişken de döner");
+    assert.deepEqual((await nesne(c, M)).degisim.n, KAPI_HIZ.ofisDegisimGunluk, "dönüş sayılmaz");
+    assert.equal((await c.okuma(asil.ofis, asil.tels[0])).code, "kapi-ozet-yok");
+  });
+
+  it("koruma geçen süreyle ölçülür: 23 saat 58 dk sonra 429, 24 saat 1 dk sonra kabul", async () => {
+    const M = makine(23);
+    const { c, asil } = await kur(M);
+    const baska = await c.yeniOfis(M);
+    assert.equal(kod(await c.kayit(asil.ofis, M)), 200);
+    c.ilerle(24 * SAAT - 2 * DK);
+    assert.equal(kod(await c.kayit(baska.ofis, M)), RET);
+    c.ilerle(3 * DK);
+    assert.equal(kod(await c.kayit(baska.ofis, M)), 200);
+  });
+
+  it("İstanbul gün dönümü korumayı bitirmez: dönüş 23:59, başka kurulum 00:01'de 429", async () => {
+    const M = makine(24);
+    const { c, asil } = await kur(M);
+    const baska = await c.yeniOfis(M);
+    c.ilerle(Date.parse("2026-11-18T23:59:00+03:00") - c.now());
+    assert.equal(kod(await c.kayit(asil.ofis, M)), 200);
+    c.ilerle(2 * DK);
+    assert.equal(kod(await c.kayit(baska.ofis, M)), RET);
+    c.ilerle(24 * SAAT);
+    assert.equal(kod(await c.kayit(baska.ofis, M)), 200, "ertesi gece");
+  });
+
+  it("makineyi 59 gün 23 saat tutan kurulum yerleşik olmaz, 60 gün tutan olur", async () => {
+    for (const [i, sure, yerlesik] of [[0, 60 * GUN - SAAT, "asil"], [1, 60 * GUN, "baska"]]) {
+      const M = makine(25 + i);
+      const { c, asil } = await kur(M);
+      const baska = await c.yeniOfis(M);
+      c.ilerle(sure);
+      assert.equal(kod(await c.kayit(asil.ofis, M)), 200, "asıl ofis her iki durumda bir kez döner");
+      c.ilerle(DK);
+      const r = await c.kayit(baska.ofis, M);
+      assert.equal(kod(r), yerlesik === "asil" ? RET : 200, `${sure / GUN} gün tuttuktan sonra`);
+      assert.equal((await nesne(c, M)).ev, (yerlesik === "asil" ? asil : baska).ofis.id);
+      if (yerlesik === "baska") assert.equal(kod(await c.kayit(asil.ofis, M)), RET, "yeni yerleşik ofis de korunur");
+    }
+  });
+
+  it("önceki biçimdeki makine nesnesinde (yerleşik alanı yok) o anki ofis yerleşik sayılır", async () => {
+    const M = makine(27);
+    const { c, asil } = await kur(M);
+    const { ev, evDonus, tunelIlk, tunelOfis, ...eski } = await nesne(c, M);
+    await c.env.OZET.put(`makine/${M}.json`, JSON.stringify(eski));
+    const baska = await c.yeniOfis(M);
+    assert.equal(baska.kayit.ok, true);
+    assert.equal(kod(await c.kayit(asil.ofis, M)), 200);
+    assert.equal(kod(await c.kayit(baska.ofis, M)), RET);
+    assert.equal((await nesne(c, M)).ev, asil.ofis.id);
+  });
+
+  it("araya giren ofis saatlik kayıt ve tünel hakkını bitirse de asıl ofisin kaydı ve tüneli kabul", async () => {
+    const M = makine(28);
+    const { c, asil } = await kur(M);
+    const baska = await c.yeniOfis(M);
+    for (let i = 0; i < KAPI_HIZ.tunelSaatlik; i += 1) assert.equal((await c.tunel(baska.ofis)).status, 200, `${i + 1}. tünel başvurusu`);
+    assert.equal((await c.tunel(baska.ofis)).code, "kapi-hiz", "ön koşul: saatlik tünel hakkı bitti");
+    let kayit = 0;
+    while (kayit <= KAPI_HIZ.kayitSaatlik && (await c.kayit(baska.ofis, M)).ok) kayit += 1;
+    assert.equal((await nesne(c, M)).kayit.n, KAPI_HIZ.kayitSaatlik, `ön koşul: saatlik kayıt hakkı bitti (${kayit})`);
+    assert.equal(kod(await c.kayit(asil.ofis, M)), 200, "asıl ofisin kaydı");
+    assert.equal((await c.tunel(asil.ofis)).status, 200, "asıl ofisin tüneli");
+  });
+
+  it("mobil kaydı silinmiş ofis (lisansı bitip yenilenen) makinesine döner ve yerleşik kalır", async () => {
+    const M = makine(29);
+    const { c, asil } = await kur(M);
+    const kayit = await c.env.OZET.get(`ofis/${asil.ofis.id}/meta.json`);
+    assert.equal(await ofisiSil(c.env, { veri: await kayit.json(), etag: kayit.etag }, { neden: "deneme", simdi: c.now() }), true, "ön koşul: kayıt silindi");
+    assert.deepEqual([(await nesne(c, M)).ofis, (await nesne(c, M)).ev], [null, asil.ofis.id], "eşleme boş, yerleşik ofis duruyor");
+    c.ilerle(DK);
+    assert.equal(kod(await c.kayit(asil.ofis, M)), 200);
+    const baska = await c.yeniOfis(M);
+    assert.equal(baska.kayit.ok, true);
+    assert.equal(kod(await c.kayit(asil.ofis, M)), 200);
+    assert.equal(kod(await c.kayit(baska.ofis, M)), RET);
+  });
+
+  it("kapıcının saati geri giderse koruma uygulanmaz (müşteri lehine)", async () => {
+    const M = makine(30);
+    const { c, asil } = await kur(M);
+    const baska = await c.yeniOfis(M);
+    c.ilerle(2 * SAAT);
+    assert.equal(kod(await c.kayit(asil.ofis, M)), 200);
+    c.ilerle(-SAAT);
+    assert.equal(kod(await c.kayit(baska.ofis, M)), 200);
   });
 });

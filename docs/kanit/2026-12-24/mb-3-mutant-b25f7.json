@@ -1,0 +1,32 @@
+{
+  "ad": "mb-3-mutant-b25f7",
+  "komut": "python3 /root/destek-ortam/mb-3/mutant.py B25F7 B25F8",
+  "commit": "47f7c38b493c9ac6c0f6ea93607316fc7627cbf6",
+  "dal": "worktree-agent-a5070ee30bb8b9e16",
+  "kirli": 1,
+  "izlenmeyen": 6,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T22:43:18.678Z",
+  "sure_sn": 1.1,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 2,
+    "gecen": 2,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "docs/kanit/2026-12-24/mb-3-mutant-b25f7.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a5070ee30bb8b9e16",
+  "ham_cikti_sha256": "79843f67efbd9483f7b440c17e0aed77583ef5e2146f9b0bd817f284d36df5e4",
+  "ham_cikti_bayt": 559
+}

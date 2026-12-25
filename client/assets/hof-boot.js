@@ -148,18 +148,80 @@
     }
   }
 
-  async function pushNotes(previousJson, nextJson) {
-    const before = parseNotes(previousJson);
-    const after = parseNotes(nextJson);
-    const changed = Object.keys(after).filter(key => after[key] !== before[key]);
-    for (const key of changed) {
-      try {
-        await HOF.api(`/api/workspace/case-notes/${encodeURIComponent(key)}`, { method: "PUT", body: { note: String(after[key] ?? "") } });
-      } catch (error) {
-        HOF.toast(`Not merkezi sunucuya kaydedilemedi: ${error.message}`, { type: "error", timeout: 6000 });
-      }
+  // ---------- Görüşme notu (Notu Kaydet; derlenmiş paket, dt) ----------
+  // Yazı önce tarayıcıya, sonra merkeze yazılır; "kaydedildi" yalnız merkezin yanıtından sonra söylenir. Kutu son basıştan beri değişmediyse paket göndermez; o basış merkeze ulaşmadıysa aynı yazı
+  // yeniden gönderilir (HOF.noteUnsent). Kayıt no → SON basış: { text, seen: kutunun açılıştaki yazısı, known: bu kullanıcının bu kayıtta gördüğü ve yazdığı notlar, open ve title: basıldığında açık kayıt, before: basıştan önce tarayıcıda duran not, prior: o notu yazan önceki basış, failed: merkeze ulaşmadı }.
+  const notePresses = new Map();
+  const centralBefore = press => (press.prior?.failed ? centralBefore(press.prior) : press.before); // basıştan önce merkezde duran not
+  /** Kutudaki yazı merkeze gidemeyen yazı mı. true: yeniden gönderilir; false: gidemeyen yazı yok; "degisti": kaydın notu bu arada başka yerde değişmiş (eşitleme ya da öbür sekme tarayıcıya yeni notu yazmış) — o not ezilmez, kullanıcıya söylenir. */
+  HOF.noteUnsent = (key, text) => {
+    const press = notePresses.get(String(key));
+    if (!press?.failed || press.text !== text) return false;
+    const note = parseNotes(localGet(NOTES_KEY))[String(key)];
+    if (note === text || note === centralBefore(press)) return true;
+    HOF.toast("Notunuz kaydedilmedi: bu kaydın notu bu arada değişti (başka bir bilgisayarda, başka sekmede ya da sizin önceki kaydınızla). Kutudaki yazınızı seçip kopyalayın; listeden başka bir kayda, sonra yine bu kayda tıklayın ve yazınızı son nota ekleyin.", { type: "error" });
+    return "degisti";
+  };
+  const localNote = (caseKey, text) => {
+    const notes = parseNotes(localGet(NOTES_KEY));
+    notes[caseKey] = text;
+    localSet(NOTES_KEY, JSON.stringify(notes));
+  };
+  const openRecord = () => HOF.selectedCase?.()?.key || "";
+  /** Öbür not, kutudaki yazının (basıştan sonra eklenen devamıyla) önüne konur; yalnız ekranda, kaydetmez. Başka kayda geçilmişse ya da yazı baştan değişmişse dokunmaz (false). */
+  const fillNoteBox = (press, other) => {
+    const box = document.querySelector(".note-section textarea");
+    if (openRecord() !== press.open || !box?.value.startsWith(press.text)) return false;
+    Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set.call(box, `${other}\n${box.value}`);
+    box.dispatchEvent(new Event("input", { bubbles: true }));
+    return true;
+  };
+  // Not başka biri tarafından değiştirilmişse (409 case-note-stale) üzerine yazılmaz: iki yazı birlikte kaydedilir ya da kullanıcının yazısı kutuda kalır.
+  async function mergeNote(caseKey, press, { note: other, by, at }) {
+    localNote(caseKey, other);
+    const kim = [by, at ? HOF.formatDateTime(at) : ""].filter(Boolean).join(", ");
+    const kisa = text => (text.length > 300 ? `${text.slice(0, 300).trimEnd()}…` : text);
+    const degisti = `${openRecord() === press.open ? "Bu kaydın" : `“${press.title}” kaydının`} notu siz açtıktan sonra değişti${kim ? ` (${kim})` : ""}: “${kisa(other)}”.`;
+    if (!press.text.trim()) {
+      press.failed = true;
+      return HOF.toast(`Not silinmedi. ${degisti} Silecekseniz kaydı yeniden açıp son notu görerek silin.`, { type: "error" });
     }
+    const both = await HOF.confirm({
+      title: "Bu Kaydın Notu Değişti",
+      message: `${degisti} Sizin yazınız: “${kisa(press.text)}”. İkisi birlikte kaydedilsin mi? Vazgeçerseniz yazınız kaydedilmez${openRecord() === press.open ? ", kutuda durur" : ""}.`,
+      confirmLabel: "İkisini Birlikte Kaydet",
+    });
+    if (!both) {
+      press.failed = true;
+      return;
+    }
+    const filled = fillNoteBox(press, other);
+    HOF.saveNote(caseKey, `${other}\n${press.text}`, other);
+    if (!filled) notePresses.get(caseKey).known = press.known; // kutuya konamayan not görülmüş sayılmaz: sonraki basış onu silmez, yine sorulur
   }
+  // seen: kutunun açılıştaki yazısı (pakette hofB0). Gidemeyen basıştan sonra o yazı merkezde değildir: o basışın gördüğü not gönderilir (tarayıcıda duran not değil — onu eşitleme getirmiş,
+  // kullanıcı görmemiş olabilir).
+  HOF.saveNote = (key, text, seen) => {
+    const caseKey = String(key);
+    const notes = parseNotes(localGet(NOTES_KEY));
+    const last = notePresses.get(caseKey);
+    const base = last?.failed && last.text === seen ? last.seen : seen;
+    const press = { text, open: openRecord(), title: HOF.selectedCase?.()?.title || caseKey, seen: base, known: new Set([...(last?.known || []), base, text]), before: notes[caseKey], prior: last?.text === notes[caseKey] ? last : null, failed: false };
+    localNote(caseKey, text); // tarayıcının deposu kapalıysa hata pakete döner ("Not kaydedilemedi")
+    notePresses.set(caseKey, press);
+    const send = from =>
+      HOF.api(`/api/workspace/case-notes/${encodeURIComponent(caseKey)}`, { method: "PUT", body: { note: String(text ?? ""), ...(typeof from === "string" ? { base: from } : {}) } }).then(
+        () => notePresses.get(caseKey) === press && HOF.toast("Görüşme notu kaydedildi; tüm bilgisayarlarda görünür.", { type: "success" }), // yanıt beklenirken yeniden basıldıysa sonucu son basış söyler
+        error => {
+          const other = error?.data?.code === "case-note-stale" ? error.data : null;
+          if (other && press.known.has(other.note)) return send(other.note); // kendi gördüğü ya da yazdığı not (yoldaki önceki basışı düşmüş olabilir): başkasınınki ezilmiyor, sorulmaz
+          if (other) return notePresses.get(caseKey) === press ? mergeNote(caseKey, press, other) : void (press.failed = true);
+          press.failed = true;
+          if (notePresses.get(caseKey) === press) HOF.toast(`Not merkezi sunucuya kaydedilemedi: ${error.message}`, { type: "error", timeout: 6000 });
+        },
+      );
+    send(base);
+  };
 
   function installStorageBridge() {
     proto.setItem = function setItem(key, value) {
@@ -167,7 +229,6 @@
       const previous = rawGet.call(this, key);
       rawSet.call(this, key, value);
       if (key in SETTING_KEYS && String(value) !== previous) pushSetting(SETTING_KEYS[key], String(value), previous);
-      else if (key === NOTES_KEY && String(value) !== previous) pushNotes(previous, String(value));
     };
     proto.removeItem = function removeItem(key) {
       if (this !== storage) return rawRemove.call(this, key);
@@ -337,6 +398,15 @@
     document.body.appendChild(node);
   }
 
+  // 2.5.5 E12: yetkili olduğu şirketlerin hepsi silinmiş kullanıcı (sunucu 403 company-none verir; program hiçbir şirketi açmaz).
+  function showNoCompany() {
+    hideSplash();
+    const node = HOF.el("div", { class: "hof-auth", "data-no-company": "" }, `<section class="hof-auth-card">${HOF.brandHtml}<h1>Şirket Yetkisi Yok</h1><p class="hof-auth-help">Yetkili olduğunuz şirket yok; yöneticinize başvurun.</p><div class="hof-actions"><button type="button" class="hof-button hof-button-ghost" data-logout>Çıkış Yap</button><button type="button" class="hof-button" data-retry>Tekrar Dene</button></div></section>`);
+    node.querySelector("[data-retry]").onclick = () => location.reload();
+    node.querySelector("[data-logout]").onclick = () => HOF.logout();
+    document.body.appendChild(node);
+  }
+
   function showArchiveFatal(error) {
     hideSplash();
     const ileti = error.data?.ileti;
@@ -375,6 +445,10 @@
       const changed = await HOF.changePassword({ forced: true });
       if (changed) location.reload();
       return;
+    }
+    if (Array.isArray(me.companies) && !me.companies.length) {
+      html.classList.remove("hof-booting");
+      return showNoCompany();
     }
     try {
       setSplashText("Çalışma alanı hazırlanıyor…");

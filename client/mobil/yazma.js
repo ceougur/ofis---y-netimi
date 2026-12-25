@@ -65,7 +65,7 @@ export function decorateDetail(kind, id, data) {
     if (rights().tahsilat || (rights().taksit && plans.length)) buttons.push(["tahsilat", "Tahsilat Gir", "primary"]);
     if (rights().odeme) buttons.push(["odeme", "Ödeme Gir", ""]);
     const balance = Number(typeof obj.balance === "number" ? obj.balance : obj.totals?.balance) || 0;
-    bar.prepend(...buttons.map(([action, label, cls]) => button(label, cls, () => openForm(action, { id, name, plans, balance }))));
+    bar.prepend(...buttons.map(([action, label, cls]) => button(label, cls, () => openForm(action, { id, name, plans, balance, type: obj.type || "", expenseDefault: obj.expenseDefault || "", expenseTypes: obj.expenseTypes || [] }))));
   } else if (kind === "stock" && rights().stok && obj.kind !== "service") {
     bar.prepend(button("Stok Girişi", "primary", () => openForm("stok", { id, name, unit: obj.unit || "" })));
   }
@@ -98,14 +98,23 @@ const TARGET_NONE = "";
 const TARGET_ACCOUNT = "cari";
 // 2.4.7 gezinti D3: bilgi notu seçilen işleme ve Tahsilat Yeri'ne uyar (masaüstü hof-accounts.js FIFO notu ve hof-plans.js taksit formu): en eski açık
 // borcu kapatma notu yalnız o tarafta açık borç varken — Tahsilat carinin borcunu (bakiye borçlu), Ödeme bizim borcumuzu (bakiye alacaklı) kapatır.
-export function bilgiNotu({ stock, pay, target, balance, avans }) {
+export function bilgiNotu({ stock, pay, target, balance, avans, gider = false }) {
   const day = " Kayıt bugünün tarihiyle (ofis sunucusunun günü) yazılır.";
   if (stock) return "Mobilde yalnız stok girişi yapılır; çıkış ve satış masaüstünden girilir." + day;
+  if (pay && gider) return "Açık borcunuz varsa önce o kapanır, kalanı gider yazılır." + day;
   if (pay) return (Number(balance) < -0.005 ? "Ödeme carinin en eski açık borcunu kapatır; fatura seçilmez." : "Ödeme carinin hesabına Borç olarak yazılır; fatura seçilmez.") + day;
   if (target === TARGET_NONE) return "Tahsilat Yeri'ni seçin: taksit kartına mı, carinin hesabına mı yazılacak?" + day;
   if (target !== TARGET_ACCOUNT)
     return `Tutar seçilen taksit kartının en eski açık taksidinden başlayarak düşer; kalanı aşan tutar ${avans ? "için “Fazlasını Avans Yaz” sorulur" : "kaydedilmez (yönetici avans yazabilir)"}.` + day;
   return (Number(balance) > 0.005 ? "Tahsilat carinin en eski açık borcunu kapatır; fatura seçilmez." : "Tahsilat carinin hesabına Alacak olarak yazılır; fatura seçilmez.") + day;
+}
+
+// 2.5.5 S-PG-7: Ödeme'de Gider Ödemesi kutusu ve Gider Türü, carinin varsayılanıyla (varsayılan mobilden değişmez, gönderilmez). Türler sunucudan gelir; müşteri carisinde kutu yok.
+const giderSunulur = target => target.type !== "customer" && (target.expenseTypes || []).length > 0;
+/** Ödeme gövdesine eklenen gider alanları (kutu yoksa hiçbiri). */
+export function giderAlanlari({ target, checked, code }) {
+  if (!giderSunulur(target)) return {};
+  return checked ? { expense: true, expenseCode: code } : { expense: false };
 }
 
 async function openForm(action, target) {
@@ -117,6 +126,7 @@ async function openForm(action, target) {
   const pay = action === "odeme";
   const title = stock ? "Stok Girişi" : pay ? "Ödeme Gir" : "Tahsilat Gir";
   const plans = !stock && !pay && rights().taksit ? target.plans || [] : [];
+  const gider = pay && giderSunulur(target);
   const sheet = document.createElement("div");
   sheet.className = "yz-backdrop";
   sheet.innerHTML = `<form class="yz-sheet" novalidate aria-label="${safe(title)}">
@@ -127,6 +137,8 @@ async function openForm(action, target) {
     <label class="yz-field hidden" data-yz-pick="bank">Banka Hesabı<select name="bankAccountId"></select></label>
     <label class="yz-field hidden" data-yz-pick="card">Kredi Kartı<select name="cardAccountId"></select></label>
     <label class="yz-field hidden" data-yz-pick="pos">POS<select name="posId"></select></label>`}
+    ${gider ? `<label class="yz-check"><input type="checkbox" name="expense"${target.expenseDefault ? " checked" : ""}><span>Gider Ödemesi (Karşılığını da Yaz)</span></label>
+    <label class="yz-field" data-yz-gider>Gider Türü<select name="expenseCode">${target.expenseTypes.map(item => `<option value="${safe(item.code)}"${item.code === (target.expenseDefault || "other") ? " selected" : ""}>${safe(item.label)}</option>`).join("")}</select></label>` : ""}
     <label class="yz-field">Açıklama<input name="note" maxlength="300" autocomplete="off"></label>
     <div class="notice" data-yz-note></div>
     <div class="yz-message hidden" role="alert" data-yz-message></div>
@@ -137,10 +149,12 @@ async function openForm(action, target) {
   const close = () => sheet.remove();
   const targetValue = () => (form.elements.target ? form.elements.target.value : TARGET_ACCOUNT);
   const syncNote = () => {
-    form.querySelector("[data-yz-note]").textContent = bilgiNotu({ stock, pay, target: targetValue(), balance: target.balance, avans: rights().avans });
+    form.querySelector("[data-yz-note]").textContent = bilgiNotu({ stock, pay, target: targetValue(), balance: target.balance, avans: rights().avans, gider: Boolean(form.elements.expense?.checked) });
+    form.querySelector("[data-yz-gider]")?.classList.toggle("hidden", !form.elements.expense.checked);
   };
   syncNote();
   form.elements.target?.addEventListener("change", syncNote);
+  form.elements.expense?.addEventListener("change", syncNote);
   sheet.querySelectorAll('[data-yz="close"]').forEach(el => el.addEventListener("click", close));
   form.querySelector("input")?.focus();
   // Hesap / POS seçicileri: masaüstü formlarının seçicisi (tek hesapta sunucu kendisi seçer; seçiciyi göremeyen kullanıcıda da sunucu seçer ya da sorar).
@@ -186,6 +200,7 @@ async function openForm(action, target) {
         else body.bankAccountId = selected;
       }
     }
+    if (gider) Object.assign(body, giderAlanlari({ target, checked: form.elements.expense.checked, code: form.elements.expenseCode.value }));
     const note = String(form.elements.note.value || "").trim();
     if (note) body.note = note;
     const where = targetValue();

@@ -1,0 +1,33 @@
+gp01-c5c-gider-odemesi-temel 30 beklenen, 0 kırmızı
+gp02-c5c-gider-odemesi-duzelt-sil-kilit 41 beklenen, 0 kırmızı
+gp03-c5c-gider-odemesi-karsiligini-yaz 37 beklenen, 0 kırmızı
+gp04-c5c-gider-odemesi-carisi-degisir 15 beklenen, 0 kırmızı
+gp05-c5c-gider-odemesi-musteri-ve-supheli 8 beklenen, 0 kırmızı
+gp06-c5c-gider-odemesi-sonradan-isaretlenir 8 beklenen, 0 kırmızı
+gp07-c5c-gider-odemesi-supheli-sonradan-sus 1 beklenen, 0 kırmızı
+gp08-c5c-gider-odemesi-alinan-para-ay-ay 20 beklenen, 4 kırmızı
+   k1:hareket:y1:kalan elle 0 · model 800000
+   k2:hareket:y1:kalan elle 0 · model 800000
+   k3:hareket:y1:kalan elle 0 · model 800000
+   k4:hareket:y1:kalan elle 0 · model 800000
+gp09-c5c-gider-odemesi-satis-ve-alis 11 beklenen, 0 kırmızı
+gp10-c5c-gider-odemesi-iade-borcu 9 beklenen, 1 kırmızı
+   k1:cari:IA:bakiye elle 0 · model -1000000
+gp11-c5c-gider-odemesi-sonradan-alinan-para 10 beklenen, 4 kırmızı
+   adim:z1:durum elle ok · model YOK
+   k1:cari:TH:bakiye elle -200000 · model 600000
+   k1:cari:TH:gecikmis elle 0 · model 600000
+   k1:cari:TI:bakiye elle -200000 · model 0
+   BELİRSİZ adım z1: cari TH Y35-6 — iki dünyada (adım kabul / adım yok) farklı çıkan denetimler yazılmadı: Karşılığını Yaz'da ödemenin (o1TH) Verilen Avans kalemi yok (0) — kararda yok — kâhinin sınırı (§47 Y35-6)
+gp12-c5c-gider-odemesi-sonra-alinan-para 6 beklenen, 0 kırmızı
+gp13-c5c-gider-odemesi-onceki-avans 5 beklenen, 0 kırmızı
+gp14-c5c-gider-odemesi-ayni-gun-ve-cari-degisir 11 beklenen, 3 kırmızı
+   k1:cari:ZA:bakiye elle 0 · model 500000
+   k1:cari:ZA:gecikmis elle 0 · model 500000
+   k1:hareket:y2:kalan elle 0 · model 800000
+# tests 212
+# pass 200
+# fail 12
+# cancelled 0
+# skipped 0
+# todo 0

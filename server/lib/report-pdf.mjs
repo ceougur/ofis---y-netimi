@@ -78,6 +78,8 @@ const totalsOf = ({ footer = null, footers = null }) => (Array.isArray(footers) 
  * officeLines (2.4.5 madde 6c): Tabela Adı açıkken sol üstteki başlık satırları (lib/report-header.mjs); verilmezse tek satır officeName.
  * brand: altbilgideki ad (varsayılan "DestekOfis"); boş metin yalnız başlığı yazar (müşteriye verilen belgeler, v2.0.6).
  * notes (2.5.4 D1): ilk sayfada özet kutularının altındaki not cümleleri (string[]); verilmezse sayfa düzeni aynıdır.
+ * 2.5.5 (mali tablolar; verilmezse çizim aynıdır): rowStyles satır başına { bold, indent } ya da null, indentColumn girintinin kolonu (düzey başına 8 punto); warning: not cümlelerinin
+ * üstünde kırmızı, kalın cümle; footnotes: son TOPLAM satırının altında 8 punto dipnotlar (sığmayan yeni sayfaya geçer, kolon başlığı yinelenmez).
  *
  * optional (2.4.4 U3): sayfaya sığmazsa bırakılabilecek kolonların sırası (tablo raporlarının özel alan kolonları; Excel'de hepsi var). Bölünmez kolonların
  * ve sözcüklü kolonların en dar hâlinin toplamı sayfaya sığana kadar sağdaki bırakılabilir kolon çıkarılır — tutar ve başlık sözcük ortasından bölünmez
@@ -113,7 +115,7 @@ export function tablePdf(input) {
   return drawTablePdf({ ...pick(keep), subtitle: [input.subtitle, note].filter(Boolean).join(" · ") });
 }
 
-function drawTablePdf({ title, subtitle = "", headers, rows, types = [], summary = [], notes = [], footer = null, footers = null, officeName = "", officeLines = null, userName = "", brand = "DestekOfis", now = new Date(), wrapHeads = false, cellLines: maxCellLines = 4 }) {
+function drawTablePdf({ title, subtitle = "", headers, rows, types = [], summary = [], notes = [], footer = null, footers = null, officeName = "", officeLines = null, userName = "", brand = "DestekOfis", now = new Date(), wrapHeads = false, cellLines: maxCellLines = 4, rowStyles = null, indentColumn = -1, warning = "", footnotes = [] }) {
   const M = MARGIN;
   // cellLines (2.4.7): hücre en çok kaç satıra sarılır (sonrası "…"); varsayılan 4 (bugünkü). Ayrıntılı Cari Ekstre kalem açıklaması kesilmesin diye 40 verir.
   const cellLines = Number.isInteger(maxCellLines) && maxCellLines >= 1 ? maxCellLines : 4;
@@ -124,7 +126,7 @@ function drawTablePdf({ title, subtitle = "", headers, rows, types = [], summary
   const ink = "#111827";
   const cellPad = CELL_PAD;
 
-  const measures = columnMeasures(doc, { headers, rows, types, totals: totalsOf({ footer, footers }), fontSize, W, wrapHeads: wrapHeads === true });
+  const measures = columnMeasures(doc, { headers, rows, types, totals: [...totalsOf({ footer, footers }), ...(rowStyles ? rows.filter((_, index) => rowStyles[index]?.bold) : [])], fontSize, W, wrapHeads: wrapHeads === true });
   const { widths, rigid } = measures;  // Sayfaya sığmayınca (v2.0.6) yalnız sözcüklü metin kolonları (ad, grup, not) daralıp satır içinde sarılır; tutar, tarih,
   // telefon gibi bölünmez değerler kendi genişliğinde kalır ("03.09.202 / 6" diye kırılmasın). Yetmezse hepsi orantılanır.
   const sum = list => list.reduce((total, value) => total + value, 0);
@@ -173,7 +175,7 @@ function drawTablePdf({ title, subtitle = "", headers, rows, types = [], summary
     top += headerHeight;
   };
   const created = `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
-  const newPage = first => {
+  const newPage = (first, withHeader = true) => {
     page = doc.addPage();
     top = M;
     if (first) {
@@ -252,6 +254,10 @@ function drawTablePdf({ title, subtitle = "", headers, rows, types = [], summary
         top += Math.ceil(summary.length / perRow) * (cardHeight + gap) - gap + 10;
       }
       // 2.5.4 D1: raporun not cümleleri özet kutularının altında, tam genişlikte; kesilmez, sözcük sınırından alt satıra iner.
+      // 2.5.5: uyarı (Aktif ile Pasif eşit değil …) notların üstünde, kırmızı ve kalın.
+      const warningLines = warning ? doc.wrap(String(warning), W, "bold", 9) : [];
+      warningLines.forEach((line, index) => page.text(M, top + 8 + index * 12, line, { font: "bold", size: 9, color: "#b3473a" }));
+      if (warningLines.length) top += warningLines.length * 12 + 6;
       const noteLines = notes.flatMap(note => doc.wrap(String(note), W, "regular", 9));
       noteLines.forEach((line, index) => page.text(M, top + 8 + index * 12, line, { size: 9, color: "#374151" }));
       if (noteLines.length) top += noteLines.length * 12 + 6;
@@ -259,7 +265,7 @@ function drawTablePdf({ title, subtitle = "", headers, rows, types = [], summary
       page.text(M, top + 8, `${title}${subtitle ? ` · ${subtitle}` : ""}`, { font: "bold", size: 8, color: muted });
       top += 18;
     }
-    header();
+    if (withHeader) header();
   };
   newPage(true);
   if (!rows.length) {
@@ -267,15 +273,19 @@ function drawTablePdf({ title, subtitle = "", headers, rows, types = [], summary
     top += 22;
   }
   rows.forEach((row, rowIndex) => {
+    const style = rowStyles?.[rowIndex] || null;
+    const font = style?.bold ? "bold" : "regular";
+    const indentOf = index => (style?.indent && index === indentColumn ? style.indent * 8 : 0);
     const wrapped = row.map((value, index) => {
-      const lines = doc.wrap(String(value ?? ""), cols[index] - cellPad * 2, "regular", fontSize);
-      return lines.length > cellLines ? [...lines.slice(0, cellLines - 1), doc.fit(`${lines[cellLines - 1]}…`, cols[index] - cellPad * 2, "regular", fontSize)] : lines.length ? lines : [""];
+      const width = cols[index] - cellPad * 2 - indentOf(index);
+      const lines = doc.wrap(String(value ?? ""), width, font, fontSize);
+      return lines.length > cellLines ? [...lines.slice(0, cellLines - 1), doc.fit(`${lines[cellLines - 1]}…`, width, font, fontSize)] : lines.length ? lines : [""];
     });
     const height = 6 + Math.max(...wrapped.map(lines => lines.length)) * (fontSize + 3);
     if (top + height > bottomLimit) newPage(false);
     if (rowIndex % 2) page.rect(M, top, W, height, { fill: "#fcfcfd" });
     wrapped.forEach((lines, index) => {
-      lines.forEach((line, lineIndex) => page.text(lefts[index] + cellPad, top + fontSize + 3 + lineIndex * (fontSize + 3), line, { size: fontSize, color: ink, align: align(index), width: align(index) === "right" ? cols[index] - cellPad * 2 : undefined }));
+      lines.forEach((line, lineIndex) => page.text(lefts[index] + cellPad + indentOf(index), top + fontSize + 3 + lineIndex * (fontSize + 3), line, { ...(style?.bold ? { font } : {}), size: fontSize, color: ink, align: align(index), width: align(index) === "right" ? cols[index] - cellPad * 2 : undefined }));
     });
     top += height;
     page.line(M, top, M + W, top, { color: "#e5e7eb", width: 0.4 });
@@ -285,7 +295,7 @@ function drawTablePdf({ title, subtitle = "", headers, rows, types = [], summary
   if (rows.length) for (const [totalIndex, line] of totals.entries()) {
     const wrapped = line.map((value, index) => {
       const lines = doc.wrap(String(value ?? ""), cols[index] - cellPad * 2, "bold", fontSize);
-      return lines.length ? lines.slice(0, 2) : [""];
+      return lines.length ? lines : [""]; // etiket kesilmez ("TOPLAM Satış İadesi"): satır en uzun hücre kadar uzar
     });
     const height = 8 + Math.max(...wrapped.map(lines => lines.length)) * (fontSize + 3);
     if (top + height > bottomLimit) newPage(false);
@@ -296,6 +306,14 @@ function drawTablePdf({ title, subtitle = "", headers, rows, types = [], summary
     });
     top += height;
     page.line(M, top, M + W, top, { color: "#374151", width: 1 });
+  }
+  if (footnotes.length) {
+    top += 8;
+    for (const line of footnotes.flatMap(note => doc.wrap(String(note), W, "regular", 8))) {
+      if (top + 11 > bottomLimit) newPage(false, false);
+      page.text(M, top + 8, line, { size: 8, color: "#374151" });
+      top += 11;
+    }
   }
   const count = doc.pages.length;
   doc.pages.forEach((item, index) => {

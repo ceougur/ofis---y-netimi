@@ -1,0 +1,95 @@
+
+■ Hazırlık
+  ✓ ön koşul: iç kodlar satir:620569…, case-9c7f8…
+
+■ E12-E yalnız 002'ye yetkili kişi, 002 silinince: açık cümle ve Çıkış Yap
+  ✓ ön koşul: kişi 002'de çalışıyor
+  ✓ kart: DestekOfisOfis YönetimiŞirket Yetkisi YokYetkili olduğunuz şirket yok; yöneticinize başvurun.Çıkış YapTekrar Dene
+  ✓ 'bağlanılamadı' denmez; açılış perdesi kalktı
+  ✓ 001'in carisi görünmez
+  ✓ Tekrar Dene sayfayı yeniler, cümle yine görünür
+  ✓ Çıkış Yap giriş ekranını açar
+  ✓ mobil: Yetkili olduğunuz şirket yok; yöneticinize başvurun.
+  ✓ mobilde sürekli deneme yok (0 istek)
+  ✓ yetki verilince ↻ ile açılır (4 cari)
+
+■ E2 yönetici 'Not 2' sütununu ekler, sonra siler; öbür kullanıcının açık tablosu yenilenir
+  ✓ ön koşul: sütun yok
+  ✓ eklenen sütun 6 sn içinde görünür
+  ✓ silinen sütun 6 sn içinde kaybolur
+
+■ E13 görev satırında kaydın adı ve Kayda Git; Verdiğim Görevler
+  ✓ Excel'den gelen: Ofis yöneticisi · kayıt Nil Er Kayda Git · Ofis yöneticisi tarafından
+  ✓ programdan açılan: Ofis yöneticisi · kayıt Can Tan Kayda Git · Ofis yöneticisi tarafından
+  ✓ Dosya No'lu: Ofis yöneticisi · kayıt 2026/12 Kayda Git · Ofis yöneticisi tarafından
+  ✓ kaydı silinmiş: Ofis yöneticisi · kayıt · Ofis yöneticisi tarafından
+  ✓ iç kod hiçbir satırda yok
+  ✓ 390 pikselde taşma yok (0)
+  ✓ Kayda Git: pencere kapandı, 'Nil Er' satırı seçili
+
+■ E14 silme onayı Kayıt Adı'nı söyler
+  ✓ onay: "Lale Apartmanı 5" kaydı tüm bilgisayarlarda tablodan kaldırılacak. Kaynak dosya değişmez ve işlem geri alınabilir.
+
+■ E15 reddedilen belgenin adı bildirimde
+  ✓ bildirim: bozuk-tapu.jpg: Dosyanın içeriği .jpg dosyası gibi görünmüyor. Dosyayı kendi programında açıp yeniden kaydedin.Kopyala×Belge eklendi: 1 dosya.× | bozuk-tapu.jpg: Dosyanın içeriği .jpg dosyası gibi gör
+  ✓ sağlam olan eklendi, bozuk eklenmedi
+
+■ E9 Kasa, Cari, Taksitler ve Stok üst satırı 1366 ve 390 pikselde
+  ✓ kasa 1366: + Tahsilat 32px, − Ödeme 32px, Bankadan Kasaya Aktar 32px, Kasadan Bankaya Yatır 32px, Vergi Ödemesi 32px, Açılış Bakiyesi 32px; taşma 0
+  ✓ kasa 390: + Tahsilat 32px, − Ödeme 32px, Bankadan Kasaya Aktar 32px, Kasadan Bankaya Yatır 32px, Vergi Ödemesi 32px, Açılış Bakiyesi 32px; taşma 0
+  ✓ cari 1366: + Yeni Cari 32px, Excel / Sheets’ten Yükle 32px; taşma 0
+  ✓ cari 390: + Yeni Cari 32px, Excel / Sheets’ten Yükle 32px; taşma 0
+  ✓ taksit 1366: + Yeni Kart 32px, + Toplu Taksitlendir 32px, Excel / Sheets’ten Yükle 32px, Son Aktarımlar 32px, Gruplar 32px; taşma 0
+  ✓ taksit 390: + Yeni Kart 32px, + Toplu Taksitlendir 32px, Excel / Sheets’ten Yükle 32px, Son Aktarımlar 32px, Gruplar 32px; taşma 0
+  ✓ stok 1366: + Yeni Ürün 32px, Excel / Sheets’ten Yükle 32px; taşma 0
+  ✓ stok 390: + Yeni Ürün 32px, Excel / Sheets’ten Yükle 32px; taşma 0
+
+■ W1, W2, W4 elle gönderilen hazır metinler
+  ✓ W1 gecikmesi yok: Sayın Borçlu Bir, Güncel borcunuz ₺900,00. Bilginize sunarız.
+  ✓ W1 gecikmiş: Sayın Gecikmiş İki, 2 kalem (₺500,00) vadesi geçmiş ödemeniz bulunmaktadır. Güncel borcunuz ₺900,00. Bilginize sunarız.
+  ✓ W4 borçlu: Sayın Borçlu Bir, hesabınızda güncel borcunuz ₺900,00. Ödemeniz için teşekkür ederiz.
+  ✓ W4 alacaklı: Sayın Alacaklı Üç, hesabınızda güncel alacağınız ₺1.250,00. Bilginize sunarız.
+  ✓ W2 / W4 sıfır: Sayın Sıfır Dört, hesabınızda güncel bakiyeniz ₺0,00. Bilginize sunarız.
+
+■ W3 durdurulan gönderimin nedeni
+  ✓ devir: Durduruldu (Devir): yıl sonu devri uygulandı; gönderilmemiş kişilere gönderilmedi. Gerekirse yeni gönderim başlatın.
+  ✓ cari: Durduruldu: Bu cari silindi.
+
+■ E11 kayıtlı değer okunmadan Ofis Adı, Eksi Bakiye ve Ağ kaydedilemez
+  ✓ değerler gecikirken: [{"kapali":true,"yazi":"Kayıtlı değer okunuyor…"},{"kapali":true,"yazi":"Kayıtlı değer okunuyor…"},{"kapali":true,"yazi":"Kayıtlı değer okunuyor…"}]
+  ✓ üç Kaydet'e ve Enter'a basıldı: istek 0, ayarlar ["Çınar Ofis","block","none"]
+  ✓ okuma 500: [{"kapali":true,"yazi":"Kayıtlı değer okunamadı; sayfayı yenileyin."},{"kapali":true,"yazi":"Kayıtlı değer okunamadı; sayfayı yenileyin."},{"kapali":true,"yazi":"Kayıtlı değer okunamadı; sayfayı yenileyin."}]
+  ✓ sekme yeniden açılıp okununca düğmeler açık, kutular dolu, satır gizli
+  ✓ bir kez okunduktan sonra düşen yenileme düğmeyi kapatmaz
+  ✓ kutu seçiliyken de kayıtlı ad yazılır
+
+■ E18 Eksi Bakiye Denetimi cümlesinde 'Kurumsal' yok
+  ✓ cümle: Banka hesapları ve kredi kartları için denetim Banka → Ayarlar → Eksi Bakiye'dedir (KMH ve
+
+■ E19 yetki farkı: ekranda olmayan yetki kaldırılmış sayılmaz, eklenmişse korunur
+  ✓ dokunmadan: {"add":[],"remove":[]}; listede 'Yetkiler 41/ 56'
+  ✓ bir kutu kaldırıldı: {"add":[],"remove":["stock.manage"]}; listede 'Yetkiler 40/ 56−1'
+  ✓ E19b dokunmadan kaydet: {"add":["cash.manage","bank.statement","bank.reconcile"],"remove":[]}
+
+■ E3 Yönetim'de 'Şirket Bakımda' penceresinin Nereye düğmesi
+  ✓ yeni sekme sayısı 1
+  ✓ yeni sekme: /admin.html#devir, Şirket: 002 · Yeni İkinci
+  ✓ eski sayfa Sistem'de, pencere açık
+
+■ E10 dokunulmamış not kutusu not olarak yazılmaz
+  ✓ ön koşul: kutu tablodaki açıklamayı gösterir
+  ✓ dokunmadan Notu Kaydet: []
+  ✓ kutuda: yeniden açıldı
+  ✓ yazılan not: [{"case_key":"2026/21","note":"Evraklar kasada"}]
+  ✓ kayıtlı not dokunmadan aynı
+  ✓ silinince: [{"case_key":"2026/21","note":""}]
+
+■ E8, E16, E17 Yıl Sonu Devri: Vazgeç penceresi ve kartı, durduran neden rozeti
+  ✓ 0 neden: rozet rgb(20, 43, 37) / rgb(244, 249, 245), Uyarılar rgb(20, 43, 37) / rgb(244, 249, 245)
+    (taslak fatura: 200 draft)
+  ✓ 1 neden: rozet rgb(179, 71, 58) / rgb(253, 238, 235)
+  ✓ oturum penceresi: Bu pencerede artık düzeltme yapılamaz. Şirketin verisi değişmedi. Düzeltmeden Vazgeçildi Ne OlduDüzeltme oturumu Vazgeç ile kapatıldı. AçıklamaOturumda yapılanlar yalnız oturumun kopyasındaydı. Şirketin verisi ve arşivi değişmedi; düzeltme oturumunda yaptıklar
+  ✓ sonuç kartı: Düzeltmeden Vazgeçildi Düzeltme oturumu kapatıldı; oturumda yapılanlar uygulanmadı. Şirketin verisi değişmedi. Düzeltmeden Vazgeçildi Ne OlduDüzeltme oturumu Vazgeç ile kapatıldı. AçıklamaOturumda yapılanlar yalnız oturumun kopyasındaydı. Şirketin verisi ve ar
+  ✓ E8: düğmenin üstündeki boşluk 12 piksel
+  ✓ sayfa hatası yok
+senaryo-kucuk-255: 63 denetim geçti, 0 başarısız

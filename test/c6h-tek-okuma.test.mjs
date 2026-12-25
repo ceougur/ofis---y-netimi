@@ -17,6 +17,7 @@ import { acmaReddedilir, eskiSurumKilidi } from "./fixtures/eski-kilit-yolu.mjs"
 import { bookTypeOf } from "../server/lib/book-type.mjs";
 import * as financial from "../server/lib/financial-statements.mjs";
 import { frozenSums } from "../server/lib/ledger-snapshots.mjs";
+import { withoutAdded } from "./fixtures/mali-tablo-255.mjs";
 import { createStockValuation, loadValuationInput } from "../server/lib/stock-valuation.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -90,14 +91,19 @@ function assertSame(server, label) {
   const cover = state.coverage;
   let remainderPaths = 0;
   for (const [from, to] of GT) {
-    const fresh = JSON.stringify(financial.incomeStatementOf({ store, ledger, from, to }));
+    // 2.5.2 Ç6-ÖN (BULGU-1; tasarım §11.2) — BEKLENTİ BİLEREK DEĞİŞTİ: kapsam dönemin yılından ÖNCE bitip (kilit fişin yılının başından önceye geri çekilmiş) etkin fiş dönemin İÇİNDEYKEN
+    // yeni kod nedeni KALAN ile yazar, tur 4 yazmıyordu. Fark YALNIZ "kural-farki" nedeni; tablonun geri kalanı tur 4 ile BAYT BAYT aynı kalır, nedenin kendisi testte ayrıca denetlenir.
+    const bulgu1 = Boolean(cover) && cover < `${from.slice(0, 4)}-01-01` && financial.postedCorrectionsAt(store, to).active.some(voucher => voucher.date >= from);
+    const out = financial.incomeStatementOf({ store, ledger, from, to });
+    const fresh = JSON.stringify(bulgu1 ? { ...out, kesinDegil: out.kesinDegil.filter(row => row.kod !== "kural-farki") } : out);
     const ref = JSON.stringify(tur4IncomeStatementOf({ store, ledger, from, to }));
-    assert.equal(fresh, ref, `${label} · Gelir Tablosu ${from}..${to}: yeni = tur 4`);
+    assert.equal(fresh, ref, `${label} · Gelir Tablosu ${from}..${to}: yeni = tur 4${bulgu1 ? " (BULGU-1 nedeni dışında)" : ""}`);
     if (cover && financial.postedCorrectionsAt(store, to).active.some(voucher => voucher.date >= from) && cover >= `${from.slice(0, 4)}-01-01`) remainderPaths += 1;
   }
   for (const date of BS) {
-    const fresh = JSON.stringify(financial.balanceSheetOf({ store, ledger, date }));
-    const ref = JSON.stringify(tur4BalanceSheetOf({ store, ledger, date }));
+    // 2.5.5 3.6: onay bekleyen açılış ve sınıflandırılmamış tahsilat nedenleri okuma işlevinde eklenir (tur 4'te yok); gerisi bayt bayt.
+    const fresh = JSON.stringify(withoutAdded(financial.balanceSheetOf({ store, ledger, date })));
+    const ref = JSON.stringify(withoutAdded(tur4BalanceSheetOf({ store, ledger, date })));
     assert.equal(fresh, ref, `${label} · Bilanço ${date}: yeni = tur 4`);
     if (cover && date < cover && financial.postedCorrectionsAt(store, date).active.length) remainderPaths += 1;
   }
@@ -198,6 +204,9 @@ describe("2.5.0 Ç6-HESAP tur 5 — KALAN'ın kapsam okuması tek çağrıda: ya
       assertSame(server, "kasa kilit geri");
       const reason = financial.balanceSheetOf({ store: server.app.store, ledger: server.app.ledger, date: "2026-10-20" }).kesinDegil.find(row => row.kod === "kural-farki");
       assert.deepEqual(reason?.ayrinti, ["770: 300,00 TL", "770 (770.90): −300,00 TL"], "KALAN ≠ 0 kurgusu gerçekten kuruldu");
+      // 2.5.2 Ç6-ÖN BULGU-1: fişi (01.07.2026) içeren Gelir Tablosu'nun nedeni aynı t'deki Bilanço'nun KALAN'ı (tur 4'te YOKTU).
+      const gt = financial.incomeStatementOf({ store: server.app.store, ledger: server.app.ledger, from: "2026-01-01", to: "2026-10-20" }).kesinDegil.find(row => row.kod === "kural-farki");
+      assert.deepEqual(gt?.ayrinti, reason.ayrinti, "BULGU-1: Gelir Tablosu'nun nedeni KALAN ile (Bilanço ile aynı)");
       await lockTo(client, server, "2026-09-30");
       assertSame(server, "kasa kilit yeniden 30.09.2026");
     });

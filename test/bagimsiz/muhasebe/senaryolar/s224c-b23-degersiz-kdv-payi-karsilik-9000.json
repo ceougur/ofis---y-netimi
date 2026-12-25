@@ -1,0 +1,197 @@
+{
+ "aciklama": "Bakım 23 İ23-12: Değersiz Alacak'ta KDV payı, karşılık 9000 TL; kutu işaretsiz eşi C3.",
+ "ad": "s224c-b23-degersiz-kdv-payi-karsilik-9000",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "gt/kalemler/A": 1680000,
+   "gt/kalemler/DNK": -168000,
+   "gt/kalemler/F": 60000,
+   "gt/kalemler/G": 1908000,
+   "ko/indirilecek": 168000,
+   "mz/satirlar/128|C1/bakiye": 0,
+   "mz/satirlar/128|C3/bakiye": 0,
+   "mz/satirlar/129|C1/bakiye": 0,
+   "mz/satirlar/129|C3/bakiye": 0,
+   "mz/satirlar/191/bakiye": 168000,
+   "mz/satirlar/644/bakiye": -60000,
+   "mz/satirlar/654/bakiye": 1800000,
+   "mz/satirlar/659/bakiye": 108000,
+   "redler": [
+    "IPTAL_DEGERSIZ"
+   ],
+   "yev/0/kaynak": "D1",
+   "yev/1/kaynak": "D2"
+  }
+ },
+ "kapsam": [
+  "S-MMI-5 = A",
+  "EK-3 B1",
+  "J-05",
+  "KG-21"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "K": 168000,
+   "M": 840000,
+   "cari": "C1",
+   "id": "F1",
+   "tarih": "2026-03-01",
+   "tur": "satis_faturasi"
+  },
+  {
+   "K": 168000,
+   "M": 840000,
+   "cari": "C3",
+   "id": "F2",
+   "tarih": "2026-03-02",
+   "tur": "satis_faturasi"
+  },
+  {
+   "cari": "C1",
+   "id": "S1",
+   "tarih": "2026-06-01",
+   "tur": "supheliye_al",
+   "tutar": 1008000
+  },
+  {
+   "cari": "C3",
+   "id": "S2",
+   "tarih": "2026-06-01",
+   "tur": "supheliye_al",
+   "tutar": 1008000
+  },
+  {
+   "cari": "C1",
+   "kayit": "S1",
+   "tarih": "2026-06-02",
+   "tur": "karsilik_ayir",
+   "tutar": 900000
+  },
+  {
+   "cari": "C3",
+   "kayit": "S2",
+   "tarih": "2026-06-02",
+   "tur": "karsilik_ayir",
+   "tutar": 900000
+  },
+  {
+   "cari": "C1",
+   "id": "D1",
+   "kayit": "S1",
+   "kdv_payi": true,
+   "tarih": "2026-11-10",
+   "tur": "degersiz_yaz"
+  },
+  {
+   "cari": "C3",
+   "id": "D2",
+   "kayit": "S2",
+   "tarih": "2026-11-10",
+   "tur": "degersiz_yaz"
+  },
+  {
+   "kaynak": "F1",
+   "tarih": "2026-11-20",
+   "tur": "iptal"
+  },
+  {
+   "ad": "mz",
+   "bas": "2026-01-01",
+   "rapor": "mizan",
+   "son": "2026-12-31",
+   "tur": "rapor"
+  },
+  {
+   "ad": "gt",
+   "bas": "2026-01-01",
+   "rapor": "gelir_tablosu",
+   "son": "2026-12-31",
+   "tur": "rapor"
+  },
+  {
+   "ad": "ko",
+   "ay": "2026-11",
+   "rapor": "kdv_ozeti",
+   "tur": "rapor"
+  },
+  {
+   "ad": "yev",
+   "bas": "2026-11-10",
+   "rapor": "yevmiye",
+   "son": "2026-11-10",
+   "tur": "rapor"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

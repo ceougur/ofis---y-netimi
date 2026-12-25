@@ -1,0 +1,59 @@
+Sen DestekOfis 2.5.5'te bağımsız DAR KONTROL incelemecisisin. Bağımsız gözlerin bulgularından sonra yazılan düzeltmeleri incelersin: (F) fatura iptali ve KDV dönemi, (A) sürümden çıkarılan alış fiyatı özelliği, (K) Devri Yenile'nin taksit kartı cümlesi, (Ş) şüpheli müşteride faturayı aşan tahsilat. Yalnız HATA ararsın; iddiaları GERÇEK programda çürütmeye çalışırsın.
+
+## Kapsam (yalnız bu fark)
+Depo /home/user/ofis---y-netimi; kendi ağacın: `git reset --hard t255-birlesim-5`, `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s /home/user/ofis---y-netimi/node_modules node_modules` (`npm ci` YOK).
+FARK: `git diff t255-birlesim-4..t255-birlesim-5 -- server client test` (küçük; tamamını oku). (A) için ayrıca bütün özelliğin 2.5.4'e göre kalanı: `git diff t255-taban..t255-birlesim-5 -- server/routes/stock.mjs server/lib/migrations.mjs server/lib/devir/plan-reader.mjs` ve `server/routes/invoices.mjs`'te yalnız alış kalemi → ürün kartı fiyatı. Farktaki muhasebe sürücüsü (`test/bagimsiz/`) senin işin değil.
+
+## Kararlar (AYNEN / baş mimar)
+F — Fatura:
+- S-MMI-1 = A: "iptalde ters kayıt" — iptal edilen faturanın asıl maddesi durur, ters kaydı iptal gününe yazılır; kapanmış ay değişmez. S-255-1 = A: geçen yılın faturasının iptali o yılın son gününe yazılır (yıl kilitliyse bugünkü ret).
+- Banka planı A3 (docs/BANKA-MODULU-PLAN.md:1560, AYNEN): "Kilitli dönemde **herhangi bir** `account_entries` satırı olan cari silinemez, geri yüklenmez, türü değiştirilemez (nedenli 409)." BAŞ MİMAR YORUMU (değerlendir): iptal edilmiş ve ters kaydı deftere yazılmış fatura da bu 'herhangi bir satır'dır; iptal günü değil faturanın günü ölçülür.
+- BAŞ MİMAR KARARI (değerlendir): fatura kartındaki İptal Et'te onay penceresi açılmadan belge yeniden okunur; pencerede yazan gün = yazılan gün. Belge bu arada değişmişse kart yenilenir, pencere açılmaz.
+- Yevmiye PDF'inde '191 (KDV İndirim Dönemi: <Ay> <Yıl>)' tam okunur; PDF = ekran = Excel.
+A — Alış Fiyatı (özellik ÇIKTI):
+- S-255-30 = A (kullanıcı 24.12.2026, AYNEN: "önerini uygula"): son düzeltme turundan sonra yine YÜKSEK / ORTA çıkarsa fiyatın geri dönmesi bu sürümden çıkar. Çıktı: silinen, iptal edilen, Düzenle ile çıkarılan alışta ürünün Alış Fiyatı 2.5.4'teki gibi son yazılan fiyatta kalır.
+- KALAN iki davranış: (1) Düzenle'de aynı ürün birden çok kalemdeyse kartın fiyatını FİYATLI olan son kalem yazar (10 × 150 + 1 bedelsiz; 160'a düzeltilince kart 160). (2) S-255-28 = A (kullanıcı 24.12.2026): 31.12'de kartında HİÇ fiyat olmayan ürün, o yıla tarihli son FİYATLI girişin fiyatıyla devredilir; fiyatı olan kartta S-D4B1-1 = A aynen.
+K — Devri Yenile, taksit kartı:
+- DEVİR NEDEN DURDU (kullanıcı, AYNEN): "devir yapılırken bir sebeple duruyorya, nedenini kullanıcıya açıkça türkçe yazsın program"; yazılan neden DOĞRU olmalı.
+- BAŞ MİMAR KARARLARI (değerlendir): yeni yılda yalnız yazısı değişen kart (ad, not, telefon, Sıra No, grup) iadeden önceki tutarına döner, yeni yazısı kalır; kapatılmış kart olduğu gibi kalır ve kendi nedeniyle söylenir; taksitleri değişmiş kart kendi nedeniyle söylenir.
+Ş — Şüpheli müşteri, Kapatılacak Fatura seçiliyken faturayı aşan tahsilat:
+- S-255-31 = A (KULLANICI 24.12.2026, AYNEN: "600 TL LİK FATURAYI SEÇİP NEDEN 800 YAZALIMKİ, FATURA NEYSE O YAZILSIN" ve "500 TL LİK DİĞER BORCUNDAN DÜŞSÜN KALAN 200 Ü"): 2.5.4'ün davranışı. 600 ve 500 TL'lik iki faturası da Şüpheli Alacaklar'da olan müşteride ilkine 800 yazılırsa kayıt alınmaz, "Tutarı 600,00 TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın" denir; 600 + 200 ayrı, ya da 800 fatura seçilmeden girilince kabul edilir, 600'lük kapanır, öbüründen 300 kalır.
+- S181 = B (önceden): bağın faturaya yazamadığı kısım 120'de kalır; müşterinin normal borcu yetiyorsa kabul edilir ve ondan düşer. S155 = A: TOPLAM ölçü (tarih ölçüsü değil). S56 = A ('Normal Cari Hesaba İşle'), S168 = B, S193 = C aynen.
+- S-255-7 = A (kullanıcı 23.12.2026; yeni kodun 2.5.4'ten TEK farkı): Ocak'ta yazılan, iadeli bir önceki yıl faturasına bağlı fazla tahsilattan sonra 31.12 kilitlenince (ya da devir yapılınca) şüpheli tutar geri çıkmaz: iade 400, tahsilat 800 örneğinde şüpheli 300 iken kilitten sonra da 300 (2.5.4'te 500'e çıkıyor, 120 = −200, Mutabakat Testi kırmızı). BAŞ MİMAR KARARI (değerlendir): kilidin faturaya yazdırmadığı kısım önce carinin normal borcundan, yetmezse yalnız EKSİK kadarı en eski açık şüpheli kayıttan düşer, kaydın kalanını aşmaz.
+
+## İddialar (her birine hüküm ver)
+(F1) Kilitli dönemde faturası olan carinin (iptal edilmiş, iadeli, taslaklı, silinmiş, devirden gelen) türü değiştirilemez, silinemez, geri yüklenmez; kilitli dönemde hiçbir satırı olmayan cari gereksiz yere reddedilmez. Mizan, Bilanço ve Mutabakat Testi her adımdan sonra tutar.
+(F2) İptal penceresinde yazan gün her zaman yazılan gündür: kart gece yarısından önce açılmış, başka kullanıcı bu arada belgeyi iptal etmiş / düzenlemiş / silmiş, bağlantı düşmüş, listeden ve karttan iptal, e-Belge (yalnız yerel iptal) hâlleri. Pencere açılmıyorsa neden ekranda bellidir.
+(F3) Yevmiye PDF'i kısa ve uzun dosyada, dar ve geniş açıklamalarda dönemin ayını ve yılını tam yazar; başka hiçbir raporun PDF'i değişmedi.
+(A1) Fiyatın geri dönmesi tamamen çıktı: bu kodla ve v2.5.4'ün, v2.5.1'in GERÇEK koduyla yazılmış dosyada HER silme / iptal / toplu silme / geri yükleme / Düzenle / Excel sırasından sonra ürün kartının fiyatı 2.5.4 ile aynı (tek fark KALAN (1)); hiçbir yerde artık iz, ayar, kolon ya da ekranda eskimiş cümle yok.
+(A2) Göç: 2.5.4 dosyası bu kodla açılır, ikinci açılış bir şey yazmaz; yıl sonu devri ve Devri Yenile (2.5.4 ile devredilmiş dosya dahil) fiyatta 2.5.4 gibi davranır, S-255-28 dışında açılış değeri değişmez.
+(K1) Devri Yenile'nin kart cümlesi her hâlde doğru nedeni yazar (yalnız Sıra No, yalnız ad, kapatma, kapatıp yeniden açma, vade / tutar / not değişikliği, birkaç kart birlikte) ve yazdığı yol sonuç verir.
+(Ş1) v2.5.4'ün GERÇEK koduyla yazılmış HER dosyada (geriye tarihli tahsilat, geriye tarihli Şüpheliye Al, Değersiz, iade, çek / senet, taksitli fatura, iptal, silme ve geri yükleme; 31.12 kilidi önce ya da sonra) bu kodla açılınca şüpheli kalan, normal bakiye, Değersiz ve Mutabakat Testi 2.5.4 ile aynıdır; tek fark S-255-7'nin sınıfıdır. 2.5.4'ün kabul ettiği HER istek kabul, reddettiği HER istek ret alır (S-255-7'nin kilitli hâlleri dışında; onlarda kabul edilen istek kilitsiz ikiziyle aynı sonucu verir) ve ret cümlesinin önerdiği tutar gerçekten kabul edilir. (Ş2) S-255-7'nin sınıfında: kilit, Devri Yenile, ikinci devir, kilidin açılıp kapanması, tahsilatın silinip geri yüklenmesi, düzeltilmesi, faturanın düzenlenmesi hiçbir sırada şüpheli tutarı 'geri çıkarmaz', 120'yi eksiye düşürmez, Mutabakat Testi'ni kırmızı yapmaz.
+(T1) Farktaki yeni / değişen testlerin dişi: hangi yanlış kodu geçirirlerdi?
+
+## Bilinenler (bulgu sayma)
+- Fiyatsız açılış stoğu olan ürün 2.5.4'teki gibi 0 TL ile devredilir (Stok ekranının Değer'i kart fiyatı × miktardır; devir ve Bilanço ağırlıklı ortalamadır).
+- Carisi değiştirilmiş stoklu fatura ikinci kez düzenlenince stok kartında sırası kayabilir; geçen yılın faturası, sonraki yılın ayı mahsupluyken iptal edilirse 391 / 191'de artık kalabilir (uyarısı KDV Özeti'nde). İkisi de sonraki sürüm.
+- Şüpheli alacağı OLMAYAN müşteride faturayı aşan tahsilat kabul edilir (değişmedi).
+- Yanlış fiyatla girilip iptal edilen alıştan sonra Alış Fiyatı elle düzeltilir; düzeltilmezse yıl sonu devri de o fiyatı kullanır (sürüm notunda ve kılavuzda yazacak).
+- Kart ile fiyatı aynı milisaniyede yazılan üründe fiyat geçmişi satır düşürmez (yalnız donuk saatli testte olur).
+- 'Kart yeni yıldaki hâliyle kaldı' uyarısı yalnız ilk Devri Yenile'de çıkar (SONRAKİ SÜRÜM).
+- 2.5.3 ve öncesiyle devredilmiş gerçek dosya YOKTUR; '2.5.4 ile devredilmiş dosya' GERÇEK sınıftır. Milisaniye farkı bulgu değildir; en az 1 saniye VE en az %20 yavaşlama bulgudur.
+
+## Ne ara (öncelik sırasıyla)
+(a) Ş1, Ş2 ve F1: KENDİ rastgele üretecin (tohumlu), v2.5.4 ile yan yana aynı istekler; her adımdan sonra iki tarafta şüpheli kalan, normal bakiye, açık faturalar ve Mutabakat Testi. (b) A1 / A2: 2.5.4 ile yan yana aynı istek dizisi, kart fiyatı ve stok değeri satır satır. (c) F2 ve K1 gerçek tarayıcıda, ekran görüntüsüne BAKILIR. (d) F3.
+ANA OTURUM KOŞTU ya da KOŞACAK (yeniden koşma): paketlerin kendi testleri ve eski kod kırmızısı, komşu birim ve ekran testleri, tam `npm test`, hız.
+
+## Kurallar
+- CLAUDE.md bağlamında yüklü; yeniden okuma. `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` §3 senin kuralların: oku.
+- YALNIZ HATA ARARSIN: düzeltme yok, programın / testlerin dosyasına commit yok. Fark öncesinde de aynen var olan davranış bulgu değildir ('SONRAKİ SÜRÜME').
+- Bulgu ancak GERÇEK programda betikle üretilip sayıyla / metinle gösterilirse bulgudur; üretilemeyen 'DOĞRULANMADI'. Eski kod AYRI kopyada yan yana koşulur (ders 23).
+- BAĞIMSIZLIK: `docs/devir/2.5.5-DEVAM/` altında bu metin DIŞINDAKİLER, `docs/devir/2.5.5-*.md`, `docs/devir/2.5.4-*`, commit iletilerinin gövdesi, `/root/destek-ortam/255-*/`, `/root/destek-ortam/254-hazirlik/`, `/root/destek-ortam/ana-yedek/`, `/root/destek-ortam/guvenlik/`, `/root/destek-ortam/dk-*` (kendi klasörün dışındakiler), `/root/destek-ortam/ana-yk/`, öbür ajanların ağaçları ve yedek dalları AÇILMAZ. Farktaki testleri ve `test/fixtures/` yardımcılarını kullanabilirsin ama kanıt sayma: kendi betiğini yaz.
+- Koşular `HUKUK_LICENSE_URL=http://127.0.0.1:9 PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194 TMPDIR=<kendi klasörün>/tmp ONCELIK=4 YER_BEKLE=7000 bash /root/destek-ortam/yuk-yer.sh timeout -k 5 <sn> <komut>`, arka planda (makine ortak ve dolu: aynı anda en çok 2 koşun; yer yoksa kendisi bekler; çıkış 75 = koşu YAPILMADI → yeniden başlat). Tek koşu en çok 5 dakika. Birkaç hücreyi TEK betikte topla. `git` etiketi isteyen koşu gerçek ağacında yapılır (düz kopyada o test sessizce atlanır). pkill / joker silme yok; tam `npm test` yok. Dosya `mv … /dev/null` ile ATILMAZ (aygıtın yerine geçer): kendi dosyanı tam yoluyla `rm` ile sil.
+- Her bölüm biter bitmez rapor taslağını commit et ve YALNIZ kendi yedek dalına gönder: `git push origin HEAD:refs/heads/claude/ajan-255-dk-son-3` (ağ hatasında 2 / 4 / 8 / 16 sn; zorlama yok). `git add <tam yol>`; `-A` / `-u` yok. Commit sonundaki iki satır CLAUDE.md 'Güvenlik ve süreç'teki gibi; model adı hiçbir yere yazılmaz.
+- Kendi arka plan işin sürerken rapor vermeden bitirme. ANA YANIT en geç 60 dakikada; YÜKSEK / ORTA bulduğun an taslağa yazıp gönder.
+- SONRAKİ SÜRÜME BIRAK (kullanıcı, AYNEN: "yapılan işlerde döngüye girmeyelim detaylara boğulup, programı yada kullanıcıyı etkileyemem hususları 2.5.1 sürümüne bırakalım").
+- KARAR ÇELİŞKİSİ (kullanıcı 23.12.2026, AYNEN: "eskiden verdiğimiz doğru kararlarla yeni kararların çelişmemesine de dikkat edelim."): iddiaların her biri için eski kararları ara (`docs/GECMIS-KARARLAR.md`, `docs/2.*-IS-LISTESI.md` C / D, `docs/BANKA-MODULU-PLAN.md`, `docs/erp/C7B-FATURA-TASARIM.md`, koddaki karar numaraları); aykırı olan varsa kararın metnini AYNEN yaz.
+
+## Rapor (`docs/devir/2.5.5-DEVAM/dk-son-3-rapor.md`; son iletin özeti, ≤ 35 satır)
+İLK SATIR hüküm: 'YÜKSEK / ORTA bulgu VAR ya da YOK'. Her bulgu: önem (YÜKSEK = para, veri, yetki, güvenlik · ORTA = kullanıcının gördüğü yanlış sayı / cümle / açılmayan ekran · DÜŞÜK), hangi iddiaya aykırı, en küçük örnek adım adım, eski ↔ yeni çıktı, dosya:satır, en küçük düzeltme önerisi. Sonra her iddia için tek satır hüküm; karar çelişkisi sonucu; KULLANICIYA SORULMALI (günlük işten örnek + A / B + önerin); SONRAKİ SÜRÜME; DOĞRULANMADI; DENENMEYEN; yedek dalının ucu.

@@ -237,7 +237,7 @@
         c.held ? `<p class="hof-wa-api-wait"><b>Meta Bekletti:</b> ${count(c.held)} kişi 24 saat sonra bir kez yeniden denenecek.</p>` : "",
         c.uncertain ? `<p class="hof-wa-api-wait is-warn" data-wa-api-uncertain><b>Sonucu Belirsiz:</b> ${count(c.uncertain)} iletinin Meta'ya ulaşıp ulaşmadığı bilinmiyor; kendiliğinden yeniden gönderilmez. Satırdaki "Yine de Gönder" ile yeniden gönderebilirsiniz (kişiye iki kez gidebilir).</p>` : "",
         b.state === "paused" && b.pauseReason ? `<p class="hof-wa-api-wait is-warn" data-wa-api-pause><b>Duraklatıldı:</b> ${esc(b.pauseReason)}</p>` : "",
-        b.state === "stopped" && b.pauseReason ? `<p class="hof-wa-api-wait is-warn"><b>Durduruldu:</b> ${esc(b.pauseReason)}</p>` : "",
+        b.state === "stopped" && b.pauseReason ? `<p class="hof-wa-api-wait is-warn" data-wa-api-stopped>${/^Durduruldu/.test(b.pauseReason) ? "" : "<b>Durduruldu:</b> "}${esc(b.pauseReason)}</p>` : "",
       ].join("");
       const writable = state.info?.writable !== false;
       // 2.5.0 W-3: içeriği silinmiş iş (KVKK / 1 yıl) — neden satırda; silinmiş EKSTRE aynı iş üzerinden yeniden gönderilmez (S31), düğme pasif + neden.

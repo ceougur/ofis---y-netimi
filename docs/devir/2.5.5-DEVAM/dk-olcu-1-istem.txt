@@ -1,0 +1,58 @@
+Sen DestekOfis 2.5.5'te bağımsız DAR KONTROL incelemecisisin. TEK farkı incelersin: "Gider Ödemesi"nde açık borcun ÖLÇÜSÜ. Bu bir PARA KURALIDIR ve programın para çekirdeğine (tek borç sırası) dokunur. BAKIŞIN: hesabı KARARLARDAN kendin yazarsın, programla rastgele işlemlerde karşılaştırırsın. Yalnız HATA ararsın.
+
+## Kapsam (yalnız bu fark)
+Kendi ağacın: `git fetch origin claude/ajan-255-aday-ana`, `git reset --hard fa3c50780`, `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s /home/user/ofis---y-netimi/node_modules node_modules` (`npm ci` YOK). Ağaç bütün 2.5.5 kodunu taşır (yayımlanacak program budur); yalnız aşağıdaki fark senin.
+`git diff 97186b3a4..fa3c50780 -- server/lib/obligation-queue.mjs server/lib/expense-payment.mjs server/routes/accounts.mjs test/gider-alinan-para-255.test.mjs`   ÖNCEKİ kod: 97186b3a4 (ayrı kopyada). Ondan önceki hâl: 84b0e6e35. Yayındaki sürüm: etiket `v2.5.4` (`test/guvenilirlik/surumler.mjs` `bootVersion("v2.5.4", …)` gerçek kodunu açar; Gider Ödemesi orada yoktur).
+
+## Kararlar
+- İSTEĞİN KENDİSİ (KULLANICI, 28.11.2026, AYNEN): "borcu olmayan cariye ödeme girilirken sabit ödeme seçeneği olsun mümkünse o tiki tıklarsa otomatik karşılığını yazıp sıfırlasın program". Kutu "yalnız carinin bizim borcumuz olan açık kalemi yoksa ya da tutar onu aşıyorsa (aşan kısım için)" görünür.
+- S-PG-3 = A (KULLANICI, 02.12.2026): "açık borç varken otomatik bölme — önce açık borç kapanır, kalan karşılık olur"; "3.000 açık + 12.000 ödeme: karşılık 9.000, bakiye 0". Kuralı: "Karşılık tutarı: ödeme − ödeme tarihinde carinin açık 'ödenecek' kalemlerinin toplamı (alt sınır 0)" · "Açık borcu olmayan caride tam gider ödemesi: bakiye değişmez; Vade Takip / takvim / zil / nakit akışında kalem YOK".
+- S-255-37 = A (KULLANICI, 24.12.2026): "cariden ALINMIŞ, geri verilmemiş para Gider Ödemesi'nde açık borç SAYILMAZ … işaretlenirse … alınan para borç olarak kalır; işaretlenmezse ödeme bugünkü gibi borçtan düşer."
+- S-PG-6 / S-PG-8 = A (KULLANICI): sonradan karşılık ödemenin KALANI kadar; işaretli ödemenin tutarı değişince açık borca giden kısım SABİT kalır.
+- karar (5) = A (KULLANICI): "Bakiyeden Netleşsin"; faturaların Açık / Ödendi durumu yalnız Mahsup Et ile. S95 = A (KULLANICI): bağsız ödeme önce açık karşı satırları kapatır, artarsa ÖNCEKİ günlerde netleşmiş iki belgeyi geri açar — bu, KUTUSUZ ödeme ve tahsilat içindir. S97 = A: aynı günün netleşmesi kesindir.
+- BAŞ MİMAR YORUMU (değerlendir): (a) açık borç, o gün AÇIK duran kalemlerdir: birbirini kapatmış kayıtlar (satış ↔ alış, Borç Yaz ↔ Alacak Yaz, satış ↔ kendi iadesi) yeniden açılıp borç sayılmaz; açık borç + alınan para = carinin o günkü alacaklı bakiyesi. (b) Baştan işaretlenen ödeme = işaretsiz girilip hemen işaretlenen ödeme. (c) Ödemeden SONRA alınmış para avansın geri gelmesidir, gider değildir.
+
+## Elle hesaplanmış hücreler (TL; cari "Diğer" ya da "Tedarikçi"; bakiye eksi = biz borçluyuz)
+| No | Adım | Beklenen | Önceki kod |
+|---|---|---|---|
+| 1 | 01.09 Tahsilat 50.000; 05.09 alış 8.000; 10.09 … 10.12 dört işaretli Ödeme 20.000 | gider 12.000 / 20.000 / 20.000 / 20.000; bakiye hep −50.000 | aynı |
+| 2 | 01.09 satış 5.000; 05.09 alış 8.000; 10.09 işaretli Ödeme 10.000 (baştan / sonradan) | gider 7.000; bakiye 0; iki faturanın kalanı 5.000 / 5.000 | gider 2.000; bakiye +5.000 |
+| 3 | 01.09 Borç Yaz 5.000; 05.09 Alacak Yaz 5.000; 10.10 işaretli Ödeme 3.000 (baştan / sonradan) | gider 3.000; bakiye 0; Vade Takip boş | kutu yok, gider 0, bakiye +3.000 |
+| 4 | 01.09 satış 10.000; 02.09 Tahsilat 6.000 (bağlı / bağsız); 05.09 tam iade; 10.09 işaretli Ödeme 12.000 | gider 6.000; bakiye 0; fatura kapalı | gider 2.000; bakiye +4.000 |
+| 5 | 01.09 Tahsilat 10.000; 16.09 kutusuz Ödeme 12.000; 20.09 alış 3.000; Düzelt'ten işaretlenir | gider 10.000; bakiye −11.000; cümle "aldığınız 8.000" | cümle 10.000 |
+| 6 | tedarikçi satış 10.000 ↔ alış 10.000; beş ay 3.000 kira | gider 15.000; bakiye 0 | gider 5.000; bakiye +10.000 |
+
+## Yöntem (sırayla)
+1. Kodu OKUMADAN ÖNCE kendi küçük hesabını yaz (Python ya da JS; programdan hiçbir modül içe aktarılmaz): yalnız yukarıdaki kararlardan, cari için bakiye, açık borç, alınan para, gider. 2. Rastgele işlem dizileri (satış, alış, iade, Borç / Alacak Yaz, tahsilat, ödeme; faturaya bağlı ve bağsız; aynı gün ve ayrı gün; kısmi ve tam iade; çek / senet; taksitli) + işaretli ödeme (baştan / sonradan / araya kayıt girdikten sonra); program ↔ senin hesabın. Ayrışan her hâli en küçük örneğe indir. 3. Sonra kodu oku ve iddiaları çürütmeye çalış.
+
+## İddialar (her birine hüküm ver)
+(G1) KUTUYU KULLANMAYAN HİÇBİR ŞEY DEĞİŞMEZ: işaretli ödemesi olmayan caride bütün okumalar önceki kodla aynı.
+(G2) Açık borç + alınan para = alacaklı bakiye; işaretli ödeme bakiyeyi yalnız açık borç kadar değiştirir ve hiçbir kapalı kalemi yeniden açmaz.
+(G3) Baştan = sonradan (hemen); sonradan işaretlemede araya giren borç, para, iade ve öbür ödemelerle sonuç kararlarla açıklanır.
+(G4) DEVİRLİ = DEVİRSİZ (geçen yılın netleşmiş çiftleri, alınan parası, iadesi).
+(G5) Formdaki cümle = kaydedince olan (tutar ve kalan alınan para).
+(G6) Mutabakat Testi yeşil; Mizan dengeli; gider seçilen türün hesabında.
+(T1) Yeni testlerin dişi: hangi yanlış kodu geçirirdi?
+
+## Bilinenler (bulgu sayma)
+- 2.5.3 ve öncesiyle devredilmiş gerçek dosya YOKTUR; '2.5.4 ile devredilmiş dosya' GERÇEK sınıftır. Milisaniye farkı bulgu değildir; en az 1 saniye VE en az %20 yavaşlama bulgudur.
+- 24.12.2026'da BİLİNEN SINIR yazılanlar (yeniden bildirme): devredilmiş dosyada KUTUSUZ ödemenin geçen yıl alınan paradan önce Alacak Yaz'ı kapatması · aynı kişiyle geçen yıldan hem açık satış hem açık alış varsa devirden sonra Açık Faturalar'ın yalnız farkı göstermesi · kutulu ödemenin kapattığı borcun tarihinin sonradan ödemeden sonraya alınması (çıkış yolu: kutuyu kaldırıp yeniden işaretlemek) · 2.5.4 ile ya da 'Sadece Bakiyeyi Aktar' ile devredilmiş dosyada taksite sayılmış çekin karşılıksızı · aynı Alacak Yaz'ın iki taksit kartında sayılması (taksitli fatura + Mevcut Borç kartı + iade) · 2028'de açılan Devri Yenile oturumunda fazla iade · ilk devri 2.5.4 ile yapılmış dosyada ikinci devirden sonra taksitin yeri · "hep işaretli gelsin" carisinde kutunun işaretli gelmesi · Karşılığını Yaz listesinin yalnız verilen avansı yazması.
+- Davalık (şüpheli) müşteri + iadeli fatura + o faturaya kalanından fazla tahsilat + ardından kilit: BİLİNEN SINIR, bu sınıfta yeni hata ARAMA.
+- UÇ DURUM SÜZGECİ (kullanıcı, 24.12.2026, AYNEN: "Bence bunlar uç durum sence değil mi?"; "Bu üç durum bilinen sınır olarak kabul edilsin, zorlamak anlamsız"): her bulguda KAÇ ŞARTIN bir araya gelmesi gerektiğini madde madde yaz.
+  Borç, Kasa ve defter doğruysa, çıkış yolu varsa ve dört ya da daha çok seyrek şart gerekiyorsa 'BİLİNEN SINIR önerisi' diye işaretle. Para sayısını, veriyi ya da deviri bozan bulgu elemeye GİRMEZ.
+İŞLEYİŞ SÜZGECİ (kullanıcı, AYNEN: "BİR ÖNERİ YADA YENİLİK YAPARKEN PROGRAMIN GENEL İŞLEŞİYİNİ BİLMEK GEREKİYOR AMA, BEN YAKALAYAMAM Kİ HER SEFERİNDE BÖYLE"): değişen her davranış için 'hangi günlük işi bozar ya da yanıltır?' sorusunu da yanıtla.
+ANA OTURUM KOŞTU (yeniden koşma): farktaki yeni testler iki saat diliminde ve önceki koddaki kırmızıları, gider / devir / makbuz komşu testleri; tam `npm test` şu an koşuyor.
+
+## Kurallar
+- CLAUDE.md bağlamında yüklü; yeniden okuma. `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` §3 senin kuralların: oku.
+- YALNIZ HATA ARARSIN: düzeltme yok, programın / testlerin dosyasına commit yok. Fark öncesinde de aynen var olan davranış bulgu değildir ('SONRAKİ SÜRÜME').
+- Bulgu ancak GERÇEK programda betikle üretilip sayıyla / metinle gösterilirse bulgudur; üretilemeyen 'DOĞRULANMADI'. Eski kod AYRI kopyada yan yana koşulur (ders 23).
+- BAĞIMSIZLIK: `docs/devir/2.5.5-DEVAM/` altında bu metin DIŞINDAKİLER, `docs/devir/2.5.5-*.md`, `docs/devir/2.5.4-*`, commit iletilerinin gövdesi, `/root/destek-ortam/255-*/`, `/root/destek-ortam/254-hazirlik/`, `/root/destek-ortam/ana-yedek/`, `/root/destek-ortam/guvenlik/`, `/root/destek-ortam/dk-*` (kendi klasörün dışındakiler), `/root/destek-ortam/ana-yk/`, öbür ajanların ağaçları ve yedek dalları AÇILMAZ. Farktaki testleri ve `test/fixtures/` yardımcılarını kullanabilirsin ama kanıt sayma: kendi betiğini yaz.
+- Koşular `HUKUK_LICENSE_URL=http://127.0.0.1:9 PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194 TMPDIR=<kendi klasörün>/tmp ONCELIK=5 YER=4 YER_BEKLE=7000 bash /root/destek-ortam/yuk-yer.sh timeout -k 5 <sn> <komut>`, arka planda (makine ortak ve dolu: aynı anda en çok 2 koşun; yer yoksa kendisi bekler; çıkış 75 = koşu YAPILMADI → yeniden başlat). Tek koşu en çok 5 dakika. Birkaç hücreyi TEK betikte topla. `git` etiketi isteyen koşu gerçek ağacında yapılır (düz kopyada o test sessizce atlanır). pkill / joker silme yok; tam `npm test` yok. Dosya `mv … /dev/null` ile ATILMAZ (aygıtın yerine geçer): kendi dosyanı tam yoluyla `rm` ile sil.
+- Her bölüm biter bitmez rapor taslağını commit et ve YALNIZ kendi yedek dalına gönder: `git push origin HEAD:refs/heads/claude/ajan-255-dk-olcu-1` (ağ hatasında 2 / 4 / 8 / 16 sn; zorlama yok). `git add <tam yol>`; `-A` / `-u` yok. Commit sonundaki iki satır CLAUDE.md 'Güvenlik ve süreç'teki gibi; model adı hiçbir yere yazılmaz.
+- SIRA İÇİN BEKLEME: hükümlerin hazırsa, sırada bekleyen ya da süren uzun koşunu DURDUR (yalnız kendi sürecin), rapora 'ana oturuma bırakıldı: <komut>' yaz ve bitir. Hükmü değiştirecek koşu sürüyorsa bitirmeden bekle. ANA YANIT en geç 35 dakikada (makinede tam test de koşuyor: az ama ayırt edici koşu seç); YÜKSEK / ORTA bulduğun an taslağa yazıp gönder.
+- SONRAKİ SÜRÜME BIRAK (kullanıcı, AYNEN: "yapılan işlerde döngüye girmeyelim detaylara boğulup, programı yada kullanıcıyı etkileyemem hususları 2.5.1 sürümüne bırakalım").
+- KARAR ÇELİŞKİSİ (kullanıcı 23.12.2026, AYNEN: "eskiden verdiğimiz doğru kararlarla yeni kararların çelişmemesine de dikkat edelim."): iddiaların her biri için eski kararları ara (`docs/GECMIS-KARARLAR.md`, `docs/2.*-IS-LISTESI.md` C / D, `docs/BANKA-MODULU-PLAN.md`, `docs/erp/C7B-FATURA-TASARIM.md`, koddaki karar numaraları); aykırı olan varsa kararın metnini AYNEN yaz.
+
+## Rapor (`docs/devir/2.5.5-DEVAM/dk-olcu-1-rapor.md`; son iletin özeti, ≤ 35 satır)
+İLK SATIR hüküm: 'YÜKSEK / ORTA bulgu VAR ya da YOK'. Her bulgu: KAÇ ŞART gerektirdiği (madde madde), önem (YÜKSEK = para, veri, yetki, güvenlik · ORTA = kullanıcının gördüğü yanlış sayı / cümle / açılmayan ekran · DÜŞÜK), hangi iddiaya aykırı, en küçük örnek adım adım, eski ↔ yeni çıktı, dosya:satır, en küçük düzeltme önerisi. Sonra her iddia için tek satır hüküm; karar çelişkisi sonucu; KULLANICIYA SORULMALI (günlük işten örnek + A / B + önerin); SONRAKİ SÜRÜME; DOĞRULANMADI; DENENMEYEN; yedek dalının ucu.

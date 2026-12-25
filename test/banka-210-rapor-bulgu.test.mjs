@@ -126,7 +126,7 @@ describe("R2 — Gider Raporu (Türüne Göre): her gider türü ayrı satır; K
     await must("elektrik", api.post("/api/workspace/invoices", { scenario: "expense_purchase", accountId: supplier.id, number: "G-2", issueDate: day, lines: [{ name: "Elektrik", expenseCode: "utilities", qty: 1, unitPrice: 300, vatRate: 20 }], payment: { rest: "open" } }));
     await must("banka masrafı", api.post("/api/workspace/bank/vouchers", { type: "fee", accountId: bank.id, date: day, amount: "120", feeType: "eft", tax: "vat_incl", taxRate: "20", partyId: bankParty.id, invoiceNo: "ZB-G-1" }));
     const report = await must("gider raporu", api.get(`/api/workspace/report-center/gider-raporu?from=${day}&to=${day}`));
-    const rows = Object.fromEntries(report.rows.map(row => [row[1], { account: row[2], count: row[3], net: moneyOf(row[4]), vat: moneyOf(row[5]) }]));
+    const rows = Object.fromEntries(report.rows.map(row => [row[1], { account: row[2], count: row[3], net: moneyOf(row[5]), vat: moneyOf(row[6]) }])); // 2.5.5: "Gider Ödemesi" sütunu Belge'den sonra
     assert.deepEqual(rows, {
       Kira: { account: "770", count: "1", net: 2000, vat: 400 },
       "Elektrik, Su ve Doğalgaz": { account: "770", count: "1", net: 300, vat: 60 },

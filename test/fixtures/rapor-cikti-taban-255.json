@@ -1,0 +1,1360 @@
+{
+ "kasa-hareketleri": {
+  "data": {
+   "id": "kasa-hareketleri",
+   "group": "Kasa",
+   "title": "Kasa Hareketleri",
+   "subtitle": "01.01.2026 – 31.12.2026",
+   "headers": [
+    "Tarih",
+    "Kaynak",
+    "Açıklama",
+    "Giriş",
+    "Çıkış",
+    "Bakiye",
+    "Giren"
+   ],
+   "types": [
+    "",
+    "",
+    "",
+    "money",
+    "money",
+    "money",
+    ""
+   ],
+   "rows": [
+    [
+     "01.01.2026",
+     "Devir",
+     "Dönem başı kasa",
+     "",
+     "",
+     "0,00 TL",
+     ""
+    ],
+    [
+     "01.02.2026",
+     "Kasa",
+     "Danışmanlık",
+     "5.000,00 TL",
+     "",
+     "5.000,00 TL",
+     "Ofis yöneticisi"
+    ],
+    [
+     "01.06.2026",
+     "Cari",
+     "Deniz Yapı",
+     "400,40 TL",
+     "",
+     "5.400,40 TL",
+     "Ofis yöneticisi"
+    ],
+    [
+     "15.08.2026",
+     "Kasa",
+     "Kırtasiye",
+     "",
+     "300,00 TL",
+     "5.100,40 TL",
+     "Ofis yöneticisi"
+    ]
+   ],
+   "total": 4,
+   "footer": [
+    "TOPLAM",
+    "",
+    "",
+    "5.400,40 TL",
+    "300,00 TL",
+    "",
+    ""
+   ],
+   "footers": [
+    [
+     "TOPLAM",
+     "",
+     "",
+     "5.400,40 TL",
+     "300,00 TL",
+     "",
+     ""
+    ]
+   ],
+   "summary": [
+    [
+     "Devir",
+     "0,00 TL"
+    ],
+    [
+     "Dönem Giriş",
+     "5.400,40 TL"
+    ],
+    [
+     "Dönem Çıkış",
+     "300,00 TL"
+    ],
+    [
+     "Dönem Net",
+     "5.100,40 TL"
+    ],
+    [
+     "Dönem Sonu Kasa",
+     "5.100,40 TL"
+    ],
+    [
+     "Güncel Kasa (tüm hareketler)",
+     "5.100,40 TL"
+    ]
+   ],
+   "tabs": null,
+   "query": {
+    "preset": "thisYear"
+   }
+  },
+  "pdf": "aef895ffb214dcd8772656476ae82c74238cc37c45bbf0f6574d1df19ce2082b",
+  "xlsx": "a3e0451ee04ef486596fb0d7006538f9f258fa672e69194d1e40a54156fc254b"
+ },
+ "cari-ekstre": {
+  "data": {
+   "id": "cari-ekstre",
+   "group": "Cari",
+   "title": "Cari Ekstre · Deniz Yapı",
+   "subtitle": "Cari No 1 · 01.01.2026 – 31.12.2026 · B: borçlu · A: alacaklı",
+   "headers": [
+    "Tarih",
+    "İşlem",
+    "Açıklama",
+    "Borç",
+    "Alacak",
+    "Bakiye"
+   ],
+   "types": [
+    "",
+    "",
+    "",
+    "money",
+    "money",
+    "money"
+   ],
+   "rows": [
+    [
+     "01.01.2026",
+     "Devir",
+     "Dönem başı bakiye",
+     "",
+     "",
+     "0,00 TL"
+    ],
+    [
+     "04.05.2026",
+     "Fatura",
+     "Satış Faturası FIS2026000000001",
+     "1.500,60 TL",
+     "",
+     "1.500,60 TL B"
+    ],
+    [
+     "01.06.2026",
+     "Tahsilat",
+     "Makbuz 1",
+     "",
+     "400,40 TL",
+     "1.100,20 TL B"
+    ],
+    [
+     "08.10.2026",
+     "Tahsilat",
+     "Makbuz 2",
+     "",
+     "250,00 TL",
+     "850,20 TL B"
+    ]
+   ],
+   "total": 4,
+   "footer": [
+    "TOPLAM",
+    "",
+    "",
+    "1.500,60 TL",
+    "650,40 TL",
+    ""
+   ],
+   "footers": [
+    [
+     "TOPLAM",
+     "",
+     "",
+     "1.500,60 TL",
+     "650,40 TL",
+     ""
+    ]
+   ],
+   "summary": [
+    [
+     "Devir",
+     "0,00 TL"
+    ],
+    [
+     "Dönem Borç",
+     "1.500,60 TL"
+    ],
+    [
+     "Dönem Alacak",
+     "650,40 TL"
+    ],
+    [
+     "Dönem Sonu",
+     "850,20 TL Borçlu"
+    ]
+   ],
+   "tabs": null,
+   "query": {
+    "preset": "thisYear"
+   }
+  },
+  "pdf": "ee9e4270c7324de6e3c1b441f69ab9d92ce2e3205a54b7ff03ef2a6b792db311",
+  "xlsx": "014ac61487fad5da7b7ee677a441488105b3d980fdc669f17eb717a1c78a71c8"
+ },
+ "ayrintili-cari-ekstre": {
+  "data": {
+   "id": "cari-ekstre",
+   "group": "Cari",
+   "title": "Ayrıntılı Cari Ekstre · Deniz Yapı",
+   "subtitle": "Cari No 1 · 01.01.2026 – 31.12.2026",
+   "headers": [
+    "Tarih",
+    "Belge No",
+    "İşlem",
+    "Yol",
+    "Açıklama / Ürün - Hizmet",
+    "Miktar",
+    "Birim",
+    "Birim Fiyat",
+    "İsk. %",
+    "KDV'siz Tutar",
+    "KDV %",
+    "Toplam",
+    "Borç",
+    "Alacak",
+    "Bakiye"
+   ],
+   "types": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "number",
+    "",
+    "money",
+    "",
+    "money",
+    "",
+    "money",
+    "money",
+    "money",
+    "money"
+   ],
+   "rows": [
+    [
+     "01.01.2026",
+     "",
+     "Devir",
+     "",
+     "Dönem başı bakiye",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "0,00 TL"
+    ],
+    [
+     "04.05.2026",
+     "FIS2026000000001",
+     "Satış",
+     "",
+     "Satış FIS2026000000001",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "1.500,60 TL",
+     "",
+     "1.500,60 TL B"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "› Çimento 50 Kg",
+     "5",
+     "Adet",
+     "200,00 TL",
+     "",
+     "1.000,00 TL",
+     "%20",
+     "1.200,00 TL",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "› Nakliye — Kartal Şantiyesi",
+     "1",
+     "Adet",
+     "250,50 TL",
+     "",
+     "250,50 TL",
+     "%20",
+     "300,60 TL",
+     "",
+     "",
+     ""
+    ],
+    [
+     "01.06.2026",
+     "Makbuz 1",
+     "Tahsilat",
+     "Nakit",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "400,40 TL",
+     "1.100,20 TL B"
+    ],
+    [
+     "08.10.2026",
+     "Makbuz 2",
+     "Tahsilat",
+     "Havale / EFT",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "250,00 TL",
+     "850,20 TL B"
+    ]
+   ],
+   "total": 6,
+   "footer": null,
+   "footers": [
+    [
+     "",
+     "",
+     "",
+     "",
+     "DÖNEM TOPLAMI",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "1.500,60 TL",
+     "650,40 TL",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "GENEL TOPLAM",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "1.500,60 TL",
+     "650,40 TL",
+     "850,20 TL B"
+    ]
+   ],
+   "summary": [
+    [
+     "Devir",
+     "0,00 TL"
+    ],
+    [
+     "Dönem Borç",
+     "1.500,60 TL"
+    ],
+    [
+     "Dönem Alacak",
+     "650,40 TL"
+    ],
+    [
+     "Genel Toplam (Bakiye)",
+     "850,20 TL Borçlu"
+    ]
+   ],
+   "tabs": null,
+   "query": {
+    "preset": "thisYear",
+    "items": "1"
+   },
+   "rowMarks": [
+    "opening",
+    "invoice",
+    "item",
+    "item",
+    "",
+    ""
+   ],
+   "columns": {
+    "all": [
+     "Tarih",
+     "Belge No",
+     "İşlem",
+     "Yol",
+     "Açıklama / Ürün - Hizmet",
+     "Kalem Açıklaması",
+     "Miktar",
+     "Birim",
+     "Birim Fiyat",
+     "İsk. %",
+     "KDV'siz Tutar",
+     "KDV %",
+     "Toplam",
+     "Borç",
+     "Alacak",
+     "Bakiye"
+    ],
+    "hidden": [],
+    "empty": [
+     "Kalem Açıklaması"
+    ]
+   }
+  },
+  "pdf": "e0e64491d1a1721866ee001a982b53c8aa11b2b23c90204899ea456ccf2087f3",
+  "xlsx": "84504378af569f45d41cf1f20227d67244bef10e2a02a20352c5c2306911ede9"
+ },
+ "yevmiye": {
+  "data": {
+   "id": "yevmiye",
+   "group": "Ana Defter",
+   "title": "Yevmiye Defteri",
+   "subtitle": "01.01.2026 – 31.12.2026",
+   "headers": [
+    "Tarih",
+    "İşlem",
+    "Açıklama",
+    "Hesap",
+    "Borç",
+    "Alacak"
+   ],
+   "types": [
+    "",
+    "",
+    "",
+    "",
+    "money",
+    "money"
+   ],
+   "rows": [
+    [
+     "10.01.2026",
+     "Stok açılışı",
+     "Açılış stoku: Çimento 50 Kg",
+     "153",
+     "1.000,00 TL",
+     ""
+    ],
+    [
+     "10.01.2026",
+     "Stok açılışı",
+     "Açılış stoku: Çimento 50 Kg",
+     "519",
+     "",
+     "1.000,00 TL"
+    ],
+    [
+     "01.02.2026",
+     "Kasa",
+     "Danışmanlık",
+     "100",
+     "5.000,00 TL",
+     ""
+    ],
+    [
+     "01.02.2026",
+     "Kasa",
+     "Danışmanlık",
+     "649.90",
+     "",
+     "5.000,00 TL"
+    ],
+    [
+     "01.03.2026",
+     "Alış faturası",
+     "AL-1",
+     "153",
+     "2.000,00 TL",
+     ""
+    ],
+    [
+     "01.03.2026",
+     "Alış faturası",
+     "AL-1",
+     "191",
+     "400,00 TL",
+     ""
+    ],
+    [
+     "01.03.2026",
+     "Alış faturası",
+     "AL-1",
+     "320",
+     "",
+     "2.400,00 TL"
+    ],
+    [
+     "04.05.2026",
+     "Satış faturası",
+     "FIS2026000000001",
+     "120",
+     "1.500,60 TL",
+     ""
+    ],
+    [
+     "04.05.2026",
+     "Satış faturası",
+     "FIS2026000000001",
+     "600",
+     "",
+     "1.250,50 TL"
+    ],
+    [
+     "04.05.2026",
+     "Satış faturası",
+     "FIS2026000000001",
+     "391",
+     "",
+     "250,10 TL"
+    ],
+    [
+     "01.06.2026",
+     "Cari tahsilat",
+     "",
+     "100",
+     "400,40 TL",
+     ""
+    ],
+    [
+     "01.06.2026",
+     "Cari tahsilat",
+     "",
+     "120",
+     "",
+     "400,40 TL"
+    ],
+    [
+     "15.08.2026",
+     "Kasa",
+     "Kırtasiye",
+     "770.90",
+     "300,00 TL",
+     ""
+    ],
+    [
+     "15.08.2026",
+     "Kasa",
+     "Kırtasiye",
+     "100",
+     "",
+     "300,00 TL"
+    ],
+    [
+     "01.10.2026",
+     "Banka fişi",
+     "Açılış Bakiyesi · Ziraat Bankası · Ana TL Hesabı",
+     "102.01",
+     "10.000,00 TL",
+     ""
+    ],
+    [
+     "01.10.2026",
+     "Banka fişi",
+     "Açılış Bakiyesi · Ziraat Bankası · Ana TL Hesabı",
+     "519",
+     "",
+     "10.000,00 TL"
+    ],
+    [
+     "08.10.2026",
+     "Cari tahsilat",
+     "",
+     "102.01",
+     "250,00 TL",
+     ""
+    ],
+    [
+     "08.10.2026",
+     "Cari tahsilat",
+     "",
+     "120",
+     "",
+     "250,00 TL"
+    ]
+   ],
+   "total": 18,
+   "footer": [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "20.851,00 TL",
+    "20.851,00 TL"
+   ],
+   "footers": [
+    [
+     "TOPLAM",
+     "",
+     "",
+     "",
+     "20.851,00 TL",
+     "20.851,00 TL"
+    ]
+   ],
+   "summary": [
+    [
+     "Madde",
+     "8"
+    ],
+    [
+     "Satır",
+     "18"
+    ]
+   ],
+   "tabs": null,
+   "query": {
+    "preset": "thisYear"
+   }
+  },
+  "pdf": "d14182b51d8096816483ff7db451748ab0f3071bf7c718309ddf746cc628ed19",
+  "xlsx": "0c9f57561295b1adae03bfe9cce9454e4fe2d21ecc934fbbb4755056a8dc3ebe"
+ },
+ "hesap-mizani": {
+  "data": {
+   "id": "hesap-mizani",
+   "group": "Ana Defter",
+   "title": "Hesap Planı Mizanı",
+   "subtitle": "01.01.2026 – 31.12.2026 · Borç = Alacak · Mutabakat tutarlı",
+   "headers": [
+    "Hesap",
+    "Hesap Adı",
+    "Devir",
+    "Borç",
+    "Alacak",
+    "Bakiye",
+    "Yön"
+   ],
+   "types": [
+    "",
+    "",
+    "money",
+    "money",
+    "money",
+    "money",
+    ""
+   ],
+   "rows": [
+    [
+     "100",
+     "Kasa (Nakit)",
+     "0,00 TL",
+     "5.400,40 TL",
+     "300,00 TL",
+     "5.100,40 TL",
+     "Borç"
+    ],
+    [
+     "102",
+     "Bankalar (Havale / EFT)",
+     "0,00 TL",
+     "10.250,00 TL",
+     "0,00 TL",
+     "10.250,00 TL",
+     "Borç"
+    ],
+    [
+     "120",
+     "Alıcılar (Müşteri Carileri)",
+     "0,00 TL",
+     "1.500,60 TL",
+     "650,40 TL",
+     "850,20 TL",
+     "Borç"
+    ],
+    [
+     "153",
+     "Ticari Mallar (Stok Alımları)",
+     "0,00 TL",
+     "3.000,00 TL",
+     "0,00 TL",
+     "3.000,00 TL",
+     "Borç"
+    ],
+    [
+     "191",
+     "İndirilecek KDV",
+     "0,00 TL",
+     "400,00 TL",
+     "0,00 TL",
+     "400,00 TL",
+     "Borç"
+    ],
+    [
+     "320",
+     "Satıcılar (Tedarikçi Carileri)",
+     "0,00 TL",
+     "0,00 TL",
+     "2.400,00 TL",
+     "2.400,00 TL",
+     "Alacak"
+    ],
+    [
+     "391",
+     "Hesaplanan KDV",
+     "0,00 TL",
+     "0,00 TL",
+     "250,10 TL",
+     "250,10 TL",
+     "Alacak"
+    ],
+    [
+     "519",
+     "Eşleştirilecek Açılış Bakiyeleri",
+     "0,00 TL",
+     "0,00 TL",
+     "11.000,00 TL",
+     "11.000,00 TL",
+     "Alacak"
+    ],
+    [
+     "600",
+     "Yurt İçi Satışlar",
+     "0,00 TL",
+     "0,00 TL",
+     "1.250,50 TL",
+     "1.250,50 TL",
+     "Alacak"
+    ],
+    [
+     "649",
+     "Diğer Olağan Gelir ve Kârlar",
+     "0,00 TL",
+     "0,00 TL",
+     "5.000,00 TL",
+     "5.000,00 TL",
+     "Alacak"
+    ],
+    [
+     "770",
+     "Genel Yönetim Giderleri",
+     "0,00 TL",
+     "300,00 TL",
+     "0,00 TL",
+     "300,00 TL",
+     "Borç"
+    ]
+   ],
+   "total": 11,
+   "footer": [
+    "TOPLAM",
+    "",
+    "0,00 TL",
+    "20.851,00 TL",
+    "20.851,00 TL",
+    "",
+    ""
+   ],
+   "footers": [
+    [
+     "TOPLAM",
+     "",
+     "0,00 TL",
+     "20.851,00 TL",
+     "20.851,00 TL",
+     "",
+     ""
+    ]
+   ],
+   "summary": [
+    [
+     "Dönem Borç",
+     "20.851,00 TL"
+    ],
+    [
+     "Dönem Alacak",
+     "20.851,00 TL"
+    ],
+    [
+     "Fark",
+     "0,00 TL"
+    ]
+   ],
+   "tabs": null,
+   "query": {
+    "preset": "thisYear"
+   }
+  },
+  "pdf": "69947412ef80da587d23685275eac20c6551f24da4483fb63af1a572ebb3550e",
+  "xlsx": "66c7dcfeac442e9e97615cc00c511d4fe42ad4e0f67e7195089137542b00df8f"
+ },
+ "banka-hareket": {
+  "data": {
+   "id": "banka-hareket",
+   "group": "Banka",
+   "title": "Banka Hareket Raporu",
+   "subtitle": "Gerçek Banka (Tüm Hesaplar) · 01.01.2026 – 31.12.2026",
+   "headers": [
+    "Tarih",
+    "İşlem No",
+    "Hesap",
+    "İşlem Türü",
+    "Açıklama",
+    "Giriş",
+    "Çıkış",
+    "Transfer Giriş",
+    "Transfer Çıkış",
+    "Bakiye"
+   ],
+   "types": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "money",
+    "money",
+    "money",
+    "money",
+    "money"
+   ],
+   "rows": [
+    [
+     "01.01.2026",
+     "",
+     "Ziraat Bankası · Ana TL Hesabı",
+     "Devir",
+     "Dönem başı bakiye",
+     "",
+     "",
+     "",
+     "",
+     "0,00 TL"
+    ],
+    [
+     "01.10.2026",
+     "BNK-2026-000001",
+     "Ziraat Bankası · Ana TL Hesabı",
+     "Açılış Bakiyesi",
+     "Açılış Bakiyesi · Ziraat Bankası · Ana TL Hesabı (Açılış ve Devir Düzeltmesi: +10.000,00 TL)",
+     "",
+     "",
+     "",
+     "",
+     "10.000,00 TL"
+    ],
+    [
+     "08.10.2026",
+     "BNK-2026-000004",
+     "Ziraat Bankası · Ana TL Hesabı",
+     "Cari Tahsilatı",
+     "Deniz Yapı",
+     "250,00 TL",
+     "",
+     "",
+     "",
+     "10.250,00 TL"
+    ]
+   ],
+   "total": 3,
+   "footer": [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "",
+    "250,00 TL",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "footers": [
+    [
+     "TOPLAM",
+     "",
+     "",
+     "",
+     "",
+     "250,00 TL",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "summary": [
+    [
+     "Hesap",
+     "Gerçek Banka (Tüm Hesaplar)"
+    ],
+    [
+     "Devir",
+     "0,00 TL"
+    ],
+    [
+     "Giriş",
+     "250,00 TL"
+    ],
+    [
+     "Çıkış",
+     "0,00 TL"
+    ],
+    [
+     "Transfer Giriş",
+     "0,00 TL"
+    ],
+    [
+     "Transfer Çıkış",
+     "0,00 TL"
+    ],
+    [
+     "Açılış ve Devir Düzeltmeleri",
+     "10.000,00 TL"
+    ],
+    [
+     "Dönem Sonu",
+     "10.250,00 TL"
+    ]
+   ],
+   "tabs": null,
+   "query": {
+    "preset": "thisYear"
+   }
+  },
+  "pdf": "1bac022f6d196bb606f21f4cd46810b484fc2cee1c6c52ac57a482f0821c0059",
+  "xlsx": "933bb86230b9b715f2ce3d8c16866da33a169515082a5dd9788534741ec0c7b7"
+ },
+ "kdv-ozeti": {
+  "data": {
+   "id": "kdv-ozeti",
+   "group": "Fatura",
+   "title": "KDV Özeti (Beyanname Hazırlığı)",
+   "subtitle": "01.01.2026 – 31.12.2026",
+   "headers": [
+    "Ay",
+    "Belge Türü",
+    "KDV %",
+    "Belge",
+    "Matrah",
+    "KDV",
+    "Tevkifat"
+   ],
+   "types": [
+    "",
+    "",
+    "number",
+    "number",
+    "money",
+    "money",
+    "money"
+   ],
+   "rows": [
+    [
+     "Mart 2026",
+     "Alış",
+     "%20",
+     "1",
+     "2.000,00 TL",
+     "400,00 TL",
+     "0,00 TL"
+    ],
+    [
+     "Mart 2026",
+     "Sonraki Döneme Devreden KDV",
+     "",
+     "",
+     "",
+     "400,00 TL",
+     ""
+    ],
+    [
+     "Mayıs 2026",
+     "Satış",
+     "%20",
+     "1",
+     "1.250,50 TL",
+     "250,10 TL",
+     "0,00 TL"
+    ],
+    [
+     "Mayıs 2026",
+     "Önceki Dönemden Devreden KDV",
+     "",
+     "",
+     "",
+     "400,00 TL",
+     ""
+    ],
+    [
+     "Mayıs 2026",
+     "Sonraki Döneme Devreden KDV",
+     "",
+     "",
+     "",
+     "149,90 TL",
+     ""
+    ]
+   ],
+   "total": 5,
+   "footer": null,
+   "footers": [
+    [
+     "",
+     "TOPLAM Satış",
+     "",
+     "1",
+     "1.250,50 TL",
+     "250,10 TL",
+     "0,00 TL"
+    ],
+    [
+     "",
+     "TOPLAM Alış",
+     "",
+     "1",
+     "2.000,00 TL",
+     "400,00 TL",
+     "0,00 TL"
+    ],
+    [
+     "",
+     "Önceki Dönemden Devreden KDV",
+     "",
+     "",
+     "",
+     "0,00 TL",
+     ""
+    ],
+    [
+     "",
+     "Ödenecek KDV",
+     "",
+     "",
+     "",
+     "0,00 TL",
+     ""
+    ],
+    [
+     "",
+     "Sonraki Döneme Devreden KDV",
+     "",
+     "",
+     "",
+     "149,90 TL",
+     ""
+    ]
+   ],
+   "summary": [
+    [
+     "Hesaplanan KDV (391) (İadeler Düşülmüş)",
+     "250,10 TL"
+    ],
+    [
+     "İndirilecek KDV (191) (İadeler Düşülmüş)",
+     "400,00 TL"
+    ],
+    [
+     "Alıcı Olarak Kesilen Tevkifat (2 No.lu)",
+     "0,00 TL"
+    ],
+    [
+     "Önceki Dönemden Devreden KDV",
+     "0,00 TL"
+    ],
+    [
+     "Ödenecek KDV",
+     "0,00 TL"
+    ],
+    [
+     "Sonraki Döneme Devreden KDV",
+     "149,90 TL"
+    ],
+    [
+     "Mahsup Edilmemiş Ay",
+     "Mart 2026 (devreden ve ödenecek KDV bu aylar sırayla mahsup edilmiş gibi hesaplandı; KDV Mahsup Fişi ön izlemesi defterdeki devredeni gösterir, ayları sırayla mahsup edin)"
+    ]
+   ],
+   "tabs": null,
+   "query": {
+    "preset": "thisYear"
+   }
+  },
+  "pdf": "2a53e34c878667c39fe425e4f91aceff96ac86033a6067d2bb7b05afae2788d4",
+  "xlsx": "cd5cc03a2cc3e2615ad40233bd01b3c6eb9ffb0c6bf6181408678a93e965b82b"
+ },
+ "fatura-satis": {
+  "data": {
+   "id": "fatura-satis",
+   "group": "Fatura",
+   "title": "Satış Faturaları",
+   "subtitle": "01.01.2026 – 31.12.2026",
+   "headers": [
+    "Tarih",
+    "Saat",
+    "Fatura No",
+    "Tür",
+    "Cari",
+    "VKN / TCKN",
+    "Senaryo",
+    "Matrah",
+    "KDV",
+    "Tevkifat",
+    "Stopaj",
+    "Ödenecek",
+    "Ödenen",
+    "Kalan",
+    "Durum"
+   ],
+   "types": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "money",
+    "money",
+    "money",
+    "money",
+    "money",
+    "money",
+    "money",
+    ""
+   ],
+   "rows": [
+    [
+     "04.05.2026",
+     "12:00",
+     "FIS2026000000001",
+     "Satış Faturası",
+     "Deniz Yapı",
+     "",
+     "Stoktan Satış",
+     "1.250,50 TL",
+     "250,10 TL",
+     "0,00 TL",
+     "0,00 TL",
+     "1.500,60 TL",
+     "650,40 TL",
+     "850,20 TL",
+     "Vadesi Geçti"
+    ]
+   ],
+   "total": 1,
+   "footer": [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "1.250,50 TL",
+    "250,10 TL",
+    "0,00 TL",
+    "0,00 TL",
+    "1.500,60 TL",
+    "650,40 TL",
+    "850,20 TL",
+    ""
+   ],
+   "footers": [
+    [
+     "TOPLAM",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "1.250,50 TL",
+     "250,10 TL",
+     "0,00 TL",
+     "0,00 TL",
+     "1.500,60 TL",
+     "650,40 TL",
+     "850,20 TL",
+     ""
+    ]
+   ],
+   "summary": [
+    [
+     "Satış Faturası",
+     "1"
+    ],
+    [
+     "Matrah",
+     "1.250,50 TL"
+    ],
+    [
+     "KDV",
+     "250,10 TL"
+    ],
+    [
+     "Tevkifat",
+     "0,00 TL"
+    ],
+    [
+     "Ödenecek",
+     "1.500,60 TL"
+    ],
+    [
+     "Kalan",
+     "850,20 TL"
+    ]
+   ],
+   "tabs": null,
+   "query": {
+    "preset": "thisYear"
+   }
+  },
+  "pdf": "2ce0d977f5ca5a4c114eb35a4c0380c0edeee7ce760a3156396f873175e182b8",
+  "xlsx": "3be2a0c976a69b40101fd2c7bb78f2daf27ae758da1bd2be6c45ffdb8825a6bd"
+ },
+ "stok-durumu": {
+  "data": {
+   "id": "stok-durumu",
+   "group": "Stok",
+   "title": "Stok Durumu",
+   "subtitle": "Tüm kalemler",
+   "headers": [
+    "Stok Kodu",
+    "Kalem",
+    "Tür",
+    "Kategori",
+    "Mevcut",
+    "Birim",
+    "Kritik Seviye",
+    "Birim Fiyat",
+    "Değer",
+    "Durum"
+   ],
+   "types": [
+    "",
+    "",
+    "",
+    "",
+    "number",
+    "",
+    "number",
+    "money",
+    "money",
+    ""
+   ],
+   "rows": [
+    [
+     "",
+     "Çimento 50 Kg",
+     "Ürün",
+     "",
+     "25",
+     "Adet",
+     "",
+     "100,00 TL",
+     "2.500,00 TL",
+     ""
+    ]
+   ],
+   "total": 1,
+   "footer": [
+    "TOPLAM",
+    "",
+    "",
+    "",
+    "25",
+    "",
+    "",
+    "",
+    "2.500,00 TL",
+    ""
+   ],
+   "footers": [
+    [
+     "TOPLAM",
+     "",
+     "",
+     "",
+     "25",
+     "",
+     "",
+     "",
+     "2.500,00 TL",
+     ""
+    ]
+   ],
+   "summary": [
+    [
+     "Kalem",
+     "1"
+    ],
+    [
+     "Kritik",
+     "0"
+    ],
+    [
+     "Tükenen",
+     "0"
+    ],
+    [
+     "Eksi Stok",
+     "0"
+    ],
+    [
+     "Stok Değeri",
+     "2.500,00 TL"
+    ]
+   ],
+   "tabs": null,
+   "query": {
+    "preset": "thisYear"
+   }
+  },
+  "pdf": "629d0378c7fcbe364794fa1c4e43af6fe96d27388f8c2546efcc02e4b92d05fc",
+  "xlsx": "bdf426b4f184c90e4034e8b2320ef884faf2853e97609ed95065d881771696b4"
+ }
+}

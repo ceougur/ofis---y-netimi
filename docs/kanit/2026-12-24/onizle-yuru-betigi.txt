@@ -1,0 +1,34 @@
+// yuru.mjs <ağaç> <yama 0|1> <genişlik> <ad> : Fatura → Entegratör Ayarları → Görünüm → Önizle, gerçek tıklamayla.
+const [tree, patch, width, name] = process.argv.slice(2);
+const { bootVersion, CURRENT } = await import(`${tree}/test/guvenilirlik/surumler.mjs`);
+const { ADMIN_PASSWORD } = await import(`${tree}/test/helpers.mjs`);
+const { chromium } = await import(`${tree}/node_modules/playwright/index.mjs`);
+const { mkdtempSync, readFileSync, rmSync } = await import("node:fs");
+const root = mkdtempSync(`${process.env.TMPDIR}/yuru-`);
+const src = readFileSync(`${tree}/test/e2e/senaryo-onizle-255.mjs`, "utf8");
+const LOGO = /const LOGO = "([^"]+)"/.exec(src)[1];
+const s = await bootVersion(CURRENT, { dataDir: `${root}/d`, backupDir: `${root}/b`, logLevel: "warn", edocEnabled: true });
+const a = await s.login();
+const r = await a.put("/api/workspace/invoices/settings", { seller: { name: "Deneme Ofis Ltd.", taxNo: "1234567890", taxOffice: "Çankaya", address: "Atatürk Blv. 1", district: "Çankaya", city: "Ankara", logo: LOGO, stamp: LOGO, banks: [{ name: "Örnek Bankası", iban: "TR330006100519786457841326" }] }, defaults: { footer: "Alt not <script>alert(1)</script>" } });
+if (r.status !== 200) console.log("ayar", r.status, JSON.stringify(r.data));
+await a.post("/api/workspace/bank/setup/dismiss", {});
+const b = await chromium.launch(); const c = await b.newContext({ viewport: { width: Number(width), height: 900 }, locale: "tr-TR" });
+await c.addInitScript(() => document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" }))));
+const p = await c.newPage(); p.on("pageerror", e => console.log("sayfa hatası:", e.message));
+if (patch === "1") await p.route("**/assets/hof-invoices.js*", async route => {
+  const res = await route.fetch(); const text = await res.text();
+  const re = /    const parser = new DOMParser\(\);\r?\n    const processor = new XSLTProcessor\(\);[\s\S]*?const html = result[^\n]*\n/;
+  if (!re.test(text)) console.log("YAMA TUTMADI");
+  await route.fulfill({ response: res, body: text.replace(re, "    let html = \"\";\n    try { html = HOF.xslt.render(xml, xslt); } catch (error) { console.error(error); }\n") });
+});
+await p.goto(`${s.base}/`); await p.fill("#hof-auth input[name=username]", "admin"); await p.fill("#hof-auth input[name=password]", ADMIN_PASSWORD);
+await Promise.all([p.waitForEvent("load"), p.click('#hof-auth button[type="submit"]')]);
+await p.waitForSelector("#hof-sidecard", { timeout: 60000, state: "attached" }); await p.waitForFunction(() => Boolean(window.HOF?.invoices?.open));
+console.log("XSLTProcessor:", await p.evaluate(() => typeof XSLTProcessor), "tarayıcı", b.version());
+await p.evaluate(() => HOF.invoices.open()); const m = ".hof-modal-backdrop.is-visible";
+await p.click(`${m} .hof-invoices-modal [data-act="integrator"]`); await p.click(`${m} [data-integ-root] [data-integ-tab="view"]`); await p.click(`${m} [data-integ-root] [data-integ-act="preview"]`);
+const h = await p.waitForSelector("iframe.hof-integ-preview", { timeout: 4000 }).catch(() => null);
+if (h) { const f = await h.contentFrame(); await f.waitForSelector("table.kalem"); console.log("önizleme:", (await f.evaluate(() => document.body.innerText)).replace(/\s+/g, " ").slice(-420), "| sandbox", JSON.stringify(await h.getAttribute("sandbox"))); }
+else console.log("önizleme AÇILMADI; bildirim:", await p.evaluate(() => [...document.querySelectorAll('[class*="toast"]')].map(n => n.textContent.trim()).filter(Boolean)[0]));
+await p.waitForTimeout(500); await p.screenshot({ path: `${process.env.EKRAN_DIR}/${name}.png` });
+await b.close(); await s.close(); rmSync(root, { recursive: true, force: true });

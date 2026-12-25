@@ -183,11 +183,11 @@ describe("İz 3.4: POS ayarları ve yetkileri açıldı; henüz olmayan seçenek
     assert.equal((await must("seçici", w.api.get(`${BANK}/choices`))).forms.pos.defaultId, pos.id);
   });
 
-  it("Roller kataloğu: POS Tanımlama (bank.pos) ve Komisyon Oranlarını Değiştirme (bank.commission) görünür; Ekstre / Mutabakat hâlâ gizli", async () => {
+  it("Roller kataloğu: POS Tanımlama (bank.pos) ve Komisyon Oranlarını Değiştirme (bank.commission) ve POS Geçişini Onaylama (bank.reconcile; 2.5.5) görünür; Ekstre hâlâ gizli", async () => {
     const roles = await must("roller", w.api.get("/api/admin/roles"));
     const keys = roles.groups.flatMap(group => group.items.map(item => item.key));
     assert.ok(keys.includes("bank.pos") && keys.includes("bank.commission"), "POS yetkileri görünür");
-    assert.ok(!keys.includes("bank.statement") && !keys.includes("bank.reconcile"), "Ekstre ve Mutabakat yetkileri gizli");
+    assert.ok(keys.includes("bank.reconcile") && !keys.includes("bank.statement"), "POS Geçişini Onaylama görünür, Ekstre gizli");
   });
 });
 

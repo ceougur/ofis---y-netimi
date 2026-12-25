@@ -20,7 +20,7 @@
 //   GET  /api/admin/devir/geri-al/on-bilgi?company=  geri alınacak devir, devir öncesi yedeğin durumu, "devirden sonra girilen kayıt" sayımı, durduran nedenler (YALNIZ OKUR)
 //   POST /api/admin/devir/geri-al          { company, year?, confirm (şirket kodu), onay ("GERİ AL"), password, gerekce, kayitSayisi } → { id, state }
 //   GET  /api/admin/devir/geri-al/:id      { id, company, yil, state (running | done | stopped), asama, yedek, kaynak, sonrakiKayit, sonuc?, nedenler?, uyarilar? }
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { Worker } from "node:worker_threads";
 import { randomUUID } from "node:crypto";
@@ -37,14 +37,15 @@ import { bakimKapisiIletisi, beklenmeyenHataIletisi, degismezFarklari, devirIlet
 import { CHART } from "../lib/general-ledger.mjs";
 import { devirVeriSurumu } from "../lib/devir/plan-reader.mjs";
 import { posKarsilanmayan, tersKayitKSonrasiIletisi, tersKayitKSonrasiOlgusu, yenileAdimi } from "../lib/devir/preflight.mjs";
-import { cleanStaleWork, dataFileBytes, checkFreeSpace, isRunId, newRunId, ROOT_SWAP_SPACE_FACTOR, SPACE_FACTOR, workDirOf } from "../lib/devir/apply.mjs";
+import { cleanStaleWork, dataFileBytes, checkFreeSpace, isDiskFull, isRunId, newRunId, ROOT_SWAP_SPACE_FACTOR, SPACE_FACTOR, workDirOf } from "../lib/devir/apply.mjs";
 import { hashFile } from "../lib/devir/archives.mjs";
 import { archiveDirOf, archiveFileOf, archiveKey, readArchiveFacts, readDevirYears, validYear } from "../lib/devir/archives.mjs";
 import { FILE_OPS, TRANSIENT_FILE_ERRORS, moveWithRetry, parkOrphanArchive, removeWithRetry, stageRootSwap, swapCompany } from "../lib/devir/swap.mjs";
 import { swapInRestoredFileAsync } from "../lib/company-backups.mjs";
 import { createAudit } from "../lib/audit.mjs";
 import { createStore, openDatabase } from "../lib/db.mjs";
-import { commitPendingMigration, verifyArchive } from "../lib/devir/archive-open.mjs";
+import { LATEST_VERSION } from "../lib/migrations.mjs";
+import { commitPendingMigration, migrateWorkCopy, verifyArchive } from "../lib/devir/archive-open.mjs";
 import { devirBackupRoot, devirBackupTitle, verifyDevirBackup } from "../lib/devir/devir-backups.mjs";
 // 2.5.2 D4c tur 1 — Devri Geri Al.
 import { devirGeriAlIletisi } from "../lib/devir/iletiler.mjs";
@@ -53,7 +54,7 @@ import { assertDevirConsistent } from "../lib/company-backups.mjs";
 import { checkDevirBackup, devirYearsOrNull, fileBytes, finishUndo, isUndoId, liveStateOf, newUndoId, pickDevirBackup, removeUndoJournal, resolveUndoJournalSync, runChainOf, undoTargetOf, undoWordOk, UNDO_CONFIRM_WORD, writeUndoJournal, writeUndoTrace } from "../lib/devir/undo.mjs";
 // 2.5.2 D4c TUR 2 — Devri Yenile.
 import { devirYenileDurmaIletileri, devirYenileIletisi } from "../lib/devir/iletiler.mjs";
-import { DEVIR_SOURCE_FILE, RENEW_TIMEOUT_MS, RENEW_WARNING, needsSecondConfirm, newRenewId, reasonOk, removeRenewJournal, resolveRenewJournalSync, writeRenewJournal } from "../lib/devir/renew.mjs";
+import { DEVIR_SOURCE_FILE, RENEW_TIMEOUT_MS, RENEW_WARNING, cardsBeforeCancel, needsSecondConfirm, newRenewId, reasonOk, removeRenewJournal, resolveRenewJournalSync, writeRenewJournal } from "../lib/devir/renew.mjs";
 import { LEDGER_RULE_VERSION } from "../lib/general-ledger.mjs";
 import { isIsoDate, LOCK_KEY } from "../lib/period.mjs";
 import { ARCHIVE_ROOT } from "../lib/devir/archives.mjs";
@@ -68,7 +69,7 @@ const APPLY_ENTRY = new URL("../lib/devir/devir-worker.mjs", import.meta.url);
 const APPLY_TIMEOUT_MS = 90 * 60_000;
 /**
  * YALNIZ TEST (2.5.2 D4b tur 1; tasarım notu §5): kesme noktaları ve disk dolu benzetimi. kes: aşama (kip | yedek | alan | kopya | plan | arsiv | yeni-yil | degismez) — o noktada iş
- * durur (iş parçacığında süreç ölümü benzetimi); diskDolu: aşama (kopya | plan | arsiv | budama | yeni-yil) — SQLITE_FULL; bosBayt: boş alan denetiminin gördüğü bayt; boz: "kasa" | "arsiv" | "bag"
+ * durur (iş parçacığında süreç ölümü benzetimi); diskDolu: aşama (kopya | plan | arsiv | budama | yeni-yil; Yenile'de oturum-kopyasi) — SQLITE_FULL; bosBayt: boş alan denetiminin gördüğü bayt; boz: "kasa" | "arsiv" | "bag"
  * (değişmez denetiminin dişi). Üretimde boş; testler aynı süreçteki sunucu için yazar ve sonra temizler.
  */
 export const __devirUygulamaTest = { kes: "", diskDolu: "", bosBayt: null, boz: "", takasKes: "", takasOl: "", kilitli: null, izle: null, geriAlKes: "", geriAlOl: "", yenileSure: 0 };
@@ -161,7 +162,7 @@ export function runPreviewWorker(data, { onProgress = () => {}, timeoutMs = PREV
   return { promise, terminate: () => worker?.terminate().catch(() => {}) };
 }
 
-export function registerDevirRoutes(router, { auth, companies, backups, maintenance, archiveView, archiveCache, appFor = null, now = null, log = null, busyCompanies = null, closeCompany = null, requestRestart = null, store = null, stagedRestore = null, closeRenewSession = null, restoreRenewLock = null, whatsapp = null }) {
+export function registerDevirRoutes(router, { auth, companies, backups, maintenance, archiveView, archiveCache, appFor = null, now = null, log = null, busyCompanies = null, closeCompany = null, requestRestart = null, store = null, stagedRestore = null, closeRenewSession = null, restoreRenewLock = null, cancelRenewInvoices = null, whatsapp = null }) {
   const companyFor = (admin, id) => {
     const company = companies.get(text(id));
     if (!company || !companies.canAccess(admin, company.id)) throw new HttpError(404, "Şirket bulunamadı ya da bu şirketi görme yetkiniz yok.");
@@ -567,6 +568,22 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     }
   }
 
+  // Yedek alınamadığında iletiye giden kısa neden (createDevirBackup'ın Türkçe iletisinden; iç kod yok).
+  const backupFailureText = error => {
+    const match = /alınamadı: ([^.]+)\./.exec(String(error?.message || ""));
+    return match ? match[1] : "";
+  };
+  // Devir, Devri Geri Al ve Devri Yenile'nin ZORUNLU yedeği. Alınamaması işin kendi nedenidir (DEVİR NEDEN DURDU, kullanıcı 27.11.2026): yedek yazanın Türkçe nedeni iletiye girer, 'beklenmeyen'
+  // denmez; iç neden yalnız günlüğe. field: nedenin okunduğu alan (devirNeden | geriAlNeden | yenileNeden).
+  async function requiredBackup(company, options, field) {
+    try {
+      return await backups.createDevirBackupFor(company, options);
+    } catch (error) {
+      log?.warn?.(`Zorunlu devir yedeği alınamadı (${company.code}, ${options.label}): ${error?.extra?.cause || error?.stack || error}`);
+      throw Object.assign(error, { [field]: "yedek-alinamadi", ayrinti: { neden: backupFailureText(error) } });
+    }
+  }
+
   async function runApply(entry, { company, target, admin, job, stamp, dataDir }) {
     const hooks = { ...__devirUygulamaTest };
     const hook = name => {
@@ -586,7 +603,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       entered = true;
       entry.canli.once = await liveDigest(livePath);
       hook("kip");
-      const backup = await backups.createDevirBackupFor(company, { label: `devir-oncesi-${year}`, year, runId: entry.runId, by: admin });
+      const backup = await requiredBackup(company, { label: `devir-oncesi-${year}`, year, runId: entry.runId, by: admin }, "devirNeden");
       entry.yedek = backup?.name || "";
       hook("yedek");
       // 001'in takası açılışta ek yer ister (güvenlik yedeği + hazırlık kopyası — apply.mjs ROOT_SWAP_SPACE_FACTOR).
@@ -1078,11 +1095,6 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     ok(res, publicUndo(entry));
   });
 
-  // Yedek alınamadığında iletiye giden kısa neden (createDevirBackup'ın Türkçe iletisinden; iç kod yok).
-  const backupFailureText = error => {
-    const match = /alınamadı: ([^.]+)\./.exec(String(error?.message || ""));
-    return match ? match[1] : "";
-  };
   const lockedError = error => TRANSIENT_FILE_ERRORS.some(code => String(error?.code || "") === code || String(error?.message || "").includes(code));
 
   async function runUndo(entry, { company, admin, facts }) {
@@ -1106,12 +1118,8 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       entry.canli.once = await liveDigest(livePath);
       await step("kip");
       // 2. ZORUNLU geri-al-öncesi yedek (kalıcı sınıf — G5). Alınamazsa DURUR.
-      try {
-        const backup = await backups.createDevirBackupFor(company, { label: `devri-geri-al-oncesi-${year}`, year, runId: entry.devirRunId, by: admin });
-        entry.yedek = backup?.name || "";
-      } catch (error) {
-        throw Object.assign(error, { geriAlNeden: "yedek-alinamadi", ayrinti: { neden: backupFailureText(error) } });
-      }
+      const backup = await requiredBackup(company, { label: `devri-geri-al-oncesi-${year}`, year, runId: entry.devirRunId, by: admin }, "geriAlNeden");
+      entry.yedek = backup?.name || "";
       await step("yedek");
       // 3. Boş alan (geri yüklemenin hazırlık kopyası + kendi güvenlik yedeği; 001'de açılışta güvenlik yedeği + hazırlık — devrin 001 çarpanı).
       const need = (isRoot ? ROOT_SWAP_SPACE_FACTOR : SPACE_FACTOR) * Math.max(dataFileBytes(livePath), fileBytes(entry.source));
@@ -1282,6 +1290,9 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       return "borc-alacak";
     }
   };
+  // 2.5.5 ZEMİN Z2: kaynağı bu şemada ya da sonrasında alınmış devir (2.5.3 ve sonrası) yenilenir — düzeltme oturumunun KOPYASI programın şemasına çıkarılır, yedeğin / saklanan kaynağın kendisi
+  // değişmez. Daha eski kaynak 'Devir Kaynağı Eski Sürümde' cümlesiyle durur (baş mimar kararı, docs/devir/2.5.5-DEVAM/zemin-girdi.md).
+  const RENEW_MIN_SCHEMA = 68;
   /** Yenile'nin tabanı: önceki Yenile'nin saklanan kaynağı (özeti kayıtta) ya da ilk devrin devir öncesi yedeği. Dönüş: { file, ad } ya da { kod }. */
   async function renewBaseOf(company, entry, dataDir) {
     const kept = path.join(archiveDirOf(dataDir, entry.year), DEVIR_SOURCE_FILE);
@@ -1324,6 +1335,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     devirIsi = placeholder;
     let base;
     let kilit = "";
+    let gocEder = false; // kaynağın kopyası oturumdan önce programın şemasına çıkarılacak mı
     try {
       base = await renewBaseOf(company, entry, dataDir);
       if (!base.file) throw renewRefuse(409, base.kod, { yil: year });
@@ -1339,14 +1351,16 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       } catch {
         version = -1;
       }
-      if (version !== Number(target.store.get("PRAGMA user_version")?.user_version ?? -2)) throw renewRefuse(409, "sema-farki");
+      const canliSema = Number(target.store.get("PRAGMA user_version")?.user_version ?? -2);
+      gocEder = canliSema === LATEST_VERSION && version >= RENEW_MIN_SCHEMA && version < canliSema;
+      if (version !== canliSema && !gocEder) throw renewRefuse(409, "sema-farki");
     } catch (error) {
       if (devirIsi === placeholder) devirIsi = null;
       throw error;
     }
     const runId = newRunId(year);
     const job = {
-      id: newRenewId(year), companyId: company.id, label, yil: year, kesim: entry.cutoff || `${year}-12-31`, oldRunId: entry.runId, runId, option: optionOfArchive(dataDir, year), state: "running", asama: "basladi",
+      id: newRenewId(year), companyId: company.id, label, yil: year, kesim: entry.cutoff || `${year}-12-31`, devirAni: entry.createdAt || "", oldRunId: entry.runId, runId, option: optionOfArchive(dataDir, year), state: "running", asama: "basladi",
       startedAt: clockNow().toISOString(), finishedAt: "", expiresAt: "", adminId: admin.id || "", adminName: admin.display_name || admin.username || "", gerekce, ikinciOnay: body.ikinciOnay === true,
       workDir: workDirOf(dataDir, runId), kaynakAdi: base.ad, kilit: isIsoDate(kilit) ? kilit : "", yedek: "", canli: { once: "", sonra: "", ayni: null }, arsivOnce: "", sonuc: null, cakisma: [], rapor: null, nedenler: [], uyarilar: [],
     };
@@ -1359,22 +1373,28 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       await terminatePreviews(company.id);
       job.canli.once = await liveDigest(livePath);
       job.arsivOnce = existsSync(archiveFileOf(dataDir, year)) ? await hashFile(archiveFileOf(dataDir, year)) : "";
-      const backup = await backups.createDevirBackupFor(company, { label: `devri-yenile-oncesi-${year}`, year, runId: entry.runId, by: admin });
+      const backup = await requiredBackup(company, { label: `devri-yenile-oncesi-${year}`, year, runId: entry.runId, by: admin }, "yenileNeden");
       job.yedek = backup?.name || "";
       // 001: açılışta güvenlik yedeği + hazırlık kopyası da (devrin 001 çarpanı — apply.mjs ROOT_SWAP_SPACE_FACTOR).
       const need = ((company.id === ROOT_COMPANY_ID ? ROOT_SWAP_SPACE_FACTOR : SPACE_FACTOR) + 2) * Math.max(dataFileBytes(livePath), dataFileBytes(base.file));
       const space = checkFreeSpace({ dir: dataDir, need, free: __devirUygulamaTest.bosBayt ?? null });
-      if (!space.ok) throw Object.assign(new Error("boş alan yetersiz"), { yenileNeden: "beklenmeyen" });
+      if (!space.ok) throw Object.assign(new Error("boş alan yetersiz"), { yenileNeden: "disk-dolu", ayrinti: { gerekBayt: need, bosBayt: space.free } });
       cleanStaleWork(dataDir, { log });
       mkdirSync(job.workDir, { recursive: true });
       // Taban ve oturum kopyası TEK dosya (VACUUM INTO; yedek klasöründeki dosyaya dokunulmaz).
+      const taban = path.join(job.workDir, "yenile-taban.sqlite");
       const source = openDatabase(base.file, { readOnly: true });
       try {
-        source.exec(`VACUUM INTO '${path.join(job.workDir, "yenile-taban.sqlite").replaceAll("'", "''")}'`);
+        source.exec(`VACUUM INTO '${taban.replaceAll("'", "''")}'`);
       } finally {
         source.close();
       }
-      copyFileSync(path.join(job.workDir, "yenile-taban.sqlite"), path.join(job.workDir, "yenile-kaynak.sqlite"));
+      if (__devirUygulamaTest.diskDolu === "oturum-kopyasi") throw Object.assign(new Error("database or disk is full"), { errcode: 13 });
+      // Taban ve oturum AYNI göçten geçer: aralarındaki fark yalnız kullanıcının düzeltmesidir (renew.mjs sessionDiff).
+      if (gocEder) migrateWorkCopy(taban, { company, log, now });
+      const kaynak = path.join(job.workDir, "yenile-kaynak.sqlite");
+      copyFileSync(taban, kaynak);
+      await cancelLateReturns(job, { company, admin, livePath, taban, kaynak });
       job.state = "oturum";
       job.asama = "oturum";
       const limitMs = __devirUygulamaTest.yenileSure > 0 ? __devirUygulamaTest.yenileSure : RENEW_TIMEOUT_MS;
@@ -1382,8 +1402,8 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       job.timer = setTimeout(() => cancelRenew(job, "sure-doldu").catch(error => log?.warn?.(`Devir düzeltme oturumu süre aşımında kapatılamadı: ${error.message}`)), limitMs);
       job.timer.unref?.();
     } catch (error) {
-      if (!error?.status) log?.warn?.(`Devri Yenile başlatılamadı (${label}): ${error?.stack || error?.message || error}`);
-      job.nedenler.push(devirYenileIletisi(error?.yenileNeden || "beklenmeyen"));
+      if (!error?.status || !error?.yenileNeden) log?.warn?.(`Devri Yenile başlatılamadı (${label}): ${error?.stack || error?.message || error}`);
+      job.nedenler.push(devirYenileIletisi(error?.yenileNeden || (isDiskFull(error) ? "disk-dolu" : "beklenmeyen"), error?.ayrinti || {}));
       await removeRenewWork(job);
       if (entered) await maintenance.exit(company.id, { runId: job.id }).catch(exitError => log?.error?.("Bakım kipi kapatılamadı", exitError));
       job.state = "stopped";
@@ -1449,6 +1469,43 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       db.close();
     }
     await restoreRenewLock(company, { id: job.id, companyId: job.companyId, year: job.yil, cutoff: job.kesim, file, adminId: job.adminId }, { user: admin, target: job.kilit }, kilit < job.kilit);
+  }
+  /**
+   * Devirden önce yazılmış Ocak iadesi yeni yılda iptal edilmişse iki kopyada da iptal sayılır: devredilmemiş dosyada faturanın iptaline / düzenlenmesine engel olmazdı. Programın kendi iptaliyle
+   * (defter, stok ve kart etkisiyle) oturum kopyasında yapılır, sonra o kopya taban olur: aralarındaki fark yalnız kullanıcının düzeltmesidir.
+   */
+  async function cancelLateReturns(job, { company, admin, livePath, taban, kaynak }) {
+    const db = openDatabase(taban, { readOnly: true });
+    let returns = [];
+    try {
+      db.exec(`ATTACH DATABASE '${livePath.replaceAll("'", "''")}' AS canli`);
+      returns = db.prepare(`SELECT t.id, t.number AS no, t.issue_date AS tarih, COALESCE(a.name, '') AS cari FROM main.invoices t JOIN canli.invoices c ON c.id = t.id AND c.status = 'cancelled' LEFT JOIN main.accounts a ON a.id = t.account_id
+        WHERE t.kind IN ('sale_return', 'purchase_return') AND t.status = 'issued' AND t.issue_date > ? ORDER BY t.issue_date DESC, t.rowid DESC`).all(job.kesim);
+    } finally {
+      db.close();
+    }
+    if (!returns.length) return;
+    try {
+      for (const { id, ...iade } of returns) {
+        try {
+          cancelRenewInvoices(company, { id: job.id, companyId: job.companyId, year: job.yil, cutoff: job.kesim, file: kaynak, adminId: job.adminId }, admin, [id]);
+        } catch (error) {
+          if (!error?.status) throw error;
+          log?.warn?.(`Devri Yenile: yeni yılda iptal edilmiş iade kopyada iptal edilemedi (${job.label}, ${iade.no}): ${error.code || ""} ${error.message}`);
+          throw Object.assign(new Error("iade iptali reddedildi"), { yenileNeden: "iade-iptali", ayrinti: { ...iade, neden: error.message } });
+        }
+      }
+    } finally {
+      await closeRenewSession(job.id);
+    }
+    const source = openDatabase(kaynak, { readOnly: true });
+    try {
+      job.eskiKartlar = cardsBeforeCancel(source, taban);
+      rmSync(taban);
+      source.exec(`VACUUM INTO '${taban.replaceAll("'", "''")}'`);
+    } finally {
+      source.close();
+    }
   }
   async function removeRenewWork(job) {
     try {
@@ -1545,9 +1602,9 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       const arsivler = (companies.archivesOf?.(company.id) || []).filter(item => String(item.year) !== year).map(item => ({ yil: String(item.year), kesim: item.cutoff || "", tarih: item.createdAt || "", dosyaVar: existsSync(archiveFileOf(dataDir, item.year)) }));
       const companyLabel = createReportHeader({ store: target.store, company: () => company }).companyLabel() || job.label;
       const today = target.context?.period?.today?.() || clockNow().toISOString().slice(0, 10);
-      const workerJob = { K: job.kesim, today, option: job.option, company: { id: company.id, code: company.code, name: company.name, label: companyLabel }, isRoot, arsivler, hazirlayan: job.adminName, hazirlanma: clockNow().toISOString() };
+      const workerJob = { K: job.kesim, devirAni: job.devirAni, today, option: job.option, company: { id: company.id, code: company.code, name: company.name, label: companyLabel }, isRoot, arsivler, hazirlayan: job.adminName, hazirlanma: clockNow().toISOString() };
       const json = await runRenewWorker(
-        { livePath, basePath: path.join(job.workDir, "yenile-taban.sqlite"), sessionPath: path.join(job.workDir, "yenile-kaynak.sqlite"), workDir: job.workDir, job: workerJob, time: clockNow().toISOString(), runId: job.runId, oldRunId: job.oldRunId, user, companyId: company.id, test: { boz: hooks.boz } },
+        { livePath, basePath: path.join(job.workDir, "yenile-taban.sqlite"), sessionPath: path.join(job.workDir, "yenile-kaynak.sqlite"), workDir: job.workDir, job: workerJob, time: clockNow().toISOString(), runId: job.runId, oldRunId: job.oldRunId, user, companyId: company.id, eskiKartlar: job.eskiKartlar || [], test: { boz: hooks.boz } },
         { onProgress: asama => (job.asama = asama), onReport: textValue => (raporJson = textValue) },
       );
       job.sonuc = JSON.parse(json);
@@ -1567,10 +1624,11 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       const reopen = !st.takas && !st.swapped && renewFilesKept(job);
       if (reopen) {
         job.sonuc = null;
-        if (kod) job.nedenler.push(...[{ kod, ayrinti }, ...ek.map(row => ({ kod: RENEW_STOP[row.kod], ayrinti: row.ayrinti }))].map(row => devirYenileIletisi(row.kod, { ...row.ayrinti, kesim: job.kesim, oturumAcik: true })));
-        else if (error?.devirNeden === "degismez") job.nedenler.push(...devirYenileDurmaIletileri("degismez", { adlar: (ayrinti.degismezler || []).map(row => row.ad), farklar: degismezFarklari(ayrinti.degismezler || [], CHART) }));
+        if (kod) job.nedenler.push(...[{ kod, ayrinti }, ...ek.map(row => ({ kod: RENEW_STOP[row.kod], ayrinti: row.ayrinti }))].map(row => devirYenileIletisi(row.kod, { ...row.ayrinti, kesim: job.kesim, kilit: job.kilit, oturumAcik: true })));
+        else if (error?.devirNeden === "degismez") job.nedenler.push(...devirYenileDurmaIletileri("degismez", { adlar: (ayrinti.degismezler || []).map(row => row.ad), farklar: degismezFarklari(ayrinti.degismezler || [], CHART), supheli: ayrinti.supheli }));
         else if (error?.devirNeden && error.devirNeden !== "kesinti") job.nedenler.push(...devirYenileDurmaIletileri(error.devirNeden, ayrinti, { adim: yenileAdimi }));
         else job.nedenler.push(devirYenileIletisi("beklenmeyen", { oturumAcik: true }));
+        if (!kod) job.nedenler.push(...ek.map(row => devirYenileIletisi(RENEW_STOP[row.kod], { ...row.ayrinti, kesim: job.kesim, kilit: job.kilit, oturumAcik: true })));
       } else if (!kod && !st.takas && error?.devirNeden && error.devirNeden !== "kesinti") {
         // Devrin kendi yolunun durma nedeni (ön denetim, değişmez, disk) — devrin iletisiyle (yalnız oturumun dosyaları kaybolduysa; beklenmez).
         if (error.devirNeden === "on-denetim") job.nedenler.push(devirUygulamaIletisi("on-denetim", { adet: (ayrinti.iletiler || []).length }), ...(ayrinti.iletiler || []));
@@ -1599,6 +1657,11 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       }
       keepRenews();
     }
+  }
+  /** Yeni yılda değiştirildiği için yenilenmeyen kartlar adlarıyla söylenir (renew.mjs yeniYildaKalan). */
+  function keptCards(job) {
+    const kartlar = (job.sonuc?.yenile?.yeniYildaKalan || []).filter(row => row.neden === "yeni-yilda-degismis" && row.ad);
+    if (kartlar.length) job.uyarilar.push(devirYenileIletisi("kart-yeni-yilda-kaldi", { kartlar: kartlar.slice(0, 5), adet: kartlar.length }));
   }
   // son-mm1 (S-MS-1 = A): durmuş Bitir'den sonra düzeltme oturumu — taban ve oturum dosyası (yenile-taban / yenile-kaynak; WAL eşleriyle) dışındaki her şey iş parçacığının çıktısıdır.
   const RENEW_SESSION_FILES = new Set(["yenile-taban.sqlite", "yenile-kaynak.sqlite"]);
@@ -1686,6 +1749,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       archiveCache?.()?.delete(archiveKey(company.id, year));
       // Canlı takas edildikten sonra kesinti yenilemeyi DURDURMAZ (çift artık yenilenmiş; rapor / iz / günlük temizliği sürer).
       await step("kayit").catch(error => log?.warn?.(`Devri Yenile kaydından sonra kesinti (${job.label}: ${error?.message || error}); yenileme tamamlanıyor.`));
+      keptCards(job);
       try {
         const file = await writeDevirReport({ dataDir, year, entry: { runId: job.runId, companyId: company.id, label: job.label, cutoff: job.kesim, option: job.option, yedek: job.yedek, sonuc: job.sonuc }, admin, raporJson, ops });
         job.rapor = { yeni: path.basename(file), onceki: `devir-raporu-${job.oldRunId}.json` };
@@ -1796,6 +1860,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     st.keep = true;
     companies.reconcileArchives?.();
     restartPending.set(company.id, { runId: job.id, year, at, reason: "devri-yenile" });
+    keptCards(job);
     try {
       const file = await writeDevirReport({ dataDir, year, entry: { runId: job.runId, companyId: company.id, label: job.label, cutoff: job.kesim, option: job.option, yedek: job.yedek, sonuc: job.sonuc }, admin, raporJson, ops });
       job.rapor = { yeni: path.basename(file), onceki: `devir-raporu-${job.oldRunId}.json` };

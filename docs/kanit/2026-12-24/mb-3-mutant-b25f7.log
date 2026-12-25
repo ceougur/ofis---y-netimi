@@ -1,0 +1,8 @@
+('temel', 0, 44, '', 'SAĞ KALDI')
+B25F7 aynı günün netleşmesi de geri alınır | 1/44 | gider_ayni_gun_netlesmesi_ke | AssertionError: Tuples differ: (200000, 500000) != (700000, 0)
+B25F8 kilitli netleşme geri alınır | 2/44 | gider_devirden_once_yazilan, gider_kilitli_netlesme_korun | AssertionError: False is not true : {'tek_acilis_fisi': [], 'arsiv_6_7_sifir': [], 'arsiv_153_dss': [], 'kapanis_acilis': [], 'g_eslesme': [], 'yeni_gt_sifir': [], 'modul_esitligi': [], 'modul_defter_arsiv': []
+# tests 2
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0

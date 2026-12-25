@@ -1,0 +1,180 @@
+{
+ "aciklama": "Bakım 24 İ24-6: s234'ün eşi — 2026 ayrıca devredilmeden 31.12.2027'de tek devir; 2028 ve 2029 açılışı aynı.",
+ "ad": "s234t-b24-ikinci-yil-tek-devir",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "bil28/aktif/I.C": 8000000,
+   "bil28/detay/V.D/Önceki Yıl Kârı — Dağıtılmamış (2027)": 8000000,
+   "bil28/detay/V.E/580.2026": -3000000,
+   "bil28/pasif/III.B": 3000000,
+   "bil28/pasif/V.D": 8000000,
+   "bil28/pasif/V.E": -3000000,
+   "bil28/pasif/V.F": 0,
+   "bil28/pasif_toplam": 8000000,
+   "bil29/detay/V.D/570.2027": 8000000,
+   "bil29/detay/V.D/Önceki Yıl Kârı — Dağıtılmamış (2028)": 5000000,
+   "bil29/detay/V.E/580.2026": -3000000,
+   "bil29/pasif/V.D": 13000000,
+   "bil29/pasif/V.E": -3000000,
+   "bil29/pasif/V.F": 0,
+   "bil29/pasif_toplam": 13000000,
+   "devir27/kapanis/onceki_yil/2026/R": -3000000,
+   "devir27/kapanis/sonuc": 8000000,
+   "devir27/yeni_acilis": {
+    "120|C1": 8000000,
+    "320|T1": -3000000,
+    "580.2026": 3000000,
+    "590": -8000000
+   },
+   "devir28/kapanis/aktarim": {
+    "2027": 8000000
+   },
+   "devir28/kapanis/sonuc": 5000000,
+   "devir28/yeni_acilis": {
+    "120|C1": 13000000,
+    "320|T1": -3000000,
+    "570.2027": -8000000,
+    "580.2026": 3000000,
+    "590": -5000000
+   },
+   "mz28/satirlar/580.2026/bakiye": 3000000,
+   "mz28/satirlar/590/bakiye": -8000000,
+   "redler": []
+  }
+ },
+ "kapsam": [
+  "S-255-21 = A",
+  "KG-12",
+  "EK-1 M4",
+  "S-KD3-3 = a"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "K": 0,
+   "M": 3000000,
+   "cari": "T1",
+   "fatura_turu": "gider",
+   "gider_turu": "genel",
+   "id": "G1",
+   "tarih": "2026-03-01",
+   "tur": "alis_faturasi"
+  },
+  {
+   "K": 0,
+   "M": 8000000,
+   "cari": "C1",
+   "id": "F1",
+   "tarih": "2027-02-01",
+   "tur": "satis_faturasi"
+  },
+  {
+   "K": "2027-12-31",
+   "ad": "devir27",
+   "tur": "devir"
+  },
+  {
+   "ad": "bil28",
+   "rapor": "bilanco",
+   "tarih": "2028-01-01",
+   "tur": "rapor"
+  },
+  {
+   "ad": "mz28",
+   "bas": "2028-01-01",
+   "rapor": "mizan",
+   "son": "2028-01-01",
+   "tur": "rapor"
+  },
+  {
+   "K": 0,
+   "M": 5000000,
+   "cari": "C1",
+   "id": "F2",
+   "tarih": "2028-02-01",
+   "tur": "satis_faturasi"
+  },
+  {
+   "K": "2028-12-31",
+   "ad": "devir28",
+   "tur": "devir"
+  },
+  {
+   "ad": "bil29",
+   "rapor": "bilanco",
+   "tarih": "2029-01-01",
+   "tur": "rapor"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

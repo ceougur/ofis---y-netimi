@@ -1,0 +1,216 @@
+{
+ "aciklama": "Bakım 24 İ24-2: mahsup edilmiş ayın alışı silinmez; ay = KDV İndirim Dönemi doluysa o, boşsa belge ayı.",
+ "ad": "s236-b24-alis-silme-indirim-donemi",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "ko11/hesaplanan": 60000,
+   "ko11/indirilecek": 30000,
+   "ko11b/indirilecek": 10000,
+   "ko12/indirilecek": 0,
+   "mz0/satirlar/191/bakiye": 8000,
+   "mz0/satirlar/320|T1/bakiye": -180000,
+   "mz0/satirlar/320|T2/bakiye": -48000,
+   "mz0/satirlar/360/bakiye": -30000,
+   "mz0/satirlar/391/bakiye": 0,
+   "mz0/satirlar/770/bakiye": 190000,
+   "mz1/satirlar/191/bakiye": 0,
+   "mz1/satirlar/320|T1/bakiye": -180000,
+   "mz1/satirlar/320|T2/bakiye": 0,
+   "mz1/satirlar/360/bakiye": -30000,
+   "mz1/satirlar/770/bakiye": 150000,
+   "mz2/satirlar/191/bakiye": 10000,
+   "mz2/satirlar/320|T1/bakiye": -60000,
+   "mz2/satirlar/360/bakiye": 0,
+   "mz2/satirlar/391/bakiye": -60000,
+   "mz2/satirlar/770/bakiye": 50000,
+   "redler": [
+    "FATURA_SIL_KDV_MAHSUPLU",
+    "FATURA_SIL_KDV_MAHSUPLU"
+   ]
+  }
+ },
+ "kapsam": [
+  "S-255-3 = A",
+  "KG-7",
+  "V-01",
+  "R-03",
+  "R-04"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "K": 60000,
+   "M": 300000,
+   "cari": "C1",
+   "id": "F1",
+   "tarih": "2026-11-05",
+   "tur": "satis_faturasi"
+  },
+  {
+   "K": 20000,
+   "M": 100000,
+   "cari": "T1",
+   "fatura_turu": "gider",
+   "gider_turu": "diger",
+   "id": "A1",
+   "indirim_ayi": "2026-11",
+   "tarih": "2026-10-20",
+   "tur": "alis_faturasi"
+  },
+  {
+   "K": 10000,
+   "M": 50000,
+   "cari": "T1",
+   "fatura_turu": "gider",
+   "gider_turu": "diger",
+   "id": "A2",
+   "tarih": "2026-11-10",
+   "tur": "alis_faturasi"
+  },
+  {
+   "K": 8000,
+   "M": 40000,
+   "cari": "T2",
+   "fatura_turu": "gider",
+   "gider_turu": "diger",
+   "id": "A3",
+   "indirim_ayi": "2026-12",
+   "tarih": "2026-11-20",
+   "tur": "alis_faturasi"
+  },
+  {
+   "ay": "2026-11",
+   "tur": "kdv_mahsup"
+  },
+  {
+   "ad": "mz0",
+   "bas": "2026-01-01",
+   "rapor": "mizan",
+   "son": "2026-12-31",
+   "tur": "rapor"
+  },
+  {
+   "kaynak": "A1",
+   "tur": "sil"
+  },
+  {
+   "kaynak": "A2",
+   "tur": "sil"
+  },
+  {
+   "kaynak": "A3",
+   "tur": "sil"
+  },
+  {
+   "ad": "mz1",
+   "bas": "2026-01-01",
+   "rapor": "mizan",
+   "son": "2026-12-31",
+   "tur": "rapor"
+  },
+  {
+   "ad": "ko11",
+   "ay": "2026-11",
+   "rapor": "kdv_ozeti",
+   "tur": "rapor"
+  },
+  {
+   "ad": "ko12",
+   "ay": "2026-12",
+   "rapor": "kdv_ozeti",
+   "tur": "rapor"
+  },
+  {
+   "ay": "2026-11",
+   "tur": "kdv_mahsup_geri_al"
+  },
+  {
+   "kaynak": "A1",
+   "tur": "sil"
+  },
+  {
+   "ad": "mz2",
+   "bas": "2026-01-01",
+   "rapor": "mizan",
+   "son": "2026-12-31",
+   "tur": "rapor"
+  },
+  {
+   "ad": "ko11b",
+   "ay": "2026-11",
+   "rapor": "kdv_ozeti",
+   "tur": "rapor"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

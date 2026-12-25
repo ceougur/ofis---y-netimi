@@ -1,0 +1,13 @@
+temel (bozulmamış model): 468 test, 0 kırmızı
+aralık 517:: 8 / 525 mutant
+B24A alış silmede belge ayına bakılır                                          ÖLDÜ       (2/468 test kırmızı: test_alis_silme_ayi, test_s236_b24_alis_silme_indirim_donemi)
+B24A2 alış silmede iki aydan biri mahsupluysa ret                              ÖLDÜ       (2/468 test kırmızı: test_alis_silme_ayi, test_s236_b24_alis_silme_indirim_donemi)
+B24B Mevcut Borç kartındaki faturanın KDV'si pay olur                          ÖLDÜ       (3/468 test kırmızı: test_mevcut_borc_kartinda_borc_yaz_ve_fatura, test_s237_b24_mevcut_borc_karti_kdv_payi_devirli, test_s237d_b24_mevcut_borc_karti_kdv_payi_devirsiz)
+B24C fiyatsız ürün devirde susmaz                                              ÖLDÜ       (1/468 test kırmızı: test_fiyatsiz_urun_susmalari)
+B24C2 fiyatlı girişi olan üründe fiyatsız açılış susmaz                        ÖLDÜ       (1/468 test kırmızı: test_fiyatsiz_urun_susmalari)
+B24D zarar yılı da 570.<yıl>'a aktarılır                                       ÖLDÜ       (2/468 test kırmızı: test_s234_b24_ikinci_yil_zarar_kar_kar, test_s135_kd_ikinci_yil_devri_zarar)
+B24E aktarım yalnız ilk ikinci devirde (570 / 580 varsa atlanır)               ÖLDÜ       (4/468 test kırmızı: test_KG12_cok_yilli_arsiv_degismezi, test_s233_b24_ucuncu_yil_devri_uc_kar, test_s234_b24_ikinci_yil_zarar_kar_kar …)
+B24F yeni yılda geçmiş yıllar tek 570 / 580 satırında                          ÖLDÜ       (14/468 test kırmızı: test_KD2_aktarim_M4_kapanmamis_yildan_once_eskiden_yeniye, test_KG12_cok_yilli_arsiv_degismezi, test_s164_b16_kdv_onceki_yil_bilgi …)
+# tests 8
+# pass 8
+# fail 0

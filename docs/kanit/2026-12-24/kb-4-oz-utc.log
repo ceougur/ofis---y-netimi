@@ -1,0 +1,35 @@
+senaryo 15, saf denetim 736, geçen 984, kalan 0
+mutant 426 34 kırmızı [('gp01', 'k1:cari:P:bakiye', 'beklenen 0', 'mutant -300000')]
+mutant 427 68 kırmızı [('gp01', 'k1:cari:E:bakiye', 'beklenen 0', 'mutant 900000')]
+mutant 428 6 kırmızı [('gp02', 'k1:cari:P2:bakiye', 'beklenen 0', 'mutant -300000')]
+mutant 429 0 kırmızı []
+mutant 430 3 kırmızı [('gp01', 'adim:mo:durum', 'beklenen "ret"', 'mutant "ok"')]
+mutant 431 5 kırmızı [('gp01', 'adim:to:durum', 'beklenen "ret"', 'mutant "ok"')]
+mutant 432 3 kırmızı [('gp01', 'adim:dm:durum', 'beklenen "ret"', 'mutant "ok"')]
+mutant 433 3 kırmızı [('gp02', 'adim:kky:durum', 'beklenen "ret"', 'mutant "ok"')]
+mutant 434 5 kırmızı [('gp02', 'adim:kkd:durum', 'beklenen "ret"', 'mutant "ok"')]
+mutant 435 15 kırmızı [('gp03', 'adim:ky1:yazilan', 'beklenen []', 'mutant ["l1o"]')]
+mutant 436 7 kırmızı [('gp03', 'k1:cari:A2:bakiye', 'beklenen 0', 'mutant -400000')]
+mutant 437 0 kırmızı []
+mutant 438 0 kırmızı []
+mutant 439 2 kırmızı [('gp02', 'adim:g5a:neden', 'beklenen "G5"', 'mutant "YOK"')]
+mutant 440 5 kırmızı [('gp02', 'adim:kks:durum', 'beklenen "ret"', 'mutant "ok"')]
+mutant 441 0 kırmızı []
+mutant 442 5 kırmızı [('gp02', 'k1:takvim:hareket:ik', 'beklenen {"amount": 900000, "dueDate": "2026-10-1', 'mutant {"amount": 900000, "dueDate": "2026-10-1')]
+mutant 443 0 kırmızı []
+mutant 445 0 kırmızı []
+mutant 446 0 kırmızı []
+mutant 447 0 kırmızı []
+mutant 512 6 kırmızı [('gp03', 'k2:cari:X2:bakiye', 'beklenen 0', 'mutant 300000')]
+mutant 513 2 kırmızı [('gp06', 'k1:cari:GB:bakiye', 'beklenen 0', 'mutant 300000')]
+mutant 530 10 kırmızı [('gp08', 'k1:cari:KA:bakiye', 'beklenen -5000000', 'mutant -5800000'), ('gp08', 'k1:hareket:y1:kalan', 'beklenen 0', 'mutant 800000'), ('gp08', 'k2:cari:KA:bakiye', 'beklenen -5000000', 'mutant -5800000'), ('gp08', 'k2:hareket:y1:kalan', 'beklenen 0', 'mutant 800000')]
+mutant 531 3 kırmızı [('gp10', 'k1:cari:IA:bakiye', 'beklenen 0', 'mutant -1000000'), ('gp14', 'k1:cari:ZA:bakiye', 'beklenen 0', 'mutant 500000'), ('gp14', 'k1:cari:ZA:gecikmis', 'beklenen 0', 'mutant 500000')]
+mutant 532 4 kırmızı [('gp11', 'adim:z1:durum', 'beklenen "ok"', 'mutant "YOK"'), ('gp11', 'k1:cari:TH:bakiye', 'beklenen -200000', 'mutant 600000'), ('gp11', 'k1:cari:TH:gecikmis', 'beklenen 0', 'mutant 600000'), ('gp11', 'k1:cari:TI:bakiye', 'beklenen -200000', 'mutant 0')]
+mutant 533 1 kırmızı [('gp12', 'k1:cari:TJ:bakiye', 'beklenen 0', 'mutant -400000')]
+mutant 534 5 kırmızı [('gp08', 'k1:cari:KA:bakiye', 'beklenen -5000000', 'mutant -3800000'), ('gp08', 'k2:cari:KA:bakiye', 'beklenen -5000000', 'mutant -1800000'), ('gp08', 'k3:cari:KA:bakiye', 'beklenen -5000000', 'mutant 0'), ('gp08', 'k4:cari:KA:bakiye', 'beklenen -5000000', 'mutant 0')]
+# tests 984
+# pass 984
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

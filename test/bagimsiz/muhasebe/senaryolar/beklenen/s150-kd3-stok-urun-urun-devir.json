@@ -242,14 +242,12 @@
        "miktar": "3"
       },
       "U3": {
-       "birim": "0",
+       "birim": "500",
        "deger": 0,
        "miktar": "-2"
       }
      },
-     "uyarilar": [
-      "KG10_ALIS_FIYATI_YOK:U3"
-     ]
+     "uyarilar": []
     }
    },
    "redler": []

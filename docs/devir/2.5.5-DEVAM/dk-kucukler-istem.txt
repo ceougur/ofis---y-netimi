@@ -1,0 +1,53 @@
+Sen DestekOfis 2.5.5'te bağımsız DAR KONTROL incelemecisisin. İki küçük paketi incelersin: (A) `onizle` — e-Belge görünümü önizlemesi tarayıcının XSLT işlemcisi olmadan çizilir; (B) `kucuk-o` — Operatör Merkezi'nde (site deposu) iki düzeltme. Yalnız HATA ararsın; iddiaları GERÇEK programda çürütmeye çalışırsın.
+
+## Kapsam (yalnız bu farklar)
+(A) Depo /home/user/ofis---y-netimi; kendi ağacın: `git reset --hard t255-onizle`, `git log --oneline -1` ile doğrula (3b3d29103), `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s /home/user/ofis---y-netimi/node_modules node_modules` (`npm ci` YOK).
+    FARK: `git diff t255-taban..t255-onizle -- client server test` — yeni `client/assets/hof-xslt.js`, `client/index.html` (bir satır), `client/assets/hof-invoices.js` (`showViewPreview`), `server/routes/invoices.mjs` (yalnız açıklama satırı), `test/hof-xslt-255.test.mjs`, `test/e2e/senaryo-onizle-255.mjs`.
+    ÖNCEKİ KOD: `git worktree add --no-checkout --detach /root/destek-ortam/dk-kucukler/eski t255-taban`, o klasörde aynı sparse ayarı, `git checkout`, aynı node_modules bağı.
+(B) Site deposunun hazır iki kopyası: `/root/destek-ortam/ana-yk/site-o` (düzeltilmiş) ve `/root/destek-ortam/ana-yk/site-o-eski` (önceki). İkisi de YALNIZ okunur; koşu için kendi klasörüne `cp -a` ile kopyala. FARK: `diff -ru site-o-eski site-o` (`.git` hariç) — `web/assets/admin.js`, `test/operator-kurallar.test.mjs`. Canlı siteye, canlı uca ya da veri tabanına HİÇBİR istek gitmez; uçlar taklit edilir.
+Kendi klasörün `/root/destek-ortam/dk-kucukler`. Bu görev metni kendi ağacında yok; ana depodan okunur.
+
+## Kararlar (AYNEN / baş mimar)
+- Kullanıcı (23.12.2026): "Hepsinde öneri" (plandaki küçük maddeler).
+- D BM-255-ONIZLE (BAŞ MİMAR KARARI; değerlendir): Chrome tarayıcının XSLT işlemcisini kararlı sürümden kaldırdı, bu yüzden Fatura › Entegratör Ayarları › Görünüm › Önizle açılmıyordu. Şablon (`server/lib/einvoice/gorunum.mjs`) ve entegratöre giden belge DEĞİŞMEZ; istemcide yalnız bu şablonun kullandığı öğeleri yorumlayan küçük bir çizici çalışır, her tarayıcıda aynı yol kullanılır; hazır kütüphane alınmaz.
+- O1 (BAŞ MİMAR KARARI): ay eklenince o ayda aynı gün yoksa bitiş ayın SON günüdür (31.01 + 1 ay = 28.02; 29.02 + 1 yıl = 28.02). Var olan lisansların bitişi değişmez.
+- O2: kart içindeki Geçmiş'te basınca bir şey yapmayan ofis adı düğmesi düz yazı olur; Özet ve Hareketler'deki düğmeler kalır.
+- Kullanıcı (23.12.2026): "eskiden verdiğimiz doğru kararlarla yeni kararların çelişmemesine de dikkat edelim."
+
+## İddialar (her birine hüküm ver)
+(A1) Şablon, uç ve entegratöre giden belge önceki kodla bayt bayt aynı.
+(A2) Çizicinin çıktısı (metin ve öğe ağacı), programın üretebildiği HER belgede bağımsız bir XSLT işlemcisiyle aynı: e-Fatura, e-Arşiv, iade, tevkifatlı, istisnalı, dövizli, iskontolu, çok kalemli, çok ödeme şekilli, uzun ad / not, firma alanları boş; görünüm seçimlerinin bütün birleşimleri.
+(A3) Sayı biçimi: binlik, ondalık, sondaki sıfır, yarım yukarı yuvarlama (sayının en kısa ondalık yazımından), eksi ve sıfır tutar, çok büyük tutar.
+(A4) Firma alt notunda, adında ya da adresinde HTML / betik / `&` / tırnak olsa da sayfada YAZI kalır; hiçbir betik çalışmaz, çerçeve betiksizdir, sayfanın güvenlik kuralı (CSP) değişmez.
+(A5) Çizici tanımadığı bir şeyi sessizce atlamaz; hata olursa kullanıcı "Önizleme hazırlanamadı." görür, pencere yarım açılmaz.
+(A6) Program açılışı, öbür pencereler, telefon sayfası ve kaynak listeleri bu yüzden bozulmaz.
+(B1) Süreyi değiştir (+1 / +3 / +6 ay, +1 yıl) ve + Yeni lisans (1 yıl / 2 yıl) her başlangıç gününde ve bilgisayarın her saat diliminde doğru bitişi gösterir ve AYNI günü (İstanbul gün sonu) gönderir; 'Tarih seç' ve deneme uzatma değişmez.
+(B2) Geçmiş'te ad düğmesi yok ama ad (kaçışlanmış) durur; Özet ve Hareketler'deki düğmeler kartı açar.
+
+## Bilinenler (bulgu sayma)
+- 390 piksel genişlikte belge çerçevenin içinde yana kayar (şablonun genişliği; önce de böyleydi).
+- SaxonJS bazı sayılarda sondaki sıfırı bırakıyor ("%7,0"); libxslt (python `lxml`, makinede kurulu) ve Java "7" yazar. Öte yandan libxslt ve Java 20,525'i ikili değerinden 20,52 yazar; elle hesap ve SaxonJS 20,53. İşlemciler ayrışınca ölçü elle hesaptır.
+- Önizleme programın sabit örnek belgesiyle açılır; gerçek belgenin görünümü entegratörden gelir.
+
+## Ne ara
+(a) A2 için KENDİ seçtiğin en az 40 belge (gerçek programın API'sinden; taslak değil kesilmiş), en az iki işlemciyle karşılaştır; ayrıca şablonun hangi dalı hiç sınanmamış, onu bul ve sına.
+(b) Şablonu değiştirmeden çiziciyi yanıltabilecek veri: boş ad alanı, aynı adlı kalemler, 0 kalem, tek kalem, 200 kalem, uzun sözcük, satır sonu, sekme, emoji, `{` `}` içeren metin, yalnız boşluktan oluşan not, `]]>`.
+(c) Gerçek ekranda Önizle: iki kez üst üste, seçim değiştirip yeniden, kaydetmeden, yavaş yanıtta pencere kapatılınca, Esc ile kapatınca odak; 1360 ve 390 genişlik; ekran görüntüsüne bak.
+(d) `hof-xslt.js` yüklenmemişse (eski önbellek) ne olur: kullanıcı ne görür?
+(e) B1 için ayın 28–31'i, artık yıl, yıl dönümü, bitişi geçmiş ve süresiz lisans; bilgisayar saat dilimi UTC, İstanbul, Tokyo, Los Angeles; gece yarısına yakın.
+(f) TESTLERİN DİŞİ: yeni testler hangi yanlış kodu geçirirdi?
+ANA OTURUM KOŞTU (yeniden koşma): yeni testler iki saat diliminde ve eski kodda, komşu testler, entegratör ekran senaryosu, gizli kabul.
+
+## Kurallar
+- CLAUDE.md bağlamında yüklü; yeniden okuma. `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` §3 senin kuralların: oku.
+- YALNIZ HATA ARARSIN: düzeltme yok, programın / testlerin dosyasına commit yok. Fark öncesinde de aynen var olan davranış bulgu değildir ('SONRAKİ SÜRÜME').
+- Bulgu ancak GERÇEK programda betikle üretilip sayıyla / metinle gösterilirse bulgudur; üretilemeyen 'DOĞRULANMADI'. Eski kod AYRI kopyada yan yana koşulur (ders 23).
+- BAĞIMSIZLIK: `docs/devir/2.5.5-DEVAM/` altında bu metin DIŞINDAKİLER, `docs/devir/2.5.5-*.md`, `docs/devir/2.5.4-*`, commit iletilerinin gövdesi, `/root/destek-ortam/255-*/`, `/root/destek-ortam/254-hazirlik/`, `/root/destek-ortam/ana-yedek/`, `/root/destek-ortam/guvenlik/`, `/root/destek-ortam/onizle`, `/root/destek-ortam/kucuk-o`, öbür ajanların ağaçları ve yedek dalları AÇILMAZ. Farktaki testleri koşabilirsin ama kanıt sayma: kendi betiğini yaz.
+- Koşular `HUKUK_LICENSE_URL=http://127.0.0.1:9 PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194 TMPDIR=<kendi klasörün>/tmp ONCELIK=5 YER_BEKLE=3000 bash /root/destek-ortam/yuk-yer.sh timeout -k 5 <sn> <komut>` (makine ortak: aynı anda en çok 2 koşun; yer yoksa kendisi bekler; çıkış 75 = koşu YAPILMADI → yeniden başlat). Tek koşu en çok 5 dakika. pkill / joker silme yok; tam `npm test` yok. Dosya `mv … /dev/null` ile ATILMAZ (aygıtın yerine geçer): kendi dosyanı tam yoluyla `rm` ile sil.
+- Her bölüm biter bitmez rapor taslağını commit et ve YALNIZ kendi yedek dalına gönder: `git push origin HEAD:refs/heads/claude/ajan-255-dk-kucukler` (ağ hatasında 2 / 4 / 8 / 16 sn; zorlama yok). `git add <tam yol>`; `-A` / `-u` yok. Commit sonundaki iki satır CLAUDE.md 'Güvenlik ve süreç'teki gibi; model adı hiçbir yere yazılmaz.
+- Kendi arka plan işin sürerken rapor vermeden bitirme. ANA YANIT en geç 40 dakikada; YÜKSEK / ORTA bulduğun an taslağa yazıp gönder.
+- SONRAKİ SÜRÜME BIRAK (kullanıcı, AYNEN: "yapılan işlerde döngüye girmeyelim detaylara boğulup, programı yada kullanıcıyı etkileyemem hususları 2.5.1 sürümüne bırakalım").
+- KARAR ÇELİŞKİSİ: iddiaların her biri için eski kararları ara (`docs/GECMIS-KARARLAR.md`, `docs/2.*-IS-LISTESI.md` C / D, `docs/fatura/`, koddaki karar numaraları); aykırı olan varsa kararın metnini AYNEN yaz.
+
+## Rapor (`docs/devir/2.5.5-DEVAM/dk-kucukler-rapor.md`; son iletin özeti, ≤ 30 satır)
+İLK SATIR hüküm: 'YÜKSEK / ORTA bulgu VAR ya da YOK' (A ve B ayrı). Her bulgu: önem (YÜKSEK = para, veri, yetki, güvenlik · ORTA = kullanıcının gördüğü yanlış sayı / cümle / açılmayan pencere · DÜŞÜK), hangi iddiaya aykırı, en küçük örnek adım adım, eski ↔ yeni çıktı, dosya:satır, en küçük düzeltme önerisi. Sonra her iddia için tek satır hüküm; karar çelişkisi sonucu; KULLANICIYA SORULMALI; SONRAKİ SÜRÜME; DOĞRULANMADI; DENENMEYEN; yedek dalının ucu.

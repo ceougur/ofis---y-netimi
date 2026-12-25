@@ -1,0 +1,32 @@
+{
+  "ad": "fatura-1-son-ist",
+  "komut": "node --disable-warning=ExperimentalWarning --test --test-reporter=spec test/fatura-duzenle-sira-255.test.mjs test/iptal-ters-kayit-255.test.mjs test/iptal-ters-kayit-devir-255.test.mjs test/gider-turu-255.test.mjs test/kdv-donem-etiketi-255.test.mjs test/devir-p2-kdv-yil-siniri-253.test.mjs test/devir-son-o1-kdv-azalis-252.test.mjs test/raporlar-224.test.mjs",
+  "commit": "b27e9ef15f5323b8f5f3d4f27eec38da22e46e24",
+  "dal": "worktree-agent-a92c8f8c98b1a965d",
+  "kirli": 0,
+  "izlenmeyen": 11,
+  "platform": "linux 6.18.44-fc-v5705 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-24T12:57:32.044Z",
+  "sure_sn": 120.3,
+  "cikis_kodu": 0,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 121,
+    "gecen": 121,
+    "basarisiz": 0,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "hukum": "GEÇTİ",
+  "neden": "",
+  "basarisiz_testler": [],
+  "ham_cikti": "../../../../../../root/destek-ortam/fatura-1/kanit/2026-12-24/fatura-1-son-ist.log",
+  "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-a92c8f8c98b1a965d",
+  "ham_cikti_sha256": "c4e6ee5cb0f384969fc44161ee8fb967a4868d6c748c11762e488340904fb36b",
+  "ham_cikti_bayt": 19270
+}
