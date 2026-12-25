@@ -18,20 +18,21 @@ DestekOfis 2.5.5 — Gider Ödemesi, Gelir Tablosu ve Bilanço
 
 - Aday: [commit]; yerel kapının koştuğu ağaçla birebir.
 - Yerel kapı (ana oturum koştu):
-  - tam `npm test`: UTC [sayı], İstanbul saati [sayı];
-  - programı görmeden yazılmış hesap modelleri ↔ program: cari 38.446 denetim ve 4.609 rastgele, muhasebe 335 senaryoda 22.300 satır aynı (program hatası 0; ölçülemeyen ve nedeni yazılı satırlar iş listesinde), maliyet 41.306, tutar 3.559, defter 187, e-Belge 141, mobil yazma 56;
+  - tam `npm test`: UTC 9.383 / 9.383, İstanbul saati 9.383 / 9.383;
+  - programı görmeden yazılmış hesap modelleri ↔ program: cari 43.055 denetim, muhasebe 335 senaryoda 22.300 satır aynı (program hatası 0; ölçülemeyen ve nedeni yazılı satırlar iş listesinde), maliyet 41.306, tutar 3.559, defter 187, e-Belge 141, mobil yazma 56 (Ekim'den beri yazılı iki bilinen fark dışında);
   - rastgele işlem dizileri, bağımsız cari modeli hakem: 2.376 karşılaştırma (yarısına yakını devredilmiş ↔ devredilmemiş ikiz dosya), önceki koda göre bozulan 0;
-  - GitHub'daki [n] ekran adımının tamamı ve GitHub dışındaki 24 senaryo: [sayı];
-  - dokunmadan kaydet (fatura, para, genel): [sayı];
-  - 2.5.4 ile yazılmış ve 2.5.4 ile devredilmiş dosyalar: [sonuç];
+  - GitHub'daki 172 ekran adımının tamamı (11.081 denetim) ve GitHub dışındaki 24 senaryo; ilk koşuda düşen yedi adımın nedeni okundu: biri görünüm hatasıydı (düzeltildi), öbürleri yeni kuralı bilmeyen testlerdi; yeniden koşuldu, yeşil;
+  - dokunmadan kaydet: fatura 523, para 1.257, genel 366 denetim;
+  - 2.5.4, 2.5.3 ve 2.5.1'in kendi programıyla üretilmiş 14 aylık veri: her birinde 3.684 bakiye karşılaştırması, açıklanamayan fark 0;
+  - gerçekten dolu disk ve kilitli dosya: tahsilat, yedek, devir ve Devri Yenile veriyi bozmadan duruyor, yer açılınca geçiyor;
   - hız (100.000 hareketli dosya, 2.5.4 ile yan yana, iki tur): günlük ekranlarda ve raporlarda fark edilir yavaşlama yok; yıl sonu devri yaklaşık 15 saniye uzun (55 → 70 sn).
-- Bağımsız inceleme: her paketin farkına ayrı göz; son adayda mali müşavir, ekran ve günlük işin tamamı (dört göz): [sonuç].
+- Bağımsız inceleme: her paketin farkına ayrı göz; son adayda mali müşavir, ekran ve günlük işin tamamı; bulgular kapatıldı, son farkların kontrolünde yüksek / orta bulgu yok.
 - GitHub: [CI koşusu, işler, en uzun iş]; Windows kurulum paketi iki koşu: [numaralar]; Uzun Doğrulama: [numara, sonuç].
 
 ## DENENEN / DENENMEYEN / BİLİNEN SINIRLAR
 
 - **DENENEN:** yukarıdaki kapı; devredilmiş dosya ile devredilmemiş ikizinin karşılaştırması; iki kullanıcının aynı kaydı düzenlemesi.
-- **DENENMEYEN:** 30 eşzamanlı kullanıcı ve 1.000.000 satır (planlı ayrı test); üçüncü ve sonraki devir; canlı e-Belge iptali ve canlı WhatsApp gönderimi; [son incelemeden eklenenler].
+- **DENENMEYEN:** 30 eşzamanlı kullanıcı ve 1.000.000 satır (planlı ayrı test); üçüncü ve sonraki devir; canlı e-Belge iptali ve canlı WhatsApp gönderimi; gerçek Windows ekran ölçeği (%125 / %150), Firefox ve Safari.
 - **BİLİNEN SINIRLAR:** `docs/2.5.5-DEGISIKLIKLER.md` → Teslim notu. Gelir Tablosu ve Bilanço yasal mali tablo değildir.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
