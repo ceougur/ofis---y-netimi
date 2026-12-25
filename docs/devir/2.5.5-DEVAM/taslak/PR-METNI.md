@@ -16,7 +16,7 @@ DestekOfis 2.5.5 — Gider Ödemesi, Gelir Tablosu ve Bilanço
 
 ## Aday kodu ve kapı
 
-- Aday: `9eb39f78c` (son kod `686a45f50` + yalnız belge); yerel kapının koştuğu ağaçla birebir.
+- Aday: `764868c87`. Program kodu `9eb39f78c` ile birebir (yerel kapının koştuğu ağaç); arada yalnız test modeli düzeltmesi, kalıcı testi ve belge var.
 - Yerel kapı (ana oturum koştu):
   - tam `npm test`: UTC 9.383 / 9.383, İstanbul saati 9.383 / 9.383;
   - programı görmeden yazılmış hesap modelleri ↔ program: cari 43.055 denetim, muhasebe 335 senaryoda 22.300 satır aynı (program hatası 0; ölçülemeyen ve nedeni yazılı satırlar iş listesinde), maliyet 41.306, tutar 3.559, defter 187, e-Belge 141, mobil yazma 56 (Ekim'den beri yazılı iki bilinen fark dışında);
@@ -27,7 +27,7 @@ DestekOfis 2.5.5 — Gider Ödemesi, Gelir Tablosu ve Bilanço
   - gerçekten dolu disk ve kilitli dosya: tahsilat, yedek, devir ve Devri Yenile veriyi bozmadan duruyor, yer açılınca geçiyor;
   - hız (100.000 hareketli dosya, 2.5.4 ile yan yana, iki tur): günlük ekranlarda ve raporlarda fark edilir yavaşlama yok; yıl sonu devri yaklaşık 15 saniye uzun (55 → 70 sn).
 - Bağımsız inceleme: her paketin farkına ayrı göz; son adayda mali müşavir, ekran ve günlük işin tamamı; bulgular kapatıldı, son farkların kontrolünde yüksek / orta bulgu yok.
-- GitHub (SÜRÜYOR; sonuçlar bitince buraya yazılır, hepsi yeşil olmadan birleştirilmez): CI #1205, Windows kurulum paketi #102 ve #103, Uzun Doğrulama #7650 (hepsi `9eb39f78c`) ve bu isteğin kendi CI'si.
+- GitHub (SÜRÜYOR; sonuçlar bitince buraya yazılır, hepsi yeşil olmadan birleştirilmez): CI #1207, Windows kurulum paketi #104 ve #105 (ikisi de yeşil), Uzun Doğrulama #7664 (hepsi `764868c87`) ve bu isteğin kendi CI'si (#1208). İlk uzun doğrulamada iki rastgele dizi kırmızıydı; neden test modelindeydi (birden çok taksit kartında iptal ve iadenin ölçüsü), model düzeltildi, program değişmedi, bütün testler baştan koşuldu.
 
 ## DENENEN / DENENMEYEN / BİLİNEN SINIRLAR
 

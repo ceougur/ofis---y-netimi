@@ -5,7 +5,11 @@ TASLAK (25.12.2026; [köşeli ayraçlar] koşu bitince dolar). Bu dosya arşiv i
 ## DENENEN (son aday)
 
 - Bütün birim ve API testleri, son kodda iki kez: UTC ile 9.383 / 9.383, İstanbul saatiyle 9.383 / 9.383; atlanan yok. (Bundan sonra programda yalnız üç raporun alt satırının görünümü değişti: aşağıda, ekran adımları.)
-- GitHub'da Linux ve Windows, Node 22 ve 24: [sayılar]. Uzun Doğrulama: [sayılar]. Windows kurulumu iki kez: [sonuç].
+- GitHub'da Linux ve Windows, Node 22 ve 24: [sayılar]. Uzun Doğrulama: [sayılar]. Windows kurulumu iki kez: yeşil (#104, #105).
+  Uzun Doğrulama'nın ilk koşusunda iki rastgele dizi (tohum 4 ve 5) kırmızı çıktı. Nedeni programda değil, sonucu denetleyen test modelindeydi: birden çok taksit kartı olan müşteride iptal ve iadenin ölçüsünü eksik biliyordu.
+  Model düzeltildi, kalıcı testi eklendi; program kodu değişmedi ve bütün GitHub testleri baştan koşuldu. Bağımsız kontrol programda hata bulmadı; modelin kalan iki dar eksiğini (birden çok kart + Alacak Yaz + fatura iptali) buldu.
+  O durum aşağıdaki ikiz karşılaştırmasıyla ayrıca ölçüldü; modelin eksiği 2.5.6'da kapanır.
+- İkiz karşılaştırması (aynı adımlar, birinde fatura hiç kesilmemiş): 672 rastgele dizide açıklanamayan fark 0. Kapsamı fatura iptalidir; iade bu denemede yoktur (2.5.6'da genişler).
 - Ekran senaryoları bu makinede, müşterilerin bugünkü tarayıcı kuşağıyla (Chromium 158): GitHub'ın 172 adımının hepsi, 11.081 denetim. 168 adım ilk koşuda yeşil. Kalan dördünün üçü eski kurala göre yazılmış testti;
   biri gerçek görünüm hatası buldu (Büyük Defter'in alt satırında "Dönem Toplamı" kesik okunuyordu; sayılar doğruydu). Dördü de düzeltildi, yeniden koşuldu, yeşil. GitHub'ın listesinde olmayan 24 senaryo: 21'i yeşil;
   üçü eski kurala ya da eski rapor listesine göre yazılmıştı, düzeltildi, yeşil (55 / 55, 67 / 67, 27 / 27).
@@ -25,7 +29,7 @@ TASLAK (25.12.2026; [köşeli ayraçlar] koşu bitince dolar). Bu dosya arşiv i
 
 ## DENENMEYEN
 
-- Çok kullanıcı ve büyük ölçek: 30 eşzamanlı kullanıcı, 1.000.000 satır (planlı ayrı test).
+- Çok kullanıcı ve büyük ölçek: 30 eşzamanlı kullanıcı, 1.000.000 satır (ayrı test; GitHub'da koşulmak üzere hazırlanıyor).
 - Gerçek WhatsApp gönderimi ve canlı e-Belge servisi (gönderim, iptal).
 - İkinci yıl devrinden SONRA yedek / geri yükleme büyük dosyada (küçük dosyada temiz); üçüncü ve sonraki devirler.
 - Koyu görünüm; Firefox ve Safari; ekran okuyucu; gerçek telefon (telefon ekranı ölçüsü tarayıcıda denendi).
@@ -40,6 +44,11 @@ Tam liste: `docs/2.5.5-DEGISIKLIKLER.md` → Teslim notu. Öne çıkanlar:
 4. Gelir Tablosu ve Bilanço yasal mali tablo değildir; amortisman, reeskont ve vergi karşılığı hesaplanmaz.
 
 5. Disk doluyken elle yedek alınırsa iletinin sonunda İngilizce bir ek görünür; dolu diskte kayıt reddedilirse cümle nedeni söylemez (2.5.4'te de böyle). Veri etkilenmez; yer açıp yineleyin.
+6. Taksit kartı ve iade (hepsinde bakiye doğru; 2.5.4'te de bu müşterilerin kart toplamı yanlıştı; 2.5.6 listesi §1.7 ve §2.5):
+   - Taksitli faturadan iade alınınca, başka bir faturaya açılmış taksit kartı olan müşteride Gecikmiş iade kadar fazla çıkabilir (örnek: 750 yerine 850; 2.5.4'te aynı). Bir faturanın iki karta bölündüğü müşteride de benzeri olur.
+   - Aynı müşteride bir de Alacak Yaz varsa ikinci kartın Kalan'ı eksik yazar (500 yerine 400), aradaki 100 o kartın faturasında açık durur: 400 + 400 + 100 = borç 900. 2.5.4 aynı müşteride 500 + 500 + 100 = 1.100 gösteriyordu.
+   - Karta Alacak Yaz yapıldıktan SONRA iade gelirse kart iadeden fazla küçülür, fark faturanın kendisinde açık durur (borç 400 = kart 300 + fatura 100). Toplam doğrudur. 2.5.4'te kart 400 yazıyordu, ama faturadaki 100 de ayrıca açık göründüğünden toplam 500 çıkıyordu.
+   - Önceden ödenmiş taksitli faturanın iadesinden sonra ikinci kartın Kalan'ı 0 yazabilir (borç 300 iken; 2.5.4'te 100, o da yanlış); Gecikmiş doğrudur.
 
 ## GÜNCELLEYİNCE DEĞİŞEBİLECEK SAYILAR
 
