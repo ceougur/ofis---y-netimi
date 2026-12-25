@@ -1,6 +1,6 @@
 YÜKSEK / ORTA VAR (2) — iki ORTA; ikisi de 2.5.4'te de var, bu sürümün getirdiği YÜKSEK / ORTA görülmedi.
 
-# 2.5.5 son inceleme — ekran1 (EKRAN GÖZÜ) · t255-aday = 0bd883e47 · 25.12.2026
+# 2.5.5 son inceleme — ekran1 (EKRAN GÖZÜ) · t255-aday · 25.12.2026
 Yöntem: boş program, Başlarken'den; 70 satırlık kira Excel'i, 12 satırlık cari Excel'i, 6 satırlık taksit Excel'i kendim ürettim. Program günü 7 Eylül → 6 Ekim → 7 Ekim 2026. Her düzenleme
 penceresinde kutular okundu, dokunmadan kaydedildi ve kaydın öncesi / sonrası yalnız kendi veri dosyamda satır satır karşılaştırıldı. Sonunda programın Mutabakat'ı: 89 denetim tamam.
 Ara kayıtta B2 diye yazdığım "kapatılmış taksit kartlı faturada Düzenle" GERİ ÇEKİLDİ: soru penceresi "kapatılmış taksit kartı yeniden açılır" diyor (ilk okumada yalnız ilk satırına bakmışım).

@@ -1,4 +1,4 @@
-YÜKSEK / ORTA VAR (YÜKSEK 0, ORTA 3) — aday t255-aday = 0bd883e47, 25.12.2026. Defter, KDV, mali tablo, iptal ve devir sayıları elle hesapla tuttu; üç ORTA bulgu aşağıda. (Lisanslı SMMM görüşü yerine geçmez.)
+YÜKSEK / ORTA VAR (YÜKSEK 0, ORTA 3) — aday t255-aday, 25.12.2026. Defter, KDV, mali tablo, iptal ve devir sayıları elle hesapla tuttu; üç ORTA bulgu aşağıda. (Lisanslı SMMM görüşü yerine geçmez.)
 
 ## ORTA 1 — Devirden sonra Vergi Ödemesi geçen yılın KDV borcunu 0 gösteriyor, yıl boyunca KDV borcunu eksik gösteriyor (2.5.4'te de var)
 - Ekran: Banka → hesap → + Vergi Ödemesi. Adım: 31.12.2026'da ödenecek KDV'si (360) 790,67 olan şirketi devret; 25.01.2027'de öde.

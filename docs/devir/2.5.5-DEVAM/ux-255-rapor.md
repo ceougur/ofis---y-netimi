@@ -1,6 +1,6 @@
 YÜKSEK / ORTA VAR (3: 1 YÜKSEK, 2 ORTA)
 
-# UX-255 — 2.5.5 son adayı (t255-aday = 0bd883e47), arayüz ve kullanılabilirlik (tek tur, 25.12.2026)
+# UX-255 — 2.5.5 son adayı (t255-aday), arayüz ve kullanılabilirlik (tek tur, 25.12.2026)
 
 ## Bulgular (resimler: ux-255-kanit/)
 **Y-1 YÜKSEK (veri kaybı) — Görüşme Notu: ikinci kişi birincinin notunu uyarısız siliyor.** 03.11.2026, icra dosyaları sayfası, iki tarayıcı (yönetici P, uzman U). İkisi de 2026/1205'i açar, not "İlk not". P " +P eki" ekler, Notu Kaydet.

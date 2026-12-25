@@ -1,5 +1,5 @@
 YÜKSEK / ORTA VAR (3) — üçü de gösterilen sayı yanlışı (YÜKSEK yok); bakiye, Gecikmiş, kasa, stok, KDV, mizan ve Mutabakat her adımda doğru
-Aday 0bd883e47 (t255-aday) · mali müşavir gözü (para1) · kod görülmedi · 25.12.2026. Lisanslı SMMM görüşü yerine geçmez.
+Aday t255-aday · mali müşavir gözü (para1) · kod görülmedi · 25.12.2026. Lisanslı SMMM görüşü yerine geçmez.
 
 ## BULGULAR
 ### 1. ORTA · Fatura listesi ve Açık Faturalar raporu: carisi değiştirilip eski carisine döndürülen peşinatlı fatura HİÇ ÖDENMEMİŞ görünür

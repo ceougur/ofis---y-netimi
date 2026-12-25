@@ -1,6 +1,6 @@
 YÜKSEK / ORTA VAR (2) — YÜKSEK yok, ORTA 2; ikisi de 2.5.4'te var, bu sürüm getirmedi. Defter, bakiye, stok, taksit ve devrin açılış sayıları doğru.
 
-# s10 para2 — mali müşavir gözü, 2.5.5 son aday (t255-aday = 0bd883e47)
+# s10 para2 — mali müşavir gözü, 2.5.5 son aday (t255-aday)
 
 ## BULGULAR
 ### B1 · ORTA · Banka ve Kasa › Vergi Ödemesi · devirden sonra geçen yılın vergi borcu 0,00 görünüyor
