@@ -1,0 +1,794 @@
+{
+ "veri": {
+  "gun": "2026-11-16",
+  "parcalar": [
+   {
+    "parca": 1,
+    "kod": "",
+    "basladi": "2026-12-25T15:37:25.301Z",
+    "uretimSn": 1738,
+    "toplamSn": 1855,
+    "acilisMs": 986,
+    "bellekMB": 510,
+    "yazim": {
+     "001": 60000,
+     "002": 7950
+    },
+    "satir": {
+     "001": 100386,
+     "002": 13624
+    }
+   }
+  ],
+  "satir": {
+   "001": 100386,
+   "002": 13624
+  }
+ },
+ "duzeyler": [
+  {
+   "kullanici": 20,
+   "sure": 300,
+   "pencere": 3,
+   "acilisMs": 9642,
+   "once": {
+    "001": {
+     "kasa": "9.416.732,83",
+     "banka102": "10.503.735,00",
+     "hesaplar": [
+      "Ziraat Bankası 468.378,66",
+      "Garanti BBVA 507.331,18",
+      "Ziraat Bankası 1.193.683,38",
+      "Garanti BBVA 917.850,23",
+      "İş Bankası 977.331,39",
+      "Akbank 942.693,32",
+      "Halkbank 974.818,02",
+      "Ziraat Bankası 931.422,48",
+      "Garanti BBVA 926.439,71",
+      "İş Bankası 958.014,72",
+      "Akbank 974.238,75",
+      "Halkbank 994.749,00"
+     ]
+    },
+    "002": {
+     "kasa": "1.499.477,62",
+     "banka102": "6.059.841,79",
+     "hesaplar": [
+      "Ziraat Bankası 115.500,44",
+      "Garanti BBVA 248.801,04",
+      "Ziraat Bankası 567.104,16",
+      "Garanti BBVA 573.989,11",
+      "İş Bankası 566.478,69",
+      "Akbank 560.931,42",
+      "Halkbank 565.246,80",
+      "Ziraat Bankası 549.830,51",
+      "Garanti BBVA 562.846,11",
+      "İş Bankası 557.497,22",
+      "Akbank 564.151,00",
+      "Halkbank 552.244,32"
+     ]
+    }
+   },
+   "raporDisi": {
+    "cari-mizan": "404 Rapor bulunamadı."
+   },
+   "raporlar": [
+    "banka-bakiye",
+    "banka-hareket",
+    "banka-pos-hareketleri",
+    "banka-masraf",
+    "kasa-hareketleri"
+   ],
+   "ekranGiris": [
+    2259,
+    872,
+    1041
+   ],
+   "sunucu": {
+    "istek": 348,
+    "istekSn": 1.1,
+    "yazimBasarili": 195,
+    "genel": {
+     "p50": 1729,
+     "p95": 4337,
+     "enCok": 7521
+    },
+    "yedekSirasinda": {
+     "adet": 4,
+     "p50": 4179,
+     "p95": 5705,
+     "enCok": 5705
+    },
+    "yedekDisinda": {
+     "p50": 1724,
+     "p95": 4204,
+     "enCok": 7521
+    },
+    "turler": [
+     {
+      "tur": "Cari tahsilat (nakit)",
+      "adet": 56,
+      "p50": 1490,
+      "p95": 3938,
+      "enCok": 4098,
+      "durum": {
+       "200": 56
+      }
+     },
+     {
+      "tur": "Banka Hareketleri listesi",
+      "adet": 37,
+      "p50": 1628,
+      "p95": 4179,
+      "enCok": 4863,
+      "durum": {
+       "200": 37
+      }
+     },
+     {
+      "tur": "Rapor açma",
+      "adet": 60,
+      "p50": 3251,
+      "p95": 6512,
+      "enCok": 7521,
+      "durum": {
+       "200": 60
+      }
+     },
+     {
+      "tur": "Cari tahsilat (havale)",
+      "adet": 43,
+      "p50": 1850,
+      "p95": 3345,
+      "enCok": 4185,
+      "durum": {
+       "200": 43
+      }
+     },
+     {
+      "tur": "Banka Fişi (masraf)",
+      "adet": 27,
+      "p50": 1398,
+      "p95": 4649,
+      "enCok": 5755,
+      "durum": {
+       "200": 27
+      }
+     },
+     {
+      "tur": "Satış faturası (peşin nakit)",
+      "adet": 29,
+      "p50": 1464,
+      "p95": 2665,
+      "enCok": 2873,
+      "durum": {
+       "200": 29
+      }
+     },
+     {
+      "tur": "Cari arama",
+      "adet": 56,
+      "p50": 1545,
+      "p95": 4164,
+      "enCok": 5431,
+      "durum": {
+       "200": 56
+      }
+     },
+     {
+      "tur": "Bankalar arası transfer",
+      "adet": 23,
+      "p50": 1546,
+      "p95": 2524,
+      "enCok": 3588,
+      "durum": {
+       "200": 23
+      }
+     },
+     {
+      "tur": "Cari ödeme (nakit)",
+      "adet": 17,
+      "p50": 2311,
+      "p95": 5447,
+      "enCok": 5447,
+      "durum": {
+       "200": 17
+      }
+     }
+    ],
+    "beklenen409": {},
+    "beklenmeyen": {},
+    "olayDongusu": {
+     "p50": 10.2,
+     "p95": 1180.7,
+     "p99": 2371.9,
+     "enCok": 5637,
+     "rssMB": 2387,
+     "enCokBellekMB": 2480
+    },
+    "besyuz": 0,
+    "kopan": 0,
+    "yinelenenBaglanti": 0
+   },
+   "ekran": {
+    "girisMs": [
+     2259,
+     872,
+     1041
+    ],
+    "cariPencereAcilisMs": 4490,
+    "bankaPencereAcilisMs": 110,
+    "hareketlerIlkMs": 10505,
+    "cariTusHarf": {
+     "adet": 316,
+     "p50": 10,
+     "p95": 20,
+     "enCok": 58
+    },
+    "cariAramaSonucu": {
+     "adet": 79,
+     "p50": 139,
+     "p95": 2155,
+     "enCok": 4368
+    },
+    "cariAramaZamanAsimi": 0,
+    "hareketSuzgec": {
+     "adet": 19,
+     "p50": 603,
+     "p95": 3256,
+     "enCok": 3256
+    },
+    "hareketDahaFazla": {
+     "adet": 19,
+     "p50": 1501,
+     "p95": 3328,
+     "enCok": 3328
+    },
+    "hesapSecenegi": {
+     "adet": 19,
+     "p50": 3,
+     "p95": 7,
+     "enCok": 7
+    },
+    "suzgecBasarisiz": 0,
+    "suzgecDurumlari": [],
+    "dahaFazlaBasarisiz": 0,
+    "dahaFazlaDurumlari": [],
+    "kaydetListede": {
+     "adet": 10,
+     "p50": 6760,
+     "p95": 11914,
+     "enCok": 11914
+    },
+    "kaydetGorunmedi": 0,
+    "kaydetYazilmadi": 0,
+    "kaydetListedeDurum": [],
+    "bankaTur": 19,
+    "bankaYenidenAcilis": 0,
+    "kaydedilenler": [
+     {
+      "iz": "OLCEK-20-my380keh-E1",
+      "kurus": 2452,
+      "veritabaninda": 1,
+      "listedeMs": 9706,
+      "sorular": [],
+      "post": [
+       200
+      ],
+      "hata": ""
+     },
+     {
+      "iz": "OLCEK-20-my380keh-E3",
+      "kurus": 1904,
+      "veritabaninda": 1,
+      "listedeMs": 6760,
+      "sorular": [],
+      "post": [
+       200
+      ],
+      "hata": ""
+     },
+     {
+      "iz": "OLCEK-20-my380keh-E5",
+      "kurus": 1173,
+      "veritabaninda": 1,
+      "listedeMs": 11433,
+      "sorular": [],
+      "post": [
+       200
+      ],
+      "hata": ""
+     },
+     {
+      "iz": "OLCEK-20-my380keh-E7",
+      "kurus": 1104,
+      "veritabaninda": 1,
+      "listedeMs": 6663,
+      "sorular": [],
+      "post": [
+       200
+      ],
+      "hata": ""
+     },
+     {
+      "iz": "OLCEK-20-my380keh-E9",
+      "kurus": 1162,
+      "veritabaninda": 1,
+      "listedeMs": 11011,
+      "sorular": [],
+      "post": [
+       200
+      ],
+      "hata": ""
+     },
+     {
+      "iz": "OLCEK-20-my380keh-E11",
+      "kurus": 2708,
+      "veritabaninda": 1,
+      "listedeMs": 11914,
+      "sorular": [],
+      "post": [
+       200
+      ],
+      "hata": ""
+     },
+     {
+      "iz": "OLCEK-20-my380keh-E13",
+      "kurus": 1817,
+      "veritabaninda": 1,
+      "listedeMs": 2561,
+      "sorular": [],
+      "post": [
+       200
+      ],
+      "hata": ""
+     },
+     {
+      "iz": "OLCEK-20-my380keh-E15",
+      "kurus": 1077,
+      "veritabaninda": 1,
+      "listedeMs": 6412,
+      "sorular": [],
+      "post": [
+       200
+      ],
+      "hata": ""
+     },
+     {
+      "iz": "OLCEK-20-my380keh-E17",
+      "kurus": 2699,
+      "veritabaninda": 1,
+      "listedeMs": 7051,
+      "sorular": [],
+      "post": [
+       200
+      ],
+      "hata": ""
+     },
+     {
+      "iz": "OLCEK-20-my380keh-E19",
+      "kurus": 2803,
+      "veritabaninda": 1,
+      "listedeMs": 6578,
+      "sorular": [],
+      "post": [
+       200
+      ],
+      "hata": ""
+     }
+    ],
+    "baskasininKaydiListede": {
+     "adet": 9,
+     "p50": 10893,
+     "p95": 21537,
+     "enCok": 21537
+    },
+    "baskasininKaydiGorunmedi": 0,
+    "baskasininListedeDurum": [
+     "göründü",
+     "göründü",
+     "göründü",
+     "göründü",
+     "göründü",
+     "göründü",
+     "göründü",
+     "göründü",
+     "göründü"
+    ],
+    "raporlarAcilis": {
+     "adet": 20,
+     "p50": 2989,
+     "p95": 4663,
+     "enCok": 7106
+    },
+    "bankaBakiyeOnIzleme": {
+     "adet": 20,
+     "p50": 2889,
+     "p95": 5407,
+     "enCok": 8219
+    },
+    "pdf": {
+     "adet": 20,
+     "p50": 2426,
+     "p95": 3918,
+     "enCok": 5708,
+     "durumlar": [
+      200
+     ],
+     "bayt": 36732
+    },
+    "excel": {
+     "adet": 20,
+     "p50": 2370,
+     "p95": 5246,
+     "enCok": 7342,
+     "durumlar": [
+      200
+     ],
+     "bayt": 6010
+    },
+    "yedekSirasindaCari": {
+     "adet": 2,
+     "p50": 135,
+     "p95": 141,
+     "enCok": 141
+    },
+    "yedekSirasindaRapor": {
+     "adet": 0,
+     "p50": null,
+     "p95": null,
+     "enCok": null
+    },
+    "donma": {
+     "ekran1": {
+      "toplamMs": 6915,
+      "enUzunMs": 240
+     },
+     "ekran2": {
+      "toplamMs": 593,
+      "enUzunMs": 90
+     },
+     "ekran3": {
+      "toplamMs": 181,
+      "enUzunMs": 67
+     }
+    },
+    "bellekMB": {
+     "ekran1": {
+      "bas": {
+       "jsHeapMB": 9.6,
+       "nodes": 2324,
+       "listeners": 578
+      },
+      "son": {
+       "jsHeapMB": 9.8,
+       "nodes": 18071,
+       "listeners": 581
+      }
+     },
+     "ekran2": {
+      "bas": {
+       "jsHeapMB": 13.2,
+       "nodes": 1580,
+       "listeners": 576
+      },
+      "son": {
+       "jsHeapMB": 10.3,
+       "nodes": 32113,
+       "listeners": 729
+      }
+     },
+     "ekran3": {
+      "bas": {
+       "jsHeapMB": 8.3,
+       "nodes": 2263,
+       "listeners": 571
+      },
+      "son": {
+       "jsHeapMB": 27.4,
+       "nodes": 18837,
+       "listeners": 842
+      }
+     }
+    },
+    "kararsizTiklama": {},
+    "hatalar": []
+   },
+   "yedekler": [
+    {
+     "tur": "otomatik (zamanlayıcı turu)",
+     "ms": 788,
+     "hata": "",
+     "dosyalar": [
+      {
+       "name": "destekofis-001-2026-12-25T16-46-17-479Z.sqlite",
+       "path": "/root/destek-ortam/hiz-karsi/v100-255/calisma-20/backups/001 - Şirket 1/destekofis-001-2026-12-25T16-46-17-479Z.sqlite",
+       "size": 270229504,
+       "integrity": "ok",
+       "paraSatiri": 100439,
+       "klasor": "001 - Şirket 1"
+      },
+      {
+       "name": "destekofis-002-2026-12-25T16-46-18-154Z.sqlite",
+       "path": "/root/destek-ortam/hiz-karsi/v100-255/calisma-20/backups/002 - Ölçek İkinci Şirket/destekofis-002-2026-12-25T16-46-18-154Z.sqlite",
+       "size": 38703104,
+       "integrity": "ok",
+       "paraSatiri": 13634,
+       "klasor": "002 - Ölçek İkinci Şirket"
+      }
+     ],
+     "pencere": {
+      "from": 118933.894388,
+      "to": 123598.270977,
+      "kind": "otomatik"
+     }
+    },
+    {
+     "tur": "elle (Şimdi Yedek Al — Tüm Şirketler)",
+     "ms": 1256,
+     "durum": 200,
+     "hata": "",
+     "dosyalar": [
+      {
+       "name": "destekofis-001-2026-12-25T16-48-03-739Z-manuel.sqlite",
+       "path": "/root/destek-ortam/hiz-karsi/v100-255/calisma-20/backups/001 - Şirket 1/destekofis-001-2026-12-25T16-48-03-739Z-manuel.sqlite",
+       "size": 270417920,
+       "integrity": "ok",
+       "paraSatiri": 100504,
+       "klasor": "001 - Şirket 1"
+      },
+      {
+       "name": "destekofis-002-2026-12-25T16-48-03-739Z-manuel.sqlite",
+       "path": "/root/destek-ortam/hiz-karsi/v100-255/calisma-20/backups/002 - Ölçek İkinci Şirket/destekofis-002-2026-12-25T16-48-03-739Z-manuel.sqlite",
+       "size": 38756352,
+       "integrity": "ok",
+       "paraSatiri": 13659,
+       "klasor": "002 - Ölçek İkinci Şirket"
+      }
+     ],
+     "pencere": {
+      "from": 228598.736832,
+      "to": 229854.89955,
+      "kind": "elle"
+     }
+    }
+   ],
+   "sonra": {
+    "001": {
+     "mutabakatTesti": "TAMAM",
+     "mutabakatTestiMs": 5292,
+     "kasa": {
+      "program": "9.429.689,93",
+      "bagimsiz": "9.429.689,93",
+      "fark": "0,00"
+     },
+     "banka102": {
+      "program": "10.534.834,50",
+      "bagimsiz": "10.534.834,50",
+      "fark": "0,00"
+     },
+     "hesaplar": [
+      {
+       "hesap": "Ziraat Bankası · Ana TL Hesabı T2101",
+       "program": "471.435,35",
+       "bagimsiz": "471.435,35",
+       "fark": "0,00"
+      },
+      {
+       "hesap": "Garanti BBVA · Ana TL Hesabı T2101",
+       "program": "508.884,93",
+       "bagimsiz": "508.884,93",
+       "fark": "0,00"
+      },
+      {
+       "hesap": "Garanti BBVA · Kurumsal Kart T2101",
+       "program": "-251.444,24",
+       "bagimsiz": "-251.444,24",
+       "fark": "0,00"
+      },
+      {
+       "hesap": "Ziraat Bankası · Ölçek Ana Hesap 001-001",
+       "program": "1.195.488,97",
+       "bagimsiz": "1.195.488,97",
+       "fark": "0,00"
+      },
+      {
+       "hesap": "Garanti BBVA · Ölçek Şube 001-002",
+       "program": "919.907,14",
+       "bagimsiz": "919.907,14",
+       "fark": "0,00"
+      },
+      {
+       "hesap": "İş Bankası · Ölçek Şube 001-003",
+       "program": "977.331,39",
+       "bagimsiz": "977.331,39",
+       "fark": "0,00"
+      },
+      {
+       "hesap": "Akbank · Ölçek Şube 001-004",
+       "program": "948.725,46",
+       "bagimsiz": "948.725,46",
+       "fark": "0,00"
+      },
+      {
+       "hesap": "Halkbank · Ölçek Şube 001-005",
+       "program": "978.728,49",
+       "bagimsiz": "978.728,49",
+       "fark": "0,00"
+      },
+      {
+       "hesap": "Ziraat Bankası · Ölçek Şube 001-006",
+       "program": "931.543,58",
+       "bagimsiz": "931.543,58",
+       "fark": "0,00"
+      },
+      {
+       "hesap": "Garanti BBVA · Ölçek Şube 001-007",
+       "program": "930.691,57",
+       "bagimsiz": "930.691,57",
+       "fark": "0,00"
+      },
+      {
+       "hesap": "İş Bankası · Ölçek Şube 001-008",
+       "program": "960.709,36",
+       "bagimsiz": "960.709,36",
+       "fark": "0,00"
+      },
+      {
+       "hesap": "Akbank · Ölçek Şube 001-009",
+       "program": "975.333,80",
+       "bagimsiz": "975.333,80",
+       "fark": "0,00"
+      },
+      {
+       "hesap": "Halkbank · Ölçek Şube 001-010",
+       "program": "999.270,30",
+       "bagimsiz": "999.270,30",
+       "fark": "0,00"
+      }
+     ],
+     "yukDefteri": {
+      "kasa": "12.957,10",
+      "banka": "31.099,50"
+     }
+    },
+    "002": {
+     "mutabakatTesti": "TAMAM",
+     "mutabakatTestiMs": 822,
+     "kasa": {
+      "program": "1.502.707,36",
+      "bagimsiz": "1.502.707,36",
+      "fark": "0,00"
+     },
+     "banka102": {
+      "program": "6.073.669,49",
+      "bagimsiz": "6.073.669,49",
+      "fark": "0,00"
+     },
+     "hesaplar": [
+      {
+       "hesap": "Ziraat Bankası · Ana TL Hesabı T2102",
+       "program": "118.413,00",
+       "bagimsiz": "118.413,00",
+       "fark": "0,00"
+      },
+      {
+       "hesap": "Garanti BBVA · Ana TL Hesabı T2102",
+       "program": "250.083,74",
+       "bagimsiz": "250.083,74",
+       "fark": "0,00"
+      },
+      {
+       "hesap": "Garanti BBVA · Kurumsal Kart T2102",
+       "program": "-88.723,26",
+       "bagimsiz": "-88.723,26",
+       "fark": "0,00"
+      },
+      {
+       "hesap": "Ziraat Bankası · Ölçek Ana Hesap 002-001",
+       "program": "567.098,53",
+       "bagimsiz": "567.098,53",
+       "fark": "0,00"
+      },
+      {
+       "hesap": "Garanti BBVA · Ölçek Şube 002-002",
+       "program": "575.670,58",
+       "bagimsiz": "575.670,58",
+       "fark": "0,00"
+      },
+      {
+       "hesap": "İş Bankası · Ölçek Şube 002-003",
+       "program": "566.581,98",
+       "bagimsiz": "566.581,98",
+       "fark": "0,00"
+      },
+      {
+       "hesap": "Akbank · Ölçek Şube 002-004",
+       "program": "560.931,42",
+       "bagimsiz": "560.931,42",
+       "fark": "0,00"
+      },
+      {
+       "hesap": "Halkbank · Ölçek Şube 002-005",
+       "program": "567.521,43",
+       "bagimsiz": "567.521,43",
+       "fark": "0,00"
+      },
+      {
+       "hesap": "Ziraat Bankası · Ölçek Şube 002-006",
+       "program": "549.830,51",
+       "bagimsiz": "549.830,51",
+       "fark": "0,00"
+      },
+      {
+       "hesap": "Garanti BBVA · Ölçek Şube 002-007",
+       "program": "563.750,11",
+       "bagimsiz": "563.750,11",
+       "fark": "0,00"
+      },
+      {
+       "hesap": "İş Bankası · Ölçek Şube 002-008",
+       "program": "557.497,22",
+       "bagimsiz": "557.497,22",
+       "fark": "0,00"
+      },
+      {
+       "hesap": "Akbank · Ölçek Şube 002-009",
+       "program": "566.222,61",
+       "bagimsiz": "566.222,61",
+       "fark": "0,00"
+      },
+      {
+       "hesap": "Halkbank · Ölçek Şube 002-010",
+       "program": "554.847,39",
+       "bagimsiz": "554.847,39",
+       "fark": "0,00"
+      }
+     ],
+     "yukDefteri": {
+      "kasa": "3.229,74",
+      "banka": "13.827,70"
+     }
+    }
+   },
+   "paraSatiri": {
+    "once": {
+     "001": 100386,
+     "002": 13624
+    },
+    "sonra": {
+     "001": 100576,
+     "002": 13671
+    }
+   },
+   "izliKayit": {
+    "001": {
+     "cariHareketi": 91,
+     "fatura": 19,
+     "bankaOlayi": 61,
+     "beklenen": {
+      "cariHareketi": 91,
+      "fatura": 19,
+      "bankaOlayi": 61
+     }
+    },
+    "002": {
+     "cariHareketi": 25,
+     "fatura": 10,
+     "bankaOlayi": 8,
+     "beklenen": {
+      "cariHareketi": 25,
+      "fatura": 10,
+      "bankaOlayi": 8
+     }
+    }
+   },
+   "sureSn": 321.4,
+   "sonuc": {
+    "hatalar": [],
+    "denetim": 56,
+    "gecen": 56
+   }
+  }
+ ]
+}
