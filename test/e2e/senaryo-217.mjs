@@ -295,7 +295,7 @@ try {
     await closeAll();
   });
 
-  await step("1. Fatura Sil: kartta Sil; listede Seçilenleri Sil (n); iptal edilmişler komple silinir; Silinenler'de görünür", async () => {
+  await step("1. Fatura Sil: kartta Sil; listede Seçilenleri Sil (n); iptal edilmiş belge silinmez ve nedeni yazılır (S-255-3 = A); kaydedilmişler silinir, Silinenler'de görünür", async () => {
     // Müşterinin ekranı: hepsi "İptal Edildi" 3 belge + 1 kaydedilmiş.
     const made = [];
     for (let i = 0; i < 3; i += 1) {
@@ -339,7 +339,27 @@ try {
     await admin.click(`${modal} form [type="submit"]`);
     await admin.waitForTimeout(1500);
     const left = (await call(admin, "/api/workspace/invoices?tab=all&limit=100")).data.invoices.filter(doc => made.includes(doc.id));
-    ok(left.length === 0, "iptal edilmiş 3 belge komple silindi");
+    ok(left.length === 3 && left.every(doc => doc.status === "cancelled"), `iptal edilmiş 3 belge silinmedi, “İptal Edildi” olarak kaldı (${left.length})`);
+    const refusal = (await admin.$$eval(".hof-toast", nodes => nodes.map(node => node.innerText.replace(/\s+/g, " ").trim()))).find(text => /silinemedi/.test(text)) || "";
+    ok(/^0 belge silindi .*3 belge silinemedi/.test(refusal) && (refusal.match(/Bu belgenin iptali Ana Defter'e yazıldı \(ters kayıt \d{2}\.\d{2}\.\d{4}\); belge silinmez, “İptal Edildi” olarak kalır\./g) || []).length === 3, `neden her belge için yazıldı (${refusal.slice(0, 140)})`);
+    await shot(admin, "iptal-edilmis-silinmez");
+    // Kaydedilmiş 3 belge aynı yoldan silinir.
+    const live = [];
+    for (let i = 0; i < 3; i += 1) live.push((await call(admin, "/api/workspace/invoices", { scenario: "goods_sale", accountId: ids.party, issueDate: shift(-2), lines: [{ itemId: ids.item, qty: 1, unitPrice: 50, vatRate: 0 }], payment: { rest: "open" }, force: true })).data.id);
+    await closeAll();
+    await admin.evaluate(() => window.HOF.invoices.open());
+    await admin.waitForSelector(`${inv} [data-tab="all"]`, { timeout: 8000 });
+    await admin.click(`${inv} [data-tab="all"]`);
+    for (const id of live) {
+      await admin.waitForSelector(`${inv} input[data-sel="${id}"]`, { timeout: 8000 });
+      await admin.check(`${inv} input[data-sel="${id}"]`);
+    }
+    await admin.click(`${inv} [data-act="bulk-delete"]`);
+    await admin.waitForSelector(`${modal} input[name="reason"]`, { timeout: 8000 });
+    await admin.fill(`${modal} input[name="reason"]`, "deneme kayıtları");
+    await admin.click(`${modal} form [type="submit"]`);
+    await admin.waitForFunction(() => [...document.querySelectorAll(".hof-toast")].some(node => /^3 belge silindi/.test(node.innerText.trim())), null, { timeout: 15000 });
+    ok(!(await call(admin, "/api/workspace/invoices?tab=all&limit=100")).data.invoices.some(doc => live.includes(doc.id)), "kaydedilmiş 3 belge komple silindi");
     const trash = (await call(admin, "/api/admin/trash")).data.filter(item => item.kind === "invoice");
     ok(trash.length >= 4 && trash.every(item => /Satış Faturası/.test(item.title)), `Silinenler'de ${trash.length} fatura (geri yüklenebilir)`);
     await closeAll();

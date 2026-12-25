@@ -105,6 +105,8 @@ try {
     ok(bildirim.includes("Değersiz alacak yazıldı: ₺10.080,00 · KDV payı 1.680,00 TL"), `bildirim: ${bildirim}`);
     esit([pay(iki), o.sonIstek().body.vatShare, await o.bakiye(iki)], [[[10080, 168000]], true, 0], "veri tabanı, istek, bakiye");
     esit([await o.hesap("191"), await o.hesap("659"), await o.hesap("128"), await o.hesap("129")], [1680, 6480, 11000, 0], "191, 659 (4.080 + 2.400), 128 (öbür iki cari), 129");
+    // Kart kayıttan sonra yeniden okunur: Değersiz satırı çizilmeden okunursa liste boştur (yüklü makinede görüldü); yazısı ayrıca denetlenir.
+    await page.waitForFunction(sel => [...document.querySelectorAll(sel)].some(node => /^Değersiz /.test(node.textContent.trim())), `${KART} .hof-acc-doubtful-sub`, { timeout: 15000 });
     const satirlar = duz((await page.$$eval(`${KART} .hof-acc-doubtful-sub`, nodes => nodes.map(node => node.innerText.replace(/\s+/g, " ").trim()))).join(" | "));
     ok(satirlar.includes("₺10.080,00 · KDV payı 1.680,00 TL"), `kayıt satırı: ${satirlar}`);
     await shot("2-kart");
