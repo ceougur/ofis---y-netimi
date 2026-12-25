@@ -5,8 +5,8 @@ TASLAK (25.12.2026; [köşeli ayraçlar] koşu bitince dolar). Bu dosya arşiv i
 ## DENENEN (son aday)
 
 - Bütün birim ve API testleri, son kodda iki kez: UTC ile 9.383 / 9.383, İstanbul saatiyle 9.383 / 9.383; atlanan yok. (Bundan sonra programda yalnız üç raporun alt satırının görünümü değişti: aşağıda, ekran adımları.)
-- GitHub'da Linux ve Windows, Node 22 ve 24: [sayılar]. Uzun Doğrulama: [sayılar]. Windows kurulumu iki kez: yeşil (#104, #105).
-  Uzun Doğrulama'nın ilk koşusunda iki rastgele dizi (tohum 4 ve 5) kırmızı çıktı. Nedeni programda değil, sonucu denetleyen test modelindeydi: birden çok taksit kartı olan müşteride iptal ve iadenin ölçüsünü eksik biliyordu.
+- GitHub'da Linux ve Windows, Node 22 ve 24: [sayılar]. Uzun Doğrulama: [sayılar]. Windows kurulumu iki kez: [#106, #107].
+  Uzun Doğrulama'nın önceki koşularında üç rastgele dizi (tohum 3, 4 ve 5) kırmızı çıktı. Nedeni programda değil, sonucu denetleyen test modelindeydi: birden çok taksit kartı olan müşteride iptal ve iadenin ölçüsünü eksik biliyordu.
   Model düzeltildi, kalıcı testi eklendi; program kodu değişmedi ve bütün GitHub testleri baştan koşuldu. Bağımsız kontrol programda hata bulmadı; modelin kalan iki dar eksiğini (birden çok kart + Alacak Yaz + fatura iptali) buldu.
   O durum aşağıdaki ikiz karşılaştırmasıyla ayrıca ölçüldü; modelin eksiği 2.5.6'da kapanır.
 - İkiz karşılaştırması (aynı adımlar, birinde fatura hiç kesilmemiş): 672 rastgele dizide açıklanamayan fark 0. Kapsamı fatura iptalidir; iade bu denemede yoktur (2.5.6'da genişler).

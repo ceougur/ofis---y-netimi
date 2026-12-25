@@ -39,7 +39,7 @@ Görev metinleri HAZIR (24.12.2026; aday etiketi `t255-aday` konunca başlar): `
 
 ## 7. Teslim (her adım kullanıcı onayıyla)
 19a. BİRLEŞTİRME ONAYI VERİLDİ (kullanıcı 25.12.2026 14:13 UTC, AYNEN: "github testleri başarılı geçerse birleştir hemen, belki ekran başında olmam. onayım var"). Yalnız ceougur/ofis---y-netimi#47 ve yalnız 2.5.5 için; sonraki sürüme GEÇMEZ. Koşulları (hepsi birden, ana oturum kendisi okur):
-    başı 8a7711c32 · CI #1209 (51799792276) ve PR testi #1210 (51799797389) BÜTÜN işleriyle yeşil, `node tools/kanit.mjs ci 8a7711c32…` YEŞİL · Uzun Doğrulama #7664 (51782739072) BÜTÜN işleriyle yeşil, Windows #104 ve #105 yeşil (tamam); bu üçü 764868c87'dedir, aradaki tek fark bir denetim testidir (D BM-255-CRLF) · çakışma ve açık yorum yok. Sonra PR metni + teslim notunun sayıları dolar ve BEKLEMEDEN birleştirilir.
+    başı 24701bb56 · CI #1211 (51807804604) ve PR testi #1212 (51807810330) BÜTÜN işleriyle yeşil, `node tools/kanit.mjs ci 24701bb56…` YEŞİL · Uzun Doğrulama #7696 (51807845330) BÜTÜN işleriyle yeşil · Windows #106 (51807847758) ve #107 (51807850191) yeşil; hepsi aynı commit'te · bağımsız dar kontrolde (claude/ajan-255-dk-motor3) yüksek / orta bulgu yok · çok kullanıcılı hız 2.5.4 ile yan yana ölçüldü, belirgin yavaşlama yok (kullanıcıya söz, D BM-255-OLCEK-BEKLER) · çakışma ve açık yorum yok. Sonra PR metni + teslim notunun sayıları dolar ve BEKLEMEDEN birleştirilir.
     Bir iş kırmızıysa BİRLEŞTİRİLMEZ; nedeni okunur, kullanıcıya hemen yazılır. Yayını (GitHub'da sürüm açmayı) yine kullanıcı yapar.
 19. PR → "birleştir" → CI → imzalı paket (anahtar yalnız paket anında) → Windows kurulumu → dosyalar tek tek + arşiv zip'i.
 20. Kullanıcı yayımlar → bayt bayt ve güncelleyici denetimi → site kılavuzu PR'ı.

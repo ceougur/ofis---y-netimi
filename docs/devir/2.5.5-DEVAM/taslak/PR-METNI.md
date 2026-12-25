@@ -16,7 +16,7 @@ DestekOfis 2.5.5 — Gider Ödemesi, Gelir Tablosu ve Bilanço
 
 ## Aday kodu ve kapı
 
-- Aday: `8a7711c32`. Program kodu `9eb39f78c` ile birebir (yerel kapının koştuğu ağaç); arada yalnız iki test düzeltmesi (test modeli; bir denetim testinin Windows satır sonu) ve belge var.
+- Aday: `24701bb56`. Program kodu `9eb39f78c` ile birebir (yerel kapının koştuğu ağaç); arada yalnız test düzeltmeleri (test modeli; bir denetim testinin Windows satır sonu) ve belge var.
 - Yerel kapı (ana oturum koştu):
   - tam `npm test`: UTC 9.383 / 9.383, İstanbul saati 9.383 / 9.383;
   - programı görmeden yazılmış hesap modelleri ↔ program: cari 43.055 denetim, muhasebe 335 senaryoda 22.300 satır aynı (program hatası 0; ölçülemeyen ve nedeni yazılı satırlar iş listesinde), maliyet 41.306, tutar 3.559, defter 187, e-Belge 141, mobil yazma 56 (Ekim'den beri yazılı iki bilinen fark dışında);
@@ -27,7 +27,7 @@ DestekOfis 2.5.5 — Gider Ödemesi, Gelir Tablosu ve Bilanço
   - gerçekten dolu disk ve kilitli dosya: tahsilat, yedek, devir ve Devri Yenile veriyi bozmadan duruyor, yer açılınca geçiyor;
   - hız (100.000 hareketli dosya, 2.5.4 ile yan yana, iki tur): günlük ekranlarda ve raporlarda fark edilir yavaşlama yok; yıl sonu devri yaklaşık 15 saniye uzun (55 → 70 sn).
 - Bağımsız inceleme: her paketin farkına ayrı göz; son adayda mali müşavir, ekran ve günlük işin tamamı; bulgular kapatıldı, son farkların kontrolünde yüksek / orta bulgu yok.
-- GitHub (SÜRÜYOR; sonuçlar bitince buraya yazılır, hepsi yeşil olmadan birleştirilmez): CI #1209 ve bu isteğin kendi CI'si #1210 (`8a7711c32`); Windows kurulum paketi #104 ve #105 (ikisi de yeşil) ve Uzun Doğrulama #7664 (`764868c87`; farkı yalnız bir denetim testi). İlk uzun doğrulamada iki rastgele dizi kırmızıydı; neden test modelindeydi (birden çok taksit kartında iptal ve iadenin ölçüsü), model düzeltildi, program değişmedi, bütün testler baştan koşuldu.
+- GitHub (SÜRÜYOR; sonuçlar bitince buraya yazılır, hepsi yeşil olmadan birleştirilmez): hepsi aynı commit'te (`24701bb56`): CI #1211, bu isteğin kendi CI'si #1212, Uzun Doğrulama #7696, Windows kurulum paketi #106 ve #107. Önceki uzun doğrulamalarda üç rastgele dizi kırmızıydı; neden test modelindeydi (birden çok taksit kartında iptal ve iadenin ölçüsü), model düzeltildi, program değişmedi, bütün testler baştan koşuldu.
 
 ## DENENEN / DENENMEYEN / BİLİNEN SINIRLAR
 
