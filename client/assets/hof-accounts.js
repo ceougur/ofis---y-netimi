@@ -1864,7 +1864,7 @@
         { name: "amount", label: "Tutar (₺)", required: true, inputmode: "decimal", value: suggested, autofocus: true },
         { name: "date", label: "Tarih", type: "date", max: "today", required: true, value: today },
         { name: "vatShare", label: "KDV Payını İndirilecek KDV'ye Al (KDVK 29/4)", type: "checkbox", help: "Yalnız kazai hüküm ya da kanaat verici vesikayla değersiz hâle gelen alacakta (VUK 322)." },
-        { name: "note", label: "Açıklama", maxlength: 300, placeholder: "Ör. mahkeme kararı, aciz vesikası" },
+        { name: "note", label: "Açıklama", maxlength: 300, placeholder: "Ör. mahkeme kararı" },
       ],
       extraHtml: `<p class="hof-modal-text" data-dbt-wo-hint aria-live="polite">${esc(first ? writeOffHint(first, best) : `En çok ${minorMoney(record.remainingMinor)} (kalan şüpheli).`)}</p>`,
       onOpen: dialog => {
