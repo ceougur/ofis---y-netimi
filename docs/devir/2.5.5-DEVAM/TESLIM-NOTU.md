@@ -7,8 +7,8 @@ TASLAK (25.12.2026; [köşeli ayraçlar] koşu bitince dolar). Bu dosya arşiv i
 - Bütün birim ve API testleri, son kodda iki kez: UTC ile 9.383 / 9.383, İstanbul saatiyle 9.383 / 9.383; atlanan yok. (Bundan sonra programda yalnız üç raporun alt satırının görünümü değişti: aşağıda, ekran adımları.)
 - GitHub'da Linux ve Windows, Node 22 ve 24: [sayılar]. Uzun Doğrulama: [sayılar]. Windows kurulumu iki kez: [#106, #107].
   Uzun Doğrulama'nın önceki koşularında üç rastgele dizi (tohum 3, 4 ve 5) kırmızı çıktı. Nedeni programda değil, sonucu denetleyen test modelindeydi: birden çok taksit kartı olan müşteride iptal ve iadenin ölçüsünü eksik biliyordu.
-  Model düzeltildi, kalıcı testi eklendi; program kodu değişmedi ve bütün GitHub testleri baştan koşuldu. Bağımsız kontrol programda hata bulmadı; modelin kalan iki dar eksiğini (birden çok kart + Alacak Yaz + fatura iptali) buldu.
-  O durum aşağıdaki ikiz karşılaştırmasıyla ayrıca ölçüldü; modelin eksiği 2.5.6'da kapanır.
+  Model düzeltildi, kalıcı testi eklendi; program kodu değişmedi ve bütün GitHub testleri baştan koşuldu. Bağımsız kontrol programda hata bulmadı; test modelinde üç dar eksik kaldığını buldu (birden çok taksit kartı olan müşteride: kartına fazla ödeme yapılmışsa iptalde ve iadede fazladan alarm; parası çok olan müşteride kartların küçülme sırası her zaman denetlenmiyor).
+  Aynı program kodu, sıraya karşı daha sıkı olan önceki kuralla da koştu: tek kırmızı elle hesaplandı, program doğruydu. İptal ayrıca aşağıdaki ikiz karşılaştırmasıyla ölçüldü; modelin eksikleri 2.5.6'da kapanır (2.5.6 listesi B26).
 - İkiz karşılaştırması (aynı adımlar, birinde fatura hiç kesilmemiş): 672 rastgele dizide açıklanamayan fark 0. Kapsamı fatura iptalidir; iade bu denemede yoktur (2.5.6'da genişler).
 - Ekran senaryoları bu makinede, müşterilerin bugünkü tarayıcı kuşağıyla (Chromium 158): GitHub'ın 172 adımının hepsi, 11.081 denetim. 168 adım ilk koşuda yeşil. Kalan dördünün üçü eski kurala göre yazılmış testti;
   biri gerçek görünüm hatası buldu (Büyük Defter'in alt satırında "Dönem Toplamı" kesik okunuyordu; sayılar doğruydu). Dördü de düzeltildi, yeniden koşuldu, yeşil. GitHub'ın listesinde olmayan 24 senaryo: 21'i yeşil;
@@ -20,6 +20,8 @@ TASLAK (25.12.2026; [köşeli ayraçlar] koşu bitince dolar). Bu dosya arşiv i
 - 2.5.4, 2.5.3 ve 2.5.1'in kendi programıyla üretilmiş 14 aylık veri 2.5.5 ile açıldı ve devredildi: her birinde 3.684 bakiye karşılaştırması (devredilmiş = devredilmemiş), açıklanamayan fark 0.
 - Gider Ödemesi: bağımsız modelle iki saat diliminde aynı; 2.376 rastgele karşılaştırmada düzelen 138, bozulan 0; devredilmiş dosya = devredilmemiş dosya (183 cari).
 - Hız: 100.000 hareketli dosyada 2.5.4 ile yan yana, ikinci tur ters sırayla: günlük ekran ve raporlarda fark edilir yavaşlama yok. Yıl sonu devri ve Devri Yenile yaklaşık 15 saniye uzadı (yılda bir; bilinen sınır).
+- 20 kişi aynı anda (100.000 hareketli dosya, iki şirket; 25.12.2026): kişi başına 20–40 saniyede bir iş, herkesin önünde açık pencere, biri kayıt girince öbürlerininki yenilenir. Kaydet çoğu zaman 0,1 saniyenin altında, Cari penceresi 0,2, rapor 0,5 saniye; ara sıra 1–2 saniye. Para toplamları doğru.
+  2.5.4 ile dört ayrı düzende yan yana: fark edilir yavaşlama yok. Süreler ana makinenin yanıtıdır; ofis ağı ve ekranın çizilmesi ölçülmedi. 100.000 hareketli dosyada en ağır raporlar: Defter Mutabakatı yaklaşık 7, Bilanço ilk açılışta 3 saniye; öbürleri 3 saniyenin altında.
 - Günlük işin TAMAMI altı bağımsız gözle (mali müşavir, ekran ve on başlık) yürüdü; bulguları kapatıldı, son düzeltmelerin bağımsız kontrolünde YÜKSEK / ORTA program hatası kalmadı. Alt satır görünümünün kontrolü: temiz (Büyük Defter, Bilanço, Gelir Tablosu; telefon, küçük ekran, %125 ve %150 ölçek).
 - İşleyiş süzgeci: 2.5.4 ile 2.5.5'te aynı günlük adımlar yan yana; farkların hepsi karar numarasıyla açıklandı.
 - Arıza: gerçekten dolu diskte ve başka programın kilitlediği dosyada tahsilat, yedek, devir ve Devri Yenile denendi; disk devrin 14 ayrı anında doldu. Hiçbirinde veri değişmedi, yarım ya da çift kayıt olmadı; yer açılınca aynı iş geçti. Yarıda kesilme testleri tam testin içinde, yeşil.
@@ -29,7 +31,7 @@ TASLAK (25.12.2026; [köşeli ayraçlar] koşu bitince dolar). Bu dosya arşiv i
 
 ## DENENMEYEN
 
-- Çok kullanıcı ve büyük ölçek: 30 eşzamanlı kullanıcı, 1.000.000 satır (ayrı test; GitHub'da koşulmak üzere hazırlanıyor).
+- Büyük ölçek: 30 eşzamanlı kullanıcı, 1.000.000 satır (hazır; yayından sonra GitHub'da koşulur, kullanıcı kararı 25.12.2026). 20 kişi çalışırken muhasebe raporları; herkesin aynı anda aynı işi yapması.
 - Gerçek WhatsApp gönderimi ve canlı e-Belge servisi (gönderim, iptal).
 - İkinci yıl devrinden SONRA yedek / geri yükleme büyük dosyada (küçük dosyada temiz); üçüncü ve sonraki devirler.
 - Koyu görünüm; Firefox ve Safari; ekran okuyucu; gerçek telefon (telefon ekranı ölçüsü tarayıcıda denendi).
