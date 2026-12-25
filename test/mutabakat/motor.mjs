@@ -226,11 +226,24 @@ export function coverCuts(cards, shownPaid, balance) {
   return cuts;
 }
 /**
- * İptalde, birden çok açık kart varken: iptal faturaya yazılmış parayı öbür borçlara kaydırır; ölçü ancak iptalden SONRA okunabilir. O anda kesilen borç kart dışı kalmıştır ve en çok KESİLEN TUTAR
- * kadar parayı kendine çekmiştir, model de en çok o kadar fazla keser. rows: [{ cut: modelin kestiği, back: programın toplamı − modelin toplamı }]. true: programın toplamları benimsenir.
- * Hiç kesmeyen, eksik kesen ya da modelden çok kesen program benimsenmez (uyuşmazlık kalır).
+ * İptalde, birden çok açık Mevcut Borç kartı kalmışsa: kartın ölçüsü (tahsil edilmemiş kısım, S-C5C-4 = A) iptalden sonra ama kartlar küçülmeden ÖNCEKİ hâldir ve dışarıdan okunamaz; küçülmeden
+ * sonra okunan "Tahsil Edilen", kesilen borç kart dışında para çektiği için başkadır (Uzun Doğrulama 2.5.5, tohum 3 işlem 2908). Kuruşu kuruşuna tutmayan sonuç ancak karardan çıkan şartların
+ * HEPSİNİ sağlıyorsa benimsenir: (1) kart büyümez, kendi tahsilatının altına inmez; (2) kesilen varsa kartların toplamı = borç + kartlara sayılan tahsilat, bu tahsilat kartların kendi
+ * tahsilatından ve küçülmeden sonra gösterilen Tahsil Edilen'den (shown) az, carinin parasından (cash) çok olamaz; (3) en yeni karttan başlanır: kesilen en eski karttan yeni kartlarda yalnız tahsilat kalır.
+ * Hiç kesilmediyse ölçü gösterilen Tahsil Edilen'dir: fazlalık ondan çok olamaz; aynı iptalde kapanan kartın kart dışına çıkan borcu (gone) kadar kayma payı vardır. Carinin parası yoksa (cash = kartların kendi tahsilatı) tek sonuç vardır. rows: [{ order, paid, was: önceki toplam, now: programın toplamı, shown }] · balance, cash, gone: kuruş.
  */
-export const coverSettled = rows => rows.every(row => row.back >= 0 && row.back <= row.cut) && rows.reduce((sum, row) => sum + 2 * row.back - row.cut, 0) <= 0;
+export function coverSettled(rows, balance, cash, gone = 0) {
+  const sum = (list, of) => list.reduce((total, row) => total + of(row), 0);
+  const own = row => Math.min(row.was, Math.max(0, row.paid));
+  if (rows.some(row => row.now > row.was || row.now < own(row))) return false;
+  const counted = sum(rows, row => row.now) - Math.max(0, balance);
+  const cut = rows.filter(row => row.now < row.was);
+  const shown = sum(rows, row => Math.max(own(row), Math.min(row.now, row.shown || 0)));
+  if (!cut.length) return counted <= Math.min(cash, shown + gone);
+  if (counted > cash || counted < shown) return false;
+  const oldest = Math.min(...cut.map(row => row.order));
+  return sum(rows.filter(row => row.order > oldest), row => row.now) <= cash;
+}
 
 // pos (2.2.0): POS ekseni isteğe bağlı (varsayılan kapalı) — açılınca motor bir POS tanımlar; o andan sonra kartla tahsilatlar POS'a gider ve
 // rastgele sıra değişir. Kapalıyken işlem sırası ve sonuçları 2.1.0 motoruyla aynı (mevcut tohumlu testler: mutabakat-cekirdek, hiz-esdegerlik…).
@@ -259,7 +272,7 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
   // ---------- Bağımsız model ----------
   // deleted: Silinenler'deki cari hareketleri (Yargıç K2: geri yükleme K7'den ve dönem kilidinden geçer).
   const M = { kasa: { cash: 0, bank: 0, card: 0 }, cari: new Map(), stok: new Map(), plans: new Map(), cash: [], entries: [], moves: [], planEntries: [], invoices: new Map(), drafts: new Map(), cheques: new Map(), invCash: [], chqCash: [], bankLines: [], deleted: [], payments: [], posLines: [], posSales: [], pendingS206: [] };
-  const report = { seed, operations: 0, byKind: {}, rejectedAsExpected: 0, rejections: {}, mismatches: [], checks: 0, reportChecks: 0, integrityMs: [], timeline: { from: D0, to: T }, locks: [], heldCover: { candidates: 0, shown: 0 }, yilDonumu: { kronolojiOncekiYilRet: 0, kronolojiOncekiYilKabul: 0 } };
+  const report = { seed, operations: 0, byKind: {}, rejectedAsExpected: 0, rejections: {}, mismatches: [], checks: 0, reportChecks: 0, integrityMs: [], timeline: { from: D0, to: T }, locks: [], heldCover: { candidates: 0, shown: 0 }, coverCancel: { cut: 0, adopted: 0 }, yilDonumu: { kronolojiOncekiYilRet: 0, kronolojiOncekiYilKabul: 0 } };
   const count = kind => (report.byKind[kind] = (report.byKind[kind] || 0) + 1);
   const accounts = [];
   const items = [];
@@ -487,14 +500,16 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
     if (M.pendingS206.length) {
       const byId = new Map(plans.map(p => [p.id, p]));
       for (const pending of M.pendingS206.splice(0)) {
+        let gone = 0;
         for (const [id, m] of pending.cards) {
           const got = byId.get(id);
           if (got && m.status === "active" && got.status === "closed" && centsOf(got.totals.total) === centsOf(ownPaidOf(got)) && centsOf(ownPaidOf(got)) === m.paid) {
             m.status = "closed";
+            gone += m.total - centsOf(got.totals.total);
             m.total = centsOf(got.totals.total);
           }
         }
-        await settleCovers(pending.accountId, pending.many);
+        await settleCovers(pending.accountId, pending.many, gone);
       }
     }
     const seen = new Set();
@@ -815,16 +830,35 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
     for (const [p, cut] of cuts) p.total -= cut;
     return cuts;
   }
+  // Kartlara sayılabilecek para (üst sınır): kart seçilmeden alınan tahsilat ve çek, faturayla peşin alınan (iadesi faturayı aşınca avansa döner), kartların kendi tahsilatı, öbür kartların
+  // fazla tahsilatı (avans).
+  const cashOf = accountId => {
+    let cash = 0;
+    for (const e of M.entries) if (e.accountId === accountId && e.kind === "in") cash += e.amount;
+    for (const c of M.cheques.values()) if (c.accountId === accountId && c.direction === "in") cash += c.amount;
+    for (const inv of M.invoices.values()) if (inv.accountId === accountId && inv.status === "issued") for (const row of inv.cashRows || []) if (row.kind === "in") cash += row.amount;
+    for (const p of M.plans.values()) if (p.accountId === accountId) cash += p.covers && !p.invoiceId && p.status === "active" ? Math.min(p.total, Math.max(0, p.paid)) : Math.max(0, p.paid - p.total);
+    return cash;
+  };
   const openCovers = accountId => [...M.plans.values()].filter(p => p.accountId === accountId && p.covers && !p.invoiceId && p.status === "active").length;
-  // İptalden sonraki küçülme (S206 = A: kalanı 0'a inen kart kapanır). many: iptalden önce birden çok açık kart vardı → coverSettled. Tek kartta karşılaştırma aynen (kuruşu kuruşuna).
-  async function settleCovers(accountId, many) {
-    const cuts = await trimCovers(accountId, { closed: false });
-    if (many && cuts.size) {
+  // İptalden sonraki küçülme (S206 = A: kalanı 0'a inen kart kapanır). Tek kartta karşılaştırma kuruşu kuruşuna; birden çok kartta tutmayan sonuç coverSettled'dan geçerse benimsenir ve SAYILIR
+  // (report.coverCancel: kesilen, benimsenen — ders 62). many: iptalden önce birden çok açık kart vardı; kalanı küçülmeyle 0'a inip kapanan aday kart S206 kapanışından ayırt edilemez, o yüzden
+  // geriye tek kart kalsa da ölçü çok kartlı olabilir.
+  async function settleCovers(accountId, many, gone = 0) {
+    const cards = [...M.plans.entries()].filter(([, p]) => p.accountId === accountId && p.covers && !p.invoiceId && p.status === "active");
+    const was = new Map(cards.map(([, p]) => [p, p.total]));
+    const cash = cashOf(accountId);
+    await trimCovers(accountId, { closed: false });
+    if (many && cards.length) {
       const shown = await shownPlans(accountId);
-      const rows = [...M.plans.entries()].filter(([, p]) => cuts.has(p)).map(([id, p]) => ({ p, cut: cuts.get(p), back: (shown.get(id)?.total ?? p.total) - p.total }));
-      if (coverSettled(rows)) for (const row of rows) row.p.total += row.back;
+      const rows = cards.map(([id, p]) => ({ p, order: p.order, paid: p.paid, was: was.get(p), now: shown.get(id)?.total ?? p.total, shown: shown.get(id)?.paid }));
+      if (rows.some(row => row.now < row.was || row.p.total < row.was)) report.coverCancel.cut += 1;
+      if (rows.some(row => row.now !== row.p.total) && coverSettled(rows, M.cari.get(accountId), cash, gone)) {
+        report.coverCancel.adopted += 1;
+        for (const row of rows) row.p.total = row.now;
+      }
     }
-    for (const [pl] of cuts) if (planLeft(pl) === 0) pl.status = "closed";
+    for (const [p, total] of was) if (p.total < total && planLeft(p) === 0) p.status = "closed";
   }
 
   // ---------- Fatura (v2.0.15): bağımsız model ----------

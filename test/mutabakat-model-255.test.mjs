@@ -140,12 +140,40 @@ describe("2.5.5 mutabakat modeli — birden çok Mevcut Borç kartında iade (S-
     assert.deepEqual([...coverCuts([["b", b]], null, 0).values()], [70000]);
     assert.equal(coverCuts([["a", a]], null, 100000).size, 0);
   });
-  it("coverSettled (iptal): programın eksik ya da fazla kestiği benimsenmez", () => {
-    assert.equal(coverSettled([{ cut: 51496, back: 25748 }]), true); // model 514,96 kesti, program 257,48: kesilen borcun çektiği para kadar
-    assert.equal(coverSettled([{ cut: 51496, back: 0 }]), true); // birebir
-    assert.equal(coverSettled([{ cut: 51496, back: 25749 }]), false); // program eksik kesti
-    assert.equal(coverSettled([{ cut: 51496, back: 51496 }]), false); // program hiç kesmedi
-    assert.equal(coverSettled([{ cut: 51496, back: -1 }]), false); // program fazla kesti
-    assert.equal(coverSettled([{ cut: 10000, back: 0 }, { cut: 5000, back: 5001 }]), false);
+  it("coverSettled (iptal, birden çok kart): karardan çıkan şartların hepsini sağlayan sonuç benimsenir; carinin parası yoksa tek sonuç vardır", () => {
+    // Satış 1.000 (A kartı), satış 500 (B kartı, yeni), fatura 1.000, Alacak Yaz 400, tahsilat 300; fatura iptal → borç 800. Elle: tahsilatın 100'ü A'da, 200'ü B'de sayılır → A 900, B 200.
+    const kart = (a, b) => [{ order: 1, paid: 0, was: 100000, now: a }, { order: 2, paid: 0, was: 50000, now: b }];
+    assert.equal(coverSettled(kart(90000, 20000), 80000, 30000), true);
+    assert.equal(coverSettled(kart(100000, 50000), 80000, 30000), false); // hiç kesmedi
+    assert.equal(coverSettled(kart(100000, 20000), 80000, 30000), false); // eksik kesti: kartlar borçtan 400 fazla, para 300
+    assert.equal(coverSettled(kart(79999, 0), 80000, 30000), false); // borcun altına indi
+    assert.equal(coverSettled(kart(60000, 50000), 80000, 30000), false); // yeni kart dururken eskisini kesti
+    assert.equal(coverSettled(kart(100001, 9999), 80000, 30000), false); // kart büyüdü
+    // Fazla kesen program: kartlar borca iner, oysa kartlarda hâlâ 200 tahsil edilmiş görünür.
+    const gosterilen = (a, b, x, y) => kart(a, b).map((row, i) => ({ ...row, shown: [x, y][i] }));
+    assert.equal(coverSettled(gosterilen(80000, 0, 20000, 0), 80000, 30000), false);
+    assert.equal(coverSettled(gosterilen(90000, 20000, 10000, 10000), 80000, 30000), true);
+    // Uzun Doğrulama 2.5.5, tohum 3 işlem 2908: carinin borcu yok (11.753,65 alacaklı); iptalden sonra, küçülmeden önce kartlarda 5.897,89 ve 8.852,95 tahsil edilmiş (kapanan 307,20'lik fatura
+    // ikisini de 307,20 artırdı). Küçülmeden sonra gösterilen 5.757,78 / 5.737,40: para 3.255,66 kaydı, kesilen ise 3.115,55 — "en çok kesilen kadar kayar" varsayımı yanlıştı.
+    const t3 = (a, b) => [{ order: 1, paid: 0, was: 824551, now: a, shown: 575778 }, { order: 2, paid: 0, was: 962088, now: b, shown: 573740 }];
+    assert.equal(coverSettled(t3(589789, 885295), -1175365, 18610479), true);
+    assert.equal(coverSettled(t3(824551, 962088), -1175365, 18610479), false); // hiç kesmedi (parası çok olan caride de)
+    assert.equal(coverSettled(t3(589789, 962089), -1175365, 18610479), false); // kart büyüdü
+    // Yeni kart 0'a inip kapandı, geriye tek kart kaldı: kartın tamamı tahsil edilmiş görünüyorsa kesilmemesi doğrudur.
+    const tek = shown => [{ order: 1, paid: 0, was: 121000, now: 121000, shown }];
+    assert.equal(coverSettled(tek(121000), -132000, 203000), true);
+    assert.equal(coverSettled(tek(80000), -132000, 203000), false);
+    assert.equal(coverSettled(tek(80000), -132000, 203000, 41000), true); // kapanan kartın borcu para çekti
+    assert.equal(coverSettled(tek(80000), -132000, 203000, 40999), false);
+    // Tahsilat yoksa (borç 1.100) kuruşu kuruşuna: B 100.
+    assert.equal(coverSettled(kart(100000, 10000), 110000, 0), true);
+    for (const b of [10001, 9999, 30000, 50000]) assert.equal(coverSettled(kart(100000, b), 110000, 0), false, String(b));
+    // Kartın kendi tahsilatının altına inilmez (B'nin tahsilatı 200).
+    const kendi = b => [{ order: 1, paid: 0, was: 100000, now: 100000 }, { order: 2, paid: 20000, was: 50000, now: b }];
+    assert.equal(coverSettled(kendi(20000), 100000, 20000), true);
+    assert.equal(coverSettled(kendi(19999), 100000, 20000), false);
+    // Borç kalmadıysa kartlarda yalnız tahsilat kalır.
+    assert.equal(coverSettled(kart(67000, 0), -55000, 74000), true);
+    assert.equal(coverSettled(kart(75000, 0), -55000, 74000), false);
   });
 });
