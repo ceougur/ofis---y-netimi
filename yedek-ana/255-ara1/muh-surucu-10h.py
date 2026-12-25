@@ -36,3 +36,4 @@ i=s.rindex(']'); g=s[:i].rstrip(); assert g.endswith('}')
 s2=g+',\n'+',\n'.join('  '+json.dumps(k,ensure_ascii=False) for k in yeni)+'\n '+s[i:]
 d2=json.loads(s2); assert len(d2['kurallar'])==n0+len(yeni)
 open(D+'siniflama.json','w',encoding='utf-8').write(s2); print('kural',n0,'→',len(d2['kurallar']))
+# --- düzeltme: arşiv Mizan'ı devirden SONRAKİ raporların yolunda karşılaştırılıyor (yeni_yil_raporu); kural oraya taşındı ---

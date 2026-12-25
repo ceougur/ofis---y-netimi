@@ -1,0 +1,12 @@
+import os
+T=os.environ['T']; p='/home/user/ofis---y-netimi/docs/devir/2.5.5-IS-LISTESI.md'; t=open(p,encoding='utf-8').read().split('\n')
+def satir(bas,yeni):
+    n=[i for i,l in enumerate(t) if l.startswith(bas)]; assert len(n)==1,(bas,n); t[n[0]]=yeni
+satir('## A. KAPSAM VE DURUM',f'## A. KAPSAM VE DURUM ({T} UTC 25.12.2026)')
+satir('Birleşik kod: dal claude/ajan-255-aday-ana',"Birleşik kod: dal claude/ajan-255-aday-ana, uç c2489cf96 (program kodunun son hâli afd22f5a7; bütün paketler, iki modelin son bakımı, kılavuz ve 2.5.5 numarası içinde). Tam `npm test` UTC ile KOŞUYOR (son birleşimin yerel kopyası, 984 dosya). Program kodu çalışma dalına ve GitHub'ın testlerine son aday kapısından önce girmez. Satırların önceki uzun hâli git geçmişinde (b8733bdea).")
+satir('| para |',"| para | devredilmiş dosyada borç sırası; kartın Kalan'ı; yeni kart sınırı; ikinci yıl devri | BİTTİ, BİRLEŞTİ; geçmiş yıl kârı fişi ve taksit makbuzu da düzeldi (fa3c50780, afd22f5a7); gözleri bitti | S-255-38 SORULDU (öneri A: 2.5.6'da; yanıt gelene kadar bilinen sınır) |")
+satir('| go |',"| go | Gider Ödemesi, Alacak Yaz'ın nedeni, Değersiz Alacak'lı caride uyarı; S-255-37 = A (alınan para açık borç sayılmaz) | BİTTİ, BİRLEŞTİ; ölçü ilk isteğe döndü (fa3c50780), iki iade hatası kullanıcı izniyle düzeldi (S-255-39 = A, afd22f5a7): iki saat diliminde 21 / 21, bağımsız modelle aynı; ekran senaryosu 116 / 116 | bu farkın tek dar kontrolü (`dk-iade-1`) çalışıyor |")
+satir('| kb / mb |',"| kb / mb | cari ve muhasebe modelinin bakımı (kodu görmez) | cari 53 ve muhasebe 26 BİRLEŞTİ (c2489cf96) · muhasebe: 308 ana senaryo 17.564 satır aynı, sınıfsız fark 0; araç bakımı 10h ile kalan farkların hepsi açıklandı | son programla cari'nin bütün senaryoları ve Gider Ödemesi senaryoları koşuyor → İstanbul saatiyle bir kez daha |")
+satir('| kapi |',"| kapi | uzaktan bağlanma ve lisans uçlarının zayıf noktaları (AYRI iş; S-254-KAPI-IS = A) | kodu BİTTİ (yalnız yerelde, depoya girmez) · iki bağımsız göz BİTTİ (önemli bulgu yok) | canlıya alma günü SORULDU; o gün onayla |")
+satir('| son aday |',"| son aday | bütün paketler birleşince | sıra ve komutlar `SON-ADAY.md`; altı inceleme metni son kurallarla yenilendi, birleştirme isteği ve yayın metni taslağı HAZIR; kılavuz PDF 39 / 39, metin 795 / 795 | hız ölçümü (boş makine) · tam kapı (iki saat dilimi) · DOKUNMADAN KAYDET · günlük iş listesinin tamamı · mali müşavir ve ekran incelemesi · CI, Uzun Doğrulama, Windows iki kez · paket |")
+open(p,'w',encoding='utf-8').write('\n'.join(t)); print('tablo',T)
