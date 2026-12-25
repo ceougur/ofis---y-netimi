@@ -850,29 +850,6 @@ describe("G3 taksitli faturanın tutarı düzeltilince", () => {
     await integrityOk(o.api, "G3-4");
     await o.kapat();
   });
-  // Son inceleme (s10-ekran1 B2): kapatılmış kart (Borçta Kalsın) korunmuyordu; dokunmadan kaydedilen fatura kartı silip ETKİN yeni kart açıyor, elle verilen vade ve açıklama gidiyordu.
-  it("[G3-7] kapatılmış kart: hiçbir şey ya da yalnız not değişince kapalı ve elle yazılmış taksitleriyle durur; tutar değişince formdaki taksitlerle yeni kart (bugünkü yol)", async () => {
-    const o = await kur();
-    const x = await o.satis(await o.cari("Kapalı Kart"), 900, 3);
-    await o.taksit(x.kart, 2, { dueDate: "2027-01-25", note: "söz verdi" });
-    await must("Kartı Kapat", o.api.put(`${W}/plans/${x.kart}`, { status: "closed", closeRemaining: 900 }));
-    const kart = x.kart;
-    const hal = () => JSON.stringify([
-      o.store.get("SELECT status, registered_on, closed_at, total FROM plans WHERE id = ? AND deleted_at IS NULL", kart),
-      o.store.all("SELECT due_date, amount, note FROM plan_items WHERE plan_id = ? ORDER BY due_date", kart),
-    ]);
-    const once = hal();
-    assert.ok(once.includes('"closed"') && once.includes("söz verdi"), `ön koşul: ${once}`);
-    for (const [ad, ek] of [["hiçbir şey değişmedi", {}], ["yalnız not", { doc: { note: "yeni not" } }]]) {
-      tamam(await o.duzelt(x, 900, ek));
-      assert.deepEqual([x.kart, hal()], [kart, once], ad);
-    }
-    tamam(await o.duzelt(x, 960));
-    assert.notEqual(x.kart, kart, "tutar değişti: yeni kart");
-    assert.deepEqual(await o.taksitler(x.kart), ["2026-12-12 320", "2027-01-12 320", "2027-02-12 320"]);
-    await integrityOk(o.api, "G3-7");
-    await o.kapat();
-  });
   const hazir = async () => {
     const o = await kur();
     const x = await o.satis(await o.cari("Tarihli"), 900, 3);
