@@ -440,6 +440,28 @@ describe("lisans motoru — sunucu", () => {
     assert.ok(audit.some(item => item.type === "license.trial_started"), "kayıt defterine yazılır");
   });
 
+  it("lisansı bitmiş ya da engelli bilgisayara yeniden kurulumda uyarı gerçek nedeni yazar, internet bağlantısı aratmaz", async () => {
+    clock.now = T0;
+    online = true;
+    let code = "LICENSE_EXPIRED";
+    const fetchImpl = async (url, init) => (code && String(url).endsWith("/v1/activate") ? new Response(JSON.stringify({ ok: false, code, error: "ret" }), { status: 403, headers: { "content-type": "application/json" } }) : serviceFetch(url, init));
+    const server = await startTestServer({ startLicenseTimers: true, license: { ...licenseOptions("e0e1e2e3e4e5e6e7e8e9eaebecedeeef"), fetchImpl, autoTrialDelaysMs: [10, 30, 30, 30, 30, 30], retryMs: 30 } });
+    servers.push(server);
+    const admin = await loginAdmin(server);
+    const oku = async () => (await admin.get("/api/license")).data.data;
+    await waitFor(async () => (await oku()).title === "Lisans süresi doldu", "bitmiş lisans uyarısı");
+    const expired = await oku();
+    assert.deepEqual([expired.state, expired.writable, expired.autoTrial.lastError], ["none", false, null]);
+    assert.match(expired.message, /lisans süresi dolmuş.*Verileriniz silinmez.*0536 771 50 55.*Yönetim → Lisans/);
+    assert.doesNotMatch(expired.message, /[İi]nternet/);
+    code = "LICENSE_BLOCKED";
+    await waitFor(async () => (await oku()).title === "Lisans engellendi", "engelli lisans uyarısı");
+    assert.match((await oku()).message, /engellendi.*0536 771 50 55/);
+    code = ""; // lisans yenilendi: servis artık geri çevirmiyor
+    await waitFor(async () => (await oku()).state === "trial", "sonraki denemede açılır");
+    assert.equal((await oku()).writable, true);
+  });
+
   it("geçiş dönemindeki (2.0 öncesi) kuruluma deneme kendiliğinden başlatılmaz", async () => {
     clock.now = T0;
     online = true;

@@ -369,7 +369,8 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
     const user = auth.requireUser(req);
     const key = caseKeyOf(params.key);
     const list = (sql, type) => store.all(sql, key).map(row => ({ ...row, type }));
-    const planEntries = plans()?.entriesForCase ? plans().entriesForCase(key, dataset.currentKey()) : [];
+    // Taksit Kartlarını Görme yetkisi olmayana kartın hareketleri gösterilmez (aşağıdaki cari hareketleriyle aynı kural).
+    const planEntries = canUser(user, "plans.view") && plans()?.entriesForCase ? plans().entriesForCase(key, dataset.currentKey()) : [];
     // 2.4.3 (keşif A2): kayıt bir cariye bağlıysa kayıt kartından girilen tahsilat cari defterine yazılır (hof-workspace.js actions.payment);
     // o carinin tahsilat ve ödemeleri de kişinin geçmişinde görünür ve Toplam Tahsilat'a girer (önceden geçmişte yalnız not görünüyordu).
     // Bağ /cases/:key/account ile aynı kuralla (açık veri oturumu) bulunur; Cari Görüntüleme yetkisi olmayana gösterilmez.

@@ -1,5 +1,7 @@
 // Oturum yönetimi, giriş deneme sınırı ve yetki denetimi.
 import { createHash, randomBytes, randomUUID } from "node:crypto";
+import { isIP } from "node:net";
+import os from "node:os";
 import { HttpError, REMOTE_SESSION, clientIp, isRemoteRequest, parseCookies } from "./http.mjs";
 import { DEFAULT_ADMIN_PASSWORD } from "./config.mjs";
 import { DUMMY_HASH, hashPassword, passwordProblem, verifyPassword } from "./passwords.mjs";
@@ -11,6 +13,20 @@ export const SESSION_COOKIE = "hof_session";
 const hashToken = token => createHash("sha256").update(token).digest("hex");
 const LOCAL_ADDRESSES = new Set(["127.0.0.1", "::1", "::ffff:127.0.0.1", "localhost"]);
 export const isLocalAddress = ip => LOCAL_ADDRESSES.has(String(ip || "").trim());
+const urlOfHost = host => {
+  try {
+    return new URL(`http://${host}`);
+  } catch {
+    return null;
+  }
+};
+const hostName = host => (urlOfHost(host)?.hostname || "").replace(/^\[|\]$/g, "");
+/** Adres çubuğundaki ad bu bilgisayarın mı: IP, localhost ya da bilgisayarın kendi adı (ağdaki .local biçimi dahil). */
+export function isOwnHost(host, machine = os.hostname()) {
+  const name = hostName(host);
+  const own = hostName(machine);
+  return isIP(name) !== 0 || name === "localhost" || (own !== "" && (name === own || name === `${own}.local`));
+}
 const now = () => new Date().toISOString();
 
 // Kullanıcı adı + IP başına 15 dakikada 5 hatalı deneme; IP başına 20 deneme.
@@ -144,9 +160,16 @@ export function createAuth({ store, config, audit, access = null }) {
     }
     // Varsayılan parola hâlâ geçerliyken ilk giriş yalnızca sunucu bilgisayarının kendisinden yapılabilir;
     // böylece kurulumla ilk giriş arasında ağdaki biri yönetici hesabını ele geçiremez.
-    if (user.must_change_password && password === DEFAULT_ADMIN_PASSWORD && !isLocalAddress(ip)) {
-      audit(user, "auth.login_blocked_remote_default", user.id, { ip });
-      throw new HttpError(403, "İlk kurulum henüz tamamlanmadı. Güvenlik için ilk girişi sunucu bilgisayarından (bu programın kurulu olduğu bilgisayar) yapın ve yeni parola belirleyin.", { code: "FIRST_LOGIN_LOCAL_ONLY" });
+    // Bilgisayarın kendi adıyla da açılmış olmalı (IP, localhost, bilgisayar adı); parola değişince bu koşul kalkar.
+    if (user.must_change_password && password === DEFAULT_ADMIN_PASSWORD) {
+      const local = isLocalAddress(ip);
+      if (!local || !isOwnHost(req.headers.host)) {
+        audit(user, "auth.login_blocked_remote_default", user.id, { ip });
+        const way = local
+          ? `İlk girişi bu bilgisayarda tarayıcıya http://127.0.0.1:${urlOfHost(req.headers.host)?.port || 80} yazarak yapın ve yeni parola belirleyin.`
+          : "Güvenlik için ilk girişi sunucu bilgisayarından (bu programın kurulu olduğu bilgisayar) yapın ve yeni parola belirleyin.";
+        throw new HttpError(403, `İlk kurulum henüz tamamlanmadı. ${way}`, { code: "FIRST_LOGIN_LOCAL_ONLY" });
+      }
     }
     limiter.success(ip, key);
     startSession(res, user.id);
