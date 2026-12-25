@@ -1,0 +1,35 @@
+// Ölçek araçlarının ayrı süreçteki sunucusu (tools/olcek-ortak.mjs startServer ile açılır). Komutlar süreç iletisiyle: auto-backup (yedek
+// zamanlayıcısının bir turu), loop-reset / loop (olay döngüsü gecikmesi), close.
+import path from "node:path";
+import { monitorEventLoopDelay } from "node:perf_hooks";
+import { pathToFileURL } from "node:url";
+import { ROOT, baseOptions } from "./olcek-ortak.mjs";
+
+const conf = JSON.parse(process.env.OLCEK_SUNUCU);
+const { createApp } = await import(pathToFileURL(path.join(ROOT, "server", "app.mjs")).href);
+const loop = monitorEventLoopDelay({ resolution: 10 });
+loop.enable();
+const app = createApp(baseOptions(conf.dataDir, { now: conf.now, ...conf.extra }));
+const { port } = await app.listen(0, "127.0.0.1");
+process.send({ cmd: "ready", port });
+process.on("message", async message => {
+  if (message.cmd === "auto-backup") {
+    const started = performance.now();
+    let results = [];
+    let error = "";
+    try {
+      results = app.runDueBackups().map(item => ({ name: item.name, path: item.path, size: item.size }));
+    } catch (caught) {
+      error = String(caught?.message || caught);
+    }
+    process.send({ cmd: "auto-backup", ms: performance.now() - started, results, error });
+  } else if (message.cmd === "loop-reset") {
+    loop.reset();
+    process.send({ cmd: "loop-reset" });
+  } else if (message.cmd === "loop") {
+    process.send({ cmd: "loop", p50: loop.percentile(50) / 1e6, p95: loop.percentile(95) / 1e6, p99: loop.percentile(99) / 1e6, max: loop.max / 1e6, mean: loop.mean / 1e6, rss: process.memoryUsage().rss });
+  } else if (message.cmd === "close") {
+    await app.close();
+    process.send({ cmd: "closed" }, () => process.exit(0));
+  }
+});
