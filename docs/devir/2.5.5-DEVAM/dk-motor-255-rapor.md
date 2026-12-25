@@ -3,3 +3,6 @@ TASLAK (12:22 UTC) — hüküm henüz verilmedi.
 - Kalıcı test: 8 gün × 2 saat dilimi (yıl sonu, ay sonu, 29 Şubat, 23:58, 00:01) 16 / 16; tam dosya Istanbul / UTC / New York 6 / 6; bozuk program a, b, c, f, g'de kırmızı.
 - M3 (ön bulgu): `coverSettled` kesintinin yarısını yapan ve en eski karttan kesen programı kabul ediyor (saf işlevde gösterildi; gerçek programda sınanıyor).
 SÜREN KOŞU: /root/destek-ortam/dk-motor-255 kuyruğu (tohum 22–28, bozuk programlar).
+- BULGU 1 (M3, yalancı kırmızı): iki açık kart + Alacak Yaz 400 + kart seçmeden 300 + fatura iptali: elle ve program A 900 / B 200; motorun settleCovers'ı A 1.000 / B 200 → KIRMIZI (A `cuts`ta yok, benimsenmiyor).
+- BULGU 2 (M3, diş kaybı): aynı düzen, tahsilat YOK: doğrusu B 100; yarım kesen program B 300 ve 1 kuruş eksik kesen B 100,01 → motor YEŞİL.
+- Elle hücreler H1–H4 gerçek programda tuttu (Mizan 1.200 / −1.200 / −700 / 1.900; 0 / 0 / −1.900 / 1.900; 1.140 ve 60, bakiye 928,30; 300).
