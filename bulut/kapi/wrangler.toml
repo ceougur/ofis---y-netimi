@@ -1,6 +1,6 @@
 # DestekOfis mobil kapıcı — Cloudflare Worker yapılandırması (2.4.7 M3; docs/mobil/M3-TASARIM.md §5, dağıtım adımları teslim raporunda).
 # GİZLİ DEĞER YOK: KAPI_LISANS_ANAHTARI `wrangler secret put KAPI_LISANS_ANAHTARI` ile verilir (lisans servisinin Vercel ortam değişkeniyle aynı değer).
-# account_id: CLOUDFLARE_ACCOUNT_ID ortam değişkeninden (dosyaya yazılmaz).
+# Hesap ve bölge kimliği gizli değildir; aşağıda [vars] içindedir. `wrangler` hesabı CLOUDFLARE_ACCOUNT_ID ortam değişkeninden okur.
 name = "destekofis-kapi"
 main = "kapi.mjs"
 compatibility_date = "2026-10-01"
@@ -26,6 +26,8 @@ OFIS_ALANI = "destekofis.net"
 # (Account → Cloudflare Tunnel: Edit; Zone destekofis.net → DNS: Edit) panelden ya da `wrangler secret put CF_API_TOKEN` ile.
 CF_ACCOUNT_ID = "671317dfe7772cf20920c6b09b04de83"
 CF_ZONE_ID = "a4521bf58a43349c69a0fdafb985bc83"
+# Bölgenin DNS kaydı kotası (plan değişince güncellenir); son 50'si ücretli ofislere ayrılır (bulut/kapi/tunel.mjs denemeDnsDenetle).
+DNS_KOTASI = "200"
 LISANS_URL = "https://destek-ofis.vercel.app/api/lisans"
 # server/lib/license-keys.mjs TRUSTED_LICENSE_KEYS ile aynı (test/kapi-247.test.mjs denetler).
 LISANS_ANAHTARLARI = '{"destekofis-lisans-2026-1":"MCowBQYDK2VwAyEAZRdIMB11WVitpkoOEgCZDF/ULwhcsQ2mUuv9fl8Td7c="}'

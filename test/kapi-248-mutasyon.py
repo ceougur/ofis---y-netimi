@@ -41,7 +41,7 @@ MUTS = [
     ("MK1c DNS silmesinden önce eşleme okunmaz", 'bulut/kapi/tunel.mjs', '        if (!(await devam())) return false;\n        await call("DELETE", `/zones/${zoneId}/dns_records/${item.id}`);', '        await call("DELETE", `/zones/${zoneId}/dns_records/${item.id}`);', K1),
     ("MK2a kapıcı özetin yokluğunu bildirmez", K, 'ozet: ozetVar,', 'ozet: true,', K1),
     ("MK2b program devralmada özeti yüklemez", 'server/lib/mobile-sync.mjs', 'if (ozetTetikle && sonuc.data?.ozet === false && !durum.ozetIstendi', 'if (false && ozetTetikle && sonuc.data?.ozet === false && !durum.ozetIstendi', K1),
-    ("MK3 günlük yeni tünel tavanı denetlenmez", 'bulut/kapi/tunel.mjs', '      await yeniOfisDenetle(env, now());\n', '', K1),
+    ("MK3 günlük yeni tünel tavanı denetlenmez", 'bulut/kapi/tunel.mjs', '        await yeniOfisDenetle(env, now(), tur);\n', '', K1),
     # W7 — WhatsApp'ı Bağla
     ("MW1 App Secret bağlama sayfasına sızar", WB, 'configId: String(env.WA_KURULUM_KIMLIGI), surum:', 'configId: String(env.WA_KURULUM_KIMLIGI), sir: String(env.WA_UYGULAMA_SIRRI), surum:', W7),
     ("MW2 App Secret programa (teslim yanıtına) sızar", WB, 'return json(200, { ok: true, data: { durum: "hazir", sifreli: o.sifreli,', 'return json(200, { ok: true, data: { durum: "hazir", uygulamaSirri: String(env.WA_UYGULAMA_SIRRI), sifreli: o.sifreli,', W7),

@@ -31,8 +31,8 @@ MUTS = [
     ("MK19 B3 devre dışı ofis makineyi geri alamaz (dar kontrol K1: asıl kurulum kalıcı kapanır)", K, '    const cihazlar = Array.isArray(govde.cihazlar) ? govde.cihazlar : at("kapi-istek");\n', '    if (mevcut?.veri.devreDisi) at("kapi-ofis-degisti");\n    const cihazlar = Array.isArray(govde.cihazlar) ? govde.cihazlar : at("kapi-istek");\n'),
     ("MK20 B3 tünel ucu güncel ofisi denetlemez", KM, '      if (m.ofis !== ofis) at("kapi-ofis-degisti");\n', ''),
     ("MK21 B3 kayıt sonrası bekleyen eski ofisler işlenmez (tünel/DNS silinmez)", KM, '  await bekleyenleriIsle(env, makine, { simdi, temizle });\n', ''),
-    ("MK22 B3 makine başına günlük ofis değişimi sınırı yok", KM, '    if (degisim && degisimN >= KAPI_HIZ.ofisDegisimGunluk) at("kapi-hiz", { sinir: "ofis-degisim-gunluk" });\n', ''),
-    ("MK23 B3 günlük yeni ofis tavanı yok", KM, '  if (n >= KAPI_HIZ.yeniOfisGunluk) at("kapi-hiz", { sinir: "yeni-ofis-gunluk" });\n', ''),
+    ("MK22 B3 makine başına günlük ofis değişimi sınırı yok", KM, '        if (degisimN >= KAPI_HIZ.ofisDegisimGunluk) at("kapi-hiz", { sinir: "ofis-degisim-gunluk" });\n', ''),
+    ("MK23 B3 günlük yeni ofis tavanı yok", KM, '  if (n >= KAPI_HIZ[tavan]) at("kapi-hiz", { sinir: "yeni-ofis-gunluk" });\n', ''),
     ("MK24 B3 makine başına saatlik kayıt sınırı yok", KM, '    if (kayitN >= KAPI_HIZ.kayitSaatlik) at("kapi-hiz", { sinir: "kayit-saatlik" });\n', ''),
     ("MK25 B3 makine başına saatlik tünel sınırı yok", KM, '      if (n >= KAPI_HIZ.tunelSaatlik) at("kapi-hiz", { sinir: "tunel-saatlik" });\n', ''),
     # B1 (silinen cihazın tarayıcısı yeniden eşlenir)
@@ -46,6 +46,19 @@ MUTS = [
     ("MK32 B4 çerez adı öneksiz", 'server/lib/mobil-cerez.mjs', 'export const CIHAZ_CEREZI = "__Host-hof_device";', 'export const CIHAZ_CEREZI = "hof_device";'),
     # Dar kontrol K1 (dönen ofis)
     ("MK33 K1 devre dışı kalan ofisin cihazları silinmiş sayılır (dönüşte telefon eşli değil)", KM, "cihazlar: [], devreDisi: { ms: simdi,", "cihazlar: [], silinen: silinenBirlestir(cihazlar.map(c => c.id), meta.veri.silinen), devreDisi: { ms: simdi,"),
+    # Yerleşik ofis, günlük pay ve gövde sınırı (24.12.2026)
+    ("MK34 yerleşik ofis döndükten sonra koruma yok", KM, '        if (ofis !== ev && gecen >= 0 && gecen < KAPI_HIZ.evKorumaMs) at("kapi-hiz", { sinir: "ev-koruma" });\n', ''),
+    ("MK35 yerleşik ofisin dönüşü günlük sınıra sayılır", KM, 'const donus = degisim && Boolean(m.ofis) && ofis === ev;', 'const donus = false;'),
+    ("MK36 koruma takvim gününe bağlı", KM, 'gecen >= 0 && gecen < KAPI_HIZ.evKorumaMs', 'gecen >= 0 && gecen < Infinity && trGunu(m.evDonus) === gun'),
+    ("MK37 dönüşte saatlik tünel sayacı yeniden başlamaz", KM, '        delete m.tunel;\n', ''),
+    ("MK38 makineyi uzun süre tutan ofis yerleşik olmaz", KM, '>= KAPI_HIZ.evGun * 24 * SAAT) ev = m.ofis;', '>= Infinity) ev = m.ofis;'),
+    ("MK39 makine her ofisinde yeniden sayılır", 'bulut/kapi/tunel.mjs', 'const sayilir = await yeniTunelSayilir(env, makineNesnesi);', 'const sayilir = true;'),
+    ("MK45 tüneliyle taşınan ofisin yerine açılan sayılmaz", KM, 'return Boolean(meta && meta.makine !== veri.makine);', 'return false;'),
+    ("MK40 ücretli ile deneme payı ters", 'bulut/kapi/tunel.mjs', '=== "license" ? "ucretli" : "deneme"', '=== "license" ? "deneme" : "ucretli"'),
+    ("MK41 DNS payı denetlenmez", 'bulut/kapi/tunel.mjs', '        if (tur === "deneme") await denemeDnsDenetle(cf, env);\n', ''),
+    ("MK42 okunamayan DNS sayısı dolu sayılır", 'bulut/kapi/tunel.mjs', 'if (toplam !== null && toplam >=', 'if (toplam === null || toplam >='),
+    ("MK43 gövde sınırı akarken denetlenmez", 'bulut/kapi/govde.mjs', '    if (n > azami) {\n', '    if (false) {\n'),
+    ("MK44 kaynağın kalanı bırakılmaz", 'bulut/kapi/govde.mjs', '      await okur.cancel().catch(() => {});\n', ''),
 ]
 TESTS = ['test/kapi-247.test.mjs', 'test/mobil-ozet-247.test.mjs', 'test/kapi-gg247-b1.test.mjs', 'test/kapi-gg247-b3.test.mjs', 'test/kapi-gg247-b4.test.mjs', 'test/kapi-tunel-247.test.mjs', 'test/kapi-tunel-uctan-uca-247.test.mjs', 'test/kapi-donen-ofis-247.test.mjs']
 SEC = re.compile(os.environ.get('M3_MUT_SEC') or '.')

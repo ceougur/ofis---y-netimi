@@ -24,6 +24,7 @@
 // env: WA_UYGULAMA_KIMLIGI (Meta App ID — gizli değil), WA_KURULUM_KIMLIGI (Embedded Signup yapılandırma kimliği, config_id — gizli değil), WA_UYGULAMA_SIRRI
 // (gizli; W9 kanca imzasıyla aynı App Secret), isteğe bağlı WA_GRAPH_URL (yalnız test), WA_KURULUM_EKLERI (JSON; FB.login extras — D0).
 import { KAPI_KURALLARI as K, OFIS_KIMLIGI, acikAnahtar, b64url, ecdsaDogrula, esitMi, mesaj, sha256Hex, waBaglam, waSifrele } from "../../server/lib/kapi-protokol.mjs";
+import { govdeSinirli } from "./govde.mjs";
 import { metaAnahtari } from "./makine.mjs";
 
 export const WA_OTURUM = Object.freeze({ sureMs: 10 * 60_000, govdeAzami: 8 * 1024, kodAzami: 4096 });
@@ -159,7 +160,8 @@ async function oku(env, anahtar) {
 }
 async function govdeMetni(request, azami) {
   if (Number(request.headers.get("content-length") || 0) > azami) at("kapi-istek");
-  const metin = new TextDecoder().decode(await request.arrayBuffer());
+  // Sınır karakterle sayılır; bir karakter en çok 3 bayttır.
+  const metin = new TextDecoder().decode((await govdeSinirli(request, azami * 3)) ?? at("kapi-istek"));
   if (metin.length > azami) at("kapi-istek");
   return metin;
 }

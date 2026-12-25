@@ -3,6 +3,7 @@
 // kodda (kapıcı yok) bu dosya yüklenemez → kırmızı (ders 7; kırmızının nedeni iletide: modül bulunamadı / beklenen ret kodu gelmedi — ders 38).
 // Saat: sabit başlangıç + elle ilerletme (ders 13, 22): ay sonu, gece yarısı, P9 1 saat sınırının iki yanı.
 import assert from "node:assert/strict";
+import { createHmac } from "node:crypto";
 import { describe, it } from "node:test";
 import { createKapi } from "../bulut/kapi/kapi.mjs";
 import { KAPI_KURALLARI, mesaj, sha256Hex, ecdsaImzala } from "../server/lib/kapi-protokol.mjs";
@@ -530,5 +531,93 @@ describe("2.4.8 M3 kapıcı — tarayıcıya Türkçe hata sayfası, mobil istem
     htmlMi(bozuk, 503, "Ofis Sunucusuna Ulaşılamıyor", "kapi-ofis-kapali");
     const silme = bozuk.headers.getSetCookie();
     assert.ok(silme.length >= 1 && silme.every(satir => /Max-Age=0|Expires=Thu, 01 Jan 1970/i.test(satir)), `bozuk cihaz çerezi HTML yanıtta da silinmeli: ${JSON.stringify(silme)}`);
+  });
+});
+
+describe("kapıcı — gövde sınırı: uzunluğu bildirilmeyen gövde sınırda bırakılır", () => {
+  const PARCA = 64 * 1024;
+  // Parça parça, uzunluk bildirmeden akan gövde; kaynaktan istenen bayt sayılır (highWaterMark 0: yalnız okundukça üretilir).
+  function akis(toplam, parca = PARCA, veri = null) {
+    const s = { okunan: 0, iptal: false };
+    s.govde = new ReadableStream(
+      {
+        pull(k) {
+          const n = Math.min(parca, toplam - s.okunan);
+          if (n <= 0) return k.close();
+          k.enqueue(veri ? veri.slice(s.okunan, s.okunan + n) : new Uint8Array(n).fill(32));
+          s.okunan += n;
+        },
+        cancel() {
+          s.iptal = true;
+        },
+      },
+      { highWaterMark: 0 },
+    );
+    return s;
+  }
+  const gonder = async (c, url, govde, basliklar = {}) => {
+    const istek = new Request(url, { method: url.endsWith("/ozet") ? "PUT" : "POST", headers: { "content-type": "application/json", ...basliklar }, body: govde, duplex: "half" });
+    assert.equal(istek.headers.get("content-length"), null, "ön koşul: uzunluk bildirilmedi");
+    const r = await c.kapi.fetch(istek, c.env);
+    return { status: r.status, code: (await r.json().catch(() => null))?.code || "" };
+  };
+  const VAAT = 60 * 1024 * 1024;
+
+  it("60 MB vaat eden kaynak: kayıt, özet, WhatsApp bildirimi, tünel ve bağlama uçlarında okunan en çok sınır + bir parça", async () => {
+    const c = await ortam();
+    const { ofis } = await c.ofisKur();
+    const K247 = KAPI_KURALLARI;
+    const uclar = [
+      ["kayıt", `https://kapi.destekofis.test/v1/ofis/${ofis.id}/kayit`, K247.kayitAzamiBayt, 413, "kapi-buyuk"],
+      ["özet", `https://kapi.destekofis.test/v1/ofis/${ofis.id}/ozet`, K247.ozetAzamiBayt, 413, "kapi-buyuk"],
+      ["WhatsApp bildirimi", `https://${ofis.id}.${ALAN}/wa/kanca/${"k".repeat(43)}`, 3 * 1024 * 1024, 413, "kapi-buyuk"],
+      ["tünel", `https://kapi.destekofis.test/v1/ofis/${ofis.id}/tunel`, 3 * 4 * 1024, 400, "kapi-istek"],
+      ["bağlama", "https://kapi.destekofis.test/wa/bagla/kod", 3 * 8 * 1024, 400, "kapi-istek"],
+    ];
+    for (const [ad, url, sinir, status, code] of uclar) {
+      const s = akis(VAAT);
+      const r = await gonder(c, url, s.govde);
+      assert.deepEqual([r.status, r.code], [status, code], `${ad}: ${JSON.stringify(r)}`);
+      assert.ok(s.okunan <= sinir + PARCA, `${ad}: kaynaktan ${s.okunan} bayt okundu, sınır ${sinir}`);
+      assert.equal(s.iptal, true, `${ad}: kaynağın kalanı bırakılmalı`);
+    }
+  });
+
+  it("tam sınırda gövde kabul, bir bayt fazlası ret; parçalı gövdenin imzası doğrulanır", async () => {
+    const c = await ortam();
+    const ofis = await ofisAnahtari(rastgeleOfis());
+    const yol = `/v1/ofis/${ofis.id}/kayit`;
+    for (const [fazla, beklenen] of [[1, [413, "kapi-buyuk"]], [0, [200, ""]]]) {
+      const ham = JSON.stringify({ v: 1, ofis: ofis.id, zaman: c.now(), anahtar: ofis.acik, sir: ofis.sir, lisans: c.lisans.belirtec({ at: c.now() }), cihazlar: [] });
+      const metin = ham + " ".repeat(KAPI_KURALLARI.kayitAzamiBayt + fazla - Buffer.byteLength(ham));
+      const imza = await ecdsaImzala(ofis.imzaAnahtari, mesaj.ofis("POST", yol, c.now(), await sha256Hex(metin)));
+      const r = await gonder(c, `https://kapi.destekofis.test${yol}`, akis(Buffer.byteLength(metin), 1000, new TextEncoder().encode(metin)).govde, { "x-do-zaman": String(c.now()), "x-do-imza": imza });
+      assert.deepEqual([r.status, r.code], beklenen, `sınır + ${fazla}`);
+    }
+  });
+
+  it("parça parça gelen WhatsApp bildiriminin imzası ham gövdeden doğrulanır; bozuk imza imzasız sayılır; boş gövde de iletilir", async () => {
+    const c = await ortam();
+    c.env.WA_UYGULAMA_SIRRI = "sahte-uygulama-sirri";
+    const { ofis } = await c.ofisKur();
+    const url = `https://${ofis.id}.${ALAN}/wa/kanca/${"k".repeat(43)}`;
+    const ham = new TextEncoder().encode(JSON.stringify({ metin: "ğüşiöç İ".repeat(500) }));
+    const imza = `sha256=${createHmac("sha256", c.env.WA_UYGULAMA_SIRRI).update(ham).digest("hex")}`;
+    const isaret = async (govde, imzaBasligi) => {
+      const r = await gonder(c, url, govde, { "x-hub-signature-256": imzaBasligi });
+      return [r.status, c.iletilen.at(-1).kapi.split(".")[1]];
+    };
+    assert.deepEqual(await isaret(akis(ham.length, 777, ham).govde, imza), [200, "wa1"], "parçalı gövde, doğru imza");
+    assert.deepEqual(await isaret(akis(ham.length, 777, ham).govde, imza.replace(/.$/, son => (son === "0" ? "1" : "0"))), [200, "wa0"], "bozuk imza");
+    const once = c.iletilen.length;
+    assert.equal((await c.kapi.fetch(new Request(url, { method: "POST" }), c.env)).status, 200, "boş gövde");
+    assert.equal(c.iletilen.length, once + 1);
+  });
+
+  it("boş gövdeli kayıt isteği kapi-istek alır", async () => {
+    const c = await ortam();
+    const { ofis } = await c.ofisKur();
+    const bos = await c.kapi.fetch(new Request(`https://kapi.destekofis.test/v1/ofis/${ofis.id}/kayit`, { method: "POST" }), c.env);
+    assert.deepEqual([bos.status, (await bos.json()).code], [400, "kapi-istek"]);
   });
 });
