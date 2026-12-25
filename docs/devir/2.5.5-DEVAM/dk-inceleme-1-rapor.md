@@ -8,3 +8,7 @@
   bakiye 700, kart Tahsil 0 / Kalan 800 (yayındaki 2.5.4: 100 / 700; 400441c28: 0 / 800). invoices.mjs `keepers.cheque` formda kimliğiyle duran satırı da eşliyor.
 - Ç-2 (400441c28'de de var, 2.5.4'e göre gerileme): karttan önceki çekin tutarı Düzenle ile 120 → 300: bakiye 600, kart Kalan 780 (2.5.4: Tahsil 180 / Kalan 600).
 ## L (bitti): 13 adımda liste = kart = yeniden açılan program = Açık Faturalar
+## N (ekran) — BULGU N-1 (YÜKSEK: veri; dar koşul): başkasının notu SESSİZCE siliniyor
+Ayşe Notu Kaydet'e basar ve pencere açılmadan yazmayı sürdürür (" devamı") → "Bu Kaydın Notu Değişti" → İkisini Birlikte Kaydet (kayıtlı: "Temel +Veli yazısı\nTemel +Ayşe"; kutuya
+birleşik metin KONMAZ, kutuda "Temel +Ayşe devamı" durur) → yeniden Notu Kaydet → soru YOK, kayıtlı not "Temel +Ayşe devamı": Veli'nin yazısı gitti. hof-boot.js fillNoteBox / known.
+## S (ekran): S1 tuttu; 7 gecikme × 2 yazım hızında miktar / fiyat kaybı yok; listeden başka ürün seçimi doğru
