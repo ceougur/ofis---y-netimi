@@ -19,7 +19,7 @@ DestekOfis 2.5.5 — Gider Ödemesi, Gelir Tablosu ve Bilanço
 - Aday: [commit]; yerel kapının koştuğu ağaçla birebir.
 - Yerel kapı (ana oturum koştu):
   - tam `npm test`: UTC [sayı], İstanbul saati [sayı];
-  - programı görmeden yazılmış hesap modelleri ↔ program: cari 43.055 denetim, muhasebe 334 senaryoda 19.571 satır (açıklanamayan fark 0), maliyet 41.306, tutar 3.559, defter 187, e-Belge 141, mobil yazma 56;
+  - programı görmeden yazılmış hesap modelleri ↔ program: cari 38.446 denetim ve 4.609 rastgele, muhasebe 335 senaryoda 22.300 satır aynı (program hatası 0; ölçülemeyen ve nedeni yazılı satırlar iş listesinde), maliyet 41.306, tutar 3.559, defter 187, e-Belge 141, mobil yazma 56;
   - rastgele işlem dizileri, bağımsız cari modeli hakem: 2.376 karşılaştırma (yarısına yakını devredilmiş ↔ devredilmemiş ikiz dosya), önceki koda göre bozulan 0;
   - GitHub'daki [n] ekran adımının tamamı ve GitHub dışındaki 24 senaryo: [sayı];
   - dokunmadan kaydet (fatura, para, genel): [sayı];
