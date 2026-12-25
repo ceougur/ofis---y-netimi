@@ -1865,21 +1865,38 @@
         { name: "amount", label: "Tutar (₺)", required: true, inputmode: "decimal", value: suggested, autofocus: true },
         { name: "date", label: "Tarih", type: "date", max: "today", required: true, value: today },
         { name: "vatShare", label: "KDV Payını İndirilecek KDV'ye Al (KDVK 29/4)", type: "checkbox", help: "Yalnız kazai hüküm ya da kanaat verici vesikayla değersiz hâle gelen alacakta (VUK 322)." },
-        { name: "note", label: "Açıklama", maxlength: 300, placeholder: "Ör. mahkeme kararı, aciz vesikası" },
+        { name: "note", label: "Açıklama", maxlength: 300, placeholder: "Ör. mahkeme kararı" },
       ],
       extraHtml: `<p class="hof-modal-text" data-dbt-wo-hint aria-live="polite">${esc(first ? writeOffHint(first, best) : `En çok ${minorMoney(record.remainingMinor)} (kalan şüpheli).`)}</p>`,
       onOpen: dialog => {
         const dateInput = dialog.querySelector('input[name="date"]');
         const amountInput = dialog.querySelector('input[name="amount"]');
         const hint = dialog.querySelector("[data-dbt-wo-hint]");
-        // 2.5.5 (S-MMI-5 = A): KDV payı kutusu. Payı sunucu hesaplar; pay yoksa kutu kapalıdır ve nedeni yazılıdır. İşareti yalnız kullanıcı koyar: pay 0'a düşünce kalkar, geri gelmez;
+        // 2.5.5 (S-MMI-5 = A): KDV payı kutusu. Payı sunucu hesaplar; pay yoksa kutu kapalıdır ve nedeni yazılıdır. İşareti yalnız kullanıcı koyar: pay 0'a düşünce kalkar;
         // tutar yazılırken oluşan ara değer ("5000" yazılırken "5") onu kaldırmaz, alandan çıkınca karar verilir (Enter'da payı onSubmit yeniden okur).
+        // Yanlış yazılan TARİH yüzünden kalkan işaret tarih düzelince geri gelir (S-255-40 = A); tutar yüzünden kalkan gelmez, kullanıcı yeniden koyar. Neden, işaretin son durduğu tarih ve
+        // tutarla karşılaştırılarak bulunur (tarih kutusunun haberi yazımdan 0,7 sn sonra gelir: haberin hangi kutudan geldiğine bakılmaz).
         const vatBox = dialog.querySelector('input[name="vatShare"]');
         const vatText = HOF.el("small", { "data-dbt-vat": "", "aria-live": "polite" });
         vatBox.closest(".hof-check-field").querySelector("small").before(vatText);
-        const showVat = (minor, message, typing = false) => {
+        let shown = { date: today, amount: "" };
+        let marked = null;
+        let droppedByDate = false;
+        vatBox.addEventListener("change", () => {
+          marked = vatBox.checked ? shown : null;
+          droppedByDate = false;
+        });
+        const showVat = (minor, message, at = shown, typing = false) => {
+          shown = at;
           vatBox.disabled = !(minor > 0) && !(typing && vatBox.checked);
-          if (vatBox.disabled) vatBox.checked = false;
+          if (vatBox.disabled) {
+            if (vatBox.checked) droppedByDate = Boolean(marked) && at.date !== marked.date && at.amount === marked.amount;
+            vatBox.checked = false;
+          } else if (minor > 0) {
+            if (droppedByDate) vatBox.checked = true;
+            droppedByDate = false;
+            if (vatBox.checked) marked = at;
+          }
           vatText.textContent = message;
         };
         showVat(0, "KDV payı hesaplanıyor…");
@@ -1889,19 +1906,20 @@
           const date = String(dateInput?.value || "").trim();
           if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
           const mine = ++ticket;
+          const amount = typed() === suggested.trim() ? "" : typed();
           hint?.setAttribute("aria-busy", "true");
           try {
-            const quote = await quoteOf(date, typed() === suggested.trim() ? "" : typed());
+            const quote = await quoteOf(date, amount);
             if (mine !== ticket || !hint?.isConnected) return;
             hint.textContent = writeOffHint(quote, quote.best);
             const next = quote.offerMinor > 0 ? amountText(quote.offerMinor) : "";
             if (amountInput && typed() === suggested.trim()) amountInput.value = next;
             suggested = next;
-            showVat(quote.vatShareMinor, quote.vatShareWhy || [`KDV payı: ${tlText(quote.vatShareMinor / 100)}`, quote.vatShareNote].filter(Boolean).join(" · "), typing);
+            showVat(quote.vatShareMinor, quote.vatShareWhy || [`KDV payı: ${tlText(quote.vatShareMinor / 100)}`, quote.vatShareNote].filter(Boolean).join(" · "), { date, amount }, typing);
           } catch (error) {
             if (mine !== ticket || !hint?.isConnected) return;
             hint.textContent = `Sınır okunamadı: ${error.message}`;
-            showVat(0, "KDV payı okunamadı.");
+            showVat(0, "KDV payı okunamadı.", { date, amount });
           } finally {
             if (mine === ticket) hint?.setAttribute("aria-busy", "false");
           }
