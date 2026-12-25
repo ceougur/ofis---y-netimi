@@ -426,8 +426,8 @@ export function createObligationInput({ store }) {
     return own.ledgerLinesOf(rows, entries, plans || own.ledgerPlansByAccount());
   }
   // Tek carinin kuyruk girdisi (routes/invoices.mjs obligationsFor'un girdisi); ledger verilmezse satırlar ledgerLines'tan (silinmiş / olmayan cari: satırsız).
-  function accountInput(accountId, day, ledger = null) {
-    return withExtras(accountSettleInput(accountId, ledger || ledgerLines({ ids: [accountId] }).get(accountId) || [], day), obligationExtras(accountId), accountId);
+  function accountInput(accountId, day, ledger = null, { history = "needed" } = {}) {
+    return withExtras(accountSettleInput(accountId, ledger || ledgerLines({ ids: [accountId] }).get(accountId) || [], day), obligationExtras(accountId, null, { history }), accountId);
   }
   // Bütün (ya da ids) carilerin kuyruk girdileri: Map(cari → girdi) — routes/invoices.mjs allSettled'in kurgusu (settleTables + batchSettleInput + obligationExtras()).
   function batchInputs(day, { ledgers = null, ids = null, history = "needed" } = {}) {

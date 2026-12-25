@@ -89,7 +89,7 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
    */
   function markableOf(accountId, paymentId, date, payMinor) {
     const all = linesOf(accountId);
-    const queueWith = own => buildObligations(input().accountInput(accountId, today(), all.flatMap(line => (line.id === paymentId ? own(line) : [line]))));
+    const queueWith = own => buildObligations(input().accountInput(accountId, today(), all.flatMap(line => (line.id === paymentId ? own(line) : [line])), { history: "all" }));
     const result = queueWith(line => [{ ...line, date, debit: payMinor / 100, debtFirst: true, measure: true }]);
     const stays = spent(result, paymentId, closure => isMoney(closure) && closure.born <= date);
     const expense = Math.max(0, payMinor - spent(result, paymentId, () => true)) + stays;

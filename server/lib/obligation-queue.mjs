@@ -612,16 +612,17 @@ function implicitRefunds(input) {
     if (!notes.length) continue;
     // 2.5.5: ölçüm satırı (line.measure — arrive) iadeyi yalnız karşı tarafın o güne kadar alınmış ve boşta kalmış parası kadar geri öder: iadeden SONRA alınan para o satışın değildir. Fazlası
     // iadenin kapattığı borcu yeniden açardı, o borç "açık" değildir.
-    const idle = second.items.filter(item => isMoney(item) && item.side === otherSide && item.left > 0).map(({ date, left }) => ({ date, left }));
+    const idle = second.items.filter(item => isMoney(item) && item.side === otherSide && item.left > 0).sort(eventOrder).map(({ date, left }) => ({ date, left }));
     for (const money of second.items.filter(item => isMoney(item) && item.side === sideName && item.left > 0).sort(eventOrder)) {
       let rest = money.left;
       for (const note of notes) {
         if (!(rest > 0)) break;
-        const own = money.line?.measure ? idle.filter(row => row.date <= note.item.date) : [];
-        const take = Math.min(rest, note.cap, money.line?.measure ? own.reduce((sum, row) => sum + row.left, 0) : Infinity);
+        const own = money.line?.measure ? idle.reduce((sum, row) => sum + (row.date <= note.item.date ? row.left : 0), 0) : Infinity;
+        const take = Math.min(rest, note.cap, own);
         if (!(take > 0)) continue;
         note.cap -= take;
-        own.reduce((need, row) => {
+        // Her ödemenin iadeye giden payı boştaki en eski paradan düşer: geri verilmiş para sonraki ölçüde yeniden borç sayılmaz.
+        idle.reduce((need, row) => {
           const part = Math.min(need, row.left);
           row.left -= part;
           return need - part;

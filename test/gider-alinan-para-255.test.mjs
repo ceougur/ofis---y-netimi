@@ -299,6 +299,29 @@ describe("2.5.5 Gider Ödemesi — cariden alınmış para açık borç sayılma
       }, 20000, { gider: 20000, kalan: 50000, bakiye: -50000 });
     }
   });
+  it("19 — iadenin parası kısmen geri verilmişse kalan borç o kadardır: aradaki kutusuz ya da kutulu ödeme aynı parayı ikinci kez borç saydırmaz", async () => {
+    // Satış 10.000, tahsilat 6.000, tam iade, 4.000 geri verildi → borcumuz 2.000.
+    await ikiYol("A19 geri verilmiş", async id => {
+      const f = await adetliSatis(id, 10, "2026-10-11");
+      await go.yaz(id, { kind: "in", amount: 6000, date: "2026-10-12" });
+      await iadeAl(id, f, 10, "2026-10-13");
+      await go.odeme(id, 4000, "2026-10-14");
+      esit(await must("open-payable", go.api.get(`${ACC}/${id}/open-payable?date=2026-10-16`)), { date: "2026-10-16", open: 2000, received: 0 });
+    }, 12000, { gider: 10000, bakiye: 0 });
+    // Önce para (8.000), sonra satış ve tam iade; iki kutulu ödeme: ilki 8.000 borcu kapatır, ikincisinin tamamı giderdir.
+    await ikiYol("A19 iki kutulu", async id => {
+      await go.yaz(id, { kind: "in", amount: 8000, date: "2026-10-12" });
+      const f = await adetliSatis(id, 10, "2026-10-13");
+      await iadeAl(id, f, 10, "2026-10-14");
+      return async () => esit([(await go.gider(id, 12000, "2026-10-30")).expenseWritten, await go.bakiye(id)], [{ amount: 12000, open: 0 }, 0], "ikinci ödeme");
+    }, 12000, { gider: 4000, bakiye: 0 });
+    // İadeden sonra alınan 50.000'in 5.000'i kutusuz geri verildi: kalan 45.000 yine alınan paradır.
+    await ikiYol("A19 sonradan alınan", async id => {
+      await iadeAl(id, await adetliSatis(id, 10, "2026-10-14"), 10, "2026-10-14");
+      await go.yaz(id, { kind: "in", amount: 50000, date: "2026-10-15" });
+      await go.odeme(id, 5000, "2026-10-15");
+    }, 20000, { gider: 20000, kalan: 45000, bakiye: -45000 });
+  });
 });
 
 describe("2.5.5 Gider Ödemesi — alınan para devredilmiş dosyada (S-KD3-3 = a: devirli = devirsiz)", () => {
