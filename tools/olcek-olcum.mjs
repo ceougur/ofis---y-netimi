@@ -85,8 +85,8 @@ let { server, client } = await ac(dataDir, dayStart(info.gun, info.parca), "Prog
 try {
   const api = scoped(client, files["001"].id);
   const rapor = (id, extra = "") => api.get(`/api/workspace/report-center/${id}?from=${yil}-01-01&to=${gun}${extra}`);
-  await olc("Cari Listesi (ilk sayfa)", server, () => api.get("/api/workspace/accounts?status=active&limit=100&offset=0"));
-  await olc("Cari Listesi (ikinci açılış)", server, () => api.get("/api/workspace/accounts?status=active&limit=100&offset=0"));
+  await olc("Cari Listesi (ilk sayfa)", server, () => api.get("/api/workspace/accounts?status=active&limit=300&offset=0"));
+  await olc("Cari Listesi (ikinci açılış)", server, () => api.get("/api/workspace/accounts?status=active&limit=300&offset=0"));
   await olc("Cari arama", server, () => api.get(`/api/workspace/accounts/search?q=${encodeURIComponent("Ölçek Carisi 001-00")}`), { butceMs: 1000 });
   await olc("Banka Hareketleri (ilk sayfa)", server, () => api.get("/api/workspace/bank/movements?limit=50"), { butceMs: 1000 });
   await olc("Banka Hareketleri (tek hesap)", server, () => api.get(`/api/workspace/bank/movements?limit=50&account=${info.sirketler["001"].vadesiz[0]}`), { butceMs: 1000 });

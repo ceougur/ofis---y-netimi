@@ -17,10 +17,11 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { PASS, ROOT, addDays, amountText, cents, checklist, companyFiles, countMoney, createClient, dayStart, freeGB, log, machine, options, pct, programBalances, scoped, sha256, startServer, tl, unwrap, walk } from "./olcek-ortak.mjs";
 
 const TOHUM = { "001": { seed: 2101, ops: 2000 }, "002": { seed: 2102, ops: 1000 } };
-// Kart sayıları hacimle büyür: 50 satıra bir cari (300–10.000), 500 satıra bir ürün (100–2.000). Vadesiz hesap: motorunkilere ek 40 / 10 — her banka yazımı o
-// hesabın bütün satırlarını bir kez toplar (ürünün eksi bakiye denetimi), 1.000.000 satırı iki hesaba yığmak gerçekçi değildir. Hesaplar açılış bakiyesiyle.
+// Kart sayıları hacimle büyür: 50 satıra bir cari (300–10.000), 500 satıra bir kalem (100–2.000; yarısı ürün, yarısı hizmet), 10.000 satıra bir ek vadesiz hesap
+// (10–100). Hesap sayısı bilerek büyük: her banka yazımı o hesabın bütün satırlarını toplar (ürünün eksi bakiye denetimi). İlk ek hesap ANA HESAP'tır: banka
+// yazımlarının %4'ü ona düşer (öbürlerinin ~5 katı satır) — kalabalık hesaptaki yazım süresi tools/olcek-olcum.mjs'te ayrıca ölçülür.
 const aralik = (value, lo, hi) => Math.min(hi, Math.max(lo, Math.round(value)));
-const HESAP = { "001": 40, "002": 10 };
+const ANA_HESAP_PAYI = 0.04;
 const HESAP_ACILIS = 50_000_000;
 const YAZIM_DILIMI = 5000;
 
@@ -39,34 +40,35 @@ export function yazimRasgele(code, no) {
 export const izi = (code, no) => `Doldurma ${code}-${String(no).padStart(7, "0")}`;
 
 /** Bir doldurma yazımı: uç, gövde ve beklenen para etkisi (yalnız İSTEKTEN; programın yanıtı okunmaz — tasarım §1 madde 6). */
-export function yazim(code, no, { cariler, urunler, hesaplar, bas, bugun }) {
+export function yazim(code, no, { cariler, urunler, hesaplar, anaHesap, bas, bugun }) {
   const { next, rand, pick } = yazimRasgele(code, no);
   const date = addDays(bas, rand(1, 360));
   const note = izi(code, no);
   const roll = next();
   const requestId = randomUUID();
+  const hesap = haric => (haric !== anaHesap && next() < ANA_HESAP_PAYI ? anaHesap : pick(haric ? hesaplar.filter(id => id !== haric) : hesaplar));
   const tahsilat = { kind: "in", date, note, requestId };
-  if (roll < 0.26) {
+  if (roll < 0.1) {
     const amount = rand(1000, 80000);
     return { tur: "cari tahsilat nakit", url: `/api/workspace/accounts/${pick(cariler)}/entries`, body: { ...tahsilat, amount: amountText(amount), method: "cash" }, etki: [["kasa", amount]] };
   }
-  if (roll < 0.48) {
+  if (roll < 0.18) {
     const amount = rand(5000, 300000);
-    const bank = pick(hesaplar);
+    const bank = hesap();
     return { tur: "cari tahsilat havale", url: `/api/workspace/accounts/${pick(cariler)}/entries`, body: { ...tahsilat, amount: amountText(amount), method: "bank", bankAccountId: bank, similarOk: true }, etki: [[bank, amount]] };
   }
   if (roll < 0.6) {
     const amount = rand(1000, 40000);
     return { tur: "Kasa girişi", url: "/api/workspace/cash", body: { kind: "in", amount: amountText(amount), date, method: "cash", description: note, requestId }, etki: [["kasa", amount]] };
   }
-  if (roll < 0.65) {
+  if (roll < 0.64) {
     const amount = rand(500, 4000);
-    const bank = pick(hesaplar);
+    const bank = hesap();
     return { tur: "banka masrafı", url: "/api/workspace/bank/vouchers", body: { type: "fee", accountId: bank, date, amount: amountText(amount), feeType: pick(["eft", "havale"]), tax: "bsmv_incl", description: note, similarOk: true, requestId }, etki: [[bank, -amount]] };
   }
-  const from = pick(hesaplar);
-  const to = pick(hesaplar.filter(id => id !== from));
-  if (roll < 0.75) {
+  const from = hesap();
+  const to = hesap(from);
+  if (roll < 0.69) {
     const amount = rand(1000, 50000);
     return { tur: "bankalar arası transfer", url: "/api/workspace/bank/transfers", body: { accountId: from, toAccountId: to, amount: amountText(amount), date, description: note, similarOk: true, requestId }, etki: [[from, -amount], [to, amount]] };
   }
@@ -103,25 +105,26 @@ async function hazirlik(code, api, info, bas, hedef) {
   // motorun modelindeki banka toplamını değiştirirdi (25.12.2026'da üretici denetimi tam bunu yakaladı: 23.639,79 TL).
   const acilis = need(await api.get("/api/workspace/bank/accounts?status=all"), "hesaplar").accounts.map(bank => bank.openingDate || bank.opening?.date || "").filter(Boolean).sort()[0];
   if (!acilis) throw new Error(`${code}: motorun hesap açılış günü okunamadı`);
-  for (let i = 0; i < HESAP[code]; i += 1) {
-    const bank = need(await api.post("/api/workspace/bank/accounts", { bankName: ["Ziraat Bankası", "Garanti BBVA", "İş Bankası", "Akbank", "Halkbank"][i % 5], name: `Ölçek Şube ${code}-${String(i + 1).padStart(2, "0")}`, kind: "demand", currency: "TRY", opening: { date: acilis, amount: amountText(HESAP_ACILIS), confirmed: true } }), `banka hesabı ${i}`);
+  for (let i = 0; i < aralik(hedef / 10_000, 10, 100); i += 1) {
+    const bank = need(await api.post("/api/workspace/bank/accounts", { bankName: ["Ziraat Bankası", "Garanti BBVA", "İş Bankası", "Akbank", "Halkbank"][i % 5], name: `Ölçek ${i ? "Şube" : "Ana Hesap"} ${code}-${String(i + 1).padStart(3, "0")}`, kind: "demand", currency: "TRY", opening: { date: acilis, amount: amountText(HESAP_ACILIS), confirmed: true } }), `banka hesabı ${i}`);
     const id = bank.id || bank.account?.id;
     if (!id) throw new Error(`${code} banka hesabı ${i}: yanıtta kimlik yok ${JSON.stringify(bank).slice(0, 200)}`);
     L.hesaplar[id] = HESAP_ACILIS;
+    info.anaHesap ||= id;
   }
   // Cariler açılış bakiyesiyle (önceki programdan devreden borç; Kasa / Banka'ya dokunmaz).
   for (let i = 0; i < aralik(hedef / 50, 300, 10_000); i += 1) {
     const kinds = ["Ticaret", "Ltd. Şti.", "A.Ş.", "Gıda", "İnşaat"];
     L.cariler.push(need(await api.post("/api/workspace/accounts", { name: `Ölçek Carisi ${code}-${String(i + 1).padStart(5, "0")} ${kinds[i % 5]}`, type: i % 7 === 0 ? "supplier" : "customer", registeredOn: bas, openingBalance: amountText(100_00 * (1 + (i % 200))) }), `cari ${i}`).id);
   }
-  for (let i = 0; i < aralik(hedef / 500, 100, 2_000); i += 1) L.urunler.push(need(await api.post("/api/workspace/stock", { kind: "product", name: `Ölçek Ürünü ${code}-${String(i + 1).padStart(4, "0")}`, unit: "Adet", unitPrice: 5 * (1 + (i % 40)), vatRate: 20, openingQty: 100000, openingDate: bas }), `ürün ${i}`).id);
+  for (let i = 0; i < aralik(hedef / 500, 100, 2_000); i += 1) L.urunler.push(need(await api.post("/api/workspace/stock", { kind: i % 2 ? "service" : "product", name: `Ölçek ${i % 2 ? "Hizmeti" : "Ürünü"} ${code}-${String(i + 1).padStart(4, "0")}`, unit: "Adet", unitPrice: 5 * (1 + (i % 40)), vatRate: 20, ...(i % 2 ? {} : { openingQty: 100000, openingDate: bas }) }), `ürün ${i}`).id);
 }
 
 async function doldur(code, api, file, info, { hedef, bas, bugun, esz, bitis, cpu }) {
   const L = info.defter;
   const hesaplar = info.vadesiz;
   if (hesaplar.length < 2) throw new Error(`${code}: doldurma için iki vadesiz hesap yok`);
-  const ortam = { cariler: L.cariler, urunler: L.urunler, hesaplar, bas, bugun };
+  const ortam = { cariler: L.cariler, urunler: L.urunler, hesaplar, anaHesap: info.anaHesap, bas, bugun };
   let satir = (await countMoney(file)).money;
   const basladi = performance.now();
   while (satir < hedef && Date.now() < bitis) {
