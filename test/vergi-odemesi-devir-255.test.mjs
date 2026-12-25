@@ -173,23 +173,37 @@ describe(`${ESKI}'ün gerçek koduyla devredilmiş dosya: açılış satırı t�
     assert.equal((await D.oku(VERGI)).totalMinor, 0);
   });
 
-  // dk-inceleme-1 V-1: devreden 2.860 (1.160 + 1.700) ödendikten sonra Ocak'ın 400'ü "geçen yıldan devreden, ayrılmadı" diye yazılıyor, 400'lük Muhtasar ödemesi sorulmuyordu.
-  it("7) Devri Yenile yapılmadan devreden borç ödenip biterse yeni ayın KDV'si 'ayrılmadı' sayılmaz; olmayan stopaj borcuna ödeme sorulur", async () => {
+  // dk-inceleme-2 V-1: türü bilinmeyen devreden, her ay stopajlı kira ödeyen ofiste stopaj ödemesinin önüne soru çıkarmaz. Geçen yılın vergisi bittikten sonra da "ayrılmadı" yazabilir
+  // (BİLİNEN SINIR; çıkışı Devri Yenile, hücre 6). Toplam: 2.860 + 2 × 1.000 stopaj + 2 × 400 KDV − ödenenler = 0.
+  it("7) Devri Yenile yapılmadan her ayın stopajı ve KDV'si soru çıkmadan ödenir; toplam ve Mizan 0'a iner", async () => {
     const { ortam: ikinci, D: E } = await eskiDevir();
     try {
-      E.gun("2027-01-26");
-      for (const [taxType, amount] of [["kdv", "1.160"], ["muhtasar", "1.700"]]) {
+      const musteri = await E.cari("Müşteri İki");
+      const odenir = async (gun, taxType, amount) => {
+        E.gun(gun);
         const odeme = await ode(E, { way: "cash", taxType, amount });
-        assert.deepEqual([odeme.status, odeme.code], [200, undefined], `${taxType}: ${JSON.stringify(odeme.error)}`);
-      }
-      const unsplit = async () => (await E.oku(VERGI)).unsplitMinor;
-      assert.deepEqual([await ekran(E), await unsplit()], [[0, 0, 0, 0], 0], "hepsi ödendi");
-      await E.fatura(await E.cari("Müşteri İki"), "2027-01-26", { net: 2_000, kdv: 20 });
-      E.gun("2027-02-05");
-      await E.yaz("Ocak mahsubu", `${VERGI}/vat-offset`, { month: "2027-01" });
-      assert.deepEqual([await ekran(E), await unsplit()], [[40_000, 0, 40_000, 40_000], 0], "Ocak KDV'si devreden değildir");
-      const stopaj = await ode(E, { way: "cash", taxType: "muhtasar", amount: "400" });
-      assert.deepEqual([stopaj.status, stopaj.code], [409, "tax-exceeds"]);
+        assert.deepEqual([odeme.status, odeme.code], [200, undefined], `${gun} ${taxType} ${amount}: ${JSON.stringify(odeme.error)}`);
+      };
+      const ayinBelgeleri = async gun => {
+        E.gun(gun);
+        await kira(E, gun, `KIRA-${gun}`, 5_000);
+        await E.fatura(musteri, gun, { net: 2_000, kdv: 20 });
+      };
+      const mahsup = async (gun, month) => {
+        E.gun(gun);
+        await E.yaz(`${month} mahsubu`, `${VERGI}/vat-offset`, { month });
+      };
+      await odenir("2027-01-26", "muhtasar", "1.700");
+      await odenir("2027-01-28", "kdv", "1.160");
+      await ayinBelgeleri("2027-01-30");
+      await mahsup("2027-02-05", "2027-01");
+      await odenir("2027-02-26", "muhtasar", "1.000");
+      await ayinBelgeleri("2027-02-27");
+      await odenir("2027-02-28", "kdv", "400");
+      await mahsup("2027-03-05", "2027-02");
+      await odenir("2027-03-26", "muhtasar", "1.000");
+      await odenir("2027-03-28", "kdv", "400");
+      assert.deepEqual([(await E.oku(VERGI)).totalMinor, Math.abs(await mizan360(E))], [0, 0]);
     } finally {
       await ikinci.close();
       removeTestDir(ikinci.yer.root);

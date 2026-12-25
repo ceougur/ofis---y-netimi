@@ -197,50 +197,30 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
   };
   const codeFor = row => (Number(row.expenseOpen) >= 0 ? row.glReason : row.expenseDefault) || "other";
   /**
-   * Ödeme → kalanının tedarikçiden iade alacağı olabilecek kısmı (kuruş). Alıştan iade kendi faturasını kapatınca o faturaya yapılmış ödeme açığa çıkar: o tutar gider değildir (S-PG-6 stok
-   * alış iadesini de saymaz). Yalnız uyarıdır: tutar, etiket ve yazma kuralı değişmez. Carinin geri alınmamış iadesi (iadeler − ilk iadeden sonra ondan alınan para) önce iadeli faturayı
-   * ödemiş kalemlere, artanı son iade gününe kadarki ödemelere verilir; iadeden sonra verilmiş ayrı avans uyarı almaz. queues: cari → borç sırası.
+   * Cari → alıştan iadelerin henüz geri alınmamış tutarı (kuruş). İade kendi faturasını kapatınca o faturaya yapılmış ödeme açığa çıkar: o tutar gider değil, tedarikçiden iade alacağıdır
+   * (S-PG-6 stok alış iadesini de saymaz). Yalnız uyarıdır: tutar, etiket ve yazma kuralı değişmez. Geri alınan: ilk iadenin gününden sonra cariden alınan para (belgede ya da ayrıca).
    */
-  function returnDues(rows, queues) {
+  function returnDues(accountIds) {
     const out = new Map();
-    const ids = [...new Set(rows.map(row => row.accountId))];
-    if (!ids.length) return out;
-    const returns = store.all("SELECT i.account_id AS id, i.try_payable AS total, i.issue_date AS date, (SELECT e.id FROM account_entries e WHERE e.source = 'invoice' AND e.source_id = i.original_id LIMIT 1) AS paidRow FROM json_each(?) j CROSS JOIN invoices i ON i.account_id = j.value WHERE i.kind = 'purchase_return' AND i.status = 'issued' ORDER BY i.issue_date", JSON.stringify(ids));
-    for (const id of new Set(returns.map(row => row.id))) {
-      const own = returns.filter(row => row.id === id);
-      let due = own.reduce((sum, row) => sum + cents(row.total), 0) - cents(store.get("SELECT SUM(amount) AS n FROM account_entries WHERE account_id = ? AND kind = 'in' AND date >= ?", id, own[0].date)?.n);
-      const returned = new Set(own.map(row => row.paidRow));
-      const mine = rows.filter(row => row.accountId === id).map(row => ({ ...row, paid: Boolean(queues.get(id)?.closuresOf(`line:${row.id}`).some(closure => returned.has(closure.lineId))) }));
-      for (const row of [...mine.filter(item => item.paid), ...mine.filter(item => !item.paid && item.date <= own.at(-1).date)]) {
-        const part = Math.min(row.remaining, due);
-        if (!(part > 0)) break;
-        out.set(row.id, part);
-        due -= part;
-      }
+    for (const row of accountIds.length ? store.all("SELECT i.account_id AS id, SUM(i.try_payable) AS total, MIN(i.issue_date) AS since FROM json_each(?) j CROSS JOIN invoices i ON i.account_id = j.value WHERE i.kind = 'purchase_return' AND i.status = 'issued' GROUP BY i.account_id", JSON.stringify(accountIds)) : []) {
+      const back = store.get("SELECT SUM(amount) AS n FROM account_entries WHERE account_id = ? AND kind = 'in' AND date >= ?", row.id, row.since)?.n;
+      if (cents(row.total) > cents(back)) out.set(row.id, cents(row.total) - cents(back));
     }
     return out;
   }
   /** Avansı olan ödemeler (en eski önce); entryId verilirse yalnız o hareket. returnDue: kalanın iade alacağı olabilecek kısmı (varsa). */
   function candidates({ entryId = "" } = {}) {
     let list = [];
-    let queues = new Map();
     if (entryId) {
       const rows = rowsOf([entryId]);
-      if (rows.length) {
-        const [{ accountId }] = rows;
-        queues = new Map([[accountId, queuesOf([accountId])[0]]]);
-        // Uyarı carinin bütün ödemelerine göre dağıtılır; yanıtta yalnız istenen ödeme vardır.
-        const remainings = remainingsOf(queues.values());
-        list = classify(rowsOf([...new Set([entryId, ...remainings.keys()])]), remainings);
-      }
+      if (rows.length) list = classify(rows, remainingsOf(queuesOf([rows[0].accountId])));
     } else {
-      queues = allObligations() || queues;
-      const remainings = remainingsOf(queues.values());
+      const all = allObligations();
+      const remainings = remainingsOf(all ? all.values() : []);
       if (remainings.size) list = classify(rowsOf([...remainings.keys()]), remainings);
     }
-    const dues = returnDues(list.filter(row => !row.block), queues);
-    if (entryId) list = list.filter(row => row.id === entryId);
-    const dueOf = row => dues.get(row.id) || 0;
+    const dues = returnDues([...new Set(list.filter(row => !row.block).map(row => row.accountId))]);
+    const dueOf = row => (row.block ? 0 : Math.min(row.remaining, dues.get(row.accountId) || 0));
     return {
       types: EXPENSE_CHOICES.map(({ code, label }) => ({ code, label })),
       items: list.map(row => ({ ...(dueOf(row) ? { returnDue: dueOf(row) / 100 } : {}), entryId: row.id, accountId: row.accountId, accountName: row.name, refNo: row.refNo || "", date: row.date, note: row.note || "", amount: row.remaining / 100, entryAmount: cents(row.amount) / 100, expenseCode: isExpenseCode(codeFor(row)) ? codeFor(row) : "other", code: row.block, reason: row.reason })),

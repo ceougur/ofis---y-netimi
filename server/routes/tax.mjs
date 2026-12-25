@@ -106,7 +106,7 @@ export function registerTaxRoutes(router, { store, auth, audit, events, bank, pe
     const spread = spreadUnsplit({ kdv: out.kdv + opening.kdv - out.paid.kdv, muhtasar: out.muhtasar + opening.muhtasar - out.paid.muhtasar, unsplit: opening.unsplit });
     out.kdv = spread.kdv;
     out.muhtasar = spread.muhtasar;
-    out.unsplit = Math.max(0, Math.min(spread.left - out.paid.kdv, out.total)); // türü bilinmeyen devreden önce ödenir: ödenmiş kısmı artık "ayrılmadı" değildir
+    out.unsplit = Math.max(0, Math.min(spread.left, out.total));
     out.other = out.total;
     return out;
   }
