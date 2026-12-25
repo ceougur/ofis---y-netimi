@@ -143,7 +143,7 @@ jobs:
           rm "$RUNNER_TEMP/veri/veri.tar.zst"
           du -sh "$OLCEK_KLASOR/veri"; df -h / | tail -1
       - name: Üretim (kanıt kaydıyla)
-        run: node tools/kanit.mjs kos olcek-veri-2 --sure 320 -- node --disable-warning=ExperimentalWarning tools/olcek-veri.mjs
+        run: node tools/kanit.mjs kos olcek-veri-2 --sure 320 -- node --disable-warning=ExperimentalWarning tools/olcek-veri.mjs --surdur
       - name: Sıkıştır
         id: durum
         run: |
@@ -199,7 +199,7 @@ jobs:
           rm "$RUNNER_TEMP/veri/veri.tar.zst"
           du -sh "$OLCEK_KLASOR/veri"; df -h / | tail -1
       - name: Üretim (kanıt kaydıyla)
-        run: node tools/kanit.mjs kos olcek-veri-3 --sure 320 -- node --disable-warning=ExperimentalWarning tools/olcek-veri.mjs
+        run: node tools/kanit.mjs kos olcek-veri-3 --sure 320 -- node --disable-warning=ExperimentalWarning tools/olcek-veri.mjs --surdur
       - name: Sıkıştır
         id: durum
         run: |
@@ -255,7 +255,7 @@ jobs:
           rm "$RUNNER_TEMP/veri/veri.tar.zst"
           du -sh "$OLCEK_KLASOR/veri"; df -h / | tail -1
       - name: Üretim (kanıt kaydıyla)
-        run: node tools/kanit.mjs kos olcek-veri-4 --sure 320 -- node --disable-warning=ExperimentalWarning tools/olcek-veri.mjs --son-parca
+        run: node tools/kanit.mjs kos olcek-veri-4 --sure 320 -- node --disable-warning=ExperimentalWarning tools/olcek-veri.mjs --surdur --son-parca
       - name: Sıkıştır
         id: durum
         run: |

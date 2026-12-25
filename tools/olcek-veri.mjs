@@ -2,7 +2,7 @@
 // elle satır ekleme yok. Süre bütçesi dolunca uçuştaki istekler yanıtlanır, sunucu düzgün kapanır, üreticinin kendi defteri + hazir.json yazılır; sonraki
 // çağrı (aynı ya da başka makinede) kaldığı yazım numarasından sürer.
 //
-//   node tools/olcek-veri.mjs [--klasor <dir>] [--satir 1000000] [--satir-002 <n>] [--sure-dk 300] [--esz 16] [--gun 2026-11-16] [--son-parca]
+//   node tools/olcek-veri.mjs [--klasor <dir>] [--satir 1000000] [--satir-002 <n>] [--sure-dk 300] [--esz 16] [--gun 2026-11-16] [--surdur] [--son-parca]
 //   node tools/olcek-veri.mjs --denetle [--klasor <dir>]      yalnız doğruluk denetimi (defter ↔ program ↔ veri tabanı)
 //
 // Düzen: <klasor>/veri/{data,backups}, <klasor>/veri/hazir.json (motor modeli, doldurma defteri, sayaç, dosyaların boyu ve sha256'sı). "yarim" dosyası üretim
@@ -274,8 +274,9 @@ async function main() {
     list.finish();
     return;
   }
-  writeFileSync(yarim, new Date().toISOString());
   const ilk = !info;
+  if (ilk && opt.has("surdur")) throw new Error(`sürdürülecek veri yok (${hazir}): önceki parça açılmadı; baştan üretime sessizce dönülmez`);
+  writeFileSync(yarim, new Date().toISOString());
   info ||= { gun: opt("gun", "2026-11-16"), parca: 0, tamam: false, sirketler: {}, parcalar: [] };
   const bas = addDays(info.gun, -360);
   const now = dayStart(info.gun, info.parca);
