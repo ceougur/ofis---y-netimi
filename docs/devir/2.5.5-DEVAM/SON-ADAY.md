@@ -44,7 +44,7 @@ Görev metinleri HAZIR (24.12.2026; aday etiketi `t255-aday` konunca başlar): `
     19a EKİ (kullanıcı 25.12.2026 16:46 UTC, AYNEN: "Birleştirmeyi durduracak bir şey olsa bile bana sormadan yapma"): engel çıkarsa birleştirme de, durdurma da, yeni kod gönderip testleri baştan başlatma da SORULMADAN yapılmaz; neden + öneri yazılır, yanıt BEKLENİR (5 dk yetkisi yok).
 19b. BİRLEŞTİ (18:59 UTC 25.12.2026): ana dal 829b13f76, D BM-255-BIRLESTI. SÜREN: ana dalın CI'si; yeşil olunca imzalı paket.
 19. PR → "birleştir" → CI → imzalı paket (anahtar yalnız paket anında) → Windows kurulumu → dosyalar tek tek + arşiv zip'i.
-20. Kullanıcı yayımlar → bayt bayt ve güncelleyici denetimi → site kılavuzu PR'ı.
+20. Kullanıcı yayımlar → bayt bayt ve güncelleyici denetimi → site PR'ı: kılavuz + hazır bekleyen Mali Raporlar bölümü (D BM-255-SITE-RAPOR).
 21. Yayın ve site bitince HEMEN: 2.5.6 listesinin en üstündeki "İLK İŞ — WHATSAPP YENİLEME DENEMESİ" kullanıcıya hatırlatılır (kapıcıya yükleme o gün ayrıca onayla).
 22. BÜYÜK YÜK TESTİ (30 kullanıcı, 1.000.000 satır) yayından SONRA, GitHub'da süren başka koşu kalmayınca (kullanıcı 25.12.2026, AYNEN: "github büyük test koşusunu, sürümü yayına aldıktan sonra başlatırız. github boşalınca"): önce yayının canlı denetimi yeşil →
     `gh api "repos/ceougur/ofis---y-netimi/actions/runs?status=in_progress"` ve `status=queued` boş mu → v2.5.5'in koduyla küçük prova → sayıları okunur → asıl koşu (`claude/ajan-255-olcek-kos` dalına gönderilince başlar; o dal o güne kadar AÇILMAZ).
