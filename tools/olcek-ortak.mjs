@@ -163,7 +163,7 @@ export function createClient(base, { sockets = 64 } = {}) {
 export const scoped = (client, id) => ({ ...client, get: url => client.get(at(url, id)), post: (url, body) => client.post(at(url, id), body), put: (url, body) => client.put(at(url, id), body), patch: (url, body) => client.patch(at(url, id), body), del: url => client.del(at(url, id)) });
 
 /**
- * Sunucuyu AYRI süreçte açar. Dönen nesne: base, ask(cmd), child, exited (kapat denmeden çıktıysa {code, signal}; tasarım D6), peakRssMB() (süreçte görülen
+ * Sunucuyu AYRI süreçte açar. Dönen nesne: base, ask(cmd), child, exited (kapat denmeden çıktıysa {code, signal}; tasarım D6), cpuSec() (işlemci süresi), peakRssMB() (süreçte görülen
  * en yüksek bellek, iş parçacıkları dahil; /proc yoksa null), close().
  */
 export function startServer(dataDir, now, { extra = {}, execArgv = [], env = {} } = {}) {
@@ -187,6 +187,15 @@ export function startServer(dataDir, now, { extra = {}, execArgv = [], env = {} 
   server.peakRssMB = () => {
     try {
       return Math.round(Number(/VmHWM:\s+(\d+)/.exec(readFileSync(`/proc/${child.pid}/status`, "utf8"))[1]) / 1024);
+    } catch {
+      return null;
+    }
+  };
+  /** Sunucu sürecinin harcadığı işlemci süresi (sn; /proc yoksa null). */
+  server.cpuSec = () => {
+    try {
+      const fields = readFileSync(`/proc/${child.pid}/stat`, "utf8").split(") ")[1].split(" ");
+      return (Number(fields[11]) + Number(fields[12])) / 100;
     } catch {
       return null;
     }

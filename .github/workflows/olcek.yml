@@ -1,0 +1,385 @@
+name: Büyük Yük Testi
+
+# 30 eşzamanlı kullanıcı ve 1.000.000 para satırı (kullanıcı 25.12.2026: "bunu github da koşalım"). Tasarım, kabul ölçütleri ve gerçek kurulumdan
+# farklı ayarlar: docs/devir/2.5.5-DEVAM/olcek-tasarim.md. Yalnız claude/ajan-255-olcek-kos dalına push ile (commit iletisinde boyut etiketi ŞART;
+# etiketsiz push hiçbir iş başlatmaz) ya da elle başlatmayla koşar. Etiket: [olcek satir=1000000 kullanici=30 sure=1200]
+# Veri parçalı üretilir (bir iş en çok 6 saat): her parça önceki parçanın verisini indirir, sınar, sürdürür, yükler; hedefe varılınca kalan parçalar atlanır.
+# Maliyet: depo herkese açık → standart koşucu ücretsiz; depo özel yapılırsa hiçbir iş başlamaz. Aynı anda en çok 2 iş (ölçüm + yük).
+on:
+  push:
+    branches: ["claude/ajan-255-olcek-kos"]
+  workflow_dispatch:
+    inputs:
+      satir:
+        description: "001 şirketinin para satırı (002 bunun %12'si)"
+        default: "10000"
+      kullanici:
+        description: "Eşzamanlı kullanıcı"
+        default: "30"
+      sure:
+        description: "Yük süresi (sn)"
+        default: "60"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: olcek
+  cancel-in-progress: false
+
+env:
+  KANIT_DIR: kanit-cikti
+  HUKUK_LICENSE_URL: http://127.0.0.1:9
+  OLCEK_KLASOR: ${{ github.workspace }}/../olcek
+  # Üretim bütçesi: 345 dakikalık işin kurulum, son denetim, sıkıştırma ve yükleme payı düşülmüş hâli.
+  OLCEK_URETIM_DK: "270"
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  boyut:
+    if: (!github.event.repository.private) && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[olcek '))
+    name: Boyut
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      satir: ${{ steps.oku.outputs.satir }}
+      kullanici: ${{ steps.oku.outputs.kullanici }}
+      sure: ${{ steps.oku.outputs.sure }}
+    steps:
+      - id: oku
+        env:
+          ILETI: ${{ github.event.head_commit.message }}
+          SATIR: ${{ inputs.satir }}
+          KULLANICI: ${{ inputs.kullanici }}
+          SURE: ${{ inputs.sure }}
+        run: |
+          etiket=$(grep -oE '\[olcek [^]]*\]' <<< "$ILETI" | head -1 || true)
+          al() { grep -oE "$1=[0-9]+" <<< "$etiket" | head -1 | cut -d= -f2 || true; }
+          satir=${SATIR:-$(al satir)}; kullanici=${KULLANICI:-$(al kullanici)}; sure=${SURE:-$(al sure)}
+          for deger in "$satir" "$kullanici" "$sure"; do
+            [[ "$deger" =~ ^[1-9][0-9]{0,6}$ ]] || { echo "Boyut okunamadı: [olcek satir=… kullanici=… sure=…] (üçü de gerekli)"; exit 1; }
+          done
+          echo "satir=$satir kullanici=$kullanici sure=$sure" | tee -a "$GITHUB_STEP_SUMMARY"
+          { echo "satir=$satir"; echo "kullanici=$kullanici"; echo "sure=$sure"; } >> "$GITHUB_OUTPUT"
+
+  veri_1:
+    needs: [boyut]
+    if: "!failure() && !cancelled() && needs.boyut.result == 'success'"
+    name: Veri üretimi (parça 1 / en çok 4)
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    outputs:
+      tamam: ${{ steps.durum.outputs.tamam }}
+    env:
+      OLCEK_SATIR: ${{ needs.boyut.outputs.satir }}
+    steps:
+      - name: Diskte yer aç (koşucunun kullanılmayan araçları)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache/CodeQL
+          df -h / | tail -1; nproc; free -g | sed -n 2p
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Üretim (kanıt kaydıyla)
+        run: node tools/kanit.mjs kos olcek-veri-1 --sure 320 -- node --disable-warning=ExperimentalWarning tools/olcek-veri.mjs
+      - name: Sıkıştır
+        id: durum
+        run: |
+          echo "tamam=$(node -p 'JSON.parse(require("fs").readFileSync(process.env.OLCEK_KLASOR + "/veri/hazir.json", "utf8")).tamam')" | tee -a "$GITHUB_OUTPUT"
+          mkdir -p "$RUNNER_TEMP/paket"
+          tar -c -C "$OLCEK_KLASOR" veri | zstd -T0 -6 -q -o "$RUNNER_TEMP/paket/veri.tar.zst"
+          du -sh "$OLCEK_KLASOR/veri" "$RUNNER_TEMP/paket/veri.tar.zst" | tee -a "$GITHUB_STEP_SUMMARY"; df -h / | tail -1
+      # Aynı ad, üstüne yazılır: düşen parça yeniden koşulunca bir önceki başarılı parçanın verisinden sürer.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: olcek-veri
+          path: ${{ runner.temp }}/paket/veri.tar.zst
+          compression-level: 0
+          overwrite: true
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kanit-olcek-veri-1
+          path: kanit-cikti/
+          if-no-files-found: warn
+
+  veri_2:
+    needs: [boyut, veri_1]
+    if: "!failure() && !cancelled() && needs.boyut.result == 'success' && needs.veri_1.outputs.tamam == 'false'"
+    name: Veri üretimi (parça 2 / en çok 4)
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    outputs:
+      tamam: ${{ steps.durum.outputs.tamam }}
+    env:
+      OLCEK_SATIR: ${{ needs.boyut.outputs.satir }}
+    steps:
+      - name: Diskte yer aç (koşucunun kullanılmayan araçları)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache/CodeQL
+          df -h / | tail -1; nproc; free -g | sed -n 2p
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: olcek-veri
+          path: ${{ runner.temp }}/veri
+      - name: Veriyi aç
+        run: |
+          mkdir -p "$OLCEK_KLASOR"
+          zstd -d -c "$RUNNER_TEMP/veri/veri.tar.zst" | tar -x -C "$OLCEK_KLASOR"
+          rm "$RUNNER_TEMP/veri/veri.tar.zst"
+          du -sh "$OLCEK_KLASOR/veri"; df -h / | tail -1
+      - name: Üretim (kanıt kaydıyla)
+        run: node tools/kanit.mjs kos olcek-veri-2 --sure 320 -- node --disable-warning=ExperimentalWarning tools/olcek-veri.mjs
+      - name: Sıkıştır
+        id: durum
+        run: |
+          echo "tamam=$(node -p 'JSON.parse(require("fs").readFileSync(process.env.OLCEK_KLASOR + "/veri/hazir.json", "utf8")).tamam')" | tee -a "$GITHUB_OUTPUT"
+          mkdir -p "$RUNNER_TEMP/paket"
+          tar -c -C "$OLCEK_KLASOR" veri | zstd -T0 -6 -q -o "$RUNNER_TEMP/paket/veri.tar.zst"
+          du -sh "$OLCEK_KLASOR/veri" "$RUNNER_TEMP/paket/veri.tar.zst" | tee -a "$GITHUB_STEP_SUMMARY"; df -h / | tail -1
+      # Aynı ad, üstüne yazılır: düşen parça yeniden koşulunca bir önceki başarılı parçanın verisinden sürer.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: olcek-veri
+          path: ${{ runner.temp }}/paket/veri.tar.zst
+          compression-level: 0
+          overwrite: true
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kanit-olcek-veri-2
+          path: kanit-cikti/
+          if-no-files-found: warn
+
+  veri_3:
+    needs: [boyut, veri_2]
+    if: "!failure() && !cancelled() && needs.boyut.result == 'success' && needs.veri_2.outputs.tamam == 'false'"
+    name: Veri üretimi (parça 3 / en çok 4)
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    outputs:
+      tamam: ${{ steps.durum.outputs.tamam }}
+    env:
+      OLCEK_SATIR: ${{ needs.boyut.outputs.satir }}
+    steps:
+      - name: Diskte yer aç (koşucunun kullanılmayan araçları)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache/CodeQL
+          df -h / | tail -1; nproc; free -g | sed -n 2p
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: olcek-veri
+          path: ${{ runner.temp }}/veri
+      - name: Veriyi aç
+        run: |
+          mkdir -p "$OLCEK_KLASOR"
+          zstd -d -c "$RUNNER_TEMP/veri/veri.tar.zst" | tar -x -C "$OLCEK_KLASOR"
+          rm "$RUNNER_TEMP/veri/veri.tar.zst"
+          du -sh "$OLCEK_KLASOR/veri"; df -h / | tail -1
+      - name: Üretim (kanıt kaydıyla)
+        run: node tools/kanit.mjs kos olcek-veri-3 --sure 320 -- node --disable-warning=ExperimentalWarning tools/olcek-veri.mjs
+      - name: Sıkıştır
+        id: durum
+        run: |
+          echo "tamam=$(node -p 'JSON.parse(require("fs").readFileSync(process.env.OLCEK_KLASOR + "/veri/hazir.json", "utf8")).tamam')" | tee -a "$GITHUB_OUTPUT"
+          mkdir -p "$RUNNER_TEMP/paket"
+          tar -c -C "$OLCEK_KLASOR" veri | zstd -T0 -6 -q -o "$RUNNER_TEMP/paket/veri.tar.zst"
+          du -sh "$OLCEK_KLASOR/veri" "$RUNNER_TEMP/paket/veri.tar.zst" | tee -a "$GITHUB_STEP_SUMMARY"; df -h / | tail -1
+      # Aynı ad, üstüne yazılır: düşen parça yeniden koşulunca bir önceki başarılı parçanın verisinden sürer.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: olcek-veri
+          path: ${{ runner.temp }}/paket/veri.tar.zst
+          compression-level: 0
+          overwrite: true
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kanit-olcek-veri-3
+          path: kanit-cikti/
+          if-no-files-found: warn
+
+  veri_4:
+    needs: [boyut, veri_3]
+    if: "!failure() && !cancelled() && needs.boyut.result == 'success' && needs.veri_3.outputs.tamam == 'false'"
+    name: Veri üretimi (parça 4 / en çok 4)
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    outputs:
+      tamam: ${{ steps.durum.outputs.tamam }}
+    env:
+      OLCEK_SATIR: ${{ needs.boyut.outputs.satir }}
+    steps:
+      - name: Diskte yer aç (koşucunun kullanılmayan araçları)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache/CodeQL
+          df -h / | tail -1; nproc; free -g | sed -n 2p
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: olcek-veri
+          path: ${{ runner.temp }}/veri
+      - name: Veriyi aç
+        run: |
+          mkdir -p "$OLCEK_KLASOR"
+          zstd -d -c "$RUNNER_TEMP/veri/veri.tar.zst" | tar -x -C "$OLCEK_KLASOR"
+          rm "$RUNNER_TEMP/veri/veri.tar.zst"
+          du -sh "$OLCEK_KLASOR/veri"; df -h / | tail -1
+      - name: Üretim (kanıt kaydıyla)
+        run: node tools/kanit.mjs kos olcek-veri-4 --sure 320 -- node --disable-warning=ExperimentalWarning tools/olcek-veri.mjs --son-parca
+      - name: Sıkıştır
+        id: durum
+        run: |
+          echo "tamam=$(node -p 'JSON.parse(require("fs").readFileSync(process.env.OLCEK_KLASOR + "/veri/hazir.json", "utf8")).tamam')" | tee -a "$GITHUB_OUTPUT"
+          mkdir -p "$RUNNER_TEMP/paket"
+          tar -c -C "$OLCEK_KLASOR" veri | zstd -T0 -6 -q -o "$RUNNER_TEMP/paket/veri.tar.zst"
+          du -sh "$OLCEK_KLASOR/veri" "$RUNNER_TEMP/paket/veri.tar.zst" | tee -a "$GITHUB_STEP_SUMMARY"; df -h / | tail -1
+      # Aynı ad, üstüne yazılır: düşen parça yeniden koşulunca bir önceki başarılı parçanın verisinden sürer.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: olcek-veri
+          path: ${{ runner.temp }}/paket/veri.tar.zst
+          compression-level: 0
+          overwrite: true
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kanit-olcek-veri-4
+          path: kanit-cikti/
+          if-no-files-found: warn
+
+  olcum:
+    needs: [boyut, veri_1, veri_2, veri_3, veri_4]
+    if: "!failure() && !cancelled() && needs.boyut.result == 'success'"
+    name: Tek kullanıcı ölçümleri ve yıl sonu devri
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    env:
+      OLCEK_SATIR: ${{ needs.boyut.outputs.satir }}
+    steps:
+      - name: Diskte yer aç (koşucunun kullanılmayan araçları)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache/CodeQL
+          df -h / | tail -1; nproc; free -g | sed -n 2p
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        with:
+          name: olcek-veri
+          path: ${{ runner.temp }}/veri
+      - name: Veriyi aç
+        run: |
+          mkdir -p "$OLCEK_KLASOR"
+          zstd -d -c "$RUNNER_TEMP/veri/veri.tar.zst" | tar -x -C "$OLCEK_KLASOR"
+          rm "$RUNNER_TEMP/veri/veri.tar.zst"
+          du -sh "$OLCEK_KLASOR/veri"; df -h / | tail -1
+      - name: Ölçüm (kanıt kaydıyla)
+        run: |
+          mkdir -p kanit-cikti
+          node tools/kanit.mjs kos olcek-olcum --sure 320 -- node --disable-warning=ExperimentalWarning tools/olcek-olcum.mjs --yerinde --json kanit-cikti/olcek-olcum-sonuc.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kanit-olcek-olcum
+          path: kanit-cikti/
+          if-no-files-found: warn
+
+  yuk:
+    needs: [boyut, veri_1, veri_2, veri_3, veri_4]
+    if: "!failure() && !cancelled() && needs.boyut.result == 'success'"
+    name: Yük (${{ needs.boyut.outputs.kullanici }} kullanıcı, ${{ needs.boyut.outputs.sure }} sn)
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    env:
+      OLCEK_SATIR: ${{ needs.boyut.outputs.satir }}
+      OLCEK_KULLANICI: ${{ needs.boyut.outputs.kullanici }}
+      OLCEK_SURE: ${{ needs.boyut.outputs.sure }}
+    steps:
+      - name: Diskte yer aç (koşucunun kullanılmayan araçları)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache/CodeQL
+          df -h / | tail -1; nproc; free -g | sed -n 2p
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        with:
+          name: olcek-veri
+          path: ${{ runner.temp }}/veri
+      - name: Veriyi aç
+        run: |
+          mkdir -p "$OLCEK_KLASOR"
+          zstd -d -c "$RUNNER_TEMP/veri/veri.tar.zst" | tar -x -C "$OLCEK_KLASOR"
+          rm "$RUNNER_TEMP/veri/veri.tar.zst"
+          du -sh "$OLCEK_KLASOR/veri"; df -h / | tail -1
+      - name: Yük (kanıt kaydıyla)
+        run: |
+          mkdir -p kanit-cikti
+          node tools/kanit.mjs kos olcek-yuk --sure 320 -- node --disable-warning=ExperimentalWarning tools/olcek-210.mjs --yerinde --pencere 3 --json kanit-cikti/olcek-yuk-sonuc.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kanit-olcek-yuk
+          path: kanit-cikti/
+          if-no-files-found: warn
+
+  ozet:
+    needs: [boyut, veri_1, veri_2, veri_3, veri_4, olcum, yuk]
+    if: always() && needs.boyut.result == 'success'
+    name: Büyük Yük Testi Özeti
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: kanit-olcek-*
+          path: kanit
+          merge-multiple: true
+      - name: Özet tablo
+        run: node --disable-warning=ExperimentalWarning tools/olcek-ozet.mjs kanit
+      - name: Hüküm (bütün kayıtlar bu commit'te GEÇTİ)
+        run: node tools/kanit.mjs kapi kanit --commit "$GITHUB_SHA" --beklenen olcek-veri-1,olcek-olcum,olcek-yuk

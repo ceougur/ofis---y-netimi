@@ -17,12 +17,11 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { PASS, ROOT, addDays, amountText, cents, checklist, companyFiles, countMoney, createClient, dayStart, freeGB, log, machine, options, pct, programBalances, scoped, sha256, startServer, tl, unwrap, walk } from "./olcek-ortak.mjs";
 
 const TOHUM = { "001": { seed: 2101, ops: 2000 }, "002": { seed: 2102, ops: 1000 } };
-// Cari sayısı hacimle (50 satıra bir cari, 300–10.000). Vadesiz hesap: motorun hesaplarına ek 20 / 10 (1.000.000 satırı olan firma iki hesapla çalışmaz; ayrıca her
-// banka yazımı o hesabın bütün satırlarını bir kez toplar, bakiyesi eksiye düşen yazım 409 alır → açılış bakiyesiyle açılır).
-const cariSayisi = hedef => Math.min(10_000, Math.max(300, Math.round(hedef / 50)));
-const HESAP = { "001": 20, "002": 10 };
+// Kart sayıları hacimle büyür: 50 satıra bir cari (300–10.000), 500 satıra bir ürün (100–2.000). Vadesiz hesap: motorunkilere ek 40 / 10 — her banka yazımı o
+// hesabın bütün satırlarını bir kez toplar (ürünün eksi bakiye denetimi), 1.000.000 satırı iki hesaba yığmak gerçekçi değildir. Hesaplar açılış bakiyesiyle.
+const aralik = (value, lo, hi) => Math.min(hi, Math.max(lo, Math.round(value)));
+const HESAP = { "001": 40, "002": 10 };
 const HESAP_ACILIS = 50_000_000;
-const URUN = 200;
 const YAZIM_DILIMI = 5000;
 
 /** Yazım numarasından belirli (tohumlu) sayı üreteci: aynı numara her koşuda aynı işlemi verir; parça sınırı diziyi değiştirmez. */
@@ -46,30 +45,37 @@ export function yazim(code, no, { cariler, urunler, hesaplar, bas, bugun }) {
   const note = izi(code, no);
   const roll = next();
   const requestId = randomUUID();
-  if (roll < 0.33) {
+  const tahsilat = { kind: "in", date, note, requestId };
+  if (roll < 0.26) {
     const amount = rand(1000, 80000);
-    return { tur: "cari tahsilat nakit", url: `/api/workspace/accounts/${pick(cariler)}/entries`, body: { kind: "in", amount: amountText(amount), method: "cash", date, note, requestId }, etki: [["kasa", amount]] };
+    return { tur: "cari tahsilat nakit", url: `/api/workspace/accounts/${pick(cariler)}/entries`, body: { ...tahsilat, amount: amountText(amount), method: "cash" }, etki: [["kasa", amount]] };
   }
-  if (roll < 0.64) {
+  if (roll < 0.48) {
     const amount = rand(5000, 300000);
     const bank = pick(hesaplar);
-    return { tur: "cari tahsilat havale", url: `/api/workspace/accounts/${pick(cariler)}/entries`, body: { kind: "in", amount: amountText(amount), method: "bank", bankAccountId: bank, date, note, requestId, similarOk: true }, etki: [[bank, amount]] };
+    return { tur: "cari tahsilat havale", url: `/api/workspace/accounts/${pick(cariler)}/entries`, body: { ...tahsilat, amount: amountText(amount), method: "bank", bankAccountId: bank, similarOk: true }, etki: [[bank, amount]] };
   }
-  if (roll < 0.8) {
+  if (roll < 0.6) {
+    const amount = rand(1000, 40000);
+    return { tur: "Kasa girişi", url: "/api/workspace/cash", body: { kind: "in", amount: amountText(amount), date, method: "cash", description: note, requestId }, etki: [["kasa", amount]] };
+  }
+  if (roll < 0.65) {
     const amount = rand(500, 4000);
     const bank = pick(hesaplar);
     return { tur: "banka masrafı", url: "/api/workspace/bank/vouchers", body: { type: "fee", accountId: bank, date, amount: amountText(amount), feeType: pick(["eft", "havale"]), tax: "bsmv_incl", description: note, similarOk: true, requestId }, etki: [[bank, -amount]] };
   }
-  if (roll < 0.97) {
+  const from = pick(hesaplar);
+  const to = pick(hesaplar.filter(id => id !== from));
+  if (roll < 0.75) {
     const amount = rand(1000, 50000);
-    const from = pick(hesaplar);
-    const to = pick(hesaplar.filter(id => id !== from));
     return { tur: "bankalar arası transfer", url: "/api/workspace/bank/transfers", body: { accountId: from, toAccountId: to, amount: amountText(amount), date, description: note, similarOk: true, requestId }, etki: [[from, -amount], [to, amount]] };
   }
-  // Peşin satış faturası (KDV dahil toplam = fiyat × 1,20; fiyat 5 TL'nin katı → kuruşsuz). Tarih parçanın iş günü: aynı seride eski tarihli belge
-  // numara / tarih sırası gereği reddedilir (400 chronology).
+  // Satış faturası, üç parçada peşin (yarısı nakit, kalanı iki ayrı bankaya havale). KDV dahil toplam = fiyat × 1,20; fiyat 5 TL'nin katı → parçalar tam kuruş.
+  // Tarih parçanın iş günü: aynı seride eski tarihli belge numara / tarih sırası gereği reddedilir (400 chronology).
   const price = rand(1, 40) * 5;
-  return { tur: "peşin satış faturası", url: "/api/workspace/invoices", body: { kind: "sale", accountId: pick(cariler), issueDate: bugun, note, lines: [{ itemId: pick(urunler), name: "", qty: 1, unitPrice: price, discountRate: 0, vatRate: 20 }], payment: { cash: [{ amount: (price * 120) / 100, method: "cash" }], cheques: [], endorse: [], rest: "open" }, force: true, requestId }, etki: [["kasa", price * 120]] };
+  const total = price * 120;
+  const cash = [{ amount: total / 200, method: "cash" }, { amount: total / 400, method: "bank", bankAccountId: from }, { amount: total / 400, method: "bank", bankAccountId: to }];
+  return { tur: "satış faturası (peşin)", url: "/api/workspace/invoices", body: { kind: "sale", accountId: pick(cariler), issueDate: bugun, note, lines: [{ itemId: pick(urunler), name: "", qty: 1, unitPrice: price, discountRate: 0, vatRate: 20 }], payment: { cash, cheques: [], endorse: [], rest: "open" }, force: true, similarOk: true, requestId }, etki: [["kasa", total / 2], [from, total / 4], [to, total / 4]] };
 }
 
 const yeniDefter = () => ({ sonNo: 0, kasa: 0, hesaplar: {}, tamam: {}, ret: {}, retNo: [], cariler: [], urunler: [], hiz: [] });
@@ -93,21 +99,25 @@ async function hazirlik(code, api, info, bas, hedef) {
     if (response.status !== 200) throw new Error(`${code} ${what}: ${response.status} ${JSON.stringify(response.data).slice(0, 250)}`);
     return unwrap(response);
   };
+  // Açılış günü motorun hesaplarınınkiyle AYNI: hesabı atanmamış eski havale, en geç hesap açılışından önceyse o açılışta sayılır (K-14); daha geç açılış
+  // motorun modelindeki banka toplamını değiştirirdi (25.12.2026'da üretici denetimi tam bunu yakaladı: 23.639,79 TL).
+  const acilis = need(await api.get("/api/workspace/bank/accounts?status=all"), "hesaplar").accounts.map(bank => bank.openingDate || bank.opening?.date || "").filter(Boolean).sort()[0];
+  if (!acilis) throw new Error(`${code}: motorun hesap açılış günü okunamadı`);
   for (let i = 0; i < HESAP[code]; i += 1) {
-    const bank = need(await api.post("/api/workspace/bank/accounts", { bankName: ["Ziraat Bankası", "Garanti BBVA", "İş Bankası", "Akbank", "Halkbank"][i % 5], name: `Ölçek Şube ${code}-${String(i + 1).padStart(2, "0")}`, kind: "demand", currency: "TRY", opening: { date: bas, amount: amountText(HESAP_ACILIS), confirmed: true } }), `banka hesabı ${i}`);
+    const bank = need(await api.post("/api/workspace/bank/accounts", { bankName: ["Ziraat Bankası", "Garanti BBVA", "İş Bankası", "Akbank", "Halkbank"][i % 5], name: `Ölçek Şube ${code}-${String(i + 1).padStart(2, "0")}`, kind: "demand", currency: "TRY", opening: { date: acilis, amount: amountText(HESAP_ACILIS), confirmed: true } }), `banka hesabı ${i}`);
     const id = bank.id || bank.account?.id;
     if (!id) throw new Error(`${code} banka hesabı ${i}: yanıtta kimlik yok ${JSON.stringify(bank).slice(0, 200)}`);
     L.hesaplar[id] = HESAP_ACILIS;
   }
   // Cariler açılış bakiyesiyle (önceki programdan devreden borç; Kasa / Banka'ya dokunmaz).
-  for (let i = 0; i < cariSayisi(hedef); i += 1) {
+  for (let i = 0; i < aralik(hedef / 50, 300, 10_000); i += 1) {
     const kinds = ["Ticaret", "Ltd. Şti.", "A.Ş.", "Gıda", "İnşaat"];
     L.cariler.push(need(await api.post("/api/workspace/accounts", { name: `Ölçek Carisi ${code}-${String(i + 1).padStart(5, "0")} ${kinds[i % 5]}`, type: i % 7 === 0 ? "supplier" : "customer", registeredOn: bas, openingBalance: amountText(100_00 * (1 + (i % 200))) }), `cari ${i}`).id);
   }
-  for (let i = 0; i < URUN; i += 1) L.urunler.push(need(await api.post("/api/workspace/stock", { kind: "product", name: `Ölçek Ürünü ${code}-${String(i + 1).padStart(3, "0")}`, unit: "Adet", unitPrice: 5 * (1 + (i % 40)), vatRate: 20, openingQty: 1000, openingDate: bas }), `ürün ${i}`).id);
+  for (let i = 0; i < aralik(hedef / 500, 100, 2_000); i += 1) L.urunler.push(need(await api.post("/api/workspace/stock", { kind: "product", name: `Ölçek Ürünü ${code}-${String(i + 1).padStart(4, "0")}`, unit: "Adet", unitPrice: 5 * (1 + (i % 40)), vatRate: 20, openingQty: 100000, openingDate: bas }), `ürün ${i}`).id);
 }
 
-async function doldur(code, api, file, info, { hedef, bas, bugun, esz, bitis }) {
+async function doldur(code, api, file, info, { hedef, bas, bugun, esz, bitis, cpu }) {
   const L = info.defter;
   const hesaplar = info.vadesiz;
   if (hesaplar.length < 2) throw new Error(`${code}: doldurma için iki vadesiz hesap yok`);
@@ -119,6 +129,7 @@ async function doldur(code, api, file, info, { hedef, bas, bugun, esz, bitis }) 
     const dilim = Math.min(YAZIM_DILIMI, Math.max(200, Math.ceil((hedef - satir) / 1.1)));
     const son = L.sonNo + dilim;
     const t0 = performance.now();
+    const cpu0 = cpu();
     let hata = null;
     const isci = async () => {
       while (!hata && L.sonNo < son && Date.now() < bitis) {
@@ -149,8 +160,11 @@ async function doldur(code, api, file, info, { hedef, bas, bugun, esz, bitis }) 
     satir = (await countMoney(file)).money;
     const saniye = (performance.now() - t0) / 1000;
     const ortanca = Object.fromEntries(Object.entries(lat).map(([tur, list]) => [tur, Math.round(pct(list, 50))]));
-    L.hiz.push({ satir, yazimSn: +((L.sonNo - oncekiNo) / saniye).toFixed(1), ortanca });
-    log(`  [${code}] para satırı ${satir.toLocaleString("tr-TR")} / ${hedef.toLocaleString("tr-TR")} · ${((L.sonNo - oncekiNo) / saniye).toFixed(0)} yazım/sn · ${Math.round((performance.now() - basladi) / 1000)} sn · ortanca ms ${JSON.stringify(ortanca)}`);
+    const yazildi = L.sonNo - oncekiNo;
+    // Yazım başına sunucu işlemcisi: makine başka işle doluyken de okunur (süre hesabı bununla).
+    const cpuMs = cpu0 === null ? null : +(((cpu() - cpu0) * 1000) / yazildi).toFixed(1);
+    L.hiz.push({ satir, yazimSn: +(yazildi / saniye).toFixed(1), cpuMs, ortanca });
+    log(`  [${code}] para satırı ${satir.toLocaleString("tr-TR")} / ${hedef.toLocaleString("tr-TR")} · ${yazildi} yazım, ${(yazildi / saniye).toFixed(0)} / sn, yazım başına ${cpuMs} ms işlemci · ${Math.round((performance.now() - basladi) / 1000)} sn · ortanca ms ${JSON.stringify(ortanca)}`);
   }
   return satir;
 }
@@ -163,7 +177,7 @@ export function izDenetimi(file, code, defter) {
     let yabanci = 0;
     const on = `Doldurma ${code}-`;
     const live = table => (db.prepare(`PRAGMA table_info(${table})`).all().some(row => row.name === "deleted_at") ? " AND deleted_at IS NULL" : "");
-    for (const sql of [`SELECT note AS iz FROM account_entries WHERE note LIKE '${on}%'${live("account_entries")}`, `SELECT note AS iz FROM invoices WHERE note LIKE '${on}%' AND status = 'issued'${live("invoices")}`, `SELECT description AS iz FROM fin_events WHERE description LIKE '${on}%' AND status = 'active' AND type IN ('fee', 'transfer')`]) {
+    for (const sql of [`SELECT note AS iz FROM account_entries WHERE note LIKE '${on}%'${live("account_entries")}`, `SELECT note AS iz FROM invoices WHERE note LIKE '${on}%' AND status = 'issued'${live("invoices")}`, `SELECT description AS iz FROM cash_entries WHERE description LIKE '${on}%'${live("cash_entries")}`, `SELECT description AS iz FROM fin_events WHERE description LIKE '${on}%' AND status = 'active' AND type IN ('fee', 'transfer')`]) {
       for (const row of db.prepare(sql).iterate()) {
         const no = Number(row.iz.slice(on.length));
         if (Number.isInteger(no) && no > 0 && no <= defter.sonNo) sayim[no] += 1;
@@ -294,7 +308,7 @@ async function main() {
   const files = Object.fromEntries(companyFiles(dataDir).map(company => [company.code, company]));
   const once = Object.fromEntries(Object.entries(info.sirketler).map(([code, s]) => [code, s.defter.sonNo]));
   const uretimBasladi = performance.now();
-  for (const code of ["002", "001"]) info.sirketler[code].satir = await doldur(code, scoped(client, files[code].id), files[code].file, info.sirketler[code], { hedef: hedef[code], bas, bugun: addDays(info.gun, info.parca), esz, bitis });
+  for (const code of ["002", "001"]) info.sirketler[code].satir = await doldur(code, scoped(client, files[code].id), files[code].file, info.sirketler[code], { hedef: hedef[code], bas, bugun: addDays(info.gun, info.parca), esz, bitis, cpu: server.cpuSec });
   const uretimSn = Math.round((performance.now() - uretimBasladi) / 1000);
   info.tamam = ["001", "002"].every(code => info.sirketler[code].satir >= hedef[code]);
   info.hedef = hedef;

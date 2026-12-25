@@ -26,8 +26,10 @@ Yalnız test aracı ve iş akışı; ürün kodu değişmez. Bu not koşudan ÖN
 
 ## 2. Boyut ve düzen
 
-- Para satırı: 001'de 1.000.000; 002'de bunun %12'si (120.000; eski koşularla aynı oran). 3.000 + 600 cari, 12 ay.
-- Her satır programın HTTP API'sinden: önce mutabakat motorunun çeşitli işlemleri (2.000 + 1.000 işlem, bağımsız modelle uyuşmazlıksız), sonra doldurma (cari tahsilat nakit / havale, banka masrafı, bankalar arası transfer, az sayıda peşin satış faturası). Kopyalama ve elle satır ekleme yok.
+- Para satırı: 001'de 1.000.000; 002'de bunun %12'si (120.000; eski koşularla aynı oran). 12 ay.
+- Kart sayısı hacimle: 1.000.000 satırda 10.000 cari (açılış bakiyeli), 2.000 ürün, 40 ek vadesiz hesap (002'de 2.400 / 240 / 10).
+- Her satır programın HTTP API'sinden: önce mutabakat motorunun çeşitli işlemleri (2.000 + 1.000 işlem, bağımsız modelle uyuşmazlıksız), sonra doldurma: cari tahsilat nakit %26, havale %22, Kasa girişi %12, banka masrafı %5, bankalar arası transfer %10, üç parçada peşin satış faturası %25 (nakit + iki bankaya havale). Kopyalama ve elle satır ekleme yok. Her yazımın içeriği yazım numarasından tohumlu üretilir.
+- Karışımın 25.12.2026 değişikliği (koşudan önce, ilk deneme üretimlerinde): (a) iki vadesiz hesap yerine 40 + 2: ürün her banka yazımında o hesabın bütün satırlarını toplar; bütün hacim iki hesaba yığılınca üretim karesel yavaşlıyordu ve 1.000.000 satırlık firma için gerçekçi değildi; (b) faturalar üç parçada peşin: istek başına üç para satırı, stok ve KDV kaydı gerçekçi hacimde; (c) yeni hesapların açılış günü motorun hesaplarınınkiyle aynı (K-14: hesabı atanmamış eski havale en geç açılıştan önceyse açılışta sayılır). (c)'yi üreticinin kendi denetimi yakaladı (102'de 23.639,79 TL fark; tek eski havale satırı).
 - Yük: 30 personel (rol Muhasebe, iki şirket, %80 / %20), işlem arası 0,5–1,5 sn, 3 gerçek Chromium penceresi, otomatik ve elle yedek yük altında.
 - Saat: sabit iş günü (varsayılan 16.11.2026), her parça +1 gün; ölçüm ve yük son parçanın ertesi günü; devir ölçümü 05.01.2027'de, kesim günü 31.12.2026 (bir yılın bütün hareketi devredilir).
 
