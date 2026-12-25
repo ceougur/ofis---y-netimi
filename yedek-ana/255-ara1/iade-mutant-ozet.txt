@@ -1,0 +1,15 @@
+== yamali çıkış 0 · # pass 21 # fail 0 
+== m1-gecmis-okunmaz çıkış 1 · # pass 20 # fail 1 
+    not ok 3 - 18 — geçen yıldan kalan iade borcu Ocak'ta da açık borçtur: baştan ve sonradan işaretl
+not ok 2 - 2.5.5 Gider Ödemesi — alınan para devredilmiş dosyada (S-KD3-3 = a: devirli = devirsiz)
+== m2-tarih-yok çıkış 1 · # pass 19 # fail 2 
+    not ok 18 - 17 — tahsil edilmeden iade alınmış satıştan SONRA alınan para o satışın değildir: 
+not ok 1 - 2.5.5 Gider Ödemesi — cariden alınmış para açık borç sayılmaz (S-255-37 = A)
+    not ok 3 - 18 — geçen yıldan kalan iade borcu Ocak'ta da açık borçtur: baştan ve sonradan işaretl
+not ok 2 - 2.5.5 Gider Ödemesi — alınan para devredilmiş dosyada (S-KD3-3 = a: devirli = devirsiz)
+== m3-dusmez çıkış 1 · # pass 20 # fail 1 
+    not ok 16 - 15 — kısmen tahsil edilmiş satışın tamamı iade alındı (satış 10.000, tahsilat 6.00
+not ok 1 - 2.5.5 Gider Ödemesi — cariden alınmış para açık borç sayılmaz (S-255-37 = A)
+== m4-ayni-gun çıkış 1 · # pass 20 # fail 1 
+    not ok 16 - 15 — kısmen tahsil edilmiş satışın tamamı iade alındı (satış 10.000, tahsilat 6.00
+not ok 1 - 2.5.5 Gider Ödemesi — cariden alınmış para açık borç sayılmaz (S-255-37 = A)

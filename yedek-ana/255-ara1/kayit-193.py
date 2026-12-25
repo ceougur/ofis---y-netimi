@@ -1,0 +1,9 @@
+import os
+K='/home/user/ofis---y-netimi/docs/devir/'; T=os.environ['T']
+p='2.5.5-IS-LISTESI.md'; t=open(K+p,encoding='utf-8').read().rstrip('\n')
+t+=f"""
+- BM-255-KS53 ({T} UTC 24.12.2026; UÇ DURUM SÜZGECİ, BAŞ MİMAR KARARI): cari modelinin KS53-1 sorusu (10.000 alındı, 12.000 işaretsiz ödendi, sonra 3.000 alış geldi, ödeme sonradan gidere çevrildi: borca giden 2.000 alınan parayı mı, faturayı mı kapatmış görünsün) dört şartlı, bakiye (−11.000) ve gider (10.000) iki okumada da aynı → kural değişmez, kâhin o dört denetimde susar, kullanıcıya sorulmaz. Programda bugün: alış 3.000 açık, alınan 8.000 (ölçüldü). Şüpheliye alınmış borcu olan caride açık Alacak Yaz varken ölçü: girdideki "borçluysa 0" sözü şüpheli alacağı saymıyordu; davalık müşterinin uç durumu olarak BİLİNEN SINIR (kullanıcı 24.12.2026), senaryosu yok.
+- BM-255-INCELEME-METNI ({T} UTC): son adayın inceleme metinleri (mali müşavir, ekran, günlük iş) bu geceki kurallarla yenilendi: size borç para vermiş cari, aynı kişiye satış + alış, aynı ödeme iki ay üst üste (biri baştan, biri sonradan işaretli), ikinci yıl devrinde geçmiş yıl kârı fişi, taksit makbuzu.
+- GÖZ BULGUSU, HÜKMÜ BEKLİYOR ({T} UTC; dk-olcu-1 B-1; iki göz de bitince toplu): satışı tahsil edilmeden iade edilmiş kişiden SONRA bağsız para alınmışsa Gider Ödemesi iade tutarını bir kez açık borç sayar (10.000 satış ve tam iade, sonra 50.000 alındı, 20.000 işaretli ödeme: gider 10.000, olması gereken 20.000; ikinci ay doğru). Ana oturum yeniden üretti. 2.5.4'te bu örnekte hiç gider yazılmıyordu. Ailenin düzeltme hakkı bitti; tek satırlık aday yama ana yedekte hazır (`255-ara1/aday-yama-iade-tarihi.diff`: yalnız iadeden önce alınmış para sayılır; hücre ve 19 / 19 test yeşil), programa GİRMEDİ.
+"""
+open(K+p,'w',encoding='utf-8').write(t+'\n'); print('yazıldı',T)
