@@ -498,7 +498,7 @@
       return karar;
     });
   }
-  HOF.devirArsiv = { not, ac: arsiviAc };
+  HOF.devirArsiv = { not, ac: arsiviAc, taban: devirBase };
 
   // Arşiv kipi: şerit + yazma reddi.
   let refusalOpen = false;

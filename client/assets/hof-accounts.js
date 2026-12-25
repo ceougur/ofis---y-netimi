@@ -645,11 +645,14 @@
       if (count) count.textContent = String(data.total);
       // 2.5.5: devredilmiş dosyada geçen yılın açık faturası bu listede değil, Hareketler'deki devir satırındadır.
       const carried = account.ledger.some(line => /^devir-\d{4}-kalem-inv:/.test(line.id));
+      // Ödenmiş, taksitlendirilmiş ya da tamamı şüpheliye alınmış faturanın devir satırı yoktur: "faturası yok" denmez, yeri söylenir.
+      const closedYear = !data.invoices.length && !carried && Boolean(await HOF.devirArsiv?.taban?.());
+      if (ticket !== invoiceTicket || !slot.isConnected) return;
       slot.innerHTML = data.invoices.length
         ? `<table class="hof-table hof-cash-table"><thead><tr><th>Tarih</th><th>No</th><th>Tür</th><th>Durum</th><th class="num">Tutar</th><th class="num">Açık</th></tr></thead><tbody>${data.invoices
             .map(doc => `<tr data-open-invoice="${esc(doc.id)}" tabindex="0" class="${doc.status === "cancelled" ? "is-muted" : ""}"><td>${esc(HOF.formatDate(doc.issueDate))}</td><td><b>${esc(doc.displayNo || "Taslak")}</b></td><td>${esc(doc.kindLabel)}</td><td>${esc(doc.status === "issued" ? doc.payStateLabel : doc.statusLabel)}</td><td class="num">${esc(money(doc.tryPayable))}</td><td class="num">${doc.status === "issued" && doc.open > 0.004 ? esc(money(doc.open)) : "—"}</td></tr>`)
             .join("")}</tbody></table>`
-        : `<p class="hof-empty">${carried ? "Bu yıl faturası yok. Geçen yıldan devreden faturası Hareketler'deki devir satırında." : "Bu carinin faturası yok."}${HOF.can("invoices.manage") ? " Üstteki <b>Satış Faturası</b> ya da <b>Alış Faturası</b> ile kesin." : ""}</p>`;
+        : `<p class="hof-empty">${carried ? "Bu yıl faturası yok. Geçen yıldan devreden faturası Hareketler'deki devir satırında." : closedYear ? "Bu yıl faturası yok. Geçen yıldan faturası varsa arşivdedir." : "Bu carinin faturası yok."}${HOF.can("invoices.manage") ? " Üstteki <b>Satış Faturası</b> ya da <b>Alış Faturası</b> ile kesin." : ""}</p>`;
     } catch (error) {
       if (slot.isConnected) slot.innerHTML = `<p class="hof-empty">${esc(error.message)}</p>`;
     }

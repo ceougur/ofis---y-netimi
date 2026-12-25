@@ -4038,11 +4038,15 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   }
   const vatOffsetActive = month => Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'vat_offsets'") && store.get("SELECT 1 AS found FROM vat_offsets WHERE month = ? AND status = 'active'", month));
   // Ters kayıt 31 Aralık'a düşüyorsa Aralık'ın KDV mahsubu yapılmamış olmalı: fiş ayın son gününde, sonradan değişen 391 / 191'i kapatmaz.
-  function assertCancelYear(invoice, day) {
-    const month = day.slice(0, 7);
-    if (!day.endsWith("-12-31") || !vatOffsetActive(month)) return;
+  const cancelYearClosed = day => day.endsWith("-12-31") && vatOffsetActive(day.slice(0, 7));
+  function cancelYearWay(invoice, day) {
     const back = ["sale", "purchase"].includes(invoice.kind) && invoice.eStatus !== "cancelled" ? "; ya da bu yıl iade faturası kesin" : "";
-    throw new HttpError(409, `Bu fatura ${dayText(invoice.issueDate)} tarihli; geçen yılın faturası olduğu için iptali ${dayText(day)} tarihiyle yazılır, ama ${periodLabel(month)} KDV mahsubu yapılmış. İptal yapılmadı, hiçbir kayıt değişmedi. Ne yapmalı: Raporlar › KDV Özeti'nde “KDV Mahsup Fişi Oluştur” penceresinden ${periodLabel(month)} mahsubunu geri alın, faturayı iptal edin, mahsubu yeniden yapın${back}.`, { code: "invoice-cancel-year-closed", month, issueDate: invoice.issueDate });
+    return `Ne yapmalı: Raporlar › KDV Özeti'nde “KDV Mahsup Fişi Oluştur” penceresinden ${periodLabel(day.slice(0, 7))} mahsubunu geri alın, faturayı iptal edin, mahsubu yeniden yapın${back}.`;
+  }
+  function assertCancelYear(invoice, day) {
+    if (!cancelYearClosed(day)) return;
+    const month = day.slice(0, 7);
+    throw new HttpError(409, `Bu fatura ${dayText(invoice.issueDate)} tarihli; geçen yılın faturası olduğu için iptali ${dayText(day)} tarihiyle yazılır, ama ${periodLabel(month)} KDV mahsubu yapılmış. İptal yapılmadı, hiçbir kayıt değişmedi. ${cancelYearWay(invoice, day)}`, { code: "invoice-cancel-year-closed", month, issueDate: invoice.issueDate });
   }
   // dryRun: bütün engeller ve yazımlar denenir, sonra geri alınır (e-Arşiv iptali entegratöre gitmeden önce programda
   // iptalin yapılabildiği kesinleşsin diye).
@@ -4465,9 +4469,11 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const needle = String(url.searchParams.get("q") || "").toLocaleLowerCase("tr-TR").trim().slice(0, 120);
     const rows = store.all("SELECT id, kind, code, name, unit, unit_price AS unitPrice, sale_price AS salePrice, vat_rate AS vatRate FROM stock_items WHERE deleted_at IS NULL ORDER BY name COLLATE NOCASE");
     const hits = [];
-    // v2.0.16: Stok Kodu (barkod) tam eşleşmesi en üstte ve "exact" işaretli; faturada Enter ya da barkod okuyucu onu seçer.
+    // v2.0.16: Stok Kodu (barkod) tam eşleşmesi en üstte ve "exact" işaretli; faturada Enter ya da barkod okuyucu onu seçer. Ardından tam adı yazılan ürünler: adında "vida" geçen 25 ürün
+    // "Vida"yı listenin dışında bırakmasın (Stoktan Satış'ta ad yazılıp çıkılınca da bu yanıttan bağlanır).
     const exact = needle ? rows.find(row => row.code && row.code.toLocaleLowerCase("tr-TR") === needle) : null;
-    for (const row of exact ? [exact, ...rows.filter(item => item !== exact)] : rows) {
+    const first = new Set([...(exact ? [exact] : []), ...(needle ? rows.filter(row => row.name.trim().toLocaleLowerCase("tr-TR") === needle) : [])]);
+    for (const row of first.size ? [...first, ...rows.filter(item => !first.has(item))] : rows) {
       if (needle && !`${row.name} ${row.code}`.toLocaleLowerCase("tr-TR").includes(needle)) continue;
       const service = row.kind === "service";
       hits.push({ ...row, kind: row.kind || "product", unit: unitLabel(row.unit), exact: row === exact, available: service || !stock()?.invoiceStock ? null : stock().invoiceStock.available(row.id) });
@@ -4793,7 +4799,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const vatMonth = (row.kind === "purchase" && row.vatPeriod) || row.issueDate.slice(0, 7);
     if (vatOffsetActive(vatMonth)) {
       const why = Number(row.tryVat) ? `Bu belge ${periodLabel(vatMonth)} KDV'sine girdi ve o ayın KDV mahsubu yapıldı` : `Bu belgenin ayı olan ${periodLabel(vatMonth).slice(0, -4)}${yearOf(vatMonth.slice(0, 4))} KDV mahsubu yapıldı`;
-      return `${why}; silinmez. İptal Et'i kullanın: belge “İptal Edildi” olarak kalır, ters kayıt iptal gününe yazılır.`;
+      // Geçen yılın belgesinde İptal Et 31 Aralık'a yazar, Aralık mahsup edildiyse kendisi de durur: yol burada da aynı yazılır.
+      const day = cancelDayOf(row);
+      if (cancelYearClosed(day)) return `${why}; silinmez. ${cancelYearWay(row, day)}`;
+      return `${why}; silinmez. İptal Et'i kullanın: belge “İptal Edildi” olarak kalır, ters kayıt ${day < today() ? `${dayText(day)} tarihiyle` : "iptal gününe"} yazılır.`;
     }
     const planId = plan?.id || row.planId;
     if (planId && store.get("SELECT COUNT(*) AS n FROM plan_entries WHERE plan_id = ?", planId).n) return row.kind === "smm" ? "Makbuzun taksit kartında tahsilat var; silinmez. Önce tahsilatları silin." : "Faturanın taksit kartında tahsilat var; silinmez. İptal Et ile iptal edin (tahsilat carinin avansı olur), tahsilatları silin ya da iade faturası kaydedin.";

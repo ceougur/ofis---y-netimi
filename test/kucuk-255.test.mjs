@@ -213,6 +213,31 @@ describe("E5: ülke kodundan sonraki '(0)' numaraya girmez", () => {
   });
 });
 
+// İddia sınaması (oteki B-1): yanıt ilk 25 üründü ve ada göre sıralıydı; adında "conta" geçen 26 ürün varken "Conta" hiç gelmiyor, Stoktan Satış'ta satır stoksuz kaydediliyordu.
+describe("Faturanın ürün araması: tam adı yazılan ürün kalabalıkta kaybolmaz", () => {
+  test("sıra: Stok Kodu tutan, sonra tam adı tutanlar (Türkçe büyük / küçük harf), sonra adında geçenler; en çok 25", async () => {
+    const server = await startTestServer({ now: NOW });
+    try {
+      const admin = await loginAdmin(server);
+      const urun = (name, ek = {}) => must(name, admin.post("/api/workspace/stock", { name, unit: "Adet", unitPrice: "10", ...ek }));
+      for (let i = 1; i <= 26; i += 1) await urun(`Alçı Conta ${String(i).padStart(2, "0")}`);
+      await urun("Conta");
+      await urun("CONTA", { unit: "Kg" });
+      await urun("Zımba", { code: "conta" });
+      await urun("Isı Yalıtım Işığı");
+      await urun("IŞIK");
+      const ara = async q => (await must(q, admin.get(`/api/workspace/invoices/items?q=${encodeURIComponent(q)}`))).items.map(item => `${item.name}${item.unit === "Kg" ? " (Kg)" : ""}${item.exact ? " *" : ""}`);
+      const conta = await ara("conta");
+      assert.deepEqual([conta.length, conta[0], conta.slice(1, 3).sort(), conta[3], conta.at(-1)], [25, "Zımba *", ["CONTA (Kg)", "Conta"], "Alçı Conta 01", "Alçı Conta 22"]);
+      assert.deepEqual(await ara("ışık"), ["IŞIK"]);
+      assert.deepEqual((await ara("alçı conta 26")), ["Alçı Conta 26"]);
+      assert.deepEqual((await ara("")).slice(0, 2), ["Alçı Conta 01", "Alçı Conta 02"], "boş aramada ad sırası aynen");
+    } finally {
+      await server.close();
+    }
+  });
+});
+
 describe("E4, E16, E17: devir düzeltme oturumunun cümleleri", () => {
   const BITIR = "Düzeltmeyi yapın ve Bitir'e basın; Bitir, kilidi oturumdan önceki gününe kendisi geri alır.";
   test("E4-1, 2 kilit 31.12'deyken de oturumda 25.12'ye çekilmişken de aynı son adım; o anki kilit günü adımlarda geçmez", () => {

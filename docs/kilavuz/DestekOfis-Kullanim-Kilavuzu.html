@@ -105,7 +105,7 @@
   <li>Bir bilgiyi değiştirmek için üzerine gelip <b>✎</b>'ye basın ya da <b>Düzenle</b> ile hepsini birden değiştirin. <b>▾</b> işaretli alanlarda listeden seçin.</li>
   <li>Kartın düğmeleriyle <b>Not</b>, <b>Telefon</b>, <b>Görev</b> ve <b>Belge</b> ekleyin; <b>WhatsApp</b> kayıttaki numaraya yazar. Kartın adını başlığın yanındaki <b>✎</b> ile değiştirin.</li>
   <li><b>İşlem Geçmişi</b> kartın altındadır. Not, telefon ve tahsilat satırlarını <b>✎</b> ile düzeltin, <b>×</b> ile silin (silinen <b>Yönetim → Silinenler</b>'den geri gelir).</li>
-  <li><b>Görüşme notu:</b> karttaki kutuya yazıp <b>Notu Kaydet</b>'e basın; “kaydedildi” bildirimi çıkınca not bütün bilgisayarlarda görünür. Not siz açtıktan sonra başka bir bilgisayarda değişmişse program sorar: <b>İkisini Birlikte Kaydet</b> derseniz iki yazı da kalır.</li>
+  <li><b>Görüşme notu</b> (icra takibi yapan ofislerde): karttaki kutuya yazıp <b>Notu Kaydet</b>'e basın; “kaydedildi” bildirimi çıkınca not bütün bilgisayarlarda görünür. Not siz açtıktan sonra başka bir bilgisayarda değişmişse program sorar: <b>İkisini Birlikte Kaydet</b> derseniz iki yazı da kalır.</li>
   <li><b>Resimleri WhatsApp ile gönderme:</b> kartın <b>Belgeler</b> listesinde resimleri işaretleyin → <b>WhatsApp (3 Resim)</b> → <b>WhatsApp İçin Kopyala</b> → <b>WhatsApp'ta Aç</b> → sohbette <b>Ctrl+V</b>.</li>
 </ol>
 <figure class="narrow"><img src="ekran/k05-detay-acilir-liste.jpg" alt="Detay kartında açılır liste"><figcaption>Excel'deki açılır liste kartta da açılır liste olarak çalışır.</figcaption></figure>
@@ -269,7 +269,7 @@
   <li><b>Karşılık Ayır:</b> kayıt satırında, en çok kalan şüpheli tutar kadar.</li>
   <li><b>Tahsilatta seçim:</b> sonradan gelen tahsilat önce şüpheli tutardan düşer. Düşmesini istemiyorsanız formda <b>Normal Cari Hesaba İşle</b>'yi işaretleyin.</li>
   <li><b>Değersiz Alacak Yaz:</b> kesinleşmiş kayıpta; cari bakiyesi o tutar kadar kapanır. Alacak KDV'li faturadan doğduysa ve elinizde kesin mahkeme kararı ya da kanaat verici vesika varsa <b>KDV Payını İndirilecek KDV'ye Al</b>'ı işaretleyebilirsiniz; önce mali müşavirinize danışın. <b>Şüpheliden Çıkar</b> kalan tutarı normal alacağa geri alır.</li>
-  <li><b>“Değersiz Alacak Var” sorusu:</b> değersiz yazılmış müşteriye <b>Alacak Yaz</b> girerken çıkar. Alacak gerçekten doğduysa <b>Yine de Kaydet</b>; değersiz yazdığınız tutarın indirimiyse <b>Vazgeç</b>.</li>
+  <li><b>“Değersiz Alacak Var” sorusu:</b> değersiz yazılmış müşteriyi alacaklı duruma getirecek bir <b>Alacak Yaz</b> girerken çıkar. Alacak gerçekten doğduysa <b>Yine de Kaydet</b>; değersiz yazdığınız tutarın indirimiyse <b>Vazgeç</b>.</li>
   <li><b>Nerede görünür:</b> kartta ve <b>Raporlar → Tüm Raporlar → Şüpheli Alacaklar</b>'da. Yetki: <b>Şüpheli Alacak İşlemleri</b> (yönetici ve muhasebe).</li>
 </ol>
 <h3>WhatsApp ile Ekstre ve Mesaj</h3>
@@ -348,8 +348,8 @@
 <ul>
   <li><b>Sonradan tahsilat / ödeme:</b> fatura kartında <b>+ Tahsilat Ekle</b> (alışta <b>+ Ödeme Yap</b>) → yolu seçin; <b>POS</b>'ta taksit sayısını da seçersiniz. Kayıt bu faturayı kapatır. Form müşterinin borcunun faturadan az olduğunu yazarsa farkı fatura kartındaki <b>Mahsup Et</b> ile düşebilirsiniz. Taksitli faturanın tahsilatı taksit kartına girilir.</li>
   <li><b>İade:</b> kartta <b>İade</b> → kalem ve miktarı seçin. Para geri verilir ya da cari borcundan düşer; taksitli faturada taksit kartı vadesi en yakın açık taksitten başlayarak küçülür.</li>
-  <li><b>Sil mi, İptal Et mi?</b> Yanlışlıkla girdiğiniz faturayı <b>Sil</b> ile kaldırın. Vazgeçilen satışta <b>İptal Et</b>'i kullanın: fatura <b>İptal Edilenler</b>'de kalır, iptal gününe ters kayıt yazılır, önceki ayların sayıları değişmez. Silinemeyen faturanın nedeni kartta yazar.</li>
-  <li><b>Geçen yılın faturasını iptal etmek:</b> ters kayıt 31 Aralık'a yazılır. Aralık'ın KDV mahsubunu yaptıysanız önce onu geri alın, faturayı iptal edin, mahsubu yeniden yapın; ya da bu yılın tarihiyle iade faturası kesin.</li>
+  <li><b>Sil mi, İptal Et mi?</b> Yanlışlıkla girdiğiniz faturayı <b>Sil</b> ile kaldırın. Vazgeçilen satışta <b>İptal Et</b>'i kullanın: fatura <b>İptal Edilenler</b>'de kalır, iptal gününe ters kayıt yazılır, önceki ayların KDV'si ve Gelir Tablosu değişmez. Faturanın ayı kilitliyse önce <b>Dönem Kilidi</b>'ni kaldırın. Silinemeyen faturanın nedeni kartta yazar.</li>
+  <li><b>Geçen yılın faturasını iptal etmek:</b> ters kayıt 31 Aralık'a yazılır. Aralık'ın KDV mahsubunu yaptıysanız önce onu geri alın, faturayı iptal edin, mahsubu yeniden yapın; ya da bu yılın tarihiyle iade faturası kesin. Yıl devredildiyse iptali <b>Devri Yenile</b>'den yapın.</li>
   <li><b>Faiz, kredi, leasing, faktoring faturası:</b> <i>Hizmet ve Gider Alışı</i>'nda kalemin gider türünü <i>Finansman Gideri</i> seçin.</li>
   <li><b>Belgeyi verin:</b> <b>Satış Faturası - PDF</b>, <b>Yazdır</b>, <b>WhatsApp</b> ya da <b>E-Posta</b>. e-Belge bağlantısı yokken belge <b>Müşteri Fişi</b> başlığıyla basılır; resmî fatura yerine geçmez.</li>
   <li><b>Tekrarla:</b> kira, aidat, abonelik gibi her ay düzenlenen faturada her dönem taslak hazır gelir.</li>
@@ -405,7 +405,7 @@
   <li><b>Toplam alacak:</b> <i>Cari Listesi ve Bakiyeler</i>.</li>
   <li><b>Vadesi geçen alacak:</b> <i>Alacak Yaşlandırma</i>.</li>
   <li><b>Kimden ne tahsil edildi:</b> <i>Cari Bazında Tahsilat</i>; gruplara göre <i>Grup Bazında Tahsilat ve Gecikme</i>.</li>
-  <li><b>Kâr / zarar:</b> <i>Gelir Tablosu</i>. <b>Giderler türüne göre:</b> <i>Gider Raporu (Türüne Göre)</i>.</li>
+  <li><b>Kâr / zarar:</b> <i>Gelir Tablosu</i>. <b>Giderler türüne göre:</b> <i>Gider Raporu (Türüne Göre)</i>; gider faturaları ve <b>Gider Ödemesi</b>'ni gösterir. <b>Alacak Yaz</b> ve Banka'daki <i>Diğer Gider</i> yalnız <i>Gelir Tablosu</i>'ndadır.</li>
   <li><b>Taksitler:</b> <i>Taksit Kartları</i>; gecikenler <i>Geciken Taksitler</i>.</li>
   <li><b>Banka:</b> <i>Banka Bakiye Raporu</i>.</li>
 </ul></div>
@@ -419,7 +419,7 @@
 <ol class="steps">
   <li><b>Raporlar → Tüm Raporlar → Mali Tablolar</b>: <i>Gelir Tablosu</i>'nda dönemi (tek yıl içinde), <i>Bilanço</i>'da tarihi seçin → <b>Ön İzle</b>. Yanında önceki yıl görünür.</li>
   <li>Program <b>Defter Türü</b>'nü sorarsa mali müşavirinizin tuttuğu defteri seçin; emin değilseniz <b>Vazgeç</b>, sonra <b>Fatura Ayarları</b>'ndan seçersiniz.</li>
-  <li><b>Durum</b>'da <i>Kesin Değil</i> yazıyorsa raporda sıralanan nedenleri giderin (ör. yapılmamış KDV mahsubu), sonra yeniden <b>Ön İzle</b>'ye basın.</li>
+  <li><b>Durum</b>'da <i>Kesin Değil</i> yazıyorsa nedenleri raporda sıralanır. Tamamlanmamış açılış bakiyesi ya da önceki yılın yapılmamış KDV mahsubu varsa giderip yeniden <b>Ön İzle</b>'ye basın. Mal satan işletmede <i>Satışların Maliyeti Tahminidir</i> yazısı yıl içinde kalır.</li>
   <li><b>Bir hesabın hareketleri:</b> <i>Ana Defter → Büyük Defter</i> → hesabı ve dönemi seçin; müşteri ve tedarikçi hesaplarında tek cari de seçebilirsiniz. <b>Kayda Git</b> satırın kaydını açar. Yevmiye Defteri de <b>Hesap</b> kutusuyla tek hesaba süzülür.</li>
 </ol>
 <figure class="w80"><img src="ekran/k42-gelir-tablosu.jpg" alt="Gelir Tablosu"><figcaption>Raporlar → Tüm Raporlar → Mali Tablolar → Gelir Tablosu.</figcaption></figure>
@@ -483,7 +483,7 @@
 <h3>Yıl Sonu Devri</h3>
 <p><b>Yönetim → Yıl Sonu Devri</b>: biten yılın kayıtları o yılın arşivine ayrılır, açılış bakiyeleri yeni yıla geçer. Devir şirket başınadır; yalnız yönetici yapar.</p>
 <ol class="steps">
-  <li>Devirden önce: Ocak'ta fiyat değiştirmeden geçen yıla <b>Dönem Kilidi</b> koyun; KDV mahsubu yapılmamış ayları <b>KDV Mahsup Fişi Oluştur</b> penceresindeki <b>Sırayla Mahsup Et</b> ile bitirin. İptal ettiğiniz yanlış fiyatlı alış varsa ürünün <b>Alış Fiyatı</b>'nı düzeltin.</li>
+  <li>Devirden önce, bu sırayla: iptal ettiğiniz yanlış fiyatlı alış varsa ürünün <b>Alış Fiyatı</b>'nı düzeltin; geçen yıla <b>Dönem Kilidi</b> koyun (kilit zaten varsa kaldırıp yeniden koyun); yeni yılın fiyatlarını ondan sonra değiştirin. KDV mahsubu yapılmamış ayları <b>KDV Mahsup Fişi Oluştur</b> penceresindeki <b>Sırayla Mahsup Et</b> ile bitirin.</li>
   <li><b>Yıl Sonu Devrini Başlat</b> → <b>Devir İçin Son İşlem Tarihi</b>'ni (yılın son günü) seçin → <b>İleri</b>.</li>
   <li><b>Ön Denetim</b>: devri durduran bir neden varsa ne olduğu, ne yapmanız gerektiği ve nereye gideceğiniz ekranda yazar. Giderip <b>Yeniden Denetle</b>'ye basın. Uyarılar devri durdurmaz. <i>Karşılığı Girilmemiş Ödeme</i> uyarısında ödeme gider ise devirden önce <b>Karşılığını Yaz</b> ile kapatın; gerçekten avanssa bir şey yapmayın.</li>
   <li><b>Seçenekler</b>: <i>Borç ve Alacakları Aktar</i> ya da <i>Sadece Bakiyeyi Aktar</i>.</li>

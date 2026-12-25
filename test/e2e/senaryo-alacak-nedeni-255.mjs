@@ -170,7 +170,7 @@ try {
     }
   });
 
-  await adim("25 Devredilmiş dosya: faturası devreden cari ile hiç faturası olmayan cari", async () => {
+  await adim("25 Devredilmiş dosya: faturası devreden, faturası ödenmiş ve hiç faturası olmayan cari", async () => {
     let taraf = await boot({ now: { time: "2027-01-05T10:00:00+03:00", fixed: true } });
     try {
       const kur = async (name, amount) => {
@@ -180,6 +180,8 @@ try {
       };
       const devreden = await kur("Devreden Müşteri", 900);
       const bos = await kur("Faturasız Müşteri", 0);
+      const odenmis = await kur("Ödeyen Müşteri", 700);
+      await must("tahsilat", taraf.api.post(`${W}/accounts/${odenmis}/entries`, { kind: "in", amount: 700, date: "2026-12-15", method: "cash" }));
       const { job } = await takas(taraf.api);
       ok(job.state === "done", `kurulum: devir ${job.state}`);
       taraf = await restart(taraf);
@@ -200,7 +202,8 @@ try {
       const uc = " Üstteki Satış Faturası ya da Alış Faturası ile kesin.";
       esit(await cumle(devreden), `Bu yıl faturası yok. Geçen yıldan devreden faturası Hareketler'deki devir satırında.${uc}`, "devreden");
       await shot("25-devreden", sayfa);
-      esit(await cumle(bos), `Bu carinin faturası yok.${uc}`, "faturasız");
+      // Kapanmış faturanın devir satırı yoktur (iddia sınaması, mali 1): devredilmiş dosyada "faturası yok" denmez, yeri söylenir; hiç faturası olmamış caride de doğru kalsın diye "varsa".
+      for (const [id, ad] of [[odenmis, "ödenmiş"], [bos, "faturasız"]]) esit(await cumle(id), `Bu yıl faturası yok. Geçen yıldan faturası varsa arşivdedir.${uc}`, ad);
       await context.close();
     } finally {
       await taraf.server.close();

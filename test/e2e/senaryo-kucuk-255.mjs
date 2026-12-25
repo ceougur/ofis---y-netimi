@@ -987,6 +987,21 @@ await step("F5 kutusuna dokunmadan Notu Kaydet, öbür bilgisayarın notunu ezme
   const bosaltma = await kaydet(b);
   ok(not() === "Merkez F5-10c +A" && /Not silinmedi/.test(bosaltma) && bosaltma.includes("Merkez F5-10c +A") && !(await b.$(DEGISTI)), `F5-10c A'nın notu silinmez, söylenir: ${not()} · ${bosaltma.slice(0, 200)}`);
   await sakin(b);
+  // (d) yanıt beklenirken başka kayda geçilir: pencere kaydın adını yazar, artık durmayan kutudan söz etmez; geçilen kaydın kutusuna dokunulmaz.
+  await Aninki("F5-10d");
+  let pencere = "";
+  await gec(b, async () => {
+    await b.fill(KUTU, "Merkez F5-10d +B");
+    await b.click("button:has-text('Notu Kaydet')");
+    await b.evaluate(() => window.HOF.revealRecord("2026/22"));
+    await b.waitForSelector(DEGISTI, { timeout: 8000 });
+    pencere = tek(await b.textContent(`${DEGISTI} .hof-modal-text`));
+    await shot(b, "f5-baska-kayit");
+    await b.click(`${DEGISTI} [data-answer="no"]`);
+    await uyu(600);
+  });
+  ok(/^“[^”]*(Ece Koç|2026\/21)[^”]*” kaydının notu siz açtıktan sonra değişti/.test(pencere) && /Vazgeçerseniz yazınız kaydedilmez\.$/.test(pencere), `F5-10d pencere kaydı adıyla söyler: ${pencere.slice(0, 330)}`);
+  ok(not() === "Merkez F5-10d +A" && (await b.inputValue(KUTU)) === "arandı", `F5-10d A'nın notu durur, öbür kaydın kutusu değişmez: ${JSON.stringify(not())} · ${JSON.stringify(await b.inputValue(KUTU))}`);
   await a.context().close();
   await b.context().close();
   await s.app.close();
@@ -1101,6 +1116,46 @@ await step("F6 Stoktan Satış: tam adı yazılıp Tab'a basılan ürün bağlan
   await uyu(600);
   sonuc = await kaydet();
   ok(!durum.bagli && sonuc[1] === 60 && (await stok(boru)) === 6.5 && (await stok(vidalar[0])) === 100 && (await stok(vidalar[1])) === 5, `F6-5 Hizmet Satışı stoktan düşmez: ${JSON.stringify(durum)} · ${sonuc.join(" fatura, ")} TL · stok ${await stok(boru)}`);
+  // 6) adı 25'ten çok üründe geçen ürün (iddia sınaması, oteki B-1): "Conta" yazılınca adında "conta" geçen 26 ürün onu dışarıda bırakmaz. 1 × 10 + KDV %10 = 11, stok 49 (yanlış kod: 12, stok 50).
+  // Aynı adlı iki "Vida"nın önünde 24 benzer ürün varken de program seçmez (yanlış kod: yanıta sığan ilkini bağlar).
+  const conta = await urun("Conta", "Adet", "50", { vatRate: "10" });
+  for (let i = 1; i <= 26; i += 1) await urun(`Alçı Conta ${String(i).padStart(2, "0")}`, "Adet", "10");
+  for (let i = 1; i <= 24; i += 1) await urun(`Alçıpan Vida ${String(i).padStart(2, "0")}`, "Adet", "10");
+  await formAc("goods_sale");
+  await adYaz("Conta");
+  await p.waitForSelector(`${TOP} [data-hits="0"] li`, { timeout: 8000 });
+  const ilk = tek(await p.textContent(`${TOP} [data-hits="0"] li`));
+  await p.keyboard.press("Tab");
+  await uyu(900);
+  durum = await satir();
+  await p.fill(alan("unitPrice"), "10");
+  await p.keyboard.press("Tab");
+  await uyu(600);
+  sonuc = await kaydet();
+  ok(/^Conta\s*Stokta 50 Adet/.test(ilk) && durum.bagli && sonuc[1] === 11 && (await stok(conta)) === 49, `F6-6 27 ürün içinde tam adlısı: listede ilk '${ilk.slice(0, 40)}' · ${JSON.stringify(durum)} · ${sonuc.join(" fatura, ")} TL, stok ${await stok(conta)} (beklenen 11 ve 49)`);
+  await formAc("goods_sale");
+  await adYaz("Vida");
+  await p.keyboard.press("Tab");
+  await uyu(900);
+  durum = await satir();
+  ok(!durum.bagli && durum.ad === "Vida", `F6-6 aynı adlı iki ürün, önlerinde 24 benzer: seçilmez: ${JSON.stringify(durum)}`);
+  await kapat();
+  // 7) ad yazılıp çıkılırken bağlantı kopar (oteki B-2): Kaydet yeniden arar. 1 × 30 + %10 = 33, stok 6,5 − 1 = 5,5 (yanlış kod: 36, stok aynı). Arama hâlâ yanıt vermiyorsa kaydetmez, nedenini yazar.
+  await formAc("goods_sale");
+  await p.fill(alan("unitPrice"), "30");
+  await p.route(/\/api\/workspace\/invoices\/items/, route => route.abort());
+  await adYaz("Bakır Boru");
+  await p.keyboard.press("Tab");
+  await uyu(900);
+  const faturaSayisi = s.app.store.get("SELECT COUNT(*) AS n FROM invoices").n;
+  await p.click(`${TOP} [data-act="issue"]`);
+  await uyu(1500);
+  const neden = tek(await p.evaluate(sel => document.querySelector(sel)?.textContent || "", `${TOP} .hof-form-error`));
+  ok(/^“Bakır Boru” ürün listesinde aranamadı/.test(neden) && !(await p.$(`${TOP} [data-answer="yes"]`)) && s.app.store.get("SELECT COUNT(*) AS n FROM invoices").n === faturaSayisi, `F6-7 arama yanıtsızken kaydetmez, söyler: '${neden}'`);
+  await shot(p, "f6-arama-yok");
+  await p.unroute(/\/api\/workspace\/invoices\/items/);
+  sonuc = await kaydet();
+  ok(sonuc[1] === 33 && (await stok(boru)) === 5.5, `F6-7 bağlantı gelince Kaydet ürünü bağlar: ${sonuc.join(" fatura, ")} TL, stok ${await stok(boru)} (beklenen 33 ve 5,5)`);
   await p.context().close();
   await s.app.close();
 });

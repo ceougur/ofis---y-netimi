@@ -188,7 +188,7 @@
     }
     const both = await HOF.confirm({
       title: "Bu Kaydın Notu Değişti",
-      message: `${degisti} Sizin yazınız: “${kisa(press.text)}”. İkisi birlikte kaydedilsin mi? Vazgeçerseniz yazınız kaydedilmez, kutuda durur.`,
+      message: `${degisti} Sizin yazınız: “${kisa(press.text)}”. İkisi birlikte kaydedilsin mi? Vazgeçerseniz yazınız kaydedilmez${openRecord() === press.open ? ", kutuda durur" : ""}.`,
       confirmLabel: "İkisini Birlikte Kaydet",
     });
     if (!both) {

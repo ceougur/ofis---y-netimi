@@ -458,6 +458,31 @@ describe("İptal ters kaydı: Sil, geri yükle, eski iptal, yarıda kalan", () =
     assert.equal(await saglam(D, "21"), 0);
   });
 
+  // Yanlış kod: geçen yılın belgesinde de "ters kayıt iptal gününe yazılır" der; Aralık mahsup edilmişse İptal Et durur, kullanıcı iki ret arasında kalır.
+  it("22b: geçen yılın mahsup edilmiş belgesinde Sil'in cümlesi İptal Et'in gerçek gününü ve yolunu yazar", async () => {
+    const D = await ac("2026-11-10");
+    const M = await D.cari("Müşteri");
+    const kasim = await D.fatura(M, "2026-11-10", { net: 1000, kdv: 20 });
+    D.gun("2026-12-20");
+    await D.mahsup("2026-11");
+    const aralik = await D.fatura(M, "2026-12-20", { net: 5000, kdv: 20 });
+    D.gun("2027-01-03");
+    const cumle = async id => (await D.oku(`invoices/${id}`)).deleteBlock;
+    const yol = "Bu belge Kasım 2026 KDV'sine girdi ve o ayın KDV mahsubu yapıldı; silinmez. İptal Et'i kullanın: belge “İptal Edildi” olarak kalır, ters kayıt 31.12.2026 tarihiyle yazılır.";
+    assert.deepEqual([await cumle(kasim), await cumle(aralik)], [yol, ""], "Aralık mahsubu yokken İptal Et işler");
+    await D.mahsup("2026-12");
+    const neYapmali = "silinmez. Ne yapmalı: Raporlar › KDV Özeti'nde “KDV Mahsup Fişi Oluştur” penceresinden Aralık 2026 mahsubunu geri alın, faturayı iptal edin, mahsubu yeniden yapın; ya da bu yıl iade faturası kesin.";
+    for (const [id, ay] of [[kasim, "Kasım"], [aralik, "Aralık"]]) {
+      assert.equal(await cumle(id), `Bu belge ${ay} 2026 KDV'sine girdi ve o ayın KDV mahsubu yapıldı; ${neYapmali}`);
+      assert.equal((await D.iptalDene(id)).code, "invoice-cancel-year-closed", "aynı durumda İptal Et de durur");
+    }
+    await D.fisGeriAl("2026-12");
+    assert.equal(await cumle(kasim), yol);
+    await D.iptal(kasim);
+    assert.equal(D.satirlar("SELECT cancel_date AS d FROM invoices WHERE id = ?", kasim)[0].d, "2026-12-31", "cümlenin söylediği gün");
+    await saglam(D, "22b");
+  });
+
   it("22: mahsup edilmiş ayın faturası Sil → ret; İptal Et; yine Sil → ayrı ret; 28.02 mizanı aynen", async () => {
     const D = await ac("2026-02-10");
     const { S, f } = await O(D);

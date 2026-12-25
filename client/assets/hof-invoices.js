@@ -2333,14 +2333,19 @@
     }
     if (event.key === "Enter" && target.closest?.("li[data-original]")) attachOriginal(target.closest("li[data-original]").dataset.original);
   }
+  // Adı aranırken yanıt alınamayan kalemler (bağlantı o an koptu): Kaydet bir kez daha arar, yine olmazsa durur — yoksa satır sessizce stoksuz hizmet kalemi olarak kaydedilir.
+  const nameMissed = new WeakSet();
   /** Tam adı yazılmış TEK ürün satıra bağlanır; aynı adda birden çok ürün varsa ya da satır bu arada değiştiyse dokunulmaz. Odak kullanıcının gittiği yerde kalır. */
   async function pickByName(index, name) {
     const form = view.form;
+    const asked = form.lines[index];
     const plain = value => String(value || "").trim().toLocaleLowerCase("tr-TR");
     let items = [];
     try {
       items = (await HOF.api(`/api/workspace/invoices/items?q=${encodeURIComponent(name)}`)).items;
+      nameMissed.delete(asked);
     } catch {
+      if (asked) nameMissed.add(asked);
       return;
     }
     const same = items.filter(item => plain(item.name) === plain(name));
@@ -2589,10 +2594,12 @@
     if (error) error.textContent = "";
     // v2.0.23 (2. gözden geçirme): yük, bekleyen hesap ve "Tamamı Peşin" bitmeden kuruluyordu (sunucu yavaşken ekranda peşin
     // görünen fatura 0 peşinle kaydedildi). Önce ikisi biter, kayıt ekranda görünenle yapılır.
-    if (form.payPending || form.pickPending || calcPending || calcRunning) {
+    const missed = () => form.lines.filter(line => nameMissed.has(line) && !line.itemId && !line.newItem && String(line.name || "").trim());
+    if (form.payPending || form.pickPending || missed().length || calcPending || calcRunning) {
       form.busy = true;
       try {
         if (form.pickPending) await form.pickPending;
+        for (const line of missed()) await pickByName(form.lines.indexOf(line), String(line.name).trim());
         if (form.payPending) await form.payPending.catch(() => null);
         await flushCalc();
       } finally {
@@ -2600,6 +2607,7 @@
       }
       if (view.form !== form) return;
     }
+    if (missed().length) return fail(`“${String(missed()[0].name).trim()}” ürün listesinde aranamadı: sunucuya ulaşılamadı. Bağlantı gelince yeniden kaydedin.`);
     if (isReturn(form.kind) && !form.original) return fail("İade edilecek faturayı üstteki arama kutusundan seçin.", () => focusNode(body()?.querySelector("[data-return-q]")));
     if (mode !== "draft" && returnRefBlock(form)) return fail(returnRefBlock(form), () => focusNode(body()?.querySelector("[data-return-ref-input]")));
     if (!form.account) return fail(`${form.side === "purchase" ? "Tedarikçiyi" : "Müşteriyi"} (cariyi) seçin.`, focusAccount);
