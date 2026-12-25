@@ -270,3 +270,6 @@ t255-birlesim-5 38926025f
 t255-birlesim-6 59d5c7281
 # t255-birlesim-7: t255-birlesim-6 + mali tabloların toplam satırı çizgisi + fatura iptali ekran testinin iki beklemesi + S-255-32 = A (davalık müşteride yanlış Mutabakat uyarısı); dal claude/ajan-255-birlesim-ana
 t255-birlesim-7 746ef549d
+# t255-birlesim-8: t255-birlesim-7 + beş gözün düzeltmeleri + Gider Ödemesi'nin ölçüsü ve iade borcu (S-255-37 / S-255-39 = A) + ikinci yıl devrinde geçmiş yıl kârı + taksit makbuzu + iki modelin son bakımı; dal claude/ajan-255-aday-ana.
+# Son adayın yerel etiketi t255-aday bunun üstüne üç küçük yetki / yazı maddesidir (yalnız bu kapsayıcıda; GitHub'a son aday kapısı temiz bitince gider)
+t255-birlesim-8 400441c28
