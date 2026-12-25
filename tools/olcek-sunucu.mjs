@@ -7,6 +7,21 @@ import { ROOT, baseOptions } from "./olcek-ortak.mjs";
 
 const conf = JSON.parse(process.env.OLCEK_SUNUCU);
 const { createApp } = await import(pathToFileURL(path.join(ROOT, "server", "app.mjs")).href);
+// ARACIN DİŞİ (yalnız bozma denemesi): OLCEK_BOZ_500=n → n'inci cari hareketi isteğine sunucu hiç yazmadan 500 döner; koşu KIRMIZI bitmeli.
+if (Number(process.env.OLCEK_BOZ_500) > 0) {
+  const { default: http } = await import("node:http");
+  const emit = http.Server.prototype.emit;
+  let left = Number(process.env.OLCEK_BOZ_500);
+  http.Server.prototype.emit = function (name, req, res) {
+    if (name === "request" && req.method === "POST" && /\/accounts\/[^/]+\/entries/.test(req.url) && (left -= 1) === 0) {
+      console.log("BOZMA: bir isteğe 500 dönüldü");
+      req.resume();
+      res.writeHead(500, { "content-type": "application/json" });
+      return res.end('{"ok":false,"error":"bozma denemesi","code":"olcek-boz"}');
+    }
+    return emit.apply(this, arguments);
+  };
+}
 const loop = monitorEventLoopDelay({ resolution: 10 });
 loop.enable();
 const app = createApp(baseOptions(conf.dataDir, { now: conf.now, ...conf.extra }));

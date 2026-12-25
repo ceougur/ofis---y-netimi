@@ -17,7 +17,11 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { PASS, ROOT, addDays, amountText, cents, checklist, companyFiles, countMoney, createClient, dayStart, freeGB, log, machine, options, pct, programBalances, scoped, sha256, startServer, tl, unwrap, walk } from "./olcek-ortak.mjs";
 
 const TOHUM = { "001": { seed: 2101, ops: 2000 }, "002": { seed: 2102, ops: 1000 } };
-const CARI = { "001": 3000, "002": 600 };
+// Cari sayısı hacimle (50 satıra bir cari, 300–10.000). Vadesiz hesap: motorun hesaplarına ek 20 / 10 (1.000.000 satırı olan firma iki hesapla çalışmaz; ayrıca her
+// banka yazımı o hesabın bütün satırlarını bir kez toplar, bakiyesi eksiye düşen yazım 409 alır → açılış bakiyesiyle açılır).
+const cariSayisi = hedef => Math.min(10_000, Math.max(300, Math.round(hedef / 50)));
+const HESAP = { "001": 20, "002": 10 };
+const HESAP_ACILIS = 50_000_000;
 const URUN = 200;
 const YAZIM_DILIMI = 5000;
 
@@ -83,22 +87,29 @@ async function motorTohumu(code, api, info) {
   info.motor = { seed, islem: report.operations, dogrulama: report.checks, saniye: seconds, kasa: cents(report.model.kasa.cash), banka: cents(report.model.kasa.bank), hesaplar: accounts };
 }
 
-async function hazirlik(code, api, info, bas) {
+async function hazirlik(code, api, info, bas, hedef) {
   const L = info.defter;
   const need = (response, what) => {
     if (response.status !== 200) throw new Error(`${code} ${what}: ${response.status} ${JSON.stringify(response.data).slice(0, 250)}`);
     return unwrap(response);
   };
-  for (let i = 0; i < CARI[code]; i += 1) {
+  for (let i = 0; i < HESAP[code]; i += 1) {
+    const bank = need(await api.post("/api/workspace/bank/accounts", { bankName: ["Ziraat Bankası", "Garanti BBVA", "İş Bankası", "Akbank", "Halkbank"][i % 5], name: `Ölçek Şube ${code}-${String(i + 1).padStart(2, "0")}`, kind: "demand", currency: "TRY", opening: { date: bas, amount: amountText(HESAP_ACILIS), confirmed: true } }), `banka hesabı ${i}`);
+    const id = bank.id || bank.account?.id;
+    if (!id) throw new Error(`${code} banka hesabı ${i}: yanıtta kimlik yok ${JSON.stringify(bank).slice(0, 200)}`);
+    L.hesaplar[id] = HESAP_ACILIS;
+  }
+  // Cariler açılış bakiyesiyle (önceki programdan devreden borç; Kasa / Banka'ya dokunmaz).
+  for (let i = 0; i < cariSayisi(hedef); i += 1) {
     const kinds = ["Ticaret", "Ltd. Şti.", "A.Ş.", "Gıda", "İnşaat"];
-    L.cariler.push(need(await api.post("/api/workspace/accounts", { name: `Ölçek Carisi ${code}-${String(i + 1).padStart(5, "0")} ${kinds[i % 5]}`, type: i % 7 === 0 ? "supplier" : "customer", registeredOn: bas }), `cari ${i}`).id);
+    L.cariler.push(need(await api.post("/api/workspace/accounts", { name: `Ölçek Carisi ${code}-${String(i + 1).padStart(5, "0")} ${kinds[i % 5]}`, type: i % 7 === 0 ? "supplier" : "customer", registeredOn: bas, openingBalance: amountText(100_00 * (1 + (i % 200))) }), `cari ${i}`).id);
   }
   for (let i = 0; i < URUN; i += 1) L.urunler.push(need(await api.post("/api/workspace/stock", { kind: "product", name: `Ölçek Ürünü ${code}-${String(i + 1).padStart(3, "0")}`, unit: "Adet", unitPrice: 5 * (1 + (i % 40)), vatRate: 20, openingQty: 1000, openingDate: bas }), `ürün ${i}`).id);
 }
 
 async function doldur(code, api, file, info, { hedef, bas, bugun, esz, bitis }) {
   const L = info.defter;
-  const hesaplar = Object.keys(info.motor.hesaplar).filter(id => info.vadesiz.includes(id));
+  const hesaplar = info.vadesiz;
   if (hesaplar.length < 2) throw new Error(`${code}: doldurma için iki vadesiz hesap yok`);
   const ortam = { cariler: L.cariler, urunler: L.urunler, hesaplar, bas, bugun };
   let satir = (await countMoney(file)).money;
@@ -176,7 +187,8 @@ export function izDenetimi(file, code, defter) {
 
 /** Defter ↔ program: Kasa (100), Banka (102), her banka hesabı kuruşu kuruşuna (tasarım D1). Dönüş: beklenen bakiyeler. */
 export const beklenen = info => {
-  const hesaplar = Object.fromEntries(Object.entries(info.motor.hesaplar).map(([id, minor]) => [id, minor + (info.defter.hesaplar[id] || 0)]));
+  const { hesaplar: motor } = info.motor;
+  const hesaplar = Object.fromEntries([...new Set([...Object.keys(motor), ...Object.keys(info.defter.hesaplar)])].map(id => [id, (motor[id] || 0) + (info.defter.hesaplar[id] || 0)]));
   return { kasa: info.motor.kasa + info.defter.kasa, banka: info.motor.banka + Object.values(info.defter.hesaplar).reduce((sum, minor) => sum + minor, 0), hesaplar };
 };
 export async function dogrulukDenetimi({ code, api, file, info, list }) {
@@ -184,7 +196,8 @@ export async function dogrulukDenetimi({ code, api, file, info, list }) {
   const want = beklenen(info);
   list.check(program.cash === want.kasa, `${code} Kasa (100): program ${tl(program.cash)}, defter ${tl(want.kasa)}, fark ${tl(program.cash - want.kasa)}`);
   list.check(program.bank === want.banka, `${code} Banka (102): program ${tl(program.bank)}, defter ${tl(want.banka)}, fark ${tl(program.bank - want.banka)}`);
-  for (const [id, minor] of Object.entries(want.hesaplar)) list.check(program.accounts[id] === minor, `${code} banka hesabı ${id.slice(0, 12)}: program ${tl(program.accounts[id] ?? 0)}, defter ${tl(minor)}, fark ${tl((program.accounts[id] ?? 0) - minor)}`);
+  const farkli = Object.entries(want.hesaplar).filter(([id, minor]) => program.accounts[id] !== minor);
+  list.check(!farkli.length, `${code} banka hesapları: ${Object.keys(want.hesaplar).length} hesabın bakiyesi defterle aynı (farklı ${farkli.length}${farkli.slice(0, 3).map(([id, minor]) => ` · ${id}: program ${tl(program.accounts[id] ?? 0)}, defter ${tl(minor)}`).join("")})`);
   const iz = izDenetimi(file, code, info.defter);
   list.check(!iz.eksik && !iz.cift && !iz.fazla, `${code} izli yazım: ${iz.yazim} yazımın her biri veri tabanında bir kez (eksik ${iz.eksik}, çift ${iz.cift}, fazla ${iz.fazla}; reddedilen ${iz.ret})`);
 }
@@ -266,8 +279,8 @@ async function main() {
     const kur = async (code, api) => {
       const sirket = (info.sirketler[code] = { motor: null, vadesiz: [], defter: yeniDefter() });
       await motorTohumu(code, api, sirket);
+      await hazirlik(code, api, sirket, bas, hedef[code]);
       sirket.vadesiz = (unwrap(await api.get("/api/workspace/bank/accounts?status=all")).accounts || []).filter(bank => bank.kind === "demand" && bank.status === "active").map(bank => bank.id);
-      await hazirlik(code, api, sirket, bas);
     };
     await kur("001", client);
     const second = unwrap(await client.post("/api/companies", { name: "Ölçek İkinci Şirket" }));
