@@ -282,15 +282,20 @@ try {
     await tarih("09012026");
     await tarih("10202026");
     esit(await kutu(), { isaret: false, kapali: false, yazi: PAY }, "2. kullanıcının kaldırdığı işaret geri gelmez");
-    // 3. (dk-inceleme-1 D-1) tarih düzeltilir düzeltilmez Kaydet: onay payı yazar (beklemeyen kod: pay'sız onay, KDV 0).
+    // 3. (dk-inceleme-1 D-1) tutar elle yazılmışken tarih düzeltilir düzeltilmez Kaydet: onay payı yazar (beklemeyen kod: pay'sız onay, KDV 0). Elle yazılmayan tutarı yanlış gün
+    // boşaltır, form zaten "Tutar" ister; hücre o yolu değil, kaydın gerçekten yazılabildiği yolu dener. 4.400: 2.400 × 20 / 120 = 400,00 (öneri 5.000'in payı 500,00 değil).
+    await o.doldur("amount", "4.400");
+    await tarihtenCik();
     await page.click(KUTU);
+    esit((await kutu()).yazi.startsWith("KDV payı: 400,00 TL"), true, "3. elle yazılan tutarın payı 400,00");
     await tarih("09012026");
+    esit(await kutu(), { isaret: false, kapali: true, yazi: YOK }, "3. yanlış gün: işaret kalkar");
     await page.focus(`${UST} [name="date"]`);
     await page.keyboard.type("10202026", { delay: 20 });
     await page.click(`${UST} button[type="submit"]`);
     await page.waitForSelector(`${UST} [data-answer="no"]`);
     const onay = await o.metin(`${UST} .hof-modal-text`);
-    ok(onay.includes("KDV payı 500,00 TL"), `3. acele Kaydet: ${onay.slice(0, 160)}`);
+    ok(duz(onay).includes("KDV payı 400,00 TL"), `3. acele Kaydet: ${duz(onay).slice(0, 160)}`);
     await page.click(`${UST} [data-answer="no"]`);
     await o.kapat();
   });

@@ -211,7 +211,16 @@ try {
     ok(Boolean(await page.$(`${KART} [data-write-expense="${id}"]`)), "avansı olan ödemede Karşılığını Yaz düğmesi");
     await o.form(dort, { entry: id });
     esit([await o.deger("expense"), await o.metin(NOT)], [false, ""], "kutu işaretsiz, satır yok");
+    // Önizlemenin yanıtı bilerek geciktirilir (ders 20: yarış zorla kurulur): yanıt yokken cümle tutar söylemez, gelince yazılacak tutarı söyler.
+    const onizleme = /open-payable\?.*payment=/;
+    await page.route(onizleme, async route => {
+      await new Promise(done => setTimeout(done, 700));
+      await route.fallback();
+    });
     await page.click(`${UST} .hof-check:has([name="expense"])`);
+    ok((await o.metin(NOT)).startsWith("Açık borcunuzu aşan kısım gider karşılığı yazılır."), "yanıt beklenirken cümle tutar söylemez");
+    await page.waitForFunction(sel => document.querySelector(sel)?.innerText.includes("Ödemenin "), NOT, { timeout: 8000 }).catch(() => null);
+    await page.unroute(onizleme);
     ok((await o.metin(NOT)).startsWith("Ödemenin 1.000,00 TL'si gider karşılığı yazılır."), `satır: ${await o.metin(NOT)}`);
     ok((await o.kaydet()).startsWith("Hareket düzeltildi; 1.000,00 TL gider karşılığı yazıldı."), "bildirim 1.000");
     esit([await o.bakiye(dort), o.satirlar(dort)], [0, ["out 5000 2026-10-16", "credit 4000 2026-10-25", "credit 1000 2026-10-16"]], "bakiye ve veri tabanı");
