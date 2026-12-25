@@ -30,7 +30,7 @@ Görev metinleri HAZIR (24.12.2026; aday etiketi `t255-aday` konunca başlar): `
 15. Kâhinler, komşu (sema-kapisi, geri yükleme), gerçek veri (v2.5.4, v2.5.3, v2.5.1 zincirleme göç), yedek tatbikatı, arıza (disk dolu, kilitli dosya), 2.5.4 ile devredilmiş dosya.
     DEVİRDEN SONRA YEDEK (kullanıcı sordu, 25.12.2026 05:58 UTC): tatbikat devredilmemiş dosyayla birlikte DEVREDİLMİŞ dosyayla da tek akışta yürütülür (büyük dosya; hem 2.5.5 devri hem 2.5.4 devri + güncelleme):
     devir → yedek → çalış → geri yükle → bütün sayılar yedek anındakiyle aynı → yeniden çalış → Devri Yenile ve ikinci devir. Devir öncesi yedeğin reddi ve Devri Geri Al ayrıca denenir.
-    SON BELGE COMMIT'İ (ekran kapısı bitince, tek seferde; `aday-son`un HEAD'i kapı koşarken DEĞİŞMEZ): CHANGELOG 'Önemli' satırına kilit cümlesi (yayın metnindeki gibi) · teslim notu sayıları.
+    SON BELGE COMMIT'İ (ekran kapısı bitince, tek seferde; `aday-son`un HEAD'i kapı koşarken DEĞİŞMEZ): CHANGELOG 'Önemli' satırına kilit cümlesi (yayın metnindeki gibi) · teslim notu sayıları · `docs/2.5.5-DEGISIKLIKLER.md` 'İkinci yıl devri … hazır' maddesine sınır cümlesi (D BM-255-IKINCI-BAG) · teslim notunun BİLİNEN SINIRLAR'ı.
 16. Ana oturumun ekran yürüyüşü: resimlere BAKILIR, cümleler OKUNUR.
 
 ## 6. GitHub (yerel kapı temizse)
