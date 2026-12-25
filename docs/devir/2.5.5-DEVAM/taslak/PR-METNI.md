@@ -26,8 +26,8 @@ DestekOfis 2.5.5 — Gider Ödemesi, Gelir Tablosu ve Bilanço
   - 2.5.4, 2.5.3 ve 2.5.1'in kendi programıyla üretilmiş 14 aylık veri: her birinde 3.684 bakiye karşılaştırması, açıklanamayan fark 0;
   - gerçekten dolu disk ve kilitli dosya: tahsilat, yedek, devir ve Devri Yenile veriyi bozmadan duruyor, yer açılınca geçiyor;
   - hız (100.000 hareketli dosya, 2.5.4 ile yan yana, iki tur): günlük ekranlarda ve raporlarda fark edilir yavaşlama yok; yıl sonu devri yaklaşık 15 saniye uzun (55 → 70 sn).
-- Bağımsız inceleme: her paketin farkına ayrı göz; son adayda mali müşavir, ekran ve günlük işin tamamı; bulgular kapatıldı, son farkların kontrolünde yüksek / orta bulgu yok.
-- GitHub (SÜRÜYOR; sonuçlar bitince buraya yazılır, hepsi yeşil olmadan birleştirilmez): hepsi aynı commit'te (`24701bb56`): CI #1211, bu isteğin kendi CI'si #1212, Uzun Doğrulama #7696, Windows kurulum paketi #106 ve #107. Önceki uzun doğrulamalarda üç rastgele dizi kırmızıydı; neden test modelindeydi (birden çok taksit kartında iptal ve iadenin ölçüsü), model düzeltildi, program değişmedi, bütün testler baştan koşuldu.
+- Bağımsız inceleme: her paketin farkına ayrı göz; son adayda mali müşavir, ekran ve günlük işin tamamı; bulgular kapatıldı, son farkların kontrolünde programı ilgilendiren yüksek / orta bulgu yok (test modelindeki üç orta eksik 2.5.6 listesinde, B26).
+- GitHub (hepsi `24701bb56`, 25.12.2026'da bitti): CI #1211 ve bu isteğin kendi CI'si #1212 YEŞİL — Linux ve Windows, Node 22 ve 24, her birinde 9.389 / 9.389 test, atlanan 0; ekran adımlarının ve hesap modellerinin tamamı; Uzun Doğrulama #7696'nın 27 işi yeşil; Windows kurulum paketi #106 ve #107 yeşil. `24701bb56` ile yerel kapının koştuğu `9eb39f78c` arasında program kodu farkı yok, yalnız test modeli ve belge. Önceki uzun doğrulamalarda üç rastgele dizi kırmızıydı; neden test modelindeydi (birden çok taksit kartında iptal ve iadenin ölçüsü), model düzeltildi, bütün testler baştan koşuldu.
 
 ## DENENEN / DENENMEYEN / BİLİNEN SINIRLAR
 

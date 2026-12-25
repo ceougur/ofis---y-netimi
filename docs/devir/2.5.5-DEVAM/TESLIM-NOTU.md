@@ -5,7 +5,7 @@ TASLAK (25.12.2026; [köşeli ayraçlar] koşu bitince dolar). Bu dosya arşiv i
 ## DENENEN (son aday)
 
 - Bütün birim ve API testleri, son kodda iki kez: UTC ile 9.383 / 9.383, İstanbul saatiyle 9.383 / 9.383; atlanan yok. (Bundan sonra programda yalnız üç raporun alt satırının görünümü değişti: aşağıda, ekran adımları.)
-- GitHub'da Linux ve Windows, Node 22 ve 24: [sayılar]. Uzun Doğrulama: [sayılar]. Windows kurulumu iki kez: [#106, #107].
+- GitHub'da Linux ve Windows, Node 22 ve 24: her birinde 9.389 / 9.389 test, atlanan yok (CI #1211 ve #1212). Uzun Doğrulama #7696: 27 işin 27'si yeşil. Windows kurulumu iki kez yeşil (#106, #107).
   Uzun Doğrulama'nın önceki koşularında üç rastgele dizi (tohum 3, 4 ve 5) kırmızı çıktı. Nedeni programda değil, sonucu denetleyen test modelindeydi: birden çok taksit kartı olan müşteride iptal ve iadenin ölçüsünü eksik biliyordu.
   Model düzeltildi, kalıcı testi eklendi; program kodu değişmedi ve bütün GitHub testleri baştan koşuldu. Bağımsız kontrol programda hata bulmadı; test modelinde üç dar eksik kaldığını buldu (birden çok taksit kartı olan müşteride: kartına fazla ödeme yapılmışsa iptalde ve iadede fazladan alarm; parası çok olan müşteride kartların küçülme sırası her zaman denetlenmiyor).
   Aynı program kodu, sıraya karşı daha sıkı olan önceki kuralla da koştu: tek kırmızı elle hesaplandı, program doğruydu. İptal ayrıca aşağıdaki ikiz karşılaştırmasıyla ölçüldü; modelin eksikleri 2.5.6'da kapanır (2.5.6 listesi B26).
