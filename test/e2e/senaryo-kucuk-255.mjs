@@ -789,9 +789,17 @@ await step("F5 kutusuna dokunmadan Notu Kaydet, öbür bilgisayarın notunu ezme
   await kaydet(a);
   await kaydet(b);
   ok(not() === "Not B", `F5-2 öbürü dokunmadan kaydetti; kayıtlı not: ${not()}`);
+  // Öbürü "Not B"yi görmeden yazınca sorulur (S-255-42; önceden sessizce üstüne yazılırdı, bak F5-9).
+  const DEGISTI = ".hof-modal-backdrop.is-visible:has-text('Bu Kaydın Notu Değişti')";
+  const birlikte = async q => {
+    const cikti = await q.waitForSelector(DEGISTI, { timeout: 8000 }).then(() => true, () => false);
+    if (cikti) await q.click(`${DEGISTI} [data-answer="yes"]`);
+    await uyu(900);
+    return cikti;
+  };
   await b.fill(KUTU, "Not C");
-  await kaydet(b);
-  ok(not() === "Not C", `F5-2 öbürü yazınca: ${not()}`);
+  await b.click("button:has-text('Notu Kaydet')");
+  ok((await birlikte(b)) && not() === "Not B\nNot C", `F5-2 öbürü yazınca sorulur, ikisi birlikte kaydedilir: ${JSON.stringify(not())}`);
 
   // F5-3: bağlantı kesikken kaydedilemeyen not, bağlantı gelince aynı kutuda yeniden basınca yazılır. (1) arada eşitleme dönmez, (2) döner ve tarayıcıya merkezdeki eski notu geri yazar.
   const NOTLAR = /\/api\/workspace\/case-notes/;
@@ -822,6 +830,8 @@ await step("F5 kutusuna dokunmadan Notu Kaydet, öbür bilgisayarın notunu ezme
     await q.unroute(NOTLAR);
   };
   const oncekiYaz = async (q, metin) => {
+    await tarayicida(q, not()); // yazan, merkezdeki son notu görerek yazar (görmeden yazan F5-9'da)
+    await baskaKayit(q);
     await q.fill(KUTU, metin);
     await kaydet(q);
     ok(not() === metin, `F5-4 ön koşul: ${metin} yazıldı (${not()})`);
@@ -831,7 +841,7 @@ await step("F5 kutusuna dokunmadan Notu Kaydet, öbür bilgisayarın notunu ezme
     await uyu(400);
     await kartAc(q);
   };
-  const tarayicida = (q, metin) => q.waitForFunction(([key, beklenen]) => JSON.parse(localStorage.getItem("hukuk-ofisi-notlar") || "{}")[key] === beklenen, ["2026/21", metin], { timeout: 20000 });
+  const tarayicida = (q, metin) => q.waitForFunction(([key, beklenen]) => JSON.parse(localStorage.getItem("hukuk-ofisi-notlar") || "{}")[key] === beklenen, ["2026/21", metin], { timeout: 20000 }).catch(async () => { throw new Error(`tarayıcıya "${metin}" gelmedi: ${await q.evaluate(() => localStorage.getItem("hukuk-ofisi-notlar"))}`); });
   await kesik(b, "Ayşe kesikken");
   await oncekiYaz(a, "Veli 2");
   await tarayicida(b, "Veli 2");
@@ -899,8 +909,135 @@ await step("F5 kutusuna dokunmadan Notu Kaydet, öbür bilgisayarın notunu ezme
     const yeniden = await kaydet(b);
     ok(not() === `${no} Y` && /Görüşme notu kaydedildi/.test(yeniden), `${no} yeniden basınca gitti: ${not()} · ${yeniden}`);
   }
+  // F5-9 (son inceleme Y-1): ikisi de aynı notu görürken A yazar, sonra B yazar. Yanlış kod: B'nin yazısı A'nınkini uyarısız siler (2.5.4 ve önceki aday). (1) birlikte kaydet, (2) vazgeç: A'nın notu
+  // durur, B'nin yazısı kutuda kalır, yeniden basmak da ezmez. Eşitleme A'nın notunu B'nin tarayıcısına getirmiş olsa da kutu eskisini gösterir.
+  for (const [no, esitlendi] of [["F5-9a", false], ["F5-9b", true]]) {
+    await ikisiDe(`Merkez ${no}`);
+    await a.fill(KUTU, `Merkez ${no} +A`);
+    await kaydet(a);
+    ok(not() === `Merkez ${no} +A`, `${no} ön koşul: A yazdı (${not()})`);
+    if (esitlendi) await tarayicida(b, `Merkez ${no} +A`);
+    await b.fill(KUTU, `Merkez ${no} +B`);
+    await b.click("button:has-text('Notu Kaydet')");
+    const cikti = await b.waitForSelector(DEGISTI, { timeout: 8000 }).then(() => true, () => false);
+    const yazi = cikti ? tek(await b.textContent(DEGISTI)) : "";
+    ok(cikti && yazi.includes(`Merkez ${no} +A`) && yazi.includes(`Merkez ${no} +B`) && not() === `Merkez ${no} +A`, `${no} B'ye sorulur, A'nın notu durur: ${yazi.slice(0, 260)} · ${not()}`);
+    if (!cikti) continue;
+    await shot(b, `${no}-degisti`);
+    if (!esitlendi) {
+      await b.click(`${DEGISTI} [data-answer="yes"]`);
+      await uyu(900);
+      ok(not() === `Merkez ${no} +A\nMerkez ${no} +B`, `${no} birlikte kaydedildi: ${JSON.stringify(not())}`);
+      ok((await b.inputValue(KUTU)) === `Merkez ${no} +A\nMerkez ${no} +B`, `${no} kutuda iki yazı da var`);
+    } else {
+      await b.click(`${DEGISTI} [data-answer="no"]`);
+      await uyu(500);
+      ok(not() === `Merkez ${no} +A` && (await b.inputValue(KUTU)) === `Merkez ${no} +B`, `${no} vazgeçince A'nın notu durur, B'nin yazısı kutuda: ${not()}`);
+      await b.click("button:has-text('Notu Kaydet')");
+      await uyu(900);
+      ok(not() === `Merkez ${no} +A`, `${no} yeniden basmak da ezmez: ${not()}`);
+      const acik = await b.$(DEGISTI);
+      if (acik) await b.click(`${DEGISTI} [data-answer="yes"]`);
+      await uyu(900);
+      ok(!acik || not() === `Merkez ${no} +A\nMerkez ${no} +B`, `${no} bu kez birlikte kaydedildi: ${JSON.stringify(not())}`);
+    }
+  }
   await a.context().close();
   await b.context().close();
+  await s.app.close();
+});
+
+// ---------- F6: Stoktan Satış'ta tam adı yazılıp listeden seçilmeyen ürün (son inceleme, s10-ekran1 B2) ----------
+// Sayılar elle: Bakır Boru 12,5 M, KDV %10. 2 × 30 = 60 + 6 = 66, stok 10,5 (bağlamayan kod: 60 + 12 = 72, stok 12,5). 3 × 40 = 120 + 12 = 132, stok 7,5. Hizmet 1 × 50 = 50 + 10 = 60.
+// Yanlış kod: ad + Tab'ı bağlamayan (1.) · kaydetmeden önce bağlanmayı beklemeyen (2.) · aynı adlı iki üründen birini seçen (3.) · eksik yazılan adı da bağlayan (4.) · Hizmet Satışı'nda bağlayan (5.).
+await step("F6 Stoktan Satış: tam adı yazılıp Tab'a basılan ürün bağlanır, stoktan düşer", async () => {
+  const s = await sunucu("stok-ad");
+  const urun = (name, unit, openingQty, extra = {}) => must(`ürün ${name} ${unit}`, s.api.post("/api/workspace/stock", { name, unit, openingQty, unitPrice: "20", ...extra }));
+  const boru = await urun("Bakır Boru", "M", "12,5", { code: "BOR-2", vatRate: "10" });
+  const vidalar = [await urun("Vida", "Adet", "100"), await urun("Vida", "Kg", "5")];
+  const alici = await must("cari", s.api.post("/api/workspace/accounts", { name: "Numara İki", type: "customer" }));
+  const stok = async item => (await must("stok", s.api.get(`/api/workspace/stock/${item.id}`))).qty;
+  const p = await giris(s, "admin", PASS);
+  p.on("dialog", dialog => dialog.accept().catch(() => {})); // kaydedilmemiş formla sayfa yenilenir
+  const kapat = async () => {
+    await p.goto(`${s.base}/`, { waitUntil: "load" });
+    await p.waitForFunction(() => window.HOF?.user && window.HOF.invoices && document.querySelector("#hof-sidecard, #hof-start"), null, { timeout: 60000 });
+  };
+  const alan = f => `${TOP} [data-l="0"][data-f="${f}"]`;
+  const formAc = async scenario => {
+    await p.evaluate(a => window.HOF.invoices.newFor({ side: "sale", account: a }), { id: alici.id, name: "Numara İki" });
+    await p.waitForSelector(`${TOP} [data-scenario="${scenario}"]`);
+    await p.click(`${TOP} [data-scenario="${scenario}"]`);
+    await p.waitForSelector(`${TOP} [data-totals]`);
+    await uyu(400);
+  };
+  const adYaz = async ad => {
+    await p.click(alan("name"));
+    await p.keyboard.type(ad, { delay: 45 });
+  };
+  const satir = () => p.evaluate(sel => { const oku = f => document.querySelector(sel.replace("%", f)); return { ad: oku("name").value, kdv: oku("vatRate").value, birim: oku("unit").value, bagli: oku("unit").readOnly, odak: document.activeElement?.dataset?.f || "" }; }, `${TOP} [data-l="0"][data-f="%"]`);
+  const kaydet = async () => {
+    const once = s.app.store.get("SELECT COUNT(*) AS n FROM invoices").n;
+    await p.click(`${TOP} [data-act="issue"]`);
+    await p.waitForSelector(`${TOP} [data-answer="yes"]`);
+    await p.click(`${TOP} [data-answer="yes"]`);
+    for (let i = 0; i < 80 && s.app.store.get("SELECT COUNT(*) AS n FROM invoices").n === once; i += 1) await uyu(100);
+    await uyu(500);
+    const row = s.app.store.get("SELECT payable_total AS payable, COUNT(*) OVER () AS n FROM invoices ORDER BY rowid DESC LIMIT 1");
+    await kapat();
+    return [row.n - once, row.payable];
+  };
+  // 1) ad + Tab
+  await formAc("goods_sale");
+  await adYaz("Bakır Boru");
+  await p.keyboard.press("Tab");
+  await uyu(900);
+  let durum = await satir();
+  ok(durum.bagli && durum.kdv === "10" && durum.birim === "M" && durum.odak !== "name", `F6-1 ad + Tab ürünü bağlar: ${JSON.stringify(durum)}`);
+  await p.fill(alan("qty"), "2");
+  await p.fill(alan("unitPrice"), "30");
+  await p.keyboard.press("Tab");
+  await uyu(600);
+  await shot(p, "f6-ad-tab");
+  let sonuc = await kaydet();
+  ok(sonuc[0] === 1 && sonuc[1] === 66 && (await stok(boru)) === 10.5, `F6-1 kayıt: ${sonuc.join(" fatura, ")} TL, stok ${await stok(boru)} (beklenen 66 ve 10,5)`);
+  // 2) miktar ve fiyat önce, ad en son; yanıt yavaşken hemen Faturayı Kaydet
+  await formAc("goods_sale");
+  await p.fill(alan("qty"), "3");
+  await p.fill(alan("unitPrice"), "40");
+  const yavas = async route => { await uyu(700); await route.continue(); };
+  await p.route(/\/api\/workspace\/invoices\/items/, yavas);
+  await adYaz("bakır boru");
+  sonuc = await kaydet();
+  await p.unroute(/\/api\/workspace\/invoices\/items/);
+  ok(sonuc[0] === 1 && sonuc[1] === 132 && (await stok(boru)) === 7.5, `F6-2 ad en son yazılıp hemen kaydedildi: ${sonuc.join(" fatura, ")} TL, stok ${await stok(boru)} (beklenen 132 ve 7,5)`);
+  // 3) aynı adlı iki ürün: program seçmez
+  await formAc("goods_sale");
+  await adYaz("Vida");
+  await p.keyboard.press("Tab");
+  await uyu(900);
+  durum = await satir();
+  ok(!durum.bagli && durum.ad === "Vida", `F6-3 aynı adlı iki üründen biri seçilmez: ${JSON.stringify(durum)}`);
+  // 4) adın bir parçası
+  await p.fill(alan("name"), "");
+  await adYaz("Bakır");
+  await p.keyboard.press("Tab");
+  await uyu(900);
+  durum = await satir();
+  ok(!durum.bagli && durum.ad === "Bakır", `F6-4 eksik yazılan ad bağlanmaz: ${JSON.stringify(durum)}`);
+  await kapat();
+  // 5) Hizmet Satışı
+  await formAc("service_sale");
+  await adYaz("Bakır Boru");
+  await p.keyboard.press("Tab");
+  await uyu(900);
+  durum = await satir();
+  await p.fill(alan("unitPrice"), "50");
+  await p.keyboard.press("Tab");
+  await uyu(600);
+  sonuc = await kaydet();
+  ok(!durum.bagli && sonuc[1] === 60 && (await stok(boru)) === 7.5 && (await stok(vidalar[0])) === 100 && (await stok(vidalar[1])) === 5, `F6-5 Hizmet Satışı stoktan düşmez: ${JSON.stringify(durum)} · ${sonuc.join(" fatura, ")} TL · stok ${await stok(boru)}`);
+  await p.context().close();
   await s.app.close();
 });
 

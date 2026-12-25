@@ -2206,6 +2206,13 @@
         if (code && !line.itemId && (!String(line.name || "").trim() || line.name === line.pickedName)) pickByCode(Number(target.dataset.l), code, { leave: true });
         return scheduleCalc(0);
       }
+      // Ad kutusundan Tab / tıklamayla çıkılınca da (yalnız Enter ya da listeden değil) tam adı yazılan ürün bağlanır; yoksa satır stoksuz hizmet kalemi olarak kalıyor, stok düşmüyordu. (Stoğa Mal Alışı'nda bunun DİKKAT uyarısı var.)
+      if (target.dataset.f === "name" && form.scenario === "goods_sale" && !line.itemId && !line.newItem && !String(line.code || "").trim() && target.value.trim()) {
+        const pick = pickByName(Number(target.dataset.l), target.value.trim()).finally(() => {
+          if (form.pickPending === pick) form.pickPending = null;
+        });
+        form.pickPending = pick;
+      }
       if (target.dataset.f === "vatRate") {
         if (target.value !== "0") line.exemptionCode = "";
         else line.more = true;
@@ -2325,6 +2332,24 @@
       else body()?.querySelector(`[data-l="${Number(target.dataset.l) + 1}"][data-f="name"]`)?.focus();
     }
     if (event.key === "Enter" && target.closest?.("li[data-original]")) attachOriginal(target.closest("li[data-original]").dataset.original);
+  }
+  /** Tam adı yazılmış TEK ürün satıra bağlanır; aynı adda birden çok ürün varsa ya da satır bu arada değiştiyse dokunulmaz. Odak kullanıcının gittiği yerde kalır. */
+  async function pickByName(index, name) {
+    const form = view.form;
+    const plain = value => String(value || "").trim().toLocaleLowerCase("tr-TR");
+    let items = [];
+    try {
+      items = (await HOF.api(`/api/workspace/invoices/items?q=${encodeURIComponent(name)}`)).items;
+    } catch {
+      return;
+    }
+    const same = items.filter(item => plain(item.name) === plain(name));
+    const line = view.form === form ? form.lines[index] : null;
+    const list = body()?.querySelector(`[data-hits="${index}"]`);
+    if (!line || !list || same.length !== 1 || line.itemId || line.newItem || plain(line.name) !== plain(name)) return;
+    list.dataset.items = JSON.stringify(items);
+    const active = document.activeElement;
+    pickItem(index, same[0].id, { focus: !active || active === document.body });
   }
   // leave (UI4): kod kutusundan Tab / tıklamayla çıkıldı — liste açılmaz; eşleşme yoksa satırda not; odak kullanıcının gittiği yerde kalır (aynı
   // kalemin ad kutusuna geçtiyse Enter'daki gibi Miktar'a). Enter ile aynı kod için süren arama tekrarlanmaz.
@@ -2564,9 +2589,10 @@
     if (error) error.textContent = "";
     // v2.0.23 (2. gözden geçirme): yük, bekleyen hesap ve "Tamamı Peşin" bitmeden kuruluyordu (sunucu yavaşken ekranda peşin
     // görünen fatura 0 peşinle kaydedildi). Önce ikisi biter, kayıt ekranda görünenle yapılır.
-    if (form.payPending || calcPending || calcRunning) {
+    if (form.payPending || form.pickPending || calcPending || calcRunning) {
       form.busy = true;
       try {
+        if (form.pickPending) await form.pickPending;
         if (form.payPending) await form.payPending.catch(() => null);
         await flushCalc();
       } finally {

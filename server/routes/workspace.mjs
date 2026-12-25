@@ -875,7 +875,14 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
     const body = await readJson(req);
     const key = liveCaseKey(caseKeyOf(params.key));
     const note = limited(body.note ?? "", 10_000, "Not");
-    const old = store.get("SELECT note, version FROM case_notes WHERE case_key = ?", key);
+    const old = store.get("SELECT note, version, updated_by AS updatedBy, updated_at AS updatedAt FROM case_notes WHERE case_key = ?", key);
+    // 2.5.5 (son inceleme Y-1): base, yazanın kutusunda açılışta duran nottur. Kayıtlı not o değilse bu arada başka biri yazmıştır: üzerine yazılmaz, kayıtlı not döner (istemci ikisini birlikte
+    // kaydetmeyi önerir). Boş not kaybedilecek bir şey değildir; kutuda tablonun kendi metni duruyor olabilir. base göndermeyen eski istemci önceki gibi yazar.
+    const plain = value => text(value).replace(/\r\n/g, "\n");
+    if (typeof body.base === "string" && old?.note && plain(old.note) !== plain(body.base) && plain(old.note) !== plain(note)) {
+      const writer = store.get("SELECT display_name AS name FROM users WHERE id = ?", old.updatedBy || "")?.name || "";
+      throw new HttpError(409, "Bu kaydın notu bu arada değişti; üzerine yazılmadı.", { code: "case-note-stale", note: old.note, by: writer, at: old.updatedAt });
+    }
     const version = (old?.version || 0) + 1;
     store.run("INSERT INTO case_notes (case_key, note, version, updated_by, updated_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(case_key) DO UPDATE SET note = excluded.note, version = excluded.version, updated_by = excluded.updated_by, updated_at = excluded.updated_at", key, note, version, user.id, now());
     audit(user, "case.status_note.updated", key, { caseKey: key, previous: old?.note ?? null, length: note.length });
