@@ -36,7 +36,7 @@ export function yazimRasgele(code, no) {
 export const izi = (code, no) => `Doldurma ${code}-${String(no).padStart(7, "0")}`;
 
 /** Bir doldurma yazımı: uç, gövde ve beklenen para etkisi (yalnız İSTEKTEN; programın yanıtı okunmaz — tasarım §1 madde 6). */
-export function yazim(code, no, { cariler, urunler, hesaplar, bas }) {
+export function yazim(code, no, { cariler, urunler, hesaplar, bas, bugun }) {
   const { next, rand, pick } = yazimRasgele(code, no);
   const date = addDays(bas, rand(1, 360));
   const note = izi(code, no);
@@ -62,9 +62,10 @@ export function yazim(code, no, { cariler, urunler, hesaplar, bas }) {
     const to = pick(hesaplar.filter(id => id !== from));
     return { tur: "bankalar arası transfer", url: "/api/workspace/bank/transfers", body: { accountId: from, toAccountId: to, amount: amountText(amount), date, description: note, similarOk: true, requestId }, etki: [[from, -amount], [to, amount]] };
   }
-  // Peşin satış faturası (KDV dahil toplam = fiyat × 1,20; fiyat 5 TL'nin katı → kuruşsuz).
+  // Peşin satış faturası (KDV dahil toplam = fiyat × 1,20; fiyat 5 TL'nin katı → kuruşsuz). Tarih parçanın iş günü: aynı seride eski tarihli belge
+  // numara / tarih sırası gereği reddedilir (400 chronology).
   const price = rand(1, 40) * 5;
-  return { tur: "peşin satış faturası", url: "/api/workspace/invoices", body: { kind: "sale", accountId: pick(cariler), issueDate: date, note, lines: [{ itemId: pick(urunler), name: "", qty: 1, unitPrice: price, discountRate: 0, vatRate: 20 }], payment: { cash: [{ amount: (price * 120) / 100, method: "cash" }], cheques: [], endorse: [], rest: "open" }, force: true, requestId }, etki: [["kasa", price * 120]] };
+  return { tur: "peşin satış faturası", url: "/api/workspace/invoices", body: { kind: "sale", accountId: pick(cariler), issueDate: bugun, note, lines: [{ itemId: pick(urunler), name: "", qty: 1, unitPrice: price, discountRate: 0, vatRate: 20 }], payment: { cash: [{ amount: (price * 120) / 100, method: "cash" }], cheques: [], endorse: [], rest: "open" }, force: true, requestId }, etki: [["kasa", price * 120]] };
 }
 
 const yeniDefter = () => ({ sonNo: 0, kasa: 0, hesaplar: {}, tamam: {}, ret: {}, retNo: [], cariler: [], urunler: [], hiz: [] });
@@ -95,11 +96,11 @@ async function hazirlik(code, api, info, bas) {
   for (let i = 0; i < URUN; i += 1) L.urunler.push(need(await api.post("/api/workspace/stock", { kind: "product", name: `Ölçek Ürünü ${code}-${String(i + 1).padStart(3, "0")}`, unit: "Adet", unitPrice: 5 * (1 + (i % 40)), vatRate: 20, openingQty: 1000, openingDate: bas }), `ürün ${i}`).id);
 }
 
-async function doldur(code, api, file, info, { hedef, bas, esz, bitis }) {
+async function doldur(code, api, file, info, { hedef, bas, bugun, esz, bitis }) {
   const L = info.defter;
   const hesaplar = Object.keys(info.motor.hesaplar).filter(id => info.vadesiz.includes(id));
   if (hesaplar.length < 2) throw new Error(`${code}: doldurma için iki vadesiz hesap yok`);
-  const ortam = { cariler: L.cariler, urunler: L.urunler, hesaplar, bas };
+  const ortam = { cariler: L.cariler, urunler: L.urunler, hesaplar, bas, bugun };
   let satir = (await countMoney(file)).money;
   const basladi = performance.now();
   while (satir < hedef && Date.now() < bitis) {
@@ -151,7 +152,7 @@ export function izDenetimi(file, code, defter) {
     let yabanci = 0;
     const on = `Doldurma ${code}-`;
     const live = table => (db.prepare(`PRAGMA table_info(${table})`).all().some(row => row.name === "deleted_at") ? " AND deleted_at IS NULL" : "");
-    for (const sql of [`SELECT note AS iz FROM account_entries WHERE note LIKE '${on}%'${live("account_entries")}`, `SELECT note AS iz FROM invoices WHERE note LIKE '${on}%' AND status = 'issued'${live("invoices")}`, `SELECT description AS iz FROM fin_events WHERE description LIKE '${on}%' AND status = 'active' AND type IN (${"'fee','transfer'"})`]) {
+    for (const sql of [`SELECT note AS iz FROM account_entries WHERE note LIKE '${on}%'${live("account_entries")}`, `SELECT note AS iz FROM invoices WHERE note LIKE '${on}%' AND status = 'issued'${live("invoices")}`, `SELECT description AS iz FROM fin_events WHERE description LIKE '${on}%' AND status = 'active' AND type IN ('fee', 'transfer')`]) {
       for (const row of db.prepare(sql).iterate()) {
         const no = Number(row.iz.slice(on.length));
         if (Number.isInteger(no) && no > 0 && no <= defter.sonNo) sayim[no] += 1;
@@ -280,7 +281,7 @@ async function main() {
   const files = Object.fromEntries(companyFiles(dataDir).map(company => [company.code, company]));
   const once = Object.fromEntries(Object.entries(info.sirketler).map(([code, s]) => [code, s.defter.sonNo]));
   const uretimBasladi = performance.now();
-  for (const code of ["002", "001"]) info.sirketler[code].satir = await doldur(code, scoped(client, files[code].id), files[code].file, info.sirketler[code], { hedef: hedef[code], bas, esz, bitis });
+  for (const code of ["002", "001"]) info.sirketler[code].satir = await doldur(code, scoped(client, files[code].id), files[code].file, info.sirketler[code], { hedef: hedef[code], bas, bugun: addDays(info.gun, info.parca), esz, bitis });
   const uretimSn = Math.round((performance.now() - uretimBasladi) / 1000);
   info.tamam = ["001", "002"].every(code => info.sirketler[code].satir >= hedef[code]);
   info.hedef = hedef;

@@ -33,3 +33,5 @@ process.on("message", async message => {
     process.send({ cmd: "closed" }, () => process.exit(0));
   }
 });
+// Ölçümü süren süreç düşerse sunucu da kapanır (sahipsiz süreç kalmaz).
+process.on("disconnect", () => process.exit(0));
