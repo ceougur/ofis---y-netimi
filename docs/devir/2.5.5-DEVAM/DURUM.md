@@ -6,15 +6,15 @@
 - 24.12 20:55, AYNEN: "Ekran başında olmadığım sürede soruna 5 dk içinde cevap vermezsem baş mimar kararını, önerini uygula" (sınırlar: master, yayın, canlı servisler, müşteri / kimlik bilgisi, para kuralı ve fren sorusu HARİÇ). 05:49, AYNEN: "artık durma devam et, ajanlarıda başlat".
 - Verilen tahmin (TSİ): yerel son testler ≈ 17.00 · GitHub gece yarısına doğru · paket 26 Aralık sabahı, onayıyla. Kayarsa hemen yazılır.
 - SÖZ: devredilmiş BÜYÜK dosyayla devir → yedek → geri yükleme tatbikatının sonucu ayrıca yazılır (SON-ADAY §5 madde 15).
-- YANIT BEKLEYEN (acele değil): S-255-38 (öneri A: 2.5.6'da) · ayrı güvenlik işinin canlıya alınacağı gün · iki yayın metnini GitHub'da yapıştırması (görev #130).
+- YANIT BEKLEYEN (acele değil): S-255-38 (öneri A: 2.5.6'da) · Cloudflare panelinde istek sınırı (isteğe bağlı, kullanıcı yapar) · iki yayın metnini GitHub'da yapıştırması (görev #130).
 
 ## AĞAÇLAR (`/root/destek-ortam/ana-yk/`)
-- `duzelt-255` = son kod, dal claude/ajan-255-duzelt-ana, uç 869a7c801. `aday9-255` = ADAY (dal claude/ajan-255-aday-ana, uç hâlâ 8499a3f30): dk-inceleme-3 temizse `git merge --ff-only`, gönderilir.
+- `aday-son` = SON ADAY (yalnız YEREL, 285c4bd35 = 869a7c801 + mobil kapı b3072f060 + program parçası; program parçası 2.5.5 GitHub'a giderken gönderilir). `duzelt-255` = dal claude/ajan-255-duzelt-ana, uç b3072f060. `aday9-255` = ADAY (dal claude/ajan-255-aday-ana, uç hâlâ 8499a3f30): dk-inceleme-3 temizse `git merge --ff-only`, gönderilir.
 - `model-255`, `dar-aef` (aef06d96a), `eski-8499`: karşılaştırma kopyaları; iş bitince `git worktree remove`. `para254-kapi` tam testin ağacı.
 
 ## Süren (arka plan)
-1. Tam test a15-utc (869a7c801; `para254-tmp/kapi/a15-utc/ozet-a15-utc.txt`; ≈ 80 dk). Ardından aynı commit'in İstanbul koşusu (`tam-ist`, 21:00 UTC'yi geçmez).
-2. `senaryo-kucuk-255`, `senaryo-gider-odemesi-255` tamamı (`ek-tmp/dk2/e2e/`).
+1. Tam test a16-utc (285c4bd35; `para254-tmp/kapi/a16-utc/ozet-a16-utc.txt`; 06:33 UTC'de başladı, ≈ 80 dk). Ardından aynı commit'in İstanbul koşusu (`tam-ist`, 21:00 UTC'yi geçmez).
+2. Yedek tatbikatı, 2.5.5 devri yolu (`ek-tmp/tatbikat/a255.txt`; betik ana yedekte `255-ara1/tatbikat/`); sonra 2.5.4 devri yolu (`kos.sh a254 <duzelt-255> <v254-agac>`). `senaryo-kucuk-255` 188 / 188 ve `senaryo-gider-odemesi-255` 123 / 123 BİTTİ.
 3. dk-inceleme-3 (Workflow wf_56e65615-f20; dallar claude/ajan-255-dk-inceleme-3-<geri|belge>); yeniden BAŞLATILMAZ.
 
 ## Sırayla
