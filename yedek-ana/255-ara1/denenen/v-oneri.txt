@@ -1,0 +1,55 @@
+V1.01 acilis | KDV 1000 · Muh 0 · Diğer 1000 · top 1000 · ayrılmadı 1000 · Mizan360 1000 
+V1.02 stopaj 200 | KDV 800 · Muh 0 · Diğer 800 · top 800 · ayrılmadı 800 · Mizan360 800 
+V1.03 KDV 300 (yarim) | KDV 500 · Muh 0 · Diğer 500 · top 500 · ayrılmadı 500 · Mizan360 500 
+V1.04 KDV 500 | KDV 0 · Muh 0 · Diğer 0 · top 0 · ayrılmadı 0 · Mizan360 0 
+V1.05 Ocak mahsubu 400 | KDV 400 · Muh 0 · Diğer 400 · top 400 · ayrılmadı 0 · Mizan360 400 
+V1.06 olmayan stopaj 400 | KDV 400 · Muh 0 · Diğer 400 · top 400 · ayrılmadı 0 · Mizan360 400 SORDU(tax-exceeds: Muhtasar ve Stopaj için ödenecek vergi bakiyesi (360) 0,00 TL; ödenen 400,00 TL bu bakiyeyi aşı)
+V1 mutabakat | [true,0,[]]
+V1t KDV once.01 KDV 800 | KDV 200 · Muh 0 · Diğer 200 · top 200 · ayrılmadı 200 · Mizan360 200 
+V1t KDV once.02 stopaj 200 | KDV 0 · Muh 0 · Diğer 0 · top 0 · ayrılmadı 0 · Mizan360 0 
+V1t KDV once mutabakat | [true,0,[]]
+V3a kira ayin 1i.01 01-06 kira | KDV 1000 · Muh 200 · Diğer 1200 · top 1200 · ayrılmadı 1000 · Mizan360 1200 
+V3a kira ayin 1i.02 01-26 Stopaj 200 öde | KDV 800 · Muh 200 · Diğer 1000 · top 1000 · ayrılmadı 800 · Mizan360 1000 
+V3a kira ayin 1i.03 01-28 k800 | KDV 0 · Muh 200 · Diğer 200 · top 200 · ayrılmadı 0 · Mizan360 200 
+V3a kira ayin 1i.04 01-31 satis | KDV 0 · Muh 200 · Diğer 200 · top 200 · ayrılmadı 0 · Mizan360 200 
+V3a kira ayin 1i.05 02-01 kira | KDV 0 · Muh 400 · Diğer 400 · top 400 · ayrılmadı 0 · Mizan360 400 
+V3a kira ayin 1i.06 02-05 m2027-01 | KDV 400 · Muh 400 · Diğer 800 · top 800 · ayrılmadı 0 · Mizan360 800 
+V3a kira ayin 1i.07 02-26 Stopaj 200 öde | KDV 400 · Muh 200 · Diğer 600 · top 600 · ayrılmadı 0 · Mizan360 600 
+V3a kira ayin 1i.08 02-28 k400 | KDV 0 · Muh 200 · Diğer 200 · top 200 · ayrılmadı 0 · Mizan360 200 
+V3a kira ayin 1i.09 02-28 satis | KDV 0 · Muh 200 · Diğer 200 · top 200 · ayrılmadı 0 · Mizan360 200 
+V3a kira ayin 1i.10 03-01 kira | KDV 0 · Muh 400 · Diğer 400 · top 400 · ayrılmadı 0 · Mizan360 400 
+V3a kira ayin 1i.11 03-05 m2027-02 | KDV 400 · Muh 400 · Diğer 800 · top 800 · ayrılmadı 0 · Mizan360 800 
+V3a kira ayin 1i.12 03-26 Stopaj 200 öde | KDV 400 · Muh 200 · Diğer 600 · top 600 · ayrılmadı 0 · Mizan360 600 
+V3a kira ayin 1i.13 03-28 k400 | KDV 0 · Muh 200 · Diğer 200 · top 200 · ayrılmadı 0 · Mizan360 200 
+V3a kira ayin 1i.14 04-26 Stopaj 200 öde | KDV 0 · Muh 0 · Diğer 0 · top 0 · ayrılmadı 0 · Mizan360 0 
+V3a kira ayin 1i mutabakat | [true,0,[]]
+V3b kira ay sonu.01 01-26 Stopaj 200 öde | KDV 800 · Muh 0 · Diğer 800 · top 800 · ayrılmadı 800 · Mizan360 800 
+V3b kira ay sonu.02 01-28 k800 | KDV 0 · Muh 0 · Diğer 0 · top 0 · ayrılmadı 0 · Mizan360 0 
+V3b kira ay sonu.03 01-30 kira | KDV 0 · Muh 200 · Diğer 200 · top 200 · ayrılmadı 0 · Mizan360 200 
+V3b kira ay sonu.04 01-31 satis | KDV 0 · Muh 200 · Diğer 200 · top 200 · ayrılmadı 0 · Mizan360 200 
+V3b kira ay sonu.05 02-05 m2027-01 | KDV 400 · Muh 200 · Diğer 600 · top 600 · ayrılmadı 0 · Mizan360 600 
+V3b kira ay sonu.06 02-26 Stopaj 200 öde | KDV 400 · Muh 0 · Diğer 400 · top 400 · ayrılmadı 0 · Mizan360 400 
+V3b kira ay sonu.07 02-27 kira | KDV 400 · Muh 200 · Diğer 600 · top 600 · ayrılmadı 0 · Mizan360 600 
+V3b kira ay sonu.08 02-28 k400 | KDV 0 · Muh 200 · Diğer 200 · top 200 · ayrılmadı 0 · Mizan360 200 
+V3b kira ay sonu.09 02-28 satis | KDV 0 · Muh 200 · Diğer 200 · top 200 · ayrılmadı 0 · Mizan360 200 
+V3b kira ay sonu.10 03-05 m2027-02 | KDV 400 · Muh 200 · Diğer 600 · top 600 · ayrılmadı 0 · Mizan360 600 
+V3b kira ay sonu.11 03-26 Stopaj 200 öde | KDV 400 · Muh 0 · Diğer 400 · top 400 · ayrılmadı 0 · Mizan360 400 
+V3b kira ay sonu.12 03-28 k400 | KDV 0 · Muh 0 · Diğer 0 · top 0 · ayrılmadı 0 · Mizan360 0 
+V3b kira ay sonu.13 03-30 kira | KDV 0 · Muh 200 · Diğer 200 · top 200 · ayrılmadı 0 · Mizan360 200 
+V3b kira ay sonu.14 04-26 Stopaj 200 öde | KDV 0 · Muh 0 · Diğer 0 · top 0 · ayrılmadı 0 · Mizan360 0 
+V3b kira ay sonu mutabakat | [true,0,[]]
+V4 Diger.01 Diğer 1000 | KDV 1000 · Muh 0 · Diğer 0 · top 0 · ayrılmadı 0 · Mizan360 0 
+V4 Diger.02 Ocak mahsubu 400 | KDV 1400 · Muh 0 · Diğer 400 · top 400 · ayrılmadı 400 · Mizan360 400 
+V4 Diger mutabakat | [true,0,[]]
+V5 fazla.01 KDV 900 (800 + 100 fazla) | KDV 100 · Muh 0 · Diğer 100 · top 100 · ayrılmadı 100 · Mizan360 100 
+V5 fazla.02 stopaj 200 | KDV 100 · Muh 0 · Diğer 100 · top 100 · ayrılmadı 100 · Mizan360 100 SORDU(tax-exceeds: Muhtasar ve Stopaj için ödenecek vergi bakiyesi (360) 100,00 TL; ödenen 200,00 TL bu bakiyeyi a)
+V5 fazla mutabakat | [true,0,[]]
+V7 yenile.01 yarim | KDV 650 · Muh 0 · Diğer 650 · top 650 · ayrılmadı 650 · Mizan360 650 
+V7 durum | done
+V7 yenilendi (yeniden acildi) | KDV 500 · Muh 150 · Diğer 650 · top 650 · ayrılmadı 0 · Mizan360 650[{"id":"devir-2026-vergi-360-kdv","minor":-80000},{"id":"devir-2026-vergi-360-muhtasar","minor":-20000}]
+V7 stopaj 150 | KDV 500 · Muh 0 · Diğer 500 · top 500 · ayrılmadı 0 · Mizan360 500
+V7 fazla stopaj | SORDU(tax-exceeds: Muhtasar ve Stopaj için ödenecek vergi bakiyesi (360) 0,00 TL; ödenen 1,00 TL bu bakiyeyi aşıyo)
+V7 KDV 500 | KDV 0 · Muh 0 · Diğer 0 · top 0 · ayrılmadı 0 · Mizan360 0
+V7 yenile mutabakat | [true,0,[]]
+TAMAM | 1
+CIKIS 0

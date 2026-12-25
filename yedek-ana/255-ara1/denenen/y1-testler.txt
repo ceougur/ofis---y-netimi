@@ -1,0 +1,284 @@
+▶ 2.5.5 — şüpheli müşteride faturayı aşan bağlı tahsilat (S-255-19 = A)
+  ✔ 1 — iki fatura da şüpheli (kullanıcının örneği): ilkine 800 (49.938189ms)
+  ✔ 2 — aynı düzende ikinciye 800 (31.537601ms)
+  ✔ 3 — şüpheli yalnız eski faturada: yenisine 800 (21.904259ms)
+  ✔ 4 — başka normal borcu yetiyor (önceden de kabul; değişmez) (27.757086ms)
+  ✔ 5 — iki şüpheli kayıt: aşan 250 en eski kayıttan (56.543859ms)
+  ✔ 6 — önce bağsız 100, sonra yenisine 700 (31.343042ms)
+  ✔ 7 — ilk faturada iade var (önceden de doğru) (98.892437ms)
+  ✔ 8 — tam faturanın açığı kadar (değişmez) (73.458913ms)
+  ✔ 10 — faturanın 200'ü şüpheli, normal borç 100 eksik: şüpheliden 200 + 100 (63.229397ms)
+  ✔ 11 — normal borcu kısmen yetiyor: 100 normalden, eksik 100 şüpheliden (25.381347ms)
+  ✔ 12 — iade şüpheliden zaten düşmüş: aşan kısım ikinci kez düşmez (24.978165ms)
+  ✔ 9 — art arda iki bağlı tahsilat (25.6556ms)
+  ✔ RET değişmez: carinin bütün borcunu aşan (S193 = C) (42.192532ms)
+  ✔ RET değişmez: 'Normal Cari Hesaba İşle' işaretli (S56 = A) (22.299756ms)
+  ✔ RET değişmez: çek (S181 = B: evrakın fazlası 120'de kalır) (162.962456ms)
+  ✖ BİLİNEN SINIR: geriye tarihli tahsilat, sonraki tahsilat normal borcu azaltmışsa 2.5.4'teki gibi reddedilir (o günün normal borcu yetiyordu) (169.947591ms)
+  ✖ düzeltme, silme ve geri yükleme aynı sonucu verir; Mutabakat Testi temiz (811.263922ms)
+✖ 2.5.5 — şüpheli müşteride faturayı aşan bağlı tahsilat (S-255-19 = A) (8976.052936ms)
+▶ 2.5.5 — v2.5.4 ile yazılmış, faturayı aşan bağlı tahsilat aynı kalır
+  ✔ şüpheli kalan ve bakiye değişmez, Mutabakat Testi temiz; carilere kayıt girilebilir (3775.304963ms)
+✔ 2.5.5 — v2.5.4 ile yazılmış, faturayı aşan bağlı tahsilat aynı kalır (3775.666763ms)
+▶ 2.5.5 para-1 — borç sırası devredilmemiş ikizle aynı
+  ✔ (P01) devredilmemiş: üçüncü taksite yazılmış tahsilat (2.393711ms)
+  ✔ (P02) devredilmemiş: P01 + 10.01 birinci taksite 300 (0.374141ms)
+  ✔ (P03) devredilmemiş: taksite kısmi tahsilat, birinciye tahsilat, Taksit İadesi (0.126322ms)
+  ✔ (P04) devredilmemiş: bağsız tahsilat, ikinciye tahsilat, Taksit İadesi (0.112427ms)
+  ✔ (P05) devredilmemiş: bağsız tahsilat, kart yeni yılda ileri dağıtılır (0.24472ms)
+  ✔ (P06) devredilmemiş: üç kart, ilk kart ileri dağıtılır (0.213818ms)
+  ✔ (P07) devredilmemiş: aynı günün üç borcu, şüpheli, bağsız tahsilat (0.210129ms)
+  ✔ (P08) devredilmemiş: şüpheli, kart ileri dağıtılır (0.16281ms)
+  ✔ (P10) devredilmemiş: iki kart, bağsız tahsilat, ikinci kart ileri, karttan tahsilat (0.483008ms)
+  ✔ (P12) devredilmemiş: üçüncü taksite tahsilat, şüpheli konur ve yeni yılda çıkarılır (0.313007ms)
+  ✔ (P13) devredilmemiş: kapanmış fatura, devirden önce yazılmış bağlı tahsilat, ikinci taksite tahsilat (0.353876ms)
+  ✔ (P16) devredilmemiş: taksitli fatura, ikinci taksite tahsilat, satıştan iade (0.134111ms)
+  ✔ (P17) devredilmemiş: iki fatura, iki şüpheli kayıt, bağsız tahsilat (gerileme) (0.069467ms)
+  ✔ (P18) devredilmemiş: kapanmış faturaya yeni yılda iade (gerileme) (0.171107ms)
+  ✔ (P21) devredilmemiş: devirden önce yazılmış bağlı tahsilat, sonra iade (gerileme) (0.143052ms)
+  ✔ (P22) devredilmemiş: faturasız borcun yaşı (gerileme) (0.091175ms)
+  ✔ (P30) devredilmemiş: alınmış çek yeni yılda karşılıksız (S11: kilitli Aralık'ın kapanışı değişmez) (0.095294ms)
+  ✔ (P47) devredilmemiş: Mevcut Borç kartının günü kapsadığı borçtan eski (0.070678ms)
+  ✔ (P38) devredilmemiş: başka olay yok: geçmiş okunmaz (0.105013ms)
+  ✔ (P01) devirli: üçüncü taksite yazılmış tahsilat (0.085156ms)
+  ✔ (P02) devirli: P01 + 10.01 birinci taksite 300 (0.17013ms)
+  ✔ (P03) devirli: taksite kısmi tahsilat, birinciye tahsilat, Taksit İadesi (0.08392ms)
+  ✔ (P04) devirli: bağsız tahsilat, ikinciye tahsilat, Taksit İadesi (0.067429ms)
+  ✔ (P05) devirli: bağsız tahsilat, kart yeni yılda ileri dağıtılır (0.068552ms)
+  ✔ (P06) devirli: üç kart, ilk kart ileri dağıtılır (0.060257ms)
+  ✔ (P07) devirli: aynı günün üç borcu, şüpheli, bağsız tahsilat (0.065629ms)
+  ✔ (P08) devirli: şüpheli, kart ileri dağıtılır (0.067212ms)
+  ✔ (P10) devirli: iki kart, bağsız tahsilat, ikinci kart ileri, karttan tahsilat (0.107071ms)
+  ✔ (P12) devirli: üçüncü taksite tahsilat, şüpheli konur ve yeni yılda çıkarılır (0.272762ms)
+  ✔ (P13) devirli: kapanmış fatura, devirden önce yazılmış bağlı tahsilat, ikinci taksite tahsilat (0.081504ms)
+  ✔ (P16) devirli: taksitli fatura, ikinci taksite tahsilat, satıştan iade (0.05973ms)
+  ✔ (P17) devirli: iki fatura, iki şüpheli kayıt, bağsız tahsilat (gerileme) (0.056912ms)
+  ✔ (P18) devirli: kapanmış faturaya yeni yılda iade (gerileme) (0.057259ms)
+  ✔ (P21) devirli: devirden önce yazılmış bağlı tahsilat, sonra iade (gerileme) (0.05162ms)
+  ✔ (P22) devirli: faturasız borcun yaşı (gerileme) (0.059775ms)
+  ✔ (P30) devirli: alınmış çek yeni yılda karşılıksız (S11: kilitli Aralık'ın kapanışı değişmez) (0.165225ms)
+  ✔ (P47) devirli: Mevcut Borç kartının günü kapsadığı borçtan eski (0.079476ms)
+  ✔ (P38) devirli: başka olay yok: geçmiş okunmaz (0.054231ms)
+  ✔ kart penceresi: satırın tahsilat düğmesi ve önerilen taksit devredilmemiş dosyadaki taksitte (P01: 1. taksit; yanlış kod 2.) (0.176603ms)
+  ✔ (P38) işaret '-': başka olayı olmayan caride geçmiş okunmaz; her carinin TEK geçmiş satırı vardır (0.165123ms)
+✔ 2.5.5 para-1 — borç sırası devredilmemiş ikizle aynı (16190.973904ms)
+▶ 2.5.5 para-1 — (P23) bütün listeler aynı gecikmişi gösterir
+  ✔ (P23 P05) devredilmemiş (0.697831ms)
+  ✔ (P23 P06) devredilmemiş (0.095309ms)
+  ✔ (P23 P10) devredilmemiş (0.146207ms)
+  ✔ (P23 SATIRSIZF) devredilmemiş (0.131356ms)
+  ✔ (P23 SATIRSIZB) devredilmemiş (0.070938ms)
+  ✔ (P23 P05) devirli (0.064894ms)
+  ✔ (P23 P06) devirli (0.049496ms)
+  ✔ (P23 P10) devirli (0.055224ms)
+  ✔ (P23 SATIRSIZF) devirli (0.20399ms)
+  ✔ (P23 SATIRSIZB) devirli (0.100514ms)
+  ✔ (P23) satırı olmayan kalem cari kartında 0,00 TL satırıyla ve Kalan'ıyla görünür, düzeltilemez; Kapatılacak Fatura'da seçilemez (0.475939ms)
+✔ 2.5.5 para-1 — (P23) bütün listeler aynı gecikmişi gösterir (7013.390464ms)
+▶ 2.5.5 para-1 — geçmişin dosyası
+  ✔ (P26) 'Yalnız Bakiye' devrinde geçmiş yazılmaz (2649.793289ms)
+  ✔ (P29) Devri Yenile iki kez: sayılar aynı, cari başına TEK satır, satır yeni çalışmanın (8157.064126ms)
+  ✔ (P31) devir yazımın ortasında kesilirse canlı dosyada geçmiş yok, sayılar değişmez (4152.416118ms)
+  ✔ (P32) okunamayan geçmiş: sessizce eski sayıya dönülmez, cari adıyla hata (3609.811413ms)
+✔ 2.5.5 para-1 — geçmişin dosyası (18569.682969ms)
+▶ 2.5.5 para-1 — kilidin kestiği ve faturayı aşan bağlı tahsilat (S-255-7, S-255-19)
+  ✖ (P24) önce tahsilat, sonra kilit (3095.768498ms)
+  ✔ (P24) önce kilit, sonra tahsilat (2434.868729ms)
+  ✔ (P24) kilitsiz (2805.58377ms)
+  ✔ (P25) 300, önce tahsilat, sonra kilit (2361.596188ms)
+  ✖ (P25) 800, önce tahsilat, sonra kilit (2279.140517ms)
+  ✖ (P25) 800, devredilir, tahsilat devirden ÖNCE (3153.43631ms)
+  ✔ (P25) 800, devredilir, tahsilat devirden SONRA (3776.492461ms)
+  ✔ (P25b) iadesiz fazla: kilitli (1866.065365ms)
+  ✔ (P25b) iadesiz fazla: kilitsiz (1647.561662ms)
+  ✔ (P25b) iadesiz fazla: önce tahsilat, sonra kilit (2200.48211ms)
+  ✔ (P25b) iadesiz fazla: devredilir, tahsilat devirden ÖNCE (3010.978705ms)
+  ✔ (P25b) iadesiz fazla: devredilir, tahsilat devirden SONRA (2675.14907ms)
+✖ 2.5.5 para-1 — kilidin kestiği ve faturayı aşan bağlı tahsilat (S-255-7, S-255-19) (31309.534155ms)
+▶ 2.5.5 para-1 — v2.5.4 ile devredilmiş dosya
+  ✔ (P27, P28) listeler o sürümdekiyle aynı, yalnız P48 ve P49 düzelir; 120, 128 ve Mutabakat aynı, uyarı yok; Devri Yenile'den sonra hepsi ikizi gibi (8253.373403ms)
+  ✔ (P27, ikinci dosya) P49b: 128 300 → 250, 120 100 → 150; kilitli Ocak'ta 50,00 TL'lik uyarı (6177.105762ms)
+✔ 2.5.5 para-1 — v2.5.4 ile devredilmiş dosya (14545.700365ms)
+▶ 2.5.1 M2 tur 3 — S-M2T2-1 = A: Değersiz satırı olan caride eksiye götüren iptal / iade her durumda ret
+  ✔ avanslı caride tam iade → 409 'İade faturası kaydedilemez' (Değersiz olmasaydı da 2.476,45 alacaklı); iade yazılmaz, bakiye −2.576,45 (1281.035995ms)
+  ✔ iletideki 'ne yapmalı' işe yarar: Değersiz satırı silinince aynı iptal kabul, bakiye −2.476,45, Mutabakat tamam (1120.957479ms)
+  ✔ iki Değersiz satırı (1.000 + 2.000 @17.09): avanslı iptal 409, ileti son satırı ve toplamı anlatır (940.787237ms)
+  ✔ Değersiz satırı OLMAYAN avanslı caride iptal kabul (denetim okumaz), bakiye −2.476,45 (801.464496ms)
+  ✔ bakiyeyi DÜŞÜRMEYEN işlem eksi caride de kabul: iadenin Düzenle'si iadeyi küçültünce (eksi bakiye azalır) (1297.95307ms)
+  ✔ kilitli dönemde dönem kilidi iletisi önce gelir (Değersiz denetimi değil) (1649.779788ms)
+✔ 2.5.1 M2 tur 3 — S-M2T2-1 = A: Değersiz satırı olan caride eksiye götüren iptal / iade her durumda ret (7093.908021ms)
+▶ 2.5.1 M2 tur 3 — S-M2T2-2 = A: Değersiz'den sonra fatura TUTARININ Düzenle ile düşürülmesi iade gibi reddedilir
+  ✖ 2.900 → 100 → 409 'Fatura düzenlenemez' (düzenlemeden sonra 2.376,45 alacaklı); fatura 2.900 kalır, bakiye 423,55 (988.930234ms)
+  ✔ avanslı caride 2.900 → 2.800 → 409 (eksiyi büyütür); bakiye −2.576,45 (1152.696898ms)
+  ✔ tutar artışı (2.900 → 3.000) ve eksiye düşürmeyen azalış (ek borçlu caride 2.900 → 2.000) kabul; Mutabakat tamam (1331.275187ms)
+  ✔ Düzenle'de cari değişirse (borç bu cariden çıkar) eski cari denetlenir: 409, eski carinin bakiyesi 223,55 kalır (1108.040361ms)
+  ✔ tutarı DEĞİŞMEYEN Düzenle'de peşin tahsilat eklenmesi denetlenmez (tahsilattır; tutar düşürmesi değil) — cari eksiye gitse de kabul (1147.07522ms)
+✖ 2.5.1 M2 tur 3 — S-M2T2-2 = A: Değersiz'den sonra fatura TUTARININ Düzenle ile düşürülmesi iade gibi reddedilir (5728.970956ms)
+▶ Ç5-A tur 3c: şüpheli ↔ kuyruk defter kuralı (S14, S25, S39, S168 = B) ve 'Normal Cari Hesaba İşle' sınırı
+  ✔ S168 örneği — Fatura 2'ye bağlı 300 NAKİT: KABUL (bugün 409), 128 = 700, 120 = 100; satır A 128 300 (533.936123ms)
+  ✔ S168 örneği — Fatura 2'ye bağlı 300 ÇEK: KABUL, 128 = 700, 120 = 100 (kuyruğun Fatura 2 payından) (337.471727ms)
+  ✔ Fatura 2'ye bağlı 100 nakit → 128'den 100 (Fatura 2'nin şüpheli payı 400 ≥ 100): 128 = 900, 120 = 100 (bugün A 120 100) (404.359065ms)
+  ✔ Fatura 1'e bağlı 300 nakit → KABUL (bugün 409), 128'den 300: 128 = 700, 120 = 100 (450.82017ms)
+  ✔ bağsız işaretsiz 300 nakit → DEĞİŞMEZ (en eski açık kayıttan 128 300) (385.112271ms)
+  ✔ Fatura 2'ye bağlı 500 nakit → 400'ü 128'den, 100'ü 120'den (S25 (a)): 128 = 600, 120 = 0 (596.22793ms)
+  ✔ Fatura 2'ye bağlı 500 ÇEK → 400 128'den, 100 120'den (S25 (a); bugün en eski kayıttan 128 500) (689.712895ms)
+  ✔ Fatura 2'ye bağlı 700 nakit (faturanın açığı 500) → KABUL: 600'ü 128'den, 100'ü 120'den; SINIR: carinin 1.100 borcunu aşan 1.300 → RET, ileti iki tutarı söyler, hiçbir şey yazılmaz (1267.867016ms)
+  ✔ SINIR: 'Normal Cari Hesaba İşle' işaretli tahsilat bugünkü gibi (tamamı 120): 300 > 100 → RET, ileti 'tahsilat (300,00 TL)' (528.66556ms)
+  ✔ S181 = B — F2'ye bağlı 900 ÇEK: RET (409 ledger-integrity, hiçbir şey yazılmaz); ileti nakit yolundaki gibi 'Tutarı 500,00 TL'ye indirin ya da … bağını kaldırın' (686.057444ms)
+  ✔ S181 = B — bağlı SENET ve DÜZELTME (PUT) aynı ileti; bağsız 900 çek KABUL (en eski kayıttan 128 900 — S181'in ikinci yolu) (1054.183515ms)
+  ✔ S181 kontrol — bağsız evrakın reddi (şüpheliye alma tarihinden ÖNCEYE tarihli) S155 iletisinde kalır: öneri 'tarihten sonraya girin', bağ cümlesi YOK (513.943422ms)
+  ✔ kesitin aynı gün kuralı: bağlı tahsilattan SONRA yazılan aynı gün Değersiz Alacak ayırıcıda önce işlenir, kesite girer — F2'ye bağlı 300'ün tamamı 128'den (128 = 500, 120 = 100) (868.91471ms)
+  ✔ sınıf: kayıttan ÖNCE kesilmiş faturaya bağlı nakit (S25 (c)) (718.355547ms)
+  ✔ sınıf: kayıttan ÖNCE kesilmiş faturaya bağlı çek (S14) (684.402135ms)
+  ✔ sınıf: kayıttan SONRA kesilmiş, kuyrukta şüpheli payı olmayan faturaya bağlı nakit (S14'ün sözü) (774.930739ms)
+  ✔ sınıf: kayıttan SONRA kesilmiş, kuyrukta şüpheli payı olmayan faturaya bağlı çek (S14; bugün 128) (776.310045ms)
+  ✔ sınıf: bağsız nakit (değişmez) (765.137456ms)
+  ✔ sınıf: bağsız çek (değişmez) (666.54184ms)
+  ✔ sınıf: kısmen şüpheli faturaya bağlı 700 nakit (S25 (a): 600 128, 100 120) (759.692596ms)
+  ✔ iki kayıt (K-1 (b)): Fatura 2'ye bağlı çek Fatura 2'yi tutan İKİNCİ kayıttan düşer (en eski kayıttan değil) (988.88661ms)
+  ✔ aynı gün bağlı + bağsız iki tahsilat: toplam ayırıcının sırasından bağımsız (ders 31) — iki cari, ters yazım sırası, aynı 120 / 128 (4419.79912ms)
+  ✔ düzeltme: bağ kaldırılır / yeniden kurulur, tutar sınırı düzeltmede de; sil + bağsız yeniden gir (3145.438301ms)
+  ✔ K-1 (a) + (b): doubtfulBefore — satırdan ÖNCEKİ anki dağılım, kalem başına kayıt kimliğiyle; kuyruğun bugünkü çıktısına alan eklenmez (1251.945499ms)
+  ✔ kart haritası (ledgerPlansOf) cari kümesiyle = bütün harita (ledgerPlansByAccount) — her cari (1113.386715ms)
+  ✔ kilit: kilitli dönemin 120 / 128'i donmuş = canlı (aynı kural); kilitten sonra bağlı tahsilat o anki dağılımdan (1949.854703ms)
+  ✔ ESM döngüsü (lib/bank/doubtful.mjs ↔ lib/obligation-input.mjs): hangisi önce yüklenirse yüklensin çalışır (1001.072022ms)
+  ✔ S212 = A — şüpheliye almadan önce bağsız ödemeyle kapanmış F1'e sonradan bağlı 1.000 NAKİT: 128'den düşer (120 = 2.000, 128 = 0, kayıt kapanır) (1765.231036ms)
+  ✔ S212 = A — aynı örnek F1'e bağlı 1.000 ÇEK (S14): 128'den düşer (120 = 2.000, 128 = 0) (2294.96128ms)
+  ✔ S212 = A kısmi bağ — F1'e bağlı 400: F1'in şüpheli payı 400 → 128'den 400 (120 = 2.000, 128 = 600) (1675.788555ms)
+  ✔ B1 (ders 31): aynı gün bağsız + bağlı tahsilat — 120 / 128, satırların payı, kart, sonraki işlemin kabul / reddi YALNIZ yazım sırasına bağlı (2 yazım × 2 kimlik sırası) (7996.088517ms)
+✔ Ç5-A tur 3c: şüpheli ↔ kuyruk defter kuralı (S14, S25, S39, S168 = B) ve 'Normal Cari Hesaba İşle' sınırı (43144.281671ms)
+▶ Ç5-A tur 3c — v2.4.9 gerçek verisi (kilitli + kilitsiz; sınıf sınıf)
+  ✔ donmuş 2.4.9 ↔ canlı yeni kural; fark kaynağıyla ön izlemede, fiş satırı yok; açık dönemde yeni kural (1008.961394ms)
+✔ Ç5-A tur 3c — v2.4.9 gerçek verisi (kilitli + kilitsiz; sınıf sınıf) (1009.321152ms)
+ℹ tests 130
+ℹ suites 11
+ℹ pass 124
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 88288.51017
+
+✖ failing tests:
+
+test at test/bagli-fazla-tahsilat-255.test.mjs:102:3
+✖ BİLİNEN SINIR: geriye tarihli tahsilat, sonraki tahsilat normal borcu azaltmışsa 2.5.4'teki gibi reddedilir (o günün normal borcu yetiyordu) (169.947591ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   200,
+  +   undefined
+  -   409,
+  -   'doubtful-normal-exceeds'
+    ]
+  
+      at TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/nr-255/test/bagli-fazla-tahsilat-255.test.mjs:106:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 200, undefined ],
+    expected: [ 409, 'doubtful-normal-exceeds' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/bagli-fazla-tahsilat-255.test.mjs:109:3
+✖ düzeltme, silme ve geri yükleme aynı sonucu verir; Mutabakat Testi temiz (811.263922ms)
+  AssertionError [ERR_ASSERTION]: geri yükle: 409 {"ok":false,"error":"Bu kayıt carinin borcunu açık şüpheli tutarın altına düşürür (borç 200,00 TL, açık şüpheli 500,00 TL); kaydı şüpheliye alma tarihinden sonraya girin ya da önce şüpheli kaydını düzeltin.","code":"ledger-integrity","failures":[{"code":"doubtful:balance","name":"Şüpheli Alacak — Carinin Normal Alacağı Eksi Değil (120 = kart − açık şüpheli ≥ 0)","ok":false,"count":1,"sample":["düzelt: 120 = -300.00 (açık şüpheli 500.00; geriye tarihli tahsilat/alacak kaydın tarihinden önce)"],"figures":[{"party":"account-3a196e86-3116-4db3-8e1a-e58043543f93","balanceMinor":20000,"openMinor":50
+  
+  409 !== 200
+  
+      at must (file:///root/destek-ortam/ana-yk/nr-255/test/banka-210-ortak.mjs:30:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/nr-255/test/bagli-fazla-tahsilat-255.test.mjs:120:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 409,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/devir-gecmis-255.test.mjs:238:5
+✖ (P24) önce tahsilat, sonra kilit (3095.768498ms)
+  AssertionError [ERR_ASSERTION]: devredilmemiş 2027-01-20: mutabakat bozuk [{"code":"doubtful:balance","name":"Şüpheli Alacak — Carinin Normal Alacağı Eksi Değil (120 = kart − açık şüpheli ≥ 0)","ok":false,"count":1,"sample":["Cari X: 120 = -200.00 (açık şüpheli 500.00; geriye tarihli tahsilat/alacak kaydın tarihinden önce)"],"figures":[{"party":"account-f1e3279c-de3a-4410-8021-88ec9d190283","balanceMinor":30000,"openMinor":50000}]}]
+  
+  false !== true
+  
+      at Object.mutabakat (file:///root/destek-ortam/ana-yk/nr-255/test/fixtures/para-254-ortak.mjs:107:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async kos (file:///root/destek-ortam/ana-yk/nr-255/test/fixtures/ikiz-255-ortak.mjs:172:24)
+      at async TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/nr-255/test/devir-gecmis-255.test.mjs:239:17)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/devir-gecmis-255.test.mjs:238:5
+✖ (P25) 800, önce tahsilat, sonra kilit (2279.140517ms)
+  AssertionError [ERR_ASSERTION]: devredilmemiş 2027-01-20: mutabakat bozuk [{"code":"doubtful:balance","name":"Şüpheli Alacak — Carinin Normal Alacağı Eksi Değil (120 = kart − açık şüpheli ≥ 0)","ok":false,"count":1,"sample":["Cari X: 120 = -200.00 (açık şüpheli 500.00; geriye tarihli tahsilat/alacak kaydın tarihinden önce)"],"figures":[{"party":"account-ef04ac53-620e-4a45-b921-8b6f357cf779","balanceMinor":30000,"openMinor":50000}]}]
+  
+  false !== true
+  
+      at Object.mutabakat (file:///root/destek-ortam/ana-yk/nr-255/test/fixtures/para-254-ortak.mjs:107:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async kos (file:///root/destek-ortam/ana-yk/nr-255/test/fixtures/ikiz-255-ortak.mjs:172:24)
+      at async TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/nr-255/test/devir-gecmis-255.test.mjs:239:17)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/devir-gecmis-255.test.mjs:238:5
+✖ (P25) 800, devredilir, tahsilat devirden ÖNCE (3153.43631ms)
+  AssertionError [ERR_ASSERTION]: devir 2026-12-31: [{"kod":"degismez","seviye":"durdurur","baslik":"Devir Denetimi Tutmadı","neOldu":"Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi: yeni yılın cari, açılış, KDV ya da gelir / gider bakiyeleri devir yapılmamış hâliyle tutmadı ve yeni yılın Mutabakat Testi kırmızı çıktı. İlk 3 fark: Yeni yılda 120 Alıcılar (Müşteri Carileri) — “Cari X” carisi: beklenen 0,00 TL, bulunan alacak yönünde 200,00 TL; Yeni yılda 128 Şüpheli Ticari Alacaklar — “Cari X” carisi: beklenen borç yönünde 300,00 TL, bulunan borç yönünde 500,00 TL; Yeni yılda Mutabakat Testi'nin “Şüpheli Alacak — Carinin Normal Alacağı Eksi Değil (120 = kart − açık şüpheli ≥ 0)” maddesi 1 kayıtta tutmadı.","neden":"Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında 
+  
+  'stopped' !== 'done'
+  
+      at devret (file:///root/destek-ortam/ana-yk/nr-255/test/fixtures/ikiz-255-ortak.mjs:94:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async kos (file:///root/destek-ortam/ana-yk/nr-255/test/fixtures/ikiz-255-ortak.mjs:164:11)
+      at async TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/nr-255/test/devir-gecmis-255.test.mjs:239:17)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'stopped',
+    expected: 'done',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/supheli-degersiz-m2t3-251.test.mjs:155:3
+✖ 2.900 → 100 → 409 'Fatura düzenlenemez' (düzenlemeden sonra 2.376,45 alacaklı); fatura 2.900 kalır, bakiye 423,55 (988.930234ms)
+  AssertionError [ERR_ASSERTION]: Fatura düzenlenemez: bu caride 17.09.2026 tarihli 3.000,00 TL Değersiz Alacak satırı var; düzenlemeden sonra cari 2.376,45 TL alacaklı (eksi bakiye) olurdu. Değersiz Alacak yazımı cariyi alacaklıya düşüremez — bu düzenlemeyle o kayda Değersiz Alacak yazılamazdı. Ne yapmalı: Değersiz Alacak satırını silmek yetmez — düzenlemeden sonra carinin borcu (623,55 TL) şüpheli kaydın kalanını (2.900,00 TL) karşılamaz. Önce Değersiz Alacak satırını silin (cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi), sonra şüpheli alacak kaydını silin (cari kartı → Şüpheli Alacak → kaydın satırındaki × düğmesi) ya da Şüpheliden Çıkar ile çıkarın, sonra faturayı düzenleyin; alacak hâlâ şüpheliyse kalan borç için yeniden Şüpheliye Alın. Hiçbir şey kaydedilmedi.
+      at TestContext.<anonymous> (file:///root/destek-ortam/ana-yk/nr-255/test/supheli-degersiz-m2t3-251.test.mjs:166:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

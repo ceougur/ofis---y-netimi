@@ -1,0 +1,40 @@
+--- server/lib/obligation-queue.mjs	2026-12-25 00:09:44.036711250 +0000
++++ /root/destek-ortam/dk-iade-1/oneri/server/lib/obligation-queue.mjs	2026-12-25 00:29:20.552014267 +0000
+@@ -613,19 +613,19 @@
+     // 2.5.5: ölçüm satırı (line.measure — arrive) iadeyi yalnız karşı tarafın o güne kadar alınmış ve boşta kalmış parası kadar geri öder: iadeden SONRA alınan para o satışın değildir. Fazlası
+     // iadenin kapattığı borcu yeniden açardı, o borç "açık" değildir.
+     const idle = second.items.filter(item => isMoney(item) && item.side === otherSide && item.left > 0).map(({ date, left }) => ({ date, left }));
++    let owed = notes.reduce((sum, { cap, item: { date } }) => idle.reduce((total, row) => {
++      const part = row.date <= date ? Math.min(cap - (total - sum), row.left) : 0;
++      row.left -= part;
++      return total + part;
++    }, sum), 0);
+     for (const money of second.items.filter(item => isMoney(item) && item.side === sideName && item.left > 0).sort(eventOrder)) {
+       let rest = money.left;
+       for (const note of notes) {
+         if (!(rest > 0)) break;
+-        const own = money.line?.measure ? idle.filter(row => row.date <= note.item.date) : [];
+-        const take = Math.min(rest, note.cap, money.line?.measure ? own.reduce((sum, row) => sum + row.left, 0) : Infinity);
++        const take = Math.min(rest, note.cap, money.line?.measure ? owed : Infinity);
+         if (!(take > 0)) continue;
+         note.cap -= take;
+-        own.reduce((need, row) => {
+-          const part = Math.min(need, row.left);
+-          row.left -= part;
+-          return need - part;
+-        }, take);
++        owed = Math.max(0, owed - take);
+         rest -= take;
+         give(money.lineId, note.key, take);
+       }
+--- server/lib/expense-payment.mjs	2026-12-25 00:09:44.031348345 +0000
++++ /root/destek-ortam/dk-iade-1/oneri/server/lib/expense-payment.mjs	2026-12-25 00:20:21.443690289 +0000
+@@ -89,7 +89,7 @@
+    */
+   function markableOf(accountId, paymentId, date, payMinor) {
+     const all = linesOf(accountId);
+-    const queueWith = own => buildObligations(input().accountInput(accountId, today(), all.flatMap(line => (line.id === paymentId ? own(line) : [line]))));
++    const queueWith = own => buildObligations(input().withExtras(input().accountSettleInput(accountId, all.flatMap(line => (line.id === paymentId ? own(line) : [line])), today()), input().obligationExtras(accountId, null, { history: "all" }), accountId));
+     const result = queueWith(line => [{ ...line, date, debit: payMinor / 100, debtFirst: true, measure: true }]);
+     const stays = spent(result, paymentId, closure => isMoney(closure) && closure.born <= date);
+     const expense = Math.max(0, payMinor - spent(result, paymentId, () => true)) + stays;

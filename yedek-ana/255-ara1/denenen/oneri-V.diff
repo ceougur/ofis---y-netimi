@@ -1,0 +1,11 @@
+105a106,115
+>     // DENEME: stopaj payı ay sırasıyla
+>     if (opening.unsplit > 0) {
+>       const acc = store.all("SELECT substr(issue_date,1,7) AS m, SUM(CASE kind WHEN 'purchase' THEN CAST(ROUND(try_stoppage*100) AS INTEGER) WHEN 'purchase_return' THEN -CAST(ROUND(try_stoppage*100) AS INTEGER) ELSE 0 END) AS n FROM invoices WHERE status='issued' GROUP BY 1");
+>       const pays = [...store.all("SELECT substr(date,1,7) AS m, tax_json AS taxJson FROM cash_entries WHERE tax_json <> '' AND kind='out'").map(r => [r.m, taxOf(r)]).filter(([, t]) => t?.type === "muhtasar").map(([m, t]) => [m, t.taxMinor])];
+>       let share = 0;
+>       for (const [m] of pays) share = Math.max(share, pays.filter(([x]) => x <= m).reduce((n, [, v]) => n + v, 0) - acc.filter(r => r.m < m).reduce((n, r) => n + Number(r.n || 0), 0));
+>       share = Math.min(share, opening.unsplit);
+>       opening.unsplit -= share;
+>       opening.muhtasar += share;
+>     }

@@ -1,3 +1,8 @@
 09:59:53 BAŞLA v2.5.4-Europe-Istanbul-6ece1a08b
 10:15:35 BİTTİ v2.5.4-Europe-Istanbul-6ece1a08b çıkış 1; # tests 22 # pass 18 # fail 4  kırmızı: 1 2 9 19 
 10:15:35 BAŞLA v2.5.3-Europe-Istanbul-6ece1a08b
+10:30:54 BİTTİ v2.5.3-Europe-Istanbul-6ece1a08b çıkış 1; # tests 22 # pass 18 # fail 4  kırmızı: 1 2 9 19 
+10:30:54 BAŞLA v2.5.1-Europe-Istanbul-6ece1a08b
+10:46:29 BİTTİ v2.5.1-Europe-Istanbul-6ece1a08b çıkış 1; # tests 22 # pass 18 # fail 4  kırmızı: 1 2 9 19 
+10:46:30 BAŞLA v2.5.4-UTC-6ece1a08b
+11:05:33 BİTTİ v2.5.4-UTC-6ece1a08b çıkış 1; # tests 22 # pass 18 # fail 4  kırmızı: 1 2 9 19 

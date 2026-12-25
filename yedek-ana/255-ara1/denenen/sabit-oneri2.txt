@@ -1,0 +1,85 @@
+(node:22024) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22024) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+false 8819 ms
+(node:22024) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+true 9272 ms
+ok H1 b0=-50000 T=20000 
+   
+   -  ölçü 0,50000 · cümle 20000,50000 · sonradan 20000/-50000 · baştan 20000/-50000 · ölçü2 0,50000 · ikinci 20000,-50000
+ok H2 b0=-50000 T=20000 
+   
+   -  ölçü 0,50000 · cümle 20000,50000 · sonradan 20000/-50000 · baştan 20000/-50000 · ölçü2 0,50000 · ikinci 20000,-50000
+ok H5 b0=-10000 T=12000 
+   
+   -  ölçü 10000,0 · cümle 2000,0 · sonradan 2000/0 · baştan 2000/0 · ölçü2 0,0 · ikinci 12000,0
+ok G1 b0=-2000 T=12000 
+   
+   -  ölçü 2000,0 · cümle 10000,0 · sonradan 10000/0 · baştan 10000/0 · ölçü2 0,0 · ikinci 12000,0
+ok G2 b0=-5000 T=12000 
+   
+   -  ölçü 0,5000 · cümle 12000,5000 · sonradan 12000/-5000 · baştan 12000/-5000 · ölçü2 0,5000 · ikinci 12000,-5000
+ok G3 b0=-56000 T=12000 
+   
+   -  ölçü 6000,50000 · cümle 6000,50000 · sonradan 6000/-50000 · baştan 6000/-50000 · ölçü2 0,50000 · ikinci 12000,-50000
+ok G4 b0=-2000 T=12000 
+   
+   -  ölçü 2000,0 · cümle 10000,0 · sonradan 10000/0 · baştan 10000/0 · ölçü2 0,0 · ikinci 12000,0
+ok G5 b0=-2000 T=12000 
+   
+   -  ölçü 2000,0 · cümle 10000,0 · sonradan 10000/0 · baştan 10000/0 · ölçü2 0,0 · ikinci 12000,0
+ok G6 b0=-2000 T=12000 
+   
+   -  ölçü 2000,0 · cümle 10000,0 · sonradan 10000/0 · baştan 10000/0 · ölçü2 0,0 · ikinci 12000,0
+ok I1 b0=-16000 T=20000 
+   
+   -  ölçü 7000,9000 · cümle 13000,9000 · sonradan 13000/-9000 · baştan 13000/-9000 · ölçü2 0,9000 · ikinci 20000,-9000
+ok I2 b0=-17000 T=20000 
+   
+   -  ölçü 8000,9000 · cümle 12000,9000 · sonradan 12000/-9000 · baştan 12000/-9000 · ölçü2 0,9000 · ikinci 20000,-9000
+ok O1 b0=-10000 T=12000 
+   
+   -  ölçü 10000,0 · cümle 2000,0 · sonradan 2000/0 · baştan 2000/0 · ölçü2 0,0 · ikinci 12000,0
+ok O2 b0=-56000 T=12000 
+   
+   -  ölçü 6000,50000 · cümle 6000,50000 · sonradan 6000/-50000 · baştan 6000/-50000 · ölçü2 0,50000 · ikinci 12000,-50000
+ok O3 b0=-50000 T=12000 
+   
+   -  ölçü 0,50000 · cümle 12000,50000 · sonradan 12000/-50000 · baştan 12000/-50000 · ölçü2 0,50000 · ikinci 12000,-50000
+ok N1 b0=-7000 T=9000 
+   
+   -  ölçü 5000,2000 · cümle 4000,2000 · sonradan 4000/-2000 · baştan 4000/-2000 · ölçü2 0,2000 · ikinci 9000,-2000
+ok N2 b0=-10000 T=9000 
+   
+   -  ölçü 8000,2000 · cümle 1000,2000 · sonradan 1000/-2000 · baştan 1000/-2000 · ölçü2 0,2000 · ikinci 9000,-2000
+ok N3 b0=-12000 T=20000 
+   
+   -  ölçü 12000,0 · cümle 8000,0 · sonradan 8000/0 · baştan 8000/0 · ölçü2 0,0 · ikinci 20000,0
+ok N4 b0=-3000 T=12000 
+   
+   -  ölçü 3000,0 · cümle 9000,0 · sonradan 9000/0 · baştan 9000/0 · ölçü2 0,0 · ikinci 12000,0
+ok S1 b0=-12000 T=12000 
+   
+   -  ölçü 3000,9000 · cümle 9000,9000 · sonradan 9000/-9000 · baştan 9000/-9000 · ölçü2 0,9000 · ikinci 12000,-9000
+ok S2 b0=-8000 T=12000 
+   
+   -  ölçü 8000,0 · cümle 4000,0 · sonradan 4000/0 · baştan 4000/0 · ölçü2 0,0 · ikinci 12000,0
+ok T1 b0=-2000 T=12000 
+   
+   -  ölçü 2000,0 · cümle 10000,0 · sonradan 10000/0 · baştan 10000/0 · ölçü2 0,0 · ikinci 12000,0
+ok T2 b0=-7000 T=12000 
+   
+   -  ölçü 2000,5000 · cümle 10000,5000 · sonradan 10000/-5000 · baştan 10000/-5000 · ölçü2 0,5000 · ikinci 12000,-5000
+ok T3 b0=-2000 T=12000 
+   
+   -  ölçü 0,2000 · cümle 12000,2000 · sonradan 12000/-2000 · baştan 12000/-2000 · ölçü2 0,2000 · ikinci 12000,-2000
+ok D1 b0=-6000 T=12000 
+   
+   -  ölçü 6000,0 · cümle 6000,0 · sonradan 6000/0 · baştan 6000/0 · ölçü2 0,0 · ikinci 12000,0
+ok D2 b0=-6000 T=12000 
+   
+   -  ölçü 0,6000 · cümle 12000,6000 · sonradan 12000/-6000 · baştan 12000/-6000 · ölçü2 0,6000 · ikinci 12000,-6000
+uyumsuz 0 / 25 {"debit":2183000,"credit":2183000,"difference":0} {"debit":2008000,"credit":2008000,"difference":0}
+cikis 0
