@@ -8,3 +8,13 @@ Doğru: gider kutusu (borç yok → bakiye 0, 770 +9.000; borç 3.000 + ödeme 1
 
 ## Bulgu 1
 "önceki ayların sayıları değişmez" — Ekim faturası Kasım'da iptal: Gelir Tablosu ve KDV aynı; ama Ekim'in Satış Faturaları (Ciro) 1.500 → 900, Cari Bazında Satış, Kasa, Stok, Bilanço değişiyor.
+
+## Bulgu 2 (devir, para) — k5.mjs
+Kılavuz "Devirden önce" adımı: "geçen yıla Dönem Kilidi koyun … yanlış fiyatlı alış varsa Alış Fiyatı'nı düzeltin". Ocak'ta kilitten sonra düzeltilen fiyat devre GİRMEZ: 100 adet × 200 = 20.000 (doğrusu 1.000).
+Yalnız faturasız (Yalnız Miktar / fiyatsız) girişli üründe; düzelt → SONRA kilitle sırası doğru sonucu verir (1.000); kilitsizken de girmez.
+
+## Bulgu 3 — k3.mjs, k42 resmi
+"Kesin Değil yazıyorsa nedenleri giderin (ör. yapılmamış KDV mahsubu)": stok satan işletmede "Satışların Maliyeti Tahminidir" hiç giderilemez; bu yılın yapılmamış mahsubu ise Kesin Değil yapmaz (Bilgi satırı).
+
+## Bulgu 4 — u2.mjs 9b
+"Değersiz Alacak Var" sorusu, müşterinin başka açık borcu varsa çıkmaz (5.000 yeni borç, 500 indirim → sorusuz yazıldı).
