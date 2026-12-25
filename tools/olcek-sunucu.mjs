@@ -42,6 +42,8 @@ process.on("message", async message => {
     loop.reset();
     process.send({ cmd: "loop-reset" });
   } else if (message.cmd === "loop") {
+    // Son durma ancak bir sonraki zamanlayıcı turunda örneklenir: iki örnekleme aralığı beklenir, yoksa kısa işin donması 0 okunur.
+    await new Promise(resolve => setTimeout(resolve, 40));
     process.send({ cmd: "loop", p50: loop.percentile(50) / 1e6, p95: loop.percentile(95) / 1e6, p99: loop.percentile(99) / 1e6, max: loop.max / 1e6, mean: loop.mean / 1e6, rss: process.memoryUsage().rss });
   } else if (message.cmd === "close") {
     await app.close();

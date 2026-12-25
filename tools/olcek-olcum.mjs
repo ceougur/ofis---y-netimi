@@ -11,7 +11,7 @@ import { cpSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } fr
 import os from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { PASS, addDays, amountText, checklist, companyFiles, createClient, dayStart, freeGB, log, machine, options, programBalances, r0, scoped, sleep, startServer, tl, unwrap } from "./olcek-ortak.mjs";
+import { PASS, addDays, amountText, checklist, companyFiles, countMoney, createClient, dayStart, freeGB, log, machine, options, programBalances, r0, scoped, sleep, startServer, tarayiciSaati, tl, unwrap } from "./olcek-ortak.mjs";
 import { beklenen, tasimaDenetimi } from "./olcek-veri.mjs";
 
 const opt = options(process.argv.slice(2));
@@ -89,7 +89,7 @@ try {
   await olc("Cari Listesi (ikinci açılış)", server, () => api.get("/api/workspace/accounts?status=active&limit=300&offset=0"));
   await olc("Cari arama", server, () => api.get(`/api/workspace/accounts/search?q=${encodeURIComponent("Ölçek Carisi 001-00")}`), { butceMs: 1000 });
   await olc("Banka Hareketleri (ilk sayfa)", server, () => api.get("/api/workspace/bank/movements?limit=50"), { butceMs: 1000 });
-  await olc("Banka Hareketleri (tek hesap)", server, () => api.get(`/api/workspace/bank/movements?limit=50&account=${info.sirketler["001"].vadesiz[0]}`), { butceMs: 1000 });
+  await olc("Banka Hareketleri (ana hesap)", server, () => api.get(`/api/workspace/bank/movements?limit=50&account=${info.sirketler["001"].anaHesap}`), { butceMs: 1000 });
   await olc("Banka Hareketleri'nde arama", server, () => api.get(`/api/workspace/bank/movements?limit=50&q=${encodeURIComponent("Doldurma 001-000012")}`), { butceMs: 1000 });
   await olc("Kasa (bu yıl)", server, () => api.get(`/api/workspace/cash?from=${yil}-01-01&to=${gun}&method=cash`));
   await olc("Gelir Tablosu", server, () => rapor("gelir-tablosu"));
@@ -100,9 +100,14 @@ try {
   // Ekran (tek kullanıcı, gerçek Chromium): kullanıcının gördüğü süre.
   if (!opt.has("ekransiz")) {
     const { chromium } = await import("playwright");
+    // Banka Kurulum Sihirbazı kişi başına bir kez önerilir; kullanıcı onu çoktan kapatmıştır (ölçüm sihirbazı değil, listeyi ölçer).
+    const kapat = await api.post("/api/workspace/bank/setup/dismiss", {});
+    if (kapat.status !== 200) throw new Error(`Kurulum Sihirbazı kapatılamadı: ${kapat.status}`);
     const browser = await chromium.launch();
     try {
-      const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, locale: "tr-TR" });
+      const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: "tr-TR" });
+      await tarayiciSaati(context, dayStart(info.gun, info.parca) + 3_600_000);
+      const page = await context.newPage();
       const MODAL = ".hof-modal-backdrop.is-visible";
       const sure = { timeout: 600_000 };
       await olc("Ekran: giriş", server, async () => {
@@ -122,10 +127,10 @@ try {
         await page.waitForSelector(`${MODAL} tr[data-account]`, sure);
       });
       await olc("Ekran: Cari araması", server, async () => {
-        await page.fill(`${MODAL} input[data-filter=q]`, "01234", sure);
+        await page.fill(`${MODAL} input[data-filter=q]`, "001-00123", sure);
         await page.waitForFunction(modal => {
           const rows = [...document.querySelectorAll(`${modal} tr[data-account]`)];
-          return rows.length > 0 && rows.every(row => row.textContent.includes("01234"));
+          return rows.length > 0 && rows.every(row => row.textContent.includes("001-00123"));
         }, MODAL, sure);
       });
       for (let i = 0; i < 4 && (await page.$(MODAL)); i += 1) {
@@ -145,7 +150,8 @@ try {
 
   // Yazım: programa tek kullanıcı girişi; tutar bağımsız deftere.
   const cari = defter["001"].cariler[7];
-  const [banka, banka2] = info.sirketler["001"].vadesiz;
+  const ana = info.sirketler["001"].anaHesap;
+  const [banka, banka2] = info.sirketler["001"].vadesiz.filter(id => id !== ana).slice(-2);
   const yaz = async (ad, body, etki, url) => {
     const got = await olc(ad, server, () => api.post(url, { ...body, date: gun, requestId: randomUUID() }), { butceMs: 1000 });
     if (got) for (const [yer, kurus] of etki) {
@@ -161,6 +167,7 @@ try {
   await yaz("Yazım: cari tahsilat (havale)", { kind: "in", amount: amountText(23456), method: "bank", bankAccountId: banka, note: "Ölçüm", similarOk: true }, [[banka, 23456]], `/api/workspace/accounts/${cari}/entries`);
   await yaz("Yazım: cari ödeme (nakit)", { kind: "out", amount: amountText(1234), method: "cash", note: "Ölçüm" }, [["kasa", -1234]], `/api/workspace/accounts/${cari}/entries`);
   await yaz("Yazım: Banka Fişi (masraf)", { type: "fee", accountId: banka, amount: amountText(1050), feeType: "eft", tax: "bsmv_incl", description: "Ölçüm", similarOk: true }, [[banka, -1050]], "/api/workspace/bank/vouchers");
+  await yaz("Yazım: Banka Fişi (masraf), ana hesap (en kalabalık hesap)", { type: "fee", accountId: ana, amount: amountText(1050), feeType: "eft", tax: "bsmv_incl", description: "Ölçüm", similarOk: true }, [[ana, -1050]], "/api/workspace/bank/vouchers");
   await yaz("Yazım: bankalar arası transfer", { accountId: banka, toAccountId: banka2, amount: amountText(7777), description: "Ölçüm", similarOk: true }, [[banka, -7777], [banka2, 7777]], "/api/workspace/bank/transfers");
   await yaz("Yazım: satış faturası (peşin)", { kind: "sale", accountId: cari, issueDate: gun, note: "Ölçüm", lines: [{ itemId: defter["001"].urunler[3], name: "", qty: 1, unitPrice: 100, discountRate: 0, vatRate: 20 }], payment: { cash: [{ amount: 120, method: "cash" }], cheques: [], endorse: [], rest: "open" }, force: true }, [["kasa", 12000]], "/api/workspace/invoices");
 
@@ -226,6 +233,12 @@ async function devir() {
   const nedenler = items => (items || []).map(item => `${item.baslik || item.kod || ""}: ${item.metin || item.neOldu || ""}`.slice(0, 220)).join(" | ");
   for (const code of ["002", "001"]) {
     const company = files[code].id;
+    // Kullanıcının devirden önce yapacağı iki iş (yoksa ön denetim haklı olarak durdurur): taslak faturaları sil, KDV mahsubunu sırayla yap.
+    const api = scoped(client, company);
+    const taslak = (unwrap(await api.get("/api/workspace/invoices?status=draft&limit=200")).invoices || []).filter(row => row.status === "draft").map(row => row.id);
+    if (taslak.length) await olc(`Devir hazırlığı: ${taslak.length} taslak fatura silme (${code})`, server, () => api.post("/api/workspace/invoices/bulk-delete", { ids: taslak, reason: "Devir hazırlığı" }));
+    const mahsup = await olc(`Devir hazırlığı: ${yil} KDV mahsubu, Sırayla Mahsup Et (${code})`, server, () => api.post("/api/workspace/tax/vat-offset/sequential", { year: yil }));
+    if (mahsup) log(`  mahsup edilen ay ${unwrap(mahsup).yapilan?.length ?? "okunamadı"}${unwrap(mahsup).durdu ? ` · durdu ${JSON.stringify(unwrap(mahsup).durdu).slice(0, 300)}` : ""}`);
     let preview = null;
     const on = await olc(`Devir ön denetimi (${code})`, server, async () => {
       const started = await client.post("/api/admin/devir/preview", { company, cutoff: K, option: "borc-alacak" });
@@ -264,6 +277,9 @@ async function devir() {
     await bakiyeDenetimi("devirden sonra", code, api);
     const got = await olc(`Mutabakat Testi (${code}, devirden sonra)`, server, () => api.get("/api/workspace/ledger/integrity"));
     list.check(got && unwrap(got)?.ok === true, `${code} devirden sonra Mutabakat Testi: ${got && unwrap(got)?.ok === true ? "TAMAM" : JSON.stringify(got && unwrap(got)).slice(0, 300)}`);
+    // Devir gerçekten uygulandı mı: yeni yıl dosyasında eski yılın para satırları kalmaz (yalnız devredenler).
+    const yeni = (await countMoney(companyFiles(dataDir).find(item => item.code === code).file)).money;
+    list.check(yeni < info.sirketler[code].satir / 2, `${code} yeni yıl dosyası: ${yeni} para satırı (devirden önce ${info.sirketler[code].satir})`);
     sonuc.yeniYilMB = { ...sonuc.yeniYilMB, [code]: r0(statSync(companyFiles(dataDir).find(item => item.code === code).file).size / 1e6) };
   }
   log(`boş disk ${freeGB(klasor)} GB`);

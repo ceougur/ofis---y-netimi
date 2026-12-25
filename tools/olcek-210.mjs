@@ -32,7 +32,7 @@ import os from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { ekranKaydet } from "./olcek-ekran.mjs";
-import { PASS, SCREEN_USERS, STAFF_PASS, amountText, companyFiles, countMoney, createClient, dayStart, log, machine, options, pct, programBalances, r0, scoped, sleep, staffName, startServer, tl, unwrap, at } from "./olcek-ortak.mjs";
+import { PASS, SCREEN_USERS, STAFF_PASS, amountText, companyFiles, countMoney, createClient, dayStart, log, machine, options, pct, programBalances, r0, scoped, sleep, staffName, startServer, tarayiciSaati, tl, unwrap, at } from "./olcek-ortak.mjs";
 import { beklenen } from "./olcek-veri.mjs";
 
 const opt = options(process.argv.slice(2));
@@ -99,9 +99,11 @@ async function level(users, info) {
   const backupDir = path.join(work, "backups");
   log(`\n===== ${users} eşzamanlı kullanıcı · ${SECONDS} sn · ${WINDOWS} pencere · makine ${JSON.stringify(machine(DIR))} =====`);
   const openAt = performance.now();
+  const acilisSaati = dayStart(info.gun, info.parca);
+  const saat = () => acilisSaati + (performance.now() - openAt);
   const profileDir = PROFILE ? path.join(DIR, `profil-${users}`) : "";
   if (profileDir) rmSync(profileDir, { recursive: true, force: true });
-  const server = await startServer(dataDir, dayStart(info.gun, info.parca), { execArgv: profileDir ? ["--cpu-prof", `--cpu-prof-dir=${profileDir}`, "--cpu-prof-interval=1000"] : [] });
+  const server = await startServer(dataDir, acilisSaati, { execArgv: profileDir ? ["--cpu-prof", `--cpu-prof-dir=${profileDir}`, "--cpu-prof-interval=1000"] : [] });
   const openMs = performance.now() - openAt;
   const BASE = server.base;
   const hatalar = [];
@@ -268,6 +270,7 @@ async function level(users, info) {
   const screen = { cari: [], banka: [], rapor: [], bellek: {}, donma: {}, hatalar: [] };
   const openPage = async username => {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: "tr-TR", acceptDownloads: true });
+    await tarayiciSaati(context, saat());
     const page = await context.newPage();
     page.on("dialog", dialog => dialog.accept());
     page.on("pageerror", error => screen.hatalar.push(`${username}: ${String(error.message || error).slice(0, 200)}`));

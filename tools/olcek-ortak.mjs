@@ -47,6 +47,24 @@ export function addDays(iso, days) {
   return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
 }
 
+/**
+ * Tarayıcının takvimi sunucunun iş saatiyle aynı olsun (sahte iş gününde formun varsayılan tarihi "ileri tarih" olmasın). Yalnız Date kaydırılır; zamanlayıcılar ve
+ * performance.now gerçek kalır (süre ölçümü bozulmaz). context: Playwright bağlamı.
+ */
+export const tarayiciSaati = (context, now) =>
+  context.addInitScript(kayma => {
+    const Gercek = Date;
+    window.Date = class extends Gercek {
+      constructor(...args) {
+        if (args.length) super(...args);
+        else super(Gercek.now() + kayma);
+      }
+      static now() {
+        return Gercek.now() + kayma;
+      }
+    };
+  }, now - Date.now());
+
 /** Sunucunun ayarları. Gerçek kurulumdan farkları tasarım notu §4'te tek tek yazılıdır. */
 export function baseOptions(dataDir, extra = {}) {
   return {
