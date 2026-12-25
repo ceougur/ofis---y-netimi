@@ -782,7 +782,8 @@
       title: item ? `${item.no}. taksiti düzelt` : "Taksit Ekle",
       eyebrow: plan.name,
       fields: [
-        { name: "dueDate", label: "Vade", type: "date", required: true, value: item?.dueDate || (plan.items.length ? nextMonth(plan.items.at(-1).dueDate) : todayIso()) },
+        // Kapatılmış kartta (Borçta Kalsın) liste kapanış gününü gösterir (dueDate); düzeltilen, taksitin kendi vadesidir (planDueDate).
+        { name: "dueDate", label: "Vade", type: "date", required: true, value: item?.planDueDate || item?.dueDate || (plan.items.length ? nextMonth(plan.items.at(-1).dueDate) : todayIso()) },
         { name: "amount", label: "Tutar (₺)", required: true, inputmode: "decimal", value: item ? amountText(item.amount) : "", autofocus: true },
         { name: "note", label: "Açıklama", maxlength: 200, value: item?.note || "", placeholder: "İsteğe bağlı (ör. servis farkı)" },
       ],

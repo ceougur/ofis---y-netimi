@@ -539,6 +539,13 @@ try {
     const kartlar = [cariKarti(id), taksitKarti(kart)];
     await pencere("Taksiti düzelt (2.)", { ac: taksitTikla(kart, `[data-edit-item="${satirlar[1].id}"]`), kartlar, kutu: { dueDate: "2026-09-09", amount: 333.33, note: "Servis farkı" } });
     await pencere("Taksiti düzelt (son; kuruş farkı)", { ac: taksitTikla(kart, `[data-edit-item="${satirlar[2].id}"]`), kartlar, kutu: { dueDate: satirlar[2].vade, amount: satirlar[2].tutar, note: "" } });
+    // Kapatılmış kartta (Borçta Kalsın) liste kapanış gününü gösterir; pencere taksitin KENDİ vadesiyle açılır, yoksa dokunmadan kaydetmek vadeyi kapanış gününe çeker.
+    const kapaliCari = await cari("Kapalı Satır Carisi");
+    const kapali = await kartAc(kapaliCari, { name: "Kapalı Satır Kartı", total: "900", firstDue: "2026-09-18" });
+    const kapaliSatir = kalemler(kapali);
+    const kalan = (await must("kart", api.get(taksitKarti(kapali)))).totals.remaining;
+    await must("Kartı Kapat", api.put(taksitKarti(kapali), { status: "closed", closeRemaining: kalan }));
+    await pencere("Taksiti düzelt (kapalı kart)", { ac: taksitTikla(kapali, `[data-edit-item="${kapaliSatir[2].id}"]`), kartlar: [cariKarti(kapaliCari), taksitKarti(kapali)], kutu: { dueDate: kapaliSatir[2].vade, amount: kapaliSatir[2].tutar, note: "" } });
   });
   await adim("taksit-tahsilat", "Karttan Tahsilatı / Ödemeyi Düzelt: seçili taksit, havale, POS 3 taksit, nakit iade, POS iadesi", async () => {
     const id = await cari("Kart Tahsilat Carisi");
