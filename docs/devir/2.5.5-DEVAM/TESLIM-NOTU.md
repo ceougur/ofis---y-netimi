@@ -1,0 +1,45 @@
+# DestekOfis 2.5.5 — Teslim notu
+
+TASLAK (25.12.2026; [köşeli ayraçlar] koşu bitince dolar). Bu dosya arşiv içindir; GitHub yayınına YÜKLENMEZ.
+
+## DENENEN (son aday)
+
+- Bütün birim ve API testleri, son kodda iki kez: UTC ile 9.383 / 9.383, İstanbul saatiyle 9.383 / 9.383; atlanan yok. (Bundan sonra programda yalnız üç raporun alt satırının görünümü değişti: aşağıda, ekran adımları.)
+- GitHub'da Linux ve Windows, Node 22 ve 24: [sayılar]. Uzun Doğrulama: [sayılar]. Windows kurulumu iki kez: [sonuç].
+- Ekran senaryoları bu makinede, müşterilerin bugünkü tarayıcı kuşağıyla (Chromium 158): GitHub'ın 172 adımının hepsi, 11.081 denetim. 168 adım ilk koşuda yeşil. Kalan dördünün üçü eski kurala göre yazılmış testti;
+  biri gerçek görünüm hatası buldu (Büyük Defter'in alt satırında "Dönem Toplamı" kesik okunuyordu; sayılar doğruydu). Dördü de düzeltildi, yeniden koşuldu, yeşil. GitHub'ın listesinde olmayan 24 senaryo: [22 yeşil];
+  ikisi eski kurala göre yazılmıştı, düzeltildi, yeşil (55 / 55, 67 / 67).
+- Dokunmadan kaydet: bütün düzenleme pencereleri dolu kayıtla açılıp hiçbir şey değiştirilmeden kaydedildi, veri tabanında hiçbir bilgi değişmedi (son kodda: fatura 523, para 1.257, genel 366 denetim).
+- Programı görmeden yazılmış hesap modelleri: cari 43.055 / 43.055 (412 satır önceden yazılı bilinen sınır); muhasebe 335 senaryo, açıklanmamış fark 0. Son programla yinelenen cari koşusu 38.446 + 4.609.
+- Yıl sonu devri ve yedek, tek akışta: devir → yedek → çalış → geri yükle → bütün ekran, rapor ve tablolar yedek anındakiyle aynı → aynı işi yeniden yap → Devri Yenile. Küçük dosyada ikinci yıl devri ve ikinci geri yükleme
+  dahil 28 / 28; 1.487 carili büyük dosyada, devirden önce Ocak'ta da çalışılmış hâliyle 22 / 22. Devir öncesi = sonrası: bakiye ve Gecikmiş 1.484 / 1.484 caride aynı. Devir öncesi yedek reddedilir ve nedenini yazar.
+- 2.5.4, 2.5.3 ve 2.5.1'in kendi programıyla üretilmiş 14 aylık veri 2.5.5 ile açıldı: [sonuç].
+- Gider Ödemesi: bağımsız modelle iki saat diliminde aynı; 2.376 rastgele karşılaştırmada düzelen 138, bozulan 0; devredilmiş dosya = devredilmemiş dosya (183 cari).
+- Hız: 100.000 hareketli dosyada 2.5.4 ile yan yana, ikinci tur ters sırayla: günlük ekran ve raporlarda fark edilir yavaşlama yok. Yıl sonu devri ve Devri Yenile yaklaşık 15 saniye uzadı (yılda bir; bilinen sınır).
+- Günlük işin TAMAMI altı bağımsız gözle (mali müşavir, ekran ve on başlık) yürüdü; bulguları kapatıldı, son düzeltmelerin bağımsız kontrolünde YÜKSEK / ORTA program hatası kalmadı. Alt satır görünümünün kontrolü: [sonuç].
+- İşleyiş süzgeci: 2.5.4 ile 2.5.5'te aynı günlük adımlar yan yana; farkların hepsi karar numarasıyla açıklandı.
+- Arıza: devir, Devri Yenile ve güncelleme yarıda kesildi, disk doldu, dosya kilitlendi: [sonuç].
+- Ana oturumun ekran yürüyüşü: [sonuç].
+- Kılavuz: ekrandaki adlarla 795 / 795; PDF 39 / 39.
+- Ayrı güvenlik işi 25.12.2026'da canlıya alındı ve canlıda denendi; bu sürüm onun program parçasını taşır.
+
+## DENENMEYEN
+
+- Çok kullanıcı ve büyük ölçek: 30 eşzamanlı kullanıcı, 1.000.000 satır (planlı ayrı test).
+- Gerçek WhatsApp gönderimi ve canlı e-Belge servisi (gönderim, iptal).
+- İkinci yıl devrinden SONRA yedek / geri yükleme büyük dosyada (küçük dosyada temiz); üçüncü ve sonraki devirler.
+- Koyu görünüm; Firefox ve Safari; ekran okuyucu; gerçek telefon (telefon ekranı ölçüsü tarayıcıda denendi).
+- Dakikalarca süren gerçek kilit beklemesi (yalnız kurularak denendi).
+
+## BİLİNEN SINIRLAR
+
+Tam liste: `docs/2.5.5-DEGISIKLIKLER.md` → Teslim notu. Öne çıkanlar:
+1. 31 Aralık Dönem Kilidi'ni yeni yılın alışlarını girmeden koyun; girdiyseniz kilitsiz devredin (ürünlerin Alış Fiyatı; 2.5.4'te de böyle; 2.5.6'nın ilk işlerinden).
+2. İkinci yıl devri iki durumda durur, dosya değişmez (2.5.4'te de böyle; en erken Ocak 2028, 2.5.6'da düzelir — kullanıcı kararı S-255-44 = A). 2025 ve 2026'yı ardı ardına değil, doğrudan 31.12.2026'yı devredin.
+3. "Sadece Bakiyeyi Aktar" ile devredilmiş dosyada geçen yıldan kalan iade borcu, Gider Ödemesi'nde alınmış para sayılır.
+4. Gelir Tablosu ve Bilanço yasal mali tablo değildir; amortisman, reeskont ve vergi karşılığı hesaplanmaz.
+
+## GÜNCELLEYİNCE DEĞİŞEBİLECEK SAYILAR
+
+- Güncelleme veri dosyasına yalnız yeni alanlar ekler, önce tam yedek alır; tutarlar, bakiyeler ve taksitler değişmez.
+- İptal edilen fatura artık iptal gününde ters kayıt bırakır; yalnız bundan sonraki iptaller için geçerlidir. İptal edilmiş belge silinmez, "İptal Edildi" olarak kalır (S-255-3 = A).
