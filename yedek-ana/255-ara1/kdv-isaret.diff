@@ -1,0 +1,23 @@
+--- a/client/assets/hof-accounts.js	2026-12-25 03:42:17.877710453 +0000
++++ b/client/assets/hof-accounts.js	2026-12-25 03:42:17.933711372 +0000
+@@ -1871,14 +1871,18 @@
+         const dateInput = dialog.querySelector('input[name="date"]');
+         const amountInput = dialog.querySelector('input[name="amount"]');
+         const hint = dialog.querySelector("[data-dbt-wo-hint]");
+-        // 2.5.5 (S-MMI-5 = A): KDV payı kutusu. Payı sunucu hesaplar; pay yoksa kutu kapalıdır ve nedeni yazılıdır. İşareti yalnız kullanıcı koyar: pay 0'a düşünce kalkar, geri gelmez;
++        // 2.5.5 (S-MMI-5 = A): KDV payı kutusu. Payı sunucu hesaplar; pay yoksa kutu kapalıdır ve nedeni yazılıdır. İşareti yalnız kullanıcı koyar ya da kaldırır: pay 0'a düşünce kutu kapanır, pay yeniden doğunca (yanlış yazılan tarih düzeltilince) onun işareti geri gelir;
+         // tutar yazılırken oluşan ara değer ("5000" yazılırken "5") onu kaldırmaz, alandan çıkınca karar verilir (Enter'da payı onSubmit yeniden okur).
+         const vatBox = dialog.querySelector('input[name="vatShare"]');
+         const vatText = HOF.el("small", { "data-dbt-vat": "", "aria-live": "polite" });
++        let wanted = false;
++        vatBox.addEventListener("change", () => {
++          wanted = vatBox.checked;
++        });
+         vatBox.closest(".hof-check-field").querySelector("small").before(vatText);
+         const showVat = (minor, message, typing = false) => {
+           vatBox.disabled = !(minor > 0) && !(typing && vatBox.checked);
+-          if (vatBox.disabled) vatBox.checked = false;
++          vatBox.checked = !vatBox.disabled && wanted;
+           vatText.textContent = message;
+         };
+         showVat(0, "KDV payı hesaplanıyor…");
