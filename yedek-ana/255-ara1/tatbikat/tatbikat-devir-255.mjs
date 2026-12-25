@@ -2,6 +2,7 @@
 // Tek akış: [Devri Geri Al] → devir → [güncelleme] → yedek al → çalış → geri yükle → bütün sayılar yedek anındakiyle aynı → aynı işi yeniden yap → sayılar ilk çalışmadakiyle aynı →
 //           Devri Yenile → ikinci yıl devri. Programın kendi API'si; veri temiz-100k (1.484 cari, 108.553 hareket, 35.934 fatura, 2022–2026; iki şirket).
 // Kullanım: node tatbikat-devir-255.mjs <yeni kod kökü> <devri yapan kod kökü> <taze veri klasörü> <çıktı.json> [geri-al]
+// OCAK=1: devirden önce yeni yılda da çalışılır (gerçek hayatta devir Ocak sonunda yapılır; o günlerin kayıtları yeni yıla taşınır).
 // Karşılaştırma iki yoldan: (1) FOTO: 60'tan çok ekran / rapor yanıtı (zaman alanları hariç) + 40 cari kartı; (2) veri tabanının BÜTÜN tabloları satır satır (sıradan bağımsız özet).
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -175,6 +176,7 @@ try {
   if (!(await oku(`${W}accounts?limit=5`)).accounts.length) await tohum();
   for (const month of AYLAR(2021, 2026)) await P.client.post(`${W}tax/vat-offset`, { month });
   for (const { id } of P.app.store.all("SELECT id FROM invoices WHERE status = 'draft' AND issue_date <= ?", K)) await P.client.del(`${W}invoices/${id}`);
+  if (process.env.OCAK === "1") yaz("OCAK", "devirden ÖNCE yeni yılda çalışıldı (alış, satış, tahsilat, taksit, çek, stok, iptal)", await calis());
   const S0 = await foto("S0 devir öncesi", 2026);
   const y0 = await yedekAl();
   yaz("devir öncesi yedek", y0.name, `${Math.round(y0.size / 1048576)} MB`);
