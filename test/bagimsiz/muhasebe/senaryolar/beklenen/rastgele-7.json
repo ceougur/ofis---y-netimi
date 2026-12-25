@@ -206,7 +206,9 @@
       "II.D": 933700
      },
      "aktif_toplam": 32782057,
-     "bilgi": [],
+     "bilgi": [
+      "KDV_MAHSUBU_YAPILMAMIS:2027-02"
+     ],
      "bilgi_amacli": false,
      "detay": {
       "I.A": {

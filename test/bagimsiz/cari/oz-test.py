@@ -115,6 +115,8 @@
     529 SUS kuralı; k49-04 / k49-05 (SA, SD), k50-02 … k50-04 (BJ) ve k50-05'in (XA) elle tablosu §63'e göre güncellendi.
 43. Bakım 52 (§64; KULLANICI S-255-37 = A + S-PG-3 = A — Gider Ödemesi önce açık borcu, en son alınan parayı kapatır): gp08 … gp14 elle tabloları; saf_net işaretli ödemenin sırasını
     ayrıca kurar; mutantlar 530–534 DEĞERLE.
+44. Bakım 53 (§65; Gider Ödemesi: açık borç, o gün AÇIK duran kalemlerdir): gp09 (DEĞİŞTİ), gp15 … gp19 elle tabloları; ölçü ayrıca modelden bağımsız kurulur (saf_gider_olcu — önceki durum + saf_net);
+    mutantlar 535–539 DEĞERLE.
 Çıktı: TAP benzeri sayılar + son satır "N/M denetim geçti". Çıkış 0 yalnız hepsi geçerse.
 """
 import importlib.util
@@ -411,6 +413,32 @@ def yalin_saf(m, cari):
     if any(x["cari"] == cari and x["tur"] != "stok_satis" for x in m.kapaticilar.values()) or any(sp["cari"] == cari for sp in m.supheliler.values()):
         return False
     return True
+
+
+def saf_gider_olcu(sen, denetle_, ad):
+    """Bakım 53 (§65 Y53-1 / Y53-3; model.py'nin _gider_yer'inden AYRI): işaretli ödemenin borca giden kısmı A = en çok P, ödeme YOKKEN saf_net'te açık duran alacak yönlü kalemlerin toplamı; ayrıca açık
+    borç + alınan para = alacaklı bakiye. Yalnız yalin_saf caride, ödemeden sonraki tarihli kayıt yokken (o gün = bugünkü durum) ve SUS yokken. Dönüş denetlenen adım sayısı."""
+    say_ = 0
+    A = sen["adimlar"]
+    for i, a in enumerate(A):
+        if not (a.get("gider") is True and a["islem"] in ("odeme", "odeme_duzenle")) or set(a) & {"tarih"} and a["islem"] == "odeme_duzenle":
+            continue
+        hn = a["odeme"] if a["islem"] == "odeme_duzenle" else a["id"]
+        m1, o1 = calistir(dict(sen, adimlar=A[:i + 1]))
+        o = m1.odemeler.get(hn)
+        if (o1.get("adim:%s:durum" % a["id"]) or {}).get("b") != "ok" or not o or not o.get("gider"):
+            continue
+        cari, t, P = o["cari"], o["tarih"], o["brut"]
+        m0, _ = calistir(dict(sen, adimlar=[x for x in A[:i] if x["id"] != hn]))
+        kayit = [r for k_ in (m0.faturalar, m0.hareketler, m0.odemeler, m0.tahsilatlar, m0.kapaticilar) for r in k_.values() if r["cari"] == cari]
+        if not yalin_saf(m0, cari) or any((r.get("tarih") or "") > t or (r in list(m0.odemeler.values()) and r["tarih"] == t) for r in kayit):
+            continue
+        kalan, _av, bak, _b = saf_net(m0, cari)
+        borc_ = sum(v for k_, v in kalan.items() if (k_ in m0.faturalar and m0.faturalar[k_]["tur"] == "alis") or (k_ in m0.hareketler and m0.hareketler[k_]["yon"] == "alacak"))
+        say_ += 1
+        denetle_("%s adım %s: A = o gün açık duran ödenecekler (saf)" % (ad, a["id"]), o["acik"] == min(P, borc_), "model %d · saf %d (P %d)" % (o["acik"], borc_, P))
+        denetle_("%s adım %s: açık borç alacaklı bakiyeyi aşmaz" % (ad, a["id"]), borc_ <= max(0, -bak), "açık borç %d · bakiye %d" % (borc_, bak))
+    return say_
 
 
 def basit(m, cari):
@@ -1070,6 +1098,10 @@ def main():
         print("    1.6 ADAYI · " + b[:600])
     denetle("bakım 41 (§53 Y41-2 (b)): '1.6 ADAYI' etiketi kalktı — rastgele k40'ta satır yok", not k40_aday, "; ".join(k40_aday[:2])[:300])
     denetle("bakım 40 K40 denetimi boş değil", k40_say >= 200, str(k40_say))
+    # 16. bakım 53 (§65): Gider Ödemesi'nin ölçüsü — SAF denetim (saf_gider_olcu)
+    go_say = sum(saf_gider_olcu(yukle(p), denetle, os.path.basename(p)) for p in v3 if p in tabanlar and any(a.get("gider") is True for a in yukle(p)["adimlar"]))
+    print("  Gider Ödemesi ölçüsü (bakım 53): %d işaretli ödeme saf denetlendi" % go_say)
+    denetle("bakım 53 ölçü denetimi boş değil", go_say >= 20, str(go_say))
     toplam = gecen + kalan
     if satirlar:
         print("BAŞARISIZ:")

@@ -44,7 +44,9 @@
    "bil/aktif/I.H": 80000,
    "bil/aktif/II.D": 300000,
    "bil/aktif_toplam": 5350000,
-   "bil/bilgi": [],
+   "bil/bilgi": [
+    "KDV_MAHSUBU_YAPILMAMIS:2026-05"
+   ],
    "bil/pasif/III.B": 1330000,
    "bil/pasif/III.F": 200000,
    "bil/pasif/V.F": -1180000,

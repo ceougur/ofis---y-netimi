@@ -46,10 +46,14 @@
     "BY2"
    ],
    "bil/aktif_toplam": 350000,
+   "bil/bilgi": [
+    "KURAL_FARKI_DUZELTILDI"
+   ],
    "bil/kesin_degil": [
     "TAMAMLANMAMIS_ACILIS"
    ],
    "bil/pasif/V.G": 200000,
+   "bil0331/bilgi": [],
    "bil0331/pasif/V.A": 150000,
    "fark/500": 150000,
    "fark/519": -200000,

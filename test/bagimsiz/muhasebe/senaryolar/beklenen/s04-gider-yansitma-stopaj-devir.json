@@ -63,7 +63,9 @@
       "II.D": 300000
      },
      "aktif_toplam": 5350000,
-     "bilgi": [],
+     "bilgi": [
+      "KDV_MAHSUBU_YAPILMAMIS:2026-05"
+     ],
      "bilgi_amacli": false,
      "detay": {
       "I.A": {

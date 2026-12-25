@@ -26,7 +26,9 @@
       "I.A": 1300000
      },
      "aktif_toplam": 1300000,
-     "bilgi": [],
+     "bilgi": [
+      "KDV_MAHSUBU_YAPILMAMIS:2026-02"
+     ],
      "bilgi_amacli": false,
      "detay": {
       "I.A": {
@@ -65,7 +67,9 @@
       "I.C": 600000
      },
      "aktif_toplam": 1300000,
-     "bilgi": [],
+     "bilgi": [
+      "KDV_MAHSUBU_YAPILMAMIS:2026-02"
+     ],
      "bilgi_amacli": false,
      "detay": {
       "I.A": {
@@ -107,7 +111,8 @@
      },
      "aktif_toplam": 700000,
      "bilgi": [
-      "KDV_MAHSUBU_YAPILMAMIS:2026-02"
+      "KDV_MAHSUBU_YAPILMAMIS:2026-02",
+      "KDV_MAHSUBU_YAPILMAMIS:2026-03"
      ],
      "bilgi_amacli": false,
      "detay": {

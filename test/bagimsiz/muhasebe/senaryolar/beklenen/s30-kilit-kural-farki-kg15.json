@@ -29,7 +29,9 @@
       "I.C": 240000
      },
      "aktif_toplam": 350000,
-     "bilgi": [],
+     "bilgi": [
+      "KURAL_FARKI_DUZELTILDI"
+     ],
      "bilgi_amacli": false,
      "detay": {
       "I.A": {

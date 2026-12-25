@@ -8,7 +8,7 @@ Koşucu: `kos.mjs` · Rastgele üretici: `uretici.py` · Elle senaryolar: `senar
 ## GÜNCEL KURALLAR DİZİNİ (bakım 48'de eklendi, 22.12.2026)
 
 Her satır: konu — geçerli metnin yeri — o metni değiştiren / tamamlayan bölüm. Dizin kural KOYMAZ; metin ile dizin ayrışırsa bölüm metni geçer. Yeni bakım yalnız bu dizini ve kendi bölümünü okur, gereken satırın
-bölümüne gider; dizini aynı commit'te günceller. §0 – §64'ün metinleri aşağıda yerinde ve AYNEN durur (bakım geçmişi).
+bölümüne gider; dizini aynı commit'te günceller. §0 – §65'in metinleri aşağıda yerinde ve AYNEN durur (bakım geçmişi).
 
 | Konu | Geçerli bölüm | Değiştiren / tamamlayan |
 |---|---|---|
@@ -54,7 +54,8 @@ bölümüne gider; dizini aynı commit'te günceller. §0 – §64'ün metinleri
 | Kilit sınırında bağ, kilit zinciri (faturanın AÇIĞI; şüpheli payının kilidi §63 Y51-1) | §44 Y32-4, §46 Y34-6 | §47 Y35-12, §58 Y46-1 |
 | Mahsup Et | §45 Y33-5, §46 Y34-4 | alış yönü §48 Y36-2, §49 Y37-1 |
 | Gider Ödemesi ve karşılığı | §47 Y35-1 – Y35-7 | §61 Y49-5 (cari değişimi), Y49-6 (Müşteri, şüpheli pay), Y49-7 (sonradan işaretleme); sınırlar §47 Y35-9'un kalanı |
-| Gider Ödemesi: borç sırasındaki yeri (alınan para EN SON) ve A'nın ölçüsü | §64 Y52-1 – Y52-3 (§47 Y35-2'nin ölçüsünün yerine) | cari değişince §64 Y52-6; kutuyu sonradan işaretleme §64 Y52-4 (§61 Y49-7 (3 a) daraldı); Karşılığını Yaz listesi §47 Y35-6 AYNEN; işaretsiz ödeme §18 S104 AYNEN |
+| Gider Ödemesi: borç sırasındaki yeri (alınan para EN SON) | §64 Y52-1, §65 Y53-4 | Karşılığını Yaz listesi §47 Y35-6 AYNEN; işaretsiz ödeme §18 S104 AYNEN; önce alınan para + sonraki borç §65 Y53-7 (SUS, KS53-1) |
+| Gider Ödemesi: A'nın ölçüsü (o gün AÇIK duran borç; kapanmış çift açılmaz; iade borcu alınmış para kadar) | §65 Y53-1, Y53-2 (§64 Y52-2, Y52-3 ve §47 Y35-2'nin ölçüsünün yerine) | cari değişince §64 Y52-6 (ölçü §65); kutuyu sonradan işaretleme §65 Y53-3 (§64 Y52-4'ün netleşmeyi açan okumasının yerine); yıl sınırı §65 Y53-6 |
 | POS iadesi | §47 Y35-10 | §50 Y38-1, §51 Y39-1 / Y39-2, §53 Y41-7 |
 | Kilit VARKEN yazılan iade: Mevcut Borç kartı küçülmez | §47 Y35-13 (a) | §54 Y42-2, §55 Y43-1 / Y43-2, §56 Y44-2; yerleşim §60 Y48-5 |
 | Kilit VARKEN yazılan iade: taksitli faturanın kendi kartı | §52 Y40-2 | §53 Y41-1, artanı §54 Y42-1 |
@@ -8821,3 +8822,62 @@ devir eşi: 31.12.2026, şu adımdan sonra — gp08: o4; gp09: z1; gp10: o2; gp1
 - **SUS (Y52-2, SK-17'nin uzantısı):** cariden alınmış para ve Alacak Yaz (ya da alış) açıkken AYNI GÜN Borç Yaz (ya da satış) ve işaretli ödeme girilirse gider okumaya bağlıdır (Borç Yaz önce hangisinden düşer — §18 SK-17). Yalnız gider değişiyorsa susulur.
 - **Mutant 530** bakiyeyi de değiştirir (ölçü aynı sıradan okunur); planlanan neden (Alacak Yaz'ın kalanı 8.000) de görülür. **531** ayrıca gp10 IA'da yakalanır (−10.000): eski ölçü, faturayı kapatmış iadeyi iade borcu saymıyordu.
 - Eski kâhinde (bakım 51) gp08, gp10 (yalnız IA), gp11, gp14 kırmızı; gp09, gp12, gp13 zaten doğruydu.
+
+## 65. 2.5.5 — Cari kâhini bakımı 53 (Gider Ödemesi: açık borç, o gün AÇIK duran kalemlerdir) (24.12.2026; girdi `docs/devir/2.5.5-DEVAM/kahin-4-girdi.md`; kodu görmeyen AYRI el) — kural seti `2.5.0` = §13 + … + §64 + bu bölüm
+
+Tek konu: A'nın ölçüsü. §64'e verilen baş mimar yorumunun üç yeri geri alındı; yerlerine bu bölüm geçer. Bu bölümün ilk hâli KODDAN ÖNCE yazıldı (ders 40). P = ödeme, A = açık borca giden kısım, K = P − A = gider. "Alınan para" = cariden alınmış, geri verilmemiş para.
+
+### Kural başına yorum (Y53-1 … Y53-7)
+
+| No | Girdi | Bugün | Ne değişir | Etkilenen senaryo / anahtar | Dayanak | Okuma |
+|---|---|---|---|---|---|---|
+| Y53-1 | §3 (b) ÖLÇÜ | A = ödeme gününün sonunda sıraya konunca kapatacağı tutar; önceki günlerin netleşmesi geri açılır (§64 Y52-2) | A = en çok P; o günün SONUNDA, bu ödeme yokken NET görünümde AÇIK duran ödenecek kalemlerin toplamı, alınan para hariç. Kapanmış çift yeniden açılmaz. Denetim: açık borç + alınan para = o günkü alacaklı bakiye | gp09: A 8.000 → 3.000 (bakiye 5.000 → 0, alış açığı 0 → 5.000, gecikmiş 5.000 → 0); yeni gp15 | S-PG-3 = A "ödeme tarihinde carinin açık 'ödenecek' kalemlerinin toplamı"; karar (5) = A "Bakiyeden Netleşsin" | TEK |
+| Y53-2 | §3 (b) son cümle | İşaretli ödemede iade tutarının tamamı geri ödenebilir (§64 Y52-3, KS8.1'in ikinci aşaması) | İade borcu, o satış için gerçekten alınmış para kadardır; satışın tahsil edilmemiş kısmını kapatan iade borç doğurmaz. İŞARETSİZ ödemede KS8.1 AYNEN | yeni gp17 (A 10.000 değil 6.000); gp10 değişmez (tamamı tahsil edilmişti) | girdi §3 (b); denetimi: bakiye −6.000 | TEK |
+| Y53-3 | §3 (c) SONRADAN | Ödeme bugünkü kayıtlarla işaretli hâliyle konur, netleşmeyi geri açar (§64 Y52-4) | Kendi gününde yalnız AÇIK kalemleri, sonra önce alınmış parayı kapatır; artanı verilen avanstır, onu sonraki borç ve geri gelen para kapatır. K = avansın bugünkü kalanı + önce / aynı gün alınmış parayı kapatan kısım | gp09 KC; yeni gp15, gp16, gp17, gp18. gp06, gp11, gp12 değişmez | S-PG-6 = A "kalan kısmı"; S-255-37 = A | TEK (K'nin ölçüsü) |
+| Y53-4 | §3 (a) SIRA | §64 Y52-1 | Yazılmış ödemenin sırası DEĞİŞMEZ: A, işaretsiz ödeme gibi, alınan para EN SON. Netleşmenin geri alınması (S95 = A) yalnız kapattığı borç sonradan değişince | bakım 52'nin öbür senaryoları değişmez | girdi (a) | Bir alt hâlde İKİ okuma → Y53-7 |
+| Y53-5 | §3 son maddeler | Karşılığını Yaz (liste): verilen avans (§47 Y35-6); geriye tarihli ödemede A o güne kadarki kayıtlarla | DEĞİŞMEZ | gp03, gp06, gp01 G | girdi "(A) KALIR"; "Karşılığını Yaz (liste) DEĞİŞMEZ" | TEK |
+| Y53-6 | §3 (2), örnek 2 | Yıl sınırında kilitliyken netleşme kalır, değilken geri açılırdı | Konusu kalktı: kilitli de olsa olmasa da gider 7.000, bakiye 0 | yeni gp19 | girdi örnek 2 | TEK |
+| Y53-7 | örnek 10'da faturanın kalanı | Yazılmış A (2.000) 16.09'da sıraya girince o gün yalnız alınan parayı bulur, onu kapatır → alış 3.000 açık | **İKİ OKUMA.** (i) kendi gününde alınan paraya gider: alış 3.000 açık, alınan paradan 8.000 kalır. (ii) "alınan parayı EN SON" sonraki borcu da kapsar: alış 1.000 açık, alınan para 10.000 kalır. Bakiye ikisinde de −11.000, gider 10.000 | gp18 `RA` alış açığı | girdi (a) ikisini de söyletir; örnek 10 yalnız gideri ve bakiyeyi verir | **KULLANICIYA SORULMALI**; kâhin ayrışan denetimi yazmaz |
+
+**DEĞERLENDİRME (baş mimar yorumu ↔ karar):** çelişki yok. §64'teki "netleşme geri açılır" okuması S-PG-3 = A'nın "açık" sözüyle bağdaşmıyordu.
+
+**ÇELİŞKİ DENETİMİ:** bakılan kararlar S-PG-3 / -5 / -6 / -8, S-255-37, karar (5), S95, S97, S98, S102, S103, S104, KS8.1 (§11, §17, §18, §47, §61, §64). S95 = A işaretsiz ödemede ve cariden gelen parada AYNEN işler (örnek 8 ona dayanır); yalnız ÖLÇÜLEN ödeme netleşmeyi geri açmaz.
+
+### Elle sayılar (KODDAN ÖNCE; model koşulmadan)
+
+Gider ayrı anahtar değildir: gider = P − (bakiyenin değişimi).
+
+| Senaryo / cari | Hesap | Bakiye | Kalanlar | Kasa |
+|---|---|---|---|---|
+| gp09 KB baştan, KC sonradan (örnek 2, DEĞİŞTİ) | 5.000 − 8.000 = −3.000 → açık borç 3.000; A 3.000, gider 7.000 | 0 | satış 5.000, alış 8.000 − 3.000 = 5.000; gecikmiş 0 | −20.000 |
+| gp15 MA baştan, MB sonradan (örnek 7) | 5.000 − 5.000 = 0 → A 0, gider 3.000. MB işaretlenmeden (k0): S95 ile ödeme Alacak'ı kapatır, Borç'un 3.000'i açılır → +3.000 | MA 0; MB k0 +3.000, k1 0 | k1'de hepsi 0; k0'da MB Borç 3.000, Alacak 0 | −6.000 |
+| gp16 NA baştan, NB sonradan (örnek 8) | Borç 5.000 ↔ Alacak 5.000 önceki gün kapanmış. 05.09 Tahsilat 50.000: S95 = A ile önce KENDİ tarafını, Borç 5.000'i kapatır; netleşme geri alınır, Alacak 5.000 açılır; tahsilatın 45.000'i alınan paradır. Denetim: 5.000 + 45.000 = 50.000. Ödeme 8.000: **A 5.000, gider 3.000**. NB işaretlenmeden: Alacak 5.000 + alınan para 3.000 → −42.000 | −45.000; NB k0 −42.000 | Borç 0, Alacak 0 | +100.000 − 16.000 = +84.000 |
+| gp17 PA bağsız / PB bağlı baştan; PC bağsız / PD bağlı sonradan (örnek 9) | 10.000 − 6.000 − 10.000 = −6.000: iade 4.000 tahsil edilmemiş kısmı kapatır, 6.000 iade borcu; A 6.000, gider 6.000 | 0; PC / PD k0 +6.000 | satış 0; k1 gecikmiş 0 | 4 × (6.000 − 12.000) = −24.000 |
+| gp18 RA (örnek 10) | k0: −10.000 + 12.000 − 3.000 = −1.000; ödeme alınan 10.000'i kapatır, 2.000 avansı alış kapatır, alış 1.000 açık. İşaretlenince: 0 avans + 10.000 = gider 10.000, A 2.000 | k0 −1.000, k1 −11.000 | k0 alış 1.000; k1 alış Y53-7 (yazılmaz) | −2.000 |
+| gp19 KD kilitsiz baştan; KE kilitliyken baştan; KF kilitliyken sonradan (örnek 2, yıl sınırı) | faturalar 2026'da, ödeme 10.01.2027; üçünde de A 3.000, gider 7.000 | 0 | satış 5.000, alış 5.000; gecikmiş 0 | −30.000 |
+
+devir eşi: 31.12.2026, şu adımdan sonra — gp09: z1; gp15: z1; gp16: z1; gp17: z2; gp18: z1; gp19: a3 (son 2026 kaydı).
+
+### Mutantlar (KODDAN ÖNCE planlandı)
+- **535** (Y53-1 / Y53-3 tersi): ölçü kapanmış çifti yeniden açar → gp15 MA ve MB +3.000, gp09 KB +5.000 (beklenen 0).
+- **536** (Y53-2 tersi): iadenin tamamı borç sayılır → gp17 bakiyeler +4.000 (beklenen 0).
+- **537** (Y53-3 tersi): yalnız sonradan işaretlemede kapanmış çift açılır → gp15 MB +3.000; MA 0 kalır.
+- **538** (S95 yok sayılır): ölçüde cariden gelen para netleşmeyi geri almaz → gp16 −50.000 (beklenen −45.000).
+- **539** (S-PG-6 tersi): sonraki borcun kapattığı avans da gider → gp18 k1 −13.000 (beklenen −11.000).
+
+### Ders 59 — hangi yanlış kod bu testi geçerdi?
+| Kurgu | Yanlış yol ve verdiği sayı |
+|---|---|
+| gp09 | çifti yeniden açan yol +5.000. Yalnız alacaklı bakiyeye bakan yol (alınan parayı ayırmadan) bu testi GEÇER; gp16 ve gp08 ayırır |
+| gp15 | çifti yeniden açan yol +3.000. Hiç açık borç aramayan yol (A hep 0) GEÇER; gp09 (A 3.000) ayırır |
+| gp16 | S95'i görmeyen yol A 0 → −50.000; alacaklı bakiyenin tamamını borç sayan yol A 8.000 → −42.000 |
+| gp17 | iadenin tamamını borç sayan yol +4.000; iade borcunu görmeyen yol −6.000 |
+| gp18 | yalnız avansı gider sayan yol −1.000; bütün ödemeyi gider yazan yol −13.000 |
+| gp19 | yalnız kilitliyken doğru ölçen yol KD'de +5.000 |
+
+### Kod sırasında netleşen (bakım 53 — KODDAN SONRA; yukarıdaki yorum ve elle tablolar DEĞİŞTİRİLMEDİ)
+- Elle beklenenlerin hiçbiri değişmedi. İlk koşuda iki kırmızı MODEL hatasıydı: gp18'de Y53-7'nin ikinci okuması ölçüye de karışıyordu; gp19 KF'de işaretsiz ödemenin görünümü (S134 = C, kilitli yılın netleşmesi) tanımsız diye ölçü de susuyordu.
+- **Kilitli yılda (Y53-6):** işaretsiz ödemenin GÖRÜNÜMÜ yine susar; işaretli hâlinin ölçüsü yazılır. Cariden gelen para kilitli günlerin netleşmesini geri alıp gideri değiştiriyorsa susulur (S134 = C, BİLİNEN SINIR).
+- **İki yönlü kuyruğun kurulmadığı cari (taksit kartı, şüpheli, taksitli satışın iadesi):** ölçü denetim eşitliğinden: açık borç = o günkü alacaklı bakiye − açık alınan para. Alınan paranın ne kadarının geri verildiği izlenemiyorsa ya da ödemeden sonra cariyi alacaklandıran kayıt varsa ve kuyruk aynı sonucu vermiyorsa susulur.
+- **Şüpheli caride:** §61 Y49-6 AYNEN (şüpheliye alınmış pay ödenecekleri kapatmaz: alacaklı bakiyeye şüphelinin KALANI geri eklenir). Şüpheliye almadan SONRA yazılmış Alacak Yaz önce şüpheliden düşer (PLAN §3.11b/2), yani kapanmış çifttir → Y53-1 ile açık borç değildir: şüpheli 1.000, sonra Alacak Yaz 500, işaretli 800 → A 0, gider 800 (bakım 52'de A 500). Bu carinin kalem görünümü zaten S138 = C ile susar; senaryosu yok.
+- gp16 eski kâhinde de doğruydu (S95 iki okumada da aynı sayıyı verir); dişi 538 ve 534'tür.

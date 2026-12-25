@@ -243,7 +243,9 @@
       "I.H": 3000
      },
      "aktif_toplam": 599444,
-     "bilgi": [],
+     "bilgi": [
+      "KDV_MAHSUBU_YAPILMAMIS:2026-01"
+     ],
      "bilgi_amacli": false,
      "detay": {
       "I.A": {

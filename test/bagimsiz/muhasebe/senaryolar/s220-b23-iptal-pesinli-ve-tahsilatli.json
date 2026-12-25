@@ -42,14 +42,24 @@
   "A": {
    "af": [],
    "bil0/aktif/I.C": 0,
+   "bil0/bilgi": [
+    "KDV_MAHSUBU_YAPILMAMIS:2026-02"
+   ],
    "bil0/detay/I.A/100": 700000,
    "bil2/aktif/I.C": 600000,
    "bil2/aktif_toplam": 1300000,
+   "bil2/bilgi": [
+    "KDV_MAHSUBU_YAPILMAMIS:2026-02"
+   ],
    "bil2/detay/I.A/100": 100000,
    "bil2/detay/I.A/102.B1": 600000,
    "bil2/pasif/III.I": 200000,
    "bil2/pasif/V.F": 1000000,
    "bil3/aktif_toplam": 700000,
+   "bil3/bilgi": [
+    "KDV_MAHSUBU_YAPILMAMIS:2026-02",
+    "KDV_MAHSUBU_YAPILMAMIS:2026-03"
+   ],
    "bil3/pasif/III.D": 600000,
    "bil3/pasif/V.F": 0,
    "mod2/cari|C1": 0,

@@ -7157,17 +7157,6 @@
    "tur": "alis_faturasi"
   },
   {
-   "banka": "B1",
-   "cari": "T2",
-   "gider_adi": "Yazılım ve Abonelik",
-   "gider_odemesi": true,
-   "id": "GO17",
-   "tarih": "2027-01-20",
-   "tur": "odeme",
-   "tutar": 1910400,
-   "yol": "havale"
-  },
-  {
    "tarih": "2027-01-20",
    "tur": "kasa_giris",
    "tutar": 42400
@@ -7354,7 +7343,7 @@
    "cari": "D2",
    "gider_adi": "Maaş ve Personel",
    "gider_odemesi": true,
-   "id": "GO18",
+   "id": "GO17",
    "tarih": "2027-01-29",
    "tur": "odeme",
    "tutar": 1800000,
@@ -7419,7 +7408,7 @@
    "cari": "D2",
    "gider_adi": "Kırtasiye ve Ofis Malzemesi",
    "gider_odemesi": true,
-   "id": "GO19",
+   "id": "GO18",
    "tarih": "2027-02-01",
    "tur": "odeme",
    "tutar": 1603900,

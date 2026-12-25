@@ -1,0 +1,130 @@
+{
+ "ad": "gp16-b26-gider-kismi-tahsilatli-iade-bagsiz",
+ "dallar": {
+  "A": {
+   "acilis_olabilir": [],
+   "degismezler": {
+    "canli": {
+     "aktif_pasif": [],
+     "buyuk_defter_mizan": [],
+     "gt_bilanco_kar": [],
+     "kasa_acilis_ilk": [],
+     "kdv_mahsup": [],
+     "madde_dengesi": [],
+     "mizan_dengesi": [],
+     "modul_defter": [],
+     "s127_tek_yazim": [],
+     "tahmini_aylik_toplam": [],
+     "tyk": []
+    }
+   },
+   "devirler": [],
+   "raporlar": {
+    "af1": [],
+    "af2": [],
+    "ak1": [],
+    "ak2": [],
+    "mz": {
+     "ana": {
+      "102": {
+       "alacak": 2400000,
+       "bakiye": -1200000,
+       "borc": 1200000,
+       "devir": 0
+      },
+      "320": {
+       "alacak": 2200000,
+       "bakiye": 0,
+       "borc": 2200000,
+       "devir": 0
+      },
+      "336": {
+       "alacak": 2200000,
+       "bakiye": 0,
+       "borc": 2200000,
+       "devir": 0
+      },
+      "600": {
+       "alacak": 2000000,
+       "bakiye": -2000000,
+       "borc": 0,
+       "devir": 0
+      },
+      "610": {
+       "alacak": 0,
+       "bakiye": 2000000,
+       "borc": 2000000,
+       "devir": 0
+      },
+      "760": {
+       "alacak": 0,
+       "bakiye": 600000,
+       "borc": 600000,
+       "devir": 0
+      },
+      "770": {
+       "alacak": 0,
+       "bakiye": 600000,
+       "borc": 600000,
+       "devir": 0
+      }
+     },
+     "bas": "2026-01-01",
+     "satirlar": {
+      "102.B1": {
+       "alacak": 2400000,
+       "bakiye": -1200000,
+       "borc": 1200000,
+       "devir": 0
+      },
+      "320|T2": {
+       "alacak": 2200000,
+       "bakiye": 0,
+       "borc": 2200000,
+       "devir": 0
+      },
+      "336|D1": {
+       "alacak": 2200000,
+       "bakiye": 0,
+       "borc": 2200000,
+       "devir": 0
+      },
+      "600": {
+       "alacak": 2000000,
+       "bakiye": -2000000,
+       "borc": 0,
+       "devir": 0
+      },
+      "610": {
+       "alacak": 0,
+       "bakiye": 2000000,
+       "borc": 2000000,
+       "devir": 0
+      },
+      "760": {
+       "alacak": 0,
+       "bakiye": 600000,
+       "borc": 600000,
+       "devir": 0
+      },
+      "770": {
+       "alacak": 0,
+       "bakiye": 600000,
+       "borc": 600000,
+       "devir": 0
+      }
+     },
+     "son": "2026-12-31",
+     "toplam": {
+      "alacak": 8800000,
+      "bakiye": 0,
+      "borc": 8800000,
+      "devir": 0
+     }
+    }
+   },
+   "redler": []
+  }
+ },
+ "dil": "muhasebe-kahin/1"
+}

@@ -41,6 +41,9 @@
  "elle": {
   "A": {
    "bil/aktif/I.A": 110000,
+   "bil/bilgi": [
+    "KURAL_FARKI_DUZELTILDI"
+   ],
    "bil/kesin_degil": [
     "KAPANMAMIS_ONCEKI_YIL",
     "TAMAMLANMAMIS_ACILIS"

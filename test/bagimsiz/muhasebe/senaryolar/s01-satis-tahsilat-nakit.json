@@ -42,6 +42,9 @@
   "A": {
    "bil/aktif/I.A": 220000,
    "bil/aktif_toplam": 220000,
+   "bil/bilgi": [
+    "KDV_MAHSUBU_YAPILMAMIS:2026-03"
+   ],
    "bil/kesin_degil": [
     "TAMAMLANMAMIS_ACILIS"
    ],

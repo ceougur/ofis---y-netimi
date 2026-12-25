@@ -2586,6 +2586,201 @@ class BakimB24(unittest.TestCase):
         self.assertEqual((self.redler(r), satirlar(yev[-1])), ([], {"659": 1500, "128|C1": -1500}))
 
 
+class BakimB25(unittest.TestCase):
+    """Kâhin bakımı 25 / K-D 13 (README İ25-1 … İ25-7). Beklenenler ELLE (hesap yorumda; kuruş)."""
+    kos, redler = BakimB23.kos, BakimB23.redler
+
+    def bakiye(self, r, hesap, ad="mz"):
+        return r["raporlar"][ad]["satirlar"].get(hesap, {}).get("bakiye", 0)
+
+    def test_bag_kilit_gunleri(self):
+        # s160'ın verisi: 31.03'te korunan kapanış → 280; sınır yoksa 408
+        def tf2(*kilit):
+            return self.kos(E._s160(list(kilit)) + E._R160)["raporlar"]["g"]["gecikmis"]
+        KL, AC = (lambda t: o("donem_kilitle", tarih=t)), (lambda t=None: o("donem_kilidi_ac", **({"tarih": t} if t else {})))
+        self.assertEqual(tf2(), 28000)                                             # kilit 31.03'te
+        self.assertEqual(tf2(KL("2026-04-30"), KL("2026-12-31")), 28000)           # son kilit günü 30.04 (15.05'ten önce) → kapanış 15.03 ≤ 30.04
+        self.assertEqual(tf2(KL("2026-12-31"), AC("2026-04-30"), KL("2026-12-31")), 28000)   # geri alma bağın gününün ÖNCESİNE: sınır 30.04
+        self.assertEqual(tf2(AC("2026-03-10"), KL("2026-12-31")), 40800)           # sınır 10.03 kapanıştan (15.03) önce → karar (2)
+        self.assertEqual(tf2(AC(), KL("2026-12-31")), 40800)                       # kaldırılan kilit: 31.03 sınır değil; 31.12 bağdan sonra
+        self.assertEqual(tf2(KL("2026-12-31"), AC("2026-06-30"), AC("2026-02-28"), KL("2026-03-31")), 28000)   # 31.03 YENİDEN kilitlendi: yeni kilit günüdür
+
+    def test_kart_tahsilati_bagi_ileri_kilit(self):
+        # kart taksitleri 100 (01.02), 100 (01.06); 15.03 bağsız 100 ilk taksiti kapatır; kilit 31.03; 15.05 karta 100. Kilit 31.12'ye ilerler: 15.03 kapanışı korunur → 15.05 ikinci taksite
+        # gider, F2 (vade 01.04) … kart bağının hedefi iki taksit: açık olan (01.06) kapanır; F2 açık kalır — kilitsiz de aynı. Ayırt eden: ikinci taksit yokken
+        B = [o("satis_faturasi", "2026-01-10", id="F1", cari="C1", M=10000, K=0),
+             o("taksit_karti", "2026-01-10", id="TK", cari="C1", kaynak="fatura", fatura="F1", toplam=10000, taksitler=[{"vade": "2026-02-01", "tutar": 10000}]),
+             o("tahsilat", "2026-03-15", cari="C1", yol="nakit", tutar=10000), o("borc_yaz", "2026-03-16", id="B1", cari="C1", tutar=30000, vade="2027-06-01"),
+             o("satis_faturasi", "2026-03-20", id="F2", cari="C1", M=10000, K=0), o("donem_kilitle", tarih="2026-03-31"),
+             o("tahsilat", "2026-05-15", cari="C1", yol="nakit", tutar=10000, taksit_karti="TK")]
+        G = [E.R("g", "gecikmis", cari="C1", tarih="2026-12-01")]
+        # kilit korursa 15.05 F2'yi kapatır → gecikmiş 0; geri alınırsa 15.03 tahsilatı kendi gününde borçsuz, 16.03'te B1'e gider → F2 100 açık
+        self.assertEqual(self.kos(B + [o("donem_kilitle", tarih="2026-10-31")] + G)["raporlar"]["g"]["gecikmis"], 0)
+        self.assertEqual(self.kos(B + [o("donem_kilidi_ac")] + G)["raporlar"]["g"]["gecikmis"], 10000)
+
+    def test_acik_faturalar_borc_alacak_yaz_birbiri(self):
+        # Borç Yaz ↔ Alacak Yaz birbirini kapatır (kapsam yalnız fatura ↔ Borç / Alacak Yaz); tahsilat faturayı kapatır: F1 1.000 − 300 = 700
+        r = self.kos([o("borc_yaz", "2026-03-01", cari="C1", tutar=20000, aciklama="Fark"), o("alacak_yaz", "2026-03-02", cari="C1", tutar=20000, aciklama="Fark"), self.F("F1", "2026-03-03", 100000),
+                      o("tahsilat", "2026-03-04", cari="C1", yol="nakit", tutar=30000), E.R("af", "acik_faturalar", cari="C1", tarih="2026-03-31")])
+        self.assertEqual([(x["fatura"], x["kalan"]) for x in r["raporlar"]["af"]], [("F1", 70000)])
+
+    F = BakimB23.F
+
+    def test_gider_kilitli_netlesme_korunur(self):
+        # örnek 2'nin verisi, 06.09 kilidi: 05.09 netleşmesi (satış 5.000 ↔ alış) kilitli → A 3.000, gider 7.000, bakiye 0. Bakım 26 (README İ26-6; ELLE): kilit ödemeden sonra
+        # konsa da aynı (eski satır: A 8.000, gider 2.000, bakiye 5.000, satış 5.000 açık — geri alınan yorum)
+        B = [self.F("F1", "2026-09-01", 500000, c="D1"), o("alis_faturasi", "2026-09-05", id="A1", cari="D1", fatura_turu="gider", gider_turu="satis", M=800000, K=0)]
+        O = [E._od("O1", "2026-09-10", "D1", 1000000, "Kira")]
+        Z = [E.MZ("mz", "2026-01-01", "2026-12-31"), E.R("ak", "acik_kalemler", cari="D1", tarih="2026-12-30")]
+        r = self.kos(B + [o("donem_kilitle", tarih="2026-09-06")] + O + Z)
+        self.assertEqual((self.bakiye(r, "770"), self.bakiye(r, "336|D1"), r["raporlar"]["ak"]), (700000, 0, []))
+        r = self.kos(B + O + [o("donem_kilitle", tarih="2026-09-06")] + Z)
+        self.assertEqual((self.bakiye(r, "770"), self.bakiye(r, "336|D1"), r["raporlar"]["ak"]), (700000, 0, []))
+
+    def test_gider_devirden_once_yazilan(self):
+        # örnek 2 yıl sınırında: 10.01.2027 ödemesi devirden (K = 31.12) ÖNCE, kilitsiz yazılır → A 3.000 sabit, gider 7.000; devirden sonra bakiye −3.000 + 10.000 − 7.000 = 0
+        # (bakım 26, README İ26-6; eski satır: A 8.000, gider 2.000, bakiye 5.000)
+        r = self.kos([self.F("F1", "2026-09-01", 500000, c="D1"), o("alis_faturasi", "2026-09-05", id="A1", cari="D1", fatura_turu="gider", gider_turu="satis", M=800000, K=0),
+                      E._od("O1", "2027-01-10", "D1", 1000000, "Kira"), o("devir", K="2026-12-31", ad="d"), E.MZ("mz", "2027-01-01", "2027-01-31")])
+        self.assertEqual((self.bakiye(r, "770"), self.bakiye(r, "336|D1")), (700000, 0))
+
+    def test_gider_ayni_gun_netlesmesi_kesin(self):
+        # alış ödemeyle AYNI gün: satış 5.000 o gün alışla netleşir, geri alınmaz → A 3.000, gider 7.000, bakiye 0
+        r = self.kos([self.F("F1", "2026-09-01", 500000, c="D1"), o("alis_faturasi", "2026-09-10", id="A1", cari="D1", fatura_turu="gider", gider_turu="satis", M=800000, K=0),
+                      E._od("O1", "2026-09-10", "D1", 1000000, "Kira"), E.MZ("mz", "2026-01-01", "2026-12-31")])
+        self.assertEqual((self.bakiye(r, "770"), self.bakiye(r, "336|D1")), (700000, 0))
+        # borç aynı günlü alacaklı AÇILIŞ ise günün sırasında ödemeden ÖNCE netleşir; o netleşme de kesin → aynı sayılar
+        r = self.kos([self.F("F1", "2026-09-01", 500000, c="D1"), o("cari_acilis", "2026-09-10", cari="D1", yon="alacak", tutar=800000),
+                      E._od("O1", "2026-09-10", "D1", 1000000, "Kira"), E.MZ("mz", "2026-01-01", "2026-12-31")])
+        self.assertEqual((self.bakiye(r, "770"), self.bakiye(r, "336|D1")), (700000, 0))
+
+    def test_gider_kismi_iade_ve_fazla_tahsilat(self):
+        # satış 1.000, tahsilat 1.500 (500 alınan para), iade 600: borcumuz 1.100 = 600 iade borcu + 500 alınan. Ödeme 800 → A 600, gider 200, kalan borç 500
+        r = self.kos([self.F("F1", "2026-09-01", 100000, c="D1"), E._th("P1", "2026-09-02", "D1", 150000), o("satis_iade_faturasi", "2026-09-05", id="I1", cari="D1", M=60000, K=0, asil_fatura="F1"),
+                      E._od("O1", "2026-09-10", "D1", 80000, "Kira"), E.MZ("mz", "2026-01-01", "2026-12-31")])
+        self.assertEqual((self.bakiye(r, "770"), self.bakiye(r, "336|D1")), (20000, -50000))
+
+    def test_gider_cari_degisince_yeniden(self):
+        # O1 9.000 D1'de A 0 (gider 9.000). T2'nin 3.000 Alacak Yaz borcu var → A 3.000, gider 6.000. Geri D1'e: A 0 → 9.000. Yalnız tutar düzeltmesinde A sabit
+        B = [o("alacak_yaz", "2026-10-01", id="AY", cari="T2", tutar=300000, aciklama="Kira"), E._od("O1", "2026-10-16", "D1", 900000, "Kira"), o("duzenle", kaynak="O1", degisiklik={"cari": "T2"})]
+        Z = [E.MZ("mz", "2026-01-01", "2026-12-31")]
+        r = self.kos(B + Z)
+        self.assertEqual((self.bakiye(r, "770"), self.bakiye(r, "320|T2"), self.bakiye(r, "336|D1")), (600000, 0, 0))
+        r = self.kos(B + [o("duzenle", kaynak="O1", degisiklik={"tutar": 1000000})] + Z)
+        self.assertEqual((self.bakiye(r, "770"), self.bakiye(r, "320|T2")), (700000, 0))
+        r = self.kos(B + [o("duzenle", kaynak="O1", degisiklik={"cari": "D1"})] + Z)
+        self.assertEqual((self.bakiye(r, "770"), self.bakiye(r, "320|T2"), self.bakiye(r, "336|D1")), (900000, -300000, 0))
+
+    def test_gider_sonradan_kalan_yok(self):
+        # ödeme borcu tam kapatmış (3.000 / 3.000): sonradan işaret → gider 0, bakiye 0
+        r = self.kos([o("alacak_yaz", "2026-10-01", cari="T2", tutar=300000, aciklama="Kira"), E._od("O1", "2026-10-16", "T2", 300000), E._isaretle("O1", "Kira"), E.MZ("mz", "2026-01-01", "2026-12-31")])
+        self.assertEqual((self.redler(r), self.bakiye(r, "770"), self.bakiye(r, "320|T2")), ([], 0, 0))
+
+    def test_bilinen_birim_fiyat(self):
+        # U3 (kart fiyatı yok) 4 × 5,00 açıldı, 4 satıldı (31.12 miktarı 0); yeni yıl 1 satış → −1: birim 500 bilinir, uyarı yok, değer 0. Fiyatı hiç yazılmamış üründe uyarı sürer
+        def dg(birim, devir):
+            r = self.kos([o("stok_acilis", "2026-01-01", kalemler=[{"urun": "U3", "miktar": 4, "birim_maliyet": birim}]), o("satis_faturasi", "2026-06-01", id="F1", cari="C1", M=10000, K=0, kalemler=[{"urun": "U3", "miktar": 4}])]
+                         + ([o("devir", K="2026-12-31", ad="d")] if devir else [])
+                         + [o("satis_faturasi", "2027-01-05", id="F2", cari="C1", M=2000, K=0, kalemler=[{"urun": "U3", "miktar": 1}]), E.R("dg", "degerleme", tarih="2027-01-31")])["raporlar"]["dg"]
+            return r["urunler"]["U3"]["birim"], r["urunler"]["U3"]["deger"], r["uyarilar"]
+        for devir in (False, True):
+            self.assertEqual(dg(500, devir), ("500", 0, []))
+            self.assertEqual(dg(0, devir), ("0", 0, ["KG10_ALIS_FIYATI_YOK:U3"]))
+
+
+class BakimB26(unittest.TestCase):
+    """Kâhin bakımı 26 / K-D 14 (README İ26-1 … İ26-6). Beklenenler ELLE (hesap yorumda; kuruş)."""
+    kos, redler, bakiye, F = BakimB23.kos, BakimB23.redler, BakimB25.bakiye, BakimB23.F
+    Z = [E.MZ("mz", "2026-01-01", "2026-12-31"), E.R("ak", "acik_kalemler", cari="D1", tarih="2026-12-30")]
+
+    def acik(self, r, ad="ak"):
+        return [(x["k"], x["kalan"]) for x in r["raporlar"][ad]]
+
+    def test_borc_sonradan_silinirse_genel_sira(self):
+        # satış 5.000 ↔ Alacak Yaz 5.000 kapalı; Alacak Yaz 3.000 açık; ödeme 3.000 → A 3.000, gider 0. O borç silinince ödemenin 3.000'i açık borç bulamaz → S95 = A: ilk Alacak Yaz'ın 3.000'ini
+        # kapatır, satışın 3.000'i açılır. Gider 0 kalır, bakiye 5.000 − 5.000 + 3.000 = 3.000
+        B = [self.F("F1", "2026-09-01", 500000, c="D1"), E._ay("Y1", "2026-09-05", "D1", 500000), E._ay("Y2", "2026-09-20", "D1", 300000), E._od("O1", "2026-10-10", "D1", 300000, "Kira")]
+        r = self.kos(B + self.Z)
+        self.assertEqual((self.bakiye(r, "770"), self.bakiye(r, "336|D1"), self.acik(r)), (0, 0, []))
+        r = self.kos(B + [o("sil", kaynak="Y2")] + self.Z)
+        self.assertEqual((self.bakiye(r, "770"), self.bakiye(r, "336|D1"), self.acik(r)), (0, 300000, [("fatura:F1", 300000)]))
+
+    def test_ayni_gun_borcu_once_kapanir(self):
+        # Borç Yaz 5.000 ↔ Alacak Yaz 5.000 kapalı; alış 3.000 ve işaretli ödeme 4.000 AYNI gün → A 3.000, gider 1.000. Açık Faturalar: ödeme aynı günün alışını kapatır, çifti açmaz → liste boş
+        # (ilk yazılışta çift satış ↔ Alacak Yaz idi; o görünümde Alacak Yaz açıktır (İ25-2) ve ödeme vadesi önce gelen onu kapatır — beklenen modelin ilk koşusundan sonra düzeltildi)
+        B = [E._by("B1", "2026-09-01", "D1", 500000), E._ay("Y1", "2026-09-05", "D1", 500000)]
+        A, O = o("alis_faturasi", "2026-10-10", id="A1", cari="D1", fatura_turu="gider", gider_turu="satis", M=300000, K=0), E._od("O1", "2026-10-10", "D1", 400000, "Kira")
+        r = self.kos(B + [A, O, E.R("af", "acik_faturalar", cari="D1", tarih="2026-12-30")] + self.Z)
+        self.assertEqual((self.bakiye(r, "770"), self.bakiye(r, "336|D1"), self.acik(r), r["raporlar"]["af"]), (100000, 0, [], []))
+        # alış ödemeden SONRA yazılırsa A kayıtta 0'dır (gider 4.000), alış açık kalır
+        r = self.kos(B + [O, A] + self.Z)
+        self.assertEqual((self.redler(r), self.bakiye(r, "770"), self.bakiye(r, "336|D1"), self.acik(r)), ([], 400000, -300000, [("fatura:A1", -300000)]))
+
+    def test_ayni_gun_baska_odeme_once(self):
+        # Alacak Yaz 3.000; aynı gün O1 3.000 ve O2 3.000 işaretsiz. O1 sonradan işaretlenir: "bu ödeme YOKKEN" O2 borcu kapatır → A 0, gider 3.000, bakiye 0
+        r = self.kos([E._ay("Y1", "2026-09-05", "D1", 300000), E._od("O1", "2026-10-10", "D1", 300000), E._od("O2", "2026-10-10", "D1", 300000), E._isaretle("O1", "Kira")] + self.Z)
+        self.assertEqual((self.bakiye(r, "770"), self.bakiye(r, "336|D1"), self.acik(r)), (300000, 0, []))
+
+    def test_s95_satis_alis_ve_ayni_gun(self):
+        # satış 5.000 ↔ alış 5.000 kapalı; sonra tahsilat 3.000: S95 = A ile satışın 3.000'ini kapatır, alışın 3.000'i açılır → ödeme 4.000: A 3.000, gider 1.000, bakiye 0
+        def dene(alis, th):
+            r = self.kos([self.F("F1", "2026-09-01", 500000, c="D1"), o("alis_faturasi", alis, id="A1", cari="D1", fatura_turu="gider", gider_turu="satis", M=500000, K=0),
+                          E._th("P1", th, "D1", 300000), E._od("O1", "2026-10-10", "D1", 400000, "Kira")] + self.Z)
+            return self.bakiye(r, "770"), self.bakiye(r, "336|D1")
+        self.assertEqual(dene("2026-09-05", "2026-09-10"), (100000, 0))
+        # alış tahsilatla AYNI gün: günün iki borç kapatanı (alış, tahsilat) giriş sırasıyla satışa gider — alış önce yazıldı, satışı kapatır; netleşme aynı günde olduğundan geri alınmaz (S97) → A 0
+        self.assertEqual(dene("2026-09-10", "2026-09-10"), (400000, -300000))
+
+    def test_s95_paranin_kapattigi_acilmaz(self):
+        # avans 5.000, Alacak Yaz 5.000 avansı kapatır; tahsilat 3.000 o çifti açmaz (paranın kapattığı kalem) → açık borç 0, alınan para 3.000: ödeme 4.000 → gider 4.000, 3.000 borcumuz
+        r = self.kos([E._od("O0", "2026-09-01", "D1", 500000), E._ay("Y1", "2026-09-05", "D1", 500000), E._th("P1", "2026-09-10", "D1", 300000), E._od("O1", "2026-10-10", "D1", 400000, "Kira")] + self.Z)
+        self.assertEqual((self.bakiye(r, "770"), self.bakiye(r, "336|D1"), self.acik(r)), (400000, -300000, [("tahsilat:P1", -300000)]))
+
+    def test_borc_silinince_baska_odemenin_kapattigi_acilmaz(self):
+        # avans O0 5.000 ↔ Alacak Yaz 5.000 kapalı; O1 3.000 öbür Alacak Yaz'ı kapatır, o silinir → açıkta kalan O1'in 3.000'idir, O0 yeniden avans olmaz
+        r = self.kos([E._od("O0", "2026-09-01", "D1", 500000), E._ay("Y1", "2026-09-05", "D1", 500000), E._ay("Y2", "2026-09-20", "D1", 300000), E._od("O1", "2026-10-10", "D1", 300000, "Kira"),
+                      o("sil", kaynak="Y2")] + self.Z)
+        self.assertEqual((self.bakiye(r, "770"), self.bakiye(r, "336|D1"), self.acik(r)), (0, 300000, [("odeme:O1", 300000)]))
+
+    def test_s95_kilitli_netlesme_korunur(self):
+        # örnek 8'in çifti 06.09 kilidinin içinde, tahsilat 10.09'da: karar (3) — kilitli kapanış geri alınmaz → A 0, gider 8.000, 50.000 borcumuz. Kilitsiz: A 5.000, gider 3.000, 45.000
+        def dene(kilit):
+            r = self.kos([E._by("B1", "2026-09-01", "D1", 500000), E._ay("Y1", "2026-09-03", "D1", 500000)] + kilit
+                         + [E._th("P1", "2026-09-10", "D1", 5000000), E._od("O1", "2026-10-10", "D1", 800000, "Kira")] + self.Z)
+            return self.bakiye(r, "770"), self.bakiye(r, "336|D1")
+        self.assertEqual(dene([o("donem_kilitle", tarih="2026-09-06")]), (800000, -5000000))
+        self.assertEqual(dene([]), (300000, -4500000))
+
+    def test_iade_borcu_iki_odemede_bir_kez(self):
+        # satış 1.000, tahsilat 1.500, iade 600: iade borcu 600, alınan para 500. O1 400 → A 400; O2 400 → A 200 (iade borcunun kalanı), gider 200; bakiye −1.100 + 800 − 200 = −500
+        r = self.kos([self.F("F1", "2026-09-01", 100000, c="D1"), E._th("P1", "2026-09-02", "D1", 150000), o("satis_iade_faturasi", "2026-09-05", id="I1", cari="D1", M=60000, K=0, asil_fatura="F1"),
+                      E._od("O1", "2026-09-10", "D1", 40000, "Kira"), E._od("O2", "2026-10-10", "D1", 40000, "Kira")] + self.Z)
+        self.assertEqual((self.bakiye(r, "770"), self.bakiye(r, "336|D1")), (20000, -50000))
+
+    def test_denetim_acik_borc_arti_alinan_para(self):
+        # girdinin denetimi: ölçü anında açık borç + alınan para = carinin alacaklı bakiyesi (alacaklı değilse 0) — rastgele tohum 1 – 3'ün bütün işaretli ödemelerinde
+        sayi = []
+        eski = M.Model._gider_A
+
+        def olc(d, c, tarih, P, kid=None):
+            borc, alinan = M.Model._gider_olcu(d, c, tarih, kid)
+            dd = d.kopya()
+            if kid is not None:
+                dd.kaynaklar.pop(kid)
+                dd.degisti()
+            bak = dd.bakiyeler(tarih).get((dd.cari_hesap(c), c), 0)
+            sayi.append((borc, alinan, max(0, -bak)))
+            return eski(d, c, tarih, P, kid)
+        M.Model._gider_A = staticmethod(olc)
+        try:
+            for t in (1, 2, 3):
+                M.kos(U.uret(t), M.Kurallar.etiketten("A"))
+        finally:
+            M.Model._gider_A = staticmethod(eski)
+        self.assertGreater(len(sayi), 20)
+        self.assertEqual([x for x in sayi if x[0] + x[1] != x[2]], [])
+
+
 class Dosyalar(unittest.TestCase):
     def test_senaryo_ve_beklenen_dosyalari_guncel(self):
         self.assertEqual(UB.main(denetle=True), 0, "python3 test/bagimsiz/muhasebe/uret_beklenen.py ile yeniden yazın")

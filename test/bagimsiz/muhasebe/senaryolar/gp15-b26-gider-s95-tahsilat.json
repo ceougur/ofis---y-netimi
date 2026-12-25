@@ -1,0 +1,211 @@
+{
+ "aciklama": "Bakım 26 örnek 8: S95 = A ile tahsilat Borç Yaz'ı kapatır, Alacak Yaz yeniden açık borçtur → A 5.000, gider 3.000.",
+ "ad": "gp15-b26-gider-s95-tahsilat",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "ak1": [
+    {
+     "k": "tahsilat:P1",
+     "kalan": -4500000,
+     "tarih": "2026-09-05",
+     "tur": "tahsilat",
+     "vade": "2026-09-05"
+    }
+   ],
+   "ak2": [
+    {
+     "k": "tahsilat:P2",
+     "kalan": -4500000,
+     "tarih": "2026-09-05",
+     "tur": "tahsilat",
+     "vade": "2026-09-05"
+    }
+   ],
+   "mz/satirlar/320|T2/bakiye": -4500000,
+   "mz/satirlar/336|D1/bakiye": -4500000,
+   "mz/satirlar/760/bakiye": 300000,
+   "mz/satirlar/770/bakiye": 300000,
+   "redler": []
+  }
+ },
+ "kapsam": [
+  "S-PG-3 = A",
+  "S-255-37 = A",
+  "S95 = A",
+  "İ26-5",
+  "örnek 8"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "aciklama": "Fark",
+   "cari": "D1",
+   "id": "B1",
+   "tarih": "2026-09-01",
+   "tur": "borc_yaz",
+   "tutar": 500000
+  },
+  {
+   "aciklama": "Kira payı",
+   "cari": "D1",
+   "id": "Y1",
+   "tarih": "2026-09-03",
+   "tur": "alacak_yaz",
+   "tutar": 500000
+  },
+  {
+   "banka": "B1",
+   "cari": "D1",
+   "id": "P1",
+   "tarih": "2026-09-05",
+   "tur": "tahsilat",
+   "tutar": 5000000,
+   "yol": "havale"
+  },
+  {
+   "banka": "B1",
+   "cari": "D1",
+   "gider_adi": "Reklam ve Pazarlama",
+   "gider_odemesi": true,
+   "id": "O1",
+   "tarih": "2026-10-10",
+   "tur": "odeme",
+   "tutar": 800000,
+   "yol": "havale"
+  },
+  {
+   "aciklama": "Fark",
+   "cari": "T2",
+   "id": "B2",
+   "tarih": "2026-09-01",
+   "tur": "borc_yaz",
+   "tutar": 500000
+  },
+  {
+   "aciklama": "Kira payı",
+   "cari": "T2",
+   "id": "Y2",
+   "tarih": "2026-09-03",
+   "tur": "alacak_yaz",
+   "tutar": 500000
+  },
+  {
+   "banka": "B1",
+   "cari": "T2",
+   "id": "P2",
+   "tarih": "2026-09-05",
+   "tur": "tahsilat",
+   "tutar": 5000000,
+   "yol": "havale"
+  },
+  {
+   "banka": "B1",
+   "cari": "T2",
+   "id": "O2",
+   "tarih": "2026-10-10",
+   "tur": "odeme",
+   "tutar": 800000,
+   "yol": "havale"
+  },
+  {
+   "degisiklik": {
+    "gider_adi": "Kira",
+    "gider_odemesi": true
+   },
+   "kaynak": "O2",
+   "tur": "duzenle"
+  },
+  {
+   "ad": "mz",
+   "bas": "2026-01-01",
+   "rapor": "mizan",
+   "son": "2026-12-31",
+   "tur": "rapor"
+  },
+  {
+   "ad": "ak1",
+   "cari": "D1",
+   "rapor": "acik_kalemler",
+   "tarih": "2026-12-30",
+   "tur": "rapor"
+  },
+  {
+   "ad": "ak2",
+   "cari": "T2",
+   "rapor": "acik_kalemler",
+   "tarih": "2026-12-30",
+   "tur": "rapor"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

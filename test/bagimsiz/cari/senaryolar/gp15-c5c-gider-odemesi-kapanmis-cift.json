@@ -1,0 +1,105 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "gp15-c5c-gider-odemesi-kapanmis-cift",
+ "bugun": "2026-12-20",
+ "aciklama": "2.5.5 bakım 53 (KARARLAR §65; girdi örnek 7): Borç Yaz 5.000 ile Alacak Yaz 5.000 birbirini kapatmış, bakiye 0 → ödeme gününde açık borç YOK: işaretli 3.000'in tamamı gider, bakiye 0, açık kalem yok. MB'de ödeme işaretsiz girilir (k0: S95 = A ile Alacak'ı kapatır, Borç'un 3.000'i açılır → +3.000), sonra işaretlenir: aynı sonuç. Kasa 2 × −3.000. Beklenenler ELLE. Devir eşi: 31.12.2026, z1 adımından sonra. DERS 59 — hangi yanlış kod bu testi geçerdi? Kapanmış çifti yeniden açan yol +3.000 verir. Hiç açık borç aramayan yol (A hep 0) geçer; onu gp09 ayırır.",
+ "dayanak": "KARARLAR §65 Y53-1, Y53-3; S-PG-3 = A",
+ "adimlar": [
+  {
+   "id": "c-MA",
+   "islem": "cari_ac",
+   "ad": "MA",
+   "isim": "Kb53 Mavi Baştan",
+   "tarih": "2026-08-15",
+   "tur": "diger"
+  },
+  {
+   "id": "c-MB",
+   "islem": "cari_ac",
+   "ad": "MB",
+   "isim": "Kb53 Melek Sonradan",
+   "tarih": "2026-08-15",
+   "tur": "diger"
+  },
+  {
+   "id": "bA",
+   "islem": "borc",
+   "cari": "MA",
+   "tutar": "5000",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "bB",
+   "islem": "borc",
+   "cari": "MB",
+   "tutar": "5000",
+   "tarih": "2026-09-01"
+  },
+  {
+   "id": "yA",
+   "islem": "alacak",
+   "cari": "MA",
+   "tutar": "5000",
+   "tarih": "2026-09-05"
+  },
+  {
+   "id": "yB",
+   "islem": "alacak",
+   "cari": "MB",
+   "tutar": "5000",
+   "tarih": "2026-09-05"
+  },
+  {
+   "id": "oA",
+   "islem": "odeme",
+   "cari": "MA",
+   "tutar": "3000",
+   "tarih": "2026-10-10",
+   "gider": true,
+   "giderTuru": "Kira"
+  },
+  {
+   "id": "oB",
+   "islem": "odeme",
+   "cari": "MB",
+   "tutar": "3000",
+   "tarih": "2026-10-10"
+  },
+  {
+   "id": "k0",
+   "islem": "kontrol",
+   "gecikmis": true
+  },
+  {
+   "id": "z1",
+   "islem": "odeme_duzenle",
+   "odeme": "oB",
+   "gider": true
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true
+  }
+ ],
+ "elleBeklenen": {
+  "adim:oA:durum": "ok",
+  "adim:z1:durum": "ok",
+  "k0:kasa": -600000,
+  "k1:kasa": -600000,
+  "k0:cari:MA:bakiye": 0,
+  "k0:cari:MB:bakiye": 300000,
+  "k0:hareket:bB:kalan": 300000,
+  "k0:hareket:yB:kalan": 0,
+  "k1:cari:MA:bakiye": 0,
+  "k1:cari:MA:gecikmis": 0,
+  "k1:cari:MB:bakiye": 0,
+  "k1:cari:MB:gecikmis": 0,
+  "k1:hareket:bA:kalan": 0,
+  "k1:hareket:yA:kalan": 0,
+  "k1:hareket:bB:kalan": 0,
+  "k1:hareket:yB:kalan": 0,
+  "k1:takvim:hareket:oA": "yok",
+  "k1:takvim:hareket:oB": "yok"
+ }
+}
