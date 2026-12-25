@@ -282,6 +282,16 @@ try {
     await tarih("09012026");
     await tarih("10202026");
     esit(await kutu(), { isaret: false, kapali: false, yazi: PAY }, "2. kullanıcının kaldırdığı işaret geri gelmez");
+    // 3. (dk-inceleme-1 D-1) tarih düzeltilir düzeltilmez Kaydet: onay payı yazar (beklemeyen kod: pay'sız onay, KDV 0).
+    await page.click(KUTU);
+    await tarih("09012026");
+    await page.focus(`${UST} [name="date"]`);
+    await page.keyboard.type("10202026", { delay: 20 });
+    await page.click(`${UST} button[type="submit"]`);
+    await page.waitForSelector(`${UST} [data-answer="no"]`);
+    const onay = await o.metin(`${UST} .hof-modal-text`);
+    ok(onay.includes("KDV payı 500,00 TL"), `3. acele Kaydet: ${onay.slice(0, 160)}`);
+    await page.click(`${UST} [data-answer="no"]`);
     await o.kapat();
   });
 

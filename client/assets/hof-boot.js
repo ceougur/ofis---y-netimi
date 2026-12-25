@@ -150,7 +150,7 @@
 
   // ---------- Görüşme notu (Notu Kaydet; derlenmiş paket, dt) ----------
   // Yazı önce tarayıcıya, sonra merkeze yazılır; "kaydedildi" yalnız merkezin yanıtından sonra söylenir. Kutu son basıştan beri değişmediyse paket göndermez; o basış merkeze ulaşmadıysa aynı yazı
-  // yeniden gönderilir (HOF.noteUnsent). Kayıt no → SON basış: { text, seen: kutunun açılıştaki yazısı, known: bu kullanıcının bu kayıtta gördüğü ve yazdığı notlar, before: basıştan önce tarayıcıda duran not, prior: o notu yazan önceki basış, failed: merkeze ulaşmadı }.
+  // yeniden gönderilir (HOF.noteUnsent). Kayıt no → SON basış: { text, seen: kutunun açılıştaki yazısı, known: bu kullanıcının bu kayıtta gördüğü ve yazdığı notlar, open ve title: basıldığında açık kayıt, before: basıştan önce tarayıcıda duran not, prior: o notu yazan önceki basış, failed: merkeze ulaşmadı }.
   const notePresses = new Map();
   const centralBefore = press => (press.prior?.failed ? centralBefore(press.prior) : press.before); // basıştan önce merkezde duran not
   /** Kutudaki yazı merkeze gidemeyen yazı mı. true: yeniden gönderilir; false: gidemeyen yazı yok; "degisti": kaydın notu bu arada başka yerde değişmiş (eşitleme ya da öbür sekme tarayıcıya yeni notu yazmış) — o not ezilmez, kullanıcıya söylenir. */
@@ -167,29 +167,37 @@
     notes[caseKey] = text;
     localSet(NOTES_KEY, JSON.stringify(notes));
   };
-  /** Kutudaki yazı (yalnız ekranda; kaydetmez). */
-  const fillNoteBox = (from, to) => {
+  const openRecord = () => HOF.selectedCase?.()?.key || "";
+  /** Öbür not, kutudaki yazının (basıştan sonra eklenen devamıyla) önüne konur; yalnız ekranda, kaydetmez. Başka kayda geçilmişse ya da yazı baştan değişmişse dokunmaz (false). */
+  const fillNoteBox = (press, other) => {
     const box = document.querySelector(".note-section textarea");
-    if (box?.value !== from) return;
-    Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set.call(box, to);
+    if (openRecord() !== press.open || !box?.value.startsWith(press.text)) return false;
+    Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set.call(box, `${other}\n${box.value}`);
     box.dispatchEvent(new Event("input", { bubbles: true }));
+    return true;
   };
   // Not başka biri tarafından değiştirilmişse (409 case-note-stale) üzerine yazılmaz: iki yazı birlikte kaydedilir ya da kullanıcının yazısı kutuda kalır.
   async function mergeNote(caseKey, press, { note: other, by, at }) {
     localNote(caseKey, other);
     const kim = [by, at ? HOF.formatDateTime(at) : ""].filter(Boolean).join(", ");
     const kisa = text => (text.length > 300 ? `${text.slice(0, 300).trimEnd()}…` : text);
+    const degisti = `${openRecord() === press.open ? "Bu kaydın" : `“${press.title}” kaydının`} notu siz açtıktan sonra değişti${kim ? ` (${kim})` : ""}: “${kisa(other)}”.`;
+    if (!press.text.trim()) {
+      press.failed = true;
+      return HOF.toast(`Not silinmedi. ${degisti} Silecekseniz kaydı yeniden açıp son notu görerek silin.`, { type: "error" });
+    }
     const both = await HOF.confirm({
       title: "Bu Kaydın Notu Değişti",
-      message: `Bu kaydın notu siz açtıktan sonra değişti${kim ? ` (${kim})` : ""}: “${kisa(other)}”. Sizin yazınız: “${kisa(press.text)}”. İkisi birlikte kaydedilsin mi? Vazgeçerseniz yazınız kaydedilmez, kutuda durur.`,
+      message: `${degisti} Sizin yazınız: “${kisa(press.text)}”. İkisi birlikte kaydedilsin mi? Vazgeçerseniz yazınız kaydedilmez, kutuda durur.`,
       confirmLabel: "İkisini Birlikte Kaydet",
     });
     if (!both) {
       press.failed = true;
       return;
     }
-    fillNoteBox(press.text, `${other}\n${press.text}`);
+    const filled = fillNoteBox(press, other);
     HOF.saveNote(caseKey, `${other}\n${press.text}`, other);
+    if (!filled) notePresses.get(caseKey).known = press.known; // kutuya konamayan not görülmüş sayılmaz: sonraki basış onu silmez, yine sorulur
   }
   // seen: kutunun açılıştaki yazısı (pakette hofB0). Gidemeyen basıştan sonra o yazı merkezde değildir: o basışın gördüğü not gönderilir (tarayıcıda duran not değil — onu eşitleme getirmiş,
   // kullanıcı görmemiş olabilir).
@@ -198,7 +206,7 @@
     const notes = parseNotes(localGet(NOTES_KEY));
     const last = notePresses.get(caseKey);
     const base = last?.failed && last.text === seen ? last.seen : seen;
-    const press = { text, seen: base, known: new Set([...(last?.known || []), base, text]), before: notes[caseKey], prior: last?.text === notes[caseKey] ? last : null, failed: false };
+    const press = { text, open: openRecord(), title: HOF.selectedCase?.()?.title || caseKey, seen: base, known: new Set([...(last?.known || []), base, text]), before: notes[caseKey], prior: last?.text === notes[caseKey] ? last : null, failed: false };
     localNote(caseKey, text); // tarayıcının deposu kapalıysa hata pakete döner ("Not kaydedilemedi")
     notePresses.set(caseKey, press);
     const send = from =>

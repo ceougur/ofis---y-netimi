@@ -1856,6 +1856,7 @@
     const best = record.writeOff?.best || null;
     let suggested = first ? (first.offerMinor > 0 ? amountText(first.offerMinor) : "") : amountText(record.remainingMinor);
     let ticket = 0;
+    let settleVat = async () => {}; // yanlış tarih yüzünden kalkan işaret, tarih düzeltilip beklemeden Kaydet'e basılınca da karara bağlanır (S-255-40)
     const quoteOf = (date, amount) => HOF.api(doubtfulUrl(account.id, `/${encodeURIComponent(record.id)}/write-off?date=${encodeURIComponent(date)}${amount ? `&amount=${encodeURIComponent(amount)}` : ""}`));
     HOF.formModal({
       title: "Değersiz Alacak Yaz",
@@ -1925,6 +1926,7 @@
           }
         };
         // Elle yazılırken oluşan ara tarih işareti kaldırmaz (yavaş yazımda da: imleç tarihteyken karar verilmez, S-255-36 = A); alandan çıkınca o günün payıyla karar verilir.
+        settleVat = async () => droppedByDate && refresh();
         let undecided = false;
         HOF.dateEntry(dialog, '[name="date"]', input => {
           undecided = document.activeElement === input;
@@ -1948,6 +1950,10 @@
       submitLabel: "Değersiz Alacak Yaz",
       onSubmit: async (data, dialog) => {
         let vat = "";
+        if (!data.vatShare) {
+          await settleVat();
+          data.vatShare = Boolean(dialog?.dialog?.querySelector('input[name="vatShare"]')?.checked);
+        }
         if (data.vatShare) {
           // Onayda yazılacak payın kendisi görünür (tutar yazılır yazılmaz Kaydet'e basılmış olabilir).
           const quote = await quoteOf(data.date, String(data.amount).trim());

@@ -149,6 +149,36 @@ describe("Düzenlenen fatura yerinde kalır (S-255-12)", () => {
     await D.mutabakat("0h2");
   });
 
+  // Dar kontrol (dk-inceleme-1 Ç-1, Ç-2). Elle: 900 − 100 − 100 = 700 (yeni senedi eskisi sanan kod: kart 0 / 800); 900 − 300 = 600, karttan sonra eklenen 180 kartın tahsilatıdır (2.5.4: 180 / 600; eski anı
+  // koruyan kod: 0 / 780); 300 → 120: borç 780'e çıkar, 600'lük kartın kendisi değişmez (küçülen çeki "şimdi" yazan kod: 120 / 480).
+  it("0h3: karttan önceki senetle aynı tutarlı, numarasız yeni senet; karttan önceki çekin tutarı büyür ya da küçülür", async () => {
+    const D = await ac("2026-11-02");
+    const evrak = (instrument, serialNo, amount, id = "") => ({ instrument, amount, dueDate: "2026-12-30", serialNo, bank: instrument === "cheque" ? "Ziraat" : "", ...(id ? { id } : {}) });
+    const idler = async f => (await D.oku(`invoices/${f}`)).payment.cheques.map(row => row.id);
+    const kart = async C => { const [p] = (await D.oku(`accounts/${C}`)).plans; const { totals, items } = await D.oku(`plans/${p.id}`); return [(await D.oku(`accounts/${C}`)).totals.balance, totals.paid, totals.remaining, items.reduce((sum, item) => sum + item.remaining, 0)]; };
+    const ac1 = async (ad, ilk, kartTutari) => {
+      D.gun("2026-11-02");
+      const C = await D.cari(ad);
+      const f = await D.fatura(C, "2026-11-02", { net: 900, vade: VADE, payment: { cheques: [ilk] } });
+      D.gun("2026-11-03");
+      await D.kart(C, "2026-11-03", kartTutari, 2, "2026-12-05");
+      assert.deepEqual(await kart(C), [kartTutari, 0, kartTutari, kartTutari], `${ad}: kart açılınca`);
+      D.gun("2026-11-26");
+      return { C, f };
+    };
+    const ayniTutar = await ac1("Aynı Senet", evrak("note", "", 100), 800);
+    const [eskiSenet] = await idler(ayniTutar.f);
+    await D.duzenle(ayniTutar.f, { payment: { cheques: [evrak("note", "", 100, eskiSenet), evrak("note", "", 100)] } });
+    assert.deepEqual(await kart(ayniTutar.C), [700, 100, 700, 700], "ikinci senet");
+    const buyuyen = await ac1("Çek Büyür", evrak("cheque", "911", 120), 780);
+    await D.duzenle(buyuyen.f, { payment: { cheques: [evrak("cheque", "911", 300, (await idler(buyuyen.f))[0])] } });
+    assert.deepEqual(await kart(buyuyen.C), [600, 180, 600, 600], "120 → 300");
+    const kuculen = await ac1("Çek Küçülür", evrak("cheque", "912", 300), 600);
+    await D.duzenle(kuculen.f, { payment: { cheques: [evrak("cheque", "912", 120, (await idler(kuculen.f))[0])] } });
+    assert.deepEqual(await kart(kuculen.C), [780, 0, 600, 600], "300 → 120");
+    await D.mutabakat("0h3");
+  });
+
   it("0i: alış yönü", async () => {
     const D = await ac("2026-11-02");
     const { F1, F2 } = await Y(D, { kind: "purchase" });

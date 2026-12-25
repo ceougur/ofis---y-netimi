@@ -942,6 +942,51 @@ await step("F5 kutusuna dokunmadan Notu Kaydet, öbür bilgisayarın notunu ezme
       ok(!acik || not() === `Merkez ${no} +A\nMerkez ${no} +B`, `${no} bu kez birlikte kaydedildi: ${JSON.stringify(not())}`);
     }
   }
+  // F5-10 (dk-inceleme-1 N-1): yanıt gecikirken (1,2 sn) B yazmayı sürdürür. Yanlış kod: birleşik not kutuya girmez, ikinci basış A'nın yazısını sorusuz siler. (a) devamı sona yazılır,
+  // (b) yazı baştan değişir (kutuya konamaz → yeniden sorulur), (c) not boşaltılıp basılır (A'nın notu durur, söylenir).
+  const gec = async (q, is) => {
+    await q.route(NOTLAR, async route => {
+      if (route.request().method() === "PUT") await uyu(1200);
+      await route.continue();
+    });
+    await is();
+    await q.unroute(NOTLAR);
+  };
+  const Aninki = async no => {
+    await ikisiDe(`Merkez ${no}`);
+    await a.fill(KUTU, `Merkez ${no} +A`);
+    await kaydet(a);
+    ok(not() === `Merkez ${no} +A`, `${no} ön koşul: A yazdı (${not()})`);
+  };
+  await Aninki("F5-10a");
+  await gec(b, async () => {
+    await b.fill(KUTU, "Merkez F5-10a +B");
+    await b.click("button:has-text('Notu Kaydet')");
+    await b.click(KUTU);
+    await b.keyboard.press("Control+End");
+    await b.keyboard.type(" devamı", { delay: 30 });
+    ok(await birlikte(b), "F5-10a yazı sürerken sorulur");
+    await uyu(1300);
+  });
+  ok(not() === "Merkez F5-10a +A\nMerkez F5-10a +B" && (await b.inputValue(KUTU)) === "Merkez F5-10a +A\nMerkez F5-10a +B devamı", `F5-10a ikisi kayıtlı, kutuda devamıyla birlikte: ${JSON.stringify(not())} · ${JSON.stringify(await b.inputValue(KUTU))}`);
+  await kaydet(b);
+  ok(not() === "Merkez F5-10a +A\nMerkez F5-10a +B devamı", `F5-10a yeniden basınca A'nın yazısı durur: ${JSON.stringify(not())}`);
+  await Aninki("F5-10b");
+  await gec(b, async () => {
+    await b.fill(KUTU, "Merkez F5-10b +B");
+    await b.click("button:has-text('Notu Kaydet')");
+    await b.fill(KUTU, "Baştan yazdım");
+    ok(await birlikte(b), "F5-10b yazı baştan değişirken sorulur");
+    await uyu(1300);
+  });
+  ok(not() === "Merkez F5-10b +A\nMerkez F5-10b +B" && (await b.inputValue(KUTU)) === "Baştan yazdım", `F5-10b kutuya dokunulmaz: ${JSON.stringify(not())}`);
+  await b.click("button:has-text('Notu Kaydet')");
+  ok((await birlikte(b)) && not() === "Merkez F5-10b +A\nMerkez F5-10b +B\nBaştan yazdım", `F5-10b yeniden sorulur, hiçbir yazı silinmez: ${JSON.stringify(not())}`);
+  await Aninki("F5-10c");
+  await b.fill(KUTU, "");
+  const bosaltma = await kaydet(b);
+  ok(not() === "Merkez F5-10c +A" && /Not silinmedi/.test(bosaltma) && bosaltma.includes("Merkez F5-10c +A") && !(await b.$(DEGISTI)), `F5-10c A'nın notu silinmez, söylenir: ${not()} · ${bosaltma.slice(0, 200)}`);
+  await sakin(b);
   await a.context().close();
   await b.context().close();
   await s.app.close();
@@ -1026,6 +1071,25 @@ await step("F6 Stoktan Satış: tam adı yazılıp Tab'a basılan ürün bağlan
   durum = await satir();
   ok(!durum.bagli && durum.ad === "Bakır", `F6-4 eksik yazılan ad bağlanmaz: ${JSON.stringify(durum)}`);
   await kapat();
+  // 4b) iki satırın adı art arda yazılır, ilk yanıt geç gelir, hemen Kaydet: 1 × 40 + 1 × 60 = 100 + 10 = 110, stok 7,5 − 1 = 6,5 ve 20 − 1 = 19 (yalnız sonuncuyu bekleyen kod: ilk satır stoksuz, 114)
+  const dirsek = await urun("Bakır Dirsek", "Adet", "20", { vatRate: "10" });
+  await formAc("goods_sale");
+  await p.fill(alan("unitPrice"), "40");
+  await p.click(`${TOP} [data-act="add-line"]`);
+  await p.fill(alan("unitPrice").replace('data-l="0"', 'data-l="1"'), "60");
+  let sira = 0;
+  await p.route(/\/api\/workspace\/invoices\/items/, async route => {
+    const ilk = /Boru/.test(decodeURIComponent(route.request().url()));
+    if (ilk) await uyu(1500);
+    sira += 1;
+    await route.continue();
+  });
+  await adYaz("Bakır Boru");
+  await p.click(alan("name").replace('data-l="0"', 'data-l="1"'));
+  await p.keyboard.type("Bakır Dirsek", { delay: 20 });
+  sonuc = await kaydet();
+  await p.unroute(/\/api\/workspace\/invoices\/items/);
+  ok(sonuc[1] === 110 && (await stok(boru)) === 6.5 && (await stok(dirsek)) === 19, `F6-4b iki ad art arda, ilk yanıt geç: ${sonuc.join(" fatura, ")} TL, stok ${await stok(boru)} ve ${await stok(dirsek)} (beklenen 110, 6,5 ve 19)`);
   // 5) Hizmet Satışı
   await formAc("service_sale");
   await adYaz("Bakır Boru");
@@ -1036,7 +1100,7 @@ await step("F6 Stoktan Satış: tam adı yazılıp Tab'a basılan ürün bağlan
   await p.keyboard.press("Tab");
   await uyu(600);
   sonuc = await kaydet();
-  ok(!durum.bagli && sonuc[1] === 60 && (await stok(boru)) === 7.5 && (await stok(vidalar[0])) === 100 && (await stok(vidalar[1])) === 5, `F6-5 Hizmet Satışı stoktan düşmez: ${JSON.stringify(durum)} · ${sonuc.join(" fatura, ")} TL · stok ${await stok(boru)}`);
+  ok(!durum.bagli && sonuc[1] === 60 && (await stok(boru)) === 6.5 && (await stok(vidalar[0])) === 100 && (await stok(vidalar[1])) === 5, `F6-5 Hizmet Satışı stoktan düşmez: ${JSON.stringify(durum)} · ${sonuc.join(" fatura, ")} TL · stok ${await stok(boru)}`);
   await p.context().close();
   await s.app.close();
 });

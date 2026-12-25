@@ -124,20 +124,25 @@ for (const devirli of [false, true]) {
   });
 }
 
+/** Aynı kayıtlar, yayındaki sürümün gerçek koduyla devredilmiş; dosya bugünkü kodla açılır. */
+async function eskiDevir() {
+  const eski = await dosyaAc("2026-09-01", { surum: ESKI });
+  const company = (await eski.ok("şirket", eski.api.post("/api/companies", { name: "İkinci", select: false }))).company.id;
+  const sirket = o => islemler(o.srv.app, o.api, { adres: url => at(url, company) });
+  const { kimlik } = await kur(sirket(eski));
+  eski.gun("2027-01-05");
+  await devret(eski.api, company, "2026-12-31");
+  await eski.close();
+  const ortam = await dosyaAc("2027-01-05", { yer: eski.yer });
+  return { ortam, company, D: Object.assign(sirket(ortam), { kimlik }) };
+}
+
 describe(`${ESKI}'ün gerçek koduyla devredilmiş dosya: açılış satırı türsüz`, { skip: tagsAvailable([ESKI]) ? false : `${ESKI} etiketi yok` }, () => {
   let ortam;
   let D;
   let company;
   before(async () => {
-    const eski = await dosyaAc("2026-09-01", { surum: ESKI });
-    company = (await eski.ok("şirket", eski.api.post("/api/companies", { name: "İkinci", select: false }))).company.id;
-    const sirket = o => islemler(o.srv.app, o.api, { adres: url => at(url, company) });
-    const { kimlik } = await kur(sirket(eski));
-    eski.gun("2027-01-05");
-    await devret(eski.api, company, "2026-12-31");
-    await eski.close();
-    ortam = await dosyaAc("2027-01-05", { yer: eski.yer });
-    D = Object.assign(sirket(ortam), { kimlik });
+    ({ ortam, D, company } = await eskiDevir());
   });
   after(async () => {
     await ortam?.close();
@@ -166,5 +171,28 @@ describe(`${ESKI}'ün gerçek koduyla devredilmiş dosya: açılış satırı t�
     const kdv = await ode(D, { way: "cash", taxType: "kdv", amount: "1.160" });
     assert.deepEqual([kdv.status, kdv.code], [200, undefined], JSON.stringify(kdv.error));
     assert.equal((await D.oku(VERGI)).totalMinor, 0);
+  });
+
+  // dk-inceleme-1 V-1: devreden 2.860 (1.160 + 1.700) ödendikten sonra Ocak'ın 400'ü "geçen yıldan devreden, ayrılmadı" diye yazılıyor, 400'lük Muhtasar ödemesi sorulmuyordu.
+  it("7) Devri Yenile yapılmadan devreden borç ödenip biterse yeni ayın KDV'si 'ayrılmadı' sayılmaz; olmayan stopaj borcuna ödeme sorulur", async () => {
+    const { ortam: ikinci, D: E } = await eskiDevir();
+    try {
+      E.gun("2027-01-26");
+      for (const [taxType, amount] of [["kdv", "1.160"], ["muhtasar", "1.700"]]) {
+        const odeme = await ode(E, { way: "cash", taxType, amount });
+        assert.deepEqual([odeme.status, odeme.code], [200, undefined], `${taxType}: ${JSON.stringify(odeme.error)}`);
+      }
+      const unsplit = async () => (await E.oku(VERGI)).unsplitMinor;
+      assert.deepEqual([await ekran(E), await unsplit()], [[0, 0, 0, 0], 0], "hepsi ödendi");
+      await E.fatura(await E.cari("Müşteri İki"), "2027-01-26", { net: 2_000, kdv: 20 });
+      E.gun("2027-02-05");
+      await E.yaz("Ocak mahsubu", `${VERGI}/vat-offset`, { month: "2027-01" });
+      assert.deepEqual([await ekran(E), await unsplit()], [[40_000, 0, 40_000, 40_000], 0], "Ocak KDV'si devreden değildir");
+      const stopaj = await ode(E, { way: "cash", taxType: "muhtasar", amount: "400" });
+      assert.deepEqual([stopaj.status, stopaj.code], [409, "tax-exceeds"]);
+    } finally {
+      await ikinci.close();
+      removeTestDir(ikinci.yer.root);
+    }
   });
 });

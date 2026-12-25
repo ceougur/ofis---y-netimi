@@ -194,10 +194,24 @@ describe("2.5.5 — Karşılığını Yaz: alıştan iade alacağı uyarısı", 
       await must("iadeyi iptal et", api.post(`/api/workspace/invoices/${vazgecilen.id}/cancel`, { reason: "Yanlış belge" }));
       const avans = await go.cari("T20 Avans", "other");
       await go.odeme(avans, 700, "2026-10-20");
+      // dk-inceleme-1 İ-1: iade alacağı yeni alışla kapanmışsa ya da iadeden sonra ayrı bir avans verilmişse o avans uyarı almaz; iadeden sonra tam ödenen iadeli fatura alır.
+      const kapandi = await alis("T20 Kapandı", 1200);
+      await iade(kapandi.fatura, 300);
+      await go.alacak(kapandi.id, 360, "2026-10-12");
+      await go.odeme(kapandi.id, 700, "2026-10-20");
+      const ayri = await alis("T20 Ayrı", 1200);
+      await iade(ayri.fatura, 300);
+      await go.odeme(ayri.id, 500, "2026-10-20");
+      const sonradan = await alis("T20 Sonradan", 0);
+      await iade(sonradan.fatura, 300);
+      await go.odeme(sonradan.id, 1200, "2026-10-14");
       const liste = await go.adaylar();
       const oku = id => liste.items.filter(row => row.accountId === id).map(row => [row.amount, row.returnDue ?? null, row.code]);
       esit([kisa.id, fazla.id, borclu.id, tamami.id, alindi.id, iptal.id, avans].map(oku), [[[360, 360, ""]], [[660, 360, ""]], [[260, 260, ""]], [[1200, 1200, ""]], [[500, null, ""]], [[300, null, ""]], [[700, null, ""]]]);
-      esit(liste.total, 360 + 660 + 260 + 1200 + 500 + 300 + 700);
+      esit([kapandi.id, ayri.id, sonradan.id].map(oku), [[[700, null, ""]], [[360, 360, ""], [500, null, ""]], [[360, 360, ""]]]);
+      esit(liste.total, 360 + 660 + 260 + 1200 + 500 + 300 + 700 + 700 + 860 + 360);
+      const [eski, yeni] = liste.items.filter(row => row.accountId === ayri.id);
+      esit([(await go.adaylar(`?entryId=${eski.entryId}`)).items.map(row => row.returnDue), (await go.adaylar(`?entryId=${yeni.entryId}`)).items.map(row => row.returnDue)], [[360], [undefined]]);
       const [satir] = liste.items.filter(row => row.accountId === kisa.id);
       esit((await go.adaylar(`?entryId=${satir.entryId}`)).items[0].returnDue, 360);
       // Uyarıdır, engel değildir: kullanıcı kendisi seçerse yazılır.

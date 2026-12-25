@@ -1383,15 +1383,16 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const oldCard = existing.planId ? store.get("SELECT ref_no AS refNo, name, note, phone, group_id AS groupId, subgroup_id AS subgroupId, case_key AS caseKey, case_source AS caseSource, case_title AS caseTitle FROM plans WHERE id = ? AND invoice_id = ? AND deleted_at IS NULL", existing.planId, existing.id) : null;
       const keepCheques = new Map(ownCheques(existing.id).map(item => [item.id, item]));
       // Her çek KENDİ ilk yazıldığı anı ve yazanı taşır; formda yeni eklenen çek şimdi ve düzenleyenin adıyla yazılır (writeIssued). Yeni çek faturanın eski anını alırsa, arada açılmış Mevcut Borç
-      // kartından önce verilmiş sayılır ve kartın Tahsil Edilen'ine girmez. Kimliksiz gelen satır tür, no ve tutarla eşlenir.
+      // kartından önce verilmiş sayılır ve kartın Tahsil Edilen'ine girmez. Kimliksiz gelen satır tür, no ve tutarla, yalnız formda kimliğiyle DURMAYAN eski evrakla eşlenir (aşağıda).
       for (const item of keepCheques.values()) item.place = store.get("SELECT created_at AS at, created_by AS by FROM account_entries WHERE source = 'cheque' AND source_id = ? ORDER BY created_at, rowid LIMIT 1", item.id) || null;
-      keepers.cheque = sameRows([...keepCheques.values()], row => `${row.instrument}|${toCents(row.amount)}|${row.serialNo || ""}`);
       // 2.5.5 S-255-12 = A ("Ödeme ilk faturada kalsın."): satırlar silinip yeniden yazılır; düzenlemeden ÖNCE durdukları yeri korusunlar diye ilk satırın anı ve yazanı taşınır. Faturanın kesim
       // anı (issued_at) kullanılmaz: önceki sürümde düzenlenip sırası kaymış fatura kendiliğinden yer değiştirmesin. Cari değiştiyse cari satırları yeni caride sona yazılır, stok yerinde kalır.
       const firstMove = store.get("SELECT created_at AS at, created_by AS by FROM account_entries WHERE source = 'invoice' AND source_id = ? ORDER BY created_at, rowid LIMIT 1", existing.id) || null;
       const first = doc.account.id === existing.accountId ? firstMove : null;
       reverseEffects(user, existing, touched, { force, edit: true, keepPlanId: keepPlan?.id || "" });
       const payment = paymentInput(body, doc, user, { previous: previousLines, keepCheques });
+      const kept = new Set(payment.cheques.map(item => item.id).filter(Boolean));
+      keepers.cheque = sameRows([...keepCheques.values()].filter(item => !kept.has(item.id)), row => `${row.instrument}|${toCents(row.amount)}|${row.serialNo || ""}`);
       // 2.5.5 G7 (S-255-11 = A: "Miktar, fiyat, tarih ve müşteri aynıysa taksitlere dokunulmasın."): iadenin borcu düşüren hiçbir şeyi değişmediyse kartlar ne geri büyür ne yeniden kesilir;
       // iadenin kesim kaydı olduğu gibi taşınır (writeIssued). Ölçü bir kez burada — eski kalemler writeIssued'da silinir.
       const sameReturn = isSameReturn(existing, before, oldCash, doc, payment);
@@ -3857,7 +3858,9 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       for (const item of payment.cheques) {
         const before = keepCheques?.get(item.id) || null;
         keepCheques?.delete(item.id); // eski evrakın yerine tek satır geçer
-        const place = (before || (item.id ? null : keepers?.cheque?.(item)))?.place;
+        // Tutarı büyüyen evrak şimdi verilmiş sayılır: eklenen kısım, arada açılmış kartın tahsilatıdır (2.5.4'teki gibi). Aynı kalan ya da küçülen kendi ilk anında durur.
+        const old = before || (item.id ? null : keepers?.cheque?.(item));
+        const place = old && toCents(item.amount) <= toCents(old.amount) ? old.place : null;
         const sameAccount = before?.instrument === item.instrument && before.bankAccountId === (item.bankAccountId || "");
         const created = cheques().invoiceCheques.create(user, { direction: INVOICE_KINDS[doc.kind].side === "sale" ? "in" : "out", instrument: item.instrument, amount: item.amount, issueDate: doc.date, dueDate: item.dueDate, accountId: doc.account.id, serialNo: item.serialNo, bank: item.bank || (sameAccount && before.bankAccountId ? before.bank : ""), drawer: item.drawer || (before?.drawer === "" ? "" : doc.party.name), note: before && before.note !== autoNote ? before.note : what, ...(item.bankAccountId ? { bankAccountId: item.bankAccountId } : {}) }, { invoiceId, note: number, previous: before, keepAccount: sameAccount, first: first && place ? place : null });
         writtenCheques.push(created);

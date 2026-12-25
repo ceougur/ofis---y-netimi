@@ -2208,7 +2208,7 @@
       }
       // Ad kutusundan Tab / tıklamayla çıkılınca da (yalnız Enter ya da listeden değil) tam adı yazılan ürün bağlanır; yoksa satır stoksuz hizmet kalemi olarak kalıyor, stok düşmüyordu. (Stoğa Mal Alışı'nda bunun DİKKAT uyarısı var.)
       if (target.dataset.f === "name" && form.scenario === "goods_sale" && !line.itemId && !line.newItem && !String(line.code || "").trim() && target.value.trim()) {
-        const pick = pickByName(Number(target.dataset.l), target.value.trim()).finally(() => {
+        const pick = Promise.all([form.pickPending, pickByName(Number(target.dataset.l), target.value.trim())]).finally(() => {
           if (form.pickPending === pick) form.pickPending = null;
         });
         form.pickPending = pick;
