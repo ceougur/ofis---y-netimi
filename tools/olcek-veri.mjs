@@ -48,11 +48,11 @@ export function yazim(code, no, { cariler, urunler, hesaplar, anaHesap, bas, bug
   const requestId = randomUUID();
   const hesap = haric => (haric !== anaHesap && next() < ANA_HESAP_PAYI ? anaHesap : pick(haric ? hesaplar.filter(id => id !== haric) : hesaplar));
   const tahsilat = { kind: "in", date, note, requestId };
-  if (roll < 0.1) {
+  if (roll < 0.07) {
     const amount = rand(1000, 80000);
     return { tur: "cari tahsilat nakit", url: `/api/workspace/accounts/${pick(cariler)}/entries`, body: { ...tahsilat, amount: amountText(amount), method: "cash" }, etki: [["kasa", amount]] };
   }
-  if (roll < 0.18) {
+  if (roll < 0.12) {
     const amount = rand(5000, 300000);
     const bank = hesap();
     return { tur: "cari tahsilat havale", url: `/api/workspace/accounts/${pick(cariler)}/entries`, body: { ...tahsilat, amount: amountText(amount), method: "bank", bankAccountId: bank, similarOk: true }, etki: [[bank, amount]] };
