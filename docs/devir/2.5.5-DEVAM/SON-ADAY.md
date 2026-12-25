@@ -39,9 +39,9 @@ Görev metinleri HAZIR (24.12.2026; aday etiketi `t255-aday` konunca başlar): `
 
 ## 7. Teslim (her adım kullanıcı onayıyla)
 19a. BİRLEŞTİRME ONAYI VERİLDİ (kullanıcı 25.12.2026 14:13 UTC, AYNEN: "github testleri başarılı geçerse birleştir hemen, belki ekran başında olmam. onayım var"). Yalnız ceougur/ofis---y-netimi#47 ve yalnız 2.5.5 için; sonraki sürüme GEÇMEZ. Koşulları (hepsi birden, ana oturum kendisi okur):
-      19a EKİ (kullanıcı 25.12.2026 16:46 UTC, AYNEN: "Birleştirmeyi durduracak bir şey olsa bile bana sormadan yapma"): engel çıkarsa birleştirme de, durdurma da, yeni kod gönderip testleri baştan başlatma da SORULMADAN yapılmaz; neden + öneri yazılır, yanıt BEKLENİR (5 dk yetkisi yok).
     başı 24701bb56 · CI #1211 (51807804604) ve PR testi #1212 (51807810330) BÜTÜN işleriyle yeşil, `node tools/kanit.mjs ci 24701bb56…` YEŞİL · Uzun Doğrulama #7696 (51807845330) BÜTÜN işleriyle yeşil · Windows #106 (51807847758) ve #107 (51807850191) yeşil; hepsi aynı commit'te · bağımsız dar kontrolde programı ilgilendiren yüksek / orta bulgu yok (TAMAM, 16:10 UTC; test modelindeki üç orta bulgu 2.5.6 B26'da, D BM-255-DK-MOTOR3) · çok kullanıcılı hız 2.5.4 ile yan yana ölçüldü, belirgin yavaşlama yok (kullanıcıya söz, D BM-255-OLCEK-BEKLER) · çakışma ve açık yorum yok. Sonra PR metni + teslim notunun sayıları dolar ve BEKLEMEDEN birleştirilir.
     Bir iş kırmızıysa BİRLEŞTİRİLMEZ; nedeni okunur, kullanıcıya hemen yazılır. Yayını (GitHub'da sürüm açmayı) yine kullanıcı yapar.
+    19a EKİ (kullanıcı 25.12.2026 16:46 UTC, AYNEN: "Birleştirmeyi durduracak bir şey olsa bile bana sormadan yapma"): engel çıkarsa birleştirme de, durdurma da, yeni kod gönderip testleri baştan başlatma da SORULMADAN yapılmaz; neden + öneri yazılır, yanıt BEKLENİR (5 dk yetkisi yok).
 19. PR → "birleştir" → CI → imzalı paket (anahtar yalnız paket anında) → Windows kurulumu → dosyalar tek tek + arşiv zip'i.
 20. Kullanıcı yayımlar → bayt bayt ve güncelleyici denetimi → site kılavuzu PR'ı.
 21. Yayın ve site bitince HEMEN: 2.5.6 listesinin en üstündeki "İLK İŞ — WHATSAPP YENİLEME DENEMESİ" kullanıcıya hatırlatılır (kapıcıya yükleme o gün ayrıca onayla).
