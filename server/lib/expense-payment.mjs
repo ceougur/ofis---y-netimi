@@ -76,7 +76,7 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
     const lines = linesOf(accountId).filter(line => line.date <= date && line.id !== exceptId && !(line.origin === "expense" && exceptId && line.sourceId === exceptId));
     const settle = input().accountSettleInput(accountId, [...lines, { ...PROBE, date }], date);
     settle.offsets = (settle.offsets || []).filter(offset => offset.date <= date);
-    const result = buildObligations(input().withExtras(settle, input().obligationExtras(accountId), accountId));
+    const result = buildObligations(input().withExtras(settle, input().obligationExtras(accountId, null, { history: "all" }), accountId));
     return { open: spent(result, PROBE.id, closure => !isMoney(closure)), received: spent(result, PROBE.id, isMoney) };
   }
   const openPayableAt = (accountId, date, exceptId = "") => payableAt(accountId, date, exceptId).open;

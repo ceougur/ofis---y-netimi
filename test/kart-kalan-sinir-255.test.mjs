@@ -180,6 +180,18 @@ describe("2.5.5 para-3 — kartın Kalan'ı ve yeni kart sınırı", { timeout: 
       }
     }
   });
+  it("makbuz: kapanan tutarı olan kartta uzun müşteri adı eksiksiz yazılır (değer kolonu dardır)", async () => {
+    const ad = "Abdurrahman Gazi Karaosmanoğlu Uluslararası Taşımacılık ve Lojistik Hizmetleri Sanayi Ticaret Limited Şirketi";
+    const C = await cari("Uzun ad");
+    const id = await yeniBorc(C);
+    await p.ok("kartın adı", p.api.put(p.w(`plans/${id}`), { name: ad }));
+    await alacakYaz(C, 100);
+    await p.karttan(C, 200, ileri(), id);
+    const { entries } = await kartOku(id);
+    const { buffer } = await p.api.raw("GET", p.w(`plans/${id}/entries/${entries.find(row => row.kind === "in").id}/makbuz.pdf`));
+    const buyuk = pdfYazilar(buffer).filter(({ size }) => size === 11.5).map(({ text }) => text.trim()).join(" ");
+    assert.ok(buyuk.includes(ad), buyuk);
+  });
   it("L4 Alacak Yaz, bağsız tahsilat ve alış ayrı göstergelerde", async () => {
     const C = await cari("L4");
     const id = await yeniBorc(C);

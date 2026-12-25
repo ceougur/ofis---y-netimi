@@ -12,7 +12,7 @@ import { after, before, describe, it } from "node:test";
 import { previewOf } from "./fixtures/devir-d4b1-ortak.mjs";
 import { at, waitJob } from "./fixtures/devir-d4b2-ortak.mjs";
 import { dosyaAc, islemler } from "./fixtures/fatura-255-ortak.mjs";
-import { elle, iade, kos, parcaliFatura } from "./fixtures/ikiz-255-ortak.mjs";
+import { elle, faturaya, iade, kos, parcaliFatura, tahsilat } from "./fixtures/ikiz-255-ortak.mjs";
 import { ACC, bootGO, must, red } from "./gider-odemesi-255-ortak.mjs";
 import { removeTestDir } from "./helpers.mjs";
 
@@ -261,6 +261,18 @@ describe("2.5.5 Gider Ödemesi — cariden alınmış para açık borç sayılma
         return async () => esit(await go.faturaKalan(f.id), 0, "iade edilen fatura");
       }, 12000, { gider: 6000, bakiye: 0 });
     }
+    // Satış, tahsilat ve iade aynı gün: para o satışındır.
+    await ikiYol("A15 aynı gün", async id => {
+      const f = await adetliSatis(id, 10, "2026-10-05");
+      await go.yaz(id, { kind: "in", amount: 6000, date: "2026-10-05" });
+      await iadeAl(id, f, 10, "2026-10-05");
+    }, 12000, { gider: 6000, bakiye: 0 });
+    // Tek tahsilat, iki satış, ikisinin de tamamı iade: borcumuz alınan 8.000'dir (iki kez sayılmaz).
+    await ikiYol("A15 iki satış", async id => {
+      const satislar = [await adetliSatis(id, 10, "2026-10-05"), await adetliSatis(id, 5, "2026-10-05")];
+      await go.yaz(id, { kind: "in", amount: 8000, date: "2026-10-06" });
+      for (const [n, f] of satislar.entries()) await iadeAl(id, f, n ? 5 : 10, "2026-10-07");
+    }, 20000, { gider: 12000, bakiye: 0 });
   });
   it("16 — Düzelt'in cümlesi kayıttan SONRAKİ alınan parayı söyler: 10.000 alındı, 12.000 işaretsiz ödendi, sonra 3.000 alış → gider 10.000, alınandan 8.000 kalır", async () => {
     const id = await go.cari("A16 Cümle");
@@ -272,6 +284,20 @@ describe("2.5.5 Gider Ödemesi — cariden alınmış para açık borç sayılma
     const sonra = await must("open-payable", go.api.get(`${ACC}/${id}/open-payable?date=2026-10-20`));
     esit([sonra.received, sonra.open + sonra.received, await go.bakiye(id)], [cumle.received, 11000, -11000]);
     await go.mutabakat("A16");
+  });
+  it("17 — tahsil edilmeden iade alınmış satıştan SONRA alınan para o satışın değildir: 50.000 alınan paradır, iki kez 20.000 ödeme 20.000'er gider, borcumuz 50.000", async () => {
+    for (const [ad, adet, once] of [["tam iade", 10, []], ["kısmi iade", 4, [["2026-10-09", 6000]]]]) {
+      await ikiYol(`A17 ${ad}`, async id => {
+        const f = await adetliSatis(id, 10, "2026-10-07");
+        await iadeAl(id, f, adet, "2026-10-08");
+        for (const [date, amount] of [...once, ["2026-10-10", 50000]]) await go.yaz(id, { kind: "in", amount, date });
+        esit(await must("open-payable", go.api.get(`${ACC}/${id}/open-payable?date=2026-10-16`)), { date: "2026-10-16", open: 0, received: 50000 }, ad);
+        return async () => {
+          esit(await go.faturaKalan(f.id), 0, "iade edilen fatura");
+          esit([(await go.gider(id, 20000, "2026-10-30")).expenseWritten, await go.bakiye(id)], [{ amount: 20000, open: 0 }, -50000], `${ad}: ikinci ödeme`);
+        };
+      }, 20000, { gider: 20000, kalan: 50000, bakiye: -50000 });
+    }
   });
 });
 
@@ -329,5 +355,34 @@ describe("2.5.5 Gider Ödemesi — alınan para devredilmiş dosyada (S-KD3-3 = 
     };
     const beklenen = [[100, 49900], { amount: 19900, open: 100 }, -49900, 49900];
     for (const devirli of [false, true]) esit((await kos({ devirli, hucreler: { A13: { adim } }, okumalar: ["2027-01-20"], raporlu: false, sonra })).ek, beklenen, devirli ? "devirli" : "devirsiz");
+  });
+
+  it("18 — geçen yıldan kalan iade borcu Ocak'ta da açık borçtur: baştan ve sonradan işaretli ödeme, iki dosyada aynı gider ve aynı bakiye", async () => {
+    // hücre: adımlar · Ocak ödemesi · [açık borç, alınan para] · gider · bakiye
+    const cari = gun => elle(gun, async (p, o) => { o.C = await p.cari(o.ad, "other"); });
+    const hucre = {
+      TAM: [[cari("01.11"), parcaliFatura("02.11", 10000), tahsilat("03.11", 10000), iade("05.11", 0, 10000)], 12000, [10000, 0], 2000, 0],
+      KISMI_TAHSIL: [[cari("01.11"), parcaliFatura("02.11", 10000), tahsilat("03.11", 6000), iade("05.11", 0, 10000)], 12000, [6000, 0], 6000, 0],
+      KISMI_IADE: [[cari("01.11"), parcaliFatura("02.11", 10000), tahsilat("03.11", 10000), iade("05.11", 0, 4000)], 12000, [4000, 0], 8000, 0],
+      BAGLI: [[cari("01.11"), parcaliFatura("02.11", 10000), faturaya("03.11", 0, 6000), iade("05.11", 0, 10000)], 12000, [6000, 0], 6000, 0],
+      SONRA_ALINAN: [[cari("01.11"), parcaliFatura("02.11", 10000), iade("05.11", 0, 10000), tahsilat("10.11", 50000)], 20000, [0, 50000], 20000, -50000],
+      YALNIZ_ALINAN: [[cari("01.11"), tahsilat("10.11", 50000)], 20000, [0, 50000], 20000, -50000],
+    };
+    const yollar = Object.keys(hucre).flatMap(ad => [[ad, "bastan"], [ad, "sonradan"]]);
+    const hucreler = Object.fromEntries(yollar.map(([ad, yol]) => [`${ad} ${yol}`, { adim: hucre[ad][0] }]));
+    const isaret = { expense: true, expenseCode: "salary" };
+    const sonra = async ({ p, O }) => {
+      const out = {};
+      for (const [ad, yol] of yollar) {
+        const { C } = O[`${ad} ${yol}`];
+        const olcu = await p.ok("open-payable", p.api.get(p.w(`accounts/${C}/open-payable?date=2027-01-20`)));
+        const y = await p.kayit(C, "out", hucre[ad][1], "2027-01-20", yol === "bastan" ? isaret : {});
+        const { amount } = (yol === "bastan" ? y : await p.ok("düzelt", p.api.put(p.w(`accounts/${C}/entries/${y.entryId}`), { cashForce: true, ...isaret }))).expenseWritten;
+        out[`${ad} ${yol}`] = [[olcu.open, olcu.received], amount, (await p.ok("cari", p.api.get(p.w(`accounts/${C}`)))).totals.balance];
+      }
+      return out;
+    };
+    const beklenen = Object.fromEntries(yollar.map(([ad, yol]) => [`${ad} ${yol}`, hucre[ad].slice(2)]));
+    for (const devirli of [false, true]) esit((await kos({ devirli, hucreler, okumalar: ["2027-01-20"], raporlu: false, sonra })).ek, beklenen, devirli ? "devirli" : "devirsiz");
   });
 });

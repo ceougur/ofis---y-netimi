@@ -203,7 +203,7 @@ export function receiptPdf(plan, entry, { officeName = "", userName = "", now = 
     wrapped.forEach((line, index) => page.text(V, top + index * (size + 3), index === lines - 1 ? doc.fit(line, VW, bold ? "bold" : "regular", size) : line, { font: bold ? "bold" : "regular", size, color }));
     top += Math.max(1, wrapped.length) * (size + 3) + 7;
   };
-  row(incoming ? "Kimden" : "Kime", plan.name, { bold: true, size: 11.5, lines: 2 });
+  row(incoming ? "Kimden" : "Kime", plan.name, { bold: true, size: 11.5, lines: closed.length ? 3 : 2 }); // değer kolonu dar olan makbuzda uzun ad kısalmaz
   if (plan.refNo) row(plan.refLabel || "Sıra No", plan.refNo);
   if (where) row("Grup", where, { lines: 2 });
   if (plan.phone) row("Telefon", plan.phone);

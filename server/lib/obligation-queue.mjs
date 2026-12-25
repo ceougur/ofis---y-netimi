@@ -610,16 +610,22 @@ function implicitRefunds(input) {
     const otherSide = sideName === "r" ? "p" : "r";
     const notes = second.items.filter(item => isNote(item) && item.side === otherSide).map(item => ({ key: noteKeyOf(item), item, cap: item.closures.filter(c => c.reverse && c.payer?.due && !c.payer.ownCard && c.payer.kind !== "pseudo").reduce((sum, c) => sum + c.amount, 0) })).filter(note => note.cap > 0).sort((a, b) => eventOrder(a.item, b.item));
     if (!notes.length) continue;
-    // 2.5.5: ölçüm satırı (line.measure — arrive) iadeyi yalnız karşı tarafın boşta kalmış parası kadar geri öder; fazlası iadenin kapattığı borcu yeniden açardı, o borç "açık" değildir.
-    let idle = second.items.filter(item => isMoney(item) && item.side === otherSide).reduce((sum, item) => sum + item.left, 0);
+    // 2.5.5: ölçüm satırı (line.measure — arrive) iadeyi yalnız karşı tarafın o güne kadar alınmış ve boşta kalmış parası kadar geri öder: iadeden SONRA alınan para o satışın değildir. Fazlası
+    // iadenin kapattığı borcu yeniden açardı, o borç "açık" değildir.
+    const idle = second.items.filter(item => isMoney(item) && item.side === otherSide && item.left > 0).map(({ date, left }) => ({ date, left }));
     for (const money of second.items.filter(item => isMoney(item) && item.side === sideName && item.left > 0).sort(eventOrder)) {
       let rest = money.left;
       for (const note of notes) {
         if (!(rest > 0)) break;
-        const take = Math.min(rest, note.cap, money.line?.measure ? idle : Infinity);
+        const own = money.line?.measure ? idle.filter(row => row.date <= note.item.date) : [];
+        const take = Math.min(rest, note.cap, money.line?.measure ? own.reduce((sum, row) => sum + row.left, 0) : Infinity);
         if (!(take > 0)) continue;
         note.cap -= take;
-        idle = Math.max(0, idle - take);
+        own.reduce((need, row) => {
+          const part = Math.min(need, row.left);
+          row.left -= part;
+          return need - part;
+        }, take);
         rest -= take;
         give(money.lineId, note.key, take);
       }
