@@ -1,0 +1,43 @@
+--- server/lib/obligation-queue.mjs	2026-12-25 11:28:37.000000000 +0000
++++ gun3/server/lib/obligation-queue.mjs	2026-12-25 11:41:52.737084625 +0000
+@@ -612,6 +612,40 @@
+     if (!notes.length) continue;
+     // 2.5.5: ölçüm satırı (line.measure — arrive) iadeyi yalnız karşı tarafın o güne kadar alınmış ve boşta kalmış parası kadar geri öder: iadeden SONRA alınan para o satışın değildir. Fazlası
+     // iadenin kapattığı borcu yeniden açardı, o borç "açık" değildir.
++    // DENEME gun3: yalnız ölçüm koşusunda, KALANLARLA (sonraki satışa sayılmış para zaten düşülmüş) gün sırasında bir kez. Kutulu ödeme önce iade borcunu, kutusuz ödeme en eskiyi kapatır.
++    if (second.items.some(item => item.line?.measure)) {
++      const rows = []; // { date, key ("" = alınan para), left }
++      let adv = 0;
++      const gun = [...second.items.filter(item => isMoney(item) && item.left > 0).map(item => ({ item, amount: item.left, tur: item.side === otherSide ? "in" : "out" })), ...notes.map(note => ({ item: note.item, amount: note.cap, tur: "note", key: note.key }))].sort((a, b) => eventOrder(a.item, b.item));
++      for (const { item, amount, tur, key } of gun) {
++        if (tur === "in") {
++          const back = Math.min(adv, amount);
++          adv -= back;
++          if (amount > back) rows.push({ date: item.date, key: "", left: amount - back });
++        } else if (tur === "note") {
++          let need = amount;
++          for (const row of rows) {
++            if (row.key) continue;
++            const part = Math.min(need, row.left);
++            row.left -= part;
++            need -= part;
++          }
++          if (amount > need) rows.push({ date: item.date, key, left: amount - need });
++        } else {
++          let rest = amount;
++          const order = item.line?.debtFirst ? [...rows.filter(row => row.key), ...rows.filter(row => !row.key)] : rows;
++          for (const row of order) {
++            const part = Math.min(rest, row.left);
++            if (!(part > 0)) continue;
++            row.left -= part;
++            rest -= part;
++            if (row.key) give(item.lineId, row.key, part);
++          }
++          adv += rest;
++        }
++      }
++      continue;
++    }
+     const idle = second.items.filter(item => isMoney(item) && item.side === otherSide && item.left > 0).sort(eventOrder).map(({ date, left }) => ({ date, left }));
+     for (const money of second.items.filter(item => isMoney(item) && item.side === sideName && item.left > 0).sort(eventOrder)) {
+       let rest = money.left;

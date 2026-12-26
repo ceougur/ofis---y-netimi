@@ -1,0 +1,16 @@
+import path from "node:path";
+const { bootGO, ACC, must } = await import(path.join(process.env.KOK, "test/gider-odemesi-255-ortak.mjs"));
+const go = await bootGO(); const W = "/api/workspace";
+const inv = b => must(b.kind, go.api.post(`${W}/invoices`, { payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true, ...b }));
+const line = (q, f) => ({ name: "Mal", qty: q, unitPrice: f, discountRate: 0, vatRate: 0 });
+const satir = async id => { const k = await must("f", go.api.get(`${W}/invoices/${id}`)); return (k.invoice || k).lines[0].id; };
+const dene = async (ad, fn) => { try { console.log(ad, "→", JSON.stringify(await fn())); } catch (e) { console.log(ad, "HATA", String(e.message).slice(0, 400)); } };
+await Promise.resolve();
+for (const [n, kart] of [false, true].entries()) await dene(`5b taksitli, ${kart ? "KARTTAN" : "kart seçmeden"}`, async () => { const g = k => `2026-08-${String(10 + n * 6 + k).padStart(2, "0")}`; const c = await go.cari("Müşteri B" + kart, "other");
+  const f = await inv({ kind: "sale", accountId: c, issueDate: g(0), lines: [line(4, 1000)], payment: { cash: [], cheques: [], endorse: [], rest: "installments", installments: { count: 2, firstDue: "2026-09-01", everyMonths: 1 }, count: "2", firstDue: "2026-09-01" } });
+  const F = await must("f", go.api.get(`${W}/invoices/${f.id}`)); const p = F.plan || (F.invoice || F).plan || { id: F.planId || (F.invoice || F).planId };
+  if (kart) await must("karttan", go.api.post(`${W}/plans/${p.id}/entries`, { kind: "in", amount: "4000", method: "cash", date: g(1), similarOk: true, cashForce: true }));
+  else await go.yaz(c, { kind: "in", amount: 4000, date: g(1) });
+  await inv({ kind: "sale_return", accountId: c, originalId: f.id, issueDate: g(2), lines: [{ originLineId: await satir(f.id), qty: 4 }] });
+  const b0 = await go.bakiye(c); const r = await go.gider(c, 12000, g(3)); return { iadedenSonra: b0, gider: r.expenseWritten?.amount, bakiye: await go.bakiye(c) }; });
+process.exit(0);

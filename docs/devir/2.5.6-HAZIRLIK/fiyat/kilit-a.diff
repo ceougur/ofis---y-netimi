@@ -1,0 +1,8 @@
+diff -r yeni/server/lib/ledger-snapshots.mjs kilit-a/server/lib/ledger-snapshots.mjs
+1351c1351,1354
+<   return Number(write(`INSERT INTO ledger_valuation_cards (run, item_id, kind, unit_price, deleted_at) SELECT ?, id, ${kind}, CAST(unit_price AS REAL), deleted_at FROM stock_items`, run)?.changes) || 0;
+---
+>   const through = store.get("SELECT through FROM ledger_snapshot_runs WHERE no = ?", run)?.through || "";
+>   const cut = has(store, "stock_price_history") ? "(SELECT h.old_price FROM stock_price_history h WHERE h.item_id = stock_items.id AND h.changed_at >= ? ORDER BY h.changed_at, h.id LIMIT 1)" : "(SELECT NULL WHERE ? = '')";
+>   const next = through ? new Date(new Date(`${through}T00:00:00`).getTime() + 86400000).toISOString() : "9999";
+>   return Number(write(`INSERT INTO ledger_valuation_cards (run, item_id, kind, unit_price, deleted_at) SELECT ?, id, ${kind}, CAST(COALESCE(${cut}, unit_price) AS REAL), deleted_at FROM stock_items`, run, next)?.changes) || 0;

@@ -1,0 +1,28 @@
+### temel
+H1 önce {"128":2200,"129":-1900,"644":0,"654":1900}
+H1 sonra 200 [{"128":1200,"129":-1200,"644":-700,"654":1900},true]
+H2 önce {"128":1000,"129":-1000,"644":-900,"654":1900}
+H2 sonra 200 [{"128":0,"129":0,"644":-1900,"654":1900},true]
+H3 önce {"bakiye":1328.3,"kart":["1360/211.7/active","240/60/active"]}
+H3 sonra {"bakiye":928.3,"kart":["1140/0/active","60/0/active"]}
+H4 {"bakiye":300,"kart":["300/0/active"]}
+M3a {"once":{"bakiye":2100,"kart":["1000/0/active","500/0/active"]},"son":{"bakiye":1100,"kart":["1000/0/active","100/0/active"]},"rows":[{"cut":40000,"back":0}],"birebir":true,"kabul":true}
+M3b {"once":{"bakiye":1800,"kart":["1000/0/active","500/0/active"]},"son":{"bakiye":800,"kart":["900/300/active","200/0/active"]},"rows":[{"cut":40000,"back":10000}],"birebir":false,"kabul":true}
+M3c {"once":{"bakiye":1600,"kart":["1000/0/active","500/0/active"]},"son":{"bakiye":600,"kart":["600/0/active","0/0/closed"]},"rows":[{"cut":50000,"back":0},{"cut":40000,"back":0}],"birebir":true,"kabul":true}
+cikis 0
+### bozuk e2
+M3a {"once":{"bakiye":2100,"kart":["1000/0/active","500/0/active"]},"son":{"bakiye":1100,"kart":["1000/0/active","300/0/active"]},"rows":[{"cut":40000,"back":20000}],"birebir":false,"kabul":true}
+M3b {"once":{"bakiye":1800,"kart":["1000/0/active","500/0/active"]},"son":{"bakiye":800,"kart":["1000/300/active","300/0/active"]},"rows":[{"cut":40000,"back":20000}],"birebir":false,"kabul":true}
+M3c {"once":{"bakiye":1600,"kart":["1000/0/active","500/0/active"]},"son":{"bakiye":600,"kart":["1000/0/active","50/0/active"]},"rows":[{"cut":50000,"back":5000},{"cut":40000,"back":40000}],"birebir":false,"kabul":true}
+### bozuk i
+M3a {"once":{"bakiye":2100,"kart":["1000/0/active","500/0/active"]},"son":{"bakiye":1100,"kart":["600/0/active","500/0/active"]},"rows":[{"cut":40000,"back":40000}],"birebir":false,"kabul":false}
+M3b {"once":{"bakiye":1800,"kart":["1000/0/active","500/0/active"]},"son":{"bakiye":800,"kart":["600/300/active","500/0/active"]},"rows":[{"cut":40000,"back":40000}],"birebir":false,"kabul":false}
+M3c {"once":{"bakiye":1600,"kart":["1000/0/active","500/0/active"]},"son":{"bakiye":600,"kart":["500/0/active","100/0/active"]},"rows":[{"cut":50000,"back":50000},{"cut":40000,"back":-50000}],"birebir":false,"kabul":false}
+### bozuk h
+M3a {"once":{"bakiye":2100,"kart":["1000/0/active","500/0/active"]},"son":{"bakiye":1100,"kart":["1000/0/active","100.01/0/active"]},"rows":[{"cut":40000,"back":1}],"birebir":false,"kabul":true}
+M3b {"once":{"bakiye":1800,"kart":["1000/0/active","500/0/active"]},"son":{"bakiye":800,"kart":["900.01/300/active","200/0/active"]},"rows":[{"cut":40000,"back":10000}],"birebir":false,"kabul":true}
+M3c {"once":{"bakiye":1600,"kart":["1000/0/active","500/0/active"]},"son":{"bakiye":600,"kart":["600.01/0/active","0/0/closed"]},"rows":[{"cut":50000,"back":0},{"cut":40000,"back":1}],"birebir":false,"kabul":true}
+c7b-tur3-kart yok cikis 1 not ok 1 - test/c7b-tur3-kart-250.test.mjs # tests 1 # pass 0 # fail 1 
+c7b-tur3-kart e2 cikis 1 not ok 1 - test/c7b-tur3-kart-250.test.mjs # tests 1 # pass 0 # fail 1 
+c7b-tur3-kart i cikis 1 not ok 1 - test/c7b-tur3-kart-250.test.mjs # tests 1 # pass 0 # fail 1 
+c7b-tur3-kart h cikis 1 not ok 1 - test/c7b-tur3-kart-250.test.mjs # tests 1 # pass 0 # fail 1 

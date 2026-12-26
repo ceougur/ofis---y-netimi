@@ -1,0 +1,115 @@
+--- server/lib/obligation-queue.mjs	2026-12-25 11:28:37.000000000 +0000
++++ denek/server/lib/obligation-queue.mjs	2026-12-25 11:47:55.745285692 +0000
+@@ -999,7 +999,7 @@
+           // Kapsam tutarı (coverTotal) kartın açıldığı andaki tutardır; kart sonradan küçültülmüşse (iade → coverState, Tutarı Düzenle) taksitleri bugünkü tutardır —
+           // eksik kısım "kalan tek kalem" olarak geri EKLENMEZ (iade-210 K: kart 250, Vade Takip 250).
+           const scheduled = (schedules.get(line.planId) || []).reduce((sum, row) => sum + cents(row.amount), 0);
+-          addInstallments(card, Math.min(cents(line.coverTotal), scheduled || cents(line.coverTotal)), { date: opened, at, rankValue: r });
++          addInstallments(card, Math.min(cents(line.coverTotal), scheduled), { date: opened, at, rankValue: r });
+           card.capacity0 = card.installments.reduce((sum, inst) => sum + inst.amount, 0);
+           // Ç5-B tur 2b-2 (S101 = A, genel mekanizma): kartın taşıdığı borcun bağsız PARAYLA kapanmış kısmı kartın ÖDENMİŞ kısmıdır — önceki geçişin ölçtüğü tutar
+           // (prepaid) kart tahsilatından ÖNCE vadesi en önce gelen taksitten yazılır; para dışı kapanmış eksik (EK-2B 32) son taksitten kırpılır (runQueue).
+--- server/lib/integrity.mjs	2026-12-25 11:28:37.000000000 +0000
++++ denek/server/lib/integrity.mjs	2026-12-25 11:47:55.760884018 +0000
+@@ -647,7 +647,7 @@
+       const problems = doubtfulProblems(store);
+       // 2.5.1 M2 tur 2: ret yalnız Değersiz Alacak sınırı (S270 — writeoff-limit / writeoff-balance) nedeniyse anlaşılır ileti için rakamlar (doubtfulText); alan yalnız o zaman var.
+       const writeOffs = problems.length && problems.every(item => item.figure) ? problems.slice(0, 5).map(item => item.figure) : null;
+-      checks.push({ code: "doubtful:records", name: "Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)", ok: problems.length === 0, count: problems.length, sample: problems.slice(0, 5).map(item => item.sample), ...(writeOffs ? { writeOffs } : {}), ...(problems.length ? { hint: doubtfulRecordsHint(problems, nameOf) } : {}) });
++      checks.push({ code: "doubtful:records", name: "Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)", ok: problems.length === 0, count: problems.length, keys: problems.map(item => item.key), sample: problems.slice(0, 5).map(item => item.sample), ...(writeOffs ? { writeOffs } : {}), ...(problems.length ? { hint: doubtfulRecordsHint(problems, nameOf) } : {}) });
+       lap("doubtful");
+     }
+     // 2.5.0 Ç3 (lib/ledger-snapshots.mjs checks): donmuş defter ("ledger:snapshot") ve Kural Değişikliği Farkı ("ledger:rule-diff", uyarı). YALNIZ tam taramada (açılış, Mutabakat
+@@ -1148,6 +1148,8 @@
+   // kilitli dönemin kapı dışı değişikliği kendi denetimleriyle (period-lock, ledger:snapshot) sapma olarak bulunur. docs/erp/C5-ACILIS-TASARIM.md §14.
+   const driftsOf = failures => failures.filter(item => !item.notice && item.code !== "ledger:rule-diff");
+   let baseline = new Set();
++  let baseKeys = new Set();
++  const keysOf = list => new Set(list.flatMap(item => item.code === "doubtful:records" ? item.keys : []));
+   let pending = null;
+   let pendingDecision = null;
+   // 2.5.0 Ç2 tur 3: günlük ayrıntısı hiçbir zaman kesilmiş JSON olmaz (lib/log-detail.mjs). Liste sınırı YOK (Infinity): ≤ 20.000 karakterde çıktı JSON.stringify ile bayt bayt
+@@ -1180,6 +1182,7 @@
+     // 2.5.0 Ç5-K tur 2: uyarı (notice) sapma değildir — taban, açılış günlüğü ve sunucu günlüğü yalnız sapmaları taşır (Ç5-A tur 1d: kural farkı da — driftsOf).
+     const drifts = driftsOf(result.failures);
+     baseline = new Set(drifts.map(signature));
++    baseKeys = keysOf(drifts);
+     baselineFamilies = familiesOf(baseline);
+     legacyRows = measureLegacyRows(baseline);
+     legacyCheques = new Set(drift);
+@@ -1231,7 +1234,7 @@
+         const result = run({ events: touched || new Set() });
+         const runMs = performance.now() - gateStarted;
+         // Olay bazlı (scoped) denetim tabana bakmaz: dokunulan olayda eski olmayan her sapma engeller.
+-        const fresh = result.failures.filter(item => (item.scoped ? (item.gateCount ?? item.count ?? 0) > 0 : !baseline.has(signature(item))));
++        const fresh = result.failures.filter(item => (item.scoped ? (item.gateCount ?? item.count ?? 0) > 0 : !baseline.has(signature(item)) && !(item.code === "doubtful:records" && item.keys.every(key => baseKeys.has(key)))));
+         // Kapanmış dönem: kilit aynıyken kilit altındaki satırlar değişmiş olamaz.
+         const lock = period()?.lockedUntil?.() || "";
+         const lockStarted = performance.now();
+@@ -1264,6 +1267,7 @@
+             if (family) distrust.add(family);
+           }
+           baseline = new Set(pending.failures.map(signature));
++          baseKeys = keysOf(pending.failures);
+           baselineFamilies = familiesOf(baseline);
+           // Yalnız kuruş / tarih biçimi sapması olan tablolar okunur (yoksa sorgu yok).
+           legacyRows = measureLegacyRows(baseline);
+--- server/lib/bank/doubtful.mjs	2026-12-25 11:28:37.000000000 +0000
++++ denek/server/lib/bank/doubtful.mjs	2026-12-25 11:47:55.765924381 +0000
+@@ -1407,8 +1407,8 @@
+     if (kind === "provision" || kind === "provision-left") return { text: `${label} karşılığı kalan tutarı aşardı`, fix: "o kaydı" };
+     return null;
+   };
+-  const assertNoConflict = (party, what, verb = "silinemez") => {
+-    const problems = doubtfulProblems(store, { parties: [party] });
++  const assertNoConflict = (party, what, verb = "silinemez", once = null) => {
++    const problems = doubtfulProblems(store, { parties: [party] }).filter(item => !once?.has(item.key));
+     if (!problems.length) return;
+     const reasons = [...new Map(problems.map(item => conflictReason(item.key, verb)).filter(Boolean).map(item => [item.text, item])).values()];
+     // Değersiz Alacak nedenli ret (S-DKM2-3 = C): dört parçalı ileti — ne oldu / neden / ne yapmalı / nereye; öbür nedenler eskisi gibi.
+@@ -1459,10 +1459,11 @@
+     if (!entry) throw new HttpError(404, "Değersiz Alacak satırı bulunamadı.", { code: "doubtful-writeoff-missing" });
+     period.assertOpen(entry.date, "Değersiz Alacak satırı");
+     const head = store.get("SELECT id FROM fin_events WHERE type = 'doubtful_writeoff' AND src_table = 'account_entries' AND src_id = ? AND status = 'active'", entry.id);
++    const once = new Set(doubtfulProblems(store, { parties: [record.party] }).map(item => item.key));
+     accounts().doubtfulEntry.remove(entry.id);
+     setEventStatus(ctx, head?.id, "cancelled", user);
+     const payload = { kind: "writeoff", id: entry.id, recordId: record.id, accountId: record.party, accountName: record.accountName, date: entry.date, amountMinor: toMinor(Number(entry.amount) || 0), entry, eventId: head?.id || "" };
+-    assertNoConflict(record.party, "Değersiz Alacak satırı");
++    assertNoConflict(record.party, "Değersiz Alacak satırı", "silinemez", once);
+     trash?.add({ kind: "doubtful-writeoff", ref: entry.id, title: record.accountName, detail: `Değersiz alacak ${tl(payload.amountMinor)} · ${dayText(entry.date)}`, payload, user });
+     return { writeOff: payload };
+   }
+--- server/routes/invoices.mjs	2026-12-25 11:28:37.000000000 +0000
++++ denek/server/routes/invoices.mjs	2026-12-25 11:47:55.782769702 +0000
+@@ -3554,10 +3554,10 @@
+   function ownPlanToKeep(existing) {
+     if (!existing.planId) return null;
+     const plan = store.get("SELECT id, total, status FROM plans WHERE id = ? AND deleted_at IS NULL AND invoice_id = ?", existing.planId, existing.id);
+-    if (!plan || plan.status !== "active" || store.get("SELECT 1 AS found FROM plan_entries WHERE plan_id = ? LIMIT 1", plan.id)) return null;
++    if (!plan || !["active", "closed"].includes(plan.status) || store.get("SELECT 1 AS found FROM plan_entries WHERE plan_id = ? LIMIT 1", plan.id)) return null;
+     const saved = parseJson(existing.paymentJson, {});
+     if (saved.mode !== "installments" || !saved.installments) return null;
+-    return { id: plan.id, total: Number(plan.total) || 0, installments: saved.installments };
++    return { id: plan.id, total: Number(plan.total) || 0, installments: saved.installments, closed: plan.status === "closed" };
+   }
+   const samePlanShape = (keep, payment) =>
+     Boolean(keep) && payment.mode === "installments" && Math.abs((Number(payment.rest) || 0) - keep.total) < 0.005 && Number(payment.installments?.count) === Number(keep.installments.count) &&
+@@ -3565,7 +3565,7 @@
+   // 2.5.5 G3 (S-255-10 = B: elle verilen vade ve açıklama durur, tutar farkı son taksite): Düzenle'de elle dokunulmuş kendi kartın yeni kalanla farkı (kuruş farkı 0 olabilir: yalnız fatura
+   // tarihi değişti). null: kart korunmaz, bugünkü yol (yeni plan). keep.total ↔ kayıtlı kalan: kartı başka kayıt (iade) kesmişse korunmaz.
+   function touchedCardDelta(keep, edit, doc, payment) {
+-    if (!keep || !edit || payment.mode !== "installments" || doc.account.id !== edit.accountId || !samePlanShape({ ...keep, total: Number(payment.rest) || 0 }, payment)) return null;
++    if (!keep || keep.closed || !edit || payment.mode !== "installments" || doc.account.id !== edit.accountId || !samePlanShape({ ...keep, total: Number(payment.rest) || 0 }, payment)) return null;
+     if (Math.abs((Number(parseJson(edit.paymentJson, {}).rest) || 0) - keep.total) >= 0.005) return null;
+     const items = store.all("SELECT due_date AS dueDate, amount, note FROM plan_items WHERE plan_id = ? ORDER BY due_date, seq", keep.id);
+     if (!items.length || items.some(item => item.dueDate < doc.date)) return null;
+@@ -4328,7 +4328,7 @@
+     const query = listQuery(url.searchParams);
+     const data = list(user, query, { offset, limit });
+     const kalemler = query.pay === "open" && query.account && query.side && !offset ? devirItemsOf(query.account, query.side) : [];
+-    ok(res, { ...data, offset, limit, hasMore: offset + limit < data.total, restoreNotice: restoreNotice(user), ...(kalemler.length ? { devirKalemleri: kalemler } : {}) });
++    ok(res, { ...data, offset, limit, hasMore: offset + limit < data.total, restoreNotice: restoreNotice(user), ...(kalemler.length ? { devirKalemleri: kalemler } : {}), ...(period?.devirBase?.() ? { devirBase: period.devirBase() } : {}) });
+   });
+   // 2.5.2 D4c TUR 2 (D (6); BM-D4A2-1 (2)): Kapatılacak Fatura / Mahsup Et seçicisinin listesine devrin yazdığı fatura KALEMLERİ (devirli dosyada ≤K açık faturanın yeni yıldaki karşılığı;
+   // eski faturanın numarası, tarihi, vadesi ve KALANI). Seçilince bağ kaleme kurulur (D4a TUR 3 / B1). Yalnız ayrı alan (devirKalemleri) — fatura listesi ve devirsiz dosyanın yanıtı AYNEN.

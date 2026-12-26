@@ -1,0 +1,7 @@
+diff -r yeni/server/lib/devir/plan-reader.mjs kilit-b/server/lib/devir/plan-reader.mjs
+166c166,168
+<   return { ...input, items: input.items.map(item => (prices.has(item.id) ? { ...item, unitPriceE4: Math.round(prices.get(item.id) * 10000) } : item)) };
+---
+>   const e4 = id => Math.round(prices.get(id) * 10000);
+>   const frozen = input.frozen ? { frozen: { ...input.frozen, runs: input.frozen.runs.map(run => (run.from < K && K <= run.through ? { ...run, cards: new Map([...run.cards].map(([id, card]) => [id, prices.has(id) ? { ...card, unitPriceE4: e4(id) } : card])) } : run)) } } : {};
+>   return { ...input, items: input.items.map(item => (prices.has(item.id) ? { ...item, unitPriceE4: e4(item.id) } : item)), ...frozen };

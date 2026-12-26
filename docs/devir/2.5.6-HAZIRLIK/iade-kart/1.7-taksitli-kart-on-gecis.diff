@@ -1,0 +1,14 @@
+--- server/lib/obligation-queue.mjs	2026-12-25 11:28:37.000000000 +0000
++++ iz/server/lib/obligation-queue.mjs	2026-12-25 11:50:42.689016171 +0000
+@@ -718,7 +718,10 @@
+     const shift = Boolean(late?.has(cover.planId));
+     if (known.length === lines.length && !shift) continue;
+     const cutPass = cutList.length ? { extraCap: coverCutsAfter(cutList, at), cutList: cutList.filter(row => row.born <= at) } : {};
+-    const state = queueOnce({ ...input, lines: known, offsets: offsets.filter(offset => String(offset.createdAt || offset.date || "") <= at) }, mode, null, { pieces, forced: forced.size ? forced : null, endCover: shift ? cover.planId : "", ...cutPass });
++    // DENEME: taksitli faturanın kendi kartı da kartın açıldığı andaki büyüklüğünde (o andan sonra doğan iadelerin kesintisi geri eklenir).
++    const later = (input.invoices || []).filter(row => row.kind === "sale_return" && row.status === "issued" && row.originalId && String(row.issuedAt || "") > at);
++    const invoices = later.length ? input.invoices.map(row => (row.planId && row.planTotal !== undefined && later.some(ret => ret.originalId === row.id) ? { ...row, planTotal: Math.min(Number(row.payable), Number(row.planTotal || 0) + later.filter(ret => ret.originalId === row.id).reduce((sum, ret) => sum + Number(ret.payable || 0), 0)) } : row)) : input.invoices;
++    const state = queueOnce({ ...input, invoices, lines: known, offsets: offsets.filter(offset => String(offset.createdAt || offset.date || "") <= at) }, mode, null, { pieces, forced: forced.size ? forced : null, endCover: shift ? cover.planId : "", ...cutPass });
+     const card = state.cards.get(cover.planId);
+     const consumed = card?.consumedFrom || [];
+     if (!shift && !consumed.length) continue;

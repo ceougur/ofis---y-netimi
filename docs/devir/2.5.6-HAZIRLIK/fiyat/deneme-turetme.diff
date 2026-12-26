@@ -1,0 +1,78 @@
+--- a/server/lib/devir/plan-reader.mjs
++++ b/server/lib/devir/plan-reader.mjs
+@@ -1,3 +1,4 @@
++import { turetDeneme } from "../turet-deneme.mjs";
+ // 2.5.1 D3 — devir planının OKUYUCUSU (docs/devir/D3-D4-TASARIM.md §3.2). Şirket dosyasından devir planının olgularını (plan.mjs buildDevirPlan girdisi) TEK okuma işleminde
+ // (çağıran BEGIN açar: WAL anlık görüntüsü) toplu SQL ile okur; cari / öğe başına ağır okuma yok (ders 47). HİÇBİR ŞEY YAZMAZ.
+ //
+@@ -173,6 +174,7 @@
+  */
+ export function cutPricesOf(store, K) {
+   const out = new Map();
++  if ((process.env.DEN || "").includes("D")) { const son = new Date(new Date(`${K}T00:00:00`).getTime() + 86400000).toISOString(); for (const row of store.all("SELECT id FROM stock_items")) out.set(row.id, turetDeneme(store, row.id, son)); return out; }
+   if (!has(store, "stock_price_history")) return out;
+   for (const row of store.all("SELECT item_id AS itemId, old_price AS oldPrice, changed_at AS changedAt FROM stock_price_history ORDER BY changed_at, id")) {
+     if (out.has(row.itemId)) continue;
+--- a/server/lib/ledger-snapshots.mjs
++++ b/server/lib/ledger-snapshots.mjs
+@@ -1,3 +1,4 @@
++import { turetDeneme } from "./turet-deneme.mjs";
+ // Kilitli dönemin donmuş defteri (2.5.0 Ç3; docs/erp/C3-DONDURMA-TASARIM.md, docs/erp/MUHASEBE-CEKIRDEGI-PLANI.md §4; kural kitabı KG-15, EK-1 M7).
+ //
+ // Ana Defter alt defterlerden her seferinde türetilir (lib/general-ledger.mjs). Dönem kilidi konunca o güne kadarki TÜRETİLMİŞ yevmiye satırları burada satır düzeyinde
+@@ -1348,6 +1349,8 @@
+ export function freezeValuationCards(store, run, write = (sql, ...args) => store.run(sql, ...args)) {
+   if (!has(store, "ledger_valuation_cards") || !has(store, "stock_items")) return 0;
+   const kind = store.all("PRAGMA table_info(stock_items)").some(row => row.name === "kind") ? "kind" : "'product'";
++  if ((process.env.DEN || "").includes("K")) { const t = store.get("SELECT through FROM ledger_snapshot_runs WHERE no = ?", run).through; const son = new Date(new Date(`${t}T00:00:00`).getTime() + 86400000).toISOString(); let n = 0;
++    for (const row of store.all(`SELECT id, ${kind} AS kind, deleted_at AS d FROM stock_items`)) { write("INSERT INTO ledger_valuation_cards (run, item_id, kind, unit_price, deleted_at) VALUES (?, ?, ?, CAST(? AS REAL), ?)", run, row.id, row.kind, turetDeneme(store, row.id, son), row.d); n += 1; } return n; }
+   return Number(write(`INSERT INTO ledger_valuation_cards (run, item_id, kind, unit_price, deleted_at) SELECT ?, id, ${kind}, CAST(unit_price AS REAL), deleted_at FROM stock_items`, run)?.changes) || 0;
+ }
+ 
+--- a/server/routes/stock.mjs
++++ b/server/routes/stock.mjs
+@@ -1,3 +1,4 @@
++import { turetDeneme } from "../lib/turet-deneme.mjs";
+ // Stok (v2.0.6): Kasa mantığıyla çalışan basit stok. Ürün kartı (ad, kod, birim, kategori, kritik seviye, birim fiyat)
+ // ve giriş/çıkış hareketleri; mevcut miktar hareketlerden hesaplanır. Tutar = miktar × birim fiyat. Para isteğe bağlı:
+ //   giriş (alım)  : Kasa'dan ödendi → Kasa'ya gider (çıkış) · Cariye yazıldı → tedarikçi carisine alacak
+@@ -829,6 +830,7 @@
+         }
+       }
+       store.run("DELETE FROM stock_moves WHERE invoice_id = ?", invoiceId);
++      if ((process.env.DEN || "").includes("I")) for (const id of new Set(moves.map(move => move.itemId))) { const f = turetDeneme(store, id); if (f !== Number(store.get("SELECT unit_price f FROM stock_items WHERE id = ?", id).f)) store.run("UPDATE stock_items SET unit_price = ?, updated_at = ? WHERE id = ?", f, now(), id); }
+       return [...new Set(moves.map(move => move.itemId))];
+     },
+     publish: (user, itemIds) => itemIds.forEach(itemId => changed(user, { itemId })),
+--- /dev/null
++++ b/server/lib/turet-deneme.mjs
+@@ -0,0 +1,29 @@
++// YALNIZ kök neden denemesi (teslim edilmez)
++export function turetDeneme(store, id, son = "9999") {
++  const db = { prepare: sql => store.db.prepare(sql) };
++  return turet(db, id, son).f;
++}
++// Yalnız OKUR: ürünün fiyatını duran belgelerden + elle değişikliklerden türetir (araştırma betiği, ürün kodu değil)
++export function turet(db, id, son = "9999") {
++  const j = s => { try { return JSON.parse(s) || {}; } catch { return {}; } };
++  const olay = new Map(); const devir = db.prepare("PRAGMA table_info(stock_moves)").all().some(c => c.name === "devir_run");
++  const acilis = process.env.ACILIS === "0" ? "m.is_opening=0" : devir ? "COALESCE(m.devir_run,'')=''" : "1"; // v2: ürünün kendi açılış stoku da fiyat olayı (kartın ilk fiyatı)
++  for (const m of db.prepare(`SELECT m.id, m.invoice_id iv, m.qty, m.amount, m.unit_price up, COALESCE(NULLIF(i.issued_at,''), m.created_at) at FROM stock_moves m LEFT JOIN invoices i ON i.id=m.invoice_id
++      WHERE m.item_id=? AND m.kind='in' AND m.reason='' AND ${acilis} ORDER BY m.rowid`).all(id)) {
++    let f = m.iv ? Math.round(m.amount / m.qty * 1e4) / 1e4 : m.up;
++    if (!m.iv) { const a = db.prepare("SELECT payload_json p FROM audit_events WHERE entity_id=? AND type='stock.in'").get(m.id); if (a) f = Number(j(a.p).unitPrice) || 0; }
++    if (f > 0) olay.set(m.iv || m.id, { at: m.at, f, tur: "belge" });
++  }
++  const list = [...olay.values()]; let once = null;
++  for (const a of db.prepare("SELECT created_at at, payload_json p FROM audit_events WHERE entity_id=? AND type='stock.item.updated' ORDER BY rowid").all(id)) {
++    const p = j(a.p), e = Number(p.previous?.unitPrice) || 0, y = Number(p.unitPrice) || 0; once ??= { at: a.at, f: e };
++    if (Math.abs(e - y) > 1e-9) list.push({ at: a.at, f: y, e, tur: "elle" });
++  }
++  let gecerli = list.filter(o => o.at < son).sort((a, b) => a.at < b.at ? -1 : a.at > b.at ? 1 : 0);
++  // v2: araya olay girmeden elle yazılıp geri alınan fiyat hiç yazılmamış sayılır
++  for (let i = 0; i + 1 < gecerli.length; ) if (gecerli[i].tur === "elle" && gecerli[i + 1].tur === "elle" && Math.abs(gecerli[i].e - gecerli[i + 1].f) < 1e-9) { gecerli.splice(i, 2); i = Math.max(0, i - 1); } else i++;
++  if (gecerli.length) return gecerli.at(-1);
++  const h = db.prepare("SELECT 1 x FROM sqlite_master WHERE name='stock_price_history'").get() && db.prepare("SELECT old_price f, changed_at at FROM stock_price_history WHERE item_id=? ORDER BY changed_at,id LIMIT 1").get(id);
++  const t = [h, once].filter(Boolean).sort((a, b) => a.at < b.at ? -1 : 1)[0];
++  return { f: t ? t.f : db.prepare("SELECT unit_price f FROM stock_items WHERE id=?").get(id).f, tur: "taban" };
++}
