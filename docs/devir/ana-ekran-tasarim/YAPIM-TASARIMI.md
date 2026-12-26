@@ -50,6 +50,9 @@ Sol menü: 104 px, `#hof-sidecard` içi; Ayarlar (`#hof-side-settings`) DOM'da s
 - K19 Yönetici olmayan: `.welcome-row` yok, tablo yukarı gelir (S-256-F2c = A).
 - K20 DAR EKRAN: ≥ 1280 çizim · 1100–1279 kutular iki satır, kart 360–400 · 721–1099 aynı dar menü, tek sütun, sayfa kayar, kart altta, satıra basınca karta kayma (hof-table.js:503 sınırı) korunur · ≤ 720 çekmece menü, kutular ikili, ZİL VE ARAMA GÖRÜNÜR. Yüksek karşıtlıkta kutularda çerçeve.
 - K21 Üst satırdaki Hızlı Arama kutusunun içi beyaz, yazısı koyu (S-256-F2d; çizimdeki koyu kutunun yerine geçer). Şirket kutusu koyu kalır.
+- K22 (G raporu, 26.12.2026) Tablo aramasının kısayol bilgisi kutunun ipucundadır; "Yenile" şeridi altta, ekran onun yüksekliği kadar yukarıda biter; Mesajlar ≥ 1100'de üst satırın altında ve yalnız sağ kartın yerinde açılır (Rapor Al, + Yeni, zil, tablo kullanılabilir); ekrana dosya sürüklenince Kart Özeti öne gelir.
+- K23 Zilden ✕ ile kaldırılan son tarih "Bugün" sekmesinde de görünmez (Geri Al ile döner); takvim kalemleri bundan etkilenmez. BAŞ MİMAR KARARI: kişi aynı işi bir kez kaldırır.
+- K24 Excel yüklenmemiş ofiste kutular bugünkü gibi çıkmaz (D raporu 4): Anlık Durum'un bugünkü koşulu değişmez.
 
 ## 4. Paketler
 | Paket | Kapsam | Dosyalar (ağırlık) | Koşul |
