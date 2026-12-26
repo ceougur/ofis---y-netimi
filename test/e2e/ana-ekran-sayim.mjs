@@ -6,12 +6,14 @@
 //   node test/e2e/ana-ekran-sayim.mjs [--program=<klasör>] [--veri=<klasör>] [--durum=<ad,ad|önek*>] [--parca=1/3] [--cikti=<dosya.json>] [--ekle] [--ekran=<klasör>] [--liste]
 //   node test/e2e/ana-ekran-sayim.mjs --karsilastir <eski.json> <yeni.json> [--istisna=<dosya.json>]
 //   node test/e2e/ana-ekran-sayim.mjs --birlestir=<a.json,b.json,…> --cikti=<dosya.json>      (ayrı süreçlerde koşulan parçalar)
+//   node test/e2e/ana-ekran-sayim.mjs --dok=<dosya.json> [--durum=<ad|önek*>]      (sayımın okunur listesi)
+//   --ayrinti: her tıklama ekrana yazılır. --ekran=<klasör>: durumların ekran görüntüsü.
 //   --parca=1/3: tıklama durumlarında (tik:*) denetimlerin üçte biri; dosyaya --ekle ile ya da --birlestir ile toplanır.
 //   --veri verilmezse uydurma ofisler geçici klasörde üretilir ve silinir; verilirse orada saklanır (ikinci koşu yeniden üretmez). Her koşu verinin KOPYASINDA çalışır.
 //   --ekle: çıktı dosyası varsa bu koşunun durumları ona eklenir (koşu parçalara bölünebilir).
 // Seçiciler düzenden bağımsızdır (kimlik; ayrıntı ana-ekran-sayim-sayfa.mjs). Yeni düzende bir denetim menünün / sekmenin içindeyse, onu açan düğme role=tab, aria-haspopup ya da
 // aria-expanded taşımalıdır; araç açıp içine bakar. Veri yazan istekler tıklama sırasında sunucuya GİTMEZ (tutulur, adresi yazılır); veri değişmez.
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -19,6 +21,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 process.env.TZ = "Europe/Istanbul";
 process.env.HUKUK_LICENSE_URL = "http://127.0.0.1:9";
+const { dokum, okuDosya, yazDosya } = await import("./ana-ekran-sayim-dosya.mjs");
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DEPO = path.resolve(HERE, "..", "..");
 const secenek = Object.fromEntries(process.argv.slice(2).filter(a => a.startsWith("--")).map(a => { const [k, ...v] = a.slice(2).split("="); return [k, v.length ? v.join("=") : true]; }));
@@ -36,18 +39,18 @@ if (secenek.karsilastir) {
   process.exit(karsilastir(dosyalar[0], dosyalar[1], { istisna: secenek.istisna || path.join(HERE, "veri", "ana-ekran-istisnalar.json"), kisa: Boolean(secenek.kisa) }));
 }
 
-/** Okunur ve makul boy: her dizi öğesi bir satır. */
-function bicimle(v) {
-  const yaz = (x, g) => (Array.isArray(x) ? (x.length ? `[\n${x.map(y => `${g} ${JSON.stringify(y)}`).join(",\n")}\n${g}]` : "[]") : x && typeof x === "object" && g.length < 4 ? `{\n${Object.entries(x).map(([k, y]) => `${g} ${JSON.stringify(k)}: ${yaz(y, `${g} `)}`).join(",\n")}\n${g}}` : JSON.stringify(x));
-  return `${yaz(v, "")}\n`;
+if (typeof secenek.dok === "string") {
+  const d = typeof secenek.durum === "string" ? secenek.durum.split(",") : ["*"];
+  console.log(dokum(okuDosya(secenek.dok), ad => d.some(x => (x.endsWith("*") ? ad.startsWith(x.slice(0, -1)) : ad === x))).join("\n"));
+  process.exit(0);
 }
 /** Parçalı koşuların dosyaları tek dosyada: aynı durumun tıklamaları birleşir. */
 if (typeof secenek.birlestir === "string") {
-  const hepsi = [...secenek.birlestir.split(","), ...konum].filter(Boolean).map(y => JSON.parse(readFileSync(y, "utf8")));
+  const hepsi = [...secenek.birlestir.split(","), ...konum].filter(Boolean).map(y => okuDosya(y));
   if (new Set(hepsi.map(h => h.surum)).size > 1) { console.error("Dosyalar ayrı sürümlerden."); process.exit(2); }
   const durumlar = {};
   for (const [ad, d] of hepsi.flatMap(h => Object.entries(h.durumlar))) durumlar[ad] = d.tiklamalar && durumlar[ad]?.tiklamalar ? tikBirlestir(durumlar[ad], d) : d;
-  writeFileSync(String(secenek.cikti), bicimle({ bicim: 1, surum: hepsi[0].surum, durumlar: Object.fromEntries(Object.entries(durumlar).sort(([a], [b]) => a.localeCompare(b))) }));
+  yazDosya(String(secenek.cikti), { surum: hepsi[0].surum, durumlar: Object.fromEntries(Object.entries(durumlar).sort(([x], [y]) => x.localeCompare(y))) });
   console.log(`${hepsi.length} dosya, ${Object.keys(durumlar).length} durum → ${secenek.cikti}`);
   process.exit(0);
 }
@@ -61,13 +64,13 @@ const surum = JSON.parse(readFileSync(path.join(R, "package.json"), "utf8")).ver
 const ROL_ADI = { yonetici: "admin", avukat: "avukat", muhasebe: "muhasebe", personel: "personel" };
 /** ad → { ofis, rol, hazirla(sayfa), tur: "ana" | "tik" | "modul" } */
 const DURUMLAR = {
-  "ana:genel:secili-dolu": { ofis: "genel", hazirla: s => kayitSec(s, "2026/101") },
+  "ana:genel:secili-dolu": { ofis: "genel", hazirla: s => siparisKaydi(s) },
   "ana:genel:secili-supheli": { ofis: "genel", hazirla: s => kayitSec(s, "2026/103") },
   "ana:genel:arama-sonucsuz": { ofis: "genel", hazirla: s => ara(s, "eşleşmeyen-aranan-söz") },
-  "ana:genel:alt-tablolu": { ofis: "genel", hazirla: s => sekmeSec(s, "Şantiye") },
-  "ana:genel:genis-tablo": { ofis: "genel", hazirla: s => sekmeSec(s, "Geniş Liste") },
+  "ana:genel:alt-tablolu": { ofis: "genel", hazirla: s => siparisSekmesi(s, "Şantiye") },
+  "ana:genel:genis-tablo": { ofis: "genel", hazirla: s => siparisSekmesi(s, "Geniş Liste") },
   "ana:genel:ikinci-sayfa": { ofis: "genel", hazirla: s => sayfaSec(s, "servis-rehberi") },
-  "ana:genel:bos-sayfa": { ofis: "genel", hazirla: s => sekmeSec(s, "Not Defteri") },
+  "ana:genel:bos-sayfa": { ofis: "genel", hazirla: s => siparisSekmesi(s, "Not Defteri") },
   "ana:genel:bildirimler": { ofis: "genel", bildirimli: true },
   "ana:genel:avukat": { ofis: "genel", rol: "avukat", hazirla: s => siparisKaydi(s) },
   "ana:genel:muhasebe": { ofis: "genel", rol: "muhasebe", hazirla: s => siparisKaydi(s) },
@@ -88,6 +91,9 @@ const DURUMLAR = {
   "ana:devir:arsiv-personel": { ofis: "devir", rol: "personel", adres: "/?arsiv=2026" },
 };
 for (const ad of ["ana:genel:secili-dolu", "ana:genel:personel", "ana:genel:bos-sayfa", "ana:genel:alt-tablolu", "ana:icra:yonetici", "ana:bos:yonetici", "ana:excelsiz:yonetici", "ana:sheets:yonetici", "ana:devir:arsiv"]) DURUMLAR[ad.replace("ana:", "tik:")] = { ...DURUMLAR[ad], tur: "tik" };
+// Zamanla çıkan parçaların düğmeleri: lisans şeridi ve sağ alttaki ilk bildirim.
+DURUMLAR["tik:bos:lisans-seridi"] = { ofis: "bos", tur: "tik", bildirimli: true, yalniz: "#hof-license-bar", hazirla: s => s.locator("#hof-license-bar button").waitFor() };
+DURUMLAR["tik:genel:bildirim"] = { ofis: "genel", tur: "tik", bildirimli: true, yalniz: "#hof-notices", hazirla: s => s.locator("#hof-notices button").first().waitFor({ timeout: 20000 }) };
 const MODUL_OBEKLERI = { gunluk: ["tasks", "messages", "accounts", "cash", "stock"], evrak: ["invoices", "cheques", "plans"], banka: ["bank"], rapor: ["analytics", "reports", "guide"], ayar: ["ayarlar", "kutular", "yeni", "kullanici", "liens"], yonetim: ["yonetim"] };
 for (const rol of ["yonetici", "muhasebe", "personel"]) for (const [obek, kalemler] of Object.entries(MODUL_OBEKLERI)) DURUMLAR[`modul:${rol}:${obek}`] = { ofis: "genel", rol, tur: "modul", kalemler };
 DURUMLAR["modul:icra:haciz"] = { ofis: "icra", tur: "modul", kalemler: ["liens"] };
@@ -108,14 +114,20 @@ async function kayitSec(s, anahtar) {
 }
 /** Yönetici olmayan kişi ilk sayfayla açar; önce dolu sayfa seçilir. */
 const siparisKaydi = async s => { await sayfaSec(s, "siparis-takip"); await kayitSec(s, "2026/101"); };
+const siparisSekmesi = async (s, ad) => { await sayfaSec(s, "siparis-takip"); await sekmeSec(s, ad); };
 const ara = (s, soz) => s.locator(".search-field input").fill(soz);
 async function sekmeSec(s, ad) {
   await s.locator(".category-tab", { hasText: ad }).filter({ visible: true }).first().click();
   await s.waitForFunction(a => [...document.querySelectorAll(".category-tab.active")].some(n => n.textContent.includes(a)), ad, { timeout: 8000 });
 }
 async function sayfaSec(s, ad) {
+  if (await s.evaluate(a => [...document.querySelectorAll(".hof-page.is-current")].some(n => n.textContent.includes(a)), ad)) return;
   const dugme = s.locator(".hof-page-pick", { hasText: ad }).first();
-  if (!(await dugme.isVisible())) await s.locator("[aria-controls*=pages],[data-pages-menu]").filter({ visible: true }).first().click();
+  if (!(await dugme.isVisible())) {
+    // Yeni düzende sayfa seçici kapalı bir listeyse: düğmeyi içeren kabı açan düğme aranır.
+    const acicilar = s.locator("[aria-haspopup=menu],[aria-haspopup=true],[aria-haspopup=listbox],[aria-expanded=false]").filter({ visible: true });
+    for (let i = 0; i < (await acicilar.count()) && !(await dugme.isVisible()); i += 1) { await acicilar.nth(i).click({ timeout: 1500 }).catch(() => {}); await bekle(150); if (!(await dugme.isVisible())) await s.keyboard.press("Escape"); }
+  }
   await dugme.click();
   await s.waitForFunction(a => [...document.querySelectorAll(".hof-page.is-current,.hof-page-pick[aria-selected=true]")].some(n => n.textContent.includes(a)), ad, { timeout: 15000 });
   await bekle(800);
@@ -184,6 +196,7 @@ async function sayfaAc(tarayici, yan, { rol = "yonetici", adres = "/", an = AN, 
   /** Bekleyen gecikmeli işler (açılış hatırlatmaları, pencere kapanınca yenileme) sahte saatte öne alınıp bitirilir. */
   s.bosalt = async (ms = 4000) => { for (let i = 0; i < 2; i += 1) { await s.clock.runFor(ms / 2); await s.dur(120, 6000); } };
   if (!bildirimli) {
+    await s.addInitScript(() => { window.__sayimSakin = true; });
     await s.addInitScript(() => document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-notices,#hof-toasts,.hof-toast,#hof-license-bar{opacity:0!important;pointer-events:none!important}#hof-notices *,#hof-toasts *,#hof-license-bar *{pointer-events:none!important}" }))));
   }
   await s.tazele();
@@ -205,7 +218,7 @@ async function isaretle(s, x) {
   }, anahtarOf(x));
   return var_ ? s.locator("[data-sayim]").first() : null;
 }
-const imza = s => s.evaluate(() => JSON.stringify([window.HOF?.activeTab?.(), document.querySelector(".detail-panel")?.dataset.hofKey, location.href, window.__sayim.denetimler(document.body).filter(d => d.gorunur === "açık").map(d => d.kimlik + d.ad + d.etkin).join("\n")]));
+const imza = s => s.evaluate(() => JSON.stringify([window.HOF?.activeTab?.(), document.querySelector(".detail-panel")?.dataset.hofKey, location.href, window.__sayim.denetimler(document.body).filter(d => d.gorunur === "açık" && !d.n.matches(".hof-float")).map(d => d.kimlik + d.ad + d.etkin).join("\n")]));
 async function kapatHepsi(s) {
   if (await s.evaluate(() => window.__sayim.sohbet().length)) { await s.locator('#hof-chat [data-act="close"]').click({ timeout: 1500 }).catch(() => {}); await bekle(200); }
   for (let i = 0; i < 4 && (await s.evaluate(() => window.__sayim.pencereler().length)); i += 1) {
@@ -292,15 +305,18 @@ async function acilanlar(s) {
 }
 /** Aynı sınıftan, kendi kimliği olmayan çok sayıda denetimden (kart kalemi, ödeme hapı) ilk ikisi tıklanır. */
 const ORNEK_SINIR = 2;
-// Çıkış oturumu kapatır; bildirim ve lisans şeridi düğmeleri "bildirimler" durumunda sayılır (zamanla değişirler).
-const TIKLANMAZ = "#hof-license-bar,.hof-toast,#hof-notices,[data-action=logout]";
-async function tikSay(s, ad, hazirla) {
-  const haric = new Set(await s.evaluate(sec => window.__sayim.denetimler(document.body).filter(d => d.n.closest(sec)).map(d => `${d.kimlik}|${d.ad}|${d.erisim}|${d.kez}`), TIKLANMAZ));
+// Çıkış oturumu kapatır, tıklanmaz.
+const TIKLANMAZ = "[data-action=logout]";
+async function tikSay(s, ad, { hazirla, yalniz }) {
+  const haric = new Set(await s.evaluate(([sec, yal]) => window.__sayim.denetimler(document.body).filter(d => d.n.closest(sec) || (yal && !d.n.closest(yal))).map(d => `${d.kimlik}|${d.ad}|${d.erisim}|${d.kez}`), [TIKLANMAZ, yalniz]));
   const ilk = await say(s);
   const sayac = new Map();
   let adaylar = ilk.denetimler.filter(x => x.gorunur !== "kapalı" && x.etkin && !/^input|^textarea|^select|^th/.test(x.tur) && !haric.has(anahtarOf(x)));
   adaylar = adaylar.filter(x => { const k = x.satirda ? x.kimlik.replace(/=[^ \]]+/g, "") : x.kimlik; const n = (sayac.get(k) || 0) + 1; sayac.set(k, n); return n <= ORNEK_SINIR; });
   adaylar = adaylar.filter((_, i) => i % parcaSay === parcaNo - 1);
+  // Fare köşeye çekilir: üstüne gelince çıkan düğmeler "ekran değişti" sayılmasın.
+  const cek = () => s.mouse.move(2, 2).then(() => bekle(120)).catch(() => {});
+  await cek();
   const temel = await imza(s);
   const out = [];
   for (const x of adaylar) {
@@ -308,7 +324,9 @@ async function tikSay(s, ad, hazirla) {
     const kayit = { kimlik: x.kimlik, ad: x.ad, erisim: x.erisim, kez: x.kez };
     if (!yer) { out.push({ ...kayit, sonuc: ["denetim bulunamadı"], istekler: [] }); continue; }
     s.iz.tut = true;
-    await s.bosalt();
+    if (!yalniz) await s.bosalt();
+    const basla = Date.now();
+    let yenilendi = false;
     await s.evaluate(() => document.querySelectorAll(".hof-toast,[data-sonner-toast]").forEach(n => n.setAttribute("data-sayim-eski", "1")));
     s.iz.istekler.length = 0; s.iz.hatalar.length = 0; s.iz.acilan.length = 0;
     const once = await imza(s);
@@ -322,6 +340,7 @@ async function tikSay(s, ad, hazirla) {
     const { pencere, bildirim, acik } = await sonucOku(s).catch(() => ({ pencere: null, bildirim: [], acik: [] }));
     const sonuc = [hata && `HATA ${hata}`, pencere && `pencere: ${pencere.baslik}`, pencere?.ust && `üst yazı: ${pencere.ust}`, ...bildirim.map(b => `bildirim: ${b}`), ...(await acilanlar(s)), ...s.iz.hatalar].filter(Boolean);
     if (/^\[skip=/.test(x.kimlik)) sonuc.push(`odak: ${await s.evaluate(() => document.activeElement?.tagName.toLowerCase()).catch(() => "")}`);
+    await cek();
     const simdi = await imza(s).catch(() => "");
     if (!pencere && simdi !== once) {
       const farkli = await s.evaluate(() => [location.pathname + location.search, window.HOF?.activeTab?.() || "", document.querySelector(".detail-panel")?.dataset.hofKey || "", document.querySelector(".hof-page.is-current b")?.textContent || ""]).catch(() => []);
@@ -330,8 +349,10 @@ async function tikSay(s, ad, hazirla) {
     }
     out.push({ ...kayit, sonuc: sonuc.length ? sonuc : ["görünür değişiklik yok"], istekler: istekOzeti(s.iz.istekler) });
     await kapatHepsi(s).catch(() => {});
-    if ((await imza(s).catch(() => "")) !== temel) { await s.keyboard.press("Escape").catch(() => {}); await bekle(100); }
-    if ((await imza(s).catch(() => "")) !== temel) { await s.evaluate(() => localStorage.clear()).catch(() => {}); await s.tazele(); if (hazirla) { await hazirla(s); await s.dur(); await bekle(500); } }
+    await cek();
+    if ((await imza(s).catch(() => "")) !== temel) { await s.keyboard.press("Escape").catch(() => {}); await cek(); }
+    if ((await imza(s).catch(() => "")) !== temel) { yenilendi = true; await s.evaluate(() => { localStorage.clear(); sessionStorage.clear(); }).catch(() => {}); await s.tazele(); if (hazirla) { await hazirla(s); await s.dur(); await bekle(500); } await cek(); }
+    if (secenek.ayrinti) console.log(`    ${x.kimlik} “${x.ad || x.erisim}”: ${sonuc.join("; ") || "—"} | ${s.iz.istekler.length} istek | ${Date.now() - basla} ms${yenilendi ? " (sayfa yenilendi)" : ""}`);
   }
   return { tiklamalar: out };
 }
@@ -341,8 +362,8 @@ const gecici = mkdtempSync(path.join(process.env.TMPDIR || tmpdir(), "ana-ekran-
 const veriKok = typeof secenek.veri === "string" ? path.resolve(secenek.veri) : path.join(gecici, "veri");
 mkdirSync(veriKok, { recursive: true });
 const cikti = typeof secenek.cikti === "string" ? path.resolve(secenek.cikti) : "";
-const sonuc = secenek.ekle && cikti && existsSync(cikti) ? JSON.parse(readFileSync(cikti, "utf8")) : { bicim: 1, surum, durumlar: {} };
-const kaydet = () => cikti && (mkdirSync(path.dirname(cikti), { recursive: true }), writeFileSync(cikti, bicimle(sonuc)));
+const sonuc = secenek.ekle && cikti && existsSync(cikti) ? okuDosya(cikti) : { surum, durumlar: {} };
+const kaydet = () => cikti && yazDosya(cikti, sonuc);
 
 const { chromium } = createRequire(pathToFileURL(path.join(existsSync(path.join(R, "node_modules")) ? R : DEPO, "package.json")).href)("playwright");
 const tarayici = await chromium.launch({ args: ["--lang=tr-TR", "--disable-component-update"], env: { ...process.env, LANG: "tr_TR.UTF-8", LANGUAGE: "tr", LC_ALL: "tr_TR.UTF-8" } });
@@ -363,7 +384,7 @@ try {
       s = await sayfaAc(tarayici, yan, { rol: d.rol, adres: d.adres, an: anOf(d.ofis), bildirimli: d.bildirimli });
       if (d.hazirla && d.tur !== "modul") { await d.hazirla(s); await s.dur(); await bekle(600); await s.dur(); }
       const acilisHatasi = [...s.iz.hatalar];
-      const olcum = d.tur === "modul" ? await modulSay(s, d.kalemler, { kapatHepsi, istekOzeti, acilanlar, bekle, isaretle, say, taban: yan.taban }) : d.tur === "tik" ? await tikSay(s, ad, d.hazirla) : await anaSay(s, ad, d);
+      const olcum = d.tur === "modul" ? await modulSay(s, d.kalemler, { kapatHepsi, istekOzeti, acilanlar, bekle, isaretle, say, taban: yan.taban }) : d.tur === "tik" ? await tikSay(s, ad, d) : await anaSay(s, ad, d);
       const yeni = { ...olcum, hatalar: [...new Set([...acilisHatasi, ...s.iz.hatalar])] };
       const onceki = sonuc.durumlar[ad];
       sonuc.durumlar[ad] = parcaSay > 1 && onceki?.tiklamalar && yeni.tiklamalar ? tikBirlestir(onceki, yeni) : yeni;

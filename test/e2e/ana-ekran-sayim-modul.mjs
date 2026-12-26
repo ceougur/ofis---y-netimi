@@ -36,6 +36,8 @@ function girisler(s, kalem, { bekle }) {
 export async function modulSay(s, kalemler, yardim) {
   const { bekle, kapatHepsi, istekOzeti, acilanlar, taban } = yardim;
   const ekranlar = [];
+  let oncekiAdlar = new Set();
+  const acikAdlar = () => s.evaluate(() => window.__sayim.denetimler(document.body).filter(d => d.gorunur === "açık").map(d => d.ad || d.erisim).filter(Boolean)).catch(() => []);
   const temizle = async () => { await s.bosalt(4000); s.iz.istekler.length = 0; s.iz.hatalar.length = 0; s.iz.acilan.length = 0; s.iz.tut = true; };
   const dur = async () => {
     await bekle(120);
@@ -71,10 +73,16 @@ export async function modulSay(s, kalemler, yardim) {
   const kaydet = async (yol, yonetim) => {
     const p = await oku(yonetim);
     const ac = await acilanlar(s);
-    const { yazi, ...kisa } = p || { baslik: "", dugmeler: [], alanlar: [], satirda: [], kolonlar: [], satir: 0, bos: [], bekliyor: 0, yazi: "" };
-    ekranlar.push({ yol, acildi: Boolean(p) || ac.length > 0, dolu: Boolean(p && (kisa.satir > 0 || yazi.length > (kisa.bos.length ? 400 : 80))), ...kisa, yazi, acilan: ac, istekler: istekOzeti(s.iz.istekler), hatalar: [...new Set(s.iz.hatalar)] });
+    if (!p) {
+      // Pencere açmayan düğme: açtığı sayfa ya da menünün satırları.
+      const yer = await s.evaluate(() => location.pathname).catch(() => "?");
+      if (yer !== "/") ac.push(`sayfa: ${yer}`);
+      else { const cikan = (await acikAdlar()).filter(a => !oncekiAdlar.has(a)); if (cikan.length) ac.push(`çıkan: ${[...new Set(cikan)].sort((a, b) => a.localeCompare(b, "tr")).join(", ")}`); }
+    }
+    const { yazi, ...kisa } = p || { baslik: "", dugmeler: [], alanlar: [], satirda: [], kolonlar: [], satir: 0, bos: [], bekliyor: 0, yazi: [] };
+    ekranlar.push({ yol, acildi: Boolean(p) || ac.length > 0, dolu: Boolean(p && (kisa.satir > 0 || yazi.join(" ").length > (kisa.bos.length ? 400 : 80))), ...kisa, yazi, acilan: ac, istekler: istekOzeti(s.iz.istekler), hatalar: [...new Set(s.iz.hatalar)] });
   };
-  const pencereImzasi = () => s.evaluate(() => { const p = window.__sayim.ustPencere(); return [window.__sayim.pencereler().length, p ? window.__sayim.pencere(p).yazi : ""].join("|"); }).catch(() => "yok");
+  const pencereImzasi = () => s.evaluate(() => { const p = window.__sayim.ustPencere(); return [window.__sayim.pencereler().length, p ? window.__sayim.pencere(p).yazi.join(" ") : ""].join("|"); }).catch(() => "yok");
   /** Modülün ilk ekranındaki her düğme ve listenin ilk satırı tıklanır; açılan pencere ve onun sekmeleri yazılır. */
   async function dugmeler(ad, yoluAc) {
     if (!(await yoluAc([], false))) return;
@@ -97,10 +105,10 @@ export async function modulSay(s, kalemler, yardim) {
       await s.clock.runFor(500).catch(() => {});
       await s.dur(200, 6000);
       const isim = hedef === "satır" ? "ilk satır" : `düğme ${hedef.split("|").slice(0, 3).filter(Boolean).slice(0, 2).join(" ")}`;
-      if (await s.evaluate(() => location.pathname !== "/").catch(() => true)) { ekranlar.push({ yol: [ad, isim], acildi: true, dolu: true, dugmeler: [], alanlar: [], satirda: [], kolonlar: [], bos: [], baslik: "", satir: 0, yazi: "", acilan: [`sayfa: ${await s.evaluate(() => location.pathname).catch(() => "?")}`], istekler: istekOzeti(s.iz.istekler), hatalar: [...new Set(s.iz.hatalar)] }); await s.tazele(); continue; }
+      if (await s.evaluate(() => location.pathname !== "/").catch(() => true)) { ekranlar.push({ yol: [ad, isim], acildi: true, dolu: true, dugmeler: [], alanlar: [], satirda: [], kolonlar: [], bos: [], baslik: "", satir: 0, yazi: [], acilan: [`sayfa: ${await s.evaluate(() => location.pathname).catch(() => "?")}`], istekler: istekOzeti(s.iz.istekler), hatalar: [...new Set(s.iz.hatalar)] }); await s.tazele(); continue; }
       const degisti = (await pencereImzasi()) !== temel;
       if (degisti || s.iz.istekler.length || s.iz.acilan.length || s.iz.hatalar.length) await kaydet([ad, isim], false);
-      else ekranlar.push({ yol: [ad, isim], acildi: true, etkisiz: true, dugmeler: [], alanlar: [], satirda: [], kolonlar: [], bos: [], baslik: "", satir: 0, dolu: false, yazi: "", acilan: [], istekler: [], hatalar: [] });
+      else ekranlar.push({ yol: [ad, isim], acildi: true, etkisiz: true, dugmeler: [], alanlar: [], satirda: [], kolonlar: [], bos: [], baslik: "", satir: 0, dolu: false, yazi: [], acilan: [], istekler: [], hatalar: [] });
       if (degisti && (hedef === "satır" || (await s.evaluate(() => window.__sayim.pencereler().length)) > 1)) {
         for (const g of (await gezinti(false)).filter(x => !x.secili).slice(0, 12)) {
           await temizle();
@@ -149,13 +157,15 @@ export async function modulSay(s, kalemler, yardim) {
         return true;
       };
       await temizle();
+      oncekiAdlar = new Set(await acikAdlar());
       if (!(await ac())) { ekranlar.push({ yol: [ad], yok: true }); await kapatHepsi(s); continue; }
       await dur();
       await kaydet([ad], false);
       const gorulen = new Set();
       const sira = [];
       const topla = async yol => { for (const g of await gezinti(false)) { const k = g.ad.replace(/ \d+$/, ""); if (gorulen.has(k)) continue; gorulen.add(k); if (!g.secili && yol.length < DERINLIK) sira.push([...yol, g.ad]); } };
-      await topla([]);
+      // Kutular, menüdeki modüllerin aynı pencerelerini açar: iç sekmeler orada gezildi, burada yalnız doğru pencerenin açıldığı yazılır.
+      if (!/^(kutu |Rapor Al$)/.test(ad)) await topla([]);
       let gezilen = 0;
       while (sira.length) {
         const yol = sira.shift();

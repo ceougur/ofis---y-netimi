@@ -2,6 +2,7 @@
 // EKSİK: eskide var, yenide yok. FARKLI: ikisinde de var, adı / sayısı / isteği / sonucu ayrı. TAŞINDI (yalnız bilgi verir, düşürmez): yazısı aynı, kabı değişmiş.
 // Bilinen istisnalar adıyla ayrı dosyada durur ({ istisnalar: [{ ad, neden, durum?, satir }] }; durum ve satir düzenli ifade); kullanılmayan istisna yazılır.
 import { existsSync, readFileSync } from "node:fs";
+import { okuDosya } from "./ana-ekran-sayim-dosya.mjs";
 
 const kat = s => String(s ?? "").toLocaleLowerCase("tr-TR").replace(/ı/g, "i");
 const sozler = s => kat(s).match(/[\p{L}\p{N}₺%+−-][\p{L}\p{N}₺%+−.,:/-]*/gu) || [];
@@ -77,7 +78,8 @@ export function farklar(eski, yeni) {
           for (const d of a[k] || []) { const i = kalan.indexOf(adOf(d)); if (i < 0) yaz(k === "istekler" ? "FARKLI" : "EKSİK", durum, `${yol}: ${k === "istekler" ? "istek gitmedi" : k}: ${d}`); else kalan.splice(i, 1); }
           for (const d of kalan) yaz("FARKLI", durum, `${yol}: yeni ${k}: ${d}`);
         }
-        if (adOf(a.yazi) !== adOf(b.yazi)) { const v = new Set(sozler(b.yazi)); const g = sozler(a.yazi).filter(t => !v.has(t)); yaz("FARKLI", durum, `${yol}: yazı ayrı${g.length ? ` (yenide olmayan: ${[...new Set(g)].slice(0, 12).join(" ")})` : " (sıra ya da yinelenme)"}`); }
+        const [ya, yb] = [a.yazi, b.yazi].map(y => [y || []].flat().join(" "));
+        if (adOf(ya) !== adOf(yb)) { const v = new Set(sozler(yb)); const g = sozler(ya).filter(t => !v.has(t)); yaz("FARKLI", durum, `${yol}: yazı ayrı${g.length ? ` (yenide olmayan: ${[...new Set(g)].slice(0, 12).join(" ")})` : " (sıra ya da yinelenme)"}`); }
         for (const h of b.hatalar || []) if (!(a.hatalar || []).includes(h)) yaz("FARKLI", durum, `${yol}: yeni hata: ${h}`);
       }
       for (const b of y.ekranlar) if (!b.yok && !e.ekranlar.some(a => a.yol.map(adOf).join(" › ") === b.yol.map(adOf).join(" › "))) yaz("TAŞINDI", durum, `yeni modül ekranı: ${b.yol.join(" › ")}`);
@@ -87,7 +89,7 @@ export function farklar(eski, yeni) {
 }
 
 export function karsilastir(eskiYol, yeniYol, { istisna = "", kisa = false } = {}) {
-  const [eski, yeni] = [eskiYol, yeniYol].map(y => JSON.parse(readFileSync(y, "utf8")));
+  const [eski, yeni] = [eskiYol, yeniYol].map(y => okuDosya(y));
   const istisnalar = istisna && existsSync(istisna) ? JSON.parse(readFileSync(istisna, "utf8")).istisnalar || [] : [];
   const kullanilan = new Map();
   const liste = farklar(eski, yeni).map(f => {

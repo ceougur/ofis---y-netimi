@@ -1,6 +1,6 @@
 // ANA EKRAN SAYIMI — uydurma ofislerin verisi (ana-ekran-sayim.mjs'in yardımcısı). Bütün veri, açılan program kopyasının KENDİ API'siyle bir kez üretilir ve klasörde saklanır.
 // Saat sahte ve duruktur; her istekte bir dakika ilerletilir (kayıt anları her üretimde aynı çıkar). Dış servise istek yoktur; Google Sheets yanıtını yerel sahte okuyucu verir.
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -60,11 +60,11 @@ export async function programAc(R, klasor, { an = AN, sheetEksik = true } = {}) 
   };
   const secenek = {
     dataDir: path.join(klasor, "data"), backupDir: path.join(klasor, "yedek"), logLevel: "silent", scheduleBackups: false, fetchImpl, now: { time: an, fixed: true },
-    env: { HUKUK_ADMIN_PASSWORD: PAROLA, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false, machineId: "7f3a91c24be05d6e8a1b2c3d4e5f6071" }, startLicenseTimers: false,
+    env: { HUKUK_ADMIN_PASSWORD: PAROLA, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false, machineId: "7f3a91c24be05d6e8a1b2c3d4e5f6071" },
   };
   const yan = { app: null, port: 0, durum, yenidenAcildi: 0 };
   const ac = async () => {
-    yan.app = createApp({ ...secenek });
+    yan.app = createApp({ ...secenek, startLicenseTimers: false });
     yan.app.onRestartRequest?.(async () => {
       await yan.app.close();
       await ac();
@@ -229,10 +229,12 @@ export async function ofisKur(R, kok, ofis) {
   const klasor = path.join(kok, ofis);
   const isaret = path.join(klasor, "tamam");
   if (existsSync(isaret) && readFileSync(isaret, "utf8") === VERI_SURUMU) return klasor;
-  rmSync(klasor, { recursive: true, force: true });
-  mkdirSync(klasor, { recursive: true });
+  // Yarıda kalan ya da aynı anda iki süreçte üretilen ofis yarım klasör bırakmasın: ayrı adla üretilir, bitince yerine konur.
+  const yapim = `${klasor}-yapim-${process.pid}`;
+  rmSync(yapim, { recursive: true, force: true });
+  mkdirSync(yapim, { recursive: true });
   // Kayıtlar ekranın açıldığı andan önce, aynı gün girilir.
-  const yan = await programAc(R, klasor, { an: ofis === "devir" ? "2027-01-05T07:00:00+03:00" : "2026-12-28T07:00:00+03:00" });
+  const yan = await programAc(R, yapim, { an: ofis === "devir" ? "2027-01-05T07:00:00+03:00" : "2026-12-28T07:00:00+03:00" });
   try {
     const api = istemci(yan);
     await api.giris("admin", PAROLA);
@@ -241,6 +243,10 @@ export async function ofisKur(R, kok, ofis) {
   } finally {
     await yan.kapat();
   }
-  writeFileSync(isaret, VERI_SURUMU);
+  writeFileSync(path.join(yapim, "tamam"), VERI_SURUMU);
+  if (!(existsSync(isaret) && readFileSync(isaret, "utf8") === VERI_SURUMU)) {
+    rmSync(klasor, { recursive: true, force: true });
+    renameSync(yapim, klasor);
+  } else rmSync(yapim, { recursive: true, force: true });
   return klasor;
 }

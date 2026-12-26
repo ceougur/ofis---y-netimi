@@ -31,7 +31,7 @@ export function sayfaKitapligi() {
     return `${k ? (k.id ? `#${k.id}` : `.${siniflar(k)[0]}`) : ""}>${tur}`;
   }
   /** Kabın yazısı, metin düğümü metin düğümü (stille büyütülmüş harf ve kapalı menü yazısı da aynı çıkar). hepsi: gizli parçalar dahil. */
-  const topla = (kok, hepsi = false) => {
+  const parcalar = (kok, hepsi = false) => {
     const out = [];
     const gez = document.createTreeWalker(kok, NodeFilter.SHOW_TEXT);
     while (gez.nextNode()) {
@@ -39,8 +39,9 @@ export function sayfaKitapligi() {
       if (!p || p.closest("script,style,noscript,option,svg")) continue;
       if (gez.currentNode.nodeValue.trim() && (hepsi || gorunur(p, true))) out.push(gez.currentNode.nodeValue);
     }
-    return duz(out.join(" "));
+    return out;
   };
+  const topla = (kok, hepsi) => duz(parcalar(kok, hepsi).join(" "));
   const yazi = n => {
     if (n.matches("input,textarea")) return duz(n.placeholder || "");
     if (n.matches("select")) return "";
@@ -70,7 +71,7 @@ export function sayfaKitapligi() {
     for (const n of kok.querySelectorAll(DENETIM)) {
       if (n.closest("svg,noscript")) continue;
       if (n.tagName === "TH" && !n.closest(".dynamic-table,.hof-free,[class*=hof-free]")) continue;
-      if (n.closest("[data-sayim-haric]")) continue;
+      if (window.__sayimSakin && n.closest("#hof-notices,#hof-toasts,.hof-toast,#hof-license-bar")) continue;
       const satirda = Boolean(n.closest("tbody tr"));
       const k = kimlik(n);
       const ad = yazi(n).slice(0, 160);
@@ -148,7 +149,7 @@ export function sayfaKitapligi() {
       satir: [...kok.querySelectorAll("tbody tr,.hof-list-item,[role=listitem]")].filter(n => gorunur(n) && !n.querySelector(".hof-empty")).length,
       bos: t(".hof-empty,[class*=empty]").slice(0, 3),
       bekliyor: t(".hof-loading,[aria-busy=true]").length,
-      yazi: metin(kok).slice(0, 6000),
+      yazi: parcalar(kok).map(duz).filter(Boolean).slice(0, 1200),
     };
   }
   window.__sayim = { denetimler, bilgiler, yazilar, pencere, ustPencere, pencereler, sohbet, ortulu, gorunur, kimlik, duz };
