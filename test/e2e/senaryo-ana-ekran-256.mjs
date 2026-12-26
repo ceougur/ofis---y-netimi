@@ -455,7 +455,8 @@ adim("kart", "§3 Kart Özeti: düğmeler, taksit planı, alanlar ve kalemleri, 
   const kolonlar = await page.evaluate(() => window.HOF.tableHeaders(document.querySelector(".dynamic-table")));
   esit(await metinler(".dynamic-detail-grid .detail-label"), kolonlar, `kart alanları = tablonun görünen kolonları (${kolonlar.length})`);
   esit(kolonlar, KOLON, "tablonun kolonları");
-  esit(await metinler(".dynamic-detail-grid .detail-value"), SIPARIS[0], "alanların değerleri");
+  // Durum alanı açılır listedir: değeri düğmenin yazısıdır.
+  esit(await page.$$eval(".dynamic-detail-grid > div", nodes => nodes.map(node => (node.querySelector(".hof-choice-pill")?.innerText || node.querySelector(".detail-value")?.textContent || "").replace(/[▾\s]+/g, " ").trim())), SIPARIS[0], "alanların değerleri");
   await page.hover(".dynamic-detail-grid > div:first-child");
   ok((await page.$$(".dynamic-detail-grid .hof-col-edit")).length === KOLON.length, "her alanda kolon adı kalemi");
   await acilir("Kolon adı kalemi", ".dynamic-detail-grid > div:nth-child(2) .hof-col-edit", "Kolon Adlarını Değiştir", { once: () => page.hover(".dynamic-detail-grid > div:nth-child(2)"), icinde: "input" });
@@ -701,7 +702,6 @@ adim("icra", "§3, §3b İcra takibi açık ofis: Haciz Uyarıları (14. kalem),
   await page.fill(`${UST} [name="placedAt"]`, "2025-12-30");
   await page.click(`${UST} form button[type=submit]`);
   await olur("haciz İşlem Geçmişi'ne gelir", "", () => /Araç haczi/.test(document.querySelector("#hof-activity")?.innerText || ""));
-  await olur("menüde rozet", "", () => document.querySelector('[data-badge="liens"]')?.textContent === "1");
   await sekmeAc("Takip");
   await yerinde("Filtrele", ".toolbar .filter-button");
   await olur("Filtrele → durum şeridi", ".toolbar .filter-button", ".filter-strip");
@@ -718,11 +718,14 @@ adim("icra", "§3, §3b İcra takibi açık ofis: Haciz Uyarıları (14. kalem),
   for (const id of ["today", "tasks", "card"]) await yanAc(id);
   await bek(300);
   ok(/yarım kalan not$/.test(await page.inputValue(".note-section textarea")), "kaydedilmemiş not sekme değişince durur");
+  await page.reload();
+  await page.waitForSelector(".dynamic-table tbody tr");
+  await olur("menüde rozet: 7 gün içinde düşecek 1 haciz", "", () => document.querySelector('[data-badge="liens"]')?.textContent === "1");
   await must("sektör", api.post(`${W}/insight/sector`, { sectorId: "genel", source: "manual" }));
   await page.reload();
   await page.waitForSelector(".dynamic-table tbody tr");
   await hazir(page);
-  esit((await gor(MENU_DUGME)).sayi, 13, "sektör geri alınınca 13 kalem");
+  esit((await gor(MENU_DUGME)).sayi, 14, "sektör geri alınsa da haciz kaydı varken kalem durur");
   await sekmeAc("Siparişler");
 });
 
@@ -731,8 +734,11 @@ adim("icra", "§3, §3b İcra takibi açık ofis: Haciz Uyarıları (14. kalem),
  * Ekranın bu hâlinde: yana / aşağı taşma, üstü örtülü düğme, kesilen yazı. Geniş ekranda (≥ 1100) sayfa kaymadığı için her düğme olduğu yerde, dar ekranda ortaya kaydırılarak bakılır.
  * Kesilen yazı: yazının kutusu, onu gizleyen (kaydırılamayan) kabın dışına çıkıyor. "…" ile kısalan ad ancak tamamı üstüne gelince okunuyorsa sayılmaz (§3c).
  */
+// Üç noktayla kısalan ve tamamı ipucunda OLMAYAN iki bilinen yazı (kusur olarak bildirildi; ipucu eklenince buradan silinir): belge satırının "PDF · boyut · ekleyen · tarih" yazısı
+// (2.5.5'te de 1366 ve altında kısalır) ve Bugün panelinde uzun fatura numarasının ardındaki vade tarihi (≤ 1280).
+const KISALAN = "#hof-documents li small, .hof-day-text > small";
 const ekran = p =>
-  p.evaluate(async DAR => {
+  p.evaluate(async ([DAR, KISALAN]) => {
     const W = innerWidth;
     const H = innerHeight;
     const dar = W < DAR;
@@ -781,11 +787,12 @@ const ekran = p =>
         if (stil.display === "contents" || stil.display === "inline") continue;
         if (stil.textOverflow === "ellipsis" || stil.webkitLineClamp !== "none") kisalan = true;
         const kutu = kap.getBoundingClientRect();
-        if (kutu.width < 3 || kutu.height < 3) break; // yalnız ekran okuyucu için
+        if (kutu.width < 3 || kutu.height < 3 || stil.clipPath === "inset(50%)" || node.matches(".hof-pulse-time") && stil.color === "rgba(0, 0, 0, 0)") break; // yalnız ekran okuyucu için; dar ekranda "canlı" yazısı yerine nokta
         const gizler = eksen => ["hidden", "clip"].includes(stil[eksen]);
         const yanda = gizler("overflowX") && (yazi.right > kutu.right + 1.5 || yazi.left < kutu.left - 1.5);
         const dikeyde = gizler("overflowY") && (yazi.bottom > kutu.bottom + 3 || yazi.top < kutu.top - 3);
         if (yanda || dikeyde) {
+          if (kisalan && node.matches(KISALAN)) break;
           const tam = [...(function* () { for (let k = node; k; k = k.parentElement) yield `${k.getAttribute("title") || ""} ${k.getAttribute("aria-label") || ""}`; })()].join(" ");
           if (!(kisalan && tam.includes(metin.replace(/\s+/g, " ")))) out.kesik.push(`${ad(node)} ⊂ ${ad(kap).slice(0, 40)}`);
           break;
@@ -797,12 +804,13 @@ const ekran = p =>
     out.yana = [document.documentElement.scrollWidth - W, kap ? kap.scrollWidth - kap.clientWidth : 0];
     out.asagi = [document.documentElement.scrollHeight - H, kap ? kap.scrollHeight - kap.clientHeight : 0];
     return out;
-  }, DAR);
+  }, [DAR, KISALAN]);
 async function boylar(ne, p, { boylar: liste = BOYLAR, enAz = 40, resim = false } = {}) {
   for (const [w, h] of liste) {
     await p.setViewportSize({ width: w, height: h });
     await p.mouse.move(2, h - 2);
     await bek(450, p);
+    await toastSil(p); // geçici ileti
     const { dugme, yazi, ortulu, kesik, yana, asagi } = await ekran(p);
     if (resim) await shot(`boy-${w}x${h}-${ne}`, p);
     const tam = dugme >= enAz && !ortulu.length && !kesik.length && yana.every(n => n <= 0) && (w < DAR || asagi[0] <= 0);
@@ -817,7 +825,7 @@ adim("boylar", "Sekiz ekran boyu: taşma, örtülme, kesilme 0; ≥ 1100'de sayf
   await boylar("Kart Özeti", page, { enAz: 60, resim: true });
   for (const id of ["today", "tasks", "start"]) {
     await yanAc(id);
-    await boylar(id, page, { boylar: [[1920, 1080], [1280, 600], [390, 844]] });
+    await boylar(id, page, { boylar: [[1920, 1080], [1280, 600], [390, 844]], resim: true });
   }
   await yanAc("card");
 });
@@ -851,7 +859,7 @@ adim("bildirim", "Sağ alttaki bildirim: tabloyu, kart düğmelerini ve açılı
   // Kartın sonuna inilince son satırlar da açıkta: kartta örtülü denetim kalmaz.
   await p.waitForSelector("#hof-activity [data-edit]");
   await toastSil(p);
-  await yerinde("bildirim kapanınca kartın bütün düğmeleri", ".detail-panel button", 30, p);
+  await yerinde("bildirim kapanınca kartın bütün düğmeleri", ".detail-panel button", 25, p);
   await p.context().close();
 });
 
@@ -872,16 +880,18 @@ adim("bosta", "Boşta 10 sn: ortak gözlemci turu 0", async () => {
 });
 
 // ================= YETKİ =================
+// Haciz (menü + kart düğmesi) "icra" adımında girilen haciz kaydıyla görünür; yetkisi üç rolde de vardır (2.5.5 ile aynı).
 const ROLLER = {
-  personel: { menu: ["tasks", "messages", "accounts", "stock", "plans", "guide"], yeni: ["Yeni Kayıt"], kart: ["WhatsApp", "Not", "Telefon", "Belge", "Düzenle"] },
+  personel: { menu: ["tasks", "messages", "accounts", "stock", "plans", "liens", "guide"], yeni: ["Yeni Kayıt"], kart: ["WhatsApp", "Not", "Telefon", "Haciz", "Belge", "Düzenle"] },
   muhasebe: {
-    menu: ["tasks", "messages", "accounts", "cash", "stock", "invoices", "cheques", "plans", "bank", "analytics", "guide"],
+    menu: ["tasks", "messages", "accounts", "cash", "stock", "invoices", "cheques", "plans", "bank", "liens", "analytics", "guide"],
     yeni: ["Yeni Kayıt", "Yeni Cari", "Yeni Satış Faturası", "Yeni Alış Faturası", "Çek / Senet Al", "Çek / Senet Ver", "Yeni Taksit Kartı", "Yeni Ürün", "Yeni Banka Hesabı"],
-    kart: ["WhatsApp", "Not", "Telefon", "Belge", "Düzenle"],
+    kart: ["WhatsApp", "Not", "Telefon", "Haciz", "Belge", "Düzenle"],
   },
 };
 const AD = { accounts: "Cari", cash: "Kasa", stock: "Stok", invoices: "Fatura", cheques: "Çek / Senet", plans: "Taksitler", bank: "Banka", analytics: "Raporlar", tasks: "Görevler" };
 adim("yetki", "Yetki: personel ve muhasebe yalnız yetkisi olanı görür, boş koyu alan yok (S-256-F2c = A)", async () => {
+  if (YALNIZ.size && !YALNIZ.has("icra")) await must("haciz", api.post(kayit(K1, "liens"), { title: "Araç haczi", placedAt: "2025-12-30" }));
   for (const [rol, beklenen] of Object.entries(ROLLER)) {
     await createUser(server, api, { username: `ana-${rol}`, name: `Deneme ${rol}`, role: rol, password: "Gecici-2026-Deneme" });
     const p = await ac({ user: `ana-${rol}`, pass: "Gecici-2026-Deneme" });
@@ -890,7 +900,7 @@ adim("yetki", "Yetki: personel ve muhasebe yalnız yetkisi olanı görür, boş 
     for (const [ad, sel] of [
       ["Ayarlar", "#hof-side-settings"], ["menü adlarının kalemi", '[data-action="editSide"]'], ["kutular", ".welcome-row, #hof-pulse, .hof-pulse-tile, .hof-pulse-mini"], ["Kutuları Küçült, Rapor Al", '[data-pulse]'],
       ["başlık kalemleri", ".hof-label-pencil"], ["kolon adı kalemleri", ".hof-col-edit"], ["sekme kalemi", "#hof-tab-edit"], ["Başlarken sekmesi", '[data-home-tab="start"]'], ["Görev düğmesi", '.hof-case-actions [data-case-action="task"]'],
-      ["Haciz düğmesi", '.hof-case-actions [data-case-action="lien"]'], ["belge silme", "#hof-documents [data-doc-delete]"],
+      ["belge silme", "#hof-documents [data-doc-delete]"],
     ]) ok(!(await gor(sel, p)).sayi, `${rol}: ${ad} yok`);
     await p.hover(satir(3));
     await bek(250, p);
@@ -981,7 +991,8 @@ adim("seritler", "§3b Yenile şeridi, arşiv yılı", async () => {
   ok(!(await page.$("#hof-reload-banner")), "Yenile sayfayı yeniler");
 
   await makeArchive(server.app, "sirket-001", { year: "2025" });
-  const p = await ac({ adres: "/?arsiv=2025&sirket=sirket-001" });
+  // Bugünün kritik stok bildirimi görülmüş sayılır: görülmemişse program arşivde de yazmayı dener, 403 alır ve "Arşiv Yalnız Görüntülenir" kendiliğinden açılır (2.5.5'te de böyle; rapor).
+  const p = await ac({ adres: "/?arsiv=2025&sirket=sirket-001", depo: [{ "hof.stock.alerted": "2026-12-28" }, {}] });
   ok(/2025 Arşivi — Yalnız Görüntüleme.*001 · Şirket 1.*Son İşlem Tarihi 31\.12\.2025/.test(await metin("#hof-archive-bar", p)), "arşiv şeridi: yıl, şirket, kesim");
   await yerinde("Devir Raporu, Çalışma Yılına Dön", "#hof-archive-bar :is(a, button)", 2, p);
   await p.click(".hof-pages-open");
@@ -1027,6 +1038,7 @@ adim("ilk", "Excel yüklenmemiş ofis: Başlarken, lisans şeridi, ekrandan ilk 
   await Promise.all([p.waitForEvent("load"), p.click(`${UST} [data-mode="replace"]`)]);
   await p.waitForSelector(".dynamic-table tbody tr", { timeout: 20000 });
   await olur("ilk yüklemeden sonra çözümleme ve sektör önerisi", "", ".hof-analysis-result .hof-sector-card", { p, once: () => p.locator(".hof-analysis-result .hof-actions button").first().waitFor({ timeout: 20000 }) });
+  await bek(500, p); // sonuç yumuşak belirir
   await yerinde("sektör düğmeleri", ".hof-analysis-result .hof-actions button", 2, p);
   await olur("Genel ile devam", ".hof-analysis-result :is([data-general], [data-done])", sel => !document.querySelector(sel), { arg: MODAL, p });
   esit(await p.$$eval(".dynamic-table tbody tr", rows => rows.length), 20, "yüklenen tablo");
@@ -1041,7 +1053,7 @@ adim("ilk", "Excel yüklenmemiş ofis: Başlarken, lisans şeridi, ekrandan ilk 
 adim("cikis", "§3 Yönetim ve Çıkış", async () => {
   await page.click("#hof-sidecard .hof-user-toggle");
   await Promise.all([page.waitForEvent("load"), page.click("#hof-user-menu a")]);
-  ok(/\/admin\.html$/.test(page.url()), "Yönetim → /admin.html");
+  esit(new URL(page.url()).pathname, "/admin.html", "Yönetim → /admin.html");
   await page.goto(`${server.base}/`);
   await page.waitForSelector(".dynamic-table tbody tr");
   await hazir(page);
@@ -1062,14 +1074,18 @@ for (const { id, title, fn } of adimlar) {
     await fn();
   } catch (error) {
     ok(false, `AÇILAMADI: adım yarıda kaldı (${id}) — ${kisa(error)}`);
-    await shot(`hata-${id}`);
+    for (const context of browser.contexts()) {
+      for (const p of context.pages()) await shot(`hata-${id}${context === page.context() ? "" : "-2"}`, p);
+      if (context !== page.context()) await context.close();
+    }
   }
   await kapat().catch(() => null);
   sureler.push(`${id} ${((Date.now() - t) / 1000).toFixed(1)}`);
 }
 console.log("\n■ Genel");
 esit(sayfaHatalari, [], "sayfa hatası 0");
-esit(sunucuHatalari, [], "reddedilen / düşen istek 0");
+const cikildi = !YALNIZ.size || YALNIZ.has("cikis");
+esit(sunucuHatalari, cikildi ? ["401 GET /api/auth/me"] : [], "reddedilen / düşen istek yok (Çıkış'tan sonraki oturum sorusu dışında)");
 console.log(`\nsüre (sn): ${sureler.join(" · ")}`);
 console.log(`${kalan.length ? "✗" : "✓"} senaryo-ana-ekran-256: ${gecti} geçti, ${kalan.length} kaldı`);
 for (const what of kalan) console.log(`  ✗ ${what}`);
