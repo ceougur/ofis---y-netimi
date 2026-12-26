@@ -27,7 +27,7 @@ export const css = `
 @media (max-width:1500px){.a{grid-template-columns:204px minmax(0,1fr)}.a main{padding:12px 16px 12px;gap:10px}.a .ar1{width:230px}.a .kr{gap:8px}.a .kr button{padding:10px 10px 9px;min-height:112px}.a .kr b{font-size:19px}.a .kr small{font-size:12px}.a .ic{grid-template-columns:minmax(0,1fr) 290px;gap:12px}.a .tb-u .ar1,.a .tk p{display:none}.a .k-tel,.a .k-ilce,.a .k-sip,.a .k-sor{display:none}.a .ky{padding:14px;gap:12px}.a .ky-i .ik,.a .kr .u .ik{display:none}.a .kr .u{font-size:13.5px;white-space:nowrap}.a .kr .u em{padding:0 6px}.a .ar1 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.a .kr small{line-height:1.25}}
 @media (max-height:820px){.a .mn{padding-top:12px;gap:8px}.a .mn li button{height:34px;padding:4px 9px}.a .mn-e{display:none}}
 `;
-const kutu = [
+export const kutu = [
   ["kasa", "Nakit Kasa", "₺295.950", "Bugün giren 12.500", "Bugün çıkan 3.400", M.kasa.r], ["banka", "Gerçek Banka", "₺449.450", "Bugün giren 28.000", "2 banka hesabı", M.banka.r],
   ["gir", "Toplam Alacak", "₺563.240", "Cari 455.240 · Çek 108.000", "195.440 gecikmiş", M.cari.r], ["cik", "Toplam Borç", "₺173.110", "Cari 120.110 · Çek 53.000", "Perşembe 26.500 çek", "#9a3636"],
   ["fatura", "Fatura", "₺292.800", "Açık satış faturası", "129.000 vadesi geçmiş", M.fatura.r, 7], ["cek", "Çek / Senet", "5 Adet", "Eldeki 3 · Verilen 2", "İlk vade Çarşamba", M.cek.r],
