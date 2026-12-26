@@ -118,6 +118,7 @@
   };
   window.addEventListener("scroll", reposition, true);
   window.addEventListener("resize", reposition);
+  HOF.on("grid-sized", reposition); // kolon genişleyince ✎ eski yerinde kalıp hücrenin yazısını örtmesin
 
   // ---------- Hücre bilgisi ----------
   const describeCell = cell => {
