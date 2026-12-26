@@ -389,7 +389,9 @@
     box.style.maxHeight = `${Math.max(120, bottom - top - 8)}px`;
     const width = box.offsetWidth;
     const height = box.offsetHeight;
-    box.style.left = `${Math.max(8, Math.min(from.left, window.innerWidth - width - 8))}px`;
+    // Altına sığmıyorsa yanına açılır: düğme görünür kalır, ikinci tıkla kapanır.
+    const beside = from.bottom + 6 + height > bottom && from.right + 6 + width <= window.innerWidth - 8;
+    box.style.left = `${Math.max(8, Math.min(beside ? from.right + 6 : from.left, window.innerWidth - width - 8))}px`;
     box.style.top = `${Math.max(top + 8, Math.min(from.bottom + 6, bottom - height))}px`;
   }
   function openBox() {

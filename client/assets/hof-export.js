@@ -217,9 +217,9 @@
     heading.classList.toggle("is-tabless", tabNeed > 0 && room - need + wide - button.offsetWidth < Math.min(tabNeed, MIN_TAB_NAME));
   }
   // 2.5.6 yeni ana ekran: sekmeler (tek sekmede adı) ve düğmeler aynı satırda. Sekmeler sığmıyorsa önce Dışa Aktar simge olur (html[data-hof-fit]: tight), sonra arama
-  // simgeye iner (narrow; tıklanınca açılır), yine çok az yer kalıyorsa Yeni Kayıt da simge olur (slim). Ölçü yalnız başlığın eni, sayfanın adı,
+  // simgeye iner (narrow; tıklanınca açılır), yine çok az yer kalıyorsa Yeni Kayıt da simge olur (slim), en sonda Sekmeler Başlığı çekilir (bare). Ölçü yalnız başlığın eni, sayfanın adı,
   // sekmeler ya da düğmeler değişince alınır; başlığın eni bu hâllerden etkilenmez, ölçüm kendini tetiklemez.
-  const MIN_TABS = 170;
+  const MIN_TABS = 230; // ‹ › düğmelerinin yeri dahil
   function fitHome(heading, resized) {
     const single = heading.querySelector(".hof-tab-name");
     const strip = document.querySelector(".category-bar > .hof-category-tabs") || document.querySelector(".category-bar > .category-tabs");
@@ -230,14 +230,16 @@
     const fit = value => document.documentElement.setAttribute("data-hof-fit", value);
     const crowded = () => {
       const box = single || strip;
-      return Boolean(box?.clientWidth || single) && box.scrollWidth > box.clientWidth + 1;
+      return Boolean(box?.getClientRects().length || single) && box.scrollWidth > box.clientWidth + 1; // hiç yer kalmayan şerit de sıkışıktır
     };
     const arrows = document.querySelector(".hof-tab-arrows");
     if (arrows) arrows.hidden = true; // yer oklarsız ölçülür; gerekiyorsa hof-tabs.js yeniden gösterir
     fit("");
     if (crowded()) fit("tight");
     if (crowded()) fit("tight narrow");
-    if (crowded() && (single ? single.parentNode : strip).clientWidth < MIN_TABS) fit("tight narrow slim");
+    const cramped = () => crowded() && (single ? single.parentNode : strip).clientWidth < MIN_TABS;
+    if (cramped()) fit("tight narrow slim");
+    if (cramped()) fit("tight narrow slim bare");
   }
   const headingSize = typeof ResizeObserver === "function" ? new ResizeObserver(() => fitHeading(true)) : null;
   let watched = null;
