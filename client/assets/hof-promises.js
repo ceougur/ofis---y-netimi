@@ -122,6 +122,7 @@
     if (card.hofAway) {
       document.removeEventListener("pointerdown", card.hofAway, true);
       document.removeEventListener("keydown", card.hofAway, true);
+      window.removeEventListener("scroll", card.hofScroll, true);
     }
     card.remove();
   };
@@ -301,11 +302,16 @@
       closeCard();
     };
     card.hofAway = away;
+    // Kartı açan satır yerinden oynamadıysa (tıklamadan hemen önceki kaydırmanın geciken olayı) kart açık kalır.
+    card.hofScroll = event => {
+      if (event.target?.contains?.(pillNode) && pillNode.isConnected && Math.abs(pillNode.getBoundingClientRect().top - box.top) < 2) return;
+      closeCard();
+    };
     setTimeout(() => {
       document.addEventListener("pointerdown", away, true);
       document.addEventListener("keydown", away, true);
       // Yakalama: yeni ana ekranda sayfa değil iç alanlar (tablo, kart) kayar.
-      window.addEventListener("scroll", closeCard, { once: true, passive: true, capture: true });
+      if (card.isConnected) window.addEventListener("scroll", card.hofScroll, { passive: true, capture: true });
     }, 0);
     card.querySelector("[data-act]")?.focus({ preventScroll: true });
   }

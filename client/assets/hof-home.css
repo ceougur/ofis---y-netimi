@@ -1579,9 +1579,11 @@ html.hof-home li.is-photo > .hof-doc-tools {
   justify-content: center;
   gap: 3px;
   opacity: 0;
+  pointer-events: none; /* düğmelerin arasına basmak resmi açar */
   transition: opacity 0.12s ease;
 }
 html.hof-home li.is-photo > .hof-doc-tools > .hof-mini {
+  pointer-events: auto;
   box-shadow: 0 1px 4px rgba(16, 53, 43, 0.25);
 }
 html.hof-home li.is-photo::after {
@@ -1619,6 +1621,7 @@ html.hof-home .hof-doc-more {
 }
 html.hof-home .hof-doc-drop {
   inset: 6px -8px -4px;
+  z-index: 3;
 }
 
 /* ---------- İşlem Geçmişi ---------- */
