@@ -226,7 +226,7 @@
     const rect = button.getBoundingClientRect();
     const width = Math.min(340, window.innerWidth - rect.left - 12);
     const top = rect.bottom + 6;
-    menu.style.left = `${Math.max(8, rect.left)}px`;
+    menu.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - Math.max(240, width) - 8))}px`;
     menu.style.top = `${top}px`;
     menu.style.width = `${Math.max(240, width)}px`;
     menu.style.maxHeight = `${Math.max(200, window.innerHeight - top - 12)}px`;

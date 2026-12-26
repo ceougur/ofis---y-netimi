@@ -236,7 +236,7 @@
       return;
     }
     if (entry) return;
-    const button = HOF.el("button", { type: "button", "data-action": "gettingStarted" }, "Başlarken");
+    const button = HOF.el("button", { type: "button", "data-action": "gettingStarted", ...(HOF.home ? { role: "menuitem" } : {}) }, `${HOF.home ? HOF.userIcon?.("gettingStarted") || "" : ""}Başlarken`);
     const logout = menu.querySelector('[data-action="logout"]');
     menu.insertBefore(button, logout || null);
   }

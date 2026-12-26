@@ -710,7 +710,7 @@
           { group: "Sayfa", label: `${moduleName()} Listesi`, path: moduleName(), keywords: ["Ürünler", "Stok Kartları", "Depo"], run: () => open() },
           ...(canManage()
             ? [
-                { group: "İşlem", label: "Yeni Ürün", path: moduleName(), keywords: ["Stok Kartı Aç", "Ürün Ekle"], run: () => { open(); return editItem(null); } },
+                { group: "İşlem", create: { order: 80, icon: "stock" }, label: "Yeni Ürün", path: moduleName(), keywords: ["Stok Kartı Aç", "Ürün Ekle"], run: () => { open(); return editItem(null); } },
                 { group: "İşlem", label: "Ürünleri Excel / Sheets'ten Yükle", path: moduleName(), keywords: ["Toplu Ürün", "İçe Aktar"], run: () => { open(); return importFromExcel(); } },
               ]
             : []),
