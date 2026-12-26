@@ -4248,8 +4248,8 @@
     const tabs = TABS.map(([id, label]) => ({ group: "Sayfa", label: ALIAS[id] && ALIAS[id] !== label ? `${ALIAS[id]} (${label})` : label, path: moduleName(), keywords: ["Fatura"], run: () => open({ tab: id }) }));
     const acts = canManage()
       ? [
-          { group: "İşlem", label: "Yeni Satış Faturası", path: moduleName(), keywords: ["Fatura Kes", "Satış"], run: () => open({ side: "sale" }) },
-          { group: "İşlem", label: "Yeni Alış Faturası", path: moduleName(), keywords: ["Alınan Fatura", "Alış"], run: () => open({ side: "purchase" }) },
+          { group: "İşlem", create: { order: 30, icon: "invoices" }, label: "Yeni Satış Faturası", path: moduleName(), keywords: ["Fatura Kes", "Satış"], run: () => open({ side: "sale" }) },
+          { group: "İşlem", create: { order: 40, icon: "invoices" }, label: "Yeni Alış Faturası", path: moduleName(), keywords: ["Alınan Fatura", "Alış"], run: () => open({ side: "purchase" }) },
         ]
       : [];
     return [...tabs, ...acts];

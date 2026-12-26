@@ -761,8 +761,8 @@
     ];
     if (canManage()) {
       list.push(
-        { group: "İşlem", label: "Çek / Senet Al", path: name, keywords: ["Portföye Al", "Senet Al", "Çek Al"], run: () => { open({ direction: "in" }); return chequeForm({ direction: "in" }); } },
-        { group: "İşlem", label: "Çek / Senet Ver", path: name, keywords: ["Senet Ver", "Çek Ver"], run: () => { open({ direction: "out" }); return chequeForm({ direction: "out" }); } },
+        { group: "İşlem", create: { order: 50, icon: "cheques" }, label: "Çek / Senet Al", path: name, keywords: ["Portföye Al", "Senet Al", "Çek Al"], run: () => { open({ direction: "in" }); return chequeForm({ direction: "in" }); } },
+        { group: "İşlem", create: { order: 60, icon: "cheques" }, label: "Çek / Senet Ver", path: name, keywords: ["Senet Ver", "Çek Ver"], run: () => { open({ direction: "out" }); return chequeForm({ direction: "out" }); } },
       );
     }
     return list;

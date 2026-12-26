@@ -1571,7 +1571,7 @@
           { group: "Sayfa", label: `${moduleName()} Listesi`, path: moduleName(), keywords: ["Taksit Kartları", "Ödeme Planı", "Aidat"], run: () => open() },
           ...(canManage()
             ? [
-                { group: "İşlem", label: "Yeni Taksit Kartı", path: moduleName(), keywords: ["Kart Aç", "Taksitlendir"], run: () => { open(); return editPlan(null, null); } },
+                { group: "İşlem", create: { order: 70, icon: "plans" }, label: "Yeni Taksit Kartı", path: moduleName(), keywords: ["Kart Aç", "Taksitlendir"], run: () => { open(); return editPlan(null, null); } },
                 { group: "Ayar", label: "Taksit Grupları", path: moduleName(), keywords: ["Grup", "Alt Grup"], run: () => { open(); return openGroups(); } },
                 { group: "İşlem", label: "Taksit Kartlarını Excel / Sheets'ten Yükle", path: moduleName(), keywords: ["Toplu Taksit", "İçe Aktar"], run: () => { open(); return importFromExcel(); } },
               ]

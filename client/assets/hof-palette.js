@@ -42,7 +42,7 @@
         for (const item of provider() || []) {
           if (!item || !item.label || typeof item.run !== "function") continue;
           if (item.requires && !HOF.can(item.requires)) continue;
-          items.push({ group: GROUPS.includes(item.group) ? item.group : "Sayfa", label: String(item.label), path: String(item.path || ""), keywords: [].concat(item.keywords || []).map(String), run: item.run });
+          items.push({ group: GROUPS.includes(item.group) ? item.group : "Sayfa", label: String(item.label), path: String(item.path || ""), keywords: [].concat(item.keywords || []).map(String), run: item.run, create: item.create || null });
         }
       } catch {
         // bir sağlayıcı hata verirse öbürleri listelenir
@@ -119,8 +119,9 @@
   function place() {
     if (!panel || !input) return;
     const rect = input.closest(".hof-search-field").getBoundingClientRect();
-    const width = Math.min(380, Math.max(260, window.innerWidth - rect.left - 16));
-    panel.style.left = `${Math.round(rect.left)}px`;
+    // 2.5.6: üst satırda dar kutu; panel ondan geniş olabilir ama ekrandan taşmaz.
+    const width = HOF.home ? Math.min(380, window.innerWidth - 16) : Math.min(380, Math.max(260, window.innerWidth - rect.left - 16));
+    panel.style.left = `${Math.round(HOF.home ? Math.max(8, Math.min(rect.left, window.innerWidth - width - 8)) : rect.left)}px`;
     panel.style.top = `${Math.round(rect.bottom + 6)}px`;
     panel.style.width = `${width}px`;
     panel.style.maxHeight = `${Math.max(160, window.innerHeight - rect.bottom - 24)}px`;
@@ -184,6 +185,9 @@
     if (!item) return;
     close({ clear: true });
     input?.blur();
+    execute(item);
+  }
+  function execute(item) {
     try {
       const outcome = item.run();
       if (outcome && typeof outcome.catch === "function") outcome.catch(error => HOF.toastError(error));
@@ -197,10 +201,11 @@
   /** Arama kutusunu Operasyon Merkezi kartının üstüne kurar (hof-workspace.js installSidebar çağırır; kart varsa yüklemede de). */
   function mount(card = document.getElementById("hof-sidecard")) {
     if (!card || !HOF.user || document.getElementById("hof-search")) return;
-    box = HOF.el("div", { id: "hof-search", class: "hof-search", role: "search" }, `<label class="hof-search-field"><span class="hof-search-icon" aria-hidden="true">${ICON}</span><input type="text" name="hofSearch" placeholder="Ara…" aria-label="Hızlı Arama: sayfa, işlem ya da rapor" autocomplete="off" spellcheck="false" aria-haspopup="listbox"><span class="hof-search-key" aria-hidden="true">Ctrl+K</span></label>`);
+    box = HOF.el("div", { id: "hof-search", class: "hof-search", role: "search" }, `<label class="hof-search-field"><span class="hof-search-icon" aria-hidden="true">${ICON}</span><input type="text" name="hofSearch" placeholder="${HOF.home ? "Sayfa, işlem, rapor ara…" : "Ara…"}" aria-label="Hızlı Arama: sayfa, işlem ya da rapor" autocomplete="off" spellcheck="false" aria-haspopup="listbox"><span class="hof-search-key" aria-hidden="true">Ctrl+K</span></label>`);
     input = box.querySelector("input");
     panel = HOF.el("div", { id: "hof-search-panel", class: "hof-search-panel", role: "listbox", "aria-label": "Hızlı Arama sonuçları", hidden: "" });
     const slot = HOF.home?.slot("top-search");
+    if (slot) box.querySelector(".hof-search-field").title = "Hızlı Arama (Ctrl+K)";
     if (slot) slot.append(box);
     else card.parentNode.insertBefore(box, card);
     document.body.appendChild(panel);
@@ -254,6 +259,7 @@
     mount,
     close,
     fold,
+    creates: () => creates().map(item => ({ label: item.label, path: item.path })),
     // Testler ve ekran dışı kullanım: sorguya göre sonuç listesi (etiket, grup, yol).
     query: async query => (await search(query)).map(item => ({ group: item.group, label: item.label, path: item.path })),
     open: () => {
@@ -261,5 +267,108 @@
       input?.focus();
     },
   };
-  HOF.whenReady?.(() => HOF.onDom?.(() => mount()));
+  // ---------- Açılır menü (2.5.6; kullanıcı menüsü, + Yeni) ----------
+  /** root: açık sınıfını (is-open) taşıyan kalıcı kap; düğmesi [data-menu-toggle], kalemleri `items`. İçi yeniden yazılabilir.
+   * Açılınca ilk kaleme, kapanınca (Esc, Tab, kalem seçimi) düğmeye odaklanır; ↑ ↓ Home End gezer; dışarı basınca kapanır.
+   * place verilirse kutu ekrana sabittir: açılışta ve boy değişince çağrılır, arkadaki sayfa kayınca menü kapanır. */
+  HOF.popupMenu = (root, { items, place: position, onOpen }) => {
+    const toggle = () => root.querySelector("[data-menu-toggle]");
+    const entries = () => [...root.querySelectorAll(items)].filter(node => !node.disabled && node.getClientRects().length);
+    const isOpen = () => root.classList.contains("is-open");
+    const mark = open => {
+      root.classList.toggle("is-open", open);
+      toggle()?.setAttribute("aria-expanded", String(open));
+    };
+    const open = ({ last = false } = {}) => {
+      onOpen?.();
+      mark(true);
+      position ? position() : root.scrollIntoView({ block: "nearest" }); // çekmecede kalemler düğmenin altına açılır
+      entries().at(last ? -1 : 0)?.focus();
+    };
+    const shut = ({ focus = false } = {}) => {
+      if (!isOpen()) return;
+      if (focus) toggle()?.focus();
+      mark(false);
+    };
+    root.addEventListener("click", event => {
+      if (event.target.closest("[data-menu-toggle]")) isOpen() ? shut({ focus: true }) : open();
+      // Kalemin işi bu dinleyiciden SONRA çalışır (kabın üstündeki dinleyici): açtığı pencere kapanınca odak düğmeye döner.
+      else if (event.target.closest(items)) shut({ focus: true });
+    });
+    root.addEventListener("keydown", event => {
+      const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+      if (!isOpen()) {
+        if (!step || !event.target.closest("[data-menu-toggle]")) return;
+        event.preventDefault();
+        return open({ last: step < 0 });
+      }
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        return shut({ focus: true });
+      }
+      if (event.key === "Tab") return shut({ focus: true }); // düğmeden sıradakine geçilir
+      const list = entries();
+      const at = list.indexOf(event.target.closest(items));
+      const next = step ? (at < 0 && step < 0 ? list.length - 1 : at + step) : { Home: 0, End: list.length - 1 }[event.key];
+      if (next === undefined || !list.length) return;
+      event.preventDefault();
+      list[(next + list.length) % list.length].focus();
+    });
+    document.addEventListener("pointerdown", event => isOpen() && !root.contains(event.target) && shut());
+    if (position) {
+      window.addEventListener("resize", () => isOpen() && position());
+      document.addEventListener("scroll", event => isOpen() && !root.contains(event.target) && event.target.contains(root) && shut(), true);
+    }
+    return { open, close: shut, isOpen };
+  };
+
+  // ---------- + Yeni (2.5.6; üst satır) ----------
+  // Liste kaynağı yukarıdaki kayıtlardır: yalnız `create: { order, icon }` taşıyan işler, aynı run ve aynı yetkiyle. Hiç iş yoksa düğme yok.
+  const creates = () => collect().filter(item => item.create).sort((a, b) => a.create.order - b.create.order);
+  let newBox = null;
+  let newItems = [];
+  let newKey = "";
+  function placeNew() {
+    const menu = newBox.querySelector(".hof-new-menu");
+    const rect = newBox.querySelector("[data-menu-toggle]").getBoundingClientRect();
+    const top = Math.round(rect.bottom + 6);
+    menu.style.top = `${top}px`;
+    menu.style.left = `${Math.round(Math.max(8, Math.min(rect.right - menu.offsetWidth, window.innerWidth - menu.offsetWidth - 8)))}px`;
+    menu.style.maxHeight = `${Math.max(160, window.innerHeight - top - 12)}px`;
+  }
+  function fillNew() {
+    newItems = creates();
+    newBox.querySelector(".hof-new-menu").innerHTML = newItems.map((item, index) => `<button type="button" role="menuitem" data-new="${index}"><span class="hof-new-icon" data-module="${esc(item.create.icon)}" aria-hidden="true">${HOF.sideIcon?.(item.create.icon) || ""}</span><span>${esc(item.label)}</span></button>`).join("");
+  }
+  function mountNew({ force = false } = {}) {
+    const slot = HOF.user && HOF.home?.slot("top-new");
+    if (!slot) return;
+    // Yetki ya da tablo (Yeni Kayıt düğmesi) değişmedikçe kayıtlar yeniden sorulmaz.
+    const key = `${HOF.user.id}|${Boolean(document.getElementById("hof-toolbar-new"))}`;
+    if (!force && key === newKey) return;
+    newKey = key;
+    if (!creates().length) {
+      newBox?.remove();
+      return;
+    }
+    if (!newBox) {
+      newBox = HOF.el("div", { class: "hof-new" }, '<button type="button" class="hof-new-toggle" data-menu-toggle aria-haspopup="menu" aria-expanded="false" aria-controls="hof-new-menu" title="Yeni"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg><span>Yeni</span></button><div class="hof-new-menu" id="hof-new-menu" role="menu" aria-label="Yeni"></div>');
+      HOF.popupMenu(newBox, { items: ".hof-new-menu > *", onOpen: fillNew, place: placeNew });
+      newBox.addEventListener("click", event => {
+        const item = newItems[event.target.closest("[data-new]")?.dataset.new];
+        if (item) execute(item);
+      });
+    }
+    if (newBox.parentNode !== slot) slot.append(newBox);
+  }
+  HOF.on?.("user-changed", () => mountNew({ force: true }));
+  HOF.on?.("profile", () => mountNew({ force: true }));
+
+  HOF.whenReady?.(() =>
+    HOF.onDom?.(() => {
+      mount();
+      mountNew();
+    }),
+  );
 })();

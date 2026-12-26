@@ -989,7 +989,26 @@
   }
 
   // ---------- Kenar çubuğu ----------
-  const sideItem = (action, icon, label, badge = "", requires = "") => `<button type="button" class="hof-side-item" data-action="${action}" ${requires ? `data-requires="${requires}"` : ""}><span class="hof-side-icon" aria-hidden="true">${icon}</span><span class="hof-side-text">${label}</span><span class="hof-badge ${badge === "warn" ? "hof-badge-warn" : ""}" data-badge="${action}"></span></button>`;
+  // 2.5.6: yeni ana ekranda kalemin karakteri yerine çizgi simge (rengi hof-home.css'te, data-action'a göre); ad sığmazsa "…" ile kısalır, tamamı ipucunda.
+  const svg = paths => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+  const SIDE_SVG = {
+    tasks: '<rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="m8.2 12.2 2.7 2.7 5-5.5"/>',
+    messages: '<path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 16h-7l-4.5 3.6V16H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 5Z"/><path d="M8 9h8M8 12h5"/>',
+    accounts: '<circle cx="9" cy="8.5" r="3.3"/><path d="M3.2 19c.5-3.4 2.9-5 5.8-5s5.3 1.6 5.8 5"/><path d="M15.6 5.5a3.2 3.2 0 0 1 0 6M17.4 14.3c2 .7 3.1 2.3 3.4 4.7"/>',
+    cash: '<rect x="3" y="6.5" width="18" height="12" rx="2.2"/><circle cx="12" cy="12.5" r="2.7"/><path d="M6.5 10v.01M17.5 15v.01"/>',
+    stock: '<path d="M12 3.6 20 8v8.4l-8 4.4-8-4.4V8Z"/><path d="M4.2 8.1 12 12.4l7.8-4.3M12 12.4v8.2"/>',
+    invoices: '<path d="M6 3.8h12v16.6l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3Z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/>',
+    cheques: '<rect x="3" y="6.5" width="18" height="11.5" rx="2"/><path d="M6.2 10.3h6.6M6.2 14.3h3.6"/><path d="m13 14.9 1.5-2.5 1.5 1.7 1.9-1.9"/>',
+    plans: '<rect x="3.8" y="5.2" width="16.4" height="15" rx="2.4"/><path d="M3.8 10h16.4M8.2 3.4v3.4M15.8 3.4v3.4"/><path d="M8 13.7h.01M12 13.7h.01M16 13.7h.01M8 16.9h.01M12 16.9h.01"/>',
+    bank: '<path d="M4 9.3 12 4.5l8 4.8v1.3H4Z"/><path d="M6.3 10.6V17M10.1 10.6V17M13.9 10.6V17M17.7 10.6V17M4 19.6h16"/>',
+    liens: '<path d="M12 4.3 21 19.5H3Z"/><path d="M12 10v4.3M12 16.9v.01"/>',
+    analytics: '<path d="M4 4.5v15h16"/><path d="M8.4 16v-4.5M12.4 16V8M16.4 16V9.7"/>',
+    reports: '<rect x="3.2" y="5.5" width="17.6" height="13.5" rx="2.3"/><circle cx="8.8" cy="10.8" r="1.9"/><path d="M5.9 15.7c.4-1.6 1.5-2.3 2.9-2.3s2.5.7 2.9 2.3M14.4 10h3.5M14.4 13.6h3.5"/>',
+    table: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9.8h17M9 9.8V19M3.5 14.4h17"/>',
+    guide: '<path d="M12 6.4C10.2 5 7.6 4.6 4 4.8v13c3.6-.2 6.2.2 8 1.6 1.8-1.4 4.4-1.8 8-1.6v-13c-3.6-.2-6.2.2-8 1.6Z"/><path d="M12 6.4v13"/>',
+  };
+  HOF.sideIcon = action => (SIDE_SVG[action] ? svg(SIDE_SVG[action]) : "");
+  const sideItem = (action, icon, label, badge = "", requires = "") => `<button type="button" class="hof-side-item" data-action="${action}" ${requires ? `data-requires="${requires}"` : ""}${HOF.home ? ` title="${label}"` : ""}><span class="hof-side-icon" aria-hidden="true">${HOF.home ? HOF.sideIcon(action) : icon}</span><span class="hof-side-text">${label}</span><span class="hof-badge ${badge === "warn" ? "hof-badge-warn" : ""}" data-badge="${action}"></span></button>`;
   // Operasyon merkezi düğmeleri. Adları yönetici kartın köşesindeki kalemle değiştirebilir (ofis geneli, v2.0.1).
   const SIDE_ITEMS = [
     { action: "tasks", icon: "✓", key: "side.tasks", label: () => "Görevler" },
@@ -1041,8 +1060,8 @@
       keywords: [item.label(), item.action === "analytics" ? "Rapor Merkezi" : "", item.action === "liens" ? "Haciz Düşümü" : ""],
       run: () => document.querySelector(`#hof-sidecard [data-action="${item.action}"]`)?.click(),
     })),
-    ...(HOF.can("tasks.create") ? [{ group: "İşlem", label: "Görev Ata", path: "Görevler", keywords: ["Yeni Görev"], run: () => actions.task() }] : []),
-    ...(document.getElementById("hof-toolbar-new") && HOF.can("records.create") ? [{ group: "İşlem", label: "Yeni Kayıt", path: "Tablo", keywords: ["Kişi Ekle", "Satır Ekle"], run: () => document.getElementById("hof-toolbar-new")?.click() }] : []),
+    ...(HOF.can("tasks.create") ? [{ group: "İşlem", create: { order: 100, icon: "tasks" }, label: "Görev Ata", path: "Görevler", keywords: ["Yeni Görev"], run: () => actions.task() }] : []),
+    ...(document.getElementById("hof-toolbar-new") && HOF.can("records.create") ? [{ group: "İşlem", create: { order: 10, icon: "table" }, label: "Yeni Kayıt", path: "Tablo", keywords: ["Kişi Ekle", "Satır Ekle"], run: () => document.getElementById("hof-toolbar-new")?.click() }] : []),
     ...(document.getElementById("hof-side-settings") ? [{ group: "Ayar", label: "Ayarlar", path: "Veri Kaynağı ve Görünüm", keywords: ["Excel", "Google Sheets", "Sektör", "Eşitleme"], run: () => document.getElementById("hof-side-settings")?.click() }] : []),
     ...ADMIN_SECTIONS.filter(([, , permission]) => HOF.can(permission)).map(([tab, label]) => ({ group: "Ayar", label, path: "Yönetim", keywords: ["Yönetim Paneli"], run: () => window.location.assign(`/admin.html#${tab}`) })),
   ]);
@@ -1057,7 +1076,24 @@
       const text = card.querySelector(`[data-action="${item.action}"] .hof-side-text`);
       const value = sideLabel(item);
       if (text && text.textContent !== value) text.textContent = value;
+      if (text && HOF.home && text.parentNode.title !== value) text.parentNode.title = value;
     }
+    paintSideHead(card);
+  }
+  // 2.5.6: başlığın yeni ekranda yeri yok; ofis onu DEĞİŞTİRMİŞSE markanın çizgisi altında tek satır görünür. Alt başlığın tamamı ipucundadır.
+  function paintSideHead(card = document.getElementById("hof-sidecard")) {
+    if (!HOF.home) return;
+    if (card) {
+      const title = sideTitle();
+      const named = title !== "OPERASYON MERKEZİ";
+      if (card.classList.contains("has-title") !== named) card.classList.toggle("has-title", named);
+      const label = named ? title : "Operasyon Merkezi";
+      if (card.getAttribute("aria-label") !== label) card.setAttribute("aria-label", label);
+      card.querySelector(".hof-sidecard-label")?.setAttribute("title", label);
+    }
+    const subtitle = document.querySelector(".sidebar .brand-subtitle");
+    const text = subtitle?.textContent.trim() || "";
+    if (subtitle && subtitle.title !== text) subtitle.title = text;
   }
 
   // Kalem: kartın başlığı ve düğme adları tek pencerede. Boş bırakılan ya da varsayılana eşit alan varsayılana döner.
@@ -1105,19 +1141,74 @@
   function renderUser() {
     const target = document.querySelector("#hof-sidecard .hof-user");
     if (!target || !HOF.user) return;
+    if (HOF.home) return renderUserMenu(target);
     target.innerHTML = `<span class="hof-user-avatar" aria-hidden="true">${esc(HOF.initials(HOF.user.name))}</span><span class="hof-user-info"><strong title="${esc(HOF.user.name)}">${esc(HOF.user.name)}</strong><span>${esc(HOF.user.roleLabel || HOF.roleLabels[HOF.user.role] || HOF.user.role)}</span></span><span class="hof-user-menu"><button type="button" data-action="profile">Profil</button><button type="button" data-action="password">Parola</button>${HOF.can("users.manage") ? '<a href="/admin.html">Yönetim</a>' : ""}<button type="button" data-action="logout">Çıkış</button></span>`;
+  }
+
+  // 2.5.6: sol menünün altında tek düğme (baş harfler + rol); Profil … Çıkış onun açılan kutusunda. Açık / kapalı sınıfı .hof-user'ın
+  // kendisindedir: içi yetki ya da profil değişince yeniden yazılır, Başlarken'i hof-getting-started.js ekler.
+  const USER_SVG = {
+    profile: '<circle cx="12" cy="8.5" r="3.6"/><path d="M5 19.5c.6-3.6 3.4-5.4 7-5.4s6.4 1.8 7 5.4"/>',
+    password: '<rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2"/>',
+    admin: '<path d="M12 3l7.5 3v5.2c0 4.6-3.1 8-7.5 9.8-4.4-1.8-7.5-5.2-7.5-9.8V6z"/><path d="M9 12l2.2 2.2L15.3 10"/>',
+    gettingStarted: '<path d="M5.5 21V4M5.5 4.5h11.8l-2.4 4 2.4 4H5.5"/>',
+    logout: '<path d="M10 4.5H5.5v15H10M14.5 8l4 4-4 4M18 12H9.5"/>',
+  };
+  HOF.userIcon = action => svg(USER_SVG[action] || "");
+  let userMenu = null;
+  function renderUserMenu(target) {
+    const name = esc(HOF.user.name);
+    const role = esc(HOF.user.roleLabel || HOF.roleLabels[HOF.user.role] || HOF.user.role);
+    const avatar = `<span class="hof-user-avatar" aria-hidden="true">${esc(HOF.initials(HOF.user.name))}</span>`;
+    const entry = (action, label) => `<button type="button" role="menuitem" data-action="${action}">${HOF.userIcon(action)}${label}</button>`;
+    HOF.swap(
+      target,
+      `<button type="button" class="hof-user-toggle" data-menu-toggle aria-haspopup="menu" aria-expanded="${Boolean(userMenu?.isOpen())}" aria-controls="hof-user-menu" aria-label="${role}: ${name}, Kullanıcı Menüsü" title="${name}">${avatar}<span class="hof-user-role">${role}</span></button>
+      <div class="hof-user-panel"><div class="hof-user-card">${avatar}<span class="hof-user-info"><strong title="${name}">${name}</strong><span>${role}</span></span></div>
+      <div class="hof-user-menu" id="hof-user-menu" role="menu" aria-label="Kullanıcı Menüsü">${entry("profile", "Profil")}${entry("password", "Parola")}${HOF.can("users.manage") ? `<a href="/admin.html" role="menuitem">${HOF.userIcon("admin")}Yönetim</a>` : ""}${entry("logout", "Çıkış")}</div></div>`,
+    );
+    userMenu ||= HOF.popupMenu?.(target, { items: ".hof-user-menu > *" });
+  }
+
+  // ---------- Üst satırda tarih ve saat (2.5.6): "28 Aralık 2026 Pazartesi, 10:24" ----------
+  // Dakika başında yazılır; bilgisayar uyanınca ya da sekmeye dönülünce de yenilenir. Kap data-hof-ui: yazmak ortak gözlemciyi uyandırmaz.
+  let clockNode = null;
+  function paintClock() {
+    const now = new Date();
+    const format = options => new Intl.DateTimeFormat("tr-TR", options).format(now);
+    const parts = [format({ day: "numeric", month: "long", year: "numeric" }), `${format({ weekday: "long" })}, ${format({ hour: "2-digit", minute: "2-digit" })}`];
+    parts.forEach((text, index) => {
+      if (clockNode.children[index].textContent !== text) clockNode.children[index].textContent = text;
+    });
+  }
+  function installClock() {
+    const slot = HOF.home?.slot("top-date");
+    if (!slot || clockNode?.parentNode === slot) return;
+    if (!clockNode) {
+      clockNode = HOF.el("p", { class: "hof-home-clock" }, "<span></span> <span></span>");
+      const tick = () => {
+        paintClock();
+        setTimeout(tick, 60_000 - (Date.now() % 60_000) + 40);
+      };
+      tick();
+      document.addEventListener("visibilitychange", () => document.hidden || paintClock());
+      window.addEventListener("focus", paintClock);
+    }
+    slot.append(clockNode);
   }
 
   function installSidebar() {
     if (!HOF.user || document.getElementById("hof-sidecard")) return;
     const sidebar = document.querySelector(".sidebar");
     if (!sidebar) return;
+    const head = `<div class="hof-sidecard-head"><p class="hof-sidecard-label">${esc(sideTitle())}</p><button type="button" class="hof-sidecard-edit" data-action="editSide" data-requires="profile.manage" title="Düğme adlarını değiştir" aria-label="Operasyon merkezindeki düğme adlarını değiştir">${PENCIL}</button></div>`;
+    // 2.5.6: kalem klavye sırasında Görevler'den önce gelmez: başlık DOM'da en sonda, yerini (üstte) CSS verir.
     const card = HOF.el(
       "div",
-      { id: "hof-sidecard", class: "hof-sidecard" },
-      `<div class="hof-sidecard-head"><p class="hof-sidecard-label">${esc(sideTitle())}</p><button type="button" class="hof-sidecard-edit" data-action="editSide" data-requires="profile.manage" title="Düğme adlarını değiştir" aria-label="Operasyon merkezindeki düğme adlarını değiştir">${PENCIL}</button></div>
+      { id: "hof-sidecard", class: "hof-sidecard", ...(HOF.home ? { role: "navigation" } : {}) },
+      `${HOF.home ? "" : head}
       ${SIDE_ITEMS.map(item => sideItem(item.action, item.icon, esc(sideLabel(item)), item.badge || "", item.requires || "")).join("")}
-      <div class="hof-user"></div>`,
+      <div class="hof-user"></div>${HOF.home ? head : ""}`,
     );
     const bottom = sidebar.querySelector(".sidebar-bottom");
     if (bottom && bottom.parentNode === sidebar) sidebar.insertBefore(card, bottom);
@@ -1125,6 +1216,7 @@
     // Hızlı Arama kutusu kartın hemen üstünde (2.3.0 İz 5.5).
     HOF.search?.mount(card);
     renderUser();
+    paintSideHead(card);
     card.addEventListener("click", event => {
       const action = event.target.closest("[data-action]")?.dataset.action;
       if (!action) return;
@@ -1629,6 +1721,8 @@
     installSkipLinks();
     HOF.onDom(() => {
       installSidebar();
+      installClock();
+      paintSideHead();
       installDetailActions();
       dressCard();
       renderActivity();
