@@ -143,6 +143,7 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
 63. TEKRAR EDEN İŞ İKİ KEZ, İKİ YOL YAN YANA: kabul tablosu her ay yapılan işi (maaş, kira, taksit) en az iki kez yürütür; aynı sonucu vermesi gereken iki yol (baştan işaretli = sonradan işaretli, devirli = devirsiz) ilk testte birlikte sınanır.
 64. PARA KURALI DÜZELTMESİ RASTGELE DİZİYLE DE SINANIR: elle hücrelerden başka, tohumlu rastgele işlem dizileri düzeltmesiz ve düzeltilmiş kodda bağımsız modele karşı koşulur; düzelenin yanında BOZULAN sayısı da yazılır, bozulan 0 değilse birleşmez.
 65. AJANIN TABANI GÖNDERİLEBİLİR COMMIT OLUR: yalnız yerelde kalması gereken commit (bekleyen yama, deneme) ajana taban verilmez — ajanın raporu tabanıyla birlikte uzağa gider; ana oturum taban vermeden önce tabanın uzakta olduğunu `git branch -r --contains <taban>` ile okur.
+66. YENİ KAPI ADIMI, KAPININ ARACIYLA YERELDE KOŞULUR: ci.yml'ye eklenen her adım gönderilmeden önce ci.yml'deki satırıyla (`node tools/kanit.mjs kos …`) koşulur, "GEÇTİ" hükmü görülür; testin kendi çıkış kodunun 0 olması yetmez (tanınmayan özet satırı BELİRSİZ = kırmızı).
 
 ### Verimlilik (kullanıcı, 12.10.2026: "geçmişte yaptığın hatalardan aldığın dersleri göz önüne al; gereksiz zaman ve kullanım limitimi harcayacak işlemlerden uzak dur!")
 - Kanıt için GEREKEN kadar koşulur, fazlası değil: geliştirme sırasında yalnız değişen alanın testleri; tam `npm test` iş başına bir kez (bitişte); uzun koşular

@@ -208,5 +208,6 @@ try {
 for (const item of sonuc) console.log(`${item.kusur ? "✗" : "✓"} ${item.ekran} · ${item.kutu}${item.kusur ? ` — ${item.kusur}` : ""}`);
 for (const hata of new Set(hatalar)) console.log(`✗ sayfa hatası: ${hata}`);
 const bozuk = sonuc.filter(item => item.kusur).length + new Set(hatalar).size;
-console.log(`\nYazma taraması: ${sonuc.length} kutu, bozuk ${bozuk}`);
+// tools/kanit.mjs'in tanıdığı özet biçimi: "N geçti, M kaldı" (tanınmayan özet kapıda BELİRSİZ = kırmızıdır).
+console.log(`\nYazma taraması (${sonuc.length} kutu): ${sonuc.filter(item => !item.kusur).length} geçti, ${bozuk} kaldı`);
 process.exit(bozuk || !sonuc.length ? 1 : 0);
