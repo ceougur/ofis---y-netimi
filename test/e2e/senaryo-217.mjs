@@ -21,6 +21,7 @@ import { chromium } from "playwright";
 import { createApp } from "../../server/app.mjs";
 import { buildXlsx } from "../../server/lib/xlsx-write.mjs";
 import { escClose } from "./esc-kapat.mjs";
+import { sayfaKutusunda, SAYFA_DUGMESI, sayfaKutusunuKapat } from "./ana-ekran-yardimci.mjs";
 
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "artifacts", "senaryo-217");
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -415,16 +416,17 @@ try {
     ok(!(await admin.$("#hof-session")), "eski “Çalışma Oturumu” seçicisi yok");
     const pageWord = await admin.evaluate(() => document.querySelector(".sidebar")?.textContent || "");
     ok(!/Çalışma Oturumu|Oturumları Yönet|Yeni Oturum/.test(pageWord), "sol menüde “Çalışma Oturumu / Oturumları Yönet” kalmadı");
-    // Sayfa şeridi ortada; "+ Sayfa" menüsünde Excel / Google Sheets / Boş Sayfa.
-    await admin.waitForSelector("#hof-pages [data-add]", { timeout: 10000 });
+    // Sayfa düğmesi ortada (2.5.6 K2: sayfalar ve + Sayfa onun açılır kutusunda); "+ Sayfa" menüsünde Excel / Google Sheets / Boş Sayfa.
+    await admin.waitForSelector(SAYFA_DUGMESI, { timeout: 10000 });
     const pagesTop = await admin.$eval("#hof-pages", node => node.getBoundingClientRect().left);
     const sidebarRight = await admin.$eval(".sidebar", node => node.getBoundingClientRect().right);
-    ok(pagesTop > sidebarRight, "sayfa şeridi orta alanda (kenar çubuğunun sağında)");
-    await admin.click("#hof-pages [data-add]");
+    ok(pagesTop > sidebarRight, "sayfa düğmesi orta alanda (kenar çubuğunun sağında)");
+    await sayfaKutusunda(admin, "[data-add]");
     const menuItems = await admin.$$eval("#hof-pages .hof-pages-menu [data-add-source] b", nodes => nodes.map(node => node.textContent));
     ok(menuItems.join("|") === "Excel'den Aktar|Google Sheets'ten Aktar|Boş Sayfa", `+ Sayfa menüsü: ${menuItems.join(" / ")}`);
     await shot(admin, "sayfa-seridi-menu");
     await escClose(admin);
+    await sayfaKutusunuKapat(admin); // Esc yalnız + Sayfa menüsünü kapatır, kutu açık kalır
     const cashBefore = (await call(admin, "/api/workspace/cash")).data.totals.balance;
     const accountsBefore = (await call(admin, "/api/workspace/accounts")).data.accounts.length;
     // Yeni şirket seçiciden açılır ve seçilir; ekran o şirketle yeniden gelir.
@@ -481,7 +483,8 @@ try {
     ok((await call(admin, "/api/workspace/cash")).data.totals.balance === cashBefore && (await call(admin, "/api/workspace/accounts")).data.accounts.length === accountsBefore, `001 verisi aynı (Kasa ${cashBefore}, ${accountsBefore} cari)`);
     await admin.goto(`${BASE}/`, { waitUntil: "load" });
     await admin.waitForFunction(() => /^001 · /.test(document.querySelector("#hof-company .hof-session-text strong")?.textContent || ""), null, { timeout: 20000 });
-    await admin.waitForSelector("#hof-pages .hof-page.is-current", { timeout: 10000 });
+    await admin.waitForSelector(SAYFA_DUGMESI, { timeout: 10000 }); // 2.5.6 K2: liste kapalı kutuda; ekranda görünen sayfa düğmesi
+    await admin.waitForSelector("#hof-pages .hof-page.is-current", { state: "attached", timeout: 10000 });
     await shot(admin, "sirket-001-geri");
   });
 } catch (error) {

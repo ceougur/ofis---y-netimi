@@ -18,6 +18,7 @@ import { chromium } from "playwright";
 import { createApp } from "../../server/app.mjs";
 import { buildXlsx } from "../../server/lib/xlsx-write.mjs";
 import { escClose } from "./esc-kapat.mjs";
+import { sayfaKutusunda } from "./ana-ekran-yardimci.mjs";
 
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "artifacts", "kayit-bag-31e");
 fs.mkdirSync(OUT, { recursive: true });
@@ -252,8 +253,7 @@ try {
     await settle();
     const noted = await api(`/api/workspace/cases/${encodeURIComponent(gizem)}/notes`, { note: "Gizem notu" });
     ok(noted.status === 200, `Gizem'e not (yeni sayfanın penceresinden): ${noted.status}`);
-    await page.waitForSelector("#hof-pages .hof-page.is-current [data-remove-page]");
-    await page.click("#hof-pages .hof-page.is-current [data-remove-page]");
+    await sayfaKutusunda(page, ".hof-page.is-current [data-remove-page]", { timeout: 30000 }); // 2.5.6 K2: sayfalar açılır kutuda
     await page.waitForSelector(`${TOP} [data-answer="yes"]`);
     ok(/İkinci Sayfa/.test(await text(`${TOP} .hof-modal-text`)), "ilk soru sayfa adını söyler");
     await page.click(`${TOP} [data-answer="yes"]`);

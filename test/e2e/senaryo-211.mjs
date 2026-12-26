@@ -19,6 +19,7 @@ import { chromium } from "playwright";
 import { createApp } from "../../server/app.mjs";
 import { okulServisiXlsx } from "../fixtures/okul-servisi-ornek.mjs";
 import { escClose } from "./esc-kapat.mjs";
+import { kullaniciMenusunuAc } from "./ana-ekran-yardimci.mjs";
 
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "artifacts", "senaryo-211");
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -189,7 +190,7 @@ try {
     const place = await admin.evaluate(() => {
       const box = selector => document.querySelector(selector)?.getBoundingClientRect();
       const settings = box("#hof-side-settings");
-      return { settings: Boolean(settings), belowUser: settings && settings.top >= box("#hof-sidecard .hof-user").bottom, aboveSync: settings && settings.bottom <= box(".sidebar-bottom").top, oldHidden: [...document.querySelectorAll(".sidebar .nav-item")].every(node => getComputedStyle(node).display === "none"), oldVisible: [...document.querySelectorAll(".sidebar .nav-item")].filter(node => getComputedStyle(node).display !== "none").map(node => node.textContent.trim()).join(", "), text: document.querySelector("#hof-side-settings")?.textContent.trim(),
+      return { settings: Boolean(settings), aboveUser: settings && settings.height > 0 && settings.bottom <= box("#hof-sidecard .hof-user").top, belowMenu: settings && settings.top >= Math.max(...[...document.querySelectorAll("#hof-sidecard .hof-side-item")].map(node => node.getBoundingClientRect().bottom)), oldHidden: [...document.querySelectorAll(".sidebar .nav-item")].every(node => getComputedStyle(node).display === "none"), oldVisible: [...document.querySelectorAll(".sidebar .nav-item")].filter(node => getComputedStyle(node).display !== "none").map(node => node.textContent.trim()).join(", "), text: document.querySelector("#hof-side-settings")?.textContent.trim(),
         // Tanılama (başarısızlıkta iletiye yazılır): zaman, bizim düğmemizin durumu, kenar çubuğundaki bütün düğmeler.
         diag: {
           t: Math.round(performance.now()),
@@ -198,7 +199,8 @@ try {
           buttons: [...document.querySelectorAll(".sidebar button")].map(node => `${node.id || node.className}|${node.textContent.trim()}|show=${node.hasAttribute("data-hof-show")}|loc=${node.hasAttribute("data-loc")}|${getComputedStyle(node).display}`),
         } };
     });
-    ok(place.settings && place.belowUser && place.aboveSync && place.oldHidden && place.text === "Ayarlar", `m8: Ayarlar kullanıcı kartının altında, Senkron kartının üstünde; üstteki eski düğme yok${place.oldHidden ? "" : ` — görünen eski düğme: ${place.oldVisible}`} ${place.settings && place.belowUser && place.aboveSync && place.oldHidden && place.text === "Ayarlar" ? "" : ` (${JSON.stringify({ ...place, oldVisible: undefined })})`}`);
+    // 2.5.6 K7: Ayarlar kullanıcı düğmesinin üstünde, menünün son kalemi; Senkron kartının bilgisi sayfa kutusunda (K2).
+    ok(place.settings && place.aboveUser && place.belowMenu && place.oldHidden && place.text === "Ayarlar", `m8: Ayarlar menünün sonunda, kullanıcı düğmesinin üstünde; üstteki eski düğme yok${place.oldHidden ? "" : ` — görünen eski düğme: ${place.oldVisible}`} ${place.settings && place.aboveUser && place.belowMenu && place.oldHidden && place.text === "Ayarlar" ? "" : ` (${JSON.stringify({ ...place, oldVisible: undefined })})`}`);
     // 2.4.5 (ders 20): paketin detay düğmeleri gizli doğar; gateControls bağlı Sheet varsa yalnız "Sheet'te aç"ı gösterir.
     const detail = await admin.evaluate(async () => {
       const read = () => [...document.querySelectorAll(".detail-actions > button")].map(button => `${button.textContent.trim()}=${getComputedStyle(button).display === "none" ? "gizli" : "görünür"}`).join(", ");
@@ -224,8 +226,16 @@ try {
     const field = await (await admin.$(".search-field")).boundingBox();
     const points = [[field.x + 6, field.y + field.height - 4, "sol alt köşe"], [field.x + field.width / 2, field.y + field.height - 5, "alttaki ipucu"], [field.x + field.width - 8, field.y + 5, "sağ üst köşe"], [field.x + 14, field.y + field.height / 2, "büyüteç"]];
     const focused = [];
+    // 2.5.6: (600, 60) artık boş yer sayılmaz (kutular); "boş yer" üst satırın aralığından okunur ve gerçekten boş olduğu denetlenir.
+    const blank = await admin.evaluate(() => {
+      const box = document.querySelector(".hof-home-top-space").getBoundingClientRect();
+      const at = { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+      const hit = document.elementFromPoint(at.x, at.y);
+      return box.width >= 4 && hit?.closest(".topbar") && !hit.closest("button, input, a, label, #hof-search") ? at : null;
+    });
+    if (!blank) throw new Error("üst satırda boş yer bulunamadı");
     for (const [x, y, name] of points) {
-      await admin.mouse.click(600, 60);
+      await admin.mouse.click(blank.x, blank.y);
       await admin.mouse.click(x, y);
       if (await admin.evaluate(() => document.activeElement?.matches(".search-field input"))) focused.push(name);
     }
@@ -491,6 +501,7 @@ try {
 
   await step("G. Tüm ekranlar gezintisi: her modül, her form, raporların her sekmesi, Yönetim paneli (m7)", async () => {
     const open = async (action, where, extra = async () => {}) => {
+      if (action === "gettingStarted") await kullaniciMenusunuAc(admin); // 2.5.6 K3: kullanıcı menüsü bir tık içeride
       await admin.click(`#hof-sidecard [data-action="${action}"]`);
       await admin.waitForTimeout(700);
       await auditLabels(admin, where);

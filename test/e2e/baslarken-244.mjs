@@ -17,6 +17,7 @@ import { chromium } from "playwright";
 import { CURRENT, bootVersion } from "../guvenilirlik/surumler.mjs";
 import { unpackFixture } from "../guvenilirlik/fikstur.mjs";
 import { escClose } from "./esc-kapat.mjs";
+import { kullaniciMenusunde, kullaniciMenusunuAc } from "./ana-ekran-yardimci.mjs";
 
 const ADMIN_PASS = "Test-Admin-2026!";
 const STAFF_PASS = "Baslarken-Personel-2026!";
@@ -84,8 +85,7 @@ async function login(browser, base, username, password) {
   return { context, page };
 }
 const openUserMenuEntry = async page => {
-  await page.hover("#hof-sidecard .hof-user").catch(() => null);
-  await page.click('#hof-sidecard [data-action="gettingStarted"]', { force: true });
+  await kullaniciMenusunde(page, "gettingStarted"); // 2.5.6 K3: kullanıcı menüsü bir tık içeride
   await page.waitForSelector(`${top} [data-gs-modal] [data-gs-progress], ${top} [data-gs-modal] [data-gs-unknown]`);
 };
 
@@ -121,8 +121,19 @@ try {
     await checkPrimary(page, "company", "boş kurulum");
     ok((await page.textContent("#hof-start h2"))?.trim() === "Excelini yükle ya da Google Sheets linkini yapıştır, başlayalım", "açılış kartının başlığı değişmedi");
     ok(await page.isVisible("#hof-start .hof-drop"), "Excel yükleme alanı yerinde");
-    ok(await page.$eval(GS, node => node.parentElement.id === "hof-start" && node.parentElement.firstElementChild === node), "liste açılış ekranının içinde, kartın üstünde");
-    ok(Boolean(await page.$('#hof-sidecard [data-action="gettingStarted"]')), "kullanıcı menüsünde “Başlarken” girişi var");
+    // 2.5.6 K1: liste sağ sütunun Başlarken sekmesinde, Excel yokken kendiliğinden açık; açılış kartının üstünü örtmez, iki kopyası olmaz.
+    ok(
+      await page.$eval(GS, node => {
+        const list = node.getBoundingClientRect();
+        const start = document.getElementById("hof-start").getBoundingClientRect();
+        const tab = document.querySelector('[data-home-tab="start"]');
+        return Boolean(node.closest('[data-home-panel="start"]:not([hidden])')) && tab.getAttribute("aria-selected") === "true" && tab.getClientRects().length > 0 && list.left >= start.right && document.querySelectorAll(`#${node.id}`).length === 1;
+      }),
+      "liste sağdaki Başlarken sekmesinde açık, açılış kartının yanında",
+    );
+    await kullaniciMenusunuAc(page);
+    ok(await page.isVisible('#hof-sidecard .hof-user-menu [data-action="gettingStarted"]'), "kullanıcı menüsünde “Başlarken” girişi var ve görünür");
+    await page.keyboard.press("Escape");
     const found = await searchLabels(page, "Başlarken");
     ok(Array.isArray(found) && found.includes("Başlarken"), `yöneticinin Hızlı Arama'sında “Başlarken” var (${found === null ? "okunamadı" : found.join(", ")})`);
     await shot(page, "a-bos-kurulum");

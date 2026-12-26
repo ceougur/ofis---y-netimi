@@ -10,6 +10,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 import { fark, oku } from "./dokunmadan-ortak.mjs";
+import { baslikDuzenleyicisiniAc, kullaniciMenusunde } from "./ana-ekran-yardimci.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -459,8 +460,11 @@ try {
     const yuvalar = { "brand.subtitle": "Kadıköy Şubesi", "page.title": "Portföy Masası", "categories.title": "Defterler" };
     const ac = slot => async () => {
       await sekme("Dosyalar");
-      await page.locator(`.hof-label-slot:has(> .hof-label-pencil[data-slot="${slot}"])`).first().hover();
-      await page.locator(`.hof-label-pencil[data-slot="${slot}"]`).first().click();
+      // 2.5.6 K4: Sayfa ve Sekmeler Başlığı sayfa kutusundaki "Başlıkları Düzenle"den açılır; alt başlığın kalemi yerinde.
+      if (slot === "brand.subtitle") {
+        await page.locator(`.hof-label-slot:has(> .hof-label-pencil[data-slot="${slot}"])`).first().hover();
+        await page.locator(`.hof-label-pencil[data-slot="${slot}"]`).first().click();
+      } else await baslikDuzenleyicisiniAc(page, slot);
       await page.waitForSelector(".hof-label-editor [data-save]");
       await human();
     };
@@ -649,7 +653,7 @@ try {
   await step("profil", "Profilim", async () => {
     await dokunmadan("Profilim", {
       ac: async () => {
-        await page.click('#hof-sidecard [data-action="profile"]');
+        await kullaniciMenusunde(page, "profile"); // 2.5.6 K3
         await page.waitForSelector(`${TOP} form [name="name"]`);
         await human();
       },
@@ -715,7 +719,7 @@ try {
       });
       await dokunmadan("personel: Profilim", {
         ac: async () => {
-          await page.click('#hof-sidecard [data-action="profile"]');
+          await kullaniciMenusunde(page, "profile"); // 2.5.6 K3
           await page.waitForSelector(`${TOP} form [name="name"]`);
         },
         kutu: async () => ({ var: await kutular(), beklenen: { "Ad Soyad": "Derya Ak" } }),

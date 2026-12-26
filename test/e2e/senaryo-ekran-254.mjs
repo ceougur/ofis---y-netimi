@@ -14,6 +14,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createApp } from "../../server/app.mjs";
 import { createReferenceLicenseService } from "../../tools/lib/license-service.mjs";
+import { KUTULARI_KUCULT, SAYFA_DUGMESI } from "./ana-ekran-yardimci.mjs";
 
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "artifacts", "senaryo-ekran-254");
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -163,7 +164,8 @@ const layout = page =>
       const node = document.querySelector(selector);
       return Boolean(node) && node.getClientRects().length > 0;
     };
-    return { pulse: box("#hof-pulse"), strip: box("#hof-summary"), band: box(".hof-payment-promises"), pages: box("#hof-pages"), panel: box(".cases-panel"), bar: shown(".category-bar"), note: shown("#hof-missing-note"), overflow: document.documentElement.scrollWidth > innerWidth + 1 };
+    // 2.5.6: sekmeler tablonun başlık satırında; .category-bar yerleşimde kutusuzdur (display: contents) → görünen sekmeye bakılır.
+    return { pulse: box("#hof-pulse"), strip: box("#hof-summary"), band: box(".hof-payment-promises"), pages: box("#hof-pages .hof-pages-open"), heading: box(".cases-panel > .panel-heading"), panel: box(".cases-panel"), pager: box("#hof-pager"), rows: box(".dynamic-table tbody"), bar: shown(".category-bar .category-tab"), note: shown("#hof-missing-note"), overflow: document.documentElement.scrollWidth > innerWidth + 1 };
   });
 const cardsOf = page => page.$$eval("#hof-summary .hof-summary-card", nodes => nodes.map(node => ({ id: node.dataset.kpi, text: node.innerText.replace(/\s+/g, " ").trim(), top: Math.round(node.getBoundingClientRect().top), height: node.getBoundingClientRect().height })));
 const title = page => page.$eval(`${TOP} .hof-modal-title`, node => node.textContent.trim());
@@ -195,32 +197,36 @@ try {
   }
 
   // ---------- A ve B ----------
-  await cell("1 — kart çıkarmayan tek kayıtlı tablo: satır yok, takvim ANLIK DURUM'un 18 px altında", async () => {
+  await cell("1 — kart çıkarmayan tek kayıtlı tablo: satır yok, takvim kutuların 12 px altında", async () => {
     await load(admin, "Araç Listesi", DATA.arac);
     await admin.waitForSelector(".hof-payment-promises", { timeout: 15000 });
     let view = await layout(admin);
     ok(!view.strip, "özet satırı yok");
-    ok(near(view.band.top - view.pulse.bottom, 18), `ANLIK DURUM altı → Takvim üstü ${Math.round(view.band.top - view.pulse.bottom)} px (18)`);
+    // 2.5.6 yapım tasarımı §2: takvim ("strip") kutuların hemen altında; koyu alanın tek aralığı 12 px (önceden 18).
+    ok(near(view.band.top - view.pulse.bottom, 12), `ANLIK DURUM altı → Takvim üstü ${Math.round(view.band.top - view.pulse.bottom)} px (12)`);
     ok(Boolean(await health(admin)), "Veri Sağlığı düğmesi kartsız tabloda da var");
     await shot(admin, "1-kartsiz-tablo");
-    await admin.click("#hof-pulse .hof-pulse-toggle");
+    await admin.click(KUTULARI_KUCULT); // 2.5.6: "Kutuları Küçült" üst satırda
     await admin.waitForTimeout(500);
     const small = await layout(admin);
-    ok(small.pulse.height < view.pulse.height && near(small.band.top - small.pulse.bottom, 18), `küçültülmüş ANLIK DURUM (${Math.round(view.pulse.height)} → ${Math.round(small.pulse.height)} px): ara ${Math.round(small.band.top - small.pulse.bottom)} px (18)`);
-    await admin.click("#hof-pulse .hof-pulse-toggle");
+    ok(small.pulse.height < view.pulse.height && near(small.band.top - small.pulse.bottom, 12), `küçültülmüş ANLIK DURUM (${Math.round(view.pulse.height)} → ${Math.round(small.pulse.height)} px): ara ${Math.round(small.band.top - small.pulse.bottom)} px (12)`);
+    await admin.click(KUTULARI_KUCULT);
   });
 
   await cell("13 — tek Excel sekmesi: kutu yok, ad ve kalem tablo başlığında; ad değişir", async () => {
     let view = await layout(admin);
     ok(!view.bar, "sekme kutusu görünmüyor");
-    ok(!view.note && view.panel.top - view.pages.bottom <= 40, `Sayfalar → tablo ${Math.round(view.panel.top - view.pages.bottom)} px (≤ 40)`);
+    // 2.5.6 yapım tasarımı §2 ("pages" kabı): sayfa düğmesi tablonun üstünde ayrı şerit değil, tablo başlığıyla aynı satırda ve kartın içinde.
+    const mid = box => box.top + box.height / 2;
+    ok(!view.note && near(mid(view.pages), mid(view.heading), 3) && view.pages.top >= view.panel.top && view.pages.left >= view.panel.left && view.pages.bottom <= view.rows.top, `sayfa düğmesi tablo başlığı satırında (orta ${Math.round(mid(view.pages))} / ${Math.round(mid(view.heading))})`);
     const head = await admin.evaluate(() => {
       const single = document.querySelector(".cases-panel > .panel-heading > :first-child > .hof-tab-single");
       const mid = node => { const r = node.getBoundingClientRect(); return r.top + r.height / 2; };
-      return single && { name: single.querySelector(".hof-tab-name").textContent, full: single.querySelector(".hof-tab-name").title, pencil: Boolean(single.querySelector("#hof-tab-edit")), mids: [mid(document.querySelector(".cases-panel .panel-title")), mid(single.querySelector(".hof-tab-name")), mid(single.querySelector("#hof-tab-edit"))] };
+      return single && { name: single.querySelector(".hof-tab-name").textContent, full: single.querySelector(".hof-tab-name").title, pencil: Boolean(single.querySelector("#hof-tab-edit")), gap: Math.round(single.querySelector(".hof-tab-name").getBoundingClientRect().left - document.querySelector("#hof-pages .hof-pages-open").getBoundingClientRect().right), mids: [mid(document.querySelector("#hof-pages .hof-pages-open")), mid(single.querySelector(".hof-tab-name")), mid(single.querySelector("#hof-tab-edit"))] };
     });
     ok(head?.name === "Araçlar" && head.full === "Araçlar" && head.pencil, `başlıkta sekme adı ve kalem: ${JSON.stringify(head)}`);
-    ok(Math.max(...head.mids) - Math.min(...head.mids) <= 3, `başlık, sekme adı ve kalem tek satırda (${head.mids.map(Math.round)})`);
+    // 2.5.6 K2 / K4: görünen başlık sayfa düğmesinin yazısıdır (tablo başlığı ekran okuyucuda); sekme adı onun sağında, üstüne binmez.
+    ok(Math.max(...head.mids) - Math.min(...head.mids) <= 3 && head.gap >= 0, `sayfa düğmesi, sekme adı ve kalem tek satırda (${head.mids.map(Math.round)}; ara ${head.gap} px)`);
     await admin.click(".hof-tab-single #hof-tab-edit");
     await admin.fill(`${TOP} input[name="name"]`, "Filo");
     await admin.click(`${TOP} button[type="submit"]`);
@@ -275,14 +281,16 @@ try {
     await shot(admin, "15-serbest-tek-sekme");
   });
 
-  await cell("2 — dört kartlık tablo: iki kart tek ince satırda", async () => {
+  await cell("2 — dört kartlık tablo: iki kart tablonun alt satırında, tek ince satır", async () => {
     await load(admin, "Dosya Listesi", DATA.dort);
     const cards = await cardsOf(admin);
     ok(cards.length === 2 && cards.map(card => card.id).join() === "money,deadline", `kartlar: ${cards.map(card => card.id).join()}`);
     ok(cards.length === 2 && /^Tutar Toplamı ₺435\.000\b/.test(cards[0].text) && /^Son Ödeme Tarihi · 7 Gün İçinde 3\b/.test(cards[1].text), `metin: ${cards.map(card => card.text).join(" || ")}`);
-    ok(cards.length === 2 && cards[0].top === cards[1].top && cards.every(card => card.height >= 36 && card.height <= 50), `tek satır, yükseklik ${cards.map(card => Math.round(card.height))}`);
+    ok(cards.length === 2 && cards[0].top === cards[1].top && cards.every(card => card.height >= 26 && card.height <= 30), `tek satır, yükseklik ${cards.map(card => Math.round(card.height))}`);
     const view = await layout(admin);
-    ok(near(view.band.top - view.pulse.bottom, 76), `ANLIK DURUM → Takvim ${Math.round(view.band.top - view.pulse.bottom)} px (76; önceden 128)`);
+    // 2.5.6 (GECIS-PLANI §3): özetler tablonun alt satırına indi; kutular ile takvimin arası kartlı tabloda da 12 px (önceden 76). Alt satırda sayfalama ile aynı hizada, üstüne binmeden.
+    ok(near(view.band.top - view.pulse.bottom, 12), `ANLIK DURUM → Takvim ${Math.round(view.band.top - view.pulse.bottom)} px (12; önceden 76)`);
+    ok(view.strip.top >= view.pages.bottom && view.strip.bottom <= view.panel.bottom + 1 && near(view.strip.top + view.strip.height / 2, view.pager.top + view.pager.height / 2, 4) && view.strip.right <= view.pager.left + 1, `özetler kartın alt satırında, sayfalamanın solunda (${Math.round(view.strip.right)} ≤ ${Math.round(view.pager.left)})`);
     await shot(admin, "2-iki-kart");
   });
 
@@ -303,10 +311,11 @@ try {
         return { name: node.id || (node.classList.contains("hof-density") ? "density" : node.getAttribute("aria-label")), top: Math.round(box.top), width: Math.round(box.width), height: Math.round(box.height), radius: cs.borderRadius, border: cs.borderTopWidth + cs.borderTopStyle, color: cs.borderTopColor, font: cs.fontFamily };
       }),
     );
-    ok(row.map(item => item.name).join("|") === "hof-toolbar-new|hof-toolbar-export|hof-toolbar-health|Verileri yenile|density", `sıra: ${row.map(item => item.name).join(" | ")}`);
-    ok(row.every(item => item.height === 34 && item.top === row[0].top && item.radius === "10px"), `hepsi 34 px, aynı hizada: ${row.map(item => item.height)}`);
-    const [, exporter, button] = row;
-    ok(button?.name === "hof-toolbar-health" && button.width === 34 && button.border === exporter.border && button.color === exporter.color && button.font === exporter.font, `Veri Sağlığı komşusuyla aynı çerçeve ve yazı ailesi (${button?.width} × ${button?.height})`);
+    // 2.5.6 K5: Yeni Kayıt en sağda, Dışa Aktar solunda; Tab sırası görünenle aynı (DOM sırası okunur).
+    ok(row.map(item => item.name).join("|") === "hof-toolbar-health|Verileri yenile|density|hof-toolbar-export|hof-toolbar-new", `sıra: ${row.map(item => item.name).join(" | ")}`);
+    ok(row.every(item => item.height === 36 && item.top === row[0].top && item.radius === "10px"), `hepsi 36 px (2.5.6 çizim ölçüsü; önceden 34), aynı hizada: ${row.map(item => item.height)}`);
+    const [button, , , exporter] = row;
+    ok(button?.name === "hof-toolbar-health" && button.width === 36 && button.border === exporter.border && button.color === exporter.color && button.font === exporter.font, `Veri Sağlığı komşusuyla aynı çerçeve ve yazı ailesi (${button?.width} × ${button?.height})`);
     const churn = await admin.evaluate(
       () =>
         new Promise(resolve => {
@@ -344,46 +353,47 @@ try {
       const head = await admin.evaluate(() => {
         const nodes = [...document.querySelectorAll(".cases-panel > .panel-heading > button")].filter(node => node.getClientRects().length);
         const mids = nodes.map(node => { const r = node.getBoundingClientRect(); return r.top + r.height / 2; });
-        const label = document.querySelector(".cases-panel .panel-title").getBoundingClientRect();
+        const label = document.querySelector("#hof-pages .hof-pages-open-name").getBoundingClientRect(); // 2.5.6 K2: görünen ad sayfa düğmesinde
         const heading = document.querySelector(".cases-panel > .panel-heading").getBoundingClientRect();
         // Ad kısalabilir ama okunur kalır (≥ 60 px); değer hiç kesilmez.
         const names = [...document.querySelectorAll("#hof-summary .hof-summary-label")].map(node => Math.round(node.getBoundingClientRect().width));
         const values = [...document.querySelectorAll("#hof-summary .hof-summary-value")].map(node => node.clientWidth > 0 && node.scrollWidth <= node.clientWidth + 1);
         return { count: nodes.length, spread: Math.max(...mids) - Math.min(...mids), title: Math.round(label.width), inside: nodes.every(node => node.getBoundingClientRect().right <= heading.right + 1), names, values };
       });
-      ok(cards.length === 2 && cards[0].top === cards[1].top && cards.every(card => card.height >= 36 && card.height <= 50) && head.names.every(size => size >= 60) && head.values.every(Boolean), `${width} px: iki kart tek satırda, ad (${head.names} px) ve değer görünür`);
+      ok(cards.length === 2 && cards[0].top === cards[1].top && cards.every(card => card.height >= 26 && card.height <= 30) && head.names.every(size => size >= 60) && head.values.every(Boolean), `${width} px: iki kart tek satırda, ad (${head.names} px) ve değer görünür`);
       ok(!view.overflow, `${width} px: sayfa yana taşmıyor`);
-      ok(head.count === 5 && head.spread <= 2 && head.inside && head.title >= 40, `${width} px: beş düğme tek hizada, tablo adı ${head.title} px`);
+      ok(head.count === 5 && head.spread <= 2 && head.inside && head.title >= 40, `${width} px: beş düğme tek hizada, sayfa düğmesinde ad ${head.title} px`);
       await shot(admin, `11-genislik-${width}`);
     }
     await admin.setViewportSize({ width: 1904, height: 1040 });
   });
 
-  await cell("27 — uzun ad: tablo adı kesilmez, yer yetmezse Dışa Aktar yalnız simge olur", async () => {
+  await cell("27 — uzun ad: sayfa düğmesindeki ad kesilmez, yer yetmezse Dışa Aktar yalnız simge olur", async () => {
     const head = () =>
       admin.evaluate(() => {
         const box = node => (node?.getClientRects().length ? node.getBoundingClientRect() : { width: 0, right: 0 });
-        const title = document.querySelector(".cases-panel .panel-title");
+        const title = document.querySelector("#hof-pages .hof-pages-open-name"); // 2.5.6 K2: tablonun adı sayfa düğmesinde
         const exporter = document.getElementById("hof-toolbar-export");
         const heading = document.querySelector(".cases-panel > .panel-heading");
         const tab = document.querySelector(".cases-panel .hof-tab-name");
         const range = document.createRange();
         range.selectNodeContents(title);
-        return { cut: Math.max(0, Math.ceil(range.getBoundingClientRect().width - title.getBoundingClientRect().width - 0.05)), tab: Math.round(box(tab).width), label: Math.round(box(exporter.querySelector("span")).width), exporter: Math.round(box(exporter).width), pencil: Math.round(box(document.querySelector(".cases-panel #hof-tab-edit")).width), tip: exporter.title, inside: box(heading.lastElementChild).right <= box(heading).right + 1 };
+        return { cut: Math.max(0, Math.ceil(range.getBoundingClientRect().width - title.getBoundingClientRect().width - 0.05)), tab: Math.round(box(tab).width), label: Math.round(box(exporter.querySelector("span")).width), exporter: Math.round(box(exporter).width), tabCut: tab?.getClientRects().length ? Math.max(0, tab.scrollWidth - tab.clientWidth) : 0, pencil: Math.round(box(document.querySelector(".cases-panel #hof-tab-edit")).width), tip: exporter.title, inside: box(heading.lastElementChild).right <= box(heading).right + 1 };
       });
     await admin.setViewportSize({ width: 1366, height: 768 });
     await admin.waitForTimeout(500);
     const short = await head();
-    ok(short.cut <= 0 && short.label > 40, `1366 px, kısa ad: ad tam, "Dışa Aktar" yazısı duruyor (${JSON.stringify(short)})`);
+    // 2.5.6 (GECIS-PLANI §3): "dar ekranda Dışa Aktar da simge olur"; başlık satırında artık sayfa düğmesi ve arama da var.
+    ok(short.cut <= 0 && short.tabCut <= 0 && short.label === 0 && short.exporter === 36 && short.tip.length > 10, `1366 px, kısa ad: ad tam, Dışa Aktar simge ve adı ipucunda (${JSON.stringify(short)})`);
     await load(admin, "2026 Müşteri Takip Listesi", [{ ...DATA.dort[0], name: "Müşteriler" }]);
     for (const [width, text] of [[1366, false], [1536, false], [1904, true], [480, false], [1366, false]]) {
       await admin.setViewportSize({ width, height: 900 });
       await admin.waitForTimeout(500);
       const now = await head();
       // Telefon eninde yazı zaten yoktur; ad en çok bir iki harf kısalır.
-      ok(now.cut <= (width === 480 ? 24 : 0) && now.inside && now.pencil === 28, `${width} px: ad ${width === 480 ? "neredeyse tam" : "tam"} (${now.cut}), kalem ve düğmeler yerinde`);
-      ok(text ? now.label > 40 : now.label === 0 && now.exporter === 34 && now.tip.length > 10, `${width} px: Dışa Aktar ${text ? "yazısıyla" : "simge, adı ipucunda"} (${now.exporter} px)`);
-      ok(now.tab === 0 || now.tab >= 40, `${width} px: sekme adı ya okunur ya hiç yazılmaz (${now.tab} px)`);
+      ok(now.cut <= (width === 480 ? 24 : 0) && now.inside && now.pencil === 26, `${width} px: ad ${width === 480 ? "neredeyse tam" : "tam"} (${now.cut}), kalem ve düğmeler yerinde`);
+      ok(text ? now.label > 40 : now.label === 0 && now.exporter === 36 && now.tip.length > 10, `${width} px: Dışa Aktar ${text ? "yazısıyla" : "simge, adı ipucunda"} (${now.exporter} px)`);
+      ok(now.tab === 0 || (now.tab >= 40 && now.tabCut <= 0), `${width} px: sekme adı ya okunur ya hiç yazılmaz (${now.tab} px)`);
       if (width === 1366 || width === 1904) await shot(admin, `27-uzun-ad-${width}`);
     }
     // Aynı kararı verip durur: başlığın sınıfı ve düğmenin eni 2 sn boyunca değişmez.
@@ -470,7 +480,8 @@ try {
     const after = await topOf();
     const view = await layout(admin);
     ok(before === after, `sekme düğmesi ${after - before} px kaydı`);
-    ok(view.strip && view.strip.hidden && near(view.strip.height, 44) && (await cardsOf(admin)).length === 0, `2. sekmede kart yok, yer durur (${view.strip?.height} px)`);
+    // 2.5.6: özet tablonun alt satırında 28 px (önceden tablonun üstünde 44 px); boşken de yerini tutar.
+    ok(view.strip && view.strip.hidden && near(view.strip.height, 28) && (await cardsOf(admin)).length === 0, `2. sekmede kart yok, yer durur (${view.strip?.height} px)`);
     await shot(admin, "6-sekme-2-yer-durur");
   });
 
