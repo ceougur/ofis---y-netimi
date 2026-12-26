@@ -83,6 +83,9 @@ html.hof-home #root > .min-h-screen {
   min-height: 0;
   background: var(--home-zemin) !important;
 }
+html.hof-home body {
+  background: var(--home-zemin);
+}
 html.hof-home .main-shell {
   display: flex;
   flex-direction: column;
@@ -661,6 +664,9 @@ html.hof-home .hof-start-card > p {
 
 /* ---------- 1099 px ve altı: tek sütun, sayfa kayar, kart tablonun altında ---------- */
 @media (max-width: 1099px) {
+  html.hof-home .main-shell {
+    margin-bottom: var(--hof-alt-serit, 0px); /* lisans şeridi sayfanın sonunu örtmesin */
+  }
   html.hof-home .sidebar {
     bottom: var(--hof-alt-serit, 0px);
   }
@@ -739,6 +745,26 @@ html.hof-home .hof-start-card > p {
 /* == Y1 SON == */
 
 
+
+/* Şirket menüsünün altındaki bağlantı düğmeyle aynı görünür (menü artık sol menünün içinde değil). */
+html.hof-home .hof-session-foot > .hof-session-manage {
+  padding: 6px 8px;
+  border-radius: 8px;
+  color: var(--home-soluk);
+  font: 600 12.5px/1.3 var(--do-font);
+  text-decoration: none;
+}
+html.hof-home .hof-session-foot > .hof-session-manage:hover {
+  background: var(--home-yumusak);
+}
+/* Başlarken adımları dar sağ sütunda: durum ve düğme yazının altına iner. */
+html.hof-home .hof-home-side-panels .hof-gs-step {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+html.hof-home .hof-home-side-panels .hof-gs-side {
+  grid-column: 2;
+  justify-content: space-between;
+}
 
 /* == Y2 == SOL MENÜ VE ÜST SATIR =================================================================================================== */
 
@@ -899,6 +925,9 @@ html.hof-home .topbar .page-title {
   letter-spacing: 0;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+html.hof-home .category-tab.active span {
+  color: #cfe6d8; /* koyu yeşil üstünde kayıt sayısı okunur olsun */
 }
 html.hof-home .hof-home-pages > .hof-pages {
   min-height: 0;
