@@ -842,8 +842,8 @@ html.hof-home .sidebar .brand-subtitle > .hof-label-pencil,
 html.hof-home #hof-sidecard .hof-sidecard-edit {
   position: absolute;
   right: 2px;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   margin: 0;
   border: 0;
   border-radius: 7px;
@@ -2839,7 +2839,7 @@ html.hof-home[data-hof-fit~="slim"] .panel-heading > #hof-toolbar-new > span {
     width: var(--home-arac);
   }
   html.hof-home .hof-pages-open {
-    max-width: 210px;
+    max-width: 250px;
     padding: 0 7px 0 9px;
     gap: 7px;
   }

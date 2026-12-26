@@ -76,7 +76,7 @@
     else pencil?.classList.remove("is-visible");
     const rowRect = HOF.can("records.delete") ? visibleRect(hoverRow) : null;
     const rowClip = rowRect && clipRect(hoverRow);
-    if (rowRect && inClip(hoverRow, rowRect, rowClip)) place(remover, Math.max(rowRect.left, rowClip ? rowClip.left : rowRect.left) - 13, rowRect.top + Math.max(2, (rowRect.height - 26) / 2));
+    if (rowRect && inClip(hoverRow, rowRect, rowClip)) place(remover, Math.max(rowRect.left, rowClip ? rowClip.left : rowRect.left) - 14, rowRect.top + Math.max(2, (rowRect.height - 26) / 2));
     else remover?.classList.remove("is-visible");
   };
   const track = target => {
