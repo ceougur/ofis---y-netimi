@@ -171,7 +171,7 @@
     if (counts.removed) parts.push(`${number(counts.removed)} kaldırıldı`);
     const detail = parts.length ? parts.join(", ") : "değişiklik yok";
     const head =
-      result.mode === "session" ? `${name} yeni sayfada açıldı: “${result.session?.name || ""}”, ${number(result.rowCount)} kayıt. Önceki veriler kendi sayfasında duruyor; ortadaki sayfa şeridinden geçebilirsiniz.`
+      result.mode === "session" ? `${name} yeni sayfada açıldı: “${result.session?.name || ""}”, ${number(result.rowCount)} kayıt. Önceki veriler kendi sayfasında duruyor; ${HOF.home ? "tablonun başındaki sayfa düğmesinden" : "ortadaki sayfa şeridinden"} geçebilirsiniz.`
       : result.mode === "initial" ? `${name} yüklendi: ${number(result.rowCount)} kayıt.`
       : result.mode === "merge" ? `${name} devamı olarak eklendi: ${detail}.`
       : `${name} mevcut verinin yerine kondu: ${detail}.`;
@@ -281,7 +281,7 @@
         ${different ? `<div class="hof-alert">Bu dosya şu anki veriden <b>farklı bir konuda</b> görünüyor${esc(overlap)}. Veriler birbirine karışmasın diye <b>yeni sayfada açmanızı</b> öneririz.</div>` : ""}
         <article class="hof-choice hof-choice-session ${preferSession ? "is-recommended" : ""}">
           <header><b>Yeni Sayfada Aç</b>${preferSession ? '<span class="hof-chip">Önerilen</span>' : ""}</header>
-          <p>Dosya ayrı bir çalışma alanında açılır; şu anki veri, düzeltmeleri ve kayıtlarıyla olduğu gibi kalır. Sayfalar arasında ortadaki <b>sayfa şeridinden</b> geçilir; takvim, uyarılar ve raporlar bütün sayfaları kapsar.</p>
+          <p>Dosya ayrı bir çalışma alanında açılır; şu anki veri, düzeltmeleri ve kayıtlarıyla olduğu gibi kalır. Sayfalar arasında ${HOF.home ? "tablonun başındaki <b>sayfa düğmesinden</b>" : "ortadaki <b>sayfa şeridinden</b>"} geçilir; takvim, uyarılar ve raporlar bütün sayfaları kapsar.</p>
           <div class="hof-choice-session-row">
             <label class="hof-field"><span>Sayfanın Adı</span><input type="text" data-session-name maxlength="80" value="${esc(defaultName)}" ${preferSession ? "autofocus" : ""} placeholder="Ör. Taksit takibi 2026" autocomplete="off"></label>
             <button type="button" class="hof-button ${preferSession ? "" : "hof-button-ghost"}" data-mode="session">Yeni Sayfada Aç</button>

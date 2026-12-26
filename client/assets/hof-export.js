@@ -163,8 +163,9 @@
     if (!heading || !HOF.can("records.export")) return existing?.remove();
     // "Yeni Kayıt" (v2.0.15) Dışa Aktar'ın solunda durur; burada sayılırsa iki düğme birbirinin önüne geçmeye çalışır ve
     // sonsuz DOM değişikliği öteki ekran düzeltmelerini (hof-sources gizleme geçişi) aç bırakır.
-    const before = heading.querySelector(":scope > button:not(#hof-toolbar-export):not(#hof-toolbar-new)");
-    if (existing?.parentNode === heading && (!before || existing.nextElementSibling === before)) return;
+    // 2.5.6 yeni ana ekran: simgeler · Dışa Aktar · en sağda Yeni Kayıt (Tab sırası da böyle).
+    const before = HOF.home ? heading.querySelector(":scope > #hof-toolbar-new") : heading.querySelector(":scope > button:not(#hof-toolbar-export):not(#hof-toolbar-new)");
+    if (existing?.parentNode === heading && (!before ? !HOF.home || existing === heading.lastElementChild : existing.nextElementSibling === before)) return;
     const button = existing || HOF.el("button", { type: "button", id: "hof-toolbar-export", class: "hof-toolbar-export", "data-hof-ui": "", "aria-label": "Dışa aktar", title: "Tabloyu Excel (.xlsx) ya da CSV olarak indir" }, `${DOWNLOAD_ICON}<span>Dışa Aktar</span>`);
     heading.insertBefore(button, before);
   }
@@ -175,8 +176,8 @@
     const heading = document.querySelector(".cases-panel > .panel-heading");
     const existing = document.getElementById("hof-toolbar-new");
     if (!heading || !HOF.can("records.create")) return existing?.remove();
-    const before = document.getElementById("hof-toolbar-export")?.parentNode === heading ? document.getElementById("hof-toolbar-export") : heading.querySelector(":scope > button:not(#hof-toolbar-new)");
-    if (existing?.parentNode === heading && (!before || existing.nextElementSibling === before)) return;
+    const before = HOF.home ? null : document.getElementById("hof-toolbar-export")?.parentNode === heading ? document.getElementById("hof-toolbar-export") : heading.querySelector(":scope > button:not(#hof-toolbar-new)");
+    if (existing?.parentNode === heading && (!before ? !HOF.home || existing === heading.lastElementChild : existing.nextElementSibling === before)) return;
     const button = existing || HOF.el("button", { type: "button", id: "hof-toolbar-new", class: "hof-toolbar-export hof-toolbar-new", "data-hof-ui": "", "aria-label": "Yeni Kayıt", title: "Açık Sekmeye Yeni Kayıt Ekle" }, `${PLUS_ICON}<span>Yeni Kayıt</span>`);
     if (!existing) button.addEventListener("click", () => HOF.emit("new-record"));
     heading.insertBefore(button, before);
@@ -196,7 +197,7 @@
     const button = document.getElementById("hof-toolbar-export");
     const title = heading?.querySelector(".panel-title");
     if (!title || button?.parentNode !== heading) return;
-    if (HOF.home) return heading.classList.remove("is-tight", "is-tabless"); // 2.5.6: genişlik kuralı hof-home.css'te, başlık ölçülmez
+    if (HOF.home) return fitHome(heading, resized);
     const box = title.parentNode;
     const pencil = box.querySelector("#hof-tab-edit");
     const tab = box.querySelector(".hof-tab-name");
@@ -215,11 +216,35 @@
     heading.classList.toggle("is-tight", need > room);
     heading.classList.toggle("is-tabless", tabNeed > 0 && room - need + wide - button.offsetWidth < Math.min(tabNeed, MIN_TAB_NAME));
   }
+  // 2.5.6 yeni ana ekran: sekmeler (tek sekmede adı) ve düğmeler aynı satırda. Sekmeler sığmıyorsa önce Dışa Aktar simge olur (html[data-hof-fit]: tight), sonra arama
+  // simgeye iner (narrow; tıklanınca açılır), yine çok az yer kalıyorsa Yeni Kayıt da simge olur (slim). Ölçü yalnız başlığın eni, sayfanın adı,
+  // sekmeler ya da düğmeler değişince alınır; başlığın eni bu hâllerden etkilenmez, ölçüm kendini tetiklemez.
+  const MIN_TABS = 170;
+  function fitHome(heading, resized) {
+    const single = heading.querySelector(".hof-tab-name");
+    const strip = document.querySelector(".category-bar > .hof-category-tabs") || document.querySelector(".category-bar > .category-tabs");
+    const key = [document.querySelector(".hof-pages-open")?.title, single?.textContent, strip?.textContent, heading.children.length, document.querySelector(".cases-panel > .toolbar")?.children.length, document.querySelector(".category-heading > .hof-label-custom")?.textContent].join("|");
+    if (!resized && key === measured) return;
+    if (!heading.clientWidth) return;
+    measured = key;
+    const fit = value => document.documentElement.setAttribute("data-hof-fit", value);
+    const crowded = () => {
+      const box = single || strip;
+      return Boolean(box?.clientWidth || single) && box.scrollWidth > box.clientWidth + 1;
+    };
+    const arrows = document.querySelector(".hof-tab-arrows");
+    if (arrows) arrows.hidden = true; // yer oklarsız ölçülür; gerekiyorsa hof-tabs.js yeniden gösterir
+    fit("");
+    if (crowded()) fit("tight");
+    if (crowded()) fit("tight narrow");
+    if (crowded() && (single ? single.parentNode : strip).clientWidth < MIN_TABS) fit("tight narrow slim");
+  }
   const headingSize = typeof ResizeObserver === "function" ? new ResizeObserver(() => fitHeading(true)) : null;
   let watched = null;
   const mountButtons = () => {
+    if (HOF.home) mountNewRecordButton(); // Dışa Aktar yerini ondan alır
     mountToolbarButton();
-    mountNewRecordButton();
+    if (!HOF.home) mountNewRecordButton();
     const heading = document.querySelector(".cases-panel > .panel-heading");
     if (heading !== watched) {
       headingSize?.disconnect();
@@ -233,6 +258,7 @@
     mountButtons();
     HOF.onDom(mountButtons);
     HOF.on("user-changed", mountButtons);
+    HOF.on("page-title", () => fitHeading());
   });
 
   // Paketin düğmesi yakalanır (paket CSV indirmesini ancak menüden "CSV" seçilince yapar).

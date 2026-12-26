@@ -32,7 +32,8 @@
   let issuesByKey = new Map();
   const readRoles = analysis => {
     roles = new Map();
-    for (const item of analysis?.columns || []) if (COLORED_ROLES.has(item.role)) roles.set(item.column, item.role);
+    for (const item of analysis?.columns || []) if (COLORED_ROLES.has(item.role) || (HOF.home && item.role === "responsible")) roles.set(item.column, item.role);
+    decorCache = { key: "" };
     issuesByKey = new Map();
     for (const issue of analysis?.quality?.issues || []) {
       if (!issue.column || !/^(invalid-|scientific|shifted)/.test(issue.id || "")) continue;
@@ -68,7 +69,125 @@
   HOF.on("insight", analysis => {
     readRoles(analysis);
     paint();
+    if (HOF.home) HOF.grid?.update?.(); // süsün yeri kolon genişliğine girer
   });
+
+  // ---------- Yeni ana ekranın süsleri (2.5.6) ----------
+  // Hücrenin ve başlığın metnine, title'ına dokunulmaz: yalnız öznitelik ve stil değişkeni yazılır, çizimi CSS yapar.
+  //   data-decor: pill (durum) · dot (kategori) · person (sorumlu; data-initials) · num (tutar, sağa yaslı) · paid (Ödenen çubuğu, --hof-pay) · rest (Kalan)
+  //   data-late: geçmiş son tarih (durumu olumlu olmayan satırda)
+  // Anlam yalnız analizin KESİN dediğinden alınır: Ödenen / Kalan, "Kalan = Toplam − Ödenen" bağıntısı o sekmede tuttuysa ve satırın kendi sayıları da tutuyorsa.
+  const PAID = /(^| )(odenen|odenmis|odendi|tahsil edilen|tahsilat|yatan|yatirilan|alinan)( |$)/;
+  const REST = /(^| )(kalan|bakiye)( |$)/;
+  let decorCache = { key: "" };
+  const byTab = list => {
+    const tab = (HOF.activeTab && HOF.activeTab()) || "";
+    return Object.hasOwn(list, tab) ? list[tab] : Object.keys(list).length === 1 ? Object.values(list)[0] : null;
+  };
+  function decorOf() {
+    const analysis = HOF.insight?.();
+    const tab = (HOF.activeTab && HOF.activeTab()) || "";
+    const key = analysis ? `${analysis.generatedAt}|${tab}` : "";
+    if (!key || !HOF.home) return { key: "", columns: new Map() };
+    if (decorCache.key === key) return decorCache;
+    const columns = new Map();
+    const certain = new Set();
+    for (const item of analysis.columns || []) {
+      if (item.certainty === "kesin") certain.add(item.column);
+      const person = item.role === "responsible" || item.kind === "responsible" || (item.role === "category" && /^başlık kelimesi:.*sorumlu/.test(item.evidence?.[0] || ""));
+      const kind = person ? "person" : item.role === "status" ? "pill" : item.role === "category" ? "dot" : item.role === "money" ? "num" : "";
+      if (kind) columns.set(item.column, kind);
+    }
+    let split = null;
+    const tabs = new Set((analysis.reasoning?.relations || []).map(item => item.tab));
+    for (const item of analysis.reasoning?.relations || []) {
+      if (item.tab !== tab && !(tabs.size === 1 && !tab)) continue;
+      if (item.kind !== "difference" || item.parts?.length !== 1 || item.support < 0.95) continue;
+      const pair = [item.target, item.parts[0]];
+      const paid = pair.find(name => PAID.test(fold(name)) && !/(tarih|gun|no)/.test(fold(name)));
+      const rest = pair.find(name => REST.test(fold(name)));
+      if (paid && rest && paid !== rest && [item.base, paid, rest].every(name => columns.get(name) === "num" && certain.has(name))) split = { total: item.base, paid, rest };
+    }
+    const scope = byTab(analysis.kpis?.scopes || {});
+    const card = scope?.cards?.find(item => item.id === "deadline" && item.meaning === "schedule");
+    const status = scope?.primary?.status;
+    const late = card && status && certain.has(card.column) && certain.has(status) ? { date: card.column, status } : null;
+    decorCache = { key, columns, split, late };
+    return decorCache;
+  }
+  // "₺12.449.450,75", "25000,00", "-5.000", "0" → sayı; emin olunamayan yazı null.
+  const amount = text => {
+    const bare = String(text).replace(/[₺\s]|TL/gi, "").replace("−", "-");
+    if (!/^-?(\d{1,3}(\.\d{3})+|\d+)(,\d+)?$/.test(bare)) return null;
+    return Number(bare.replace(/\./g, "").replace(",", "."));
+  };
+  const raw = cell => cell.getAttribute("title") ?? cell.textContent;
+  const mark = (node, name, value) => {
+    if (value === null) {
+      if (node.hasAttribute(name)) node.removeAttribute(name);
+    } else if (node.getAttribute(name) !== value) node.setAttribute(name, value);
+  };
+  const vary = (node, name, value) => {
+    if (node.style.getPropertyValue(name) !== value) value ? node.style.setProperty(name, value) : node.style.removeProperty(name);
+  };
+  const initials = text => text.split(/\s+/).filter(word => /^\p{L}/u.test(word)).map(word => word[0].toLocaleUpperCase("tr-TR")).slice(0, 2).join("");
+  const pen = document.createElement("canvas").getContext("2d");
+  let penFont = "";
+  const lengths = new Map();
+  const lengthOf = text => {
+    if (!lengths.has(text)) {
+      if (lengths.size > 2000) lengths.clear();
+      pen.font = penFont;
+      lengths.set(text, Math.ceil(pen.measureText(text).width));
+    }
+    return lengths.get(text);
+  };
+  document.fonts?.ready?.then(() => {
+    lengths.clear();
+    if (HOF.home) paint();
+  });
+  function decorate(heads, names, rows) {
+    const decor = decorOf();
+    const kinds = names.map(name => decor.columns.get(name) || null);
+    const at = name => (name ? names.indexOf(name) : -1);
+    const split = decor.split && { total: at(decor.split.total), paid: at(decor.split.paid), rest: at(decor.split.rest) };
+    const late = decor.late && { date: at(decor.late.date), status: at(decor.late.status) };
+    heads.forEach((th, index) => mark(th, "data-decor", kinds[index]));
+    const pill = kinds.indexOf("pill");
+    if (pill >= 0 && rows[0]?.children[pill]) {
+      const style = getComputedStyle(rows[0].children[pill]);
+      const font = `600 ${style.fontSize} ${style.fontFamily}`;
+      if (font !== penFont) lengths.clear();
+      penFont = font;
+    }
+    const now = new Date();
+    const today = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+    for (const row of rows) {
+      const cells = row.children;
+      for (let index = 0; index < cells.length; index += 1) {
+        const cell = cells[index];
+        const text = cell.textContent.trim();
+        const filled = Boolean(text) && text !== "—" && text !== "-";
+        const kind = kinds[index] && (filled || kinds[index] === "num") ? kinds[index] : null;
+        mark(cell, "data-decor", kind);
+        mark(cell, "data-initials", kind === "person" ? initials(text) || null : null);
+        vary(cell, "--hof-pill", kind === "pill" ? `${lengthOf(text) + 18}px` : "");
+        if (!split || split.total < 0 || split.paid < 0 || split.rest < 0 || (index !== split.paid && index !== split.rest)) vary(cell, "--hof-pay", "");
+      }
+      if (split && split.total >= 0 && split.paid >= 0 && split.rest >= 0 && cells[split.rest]) {
+        const [total, paid, rest] = [split.total, split.paid, split.rest].map(index => amount(raw(cells[index]).trim()));
+        const sure = total > 0 && paid !== null && rest !== null && Math.abs(total - paid - rest) < 0.02;
+        if (sure) mark(cells[split.paid], "data-decor", "paid");
+        vary(cells[split.paid], "--hof-pay", sure ? `${Math.max(0, Math.min(100, (100 * paid) / total)).toFixed(1)}%` : "");
+        if (rest !== null) mark(cells[split.rest], "data-decor", rest === 0 ? "rest-none" : "rest");
+      }
+      const date = late && late.date >= 0 ? cells[late.date] : null;
+      const day = date && /^(\d{1,2})[./](\d{1,2})[./](\d{4})$/.exec(raw(date).trim());
+      const past = day && Number(day[3]) * 10000 + Number(day[2]) * 100 + Number(day[1]) < today && late.status >= 0 && toneOf(cells[late.status].textContent) !== "good";
+      for (const cell of cells) mark(cell, "data-late", past && cell === date ? "" : null);
+    }
+  }
+  const DECOR_WIDTH = { pill: 18, dot: 15, person: 29 };
 
   function paint() {
     const analysis = HOF.insight?.();
@@ -80,6 +199,7 @@
       const colored = names.map(name => (roles.size ? roles.has(name) : false));
       const rows = table.querySelectorAll("tbody tr");
       const keys = rowKeys(rows);
+      if (HOF.home) decorate(heads, names, rows);
       for (let r = 0; r < rows.length; r += 1) {
         const cells = rows[r].children;
         const bad = keys[r] ? issuesByKey.get(keys[r]) : null;
@@ -192,5 +312,6 @@
   if (read()) document.body.classList.add("hof-dense");
 
   HOF.onDom(paint);
-  HOF.chips = { tone: toneOf, paint };
+  // width: süsün kolonda istediği ek yer (hof-grid.js otomatik genişliğe katar); key: genişliğin yeniden hesaplanma işareti.
+  HOF.chips = { tone: toneOf, paint, width: column => DECOR_WIDTH[decorOf().columns.get(column)] || 0, key: () => decorOf().key };
 })();

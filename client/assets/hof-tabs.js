@@ -5,7 +5,8 @@
  *    Yalnızca yönetici (veri kaynağı yetkisi).
  *  - Serbest sayfa: sayfanın kendi adı değişir; silme serbest sayfa silmesidir (Silinenler'den geri gelir).
  * Alt tablolu sekmelerde kalem üst sekme içindir.
- * Tek sekmeli sayfada sekme kutusu görünmez (2.5.4; hof-ui.css): sekmenin adı ve kalemi tablo başlığındadır. */
+ * Tek sekmeli sayfada sekme kutusu görünmez (2.5.4; hof-ui.css): sekmenin adı ve kalemi tablo başlığındadır.
+ * Yeni ana ekranda (2.5.6) sekmeler tablonun başlık satırındadır; sığmayınca yana kayar, açık sekme hep görünür yerdedir. */
 (() => {
   "use strict";
   const HOF = window.HOF;
@@ -50,12 +51,80 @@
     }
     if (!holder) holder = HOF.el("span", { class: "hof-tab-single" }, '<span class="hof-tab-name"></span>');
     const label = holder.firstElementChild;
-    if (label.textContent !== name) {
-      label.textContent = name;
-      label.title = name;
-    }
+    // Yeni ana ekranda ofisin yazdığı Tablo Başlığı sekme adının yerinde durur; sekmenin adı ipucundadır.
+    const shown = (HOF.home && HOF.labels?.manual?.("table.title")) || name;
+    const hint = shown === name ? name : `${shown} · Sekme: ${name}`;
+    if (label.textContent !== shown) label.textContent = shown;
+    if (label.title !== hint) label.title = hint;
     if (holder.parentNode !== host) host.append(holder);
     return holder;
+  }
+
+  // ---------- Yeni ana ekran: sekmeler tek satırda, sığmayınca yana kayar ----------
+  const strip = () => document.querySelector(".category-bar > .hof-category-tabs") || document.querySelector(".category-bar > .category-tabs");
+  let arrows = null;
+  let watched = null;
+  let seen = "";
+  const paintArrows = () => {
+    if (!arrows || !watched) return;
+    // Okların kendi yeri sayılmaz; sayılsaydı ok, sırf ok durduğu için gerekli görünürdü.
+    arrows.hidden = watched.scrollWidth < watched.clientWidth + (arrows.hidden ? 0 : arrows.offsetWidth + 5) + 2;
+    const max = watched.scrollWidth - watched.clientWidth;
+    watched.classList.toggle("is-left", watched.scrollLeft > 2);
+    watched.classList.toggle("is-right", watched.scrollLeft < max - 2);
+    arrows.children[0].disabled = watched.scrollLeft <= 2;
+    arrows.children[1].disabled = watched.scrollLeft >= max - 2;
+  };
+  // Açık sekme değişince ya da yer daralınca açık sekme (kalemiyle) görünür yere alınır; kullanıcı kendisi kaydırdıysa dokunulmaz.
+  function showActive() {
+    const pill = watched?.querySelector(".category-tab.active");
+    if (!pill) return;
+    const pencil = watched.querySelector("#hof-tab-edit");
+    const box = watched.getBoundingClientRect();
+    const left = pill.getBoundingClientRect().left - box.left;
+    const right = (pencil || pill).getBoundingClientRect().right - box.left;
+    const edge = arrows && !arrows.hidden ? 18 : 0;
+    if (left < edge) watched.scrollLeft += left - edge;
+    else if (right > watched.clientWidth - edge) watched.scrollLeft += Math.min(right - watched.clientWidth + edge, left - edge);
+  }
+  const fit = () => {
+    if (!watched?.clientWidth) return;
+    paintArrows();
+    showActive();
+    paintArrows();
+  };
+  const stripSize = typeof ResizeObserver === "function" ? new ResizeObserver(fit) : null;
+  function placeStrip() {
+    if (!HOF.home) return;
+    const bar = document.querySelector(".category-bar");
+    const now = bar && strip();
+    if (!now) return;
+    if (!arrows) {
+      const arrow = (step, name, path) => `<button type="button" tabindex="-1" data-tab-step="${step}" title="${name}" aria-label="${name}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg></button>`;
+      arrows = HOF.el("div", { class: "hof-tab-arrows", hidden: true }, arrow(-1, "Önceki Sekmeler", "m15 6-6 6 6 6") + arrow(1, "Sonraki Sekmeler", "m9 6 6 6-6 6"));
+      arrows.addEventListener("click", event => {
+        const step = Number(event.target.closest("[data-tab-step]")?.dataset.tabStep || 0);
+        if (step) watched?.scrollBy({ left: step * Math.max(120, watched.clientWidth * 0.7), behavior: "smooth" });
+      });
+    }
+    if (arrows.parentNode !== bar) bar.append(arrows);
+    if (now !== watched) {
+      stripSize?.disconnect();
+      watched = now;
+      seen = "";
+      stripSize?.observe(watched);
+      watched.addEventListener("scroll", paintArrows, { passive: true });
+      // Fare tekerleği sekmeleri yana kaydırır.
+      watched.addEventListener("wheel", event => {
+        if (watched.scrollWidth <= watched.clientWidth + 1 || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+        event.preventDefault();
+        watched.scrollLeft += event.deltaY;
+      }, { passive: false });
+    }
+    const key = `${HOF.activeTab?.() || ""}|${[...watched.querySelectorAll(".category-tab")].map(tab => tab.textContent).join("|")}`;
+    if (key === seen) return;
+    seen = key;
+    fit();
   }
 
   function place() {
@@ -171,6 +240,12 @@
     });
   }
 
-  HOF.whenReady(() => HOF.onDom(place));
+  HOF.whenReady(() => {
+    HOF.onDom(() => {
+      place();
+      placeStrip();
+    });
+    HOF.on("profile", place);
+  });
   HOF.tabs = { edit: openEditor };
 })();
