@@ -28,7 +28,8 @@ Sayım: `envanter.mjs`, çalışan 2.5.5, yönetici, kayıt seçili, 1920 × 108
 | Kullanıcı menüsü (Profil, Parola, Yönetim, Başlarken, Çıkış) | Sol altta "Yönetici" düğmesinin içinde; tıklayınca açılır (`g-kullanici-menusu.webp`) | Bugün beşi de sürekli görünür, yeni ekranda bir tık fazla (kullanıcıya söylendi, 26.12.2026). Adlar, sıra ve yetkiler bugünkü gibi: Yönetim ve Başlarken yetkisi olmayana çıkmaz |
 | Şirket seçici, tarih | Üst satır, solda | Şirket solda kararı aynen (Anayasa) |
 | Hızlı arama (Ctrl+K, Ctrl+Shift+F, Enter ilk sonuca git) | Üst satır | Kısayollar aynen |
-| Rapor Al, + Yeni, bildirim zili | Üst satır, sağda | Aynı |
+| Rapor Al, bildirim zili | Üst satır, sağda | Aynı; Rapor Al bugünkü gibi yalnız Anlık Durum'u görende |
+| — | + Yeni (üst satır) | YENİ düğme (bugün yok; önce yanlışlıkla "Aynı" yazılmıştı): Hızlı Arama'da bugün bulunan yeni kayıt işleri, aynı yetkiyle |
 | Anlık Durum'u küçült | "Kutuları Küçült" | Bugün adsız ok; adı yazılır. Kişinin son seçimi hatırlanır (aynı anahtar) |
 | Beş kutu (Nakit Kasa, Gerçek Banka, Toplam Alacak, Toplam Borç, Kritik Stok) | Üstte, renkli | Tıklayınca açılan aynı |
 | — | Fatura, Çek / Senet, Taksitler kutuları | YENİ, yalnız okur; tıklayınca o modül açılır |
@@ -46,7 +47,7 @@ Sayım: `envanter.mjs`, çalışan 2.5.5, yönetici, kayıt seçili, 1920 × 108
 | İşlem Geçmişi: düzelt, sil | Kart Özeti › İşlem Geçmişi | Aynı |
 | Başlarken adımları | Sağda "Başlarken" sekmesi, yalnız adım kaldıkça | Excel yüklenince kaybolmaz (bugün kayboluyor); Gizle aynen |
 | Sol alttaki durum kartı (Senkron aktif, dosya adı, kayıt · kolon) | Sayfa seçicinin açılan menüsünde | Bugün de düğmesi yok, yalnız bilgi |
-| Lisans / deneme şeridi (Lisans Ekranını Aç, gizle) | Bugünkü yeri: ekranın en üstü | Aynı kod |
+| Lisans / deneme şeridi (Lisans Ekranını Aç, gizle) | Bugünkü yeri: altta, ortada | Aynı kod; tablonun alt satırını örtmesin diye yer ayrılır |
 | Menü, başlık ve sekme adlarını değiştirme kalemleri | Adın üstüne gelince; yeri olmayan başlıklar §3c'de | Değiştirilmiş adlar aynen gelir |
 | Sayfa altındaki "Kaynak özeti" oku ve "Arayüz tabloya göre inşa edildi › Tabloyu değiştir" | KALKAR, iş kaybolmaz | İkisi de Ayarlar penceresini açıyor; Ayarlar menüde |
 | Tabloya / Menüye Atla (klavye) | Aynı | Aynı kod |
@@ -86,6 +87,8 @@ Bugün yönetici sekiz başlığı ve modül adlarını kalemle değiştirebiliy
 | Tablo Başlığı, Tablo Açıklaması | Başlık: tek sekmeli tabloda sekme adının yerinde. Açıklama: bugünkü gibi yalnız yazılmışsa, tablonun başında |
 | Özet Başlığı, Özet Açıklaması | Bugün de görünmüyor; değişmez |
 Koruyan test bugün var: `test/e2e/senaryo-dokunmadan-genel.mjs` (alt başlık, sayfa ve sekmeler başlığı).
+
+Yapımın teknik kararları ve paketleri: `YAPIM-TASARIMI.md`; dayanağı olan inceleme raporları `rapor/`.
 
 ## 4. Nasıl bozulur? (testler bu listeden çıkar)
 1. Kolonlarını sıralamış, gizlemiş, genişletmiş, menü adını değiştirmiş ofis güncellenir → ayarların biri başa döner.
