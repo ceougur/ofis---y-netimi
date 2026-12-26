@@ -200,7 +200,9 @@
     box = HOF.el("div", { id: "hof-search", class: "hof-search", role: "search" }, `<label class="hof-search-field"><span class="hof-search-icon" aria-hidden="true">${ICON}</span><input type="text" name="hofSearch" placeholder="Ara…" aria-label="Hızlı Arama: sayfa, işlem ya da rapor" autocomplete="off" spellcheck="false" aria-haspopup="listbox"><span class="hof-search-key" aria-hidden="true">Ctrl+K</span></label>`);
     input = box.querySelector("input");
     panel = HOF.el("div", { id: "hof-search-panel", class: "hof-search-panel", role: "listbox", "aria-label": "Hızlı Arama sonuçları", hidden: "" });
-    card.parentNode.insertBefore(box, card);
+    const slot = HOF.home?.slot("top-search");
+    if (slot) slot.append(box);
+    else card.parentNode.insertBefore(box, card);
     document.body.appendChild(panel);
     input.addEventListener("input", update);
     input.addEventListener("focus", () => {

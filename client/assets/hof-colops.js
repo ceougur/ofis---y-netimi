@@ -64,7 +64,7 @@
     const clip = th.closest(".dynamic-table-wrap")?.getBoundingClientRect() || rect;
     const left = Math.max(rect.left, clip.left);
     const right = Math.min(rect.right, clip.right);
-    if (right - left < 24 || rect.bottom < 0 || rect.top > window.innerHeight) return hide();
+    if (right - left < 24 || rect.bottom < Math.max(0, clip.top) || rect.top > Math.min(window.innerHeight, clip.bottom)) return hide();
     const element = ensureBar();
     element.classList.add("is-visible");
     const width = element.offsetWidth;

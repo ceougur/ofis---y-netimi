@@ -62,15 +62,21 @@
   // Düğmeleri güncel konuma taşır; hücre kaybolduysa (React yeniden çizdiyse) gizler.
   // Yatay kaydırılmış tabloda düğmeler görünür alanın içinde kalır.
   const clipRect = element => element?.closest(".dynamic-table-wrap, .detail-panel")?.getBoundingClientRect() || null;
+  // Dikeyde de: kendi içinde kayan tabloda düğme, başlık satırının altına ya da tablonun dışına çıkan satırda görünmez (2.5.6).
+  const inClip = (element, rect, clip) => {
+    const middle = rect.top + rect.height / 2;
+    const head = element.closest(".dynamic-table-wrap")?.querySelector("thead")?.getBoundingClientRect().bottom;
+    return !clip || (middle > Math.max(clip.top, head ?? clip.top) && middle < clip.bottom);
+  };
   const position = () => {
     const cellRect = HOF.can("records.edit") ? visibleRect(hoverCell) : null;
     const cellClip = cellRect && clipRect(hoverCell);
     const right = cellRect ? Math.min(cellRect.right, cellClip ? cellClip.right : cellRect.right) : 0;
-    if (cellRect && right - 30 >= (cellClip ? cellClip.left : cellRect.left)) place(pencil, right - 30, cellRect.top + Math.max(2, (cellRect.height - 26) / 2));
+    if (cellRect && inClip(hoverCell, cellRect, cellClip) && right - 30 >= (cellClip ? cellClip.left : cellRect.left)) place(pencil, right - 30, cellRect.top + Math.max(2, (cellRect.height - 26) / 2));
     else pencil?.classList.remove("is-visible");
     const rowRect = HOF.can("records.delete") ? visibleRect(hoverRow) : null;
     const rowClip = rowRect && clipRect(hoverRow);
-    if (rowRect) place(remover, Math.max(rowRect.left, rowClip ? rowClip.left : rowRect.left) - 13, rowRect.top + Math.max(2, (rowRect.height - 26) / 2));
+    if (rowRect && inClip(hoverRow, rowRect, rowClip)) place(remover, Math.max(rowRect.left, rowClip ? rowClip.left : rowRect.left) - 13, rowRect.top + Math.max(2, (rowRect.height - 26) / 2));
     else remover?.classList.remove("is-visible");
   };
   const track = target => {
@@ -410,6 +416,15 @@
     return `${tab ? tab.getAttribute("title") || tab.textContent.replace(/\s*\d+\s*$/, "") : ""}|${search ? search.value : ""}`;
   };
 
+  // Tablo kendi içinde kayar (2.5.6): sekme ya da arama değişince başa döner; sayfa düğmesi aşağıda aynısını yapar.
+  let scrollContext = null;
+  function resetScroll(wrap) {
+    const context = currentContext();
+    if (context === scrollContext) return;
+    scrollContext = context;
+    if (wrap.scrollTop) wrap.scrollTop = 0;
+  }
+
   function paginate() {
     const table = document.querySelector(".dynamic-table");
     const wrap = table?.closest(".dynamic-table-wrap");
@@ -418,6 +433,7 @@
       pager?.remove();
       return;
     }
+    resetScroll(wrap);
     // v2.0.6: paket yalnız açık sayfanın satırlarını çizer (HOF.tableWindow); sayfa sayısı ve numarası oradan gelir.
     // Pencere yoksa (eski paket) tüm satırlar DOM'dadır ve sayfa dışındakiler gizlenir.
     const win = HOF.tableWindow;
@@ -466,7 +482,10 @@
     }
     // Yatay kaydırma çubuğu (hof-grid.js) tablonun hemen altındadır; sayfalama onun altına gelir.
     const anchor = wrap.nextElementSibling?.classList.contains("hof-hscroll") ? wrap.nextElementSibling : wrap;
-    if (anchor.nextSibling !== pager) anchor.after(pager);
+    const slot = HOF.home?.slot("foot"); // 2.5.6: alt satır; solda akıllı özet, sağda sayfalama
+    if (slot) {
+      if (slot.lastElementChild !== pager) slot.append(pager);
+    } else if (anchor.nextSibling !== pager) anchor.after(pager);
     const signature = `${page}/${total}/${count}`;
     if (pager.dataset.signature === signature) return;
     pager.dataset.signature = signature;

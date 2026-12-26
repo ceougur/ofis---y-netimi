@@ -1749,7 +1749,7 @@ body.hof-chat-open .hof-toasts {
 }
 
 /* ---------- Kalıcı çalışma verisi (1.5.0): başlangıç kartı, Veri penceresi, devamı/yerine seçimi ---------- */
-html.hof-no-data .main-shell .content-wrap > :not(#hof-start) {
+html.hof-no-data:not(.hof-home) .main-shell .content-wrap > :not(#hof-start) {
   display: none !important;
 }
 .hof-start {

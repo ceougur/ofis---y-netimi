@@ -82,9 +82,9 @@ describe("hof-xslt.js: görünüm şablonunun bütün öğeleri destek listesind
   });
   it("index.html çiziciyi hof-invoices.js'ten önce yükler; tarayıcının kaldırılan işlemcisine dal açılmaz", () => {
     const html = readFileSync(new URL("../client/index.html", import.meta.url), "utf8");
-    const at = html.indexOf('<script defer src="/assets/hof-xslt.js"></script>');
+    const at = html.search(/<script defer src="\/assets\/hof-xslt\.js(?:\?v=[^"]+)?"><\/script>/);
     assert.ok(at > 0, "index.html'de hof-xslt.js yok");
-    assert.ok(at < html.indexOf('src="/assets/hof-invoices.js"'));
+    assert.ok(at < html.indexOf('src="/assets/hof-invoices.js'));
     const code = read().split(/\r?\n/).filter(row => !/^\s*(\/\/|\/?\*)/.test(row)).join("\n");
     assert.doesNotMatch(code, /XSLTProcessor/);
   });

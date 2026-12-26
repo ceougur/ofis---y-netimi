@@ -197,7 +197,7 @@
     // v2.0.14: sıra sabit — işlem düğmeleri → denetim bölümü (#hof-checks) → taksit/cari bölümü. Önceden iki bölüm de
     // "düğmelerin hemen altı"nı istiyor, her DOM değişiminde birbirinin yerini alıyordu; her taşınma bölümdeki odağı
     // düşürüyor, tıklama sırasında taşınınca düğme (Cari Kartı) tepki vermiyordu.
-    const anchor = panel.querySelector("#hof-checks") || panel.querySelector(".hof-case-actions");
+    const anchor = panel.querySelector("#hof-checks") || panel.querySelector("#hof-missing-note") || panel.querySelector(".hof-case-actions");
     if (!box) {
       box = HOF.el("section", { id: "hof-case-plan", class: "hof-case-plan", "data-hof-ui": "", "aria-label": "Taksit planı" });
       box.addEventListener("click", onCasePlanClick, true);
@@ -1180,8 +1180,10 @@
       setBadge("liens", liens.total);
       // Taksitler rozeti: geciken taksiti olan kart sayısı (v2.0.22: sunucu yalnız sayıyı gönderir — count=1).
       setBadge("plans", plans ? (plans.total ?? plans.plans.length) : 0);
+      HOF.emit("badges", { invoices, cheques, plans }); // ana ekranın kutuları aynı yanıtı okur (hof-overview.js)
       HOF.stock?.refreshAlerts?.();
     } catch {
+      HOF.emit("badges", {});
       // Rozetler kritik değil; bir sonraki turda yeniden denenir.
     }
   }
@@ -1524,5 +1526,5 @@
     });
     setInterval(() => badges(), 120_000);
   });
-  HOF.workspace = { openTasks, openMessages, openReports, performanceHtml, openLiens, openCash, refreshBadges, refreshActivity, extractPhones, payment: target => actions.payment(target) };
+  HOF.workspace = { openTasks, openMessages, openReports, performanceHtml, openLiens, openCash, refreshBadges, badgesSoon: () => badges(), refreshActivity, extractPhones, payment: target => actions.payment(target) };
 })();

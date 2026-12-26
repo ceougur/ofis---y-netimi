@@ -157,6 +157,14 @@
   function place() {
     const sidebar = document.querySelector(".sidebar");
     if (!sidebar || !node) return;
+    const slot = HOF.home?.slot("top-company");
+    if (slot) {
+      // 2.5.6: üst satırın başında; uyarı kutunun hemen ardında.
+      if (node.parentNode !== slot) slot.prepend(node);
+      if (warnNode && node.nextElementSibling !== warnNode) node.after(warnNode);
+      sidebar.classList.add("hof-has-session");
+      return syncCard();
+    }
     const nav = [...sidebar.children].find(child => child.tagName === "NAV");
     if (nav) {
       if (node.parentNode !== sidebar || node.nextElementSibling !== (warnNode || nav)) sidebar.insertBefore(node, nav);
@@ -227,7 +235,9 @@
   document.addEventListener(
     "scroll",
     event => {
-      if (node?.classList.contains("is-open") && event.target instanceof Element && event.target.contains(node) && !node.contains(event.target)) closeMenu();
+      // Üst satırda menü sayfayla kaymaz (fixed): dar ekranda sayfa kayınca da kapanır.
+      const outer = event.target === document ? HOF.home : event.target instanceof Element && event.target.contains(node);
+      if (node?.classList.contains("is-open") && outer && !node.contains(event.target)) closeMenu();
     },
     true,
   );

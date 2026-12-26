@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { stampAssets } from "./asset-version.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const assets = path.join(root, "client", "assets");
@@ -236,6 +237,15 @@ export function applyPatches(source) {
   return { output, report };
 }
 
+/** index.html'deki paket etiketleri yeni adlarla; bütün betik ve stil adresleri sürümle (asset-version.mjs). */
+export const updateIndex = (html, { scriptName, styleName, version }) =>
+  stampAssets(
+    html
+      .replace(/<meta name="hof-app-bundle" content="[^"]*">/, `<meta name="hof-app-bundle" content="/assets/${scriptName}">`)
+      .replace(/<link rel="stylesheet" href="\/assets\/(?:index|app)-[^"]+\.css(?:\?[^"]*)?" \/>/, `<link rel="stylesheet" href="/assets/${styleName}" />`),
+    version,
+  );
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const vendor = path.join(root, "tools", "vendor");
   const { output, report } = applyPatches(readFileSync(path.join(vendor, "app-bundle.original.js"), "utf8"));
@@ -248,9 +258,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   writeFileSync(path.join(assets, styleName), styles);
   const indexPath = path.join(root, "client", "index.html");
   const html = readFileSync(indexPath, "utf8");
-  const updated = html
-    .replace(/<meta name="hof-app-bundle" content="[^"]*">/, `<meta name="hof-app-bundle" content="/assets/${scriptName}">`)
-    .replace(/<link rel="stylesheet" href="\/assets\/(?:index|app)-[^"]+\.css" \/>/, `<link rel="stylesheet" href="/assets/${styleName}" />`);
+  const { version } = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
+  const updated = updateIndex(html, { scriptName, styleName, version });
   if (!updated.includes(scriptName) || !updated.includes(styleName)) throw new Error("index.html içinde paket etiketleri bulunamadı.");
   writeFileSync(indexPath, updated);
   for (const item of report) console.log(`${item.status.padEnd(18)} ${item.id}`);

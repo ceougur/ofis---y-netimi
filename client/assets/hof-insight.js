@@ -515,6 +515,7 @@
       return false;
     }
     HOF.table?.revealRow(row);
+    HOF.home?.side.select("card");
     if (!row.classList.contains("selected")) row.click();
     HOF.flashRow(rowFor(key) || row);
     return true;
@@ -638,7 +639,11 @@
         if (card) openKpi(card.dataset.kpi);
       });
     }
-    if (welcome.nextElementSibling !== strip) welcome.after(strip);
+    // 2.5.6: tablonun alt satırında, sayfalamanın solunda.
+    const slot = HOF.home?.slot("foot");
+    if (slot) {
+      if (slot.firstElementChild !== strip) slot.prepend(strip);
+    } else if (welcome.nextElementSibling !== strip) welcome.after(strip);
     if (strip.dataset.signature === signature) return;
     strip.dataset.signature = signature;
     strip.className = `hof-summary${cards.length ? "" : " is-empty"}`;
