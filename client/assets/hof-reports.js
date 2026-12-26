@@ -190,7 +190,7 @@
         <form class="hof-report-filters" data-filters>
           <label><span>Başlangıç</span><input type="date" data-filter="from" value="${esc(previous.from ?? isoOf(monthStart))}"></label>
           <label><span>Bitiş</span><input type="date" data-filter="to" value="${esc(previous.to || "")}"></label>
-          <label><span>Kişi / Kimlik</span><input type="search" data-filter="cari" placeholder="Ad, dosya no, telefon" value="${esc(previous.cari || "")}"></label>
+          <label><span>Kişi / Kimlik</span><input type="search" data-filter="cari" placeholder="Kişi ara…" title="Ad, dosya no ya da telefon" value="${esc(previous.cari || "")}"></label>
           <label><span>Durum</span><select data-filter="status"><option value="">Tüm Durumlar</option></select></label>
           <label><span>Sekme</span><select data-filter="tabs"><option value="">Tüm Sekmeler</option></select></label>
           <label><span>En Az Tutar</span><input type="number" data-filter="minAmount" min="0" step="1" placeholder="0" value="${esc(previous.minAmount || "")}"></label>

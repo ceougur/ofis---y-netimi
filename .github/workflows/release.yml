@@ -143,6 +143,7 @@ jobs:
       - run: npm run test:senaryo-bkt3-canli-yukleme-252
       - run: npm run test:senaryo-d4a11-rapor-merkezi-252
       - run: npm run test:tarih-form-tarama-252
+      - run: npm run test:yazma-tarama-256
       - run: npm run test:senaryo-kilit-kural-farki-251
       - run: npm run test:senaryo-kilit2-bag-izi-251
       - run: npm run test:senaryo-kilit3-takvim-252

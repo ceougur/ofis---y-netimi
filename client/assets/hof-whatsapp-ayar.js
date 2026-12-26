@@ -184,7 +184,7 @@
     box.innerHTML = `
       <div class="adm-wa-head"><h2>Gönderim Kayıtları ve KVKK</h2>
         <p>WhatsApp gönderim kayıtlarındaki ileti içeriği, ekstre PDF'i ve telefon numarası bir yıl sonra kendiliğinden silinir; tarih ve gönderim sonucu kalır. Bir cari kayıtlarının silinmesini isterse cariyi bulup silin (cari kartında da WhatsApp → Gönderim Kayıtlarını Sil (KVKK)).</p></div>
-      <div class="adm-inline"><input type="search" class="hof-input" data-wa-kvkk-q data-nodirty aria-label="Cari Ara" placeholder="Cari adı ya da numarası"><button type="button" class="hof-button hof-button-ghost" data-wa-kvkk-find>Cari Ara</button></div>
+      <div class="adm-inline"><input type="search" class="hof-input" data-wa-kvkk-q data-nodirty aria-label="Cari Ara" placeholder="Cari ya da no"><button type="button" class="hof-button hof-button-ghost" data-wa-kvkk-find>Cari Ara</button></div>
       <div class="adm-wa-kvkk-list" data-wa-kvkk-list></div>`;
   }
   async function findKvkk() {

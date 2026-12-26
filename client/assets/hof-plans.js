@@ -1270,7 +1270,7 @@
       title: "Cari Seç · Toplu Taksitlendir",
       eyebrow: moduleName().toLocaleUpperCase("tr-TR"),
       size: "wide",
-      body: `<div class="hof-plans-filters hof-pick-filters"><input type="search" data-pick="q" placeholder="Ad, telefon, cari no ara…" aria-label="Cari ara"><select data-pick="group" aria-label="Grup"></select><select data-pick="subgroup" aria-label="Alt grup"></select><select data-pick="plan" aria-label="Taksit durumu"><option value="none">Kartı Olmayanlar</option><option value="">Tüm Cariler</option></select></div>
+      body: `<div class="hof-plans-filters hof-pick-filters"><input type="search" data-pick="q" placeholder="Ad, telefon, no ara…" aria-label="Cari ara"><select data-pick="group" aria-label="Grup"></select><select data-pick="subgroup" aria-label="Alt grup"></select><select data-pick="plan" aria-label="Taksit durumu"><option value="none">Kartı Olmayanlar</option><option value="">Tüm Cariler</option></select></div>
         <div class="hof-acc-selbar" data-pick-bar></div>
         <div class="hof-cash-list hof-pick-list" data-pick-list><p class="hof-empty">Yükleniyor…</p></div>
         <p class="hof-edit-meta">Açık taksit kartı olan cari seçilemez (çift kart açılmaz). Aradığınız kişi listede yoksa önce <b>Cari</b> ekranından açın ya da carilerinizi Excel’den yükleyin.</p>
