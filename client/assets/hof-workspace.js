@@ -1175,11 +1175,11 @@
   let clockNode = null;
   function paintClock() {
     const now = new Date();
-    const day = `${now.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" })} ${now.toLocaleDateString("tr-TR", { weekday: "long" })}`;
-    const time = now.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
-    const [dayNode, timeNode] = clockNode.children;
-    if (dayNode.textContent !== `${day},`) dayNode.textContent = `${day},`;
-    if (timeNode.textContent !== time) timeNode.textContent = time;
+    const format = options => new Intl.DateTimeFormat("tr-TR", options).format(now);
+    const parts = [format({ day: "numeric", month: "long", year: "numeric" }), `${format({ weekday: "long" })}, ${format({ hour: "2-digit", minute: "2-digit" })}`];
+    parts.forEach((text, index) => {
+      if (clockNode.children[index].textContent !== text) clockNode.children[index].textContent = text;
+    });
   }
   function installClock() {
     const slot = HOF.home?.slot("top-date");

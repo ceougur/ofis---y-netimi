@@ -773,7 +773,7 @@ html.hof-home .hof-home-side-panels .hof-gs-side {
 /* == Y2 == SOL MENÜ VE ÜST SATIR =================================================================================================== */
 
 /* ---------- Sol menü: her ekran boyunda aynı dar sütun; simge üstte, ad altında ----------
- * Kalemler yüksekliği eşit paylaşır (36–70 px); ekran alçaldıkça yalnız simge küçülür, hiçbir kalem düşmez. */
+ * Kalemler yüksekliği eşit paylaşır (en çok 70 px); ekran alçaldıkça yalnız simge küçülür, hiçbir kalem düşmez. */
 html.hof-home .sidebar {
   padding: 12px 0 10px;
   scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
@@ -783,10 +783,9 @@ html.hof-home .sidebar .brand-lockup {
   position: relative;
   display: grid;
   flex: none;
-  grid-template-columns: auto auto;
+  grid-template-columns: 1fr auto auto 1fr; /* uzun alt başlık simge ile adın arasını açmasın */
   align-items: center;
-  justify-content: center;
-  gap: 4px 7px;
+  gap: 4px 0;
   padding: 5px 1px 9px;
 }
 html.hof-home .sidebar .brand-lockup::after {
@@ -802,6 +801,7 @@ html.hof-home .sidebar .brand-lockup > div:not(.brand-mark) {
   display: contents;
 }
 html.hof-home .sidebar .brand-mark {
+  grid-column: 2;
   width: 26.5px;
   height: 28px;
   border-radius: 0;
@@ -809,7 +809,8 @@ html.hof-home .sidebar .brand-mark {
   box-shadow: none !important;
 }
 html.hof-home .sidebar .brand-title {
-  margin: 0;
+  grid-column: 3;
+  margin: 0 0 0 7px;
   font-size: 0; /* "DestekOfis" yazısı ekran okuyucuda ve belgede kalır; görünen iki satır aşağıda */
   line-height: 0;
 }
@@ -927,7 +928,7 @@ html.hof-home #hof-sidecard > #hof-side-settings {
   justify-content: center;
   gap: 4px;
   width: 100%;
-  min-height: 36px;
+  min-height: calc(var(--home-simge) + var(--home-kalem-yazi)); /* çekmecede kullanıcı kutusu açıkken de adla simge üst üste binmez */
   max-height: 70px;
   margin: 0;
   padding: 0;
@@ -935,7 +936,7 @@ html.hof-home #hof-sidecard > #hof-side-settings {
   border-radius: 12px;
   background: transparent;
   color: var(--home-koyu-yazi);
-  font: 500 12px/14px var(--do-font);
+  font: 500 12px/var(--home-kalem-yazi) var(--do-font);
   letter-spacing: -0.015em;
   text-align: center;
   transition: background-color 0.12s ease;
@@ -957,7 +958,7 @@ html.hof-home #hof-sidecard > #hof-side-settings > svg {
   width: var(--home-simge);
   height: var(--home-simge);
   border-radius: 28%;
-  background: var(--home-ayar);
+  background: var(--home-renk, var(--home-ayar));
   color: #fff;
 }
 html.hof-home #hof-sidecard .hof-side-icon > svg {
@@ -976,19 +977,53 @@ html.hof-home #hof-sidecard > #hof-side-settings > span {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-html.hof-home :is([data-action="tasks"] > .hof-side-icon, .hof-new-icon[data-module="tasks"]) { background: var(--home-gorev); }
-html.hof-home [data-action="messages"] > .hof-side-icon { background: var(--home-mesaj); }
-html.hof-home :is([data-action="accounts"] > .hof-side-icon, .hof-new-icon[data-module="accounts"]) { background: var(--home-cari); }
-html.hof-home [data-action="cash"] > .hof-side-icon { background: var(--home-kasa); }
-html.hof-home :is([data-action="stock"] > .hof-side-icon, .hof-new-icon[data-module="stock"]) { background: var(--home-stok); }
-html.hof-home :is([data-action="invoices"] > .hof-side-icon, .hof-new-icon[data-module="invoices"]) { background: var(--home-fatura); }
-html.hof-home :is([data-action="cheques"] > .hof-side-icon, .hof-new-icon[data-module="cheques"]) { background: var(--home-cek); }
-html.hof-home :is([data-action="plans"] > .hof-side-icon, .hof-new-icon[data-module="plans"]) { background: var(--home-taksit); }
-html.hof-home :is([data-action="bank"] > .hof-side-icon, .hof-new-icon[data-module="bank"]) { background: var(--home-banka); }
-html.hof-home [data-action="liens"] > .hof-side-icon { background: var(--home-borc); }
-html.hof-home [data-action="analytics"] > .hof-side-icon { background: var(--home-rapor); }
-html.hof-home [data-action="reports"] > .hof-side-icon { background: var(--home-personel); }
-html.hof-home [data-action="guide"] > .hof-side-icon { background: var(--home-kilavuz); }
+/* Modülün rengi: menü kalemi (data-action) ve + Yeni satırı (data-module) aynı değişkeni kullanır. */
+html.hof-home .hof-side-item[data-action="tasks"],
+html.hof-home .hof-new-icon[data-module="tasks"] {
+  --home-renk: var(--home-gorev);
+}
+html.hof-home .hof-side-item[data-action="messages"] {
+  --home-renk: var(--home-mesaj);
+}
+html.hof-home .hof-side-item[data-action="accounts"],
+html.hof-home .hof-new-icon[data-module="accounts"] {
+  --home-renk: var(--home-cari);
+}
+html.hof-home .hof-side-item[data-action="cash"] {
+  --home-renk: var(--home-kasa);
+}
+html.hof-home .hof-side-item[data-action="stock"],
+html.hof-home .hof-new-icon[data-module="stock"] {
+  --home-renk: var(--home-stok);
+}
+html.hof-home .hof-side-item[data-action="invoices"],
+html.hof-home .hof-new-icon[data-module="invoices"] {
+  --home-renk: var(--home-fatura);
+}
+html.hof-home .hof-side-item[data-action="cheques"],
+html.hof-home .hof-new-icon[data-module="cheques"] {
+  --home-renk: var(--home-cek);
+}
+html.hof-home .hof-side-item[data-action="plans"],
+html.hof-home .hof-new-icon[data-module="plans"] {
+  --home-renk: var(--home-taksit);
+}
+html.hof-home .hof-side-item[data-action="bank"],
+html.hof-home .hof-new-icon[data-module="bank"] {
+  --home-renk: var(--home-banka);
+}
+html.hof-home .hof-side-item[data-action="liens"] {
+  --home-renk: var(--home-borc);
+}
+html.hof-home .hof-side-item[data-action="analytics"] {
+  --home-renk: var(--home-rapor);
+}
+html.hof-home .hof-side-item[data-action="reports"] {
+  --home-renk: var(--home-personel);
+}
+html.hof-home .hof-side-item[data-action="guide"] {
+  --home-renk: var(--home-kilavuz);
+}
 html.hof-home #hof-sidecard .hof-badge {
   position: absolute;
   top: 0;
@@ -1156,6 +1191,7 @@ html.hof-home #hof-sidecard .hof-user-menu > [data-action="logout"] > svg {
 html.hof-home {
   --home-simge: 36px;
   --home-cizgi-simge: 21px;
+  --home-kalem-yazi: 14px;
 }
 @media (max-height: 1039px) {
   html.hof-home {
@@ -1179,12 +1215,15 @@ html.hof-home {
     padding: 9px 0 8px;
   }
   html.hof-home .sidebar .brand-lockup {
-    gap: 2px 6px;
+    row-gap: 2px;
     padding: 1px 1px 6px;
   }
   html.hof-home .sidebar .brand-mark {
     width: 23.7px;
     height: 25px;
+  }
+  html.hof-home .sidebar .brand-title {
+    margin-left: 6px;
   }
   html.hof-home .sidebar .brand-title::before,
   html.hof-home .sidebar .brand-title::after {
@@ -1227,7 +1266,7 @@ html.hof-home {
     padding: 6px 0;
   }
   html.hof-home .sidebar .brand-lockup {
-    gap: 1px 6px;
+    row-gap: 1px;
     padding: 0 1px 4px;
   }
   html.hof-home .sidebar .brand-mark {
@@ -1262,10 +1301,36 @@ html.hof-home {
   }
   html.hof-home .sidebar .brand-subtitle {
     -webkit-line-clamp: 1;
+    text-wrap: wrap;
   }
-  html.hof-home:not(.hof-no-haciz) #hof-sidecard button.hof-side-item,
-  html.hof-home:not(.hof-no-haciz) #hof-sidecard > #hof-side-settings {
-    min-height: 33px;
+}
+/* Büyütülmüş Windows (%150: 911 × 512) ve üstte arşiv şeridi varken alçak ekran: menü yine kaymadan sığar. */
+@media (max-height: 599px) {
+  html.hof-home,
+  html.hof-home:not(.hof-no-haciz) {
+    --home-simge: 18px;
+    --home-cizgi-simge: 13px;
+    --home-kalem-yazi: 13px;
+  }
+  html.hof-home:not(.hof-no-haciz) {
+    --home-simge: 16px;
+  }
+  html.hof-home #hof-sidecard .hof-user-toggle {
+    padding-top: 0;
+  }
+  html.hof-home #hof-sidecard .hof-user-toggle > .hof-user-avatar {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    font-size: 10px;
+  }
+}
+@media (max-height: 659px) {
+  html.hof-home.hof-has-archive-bar,
+  html.hof-home.hof-has-archive-bar:not(.hof-no-haciz) {
+    --home-simge: 18px;
+    --home-cizgi-simge: 13px;
+    --home-kalem-yazi: 13px;
   }
 }
 
@@ -1524,7 +1589,7 @@ html.hof-home .hof-home-top-new .hof-new-toggle:is(:hover, [aria-expanded="true"
   height: 28px;
   place-items: center;
   border-radius: 28%;
-  background: var(--home-yesil);
+  background: var(--home-renk, var(--home-yesil));
   color: #fff;
 }
 .hof-new-icon > svg {
@@ -1573,7 +1638,7 @@ html.hof-home .topbar .hof-bell-badge.is-late {
   }
 }
 @media (max-width: 1099px) {
-  html.hof-home .hof-home-top-collapse > .hof-pulse-toggle {
+  html.hof-home .topbar .hof-home-top-collapse > .hof-pulse-toggle {
     justify-content: center;
     width: 34px;
     padding: 0;

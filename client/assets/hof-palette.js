@@ -282,7 +282,7 @@
     const open = ({ last = false } = {}) => {
       onOpen?.();
       mark(true);
-      position?.();
+      position ? position() : root.scrollIntoView({ block: "nearest" }); // çekmecede kalemler düğmenin altına açılır
       entries().at(last ? -1 : 0)?.focus();
     };
     const shut = ({ focus = false } = {}) => {

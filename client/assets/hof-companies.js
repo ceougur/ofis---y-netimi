@@ -196,12 +196,13 @@
     }
     const open = node.classList.contains("is-open");
     // v2.0.20 (kullanıcı: "kaç şirket var yazan yeşil sayı kafa karıştırıyor"): şirket sayısı rozeti yok; şirketler açılır listede.
-    node.innerHTML = `<button type="button" class="hof-session-current" data-toggle aria-haspopup="menu" aria-expanded="${open}" aria-controls="hof-company-menu" title="Şirket değiştir">
+    // Açıkken liste yenilenince (openMenu → load) odak satırda kalır; önceden kayboluyor, Esc menüyü kapatmıyordu.
+    HOF.swap(node, `<button type="button" class="hof-session-current" data-toggle aria-haspopup="menu" aria-expanded="${open}" aria-controls="hof-company-menu" title="Şirket değiştir">
         <span class="hof-session-icon">${BUILDING}</span>
         <span class="hof-session-text"><small>${HOF.archiveYear ? "Arşiv" : "Şirket"}</small><strong title="${esc(shownLabel(company))}">${esc(shownLabel(company))}</strong></span>
         <span class="hof-session-chevron">${CHEVRON}</span>
       </button>
-      <div class="hof-session-menu" id="hof-company-menu" ${open ? "" : "hidden"}>${menuHtml()}</div>`;
+      <div class="hof-session-menu" id="hof-company-menu" ${open ? "" : "hidden"}>${menuHtml()}</div>`);
     renderWarning(company);
     place();
     if (open) positionMenu();
