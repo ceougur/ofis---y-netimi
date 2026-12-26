@@ -252,6 +252,11 @@ const sekmeAc = async (ad, p = page) => {
   await p.locator(sekme(ad)).filter({ visible: true }).first().click();
   await p.waitForFunction(value => window.HOF.activeTab() === value, ad);
 };
+/** İkinci Göz B1: kart alanının simgesi hiçbir türde düz renkli kareye dönüşmez (maskesi hep resimdir). */
+const alanSimgeleri = async (where, p = page) => {
+  const alan = await p.evaluate(() => [...document.querySelectorAll(".detail-panel .dynamic-detail-grid > div")].filter(node => node.offsetParent).map(node => ({ ad: node.innerText.split("\n")[0], rol: node.dataset.homeRole || "", maske: getComputedStyle(node, "::before").webkitMaskImage || "none" })));
+  ok(alan.length > 0 && alan.every(item => item.maske !== "none"), `${where}: ${alan.length} alanın simgesi resim (${JSON.stringify(alan.filter(item => item.maske === "none").map(({ ad, rol }) => [ad, rol]))})`);
+};
 const yanAc = id => page.click(`[data-home-tab="${id}"]`);
 const yan = (p = page) => p.evaluate(() => document.documentElement.dataset.hofSide);
 
@@ -443,6 +448,7 @@ adim("kart", "§3 Kart Özeti: düğmeler, taksit planı, alanlar ve kalemleri, 
   esit([await metin(".detail-title"), await metin(".detail-header .eyebrow"), await metin(".detail-header .source-badge")], ["Ayşe Demir", "KAYIT · 2026/118", "Siparişler"], "kartın başı");
   esit(await metinler(".hof-case-actions button"), ["WhatsApp", "Not", "Telefon", "Görev", "Belge", "Düzenle"], "altı düğme (Haciz yalnız icra takibi açıkken)");
   await yerinde("kart düğmeleri", ".hof-case-actions button", 6);
+  await alanSimgeleri("kayıt kartı");
   for (const [action, pencere, icinde] of [["note", "Not Ekle", "textarea"], ["phone", "Telefon", "input"], ["task", "Görev Ata", "input"], ["document", "Belge Ekle", ""], ["edit", /Ayşe Demir|Düzenle/, "input"]]) await acilir(`Kart › ${action}`, `.hof-case-actions [data-case-action="${action}"]`, pencere, { icinde });
   const sohbet = page.context().waitForEvent("page", { timeout: 6000 }).catch(() => null);
   await page.click('.hof-case-actions [data-case-action="whatsapp"]');
@@ -624,6 +630,9 @@ adim("serbest", "§3b Boş (serbest) sayfa: ızgara, formül, toplam, satır ve 
     await page.keyboard.press(tus);
   }
   await olur("10 × 5 = 50 (formül)", "", () => [...document.querySelector(".hof-free-grid tbody tr").cells].slice(1, 4).map(cell => cell.innerText.trim()).join("|") === "10|5|50");
+  await page.locator(HUCRE).locator("td").first().click();
+  await page.waitForFunction(() => [...document.querySelectorAll(".detail-panel .dynamic-detail-grid > div")].some(node => node.offsetParent));
+  await alanSimgeleri("serbest sayfanın satır kartı");
   const boyut = () => page.evaluate(() => [document.querySelectorAll(".hof-free-grid tbody tr").length, document.querySelector(".hof-free-grid thead tr").cells.length]);
   const [r, k] = await boyut();
   await olur("+ Satır", '.cases-panel [data-act="add-row"]', n => document.querySelectorAll(".hof-free-grid tbody tr").length === n + 1, { arg: r });
