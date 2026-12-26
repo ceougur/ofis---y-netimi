@@ -255,7 +255,7 @@ try {
   await closeModals();
   await page.evaluate(() => window.HOF.toast("Kaydedildi.", { type: "success" }));
   await page.waitForTimeout(400);
-  const shortPage = await page.$eval(".hof-toast", node => { const r = node.getBoundingClientRect(); return { right: Math.round(r.right), bottom: Math.round(r.bottom), w: Math.round(r.width), left: Math.round(r.left), kart: Math.round(document.querySelector(".detail-panel").getBoundingClientRect().left) }; });
+  const shortPage = await page.$eval(".hof-toast", node => { const r = node.getBoundingClientRect(); return { right: Math.round(r.right), bottom: Math.round(r.bottom), w: Math.round(r.width), left: Math.round(r.left), kart: Math.round(document.querySelector(".hof-home-side-tabs").getBoundingClientRect().left) }; });
   // 2.5.6: sayfadaki bildirim sağ kartın üstünde kalır, tabloyu örtmez; dar kartta 380 px'ten incedir.
   ok(shortPage.w >= 290 && shortPage.w <= 380 && shortPage.kart > 0 && shortPage.left >= shortPage.kart && shortPage.right === 1440 - 18 && shortPage.bottom <= 900 - 18, `pencere yokken kısa bildirim sağ altta, sağ kartın üstünde (${JSON.stringify(shortPage)})`);
   await clearToasts();
