@@ -406,7 +406,7 @@
     const amount = !deadline && item.amount ? `<strong>${esc(money(item.amount))}</strong>` : "";
     return `<li><button type="button" class="hof-day-row is-${esc(state)}${flow}" data-day-key="${esc(key)}" data-day-kind="${esc(kind)}"${deadline ? "" : ' aria-haspopup="dialog"'}>
         <span class="hof-day-icon" aria-hidden="true"></span>
-        <span class="hof-day-text"><b>${esc(who(item))}${esc(pageTag(item))}</b><small>${esc([item.label, item.dueText].filter(Boolean).join(" · "))}</small></span>
+        <span class="hof-day-text"><b>${esc(who(item))}${esc(pageTag(item))}</b><small title="${esc([item.label, item.dueText].filter(Boolean).join(" · "))}">${esc([item.label, item.dueText].filter(Boolean).join(" · "))}</small></span>
         <span class="hof-day-side">${amount}<em>${esc(deadline ? deadlineText(item) : stateText(item))}</em></span>
       </button></li>`;
   }

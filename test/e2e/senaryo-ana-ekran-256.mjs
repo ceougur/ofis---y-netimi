@@ -716,11 +716,8 @@ adim("icra", "§3, §3b İcra takibi açık ofis: Haciz Uyarıları (14. kalem),
  * Ekranın bu hâlinde: yana / aşağı taşma, üstü örtülü düğme, kesilen yazı. Geniş ekranda (≥ 1100) sayfa kaymadığı için her düğme olduğu yerde, dar ekranda ortaya kaydırılarak bakılır.
  * Kesilen yazı: yazının kutusu, onu gizleyen (kaydırılamayan) kabın dışına çıkıyor. "…" ile kısalan ad ancak tamamı üstüne gelince okunuyorsa sayılmaz (§3c).
  */
-// Üç noktayla kısalan ve tamamı ipucunda OLMAYAN iki bilinen yazı (kusur olarak bildirildi; ipucu eklenince buradan silinir): belge satırının "PDF · boyut · ekleyen · tarih" yazısı
-// (2.5.5'te de 1366 ve altında kısalır) ve Bugün panelinde uzun fatura numarasının ardındaki vade tarihi (≤ 1280).
-const KISALAN = "#hof-documents li small, .hof-day-text > small";
 const ekran = p =>
-  p.evaluate(async ([DAR, KISALAN]) => {
+  p.evaluate(async ([DAR]) => {
     const W = innerWidth;
     const H = innerHeight;
     const dar = W < DAR;
@@ -781,7 +778,6 @@ const ekran = p =>
         const yanda = gizler("overflowX") && (yazi.right > kutu.right + 1.5 || yazi.left < kutu.left - 1.5);
         const dikeyde = gizler("overflowY") && (yazi.bottom > kutu.bottom + 3 || yazi.top < kutu.top - 3);
         if (yanda || dikeyde) {
-          if (kisalan && node.matches(KISALAN)) break;
           const tam = [...(function* () { for (let k = node; k; k = k.parentElement) yield `${k.getAttribute("title") || ""} ${k.getAttribute("aria-label") || ""}`; })()].join(" ");
           if (!(kisalan && tam.includes(metin.replace(/\s+/g, " ")))) out.kesik.push(`${ad(node)} ⊂ ${ad(kap).slice(0, 40)}`);
           break;
@@ -793,7 +789,7 @@ const ekran = p =>
     out.yana = [document.documentElement.scrollWidth - W, kap ? kap.scrollWidth - kap.clientWidth : 0];
     out.asagi = [document.documentElement.scrollHeight - H, kap ? kap.scrollHeight - kap.clientHeight : 0];
     return out;
-  }, [DAR, KISALAN]);
+  }, [DAR]);
 async function boylar(ne, p, { boylar: liste = BOYLAR, enAz = 40, resim = false } = {}) {
   for (const [w, h] of liste) {
     await p.setViewportSize({ width: w, height: h });

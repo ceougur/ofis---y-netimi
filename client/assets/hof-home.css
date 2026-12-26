@@ -3886,6 +3886,7 @@ html.hof-home .hof-doc-main b {
 html.hof-home .hof-doc-main small {
   color: #5b6d66;
   font-size: 12px;
+  white-space: normal; /* boyut, ekleyen ve tarih dar kartta alt satıra geçer, kesilmez */
 }
 html.hof-home .hof-doc-tools .hof-mini,
 html.hof-home .hof-activity-tools .hof-mini:not(.hof-mini-text) {
@@ -4216,6 +4217,9 @@ html.hof-home .hof-home-panel[hidden] {
   overflow-wrap: anywhere;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2; /* aynı adlıyı ayıran numara ve tarih dar sütunda da okunur */
+}
+.hof-day-text > small {
+  -webkit-line-clamp: 3; /* 16 haneli fatura numarası + tarih */
 }
 .hof-day-text > b {
   font-weight: 600;
