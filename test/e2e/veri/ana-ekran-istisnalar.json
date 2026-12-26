@@ -1,0 +1,7 @@
+{
+  "aciklama": "Yeni ana ekranda bilerek kalkan parçalar (GECIS-PLANI.md §3 son satırları). Her istisna adıyla durur; durum ve satir düzenli ifadedir.",
+  "istisnalar": [
+    { "ad": "Tabloyu değiştir kutusu", "neden": "Sayfanın altındaki kutu kalkar; Ayarlar menüde (GECIS-PLANI §3).", "satir": "(banner-link|Tabloyu değiştir|Arayüz tabloya göre inşa edildi|Yeni bir Excel veya Sheets kaynağı yüklediğinizde)" },
+    { "ad": "Kaynak özeti kutusu", "neden": "Oku Ayarlar penceresini açıyordu; Ayarlar menüde (GECIS-PLANI §3).", "satir": "(quick-card|Kaynak özeti)" }
+  ]
+}
