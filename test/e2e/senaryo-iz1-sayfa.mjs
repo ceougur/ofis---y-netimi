@@ -14,6 +14,7 @@ import { chromium } from "playwright";
 import { createApp } from "../../server/app.mjs";
 import { buildXlsx } from "../../server/lib/xlsx-write.mjs";
 import { escClose } from "./esc-kapat.mjs";
+import { sayfaKutusunda } from "./ana-ekran-yardimci.mjs";
 
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "artifacts", "senaryo-iz1-sayfa");
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -128,7 +129,7 @@ try {
   const file = path.join(root, "Taksitler.xlsx");
   writeFileSync(file, buildXlsx([{ name: "Taksitler", columns: taksit[0], rows: taksit.slice(1).map(row => Object.fromEntries(taksit[0].map((head, i) => [head, row[i]]))) }]));
   await a.bringToFront();
-  await a.click("#hof-pages [data-add]");
+  await sayfaKutusunda(a, "[data-add]"); // 2.5.6 K2: + Sayfa, sayfa düğmesinin açılır kutusunda
   await a.waitForSelector("#hof-pages .hof-pages-menu:not([hidden])");
   await a.click('#hof-pages [data-add-source="excel"]');
   await a.waitForSelector(`${modal} .hof-drop input[type=file]`, { state: "attached" });
@@ -176,7 +177,7 @@ try {
   const bLoads2 = await loads(b);
   await a.bringToFront();
   await closeModals(a);
-  await a.click("#hof-pages .hof-page.is-current [data-remove-page]");
+  await sayfaKutusunda(a, ".hof-page.is-current [data-remove-page]"); // 2.5.6 K2: sayfalar açılır kutuda
   await a.waitForSelector(`${modal} [data-answer="yes"]`);
   await Promise.all([a.waitForEvent("load", { timeout: 30000 }), c.waitForEvent("load", { timeout: 30000 }).catch(() => {}), a.click(`${modal} [data-answer="yes"]`)]);
   await c.waitForSelector(".dynamic-table tbody tr", { timeout: 30000 }).catch(() => {});
