@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { TRUSTED_UPDATE_KEYS } from "../server/lib/update-keys.mjs";
 import { buildUpdatePackage, keyIdFor } from "./lib/update-package.mjs";
+import { assetVersionProblems } from "./asset-version.mjs";
 import { releaseGate, yapimAsamasiGate } from "./kanit.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -27,7 +28,7 @@ try {
   // YAPIM AŞAMASI kapısı (S100 = A, kullanıcı 10.11.2026): cari kâhininin YAPIM AŞAMASI listesi boş değilse (ya da okunamıyorsa) imzalı paket üretilmez.
   const gate = releaseGate();
   const yapim = yapimAsamasiGate();
-  const problems = [...gate.problems, ...yapim.problems];
+  const problems = [...gate.problems, ...yapim.problems, ...assetVersionProblems(root)];
   if (problems.length) throw new Error(`Doğrulanmamış commit'ten imzalı paket üretilmez:\n  - ${problems.join("\n  - ")}`);
   console.log(`✓ Doğrulama kapısı: ${gate.ci.commit.slice(0, 7)} CI YEŞİL, çalışma ağacı temiz, YAPIM AŞAMASI listesi boş`);
   const pem = values.anahtar ? readFileSync(values.anahtar, "utf8") : process.env.DESTEKOFIS_RELEASE_KEY_FILE ? readFileSync(process.env.DESTEKOFIS_RELEASE_KEY_FILE, "utf8") : process.env.DESTEKOFIS_RELEASE_KEY;

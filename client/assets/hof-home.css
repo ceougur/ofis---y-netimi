@@ -1,0 +1,5069 @@
+/* DestekOfis — yeni ana ekran (2.5.6). Bütün kurallar <html class="hof-home"> sınıfına bağlıdır; sınıfı hof-home.js koyar. Dosya hof-ui.css ve
+ * hof-devir.css'ten sonra yüklenir. Kapların sözleşmesi hof-home.js'in başında; kararlar docs/devir/ana-ekran-tasarim/YAPIM-TASARIMI.md.
+ *
+ * BÖLÜMLER: Y1 iskelet (yerleşim, ölçü, renk değişkenleri, kaydırma, dar ekran) → Y2 sol menü ve üst satır → Y3 kutular ve takvim → Y4 tablo → Y5 sağ
+ * panel. Her paket YALNIZ kendi bölümüne yazar; sonraki bölüm aynı seçiciyle öncekini ezer. Değişkenler (--home-…) Y1'dedir. */
+
+/* hof-home.js bu işareti görmezse sınıfı koymaz: CSS gelmediyse eski ekran bütün olarak açılır. */
+:root {
+  --hof-home-css: 1;
+}
+
+/* == Y1 == İSKELET ================================================================================================================= */
+
+/* ---------- Ölçü ve renk ---------- */
+html.hof-home {
+  /* yerleşim */
+  --home-menu: 104px; /* sol menü; .main-shell boşluğu da bundan */
+  --home-kenar: 24px; /* sağ kenar */
+  --home-ara: 16px; /* tablo kartı ile sağ kart arası, açık alanın üst ve sol iç boşluğu */
+  --home-alt: 18px;
+  --home-kart: 440px; /* sağ sütun */
+  --home-arama: 230px; /* tablo araması */
+  --home-ust: 64px; /* üst satır */
+  --home-arac: 36px; /* tablo başlığındaki düğmelerin boyu */
+  --home-kose: 16px;
+  /* zeminler */
+  --home-koyu: #0e2a23;
+  --home-zemin: #f1f6f3;
+  --home-kart-zemin: #fff;
+  --home-kart-cizgi: #dbe6e0;
+  --home-cizgi: #cddcd4;
+  --home-yumusak: #f6faf8;
+  /* koyu zemindeki yazı ve çerçeve */
+  --home-koyu-yazi: #d7e6df;
+  --home-koyu-soluk: #b4cfc3;
+  --home-koyu-cizgi: rgba(255, 255, 255, 0.16);
+  --home-koyu-dolgu: rgba(255, 255, 255, 0.06);
+  /* açık zemindeki yazı */
+  --home-yazi: #142b25;
+  --home-soluk: #4f635a;
+  --home-yesil: #1f6a50;
+  --home-yesil-koyu: #17563f;
+  --home-altin: #f0c674;
+  --home-altin-yazi: #2b1d00;
+  --home-uyari: #d5493a;
+  --home-gecikti: #ffb8ab; /* koyu zeminde gecikmiş */
+  --home-bugun: #f3cf83; /* koyu zeminde bugün */
+  /* modüller: sol menünün simgeleri ve renkli kutular aynı rengi kullanır */
+  --home-gorev: #2b66c9;
+  --home-mesaj: #0b7f80;
+  --home-cari: #1d7650;
+  --home-kasa: #9c620c;
+  --home-stok: #b04a1b;
+  --home-fatura: #6a48c0;
+  --home-cek: #b03a68;
+  --home-taksit: #4353b5;
+  --home-banka: #1f5f93;
+  --home-rapor: #2f6470;
+  --home-personel: #56658f;
+  --home-kilavuz: #5d6a66;
+  --home-ayar: #3b5a50;
+  --home-borc: #9a3636;
+}
+@media (max-width: 1700px) {
+  html.hof-home {
+    --home-kenar: 14px;
+    --home-ara: 12px;
+    --home-alt: 12px;
+    --home-kart: 310px;
+    --home-arama: 170px;
+    --home-ust: 60px;
+  }
+}
+@media (max-width: 1279px) {
+  html.hof-home {
+    --home-kart: 360px;
+    --home-arama: 150px;
+  }
+}
+
+/* ---------- Kabuk: sol menü + üst satır + içerik ---------- */
+html.hof-home #root > .min-h-screen {
+  min-height: 0;
+  background: var(--home-zemin) !important;
+}
+html.hof-home body {
+  background: var(--home-zemin);
+}
+html.hof-home .main-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--hof-arsiv-serit, 0px) - var(--hof-alt-serit, 0px));
+  margin-left: var(--home-menu);
+  background: var(--home-koyu);
+}
+/* Bulanık zemin, içindeki sabit konumlu menüyü (şirket listesi, sayfa menüsü) ekrana göre değil kendine göre konumlatır. */
+html.hof-home .topbar,
+html.hof-home .panel,
+html.hof-home .category-bar {
+  backdrop-filter: none;
+}
+html.hof-home .topbar {
+  flex: none;
+  gap: 12px;
+  box-sizing: border-box;
+  height: auto;
+  min-height: var(--home-ust);
+  padding: 10px var(--home-kenar) 10px 8px;
+  border: 0;
+  background: transparent;
+}
+html.hof-home .hof-home-top {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+html.hof-home .hof-home-top > div {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-width: 0;
+}
+html.hof-home .hof-home-top > .hof-home-top-company {
+  position: relative;
+}
+html.hof-home .hof-home-top > .hof-home-top-space {
+  flex: 1 1 0;
+}
+html.hof-home .hof-home-top > .hof-home-top-search {
+  flex: 0 1 360px;
+}
+html.hof-home .hof-home-top > div:empty:not(.hof-home-top-space) {
+  display: none;
+}
+
+/* Sol menü: her boyda aynı dar sütun; sığmazsa kendi içinde kayar. */
+html.hof-home .sidebar {
+  box-sizing: border-box;
+  width: var(--home-menu);
+  padding: 10px 0;
+  border: 0;
+  background: var(--home-koyu);
+  box-shadow: none;
+}
+html.hof-home .sidebar > nav,
+html.hof-home .sidebar .sidebar-bottom {
+  display: none; /* paketin gizli düğmeleri ve durum kartı: DOM'da kalır, bilgisi sayfa seçicide */
+}
+
+/* ---------- İçerik ızgarası: dar ekran, geniş serbest sayfa ve subgrid'siz tarayıcı için temel düzen ----------
+ * Koyu alan (kutular, takvim) üstte; altındaki açık alanı ::before çizer. */
+html.hof-home .content-wrap {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: [bas] 8px [koyu] calc(var(--home-ara) - 8px) [a] auto [b] minmax(0, 1fr) [son] var(--home-kenar) [bit];
+  grid-template-rows: [kutu] auto [bant] auto [isik] var(--home-ara) [oncelik] auto [ust] auto [tablo] 1fr [alt] var(--home-alt) [bitti];
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none !important;
+  min-height: 0;
+  padding: 0 !important;
+}
+html.hof-home .content-wrap::before {
+  content: "";
+  grid-area: isik / bas / bitti / bit;
+  border-radius: 22px 0 0 0;
+  background: var(--home-zemin);
+}
+html.hof-home .content-wrap > * {
+  grid-column: a / son;
+  grid-row: oncelik;
+  min-width: 0;
+  margin: 0;
+}
+html.hof-home .content-wrap > .welcome-row {
+  grid-area: kutu / koyu / kutu / son;
+  margin: 0 0 12px;
+}
+/* #root: hof-ui.css başlık satırının ardındaki ilk bölüme kimlikli bir kuralla 18 px boşluk veriyor. */
+html.hof-home #root .content-wrap > .hof-home-strip {
+  grid-area: bant / koyu / bant / son;
+  margin: 0;
+}
+html.hof-home .hof-home-strip > .hof-payment-promises {
+  margin: 0 0 12px;
+}
+/* K13: "Bu ay içinde ödeme günü olan kayıtlar" tablonun üstünde ince satır. */
+html.hof-home .content-wrap > .priority-banner {
+  grid-row: oncelik;
+  margin: 0 0 10px;
+  padding: 7px 12px;
+}
+html.hof-home .content-wrap > .bottom-grid {
+  display: none; /* "Kaynak özeti" ve "Tabloyu değiştir": ikisi de Ayarlar'ı açıyordu; Ayarlar menüde */
+}
+html.hof-home .content-wrap > .hof-home-pages {
+  grid-area: ust / a;
+  z-index: 8;
+  align-self: center;
+  max-width: 46vw;
+  margin: 0 12px 10px 0;
+}
+html.hof-home .hof-home-pages:empty {
+  display: none;
+}
+html.hof-home .content-wrap > .category-bar {
+  z-index: 7;
+  display: flex;
+  grid-area: ust / b;
+  flex-wrap: wrap;
+  align-items: center;
+  align-self: center;
+  gap: 4px 12px;
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+html.hof-home .content-wrap > .category-bar > .category-tabs {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 2px 0;
+}
+html.hof-home .content-wrap > .category-bar > .hof-section-tabs {
+  flex: 1 1 100%;
+  margin: 0;
+}
+/* Tek sekmede kutu gizlidir (hof-ui.css'teki kuralın aynısı; yukarıdaki display:flex onu ezmesin). */
+html.hof-home body:not(.hof-free-mode) .content-wrap > .category-bar:not(:has(> .category-tabs:not(.hof-category-tabs) > .category-tab ~ .category-tab)) {
+  display: none;
+}
+
+/* ---------- Tablo kartı ve sağ sütun: temel düzen ---------- */
+html.hof-home .workspace-grid {
+  display: grid;
+  grid-area: tablo / a / tablo / son;
+  grid-template-columns: minmax(0, 1fr) !important;
+  align-items: start;
+  gap: 0;
+  width: auto;
+  min-height: 0;
+}
+html.hof-home .workspace-grid > .panel {
+  border-color: var(--home-kart-cizgi);
+  border-radius: var(--home-kose);
+  background: var(--home-kart-zemin);
+  box-shadow: none;
+}
+html.hof-home .workspace-grid > .cases-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+html.hof-home .cases-panel > .panel-heading {
+  padding: 8px 12px;
+  border: 0;
+}
+/* Tek sekmede başlıkta yan yana: tablo adı, sekme adı, kalem. Yer daralınca önce sekme adı, sonra tablo adı kısalır; kalem hep tıklanır. */
+html.hof-home .cases-panel > .panel-heading > :first-child {
+  overflow: hidden;
+}
+html.hof-home .cases-panel > .panel-heading > :has(> .hof-tab-single) > .panel-title {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+html.hof-home .cases-panel > .panel-heading .hof-tab-single {
+  min-width: 28px;
+}
+html.hof-home .cases-panel > .toolbar {
+  padding: 0 12px 8px;
+}
+html.hof-home .cases-panel > .dynamic-table-wrap {
+  border: 0;
+  border-top: 1px solid var(--home-kart-cizgi);
+  border-radius: 0;
+  box-shadow: none;
+}
+html.hof-home .cases-panel > .hof-hscroll {
+  margin: 0;
+  border-width: 1px 0 0;
+  border-radius: 0;
+}
+html.hof-home .hof-home-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  min-width: 0;
+  padding: 5px 12px;
+  border-top: 1px solid var(--home-kart-cizgi);
+  background: var(--home-yumusak);
+}
+html.hof-home .hof-home-foot:empty {
+  display: none;
+}
+html.hof-home .hof-home-foot > #hof-summary {
+  flex: 1 1 260px;
+  gap: 8px;
+  min-width: 0;
+  height: 32px;
+  margin: 0;
+}
+html.hof-home .hof-home-foot > #hof-summary .hof-summary-card {
+  flex: 0 1 auto;
+  padding: 0 8px;
+  box-shadow: none;
+}
+html.hof-home .hof-home-foot > #hof-summary .hof-summary-icon {
+  display: none;
+}
+html.hof-home .hof-home-foot > #hof-pager {
+  flex: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+}
+html.hof-home .cases-panel > .panel-footer {
+  padding: 3px 12px 5px;
+  background: var(--home-yumusak);
+}
+/* Serbest (Boş) sayfada sayfalama ve kayıt sayısı gizlidir (sayı sayfanın kendi satırında yazar); özet de boşsa alt satır hiç çıkmaz. */
+html.hof-home body.hof-free-mode .hof-home-foot > #hof-pager,
+html.hof-home body.hof-free-mode .hof-home-foot > #hof-foot-count,
+html.hof-home body.hof-free-mode .hof-home-foot:not(:has(> #hof-summary:not(.is-empty))) {
+  display: none;
+}
+
+/* Sağ sütun: sekme şeridi kartın başı, altında açık panel. Kart Özeti React'indir; yalnız gizlenir. */
+html.hof-home .hof-home-side-tabs {
+  display: flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 48px;
+  margin-top: var(--home-ara);
+  padding: 0 10px;
+  overflow-x: auto;
+  border: 1px solid var(--home-kart-cizgi);
+  border-radius: var(--home-kose) var(--home-kose) 0 0;
+  background: var(--home-kart-zemin);
+  scrollbar-width: none;
+}
+html.hof-home .hof-home-tab {
+  flex: none;
+  padding: 2px 12px 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--home-soluk);
+  font: 600 14px/1.2 var(--do-font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+html.hof-home .hof-home-tab[hidden] {
+  display: none;
+}
+html.hof-home .hof-home-tab > b {
+  margin-left: 5px;
+  font-size: 13px;
+  font-weight: 500;
+}
+html.hof-home .hof-home-tab[aria-selected="true"] {
+  border-bottom-color: var(--home-yesil);
+  color: var(--home-yesil-koyu);
+}
+html.hof-home .hof-home-tab:focus-visible {
+  outline: 2px solid var(--home-yesil);
+  outline-offset: -4px;
+}
+html.hof-home .workspace-grid > .detail-panel,
+html.hof-home .hof-home-side-panels {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid var(--home-kart-cizgi);
+  border-top: 0;
+  border-radius: 0 0 var(--home-kose) var(--home-kose);
+  background: var(--home-kart-zemin);
+}
+html.hof-home .hof-home-panel {
+  padding: 14px;
+}
+html.hof-home:not([data-hof-side="card"]) .workspace-grid > .detail-panel,
+html.hof-home[data-hof-side="card"] .hof-home-side-panels {
+  display: none;
+}
+/* Kart kendi içinde kayar; alanların ikinci bir kaydırması olmaz. */
+html.hof-home .detail-panel .dynamic-detail-grid {
+  max-height: none;
+}
+
+/* ---------- Excel yokken: kutular ve kartlar yerinde, tablonun yerinde gri iz ve başlangıç kartı ---------- */
+html.hof-home .hof-home-empty-head,
+html.hof-home .hof-home-empty-ghost {
+  display: none;
+}
+html.hof-home.hof-no-data .hof-home-empty-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  box-sizing: border-box;
+  padding: 8px 16px;
+  color: var(--home-soluk);
+  font: 500 13.5px/1.3 var(--do-font);
+}
+html.hof-home.hof-no-data .hof-home-empty-head strong {
+  color: var(--home-yesil-koyu);
+  font: 700 15px/1.3 var(--do-font);
+}
+html.hof-home.hof-no-data .cases-panel > :not(.hof-home-empty-head):not(.hof-home-empty-ghost) {
+  display: none !important;
+}
+/* Boş tablonun izi: yalnız gri çizgiler (yazı ve sayı yok). */
+html.hof-home.hof-no-data .hof-home-empty-ghost {
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;
+  border-top: 1px solid var(--home-kart-cizgi);
+  background:
+    linear-gradient(rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.65)),
+    repeating-linear-gradient(90deg, #fff 0 14px, rgba(255, 255, 255, 0) 14px 84px, #fff 84px 118px),
+    repeating-linear-gradient(#fff 0 13px, #e6eeea 13px 22px, #fff 22px 35px, #edf2ef 35px 36px);
+}
+html.hof-home #root .content-wrap > #hof-start {
+  z-index: 6;
+  grid-area: tablo / a / tablo / son;
+  align-content: start;
+  box-sizing: border-box;
+  min-height: 0;
+  margin: 53px 1px 1px;
+  padding: 22px 24px;
+}
+html.hof-home .hof-start-card {
+  width: min(940px, 100%);
+  padding: 28px 32px 22px;
+  border-radius: 24px;
+  box-shadow: 0 30px 60px -28px rgba(16, 53, 43, 0.45), 0 4px 14px -8px rgba(16, 53, 43, 0.25);
+}
+html.hof-home .hof-start-card h2 {
+  max-width: none;
+  font-size: 25px;
+}
+html.hof-home .hof-start-card > p {
+  max-width: none;
+}
+@media (max-width: 1099px) {
+  html.hof-home.hof-no-data .workspace-grid > .cases-panel {
+    display: none; /* tek sütunda başlangıç kartı kendi satırında; iz ve üst üste binme olmaz */
+  }
+  html.hof-home #root .content-wrap > #hof-start {
+    grid-row: ust;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* ---------- 1100 px ve üstü: ekran sabit, tablo ve kart kendi içinde kayar ---------- */
+/* Kolonu elle genişletilen tabloda başlıklar "relative" oluyor (hof-ui.css .hof-sized); tablo kendi içinde kayınca başlık satırı üstte kalmalı. */
+html.hof-home .dynamic-table.hof-sized thead th {
+  position: sticky;
+}
+@media (min-width: 1100px) {
+  html.hof-home .main-shell {
+    height: calc(100vh - var(--hof-arsiv-serit, 0px) - var(--hof-alt-serit, 0px));
+    min-height: 0;
+  }
+  /* Olağanda taşmaz; çok alçak ekranda (kutular + şeritler + tablonun en az boyu sığmazsa) burası kayar, hiçbir şey erişilmez kalmaz. */
+  html.hof-home .content-wrap {
+    grid-template-rows: [kutu] auto [bant] auto [isik] var(--home-ara) [oncelik] auto [ust] auto [tablo] minmax(260px, 1fr) [alt] var(--home-alt) [bitti];
+    overflow: auto;
+  }
+  html.hof-home body:not(.hof-free-wide) .workspace-grid {
+    grid-template-columns: minmax(0, 1fr) var(--home-kart) !important;
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: stretch;
+    column-gap: var(--home-ara);
+  }
+  html.hof-home body:not(.hof-free-wide) .workspace-grid > .cases-panel {
+    grid-area: 1 / 1 / 3 / 2;
+    min-height: 0;
+  }
+  html.hof-home body:not(.hof-free-wide) .workspace-grid > .hof-home-side-tabs {
+    grid-area: 1 / 2;
+    margin-top: 0;
+  }
+  html.hof-home body:not(.hof-free-wide) .workspace-grid > .detail-panel,
+  html.hof-home body:not(.hof-free-wide) .workspace-grid > .hof-home-side-panels {
+    grid-area: 2 / 2;
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+  html.hof-home body:not(.hof-free-wide) .cases-panel > .dynamic-table-wrap,
+  html.hof-home body:not(.hof-free-wide) .cases-panel > #hof-free {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+  }
+  html.hof-home body:not(.hof-free-wide) .cases-panel > :not(.dynamic-table-wrap):not(#hof-free):not(.hof-home-empty-ghost) {
+    flex: none;
+  }
+  html.hof-home body:not(.hof-free-wide) #root .content-wrap > #hof-start {
+    margin-right: calc(var(--home-kart) + var(--home-ara) + 1px);
+    overflow: auto;
+  }
+  /* Kendi içinde kayan geniş tabloda dikey çubuk görünür; yatayın yerine alttaki çubuk durur (hof-ui.css ikisini de gizliyordu). */
+  html.hof-home .dynamic-table-wrap.hof-wide {
+    scrollbar-width: auto;
+  }
+  html.hof-home .cases-panel > .hof-hscroll {
+    position: relative; /* tablonun altında kendi satırında; ekranın altına yapışması gerekmez */
+  }
+  html.hof-home .dynamic-table-wrap::-webkit-scrollbar {
+    width: 11px;
+    height: 0;
+  }
+  html.hof-home .dynamic-table-wrap::-webkit-scrollbar-thumb {
+    border: 3px solid #fff;
+    border-radius: 999px;
+    background: #b7cfc2;
+  }
+}
+
+/* ---------- 1100 px ve üstü + subgrid: sayfa seçici, sekmeler, arama ve düğmeler tablonun TEK başlık satırında ----------
+ * Üçü ayrı ebeveynde olduğundan ortak kolon ölçüsü içerik ızgarasından gelir. Satırlar: ad (değiştirilebilen başlıklar) · ust (başlık satırı) ·
+ * alt (alt tablolar) · suz (icra süzgeci) · tablo · kay (yana kaydırma) · ayak (özet + sayfalama) · dip (kaynak bilgisi). Kullanılmayan satır 0 px. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 1100px) {
+    html.hof-home body:not(.hof-free-wide) .content-wrap {
+      grid-template-columns: [bas] 8px [koyu] calc(var(--home-ara) - 8px) [a] fit-content(26%) [b] minmax(0, 1fr) [c] auto [d] repeat(5, auto) [bos] var(--home-ara) [kart] var(--home-kart) [son] var(--home-kenar) [bit];
+      grid-template-rows: [kutu] auto [bant] auto [isik] var(--home-ara) [oncelik] auto [ad] auto [ust] auto [alt] auto [suz] auto [tablo] minmax(170px, 1fr) [kay] auto [ayak] auto [dip] auto [bosluk] var(--home-alt) [bitti];
+    }
+    html.hof-home body:not(.hof-free-wide) .content-wrap > .hof-home-pages {
+      align-self: center;
+      max-width: none;
+      margin: 8px 10px 8px 12px;
+    }
+    /* Sekme kutusu kendi yer tutmaz: sekmeler, alt tablolar ve başlığı ızgaranın hücrelerine oturur. */
+    html.hof-home body:not(.hof-free-wide) .content-wrap > .category-bar {
+      display: contents;
+    }
+    html.hof-home body:not(.hof-free-mode) .content-wrap > .category-bar:not(:has(> .category-tabs:not(.hof-category-tabs) > .category-tab ~ .category-tab)) {
+      display: none;
+    }
+    html.hof-home body:not(.hof-free-wide) .category-bar > .category-heading {
+      z-index: 7;
+      grid-area: ad / a;
+      align-self: center;
+      margin: 6px 12px 0;
+      white-space: nowrap;
+    }
+    html.hof-home body:not(.hof-free-wide) .category-bar > .category-tabs {
+      z-index: 7;
+      grid-area: ust / b;
+      align-self: center;
+      min-width: 0;
+      margin: 0 8px 0 0;
+    }
+    html.hof-home body.hof-free-mode:not(.hof-free-wide) .category-bar > .category-tabs {
+      grid-column: b / bos; /* serbest sayfada başlık düğmeleri yoktur */
+    }
+    html.hof-home body:not(.hof-free-wide) .category-bar > .hof-section-tabs {
+      z-index: 7;
+      grid-area: alt / a / alt / bos;
+      margin: 0 12px 8px;
+    }
+    html.hof-home body:not(.hof-free-wide) .workspace-grid {
+      grid-area: ad / a / bosluk / son;
+      grid-template-columns: subgrid !important;
+      grid-template-rows: subgrid;
+      gap: 0;
+    }
+    html.hof-home body:not(.hof-free-wide) .workspace-grid > .cases-panel {
+      display: grid;
+      grid-area: 1 / a / -1 / bos;
+      grid-template-columns: subgrid;
+      grid-template-rows: subgrid;
+    }
+    html.hof-home body:not(.hof-free-wide) .cases-panel > * {
+      grid-column: 1 / -1;
+    }
+    /* Başlık: ilk kutusu (tablo adı) tek sekmede sekmelerin yerinde, çok sekmede üstteki "ad" satırında; düğmeler DOM sırasıyla d hücrelerinde. */
+    html.hof-home body:not(.hof-free-wide) .cases-panel > .panel-heading {
+      display: grid;
+      grid-area: ad / b / alt / bos;
+      grid-template-columns: subgrid;
+      grid-template-rows: subgrid;
+      align-items: center;
+      gap: 0;
+      padding: 0 12px 0 0;
+      container-type: normal;
+    }
+    html.hof-home body:not(.hof-free-wide) .cases-panel > .panel-heading > * {
+      grid-row: 2;
+      margin: 0 0 0 6px;
+    }
+    html.hof-home body:not(.hof-free-wide) .cases-panel > .panel-heading > :first-child {
+      grid-area: 2 / 1;
+      min-width: 0;
+      margin: 0;
+    }
+    html.hof-home body:not(.hof-free-wide) .content-wrap:has(> .category-bar > .category-tabs:not(.hof-category-tabs) > .category-tab ~ .category-tab) .panel-heading > :first-child {
+      grid-area: 1 / 1 / 2 / -1;
+      margin: 6px 0 0;
+    }
+    html.hof-home body:not(.hof-free-wide) .panel-heading > :nth-child(2) { grid-column: 3; }
+    html.hof-home body:not(.hof-free-wide) .panel-heading > :nth-child(3) { grid-column: 4; }
+    html.hof-home body:not(.hof-free-wide) .panel-heading > :nth-child(4) { grid-column: 5; }
+    html.hof-home body:not(.hof-free-wide) .panel-heading > :nth-child(5) { grid-column: 6; }
+    html.hof-home body:not(.hof-free-wide) .panel-heading > :nth-child(6) { grid-column: 7; }
+    html.hof-home body:not(.hof-free-wide) .cases-panel > .toolbar {
+      z-index: 1;
+      grid-area: ust / c;
+      align-items: center;
+      padding: 8px 0;
+      container-type: normal;
+    }
+    html.hof-home body:not(.hof-free-wide) .cases-panel > .toolbar .search-field {
+      flex: none;
+      box-sizing: border-box;
+      width: var(--home-arama);
+      height: var(--home-arac);
+      min-height: 0;
+      padding-bottom: 0 !important;
+    }
+    html.hof-home body:not(.hof-free-wide) .cases-panel > .toolbar .search-field input {
+      padding-right: 0 !important;
+    }
+    html.hof-home body:not(.hof-free-wide) .cases-panel > .toolbar .search-field kbd,
+    html.hof-home body:not(.hof-free-wide) .cases-panel > .toolbar .smart-search-hint {
+      display: none; /* dar kutuda yazının üstüne biner; kısayol kutunun ipucundadır */
+    }
+    html.hof-home body:not(.hof-free-wide) .cases-panel > .filter-strip { grid-row: suz; }
+    html.hof-home body:not(.hof-free-wide) .cases-panel > .dynamic-table-wrap { grid-row: tablo; }
+    html.hof-home body:not(.hof-free-wide) .cases-panel > #hof-free { grid-row: suz / ayak; }
+    html.hof-home body:not(.hof-free-wide) .cases-panel > .hof-hscroll { grid-row: kay; }
+    html.hof-home body:not(.hof-free-wide) .cases-panel > .hof-home-foot { grid-row: ayak; }
+    html.hof-home body:not(.hof-free-wide) .cases-panel > .panel-footer { grid-row: dip; }
+    html.hof-home body:not(.hof-free-wide) .cases-panel > .hof-home-empty-head { grid-row: ad / alt; }
+    html.hof-home body:not(.hof-free-wide) .cases-panel > .hof-home-empty-ghost { grid-row: alt / bosluk; }
+    html.hof-home body:not(.hof-free-wide) #root .content-wrap > #hof-start {
+      grid-area: ad / a / bosluk / bos;
+      margin-right: 1px;
+    }
+    html.hof-home body:not(.hof-free-wide) .workspace-grid > .hof-home-side-tabs {
+      grid-area: ad / kart / alt / son;
+    }
+    html.hof-home body:not(.hof-free-wide) .workspace-grid > .detail-panel,
+    html.hof-home body:not(.hof-free-wide) .workspace-grid > .hof-home-side-panels {
+      grid-area: alt / kart / -1 / son;
+    }
+  }
+}
+/* 1700 px ve altında "Dışa Aktar" yalnız simgedir (adı ipucunda ve ekran okuyucuda). */
+@media (max-width: 1700px) {
+  html.hof-home .cases-panel > .panel-heading > #hof-toolbar-export {
+    justify-content: center;
+    width: 34px;
+    padding: 0;
+  }
+  html.hof-home .cases-panel > .panel-heading > #hof-toolbar-export span {
+    display: none;
+  }
+}
+
+/* ---------- 1099 px ve altı: tek sütun, sayfa kayar, kart tablonun altında ---------- */
+@media (max-width: 1099px) {
+  html.hof-home .main-shell {
+    margin-bottom: var(--hof-alt-serit, 0px); /* lisans şeridi sayfanın sonunu örtmesin */
+  }
+  html.hof-home .sidebar {
+    bottom: var(--hof-alt-serit, 0px);
+  }
+  html.hof-home .hof-home-top,
+  html.hof-home .topbar {
+    gap: 8px;
+  }
+  html.hof-home .hof-home-pages .hof-pages-list {
+    max-width: 38vw;
+  }
+}
+/* ---------- 720 px ve altı: menü çekmece (☰, React'in sidebar-open sınıfı); zil ve arama görünür ---------- */
+@media (max-width: 720px) {
+  html.hof-home {
+    --home-kenar: 10px;
+    --home-ara: 10px;
+  }
+  html.hof-home .main-shell {
+    margin-left: 0;
+  }
+  html.hof-home .topbar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  html.hof-home .hof-home-top {
+    flex-wrap: wrap;
+    gap: 8px;
+    order: 5;
+    flex-basis: 100%;
+  }
+  html.hof-home .hof-home-top > .hof-home-top-space {
+    display: none;
+  }
+  html.hof-home .hof-home-top > .hof-home-top-company,
+  html.hof-home .hof-home-top > .hof-home-top-search {
+    flex: 1 1 45%;
+  }
+  html.hof-home .topbar .top-actions > .icon-button {
+    display: grid;
+  }
+  html.hof-home .topbar .mobile-menu {
+    color: var(--home-koyu-yazi);
+  }
+  html.hof-home .content-wrap > .hof-home-pages {
+    grid-column: a / son;
+    max-width: none;
+    margin-right: 0;
+  }
+  html.hof-home .hof-home-pages .hof-pages-list {
+    max-width: none;
+  }
+  html.hof-home .content-wrap > .category-bar {
+    grid-row: ust2;
+    grid-column: a / son;
+  }
+  html.hof-home .content-wrap {
+    grid-template-rows: [kutu] auto [bant] auto [isik] var(--home-ara) [oncelik] auto [ust] auto [ust2] auto [tablo] 1fr [alt] var(--home-alt) [bitti];
+  }
+}
+
+/* ---------- Yazdırma: ekran sabitliği ve iç kaydırma kalkar, tablo bütün satırlarıyla basılır ---------- */
+@media print {
+  html.hof-home .main-shell,
+  html.hof-home .content-wrap,
+  html.hof-home .workspace-grid > .cases-panel,
+  html.hof-home .workspace-grid > .detail-panel,
+  html.hof-home .workspace-grid > .hof-home-side-panels,
+  html.hof-home .cases-panel > .dynamic-table-wrap,
+  html.hof-home .cases-panel > #hof-free {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
+
+/* == Y1 SON == */
+
+
+
+/* Şirket menüsünün altındaki bağlantı düğmeyle aynı görünür (menü artık sol menünün içinde değil). */
+html.hof-home .hof-session-foot > .hof-session-manage {
+  padding: 6px 8px;
+  border-radius: 8px;
+  color: var(--home-soluk);
+  font: 600 12.5px/1.3 var(--do-font);
+  text-decoration: none;
+}
+html.hof-home .hof-session-foot > .hof-session-manage:hover {
+  background: var(--home-yumusak);
+}
+
+/* == Y2 == SOL MENÜ VE ÜST SATIR =================================================================================================== */
+
+/* ---------- Sol menü: her ekran boyunda aynı dar sütun; simge üstte, ad altında ----------
+ * Kalemler yüksekliği eşit paylaşır (en çok 70 px); ekran alçaldıkça yalnız simge küçülür, hiçbir kalem düşmez. */
+html.hof-home .sidebar {
+  padding: 12px 0 10px;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+/* Marka: kutusuz D, yanında iki satır ad, altında ofisin değiştirebildiği alt başlık, ince çizgi. Düğümler React'in: yerlerini CSS verir. */
+html.hof-home .sidebar .brand-lockup {
+  position: relative;
+  display: grid;
+  flex: none;
+  grid-template-columns: 1fr auto auto 1fr; /* uzun alt başlık simge ile adın arasını açmasın */
+  align-items: center;
+  gap: 4px 0;
+  padding: 5px 1px 9px;
+}
+html.hof-home .sidebar .brand-lockup::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  bottom: 0;
+  left: 12px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+}
+html.hof-home .sidebar .brand-lockup > div:not(.brand-mark) {
+  display: contents;
+}
+html.hof-home .sidebar .brand-mark {
+  grid-column: 2;
+  width: 26.5px;
+  height: 28px;
+  border-radius: 0;
+  background: url("/assets/brand/destekofis-d.svg") center / contain no-repeat !important;
+  box-shadow: none !important;
+}
+html.hof-home .sidebar .brand-title {
+  grid-column: 3;
+  margin: 0 0 0 7px;
+  font-size: 0; /* "DestekOfis" yazısı ekran okuyucuda ve belgede kalır; görünen iki satır aşağıda */
+  line-height: 0;
+}
+html.hof-home .sidebar .brand-title::before,
+html.hof-home .sidebar .brand-title::after {
+  display: block;
+  font: 800 16px/16.5px Manrope, "DM Sans", sans-serif;
+  letter-spacing: -0.035em;
+}
+html.hof-home .sidebar .brand-title::before {
+  content: "Destek";
+  content: "Destek" / "";
+  color: #fff;
+}
+html.hof-home .sidebar .brand-title::after {
+  content: "Ofis";
+  content: "Ofis" / "";
+  color: #f0cf86;
+}
+html.hof-home .sidebar .brand-subtitle {
+  display: -webkit-box;
+  grid-column: 1 / -1;
+  justify-self: center;
+  overflow: hidden;
+  max-width: 102px;
+  margin: 0;
+  color: #a9c4b9 !important;
+  font: 400 11px/13px var(--do-font);
+  letter-spacing: -0.015em;
+  text-align: center;
+  text-wrap: balance;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+/* İki kalem: alt başlığınki markanın sağında, menü adlarınınki çizginin üstünde; yazının yerini kaydırmaz. */
+html.hof-home .sidebar .brand-subtitle > .hof-label-pencil,
+html.hof-home #hof-sidecard .hof-sidecard-edit {
+  position: absolute;
+  right: 2px;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: 0;
+  border-radius: 7px;
+  background: #24473c;
+  box-shadow: none;
+  color: #fff;
+}
+html.hof-home .sidebar .brand-subtitle > .hof-label-pencil {
+  bottom: 12px;
+}
+html.hof-home #hof-sidecard .hof-sidecard-edit {
+  z-index: 3;
+  top: -10px;
+  opacity: 0;
+}
+html.hof-home .sidebar:hover #hof-sidecard .hof-sidecard-edit,
+html.hof-home .sidebar:focus-within #hof-sidecard .hof-sidecard-edit,
+html.hof-home #hof-sidecard .hof-sidecard-edit:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  html.hof-home #hof-sidecard .hof-sidecard-edit {
+    opacity: 0.7;
+  }
+}
+html.hof-home .sidebar .brand-subtitle > .hof-label-pencil:is(:hover, :focus-visible),
+html.hof-home #hof-sidecard .hof-sidecard-edit:is(:hover, :focus-visible) {
+  background: #f0cf86;
+  color: var(--home-altin-yazi);
+}
+html.hof-home .sidebar .hof-sidecard-edit > svg,
+html.hof-home .sidebar .hof-label-pencil > svg {
+  width: 12px;
+  height: 12px;
+}
+
+html.hof-home #hof-sidecard {
+  position: relative;
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  margin: 0;
+  padding: 8px 2px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+/* Başlık yalnız ofis değiştirmişse görünür (hof-workspace.js "has-title"); DOM'da sonda, yeri üstte. */
+html.hof-home #hof-sidecard .hof-sidecard-head {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: block;
+}
+html.hof-home #hof-sidecard .hof-sidecard-label {
+  display: none;
+}
+html.hof-home #hof-sidecard.has-title {
+  padding-top: 22px;
+}
+html.hof-home #hof-sidecard.has-title .hof-sidecard-label {
+  display: block;
+  margin: 0;
+  padding: 6px 6px 0;
+  color: var(--home-koyu-yazi);
+  font: 600 11px/13px var(--do-font);
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: none;
+}
+html.hof-home #hof-sidecard button.hof-side-item,
+html.hof-home #hof-sidecard > #hof-side-settings {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  min-height: calc(var(--home-simge-boy) + var(--home-kalem-yazi)); /* çekmecede kullanıcı kutusu açıkken de adla simge üst üste binmez */
+  max-height: 70px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--home-koyu-yazi);
+  font: 500 12px/var(--home-kalem-yazi) var(--do-font);
+  letter-spacing: -0.015em;
+  text-align: center;
+  transition: background-color 0.12s ease;
+}
+html.hof-home #hof-sidecard button.hof-side-item:hover,
+html.hof-home #hof-sidecard > #hof-side-settings:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+html.hof-home #hof-sidecard button:focus-visible {
+  outline: 2px solid #f0cf86;
+  outline-offset: -2px;
+  box-shadow: none;
+}
+html.hof-home #hof-sidecard .hof-side-icon,
+html.hof-home #hof-sidecard > #hof-side-settings > svg {
+  box-sizing: border-box;
+  flex: none;
+  width: var(--home-simge-boy);
+  height: var(--home-simge-boy);
+  border-radius: 28%;
+  background: var(--home-renk, var(--home-ayar));
+  color: #fff;
+}
+html.hof-home #hof-sidecard .hof-side-icon > svg {
+  width: var(--home-cizgi-simge);
+  height: var(--home-cizgi-simge);
+}
+html.hof-home #hof-sidecard > #hof-side-settings > svg {
+  padding: calc((var(--home-simge-boy) - var(--home-cizgi-simge)) / 2);
+  stroke-width: 1.8;
+}
+html.hof-home #hof-sidecard .hof-side-text,
+html.hof-home #hof-sidecard > #hof-side-settings > span {
+  flex: none;
+  overflow: hidden;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Modülün rengi: menü kalemi (data-action) ve + Yeni satırı (data-module) aynı değişkeni kullanır. */
+html.hof-home .hof-side-item[data-action="tasks"],
+html.hof-home .hof-new-icon[data-module="tasks"] {
+  --home-renk: var(--home-gorev);
+}
+html.hof-home .hof-side-item[data-action="messages"] {
+  --home-renk: var(--home-mesaj);
+}
+html.hof-home .hof-side-item[data-action="accounts"],
+html.hof-home .hof-new-icon[data-module="accounts"] {
+  --home-renk: var(--home-cari);
+}
+html.hof-home .hof-side-item[data-action="cash"] {
+  --home-renk: var(--home-kasa);
+}
+html.hof-home .hof-side-item[data-action="stock"],
+html.hof-home .hof-new-icon[data-module="stock"] {
+  --home-renk: var(--home-stok);
+}
+html.hof-home .hof-side-item[data-action="invoices"],
+html.hof-home .hof-new-icon[data-module="invoices"] {
+  --home-renk: var(--home-fatura);
+}
+html.hof-home .hof-side-item[data-action="cheques"],
+html.hof-home .hof-new-icon[data-module="cheques"] {
+  --home-renk: var(--home-cek);
+}
+html.hof-home .hof-side-item[data-action="plans"],
+html.hof-home .hof-new-icon[data-module="plans"] {
+  --home-renk: var(--home-taksit);
+}
+html.hof-home .hof-side-item[data-action="bank"],
+html.hof-home .hof-new-icon[data-module="bank"] {
+  --home-renk: var(--home-banka);
+}
+html.hof-home .hof-side-item[data-action="liens"] {
+  --home-renk: var(--home-borc);
+}
+html.hof-home .hof-side-item[data-action="analytics"] {
+  --home-renk: var(--home-rapor);
+}
+html.hof-home .hof-side-item[data-action="reports"] {
+  --home-renk: var(--home-personel);
+}
+html.hof-home .hof-side-item[data-action="guide"] {
+  --home-renk: var(--home-kilavuz);
+}
+html.hof-home #hof-sidecard .hof-badge {
+  position: absolute;
+  top: 0;
+  left: calc(50% + 9px);
+  min-width: 0;
+  padding: 1px 6px;
+  border-radius: 9px;
+  background: var(--home-altin);
+  color: #3a2700;
+  font: 700 11.5px/1.4 var(--do-font);
+  letter-spacing: 0;
+}
+html.hof-home #hof-sidecard .hof-badge.hof-badge-danger {
+  background: var(--home-uyari);
+  color: #fff;
+}
+
+/* ---------- Kullanıcı düğmesi (sol altta) ve açılan kutusu ---------- */
+html.hof-home #hof-sidecard .hof-user {
+  position: static;
+  display: block;
+  flex: none;
+  margin: auto 0 0;
+  padding: 6px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+html.hof-home #hof-sidecard .hof-user-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 4px 0 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--home-koyu-yazi);
+  font: 500 12px/14px var(--do-font);
+  cursor: pointer;
+}
+html.hof-home #hof-sidecard .hof-user-role {
+  overflow: hidden;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html.hof-home #hof-sidecard .hof-user-toggle > .hof-user-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  background: #2f8465;
+  font: 700 14px/1 var(--do-font);
+}
+html.hof-home #hof-sidecard .hof-user-toggle:hover {
+  color: #fff;
+}
+html.hof-home #hof-sidecard .hof-user-toggle:is(:hover, :focus-visible) > .hof-user-avatar {
+  box-shadow: 0 0 0 2px var(--home-koyu), 0 0 0 3px rgba(255, 255, 255, 0.35);
+}
+html.hof-home #hof-sidecard .hof-user.is-open > .hof-user-toggle {
+  color: #fff;
+}
+html.hof-home #hof-sidecard .hof-user.is-open > .hof-user-toggle > .hof-user-avatar {
+  box-shadow: 0 0 0 2px var(--home-koyu), 0 0 0 4px #f0cf86;
+}
+html.hof-home #hof-sidecard .hof-user:not(.is-open) > .hof-user-panel {
+  display: none;
+}
+/* Ekrana sabit: sol menü kendi içinde kayan dar bir sütun, "absolute" kutu orada kesilirdi. */
+html.hof-home #hof-sidecard .hof-user-panel {
+  position: fixed;
+  z-index: 9;
+  bottom: calc(12px + var(--hof-alt-serit, 0px));
+  left: calc(var(--home-menu) + 8px);
+  box-sizing: border-box;
+  width: 264px;
+  max-height: calc(100vh - 24px - var(--hof-arsiv-serit, 0px) - var(--hof-alt-serit, 0px));
+  overflow: auto;
+  padding: 8px;
+  border: 1px solid var(--home-cizgi);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 24px 48px -14px rgba(8, 28, 22, 0.5);
+  color: var(--home-yazi);
+  text-align: left;
+}
+html.hof-home #hof-sidecard .hof-user-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 6px;
+  padding: 8px 10px 12px;
+  border-bottom: 1px solid #e1ebe5;
+}
+html.hof-home #hof-sidecard .hof-user-card > .hof-user-avatar {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #1f6b4f;
+  font: 700 14px/1 var(--do-font);
+}
+html.hof-home #hof-sidecard .hof-user-info strong {
+  font: 700 15px/19px var(--do-font);
+}
+html.hof-home #hof-sidecard .hof-user-info span {
+  color: var(--home-soluk);
+  font: 400 13px/17px var(--do-font);
+}
+html.hof-home #hof-sidecard .hof-user-menu {
+  display: block;
+}
+html.hof-home #hof-sidecard .hof-user-menu > * {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--home-yazi);
+  font: 600 15px/1.2 var(--do-font);
+  text-align: left;
+}
+html.hof-home #hof-sidecard .hof-user-menu > * > svg {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  color: #1f6b4f;
+}
+html.hof-home #hof-sidecard .hof-user-menu > :hover {
+  background: #eaf4ee;
+  color: var(--home-yazi);
+}
+html.hof-home #hof-sidecard .hof-user-menu > :focus-visible {
+  outline: 2px solid var(--home-yesil);
+  outline-offset: -2px;
+  box-shadow: none;
+}
+/* Çıkış, ince çizgiyle ayrı ve kırmızı. */
+html.hof-home #hof-sidecard .hof-user-menu > [data-action="logout"] {
+  position: relative;
+  margin-top: 13px;
+}
+html.hof-home #hof-sidecard .hof-user-menu > [data-action="logout"]::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: #e1ebe5;
+}
+html.hof-home #hof-sidecard .hof-user-menu > [data-action="logout"],
+html.hof-home #hof-sidecard .hof-user-menu > [data-action="logout"] > svg {
+  color: #a83232;
+}
+
+/* Alçalan ekran: çizimin dört basamağı. 14. kalem (Haciz Uyarıları) yalnız icra takibi açık ofiste vardır; orada simge biraz daha küçüktür. */
+html.hof-home {
+  --home-simge-boy: 36px;
+  --home-cizgi-simge: 21px;
+  --home-kalem-yazi: 14px;
+}
+@media (max-height: 1039px) {
+  html.hof-home {
+    --home-simge-boy: 32px;
+    --home-cizgi-simge: 19px;
+  }
+  html.hof-home #hof-sidecard button.hof-side-item,
+  html.hof-home #hof-sidecard > #hof-side-settings {
+    gap: 3px;
+  }
+}
+@media (max-height: 859px) {
+  html.hof-home {
+    --home-simge-boy: 27px;
+    --home-cizgi-simge: 17px;
+  }
+  html.hof-home:not(.hof-no-haciz) {
+    --home-simge-boy: 25px;
+  }
+  html.hof-home .sidebar {
+    padding: 9px 0 8px;
+  }
+  html.hof-home .sidebar .brand-lockup {
+    row-gap: 2px;
+    padding: 1px 1px 6px;
+  }
+  html.hof-home .sidebar .brand-mark {
+    width: 23.7px;
+    height: 25px;
+  }
+  html.hof-home .sidebar .brand-title {
+    margin-left: 6px;
+  }
+  html.hof-home .sidebar .brand-title::before,
+  html.hof-home .sidebar .brand-title::after {
+    font-size: 14.5px;
+    line-height: 14.5px;
+  }
+  html.hof-home #hof-sidecard {
+    padding-top: 4px;
+  }
+  html.hof-home #hof-sidecard.has-title {
+    padding-top: 18px;
+  }
+  html.hof-home #hof-sidecard.has-title .hof-sidecard-label {
+    padding-top: 4px;
+  }
+  html.hof-home #hof-sidecard button.hof-side-item,
+  html.hof-home #hof-sidecard > #hof-side-settings,
+  html.hof-home #hof-sidecard .hof-user-toggle {
+    gap: 2px;
+  }
+  html.hof-home #hof-sidecard .hof-user {
+    padding-top: 2px;
+  }
+  html.hof-home #hof-sidecard .hof-user-toggle > .hof-user-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    font-size: 12px;
+  }
+}
+@media (max-height: 719px) {
+  html.hof-home {
+    --home-simge-boy: 23px;
+    --home-cizgi-simge: 15px;
+  }
+  html.hof-home:not(.hof-no-haciz) {
+    --home-simge-boy: 22px;
+  }
+  html.hof-home .sidebar {
+    padding: 6px 0;
+  }
+  html.hof-home .sidebar .brand-lockup {
+    row-gap: 1px;
+    padding: 0 1px 4px;
+  }
+  html.hof-home .sidebar .brand-mark {
+    width: 21.8px;
+    height: 23px;
+  }
+  html.hof-home .sidebar .brand-title::before,
+  html.hof-home .sidebar .brand-title::after {
+    font-size: 13.5px;
+    line-height: 13px;
+  }
+  html.hof-home .sidebar .brand-subtitle {
+    line-height: 12px;
+  }
+  html.hof-home #hof-sidecard {
+    padding-top: 2px;
+  }
+  html.hof-home #hof-sidecard button.hof-side-item,
+  html.hof-home #hof-sidecard > #hof-side-settings {
+    gap: 1px;
+  }
+  html.hof-home #hof-sidecard .hof-user-toggle > .hof-user-avatar {
+    width: 26px;
+    height: 26px;
+    border-radius: 9px;
+    font-size: 11.5px;
+  }
+}
+@media (max-height: 639px) {
+  html.hof-home:not(.hof-no-haciz) {
+    --home-simge-boy: 20px;
+  }
+  html.hof-home .sidebar .brand-subtitle {
+    -webkit-line-clamp: 1;
+    text-wrap: wrap;
+  }
+}
+/* Büyütülmüş Windows (%150: 911 × 512) ve üstte arşiv şeridi varken alçak ekran: menü yine kaymadan sığar. */
+@media (max-height: 599px) {
+  html.hof-home,
+  html.hof-home:not(.hof-no-haciz) {
+    --home-simge-boy: 18px;
+    --home-cizgi-simge: 13px;
+    --home-kalem-yazi: 13px;
+  }
+  html.hof-home:not(.hof-no-haciz) {
+    --home-simge-boy: 16px;
+  }
+  html.hof-home #hof-sidecard .hof-user-toggle {
+    padding-top: 0;
+  }
+  html.hof-home #hof-sidecard .hof-user-toggle > .hof-user-avatar {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    font-size: 10px;
+  }
+}
+@media (max-height: 659px) {
+  html.hof-home.hof-has-archive-bar,
+  html.hof-home.hof-has-archive-bar:not(.hof-no-haciz) {
+    --home-simge-boy: 18px;
+    --home-cizgi-simge: 13px;
+    --home-kalem-yazi: 13px;
+  }
+}
+
+/* ---------- Üst satır (koyu): şirket · tarih ve saat · Kutuları Küçült · (boşluk) · arama · Rapor Al · + Yeni · zil ---------- */
+html.hof-home .topbar {
+  position: relative;
+  min-height: 0;
+  padding: 14px var(--home-kenar) 12px 8px;
+}
+/* React'in tarihi ve sayfa başlığı belgede ve ekran okuyucuda kalır (h1), görünmez: tarih yanda, başlık sayfa seçicinin yazısıdır. */
+html.hof-home .topbar > div:has(> .page-title) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+html.hof-home .topbar .eyebrow,
+html.hof-home .topbar .page-title > .hof-label-pencil {
+  display: none;
+}
+/* Üst satırın düğmeleri tek biçimdedir: 42 px, ince çerçeve. */
+html.hof-home .hof-home-top-company .hof-session-current,
+html.hof-home .hof-home-top-search .hof-search-field,
+html.hof-home .hof-home-top-report > .hof-pulse-report,
+html.hof-home .hof-home-top-new .hof-new-toggle,
+html.hof-home .topbar .top-actions > .icon-button {
+  box-sizing: border-box;
+  height: 42px;
+  border: 1px solid var(--home-koyu-cizgi);
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: none;
+  color: #fff;
+  font: 600 14px/1.2 var(--do-font);
+  letter-spacing: 0;
+}
+html.hof-home .topbar :is(.hof-session-current, .hof-pulse-report, .hof-new-toggle, .hof-pulse-toggle, .top-actions > .icon-button):focus-visible {
+  outline: 2px solid #f0cf86;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+html.hof-home .hof-home-top-company > .hof-session {
+  min-width: 0;
+  margin: 0;
+}
+html.hof-home .hof-home-top-company .hof-session-current {
+  max-width: 320px;
+  padding: 0 12px;
+  background: var(--home-koyu-dolgu);
+}
+html.hof-home .hof-home-top-company .hof-session-current:hover {
+  border-color: rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.1);
+}
+html.hof-home .hof-home-top-company .hof-session-icon {
+  width: auto;
+  height: auto;
+  background: none;
+  color: inherit;
+}
+html.hof-home .hof-home-top-company .hof-session-icon > svg {
+  width: 19px;
+  height: 19px;
+}
+html.hof-home .hof-home-top-company .hof-session-text strong {
+  font: inherit;
+  line-height: 1.4;
+}
+html.hof-home .hof-home-top-company .hof-session-text small {
+  position: absolute; /* "Şirket" / "Arşiv": yalnız ekran okuyucuda; arşivde ad zaten "(Arşiv)" ile biter */
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+html.hof-home .hof-home-top-company .hof-session-chevron {
+  color: inherit;
+}
+/* Ortak veri dosyası uyarısı şirketin hemen ardında, üst satırın altında kendi satırında: tamamı okunur, düğmeleri sıkıştırmaz. */
+html.hof-home .hof-home-top:has(#hof-company-warn) {
+  flex-wrap: wrap;
+}
+html.hof-home .hof-home-top:has(#hof-company-warn) > .hof-home-top-company {
+  display: contents;
+}
+html.hof-home .topbar:has(#hof-company-warn) {
+  align-items: flex-start; /* zil ilk satırda kalsın */
+}
+html.hof-home .hof-home-top:has(#hof-company-warn) > .hof-home-top-search {
+  flex: 1 1 110px; /* satır kırılabildiği için arama daralsın, düğmeler alt satıra düşmesin */
+  max-width: 360px;
+}
+html.hof-home .hof-company-warn > a {
+  white-space: nowrap;
+}
+html.hof-home .hof-home-top-company > .hof-company-warn {
+  flex: 1 1 100%;
+  order: 9;
+  margin: 0;
+  padding: 6px 12px;
+  font-size: 12.5px;
+}
+html.hof-home .hof-home-clock {
+  margin: 0;
+  color: var(--home-koyu-soluk);
+  font: 400 14px/1.4 var(--do-font);
+  white-space: nowrap;
+}
+html.hof-home .hof-home-top-collapse > .hof-pulse-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  width: auto;
+  height: 34px;
+  padding: 0 11px 0 9px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  background: transparent;
+  color: #cfe0d8;
+  font: 600 13px/1 var(--do-font);
+  white-space: nowrap;
+}
+html.hof-home .topbar :is(.hof-pulse-toggle, .hof-pulse-report, .top-actions > .icon-button):hover {
+  border-color: rgba(255, 255, 255, 0.36);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  transform: none;
+}
+/* Simgeler çizimdeki gibi: küçült / büyüt ok, Rapor Al çubuk grafik. Düğmenin kendi simgesi (hof-overview.js) gizlenir. */
+html.hof-home .hof-home-top-collapse > .hof-pulse-toggle > svg,
+html.hof-home .hof-home-top-report > .hof-pulse-report > svg {
+  display: none;
+}
+html.hof-home .hof-home-top-collapse > .hof-pulse-toggle::before,
+html.hof-home .hof-home-top-report > .hof-pulse-report::before {
+  content: "";
+  flex: none;
+  width: 17px;
+  height: 17px;
+  background: currentColor;
+  -webkit-mask: var(--home-cizim) center / contain no-repeat;
+  mask: var(--home-cizim) center / contain no-repeat;
+}
+html.hof-home .hof-home-top-collapse > .hof-pulse-toggle::before {
+  --home-cizim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 14.5 5-5 5 5'/%3E%3C/svg%3E");
+}
+html.hof-home .hof-home-top-collapse > .hof-pulse-toggle[aria-expanded="false"]::before {
+  transform: rotate(180deg);
+}
+html.hof-home .hof-home-top-report > .hof-pulse-report::before {
+  --home-cizim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4.5v15h16M8.4 16v-4.5M12.4 16V8M16.4 16V9.7'/%3E%3C/svg%3E");
+  width: 18px;
+  height: 18px;
+}
+html.hof-home .hof-home-top-report > .hof-pulse-report {
+  gap: 8px;
+  margin: 0;
+  padding: 0 16px;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+/* Hızlı Arama */
+html.hof-home .hof-home-top-search > .hof-search {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+html.hof-home .hof-home-top-search .hof-search-field {
+  gap: 10px;
+  padding: 0 12px;
+  background: #fff; /* S-256-F2d: içi beyaz */
+  cursor: text;
+}
+html.hof-home .hof-home-top-search .hof-search-field:focus-within {
+  border-color: #f0cf86;
+  box-shadow: 0 0 0 2px rgba(240, 207, 134, 0.28);
+}
+html.hof-home .hof-home-top-search .hof-search-field svg {
+  width: 18px;
+  height: 18px;
+  color: #4c625a;
+  stroke-width: 1.8;
+}
+html.hof-home .hof-home-top-search .hof-search-field input {
+  height: 40px;
+  color: #16352b;
+  font: 400 14px/1.2 var(--do-font);
+  text-overflow: ellipsis;
+}
+html.hof-home .hof-home-top-search .hof-search-field input::placeholder {
+  color: #55675f;
+  font-weight: 400;
+  opacity: 1;
+}
+html.hof-home .hof-home-top-search .hof-search-key {
+  padding: 4px 7px;
+  border: 0;
+  background: #eaf0ed;
+  color: #4c625a;
+  font: 400 12px/1 var(--do-font);
+  letter-spacing: 0;
+}
+/* + Yeni */
+html.hof-home .hof-new-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+html.hof-home .hof-home-top-new .hof-new-toggle {
+  border-color: var(--home-altin);
+  background: var(--home-altin);
+  color: var(--home-altin-yazi);
+}
+html.hof-home .hof-home-top-new .hof-new-toggle:is(:hover, [aria-expanded="true"]) {
+  border-color: #f7d797;
+  background: #f7d797;
+}
+.hof-new-menu {
+  position: fixed;
+  z-index: 900;
+  display: none;
+  box-sizing: border-box;
+  width: 264px;
+  overflow: auto;
+  padding: 8px;
+  border: 1px solid #cddcd4;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 24px 48px -14px rgba(8, 28, 22, 0.5);
+}
+.hof-new.is-open > .hof-new-menu {
+  display: block;
+}
+.hof-new-menu > button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #142b25;
+  font: 600 14.5px/1.2 var(--do-font);
+  text-align: left;
+  cursor: pointer;
+}
+.hof-new-menu > button:hover {
+  background: #eaf4ee;
+}
+.hof-new-menu > button:focus-visible {
+  outline: 2px solid var(--home-yesil);
+  outline-offset: -2px;
+}
+.hof-new-icon {
+  display: grid;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 28%;
+  background: var(--home-renk, var(--home-yesil));
+  color: #fff;
+}
+.hof-new-icon > svg {
+  width: 17px;
+  height: 17px;
+}
+/* Zil */
+html.hof-home .topbar .top-actions {
+  flex: none;
+}
+html.hof-home .topbar .top-actions > .icon-button {
+  width: 42px;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+html.hof-home .topbar .top-actions > .icon-button > svg {
+  width: 20px;
+  height: 20px;
+}
+html.hof-home .topbar .hof-bell-badge {
+  top: -7px;
+  right: -7px;
+  min-width: 0;
+  height: auto;
+  padding: 1px 6px;
+  border: 0;
+  border-radius: 9px;
+  background: #2f8465;
+  font: 700 11.5px/1.4 var(--do-font);
+}
+html.hof-home .topbar .hof-bell-badge.is-late {
+  background: var(--home-uyari);
+}
+
+@media (max-width: 1700px) {
+  html.hof-home .hof-home-top:has(#hof-company-warn) > .hof-home-top-search {
+    max-width: 240px;
+  }
+  html.hof-home .topbar {
+    padding: 10px var(--home-kenar) 9px 8px;
+  }
+  html.hof-home .hof-home-top > .hof-home-top-search {
+    flex-basis: 240px;
+  }
+  html.hof-home .hof-home-top-search .hof-search-key {
+    display: none; /* kısayol kutunun ipucunda */
+  }
+  html.hof-home .hof-home-top-company .hof-session-current {
+    max-width: 240px;
+  }
+}
+@media (max-width: 1099px) {
+  html.hof-home .topbar .hof-home-top-collapse > .hof-pulse-toggle {
+    justify-content: center;
+    width: 34px;
+    padding: 0;
+  }
+}
+@media (max-width: 960px) {
+  html.hof-home .hof-home-top-report > .hof-pulse-report,
+  html.hof-home .hof-home-top-new .hof-new-toggle {
+    justify-content: center;
+    width: 42px;
+    padding: 0;
+  }
+  html.hof-home .hof-home-top-report > .hof-pulse-report > span,
+  html.hof-home .hof-home-top-new .hof-new-toggle > span {
+    position: absolute; /* yalnız simge; adı ekran okuyucuda */
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+  html.hof-home .hof-home-top-company .hof-session-current {
+    max-width: 190px;
+  }
+}
+@media (max-width: 860px) {
+  html.hof-home .hof-home-clock {
+    font-size: 12px;
+    line-height: 1.3;
+    white-space: normal;
+  }
+  html.hof-home .hof-home-clock > span:first-child {
+    display: block;
+  }
+}
+/* 720 px ve altı: 1. satır ☰, şirket, zil; 2. satır arama, Rapor Al, + Yeni; 3. satır tarih ve küçültme düğmesi. */
+@media (max-width: 720px) {
+  html.hof-home .topbar {
+    padding: 10px var(--home-kenar) 8px;
+  }
+  html.hof-home .hof-home-top {
+    display: contents;
+  }
+  html.hof-home .topbar > .mobile-menu {
+    order: 1;
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+  }
+  html.hof-home .hof-home-top > .hof-home-top-company {
+    flex: 1 1 0;
+    order: 2;
+  }
+  html.hof-home .topbar .top-actions {
+    order: 3;
+    margin: 0;
+  }
+  html.hof-home .hof-home-top-company > .hof-session,
+  html.hof-home .hof-home-top-company .hof-session-current {
+    width: 100%;
+    max-width: none;
+  }
+  html.hof-home .hof-home-top:has(#hof-company-warn) > .hof-home-top-company {
+    display: flex;
+  }
+  html.hof-home .hof-home-top > .hof-home-top-company:has(#hof-company-warn) {
+    flex-basis: calc(100% - 100px);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  html.hof-home .hof-home-top:has(#hof-company-warn) > .hof-home-top-search,
+  html.hof-home .hof-home-top > .hof-home-top-search {
+    flex: 1 1 calc(100% - 100px);
+    order: 4;
+    max-width: none;
+  }
+  html.hof-home .hof-home-top > .hof-home-top-report {
+    order: 5;
+  }
+  html.hof-home .hof-home-top > .hof-home-top-new {
+    order: 6;
+  }
+  html.hof-home .hof-home-top > .hof-home-top-date {
+    flex: 1 1 calc(100% - 60px);
+    order: 7;
+  }
+  html.hof-home .hof-home-top > .hof-home-top-collapse {
+    order: 8;
+  }
+  html.hof-home .hof-home-clock {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  html.hof-home .hof-home-clock > span:first-child {
+    display: inline;
+  }
+  /* Çekmece: kutu ekrana sabitlenemez (çekmece kayarak açılır), kalemler düğmenin altında satır satır durur. */
+  html.hof-home #hof-sidecard .hof-user-panel {
+    position: static;
+    width: auto;
+    max-height: none;
+    margin: 6px 4px 0;
+    padding: 4px;
+    border: 0;
+    border-radius: 12px;
+    box-shadow: none;
+  }
+  html.hof-home #hof-sidecard .hof-user-card {
+    justify-content: center;
+    padding: 4px 2px 6px;
+    text-align: center;
+  }
+  html.hof-home #hof-sidecard .hof-user-card > .hof-user-avatar {
+    display: none;
+  }
+  html.hof-home #hof-sidecard .hof-user-info strong {
+    font-size: 12.5px;
+    line-height: 16px;
+    white-space: normal;
+  }
+  html.hof-home #hof-sidecard .hof-user-info span {
+    font-size: 11.5px;
+    line-height: 15px;
+  }
+  html.hof-home #hof-sidecard .hof-user-menu > * {
+    gap: 6px;
+    height: 40px;
+    padding: 0 6px;
+    font-size: 12.5px;
+  }
+  html.hof-home #hof-sidecard .hof-user-menu > * > svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* == Y2 SON == */
+
+
+
+/* == Y3 == KUTULAR VE TAKVİM ======================================================================================================== */
+
+/* ---------- Üst satırdaki düğmeler: Kutuları Küçült / Göster, canlılık yazısı, Rapor Al ---------- */
+html.hof-home .hof-home-top-collapse {
+  gap: 10px;
+}
+html.hof-home .hof-home-top-collapse > .hof-pulse-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  height: 34px;
+  padding: 0 11px 0 9px;
+  border: 1px solid var(--home-koyu-cizgi);
+  border-radius: 10px;
+  background: transparent;
+  color: #cfe0d8;
+  font: 600 13px/1 var(--do-font);
+  white-space: nowrap;
+}
+html.hof-home .hof-home-top-report > .hof-pulse-report {
+  gap: 8px;
+  box-sizing: border-box;
+  height: 42px;
+  margin: 0;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: none;
+  color: #fff;
+  font: 600 14px/1 var(--do-font);
+  letter-spacing: 0;
+}
+html.hof-home .hof-home-top-collapse > .hof-pulse-toggle:hover,
+html.hof-home .hof-home-top-report > .hof-pulse-report:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+  color: #fff;
+  transform: none;
+}
+html.hof-home .hof-pulse-toggle:focus-visible,
+html.hof-home .hof-pulse-report:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+/* Sayıların saati (sunucunun hesapladığı an); dar yerde yalnız nokta kalır, bağlantı kopunca yazı her boyda görünür. */
+html.hof-home .hof-pulse-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--home-koyu-soluk);
+  font: 500 12.5px/1 var(--do-font);
+}
+html.hof-home .hof-pulse-time::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #5fcf95;
+}
+html.hof-home .hof-pulse-time.is-offline {
+  color: var(--home-bugun);
+}
+html.hof-home .hof-pulse-time.is-offline::before {
+  background: var(--home-bugun);
+}
+@media (max-width: 1279px) {
+  html.hof-home .hof-pulse-time:not(.is-offline) {
+    width: 8px;
+    gap: 0;
+    overflow: hidden;
+    color: transparent;
+  }
+}
+@media (max-width: 1099px) {
+  html.hof-home .hof-home-top-collapse > .hof-pulse-toggle {
+    justify-content: center;
+    width: 34px;
+    padding: 0;
+  }
+  html.hof-home .hof-home-top-collapse > .hof-pulse-toggle > span {
+    display: none;
+  }
+}
+
+/* ---------- Kutular ---------- */
+html.hof-home .content-wrap > .welcome-row,
+html.hof-home .content-wrap > .welcome-row.hof-has-pulse {
+  display: block;
+  margin: 0 0 14px;
+}
+html.hof-home #root .content-wrap:has(> .hof-home-strip:not(:empty)) > .welcome-row {
+  margin-bottom: 12px;
+}
+html.hof-home .hof-pulse,
+html.hof-home .hof-pulse.is-collapsed {
+  max-width: none;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: #fff;
+}
+html.hof-home .hof-pulse::before,
+html.hof-home .hof-pulse:not(.is-collapsed) > .hof-pulse-head,
+html.hof-home .hof-pulse.is-collapsed > .hof-pulse-body {
+  display: none;
+}
+html.hof-home .hof-pulse-body {
+  display: block;
+  margin: 0;
+}
+html.hof-home .hof-pulse-grid {
+  grid-template-columns: repeat(var(--hof-pulse-count, 8), minmax(0, 1fr));
+  gap: 12px;
+  overflow: visible;
+}
+html.hof-home .hof-pulse-tile {
+  --kutu: var(--home-kasa);
+  --iz: 0.15; /* sağ alttaki büyük simge; yazı üstünden geçince karşıtlık 4,5:1'in altına inmeyecek kadar */
+  position: relative;
+  gap: 3px;
+  min-height: 130px;
+  padding: 14px 15px 13px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 16px;
+  background: var(--kutu);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 12px 22px -14px rgba(0, 0, 0, 0.7);
+  color: #fff;
+  container-type: inline-size;
+}
+html.hof-home .hof-pulse-tile:hover {
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.45), 0 12px 22px -14px rgba(0, 0, 0, 0.7);
+  transform: none;
+}
+html.hof-home .hof-pulse-tile:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -4px; /* içeride: kutunun üstü kayan alanın kenarına değiyor, dıştaki çizgi kesiliyordu */
+}
+html.hof-home .hof-pulse-tile[data-pulse-go="cash"] { --iz: 0.05; }
+html.hof-home .hof-pulse-tile[data-pulse-go="bank"] { --kutu: var(--home-banka); }
+html.hof-home .hof-pulse-tile[data-pulse-go="receivable"] { --kutu: var(--home-cari); --iz: 0.1; }
+html.hof-home .hof-pulse-tile[data-pulse-go="payable"] { --kutu: var(--home-borc); }
+html.hof-home .hof-pulse-tile[data-pulse-go="invoices"] { --kutu: var(--home-fatura); }
+html.hof-home .hof-pulse-tile[data-pulse-go="cheques"] { --kutu: var(--home-cek); --iz: 0.12; }
+html.hof-home .hof-pulse-tile[data-pulse-go="plans"] { --kutu: var(--home-taksit); }
+html.hof-home .hof-pulse-tile[data-pulse-go="stock"] { --kutu: var(--home-stok); --iz: 0.1; }
+html.hof-home .hof-pulse-label {
+  display: flex;
+  gap: 8px;
+  color: #fff;
+  font: 600 14.5px/1.3 var(--do-font);
+}
+html.hof-home .hof-pulse-label > i,
+html.hof-home .hof-pulse-tile.is-warn .hof-pulse-label > i,
+html.hof-home .hof-pulse-tile.is-bad .hof-pulse-label > i {
+  width: 19px;
+  height: 19px;
+  border-radius: 0;
+  background: none;
+  color: #fff;
+}
+html.hof-home .hof-pulse-count {
+  flex: none;
+  margin-left: auto;
+  padding: 1px 8px;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--home-yazi);
+  font: 700 12px/1.45 var(--do-font);
+}
+/* --w: yazının em cinsinden eni (hof-overview.js valueWidth). Uzun tutar kutuya sığana kadar küçülür. */
+html.hof-home .hof-pulse-value,
+html.hof-home .hof-pulse-tile.is-warn .hof-pulse-value,
+html.hof-home .hof-pulse-tile.is-bad .hof-pulse-value {
+  margin-top: 13px;
+  color: #fff;
+  font-size: min(27px, calc(100cqi / var(--w, 8)));
+  line-height: 1.15;
+}
+html.hof-home .hof-pulse-value small,
+html.hof-home .hof-pulse-value em {
+  color: inherit;
+}
+html.hof-home .hof-pulse-value em {
+  font: inherit;
+}
+html.hof-home .hof-pulse-sub {
+  position: relative;
+  z-index: 1;
+  min-height: 34px;
+  margin-right: -8px;
+  color: #fff;
+  font: 400 13px/1.3 var(--do-font);
+  letter-spacing: -0.01em;
+}
+html.hof-home .hof-pulse-sub b {
+  color: inherit;
+  font-weight: inherit;
+  white-space: nowrap;
+}
+html.hof-home .hof-pulse-sub s {
+  text-decoration: none;
+}
+/* Uyarı satırı: beyaz ve kalın, önünde ünlem (renkli yazı renkli kutuda okunmaz). */
+html.hof-home .hof-pulse-flag,
+html.hof-home .hof-pulse-flag.is-late {
+  display: inline;
+  color: #fff;
+  font-weight: 600;
+}
+html.hof-home .hof-pulse-flag svg {
+  display: inline;
+  margin-right: 4px;
+  vertical-align: -1.5px;
+}
+/* Eksi bakiye: kutunun çevresinde açık kırmızı çizgi (sayı zaten eksi işaretli). */
+html.hof-home .hof-pulse-tile.is-bad {
+  box-shadow: inset 0 0 0 3px var(--home-gecikti), 0 12px 22px -14px rgba(0, 0, 0, 0.7);
+}
+html.hof-home .hof-pulse-mark {
+  position: absolute;
+  right: -20px;
+  bottom: -20px;
+  height: 96px;
+  opacity: var(--iz);
+  pointer-events: none;
+}
+
+/* ---------- Kutular küçükken: tek satır özet (takvim şeridiyle aynı görünüş) ---------- */
+html.hof-home .hof-pulse.is-collapsed > .hof-pulse-head {
+  gap: 14px;
+  box-sizing: border-box;
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  background: var(--home-koyu-dolgu);
+}
+html.hof-home .hof-pulse-title {
+  color: #fff;
+  font: 700 12px/1 var(--do-font);
+  letter-spacing: 0.06em;
+}
+html.hof-home .hof-pulse-dot {
+  display: none; /* canlılık noktası üst satırda */
+}
+html.hof-home .hof-pulse.is-collapsed .hof-pulse-mini {
+  display: flex;
+  gap: 10px;
+  color: #cfe0d8;
+  font: 500 13px/1.4 var(--do-font);
+}
+html.hof-home .hof-pulse-mini b,
+html.hof-home .hof-pulse-mini .is-warn b {
+  color: #fff;
+  font: 700 13.5px/1.4 var(--do-font);
+}
+html.hof-home .hof-pulse-mini .is-warn b {
+  color: var(--home-bugun);
+}
+
+/* ---------- Tahsilat Takvimi: tek satır koyu şerit ---------- */
+html.hof-home .hof-home-strip > .hof-payment-promises {
+  gap: 10px;
+  box-sizing: border-box;
+  min-height: 36px;
+  margin: 0 0 14px;
+  padding: 0 6px 0 13px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  background: var(--home-koyu-dolgu);
+  box-shadow: none;
+  color: #cfe0d8;
+  font: 400 13px/1.3 var(--do-font);
+}
+html.hof-home .hof-payment-promises.has-note {
+  padding-block: 4px 6px;
+}
+html.hof-home .hof-payment-promises-note {
+  color: var(--home-koyu-soluk);
+  font-size: 12px;
+}
+html.hof-home .hof-payment-promises-dot {
+  display: none;
+}
+html.hof-home .hof-payment-promises-heading {
+  gap: 10px;
+  color: #fff;
+  font-size: 13.5px;
+}
+html.hof-home .hof-payment-promises-heading small {
+  margin: 0;
+  color: #cfe0d8;
+  font-size: 13px;
+  font-weight: 400;
+}
+html.hof-home .hof-payment-promises-heading .is-late {
+  color: var(--home-gecikti);
+  font-weight: 700;
+}
+html.hof-home .hof-payment-promises-heading .is-now {
+  color: var(--home-bugun);
+  font-weight: 700;
+}
+html.hof-home .hof-payment-promises-viewport {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 1%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent 0, #000 1%, #000 88%, transparent);
+}
+html.hof-home .hof-payment-promises-track {
+  gap: 6px;
+}
+html.hof-home .hof-payment-pill,
+html.hof-home .hof-payment-pill.is-overdue {
+  gap: 7px;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: none;
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: none;
+  color: #e6f0eb;
+}
+html.hof-home .hof-payment-pill:hover,
+html.hof-home .hof-payment-pill:focus-visible {
+  background: rgba(255, 255, 255, 0.2);
+  outline: none;
+}
+html.hof-home .hof-payment-pill:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+html.hof-home .hof-payment-pill-icon {
+  display: none;
+}
+html.hof-home .hof-payment-pill-text {
+  display: flex;
+  gap: 7px;
+}
+html.hof-home .hof-payment-pill-text b,
+html.hof-home .hof-payment-pill-text span {
+  max-width: 560px;
+  color: #e6f0eb;
+  font: 400 13px/26px var(--do-font);
+}
+html.hof-home .hof-payment-pill-text b {
+  max-width: 240px;
+  color: #fff;
+  font-weight: 600;
+}
+html.hof-home .hof-payment-pill .hof-payment-pill-state,
+html.hof-home .hof-payment-pill.is-overdue .hof-payment-pill-state {
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: #a9dcbf;
+  font: 700 13px/26px var(--do-font);
+}
+html.hof-home .hof-payment-pill.is-overdue .hof-payment-pill-state {
+  color: var(--home-gecikti);
+}
+html.hof-home .hof-payment-pill.is-today .hof-payment-pill-state,
+html.hof-home .hof-payment-pill.is-month .hof-payment-pill-state {
+  color: var(--home-bugun);
+}
+
+@media (max-width: 1700px) {
+  html.hof-home .content-wrap > .welcome-row,
+  html.hof-home .content-wrap > .welcome-row.hof-has-pulse {
+    margin-bottom: 11px;
+  }
+  html.hof-home #root .content-wrap:has(> .hof-home-strip:not(:empty)) > .welcome-row {
+    margin-bottom: 9px;
+  }
+  html.hof-home .hof-home-strip > .hof-payment-promises {
+    min-height: 32px;
+    margin-bottom: 11px;
+    padding-left: 11px;
+    font-size: 12.5px;
+  }
+  html.hof-home .hof-pulse.is-collapsed > .hof-pulse-head {
+    min-height: 32px;
+    padding: 0 11px;
+  }
+  html.hof-home .hof-payment-pill,
+  html.hof-home .hof-payment-pill.is-overdue {
+    height: 23px;
+    padding: 0 8px;
+  }
+  html.hof-home .hof-payment-promises-heading small,
+  html.hof-home .hof-payment-pill-text b,
+  html.hof-home .hof-payment-pill-text span,
+  html.hof-home .hof-payment-pill .hof-payment-pill-state,
+  html.hof-home .hof-payment-pill.is-overdue .hof-payment-pill-state {
+    font-size: 12.5px;
+    line-height: 23px;
+  }
+  html.hof-home .hof-pulse-grid {
+    gap: 8px;
+  }
+  html.hof-home .hof-pulse-tile {
+    min-height: 100px;
+    padding: 10px 8px 9px 10px;
+    border-radius: 13px;
+  }
+  html.hof-home .hof-pulse-label {
+    font-size: 13.5px;
+  }
+  html.hof-home .hof-pulse-label > i {
+    display: none;
+  }
+  html.hof-home .hof-pulse-count {
+    padding: 0 6px;
+  }
+  html.hof-home .hof-pulse-value,
+  html.hof-home .hof-pulse-tile.is-warn .hof-pulse-value,
+  html.hof-home .hof-pulse-tile.is-bad .hof-pulse-value {
+    margin-top: 5px;
+    font-size: min(19px, calc(100cqi / var(--w, 8)));
+  }
+  html.hof-home .hof-pulse-sub {
+    min-height: 30px;
+    margin-right: -4px;
+    font-size: 12px;
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+  }
+  html.hof-home .hof-pulse-sub s {
+    display: block;
+    height: 0;
+    overflow: hidden;
+  }
+  html.hof-home .hof-pulse-mark {
+    right: -10px;
+    bottom: -12px;
+    height: 62px;
+  }
+  html.hof-home .hof-pulse-mark svg {
+    width: 62px;
+    height: 62px;
+  }
+}
+/* 721–1279: iki satır, dörder kutu; ≤ 720 ikişer. */
+@media (max-width: 1279px) {
+  html.hof-home .hof-pulse-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  html.hof-home .hof-pulse-tile {
+    min-height: 88px;
+  }
+}
+@media (max-width: 720px) {
+  html.hof-home .hof-pulse-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html.hof-home .hof-pulse.is-collapsed > .hof-pulse-head,
+  html.hof-home .hof-pulse.is-collapsed .hof-pulse-mini {
+    flex-wrap: wrap;
+    gap: 2px 10px;
+  }
+  html.hof-home .hof-pulse.is-collapsed > .hof-pulse-head {
+    padding-block: 7px;
+  }
+  html.hof-home .hof-pulse-mini i {
+    display: none; /* satır kırılınca noktalar satır sonunda kalıyordu */
+  }
+  /* Telefonda başlık ve piller alt alta; başlık bütün yazısıyla sığar. */
+  html.hof-home .hof-home-strip > .hof-payment-promises {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    padding: 7px 8px;
+  }
+  html.hof-home .hof-payment-promises-heading {
+    flex-wrap: wrap;
+    gap: 0 8px;
+  }
+}
+/* Yüksek karşıtlık: zemin rengi silinince kutu çerçevesiyle ayrılır. */
+@media (forced-colors: active), (prefers-contrast: more) {
+  html.hof-home .hof-pulse-tile,
+  html.hof-home .hof-payment-pill,
+  html.hof-home .hof-home-strip > .hof-payment-promises {
+    border: 1px solid currentColor;
+  }
+  html.hof-home .hof-pulse-mark {
+    display: none;
+  }
+}
+
+/* == Y3 SON == */
+
+
+
+/* == Y4 == TABLO ==================================================================================================================== */
+
+/* ---------- Sayfa seçici: tek düğme, açılan kutu (hof-sessions.js) ---------- */
+/* Arayüzün h1'i ve tablo adı ekran okuyucuda kalır; görünen yerleri seçici düğme ile sekmedir. Kalemleri kutudaki "Başlıkları Düzenle". */
+html.hof-home .topbar .page-title,
+html.hof-home .content-wrap:has(> .category-bar) .panel-heading .panel-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+html.hof-home .topbar .page-title > .hof-label-pencil,
+html.hof-home .content-wrap:has(> .category-bar) .panel-heading .panel-title > .hof-label-pencil {
+  display: none;
+}
+html.hof-home .content-wrap > .hof-home-pages {
+  max-width: none;
+}
+html.hof-home .content-wrap > .hof-home-pages:has(> .hof-pages.is-open) {
+  z-index: 60; /* açık kutu üst satırın ve yan menünün üstünde */
+}
+html.hof-home .hof-home-pages > .hof-pages,
+html.hof-home .hof-home-pages > .hof-pages.is-pending {
+  display: block;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+html.hof-home .hof-pages-open {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  max-width: 300px;
+  height: var(--home-arac);
+  padding: 0 10px 0 11px;
+  border: 1px solid #c6d9cf;
+  border-radius: 10px;
+  background: #f1f8f4;
+  color: var(--home-yesil-koyu);
+  font: 600 14px/1.2 var(--do-font);
+  cursor: pointer;
+}
+html.hof-home .hof-pages-open:hover,
+html.hof-home .hof-pages-open[aria-expanded="true"] {
+  border-color: #8fbfa3;
+  background: #e4f2ea;
+}
+html.hof-home .hof-pages-open > svg {
+  flex: none;
+}
+html.hof-home .hof-pages-open-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html.hof-home .hof-pages-box {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-sizing: border-box;
+  width: min(360px, calc(100vw - 16px));
+  padding: 10px;
+  overflow: auto;
+  border: 1px solid var(--home-kart-cizgi);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 18px 44px rgba(16, 53, 43, 0.24);
+  color: var(--home-yazi);
+}
+html.hof-home .hof-pages-box[hidden] {
+  display: none;
+}
+html.hof-home .hof-pages-box > * {
+  flex: none;
+}
+html.hof-home .hof-pages-box .hof-pages-head {
+  display: flex;
+  padding: 0 6px 2px;
+  border: 0;
+  color: var(--home-soluk);
+  font: 700 12.5px/1.4 var(--do-font);
+  letter-spacing: 0;
+  text-transform: none;
+}
+html.hof-home .hof-pages-box .hof-pages-list {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  gap: 2px;
+  min-height: min(132px, 100%);
+  overflow: hidden auto;
+}
+html.hof-home .hof-pages-box .hof-page {
+  display: flex;
+  gap: 0;
+  min-width: 0;
+  border-radius: 10px;
+}
+html.hof-home .hof-pages-box .hof-page.is-current {
+  background: #e4f2ea;
+}
+html.hof-home .hof-pages-box .hof-page-pick {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 42px;
+  justify-content: center;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--home-yazi);
+}
+html.hof-home .hof-pages-box .hof-page-pick:hover {
+  background: var(--home-yumusak);
+}
+html.hof-home .hof-pages-box .hof-page.is-current .hof-page-pick {
+  background: transparent;
+  color: var(--home-yesil-koyu);
+}
+html.hof-home .hof-pages-box .hof-page-pick b {
+  max-width: 100%;
+  font: 600 14px/1.3 var(--do-font);
+}
+html.hof-home .hof-pages-box .hof-page-pick small,
+html.hof-home .hof-pages-box .hof-page.is-current .hof-page-pick small {
+  color: var(--home-soluk);
+  font-size: 12px;
+}
+html.hof-home .hof-pages-box .hof-page-rename {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: var(--home-soluk);
+  align-self: center;
+}
+html.hof-home .hof-pages-box .hof-page > :last-child {
+  margin-right: 5px;
+}
+html.hof-home .hof-pages-box .hof-page-edit {
+  flex: 1;
+  flex-wrap: wrap;
+  min-width: 0;
+  padding: 5px;
+}
+html.hof-home .hof-pages-box .hof-page-edit input {
+  flex: 1 1 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  height: 34px;
+  border-radius: 9px;
+  font-size: 14px;
+}
+html.hof-home .hof-pages-box .hof-pages-add-button {
+  width: 100%;
+  height: 36px;
+  justify-content: center;
+  border-radius: 10px;
+  font: 600 13.5px/1 var(--do-font);
+}
+html.hof-home .hof-pages-box .hof-pages-menu:not([hidden]) {
+  position: static;
+  min-width: 0;
+  margin-top: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--home-yumusak);
+  box-shadow: none;
+}
+html.hof-home .hof-pages-box .hof-pages-menu button small {
+  color: var(--home-soluk);
+  font-size: 12px;
+}
+html.hof-home .hof-pages-source {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 9px;
+  margin-top: 4px;
+  padding: 9px 8px;
+  border-top: 1px solid var(--home-kart-cizgi);
+  color: var(--home-soluk);
+  font: 500 12.5px/1.35 var(--do-font);
+}
+html.hof-home .hof-pages-source > i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c98a12;
+}
+html.hof-home .hof-pages-source[data-tone="good"] > i {
+  background: #2f9268;
+}
+html.hof-home .hof-pages-source b {
+  display: block;
+  color: var(--home-yazi);
+  font-weight: 600;
+}
+html.hof-home .hof-pages-source div span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+html.hof-home .hof-pages-source small {
+  font-size: 12.5px;
+}
+html.hof-home .hof-pages-titles {
+  display: grid;
+  gap: 1px;
+  padding-top: 8px;
+  border-top: 1px solid var(--home-kart-cizgi);
+}
+html.hof-home .hof-pages-titles > b {
+  padding: 0 8px 3px;
+  color: var(--home-soluk);
+  font: 700 12.5px/1.4 var(--do-font);
+}
+html.hof-home .hof-pages-titles > button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 13px;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--home-yazi);
+  font: 500 13.5px/1.25 var(--do-font);
+  text-align: left;
+  cursor: pointer;
+}
+html.hof-home .hof-pages-titles > button > small {
+  overflow: hidden;
+  color: var(--home-soluk);
+  font-size: 12px;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html.hof-home .hof-pages-titles > button > svg {
+  color: var(--home-soluk);
+}
+html.hof-home .hof-pages-titles > button:hover:not(:disabled) {
+  background: var(--home-yumusak);
+}
+html.hof-home .hof-pages-titles > button:disabled {
+  color: var(--home-soluk);
+  cursor: default;
+}
+html.hof-home .hof-pages-titles > button:disabled > small {
+  white-space: normal;
+}
+html.hof-home .hof-pages-titles > button:disabled > svg {
+  visibility: hidden;
+}
+html.hof-home .hof-home-pages button:focus-visible {
+  outline: 2px solid var(--home-yesil);
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+/* ---------- Sekmeler: alt çizgili, tek satır; sığmazsa yana kayar (hof-tabs.js) ---------- */
+html.hof-home .category-bar > .category-heading {
+  display: none;
+}
+/* §3c: ofisin değiştirdiği Sekmeler Başlığı sekmelerin önünde durur; değiştirilmemişse görünmez. */
+html.hof-home .category-bar > .category-heading:has(> .hof-label-custom) {
+  display: flex;
+  align-items: center;
+  max-width: 190px;
+  margin: 0 4px 0 0;
+}
+html.hof-home .category-bar > .category-heading > svg,
+html.hof-home .category-bar > .category-heading > strong {
+  display: none;
+}
+html.hof-home .category-heading > .hof-label-custom {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--home-soluk);
+  font: 600 13px/28px var(--do-font);
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  text-transform: none;
+  white-space: nowrap;
+}
+html.hof-home .category-heading > .hof-label-custom > .hof-label-pencil {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  margin: 0;
+}
+html.hof-home .category-bar > .category-tabs {
+  position: relative;
+  align-items: stretch;
+  gap: 0;
+  box-sizing: border-box;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+html.hof-home .category-bar > .category-tabs::-webkit-scrollbar {
+  height: 0;
+}
+html.hof-home .category-bar:has(> .hof-category-tabs) > .category-tabs:not(.hof-category-tabs) {
+  display: none;
+}
+html.hof-home .category-bar .category-tab {
+  display: flex;
+  flex: none;
+  align-items: center;
+  max-width: 260px;
+  min-height: 0;
+  margin: 0;
+  padding: 3px 13px 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--home-soluk);
+  font: 600 14px/1.2 var(--do-font);
+}
+html.hof-home .category-bar .category-tab:hover {
+  background: var(--home-yumusak);
+  color: var(--home-yesil-koyu);
+}
+html.hof-home .category-bar .category-tab.active {
+  border-bottom-color: var(--home-yesil);
+  background: transparent;
+  color: var(--home-yesil-koyu);
+}
+html.hof-home .category-bar .category-tab > span,
+html.hof-home .category-bar .category-tab.active > span {
+  margin-left: 5px;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 500;
+}
+html.hof-home .category-bar .category-tab:focus-visible {
+  outline: 2px solid var(--home-yesil);
+  outline-offset: -4px;
+  border-radius: 6px;
+}
+html.hof-home .hof-tab-edit {
+  align-self: center;
+  width: 26px;
+  height: 26px;
+  margin: 0 4px 0 -7px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--home-soluk);
+}
+html.hof-home .hof-tab-edit:hover,
+html.hof-home .hof-tab-edit:focus-visible {
+  background: #e4f2ea;
+  color: var(--home-yesil-koyu);
+}
+html.hof-home .hof-tab-arrows {
+  z-index: 7;
+  display: flex;
+  flex: none;
+  gap: 3px;
+  align-self: center;
+}
+html.hof-home .hof-tab-arrows[hidden] {
+  display: none;
+}
+html.hof-home .hof-tab-arrows > button {
+  display: grid;
+  width: 22px;
+  height: 26px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--home-cizgi);
+  border-radius: 7px;
+  background: #fff;
+  color: #40564c;
+  cursor: pointer;
+}
+html.hof-home .hof-tab-arrows > button:hover:not(:disabled) {
+  background: #e4f2ea;
+}
+html.hof-home .hof-tab-arrows > button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+/* Sığmayan yanda sekmeler hafifçe solar. */
+html.hof-home .category-tabs.is-right:not(.is-left) {
+  mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent);
+}
+html.hof-home .category-tabs.is-left:not(.is-right) {
+  mask-image: linear-gradient(90deg, transparent, #000 22px);
+}
+html.hof-home .category-tabs.is-left.is-right {
+  mask-image: linear-gradient(90deg, transparent, #000 22px, #000 calc(100% - 22px), transparent);
+}
+/* Alt tablolar: sekmelerin altında ikinci satır. */
+html.hof-home .category-bar > .hof-section-tabs {
+  gap: 6px;
+  margin: 0;
+  padding: 6px 12px;
+  border: 0;
+  border-top: 1px solid var(--home-kart-cizgi);
+  border-radius: 0;
+  background: var(--home-yumusak);
+}
+html.hof-home .hof-section-label {
+  color: var(--home-soluk);
+  font: 600 12.5px/1 var(--do-font);
+  letter-spacing: 0;
+  text-transform: none;
+}
+html.hof-home .hof-section-tab {
+  min-height: 28px;
+  padding: 0 11px;
+  font: 500 13px/1 var(--do-font);
+}
+html.hof-home .hof-section-tab.active {
+  font-weight: 600;
+}
+html.hof-home .hof-section-tab span {
+  color: inherit;
+  font-size: 12px;
+}
+
+/* ---------- Tek sekme: adı ve kalemi sekmelerin yerinde ---------- */
+html.hof-home .cases-panel > .panel-heading > :first-child {
+  display: contents;
+}
+html.hof-home .panel-heading .panel-title {
+  min-width: 0;
+  color: var(--home-yesil-koyu);
+  font: 700 15px/1.3 var(--do-font);
+  letter-spacing: 0;
+}
+html.hof-home .panel-heading .hof-tab-single {
+  flex: 1 1 0;
+  align-self: stretch;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+}
+html.hof-home .panel-heading .hof-tab-name {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 3px 13px 0;
+  border-bottom: 3px solid var(--home-yesil);
+  color: var(--home-yesil-koyu);
+  font: 600 14px/1.2 var(--do-font);
+}
+html.hof-home .panel-heading .hof-tab-single > .hof-tab-edit {
+  margin: 0;
+}
+/* §3c: Tablo Açıklaması yalnız yazılmışsa, tablonun başında kendi satırında. */
+html.hof-home .panel-heading .panel-meta.hof-meta-custom {
+  margin: 0;
+  color: var(--home-soluk);
+  font: 500 13px/1.4 var(--do-font);
+}
+
+/* ---------- Araçlar: simgeler · Dışa Aktar · en sağda Yeni Kayıt ---------- */
+html.hof-home .cases-panel > .panel-heading {
+  gap: 4px;
+}
+html.hof-home .panel-heading > .icon-button,
+html.hof-home .panel-heading > .hof-density,
+html.hof-home .panel-heading > .hof-toolbar-export {
+  box-sizing: border-box;
+  height: var(--home-arac);
+  border: 1px solid var(--home-cizgi);
+  border-radius: 10px;
+  background: #fff;
+  color: #1c4436;
+}
+html.hof-home .panel-heading > .icon-button,
+html.hof-home .panel-heading > .hof-density {
+  width: var(--home-arac);
+}
+html.hof-home .panel-heading > .icon-button:hover,
+html.hof-home .panel-heading > .hof-density:hover,
+html.hof-home .panel-heading > .hof-density[aria-pressed="true"],
+html.hof-home .panel-heading > .hof-toolbar-export:hover,
+html.hof-home .panel-heading > .hof-toolbar-export[aria-expanded="true"] {
+  border-color: #8fbfa3;
+  background: #f1f8f4;
+  color: var(--home-yesil-koyu);
+}
+html.hof-home .panel-heading > .hof-toolbar-export {
+  gap: 8px;
+  padding: 0 13px;
+  font: 600 14px/1 var(--do-font);
+  white-space: nowrap;
+}
+html.hof-home .panel-heading > #hof-toolbar-health {
+  justify-content: center;
+  width: var(--home-arac);
+  padding: 0;
+  color: var(--hof-health);
+}
+html.hof-home .panel-heading .hof-toolbar-count {
+  font: 700 11px/17px var(--do-font);
+}
+html.hof-home .panel-heading > #hof-toolbar-new,
+html.hof-home .panel-heading > #hof-toolbar-new:hover {
+  border-color: var(--home-yesil);
+  background: var(--home-yesil);
+  color: #fff;
+}
+html.hof-home .panel-heading > #hof-toolbar-new:hover {
+  background: var(--home-yesil-koyu);
+}
+html.hof-home[data-hof-fit~="tight"] .panel-heading > #hof-toolbar-export,
+html.hof-home[data-hof-fit~="slim"] .panel-heading > #hof-toolbar-new {
+  justify-content: center;
+  width: var(--home-arac);
+  padding: 0;
+}
+html.hof-home[data-hof-fit~="tight"] .panel-heading > #hof-toolbar-export > span,
+html.hof-home[data-hof-fit~="slim"] .panel-heading > #hof-toolbar-new > span {
+  display: none;
+}
+@media (max-width: 1700px) {
+  html.hof-home {
+    --home-arama: 158px;
+  }
+  html.hof-home .cases-panel > .panel-heading > #hof-toolbar-export {
+    width: var(--home-arac);
+  }
+  html.hof-home .hof-pages-open {
+    max-width: 250px;
+    padding: 0 7px 0 9px;
+    gap: 7px;
+  }
+  html.hof-home .category-bar .category-tab,
+  html.hof-home .panel-heading .hof-tab-name {
+    padding-right: 7px;
+    padding-left: 7px;
+  }
+  html.hof-home .category-bar > .category-heading:has(> .hof-label-custom) {
+    max-width: 120px;
+  }
+}
+html.hof-home .toolbar > .search-field {
+  height: var(--home-arac);
+  min-height: 0;
+  padding-top: 0;
+  padding-bottom: 0 !important;
+  border-radius: 10px;
+}
+html.hof-home .toolbar > .search-field input {
+  padding-right: 0 !important;
+  font: 500 14px/1.2 var(--do-font);
+  text-overflow: ellipsis;
+}
+html.hof-home .toolbar > .search-field kbd,
+html.hof-home .toolbar > .search-field .smart-search-hint {
+  display: none; /* kısayol kutunun ipucundadır */
+}
+html.hof-home .toolbar > .filter-button {
+  flex: none;
+  height: var(--home-arac);
+  min-height: 0;
+  border: 1px solid var(--home-cizgi);
+  border-radius: 10px;
+  color: #1c4436;
+  font: 600 14px/1 var(--do-font);
+}
+html.hof-home .cases-panel > .filter-strip {
+  gap: 6px;
+  padding: 6px 12px;
+  border-top: 1px solid var(--home-kart-cizgi);
+  background: var(--home-yumusak);
+}
+html.hof-home .filter-strip .filter-chip {
+  min-height: 28px;
+  padding: 0 11px;
+  color: #40564c;
+  font: 500 13px/1 var(--do-font);
+}
+html.hof-home .filter-strip .filter-chip.selected {
+  color: var(--home-yesil-koyu);
+  font-weight: 600;
+}
+
+/* ---------- Tablo ---------- */
+html.hof-home .dynamic-table th {
+  box-sizing: border-box;
+  height: 34px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--home-kart-cizgi);
+  background: #f1f6f3;
+  color: #4d6159;
+  font: 600 12.5px/1.2 var(--do-font);
+  letter-spacing: 0;
+  text-transform: none;
+}
+html.hof-home .dynamic-table tbody tr {
+  --home-satir: #fff;
+}
+html.hof-home .dynamic-table tbody tr:nth-child(even) {
+  --home-satir: #fafcfb;
+}
+html.hof-home .dynamic-table tbody tr:hover {
+  --home-satir: #f1f8f4;
+}
+html.hof-home .dynamic-table tbody tr.selected {
+  --home-satir: #e2f0e7;
+}
+html.hof-home .dynamic-table tbody tr,
+html.hof-home .dynamic-table-wrap.hof-wide .dynamic-table tbody tr:not(.hof-row-flagged) td:first-child:not([data-bad]) {
+  background: var(--home-satir);
+}
+html.hof-home .dynamic-table-wrap.hof-wide .dynamic-table th:first-child {
+  background: #f1f6f3;
+}
+html.hof-home .dynamic-table td {
+  box-sizing: border-box;
+  height: 35px;
+  padding: 0 10px;
+  border-bottom: 1px solid #e8efeb;
+  color: #2b413a;
+  font: 400 13.5px/1.3 var(--do-font);
+}
+/* Satır başı: × düğmesinin ve şüpheli kayıt noktasının payı; başlık hücreyle aynı hizada. */
+html.hof-home .dynamic-table td:first-child,
+html.hof-home .dynamic-table th:first-child {
+  padding-left: 16px !important;
+}
+html.hof-home .dynamic-table td strong {
+  color: #17342a;
+}
+html.hof-home body.hof-dense .dynamic-table td {
+  height: 27px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+html.hof-home body.hof-dense .dynamic-table th {
+  height: 28px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Süsler (hof-chips.js): metne dokunmaz; yalnız öznitelik ve stil değişkeninden çizilir. */
+html.hof-home .dynamic-table [data-decor="num"],
+html.hof-home .dynamic-table [data-decor="paid"],
+html.hof-home .dynamic-table [data-decor^="rest"] {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+html.hof-home .dynamic-table td[data-tone] {
+  color: #2b413a;
+}
+html.hof-home .dynamic-table td[data-tone]::before {
+  box-shadow: none;
+  margin-right: 7px;
+}
+/* Durum hapı yazının arkasındadır; genişliği yazıdan ölçülür (--hof-pill), dar kolonda kolonla biter. */
+html.hof-home .dynamic-table td[data-decor="pill"][data-tone] {
+  isolation: isolate;
+  padding-left: 19px;
+  color: var(--home-ton-yazi);
+  font-weight: 600;
+}
+html.hof-home .dynamic-table td[data-decor="pill"][data-tone]::before {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 10px;
+  width: min(var(--hof-pill, 100%), 100% - 14px);
+  height: 23px;
+  margin: -11.5px 0 0;
+  border-radius: 6px;
+  background: var(--hof-tone-bg);
+  box-shadow: none;
+  transform: none;
+}
+/* Veri Sağlığı noktası ile hap / baş harf / kategori noktası aynı ::before'u kullanır; ikisi ilk kolonda buluşunca nokta ::after'a geçer. */
+html.hof-home .dynamic-table tbody tr.hof-row-check td[data-decor="dot"][data-tone]:first-child::before {
+  position: static;
+  width: 8px;
+  height: 8px;
+  background: var(--hof-tone);
+  box-shadow: none;
+  transform: none;
+}
+html.hof-home .dynamic-table tbody tr.hof-row-check td:first-child:is([data-decor="pill"], [data-decor="person"], [data-decor="dot"])::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 2px;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0;
+  border-radius: 50%;
+  background: var(--do-gold);
+  box-shadow: 0 0 0 2px #fff;
+}
+html.hof-home body.hof-dense .dynamic-table td[data-decor="pill"][data-tone]::before {
+  height: 21px;
+  margin-top: -10.5px;
+}
+html.hof-home .dynamic-table td[data-decor="person"][data-initials],
+html.hof-home .dynamic-table td[data-decor="person"][data-initials]:first-child {
+  padding-left: 39px !important; /* ilk kolonun satır başı payını ezer; yoksa baş harf adın üstüne biner */
+}
+html.hof-home .dynamic-table td[data-decor="person"][data-initials]::before {
+  content: attr(data-initials);
+  content: attr(data-initials) / "";
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0;
+  background: var(--hof-tone-bg);
+  color: var(--home-ton-yazi);
+  font: 700 10.5px/22px var(--do-font);
+  text-align: center;
+  box-shadow: none;
+  transform: none;
+}
+/* Renkli zeminde okunan yazı rengi (çizimdeki koyu eşleri). */
+html.hof-home [data-tone="good"] { --home-ton-yazi: #17653a; }
+html.hof-home [data-tone="bad"] { --home-ton-yazi: #a12f2f; }
+html.hof-home [data-tone="warn"] { --home-ton-yazi: #7d5307; }
+html.hof-home [data-tone="h0"] { --home-ton-yazi: #2553b0; }
+html.hof-home [data-tone="h1"] { --home-ton-yazi: #5c38a3; }
+html.hof-home [data-tone="h2"] { --home-ton-yazi: #0a6262; }
+html.hof-home [data-tone="h3"] { --home-ton-yazi: #96395b; }
+html.hof-home [data-tone="h4"] { --home-ton-yazi: #67500f; }
+html.hof-home [data-tone="h5"] { --home-ton-yazi: #215c43; }
+html.hof-home [data-tone="h6"] { --home-ton-yazi: #7c4214; }
+html.hof-home [data-tone="h7"] { --home-ton-yazi: #455179; }
+html.hof-home .dynamic-table td[data-decor="paid"]:not([data-bad]) {
+  padding-bottom: 6px;
+}
+html.hof-home .dynamic-table td[data-decor="paid"]:not([data-bad])::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  bottom: 5px;
+  width: min(90px, 100% - 20px);
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #2f9268 var(--hof-pay, 0%), #d8e6de var(--hof-pay, 0%));
+}
+html.hof-home body.hof-dense .dynamic-table td[data-decor="paid"]:not([data-bad])::after {
+  bottom: 2px;
+  height: 3px;
+}
+html.hof-home .dynamic-table td[data-decor="rest"] {
+  color: #17342a;
+  font-weight: 700;
+}
+html.hof-home .dynamic-table td[data-decor="rest-none"] {
+  color: #5f726a;
+}
+html.hof-home .dynamic-table td[data-late] {
+  color: #a8382b;
+  font-weight: 600;
+}
+html.hof-home .dynamic-table td[data-bad] {
+  color: #a32d27;
+}
+
+/* Yana kaydırma: ince çubuk ve oklar. */
+html.hof-home .cases-panel > .hof-hscroll {
+  gap: 7px;
+  padding: 4px 10px;
+  border-top: 1px solid #e3ece7;
+  background: #fff;
+  box-shadow: none;
+}
+html.hof-home .hof-hscroll-track {
+  box-sizing: content-box;
+  height: 6px;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  background: #e3ece7;
+  background-clip: padding-box;
+}
+html.hof-home .hof-hscroll-thumb {
+  top: 0;
+  bottom: 0;
+  background: #8fc0a6;
+}
+html.hof-home .hof-hscroll-step {
+  width: 24px;
+  height: 20px;
+  border-color: #d5e2db;
+  border-radius: 6px;
+  color: #40564c;
+}
+
+/* ---------- Alt satır: özetler · eşleşen kayıt · sayfalama ---------- */
+html.hof-home .cases-panel > .panel-footer {
+  display: none; /* "Gösterilen / Kaynak": sayısı alt satırda (hof-table.js showCount), kaynağı sayfa kutusunda */
+}
+html.hof-home .hof-home-foot {
+  flex-wrap: nowrap;
+  gap: 4px 14px;
+  min-height: 37px;
+  box-sizing: border-box;
+  padding: 4px 12px 4px 8px;
+  color: var(--home-soluk);
+  font: 500 13px/1.3 var(--do-font);
+}
+html.hof-home .hof-home-foot > #hof-summary {
+  flex: 1 1 0;
+  gap: 4px;
+  height: 28px;
+}
+html.hof-home .hof-home-foot > #hof-summary .hof-summary-card {
+  gap: 6px;
+  height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+}
+html.hof-home .hof-home-foot > #hof-summary .hof-summary-card:hover {
+  background: #e4f2ea;
+  box-shadow: none;
+}
+html.hof-home .hof-home-foot .hof-summary-label {
+  color: var(--home-soluk);
+  font: 500 13px/1.3 var(--do-font);
+}
+html.hof-home .hof-home-foot .hof-summary-value {
+  flex: none;
+  color: #17342a;
+  font: 700 13px/1.3 var(--do-font);
+  letter-spacing: 0;
+}
+html.hof-home .hof-home-foot .hof-summary-card.is-warn .hof-summary-value {
+  color: #8a5a12;
+}
+html.hof-home .hof-home-foot .hof-summary-card.is-bad .hof-summary-value {
+  color: #a8382b;
+}
+html.hof-home .hof-home-foot .hof-summary-help {
+  display: block;
+  flex-shrink: 100000; /* dar yerde önce açıklama kısalır, ad ve değer kalır */
+  color: var(--home-soluk);
+  font: 500 12.5px/1.3 var(--do-font);
+}
+html.hof-home .hof-home-foot [data-kpi="money"] > .hof-summary-help {
+  flex-shrink: 100000000; /* tarih özetinden önce "44 kayıtta tutar" kısalır */
+}
+html.hof-home .hof-foot-count {
+  flex: none;
+  margin-left: auto;
+  white-space: nowrap;
+}
+html.hof-home .hof-home-foot > #hof-pager {
+  flex-wrap: nowrap;
+  gap: 12px;
+  color: var(--home-soluk);
+  font: 500 13px/1.3 var(--do-font);
+  white-space: nowrap;
+}
+html.hof-home .hof-foot-count + #hof-pager {
+  margin-left: 0;
+}
+html.hof-home .hof-pager-buttons {
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+html.hof-home .hof-pager button {
+  min-width: 28px;
+  height: 26px;
+  padding: 0 7px;
+  border-color: var(--home-cizgi);
+  border-radius: 8px;
+  color: #1c4436;
+  font: 600 13px/1 var(--do-font);
+}
+html.hof-home .hof-pager button[aria-current="page"] {
+  border-color: var(--home-yesil);
+  background: var(--home-yesil);
+  color: #fff;
+}
+
+/* ---------- 1100 px ve üstü: hepsi tablonun tek başlık satırında ----------
+ * Y1'in ızgarasına bir kolon eklenir (bas): değiştirilmiş Sekmeler Başlığı sekmelerin önünde; yoksa 0 px. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 1100px) {
+    html.hof-home body:not(.hof-free-wide) .content-wrap {
+      grid-template-columns: [bas] 8px [koyu] calc(var(--home-ara) - 8px) [a] auto [adi] auto [b] minmax(0, auto) [ok] auto [c] minmax(auto, 1fr) [d] repeat(5, auto) [bos] var(--home-ara) [kart] var(--home-kart) [son] var(--home-kenar) [bit];
+    }
+    html.hof-home body:not(.hof-free-wide) .content-wrap > .hof-home-pages {
+      margin: 9px 6px 9px 10px;
+    }
+    html.hof-home body:not(.hof-free-wide) .category-bar > .category-heading {
+      grid-area: ust / adi;
+      margin: 0 0 0 6px;
+    }
+    html.hof-home body:not(.hof-free-wide) .category-bar > .category-tabs {
+      grid-area: ust / b;
+      align-self: stretch;
+      margin: 0;
+    }
+    html.hof-home body.hof-free-mode:not(.hof-free-wide) .category-bar > .category-tabs {
+      grid-column: b / ok;
+    }
+    /* Serbest sayfa: ızgarada en az yedi satır görünür; sığmazsa içerik alanı kayar. */
+    html.hof-home body.hof-free-mode:not(.hof-free-wide) .content-wrap {
+      grid-template-rows: [kutu] auto [bant] auto [isik] var(--home-ara) [oncelik] auto [ad] auto [ust] auto [alt] auto [suz] auto [tablo] minmax(450px, 1fr) [kay] auto [ayak] auto [dip] auto [bosluk] var(--home-alt) [bitti];
+    }
+    html.hof-home body.hof-free-mode:not(.hof-free-wide) .cases-panel > #hof-free {
+      display: flex;
+      flex-direction: column;
+      padding-top: 12px;
+    }
+    html.hof-home body.hof-free-mode:not(.hof-free-wide) #hof-free .hof-free-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      max-height: none;
+    }
+    html.hof-home body:not(.hof-free-wide) .category-bar > .hof-tab-arrows {
+      grid-area: ust / ok;
+      margin-left: 5px;
+    }
+    html.hof-home body:not(.hof-free-wide) .category-bar > .hof-section-tabs {
+      margin: 0 1px;
+    }
+    html.hof-home body:not(.hof-free-wide) .cases-panel > .panel-heading {
+      grid-area: ad / a / alt / bos;
+      padding: 0 11px 0 0;
+    }
+    html.hof-home body:not(.hof-free-wide) .cases-panel > .panel-heading > * {
+      margin: 0 0 0 4px;
+    }
+    html.hof-home body:not(.hof-free-wide) .cases-panel > .panel-heading > #hof-toolbar-health,
+    html.hof-home body:not(.hof-free-wide) .cases-panel > .panel-heading > #hof-toolbar-export {
+      margin-left: 6px;
+    }
+    html.hof-home body:not(.hof-free-wide) .panel-heading > :nth-child(2) { grid-column: 6; }
+    html.hof-home body:not(.hof-free-wide) .panel-heading > :nth-child(3) { grid-column: 7; }
+    html.hof-home body:not(.hof-free-wide) .panel-heading > :nth-child(4) { grid-column: 8; }
+    html.hof-home body:not(.hof-free-wide) .panel-heading > :nth-child(5) { grid-column: 9; }
+    html.hof-home body:not(.hof-free-wide) .panel-heading > :nth-child(6) { grid-column: 10; }
+    html.hof-home body:not(.hof-free-wide) .panel-heading .hof-tab-single {
+      grid-area: 2 / 3;
+      margin: 0;
+    }
+    html.hof-home body:not(.hof-free-wide) .content-wrap:not(:has(> .category-bar)) .panel-heading .panel-title {
+      grid-area: 2 / 3;
+      margin: 0 0 0 4px;
+    }
+    html.hof-home body:not(.hof-free-wide) .panel-heading .panel-meta.hof-meta-custom {
+      grid-area: 1 / 1 / 2 / -1;
+      padding: 8px 0 0 13px;
+    }
+    /* Sekmelerden artan yer aramanındır (S-256-F2e: ipucu yazısı kesilmesin); sekmeler çoğalınca --home-arama enine iner. */
+    html.hof-home body:not(.hof-free-wide) .cases-panel > .toolbar {
+      justify-content: flex-end;
+      gap: 6px;
+      margin-left: 10px;
+      padding: 9px 0;
+    }
+    html.hof-home:not([data-hof-fit~="narrow"]) body:not(.hof-free-wide) .cases-panel > .toolbar .search-field {
+      flex: 1 0 auto;
+      max-width: 320px;
+    }
+    /* Çok dar yerde arama simgedir; tıklanınca ya da yazı varken açılır. */
+    html.hof-home[data-hof-fit~="narrow"] body:not(.hof-free-wide) .cases-panel > .toolbar .search-field:not(:focus-within):not(:has(input:not(:placeholder-shown))) {
+      position: relative;
+      justify-content: center;
+      width: var(--home-arac);
+      padding: 0;
+    }
+    html.hof-home[data-hof-fit~="narrow"] body:not(.hof-free-wide) .toolbar .search-field:not(:focus-within):not(:has(input:not(:placeholder-shown))) input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+  }
+}
+
+/* ---------- 1099 px ve altı (ve subgrid'siz tarayıcı): seçici ve sekmeler tablonun üstünde kendi satırında ---------- */
+html.hof-home .cases-panel > .panel-heading::before {
+  flex: 1 1 0;
+  order: 1;
+  content: "";
+}
+html.hof-home .cases-panel > .panel-heading > :not(:first-child) {
+  order: 2;
+}
+@media (max-width: 1099px) {
+  html.hof-home .cases-panel > .panel-heading {
+    flex-wrap: wrap;
+    min-height: 48px;
+  }
+  html.hof-home .cases-panel > .panel-heading:has(.hof-tab-single)::before {
+    display: none;
+  }
+  html.hof-home .panel-heading .hof-tab-single {
+    min-width: 90px;
+  }
+  html.hof-home .panel-heading .panel-meta.hof-meta-custom {
+    flex: 1 1 100%;
+    order: -1;
+  }
+  html.hof-home .hof-home-foot {
+    flex-wrap: wrap;
+  }
+}
+@media (min-width: 1100px) {
+  html.hof-home .cases-panel > .panel-heading::before {
+    display: none;
+  }
+}
+@media (max-width: 1499px) {
+  html.hof-home .hof-home-foot [data-kpi="money"] > .hof-summary-help {
+    display: none; /* "44 kayıtta tutar": ipucunda ve tıklanınca açılan ayrıntıda */
+  }
+}
+/* Tablet: arama ile düğmeler aynı satırda (çok sekmede başlıkta ad yoktur). */
+@media (min-width: 721px) and (max-width: 1099px) {
+  html.hof-home .content-wrap:has(> .category-bar .category-tab ~ .category-tab) .cases-panel {
+    flex-flow: row wrap;
+  }
+  html.hof-home .content-wrap:has(> .category-bar .category-tab ~ .category-tab) .cases-panel > * {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  html.hof-home .content-wrap:has(> .category-bar .category-tab ~ .category-tab) .cases-panel > .toolbar {
+    flex: 1 1 0;
+    order: -2;
+    padding: 6px 0 6px 12px;
+  }
+  html.hof-home .content-wrap:has(> .category-bar .category-tab ~ .category-tab) .cases-panel > .panel-heading {
+    flex: none;
+    order: -1;
+    max-width: 100%;
+    padding: 6px 12px 6px 6px;
+    container-type: normal;
+  }
+}
+@media (max-width: 640px) {
+  html.hof-home .panel-heading > .hof-toolbar-export,
+  html.hof-home .panel-heading > #hof-toolbar-new {
+    justify-content: center;
+    width: var(--home-arac);
+    padding: 0;
+  }
+}
+/* Boşluk geçişle değişseydi pencere boyutu değişince eski ölçü okunurdu (hof-export.js). */
+html.hof-home .category-bar > .category-tabs > .category-tab {
+  transition-property: color, background-color;
+}
+/* Yer çok azsa uzun sayfa adı ve Sekmeler Başlığı kısalır; tamı ipucunda ve sayfa kutusunda. */
+html.hof-home[data-hof-fit~="slim"] .hof-pages-open {
+  max-width: 150px;
+}
+html.hof-home[data-hof-fit~="slim"] .category-bar > .category-heading:has(> .hof-label-custom) {
+  max-width: 84px;
+}
+html.hof-home[data-hof-fit~="bare"] .category-bar > .category-heading:has(> .hof-label-custom) {
+  display: none; /* adı sayfa kutusundaki Başlıkları Düzenle'de */
+}
+@media (min-width: 1100px) and (max-height: 900px) {
+  html.hof-home #hof-free .hof-free-meta {
+    flex-basis: auto;
+  }
+  html.hof-home #hof-free .hof-free-hint {
+    display: none; /* aynı bilgi "ƒx Formüller" kutusunda */
+  }
+}
+@media (max-width: 720px) {
+  html.hof-home .hof-pages-open {
+    max-width: calc(100vw - 20px);
+  }
+  html.hof-home .hof-home-foot > #hof-summary {
+    flex: 1 1 100%;
+  }
+  html.hof-home .hof-home-foot .hof-summary-help {
+    display: none;
+  }
+}
+
+/* == Y4 SON == */
+
+
+
+/* == Y5 == SAĞ PANEL ================================================================================================================ */
+
+/* Simgeler (çizimdeki çizgiler); maske olarak kullanılır, rengi yazıdan alır. */
+html.hof-home {
+  --home-serit: 49px; /* sağ sütunun sekme şeridi */
+  --home-kart-ic: 20px; /* sağ kartın yan iç boşluğu */
+  --ik-mesaj: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5h14a1.5 1.5 0 0 1 1.5 1.500v8A1.5 1.5 0 0 1 19 16h-7l-4.5 3.600V16H5a1.5 1.5 0 0 1-1.5-1.500v-8A1.5 1.5 0 0 1 5 5Z'/%3E%3Cpath d='M8 9h8M8 12h5'/%3E%3C/svg%3E");
+  --ik-not: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4.500h14v10l-5 5H5Z'/%3E%3Cpath d='M14 19.500v-5h5M8.5 9h7M8.5 12.500h4'/%3E%3C/svg%3E");
+  --ik-telefon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 4.500h3l1.5 4-2 1.500a11 11 0 0 0 5 5l1.5-2 4 1.500v3a1.7 1.7 0 0 1-1.8 1.700C10.7 18.7 5.3 13.3 4.8 6.300A1.7 1.7 0 0 1 6.5 4.500Z'/%3E%3C/svg%3E");
+  --ik-gorev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='16' height='16' rx='3.5'/%3E%3Cpath d='m8.2 12.2 2.7 2.7 5-5.5'/%3E%3C/svg%3E");
+  --ik-belge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 3.800h7.200l4.3 4.300v12.100H6.500Z'/%3E%3Cpath d='M13.7 3.800v4.300H18M9.3 12.500h5.400M9.3 16h5.4'/%3E%3C/svg%3E");
+  --ik-kalem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 19.5 1-4L16.3 4.700a1.4 1.4 0 0 1 2 0l1 1a1.4 1.4 0 0 1 0 2L8.5 18.500Z'/%3E%3Cpath d='m14.5 6.5 3 3'/%3E%3C/svg%3E");
+  --ik-uyari: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4.3 21 19.500H3Z'/%3E%3Cpath d='M12 10v4.300M12 16.900v.010'/%3E%3C/svg%3E");
+  --ik-taksit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.8' y='5.2' width='16.4' height='15' rx='2.4'/%3E%3Cpath d='M3.8 10h16.400M8.2 3.400v3.400M15.8 3.400v3.4'/%3E%3Cpath d='M8 13.700h.010M12 13.700h.010M16 13.700h.010M8 16.900h.010M12 16.900h.010'/%3E%3C/svg%3E");
+  --ik-cek: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='6.5' width='18' height='11.5' rx='2'/%3E%3Cpath d='M6.2 10.300h6.600M6.2 14.300h3.6'/%3E%3Cpath d='m13 14.9 1.5-2.5 1.5 1.7 1.9-1.9'/%3E%3C/svg%3E");
+  --ik-fatura: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3.800h12v16.600l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.300Z'/%3E%3Cpath d='M9 8h6M9 11.500h6M9 15h3.5'/%3E%3C/svg%3E");
+  --ik-banka: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.3 12 4.500l8 4.800v1.300H4Z'/%3E%3Cpath d='M6.3 10.600V17M10.1 10.600V17M13.9 10.600V17M17.7 10.600V17M4 19.600h16'/%3E%3C/svg%3E");
+  --ik-kasa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='6.5' width='18' height='12' rx='2.2'/%3E%3Ccircle cx='12' cy='12.5' r='2.7'/%3E%3Cpath d='M6.5 10v.010M17.5 15v.010'/%3E%3C/svg%3E");
+  --ik-cari: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8.5' r='3.3'/%3E%3Cpath d='M3.2 19c.5-3.4 2.9-5 5.8-5s5.3 1.6 5.8 5'/%3E%3Cpath d='M15.6 5.500a3.2 3.2 0 0 1 0 6M17.4 14.300c2 .7 3.1 2.3 3.4 4.7'/%3E%3C/svg%3E");
+  --ik-tablo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='14' rx='2'/%3E%3Cpath d='M3.5 9.800h17M9 9.800V19M3.5 14.400h17'/%3E%3C/svg%3E");
+  --ik-saat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3Cpath d='M12 7.500V12l3 2'/%3E%3C/svg%3E");
+  --ik-stok: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.6 20 8v8.400l-8 4.4-8-4.400V8Z'/%3E%3Cpath d='M4.2 8.1 12 12.400l7.8-4.300M12 12.400v8.2'/%3E%3C/svg%3E");
+  --ik-bina: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 20V5.500L13 4v16M13 9h6v11M3.5 20h17M8 8.500h2M8 12h2M8 15.500h2M16 12.500h.010M16 16h.010'/%3E%3C/svg%3E");
+  --ik-kisi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8.5' r='3.6'/%3E%3Cpath d='M5 19.500c.6-3.6 3.4-5.4 7-5.400s6.4 1.8 7 5.4'/%3E%3C/svg%3E");
+  --ik-indir: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4.500v10M7.8 10.7 12 14.900l4.2-4.200M5 19.300h14'/%3E%3C/svg%3E");
+  --ik-yukle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15.500v-10M7.8 9.7 12 5.500l4.2 4.200M5 19.300h14'/%3E%3C/svg%3E");
+  --ik-carpi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 7 10 10M17 7 7 17'/%3E%3C/svg%3E");
+  --ik-sag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9.5 6.5 5.5 5.5-5.5 5.5'/%3E%3C/svg%3E");
+}
+@media (max-width: 1700px) {
+  html.hof-home {
+    --home-serit: 45px;
+    --home-kart-ic: 14px;
+  }
+}
+
+/* ---------- Sekme şeridi ---------- */
+html.hof-home .hof-home-side-tabs {
+  height: var(--home-serit);
+  min-height: 0;
+  padding: 0 10px;
+  gap: 4px;
+}
+html.hof-home .hof-home-tab {
+  padding: 2px 12px 0;
+}
+html.hof-home .hof-home-tab > b {
+  letter-spacing: 0;
+}
+html.hof-home .workspace-grid > .detail-panel,
+html.hof-home .workspace-grid > .hof-home-side-panels {
+  scroll-margin-top: 62px; /* dar ekranda satırdan karta kayınca sekme şeridi de görünür */
+  backdrop-filter: none;
+}
+@media (max-width: 1700px) {
+  html.hof-home .hof-home-side-tabs {
+    padding: 0 4px;
+    gap: 0;
+  }
+  html.hof-home .hof-home-tab {
+    padding: 1px 9px 0;
+    font-size: 13.5px;
+  }
+}
+@media (min-width: 1100px) and (max-width: 1700px) {
+  /* Dört sekme (Başlarken varken) 310 piksellik sütuna sığar. */
+  html.hof-home .hof-home-side-tabs:has(> [data-home-tab="start"]:not([hidden])) {
+    padding: 0;
+  }
+  html.hof-home .hof-home-side-tabs:has(> [data-home-tab="start"]:not([hidden])) > .hof-home-tab {
+    flex: 1 1 auto;
+    padding: 1px 4px 0;
+    font-size: 13px;
+  }
+  html.hof-home .hof-home-side-tabs:has(> [data-home-tab="start"]:not([hidden])) > .hof-home-tab > b {
+    margin-left: 3px;
+    font-size: 12px;
+  }
+}
+/* Şerit kendi boyundadır; tablonun başlığı kaç satır olursa olsun uzamaz. Panel şeridin altından başlar. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 1100px) {
+    html.hof-home body:not(.hof-free-wide) .workspace-grid > .hof-home-side-tabs {
+      z-index: 1;
+      grid-area: 1 / kart / -1 / son;
+      align-self: start;
+    }
+    html.hof-home body:not(.hof-free-wide) .workspace-grid > .detail-panel,
+    html.hof-home body:not(.hof-free-wide) .workspace-grid > .hof-home-side-panels {
+      grid-area: 1 / kart / -1 / son;
+      margin-top: var(--home-serit);
+    }
+  }
+}
+
+/* ---------- Kart Özeti: başlık ---------- */
+html.hof-home .workspace-grid > .detail-panel {
+  padding: 15px var(--home-kart-ic) 16px;
+}
+html.hof-home .detail-panel > * {
+  margin: 0 0 14px;
+}
+html.hof-home .detail-panel > :last-child {
+  margin-bottom: 0;
+}
+html.hof-home .detail-panel > .detail-header {
+  display: grid;
+  grid-template-columns: auto fit-content(62%) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 0;
+}
+html.hof-home .detail-header > div {
+  display: contents;
+}
+html.hof-home .detail-header[data-home-initials]::before {
+  content: attr(data-home-initials);
+  display: grid;
+  grid-area: 1 / 1 / 3 / 2;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-right: 12px;
+  border-radius: 14px;
+  background: var(--home-yesil);
+  color: #fff;
+  font: 700 17px/1 var(--do-font);
+}
+html.hof-home .detail-header .detail-title {
+  grid-area: 1 / 2 / 2 / 4;
+  align-self: end;
+  min-width: 0;
+  margin: 0;
+  color: var(--home-yazi);
+  font: 700 20px/1.25 var(--do-display);
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+html.hof-home .detail-header .eyebrow {
+  grid-area: 2 / 2;
+  align-self: start;
+  overflow: hidden;
+  min-width: 0;
+  margin: 0;
+  color: #566a62;
+  font: 400 13px/1.4 var(--do-font);
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html.hof-home .detail-header .source-badge {
+  grid-area: 2 / 3;
+  align-self: start;
+  justify-self: start;
+  overflow: hidden;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #566a62;
+  font: 400 13px/1.4 var(--do-font);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html.hof-home .detail-header .source-badge:not(:empty)::before {
+  content: "\00a0· ";
+}
+html.hof-home .detail-header[data-home-status]::after {
+  content: attr(data-home-status);
+  grid-area: 1 / 4 / 3 / 5;
+  margin-left: 10px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--hof-tone-bg, #e8ecea);
+  color: var(--home-durum, #40564c);
+  font: 600 12.5px/1.25 var(--do-font);
+  white-space: nowrap;
+}
+/* Durum ve kategori renkleri (hof-ui.css'te genel seçici griyi üstte bırakıyordu). */
+html.hof-home :is(.detail-header[data-home-tone="good"], .detail-value[data-tone="good"]) { --hof-tone: #1f8a4c; --hof-tone-bg: #dcf2e4; --home-durum: #17653a; }
+html.hof-home :is(.detail-header[data-home-tone="bad"], .detail-value[data-tone="bad"]) { --hof-tone: #c53d3d; --hof-tone-bg: #f9dede; --home-durum: #9b2c2c; }
+html.hof-home :is(.detail-header[data-home-tone="warn"], .detail-value[data-tone="warn"]) { --hof-tone: #c98a12; --hof-tone-bg: #fbeed0; --home-durum: #7a4f00; }
+html.hof-home :is(.detail-header[data-home-tone="h0"], .detail-value[data-tone="h0"]) { --hof-tone: #3b6fd9; --hof-tone-bg: #dfe8fb; --home-durum: #234fa8; }
+html.hof-home :is(.detail-header[data-home-tone="h1"], .detail-value[data-tone="h1"]) { --hof-tone: #7a4fc9; --hof-tone-bg: #eae1fa; --home-durum: #5a35a0; }
+html.hof-home :is(.detail-header[data-home-tone="h2"], .detail-value[data-tone="h2"]) { --hof-tone: #0f8a8a; --hof-tone-bg: #d7f0f0; --home-durum: #0b5f60; }
+html.hof-home :is(.detail-header[data-home-tone="h3"], .detail-value[data-tone="h3"]) { --hof-tone: #c2557a; --hof-tone-bg: #f9dfe8; --home-durum: #95305a; }
+html.hof-home :is(.detail-header[data-home-tone="h4"], .detail-value[data-tone="h4"]) { --hof-tone: #8a6d1f; --hof-tone-bg: #f1e9cf; --home-durum: #654e12; }
+html.hof-home :is(.detail-header[data-home-tone="h5"], .detail-value[data-tone="h5"]) { --hof-tone: #2f7d5b; --hof-tone-bg: #dbeee4; --home-durum: #1c5b40; }
+html.hof-home :is(.detail-header[data-home-tone="h6"], .detail-value[data-tone="h6"]) { --hof-tone: #a45a1e; --hof-tone-bg: #f7e3d3; --home-durum: #80400f; }
+html.hof-home :is(.detail-header[data-home-tone="h7"], .detail-value[data-tone="h7"]) { --hof-tone: #5c6b9c; --hof-tone-bg: #e2e6f3; --home-durum: #414d78; }
+
+/* ---------- Kart Özeti: düğmeler ---------- */
+html.hof-home .detail-panel > .hof-case-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0;
+}
+html.hof-home .hof-case-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  box-sizing: border-box;
+  min-width: 0;
+  height: 40px;
+  padding: 0 6px;
+  border: 1px solid #d5e2db;
+  border-radius: 10px;
+  color: #28473b;
+  font: 600 13.5px/1 var(--do-font);
+  white-space: nowrap;
+}
+html.hof-home .hof-case-actions button::before,
+html.hof-home .hof-doc-add::before {
+  content: "";
+  flex: none;
+  width: 17px;
+  height: 17px;
+  background: currentColor;
+  -webkit-mask: var(--home-simge) center / contain no-repeat;
+  mask: var(--home-simge) center / contain no-repeat;
+}
+html.hof-home .hof-case-actions [data-case-action="whatsapp"] { --home-simge: var(--ik-mesaj); }
+html.hof-home .hof-case-actions [data-case-action="note"] { --home-simge: var(--ik-not); }
+html.hof-home .hof-case-actions [data-case-action="phone"] { --home-simge: var(--ik-telefon); }
+html.hof-home .hof-case-actions [data-case-action="task"] { --home-simge: var(--ik-gorev); }
+html.hof-home .hof-case-actions [data-case-action="lien"] { --home-simge: var(--ik-uyari); }
+html.hof-home .hof-case-actions [data-case-action="document"] { --home-simge: var(--ik-belge); }
+html.hof-home .hof-case-actions [data-case-action="edit"] { --home-simge: var(--ik-kalem); }
+html.hof-home .hof-case-actions button.hof-whatsapp {
+  border-color: #b5dbc4;
+  background: #e4f4ea;
+  color: #17603a;
+}
+html.hof-home .hof-case-actions button.hof-whatsapp.is-picked {
+  border-color: #1f7d4a;
+  background: #1f7d4a;
+  color: #fff;
+}
+html.hof-home .hof-case-actions:has(> .is-picked) {
+  grid-template-columns: 1.8fr 1fr 1fr;
+}
+/* Yedinci düğme (icra ofisinde Haciz): WhatsApp iki göz tutar, iki tam satır olur. */
+html.hof-home.hof-can-liens-create:not(.hof-no-haciz) .detail-panel > .hof-case-actions {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+html.hof-home.hof-can-liens-create:not(.hof-no-haciz) .hof-case-actions > .hof-whatsapp {
+  grid-column: span 2;
+}
+html.hof-home.hof-can-liens-create:not(.hof-no-haciz) .hof-case-actions > button:not(.hof-whatsapp)::before {
+  display: none;
+}
+
+/* ---------- Kart Özeti: not, denetim, taksit planı ---------- */
+html.hof-home .detail-panel > #hof-missing-note,
+html.hof-home .detail-panel > .hof-flag-box,
+html.hof-home .detail-panel > .hof-checks {
+  margin: 0 0 14px;
+}
+html.hof-home .detail-panel > .hof-case-plan {
+  margin: 0 0 14px;
+  padding: 12px 0 0;
+  border: 0;
+  border-top: 1px solid #e3ece7;
+  border-radius: 0;
+  background: none;
+}
+html.hof-home .detail-panel > .hof-case-plan .hof-case-plan-kpis {
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); /* dar kartta ikişerli: tutar kesilmez */
+}
+html.hof-home .detail-panel > .hof-case-plan .hof-table :is(th, td) {
+  padding-right: 6px;
+  padding-left: 6px;
+}
+html.hof-home .hof-case-plan-head h3,
+html.hof-home .detail-panel .hof-activity-head h3 {
+  margin: 0;
+  color: var(--home-yazi);
+  font: 700 14px/1.4 var(--do-font);
+  letter-spacing: 0;
+}
+
+/* ---------- Kart Özeti: alanlar ---------- */
+html.hof-home .detail-panel > .dynamic-detail-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important; /* hukuk-ofisi-enhancements.css .detail-grid */
+  gap: 12px 0;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+}
+html.hof-home .dynamic-detail-grid > div {
+  grid-column: span 3;
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 0 14px 0 29px;
+  border: 0;
+}
+html.hof-home .dynamic-detail-grid > div::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  background: #4e8a72;
+  -webkit-mask: var(--home-simge, var(--ik-not)) center / contain no-repeat;
+  mask: var(--home-simge, var(--ik-not)) center / contain no-repeat;
+}
+html.hof-home .dynamic-detail-grid > div:hover {
+  background: #f3faf4;
+  box-shadow: 0 0 0 4px #f3faf4;
+}
+html.hof-home .dynamic-detail-grid > [data-home-role="id"] { --home-simge: var(--ik-belge); }
+html.hof-home .dynamic-detail-grid > :is([data-home-role="person"], [data-home-role="org"], [data-home-role="responsible"]) { --home-simge: var(--ik-kisi); }
+html.hof-home .dynamic-detail-grid > [data-home-role="phone"] { --home-simge: var(--ik-telefon); }
+html.hof-home .dynamic-detail-grid > :is([data-home-role="email"], [data-home-role="url"]) { --home-simge: var(--ik-mesaj); }
+html.hof-home .dynamic-detail-grid > [data-home-role="date"] { --home-simge: var(--ik-taksit); }
+html.hof-home .dynamic-detail-grid > :is([data-home-role="money"], [data-home-role="iban"]) { --home-simge: var(--ik-kasa); }
+html.hof-home .dynamic-detail-grid > [data-home-role="status"] { --home-simge: var(--ik-saat); }
+html.hof-home .dynamic-detail-grid > [data-home-role="category"] { --home-simge: var(--ik-stok); }
+html.hof-home .dynamic-detail-grid > :is([data-home-role="address"], [data-home-role="city"]) { --home-simge: var(--ik-bina); }
+html.hof-home .dynamic-detail-grid .detail-label {
+  margin: 0;
+  color: #5b6d66;
+  font: 400 12.5px/1.45 var(--do-font);
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+  text-transform: none;
+}
+html.hof-home .dynamic-detail-grid .detail-value {
+  margin: 0;
+  color: var(--home-yazi);
+  font: 600 14px/1.45 var(--do-font);
+}
+html.hof-home .dynamic-detail-grid > [data-home-role="category"] > .detail-value::before {
+  display: none; /* alanın kendi simgesi var; kategori noktası tabloda durur */
+}
+/* Toplam / Ödenen / Kalan: hücrelerin kendisi, kendi yazısıyla, kartın başında şerit olur (yalnız üçünün de anlamı kesinse; hof-workspace.js). */
+html.hof-home .dynamic-detail-grid:has(> [data-home-money])::before {
+  content: "";
+  grid-area: 1 / 1 / 3 / 7;
+  margin-bottom: 2px;
+  border-radius: 12px;
+  background: #f3f8f5;
+}
+html.hof-home .dynamic-detail-grid > [data-home-money] {
+  grid-row: 1;
+  padding: 11px 6px 0 14px;
+}
+html.hof-home .dynamic-detail-grid > [data-home-money]::before {
+  display: none;
+}
+html.hof-home .dynamic-detail-grid > [data-home-money]:hover {
+  background: none;
+  box-shadow: none;
+}
+html.hof-home .dynamic-detail-grid > [data-home-money="total"] { grid-column: 1 / 3; }
+html.hof-home .dynamic-detail-grid > [data-home-money="paid"] { grid-column: 3 / 5; justify-self: center; }
+html.hof-home .dynamic-detail-grid > [data-home-money="rest"] { grid-column: 5 / 7; justify-self: end; padding-right: 14px; }
+html.hof-home .dynamic-detail-grid > [data-home-money] > .detail-label {
+  color: #4b5f57;
+}
+html.hof-home .dynamic-detail-grid > [data-home-money] > .detail-value {
+  font: 700 20px/1.3 var(--do-font);
+  font-variant-numeric: tabular-nums;
+}
+html.hof-home .dynamic-detail-grid[data-home-money-size="long"] > [data-home-money] > .detail-value {
+  font-size: 15px; /* "₺12.449.450,75" üçte bir göze sığar */
+}
+html.hof-home .dynamic-detail-grid > [data-home-money="paid"] > .detail-value { color: #17653a; }
+html.hof-home .dynamic-detail-grid > [data-home-money="rest"] > .detail-value { color: #a0400f; }
+html.hof-home .dynamic-detail-grid:has(> [data-home-money])::after {
+  content: "";
+  grid-area: 2 / 1 / 3 / 7;
+  height: 0;
+}
+html.hof-home .dynamic-detail-grid[data-home-money-bar]::after {
+  height: 8px;
+  margin: -4px 14px 15px;
+  border-radius: 4px;
+  background: #d5e6dc;
+}
+html.hof-home .dynamic-detail-grid[data-home-money-bar="paid"]::after {
+  background:
+    radial-gradient(circle at 50% 50%, #2f9268 3.6px, rgba(47, 146, 104, 0) 4px) calc(var(--home-odenen) * 100%) 0 / 8px 8px no-repeat,
+    linear-gradient(#2f9268, #2f9268) 0 0 / calc(var(--home-odenen) * (100% - 8px) + 4px) 8px no-repeat,
+    #d5e6dc;
+}
+/* İcra dosyasının son durumu ve görüşme notu. */
+html.hof-home .detail-panel > .note-section {
+  padding: 12px 0 0;
+  border: 0;
+  border-top: 1px solid #e3ece7;
+}
+html.hof-home .note-section .detail-label {
+  color: #5b6d66;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+}
+html.hof-home .note-section .detail-label + span {
+  color: #5b6d66;
+  font-size: 12px;
+}
+html.hof-home .note-section :is(.case-note-preview, textarea) {
+  color: var(--home-yazi);
+  font: 400 13px/1.5 var(--do-font);
+}
+html.hof-home .note-section > .save-note {
+  height: 32px;
+  border-radius: 9px;
+  font: 600 13px/1 var(--do-font);
+}
+
+/* ---------- Belgeler ---------- */
+html.hof-home .detail-panel > .hof-documents,
+html.hof-home .detail-panel > .hof-activity {
+  padding: 12px 0 0;
+  border: 0;
+  border-top: 1px solid #e3ece7;
+}
+html.hof-home .hof-documents .hof-activity-head {
+  justify-content: flex-start;
+  gap: 6px 8px;
+  min-height: 28px;
+  margin-bottom: 6px;
+}
+html.hof-home .hof-documents .hof-activity-head h3 {
+  margin-right: auto;
+  white-space: nowrap;
+}
+html.hof-home .hof-documents .hof-activity-head h3 em {
+  margin-left: 4px;
+  border-radius: 8px;
+  background: #e8f0eb;
+  color: var(--home-soluk);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+html.hof-home .hof-doc-picked {
+  gap: 6px;
+  margin: 0;
+}
+html.hof-home .hof-doc-picked > span {
+  color: #17603a;
+  font: 600 12.5px/1.3 var(--do-font);
+  white-space: nowrap;
+}
+html.hof-home :is(.hof-doc-gallery-open, .hof-doc-add, .hof-doc-pick-clear) {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-sizing: border-box;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid #c6d9cf;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--home-yesil-koyu);
+  font: 600 12.5px/1 var(--do-font);
+  white-space: nowrap;
+}
+html.hof-home .hof-doc-gallery-open > svg,
+html.hof-home .hof-doc-add::before {
+  display: none; /* düğmenin adı yeter; "+" yazının içinde */
+}
+/* Seçim varken başlık iki satırdır: üstte ad ve düğmeler, altta "N Resim Seçili" ile Seçimi Temizle. */
+html.hof-home .hof-documents .hof-doc-picked:not([hidden]) {
+  order: 3;
+  flex-basis: 100%;
+}
+html.hof-home .hof-doc-pick-clear {
+  height: 24px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+html.hof-home .hof-doc-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin: 0 0 4px;
+}
+html.hof-home .hof-doc-list > li {
+  grid-column: 1 / -1;
+  order: 1;
+  gap: 9px;
+  padding: 1px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+html.hof-home .hof-doc-list > li:has(> .hof-doc-pick) {
+  grid-template-columns: 17px 22px minmax(0, 1fr) auto;
+}
+html.hof-home .hof-doc-list > li.is-uploading {
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+}
+html.hof-home .hof-doc-list > li > .hof-doc-icon {
+  width: 22px;
+  height: 22px;
+  background: none;
+}
+html.hof-home .hof-doc-name,
+html.hof-home .hof-doc-main b {
+  font: 500 13.5px/1.35 var(--do-font);
+}
+html.hof-home .hof-doc-main small {
+  color: #5b6d66;
+  font-size: 12px;
+  white-space: normal; /* boyut, ekleyen ve tarih dar kartta alt satıra geçer, kesilmez */
+}
+html.hof-home .hof-doc-tools .hof-mini,
+html.hof-home .hof-activity-tools .hof-mini:not(.hof-mini-text) {
+  box-sizing: border-box;
+  border-color: #d5e2db;
+  color: #40564c;
+}
+html.hof-home :is(.hof-doc-tools, .hof-activity-tools) .hof-mini.hof-mini-danger {
+  border-color: #efd9d6;
+  color: #a12f2f;
+}
+html.hof-home :is(.hof-doc-tools, .hof-activity-tools) .hof-mini:focus-visible {
+  outline: 2px solid var(--home-yesil);
+  outline-offset: 1px;
+}
+/* Resim: küçük görüntü, sol üstte seçim, altında adı. Araçlar dururken "…", üstüne gelince ya da odakta açılır (aynı düğmeler). */
+html.hof-home .hof-doc-list > li.is-photo {
+  position: relative;
+  display: block;
+  grid-column: span 1;
+  order: 0;
+  min-width: 0;
+  padding: 0;
+}
+html.hof-home .hof-doc-list > li.is-photo > .hof-doc-icon {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  height: 76px;
+  border: 1px solid #d5e2db;
+  border-radius: 10px;
+  background: #eef4f1;
+  color: #7f978c;
+}
+html.hof-home .hof-doc-icon > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+html.hof-home .hof-doc-list > li.is-photo:has(> .hof-doc-pick > input:checked) > .hof-doc-icon {
+  border: 3px solid #1f7d4a;
+}
+html.hof-home .hof-doc-list > li.is-photo > .hof-doc-pick {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+}
+html.hof-home li.is-photo > .hof-doc-pick > input {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 0 0 1px #9fb5aa;
+  appearance: none;
+}
+html.hof-home li.is-photo > .hof-doc-pick > input:checked {
+  background: #1f7d4a;
+  box-shadow: none;
+}
+html.hof-home li.is-photo > .hof-doc-pick > input:checked::before {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 10px;
+  margin: 3px 0 0 6px;
+  border: solid #fff;
+  border-width: 0 2.4px 2.4px 0;
+  transform: rotate(42deg);
+}
+html.hof-home li.is-photo > .hof-doc-pick > input:focus-visible {
+  outline: 2px solid var(--home-yesil);
+  outline-offset: 2px;
+}
+html.hof-home li.is-photo > .hof-doc-main {
+  display: block;
+  margin-top: 4px;
+}
+html.hof-home li.is-photo .hof-doc-name {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  color: #40564c;
+  font-size: 12.5px;
+}
+/* Resme basınca adına basılmış gibi açılır. */
+html.hof-home li.is-photo .hof-doc-name::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 76px;
+}
+/* Tür, boyut, ekleyen ve tarih resimde de adın altında yazar; dar kutuda alt satıra geçer, kesilmez. */
+html.hof-home li.is-photo .hof-doc-main > small {
+  display: block;
+  overflow: visible;
+  font-size: 11px;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+html.hof-home li.is-photo > .hof-doc-tools {
+  position: absolute;
+  z-index: 2;
+  top: 45px;
+  right: 5px;
+  left: 5px;
+  justify-content: center;
+  gap: 3px;
+  opacity: 0;
+  pointer-events: none; /* düğmelerin arasına basmak resmi açar */
+  transition: opacity 0.12s ease;
+}
+html.hof-home li.is-photo > .hof-doc-tools > .hof-mini {
+  pointer-events: auto;
+  box-shadow: 0 1px 4px rgba(16, 53, 43, 0.25);
+}
+html.hof-home li.is-photo::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 22px;
+  height: 20px;
+  border-radius: 6px;
+  background:
+    radial-gradient(circle at 6px 10px, #28473b 1.05px, transparent 1.5px),
+    radial-gradient(circle at 11px 10px, #28473b 1.05px, transparent 1.5px),
+    radial-gradient(circle at 16px 10px, #28473b 1.05px, transparent 1.5px),
+    rgba(255, 255, 255, 0.94);
+  box-shadow: 0 0 0 1px rgba(20, 60, 45, 0.18);
+  pointer-events: none;
+}
+html.hof-home li.is-photo:is(:hover, :has(:focus-visible)) > .hof-doc-tools {
+  opacity: 1;
+}
+html.hof-home li.is-photo:is(:hover, :has(:focus-visible))::after {
+  display: none;
+}
+@media (hover: none) {
+  html.hof-home li.is-photo > .hof-doc-tools {
+    opacity: 1;
+  }
+  html.hof-home li.is-photo::after {
+    display: none;
+  }
+}
+html.hof-home .hof-doc-more {
+  margin: 4px 0 6px;
+}
+html.hof-home .hof-doc-drop {
+  inset: 6px -8px -4px;
+  z-index: 3;
+}
+
+/* ---------- İşlem Geçmişi ---------- */
+html.hof-home .hof-activity-head {
+  flex-wrap: wrap;
+  gap: 0 10px;
+  margin-bottom: 4px;
+}
+html.hof-home .hof-activity ol {
+  gap: 2px;
+}
+html.hof-home .hof-activity li {
+  padding: 5px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+html.hof-home .hof-activity-icon {
+  margin-top: 2px;
+  background: #e8ecf5;
+  color: #455179;
+  font-size: 0;
+}
+html.hof-home .hof-activity-icon::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  background: currentColor;
+  -webkit-mask: var(--home-simge, var(--ik-saat)) center / contain no-repeat;
+  mask: var(--home-simge, var(--ik-saat)) center / contain no-repeat;
+}
+html.hof-home .hof-activity li[data-type="note"] { --home-simge: var(--ik-not); }
+html.hof-home .hof-activity li[data-type="phone"] { --home-simge: var(--ik-telefon); }
+html.hof-home .hof-activity li:is([data-type="payment"], [data-type="account-entry"]) { --home-simge: var(--ik-kasa); }
+html.hof-home .hof-activity li[data-type="plan-entry"] { --home-simge: var(--ik-taksit); }
+html.hof-home .hof-activity li[data-type="lien"] { --home-simge: var(--ik-uyari); }
+html.hof-home .hof-activity li[data-type="task"] { --home-simge: var(--ik-gorev); }
+html.hof-home .hof-activity li[data-type="note"] .hof-activity-icon { background: #f8ecd6; color: #7d5307; }
+html.hof-home .hof-activity li:is([data-type="phone"], [data-type="payment"], [data-type="account-entry"], [data-type="plan-entry"]) .hof-activity-icon { background: #dff0e8; color: #17653a; }
+html.hof-home .hof-activity li:is([data-type="lien"], [data-urgent]) .hof-activity-icon { background: #fbe3e0; color: #a12f2f; }
+html.hof-home .hof-activity-tools :is([data-edit], [data-delete]) {
+  position: relative;
+  font-size: 0; /* ✎ ve × yerine çizimdeki simgeler; adları düğmenin ipucunda */
+}
+html.hof-home .hof-activity-tools :is([data-edit], [data-delete])::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  background: currentColor;
+  -webkit-mask: var(--ik-kalem) center / contain no-repeat;
+  mask: var(--ik-kalem) center / contain no-repeat;
+}
+html.hof-home .hof-activity-tools [data-delete]::before {
+  -webkit-mask-image: var(--ik-carpi);
+  mask-image: var(--ik-carpi);
+}
+html.hof-home .hof-activity-main b {
+  color: var(--home-yazi);
+  font: 500 13.5px/1.35 var(--do-font);
+  overflow-wrap: anywhere;
+}
+html.hof-home .hof-activity-main small {
+  color: #5b6d66;
+  font-size: 12px;
+}
+
+/* ---------- Bugün ve Görevler ---------- */
+html.hof-home .hof-home-panel:is([data-home-panel="today"], [data-home-panel="tasks"]) {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px var(--home-kart-ic) 16px;
+}
+html.hof-home .hof-home-panel[hidden] {
+  display: none;
+}
+.hof-day-group > h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 28px;
+  margin: 0 0 2px;
+  color: var(--home-yazi);
+  font: 700 14px/1.4 var(--do-font);
+}
+.hof-day-group > h3 > span {
+  padding: 1px 7px;
+  border-radius: 8px;
+  background: #e8f0eb;
+  color: var(--home-soluk);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.hof-day-group[data-day-group="overdue"] > h3 > span {
+  background: #fbe3e0;
+  color: #a12f2f;
+}
+.hof-day-group[data-day-group="now"] > h3 > span {
+  background: #fbeed0;
+  color: #7a4f00;
+}
+.hof-day-group > ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hof-day-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: calc(100% + 12px);
+  margin: 0 -6px;
+  padding: 6px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--home-yazi);
+  font: 400 13.5px/1.3 var(--do-font);
+  text-align: left;
+  cursor: pointer;
+}
+.hof-day-row:hover {
+  background: #f0f7f3;
+}
+.hof-day-row:focus-visible {
+  outline: 2px solid var(--home-yesil);
+  outline-offset: -1px;
+}
+.hof-day-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: #e8ecf5;
+  color: #455179;
+}
+.hof-day-icon::before {
+  content: "";
+  width: 17px;
+  height: 17px;
+  background: currentColor;
+  -webkit-mask: var(--home-simge, var(--ik-saat)) center / contain no-repeat;
+  mask: var(--home-simge, var(--ik-saat)) center / contain no-repeat;
+}
+.hof-day-row.is-in > .hof-day-icon { background: #dcf2e4; color: #17653a; }
+.hof-day-row.is-out > .hof-day-icon { background: #fbe3e0; color: #a12f2f; }
+.hof-day-row[data-day-kind="plan"] { --home-simge: var(--ik-taksit); }
+.hof-day-row[data-day-kind="cheque"] { --home-simge: var(--ik-cek); }
+.hof-day-row[data-day-kind="invoice"] { --home-simge: var(--ik-fatura); }
+.hof-day-row[data-day-kind="bank"] { --home-simge: var(--ik-banka); }
+.hof-day-row[data-day-kind="account"] { --home-simge: var(--ik-cari); }
+.hof-day-row[data-day-kind="table"] { --home-simge: var(--ik-tablo); }
+.hof-day-row[data-day-kind="task"] { --home-simge: var(--ik-gorev); }
+.hof-day-text {
+  flex: 1;
+  min-width: 0;
+}
+.hof-day-text > b,
+.hof-day-text > small {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2; /* aynı adlıyı ayıran numara ve tarih dar sütunda da okunur */
+}
+.hof-day-text > small {
+  -webkit-line-clamp: 3; /* 16 haneli fatura numarası + tarih */
+}
+.hof-day-text > b {
+  font-weight: 600;
+}
+.hof-day-text > small {
+  color: #5b6d66;
+  font-size: 12.5px;
+}
+.hof-day-side {
+  flex: none;
+  text-align: right;
+}
+.hof-day-side > strong {
+  display: block;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.hof-day-side > em {
+  color: #5b6d66;
+  font-size: 12.5px;
+  font-style: normal;
+  font-weight: 600;
+}
+.hof-day-row.is-overdue .hof-day-side > em,
+.hof-day-row.is-overdue[data-day-kind="task"] .hof-day-text > small { color: #a12f2f; }
+.hof-day-row:is(.is-today, .is-month) .hof-day-side > em { color: #7a4f00; }
+.hof-day-more,
+.hof-day-all {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid #c6d9cf;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--home-yesil-koyu);
+  font: 600 12.5px/1 var(--do-font);
+  cursor: pointer;
+}
+.hof-day-more {
+  width: 100%;
+  margin-top: 6px;
+}
+.hof-day-all {
+  height: 28px;
+  margin-left: auto;
+}
+:is(.hof-day-more, .hof-day-all):hover {
+  border-color: var(--home-yesil);
+  background: #f0f7f3;
+}
+.hof-day-empty,
+.hof-day-note {
+  margin: 0;
+  color: var(--home-soluk);
+  font: 400 13.5px/1.5 var(--do-font);
+}
+.hof-day-note {
+  font-size: 12.5px;
+}
+
+/* ---------- Başlarken sekmesi ---------- */
+html.hof-home .hof-home-panel[data-home-panel="start"] {
+  display: flex;
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: 16px var(--home-kart-ic) 14px;
+}
+html.hof-home .hof-home-panel[data-home-panel="start"][hidden] {
+  display: none;
+}
+html.hof-home .hof-home-side-panels .hof-gs {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+html.hof-home .hof-home-side-panels .hof-gs-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+html.hof-home .hof-gs-ring {
+  flex: none;
+}
+html.hof-home .hof-gs-ring circle {
+  fill: none;
+  stroke: #dbe8e1;
+  stroke-width: 6;
+}
+html.hof-home .hof-gs-ring circle.is-done {
+  stroke: var(--home-yesil);
+}
+html.hof-home .hof-gs-ring text {
+  fill: var(--home-yazi);
+  font: 800 16px var(--do-display);
+}
+html.hof-home .hof-home-side-panels .hof-gs-head h3 {
+  color: var(--home-yazi);
+  font: 800 20px/1.25 var(--do-display);
+  letter-spacing: -0.01em;
+}
+html.hof-home .hof-home-side-panels .hof-gs-head small {
+  margin: 0;
+  color: #4b5f57;
+  font: 400 13.5px/1.4 var(--do-font);
+}
+/* Halka aynı bilgiyi gösterir; cümle ekran okuyucuya kalır. */
+html.hof-home .hof-home-side-panels .hof-gs-progress,
+html.hof-home .hof-home-side-panels .hof-gs-status:not(.is-done) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+html.hof-home .hof-home-side-panels .hof-gs-steps {
+  flex: 1;
+  align-content: start;
+  gap: 9px;
+  margin-top: 14px;
+  counter-reset: adim;
+}
+html.hof-home .hof-home-side-panels .hof-gs-step {
+  position: relative;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  gap: 3px 10px;
+  padding: 12px 12px 12px 13px;
+  border: 1px solid #dde8e2;
+  border-radius: 15px;
+  background: #fbfdfc;
+  counter-increment: adim;
+}
+html.hof-home .hof-home-side-panels .hof-gs-mark {
+  grid-row: 1 / 3;
+  align-self: start;
+  width: 32px;
+  height: 32px;
+  border: 2px solid #b5cfc2;
+  color: #3f5a4f;
+  font: 700 14.5px/1 var(--do-font);
+}
+html.hof-home .hof-home-side-panels .hof-gs-step:not(.is-done) > .hof-gs-mark::before {
+  content: counter(adim);
+}
+html.hof-home .hof-home-side-panels .hof-gs-step.is-done > .hof-gs-mark {
+  border-color: var(--home-yesil);
+  background: var(--home-yesil);
+  color: #fff;
+}
+html.hof-home .hof-home-side-panels .hof-gs-text {
+  display: contents;
+}
+html.hof-home .hof-home-side-panels .hof-gs-text b {
+  grid-area: 1 / 2;
+  color: var(--home-yazi);
+  font: 700 14px/1.35 var(--do-font);
+}
+html.hof-home .hof-home-side-panels .hof-gs-text small {
+  grid-area: 2 / 2 / 3 / 4;
+  color: #4b5f57;
+  font: 400 13px/1.4 var(--do-font);
+}
+html.hof-home .hof-home-side-panels .hof-gs-side {
+  grid-area: 1 / 3;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+}
+html.hof-home .hof-home-side-panels .hof-gs-side:has(> .hof-gs-noperm) {
+  grid-area: 3 / 2 / 4 / 4;
+}
+html.hof-home .hof-home-side-panels .hof-gs-side > .hof-button {
+  height: 33px;
+  min-height: 0;
+  padding: 0 9px;
+  border: 1px solid #c6d9cf;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--home-yesil-koyu);
+  font: 600 12.5px/1 var(--do-font);
+  white-space: nowrap;
+}
+/* Sıradaki adım öne çıkar: çerçeveli, numarası dolu, düğmesi geniş ve koyu. */
+html.hof-home .hof-home-side-panels .hof-gs-step.is-next {
+  padding: 13px 13px 14px 12px;
+  border: 2px solid var(--home-yesil);
+  background: #eef8f2;
+}
+html.hof-home .hof-home-side-panels .is-next > .hof-gs-mark {
+  grid-row: 1 / 4;
+  border-color: var(--home-yesil);
+  background: var(--home-yesil);
+  color: #fff;
+}
+html.hof-home .hof-home-side-panels .is-next > .hof-gs-text b {
+  grid-column: 2 / 4;
+  font-size: 15.5px;
+}
+html.hof-home .hof-home-side-panels .is-next > .hof-gs-side {
+  grid-area: 3 / 2 / 4 / 4;
+  margin-top: 7px;
+}
+html.hof-home .hof-home-side-panels .is-next > .hof-gs-side > .hof-button {
+  flex: 1;
+  justify-content: center;
+  height: 42px;
+  border-color: var(--home-yesil);
+  background: var(--home-yesil);
+  color: #fff;
+  font: 700 14px/1 var(--do-font);
+}
+html.hof-home .hof-home-side-panels .hof-gs-side > .hof-button:is(:hover, :focus-visible) {
+  border-color: var(--home-yesil-koyu);
+}
+html.hof-home .hof-home-side-panels .hof-gs-foot {
+  flex-wrap: nowrap;
+  gap: 14px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #e3ece7;
+}
+html.hof-home .hof-home-side-panels .hof-gs-foot .hof-gs-note {
+  flex: 1;
+  color: #5b6d66;
+  font: 400 12.5px/1.4 var(--do-font);
+}
+html.hof-home .hof-home-side-panels .hof-gs-foot > .hof-button {
+  height: 34px;
+  min-height: 0;
+  padding: 0 14px;
+  border: 1px solid #c6d9cf;
+  border-radius: 10px;
+  color: var(--home-yesil-koyu);
+  font: 600 13px/1 var(--do-font);
+}
+
+/* ---------- Excel yokken: yükleme kartı ---------- */
+html.hof-home #root .content-wrap > #hof-start {
+  align-content: safe center;
+}
+html.hof-home .hof-start-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 18px;
+  padding: 30px 34px 22px;
+  border-color: #d3e1d9;
+  background: #fff;
+  text-align: left;
+}
+html.hof-home .hof-start-mark {
+  background: linear-gradient(140deg, #2f8465, #17503f);
+  box-shadow: none;
+}
+html.hof-home .hof-start-card h2 {
+  max-width: none;
+  margin: 0;
+  color: var(--home-yazi);
+  font: 800 25px/1.24 var(--do-display);
+  text-wrap: wrap;
+}
+html.hof-home .hof-start-card > :nth-child(n + 3) {
+  grid-column: 1 / -1;
+}
+html.hof-home .hof-start-card > p {
+  margin: 14px 0 18px;
+  color: #4b5f57;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+html.hof-home .hof-start-card > .hof-start-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+  gap: 16px;
+  max-width: none;
+  margin: 0;
+}
+html.hof-home #hof-start .hof-drop {
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+  box-sizing: border-box;
+  padding: 26px 18px;
+  border: 2px dashed #8fc0a6;
+  border-radius: 18px;
+  background: #f0f9f4;
+  color: var(--home-yesil);
+  text-align: center;
+}
+html.hof-home #hof-start .hof-drop:is(:hover, .is-over, :focus-within) {
+  border-color: var(--home-yesil);
+  background: #e6f5ec;
+}
+html.hof-home #hof-start .hof-drop-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 0;
+  background: currentColor;
+  box-shadow: none;
+  -webkit-mask: var(--ik-yukle) center / contain no-repeat;
+  mask: var(--ik-yukle) center / contain no-repeat;
+}
+html.hof-home #hof-start .hof-drop b {
+  display: inline-flex;
+  align-items: center;
+  height: 46px;
+  margin-top: 4px;
+  padding: 0 24px;
+  border-radius: 13px;
+  background: var(--home-yesil);
+  color: #fff;
+  font: 700 15.5px/1 var(--do-font);
+}
+html.hof-home #hof-start .hof-drop small {
+  margin-top: 9px;
+  color: #23443a;
+  font: 600 14.5px/1.4 var(--do-font);
+}
+html.hof-home #hof-start .hof-drop-dot {
+  display: none;
+}
+html.hof-home #hof-start .hof-drop-types {
+  display: block;
+  margin-top: 6px;
+  color: var(--home-soluk);
+  font: 400 13px/1.4 var(--do-font);
+}
+html.hof-home .hof-start-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+html.hof-home .hof-start-sheet,
+html.hof-home #hof-start .hof-start-template {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+  max-width: none;
+  margin: 0;
+  padding: 15px 16px;
+  border: 1px solid #d9e5de;
+  border-radius: 16px;
+  background: #fff;
+}
+html.hof-home .hof-start-sheet h3,
+html.hof-home #hof-start .hof-start-template b {
+  margin: 0;
+  color: var(--home-yazi);
+  font: 700 15px/1.35 var(--do-font);
+}
+html.hof-home #hof-start .hof-link-form input {
+  min-height: 0;
+  height: 40px;
+  padding: 0 12px;
+  border-color: #c6d6cd;
+  border-radius: 11px;
+  font: 400 13.5px/1 var(--do-font);
+  text-overflow: ellipsis;
+}
+html.hof-home #hof-start :is(.hof-link-form, .hof-start-template) .hof-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  min-height: 0;
+  padding: 0 16px;
+  border: 1px solid var(--home-yesil);
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: none;
+  color: var(--home-yesil-koyu);
+  font: 700 13.5px/1 var(--do-font);
+  white-space: nowrap;
+}
+html.hof-home #hof-start :is(.hof-link-form, .hof-start-template) .hof-button:is(:hover, :focus-visible) {
+  background: #eef8f2;
+}
+html.hof-home #hof-start .hof-start-template .hof-button {
+  align-self: flex-start;
+}
+html.hof-home #hof-start .hof-start-template .hof-button::before {
+  content: "";
+  width: 17px;
+  height: 17px;
+  background: currentColor;
+  -webkit-mask: var(--ik-indir) center / contain no-repeat;
+  mask: var(--ik-indir) center / contain no-repeat;
+}
+html.hof-home #hof-start .hof-start-template-icon {
+  display: none;
+}
+html.hof-home .hof-start-sheet .hof-start-hint,
+html.hof-home #hof-start .hof-start-template small {
+  margin-top: 4px;
+  color: #4b5f57;
+  font: 400 13px/1.42 var(--do-font);
+  text-align: left;
+}
+html.hof-home .hof-start-sheet .hof-start-hint {
+  margin: 0;
+}
+html.hof-home .hof-start-card > .hof-start-guide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 0;
+  margin: 17px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid #e3ece7;
+  color: #4b5f57;
+  font-size: 13px;
+  opacity: 1;
+}
+html.hof-home .hof-start-guide a {
+  margin-left: 5px;
+  color: var(--home-yesil-koyu);
+}
+html.hof-home .hof-start-guide small {
+  margin: 0 0 0 auto;
+  font-size: 13px;
+}
+html.hof-home .hof-start-guide small a {
+  text-decoration: none;
+}
+html.hof-home .hof-start-card > .hof-start-wait {
+  margin: 0;
+}
+
+/* ---------- 1700 px ve altı: 310 piksellik sütun (çizimin küçük hâli) ---------- */
+@media (max-width: 1700px) {
+  html.hof-home .workspace-grid > .detail-panel {
+    padding-top: 12px;
+  }
+  html.hof-home .detail-panel > *,
+  html.hof-home .detail-panel > :is(#hof-missing-note, .hof-flag-box, .hof-checks, .hof-case-plan) {
+    margin-bottom: 11px;
+  }
+  html.hof-home .detail-header .detail-title {
+    font-size: 18px;
+  }
+  /* 310 px kartta taksit satırı iki sıra: durum vadenin altında, tahsilat düğmesi sağda; yana kaydırma gerekmez. */
+  @media (min-width: 1100px) {
+    html.hof-home .detail-panel > .hof-case-plan .hof-table tr {
+      display: grid;
+      grid-template-columns: 18px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 30px;
+      align-items: center;
+      gap: 0 6px;
+      padding: 6px 7px;
+      border-bottom: 1px solid #e3ede7;
+    }
+    html.hof-home .detail-panel > .hof-case-plan .hof-table :is(th, td) {
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      font-size: 11.5px;
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+    html.hof-home .detail-panel > .hof-case-plan .hof-table thead tr {
+      background: #f3f7f5;
+    }
+    html.hof-home .detail-panel > .hof-case-plan .hof-table th {
+      background: none;
+      font-size: 10px;
+    }
+    html.hof-home .detail-panel > .hof-case-plan .hof-table :is(th, td):nth-child(5) {
+      grid-area: 2 / 2 / 3 / 5;
+    }
+    html.hof-home .detail-panel > .hof-case-plan .hof-table th:nth-child(5) {
+      display: none;
+    }
+    html.hof-home .detail-panel > .hof-case-plan .hof-table td:nth-child(6) {
+      grid-area: 1 / 5 / 3 / 6;
+    }
+  }
+  html.hof-home .hof-start-card {
+    column-gap: 13px;
+    width: min(800px, 100%);
+    padding: 18px 20px 13px;
+    border-radius: 18px;
+  }
+  html.hof-home #hof-start .hof-start-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+  }
+  html.hof-home .hof-start-card h2 {
+    font-size: 18.5px;
+  }
+  html.hof-home .hof-start-card > p {
+    margin: 9px 0 11px;
+    font-size: 13px;
+    line-height: 1.42;
+  }
+  html.hof-home .hof-start-card > .hof-start-actions {
+    gap: 11px;
+  }
+  html.hof-home #hof-start .hof-drop {
+    gap: 4px;
+    padding: 14px;
+    border-radius: 14px;
+  }
+  html.hof-home #hof-start .hof-drop b {
+    height: 40px;
+    padding: 0 18px;
+    font-size: 14px;
+  }
+  html.hof-home #hof-start .hof-drop small {
+    margin-top: 6px;
+    font-size: 13.5px;
+  }
+  html.hof-home .hof-start-side {
+    gap: 9px;
+  }
+  html.hof-home .hof-start-sheet,
+  html.hof-home #hof-start .hof-start-template {
+    gap: 7px;
+    padding: 10px 12px;
+    border-radius: 13px;
+  }
+  html.hof-home #hof-start :is(.hof-link-form input, .hof-link-form .hof-button, .hof-start-template .hof-button) {
+    height: 35px;
+    font-size: 13px;
+  }
+  html.hof-home .hof-start-sheet .hof-start-hint,
+  html.hof-home #hof-start .hof-start-template small {
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+  html.hof-home .hof-start-card > .hof-start-guide {
+    margin-top: 11px;
+    padding-top: 9px;
+    font-size: 12.5px;
+  }
+  html.hof-home .hof-start-guide small {
+    font-size: 12.5px;
+  }
+}
+@media (min-width: 1100px) and (max-width: 1700px) {
+  html.hof-home .detail-header[data-home-initials]::before,
+  html.hof-home .hof-case-actions button::before,
+  html.hof-home .dynamic-detail-grid > div::before {
+    display: none;
+  }
+  html.hof-home .detail-header .source-badge {
+    grid-column: 3 / 5; /* durum etiketi yalnız ad satırında: sekme adı kesilmez */
+  }
+  html.hof-home .detail-header[data-home-status]::after {
+    grid-row: 1;
+  }
+  html.hof-home .hof-case-actions button {
+    height: 36px;
+    padding: 0 3px;
+    font-size: 13px;
+  }
+  html.hof-home .hof-case-actions:has(> .is-picked) {
+    grid-template-columns: 2.15fr 1fr 1fr;
+  }
+  html.hof-home .dynamic-detail-grid > div {
+    padding: 0 10px 0 0;
+  }
+  html.hof-home .dynamic-detail-grid > [data-home-money] {
+    padding: 9px 4px 0 12px;
+  }
+  html.hof-home .dynamic-detail-grid > [data-home-money="rest"] {
+    padding-right: 12px;
+  }
+  /* Uzun tutar dar sütunda üçe sığmaz: şerit üç satır olur. */
+  html.hof-home .dynamic-detail-grid[data-home-money-size]:has(> [data-home-money])::before {
+    grid-row: 1 / 5;
+  }
+  html.hof-home .dynamic-detail-grid[data-home-money-size]:has(> [data-home-money])::after {
+    grid-row: 4;
+  }
+  html.hof-home .dynamic-detail-grid[data-home-money-size] > [data-home-money] {
+    display: flex;
+    grid-column: 1 / 7;
+    align-items: baseline;
+    justify-content: space-between;
+    justify-self: stretch;
+    gap: 10px;
+    margin-bottom: -7px;
+    padding-right: 12px;
+  }
+  html.hof-home .dynamic-detail-grid[data-home-money-size] > [data-home-money="paid"],
+  html.hof-home .dynamic-detail-grid[data-home-money-size] > [data-home-money="rest"] {
+    padding-top: 0;
+  }
+  html.hof-home .dynamic-detail-grid[data-home-money-size] > [data-home-money="paid"] { grid-row: 2; }
+  html.hof-home .dynamic-detail-grid[data-home-money-size] > [data-home-money="rest"] { grid-row: 3; margin-bottom: 0; }
+  html.hof-home .dynamic-detail-grid > [data-home-money] > .detail-value {
+    font-size: 17px;
+  }
+  html.hof-home .dynamic-detail-grid[data-home-money-bar]::after {
+    margin: -5px 12px 13px;
+  }
+  html.hof-home .hof-documents .hof-activity-head {
+    gap: 6px;
+  }
+  html.hof-home .hof-doc-head-tools {
+    gap: 5px;
+  }
+  html.hof-home :is(.hof-doc-gallery-open, .hof-doc-add) {
+    padding: 0 8px;
+    font-size: 12px;
+  }
+  html.hof-home .hof-documents .hof-activity-head:has(.hof-doc-gallery-open) h3 em {
+    margin-left: 2px;
+    padding: 1px 5px;
+  }
+  html.hof-home .hof-doc-list > li.is-photo > .hof-doc-icon,
+  html.hof-home li.is-photo .hof-doc-name::after {
+    height: 58px;
+  }
+  html.hof-home li.is-photo > .hof-doc-tools {
+    top: 33px;
+    right: 2px;
+    left: 2px;
+    gap: 1px;
+  }
+  html.hof-home li.is-photo > .hof-doc-tools > .hof-mini {
+    width: 21px;
+    height: 21px;
+    border-radius: 6px;
+  }
+  html.hof-home li.is-photo > .hof-doc-tools svg {
+    width: 13px;
+    height: 13px;
+  }
+  /* Başlarken: sıradaki adımdan başkası tek satır; düğmesi ok olur, adı ipucunda ve ekran okuyucuda. */
+  html.hof-home .hof-home-panel[data-home-panel="start"] {
+    padding-top: 11px;
+  }
+  html.hof-home .hof-home-side-panels .hof-gs-head {
+    gap: 10px;
+  }
+  html.hof-home .hof-gs-ring {
+    width: 44px;
+    height: 44px;
+  }
+  html.hof-home .hof-home-side-panels .hof-gs-head h3 {
+    font-size: 17px;
+  }
+  html.hof-home .hof-home-side-panels .hof-gs-head small {
+    font-size: 12.5px;
+    line-height: 1.3;
+  }
+  html.hof-home .hof-home-side-panels .hof-gs-steps {
+    gap: 6px;
+    margin-top: 9px;
+  }
+  html.hof-home .hof-home-side-panels .hof-gs-step {
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+    column-gap: 9px;
+    padding: 7px 8px 7px 9px;
+    border-radius: 12px;
+  }
+  html.hof-home .hof-home-side-panels .hof-gs-step:not(.is-next) .hof-gs-text small {
+    display: none;
+  }
+  html.hof-home .hof-home-side-panels .hof-gs-step:not(.is-next) > .hof-gs-mark {
+    grid-row: 1;
+  }
+  html.hof-home .hof-home-side-panels .hof-gs-mark {
+    width: 26px;
+    height: 26px;
+    font-size: 12.5px;
+  }
+  html.hof-home .hof-home-side-panels .hof-gs-text b {
+    font-size: 13px;
+  }
+  html.hof-home .hof-home-side-panels .hof-gs-step:not(.is-next) > .hof-gs-side > .hof-button {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    font-size: 0;
+  }
+  html.hof-home .hof-home-side-panels .hof-gs-step:not(.is-next) > .hof-gs-side > .hof-button::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    background: currentColor;
+    -webkit-mask: var(--ik-sag) center / contain no-repeat;
+    mask: var(--ik-sag) center / contain no-repeat;
+  }
+  html.hof-home .hof-home-side-panels .hof-gs-step.is-next {
+    padding: 9px 9px 10px 8px;
+  }
+  html.hof-home .hof-home-side-panels .is-next > .hof-gs-text b {
+    font-size: 14px;
+  }
+  html.hof-home .hof-home-side-panels .is-next > .hof-gs-text small {
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+  html.hof-home .hof-home-side-panels .is-next > .hof-gs-side {
+    margin-top: 4px;
+  }
+  html.hof-home .hof-home-side-panels .is-next > .hof-gs-side > .hof-button {
+    height: 36px;
+    font-size: 13px;
+  }
+  html.hof-home .hof-home-side-panels .hof-gs-foot {
+    margin-top: 9px;
+    padding-top: 8px;
+  }
+  html.hof-home .hof-home-side-panels .hof-gs-foot .hof-gs-note {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  html.hof-home .hof-home-side-panels .hof-gs-foot > .hof-button {
+    height: 30px;
+  }
+}
+/* Tek sütunda (1099 px ve altı) kart geniştir: resimler sığdığı kadar yan yana. */
+@media (max-width: 1099px) {
+  html.hof-home .hof-doc-list {
+    grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  html.hof-home .hof-case-actions:has(> .is-picked) button::before {
+    display: none; /* "WhatsApp (12 Resim)" telefonda düğmeye sığar */
+  }
+  html.hof-home .hof-start-card > .hof-start-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html.hof-home .hof-doc-list {
+    grid-template-columns: repeat(auto-fill, minmax(116px, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.hof-home li.is-photo > .hof-doc-tools {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  html.hof-home .hof-home-tab[aria-selected="true"] {
+    border-bottom-color: Highlight;
+  }
+  html.hof-home .detail-header[data-home-initials]::before,
+  html.hof-home .detail-header[data-home-status]::after {
+    border: 1px solid;
+  }
+}
+
+/* Karttaki açılır liste, sağ alttaki bildirimin (99970) üstünde açılır: seçenek bildirimin altında kalmaz. */
+html.hof-home .hof-choice-menu {
+  z-index: 99972;
+}
+
+/* Sağ alttaki bildirimler sağ kartın üstünde kalır; tablonun sayfa düğmelerini ve son kolonunu örtmez. */
+@media (min-width: 1100px) {
+  html.hof-home .hof-notices {
+    width: min(372px, calc(var(--home-kart) - 4px));
+  }
+  /* Pencere açıkken bildirim üstte ortadadır, eski genişliğinde (380 px) kalır. */
+  html.hof-home body:where(:not(:has(.hof-modal-backdrop.is-visible))) .hof-toasts {
+    width: min(380px, calc(var(--home-kart) - 4px));
+  }
+}
+/* Sağ kart 1700 px'e dek dar olduğu için bildirim de oraya dek küçük ölçüyü kullanır (hof-ui.css'te ≤ 1499 px). */
+@media (min-width: 1100px) and (max-width: 1700px) {
+  html.hof-home .hof-notices {
+    right: 14px;
+    bottom: 14px;
+  }
+  html.hof-home .hof-notice {
+    gap: 9px;
+    padding: 10px 10px 12px 11px;
+  }
+  html.hof-home .hof-notice-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    font-size: 14px;
+  }
+  html.hof-home .hof-notice-title {
+    font-size: 13px;
+  }
+  html.hof-home .hof-notice-text {
+    font-size: 11.5px;
+    line-height: 1.35;
+  }
+  html.hof-home .hof-notice-actions {
+    margin-top: 6px;
+  }
+}
+
+/* "Sürüm güncellendi · Yenile" şeridi üst satırı örtmez: altta, ekran onun yüksekliği kadar yukarıda biter (hof-home.js). */
+html.hof-home .hof-banner {
+  top: auto;
+  bottom: 12px;
+}
+html.hof-home body:has(> .hof-license-bar) > .hof-banner {
+  bottom: 74px;
+}
+/* Mesajlar üst satırın altında açılır ve yalnız sağ kartın yerini kaplar: Rapor Al, + Yeni, zil ve tablo kullanılabilir kalır. */
+@media (min-width: 1100px) {
+  html.hof-home {
+    --home-sohbet: calc(var(--home-kart) + var(--home-kenar) + 8px);
+  }
+  html.hof-home .hof-chat {
+    top: calc(var(--home-ust) + var(--hof-arsiv-serit, 0px));
+    width: var(--home-sohbet);
+  }
+  html.hof-home body.hof-chat-open .hof-toasts,
+  html.hof-home body.hof-chat-open .hof-notices {
+    right: calc(var(--home-sohbet) + 18px);
+  }
+}
+
+/* == Y5 SON == */

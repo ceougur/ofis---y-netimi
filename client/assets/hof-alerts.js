@@ -123,6 +123,7 @@
     if (undo) dismissed.delete(item.id);
     else dismissed.add(item.id);
     updateBadge();
+    HOF.home?.side.refresh("today");
     try {
       const result = await HOF.api("/api/workspace/alerts/dismiss", { method: "POST", body: { id: item.id, undo } });
       dismissed = new Set(result.ids || []);
@@ -706,5 +707,5 @@
     // Yedek anket: olaylar kaçarsa (uzun kopukluk) 30 dakikada bir; olağan akış olaylarla yürür.
     setInterval(enqueue, 30 * 60_000);
   });
-  HOF.alerts = { open: openPanel, list: alerts, enqueue };
+  HOF.alerts = { open: openPanel, list: alerts, enqueue, isDismissed: id => dismissed.has(id) };
 })();

@@ -15,6 +15,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createApp } from "../../server/app.mjs";
 import { escClose } from "./esc-kapat.mjs";
+import { sayfaKutusunuAc } from "./ana-ekran-yardimci.mjs";
 
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "artifacts", "senaryo-225");
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -180,6 +181,7 @@ try {
   await shot("d-sekme-silindi-60");
 
   console.log("\n■ D. Sayfa şeridinden Sayfayı Sil");
+  await sayfaKutusunuAc(page); // 2.5.6 K2: sayfalar açılır kutuda
   const del = await page.$("#hof-pages .hof-page.is-current [data-remove-page]");
   if (ok(Boolean(del), "açık sayfanın pilinde “Sayfayı Sil” düğmesi")) {
     await del.click();

@@ -2,6 +2,11 @@
 
 Sürümler [anlamsal sürümleme](https://semver.org/lang/tr/) kurallarına uyar.
 
+## 2.5.6 — Yeni Ana Ekran
+
+- Yeni: ana ekran yenilendi; üstte renkli kutular (Fatura, Çek / Senet ve Taksitler eklendi), üst satırda arama, Rapor Al ve + Yeni, sağda Kart Özeti, Bugün ve Görevler sekmeleri, tabloda daha çok sütun ve satır.
+- Verileriniz, ayarlarınız ve hesaplar değişmez; bütün sayfalar, düğmeler ve raporlar durur, bir kısmının yeri değişti. Neyin nereye gittiği: docs/2.5.6-DEGISIKLIKLER.md.
+
 ## 2.5.5 — Gider Ödemesi, Gelir Tablosu ve Bilanço
 
 - Yeni: cari kartındaki − Ödeme'de Gider Ödemesi kutusu kira ve maaş gibi faturasız gideri ödemeyle birlikte yazar, unutulanlar Karşılığını Yaz ile tamamlanır; Raporlar'a Gelir Tablosu, Bilanço, Büyük Defter geldi, Yevmiye Defteri hesaba göre süzülür; Alacak Yaz'da İndirim / İskonto nedeni; faturadan POS ile taksitli tahsilat.

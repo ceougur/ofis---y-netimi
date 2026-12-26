@@ -54,8 +54,23 @@
   const stripRank = item => (item.state !== "upcoming" ? 0 : 4);
   const stripTitle = item => `${who(item)}${pageTag(item)}`;
   const stripOrder = items => [...items].sort((a, b) => stripRank(a) - stripRank(b) || a.days - b.days || stripTitle(a).localeCompare(stripTitle(b), "tr"));
+  // Şerit ve "Bugün" sekmesi aynı sıralı listeyi okur; on binlerce kalemde takvim değişmedikçe yeniden sıralanmaz.
+  let ordered = { source: null, items: [], overdue: [], now: [], soon: [] };
+  function board() {
+    if (ordered.source === data.items) return ordered;
+    const items = stripOrder((data.items || []).filter(onStrip));
+    ordered = {
+      source: data.items,
+      items,
+      overdue: items.filter(item => item.state === "overdue"),
+      now: items.filter(item => item.state === "today" || item.state === "month"),
+      soon: items.filter(item => item.state === "upcoming"),
+    };
+    return ordered;
+  }
 
   let loadedAt = 0;
+  let unreadable = false; // son okuma başarısız: boş takvim "iş yok" diye gösterilmez (ders 4)
   async function load() {
     const ticket = ++request;
     try {
@@ -72,10 +87,14 @@
         }
       } else data = result;
       loadedAt = Date.now();
+      unreadable = false;
       render();
       HOF.emit("dues", data);
     } catch {
       // Takvim yardımcıdır; alınamazsa şerit gösterilmez.
+      if (ticket !== request) return;
+      unreadable = true;
+      HOF.home?.side.refresh("today");
     }
   }
   // Kapanan kalem sunucu yanıtını beklemeden şeritten ve bildirimlerden düşer; ardından gelen yenileme doğrular.
@@ -103,6 +122,7 @@
     if (card.hofAway) {
       document.removeEventListener("pointerdown", card.hofAway, true);
       document.removeEventListener("keydown", card.hofAway, true);
+      window.removeEventListener("scroll", card.hofScroll, true);
     }
     card.remove();
   };
@@ -282,37 +302,49 @@
       closeCard();
     };
     card.hofAway = away;
+    // Kartı açan satır yerinden oynamadıysa (tıklamadan hemen önceki kaydırmanın geciken olayı) kart açık kalır.
+    card.hofScroll = event => {
+      if (event.target?.contains?.(pillNode) && pillNode.isConnected && Math.abs(pillNode.getBoundingClientRect().top - box.top) < 2) return;
+      closeCard();
+    };
     setTimeout(() => {
       document.addEventListener("pointerdown", away, true);
       document.addEventListener("keydown", away, true);
-      window.addEventListener("scroll", closeCard, { once: true, passive: true });
+      // Yakalama: yeni ana ekranda sayfa değil iç alanlar (tablo, kart) kayar.
+      if (card.isConnected) window.addEventListener("scroll", card.hofScroll, { passive: true, capture: true });
     }, 0);
     card.querySelector("[data-act]")?.focus({ preventScroll: true });
   }
 
+  // Yer: 2.5.6'dan beri üst alanın kendi kabı; kap yoksa (eski ekran) özet kartlarının, o da yoksa başlık satırının ardı.
+  const stripPlace = () => {
+    const slot = HOF.home?.slot("strip");
+    const anchor = slot || document.getElementById("hof-summary") || document.querySelector(".welcome-row");
+    return { anchor, holds: band => (slot ? band.parentNode === slot : band.previousElementSibling === anchor), put: band => (slot ? slot.append(band) : anchor.after(band)) };
+  };
   function render() {
     const existing = document.querySelector(".hof-payment-promises");
-    const items = stripOrder((data.items || []).filter(onStrip));
-    const anchor = document.getElementById("hof-summary") || document.querySelector(".welcome-row");
-    if (!items.length || !anchor) {
+    const { items, overdue: late, now: current } = board();
+    const place = stripPlace();
+    if (!items.length || !place.anchor) {
       existing?.remove();
       signature = "";
       return;
     }
     const notes = data.notes || [];
     const nextSignature = JSON.stringify([items.map(item => [item.id, item.amount, item.state, item.days, item.avans === true]), notes]);
-    if (existing && existing.isConnected && signature === nextSignature && existing.previousElementSibling === anchor) return;
+    if (existing && existing.isConnected && signature === nextSignature && place.holds(existing)) return;
     existing?.remove();
     signature = nextSignature;
-    const overdue = items.filter(item => item.state === "overdue").length;
-    const now = items.filter(item => item.state === "today" || item.state === "month").length;
+    const overdue = late.length;
+    const now = current.length;
     const soon = items.length - overdue - now;
     const shown = items.slice(0, PILL_LIMIT);
-    const parts = [overdue ? `${overdue} gecikmiş` : "", now ? `${now} bugün/bu ay` : "", soon ? `${soon} yaklaşan` : ""].filter(Boolean).join(" · ");
+    const parts = [overdue ? `<span class="is-late">${overdue} gecikmiş</span>` : "", now ? `<span class="is-now">${now} bugün/bu ay</span>` : "", soon ? `${soon} yaklaşan` : ""].filter(Boolean).join(" · ");
     const band = HOF.el("section", { class: `hof-payment-promises${notes.length ? " has-note" : ""}`, "aria-label": "Tahsilat takvimi" });
     // 31e A1: borcu birden çok sekmede olan dosya no ayrı kalem sayıldı — raporlarla aynı not (zil söylemez).
     const noteHtml = notes.length ? `<p class="hof-payment-promises-note" data-dues-notes>${notes.map(note => esc(note)).join(" ")}</p>` : "";
-    band.innerHTML = `<div class="hof-payment-promises-heading"><span class="hof-payment-promises-dot${overdue ? " is-late" : ""}"></span><strong>Tahsilat Takvimi</strong><small>${esc(parts)}${shown.length < items.length ? ` · ilk ${shown.length}` : ""}</small></div><div class="hof-payment-promises-viewport"><div class="hof-payment-promises-track"></div></div>${noteHtml}`;
+    band.innerHTML = `<div class="hof-payment-promises-heading"><span class="hof-payment-promises-dot${overdue ? " is-late" : ""}"></span><strong>Tahsilat Takvimi</strong><small>${parts}${shown.length < items.length ? ` · ilk ${shown.length}` : ""}</small></div><div class="hof-payment-promises-viewport"><div class="hof-payment-promises-track"></div></div>${noteHtml}`;
     const track = band.querySelector(".hof-payment-promises-track");
     const pill = item => {
       const button = HOF.el(
@@ -352,17 +384,96 @@
       // Kayma hızı pil sayısına göre: her pil yaklaşık 4 saniye görünür.
       track.style.animationDuration = `${Math.max(20, shown.length * 4)}s`;
     } else track.style.animation = "none";
-    anchor.after(band);
+    place.put(band);
   }
+
+  // ---------- Sağ sütunun "Bugün" sekmesi (2.5.6 K14) ----------
+  // Şeridin kalemleri (aynı süzgeç, aynı sıra) ve tablodaki son tarihler. Satıra basınca pilin küçük kartı (openCard) açılır; son tarih satırı kaydı açar.
+  const DAY_FIRST = 20;
+  const DAY_STEP = 100;
+  const dayLimit = {}; // bölüm → görünen satır sayısı ("Daha Fazla Göster")
+  let dayRows = new Map(); // çizilen satırın anahtarı → kalem
+  const deadlineText = item => {
+    if (item.days === 0) return "Bugün";
+    if (item.days === 1) return "Yarın";
+    return item.days < 0 ? `${Math.abs(item.days)} gün geçti` : `${item.days} gün kaldı`;
+  };
+  const deadlineOrder = items => [...items].sort((a, b) => a.days - b.days || who(a).localeCompare(who(b), "tr"));
+  function dayRow(item, key, deadline = false) {
+    const state = deadline ? (item.days < 0 ? "overdue" : item.days === 0 ? "today" : "upcoming") : item.state;
+    const kind = deadline ? "deadline" : sourceOf(item) || "table";
+    const flow = deadline ? "" : item.direction === "out" ? " is-out" : " is-in";
+    const amount = !deadline && item.amount ? `<strong>${esc(money(item.amount))}</strong>` : "";
+    return `<li><button type="button" class="hof-day-row is-${esc(state)}${flow}" data-day-key="${esc(key)}" data-day-kind="${esc(kind)}"${deadline ? "" : ' aria-haspopup="dialog"'}>
+        <span class="hof-day-icon" aria-hidden="true"></span>
+        <span class="hof-day-text"><b>${esc(who(item))}${esc(pageTag(item))}</b><small title="${esc([item.label, item.dueText].filter(Boolean).join(" · "))}">${esc([item.label, item.dueText].filter(Boolean).join(" · "))}</small></span>
+        <span class="hof-day-side">${amount}<em>${esc(deadline ? deadlineText(item) : stateText(item))}</em></span>
+      </button></li>`;
+  }
+  function dayHtml() {
+    if (!loadedAt) return `<p class="hof-day-empty">${unreadable ? "Tahsilat Takvimi okunamadı. Bağlantı gelince kendiliğinden yenilenir." : "Yükleniyor…"}</p>`;
+    const { now, overdue, soon } = board();
+    const groups = [
+      ["now", "Bugün", now],
+      ["overdue", "Gecikmiş", overdue],
+      ["soon", "Yaklaşan", soon],
+      ["deadlines", "Son Tarihler", deadlineOrder((data.deadlines || []).filter(item => !HOF.alerts?.isDismissed?.(`deadline|${item.id}`)))],
+    ].filter(([, , items]) => items.length);
+    dayRows = new Map();
+    const stale = unreadable ? '<p class="hof-day-empty">Takvim yenilenemedi; son okunan liste gösteriliyor.</p>' : "";
+    const notes = (data.notes || []).length && groups.length ? `<p class="hof-day-note">${data.notes.map(note => esc(note)).join(" ")}</p>` : "";
+    if (!groups.length) return `${stale}<p class="hof-day-empty">Bugün için bekleyen iş yok. Vadesi gelen, geciken ve 7 gün içinde gelecek tahsilat, ödeme ve son tarihler burada görünür.</p>`;
+    return `${stale}${groups
+      .map(([id, label, items]) => {
+        const shown = items.slice(0, dayLimit[id] || DAY_FIRST);
+        const rest = items.length - shown.length;
+        const rows = shown.map((item, index) => {
+          const key = `${id}|${item.id || index}`;
+          dayRows.set(key, item);
+          return dayRow(item, key, id === "deadlines");
+        });
+        return `<section class="hof-day-group" data-day-group="${id}" aria-label="${label}"><h3>${label}<span>${items.length.toLocaleString("tr-TR")}</span></h3><ul>${rows.join("")}</ul>${rest ? `<button type="button" class="hof-day-more" data-day-more="${id}">Daha Fazla Göster (${rest.toLocaleString("tr-TR")})</button>` : ""}</section>`;
+      })
+      .join("")}${notes}`;
+  }
+  function renderDay(panel) {
+    if (!panel.hofDay) {
+      panel.hofDay = true;
+      panel.addEventListener("click", event => {
+        const more = event.target.closest("[data-day-more]");
+        if (more) {
+          const id = more.dataset.dayMore;
+          const before = dayLimit[id] || DAY_FIRST;
+          dayLimit[id] = before + DAY_STEP;
+          renderDay(panel);
+          // Odak, yeni gelen ilk satıra geçer (düğme yeniden çizimde yer değiştirir).
+          panel.querySelectorAll(`[data-day-group="${id}"] .hof-day-row`)[before]?.focus({ preventScroll: true });
+          return;
+        }
+        const row = event.target.closest("[data-day-key]");
+        const item = row && dayRows.get(row.dataset.dayKey);
+        if (!item) return;
+        if (row.dataset.dayKind !== "deadline") openCard(item, row);
+        else if (item.foreign) HOF.sessions?.select?.(item.session, { reveal: { caseKey: item.caseKey, tab: item.tab || "" } });
+        else HOF.revealRecord?.(item.caseKey, { tab: item.tab || "" });
+      });
+    }
+    const html = dayHtml();
+    if (panel.hofHtml === html && panel.firstChild) return;
+    panel.hofHtml = html;
+    HOF.swap(panel, html);
+  }
+  HOF.home?.side.register({ id: "today", label: "Bugün", order: 30, count: () => (loadedAt ? board().now.length : ""), render: renderDay });
 
   HOF.dues = { data: () => data, reload: load, reloadSoon, drop, who, actions: actionsOf, openRef };
   HOF.whenReady(() => {
+    HOF.on("dues", () => HOF.home?.side.refresh("today"));
     load();
     // Şerit özet kartlarının altında durur; ekran yeniden çizilince yerine döner.
     HOF.onDom(() => {
       const band = document.querySelector(".hof-payment-promises");
-      const anchor = document.getElementById("hof-summary") || document.querySelector(".welcome-row");
-      if ((data.items || []).some(onStrip) && anchor && (!band || band.previousElementSibling !== anchor)) render();
+      const place = stripPlace();
+      if ((data.items || []).some(onStrip) && place.anchor && (!band || !place.holds(band))) render();
     });
     HOF.on("rows", () => reloadSoon(900));
     HOF.on("case-activity", () => reloadSoon(400));

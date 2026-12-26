@@ -21,7 +21,7 @@ Kurulum, yayın etiketindeki sürüm (`v1.3.1` → `1.3.1`) kendi sürümünden 
 
 ## A) Otomatik yayın (GitHub Actions)
 
-1. `package.json` içindeki `version` alanını yükseltin ve `CHANGELOG.md` başına `## <sürüm> — <başlık>` bölümünü yazın (sürüm notları buradan alınır).
+1. `package.json` içindeki `version` alanını yükseltin, `node tools/asset-version.mjs` koşun (sayfalardaki betik ve stil adreslerine sürümü yazar; unutulursa test ve yayın aracı durdurur) ve `CHANGELOG.md` başına `## <sürüm> — <başlık>` bölümünü yazın (sürüm notları buradan alınır).
 2. Değişiklikleri gönderin, ardından etiketleyin: `git tag v1.3.1 && git push origin v1.3.1`.
 3. `release.yml` sırasıyla: testler → e2e → Windows kurulum dosyası + gerçek Windows'ta kurulum/servis/kaldırma testi → imzalı güncelleme paketi → GitHub Release. Herhangi bir adım başarısızsa yayın yapılmaz.
 

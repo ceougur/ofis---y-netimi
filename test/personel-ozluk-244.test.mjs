@@ -66,7 +66,7 @@ describe("2.4.4 Personel Özlük: yetki kataloğu", () => {
     const workspace = readFileSync(new URL("../client/assets/hof-workspace.js", import.meta.url), "utf8");
     assert.match(workspace, /action: "reports",[^\n]*requires: "reports\.staff"/);
     const index = readFileSync(new URL("../client/index.html", import.meta.url), "utf8");
-    assert.match(index, /<script defer src="\/assets\/hof-staff\.js"><\/script>/);
+    assert.match(index, /<script defer src="\/assets\/hof-staff\.js(?:\?v=[^"]+)?"><\/script>/);
     // KVKK: rota günlüğe hiçbir şey yazmaz (değer günlüğe çıkamaz).
     const route = readFileSync(new URL("../server/routes/staff.mjs", import.meta.url), "utf8");
     assert.doesNotMatch(route, /\blog\.(info|warn|error|debug)\b|console\./);

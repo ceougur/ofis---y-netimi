@@ -153,8 +153,13 @@
   }
 
   // ---------- Pencere ----------
-  async function open({ id = "", tab = "", account = null, scenario = "", side = "", originalId = "" } = {}) {
+  // fresh (2.5.6): ana ekranın kutusundan süzgeçsiz açılır (Satış Faturaları, Tüm Zamanlar); menüden açılışta son süzgeç durur.
+  async function open({ id = "", tab = "", account = null, scenario = "", side = "", originalId = "", fresh = false } = {}) {
     if (!canView()) return HOF.toast("Fatura ekranı fatura yetkisi olan hesaplara açıktır.", { type: "error" });
+    if (fresh) {
+      Object.assign(view, { tab: "sale", q: "", from: "", to: "", preset: "", pay: "", profile: "", account: null, list: null });
+      view.selected.clear();
+    }
     if (!modal) {
       modal = HOF.modal({
         title: moduleName(),
@@ -839,7 +844,7 @@
     const currencies = meta.currencies.map(item => `<option value="${esc(item.code)}" ${item.code === form.currency ? "selected" : ""}>${esc(item.code)} · ${esc(item.label)}</option>`).join("");
     const numberField =
       form.kind === "purchase"
-        ? `<label class="hof-field"><span>Tedarikçinin Fatura No <i aria-hidden="true">*</i></span><input data-f="number" maxlength="40" value="${esc(form.number)}" placeholder="Faturanın üstündeki No"></label>`
+        ? `<label class="hof-field"><span>Tedarikçinin Fatura No <i aria-hidden="true">*</i></span><input data-f="number" maxlength="40" value="${esc(form.number)}" placeholder="Belgedeki No"></label>`
         : form.kind === "sale_return"
           ? form.internalNo
             ? `<label class="hof-field"><span>Müşterinin İade Faturası No</span><input data-f="number" maxlength="40" value="" readonly placeholder="Müşteri numara vermedi" data-nodirty><small>Program iç numara verdi: ${esc(form.internalNo)} (düzenlemede değişmez).</small></label>`
@@ -4243,8 +4248,8 @@
     const tabs = TABS.map(([id, label]) => ({ group: "Sayfa", label: ALIAS[id] && ALIAS[id] !== label ? `${ALIAS[id]} (${label})` : label, path: moduleName(), keywords: ["Fatura"], run: () => open({ tab: id }) }));
     const acts = canManage()
       ? [
-          { group: "İşlem", label: "Yeni Satış Faturası", path: moduleName(), keywords: ["Fatura Kes", "Satış"], run: () => open({ side: "sale" }) },
-          { group: "İşlem", label: "Yeni Alış Faturası", path: moduleName(), keywords: ["Alınan Fatura", "Alış"], run: () => open({ side: "purchase" }) },
+          { group: "İşlem", create: { order: 30, icon: "invoices" }, label: "Yeni Satış Faturası", path: moduleName(), keywords: ["Fatura Kes", "Satış"], run: () => open({ side: "sale" }) },
+          { group: "İşlem", create: { order: 40, icon: "invoices" }, label: "Yeni Alış Faturası", path: moduleName(), keywords: ["Alınan Fatura", "Alış"], run: () => open({ side: "purchase" }) },
         ]
       : [];
     return [...tabs, ...acts];

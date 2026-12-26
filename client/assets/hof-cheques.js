@@ -38,8 +38,10 @@
   const listQuery = (extra = {}) => new URLSearchParams(Object.fromEntries(Object.entries({ direction: view.direction, status: view.status, q: view.q, from: view.from, to: view.to, sort: view.sort, ...extra }).filter(([, value]) => value !== "" && value !== undefined))).toString();
 
   // action (v2.0.10): tahsilat şeridinden/bildirimden "Tahsil et" ya da "Ödeme yap" denince kart açılır açılmaz işlem formu gelir.
-  function open({ id = "", direction, action = "" } = {}) {
+  // fresh (2.5.6): ana ekranın kutusundan süzgeçsiz açılır; menüden açılışta son süzgeç durur.
+  function open({ id = "", direction, action = "", fresh = false } = {}) {
     if (!HOF.can("cheques.view")) return HOF.toast("Çek / senet kasa yetkisi olan hesaplara açıktır.", { type: "error" });
+    if (fresh) Object.assign(view, { direction: "", status: "open", q: "", from: "", to: "", list: null });
     if (direction !== undefined) view.direction = direction;
     if (!modal) {
       modal = HOF.modal({
@@ -759,8 +761,8 @@
     ];
     if (canManage()) {
       list.push(
-        { group: "İşlem", label: "Çek / Senet Al", path: name, keywords: ["Portföye Al", "Senet Al", "Çek Al"], run: () => { open({ direction: "in" }); return chequeForm({ direction: "in" }); } },
-        { group: "İşlem", label: "Çek / Senet Ver", path: name, keywords: ["Senet Ver", "Çek Ver"], run: () => { open({ direction: "out" }); return chequeForm({ direction: "out" }); } },
+        { group: "İşlem", create: { order: 50, icon: "cheques" }, label: "Çek / Senet Al", path: name, keywords: ["Portföye Al", "Senet Al", "Çek Al"], run: () => { open({ direction: "in" }); return chequeForm({ direction: "in" }); } },
+        { group: "İşlem", create: { order: 60, icon: "cheques" }, label: "Çek / Senet Ver", path: name, keywords: ["Senet Ver", "Çek Ver"], run: () => { open({ direction: "out" }); return chequeForm({ direction: "out" }); } },
       );
     }
     return list;

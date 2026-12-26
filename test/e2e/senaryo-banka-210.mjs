@@ -57,6 +57,7 @@ import { createClient, installPageClock } from "../helpers.mjs";
 import { pdfText, xlsxSheets } from "../banka-210-ortak.mjs";
 import { fetchCutWatch } from "./tarayici-kesme.mjs";
 import { escClose } from "./esc-kapat.mjs";
+import { KUTULARI_KUCULT } from "./ana-ekran-yardimci.mjs";
 
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "artifacts", "senaryo-banka-210");
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -2459,7 +2460,7 @@ try {
     await admin.evaluate(() => sessionStorage.removeItem("hof-analyze"));
     await admin.goto(`${BASE}/`, { waitUntil: "load" });
     await admin.waitForSelector("#hof-pulse", { timeout: 30000 });
-    if (await admin.$("#hof-pulse.is-collapsed")) await admin.click("#hof-pulse [data-pulse='toggle']");
+    if (await admin.$("#hof-pulse.is-collapsed")) await admin.click(KUTULARI_KUCULT); // 2.5.6: düğme üst satırda
     await admin.waitForSelector('#hof-pulse [data-pulse-go="bank"]', { timeout: 30000 });
     await admin.waitForTimeout(600);
     const tile = await admin.$eval('#hof-pulse [data-pulse-go="bank"]', node => ({ label: node.querySelector(".hof-pulse-label").textContent.trim(), sub: node.querySelector(".hof-pulse-sub").textContent.replace(/\s+/g, " ").trim(), title: node.getAttribute("title"), debt: node.querySelector('[data-pulse-bank="debt"]')?.textContent.trim() || "", unassigned: node.querySelector('[data-pulse-bank="unassigned"]')?.textContent.trim() || "", transfer: node.querySelector('[data-pulse-bank="transfer"]')?.textContent.trim() || "" }));

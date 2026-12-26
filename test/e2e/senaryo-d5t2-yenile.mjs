@@ -25,6 +25,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
+import { sayfaKutusunuAc } from "./ana-ekran-yardimci.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -236,6 +237,7 @@ try {
   ok(serit.startsWith("Devir Düzeltme Oturumu") && serit.includes(`${YIL} Arşivi`) && serit.includes("Bitir") && serit.includes("Vazgeç"), `şerit: ${serit}`);
   await page.waitForFunction(label => document.querySelector("#hof-archive-bar [data-archive-company]")?.textContent.includes(label), label002);
   ok(sameStyle(await style(page, "#hof-archive-bar [data-renew-finish]"), await style(page, "#hof-archive-bar [data-renew-cancel]")), "ders 57: Bitir ve Vazgeç aynı görünür");
+  await sayfaKutusunuAc(page, { timeout: 30000 }); // 2.5.6 K2: sayfa listesi açılır kutuda; '+ Sayfa' kutu açıkken aranır
   await page.waitForSelector("#hof-pages .hof-pages-list");
   ok((await page.$$(".hof-pages-add")).length === 0, "oturumda sayfa şeridi var, '+ Sayfa' yok");
   await shot("05-oturum-serit");
@@ -303,6 +305,7 @@ try {
   ok((await text(popup, "#hof-archive-bar [data-archive-company]")) === label002, `şeritte 002 (${await text(popup, "#hof-archive-bar [data-archive-company]")})`);
   const arsivCari = await popup.evaluate(id => HOF.api(`/api/workspace/accounts/${id}`).then(data => data.totals?.balance), ids.c2);
   ok(Number(arsivCari) === 900, `arşiv 002'nin ve yenilenmiş (Düzeltilecek Cari ${arsivCari})`);
+  await sayfaKutusunuAc(popup, { timeout: 30000 }); // 2.5.6 K2: sayfa listesi açılır kutuda; '+ Sayfa' kutu açıkken aranır
   await popup.waitForSelector("#hof-pages .hof-pages-list");
   ok((await popup.$$(".hof-pages-add")).length === 0, "arşivde sayfa şeridi var, '+ Sayfa' yok");
   const secim = (await must("şirketler", apiOf(other).get("/api/companies"))).current;

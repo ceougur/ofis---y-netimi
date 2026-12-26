@@ -157,6 +157,14 @@
   function place() {
     const sidebar = document.querySelector(".sidebar");
     if (!sidebar || !node) return;
+    const slot = HOF.home?.slot("top-company");
+    if (slot) {
+      // 2.5.6: üst satırın başında; uyarı kutunun hemen ardında.
+      if (node.parentNode !== slot) slot.prepend(node);
+      if (warnNode && node.nextElementSibling !== warnNode) node.after(warnNode);
+      sidebar.classList.add("hof-has-session");
+      return syncCard();
+    }
     const nav = [...sidebar.children].find(child => child.tagName === "NAV");
     if (nav) {
       if (node.parentNode !== sidebar || node.nextElementSibling !== (warnNode || nav)) sidebar.insertBefore(node, nav);
@@ -188,12 +196,13 @@
     }
     const open = node.classList.contains("is-open");
     // v2.0.20 (kullanıcı: "kaç şirket var yazan yeşil sayı kafa karıştırıyor"): şirket sayısı rozeti yok; şirketler açılır listede.
-    node.innerHTML = `<button type="button" class="hof-session-current" data-toggle aria-haspopup="menu" aria-expanded="${open}" aria-controls="hof-company-menu" title="Şirket değiştir">
+    // Açıkken liste yenilenince (openMenu → load) odak satırda kalır; önceden kayboluyor, Esc menüyü kapatmıyordu.
+    HOF.swap(node, `<button type="button" class="hof-session-current" data-toggle aria-haspopup="menu" aria-expanded="${open}" aria-controls="hof-company-menu" title="Şirket değiştir">
         <span class="hof-session-icon">${BUILDING}</span>
         <span class="hof-session-text"><small>${HOF.archiveYear ? "Arşiv" : "Şirket"}</small><strong title="${esc(shownLabel(company))}">${esc(shownLabel(company))}</strong></span>
         <span class="hof-session-chevron">${CHEVRON}</span>
       </button>
-      <div class="hof-session-menu" id="hof-company-menu" ${open ? "" : "hidden"}>${menuHtml()}</div>`;
+      <div class="hof-session-menu" id="hof-company-menu" ${open ? "" : "hidden"}>${menuHtml()}</div>`);
     renderWarning(company);
     place();
     if (open) positionMenu();
@@ -218,7 +227,7 @@
     const rect = button.getBoundingClientRect();
     const width = Math.min(340, window.innerWidth - rect.left - 12);
     const top = rect.bottom + 6;
-    menu.style.left = `${Math.max(8, rect.left)}px`;
+    menu.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - Math.max(240, width) - 8))}px`;
     menu.style.top = `${top}px`;
     menu.style.width = `${Math.max(240, width)}px`;
     menu.style.maxHeight = `${Math.max(200, window.innerHeight - top - 12)}px`;
@@ -227,7 +236,9 @@
   document.addEventListener(
     "scroll",
     event => {
-      if (node?.classList.contains("is-open") && event.target instanceof Element && event.target.contains(node) && !node.contains(event.target)) closeMenu();
+      // Üst satırda menü sayfayla kaymaz (fixed): dar ekranda sayfa kayınca da kapanır.
+      const outer = event.target === document ? HOF.home : event.target instanceof Element && event.target.contains(node);
+      if (node?.classList.contains("is-open") && outer && !node.contains(event.target)) closeMenu();
     },
     true,
   );
