@@ -120,6 +120,7 @@
     });
     applyTableWidth(table);
     table.classList.add("hof-sized");
+    HOF.emit("grid-sized");
   }
   // Tutamaçlar her güncellemede yerine konur: arayüz başlık satırını yeniden çizince (sıralama, veri yenileme)
   // içindeki tutamaç silinir; genişlik hesabı ise başlıklar değişmedikçe yinelenmez.
