@@ -1,6 +1,6 @@
 # Yeni ana ekrana geçiş planı
 
-Durum (26.12.2026): tasarım seçildi, KOD YAZILMADI. Hangi sürüme gireceğini kullanıcı seçer. Dayanak: `../2.5.6-IS-LISTESI.md` F2 (kullanıcının sözleri AYNEN, Ş1–Ş5).
+Durum (26.12.2026): tasarım seçildi, KOD YAZILMADI. Sürümü 2.5.7 (kullanıcı kararı; 2.5.6 yayımlanınca başlar): `../2.5.7-IS-LISTESI.md`. Dayanak: `../2.5.6-IS-LISTESI.md` F2 (kullanıcının sözleri AYNEN, Ş1–Ş5).
 Kullanıcının ölçüsü (AYNEN): "Mevcut kullananlar bilgileri kaybolmadan geçebilecek mi en önemlisi o. Tüm özelliklerin butonların bağlanması falan gerekiyor kusursuzca"
 
 ## 1. Üç ilke
@@ -73,4 +73,3 @@ Sayım: `envanter.mjs`, çalışan 2.5.5, yönetici, kayıt seçili, 1920 × 108
 ## 6. Açık kalanlar
 - Yönetici olmayan kullanıcının ekranı ÇİZİLMEDİ: kutular yerine ne görecek → kullanıcıya sorulacak.
 - Telefon görünümü ve renkli kutuların koyu / açık okunurluğu kodda ölçülecek.
-- Sürüm: ÖNERİ 2.5.6'ya değil hemen ardından ayrı sürüme (2.5.7). Neden: ekranın tamamı değişiyor; 2.5.6 müşterilerin ilk gerçek yıl sonu devirlerinin sürümü. İkisi birlikte çıkarsa bir sorunun hangisinden geldiği geç anlaşılır.
