@@ -141,6 +141,7 @@ async function ac({ base = server.base, app = server.app, user = "admin", pass =
     for (const [key, value] of Object.entries(yerel)) localStorage.setItem(key, value);
     for (const [key, value] of Object.entries(oturum)) sessionStorage.setItem(key, value);
   }, depo);
+  await context.route(url => !["127.0.0.1", "localhost"].includes(url.hostname) && /^https?:$/.test(url.protocol), route => route.fulfill({ status: 200, contentType: "text/html", body: "<p>dış adres</p>" })); // test dışarıya çıkmaz
   const giris = await context.request.post(`${base}/api/auth/login`, { data: { username: user, password: pass }, headers: { origin: base } });
   if (!giris.ok()) throw new Error(`giriş ${giris.status()}`);
   const { id } = await context.request.get(`${base}/api/auth/me`).then(r => r.json()).then(body => body.data?.user || body.user || body.data || {});
@@ -446,7 +447,8 @@ adim("kart", "§3 Kart Özeti: düğmeler, taksit planı, alanlar ve kalemleri, 
   const sohbet = page.context().waitForEvent("page", { timeout: 6000 }).catch(() => null);
   await page.click('.hof-case-actions [data-case-action="whatsapp"]');
   const wa = await sohbet;
-  ok(Boolean(wa), "Kart › WhatsApp → kişinin sohbeti yeni sekmede");
+  await wa?.waitForURL(/wa\.me/, { timeout: 6000 }).catch(() => null);
+  ok(/^https:\/\/wa\.me\/905001112233/.test(wa?.url() || ""), `Kart › WhatsApp → kişinin sohbeti yeni sekmede (${wa?.url().slice(0, 40)})`);
   await wa?.close();
   await yerinde("Taksit Planı", "#hof-case-plan");
   ok(/Taksit Planı.*1 taksit gecikti.*₺3\.000,00/.test(await metin("#hof-case-plan")), "Taksit Planı: geciken taksit ve tutar");
