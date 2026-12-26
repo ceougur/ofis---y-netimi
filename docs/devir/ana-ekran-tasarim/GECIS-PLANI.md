@@ -25,7 +25,7 @@ Sayım: `envanter.mjs`, çalışan 2.5.5, yönetici, kayıt seçili, 1920 × 108
 | Haciz Uyarıları (yalnız icra takibi açık ofiste, rozetli) | Sol menüde, Banka'nın altında, 14. kalem | Bugünkü yeri; en alçak ekranda simgeler küçülür, kalem düşmez |
 | Sol menünün 12 kalemi, rozetler | Solda, aynı sırada | Her ekran boyunda AYNI dar sütun: simge üstte, ad altında (Ş5). Ekran alçaldıkça yalnız simge küçülür |
 | Ayarlar (veri yükleme, sayfalar, bağlı tablo) | Sol menünün son kalemi | Yeri aynı, görünüşü menüyle bir |
-| Kullanıcı menüsü (Profil, Parola, Yönetim, Başlarken, Çıkış) | Sol altta | Aynı menü açılır |
+| Kullanıcı menüsü (Profil, Parola, Yönetim, Başlarken, Çıkış) | Sol altta "Yönetici" düğmesinin içinde; tıklayınca açılır (`g-kullanici-menusu.webp`) | Bugün beşi de sürekli görünür, yeni ekranda bir tık fazla (kullanıcıya söylendi, 26.12.2026). Adlar, sıra ve yetkiler bugünkü gibi: Yönetim ve Başlarken yetkisi olmayana çıkmaz |
 | Şirket seçici, tarih | Üst satır, solda | Şirket solda kararı aynen (Anayasa) |
 | Hızlı arama (Ctrl+K, Ctrl+Shift+F, Enter ilk sonuca git) | Üst satır | Kısayollar aynen |
 | Rapor Al, + Yeni, bildirim zili | Üst satır, sağda | Aynı |
