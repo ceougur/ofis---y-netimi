@@ -92,13 +92,13 @@
   {
    "ad": "Başlık kalemleri",
    "neden": "Başlıkları Düzenle, sayfa kutusunda (K4).",
-   "satir": "^denetim: \\[slot=((?:page|categories|table)\\.title)\\]",
-   "karsilik": "^\\[title-slot=$1\\] "
+   "satir": "^(?:tıklanacak )?denetim: \\[slot=((?:page|categories|table)\\.title)\\]",
+   "karsilik": "(^|› )\\[title-slot=$1\\] "
   },
   {
    "ad": "Tabloyu yana kaydırma",
    "neden": "Tablo ekrana sığınca çubuk ve okları çıkmaz; sığmayınca çıkar (senaryo-ana-ekran-256).",
-   "satir": "^denetim: (?:\\[step=-?1\\]|scrollbar\\.hof-hscroll-track) "
+   "satir": "^(?:tıklanacak )?denetim: (?:\\[step=-?1\\]|scrollbar\\.hof-hscroll-track) "
   },
   {
    "ad": "Dışa Aktar yazısı",
@@ -133,7 +133,7 @@
    "ad": "Sayfa yokken başlık kalemi",
    "neden": "Düzenlenecek sayfa yok; ilk Excel'den sonra Başlıkları Düzenle'de.",
    "durum": "^(ana|tik):(bos|excelsiz):|^ana:icra:ikinci-sirket$",
-   "satir": "^denetim: \\[slot=(page|categories)\\.title\\]"
+   "satir": "^(?:tıklanacak )?denetim: \\[slot=(page|categories)\\.title\\]"
   },
   {
    "ad": "Başlarken ayrıldı",
@@ -212,6 +212,42 @@
    "durum": "^modul:",
    "satir": "^ayarlar: yazı ayrı \\(yenide olmayan: ortadaki şeritten\\)$",
    "karsilik": "^ayarlar: .*tablonun başı"
+  },
+  {
+   "ad": "Kutuları Küçült / Göster",
+   "neden": "Oklu düğme yazılı oldu.",
+   "durum": "^tik:",
+   "satir": "^tıklayınca çıkmadı: \\[pulse=toggle\\] “[^”]*”: anlik durum kartini (küçült|büyüt)$"
+  },
+  {
+   "ad": "Menüye Atla",
+   "neden": "Odak menüye gider; menünün ilk öğesi artık düğme.",
+   "durum": "^tik:",
+   "satir": "^tıklama sonucu: \\[skip=menu\\] “Menüye Atla”: odak: a → odak: button$"
+  },
+  {
+   "ad": "Belge küçük resimleri",
+   "neden": "Kart Özeti ekranda olduğundan küçük resimler hemen yüklenir (2.5.5'te aşağı kaydırınca).",
+   "durum": "^tik:",
+   "satir": "^yeni istek: .*: GET /api/workspace/documents/doc-<kimlik>/file\\?"
+  },
+  {
+   "ad": "Fatura kutusu isteği",
+   "neden": "Yeni Fatura kutusu açık satış faturalarını okur.",
+   "durum": "^tik:",
+   "satir": "^yeni istek: .*: GET /api/workspace/invoices\\?tab=sale&pay=open&limit=1&"
+  },
+  {
+   "ad": "Görev yoklaması",
+   "neden": "Görev sayısı zamanlayıcıyla okunur; hangi tıklamaya denk geldiği değişir.",
+   "durum": "^tik:genel:bildirim$",
+   "satir": "^(istek gitmedi|yeni istek): .*: GET /api/workspace/tasks\\?status=open&mine=1&"
+  },
+  {
+   "ad": "Tablo araması ipucu (sekme değişince)",
+   "neden": "Dar yerde kısa yazı; uzunu kutunun açıklamasında (S-256-F2e).",
+   "durum": "^tik:genel:bos-sayfa$",
+   "satir": "^tıklayınca çıkmadı: \\[(label|group)=[^\\]]+\\] “[^”]+”: (dosya no, )?müşteri veya telefon ara$"
   }
  ]
 }

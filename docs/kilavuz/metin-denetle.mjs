@@ -25,9 +25,9 @@ const NOT_LABEL = new Set([
   // 2.4.9 B4: madde başı vurguları (iki ekran adını birleştiren kılavuz sözü; parçaları — Vade Takip, PDF, Excel — ayrıca denetlenir).
   "Zil ve Vade Takip", "Hareketler sekmesinde PDF / Excel",
   // 2.5.0 BS-5: öbür bölümlerin madde başı vurguları ve cümle içi vurgular.
-  "Sunucu bilgisayara", "Personel bilgisayarlarına", "yazdırın", "sürükleyin", "sarı", "Exceliniz yok mu?", "İşaretlenen hatalar", "Sol üstte Şirket",
-  "alış f", "cari h", "Sol menü", "Kullanıcı kartı", "Üstte zil", "özet kartları", "Tahsilat Takvimi şeridi", "Sayfalar şeridi (ortada)", "sayfa",
-  "Sağda detay kartı", "Açık pencereler kendiliğinden yenilenir", "Dolu formu kapatmak", "Onay pencerelerinde Enter vazgeçer", "Sütun ekle / sil",
+  "Sunucu bilgisayara", "Personel bilgisayarlarına", "yazdırın", "sürükleyin", "sarı", "Exceliniz yok mu?", "İşaretlenen hatalar", "Üst satırda Şirket",
+  "alış f", "cari h", "Sol menü", "Sol altta adınız", "Üstte zil", "Renkli kutular", "Tahsilat Takvimi şeridi", "Sayfa düğmesi (tablonun başında)", "sayfa",
+  "Sağda Kart Özeti", "Açık pencereler kendiliğinden yenilenir", "Dolu formu kapatmak", "Onay pencerelerinde Enter vazgeçer", "Sütun ekle / sil",
   "Kayıt ve cari ayrıdır", "Acil görev", "zil", "Carileri toplu açın", "Tek cari", "Hareket girin", "Arama ve süzgeç", "Çıktı",
   "İade bedelini geri ödeme", "Aynı kişi iki kez açılmaz", "Cariyi iki kişi aynı anda düzenlerse", "Cariyi silmek", "Hareketler süzgeci",
   "Şüpheliye alın", "Tahsilatta seçim", "Nerede görünür", "Hazırlık", "Günlük sınır", "Yalnız bilgilendirme", "Grup › Alt Grup", "Tek kart",
