@@ -4963,4 +4963,41 @@ html.hof-home .hof-choice-menu {
   z-index: 99972;
 }
 
+/* Sağ alttaki bildirimler sağ kartın üstünde kalır; tablonun sayfa düğmelerini ve son kolonunu örtmez. */
+@media (min-width: 1100px) {
+  html.hof-home .hof-notices {
+    width: min(372px, calc(var(--home-kart) - 4px));
+  }
+  html.hof-home .hof-toasts {
+    width: min(380px, calc(var(--home-kart) - 4px));
+  }
+}
+/* Sağ kart 1700 px'e dek dar olduğu için bildirim de oraya dek küçük ölçüyü kullanır (hof-ui.css'te ≤ 1499 px). */
+@media (min-width: 1100px) and (max-width: 1700px) {
+  html.hof-home .hof-notices {
+    right: 14px;
+    bottom: 14px;
+  }
+  html.hof-home .hof-notice {
+    gap: 9px;
+    padding: 10px 10px 12px 11px;
+  }
+  html.hof-home .hof-notice-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    font-size: 14px;
+  }
+  html.hof-home .hof-notice-title {
+    font-size: 13px;
+  }
+  html.hof-home .hof-notice-text {
+    font-size: 11.5px;
+    line-height: 1.35;
+  }
+  html.hof-home .hof-notice-actions {
+    margin-top: 6px;
+  }
+}
+
 /* == Y5 SON == */
