@@ -12,7 +12,9 @@ const HOUR = 3_600_000;
 const PEOPLE = [["Ayşe Yılmaz", "0532 111 22 33"], ["Burak Kaya", "0533 444 55 66"], ["Cem Ak", "0534 777 88 99"]];
 
 async function setup() {
-  const ctx = await startWa();
+  // Bu dosyada yanıtsız Meta denenmez; ortak düzeneğin 800 ms'lik istek sınırı burada yalnız test süreci donunca devreye girer ve ileti "bağlantı bekleniyor"a
+  // düşer (CI #1217, Windows Node 24: 1 !== 2; 8 sn'lik donma zorla kurularak yeniden üretildi). Sınır uzun; beklenen davranış aynı.
+  const ctx = await startWa({ whatsappTimeoutMs: 60_000 });
   // Sınır 1: ilk kişi gider, öbürleri "Sınır Nedeniyle Bekliyor" (gönderim sürüyor).
   assert.equal((await ctx.api.put(URLS.sending, { dailyCap: 1 })).status, 200);
   const ids = [];

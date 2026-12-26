@@ -276,6 +276,9 @@ export async function startFakeGraph({ token, phoneNumberId, wabaId, appId = "15
       return reply(400, metaError(100, "Unsupported request"));
     });
   });
+  // Boştaki bağlantıyı sunucu kapatmaz (Node varsayılanı 5 sn): test süreci 5 sn'den uzun donarsa program kapanmış bağlantıya yazar, ECONNRESET alır ve ileti
+  // "bağlantı bekleniyor"a düşer (CI #1217). Kopan bağlantı yalnız bilerek kurulur (dropAfter, offline); close / offline açık bağlantıları kendisi kapatır.
+  server.keepAliveTimeout = 0;
   await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
   const port = server.address().port;
   return {
