@@ -4395,3 +4395,9 @@ Aşağıdaki metin CLAUDE.md'nin 12.12.2026 temizliğinden önceki hâlinden AYN
 
 - DURUM 60 — 2.5.4 ANA DALDA (24.12.2026 01:22 UTC; birleşim 71977e9ca, ceougur/ofis---y-netimi#46; son kod t254-son = ace3aad17). Ana dalın CI'si yeşil; imzalı paket, kurulum ve arşiv 24.12'de kullanıcıya verildi. KALAN:
   YAYINI KULLANICI AÇAR (v2.5.4) → canlı denetim → site kılavuzu PR'ı. Yayındaki sürüm 2.5.3 (v2.5.3 = b582e780a). Birleştirme onayı yalnız 2.5.4 içindi, sonrakine GEÇMEZ. Teslim notu docs/devir/2.5.4-DEVAM/TESLIM-NOTU.md.
+
+## Arşiv 26.12.2026 (1) — CLAUDE.md Açık iş, DURUM 61 ve SÜREN 2.5.5 (AYNEN)
+- DURUM 61 — 2.5.4 YAYINDA (24.12.2026 05:44 UTC, yayını kullanıcı açtı; v2.5.4 = 71977e9ca, son kod t254-son = ace3aad17). Canlı denetim yeşil: beş dosya bayt bayt aynı, eski sürümlerin güncelleyicisi görüyor ve
+  indiriyor; site kılavuzu yenilendi (ceougur/destekofis#38, kullanıcı onayıyla). Birleştirme onayı yalnız 2.5.4 içindi, sonrakine GEÇMEZ. Kapı düzeltmeleri CANLIDA (25.12.2026, kullanıcı onayıyla); kalan ayrı iş: eski kayıtlardaki müşteri bilgisi (yazma adımı o gün ayrıca onay). Teslim notu docs/devir/2.5.4-DEVAM/TESLIM-NOTU.md.
+- SÜREN 2.5.5: plan docs/devir/2.5.5-PLAN-TASLAK.md, iş listesi docs/devir/2.5.5-IS-LISTESI.md (+ -KAYIT), dalga planı docs/devir/2.5.5-DEVAM/DALGA-1.md, KALDIĞIM YER docs/devir/2.5.5-DEVAM/DURUM.md, son aday kapısının sırası aynı klasörde SON-ADAY.md, iş emirleri ve görev metinleri docs/devir/2.5.5-DEVAM/
+  (taban etiketi t255-taban). İLK KOD DALGASI 24.12.2026 02:03 UTC'de AÇILDI (D BM-255-DALGA-1; yedi ajan, ZEMİN ana oturumda); 2.5.5'in kodu çalışma dalına ve GitHub'a son aday kapısından önce girmez (yalnız yedek dalları). 2.5.4'ün kaydı: docs/devir/2.5.4-IS-LISTESI.md (+ -KAYIT).

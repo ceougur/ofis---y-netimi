@@ -265,10 +265,8 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
   kullanıcıya açıkça söylenir. DÜŞÜK bulgu sonraki sürüme; UD + windows.yml ×2 aynı commit'te.
 
 ## Açık iş (yalnız güncel; eski blokların TAM metni `docs/GECMIS-KARARLAR.md`, son: "Arşiv 24.12.2026 (2)")
-- DURUM 61 — 2.5.4 YAYINDA (24.12.2026 05:44 UTC, yayını kullanıcı açtı; v2.5.4 = 71977e9ca, son kod t254-son = ace3aad17). Canlı denetim yeşil: beş dosya bayt bayt aynı, eski sürümlerin güncelleyicisi görüyor ve
-  indiriyor; site kılavuzu yenilendi (ceougur/destekofis#38, kullanıcı onayıyla). Birleştirme onayı yalnız 2.5.4 içindi, sonrakine GEÇMEZ. Kapı düzeltmeleri CANLIDA (25.12.2026, kullanıcı onayıyla); kalan ayrı iş: eski kayıtlardaki müşteri bilgisi (yazma adımı o gün ayrıca onay). Teslim notu docs/devir/2.5.4-DEVAM/TESLIM-NOTU.md.
-- SÜREN 2.5.5: plan docs/devir/2.5.5-PLAN-TASLAK.md, iş listesi docs/devir/2.5.5-IS-LISTESI.md (+ -KAYIT), dalga planı docs/devir/2.5.5-DEVAM/DALGA-1.md, KALDIĞIM YER docs/devir/2.5.5-DEVAM/DURUM.md, son aday kapısının sırası aynı klasörde SON-ADAY.md, iş emirleri ve görev metinleri docs/devir/2.5.5-DEVAM/
-  (taban etiketi t255-taban). İLK KOD DALGASI 24.12.2026 02:03 UTC'de AÇILDI (D BM-255-DALGA-1; yedi ajan, ZEMİN ana oturumda); 2.5.5'in kodu çalışma dalına ve GitHub'a son aday kapısından önce girmez (yalnız yedek dalları). 2.5.4'ün kaydı: docs/devir/2.5.4-IS-LISTESI.md (+ -KAYIT).
+- DURUM 62 — 2.5.5 YAYINDA (26.12.2026 06:46 UTC, yayını kullanıcı açtı; v2.5.5 = 829b13f76). Canlı denetim yeşil; site kılavuzu ve Mali Raporlar bölümü canlıda (ceougur/destekofis#41). Birleştirme onayı yalnız 2.5.5 içindi, sonrakine GEÇMEZ. Kayıt: docs/devir/2.5.5-IS-LISTESI.md (+ -KAYIT).
+- SIRADA: (1) WhatsApp yenileme denemesi (canlı yükleme o gün onay; docs/devir/2.5.6-IS-LISTESI.md "İLK İŞ"); (2) büyük yük testi, GitHub boşalınca (docs/devir/2.5.5-DEVAM/SON-ADAY.md madde 22); (3) eski kayıtlardaki müşteri bilgisi (ayrı gün, ayrıca onay); (4) 2.5.6: liste docs/devir/2.5.6-IS-LISTESI.md, kullanıcının "başla"sıyla, on soru TEK iletide.
 - AJAN SAYISI SINIRSIZ (kullanıcı 22.12.2026; aksini söyleyene kadar): birbirini BEKLEMEYEN işlerde alt ajanlar aynı anda başlatılır; sayıyı makinenin yükü belirler (ORTAM
   DENETİMİ, ders 52). Kullanıcıya yanıtlar KISA ("cevapların kısa olsun").
 - YEDEK DALI (kullanıcı 02.12 ve 03.12.2026, AYNEN: "ajanların biten işleri hemen kaydetmesi çok önemli"): her ajan her commit'ten sonra ve iş bitince KENDİ yedek dalına gönderir
