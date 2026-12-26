@@ -266,7 +266,7 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
 
 ## Açık iş (yalnız güncel; eski blokların TAM metni `docs/GECMIS-KARARLAR.md`, son: "Arşiv 24.12.2026 (2)")
 - DURUM 62 — 2.5.5 YAYINDA (26.12.2026 06:46 UTC, yayını kullanıcı açtı; v2.5.5 = 829b13f76). Canlı denetim yeşil; site kılavuzu ve Mali Raporlar bölümü canlıda (ceougur/destekofis#41). Birleştirme onayı yalnız 2.5.5 içindi, sonrakine GEÇMEZ. Kayıt: docs/devir/2.5.5-IS-LISTESI.md (+ -KAYIT).
-- SIRADA: (1) WhatsApp yenileme denemesi (canlı yükleme o gün onay; docs/devir/2.5.6-IS-LISTESI.md "İLK İŞ"); (2) büyük yük testi, GitHub boşalınca (docs/devir/2.5.5-DEVAM/SON-ADAY.md madde 22); (3) eski kayıtlardaki müşteri bilgisi (ayrı gün, ayrıca onay); (4) 2.5.6: liste docs/devir/2.5.6-IS-LISTESI.md, kullanıcının "başla"sıyla, on soru TEK iletide.
+- SIRADA: (1) WhatsApp yenileme denemesi BİTTİ, TUTTU: ikinci Meta başvurusu GEREKMEZ, kodu 2.5.6'da (16.02.2027'den önce; docs/devir/2.5.6-IS-LISTESI.md "İLK İŞ"); (2) büyük yük testi, GitHub boşalınca (docs/devir/2.5.5-DEVAM/SON-ADAY.md madde 22); (3) eski kayıtlardaki müşteri bilgisi (ayrı gün, ayrıca onay); (4) 2.5.6: liste docs/devir/2.5.6-IS-LISTESI.md, kullanıcının "başla"sıyla, on soru TEK iletide.
 - AJAN SAYISI SINIRSIZ (kullanıcı 22.12.2026; aksini söyleyene kadar): birbirini BEKLEMEYEN işlerde alt ajanlar aynı anda başlatılır; sayıyı makinenin yükü belirler (ORTAM
   DENETİMİ, ders 52). Kullanıcıya yanıtlar KISA ("cevapların kısa olsun").
 - YEDEK DALI (kullanıcı 02.12 ve 03.12.2026, AYNEN: "ajanların biten işleri hemen kaydetmesi çok önemli"): her ajan her commit'ten sonra ve iş bitince KENDİ yedek dalına gönderir
