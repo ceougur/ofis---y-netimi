@@ -494,6 +494,9 @@ adim("belge", "§3a Belgeler: Yan Yana Gör, resim seçimi ve WhatsApp görseli,
   await sec(K3);
   await yerinde("dokuz belgeden ilk altısı", "#hof-documents li", 6);
   ok(/^\+3 belge daha/.test(await metin("#hof-documents .hof-doc-more")), "“+3 belge daha” satırı");
+  // İkinci Göz B3: tür, boyut, ekleyen ve tarih resimde de yazı olarak durur, kesilmez.
+  const bilgi = await page.$$eval("#hof-documents li.is-photo .hof-doc-main > small", nodes => nodes.filter(node => node.offsetParent).map(node => ({ yazi: node.innerText, tam: node.clientHeight >= 12 && node.scrollWidth <= node.clientWidth + 1 && node.scrollHeight <= node.clientHeight + 1 && getComputedStyle(node).clipPath === "none" })));
+  ok(bilgi.length > 0 && bilgi.every(item => item.tam && /Resim · .+ · .+ · \d\d\.\d\d\.\d{4} \d\d:\d\d/.test(item.yazi)), `resim belgelerinin boyutu, ekleyeni ve tarihi görünür (${bilgi.length}; ${bilgi[0]?.yazi})`);
   await acilir("“+3 belge daha” → Belgeler penceresi", "#hof-documents .hof-doc-more", "Belgeler (9)", { icinde: ".hof-tile:nth-child(9)" });
   await acilir("Yan Yana Gör → Belgeler penceresi", "#hof-documents .hof-doc-gallery-open", "Belgeler (9)", { icinde: ".hof-tile:nth-child(1) img", birak: true });
   await page.click(`${UST} [data-pick-all]`);
@@ -830,6 +833,7 @@ adim("boylar", "Sekiz ekran boyu: taşma, örtülme, kesilme 0; ≥ 1100'de sayf
   await acilir("390×844: Menü › Cari", '#hof-sidecard [data-action="accounts"]', "Cari");
   await page.setViewportSize({ width: 1536, height: 864 });
   await bek(400);
+  ok(await page.$eval('.hof-home-foot [data-kpi="money"] > .hof-summary-help', node => /kayıtta tutar/.test(node.innerText) && node.clientWidth > 0 && node.scrollWidth <= node.clientWidth + 1), "1536×864: toplamın kaç kayıttan geldiği yazıyor");
 });
 
 adim("bildirim", "Sağ alttaki bildirim: tabloyu, kart düğmelerini ve açılır listeyi örtmez; kendiliğinden ve × ile kapanır", async () => {
@@ -960,6 +964,19 @@ adim("ayar", "2.5.5'ten kalan kişisel ayarlar aynen uygulanır: kolon sırası 
   esit([await metin(".hof-pages-open", p), await metin(".category-heading", p), await metin(".panel-meta", p), await metin(".sidebar .brand-subtitle", p), (await metin(".hof-sidecard-label", p))?.toLocaleLowerCase("tr-TR"), await metin('#hof-sidecard [data-action="plans"] .hof-side-text', p)], ["2026 Siparişleri", "Bölümler", "Her sabah güncellenir", "Mobilya Atölyesi", "günlük işler", "Taksitli Satışlar"], "değiştirilmiş başlıklar ve menü adı");
   await acilir("Yan Yana Gör: hatırlanan 4 yan yana", "#hof-documents .hof-doc-gallery-open", "Belgeler (3)", { icinde: '[data-cols="4"][aria-pressed="true"]', p });
   esit(await p.evaluate(list => Object.fromEntries(list.map(key => [key, localStorage.getItem(key)])), Object.keys(yerel)), yerel, "açılış ve gezinti ayarları değiştirmez");
+  // İkinci Göz B2: Durum ilk kolondayken Veri Sağlığı noktası durum hapını bozmaz, ikisi de görünür (yalnız çizim; satırlar elle dizilir).
+  const uyari = await p.evaluate(() => {
+    const table = document.querySelector(".dynamic-table");
+    const at = [...table.tHead.rows[0].cells].findIndex(cell => cell.textContent.trim() === "Durum");
+    const [once, sonra] = [table.tBodies[0].rows[1], table.tBodies[0].rows[2]];
+    for (const row of [once, sonra]) row.prepend(row.cells[at]);
+    once.classList.remove("hof-row-check");
+    sonra.classList.add("hof-row-check");
+    const hap = row => { const css = getComputedStyle(row.cells[0], "::before"); return [css.height, css.marginTop, css.transform, css.boxShadow, css.left].join(" "); };
+    const nokta = getComputedStyle(sonra.cells[0], "::after");
+    return { hap: [hap(once), hap(sonra)], nokta: [nokta.content, nokta.width, nokta.backgroundColor], pill: sonra.cells[0].dataset.decor };
+  });
+  ok(uyari.pill === "pill" && uyari.hap[0] === uyari.hap[1] && uyari.nokta[0] === '""' && uyari.nokta[1] === "7px", `Durum ilk kolonda: uyarı noktası ve durum hapı birlikte (${JSON.stringify(uyari)})`);
   await shot("ayar", p);
   await p.context().close();
   for (const [key, value] of Object.entries(once)) server.app.store.setSetting(key, value);
