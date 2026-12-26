@@ -20,6 +20,9 @@ export function sayfaKitapligi() {
   function kimlik(n) {
     if (n.tagName === "TH") return "kolon";
     const tur = n.getAttribute("role") || n.tagName.toLowerCase();
+    // Form alanı, pencere başlığı ve öneri listesinin kimliğinde rastgele kuyruk var (hof-f-<alan>-x7k2p); alan adı kalır, kuyruk atılır.
+    const kok = /^(hof-f-.+|hof-modal-title|hof-sector-list)-[a-z0-9]{1,6}$/.exec(n.id || "");
+    if (kok) return `#${kok[1]}`;
     if (n.id && !/\d{3,}|[0-9a-f]{8}/.test(n.id)) return `#${n.id}`;
     const veri = [...n.attributes].filter(a => a.name.startsWith("data-") && !SAYILMAZ.has(a.name)).map(a => `${a.name.slice(5)}${a.value ? `=${duz(a.value).slice(0, 80)}` : ""}`);
     if (veri.length) return `[${veri.sort().join(" ")}]`;

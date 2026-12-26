@@ -62,7 +62,7 @@ export async function tikSay(s, { hazirla, yalniz }, yardim) {
           if (sonra.yer.join() !== once.yer.join() || cikan.length > IC_SINIR) cikan = [];
         }
       }
-      kayitlar.push({ ...kayit, sonuc: sonuc.length ? sonuc : ["görünür değişiklik yok"], istekler: istekOzeti(s.iz.istekler) });
+      kayitlar.push({ ...kayit, sonuc: sonuc.length ? sonuc : ["görünür değişiklik yok"], istekler: istekOzeti(s.iz.istekler, x.kimlik) });
     }
     await kapatHepsi(s).catch(() => {});
     await cek();

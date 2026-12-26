@@ -90,12 +90,12 @@ const DURUMLAR = {
   "ana:devir:arsiv": { ofis: "devir", adres: "/?arsiv=2026" },
   "ana:devir:arsiv-personel": { ofis: "devir", rol: "personel", adres: "/?arsiv=2026" },
 };
-for (const ad of ["ana:genel:secili-dolu", "ana:genel:personel", "ana:genel:bos-sayfa", "ana:genel:alt-tablolu", "ana:icra:yonetici", "ana:bos:yonetici", "ana:excelsiz:yonetici", "ana:sheets:yonetici", "ana:devir:arsiv"]) DURUMLAR[ad.replace("ana:", "tik:")] = { ...DURUMLAR[ad], tur: "tik" };
+for (const ad of ["ana:genel:secili-dolu", "ana:genel:muhasebe", "ana:genel:personel", "ana:genel:bos-sayfa", "ana:genel:alt-tablolu", "ana:icra:yonetici", "ana:icra:suzgec", "ana:bos:yonetici", "ana:excelsiz:yonetici", "ana:sheets:yonetici", "ana:devir:arsiv"]) DURUMLAR[ad.replace("ana:", "tik:")] = { ...DURUMLAR[ad], tur: "tik" };
 // Zamanla çıkan parçaların düğmeleri: lisans şeridi ve sağ alttaki ilk bildirim.
 DURUMLAR["tik:bos:lisans-seridi"] = { ofis: "bos", tur: "tik", bildirimli: true, yalniz: "#hof-license-bar", hazirla: s => s.locator("#hof-license-bar button").waitFor() };
 DURUMLAR["tik:genel:bildirim"] = { ofis: "genel", tur: "tik", bildirimli: true, yalniz: "#hof-notices", hazirla: s => s.locator("#hof-notices button").first().waitFor({ timeout: 20000 }) };
 const MODUL_OBEKLERI = { gunluk: ["tasks", "messages", "accounts", "cash", "stock"], evrak: ["invoices", "cheques", "plans"], banka: ["bank"], rapor: ["analytics", "reports", "guide"], ayar: ["ayarlar", "kutular", "yeni", "kullanici", "liens"], yonetim: ["yonetim"] };
-for (const rol of ["yonetici", "muhasebe", "personel"]) for (const [obek, kalemler] of Object.entries(MODUL_OBEKLERI)) DURUMLAR[`modul:${rol}:${obek}`] = { ofis: "genel", rol, tur: "modul", kalemler };
+for (const rol of ["yonetici", "muhasebe", "personel"]) for (const [obek, kalemler] of Object.entries(MODUL_OBEKLERI)) DURUMLAR[`modul:${rol}:${obek}`] = { ofis: "genel", rol, tur: "modul", kalemler, hazirla: s => siparisKaydi(s) };
 DURUMLAR["modul:icra:haciz"] = { ofis: "icra", tur: "modul", kalemler: ["liens"] };
 
 const istenen = typeof secenek.durum === "string" ? secenek.durum.split(",").map(s => s.trim()).filter(Boolean) : ["*"];
@@ -212,7 +212,11 @@ const say = (s, kapsam = null) => s.evaluate(k => {
 async function isaretle(s, x) {
   const var_ = await s.evaluate(k => {
     document.querySelectorAll("[data-sayim]").forEach(n => n.removeAttribute("data-sayim"));
-    const bul = window.__sayim.denetimler(document.body).find(d => `${d.kimlik}|${d.ad}|${d.erisim}|${d.kez}` === k);
+    const hepsi = window.__sayim.denetimler(document.body);
+    const ad = d => `${d.kimlik}|${d.ad}|${d.erisim}|${d.kez}`;
+    // Rozet sayısı bu arada değişmişse (bildirim okundu) aynı denetim sayısız adıyla bulunur.
+    const sayisiz = t => t.replace(/:? *\d+/g, "");
+    const bul = hepsi.find(d => ad(d) === k) || hepsi.find(d => d.gorunur !== "kapalı" && sayisiz(ad(d)) === sayisiz(k)) || hepsi.find(d => d.gorunur !== "kapalı" && d.erisim && sayisiz(`${d.kimlik}|${d.erisim}`) === sayisiz(`${k.split("|")[0]}|${k.split("|")[2]}`));
     bul?.n.setAttribute("data-sayim", "1");
     return Boolean(bul);
   }, anahtarOf(x));
@@ -230,14 +234,40 @@ async function kapatHepsi(s) {
   }
 }
 
+const ortuluOku = s => s.evaluate(() => { const y = [scrollX, scrollY]; const o = window.__sayim.denetimler(document.body).filter(d => d.gorunur === "açık" && d.etkin && window.__sayim.ortulu(d.n)).map(d => `${d.kimlik}|${d.ad}|${d.erisim}|${d.kez}`); scrollTo(...y); return o; });
+
+/** Bildirimler sırayla çıkar ve söner: her saniye okunur, görülen her bildirim toplanır; bildirimin örttüğü denetim "ortulu" yazılır. Son bildirim (kritik stok,
+ *  rozetiyle birlikte gelir) görülmeden bitmez. Sayfanın geri kalanı son okumadan alınır; düz yazılar öteki durumlarda sayıldığı için burada tutulmaz. */
+async function bildirimSay(s) {
+  const okumalar = [], ortulu = new Set();
+  for (let i = 0, rozet = 0; i < 60 && (i < 15 || rozet < 4); i += 1) {
+    await bekle(1000);
+    const o = await say(s);
+    okumalar.push(o);
+    if (o.bilgiler.some(b => b.tur === "rozet" && b.ad === "stock")) rozet += 1;
+    for (const k of await ortuluOku(s)) ortulu.add(k);
+  }
+  const son = okumalar.at(-1), sade = x => `${x.kimlik}|${x.ad.replace(/\d+/g, "").trim()}`;
+  const varOlan = new Set(son.denetimler.map(sade));
+  const hepsi = new Map(son.denetimler.filter(x => x.gorunur !== "kapalı").map(x => [anahtarOf(x), { ...x, nerede: x.gorunur === "açık" ? "ekranda" : x.gorunur }]));
+  const bilgi = new Map(son.bilgiler.map(b => [JSON.stringify(b), b]));
+  for (const o of okumalar) {
+    for (const x of o.denetimler) if (x.gorunur !== "kapalı" && !varOlan.has(sade(x))) hepsi.set(anahtarOf(x), { ...x, nerede: "bildirimde" });
+    for (const b of o.bilgiler) if (b.tur === "bildirim") bilgi.set(JSON.stringify(b), b);
+  }
+  const denetimler = [...hepsi.values()].map(({ gorunur, ...x }) => ({ ...x, ...(ortulu.has(anahtarOf(x)) ? { ortulu: true } : {}) }));
+  return { denetimler: denetimler.sort((a, b) => anahtarOf(a).localeCompare(anahtarOf(b), "tr")), bilgiler: [...bilgi.values()].sort((a, b) => `${a.tur}|${a.ad}|${a.deger}`.localeCompare(`${b.tur}|${b.ad}|${b.deger}`, "tr")), yazilar: [] };
+}
+
 async function anaSay(s, ekranAdi, { bildirimli } = {}) {
   await s.mouse.move(2, 2);
   if (secenek.ekran) { mkdirSync(secenek.ekran, { recursive: true }); await s.screenshot({ path: path.join(secenek.ekran, `${ekranAdi.replace(/:/g, "-")}.png`) }); }
+  if (bildirimli) return bildirimSay(s);
   const ilk = await say(s);
   const hepsi = new Map(ilk.denetimler.map(x => [anahtarOf(x), { ...x, nerede: x.gorunur === "açık" ? "ekranda" : x.gorunur }]));
   const yazilar = new Set(ilk.yazilar);
   const bilgi = new Map(ilk.bilgiler.map(b => [JSON.stringify(b), b]));
-  const ortulu = new Set(await s.evaluate(() => { const y = [scrollX, scrollY]; const o = window.__sayim.denetimler(document.body).filter(d => d.gorunur === "açık" && d.etkin && window.__sayim.ortulu(d.n)).map(d => `${d.kimlik}|${d.ad}|${d.erisim}|${d.kez}`); scrollTo(...y); return o; }));
+  const ortulu = new Set(await ortuluOku(s));
   const bitir = () => {
     const denetimler = [...hepsi.values()].filter(x => x.nerede !== "kapalı").map(({ gorunur, ...x }) => ({ ...x, ...(ortulu.has(anahtarOf(x)) ? { ortulu: true } : {}) }));
     return { denetimler: denetimler.sort((a, b) => anahtarOf(a).localeCompare(anahtarOf(b), "tr")), bilgiler: [...bilgi.values()].sort((a, b) => `${a.tur}|${a.ad}|${a.deger}`.localeCompare(`${b.tur}|${b.ad}|${b.deger}`, "tr")), yazilar: [...yazilar].sort() };
@@ -251,11 +281,6 @@ async function anaSay(s, ekranAdi, { bildirimli } = {}) {
     yeni.yazilar.forEach(t => yazilar.add(t));
     yeni.bilgiler.forEach(b => bilgi.set(JSON.stringify(b), b));
   };
-  if (bildirimli) {
-    // Bildirimler sırayla çıkar: 15 sn boyunca görülen her bildirim toplanır; hiçbiri bir düğmenin üstünü örtmemeli (örtülü olanlar "ortulu" ile yazılır).
-    for (let i = 0; i < 15; i += 1) { await bekle(1000); const y = await say(s); ekle({ denetimler: y.denetimler, yazilar: [], bilgiler: y.bilgiler.filter(b => b.tur === "bildirim") }, "bildirimde"); }
-    return bitir();
-  }
   // Açılır parçalar: menü düğmeleri, seçili olmayan ekran sekmeleri, "Neden?" satırları. Veriyi değiştiren sekme / sayfa düğmeleri açıcı sayılmaz.
   const temel = await imza(s);
   const acicilar = await s.evaluate(() => window.__sayim.denetimler(document.body).filter(d => d.gorunur !== "kapalı" && d.etkin && !d.satirda && !d.n.closest(".hof-modal-backdrop,.category-bar,#hof-search") && (d.n.matches("summary,[aria-haspopup=menu],[aria-haspopup=true],[aria-expanded=false]:not([aria-haspopup=listbox])") || (d.n.matches("[role=tab][aria-selected=false]") && !d.n.matches(".hof-page-pick,.category-tab")))).map(({ n, ...x }) => x));
@@ -289,7 +314,9 @@ async function anaSay(s, ekranAdi, { bildirimli } = {}) {
 }
 
 // ---------- Tıklama yardımcıları (ana-ekran-sayim-tik.mjs, ana-ekran-sayim-modul.mjs) ----------
-const istekOzeti = list => [...new Set(list.map(i => `${i.satir} → ${i.kod}`))].sort();
+// Önceki pencerenin kapanışından sonra zamanlayıcıyla gelen yenileme: yalnız kendi düğmesinde sayılır, başka tıklamaya yazılmaz.
+const GECIKMELI = [{ istek: /\/api\/workspace\/getting-started\b/, sahip: /getting|gs-/i }];
+const istekOzeti = (list, sahip = "") => [...new Set(list.filter(i => !GECIKMELI.some(g => g.istek.test(i.satir) && i.satir.startsWith("GET") && !g.sahip.test(sahip))).map(i => `${i.satir} → ${i.kod}`))].sort();
 async function acilanlar(s) {
   const out = [];
   for (const p of s.iz.acilan.splice(0)) {
@@ -326,7 +353,7 @@ try {
       cpSync(await ofisKur(R, veriKok, d.ofis), kopya, { recursive: true });
       yan = await programAc(R, kopya, { an: anOf(d.ofis) });
       s = await sayfaAc(tarayici, yan, { rol: d.rol, adres: d.adres, an: anOf(d.ofis), bildirimli: d.bildirimli });
-      if (d.hazirla && d.tur !== "modul") { await d.hazirla(s); await s.dur(); await bekle(600); await s.dur(); }
+      if (d.hazirla) { await d.hazirla(s); await s.dur(); await bekle(600); await s.dur(); }
       const acilisHatasi = [...s.iz.hatalar];
       const olcum = d.tur === "modul" ? await modulSay(s, d.kalemler, { kapatHepsi, istekOzeti, acilanlar, bekle, isaretle, say, taban: yan.taban }) : d.tur === "tik" ? await tikSay(s, d, { say, imza, isaretle, kapatHepsi, acilanlar, istekOzeti, bekle, anahtarOf, parca: [parcaNo, parcaSay], ayrinti: Boolean(secenek.ayrinti) }) : await anaSay(s, ad, d);
       const yeni = { ...olcum, hatalar: [...new Set([...acilisHatasi, ...s.iz.hatalar])] };
