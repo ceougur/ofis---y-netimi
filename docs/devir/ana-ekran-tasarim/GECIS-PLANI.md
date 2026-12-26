@@ -1,6 +1,6 @@
 # Yeni ana ekrana geçiş planı
 
-Durum (26.12.2026): tasarım seçildi, KOD YAZILMADI. Sürümü 2.5.7 (kullanıcı kararı; 2.5.6 yayımlanınca başlar): `../2.5.7-IS-LISTESI.md`. Dayanak: `../2.5.6-IS-LISTESI.md` F2 (kullanıcının sözleri AYNEN, Ş1–Ş5).
+Durum (26.12.2026): tasarım seçildi, KOD YAZILMADI. Sürümü 2.5.6, paket P6 (kullanıcının son kararı S-256-F2; P1–P5'ten sonra). Dayanak: `../2.5.6-IS-LISTESI.md` F2 (kullanıcının sözleri AYNEN, Ş1–Ş7).
 Kullanıcının ölçüsü (AYNEN): "Mevcut kullananlar bilgileri kaybolmadan geçebilecek mi en önemlisi o. Tüm özelliklerin butonların bağlanması falan gerekiyor kusursuzca"
 
 ## 1. Üç ilke
@@ -48,6 +48,13 @@ Sayım: `envanter.mjs`, çalışan 2.5.5, yönetici, kayıt seçili, 1920 × 108
 | Sayfa altındaki "Kaynak özeti" oku ve "Arayüz tabloya göre inşa edildi › Tabloyu değiştir" | KALKAR, iş kaybolmaz | İkisi de Ayarlar penceresini açıyor; Ayarlar menüde |
 | Tabloya / Menüye Atla (klavye) | Aynı | Aynı kod |
 
+## 3a. Kullanıcının adıyla saydığı günlük özellikler (Ş7) — biri eksikse yayın yok
+Kaynak: 2.5.5'in kodu (`client/assets/hof-documents.js`). Hepsi Kart Özeti › Belgeler'den açılır.
+1. YAN YANA GÖR (iki ve daha çok belgede): Tümünü Seç; 1 / 2 / 3 / 4 yan yana (seçim hatırlanır); toplu İndir, Yazdır, WhatsApp; "+N belge daha" satırı da aynı pencereyi açar.
+2. WHATSAPP GÖRSELİ: karttaki resim seçim kutuları → "N Resim Seçili" ve SEÇİMİ TEMİZLE (çizimde yok, kodda yeri olacak) → WhatsApp → işaretlenen kart bilgileriyle tek görsel → sohbete yapıştırıp gönderme. PDF / Excel seçilince çıkan açıklama da kalır. Aynı iş Yan Yana Gör penceresinden de yapılır.
+3. Sürükleyip bırakarak belge ekleme.
+Koruyan test bugün var ve GitHub'da koşuyor: `test/e2e/senaryo-wa-resim-254.mjs` (görseli piksel piksel okur). Yeni ekranda değiştirilmeden geçmeli.
+
 ## 4. Nasıl bozulur? (testler bu listeden çıkar)
 1. Kolonlarını sıralamış, gizlemiş, genişletmiş, menü adını değiştirmiş ofis güncellenir → ayarların biri başa döner.
 2. Bir düğme taşınır ama tıklanınca bir şey olmaz; ya da iki kez çalışır (iki kayıt, iki WhatsApp iletisi).
@@ -63,7 +70,7 @@ Sayım: `envanter.mjs`, çalışan 2.5.5, yönetici, kayıt seçili, 1920 × 108
 ## 5. "Kusursuz" nasıl kanıtlanır (kabul koşulları)
 1. DÜĞME SAYIMI: `envanter.mjs` eski ve yeni ekranda koşar; bugünkü her denetim yeni ekranda bulunur, görünür, tıklanır ve AYNI isteği gönderir. Eksik = 0. Kalkan iki kutu listede adıyla durur.
 2. İKİZ DENEME (prensip §2 2c): aynı günlük iş (kişi gir → cari → fatura → taksit → tahsilat → kasa → belge → not → WhatsApp → rapor) biri eski biri yeni ekranda iki kopyada yürür; iki veri tabanı satır satır aynı çıkar.
-3. GÜNCELLEME DENEMESİ: 2.5.5'in gerçek koduyla üretilmiş, kişisel ayarları değiştirilmiş ofis (iki şirket, üç kullanıcı) yeni sürüme güncellenir; bütün kayıtlar ve bütün ayarlar aynı okunur. Geri dönüş de denenir.
+3. GÜNCELLEME DENEMESİ (Ş1, Ş6): bütün sayfa, sekme, kolon, satır ve elle yazılmış değerler, resimler ve belgeler güncellemeden önce ve sonra tek tek karşılaştırılır, fark 0. 2.5.5'in gerçek koduyla üretilmiş, kişisel ayarları değiştirilmiş ofis (iki şirket, üç kullanıcı) yeni sürüme güncellenir; bütün kayıtlar ve bütün ayarlar aynı okunur. Geri dönüş de denenir.
 4. BUGÜNKÜ EKRAN TESTLERİ: 217 dosyanın hepsi yeni ekranda koşar. Beklentisi değişen test tek tek, nedeniyle yazılır; silinen test yok.
 5. DOKUNMADAN KAYDET: bütün düzenleme pencereleri (prensip §2 2a).
 6. EKRAN BOYLARI: `sinir.mjs` 14 boy (1280 × 600 – 2560 × 1300): menü hepsinde aynı, modül adı 13 / 13, kesik tutar yok, kırpılmış düğme yok. Çizimde bugün 0 kusur; aynı ölçü kodda da tutulur.

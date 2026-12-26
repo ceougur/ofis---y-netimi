@@ -1,6 +1,6 @@
 # Ana ekran için örnek tasarımlar (26.12.2026)
 
-Yalnız ÖRNEK; programda kodu yok. İstek, ölçümler ve öneri: docs/devir/2.5.6-IS-LISTESI.md, F2. Tasarım SEÇİLDİ (B · Renkli Kutularla, 26.12.2026); 2.5.7'nin işi (`../2.5.7-IS-LISTESI.md`), kodu yok. Geçiş planı: `GECIS-PLANI.md`.
+Yalnız ÖRNEK; programda kodu yok. İstek, ölçümler ve öneri: docs/devir/2.5.6-IS-LISTESI.md, F2. Tasarım SEÇİLDİ (B · Renkli Kutularla, 26.12.2026); 2.5.6'nın P6 paketi (`../2.5.6-IS-LISTESI.md` F2), kodu yok. Geçiş planı: `GECIS-PLANI.md`.
 Bütün isimler, telefonlar ve tutarlar uydurmadır.
 
 - KULLANICININ İSTEDİĞİ HÂL: `e-b-renkli-kutularla.webp` (1920×1080), `e-b-renkli-kutularla-1536.webp` (dizüstü) ve `e-b-renkli-kutularla-1366.webp` (küçük ekran); kaynağı `e.mjs`.
