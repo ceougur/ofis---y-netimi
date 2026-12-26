@@ -321,9 +321,10 @@ html.hof-home .cases-panel > .panel-footer {
   padding: 3px 12px 5px;
   background: var(--home-yumusak);
 }
-/* Serbest (Boş) sayfada sayfalama gizlidir (hof-ui.css'teki kural tablo kartının doğrudan çocuğunu arar). */
+/* Serbest (Boş) sayfada sayfalama ve kayıt sayısı gizlidir (sayı sayfanın kendi satırında yazar); özet de boşsa alt satır hiç çıkmaz. */
 html.hof-home body.hof-free-mode .hof-home-foot > #hof-pager,
-html.hof-home body.hof-free-mode .hof-home-foot:not(:has(> #hof-summary)) {
+html.hof-home body.hof-free-mode .hof-home-foot > #hof-foot-count,
+html.hof-home body.hof-free-mode .hof-home-foot:not(:has(> #hof-summary:not(.is-empty))) {
   display: none;
 }
 
@@ -635,7 +636,7 @@ html.hof-home .dynamic-table.hof-sized thead th {
     }
     html.hof-home body:not(.hof-free-wide) .cases-panel > .filter-strip { grid-row: suz; }
     html.hof-home body:not(.hof-free-wide) .cases-panel > .dynamic-table-wrap { grid-row: tablo; }
-    html.hof-home body:not(.hof-free-wide) .cases-panel > #hof-free { grid-row: suz / dip; }
+    html.hof-home body:not(.hof-free-wide) .cases-panel > #hof-free { grid-row: suz / ayak; }
     html.hof-home body:not(.hof-free-wide) .cases-panel > .hof-hscroll { grid-row: kay; }
     html.hof-home body:not(.hof-free-wide) .cases-panel > .hof-home-foot { grid-row: ayak; }
     html.hof-home body:not(.hof-free-wide) .cases-panel > .panel-footer { grid-row: dip; }

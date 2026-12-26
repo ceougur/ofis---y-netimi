@@ -62,15 +62,15 @@
   },
   {
    "ad": "Gösterilen kayıt",
-   "neden": "Alt satır “1–20 / 44 kayıt” biçiminde.",
-   "satir": "^bilgi: tablo “altlık”: Gösterilen \\d+ / (\\d+) kayıt$",
-   "karsilik": "^tablo ¦ sayfalama ¦ .*/ $1 kayıt"
+   "neden": "Alt satır “1–20 / 44 kayıt”; tek sayfada “6 kayıt”, aramada “44 kayıttan 3 kayıt eşleşti” yazar.",
+   "satir": "^bilgi: tablo “altlık”: Gösterilen (\\d+) / (\\d+) kayıt$",
+   "karsilik": "(^tablo ¦ sayfalama ¦ .*/ $2 kayıt|^$2 kayıt$|^$2 kayıttan $1 kayıt eşleşti$)"
   },
   {
    "ad": "Gösterilen sözcüğü",
-   "neden": "Alt satır “1–20 / 44 kayıt” biçiminde.",
+   "neden": "Alt satırda yalnız sayı yazar.",
    "satir": "^yazı: Gösterilen$",
-   "karsilik": "^tablo ¦ sayfalama ¦"
+   "karsilik": "(^tablo ¦ sayfalama ¦|\\d+ kayıt(tan \\d+ kayıt eşleşti)?$)"
   },
   {
    "ad": "Kaynak",
@@ -121,6 +121,38 @@
    "ad": "Kritik Stok rozeti",
    "neden": "Sayı kutunun köşesindeki rozette de yazar.",
    "satir": "^denetim yazısı: \\[pulse-go=stock\\] “Kritik Stok (\\d+) ürün ([^”]*)” \\[([^\\]]*)\\] → “Kritik Stok \\1 \\1 ürün \\2” \\[\\3\\]"
+  },
+  {
+   "ad": "Sayfa yokken durum kartı",
+   "neden": "Excel yüklenmemiş ofiste “0 kayıt · 0 kolon” yerine tablonun yerinde “Çalışma Tablosu · Henüz Sayfa Yok” yazar; şirket üst satırda.",
+   "durum": "^(ana|tik):(bos|excelsiz):|^ana:icra:ikinci-sirket$",
+   "satir": "^(bilgi: durum kartı “”: .*Çalışma Tablosu 0 kayıt · 0 kolon|yazı: (Senkron bekliyor|kolon))$",
+   "karsilik": "Henüz Sayfa Yok"
+  },
+  {
+   "ad": "Sayfa yokken başlık kalemi",
+   "neden": "Düzenlenecek sayfa yok; ilk Excel'den sonra Başlıkları Düzenle'de.",
+   "durum": "^(ana|tik):(bos|excelsiz):|^ana:icra:ikinci-sirket$",
+   "satir": "^denetim: \\[slot=(page|categories)\\.title\\]"
+  },
+  {
+   "ad": "Başlarken ayrıldı",
+   "neden": "Adımlar sağdaki Başlarken sekmesinde, yükleme kutusu ortada; yazılar aynı.",
+   "durum": "^(ana|tik):(bos|excelsiz):|^ana:icra:ikinci-sirket$",
+   "satir": "^bilgi: başlangıç “hof-start”: Başlarken Programı",
+   "karsilik": "^başlangıç ¦ hof-getting-started ¦ Başlarken Programı"
+  },
+  {
+   "ad": "Bildirim durumu",
+   "neden": "Bu durumda yalnız bildirimler okunur, kapalı kutular açılmaz; aynı düğmeler ana:genel:secili-dolu durumunda sayılır.",
+   "durum": "^ana:genel:bildirimler$",
+   "satir": "^(denetim: (\\[(rename|remove-page|pick)=dataset|\\[add\\] |\\[action=(profile|password|logout|gettingStarted)\\]|\\.hof-user-menu>a|\\[slot=)|bilgi: (üst “(tarih|kullanıcı)”|tablo “altlık”|sayfa “|kutu “Kritik Stok”|durum kartı))"
+  },
+  {
+   "ad": "Bildirimin örttüğü kalem",
+   "neden": "Bildirim birkaç saniye kartın altını örter (2.5.5'te de böyle); kapanınca açılır.",
+   "durum": "^ana:genel:bildirimler$",
+   "satir": "^denetimin üstü örtülü: \\[edit=phone-"
   }
  ]
 }
