@@ -259,6 +259,7 @@
     HOF.onDom(mountButtons);
     HOF.on("user-changed", mountButtons);
     HOF.on("page-title", () => fitHeading());
+    if (HOF.home) document.fonts?.ready?.then(() => fitHeading(true)); // yedek yazı tipi daha geniştir
   });
 
   // Paketin düğmesi yakalanır (paket CSV indirmesini ancak menüden "CSV" seçilince yapar).

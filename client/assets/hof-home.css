@@ -1902,6 +1902,36 @@ html.hof-home .cases-panel > .panel-heading > :not(:first-child) {
     display: none; /* "44 kayıtta tutar": ipucunda ve tıklanınca açılan ayrıntıda */
   }
 }
+/* Tablet: arama ile düğmeler aynı satırda (çok sekmede başlıkta ad yoktur). */
+@media (min-width: 721px) and (max-width: 1099px) {
+  html.hof-home .content-wrap:has(> .category-bar .category-tab ~ .category-tab) .cases-panel {
+    flex-flow: row wrap;
+  }
+  html.hof-home .content-wrap:has(> .category-bar .category-tab ~ .category-tab) .cases-panel > * {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  html.hof-home .content-wrap:has(> .category-bar .category-tab ~ .category-tab) .cases-panel > .toolbar {
+    flex: 1 1 0;
+    order: -2;
+    padding: 6px 0 6px 12px;
+  }
+  html.hof-home .content-wrap:has(> .category-bar .category-tab ~ .category-tab) .cases-panel > .panel-heading {
+    flex: none;
+    order: -1;
+    max-width: 100%;
+    padding: 6px 12px 6px 6px;
+    container-type: normal;
+  }
+}
+@media (max-width: 640px) {
+  html.hof-home .panel-heading > .hof-toolbar-export,
+  html.hof-home .panel-heading > #hof-toolbar-new {
+    justify-content: center;
+    width: var(--home-arac);
+    padding: 0;
+  }
+}
 @media (max-width: 720px) {
   html.hof-home .hof-pages-open {
     max-width: calc(100vw - 20px);
