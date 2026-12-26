@@ -286,14 +286,28 @@ async function anaSay(s, ekranAdi, { bildirimli } = {}) {
   // Açılır parçalar: menü düğmeleri, seçili olmayan ekran sekmeleri, "Neden?" satırları. Veriyi değiştiren sekme / sayfa düğmeleri açıcı sayılmaz.
   const temel = await imza(s);
   const acicilar = await s.evaluate(() => window.__sayim.denetimler(document.body).filter(d => d.gorunur !== "kapalı" && d.etkin && !d.satirda && !d.n.closest(".hof-modal-backdrop,.category-bar,#hof-search") && (d.n.matches("summary,[aria-haspopup=menu],[aria-haspopup=true],[aria-expanded=false]:not([aria-haspopup=listbox])") || (d.n.matches("[role=tab][aria-selected=false]") && !d.n.matches(".hof-page-pick,.category-tab")))).map(({ n, ...x }) => x));
+  const bilinen = new Set(acicilar.map(anahtarOf));
+  const seciliSekme = await s.evaluate(() => document.querySelector("[data-home-tab][aria-selected=true]")?.dataset.homeTab || "");
   for (const a of acicilar) {
+    // Sağdaki sekmelerden biri açıldıysa önce baştaki sekmeye dönülür; yoksa o sekmenin içindeki açılır satırlar (ör. "Neden?") görünmez kalır.
+    if (seciliSekme && !(await s.locator(`[data-home-tab="${seciliSekme}"][aria-selected=true]`).count())) { await s.locator(`[data-home-tab="${seciliSekme}"]`).click({ timeout: 1500 }).catch(() => {}); await bekle(150); }
     const yer = await isaretle(s, a);
-    if (!yer) continue;
+    if (!yer) { console.log(`  AÇILAMADI ${a.kimlik}`); continue; }
     s.iz.tut = true;
     await yer.click({ timeout: 2500 }).catch(() => {});
     await s.dur(200, 3000);
     await bekle(150);
     ekle(await say(s), `açılır: ${a.kimlik}`);
+    // Açılan kutunun içindeki menü düğmeleri (ör. sayfa kutusundaki "+ Sayfa") de açılır.
+    const icteki = (await s.evaluate(() => window.__sayim.denetimler(document.body).filter(d => d.gorunur !== "kapalı" && d.etkin && !d.satirda && !d.n.closest(".hof-modal-backdrop,#hof-search") && d.n.matches("[aria-haspopup=menu][aria-expanded=false]")).map(({ n, ...x }) => x))).filter(x => !bilinen.has(anahtarOf(x)));
+    for (const x of icteki) {
+      bilinen.add(anahtarOf(x));
+      const ic = await isaretle(s, x);
+      if (!ic) continue;
+      await ic.click({ timeout: 2000 }).catch(() => {});
+      await bekle(200);
+      ekle(await say(s), `açılır: ${a.kimlik} › ${x.kimlik}`);
+    }
     const tekrar = await isaretle(s, a);
     if ((await imza(s)) !== temel) { await s.keyboard.press("Escape"); await bekle(120); }
     if ((await imza(s)) !== temel && tekrar) { await tekrar.click({ timeout: 1500 }).catch(() => {}); await bekle(150); }

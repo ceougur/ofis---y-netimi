@@ -1,7 +1,126 @@
 {
-  "aciklama": "Yeni ana ekranda bilerek kalkan parçalar (GECIS-PLANI.md §3 son satırları). Her istisna adıyla durur; durum ve satir düzenli ifadedir.",
-  "istisnalar": [
-    { "ad": "Tabloyu değiştir kutusu", "neden": "Sayfanın altındaki kutu kalkar; Ayarlar menüde (GECIS-PLANI §3).", "satir": "(banner-link|Tabloyu değiştir|Arayüz tabloya göre inşa edildi|Yeni bir Excel veya Sheets kaynağı yüklediğinizde)" },
-    { "ad": "Kaynak özeti kutusu", "neden": "Oku Ayarlar penceresini açıyordu; Ayarlar menüde (GECIS-PLANI §3).", "satir": "(quick-card|Kaynak özeti)" }
-  ]
+ "aciklama": "Yeni ana ekranda bilerek kalkan ya da yeri değişen parçalar (GECIS-PLANI §3, YAPIM-TASARIMI K1–K24). Her istisna adıyla durur; durum ve satir düzenli ifadedir. karsilik: bilginin yeni yeri; aynı durumun yeni sayımında bulunmazsa satır EKSİK kalır.",
+ "istisnalar": [
+  {
+   "ad": "Tabloyu değiştir kutusu",
+   "neden": "Sayfanın altındaki kutu kalkar; Ayarlar menüde (GECIS-PLANI §3).",
+   "satir": "(banner-link|Tabloyu değiştir|Arayüz tabloya göre inşa edildi|Yeni bir Excel veya Sheets kaynağı yüklediğinizde)"
+  },
+  {
+   "ad": "Kaynak özeti kutusu",
+   "neden": "Oku Ayarlar penceresini açıyordu; Ayarlar menüde (GECIS-PLANI §3).",
+   "satir": "(quick-card|Kaynak özeti)"
+  },
+  {
+   "ad": "Menü simgeleri",
+   "neden": "Yazı karakteri simge yerine renkli simge; ad aynı.",
+   "satir": "^denetim yazısı: \\[action=[^\\]]+\\] “[^\\p{L}\\p{N}“”\\s] ([^”]+)” \\[[^\\]]*\\] → “\\1”"
+  },
+  {
+   "ad": "Başlarken adım düğmeleri",
+   "neden": "Düğmenin yazısı aynı; açıklaması eklendi.",
+   "satir": "^denetim yazısı: \\[gs-step=[^\\]]+\\] “([^”]+)” \\[[^\\]]*\\] → “\\1”"
+  },
+  {
+   "ad": "Genel arama ipucu",
+   "neden": "Üst satırdaki kutunun yazısı daha açık.",
+   "satir": "^denetim: input@hofSearch “Ara…”",
+   "karsilik": "^input@hofSearch ¦ Sayfa, işlem, rapor ara…"
+  },
+  {
+   "ad": "Tablo araması ipucu",
+   "neden": "Dar yerde kısa yazı; uzunu kutunun açıklamasında (S-256-F2e).",
+   "satir": "^denetim yazısı: \\.search-field>input “([^”]+)” \\[[^\\]]*\\] → “Tabloda ara…” \\[\\1?"
+  },
+  {
+   "ad": "Tarih",
+   "neden": "Tarih üst satırda cümle düzeninde.",
+   "satir": "^(?:bilgi: üst “tarih”|yazı): (\\d+) ARALIK 2026 PAZARTESİ$",
+   "karsilik": "$1 Aralık 2026"
+  },
+  {
+   "ad": "Operasyon Merkezi yazısı",
+   "neden": "Menünün üstündeki sabit başlık kalktı; değiştirilmişse görünür (K4).",
+   "satir": "^yazı: OPERASYON MERKEZİ$"
+  },
+  {
+   "ad": "Anlık Durum yazısı",
+   "neden": "Kutular doğrudan üstte; ad Kutuları Küçült'ün açıklamasında (E5).",
+   "satir": "^yazı: ANLIK DURUM$",
+   "karsilik": "^\\[pulse=toggle\\] "
+  },
+  {
+   "ad": "Kutuları Küçült",
+   "neden": "Oklu düğme yazılı oldu.",
+   "satir": "^denetim yazısı: \\[pulse=toggle\\] “[^”]*” \\[[^\\]]*\\] → “Kutuları"
+  },
+  {
+   "ad": "Arama kısayolu yazısı",
+   "neden": "Kutunun açıklamasında (K22).",
+   "satir": "^yazı: (Enter · ilk sonuca git · )?Ctrl\\+Shift\\+F$",
+   "karsilik": "^\\.search-field>input "
+  },
+  {
+   "ad": "Gösterilen kayıt",
+   "neden": "Alt satır “1–20 / 44 kayıt” biçiminde.",
+   "satir": "^bilgi: tablo “altlık”: Gösterilen \\d+ / (\\d+) kayıt$",
+   "karsilik": "^tablo ¦ sayfalama ¦ .*/ $1 kayıt"
+  },
+  {
+   "ad": "Gösterilen sözcüğü",
+   "neden": "Alt satır “1–20 / 44 kayıt” biçiminde.",
+   "satir": "^yazı: Gösterilen$",
+   "karsilik": "^tablo ¦ sayfalama ¦"
+  },
+  {
+   "ad": "Kaynak",
+   "neden": "Kaynak adı ve senkron durumu sayfa kutusunda (K2).",
+   "satir": "^bilgi: tablo “altlık”: Kaynak: (.+)$",
+   "karsilik": "$1"
+  },
+  {
+   "ad": "Kaynak sözcüğü",
+   "neden": "Kaynak adı ve senkron durumu sayfa kutusunda (K2).",
+   "satir": "^yazı: Kaynak:$",
+   "karsilik": "^\\[pages-open\\] "
+  },
+  {
+   "ad": "Sekmeler üst yazısı",
+   "neden": "Sekmeler başlıksız durur; değiştirilmişse görünür (K4).",
+   "satir": "^yazı: Sheet Sekmeleri / Kategoriler$"
+  },
+  {
+   "ad": "Başlık kalemleri",
+   "neden": "Başlıkları Düzenle, sayfa kutusunda (K4).",
+   "satir": "^denetim: \\[slot=((?:page|categories|table)\\.title)\\]",
+   "karsilik": "^\\[title-slot=$1\\] "
+  },
+  {
+   "ad": "Tabloyu yana kaydırma",
+   "neden": "Tablo ekrana sığınca çubuk ve okları çıkmaz; sığmayınca çıkar (senaryo-ana-ekran-256).",
+   "satir": "^denetim: (?:\\[step=-?1\\]|scrollbar\\.hof-hscroll-track) "
+  },
+  {
+   "ad": "Dışa Aktar yazısı",
+   "neden": "Düğme simge oldu; adı duruyor.",
+   "satir": "^yazı: Dışa Aktar$",
+   "karsilik": "^#hof-toolbar-export ¦ Dışa Aktar"
+  },
+  {
+   "ad": "Lira simgesi",
+   "neden": "Kasa'nın eski menü simgesiydi.",
+   "satir": "^yazı: ₺$",
+   "karsilik": "^\\[action=cash [^¦]*¦ Kasa"
+  },
+  {
+   "ad": "Özet kartı açıklaması",
+   "neden": "Yazı aynı; dar yerde kesilirse diye açıklamada da yazar.",
+   "satir": "^denetim yazısı: \\[kpi=[^\\]]+\\] “([^”]+)” \\[[^\\]]*\\] → “\\1”"
+  },
+  {
+   "ad": "Kritik Stok rozeti",
+   "neden": "Sayı kutunun köşesindeki rozette de yazar.",
+   "satir": "^denetim yazısı: \\[pulse-go=stock\\] “Kritik Stok (\\d+) ürün ([^”]*)” \\[([^\\]]*)\\] → “Kritik Stok \\1 \\1 ürün \\2” \\[\\3\\]"
+  }
+ ]
 }

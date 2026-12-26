@@ -99,8 +99,22 @@ export function karsilastir(eskiYol, yeniYol, { istisna = "", kisa = false, duru
   if (!Object.keys(eski.durumlar).length) { console.error("Karşılaştırılacak durum yok."); return 2; }
   const istisnalar = istisna && existsSync(istisna) ? JSON.parse(readFileSync(istisna, "utf8")).istisnalar || [] : [];
   const kullanilan = new Map();
+  // karsilik: bilginin yeni ekrandaki yeri (düzenli ifade; $1 = satir'in ilk yakaladığı). AYNI durumun yeni sayımında bulunmazsa istisna sayılmaz, satır EKSİK kalır.
+  const satirlar = new Map();
+  const yeniSatirlar = ad => {
+    const d = yeni.durumlar[ad];
+    if (!satirlar.has(ad)) satirlar.set(ad, d ? [...(d.denetimler || []), ...(d.bilgiler || []), ...(d.yazilar || []), ...(d.tiklamalar || [])].map(x => (typeof x === "string" ? x : Object.values(x).flat().join(" ¦ "))) : []);
+    return satirlar.get(ad);
+  };
+  const kacir = s => String(s ?? "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const karsiligiVar = (x, f) => {
+    if (!x.karsilik) return true;
+    const e = new RegExp(x.satir, "u").exec(f.satir);
+    const ara = new RegExp(x.karsilik.replace(/\$(\d)/g, (_, n) => kacir(e[n])), "iu");
+    return yeniSatirlar(f.durum).some(s => ara.test(s));
+  };
   const liste = farklar(eski, yeni).map(f => {
-    const i = /^(TAŞINDI|YENİ)$/.test(f.tur) ? null : istisnalar.find(x => new RegExp(x.satir, "u").test(f.satir) && (!x.durum || new RegExp(x.durum, "u").test(f.durum)));
+    const i = /^(TAŞINDI|YENİ)$/.test(f.tur) ? null : istisnalar.find(x => new RegExp(x.satir, "u").test(f.satir) && (!x.durum || new RegExp(x.durum, "u").test(f.durum)) && karsiligiVar(x, f));
     if (!i) return f;
     kullanilan.set(i.ad, (kullanilan.get(i.ad) || 0) + 1);
     return { ...f, tur: "İSTİSNA", satir: `${f.satir}   [${i.ad}]` };
