@@ -417,7 +417,7 @@
       ["now", "Bugün", now],
       ["overdue", "Gecikmiş", overdue],
       ["soon", "Yaklaşan", soon],
-      ["deadlines", "Son Tarihler", deadlineOrder(data.deadlines || [])],
+      ["deadlines", "Son Tarihler", deadlineOrder((data.deadlines || []).filter(item => !HOF.alerts?.isDismissed?.(`deadline|${item.id}`)))],
     ].filter(([, , items]) => items.length);
     dayRows = new Map();
     const stale = unreadable ? '<p class="hof-day-empty">Takvim yenilenemedi; son okunan liste gösteriliyor.</p>' : "";

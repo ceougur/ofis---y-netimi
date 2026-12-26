@@ -415,6 +415,11 @@
     document.addEventListener("paste", onPaste, true);
   }
 
+  // 2.5.6: sağda başka sekme (Bugün, Görevler) açıkken ekrana dosya sürüklenince Kart Özeti öne gelir; bırakılacak yer görünür.
+  document.addEventListener("dragenter", event => {
+    if (!HOF.home || HOF.home.side.isOpen("card") || HOF.hasOpenModal?.() || !document.getElementById("hof-documents")) return;
+    if ([...(event.dataTransfer?.types || [])].includes("Files") && HOF.can("documents.upload")) HOF.home.side.select("card");
+  });
   // Kartın üzerine dosya sürüklenince bölüm vurgulanır; bırakılınca doğrudan eklenir.
   function wireDrop(box) {
     let depth = 0;

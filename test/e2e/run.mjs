@@ -15,6 +15,7 @@ import { relativeFixture } from "../fixtures/goreli-tarih.mjs";
 import { okulServisiXlsx } from "../fixtures/okul-servisi-ornek.mjs";
 import { acilirListelerXlsx } from "../fixtures/acilir-listeler.mjs";
 import { escClose } from "./esc-kapat.mjs";
+import { baslikDuzenleyicisiniAc, kullaniciMenusunde, KUTULARI_KUCULT, RAPOR_AL, SAYFA_DUGMESI, sayfaKutusunda, sayfaKutusunuAc } from "./ana-ekran-yardimci.mjs";
 // Tarihe bağlı olmasın (CLAUDE.md): ilk vade bugünden ileri.
 const isoAhead = days => {
   const d = new Date();
@@ -358,21 +359,27 @@ try {
     // Sayfa başlığı (verinin adı) değişir; birden çok sekmede tablo başlığı açık sekmenin adı olarak kalır.
     const ownText = selector => admin.evaluate(sel => [...(document.querySelector(sel)?.childNodes || [])].filter(node => node.nodeType === 3).map(node => node.nodeValue).join("").replace(/\s+/g, " ").trim(), selector);
     const pageTitle = await ownText(".topbar .page-title");
-    await admin.hover(".topbar .page-title");
-    await admin.click(".topbar .page-title .hof-label-pencil");
+    // 2.5.6 K4: görünen Sayfa Başlığı sayfa düğmesinin yazısıdır; düzenleyicisi kutudaki "Başlıkları Düzenle"den açılır.
+    const shownTitle = () => admin.$eval(`${SAYFA_DUGMESI} .hof-pages-open-name`, node => node.textContent.trim());
+    const pagesTitle = await shownTitle();
+    expect(pagesTitle.includes("ornek-dosyalar"), `sayfa düğmesinin yazısı: ${pagesTitle}`);
+    await baslikDuzenleyicisiniAc(admin, "page.title");
     await admin.fill(".hof-label-editor input", "Tüm şubeler");
     await admin.click(".hof-label-editor [data-save]");
     await admin.waitForFunction(() => document.querySelector(".topbar .page-title")?.textContent.trim() === "Tüm şubeler" && document.querySelector(".cases-panel .panel-title")?.textContent.trim() === "Aktif", null, { timeout: 5000 });
+    await admin.waitForFunction(() => document.querySelector("#hof-pages .hof-pages-open-name")?.textContent.trim() === "Tüm şubeler", null, { timeout: 5000 });
+    expect(await admin.isVisible(SAYFA_DUGMESI), "değişen başlık ekranda (sayfa düğmesinde) görünür");
     // Düzenleyicide İptal düğmesindeyken Enter kaydetmez.
-    await admin.click(".topbar .page-title .hof-label-pencil");
+    await baslikDuzenleyicisiniAc(admin, "page.title");
     await admin.fill(".hof-label-editor input", "Yanlışlıkla");
     await admin.focus(".hof-label-editor [data-cancel]");
     await admin.keyboard.press("Enter");
     await admin.waitForSelector(".hof-label-editor", { state: "detached", timeout: 3000 });
-    expect((await ownText(".topbar .page-title")) === "Tüm şubeler", "İptal'de Enter başlığı kaydetmemeli");
-    await admin.click(".topbar .page-title .hof-label-pencil");
+    expect((await ownText(".topbar .page-title")) === "Tüm şubeler" && (await shownTitle()) === "Tüm şubeler", "İptal'de Enter başlığı kaydetmemeli");
+    await baslikDuzenleyicisiniAc(admin, "page.title");
     await admin.click(".hof-label-editor [data-reset]");
     await admin.waitForFunction(title => document.querySelector(".topbar .page-title")?.textContent.trim() === title, pageTitle, { timeout: 5000 });
+    await admin.waitForFunction(title => document.querySelector("#hof-pages .hof-pages-open-name")?.textContent.trim() === title, pagesTitle, { timeout: 5000 });
     // Tablonun üstündeki "N kayıt · N kolon" satırı gizli (v2.0.10); React sayıyı güncellemeye devam eder.
     tableMeta = await ownText(".cases-panel .panel-meta");
     const metaDisplay = await admin.$eval(".cases-panel .panel-meta", node => getComputedStyle(node).display);
@@ -420,7 +427,7 @@ try {
 
   await step("hücre düzenlenir; tablo yenilenir ve seçim korunur", async () => {
     const row = admin.locator(".dynamic-table tbody tr").nth(2);
-    await row.locator("td").first().click({ position: { x: 12, y: 10 } });
+    await row.locator("td").first().click({ position: { x: 20, y: 10 } }); // 2.5.6: tablo kartın kenarında; satırın × düğmesi ilk 13 pikselin üstünde (önceden 12)
     const selectedKey = await admin.getAttribute(".detail-panel", "data-hof-key");
     expect(selectedKey === "2026/103", `seçili: ${selectedKey}`);
     const cell = row.locator("td").nth(6);
@@ -463,7 +470,8 @@ try {
   await step("yeni kayıt açık sekmenin kolonlarıyla oluşturulur, o sekmede en üste gelir ve seçilir", async () => {
     {
       const order = await admin.$$eval(".cases-panel > .panel-heading > button", nodes => nodes.map(node => node.id || node.className));
-      expect(order.indexOf("hof-toolbar-new") >= 0 && order.indexOf("hof-toolbar-new") + 1 === order.indexOf("hof-toolbar-export"), `Yeni Kayıt, Dışa Aktar'ın hemen solunda: ${order.join(" | ")}`);
+      // 2.5.6 K5: Yeni Kayıt en sağda; DOM (Tab) sırası da öyle, Dışa Aktar hemen solunda.
+      expect(order.indexOf("hof-toolbar-export") >= 0 && order.indexOf("hof-toolbar-new") === order.indexOf("hof-toolbar-export") + 1 && order.at(-1) === "hof-toolbar-new", `Yeni Kayıt, Dışa Aktar'ın hemen sağında, satırın sonunda: ${order.join(" | ")}`);
     }
     await admin.click("#hof-toolbar-new");
     await admin.waitForSelector(".hof-modal .hof-record-grid");
@@ -485,7 +493,7 @@ try {
   });
 
   await step("dosyaya not eklenir; işlem geçmişinde işlemi yapanla görünür", async () => {
-    await admin.locator(".dynamic-table tbody tr").nth(1).locator("td").first().click({ position: { x: 12, y: 10 } });
+    await admin.locator(".dynamic-table tbody tr").nth(1).locator("td").first().click({ position: { x: 20, y: 10 } });
     await admin.click('.hof-case-actions [data-case-action="note"]');
     await admin.fill(".hof-modal textarea", "Borçlu arandı, ödeme sözü alındı");
     await admin.click('.hof-modal button[type="submit"]');
@@ -791,7 +799,8 @@ try {
   await step("ANLIK DURUM (v2.0.7): kart canlı; arayüzden tahsil edilen çek Kasa'yı anında değiştirir; Rapor Al, nakit akışı grafiği, rapor merkezi PDF/Excel; kart küçülür ve öyle kalır", async () => {
     await admin.waitForSelector("#hof-pulse .hof-pulse-tile", { timeout: 15000 });
     const tiles = await admin.$$eval("#hof-pulse .hof-pulse-tile", nodes => nodes.map(node => node.dataset.pulseGo));
-    expect(tiles.join(",") === "cash,bank,stock,receivable,payable", `kart kutuları: ${tiles}`); // v2.0.17: Nakit Kasa ve Banka / POS ayrı kartlar (madde 9)
+    // v2.0.17: Nakit Kasa ve Banka / POS ayrı kartlar (madde 9). 2.5.6 (GECIS-PLANI §3, K8): Fatura, Çek / Senet ve Taksitler eklendi; sekiz kutu, yeni sıra.
+    expect(tiles.join(",") === "cash,bank,receivable,payable,invoices,cheques,plans,stock", `kart kutuları: ${tiles}`);
     const overview = async () => (await admin.evaluate(() => fetch("/api/workspace/overview").then(response => response.json()))).data;
     const tileText = id => admin.$eval(`#hof-pulse [data-pulse-go="${id}"] .hof-pulse-value`, node => node.textContent.replace(/\s+/g, ""));
     const before = await overview();
@@ -824,7 +833,7 @@ try {
     const kasa = (await admin.evaluate(() => fetch("/api/workspace/cash?period=all").then(response => response.json()))).data;
     expect(Math.abs(kasa.totals.balance - after.cash.balance) < 0.005 && kasa.entries.some(entry => entry.source === "cheque" && entry.amount === 1750), "kart = Kasa ekranı; çek tahsili Kasa'da");
     // Rapor Al: mizan → nakit akışı (grafik) → Detaylı raporlar (rapor merkezi).
-    await admin.click("#hof-pulse [data-pulse='report']");
+    await admin.click(RAPOR_AL); // 2.5.6 K12: üst satırda
     await admin.waitForSelector(".hof-rep .hof-rep-mizan tbody tr", { timeout: 10000 });
     await admin.click('.hof-rep [data-tab="flow"]');
     await admin.waitForSelector(".hof-rep [data-chart] svg .hof-chart-line", { state: "attached", timeout: 10000 });
@@ -850,12 +859,13 @@ try {
     await escClose(admin);
     await admin.waitForFunction(() => !document.querySelector(".hof-modal-backdrop.is-visible"), null, { timeout: 5000 });
     // Küçült: tek satırlık şerit; sayfa yenilense de öyle kalır; Rapor Al yerinde.
-    await admin.click("#hof-pulse [data-pulse='toggle']");
-    await admin.waitForSelector("#hof-pulse.is-collapsed [data-pulse='report']", { timeout: 5000 });
+    await admin.click(KUTULARI_KUCULT); // 2.5.6: "Kutuları Küçült" de üst satırda
+    await admin.waitForSelector("#hof-pulse.is-collapsed", { timeout: 5000 });
+    await admin.waitForSelector(RAPOR_AL, { timeout: 5000 });
     await admin.reload();
     await waitForApp(admin);
     await admin.waitForSelector("#hof-pulse.is-collapsed .hof-pulse-mini", { timeout: 15000 });
-    await admin.click("#hof-pulse [data-pulse='toggle']");
+    await admin.click(KUTULARI_KUCULT);
     await admin.waitForSelector("#hof-pulse:not(.is-collapsed) .hof-pulse-tile", { timeout: 5000 });
   });
 
@@ -1178,16 +1188,17 @@ try {
     // Personel kendi oturumunda kalır; yeni oturum açıldığını bildirimden öğrenir.
     await staff.waitForFunction(() => [...document.querySelectorAll(".hof-toast")].some(node => node.textContent.includes("yeni bir sayfa açtı")), null, { timeout: 10000 });
     expect(!(await staff.$$eval(".dynamic-table tbody tr", rows => rows.some(row => row.textContent.includes("Ali Veli")))), "personelin tablosuna yeni sayfa karışmamalı");
-    // Şeritte adı kalemle değişir (v2.0.17: sayfa şeridi ortada).
+    // Listede adı kalemle değişir (v2.0.17: ortada; 2.5.6 K2: tablonun başındaki sayfa düğmesinin açılır kutusunda).
+    await sayfaKutusunuAc(admin);
     const names = await admin.$$eval("#hof-pages .hof-page-pick b", nodes => nodes.map(node => node.textContent));
     expect(names.length === 2 && names[1] === "Taksit takibi", `sayfalar: ${names}`);
     await admin.screenshot({ path: path.join(artifacts, "08c-sayfa-seridi.png") });
-    await admin.click("#hof-pages .hof-page.is-current [data-rename]");
+    await sayfaKutusunda(admin, ".hof-page.is-current [data-rename]");
     await admin.fill("#hof-pages .hof-page-edit input", "Taksitler 2026");
     await admin.press("#hof-pages .hof-page-edit input", "Enter");
     await admin.waitForFunction(() => document.querySelector("#hof-pages .hof-page.is-current b")?.textContent === "Taksitler 2026", null, { timeout: 8000 });
     // İlk sayfaya dönülür: önceki tablo olduğu gibi durur.
-    await Promise.all([admin.waitForEvent("load", { timeout: 30000 }), admin.click("#hof-pages .hof-page:not(.is-current) .hof-page-pick")]);
+    await Promise.all([admin.waitForEvent("load", { timeout: 30000 }), sayfaKutusunda(admin, ".hof-page:not(.is-current) .hof-page-pick")]);
     await waitForApp(admin);
     const flash = await toastText(admin);
     expect(flash.includes("sayfasına geçtiniz"), `bildirim: ${flash}`);
@@ -1199,7 +1210,7 @@ try {
 
   await step("oturum kapanınca giriş ekranı ofis adıyla gelir", async () => {
     await escClose(staff);
-    await staff.click('#hof-sidecard [data-action="logout"]');
+    await kullaniciMenusunde(staff, "logout"); // 2.5.6 K3: kullanıcı menüsü bir tık içeride
     await staff.waitForSelector("#hof-auth", { timeout: 10000 });
     await staff.waitForFunction(() => document.querySelector("#hof-auth .hof-auth-brand span")?.textContent === "Deneme Hukuk Bürosu");
     expect((await staff.title()).startsWith("Deneme Hukuk Bürosu"), "sekme başlığında ofis adı görünmeli");
@@ -1258,7 +1269,7 @@ try {
       expect(result.includes("Klinik ve Poliklinik") && result.includes("Hekim"), `klinik önerisi: ${result}`);
       await page.click(".hof-analysis-result [data-apply]");
       await page.waitForFunction(() => document.querySelector(".brand-subtitle")?.firstChild?.nodeValue === "Klinik Yönetimi", null, { timeout: 5000 });
-      await page.locator(".dynamic-table tbody tr td").first().click({ position: { x: 12, y: 10 } });
+      await page.locator(".dynamic-table tbody tr td").first().click({ position: { x: 20, y: 10 } });
       const view = await page.evaluate(() => ({
         summary: document.querySelector(".welcome-row .section-title")?.firstChild?.nodeValue,
         newRecord: document.querySelector("#hof-toolbar-new span")?.textContent,
@@ -1452,7 +1463,7 @@ try {
       const data = await page.evaluate(() => ({ choices: HOF.data.choices, tabs: HOF.data.tabs }));
       expect(JSON.stringify(data.tabs) === '["Kayıtlar"]', `sekmeler: ${data.tabs}`);
       expect(data.choices["Kayıtlar"]?.Durum?.options.join() === "Aktif,Beklemede,Kapandı" && data.choices["Kayıtlar"]["Ödeme türü"]?.options.length === 3, `listeler: ${JSON.stringify(data.choices)}`);
-      await page.locator(".dynamic-table tbody tr td").first().click({ position: { x: 12, y: 10 } });
+      await page.locator(".dynamic-table tbody tr td").first().click({ position: { x: 20, y: 10 } });
       // v2.0.7: ANLIK DURUM kartı sayfayı uzatır; açılır menü alttaki lisans şeridinin altında kalmasın.
       await page.$eval('.hof-choice-pill[data-column="Durum"]', node => node.scrollIntoView({ block: "center" }));
       await page.click('.hof-choice-pill[data-column="Durum"]');
@@ -1484,7 +1495,7 @@ try {
       await page.waitForSelector(".hof-analysis-result:not([hidden])", { timeout: 20000 });
       await page.click(".hof-analysis-result [data-apply], .hof-analysis-result [data-done]");
       await page.waitForFunction(() => !document.querySelector(".hof-modal-backdrop"), null, { timeout: 8000 });
-      await page.locator(".dynamic-table tbody tr", { hasText: "Ayşe Kara" }).first().locator("td").first().click({ position: { x: 12, y: 10 } });
+      await page.locator(".dynamic-table tbody tr", { hasText: "Ayşe Kara" }).first().locator("td").first().click({ position: { x: 20, y: 10 } });
       await page.waitForFunction(() => document.querySelector(".detail-panel .hof-fx"), null, { timeout: 10000 });
       const badge = await page.$eval(".detail-panel .hof-fx", node => node.title);
       expect(badge.includes("=[Tutar]-SUM([Taksit 1]:[Taksit 3])"), `formül işareti: ${badge}`);
@@ -1532,7 +1543,7 @@ try {
       await page.waitForFunction(() => document.querySelectorAll(".dynamic-table tbody tr.hof-row-check").length === 4, null, { timeout: 10000 });
 
       // Akıllı denetim: hesap tutmayan Kalan, tek tıkla önerilen değere düzeltilir.
-      await page.locator(".dynamic-table tbody tr", { hasText: "Ayşe Kara" }).first().locator("td").first().click({ position: { x: 12, y: 10 } });
+      await page.locator(".dynamic-table tbody tr", { hasText: "Ayşe Kara" }).first().locator("td").first().click({ position: { x: 20, y: 10 } });
       await page.waitForSelector("#hof-checks:not([hidden]) li", { timeout: 10000 });
       const check = await page.$eval("#hof-checks", node => node.innerText.replace(/\s+/g, " "));
       expect(check.includes("Kalan 21.000,00 ₺ görünüyor") && check.includes("8.500,00 ₺ olmalı"), `denetim: ${check}`);
@@ -1681,9 +1692,9 @@ try {
       await page.click(".hof-analysis-result [data-apply], .hof-analysis-result [data-done]");
       await page.waitForFunction(() => !document.querySelector(".hof-modal-backdrop"), null, { timeout: 8000 });
 
-      // Tek sekmeli veride de sayfa şeridi ve "+ Sayfa" görünür (v2.0.17: Boş Sayfa şerit menüsünden).
-      await page.waitForSelector("#hof-pages [data-add]", { timeout: 10000 });
-      await page.click("#hof-pages [data-add]");
+      // Tek sekmeli veride de sayfa düğmesi görünür (v2.0.17: Boş Sayfa "+ Sayfa" menüsünden; 2.5.6 K2: menü açılır kutuda).
+      await page.waitForSelector(SAYFA_DUGMESI, { timeout: 10000 });
+      await sayfaKutusunda(page, "[data-add]");
       await page.click('#hof-pages [data-add-source="blank"]');
       await page.fill(".hof-modal input[name=name]", "Masraflar");
       await page.fill(".hof-modal input[name=columns]", "4");

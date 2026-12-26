@@ -321,9 +321,10 @@ html.hof-home .cases-panel > .panel-footer {
   padding: 3px 12px 5px;
   background: var(--home-yumusak);
 }
-/* Serbest (Boş) sayfada sayfalama gizlidir (hof-ui.css'teki kural tablo kartının doğrudan çocuğunu arar). */
+/* Serbest (Boş) sayfada sayfalama ve kayıt sayısı gizlidir (sayı sayfanın kendi satırında yazar); özet de boşsa alt satır hiç çıkmaz. */
 html.hof-home body.hof-free-mode .hof-home-foot > #hof-pager,
-html.hof-home body.hof-free-mode .hof-home-foot:not(:has(> #hof-summary)) {
+html.hof-home body.hof-free-mode .hof-home-foot > #hof-foot-count,
+html.hof-home body.hof-free-mode .hof-home-foot:not(:has(> #hof-summary:not(.is-empty))) {
   display: none;
 }
 
@@ -635,7 +636,7 @@ html.hof-home .dynamic-table.hof-sized thead th {
     }
     html.hof-home body:not(.hof-free-wide) .cases-panel > .filter-strip { grid-row: suz; }
     html.hof-home body:not(.hof-free-wide) .cases-panel > .dynamic-table-wrap { grid-row: tablo; }
-    html.hof-home body:not(.hof-free-wide) .cases-panel > #hof-free { grid-row: suz / dip; }
+    html.hof-home body:not(.hof-free-wide) .cases-panel > #hof-free { grid-row: suz / ayak; }
     html.hof-home body:not(.hof-free-wide) .cases-panel > .hof-hscroll { grid-row: kay; }
     html.hof-home body:not(.hof-free-wide) .cases-panel > .hof-home-foot { grid-row: ayak; }
     html.hof-home body:not(.hof-free-wide) .cases-panel > .panel-footer { grid-row: dip; }
@@ -842,8 +843,8 @@ html.hof-home .sidebar .brand-subtitle > .hof-label-pencil,
 html.hof-home #hof-sidecard .hof-sidecard-edit {
   position: absolute;
   right: 2px;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   margin: 0;
   border: 0;
   border-radius: 7px;
@@ -2839,7 +2840,7 @@ html.hof-home[data-hof-fit~="slim"] .panel-heading > #hof-toolbar-new > span {
     width: var(--home-arac);
   }
   html.hof-home .hof-pages-open {
-    max-width: 210px;
+    max-width: 250px;
     padding: 0 7px 0 9px;
     gap: 7px;
   }
@@ -5003,6 +5004,29 @@ html.hof-home .hof-choice-menu {
   }
   html.hof-home .hof-notice-actions {
     margin-top: 6px;
+  }
+}
+
+/* "Sürüm güncellendi · Yenile" şeridi üst satırı örtmez: altta, ekran onun yüksekliği kadar yukarıda biter (hof-home.js). */
+html.hof-home .hof-banner {
+  top: auto;
+  bottom: 12px;
+}
+html.hof-home body:has(> .hof-license-bar) > .hof-banner {
+  bottom: 74px;
+}
+/* Mesajlar üst satırın altında açılır ve yalnız sağ kartın yerini kaplar: Rapor Al, + Yeni, zil ve tablo kullanılabilir kalır. */
+@media (min-width: 1100px) {
+  html.hof-home {
+    --home-sohbet: calc(var(--home-kart) + var(--home-kenar) + 8px);
+  }
+  html.hof-home .hof-chat {
+    top: calc(var(--home-ust) + var(--hof-arsiv-serit, 0px));
+    width: var(--home-sohbet);
+  }
+  html.hof-home body.hof-chat-open .hof-toasts,
+  html.hof-home body.hof-chat-open .hof-notices {
+    right: calc(var(--home-sohbet) + 18px);
   }
 }
 
