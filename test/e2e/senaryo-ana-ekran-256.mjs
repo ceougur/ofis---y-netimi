@@ -404,7 +404,8 @@ adim("tablo", "§3 Tablonun başı ve altı: sayfa seçici, sekmeler, arama, ara
   await page.click('.hof-export-menu [data-export="all"]');
   const dosya = await indir;
   await dosya.saveAs(path.join(gecici, "disari.xlsx"));
-  ok(/^Excel dosyası indirildi: .+\.xlsx \(37 kayıt\)/.test(await metin(".hof-toast")) && readFileSync(path.join(gecici, "disari.xlsx")).subarray(0, 2).toString() === "PK", `Excel indi: ${await metin(".hof-toast")}`);
+  const indi = await page.waitForSelector('.hof-toast:has-text("Excel dosyası indirildi")').then(node => node.textContent()); // araya başka bildirim (kurtarma anahtarı) girebilir
+  ok(/^Excel dosyası indirildi: .+\.xlsx \(37 kayıt\)/.test(indi.trim()) && readFileSync(path.join(gecici, "disari.xlsx")).subarray(0, 2).toString() === "PK", `Excel indi: ${indi.trim()}`);
   await acilir("+ Yeni Kayıt", "#hof-toolbar-new", "Yeni Kayıt Oluştur", { icinde: "[name]" });
   await acilir("Ödenen Toplamı → ayrıntı", '#hof-summary [data-kpi="money"]', /^Ödenen/);
   await acilir("Teslim Tarihi → ayrıntı", '#hof-summary [data-kpi="deadline"]', "Teslim Tarihi");
@@ -981,6 +982,25 @@ adim("ayar", "2.5.5'ten kalan kişisel ayarlar aynen uygulanır: kolon sırası 
   esit([await metin(".hof-pages-open", p), await metin(".category-heading", p), await metin(".panel-meta", p), await metin(".sidebar .brand-subtitle", p), (await metin(".hof-sidecard-label", p))?.toLocaleLowerCase("tr-TR"), await metin('#hof-sidecard [data-action="plans"] .hof-side-text', p)], ["2026 Siparişleri", "Bölümler", "Her sabah güncellenir", "Mobilya Atölyesi", "günlük işler", "Taksitli Satışlar"], "değiştirilmiş başlıklar ve menü adı");
   await acilir("Yan Yana Gör: hatırlanan 4 yan yana", "#hof-documents .hof-doc-gallery-open", "Belgeler (3)", { icinde: '[data-cols="4"][aria-pressed="true"]', p });
   esit(await p.evaluate(list => Object.fromEntries(list.map(key => [key, localStorage.getItem(key)])), Object.keys(yerel)), yerel, "açılış ve gezinti ayarları değiştirmez");
+  // Sorumlu kolonunda baş harf renkli dairededir (analiz kolonu yalnız "kind" ile sorumlu diye bildirse de).
+  const daire = await p.evaluate(() => {
+    const analiz = window.HOF.insight();
+    const heads = [...document.querySelectorAll(".dynamic-table thead th")];
+    const sira = heads.findIndex((th, index) => !th.dataset.decor && /^\p{L}/u.test(document.querySelector(".dynamic-table tbody tr").cells[index].textContent));
+    const kolon = analiz.columns.find(item => item.column === window.HOF.columnOf(heads[sira]));
+    const eski = kolon.kind;
+    const oku = () => {
+      const cell = document.querySelector(".dynamic-table tbody tr").cells[sira], css = getComputedStyle(cell, "::before");
+      return [cell.dataset.decor || "", cell.dataset.initials || "", css.borderRadius, css.backgroundColor !== "rgba(0, 0, 0, 0)"].join(" ");
+    };
+    kolon.kind = "responsible";
+    window.HOF.emit("insight", analiz);
+    const sorumlu = oku();
+    kolon.kind = eski;
+    window.HOF.emit("insight", analiz);
+    return { kolon: kolon.column, sorumlu, geri: oku().split(" ")[0] };
+  });
+  ok(/^person \p{Lu}{1,2} 50% true$/u.test(daire.sorumlu) && !daire.geri, `Sorumlu kolonunda baş harf renkli dairede (${JSON.stringify(daire)})`);
   // İkinci Göz B2: Durum ilk kolondayken Veri Sağlığı noktası durum hapını bozmaz, ikisi de görünür (yalnız çizim; satırlar elle dizilir).
   const uyari = await p.evaluate(() => {
     const table = document.querySelector(".dynamic-table");
@@ -994,6 +1014,25 @@ adim("ayar", "2.5.5'ten kalan kişisel ayarlar aynen uygulanır: kolon sırası 
     return { hap: [hap(once), hap(sonra)], nokta: [nokta.content, nokta.width, nokta.backgroundColor], pill: sonra.cells[0].dataset.decor };
   });
   ok(uyari.pill === "pill" && uyari.hap[0] === uyari.hap[1] && uyari.nokta[0] === '""' && uyari.nokta[1] === "7px", `Durum ilk kolonda: uyarı noktası ve durum hapı birlikte (${JSON.stringify(uyari)})`);
+  // Dar kontrol 1: kişi ve kategori ilk kolondayken baş harf adın üstüne binmez, kategorinin rengi uyarı noktasıyla kaybolmaz.
+  const ilk = await p.evaluate(() => {
+    const table = document.querySelector(".dynamic-table");
+    const olc = kind => {
+      const row = [...table.tBodies[0].rows].find(item => item.querySelector('td[data-decor="dot"][data-tone]'));
+      if (!row) return null;
+      row.prepend(row.querySelector('td[data-decor="dot"][data-tone]'));
+      const cell = row.cells[0], bas = getComputedStyle(cell, "::before");
+      if (kind === "person") Object.assign(cell.dataset, { decor: "person", initials: "AY" }); // bu sekmede kişi kolonu yok; hof-chips.js'in yazdığı öznitelikler
+      row.classList.remove("hof-row-check");
+      const renk = bas.backgroundColor;
+      row.classList.add("hof-row-check");
+      return { pay: parseFloat(getComputedStyle(cell).paddingLeft) - parseFloat(bas.left || 0) - parseFloat(bas.width), renk: renk === getComputedStyle(cell, "::before").backgroundColor, nokta: getComputedStyle(cell, "::after").width };
+    };
+    const kategori = olc("dot");
+    return { kategori, kisi: olc("person") };
+  });
+  ok(ilk.kisi?.pay >= 4 && ilk.kisi.nokta === "7px", `kişi ilk kolonda: baş harf adın üstüne binmez (${JSON.stringify(ilk.kisi)})`);
+  ok(ilk.kategori?.renk && ilk.kategori.nokta === "7px", `kategori ilk kolonda: rengi ve uyarı noktası birlikte (${JSON.stringify(ilk.kategori)})`);
   await shot("ayar", p);
   await p.context().close();
   for (const [key, value] of Object.entries(once)) server.app.store.setSetting(key, value);

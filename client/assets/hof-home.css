@@ -2987,8 +2987,16 @@ html.hof-home .dynamic-table td[data-decor="pill"][data-tone]::before {
   box-shadow: none;
   transform: none;
 }
-/* Veri Sağlığı noktası ile hap / baş harf aynı ::before'u kullanır; ikisi ilk kolonda buluşunca nokta ::after'a geçer. */
-html.hof-home .dynamic-table tbody tr.hof-row-check td:first-child:is([data-decor="pill"], [data-decor="person"])::after {
+/* Veri Sağlığı noktası ile hap / baş harf / kategori noktası aynı ::before'u kullanır; ikisi ilk kolonda buluşunca nokta ::after'a geçer. */
+html.hof-home .dynamic-table tbody tr.hof-row-check td[data-decor="dot"][data-tone]:first-child::before {
+  position: static;
+  width: 8px;
+  height: 8px;
+  background: var(--hof-tone);
+  box-shadow: none;
+  transform: none;
+}
+html.hof-home .dynamic-table tbody tr.hof-row-check td:first-child:is([data-decor="pill"], [data-decor="person"], [data-decor="dot"])::after {
   content: "";
   position: absolute;
   z-index: 1;
@@ -3005,8 +3013,9 @@ html.hof-home body.hof-dense .dynamic-table td[data-decor="pill"][data-tone]::be
   height: 21px;
   margin-top: -10.5px;
 }
-html.hof-home .dynamic-table td[data-decor="person"][data-initials] {
-  padding-left: 39px;
+html.hof-home .dynamic-table td[data-decor="person"][data-initials],
+html.hof-home .dynamic-table td[data-decor="person"][data-initials]:first-child {
+  padding-left: 39px !important; /* ilk kolonun satır başı payını ezer; yoksa baş harf adın üstüne biner */
 }
 html.hof-home .dynamic-table td[data-decor="person"][data-initials]::before {
   content: attr(data-initials);

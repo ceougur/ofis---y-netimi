@@ -30,9 +30,13 @@
   let roles = new Map();
   // Veri sağlığı bulguları: kayıt anahtarı → (kolon → neden). Yalnız kolonu belli olan biçim bulguları (listelenen kayıtlar).
   let issuesByKey = new Map();
+  // Sorumlu kolonu: analiz bunu role, kind ya da kategori kanıtıyla söyler (yeni ana ekranda baş harf dairesi).
+  const isPerson = item => item.role === "responsible" || item.kind === "responsible" || (item.role === "category" && /^başlık kelimesi:.*sorumlu/.test(item.evidence?.[0] || ""));
+  let people = new Set();
   const readRoles = analysis => {
     roles = new Map();
     for (const item of analysis?.columns || []) if (COLORED_ROLES.has(item.role) || (HOF.home && item.role === "responsible")) roles.set(item.column, item.role);
+    people = new Set(HOF.home ? (analysis?.columns || []).filter(isPerson).map(item => item.column) : []);
     decorCache = { key: "" };
     issuesByKey = new Map();
     for (const issue of analysis?.quality?.issues || []) {
@@ -94,8 +98,7 @@
     const certain = new Set();
     for (const item of analysis.columns || []) {
       if (item.certainty === "kesin") certain.add(item.column);
-      const person = item.role === "responsible" || item.kind === "responsible" || (item.role === "category" && /^başlık kelimesi:.*sorumlu/.test(item.evidence?.[0] || ""));
-      const kind = person ? "person" : item.role === "status" ? "pill" : item.role === "category" ? "dot" : item.role === "money" ? "num" : "";
+      const kind = isPerson(item) ? "person" : item.role === "status" ? "pill" : item.role === "category" ? "dot" : item.role === "money" ? "num" : "";
       if (kind) columns.set(item.column, kind);
     }
     let split = null;
@@ -196,7 +199,7 @@
     if (table && !document.body.classList.contains("hof-free-mode")) {
       const heads = [...table.querySelectorAll("thead th")];
       const names = heads.map(th => HOF.columnOf(th));
-      const colored = names.map(name => (roles.size ? roles.has(name) : false));
+      const colored = names.map(name => roles.has(name) || people.has(name));
       const rows = table.querySelectorAll("tbody tr");
       const keys = rowKeys(rows);
       if (HOF.home) decorate(heads, names, rows);
