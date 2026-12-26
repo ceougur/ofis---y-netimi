@@ -100,6 +100,7 @@
     invoices: '<path d="M6 3.8h12v16.6l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3Z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/>',
     cheques: '<rect x="3" y="6.5" width="18" height="11.5" rx="2"/><path d="M6.2 10.3h6.6M6.2 14.3h3.6"/><path d="m13 14.9 1.5-2.5 1.5 1.7 1.9-1.9"/>',
     plans: '<rect x="3.8" y="5.2" width="16.4" height="15" rx="2.4"/><path d="M3.8 10h16.4M8.2 3.4v3.4M15.8 3.4v3.4"/><path d="M8 13.7h.01M12 13.7h.01M16 13.7h.01M8 16.9h.01M12 16.9h.01"/>',
+    report: '<path d="M4 4.5v15h16"/><path d="M8.4 16v-4.5M12.4 16V8M16.4 16v-6.3"/>',
     stock: '<path d="M12 3.6 20 8v8.4l-8 4.4-8-4.4V8Z"/><path d="M4.2 8.1 12 12.4l7.8-4.3M12 12.4v8.2"/>',
   };
   const shape = (id, size, stroke) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TILE_SHAPES[id]}</svg>`;
@@ -267,15 +268,15 @@
     box.innerHTML = html;
     const units = text => [...text].reduce((sum, ch) => sum + (/[.,\s…]/.test(ch) ? 0.29 : 0.62), 0);
     const small = box.querySelector("small")?.textContent || "";
-    const unit = box.querySelector("em")?.textContent || "";
-    return (units(box.textContent) - 0.36 * units(small) - 0.3 * units(unit) + (unit ? 0.25 : 0)).toFixed(2);
+    return (units(box.textContent) - 0.36 * units(small) + (box.querySelector("em") ? 0.25 : 0)).toFixed(2);
   };
+  // <s>: dar kutuda " · " yerine alt satıra geçilir (hof-home.css), geniş kutuda nokta görünür.
   const tileHtml = tile =>
     HOF.home
       ? `<button type="button" class="hof-pulse-tile ${tile.tone || ""}" data-pulse-go="${tile.id}" title="${esc(tile.title)}">
             <span class="hof-pulse-label"><i aria-hidden="true">${shape(tile.id, 19, 1.8)}</i><span>${esc(tile.label)}</span>${tile.badge ? `<b class="hof-pulse-count">${count(tile.badge)}</b>` : ""}</span>
             <strong class="hof-pulse-value" style="--w:${valueWidth(tile.value)}">${tile.value}</strong>
-            <small class="hof-pulse-sub">${tile.sub}</small>
+            <small class="hof-pulse-sub">${tile.sub.replaceAll(" · ", "<s> · </s>")}</small>
             <span class="hof-pulse-mark" aria-hidden="true">${shape(tile.id, 96, 1.4)}</span>
           </button>`
       : `<button type="button" class="hof-pulse-tile ${tile.tone || ""}" data-pulse-go="${tile.id}" title="${esc(tile.title)}">
@@ -345,7 +346,8 @@
     const toggleHtml = actions
       ? `<button type="button" class="hof-pulse-toggle" data-pulse="toggle" aria-expanded="${!collapsed}" aria-label="${name}" title="${name}">${collapsed ? ICONS.down : ICONS.up}<span>${name}</span></button>${actions.time.replace('class="hof-pulse-time"', `class="hof-pulse-time${live ? "" : " is-offline"}"`)}`
       : "";
-    for (const [slot, html] of [[report, actions?.report || ""], [toggle, toggleHtml]]) {
+    const reportHtml = actions ? `<button type="button" class="hof-pulse-report" data-pulse="report">${shape("report", 18, 1.8)}<span>Rapor Al</span></button>` : "";
+    for (const [slot, html] of [[report, reportHtml], [toggle, toggleHtml]]) {
       if (slot.hofHtml === html) continue;
       if (slot.hofHtml === undefined) slot.addEventListener("click", onCardClick);
       slot.hofHtml = html;

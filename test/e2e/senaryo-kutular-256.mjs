@@ -61,7 +61,10 @@ try {
   const c = {};
   await adim("2 Veri (başka oturumdan): kutular sayfa yenilenmeden dolar", async () => {
     await must("kasa açılışı", api.post(`${W}/cash`, { kind: "in", amount: 9000, date: "2026-11-01", description: "Açılış" }));
+    // İleri tarihli hareket bugün girilemez (eski sürümden kalabilir): saat dört gün ileri alınıp yazılır, geri alınır.
+    o.clock.freeze("2026-11-09T12:00:00+03:00");
     await must("ileri tarihli kasa", api.post(`${W}/cash`, { kind: "in", amount: 70, date: "2026-11-09", description: "İleri" }));
+    o.clock.freeze("2026-11-05T12:00:00+03:00");
     for (const ad of ["Kısmi Ödeyen", "Vadesi Gelmemiş", "Geçmiş Taksitli", "Bugün Taksitli", "İadeli", "İptalli", "Kartlı", "Taksitsiz Kartlı", "Şüpheli"]) c[ad] = await o.cari(ad, "customer");
     c.Tedarikçi = await o.cari("Tedarikçi", "supplier");
     // Banka hesabı tanımlanmadan girilen havale: "Hesabı Atanmamış Eski Hareketler".
@@ -174,8 +177,8 @@ try {
   await adim("6 İstek düzeni: açılışta tek ek istek, kutular ve rozetlerden sonra; pencere açıkken istek yok, kapanınca bir kez", async () => {
     istekler = [];
     const sira = [];
-    const dinle = response => /overview$|pay=overdue|pay=open/.test(response.url()) && sira.push(response.url().match(/overview|overdue|open/)[0]);
-    const istendi = request => request.url().endsWith(ACIK) && sira.push("open-istek");
+    const dinle = response => /workspace\/overview(\?|$)|pay=overdue|pay=open/.test(response.url()) && sira.push(response.url().match(/overview|overdue|open/)[0]);
+    const istendi = request => request.url().includes(ACIK) && sira.push("open-istek");
     page.on("response", dinle);
     page.on("request", istendi);
     await page.reload();
@@ -198,7 +201,7 @@ try {
   });
 
   await adim("7 Yanıt gelmezse 0 değil '—'; sonraki yenilemede düzelir", async () => {
-    const kir = url => url.href.endsWith(ACIK);
+    const kir = url => url.href.includes(ACIK);
     await page.route(kir, route => route.abort("failed"));
     await page.reload();
     ok(await bekle("invoices", "—"), `Fatura '—' (${await deger("invoices")})`);
