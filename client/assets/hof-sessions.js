@@ -244,6 +244,12 @@
       if (node?.isConnected && !visible()) node.remove();
       return;
     }
+    // 2.5.6: tablo kartının başlık satırındaki kap (serbest sayfada gizlenen .panel-heading'in dışında).
+    const slot = HOF.home?.slot("pages");
+    if (slot) {
+      if (node.parentNode !== slot) slot.append(node);
+      return;
+    }
     // Sıra: başlık satırı → akıllı özet (#hof-summary) → tahsilat takvimi şeridi → sayfalar. Özet ve takvim kendilerini
     // başlığın hemen altına koyar; sayfa şeridi onların altına yerleşir (aynı yeri isteyen iki şerit DOM izleyicisiyle
     // birbirini sonsuz döngüde taşıyordu — v2.0.17 UI/UX denetimi bulgusu).

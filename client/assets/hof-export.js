@@ -196,6 +196,7 @@
     const button = document.getElementById("hof-toolbar-export");
     const title = heading?.querySelector(".panel-title");
     if (!title || button?.parentNode !== heading) return;
+    if (HOF.home) return heading.classList.remove("is-tight", "is-tabless"); // 2.5.6: genişlik kuralı hof-home.css'te, başlık ölçülmez
     const box = title.parentNode;
     const pencil = box.querySelector("#hof-tab-edit");
     const tab = box.querySelector(".hof-tab-name");

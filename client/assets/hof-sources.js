@@ -437,7 +437,10 @@
     const wrap = document.querySelector(".main-shell .content-wrap");
     let card = document.getElementById("hof-start");
     const empty = Boolean(wrap) && HOF.isReady && !hasData();
-    document.documentElement.classList.toggle("hof-no-data", empty);
+    if (document.documentElement.classList.contains("hof-no-data") !== empty) {
+      document.documentElement.classList.toggle("hof-no-data", empty);
+      HOF.home?.side.refresh();
+    }
     if (!empty) {
       card?.remove();
       return;
@@ -750,7 +753,11 @@
       button = HOF.el("button", { type: "button", id: "hof-side-settings", class: "hof-side-settings", title: "Veri yükleme, sayfalar ve bağlı tablo" }, `${GEAR}<span>Ayarlar</span>`);
       button.addEventListener("click", () => openDataSettings());
     }
-    if (card.nextElementSibling !== button) card.after(button);
+    // 2.5.6: menünün son kalemi, kullanıcı düğmesinin üstünde.
+    const user = HOF.home ? card.querySelector(":scope > .hof-user") : null;
+    if (user) {
+      if (user.previousElementSibling !== button) user.before(button);
+    } else if (card.nextElementSibling !== button) card.after(button);
   }
 
   // 2.4.5 (ders 20, senaryo-211): paketin bu düğmeleri hof-ui.css'te ilk boyamadan önce gizli doğar; yalnız burada izin
@@ -796,8 +803,9 @@
     if (!note) {
       note = HOF.el("p", { id: "hof-missing-note", class: "hof-alert hof-alert-soft" }, "Bu kayıt bağlı Google Sheets'te artık yok. Tabloda kalmaya devam eder; yönetici Ayarlar → Veri'den tutabilir veya kaldırabilir.");
     }
-    const header = panel.querySelector(".detail-header");
-    if (header && note.previousElementSibling !== header) header.after(note);
+    // Kart düğmelerinin altında: ikisi de "başlığın hemen ardı"nı isterse birbirini sürekli taşır (2.5.6 K17).
+    const anchor = panel.querySelector(".hof-case-actions") || panel.querySelector(".detail-header");
+    if (anchor && note.previousElementSibling !== anchor) anchor.after(note);
   }
 
   HOF.on("live:workspace.changed", change => {

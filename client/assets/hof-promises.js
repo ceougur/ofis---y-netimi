@@ -285,23 +285,30 @@
     setTimeout(() => {
       document.addEventListener("pointerdown", away, true);
       document.addEventListener("keydown", away, true);
-      window.addEventListener("scroll", closeCard, { once: true, passive: true });
+      // Yakalama: yeni ana ekranda sayfa değil iç alanlar (tablo, kart) kayar.
+      window.addEventListener("scroll", closeCard, { once: true, passive: true, capture: true });
     }, 0);
     card.querySelector("[data-act]")?.focus({ preventScroll: true });
   }
 
+  // Yer: 2.5.6'dan beri üst alanın kendi kabı; kap yoksa (eski ekran) özet kartlarının, o da yoksa başlık satırının ardı.
+  const stripPlace = () => {
+    const slot = HOF.home?.slot("strip");
+    const anchor = slot || document.getElementById("hof-summary") || document.querySelector(".welcome-row");
+    return { anchor, holds: band => (slot ? band.parentNode === slot : band.previousElementSibling === anchor), put: band => (slot ? slot.append(band) : anchor.after(band)) };
+  };
   function render() {
     const existing = document.querySelector(".hof-payment-promises");
     const items = stripOrder((data.items || []).filter(onStrip));
-    const anchor = document.getElementById("hof-summary") || document.querySelector(".welcome-row");
-    if (!items.length || !anchor) {
+    const place = stripPlace();
+    if (!items.length || !place.anchor) {
       existing?.remove();
       signature = "";
       return;
     }
     const notes = data.notes || [];
     const nextSignature = JSON.stringify([items.map(item => [item.id, item.amount, item.state, item.days, item.avans === true]), notes]);
-    if (existing && existing.isConnected && signature === nextSignature && existing.previousElementSibling === anchor) return;
+    if (existing && existing.isConnected && signature === nextSignature && place.holds(existing)) return;
     existing?.remove();
     signature = nextSignature;
     const overdue = items.filter(item => item.state === "overdue").length;
@@ -352,7 +359,7 @@
       // Kayma hızı pil sayısına göre: her pil yaklaşık 4 saniye görünür.
       track.style.animationDuration = `${Math.max(20, shown.length * 4)}s`;
     } else track.style.animation = "none";
-    anchor.after(band);
+    place.put(band);
   }
 
   HOF.dues = { data: () => data, reload: load, reloadSoon, drop, who, actions: actionsOf, openRef };
@@ -361,8 +368,8 @@
     // Şerit özet kartlarının altında durur; ekran yeniden çizilince yerine döner.
     HOF.onDom(() => {
       const band = document.querySelector(".hof-payment-promises");
-      const anchor = document.getElementById("hof-summary") || document.querySelector(".welcome-row");
-      if ((data.items || []).some(onStrip) && anchor && (!band || band.previousElementSibling !== anchor)) render();
+      const place = stripPlace();
+      if ((data.items || []).some(onStrip) && place.anchor && (!band || !place.holds(band))) render();
     });
     HOF.on("rows", () => reloadSoon(900));
     HOF.on("case-activity", () => reloadSoon(400));

@@ -197,7 +197,7 @@
     // v2.0.14: sıra sabit — işlem düğmeleri → denetim bölümü (#hof-checks) → taksit/cari bölümü. Önceden iki bölüm de
     // "düğmelerin hemen altı"nı istiyor, her DOM değişiminde birbirinin yerini alıyordu; her taşınma bölümdeki odağı
     // düşürüyor, tıklama sırasında taşınınca düğme (Cari Kartı) tepki vermiyordu.
-    const anchor = panel.querySelector("#hof-checks") || panel.querySelector(".hof-case-actions");
+    const anchor = panel.querySelector("#hof-checks") || panel.querySelector("#hof-missing-note") || panel.querySelector(".hof-case-actions");
     if (!box) {
       box = HOF.el("section", { id: "hof-case-plan", class: "hof-case-plan", "data-hof-ui": "", "aria-label": "Taksit planı" });
       box.addEventListener("click", onCasePlanClick, true);

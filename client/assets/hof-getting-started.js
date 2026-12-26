@@ -150,7 +150,30 @@
 
   // Açılış ekranında: #hof-start'ın içinde, kartın ÜSTÜNDE (kartın başlığı ve yükleme alanı değişmez). Başlık h3: açılış ekranının tek h2'si
   // kartın başlığı kalır ("#hof-start h2" ona işaret eder).
+  const inlineHtml = () => `<div class="hof-gs-head"><h3 id="hof-gs-title">Başlarken</h3><small>Programı kullanmaya başlamadan önce şirketinizin temel bilgilerini girin.</small></div>${listHtml()}`;
+  // 2.5.6: sağ sütunun "Başlarken" sekmesi; adım kaldıkça (sunucunun "show" işareti), Excel yüklendikten sonra da.
+  function renderSide(panel) {
+    let section = panel.querySelector("#hof-getting-started");
+    if (!section) {
+      section = HOF.el("section", { id: "hof-getting-started", class: "hof-gs", "aria-labelledby": "hof-gs-title" });
+      wire(section);
+      panel.append(section);
+    }
+    const html = inlineHtml();
+    if (section.dataset.html === html) return;
+    section.dataset.html = html;
+    HOF.swap(section, html);
+  }
+  HOF.home?.side.register({
+    id: "start",
+    label: "Başlarken",
+    order: 10,
+    visible: () => allowed() && state?.show === true,
+    count: () => (state?.steps ? `${state.done}/${state.steps.length}` : ""),
+    render: renderSide,
+  });
   function renderInline() {
+    if (HOF.home) return HOF.home.side.refresh("start");
     const start = document.getElementById("hof-start");
     let section = document.getElementById("hof-getting-started");
     const visible = Boolean(start) && allowed() && state?.show === true;
@@ -162,7 +185,7 @@
       section = HOF.el("section", { id: "hof-getting-started", class: "hof-gs", "aria-labelledby": "hof-gs-title" });
       wire(section);
     }
-    const html = `<div class="hof-gs-head"><h3 id="hof-gs-title">Başlarken</h3><small>Programı kullanmaya başlamadan önce şirketinizin temel bilgilerini girin.</small></div>${listHtml()}`;
+    const html = inlineHtml();
     if (section.dataset.html !== html) {
       section.dataset.html = html;
       HOF.swap(section, html);
@@ -233,7 +256,7 @@
   // açıkken (ya da sıfırlama / yeniden eşitlemede) okunur.
   const gate = HOF.refresher(load, { delay: 600, gap: 3000 });
   let stale = false;
-  const onScreen = () => Boolean(modal) || (Boolean(document.getElementById("hof-start")) && !document.querySelector(".hof-modal-backdrop"));
+  const onScreen = () => Boolean(modal) || ((HOF.home ? HOF.home.side.isOpen("start") : Boolean(document.getElementById("hof-start"))) && !document.querySelector(".hof-modal-backdrop"));
   const dormant = () => !modal && Boolean(state) && (state.hidden === true || state.established === true);
   const schedule = ({ local = false, always = false } = {}) => {
     if (!allowed() || (!always && dormant())) return;

@@ -189,6 +189,7 @@
     const existing = document.getElementById("hof-pulse");
     if (!welcome || !canCard() || !data) {
       existing?.remove();
+      renderTop(null);
       return;
     }
     const node = cardNode();
@@ -196,14 +197,18 @@
     node.classList.toggle("is-collapsed", collapsed);
     node.classList.toggle("is-offline", !live);
     const list = tiles();
+    const actions = {
+      report: `<button type="button" class="hof-pulse-report" data-pulse="report">${ICONS.report}<span>Rapor Al</span></button>`,
+      toggle: `<button type="button" class="hof-pulse-toggle" data-pulse="toggle" aria-expanded="${collapsed ? "false" : "true"}" title="${collapsed ? "Kartı büyüt" : "Kartı küçült"}" aria-label="${collapsed ? "Anlık durum kartını büyüt" : "Anlık durum kartını küçült"}">${collapsed ? ICONS.expand : ICONS.collapse}${HOF.home ? `<span>${collapsed ? "Kutuları Büyüt" : "Kutuları Küçült"}</span>` : ""}</button>`,
+    };
+    const onTop = renderTop(actions);
     node.style.setProperty("--hof-pulse-count", String(list.length || 1));
     // v2.0.14: canlı yenileme kartı yeniden kurarken odaklı kutu (klavyeyle gezen kullanıcı) korunur.
     HOF.swap(node, `<header class="hof-pulse-head">
         <span class="hof-pulse-title"><i class="hof-pulse-dot" aria-hidden="true"></i>ANLIK DURUM</span>
         <span class="hof-pulse-time" title="${live ? "Canlı: her giriş ve çıkışta kendiliğinden yenilenir" : "Sunucuya bağlanılamıyor; bağlantı gelince yenilenir"}">${live ? `canlı · ${esc(clock(data.at))}` : "bağlantı bekleniyor"}</span>
         <span class="hof-pulse-mini" aria-hidden="${collapsed ? "false" : "true"}">${miniLine()}</span>
-        <button type="button" class="hof-pulse-report" data-pulse="report">${ICONS.report}<span>Rapor Al</span></button>
-        <button type="button" class="hof-pulse-toggle" data-pulse="toggle" aria-expanded="${collapsed ? "false" : "true"}" title="${collapsed ? "Kartı büyüt" : "Kartı küçült"}" aria-label="${collapsed ? "Anlık durum kartını büyüt" : "Anlık durum kartını küçült"}">${collapsed ? ICONS.expand : ICONS.collapse}</button>
+        ${onTop ? "" : `${actions.report}${actions.toggle}`}
       </header>
       <div class="hof-pulse-body"><div class="hof-pulse-grid">${list
         .map(
@@ -215,6 +220,19 @@
         )
         .join("")}</div></div>`);
     place(welcome, node);
+  }
+  // 2.5.6: "Rapor Al" ve küçültme düğmesi üst satırda (kutularla aynı koşul, aynı data-pulse). Kap yoksa (eski ekran) false: başlıkta çizilirler.
+  function renderTop(actions) {
+    const report = HOF.home?.slot("top-report");
+    const toggle = HOF.home?.slot("top-collapse");
+    if (!report || !toggle) return false;
+    for (const [slot, html] of [[report, actions?.report || ""], [toggle, actions?.toggle || ""]]) {
+      if (slot.hofHtml === html) continue;
+      if (slot.hofHtml === undefined) slot.addEventListener("click", onCardClick);
+      slot.hofHtml = html;
+      HOF.swap(slot, html);
+    }
+    return true;
   }
   // Yer: başlık satırının sağı (başlık ile "Dışa aktar" arası). Dar ekranda satır kırılır, kart başlığın altına iner.
   function place(welcome, node) {
@@ -231,7 +249,7 @@
     if (button.dataset.pulse === "toggle") {
       setCollapsed(!isCollapsed());
       render();
-      document.querySelector("#hof-pulse [data-pulse='toggle']")?.focus();
+      document.querySelector("[data-pulse='toggle']")?.focus();
       return;
     }
     if (button.dataset.pulse === "report") return openReports();
