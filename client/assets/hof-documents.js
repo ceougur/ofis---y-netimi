@@ -54,6 +54,80 @@
     link.remove();
   };
 
+  // ---------- Küçük resimler (2.5.6 yeni ana ekran) ----------
+  // Sunucuda küçük resim yoktur; resmin kendisi okunup tarayıcıda küçültülür ve saklanır (aynı kart yeniden açılınca bir daha indirilmez). Yalnız ekranda
+  // görünen resim, kart bir an açık kaldıktan sonra, ikişer ikişer okunur; tablo satırlarında hızla gezinirken dosya inmez. Büyük dosyada simge kalır.
+  const THUMB_BYTES = 8 * 1024 * 1024;
+  const THUMB_SIDE = 260;
+  const THUMB_KEEP = 80;
+  const THUMB_WAIT_MS = 250;
+  const thumbs = new Map(); // belge kimliği → küçültülmüş resmin adresi
+  let thumbSession = null; // { abort, watch, queue, busy, timer }: açık kartın okuma sırası
+  const isPhoto = item => Boolean(HOF.home) && item.kind === "image" && item.viewable;
+  function keepThumb(id, url) {
+    thumbs.set(id, url);
+    if (thumbs.size <= THUMB_KEEP) return;
+    const [oldest, old] = thumbs.entries().next().value;
+    thumbs.delete(oldest);
+    URL.revokeObjectURL(old);
+  }
+  async function makeThumb(id, signal) {
+    const response = await fetch(fileUrl(id), { credentials: "same-origin", signal });
+    if (!response.ok) throw new Error(String(response.status));
+    const bitmap = await createImageBitmap(await response.blob());
+    const scale = Math.min(1, THUMB_SIDE / Math.min(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+    const small = await new Promise(resolve => canvas.toBlob(resolve, "image/webp", 0.82));
+    if (small) keepThumb(id, URL.createObjectURL(small));
+  }
+  function showThumb(id) {
+    const holder = document.querySelector(`#hof-documents [data-doc-thumb="${CSS.escape(id)}"]`);
+    if (!holder || !thumbs.has(id) || holder.querySelector("img")) return;
+    holder.append(HOF.el("img", { src: thumbs.get(id), alt: "", draggable: "false" }));
+  }
+  function stopThumbs() {
+    if (!thumbSession) return;
+    thumbSession.abort.abort();
+    thumbSession.watch.disconnect();
+    clearTimeout(thumbSession.timer);
+    thumbSession = null;
+  }
+  function pumpThumbs(session) {
+    while (session === thumbSession && session.busy < 2 && session.queue.length) {
+      const id = session.queue.shift();
+      session.busy += 1;
+      makeThumb(id, session.abort.signal)
+        .then(() => showThumb(id))
+        .catch(() => {}) // okunamayan resimde simge kalır; önizleme ve indirme düğmeleri nedeni söyler
+        .finally(() => {
+          session.busy -= 1;
+          pumpThumbs(session);
+        });
+    }
+  }
+  function watchThumbs(box) {
+    stopThumbs();
+    const holders = [...box.querySelectorAll("[data-doc-thumb]")];
+    holders.forEach(holder => showThumb(holder.dataset.docThumb));
+    const missing = holders.filter(holder => !thumbs.has(holder.dataset.docThumb) && holder.dataset.docSize <= THUMB_BYTES);
+    if (!missing.length) return;
+    const session = { abort: new AbortController(), queue: [], busy: 0, timer: 0 };
+    session.watch = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        session.watch.unobserve(entry.target);
+        session.queue.push(entry.target.dataset.docThumb);
+      }
+      pumpThumbs(session);
+    });
+    session.timer = setTimeout(() => missing.forEach(holder => session.watch.observe(holder)), THUMB_WAIT_MS);
+    thumbSession = session;
+  }
+
   let currentKey = "";
   let documents = [];
   let request = 0;
@@ -129,9 +203,10 @@
           : item.viewable
             ? `<button type="button" class="hof-doc-name" data-doc-view="${esc(item.id)}" title="Önizle: ${esc(item.name)}">${esc(item.name)}</button>`
             : `<a class="hof-doc-name" href="${fileUrl(item.id, true)}" download title="İndir: ${esc(item.name)}">${esc(item.name)}</a>`;
-        return `<li data-kind="${esc(item.kind)}">
+        const photo = isPhoto(item);
+        return `<li data-kind="${esc(item.kind)}"${photo ? ` class="is-photo" title="${esc(`${item.name} · ${meta}`)}"` : ""}>
           <label class="hof-doc-pick" title="Seç"><input type="checkbox" data-doc-pick="${esc(item.id)}" ${picked.has(item.id) ? "checked" : ""} aria-label="Seç: ${esc(item.name)}"></label>
-          <span class="hof-doc-icon">${icon(item.kind)}</span>
+          <span class="hof-doc-icon"${photo ? ` data-doc-thumb="${esc(item.id)}" data-doc-size="${Number(item.size) || 0}"` : ""}>${icon(item.kind)}</span>
           <span class="hof-doc-main">${open}<small>${esc(meta)}</small></span>
           <span class="hof-doc-tools">
             ${item.viewable ? `<button type="button" class="hof-mini" data-doc-view="${esc(item.id)}" title="Önizle" aria-label="${esc(item.name)} önizle">${EYE}</button>` : ""}
@@ -149,9 +224,10 @@
     const images = selectedImages().length;
     const hiddenCount = count > LIST_LIMIT + 1 ? count - LIST_LIMIT : 0;
     const galleryButton = count > 1 ? `<button type="button" class="hof-doc-gallery-open" data-doc-gallery title="Belgeleri yan yana gör, indir, yazdır">${GRID}<span>Yan Yana Gör</span></button>` : "";
-    box.innerHTML = `<div class="hof-activity-head"><h3>BELGELER${count ? ` <em>${count}</em>` : ""}</h3><div class="hof-doc-picked" data-doc-picked ${images ? "" : "hidden"}><span role="status">${images ? `${images} Resim Seçili` : ""}</span><button type="button" class="hof-doc-pick-clear" data-doc-pick-clear>Seçimi Temizle</button></div><span class="hof-doc-head-tools">${galleryButton}${canUpload ? '<button type="button" class="hof-doc-add" data-doc-add data-requires="documents.upload">+ Belge Ekle</button>' : ""}</span></div>
+    box.innerHTML = `<div class="hof-activity-head"><h3>Belgeler${count ? ` <em>${count}</em>` : ""}</h3><div class="hof-doc-picked" data-doc-picked ${images ? "" : "hidden"}><span role="status">${images ? `${images} Resim Seçili` : ""}</span><button type="button" class="hof-doc-pick-clear" data-doc-pick-clear>Seçimi Temizle</button></div><span class="hof-doc-head-tools">${galleryButton}${canUpload ? '<button type="button" class="hof-doc-add" data-doc-add data-requires="documents.upload">+ Belge Ekle</button>' : ""}</span></div>
       ${rows ? `<ol class="hof-doc-list">${rows}</ol>${hiddenCount ? `<button type="button" class="hof-doc-more" data-doc-gallery>+${hiddenCount} belge daha · tümünü belge kartında gör</button>` : ""}` : `<p class="hof-doc-empty">${canUpload ? "Henüz belge yok. PDF, resim, Word, Excel veya UYAP dosyasını buraya <b>sürükleyip bırakın</b> ya da <b>+ Belge Ekle</b>." : "Bu kayıtta belge yok."}</p>`}
       <div class="hof-doc-drop" aria-hidden="true"><span>Bırakın, bu kayda eklensin</span></div>`;
+    watchThumbs(box);
     selectionChanged();
   }
 
@@ -164,9 +240,10 @@
     const { selected } = target;
     if (!force && currentKey === selected.key) return;
     if (currentKey !== selected.key) {
+      stopThumbs();
       documents = [];
       uploads.clear();
-      target.box.innerHTML = '<div class="hof-activity-head"><h3>BELGELER</h3></div><p class="hof-doc-empty">Yükleniyor…</p>';
+      target.box.innerHTML = '<div class="hof-activity-head"><h3>Belgeler</h3></div><p class="hof-doc-empty">Yükleniyor…</p>';
     }
     currentKey = selected.key;
     if (pickedKey !== selected.key) {
@@ -181,7 +258,7 @@
       documents = result.documents;
       render();
     } catch (error) {
-      if (ticket === request) target.box.innerHTML = `<div class="hof-activity-head"><h3>BELGELER</h3></div><p class="hof-doc-empty">${esc(error.message)}</p>`;
+      if (ticket === request) target.box.innerHTML = `<div class="hof-activity-head"><h3>Belgeler</h3></div><p class="hof-doc-empty">${esc(error.message)}</p>`;
     }
   }
 
