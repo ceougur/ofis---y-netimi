@@ -115,5 +115,5 @@ Koruyan test bugün var: `test/e2e/senaryo-dokunmadan-genel.mjs` (alt başlık, 
    Çıktı: satır satır "eskide var / yenide var / aynı bilgi / aynı sonuç" tablosu. Eksik ya da farklı satır 0 olmadan yayın yok; bulunan her fark ana oturumda yeniden üretilir.
 
 ## 6. Açık kalanlar
-- Yönetici olmayan kullanıcının ekranı ÇİZİLMEDİ: kutular yerine ne görecek → kullanıcıya sorulacak.
+- (KAPANDI, S-256-F2c = A) Yönetici olmayan kullanıcı: kutu satırı ve "Kutuları Küçült" yok, tablo yukarı gelir; Tahsilat Takvimi bugünkü yetkiyle durur; menüde yalnız yetkisi olan modüller. Çizim `h-personel-a.webp`, kaynağı `h.mjs`.
 - Telefon görünümü ve renkli kutuların koyu / açık okunurluğu kodda ölçülecek.
