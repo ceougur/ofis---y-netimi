@@ -80,7 +80,7 @@ export async function modulSay(s, kalemler, yardim) {
       else { const cikan = (await acikAdlar()).filter(a => !oncekiAdlar.has(a)); if (cikan.length) ac.push(`çıkan: ${[...new Set(cikan)].sort((a, b) => a.localeCompare(b, "tr")).join(", ")}`); }
     }
     const { yazi, ...kisa } = p || { baslik: "", dugmeler: [], alanlar: [], satirda: [], kolonlar: [], satir: 0, bos: [], bekliyor: 0, yazi: [] };
-    ekranlar.push({ yol, acildi: Boolean(p) || ac.length > 0, dolu: Boolean(p && (kisa.satir > 0 || yazi.join(" ").length > (kisa.bos.length ? 400 : 80))), ...kisa, yazi, acilan: ac, istekler: istekOzeti(s.iz.istekler, yol[0]), hatalar: [...new Set(s.iz.hatalar)] });
+    ekranlar.push({ yol, acildi: Boolean(p) || ac.length > 0, dolu: Boolean(p && (kisa.satir > 0 || yazi.join(" ").length > (kisa.bos.length ? 400 : 80))), ...kisa, yazi, acilan: ac, istekler: istekOzeti(s.iz.istekler, yol.join(" ")), hatalar: [...new Set(s.iz.hatalar)] });
   };
   const pencereImzasi = () => s.evaluate(() => { const p = window.__sayim.ustPencere(); return [window.__sayim.pencereler().length, p ? window.__sayim.pencere(p).yazi.join(" ") : ""].join("|"); }).catch(() => "yok");
   /** Modülün ilk ekranındaki her düğme ve listenin ilk satırı tıklanır; açılan pencere ve onun sekmeleri yazılır. */

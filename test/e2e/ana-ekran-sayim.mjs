@@ -21,6 +21,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 process.env.TZ = "Europe/Istanbul";
 process.env.HUKUK_LICENSE_URL = "http://127.0.0.1:9";
+// Bilgisayarın vekil sunucu ayarı Yönetim › Sistem'in yazısına geçer; sayım onsuz koşar.
+for (const k of Object.keys(process.env)) if (/^(https?|all|no)_proxy$/i.test(k)) delete process.env[k];
 const { dokum, okuDosya, yazDosya } = await import("./ana-ekran-sayim-dosya.mjs");
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DEPO = path.resolve(HERE, "..", "..");
@@ -315,10 +317,11 @@ async function anaSay(s, ekranAdi, { bildirimli } = {}) {
 
 // ---------- Tıklama yardımcıları (ana-ekran-sayim-tik.mjs, ana-ekran-sayim-modul.mjs) ----------
 // Zamanlayıcıyla ya da önbelleğe göre gelen istekler: yalnız kendi düğmesinde sayılır, başka tıklamaya yazılmaz. (Başlarken'in pencere kapanınca yenilenmesi; WhatsApp süre
-// uyarısı; belge önizlemesinin resmi — tarayıcı resmi bellekte tutuyorsa istek çıkmaz, pencerenin açıldığı ayrıca yazılır.)
+// uyarısı; Yönetim'in mobil bağlantı yoklaması; belge önizlemesinin resmi — tarayıcı resmi bellekte tutuyorsa istek çıkmaz, pencerenin açıldığı ayrıca yazılır.)
 const GECIKMELI = [
   { istek: /^GET \/api\/workspace\/getting-started\b/, sahip: /getting|gs-/i },
   { istek: /\/whatsapp\/connection\/expiry-notice\b/, sahip: /whatsapp/i },
+  { istek: /^GET \/api\/admin\/mobile\/tunnel\b/, sahip: /mobil/i },
   { istek: /^GET \/api\/workspace\/documents\/[^/]+\/file\b/, sahip: /^(?!\[doc-view)/ },
 ];
 const istekOzeti = (list, sahip = "") => [...new Set(list.filter(i => !GECIKMELI.some(g => g.istek.test(i.satir) && !g.sahip.test(sahip))).map(i => `${i.satir} → ${i.kod}`))].sort();
