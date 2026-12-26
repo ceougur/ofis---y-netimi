@@ -3169,7 +3169,7 @@ html.hof-home .hof-pager button[aria-current="page"] {
 @supports (grid-template-rows: subgrid) {
   @media (min-width: 1100px) {
     html.hof-home body:not(.hof-free-wide) .content-wrap {
-      grid-template-columns: [bas] 8px [koyu] calc(var(--home-ara) - 8px) [a] auto [adi] auto [b] minmax(0, 1fr) [ok] auto [c] auto [d] repeat(5, auto) [bos] var(--home-ara) [kart] var(--home-kart) [son] var(--home-kenar) [bit];
+      grid-template-columns: [bas] 8px [koyu] calc(var(--home-ara) - 8px) [a] auto [adi] auto [b] minmax(0, auto) [ok] auto [c] minmax(auto, 1fr) [d] repeat(5, auto) [bos] var(--home-ara) [kart] var(--home-kart) [son] var(--home-kenar) [bit];
     }
     html.hof-home body:not(.hof-free-wide) .content-wrap > .hof-home-pages {
       margin: 9px 6px 9px 10px;
@@ -3235,10 +3235,16 @@ html.hof-home .hof-pager button[aria-current="page"] {
       grid-area: 1 / 1 / 2 / -1;
       padding: 8px 0 0 13px;
     }
+    /* Sekmelerden artan yer aramanındır (S-256-F2e: ipucu yazısı kesilmesin); sekmeler çoğalınca --home-arama enine iner. */
     html.hof-home body:not(.hof-free-wide) .cases-panel > .toolbar {
+      justify-content: flex-end;
       gap: 6px;
       margin-left: 10px;
       padding: 9px 0;
+    }
+    html.hof-home:not([data-hof-fit~="narrow"]) body:not(.hof-free-wide) .cases-panel > .toolbar .search-field {
+      flex: 1 0 auto;
+      max-width: 320px;
     }
     /* Çok dar yerde arama simgedir; tıklanınca ya da yazı varken açılır. */
     html.hof-home[data-hof-fit~="narrow"] body:not(.hof-free-wide) .cases-panel > .toolbar .search-field:not(:focus-within):not(:has(input:not(:placeholder-shown))) {

@@ -203,7 +203,7 @@
         const defined = b.defined !== false;
         const lines = [
           defined ? (bankMoved ? `Bugün <b class="hof-pulse-up">+${esc(shortMoney(b.today.in))}</b> · <b class="hof-pulse-down">−${esc(shortMoney(b.today.out))}</b>` : "Bugün hareket yok") : "Banka Hesabı Tanımlanmadı",
-          moved ? `<span data-pulse-bank="transfer">Transfer +${esc(shortMoney(b.transfer.in))} · −${esc(shortMoney(b.transfer.out))}</span>` : "",
+          moved ? `<span data-pulse-bank="transfer">Transfer <span class="hof-pulse-tutar">+${esc(shortMoney(b.transfer.in))}</span> · <span class="hof-pulse-tutar">−${esc(shortMoney(b.transfer.out))}</span></span>` : "",
           b.debt?.shown ? `<span data-pulse-bank="debt">${esc(labels.debt)} ${esc(shortMoney(b.debt.total))}</span>` : "",
           b.unassigned && Math.abs(b.unassigned.total) > 0.005 ? `<span class="hof-pulse-flag" data-pulse-bank="unassigned">${ICONS.warn}${esc(labels.unassigned)} ${esc(shortMoney(b.unassigned.total))}</span>` : "",
         ].filter(Boolean);

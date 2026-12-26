@@ -669,7 +669,7 @@
       "div",
       { class: "hof-field hof-case-picker hof-acc-picker" },
       `<span>${esc(label)}${required ? ' <i aria-hidden="true">*</i>' : ""}${canNew ? ' <button type="button" class="hof-link-button hof-acc-picker-new" data-acc-new>+ Yeni Cari</button>' : ""}</span>
-      <div class="hof-case-picker-box"><input type="text" data-acc-query autocomplete="off" maxlength="160" placeholder="Cari adı, telefon ya da cari no yazın…" value="${esc(value.name || "")}"><button type="button" class="hof-case-picker-clear" data-acc-clear title="Seçimi kaldır" aria-label="Seçimi kaldır">×</button></div>
+      <div class="hof-case-picker-box"><input type="text" data-acc-query autocomplete="off" maxlength="160" placeholder="Cari adı, telefon ya da cari no" value="${esc(value.name || "")}"><button type="button" class="hof-case-picker-clear" data-acc-clear title="Seçimi kaldır" aria-label="Seçimi kaldır">×</button></div>
       <input type="hidden" name="${esc(name)}" value="${esc(value.id || "")}">
       <ul class="hof-case-picker-list" role="listbox" hidden></ul>
       ${help ? `<small>${esc(help)}</small>` : ""}`,

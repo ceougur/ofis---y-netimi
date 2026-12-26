@@ -8134,6 +8134,9 @@ button.hof-source-card:focus-visible {
 .hof-pulse-sub b {
   font-weight: 800;
 }
+.hof-pulse-tutar {
+  white-space: nowrap; /* işaret ile tutar ayrı satıra düşmesin */
+}
 .hof-pulse-up {
   color: var(--do-accent);
 }
@@ -8407,7 +8410,7 @@ button.hof-source-card:focus-visible {
   gap: 10px;
 }
 .hof-rep-filters input[type="search"] {
-  min-width: 240px;
+  min-width: min(300px, 100%); /* ipucu yazısı kesilmesin */
 }
 .hof-rep-check {
   display: inline-flex;
@@ -8694,10 +8697,10 @@ button.hof-source-card:focus-visible {
 }
 .hof-rc-nav input[type="search"] {
   height: 36px;
-  padding: 0 12px;
+  padding: 0 10px;
   border: 1px solid var(--do-border-strong);
   border-radius: 10px;
-  font: 600 13px var(--do-font);
+  font: 600 12.5px var(--do-font);
 }
 .hof-rc-nav nav {
   flex: 1;

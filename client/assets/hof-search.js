@@ -6,16 +6,33 @@
 
   // İpucu verideki gerçek kolon adlarından gelir ("Hasta no, ad soyad veya telefon ara…"; hof-insight.js).
   const placeholder = () => (HOF.searchPlaceholder ? HOF.searchPlaceholder() : "Tabloda ara…");
+  // 2.5.6 (S-256-F2e): üst satırda yer azsa yarım kalan yazı yerine kısa ipucu; uzunu kutunun üstünde durunca okunur.
+  const SHORT_HINT = "Tabloda ara…";
+  let hint = "";
+  let brush = null;
+  function fitHint(input) {
+    let short = false;
+    if (HOF.home && input.clientWidth) {
+      const style = getComputedStyle(input);
+      brush ||= document.createElement("canvas").getContext("2d");
+      brush.font = style.font;
+      short = brush.measureText(hint).width > input.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    }
+    input.placeholder = short ? SHORT_HINT : hint;
+    input.title = short ? hint : "";
+  }
   function install() {
     const input = document.querySelector(".search-field input");
     if (!input) return;
     const text = placeholder();
-    if (input.placeholder !== text) {
-      input.placeholder = text;
+    if (hint !== text || (input.placeholder !== text && input.placeholder !== SHORT_HINT)) {
+      hint = text;
       input.setAttribute("aria-label", text.replace(/…$/, ""));
+      fitHint(input);
     }
     if (input.dataset.hofSearch) return;
     input.dataset.hofSearch = "1";
+    if (HOF.home && typeof ResizeObserver === "function") new ResizeObserver(() => fitHint(input)).observe(input);
     const field = input.closest(".search-field");
     if (field && !field.querySelector(".smart-search-hint")) field.appendChild(HOF.el("span", { class: "smart-search-hint", text: "Enter · ilk sonuca git  ·  Ctrl+Shift+F" }));
     // Enter: açık sekmedeki ilk sonuca, açık sekmede sonuç yoksa sonucu olan ilk sekmedeki ilk kayda gider (v1.7.0: "Tümü"
