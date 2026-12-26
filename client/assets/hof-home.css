@@ -4958,4 +4958,9 @@ html.hof-home .hof-start-card > .hof-start-wait {
   }
 }
 
+/* Karttaki açılır liste, sağ alttaki bildirimin (99970) üstünde açılır: seçenek bildirimin altında kalmaz. */
+html.hof-home .hof-choice-menu {
+  z-index: 99972;
+}
+
 /* == Y5 SON == */
