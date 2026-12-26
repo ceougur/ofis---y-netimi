@@ -371,6 +371,20 @@
   });
   HOF.on("password-required", () => HOF.changePassword({ forced: true }).then(done => done && location.reload()));
 
+  // 2.5.6: açılış perdesi tablo (ya da ilk kurulum / Boş Sayfa) ve renkli kutular yerleşince kalkar; yarım ekran ve "eşleşen kayıt bulunamadı" yazısı
+  // bir an görünmez. Gelmeyen parça ekranı bekletmez: en çok 1,2 sn.
+  function revealWhenFilled() {
+    if (!HOF.home) return hideSplash();
+    const end = Date.now() + 1200;
+    const shown = selector => document.querySelector(selector)?.checkVisibility?.();
+    const filled = () => (shown(".dynamic-table tbody tr") || shown("#hof-start") || shown("#hof-free")) && (!HOF.can("overview.view") || document.getElementById("hof-pulse"));
+    const timer = setInterval(() => {
+      if (!filled() && Date.now() < end) return;
+      clearInterval(timer);
+      hideSplash();
+    }, 40);
+  }
+
   async function loadApp() {
     const bundle = document.querySelector('meta[name="hof-app-bundle"]')?.content;
     if (!bundle) throw new Error("Arayüz paketi bulunamadı.");
@@ -379,7 +393,7 @@
     const root = document.getElementById("root");
     const reveal = () => {
       if (root.childElementCount) {
-        hideSplash();
+        revealWhenFilled();
         return true;
       }
       return false;
