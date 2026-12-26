@@ -80,7 +80,7 @@ try {
     await must("iptal", api.post(`${W}/invoices/${iptal.id}/cancel`, { reason: "vazgeçildi", force: true }));
     await fatura(c["Vadesi Gelmemiş"], 2300, "2026-10-15", { rest: "open", dueDate: "2026-12-01" });
     await fatura(c["Bugün Taksitli"], 600, "2026-11-01", { rest: "installments", installments: { count: 2, firstDue: "2026-11-05", everyMonths: 1 } });
-    await must("alış", api.post(`${W}/invoices`, { scenario: "service_purchase", accountId: c.Tedarikçi, number: "T-1", issueDate: "2026-10-06", lines: [{ name: "Nakliye", qty: 1, unitPrice: 5555, vatRate: 0 }], payment: { rest: "open", dueDate: "2026-12-20" }, force: true }));
+    await must("alış", api.post(`${W}/invoices`, { scenario: "goods_purchase", accountId: c.Tedarikçi, number: "T-1", issueDate: "2026-10-06", lines: [{ name: "Nakliye", qty: 1, unitPrice: 5555, vatRate: 0 }], payment: { rest: "open", dueDate: "2026-12-20" }, force: true }));
     await must("kart", api.post(`${W}/plans`, { name: "Kartlı", accountId: c.Kartlı, registeredOn: "2026-09-10", total: "900", mode: "auto", count: 3, firstDue: "2026-09-15" }));
     await must("taksitsiz kart", api.post(`${W}/plans`, { name: "Taksitsiz Kartlı", accountId: c["Taksitsiz Kartlı"], registeredOn: "2026-10-16", total: "800" }));
     const cek = (direction, amount, dueDate, accountId, serialNo) => must("çek", api.post(`${W}/cheques`, { direction, instrument: "cheque", amount, issueDate: "2026-10-07", dueDate, accountId, serialNo }));
