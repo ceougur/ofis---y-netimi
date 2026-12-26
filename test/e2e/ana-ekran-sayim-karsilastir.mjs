@@ -70,10 +70,10 @@ export function farklar(eski, yeni) {
         for (const i of b.istekler) if (!a.istekler.includes(i)) yaz("FARKLI", durum, `yeni istek: ${goster(a)}: ${i}`);
         // Menünün / kutunun içindeki seçenek tıklanınca menü kapanır: yer aynı kaldıysa bu "görünür değişiklik" sayılmaz. "çıkan" listesi yerleşime bağlıdır: ayrıca,
         // adıyla aranır — eskide çıkan denetim yeni sayımın hiçbir yerinde yoksa farktır.
-        const [s1, s2] = [a, b].map(x => x.sonuc.filter(r => !/^çıkan: /.test(r) && r !== "görünür değişiklik yok" && !(a.sonuc.concat(b.sonuc).includes("görünür değişiklik yok") && r === yerinde)).map(adOf));
+        const [s1, s2] = [a, b].map(x => x.sonuc.filter(r => !/^çıkan: /.test(r) && r !== "görünür değişiklik yok" && !(r === yerinde && (a.sonuc.includes(r) !== b.sonuc.includes(r)))).map(adOf));
         const cikan = a.sonuc.filter(r => /^çıkan: /.test(r)).flatMap(r => r.slice(7).replace(/ … \(\d+\)$/, "").split(/, (?=\S)/)).map(adOf).filter(Boolean);
-        const burada = ` ${b.sonuc.map(adOf).join(" ")} `;
-        const yok = cikan.filter(c => !burada.includes(` ${c} `) && ![...yeniAdlar].some(n => n.includes(c)));
+        const burada = adOf(b.sonuc.join(" ").replace(/, /g, " "));
+        const yok = cikan.filter(c => !` ${burada} `.includes(` ${c} `) && !b.sonuc.some(r => r.includes(c)) && ![...yeniAdlar].some(n => n.includes(c)));
         if (yok.length) yaz("FARKLI", durum, `tıklayınca çıkmadı: ${goster(a)}: ${yok.join(", ")}`);
         if (!ayniKume(s1, s2)) yaz("FARKLI", durum, `tıklama sonucu: ${goster(a)}: ${a.sonuc.join("; ")} → ${b.sonuc.join("; ")}`);
       }

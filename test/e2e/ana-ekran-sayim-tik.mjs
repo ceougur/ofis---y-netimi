@@ -10,7 +10,8 @@ export async function tikSay(s, { hazirla, yalniz, kalem }, yardim) {
   const adlar = () => s.evaluate(([sec, yal]) => window.__sayim.denetimler(document.body).filter(d => d.n.closest(sec) || (yal && !d.n.closest(yal))).map(d => `${d.kimlik}|${d.ad}|${d.erisim}|${d.kez}`), [TIKLANMAZ, yalniz]);
   const oku = () => s.evaluate(() => {
     const ust = window.__sayim.ustPencere();
-    const p = ust === window.__sayimKutu ? null : ust; // içinde tıklanan açılır kutu yeni pencere sayılmaz
+    const kutu = window.__sayimKutu;
+    const p = kutu && ust && (ust === kutu || (ust.id && ust.id === kutu.id)) ? null : ust; // içinde tıklanan açılır kutu yeni pencere sayılmaz
     return {
       pencere: p ? window.__sayim.pencere(p) : null,
       bildirim: [...document.querySelectorAll(".hof-toast:not([data-sayim-eski]),[data-sonner-toast]:not([data-sayim-eski])")].map(n => window.__sayim.duz(n.innerText)).filter(Boolean),
@@ -25,6 +26,15 @@ export async function tikSay(s, { hazirla, yalniz, kalem }, yardim) {
   const ayniMi = async () => (await imza(s).catch(() => "")) === temel && JSON.stringify((await oku()).ayar) === temelAyar;
   const kayitlar = [];
 
+  const yenile = async () => {
+    await s.evaluate(() => { localStorage.clear(); sessionStorage.clear(); }).catch(() => {});
+    await s.tazele();
+    if (hazirla) { await hazirla(s); await s.dur(); await bekle(500); }
+    await cek();
+    // Yeni açılmış sayfa başlangıç sayılır (açılışın kendi yazdığı tarayıcı ayarları her seferinde yeniden yükletmesin).
+    temel = await imza(s);
+    temelAyar = JSON.stringify((await oku()).ayar);
+  };
   /** x tıklanır ve ölçülür; ac: denetimi görünür yapan hazırlık (menüyü açmak, üstüne gelmek). Dönüş: tıklayınca çıkan yeni denetimler. */
   async function olc(x, { ac = null, ust = "" } = {}) {
     const kayit = { kimlik: ust ? `${ust} › ${x.kimlik}` : x.kimlik, ad: x.ad, erisim: x.erisim, kez: x.kez };
@@ -76,13 +86,7 @@ export async function tikSay(s, { hazirla, yalniz, kalem }, yardim) {
     if (!(await ayniMi())) { await s.keyboard.press("Escape").catch(() => {}); await cek(); }
     if (!(await ayniMi())) {
       yenilendi = true;
-      await s.evaluate(() => { localStorage.clear(); sessionStorage.clear(); }).catch(() => {});
-      await s.tazele();
-      if (hazirla) { await hazirla(s); await s.dur(); await bekle(500); }
-      await cek();
-      // Yeni açılmış sayfa başlangıç sayılır (açılışın kendi yazdığı tarayıcı ayarları her seferinde yeniden yükletmesin).
-      temel = await imza(s);
-      temelAyar = JSON.stringify((await oku()).ayar);
+      await yenile();
     }
     if (ayrinti) { const k = kayitlar.at(-1); console.log(`    ${k.kimlik} “${k.ad || k.erisim}”: ${k.sonuc.join("; ")} | ${k.istekler.length} istek | ${Date.now() - basla} ms${yenilendi ? " (sayfa yenilendi)" : ""}`); }
     return { cikan, menu };
@@ -92,7 +96,9 @@ export async function tikSay(s, { hazirla, yalniz, kalem }, yardim) {
     const ac = yol.length ? async () => { for (const u of yol) { await (await isaretle(s, u))?.click({ timeout: 2500 }).catch(() => {}); await bekle(150); } } : null;
     const { cikan, menu } = await olc(x, { ust, ac });
     if (yol.length && (!menu || yol.length + 1 > ACILIR_DERINLIK - 1)) return;
-    for (const y of cikan.filter(d => !/^input|^textarea|^select|^th/.test(d.tur))) await gez(y, ust ? `${ust} › ${x.kimlik}` : x.kimlik, [...yol, x]);
+    const icteki = cikan.filter(d => !/^input|^textarea|^select|^th/.test(d.tur) && !/action=logout/.test(d.kimlik));
+    for (const y of icteki) await gez(y, ust ? `${ust} › ${x.kimlik}` : x.kimlik, [...yol, x]);
+    if (!yol.length && menu && icteki.length && !yalniz) await yenile(); // menüden açılan pencerelerin hatırladığı sekme sonraki tıklamayı etkilemesin
   }
 
   const haric = new Set(await adlar());
