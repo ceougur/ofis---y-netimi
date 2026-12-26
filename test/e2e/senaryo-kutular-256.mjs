@@ -61,10 +61,6 @@ try {
   const c = {};
   await adim("2 Veri (başka oturumdan): kutular sayfa yenilenmeden dolar", async () => {
     await must("kasa açılışı", api.post(`${W}/cash`, { kind: "in", amount: 9000, date: "2026-11-01", description: "Açılış" }));
-    // İleri tarihli hareket bugün girilemez (eski sürümden kalabilir): saat dört gün ileri alınıp yazılır, geri alınır.
-    o.clock.freeze("2026-11-09T12:00:00+03:00");
-    await must("ileri tarihli kasa", api.post(`${W}/cash`, { kind: "in", amount: 70, date: "2026-11-09", description: "İleri" }));
-    o.clock.freeze("2026-11-05T12:00:00+03:00");
     for (const ad of ["Kısmi Ödeyen", "Vadesi Gelmemiş", "Geçmiş Taksitli", "Bugün Taksitli", "İadeli", "İptalli", "Kartlı", "Taksitsiz Kartlı", "Şüpheli"]) c[ad] = await o.cari(ad, "customer");
     c.Tedarikçi = await o.cari("Tedarikçi", "supplier");
     // Banka hesabı tanımlanmadan girilen havale: "Hesabı Atanmamış Eski Hareketler".
@@ -74,15 +70,16 @@ try {
     c.banka1 = await hesap("Ana TL", "20.000");
     c.banka2 = await hesap("Yedek TL", "1.000");
     await must("transfer", api.post(`${W}/bank/transfers`, { accountId: c.banka1, toAccountId: c.banka2, amount: "2.000", date: "2026-11-05", feeAmount: "0" }));
+    // Faturalar tarih sırasıyla kesilir (numara ve tarih sırası uyuşmalı).
     await fatura(c["Kısmi Ödeyen"], 1100, "2026-10-01", { rest: "open", dueDate: "2026-10-20" });
     await o.hareket(c["Kısmi Ödeyen"], { kind: "in", amount: "250", date: "2026-11-05", method: "cash" });
-    await fatura(c["Vadesi Gelmemiş"], 2300, "2026-10-15", { rest: "open", dueDate: "2026-12-01" });
     await fatura(c["Geçmiş Taksitli"], 3000, "2026-10-01", { rest: "installments", installments: { count: 3, firstDue: "2026-10-10", everyMonths: 1 } });
-    await fatura(c["Bugün Taksitli"], 600, "2026-11-01", { rest: "installments", installments: { count: 2, firstDue: "2026-11-05", everyMonths: 1 } });
     const iadeli = await must("iade edilecek", api.post(`${W}/invoices`, { scenario: "service_sale", accountId: c.İadeli, issueDate: "2026-10-05", lines: [{ name: "Raf", qty: 4, unitPrice: 500, vatRate: 0 }], payment: { rest: "open", dueDate: "2026-12-05" }, force: true }));
     await must("iade", api.post(`${W}/invoices`, { kind: "sale_return", originalId: iadeli.id, accountId: c.İadeli, issueDate: "2026-10-08", lines: [{ originLineId: iadeli.lines[0].id, qty: 1 }], payment: { rest: "open" }, force: true }));
     const iptal = await fatura(c.İptalli, 7777, "2026-10-06", { rest: "open", dueDate: "2026-10-16" });
     await must("iptal", api.post(`${W}/invoices/${iptal.id}/cancel`, { reason: "vazgeçildi", force: true }));
+    await fatura(c["Vadesi Gelmemiş"], 2300, "2026-10-15", { rest: "open", dueDate: "2026-12-01" });
+    await fatura(c["Bugün Taksitli"], 600, "2026-11-01", { rest: "installments", installments: { count: 2, firstDue: "2026-11-05", everyMonths: 1 } });
     await must("alış", api.post(`${W}/invoices`, { scenario: "service_purchase", accountId: c.Tedarikçi, number: "T-1", issueDate: "2026-10-06", lines: [{ name: "Nakliye", qty: 1, unitPrice: 5555, vatRate: 0 }], payment: { rest: "open", dueDate: "2026-12-20" }, force: true }));
     await must("kart", api.post(`${W}/plans`, { name: "Kartlı", accountId: c.Kartlı, registeredOn: "2026-09-10", total: "900", mode: "auto", count: 3, firstDue: "2026-09-15" }));
     await must("taksitsiz kart", api.post(`${W}/plans`, { name: "Taksitsiz Kartlı", accountId: c["Taksitsiz Kartlı"], registeredOn: "2026-10-16", total: "800" }));
@@ -101,13 +98,13 @@ try {
 
   await adim("3 Koşullu satırlar tek tek veriyle ortaya çıkar", async () => {
     esit(await alt("cheques"), "Eldeki 1 · Verilen 0 · Bankada 1 İlk vade Salı", "bankadaki evrak ayrı yazılır; vadesi geçen yokken ilk vade günü");
-    await must("verilen çek", api.post(`${W}/cheques`, { direction: "out", instrument: "cheque", amount: "1720", issueDate: "2026-10-01", dueDate: "2026-10-28", accountId: c.Tedarikçi, serialNo: "KT-4" }));
+    await must("verilen çek", api.post(`${W}/cheques`, { direction: "out", instrument: "cheque", amount: "1720", issueDate: "2026-10-01", dueDate: "2026-10-28", accountId: c.Tedarikçi, serialNo: "KT-4", bankAccountId: c.banka1 }));
     await must("şüpheli borç", api.post(`${W}/accounts/${c.Şüpheli}/entries`, { kind: "debt", amount: "1.000", date: "2026-10-01" }));
     await must("şüpheliye al", api.post(`${W}/accounts/${c.Şüpheli}/doubtful`, { amount: "600", date: "2026-10-05", reason: "lawsuit" }));
     ok(await bekle("cheques", "3Adet"), "verilen çek sayıya girdi");
     await page.waitForFunction(sel => /Şüpheli/.test(document.querySelector(sel)?.textContent || ""), kutu("receivable"), { timeout: 15000 }).catch(() => null);
     esit(await alt("cheques"), "Eldeki 1 · Verilen 1 · Bankada 1 1 evrakın vadesi geçti", "vadesi geçen evrak");
-    ok(/Bugün \+₺250 · −₺0 1 ileri tarihli hareket hariç/.test(await alt("cash")), `Nakit Kasa: ${await alt("cash")}`);
+    ok(/^Bugün \+₺250 · −₺0$/.test(await alt("cash")), `Nakit Kasa: ${await alt("cash")}`);
     ok(/Transfer \+₺2\.000 · −₺2\.000/.test(await alt("bank")), `Gerçek Banka: ${await alt("bank")}`);
     if (c.atanmamis) ok(/Hesabı Atanmamış Eski Hareketler ₺125/.test(await alt("bank")), "hesabı atanmamış eski hareket");
     else console.log("  – hesabı atanmamış hareket bu sürümde API'den üretilemedi (tek başına ekran denetiminde okundu)");
@@ -291,6 +288,7 @@ try {
     esit(await page.evaluate(() => document.activeElement.title), adlar[1], "→ sonraki pil");
     await page.keyboard.press("Enter");
     ok(await page.waitForSelector(".hof-payment-action-card", { timeout: 4000 }).then(() => true, () => false), "Enter kartı açar");
+    await page.waitForTimeout(200);
     await page.keyboard.press("Escape");
     esit(await page.$(".hof-payment-action-card"), null, "Esc kapatır");
   });
@@ -317,6 +315,16 @@ try {
     esit([kod403, urls.filter(url => /overview|invoices|cheques/.test(url)).length], [[], 0], "yetkisiz istek yok");
     await shot("12-personel", p);
     await context.close();
+  });
+  await adim("13 İleri tarihli hareket (eski sürümden kalmış gibi): Nakit Kasa satırı söyler, tutara katmaz", async () => {
+    // Bugün girilemez; saat dört gün ileri alınıp yazılır, geri alınır. Sonrasında başka yazım yok (mutabakat kapısı ileri tarihli satırı reddeder).
+    const once = await deger("cash");
+    o.clock.freeze("2026-11-09T12:00:00+03:00");
+    await must("ileri tarihli kasa", api.post(`${W}/cash`, { kind: "in", amount: 70, date: "2026-11-09", description: "İleri" }));
+    o.clock.freeze("2026-11-05T12:00:00+03:00");
+    await page.reload();
+    await page.waitForSelector(kutu("cash"));
+    esit([await deger("cash"), /1 ileri tarihli hareket hariç/.test(await alt("cash"))], [once, true], `Nakit Kasa: ${await alt("cash")}`);
   });
   esit(yanit403, [], "yöneticinin ağında 403 yok");
 } catch (error) {
