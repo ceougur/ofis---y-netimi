@@ -459,6 +459,10 @@ html.hof-home .hof-start-card > p {
 }
 
 /* ---------- 1100 px ve üstü: ekran sabit, tablo ve kart kendi içinde kayar ---------- */
+/* Kolonu elle genişletilen tabloda başlıklar "relative" oluyor (hof-ui.css .hof-sized); tablo kendi içinde kayınca başlık satırı üstte kalmalı. */
+html.hof-home .dynamic-table.hof-sized thead th {
+  position: sticky;
+}
 @media (min-width: 1100px) {
   html.hof-home .main-shell {
     height: calc(100vh - var(--hof-arsiv-serit, 0px) - var(--hof-alt-serit, 0px));
