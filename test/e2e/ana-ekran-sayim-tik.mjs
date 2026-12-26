@@ -19,8 +19,8 @@ export async function tikSay(s, { hazirla, yalniz }, yardim) {
     };
   }).catch(() => ({ pencere: null, bildirim: [], acik: [], yer: [], ayar: {} }));
   await cek();
-  const temel = await imza(s);
-  const temelAyar = JSON.stringify((await oku()).ayar);
+  let temel = await imza(s);
+  let temelAyar = JSON.stringify((await oku()).ayar);
   const ayniMi = async () => (await imza(s).catch(() => "")) === temel && JSON.stringify((await oku()).ayar) === temelAyar;
   const kayitlar = [];
 
@@ -73,6 +73,9 @@ export async function tikSay(s, { hazirla, yalniz }, yardim) {
       await s.tazele();
       if (hazirla) { await hazirla(s); await s.dur(); await bekle(500); }
       await cek();
+      // Yeni açılmış sayfa başlangıç sayılır (açılışın kendi yazdığı tarayıcı ayarları her seferinde yeniden yükletmesin).
+      temel = await imza(s);
+      temelAyar = JSON.stringify((await oku()).ayar);
     }
     if (ayrinti) { const k = kayitlar.at(-1); console.log(`    ${k.kimlik} “${k.ad || k.erisim}”: ${k.sonuc.join("; ")} | ${k.istekler.length} istek | ${Date.now() - basla} ms${yenilendi ? " (sayfa yenilendi)" : ""}`); }
     return cikan;

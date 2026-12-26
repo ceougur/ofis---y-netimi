@@ -308,7 +308,8 @@ const sonuc = secenek.ekle && cikti && existsSync(cikti) ? okuDosya(cikti) : { s
 const kaydet = () => cikti && yazDosya(cikti, sonuc);
 
 const { chromium } = createRequire(pathToFileURL(path.join(existsSync(path.join(R, "node_modules")) ? R : DEPO, "package.json")).href)("playwright");
-const tarayici = await chromium.launch({ args: ["--lang=tr-TR", "--disable-component-update"], env: { ...process.env, LANG: "tr_TR.UTF-8", LANGUAGE: "tr", LC_ALL: "tr_TR.UTF-8" } });
+// Tarayıcı dışarı çıkamaz (vekil yok, yalnız yerel adres çözülür): WhatsApp bağlantısı açılmayı dener, adresi yazılır, istek gitmez.
+const tarayici = await chromium.launch({ args: ["--lang=tr-TR", "--disable-component-update", "--no-proxy-server", "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"], env: { ...process.env, LANG: "tr_TR.UTF-8", LANGUAGE: "tr", LC_ALL: "tr_TR.UTF-8" } });
 let dusen = 0;
 const { modulSay } = await import("./ana-ekran-sayim-modul.mjs");
 const { tikSay } = await import("./ana-ekran-sayim-tik.mjs");
