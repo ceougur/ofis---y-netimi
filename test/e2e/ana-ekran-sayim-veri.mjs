@@ -1,6 +1,6 @@
 // ANA EKRAN SAYIMI — uydurma ofislerin verisi (ana-ekran-sayim.mjs'in yardımcısı). Bütün veri, açılan program kopyasının KENDİ API'siyle bir kez üretilir ve klasörde saklanır.
 // Saat sahte ve duruktur; her istekte bir dakika ilerletilir (kayıt anları her üretimde aynı çıkar). Dış servise istek yoktur; Google Sheets yanıtını yerel sahte okuyucu verir.
-import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -10,6 +10,8 @@ export const AN = "2026-12-28T10:24:00+03:00"; // ekranın açıldığı an (öb
 export const AN_DEVIR = "2027-01-05T10:00:00+03:00"; // devredilmiş ofis: yıl bitmiş olmalı
 export const SHEET_URL = "https://docs.google.com/spreadsheets/d/1SayimUydurmaTablo/edit#gid=0";
 export const ROLLER = ["yonetici", "avukat", "muhasebe", "personel"];
+/** Aşağıdaki veri değişince artırılır: saklanan ofis yeniden üretilir. Aynı klasör iki sürüme verilirse (--veri) ikisi de birebir aynı veriyi açar. */
+const VERI_SURUMU = "2";
 const W = "/api/workspace";
 const iki = n => String(n).padStart(2, "0");
 
@@ -157,7 +159,9 @@ const OFISLER = {
     const liste = await api.al("/api/admin/users");
     const personel = (liste.users || liste).find(u => u.username === "personel");
     await api.yaz(`${W}/tasks`, { title: "Montaj gününü ara", caseKey: "2026/101", assigneeId: personel.id, dueDate: "2026-12-29", priority: "urgent" });
-    await api.yaz(`${W}/free`, { name: "Not Defteri", columns: ["İş", "Adet", "Fiyat", "Tutar"], rows: [["Kapı", "2", "1500", "=B1*C1"], ["Raf", "5", "300", "=B2*C2"], ["Toplam", "", "", "=TOPLA(D1:D2)"]] });
+    const serbest = await api.yaz(`${W}/free`, { name: "Not Defteri", columns: 4, rows: 6, names: ["İş", "Adet", "Fiyat", "Tutar"] });
+    const hucre = [["Kapı", "2", "1500", "=B1*C1"], ["Raf", "5", "300", "=B2*C2"], ["Toplam", "", "", "=TOPLA(D1:D2)"]].flatMap((satir, r) => satir.flatMap((raw, c) => (raw ? [{ r, c, raw }] : [])));
+    await api.koy(`${W}/free/${serbest.id}/cells`, { cells: hucre });
   },
   /** İcra takibi açık sektör, iki şirket, haciz kaydı. */
   async icra(api) {
@@ -220,10 +224,11 @@ const OFISLER = {
 export const OFIS_ADLARI = Object.keys(OFISLER);
 export const anOf = ofis => (ofis === "devir" ? AN_DEVIR : AN);
 
-/** Ofisi üretir (klasörde "tamam" işareti varsa dokunmaz). Dönüş: klasör. */
+/** Ofisi üretir (klasörde bu veri sürümünün "tamam" işareti varsa dokunmaz). Dönüş: klasör. */
 export async function ofisKur(R, kok, ofis) {
   const klasor = path.join(kok, ofis);
-  if (existsSync(path.join(klasor, "tamam"))) return klasor;
+  const isaret = path.join(klasor, "tamam");
+  if (existsSync(isaret) && readFileSync(isaret, "utf8") === VERI_SURUMU) return klasor;
   rmSync(klasor, { recursive: true, force: true });
   mkdirSync(klasor, { recursive: true });
   // Kayıtlar ekranın açıldığı andan önce, aynı gün girilir.
@@ -236,6 +241,6 @@ export async function ofisKur(R, kok, ofis) {
   } finally {
     await yan.kapat();
   }
-  writeFileSync(path.join(klasor, "tamam"), "1");
+  writeFileSync(isaret, VERI_SURUMU);
   return klasor;
 }

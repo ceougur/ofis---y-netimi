@@ -5,7 +5,7 @@ export function sayfaKitapligi() {
   if (window.__sayim) return;
   const KIMLIKLI = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g;
   // Rastgele kimlikler ve kayıt anları (gerçek saatle damgalananlar var: belge, yedek, oturum) her koşuda değişir; sabit yazıya çevrilir.
-  const duz = s => String(s ?? "").replace(KIMLIKLI, "<kimlik>").replace(/\b(oturum|serbest|ofis)-[0-9a-f]{8,}\b/g, "$1-<kimlik>").replace(/\b\d{2}\.\d{2}\.\d{4}[ ,·]+\d{2}:\d{2}(:\d{2})?/g, "<an>").replace(/\s+/g, " ").trim();
+  const duz = s => String(s ?? "").replace(KIMLIKLI, "<kimlik>").replace(/\b(oturum|serbest|ofis)-[0-9a-f]{8,}\b/g, "$1-<kimlik>").replace(/\b\d{2}\.\d{2}\.\d{4}[ ,·]+\d{2}:\d{2}(:\d{2})?/g, "<an>").replace(/\b(\d+ (sn|saniye|dk|dakika|saat|gün) önce|az önce|dün|şimdi)(?![\p{L}])/gu, "<ne kadar> önce").replace(/\s+/g, " ").trim();
   const DENETIM = "button,a[href],input:not([type=hidden]),select,textarea,[role=button],[role=tab],[role=menuitem],[role=menuitemradio],[role=option],[role=scrollbar],summary,[contenteditable=true],th";
   // Kimlik sayılmayan nitelikler: React'in yeri, geçici imza, ton, görünürlük durumu.
   const SAYILMAZ = new Set(["data-loc", "data-hof-ui", "data-signature", "data-tone", "data-hof-show", "data-hof-ready", "data-sayim", "data-shown", "data-hof-search", "data-stamp", "data-title", "data-tip", "data-hof-title"]);
@@ -48,7 +48,8 @@ export function sayfaKitapligi() {
   };
   const ipucu = n => duz(n.getAttribute("aria-label") || n.getAttribute("title") || "");
   const pencereler = () => [...document.querySelectorAll(".hof-modal-backdrop,[role=dialog]")].filter(n => gorunur(n) && !n.parentElement?.closest(".hof-modal-backdrop,[role=dialog]"));
-  const ustPencere = () => pencereler().at(-1) || null;
+  const sohbet = () => [...document.querySelectorAll("#hof-chat")].filter(n => gorunur(n));
+  const ustPencere = () => pencereler().at(-1) || sohbet()[0] || null;
   /** Görünen yazılar: her metin düğümü bir kez, sıra önemsiz. Birden çok yinelenen (kayan şerit) tek sayılır. */
   function yazilar(kok) {
     const out = new Set();
@@ -138,17 +139,17 @@ export function sayfaKitapligi() {
     const d = denetimler(kok).filter(x => x.gorunur !== "kapalı");
     const t = s => [...kok.querySelectorAll(s)].filter(n => gorunur(n)).map(metin).filter(Boolean);
     return {
-      baslik: t("h1,h2,.hof-modal-title")[0] || "",
+      baslik: t("h1,h2,.hof-modal-title")[0] || metin(kok).slice(0, 80),
       ust: t(".hof-modal-eyebrow,.eyebrow")[0] || "",
       dugmeler: d.filter(x => !x.satirda && !/^input|^select|^textarea/.test(x.tur)).map(x => `${x.kimlik} ${x.ad || x.erisim}${x.etkin ? "" : " (pasif)"}`),
       alanlar: d.filter(x => !x.satirda && /^input|^select|^textarea/.test(x.tur)).map(x => `${x.kimlik} ${x.ad || x.erisim}`.trim()),
       satirda: [...new Set(d.filter(x => x.satirda).map(x => (/=/.test(x.kimlik) ? x.kimlik.replace(/=[^ \]]+/g, "") : x.kimlik)))].sort(),
       kolonlar: t("thead th"),
-      satir: [...kok.querySelectorAll("tbody tr,.hof-list-item,[role=listitem]")].filter(n => gorunur(n)).length,
+      satir: [...kok.querySelectorAll("tbody tr,.hof-list-item,[role=listitem]")].filter(n => gorunur(n) && !n.querySelector(".hof-empty")).length,
       bos: t(".hof-empty,[class*=empty]").slice(0, 3),
       bekliyor: t(".hof-loading,[aria-busy=true]").length,
       yazi: metin(kok).slice(0, 6000),
     };
   }
-  window.__sayim = { denetimler, bilgiler, yazilar, pencere, ustPencere, pencereler, ortulu, gorunur, kimlik, duz };
+  window.__sayim = { denetimler, bilgiler, yazilar, pencere, ustPencere, pencereler, sohbet, ortulu, gorunur, kimlik, duz };
 }

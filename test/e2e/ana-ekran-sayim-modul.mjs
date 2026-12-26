@@ -1,6 +1,8 @@
 // ANA EKRAN SAYIMI — modüller: menünün her kalemi, Ayarlar, kutular, yeni menüleri ve kullanıcı menüsü açılır; açılan pencerenin bütün sekmeleri / raporları tek tek gezilir.
 const IC_GEZINTI = "[role=tab],.hof-rep-chip,.hof-rep-tab,.hof-rc-item,[data-report],[data-view],[data-integ-tab],[data-staff-tab]";
 const DERINLIK = 3;
+/** İlk ekrandaki düğmeleri ve ilk satırı da tıklanan modüller (açılan alt pencereler; yazma istekleri tutulur). */
+const DUGMELI = new Set(["tasks", "accounts", "cash", "stock", "invoices", "cheques", "plans", "bank", "reports", "liens"]);
 const EN_COK = 120; // bir modülde gezilen iç ekran (sonsuz döngüye karşı; aşılırsa hata yazılır)
 
 /** Giriş noktaları: ad → açma işlevi (false: bu yetkide yok). */
@@ -34,7 +36,7 @@ function girisler(s, kalem, { bekle }) {
 export async function modulSay(s, kalemler, yardim) {
   const { bekle, kapatHepsi, istekOzeti, acilanlar, taban } = yardim;
   const ekranlar = [];
-  const temizle = () => { s.iz.istekler.length = 0; s.iz.hatalar.length = 0; s.iz.acilan.length = 0; s.iz.tut = true; };
+  const temizle = async () => { await s.bosalt(4000); s.iz.istekler.length = 0; s.iz.hatalar.length = 0; s.iz.acilan.length = 0; s.iz.tut = true; };
   const dur = async () => {
     await bekle(120);
     await s.dur(280, 12000);
@@ -70,8 +72,47 @@ export async function modulSay(s, kalemler, yardim) {
     const p = await oku(yonetim);
     const ac = await acilanlar(s);
     const { yazi, ...kisa } = p || { baslik: "", dugmeler: [], alanlar: [], satirda: [], kolonlar: [], satir: 0, bos: [], bekliyor: 0, yazi: "" };
-    ekranlar.push({ yol, acildi: Boolean(p) || ac.length > 0, dolu: Boolean(p && (kisa.satir > 0 || (yazi.length > 80 && !kisa.bos.length))), ...kisa, yazi, acilan: ac, istekler: istekOzeti(s.iz.istekler), hatalar: [...new Set(s.iz.hatalar)] });
+    ekranlar.push({ yol, acildi: Boolean(p) || ac.length > 0, dolu: Boolean(p && (kisa.satir > 0 || yazi.length > (kisa.bos.length ? 400 : 80))), ...kisa, yazi, acilan: ac, istekler: istekOzeti(s.iz.istekler), hatalar: [...new Set(s.iz.hatalar)] });
   };
+  const pencereImzasi = () => s.evaluate(() => { const p = window.__sayim.ustPencere(); return [window.__sayim.pencereler().length, p ? window.__sayim.pencere(p).yazi : ""].join("|"); }).catch(() => "yok");
+  /** Modülün ilk ekranındaki her düğme ve listenin ilk satırı tıklanır; açılan pencere ve onun sekmeleri yazılır. */
+  async function dugmeler(ad, yoluAc) {
+    if (!(await yoluAc([], false))) return;
+    const temel = await pencereImzasi();
+    const liste = await s.evaluate(sec => {
+      const kok = window.__sayim.ustPencere();
+      return window.__sayim.denetimler(kok).filter(d => d.gorunur === "açık" && d.etkin && !d.satirda && !/^(input|select|textarea|th|summary)/.test(d.tur) && !d.n.matches(`${sec},.hof-modal-close,[data-close]`)).map(d => `${d.kimlik}|${d.ad}|${d.erisim}|${d.kez}`);
+    }, IC_GEZINTI);
+    for (const hedef of ["satır", ...liste]) {
+      if ((await pencereImzasi()) !== temel && !(await yoluAc([], false))) break;
+      await temizle();
+      const oldu = await s.evaluate(h => {
+        const kok = window.__sayim.ustPencere();
+        const n = h === "satır" ? [...(kok?.querySelectorAll("tbody tr") || [])].filter(x => window.__sayim.gorunur(x) && x.tabIndex === 0)[0]?.cells[1] : window.__sayim.denetimler(kok || document.body).find(d => `${d.kimlik}|${d.ad}|${d.erisim}|${d.kez}` === h)?.n;
+        n?.click();
+        return Boolean(n);
+      }, hedef);
+      if (!oldu) continue;
+      await dur();
+      await s.clock.runFor(500).catch(() => {});
+      await s.dur(200, 6000);
+      const isim = hedef === "satır" ? "ilk satır" : `düğme ${hedef.split("|").slice(0, 3).filter(Boolean).slice(0, 2).join(" ")}`;
+      if (await s.evaluate(() => location.pathname !== "/").catch(() => true)) { ekranlar.push({ yol: [ad, isim], acildi: true, dolu: true, dugmeler: [], alanlar: [], satirda: [], kolonlar: [], bos: [], baslik: "", satir: 0, yazi: "", acilan: [`sayfa: ${await s.evaluate(() => location.pathname).catch(() => "?")}`], istekler: istekOzeti(s.iz.istekler), hatalar: [...new Set(s.iz.hatalar)] }); await s.tazele(); continue; }
+      const degisti = (await pencereImzasi()) !== temel;
+      if (degisti || s.iz.istekler.length || s.iz.acilan.length || s.iz.hatalar.length) await kaydet([ad, isim], false);
+      else ekranlar.push({ yol: [ad, isim], acildi: true, etkisiz: true, dugmeler: [], alanlar: [], satirda: [], kolonlar: [], bos: [], baslik: "", satir: 0, dolu: false, yazi: "", acilan: [], istekler: [], hatalar: [] });
+      if (degisti && (hedef === "satır" || (await s.evaluate(() => window.__sayim.pencereler().length)) > 1)) {
+        for (const g of (await gezinti(false)).filter(x => !x.secili).slice(0, 12)) {
+          await temizle();
+          if (!(await icTikla(false, g.ad))) continue;
+          await dur();
+          await kaydet([ad, isim, g.ad], false);
+        }
+      }
+      // Alt pencere kapanır, modül kalır; kalmazsa bir sonraki adımda baştan açılır.
+      if (degisti && (await s.evaluate(() => window.__sayim.pencereler().length)) > 1) { await s.keyboard.press("Escape"); await bekle(300); }
+    }
+  }
   for (const kalem of kalemler) {
     if (kalem === "yonetim") {
       const bag = await s.locator('a[href="/admin.html"]').count();
@@ -80,13 +121,13 @@ export async function modulSay(s, kalemler, yardim) {
       await dur();
       const sekmeler = await s.locator(".adm-tabs [data-tab]").evaluateAll(l => l.filter(n => n.getBoundingClientRect().width).map(n => n.dataset.tab));
       for (const sekme of sekmeler) {
-        temizle();
+        await temizle();
         await s.locator(`.adm-tabs [data-tab=${sekme}]`).click();
         await dur();
         await kaydet(["yonetim", sekme], true);
         for (const { ad, secili } of await gezinti(true)) {
           if (secili) continue;
-          temizle();
+          await temizle();
           if (!(await icTikla(true, ad))) continue;
           await dur();
           await kaydet(["yonetim", sekme, ad], true);
@@ -101,13 +142,13 @@ export async function modulSay(s, kalemler, yardim) {
         if (!(await ac())) return false;
         await dur();
         for (const adim of yol) {
-          if (olc && adim === yol.at(-1)) temizle();
+          if (olc && adim === yol.at(-1)) await temizle();
           if (!(await icTikla(false, adim))) return false;
           await dur();
         }
         return true;
       };
-      temizle();
+      await temizle();
       if (!(await ac())) { ekranlar.push({ yol: [ad], yok: true }); await kapatHepsi(s); continue; }
       await dur();
       await kaydet([ad], false);
@@ -119,7 +160,7 @@ export async function modulSay(s, kalemler, yardim) {
       while (sira.length) {
         const yol = sira.shift();
         if ((gezilen += 1) > EN_COK) { ekranlar.push({ yol: [ad, "…"], hatalar: [`${EN_COK} iç ekrandan sonra durduruldu, kalan ${sira.length + 1}`] }); break; }
-        temizle();
+        await temizle();
         const hedef = (await gezinti(false)).find(g => g.ad === yol.at(-1));
         let oldu = Boolean(hedef) && (await icTikla(false, yol.at(-1)));
         if (oldu) await dur();
@@ -128,6 +169,7 @@ export async function modulSay(s, kalemler, yardim) {
         await kaydet([ad, ...yol], false);
         await topla(yol);
       }
+      if (DUGMELI.has(kalem)) await dugmeler(ad, yoluAc);
       await kapatHepsi(s);
       if (await s.evaluate(() => window.__sayim.pencereler().length > 0 || location.pathname !== "/").catch(() => true)) await s.tazele();
     }
