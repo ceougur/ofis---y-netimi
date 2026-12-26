@@ -872,6 +872,11 @@ html.hof-home .sidebar:focus-within #hof-sidecard .hof-sidecard-edit,
 html.hof-home #hof-sidecard .hof-sidecard-edit:focus-visible {
   opacity: 1;
 }
+@media (hover: none) {
+  html.hof-home #hof-sidecard .hof-sidecard-edit {
+    opacity: 0.7;
+  }
+}
 html.hof-home .sidebar .brand-subtitle > .hof-label-pencil:is(:hover, :focus-visible),
 html.hof-home #hof-sidecard .hof-sidecard-edit:is(:hover, :focus-visible) {
   background: #f0cf86;
@@ -1419,6 +1424,16 @@ html.hof-home .hof-home-top:has(#hof-company-warn) {
 html.hof-home .hof-home-top:has(#hof-company-warn) > .hof-home-top-company {
   display: contents;
 }
+html.hof-home .topbar:has(#hof-company-warn) {
+  align-items: flex-start; /* zil ilk satırda kalsın */
+}
+html.hof-home .hof-home-top:has(#hof-company-warn) > .hof-home-top-search {
+  flex: 1 1 110px; /* satır kırılabildiği için arama daralsın, düğmeler alt satıra düşmesin */
+  max-width: 360px;
+}
+html.hof-home .hof-company-warn > a {
+  white-space: nowrap;
+}
 html.hof-home .hof-home-top-company > .hof-company-warn {
   flex: 1 1 100%;
   order: 9;
@@ -1624,6 +1639,9 @@ html.hof-home .topbar .hof-bell-badge.is-late {
 }
 
 @media (max-width: 1700px) {
+  html.hof-home .hof-home-top:has(#hof-company-warn) > .hof-home-top-search {
+    max-width: 240px;
+  }
   html.hof-home .topbar {
     padding: 10px var(--home-kenar) 9px 8px;
   }
@@ -1710,9 +1728,11 @@ html.hof-home .topbar .hof-bell-badge.is-late {
     flex-wrap: wrap;
     gap: 8px;
   }
+  html.hof-home .hof-home-top:has(#hof-company-warn) > .hof-home-top-search,
   html.hof-home .hof-home-top > .hof-home-top-search {
     flex: 1 1 calc(100% - 100px);
     order: 4;
+    max-width: none;
   }
   html.hof-home .hof-home-top > .hof-home-top-report {
     order: 5;
