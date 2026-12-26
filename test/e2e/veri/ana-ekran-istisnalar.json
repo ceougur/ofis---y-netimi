@@ -158,8 +158,8 @@
    "ad": "Cari arama ipucu",
    "neden": "Dar kutuda kesiliyordu, ipucu yazısı kısaldı (S-256-F2e); aynı alan aynı ekranda.",
    "durum": "^modul:",
-   "satir": "^(.+): alanlar: \\[acc\\-query\\] Cari adı, telefon ya da cari no yazın…$",
-   "karsilik": "^$1: .*\\[acc\\-query\\] Cari adı, telefon ya da cari no"
+   "satir": "^(.+): alanlar: \\[acc-query\\] Cari adı, telefon ya da cari no yazın…$",
+   "karsilik": "^$1: .*\\[acc-query\\] Cari adı, telefon ya da cari no"
   },
   {
    "ad": "Cari arama ipucu (yeni)",
@@ -197,8 +197,8 @@
    "ad": "KVKK cari arama ipucu",
    "neden": "Dar kutuda kesiliyordu, ipucu yazısı kısaldı (S-256-F2e); aynı alan aynı ekranda.",
    "durum": "^modul:",
-   "satir": "^(.+): alanlar: \\[nodirty wa\\-kvkk\\-q\\] Cari adı ya da numarası$",
-   "karsilik": "^$1: .*\\[nodirty wa\\-kvkk\\-q\\] Cari ya da no"
+   "satir": "^(.+): alanlar: \\[nodirty wa-kvkk-q\\] Cari adı ya da numarası$",
+   "karsilik": "^$1: .*\\[nodirty wa-kvkk-q\\] Cari ya da no"
   },
   {
    "ad": "KVKK cari arama ipucu (yeni)",
