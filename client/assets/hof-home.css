@@ -935,8 +935,7 @@ html.hof-home .hof-home-top-report > .hof-pulse-report:hover {
   transform: none;
 }
 html.hof-home .hof-pulse-toggle:focus-visible,
-html.hof-home .hof-pulse-report:focus-visible,
-html.hof-home .hof-pulse-tile:focus-visible {
+html.hof-home .hof-pulse-report:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 2px;
   box-shadow: none;
@@ -1034,6 +1033,10 @@ html.hof-home .hof-pulse-tile {
 html.hof-home .hof-pulse-tile:hover {
   box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.45), 0 12px 22px -14px rgba(0, 0, 0, 0.7);
   transform: none;
+}
+html.hof-home .hof-pulse-tile:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -4px; /* içeride: kutunun üstü kayan alanın kenarına değiyor, dıştaki çizgi kesiliyordu */
 }
 html.hof-home .hof-pulse-tile[data-pulse-go="cash"] { --iz: 0.05; }
 html.hof-home .hof-pulse-tile[data-pulse-go="bank"] { --kutu: var(--home-banka); }
