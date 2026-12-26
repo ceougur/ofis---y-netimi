@@ -464,10 +464,10 @@
     HOF.swap(panel, html);
   }
   HOF.home?.side.register({ id: "today", label: "Bugün", order: 30, count: () => (loadedAt ? board().now.length : ""), render: renderDay });
-  HOF.on("dues", () => HOF.home?.side.refresh("today"));
 
   HOF.dues = { data: () => data, reload: load, reloadSoon, drop, who, actions: actionsOf, openRef };
   HOF.whenReady(() => {
+    HOF.on("dues", () => HOF.home?.side.refresh("today"));
     load();
     // Şerit özet kartlarının altında durur; ekran yeniden çizilince yerine döner.
     HOF.onDom(() => {

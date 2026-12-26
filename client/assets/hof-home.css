@@ -761,14 +761,6 @@ html.hof-home .hof-session-foot > .hof-session-manage {
 html.hof-home .hof-session-foot > .hof-session-manage:hover {
   background: var(--home-yumusak);
 }
-/* Başlarken adımları dar sağ sütunda: durum ve düğme yazının altına iner. */
-html.hof-home .hof-home-side-panels .hof-gs-step {
-  grid-template-columns: auto minmax(0, 1fr);
-}
-html.hof-home .hof-home-side-panels .hof-gs-side {
-  grid-column: 2;
-  justify-content: space-between;
-}
 
 /* == Y2 == SOL MENÜ VE ÜST SATIR =================================================================================================== */
 
@@ -1955,6 +1947,7 @@ html.hof-home .hof-home-side-panels .hof-gs-text small {
 }
 html.hof-home .hof-home-side-panels .hof-gs-side {
   grid-area: 1 / 3;
+  justify-content: space-between;
   flex-wrap: nowrap;
 }
 html.hof-home .hof-home-side-panels .hof-gs-side:has(> .hof-gs-noperm) {
