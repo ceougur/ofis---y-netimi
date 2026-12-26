@@ -39,7 +39,7 @@
     "empty-ghost": div("empty-ghost", { "aria-hidden": "true" }),
   };
   slots.top.append(...TOP_ORDER.map(name => slots[name]));
-  slots["empty-head"].innerHTML = "<strong>Çalışma Tablosu</strong><span>Henüz sayfa yok</span>";
+  slots["empty-head"].innerHTML = "<strong>Çalışma Tablosu</strong><span>Henüz Sayfa Yok</span>";
 
   // Kap yerindeyse DOM'a dokunulmaz. "Yerinde" = doğru ebeveynin çocuğu: kardeş sırası şart koşulmaz (React araya kendi düğümünü
   // ekleyebilir); sıra yalnız ilk konuşta verilir.
