@@ -233,13 +233,14 @@
       return Boolean(box?.getClientRects().length || single) && box.scrollWidth > box.clientWidth + 1; // hiç yer kalmayan şerit de sıkışıktır
     };
     const arrows = document.querySelector(".hof-tab-arrows");
-    if (arrows) arrows.hidden = true; // yer oklarsız ölçülür; gerekiyorsa hof-tabs.js yeniden gösterir
+    if (arrows) arrows.hidden = true; // yer oklarsız ölçülür; gerekiyorsa sonda yeniden gösterilir
     fit("");
     if (crowded()) fit("tight");
     if (crowded()) fit("tight narrow");
     const cramped = () => crowded() && (single ? single.parentNode : strip).clientWidth < MIN_TABS;
     if (cramped()) fit("tight narrow slim");
     if (cramped()) fit("tight narrow slim bare");
+    HOF.fitTabArrows?.(); // şeridin eni ölçümden önceki gibiyse boyut izleyici çalışmaz, oklar gizli kalırdı
   }
   const headingSize = typeof ResizeObserver === "function" ? new ResizeObserver(() => fitHeading(true)) : null;
   let watched = null;

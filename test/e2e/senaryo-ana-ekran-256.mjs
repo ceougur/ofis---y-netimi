@@ -372,6 +372,17 @@ adim("tablo", "§3 Tablonun başı ve altı: sayfa seçici, sekmeler, arama, ara
   await page.keyboard.press("Escape");
   await page.keyboard.press("Escape");
   await yerinde("sekmeler", ".category-tab", 4);
+  // Birinci Göz K2: başlık yeniden ölçülünce (ör. düğmeler geç gelince) sığmayan sekmelerin okları gizli kalmaz. Ölçüm o karede okları açık bırakır; sonradan gelecek boyut olayına güvenilmez.
+  const genis = await page.addStyleTag({ content: ".category-tab { padding-inline: 170px !important; }" });
+  await page.waitForFunction(() => { const oklar = document.querySelector(".hof-tab-arrows"); return oklar && !oklar.hidden; });
+  await bek(300);
+  ok(await page.evaluate(() => {
+    document.querySelector(".hof-pages-open").title += " ";
+    window.HOF.emit("page-title");
+    return !document.querySelector(".hof-tab-arrows").hidden;
+  }), "sekmeler sığmayınca ‹ › okları yeniden ölçümden sonra da görünür");
+  await genis.evaluate(node => node.remove());
+  await page.waitForFunction(() => document.querySelector(".hof-tab-arrows").hidden);
   await sekmeAc("Teklifler");
   esit(await page.$$eval(".dynamic-table tbody tr", rows => rows.length), 3, "Teklifler sekmesi: 3 satır");
   await sekmeAc("Siparişler");
@@ -421,6 +432,12 @@ adim("kolon", "§3 Kolon başlığı ve satır araçları", async () => {
   };
   await cubuk();
   await yerinde("kolon çubuğu: + Ekle, Sırala, Sil", ".hof-colops.is-visible [data-colop]", 3);
+  const ort = await page.evaluate(() => {
+    const yazi = document.createRange();
+    yazi.selectNodeContents(document.createTreeWalker(document.querySelector(".dynamic-table thead th:nth-child(4)"), NodeFilter.SHOW_TEXT).nextNode());
+    return Math.round(document.querySelector(".hof-colops.is-visible").getBoundingClientRect().bottom - yazi.getBoundingClientRect().top);
+  });
+  ok(ort <= 1, `kolon çubuğu başlığın yazısını örtmez (${ort} px)`); // Birinci Göz K3
   await acilir("+ Ekle", '.hof-colops [data-colop="add"]', "Sütun Ekle", { once: cubuk, icinde: "input" });
   await acilir("Sırala", '.hof-colops [data-colop="order"]', "Sütunları Sırala", { once: cubuk });
   await acilir("Sil", '.hof-colops [data-colop="del"]', /“Ürün” sütununu sil/, { once: cubuk });

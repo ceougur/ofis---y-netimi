@@ -93,6 +93,7 @@
     showActive();
     paintArrows();
   };
+  HOF.fitTabArrows = fit; // hof-export.js yer ölçerken okları gizler, bitince buradan geri açılır
   const stripSize = typeof ResizeObserver === "function" ? new ResizeObserver(fit) : null;
   function placeStrip() {
     if (!HOF.home) return;
