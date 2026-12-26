@@ -49,6 +49,7 @@ Sol menü: 104 px, `#hof-sidecard` içi; Ayarlar (`#hof-side-settings`) DOM'da s
 - K18 Lisans şeridi bugün ALT ORTADA (plan "en üst" diyordu); yeri aynı, görününce ekranın altında yüksekliği kadar yer ayrılır, tablonun alt satırını örtmez.
 - K19 Yönetici olmayan: `.welcome-row` yok, tablo yukarı gelir (S-256-F2c = A).
 - K20 DAR EKRAN: ≥ 1280 çizim · 1100–1279 kutular iki satır, kart 360–400 · 721–1099 aynı dar menü, tek sütun, sayfa kayar, kart altta, satıra basınca karta kayma (hof-table.js:503 sınırı) korunur · ≤ 720 çekmece menü, kutular ikili, ZİL VE ARAMA GÖRÜNÜR. Yüksek karşıtlıkta kutularda çerçeve.
+- K21 Üst satırdaki Hızlı Arama kutusunun içi beyaz, yazısı koyu (S-256-F2d; çizimdeki koyu kutunun yerine geçer). Şirket kutusu koyu kalır.
 
 ## 4. Paketler
 | Paket | Kapsam | Dosyalar (ağırlık) | Koşul |
