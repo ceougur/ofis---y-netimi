@@ -1022,15 +1022,16 @@ html.hof-home .workspace-grid > .hof-home-side-panels {
 @media (min-width: 1100px) and (max-width: 1700px) {
   /* Dört sekme (Başlarken varken) 310 piksellik sütuna sığar. */
   html.hof-home .hof-home-side-tabs:has(> [data-home-tab="start"]:not([hidden])) {
-    padding: 0 2px;
+    padding: 0;
   }
   html.hof-home .hof-home-side-tabs:has(> [data-home-tab="start"]:not([hidden])) > .hof-home-tab {
-    padding: 1px 6px 0;
+    flex: 1 1 auto;
+    padding: 1px 4px 0;
     font-size: 13px;
   }
   html.hof-home .hof-home-side-tabs:has(> [data-home-tab="start"]:not([hidden])) > .hof-home-tab > b {
-    margin-left: 4px;
-    font-size: 12.5px;
+    margin-left: 3px;
+    font-size: 12px;
   }
 }
 /* Şerit kendi boyundadır; tablonun başlığı kaç satır olursa olsun uzamaz. Panel şeridin altından başlar. */
@@ -1179,6 +1180,7 @@ html.hof-home .hof-doc-add::before {
   width: 17px;
   height: 17px;
   background: currentColor;
+  -webkit-mask: var(--home-simge) center / contain no-repeat;
   mask: var(--home-simge) center / contain no-repeat;
 }
 html.hof-home .hof-case-actions [data-case-action="whatsapp"] { --home-simge: var(--ik-mesaj); }
@@ -1236,7 +1238,7 @@ html.hof-home .detail-panel .hof-activity-head h3 {
 html.hof-home .detail-panel > .dynamic-detail-grid {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important; /* hukuk-ofisi-enhancements.css .detail-grid */
   gap: 12px 0;
   overflow: visible;
   padding: 0;
@@ -1258,6 +1260,7 @@ html.hof-home .dynamic-detail-grid > div::before {
   width: 18px;
   height: 18px;
   background: #4e8a72;
+  -webkit-mask: var(--home-simge, var(--ik-not)) center / contain no-repeat;
   mask: var(--home-simge, var(--ik-not)) center / contain no-repeat;
 }
 html.hof-home .dynamic-detail-grid > div:hover {
@@ -1309,14 +1312,17 @@ html.hof-home .dynamic-detail-grid > [data-home-money]:hover {
   box-shadow: none;
 }
 html.hof-home .dynamic-detail-grid > [data-home-money="total"] { grid-column: 1 / 3; }
-html.hof-home .dynamic-detail-grid > [data-home-money="paid"] { grid-column: 3 / 5; }
-html.hof-home .dynamic-detail-grid > [data-home-money="rest"] { grid-column: 5 / 7; }
+html.hof-home .dynamic-detail-grid > [data-home-money="paid"] { grid-column: 3 / 5; justify-self: center; }
+html.hof-home .dynamic-detail-grid > [data-home-money="rest"] { grid-column: 5 / 7; justify-self: end; padding-right: 14px; }
 html.hof-home .dynamic-detail-grid > [data-home-money] > .detail-label {
   color: #4b5f57;
 }
 html.hof-home .dynamic-detail-grid > [data-home-money] > .detail-value {
   font: 700 20px/1.3 var(--do-font);
   font-variant-numeric: tabular-nums;
+}
+html.hof-home .dynamic-detail-grid[data-home-money-size="long"] > [data-home-money] > .detail-value {
+  font-size: 15px; /* "₺12.449.450,75" üçte bir göze sığar */
 }
 html.hof-home .dynamic-detail-grid > [data-home-money="paid"] > .detail-value { color: #17653a; }
 html.hof-home .dynamic-detail-grid > [data-home-money="rest"] > .detail-value { color: #a0400f; }
@@ -1342,6 +1348,24 @@ html.hof-home .detail-panel > .note-section {
   padding: 12px 0 0;
   border: 0;
   border-top: 1px solid #e3ece7;
+}
+html.hof-home .note-section .detail-label {
+  color: #5b6d66;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+}
+html.hof-home .note-section .detail-label + span {
+  color: #5b6d66;
+  font-size: 12px;
+}
+html.hof-home .note-section :is(.case-note-preview, textarea) {
+  color: var(--home-yazi);
+  font: 400 13px/1.5 var(--do-font);
+}
+html.hof-home .note-section > .save-note {
+  height: 32px;
+  border-radius: 9px;
+  font: 600 13px/1 var(--do-font);
 }
 
 /* ---------- Belgeler ---------- */
@@ -1569,17 +1593,17 @@ html.hof-home li.is-photo::after {
   height: 20px;
   border-radius: 6px;
   background:
-    radial-gradient(circle at 6px 10px, #28473b 1.3px, transparent 1.8px),
-    radial-gradient(circle at 11px 10px, #28473b 1.3px, transparent 1.8px),
-    radial-gradient(circle at 16px 10px, #28473b 1.3px, transparent 1.8px),
+    radial-gradient(circle at 6px 10px, #28473b 1.05px, transparent 1.5px),
+    radial-gradient(circle at 11px 10px, #28473b 1.05px, transparent 1.5px),
+    radial-gradient(circle at 16px 10px, #28473b 1.05px, transparent 1.5px),
     rgba(255, 255, 255, 0.94);
   box-shadow: 0 0 0 1px rgba(20, 60, 45, 0.18);
   pointer-events: none;
 }
-html.hof-home li.is-photo:is(:hover, :focus-within) > .hof-doc-tools {
+html.hof-home li.is-photo:is(:hover, :has(:focus-visible)) > .hof-doc-tools {
   opacity: 1;
 }
-html.hof-home li.is-photo:is(:hover, :focus-within)::after {
+html.hof-home li.is-photo:is(:hover, :has(:focus-visible))::after {
   display: none;
 }
 @media (hover: none) {
@@ -1621,6 +1645,7 @@ html.hof-home .hof-activity-icon::before {
   width: 15px;
   height: 15px;
   background: currentColor;
+  -webkit-mask: var(--home-simge, var(--ik-saat)) center / contain no-repeat;
   mask: var(--home-simge, var(--ik-saat)) center / contain no-repeat;
 }
 html.hof-home .hof-activity li[data-type="note"] { --home-simge: var(--ik-not); }
@@ -1632,6 +1657,22 @@ html.hof-home .hof-activity li[data-type="task"] { --home-simge: var(--ik-gorev)
 html.hof-home .hof-activity li[data-type="note"] .hof-activity-icon { background: #f8ecd6; color: #7d5307; }
 html.hof-home .hof-activity li:is([data-type="phone"], [data-type="payment"], [data-type="account-entry"], [data-type="plan-entry"]) .hof-activity-icon { background: #dff0e8; color: #17653a; }
 html.hof-home .hof-activity li:is([data-type="lien"], [data-urgent]) .hof-activity-icon { background: #fbe3e0; color: #a12f2f; }
+html.hof-home .hof-activity-tools :is([data-edit], [data-delete]) {
+  position: relative;
+  font-size: 0; /* ✎ ve × yerine çizimdeki simgeler; adları düğmenin ipucunda */
+}
+html.hof-home .hof-activity-tools :is([data-edit], [data-delete])::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  background: currentColor;
+  -webkit-mask: var(--ik-kalem) center / contain no-repeat;
+  mask: var(--ik-kalem) center / contain no-repeat;
+}
+html.hof-home .hof-activity-tools [data-delete]::before {
+  -webkit-mask-image: var(--ik-carpi);
+  mask-image: var(--ik-carpi);
+}
 html.hof-home .hof-activity-main b {
   color: var(--home-yazi);
   font: 500 13.5px/1.35 var(--do-font);
@@ -1679,6 +1720,7 @@ html.hof-home .hof-home-panel[hidden] {
 }
 .hof-day-group > ul {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1px;
   margin: 0;
   padding: 0;
@@ -1722,6 +1764,7 @@ html.hof-home .hof-home-panel[hidden] {
   width: 17px;
   height: 17px;
   background: currentColor;
+  -webkit-mask: var(--home-simge, var(--ik-saat)) center / contain no-repeat;
   mask: var(--home-simge, var(--ik-saat)) center / contain no-repeat;
 }
 .hof-day-row.is-in > .hof-day-icon { background: #dcf2e4; color: #17653a; }
@@ -1739,10 +1782,11 @@ html.hof-home .hof-home-panel[hidden] {
 }
 .hof-day-text > b,
 .hof-day-text > small {
-  display: block;
+  display: -webkit-box;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2; /* aynı adlıyı ayıran numara ve tarih dar sütunda da okunur */
 }
 .hof-day-text > b {
   font-weight: 600;
@@ -1860,6 +1904,8 @@ html.hof-home .hof-home-side-panels .hof-gs-status:not(.is-done) {
   clip-path: inset(50%);
 }
 html.hof-home .hof-home-side-panels .hof-gs-steps {
+  flex: 1;
+  align-content: start;
   gap: 9px;
   margin-top: 14px;
   counter-reset: adim;
@@ -1957,11 +2003,9 @@ html.hof-home .hof-home-side-panels .hof-gs-side > .hof-button:is(:hover, :focus
 html.hof-home .hof-home-side-panels .hof-gs-foot {
   flex-wrap: nowrap;
   gap: 14px;
-  margin-top: auto;
+  margin-top: 14px;
   padding-top: 12px;
-}
-html.hof-home .hof-home-side-panels .hof-gs-steps + .hof-gs-foot::before {
-  content: none;
+  border-top: 1px solid #e3ece7;
 }
 html.hof-home .hof-home-side-panels .hof-gs-foot .hof-gs-note {
   flex: 1;
@@ -1979,6 +2023,9 @@ html.hof-home .hof-home-side-panels .hof-gs-foot > .hof-button {
 }
 
 /* ---------- Excel yokken: yükleme kartı ---------- */
+html.hof-home #root .content-wrap > #hof-start {
+  align-content: safe center;
+}
 html.hof-home .hof-start-card {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -2038,6 +2085,7 @@ html.hof-home #hof-start .hof-drop-icon {
   border-radius: 0;
   background: currentColor;
   box-shadow: none;
+  -webkit-mask: var(--ik-yukle) center / contain no-repeat;
   mask: var(--ik-yukle) center / contain no-repeat;
 }
 html.hof-home #hof-start .hof-drop b {
@@ -2055,6 +2103,9 @@ html.hof-home #hof-start .hof-drop small {
   margin-top: 9px;
   color: #23443a;
   font: 600 14.5px/1.4 var(--do-font);
+}
+html.hof-home #hof-start .hof-drop-dot {
+  display: none;
 }
 html.hof-home #hof-start .hof-drop-types {
   display: block;
@@ -2122,6 +2173,7 @@ html.hof-home #hof-start .hof-start-template .hof-button::before {
   width: 17px;
   height: 17px;
   background: currentColor;
+  -webkit-mask: var(--ik-indir) center / contain no-repeat;
   mask: var(--ik-indir) center / contain no-repeat;
 }
 html.hof-home #hof-start .hof-start-template-icon {
@@ -2141,7 +2193,7 @@ html.hof-home .hof-start-card > .hof-start-guide {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 2px 5px;
+  gap: 2px 0;
   margin: 17px 0 0;
   padding-top: 14px;
   border-top: 1px solid #e3ece7;
@@ -2150,6 +2202,7 @@ html.hof-home .hof-start-card > .hof-start-guide {
   opacity: 1;
 }
 html.hof-home .hof-start-guide a {
+  margin-left: 5px;
   color: var(--home-yesil-koyu);
 }
 html.hof-home .hof-start-guide small {
@@ -2244,8 +2297,11 @@ html.hof-home .hof-start-card > .hof-start-wait {
   html.hof-home .dynamic-detail-grid > div::before {
     display: none;
   }
-  html.hof-home .detail-header .detail-title {
-    grid-column: 2 / 4;
+  html.hof-home .detail-header .source-badge {
+    grid-column: 3 / 5; /* durum etiketi yalnız ad satırında: sekme adı kesilmez */
+  }
+  html.hof-home .detail-header[data-home-status]::after {
+    grid-row: 1;
   }
   html.hof-home .hof-case-actions button {
     height: 36px;
@@ -2261,6 +2317,32 @@ html.hof-home .hof-start-card > .hof-start-wait {
   html.hof-home .dynamic-detail-grid > [data-home-money] {
     padding: 9px 4px 0 12px;
   }
+  html.hof-home .dynamic-detail-grid > [data-home-money="rest"] {
+    padding-right: 12px;
+  }
+  /* Uzun tutar dar sütunda üçe sığmaz: şerit üç satır olur. */
+  html.hof-home .dynamic-detail-grid[data-home-money-size]:has(> [data-home-money])::before {
+    grid-row: 1 / 5;
+  }
+  html.hof-home .dynamic-detail-grid[data-home-money-size]:has(> [data-home-money])::after {
+    grid-row: 4;
+  }
+  html.hof-home .dynamic-detail-grid[data-home-money-size] > [data-home-money] {
+    display: flex;
+    grid-column: 1 / 7;
+    align-items: baseline;
+    justify-content: space-between;
+    justify-self: stretch;
+    gap: 10px;
+    margin-bottom: -7px;
+    padding-right: 12px;
+  }
+  html.hof-home .dynamic-detail-grid[data-home-money-size] > [data-home-money="paid"],
+  html.hof-home .dynamic-detail-grid[data-home-money-size] > [data-home-money="rest"] {
+    padding-top: 0;
+  }
+  html.hof-home .dynamic-detail-grid[data-home-money-size] > [data-home-money="paid"] { grid-row: 2; }
+  html.hof-home .dynamic-detail-grid[data-home-money-size] > [data-home-money="rest"] { grid-row: 3; margin-bottom: 0; }
   html.hof-home .dynamic-detail-grid > [data-home-money] > .detail-value {
     font-size: 17px;
   }
@@ -2343,8 +2425,7 @@ html.hof-home .hof-start-card > .hof-start-wait {
     font-size: 13px;
   }
   html.hof-home .hof-home-side-panels .hof-gs-step:not(.is-next) > .hof-gs-side > .hof-button {
-    display: grid;
-    place-items: center;
+    position: relative;
     width: 30px;
     height: 30px;
     padding: 0;
@@ -2352,9 +2433,10 @@ html.hof-home .hof-start-card > .hof-start-wait {
   }
   html.hof-home .hof-home-side-panels .hof-gs-step:not(.is-next) > .hof-gs-side > .hof-button::before {
     content: "";
-    width: 16px;
-    height: 16px;
+    position: absolute;
+    inset: 6px;
     background: currentColor;
+    -webkit-mask: var(--ik-sag) center / contain no-repeat;
     mask: var(--ik-sag) center / contain no-repeat;
   }
   html.hof-home .hof-home-side-panels .hof-gs-step.is-next {
@@ -2375,6 +2457,7 @@ html.hof-home .hof-start-card > .hof-start-wait {
     font-size: 13px;
   }
   html.hof-home .hof-home-side-panels .hof-gs-foot {
+    margin-top: 9px;
     padding-top: 8px;
   }
   html.hof-home .hof-home-side-panels .hof-gs-foot .hof-gs-note {
@@ -2392,6 +2475,9 @@ html.hof-home .hof-start-card > .hof-start-wait {
   }
 }
 @media (max-width: 640px) {
+  html.hof-home .hof-case-actions:has(> .is-picked) button::before {
+    display: none; /* "WhatsApp (12 Resim)" telefonda düğmeye sığar */
+  }
   html.hof-home .hof-start-card > .hof-start-actions {
     grid-template-columns: minmax(0, 1fr);
   }

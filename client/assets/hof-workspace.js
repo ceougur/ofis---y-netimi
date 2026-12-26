@@ -1468,6 +1468,8 @@
       mark(node, "homeRole", roles.get(column) || "text");
       mark(node, "homeMoney", money ? Object.keys(money).find(part => money[part] === column) || "" : "");
     }
+    const widest = money ? Math.max(...cells.filter(cell => Object.values(money).includes(cell.column)).map(cell => cell.text.length)) : 0;
+    mark(grid, "homeMoneySize", widest > 10 ? "long" : widest > 8 ? "mid" : "");
     const amount = part => (money ? amountIn(cells.find(cell => cell.column === money[part])?.text) : NaN);
     const [total, paid] = [amount("total"), amount("paid")];
     // Çubuk: ödenenin toplama oranı (0–1). Hiç ödeme yoksa boş çubuk; tutarlardan biri okunamıyorsa çubuk yok.
