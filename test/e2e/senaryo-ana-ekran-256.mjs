@@ -920,9 +920,9 @@ adim("yetki", "Yetki: personel ve muhasebe yalnız yetkisi olanı görür, boş 
     await p.keyboard.press("Escape");
     const bosluk = await p.evaluate(() => {
       const kutu = sel => document.querySelector(sel).getBoundingClientRect();
-      return [Math.round(kutu(".hof-home-strip").top - kutu(".topbar").bottom), Math.round(kutu(".cases-panel").top - kutu(".hof-home-strip").bottom)];
+      return [Math.round(kutu(".hof-home-strip").top - kutu(".topbar").bottom), Math.round(kutu(".cases-panel").top - kutu(".hof-home-strip").bottom), Math.round(kutu(".cases-panel").top - kutu(".topbar").bottom)];
     });
-    ok(bosluk[0] >= 0 && bosluk[0] <= 4 && bosluk[1] >= 0 && bosluk[1] <= 16, `${rol}: üst satır, takvim, tablo art arda; boş koyu alan yok (${bosluk} px)`);
+    ok(bosluk[0] >= 0 && bosluk[0] <= 4 && bosluk[1] >= 0 && bosluk[1] <= 16 && bosluk[2] <= 72, `${rol}: üst satır, takvim, tablo art arda; boş koyu alan yok (${bosluk} px)`);
     await yerinde(`${rol}: Tahsilat Takvimi durur`, ".hof-payment-promises-heading", 1, p);
     for (const action of beklenen.menu.filter(item => AD[item])) await acilir(`${rol}: Menü › ${AD[action]}`, `#hof-sidecard [data-action="${action}"]`, AD[action], { p });
     await shot(`yetki-${rol}`, p);
@@ -987,6 +987,15 @@ adim("seritler", "§3b Yenile şeridi, arşiv yılı", async () => {
   await hazir(page);
   ok(!(await page.$("#hof-reload-banner")), "Yenile sayfayı yeniler");
 
+  // Veri, programın yeni sürümünün düzeninde: alttaki şerit. Sunucunun 409 SCHEMA_AHEAD yanıtında yayılan olay elle yayılır (gerçeği ikinci bir program sürümü ister).
+  const s = await ac({ w: 1366, h: 768 });
+  await s.evaluate(() => window.HOF.emit("schema-ahead", { message: "Veriler programın daha yeni bir sürümüyle açılmış." }));
+  await olur("veri düzeni uyarısı", "", "#hof-schema-bar", { p: s });
+  await bek(400, s);
+  ok(await s.evaluate(() => document.querySelector(".cases-panel").getBoundingClientRect().bottom <= document.querySelector("#hof-schema-bar").getBoundingClientRect().top + 1), "veri düzeni şeridi tablonun altını örtmez");
+  await yerinde("şerit varken sayfa düğmeleri", "#hof-pager button", 3, s);
+  await s.context().close();
+
   await makeArchive(server.app, "sirket-001", { year: "2025" });
   // Bugünün kritik stok bildirimi görülmüş sayılır: görülmemişse program arşivde de yazmayı dener, 403 alır ve "Arşiv Yalnız Görüntülenir" kendiliğinden açılır (2.5.5'te de böyle; rapor).
   const p = await ac({ adres: "/?arsiv=2025&sirket=sirket-001", depo: [{ "hof.stock.alerted": "2026-12-28" }, {}] });
@@ -1002,6 +1011,24 @@ adim("seritler", "§3b Yenile şeridi, arşiv yılı", async () => {
 
 adim("sirket", "§3b İki şirketli ofis: liste, geçiş ve dönüş", async () => {
   await must("ikinci şirket", api.post("/api/companies", { name: "İkinci Ofis", select: false }));
+  // Şirket uyarısı: iki şirket aynı veri dosyasını gösterirse çıkar; bu bozuk kurulum arayüzden yapılamadığı için yalnız sunucu yanıtındaki "conflicts" listesi doldurulur.
+  const u = await ac({
+    w: 1366,
+    h: 768,
+    rota: q =>
+      q.route("**/api/companies*", async route => {
+        const response = await route.fetch();
+        const json = await response.json();
+        const veri = json.data ?? json;
+        if (veri.companies) veri.conflicts = [{ companies: veri.companies.map(({ id, label, name }) => ({ id, label: label || name })) }];
+        await route.fulfill({ response, json });
+      }),
+  });
+  await olur("şirket uyarısı şirket seçicinin altında", "", () => /İkinci Ofis ile aynı veri dosyasını kullanıyor/.test(document.querySelector("#hof-company-warn")?.innerText || ""), { p: u });
+  await yerinde("Şirketler'de Ayır", "#hof-company-warn a", 1, u);
+  await boylar("şirket uyarısı", u, { boylar: [[1366, 768], [1280, 600], [390, 844]] });
+  await shot("sirket-uyari", u);
+  await u.context().close();
   await page.reload();
   await page.waitForSelector(".dynamic-table tbody tr");
   await hazir(page);
