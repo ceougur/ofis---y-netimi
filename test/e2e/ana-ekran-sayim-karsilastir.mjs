@@ -1,5 +1,6 @@
 // ANA EKRAN SAYIMI — karşılaştırma kipi: eski sayımın her denetimi, bilgisi, isteği ve modül ekranı yeni sayımda aranır (yer değil kimlik ve yazı karşılaştırılır).
 // EKSİK: eskide var, yenide yok. FARKLI: ikisinde de var, adı / sayısı / isteği / sonucu ayrı. TAŞINDI (yalnız bilgi verir, düşürmez): yazısı aynı, kabı değişmiş.
+// YENİ: yalnız yenide var (bilgi verir, düşürmez).
 // Bilinen istisnalar adıyla ayrı dosyada durur ({ istisnalar: [{ ad, neden, durum?, satir }] }; durum ve satir düzenli ifade); kullanılmayan istisna yazılır.
 import { existsSync, readFileSync } from "node:fs";
 import { okuDosya } from "./ana-ekran-sayim-dosya.mjs";
@@ -32,7 +33,10 @@ export function farklar(eski, yeni) {
     if (!y || y.sayilamadi) { yaz("EKSİK", durum, `durum sayılamadı: ${y?.sayilamadi || "yeni sayımda yok"}`); continue; }
     for (const h of y.hatalar || []) if (!(e.hatalar || []).includes(h)) yaz("FARKLI", durum, `yeni hata: ${h}`);
     if (e.denetimler) {
-      for (const [a, b, nasil] of esle(e.denetimler, y.denetimler)) {
+      const cift = esle(e.denetimler, y.denetimler);
+      const bulunan = new Set(cift.map(c => c[1]));
+      for (const b of y.denetimler) if (!bulunan.has(b)) yaz("YENİ", durum, `denetim: ${goster(b)} (${b.nerede})`);
+      for (const [a, b, nasil] of cift) {
         if (!b) { yaz("EKSİK", durum, `denetim: ${goster(a)} (${a.nerede})`); continue; }
         if (adOf(a.ad) !== adOf(b.ad) || adOf(a.erisim) !== adOf(b.erisim)) {
           if (nasil === "kimlik" || adOf(a.ad) !== adOf(b.ad) && adOf(a.ad)) yaz("FARKLI", durum, `denetim yazısı: ${a.kimlik} “${a.ad}” [${a.erisim}] → “${b.ad}” [${b.erisim}]`);
@@ -57,7 +61,7 @@ export function farklar(eski, yeni) {
       for (const t of e.yazilar) if (!tam.has(adOf(t)) && !butun.includes(` ${adOf(t)} `) && !sozler(t).every(s => ekran.has(s))) yaz("EKSİK", durum, `yazı: ${t}`);
     }
     if (e.tiklamalar) {
-      for (const [a, b] of esle(e.tiklamalar, y.tiklamalar)) {
+      for (const [a, b] of esle(...[e, y].map(d => d.tiklamalar.map(t => ({ ...t, kimlik: t.kimlik.split(" › ").at(-1) }))))) { // menünün içine giren denetim son adıyla tanınır
         if (!b) { yaz("EKSİK", durum, `tıklanacak denetim: ${goster(a)}`); continue; }
         for (const i of a.istekler) if (!b.istekler.includes(i)) yaz("FARKLI", durum, `istek gitmedi: ${goster(a)}: ${i}`);
         for (const i of b.istekler) if (!a.istekler.includes(i)) yaz("FARKLI", durum, `yeni istek: ${goster(a)}: ${i}`);
@@ -82,18 +86,21 @@ export function farklar(eski, yeni) {
         if (adOf(ya) !== adOf(yb)) { const v = new Set(sozler(yb)); const g = sozler(ya).filter(t => !v.has(t)); yaz("FARKLI", durum, `${yol}: yazı ayrı${g.length ? ` (yenide olmayan: ${[...new Set(g)].slice(0, 12).join(" ")})` : " (sıra ya da yinelenme)"}`); }
         for (const h of b.hatalar || []) if (!(a.hatalar || []).includes(h)) yaz("FARKLI", durum, `${yol}: yeni hata: ${h}`);
       }
-      for (const b of y.ekranlar) if (!b.yok && !e.ekranlar.some(a => a.yol.map(adOf).join(" › ") === b.yol.map(adOf).join(" › "))) yaz("TAŞINDI", durum, `yeni modül ekranı: ${b.yol.join(" › ")}`);
+      for (const b of y.ekranlar) if (!b.yok && !e.ekranlar.some(a => a.yol.map(adOf).join(" › ") === b.yol.map(adOf).join(" › "))) yaz("YENİ", durum, `modül ekranı: ${b.yol.join(" › ")}`);
     }
   }
   return out;
 }
 
-export function karsilastir(eskiYol, yeniYol, { istisna = "", kisa = false } = {}) {
+export function karsilastir(eskiYol, yeniYol, { istisna = "", kisa = false, durum = "" } = {}) {
   const [eski, yeni] = [eskiYol, yeniYol].map(y => okuDosya(y));
+  const adlar = durum ? String(durum).split(",") : [];
+  if (adlar.length) for (const v of [eski, yeni]) v.durumlar = Object.fromEntries(Object.entries(v.durumlar).filter(([ad]) => adlar.some(x => (x.endsWith("*") ? ad.startsWith(x.slice(0, -1)) : ad === x))));
+  if (!Object.keys(eski.durumlar).length) { console.error("Karşılaştırılacak durum yok."); return 2; }
   const istisnalar = istisna && existsSync(istisna) ? JSON.parse(readFileSync(istisna, "utf8")).istisnalar || [] : [];
   const kullanilan = new Map();
   const liste = farklar(eski, yeni).map(f => {
-    const i = f.tur === "TAŞINDI" ? null : istisnalar.find(x => new RegExp(x.satir, "u").test(f.satir) && (!x.durum || new RegExp(x.durum, "u").test(f.durum)));
+    const i = /^(TAŞINDI|YENİ)$/.test(f.tur) ? null : istisnalar.find(x => new RegExp(x.satir, "u").test(f.satir) && (!x.durum || new RegExp(x.durum, "u").test(f.durum)));
     if (!i) return f;
     kullanilan.set(i.ad, (kullanilan.get(i.ad) || 0) + 1);
     return { ...f, tur: "İSTİSNA", satir: `${f.satir}   [${i.ad}]` };
@@ -103,6 +110,6 @@ export function karsilastir(eskiYol, yeniYol, { istisna = "", kisa = false } = {
   for (const i of istisnalar) if (!kullanilan.has(i.ad)) console.log(`KULLANILMAYAN İSTİSNA\t${i.ad}`);
   const topla = (v, k) => Object.values(v.durumlar).reduce((t, d) => t + (d[k]?.length || 0), 0);
   for (const [ad, v] of [["Eski", eski], ["Yeni", yeni]]) console.log(`${ad} ${v.surum}: ${Object.keys(v.durumlar).length} durum, ${topla(v, "denetimler")} denetim, ${topla(v, "bilgiler")} bilgi, ${topla(v, "tiklamalar")} tıklama, ${topla(v, "ekranlar")} modül ekranı`);
-  console.log(`SONUÇ: eksik ${sayi("EKSİK")}, farklı ${sayi("FARKLI")}, istisna ${sayi("İSTİSNA")}, yeri değişen ${sayi("TAŞINDI")}`);
+  console.log(`SONUÇ: eksik ${sayi("EKSİK")}, farklı ${sayi("FARKLI")}, istisna ${sayi("İSTİSNA")}, yeri değişen ${sayi("TAŞINDI")}, yeni ${sayi("YENİ")}`);
   return sayi("EKSİK") + sayi("FARKLI") > 0 ? 1 : 0;
 }
