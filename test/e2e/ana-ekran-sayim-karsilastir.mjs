@@ -112,7 +112,7 @@ export function karsilastir(eskiYol, yeniYol, { istisna = "", kisa = false, duru
   const satirlar = new Map();
   const yeniSatirlar = ad => {
     const d = yeni.durumlar[ad];
-    if (!satirlar.has(ad)) satirlar.set(ad, d ? [...(d.denetimler || []), ...(d.bilgiler || []), ...(d.yazilar || []), ...(d.tiklamalar || [])].map(x => (typeof x === "string" ? x : Object.values(x).flat().join(" ¦ "))) : []);
+    if (!satirlar.has(ad)) satirlar.set(ad, d ? [...(d.denetimler || []), ...(d.bilgiler || []), ...(d.yazilar || []), ...(d.tiklamalar || [])].map(x => (typeof x === "string" ? x : Object.values(x).flat().join(" ¦ "))).concat((d.ekranlar || []).map(x => `${x.yol.join(" › ")}: ${[x.alanlar, x.yazi].flat().join(" ¦ ")}`)) : []);
     return satirlar.get(ad);
   };
   const kacir = s => String(s ?? "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
