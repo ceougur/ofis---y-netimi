@@ -402,7 +402,7 @@
 
   const dropHtml = compact => `<label class="hof-drop${compact ? " is-compact" : ""}">
       <span class="hof-drop-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 12v6"/><path d="m9.5 14.5 2.5-2.5 2.5 2.5"/></svg></span>
-      <span><b>Excel Dosyası Seçin</b><small>veya buraya sürükleyip bırakın · .xlsx, .xls, .csv</small></span>
+      <span><b>Excel Dosyası Seçin</b><small>veya buraya sürükleyip bırakın<i class="hof-drop-dot"> · </i><span class="hof-drop-types">.xlsx, .xls, .csv</span></small></span>
       <input type="file" accept=".xlsx,.xls,.csv" hidden>
     </label>`;
   const linkHtml = `<form class="hof-link-form" novalidate>
@@ -433,6 +433,12 @@
     });
 
   // ---------- Başlangıç kartı (veri yokken) ----------
+  const START_HINT = '<small class="hof-start-hint">Sheet paylaşımı "Bağlantıya sahip olan herkes görüntüleyebilir" olmalıdır.</small>';
+  // Yeni ana ekranda yükleme alanı solda, bağlantı ve taslak kutuları sağda.
+  const startActions = () =>
+    HOF.home
+      ? `<div class="hof-start-actions">${dropHtml(false)}<div class="hof-start-side"><section class="hof-start-sheet"><h3>Google Sheets Bağlantısı</h3>${linkHtml}${START_HINT}</section>${templateHtml}</div></div>`
+      : `<div class="hof-start-actions">${dropHtml(false)}<div class="hof-start-or"><span>veya</span></div>${linkHtml}${START_HINT}</div>${templateHtml}`;
   function renderStart() {
     const wrap = document.querySelector(".main-shell .content-wrap");
     let card = document.getElementById("hof-start");
@@ -452,7 +458,7 @@
           <h2 id="hof-start-title">Excelini yükle ya da Google Sheets linkini yapıştır, başlayalım</h2>
           <p>Veriler bu sunucuda saklanır ve ofisteki tüm bilgisayarlarda aynı görünür. Siz silmedikçe korunur; sonradan yapılan işlemlerle birlikte devam eder.</p>
           ${canManage()
-            ? `<div class="hof-start-actions">${dropHtml(false)}<div class="hof-start-or"><span>veya</span></div>${linkHtml}<small class="hof-start-hint">Sheet paylaşımı "Bağlantıya sahip olan herkes görüntüleyebilir" olmalıdır.</small></div>${templateHtml}`
+            ? startActions()
             : '<p class="hof-start-wait">Yöneticiniz veri yüklediğinde tablo burada görünecek.</p>'}
           <p class="hof-start-guide">İlk kez mi kullanıyorsunuz? <a href="/kilavuz/DestekOfis-Kullanim-Kilavuzu.pdf" target="_blank" rel="noopener">Resimli kullanım kılavuzunu açın</a>.<small>Teknik Destek ve Satın Alımlar İçin: <a href="tel:+905367715055">0536 771 50 55</a></small></p>
         </div>`;

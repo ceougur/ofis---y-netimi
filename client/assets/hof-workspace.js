@@ -179,7 +179,7 @@
     const rows = plan.items
       .map(item => `<tr class="is-${esc(item.state)}${item.remaining > 0.005 ? "" : " is-paid"}"><td>${item.no}.</td><td>${esc(HOF.formatDate(item.dueDate))}</td><td class="num">${esc(money(item.amount))}</td><td class="num${item.remaining > 0.005 ? " hof-cash-out" : ""}">${esc(money(item.remaining))}</td><td><span class="hof-chip hof-chip-${esc(item.state)}">${esc(itemState(item))}</span></td><td class="hof-right">${canCollect && ownLeft(item) > 0.005 ? `<button type="button" class="hof-mini" data-case-collect="${esc(item.id)}" data-plan="${esc(plan.id)}" title="Bu taksite tahsilat gir" aria-label="Bu taksite tahsilat gir">₺</button>` : ""}</td></tr>`)
       .join("");
-    return `<div class="hof-case-plan-head"><h3>TAKSİT PLANI</h3><span>${esc(plan.name)}${plan.refNo ? ` · No ${esc(plan.refNo)}` : ""}${t.overdueCount ? ` · <b class="is-late">${t.overdueCount} taksit gecikti</b>` : ""}</span></div>
+    return `<div class="hof-case-plan-head"><h3>Taksit Planı</h3><span>${esc(plan.name)}${plan.refNo ? ` · No ${esc(plan.refNo)}` : ""}${t.overdueCount ? ` · <b class="is-late">${t.overdueCount} taksit gecikti</b>` : ""}</span></div>
       <div class="hof-case-plan-kpis"><div><b>${esc(money(t.total))}</b><span>Taksitlendirilen Tutar</span></div><div><b class="hof-cash-in">${esc(money(t.paid))}</b><span>Ödenen · %${share}${t.returned > 0.005 ? ` · iade / değersiz ile kapanan ${esc(money(t.returned))}` : ""}${t.nettedNote > 0.005 ? ` · Alacak Yaz ${esc(money(t.nettedNote))}` : ""}${t.nettedBuy > 0.005 ? ` · Alış ${esc(money(t.nettedBuy))}` : ""}</span></div><div><b class="hof-cash-out">${esc(money(t.remaining))}</b><span>Güncel Bakiye</span></div><div><b>${plan.next ? `${plan.next.no}. taksit` : "—"}</b><span>${plan.next ? `${esc(HOF.formatDate(plan.next.dueDate))} · ${esc(money(plan.next.remaining))}` : "Sıradaki taksit yok"}</span></div></div>
       <span class="hof-plan-progress" aria-hidden="true"><i style="width:${share}%"></i></span>
       ${plan.items.length ? `<div class="hof-case-plan-list"><table class="hof-table hof-cash-table"><thead><tr><th>No</th><th>Vade</th><th class="num">Tutar</th><th class="num">Kalan</th><th>Durum</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="hof-empty">Taksit kurulmamış; tahsilat kalan tutardan düşer.</p>'}
@@ -1175,6 +1175,8 @@
       // Çek / Senet rozeti: vadesi geçmiş ya da bugün vadesi gelen açık evrak sayısı (v2.0.7).
       if (cheques) setBadge("cheques", cheques.summary.in.overdue.count + cheques.summary.in.today.count + cheques.summary.out.overdue.count + cheques.summary.out.today.count);
       setBadge("tasks", tasks.length);
+      myTasks = tasks;
+      HOF.home?.side.refresh("tasks");
       // Açık acil görev varsa Görevler rozeti kırmızıdır (v2.0.5).
       document.querySelector('[data-badge="tasks"]')?.classList.toggle("hof-badge-danger", tasks.some(task => task.priority === "urgent"));
       setBadge("liens", liens.total);
@@ -1185,9 +1187,54 @@
     } catch {
       HOF.emit("badges", {});
       // Rozetler kritik değil; bir sonraki turda yeniden denenir.
+      if (myTasks) return;
+      tasksUnreadable = true;
+      HOF.home?.side.refresh("tasks");
     }
   }
   const badges = HOF.refresher(loadBadges, { delay: 600, gap: 3000 });
+
+  // ---------- Sağ sütunun "Görevler" sekmesi (2.5.6 K14) ----------
+  // Bana Atananlar: rozetin zaten okuduğu yanıt (ek istek yok). Satıra basınca Görevler penceresi o görevde açılır; tamamlama orada yapılır.
+  let myTasks = null; // null: henüz okunmadı
+  let tasksUnreadable = false;
+  const taskPriority = { urgent: "Acil", high: "Yüksek" };
+  function taskRow(task) {
+    const late = task.dueDate && new Date(`${String(task.dueDate).slice(0, 10)}T23:59:59`) < new Date();
+    const chip = taskPriority[task.priority] ? `<span class="hof-chip hof-chip-${esc(task.priority)}">${esc(taskPriority[task.priority])}</span>` : "";
+    const facts = [task.dueDate ? `Son tarih ${HOF.formatDate(task.dueDate)}` : "", task.actorName ? `${task.actorName} tarafından` : ""].filter(Boolean).join(" · ");
+    return `<li><button type="button" class="hof-day-row${late ? " is-overdue" : ""}" data-task-row="${esc(task.id)}" data-day-kind="task" aria-haspopup="dialog">
+        <span class="hof-day-icon" aria-hidden="true"></span>
+        <span class="hof-day-text"><b>${esc(task.title)}</b><small>${esc(facts)}</small></span>
+        <span class="hof-day-side">${chip}</span>
+      </button></li>`;
+  }
+  function tasksHtml() {
+    if (!myTasks) return `<p class="hof-day-empty">${tasksUnreadable ? "Görevler okunamadı. Bağlantı gelince kendiliğinden yenilenir." : "Yükleniyor…"}</p>`;
+    const all = '<button type="button" class="hof-day-all" data-task-all>Tümünü Aç</button>';
+    const list = myTasks.length ? `<ul>${myTasks.map(taskRow).join("")}</ul>` : '<p class="hof-day-empty">Size atanmış açık görev yok.</p>';
+    return `<section class="hof-day-group" data-day-group="tasks" aria-label="Bana Atananlar"><h3>Bana Atananlar<span>${myTasks.length}</span>${all}</h3>${list}</section>`;
+  }
+  HOF.home?.side.register({
+    id: "tasks",
+    label: "Görevler",
+    order: 40,
+    count: () => myTasks?.length || "",
+    render: panel => {
+      if (!panel.hofTasks) {
+        panel.hofTasks = true;
+        panel.addEventListener("click", event => {
+          const row = event.target.closest("[data-task-row]");
+          if (row) openTasks("mine", { focus: row.dataset.taskRow });
+          else if (event.target.closest("[data-task-all]")) openTasks();
+        });
+      }
+      const html = tasksHtml();
+      if (panel.hofHtml === html && panel.firstChild) return;
+      panel.hofHtml = html;
+      HOF.swap(panel, html);
+    },
+  });
 
   // ---------- Detay paneli: işlem düğmeleri ve geçmiş ----------
   const ACTIVITY_ICONS = { note: "✎", phone: "☎", payment: "₺", "plan-entry": "₺", "account-entry": "₺", lien: "⚖", task: "✓" };
@@ -1309,7 +1356,7 @@
     // v2.1.0: aynı kaydın geçmişi yeniden yüklenirken (kendi notu, başka bilgisayardaki işlem — canlı olay) eski liste
     // yeni liste gelene kadar yerinde kalır; kutu bir an boşalıp "Yükleniyor…" yazmaz (titreme). Kayıt değişince boşalır.
     if (box.dataset.hofKey !== selected.key) {
-      box.innerHTML = '<div class="hof-activity-head"><h3>İŞLEM GEÇMİŞİ</h3></div><p class="hof-empty">Yükleniyor…</p>';
+      box.innerHTML = '<div class="hof-activity-head"><h3>İşlem Geçmişi</h3></div><p class="hof-empty">Yükleniyor…</p>';
       activityExpanded = false;
     }
     box.dataset.hofKey = selected.key;
@@ -1340,7 +1387,7 @@
       };
       const edited = item => (item.updatedAt ? ` · düzeltildi${item.updatedByName ? ` (${esc(item.updatedByName)})` : ""}` : "");
       const more = hidden ? `<p class="hof-activity-more"><button type="button" class="hof-link-button" data-more>Daha Fazla Göster (${hidden})</button></p>` : "";
-      box.innerHTML = `<div class="hof-activity-head"><h3>İŞLEM GEÇMİŞİ</h3>${result.paidTotal ? `<span>Toplam Tahsilat ${esc(HOF.formatMoney(result.paidTotal))}</span>` : ""}</div>${result.items.length ? `${more}<ol>${shown.map(item => `<li data-type="${esc(item.type)}" data-id="${esc(item.id)}"${item.type === "task" && item.priority === "urgent" && item.status !== "completed" ? ' data-urgent=""' : ""}><span class="hof-activity-icon" aria-hidden="true">${ACTIVITY_ICONS[item.type] || "•"}</span><span class="hof-activity-main"><b>${describe(item)}</b><small>${esc(item.actorName || "—")} · ${esc(HOF.formatDateTime(item.createdAt))}${edited(item)}</small></span>${itemActions(item)}</li>`).join("")}</ol>` : `<p class="hof-empty">Bu kayıtta henüz işlem yok. Yukarıdaki düğmelerle ${toolsText} ekleyebilirsiniz.</p>`}`;
+      box.innerHTML = `<div class="hof-activity-head"><h3>İşlem Geçmişi</h3>${result.paidTotal ? `<span>Toplam Tahsilat ${esc(HOF.formatMoney(result.paidTotal))}</span>` : ""}</div>${result.items.length ? `${more}<ol>${shown.map(item => `<li data-type="${esc(item.type)}" data-id="${esc(item.id)}"${item.type === "task" && item.priority === "urgent" && item.status !== "completed" ? ' data-urgent=""' : ""}><span class="hof-activity-icon" aria-hidden="true">${ACTIVITY_ICONS[item.type] || "•"}</span><span class="hof-activity-main"><b>${describe(item)}</b><small>${esc(item.actorName || "—")} · ${esc(HOF.formatDateTime(item.createdAt))}${edited(item)}</small></span>${itemActions(item)}</li>`).join("")}</ol>` : `<p class="hof-empty">Bu kayıtta henüz işlem yok. Yukarıdaki düğmelerle ${toolsText} ekleyebilirsiniz.</p>`}`;
     } catch (error) {
       if (request === activityRequest) box.innerHTML = `<p class="hof-empty">${esc(error.message)}</p>`;
     }
@@ -1353,6 +1400,7 @@
     const count = pickedImageCount();
     const label = count ? `WhatsApp (${count} Resim)` : "WhatsApp";
     if (button && button.textContent !== label) button.textContent = label;
+    button?.classList.toggle("is-picked", count > 0);
   };
   HOF.on("documents-selection", labelWhatsApp);
 
@@ -1371,6 +1419,67 @@
     if (header.nextSibling !== row) header.after(row);
     labelWhatsApp();
   }
+
+  // ---------- Kart Özeti'nin görünüş işaretleri (2.5.6 K16) ----------
+  // React'in kartına yalnız öznitelik yazılır, metnine ve düğümlerine dokunulmaz; görünüşü hof-home.css verir. Adın baş harfleri ve kaydın durumu başlıkta,
+  // kolon türünün simgesi alanda; Toplam / Ödenen / Kalan üçlüsü ancak üçünün de anlamı kesinse şerit olur. Rakamlar hücrenin kendi yazısıdır.
+  const MONEY_NAMES = {
+    total: /^(toplam|toplam tutar|genel toplam|toplam bedel|toplam ucret|toplam borc)$/,
+    paid: /^(odenen|odenen tutar|toplam odenen|tahsil edilen|tahsil edilen tutar|alinan|alinan tutar)$/,
+    rest: /^(kalan|kalan tutar|kalan borc|kalan odeme|kalan bakiye)$/,
+  };
+  /** Anlamı kesin tutar kolonları: { total, paid, rest }; biri yoksa ya da iki aday varsa null. */
+  function moneyColumns(names) {
+    const sure = new Set((HOF.insight?.()?.columns || []).filter(item => item.role === "money" && item.kind === "amount" && item.certainty === "kesin" && !item.warning).map(item => item.column));
+    const out = {};
+    for (const [part, pattern] of Object.entries(MONEY_NAMES)) {
+      const found = names.filter(name => sure.has(name) && pattern.test(HOF.fold(name)));
+      if (found.length !== 1) return null;
+      out[part] = found[0];
+    }
+    return out;
+  }
+  // Yalnız çubuğun boyu için: "68.500", "₺1.250,50", "1250.5".
+  const amountIn = text => {
+    const digits = String(text || "").replace(/[^\d.,-]/g, "");
+    const plain = digits.includes(",") ? digits.replace(/\./g, "").replace(",", ".") : /^-?\d{1,3}(\.\d{3})+$/.test(digits) ? digits.replace(/\./g, "") : digits;
+    return plain && plain !== "-" ? Number(plain) : NaN;
+  };
+  const mark = (node, name, value) => {
+    if (!node) return;
+    if (value) {
+      if (node.dataset[name] !== value) node.dataset[name] = value;
+    } else if (name in node.dataset) delete node.dataset[name];
+  };
+  function dressCard() {
+    const panel = HOF.home && HOF.selectedCase()?.panel;
+    const header = panel?.querySelector(".detail-header");
+    const grid = panel?.querySelector(".dynamic-detail-grid");
+    if (!header || !grid) return;
+    const insight = HOF.insight?.();
+    const roles = new Map((insight?.columns || []).map(item => [item.column, item.role]));
+    const cells = [...grid.children].map(node => ({ node, column: HOF.columnOf(node.querySelector(".detail-label")), text: node.querySelector(".detail-value")?.textContent.trim() || "" }));
+    const title = header.querySelector(".detail-title")?.textContent.trim() || "";
+    mark(header, "homeInitials", /^\p{L}/u.test(title) ? HOF.initials(title) : "");
+    const status = cells.find(cell => cell.column && cell.column === insight?.primary?.status) || cells.find(cell => roles.get(cell.column) === "status");
+    const label = status && /\p{L}/u.test(status.text) && status.text.length <= 24 ? status.text : "";
+    mark(header, "homeStatus", label);
+    mark(header, "homeTone", label ? HOF.chips?.tone(label) || "" : "");
+    const money = moneyColumns(cells.map(cell => cell.column));
+    for (const { node, column } of cells) {
+      mark(node, "homeRole", roles.get(column) || "text");
+      mark(node, "homeMoney", money ? Object.keys(money).find(part => money[part] === column) || "" : "");
+    }
+    const widest = money ? Math.max(...cells.filter(cell => Object.values(money).includes(cell.column)).map(cell => cell.text.length)) : 0;
+    mark(grid, "homeMoneySize", widest > 10 ? "long" : widest > 8 ? "mid" : "");
+    const amount = part => (money ? amountIn(cells.find(cell => cell.column === money[part])?.text) : NaN);
+    const [total, paid] = [amount("total"), amount("paid")];
+    // Çubuk: ödenenin toplama oranı (0–1). Hiç ödeme yoksa boş çubuk; tutarlardan biri okunamıyorsa çubuk yok.
+    const share = total > 0 && paid >= 0 ? Math.min(1, paid / total).toFixed(3) : "";
+    mark(grid, "homeMoneyBar", share && (Number(share) ? "paid" : "none"));
+    if (grid.style.getPropertyValue("--home-odenen") !== share) grid.style.setProperty("--home-odenen", share);
+  }
+  HOF.on("insight", dressCard);
 
   let selectedAtPress = "";
   document.addEventListener("pointerdown", () => (selectedAtPress = HOF.selectedCase()?.key || ""), true);
@@ -1521,6 +1630,7 @@
     HOF.onDom(() => {
       installSidebar();
       installDetailActions();
+      dressCard();
       renderActivity();
       renderCasePlan();
     });

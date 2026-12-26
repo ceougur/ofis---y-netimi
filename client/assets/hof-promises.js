@@ -54,8 +54,23 @@
   const stripRank = item => (item.state !== "upcoming" ? 0 : 4);
   const stripTitle = item => `${who(item)}${pageTag(item)}`;
   const stripOrder = items => [...items].sort((a, b) => stripRank(a) - stripRank(b) || a.days - b.days || stripTitle(a).localeCompare(stripTitle(b), "tr"));
+  // Şerit ve "Bugün" sekmesi aynı sıralı listeyi okur; on binlerce kalemde takvim değişmedikçe yeniden sıralanmaz.
+  let ordered = { source: null, items: [], overdue: [], now: [], soon: [] };
+  function board() {
+    if (ordered.source === data.items) return ordered;
+    const items = stripOrder((data.items || []).filter(onStrip));
+    ordered = {
+      source: data.items,
+      items,
+      overdue: items.filter(item => item.state === "overdue"),
+      now: items.filter(item => item.state === "today" || item.state === "month"),
+      soon: items.filter(item => item.state === "upcoming"),
+    };
+    return ordered;
+  }
 
   let loadedAt = 0;
+  let unreadable = false; // son okuma başarısız: boş takvim "iş yok" diye gösterilmez (ders 4)
   async function load() {
     const ticket = ++request;
     try {
@@ -72,10 +87,14 @@
         }
       } else data = result;
       loadedAt = Date.now();
+      unreadable = false;
       render();
       HOF.emit("dues", data);
     } catch {
       // Takvim yardımcıdır; alınamazsa şerit gösterilmez.
+      if (ticket !== request) return;
+      unreadable = true;
+      HOF.home?.side.refresh("today");
     }
   }
   // Kapanan kalem sunucu yanıtını beklemeden şeritten ve bildirimlerden düşer; ardından gelen yenileme doğrular.
@@ -103,6 +122,7 @@
     if (card.hofAway) {
       document.removeEventListener("pointerdown", card.hofAway, true);
       document.removeEventListener("keydown", card.hofAway, true);
+      window.removeEventListener("scroll", card.hofScroll, true);
     }
     card.remove();
   };
@@ -282,11 +302,16 @@
       closeCard();
     };
     card.hofAway = away;
+    // Kartı açan satır yerinden oynamadıysa (tıklamadan hemen önceki kaydırmanın geciken olayı) kart açık kalır.
+    card.hofScroll = event => {
+      if (event.target?.contains?.(pillNode) && pillNode.isConnected && Math.abs(pillNode.getBoundingClientRect().top - box.top) < 2) return;
+      closeCard();
+    };
     setTimeout(() => {
       document.addEventListener("pointerdown", away, true);
       document.addEventListener("keydown", away, true);
       // Yakalama: yeni ana ekranda sayfa değil iç alanlar (tablo, kart) kayar.
-      window.addEventListener("scroll", closeCard, { once: true, passive: true, capture: true });
+      if (card.isConnected) window.addEventListener("scroll", card.hofScroll, { passive: true, capture: true });
     }, 0);
     card.querySelector("[data-act]")?.focus({ preventScroll: true });
   }
@@ -299,7 +324,7 @@
   };
   function render() {
     const existing = document.querySelector(".hof-payment-promises");
-    const items = stripOrder((data.items || []).filter(onStrip));
+    const { items, overdue: late, now: current } = board();
     const place = stripPlace();
     if (!items.length || !place.anchor) {
       existing?.remove();
@@ -311,8 +336,8 @@
     if (existing && existing.isConnected && signature === nextSignature && place.holds(existing)) return;
     existing?.remove();
     signature = nextSignature;
-    const overdue = items.filter(item => item.state === "overdue").length;
-    const now = items.filter(item => item.state === "today" || item.state === "month").length;
+    const overdue = late.length;
+    const now = current.length;
     const soon = items.length - overdue - now;
     const shown = items.slice(0, PILL_LIMIT);
     const parts = [overdue ? `<span class="is-late">${overdue} gecikmiş</span>` : "", now ? `<span class="is-now">${now} bugün/bu ay</span>` : "", soon ? `${soon} yaklaşan` : ""].filter(Boolean).join(" · ");
@@ -362,8 +387,87 @@
     place.put(band);
   }
 
+  // ---------- Sağ sütunun "Bugün" sekmesi (2.5.6 K14) ----------
+  // Şeridin kalemleri (aynı süzgeç, aynı sıra) ve tablodaki son tarihler. Satıra basınca pilin küçük kartı (openCard) açılır; son tarih satırı kaydı açar.
+  const DAY_FIRST = 20;
+  const DAY_STEP = 100;
+  const dayLimit = {}; // bölüm → görünen satır sayısı ("Daha Fazla Göster")
+  let dayRows = new Map(); // çizilen satırın anahtarı → kalem
+  const deadlineText = item => {
+    if (item.days === 0) return "Bugün";
+    if (item.days === 1) return "Yarın";
+    return item.days < 0 ? `${Math.abs(item.days)} gün geçti` : `${item.days} gün kaldı`;
+  };
+  const deadlineOrder = items => [...items].sort((a, b) => a.days - b.days || who(a).localeCompare(who(b), "tr"));
+  function dayRow(item, key, deadline = false) {
+    const state = deadline ? (item.days < 0 ? "overdue" : item.days === 0 ? "today" : "upcoming") : item.state;
+    const kind = deadline ? "deadline" : sourceOf(item) || "table";
+    const flow = deadline ? "" : item.direction === "out" ? " is-out" : " is-in";
+    const amount = !deadline && item.amount ? `<strong>${esc(money(item.amount))}</strong>` : "";
+    return `<li><button type="button" class="hof-day-row is-${esc(state)}${flow}" data-day-key="${esc(key)}" data-day-kind="${esc(kind)}"${deadline ? "" : ' aria-haspopup="dialog"'}>
+        <span class="hof-day-icon" aria-hidden="true"></span>
+        <span class="hof-day-text"><b>${esc(who(item))}${esc(pageTag(item))}</b><small>${esc([item.label, item.dueText].filter(Boolean).join(" · "))}</small></span>
+        <span class="hof-day-side">${amount}<em>${esc(deadline ? deadlineText(item) : stateText(item))}</em></span>
+      </button></li>`;
+  }
+  function dayHtml() {
+    if (!loadedAt) return `<p class="hof-day-empty">${unreadable ? "Tahsilat Takvimi okunamadı. Bağlantı gelince kendiliğinden yenilenir." : "Yükleniyor…"}</p>`;
+    const { now, overdue, soon } = board();
+    const groups = [
+      ["now", "Bugün", now],
+      ["overdue", "Gecikmiş", overdue],
+      ["soon", "Yaklaşan", soon],
+      ["deadlines", "Son Tarihler", deadlineOrder(data.deadlines || [])],
+    ].filter(([, , items]) => items.length);
+    dayRows = new Map();
+    const stale = unreadable ? '<p class="hof-day-empty">Takvim yenilenemedi; son okunan liste gösteriliyor.</p>' : "";
+    const notes = (data.notes || []).length && groups.length ? `<p class="hof-day-note">${data.notes.map(note => esc(note)).join(" ")}</p>` : "";
+    if (!groups.length) return `${stale}<p class="hof-day-empty">Bugün için bekleyen iş yok. Vadesi gelen, geciken ve 7 gün içinde gelecek tahsilat, ödeme ve son tarihler burada görünür.</p>`;
+    return `${stale}${groups
+      .map(([id, label, items]) => {
+        const shown = items.slice(0, dayLimit[id] || DAY_FIRST);
+        const rest = items.length - shown.length;
+        const rows = shown.map((item, index) => {
+          const key = `${id}|${item.id || index}`;
+          dayRows.set(key, item);
+          return dayRow(item, key, id === "deadlines");
+        });
+        return `<section class="hof-day-group" data-day-group="${id}" aria-label="${label}"><h3>${label}<span>${items.length.toLocaleString("tr-TR")}</span></h3><ul>${rows.join("")}</ul>${rest ? `<button type="button" class="hof-day-more" data-day-more="${id}">Daha Fazla Göster (${rest.toLocaleString("tr-TR")})</button>` : ""}</section>`;
+      })
+      .join("")}${notes}`;
+  }
+  function renderDay(panel) {
+    if (!panel.hofDay) {
+      panel.hofDay = true;
+      panel.addEventListener("click", event => {
+        const more = event.target.closest("[data-day-more]");
+        if (more) {
+          const id = more.dataset.dayMore;
+          const before = dayLimit[id] || DAY_FIRST;
+          dayLimit[id] = before + DAY_STEP;
+          renderDay(panel);
+          // Odak, yeni gelen ilk satıra geçer (düğme yeniden çizimde yer değiştirir).
+          panel.querySelectorAll(`[data-day-group="${id}"] .hof-day-row`)[before]?.focus({ preventScroll: true });
+          return;
+        }
+        const row = event.target.closest("[data-day-key]");
+        const item = row && dayRows.get(row.dataset.dayKey);
+        if (!item) return;
+        if (row.dataset.dayKind !== "deadline") openCard(item, row);
+        else if (item.foreign) HOF.sessions?.select?.(item.session, { reveal: { caseKey: item.caseKey, tab: item.tab || "" } });
+        else HOF.revealRecord?.(item.caseKey, { tab: item.tab || "" });
+      });
+    }
+    const html = dayHtml();
+    if (panel.hofHtml === html && panel.firstChild) return;
+    panel.hofHtml = html;
+    HOF.swap(panel, html);
+  }
+  HOF.home?.side.register({ id: "today", label: "Bugün", order: 30, count: () => (loadedAt ? board().now.length : ""), render: renderDay });
+
   HOF.dues = { data: () => data, reload: load, reloadSoon, drop, who, actions: actionsOf, openRef };
   HOF.whenReady(() => {
+    HOF.on("dues", () => HOF.home?.side.refresh("today"));
     load();
     // Şerit özet kartlarının altında durur; ekran yeniden çizilince yerine döner.
     HOF.onDom(() => {
