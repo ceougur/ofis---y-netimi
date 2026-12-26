@@ -314,9 +314,14 @@ async function anaSay(s, ekranAdi, { bildirimli } = {}) {
 }
 
 // ---------- Tıklama yardımcıları (ana-ekran-sayim-tik.mjs, ana-ekran-sayim-modul.mjs) ----------
-// Önceki pencerenin kapanışından sonra zamanlayıcıyla gelen yenileme: yalnız kendi düğmesinde sayılır, başka tıklamaya yazılmaz.
-const GECIKMELI = [{ istek: /\/api\/workspace\/getting-started\b/, sahip: /getting|gs-/i }];
-const istekOzeti = (list, sahip = "") => [...new Set(list.filter(i => !GECIKMELI.some(g => g.istek.test(i.satir) && i.satir.startsWith("GET") && !g.sahip.test(sahip))).map(i => `${i.satir} → ${i.kod}`))].sort();
+// Zamanlayıcıyla ya da önbelleğe göre gelen istekler: yalnız kendi düğmesinde sayılır, başka tıklamaya yazılmaz. (Başlarken'in pencere kapanınca yenilenmesi; WhatsApp süre
+// uyarısı; belge önizlemesinin resmi — tarayıcı resmi bellekte tutuyorsa istek çıkmaz, pencerenin açıldığı ayrıca yazılır.)
+const GECIKMELI = [
+  { istek: /^GET \/api\/workspace\/getting-started\b/, sahip: /getting|gs-/i },
+  { istek: /\/whatsapp\/connection\/expiry-notice\b/, sahip: /whatsapp/i },
+  { istek: /^GET \/api\/workspace\/documents\/[^/]+\/file\b/, sahip: /^(?!\[doc-view)/ },
+];
+const istekOzeti = (list, sahip = "") => [...new Set(list.filter(i => !GECIKMELI.some(g => g.istek.test(i.satir) && !g.sahip.test(sahip))).map(i => `${i.satir} → ${i.kod}`))].sort();
 async function acilanlar(s) {
   const out = [];
   for (const p of s.iz.acilan.splice(0)) {

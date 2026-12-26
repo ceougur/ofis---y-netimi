@@ -106,6 +106,8 @@ export async function tikSay(s, { hazirla, yalniz }, yardim) {
       if (!yalniz) await s.bosalt();
       s.iz.istekler.length = 0; s.iz.hatalar.length = 0;
       await satir.locator("td").nth(1).click({ timeout: 2500 }).catch(() => {});
+      await s.dur(200, 6000);
+      await s.clock.runFor(700).catch(() => {});
       await s.dur(300, 6000);
       const { yer } = await oku();
       kayitlar.push({ kimlik: "tablo satırı", ad: "ikinci satır", erisim: "", kez: 1, sonuc: [`ekran: ${yer.join(" · ")}`, ...s.iz.hatalar], istekler: istekOzeti(s.iz.istekler) });

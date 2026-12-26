@@ -5,7 +5,7 @@ export function sayfaKitapligi() {
   if (window.__sayim) return;
   const KIMLIKLI = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g;
   // Rastgele kimlikler ve kayıt anları (gerçek saatle damgalananlar var: belge, yedek, oturum) her koşuda değişir; sabit yazıya çevrilir.
-  const duz = s => String(s ?? "").replace(KIMLIKLI, "<kimlik>").replace(/\b(oturum|serbest|ofis)-[0-9a-f]{8,}\b/g, "$1-<kimlik>").replace(/\b\d{2}\.\d{2}\.\d{4}[ ,·]+\d{2}:\d{2}(:\d{2})?/g, "<an>").replace(/\b(\d+ (sn|saniye|dk|dakika|saat|gün) önce|az önce|dün|şimdi)(?![\p{L}])/gu, "<ne kadar> önce").replace(/\s+/g, " ").trim();
+  const duz = s => String(s ?? "").replace(KIMLIKLI, "<kimlik>").replace(/\b(oturum|serbest|ofis)-[0-9a-f]{8,}\b/g, "$1-<kimlik>").replace(/\b\d{2}\.\d{2}\.\d{4}[ ,·]+\d{2}:\d{2}(:\d{2})?/g, "<an>").replace(/\b(\d+ (sn|saniye|dk|dakika|saat|gün) önce|az önce|dün|şimdi)(?![\p{L}])/gu, "<ne kadar> önce").replace(/[^\s"“”]*ana-ekran-sayim-[A-Za-z0-9]{6}[^\s"“”]*/g, "<klasör>").replace(/\s+/g, " ").trim();
   const DENETIM = "button,a[href],input:not([type=hidden]),select,textarea,[role=button],[role=tab],[role=menuitem],[role=menuitemradio],[role=option],[role=scrollbar],summary,[contenteditable=true],th";
   // Kimlik sayılmayan nitelikler: React'in yeri, geçici imza, ton, görünürlük durumu.
   const SAYILMAZ = new Set(["data-loc", "data-hof-ui", "data-signature", "data-tone", "data-hof-show", "data-hof-ready", "data-sayim", "data-shown", "data-hof-search", "data-stamp", "data-title", "data-tip", "data-hof-title"]);
