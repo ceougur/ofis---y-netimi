@@ -364,6 +364,11 @@ try {
     const pills = () => admin.evaluate(() => [...document.querySelectorAll(".hof-payment-pill:not([aria-hidden])")].filter(node => node.textContent.includes("Çek Sahibi Ahmet")).length);
     await admin.waitForFunction(() => [...document.querySelectorAll(".hof-payment-pill:not([aria-hidden])")].some(node => node.textContent.includes("Çek Sahibi Ahmet")), null, { timeout: 10000 });
     ok((await pills()) === 1, "vadesi bugün olan çek şeritte (yeniden açmadan geldi)");
+    // 2.5.6: şerit artık kendi kabında; zil sayısı pilden 0,3 sn sonra yenilenir (2.5.5'te 0,02 sn; ölçüldü). "Önceki" sayı, zil bu çeki sayınca okunur.
+    await admin.waitForFunction(() => {
+      const list = window.HOF.alerts.list();
+      return list.some(item => item.title === "Çek Sahibi Ahmet") && document.querySelector(".hof-bell-badge")?.textContent === String(list.length);
+    }, null, { timeout: 5000 });
     const bellBefore = Number(await admin.evaluate(() => document.querySelector(".hof-bell-badge")?.textContent || "0"));
     await admin.evaluate(() => [...document.querySelectorAll(".hof-payment-pill:not([aria-hidden])")].find(node => node.textContent.includes("Çek Sahibi Ahmet")).click());
     await admin.click('.hof-payment-action-card [data-act="pay"]');
