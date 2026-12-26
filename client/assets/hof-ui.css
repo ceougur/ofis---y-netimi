@@ -6033,8 +6033,7 @@ body:not(.hof-free-mode) .category-bar:not(:has(> .category-tabs:not(.hof-catego
 
 /* ---------- 2.0.2: durum/kategori renkleri ve satır sıklığı (hof-chips.js) ----------
  * Renkli nokta + tonlu yazı: hücrenin metni React'in bıraktığı gibi kalır; yalnız data-tone yazılır. */
-.dynamic-table td[data-tone],
-.detail-value[data-tone] {
+:where(.dynamic-table td[data-tone], .detail-value[data-tone]) { /* özgüllüksüz: aşağıdaki renkler geçerli olsun (2.5.6) */
   --hof-tone: #6b7a75;
   --hof-tone-bg: #eef1ef;
 }

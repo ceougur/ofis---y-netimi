@@ -78,7 +78,7 @@
     const scoped = tab ? all.filter(row => { const sheet = String(row.__sheet || "").trim(); return sheet === tab || sheet.startsWith(`${tab} › `); }) : all;
     const dataSample = (scoped.length ? scoped : all).slice(0, SAMPLE);
     const names = dataSample.length ? heads.map(th => HOF.columnOf(th)) : null;
-    const signature = `${heads.map(th => th.textContent).join("|")}#${dataSample.length || rows.length}#${HOF.data?.at || 0}#${tab}#${Math.round(table.closest(".dynamic-table-wrap")?.clientWidth || 0)}`;
+    const signature = `${heads.map(th => th.textContent).join("|")}#${dataSample.length || rows.length}#${HOF.data?.at || 0}#${tab}#${Math.round(table.closest(".dynamic-table-wrap")?.clientWidth || 0)}#${(HOF.home && HOF.chips?.key()) || ""}`;
     if (signature === sizedFor && table.classList.contains("hof-sized")) return;
     sizedFor = signature;
     const sample = rows.slice(0, SAMPLE);
@@ -87,9 +87,14 @@
     const cellFont = cellStyle ? `${cellStyle.fontWeight} ${cellStyle.fontSize} ${cellStyle.fontFamily}` : "11px sans-serif";
     const headFont = `${headStyle.fontWeight} ${headStyle.fontSize} ${headStyle.fontFamily}`;
     const headSpacing = parseFloat(headStyle.letterSpacing) || 0;
+    // 2.5.6: iç boşluk ve büyük harf yeni ekranda stilden okunur; durum hapı / nokta / baş harf de yer ister.
+    const upper = headStyle.textTransform === "uppercase";
+    const inner = node => (node ? parseFloat(getComputedStyle(node).paddingLeft) + parseFloat(getComputedStyle(node).paddingRight) + 4 : 0);
+    const pads = HOF.home ? [Math.max(inner(heads[0]), inner(sample[0]?.cells[0])), inner(heads[1])] : [50, 32];
+    const extra = HOF.home && HOF.chips ? HOF.chips.width : () => 0;
     const widths = heads.map((th, c) => {
-      const label = th.textContent.trim().toLocaleUpperCase("tr-TR");
-      const pad = c === 0 ? 50 : 32;
+      const label = upper ? th.textContent.trim().toLocaleUpperCase("tr-TR") : th.textContent.trim();
+      const pad = pads[c === 0 ? 0 : 1];
       const headNeed = textWidth(label, headFont) + label.length * headSpacing + pad;
       const font = rows[0]?.cells[c]?.querySelector("strong") ? cellFont.replace(/^\d+/, "700") : cellFont;
       const texts = names
@@ -100,8 +105,11 @@
           });
       const values = texts.map(text => (text ? textWidth(text.length > 80 ? text.slice(0, 80) : text, font) : 0)).sort((a, b) => a - b);
       // Hücrelerin %90'ı sığsın (tek bir çok uzun değer kolonu şişirmesin).
-      const p90 = values.length ? values[Math.min(values.length - 1, Math.floor(values.length * 0.9))] : 0;
-      return Math.round(Math.min(MAX, Math.max(c === 0 ? FIRST_MIN : MIN, headNeed, p90 + pad)));
+      const most = values.length ? values[Math.min(values.length - 1, Math.floor(values.length * 0.9))] : 0;
+      // 2.5.6: en uzun değer öbürlerinden pek uzun değilse ("Ümraniye" ile "Üsküdar") kolon ona göre açılır, kesilmez.
+      const longest = values[values.length - 1] || 0;
+      const p90 = HOF.home && longest <= most * 1.35 ? longest : most;
+      return Math.round(Math.min(MAX, Math.max(c === 0 ? FIRST_MIN : MIN, headNeed, p90 ? p90 + pad + extra(HOF.columnOf(th)) : 0)));
     });
     const saved = savedWidths(heads);
     heads.forEach((th, c) => {

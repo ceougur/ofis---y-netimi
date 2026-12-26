@@ -177,6 +177,19 @@
     original: element => (state.has(element) ? textState(element).original : element.textContent.trim()),
     // Öğenin metnini değiştirir; desired(asılMetin) → yazılacak metin ya da asıl metne dönmek için null.
     write: (element, desired) => writeText(element, desired),
+    // 2.5.6 (hof-sessions.js, hof-tabs.js): ofisin yazdığı başlık ("" = değiştirilmedi); yuvanın hâli (öğe yoksa null; locked: neden değiştirilemediği);
+    // öğesi gizli başlığın düzenleyicisi verilen düğmenin altında açılır.
+    manual: key => profile?.labels?.[key] || "",
+    slot: key => {
+      const slot = SLOTS.find(item => item.key === key);
+      if (!slot || !slotElement(slot, new Map())) return null;
+      return { manual: HOF.labels.manual(key), locked: slot.when && !slot.when() ? "Çok sekmede tablo başlığı sekmenin adıdır" : "" };
+    },
+    edit: (key, anchor) => {
+      const slot = SLOTS.find(item => item.key === key);
+      const element = slot && slotElement(slot, new Map());
+      if (element) openLabelEditor(slot, element, anchor);
+    },
   };
 
   function writeText(element, desired) {
@@ -232,6 +245,12 @@
       if (!element.classList.contains("hof-label-slot")) element.classList.add("hof-label-slot");
       // v2.0.10: tablonun üstündeki "N kayıt · N kolon" satırı gizlidir; kalemle kendi açıklamasını yazan ofiste görünür.
       if (slot.key === "table.subtitle") element.classList.toggle("hof-meta-custom", Boolean(profile?.labels?.[slot.key]));
+      // 2.5.6: yeni ana ekranda Sekmeler Başlığı da yalnız değiştirilmişse görünür; kısalırsa ipucunda okunur.
+      if (slot.key === "categories.title" || slot.key === "table.subtitle") {
+        const manual = profile?.labels?.[slot.key] || "";
+        element.classList.toggle("hof-label-custom", Boolean(manual));
+        if (HOF.home && element.title !== manual) element.title = manual;
+      }
       // Birden çok sekmede tablo başlığı sekmenin adıdır; kalem yalnızca başlık değiştirilebildiğinde görünür.
       if (manage && (!slot.when || slot.when())) ensurePencil(element, slot);
       else element.querySelector(":scope > .hof-label-pencil")?.remove();
@@ -340,7 +359,7 @@
     document.querySelector(".hof-label-editor")?.remove();
   }
 
-  function openLabelEditor(slot, element) {
+  function openLabelEditor(slot, element, anchor = null) {
     closeLabelEditor();
     const meta = profile?.slots?.[slot.key] || { max: 80, name: "Başlık" };
     const original = HOF.labels.original(element);
@@ -359,7 +378,7 @@
        </div>`,
     );
     document.body.appendChild(editor);
-    const rect = element.getBoundingClientRect();
+    const rect = (anchor || element).getBoundingClientRect();
     const width = Math.min(360, window.innerWidth - 24);
     editor.style.width = `${width}px`;
     editor.style.left = `${Math.max(12, Math.min(rect.left, window.innerWidth - width - 12))}px`;
@@ -391,7 +410,7 @@
       if (event.key === "Escape") {
         event.stopPropagation();
         closeLabelEditor();
-        element.querySelector(".hof-label-pencil")?.focus();
+        (anchor || element.querySelector(".hof-label-pencil"))?.focus();
       } else if (event.key === "Enter" && event.target === input && !(input.tagName === "TEXTAREA" && event.shiftKey)) {
         // Yalnızca yazı alanında: düğmelerde (İptal, Varsayılana dön) Enter o düğmeye basar.
         event.preventDefault();
@@ -649,7 +668,7 @@
     strip.className = `hof-summary${cards.length ? "" : " is-empty"}`;
     strip.innerHTML = cards
       .map(
-        card => `<button type="button" class="hof-summary-card ${card.tone ? `is-${card.tone}` : ""}" data-kpi="${card.id}" title="Ayrıntılar ve nasıl hesaplandığı">
+        card => `<button type="button" class="hof-summary-card ${card.tone ? `is-${card.tone}` : ""}" data-kpi="${card.id}" title="${HOF.home ? esc(`${card.label}: ${card.value}${card.help ? ` · ${card.help}` : ""}`) + "\n" : ""}Ayrıntılar ve nasıl hesaplandığı">
           <span class="hof-summary-icon" aria-hidden="true">${icon(card.icon, 16)}</span>
           <span class="hof-summary-label">${esc(card.label)}</span><strong class="hof-summary-value" title="${esc(card.value)}">${esc(card.value)}</strong><small class="hof-summary-help">${esc(card.help)}</small>
         </button>`,

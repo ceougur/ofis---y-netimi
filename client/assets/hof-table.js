@@ -425,7 +425,25 @@
     if (wrap.scrollTop) wrap.scrollTop = 0;
   }
 
+  // 2.5.6: alt satırdaki kayıt sayısı. Arayüzün "Gösterilen 3 / 44 kayıt" satırı yeni ekranda gizlidir; arama / süzgeç açıkken kaç kaydın eşleştiği ve
+  // sayfalama çıkmayan kısa tabloda kayıt sayısı buradan okunur.
+  function showCount(pager) {
+    const slot = HOF.home?.slot("foot");
+    if (!slot) return;
+    const found = /([\d.]+)\s*\/\s*([\d.]+)/.exec(document.querySelector(".cases-panel > .panel-footer > span")?.textContent || "");
+    const text = !found ? "" : found[1] !== found[2] ? `${found[2]} kayıttan ${found[1]} kayıt eşleşti` : pager ? "" : `${found[2]} kayıt`;
+    let line = document.getElementById("hof-foot-count");
+    if (!text) return line?.remove();
+    if (!line) line = HOF.el("span", { id: "hof-foot-count", class: "hof-foot-count", role: "status" });
+    if (line.textContent !== text) line.textContent = text;
+    if (pager ? line.nextElementSibling !== pager : slot.lastElementChild !== line) slot.insertBefore(line, pager);
+  }
+
   function paginate() {
+    drawPager();
+    showCount(document.getElementById("hof-pager"));
+  }
+  function drawPager() {
     const table = document.querySelector(".dynamic-table");
     const wrap = table?.closest(".dynamic-table-wrap");
     let pager = document.getElementById("hof-pager");
