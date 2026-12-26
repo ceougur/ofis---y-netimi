@@ -110,6 +110,9 @@ Koruyan test bugün var: `test/e2e/senaryo-dokunmadan-genel.mjs` (alt başlık, 
 8. HIZ: açılış ve kayıt seçme, büyük veride önce / sonra.
 9. MODÜL VE SEKME SAYIMI (Ş8): 152 denetimin sayımı yalnız ana ekranı kapsıyor. Kod başlamadan ÖNCE bugünkü programdan ikinci liste çıkarılır: sol menünün 12 kalemi, Haciz Uyarıları ve Ayarlar, her modülün içindeki bütün sekmeler, raporlar ve açılan pencereler; üç yetki için ayrı. Yeni ekranda her biri tıklanır, doğru başlıkla ve dolu açılır, hata yazmaz. Eksik = 0. Yeni kutular ile Bugün sekmesinin bağları da tıklanır.
 10. HESAP AYNI (Ş9): (a) `git diff v2.5.5` → son aday: hesap kodunda değişiklik 0 satır; (b) aynı veriyle eski ve yeni ekran: cari bakiyeleri, Gecikmiş, taksit Kalan'ları, kasa, banka, stok, mizan ve bütün raporların toplamları kuruşu kuruşuna aynı, fark 0; (c) her kutudaki sayı, tıklanınca açılan modüldeki sayıyla aynı; (d) kâhin, mutabakat ve güvenilirlik testleri beklentisi DEĞİŞMEDEN geçer.
+11. İKİ GÖZ (Ş10, kullanıcı istedi): son adayda, yayından ÖNCE, birbirinin raporunu ve yazanın notlarını görmeyen iki yeni ajan. İkisi de aynı veriyle 2.5.5'i ve adayı yan yana açar.
+   Birinci göz ana ekrandan yürür (her düğme, sekme, kutu, sayı, yazı; §3–§3c'nin her satırı, her yetki). İkinci göz günlük işten yürür (prensip §10 listesi, her modülün içi) ve listeye bakmadan önce KENDİ listesini çıkarır.
+   Çıktı: satır satır "eskide var / yenide var / aynı bilgi / aynı sonuç" tablosu. Eksik ya da farklı satır 0 olmadan yayın yok; bulunan her fark ana oturumda yeniden üretilir.
 
 ## 6. Açık kalanlar
 - Yönetici olmayan kullanıcının ekranı ÇİZİLMEDİ: kutular yerine ne görecek → kullanıcıya sorulacak.
