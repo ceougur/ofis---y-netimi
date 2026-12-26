@@ -76,13 +76,11 @@
     if (!response.ok) throw new Error(String(response.status));
     const bitmap = await createImageBitmap(await response.blob());
     const scale = Math.min(1, THUMB_SIDE / Math.min(bitmap.width, bitmap.height));
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
-    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    // Ekrana bağlı olmayan tuval; tarayıcı tanımıyorsa simge kalır.
+    const canvas = new OffscreenCanvas(Math.max(1, Math.round(bitmap.width * scale)), Math.max(1, Math.round(bitmap.height * scale)));
     canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
     bitmap.close();
-    const small = await new Promise(resolve => canvas.toBlob(resolve, "image/webp", 0.82));
-    if (small) keepThumb(id, URL.createObjectURL(small));
+    keepThumb(id, URL.createObjectURL(await canvas.convertToBlob({ type: "image/webp", quality: 0.82 })));
   }
   function showThumb(id) {
     const holder = document.querySelector(`#hof-documents [data-doc-thumb="${CSS.escape(id)}"]`);
