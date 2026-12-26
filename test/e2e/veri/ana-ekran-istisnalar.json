@@ -35,8 +35,8 @@
   {
    "ad": "Tarih",
    "neden": "Tarih üst satırda cümle düzeninde.",
-   "satir": "^(?:bilgi: üst “tarih”|yazı): (\\d+) ARALIK 2026 PAZARTESİ$",
-   "karsilik": "$1 Aralık 2026"
+   "satir": "^(?:bilgi: üst “tarih”|yazı): (\\d+) \\p{Lu}+ (\\d{4}) \\p{Lu}+$",
+   "karsilik": "$1 \\p{L}+ $2"
   },
   {
    "ad": "Operasyon Merkezi yazısı",
