@@ -1,0 +1,76 @@
+# Yeni ana ekrana geçiş planı
+
+Durum (26.12.2026): tasarım seçildi, KOD YAZILMADI. Hangi sürüme gireceğini kullanıcı seçer. Dayanak: `../2.5.6-IS-LISTESI.md` F2 (kullanıcının sözleri AYNEN, Ş1–Ş5).
+Kullanıcının ölçüsü (AYNEN): "Mevcut kullananlar bilgileri kaybolmadan geçebilecek mi en önemlisi o. Tüm özelliklerin butonların bağlanması falan gerekiyor kusursuzca"
+
+## 1. Üç ilke
+1. DÜĞME TAŞINIR, YENİDEN YAZILMAZ. Bugünkü düğme (kimliği, sınıf adı, tıklanınca çalışan kodu) yeni yerine konur. Yeni düğme yalnız bugün olmayan iş için yazılır (Bugün sekmesi, dört yeni kutu).
+2. VERİYE DOKUNULMAZ. Veri tabanı düzeni, kayıt / kaydetme istekleri ve yedek düzeni değişmez; bu iş göç (şema) içermez. Yeni kutuların sayıları yalnız OKUNUR.
+3. KİŞİSEL AYARIN ANAHTARI DEĞİŞMEZ. Kolon sırası, genişliği, gizli / sabit kolon, sık görünüm, küçültülmüş kutular, değiştirilmiş menü / başlık adları, son açılan sayfa, rapor dönemleri aynı adla okunur.
+
+## 2. Güncellemede bilgi neden kaybolmaz (yayındaki 2.5.5'te koddan okundu)
+- Program dosyaları ile veri ayrı klasörlerde durur; güncelleme yeni sürümü kendi klasörüne açar, veri klasörünü değiştirmez.
+- Her güncellemeden önce ofisin veri dosyası yedeklenir (`guncelleme-oncesi-<sürüm>`). Yedek ALINAMAZSA güncelleme kurulmaz, eski sürüm çalışmayı sürdürür (`server/lib/update-orchestrator.mjs:306-311`).
+- Yeni sürüm açılmazsa program eski sürüme döner; veri tabanı düzeni büyümüşse o yedeğe döner (aynı dosya, `trial`).
+- İkinci şirketin yedeği de alınır; onun yedeği alınamazsa güncelleme durmaz, şema kapısı şirketi korur (2.5.0 BS-7). Bu iş göç içermediği için o yol da işlemez.
+- Kalıcı testler: `test/update-flow.test.mjs`, `test/guncelleme-gercek.test.mjs` (Linux ve Windows, her push).
+
+## 3. Bugünkü düğmelerin yeni yeri
+Sayım: `envanter.mjs`, çalışan 2.5.5, yönetici, kayıt seçili, 1920 × 1080 → tablo satırları dışında 152 görünür denetim. Üstüne gelince / tıklanınca açılanlar: `envanter2.mjs`.
+
+| Bugün | Yeni ekranda | Ne değişiyor |
+| --- | --- | --- |
+| Sol menünün 12 kalemi, rozetler | Solda, aynı sırada | Her ekran boyunda AYNI dar sütun: simge üstte, ad altında (Ş5). Ekran alçaldıkça yalnız simge küçülür |
+| Ayarlar (veri yükleme, sayfalar, bağlı tablo) | Sol menünün son kalemi | Yeri aynı, görünüşü menüyle bir |
+| Kullanıcı menüsü (Profil, Parola, Yönetim, Başlarken, Çıkış) | Sol altta | Aynı menü açılır |
+| Şirket seçici, tarih | Üst satır, solda | Şirket solda kararı aynen (Anayasa) |
+| Hızlı arama (Ctrl+K, Ctrl+Shift+F, Enter ilk sonuca git) | Üst satır | Kısayollar aynen |
+| Rapor Al, + Yeni, bildirim zili | Üst satır, sağda | Aynı |
+| Anlık Durum'u küçült | "Kutuları Küçült" | Bugün adsız ok; adı yazılır. Kişinin son seçimi hatırlanır (aynı anahtar) |
+| Beş kutu (Nakit Kasa, Gerçek Banka, Toplam Alacak, Toplam Borç, Kritik Stok) | Üstte, renkli | Tıklayınca açılan aynı |
+| — | Fatura, Çek / Senet, Taksitler kutuları | YENİ, yalnız okur; tıklayınca o modül açılır |
+| Tahsilat Takvimi (gecikmiş, bugün, yaklaşan) | Kutuların altında tek satır + "Bugün" sekmesi | Hepsi "Bugün"de; her kart bugünkü gibi kaydı açar |
+| Ödenen Toplamı, Teslim Tarihi özetleri | Tablonun alt satırı | Tıklanınca bugünkü ayrıntı açılır |
+| Sayfa düğmeleri, + Sayfa (Excel, Google Sheets, Boş), sayfa adını değiştir | Tablonun başındaki sayfa seçici | Aynı menü; tek sayfada da seçici durur |
+| Sekmeler, sekme adını değiştir / sil | Sayfa seçicinin yanında | Çok sekmede bugünkü gibi yana kayar |
+| Tabloda ara, Veri Sağlığı (rozetli), Verileri Yenile, Sık Görünüm, Dışa Aktar, + Yeni Kayıt | Tablonun başında | Bugün de simge olanlar simge kalır; dar ekranda Dışa Aktar da simge olur |
+| Kolon başlığı: + Ekle, Sırala, Sil; sürükleyerek genişletme, çift tık otomatik | Aynı yerde | Aynı kod |
+| Satırda Değeri düzenle, Kaydı sil | Aynı yerde | Aynı kod |
+| Yana kaydırma okları, sayfa numaraları, "1–20 / 44 kayıt" | Tablonun altında | Kolonlar hiçbir boyda sıkışmaz; sığmayınca yana kayar |
+| Kart: WhatsApp, Not, Telefon, Görev, Belge, Düzenle | Sağda "Kart Özeti" sekmesi | Aynı düğmeler |
+| Kartta kolon adı kalemleri, Kayıt Adını Değiştir | Aynı yerde, üstüne gelince | Aynı kod |
+| Belgeler: + Belge Ekle, Yan Yana Gör, önizle, yazdır, indir, sil, WhatsApp seçim kutusu | Kart Özeti › Belgeler | Resimde dört iş üç nokta düğmesinde, dosyada yan yana |
+| İşlem Geçmişi: düzelt, sil | Kart Özeti › İşlem Geçmişi | Aynı |
+| Başlarken adımları | Sağda "Başlarken" sekmesi, yalnız adım kaldıkça | Excel yüklenince kaybolmaz (bugün kayboluyor); Gizle aynen |
+| Sol alttaki durum kartı (Senkron aktif, dosya adı, kayıt · kolon) | Sayfa seçicinin açılan menüsünde | Bugün de düğmesi yok, yalnız bilgi |
+| Lisans / deneme şeridi (Lisans Ekranını Aç, gizle) | Bugünkü yeri: ekranın en üstü | Aynı kod |
+| Menü, başlık ve sekme adlarını değiştirme kalemleri | Adın üstüne gelince | Değiştirilmiş adlar aynen gelir |
+| Sayfa altındaki "Kaynak özeti" oku ve "Arayüz tabloya göre inşa edildi › Tabloyu değiştir" | KALKAR, iş kaybolmaz | İkisi de Ayarlar penceresini açıyor; Ayarlar menüde |
+| Tabloya / Menüye Atla (klavye) | Aynı | Aynı kod |
+
+## 4. Nasıl bozulur? (testler bu listeden çıkar)
+1. Kolonlarını sıralamış, gizlemiş, genişletmiş, menü adını değiştirmiş ofis güncellenir → ayarların biri başa döner.
+2. Bir düğme taşınır ama tıklanınca bir şey olmaz; ya da iki kez çalışır (iki kayıt, iki WhatsApp iletisi).
+3. Yönetici olmayan kullanıcı para kutularını görür (bugün Anlık Durum yalnız yöneticide). Yetkisi olmayan modülün kutusu ya da menüsü çıkar.
+4. Düzenlenen ama kaydedilmemiş kart, sekme değişince (Kart Özeti → Bugün) kaybolur.
+5. Menü adı uzun yazılmıştır ("Taksitli Satışlar ve Tahsilat"); 12 sekmeli Excel; 40 kolonlu tablo; tutar kolonu hiç olmayan tablo.
+6. Excel hiç yüklenmemiş ofis; yalnız Google Sheets bağlı ofis; boş sayfa; iki şirket arasında geçiş; yıl sonu devri sürerken açılan ekran.
+7. Küçük ekran, %125 / %150 büyütülmüş Windows, iki ekranlı bilgisayar, telefon (mobil özet ayrı ölçülür).
+8. İki kişi aynı kaydı açıkken biri değiştirir → kart ve kutular yenilenir mi?
+9. Büyük veride açılış yavaşlar: üç yeni kutunun sayısı (ders 47, 53).
+10. Güncelleme sırasında açık kalmış eski ekran yeni sunucuya istek atar.
+
+## 5. "Kusursuz" nasıl kanıtlanır (kabul koşulları)
+1. DÜĞME SAYIMI: `envanter.mjs` eski ve yeni ekranda koşar; bugünkü her denetim yeni ekranda bulunur, görünür, tıklanır ve AYNI isteği gönderir. Eksik = 0. Kalkan iki kutu listede adıyla durur.
+2. İKİZ DENEME (prensip §2 2c): aynı günlük iş (kişi gir → cari → fatura → taksit → tahsilat → kasa → belge → not → WhatsApp → rapor) biri eski biri yeni ekranda iki kopyada yürür; iki veri tabanı satır satır aynı çıkar.
+3. GÜNCELLEME DENEMESİ: 2.5.5'in gerçek koduyla üretilmiş, kişisel ayarları değiştirilmiş ofis (iki şirket, üç kullanıcı) yeni sürüme güncellenir; bütün kayıtlar ve bütün ayarlar aynı okunur. Geri dönüş de denenir.
+4. BUGÜNKÜ EKRAN TESTLERİ: 217 dosyanın hepsi yeni ekranda koşar. Beklentisi değişen test tek tek, nedeniyle yazılır; silinen test yok.
+5. DOKUNMADAN KAYDET: bütün düzenleme pencereleri (prensip §2 2a).
+6. EKRAN BOYLARI: `sinir.mjs` 14 boy (1280 × 600 – 2560 × 1300): menü hepsinde aynı, modül adı 13 / 13, kesik tutar yok, kırpılmış düğme yok. Çizimde bugün 0 kusur; aynı ölçü kodda da tutulur.
+7. YETKİ: yönetici, muhasebe, personel; her biri için sayım ve ekran görüntüsü.
+8. HIZ: açılış ve kayıt seçme, büyük veride önce / sonra.
+
+## 6. Açık kalanlar
+- Yönetici olmayan kullanıcının ekranı ÇİZİLMEDİ: kutular yerine ne görecek → kullanıcıya sorulacak.
+- Telefon görünümü ve renkli kutuların koyu / açık okunurluğu kodda ölçülecek.
+- Sürüm: ÖNERİ 2.5.6'ya değil hemen ardından ayrı sürüme (2.5.7). Neden: ekranın tamamı değişiyor; 2.5.6 müşterilerin ilk gerçek yıl sonu devirlerinin sürümü. İkisi birlikte çıkarsa bir sorunun hangisinden geldiği geç anlaşılır.

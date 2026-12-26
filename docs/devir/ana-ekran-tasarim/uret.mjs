@@ -10,7 +10,7 @@ mkdirSync(`${H}/cikti`, { recursive: true });
 const { chromium } = createRequire(`${R}/package.json`)("playwright"); const b = await chromium.launch();
 for (const h of hangi) {
   const m = await import(`./${h}.mjs`);
-  const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>${m.ad}</title><style>${font}body{margin:0}${ortakCss}${m.css}.kok{width:100%;height:100vh}</style></head><body><div class="kok ${m.sinif || h[0]}">${m.govde()}</div></body></html>`;
+  const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>${m.ad}</title><style>${font}body{margin:0}${(m.uyarla || (x => x))(ortakCss + m.css)}.kok{width:100%;height:100vh}</style></head><body><div class="kok ${m.sinif || h[0]}">${m.govde()}</div></body></html>`;
   writeFileSync(`${H}/cikti/${h}.html`, html);
   for (const [w, y] of boylar) {
     const c = await b.newContext({ viewport: { width: w, height: y }, deviceScaleFactor: olcek, locale: "tr-TR" }), p = await c.newPage(); const er = []; p.on("pageerror", e => er.push(e.message));
