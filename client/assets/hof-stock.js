@@ -135,7 +135,8 @@
     HOF.emit("stock-changed", { itemId: data.id });
   };
 
-  function open(itemId = "") {
+  // fresh (2.5.6): ana ekranın kutusundan süzgeçsiz açılır; menüden açılışta son süzgeç durur.
+  function open(itemId = "", { fresh = false } = {}) {
     if (!HOF.can("stock.view")) return HOF.toast(`${moduleName()} için yetkiniz yok.`, { type: "error" });
     // v2.0.14: pencere DOM'dan kaldırıldıysa (kapanışı haber vermeden) referans bayattır; yeniden açılır.
     if (modal && !document.body.contains(modal.node)) modal = null;
@@ -143,6 +144,7 @@
       if (itemId) loadItem(itemId);
       return;
     }
+    if (fresh) Object.assign(view, { q: "", category: "", state: "all", list: null });
     modal = HOF.modal({
       title: moduleName(),
       eyebrow: "OPERASYON",
@@ -580,6 +582,7 @@
     }
     const badge = document.querySelector('[data-badge="stock"]');
     if (badge) badge.textContent = alerts.length ? String(alerts.length) : "";
+    HOF.emit("stock-alerts", alerts.length);
     if (!alerts.length) return;
     // 2.4.3 (keşif B8): gün kullanıcı başına sunucuda tutulur (yeni oturum / başka bilgisayar bildirimi yinelemez); tarayıcıdaki kayıt yalnız aynı
     // gün sunucuya yeniden sormamak içindir (yerel gün, UTC değil).

@@ -306,7 +306,8 @@
 
   // ---------- Pencere ----------
   const body = () => modal?.dialog.querySelector("[data-plans]");
-  function open(planId = "") {
+  // fresh (2.5.6): ana ekranın kutusundan süzgeçsiz açılır; menüden açılışta son süzgeç durur.
+  function open(planId = "", { fresh = false } = {}) {
     if (!HOF.can("plans.view")) return HOF.toast(`${moduleName()} için yetkiniz yok.`, { type: "error" });
     // v2.0.14: pencere DOM'dan kaldırıldıysa (kapanışı haber vermeden) referans bayattır; yeniden açılır.
     if (modal && !document.body.contains(modal.node)) modal = null;
@@ -314,6 +315,7 @@
       if (planId) loadPlan(planId);
       return;
     }
+    if (fresh) Object.assign(view, { q: "", group: "", subgroup: "", status: "active", list: null });
     modal = HOF.modal({
       title: moduleName(),
       eyebrow: "OPERASYON",

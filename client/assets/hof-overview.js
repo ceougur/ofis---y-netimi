@@ -79,8 +79,99 @@
     collapse: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>',
     expand: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>',
     warn: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.01"/></svg>',
+    // 2.5.6: üst satırdaki küçültme düğmesi (yeni ana ekran).
+    up: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 14.5 5-5 5 5"/></svg>',
+    down: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>',
     spark: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg>',
   };
+
+  // ---------- Sekiz kutu (2.5.6, yeni ana ekran) ----------
+  // Fatura, Çek / Senet ve Taksitler kutuları yeni hesap yapmaz: menü rozetlerinin yanıtını (hof-workspace.js "badges" olayı) ve takvimi okur. Rozetlerde
+  // olmayan tek sayı (bütün açık satış faturalarının kalanı) için bir istek vardır; kutulardan ve rozetlerden SONRA, arka planda gider. Kutudaki sayı,
+  // tıklanınca açılan penceredeki sayıdır (overview.invoices.openSale taksitli faturayı saymaz, o yüzden okunmaz).
+  // undefined: henüz gelmedi ("…"); null: alınamadı ("—"). Eldeki sayı başarısız yenilemede silinmez.
+  const extra = { open: undefined, invoices: undefined, cheques: undefined, plans: undefined, stockAlerts: 0 };
+  const TILE_ORDER = ["cash", "bank", "receivable", "payable", "invoices", "cheques", "plans", "stock"];
+  const TILE_SHAPES = {
+    cash: '<rect x="3" y="6.5" width="18" height="12" rx="2.2"/><circle cx="12" cy="12.5" r="2.7"/><path d="M6.5 10v.01M17.5 15v.01"/>',
+    bank: '<path d="M4 9.3 12 4.5l8 4.8v1.3H4Z"/><path d="M6.3 10.6V17M10.1 10.6V17M13.9 10.6V17M17.7 10.6V17M4 19.6h16"/>',
+    receivable: '<path d="M12 5v13M6.5 12.7 12 18.2l5.5-5.5"/>',
+    payable: '<path d="M12 19V6M6.5 11.3 12 5.8l5.5 5.5"/>',
+    invoices: '<path d="M6 3.8h12v16.6l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3Z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/>',
+    cheques: '<rect x="3" y="6.5" width="18" height="11.5" rx="2"/><path d="M6.2 10.3h6.6M6.2 14.3h3.6"/><path d="m13 14.9 1.5-2.5 1.5 1.7 1.9-1.9"/>',
+    plans: '<rect x="3.8" y="5.2" width="16.4" height="15" rx="2.4"/><path d="M3.8 10h16.4M8.2 3.4v3.4M15.8 3.4v3.4"/><path d="M8 13.7h.01M12 13.7h.01M16 13.7h.01M8 16.9h.01M12 16.9h.01"/>',
+    stock: '<path d="M12 3.6 20 8v8.4l-8 4.4-8-4.4V8Z"/><path d="M4.2 8.1 12 12.4l7.8-4.3M12 12.4v8.2"/>',
+  };
+  const shape = (id, size, stroke) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TILE_SHAPES[id]}</svg>`;
+  const count = value => Number(value || 0).toLocaleString("tr-TR");
+  const flag = (text, late = false) => `<span class="hof-pulse-flag${late ? " is-late" : ""}">${ICONS.warn}${esc(text)}</span>`;
+  // Sayı gelmeden 0 yazılmaz.
+  const waiting = (id, label, value) => ({ id, label, value: `<span class="hof-num">${value === null ? "—" : "…"}</span>`, sub: value === null ? "Bilgi alınamadı" : "Yükleniyor", title: value === null ? `${label}: bilgi alınamadı; sonraki yenilemede yeniden denenir.` : label });
+  // Vade günü yalnız bir hafta içindeyse gün adıyla ("Çarşamba"); daha uzaktaysa tarihle.
+  const dueDayText = (iso, days) => (days === 0 ? "Bugün" : days === 1 ? "Yarın" : days > 1 && days < 7 ? new Date(`${iso}T12:00:00`).toLocaleDateString("tr-TR", { weekday: "long" }) : HOF.formatDate(iso));
+  function extraTiles() {
+    const out = [];
+    if (HOF.can("invoices.view")) {
+      const label = HOF.uiLabel?.("side.invoices", "Fatura") || "Fatura";
+      const t = extra.open?.totals;
+      out.push(
+        t
+          ? {
+              id: "invoices",
+              label,
+              badge: extra.invoices?.total,
+              value: moneyHtml(t.open, { compact: true }),
+              sub: `${extra.open.total ? "Açık satış faturası" : "Açık satış faturası yok"}${t.overdue > 0.005 ? `<br>${flag(`${shortMoney(t.overdue)} vadesi geçmiş`, true)}` : ""}`,
+              title: `Ödenmemiş ${count(extra.open.total)} satış faturasının kalanı ${money(t.open)}; vadesi geçmiş ${money(t.overdue)}. ${label} penceresindeki Açık Bakiye ve Vadesi Geçmiş ile aynıdır (taksitli faturalar dahil).`,
+            }
+          : waiting("invoices", label, extra.open),
+      );
+    }
+    if (HOF.can("cheques.view")) {
+      const label = HOF.uiLabel?.("side.cheques", "Çek / Senet") || "Çek / Senet";
+      const c = extra.cheques;
+      const s = c?.summary;
+      const late = s ? s.in.overdue.count + s.out.overdue.count : 0;
+      const first = c?.cheques?.[0];
+      out.push(
+        s
+          ? {
+              id: "cheques",
+              label,
+              badge: late + s.in.today.count + s.out.today.count,
+              value: `<span class="hof-num">${count(c.total)}</span><em>Adet</em>`,
+              sub: c.total
+                ? `Eldeki <b>${count(s.in.open.count)}</b> · Verilen <b>${count(s.out.open.count)}</b>${s.deposited?.count ? ` · Bankada <b>${count(s.deposited.count)}</b>` : ""}<br>${late ? flag(`${count(late)} evrakın vadesi geçti`, true) : first ? `İlk vade ${esc(dueDayText(first.dueDate, first.days))}` : ""}`
+                : "Açık evrak yok",
+              title: `Açık çek ve senet: eldeki ${count(s.in.open.count)} (${money(s.in.open.amount)}), bankada tahsilde ${count(s.deposited?.count)} (${money(s.deposited?.amount || 0)}), ödenecek ${count(s.out.open.count)} (${money(s.out.open.amount)}).${first ? ` İlk vade ${HOF.formatDate(first.dueDate)}.` : ""}`,
+            }
+          : waiting("cheques", label, c),
+      );
+    }
+    if (HOF.can("plans.view")) {
+      const label = HOF.uiLabel?.("side.plans", "Taksitler") || "Taksitler";
+      const p = extra.plans;
+      const t = p?.totals;
+      // Takvim yalnız taksiti sayar; "Taksitlendirilmemiş Kalan" ve "Taksit İadesi" kalemlerinin kimliği sabittir (rest / back), taksit değildir.
+      const dues = HOF.dues?.data?.();
+      const today = dues?.today ? (dues.items || []).filter(item => item.source === "plan" && item.state === "today" && !["rest", "back"].includes(item.itemId)).length : null;
+      const todayText = today === null ? "" : today ? `Bugün <b>${count(today)}</b> taksit` : "Bugün taksit yok";
+      const rest = t?.overdueRest > 0.005 ? `taksitlendirilmemiş kalan ${shortMoney(t.overdueRest)}` : "";
+      out.push(
+        t
+          ? {
+              id: "plans",
+              label,
+              badge: p.total,
+              value: moneyHtml(t.overdue, { compact: true }),
+              sub: [p.total ? `Geciken · <b>${count(p.total)}</b> kartta ${t.overdueCount ? `<b>${count(t.overdueCount)}</b> taksit` : esc(rest)}` : "Geciken taksit yok", t.overdueCount && rest ? `<span class="hof-pulse-flag">+ ${esc(rest)}</span>` : "", todayText].filter(Boolean).join("<br>"),
+              title: `Vadesi geçmiş taksitlerin kalanı ${money(t.overdue)} (${count(p.total)} kart, ${count(t.overdueCount)} taksit${rest ? ` + ${rest}` : ""}). ${label} penceresindeki Geciken ile aynıdır.`,
+            }
+          : waiting("plans", label, p),
+      );
+    }
+    return out;
+  }
 
   // ---------- Kart ----------
   function tiles() {
@@ -164,8 +255,34 @@
         title: `Tedarikçilere borcumuz (${money(p.accounts)}) + ödenecek verilen çek/senet (${money(p.cheques)}).`,
       });
     }
-    return out;
+    if (!HOF.home) return out;
+    out.push(...extraTiles());
+    const stock = out.find(tile => tile.id === "stock");
+    if (stock) stock.badge = extra.stockAlerts;
+    return out.sort((a, b) => TILE_ORDER.indexOf(a.id) - TILE_ORDER.indexOf(b.id));
   }
+  // Büyük sayının yaklaşık eni (em): hof-home.css puntoyu kutunun enine göre bundan bulur; tutar hiçbir boyda kesilmez.
+  const valueWidth = html => {
+    const box = document.createElement("i");
+    box.innerHTML = html;
+    const units = text => [...text].reduce((sum, ch) => sum + (/[.,\s…]/.test(ch) ? 0.29 : 0.62), 0);
+    const small = box.querySelector("small")?.textContent || "";
+    const unit = box.querySelector("em")?.textContent || "";
+    return (units(box.textContent) - 0.36 * units(small) - 0.3 * units(unit) + (unit ? 0.25 : 0)).toFixed(2);
+  };
+  const tileHtml = tile =>
+    HOF.home
+      ? `<button type="button" class="hof-pulse-tile ${tile.tone || ""}" data-pulse-go="${tile.id}" title="${esc(tile.title)}">
+            <span class="hof-pulse-label"><i aria-hidden="true">${shape(tile.id, 19, 1.8)}</i><span>${esc(tile.label)}</span>${tile.badge ? `<b class="hof-pulse-count">${count(tile.badge)}</b>` : ""}</span>
+            <strong class="hof-pulse-value" style="--w:${valueWidth(tile.value)}">${tile.value}</strong>
+            <small class="hof-pulse-sub">${tile.sub}</small>
+            <span class="hof-pulse-mark" aria-hidden="true">${shape(tile.id, 96, 1.4)}</span>
+          </button>`
+      : `<button type="button" class="hof-pulse-tile ${tile.tone || ""}" data-pulse-go="${tile.id}" title="${esc(tile.title)}">
+            <span class="hof-pulse-label"><i aria-hidden="true">${tile.icon}</i><span>${esc(tile.label)}</span></span>
+            <strong class="hof-pulse-value">${tile.value}</strong>
+            <small class="hof-pulse-sub">${tile.sub}</small>
+          </button>`;
   const miniLine = () =>
     [
       data.cash ? `<span>Kasa <b>${esc(shortMoney(data.cash.balance))}</b></span>` : "",
@@ -199,34 +316,36 @@
     const list = tiles();
     const actions = {
       report: `<button type="button" class="hof-pulse-report" data-pulse="report">${ICONS.report}<span>Rapor Al</span></button>`,
-      toggle: `<button type="button" class="hof-pulse-toggle" data-pulse="toggle" aria-expanded="${collapsed ? "false" : "true"}" title="${collapsed ? "Kartı büyüt" : "Kartı küçült"}" aria-label="${collapsed ? "Anlık durum kartını büyüt" : "Anlık durum kartını küçült"}">${collapsed ? ICONS.expand : ICONS.collapse}${HOF.home ? `<span>${collapsed ? "Kutuları Büyüt" : "Kutuları Küçült"}</span>` : ""}</button>`,
+      toggle: `<button type="button" class="hof-pulse-toggle" data-pulse="toggle" aria-expanded="${collapsed ? "false" : "true"}" title="${collapsed ? "Kartı büyüt" : "Kartı küçült"}" aria-label="${collapsed ? "Anlık durum kartını büyüt" : "Anlık durum kartını küçült"}">${collapsed ? ICONS.expand : ICONS.collapse}</button>`,
+      time: `<span class="hof-pulse-time" title="${live ? "Canlı: her giriş ve çıkışta kendiliğinden yenilenir" : "Sunucuya bağlanılamıyor; bağlantı gelince yenilenir"}">${live ? `canlı · ${esc(clock(data.at))}` : "bağlantı bekleniyor"}</span>`,
     };
-    const onTop = renderTop(actions);
-    node.style.setProperty("--hof-pulse-count", String(list.length || 1));
-    // v2.0.14: canlı yenileme kartı yeniden kurarken odaklı kutu (klavyeyle gezen kullanıcı) korunur.
-    HOF.swap(node, `<header class="hof-pulse-head">
+    const onTop = renderTop(actions, collapsed);
+    const columns = String(list.length || 1);
+    if (node.style.getPropertyValue("--hof-pulse-count") !== columns) node.style.setProperty("--hof-pulse-count", columns);
+    const html = `<header class="hof-pulse-head">
         <span class="hof-pulse-title"><i class="hof-pulse-dot" aria-hidden="true"></i>ANLIK DURUM</span>
-        <span class="hof-pulse-time" title="${live ? "Canlı: her giriş ve çıkışta kendiliğinden yenilenir" : "Sunucuya bağlanılamıyor; bağlantı gelince yenilenir"}">${live ? `canlı · ${esc(clock(data.at))}` : "bağlantı bekleniyor"}</span>
+        ${onTop ? "" : actions.time}
         <span class="hof-pulse-mini" aria-hidden="${collapsed ? "false" : "true"}">${miniLine()}</span>
         ${onTop ? "" : `${actions.report}${actions.toggle}`}
       </header>
-      <div class="hof-pulse-body"><div class="hof-pulse-grid">${list
-        .map(
-          tile => `<button type="button" class="hof-pulse-tile ${tile.tone || ""}" data-pulse-go="${tile.id}" title="${esc(tile.title)}">
-            <span class="hof-pulse-label"><i aria-hidden="true">${tile.icon}</i><span>${esc(tile.label)}</span></span>
-            <strong class="hof-pulse-value">${tile.value}</strong>
-            <small class="hof-pulse-sub">${tile.sub}</small>
-          </button>`,
-        )
-        .join("")}</div></div>`);
+      <div class="hof-pulse-body"><div class="hof-pulse-grid">${list.map(tileHtml).join("")}</div></div>`;
+    // v2.0.14: canlı yenileme kartı yeniden kurarken odaklı kutu (klavyeyle gezen kullanıcı) korunur. İçerik aynıysa dokunulmaz (rozetler ve takvim de çizdirir).
+    if (node.hofHtml !== html) {
+      node.hofHtml = html;
+      HOF.swap(node, html);
+    }
     place(welcome, node);
   }
-  // 2.5.6: "Rapor Al" ve küçültme düğmesi üst satırda (kutularla aynı koşul, aynı data-pulse). Kap yoksa (eski ekran) false: başlıkta çizilirler.
-  function renderTop(actions) {
+  // 2.5.6: "Rapor Al", küçültme düğmesi ve canlılık yazısı üst satırda (kutularla aynı koşul, aynı data-pulse). Kap yoksa (eski ekran) false: başlıkta çizilirler.
+  function renderTop(actions, collapsed = false) {
     const report = HOF.home?.slot("top-report");
     const toggle = HOF.home?.slot("top-collapse");
     if (!report || !toggle) return false;
-    for (const [slot, html] of [[report, actions?.report || ""], [toggle, actions?.toggle || ""]]) {
+    const name = collapsed ? "Kutuları Göster" : "Kutuları Küçült";
+    const toggleHtml = actions
+      ? `<button type="button" class="hof-pulse-toggle" data-pulse="toggle" aria-expanded="${!collapsed}" aria-label="${name}" title="${name}">${collapsed ? ICONS.down : ICONS.up}<span>${name}</span></button>${actions.time.replace('class="hof-pulse-time"', `class="hof-pulse-time${live ? "" : " is-offline"}"`)}`
+      : "";
+    for (const [slot, html] of [[report, actions?.report || ""], [toggle, toggleHtml]]) {
       if (slot.hofHtml === html) continue;
       if (slot.hofHtml === undefined) slot.addEventListener("click", onCardClick);
       slot.hofHtml = html;
@@ -249,6 +368,7 @@
     if (button.dataset.pulse === "toggle") {
       setCollapsed(!isCollapsed());
       render();
+      refreshExtra();
       document.querySelector("[data-pulse='toggle']")?.focus();
       return;
     }
@@ -258,10 +378,57 @@
     if (go === "cash") HOF.can("cash.view") ? document.querySelector('#hof-sidecard [data-action="cash"]')?.click() : HOF.reportCenter?.open("kasa-hareketleri");
     // v2.1.0 Aşama 14 (§8.9): Banka kutusu Banka penceresini açar; Banka yetkisi yoksa Banka Bakiye Raporu (ya da Banka ve POS Hareketleri).
     else if (go === "bank") HOF.can("bank.view") && HOF.bank?.open ? HOF.bank.open() : HOF.reportCenter?.open(HOF.can("bank.reports") ? "banka-bakiye" : "banka-pos-hareketleri");
-    else if (go === "stock") HOF.stock?.open();
+    // 2.5.6: yeni ekranda kutu, pencereyi temiz süzgeçle açar — kutudaki sayı penceredeki sayıdır. Menüden açılışta son süzgeç hatırlanır.
+    else if (go === "stock") HOF.stock?.open("", { fresh: Boolean(HOF.home) });
+    else if (go === "invoices") HOF.invoices?.open({ fresh: true });
+    else if (go === "plans") HOF.plans?.open("", { fresh: true });
+    else if (go === "cheques") HOF.cheques?.open({ fresh: true });
     else if (go === "receivable") HOF.accounts?.open();
     else if (go === "payable") (HOF.cheques && HOF.can("cheques.view") ? HOF.cheques.open({ direction: "out" }) : HOF.accounts?.open());
   }
+
+  // Yeni üç kutunun yenilenmesi. Kutular küçükken ya da üstünde pencere açıkken istek yapılmaz (yalnız "bayat" işaretlenir); ekrana gelince bir kez yenilenir.
+  let stale = false;
+  let badgesSeen = false;
+  const boxesOnScreen = () => Boolean(HOF.home && data) && canCard() && !isCollapsed() && !document.querySelector(".hof-modal-backdrop");
+  const openSoon = HOF.refresher(
+    async () => {
+      if (!boxesOnScreen() || !HOF.can("invoices.view")) return;
+      try {
+        extra.open = await HOF.api("/api/workspace/invoices?tab=sale&pay=open&limit=1", { background: true });
+      } catch (error) {
+        extra.open ??= null;
+        if (error?.status !== 403) throw error; // HOF.refresher artan beklemeyle yeniden dener
+      } finally {
+        render();
+      }
+    },
+    { delay: 100, gap: 3000 },
+  );
+  function refreshExtra() {
+    if (!HOF.home || !canCard()) return;
+    if (!boxesOnScreen()) {
+      stale = true;
+      return;
+    }
+    stale = false;
+    HOF.workspace?.badgesSoon?.(); // yanıtı "badges" olayıyla gelir; tek ek istek ondan sonra
+  }
+  HOF.on("badges", result => {
+    if (!HOF.home) return;
+    badgesSeen = true;
+    for (const name of ["invoices", "cheques", "plans"]) if (result?.[name] || extra[name] === undefined) extra[name] = result?.[name] || null;
+    if (data) render();
+    if (boxesOnScreen()) openSoon();
+    else stale = true;
+  });
+  HOF.on("stock-alerts", total => {
+    extra.stockAlerts = total;
+    if (HOF.home && data) render();
+  });
+  HOF.on("dues", () => {
+    if (HOF.home && data) render();
+  });
 
   async function load() {
     if (!canCard()) {
@@ -273,10 +440,12 @@
     try {
       const result = await HOF.api("/api/workspace/overview", { background: true });
       if (ticket !== request) return;
+      const first = !data;
       data = result;
       loadedAt = Date.now();
       render();
       HOF.emit("overview", data);
+      if (first && badgesSeen && boxesOnScreen()) openSoon();
     } catch (error) {
       if (error?.status === 403) {
         data = null;
@@ -845,11 +1014,15 @@
       const welcome = document.querySelector(".main-shell .content-wrap > .welcome-row");
       const node = document.getElementById("hof-pulse");
       if (welcome && (!node || node.parentNode !== welcome)) render();
+      if (stale && boxesOnScreen()) refreshExtra(); // pencere kapandı
     });
     // Canlı: para ya da stok değişince sunucu herkese (işlemi yapan dahil) tek olay yayımlar. v2.0.22: başka personel
     // sürekli kayıt girerken kart en sık 2 sn'de bir yenilenir (HOF.refresher; sürerken gelen olaylar tek yenilemede).
     const cardSoon = HOF.refresher(load, { delay: 200, gap: 2000 });
-    HOF.on("live:overview.changed", () => cardSoon());
+    HOF.on("live:overview.changed", () => {
+      cardSoon();
+      refreshExtra();
+    });
     // Raporlar penceresi açıksa (Cari ekstre/mizan, Vade takip, Nakit akışı, Çek/Senet sekmeleri) gösterilen rapor da
     // yenilenir (v2.0.11); "Tüm raporlar" ve "Tablo raporları" sekmeleri kendi yenilemesini yapar.
     const reportSoon = HOF.refresher(() => (report?.modal && !PANE_TABS.has(report.tab) && state()?.data ? run({ quiet: true }) : null), { delay: 400, gap: 2000 });
@@ -874,10 +1047,13 @@
       if (todayIso() !== day) {
         day = todayIso();
         load();
+        refreshExtra();
       }
     }, 60_000);
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible" && Date.now() - loadedAt > 60_000) load();
+      if (document.visibilityState !== "visible" || Date.now() - loadedAt <= 60_000) return;
+      load();
+      refreshExtra();
     });
   });
 })();

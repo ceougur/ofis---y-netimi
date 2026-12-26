@@ -153,8 +153,13 @@
   }
 
   // ---------- Pencere ----------
-  async function open({ id = "", tab = "", account = null, scenario = "", side = "", originalId = "" } = {}) {
+  // fresh (2.5.6): ana ekranın kutusundan süzgeçsiz açılır (Satış Faturaları, Tüm Zamanlar); menüden açılışta son süzgeç durur.
+  async function open({ id = "", tab = "", account = null, scenario = "", side = "", originalId = "", fresh = false } = {}) {
     if (!canView()) return HOF.toast("Fatura ekranı fatura yetkisi olan hesaplara açıktır.", { type: "error" });
+    if (fresh) {
+      Object.assign(view, { tab: "sale", q: "", from: "", to: "", preset: "", pay: "", profile: "", account: null, list: null });
+      view.selected.clear();
+    }
     if (!modal) {
       modal = HOF.modal({
         title: moduleName(),

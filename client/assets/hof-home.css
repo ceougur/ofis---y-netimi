@@ -894,21 +894,492 @@ html.hof-home .hof-home-top-search > .hof-search {
 
 /* == Y3 == KUTULAR VE TAKVİM ======================================================================================================== */
 
-/* Y1'in geçici hâli: küçültme düğmesi üst satırda yazılı. */
+/* ---------- Üst satırdaki düğmeler: Kutuları Küçült / Göster, canlılık yazısı, Rapor Al ---------- */
+html.hof-home .hof-home-top-collapse {
+  gap: 10px;
+}
 html.hof-home .hof-home-top-collapse > .hof-pulse-toggle {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   width: auto;
-  padding: 0 11px;
+  height: 34px;
+  padding: 0 11px 0 9px;
+  border: 1px solid var(--home-koyu-cizgi);
+  border-radius: 10px;
+  background: transparent;
+  color: #cfe0d8;
   font: 600 13px/1 var(--do-font);
   white-space: nowrap;
 }
 html.hof-home .hof-home-top-report > .hof-pulse-report {
+  gap: 8px;
+  box-sizing: border-box;
+  height: 42px;
   margin: 0;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: none;
+  color: #fff;
+  font: 600 14px/1 var(--do-font);
+  letter-spacing: 0;
+}
+html.hof-home .hof-home-top-report > .hof-pulse-report svg {
+  width: 18px;
+  height: 18px;
+}
+html.hof-home .hof-home-top-collapse > .hof-pulse-toggle:hover,
+html.hof-home .hof-home-top-report > .hof-pulse-report:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+  color: #fff;
+  transform: none;
+}
+html.hof-home .hof-pulse-toggle:focus-visible,
+html.hof-home .hof-pulse-report:focus-visible,
+html.hof-home .hof-pulse-tile:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+/* Sayıların saati (sunucunun hesapladığı an); dar yerde yalnız nokta kalır, bağlantı kopunca yazı her boyda görünür. */
+html.hof-home .hof-pulse-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--home-koyu-soluk);
+  font: 500 12.5px/1 var(--do-font);
+}
+html.hof-home .hof-pulse-time::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #5fcf95;
+}
+html.hof-home .hof-pulse-time.is-offline {
+  color: var(--home-bugun);
+}
+html.hof-home .hof-pulse-time.is-offline::before {
+  background: var(--home-bugun);
+}
+@media (max-width: 1279px) {
+  html.hof-home .hof-pulse-time:not(.is-offline) {
+    width: 8px;
+    gap: 0;
+    overflow: hidden;
+    color: transparent;
+  }
 }
 @media (max-width: 1099px) {
+  html.hof-home .hof-home-top-collapse > .hof-pulse-toggle {
+    justify-content: center;
+    width: 34px;
+    padding: 0;
+  }
   html.hof-home .hof-home-top-collapse > .hof-pulse-toggle > span {
+    display: none;
+  }
+}
+
+/* ---------- Kutular ---------- */
+html.hof-home .content-wrap > .welcome-row,
+html.hof-home .content-wrap > .welcome-row.hof-has-pulse {
+  display: block;
+  margin: 0 0 14px;
+}
+html.hof-home #root .content-wrap:has(> .hof-home-strip:not(:empty)) > .welcome-row {
+  margin-bottom: 12px;
+}
+html.hof-home .hof-pulse,
+html.hof-home .hof-pulse.is-collapsed {
+  max-width: none;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: #fff;
+}
+html.hof-home .hof-pulse::before,
+html.hof-home .hof-pulse:not(.is-collapsed) > .hof-pulse-head,
+html.hof-home .hof-pulse.is-collapsed > .hof-pulse-body {
+  display: none;
+}
+html.hof-home .hof-pulse-body {
+  display: block;
+  margin: 0;
+}
+html.hof-home .hof-pulse-grid {
+  grid-template-columns: repeat(var(--hof-pulse-count, 8), minmax(0, 1fr));
+  gap: 12px;
+  overflow: visible;
+}
+html.hof-home .hof-pulse-tile {
+  --kutu: var(--home-kasa);
+  --iz: 0.15; /* sağ alttaki büyük simge; yazı üstünden geçince karşıtlık 4,5:1'in altına inmeyecek kadar */
+  position: relative;
+  gap: 3px;
+  min-height: 130px;
+  padding: 14px 15px 13px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 16px;
+  background: var(--kutu);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 12px 22px -14px rgba(0, 0, 0, 0.7);
+  color: #fff;
+  container-type: inline-size;
+}
+html.hof-home .hof-pulse-tile:hover {
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.45), 0 12px 22px -14px rgba(0, 0, 0, 0.7);
+  transform: none;
+}
+html.hof-home .hof-pulse-tile[data-pulse-go="cash"] { --iz: 0.05; }
+html.hof-home .hof-pulse-tile[data-pulse-go="bank"] { --kutu: var(--home-banka); }
+html.hof-home .hof-pulse-tile[data-pulse-go="receivable"] { --kutu: var(--home-cari); --iz: 0.1; }
+html.hof-home .hof-pulse-tile[data-pulse-go="payable"] { --kutu: var(--home-borc); }
+html.hof-home .hof-pulse-tile[data-pulse-go="invoices"] { --kutu: var(--home-fatura); }
+html.hof-home .hof-pulse-tile[data-pulse-go="cheques"] { --kutu: var(--home-cek); --iz: 0.12; }
+html.hof-home .hof-pulse-tile[data-pulse-go="plans"] { --kutu: var(--home-taksit); }
+html.hof-home .hof-pulse-tile[data-pulse-go="stock"] { --kutu: var(--home-stok); --iz: 0.1; }
+html.hof-home .hof-pulse-label {
+  display: flex;
+  gap: 8px;
+  color: #fff;
+  font: 600 14.5px/1.3 var(--do-font);
+}
+html.hof-home .hof-pulse-label > i,
+html.hof-home .hof-pulse-tile.is-warn .hof-pulse-label > i,
+html.hof-home .hof-pulse-tile.is-bad .hof-pulse-label > i {
+  width: 19px;
+  height: 19px;
+  border-radius: 0;
+  background: none;
+  color: #fff;
+}
+html.hof-home .hof-pulse-count {
+  flex: none;
+  margin-left: auto;
+  padding: 1px 8px;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--home-yazi);
+  font: 700 12px/1.45 var(--do-font);
+}
+/* --w: yazının em cinsinden eni (hof-overview.js valueWidth). Uzun tutar kutuya sığana kadar küçülür. */
+html.hof-home .hof-pulse-value,
+html.hof-home .hof-pulse-tile.is-warn .hof-pulse-value,
+html.hof-home .hof-pulse-tile.is-bad .hof-pulse-value {
+  margin-top: auto;
+  color: #fff;
+  font-size: min(27px, calc(100cqi / var(--w, 8)));
+  line-height: 1.15;
+}
+html.hof-home .hof-pulse-value small,
+html.hof-home .hof-pulse-value em {
+  color: inherit;
+}
+html.hof-home .hof-pulse-value em {
+  font: 700 0.7em/1 var(--do-display);
+}
+html.hof-home .hof-pulse-sub {
+  position: relative;
+  z-index: 1;
+  min-height: 34px;
+  color: #fff;
+  font: 500 13px/1.3 var(--do-font);
+}
+html.hof-home .hof-pulse-sub b {
+  color: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+}
+/* Uyarı satırı: koyu zeminli etiket (renkli yazı renkli kutuda okunmaz). */
+html.hof-home .hof-pulse-flag,
+html.hof-home .hof-pulse-flag.is-late {
+  display: inline;
+  padding: 1px 6px 1px 5px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.25);
+  color: #fff;
+  font-weight: 600;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+html.hof-home .hof-pulse-flag svg {
+  margin-right: 4px;
+  vertical-align: -1.5px;
+}
+/* Eksi bakiye: kutunun çevresinde açık kırmızı çizgi (sayı zaten eksi işaretli). */
+html.hof-home .hof-pulse-tile.is-bad {
+  box-shadow: inset 0 0 0 3px var(--home-gecikti), 0 12px 22px -14px rgba(0, 0, 0, 0.7);
+}
+html.hof-home .hof-pulse-mark {
+  position: absolute;
+  right: -20px;
+  bottom: -20px;
+  height: 96px;
+  opacity: var(--iz);
+  pointer-events: none;
+}
+
+/* ---------- Kutular küçükken: tek satır özet (takvim şeridiyle aynı görünüş) ---------- */
+html.hof-home .hof-pulse.is-collapsed > .hof-pulse-head {
+  gap: 14px;
+  box-sizing: border-box;
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  background: var(--home-koyu-dolgu);
+}
+html.hof-home .hof-pulse-title {
+  color: #fff;
+  font: 700 12px/1 var(--do-font);
+  letter-spacing: 0.06em;
+}
+html.hof-home .hof-pulse-dot {
+  display: none; /* canlılık noktası üst satırda */
+}
+html.hof-home .hof-pulse.is-collapsed .hof-pulse-mini {
+  display: flex;
+  gap: 10px;
+  color: #cfe0d8;
+  font: 500 13px/1.4 var(--do-font);
+}
+html.hof-home .hof-pulse-mini b,
+html.hof-home .hof-pulse-mini .is-warn b {
+  color: #fff;
+  font: 700 13.5px/1.4 var(--do-font);
+}
+html.hof-home .hof-pulse-mini .is-warn b {
+  color: var(--home-bugun);
+}
+
+/* ---------- Tahsilat Takvimi: tek satır koyu şerit ---------- */
+html.hof-home .hof-home-strip > .hof-payment-promises {
+  gap: 10px;
+  box-sizing: border-box;
+  min-height: 36px;
+  margin: 0 0 14px;
+  padding: 0 6px 0 13px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  background: var(--home-koyu-dolgu);
+  box-shadow: none;
+  color: #cfe0d8;
+  font: 400 13px/1.3 var(--do-font);
+}
+html.hof-home .hof-payment-promises.has-note {
+  padding-block: 4px 6px;
+}
+html.hof-home .hof-payment-promises-note {
+  color: var(--home-koyu-soluk);
+  font-size: 12px;
+}
+html.hof-home .hof-payment-promises-dot {
+  display: none;
+}
+html.hof-home .hof-payment-promises-heading {
+  gap: 10px;
+  color: #fff;
+  font-size: 13.5px;
+}
+html.hof-home .hof-payment-promises-heading small {
+  margin: 0;
+  color: #cfe0d8;
+  font-size: 13px;
+  font-weight: 400;
+}
+html.hof-home .hof-payment-promises-heading .is-late {
+  color: var(--home-gecikti);
+  font-weight: 700;
+}
+html.hof-home .hof-payment-promises-heading .is-now {
+  color: var(--home-bugun);
+  font-weight: 700;
+}
+html.hof-home .hof-payment-promises-viewport {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 1%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent 0, #000 1%, #000 88%, transparent);
+}
+html.hof-home .hof-payment-promises-track {
+  gap: 6px;
+}
+html.hof-home .hof-payment-pill,
+html.hof-home .hof-payment-pill.is-overdue {
+  gap: 7px;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: none;
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: none;
+  color: #e6f0eb;
+}
+html.hof-home .hof-payment-pill:hover,
+html.hof-home .hof-payment-pill:focus-visible {
+  background: rgba(255, 255, 255, 0.2);
+  outline: none;
+}
+html.hof-home .hof-payment-pill:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+html.hof-home .hof-payment-pill-icon {
+  display: none;
+}
+html.hof-home .hof-payment-pill-text {
+  display: flex;
+  gap: 7px;
+}
+html.hof-home .hof-payment-pill-text b,
+html.hof-home .hof-payment-pill-text span {
+  max-width: 340px;
+  color: #e6f0eb;
+  font: 400 13px/26px var(--do-font);
+}
+html.hof-home .hof-payment-pill-text b {
+  max-width: 240px;
+  color: #fff;
+  font-weight: 600;
+}
+html.hof-home .hof-payment-pill .hof-payment-pill-state,
+html.hof-home .hof-payment-pill.is-overdue .hof-payment-pill-state {
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: #a9dcbf;
+  font: 700 13px/26px var(--do-font);
+}
+html.hof-home .hof-payment-pill.is-overdue .hof-payment-pill-state {
+  color: var(--home-gecikti);
+}
+html.hof-home .hof-payment-pill.is-today .hof-payment-pill-state,
+html.hof-home .hof-payment-pill.is-month .hof-payment-pill-state {
+  color: var(--home-bugun);
+}
+
+@media (max-width: 1700px) {
+  html.hof-home .content-wrap > .welcome-row,
+  html.hof-home .content-wrap > .welcome-row.hof-has-pulse {
+    margin-bottom: 11px;
+  }
+  html.hof-home #root .content-wrap:has(> .hof-home-strip:not(:empty)) > .welcome-row {
+    margin-bottom: 9px;
+  }
+  html.hof-home .hof-home-strip > .hof-payment-promises {
+    min-height: 32px;
+    margin-bottom: 11px;
+    padding-left: 11px;
+    font-size: 12.5px;
+  }
+  html.hof-home .hof-pulse.is-collapsed > .hof-pulse-head {
+    min-height: 32px;
+    padding: 0 11px;
+  }
+  html.hof-home .hof-payment-pill,
+  html.hof-home .hof-payment-pill.is-overdue {
+    height: 23px;
+    padding: 0 8px;
+  }
+  html.hof-home .hof-payment-promises-heading small,
+  html.hof-home .hof-payment-pill-text b,
+  html.hof-home .hof-payment-pill-text span,
+  html.hof-home .hof-payment-pill .hof-payment-pill-state,
+  html.hof-home .hof-payment-pill.is-overdue .hof-payment-pill-state {
+    font-size: 12.5px;
+    line-height: 23px;
+  }
+  html.hof-home .hof-pulse-grid {
+    gap: 8px;
+  }
+  html.hof-home .hof-pulse-tile {
+    min-height: 100px;
+    padding: 10px 8px 9px 10px;
+    border-radius: 13px;
+  }
+  html.hof-home .hof-pulse-label {
+    font-size: 13.5px;
+  }
+  html.hof-home .hof-pulse-label > i {
+    display: none;
+  }
+  html.hof-home .hof-pulse-count {
+    padding: 0 6px;
+  }
+  html.hof-home .hof-pulse-value,
+  html.hof-home .hof-pulse-tile.is-warn .hof-pulse-value,
+  html.hof-home .hof-pulse-tile.is-bad .hof-pulse-value {
+    margin-top: auto;
+    padding-top: 4px;
+    font-size: min(19px, calc(100cqi / var(--w, 8)));
+  }
+  html.hof-home .hof-pulse-sub {
+    min-height: 30px;
+    font-size: 12px;
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+  }
+  html.hof-home .hof-pulse-mark {
+    right: -10px;
+    bottom: -12px;
+    height: 62px;
+  }
+  html.hof-home .hof-pulse-mark svg {
+    width: 62px;
+    height: 62px;
+  }
+}
+/* 721–1279: iki satır, dörder kutu; ≤ 720 ikişer. */
+@media (max-width: 1279px) {
+  html.hof-home .hof-pulse-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  html.hof-home .hof-pulse-tile {
+    min-height: 88px;
+  }
+}
+@media (max-width: 720px) {
+  html.hof-home .hof-pulse-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html.hof-home .hof-pulse.is-collapsed > .hof-pulse-head,
+  html.hof-home .hof-pulse.is-collapsed .hof-pulse-mini {
+    flex-wrap: wrap;
+    gap: 2px 10px;
+  }
+  html.hof-home .hof-pulse.is-collapsed > .hof-pulse-head {
+    padding-block: 7px;
+  }
+  /* Telefonda başlık ve piller alt alta; başlık bütün yazısıyla sığar. */
+  html.hof-home .hof-home-strip > .hof-payment-promises {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    padding: 7px 8px;
+  }
+  html.hof-home .hof-payment-promises-heading {
+    flex-wrap: wrap;
+    gap: 0 8px;
+  }
+}
+/* Yüksek karşıtlık: zemin rengi silinince kutu çerçevesiyle ayrılır. */
+@media (forced-colors: active), (prefers-contrast: more) {
+  html.hof-home .hof-pulse-tile,
+  html.hof-home .hof-payment-pill,
+  html.hof-home .hof-home-strip > .hof-payment-promises {
+    border: 1px solid currentColor;
+  }
+  html.hof-home .hof-pulse-mark {
     display: none;
   }
 }
