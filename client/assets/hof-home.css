@@ -1501,7 +1501,7 @@ html.hof-home .hof-home-top-search > .hof-search {
 html.hof-home .hof-home-top-search .hof-search-field {
   gap: 10px;
   padding: 0 12px;
-  background: var(--home-koyu-dolgu);
+  background: #fff; /* S-256-F2d: içi beyaz */
   cursor: text;
 }
 html.hof-home .hof-home-top-search .hof-search-field:focus-within {
@@ -1511,25 +1511,25 @@ html.hof-home .hof-home-top-search .hof-search-field:focus-within {
 html.hof-home .hof-home-top-search .hof-search-field svg {
   width: 18px;
   height: 18px;
-  color: #cfe0d8;
+  color: #4c625a;
   stroke-width: 1.8;
 }
 html.hof-home .hof-home-top-search .hof-search-field input {
   height: 40px;
-  color: #fff;
+  color: #16352b;
   font: 400 14px/1.2 var(--do-font);
   text-overflow: ellipsis;
 }
 html.hof-home .hof-home-top-search .hof-search-field input::placeholder {
-  color: #cfe0d8;
+  color: #55675f;
   font-weight: 400;
   opacity: 1;
 }
 html.hof-home .hof-home-top-search .hof-search-key {
   padding: 4px 7px;
   border: 0;
-  background: rgba(255, 255, 255, 0.12);
-  color: #cfe0d8;
+  background: #eaf0ed;
+  color: #4c625a;
   font: 400 12px/1 var(--do-font);
   letter-spacing: 0;
 }
