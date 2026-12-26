@@ -1,6 +1,6 @@
 # Yeni ana ekrana geçiş planı
 
-Durum (26.12.2026): tasarım ONAYLANDI (kullanıcının son şartı logoydu; yapıldı, resmi gönderildi), KOD YAZILMADI. Sürümü 2.5.6, paket P6 (kullanıcının son kararı S-256-F2; P1–P5'ten sonra). Dayanak: `../2.5.6-IS-LISTESI.md` F2 (kullanıcının sözleri AYNEN, Ş1–Ş9).
+Durum (26.12.2026 16.05 TSİ): tasarım ONAYLANDI, YAPIM BAŞLADI. Kendi sürümü 2.5.6, tek başına (kullanıcının son kararı S-256-F2b); hesap düzeltmeleri ayrı sürümde. Taban v2.5.5. Dayanak: `../2.5.6-IS-LISTESI.md` F2 (kullanıcının sözleri AYNEN, Ş1–Ş9).
 Kullanıcının ölçüsü (AYNEN): "Mevcut kullananlar bilgileri kaybolmadan geçebilecek mi en önemlisi o. Tüm özelliklerin butonların bağlanması falan gerekiyor kusursuzca"
 
 ## 1. Dört ilke
@@ -109,7 +109,7 @@ Koruyan test bugün var: `test/e2e/senaryo-dokunmadan-genel.mjs` (alt başlık, 
 7. YETKİ: yönetici, muhasebe, personel; her biri için sayım ve ekran görüntüsü.
 8. HIZ: açılış ve kayıt seçme, büyük veride önce / sonra.
 9. MODÜL VE SEKME SAYIMI (Ş8): 152 denetimin sayımı yalnız ana ekranı kapsıyor. Kod başlamadan ÖNCE bugünkü programdan ikinci liste çıkarılır: sol menünün 12 kalemi, Haciz Uyarıları ve Ayarlar, her modülün içindeki bütün sekmeler, raporlar ve açılan pencereler; üç yetki için ayrı. Yeni ekranda her biri tıklanır, doğru başlıkla ve dolu açılır, hata yazmaz. Eksik = 0. Yeni kutular ile Bugün sekmesinin bağları da tıklanır.
-10. HESAP AYNI (Ş9): (a) `git diff` P5 sonrası → P6: hesap kodunda değişiklik 0 satır; (b) aynı veriyle eski ve yeni ekran: cari bakiyeleri, Gecikmiş, taksit Kalan'ları, kasa, banka, stok, mizan ve bütün raporların toplamları kuruşu kuruşuna aynı, fark 0; (c) her kutudaki sayı, tıklanınca açılan modüldeki sayıyla aynı; (d) kâhin, mutabakat ve güvenilirlik testleri beklentisi DEĞİŞMEDEN geçer.
+10. HESAP AYNI (Ş9): (a) `git diff v2.5.5` → son aday: hesap kodunda değişiklik 0 satır; (b) aynı veriyle eski ve yeni ekran: cari bakiyeleri, Gecikmiş, taksit Kalan'ları, kasa, banka, stok, mizan ve bütün raporların toplamları kuruşu kuruşuna aynı, fark 0; (c) her kutudaki sayı, tıklanınca açılan modüldeki sayıyla aynı; (d) kâhin, mutabakat ve güvenilirlik testleri beklentisi DEĞİŞMEDEN geçer.
 
 ## 6. Açık kalanlar
 - Yönetici olmayan kullanıcının ekranı ÇİZİLMEDİ: kutular yerine ne görecek → kullanıcıya sorulacak.
