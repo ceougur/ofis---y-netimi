@@ -9,6 +9,7 @@ Buradaki .diff dosyaları DENEMEDİR, teslim edilecek düzeltme değildir: hiçb
 | devir-kdv/ | 1.11, 2.1, 2.2 | `ikinci-bag.mjs`, `x21.mjs`, `bag-ayrinti.mjs`, `bag-iki-kok.mjs` (2.1) · `karsi-yon.mjs`, `karsi2.mjs`, `x22.mjs` (2.2) · `s1.mjs`, `dk5-devir.mjs` (1.11) · `deneme-bag.diff`, `deneme-net.diff`, `deneme-kdv.diff` |
 | ekran-diger/ | 1.8, 1.9, 1.10, 2.4, 2.5 | `adim.mjs` + `a20*.json` (2.5; `adim.mjs` 1.7 için de kullanılır) · `yer-iki-bozuk.mjs` (1.9; kopyanın test/ klasöründen koşulur) · `curut-ekran.mjs` (1.8, 1.10) · `yoklama-*.diff` |
 | iade-kart/ | 1.4, 1.5, 1.7 | `kisa.sh`, `hkos.sh`, `say.py`, `kisa-sinav/`, `hakem/` (1.4) · `uyari.mjs`, `uyari2.mjs` (1.5) · `y51b.json`, `k.json`–`k4.json`, `gecikmis-fazla.json`, `fuzz.mjs` (1.7) · `onceden-odenmis-kart.json` (A38) · `tek-kart-iade-1.json`, `-2.json` (A39) · `adim-fatura.mjs`: `adim.mjs`'in faturaların açık tutarını da yazan hâli · `1.4-…`, `1.5-…`, `1.7-…` farkları |
+| whatsapp/ | F1 | `deneme-yenileme.diff` (kapıcıya konup kaldırılan geçici deneme) · `deneme-yenileme.test.mjs` (sahte Meta ile 8 denetim; kopyanın test/ klasöründen koşulur). Yalnız çağrının örneğidir, kalıcı kod değildir |
 
 Koşmadan önce:
 1. Kodun ayrı bir kopyası alınır: `git archive <commit> | tar -x -C <kopya>`; node_modules kopyaya da konur. Ana ağaçta koşulmaz (ders 23, 29).
