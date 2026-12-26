@@ -117,6 +117,8 @@
       tab.button.tabIndex = on ? 0 : -1;
       if (!tab.panel) continue;
       tab.panel.hidden = !on;
+      // Görünmeyen sekmenin içeriği belgede kalmaz (gizlenen Başlarken listesi, kapatılan yetki).
+      if (tab.button.hidden && tab.panel.firstChild) tab.panel.replaceChildren();
       if (on && (changed || force === tab.id || force === "*")) ask(() => tab.render(tab.panel));
     }
   }
