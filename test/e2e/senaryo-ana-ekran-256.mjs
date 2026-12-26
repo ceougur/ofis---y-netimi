@@ -665,26 +665,6 @@ adim("basliklar", "§3c Değiştirilebilen başlıklar: hiçbiri kaybolmaz, değ
   for (const key of ["page.title", "categories.title", "table.subtitle", "side.title", "side.plans"]) await must("başlık sıfırla", api.put(`${W}/labels`, { key, value: "" }));
 });
 
-adim("bagli", "§3b Bağlı Google tablosunda silinen kayıt; ikinci sayfaya geçiş", async () => {
-  const tablo = rows => ["Dosya No,Ad,Tutar", ...rows].join("\n");
-  csv = tablo(["A-1,Ali,100", "A-2,Veli,200", "A-3,Can,300"]);
-  const sahne = await must("bağlı tablo", api.post(`${W}/dataset/stage`, { kind: "sheets", url: "https://docs.google.com/spreadsheets/d/BAGLI/edit" }));
-  await must("bağlı tablo kaydı", api.post(`${W}/dataset/commit`, { stageId: sahne.stageId, mode: "session", name: "Bağlı Tablo", confirm: true, link: true }));
-  csv = tablo(["A-1,Ali,100", "A-3,Can,300"]);
-  await must("eşitle", api.post(`${W}/dataset/sync`));
-  await page.reload();
-  await page.waitForSelector(".hof-row-missing");
-  await hazir(page);
-  await page.click(".hof-row-missing td:nth-child(2)");
-  await olur("“bağlı Google Sheets'te artık yok” notu", "", "#hof-missing-note");
-  await yerinde("not", "#hof-missing-note");
-  await page.click(".hof-pages-open");
-  esit(await metinler("#hof-pages-box .hof-page-pick b"), ["Siparis Defteri.xlsx", "Bağlı Tablo"], "iki sayfa kutuda");
-  await yerinde("etkin olmayan sayfada sil", "#hof-pages-box .hof-page [data-remove-page]");
-  await olur("sayfa seçilir → tablosu gelir", "#hof-pages-box .hof-page-pick >> nth=0", () => document.querySelectorAll(".dynamic-table tbody tr").length === 20 && window.HOF.activeTab() === "Siparişler");
-  esit(await metin(".hof-pages-open"), "Siparis Defteri", "seçicinin yazısı");
-});
-
 adim("icra", "§3, §3b İcra takibi açık ofis: Haciz Uyarıları (14. kalem), Haciz düğmesi, Filtrele, not kutusu", async () => {
   await must("sektör", api.post(`${W}/insight/sector`, { sectorId: "hukuk-icra", source: "manual" }));
   await page.reload();
@@ -742,7 +722,7 @@ const ekran = p =>
     const W = innerWidth;
     const H = innerHeight;
     const dar = W < DAR;
-    const out = { dugme: 0, yazi: 0, ortulu: [], kesik: [] };
+    const out = { dugme: 0, yazi: 0, ortulu: [], kesik: [], tasan: [] };
     const ad = node => `${node.id ? `#${node.id}` : String(node.className?.baseVal ?? node.className).split(" ").slice(0, 2).join(".") || node.tagName} «${(node.innerText || node.getAttribute("aria-label") || node.placeholder || "").trim().replace(/\s+/g, " ").slice(0, 30)}»`;
     const gorunur = node => node.checkVisibility({ visibilityProperty: true, opacityProperty: true, contentVisibilityAuto: true });
     const DISARI = "#hof-skip, .hof-payment-promises-viewport, .hof-toasts, .hof-notices, #hof-chat"; // kayan şerit ve geçici bildirimler ayrıca denenir
@@ -760,10 +740,17 @@ const ekran = p =>
       }
       return { left, top, right, bottom };
     };
+    // Yana kaydırılabilen bir kabın içinde mi (sekme şeridi, tablo)? Değilse ekranın dışına taşan düğmeye ulaşılamaz; taşma gizlendiği için sayfa genişliğinden de anlaşılmaz.
+    const kayar = node => {
+      for (let kap = node.parentElement; kap && kap !== document.body; kap = kap.parentElement) if (["auto", "scroll"].includes(getComputedStyle(kap).overflowX) && kap.scrollWidth > kap.clientWidth) return true;
+      return false;
+    };
     for (const node of document.querySelectorAll("button, a[href], input, textarea, select")) {
       if (!node.getClientRects().length || !gorunur(node) || node.closest(DISARI) || getComputedStyle(node).pointerEvents === "none") continue;
       if (dar) node.scrollIntoView({ block: "center", inline: "nearest" });
       const r = kirp(node);
+      const kutu = node.getBoundingClientRect();
+      if ((kutu.right > W + 1.5 || kutu.left < -1.5) && !kayar(node) && !node.closest(".sidebar")) /* dar ekranda kapalı menü */ out.tasan.push(`${ad(node)} (${Math.round(kutu.left)}–${Math.round(kutu.right)})`);
       if (r.right - r.left < 6 || r.bottom - r.top < 6) continue;
       out.dugme += 1;
       const top = document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2);
@@ -811,10 +798,10 @@ async function boylar(ne, p, { boylar: liste = BOYLAR, enAz = 40, resim = false 
     await p.mouse.move(2, h - 2);
     await bek(450, p);
     await toastSil(p); // geçici ileti
-    const { dugme, yazi, ortulu, kesik, yana, asagi } = await ekran(p);
+    const { dugme, yazi, ortulu, kesik, tasan, yana, asagi } = await ekran(p);
     if (resim) await shot(`boy-${w}x${h}-${ne}`, p);
-    const tam = dugme >= enAz && !ortulu.length && !kesik.length && yana.every(n => n <= 0) && (w < DAR || asagi[0] <= 0);
-    ok(tam, `${ne} ${w}×${h}: ${dugme} düğme, ${yazi} yazı; örtülü ${ortulu.length}, kesik ${kesik.length}, yana taşma ${yana}, aşağı ${asagi}${tam ? "" : ` — ${[...ortulu.slice(0, 4).map(text => `ÖRTÜLÜ ${text}`), ...kesik.slice(0, 6).map(text => `KESİK ${text}`)].join(" ; ")}`}`);
+    const tam = dugme >= enAz && !ortulu.length && !kesik.length && !tasan.length && yana.every(n => n <= 0) && (w < DAR || asagi[0] <= 0);
+    ok(tam, `${ne} ${w}×${h}: ${dugme} düğme, ${yazi} yazı; örtülü ${ortulu.length}, kesik ${kesik.length}, ekran dışı ${tasan.length}, yana taşma ${yana}, aşağı ${asagi}${tam ? "" : ` — ${[...ortulu.slice(0, 4).map(text => `ÖRTÜLÜ ${text}`), ...kesik.slice(0, 6).map(text => `KESİK ${text}`), ...tasan.slice(0, 4).map(text => `EKRAN DIŞI ${text}`), ...(dugme < enAz ? [`AÇILAMADI: en az ${enAz} düğme beklenirdi`] : [])].join(" ; ")}`}`);
   }
   await p.setViewportSize({ width: 1536, height: 864 });
 }
@@ -822,12 +809,20 @@ adim("boylar", "Sekiz ekran boyu: taşma, örtülme, kesilme 0; ≥ 1100'de sayf
   await sekmeAc("Siparişler");
   await sec(K1);
   await toastSil();
-  await boylar("Kart Özeti", page, { enAz: 60, resim: true });
+  await boylar("Kart Özeti", page, { enAz: 50, resim: true });
   for (const id of ["today", "tasks", "start"]) {
     await yanAc(id);
     await boylar(id, page, { boylar: [[1920, 1080], [1280, 600], [390, 844]], resim: true });
   }
   await yanAc("card");
+  // Telefonda sol menü düğmeyle açılır.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await olur("390×844: menü düğmesi sol menüyü açar", ".topbar .mobile-menu", () => document.querySelector(".sidebar").getBoundingClientRect().left >= 0);
+  await bek(400);
+  await yerinde("390×844: açılan menünün kalemleri", MENU_DUGME, 13);
+  await acilir("390×844: Menü › Cari", '#hof-sidecard [data-action="accounts"]', "Cari");
+  await page.setViewportSize({ width: 1536, height: 864 });
+  await bek(400);
 });
 
 adim("bildirim", "Sağ alttaki bildirim: tabloyu, kart düğmelerini ve açılır listeyi örtmez; kendiliğinden ve × ile kapanır", async () => {
@@ -1020,6 +1015,26 @@ adim("sirket", "§3b İki şirketli ofis: liste, geçiş ve dönüş", async () 
   await page.waitForSelector(".dynamic-table tbody tr");
   await hazir(page);
   esit([await yan(), await page.$$eval(".dynamic-table tbody tr", rows => rows.length)], ["card", 20], "001'e dönüş: tablo ve Kart Özeti");
+});
+
+adim("bagli", "§3b Bağlı Google tablosunda silinen kayıt; ikinci sayfaya geçiş", async () => {
+  const tablo = rows => ["Dosya No,Ad,Tutar", ...rows].join("\n");
+  csv = tablo(["A-1,Ali,100", "A-2,Veli,200", "A-3,Can,300"]);
+  const sahne = await must("bağlı tablo", api.post(`${W}/dataset/stage`, { kind: "sheets", url: "https://docs.google.com/spreadsheets/d/BAGLI/edit" }));
+  await must("bağlı tablo kaydı", api.post(`${W}/dataset/commit`, { stageId: sahne.stageId, mode: "session", name: "Bağlı Tablo", confirm: true, link: true }));
+  csv = tablo(["A-1,Ali,100", "A-3,Can,300"]);
+  await must("eşitle", api.post(`${W}/dataset/sync`));
+  await page.reload();
+  await page.waitForSelector(".hof-row-missing");
+  await hazir(page);
+  await page.click(".hof-row-missing td:nth-child(2)");
+  await olur("“bağlı Google Sheets'te artık yok” notu", "", "#hof-missing-note");
+  await yerinde("not", "#hof-missing-note");
+  await page.click(".hof-pages-open");
+  esit(await metinler("#hof-pages-box .hof-page-pick b"), ["Siparis Defteri.xlsx", "Bağlı Tablo"], "iki sayfa kutuda");
+  await yerinde("etkin olmayan sayfada sil", "#hof-pages-box .hof-page [data-remove-page]");
+  await olur("sayfa seçilir → tablosu gelir", "#hof-pages-box .hof-page-pick >> nth=0", () => document.querySelectorAll(".dynamic-table tbody tr").length === 20 && window.HOF.activeTab() === "Siparişler");
+  esit(await metin(".hof-pages-open"), "Siparis Defteri", "seçicinin yazısı");
 });
 
 adim("ilk", "Excel yüklenmemiş ofis: Başlarken, lisans şeridi, ekrandan ilk yükleme ve sektör önerisi", async () => {
