@@ -27,6 +27,7 @@ const goster = x => `${x.kimlik} “${x.ad || x.erisim || "adsız"}”`;
 export function farklar(eski, yeni) {
   const out = [];
   const yaz = (tur, durum, satir) => out.push({ tur, durum, satir });
+  const yeniAdlar = new Set(Object.values(yeni.durumlar).flatMap(d => [...(d.denetimler || []), ...(d.tiklamalar || [])].flatMap(x => [adOf(x.ad), adOf(x.erisim)])).filter(Boolean));
   for (const [durum, e] of Object.entries(eski.durumlar)) {
     const y = yeni.durumlar[durum];
     if (e.sayilamadi) { yaz("EKSİK", durum, `eski sayım yapılamamış: ${e.sayilamadi}`); continue; }
@@ -61,11 +62,19 @@ export function farklar(eski, yeni) {
       for (const t of e.yazilar) if (!tam.has(adOf(t)) && !butun.includes(` ${adOf(t)} `) && !sozler(t).every(s => ekran.has(s))) yaz("EKSİK", durum, `yazı: ${t}`);
     }
     if (e.tiklamalar) {
+      const ekranlar = e.tiklamalar.flatMap(t => t.sonuc.filter(r => /^ekran: /.test(r)));
+      const yerinde = [...new Set(ekranlar)].sort((p, q) => ekranlar.filter(r => r === q).length - ekranlar.filter(r => r === p).length)[0]; // durumun kendi ekranı
       for (const [a, b] of esle(...[e, y].map(d => d.tiklamalar.map(t => ({ ...t, kimlik: t.kimlik.split(" › ").at(-1) }))))) { // menünün içine giren denetim son adıyla tanınır
         if (!b) { yaz("EKSİK", durum, `tıklanacak denetim: ${goster(a)}`); continue; }
         for (const i of a.istekler) if (!b.istekler.includes(i)) yaz("FARKLI", durum, `istek gitmedi: ${goster(a)}: ${i}`);
         for (const i of b.istekler) if (!a.istekler.includes(i)) yaz("FARKLI", durum, `yeni istek: ${goster(a)}: ${i}`);
-        const s1 = a.sonuc.map(adOf); const s2 = b.sonuc.map(adOf);
+        // Menünün / kutunun içindeki seçenek tıklanınca menü kapanır: yer aynı kaldıysa bu "görünür değişiklik" sayılmaz. "çıkan" listesi yerleşime bağlıdır: ayrıca,
+        // adıyla aranır — eskide çıkan denetim yeni sayımın hiçbir yerinde yoksa farktır.
+        const [s1, s2] = [a, b].map(x => x.sonuc.filter(r => !/^çıkan: /.test(r) && r !== "görünür değişiklik yok" && !(a.sonuc.concat(b.sonuc).includes("görünür değişiklik yok") && r === yerinde)).map(adOf));
+        const cikan = a.sonuc.filter(r => /^çıkan: /.test(r)).flatMap(r => r.slice(7).replace(/ … \(\d+\)$/, "").split(/, (?=\S)/)).map(adOf).filter(Boolean);
+        const burada = ` ${b.sonuc.map(adOf).join(" ")} `;
+        const yok = cikan.filter(c => !burada.includes(` ${c} `) && ![...yeniAdlar].some(n => n.includes(c)));
+        if (yok.length) yaz("FARKLI", durum, `tıklayınca çıkmadı: ${goster(a)}: ${yok.join(", ")}`);
         if (!ayniKume(s1, s2)) yaz("FARKLI", durum, `tıklama sonucu: ${goster(a)}: ${a.sonuc.join("; ")} → ${b.sonuc.join("; ")}`);
       }
     }

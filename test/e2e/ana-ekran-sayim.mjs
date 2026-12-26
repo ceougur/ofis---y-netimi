@@ -8,6 +8,7 @@
 //   node test/e2e/ana-ekran-sayim.mjs --birlestir=<a.json,b.json,…> --cikti=<dosya.json>      (ayrı süreçlerde koşulan parçalar)
 //   node test/e2e/ana-ekran-sayim.mjs --dok=<dosya.json> [--durum=<ad|önek*>]      (sayımın okunur listesi)
 //   --ayrinti: her tıklama ekrana yazılır. --ekran=<klasör>: durumların ekran görüntüsü.
+//   --kalem=<düzenli ifade>: tıklama durumlarında yalnız kimliği uyan denetimler (deneme için).
 //   --parca=1/3: tıklama durumlarında (tik:*) denetimlerin üçte biri; dosyaya --ekle ile ya da --birlestir ile toplanır.
 //   --veri verilmezse uydurma ofisler geçici klasörde üretilir ve silinir; verilirse orada saklanır (ikinci koşu yeniden üretmez). Her koşu verinin KOPYASINDA çalışır.
 //   --ekle: çıktı dosyası varsa bu koşunun durumları ona eklenir (koşu parçalara bölünebilir).
@@ -377,7 +378,7 @@ try {
       s = await sayfaAc(tarayici, yan, { rol: d.rol, adres: d.adres, an: anOf(d.ofis), bildirimli: d.bildirimli });
       if (d.hazirla) { await d.hazirla(s); await s.dur(); await bekle(600); await s.dur(); }
       const acilisHatasi = [...s.iz.hatalar];
-      const olcum = d.tur === "modul" ? await modulSay(s, d.kalemler, { kapatHepsi, istekOzeti, acilanlar, bekle, isaretle, say, taban: yan.taban }) : d.tur === "tik" ? await tikSay(s, d, { say, imza, isaretle, kapatHepsi, acilanlar, istekOzeti, bekle, anahtarOf, parca: [parcaNo, parcaSay], ayrinti: Boolean(secenek.ayrinti) }) : await anaSay(s, ad, d);
+      const olcum = d.tur === "modul" ? await modulSay(s, d.kalemler, { kapatHepsi, istekOzeti, acilanlar, bekle, isaretle, say, taban: yan.taban }) : d.tur === "tik" ? await tikSay(s, typeof secenek.kalem === "string" ? { ...d, kalem: secenek.kalem } : d, { say, imza, isaretle, kapatHepsi, acilanlar, istekOzeti, bekle, anahtarOf, parca: [parcaNo, parcaSay], ayrinti: Boolean(secenek.ayrinti) }) : await anaSay(s, ad, d);
       const yeni = { ...olcum, hatalar: [...new Set([...acilisHatasi, ...s.iz.hatalar])] };
       const onceki = sonuc.durumlar[ad];
       sonuc.durumlar[ad] = parcaSay > 1 && onceki?.tiklamalar && yeni.tiklamalar ? tikBirlestir(onceki, yeni) : yeni;
