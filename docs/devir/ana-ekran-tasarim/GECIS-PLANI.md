@@ -1,12 +1,13 @@
 # Yeni ana ekrana geçiş planı
 
-Durum (26.12.2026): tasarım seçildi, KOD YAZILMADI. Sürümü 2.5.6, paket P6 (kullanıcının son kararı S-256-F2; P1–P5'ten sonra). Dayanak: `../2.5.6-IS-LISTESI.md` F2 (kullanıcının sözleri AYNEN, Ş1–Ş7).
+Durum (26.12.2026): tasarım seçildi, KOD YAZILMADI. Sürümü 2.5.6, paket P6 (kullanıcının son kararı S-256-F2; P1–P5'ten sonra). Dayanak: `../2.5.6-IS-LISTESI.md` F2 (kullanıcının sözleri AYNEN, Ş1–Ş9).
 Kullanıcının ölçüsü (AYNEN): "Mevcut kullananlar bilgileri kaybolmadan geçebilecek mi en önemlisi o. Tüm özelliklerin butonların bağlanması falan gerekiyor kusursuzca"
 
-## 1. Üç ilke
+## 1. Dört ilke
 1. DÜĞME TAŞINIR, YENİDEN YAZILMAZ. Bugünkü düğme (kimliği, sınıf adı, tıklanınca çalışan kodu) yeni yerine konur. Yeni düğme yalnız bugün olmayan iş için yazılır (Bugün sekmesi, dört yeni kutu).
 2. VERİYE DOKUNULMAZ. Veri tabanı düzeni, kayıt / kaydetme istekleri ve yedek düzeni değişmez; bu iş göç (şema) içermez. Yeni kutuların sayıları yalnız OKUNUR.
 3. KİŞİSEL AYARIN ANAHTARI DEĞİŞMEZ. Kolon sırası, genişliği, gizli / sabit kolon, sık görünüm, küçültülmüş kutular, değiştirilmiş menü / başlık adları, son açılan sayfa, rapor dönemleri aynı adla okunur.
+4. HESABA DOKUNULMAZ (Ş9). Bu paketin farkında bakiye, taksit, fatura, stok, kasa, banka, defter, rapor ve devir hesabının kodu yer almaz. Yeni kutunun sayısı yeni bir hesapla değil, o modülün bugün kullandığı hesapla gelir. Hesap kodunda değişiklik gerekirse iş durur, kullanıcıya sorulur.
 
 ## 2. Güncellemede bilgi neden kaybolmaz (yayındaki 2.5.5'te koddan okundu)
 - Program dosyaları ile veri ayrı klasörlerde durur; güncelleme yeni sürümü kendi klasörüne açar, veri klasörünü değiştirmez.
@@ -76,6 +77,8 @@ Koruyan test bugün var ve GitHub'da koşuyor: `test/e2e/senaryo-wa-resim-254.mj
 6. EKRAN BOYLARI: `sinir.mjs` 14 boy (1280 × 600 – 2560 × 1300): menü hepsinde aynı, modül adı 13 / 13, kesik tutar yok, kırpılmış düğme yok. Çizimde bugün 0 kusur; aynı ölçü kodda da tutulur.
 7. YETKİ: yönetici, muhasebe, personel; her biri için sayım ve ekran görüntüsü.
 8. HIZ: açılış ve kayıt seçme, büyük veride önce / sonra.
+9. MODÜL VE SEKME SAYIMI (Ş8): 152 denetimin sayımı yalnız ana ekranı kapsıyor. Kod başlamadan ÖNCE bugünkü programdan ikinci liste çıkarılır: sol menünün 12 kalemi ve Ayarlar, her modülün içindeki bütün sekmeler, raporlar ve açılan pencereler; üç yetki için ayrı. Yeni ekranda her biri tıklanır, doğru başlıkla ve dolu açılır, hata yazmaz. Eksik = 0. Yeni kutular ile Bugün sekmesinin bağları da tıklanır.
+10. HESAP AYNI (Ş9): (a) `git diff` P5 sonrası → P6: hesap kodunda değişiklik 0 satır; (b) aynı veriyle eski ve yeni ekran: cari bakiyeleri, Gecikmiş, taksit Kalan'ları, kasa, banka, stok, mizan ve bütün raporların toplamları kuruşu kuruşuna aynı, fark 0; (c) her kutudaki sayı, tıklanınca açılan modüldeki sayıyla aynı; (d) kâhin, mutabakat ve güvenilirlik testleri beklentisi DEĞİŞMEDEN geçer.
 
 ## 6. Açık kalanlar
 - Yönetici olmayan kullanıcının ekranı ÇİZİLMEDİ: kutular yerine ne görecek → kullanıcıya sorulacak.
