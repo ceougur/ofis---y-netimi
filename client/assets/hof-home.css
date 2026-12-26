@@ -5006,4 +5006,27 @@ html.hof-home .hof-choice-menu {
   }
 }
 
+/* "Sürüm güncellendi · Yenile" şeridi üst satırı örtmez: altta, ekran onun yüksekliği kadar yukarıda biter (hof-home.js). */
+html.hof-home .hof-banner {
+  top: auto;
+  bottom: 12px;
+}
+html.hof-home body:has(> .hof-license-bar) > .hof-banner {
+  bottom: 74px;
+}
+/* Mesajlar üst satırın altında açılır ve yalnız sağ kartın yerini kaplar: Rapor Al, + Yeni, zil ve tablo kullanılabilir kalır. */
+@media (min-width: 1100px) {
+  html.hof-home {
+    --home-sohbet: calc(var(--home-kart) + var(--home-kenar) + 8px);
+  }
+  html.hof-home .hof-chat {
+    top: calc(var(--home-ust) + var(--hof-arsiv-serit, 0px));
+    width: var(--home-sohbet);
+  }
+  html.hof-home body.hof-chat-open .hof-toasts,
+  html.hof-home body.hof-chat-open .hof-notices {
+    right: calc(var(--home-sohbet) + 18px);
+  }
+}
+
 /* == Y5 SON == */

@@ -344,7 +344,7 @@
     if (!report || !toggle) return false;
     const name = collapsed ? "Kutuları Göster" : "Kutuları Küçült";
     const toggleHtml = actions
-      ? `<button type="button" class="hof-pulse-toggle" data-pulse="toggle" aria-expanded="${!collapsed}" aria-label="${name}" title="${name}">${collapsed ? ICONS.down : ICONS.up}<span>${name}</span></button>${actions.time.replace('class="hof-pulse-time"', `class="hof-pulse-time${live ? "" : " is-offline"}"`)}`
+      ? `<button type="button" class="hof-pulse-toggle" data-pulse="toggle" aria-expanded="${!collapsed}" aria-label="${name}" title="Anlık Durum: ${name}">${collapsed ? ICONS.down : ICONS.up}<span>${name}</span></button>${actions.time.replace('class="hof-pulse-time"', `class="hof-pulse-time${live ? "" : " is-offline"}"`)}`
       : "";
     const reportHtml = actions ? `<button type="button" class="hof-pulse-report" data-pulse="report">${shape("report", 18, 1.8)}<span>Rapor Al</span></button>` : "";
     for (const [slot, html] of [[report, reportHtml], [toggle, toggleHtml]]) {

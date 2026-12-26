@@ -19,7 +19,8 @@
       short = brush.measureText(hint).width > input.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
     }
     input.placeholder = short ? SHORT_HINT : hint;
-    input.title = short ? hint : "";
+    // Kutudaki kısayol yazısı yeni ekranda yer kaplamasın diye gizlidir; bilgisi burada durur.
+    input.title = HOF.home ? `${short ? `${hint}\n` : ""}Enter: ilk sonuca git · Ctrl+Shift+F: aramaya geç` : "";
   }
   function install() {
     const input = document.querySelector(".search-field input");

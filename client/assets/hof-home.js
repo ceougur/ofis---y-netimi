@@ -171,7 +171,7 @@
   };
   const barSize = typeof ResizeObserver === "function" ? new ResizeObserver(measureBars) : null;
   function watchBars() {
-    const now = [...document.querySelectorAll("body > .hof-license-bar")];
+    const now = [...document.querySelectorAll("body > .hof-license-bar, body > .hof-banner")];
     if (now.length === bars.length && now.every((bar, index) => bar === bars[index])) return;
     barSize?.disconnect();
     bars = now;
