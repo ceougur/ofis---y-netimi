@@ -1,0 +1,11 @@
+import { createRequire } from "node:module"; const { chromium } = createRequire("/opt/node22/lib/node_modules/")("playwright");
+import http from "node:http"; import fs from "node:fs"; import path from "node:path";
+const K = "/home/user/destekofis/web", T = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".webp": "image/webp" };
+const s = http.createServer((q, r) => { const p = path.join(K, q.url === "/" ? "index.html" : q.url.split("?")[0]); if (!fs.existsSync(p)) { r.writeHead(404); return r.end(); } r.writeHead(200, { "content-type": T[path.extname(p)] || "text/plain" }); r.end(fs.readFileSync(p)); }).listen(0);
+const u = `http://127.0.0.1:${s.address().port}/`, b = await chromium.launch();
+await Promise.all([[1440, 1000, "light"], [1440, 1000, "dark"], [1024, 1000, "light"], [768, 1000, "light"], [390, 844, "light"], [360, 740, "dark"]].map(async ([w, h, t]) => {
+  const p = await b.newPage({ viewport: { width: w, height: h }, colorScheme: t, deviceScaleFactor: 2 }), hata = []; p.on("pageerror", e => hata.push(e.message)); p.on("console", m => m.type() === "error" && hata.push(m.text()));
+  await p.goto(u); await p.waitForTimeout(300); const m = p.locator(".hero .mock"); await m.screenshot({ path: `m-${w}-${t}.png` });
+  const o = await p.evaluate(() => { const kes = []; for (const e of document.querySelectorAll(".hero .mock *")) { if (e.closest("svg") || !e.offsetParent) continue; if ([...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()) && (e.scrollWidth > e.clientWidth + 1) && getComputedStyle(e).display !== "inline") kes.push(e.textContent.trim().slice(0, 30)); const r = e.getBoundingClientRect(), a = e.parentElement.getBoundingClientRect(); if (r.width && r.right > a.right + 1 && !e.matches(".pm-i em")) kes.push("TAŞAN " + e.className + " " + e.textContent.trim().slice(0, 20)); } return { kes, yatay: document.documentElement.scrollWidth - innerWidth, boy: Math.round(document.querySelector(".hero .mock").getBoundingClientRect().height) }; });
+  console.log(w, t, JSON.stringify(o), hata.join("|")); if (w === 1440 && t === "light") await p.screenshot({ path: "ust.png" });
+})); await b.close(); s.close();
