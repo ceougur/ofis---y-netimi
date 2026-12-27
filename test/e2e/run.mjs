@@ -1331,6 +1331,10 @@ try {
       // v2.0.2: durum/kategori hücreleri renkli nokta alır (analiz gelince); sık görünüm düğmesi satırları daraltır ve hatırlanır.
       await page.waitForSelector(".dynamic-table td[data-tone]", { timeout: 15000 });
       const tones = await page.$$eval(".dynamic-table td[data-tone]", nodes => nodes.map(node => `${node.textContent.trim()}=${node.dataset.tone}`));
+      // 2.5.7 F3: yalnız öznitelik değil, ekranda HESAPLANAN renk okunur (varsayılan gri, durum rengini eziyordu); değer dışı kural ("h0" …) da kendi rengini verir.
+      const RENK = { good: "#1f8a4c", bad: "#c53d3d", warn: "#c98a12", h0: "#3b6fd9", h1: "#7a4fc9", h2: "#0f8a8a", h3: "#c2557a", h4: "#8a6d1f", h5: "#2f7d5b", h6: "#a45a1e", h7: "#5c6b9c" };
+      const painted = await page.$$eval(".dynamic-table td[data-tone], .detail-value[data-tone]", nodes => nodes.map(node => [node.dataset.tone, getComputedStyle(node).getPropertyValue("--hof-tone").trim(), Boolean(node.closest(".dynamic-table"))]));
+      expect(painted.some(item => item[2]) && painted.every(([tone, color]) => color === RENK[tone]), `durum rengi ekranda (tablo ve kart): ${JSON.stringify(painted.slice(0, 12))}`);
       expect(tones.some(item => /^Aktif=good$/.test(item)), `durum renkleri: ${tones.slice(0, 6).join(" | ")}`);
       const rowBefore = await page.$eval(".dynamic-table tbody tr", node => node.getBoundingClientRect().height);
       await page.click(".cases-panel .hof-density");
