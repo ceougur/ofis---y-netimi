@@ -585,9 +585,12 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
       write: () => {
         const { product, previous, input, finRef, k7 } = step;
         k7.capture();
+        // 2.5.7 G13: açılış stokuna para yazılmaz (amount 0, değeri miktar × birim fiyat); düzeltme tutar yazınca kartın Toplam Giriş'i açılış kadar büyüyordu.
+        const opening = openingFlag({ ...input, isOpening: Number(previous.isOpening) === 1 });
+        if (opening) input.amount = Number(previous.isOpening) === 1 && previous.qty === input.qty && samePrice(previous.unitPrice, input.unitPrice) ? previous.amount : 0;
         // Peşin ↔ açık hesap geçişi: para satırı olmaktan çıkan hareketin olayı iptal olur, yeniden peşin olan yeni olay alır.
         const eventId = bank.eventFor("stock_moves", { kind: previous.kind, pay: input.pay, amount: input.amount, date: input.date, method: input.method || "cash", fin_ref: finRef, event_id: previous.eventId, pos: finRef ? posMetaOf(body) : null });
-        store.run("UPDATE stock_moves SET qty = ?, unit_price = ?, amount = ?, date = ?, note = ?, pay = ?, reason = ?, method = ?, account_id = ?, fin_ref = ?, event_id = ?, is_opening = ?, updated_by = ?, updated_at = ? WHERE id = ?", input.qty, input.unitPrice, input.amount, input.date, input.note, input.pay, input.reason || "", input.method || "cash", input.accountId, finRef, eventId, openingFlag({ ...input, isOpening: Number(previous.isOpening) === 1 }), user.id, now(), previous.id);
+        store.run("UPDATE stock_moves SET qty = ?, unit_price = ?, amount = ?, date = ?, note = ?, pay = ?, reason = ?, method = ?, account_id = ?, fin_ref = ?, event_id = ?, is_opening = ?, updated_by = ?, updated_at = ? WHERE id = ?", input.qty, input.unitPrice, input.amount, input.date, input.note, input.pay, input.reason || "", input.method || "cash", input.accountId, finRef, eventId, opening, user.id, now(), previous.id);
         touched = syncAccount(user, product, previous.id, input, previous.accountId);
         // 2.5.0 İzleyen tur 2 — İş 5 (§20.5): müşteri iadesinin düzeltmesi iade faturasının Düzenle'si gibi — eski kesim kayıtlı taksitlere geri büyür, yeni iade karar (4) ile yeniden keser.
         // 2.5.0 İzleyen tur 3 (§21.2): kartı küçülten / geri büyüten iade değişen kartları öbür ekranlara bildirir (fatura yolu publishAll gibi).

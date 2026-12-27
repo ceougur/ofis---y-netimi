@@ -237,3 +237,19 @@ describe("Şirket Verisini Sıfırla", () => {
     await o.kapat();
   });
 });
+
+describe("G13 açılış stokunun düzeltilmesi", () => {
+  it("açılışa tutar yazılmaz: Toplam Giriş açılış kadar büyümez; peşine çevrilince tutarı yazılır", async () => {
+    const o = await ac();
+    const u = await o.urun("Çay", 80, { openingQty: "6" });
+    const [hareket] = (await o.oku(u)).moves;
+    assert.deepEqual([hareket.amount, (await o.oku(u)).inAmount], [0, 0]);
+    await o.girisDuzelt(u, hareket.id, { qty: "7", note: "Sayım" });
+    const sonra = await o.oku(u);
+    assert.deepEqual([sonra.qty, sonra.inAmount, sonra.value, sonra.moves[0].amount], [7, 0, 560, 0]);
+    await o.girisDuzelt(u, hareket.id, { pay: "cash", cashForce: true, note: "Alım" });
+    assert.equal((await o.oku(u)).inAmount, 560);
+    await integrityOk(o.api, "G13");
+    await o.kapat();
+  });
+});
