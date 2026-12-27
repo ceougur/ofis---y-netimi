@@ -788,18 +788,28 @@ export function createBankVouchers({ store, bank, period, money, accounts, movem
   /**
    * 2.3.0 İz 3.3 (plan §8.9 "Akış kaynakları: … Planlı Banka, Planlanan Transferler", §8.10 Banka Nakit Akış Raporu; 2.1.0 eşleme 301 "Vade Takip /
    * Zil banka kalemleri (planlı işlemler)"): gerçekleştirilmemiş planlı işlemler, Nakit Akış / Vade Takip kalemi biçiminde (TL). Deftere girmez; tutar
-   * planın kendisidir (planlı transferin ücreti, planlı faizin stopajı yazılmaz — gerçekleştiğinde fişten okunur).
+   * bankadan çıkacak olandır: kredi taksitinin faizi ve ödenen faizin BSMV / KKDF'si anapara / faizin üstüne eklenir (2.5.7 B7; planlı işlem listesi ve Gerçekleştir penceresi gibi).
+   * Planlı transferin ücreti, planlı faizin stopajı yazılmaz — gerçekleştiğinde fişten okunur.
    *   - fee, interest_out, other_out, card_payment, loan_repay → bankadan çıkış; interest_in, other_in, loan_draw → bankaya giriş;
    *   - transfer → iç hareket (internal: true; Gerçek Banka toplamında 0: Banka Nakit Akış Raporu "Planlanan Transfer" kolonu, genel Nakit Akış'a
    *     girmez, Vade Takip'te tutarsız kalem olarak adıyla).
    * Tekrarlı plan yalnız bir sonraki tarihiyle (planned_date) yazılır; sonraki tekrar gerçekleştirilince doğar. Yazmaz.
    */
   const PLAN_OUT = new Set(["fee", "interest_out", "other_out", "card_payment", "loan_repay"]);
+  const PLAN_EXTRA = { loan_repay: ["interestAmount", "Faiz"], interest_out: ["taxAmount", "BSMV / KKDF"] };
+  const planExtraOf = row => {
+    const [field, name] = PLAN_EXTRA[row.kind] || [];
+    try {
+      return { name, minor: field ? optionalAmount(payloadOf(row)[field], name) : 0 };
+    } catch {
+      return { name, minor: 0 };
+    }
+  };
   const amountText = amount => `${new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(amount)} TL`;
   function planFlows() {
     let rows = [];
     try {
-      rows = store.all("SELECT id, kind, bank_account_id AS accountId, to_account_id AS toAccountId, amount_minor AS amountMinor, planned_date AS date, repeat, description FROM bank_plans WHERE status = 'planned' ORDER BY planned_date, created_at");
+      rows = store.all("SELECT id, kind, bank_account_id AS accountId, to_account_id AS toAccountId, amount_minor AS amountMinor, planned_date AS date, repeat, description, payload_json FROM bank_plans WHERE status = 'planned' ORDER BY planned_date, created_at");
     } catch {
       return []; // banka tabloları yoksa (göç öncesi veri) planlı işlem yok
     }
@@ -807,9 +817,10 @@ export function createBankVouchers({ store, bank, period, money, accounts, movem
     const label = id => (map.get(id) ? `${map.get(id).bank_name} · ${map.get(id).name}` : "");
     return rows.map(row => {
       const transfer = row.kind === "transfer";
-      const amount = Number(row.amountMinor) / 100;
+      const extra = planExtraOf(row);
+      const amount = (Number(row.amountMinor) + extra.minor) / 100;
       // 2.4.6 (2.4.5 gezinti B7): pil / zil / Vade Takip etiketi bir ad — yazım düzeni (her sözcük büyük): "Planlı Diğer Gider".
-      const name = `Planlı ${typeLabel(row.kind)}`;
+      const name = `Planlı ${typeLabel(row.kind)}${extra.minor ? ` (${extra.name} ${amountText(extra.minor / 100)} Dahil)` : ""}`;
       return {
         date: row.date,
         direction: transfer ? "" : PLAN_OUT.has(row.kind) ? "out" : "in",
