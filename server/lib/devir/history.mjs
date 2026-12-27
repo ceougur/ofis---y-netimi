@@ -261,9 +261,14 @@ export function historyNeeds(store, accountId = null, { schedules = new Map(), a
   // Cari satırları: devir kalemine bağ (toplamı kalemi aşıyorsa), geri ödenen iade / faturaya geri ödeme, ters yönde bağsız para.
   for (const row of store.all(`SELECT e.account_id AS id, SUM(e.amount) AS amount, MAX(t.amount) AS room, MAX(e.kind = 'out' AND t.kind = 'debt' OR e.kind = 'in' AND t.kind = 'credit') AS back
       FROM account_entries e JOIN account_entries t ON t.id = e.invoice_id WHERE e.invoice_id LIKE 'devir-%'${own("e.account_id")} GROUP BY e.account_id, e.invoice_id`, ...args)) if (row.back || cents(row.amount) > cents(row.room)) need(row.id);
-  for (const row of store.all(`SELECT id, account_id AS accountId, kind, source, refund_of AS refundOf, invoice_id AS invoiceId FROM account_entries WHERE date > ? AND devir_run = '' AND (kind IN ('in', 'out'))${own("account_id")}`, cutoff, ...args)) {
+  for (const row of store.all(`SELECT id, account_id AS accountId, kind, source, refund_of AS refundOf, invoice_id AS invoiceId FROM account_entries WHERE date > ? AND devir_run = '' AND (kind IN ('in', 'out') OR kind IN ('credit', 'debt') AND source NOT IN ('invoice', 'cheque'))${own("account_id")}`, cutoff, ...args)) {
     const head = heads.get(row.accountId);
     if (!head) continue;
+    // İadesi geri ödenmiş caride Alacak Yaz / Borç Yaz: devirsiz dosyada açık faturayı kapatır, devrin toplam satırını değil.
+    if (row.kind === "credit" || row.kind === "debt") {
+      if (head.summary.r) need(row.accountId);
+      continue;
+    }
     if (row.refundOf || out.refs.has(`account_entries|${row.id}|invoice_id`) || out.refs.has(`account_entries|${row.id}|refund_of`)) need(row.accountId);
     else if (row.source !== "invoice" && !row.invoiceId && ((row.kind === "out" && (head.summary.r & 1 || hasAdvance(row.accountId))) || (row.kind === "in" && head.summary.r & 2))) need(row.accountId);
   }

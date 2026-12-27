@@ -29,6 +29,7 @@ const HUCRELER = {
   eskiMahsup: { ad: "2027 alışıyla 2028 Ocak'ta mahsup", adim: [satis(800), alis("2027-06-01", 300), mahsup(OCAK, 300)], bakiye: 500, acik: ["satış 500"] },
   yeniMahsup: { ad: "2028 alışıyla 2028 Ocak'ta mahsup", adim: [satis(800), alis("2028-01-02", 500), mahsup(OCAK, 300)], bakiye: 300, acik: ["alış 200", "satış 500"] },
   supheliIade: { ad: "şüpheli müşteriyi alacaklıya düşüren 2027 iadesi", adim: [satis(800), ["2026-12-12", (p, o) => p.supheli(o.C, 800, "2026-12-12")], bagliTahsilat("2027-04-02", 600), ["2027-05-01", (p, o) => p.iade(o.C, o.f, "2027-05-01", 4)]], bakiye: -200, acik: ["alış 200"] },
+  geriOdenenIade: { ad: "iadesi 2027'de geri ödenmiş caride 2028 Ocak'ta Alacak Yaz", adim: [satis(300), satis(400), bagliTahsilat("2026-12-20", 400), ["2027-01-02", (p, o) => p.iade(o.C, o.f, "2027-01-02", 1)], ["2027-06-09", (p, o) => p.kayit(o.C, "out", 100, "2027-06-09")], [OCAK, (p, o) => p.kayit(o.C, "credit", 50, OCAK)]], bakiye: 250, acik: ["satış 250"] },
   gecTahsilat: { ad: "mahsuptan sonra geç yazılan 2027 tahsilatı", adim: [satis(400), alis("2027-11-06", 150), mahsup(OCAK, 100), ["2028-01-04", (p, o) => p.kayit(o.C, "in", 200, "2027-12-28")]], bakiye: 50, acik: ["alış 50", "satış 100"] },
 };
 const kurus = tutar => Math.round(tutar * 100);
