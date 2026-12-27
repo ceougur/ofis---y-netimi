@@ -27,6 +27,7 @@ import { historyRows } from "./history.mjs";
 import { dayAfter } from "./plan.mjs";
 import { DEVIR_YEARS_KEY, devirYearsOfSetting } from "./archives.mjs";
 import { kdvMahsupSonrasiAylar, tersKayitKSonrasiOlgusu } from "./preflight.mjs";
+import { cutPricesOf } from "../stock-price.mjs";
 
 /**
  * Şemadaki HER tablonun devirdeki sınıfı (tasarım §2; BAŞ MİMAR KARARI 27.11 (4): adı planda geçmeyen beş defter tablosu dahil). D dokunulmaz · O ortak katman · B ≤K budanır,
@@ -156,7 +157,7 @@ export function posCarryOf(store, K) {
 
 /**
  * 2.5.2 D4a TUR 6 (S-D4B1-1 = A — faturasız girişli ürünün K değeri K'deki kart fiyatıyla; devir K gününün değerini dondurur): değerleme girdisindeki ürün kartlarının birim fiyatı
- * K günü SONUNDAKİ fiyata çekilir — K'den sonraki (yerel gün) İLK fiyat değişikliğinin eski fiyatı (göç 61 stock_price_history; değişiklik yoksa bugünkü kart fiyatı AYNEN). Yalnız devir
+ * K günü SONUNDAKİ fiyata çekilir (stock-price.mjs cutPricesOf; değişiklik yoksa bugünkü kart fiyatı AYNEN). Yalnız devir
  * planının değerlemesi (arşivin kapanışı, yeni yılın açılışı) bunu okur; canlı dosyanın raporları DEĞİŞMEZ. Dönüş: girdinin kendisi (geçmiş yoksa) ya da kartları değişmiş kopyası.
  * Arşiv kopyası da aynı fiyatı alır (apply.mjs prepareArchive — arşivin dondurulan kartları K günü).
  */
@@ -164,34 +165,6 @@ export function cardPricesAtCut(store, input, K) {
   const prices = cutPricesOf(store, K);
   if (!prices.size) return input;
   return { ...input, items: input.items.map(item => (prices.has(item.id) ? { ...item, unitPriceE4: Math.round(prices.get(item.id) * 10000) } : item)) };
-}
-/**
- * Map(ürün → K günü sonundaki kart fiyatı) — yalnız K'den sonra fiyatı değişmiş ürünler.
- * S-255-28 = A (KULLANICI, 24.12.2026): K günü kartında HİÇ fiyat olmayan ürün, K'ye kadar tarihli son FİYATLI girişinin fiyatıyla devredilir (kart ya da giriş Ocak'ta girilmiş, tarihi Aralık);
- * fiyatlı girişi de yoksa 0 kalır. Kartında fiyat yazan ürün değişmez (S-D4B1-1). Yalnız değeri KARTTAN gelen üründe: yıl içi açılışı ya da önceki yıldan kalan miktarı olan ürünün değeri
- * ağırlıklı ortalamadır (stock-valuation valueOf); fiyatsız açılmış stok 2.5.4'teki gibi 0 ile devredilir, arşivin kartı da değişmez.
- */
-export function cutPricesOf(store, K) {
-  const out = new Map();
-  if (!has(store, "stock_price_history")) return out;
-  for (const row of store.all("SELECT item_id AS itemId, old_price AS oldPrice, changed_at AS changedAt FROM stock_price_history ORDER BY changed_at, id")) {
-    if (out.has(row.itemId)) continue;
-    const day = localDayOf(row.changedAt);
-    if (day && day > K) out.set(row.itemId, Number(row.oldPrice) || 0);
-  }
-  const bare = store.all("SELECT id FROM stock_items WHERE COALESCE(unit_price, 0) = 0").map(row => row.id).filter(id => !out.has(id));
-  for (const [id, price] of out) if (!(price > 0)) bare.push(id);
-  if (!bare.length) return out;
-  const yearStart = `${K.slice(0, 4)}-01-01`;
-  const price = "CASE WHEN COALESCE(m.invoice_id, '') <> '' THEN m.amount / m.qty ELSE m.unit_price END";
-  for (const row of store.all(
-    `SELECT m.item_id AS itemId, ${price} AS price FROM json_each(?1) j CROSS JOIN stock_moves m ON m.item_id = j.value
-      WHERE m.kind = 'in' AND m.reason = '' AND m.date <= ?2 AND m.qty > 0 AND ${price} > 0
-        AND NOT EXISTS (SELECT 1 FROM stock_moves o WHERE o.item_id = m.item_id AND o.is_opening = 1 AND o.date BETWEEN ?3 AND ?2)
-        AND (SELECT COALESCE(SUM(CASE o.kind WHEN 'in' THEN o.qty ELSE -o.qty END), 0) FROM stock_moves o WHERE o.item_id = m.item_id AND o.date < ?3) <= 0
-      ORDER BY m.date, m.rowid`, JSON.stringify(bare), K, yearStart,
-  )) out.set(row.itemId, Math.round(row.price * 10000) / 10000);
-  return out;
 }
 const minor = value => Math.round((Number(value) || 0) * 100);
 const ms = start => Math.round((performance.now() - start) * 10) / 10;

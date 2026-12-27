@@ -276,8 +276,8 @@ describe("G2 aynı faturayı iki kişinin düzenlemesi", () => {
 });
 
 // ---------- G4 ----------
-// Silinen / iptal edilen alışın fiyatını geri almak bu sürümden ÇIKTI (S-255-30 = A, kullanıcı 24.12.2026): kart 2.5.4'teki gibi son yazılan fiyatta kalır. Kalan tek kural: Düzenle'de fiyatlı
-// son kalem ölçülür, bedelsiz kalemin 0'ı değil. Ders 59: son kalemi alan kod [G4-15]'te 150 kalır; geri alan kod [G4-1]'de 43,25 verir.
+// Düzenle'de fiyatlı son kalem ölçülür, bedelsiz kalemin 0'ı değil. Ders 59: son kalemi alan kod [G4-15]'te 150 kalır. Silinen / iptal edilen alışın fiyatını geri almak 2.5.5'ten çıkmıştı (S-255-30 = A);
+// 2.5.7'de geldi (S-255-18 = A): BEKLENTİ BİLEREK DEĞİŞTİ [G4-1] 971 → 43,25. Bütün sıralar test/alis-fiyati-257.test.mjs'te.
 describe("G4 alış faturası ve kartın Alış Fiyatı", () => {
   const depo = async () => {
     const o = await ofis();
@@ -308,13 +308,14 @@ describe("G4 alış faturası ve kartın Alış Fiyatı", () => {
     await o.kapat();
   });
 
-  it("[G4-1, değişmez] iptal ve silme kartın fiyatına dokunmaz (2.5.4 ile aynı)", async () => {
+  it("[G4-1] iptal ve silme kartı önceki fiyatına döndürür (S-255-18 = A)", async () => {
     const o = await depo();
     for (const yol of ["iptal", "sil"]) {
       const m = await o.mal();
       const doc = await o.al([[m, 6, 971]]);
+      assert.equal(o.kart(m.id), 971);
       await must(yol, yol === "sil" ? o.api.del(`${W}/invoices/${doc.id}?force=1`) : o.api.post(`${W}/invoices/${doc.id}/cancel`, { reason: "Yanlış giriş", force: true }));
-      assert.equal(o.kart(m.id), 971, yol);
+      assert.equal(o.kart(m.id), 43.25, yol);
     }
     await integrityOk(o.api, "G4-1");
     await o.kapat();

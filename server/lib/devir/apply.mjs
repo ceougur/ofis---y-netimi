@@ -6,7 +6,8 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, statfsSync } from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
-import { DEVIR_HISTORY_DAY, DEVIR_TABLE_CLASSES, PLAN_IMPORT_DAY, cutPricesOf, excelLateSql } from "./plan-reader.mjs";
+import { DEVIR_HISTORY_DAY, DEVIR_TABLE_CLASSES, PLAN_IMPORT_DAY, excelLateSql } from "./plan-reader.mjs";
+import { correctedPricesAt, cutPricesOf, writeDevirPrices } from "../stock-price.mjs";
 import { kalemBelgesi } from "./open-items.mjs";
 import { ARCHIVE_MARK_KEY, DEVIR_YEARS_KEY, devirYearsOfSetting } from "./archives.mjs";
 import { pruneVouchersThrough } from "../ledger-vouchers.mjs";
@@ -316,6 +317,8 @@ export function prepareArchive(store, services, { K, plan, runId, companyId = ""
   // 2.5.2 D4a TUR 6 (S-D4B1-1 = A): arşivin ürün kartları K günü sonundaki fiyatı taşır (planın değerlemesi — plan-reader cardPricesAtCut — ile aynı); kapanışla dondurulan kartlar da
   // K günününkü olur, arşivin raporları kapanış fişleriyle aynı değeri okur. updated_at değişmez → fiyat geçmişine (göç 61 tetikleyicisi) yazılmaz. Yalnız ARŞİV kopyası.
   const cutPrices = cutPricesOf(store, K);
+  // Arşivin kartları bu fiyatlarla donar (stock-price.mjs lockPricesOf devrin kestiği günde bunları okur; yeni yılda elle yazılan fiyat arşive girmez).
+  store.tx(() => store.raw("devir.apply.arsiv", () => writeDevirPrices(store, K, cutPrices, at)));
   if (cutPrices.size) {
     out.kartFiyatiK = store.tx(() => store.raw("devir.apply.arsiv", () => {
       const update = store.db.prepare("UPDATE stock_items SET unit_price = ? WHERE id = ?");
@@ -511,6 +514,8 @@ export function pruneNewYear(store, K, plan, { runId = "", at = "" } = {}) {
     if (!has(store, table)) return;
     out[table] = (out[table] || 0) + changes(store.run(sql, ...args));
   };
+  // 2.5.7 (S-255-18 = A): kesim gününden önceki belgeler budanınca o günün fiyatı artık onlardan okunamaz — yanlış fiyatı düşmüş ürünlerin doğru fiyatı saklanır. Önceki yılın kaydının yerine geçer.
+  if (has(store, "stock_items")) writeDevirPrices(store, K, correctedPricesAt(store, K), at);
   // 2.5.2 D4a TUR 6 — KDV Özeti detayı (göç 63; BAŞ MİMAR KARARI BM-D4A3-1 (3)): K'den önce tarihli ama KDV günü (alışta KDV İndirim Dönemi'nin ilk günü — report-center KDV Özeti
   // vatDay ile AYNI kural) K'den SONRA olan faturanın KDV satırları, fatura budanmadan ÖNCE yeni yıl dosyasında saklanır (fatura × oran; başlık KDV'si / tevkifatı en düşük oranlı satırda).
   out.vat_invoice_openings = keepVatDetail(store, K, { runId, at });

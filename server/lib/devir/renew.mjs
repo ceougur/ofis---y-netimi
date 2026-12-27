@@ -17,6 +17,7 @@ import { invoiceItemKey, invoiceShareKey } from "./doubtful-piece.mjs";
 import { doubtfulState } from "../bank/doubtful.mjs";
 import { createObligationInput } from "../obligation-input.mjs";
 import { buildObligations } from "../obligation-queue.mjs";
+import { DEVIR_PRICES_KEY, devirPricesOf, newYearPrice, samePrice, writeDevirPrices } from "../stock-price.mjs";
 
 export const RENEW_JOURNAL = "devri-yenile.json";
 export const DEVIR_SOURCE_FILE = "devir-kaynagi.sqlite";
@@ -324,6 +325,35 @@ const sameRow = (store, table, key, cols) => {
   return !Number(n) && !Number(m);
 };
 
+// 2.5.7 (S-YEN-1 = A yalnız ELLE ya da Excel'den değiştirilen fiyatı durdurur): yeni yılda yalnız ALIŞIN değiştirdiği Alış Fiyatı çakışma değildir. Yeni yılda duran alış varsa onun fiyatı kalır,
+// yoksa oturumunki geçer. Dönüş: kartın fiyatı ya da null (kartın başka alanı da değişmiş, ya da fiyat elle değişmiş — bugünkü kural).
+function renewedCardPrice(store, id, cols) {
+  if (!sameRow(store, "stock_items", id, cols.filter(col => col !== "unit_price"))) return null;
+  const after = "NOT EXISTS (SELECT 1 FROM b.audit_events o WHERE o.id = e.id)";
+  const edited = store.all(`SELECT e.payload_json AS payload FROM main.audit_events e WHERE e.entity_id = ? AND e.type = 'stock.item.updated' AND ${after}`, id).map(row => JSON.parse(row.payload));
+  if (edited.some(row => !samePrice(row.unitPrice, row.previous?.unitPrice))) return null;
+  // Fiyatları yazmayan eski yükleme bu ürüne dokunmuş olabilir.
+  const imports = store.all(`SELECT e.payload_json AS payload FROM main.audit_events e WHERE e.entity_id = 'import' AND e.type = 'stock.imported' AND ${after}`).map(row => JSON.parse(row.payload));
+  if (imports.some(row => (row.prices ? row.prices[id] !== undefined : Number(row.updated) > 0))) return null;
+  const last = newYearPrice(store, id);
+  if (last?.kind === "document") return last.price;
+  return sameRow(store, "stock_items", id, cols) ? null : priceIn(store, "s", id);
+}
+const priceIn = (store, schema, id) => Number(store.get(`SELECT unit_price AS price FROM ${schema}.stock_items WHERE id = ?`, id)?.price) || 0;
+// Yeni yılın yanlış alışı sonradan iptal edilirse kart kesim gününün DÜZELTİLMİŞ fiyatına döner (stock-price.mjs). Oturumun fiyatı yeni yıldaki alıştan geliyorsa kesim gününün fiyatı değildir.
+function carrySessionPrices(store, K, keys, at) {
+  const own = devirPricesOf(store);
+  const fresh = JSON.parse(store.get("SELECT value FROM n.settings WHERE key = ?", DEVIR_PRICES_KEY)?.value || "{}");
+  const prices = { ...(own.K === K ? own.prices : {}), ...fresh.prices };
+  for (const id of keys) {
+    const price = priceIn(store, "s", id);
+    if (samePrice(price, priceIn(store, "b", id))) continue;
+    const last = newYearPrice(store, id);
+    if (last?.kind !== "document" || !samePrice(last.price, price)) prices[id] = price;
+  }
+  writeDevirPrices(store, K, prices, at);
+}
+
 /** 'İki yerde' durağının kayıtları kullanıcının gördüğü adlarla: taksit satırları kartında toplanır. Dönüş: { adlar: [{ tur, ad, cari }], adet } (adet: ayrı kart sayısı). */
 function clashNames(store, clash) {
   const cards = new Map();
@@ -619,6 +649,7 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
   //    değişti); silinen → yeni yılda KALIR (listede). 2.5.4 yenile — TAKSİT satırı ayrı: kartın toplamı taksitlerinin toplamıdır, yarım aktarılan taksit kartı sessizce bozar → oturumda değişen satır
   //    yeni yılda yoksa (yeniden dağıtılmış kart) DURUR; silinen satır yeni yılda da silinir (değişmişse ya da yoksa DURUR; yeni yıl tahsilatı bağlıysa kendi nedeniyle DURUR — S-254-D2-1 = A).
   const clash = [];
+  if (has(store, "stock_items")) carrySessionPrices(store, K, [...(diff.tablolar.stock_items?.eklenen || []), ...(diff.tablolar.stock_items?.degisen || [])], at);
   const liveLock = services.period.lockedUntil() || "";
   const eskiSirali = liveLock >= K ? oldOrderReturns(store, { K, runId: oldRunId }) : [];
   const grown = grownCards(store, eskiKartlar, diff);
@@ -657,12 +688,13 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
         out.yeniYildaKalan.push({ tablo: table, satir: key, neden: "yeni-yilda-silinmis" });
         continue;
       }
-      if (!sameRow(store, table, key, compare)) {
+      const price = table === "stock_items" ? renewedCardPrice(store, key, compare) : null;
+      if (price === null && !sameRow(store, table, key, compare)) {
         clash.push({ tablo: table, satir: key, neden: "iki-yerde-degisti" });
         continue;
       }
-      const set = written.filter(col => col !== "id").map(col => `"${col}" = (SELECT "${col}" FROM s.${t} WHERE id = ?1)`).join(", ");
-      if (set) updated += Number(store.run(`UPDATE main.${t} SET ${set} WHERE id = ?1`, key).changes) || 0;
+      const set = written.filter(col => col !== "id").map(col => (price !== null && col === "unit_price" ? `"${col}" = ?2` : `"${col}" = (SELECT "${col}" FROM s.${t} WHERE id = ?1)`)).join(", ");
+      if (set) updated += Number(store.run(`UPDATE main.${t} SET ${set} WHERE id = ?1`, key, ...(price !== null ? [price] : [])).changes) || 0;
     }
     let removed = 0;
     for (const key of rest(row.silinen)) {

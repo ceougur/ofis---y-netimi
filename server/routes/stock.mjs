@@ -23,6 +23,7 @@ import { VAT_RATES } from "../lib/invoice-math.mjs";
 import { systemClock } from "../lib/clock.mjs";
 import { IMPORT_SCOPES, createImportRequests } from "../lib/import-request.mjs";
 import { assertRowVersion, rowVersion, sameFields } from "../lib/row-version.mjs";
+import { invoicePricesOf, refreshCardPrices, restoreCardPrice, samePrice } from "../lib/stock-price.mjs";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const validDate = value => DATE.test(value) && !Number.isNaN(new Date(value).getTime());
@@ -491,8 +492,10 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
       const moveId = insertMove(user, item.id, input);
       touched = syncAccount(user, item, moveId, input);
       // Alımda birim fiyat verildiyse ürünün son birim fiyatı güncellenir (stok değeri güncel kalsın).
-      if (input.kind === "in" && input.reason !== "return" && input.unitPrice > 0 && canUser(user, "stock.manage")) store.run("UPDATE stock_items SET unit_price = ?, updated_at = ? WHERE id = ?", input.unitPrice, now(), item.id);
-      audit(user, input.kind === "in" ? (input.reason === "return" ? "stock.return" : "stock.in") : input.reason === "preturn" ? "stock.preturn" : "stock.out", moveId, { itemId: item.id, itemName: item.name, ...input });
+      const cardPrice = input.kind === "in" && input.reason !== "return" && input.unitPrice > 0 && canUser(user, "stock.manage");
+      if (cardPrice) store.run("UPDATE stock_items SET unit_price = ?, updated_at = ? WHERE id = ?", input.unitPrice, now(), item.id);
+      // cardPrice (2.5.7): giriş kartın fiyatını yazdı mı — sonradan silinen girişte kart bununla geri okunur (lib/stock-price.mjs).
+      audit(user, input.kind === "in" ? (input.reason === "return" ? "stock.return" : "stock.in") : input.reason === "preturn" ? "stock.preturn" : "stock.out", moveId, { itemId: item.id, itemName: item.name, ...input, ...(input.kind === "in" && input.reason !== "return" ? { cardPrice } : {}) });
       // v2.0.13: veresiye satışı taksitlendir — satış carinin borcunu bir kez yazar; kart bu borcu vadelere böler
       // (mevcut borcu taksitlendiren kart, ikinci kez borç yazmaz).
       const plan = body.installments && typeof body.installments === "object" ? body.installments : null;
@@ -594,7 +597,12 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
         const same = back(previous) && back(input) && previous.date === input.date && previous.accountId === input.accountId && ["qty", "unitPrice", "amount"].every(key => Math.abs((Number(previous[key]) || 0) - (Number(input[key]) || 0)) < 1e-9);
         if (!same && previous.reason === "return" && previous.pay === "account") for (const planId of undoReturnCuts(user, previous.id, "Stok iadesi düzeltildi")) cards.add(planId);
         if (!same && input.reason === "return" && input.pay === "account" && plans()?.trimCovers) for (const plan of trimReturn(user, previous.id, input.accountId, accountNote(product, input))) cards.add(plan.id);
-        audit(user, "stock.move.updated", previous.id, { itemId: item.id, previous, ...input, finRef });
+        // 2.5.7 (S-256-3a = A): düzeltilen girişin fiyatı kartta duruyorsa kart da düzelir; iadeye çevrilen giriş hiç alınmamış gibidir. Fiyatsız girişe sonradan yazılan fiyat fiyatsız karta geçer.
+        const purchase = previous.kind === "in" && !previous.reason && canUser(user, "stock.manage");
+        const cardPrice = purchase && !input.reason && input.unitPrice > 0 && !(Number(previous.unitPrice) > 0) && !(Number(product.unitPrice) > 0);
+        if (cardPrice) store.run("UPDATE stock_items SET unit_price = ?, updated_at = ? WHERE id = ?", input.unitPrice, now(), item.id);
+        audit(user, "stock.move.updated", previous.id, { itemId: item.id, previous, ...input, finRef, ...(cardPrice ? { cardPrice } : {}) });
+        if (purchase && (input.reason || !samePrice(previous.unitPrice, input.unitPrice))) refreshCardPrices(store, [{ itemId: item.id, price: previous.unitPrice }], now());
         return { id: previous.id };
       },
     });
@@ -631,6 +639,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
         if (previous.reason === "return" && previous.pay === "account") cards = undoReturnCuts(user, previous.id, "Stok iadesi silindi");
         trash?.add({ kind: "stock-move", ref: previous.id, title: item.name, detail: `${previous.kind === "in" ? "Giriş" : "Çıkış"} ${qtyText(previous.qty)} ${item.unit}${previous.note ? ` · ${previous.note}` : ""}`, payload: { ...previous, itemId: item.id, itemName: item.name, unit: item.unit }, user });
         audit(user, "stock.move.deleted", previous.id, { itemId: item.id, itemName: item.name, ...previous });
+        if (previous.kind === "in" && !previous.reason && canUser(user, "stock.manage")) refreshCardPrices(store, [{ itemId: item.id, price: previous.unitPrice }], now());
         return { id: previous.id };
       },
     });
@@ -706,6 +715,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
     // skipped: aktarılmayan satırlar; notes: aktarılan ama bir alanı boş bırakılan satırlar (KDV oranı tanınmadı, Stok Kodu başka üründe).
     const report = { created: 0, updated: 0, skipped: [], skippedTotal: 0, notes: [], vatUnknown: 0, vatKept: 0, codeCleared: 0, opening: 0, truncated: Math.max(0, matrix.length - headerAt - 1 - MAX_IMPORT) };
     let skippedTotal = 0;
+    const prices = {}; // kartı yazılan ürünlerin fiyatı: yüklemenin tek izinde (ürün başına iz geçmişi ve yedeği şişirir)
     const skip = (index, reason) => {
       skippedTotal += 1;
       if (report.skipped.length < 500) report.skipped.push({ row: headerAt + index + 2, reason });
@@ -747,6 +757,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
             "UPDATE stock_items SET code = CASE WHEN ? <> '' THEN ? ELSE code END, category = CASE WHEN ? <> '' THEN ? ELSE category END, min_qty = CASE WHEN ? > 0 THEN ? ELSE min_qty END, unit_price = CASE WHEN ? > 0 THEN ? ELSE unit_price END, sale_price = CASE WHEN ? > 0 THEN ? ELSE sale_price END, vat_rate = COALESCE(?, vat_rate), note = CASE WHEN ? <> '' THEN ? ELSE note END, updated_by = ?, updated_at = ? WHERE id = ?",
             input.code, input.code, input.category, input.category, input.minQty, input.minQty, input.unitPrice, input.unitPrice, input.salePrice, input.salePrice, input.vatRate, input.note, input.note, user.id, now(), existing.id,
           );
+          if (input.unitPrice > 0) prices[existing.id] = input.unitPrice;
           report.updated += 1;
           vatNote(existing.vatRate !== null && existing.vatRate !== undefined);
           return;
@@ -760,7 +771,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
         }
         report.created += 1;
       });
-      audit(user, "stock.imported", "import", { created: report.created, updated: report.updated, skipped: report.skippedTotal, file: limited(body.fileName, 200, "Dosya adı") });
+      audit(user, "stock.imported", "import", { created: report.created, updated: report.updated, skipped: report.skippedTotal, file: limited(body.fileName, 200, "Dosya adı"), prices });
       // Bildirim metni tek yerde (ekran bunu gösterir): atlanan satır ile alanı boş bırakılan satır ayrı sayılır. I1: kimlikle saklanan rapora girsin diye işlemde.
       const n = value => value.toLocaleString("tr-TR");
       const parts = [`${n(report.created)} ürün açıldı${report.opening ? `, ${n(report.opening)} ürüne açılış stoku yazıldı` : ""}${report.updated ? `, ${n(report.updated)} ürün güncellendi` : ""}.`];
@@ -832,6 +843,9 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
       store.run("DELETE FROM stock_moves WHERE invoice_id = ?", invoiceId);
       return [...new Set(moves.map(move => move.itemId))];
     },
+    // 2.5.7 (S-255-18 = A): belgenin karta yazdığı fiyatlar etkisi geri alınmadan ÖNCE okunur, kart SONRA yenilenir. removeFor'a konmaz: Düzenle de onu çağırır, belge yeniden yazılmadan kart okunamaz.
+    pricesOf: invoiceId => invoicePricesOf(store, invoiceId),
+    refreshPrices: prices => refreshCardPrices(store, prices, now()),
     publish: (user, itemIds) => itemIds.forEach(itemId => changed(user, { itemId })),
   };
   // Sol menüdeki rozet: kritik seviyedeki ya da tükenen (kritik seviyesi tanımlı) ürün sayısı ve adları.
@@ -907,6 +921,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
         }
         trash.markRestored(entry.id, user);
         audit(user, "stock.move.restored", entry.ref, { itemId: item.id, kind: move.kind, qty: move.qty });
+        if (move.kind === "in" && !move.reason && move.unitPrice > 0 && canUser(user, "stock.manage")) restoreCardPrice(store, item.id, entry.ref, now());
       },
     });
     k7.prime(result);

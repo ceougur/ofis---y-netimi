@@ -1,0 +1,239 @@
+// 2.5.7 P2 — ürün kartının Alış Fiyatı (S-255-18 = A, S-256-2 = A, S-256-3a = A, S-256-3b): iptal edilen, silinen ya da düzeltilen alışın fiyatı kartta, Dönem Kilidi'nde ve yıl sonu devrinde kalmaz.
+//
+// NASIL BOZULUR (sıralar bu listeden): iptal yerine Sil · toplu iptal · yanlış ürün Düzenle ile değiştirilir · kalem bedelsize döner · arada başka alış, elle ya da Excel'den fiyat · aynı fiyat iki
+// kaynaktan · giriş silinip geri yüklenir · girişi kartı düzeltme yetkisi olmayan yapar · fiyatsız kart · kuruşun altı fiyat · döviz · kilit önce / sonra / yeniden · devirden önce / sonra · Devri
+// Yenile · eski sürümün verisi (fiyatları yazmayan iz, fiyat geçmişi tutulmadan önceki belge).
+// Beklenen sayılar elle: "yanlış belge hiç yazılmasa kart ne derdi". Rastgele karşılaştırma: test/alis-fiyati-ikiz-257.test.mjs.
+// DERS 59 — HANGİ YANLIŞ KOD BU TESTİ GEÇERDİ? Fiyatı geçmişin bir önceki satırından alan kod "arada 120" satırında, bedelsiz kalemi sayan "10 + 1" satırında, yenilemeyi ortak removeFor'a koyan
+// "1.000 → 110" satırında, bütün ürünlere uygulayan Excel satırlarında (130 yerine 100), 31 Aralık'ı geçmişten okuyan kilit "elle düzelt, sonra kilitle" satırında kırmızı olur.
+import assert from "node:assert/strict";
+import { after, describe, it } from "node:test";
+import { integrityOk } from "./banka-210-ortak.mjs";
+import { liveOf } from "./fixtures/devir-d4c1-ortak.mjs";
+import { read } from "./fixtures/d4c2-yenile-ortak.mjs";
+import { ofis } from "./fixtures/alis-fiyati-257.mjs";
+import { tagsAvailable } from "./guvenilirlik/surumler.mjs";
+
+const acik = new Set();
+after(async () => {
+  for (const o of acik) await o.kapat().catch(() => null);
+});
+const ac = async secenek => {
+  const o = await ofis(secenek);
+  acik.add(o);
+  return o;
+};
+const ARALIK = "2026-12-28";
+const dosya = o => liveOf({ server: o.srv }, o.co);
+const acilis = o => new Map(read(dosya(o), "SELECT item_id AS id, ROUND(SUM(amount), 2) AS tutar FROM stock_moves WHERE devir_run <> '' GROUP BY item_id").map(row => [row.id, row.tutar]));
+const donmus = (o, urun) => read(dosya(o), "SELECT unit_price AS p FROM ledger_valuation_cards WHERE item_id = ? ORDER BY run DESC LIMIT 1", urun)[0]?.p;
+
+/** Kartı 100 TL, 20 Adet faturasız girişle açılmış ürün (değeri karttan gelir: açılış = adet × kart). */
+const halilar = o => {
+  let no = 0;
+  return async (fiyat = 100, adet = 20) => {
+    const u = await o.urun(`Halı ${(no += 1)}`, fiyat);
+    if (adet) await o.giris(u, fiyat, "2026-12-05", { qty: adet });
+    return { u, ad: `Halı ${no}` };
+  };
+};
+
+describe("Alış Fiyatı: yanlış belge kalkınca kart ve devir açılışı", () => {
+  it("fatura, giriş, Düzenle, Excel, elle ve yetki sıraları: kart ve 1 Ocak açılışı", async () => {
+    const o = await ac({ sirket: true });
+    const hali = halilar(o);
+    const bekle = []; // [ad, ürün, kart, açılış]
+    const S = async (ad, kart, tutar, adim, ...kur) => {
+      const h = await hali(...kur);
+      await adim(h.u, h.ad);
+      bekle.push([ad, h.u, kart, tutar]);
+      return h.u;
+    };
+    const depocu = await o.depocu();
+    const kilim = await o.urun("Kilim", 50);
+    o.gun(ARALIK);
+    const ocak = []; // 5 Ocak'ta yapılacaklar
+    await S("aynı gün iptal", 100, 2000, async u => o.iptal(await o.alis([[u, 1000]], ARALIK)));
+    await S("iptal Ocak'ta", 100, 2000, async u => { const id = await o.alis([[u, 1000]], ARALIK); ocak.push(() => o.iptal(id)); });
+    await S("iptal değil Sil", 100, 2000, async u => o.sil(await o.alis([[u, 1000]], ARALIK)));
+    await S("Ocak'ta Sil", 100, 2000, async u => { const id = await o.alis([[u, 1000]], ARALIK); ocak.push(() => o.sil(id)); });
+    await S("toplu iptal", 100, 2000, async u => { const ids = [await o.alis([[u, 1000]], ARALIK), await o.alis([[u, 900]], ARALIK)]; ocak.push(() => o.topluIptal(ids)); });
+    await S("yanlış ürün, Düzenle ile Kilim'e", 100, 2000, async u => o.duzenle(await o.alis([[u, 1000]], ARALIK), [[kilim, 60]]));
+    await S("kalem bedelsize döner", 100, 2000, async u => { const id = await o.alis([[u, 1000, 5], [kilim, 60]], ARALIK); await o.duzenle(id, [[kilim, 60]]); });
+    await S("Düzenle 1.000 → 110: fatura duruyor", 110, 2310, async u => o.duzenle(await o.alis([[u, 1000]], ARALIK), [[u, 110]]));
+    await S("döviz", 100, 2000, async u => o.iptal(await o.alis([[u, 12.37, 7]], ARALIK, { currency: "USD", rate: 41.2345 })));
+    await S("arada 120'lik alış duruyor", 120, 2520, async u => { await o.alis([[u, 120]], ARALIK); await o.iptal(await o.alis([[u, 1000]], ARALIK)); });
+    await S("yanlıştan SONRA 120'lik alış: kart zaten 120", 120, 2520, async u => { const id = await o.alis([[u, 1000]], ARALIK); await o.alis([[u, 120]], ARALIK); await o.iptal(id); });
+    await S("duran alış 10 × 150 + 1 bedelsiz", 150, null, async u => { await o.alis([[u, 150, 10], [u, 0, 1]], ARALIK); await o.iptal(await o.alis([[u, 1000]], ARALIK)); });
+    await S("yanlıştan sonra elle 130", 130, 2600, async u => { const id = await o.alis([[u, 1000]], ARALIK); await o.elle(u, 130); await o.iptal(id); });
+    await S("elle 130, sonra yanlış", 130, 2600, async u => { await o.elle(u, 130); await o.iptal(await o.alis([[u, 1000]], ARALIK)); });
+    await S("Excel 130, sonra yanlış", 130, 2600, async (u, ad) => { await o.excel([[ad, 130]]); await o.iptal(await o.alis([[u, 1000]], ARALIK)); });
+    await S("alış 130, Excel listesi de 130, alış iptal", 130, 2600, async (u, ad) => { const id = await o.alis([[u, 130]], ARALIK); await o.excel([[ad, 130]]); await o.iptal(id); });
+    await S("giriş 1.000 silinir", 100, 2000, async u => o.girisSil(u, await o.giris(u, 1000, ARALIK)));
+    await S("giriş 1.000 → 110 düzeltilir (S-256-3a)", 110, 2310, async u => o.girisDuzelt(u, await o.giris(u, 1000, ARALIK), { unitPrice: "110" }));
+    await S("giriş 1.000, sonra alış 120, sonra giriş 110 (S-256-3a: araya giren alış kalır)", 120, 2640, async u => { const id = await o.giris(u, 1000, ARALIK); await o.alis([[u, 120]], ARALIK); await o.girisDuzelt(u, id, { unitPrice: "110" }); });
+    await S("Aralık girişi Ocak'ta 110 (S-256-3b)", 110, 2310, async u => { const id = await o.giris(u, 1000, ARALIK); ocak.push(() => o.girisDuzelt(u, id, { unitPrice: "110" })); });
+    await S("Aralık girişi 1.000, Ocak'ta kart elle 110: 31 Aralık'ta kartta 1.000 yazıyordu (S-D4B1-1)", 110, 21000, async u => { await o.giris(u, 1000, ARALIK); ocak.push(() => o.elle(u, 110)); });
+    await S("giriş 1.000 satıştan iadeye çevrilir", 100, 2100, async u => o.girisDuzelt(u, await o.giris(u, 1000, ARALIK), { reason: "return" }));
+    await S("110'luk giriş silinip geri yüklenir", 110, 2310, async u => { await o.girisSil(u, await o.giris(u, 110, ARALIK)); await o.geriYukle(); });
+    await S("depocunun 500'lük girişi karta geçmez", 100, 2100, async u => { await o.giris(u, 500, ARALIK, { kim: depocu }); assert.equal(await o.kart(u), 100); await o.iptal(await o.alis([[u, 1000]], ARALIK)); });
+    await S("fiyatsız girişe sonradan yazılan 110 fiyatlı karta geçmez", 100, 2100, async u => { await o.girisDuzelt(u, await o.giris(u, "", ARALIK), { unitPrice: "110" }); await o.iptal(await o.alis([[u, 1000]], ARALIK)); });
+    await S("fiyatsız kart ve giriş, fiyat sonradan 110", 110, 550, async u => o.girisDuzelt(u, await o.giris(u, "", ARALIK, { qty: 5 }), { unitPrice: "110" }), "", 0);
+    await S("kuruşun altı: 0,016 yanlış, doğrusu 0,012", 0.012, 1200, async u => o.iptal(await o.alis([[u, 0.016, 10000]], ARALIK)), 0.012, 100000);
+    o.gun("2027-01-05");
+    for (const adim of ocak) await adim();
+    const kartlar = [];
+    for (const [ad, u] of bekle) kartlar.push([ad, await o.kart(u)]);
+    assert.deepEqual(kartlar, bekle.map(([ad, , kart]) => [ad, kart]));
+    assert.equal(await o.kart(kilim), 60, "Kilim'in fiyatı ona taşınan kalemden");
+    await integrityOk({ get: url => o.api.get(`${url}?hofCompany=${o.co}`) }, "iptaller");
+    o.gun("2027-01-08");
+    await o.devret();
+    const tutar = acilis(o);
+    assert.deepEqual(bekle.filter(row => row[3] !== null).map(([ad, u]) => [ad, tutar.get(u)]), bekle.filter(row => row[3] !== null).map(([ad, , , t]) => [ad, t]));
+    // Yeni yıl: devirden sonra girilen yanlış alış iptal edilince kart 31 Aralık'ın (düzeltilmiş) fiyatına döner; arşivdeki belgeler okunmaz.
+    for (const ad of ["iptal Ocak'ta", "Excel 130, sonra yanlış", "giriş 1.000, sonra alış 120, sonra giriş 110 (S-256-3a: araya giren alış kalır)"]) {
+      const [, u, kart] = bekle.find(row => row[0] === ad);
+      await o.iptal(await o.alis([[u, 777]], "2027-01-08"));
+      assert.equal(await o.kart(u), kart, `devirden sonra · ${ad}`);
+    }
+    await o.kapat();
+  });
+
+  it("Dönem Kilidi 31 Aralık'ın fiyatını saklar (S-256-2 = A); sonradan ELLE ya da Excel'den yazılan fiyat geçerlidir", async () => {
+    const o = await ac({ sirket: true });
+    const hali = halilar(o);
+    const u = {};
+    for (const ad of ["alis", "yanlis", "elleDuzelt", "zam", "excel", "once", "giris"]) u[ad] = await hali();
+    o.gun(ARALIK);
+    const yanlis = await o.alis([[u.yanlis.u, 1000]], ARALIK);
+    await o.elle(u.elleDuzelt.u, 1000);
+    await o.giris(u.giris.u, 1000, ARALIK);
+    o.gun("2027-01-02");
+    await o.kilit("2026-11-30");
+    o.gun("2027-01-04");
+    for (const ad of ["alis", "once"]) await o.alis([[u[ad].u, 180]], "2027-01-04");
+    await o.iptal(yanlis);
+    await o.elle(u.elleDuzelt.u, 100);
+    await o.elle(u.giris.u, 100);
+    await o.elle(u.zam.u, 130);
+    await o.excel([[u.excel.ad, 140]]);
+    const bekle = { alis: 100, yanlis: 100, elleDuzelt: 100, zam: 130, excel: 140, once: 100, giris: 100 };
+    const bak = ad => assert.deepEqual(Object.fromEntries(Object.keys(bekle).map(k => [k, donmus(o, u[k].u)])), bekle, ad);
+    await o.kilit("2026-12-31");
+    bak("Ocak alışından sonra kilit");
+    await o.kilit("");
+    await o.kilit("2026-12-31");
+    bak("kilit kaldırılıp yeniden konur");
+    assert.deepEqual([await o.kart(u.alis.u), await o.kart(u.yanlis.u)], [180, 100], "bugünkü kart kilitten etkilenmez");
+    o.gun("2027-01-08");
+    await o.devret();
+    const tutar = acilis(o);
+    assert.deepEqual(Object.fromEntries(Object.keys(bekle).map(k => [k, tutar.get(u[k].u)])), { alis: 2000, yanlis: 2000, elleDuzelt: 2000, zam: 2600, excel: 2800, once: 2000, giris: 2100 });
+    await o.kapat();
+  });
+});
+
+describe("Devri Yenile ve Alış Fiyatı (S-YEN-1 = A yalnız elle / Excel'den değişen fiyatı durdurur)", () => {
+  it("Ocak alışı durağa düşmez; duran alış yoksa Aralık'ın yeni fiyatı gelir ve sonraki iptalde kart ona döner; elle değişen fiyat durdurur", async () => {
+    const o = await ac({ sirket: true, gun: "2026-12-20" });
+    const u = {};
+    for (const ad of ["durur", "iptal", "sonra", "elle"]) {
+      u[ad] = await o.urun(`Ürün ${ad}`, 80);
+      await o.giris(u[ad], 80, "2026-12-20", { qty: 20 });
+      await o.alis([[u[ad], 90]], "2026-12-20");
+    }
+    o.gun("2027-01-05");
+    await o.devret();
+    const ocak = await o.alis([[u.durur, 150]], "2027-01-05");
+    await o.iptal(await o.alis([[u.iptal, 150]], "2027-01-05"));
+    assert.deepEqual([await o.kart(u.durur), await o.kart(u.iptal)], [150, 90]);
+    o.gun("2027-01-06");
+    const bir = await o.yenile(async y => {
+      for (const ad of ["durur", "iptal", "sonra"]) await y.alis([[u[ad], 95]], "2026-12-31");
+    });
+    assert.equal(bir.state, "done", JSON.stringify(bir.nedenler || []).slice(0, 500));
+    assert.deepEqual([await o.kart(u.durur), await o.kart(u.iptal), await o.kart(u.sonra)], [150, 95, 95]);
+    await o.iptal(ocak);
+    await o.iptal(await o.alis([[u.sonra, 160]], "2027-01-06"));
+    assert.deepEqual([await o.kart(u.durur), await o.kart(u.sonra)], [95, 95], "yenilemeden sonraki iptal: taban Aralık'ın düzeltilmiş fiyatı");
+    await o.elle(u.elle, 130);
+    o.gun("2027-01-07");
+    const iki = await o.yenile(y => y.alis([[u.elle, 95]], "2026-12-31"));
+    assert.deepEqual([iki.state, (iki.nedenler || []).map(row => row.kod)], ["oturum", ["yenile:iki-yerde"]]);
+    await o.kapat();
+  });
+});
+
+describe("Eski sürümün verisi", () => {
+  const ETIKETLER = ["v2.5.1", "v2.5.6"];
+  it("2.5.1'de iptal edilmiş 1.000 varken 110 iptal: 100; 2.5.6'nın Excel'i, sildiği fatura ve yanlış alışı bu sürümde okunur", { skip: tagsAvailable(ETIKETLER) ? false : `${ETIKETLER.join(", ")} etiketi yok` }, async () => {
+    let o = await ac({ surum: "v2.5.1" });
+    const eski = await o.urun("Eski Halı", 90, { openingQty: "20" });
+    await o.alis([[eski, 100]], "2026-12-05");
+    await o.iptal(await o.alis([[eski, 1000]], "2026-12-05"));
+    const yalniz = await o.urun("Belgesiz Halı", 90);
+    await o.iptal(await o.alis([[yalniz, 1000]], "2026-12-05"));
+    await o.kapat();
+    o = await ac({ onceki: o, surum: "v2.5.6", gun: "2026-12-10" });
+    const excel = await o.urun("Excel Halı", 100);
+    const silinen = await o.urun("Silinen Halı", 100);
+    const kilit = await o.urun("Kilit Halı", 100);
+    for (const u of [excel, silinen, kilit]) await o.giris(u, 100, "2026-12-10", { qty: 20 });
+    await o.excel([["Excel Halı", 130]]);
+    const yanlis = await o.alis([[excel, 1000]], "2026-12-10");
+    await o.sil(await o.alis([[silinen, 1000]], "2026-12-10"));
+    await o.iptal(await o.alis([[kilit, 1000]], "2026-12-10"));
+    await o.kapat();
+    o = await ac({ onceki: o, gun: "2026-12-20" });
+    await o.iptal(await o.alis([[eski, 110]], "2026-12-20"));
+    await o.iptal(await o.alis([[yalniz, 110]], "2026-12-20"));
+    await o.iptal(yanlis);
+    assert.deepEqual([await o.kart(eski), await o.kart(yalniz), await o.kart(excel)], [100, 110, 130], "önceki fiyatı bilinmeyen kart olduğu gibi kalır");
+    o.gun("2027-01-04");
+    await o.kilit("2026-12-31");
+    const saklanan = urun => o.srv.app.db.prepare("SELECT unit_price AS p FROM ledger_valuation_cards WHERE item_id = ? ORDER BY run DESC LIMIT 1").get(urun).p;
+    assert.deepEqual([saklanan(silinen), saklanan(kilit)], [100, 100], "2.5.6'da silinen / iptal edilen alışın fiyatı 31 Aralık'a yazılmaz");
+    await o.kapat();
+  });
+
+  it("2.5.6 ile devredilmiş dosya: Ocak alışı iptal edilince 31 Aralık'ın fiyatı; Devri Yenile durmaz, Aralık'ın yeni fiyatı gelir", { skip: tagsAvailable(["v2.5.6"]) ? false : "v2.5.6 etiketi yok" }, async () => {
+    let o = await ac({ surum: "v2.5.6", sirket: true, gun: "2026-12-20" });
+    const [iptal, durur] = [await o.urun("Halı", 80), await o.urun("Kilim", 80)];
+    for (const u of [iptal, durur]) {
+      await o.giris(u, 80, "2026-12-20", { qty: 20 });
+      await o.alis([[u, 90]], "2026-12-20");
+    }
+    o.gun("2027-01-03");
+    const once = await o.alis([[iptal, 150]], "2027-01-03");
+    o.gun("2027-01-05");
+    await o.devret();
+    const sonra = await o.alis([[durur, 150]], "2027-01-05");
+    await o.kapat();
+    o = await ac({ onceki: o, gun: "2027-01-06" });
+    await o.iptal(once);
+    assert.deepEqual([await o.kart(iptal), await o.kart(durur)], [90, 150]);
+    const sonuc = await o.yenile(async s => {
+      for (const u of [iptal, durur]) await s.alis([[u, 95]], "2026-12-31");
+    });
+    assert.equal(sonuc.state, "done", JSON.stringify(sonuc.nedenler || []).slice(0, 500));
+    assert.deepEqual([await o.kart(iptal), await o.kart(durur)], [95, 150]);
+    await o.iptal(sonra);
+    assert.equal(await o.kart(durur), 95);
+    await o.kapat();
+  });
+});
+
+describe("Şirket Verisini Sıfırla", () => {
+  it("Tüm Hareketleri Sil'den sonra yanlış alış iptal: kart sıfırlama anındaki fiyatına döner, silinen dönemin fiyatına değil", async () => {
+    const o = await ac({ sirket: true });
+    const u = await o.urun("Halı", 100);
+    await o.alis([[u, 120]], "2026-12-05");
+    await o.elle(u, 150);
+    await o.sifirla();
+    assert.equal(await o.kart(u), 150);
+    await o.iptal(await o.alis([[u, 1000]], "2026-12-05"));
+    assert.equal(await o.kart(u), 150);
+    await o.kapat();
+  });
+});
