@@ -736,6 +736,7 @@
       modifyNumber: modify?.number || "",
       // 2.5.0 S235 = B: faturanın KENDİ taksit kartı kapatılmışsa (Kartı Kapat) Düzenle onayı kartın yeniden açılacağını / kaldırılacağını söyler (davranış değişmez).
       modifyPlanClosed: Boolean(modify?.plan && modify.plan.status === "closed"),
+      modifyPayable: modify?.payableTotal,
       // 2.7: Düzenle'de kaydedilmiş peşin satırların hesaplardaki etkisi (bakiyede zaten var).
       payOriginal: modify ? payOriginalOf(modify) : null,
       // 2.4.4 (uzman UX10): ilk çizimde odak formun başlangıç alanına (focusFormStart); sonraki yeniden çizimler odağı oynatmaz.
@@ -744,6 +745,7 @@
     // 2.5.4 (BM-254-MS-UX): kaydedilmiş açık hesaplı belgenin vadesi belgenin kendisindedir, ödeme bölümünün kaydında yok — kutu boş geliyor, kaydedince vade sessizce fatura tarihine (ya da carinin vade gününe)
     // dönüyordu. Vadesi fatura tarihiyle aynıysa tarih ileri alınınca vade geride kalıp kaydı durdurmasın diye kutu tarihi izler.
     if (modify?.payment?.mode === "open" && modify.dueDate) Object.assign(form.pay, { dueDate: modify.dueDate, dueFollows: modify.dueDate === modify.issueDate });
+    form.modifyPlanBefore = form.modifyPlanClosed ? planKeyOf(form) : "";
     view.form = form;
     setMode("form");
     if (draft?.originalId) return attachOriginal(draft.originalId, { keepLines: true, excludeReturn: form.modifyId });
@@ -1937,6 +1939,12 @@
     dueDate: dueOf(form),
     installments: { count: form.pay.installments.count, firstDue: firstDueOf(form), everyMonths: form.pay.installments.everyMonths },
   });
+  // Kapatılmış kartın kapalı kalma ölçüsü (S-256-4; sunucuda ownPlanToKeep): tarih, müşteri, peşin alınan ve ödeme planı; belgenin tutarı kaydederken ayrıca karşılaştırılır.
+  const planKeyOf = form => {
+    const { cash, cheques, rest, installments } = payBody(form);
+    const paid = [...cash, ...cheques].reduce((sum, item) => sum + Math.round(amountNum(item.amount) * 100), 0);
+    return JSON.stringify([form.issueDate, form.account?.id || "", rest, Number(installments.count) || 0, installments.firstDue, Number(installments.everyMonths) || 1, paid]);
+  };
   function scheduleCalc(delay = 300) {
     clearTimeout(calcTimer);
     calcPending = true;
@@ -2659,7 +2667,9 @@
         const sendText = held ? ` ${held.text}` : eSend === "later" ? " Belge Gönderilecekler'de bekler; e-Belge numarası entegratöre gönderilirken verilir." : eSend === "now" ? " Belge kaydedilir kaydedilmez entegratöre (e-Belge) gönderilir." : "";
         if (form.modifyId) {
           // 2.5.0 S235 = B (docs/erp/C7B-FATURA-TASARIM.md §18.4): kapatılmış kendi taksit kartı — Düzenle yeni ödeme planı kurar (kart açılır) ya da kartı kaldırır; onay bunu söyler.
-          const closedPlanText = form.modifyPlanClosed ? (form.pay.rest === "installments" ? " Bu faturanın kapatılmış taksit kartı yeniden açılır; kalan borç yeni ödeme planına girer." : " Bu faturanın kapatılmış taksit kartı kaldırılır; kalan borç faturanın vadesiyle açık hesapta izlenir.") : "";
+          // 2.5.7 (S-256-4): tutar, tarih, müşteri ve plan aynıysa kart kapalı kalır; değiştiyse elle verilen vade ve açıklamalar gider.
+          const sameClosed = form.modifyPlanClosed && planKeyOf(form) === form.modifyPlanBefore && Math.abs(Number(c.totals.payable) - Number(form.modifyPayable)) < 0.005;
+          const closedPlanText = sameClosed ? " Bu faturanın kapatılmış taksit kartı kapalı kalır; taksitlerin vadeleri ve açıklamaları değişmez." : form.modifyPlanClosed ? (form.pay.rest === "installments" ? " Bu faturanın kapatılmış taksit kartı yeniden açılır; kalan borç yeni ödeme planına girer, taksitlere elle verdiğiniz vade ve açıklamalar silinir." : " Bu faturanın kapatılmış taksit kartı kaldırılır; kalan borç faturanın vadesiyle açık hesapta izlenir.") : "";
           const sure = await HOF.confirm({
             title: "Değişiklikler Kaydedilsin mi?",
             message: `${form.modifyNumber} numaralı ${kindLabel(form.kind).toLocaleLowerCase("tr-TR")} yeni haliyle kaydedilecek: ${curMoney(c.totals.payable, c.currency)} (${who}). Eski stok, cari, Kasa, taksit ve çek/senet kayıtları geri alınır, yenileri yazılır; numara değişmez. Değişiklik işlem geçmişine yazılır.${closedPlanText}${stocklessText}`,
