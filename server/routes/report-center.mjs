@@ -10,7 +10,7 @@
 import { ledgerInvoicesFrom } from "../lib/invoice-cancel.mjs";
 import { accountLedger } from "../lib/accounts.mjs";
 import { auditLabel } from "../lib/audit-catalog.mjs";
-import { createAuditLog } from "../lib/audit-log.mjs";
+import { auditSight, createAuditLog } from "../lib/audit-log.mjs";
 import { DIRECTIONS, EVENT_LABELS, INSTRUMENTS, STATUSES } from "../lib/cheques.mjs";
 import { isAllTimeStart, presetRange, statement } from "../lib/finance-report.mjs";
 import { methodLabel } from "../lib/pay-method.mjs";
@@ -3280,7 +3280,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       preset: "last30",
       permission: "audit.view",
       standalone: true,
-      build(query) {
+      build(query, user) {
         const range = rangeOf(query, "last30");
         const list = store.all(
           `SELECT type, entity_id AS entityId, actor_name AS actorName, payload_json AS payload, created_at AS createdAt FROM audit_events
@@ -3288,7 +3288,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           range.from, range.from, range.to, range.to, MAX_ROWS,
         );
         // 2.5.7 K1: iç tür adı ve alan adları yerine Değişiklik Geçmişi'ndeki ad ve ayrıntı.
-        const log = createAuditLog({ store });
+        const log = createAuditLog({ store, can: auditSight(user) });
         const lines = list.map(row => ({ ...row, payload: parseJson(row.payload) || {} }));
         return { subtitle: rangeText(range), headers: ["Zaman", "Kişi", "İşlem", "Nesne", "Ayrıntı"], types: ["", "", "", "", ""], rows: lines.map(row => [stamp(row.createdAt), row.actorName, auditLabel(row.type, row.payload), log.subjectOf(row).kind, log.detailOf(row)]), summary: [["Kayıt", String(list.length)]] };
       },

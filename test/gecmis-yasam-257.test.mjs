@@ -41,6 +41,10 @@ describe("2.5.7 K1 — göç 70", () => {
     goc.up(store);
     goc.up(store);
     assert.deepEqual(store.all("SELECT name FROM sqlite_master WHERE type = 'index' AND tbl_name = 'error_log' AND sql IS NOT NULL ORDER BY name").map(row => row.name), ["idx_error_log_last", "idx_error_log_sig"]);
+    // Silinenler'in ref dizini: geçmiş satırının adı silinen belgeden okunur; dizinsizken 10.000 silmenin Excel'i programı 11 sn bekletiyordu.
+    store.exec("DROP INDEX idx_trash_ref");
+    goc.up(store);
+    assert.match(store.all("EXPLAIN QUERY PLAN SELECT kind, title, detail, payload_json FROM trash WHERE ref = ? ORDER BY rowid DESC LIMIT 1", "x").map(row => row.detail).join(), /USING INDEX idx_trash_ref/);
     assert.deepEqual(store.all("SELECT * FROM error_log"), []);
   });
 });

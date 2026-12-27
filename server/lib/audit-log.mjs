@@ -5,12 +5,16 @@ import { bookTypeLabel } from "./book-type.mjs";
 import { parseJson } from "./http.mjs";
 import { DIRECTIONS, INSTRUMENTS } from "./cheques.mjs";
 import { INVOICE_KINDS } from "./invoice-math.mjs";
+import { canUser } from "./permissions.mjs";
 
 export const AUDIT_PAGE_SIZES = Object.freeze([50, 100, 200]);
 export const AUDIT_EXPORT_MAX = 50_000;
 const NEEDLE_MAX = 120;
+const PAGE_MAX = 1_000_000;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
-const moneyText = value => new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY" }).format(Number(value) || 0);
+// Biçimleyici bir kez kurulur: on binlerce satırlık Excel'de satır başına kurmak sürenin yarısıydı.
+const MONEY = new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY" });
+const moneyText = value => MONEY.format(Number(value) || 0);
 const dayText = iso => (DAY.test(String(iso || "").slice(0, 10)) ? String(iso).slice(0, 10).split("-").reverse().join(".") : "");
 const two = value => String(value).padStart(2, "0");
 /** Anın sunucu bilgisayarın saatindeki gün ve saati ("26.12.2026", "14.32"). */
@@ -55,7 +59,8 @@ export function dayOf(term) {
   const iso = found ? `${found[3]}-${two(found[2])}-${two(found[1])}` : DAY.test(term) ? term : "";
   return iso && !Number.isNaN(Date.parse(`${iso}T00:00:00Z`)) ? iso : "";
 }
-const termsOf = q => String(q || "").trim().slice(0, NEEDLE_MAX).split(/\s+/).filter(Boolean).slice(0, 8);
+// "1.250,50 ₺", "₺ 1.250,50" ve "1.250,50 TL" tek parçadır (para birimi ayrı sözcük sayılsa tutar bulunmaz).
+const termsOf = q => String(q || "").slice(0, NEEDLE_MAX).replace(/\p{Cc}+/gu, " ").replace(/(\d)\s+(₺|tl)(?=\s|$)/giu, "$1$2").replace(/₺\s+(?=\d)/g, "₺").split(/\s+/).filter(Boolean).slice(0, 8);
 /** Yerel günün başlangıç anı (ISO); after: ertesi günün başlangıcı. */
 const dayStart = (iso, after = 0) => {
   const [y, m, d] = iso.split("-").map(Number);
@@ -68,18 +73,31 @@ const NAME_SOURCES = [
   ["bank_accounts", ["name", "bank_name"]], ["pos_terminals", ["name"]], ["trash", ["title", "detail"], "ref"], ["case_documents", ["name", "case_title"]], ["fin_events", ["no", "description"]],
 ];
 const IDS_MAX = 2000;
+// Geçmişi görme yetkisi (audit.view) programdaki kayıtları görme yetkisi DEĞİLDİR: izde yazmayan ad, tutar ve duran kayıt ancak o bölümü görebilen kullanıcıya okunur.
+const TABLE_PERMISSIONS = {
+  invoices: "invoices.view", accounts: "accounts.view", account_entries: "accounts.view", plans: "plans.view", plan_items: "plans.view", plan_entries: "plans.view", cheques: "cheques.view",
+  payments: "cash.view", cash_entries: "cash.view", stock_items: "stock.view", stock_moves: "stock.view", bank_accounts: "bank.view", bank_plans: "bank.view", fin_events: "bank.view", pos_terminals: "bank.view", users: "users.manage",
+};
+const AREAS = { "invoices.view": "Fatura", "accounts.view": "Cari", "plans.view": "Taksit", "cheques.view": "Çek / Senet", "cash.view": "Kasa", "stock.view": "Stok", "bank.view": "Banka", "users.manage": "Kullanıcılar" };
+// Silinenler'deki öğenin türü → bölümü (listede olmayan tür: kayda bağlı not, telefon, haciz ve serbest sayfa; kaydı gören herkes görür).
+const TRASH_TABLES = { invoice: "invoices", cheque: "cheques", cash: "cash_entries", payment: "payments", "account-entry": "account_entries", doubtful: "account_entries", "doubtful-provision": "account_entries", "doubtful-writeoff": "account_entries", "plan-entry": "plan_entries", "stock-move": "stock_moves" };
+/** Kullanıcı bu tablonun kaydını görebilir mi (createAuditLog can). */
+export const auditSight = user => table => !TABLE_PERMISSIONS[table] || canUser(user, TABLE_PERMISSIONS[table]);
 
-export function createAuditLog({ store, roleName = key => key }) {
+/** can(table): kullanıcının görme yetkisi (auditSight); verilmezse bütün bölümler okunur (yalnız yöneticinin Destek Dosyası). rowNames(rows) ve hiddenTabs(): tablo kaydının adı ve silinen sekmeler; companyCode: geri yükleme izinin şirketi. */
+export function createAuditLog({ store, roleName = key => key, can = () => true, rowNames = () => [], hiddenTabs = () => [], companyCode = "" }) {
   const known = new Map();
   const has = table => {
-    if (!known.has(table)) known.set(table, Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = ?", table)));
+    if (!known.has(table)) known.set(table, can(table) && Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = ?", table)));
     return known.get(table);
   };
+  const hiddenTrash = Object.keys(TRASH_TABLES).filter(kind => !can(TRASH_TABLES[kind]));
   const relatedIds = glob => {
     const ids = new Set();
     for (const [table, columns, key = "id"] of NAME_SOURCES) {
       if (ids.size >= IDS_MAX || !has(table)) continue;
-      for (const row of store.all(`SELECT ${key} AS id FROM ${table} WHERE ${columns.map(column => `${column} GLOB ?`).join(" OR ")} LIMIT ${IDS_MAX}`, ...columns.map(() => glob))) if (row.id) ids.add(row.id);
+      const hidden = table === "trash" && hiddenTrash.length ? " AND kind NOT IN (SELECT value FROM json_each(?))" : "";
+      for (const row of store.all(`SELECT ${key} AS id FROM ${table} WHERE (${columns.map(column => `${column} GLOB ?`).join(" OR ")})${hidden} LIMIT ${IDS_MAX}`, ...columns.map(() => glob), ...(hidden ? [JSON.stringify(hiddenTrash)] : []))) if (row.id) ids.add(row.id);
     }
     return [...ids];
   };
@@ -118,26 +136,37 @@ export function createAuditLog({ store, roleName = key => key }) {
     return { sql: `(${parts.join(" OR ")})`, args };
   }
 
-  const WITH_DELETE = "(type = 'invoice.cancelled' AND COALESCE(json_extract(payload_json, '$.withDelete'), 0) = 1)";
+  // Kaydedilmiş belge silinirken yazılan iptal izi silmenin parçasıdır, ayrı satır olmaz. 2.5.7'den beri işaretlidir (withDelete); eski sürümün izinde işaret yoktur: aynı kişinin aynı anda (5 sn)
+  // yazdığı silme izinden ve nedeninden tanınır (silme nedeni boşsa iptalinki "Silindi"). Kullanıcının ayrıca yaptığı iptal bu eşlemeye girmez ve listede kalır.
+  const WITH_DELETE = `(type = 'invoice.cancelled' AND (COALESCE(json_extract(payload_json, '$.withDelete'), 0) = 1 OR EXISTS (
+    SELECT 1 FROM audit_events d WHERE d.entity_id = audit_events.entity_id AND d.type = 'invoice.deleted' AND d.rowid > audit_events.rowid AND d.actor_id = audit_events.actor_id
+      AND julianday(d.created_at) - julianday(audit_events.created_at) BETWEEN 0 AND 5.0 / 86400
+      AND COALESCE(NULLIF(json_extract(d.payload_json, '$.reason'), ''), 'Silindi') = json_extract(audit_events.payload_json, '$.reason'))))`;
   function typeWhere(type) {
     if (!type) return null;
-    // Belgeyle birlikte yazılan iptal izi (withDelete) silmenin parçasıdır; ikinci satır olmaz.
-    if (type === DELETIONS_FILTER) return { sql: `((type IN (SELECT value FROM json_each(?)) AND NOT ${WITH_DELETE}) OR ${CLOSED_PLAN_SQL})`, args: [JSON.stringify(DELETION_TYPES)] };
+    if (type === DELETIONS_FILTER) return { sql: `(type IN (SELECT value FROM json_each(?)) OR ${CLOSED_PLAN_SQL})`, args: [JSON.stringify(DELETION_TYPES)] };
     // Yalnız AUDIT_GROUPS'un kendi anahtarları grup sayılır ("constructor" gibi kalıtılan adlar önektir). LIKE'ın joker karakterleri (% _) önekte düz okunur.
     const prefixes = Object.hasOwn(AUDIT_GROUPS, type) ? AUDIT_GROUPS[type] : [type];
     return { sql: `(${prefixes.map(() => "type LIKE ? ESCAPE '\\'").join(" OR ")})`, args: prefixes.map(prefix => `${prefix.replace(/[\\%_]/g, ch => `\\${ch}`)}%`) };
   }
 
-  /** Süzgeç → { sql, args } ("1" = süzgeç yok). query: { type, from, to, actor, q }. */
+  /** Yalnız tarih aralığı (Hata Kaydı'nın last_at'i de bununla süzülür). */
+  function rangeOf({ from = "", to = "" } = {}, column = "created_at") {
+    const parts = [];
+    if (DAY.test(from)) parts.push([`${column} >= ?`, dayStart(from)]);
+    if (DAY.test(to)) parts.push([`${column} < ?`, dayStart(to, 1)]);
+    return { sql: parts.map(([sql]) => sql).join(" AND ") || "1", args: parts.map(([, value]) => value) };
+  }
+  /** Süzgeç → { sql, args }. query: { type, from, to, actor, q }. Silmenin parçası olan iptal izi hiçbir listede (sayfa, Excel, rapor) ayrı satır değildir. */
   function whereOf(query = {}) {
     const parts = [];
     const add = part => part && parts.push(part);
     add(typeWhere(query.type));
-    if (DAY.test(query.from || "")) add({ sql: "created_at >= ?", args: [dayStart(query.from)] });
-    if (DAY.test(query.to || "")) add({ sql: "created_at < ?", args: [dayStart(query.to, 1)] });
+    add(rangeOf(query));
     if (query.actor) add({ sql: "actor_id = ?", args: [query.actor] });
     for (const term of termsOf(query.q)) add(termWhere(term));
-    return { sql: parts.length ? parts.map(part => part.sql).join(" AND ") : "1", args: parts.flatMap(part => part.args) };
+    parts.push({ sql: `NOT ${WITH_DELETE}`, args: [] });
+    return { sql: parts.map(part => part.sql).join(" AND "), args: parts.flatMap(part => part.args) };
   }
 
   // ---------- Birlikte silinenler ----------
@@ -183,7 +212,7 @@ export function createAuditLog({ store, roleName = key => key }) {
 
   // ---------- Okunur satır ----------
   const nameOf = (table, id) => (id && has(table) ? store.get(`SELECT name FROM ${table} WHERE id = ?`, String(id))?.name || "" : "");
-  const trashOf = ref => (ref && has("trash") ? store.get("SELECT kind, title, detail, payload_json AS payloadJson FROM trash WHERE ref = ? ORDER BY rowid DESC LIMIT 1", String(ref)) : null);
+  const trashOf = (ref, table) => (ref && can(table) && has("trash") ? store.get("SELECT kind, title, detail, payload_json AS payloadJson FROM trash WHERE ref = ? ORDER BY rowid DESC LIMIT 1", String(ref)) : null);
   const minor = value => (value === undefined || value === null ? undefined : Number(value) / 100);
   /** İzin konusu: { kind, no, name, amount, date, reason }. Bulunamayan alan boş. */
   function subjectOf({ type, entityId, payload }) {
@@ -194,7 +223,7 @@ export function createAuditLog({ store, roleName = key => key }) {
     out.date = dayText(p.date || p.issueDate);
     if (type.startsWith("invoice.")) {
       const row = has("invoices") ? store.get("SELECT number, kind, party_json AS partyJson, account_id AS accountId, try_payable AS payable, issue_date AS date FROM invoices WHERE id = ?", entityId) : null;
-      const deleted = row ? null : parseJson(trashOf(entityId)?.payloadJson || "null", null)?.invoice;
+      const deleted = row ? null : parseJson(trashOf(entityId, "invoices")?.payloadJson || "null", null)?.invoice;
       out.kind = INVOICE_KINDS[p.kind || row?.kind || deleted?.kind]?.label || "Fatura";
       out.no = String(p.number || row?.number || deleted?.number || "");
       out.name = p.accountName || parseJson(row?.partyJson || deleted?.party_json || "{}")?.name || nameOf("accounts", p.accountId || row?.accountId || deleted?.account_id);
@@ -224,7 +253,7 @@ export function createAuditLog({ store, roleName = key => key }) {
       if (p.receiptNo) out.no = `Makbuz ${p.receiptNo}`;
     } else if (type.startsWith("case.payment.")) {
       out.kind = "Tahsilat";
-      out.name = p.caseTitle || trashOf(entityId)?.title || "";
+      out.name = p.caseTitle || trashOf(entityId, "payments")?.title || "";
     } else if (type.startsWith("cash.")) {
       out.kind = type.startsWith("cash.transfer.") ? "Kasa ile banka arasındaki aktarım" : "Kasa hareketi";
       out.name = String(p.description || "");
@@ -325,7 +354,6 @@ export function createAuditLog({ store, roleName = key => key }) {
     if (type === "accounting.book_type.updated") parts.push(`${bookTypeLabel(payload.from)} → ${bookTypeLabel(payload.to)}`);
     if (/^ledger\.period\./.test(type)) parts.push(payload.lockedUntil ? `${dayText(payload.lockedUntil)} ve öncesi` : payload.previous ? `önceki kilit ${dayText(payload.previous)}` : "");
     if (money && payload.reason && typeof payload.reason === "string" && isDeletion(type, payload)) parts.push(`Neden: ${payload.reason}`);
-    if (payload.withDelete) parts.push("silme işleminin parçası");
     if (payload.ip) parts.push(payload.ip === "uzak" ? "uzaktan bağlanan cihaz" : `IP ${payload.ip}`);
     if (type.startsWith("staff.") && Array.isArray(payload.fields) && payload.fields.length) parts.push(`Alanlar: ${payload.fields.join(", ")}`);
     return [...new Set(parts.map(part => String(part ?? "").trim()).filter(Boolean))].join(" · ");
@@ -365,7 +393,7 @@ export function createAuditLog({ store, roleName = key => key }) {
   /** Süzülmüş sayfa: { rows, total, page, pages, size }. */
   function page(query = {}) {
     const size = AUDIT_PAGE_SIZES.includes(Number(query.size)) ? Number(query.size) : AUDIT_PAGE_SIZES[0];
-    const wanted = Math.max(1, Math.floor(Number(query.page)) || 1);
+    const wanted = Math.min(PAGE_MAX, Math.max(1, Math.floor(Number(query.page)) || 1));
     let data = select(query, { limit: size, offset: (wanted - 1) * size });
     const pages = Math.max(1, Math.ceil(data.total / size));
     // Süzgeç daraldıysa istenen sayfa artık yoktur: son sayfa verilir.
@@ -389,17 +417,29 @@ export function createAuditLog({ store, roleName = key => key }) {
   }
 
   // ---------- "Kaydım nerede?" ----------
-  // Programda duran kayıtlar: silinmemişse neden görünmediği (iptal edilmiş, taslakta, kapatılmış, pasif) söylenir.
+  // Programda duran kayıtlar: silinmemişse neden görünmediği (iptal edilmiş, taslakta, kapatılmış, pasif) söylenir. Personel kartı burada yoktur: adı bu ekrana hiç yazılmaz (KVKK, 2.4.4).
+  // party: carisi olan satır (cari adıyla da bulunur, yanıtta yazılır); owner: üst kaydın adı (kart, ürün).
   const LIVE = [
     { table: "invoices", kind: "Fatura", text: ["number", "paper_no", "party_json"], amounts: ["try_payable", "payable_total"], days: ["issue_date"] },
-    { table: "accounts", kind: "Cari", text: ["name", "ref_no"], open: "deleted_at IS NULL", name: "name" },
-    { table: "plans", kind: "Taksit kartı", text: ["name", "ref_no"], amounts: ["total"], days: ["registered_on"], open: "deleted_at IS NULL", name: "name", amount: "total" },
-    { table: "cheques", kind: "Çek / senet", text: ["serial_no", "drawer"], amounts: ["amount"], days: ["issue_date", "due_date"], open: "deleted_at IS NULL", name: "serial_no", amount: "amount", party: true },
-    { table: "account_entries", kind: "Cari hareketi", text: ["note"], amounts: ["amount"], days: ["date"], amount: "amount", party: true },
-    { table: "payments", kind: "Tahsilat", text: ["case_title", "note"], amounts: ["amount"], days: ["date"], name: "case_title", amount: "amount" },
-    { table: "cash_entries", kind: "Kasa hareketi", text: ["description"], amounts: ["amount"], days: ["date"], name: "description", amount: "amount" },
-    { table: "stock_items", kind: "Stok ürünü", text: ["name", "code"], open: "deleted_at IS NULL", name: "name" },
+    { table: "accounts", kind: "Cari", text: ["name", "ref_no"], open: "deleted_at IS NULL", name: row => row.name },
+    { table: "plans", kind: "Taksit kartı", text: ["name", "ref_no"], amounts: ["total"], days: ["registered_on"], open: "deleted_at IS NULL", name: row => row.name, amount: row => row.total },
+    { table: "plan_entries", kind: "Taksit tahsilatı", text: ["note"], amounts: ["amount"], days: ["date"], owner: ["plans", "plan_id"], amount: row => row.amount },
+    { table: "plan_items", kind: "Taksit", text: ["note"], amounts: ["amount"], days: ["due_date"], owner: ["plans", "plan_id"], amount: row => row.amount },
+    { table: "cheques", kind: "Çek / senet", text: ["serial_no", "drawer"], amounts: ["amount"], days: ["issue_date", "due_date"], open: "deleted_at IS NULL", name: row => row.serial_no, amount: row => row.amount, party: true },
+    { table: "account_entries", kind: "Cari hareketi", text: ["note"], amounts: ["amount"], days: ["date"], amount: row => row.amount, party: true },
+    { table: "payments", kind: "Tahsilat", text: ["case_title", "note"], amounts: ["amount"], days: ["date"], name: row => row.case_title, amount: row => row.amount },
+    { table: "cash_entries", kind: "Kasa hareketi", text: ["description"], amounts: ["amount"], days: ["date"], name: row => row.description, amount: row => row.amount },
+    { table: "stock_items", kind: "Stok ürünü", text: ["name", "code"], open: "deleted_at IS NULL", name: row => row.name },
+    { table: "stock_moves", kind: "Stok hareketi", text: ["note"], amounts: ["amount"], days: ["date"], owner: ["stock_items", "item_id"], amount: row => row.amount },
+    { table: "bank_accounts", kind: "Banka hesabı", text: ["bank_name", "name", "iban"], open: "deleted_at IS NULL", name: row => [row.bank_name, row.name].filter(Boolean).join(" · ") },
+    // Yalnız Banka penceresinden girilen fiş: cari, Kasa ve çekten doğan banka satırı kendi kaydıyla bulunur; ters kaydedilenin yanıtı silme izindedir.
+    { table: "fin_events", kind: "Banka işlemi", text: ["no", "description", "counter_name"], amounts: ["amount_minor / 100.0"], days: ["date"], open: "status = 'active' AND reversal_of = '' AND src_table = ''", name: row => [row.no, row.description].filter(Boolean).join(" "), amount: row => row.amount_minor / 100 },
+    { table: "case_documents", kind: "Belge", text: ["name", "case_title"], open: "deleted_at IS NULL", name: row => [row.name, row.case_title].filter(Boolean).join(" · ") },
+    { table: "free_sheets", kind: "Serbest sayfa", text: ["name"], open: "deleted_at IS NULL", name: row => row.name },
+    { table: "users", kind: "Kullanıcı", text: ["display_name", "username"], open: "deleted_at IS NULL", name: row => row.display_name },
   ];
+  const LIVE_MAX = 5; // tür başına okunan satır ve yanıttaki silme sayısı
+  const LIVE_SHOWN = 8;
   function liveRows(terms) {
     const out = [];
     for (const spec of LIVE) {
@@ -416,13 +456,37 @@ export function createAuditLog({ store, roleName = key => key }) {
         for (const column of day ? spec.days || [] : []) add(`${column} = ?`, day);
         if (!day) for (const column of spec.text) add(`${column} GLOB ?`, globOf(term));
         if (amount !== null) for (const column of spec.amounts || []) add(`ABS(${column} - ?) < 0.005`, amount);
-        if (spec.party && !day) add("account_id IN (SELECT id FROM accounts WHERE name GLOB ?)", globOf(term));
+        if (spec.party && !day && has("accounts")) add("account_id IN (SELECT id FROM accounts WHERE name GLOB ?)", globOf(term));
         return parts.length ? `(${parts.join(" OR ")})` : "0";
       });
-      for (const row of store.all(`SELECT * FROM ${spec.table} WHERE ${[...(spec.open ? [spec.open] : []), ...wheres].join(" AND ")} ORDER BY rowid DESC LIMIT 5`, ...args)) out.push({ spec, row });
+      for (const row of store.all(`SELECT * FROM ${spec.table} WHERE ${[...(spec.open ? [spec.open] : []), ...wheres].join(" AND ")} ORDER BY rowid DESC LIMIT ${LIVE_MAX + 1}`, ...args)) out.push(liveSentence({ spec, row }));
     }
-    return out;
+    return [...out, ...tableRows(terms)];
   }
+  /** Tablo kaydı: dosya no, satırın değerleri ve elle düzeltilmiş hücreler; "Kaydı Sil" ile silinen satırın yanıtı silme izindedir, silinen sekmedeki satırda sekme söylenir. */
+  function tableRows(terms) {
+    if (!has("dataset_rows")) return [];
+    const args = [];
+    const wheres = terms.map(term => {
+      args.push(globOf(term), globOf(JSON.stringify(term).slice(1, -1)), globOf(term));
+      return "(r.case_key GLOB ? OR r.values_json GLOB ? OR r.case_key IN (SELECT o.case_key FROM overrides o WHERE o.source_name = r.dataset_key AND o.value GLOB ?))";
+    });
+    const rows = store.all(
+      `SELECT r.dataset_key AS datasetKey, r.case_key AS key, r.tab, r.values_json AS valuesJson FROM dataset_rows r
+       WHERE ${wheres.join(" AND ")} AND NOT EXISTS (SELECT 1 FROM deleted_records x WHERE x.source_name = r.dataset_key AND x.case_key = r.case_key) ORDER BY r.rowid DESC LIMIT ${LIVE_MAX + 1}`,
+      ...args,
+    ).map(({ valuesJson, ...row }) => ({ ...row, values: parseJson(valuesJson) || {} }));
+    if (!rows.length) return [];
+    const names = rowNames(rows);
+    const hidden = hiddenTabs();
+    return rows.map((row, index) => {
+      const name = names[index] || "";
+      const text = `Tablo kaydı ${name.includes(row.key) ? name : [row.key, name].filter(Boolean).join(" · ")}`;
+      const gone = hidden.find(tab => tab.datasetKey === row.datasetKey && (tab.original === row.tab || row.tab.startsWith(`${tab.original} › `)));
+      return gone ? { state: "hidden", text: `${text} silinmedi; bulunduğu ${gone.name || gone.original} sekmesi silinmiş, Silinenler'den geri yüklenir.` } : { state: "live", text: `${text} silinmedi; tabloda duruyor.` };
+    });
+  }
+  const cancelledSentence = event => ({ state: "cancelled", text: `${sentenceOf(event).replace(/\.$/, "")}; silinmedi, Faturalar › İptal Edilenler sekmesinde duruyor.` });
   function liveSentence({ spec, row }) {
     if (spec.table === "invoices") {
       const label = INVOICE_KINDS[row.kind]?.label || "Fatura";
@@ -430,17 +494,36 @@ export function createAuditLog({ store, roleName = key => key }) {
       if (row.status === "draft") return { state: "draft", text: `${text} silinmedi; kaydedilmemiş taslak olarak duruyor (Faturalar › Taslaklar).` };
       if (row.status === "cancelled") {
         const trace = store.get(`SELECT ${COLUMNS} FROM audit_events WHERE entity_id = ? AND type = 'invoice.cancelled' ORDER BY rowid DESC LIMIT 1`, row.id);
-        const by = trace ? sentenceOf(rowOf(trace)).replace(/\.$/, "") : `${text} ${[stampOf(row.cancelled_at).day, store.get("SELECT display_name AS name FROM users WHERE id = ?", row.cancelled_by || "")?.name].filter(Boolean).join(", ")} iptal edildi`;
-        return { state: "cancelled", text: `${by}; silinmedi, Faturalar › İptal Edilenler sekmesinde duruyor.` };
+        if (trace) return cancelledSentence(rowOf(trace));
+        return { state: "cancelled", text: `${text} ${[stampOf(row.cancelled_at).day, store.get("SELECT display_name AS name FROM users WHERE id = ?", row.cancelled_by || "")?.name].filter(Boolean).join(", ")} iptal edildi; silinmedi, Faturalar › İptal Edilenler sekmesinde duruyor.` };
       }
       return { state: "live", text: `${text} silinmedi; ${dayText(row.issue_date)} tarihiyle kayıtlı.` };
     }
-    const party = spec.party ? nameOf("accounts", row.account_id) : "";
+    const party = spec.party ? nameOf("accounts", row.account_id) : spec.owner ? nameOf(spec.owner[0], row[spec.owner[1]]) : "";
     const day = dayText(row.date || row.due_date || "");
-    const text = `${[spec.kind, spec.name ? row[spec.name] : ""].filter(Boolean).join(" ")}${party || spec.amount ? ` (${[party, spec.amount ? moneyText(row[spec.amount]) : "", day].filter(Boolean).join(", ")})` : ""}`;
+    const text = `${[spec.kind, spec.name?.(row)].filter(Boolean).join(" ")}${party || spec.amount ? ` (${[party, spec.amount ? moneyText(spec.amount(row)) : "", day].filter(Boolean).join(", ")})` : ""}`;
     if (spec.table === "plans" && row.status === "closed") return { state: "closed", text: `${text} silinmedi; kart kapatılmış.` };
     if (spec.table === "accounts" && row.status && row.status !== "active") return { state: "passive", text: `${text} silinmedi; cari pasif durumda.` };
+    if (spec.table === "bank_accounts" && row.status !== "active") return { state: "passive", text: `${text} silinmedi; hesap pasif durumda.` };
+    if (spec.table === "users" && !row.active) return { state: "passive", text: `${text} silinmedi; hesap pasif durumda.` };
     return { state: "live", text: `${text} silinmedi; kayıtlı.` };
+  }
+  /** Silmeden SONRAKİ ilk geri yükleme izi. Tablo kaydının silme izi silme kimliğiyle, geri yükleme izi dosya no ile yazılır; sütun ve serbest sayfa satırında kimlik ortaktır, sekme / satır da tutmalıdır. */
+  function restoreOf({ seq, type, entityId, payload: p }) {
+    // Serbest sayfanın sayfa, satır ve sütun izleri aynı (sayfa) kimliğindedir: tür de aynı olmalı.
+    const kind = type.startsWith("free.") || type === "source.row.deleted" ? type.replace(/\.deleted$/, ".restored") : "%.restored";
+    const restored = store.all(`SELECT ${COLUMNS} FROM audit_events WHERE entity_id = ? AND type LIKE ? AND rowid > ? ORDER BY rowid LIMIT 50`, type === "source.row.deleted" ? String(p.caseKey || "") : entityId, kind, seq).map(rowOf);
+    const keys = { "source.row.deleted": ["sourceName"], "source.column.hidden": ["tab"], "free.row.deleted": ["row"], "free.column.deleted": ["column"] }[type] || [];
+    return restored.find(({ payload }) => keys.every(key => payload[key] === p[key])) || null;
+  }
+  /** Bulunamayan kaydı açıklayan son sıfırlama / yedekten geri yükleme (geçmişin kendisi de o anda silinmiş ya da yedektekine dönmüştür). */
+  function lostSentence() {
+    const event = store.all(`SELECT ${COLUMNS} FROM audit_events WHERE type IN ('company.reset', 'system.backup_restored') ORDER BY rowid DESC LIMIT 20`).map(rowOf).find(({ type, payload }) => type === "company.reset" || !payload.company || !companyCode || payload.company === companyCode);
+    if (!event) return "";
+    const { day, time } = stampOf(event.createdAt);
+    return event.type === "company.reset"
+      ? `Şirket verisi ${day} ${atTime(time)} ${event.actorName} tarafından sıfırlandı; ondan önceki kayıtlar ve silme izleri bu dosyada yoktur, o günden önceki yedekte aranır.`
+      : `Şirket verisi ${day} ${atTime(time)} ${event.actorName} tarafından yedekten geri yüklendi; yedek alındıktan sonra girilen kayıtlar ve silme izleri bu dosyada yoktur.`;
   }
   /** Aranan kaydın yanıtı: silinmişse kim, ne zaman, nereden; duruyorsa durumu; izi yoksa öyle yazılır ("silinmiş" denmez). */
   function whereIs(q) {
@@ -448,16 +531,28 @@ export function createAuditLog({ store, roleName = key => key }) {
     if (!terms.length) return { answers: [], found: false };
     const answers = [];
     const query = whereOf({ type: DELETIONS_FILTER, q });
-    for (const event of store.all(`SELECT ${COLUMNS} FROM audit_events WHERE ${query.sql} ORDER BY created_at DESC, rowid DESC LIMIT 5`, ...query.args).map(rowOf)) {
-      if (event.type === "invoice.cancelled" && has("invoices") && store.get("SELECT 1 AS found FROM invoices WHERE id = ?", event.entityId)) continue; // duran belgenin yanıtı aşağıda
-      const back = store.get(`SELECT ${COLUMNS} FROM audit_events WHERE entity_id = ? AND type LIKE '%.restored' AND rowid > (SELECT rowid FROM audit_events WHERE id = ?) ORDER BY rowid DESC LIMIT 1`, event.entityId, event.id);
+    // Duran belgenin iptal izi silme değildir: yanıtı aşağıda, belgenin kendisinden. Eleme SQL'dedir; sayfa sınırı elenenlerle dolup silmeyi gizlemez.
+    const standing = store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'invoices'") ? "(type = 'invoice.cancelled' AND EXISTS (SELECT 1 FROM invoices i WHERE i.id = audit_events.entity_id))" : "0";
+    const events = (extra, limit) => store.all(`SELECT ${COLUMNS} FROM audit_events WHERE ${query.sql} AND ${extra} ORDER BY created_at DESC, rowid DESC LIMIT ${limit}`, ...query.args).map(row => ({ ...rowOf(row), seq: row.seq }));
+    const deleted = events(`NOT ${standing}`, LIVE_MAX + 1);
+    for (const event of deleted.slice(0, LIVE_MAX)) {
+      const back = restoreOf(event);
       const at = back ? stampOf(back.createdAt) : null;
       answers.push({ state: "deleted", eventId: event.id, text: `${sentenceOf(event)}${back ? ` ${at.day} ${atTime(at.time)} ${back.actorName} tarafından Silinenler'den geri yüklendi.` : ""}` });
     }
-    for (const item of liveRows(terms)) answers.push(liveSentence(item));
-    if (!answers.length) answers.push({ state: "none", text: "Bu aramaya uyan kayıt yok ve bu şirketin geçmişinde silme izi bulunmuyor. Kayıt başka şirkette ya da bir arşiv yılında olabilir ya da hiç kaydedilmemiştir." });
-    return { answers: answers.slice(0, 8), found: answers[0].state !== "none" };
+    if (deleted.length > LIVE_MAX) answers.push({ state: "more", text: "Bu aramaya uyan başka silme de var; hepsi aşağıdaki listede (İşlem Türü: Silmeler)." });
+    // Faturaları göremeyen kullanıcıya duran belgenin iptali yalnız izinden söylenir.
+    const live = [...(has("invoices") ? [] : events(standing, LIVE_MAX + 1).map(cancelledSentence)), ...liveRows(terms)];
+    answers.push(...live.slice(0, LIVE_SHOWN));
+    if (live.length > LIVE_SHOWN) answers.push({ state: "more", text: "Bu aramaya uyan başka kayıt da var; numara, ad ya da tutarla daraltın." });
+    if (!answers.length) {
+      const closed = [...new Set(LIVE.filter(spec => !can(spec.table)).map(spec => AREAS[TABLE_PERMISSIONS[spec.table]]))];
+      const head = closed.length ? `Bu aramaya uyan silme izi yok; duran kayıt görebildiğiniz bölümlerde bulunamadı (görme yetkiniz olmadığı için aranmayan: ${closed.join(", ")}).` : "Bu aramaya uyan kayıt bulunamadı ve bu şirketin geçmişinde silme izi yok.";
+      const elsewhere = closed.length ? "Kayıt başka şirkette ya da bir arşiv yılında olabilir." : "Kayıt başka şirkette ya da bir arşiv yılında olabilir ya da hiç kaydedilmemiştir.";
+      answers.push({ state: "none", text: `${head} ${lostSentence() || elsewhere} Personel kartı, not, telefon, haciz ve serbest sayfa satırları burada aranmaz; kendi ekranından bakın.` });
+    }
+    return { answers, found: answers[0].state !== "none" };
   }
 
-  return { page, all, batch, people, whereIs, whereOf, subjectOf, detailOf, sentenceOf, batchRows };
+  return { page, all, batch, people, whereIs, whereOf, rangeOf, subjectOf, detailOf, sentenceOf, batchRows };
 }

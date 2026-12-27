@@ -3,12 +3,13 @@ import { createReadStream, statSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { auditLabel } from "../lib/audit-catalog.mjs";
-import { createAuditLog, stampOf } from "../lib/audit-log.mjs";
+import { auditSight, createAuditLog, stampOf } from "../lib/audit-log.mjs";
 import { BACKUP_NAME } from "../lib/backup.mjs";
 import { bookTypeLabel } from "../lib/book-type.mjs";
 import { auditBackups } from "../lib/backup-audit.mjs";
 import { screenOf } from "../lib/error-log.mjs";
 import { HttpError, SECURITY_HEADERS, limited, ok, readJson, sendBuffer, text } from "../lib/http.mjs";
+import { rowTitle } from "./trash.mjs";
 import { nameConflict } from "../lib/names.mjs";
 import { hashPassword, passwordProblem, verifyPassword } from "../lib/passwords.mjs";
 import { ADMIN_ONLY, GRANTABLE, NOT_YET_PERMISSIONS, PERMISSION_GROUPS, ROLE_LABELS, grantsOf, isGrantable, parseGrants } from "../lib/permissions.mjs";
@@ -450,7 +451,12 @@ export function registerAdminRoutes(router, context) {
     const { builtIn, custom } = access.list(labels ? { ...ROLE_LABELS, ...labels } : ROLE_LABELS);
     return [...builtIn, ...custom].find(role => role.key === key)?.label || key;
   };
-  const auditLog = createAuditLog({ store, roleName });
+  // Geçmişi görmek programdaki kayıtları görmek değildir: izde yazmayan ad, tutar ve duran kayıt isteği yapanın görme yetkisiyle okunur (lib/audit-log.mjs auditSight).
+  const rowNames = rows => {
+    const named = context.dataset?.recordNames?.(rows) || [];
+    return rows.map((row, index) => named[index] || rowTitle(row.values));
+  };
+  const auditLogFor = user => createAuditLog({ store, roleName, can: auditSight(user), rowNames, hiddenTabs: () => context.dataset?.hiddenTabs?.() || [], companyCode: context.company?.()?.code || "" });
   const auditQuery = url => {
     const get = name => text(url.searchParams.get(name));
     const day = name => (/^\d{4}-\d{2}-\d{2}$/.test(get(name)) && !Number.isNaN(Date.parse(get(name))) ? get(name) : "");
@@ -461,29 +467,27 @@ export function registerAdminRoutes(router, context) {
 
   // page verilirse sayfa ({ rows, total, page, pages, size }); verilmezse eski biçim (yalnız satırlar, limit ve type ile).
   router.get("/api/admin/audit", async ({ req, res, url }) => {
-    auth.requirePermission(req, "audit.view");
+    const auditLog = auditLogFor(auth.requirePermission(req, "audit.view"));
     const query = auditQuery(url);
     if (url.searchParams.has("page")) return ok(res, auditLog.page(query));
     const limit = Math.max(1, Math.min(1000, Number(url.searchParams.get("limit") || 200)));
     ok(res, auditLog.all({ type: query.type }, limit).rows.map(row => (row.type === "accounting.book_type.updated" ? { ...row, payload: { ...row.payload, fromLabel: bookTypeLabel(row.payload.from), toLabel: bookTypeLabel(row.payload.to) } } : row)));
   });
   router.get("/api/admin/audit/people", async ({ req, res }) => {
-    auth.requirePermission(req, "audit.view");
-    ok(res, auditLog.people());
+    ok(res, auditLogFor(auth.requirePermission(req, "audit.view")).people());
   });
   // Birlikte silinen / iptal edilen belgeler (toplu satır açılınca).
   router.get("/api/admin/audit/batch/:id", async ({ req, res, params }) => {
-    auth.requirePermission(req, "audit.view");
-    ok(res, auditLog.batch(params.id));
+    ok(res, auditLogFor(auth.requirePermission(req, "audit.view")).batch(params.id));
   });
   // "Kaydım nerede?": aranan kayıt silinmişse kim, ne zaman, nereden; duruyorsa durumu; izi yoksa öyle.
   router.get("/api/admin/audit/where", async ({ req, res, url }) => {
-    auth.requirePermission(req, "audit.view");
-    ok(res, auditLog.whereIs(auditQuery(url).q));
+    ok(res, auditLogFor(auth.requirePermission(req, "audit.view")).whereIs(auditQuery(url).q));
   });
   router.get("/api/admin/audit/export.xlsx", async ({ req, res, url }) => {
     const user = auth.requirePermission(req, "audit.view");
     const query = auditQuery(url);
+    const auditLog = auditLogFor(user);
     const data = auditLog.all(query);
     const rows = data.rows.map(row => {
       const { day, time } = stampOf(row.createdAt);
@@ -496,7 +500,7 @@ export function registerAdminRoutes(router, context) {
   // Hata Kaydı: beklenmeyen program hataları ve reddedilen silmeler (lib/error-log.mjs). İletinin tamamı yalnız yöneticiye.
   router.get("/api/admin/audit/errors", async ({ req, res }) => {
     auth.requirePermission(req, "system.manage");
-    ok(res, store.all("SELECT id, kind, first_at AS firstAt, last_at AS lastAt, count, actor_name AS actorName, ip, method, route, status, code, message, place, version FROM error_log ORDER BY last_at DESC, rowid DESC LIMIT 200").map(row => ({ ...row, screen: screenOf(row.route) })));
+    ok(res, store.all("SELECT id, kind, first_at AS firstAt, last_at AS lastAt, count, actor_name AS actorName, ip, method, route, status, code, message, place, version FROM error_log ORDER BY last_at DESC, rowid DESC LIMIT 200").map(row => ({ ...row, screen: screenOf(row.route, row.method) })));
   });
   // Destek Dosyası: yalnız yönetici; program dosyayı hiçbir yere göndermez.
   router.get("/api/admin/audit/support.xlsx", async ({ req, res, url }) => {
@@ -504,7 +508,7 @@ export function registerAdminRoutes(router, context) {
     const { from, to } = auditQuery(url);
     const now = clock();
     const program = programInfo({ store, config, companyCode: context.company?.()?.code || "", licenseState: context.license?.status?.().state || "", from, to, now });
-    const file = buildSupportFile({ store, log: auditLog, from, to, program, now });
+    const file = buildSupportFile({ store, log: auditLogFor(admin), from, to, program, now });
     audit(admin, "audit.support.exported", "xlsx", { count: file.events, errors: file.errors, from, to });
     sendBuffer(res, file.buffer, { type: XLSX, name: `DestekOfis-Destek-Dosyasi ${today()}.xlsx` });
   });

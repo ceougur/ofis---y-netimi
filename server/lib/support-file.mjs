@@ -2,27 +2,40 @@
 // kayıt numarası yazılır. Bu yüzden alanlar tek tek seçilir (izin yükü ve hata iletisi bütün olarak hiç aktarılmaz). Dosya hiçbir yere gönderilmez, yalnız indirilir.
 import os from "node:os";
 import { auditLabel } from "./audit-catalog.mjs";
+import { EVENT_NO_PREFIX } from "./bank/event-no.mjs";
 import { stampOf } from "./audit-log.mjs";
 import { parseJson } from "./http.mjs";
+import { DEFAULT_SERIES } from "./invoice-math.mjs";
 import { buildXlsx } from "./xlsx-write.mjs";
 
 export const SUPPORT_ROWS_MAX = 50_000;
 export const SUPPORT_DAYS = 90;
 const RECORD_ID = /^[a-z][a-z-]{1,40}-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const LOCAL_IP = /^(?:\d{1,3}(?:\.\d{1,3}){3}|[0-9a-f:]{3,39}|uzak)$/i;
-const moneyCell = value => new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
+const PLAIN = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const moneyCell = value => PLAIN.format(value);
 const when = iso => {
   const { day, time } = stampOf(iso);
   return day ? `${day} ${time.replace(".", ":")}` : "";
 };
 
-/** Belge numarası yalnız numara biçimindeyse yazılır (kullanıcı kutuya ad ya da telefon yazmış olabilir): boşluksuz, en çok dört harf ve rakamlar; telefon, T.C. / vergi no ve IBAN biçimi yazılmaz. */
-export function safeDocumentNo(value) {
+const MASK = "•••";
+/** Programın kendi numara önekleri: fatura serileri (ayarlardaki ve kullanılmış olanlar) ile Banka İşlem No öneki. */
+export function ownPrefixes(store) {
+  const saved = parseJson(store.setting("invoice.settings", "{}"), {})?.series || {};
+  const used = store.all("SELECT DISTINCT series FROM invoices WHERE seq > 0").map(row => row.series);
+  const events = store.all("SELECT DISTINCT substr(no, 1, instr(no, '-') - 1) AS prefix FROM fin_events").map(row => row.prefix);
+  return { series: new Set([...Object.values(DEFAULT_SERIES), ...Object.values(saved), ...used].filter(Boolean).map(String)), event: new Set([EVENT_NO_PREFIX, ...events].filter(Boolean)) };
+}
+/**
+ * Belge no: programın verdiği numara (kendi serisi + yıl + sıra) olduğu gibi yazılır. Elle yazılan her numarada (çek / senet no, alış faturası no) kutuya ad, telefon ya da kimlik no girilmiş olabilir:
+ * harfler, yedi ve daha çok rakam taşıyan numarada rakamlar da gizlenir (ayraçla bölünmüş telefon ve doğum günü dahil). Biçime bakıp "numaraya benziyor" demek yetmez: "AYŞE-101" de benzer.
+ */
+export function safeDocumentNo(value, own = { series: new Set(), event: new Set() }) {
   const raw = String(value ?? "").trim();
-  if (!/^(?:[A-ZÇĞİÖŞÜ]{1,4}[-/.]?\d{3}|\d)[\d/.-]{0,24}$/.test(raw)) return "";
-  const digits = raw.replace(/\D/g, "");
-  if (/^[A-Z]{0,3}\d{13}$/.test(raw)) return raw; // seri + yıl + sıra (SAT2026000000012)
-  return digits.length >= 10 || /^TR\d{2}/.test(raw) ? "" : raw;
+  if (own.series.has(/^([A-Z0-9]{3})20\d{2}\d{9}$/.exec(raw)?.[1]) || own.event.has(/^([A-Z]{2,6})-20\d{2}-\d{6,9}$/.exec(raw)?.[1])) return raw;
+  if (raw.replace(/\D/g, "").length >= 7) return MASK;
+  return raw.replace(/[^0-9/.\-\s]+/g, MASK).slice(0, 30);
 }
 // Yalnız veri taşımadığı biçiminden belli olan teknik iletiler (tablo / alan adı ve değişken adı); öbür iletinin metni yazılmaz, yeri (dosya:satır) yeter.
 const TECHNICAL = [
@@ -57,23 +70,24 @@ export function buildSupportFile({ store, log, from = "", to = "", program, now 
   // Bilinmeyen kullanıcı adıyla denenen girişte yazılan metin (yanlışlıkla parola olabilir) yazılmaz.
   const account = (id, name) => (id === "system" ? "Sistem" : id === "anonymous" ? "Tanınmayan Giriş" : users.get(id) || (id ? name : ""));
   const ipText = ip => (LOCAL_IP.test(String(ip || "")) ? String(ip) : "");
+  const own = ownPrefixes(store);
   const history = log.all({ from, to }, SUPPORT_ROWS_MAX);
   const counts = new Map();
-  for (const row of history.rows) if (row.payload.batch?.id && !row.payload.withDelete) counts.set(row.payload.batch.id, (counts.get(row.payload.batch.id) || 0) + 1);
+  for (const row of history.rows) if (row.payload.batch?.id) counts.set(row.payload.batch.id, (counts.get(row.payload.batch.id) || 0) + 1);
   const events = history.rows.map(row => ({
     Zaman: when(row.createdAt),
     "Kullanıcı Hesabı": account(row.actorId, row.actorName),
     Bilgisayar: ipText(row.payload.ip),
     İşlem: auditLabel(row.type, row.payload),
-    "Belge No": safeDocumentNo(row.payload.number ?? row.payload.serialNo ?? row.payload.no),
+    "Belge No": safeDocumentNo(row.payload.number ?? row.payload.serialNo ?? row.payload.no, own),
     Tutar: amountOf(row.payload),
     "Kayıt Numarası": recordNo(row.entityId),
     "Cari Kayıt Numarası": recordNo(row.payload.accountId),
     "Birlikte İşlenen": row.payload.batch?.id ? String(counts.get(row.payload.batch.id) || "") : "",
   }));
-  const range = log.whereOf({ from, to });
+  const range = log.rangeOf({ from, to }, "last_at");
   const errors = store
-    .all(`SELECT * FROM error_log WHERE ${range.sql.replaceAll("created_at", "last_at")} ORDER BY last_at DESC, rowid DESC`, ...range.args)
+    .all(`SELECT * FROM error_log WHERE ${range.sql} ORDER BY last_at DESC, rowid DESC`, ...range.args)
     .map(row => ({
       "Son Zaman": when(row.last_at),
       "İlk Zaman": when(row.first_at),

@@ -4,6 +4,7 @@
 //   3. Numarayla arama: "Aranan Kayıt" cümlesi kim / ne zaman / nereden / kaç belgeyle birlikte; silinmemiş belgeye "silindi" denmez.
 //   4. Hata Kaydı: reddedilen silme nedeniyle görünür. Destek Dosyası: pencere cümlesi ve inen dosya (ad ve telefon yok).
 //   5. Yetki: yönetici olmayan, geçmişi gören kullanıcıda Destek Dosyası ve Hata Kaydı görünmez.
+//   6. Pencere açıkken seçili taslak kaydedilirse hiçbir belge silinmez; pencere güncel listeyle yeniden açılır ve adet sorar.
 // DERS 59 (beklenen ↔ yanlış kod): 1 "2" yazınca kapalı ↔ yalnız boşluğa bakan · 2 satır 1 ↔ belge başına satır · 3 "3 belgeyle birlikte" ↔ seçilen sayı (4) · 5 gizli ↔ yalnız sunucuda 403.
 // Çalıştırma: npm run test:senaryo-gecmis-257
 import { readFileSync } from "node:fs";
@@ -120,6 +121,30 @@ try {
     esit([await page.isVisible("#adm-audit"), await page.isVisible("#adm-support-file"), await page.isVisible("#adm-errors-box")], [true, false, false], "geçmiş görünür; Destek Dosyası ve Hata Kaydı görünmez");
     await o.shot("5-yetkisiz", page);
     await context.close();
+  });
+  await adim("6. Pencere açıkken seçili taslak kaydedilir", async () => {
+    const taslak = tutar => must("taslak", api.post(`${W}/invoices`, { kind: "sale", status: "draft", accountId: C, issueDate: "2026-11-02", lines: [{ name: "Hizmet", qty: 1, unitPrice: tutar, vatRate: 0 }], payment: { rest: "open" }, force: true, similarOk: true }));
+    const iki = [await taslak(601), await taslak(602)];
+    await o.page.goto(`${o.server.base}/`, { waitUntil: "load" });
+    await o.page.waitForFunction(() => Boolean(window.HOF?.user), null, { timeout: 30000 });
+    await o.page.evaluate(() => void window.HOF.invoices.open());
+    await o.page.click(`${INV} [data-tab="all"]`);
+    for (const doc of iki) await o.page.check(`${INV} input[data-sel="${doc.id}"]`);
+    await o.page.click(`${INV} [data-act="bulk-delete"]`);
+    const dugme = `${MODAL} form button[type="submit"]`;
+    await o.page.waitForSelector(`${MODAL} .hof-bulk-list li`);
+    esit((await o.page.$$(`${MODAL} input[name="adet"]`)).length, 0, "yalnız taslakta adet sorulmaz");
+    await must("kaydet", api.post(`${W}/invoices/bulk-issue`, { ids: [iki[0].id], force: true }));
+    await o.page.click(dugme);
+    await o.page.waitForSelector(`${MODAL} input[name="adet"]`, { timeout: 15000 });
+    const giris = duz(await o.page.textContent(`${MODAL} .hof-modal-text`));
+    ok(/hiçbir belge silinmedi\. 1 kaydedilmiş, 1 taslak/.test(giris), giris.slice(0, 120));
+    esit(await o.page.isDisabled(dugme), true, "adet yazılmadan Sil kapalı");
+    await shot("6-yeniden-sorar");
+    await o.page.click(`${MODAL} input[name="adet"]`);
+    await o.yaz("2");
+    await o.page.click(dugme);
+    await o.page.waitForFunction(() => [...document.querySelectorAll(".hof-toast")].some(node => /2 belge silindi/.test(node.innerText)), null, { timeout: 15000 });
   });
 } catch (error) {
   ok(false, `beklenmeyen hata: ${error.stack || error.message}`);

@@ -2,6 +2,8 @@
 // ESKİ KODDA (v2.5.6) KIRMIZI: /api/admin/audit yalnız dizi döner (rows yok), /audit/where, /audit/batch, /audit/people yok (404); silme izinde bilgisayar ve birlikte silinen sayısı yok.
 // DERS 59 — HANGİ YANLIŞ KOD GEÇERDİ? Sayıyı seçimden okuyan kod: 4 belge seçilip 1'i reddedilir, 3 beklenir. Kişiyi son kullanıcıdan okuyan kod: iki kişi ve silinmiş kullanıcı.
 // Toplu grubu zamandan kuran kod: iki kişi aynı dakikada ayrı toplu siler. Sayfayı bellekten bölen kod: 60 kayıtta 1. ve 2. sayfa + toplam.
+// Düzeltme turu (bağımsız göz, K1 ilk hâli 26cc7bea3'te KIRMIZI): "sonradan silinen her faturanın iptalini gizleyen" kod: ayrıca yapılmış iptal listede kalır; geri yüklemeyi yalnız ada bakarak
+// eşleyen: iki sekmede aynı adlı sütun; sınırı iptallerle dolduran: 1 silme + 6 iptal; yetkiye bakmayan: yalnız geçmişi gören rol.
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { ADMIN_PASSWORD, createUser, loginAdmin, startTestServer } from "./helpers.mjs";
@@ -235,6 +237,169 @@ describe("2.5.7 K1 — silme kaydı ve geçmiş", () => {
     for (const url of ["/errors", "/support.xlsx"]) assert.equal((await uzman.get(`/api/admin/audit${url}`)).status, 403, url);
   });
 
+  it("eski sürümün (2.5.6) silmesi iki satır olmaz; kullanıcının ayrıca yaptığı iptal kaybolmaz", async () => {
+    const store = server.app.store;
+    const b = [await fatura(ids.cari, 641), await fatura(ids.cari, 642), await fatura(ids.cari, 643)];
+    const ayri = await fatura(ids.cari, 644);
+    await must("toplu sil", admin.post(`${W}/invoices/bulk-delete`, { ids: b.map(x => x.id), force: true }));
+    await must("iptal", admin.post(`${W}/invoices/${ayri.id}/cancel`, { reason: "" }));
+    store.run("UPDATE invoices SET cancel_date = '' WHERE id = ?", ayri.id); // 2.5.4 ve öncesinde iptal edilmiş belge silinebiliyordu (S-255-3)
+    await must("sonra sil", admin.del(`${W}/invoices/${ayri.id}`));
+    // 2.5.6'nın yazdığı yükler (withDelete, bilgisayar, cari adı ve toplu kimliği yok).
+    for (const x of [...b, ayri]) {
+      const { payable, number } = JSON.parse(store.get("SELECT payload_json AS p FROM audit_events WHERE entity_id = ? AND type = 'invoice.deleted'", x.id).p);
+      store.run("UPDATE audit_events SET payload_json = ? WHERE entity_id = ? AND type = 'invoice.cancelled'", JSON.stringify({ number, kind: "sale", payable, reason: x === ayri ? "" : "Silindi" }), x.id);
+      store.run("UPDATE audit_events SET payload_json = ? WHERE entity_id = ? AND type = 'invoice.deleted'", JSON.stringify({ number, kind: "sale", accountId: ids.cari, payable, wasStatus: "cancelled", reason: "" }), x.id);
+    }
+    for (const x of b) {
+      assert.deepEqual((await page(`type=silmeler&q=${x.number}`)).rows.map(row => row.type), ["invoice.deleted"]);
+      const metinler = (await nerede(x.number)).map(item => item.text);
+      assert.ok(metinler.length === 1 && / silindi\.$/.test(metinler[0]), metinler.join("\n"));
+    }
+    assert.deepEqual((await page(`type=silmeler&q=${ayri.number}`)).rows.map(row => row.type), ["invoice.deleted", "invoice.cancelled"]);
+  });
+
+  it("toplu silinenler 'iptal' aramasında iptal edilmiş görünmez; gerçek toplu iptal görünür", async () => {
+    const b = [await fatura(ids.cari, 651), await fatura(ids.cari, 652)];
+    const c = [await fatura(ids.cari, 653), await fatura(ids.cari, 654)];
+    await must("toplu sil", admin.post(`${W}/invoices/bulk-delete`, { ids: b.map(x => x.id), reason: "Yanlışlık", force: true }));
+    await must("toplu iptal", admin.post(`${W}/invoices/bulk-cancel`, { ids: c.map(x => x.id), reason: "Yanlışlık" }));
+    const rows = (await page(`q=${encodeURIComponent("iptal yanlışlık")}`)).rows;
+    assert.deepEqual(rows.map(row => [row.label, row.batch.count]), [["Faturaları birlikte iptal etti", 2]]);
+    assert.ok(rows[0].detail.startsWith("2 belge birlikte iptal edildi"), rows[0].detail);
+  });
+
+  it("silinip geri yüklenen tablo kaydı, sekme ve sütun: kimin geri yüklediği; öbür sekmedeki aynı adlı sütun sayılmaz", async () => {
+    await must("sil", admin.post(`${W}/deleted`, { caseKey: "2026/2" }, from));
+    assert.ok((await nerede("öbür kişi")).some(item => /^Tablo kaydı 2026\/2 .* silindi\.$/.test(item.text)));
+    await must("geri al", admin.post(`${W}/deleted/restore`, { caseKey: "2026/2" }));
+    assert.ok((await nerede("öbür kişi")).some(item => /^Tablo kaydı 2026\/2 .* silindi\. 26\.12\.2026 14\.32'de .* geri yüklendi\.$/.test(item.text)), JSON.stringify(await nerede("öbür kişi")));
+    const { createAuditLog } = await import("../server/lib/audit-log.mjs");
+    const store = server.app.store;
+    const yaz = (id, type, yuk) => store.db.prepare("INSERT INTO audit_events (id, type, entity_id, actor_id, actor_name, payload_json, created_at) VALUES (?, ?, 'Ortaksütun', 'u', 'Bir', ?, '2026-12-26T10:00:00.000Z')").run(id, type, JSON.stringify(yuk));
+    yaz("sutun-1", "source.column.hidden", { tab: "Bir", column: "Ortaksütun" });
+    yaz("sutun-2", "source.column.hidden", { tab: "İki", column: "Ortaksütun" });
+    yaz("sutun-3", "source.column.restored", { tab: "İki", column: "Ortaksütun" });
+    const cevap = createAuditLog({ store }).whereIs("Ortaksütun").answers;
+    assert.deepEqual(cevap.map(item => [item.eventId, /geri yüklendi/.test(item.text)]).sort(), [["sutun-1", false], ["sutun-2", true]]);
+  });
+
+  it("çok iptal silmeyi gizlemez; beşten çok silmede fazlası olduğu söylenir", async () => {
+    const cari = (await must("cari", admin.post(`${W}/accounts`, { name: "Kalabalık Cari", type: "customer" }))).id;
+    const silinen = await fatura(cari, 11);
+    await must("sil", admin.del(`${W}/invoices/${silinen.id}`));
+    for (let k = 0; k < 6; k += 1) await must("iptal", admin.post(`${W}/invoices/${(await fatura(cari, 20 + k)).id}/cancel`, { reason: "" }));
+    const bir = await nerede("Kalabalık Cari");
+    assert.deepEqual(bir.filter(item => item.state === "deleted").map(item => item.text.startsWith(silinen.number)), [true]);
+    assert.ok(!bir.some(item => item.state === "more" && /silme/.test(item.text)));
+    const cok = [];
+    for (let k = 0; k < 6; k += 1) cok.push((await fatura(cari, 40 + k)).id);
+    await must("toplu sil", admin.post(`${W}/invoices/bulk-delete`, { ids: cok, force: true }));
+    const iki = await nerede("Kalabalık Cari");
+    assert.equal(iki.filter(item => item.state === "deleted").length, 5);
+    assert.ok(iki.some(item => item.state === "more" && /başka silme de var; hepsi aşağıdaki listede/.test(item.text)), JSON.stringify(iki));
+  });
+
+  it("duran kayda 'yok' denmez: tablo kaydı, belge, banka hesabı ve fişi, kullanıcı, taksit tahsilatı, stok hareketi", async () => {
+    const belge = await admin.raw("POST", `${W}/cases/${encodeURIComponent("2026/2")}/documents?name=${encodeURIComponent("duranbelge.pdf")}`, { body: Buffer.from("%PDF-1.4\n%x\n%%EOF"), headers: { "content-type": "application/octet-stream", "x-hof-upload": "1" } });
+    assert.equal(belge.status, 200);
+    await must("fiş", admin.post(`${W}/bank/vouchers`, { type: "fee", accountId: ids.banka, amount: "47", feeType: "eft", tax: "none", date: "2026-12-24", description: "Duran masraf" }));
+    await must("tahsilat", admin.post(`${W}/plans/${ids.kart}/entries`, { kind: "in", amount: "129", date: "2026-12-22" }));
+    const urun = await must("ürün", admin.post(`${W}/stock`, { name: "Duran Pul", unit: "adet" }));
+    await must("giriş", admin.post(`${W}/stock/${urun.id}/moves`, { kind: "in", qty: "3", unitPrice: "31", date: "2026-12-20", pay: "none" }));
+    for (const [ara, beklenen] of [
+      ["2026/2", /^Tablo kaydı 2026\/2 · Öbür Kişi silinmedi; tabloda duruyor\.$/], ["duranbelge", /^Belge duranbelge\.pdf.* silinmedi; kayıtlı\.$/], ["ana hesap", /^Banka hesabı Örnek Banka · Ana Hesap silinmedi; kayıtlı\.$/],
+      ["duran masraf", /^Banka işlemi BNK-2026-\d{6} Duran masraf \(₺47,00, 24\.12\.2026\) silinmedi; kayıtlı\.$/], ["admin", /^Kullanıcı .* silinmedi; kayıtlı\.$/], ["129", /^Taksit tahsilatı \(Kart İki, ₺129,00, 22\.12\.2026\) silinmedi; kayıtlı\.$/], ["93", /^Stok hareketi \(Duran Pul, ₺93,00, 20\.12\.2026\) silinmedi; kayıtlı\.$/],
+    ]) {
+      const cevap = await nerede(ara);
+      assert.ok(cevap.some(item => item.state === "live" && beklenen.test(item.text)), `${ara}: ${JSON.stringify(cevap)}`);
+    }
+    // Personel kartı adla aranmaz (KVKK); "hiç kaydedilmemiş" denip bırakılmaz.
+    assert.match((await nerede("Duran Personel"))[0].text, /Personel kartı.* burada aranmaz; kendi ekranından bakın\.$/);
+    // Silinen sekmedeki satır duruyor ama görünmez.
+    await must("sekme", admin.post(`${W}/tabs/hide`, { tab: "Aktif" }));
+    assert.match((await nerede("öbür kişi")).find(item => item.state === "hidden").text, /silinmedi; bulunduğu Aktif sekmesi silinmiş, Silinenler'den geri yüklenir\.$/);
+    await must("sekme geri", admin.post(`${W}/tabs/unhide`, { tab: "Aktif", original: "Aktif" }));
+  });
+
+  it("yetki: yalnız geçmişi gören rol, göremediği bölümün cari adını, tutarını ve duran kaydını okuyamaz", async () => {
+    const rol = await must("rol", admin.post("/api/admin/roles", { name: "Denetçi", permissions: ["audit.view"] }));
+    const denetci = await createUser(server, admin, { username: "denetci", name: "Denetçi Bir", role: rol.key || rol.id });
+    const duran = await fatura(ids.cari, 9876.5);
+    const eski = await fatura(ids.cari, 8765.4);
+    await must("sil", admin.del(`${W}/invoices/${eski.id}`));
+    // Adı ve tutarı izde olmayan eski kayıt: ad cariden / Silinenler'den okunur, bu kullanıcıya okunmaz.
+    server.app.store.run("UPDATE audit_events SET payload_json = ? WHERE entity_id = ? AND type = 'invoice.deleted'", JSON.stringify({ number: eski.number, accountId: ids.cari }), eski.id);
+    assert.equal((await denetci.get(`${W}/invoices`)).status, 403);
+    const oku = async url => JSON.stringify((await must(url, denetci.get(url))));
+    for (const q of [duran.number, "9.876,50", eski.number, "Çiçekçilik"]) {
+      const metin = await oku(`/api/admin/audit/where?q=${encodeURIComponent(q)}`);
+      assert.ok(!/9\.876,50|8\.765,40/.test(metin) && !/"live"/.test(metin), `${q}: ${metin}`);
+      if (q === duran.number) assert.match(metin, /görme yetkiniz olmadığı için aranmayan: Fatura, Cari, Taksit/);
+      if (q === eski.number) assert.ok(metin.includes(`${eski.number} 26.12.2026`) && !metin.includes("Çiçekçilik"), metin);
+    }
+    const satir = JSON.parse(await oku(`/api/admin/audit?page=1&type=silmeler&q=${eski.number}`)).rows[0];
+    assert.equal(satir.detail, eski.number);
+    // Cari adıyla arama da ada ulaşmanın yoludur: adı izde olmayan satır bulunmaz.
+    assert.ok(!(await oku(`/api/admin/audit?page=1&type=silmeler&q=${encodeURIComponent("Çiçekçilik")}`)).includes(eski.number));
+    assert.ok((await page(`type=silmeler&q=${encodeURIComponent("Çiçekçilik")}&size=200`)).rows.some(row => row.entityId === eski.id), "yönetici bulur");
+    // Duran belgenin iptali izinden söylenir, belgeden okunmaz.
+    await must("iptal", admin.post(`${W}/invoices/${duran.id}/cancel`, { reason: "" }));
+    assert.match(await oku(`/api/admin/audit/where?q=${duran.number}`), /"cancelled".* iptal edildi; silinmedi/);
+  });
+
+  it("toplu silme satırına başkası eklenemez: kimlik yalnız aynı kişinin son bir saatteki silmesinden", async () => {
+    const b = [];
+    for (let k = 0; k < 6; k += 1) b.push((await fatura(ids.cari, 700 + k)).id);
+    const muhasebe = await createUser(server, admin, { username: "selin", name: "Selin Ak", role: "muhasebe" });
+    const { batch } = await must("yönetici", admin.post(`${W}/invoices/bulk-delete`, { ids: b.slice(0, 3), force: true, reason: "Kimlik" }));
+    const sahte = await must("başkası", muhasebe.post(`${W}/invoices/bulk-delete`, { ids: [b[3]], force: true, reason: "Kimlik", batch }));
+    assert.equal(sahte.batch, null);
+    // Kendi kimliği ama başka işlemle (iptal) ya da bir saatten eski: yeni grup.
+    const iptal = await must("iptal", admin.post(`${W}/invoices/bulk-cancel`, { ids: b.slice(4), reason: "", batch }));
+    assert.notEqual(iptal.batch.id, batch.id);
+    const satirlar = (await page("type=silmeler&q=Kimlik")).rows;
+    assert.deepEqual(satirlar.map(row => [row.actorName, row.batch?.count || 1]).sort(), [["Selin Ak", 1], [satirlar.find(row => row.batch).actorName, 3]].sort());
+    server.app.store.run("UPDATE audit_events SET created_at = '2026-12-26T13:00:00.000Z' WHERE instr(payload_json, ?) > 0", batch.id);
+    const gec = await must("geç", admin.post(`${W}/invoices/bulk-delete`, { ids: b.slice(4), force: true, batch }));
+    assert.notEqual(gec.batch.id, batch.id);
+  });
+
+  it("pencere açıkken seçili taslak kaydedildiyse adet sorulmadan silinmez: istek bütünüyle reddedilir, güncel liste döner", async () => {
+    const t = [await fatura(ids.cari, 801, { status: "draft" }), await fatura(ids.cari, 802, { status: "draft" })];
+    const idler = t.map(x => x.id);
+    await must("kaydet", admin.post(`${W}/invoices/bulk-issue`, { ids: [idler[0]], force: true }));
+    const say = () => server.app.store.get("SELECT COUNT(*) AS n FROM invoices WHERE id IN (?, ?)", ...idler).n;
+    for (const typedCount of [0, 1, "3", ""]) {
+      const ret = await admin.post(`${W}/invoices/bulk-delete`, { ids: idler, force: true, typedCount });
+      assert.deepEqual([ret.status, ret.data.code, say()], [409, "bulk-count-required", 2], String(typedCount));
+      assert.deepEqual(ret.data.documents.map(doc => [doc.status, Boolean(doc.number), doc.accountName, doc.tryPayable]).sort(), [["draft", false, "Işıl Çiçekçilik", 802], ["issued", true, "Işıl Çiçekçilik", 801]]);
+    }
+    assert.equal(server.app.store.get("SELECT COUNT(*) AS n FROM error_log WHERE code = 'bulk-count-required'").n, 0, "soru ret sayılmaz");
+    assert.equal((await must("yazıldı", admin.post(`${W}/invoices/bulk-delete`, { ids: idler, force: true, typedCount: 2 }))).deleted, 2);
+    // Yalnız taslak: adet sorulmaz (0 gönderilir).
+    const iki = [await fatura(ids.cari, 803, { status: "draft" }), await fatura(ids.cari, 804, { status: "draft" })];
+    assert.equal((await must("taslaklar", admin.post(`${W}/invoices/bulk-delete`, { ids: iki.map(x => x.id), force: true, typedCount: 0 }))).deleted, 2);
+  });
+
+  it("Excel satırı = ekranın açılmış satırları; sınır dışı sayfa ve ayrı yazılmış ₺ sorun çıkarmaz", async () => {
+    const { zipParts } = await import("./fixtures/xlsx-oku.mjs");
+    for (const suzgec of ["", "type=silmeler", "type=fatura"]) {
+      let acik = 0;
+      for (let p = 1, son = 1; p <= son; p += 1) {
+        const veri = await must("sayfa", admin.get(`/api/admin/audit?page=${p}&size=200&${suzgec}`));
+        son = veri.pages;
+        acik += veri.rows.reduce((sum, row) => sum + (row.batch?.count || 1), 0);
+      }
+      const dosya = await admin.raw("GET", `/api/admin/audit/export.xlsx?${suzgec}`);
+      assert.equal(zipParts(dosya.buffer).get("xl/worksheets/sheet1.xml").match(/<row /g).length - 1, acik, suzgec);
+    }
+    for (const p of ["1e999", "1e20", "-5", "abc"]) assert.equal((await admin.get(`/api/admin/audit?page=${p}`)).status, 200, p);
+    const f = await fatura(ids.cari, 1250.5);
+    await must("sil", admin.del(`${W}/invoices/${f.id}`));
+    for (const q of ["1.250,50 ₺", "₺ 1.250,50", "1.250,50 TL", "1.250,50"]) assert.ok((await nerede(q)).some(item => item.text.startsWith(f.number)), q);
+  });
+
   it("Şirket Verisini Sıfırla: geçmiş ve Hata Kaydı birlikte silinir; sıfırlamanın kendi izi kim / nereden ile kalır", async () => {
     assert.ok(server.app.store.get("SELECT COUNT(*) AS n FROM error_log").n > 0);
     await must("sıfırla", admin.post("/api/companies/sirket-001/reset", { mode: "movements", confirm: "001", password: ADMIN_PASSWORD }, from));
@@ -242,5 +407,10 @@ describe("2.5.7 K1 — silme kaydı ve geçmiş", () => {
     const rows = (await page("type=silmeler")).rows;
     assert.ok(rows.length >= 1 && rows.every(row => row.type === "company.reset"), JSON.stringify(rows.map(row => row.type)));
     assert.match(rows[0].detail, /IP 192\.168\.1\.20/);
+    // Sıfırlamadan önceki kayıt için "hiç kaydedilmemiştir" denmez: kim, ne zaman sıfırladığı söylenir.
+    const [yanit] = await nerede("SAT2026000000001");
+    assert.equal(yanit.state, "none");
+    assert.match(yanit.text, /Şirket verisi 26\.12\.2026 14\.32'de \S.* tarafından sıfırlandı; ondan önceki kayıtlar ve silme izleri bu dosyada yoktur/);
+    assert.ok(!/hiç kaydedilmemiştir/.test(yanit.text), yanit.text);
   });
 });

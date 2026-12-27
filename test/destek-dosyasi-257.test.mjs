@@ -17,7 +17,7 @@ const must = async (ad, promise) => {
   return response.data.data;
 };
 // Dosyada geçmemesi gerekenler: ad, telefon (yazıldığı ve yalnız rakam), adres, vergi no, IBAN, not, açıklama, dosya / sekme / sütun adı, giriş denemesi.
-const YASAK = ["Zümrüt", "Karaağaçlı", "Kehribar", "Lacivert", "0500 111 22 33", "05001112233", "5001112233", "05321234567", "Menekşe", "10000000146", "1234567890", "TR330006100519786457841326", "Özelnot", "Açıklamametni", "Nedenmetni", "Müşterilistesi", "Gizlisekme", "Gizlisütun", "GİRİŞDENEMESİ", "Keşideciadı", "ÇEK-ZÜMRÜT", "Ürünadı", "sozlesmeadi"];
+const YASAK = ["Zümrüt", "Karaağaçlı", "Kehribar", "Lacivert", "0500 111 22 33", "05001112233", "5001112233", "05321234567", "Menekşe", "10000000146", "1234567890", "TR330006100519786457841326", "Özelnot", "Açıklamametni", "Nedenmetni", "Müşterilistesi", "Gizlisekme", "Gizlisütun", "GİRİŞDENEMESİ", "Keşideciadı", "ÇEK-ZÜMRÜT", "Ürünadı", "sozlesmeadi", "AYŞE", "9005001112233", "ALİ-"];
 
 describe("2.5.7 K1 — Destek Dosyası", () => {
   let server;
@@ -43,6 +43,13 @@ describe("2.5.7 K1 — Destek Dosyası", () => {
     const govde = tutar => ({ kind: "sale", accountId: cari, issueDate: "2026-12-20", pricesIncludeVat: true, note: "Özelnot iki", lines: [{ name: "Ürünadı", qty: 1, unitPrice: tutar, vatRate: 0 }], payment: { rest: "open" }, force: true, similarOk: true });
     fatura = await must("fatura", admin.post(`${W}/invoices`, govde(1234.5)));
     const adliNo = await must("ad yazılmış belge no", admin.post(`${W}/cheques`, { direction: "in", instrument: "cheque", amount: "1.500", issueDate: "2026-12-10", dueDate: "2027-02-10", drawer: "Keşideciadı Bir", serialNo: "ÇEK-ZÜMRÜT", bank: "Örnek Banka", accountId: cari, note: "Özelnot" }));
+    // Biçimi numaraya benzeyen elle yazılmış numaralar: çekte ad ve ülke koduyla telefon, alış faturasında ad.
+    for (const [serialNo, amount] of [["AYŞE-101", "100"], ["9005001112233", "101"]]) {
+      const cek = await must("çek", admin.post(`${W}/cheques`, { direction: "in", instrument: "cheque", amount, issueDate: "2026-12-10", dueDate: "2027-02-10", drawer: "Keşideciadı", serialNo, bank: "Örnek Banka", accountId: cari }));
+      await must("çek sil", admin.del(`${W}/cheques/${cek.id}`));
+    }
+    const alis = await must("alış", admin.post(`${W}/invoices`, { ...govde(5), kind: "purchase", number: "ALİ-0500", paperNo: "ALİ-0500" }));
+    assert.equal(alis.number, "ALİ-0500");
     await must("kasa", admin.post(`${W}/cash`, { kind: "in", amount: "88", date: "2026-12-23", description: "Açıklamametni Zümrüt 0500 111 22 33" }));
     await must("ürün", admin.post(`${W}/stock`, { name: "Ürünadı Bir", unit: "adet" }));
     const kartId = (await must("taksit kartı", admin.post(`${W}/plans`, { name: "Kehribar Lacivert", phone: "05321234567", total: "900", registeredOn: "2026-12-01", note: "Özelnot üç" }))).id;
@@ -75,7 +82,7 @@ describe("2.5.7 K1 — Destek Dosyası", () => {
     await server.client().post("/api/auth/login", { username: "GİRİŞDENEMESİ Zümrüt", password: "x" });
     // Ön koşul: bu değerler geçmişte ya da Hata Kaydı'nda gerçekten duruyor (yoksa sınama boşa geçer).
     const ham = JSON.stringify([store.all("SELECT * FROM audit_events"), store.all("SELECT * FROM error_log")]);
-    for (const deger of ["Zümrüt", "Kehribar", "0500 111 22 33", "Nedenmetni", "Müşterilistesi", "Gizlisekme", "Gizlisütun", "ÇEK-ZÜMRÜT"]) assert.ok(ham.includes(deger), `ön koşul: ${deger}`);
+    for (const deger of ["Zümrüt", "Kehribar", "0500 111 22 33", "Nedenmetni", "Müşterilistesi", "Gizlisekme", "Gizlisütun", "ÇEK-ZÜMRÜT", "AYŞE-101", "9005001112233", "ALİ-0500"]) assert.ok(ham.includes(deger), `ön koşul: ${deger}`);
     store.db.prepare("INSERT INTO audit_events (id, type, entity_id, actor_id, actor_name, payload_json, created_at) VALUES ('event-eski', 'stock.item.deleted', 'eski-kayit', 'u', 'Eski Kişi', '{\"amount\":777.77}', '2026-08-01T10:00:00.000Z')").run();
   });
   after(() => server.close());
@@ -111,8 +118,13 @@ describe("2.5.7 K1 — Destek Dosyası", () => {
     assert.ok(!/fetch\(|node:https?|node:net/.test(kaynak));
   });
 
-  it("belge no yalnız numara biçimindeyse, ileti yalnız teknik biçimdeyse yazılır", () => {
-    assert.deepEqual(["SAT2026000000012", "A-1204", "2026/15", "0500 111 22 33", "05001112233", "1234567890", "TR330006100519786457841326", "ZÜMRÜT", "ÇEK-ZÜMRÜT", ""].map(safeDocumentNo), ["SAT2026000000012", "A-1204", "2026/15", "", "", "", "", "", "", ""]);
+  it("belge no: programın kendi numarası olduğu gibi; elle yazılanda harf ve uzun rakam gizlenir; ileti yalnız teknik biçimdeyse yazılır", () => {
+    const own = { series: new Set(["SAT"]), event: new Set(["BNK"]) };
+    for (const no of ["SAT2026000000012", "BNK-2026-000123", "2026/15", "1204", ""]) assert.equal(safeDocumentNo(no, own), no);
+    // Kendi serisi olmayan, biçimi numaraya benzeyen ad / telefon / kimlik no / doğum günü.
+    const elle = { "A-1204": "•••-1204", "ALİ-123": "•••-123", "AYŞE.2026": "•••.2026", AYŞE101: "•••101", "KAYA2024/7": "•••2024/7", ZÜMRÜT: "•••", "=1+1": "•••1•••1" };
+    for (const [no, beklenen] of Object.entries(elle)) assert.equal(safeDocumentNo(no, own), beklenen, no);
+    for (const no of ["ABC2026000000012", "0500 111 22 33", "05001112233", "9005001112233", "0500-111-22", "1112233", "TC1000000014600", "12/05/1980", "1234567890", "TR330006100519786457841326"]) assert.equal(safeDocumentNo(no, own), "•••", no);
     assert.deepEqual(["UNIQUE constraint failed: accounts.name", "database is locked", "Zümrüt için hata", "no such column: Zümrüt"].map(technicalText), ["UNIQUE constraint failed: accounts.name", "database is locked", "", ""]);
   });
 });

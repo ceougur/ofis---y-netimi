@@ -2027,7 +2027,8 @@ export const MIGRATIONS = [
       // bugünkü sayıları verir. Eşgüçlü.
       store.raw("migration.v70", () => {
         // K1 Silme ve Hata Kaydı: beklenmeyen program hatası ve reddedilen silme (lib/error-log.mjs; en çok 1 MB, eskisi düşer, aynı hata sayacını artırır). İşlem geçmişine kolon ve
-        // dizin gerekmedi: silmenin ek bilgileri var olan JSON alanında, süzgeç ve arama 100 bin satırda var olan dizinlerle saniyenin altında.
+        // dizin gerekmedi: silmenin ek bilgileri var olan JSON alanında, süzgeç ve arama 100 bin satırda var olan dizinlerle saniyenin altında. Silinenler'in ref dizini: geçmiş satırının adı
+        // ve tutarı silinen belgeden okunur; dizinsizken 10.000 silmenin Excel'i bütün programı 11 sn bekletiyordu.
         store.exec(`
           CREATE TABLE IF NOT EXISTS error_log (
             id TEXT PRIMARY KEY,
@@ -2051,6 +2052,7 @@ export const MIGRATIONS = [
           );
           CREATE UNIQUE INDEX IF NOT EXISTS idx_error_log_sig ON error_log(sig);
           CREATE INDEX IF NOT EXISTS idx_error_log_last ON error_log(last_at);
+          CREATE INDEX IF NOT EXISTS idx_trash_ref ON trash(ref);
         `);
       });
     },
