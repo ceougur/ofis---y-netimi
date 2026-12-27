@@ -11,12 +11,19 @@ export function traceRequest(user, ip) {
   return user;
 }
 const BATCH_ID = /^batch-[0-9a-f-]{36}$/;
+const BATCH_MINUTES = 60;
 /**
  * Birlikte silinen / iptal edilen belgelerin izini tek kimlikte toplar. size: seçilen belge sayısı (reddedilenler dahil; silinen sayısı izlerden sayılır). previous: aynı seçimin
- * "Yine de" ile yinelenen isteği ilk isteğin kimliğini gönderir (belgeler iki gruba bölünmez).
+ * "Yine de" ile yinelenen isteği ilk isteğin kimliğini gönderir (belgeler iki gruba bölünmez). Kimlik istekten geldiği için ancak AYNI kullanıcının son bir saatteki aynı işleminin (types)
+ * izinde duruyorsa kabul edilir; seçilen sayı da istekten değil izden okunur. Yoksa yeni kimlik üretilir: kimse kendi silmesini başkasının satırına ekleyemez.
  */
-export function batchUser(user, size, previous = null) {
-  const kept = previous && BATCH_ID.test(String(previous.id || "")) && Number(previous.size) >= size ? { id: String(previous.id), size: Math.min(1000, Math.floor(Number(previous.size))) } : null;
+export function batchUser(user, size, previous = null, { store = null, now = systemClock, types = [] } = {}) {
+  const id = String(previous?.id || "");
+  const since = new Date(now().getTime() - BATCH_MINUTES * 60_000).toISOString();
+  const trace = store && user && BATCH_ID.test(id)
+    ? store.get("SELECT json_extract(payload_json, '$.batch.size') AS size FROM audit_events WHERE actor_id = ? AND created_at >= ? AND type IN (SELECT value FROM json_each(?)) AND instr(payload_json, ?) > 0 AND json_extract(payload_json, '$.withDelete') IS NULL LIMIT 1", user.id, since, JSON.stringify(types), `"batch":{"id":"${id}"`)
+    : null;
+  const kept = trace && Number(trace.size) >= size ? { id, size: Number(trace.size) } : null;
   if (!user || (!kept && size < 2)) return user;
   return { ...user, [REQUEST_TRACE]: { ...user[REQUEST_TRACE], batch: kept || { id: `batch-${randomUUID()}`, size } } };
 }

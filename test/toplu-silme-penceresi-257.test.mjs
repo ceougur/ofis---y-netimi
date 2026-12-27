@@ -12,11 +12,11 @@ const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => `&#${ch.charC
 
 describe("2.5.7 K1 — toplu silme penceresi (saf)", () => {
   const kaynak = oku("assets/hof-invoices.js");
-  let bulkNeedsCount, bulkListHtml, bulkCountHtml, bulkCountReason;
+  let bulkNeedsCount, bulkListHtml, bulkCountHtml, bulkCountReason, bulkRefresh;
   before(() => {
     const bolum = /\/\/ BULK-SAF-BASLA[^\n]*\n([\s\S]*?)\/\/ BULK-SAF-BITIS/.exec(kaynak);
     assert.ok(bolum, "saf bölüm yok");
-    ({ bulkNeedsCount, bulkListHtml, bulkCountHtml, bulkCountReason } = vm.runInNewContext(`${bolum[1]}; ({ bulkNeedsCount, bulkListHtml, bulkCountHtml, bulkCountReason })`, { HOF: { esc } }));
+    ({ bulkNeedsCount, bulkListHtml, bulkCountHtml, bulkCountReason, bulkRefresh } = vm.runInNewContext(`${bolum[1]}; ({ bulkNeedsCount, bulkListHtml, bulkCountHtml, bulkCountReason, bulkRefresh: typeof bulkRefresh === "function" ? bulkRefresh : null })`, { HOF: { esc } }));
   });
   const belge = (status, no) => ({ status, no });
   const uc = [belge("draft", "Taslak"), belge("cancelled", "SAT1"), belge("issued", "SAT2")];
@@ -46,9 +46,20 @@ describe("2.5.7 K1 — toplu silme penceresi (saf)", () => {
     assert.equal(bulkListHtml([uc[2]], () => ({})), "");
   });
 
+  it("pencere açıkken taslak kaydedildiyse sunucunun yanıtıyla liste yenilenir ve adet sorulur", () => {
+    const ikisi = [{ id: "a", status: "draft", displayNo: "Taslak" }, { id: "b", status: "cancelled", displayNo: "SAT1" }];
+    assert.equal(bulkCountReason(ikisi, ""), "");
+    const yeni = bulkRefresh(ikisi, [{ id: "a", status: "issued", displayNo: "SAT9" }]);
+    assert.deepEqual(yeni.map(doc => [doc.id, doc.status, doc.displayNo]), [["a", "issued", "SAT9"], ["b", "cancelled", "SAT1"]]);
+    assert.match(bulkCountReason(yeni, ""), /adet|belge sayısını yazın/);
+    assert.equal(bulkCountReason(yeni, "2"), "");
+  });
+
   it("pencere bu işlevleri kullanır; sayı kaydederken de denetlenir", () => {
-    const pencere = kaynak.slice(kaynak.indexOf("async function bulkDelete()"), kaynak.indexOf("async function bulkDelete()") + 4200);
-    for (const parca of ["bulkListHtml(docs", "bulkCountHtml(docs)", "button.disabled = Boolean(reason.textContent)", "bulkCountReason(docs, data.adet)"]) assert.ok(pencere.includes(parca), parca);
+    const bas = kaynak.indexOf("function askBulkDelete(");
+    const pencere = kaynak.slice(bas, kaynak.indexOf("async function bulkCancel()", bas));
+    assert.ok(bas > 0);
+    for (const parca of ["typedCount: bulkNeedsCount(docs) ? docs.length : 0", '"bulk-count-required"', "askBulkDelete(bulkRefresh(docs, error.data.documents)", "bulkListHtml(docs", "bulkCountHtml(docs)", "button.disabled = Boolean(reason.textContent)", "bulkCountReason(docs, data.adet)"]) assert.ok(pencere.includes(parca), parca);
   });
 });
 

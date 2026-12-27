@@ -18,6 +18,7 @@ import { parseQty } from "../lib/accounts.mjs";
 import { ADAPTERS, DEFAULT_ADAPTER, adapterInfo, connect, integratorPortalUrl, integratorUrl, isPortalUrl, testOnlyUrl } from "../lib/einvoice/adapters.mjs";
 import { EDM_URLS } from "../lib/einvoice/edm.mjs";
 import { batchOf, batchUser } from "../lib/audit.mjs";
+import { storageFailure } from "../lib/db.mjs";
 import { readUbl } from "../lib/einvoice/ubl-read.mjs";
 import { UNIT_CODE_KEYS, buildUbl, ublFileName } from "../lib/einvoice/ubl-tr.mjs";
 import { viewXslt } from "../lib/einvoice/gorunum.mjs";
@@ -28,7 +29,7 @@ import { HttpError, limited, ok, parseJson, readJson, sendBuffer, text } from ".
 import { bodyHash, createIdempotency } from "../lib/idempotency.mjs";
 import { invoicePdf } from "../lib/invoice-pdf.mjs";
 import { jpegInfo } from "../lib/pdf-write.mjs";
-import { CURRENCIES, EXEMPTIONS, EXPENSES, INVOICE_KINDS, InvoiceInputError, SCENARIOS, STOPPAGE_DEFAULT, VAT_RATES, WITHHOLDING, amountInWords, cents, computeInvoice, exclusiveParts, lineAccount, priceForNetFee, toTry, typeCode } from "../lib/invoice-math.mjs";
+import { CURRENCIES, DEFAULT_SERIES, EXEMPTIONS, EXPENSES, INVOICE_KINDS, InvoiceInputError, SCENARIOS, STOPPAGE_DEFAULT, VAT_RATES, WITHHOLDING, amountInWords, cents, computeInvoice, exclusiveParts, lineAccount, priceForNetFee, toTry, typeCode } from "../lib/invoice-math.mjs";
 import { PAY_STATES, settleInvoices } from "../lib/invoice-settle.mjs";
 import { CLOSER_MODES, bondLockOf, buildObligations, devirSideOf, doubtfulHoldings, lockChainOf } from "../lib/obligation-queue.mjs";
 import { cardShareKey, invoiceItemKey, invoiceShareKey } from "../lib/devir/doubtful-piece.mjs";
@@ -149,7 +150,7 @@ const DEFAULTS = Object.freeze({
   earsiv: false,
   esmm: false,
   // paper: programın kestiği bilgi fişi / kâğıt belge serisi (FIS2026000000001); e-Belge serileri bağlantı açılınca.
-  series: { paper: "FIS", earsiv: "EAR", efatura: "EFT", smm: "SMM", esmm: "ESM", internal: "IAD" },
+  series: { ...DEFAULT_SERIES },
   start: {},
   // signatureArea: PDF'in altında "Teslim Alan" ve "Düzenleyen (Kaşe / İmza)" kutuları (v2.0.15, QA A9).
   // itemTracking: fatura kaleminde Seri No / Lot No alanları (İz 7.4, isteğe bağlı; e-Belgede cac:ItemInstance, PDF'te kalem adının altında).
@@ -4695,7 +4696,9 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // POS İşlemi seçimi (plan §3.8 Fatura): "refunded" = Müşteriye İade Edildi (varsayılan), "entry-error" = Kayıt Hatası (POS işlemi hiç olmadı).
   const posOutcomeOf = body => (text(body?.posOutcome) === "entry-error" ? "entry-error" : "refunded");
   // Hakem K5: banka hesabının eksi bakiye reddi Kasa'nınkiyle aynı kodu (cash-negative) taşır; accountId istemcinin sorusunu ayırır.
-  const bulkError = error => ({ ok: false, message: error?.message || String(error), code: error?.extra?.code || "", status: error?.status || 500, ...(error?.extra?.accountId ? { accountId: error.extra.accountId } : {}) });
+  // 2.5.7 K1: beklenmeyen program hatasında ham (İngilizce) ileti yazılmaz; tek belgedeki yanıtla aynı cümle (ayrıntı Hata Kaydı'nda).
+  const bulkMessage = error => (error?.status ? error.message : storageFailure(error)?.message || "Sunucu işlemi tamamlayamadı.");
+  const bulkError = error => ({ ok: false, message: bulkMessage(error), code: error?.extra?.code || (error?.status ? "" : storageFailure(error)?.code || ""), status: error?.status || 500, ...(error?.extra?.accountId ? { accountId: error.extra.accountId } : {}) });
   router.post("/api/workspace/invoices/bulk-issue", async ({ req, res }) => {
     const user = requireManage(req);
     const body = await readJson(req);
@@ -4725,6 +4728,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
         const doc = await issueDraft(user, row.id, options, access);
         results.push({ id: row.id, ok: true, number: doc.number, displayNo: doc.displayNo, accountName: doc.accountName, payable: doc.payableTotal, ...(doc.autoSend ? { autoSend: doc.autoSend } : {}) });
       } catch (error) {
+        errorLog?.record(error, { user, method: "POST", route: "/api/workspace/invoices/bulk-issue", entity: row.id });
         results.push({ id: row.id, accountName: row.accountName, ...bulkError(error) });
       }
       // 2.3.0 (İz 3.4; plan A7 "kesim sürerken başka kullanıcının tekil tahsilatı beklemez"): her belge kendi bank.post işleminde (store.tx) kesilir;
@@ -4745,7 +4749,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     // taşımıyordu — "Kayıt Hatası" seçilse de İptal İadesi yapılıyordu.
     const options = { reason: text(body.reason), force: body.force === true, cashForce: body.cashForce === true, negativeOk: typeof body.negativeOk === "boolean" ? body.negativeOk : undefined, confirmExternal: body.confirmExternal === true, localOnly: body.localOnly === true, confirmLocal: body.confirmLocal === true, posOutcome: posOutcomeOf(body) };
     const results = [];
-    const actor = batchUser(user, ids.length, body.batch);
+    const actor = batchUser(user, ids.length, body.batch, { store, now: clock, types: ["invoice.cancelled"] });
     // Yeni tarihli belge önce iptal edilir (iade faturası asıl faturadan önce; aynı seçimde ikisi de varsa sıra tutar).
     const rows = ids.map(id => {
       try {
@@ -4950,8 +4954,15 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     });
     const stamp = row => `${row.issueDate || ""} ${row.issueTime || ""} ${row.createdAt || ""}`;
     rows.sort((a, b) => Number(Boolean(INVOICE_KINDS[b.kind]?.return)) - Number(Boolean(INVOICE_KINDS[a.kind]?.return)) || stamp(b).localeCompare(stamp(a)));
+    // S-257-1 = A: pencere yazılan adedi gönderir (sorulmadıysa 0). Pencere açıkken seçili taslak kaydedildiyse belge sorulmadan silinmez: istek bütünüyle reddedilir, pencere yeniden sorar.
+    // Alanı göndermeyen çağrı (eski ekran, dış kullanım) bugünkü gibi.
+    if (body.typedCount !== undefined && ids.length > 1 && Number(body.typedCount) !== new Set(body.ids).size && rows.some(row => row.status === "issued")) {
+      const posCash = posCashSet(rows.filter(row => row.status === "issued").map(row => row.id));
+      const documents = rows.filter(row => !row.missing).map(row => ({ id: row.id, status: row.status, number: row.number, displayNo: displayNo(row), accountName: parseJson(row.partyJson, {}).name || row.accountName, tryPayable: row.tryPayable, posCash: posCash.has(row.id) }));
+      throw new HttpError(409, "Seçilenler arasında kaydedilmiş belge var. Silmek için seçili belge sayısını yazın.", { code: "bulk-count-required", documents });
+    }
     const results = [];
-    const actor = batchUser(user, ids.length, body.batch);
+    const actor = batchUser(user, ids.length, body.batch, { store, now: clock, types: ["invoice.deleted", "invoice.draft.deleted"] });
     for (const row of rows) {
       if (row.missing) {
         results.push({ id: row.id, ...bulkError(row.missing) });

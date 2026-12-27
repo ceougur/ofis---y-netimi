@@ -2,18 +2,23 @@
 // yazılamazsa asıl isteğin yanıtı değişmez. Disk dolu ve kilitli dosyada kullanıcı Türkçe nedeni görür (B15).
 // ESKİ KODDA (v2.5.6) KIRMIZI: error_log tablosu yok; disk dolunca yanıt "Sunucu işlemi tamamlayamadı."; lib/error-log.mjs yok.
 // DERS 59 — HANGİ YANLIŞ KOD GEÇERDİ? Her hatayı yeni satır yazan: sayaç 3 beklenir. En yeniyi düşüren: sınırda son hata ve sayacı artan eski hata durur. İletiyi ham yazan: parola ve anahtar taraması.
+// Düzeltme turu (K1 ilk hâli 26cc7bea3'te KIRMIZI): POST ile silen uçların bir kısmını ve DELETE'in 400'ünü atlayan; retleri program hatasıyla aynı sırada düşüren; yinelenen hatada kişiyi yenileyip
+// kayıt numarasını eskide bırakan; toplu kaydetmede ve zamanlanmış işlerde hatayı yalnız sunucu günlüğüne yazan.
 // Hata yazımı işlemin içinde kalan: tetikleyicili hata tablosu bozukken yanıt aynı kalır. Bütün 409'ları ret sayan: "yine de" sorusu ve silme olmayan ret satır açmaz.
 import assert from "node:assert/strict";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { after, before, describe, it } from "node:test";
+import { createApp } from "../server/app.mjs";
 import { createStore } from "../server/lib/db.mjs";
 import { HttpError } from "../server/lib/http.mjs";
 import { runMigrations } from "../server/lib/migrations.mjs";
-import { loginAdmin, startTestServer } from "./helpers.mjs";
+import { ADMIN_PASSWORD, createUser, loginAdmin, startTestServer } from "./helpers.mjs";
 
 // Eski kodda dosya yoktur: içe aktarma bütün dosyayı değil yalnız saf sınamaları düşürsün.
-const { ERROR_LOG_MAX_BYTES, createErrorLog, placeOf, scrubMessage, screenOf } = await import("../server/lib/error-log.mjs").catch(() => ({}));
+const { DELETE_ROUTES, ERROR_LOG_MAX_BYTES, createErrorLog, placeOf, scrubMessage, screenOf } = await import("../server/lib/error-log.mjs").catch(() => ({}));
 const W = "/api/workspace";
 const must = async (ad, promise) => {
   const response = await promise;
@@ -70,12 +75,43 @@ describe("2.5.7 K1 — Hata Kaydı (kendi başına)", () => {
     assert.deepEqual(["/api/workspace/invoices/:id", "/api/workspace/cheques/:id", "/api/admin/users/:id", "/api/x", ""].map(screenOf), ["Faturalar", "Çek / Senet", "Yönetim", "Program", "Program"]);
   });
 
-  it("ret yalnız silme isteğinde; 'yine de' sorusu, 404 ve 400 satır açmaz; ret kişi ve belge başına sayılır", () => {
+  it("yinelenen hatada kişi, ileti ve kayıt numarası birlikte SON görülenindir", () => {
+    const { kayit, satirlar } = kur();
+    kayit.record(hata("belge 1"), { user: { id: "u1", display_name: "Bir" }, method: "PUT", route: "/api/workspace/invoices/:id", entity: "belge-1" });
+    kayit.record(hata("belge 2"), { user: { id: "u2", display_name: "İki" }, method: "PUT", route: "/api/workspace/invoices/:id", entity: "belge-2" });
+    assert.deepEqual(satirlar().map(row => [row.count, row.actor_name, row.message, row.entity_id]), [[2, "İki", "belge 2", "belge-2"]]);
+  });
+
+  it("ret seli program hatasını düşürmez: sınırda önce reddedilen silmeler gider", () => {
+    const { store, kayit, satirlar } = kur({ maxBytes: 12_000 });
+    kayit.record(hata("ilk program hatası"), { method: "POST", route: "/api/workspace/invoices" });
+    for (let k = 0; k < 120; k += 1) kayit.record(new HttpError(409, "Faturanın iade faturası var.", { code: "invoice-has-returns" }), { user: { id: "u1", display_name: "Bir" }, method: "POST", route: "/api/workspace/invoices/bulk-delete", entity: `fatura-${k}` });
+    const rows = satirlar();
+    assert.ok(rows.length > 10 && rows.length < 120, String(rows.length));
+    assert.deepEqual([rows.filter(row => row.kind === "error").length, rows.at(-1).entity_id], [1, "fatura-119"]);
+    assert.ok(store.get("SELECT SUM(bytes) AS n FROM error_log").n <= 12_000);
+    // Yer yalnız program hatalarıyla dolarsa sınır yine tutar.
+    for (let k = 0; k < 80; k += 1) kayit.record(hata("uzun ileti ".repeat(20), `routes/z${k}.mjs:1`), { method: "GET", route: "/api/workspace/cash" });
+    assert.ok(store.get("SELECT SUM(bytes) AS n FROM error_log").n <= 12_000);
+  });
+
+  it("zamanlanmış yedeğin hatası işin adıyla yazılır; yedek alınabilen şirket satır açmaz", async () => {
+    const { runDueBackups } = await import("../server/lib/backup.mjs");
+    const { kayit, satirlar } = kur();
+    const yok = path.join(process.cwd(), "olmayan-yedek-klasoru");
+    const targets = () => [{ backupDir: yok, label: "001 · Bir", code: "001", run: () => ({ name: "tamam" }) }, { backupDir: yok, label: "002 · İki", code: "002", run: () => { throw Object.assign(new Error("ENOSPC: no space left on device"), { code: "ENOSPC" }); } }];
+    const sonuc = runDueBackups({ targets, intervalHours: 6, log: null, onError: (error, target) => kayit.recordJob(`Zamanlanmış yedek (${target.code})`, error) });
+    assert.equal(sonuc.length, 1);
+    const [satir, ...oteki] = satirlar();
+    assert.deepEqual([oteki.length, satir.kind, satir.actor_name, satir.code, screenOf(satir.route, satir.method)], [0, "error", "Sistem", "ENOSPC", "Zamanlanmış yedek (002)"]);
+  });
+
+  it("ret yalnız silme isteğinde; 'yine de' sorusu, 404 ve POST'un 400'ü satır açmaz; ret kişi ve belge başına sayılır", () => {
     const { kayit, satirlar } = kur();
     const sil = (error, entity = "a", user = { id: "u1", display_name: "Bir" }) => kayit.record(error, { user, method: "DELETE", route: "/api/workspace/accounts/:id", entity });
     const ret = () => new HttpError(409, "Carinin hareketi var.");
     assert.deepEqual([sil(ret()), sil(ret()), sil(ret(), "b"), sil(ret(), "a", { id: "u2", display_name: "İki" })], [true, true, true, true]);
-    assert.deepEqual([sil(new HttpError(409, "?", { code: "cash-negative" })), sil(new HttpError(404, "yok")), sil(new HttpError(400, "eksik")), kayit.record(ret(), { method: "PUT", route: "/api/workspace/accounts/:id" })], [false, false, false, false]);
+    assert.deepEqual([sil(new HttpError(409, "?", { code: "cash-negative" })), sil(new HttpError(404, "yok")), kayit.record(new HttpError(400, "eksik"), { method: "POST", route: "/api/workspace/deleted" }), kayit.record(ret(), { method: "PUT", route: "/api/workspace/accounts/:id" })], [false, false, false, false]);
     assert.deepEqual(satirlar().map(row => [row.kind, row.actor_name, row.entity_id, row.count]).sort(), [["refused", "Bir", "a", 2], ["refused", "Bir", "b", 1], ["refused", "İki", "a", 1]].sort());
   });
 
@@ -147,6 +183,30 @@ describe("2.5.7 K1 — Hata Kaydı (program çalışırken)", () => {
     assert.deepEqual([satir.status, satir.entity_id, satir.message, satir.route], [409, cari, yanit.data.error, "/api/workspace/accounts/:id"]);
   });
 
+  it("reddedilen her silme yazılır: POST ile silen uçlar ve kendi hesabını silme (400)", async () => {
+    const say = () => store.get("SELECT COALESCE(SUM(count), 0) AS n FROM error_log WHERE kind = 'refused'").n;
+    const uye = await createUser(server, admin, { username: "per", name: "Per Sonel", role: "personel" });
+    const ben = store.get("SELECT id FROM users WHERE username = 'admin'").id;
+    const uclar = ["deleted", "tabs/hide", "columns/hide", "sessions/delete", "dataset/missing", "invoices/bulk-delete", "invoices/bulk-cancel", "invoices/x/cancel", "plans/imports/x/undo", "bank/events/x/reverse", "bank/setup/x/undo", "bank/pos/sales/x/void", "tax/vat-offset/x/reverse", "whatsapp/kvkk-erase"];
+    const istekler = uclar.map(yol => [yol, () => uye.post(`${W}/${yol}`, {}), 403]);
+    for (const [ad, iste, durum] of [...istekler, ["kendi hesabı", () => admin.del(`/api/admin/users/${ben}`), 400]]) {
+      const once = say();
+      assert.equal((await iste()).status, durum, ad);
+      assert.equal(say() - once, 1, ad);
+    }
+    assert.equal(DELETE_ROUTES.size, uclar.length + 1, "yeni uç bu listeye de yazılır (+1: Şirket Verisini Sıfırla)");
+  });
+
+  it("toplu kaydetmede program hatası: belge belge yazılır, kullanıcıya ham ileti gitmez", async () => {
+    const taslak = async tutar => (await must("taslak", admin.post(`${W}/invoices`, { kind: "sale", accountId: cari, status: "draft", issueDate: "2026-12-20", lines: [{ name: "Uydurma Kalem", qty: 1, unitPrice: tutar, vatRate: 0 }], payment: { rest: "open" } }))).id;
+    const ids = [await taslak(5), await taslak(6)];
+    const sonuc = await dusur(/account_entries|UPDATE invoices SET/, () => new TypeError("Cannot read properties of undefined (reading 'x')"), () => admin.post(`${W}/invoices/bulk-issue`, { ids, force: true }));
+    assert.equal(sonuc.status, 200);
+    assert.deepEqual(sonuc.data.data.results.map(item => [item.ok, item.message]), [[false, "Sunucu işlemi tamamlayamadı."], [false, "Sunucu işlemi tamamlayamadı."]]);
+    const [satir] = satirlar("WHERE route = '/api/workspace/invoices/bulk-issue'");
+    assert.deepEqual([satir.kind, satir.count, satir.code, ids.includes(satir.entity_id)], ["error", 2, "TypeError", true]);
+  });
+
   it("Hata Kaydı yazılamazsa asıl yanıt değişmez", async () => {
     const once = satirlar().length;
     const yanit = await dusur(/error_log|INTO cash_entries/, () => new RangeError("deneme"), () => admin.post(`${W}/cash`, kasa()));
@@ -162,6 +222,26 @@ describe("2.5.7 K1 — Hata Kaydı (program çalışırken)", () => {
     assert.equal(kilit.data.code, "db-busy");
     assert.match(kilit.data.error, /^Şirketin veri dosyası şu anda başka bir işlem ya da program tarafından kullanılıyor; işlem kaydedilmedi\./);
     assert.equal(store.get("SELECT COUNT(*) AS n FROM cash_entries WHERE description = 'dolu'").n, 0);
+  });
+
+  it("zamanlanmış yedek alınamazsa kimse ekranda değilken de Hata Kaydı'na düşer", async () => {
+    const yer = mkdtempSync(path.join(tmpdir(), "destekofis-yedek-hata-"));
+    const klasor = path.join(yer, "yedekler");
+    const app = createApp({ dataDir: path.join(yer, "veri"), backupDir: klasor, scheduleBackups: true, backupOnStartDelayMs: 200, startLicenseTimers: false, log: { info() {}, warn() {}, error() {}, debug() {} }, env: { HUKUK_ADMIN_PASSWORD: ADMIN_PASSWORD, HUKUK_DATASET_AUTOSYNC: "0", HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
+    try {
+      rmSync(klasor, { recursive: true, force: true });
+      writeFileSync(klasor, "x"); // yedek klasörü yerine dosya: klasör açılamaz
+      let satir = null;
+      for (let k = 0; k < 100 && !satir; k += 1) {
+        await new Promise(resolve => setTimeout(resolve, 50));
+        satir = app.store.get("SELECT * FROM error_log WHERE method = 'ARKA PLAN'");
+      }
+      assert.ok(satir, "satır yok");
+      assert.deepEqual([satir.kind, satir.route, satir.actor_name], ["error", "Zamanlanmış yedek (001)", "Sistem"]);
+    } finally {
+      await app.close();
+      rmSync(yer, { recursive: true, force: true });
+    }
   });
 
   it("dosya başka bağlantıda kilitliyken hata yazımı isteği bekletmez", () => {

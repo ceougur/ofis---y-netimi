@@ -3300,17 +3300,24 @@
     if (!value) return `Kaydedilmiş belge siliniyor. Silmek için seçili belge sayısını yazın.`;
     return value === String(docs.length) ? "" : `Yazdığınız sayı seçili belge sayısını tutmuyor; ${docs.length} belge seçili.`;
   };
+  /** Pencere açıkken durumu değişen belgeler (sunucunun yanıtı) seçimin üstüne yazılır; pencere bu listeyle yeniden sorar. */
+  const bulkRefresh = (docs, documents) => {
+    const fresh = new Map((documents || []).map(doc => [doc.id, doc]));
+    return docs.map(doc => ({ ...doc, ...(fresh.get(doc.id) || {}) }));
+  };
   // BULK-SAF-BITIS
   async function bulkDelete() {
     const docs = (view.list?.invoices || []).filter(doc => view.selected.has(doc.id));
-    if (!docs.length) return;
+    if (docs.length) askBulkDelete(docs);
+  }
+  function askBulkDelete(docs, note = "") {
     const total = docs.reduce((sum, doc) => sum + (isReturn(doc.kind) ? -1 : 1) * (Number(doc.tryPayable) || 0), 0);
     const counts = { draft: docs.filter(doc => doc.status === "draft").length, issued: docs.filter(doc => doc.status === "issued").length, cancelled: docs.filter(doc => doc.status === "cancelled").length };
     const posCount = docs.filter(doc => doc.status === "issued" && doc.posCash).length;
     HOF.formModal({
       title: `${docs.length.toLocaleString("tr-TR")} Belge Silinsin mi?`,
       eyebrow: "TOPLU SİL",
-      intro: `${[counts.issued ? `${counts.issued} kaydedilmiş` : "", counts.cancelled ? `${counts.cancelled} iptal edilmiş` : "", counts.draft ? `${counts.draft} taslak` : ""].filter(Boolean).join(", ")} · toplam ${money(Math.abs(total))}. ${deleteIntro("issued")} İade belgeleri önce silinir. İadesi olan, e-Belgesi gönderilmiş, kilitli dönemdeki ya da taksitinden tahsilat alınmış belge silinmez; nedeni belge belge bildirilir.`,
+      intro: `${note ? `${note} ` : ""}${[counts.issued ? `${counts.issued} kaydedilmiş` : "", counts.cancelled ? `${counts.cancelled} iptal edilmiş` : "", counts.draft ? `${counts.draft} taslak` : ""].filter(Boolean).join(", ")} · toplam ${money(Math.abs(total))}. ${deleteIntro("issued")} İade belgeleri önce silinir. İadesi olan, e-Belgesi gönderilmiş, kilitli dönemdeki ya da taksitinden tahsilat alınmış belge silinmez; nedeni belge belge bildirilir.`,
       fields: counts.issued ? [{ name: "reason", label: "Silme Nedeni", maxlength: 300, placeholder: "ör. Deneme kayıtları", autofocus: true }, ...(posCount ? [posOutcomeField(posCount)] : [])] : [],
       extraHtml: `${bulkListHtml(docs, doc => ({ no: doc.displayNo || doc.number || docTitle(doc), name: doc.accountName || "", amount: money(doc.tryPayable) }))}${bulkCountHtml(docs)}`,
       submitLabel: `Seçilenleri Sil (${docs.length})`,
@@ -3328,10 +3335,20 @@
         input.addEventListener("input", sync);
         sync();
       },
-      onSubmit: async data => {
+      onSubmit: async (data, modal) => {
         const closed = bulkCountReason(docs, data.adet);
         if (closed) throw new Error(closed);
-        const result = await bulkWithNegative("/api/workspace/invoices/bulk-delete", { ids: docs.map(doc => doc.id), reason: data.reason, force: true, ...(posCount ? { posOutcome: posOutcomeOf(data) } : {}) }, "delete");
+        let result;
+        try {
+          result = await bulkWithNegative("/api/workspace/invoices/bulk-delete", { ids: docs.map(doc => doc.id), reason: data.reason, force: true, typedCount: bulkNeedsCount(docs) ? docs.length : 0, ...(posCount ? { posOutcome: posOutcomeOf(data) } : {}) }, "delete");
+        } catch (error) {
+          if (error?.data?.code !== "bulk-count-required") throw error;
+          // Hiçbir belge silinmedi: seçili taslak bu arada kaydedilmiş. Pencere güncel listeyle yeniden açılır ve adet sorar.
+          modal.close(true);
+          askBulkDelete(bulkRefresh(docs, error.data.documents), "Pencere açıkken seçili bir belge kaydedildi; hiçbir belge silinmedi.");
+          loadList();
+          return true;
+        }
         bulkOutcome(result, "silindi (Silinenler'den geri alınabilir)", "silinemedi");
         HOF.emit("invoices-changed", {});
         HOF.emit("accounts-changed");
@@ -3373,7 +3390,7 @@
       HOF.toast(`${no}: ${risky.length.toLocaleString("tr-TR")} belge banka hesabını eksiye düşürecekti.`, { type: "info" });
       return result;
     }
-    const again = await HOF.api(url, { method: "POST", body: { ...body, ids: risky.map(item => item.id), negativeOk: true, ...(result.batch ? { batch: result.batch } : {}) } });
+    const again = await HOF.api(url, { method: "POST", body: { ...body, ids: risky.map(item => item.id), negativeOk: true, ...(body.typedCount === undefined ? {} : { typedCount: body.typedCount ? risky.length : 0 }), ...(result.batch ? { batch: result.batch } : {}) } });
     const byId = new Map((again.results || []).map(item => [item.id, item]));
     return { ...result, results: (result.results || []).map(item => byId.get(item.id) || item) };
   }

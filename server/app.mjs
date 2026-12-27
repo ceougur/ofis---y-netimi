@@ -654,6 +654,7 @@ function buildApp(overrides, opening) {
       repairBank({ store, now: config.now, period: context.period, log });
     } catch (error) {
       log.error?.("Açılış onarımı çalışmadı", error);
+      errorLog.recordJob("Açılış onarımı", error);
     }
   }
   // Açılış onarımı (v2.1.0, Canlı Hata 2): 2.0.24–2.0.26'da iade + peşin geri ödemesiyle yanlış büyümüş taksit kartları (yalnız ödenmemiş
@@ -663,6 +664,7 @@ function buildApp(overrides, opening) {
       context.ownCardRepair = context.invoices.repairOwnCards({ log });
     } catch (error) {
       log.error?.("Taksit kartı açılış onarımı çalışmadı", error);
+      errorLog.recordJob("Taksit kartı açılış onarımı", error);
     }
     // 2.5.3 P1 (F-5 = A — göç 68'in B'ye düşüşü): işlem geçmişinden yeniden kurulamayan işaretli iadenin kesim kaydı açılıştaki dağıtımdan; cümlesi Mutabakat Günlüğü'ne. Kartların kilide göre
     // kurulmasından ÖNCE (kayıt kurulumun girdisi). Başarısız olsa da program açılır; bekleyen iade sonraki açılışta yeniden denenir.
@@ -670,6 +672,7 @@ function buildApp(overrides, opening) {
       context.heldLegacy = context.invoices.settleLegacyHeld({ log });
     } catch (error) {
       log.error?.("İade kesim kaydı açılış tamamlaması çalışmadı", error);
+      errorLog.recordJob("İade kesim kaydı açılış tamamlaması", error);
     }
     // 2.5.2 UD #4586 devam 3 (S-UD4586-3 = A; KS35-1 = A): kilit altında yazılmış iadenin faturasının kartı güncel kilide göre (önceki sürümün kilit değişiminde kurulmamış kart dahil).
     // ud4586e (C1; dar kontrol dk-ud4586d DÜŞÜK): açılışın kendi notu / günlük satırı (kilit değişmeden yapılan onarım "Dönem Kilidi değişti" yazmaz).
@@ -677,6 +680,7 @@ function buildApp(overrides, opening) {
       context.ownCardRelock = context.invoices.relockOwnCards(null, { log, note: "Açılış onarımı: Dönem Kilidi'ne göre yeniden kuruldu", logText: "Açılış onarımı: Dönem Kilidi'ne göre yeniden kurulan taksit kartları" });
     } catch (error) {
       log.error?.("Taksit kartı kilit onarımı çalışmadı", error);
+      errorLog.recordJob("Taksit kartı kilit onarımı", error);
     }
   }
   // 2.5.0 Ç2 (BS-7 tasarım girdisi; lib/ledger-vouchers.mjs repairLegacyReset): fiş defterini bilmeyen eski sürümde yapılan Şirket Verisini Sıfırla'dan artakalan fişler
@@ -686,6 +690,7 @@ function buildApp(overrides, opening) {
       context.voucherRepair = repairLegacyReset({ store, now: config.now, log, companyId });
     } catch (error) {
       log.error?.("Fiş defteri açılış onarımı çalışmadı", error);
+      errorLog.recordJob("Fiş defteri açılış onarımı", error);
     }
   }
   // 2.5.0 Ç3 (docs/erp/C3-DONDURMA-TASARIM.md §7): eski sürümün değiştirdiği kilit donmuş defterle eşitlenir (ileri: bekleyen koşu; geri: kapsam iner). Kapıdan önce; BS-7
@@ -695,6 +700,7 @@ function buildApp(overrides, opening) {
       context.snapshotRepair = context.ledger.snapshots.repairOnOpen();
     } catch (error) {
       log.error?.("Donmuş defter açılış onarımı çalışmadı", error);
+      errorLog.recordJob("Donmuş defter açılış onarımı", error);
     }
   }
   // 2.5.0 D2 (ders 47): arşiv örneğinde kapı KURULMAZ — taban ölçümü bütün defteri tarar (100.000 satırda ~1,7 sn olay döngüsü) ama arşive hiçbir yazma ulaşmaz
@@ -702,7 +708,10 @@ function buildApp(overrides, opening) {
   if (!archiveGate && !renewMode) context.integrity.start();
   // 2.5.0 Ç3: bekleyen koşu (göç 47'nin 2.4.9 koşusu, yarım kalmış dondurma, onarım) açılışı beklemeden iş parçacığında donar; kapanışta durur (app.close).
   // Açılış sonradan düşerse (openFault / hata) geri alınır: kapalı bağlantıya çarpan iş olmaz (createapp-acilis-geri-alma-249).
-  const snapshotStart = !openRepairs ? null : setImmediate(() => context.ledger.snapshots.runPending().catch(error => log.error?.("Donmuş defter dondurulamadı", error)));
+  const snapshotStart = !openRepairs ? null : setImmediate(() => context.ledger.snapshots.runPending().catch(error => {
+    log.error?.("Donmuş defter dondurulamadı", error);
+    errorLog.recordJob("Donmuş defterin dondurulması", error);
+  }));
   undo.push(() => {
     clearImmediate(snapshotStart);
     return context.ledger.snapshots.close();
@@ -713,7 +722,10 @@ function buildApp(overrides, opening) {
   context.integrity.scanTimer = overrides.integrityScan === false ? null : setInterval(() => {
     // İş P1: tarama sapma bulursa integrity_log'a yazar — kilitli dosyada o tur atlanır.
     if (!canWriteInBackground()) return;
-    context.integrity.scanInBackground().catch(error => log.error?.("Mutabakat taraması çalışmadı", error));
+    context.integrity.scanInBackground().catch(error => {
+      log.error?.("Mutabakat taraması çalışmadı", error);
+      errorLog.recordJob("Mutabakat taraması", error);
+    });
   }, INTEGRITY_SCAN_MINUTES * 60_000);
   context.integrity.scanTimer?.unref?.();
   undo.push(() => clearInterval(context.integrity.scanTimer));
@@ -1388,7 +1400,7 @@ function buildApp(overrides, opening) {
   // Otomatik yedek (v2.0.20): ortak katmanda tek zamanlayıcı BÜTÜN şirketleri yedekler — bu açılışta hiç açılmamış şirket
   // de (veri tabanı kısa süreliğine salt okunur açılır); her şirket kendi klasörüne.
   const stopBackups = config.scheduleBackups && !hub
-    ? startBackupScheduler({ targets: () => backups.scheduleTargets(), intervalHours: config.backupIntervalHours, keep: config.backupKeep, startDelayMs: config.backupOnStartDelayMs, log })
+    ? startBackupScheduler({ targets: () => backups.scheduleTargets(), intervalHours: config.backupIntervalHours, keep: config.backupKeep, startDelayMs: config.backupOnStartDelayMs, log, onError: (error, target) => errorLog.recordJob(target?.code ? `Zamanlanmış yedek (${target.code})` : "Zamanlanmış yedek", error) })
     : () => {};
   undo.push(() => stopBackups());
   if (overrides.startLicenseTimers !== false && !hub) license.start();
@@ -1406,6 +1418,7 @@ function buildApp(overrides, opening) {
         context.mobileRemote.purge();
       } catch (error) {
         log.warn?.(`Uzak oturum temizliği yapılamadı: ${error.message}`);
+        errorLog.recordJob("Uzak oturum temizliği", error);
       }
     }
   }, 3_600_000);
@@ -1430,6 +1443,7 @@ function buildApp(overrides, opening) {
       chatArchive.run();
     } catch (error) {
       log.error("Sohbet arşivi çalışmadı", error);
+      errorLog.recordJob("Sohbet arşivi", error);
     }
   };
   const archiveStart = overrides.chatArchive === false ? null : setTimeout(archiveChat, 20_000);

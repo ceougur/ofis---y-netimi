@@ -262,9 +262,9 @@ export function moveBackupFolder(from, to) {
  * (v1.0.0'da yalnızca 6 saatlik setInterval vardı; sunucu her akşam kapanıyorsa yedek hiç alınmayabiliyordu.)
  * v2.0.20: `targets()` birden çok hedef döndürür (her şirket ayrı: { backupDir, label, run }); verilmezse tek veritabanı.
  */
-export function startBackupScheduler({ db, backupDir, intervalHours, keep, startDelayMs, log, targets = null }) {
+export function startBackupScheduler({ db, backupDir, intervalHours, keep, startDelayMs, log, targets = null, onError = null }) {
   const list = targets || (() => [{ backupDir, label: "", run: () => createBackup(db, backupDir, { keep }) }]);
-  const tick = () => runDueBackups({ targets: list, intervalHours, log });
+  const tick = () => runDueBackups({ targets: list, intervalHours, log, onError });
   const first = setTimeout(tick, startDelayMs);
   const timer = setInterval(tick, Math.min(intervalHours * 3_600_000, 30 * 60_000));
   first.unref();
@@ -275,8 +275,8 @@ export function startBackupScheduler({ db, backupDir, intervalHours, keep, start
   };
 }
 
-/** Zamanı gelen hedefleri yedekler (son yedeği `intervalHours`'tan eski ya da hiç yedeği olmayan). Asla fırlatmaz. */
-export function runDueBackups({ targets, intervalHours, log }) {
+/** Zamanı gelen hedefleri yedekler (son yedeği `intervalHours`'tan eski ya da hiç yedeği olmayan). Asla fırlatmaz. onError(error, target): Hata Kaydı (2.5.7 K1; kendisi hata vermez). */
+export function runDueBackups({ targets, intervalHours, log, onError = null }) {
   const intervalMs = intervalHours * 3_600_000;
   const results = [];
   let items = [];
@@ -284,6 +284,7 @@ export function runDueBackups({ targets, intervalHours, log }) {
     items = targets();
   } catch (error) {
     log?.error?.("Yedeklenecek şirketler okunamadı", error);
+    onError?.(error, null);
     return results;
   }
   for (const target of items) {
@@ -306,6 +307,7 @@ export function runDueBackups({ targets, intervalHours, log }) {
       log?.info?.(`Yedek oluşturuldu: ${result.name}`);
     } catch (error) {
       log?.error?.(`Yedekleme hatası${target.label ? ` (${target.label})` : ""}`, error);
+      onError?.(error, target);
     }
   }
   return results;

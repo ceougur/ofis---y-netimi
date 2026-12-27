@@ -609,7 +609,7 @@ export function createCompanyBackups({ registry, dataDir, keep = 30, log = null,
     return registry
       .list()
       .filter(company => !isBusy(company.id) && !isPaused(company.id) && !registry.sharesRoot?.(company))
-      .map(company => ({ backupDir: folderOf(company), label: labelOf(company), run: () => backup(company), changedAt: () => changedAt(company) }));
+      .map(company => ({ backupDir: folderOf(company), label: labelOf(company), code: company.code, run: () => backup(company), changedAt: () => changedAt(company) }));
   }
 
   // Yönetim → Şirketler: veri dosyası, boyutu, cari/kayıt sayısı, son yedek ve yedek klasörü.
