@@ -7,7 +7,9 @@
 // DERS 59 — HANGİ YANLIŞ KOD BU TESTİ GEÇERDİ? Fiyatı geçmişin bir önceki satırından alan kod "arada 120" satırında, bedelsiz kalemi sayan "10 + 1" satırında, yenilemeyi ortak removeFor'a koyan
 // "1.000 → 110" satırında, bütün ürünlere uygulayan Excel satırlarında (130 yerine 100), 31 Aralık'ı geçmişten okuyan kilit "elle düzelt, sonra kilitle" satırında kırmızı olur.
 import assert from "node:assert/strict";
+import path from "node:path";
 import { after, describe, it } from "node:test";
+import { archiveFileOf } from "../server/lib/devir/archives.mjs";
 import { integrityOk } from "./banka-210-ortak.mjs";
 import { liveOf } from "./fixtures/devir-d4c1-ortak.mjs";
 import { read } from "./fixtures/d4c2-yenile-ortak.mjs";
@@ -65,6 +67,9 @@ describe("Alış Fiyatı: yanlış belge kalkınca kart ve devir açılışı", 
     await S("arada 120'lik alış duruyor", 120, 2520, async u => { await o.alis([[u, 120]], ARALIK); await o.iptal(await o.alis([[u, 1000]], ARALIK)); });
     await S("yanlıştan SONRA 120'lik alış: kart zaten 120", 120, 2520, async u => { const id = await o.alis([[u, 1000]], ARALIK); await o.alis([[u, 120]], ARALIK); await o.iptal(id); });
     await S("duran alış 10 × 150 + 1 bedelsiz", 150, null, async u => { await o.alis([[u, 150, 10], [u, 0, 1]], ARALIK); await o.iptal(await o.alis([[u, 1000]], ARALIK)); });
+    await S("yanlış fatura 5 × 1.000 + 1 bedelsiz", 100, 2000, async u => o.iptal(await o.alis([[u, 1000, 5], [u, 0, 1]], ARALIK)));
+    await S("eski faturaya Düzenle ile sonradan eklenen 60: o gün alınmış sayılır", 60, null, async u => { const id = await o.alis([[kilim, 60]], ARALIK); await o.alis([[u, 55]], ARALIK); await o.duzenle(id, [[kilim, 60], [u, 60]]); await o.iptal(await o.alis([[u, 1000]], ARALIK)); });
+    await S("elle 130, sonra alış 120", 120, null, async u => { await o.elle(u, 130); await o.alis([[u, 120]], ARALIK); });
     await S("yanlıştan sonra elle 130", 130, 2600, async u => { const id = await o.alis([[u, 1000]], ARALIK); await o.elle(u, 130); await o.iptal(id); });
     await S("elle 130, sonra yanlış", 130, 2600, async u => { await o.elle(u, 130); await o.iptal(await o.alis([[u, 1000]], ARALIK)); });
     await S("Excel 130, sonra yanlış", 130, 2600, async (u, ad) => { await o.excel([[ad, 130]]); await o.iptal(await o.alis([[u, 1000]], ARALIK)); });
@@ -77,6 +82,7 @@ describe("Alış Fiyatı: yanlış belge kalkınca kart ve devir açılışı", 
     await S("giriş 1.000 satıştan iadeye çevrilir", 100, 2100, async u => o.girisDuzelt(u, await o.giris(u, 1000, ARALIK), { reason: "return" }));
     await S("110'luk giriş silinip geri yüklenir", 110, 2310, async u => { await o.girisSil(u, await o.giris(u, 110, ARALIK)); await o.geriYukle(); });
     await S("depocunun 500'lük girişi karta geçmez", 100, 2100, async u => { await o.giris(u, 500, ARALIK, { kim: depocu }); assert.equal(await o.kart(u), 100); await o.iptal(await o.alis([[u, 1000]], ARALIK)); });
+    await S("depocunun kartla aynı fiyatlı girişi sonradan 5 yapılır: karta geçmez", 100, 2100, async u => { const id = await o.giris(u, 100, ARALIK, { kim: depocu }); await o.girisDuzelt(u, id, { unitPrice: "5" }); await o.iptal(await o.alis([[u, 1000]], ARALIK)); });
     await S("fiyatsız girişe sonradan yazılan 110 fiyatlı karta geçmez", 100, 2100, async u => { await o.girisDuzelt(u, await o.giris(u, "", ARALIK), { unitPrice: "110" }); await o.iptal(await o.alis([[u, 1000]], ARALIK)); });
     await S("fiyatsız kart ve giriş, fiyat sonradan 110", 110, 550, async u => o.girisDuzelt(u, await o.giris(u, "", ARALIK, { qty: 5 }), { unitPrice: "110" }), "", 0);
     await S("kuruşun altı: 0,016 yanlış, doğrusu 0,012", 0.012, 1200, async u => o.iptal(await o.alis([[u, 0.016, 10000]], ARALIK)), 0.012, 100000);
@@ -91,8 +97,12 @@ describe("Alış Fiyatı: yanlış belge kalkınca kart ve devir açılışı", 
     await o.devret();
     const tutar = acilis(o);
     assert.deepEqual(bekle.filter(row => row[3] !== null).map(([ad, u]) => [ad, tutar.get(u)]), bekle.filter(row => row[3] !== null).map(([ad, , , t]) => [ad, t]));
+    // Arşivin donmuş kartları 31 Aralık'ın fiyatıdır; yeni yılda elle yazılan 110 arşive girmez.
+    const arsiv = archiveFileOf(path.dirname(dosya(o)), "2026");
+    const arsivKarti = ad => read(arsiv, "SELECT unit_price AS p FROM ledger_valuation_cards WHERE item_id = ? ORDER BY run DESC LIMIT 1", bekle.find(row => row[0].startsWith(ad))[1])[0].p;
+    assert.deepEqual([arsivKarti("Aralık girişi 1.000"), arsivKarti("iptal Ocak'ta")], [1000, 100]);
     // Yeni yıl: devirden sonra girilen yanlış alış iptal edilince kart 31 Aralık'ın (düzeltilmiş) fiyatına döner; arşivdeki belgeler okunmaz.
-    for (const ad of ["iptal Ocak'ta", "Excel 130, sonra yanlış", "giriş 1.000, sonra alış 120, sonra giriş 110 (S-256-3a: araya giren alış kalır)"]) {
+    for (const ad of ["iptal Ocak'ta", "Excel 130, sonra yanlış", "elle 130, sonra alış 120", "giriş 1.000, sonra alış 120, sonra giriş 110 (S-256-3a: araya giren alış kalır)"]) {
       const [, u, kart] = bekle.find(row => row[0] === ad);
       await o.iptal(await o.alis([[u, 777]], "2027-01-08"));
       assert.equal(await o.kart(u), kart, `devirden sonra · ${ad}`);
@@ -172,6 +182,9 @@ describe("Eski sürümün verisi", () => {
     const eski = await o.urun("Eski Halı", 90, { openingQty: "20" });
     await o.alis([[eski, 100]], "2026-12-05");
     await o.iptal(await o.alis([[eski, 1000]], "2026-12-05"));
+    const excelli = await o.urun("Eski Excel Halı", 90);
+    await o.alis([[excelli, 100]], "2026-12-05");
+    await o.excel([["Eski Excel Halı", 130]]);
     const yalniz = await o.urun("Belgesiz Halı", 90);
     await o.iptal(await o.alis([[yalniz, 1000]], "2026-12-05"));
     await o.kapat();
@@ -188,8 +201,9 @@ describe("Eski sürümün verisi", () => {
     o = await ac({ onceki: o, gun: "2026-12-20" });
     await o.iptal(await o.alis([[eski, 110]], "2026-12-20"));
     await o.iptal(await o.alis([[yalniz, 110]], "2026-12-20"));
+    await o.iptal(await o.alis([[excelli, 1000]], "2026-12-20"));
     await o.iptal(yanlis);
-    assert.deepEqual([await o.kart(eski), await o.kart(yalniz), await o.kart(excel)], [100, 110, 130], "önceki fiyatı bilinmeyen kart olduğu gibi kalır");
+    assert.deepEqual([await o.kart(eski), await o.kart(yalniz), await o.kart(excel), await o.kart(excelli)], [100, 110, 130, 130], "önceki fiyatı bilinmeyen kart olduğu gibi kalır");
     o.gun("2027-01-04");
     await o.kilit("2026-12-31");
     const saklanan = urun => o.srv.app.db.prepare("SELECT unit_price AS p FROM ledger_valuation_cards WHERE item_id = ? ORDER BY run DESC LIMIT 1").get(urun).p;
