@@ -183,7 +183,9 @@ describe("A2–A5 — banka verili iki şirkette disk dolu, geri yükleme arıza
     try {
       const response = await api.client.post("/api/admin/backups", { scope: "one", companyId: "sirket-001" });
       assert.equal(response.status, 500, JSON.stringify(response.data));
-      assert.match(response.data.error, /disk is full/);
+      // B14 (2.5.7) — BEKLENTİ BİLEREK DEĞİŞTİ: neden Türkçe (önce /disk is full/), ham SQLite iletisi kullanıcıya gitmez.
+      assert.match(response.data.error, /disk dolu.*diskte yer açıp yeniden deneyin/);
+      assert.doesNotMatch(response.data.error, /disk is full/);
     } finally {
       db.exec = exec;
     }

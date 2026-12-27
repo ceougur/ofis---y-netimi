@@ -14,7 +14,7 @@
 //     §12.1); hesap eşlemelerinde hesap adları (chart).
 //   - Canlı yenileme: banka yazımı ANLIK DURUM ve açık pencereler için "overview.changed" (kinds: bank) yayımlar; istemcide bu ekrandaki banka
 //     yazımı defter değişikliği sayılır (LEDGER_PATHS).
-//   - Yönetim → İşlem Geçmişi: her banka işlem geçmişi türünün Türkçe adı var (admin.js EVENT_LABELS).
+//   - Yönetim → İşlem Geçmişi: her banka işlem geçmişi türünün Türkçe adı var (lib/audit-catalog.mjs).
 // NASIL BOZARIM:
 //   - Personel: rozet, özet ve sihirbazı kapatma uçları 403; menü öğesi CSS ile gizli (yetki sınıfı kuralı).
 //   - Sihirbazı kapatan yönetici; başka kullanıcı (muhasebe) ve başka şirket için kapanmış sayılmaz.
@@ -79,13 +79,13 @@ describe("Aşama 3 (dilim 2) — Banka arayüzünün kaynak kuralları", () => {
     assert.match(overview, /OVERVIEW_KINDS = new Set\(\[[^\]]*"bank"/, "OVERVIEW_KINDS bank'ı kapsamalı");
   });
 
-  it("Yönetim → İşlem Geçmişi: her banka işlem geçmişi türünün adı var (admin.js EVENT_LABELS)", () => {
+  it("Yönetim → İşlem Geçmişi: her banka işlem geçmişi türünün adı var (lib/audit-catalog.mjs)", () => {
     const types = new Set();
     for (const match of read("server/lib/bank/accounts.mjs").matchAll(/audit:\s*\{\s*type:\s*([^,]+),/g)) for (const name of match[1].matchAll(/"(bank\.[\w.]+)"/g)) types.add(name[1]);
     for (const match of read("server/routes/bank.mjs").matchAll(/audit\(user,\s*"(bank\.[\w.]+)"/g)) types.add(match[1]);
     assert.ok(types.size >= 10, `banka işlem geçmişi türleri bulunamadı (${[...types].join(", ")})`);
-    const admin = read("client/assets/admin.js");
-    const labels = admin.slice(admin.indexOf("const EVENT_LABELS = {"), admin.indexOf("};", admin.indexOf("const EVENT_LABELS = {")));
+    // 2.5.7 K1: adlar sunucuda tek yerde (ekran, Excel, Destek Dosyası aynı adı yazar); beklenti aynı.
+    const labels = read("server/lib/audit-catalog.mjs");
     const missing = [...types].filter(type => !labels.includes(`"${type}":`));
     assert.deepEqual(missing, [], `İşlem Geçmişi'nde adı olmayan banka türleri: ${missing.join(", ")}`);
   });

@@ -921,8 +921,13 @@ try {
     await admin.click("#adm-backup-now");
     await admin.waitForFunction(() => document.querySelector("#adm-backups")?.textContent.includes("manuel"));
     await admin.click('.adm-tabs [data-tab="audit"]');
-    await admin.waitForFunction(() => document.querySelector("#adm-audit")?.textContent.includes("Veri içeri aldı"));
-    const auditText = await admin.textContent("#adm-audit");
+    // 2.5.7 K1: ekran sayfalı (50 satır); eski işlemler süzgeçle bulunur.
+    const auditOf = async (type, name) => {
+      await admin.selectOption("#adm-audit-type", type);
+      await admin.waitForFunction(value => document.querySelector("#adm-audit")?.textContent.includes(value), name);
+      return admin.textContent("#adm-audit");
+    };
+    const auditText = `${await auditOf("source.", "Veri içeri aldı")} ${await auditOf("settings.", "Sektörü değiştirdi")}`;
     expect(auditText.includes("ornek-dosyalar.xlsx · ilk yükleme · 30 kayıt (30 yeni, 0 güncellendi)"), `geçmiş ayrıntısı: ${auditText.slice(0, 300)}`);
     expect(auditText.includes("Sektörü değiştirdi") && auditText.includes("İcra ve Alacak Takibi (analiz önerisi onaylandı)"), "sektör değişikliği geçmişte");
     expect(auditText.includes("Başlığı değiştirdi"), "başlık değişikliği geçmişte");

@@ -70,8 +70,8 @@ describe("Aşama 4 (dilim 4) — Banka arayüzünün kaynak kuralları", () => {
     for (const match of src.matchAll(/type:\s*"(bank\.[\w.]+)"/g)) types.add(match[1]);
     for (const match of src.matchAll(/audit\(user,\s*"(bank\.[\w.]+)"/g)) types.add(match[1]);
     assert.ok(types.size >= 8, `Aşama 4 türleri bulunamadı (${[...types].join(", ")})`);
-    const admin = read("client/assets/admin.js");
-    const labels = admin.slice(admin.indexOf("const EVENT_LABELS = {"), admin.indexOf("};", admin.indexOf("const EVENT_LABELS = {")));
+    // 2.5.7 K1: adlar sunucuda tek yerde (ekran, Excel, Destek Dosyası aynı adı yazar); beklenti aynı.
+    const labels = read("server/lib/audit-catalog.mjs");
     const missing = [...types].filter(type => !labels.includes(`"${type}":`));
     assert.deepEqual(missing, [], `İşlem Geçmişi'nde adı olmayan türler: ${missing.join(", ")}`);
     const bank = read("client/assets/hof-bank.js");

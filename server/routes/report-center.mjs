@@ -9,10 +9,12 @@
 // allocate, Stok → stock.list, Çek → cheques.list); ekrandaki rakamla rapordaki rakam aynıdır.
 import { ledgerInvoicesFrom } from "../lib/invoice-cancel.mjs";
 import { accountLedger } from "../lib/accounts.mjs";
+import { auditLabel } from "../lib/audit-catalog.mjs";
+import { createAuditLog } from "../lib/audit-log.mjs";
 import { DIRECTIONS, EVENT_LABELS, INSTRUMENTS, STATUSES } from "../lib/cheques.mjs";
 import { isAllTimeStart, presetRange, statement } from "../lib/finance-report.mjs";
 import { methodLabel } from "../lib/pay-method.mjs";
-import { HttpError, limited, ok, readJson, sendBuffer, text } from "../lib/http.mjs";
+import { HttpError, limited, ok, parseJson, readJson, sendBuffer, text } from "../lib/http.mjs";
 import { roundMoney } from "../lib/money.mjs";
 import { shownColumns, shownRow } from "../lib/dataset.mjs";
 import { canUser } from "../lib/permissions.mjs";
@@ -3285,19 +3287,10 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
            WHERE (? = '' OR substr(created_at, 1, 10) >= ?) AND (? = '' OR substr(created_at, 1, 10) <= ?) ORDER BY created_at DESC LIMIT ?`,
           range.from, range.from, range.to, range.to, MAX_ROWS,
         );
-        const detail = json => {
-          try {
-            const value = JSON.parse(json || "{}");
-            return Object.entries(value)
-              .filter(([, item]) => item !== null && item !== undefined && item !== "" && typeof item !== "object")
-              .slice(0, 6)
-              .map(([key, item]) => `${key}: ${String(item).slice(0, 60)}`)
-              .join(" · ");
-          } catch {
-            return "";
-          }
-        };
-        return { subtitle: rangeText(range), headers: ["Zaman", "Kişi", "İşlem", "Nesne", "Ayrıntı"], types: ["", "", "", "", ""], rows: list.map(row => [stamp(row.createdAt), row.actorName, row.type, row.entityId, detail(row.payload)]), summary: [["Kayıt", String(list.length)]] };
+        // 2.5.7 K1: iç tür adı ve alan adları yerine Değişiklik Geçmişi'ndeki ad ve ayrıntı.
+        const log = createAuditLog({ store });
+        const lines = list.map(row => ({ ...row, payload: parseJson(row.payload) || {} }));
+        return { subtitle: rangeText(range), headers: ["Zaman", "Kişi", "İşlem", "Nesne", "Ayrıntı"], types: ["", "", "", "", ""], rows: lines.map(row => [stamp(row.createdAt), row.actorName, auditLabel(row.type, row.payload), log.subjectOf(row).kind, log.detailOf(row)]), summary: [["Kayıt", String(list.length)]] };
       },
     },
   ];

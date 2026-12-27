@@ -1,0 +1,133 @@
+// Destek Dosyası (2.5.7 K1): sorun incelemesi için Excel — Program Bilgisi, İşlem Geçmişi, Hata Kaydı. Müşteri adı, telefon, adres, vergi / kimlik no, IBAN, not ve açıklama GİRMEZ; ad yerine
+// kayıt numarası yazılır. Bu yüzden alanlar tek tek seçilir (izin yükü ve hata iletisi bütün olarak hiç aktarılmaz). Dosya hiçbir yere gönderilmez, yalnız indirilir.
+import os from "node:os";
+import { auditLabel } from "./audit-catalog.mjs";
+import { stampOf } from "./audit-log.mjs";
+import { parseJson } from "./http.mjs";
+import { buildXlsx } from "./xlsx-write.mjs";
+
+export const SUPPORT_ROWS_MAX = 50_000;
+export const SUPPORT_DAYS = 90;
+const RECORD_ID = /^[a-z][a-z-]{1,40}-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+const LOCAL_IP = /^(?:\d{1,3}(?:\.\d{1,3}){3}|[0-9a-f:]{3,39}|uzak)$/i;
+const moneyCell = value => new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
+const when = iso => {
+  const { day, time } = stampOf(iso);
+  return day ? `${day} ${time.replace(".", ":")}` : "";
+};
+
+/** Belge numarası yalnız numara biçimindeyse yazılır (kullanıcı kutuya ad ya da telefon yazmış olabilir): boşluksuz, en çok dört harf ve rakamlar; telefon, T.C. / vergi no ve IBAN biçimi yazılmaz. */
+export function safeDocumentNo(value) {
+  const raw = String(value ?? "").trim();
+  if (!/^(?:[A-ZÇĞİÖŞÜ]{1,4}[-/.]?\d{3}|\d)[\d/.-]{0,24}$/.test(raw)) return "";
+  const digits = raw.replace(/\D/g, "");
+  if (/^[A-Z]{0,3}\d{13}$/.test(raw)) return raw; // seri + yıl + sıra (SAT2026000000012)
+  return digits.length >= 10 || /^TR\d{2}/.test(raw) ? "" : raw;
+}
+// Yalnız veri taşımadığı biçiminden belli olan teknik iletiler (tablo / alan adı ve değişken adı); öbür iletinin metni yazılmaz, yeri (dosya:satır) yeter.
+const TECHNICAL = [
+  /^(?:UNIQUE|NOT NULL|FOREIGN KEY) constraint failed(?:: \w+\.\w+(?:, \w+\.\w+)*)?$/,
+  /^no such (?:table|column): [\w.]+$/,
+  /^database (?:or disk is full|is locked|disk image is malformed)$/,
+  /^disk I\/O error$/,
+  /^Cannot (?:read|set) properties of (?:undefined|null) \((?:reading|setting) '\w{1,40}'\)$/,
+  /^[\w.]{1,60} is not (?:a function|defined|iterable)$/,
+];
+export const technicalText = message => (TECHNICAL.some(pattern => pattern.test(String(message || ""))) ? String(message) : "");
+const codeText = value => (/^[A-Za-z][\w.-]{0,59}$/.test(String(value || "")) ? String(value) : "");
+const amountOf = payload => {
+  const value = payload.payable ?? payload.amount ?? (payload.amountMinor === undefined ? undefined : Number(payload.amountMinor) / 100) ?? (payload.grossMinor === undefined ? undefined : Number(payload.grossMinor) / 100) ?? payload.total;
+  return typeof value === "number" && Number.isFinite(value) ? moneyCell(value) : "";
+};
+
+/**
+ * @param {{ store: object, log: object, from?: string, to?: string, program: Array<[string, string | number]>, now: Date }} input  log: createAuditLog; program: Program Bilgisi satırları
+ */
+export function buildSupportFile({ store, log, from = "", to = "", program, now }) {
+  // Rastgele üretilmiş kimlik olduğu gibi; başka her değer (kayıt anahtarı, dosya / sekme adı) dosya içinde sıra numarası alır.
+  const numbers = new Map();
+  const recordNo = value => {
+    const id = String(value ?? "");
+    if (!id) return "";
+    if (RECORD_ID.test(id)) return id;
+    if (!numbers.has(id)) numbers.set(id, `Kayıt ${String(numbers.size + 1).padStart(5, "0")}`);
+    return numbers.get(id);
+  };
+  const users = new Map(store.all("SELECT id, username, display_name AS name FROM users").map(row => [row.id, row.name || row.username]));
+  // Bilinmeyen kullanıcı adıyla denenen girişte yazılan metin (yanlışlıkla parola olabilir) yazılmaz.
+  const account = (id, name) => (id === "system" ? "Sistem" : id === "anonymous" ? "Tanınmayan Giriş" : users.get(id) || (id ? name : ""));
+  const ipText = ip => (LOCAL_IP.test(String(ip || "")) ? String(ip) : "");
+  const history = log.all({ from, to }, SUPPORT_ROWS_MAX);
+  const counts = new Map();
+  for (const row of history.rows) if (row.payload.batch?.id && !row.payload.withDelete) counts.set(row.payload.batch.id, (counts.get(row.payload.batch.id) || 0) + 1);
+  const events = history.rows.map(row => ({
+    Zaman: when(row.createdAt),
+    "Kullanıcı Hesabı": account(row.actorId, row.actorName),
+    Bilgisayar: ipText(row.payload.ip),
+    İşlem: auditLabel(row.type, row.payload),
+    "Belge No": safeDocumentNo(row.payload.number ?? row.payload.serialNo ?? row.payload.no),
+    Tutar: amountOf(row.payload),
+    "Kayıt Numarası": recordNo(row.entityId),
+    "Cari Kayıt Numarası": recordNo(row.payload.accountId),
+    "Birlikte İşlenen": row.payload.batch?.id ? String(counts.get(row.payload.batch.id) || "") : "",
+  }));
+  const range = log.whereOf({ from, to });
+  const errors = store
+    .all(`SELECT * FROM error_log WHERE ${range.sql.replaceAll("created_at", "last_at")} ORDER BY last_at DESC, rowid DESC`, ...range.args)
+    .map(row => ({
+      "Son Zaman": when(row.last_at),
+      "İlk Zaman": when(row.first_at),
+      Adet: String(row.count),
+      Tür: row.kind === "refused" ? "Reddedilen Silme" : "Program Hatası",
+      "Kullanıcı Hesabı": account(row.actor_id, row.actor_name),
+      Bilgisayar: ipText(row.ip),
+      İstek: `${row.method} ${row.route}`.trim(),
+      Durum: String(row.status || ""),
+      "Hata Kodu": codeText(row.code),
+      Yer: String(row.place || ""),
+      "Teknik İleti": technicalText(row.message),
+      "Kayıt Numarası": row.entity_id ? row.entity_id.split("/").map(recordNo).join(" / ") : "",
+      Sürüm: String(row.version || ""),
+    }));
+  const info = [...program, ["İşlem Satırı", history.total], ...(history.total > events.length ? [["Dosyaya Sığmayan İşlem Satırı", history.total - events.length]] : []), ["Hata Kaydı Satırı", errors.length]];
+  const sheet = (name, columns, rows) => ({ name, columns, rows });
+  const buffer = buildXlsx(
+    [
+      sheet("Program Bilgisi", ["Bilgi", "Değer"], info.map(([Bilgi, Değer]) => ({ Bilgi, Değer: String(Değer ?? "") }))),
+      sheet("İşlem Geçmişi", ["Zaman", "Kullanıcı Hesabı", "Bilgisayar", "İşlem", "Belge No", "Tutar", "Kayıt Numarası", "Cari Kayıt Numarası", "Birlikte İşlenen"], events),
+      sheet("Hata Kaydı", ["Son Zaman", "İlk Zaman", "Adet", "Tür", "Kullanıcı Hesabı", "Bilgisayar", "İstek", "Durum", "Hata Kodu", "Yer", "Teknik İleti", "Kayıt Numarası", "Sürüm"], errors),
+    ],
+    { title: "Destek Dosyası", now },
+  );
+  return { buffer, events: events.length, errors: errors.length };
+}
+
+/** Program Bilgisi satırları: sürüm, veri sürümü, bilgisayar ve kayıt sayıları (ad ve unvan yok). */
+export function programInfo({ store, config, companyCode = "", licenseState = "", from = "", to = "", now }) {
+  const count = table => {
+    const found = store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = ?", table);
+    return found ? store.get(`SELECT COUNT(*) AS n FROM ${table}`).n : 0;
+  };
+  const day = iso => (iso ? iso.split("-").reverse().join(".") : "");
+  const lastBackup = parseJson(store.setting("backup.lastRestore", "") || "null", null);
+  return [
+    ["Program Sürümü", config.version || ""],
+    ["Veri Sürümü", store.get("PRAGMA user_version").user_version],
+    ["Şirket Kodu", companyCode],
+    ["Lisans Durumu", licenseState],
+    ["Hazırlanma Zamanı", when(now.toISOString())],
+    ["Tarih Aralığı", from || to ? `${day(from) || "başlangıç"} – ${day(to) || "bugün"}` : "Tümü"],
+    ["Bilgisayarın Saat Dilimi", Intl.DateTimeFormat().resolvedOptions().timeZone || ""],
+    ["İşletim Sistemi", `${os.type()} ${os.release()} ${os.arch()}`],
+    ["Çalışma Ortamı", process.version],
+    ["Son Geri Yükleme", lastBackup?.at ? when(lastBackup.at) : ""],
+    ["Kullanıcı", count("users")],
+    ["Cari", count("accounts")],
+    ["Fatura", count("invoices")],
+    ["Taksit Kartı", count("plans")],
+    ["Çek / Senet", count("cheques")],
+    ["Stok Ürünü", count("stock_items")],
+    ["Kasa Hareketi", count("cash_entries")],
+    ["Silinenler", count("trash")],
+  ];
+}
