@@ -605,7 +605,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
         const cardPrice = purchase && !input.reason && input.unitPrice > 0 && !(Number(previous.unitPrice) > 0) && !(Number(product.unitPrice) > 0);
         if (cardPrice) store.run("UPDATE stock_items SET unit_price = ?, updated_at = ? WHERE id = ?", input.unitPrice, now(), item.id);
         audit(user, "stock.move.updated", previous.id, { itemId: item.id, previous, ...input, finRef, ...(cardPrice ? { cardPrice } : {}) });
-        if (purchase && (input.reason || !samePrice(previous.unitPrice, input.unitPrice))) refreshCardPrices(store, [{ itemId: item.id, price: previous.unitPrice }], now());
+        if (purchase && (input.reason || !samePrice(previous.unitPrice, input.unitPrice))) refreshCardPrices(store, [{ itemId: item.id, price: previous.unitPrice, id: previous.id, at: previous.createdAt }], now());
         return { id: previous.id };
       },
     });
@@ -642,7 +642,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
         if (previous.reason === "return" && previous.pay === "account") cards = undoReturnCuts(user, previous.id, "Stok iadesi silindi");
         trash?.add({ kind: "stock-move", ref: previous.id, title: item.name, detail: `${previous.kind === "in" ? "Giriş" : "Çıkış"} ${qtyText(previous.qty)} ${item.unit}${previous.note ? ` · ${previous.note}` : ""}`, payload: { ...previous, itemId: item.id, itemName: item.name, unit: item.unit }, user });
         audit(user, "stock.move.deleted", previous.id, { itemId: item.id, itemName: item.name, ...previous });
-        if (previous.kind === "in" && !previous.reason && canUser(user, "stock.manage")) refreshCardPrices(store, [{ itemId: item.id, price: previous.unitPrice }], now());
+        if (previous.kind === "in" && !previous.reason && canUser(user, "stock.manage")) refreshCardPrices(store, [{ itemId: item.id, price: previous.unitPrice, id: previous.id, at: previous.createdAt }], now());
         return { id: previous.id };
       },
     });

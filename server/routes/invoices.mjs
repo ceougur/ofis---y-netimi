@@ -1439,7 +1439,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const after = linesOf(existing.id);
       // 2.5.7: belgeden çıkan, bedelsize dönen ya da fiyatı değişen kalemin eski fiyatı kartta kalmışsa kart yenilenir. İzde ürünün kendisi de durur (kalemin adı değişebilir).
       const afterPrices = new Map((stock()?.invoiceStock?.pricesOf(existing.id) || []).map(row => [row.itemId, row.price]));
-      const fallen = beforePrices.filter(row => !afterPrices.has(row.itemId) || !samePrice(afterPrices.get(row.itemId), row.price)).map(row => ({ ...row, at: existing.issuedAt }));
+      const fallen = beforePrices.filter(row => !afterPrices.has(row.itemId) || !samePrice(afterPrices.get(row.itemId), row.price)).map(row => ({ ...row, id: existing.id, at: existing.issuedAt }));
       const added = [...afterPrices.keys()].filter(itemId => !before.some(line => line.itemId === itemId));
       audit(user, "invoice.edited", existing.id, {
         number: existing.number,
@@ -3922,7 +3922,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       if (doc.kind === "sale_return" && doc.original?.archived && !sameReturn) captureArchivedHeld(invoiceId);
       // 2.2.0 (plan §4.3/4): POS komisyon faturası taslağı kaydedilince o ayın KDV'li kesinti ve iade satırları bu faturaya bağlanır (aynı işlem).
       if (id && !edit) bankModule?.()?.pos?.invoiceIssued?.(user, invoiceId);
-      if (!edit) audit(user, id ? "invoice.issued" : "invoice.created", invoiceId, { kind: doc.kind, number, accountId: doc.account.id, payable: c2(money.payable), currency: doc.currency, date: doc.date, originalId: doc.original?.id || "", payment: { cash: payment.cash.length, cheques: payment.cheques.length, endorse: payment.endorse.length, mode: payment.mode } });
+      // cardPrice (2.5.7): belge ürün kartının fiyat geçmişi tutulurken yazıldı (lib/stock-price.mjs).
+      if (!edit) audit(user, id ? "invoice.issued" : "invoice.created", invoiceId, { kind: doc.kind, number, accountId: doc.account.id, payable: c2(money.payable), currency: doc.currency, date: doc.date, originalId: doc.original?.id || "", payment: { cash: payment.cash.length, cheques: payment.cheques.length, endorse: payment.endorse.length, mode: payment.mode }, ...(doc.kind === "purchase" ? { cardPrice: true } : {}) });
       writeOffGuard?.check();
       return { id: invoiceId, number, ...(orderHeld ? { orderHeld } : {}) };
     } });

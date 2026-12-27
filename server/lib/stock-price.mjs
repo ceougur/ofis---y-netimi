@@ -68,7 +68,7 @@ function contextOf(store) {
 // o ürünler izde durur (samePrice; 2.5.7'den önceki yüklemede bilinmez).
 function importsOf(store) {
   return all(store, "SELECT rowid AS no, id, created_at AS at, payload_json AS payload FROM audit_events WHERE entity_id = 'import' AND type = 'stock.imported' ORDER BY rowid").map(({ no, payload, ...row }) => ({
-    ...row, same: parse(payload).samePrice || [], after: store.get("SELECT MAX(created_at) AS at FROM audit_events WHERE created_at <= ? AND rowid < ?", row.at, no)?.at || "",
+    ...row, same: parse(payload).samePrice || [], updated: Number(parse(payload).updated) || 0, after: store.get("SELECT MAX(created_at) AS at FROM audit_events WHERE created_at <= ? AND rowid < ?", row.at, no)?.at || "",
   }));
 }
 /**
@@ -85,7 +85,7 @@ export function importConfirms(store) {
   return itemId => bought.has(itemId) && !(seen.get(itemId) > bought.get(itemId));
 }
 
-/** Ürünün fiyat olayları (sırayla) ve tabanı. older / since: fiyat geçmişinin ilk satırından önce yazılıp üstüne yazılmış belgeler ve o satırın anı (yalnız devredilmemiş dosyada). */
+/** Ürünün fiyat olayları (sırayla) ve tabanı. older: fiyat geçmişi tutulmadan önce yazılıp üstüne yazılmış belgeler (yalnız devredilmemiş dosyada). */
 function timelineOf(store, itemId, context) {
   const { cut } = context;
   const card = price4(store.get("SELECT unit_price AS price FROM stock_items WHERE id = ?", itemId)?.price);
@@ -109,12 +109,12 @@ function timelineOf(store, itemId, context) {
     const traces = store.all("SELECT type, created_at AS at, payload_json AS payload FROM audit_events WHERE entity_id = ? AND type IN ('stock.in', 'stock.move.updated') ORDER BY rowid", move.id).map(row => ({ ...row, payload: parse(row.payload) }));
     const written = traces.find(row => row.type === "stock.in");
     const marks = traces.map(row => row.payload.cardPrice);
-    const event = { kind: "document", id: move.id, at: written?.at || move.at, price: price4(move.price), sure: marks.includes(true) };
+    const event = { kind: "document", id: move.id, at: written?.at || move.at, price: price4(move.price), sure: marks.includes(true), edited: traces.some(row => row.type === "stock.move.updated") };
     if (written && !event.sure) {
       const entered = Number(written.payload.unitPrice) || 0;
       if (marks.includes(false) || !(entered > 0)) continue;
       event.sure = samePrice(priceAt(written.at), entered);
-      if (!event.sure && !(written.at < history[0]?.at)) continue;
+      if (!event.sure && !(written.at < (history[0]?.at || context.start))) continue;
       event.overwritten = !event.sure;
     }
     events.push(event);
@@ -132,65 +132,69 @@ function timelineOf(store, itemId, context) {
     const base = cut.prices[itemId] ?? history.find(row => localDayOf(row.at) > cut.K)?.old ?? card;
     return { events: events.filter(event => localDayOf(event.at) > cut.K), base: price4(base) };
   }
+  // Fiyat geçmişi tutulmadan önceki belgeler (göç 61 öncesi): fiyatı tabanda durmayan belgenin üstüne sonradan yazılmıştır; hangi sırayla olduğu bilinmez, taban onlardan sonradır.
   const first = history[0];
-  if (!first) return { events, base: card };
-  // Fiyat geçmişi tutulmadan önceki belgeler (göç 61 öncesi): fiyatı o günkü kartta durmayan belgenin üstüne sonradan yazılmıştır; hangi sırayla olduğu bilinmez, taban onlardan sonradır.
-  const known = event => event.sure || event.at >= first.at || samePrice(event.price, first.old) || (event.kind === "document" && !event.overwritten && (event.edited || samePrice(event.price, first.next)));
-  return { events: events.filter(known), older: events.filter(event => !known(event)), base: first.old, since: first.at };
+  const start = first?.old ?? card;
+  const known = event => event.at >= first?.at || samePrice(event.price, start) || (event.kind === "document" && !event.overwritten && (event.edited || (first && samePrice(event.price, first.next))));
+  return { events: events.filter(known), older: events.filter(event => !known(event)), base: start };
 }
 
-/** Kartın duran belgelere göre fiyatı: { price, id, kind } ya da null (önceki fiyat bilinmiyor; kart olduğu gibi kalır). until: bu günün sonuna kadar yazılanlar. */
-function writtenPrice(store, itemId, context, { until = "" } = {}) {
+/**
+ * Kartın duran belgelere göre fiyatı: { price, id, kind } ya da null (önceki fiyat bilinmiyor; kart olduğu gibi kalır). until: bu günün sonuna kadar yazılanlar. fallen: çağıranın bildiği düşen
+ * belgeler ([{ id, at, price }]).
+ */
+function writtenPrice(store, itemId, context, { until = "", fallen = [] } = {}) {
   const inside = event => !until || localDayOf(event.at) <= until;
-  const { events, older = [], base, since = "" } = timelineOf(store, itemId, context);
+  const { events, older, base } = timelineOf(store, itemId, context);
   const last = events.findLast(inside);
   if (last) return last;
-  // Taban, geçmiş tutulmadan önce iptal edilmiş bir belgenin fiyatıysa ondan önceki belgeler okunur; onlar da yoksa doğrusu bilinmez.
-  const early = since ? fallenBefore(store, itemId, since).filter(row => samePrice(row.price, base)) : [];
+  // Taban, geçmiş tutulmadan önce yazılıp düşmüş bir belgenin fiyatıysa ondan önceki belgeler okunur; onlar da yoksa doğrusu bilinmez. Geçmiş tutulurken yazılıp satır bırakmayan belge kartı değiştirmemiştir.
+  const logged = row => Boolean(row.id && store.get("SELECT 1 AS found FROM audit_events WHERE entity_id = ? AND type IN ('stock.in', 'invoice.issued', 'invoice.created') AND instr(payload_json, '\"cardPrice\":') > 0", row.id));
+  const early = older ? [...fallenOfItem(store, itemId), ...fallen.filter(row => row.at)].filter(row => (!context.start || row.at < context.start) && samePrice(row.price, base) && !logged(row)).sort(byTime) : [];
   if (early.length) {
     const before = older.findLast(inside);
-    if (before) return before;
-    if (early.some(row => row.at < context.start)) return null;
+    // Aradaki eski Excel yüklemesi yazdığı fiyatları izde bırakmamıştır: taban ondan gelmiş olabilir, geçerli sayılır.
+    if (!before || !context.imports.some(row => row.updated > 0 && row.at > before.at && row.at < early.at(-1).at)) return before || null;
   }
   return { price: base, id: "", kind: "base" };
 }
 
 const trashedLines = row => {
   const { invoice = {}, lines = [], wasStatus = "" } = parse(row.payload);
-  return invoice.kind === "purchase" && wasStatus !== "draft" ? lines.filter(line => line.goods && line.qty > 0 && line.net > 0).map(line => ({ itemId: line.item_id, at: invoice.issued_at || "", price: linePrice(line.net, invoice.rate, line.qty) })) : [];
+  return invoice.kind === "purchase" && wasStatus !== "draft" ? lines.filter(line => line.goods && line.qty > 0 && line.net > 0).map(line => ({ id: invoice.id, itemId: line.item_id, at: invoice.issued_at || "", price: linePrice(line.net, invoice.rate, line.qty) })) : [];
 };
-const CANCELLED_LINES = `SELECT l.item_id AS itemId, l.net, l.qty, i.rate, i.issued_at AS at FROM invoice_lines l JOIN invoices i ON i.id = l.invoice_id
+const CANCELLED_LINES = `SELECT i.id, l.item_id AS itemId, l.net, l.qty, i.rate, i.issued_at AS at FROM invoice_lines l JOIN invoices i ON i.id = l.invoice_id
   WHERE i.status = 'cancelled' AND i.kind = 'purchase' AND l.goods = 1 AND l.item_id <> '' AND l.qty > 0 AND l.net > 0`;
-const cancelledLine = line => ({ itemId: line.itemId, at: line.at || "", price: linePrice(line.net, line.rate, line.qty) });
+const cancelledLine = line => ({ id: line.id, itemId: line.itemId, at: line.at || "", price: linePrice(line.net, line.rate, line.qty) });
 
-// Ürünün o andan önce yazılıp sonradan iptal edilen / silinen belgeleri.
-function fallenBefore(store, itemId, before) {
+// Ürünün iptal edilen / silinen belgeleri.
+function fallenOfItem(store, itemId) {
   const out = all(store, `${CANCELLED_LINES} AND l.item_id = ?`, itemId).map(cancelledLine);
   if (has(store, "trash")) for (const row of all(store, "SELECT kind, payload_json AS payload FROM trash WHERE kind IN ('invoice', 'stock-move') AND instr(payload_json, ?) > 0", itemId)) {
     if (row.kind === "invoice") out.push(...trashedLines(row).filter(line => line.itemId === itemId));
     else {
       const move = parse(row.payload);
-      if (move.itemId === itemId && move.kind === "in" && !move.reason) out.push({ itemId, at: move.createdAt || "", price: price4(move.unitPrice) });
+      if (move.itemId === itemId && move.kind === "in" && !move.reason) out.push({ id: move.id, itemId, at: move.createdAt || "", price: price4(move.unitPrice) });
     }
   }
-  return out.filter(row => row.at < before);
+  return out;
 }
-/** Duran belgesi kalmamış fiyatlar: iptal edilen ve silinen alışlar, silinen ya da düzeltilen girişler, Düzenle ile değişen kalemler. Dönüş: Map(ürün → [{ at, price }]). */
+/** Duran belgesi kalmamış fiyatlar: iptal edilen ve silinen alışlar, silinen ya da düzeltilen girişler, Düzenle ile değişen kalemler. Dönüş: Map(ürün → [{ id, at, price }]). */
 function fallenOf(store) {
   const out = new Map();
-  const add = ({ itemId, at, price }) => {
+  const add = ({ id = "", itemId, at, price }) => {
     if (!itemId || !(price > 0)) return;
     if (!out.has(itemId)) out.set(itemId, []);
-    out.get(itemId).push({ at: String(at || ""), price: price4(price) });
+    out.get(itemId).push({ id, at: String(at || ""), price: price4(price) });
   };
   if (has(store, "invoices")) for (const line of all(store, CANCELLED_LINES)) add(cancelledLine(line));
-  for (const row of all(store, "SELECT type, payload_json AS payload FROM audit_events WHERE type IN ('stock.move.deleted', 'stock.move.updated', 'invoice.deleted', 'invoice.edited')")) {
+  for (const row of all(store, "SELECT entity_id AS id, type, payload_json AS payload FROM audit_events WHERE type IN ('stock.move.deleted', 'stock.move.updated', 'invoice.deleted', 'invoice.edited')")) {
     const payload = parse(row.payload);
-    if (row.type.startsWith("invoice.")) (payload.stockPrices?.fallen || []).forEach(add);
+    if (row.type.startsWith("invoice.")) for (const line of payload.stockPrices?.fallen || []) add({ ...line, id: row.id });
     else {
       const before = row.type === "stock.move.deleted" ? payload : payload.previous || {};
       if (before.kind !== "in" || before.reason || (row.type === "stock.move.updated" && !payload.reason && samePrice(before.unitPrice, payload.unitPrice))) continue;
-      add({ itemId: payload.itemId, at: before.createdAt, price: Number(before.unitPrice) });
+      add({ id: row.id, itemId: payload.itemId, at: before.createdAt, price: Number(before.unitPrice) });
     }
   }
   // 2.5.7'den önce silinen faturanın kalemleri yalnız Silinenler'dedir.
@@ -199,15 +203,16 @@ function fallenOf(store) {
 }
 
 /**
- * Belgesi düşen ürünlerin kartları (fallen: [{ itemId, price }]): kart hâlâ düşen fiyatlardan birini taşıyorsa duran belgelere göre yeniden yazılır, değilse dokunulmaz.
+ * Belgesi düşen ürünlerin kartları (fallen: [{ itemId, price, id, at }]; belgenin kimliği ve yazıldığı an): kart hâlâ düşen fiyatlardan birini taşıyorsa duran belgelere göre yeniden yazılır, değilse dokunulmaz.
  * Belgenin etkisi geri alındıktan SONRA çağrılır.
  */
 export function refreshCardPrices(store, fallen, now) {
   let context = null;
   for (const itemId of new Set(fallen.map(row => row.itemId))) {
     const card = Number(store.get("SELECT unit_price AS price FROM stock_items WHERE id = ?", itemId)?.price) || 0;
-    if (!fallen.some(row => row.itemId === itemId && row.price > 0 && samePrice(row.price, card))) continue;
-    const written = writtenPrice(store, itemId, (context ||= contextOf(store)));
+    const rows = fallen.filter(row => row.itemId === itemId);
+    if (!rows.some(row => row.price > 0 && samePrice(row.price, card))) continue;
+    const written = writtenPrice(store, itemId, (context ||= contextOf(store)), { fallen: rows });
     if (written && !samePrice(written.price, card)) setCard(store, itemId, written.price, now);
   }
 }
@@ -244,7 +249,7 @@ export function correctedPricesAt(store, K, prices = historyPricesAt(store, K)) 
     if (!item) continue;
     const price = prices.has(itemId) ? prices.get(itemId) : Number(item.price) || 0;
     if (!rows.some(row => localDayOf(row.at) <= K && samePrice(row.price, price))) continue;
-    const written = writtenPrice(store, itemId, context, { until: K });
+    const written = writtenPrice(store, itemId, context, { until: K, fallen: rows });
     if (written && !samePrice(written.price, price)) out.set(itemId, written.price);
   }
   if (saved.K === K) for (const [itemId, price] of Object.entries(saved.prices)) out.set(itemId, price);
