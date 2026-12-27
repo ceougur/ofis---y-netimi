@@ -71,6 +71,16 @@ export function probeWritableDb(db, ms = 150) {
 }
 export const isLockError = error => /database is locked|database table is locked|SQLITE_BUSY|SQLITE_LOCKED/i.test(`${error?.code || ""} ${error?.message || ""}`) || [5, 6].includes(Number(error?.errcode) & 0xff);
 
+/** Hata disk dolduğu için mi (SQLite'ın iletisi / kodu ya da işletim sisteminin ENOSPC'si). */
+export const isDiskFull = error => error?.code === "SQLITE_FULL" || (Number(error?.errcode) & 0xff) === 13 || /disk is full|ENOSPC/i.test(`${error?.code || ""} ${error?.message || ""}`);
+/** 2.5.7 B15: kaydı engelleyen iki bilinen nedenin kullanıcıya giden cümlesi (disk dolu, dosya uzun süre kilitli); başka hatada null. write: istek yazma isteği mi. */
+export function storageFailure(error, { write = true } = {}) {
+  const done = write ? "işlem kaydedilmedi" : "işlem yapılamadı";
+  if (isDiskFull(error)) return { code: "disk-full", message: `Sunucu bilgisayarın diskinde yer kalmadı; ${done}. Diskte yer açıp yeniden deneyin.` };
+  if (isLockError(error)) return { code: "db-busy", message: `Şirketin veri dosyası şu anda başka bir işlem ya da program tarafından kullanılıyor; ${done}. Birkaç saniye sonra yeniden deneyin.` };
+  return null;
+}
+
 export function createStore(db) {
   const cache = new Map();
   const prepare = sql => {

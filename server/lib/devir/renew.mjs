@@ -54,7 +54,7 @@ const minorOf = value => Math.round((Number(value) || 0) * 100);
 
 // Farka girmeyen tablolar: türetilmiş (donmuş defter, Mutabakat Günlüğü), iz / anahtar (denetim izi, istek anahtarı), çöp kutusu (oturumda silmenin izi bugünün tarihiyle — K sonrası sayılırdı),
 // ürün fiyat geçmişi (kartı izler; K'deki fiyat geçmişten okunur), ortak katman (O sınıfı). Ayarlar ayrı (yeni yıla taşınmaz; raporda listelenir).
-const DIFF_SKIP = new Set(["audit_events", "integrity_log", "request_keys", "ledger_snapshots", "ledger_snapshot_runs", "ledger_valuation_cards", "edoc_usage", "edoc_usage_meta", "edoc_usage_defter", "backup_meta", "trash", "deleted_records", "source_snapshots", "stock_price_history", "settings", "chat_conversations", "chat_members", "chat_messages", "message_sends", "wa_batches", "wa_jobs", "wa_job_pdfs"]);
+const DIFF_SKIP = new Set(["audit_events", "error_log", "integrity_log", "request_keys", "ledger_snapshots", "ledger_snapshot_runs", "ledger_valuation_cards", "edoc_usage", "edoc_usage_meta", "edoc_usage_defter", "backup_meta", "trash", "deleted_records", "source_snapshots", "stock_price_history", "settings", "chat_conversations", "chat_members", "chat_messages", "message_sends", "wa_batches", "wa_jobs", "wa_job_pdfs"]);
 // A sınıfının yeni yılda HER ZAMAN duran tabloları (budanmaz): D gibi birleştirilir, devrin işaret sütunları karşılaştırmaya girmez.
 const NEVER_PRUNED = new Set(["plans", "plan_items"]);
 // Devrin yeni yıl dosyasında değiştirdiği sütunlar (karşılaştırmada sayılmaz; geri dönüş ayrıca).

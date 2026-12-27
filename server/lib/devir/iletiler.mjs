@@ -690,7 +690,9 @@ const DEVIR_GERI_AL_NEDENLERI = Object.freeze({
   }),
   "disk-dolu": ({ gerekBayt = 0, bosBayt = null } = {}) => ({
     baslik: "Diskte Yer Yok",
-    neOldu: `Devri geri almak için diskte en az ${fileSize(gerekBayt)} boş yer gerekiyor${bosBayt !== null && bosBayt !== undefined ? `, ${fileSize(bosBayt)} var` : ""}`,
+    neOldu: gerekBayt
+      ? `Devri geri almak için diskte en az ${fileSize(gerekBayt)} boş yer gerekiyor${bosBayt !== null && bosBayt !== undefined ? `, ${fileSize(bosBayt)} var` : ""}`
+      : "Devri geri alma hazırlanırken diskte yer kalmadı",
     neden: "Geri alma devir öncesi yedeği hazırlamak ve şirketin şu anki dosyasının güvenlik kopyasını almak için yer ister; yer yetmezse yarım kalır, bu yüzden başlatılmadı",
     neYapmali: ["Programın kurulu olduğu diskte yer açın", "Devri geri almayı yeniden başlatın"],
     nereye: DEVIR_TARGETS.yilSonuDevri,

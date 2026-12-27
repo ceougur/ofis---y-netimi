@@ -46,7 +46,7 @@ export const APPLY_RULES = Object.freeze({
   chat_conversations: { arsiv: "aynen", yeniYil: "aynen" }, chat_members: { arsiv: "aynen", yeniYil: "aynen" }, chat_messages: { arsiv: "aynen", yeniYil: "aynen" },
   dataset_rows: { arsiv: "aynen", yeniYil: "aynen" }, dataset_imports: { arsiv: "aynen", yeniYil: "aynen" }, free_sheets: { arsiv: "aynen", yeniYil: "aynen" }, free_rows: { arsiv: "aynen", yeniYil: "aynen" },
   free_cells: { arsiv: "aynen", yeniYil: "aynen" }, free_history: { arsiv: "aynen", yeniYil: "aynen" }, plan_groups: { arsiv: "aynen", yeniYil: "aynen" }, accounts: { arsiv: "aynen", yeniYil: "aynen" },
-  stock_items: { arsiv: "aynen", yeniYil: "aynen" }, audit_events: { arsiv: "aynen", yeniYil: "aynen" }, integrity_log: { arsiv: "aynen", yeniYil: "aynen" }, edoc_usage: { arsiv: "aynen", yeniYil: "aynen" },
+  stock_items: { arsiv: "aynen", yeniYil: "aynen" }, audit_events: { arsiv: "aynen", yeniYil: "aynen" }, error_log: { arsiv: "aynen", yeniYil: "aynen" }, integrity_log: { arsiv: "aynen", yeniYil: "aynen" }, edoc_usage: { arsiv: "aynen", yeniYil: "aynen" },
   edoc_usage_meta: { arsiv: "aynen", yeniYil: "aynen" }, einvoice_inbox: { arsiv: "aynen", yeniYil: "aynen" }, invoice_repeats: { arsiv: "aynen", yeniYil: "aynen" },
   message_sends: { arsiv: "anonim", yeniYil: "aynen" }, wa_batches: { arsiv: "aynen", yeniYil: "aynen" }, wa_jobs: { arsiv: "anonim", yeniYil: "aynen" }, wa_job_pdfs: { arsiv: "anonim", yeniYil: "aynen" },
   maliyet_sekmeler: { arsiv: "aynen", yeniYil: "aynen" }, maliyet_kartlar: { arsiv: "aynen", yeniYil: "aynen" }, maliyet_satirlar: { arsiv: "aynen", yeniYil: "aynen" },
@@ -163,8 +163,7 @@ export function checkFreeSpace({ dir, need, free = null }) {
   }
   return { ok: available >= need, free: available, need };
 }
-/** Hata disk dolduğu için mi (SQLite'ın iletisi / kodu ya da işletim sisteminin ENOSPC'si). */
-export const isDiskFull = error => error?.code === "SQLITE_FULL" || error?.errcode === 13 || /disk is full|ENOSPC/i.test(`${error?.code || ""} ${error?.message || ""}`);
+export { isDiskFull } from "../db.mjs";
 
 /**
  * TEK tutarlı kopya ve ondan iki çalışma dosyası (tasarım §4.1 adım 3; G1.3 canlı dosya değişmez). openReadOnly: (yol) → salt okunur bağlantı (canlının VACUUM INTO'su; WAL anlık

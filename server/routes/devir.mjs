@@ -641,7 +641,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       entry.state = "done";
     } catch (error) {
       // Durum EN SONDA "stopped" olur (kopyalar silinip canlının özeti yeniden okunduktan sonra) — yoklayan istemci yarım sonuç görmez.
-      const kod = error?.devirNeden || "beklenmeyen";
+      const kod = error?.devirNeden || (isDiskFull(error) ? "disk-dolu" : "beklenmeyen"); // B16: iş parçacığının dışında dolan disk de adıyla
       if (!error?.devirNeden && !error?.devirTakas) log?.warn?.(`Devir (${entry.mode === "takas" ? "takas" : "kuru koşu"}) tamamlanamadı (${company.code}): ${error?.stack || error?.message || error}`);
       const ayrinti = error?.ayrinti || {};
       if (error?.devirTakas) entry.nedenler.push(devirTakasIletisi(error.devirTakas, ayrinti));
@@ -1184,7 +1184,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
   }
   // Geri yükleme OLMADAN durma: canlı aynen (özetle denetlenir); günlük silinir; 001'in hazırlığı geri alınır.
   async function stopUndo(entry, { error, st, livePath, dataDir }) {
-    const kod = error?.geriAlNeden || (error?.code === "maintenance-busy" ? "geri-al-suruyor" : "beklenmeyen");
+    const kod = error?.geriAlNeden || (error?.code === "maintenance-busy" ? "geri-al-suruyor" : isDiskFull(error) ? "disk-dolu" : "beklenmeyen");
     if (!error?.geriAlNeden) log?.warn?.(`Devri geri alma tamamlanamadı (${entry.label}): ${error?.stack || error?.message || error}`);
     try {
       if (st.staged && backups.pendingRestore?.()?.geriAl?.id === entry.id) backups.cancelRestore();
@@ -1613,6 +1613,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       else await renewSwap(job, { company, admin, dataDir, livePath, year, raporJson, ops, hooks, st });
       job.state = "done";
     } catch (error) {
+      if (!st.takas && !error?.devirNeden && !error?.devirTakas && isDiskFull(error)) error.devirNeden = "disk-dolu"; // B16
       const kod = RENEW_STOP[error?.devirNeden] || renewTakasKod(error?.devirTakas);
       if (!kod) log?.warn?.(`Devri Yenile tamamlanamadı (${job.label}): ${error?.stack || error?.message || error}`);
       const ayrinti = error?.ayrinti || {};

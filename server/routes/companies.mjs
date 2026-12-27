@@ -5,23 +5,12 @@ import { HttpError, limited, ok, readJson, sendBuffer, text } from "../lib/http.
 import { roundMoney } from "../lib/money.mjs";
 import { tablePdf, tl } from "../lib/report-pdf.mjs";
 import { buildXlsx } from "../lib/xlsx-write.mjs";
+import { backupFailureReason } from "../lib/backup.mjs";
 import { separateCompany } from "../lib/company-separate.mjs";
 import { systemClock } from "../lib/clock.mjs";
 import { canUser } from "../lib/permissions.mjs";
 import { K10_LABELS } from "../lib/bank/accounts.mjs";
 
-// 2.4.9 S1 tur 1: silme öncesi yedek hatasının kullanıcıya giden Türkçe nedeni (SQLite birincil sonuç kodu = errcode & 0xff; dosya sistemi error.code).
-// Bilinen nedenlerde yalnız Türkçe metin; bilinmeyende ham ileti ardından. Ham ileti audit'te (backupError) ve sunucu günlüğünde kalır.
-export function backupFailureReason(error) {
-  const primary = Number(error?.errcode) & 0xff;
-  const code = String(error?.code || "");
-  if (primary === 11 || primary === 26) return "veri dosyası bozuk";
-  if (primary === 13 || code === "ENOSPC") return "disk dolu";
-  if (primary === 5 || primary === 6 || code === "EBUSY") return "dosya başka bir programca kullanılıyor";
-  if (code === "EACCES" || code === "EPERM") return "yedek klasörüne yazma izni yok";
-  const raw = error?.message || String(error || "");
-  return raw ? `beklenmeyen hata: ${raw}` : "beklenmeyen hata";
-}
 
 export function registerCompanyRoutes(router, { store, auth, audit, companies, appFor, resetData, config, events, backups, closeCompany, busyCompanies, withCompanyDb, log, closeLive, now: clock = systemClock }) {
   const requireManage = req => auth.requirePermission(req, "system.manage");

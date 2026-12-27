@@ -3,6 +3,7 @@ import { createServer } from "node:http";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import path from "node:path";
 import { createAudit } from "./lib/audit.mjs";
+import { createErrorLog } from "./lib/error-log.mjs";
 import { createAccess } from "./lib/access.mjs";
 import { createAuth } from "./lib/auth.mjs";
 import { createRecovery } from "./lib/recovery.mjs";
@@ -17,7 +18,7 @@ import { createProfileService } from "./lib/profile.mjs";
 import { createAnalysisRunner } from "./lib/insight/worker.mjs";
 import { createAlertScheduler } from "./lib/alerts.mjs";
 import { createLicenseService } from "./lib/license.mjs";
-import { createStore, openDatabase } from "./lib/db.mjs";
+import { createStore, openDatabase, storageFailure } from "./lib/db.mjs";
 import { HttpError, SECURITY_HEADERS, assertSameOrigin, fail, ok, send } from "./lib/http.mjs";
 import { createLogger } from "./lib/logger.mjs";
 import { LATEST_VERSION, SCHEMA_AHEAD_CODE, SCHEMA_AHEAD_MESSAGE, isSchemaAhead, runMigrations } from "./lib/migrations.mjs";
@@ -378,6 +379,8 @@ function buildApp(overrides, opening) {
   // BS-7: yeni şemalı şirkette Değişiklik Geçmişi'ne (audit_events) yazılmaz — yalnız okuma yapılır; dışa aktarma / giriş izi o sürede tutulmaz.
   // 2.5.0 D2: arşivde ve bakım kipinde de yazılmaz (bakımda giriş izi tutulmaz; takasla zaten kaybolurdu — tasarım notu §5.2).
   const audit = createAudit(store, { now: config.now, canWrite: () => !writeGate && !inMaintenance() });
+  // 2.5.7 K1: Hata Kaydı işlem geçmişiyle aynı kapıdan (yeni şemalı şirkette, arşivde ve bakımda yazılmaz).
+  const errorLog = createErrorLog(store, { now: config.now, canWrite: () => !writeGate && !inMaintenance(), version: config.version });
   // Merkezi para yazımı (v2.1.0; lib/bank/post.mjs, plan §3.3 K6): bank.post + para yazımı denetimi (K6) bu şirketin store'unda.
   const bank = createBank({ store, now: config.now, log, strict: config.moneyStrict, requests: createIdempotency({ store, now: config.now }), audit });
   // Roller ve etkin yetkiler (v2.0.10): yerleşik 4 rol + ofisin tanımladığı roller + kişiye özel ekle/çıkar.
@@ -533,7 +536,7 @@ function buildApp(overrides, opening) {
     closeLive,
     writeLock,
     canWriteInBackground,
-    config, log, store, bank, auth, access, recovery, audit, clientState, startedAt, supervisorLink, events, chat, chatArchive, dataset, profile, license, free, trash, companies, companyId, company: () => companies.get(companyId),
+    config, log, store, bank, auth, access, recovery, audit, errorLog, clientState, startedAt, supervisorLink, events, chat, chatArchive, dataset, profile, license, free, trash, companies, companyId, company: () => companies.get(companyId),
     // İş saati (v2.1.0; lib/clock.mjs): modüller "bugün"ü ve zaman damgalarını buradan okur (config.now; testlerde sahte saat).
     now: config.now,
     // Tek kaynak (v2.1.0, K5; lib/bank/money-lines.mjs): Kasa, Banka ve POS, ANLIK DURUM ve Ana Defter'in beklenenleri buradan okur.
@@ -858,6 +861,16 @@ function buildApp(overrides, opening) {
   async function handle(req, res) {
     const url = new URL(req.url || "/", "http://localhost");
     const pathname = url.pathname;
+    let matched = null;
+    const noteError = error => {
+      let user = null;
+      try {
+        user = auth.currentUser(req);
+      } catch {
+        // oturum okunamadı: hata yine kişisiz yazılır
+      }
+      errorLog.record(error, { user, method: req.method, route: matched?.pattern || "", entity: Object.values(matched?.params || {}).join("/") });
+    };
     try {
       if (pathname.startsWith("/api/")) {
         if (!["GET", "HEAD"].includes(req.method)) {
@@ -867,7 +880,7 @@ function buildApp(overrides, opening) {
           assertSchemaWritable(pathname);
           assertNotInMaintenance(pathname);
         }
-        const matched = router.match(req.method, pathname);
+        matched = router.match(req.method, pathname);
         if (!matched) throw new HttpError(404, "Endpoint bulunamadı.");
         if (matched.methodNotAllowed) throw new HttpError(405, "Bu yöntem desteklenmiyor.");
         if (archiveGate && req.method === "GET") archiveFlagsOff(res);
@@ -885,6 +898,7 @@ function buildApp(overrides, opening) {
       send(res, 404, { ok: false, error: "Sayfa bulunamadı." });
     } catch (error) {
       if (error instanceof HttpError) {
+        noteError(error);
         const headers = error.extra?.retryAfter ? { "retry-after": String(error.extra.retryAfter) } : {};
         if (res.headersSent) return res.end();
         return send(res, error.status, { ok: false, error: error.message, ...error.extra }, headers);
@@ -898,7 +912,11 @@ function buildApp(overrides, opening) {
         return send(res, 503, { ok: false, error: ileti.metin, code: MAINTENANCE_CODE, maintenance: entry, ileti }, { "retry-after": "30" });
       }
       log.error(`API hatası ${req.method} ${pathname}`, error);
+      noteError(error);
       if (res.headersSent) return res.end();
+      // B15: disk dolu ve uzun kilit nedenini söyler; öbür beklenmeyen hatada ham ileti kullanıcıya gitmez.
+      const known = storageFailure(error, { write: !["GET", "HEAD"].includes(req.method) });
+      if (known) return fail(res, 500, known.message, { code: known.code });
       fail(res, 500, "Sunucu işlemi tamamlayamadı.");
     }
   }
@@ -1280,6 +1298,7 @@ function buildApp(overrides, opening) {
     context.mobileSync?.izle(req, res); // 2.4.7 M3: başarılı yazma → özet tetiği
     dispatch(req, res).catch(error => {
       log.error("Beklenmeyen hata", error);
+      errorLog.record(error, { method: req.method });
       if (!res.headersSent) send(res, 500, { ok: false, error: "Sunucu işlemi tamamlayamadı." }, SECURITY_HEADERS);
     });
   });
@@ -1447,7 +1466,7 @@ function buildApp(overrides, opening) {
   // korunur (sıfırlamadan sonra numara yeniden kullanılmaz).
   // 2.4.8 W2: WhatsApp Business API gönderimleri (wa_batches, wa_jobs) mesaj geçmişi gibi hareketle silinir; süren toplu gönderim makine defterinde de durdurulur
   // (sıfırlanan şirkette eski iş dirilmez; 24 saat sayacı ve aylık sayım defterde kalır).
-  const MOVEMENT_TABLES = ["cash_entries", "payments", "account_entries", "stock_moves", "invoice_offsets", "invoice_repeats", "invoice_lines", "invoices", "einvoice_inbox", "plan_entries", "plan_items", "plan_imports", "plans", "cheque_events", "cheques", "integrity_log", "message_sends", "wa_job_pdfs", "wa_jobs", "wa_batches", "trash", "audit_events",
+  const MOVEMENT_TABLES = ["cash_entries", "payments", "account_entries", "stock_moves", "invoice_offsets", "invoice_repeats", "invoice_lines", "invoices", "einvoice_inbox", "plan_entries", "plan_items", "plan_imports", "plans", "cheque_events", "cheques", "integrity_log", "message_sends", "wa_job_pdfs", "wa_jobs", "wa_batches", "trash", "audit_events", "error_log",
     "fin_events", "bank_lines", "pos_sales", "pos_items", "cheque_collections", "bank_statements", "bank_statement_lines", "bank_matches", "bank_plans", "bank_jobs", "request_keys",
     // 2.5.0 Ç3: "ledger_snapshots" (2.1.0'dan beri bu listedeydi) çıkarıldı — donmuş defter silme tetikleyicisi bu döngüyü düşürürdü; clearSnapshots siler (aşağıda).
     // 2.3.0 İz 1 (plan §3.11b/4 "Şirket Verisini Sıfırla listeleri"): şüpheli alacak kayıtları ve karşılıkları hareketle silinir.

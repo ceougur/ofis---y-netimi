@@ -181,6 +181,19 @@ export function createBackup(db, backupDir, { label = "", keep = 30, company = n
   return { name, path: target, size: statSync(target).size, folder: path.basename(backupDir), company: company ? { id: company.id, code: company.code, name: company.name } : null, identity };
 }
 
+// 2.4.9 S1 tur 1: yedek hatasının kullanıcıya giden Türkçe nedeni (SQLite birincil sonuç kodu = errcode & 0xff; dosya sistemi error.code). 2.5.7 B14: elle yedekte de.
+// Bilinen nedenlerde yalnız Türkçe metin; bilinmeyende ham ileti ardından. Ham ileti audit'te (backupError) ve sunucu günlüğünde kalır.
+export function backupFailureReason(error) {
+  const primary = Number(error?.errcode) & 0xff;
+  const code = String(error?.code || "");
+  if (primary === 11 || primary === 26) return "veri dosyası bozuk";
+  if (primary === 13 || code === "ENOSPC") return "disk dolu";
+  if (primary === 5 || primary === 6 || code === "EBUSY") return "dosya başka bir programca kullanılıyor";
+  if (code === "EACCES" || code === "EPERM") return "yedek klasörüne yazma izni yok";
+  const raw = error?.message || String(error || "");
+  return raw ? `beklenmeyen hata: ${raw}` : "beklenmeyen hata";
+}
+
 // Yedekteki defter kopyası (geri yüklemede app.mjs syncUsageOf yalnız BİRLEŞTİRİR: INSERT OR IGNORE). Şirketin canlı dosyasında bu tablo yalnız geri yüklenen yedekten gelir.
 // Tablo adı SQL metinlerinde açık yazılır (kaynak tarayan K6 statik denetimi şablon tablo adını tanımaz). USAGE_BACKUP_TABLE okuma tarafı için.
 export const USAGE_BACKUP_TABLE = "edoc_usage_defter";

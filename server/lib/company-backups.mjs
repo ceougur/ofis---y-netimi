@@ -19,10 +19,10 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameS
 import { copyFile as copyFileAsync } from "node:fs/promises";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { BACKUP_META_TABLE, BACKUP_NAME, compareBackups, companyFolderName, createBackup, listBackups, parseBackupName, readBackupIdentity } from "./backup.mjs";
+import { BACKUP_META_TABLE, BACKUP_NAME, backupFailureReason, compareBackups, companyFolderName, createBackup, listBackups, parseBackupName, readBackupIdentity } from "./backup.mjs";
 import { REGISTRY_COPY, ROOT_COMPANY_ID, readRegistryFile } from "./companies.mjs";
 import { resolveDbPath } from "./db-path.mjs";
-import { createStore, openDatabase } from "./db.mjs";
+import { createStore, isDiskFull, openDatabase } from "./db.mjs";
 import { HttpError } from "./http.mjs";
 import { LATEST_VERSION, runMigrations } from "./migrations.mjs";
 import { readDevirYears } from "./devir/archives.mjs";
@@ -420,7 +420,8 @@ export function createCompanyBackups({ registry, dataDir, keep = 30, log = null,
         return result ? { ...result, companyId: company.id } : { companyId: company.id, company: identityOf(company), error: "Şirketin veri dosyası bulunamadı." };
       } catch (error) {
         log?.error?.(`Yedek alınamadı (${labelOf(company)})`, error);
-        return { companyId: company.id, company: identityOf(company), error: error.message, code: error.extra?.code || "" };
+        // 2.5.7 B14: neden Türkçe (backupFailureReason); ham ileti yalnız sunucu günlüğünde.
+        return { companyId: company.id, company: identityOf(company), error: error instanceof HttpError ? error.message : backupFailureReason(error), code: error.extra?.code || (isDiskFull(error) ? "disk-full" : "") };
       }
     });
   }
