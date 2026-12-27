@@ -4359,7 +4359,9 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const query = listQuery(url.searchParams);
     const data = list(user, query, { offset, limit });
     const kalemler = query.pay === "open" && query.account && query.side && !offset ? devirItemsOf(query.account, query.side) : [];
-    ok(res, { ...data, offset, limit, hasMore: offset + limit < data.total, restoreNotice: restoreNotice(user), ...(kalemler.length ? { devirKalemleri: kalemler } : {}) });
+    // Cari kartının "faturası arşivdedir" cümlesi: devrin son günü bu listeyi okuyabilen her role gelir (dönem kilidi isteği Avukat'a kapalı). Devredilmemiş dosyada alan yok.
+    const devirBase = period?.devirBase?.() || "";
+    ok(res, { ...data, offset, limit, hasMore: offset + limit < data.total, restoreNotice: restoreNotice(user), ...(kalemler.length ? { devirKalemleri: kalemler } : {}), ...(devirBase ? { devirBase } : {}) });
   });
   // 2.5.2 D4c TUR 2 (D (6); BM-D4A2-1 (2)): Kapatılacak Fatura / Mahsup Et seçicisinin listesine devrin yazdığı fatura KALEMLERİ (devirli dosyada ≤K açık faturanın yeni yıldaki karşılığı;
   // eski faturanın numarası, tarihi, vadesi ve KALANI). Seçilince bağ kaleme kurulur (D4a TUR 3 / B1). Yalnız ayrı alan (devirKalemleri) — fatura listesi ve devirsiz dosyanın yanıtı AYNEN.
