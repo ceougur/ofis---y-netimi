@@ -1,5 +1,6 @@
 // Uzun mutabakat koşusu: npm run test:mutabakat -- --islem 5000 --tohum 7 --her 1 --tohumlar 3
 // 2.2.0: POS ekseni açık (motor bir POS tanımlar, POS tahsilatı/iadesi/silme); --pos-yok ile 2.1.0 sırası.
+// 2.5.7: iade yolları açık (peşin + taksitli satış, iade parasının geri verilmesi, stok kartından alıştan iade); --iade-yollari-yok ile 2.5.6 sırası.
 // Geçici bir veritabanında programı başlatır, dört çekirdeği (Kasa, Stok, Cari, Taksit) rastgele ama tekrarlanabilir
 // işlemlerle sürer, her işlemden sonra (--her N: her N işlemde bir) bağımsız modelle ve programın mutabakat kapısıyla
 // karşılaştırır. Uyuşmazlıkta çıkış kodu 1 ve hangi işlemde, hangi hesapta, ne kadar fark olduğu yazılır.
@@ -25,7 +26,7 @@ for (let seed = firstSeed; seed < firstSeed + seeds; seed++) {
   const started = performance.now();
   try {
     const admin = await loginAdmin(server);
-    const report = await runReconciliation({ client: admin, seed, operations, verifyEvery: every, burst, pos: !process.argv.includes("--pos-yok"), sigmaOf: sigmaReader(server), log: line => console.log(line) });
+    const report = await runReconciliation({ client: admin, seed, operations, verifyEvery: every, burst, pos: !process.argv.includes("--pos-yok"), iadeYollari: !process.argv.includes("--iade-yollari-yok"), sigmaOf: sigmaReader(server), log: line => console.log(line) });
     const seconds = (performance.now() - started) / 1000;
     const ms = report.integrityMs.slice().sort((a, b) => a - b);
     console.log(`\nTohum ${seed}: ${report.operations} işlem, ${report.checks} doğrulama, ${report.rejectedAsExpected} beklenen ret (eksiye düşürme / aşım), eşzamanlı ${report.burst?.requests || 0} istek · ${seconds.toFixed(1)} sn`);
@@ -35,6 +36,8 @@ for (let seed = firstSeed; seed < firstSeed + seeds; seed++) {
     console.log(`  Fatura: ${JSON.stringify(report.invoices)} · seriler ${JSON.stringify(report.invoiceSeries || {})} · tekil ETTN ${report.ettn ?? "-"}`);
     console.log(`  Kilitliyken iadesi yazılmış faturayı içine alabilecek Mevcut Borç kartına tahsilat: ${report.heldCover.candidates} aday, ${report.heldCover.shown} tanesinde sınır görünen Kalan`);
     console.log(`  Birden çok Mevcut Borç kartında fatura iptaliyle küçülme: ${report.coverCancel.cut} kez, ${report.coverCancel.adopted} tanesinde programın sayısı sınırlar içinde benimsendi (kuruşu kuruşuna karşılaştırılamadı)`);
+    console.log(`  Birden çok Mevcut Borç kartında stok iadesiyle küçülme: ${report.coverReturn.cut} kez, ${report.coverReturn.adopted} tanesi ölçülemedi (iadenin kapattığı borçtaki para başka karta kaydı; programın sayısı sınırlar içinde benimsendi)`);
+    console.log(`  İade yolları (kabul edilen): ${JSON.stringify(report.iadeYollari)}`);
     console.log(`  Mutabakat kapısı süresi: ortanca ${ms[Math.floor(ms.length / 2)] ?? 0} ms, en çok ${ms.at(-1) ?? 0} ms`);
     if (report.mismatches.length) {
       failed += 1;
