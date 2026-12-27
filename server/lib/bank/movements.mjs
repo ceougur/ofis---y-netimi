@@ -33,6 +33,8 @@ const STATUS_FILTERS = new Set(["", "active", "reversed", "cancelled", "all"]);
 const DIRS = new Set(["", "in", "out"]);
 export const LIMIT_DEFAULT = 50;
 export const LIMIT_MAX = 200;
+/** Kaydın masraf türü ayarlarda artık yok (kaldırılmış ya da adı değişmiş): Düzelt formundaki anahtarı. */
+export const STORED_FEE_TYPE = "kayittaki-tur";
 const COLS = "e.id, e.no, e.type, e.date, e.value_date, e.status, e.direction, e.try_minor, e.amount_minor, e.currency, e.method, e.party_id, e.invoice_id, e.bank_ref, e.counter_ref, e.reversal_of, e.reversed_by, e.description, e.reference, e.src_table, e.src_id, e.origin, e.created_by, e.created_at";
 // Modül olayının satırının yeri: İşlem Kartı'nda kaynak ve "nereden düzeltilir" nedeni.
 const SOURCE_LABELS = Object.freeze({
@@ -121,6 +123,8 @@ export function createBankMovements({ store, money, accounts, ledger, period, no
     return pos?.name || "";
   };
   const lockDate = () => period?.lockedUntil?.() || "";
+  // Masraf türü ayarlardan kaldırılmış ya da adı değişmişse kaydın kendi türü (STORED_FEE_TYPE) korunur; Düzelt formu onu "EFT" gibi başka türe çevirmez.
+  const feeTypeKeyOf = name => feeTypes().find(type => type.name === name)?.key || (name ? STORED_FEE_TYPE : "");
   const feeTypes = () => {
     try {
       return accounts.settings.read().fee.types || [];
@@ -226,20 +230,19 @@ export function createBankMovements({ store, money, accounts, ledger, period, no
   /** Masraf bilgisi (Masraf fişi): matrah, vergi, toplam, hesap, masraf türü; KDV'li masrafta faturadan. */
   function feeInfo(event, lines) {
     if (event.type !== "fee") return null;
-    const types = feeTypes();
     if (isFeeHeader(event)) {
       const invoice = invoiceOf(event.invoice_id);
       const line = invoice ? store.get("SELECT name, gl_account AS gl, vat_rate AS vatRate FROM invoice_lines WHERE invoice_id = ? ORDER BY seq LIMIT 1", invoice.id) : null;
       const baseMinor = invoice ? toMinor(Number(invoice.tryNet) || 0) : 0;
       const vatMinor = invoice ? toMinor(Number(invoice.tryVat) || 0) : 0;
-      return { taxKind: "vat", gl: line?.gl || "", feeTypeName: line?.name || "", feeType: types.find(type => type.name === line?.name)?.key || "", baseMinor, taxMinor: vatMinor, vatMinor, bsmvMinor: 0, totalMinor: invoice ? toMinor(Number(invoice.tryPayable) || 0) : 0, ratePpm: Math.round((Number(line?.vatRate) || 0) * 10_000) };
+      return { taxKind: "vat", gl: line?.gl || "", feeTypeName: line?.name || "", feeType: feeTypeKeyOf(line?.name), baseMinor, taxMinor: vatMinor, vatMinor, bsmvMinor: 0, totalMinor: invoice ? toMinor(Number(invoice.tryPayable) || 0) : 0, ratePpm: Math.round((Number(line?.vatRate) || 0) * 10_000) };
     }
     const sum = role => lines.filter(line => line.role === role).reduce((total, line) => total + (line.side === "D" ? line.tryMinor : -line.tryMinor), 0);
     const expense = lines.find(line => line.role === "expense");
     const tax = lines.find(line => line.role === "tax");
     const baseMinor = sum("expense");
     const taxMinor = sum("tax");
-    return { taxKind: tax ? "bsmv" : "none", gl: expense?.gl || "", feeTypeName: expense?.memo || "", feeType: types.find(type => type.name === expense?.memo)?.key || "", baseMinor, taxMinor, bsmvMinor: taxMinor, vatMinor: 0, totalMinor: baseMinor + taxMinor, ratePpm: tax ? ppmOfMemo(tax.memo) : 0 };
+    return { taxKind: tax ? "bsmv" : "none", gl: expense?.gl || "", feeTypeName: expense?.memo || "", feeType: feeTypeKeyOf(expense?.memo), baseMinor, taxMinor, bsmvMinor: taxMinor, vatMinor: 0, totalMinor: baseMinor + taxMinor, ratePpm: tax ? ppmOfMemo(tax.memo) : 0 };
   }
   /** Düzelt formunun ön değerleri (sunucu Düzelt'te de bunları kullanır; gönderilen alan üstüne yazar). */
   function formOf(event, lines, fee) {
@@ -299,7 +302,7 @@ export function createBankMovements({ store, money, accounts, ledger, period, no
     const roleSum = role => lines.filter(line => line.role === role).reduce((total, line) => total + line.tryMinor, 0);
     const expense = lines.find(line => line.role === "expense");
     const tax = lines.find(line => line.role === "tax");
-    const feeTypeKey = feeTypes().find(type => type.name === expense?.memo)?.key || "";
+    const feeTypeKey = feeTypeKeyOf(expense?.memo);
     return { amountMinor: money(event.counter_ref), outMinor: money(event.bank_ref), feeMinor: roleSum("expense") + roleSum("tax"), feeBaseMinor: roleSum("expense"), feeTaxMinor: roleSum("tax"), feeRatePpm: tax ? ppmOfMemo(tax.memo) : 0, feeType: feeTypeKey, feeTypeName: expense?.memo || "", gl: expense?.gl || "" };
   }
   function historyOf(event) {

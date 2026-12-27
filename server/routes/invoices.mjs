@@ -395,7 +395,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       }
       if (d.pricesIncludeVat !== undefined) next.defaults.pricesIncludeVat = d.pricesIncludeVat === true;
       if (d.stoppageRate !== undefined) {
-        const rate = Number(d.stoppageRate);
+        const rate = text(d.stoppageRate) ? parseAmount(d.stoppageRate) : 0; // kutu virgülle yazar ("17,5")
         if (!Number.isFinite(rate) || rate < 0 || rate > 40) fail400("Stopaj oranı 0 ile 40 arasında olmalı.", "defaults.stoppageRate");
         next.defaults.stoppageRate = rate;
       }

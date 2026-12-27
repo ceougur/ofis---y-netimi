@@ -650,6 +650,8 @@
   // ---------- Ayarlar (§8.11; kullanıcı kararı: Temel ve Gelişmiş, standartlar seçili, Varsayılanlara Dön) ----------
   function settingControl(section, item, value, editable, chart) {
     const attrs = `data-set="${esc(section.id)}.${esc(item.key)}" data-type="${esc(item.type)}" id="hof-bank-set-${esc(section.id)}-${esc(item.key)}" ${editable ? "" : "disabled"}`;
+    const passive = view.settings?.passive?.[`${section.id}.${item.key}`];
+    const passiveOption = passive ? `<option value="${esc(passive.id)}" selected>${esc(`${passive.label} · Pasif`)}</option>` : "";
     const option = (id, label, current) => `<option value="${esc(id)}" ${String(id) === String(current ?? "") ? "selected" : ""}>${esc(label)}</option>`;
     switch (item.type) {
       case "select":
@@ -662,11 +664,11 @@
         return `<input type="text" maxlength="6" value="${esc(value ?? "")}" placeholder="${esc(item.hint || "")}" ${attrs}>`;
       case "account": {
         const accounts = (view.choices?.accounts || []).filter(account => view.choices.forms.bank.ids.includes(account.id));
-        return `<select ${attrs}>${option("", "İlk Açılan TL Vadesiz Hesap", value)}${accounts.map(account => option(account.id, `${account.label} (${account.code})`, value)).join("")}</select>`;
+        return `<select ${attrs}>${option("", "İlk Açılan TL Vadesiz Hesap", passive ? "·" : value)}${passiveOption}${accounts.map(account => option(account.id, `${account.label} (${account.code})`, value)).join("")}</select>`;
       }
       // 2.2.0 (İz 3.4): Varsayılan POS — etkin POS'lar (seçici listesinden; boşsa ilk tanımlanan POS).
       case "pos":
-        return `<select ${attrs}>${option("", "İlk Tanımlanan POS", value)}${(view.choices?.pos || []).map(item => option(item.id, `${item.name} (${item.code})`, value)).join("")}</select>`;
+        return `<select ${attrs}>${option("", "İlk Tanımlanan POS", passive ? "·" : value)}${passiveOption}${(view.choices?.pos || []).map(item => option(item.id, `${item.name} (${item.code})`, value)).join("")}</select>`;
       case "gl":
         return `<select ${attrs}>${item.allowed.map(code => option(code, `${code} · ${chart[code] || ""}`, value)).join("")}</select>`;
       case "fixed":
@@ -1967,6 +1969,9 @@
     const initialType = type && types.includes(type) ? type : form0.type || types[0];
     const canVat = mode !== "plan" && HOF.can("invoices.manage");
     const taxes = (meta.taxes || []).filter(item => !item.invoice || canVat);
+    // Kaydın masraf türü ayarlardan kaldırılmışsa listede kendi adıyla durur (sunucu: STORED_FEE_TYPE).
+    const feeOf = card?.fee || card?.transfer;
+    const feeTypes = [...(meta.feeTypes || []), ...(form0.feeType && feeOf?.feeTypeName && !(meta.feeTypes || []).some(item => item.key === form0.feeType) ? [{ key: form0.feeType, name: feeOf.feeTypeName, gl: feeOf.gl }] : [])];
     const defaultTax = taxes.some(item => item.key === (form0.tax || meta.defaults.tax)) ? form0.tax || meta.defaults.tax : taxes[0]?.key || "none";
     const requestId = HOF.requestId();
     const glLabel = code => `${code} · ${meta.glNames?.[code] || code}`;
@@ -1980,7 +1985,7 @@
       mode === "plan" ? { name: "repeat", label: "Tekrar", type: "select", value: "none", options: (meta.repeats || []).map(item => ({ value: item.key, label: item.label })) } : null,
       mode === "plan" ? null : { name: "valueDate", label: "Valör", type: "date", value: form0.valueDate || "", help: `Paranın alıcı hesaba geçtiği gün (EFT mesai dışında ertesi iş günü); boşsa işlem tarihi. En çok ${meta.valueDateMaxDays || 30} gün sonra.` },
       { name: "channel", label: "Kanal", type: "select", value: form0.channel || "", options: [{ value: "", label: "Belirtilmedi" }, ...(meta.channels || []).map(item => ({ value: item.key, label: item.label }))] },
-      { name: "feeType", label: "Masraf Türü", type: "select", value: form0.feeType || (meta.feeTypes || []).find(item => item.key === "eft")?.key || meta.feeTypes?.[0]?.key || "", options: (meta.feeTypes || []).map(item => ({ value: item.key, label: `${item.name} (${item.gl})` })) },
+      { name: "feeType", label: "Masraf Türü", type: "select", value: form0.feeType || feeTypes.find(item => item.key === "eft")?.key || feeTypes[0]?.key || "", options: feeTypes.map(item => ({ value: item.key, label: `${item.name} (${item.gl})` })) },
       { name: "tax", label: "Vergi", type: "select", value: defaultTax, options: taxes.map(item => ({ value: item.key, label: item.label })) },
       { name: "taxRate", label: "BSMV Oranı (%)", value: form0.taxRate || "", inputmode: "decimal" },
       { name: "invoiceNo", label: "Fatura No", value: form0.invoiceNo || "", maxlength: 40, placeholder: "Bankanın kestiği masraf faturasının numarası" },
@@ -2067,7 +2072,8 @@
             HOF.toast("Planlı işlem eklendi. Bakiye değişmedi; bankada gerçekleşince “Gerçekleştir” ile kaydedin.", { type: "success" });
             openMovements({ account: moves.filter.account, planned: true });
           } else if (mode === "correct") {
-            HOF.toast(result.replayed ? "Bu düzeltme zaten kaydedildi; ikinci kez yazılmadı." : `Düzeltildi: ${card.no} ters kaydedildi, yeni işlem ${result.next?.no || ""}.`, { type: "success" });
+            if (result.unchanged) HOF.toast("Değişiklik yok; kayıt olduğu gibi kaldı.", { type: "info" });
+            else HOF.toast(result.replayed ? "Bu düzeltme zaten kaydedildi; ikinci kez yazılmadı." : `Düzeltildi: ${card.no} ters kaydedildi, yeni işlem ${result.next?.no || ""}.`, { type: "success" });
             if (result.next?.id) openEvent(result.next.id);
           } else {
             HOF.toast(result.replayed ? `Bu işlem zaten kaydedildi (${result.no}); ikinci kez yazılmadı.` : `Kaydedildi: ${result.no} · ${result.typeLabel} ${fmt(eventAmount(result))}`, { type: "success" });
@@ -2218,7 +2224,7 @@
       if (glHint) glHint.hidden = kind !== "other_out";
       const note = form.querySelector("[data-gl-note]");
       if (note) {
-        const feeType = (meta.feeTypes || []).find(item => item.key === field("feeType")?.value);
+        const feeType = feeTypes.find(item => item.key === field("feeType")?.value);
         const code = fee ? (feeType?.gl === "653" ? meta.defaults.commission : meta.defaults.fee) : kind === "interest_in" ? meta.defaults.interestIncome : kind === "interest_out" || kind === "loan_repay" ? meta.defaults.interestExpense : "";
         note.textContent = transfer ? `Şirketin kendi hesapları arasında: gelir ya da gider hesabı yoktur; ücret ${glLabel(meta.defaults.fee)} hesabına yazılır.` : code ? `Hesap: ${glLabel(code)} (Banka Ayarları → Hesap Eşlemeleri).${kind === "interest_in" ? " Stopaj 193 Peşin Ödenen Vergiler ve Fonlar." : ""}` : kind === "card_payment" || TRANSFER_KINDS.has(kind) ? "Şirketin kendi hesapları arasında: gelir ya da gider hesabı yoktur." : "Gelir ve gider hesabı yalnız Banka Ayarları'ndaki izinli hesaplardan seçilir.";
       }
@@ -2297,7 +2303,7 @@
         return syncBalanceLines();
       }
       if (kind === "fee") {
-        const feeType = (meta.feeTypes || []).find(item => item.key === field("feeType")?.value);
+        const feeType = feeTypes.find(item => item.key === field("feeType")?.value);
         const gl = feeType?.gl === "653" ? meta.defaults.commission : meta.defaults.fee;
         const ppm = previewPpm(field("taxRate")?.value) ?? previewPpm(isVat(tax) ? meta.defaults.vatRate : meta.defaults.bsmvRate) ?? 0;
         let base = amount;
