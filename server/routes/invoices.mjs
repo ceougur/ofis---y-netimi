@@ -758,8 +758,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   function originalColumnOf(original) {
     if (!original) return "";
     if (!original.archived) return original.id;
-    const kalem = `devir-${original.archived.year}-kalem-inv:${original.id}`;
-    return store.get("SELECT 1 AS found FROM account_entries WHERE id = ?", kalem) ? kalem : "";
+    // Ardışık devirlerde kalemin kimliği iç içedir (`devir-<yıl₂>-kalem-inv:devir-<yıl₁>-kalem-inv:<fatura>`).
+    return store.get("SELECT id FROM account_entries WHERE account_id = ? AND devir_run <> '' AND id LIKE 'devir-____-kalem-inv:%' AND substr(id, -length(?2) - 1) = ':' || ?2", original.accountId, original.id)?.id || "";
   }
   // Arşiv başvurusu (archive_refs; apply.mjs 9b ile aynı sütunlar). Aynı işlemin içinde, belge yazıldıktan sonra. Satır KULLANICININ iadesine aittir, devrin değil: devir_run = ''
   // (kimlik `kullanici:invoices:<iade>:original_id`). Devri Yenile önceki devrin satırlarını (devir_run = önceki çalışma) siler ve yeni planı yalnız ≤K veriden kurar; devrin biçimiyle

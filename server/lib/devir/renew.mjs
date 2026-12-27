@@ -14,6 +14,7 @@ import { nextDayOf, writeOpenings } from "./apply.mjs";
 import { ARCHIVE_ROOT, archiveDirOf, archiveFileOf, readArchiveFacts, readDevirYears } from "./archives.mjs";
 import { ARCHIVE_TRASH_DIR } from "./swap.mjs";
 import { invoiceItemKey, invoiceShareKey } from "./doubtful-piece.mjs";
+import { kalemKunyesi } from "./open-items.mjs";
 import { doubtfulState } from "../bank/doubtful.mjs";
 import { createObligationInput } from "../obligation-input.mjs";
 import { buildObligations } from "../obligation-queue.mjs";
@@ -806,10 +807,12 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
   // (kullanici — devir_run = ''): devrinki olsaydı 4. adım sonraki yenilemede siler, plan görmediğinden yeniden yazılmazdı (boş bağ başvurusuz kalır, ikinci yenileme dururdu).
   const bound = new Set(links.map(bondKeyOf));
   const documentOf = id => store.get("SELECT number AS no, issue_date AS tarih FROM s.invoices WHERE id = ?", id) || store.get("SELECT '' AS no, date AS tarih FROM s.account_entries WHERE id = ?", id);
+  // İkinci devirde belge önceki devrin kalemidir: künyesi o kalemden.
+  const noteOf = id => store.get("SELECT note FROM s.account_entries WHERE id = ?", id)?.note;
   for (const [kalem, bond] of bonds) {
     if (newPlanItems.has(kalem)) continue;
     const eskiHedef = kalem.replace(/^devir-\d{4}-kalem-(inv|line):/, "");
-    const arsiv = { yil: K.slice(0, 4), ...documentOf(eskiHedef) };
+    const arsiv = kalemKunyesi(eskiHedef, noteOf(eskiHedef)) || { yil: K.slice(0, 4), ...documentOf(eskiHedef) };
     for (const { tablo, satir, alan, tarih } of bond.satirlar) if (!bound.has(bondKeyOf({ tablo, satir, alan }))) links.push({ tablo, satir, alan, tarih, eskiHedef, yeniHedef: "", tur: "arsiv-basvurusu", arsiv, kullanici: true });
   }
   out.korunanBag = out.korunanBag.filter(row => !links.some(link => bondKeyOf(link) === bondKeyOf(row)));

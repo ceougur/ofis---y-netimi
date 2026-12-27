@@ -47,6 +47,13 @@ export function kalemBelgesi(note) {
   const [year, month, day] = match.slice(-3).reverse();
   return { no: KALEM_LABELS.has(match[1]) ? "" : match[1], date: `${year}-${month}-${day}` };
 }
+/** Devir kaleminin belgesinin künyesi: { yil: belgenin durduğu arşiv yılı (ardışık devirlerde en içteki), no, tarih }; devir kalemi değilse null. */
+export function kalemKunyesi(id, note) {
+  const year = KALEM_ID.exec(String(id || ""))?.[1];
+  if (!year) return null;
+  const { no, date } = kalemBelgesi(note);
+  return { yil: year, no, tarih: date };
+}
 const cents = value => Math.round((Number(value) || 0) * 100);
 const dayDiff = (date, day) => Math.round((Date.parse(`${date}T00:00:00Z`) - Date.parse(`${day}T00:00:00Z`)) / 86_400_000);
 // 2.5.2 KTA-IADE (a): tek borç sırasının satır durumu haritasına (allEntryStates) devir kalemlerinin FATURA DURUMU Kalan'ını okuyan işlev bağlanır — haritanın KENDİSİNE alan

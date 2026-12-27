@@ -24,6 +24,7 @@ import { createExpensePayment, isAdvanceItem } from "../expense-payment.mjs";
 import { correctedThrough, createLockGuide } from "../lock-guide.mjs";
 import { doubtfulPieceOf, movementDayOf } from "./doubtful-piece.mjs";
 import { historyRows } from "./history.mjs";
+import { kalemKunyesi } from "./open-items.mjs";
 import { dayAfter } from "./plan.mjs";
 import { DEVIR_YEARS_KEY, devirYearsOfSetting } from "./archives.mjs";
 import { kdvMahsupSonrasiAylar, tersKayitKSonrasiOlgusu } from "./preflight.mjs";
@@ -392,13 +393,16 @@ function cardsAt(store, K) {
 
 /**
  * K sonrası satırların ≤K faturaya bağları (tasarım §3.5 madde 7): açık fatura → devir kalemi, kapanmış → arşiv başvurusu (plan.mjs ayırır).
+ * İkinci devirde ≤K fatura önceki devrin kalemi de olabilir (belgesi o yılın arşivindedir): künyesi kalemin kimliğinden ve açıklamasından (arsiv).
  * keptCheques: yeni yılda KALAN ≤K evrak (K'de açık — chequesAt); evrağın fatura bağı (cheques.invoice_id) yalnız onlarda ve K'den sonra alınan / verilen evrakta yazılır (budanan evrakta değil).
  */
 export function linksAfter(store, K, keptCheques = new Set()) {
   const out = [];
-  const add = (table, rowId, field, date, invoiceId) => out.push({ table, rowId, field, date, invoiceId });
-  const before = "SELECT id FROM invoices WHERE issue_date <= ?1";
   if (!has(store, "invoices")) return out;
+  const kalemler = columns(store, "account_entries").has("devir_run") ? "FROM account_entries WHERE date <= ?1 AND devir_run <> '' AND id GLOB 'devir-[0-9][0-9][0-9][0-9]-kalem-inv:*'" : "";
+  const kunyeler = new Map(kalemler ? store.all(`SELECT id, note ${kalemler}`, K).map(row => [row.id, kalemKunyesi(row.id, row.note)]) : []);
+  const add = (table, rowId, field, date, invoiceId) => out.push({ table, rowId, field, date, invoiceId, ...(kunyeler.has(invoiceId) ? { arsiv: kunyeler.get(invoiceId) } : {}) });
+  const before = `SELECT id FROM invoices WHERE issue_date <= ?1${kunyeler.size ? ` UNION ALL SELECT id ${kalemler}` : ""}`;
   if (has(store, "account_entries")) {
     const cols = columns(store, "account_entries");
     if (cols.has("invoice_id")) for (const row of store.all(`SELECT id, date, invoice_id AS inv FROM account_entries WHERE date > ?1 AND invoice_id <> '' AND invoice_id IN (${before})`, K)) add("account_entries", row.id, "invoice_id", row.date, row.inv);
@@ -409,7 +413,10 @@ export function linksAfter(store, K, keptCheques = new Set()) {
     // D3 tur 2 (gerçek bağ, tek borç sırası 0. adım — Mahsup Et iki belgeyi birlikte kapatır): mahsubun KARŞI faturası da ≤K olabilir (belge >K, karşı belge ≤K; ya da iki belge ≤K).
     for (const row of store.all(`SELECT id, date, counter_id AS inv FROM invoice_offsets WHERE date > ?1 AND counter_type = 'invoice' AND counter_id IN (${before})`, K)) add("invoice_offsets", row.id, "counter_id", row.date, row.inv);
     // D3 tur 4 (S-T2-1 = B): mahsubun karşı belgesi ≤K Alacak Yaz / Borç Yaz SATIRI da olabilir (counter_type 'entry') — bağ o satırın devir kalemine yönelir.
-    if (has(store, "account_entries")) for (const row of store.all("SELECT id, date, counter_id AS entry FROM invoice_offsets WHERE date > ?1 AND counter_type = 'entry' AND counter_id IN (SELECT id FROM account_entries WHERE date <= ?1)", K)) out.push({ table: "invoice_offsets", rowId: row.id, field: "counter_id", date: row.date, invoiceId: "", entryId: row.entry });
+    if (has(store, "account_entries")) for (const row of store.all("SELECT id, date, counter_id AS entry FROM invoice_offsets WHERE date > ?1 AND counter_type = 'entry' AND counter_id IN (SELECT id FROM account_entries WHERE date <= ?1)", K)) {
+      if (kunyeler.has(row.entry)) add("invoice_offsets", row.id, "counter_id", row.date, row.entry);
+      else out.push({ table: "invoice_offsets", rowId: row.id, field: "counter_id", date: row.date, invoiceId: "", entryId: row.entry });
+    }
   }
   // D3 tur 2 (tasarım §3.5 madde 7 "iade bağı", G14 (1); tek borç sırası karar (2) "iade → asıl fatura"): K'den SONRA kesilmiş iade faturasının ≤K asıl faturası.
   if (columns(store, "invoices").has("original_id")) for (const row of store.all(`SELECT id, issue_date AS date, original_id AS inv FROM invoices WHERE issue_date > ?1 AND original_id <> '' AND original_id IN (${before})`, K)) add("invoices", row.id, "original_id", row.date, row.inv);
@@ -485,8 +492,11 @@ export function linksAfterTwoFiles({ archive, newYear, K }) {
 //   (3) mahsubun öbür belgesi K'den sonraysa pay yeni yıla o ≤K belgenin AÇIK KALEMİ olarak devreder ("yeni-yila-ayrildi"; yeni yılda mahsup o devir kalemine yönelir — D4a şartı);
 //       iki belge de ≤K ise mahsup K'de uygulanmış sayılır ("k-de-kapandi"; yeni yılda yeniden uygulanmaz — D4a şartı).
 // Ağır okuma yok (ders 47): devirsiz kuyruk YALNIZ böyle mahsubu olan carilerde kurulur. Silinmiş mahsup tabloda yoktur → hiçbir şey ayrılmaz.
-const docKeyOf = line => (line.origin === "invoice" && line.kind !== "in" && line.kind !== "out" ? `inv:${line.sourceId}` : line.origin === "account" && (line.kind === "debt" || line.kind === "credit") ? `line:${line.id}` : "");
-const counterKeyOf = offset => (offset.counterType === "invoice" ? `inv:${offset.counterId}` : `line:${offset.counterId}`);
+// Önceki devrin fatura kalemi kuyrukta faturadır (anahtar `inv:<satır kimliği>`; lib/obligation-queue.mjs DEVIR_INVOICE_ITEM), mahsupta karşı taraf "entry" yazılmış olsa da.
+const DEVIR_INVOICE_ITEM = /^devir-\d{4}-kalem-inv:/;
+const entryKeyOf = id => `${DEVIR_INVOICE_ITEM.test(id) ? "inv" : "line"}:${id}`;
+const docKeyOf = line => (line.origin === "invoice" && line.kind !== "in" && line.kind !== "out" ? `inv:${line.sourceId}` : line.origin === "account" && (line.kind === "debt" || line.kind === "credit") ? entryKeyOf(line.id) : "");
+const counterKeyOf = offset => (offset.counterType === "invoice" ? `inv:${offset.counterId}` : entryKeyOf(offset.counterId));
 const lineMinor = line => Math.round(((Number(line.debit) || 0) || (Number(line.credit) || 0)) * 100);
 
 // 2.5.4 D1b — S-DKKS413-1 = A (kullanıcı 22.12.2026, AYNEN: "ÖNERİNİ UYGULA"; süren ilke S-KD3-3 = a: devirli = devirsiz): devirden ÖNCE, kilit YOKKEN yazılmış K sonrası satıştan iade de aynı yoldan

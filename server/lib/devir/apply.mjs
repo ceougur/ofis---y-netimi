@@ -8,7 +8,7 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { DEVIR_HISTORY_DAY, DEVIR_TABLE_CLASSES, PLAN_IMPORT_DAY, excelLateSql } from "./plan-reader.mjs";
 import { correctedPricesAt, cutPricesOf, latePricesOf, writeDevirPrices } from "../stock-price.mjs";
-import { kalemBelgesi } from "./open-items.mjs";
+import { kalemKunyesi } from "./open-items.mjs";
 import { ARCHIVE_MARK_KEY, DEVIR_YEARS_KEY, devirYearsOfSetting } from "./archives.mjs";
 import { pruneVouchersThrough } from "../ledger-vouchers.mjs";
 import { pruneThrough } from "../ledger-snapshots.mjs";
@@ -411,8 +411,8 @@ function keepPosTrace(store, K, runId) {
  * kopyasında budanır; bağ yönlendirmesi (plan-reader linksAfter → 9 / 9b) yalnız K'den SONRAKİ satırları kapsar → iz satırının bağı yetim kalıyor, yeni yılın Mutabakat'ı ('Fatura kapama
  * bağı ve mahsup fişleri') kırmızı, devir 'Devir Denetimi Tutmadı' ile duruyordu. İz satırı K'nin resminin parçasıdır (cari okuyucuları 0 sayar — tahsilat K bakiyesinde, devrin cari
  * açılışında): bağın yeni yılda işlevi yok — 9b'nin 'kapanmış ≤K belgeye yönelen bağ' biçimiyle '' + arşiv başvurusu (B1: bağ sessizce kopmaz; arşivdeki satır AYNEN). Sonuç bağsız eşle
- * (düzen ivB) aynı: devirli = devirsiz. Dönüş (okuma, budamadan ÖNCE): [{ table, rowId, field, invoiceId, no, date }].
- * 2.5.5 para-2: ikinci devirde bağın hedefi önceki devrin kalemi de olabilir (fatura o yılın arşivindedir): belge no ve gün kalemin açıklamasından.
+ * (düzen ivB) aynı: devirli = devirsiz. Dönüş (okuma, budamadan ÖNCE): [{ table, rowId, field, invoiceId, year, no, date }] (year boş: devredilen yıl).
+ * 2.5.5 para-2: ikinci devirde bağın hedefi önceki devrin kalemi de olabilir (fatura o yılın arşivindedir): yıl, belge no ve gün kalemin künyesinden.
  */
 function posTraceBondsOf(store, K) {
   if (!has(store, "pos_sales") || !has(store, "pos_items") || !has(store, "invoices")) return [];
@@ -433,7 +433,10 @@ function posTraceBondsOf(store, K) {
           WHERE t.${field} LIKE 'devir-____-kalem-%' AND t.date <= ?1 AND t.${key} <> '' AND t.${key} IN (${events}) ORDER BY t.id`,
         K,
       );
-      for (const row of kalemler) out.push({ table, rowId: row.id, field, invoiceId: row.inv, ...kalemBelgesi(row.note) });
+      for (const row of kalemler) {
+        const { yil, no, tarih } = kalemKunyesi(row.inv, row.note) || { yil: "", no: "", tarih: "" };
+        out.push({ table, rowId: row.id, field, invoiceId: row.inv, year: yil, no, date: tarih });
+      }
     }
   }
   return out;
@@ -447,7 +450,7 @@ function posTraceBondsCut(store, bonds, { runId, at, K }) {
   let n = 0;
   for (const bond of bonds) {
     if (!changes(store.run(`UPDATE ${bond.table} SET ${bond.field} = '' WHERE id = ? AND ${bond.field} = ? AND devir_run = ?`, bond.rowId, bond.invoiceId, runId))) continue;
-    insertRef?.run(`${runId}:${bond.table}:${bond.rowId}:${bond.field}`, runId, bond.table, bond.rowId, bond.field, K.slice(0, 4), bond.no, bond.date, bond.invoiceId, at || new Date().toISOString());
+    insertRef?.run(`${runId}:${bond.table}:${bond.rowId}:${bond.field}`, runId, bond.table, bond.rowId, bond.field, bond.year || K.slice(0, 4), bond.no, bond.date, bond.invoiceId, at || new Date().toISOString());
     n += 1;
   }
   return n;
