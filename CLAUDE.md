@@ -267,7 +267,7 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
   kullanıcıya açıkça söylenir. DÜŞÜK bulgu sonraki sürüme; UD + windows.yml ×2 aynı commit'te.
 
 ## Açık iş (yalnız güncel; eski blokların TAM metni `docs/GECMIS-KARARLAR.md`, son: "Arşiv 24.12.2026 (2)")
-- DURUM 63 — 2.5.6 (yeni ana ekran) ANA DALDA (27.12.2026 06:13 UTC, bdec840ff; PR ceougur/ofis---y-netimi#48; kullanıcı onayı yalnız 2.5.6 içindi, sonrakine GEÇMEZ): ana dalın testleri yeşil, imzalı paket gönderildi → yayını kullanıcı açar → canlı denetim → site kılavuzu PR'ı (birleşimi ayrıca onay). Yayında olan: 2.5.5 (v2.5.5 = 829b13f76). Kayıt: docs/devir/2.5.6-IS-LISTESI.md.
+- DURUM 64 — 2.5.6 (yeni ana ekran) YAYINDA (27.12.2026 09:36 UTC, v2.5.6 = bdec840ff; canlı denetim yeşil). KALAN: site kılavuzu PR'ı (ceougur/destekofis; birleşimi kullanıcı onayı ister). Kayıt: docs/devir/2.5.6-IS-LISTESI.md.
 - SIRADA: (1) 2.5.7, BAŞLANGIÇ 30.12.2026 04:00 TSİ (zamanlanmış görev kurulu; o güne dek kod yazılmaz): liste docs/devir/2.5.7-IS-LISTESI.md + 2.5.6 listesinin ana ekran dışındaki işleri; WhatsApp yenilemesi (ikinci Meta başvurusu GEREKMEZ) 16.02.2027'den ÖNCE yayında olmalı; silme kaydı ve silineni kurtarma soruları başlarken sorulur; (2) büyük yük testi, 30 Aralık'ta (docs/devir/2.5.5-DEVAM/SON-ADAY.md madde 22); (3) eski kayıtlardaki müşteri bilgisi (ayrı gün, ayrıca onay).
 - AJAN SAYISI SINIRSIZ (kullanıcı 22.12.2026; aksini söyleyene kadar): birbirini BEKLEMEYEN işlerde alt ajanlar aynı anda başlatılır; sayıyı makinenin yükü belirler (ORTAM
   DENETİMİ, ders 52). Kullanıcıya yanıtlar KISA ("cevapların kısa olsun").
