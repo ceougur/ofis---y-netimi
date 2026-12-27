@@ -559,7 +559,7 @@ export function registerOverviewRoutes(router, { store, auth, audit, events, dat
     return user;
   };
   // 2.3.0 İz 3.3: planlı banka işlemleri (bank) yalnız banka rakamını görebilene (plan §8.9 "Vade Takip / Zil / Takvim: … bank.view ile").
-  const visibleSources = user => dueSourceList.filter(source => (source === "cheque" || source === "note" ? canUser(user, "overview.view") || canUser(user, "cheques.view") : source === "cash" ? canUser(user, "overview.view") || canUser(user, "cash.view") : source === "invoice" ? canUser(user, "overview.view") || canUser(user, "invoices.view") : source === "bank" ? canSeeBank(user) : source === "account" ? canUser(user, "accounts.view") : true));
+  const visibleSources = user => dueSourceList.filter(source => (source === "cheque" || source === "note" ? canUser(user, "overview.view") || canUser(user, "cheques.view") : source === "cash" ? canUser(user, "overview.view") || canUser(user, "cash.view") : source === "invoice" ? canUser(user, "overview.view") || canUser(user, "invoices.view") : source === "plan" ? canUser(user, "overview.view") || canUser(user, "plans.view") : source === "bank" ? canSeeBank(user) : source === "account" ? canUser(user, "accounts.view") : true));
   // Açık fatura → nakit akışı / vade takip kalemi (fatura modülünün kapama hesabından; tek kaynak).
   const invoiceFlow = item => ({
     date: item.dueDate,

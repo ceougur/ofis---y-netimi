@@ -41,6 +41,10 @@ describe("2.5.7 — yetkisi olmayana ad ve tutar gitmez", () => {
     const dar = await oku(gormeyen);
     assert.ok(!/Taksitli Kişi|0500 111 22 33/.test(JSON.stringify(dar)));
     assert.equal((await oku(gormeyen, dar.version)).unchanged, true, "aynı sürümle ikinci istek yeniden gönderilmez");
+    // Aynı kalemler Vade Takip'te: Tablo ve Personel Raporları yetkisi olup taksit yetkisi olmayan.
+    const vade = async client => (await must("vade takip", client.get(`${W}/overview/vade-takip?preset=open`))).rows.map(row => row.source).sort();
+    const avukat = async (ad, remove) => (await kisi(ad, "avukat", { add: [], remove })).client;
+    assert.deepEqual([await vade(await avukat("vade-goren", [])), await vade(await avukat("vade-gormeyen", ["plans.view"]))], [["account", "plan"], ["account"]]);
     // Yetki geri verilince ekranın elindeki sürüm tutmaz: taksit gelir.
     await must("yetki geri", api.client.patch(`/api/admin/users/${id}`, { grants: { add: [], remove: [] } }).then(res => ({ status: res.status, data: res.data })));
     assert.deepEqual(turler(await oku(gormeyen, dar.version)), ["account:150", "plan:400"]);
