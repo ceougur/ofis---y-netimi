@@ -78,7 +78,7 @@ describe("Birleşik tur 8 — İş 1: kartın göstergeleri yer tablosunun HER y
     const inTab = await must(`Taksitler ${tab}`, api.get(`/api/workspace/plans?status=${tab}`));
     out["2 Taksitler sekmesi"] = pick(inTab.plans.find(row => row.id === planId) || { totals: {}, state: "YOK" });
     const ekstre = pdfText(await h.raw(`/api/workspace/plans/${planId}/ekstre.pdf`));
-    out["4 taksit ekstresi PDF"] = ekstre.includes(`Tahsil edilen\n${tlText(win.totals.paid)}\nKalan\n${tlText(win.totals.remaining)}`);
+    out["4 taksit ekstresi PDF"] = ekstre.includes(`Tahsil Edilen\n${tlText(win.totals.paid)}\nKalan\n${tlText(win.totals.remaining)}`);
     const listePdf = pdfText(await h.raw("/api/workspace/plans/liste.pdf?status=all"));
     out["3 Taksit Listesi PDF"] = listePdf.includes(`${tlText(win.totals.paid)}\n${tlText(win.totals.remaining)}`);
     if (caseKey) {

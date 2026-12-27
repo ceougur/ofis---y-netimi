@@ -67,7 +67,7 @@ const card = (page, doc, left, top, width, label, value, color = ink) => {
  */
 const closedOtherwise = totals => [["İade / değersiz ile kapanan", totals.returned], ["Alacak Yaz ile kapanan", totals.nettedNote], ["Alış ile kapanan", totals.nettedBuy]].filter(([, value]) => Number(value) > 0.005);
 export function planStatementPdf(plan, { officeName = "", officeLines = null, userName = "", now = new Date() } = {}) {
-  const doc = new PdfDocument({ fonts: loadFonts(), title: `Taksit ekstresi · ${plan.name}`, author: officeName, subject: "Taksit ekstresi" });
+  const doc = new PdfDocument({ fonts: loadFonts(), title: `Taksit Ekstresi · ${plan.name}`, author: officeName, subject: "Taksit Ekstresi" });
   const M = 40;
   const W = A4.width - M * 2;
   const bottomLimit = A4.height - 54;
@@ -82,7 +82,7 @@ export function planStatementPdf(plan, { officeName = "", officeLines = null, us
       const heads = Array.isArray(officeLines) && officeLines.length ? officeLines : officeName ? [officeName] : [];
       heads.forEach((line, index) => page.text(M, top + 9 + index * 10, doc.fit(line, W * 0.6, index ? "regular" : "bold", index ? 8 : 9), { font: index ? "regular" : "bold", size: index ? 8 : 9, color: muted }));
       const lift = Math.max(0, heads.length - 1) * 10;
-      page.text(M, top + lift + 34, "Taksit ekstresi", { font: "bold", size: 20, color: ink });
+      page.text(M, top + lift + 34, "Taksit Ekstresi", { font: "bold", size: 20, color: ink });
       page.text(M, top + lift + 54, doc.fit(`${plan.refNo ? `No ${plan.refNo} · ` : ""}${plan.name}${where ? ` · ${where}` : ""}${plan.phone ? ` · ${plan.phone}` : ""}${plan.registeredOn ? ` · kayıt ${dayText(plan.registeredOn)}` : ""}`, W, "regular", 11), { size: 11, color: "#374151" });
       page.text(M, top + 9, `Oluşturma: ${stamp(now)}`, { size: 8, color: muted, align: "right", width: W });
       if (userName) page.text(M, top + 21, `Hazırlayan: ${doc.fit(userName, W * 0.35, "regular", 8)}`, { size: 8, color: muted, align: "right", width: W });
@@ -94,7 +94,7 @@ export function planStatementPdf(plan, { officeName = "", officeLines = null, us
       }
       const gap = 8;
       const cardWidth = (W - gap * 3) / 4;
-      [["Toplam tutar", plan.totals.total, ink], ["Tahsil edilen", plan.totals.paid, green], ["Kalan", plan.totals.remaining, plan.totals.remaining > 0 ? red : ink], ["Geciken", plan.totals.overdue, plan.totals.overdue > 0 ? red : ink]].forEach(([label, value, color], index) =>
+      [["Toplam Tutar", plan.totals.total, ink], ["Tahsil Edilen", plan.totals.paid, green], ["Kalan", plan.totals.remaining, plan.totals.remaining > 0 ? red : ink], ["Geciken", plan.totals.overdue, plan.totals.overdue > 0 ? red : ink]].forEach(([label, value, color], index) =>
         card(page, doc, M + index * (cardWidth + gap), top, cardWidth, label, value, color),
       );
       top += 60;
@@ -103,7 +103,7 @@ export function planStatementPdf(plan, { officeName = "", officeLines = null, us
         top += 16;
       }
     } else {
-      page.text(M, top + 10, `Taksit ekstresi · ${plan.name}`, { font: "bold", size: 9, color: muted });
+      page.text(M, top + 10, `Taksit Ekstresi · ${plan.name}`, { font: "bold", size: 9, color: muted });
       top += 22;
     }
   };
@@ -165,7 +165,7 @@ export function planStatementPdf(plan, { officeName = "", officeLines = null, us
   doc.pages.forEach((item, index) => {
     const footer = A4.height - 28;
     item.line(M, footer - 12, M + W, footer - 12, { color: "#e5e7eb", width: 0.5 });
-    item.text(M, footer, `${officeName ? `${officeName} · ` : ""}Taksit ekstresi · ${plan.name}`, { size: 7.5, color: muted });
+    item.text(M, footer, `${officeName ? `${officeName} · ` : ""}Taksit Ekstresi · ${plan.name}`, { size: 7.5, color: muted });
     item.text(M, footer, `Sayfa ${index + 1} / ${total}`, { size: 7.5, color: muted, align: "right", width: W });
   });
   return doc.toBuffer({ now });

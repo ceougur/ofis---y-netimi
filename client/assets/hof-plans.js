@@ -34,6 +34,8 @@
     done: ["Tamamlandı", "done"],
     closed: ["Kapalı", "muted"],
   };
+  // Faturasının tamamı iade edilmiş kart (tutarı ve taksitleri bitti).
+  const planState = plan => (plan.returnedAll && plan.state === "done" ? ["İade Edildi", "muted"] : STATE[plan.state] || STATE.active);
   const ITEM_STATE = {
     paid: ["Ödendi", "done"],
     overdue: ["Gecikti", "late"],
@@ -430,8 +432,8 @@
     const manage = canManage();
     const filtered = Boolean(view.q || view.group || view.subgroup);
     const row = plan => {
-      const [label, tone] = STATE[plan.state] || STATE.active;
-      const next = plan.next ? `${HOF.formatDate(plan.next.dueDate)}<small>${esc(plan.next.no)}. taksit · ${esc(dayLabel(plan.next.days))}</small>` : plan.itemCount ? "<small>—</small>" : '<small class="is-warn">Taksit girilmemiş</small>';
+      const [label, tone] = planState(plan);
+      const next = plan.next ? `${HOF.formatDate(plan.next.dueDate)}<small>${esc(plan.next.no)}. taksit · ${esc(dayLabel(plan.next.days))}</small>` : plan.itemCount || plan.returnedAll ? "<small>—</small>" : '<small class="is-warn">Taksit girilmemiş</small>';
       return `<tr data-plan="${esc(plan.id)}" class="is-${esc(plan.state)}" tabindex="0"><td class="hof-plan-no">${esc(plan.refNo || "")}</td><td><b>${esc(plan.name)}</b><small>${esc(whereText(plan) || "Grupsuz")}${plan.phone ? ` · ${esc(plan.phone)}` : ""}${plan.registeredOn ? ` · kayıt ${esc(HOF.formatDate(plan.registeredOn))}` : ""}</small>${plan.note ? `<small class="hof-plan-row-note" title="${esc(plan.note)}">${esc(plan.note)}</small>` : ""}</td><td class="num">${esc(money(plan.totals.total))}</td><td class="num hof-cash-in">${esc(money(plan.totals.paid))}${progress(plan.totals)}</td><td class="num${plan.totals.remaining > 0 ? " hof-cash-out" : ""}">${esc(money(plan.totals.remaining))}</td><td>${next}</td><td>${badge(label, tone)}${plan.totals.overdueCount || plan.totals.overdueRest ? `<small>${plan.totals.overdueCount ? `${plan.totals.overdueCount} taksit` : "taksitlendirilmemiş kalan"} · ${esc(money(plan.totals.overdue))}</small>` : ""}</td></tr>`;
     };
     HOF.swap(root, `<div class="hof-cash-bar"><div class="hof-tabs" role="group" aria-label="Durum">${STATUS_TABS.map(item => `<button type="button" data-status="${item.id}" aria-pressed="${String(item.id === view.status)}">${item.label}</button>`).join("")}</div>
@@ -473,7 +475,7 @@
     const manage = plan.canManage;
     const collect = plan.canCollect;
     const active = plan.status === "active";
-    const [label, tone] = STATE[plan.state] || STATE.active;
+    const [label, tone] = planState(plan);
     const t = plan.totals;
     const phone = HOF.workspace?.extractPhones?.(plan.phone || "")[0] || "";
     const itemTest = (ITEM_FILTERS.find(([id]) => id === view.itemFilter) || ITEM_FILTERS[0])[2];
@@ -491,7 +493,7 @@
     // 2.5.5 (S-254-KART-KALAN = B, S-255-9 = A): iade, Alacak Yaz ve alışla kapanan tutarların kutuları yalnız varsa; ızgara kutu sayısına göre.
     const extraBoxes = [t.returned, t.nettedNote, t.nettedBuy].filter(value => value > 0.005).length;
     const planWarning = Math.abs(t.unplanned) > 0.005 && plan.items.length ? `<p class="hof-alert">Taksitlerin toplamı (${esc(money(t.planned))}) kartın toplam tutarından (${esc(money(t.total))}) ${t.unplanned > 0 ? "az" : "fazla"}: fark ${esc(money(Math.abs(t.unplanned)))}. Taksitleri düzeltin ya da toplam tutarı güncelleyin.</p>` : "";
-    const noItems = !plan.items.length ? `<p class="hof-empty">Bu kartta taksit yok. ${manage ? "<b>Otomatik Dağıt</b> ile toplamı eşit taksitlere bölün ya da <b>+ Taksit</b> ile tek tek girin." : ""}${t.paid ? ` Girilen tahsilatlar kalan tutardan düşülür (kalan ${esc(money(t.remaining))}).` : ""}</p>` : '<p class="hof-empty">Bu süzgeçte taksit yok.</p>';
+    const noItems = plan.returnedAll ? '<p class="hof-empty">Faturanın tamamı iade edildi; bu kartta tahsil edilecek taksit yok.</p>' : !plan.items.length ? `<p class="hof-empty">Bu kartta taksit yok. ${manage ? "<b>Otomatik Dağıt</b> ile toplamı eşit taksitlere bölün ya da <b>+ Taksit</b> ile tek tek girin." : ""}${t.paid ? ` Girilen tahsilatlar kalan tutardan düşülür (kalan ${esc(money(t.remaining))}).` : ""}</p>` : '<p class="hof-empty">Bu süzgeçte taksit yok.</p>';
     const span = plan.items.length ? `${plan.items.length} taksit · ${HOF.formatDate(plan.items[0].dueDate)} – ${HOF.formatDate(plan.items.at(-1).dueDate)}` : "Taksit kurulmadı";
     const share = t.total > 0 ? Math.max(0, Math.min(100, Math.round((t.paid / t.total) * 100))) : 0;
     const sums = entries.reduce((sum, entry) => ({ in: sum.in + (entry.kind === "in" ? entry.amount : 0), out: sum.out + (entry.kind === "out" ? entry.amount : 0) }), { in: 0, out: 0 });
@@ -590,6 +592,7 @@
     const owner = { id: plan?.accountId || preset?.accountId || "", name: plan?.accountName || preset?.accountName || "" };
     // Borcun kaynağı alanı yalnız borcu olan cari seçiliyken görünür; mevcut borç seçilince tutar borçla dolar.
     let lastAccount = null;
+    let autoTotal = Number(preset?.balance) > 0.005 ? amountText(preset.balance) : ""; // kutuyu programın doldurduğu tutar: kullanıcı değiştirdiyse dokunulmaz
     const syncSource = (account, byUser = false) => {
       lastAccount = account;
       const form = document.querySelector(".hof-modal-backdrop.is-visible:last-of-type form") || document;
@@ -604,9 +607,30 @@
       }
       if (!byUser) select.value = "balance";
       const help = field.querySelector("small") || field.appendChild(HOF.el("small", {}));
-      help.textContent = select.value === "balance" ? `Carinin borcu ${money(balance)}. Kart bu borcu vadelere böler; carinin defterine ikinci kez borç yazılmaz.` : "Kart tutarı carinin borcuna eklenir (bu kartla yapılan yeni satış ya da hizmet).";
       const total = form.querySelector('input[name="total"]');
-      if (select.value === "balance" && total && (!total.value.trim() || byUser)) total.value = amountText(balance);
+      const fill = (free, way = "") => {
+        const covered = Math.round((balance - free) * 100) / 100;
+        help.textContent =
+          select.value !== "balance"
+            ? "Kart tutarı carinin borcuna eklenir (bu kartla yapılan yeni satış ya da hizmet)."
+            : free <= 0.005
+              ? `Carinin borcu ${money(balance)}; tamamı zaten taksit kartlarında. Yeni satış ya da hizmet için “Yeni Borç” seçin.${way && ` ${way}`}`
+              : covered > 0.005
+                ? `Carinin borcu ${money(balance)}; ${money(covered)} kısmı zaten taksit kartlarında. Bu kart en çok ${money(free)} tutarı vadelere böler; carinin defterine ikinci kez borç yazılmaz.`
+                : `Carinin borcu ${money(balance)}. Kart bu borcu vadelere böler; carinin defterine ikinci kez borç yazılmaz.`;
+      };
+      fill(balance);
+      if (select.value !== "balance" || !total) return;
+      if (byUser || !total.value.trim() || total.value === autoTotal) total.value = autoTotal = amountText(balance);
+      if (!account.id) return;
+      // Sınır kaydedince değil burada söylenir: tutar taksitlendirilebilecek borçla dolar (kullanıcı bu arada yazdıysa dokunulmaz). Okunamazsa bugünkü gibi — denetim sunucudadır.
+      HOF.api(`/api/workspace/plans/taksitlendirilebilir?account=${encodeURIComponent(account.id)}`)
+        .then(({ free, way }) => {
+          if (lastAccount !== account || select.value !== "balance") return;
+          fill(free, way);
+          if (total.value === autoTotal) total.value = autoTotal = free > 0.005 ? amountText(free) : "";
+        })
+        .catch(() => {});
     };
     HOF.formModal({
       title: plan ? "Kartı Düzenle" : "Yeni Taksit Kartı",
@@ -714,7 +738,7 @@
           if (nameInput.value.trim()) suggest();
         }
         wireGroupFields(dialog, groups);
-        syncSource(owner.id ? { balance: preset?.balance } : null);
+        syncSource(owner.id ? { id: owner.id, balance: preset?.balance } : null);
         dialog.querySelector('select[name="source"]')?.addEventListener("change", () => syncSource(lastAccount, true));
         const items = dialog.querySelector('select[name="items"]');
         if (items) {
@@ -860,6 +884,11 @@
     // Not YALNIZ avansı söyler (2.5.4 d4): iade / değersiz ve alış netleşmesi de sınır ile kuyruk kalanını ayırır ama avans değildir.
     const coverAdvance = Math.min(covered, cardAdvance);
     const coverNote = coverAdvance > 0.005 ? `<p class="hof-inline-note" data-cover-note>Carinin avansı bu kartın ${esc(amountText(coverAdvance))} TL'sini kapatıyor.</p>` : "";
+    // 2.5.7 (S-256-6; S118 = B, S-255-17 = A): kutudaki tutar kartın kendi kalanından gelir; alış ve Alacak Yaz ile kapalı kısım altında tek satırda söylenir, gösterilen Kalan'la birlikte.
+    const [noteShare, buyShare] = [Number(plan.totals?.nettedNote) || 0, Number(plan.totals?.nettedBuy) || 0];
+    const creditShare = incoming && !entry ? Math.min(cents(noteShare + buyShare), cents(ownTotalLeft - (Number(plan.totals?.remaining) || 0))) : 0;
+    const creditName = [buyShare > 0.005 ? "alış" : "", noteShare > 0.005 ? "Alacak Yaz" : ""].filter(Boolean).join(" ve ");
+    const creditNote = creditShare > 0.005 ? `<p class="hof-inline-note" data-credit-note>Kartın ${esc(amountText(creditShare))} TL'si ${creditName} ile kapalı, kalan ${esc(amountText(plan.totals.remaining))} TL.</p>` : "";
     // v2.1.0 Aşama 8: istek kimliği form açılışında (aynı gönderim ikinci kez yazılmaz); Havale / EFT seçilince Banka Hesabı (tek hesapta gizli).
     const requestId = HOF.requestId();
     // K8 (2.3.0, plan §3.10/3): ödenmiş kartta yeni tahsilat 409 plan-paid, kalanı aşan tutar 409 plan-overpay; yönetici/uzman/muhasebe
@@ -884,7 +913,7 @@
         { name: "note", label: "Açıklama", maxlength: 300, value: entry?.note || "", placeholder: incoming ? "Ör. Ekim taksidi" : "Ne için", list: incoming ? [] : ["İade", "Fazla Alınan", "İndirim"] },
       ],
       submitLabel: entry ? "Kaydet" : incoming ? "Tahsilatı Kaydet" : "Ödemeyi Kaydet",
-      extraHtml: coverNote,
+      extraHtml: coverNote + creditNote,
       onOpen: dialog => {
         // 2.7: seçicide bakiye (tahsilat giriş, geri ödeme çıkış; düzeltmede eski tutar bakiyede).
         // 2.2.0 (İz 3.2): kart yolu tahsilatta POS (taksit sayısı, provizyon, önizleme), geri ödemede POS İadesi (asıl işlem bu kartın POS satışı).

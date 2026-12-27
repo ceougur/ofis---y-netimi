@@ -467,7 +467,7 @@ describe("Ç5-B kapanış — S129 = A: kartın gösterilen Tahsil Edilen / Kala
     assert.equal(accounts.accounts.find(item => item.id === acc.id).planRemaining, 400, "Cari Listesi: Taksitten Kalan");
     // PDF / Excel / Rapor Merkezi aynı sayılar.
     const ekstre = pdfText(await raw(`/api/workspace/plans/${plan.id}/ekstre.pdf`));
-    assert.ok(ekstre.includes(`Toplam tutar\n${tlText(900)}\nTahsil edilen\n${tlText(500)}\nKalan\n${tlText(400)}`), `taksit ekstresi göstergeleri: ${ekstre.slice(0, 300)}`);
+    assert.ok(ekstre.includes(`Toplam Tutar\n${tlText(900)}\nTahsil Edilen\n${tlText(500)}\nKalan\n${tlText(400)}`), `taksit ekstresi göstergeleri: ${ekstre.slice(0, 300)}`);
     assert.ok(ekstre.includes(`${tlText(300)}\n${tlText(200)}\n${tlText(100)}`), "taksit ekstresi 2. taksit: Tutar 300 / Ödenen 200 / Kalan 100");
     assert.ok(ekstre.includes(`Toplam\n${tlText(900)}\n${tlText(500)}\n${tlText(400)}`), "taksit ekstresi tablo toplamı");
     const liste = pdfText(await raw("/api/workspace/plans/liste.pdf?status=all"));

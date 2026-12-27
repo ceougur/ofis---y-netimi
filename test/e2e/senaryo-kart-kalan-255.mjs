@@ -30,6 +30,10 @@ await must("Alacak Yaz", api.post(`${W}/accounts/${c4}/entries`, { kind: "credit
 await must("bağsız tahsilat", api.post(`${W}/accounts/${c4}/entries`, { kind: "in", amount: "200", date: BUGUN, method: "cash" }));
 await belge(c4, "purchase", 50, "ALS-2");
 await must("stoktan iade", api.post(`${W}/stock/${urun}/moves`, { kind: "in", reason: "return", qty: "1", unitPrice: "100", pay: "account", accountId: c4, date: BUGUN }));
+const c5 = await o.cari("İadeli Kişi", "customer");
+const taksitli = await must("taksitli fatura", api.post(`${W}/invoices`, { kind: "sale", accountId: c5, issueDate: "2026-10-05", lines: [{ name: "Hizmet", qty: 1, unitPrice: 600, discountRate: 0, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "installments", installments: { count: 2, firstDue: ILK, everyMonths: 1 } } }));
+const { planId: k5, lines: [{ id: satirNo }] } = await must("fatura", api.get(`${W}/invoices/${taksitli.id}`));
+await must("tam iade", api.post(`${W}/invoices`, { kind: "sale_return", accountId: c5, originalId: taksitli.id, issueDate: "2026-10-06", lines: [{ originLineId: satirNo, name: "Hizmet", qty: 1, unitPrice: 600, discountRate: 0, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" } }));
 try {
   const page = await o.giris();
   const PLAN = `${MODAL} .hof-plans-kpis`;
@@ -79,6 +83,25 @@ try {
     await shot("L26-form");
   });
 
+  await adim("2.5.7 A29 Kart Tahsilatı: öneri sıradaki taksitin kendi kalanı, alış ile kapalı kısım tek satırda", async () => {
+    await ac(k3);
+    await page.click(`${UST} [data-act="pay"]`);
+    await page.waitForSelector(`${UST} [name="amount"]`);
+    await page.waitForTimeout(400);
+    esit([await o.deger("amount"), await o.metin(`${UST} [data-credit-note]`)], ["300,00", "Kartın 100,00 TL'si alış ile kapalı, kalan 800,00 TL."], "öneri ve bilgi satırı");
+    await shot("A29-form");
+  });
+
+  await adim("2.5.7 G4 Tamamı iade edilen faturanın kartı: kart penceresi ve cari kartı 'İade Edildi'", async () => {
+    await ac(k5);
+    const metin = await o.metin(UST);
+    ok(/İade Edildi/i.test(metin) && metin.includes("Faturanın tamamı iade edildi; bu kartta tahsil edilecek taksit yok.") && !metin.includes("Otomatik Dağıt ile toplamı"), "kart penceresi");
+    await shot("G4-kart");
+    await o.kart(c5);
+    ok(/İade Edildi/i.test(await page.$eval(`${MODAL} .hof-plans-table tbody tr`, row => row.innerText)), "cari kartındaki satır");
+    await shot("G4-cari");
+  });
+
   await adim("L4 Yedi kutu: iade, Alacak Yaz ve alış ayrı; görünüm komşusuyla aynı, 1.366 ve 390 genişlikte taşmaz", async () => {
     await ac(k4);
     esit(await kutular(), [["Toplam Tutar", para(900)], ["Tahsil Edilen", para(200)], ["İade ile Kapanan", para(100)], ["Alacak Yaz ile Kapanan", para(100)], ["Alış ile Kapanan", para(50)], ["Kalan", para(450)], ["Geciken", para(0)]], "kutular");
@@ -107,6 +130,9 @@ try {
     await page.waitForSelector(`${UST} [name="source"]`);
     await page.waitForTimeout(500);
     esit(await o.deger("source"), "balance", "Carinin Mevcut Borcu seçili");
+    // 2.5.7 (D5): kutu carinin borcuyla (900) değil, taksitlendirilebilecek borçla dolar; açıklama nedenini söyler.
+    esit(await o.deger("total"), "600,00", "önerilen tutar");
+    ok((await o.metin(UST)).includes(`Carinin borcu ${para(900)}; ${para(300)} kısmı zaten taksit kartlarında. Bu kart en çok ${para(600)} tutarı vadelere böler`), "açıklama");
     await o.doldur("total", "900");
     await page.selectOption(`${UST} [name="items"]`, "auto");
     await o.doldur("count", "3");
@@ -131,6 +157,10 @@ try {
     await page.click(`${MODAL} [data-acc-act="newPlan"], ${MODAL} [data-act="newPlan"]`);
     await page.waitForSelector(`${UST} [name="source"]`);
     await page.waitForTimeout(500);
+    // 2.5.7 (D5): taksitlendirilecek borç yok: kutu boş, yol daha kaydetmeden yazılı.
+    esit(await o.deger("total"), "", "önerilen tutar yok");
+    ok((await o.metin(UST)).includes("yeniden taksitlendirmek için o kartı Yeniden Aç ile açıp Otomatik Dağıt ile bölün."), "yol formda");
+    await o.doldur("total", "800");
     await page.selectOption(`${UST} [name="items"]`, "auto");
     await o.doldur("count", "3");
     await o.tarih("firstDue", ILK);
