@@ -526,7 +526,7 @@ try {
     await context.close();
   });
 
-  await step("A14 Sayfalar şeridi geç gelse de tablo itilmez (istek 1,5 sn geciktirilir)", async () => {
+  await step("A14 Sayfa düğmesi geç gelse de tablo itilmez (istek 1,5 sn geciktirilir)", async () => {
     const { context, page: slow } = await openPage();
     let delayed = 0;
     await slow.route("**/api/workspace/sessions*", async route => {
@@ -536,7 +536,7 @@ try {
     });
     await slow.reload();
     await slow.waitForSelector(".dynamic-table tbody tr", { timeout: 20000 });
-    await slow.waitForSelector("#hof-pages .hof-page", { timeout: 15000 });
+    await slow.waitForSelector("#hof-pages [data-pages-open]", { timeout: 15000 });
     await slow.waitForTimeout(1200);
     const shifts = await slow.evaluate(() => window.__shifts);
     const total = shifts.reduce((sum, item) => sum + item.value, 0);

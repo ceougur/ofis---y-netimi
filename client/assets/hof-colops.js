@@ -64,13 +64,14 @@
     const clip = th.closest(".dynamic-table-wrap")?.getBoundingClientRect() || rect;
     const left = Math.max(rect.left, clip.left);
     const right = Math.min(rect.right, clip.right);
-    if (right - left < 24 || rect.bottom < 0 || rect.top > window.innerHeight) return hide();
+    if (right - left < 24 || rect.bottom < Math.max(0, clip.top) || rect.top > Math.min(window.innerHeight, clip.bottom)) return hide();
     const element = ensureBar();
     element.classList.add("is-visible");
     const width = element.offsetWidth;
     const x = Math.min(Math.max(clip.left + 4, (left + right) / 2 - width / 2), clip.right - width - 4);
     element.style.left = `${Math.round(x)}px`;
-    element.style.top = `${Math.round(rect.top - element.offsetHeight / 2)}px`;
+    // Yeni ana ekranda başlık satırı alçaktır: çubuk yazıyı örtmesin diye biraz yukarıda durur, başlığa değmeyi sürdürür.
+    element.style.top = `${Math.round(rect.top - (HOF.home ? element.offsetHeight - 6 : element.offsetHeight / 2))}px`;
     if (target !== th) {
       target?.classList.remove("hof-colops-target");
       th.classList.add("hof-colops-target");

@@ -1,0 +1,12 @@
+diff -ru /root/destek-ortam/yer-davalik-kdv-devir-curut/taban/server/lib/devir/plan-reader.mjs /root/destek-ortam/yer-davalik-kdv-devir-curut/y1/server/lib/devir/plan-reader.mjs
+--- /root/destek-ortam/yer-davalik-kdv-devir-curut/taban/server/lib/devir/plan-reader.mjs	2026-12-25 11:28:37.000000000 +0000
++++ /root/destek-ortam/yer-davalik-kdv-devir-curut/y1/server/lib/devir/plan-reader.mjs	2026-12-25 12:54:45.382598088 +0000
+@@ -424,7 +424,7 @@
+ export function linksAfter(store, K, keptCheques = new Set()) {
+   const out = [];
+   const add = (table, rowId, field, date, invoiceId) => out.push({ table, rowId, field, date, invoiceId });
+-  const before = "SELECT id FROM invoices WHERE issue_date <= ?1";
++  const before = "SELECT id FROM invoices WHERE issue_date <= ?1 UNION ALL SELECT id FROM account_entries WHERE date <= ?1 AND devir_run <> '' AND id GLOB 'devir-[0-9][0-9][0-9][0-9]-kalem-inv:*'";
+   if (!has(store, "invoices")) return out;
+   if (has(store, "account_entries")) {
+     const cols = columns(store, "account_entries");

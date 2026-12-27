@@ -3399,7 +3399,7 @@
     if (HOF.can("bank.transfer")) acts.push({ group: "İşlem", label: "Bankalar Arası Transfer", path: moduleName(), keywords: ["Virman", "Havale"], run: () => withMoves(() => voucherForm({ group: "transfer" })) });
     if (canAccounts()) {
       acts.push(
-        { group: "İşlem", label: "Yeni Banka Hesabı", path: moduleName(), keywords: ["Hesap Aç", "Banka Hesabı Tanımla"], run: () => open({ tab: "accounts" }).then(() => accountForm(null)) },
+        { group: "İşlem", create: { order: 90, icon: "bank" }, label: "Yeni Banka Hesabı", path: moduleName(), keywords: ["Hesap Aç", "Banka Hesabı Tanımla"], run: () => open({ tab: "accounts" }).then(() => accountForm(null)) },
         { group: "İşlem", label: "Kurulum Sihirbazı", path: moduleName(), keywords: ["Banka Kurulumu"], run: () => open({ tab: "accounts" }).then(() => openWizard()) },
       );
     }

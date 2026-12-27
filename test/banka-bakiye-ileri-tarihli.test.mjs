@@ -144,18 +144,23 @@ describe("Banka Bakiye Raporu: ileri tarihli eski hesapsız havale bakiyeye kar�
     });
   }
 
-  it("Bu Yıl: rapor Hesabı Atanmamış = Banka Genel Bakış (aynı gün aynı sayı); PDF ve Excel ekranla aynı", async () => {
+  it("Bu Yıl: rapor Hesabı Atanmamış = Banka Genel Bakış (aynı gün aynı sayı); ileri tarihli satırlı aralıkta PDF ve Excel ekranla aynı", async () => {
     const summary = await must("Banka Genel Bakış", api.get(`${BANK}/summary`));
-    const data = await report({ bankGroup: "all" });
-    assert.equal(minorOf(summaryOf(data, "Hesabı Atanmamış Eski Hareketler")), summary.unassigned.totalMinor, "rapor = Genel Bakış");
+    const yearly = await report({ bankGroup: "all" });
+    assert.equal(minorOf(summaryOf(yearly, "Hesabı Atanmamış Eski Hareketler")), summary.unassigned.totalMinor, "rapor = Genel Bakış");
+    // PDF / Excel elle aralıkla: 27–31 Aralık'ta ileri tarihli satır (D+5) gelecek yıla düşer, "Bu Yıl"da ayrı bilgi doğru olarak yoktur (CI #1221, 27.12.2026).
+    const query = { bankGroup: "all", from: day(-10), to: day(30) };
+    const data = await report(query);
+    const qs = new URLSearchParams(query);
     const note = summaryOf(data, "Tarihi Gelince Atanabilir");
-    const pdf = await api.client.raw("GET", "/api/workspace/report-center/banka-bakiye/pdf?bankGroup=all");
+    assert.equal(minorOf(note), 60_000, "ön koşul: iki ileri tarihli satır aralıkta");
+    const pdf = await api.client.raw("GET", `/api/workspace/report-center/banka-bakiye/pdf?${qs}`);
     assert.equal(pdf.status, 200);
     const text = pdfText(pdf.buffer).replace(/\s+/g, " ");
     const detail = summaryOf(data, "Tarihi Gelmemiş Eski Hareket");
     const at = text.indexOf("Tarihi Gelince Atanabilir");
     assert.ok(at >= 0 && text.includes(`Tarihi Gelince Atanabilir ${note}`) && text.includes(`Tarihi Gelmemiş Eski Hareket ${detail}`), `PDF özet: ${note} / ${detail} — PDF'te: ${at >= 0 ? text.slice(at, at + 160) : text.slice(0, 600)}`);
-    const xlsx = await api.client.raw("GET", "/api/workspace/report-center/banka-bakiye/xlsx?bankGroup=all");
+    const xlsx = await api.client.raw("GET", `/api/workspace/report-center/banka-bakiye/xlsx?${qs}`);
     assert.equal(xlsx.status, 200);
     const ozet = Object.fromEntries((xlsxSheets(xlsx.buffer)["Özet"] || []).map(([key, value]) => [key, value]));
     const cell = ozet["Tarihi Gelince Atanabilir"];

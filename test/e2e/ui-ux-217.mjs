@@ -10,6 +10,7 @@ import { chromium } from "playwright";
 import { createApp } from "../../server/app.mjs";
 import { buildXlsx } from "../../server/lib/xlsx-write.mjs";
 import { escClose } from "./esc-kapat.mjs";
+import { RAPOR_AL, SAYFA_DUGMESI, sayfaKutusunda, sayfaKutusunuKapat } from "./ana-ekran-yardimci.mjs";
 
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "artifacts", "ui-ux-217");
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -142,7 +143,7 @@ try {
   await call("/api/workspace/cheques", { direction: "out", instrument: "note", accountId: sup, drawer: "Akçansa Bayi", amount: 3000, issueDate: TODAY, dueDate: shift(-2), serialNo: "VRL-1", bank: "" });
   await call("/api/workspace/tasks", { title: "Sigorta yenileme araması", due: shift(1), priority: "urgent" }).catch(() => null);
   await page.goto(`${BASE}/`, { waitUntil: "load" });
-  await page.waitForSelector("#hof-pages .hof-page.is-current", { timeout: 20000 });
+  await page.waitForSelector(SAYFA_DUGMESI, { timeout: 20000 }); // 2.5.6 K2: liste kapalı kutuda, görünen sayfa düğmesi
   await page.waitForTimeout(1500);
 
   // ---------- Ekranlar ----------
@@ -159,7 +160,8 @@ try {
   findings.push({ screen: "Ana ekran", check: "Şeritler yer kavgası yapmıyor (3 sn: ≤ 4 DOM değişimi, takvim şeridi aynı düğüm)", ok: churn.count <= 4 && churn.sameBand, detail: `${churn.count} değişim · ${churn.order}` });
   await screen("Şirket seçici menüsü", async () => { await page.click("#hof-company [data-toggle]"); await page.waitForSelector("#hof-company .hof-session-menu:not([hidden])"); });
   await escClose(page);
-  await screen("+ Sayfa menüsü", async () => { await page.click("#hof-pages [data-add]"); await page.waitForSelector("#hof-pages .hof-pages-menu:not([hidden])"); });
+  await screen("+ Sayfa menüsü", async () => { await sayfaKutusunda(page, "[data-add]"); await page.waitForSelector("#hof-pages .hof-pages-menu:not([hidden])"); }); // 2.5.6 K2: açılır kutuda
+  await sayfaKutusunuKapat(page);
   await escClose(page);
   await screen("Zil — bildirim listesi", async () => { await page.click(".topbar .top-actions > .icon-button"); await page.waitForSelector(modal, { timeout: 8000 }); });
   await screen("Tahsilat Takvimi pil kartı", async () => { await page.hover(".hof-payment-promises-viewport"); await page.$eval(".hof-payment-promises .hof-payment-pill:not([aria-hidden])", node => node.click()); await page.waitForSelector(".hof-payment-action-card", { timeout: 5000 }); });
@@ -217,16 +219,16 @@ try {
   await screen("Raporlar — Cari Ekstre", async () => { await openCenter(); await page.click(`${modal} .hof-rc-item[data-report="cari-ekstre"]`); await page.waitForTimeout(1500); });
   await screen("Raporlar — Stok Durumu (eksi stok)", async () => { await openCenter(); await page.click(`${modal} .hof-rc-item[data-report="stok-durumu"]`); await page.waitForTimeout(1500); });
   await screen("Personel Raporu", async () => openWindow("reports"));
-  await screen("ANLIK DURUM — Rapor Al", async () => { await page.click("#hof-pulse [data-pulse='report']"); await page.waitForSelector(modal); await page.waitForTimeout(900); });
+  await screen("ANLIK DURUM — Rapor Al", async () => { await page.click(RAPOR_AL); await page.waitForSelector(modal); await page.waitForTimeout(900); });
   await screen("Ayarlar — Veri ve Sayfalar", async () => { await page.click("#hof-side-settings"); await page.waitForSelector(modal); await page.waitForTimeout(600); });
-  await screen("Serbest sayfa — Boş Sayfa formu", async () => { await page.click("#hof-pages [data-add]"); await page.waitForSelector("#hof-pages .hof-pages-menu:not([hidden])"); await page.click('#hof-pages [data-add-source="blank"]'); await page.waitForSelector(modal); });
+  await screen("Serbest sayfa — Boş Sayfa formu", async () => { await sayfaKutusunda(page, "[data-add]"); await page.waitForSelector("#hof-pages .hof-pages-menu:not([hidden])"); await page.click('#hof-pages [data-add-source="blank"]'); await page.waitForSelector(modal); });
   await page.goto(`${BASE}/admin.html`, { waitUntil: "load" });
   await page.waitForSelector("#adm-app:not([hidden])", { timeout: 15000 });
   for (const tab of ["users", "backups", "audit", "trash", "companies", "system", "license"]) {
     await screen(`Yönetim — ${tab}`, async () => { await page.click(`.adm-tabs [data-tab="${tab}"]`); await page.waitForSelector(`.adm-panel[data-panel="${tab}"]:not([hidden])`, { timeout: 15000 }); await page.waitForTimeout(1200); });
   }
   await page.goto(`${BASE}/`, { waitUntil: "load" });
-  await page.waitForSelector("#hof-pages .hof-page.is-current", { timeout: 20000 });
+  await page.waitForSelector(SAYFA_DUGMESI, { timeout: 20000 }); // 2.5.6 K2: liste kapalı kutuda, görünen sayfa düğmesi
   await page.setViewportSize({ width: 1024, height: 700 });
   await screen("Dar ekran (1024×700) — ana ekran", async () => { await page.waitForTimeout(800); });
   await screen("Dar ekran — Fatura formu", async () => { await openWindow("invoices"); await clickButton(/Yeni Fatura/); });

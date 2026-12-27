@@ -1,0 +1,41 @@
+Sen DestekOfis 2.5.5'te bağımsız DAR KONTROL incelemecisisin. TEK farkı incelersin: `9eb39f78c..6d26ca19c` (yalnız test: mutabakat motorunun modeli + yeni kalıcı test). Yalnız HATA ararsın.
+
+## Kapsam
+Kendi ağacın: `git fetch origin claude/ajan-255-motor`, `git reset --hard 6d26ca19c`, `git log --oneline -1` ile doğrula, `git sparse-checkout set --no-cone '/*' '!/docs/kanit/'`, `ln -s /home/user/ofis---y-netimi/node_modules node_modules` (`npm ci` YOK).
+Fark: `git diff 9eb39f78c..6d26ca19c -- test`. Programın kodu (server/, client/) farkta YOK; olmadığını da göster.
+
+## Ne iddia ediliyor
+Uzun Doğrulama'da iki tohum kırmızı çıktı. İddia: ikisinde de program karara uyuyor, motorun modeli eksik / yanlış anda okuyor. "Değerlendir": bu bir baş mimar yorumudur, doğru kabul etme.
+M1 Şüpheli alacak (tohum 5, işlem 4142): bir şüpheli kayıt silinince tahsilatı öbür kayda kayar; o kaydın kalanı sonradan ayrılmış karşılığından küçük kalırsa aşan kısım karşılık günü 644'e çözülür. Modelde bu dal yoktu; eklendi (`doubtfulModelOf`).
+M2 Stoktan iade (tohum 4, işlem 2304): carinin birden çok Mevcut Borç kartı varken kartın ölçüsü TAHSİL EDİLMEMİŞ kısmıdır. Model bu sayıyı programın cari kartından, kart küçüldükten SONRA okuyordu; şimdi iadeden ÖNCE okuyor (`before`).
+M3 Fatura iptali (kırmızı çıkmadı, komşu yol): birden çok açık kart varken aralıklı karşılaştırma (`settleCovers`, `coverSettled`); tek kartta kuruşu kuruşuna.
+M4 `doubtfulModel` ve kart küçülmesi saf işlevlere çıkarıldı (`doubtfulModelOf`, `coverCuts`); M1–M3 dışında davranış aynı kalmalı.
+
+## Kararlar (AYNEN)
+- K6 (docs/2.3.0-SUPHELI-KABUL.md §1; plan docs/BANKA-MODULU-PLAN.md §3.11b/3 — ürün sahibi 15.10.2026): "karşılık hiçbir zaman kaydın kalan şüpheli tutarını aşmaz (karşılık ≤ kalan; ayrılırken de, sonradan da). Kısmi tahsilatta yalnız karşılığın kalanı AŞAN kısmı aynı gün B 129 / A 644 Konusu Kalmayan Karşılıklar'a çözülür." EK: "karşılık AYRILIRKEN de karşılık ≤ kalan — karşılık tarihinden önceye düşen geriye tarihli tahsilat kalanı küçültmüşse aşan kısım karşılık günü B 129 / A 644; kayıt kapanınca 129'da o kayda karşılık kalmaz."
+- S-C5C-4 = A (kullanıcı 27.11.2026, AYNEN: "ÖNERİLERİNİ UYGULA"): yeni taksit kartının sınırı ve birden çok kartta kesinti ölçüsü tek borç sırasından; kart seçilmeden alınan paranın kapattığı taksit açık sayılmaz. S140 = A, S151 = B: tek kartta kartın kendi kalanı.
+- S206 = A: fatura iptalinde faturayı içine almış kart kapanır; borçtan büyük kalan kartlar en yeni karttan başlayarak küçülür; kalanı 0'a inen kapanır. S226 = C: iptalde kapalı kart değişmez. S234 = A: iadede Borçta Kalsın ile kapatılmış kart da küçülür.
+- DERS 5 / 40: model programa UYDURULMAZ; dayanak karar metnidir. DERS 7: testin dişi — yanlış program kırmızı görülmelidir.
+
+## Hücreler (TL)
+| No | Adım | Beklenen |
+|---|---|---|
+| H1 | şüpheli A 1.000, B 2.000 (aynı gün); 4 gün sonra tahsilat 800; 5 gün sonra B'ye karşılık 1.900; A silinir | 128 = 1.200, 129 = −1.200, 644 = −700, 654 = 1.900 (programın Mizan'ında) |
+| H2 | H1, tahsilat 2.000 | 128 = 0, 129 = 0, 644 = −1.900, 654 = 1.900 |
+| H3 | satış 640; 1.360 (2 taksit); 240 (4 taksit, ilki daha erken vadeli); kart seçmeden 911,70 tahsilat; 400 iade | kartlar 1.140 ve 60; bakiye 928,30 |
+| H4 | tek kart 1.000, kart seçmeden 400 tahsilat, 300 iade | kart 300 (S140 = A) |
+
+## İşler (sırayla)
+1. YANLIŞ PROGRAM HÂLÂ YAKALANIYOR MU (en önemlisi): kendi kopyanda PROGRAMI boz, motoru yoğun koşuyla sür, kırmızı gör. En az şu bozuklar: (a) `server/routes/plans.mjs` trimCovers'ta birden çok kart ölçüsü kaldırılmış (kartın kendi kalanı); (b) küçülme en ESKİ karttan; (c) stok iadesinde küçülme hiç yok; (d) fatura iptalinde küçülme hiç yok; (e) iptalde fazlanın YARISI kesiliyor; (f) `server/lib/doubtful-gl.mjs`'te karşılık günündeki 644 çözümü yok; (g) 644'e aşanın bir kuruş eksiği. Yakalanmayan her bozuk için: hangi koşulda gözden kaçıyor, eski motor yakalıyor muydu? (Eski motor 9eb39f78c'de; ayrı kopya.)
+2. YALANCI KIRMIZI KALDI MI: bozulmamış programla yoğun koşu, 8 ayrı tohum (1–6 ve 11–16 ana oturumda koştu; sen 21–28). Yoğun koşu: motorun kopyasında işlem ağırlıkları yalnız satis, iade, cari, kart, fatura-satis, fatura-iptal, fatura-iade, taksit-tahsil, kart-kapat, supheli-*; müşteri havuzu ilk üç; 600 işlem, her işlemde doğrulama, `burst: 0`, `sigmaOf` verilir. Kırmızı çıkarsa nedenini karar metninden ayır: program mı, model mi.
+3. M3'ün sınırı: `coverSettled` yanlış programı hangi durumda kabul eder? Somut sayıyla göster; günlük işte görülür mü, KAÇ ŞART gerektirir.
+4. M4: eski `doubtfulModel` / `trimCovers` ile yeni saf işlevleri aynı rastgele girdilerle yan yana koş (M1–M3 dışında fark 0 olmalı).
+5. Kalıcı test `test/mutabakat-model-255.test.mjs`: ay / yıl sonunda, gece yarısında, Windows'ta (satır sonu, saat dilimi) kırılır mı; `TZ=Europe/Istanbul` ve `TZ=UTC` ile koş; gerçekten bir şey sınıyor mu.
+Fark dışındaki davranış bulgu değildir (SONRAKİ SÜRÜME).
+
+## Kurallar
+Ana oturum koştu (yeniden koşma): kalıcı test, motoru kullanan 19 komşu test dosyası, tohum 4 ve 5'in 5.000 işlemlik koşuları.
+`docs/devir/2.5.5-DEVAM/dk-inceleme-2-istem.txt` "Kurallar" bölümü sana da geçerlidir (bağımsızlık: açılmayacak klasörler, koşu sarıcısı, commit, silme, SONRAKİ SÜRÜME BIRAK, KARAR ÇELİŞKİSİ); yalnız dal ve rapor adı farklıdır: yedek dalın `claude/ajan-255-dk-motor`, raporun `docs/devir/2.5.5-DEVAM/dk-motor-255-rapor.md`. Tek koşu en çok 4 dakika; aynı anda en çok 2 koşun. Kendi arka plan işin sürerken rapor vermeden bitirme. ANA YANIT en geç 40 dakikada; YÜKSEK / ORTA bulduğun an taslağa yazıp gönder.
+
+## Rapor
+İLK SATIR hüküm: 'YÜKSEK / ORTA bulgu VAR ya da YOK'. Her bulgu: KAÇ ŞART, önem (YÜKSEK = programın para hatası gözden kaçıyor ya da program karara aykırı · ORTA = yalancı kırmızı kaldı · DÜŞÜK), en küçük örnek, görülen ↔ beklenen, dosya:satır, en küçük düzeltme. Sonra M1–M4 için tek satır hüküm; bozuk program tablosu (bozuk · yeni motor · eski motor); SONRAKİ SÜRÜME; DOĞRULANMADI; DENENMEYEN; yedek dalının ucu. En çok 35 satır.

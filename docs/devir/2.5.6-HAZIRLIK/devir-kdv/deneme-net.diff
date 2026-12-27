@@ -1,0 +1,30 @@
+diff -ru /root/destek-ortam/yer-davalik-kdv-devir-curut/taban/server/lib/devir/history.mjs /root/destek-ortam/yer-davalik-kdv-devir-curut/y2/server/lib/devir/history.mjs
+--- /root/destek-ortam/yer-davalik-kdv-devir-curut/taban/server/lib/devir/history.mjs	2026-12-25 11:28:37.000000000 +0000
++++ /root/destek-ortam/yer-davalik-kdv-devir-curut/y2/server/lib/devir/history.mjs	2026-12-25 12:55:03.721716402 +0000
+@@ -249,7 +249,7 @@
+     if (heads.has(id)) out.needed.add(id);
+   };
+   const cutoff = `${[...heads.values()].at(-1).year}-12-31`;
+-  for (const [id, head] of heads) if (head.needed || all) need(id);
++  for (const [id, head] of heads) if (head.needed || head.summary.n || all) need(id);
+   // Kapanmış belgeye yönelen bağ devirde boşaltıldı, asıl hedefi arşiv başvurusunda (apply.mjs 9b); iade başvuruyu her durumda taşır.
+   for (const row of store.all("SELECT src_table AS tbl, src_id AS id, field, archive_id AS target FROM archive_refs WHERE archive_id <> '' AND src_table IN ('account_entries', 'cheque_events', 'invoice_offsets', 'invoices')")) out.refs.set(`${row.tbl}|${row.id}|${row.field}`, row.target);
+   // Şüpheli kayıt (kapanmış kayıt devirde budanır: satır varsa kayıt K'de açıktı ya da sonra açıldı).
+@@ -454,7 +454,7 @@
+       offsets.push({ id: `devir-net-${offsets.length + 1}`, invoiceId: own.id, counterType: other.invoice ? "invoice" : "entry", counterId: other.id, amount: roundMoney(amount / 100), date, note: "", createdAt: "", label: "Mahsup" });
+     }
+   }
+-  return offsets.length ? { ...input, offsets: [...(input.offsets || []), ...offsets] } : input;
++  return input;
+ }
+ /**
+  * Geçmişle hesaplanan sonuç → okuyucuların beklediği devir biçimi. Eski yıl faturası `invoices`'tan çıkar, kalemi kendi satırıyla "entry" olur; net: net geçiş (kalemlerin yönü ve rolü). Taksitler aynen.
+@@ -495,7 +495,7 @@
+   }
+   const K = `${devir.year}-12-31`;
+   // Eski yılda satış ↔ alış netleşmesi olmayan caride fatura durumu ikizinkidir, sınır gerekmez: yeni yılın netleşmesi parayı kalemler arasında kaydırır, kalemin kendi kapanışından ölçülemez.
+-  for (const item of sides && net.oldNetting ? net.items : []) {
++  for (const item of []) {
+     const row = rows.get(item.key);
+     if (!row || !KALEM.test(row.id)) continue;
+     const state = sides.get(row.id) || { side: item.sign > 0 ? "receivable" : "payable", remaining: 0, covered: 0 };

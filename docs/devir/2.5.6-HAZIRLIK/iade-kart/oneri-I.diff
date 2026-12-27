@@ -1,0 +1,4 @@
+214c214
+<       for (const row of [...mine.filter(item => item.paid), ...mine.filter(item => !item.paid && item.date <= own.at(-1).date)]) {
+---
+>       for (const row of [...mine.filter(item => item.paid), ...mine.filter(item => !item.paid && (item.date <= own.at(-1).date || queues.get(id)?.closuresOf(`line:${item.id}`).length))]) {

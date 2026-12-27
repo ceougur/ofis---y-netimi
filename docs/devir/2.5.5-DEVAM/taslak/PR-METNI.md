@@ -16,7 +16,7 @@ DestekOfis 2.5.5 — Gider Ödemesi, Gelir Tablosu ve Bilanço
 
 ## Aday kodu ve kapı
 
-- Aday: `9eb39f78c` (son kod `686a45f50` + yalnız belge); yerel kapının koştuğu ağaçla birebir.
+- Aday: `24701bb56`. Program kodu `9eb39f78c` ile birebir (yerel kapının koştuğu ağaç); arada yalnız test düzeltmeleri (test modeli; bir denetim testinin Windows satır sonu) ve belge var.
 - Yerel kapı (ana oturum koştu):
   - tam `npm test`: UTC 9.383 / 9.383, İstanbul saati 9.383 / 9.383;
   - programı görmeden yazılmış hesap modelleri ↔ program: cari 43.055 denetim, muhasebe 335 senaryoda 22.300 satır aynı (program hatası 0; ölçülemeyen ve nedeni yazılı satırlar iş listesinde), maliyet 41.306, tutar 3.559, defter 187, e-Belge 141, mobil yazma 56 (Ekim'den beri yazılı iki bilinen fark dışında);
@@ -26,8 +26,8 @@ DestekOfis 2.5.5 — Gider Ödemesi, Gelir Tablosu ve Bilanço
   - 2.5.4, 2.5.3 ve 2.5.1'in kendi programıyla üretilmiş 14 aylık veri: her birinde 3.684 bakiye karşılaştırması, açıklanamayan fark 0;
   - gerçekten dolu disk ve kilitli dosya: tahsilat, yedek, devir ve Devri Yenile veriyi bozmadan duruyor, yer açılınca geçiyor;
   - hız (100.000 hareketli dosya, 2.5.4 ile yan yana, iki tur): günlük ekranlarda ve raporlarda fark edilir yavaşlama yok; yıl sonu devri yaklaşık 15 saniye uzun (55 → 70 sn).
-- Bağımsız inceleme: her paketin farkına ayrı göz; son adayda mali müşavir, ekran ve günlük işin tamamı; bulgular kapatıldı, son farkların kontrolünde yüksek / orta bulgu yok.
-- GitHub (SÜRÜYOR; sonuçlar bitince buraya yazılır, hepsi yeşil olmadan birleştirilmez): CI #1205, Windows kurulum paketi #102 ve #103, Uzun Doğrulama #7650 (hepsi `9eb39f78c`) ve bu isteğin kendi CI'si.
+- Bağımsız inceleme: her paketin farkına ayrı göz; son adayda mali müşavir, ekran ve günlük işin tamamı; bulgular kapatıldı, son farkların kontrolünde programı ilgilendiren yüksek / orta bulgu yok (test modelindeki üç orta eksik 2.5.6 listesinde, B26).
+- GitHub (hepsi `24701bb56`, 25.12.2026'da bitti): CI #1211 ve bu isteğin kendi CI'si #1212 YEŞİL — Linux ve Windows, Node 22 ve 24, her birinde 9.389 / 9.389 test, atlanan 0; ekran adımlarının ve hesap modellerinin tamamı; Uzun Doğrulama #7696'nın 27 işi yeşil; Windows kurulum paketi #106 ve #107 yeşil. `24701bb56` ile yerel kapının koştuğu `9eb39f78c` arasında program kodu farkı yok, yalnız test modeli ve belge. Önceki uzun doğrulamalarda üç rastgele dizi kırmızıydı; neden test modelindeydi (birden çok taksit kartında iptal ve iadenin ölçüsü), model düzeltildi, bütün testler baştan koşuldu.
 
 ## DENENEN / DENENMEYEN / BİLİNEN SINIRLAR
 

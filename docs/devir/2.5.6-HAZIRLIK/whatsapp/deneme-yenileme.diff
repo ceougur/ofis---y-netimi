@@ -1,0 +1,67 @@
+diff --git a/bulut/kapi/kapi.mjs b/bulut/kapi/kapi.mjs
+index c6bd5747b..52540c84e 100644
+--- a/bulut/kapi/kapi.mjs
++++ b/bulut/kapi/kapi.mjs
+@@ -782,7 +782,8 @@ export function createKapi({ now = () => Date.now(), fetchOrigin = request => fe
+ 
+ const varsayilan = createKapi();
+ export default {
+-  fetch: (request, env, ctx) => varsayilan.fetch(request, env, ctx),
++  // GEÇİCİ DENEME: yalnız kod değişimi isteğinde; pencere erken kapansa da deneme arka planda biter.
++  fetch: (request, env, ctx) => varsayilan.fetch(request, env.WA_DENEME_OFIS && request.url.endsWith("/wa/bagla/kod") ? { ...env, WA_BEKLE: is => ctx.waitUntil(is) } : env, ctx),
+   // wrangler.toml [triggers] crons: saatte bir (Worker günlüğüne tur özeti; gizli değer yazılmaz).
+   scheduled: (_olay, env, ctx) =>
+     ctx.waitUntil(
+diff --git a/bulut/kapi/wa-bagla.mjs b/bulut/kapi/wa-bagla.mjs
+index 005b7c6d1..0a49a2881 100644
+--- a/bulut/kapi/wa-bagla.mjs
++++ b/bulut/kapi/wa-bagla.mjs
+@@ -333,6 +333,38 @@ export function createWaBagla({ now, lisansGorunumu, gunceliIste, hizDenetle, wa
+   }
+ 
+   // 3. Kod (bağlama sayfası). Kod ve sır tek kullanımlık; App Secret yalnız bu istekte, kapıcıdan Meta'ya.
++  // GEÇİCİ DENEME: 60 günlük anahtar ek izin olmadan yenilenebiliyor mu? Yalnız WA_DENEME_OFIS'te verilen ofis, yalnız bir kez. Anahtar yazılmaz; programa
++  // giden anahtar değişmez (teslim bu çağrıdan önce hazırlanmıştır); buradaki hiçbir hata bağlamayı etkilemez.
++  async function yenilemeDenemesi(env, { ofis, taban, sir, veri, gizliler }) {
++    if (!env.WA_DENEME_OFIS || ofis !== String(env.WA_DENEME_OFIS)) return;
++    if (await env.OZET.get("wa-deneme/sonuc.json")) return;
++    const appId = String(env.WA_UYGULAMA_KIMLIGI);
++    const cagir = async (yol, alanlar) => {
++      const adres = new URL(`${taban}/${WA_BAGLA_D0.graphSurum}/${yol}`);
++      for (const [ad, deger] of Object.entries(alanlar)) adres.searchParams.set(ad, deger);
++      try {
++        const yanit = await waFetch(adres.toString(), { method: "GET", headers: { accept: "application/json" }, redirect: "manual", signal: AbortSignal.timeout(6_000) });
++        return { durum: yanit.status, g: (await yanit.json().catch(() => null)) || {} };
++      } catch {
++        return { durum: 0, g: {} };
++      }
++    };
++    const bak = async belirtec => {
++      const { durum, g } = await cagir("debug_token", { input_token: belirtec, access_token: `${appId}|${sir}` });
++      const d = g.data || {};
++      return { durum, gecerli: d.is_valid === true, tur: String(d.type || "").slice(0, 40), bitis: Number(d.expires_at) || 0, verilis: Number(d.issued_at) || 0 };
++    };
++    const sonuc = { v: 1, ms: now(), ilk: { expires_in: Number(veri.expires_in) || 0, ...(await bak(veri.access_token)) } };
++    const y = await cagir("oauth/access_token", { grant_type: "fb_exchange_token", client_id: appId, client_secret: sir, set_token_expires_in_60_days: "true", fb_exchange_token: veri.access_token });
++    const yeni = typeof y.g.access_token === "string" ? y.g.access_token : "";
++    const e = y.g.error;
++    sonuc.yenileme = { durum: y.durum, oldu: Boolean(yeni), ayni: yeni === veri.access_token, expires_in: Number(y.g.expires_in) || 0,
++      ...(e ? { hata: { kod: Number(e.code) || 0, alt: Number(e.error_subcode) || 0, tur: String(e.type || "").slice(0, 40), ileti: temizIleti(e.message, gizliler) } } : {}) };
++    if (yeni) sonuc.yeni = await bak(yeni);
++    sonuc.eskiSonra = await bak(veri.access_token);
++    await env.OZET.put("wa-deneme/sonuc.json", JSON.stringify(sonuc), JSON_TURU);
++  }
++
+   async function kodAl(request, env, url) {
+     const { id, kayit, o, govde } = await sayfaOturumu(request, env, url);
+     const yaz = (veri, etag) => env.OZET.put(oturumAnahtari(id), JSON.stringify(veri), { ...JSON_TURU, onlyIf: { etagMatches: etag } });
+@@ -384,6 +416,9 @@ export function createWaBagla({ now, lisansGorunumu, gunceliIste, hizDenetle, wa
+     }
+     const sifreli = await waSifrele(o.anahtar, veri.access_token, waBaglam(o.ofis, id));
+     await env.OZET.put(oturumAnahtari(id), JSON.stringify({ ...o, durum: "hazir", sifreli, wabaId, phoneNumberId, olay, appId: String(env.WA_UYGULAMA_KIMLIGI) }), JSON_TURU);
++    const deneme = yenilemeDenemesi(env, { ofis: o.ofis, taban, sir, veri, gizliler: [sir, kod, veri.access_token, String(govde.sir || "")] }).catch(() => null);
++    if (typeof env.WA_BEKLE === "function") env.WA_BEKLE(deneme);
++    else await deneme;
+     return json(200, { ok: true, data: { durum: "hazir" } });
+   }
+ 

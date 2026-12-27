@@ -263,14 +263,17 @@ await step("k09", async () => {
 });
 
 await step("k19", async () => {
-  // v2.0.17: "+ Sayfa" ortadaki sayfa şeridinde (Excel'den Aktar / Google Sheets'ten Aktar / Boş Sayfa).
+  // 2.5.6: "+ Sayfa" tablonun başındaki sayfa düğmesinin kutusunda (Excel'den Aktar / Google Sheets'ten Aktar / Boş Sayfa).
+  await page.click("#hof-pages [data-pages-open]");
   await page.waitForSelector("#hof-pages [data-add]", { timeout: 15000 });
   await page.click("#hof-pages [data-add]");
   await page.waitForSelector("#hof-pages .hof-pages-menu:not([hidden])");
   await page.waitForTimeout(300);
   await quiet();
-  const strip = await box("#hof-pages");
-  await shot("k19-sayfa-excel", { clip: { x: Math.max(0, strip.x - 6), y: Math.max(0, strip.y - 6), width: strip.width + 12, height: strip.height + 190 } });
+  const [strip, kutu, menu] = [await box("#hof-pages [data-pages-open]"), await box("#hof-pages-box"), await box("#hof-pages .hof-pages-menu")];
+  const [sag, alt] = [Math.max(kutu.x + kutu.width, menu.x + menu.width), Math.max(kutu.y + kutu.height, menu.y + menu.height)];
+  await shot("k19-sayfa-excel", { clip: { x: Math.max(0, strip.x - 8), y: Math.max(0, strip.y - 8), width: sag - strip.x + 16, height: Math.min(852, alt) - strip.y + 16 } });
+  await page.keyboard.press("Escape");
   await page.keyboard.press("Escape");
 });
 

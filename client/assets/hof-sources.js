@@ -171,7 +171,7 @@
     if (counts.removed) parts.push(`${number(counts.removed)} kaldırıldı`);
     const detail = parts.length ? parts.join(", ") : "değişiklik yok";
     const head =
-      result.mode === "session" ? `${name} yeni sayfada açıldı: “${result.session?.name || ""}”, ${number(result.rowCount)} kayıt. Önceki veriler kendi sayfasında duruyor; ortadaki sayfa şeridinden geçebilirsiniz.`
+      result.mode === "session" ? `${name} yeni sayfada açıldı: “${result.session?.name || ""}”, ${number(result.rowCount)} kayıt. Önceki veriler kendi sayfasında duruyor; ${HOF.home ? "tablonun başındaki sayfa düğmesinden" : "ortadaki sayfa şeridinden"} geçebilirsiniz.`
       : result.mode === "initial" ? `${name} yüklendi: ${number(result.rowCount)} kayıt.`
       : result.mode === "merge" ? `${name} devamı olarak eklendi: ${detail}.`
       : `${name} mevcut verinin yerine kondu: ${detail}.`;
@@ -281,7 +281,7 @@
         ${different ? `<div class="hof-alert">Bu dosya şu anki veriden <b>farklı bir konuda</b> görünüyor${esc(overlap)}. Veriler birbirine karışmasın diye <b>yeni sayfada açmanızı</b> öneririz.</div>` : ""}
         <article class="hof-choice hof-choice-session ${preferSession ? "is-recommended" : ""}">
           <header><b>Yeni Sayfada Aç</b>${preferSession ? '<span class="hof-chip">Önerilen</span>' : ""}</header>
-          <p>Dosya ayrı bir çalışma alanında açılır; şu anki veri, düzeltmeleri ve kayıtlarıyla olduğu gibi kalır. Sayfalar arasında ortadaki <b>sayfa şeridinden</b> geçilir; takvim, uyarılar ve raporlar bütün sayfaları kapsar.</p>
+          <p>Dosya ayrı bir çalışma alanında açılır; şu anki veri, düzeltmeleri ve kayıtlarıyla olduğu gibi kalır. Sayfalar arasında ${HOF.home ? "tablonun başındaki <b>sayfa düğmesinden</b>" : "ortadaki <b>sayfa şeridinden</b>"} geçilir; takvim, uyarılar ve raporlar bütün sayfaları kapsar.</p>
           <div class="hof-choice-session-row">
             <label class="hof-field"><span>Sayfanın Adı</span><input type="text" data-session-name maxlength="80" value="${esc(defaultName)}" ${preferSession ? "autofocus" : ""} placeholder="Ör. Taksit takibi 2026" autocomplete="off"></label>
             <button type="button" class="hof-button ${preferSession ? "" : "hof-button-ghost"}" data-mode="session">Yeni Sayfada Aç</button>
@@ -402,7 +402,7 @@
 
   const dropHtml = compact => `<label class="hof-drop${compact ? " is-compact" : ""}">
       <span class="hof-drop-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 12v6"/><path d="m9.5 14.5 2.5-2.5 2.5 2.5"/></svg></span>
-      <span><b>Excel Dosyası Seçin</b><small>veya buraya sürükleyip bırakın · .xlsx, .xls, .csv</small></span>
+      <span><b>Excel Dosyası Seçin</b><small>veya buraya sürükleyip bırakın<i class="hof-drop-dot"> · </i><span class="hof-drop-types">.xlsx, .xls, .csv</span></small></span>
       <input type="file" accept=".xlsx,.xls,.csv" hidden>
     </label>`;
   const linkHtml = `<form class="hof-link-form" novalidate>
@@ -433,11 +433,20 @@
     });
 
   // ---------- Başlangıç kartı (veri yokken) ----------
+  const START_HINT = '<small class="hof-start-hint">Sheet paylaşımı "Bağlantıya sahip olan herkes görüntüleyebilir" olmalıdır.</small>';
+  // Yeni ana ekranda yükleme alanı solda, bağlantı ve taslak kutuları sağda.
+  const startActions = () =>
+    HOF.home
+      ? `<div class="hof-start-actions">${dropHtml(false)}<div class="hof-start-side"><section class="hof-start-sheet"><h3>Google Sheets Bağlantısı</h3>${linkHtml}${START_HINT}</section>${templateHtml}</div></div>`
+      : `<div class="hof-start-actions">${dropHtml(false)}<div class="hof-start-or"><span>veya</span></div>${linkHtml}${START_HINT}</div>${templateHtml}`;
   function renderStart() {
     const wrap = document.querySelector(".main-shell .content-wrap");
     let card = document.getElementById("hof-start");
     const empty = Boolean(wrap) && HOF.isReady && !hasData();
-    document.documentElement.classList.toggle("hof-no-data", empty);
+    if (document.documentElement.classList.contains("hof-no-data") !== empty) {
+      document.documentElement.classList.toggle("hof-no-data", empty);
+      HOF.home?.side.refresh();
+    }
     if (!empty) {
       card?.remove();
       return;
@@ -449,7 +458,7 @@
           <h2 id="hof-start-title">Excelini yükle ya da Google Sheets linkini yapıştır, başlayalım</h2>
           <p>Veriler bu sunucuda saklanır ve ofisteki tüm bilgisayarlarda aynı görünür. Siz silmedikçe korunur; sonradan yapılan işlemlerle birlikte devam eder.</p>
           ${canManage()
-            ? `<div class="hof-start-actions">${dropHtml(false)}<div class="hof-start-or"><span>veya</span></div>${linkHtml}<small class="hof-start-hint">Sheet paylaşımı "Bağlantıya sahip olan herkes görüntüleyebilir" olmalıdır.</small></div>${templateHtml}`
+            ? startActions()
             : '<p class="hof-start-wait">Yöneticiniz veri yüklediğinde tablo burada görünecek.</p>'}
           <p class="hof-start-guide">İlk kez mi kullanıyorsunuz? <a href="/kilavuz/DestekOfis-Kullanim-Kilavuzu.pdf" target="_blank" rel="noopener">Resimli kullanım kılavuzunu açın</a>.<small>Teknik Destek ve Satın Alımlar İçin: <a href="tel:+905367715055">0536 771 50 55</a></small></p>
         </div>`;
@@ -750,7 +759,11 @@
       button = HOF.el("button", { type: "button", id: "hof-side-settings", class: "hof-side-settings", title: "Veri yükleme, sayfalar ve bağlı tablo" }, `${GEAR}<span>Ayarlar</span>`);
       button.addEventListener("click", () => openDataSettings());
     }
-    if (card.nextElementSibling !== button) card.after(button);
+    // 2.5.6: menünün son kalemi, kullanıcı düğmesinin üstünde.
+    const user = HOF.home ? card.querySelector(":scope > .hof-user") : null;
+    if (user) {
+      if (user.previousElementSibling !== button) user.before(button);
+    } else if (card.nextElementSibling !== button) card.after(button);
   }
 
   // 2.4.5 (ders 20, senaryo-211): paketin bu düğmeleri hof-ui.css'te ilk boyamadan önce gizli doğar; yalnız burada izin
@@ -796,8 +809,9 @@
     if (!note) {
       note = HOF.el("p", { id: "hof-missing-note", class: "hof-alert hof-alert-soft" }, "Bu kayıt bağlı Google Sheets'te artık yok. Tabloda kalmaya devam eder; yönetici Ayarlar → Veri'den tutabilir veya kaldırabilir.");
     }
-    const header = panel.querySelector(".detail-header");
-    if (header && note.previousElementSibling !== header) header.after(note);
+    // Kart düğmelerinin altında: ikisi de "başlığın hemen ardı"nı isterse birbirini sürekli taşır (2.5.6 K17).
+    const anchor = panel.querySelector(".hof-case-actions") || panel.querySelector(".detail-header");
+    if (anchor && note.previousElementSibling !== anchor) anchor.after(note);
   }
 
   HOF.on("live:workspace.changed", change => {

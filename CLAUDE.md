@@ -43,7 +43,9 @@ kural ve güncel durum yazılır; olay, gerekçe, alıntının tamamı ve kapana
   düzeltmede uygulanır, kullanıcı kararı olmadan değişmez; dar kontrol ve düzeltme ajanının görev metni o belgeyi okutur.
 - SON ADAYIN STANDART TESTLERİ (kullanıcı, 23.12.2026, AYNEN: "bu test modelini etkin haliyle son aday standart testlerine ekleyelim, prensiplere kaydet"; ayrıntı prensip belgesi §2 2a–2b
   ve §10; her sürümde ZORUNLU, atlanmaz): (1) DOKUNMADAN KAYDET — bütün düzenleme pencereleri dolu kayıtla açılır, değişiklik yapılmadan kaydedilir, veri tabanında hiçbir bilgi değişmez;
-  (2) kullanıcı gibi son inceleme (mali müşavir + ekran) yalnız değişen yere değil günlük iş listesinin TAMAMINA bakar.
+  (2) kullanıcı gibi son inceleme (mali müşavir + ekran) yalnız değişen yere değil günlük iş listesinin TAMAMINA bakar;
+  (3) İKİZ KARŞILAŞTIRMASI (kullanıcı, 25.12.2026, AYNEN: "prensiplere ekleyelim bu testi de mantıklıysa?"; 2.5.6'dan başlayarak; prensip §2 2c) — geri alınan işlem hiç yapılmamış gibi olur: aynı dizi iki
+  müşteride yürür, ikizde o işlem hiç yapılmaz, sonuç kuruşu kuruşuna aynı çıkar; ayrılan durum yalnız karar numarasıyla istisnadır.
 - Teslimde üç başlık: DENENEN, DENENMEYEN, BİLİNEN SINIRLAR. "Testler sorunsuz" tek başına yazılmaz.
 - HACİM (kullanıcı, 10.10.2026): işlem adedi ve tekrar KISITI YOK; plan (`docs/BANKA-MODULU-PLAN.md` §10.7, Aşama 16; `test:mutabakat` 5.000 işlem × 2 tohum) ALT
   sınırdır, süre kısıt sayılmaz. BÜTÜN arayüz senaryoları koşulur (senaryo-whatsapp ve ui-ux-217 dahil, atlanmaz); kabul adımları ekrandan.
@@ -88,7 +90,7 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
 10. DÜZELTMENİN KOMŞULARI: aynı formülü / ortak yardımcıyı kullanan HER yol denenir; komşu listesi tahminle değil test/ taramasıyla. Ortak katmana / ayara / yedeğe yazan değişiklikte şema kapısı (sema-kapisi-bs7) ve geri yükleme testleri komşudur.
 11. HER SÜZGEÇ, HER SEÇENEK: rapor her süzgeç seçeneğiyle açılır; toplam = satırlar.
 12. İNSAN HIZI VE KLAVYE: formlar gerçek tıklama + Tab + insan hızında da denenir; "veri bozulmaz" kayıttan sonra veri tabanı okunarak söylenir.
-13. TARİHE BAĞLI TEST YOK: göreli tarih + sahte saat (`config.now`, test/fixtures/goreli-tarih.mjs); ayın 1'i, ay / yıl sonu, hafta sonu / bayram ayrıca.
+13. TARİHE BAĞLI TEST YOK: göreli tarih + sahte saat (`config.now`, test/fixtures/goreli-tarih.mjs); ayın 1'i, ay / yıl sonu, hafta sonu / bayram ayrıca. Gerçek tarihli "D+n" satırı yıl sonunda "Bu Yıl"ın dışına düşer: son aday Aralık'ın son haftasındaysa tam test bir kez de süreç saati 31 Aralık'a alınarak koşulur.
 14. TEST ORTAMI ≠ GERÇEK KURULUM: testte değiştirilen ayar (lisans, saat, vekil) bulgu yazılmadan önce gerçek kurulum koşuluyla denenir.
 15. ÖLÇÜMLER TEK TEK: iki ölçüm / yük koşusu aynı anda çalışmaz (`flock`); önce / sonra aynı veri kopyasıyla (bkz. 52).
 16. AJAN ONAYI KANIT DEĞİL: ana oturum ham çıktıyı / CI'yi kendisi okur; ajan raporu ↔ CI çelişirse sonuç BAŞARISIZ.
@@ -141,6 +143,8 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
 63. TEKRAR EDEN İŞ İKİ KEZ, İKİ YOL YAN YANA: kabul tablosu her ay yapılan işi (maaş, kira, taksit) en az iki kez yürütür; aynı sonucu vermesi gereken iki yol (baştan işaretli = sonradan işaretli, devirli = devirsiz) ilk testte birlikte sınanır.
 64. PARA KURALI DÜZELTMESİ RASTGELE DİZİYLE DE SINANIR: elle hücrelerden başka, tohumlu rastgele işlem dizileri düzeltmesiz ve düzeltilmiş kodda bağımsız modele karşı koşulur; düzelenin yanında BOZULAN sayısı da yazılır, bozulan 0 değilse birleşmez.
 65. AJANIN TABANI GÖNDERİLEBİLİR COMMIT OLUR: yalnız yerelde kalması gereken commit (bekleyen yama, deneme) ajana taban verilmez — ajanın raporu tabanıyla birlikte uzağa gider; ana oturum taban vermeden önce tabanın uzakta olduğunu `git branch -r --contains <taban>` ile okur.
+66. YENİ KAPI ADIMI, KAPININ ARACIYLA YERELDE KOŞULUR: ci.yml'ye eklenen her adım gönderilmeden önce ci.yml'deki satırıyla (`node tools/kanit.mjs kos …`) koşulur, "GEÇTİ" hükmü görülür; testin kendi çıkış kodunun 0 olması yetmez (tanınmayan özet satırı BELİRSİZ = kırmızı).
+67. İKİ SAHTE SAAT ÜST ÜSTE BİNMEZ: süreç saati kaydırılmış testte tarayıcı saati gerçek `Date` ile kurulur; ekran testi gece (00:00–06:00 UTC) de koşulup görülür; sahte sunucu / kısa süre sınırı, test süreci 8 sn donsa da programa "bağlantı koptu" dedirtmez.
 
 ### Verimlilik (kullanıcı, 12.10.2026: "geçmişte yaptığın hatalardan aldığın dersleri göz önüne al; gereksiz zaman ve kullanım limitimi harcayacak işlemlerden uzak dur!")
 - Kanıt için GEREKEN kadar koşulur, fazlası değil: geliştirme sırasında yalnız değişen alanın testleri; tam `npm test` iş başına bir kez (bitişte); uzun koşular
@@ -263,10 +267,8 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
   kullanıcıya açıkça söylenir. DÜŞÜK bulgu sonraki sürüme; UD + windows.yml ×2 aynı commit'te.
 
 ## Açık iş (yalnız güncel; eski blokların TAM metni `docs/GECMIS-KARARLAR.md`, son: "Arşiv 24.12.2026 (2)")
-- DURUM 61 — 2.5.4 YAYINDA (24.12.2026 05:44 UTC, yayını kullanıcı açtı; v2.5.4 = 71977e9ca, son kod t254-son = ace3aad17). Canlı denetim yeşil: beş dosya bayt bayt aynı, eski sürümlerin güncelleyicisi görüyor ve
-  indiriyor; site kılavuzu yenilendi (ceougur/destekofis#38, kullanıcı onayıyla). Birleştirme onayı yalnız 2.5.4 içindi, sonrakine GEÇMEZ. Kapı düzeltmeleri CANLIDA (25.12.2026, kullanıcı onayıyla); kalan ayrı iş: eski kayıtlardaki müşteri bilgisi (yazma adımı o gün ayrıca onay). Teslim notu docs/devir/2.5.4-DEVAM/TESLIM-NOTU.md.
-- SÜREN 2.5.5: plan docs/devir/2.5.5-PLAN-TASLAK.md, iş listesi docs/devir/2.5.5-IS-LISTESI.md (+ -KAYIT), dalga planı docs/devir/2.5.5-DEVAM/DALGA-1.md, KALDIĞIM YER docs/devir/2.5.5-DEVAM/DURUM.md, son aday kapısının sırası aynı klasörde SON-ADAY.md, iş emirleri ve görev metinleri docs/devir/2.5.5-DEVAM/
-  (taban etiketi t255-taban). İLK KOD DALGASI 24.12.2026 02:03 UTC'de AÇILDI (D BM-255-DALGA-1; yedi ajan, ZEMİN ana oturumda); 2.5.5'in kodu çalışma dalına ve GitHub'a son aday kapısından önce girmez (yalnız yedek dalları). 2.5.4'ün kaydı: docs/devir/2.5.4-IS-LISTESI.md (+ -KAYIT).
+- DURUM 62 — 2.5.5 YAYINDA (26.12.2026 06:46 UTC, yayını kullanıcı açtı; v2.5.5 = 829b13f76). Canlı denetim yeşil; site kılavuzu ve Mali Raporlar bölümü canlıda (ceougur/destekofis#41). Birleştirme onayı yalnız 2.5.5 içindi, sonrakine GEÇMEZ. Kayıt: docs/devir/2.5.5-IS-LISTESI.md (+ -KAYIT).
+- SIRADA: (1) WhatsApp yenileme denemesi BİTTİ, TUTTU: ikinci Meta başvurusu GEREKMEZ, kodu 2.5.6'da (16.02.2027'den önce; docs/devir/2.5.6-IS-LISTESI.md "İLK İŞ"); (2) büyük yük testi, GitHub boşalınca (docs/devir/2.5.5-DEVAM/SON-ADAY.md madde 22); (3) eski kayıtlardaki müşteri bilgisi (ayrı gün, ayrıca onay); (4) 2.5.6: liste docs/devir/2.5.6-IS-LISTESI.md, BAŞLANGIÇ 30.12.2026 04:00 TSİ (kullanıcı 26.12.2026, AYNEN: "tamam, 30 aralık 2026 saat 04 de başlayalım 2.5.6 sürümüne, haftalık limit yaklaşık o saatte yenilenecek"; o saate zamanlanmış görev kuruldu, o güne dek kod yazılmaz); on sorunun on iki kararı da kesin (listenin §3'ü, S-256-…), açık soru yok; YENİ ANA EKRAN ÖNE ALINDI, tek başına 2.5.6 olur, yapımı 26.12.2026'da başladı (kullanıcı, AYNEN: "sadece bunu yapsak olur"; S-256-F2b, plan docs/devir/ana-ekran-tasarim/GECIS-PLANI.md); listedeki öbür işler 2.5.7, onların başlangıcı 30 Aralık 04:00.
 - AJAN SAYISI SINIRSIZ (kullanıcı 22.12.2026; aksini söyleyene kadar): birbirini BEKLEMEYEN işlerde alt ajanlar aynı anda başlatılır; sayıyı makinenin yükü belirler (ORTAM
   DENETİMİ, ders 52). Kullanıcıya yanıtlar KISA ("cevapların kısa olsun").
 - YEDEK DALI (kullanıcı 02.12 ve 03.12.2026, AYNEN: "ajanların biten işleri hemen kaydetmesi çok önemli"): her ajan her commit'ten sonra ve iş bitince KENDİ yedek dalına gönderir

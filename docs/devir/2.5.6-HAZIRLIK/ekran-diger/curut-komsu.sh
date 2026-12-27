@@ -1,0 +1,3 @@
+cd /root/destek-ortam/yer-ekran-diger-curut/denek; export TMPDIR=/root/destek-ortam/yer-ekran-diger-curut/tmp HUKUK_LICENSE_URL=http://127.0.0.1:9
+T=../cikti/komsu.txt; : > $T
+node --test --test-concurrency=1 --test-reporter=tap $(for t in iade-224 iade-210 izt-izleyen-tur-250 izt2-izleyen-tur-250 kart-kalan-sinir-255 kilit4b3-iade-kart-252 ud4586b-iade-kart-252 mutabakat-uyari-yazisi-255 supheli-degersiz-siniri-m2-251 supheli-degersiz-m2t4-251 supheli-degersiz-m2t5-251 banka-210-kapi-kapsam banka-210-gg-kapi dkfix-s234-kapali-kart-250 fatura-duzenle-sira-255; do echo test/$t.test.mjs; done; ls test/tyk-*.test.mjs) >> $T 2>&1; echo cikis $? >> $T

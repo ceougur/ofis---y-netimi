@@ -1,0 +1,5 @@
+// Seçilen tasarım, yönetici OLMAYAN kullanıcı. Şık B: parasız, yalnız adet gösteren kutular.
+import { ik, M } from "./ortak.mjs"; import * as E from "./e.mjs"; import * as H from "./h.mjs";
+export const ad = "B · Personel (B)"; export const sinif = "b e h h2"; export const uyarla = E.uyarla; export const css = H.css + ".e.h2 .kr{grid-template-columns:repeat(5,minmax(0,1fr))}";
+const K = [["gorev", "Görevlerim", "2 Görev", "Bugün 1", "Gecikmiş yok", M.gorev.r], ["mesaj", "Mesajlar", "1 Yeni", "Okunmamış ileti", "", M.mesaj.r], ["taksit", "Taksitler", "4 Gecikmiş", "Bugün 1 taksit", "", M.taksit.r], ["saat", "Tahsilat Takvimi", "3 Bugün", "14 gecikmiş", "3 yaklaşan", M.cari.r], ["stok", "Kritik Stok", "3 Ürün", "6 üründen 3'ü", "alt sınırın altında", M.stok.r]];
+export const govde = () => H.kisi(E.govde()).replace(/<div class="kr">.*?<\/div>(?=<div class="tv")/s, `<div class="kr">${K.map(([k, a, s, d, e, r]) => `<button type="button" style="background:${r}"><span class="u">${ik(k, 19)}${a}</span><b class="mr">${s}</b><small>${d}<br>${e}</small><span class="by">${ik(k, 96, 1.4)}</span></button>`).join("")}</div>`);

@@ -112,8 +112,8 @@
     const id = step.id;
     const can = canStep(id);
     const status = step.done ? '<span class="hof-gs-status is-done">Tamamlandı</span>' : '<span class="hof-gs-status">Eksik</span>';
-    const action = step.done ? "" : can ? `<button type="button" class="hof-button hof-button-small${id === primaryId ? "" : " hof-button-ghost"}" data-gs-step="${esc(id)}">${esc(ACTION_LABELS[id])}</button>` : '<small class="hof-gs-noperm">Bu adım için yetkiniz yok (salt okunur lisansta ayarlar değiştirilemez).</small>';
-    return `<li class="hof-gs-step${step.done ? " is-done" : ""}" data-gs="${esc(id)}" data-done="${step.done ? "1" : "0"}">
+    const action = step.done ? "" : can ? `<button type="button" class="hof-button hof-button-small${id === primaryId ? "" : " hof-button-ghost"}" data-gs-step="${esc(id)}" title="${esc(ACTION_LABELS[id])}">${esc(ACTION_LABELS[id])}</button>` : '<small class="hof-gs-noperm">Bu adım için yetkiniz yok (salt okunur lisansta ayarlar değiştirilemez).</small>';
+    return `<li class="hof-gs-step${step.done ? " is-done" : id === primaryId ? " is-next" : ""}" data-gs="${esc(id)}" data-done="${step.done ? "1" : "0"}">
         <span class="hof-gs-mark" aria-hidden="true">${step.done ? CHECK : ""}</span>
         <span class="hof-gs-text"><b>${esc(STEP_TITLES[id] || id)}</b><small>${esc(STEP_HELP[id] || "")}</small></span>
         <span class="hof-gs-side">${status}${action}</span>
@@ -150,7 +150,38 @@
 
   // Açılış ekranında: #hof-start'ın içinde, kartın ÜSTÜNDE (kartın başlığı ve yükleme alanı değişmez). Başlık h3: açılış ekranının tek h2'si
   // kartın başlığı kalır ("#hof-start h2" ona işaret eder).
+  const HEAD = '<h3 id="hof-gs-title">Başlarken</h3><small>Programı kullanmaya başlamadan önce şirketinizin temel bilgilerini girin.</small>';
+  // Yeni ana ekranda başlığın solunda ilerleme halkası (aynı bilgi yazıyla da var: .hof-gs-progress).
+  function ringHtml() {
+    const total = state?.steps?.length || 0;
+    if (!total) return "";
+    const length = 2 * Math.PI * 25;
+    return `<svg class="hof-gs-ring" viewBox="0 0 58 58" width="58" height="58" aria-hidden="true"><circle cx="29" cy="29" r="25"/><circle class="is-done" cx="29" cy="29" r="25" transform="rotate(-90 29 29)" stroke-dasharray="${((length * state.done) / total).toFixed(1)} ${length.toFixed(1)}"/><text x="29" y="35" text-anchor="middle">${state.done}/${total}</text></svg>`;
+  }
+  const inlineHtml = () => `<div class="hof-gs-head">${HOF.home ? `${ringHtml()}<div>${HEAD}</div>` : HEAD}</div>${listHtml()}`;
+  // 2.5.6: sağ sütunun "Başlarken" sekmesi; adım kaldıkça (sunucunun "show" işareti), Excel yüklendikten sonra da.
+  function renderSide(panel) {
+    let section = panel.querySelector("#hof-getting-started");
+    if (!section) {
+      section = HOF.el("section", { id: "hof-getting-started", class: "hof-gs", "aria-labelledby": "hof-gs-title" });
+      wire(section);
+      panel.append(section);
+    }
+    const html = inlineHtml();
+    if (section.dataset.html === html) return;
+    section.dataset.html = html;
+    HOF.swap(section, html);
+  }
+  HOF.home?.side.register({
+    id: "start",
+    label: "Başlarken",
+    order: 10,
+    visible: () => allowed() && state?.show === true,
+    count: () => (state?.steps ? `${state.done}/${state.steps.length}` : ""),
+    render: renderSide,
+  });
   function renderInline() {
+    if (HOF.home) return HOF.home.side.refresh("start");
     const start = document.getElementById("hof-start");
     let section = document.getElementById("hof-getting-started");
     const visible = Boolean(start) && allowed() && state?.show === true;
@@ -162,7 +193,7 @@
       section = HOF.el("section", { id: "hof-getting-started", class: "hof-gs", "aria-labelledby": "hof-gs-title" });
       wire(section);
     }
-    const html = `<div class="hof-gs-head"><h3 id="hof-gs-title">Başlarken</h3><small>Programı kullanmaya başlamadan önce şirketinizin temel bilgilerini girin.</small></div>${listHtml()}`;
+    const html = inlineHtml();
     if (section.dataset.html !== html) {
       section.dataset.html = html;
       HOF.swap(section, html);
@@ -213,7 +244,7 @@
       return;
     }
     if (entry) return;
-    const button = HOF.el("button", { type: "button", "data-action": "gettingStarted" }, "Başlarken");
+    const button = HOF.el("button", { type: "button", "data-action": "gettingStarted", ...(HOF.home ? { role: "menuitem" } : {}) }, `${HOF.home ? HOF.userIcon?.("gettingStarted") || "" : ""}Başlarken`);
     const logout = menu.querySelector('[data-action="logout"]');
     menu.insertBefore(button, logout || null);
   }
@@ -233,7 +264,7 @@
   // açıkken (ya da sıfırlama / yeniden eşitlemede) okunur.
   const gate = HOF.refresher(load, { delay: 600, gap: 3000 });
   let stale = false;
-  const onScreen = () => Boolean(modal) || (Boolean(document.getElementById("hof-start")) && !document.querySelector(".hof-modal-backdrop"));
+  const onScreen = () => Boolean(modal) || ((HOF.home ? HOF.home.side.isOpen("start") : Boolean(document.getElementById("hof-start"))) && !document.querySelector(".hof-modal-backdrop"));
   const dormant = () => !modal && Boolean(state) && (state.hidden === true || state.established === true);
   const schedule = ({ local = false, always = false } = {}) => {
     if (!allowed() || (!always && dormant())) return;

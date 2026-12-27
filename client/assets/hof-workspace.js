@@ -179,7 +179,7 @@
     const rows = plan.items
       .map(item => `<tr class="is-${esc(item.state)}${item.remaining > 0.005 ? "" : " is-paid"}"><td>${item.no}.</td><td>${esc(HOF.formatDate(item.dueDate))}</td><td class="num">${esc(money(item.amount))}</td><td class="num${item.remaining > 0.005 ? " hof-cash-out" : ""}">${esc(money(item.remaining))}</td><td><span class="hof-chip hof-chip-${esc(item.state)}">${esc(itemState(item))}</span></td><td class="hof-right">${canCollect && ownLeft(item) > 0.005 ? `<button type="button" class="hof-mini" data-case-collect="${esc(item.id)}" data-plan="${esc(plan.id)}" title="Bu taksite tahsilat gir" aria-label="Bu taksite tahsilat gir">₺</button>` : ""}</td></tr>`)
       .join("");
-    return `<div class="hof-case-plan-head"><h3>TAKSİT PLANI</h3><span>${esc(plan.name)}${plan.refNo ? ` · No ${esc(plan.refNo)}` : ""}${t.overdueCount ? ` · <b class="is-late">${t.overdueCount} taksit gecikti</b>` : ""}</span></div>
+    return `<div class="hof-case-plan-head"><h3>Taksit Planı</h3><span>${esc(plan.name)}${plan.refNo ? ` · No ${esc(plan.refNo)}` : ""}${t.overdueCount ? ` · <b class="is-late">${t.overdueCount} taksit gecikti</b>` : ""}</span></div>
       <div class="hof-case-plan-kpis"><div><b>${esc(money(t.total))}</b><span>Taksitlendirilen Tutar</span></div><div><b class="hof-cash-in">${esc(money(t.paid))}</b><span>Ödenen · %${share}${t.returned > 0.005 ? ` · iade / değersiz ile kapanan ${esc(money(t.returned))}` : ""}${t.nettedNote > 0.005 ? ` · Alacak Yaz ${esc(money(t.nettedNote))}` : ""}${t.nettedBuy > 0.005 ? ` · Alış ${esc(money(t.nettedBuy))}` : ""}</span></div><div><b class="hof-cash-out">${esc(money(t.remaining))}</b><span>Güncel Bakiye</span></div><div><b>${plan.next ? `${plan.next.no}. taksit` : "—"}</b><span>${plan.next ? `${esc(HOF.formatDate(plan.next.dueDate))} · ${esc(money(plan.next.remaining))}` : "Sıradaki taksit yok"}</span></div></div>
       <span class="hof-plan-progress" aria-hidden="true"><i style="width:${share}%"></i></span>
       ${plan.items.length ? `<div class="hof-case-plan-list"><table class="hof-table hof-cash-table"><thead><tr><th>No</th><th>Vade</th><th class="num">Tutar</th><th class="num">Kalan</th><th>Durum</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="hof-empty">Taksit kurulmamış; tahsilat kalan tutardan düşer.</p>'}
@@ -197,7 +197,7 @@
     // v2.0.14: sıra sabit — işlem düğmeleri → denetim bölümü (#hof-checks) → taksit/cari bölümü. Önceden iki bölüm de
     // "düğmelerin hemen altı"nı istiyor, her DOM değişiminde birbirinin yerini alıyordu; her taşınma bölümdeki odağı
     // düşürüyor, tıklama sırasında taşınınca düğme (Cari Kartı) tepki vermiyordu.
-    const anchor = panel.querySelector("#hof-checks") || panel.querySelector(".hof-case-actions");
+    const anchor = panel.querySelector("#hof-checks") || panel.querySelector("#hof-missing-note") || panel.querySelector(".hof-case-actions");
     if (!box) {
       box = HOF.el("section", { id: "hof-case-plan", class: "hof-case-plan", "data-hof-ui": "", "aria-label": "Taksit planı" });
       box.addEventListener("click", onCasePlanClick, true);
@@ -989,7 +989,26 @@
   }
 
   // ---------- Kenar çubuğu ----------
-  const sideItem = (action, icon, label, badge = "", requires = "") => `<button type="button" class="hof-side-item" data-action="${action}" ${requires ? `data-requires="${requires}"` : ""}><span class="hof-side-icon" aria-hidden="true">${icon}</span><span class="hof-side-text">${label}</span><span class="hof-badge ${badge === "warn" ? "hof-badge-warn" : ""}" data-badge="${action}"></span></button>`;
+  // 2.5.6: yeni ana ekranda kalemin karakteri yerine çizgi simge (rengi hof-home.css'te, data-action'a göre); ad sığmazsa "…" ile kısalır, tamamı ipucunda.
+  const svg = paths => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+  const SIDE_SVG = {
+    tasks: '<rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="m8.2 12.2 2.7 2.7 5-5.5"/>',
+    messages: '<path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 16h-7l-4.5 3.6V16H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 5Z"/><path d="M8 9h8M8 12h5"/>',
+    accounts: '<circle cx="9" cy="8.5" r="3.3"/><path d="M3.2 19c.5-3.4 2.9-5 5.8-5s5.3 1.6 5.8 5"/><path d="M15.6 5.5a3.2 3.2 0 0 1 0 6M17.4 14.3c2 .7 3.1 2.3 3.4 4.7"/>',
+    cash: '<rect x="3" y="6.5" width="18" height="12" rx="2.2"/><circle cx="12" cy="12.5" r="2.7"/><path d="M6.5 10v.01M17.5 15v.01"/>',
+    stock: '<path d="M12 3.6 20 8v8.4l-8 4.4-8-4.4V8Z"/><path d="M4.2 8.1 12 12.4l7.8-4.3M12 12.4v8.2"/>',
+    invoices: '<path d="M6 3.8h12v16.6l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3Z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/>',
+    cheques: '<rect x="3" y="6.5" width="18" height="11.5" rx="2"/><path d="M6.2 10.3h6.6M6.2 14.3h3.6"/><path d="m13 14.9 1.5-2.5 1.5 1.7 1.9-1.9"/>',
+    plans: '<rect x="3.8" y="5.2" width="16.4" height="15" rx="2.4"/><path d="M3.8 10h16.4M8.2 3.4v3.4M15.8 3.4v3.4"/><path d="M8 13.7h.01M12 13.7h.01M16 13.7h.01M8 16.9h.01M12 16.9h.01"/>',
+    bank: '<path d="M4 9.3 12 4.5l8 4.8v1.3H4Z"/><path d="M6.3 10.6V17M10.1 10.6V17M13.9 10.6V17M17.7 10.6V17M4 19.6h16"/>',
+    liens: '<path d="M12 4.3 21 19.5H3Z"/><path d="M12 10v4.3M12 16.9v.01"/>',
+    analytics: '<path d="M4 4.5v15h16"/><path d="M8.4 16v-4.5M12.4 16V8M16.4 16V9.7"/>',
+    reports: '<rect x="3.2" y="5.5" width="17.6" height="13.5" rx="2.3"/><circle cx="8.8" cy="10.8" r="1.9"/><path d="M5.9 15.7c.4-1.6 1.5-2.3 2.9-2.3s2.5.7 2.9 2.3M14.4 10h3.5M14.4 13.6h3.5"/>',
+    table: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9.8h17M9 9.8V19M3.5 14.4h17"/>',
+    guide: '<path d="M12 6.4C10.2 5 7.6 4.6 4 4.8v13c3.6-.2 6.2.2 8 1.6 1.8-1.4 4.4-1.8 8-1.6v-13c-3.6-.2-6.2.2-8 1.6Z"/><path d="M12 6.4v13"/>',
+  };
+  HOF.sideIcon = action => (SIDE_SVG[action] ? svg(SIDE_SVG[action]) : "");
+  const sideItem = (action, icon, label, badge = "", requires = "") => `<button type="button" class="hof-side-item" data-action="${action}" ${requires ? `data-requires="${requires}"` : ""}${HOF.home ? ` title="${label}"` : ""}><span class="hof-side-icon" aria-hidden="true">${HOF.home ? HOF.sideIcon(action) : icon}</span><span class="hof-side-text">${label}</span><span class="hof-badge ${badge === "warn" ? "hof-badge-warn" : ""}" data-badge="${action}"></span></button>`;
   // Operasyon merkezi düğmeleri. Adları yönetici kartın köşesindeki kalemle değiştirebilir (ofis geneli, v2.0.1).
   const SIDE_ITEMS = [
     { action: "tasks", icon: "✓", key: "side.tasks", label: () => "Görevler" },
@@ -1041,8 +1060,8 @@
       keywords: [item.label(), item.action === "analytics" ? "Rapor Merkezi" : "", item.action === "liens" ? "Haciz Düşümü" : ""],
       run: () => document.querySelector(`#hof-sidecard [data-action="${item.action}"]`)?.click(),
     })),
-    ...(HOF.can("tasks.create") ? [{ group: "İşlem", label: "Görev Ata", path: "Görevler", keywords: ["Yeni Görev"], run: () => actions.task() }] : []),
-    ...(document.getElementById("hof-toolbar-new") && HOF.can("records.create") ? [{ group: "İşlem", label: "Yeni Kayıt", path: "Tablo", keywords: ["Kişi Ekle", "Satır Ekle"], run: () => document.getElementById("hof-toolbar-new")?.click() }] : []),
+    ...(HOF.can("tasks.create") ? [{ group: "İşlem", create: { order: 100, icon: "tasks" }, label: "Görev Ata", path: "Görevler", keywords: ["Yeni Görev"], run: () => actions.task() }] : []),
+    ...(document.getElementById("hof-toolbar-new") && HOF.can("records.create") ? [{ group: "İşlem", create: { order: 10, icon: "table" }, label: "Yeni Kayıt", path: "Tablo", keywords: ["Kişi Ekle", "Satır Ekle"], run: () => document.getElementById("hof-toolbar-new")?.click() }] : []),
     ...(document.getElementById("hof-side-settings") ? [{ group: "Ayar", label: "Ayarlar", path: "Veri Kaynağı ve Görünüm", keywords: ["Excel", "Google Sheets", "Sektör", "Eşitleme"], run: () => document.getElementById("hof-side-settings")?.click() }] : []),
     ...ADMIN_SECTIONS.filter(([, , permission]) => HOF.can(permission)).map(([tab, label]) => ({ group: "Ayar", label, path: "Yönetim", keywords: ["Yönetim Paneli"], run: () => window.location.assign(`/admin.html#${tab}`) })),
   ]);
@@ -1057,7 +1076,24 @@
       const text = card.querySelector(`[data-action="${item.action}"] .hof-side-text`);
       const value = sideLabel(item);
       if (text && text.textContent !== value) text.textContent = value;
+      if (text && HOF.home && text.parentNode.title !== value) text.parentNode.title = value;
     }
+    paintSideHead(card);
+  }
+  // 2.5.6: başlığın yeni ekranda yeri yok; ofis onu DEĞİŞTİRMİŞSE markanın çizgisi altında tek satır görünür. Alt başlığın tamamı ipucundadır.
+  function paintSideHead(card = document.getElementById("hof-sidecard")) {
+    if (!HOF.home) return;
+    if (card) {
+      const title = sideTitle();
+      const named = title !== "OPERASYON MERKEZİ";
+      if (card.classList.contains("has-title") !== named) card.classList.toggle("has-title", named);
+      const label = named ? title : "Operasyon Merkezi";
+      if (card.getAttribute("aria-label") !== label) card.setAttribute("aria-label", label);
+      card.querySelector(".hof-sidecard-label")?.setAttribute("title", label);
+    }
+    const subtitle = document.querySelector(".sidebar .brand-subtitle");
+    const text = subtitle?.textContent.trim() || "";
+    if (subtitle && subtitle.title !== text) subtitle.title = text;
   }
 
   // Kalem: kartın başlığı ve düğme adları tek pencerede. Boş bırakılan ya da varsayılana eşit alan varsayılana döner.
@@ -1105,19 +1141,74 @@
   function renderUser() {
     const target = document.querySelector("#hof-sidecard .hof-user");
     if (!target || !HOF.user) return;
+    if (HOF.home) return renderUserMenu(target);
     target.innerHTML = `<span class="hof-user-avatar" aria-hidden="true">${esc(HOF.initials(HOF.user.name))}</span><span class="hof-user-info"><strong title="${esc(HOF.user.name)}">${esc(HOF.user.name)}</strong><span>${esc(HOF.user.roleLabel || HOF.roleLabels[HOF.user.role] || HOF.user.role)}</span></span><span class="hof-user-menu"><button type="button" data-action="profile">Profil</button><button type="button" data-action="password">Parola</button>${HOF.can("users.manage") ? '<a href="/admin.html">Yönetim</a>' : ""}<button type="button" data-action="logout">Çıkış</button></span>`;
+  }
+
+  // 2.5.6: sol menünün altında tek düğme (baş harfler + rol); Profil … Çıkış onun açılan kutusunda. Açık / kapalı sınıfı .hof-user'ın
+  // kendisindedir: içi yetki ya da profil değişince yeniden yazılır, Başlarken'i hof-getting-started.js ekler.
+  const USER_SVG = {
+    profile: '<circle cx="12" cy="8.5" r="3.6"/><path d="M5 19.5c.6-3.6 3.4-5.4 7-5.4s6.4 1.8 7 5.4"/>',
+    password: '<rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2"/>',
+    admin: '<path d="M12 3l7.5 3v5.2c0 4.6-3.1 8-7.5 9.8-4.4-1.8-7.5-5.2-7.5-9.8V6z"/><path d="M9 12l2.2 2.2L15.3 10"/>',
+    gettingStarted: '<path d="M5.5 21V4M5.5 4.5h11.8l-2.4 4 2.4 4H5.5"/>',
+    logout: '<path d="M10 4.5H5.5v15H10M14.5 8l4 4-4 4M18 12H9.5"/>',
+  };
+  HOF.userIcon = action => svg(USER_SVG[action] || "");
+  let userMenu = null;
+  function renderUserMenu(target) {
+    const name = esc(HOF.user.name);
+    const role = esc(HOF.user.roleLabel || HOF.roleLabels[HOF.user.role] || HOF.user.role);
+    const avatar = `<span class="hof-user-avatar" aria-hidden="true">${esc(HOF.initials(HOF.user.name))}</span>`;
+    const entry = (action, label) => `<button type="button" role="menuitem" data-action="${action}">${HOF.userIcon(action)}${label}</button>`;
+    HOF.swap(
+      target,
+      `<button type="button" class="hof-user-toggle" data-menu-toggle aria-haspopup="menu" aria-expanded="${Boolean(userMenu?.isOpen())}" aria-controls="hof-user-menu" aria-label="${role}: ${name}, Kullanıcı Menüsü" title="${name}">${avatar}<span class="hof-user-role">${role}</span></button>
+      <div class="hof-user-panel"><div class="hof-user-card">${avatar}<span class="hof-user-info"><strong title="${name}">${name}</strong><span>${role}</span></span></div>
+      <div class="hof-user-menu" id="hof-user-menu" role="menu" aria-label="Kullanıcı Menüsü">${entry("profile", "Profil")}${entry("password", "Parola")}${HOF.can("users.manage") ? `<a href="/admin.html" role="menuitem">${HOF.userIcon("admin")}Yönetim</a>` : ""}${entry("logout", "Çıkış")}</div></div>`,
+    );
+    userMenu ||= HOF.popupMenu?.(target, { items: ".hof-user-menu > *" });
+  }
+
+  // ---------- Üst satırda tarih ve saat (2.5.6): "28 Aralık 2026 Pazartesi, 10:24" ----------
+  // Dakika başında yazılır; bilgisayar uyanınca ya da sekmeye dönülünce de yenilenir. Kap data-hof-ui: yazmak ortak gözlemciyi uyandırmaz.
+  let clockNode = null;
+  function paintClock() {
+    const now = new Date();
+    const format = options => new Intl.DateTimeFormat("tr-TR", options).format(now);
+    const parts = [format({ day: "numeric", month: "long", year: "numeric" }), `${format({ weekday: "long" })}, ${format({ hour: "2-digit", minute: "2-digit" })}`];
+    parts.forEach((text, index) => {
+      if (clockNode.children[index].textContent !== text) clockNode.children[index].textContent = text;
+    });
+  }
+  function installClock() {
+    const slot = HOF.home?.slot("top-date");
+    if (!slot || clockNode?.parentNode === slot) return;
+    if (!clockNode) {
+      clockNode = HOF.el("p", { class: "hof-home-clock" }, "<span></span> <span></span>");
+      const tick = () => {
+        paintClock();
+        setTimeout(tick, 60_000 - (Date.now() % 60_000) + 40);
+      };
+      tick();
+      document.addEventListener("visibilitychange", () => document.hidden || paintClock());
+      window.addEventListener("focus", paintClock);
+    }
+    slot.append(clockNode);
   }
 
   function installSidebar() {
     if (!HOF.user || document.getElementById("hof-sidecard")) return;
     const sidebar = document.querySelector(".sidebar");
     if (!sidebar) return;
+    const head = `<div class="hof-sidecard-head"><p class="hof-sidecard-label">${esc(sideTitle())}</p><button type="button" class="hof-sidecard-edit" data-action="editSide" data-requires="profile.manage" title="Düğme adlarını değiştir" aria-label="Operasyon merkezindeki düğme adlarını değiştir">${PENCIL}</button></div>`;
+    // 2.5.6: kalem klavye sırasında Görevler'den önce gelmez: başlık DOM'da en sonda, yerini (üstte) CSS verir.
     const card = HOF.el(
       "div",
-      { id: "hof-sidecard", class: "hof-sidecard" },
-      `<div class="hof-sidecard-head"><p class="hof-sidecard-label">${esc(sideTitle())}</p><button type="button" class="hof-sidecard-edit" data-action="editSide" data-requires="profile.manage" title="Düğme adlarını değiştir" aria-label="Operasyon merkezindeki düğme adlarını değiştir">${PENCIL}</button></div>
+      { id: "hof-sidecard", class: "hof-sidecard", ...(HOF.home ? { role: "navigation" } : {}) },
+      `${HOF.home ? "" : head}
       ${SIDE_ITEMS.map(item => sideItem(item.action, item.icon, esc(sideLabel(item)), item.badge || "", item.requires || "")).join("")}
-      <div class="hof-user"></div>`,
+      <div class="hof-user"></div>${HOF.home ? head : ""}`,
     );
     const bottom = sidebar.querySelector(".sidebar-bottom");
     if (bottom && bottom.parentNode === sidebar) sidebar.insertBefore(card, bottom);
@@ -1125,6 +1216,7 @@
     // Hızlı Arama kutusu kartın hemen üstünde (2.3.0 İz 5.5).
     HOF.search?.mount(card);
     renderUser();
+    paintSideHead(card);
     card.addEventListener("click", event => {
       const action = event.target.closest("[data-action]")?.dataset.action;
       if (!action) return;
@@ -1175,17 +1267,66 @@
       // Çek / Senet rozeti: vadesi geçmiş ya da bugün vadesi gelen açık evrak sayısı (v2.0.7).
       if (cheques) setBadge("cheques", cheques.summary.in.overdue.count + cheques.summary.in.today.count + cheques.summary.out.overdue.count + cheques.summary.out.today.count);
       setBadge("tasks", tasks.length);
+      myTasks = tasks;
+      HOF.home?.side.refresh("tasks");
       // Açık acil görev varsa Görevler rozeti kırmızıdır (v2.0.5).
       document.querySelector('[data-badge="tasks"]')?.classList.toggle("hof-badge-danger", tasks.some(task => task.priority === "urgent"));
       setBadge("liens", liens.total);
       // Taksitler rozeti: geciken taksiti olan kart sayısı (v2.0.22: sunucu yalnız sayıyı gönderir — count=1).
       setBadge("plans", plans ? (plans.total ?? plans.plans.length) : 0);
+      HOF.emit("badges", { invoices, cheques, plans }); // ana ekranın kutuları aynı yanıtı okur (hof-overview.js)
       HOF.stock?.refreshAlerts?.();
     } catch {
+      HOF.emit("badges", {});
       // Rozetler kritik değil; bir sonraki turda yeniden denenir.
+      if (myTasks) return;
+      tasksUnreadable = true;
+      HOF.home?.side.refresh("tasks");
     }
   }
   const badges = HOF.refresher(loadBadges, { delay: 600, gap: 3000 });
+
+  // ---------- Sağ sütunun "Görevler" sekmesi (2.5.6 K14) ----------
+  // Bana Atananlar: rozetin zaten okuduğu yanıt (ek istek yok). Satıra basınca Görevler penceresi o görevde açılır; tamamlama orada yapılır.
+  let myTasks = null; // null: henüz okunmadı
+  let tasksUnreadable = false;
+  const taskPriority = { urgent: "Acil", high: "Yüksek" };
+  function taskRow(task) {
+    const late = task.dueDate && new Date(`${String(task.dueDate).slice(0, 10)}T23:59:59`) < new Date();
+    const chip = taskPriority[task.priority] ? `<span class="hof-chip hof-chip-${esc(task.priority)}">${esc(taskPriority[task.priority])}</span>` : "";
+    const facts = [task.dueDate ? `Son tarih ${HOF.formatDate(task.dueDate)}` : "", task.actorName ? `${task.actorName} tarafından` : ""].filter(Boolean).join(" · ");
+    return `<li><button type="button" class="hof-day-row${late ? " is-overdue" : ""}" data-task-row="${esc(task.id)}" data-day-kind="task" aria-haspopup="dialog">
+        <span class="hof-day-icon" aria-hidden="true"></span>
+        <span class="hof-day-text"><b>${esc(task.title)}</b><small>${esc(facts)}</small></span>
+        <span class="hof-day-side">${chip}</span>
+      </button></li>`;
+  }
+  function tasksHtml() {
+    if (!myTasks) return `<p class="hof-day-empty">${tasksUnreadable ? "Görevler okunamadı. Bağlantı gelince kendiliğinden yenilenir." : "Yükleniyor…"}</p>`;
+    const all = '<button type="button" class="hof-day-all" data-task-all>Tümünü Aç</button>';
+    const list = myTasks.length ? `<ul>${myTasks.map(taskRow).join("")}</ul>` : '<p class="hof-day-empty">Size atanmış açık görev yok.</p>';
+    return `<section class="hof-day-group" data-day-group="tasks" aria-label="Bana Atananlar"><h3>Bana Atananlar<span>${myTasks.length}</span>${all}</h3>${list}</section>`;
+  }
+  HOF.home?.side.register({
+    id: "tasks",
+    label: "Görevler",
+    order: 40,
+    count: () => myTasks?.length || "",
+    render: panel => {
+      if (!panel.hofTasks) {
+        panel.hofTasks = true;
+        panel.addEventListener("click", event => {
+          const row = event.target.closest("[data-task-row]");
+          if (row) openTasks("mine", { focus: row.dataset.taskRow });
+          else if (event.target.closest("[data-task-all]")) openTasks();
+        });
+      }
+      const html = tasksHtml();
+      if (panel.hofHtml === html && panel.firstChild) return;
+      panel.hofHtml = html;
+      HOF.swap(panel, html);
+    },
+  });
 
   // ---------- Detay paneli: işlem düğmeleri ve geçmiş ----------
   const ACTIVITY_ICONS = { note: "✎", phone: "☎", payment: "₺", "plan-entry": "₺", "account-entry": "₺", lien: "⚖", task: "✓" };
@@ -1307,7 +1448,7 @@
     // v2.1.0: aynı kaydın geçmişi yeniden yüklenirken (kendi notu, başka bilgisayardaki işlem — canlı olay) eski liste
     // yeni liste gelene kadar yerinde kalır; kutu bir an boşalıp "Yükleniyor…" yazmaz (titreme). Kayıt değişince boşalır.
     if (box.dataset.hofKey !== selected.key) {
-      box.innerHTML = '<div class="hof-activity-head"><h3>İŞLEM GEÇMİŞİ</h3></div><p class="hof-empty">Yükleniyor…</p>';
+      box.innerHTML = '<div class="hof-activity-head"><h3>İşlem Geçmişi</h3></div><p class="hof-empty">Yükleniyor…</p>';
       activityExpanded = false;
     }
     box.dataset.hofKey = selected.key;
@@ -1338,7 +1479,7 @@
       };
       const edited = item => (item.updatedAt ? ` · düzeltildi${item.updatedByName ? ` (${esc(item.updatedByName)})` : ""}` : "");
       const more = hidden ? `<p class="hof-activity-more"><button type="button" class="hof-link-button" data-more>Daha Fazla Göster (${hidden})</button></p>` : "";
-      box.innerHTML = `<div class="hof-activity-head"><h3>İŞLEM GEÇMİŞİ</h3>${result.paidTotal ? `<span>Toplam Tahsilat ${esc(HOF.formatMoney(result.paidTotal))}</span>` : ""}</div>${result.items.length ? `${more}<ol>${shown.map(item => `<li data-type="${esc(item.type)}" data-id="${esc(item.id)}"${item.type === "task" && item.priority === "urgent" && item.status !== "completed" ? ' data-urgent=""' : ""}><span class="hof-activity-icon" aria-hidden="true">${ACTIVITY_ICONS[item.type] || "•"}</span><span class="hof-activity-main"><b>${describe(item)}</b><small>${esc(item.actorName || "—")} · ${esc(HOF.formatDateTime(item.createdAt))}${edited(item)}</small></span>${itemActions(item)}</li>`).join("")}</ol>` : `<p class="hof-empty">Bu kayıtta henüz işlem yok. Yukarıdaki düğmelerle ${toolsText} ekleyebilirsiniz.</p>`}`;
+      box.innerHTML = `<div class="hof-activity-head"><h3>İşlem Geçmişi</h3>${result.paidTotal ? `<span>Toplam Tahsilat ${esc(HOF.formatMoney(result.paidTotal))}</span>` : ""}</div>${result.items.length ? `${more}<ol>${shown.map(item => `<li data-type="${esc(item.type)}" data-id="${esc(item.id)}"${item.type === "task" && item.priority === "urgent" && item.status !== "completed" ? ' data-urgent=""' : ""}><span class="hof-activity-icon" aria-hidden="true">${ACTIVITY_ICONS[item.type] || "•"}</span><span class="hof-activity-main"><b>${describe(item)}</b><small>${esc(item.actorName || "—")} · ${esc(HOF.formatDateTime(item.createdAt))}${edited(item)}</small></span>${itemActions(item)}</li>`).join("")}</ol>` : `<p class="hof-empty">Bu kayıtta henüz işlem yok. Yukarıdaki düğmelerle ${toolsText} ekleyebilirsiniz.</p>`}`;
     } catch (error) {
       if (request === activityRequest) box.innerHTML = `<p class="hof-empty">${esc(error.message)}</p>`;
     }
@@ -1351,6 +1492,7 @@
     const count = pickedImageCount();
     const label = count ? `WhatsApp (${count} Resim)` : "WhatsApp";
     if (button && button.textContent !== label) button.textContent = label;
+    button?.classList.toggle("is-picked", count > 0);
   };
   HOF.on("documents-selection", labelWhatsApp);
 
@@ -1369,6 +1511,67 @@
     if (header.nextSibling !== row) header.after(row);
     labelWhatsApp();
   }
+
+  // ---------- Kart Özeti'nin görünüş işaretleri (2.5.6 K16) ----------
+  // React'in kartına yalnız öznitelik yazılır, metnine ve düğümlerine dokunulmaz; görünüşü hof-home.css verir. Adın baş harfleri ve kaydın durumu başlıkta,
+  // kolon türünün simgesi alanda; Toplam / Ödenen / Kalan üçlüsü ancak üçünün de anlamı kesinse şerit olur. Rakamlar hücrenin kendi yazısıdır.
+  const MONEY_NAMES = {
+    total: /^(toplam|toplam tutar|genel toplam|toplam bedel|toplam ucret|toplam borc)$/,
+    paid: /^(odenen|odenen tutar|toplam odenen|tahsil edilen|tahsil edilen tutar|alinan|alinan tutar)$/,
+    rest: /^(kalan|kalan tutar|kalan borc|kalan odeme|kalan bakiye)$/,
+  };
+  /** Anlamı kesin tutar kolonları: { total, paid, rest }; biri yoksa ya da iki aday varsa null. */
+  function moneyColumns(names) {
+    const sure = new Set((HOF.insight?.()?.columns || []).filter(item => item.role === "money" && item.kind === "amount" && item.certainty === "kesin" && !item.warning).map(item => item.column));
+    const out = {};
+    for (const [part, pattern] of Object.entries(MONEY_NAMES)) {
+      const found = names.filter(name => sure.has(name) && pattern.test(HOF.fold(name)));
+      if (found.length !== 1) return null;
+      out[part] = found[0];
+    }
+    return out;
+  }
+  // Yalnız çubuğun boyu için: "68.500", "₺1.250,50", "1250.5".
+  const amountIn = text => {
+    const digits = String(text || "").replace(/[^\d.,-]/g, "");
+    const plain = digits.includes(",") ? digits.replace(/\./g, "").replace(",", ".") : /^-?\d{1,3}(\.\d{3})+$/.test(digits) ? digits.replace(/\./g, "") : digits;
+    return plain && plain !== "-" ? Number(plain) : NaN;
+  };
+  const mark = (node, name, value) => {
+    if (!node) return;
+    if (value) {
+      if (node.dataset[name] !== value) node.dataset[name] = value;
+    } else if (name in node.dataset) delete node.dataset[name];
+  };
+  function dressCard() {
+    const panel = HOF.home && HOF.selectedCase()?.panel;
+    const header = panel?.querySelector(".detail-header");
+    const grid = panel?.querySelector(".dynamic-detail-grid");
+    if (!header || !grid) return;
+    const insight = HOF.insight?.();
+    const roles = new Map((insight?.columns || []).map(item => [item.column, item.role]));
+    const cells = [...grid.children].map(node => ({ node, column: HOF.columnOf(node.querySelector(".detail-label")), text: node.querySelector(".detail-value")?.textContent.trim() || "" }));
+    const title = header.querySelector(".detail-title")?.textContent.trim() || "";
+    mark(header, "homeInitials", /^\p{L}/u.test(title) ? HOF.initials(title) : "");
+    const status = cells.find(cell => cell.column && cell.column === insight?.primary?.status) || cells.find(cell => roles.get(cell.column) === "status");
+    const label = status && /\p{L}/u.test(status.text) && status.text.length <= 24 ? status.text : "";
+    mark(header, "homeStatus", label);
+    mark(header, "homeTone", label ? HOF.chips?.tone(label) || "" : "");
+    const money = moneyColumns(cells.map(cell => cell.column));
+    for (const { node, column } of cells) {
+      mark(node, "homeRole", roles.get(column) || "text");
+      mark(node, "homeMoney", money ? Object.keys(money).find(part => money[part] === column) || "" : "");
+    }
+    const widest = money ? Math.max(...cells.filter(cell => Object.values(money).includes(cell.column)).map(cell => cell.text.length)) : 0;
+    mark(grid, "homeMoneySize", widest > 10 ? "long" : widest > 8 ? "mid" : "");
+    const amount = part => (money ? amountIn(cells.find(cell => cell.column === money[part])?.text) : NaN);
+    const [total, paid] = [amount("total"), amount("paid")];
+    // Çubuk: ödenenin toplama oranı (0–1). Hiç ödeme yoksa boş çubuk; tutarlardan biri okunamıyorsa çubuk yok.
+    const share = total > 0 && paid >= 0 ? Math.min(1, paid / total).toFixed(3) : "";
+    mark(grid, "homeMoneyBar", share && (Number(share) ? "paid" : "none"));
+    if (grid.style.getPropertyValue("--home-odenen") !== share) grid.style.setProperty("--home-odenen", share);
+  }
+  HOF.on("insight", dressCard);
 
   let selectedAtPress = "";
   document.addEventListener("pointerdown", () => (selectedAtPress = HOF.selectedCase()?.key || ""), true);
@@ -1518,11 +1721,14 @@
     installSkipLinks();
     HOF.onDom(() => {
       installSidebar();
+      installClock();
+      paintSideHead();
       installDetailActions();
+      dressCard();
       renderActivity();
       renderCasePlan();
     });
     setInterval(() => badges(), 120_000);
   });
-  HOF.workspace = { openTasks, openMessages, openReports, performanceHtml, openLiens, openCash, refreshBadges, refreshActivity, extractPhones, payment: target => actions.payment(target) };
+  HOF.workspace = { openTasks, openMessages, openReports, performanceHtml, openLiens, openCash, refreshBadges, badgesSoon: () => badges(), refreshActivity, extractPhones, payment: target => actions.payment(target) };
 })();

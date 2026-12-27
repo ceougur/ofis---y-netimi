@@ -1,0 +1,26 @@
+--- doubt-asil.mjs	2026-12-25 11:38:15.896095461 +0000
++++ doubt-yama.mjs	2026-12-25 11:38:15.896658713 +0000
+@@ -1407,8 +1407,8 @@
+     if (kind === "provision" || kind === "provision-left") return { text: `${label} karşılığı kalan tutarı aşardı`, fix: "o kaydı" };
+     return null;
+   };
+-  const assertNoConflict = (party, what, verb = "silinemez") => {
+-    const problems = doubtfulProblems(store, { parties: [party] });
++  const assertNoConflict = (party, what, verb = "silinemez", once = null) => {
++    const problems = doubtfulProblems(store, { parties: [party] }).filter(item => !once?.has(item.key));
+     if (!problems.length) return;
+     const reasons = [...new Map(problems.map(item => conflictReason(item.key, verb)).filter(Boolean).map(item => [item.text, item])).values()];
+     // Değersiz Alacak nedenli ret (S-DKM2-3 = C): dört parçalı ileti — ne oldu / neden / ne yapmalı / nereye; öbür nedenler eskisi gibi.
+@@ -1459,10 +1459,11 @@
+     if (!entry) throw new HttpError(404, "Değersiz Alacak satırı bulunamadı.", { code: "doubtful-writeoff-missing" });
+     period.assertOpen(entry.date, "Değersiz Alacak satırı");
+     const head = store.get("SELECT id FROM fin_events WHERE type = 'doubtful_writeoff' AND src_table = 'account_entries' AND src_id = ? AND status = 'active'", entry.id);
++    const once = new Set(doubtfulProblems(store, { parties: [record.party] }).map(item => item.key));
+     accounts().doubtfulEntry.remove(entry.id);
+     setEventStatus(ctx, head?.id, "cancelled", user);
+     const payload = { kind: "writeoff", id: entry.id, recordId: record.id, accountId: record.party, accountName: record.accountName, date: entry.date, amountMinor: toMinor(Number(entry.amount) || 0), entry, eventId: head?.id || "" };
+-    assertNoConflict(record.party, "Değersiz Alacak satırı");
++    assertNoConflict(record.party, "Değersiz Alacak satırı", "silinemez", once);
+     trash?.add({ kind: "doubtful-writeoff", ref: entry.id, title: record.accountName, detail: `Değersiz alacak ${tl(payload.amountMinor)} · ${dayText(entry.date)}`, payload, user });
+     return { writeOff: payload };
+   }

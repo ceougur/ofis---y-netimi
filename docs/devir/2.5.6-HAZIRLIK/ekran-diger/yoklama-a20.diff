@@ -1,0 +1,12 @@
+--- oq-asil.mjs	2026-12-25 11:37:26.376955770 +0000
++++ oq-yama.mjs	2026-12-25 11:38:05.327889024 +0000
+@@ -999,7 +999,8 @@
+           // Kapsam tutarı (coverTotal) kartın açıldığı andaki tutardır; kart sonradan küçültülmüşse (iade → coverState, Tutarı Düzenle) taksitleri bugünkü tutardır —
+           // eksik kısım "kalan tek kalem" olarak geri EKLENMEZ (iade-210 K: kart 250, Vade Takip 250).
+           const scheduled = (schedules.get(line.planId) || []).reduce((sum, row) => sum + cents(row.amount), 0);
+-          addInstallments(card, Math.min(cents(line.coverTotal), scheduled || cents(line.coverTotal)), { date: opened, at, rankValue: r });
++          const kesilen = returnCutsOf(input).reduce((sum, row) => sum + (row.cuts.get(line.planId) || 0), 0);
++          addInstallments(card, Math.min(cents(line.coverTotal), scheduled || Math.max(0, cents(line.coverTotal) - kesilen)), { date: opened, at, rankValue: r });
+           card.capacity0 = card.installments.reduce((sum, inst) => sum + inst.amount, 0);
+           // Ç5-B tur 2b-2 (S101 = A, genel mekanizma): kartın taşıdığı borcun bağsız PARAYLA kapanmış kısmı kartın ÖDENMİŞ kısmıdır — önceki geçişin ölçtüğü tutar
+           // (prepaid) kart tahsilatından ÖNCE vadesi en önce gelen taksitten yazılır; para dışı kapanmış eksik (EK-2B 32) son taksitten kırpılır (runQueue).

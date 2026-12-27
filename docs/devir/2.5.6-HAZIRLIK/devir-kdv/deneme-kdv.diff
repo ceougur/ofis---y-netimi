@@ -1,0 +1,38 @@
+diff -ru /root/destek-ortam/yer-davalik-kdv-devir-curut/taban/server/lib/bank/doubtful-vat.mjs /root/destek-ortam/yer-davalik-kdv-devir-curut/y3/server/lib/bank/doubtful-vat.mjs
+--- /root/destek-ortam/yer-davalik-kdv-devir-curut/taban/server/lib/bank/doubtful-vat.mjs	2026-12-25 11:28:37.000000000 +0000
++++ /root/destek-ortam/yer-davalik-kdv-devir-curut/y3/server/lib/bank/doubtful-vat.mjs	2026-12-25 12:55:03.975473970 +0000
+@@ -206,7 +206,12 @@
+     const book = bookTypeOf(store);
+     if (book === "professional") return closed("professional");
+     if (!(minor > 0)) return closed("noAmount");
+-    const debts = holdingsOf(party, records).get(recordId) || [];
++    // YOKLAMA: carinin devir geçmişi varsa eski yılların Değersiz satırları arşivden; kayıtlar yazılmamış hâlleriyle dağıtılır.
++    const past = store.get("SELECT 1 AS found FROM devir_history WHERE account_id = ?", party) ? archiveYearsOf(companies, companyId).flatMap(year => withArchiveDb(year.file, db => db.all("SELECT e.source_id AS recordId, d.date AS date, CAST(ROUND(e.amount * 100) AS INTEGER) AS minor, e.vat_detail AS detail FROM account_entries e JOIN doubtful_receivables d ON d.id = e.source_id WHERE e.account_id = ? AND e.source = 'doubtful' AND e.date <= ?", party, year.cutoff || `${year.year}-12-31`)) || []).map(row => ({ ...row, detail: detailOf(row.detail) })) : [];
++    const all = new Map(records.map(row => [row.id, { ...row }]));
++    for (const row of past) { const own = all.get(row.recordId) || { id: row.recordId, date: row.date, remainingMinor: 0 }; own.remainingMinor += row.minor; all.set(row.recordId, own); }
++    const rank = new Map(archiveYearsOf(companies, companyId).flatMap(year => withArchiveDb(year.file, db => db.all("SELECT id FROM doubtful_receivables WHERE account_id = ? ORDER BY date, rowid", party)) || []).map((row, index) => [row.id, index]));
++    const debts = holdingsOf(party, [...all.values()].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : (rank.get(a.id) ?? 1e9) - (rank.get(b.id) ?? 1e9)))).get(recordId) || [];
+     const { refs, facts, missing } = sourcesOf(party, debts);
+     // Payı hesaplanmayan borcun nedeni; faturalıysa boş.
+     const apartOf = ref => {
+@@ -217,8 +222,7 @@
+       return ref.unknown ? "unknown" : ref.covers ? "card" : "none";
+     };
+     const apart = refs.map(apartOf);
+-    if (carriedUnclear(party, recordId, debts, refs, facts)) return closed("devir");
+-    const rows = rowsOf(party);
++    const rows = [...past, ...rowsOf(party)];
+     const { taken, outsideMinor } = writeOffPieces({
+       pieces: debts.map((debt, index) => ({ invoice: ["", "archive"].includes(apart[index]) ? refs[index].invoice || refs[index].plan : "", minor: debt.minor })),
+       written: rows.filter(row => row.recordId === recordId),
+diff -ru /root/destek-ortam/yer-davalik-kdv-devir-curut/taban/server/lib/obligation-queue.mjs /root/destek-ortam/yer-davalik-kdv-devir-curut/y3/server/lib/obligation-queue.mjs
+--- /root/destek-ortam/yer-davalik-kdv-devir-curut/taban/server/lib/obligation-queue.mjs	2026-12-25 11:28:37.000000000 +0000
++++ /root/destek-ortam/yer-davalik-kdv-devir-curut/y3/server/lib/obligation-queue.mjs	2026-12-25 12:55:03.732715310 +0000
+@@ -1820,6 +1820,7 @@
+  * okur (lib/bank/doubtful-vat.mjs). Dönüş: Map(kayıt kimliği → [{ key, lineId, invoiceId, planId, minor }]), borçlar kapama sırasıyla (S2).
+  */
+ export function doubtfulHoldings(given) {
++  given = { ...given, lines: given.lines.filter(line => line.origin !== "doubtful") };
+   const input = withDevir(withPosRefunds(withEditCuts(given)));
+   const net = runQueue(input, "net", implicitRefunds(input));
+   const { byRecord } = holdDoubtful(net, input.doubtfulRecords || []);

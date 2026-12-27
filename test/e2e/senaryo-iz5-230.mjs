@@ -114,13 +114,18 @@ try {
   await closeModals(admin);
   await admin.waitForTimeout(600);
 
-  console.log("\n■ 5.5 Hızlı Arama: kutu menünün üstünde; Ctrl+K odaklar; “alış f” → Enter → Alınan (Alış Faturaları) sekmesi");
+  console.log("\n■ 5.5 Hızlı Arama: kutu üst satırda; Ctrl+K odaklar; “alış f” → Enter → Alınan (Alış Faturaları) sekmesi");
   const placed = await admin.evaluate(() => {
-    const box = document.getElementById("hof-search");
-    const card = document.getElementById("hof-sidecard");
-    return box && card && box.nextElementSibling === card && box.closest(".sidebar") === card.closest(".sidebar");
+    // 2.5.6 yapım tasarımı §2 ("top" kabı): arama kutusu sol menüden üst satıra taşındı; kesilmeden, üstü örtülmeden durur.
+    const input = document.querySelector("#hof-search input[name=hofSearch]");
+    const bar = document.querySelector(".main-shell > .topbar");
+    if (!input || !bar || !bar.contains(input) || document.querySelectorAll("#hof-search").length !== 1) return false;
+    const box = input.getBoundingClientRect();
+    const row = bar.getBoundingClientRect();
+    const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+    return box.width >= 100 && box.top >= row.top && box.bottom <= row.bottom && box.right <= innerWidth && input.closest("#hof-search").contains(hit);
   });
-  ok(placed, "Ara kutusu Operasyon Merkezi kartının hemen üstünde, kenar çubuğunda");
+  ok(placed, "Ara kutusu üst satırda, tek, görünür ve üstü örtülmemiş");
   let list = await typeQuery(admin, "alış f");
   const labels = list.map(item => item.label);
   ok(labels.some(label => /^Alış Faturaları/.test(label)), `“alış f” → Alış Faturaları sekmesi (${labels.join(" | ")})`);
@@ -179,7 +184,7 @@ try {
   await staffContext.close();
 
   console.log("\n■ 5.6 İşlem geçmişi: 3 not + 1 telefon → 3 satır + Daha Fazla Göster (1) → tamamı");
-  await admin.locator(".dynamic-table tbody tr").first().locator("td").first().click({ position: { x: 12, y: 10 } });
+  await admin.locator(".dynamic-table tbody tr").first().locator("td").first().click({ position: { x: 20, y: 10 } }); // 2.5.6: tablo kartın kenarında; satırın × düğmesi ilk 13 pikselin üstünde (önceden 12)
   await admin.waitForSelector('.hof-case-actions [data-case-action="note"]', { timeout: 10000 });
   await admin.waitForTimeout(500);
   const addNote = async text => {
@@ -257,7 +262,7 @@ try {
   await admin.goto(`${BASE}/`, { waitUntil: "load" });
   await admin.waitForSelector(".dynamic-table tbody tr", { timeout: 30000 });
   await closeModals(admin);
-  await admin.locator(".dynamic-table tbody tr").first().locator("td").first().click({ position: { x: 12, y: 10 } });
+  await admin.locator(".dynamic-table tbody tr").first().locator("td").first().click({ position: { x: 20, y: 10 } });
   await admin.waitForFunction(() => document.querySelectorAll("#hof-activity li").length >= 3, null, { timeout: 10000 });
   await admin.waitForTimeout(400);
   rows = await activityRows(admin);
