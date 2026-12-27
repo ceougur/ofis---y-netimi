@@ -17,6 +17,7 @@ import path from "node:path";
 import { parseQty } from "../lib/accounts.mjs";
 import { ADAPTERS, DEFAULT_ADAPTER, adapterInfo, connect, integratorPortalUrl, integratorUrl, isPortalUrl, testOnlyUrl } from "../lib/einvoice/adapters.mjs";
 import { EDM_URLS } from "../lib/einvoice/edm.mjs";
+import { batchOf, batchUser } from "../lib/audit.mjs";
 import { readUbl } from "../lib/einvoice/ubl-read.mjs";
 import { UNIT_CODE_KEYS, buildUbl, ublFileName } from "../lib/einvoice/ubl-tr.mjs";
 import { viewXslt } from "../lib/einvoice/gorunum.mjs";
@@ -200,7 +201,7 @@ function vatPeriodOf(kind, date, raw) {
   return value === first ? "" : value;
 }
 
-export function registerInvoiceRoutes(router, { store, bank, auth, audit, events, config = {}, period = null, cash = null, trash = null, accounts = () => null, stock = () => null, plans = () => null, cheques = () => null, bankModule = () => null, edocUsage = null, now: clock = systemClock, companies = null, companyId = "" }) {
+export function registerInvoiceRoutes(router, { store, bank, auth, audit, events, config = {}, period = null, cash = null, trash = null, accounts = () => null, stock = () => null, plans = () => null, cheques = () => null, bankModule = () => null, edocUsage = null, now: clock = systemClock, companies = null, companyId = "", errorLog = null }) {
   // e-Belge bağlantısı kapalıyken (varsayılan; program sahibi açana kadar) her belge kâğıt/bilgi fişidir: e-Fatura,
   // e-Arşiv, XML ve entegratör uçları çalışmaz, ekranda görünmez.
   const edocEnabled = config.edocEnabled === true;
@@ -4139,7 +4140,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
         touched.cheques.chequeIds.push(row.chequeId);
         if (row.accountId) touched.cheques.accountIds.push(row.accountId);
       }
-      audit(user, "invoice.cancelled", invoice.id, { number: invoice.number, kind: invoice.kind, payable: invoice.tryPayable, reason, ...(relinked.length ? { doubtfulRelinked: relinked.map(entry => ({ id: entry.id, date: entry.date, amount: entry.amount })) } : {}), ...(unbonded.length ? { chequesUnbonded: unbonded.map(row => row.chequeId) } : {}) });
+      audit(user, "invoice.cancelled", invoice.id, { number: invoice.number, kind: invoice.kind, accountId: invoice.accountId, accountName: partyNameOf(invoice), payable: invoice.tryPayable, date: invoice.issueDate, reason, ...(silent ? { withDelete: true } : {}), ...(relinked.length ? { doubtfulRelinked: relinked.map(entry => ({ id: entry.id, date: entry.date, amount: entry.amount })) } : {}), ...(unbonded.length ? { chequesUnbonded: unbonded.map(row => row.chequeId) } : {}) });
       // 2.5.1 M2 tur 2 — S-DKM2-2 = A: iptal cariyi Değersiz Alacak yüzünden eksiye düşürüyorsa 409 (önizlemede de — e-Arşiv iptali entegratöre gitmeden önce).
       writeOffGuard?.check();
       if (dryRun) throw DRY_RUN;
@@ -4744,6 +4745,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     // taşımıyordu — "Kayıt Hatası" seçilse de İptal İadesi yapılıyordu.
     const options = { reason: text(body.reason), force: body.force === true, cashForce: body.cashForce === true, negativeOk: typeof body.negativeOk === "boolean" ? body.negativeOk : undefined, confirmExternal: body.confirmExternal === true, localOnly: body.localOnly === true, confirmLocal: body.confirmLocal === true, posOutcome: posOutcomeOf(body) };
     const results = [];
+    const actor = batchUser(user, ids.length, body.batch);
     // Yeni tarihli belge önce iptal edilir (iade faturası asıl faturadan önce; aynı seçimde ikisi de varsa sıra tutar).
     const rows = ids.map(id => {
       try {
@@ -4759,13 +4761,14 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
         continue;
       }
       try {
-        const doc = await cancelInvoice(user, row.id, options);
+        const doc = await cancelInvoice(actor, row.id, options);
         results.push({ id: row.id, ok: true, number: doc.number, displayNo: doc.displayNo, accountName: doc.accountName, ...(doc.notices?.length ? { notices: doc.notices } : {}) });
       } catch (error) {
+        errorLog?.record(error, { user, method: "POST", route: "/api/workspace/invoices/bulk-cancel", entity: row.id });
         results.push({ id: row.id, number: row.number, accountName: row.accountName, ...bulkError(error) });
       }
     }
-    ok(res, { results, cancelled: results.filter(item => item.ok).length, failed: results.filter(item => !item.ok).length });
+    ok(res, { results, batch: batchOf(actor), cancelled: results.filter(item => item.ok).length, failed: results.filter(item => !item.ok).length });
   });
   // ---------- Silme (v2.0.17, müşteri: "tümünü seçip komple sil; kartta Sil") ----------
   // Taslak: deftere girmemişti, doğrudan Silinenler'e. Kaydedilmiş: önce iptal (bütün etkiler tek işlemde geri alınır:
@@ -4808,6 +4811,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     if (planId && store.get("SELECT COUNT(*) AS n FROM plan_entries WHERE plan_id = ?", planId).n) return row.kind === "smm" ? "Makbuzun taksit kartında tahsilat var; silinmez. Önce tahsilatları silin." : "Faturanın taksit kartında tahsilat var; silinmez. İptal Et ile iptal edin (tahsilat carinin avansı olur), tahsilatları silin ya da iade faturası kaydedin.";
     return "";
   }
+  const partyNameOf = row => parseJson(row.partyJson, {}).name || row.accountName || "";
   function deleteInvoice(user, id, { reason = "", force = {}, posOutcome = "refunded" } = {}) {
     const row = bank.post({ user, module: "invoice", op: "delete", prev: { invoiceId: id }, posOutcome: posOutcome === "entry-error" ? "entry-error" : "refunded", write: () => {
       let invoice = invoiceRow(id);
@@ -4838,7 +4842,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // Gelen e-Faturadan açılan belge silinirse kutudaki belge yeniden "Yeni" olur (tekrar alınabilir).
       store.run("UPDATE einvoice_inbox SET state = 'new', invoice_id = '', updated_at = ? WHERE invoice_id = ?", now(), invoice.id);
       store.run("UPDATE invoice_repeats SET active = 0, updated_at = ? WHERE template_id = ? AND active = 1", now(), invoice.id);
-      audit(user, invoice.status === "draft" ? "invoice.draft.deleted" : "invoice.deleted", invoice.id, { number: invoice.number, kind: invoice.kind, accountId: invoice.accountId, payable: invoice.tryPayable, wasStatus: invoice.status, reason });
+      audit(user, invoice.status === "draft" ? "invoice.draft.deleted" : "invoice.deleted", invoice.id, { number: invoice.number, kind: invoice.kind, accountId: invoice.accountId, accountName: partyNameOf(invoice), payable: invoice.tryPayable, date: invoice.issueDate, wasStatus: invoice.status, reason });
       return invoice;
     } });
     publish(user, { kind: "invoices", invoiceId: row.id, accountId: row.accountId });
@@ -4947,19 +4951,21 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const stamp = row => `${row.issueDate || ""} ${row.issueTime || ""} ${row.createdAt || ""}`;
     rows.sort((a, b) => Number(Boolean(INVOICE_KINDS[b.kind]?.return)) - Number(Boolean(INVOICE_KINDS[a.kind]?.return)) || stamp(b).localeCompare(stamp(a)));
     const results = [];
+    const actor = batchUser(user, ids.length, body.batch);
     for (const row of rows) {
       if (row.missing) {
         results.push({ id: row.id, ...bulkError(row.missing) });
         continue;
       }
       try {
-        const doc = deleteInvoice(user, row.id, { reason: limited(body.reason, 300, "Silme nedeni"), force: forceOf(body), posOutcome: posOutcomeOf(body) });
+        const doc = deleteInvoice(actor, row.id, { reason: limited(body.reason, 300, "Silme nedeni"), force: forceOf(body), posOutcome: posOutcomeOf(body) });
         results.push({ id: row.id, ok: true, number: doc.number, displayNo: displayNo(doc), accountName: parseJson(doc.partyJson, {}).name || doc.accountName, amount: doc.tryPayable });
       } catch (error) {
+        errorLog?.record(error, { user, method: "POST", route: "/api/workspace/invoices/bulk-delete", entity: row.id });
         results.push({ id: row.id, number: row.number, displayNo: displayNo(row), accountName: parseJson(row.partyJson, {}).name || row.accountName, ...bulkError(error) });
       }
     }
-    ok(res, { results, deleted: results.filter(item => item.ok).length, failed: results.filter(item => !item.ok).length });
+    ok(res, { results, batch: batchOf(actor), deleted: results.filter(item => item.ok).length, failed: results.filter(item => !item.ok).length });
   });
   // K4: iptal edilince Kapatılacak Fatura bağı kalkacak, şüpheli alacağı açık carideki "Normal Cariye İşlendi" tahsilatlar.
   // 2.5.0 Ç5-A tur 3d (BAŞ MİMAR KARARI 14.11 09:00 (3); S168 = B): bağlı tahsilatın yalnız 120'ye düşen kısmı normal cari hesaba işlidir — faturanın kuyrukta şüpheli

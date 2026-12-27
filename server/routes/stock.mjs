@@ -629,7 +629,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
         // 2.5.0 İzleyen tur 2 — İş 5 (S238 = A'nın komşusu; §20.5): silinen müşteri iadesinin kestiği taksitler aynı taksitlere geri büyür (iade iptali gibi).
         if (previous.reason === "return" && previous.pay === "account") cards = undoReturnCuts(user, previous.id, "Stok iadesi silindi");
         trash?.add({ kind: "stock-move", ref: previous.id, title: item.name, detail: `${previous.kind === "in" ? "Giriş" : "Çıkış"} ${qtyText(previous.qty)} ${item.unit}${previous.note ? ` · ${previous.note}` : ""}`, payload: { ...previous, itemId: item.id, itemName: item.name, unit: item.unit }, user });
-        audit(user, "stock.move.deleted", previous.id, { itemId: item.id, ...previous });
+        audit(user, "stock.move.deleted", previous.id, { itemId: item.id, itemName: item.name, ...previous });
         return { id: previous.id };
       },
     });

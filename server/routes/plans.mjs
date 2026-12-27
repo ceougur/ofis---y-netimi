@@ -1478,7 +1478,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     store.tx(() => {
       store.run("UPDATE plan_entries SET item_id = NULL WHERE item_id = ?", previous.id);
       store.run("DELETE FROM plan_items WHERE id = ?", previous.id);
-      audit(user, "plan.item.deleted", previous.id, { planId: plan.id, ...previous });
+      audit(user, "plan.item.deleted", previous.id, { planId: plan.id, planName: plan.name, ...previous });
     });
     changed(user, { planId: plan.id });
     ok(res, writeView(plan.id, user));
@@ -1761,7 +1761,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
         const writeOffGuard = previous.kind === "out" && plan.accountId ? writeOffBalanceGuard(store, plan.accountId, { action: "plan-entry-delete" }) : null;
         store.run("DELETE FROM plan_entries WHERE id = ?", previous.id);
         trash?.add({ kind: "plan-entry", ref: previous.id, title: plan.name, detail: previous.note || (previous.opening ? "Açılış (devir)" : previous.kind === "in" ? "Taksit Tahsilatı" : "Taksit Ödemesi / İadesi"), payload: { ...previous, opening: previous.opening ? 1 : 0, planId: plan.id, planName: plan.name }, user });
-        audit(user, "plan.entry.deleted", previous.id, { planId: plan.id, ...previous });
+        audit(user, "plan.entry.deleted", previous.id, { planId: plan.id, planName: plan.name, ...previous });
         syncInvoiceCard(user, plan.id);
         writeOffGuard?.check();
         return { id: previous.id };

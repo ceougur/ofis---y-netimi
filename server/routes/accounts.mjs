@@ -1102,7 +1102,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       // Yumuşak silme yalnız hareketsiz caride: Kasa, banka ve defter değişmez (eski "Kasa'dan düşer" sorusu — cash.guardRemove — gereksiz; ?cashForce=1
       // yok sayılır). Yönetim panelindeki Silinenler'den geri gelir.
       store.run("UPDATE accounts SET deleted_by = ?, deleted_at = ? WHERE id = ? AND deleted_at IS NULL", user.id, now(), account.id);
-      audit(user, "account.deleted", account.id, { name: account.name });
+      audit(user, "account.deleted", account.id, { name: account.name, refNo: account.refNo });
     }));
     touched(user, account);
     changed(user, { kind: "cash" });
@@ -1807,7 +1807,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         store.run("DELETE FROM account_entries WHERE id = ?", previous.id);
         writeOffGuard?.check();
         trash?.add({ kind: "account-entry", ref: previous.id, title: account.name, detail: previous.note || (Number(previous.expenseOpen) >= 0 ? "Gider Ödemesi" : KIND_TEXT[previous.kind]), payload: { ...previous, ...review, ...(pair ? { expense: pair } : {}), accountId: account.id, accountName: account.name }, user });
-        audit(user, "account.entry.deleted", previous.id, { accountId: account.id, ...previous, ...(pair ? { expense: pair } : {}) });
+        audit(user, "account.entry.deleted", previous.id, { accountId: account.id, accountName: account.name, ...previous, ...(pair ? { expense: pair } : {}) });
         return { id: previous.id };
       },
       guard: k7.guard,
@@ -2622,7 +2622,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
           const review = openingReviewOf(previous.id); // Ç5-A tur 1e (S51 = A): yük KG-16 durumunu taşır.
           store.run("DELETE FROM account_entries WHERE id = ?", previous.id);
           trash?.add({ kind: "account-entry", ref: previous.id, title: account.name, detail: previous.note || KIND_TEXT[previous.kind], payload: { ...previous, ...review, accountId: account.id, accountName: account.name }, user });
-          audit(user, "account.entry.deleted", previous.id, { accountId: account.id, ...previous, posVoid: true });
+          audit(user, "account.entry.deleted", previous.id, { accountId: account.id, accountName: account.name, ...previous, posVoid: true });
           return { id: previous.id };
         },
       });

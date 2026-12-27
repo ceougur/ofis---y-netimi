@@ -8,6 +8,7 @@ import { parseAmount, roundMoney } from "../lib/money.mjs";
 import { bankForm } from "../lib/bank/module-ref.mjs";
 import { posMetaOf } from "../lib/bank/pos.mjs";
 import { canUser } from "../lib/permissions.mjs";
+import { rowTitle } from "./trash.mjs";
 import { systemClock } from "../lib/clock.mjs";
 
 const CASE_KEY_MAX = 300;
@@ -279,6 +280,14 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
     ok(res, store.all(`SELECT d.id, d.case_key AS caseKey, d.source_name AS sourceName, d.deleted_by AS deletedBy, COALESCE(u.display_name, '') AS actorName, d.deleted_at AS deletedAt FROM deleted_records d LEFT JOIN users u ON u.id = d.deleted_by WHERE (? = '' OR d.source_name = ?) ORDER BY d.deleted_at DESC`, source, source));
   });
 
+  // 2.5.7 K1: silinen kaydın kullanıcının yazdığı adı izde durur (satır sonradan tablodan kalkarsa da okunur).
+  const rowNameOf = (source, key) => {
+    const row =
+      store.get("SELECT tab, values_json AS valuesJson FROM dataset_rows WHERE dataset_key = ? AND case_key = ? LIMIT 1", source, key) ||
+      store.get("SELECT '' AS tab, values_json AS valuesJson FROM records WHERE source_name = ? AND case_key = ?", source, key);
+    const values = row ? parseJson(row.valuesJson) : null;
+    return (values && dataset?.recordNames?.([{ datasetKey: source, key, tab: row.tab || values.__sheet || "", values }])[0]) || rowTitle(values);
+  };
   router.post("/api/workspace/deleted", async ({ req, res }) => {
     const user = auth.requirePermission(req, "records.delete");
     const body = await readJson(req);
@@ -288,7 +297,7 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
     const existing = store.get("SELECT id FROM deleted_records WHERE source_name = ? AND case_key = ?", source, key);
     const recordId = existing?.id || newId("deleted");
     store.run("INSERT INTO deleted_records (id, source_name, case_key, deleted_by, deleted_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(source_name, case_key) DO UPDATE SET deleted_by = excluded.deleted_by, deleted_at = excluded.deleted_at", recordId, source, key, user.id, now());
-    audit(user, "source.row.deleted", recordId, { sourceName: source, caseKey: key });
+    audit(user, "source.row.deleted", recordId, { sourceName: source, caseKey: key, name: rowNameOf(source, key) });
     changed(user, "records", { caseKey: key });
     ok(res, { id: recordId, sourceName: source, caseKey: key });
   });
@@ -547,7 +556,7 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
         store.run("DELETE FROM payments WHERE id = ?", payment.id);
         // Silinenler (v2.0.2): yönetim panelinden geri yüklenebilir.
         trash?.add({ kind: "payment", ref: payment.id, title: full.caseTitle || full.caseKey || "Tahsilat", detail: full.note, payload: full, user });
-        audit(user, "case.payment.deleted", payment.id, { caseKey: payment.caseKey, amount: payment.amount, date: payment.date, note: payment.note, method: full.method, finRef: full.finRef });
+        audit(user, "case.payment.deleted", payment.id, { caseKey: payment.caseKey, caseTitle: full.caseTitle, amount: payment.amount, date: payment.date, note: payment.note, method: full.method, finRef: full.finRef });
         return { id: payment.id };
       },
     });
