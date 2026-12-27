@@ -90,7 +90,7 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
 10. DÜZELTMENİN KOMŞULARI: aynı formülü / ortak yardımcıyı kullanan HER yol denenir; komşu listesi tahminle değil test/ taramasıyla. Ortak katmana / ayara / yedeğe yazan değişiklikte şema kapısı (sema-kapisi-bs7) ve geri yükleme testleri komşudur.
 11. HER SÜZGEÇ, HER SEÇENEK: rapor her süzgeç seçeneğiyle açılır; toplam = satırlar.
 12. İNSAN HIZI VE KLAVYE: formlar gerçek tıklama + Tab + insan hızında da denenir; "veri bozulmaz" kayıttan sonra veri tabanı okunarak söylenir.
-13. TARİHE BAĞLI TEST YOK: göreli tarih + sahte saat (`config.now`, test/fixtures/goreli-tarih.mjs); ayın 1'i, ay / yıl sonu, hafta sonu / bayram ayrıca.
+13. TARİHE BAĞLI TEST YOK: göreli tarih + sahte saat (`config.now`, test/fixtures/goreli-tarih.mjs); ayın 1'i, ay / yıl sonu, hafta sonu / bayram ayrıca. Gerçek tarihli "D+n" satırı yıl sonunda "Bu Yıl"ın dışına düşer: son aday Aralık'ın son haftasındaysa tam test bir kez de süreç saati 31 Aralık'a alınarak koşulur.
 14. TEST ORTAMI ≠ GERÇEK KURULUM: testte değiştirilen ayar (lisans, saat, vekil) bulgu yazılmadan önce gerçek kurulum koşuluyla denenir.
 15. ÖLÇÜMLER TEK TEK: iki ölçüm / yük koşusu aynı anda çalışmaz (`flock`); önce / sonra aynı veri kopyasıyla (bkz. 52).
 16. AJAN ONAYI KANIT DEĞİL: ana oturum ham çıktıyı / CI'yi kendisi okur; ajan raporu ↔ CI çelişirse sonuç BAŞARISIZ.
