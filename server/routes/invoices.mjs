@@ -1581,6 +1581,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const bankFee = row.status === "issued" ? bankFeeOf(row.id) : null;
     const cancelLimit = cancelWindowOf(row);
     const cancelRecheck = cancelRecheckOf(row, cancelLimit);
+    const cancelClosed = manage && row.status === "issued" ? cancelClosedText(row) : "";
     const returnable = lines.map(line => ({ id: line.id, left: Math.max(0, Math.round((line.qty - (returned.get(line.id) || 0)) * 1000) / 1000) }));
     const shaped = shape(row, state);
     // 2.5.2 KTA-IADE (b): asıl faturası devredilmiş yılda (arşivde) olan iade — kartta ve e-Belge'de (BillingReference) asıl belgenin numarası / tarihi arşiv başvurusundan.
@@ -1643,16 +1644,16 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // v2.0.17 (müşteri): her belge silinebilir — taslak, kaydedilmiş (etkiler iptaldeki gibi geri alınır), iptal edilmiş.
       canDelete: manage && !deleteBlock(row, activeReturns, plan),
       deleteBlock: manage ? deleteBlock(row, activeReturns, plan) : "",
-      canCancel: manage && row.status === "issued" && activeReturns === 0 && !bankFee && !uncertainSend(row) && (!cancelLimit?.late || cancelRecheck),
+      canCancel: manage && row.status === "issued" && activeReturns === 0 && !bankFee && !uncertainSend(row) && (!cancelLimit?.late || cancelRecheck) && !cancelClosed,
       // 2.4.4 madde 23: iletilmiş e-Arşiv / e-SMM'nin son iptal günü (süre içindeyse kartta "Son İptal Günü"; dolduysa cancelBlock nedeni yazar).
       cancelWindow: cancelLimit ? { start: cancelLimit.start, source: cancelLimit.source, lastDay: cancelLimit.lastDay, late: cancelLimit.late } : null,
       cancelDeadline: cancelLimit && !cancelLimit.late ? cancelDeadlineText(cancelLimit) : "",
       // Yalnız programda iptal (entegratöre ulaşılamıyorsa; belirsiz gönderim ya da portal taslağı): Fatura Ayarları yetkisi. Belge koşulu sunucuyla
       // TEK kural (localCancelKind; E7).
-      canLocalCancel: manage && canUser(user, "invoices.settings") && activeReturns === 0 && !bankFee && localCancelKind(row),
+      canLocalCancel: manage && canUser(user, "invoices.settings") && activeReturns === 0 && !bankFee && !cancelClosed && localCancelKind(row),
       // K4: iptal penceresinde söylenir (şüpheli carinin "Normal Cariye İşlendi" tahsilatı iptalle şüpheliden düşmeye başlar).
       cancelNotice: manage && row.status === "issued" ? [doubtfulRelinkText(doubtfulRelinks(row.id)), planCancelText(row.planId), coverCancelText(row)].filter(Boolean).join(" ") : "",
-      cancelBlock: row.status === "issued" && bankFee ? bankFeeText(bankFee) : row.status === "issued" && activeReturns ? `Bu faturanın ${activeReturns} iade faturası var; önce iadeleri iptal edin.` : cancelLimit?.late && !cancelRecheck ? cancelLateText(cancelLimit) : "",
+      cancelBlock: row.status === "issued" && bankFee ? bankFeeText(bankFee) : row.status === "issued" && activeReturns ? `Bu faturanın ${activeReturns} iade faturası var; önce iadeleri iptal edin.` : cancelLimit?.late && !cancelRecheck ? cancelLateText(cancelLimit) : cancelClosed,
       // 31d E4: süre dolmuş ama önceki iptal isteğinin sonucu kaydedilmemiş — İptal Et önce EDM'ye sorar.
       cancelRecheck,
       canReturn: manage && row.status === "issued" && !kind?.return && row.kind !== "smm" && returnable.some(item => item.left > 0) && !bankFee,
@@ -4067,15 +4068,35 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   }
   const vatOffsetActive = month => Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'vat_offsets'") && store.get("SELECT 1 AS found FROM vat_offsets WHERE month = ? AND status = 'active'", month));
   // Ters kayıt 31 Aralık'a düşüyorsa Aralık'ın KDV mahsubu yapılmamış olmalı: fiş ayın son gününde, sonradan değişen 391 / 191'i kapatmaz.
-  const cancelYearClosed = day => day.endsWith("-12-31") && vatOffsetActive(day.slice(0, 7));
-  function cancelYearWay(invoice, day) {
+  // Aralık mahsupsuz olsa da sonraki ay mahsup edildiyse Aralık'a artık mahsup yapılamaz: ters kaydın KDV'si 391 / 191'de kalırdı (C2). Dönüş: geri alınacak mahsuplar, en yenisi başta.
+  const closedVatMonths = (invoice, day) => {
+    if (!day.endsWith("-12-31") || !store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'vat_offsets'")) return [];
+    const months = store.all("SELECT DISTINCT month FROM vat_offsets WHERE status = 'active' AND month >= ? ORDER BY month DESC", day.slice(0, 7)).map(row => row.month);
+    return months.includes(day.slice(0, 7)) || Number(invoice.tryVat) ? months : [];
+  };
+  const monthNames = months => { const names = months.map(month => periodLabel(month)); return names.length > 1 ? `${names.slice(0, -1).join(", ")} ve ${names.at(-1)}` : names[0] || ""; };
+  function cancelYearWay(invoice, months) {
     const back = ["sale", "purchase"].includes(invoice.kind) && invoice.eStatus !== "cancelled" ? "; ya da bu yıl iade faturası kesin" : "";
-    return `Ne yapmalı: Raporlar › KDV Özeti'nde “KDV Mahsup Fişi Oluştur” penceresinden ${periodLabel(day.slice(0, 7))} mahsubunu geri alın, faturayı iptal edin, mahsubu yeniden yapın${back}.`;
+    return `Ne yapmalı: Raporlar › KDV Özeti'nde “KDV Mahsup Fişi Oluştur” penceresinden ${monthNames(months)} ${months.length > 1 ? "mahsuplarını bu sırayla" : "mahsubunu"} geri alın, faturayı iptal edin, ${months.length > 1 ? "mahsupları" : "mahsubu"} yeniden yapın${back}.`;
+  }
+  function cancelYearWhy(invoice, day, months) {
+    const month = day.slice(0, 7);
+    const why = months.includes(month) ? `${periodLabel(month)} KDV mahsubu yapılmış` : `${monthNames([...months].reverse())} KDV mahsubu yapılmış; ${periodLabel(month)} mahsubu bundan sonra yapılamaz, iptalin KDV'si hesapta kalırdı`;
+    return `Bu fatura ${dayText(invoice.issueDate)} tarihli; geçen yılın faturası olduğu için iptali ${dayText(day)} tarihiyle yazılır, ama ${why}.`;
+  }
+  // B9: iptali kesin reddedecek neden (kilitli dönem, kapanmış KDV ayı) kartta düğmenin yanında yazar; pencere "ters kayıt yazılır" deyip sonra reddetmez.
+  function cancelClosedText(invoice) {
+    const lock = period?.lockedUntil?.() || "";
+    if (lock && invoice.issueDate <= lock) return `Belge ${dayText(invoice.issueDate)} tarihli; ${dayText(lock)} ve öncesi kilitli dönem. ${period.oturum ? "İptal için bu oturumun üstündeki şeritte Dönem Kilidi'ni geriye alın." : "İptal için dönem kilidi açılmalı."}`;
+    const day = cancelDayOf(invoice);
+    const months = closedVatMonths(invoice, day);
+    return months.length ? `${cancelYearWhy(invoice, day, months)} ${cancelYearWay(invoice, months)}` : "";
   }
   function assertCancelYear(invoice, day) {
-    if (!cancelYearClosed(day)) return;
+    const months = closedVatMonths(invoice, day);
+    if (!months.length) return;
     const month = day.slice(0, 7);
-    throw new HttpError(409, `Bu fatura ${dayText(invoice.issueDate)} tarihli; geçen yılın faturası olduğu için iptali ${dayText(day)} tarihiyle yazılır, ama ${periodLabel(month)} KDV mahsubu yapılmış. İptal yapılmadı, hiçbir kayıt değişmedi. ${cancelYearWay(invoice, day)}`, { code: "invoice-cancel-year-closed", month, issueDate: invoice.issueDate });
+    throw new HttpError(409, `${cancelYearWhy(invoice, day, months)} İptal yapılmadı, hiçbir kayıt değişmedi. ${cancelYearWay(invoice, months)}`, { code: "invoice-cancel-year-closed", month, issueDate: invoice.issueDate });
   }
   // dryRun: bütün engeller ve yazımlar denenir, sonra geri alınır (e-Arşiv iptali entegratöre gitmeden önce programda
   // iptalin yapılabildiği kesinleşsin diye).
@@ -4840,7 +4861,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const why = Number(row.tryVat) ? `Bu belge ${periodLabel(vatMonth)} KDV'sine girdi ve o ayın KDV mahsubu yapıldı` : `Bu belgenin ayı olan ${periodLabel(vatMonth).slice(0, -4)}${yearOf(vatMonth.slice(0, 4))} KDV mahsubu yapıldı`;
       // Geçen yılın belgesinde İptal Et 31 Aralık'a yazar, Aralık mahsup edildiyse kendisi de durur: yol burada da aynı yazılır.
       const day = cancelDayOf(row);
-      if (cancelYearClosed(day)) return `${why}; silinmez. ${cancelYearWay(row, day)}`;
+      const months = closedVatMonths(row, day);
+      if (months.length) return `${why}; silinmez. ${cancelYearWay(row, months)}`;
       return `${why}; silinmez. İptal Et'i kullanın: belge “İptal Edildi” olarak kalır, ters kayıt ${day < today() ? `${dayText(day)} tarihiyle` : "iptal gününe"} yazılır.`;
     }
     const planId = plan?.id || row.planId;
