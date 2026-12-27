@@ -650,7 +650,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
       else if (kod === "degismez") {
         // 2.5.2 D4a TUR 6 (İş 4 (b)): ilk farklar (hesap, beklenen, bulunan) ve canlı dosyanın Mutabakat Testi (devir-worker ölçer; yoksa null — adım eskisi gibi).
         const live = ayrinti.sonuc?.canliMutabakat;
-        entry.nedenler.push(devirUygulamaIletisi(kod, { adlar: (ayrinti.degismezler || []).map(row => row.ad), farklar: degismezFarklari(ayrinti.degismezler || [], CHART), canliKirmizi: live ? live.kirmizi : null }));
+        entry.nedenler.push(devirUygulamaIletisi(kod, { adlar: (ayrinti.degismezler || []).map(row => row.ad), farklar: degismezFarklari(ayrinti.degismezler || [], CHART), canliKirmizi: live ? live.kirmizi : null, secenek: entry.option }));
         entry.sonuc = ayrinti.sonuc || { degismezler: ayrinti.degismezler || [] };
       } else entry.nedenler.push(devirUygulamaIletisi(kod, ayrinti));
       // Kopyalar silinir (yalnız kendi tam yolu); canlı dosya aynen (özet yeniden okunur).

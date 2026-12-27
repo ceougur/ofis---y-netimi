@@ -1014,14 +1014,23 @@
   // 2.5.0 Ç7b (YB-1): onaylanan kalan sunucuya gider (closeRemaining); kalan bu arada değiştiyse (409 plan-close-stale) pencere GÜNCEL kalanla yeniden sorar — eski onay kullanılmaz.
   // 2.5.0 Ç7b tur 3b (karar (6) "Borçta Kalsın", S205 = A): Kartı Kapat yalnız ödeme planını bitirir; kalan carinin borcunda kalır ve yarından itibaren gecikmiş sayılır (hatırlatma
   // gider); vazgeçmek ayrı ve görünür işlemdir (cari kartında Alacak Yaz). Pencere sonucu söyler.
+  // debt: carinin bugünkü borcu. Kartın Kalan'ı taksitlere bölünmemiş tutarı da taşır; borçtan fazlaysa (ya da borç yoksa) pencere olmayan borcu "kalır" diye yazmaz, Alacak Yaz önermez
+  // (uyan kullanıcı olmayan borcu bir daha düşerdi). null: okunamadı, Kalan borç sayılır.
+  function closeMessage(plan, left, debt) {
+    const reopen = "Gerekirse kart “Yeniden Aç” ile açılır.";
+    if (!plan.accountId) return `Kalan ${money(left)} açıkken “${plan.name}” kartı kapatılsın mı? Ödeme planı biter; kalan tutar kartta açık kalır. ${reopen}`;
+    const owed = debt === null ? left : Math.min(left, Math.max(0, debt));
+    if (owed <= 0.004) return `“${plan.name}” kartı kapatılsın mı? Kartta Kalan ${money(left)} görünüyor ama carinin borcu yok: ödeme planı biter, borç kalmaz. Alacak Yaz girmeyin. ${reopen}`;
+    const stays = owed < left - 0.004 ? `carinin borcu ${money(owed)} olarak kalır` : "kalan borç carinin borcunda kalır";
+    return `Kalan ${money(left)} açıkken “${plan.name}” kartı kapatılsın mı? Ödeme planı biter; ${stays}, yarından itibaren gecikmiş sayılır. Vazgeçmek için cari kartında Alacak Yaz kullanın. ${reopen}`;
+  }
   async function closePlan(plan, retry = 0) {
     const left = Number(plan.totals?.remaining) || 0;
+    const debt = left > 0.004 && plan.accountId ? await HOF.api(`/api/workspace/accounts/${encodeURIComponent(plan.accountId)}`).then(account => Number(account.totals?.balance ?? account.balance) || 0, () => null) : null;
     if (left > 0.004) {
       const go = await HOF.confirm({
         title: "Kartı Kapat",
-        message: plan.accountId
-          ? `Kalan ${money(left)} açıkken “${plan.name}” kartı kapatılsın mı? Ödeme planı biter; kalan borç carinin borcunda kalır, yarından itibaren gecikmiş sayılır. Vazgeçmek için cari kartında Alacak Yaz kullanın. Gerekirse kart “Yeniden Aç” ile açılır.`
-          : `Kalan ${money(left)} açıkken “${plan.name}” kartı kapatılsın mı? Ödeme planı biter; kalan tutar kartta açık kalır. Gerekirse kart “Yeniden Aç” ile açılır.`,
+        message: closeMessage(plan, left, debt),
         confirmLabel: "Kartı Kapat",
         danger: true,
       });
@@ -1029,7 +1038,7 @@
     }
     try {
       applyPlan(await HOF.api(`/api/workspace/plans/${encodeURIComponent(plan.id)}`, { method: "PUT", body: { status: "closed", closeRemaining: Math.round(left * 100) / 100 } }));
-      HOF.toast(left > 0.004 && plan.accountId ? "Kart kapatıldı; kalan borç carinin borcunda kalır." : "Kart kapatıldı.", { type: "success" });
+      HOF.toast(left > 0.004 && plan.accountId && (debt === null || debt > 0.004) ? "Kart kapatıldı; kalan borç carinin borcunda kalır." : "Kart kapatıldı.", { type: "success" });
     } catch (error) {
       if (error?.status === 409 && error?.data?.code === "plan-close-stale" && retry < 2) {
         HOF.toast(error.message || "Kartın kalanı değişti.", { type: "warning" });

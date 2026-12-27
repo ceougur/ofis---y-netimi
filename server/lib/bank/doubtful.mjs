@@ -691,7 +691,7 @@ export function doubtfulProblems(store, { parties = null } = {}) {
     if (record.status === "released" && record.closeEventId) {
       const close = header(record.closeEventId);
       // Önceki güne düşen geriye tarihli tahsilat tolerans dışıdır (yargıç G).
-      if (close && !releaseHolds(close.tryMinor, s)) fail(`${record.id}:close-amount`, `${tag}: Şüpheliden Çıkar başlığı ${tl(close.tryMinor)}, yevmiyedeki çıkarılan ${tl(s.released)} (çıkarma gününden önceye düşen tahsilat kalanı değiştirirdi); tahsilatı çıkarma gününden sonraya yazın ya da kaydı silip yeniden alın`);
+      if (close && !releaseHolds(close.tryMinor, s)) fail(`${record.id}:close-amount`, `${tag}: Şüpheliden Çıkar başlığı ${tl(close.tryMinor)}, yevmiyedeki çıkarılan ${tl(s.released)} (çıkarma gününden önceye düşen tahsilat kalanı değiştirirdi); tahsilatı çıkarma gününden sonraya yazın ya da kaydı silip yeniden alın`, { release: { party: record.party, date: record.closedDate, minor: Number(close.tryMinor) || 0, leftMinor: s.released } });
     }
   }
   for (const [key, hit] of derived.allocations) {
