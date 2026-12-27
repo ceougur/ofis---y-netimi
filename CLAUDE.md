@@ -270,7 +270,7 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
 - DURUM 64 — 2.5.6 (yeni ana ekran) YAYINDA (27.12.2026 09:36 UTC, v2.5.6 = bdec840ff; canlı denetim yeşil; site kılavuzu canlıda, ceougur/destekofis#42). Kayıt: docs/devir/2.5.6-IS-LISTESI.md.
 - SIRADA: (1) 2.5.7 KODU YAZILIYOR (27.12.2026'dan başlayarak; kullanıcı kararı): WhatsApp dışındaki bütün kodu ÖBÜR OTURUM kendi kopyasında yazar, yama olarak ana oturuma gönderir, depoya yazmaz (görev docs/devir/2.5.7-KOD-GOREVI.md);
   denetim, testler, depoya alma, GitHub, yayın ve WhatsApp yenilemesi ANA OTURUMDA (yenileme 16.02.2027'den ÖNCE yayında; ikinci Meta başvurusu GEREKMEZ); ağır denetim 31.12.2026 04:00 TSİ'de (zamanlanmış görev kurulu). Liste ve yanıtlanmış dört
-  soru docs/devir/2.5.7-IS-LISTESI.md + 2.5.6 listesinin ana ekran dışındaki işleri; Silineni Kurtarma 2.5.8; (2) büyük yük testi SÜRÜYOR (27.12.2026 10:55 UTC, koşu 52097907989; docs/devir/2.5.5-DEVAM/SON-ADAY.md madde 22 BAŞLADI); (3) eski kayıtlardaki müşteri bilgisi (ayrı gün, ayrıca onay).
+  soru docs/devir/2.5.7-IS-LISTESI.md + 2.5.6 listesinin ana ekran dışındaki işleri; Silineni Kurtarma 2.5.8; (2) büyük yük testi BİTTİ (28.12.2026; docs/devir/2.5.5-DEVAM/SON-ADAY.md madde 22; çok kişili ofiste hız işi 2.5.8 adayı, S-258-1); (3) eski kayıtlardaki müşteri bilgisi (ayrı gün, ayrıca onay).
 - AJAN SAYISI SINIRSIZ (kullanıcı 22.12.2026; aksini söyleyene kadar): birbirini BEKLEMEYEN işlerde alt ajanlar aynı anda başlatılır; sayıyı makinenin yükü belirler (ORTAM
   DENETİMİ, ders 52). Kullanıcıya yanıtlar KISA ("cevapların kısa olsun").
 - YEDEK DALI (kullanıcı 02.12 ve 03.12.2026, AYNEN: "ajanların biten işleri hemen kaydetmesi çok önemli"): her ajan her commit'ten sonra ve iş bitince KENDİ yedek dalına gönderir
@@ -352,8 +352,7 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
   dönünce özetlenir. SINIRLAR: birleştirme isteği → master, yayın, canlı Supabase / DNS / Cloudflare Worker dağıtımı, müşteri / kimlik bilgisi, ders 43 ve fren sorusu yetkiye GİRMEZ.
 - SÜREN KURALLAR (24.10.2026; tam metin "Arşiv 02.11.2026 (3)"): KARAR REVİZYONU (YÜKSEK / ORTA düzeltilir, DÜŞÜK sonraya + SAKINCA SÜZGECİ), DURMA KURALI, RAPOR DÜZENİ (yeni sürümde
   "başla"da iş listesi + rapor işi; ara rapor 3 saatte bir, ortam alarmıyla). Uploads'ta imza anahtarı + EDM belgeleri (kapsayıcı yenilenince yeniden istenir).
-- BEKLEYEN / KISA NOTLAR (tam metinler "Arşiv 02.11.2026 (3)" ve "22.12.2026 (1)"): Operatör Merkezi'ne Cloudflare mobil limitleri kartı; PLANLI ölçek / yük testi (30 kullanıcı,
-  1.000.000 satır; sunucu + arayüz; tarih kullanıcıda), 2.0.24'ün DENENMEYEN / BİLİNEN SINIRLAR listesi ve 2.1.0 kapsam ölçümü; Edge'in kaydetme önerisi kullanıcının makinesinde doğrulanacak; canlıda EDM birim kodu kabulü yinelenir; döviz (§3.12)
+- BEKLEYEN / KISA NOTLAR (tam metinler "Arşiv 02.11.2026 (3)" ve "22.12.2026 (1)"): Operatör Merkezi'ne Cloudflare mobil limitleri kartı; ölçek / yük testi YAPILDI (28.12.2026), 2.0.24'ün DENENMEYEN / BİLİNEN SINIRLAR listesi ve 2.1.0 kapsam ölçümü; Edge'in kaydetme önerisi kullanıcının makinesinde doğrulanacak; canlıda EDM birim kodu kabulü yinelenir; döviz (§3.12)
   ertelendi, kapalı; CI #742 Windows Node 24 guncelleme-gercek S2 (ders 18: Windows'ta iki yeşil görülmeden kapanmaz). MÜŞTERİ İSTEĞİ (emlakçı): kayıt kartından "WhatsApp'tan Paylaş" —
   BEKLER. DEVİR MODÜLÜ planı docs/devir/DEVIR-PLANI.md (yöntem Wolvox: kesim tarihinde ikiye ayır), arka plan DEVIR-MODULU.md. ERP YOL HARİTASI docs/erp/ERP-YOL-HARITASI.md: yalnız plan,
   her adım ayrı sürüm, kullanıcı "başla" deyince; hedef müşteri herkes. FİYAT: KARAR "SINIRSIZ 40 bin TL" (devir, döviz, mobil, WhatsApp yapıldıkça dahil); BEKLENEN KARAR:
