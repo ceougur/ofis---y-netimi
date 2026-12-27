@@ -111,3 +111,17 @@ Karşılaştırma için aynı araç, aynı insan hızı 100.000 satırda 30 kiş
 
 100.000 satırda tek kişi için her şey hızlı; 30 kişi durmadan çalışınca her tıklama 3–4 sn bekliyor. İsteklerin %71'i (16.936 / 23.698) arka plan yenilemesi: her kayıttan sonra herkesin açık penceresi aynı listeyi yeniden istiyor, sunucu aynı yanıtı her kişi için baştan hesaplıyor.
 Aynı veriyle 10 kişi de ölçülür (bu commit): küçük ofisin gerçek hızı o sayıdan okunur.
+
+## 28.12.2026 — 100.000 satır × 10 kişi (koşu 52175763488, 7df443da6): 59 / 59 · ÜÇ ÖLÇÜM YAN YANA
+| İnsan hızı (kişi başına ~30 sn'de bir iş, durmadan) | 10 kişi, 100.000 | 30 kişi, 100.000 | 30 kişi, 1.000.000 |
+|---|---|---|---|
+| Bir işte beklenen toplam: ortanca / p95 | 2,3 / 9,2 sn | 19,5 / 32,5 sn | 461 / 831 sn |
+| Biten iş (20 dk) | 308 | 661 | 63 |
+| 30 sn'yi aşan istek | 0 / 7.055 | 25 / 23.698 | 791 / 2.246 |
+| Arka plan yenilemesinin payı | %57 | %71 | %65 |
+| Aynı anda tahsilat, sonuncusu | 0,4 sn | 0,75 sn | 2,7 sn |
+| Denetim | 59 / 59 | 59 / 59 | 151 / 151 |
+
+- 10 kişide tıklamaların ortancası 0,02–0,5 sn; biri kayıt yapınca on açık pencere birden yenilendiği için ara sıra 2–3 sn'lik bekleme görülüyor (arka plan yenilemesinin ortancası 1,6 sn).
+- ADAY İŞ: (a) ORTAK YANIT: aynı veri sürümünde aynı isteğin yanıtı aynı yetkideki herkes için bir kez hesaplanır; kabul: önbellekli ve önbelleksiz yanıt bayt bayt aynı, her yazmadan sonra taze, rol ve şirket karışmaz. (b) kalan ağır raporlar (Kasa Hareketleri, Mizan, Cari Mizanı, Yevmiye, Defter Mutabakatı), Mutabakat Testi ve yedek ayrı iş parçacığında; altyapı var (`server/lib/report-runner.mjs`). İkisi de para hesabını değiştirmez; önce / sonra bu araçla ölçülür.
+- DENENMEYEN: Windows'ta gerçek ofis bilgisayarı ve ağı; 11–29 kişi; 100.000 ile 1.000.000 arası. Koşucu 4 çekirdekli Linux sunucusudur.
