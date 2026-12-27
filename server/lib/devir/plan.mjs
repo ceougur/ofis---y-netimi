@@ -326,9 +326,11 @@ function returnDocIndex(entries, docs) {
   for (const entry of entries) {
     const doc = wanted.get(entry.id);
     if (!doc) continue;
-    for (const line of entry.lines || []) {
-      if (!line.party) continue;
-      const key = returnKeyOf(line.party, entry.date, doc.kind, Math.abs((Number(line.debit) || 0) - (Number(line.credit) || 0)));
+    // Şüpheli müşterinin iadesi defterde iki satırdır (120 ve 128): belgenin tutarı carinin satırlarının toplamıdır.
+    const parties = new Map();
+    for (const line of entry.lines || []) if (line.party) parties.set(line.party, (parties.get(line.party) || 0) + (Number(line.debit) || 0) - (Number(line.credit) || 0));
+    for (const [party, minor] of parties) {
+      const key = returnKeyOf(party, entry.date, doc.kind, Math.abs(minor));
       const list = out.get(key) || [];
       if (!list.includes(doc)) list.push(doc);
       out.set(key, list);
