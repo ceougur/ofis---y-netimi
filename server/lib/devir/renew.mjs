@@ -17,7 +17,7 @@ import { invoiceItemKey, invoiceShareKey } from "./doubtful-piece.mjs";
 import { doubtfulState } from "../bank/doubtful.mjs";
 import { createObligationInput } from "../obligation-input.mjs";
 import { buildObligations } from "../obligation-queue.mjs";
-import { DEVIR_PRICES_KEY, devirPricesOf, newYearPrice, samePrice, writeDevirPrices } from "../stock-price.mjs";
+import { DEVIR_PRICES_KEY, devirPricesOf, newYearPrices, samePrice, writeDevirPrices } from "../stock-price.mjs";
 
 export const RENEW_JOURNAL = "devri-yenile.json";
 export const DEVIR_SOURCE_FILE = "devir-kaynagi.sqlite";
@@ -329,13 +329,9 @@ const sameRow = (store, table, key, cols) => {
 // yoksa oturumunki geçer. Dönüş: kartın fiyatı ya da null (kartın başka alanı da değişmiş, ya da fiyat elle değişmiş — bugünkü kural).
 function renewedCardPrice(store, id, cols) {
   if (!sameRow(store, "stock_items", id, cols.filter(col => col !== "unit_price"))) return null;
-  const after = "NOT EXISTS (SELECT 1 FROM b.audit_events o WHERE o.id = e.id)";
-  const edited = store.all(`SELECT e.payload_json AS payload FROM main.audit_events e WHERE e.entity_id = ? AND e.type = 'stock.item.updated' AND ${after}`, id).map(row => JSON.parse(row.payload));
-  if (edited.some(row => !samePrice(row.unitPrice, row.previous?.unitPrice))) return null;
-  // Fiyatları yazmayan eski yükleme bu ürüne dokunmuş olabilir.
-  const imports = store.all(`SELECT e.payload_json AS payload FROM main.audit_events e WHERE e.entity_id = 'import' AND e.type = 'stock.imported' AND ${after}`).map(row => JSON.parse(row.payload));
-  if (imports.some(row => (row.prices ? row.prices[id] !== undefined : Number(row.updated) > 0))) return null;
-  const last = newYearPrice(store, id);
+  const prices = newYearPrices(store, id);
+  if (prices.some(row => row.trace && !store.get("SELECT 1 AS found FROM b.audit_events WHERE id = ?", row.trace))) return null;
+  const last = prices.at(-1);
   if (last?.kind === "document") return last.price;
   return sameRow(store, "stock_items", id, cols) ? null : priceIn(store, "s", id);
 }
@@ -348,7 +344,7 @@ function carrySessionPrices(store, K, keys, at) {
   for (const id of keys) {
     const price = priceIn(store, "s", id);
     if (samePrice(price, priceIn(store, "b", id))) continue;
-    const last = newYearPrice(store, id);
+    const last = newYearPrices(store, id).at(-1);
     if (last?.kind !== "document" || !samePrice(last.price, price)) prices[id] = price;
   }
   writeDevirPrices(store, K, prices, at);

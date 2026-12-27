@@ -23,7 +23,7 @@ import { VAT_RATES } from "../lib/invoice-math.mjs";
 import { systemClock } from "../lib/clock.mjs";
 import { IMPORT_SCOPES, createImportRequests } from "../lib/import-request.mjs";
 import { assertRowVersion, rowVersion, sameFields } from "../lib/row-version.mjs";
-import { invoicePricesOf, refreshCardPrices, restoreCardPrice, samePrice } from "../lib/stock-price.mjs";
+import { importConfirms, invoicePricesOf, refreshCardPrices, restoreCardPrice, samePrice } from "../lib/stock-price.mjs";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const validDate = value => DATE.test(value) && !Number.isNaN(new Date(value).getTime());
@@ -718,7 +718,6 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
     // skipped: aktarılmayan satırlar; notes: aktarılan ama bir alanı boş bırakılan satırlar (KDV oranı tanınmadı, Stok Kodu başka üründe).
     const report = { created: 0, updated: 0, skipped: [], skippedTotal: 0, notes: [], vatUnknown: 0, vatKept: 0, codeCleared: 0, opening: 0, truncated: Math.max(0, matrix.length - headerAt - 1 - MAX_IMPORT) };
     let skippedTotal = 0;
-    const prices = {}; // kartı yazılan ürünlerin fiyatı: yüklemenin tek izinde (ürün başına iz geçmişi ve yedeği şişirir)
     const skip = (index, reason) => {
       skippedTotal += 1;
       if (report.skipped.length < 500) report.skipped.push({ row: headerAt + index + 2, reason });
@@ -727,6 +726,8 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
     const replayed = store.tx(() => {
       const prior = imports.replay(ticket);
       if (prior) return prior;
+      const same = []; // fiyatı karttakiyle aynı gelen ürünler (lib/stock-price.mjs importConfirms)
+      const confirms = importConfirms(store);
       rows.forEach((row, index) => {
         if (!Array.isArray(row) || !row.some(value => sanitizeCell(value))) return;
         const name = cell(row, col.name).slice(0, 160);
@@ -747,7 +748,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
         const fields = extraColumns.map(column => ({ label: headers[column].slice(0, 80), value: cell(row, column).slice(0, 1000) })).filter(field => field.value);
         // İki ayrı indeksli arama (kodla, sonra ad + birimle): binlerce satırda da hızlı.
         // Kod tek başına kimlik sayılmaz (Excel'deki sıra numarası olabilir): aynı kod ancak ad da aynıysa aynı ürün.
-        const existing = (input.code && store.get("SELECT id, vat_rate AS vatRate FROM stock_items WHERE deleted_at IS NULL AND code = ? AND name = ? COLLATE NOCASE", input.code, input.name)) || store.get("SELECT id, vat_rate AS vatRate FROM stock_items WHERE deleted_at IS NULL AND name = ? COLLATE NOCASE AND unit = ? COLLATE NOCASE", input.name, input.unit);
+        const existing = (input.code && store.get("SELECT id, vat_rate AS vatRate, unit_price AS unitPrice FROM stock_items WHERE deleted_at IS NULL AND code = ? AND name = ? COLLATE NOCASE", input.code, input.name)) || store.get("SELECT id, vat_rate AS vatRate, unit_price AS unitPrice FROM stock_items WHERE deleted_at IS NULL AND name = ? COLLATE NOCASE AND unit = ? COLLATE NOCASE", input.name, input.unit);
         if (existing && mode === "skip") return skip(index, "Bu ürün zaten var");
         // v2.0.16: Stok Kodu tektir; başka üründe kullanılan kod bu satıra yazılmaz (ürün yine aktarılır, rapora düşer).
         if (input.code && store.get("SELECT 1 AS found FROM stock_items WHERE deleted_at IS NULL AND code = ? COLLATE NOCASE AND id <> ?", input.code, existing?.id || "")) {
@@ -760,7 +761,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
             "UPDATE stock_items SET code = CASE WHEN ? <> '' THEN ? ELSE code END, category = CASE WHEN ? <> '' THEN ? ELSE category END, min_qty = CASE WHEN ? > 0 THEN ? ELSE min_qty END, unit_price = CASE WHEN ? > 0 THEN ? ELSE unit_price END, sale_price = CASE WHEN ? > 0 THEN ? ELSE sale_price END, vat_rate = COALESCE(?, vat_rate), note = CASE WHEN ? <> '' THEN ? ELSE note END, updated_by = ?, updated_at = ? WHERE id = ?",
             input.code, input.code, input.category, input.category, input.minQty, input.minQty, input.unitPrice, input.unitPrice, input.salePrice, input.salePrice, input.vatRate, input.note, input.note, user.id, now(), existing.id,
           );
-          if (input.unitPrice > 0) prices[existing.id] = input.unitPrice;
+          if (input.unitPrice > 0 && samePrice(existing.unitPrice, input.unitPrice) && confirms(existing.id)) same.push(existing.id);
           report.updated += 1;
           vatNote(existing.vatRate !== null && existing.vatRate !== undefined);
           return;
@@ -774,7 +775,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
         }
         report.created += 1;
       });
-      audit(user, "stock.imported", "import", { created: report.created, updated: report.updated, skipped: report.skippedTotal, file: limited(body.fileName, 200, "Dosya adı"), prices });
+      audit(user, "stock.imported", "import", { created: report.created, updated: report.updated, skipped: report.skippedTotal, file: limited(body.fileName, 200, "Dosya adı"), ...(same.length ? { samePrice: same } : {}) });
       // Bildirim metni tek yerde (ekran bunu gösterir): atlanan satır ile alanı boş bırakılan satır ayrı sayılır. I1: kimlikle saklanan rapora girsin diye işlemde.
       const n = value => value.toLocaleString("tr-TR");
       const parts = [`${n(report.created)} ürün açıldı${report.opening ? `, ${n(report.opening)} ürüne açılış stoku yazıldı` : ""}${report.updated ? `, ${n(report.updated)} ürün güncellendi` : ""}.`];

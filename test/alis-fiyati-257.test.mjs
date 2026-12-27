@@ -224,6 +224,22 @@ describe("Eski sürümün verisi", () => {
   });
 });
 
+describe("Excel yüklemesinin izi", () => {
+  it("fiyatı karttakiyle aynı gelen ürün yalnız fiyat duran bir alıştan geliyorsa ve bir kez anılır: her gün yüklenen liste geçmişi şişirmez", async () => {
+    const o = await ac();
+    const [alisli, alissiz] = [await o.urun("Halı", 100), await o.urun("Kilim", 100)];
+    const alis = await o.alis([[alisli, 130]], "2026-12-05");
+    for (let n = 0; n < 3; n += 1) await o.excel([["Halı", 130], ["Kilim", 100]]);
+    await o.alis([[alissiz, 100]], "2026-12-05");
+    await o.excel([["Halı", 130], ["Kilim", 100]]);
+    const izler = o.srv.app.db.prepare("SELECT payload_json AS p FROM audit_events WHERE type = 'stock.imported' ORDER BY rowid").all().map(row => JSON.parse(row.p).samePrice || []);
+    assert.deepEqual(izler, [[alisli], [], [], [alissiz]]);
+    await o.iptal(alis);
+    assert.equal(await o.kart(alisli), 130, "fiyat artık Excel'indir");
+    await o.kapat();
+  });
+});
+
 describe("Şirket Verisini Sıfırla", () => {
   it("Tüm Hareketleri Sil'den sonra yanlış alış iptal: kart sıfırlama anındaki fiyatına döner, silinen dönemin fiyatına değil", async () => {
     const o = await ac({ sirket: true });
