@@ -1,6 +1,7 @@
 // 2.5.7 P5 — Yanlış yönlendiren cümleler. Beklenen cümleler ELLE yazılır; yazılan yol programda yürütülür ve gerçekten çalışır.
 //   A6   Şüpheliden çıkarılmış alacakta çıkarma gününden önceye tahsilat: ret aynen, ileti ne olduğunu ve iki yolu yazar ("yöneticinize bildirin" değil).
 //   A37  "Devir Denetimi Tutmadı": Sadece Bakiyeyi Aktar seçiliyken Borç ve Alacakları Aktar önerilir.
+//   B11  Dosya No'su ve adı boş kayıt silinirken "—" yazmaz · B12 Teşekkür şablonu borcu ve ödemesi olmayana teşekkür yazmaz · D10 düğme yokken "Mahsup Et" denmez.
 //   A36  Kartı Kapat penceresi: carinin borcu yoksa "gecikmiş sayılır, Alacak Yaz kullanın" demez; borç Kalan'dan azsa borcu yazar.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -46,6 +47,35 @@ describe("2.5.7 — yanlış yönlendiren cümleler", () => {
     await must("tahsilat", satir(D, "in", 700, "2026-10-10"));
     await integrityOk(api, "A6");
     assert.ok(did);
+  });
+
+  it("B11: Dosya No'su ve adı boş kaydın silme sorusu '—' ya da iç kod yazmaz", () => {
+    const HOF = { recordName: row => row?.ad || "", plans: { recordLabel: row => [row.sehir, row.tel].filter(Boolean).join(" · ") } };
+    const ad = islev("hof-table.js", "deleteName", { HOF });
+    assert.deepEqual(
+      [ad({ ad: "Kayıt Adı" }, "2026/12", "2026/12"), ad({}, "2026/12", "2026/12"), ad({ sehir: "İzmir", tel: "0500 111 22 33" }, "—", "satir:ab12"), ad({}, "—", "satir:ab12"), ad({}, "", "serbest:9"), ad(null, "—", "2026/40")],
+      ["Kayıt Adı", "2026/12", "İzmir · 0500 111 22 33", "", "", "2026/40"],
+    );
+    assert.match(kaynak("hof-table.js"), /\$\{name \? `"\$\{name\}" kaydı` : "Seçtiğiniz boş kayıt"\} tüm bilgisayarlarda/);
+  });
+
+  it("B12: Teşekkür şablonu borcu ve ödemesi olmayana 'ödemeniz için teşekkür' yazmaz; ödeme yapana (borcu bitse de) yazar", () => {
+    const metin = kaynak("hof-whatsapp.js");
+    const HOF = { formatMoney: value => `₺${value}`, formatDate: iso => iso };
+    const { TEMPLATES, render } = vm.runInNewContext(`(() => { ${metin.slice(metin.indexOf("  const money = "), metin.indexOf("  const waUrl = "))}\nreturn { TEMPLATES, render }; })()`, { HOF });
+    const yaz = kisi => render(TEMPLATES.find(item => item.id === "thanks").text, { name: "Nil Er", ...kisi }, "Çınar Ofis");
+    assert.equal(yaz({ balance: 0 }), "Sayın Nil Er, güncel bakiyeniz ₺0. Çınar Ofis");
+    assert.equal(yaz({ balance: 0, lastPayment: { date: "2026-10-01", amount: 5 } }), "Sayın Nil Er, ödemeniz için teşekkür ederiz. Güncel bakiyeniz ₺0. Çınar Ofis");
+    assert.equal(yaz({ balance: 900 }), "Sayın Nil Er, ödemeniz için teşekkür ederiz. Güncel borcunuz ₺900. Çınar Ofis");
+  });
+
+  it("D10: faturada Mahsup Et düğmesi yoksa cümle 'Mahsup Et' demez", () => {
+    const esc = String;
+    const kart = islev("hof-invoices.js", "closersHtml", { HOF: { formatDate: String }, esc, money: value => `₺${value}`, isReturn: () => false, sideOf: () => "sale" });
+    const doc = { status: "issued", kind: "sale", canManage: true, open: 100, closers: [] };
+    const oku = ek => { const html = kart({ ...doc, ...ek }); return [html.includes("karşılıklı kapama için Mahsup Et"), html.includes('data-act="offset"')]; };
+    assert.deepEqual([oku({}), oku({ open: 0, inPlan: 100 }), oku({ planId: "p" }), oku({ canManage: false })], [[true, true], [false, false], [false, false], [false, false]]);
+    assert.ok(kart({ ...doc, open: 0, inPlan: 100 }).includes("Henüz kapatan yok. Bu fatura taksit kartının içinde; kartın taksitlerinden kapanır."));
   });
 
   it("A37: 'Devir Denetimi Tutmadı', Sadece Bakiyeyi Aktar seçiliyken öbür seçeneği önerir; öbür seçenekte ileti bugünkü gibi", () => {

@@ -26,11 +26,11 @@
     { id: "reminder", label: "Ödeme Hatırlatma", text: "Sayın {Ad}, {Firma} hesabınızda güncel {Borç Durumu} {Bakiye}.{Sıradaki Taksit Satırı}{Kapanış}" },
     { id: "overdue", label: "Gecikmiş Borç", text: "Sayın {Ad},{Vadesi Geçen Cümlesi} Güncel {Borç Durumu} {Bakiye}. Bilginize sunarız. {Firma}" },
     { id: "campaign", label: "Kampanya Duyurusu", text: "Sayın {Ad}, {Firma} olarak bu hafta seçili ürünlerde indirim yapıyoruz. Sizi mağazamızda görmekten mutluluk duyarız." },
-    { id: "thanks", label: "Teşekkür", text: "Sayın {Ad}, ödemeniz için teşekkür ederiz. Güncel {Borç Durumu} {Bakiye}. {Firma}" },
+    { id: "thanks", label: "Teşekkür", text: "Sayın {Ad},{Teşekkür Cümlesi} Güncel {Borç Durumu} {Bakiye}. {Firma}" },
     { id: "blank", label: "Boş", text: "" },
   ];
   const VARIABLES = ["{Ad}", "{Bakiye}", "{Borç Durumu}", "{Sıradaki Taksit}", "{Vadesi Geçen}", "{Son Ödeme}", "{Firma}"];
-  // {Vadesi Geçen Cümlesi} ve {Kapanış} yalnız hazır metinlerde (2.5.5): gecikmesi olmayana "yok vadesi geçmiş", borcu olmayana "ödemeniz için teşekkür" yazılmaz.
+  // {Vadesi Geçen Cümlesi}, {Teşekkür Cümlesi} ve {Kapanış} yalnız hazır metinlerde (2.5.5): gecikmesi olmayana "yok vadesi geçmiş", borcu da ödemesi de olmayana "ödemeniz için teşekkür" yazılmaz.
   const render = (template, person, office) =>
     String(template || "")
       .replaceAll("{Ad}", person.name)
@@ -41,6 +41,8 @@
       .replaceAll("{Kapanış}", person.balance > 0.005 ? " Ödemeniz için teşekkür ederiz." : " Bilginize sunarız.")
       // Gecikme cümlesi yoksa "Sayın X, güncel …" aynı cümledir (2.5.5 F7); varsa "Güncel …" yeni cümle.
       .replaceAll(",{Vadesi Geçen Cümlesi} Güncel", person.overdue?.count ? ",{Vadesi Geçen Cümlesi} Güncel" : ", güncel")
+      .replaceAll(",{Teşekkür Cümlesi} Güncel", person.lastPayment || person.balance > 0.005 ? ", ödemeniz için teşekkür ederiz. Güncel" : ", güncel")
+      .replaceAll("{Teşekkür Cümlesi}", person.lastPayment || person.balance > 0.005 ? " ödemeniz için teşekkür ederiz." : "")
       .replaceAll("{Vadesi Geçen Cümlesi}", person.overdue?.count ? ` ${person.overdue.count} kalem (${money(person.overdue.amount)}) vadesi geçmiş ödemeniz bulunmaktadır.` : "")
       .replaceAll("{Vadesi Geçen}", person.overdue?.count ? `${person.overdue.count} kalem (${money(person.overdue.amount)})` : "yok")
       .replaceAll("{Son Ödeme}", person.lastPayment ? `${day(person.lastPayment.date)} · ${money(person.lastPayment.amount)}` : "yok")

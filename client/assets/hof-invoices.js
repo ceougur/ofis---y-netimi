@@ -2816,7 +2816,8 @@
     });
     // v2.0.23: taksitli fatura kendi taksit kartıyla kapanır; mahsup edilmez (sunucu da reddeder).
     const canOffset = doc.canManage && doc.open > 0.004 && !doc.planId;
-    const hint = doc.planId ? " Taksitli fatura kendi taksit kartıyla kapanır; tahsilat taksit kartından girilir." : sideOf(doc.kind) === "sale" ? " Aynı cariye kesilen alış faturası ve Alacak Yaz satırı kendiliğinden ödeme sayılmaz; karşılıklı kapama için Mahsup Et." : " Aynı cariye kesilen satış faturası ve Borç Yaz satırı kendiliğinden ödeme sayılmaz; karşılıklı kapama için Mahsup Et.";
+    // Düğme yoksa "Mahsup Et" denmez: Mevcut Borç kartının içindeki faturanın açığı karttadır, taksitlerinden kapanır.
+    const hint = doc.planId ? " Taksitli fatura kendi taksit kartıyla kapanır; tahsilat taksit kartından girilir." : !canOffset ? (doc.inPlan > 0.004 ? " Bu fatura taksit kartının içinde; kartın taksitlerinden kapanır." : "") : sideOf(doc.kind) === "sale" ? " Aynı cariye kesilen alış faturası ve Alacak Yaz satırı kendiliğinden ödeme sayılmaz; karşılıklı kapama için Mahsup Et." : " Aynı cariye kesilen satış faturası ve Borç Yaz satırı kendiliğinden ödeme sayılmaz; karşılıklı kapama için Mahsup Et.";
     // 2.5.1 KİLİT PAKETİ TUR 2 — BM (d) (karar 28 = A "program bunu kayıtta yazar"): bu faturaya bağlı olup fatura kilitli dönemde kapandığı için faturaya yazılamayan tutar (sunucu lockCuts).
     // 2.5.3 G1 — madde 7 (B 179): faturanın yalnız kart dışı kısmı kapanmışsa (sunucu lockCutRest) cümle bunu söyler.
     const lockCutHtml = (doc.lockCuts || []).map(cut => `<p class="hof-muted" data-lock-cut>${esc(HOF.formatDate(cut.date))} tarihli ${esc(cut.label || "ödeme")} ${esc(money(cut.amount))} bu faturaya bağlıydı; ${doc.lockCutRest === true ? "faturanın kart dışı kısmı" : "fatura"} kilitli dönemde kapandığı için bu tutar vadesi en önce gelen açık borca gitti.</p>`).join("");
