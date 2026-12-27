@@ -6,6 +6,7 @@ name: Büyük Yük Testi
 # Veri parçalı üretilir (bir iş en çok 6 saat): her parça önceki parçanın verisini indirir, sınar, sürdürür, yükler; hedefe varılınca kalan parçalar atlanır.
 # Etikete "veri=<koşu no>" eklenirse veri ÜRETİLMEZ: o koşunun ürettiği dosya kullanılır (ölçüm ya da yük aracı düzeltilince saatlik üretim yinelenmez; dosya 5 gün durur).
 # Maliyet: depo herkese açık → standart koşucu ücretsiz; depo özel yapılırsa hiçbir iş başlamaz. Aynı anda en çok 2 iş (ölçüm + yük).
+# ubuntu-24.04: Playwright 1.56, ubuntu-latest'in geçtiği Ubuntu 26.04'ü desteklemiyor (ci.yml ile aynı neden; ilk prova 52096154089 bu yüzden düştü).
 on:
   push:
     branches: ["claude/ajan-255-olcek-kos"]
@@ -44,7 +45,7 @@ jobs:
   boyut:
     if: (!github.event.repository.private) && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[olcek '))
     name: Boyut
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
       satir: ${{ steps.oku.outputs.satir }}
@@ -75,7 +76,7 @@ jobs:
     needs: [boyut]
     if: "!failure() && !cancelled() && needs.boyut.result == 'success' && needs.boyut.outputs.veri == ''"
     name: Veri üretimi (parça 1 / en çok 5)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 345
     outputs:
       tamam: ${{ steps.durum.outputs.tamam }}
@@ -121,7 +122,7 @@ jobs:
     needs: [boyut, veri_1]
     if: "!failure() && !cancelled() && needs.boyut.result == 'success' && needs.veri_1.outputs.tamam == 'false'"
     name: Veri üretimi (parça 2 / en çok 5)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 345
     outputs:
       tamam: ${{ steps.durum.outputs.tamam }}
@@ -177,7 +178,7 @@ jobs:
     needs: [boyut, veri_2]
     if: "!failure() && !cancelled() && needs.boyut.result == 'success' && needs.veri_2.outputs.tamam == 'false'"
     name: Veri üretimi (parça 3 / en çok 5)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 345
     outputs:
       tamam: ${{ steps.durum.outputs.tamam }}
@@ -233,7 +234,7 @@ jobs:
     needs: [boyut, veri_3]
     if: "!failure() && !cancelled() && needs.boyut.result == 'success' && needs.veri_3.outputs.tamam == 'false'"
     name: Veri üretimi (parça 4 / en çok 5)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 345
     outputs:
       tamam: ${{ steps.durum.outputs.tamam }}
@@ -289,7 +290,7 @@ jobs:
     needs: [boyut, veri_4]
     if: "!failure() && !cancelled() && needs.boyut.result == 'success' && needs.veri_4.outputs.tamam == 'false'"
     name: Veri üretimi (parça 5 / en çok 5)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 345
     outputs:
       tamam: ${{ steps.durum.outputs.tamam }}
@@ -345,7 +346,7 @@ jobs:
     needs: [boyut, veri_1, veri_2, veri_3, veri_4, veri_5]
     if: "!failure() && !cancelled() && needs.boyut.result == 'success'"
     name: Tek kullanıcı ölçümleri ve yıl sonu devri
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 345
     env:
       OLCEK_SATIR: ${{ needs.boyut.outputs.satir }}
@@ -388,7 +389,7 @@ jobs:
     needs: [boyut, veri_1, veri_2, veri_3, veri_4, veri_5]
     if: "!failure() && !cancelled() && needs.boyut.result == 'success'"
     name: Yük (${{ needs.boyut.outputs.kullanici }} kullanıcı, ${{ needs.boyut.outputs.sure }} sn)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 345
     env:
       OLCEK_SATIR: ${{ needs.boyut.outputs.satir }}
@@ -433,7 +434,7 @@ jobs:
     needs: [boyut, veri_1, veri_2, veri_3, veri_4, veri_5, olcum, yuk]
     if: always() && needs.boyut.result == 'success'
     name: Büyük Yük Testi Özeti
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
