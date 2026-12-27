@@ -71,3 +71,12 @@ Hata payı büyük (±%50 sayılmalı): büyümenin 100.000 ile 1.000.000 satır
 - GitHub prova 1 (52096154089): üretim 11 / 11; ölçüm ve yük işleri başlamadan düştü — ubuntu-latest Ubuntu 26.04'e geçti, Playwright 1.56 desteklemiyor. olcek.yml ubuntu-24.04'e sabitlendi (ci.yml ve release.yml zaten sabitti).
 - GitHub prova 2 (52097084832, `veri=52096154089` ile hazır veri): ölçüm + devir 19 / 19, yük 59 / 59, özet ve hüküm yeşil.
 - Hız: GitHub'da yazım başına 6–8 ms işlemci (bu makinede 13,7–15,7). Bütçe eşiği 25 ms'nin çok altında → asıl koşu başlatıldı. Süre hesabı (ölçüm değil, ±%50): üretim ~5–6 saat, 2 parça; ölçüm ve yükle ~8–10 saat.
+
+## 27.12.2026 — asıl koşu 52097907989 (a2e879c18): üretim ve tek kullanıcı YEŞİL, yük başlamadan durdu
+- Üretim iki parçada bitti: 001 1.000.172, 002 120.263 para satırı; 16.068 + 12.677 sn. Parça 1 11 / 11, parça 2 12 / 12: kasa, banka ve 118 banka hesabı defterle kuruşu kuruşuna aynı; 670.006 izli yazımın her biri veri tabanında bir kez (eksik, çift, fazla 0).
+- Tek kullanıcı + yıl sonu devri 19 / 19, 5xx yanıt 0. Yazımlardan ve devirden sonra program = defter, Mutabakat Testi iki şirkette de TAMAM, yedekler sağlam.
+- Süreler (1.000.172 satır, tek kullanıcı): açılış 77 sn · Cari Listesi 3,6 sn (ikinci 1,0) · cari arama 0,12 sn · Banka Hareketleri 0,1–0,5 sn · kayıt 0,05–1,4 sn · elle yedek 16,5 sn · Kasa (bu yıl) 15,8 sn, yanıt 206 MB
+  · Gelir Tablosu 11,4 · Bilanço 19,2 · Cari Mizanı 10 · Mizan 17 · Yevmiye 12–18 · Kasa Hareketleri 12–18,5 · Banka Hareketleri raporu 4–15 · Defter Mutabakatı 59 · Mutabakat Testi 46 sn. Raporların çoğu sürerken sunucu başka isteğe yanıt vermiyor (donma = raporun süresi).
+- Devir: 001 KDV mahsubu 154 sn, ön denetim 51 sn, devir 456 sn (bütçe 600); en yüksek bellek 6,8 GB. Devirden sonra açılış 30 sn, Mutabakat Testi 0,7 sn.
+- Yük işi 5. dakikada durdu (iş 161279885638): "001: yük için veri eksik (… ürün 0)". NEDEN ARAÇTA, üründe değil: hazırlık ilk 200 stok kalemini istiyordu; liste ada göre sıralı, bu büyüklükte ilk 1.000 kalemin hepsi hizmet. Gerçek programda yeniden üretildi (300 hizmet + 5 ürün: 200 kalemde ürün 0, 5.000 kalemde 5). Provada 100 kalem olduğu için görülmedi.
+  Düzeltme: 5.000 kalem istenir. Hazır veriyle yeniden koşulur (`veri=52097907989`); tek kullanıcı ölçümü de ikinci kez alınır.

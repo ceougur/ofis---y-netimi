@@ -148,7 +148,8 @@ async function level(users, info) {
     const banks = program.banks;
     const want = beklenen(info.sirketler[code]);
     const accounts = (unwrap(await admin.get(at("/api/workspace/accounts?status=all&limit=5000", id))).accounts || []).filter(account => !account.deletedAt);
-    const items = (unwrap(await admin.get(at("/api/workspace/stock?limit=200", id))).items || []).filter(item => item.kind === "product" && !item.deletedAt);
+    // Liste ada göre sıralı: 1.000.000 satırlık veride ilk 1.000 kalemin hepsi hizmettir (koşu 52097907989 burada durdu), sınır programın en çok verdiği 5.000.
+    const items = (unwrap(await admin.get(at("/api/workspace/stock?limit=5000", id))).items || []).filter(item => item.kind === "product" && !item.deletedAt);
     const demand = banks.filter(bank => bank.kind === "demand" && bank.status === "active");
     ctx[code] = {
       id,
