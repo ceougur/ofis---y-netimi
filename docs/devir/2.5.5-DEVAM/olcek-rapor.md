@@ -1,0 +1,67 @@
+# Büyük yük testi — rapor (30 kullanıcı, 1.000.000 para satırı; GitHub'da)
+
+Dal `claude/ajan-255-olcek`, taban dd33ef06f. Ürün kodu değişmedi; ci.yml, uzun-dogrulama.yml, windows.yml, release.yml değişmedi. Tasarım ve kabul ölçütleri: `olcek-tasarim.md`. Kanıt: `docs/kanit/2026-12-25/olcek-255/`.
+
+## Sonuç
+- Araç ve iş akışı hazır; 10.000 satırlık prova iki parçada üretimle baştan sona yeşil. GitHub'da henüz KOŞMADI (dala gönderme ana oturumda).
+- 1.000.000 satır için hesap: en az 3 parça, bütün zincir ~14 saat (18 saatin altında; hesap, ölçüm değil — aşağıda).
+- Asıl koşuda yük aşamasının çok yavaş geçmesi beklenir: 100.000 satırda 30 kullanıcıda bir işlemin ortancası 5–6 sn çıktı (Bulgular 1).
+
+## GitHub'da koşturma
+`claude/ajan-255-olcek-kos` dalına bu dalın son commit'i üstüne iki boş commit (`git commit --allow-empty`), ayrı ayrı gönderilir; ikincisi birincinin sonucu okunduktan SONRA. Commit sonuna her zamanki iki satır eklenir.
+1. Prova: `2.5.5 ölçek: prova [olcek satir=10000 kullanici=30 sure=60]`
+2. Asıl: `2.5.5 ölçek: asıl koşu [olcek satir=1000000 kullanici=30 sure=1200]`
+
+Etiketsiz gönderim koşuyu başlatmaz. Provada bakılacak sayı: "Veri üretimi" günlüğünde 001 için "yazım başına … ms işlemci". Burada 13,7–15,7 ms. 25 ms'yi aşarsa beş parça yetmeyebilir ve zincir 18 saati geçer; asıl koşu başlatılmadan kullanıcıya söylenmeli.
+Düşen parça GitHub'da "Re-run failed jobs" ile bir önceki parçanın verisinden sürer (veri artifact'ı 5 gün durur).
+
+## DENENEN
+Bütün koşular bu makinede, Node 22.23.5; komutlar kanıt kayıtlarının `komut` alanında.
+| Koşu | Commit | Sonuç |
+|---|---|---|
+| 10.000 satır, 1. parça (süre dolunca durdu, 2.259 satır), sıkıştır → aç → 2. parça (10.442 satır) | e00255c | 9/9 ve 12/12 |
+| Tek kullanıcılı ölçümler + iki şirkette yıl sonu devri | e00255c | 19/19, ölçülemeyen satır 0 |
+| 30 kullanıcı, 60 sn, 3 Chromium penceresi, otomatik + elle yedek yük altında | e00255c | 56/56; 5xx 0, kopan 0 |
+| Özet tablo + kapı (`kanit.mjs kapi`) | e00255c | GEÇTİ |
+| 100.000 satır üretimi, tek parça | e00255c | 11/11; 100.602 + 13.654 satır, üretim 1.796 sn |
+| 100.000 satır, iki parçada (önceki karışım) | 044da41 | 9/9 ve 10/10 |
+| 100.000 satırda tek kullanıcılı ölçüm + devir (önceki karışım) | f323136 | 19/19, ölçülemeyen 0 |
+| 100.000 satırda 20 ve 30 kullanıcı, 180 sn (önceki karışım) | c9ec911 + 3 değişmiş dosya | 112/112 |
+| Aracın dişi: temiz kopya | f323136 | 8/8 yeşil |
+| (a) deftere +1 kuruş | f323136 | KIRMIZI: 001 Kasa farkı −0,01 |
+| (b) bir yazımı veri tabanından silme | f323136 | KIRMIZI: eksik 1, Kasa farkı −564,49 |
+| (c) sunucu bir isteğe 500 | f323136 | KIRMIZI: "beklenmeyen yanıt 500" |
+| Kaynak tarayan beş test | son dosyalar | 94/94, çıkış 0 |
+| olcek.yml YAML ayrıştırması; boyut etiketi okuma (geçerli, etiketsiz, komut gömülü, eksik) | e00255c | geçerli olan okundu, üçü çıkış 1 |
+
+Provanın iki gerçek kırmızısı araçtandı, düzeltildi: (1) tarayıcı gerçek tarihle, sunucu sahte iş günüyle çalışınca form "ileri tarih" reddi verdi → tarayıcının takvimi eşitlendi; (2) başkasının kaydı, liste yenilenene kadar en yeni 50 satırın gerisine düştüğü hâlde "görünmedi" sayılıyordu → İşlem No'yla dört hâl okunur (tasarım D8 notu). İkinci düzeltmenin kırmızısı `100bin-ve-bozma/100bin-yuk.log` kaydında, nedeni `100bin-yuk-profil.json`'da (sunucu listesinde 133. sıra).
+
+## Süre hesabı
+Ölçülen: yazım başına sunucu işlemcisi 100.000 satıra giderken 13,7 ms'den 41,4 ms'ye çıkıyor (`100bin-ve-bozma/100bin-veri.log`). Sunucu tek iş parçacığında; eşzamanlı istek artırmak hızlandırmıyor.
+| | Değer | Nasıl |
+|---|---|---|
+| Gereken yazım | 001 ~599.000, 002 ~72.000 | istek başına 1,67 para satırı (ölçüldü) |
+| 1.000.000'a giderken ortalama | ~56 ms / yazım | hesap: sabit ~12,5 + hesap toplama ~13 + cari açılış sorgusu ~14 + öbür büyüyenler ~11, %10 pay; bileşenler 60.000 satırda sorgu sorgu ölçüldü |
+| Üretim | ~10 saat | 671.000 yazım |
+| Parça | 3 (iş akışında en çok 5) | parça başına 270 dk üretim bütçesi, ~10 dk'sı açılış ve sınama |
+| Zincir | ~14 saat | + parça başına ~45 dk (kurulum, son denetim, sıkıştırma, aktarma) + ölçüm ve yük (paralel) ~1,5 saat |
+| Veri | ~3 GB, sıkışmış ~0,6 GB | 100.000 satırda 318 MB; zstd -6 ile 5,3 kat (ölçüldü) |
+
+Hata payı büyük (±%50 sayılmalı): büyümenin 100.000 ile 1.000.000 satır arasında doğrusal gittiği varsayıldı. Beş parça ~21 saat üretime yeter; üç parçada bitmezse zincir 18 saati geçer.
+İlk karışım (iki banka hesabı, ağırlıklı cari tahsilat) 28 saat ve üstü çıkıyordu; satır sayısı küçültülmeden hesap sayısı ve işlem payları değiştirildi (tasarım §2).
+
+## Bulgular (ürün; düzeltilmedi, ana oturum bakar)
+1. **30 kullanıcıda 100.000 satır yavaş.** 20 kullanıcıda ortanca 4,9 sn / p95 11,9 sn, 30 kullanıcıda 5,9 / 15,2 sn; olay döngüsü en çok 13 sn durdu; ekranda kaydedilen masraf 14–28 sn'de, başkasının kaydı bir kez 62 sn'de listede göründü. 2.3.0'ın aynı büyüklükteki notu: 20 kullanıcıda yazım p95 ~1,5–1,8 sn. Veri karışımı farklı (Kasa satırı ve cari sayısı), aynı veride eski kodla KARŞILAŞTIRILMADI; gerileme olup olmadığı bilinmiyor. Sunucu profili: zamanın büyük bölümü rapor açma ve değişiklikten sonra yenilenen Cari Listesi'nde (`100bin-yuk-profil.json`). Yeniden üretim: `node tools/olcek-veri.mjs --klasor <k> --satir 100000 --sure-dk 90`, sonra `node tools/olcek-210.mjs --klasor <k> --kullanici 20,30 --sure 180 --profil --json <dosya>`.
+2. **1.000.000 satırda donmalar (kopyayla çoğaltılmış veri, yalnız ön bilgi; `1milyon-kopya-olcum.log`).** Açılış 365–381 sn, Mutabakat Testi 143 sn, Cari Listesi ilk açılış 37 sn, mizan 57 sn, Gelir Tablosu 47 sn, süreç belleği 7,6 GB (Gelir Tablosu'nda 9,8 GB). Koşucuda 16 GB var; yükte Chromium'la birlikte bellek yetmeyebilir.
+3. **Cari kartının açılış sorgusu yanlış dizini seçiyor.** `server/routes/accounts.mjs` openingEntryOf: `account_id = ? AND … source = ''` sorgusu cari dizini yerine `idx_account_entries_source` ile bütün elle girilmiş hareketleri geziyor (EXPLAIN çıktısı görüldü; 66.000 satırda 13 ms, 1.000.000'da ~60–150 ms). Her cari kaydında ve faturada çalışır. `stock_moves(account_id)` dizini de yok.
+4. 100.000 satırda "Sırayla Mahsup Et" 19 sn sürdü, olay döngüsünü en çok 3,1 sn tuttu; Mutabakat Testi 5,2 sn boyunca tuttu.
+
+100.000 satırda devir (001): ön denetim 7,1 sn + devir 40 sn; bütçe 10 dk.
+
+## DENENMEYEN
+- GitHub koşusu; 1.000.000 satır API üretimi, o veride devir ve 30 kullanıcı; koşucuda disk ve bellek yeterliliği; artifact taşıma ve zstd adımı (bu makinede zstd yok, aynı düzen gzip ile denendi).
+- Node 24 (iş akışı 24 kullanır). Tam `npm test` koşulmadı.
+- Lisanslı kurulum, servis yöneticisi, gerçek yedek zamanlayıcısı (tasarım §4).
+
+## SONRAKİ SÜRÜME
+- Bulgu 3 (dizin) ve hesap toplamının saklanması: milisaniye düzeyinde, yalnız çok büyük veride duyulur.
