@@ -1,0 +1,4 @@
+(node:23989) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+temiz tohum 2567 {"dizi":230,"cokKart":210,"kesen":111,"cokKesen":96,"parali":133,"paraliCokKesen":60,"kurus":109,"s206":0,"s206Kart":0,"karsilastirilmayan":0,"kalanAsan":0,"fark":0}
+cikis 0
