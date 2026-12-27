@@ -135,7 +135,12 @@ describe("DZ1 M2 / M4 — 2.5.2'nin SAKLI Devir Raporu okunurken Türkçe (ekran
     assert.deepEqual(report.readableStoredReport(out), out, "çevrilmiş rapor ikinci kez aynen (yeni sürümün raporu)");
     // 2.5.2 report.mjs'in bağ satırı biçimi (kaynaktan: `${link.tablo} ${link.satir} (gün) → …`); bu veride bağ satırı oluşmadığından yalnız saf işlevde.
     const bag = { rows: [["Listeler", "Bağı Arşiv Başvurusuna Çevrilen Ödeme", "account_entries ae-1 (20.12.2026) → 2026 Arşivi F-1 (05.12.2026)", "", "", ""]] };
-    assert.equal(report.readableStoredReport(bag).rows[0][2], "Cari Hareketleri ae-1 (20.12.2026) → 2026 Arşivi F-1 (05.12.2026)");
+    assert.equal(report.readableStoredReport(bag).rows[0][2], "Cari Hareketleri (20.12.2026) → 2026 Arşivi F-1 (05.12.2026)");
+    // 2.5.7 (plan §4 D9): satırın ve yeni hedefin iç kimliği de yazılmaz; ikinci okuma aynı.
+    const kalem = { rows: [["Listeler", "Bağı Açık Kaleme Yönelen Ödeme", "invoice_offsets ioff-1 (20.01.2027) → devir-2026-kalem-inv:invoice-1", "", "", ""]] };
+    const kalemOku = report.readableStoredReport(kalem);
+    assert.equal(kalemOku.rows[0][2], "Fatura Mahsupları (20.01.2027) → Devreden Açık Kalem");
+    assert.deepEqual(report.readableStoredReport(kalemOku), kalemOku);
     // Kodlu ürünün satırı ve kullanıcının kodu (iç kimlik biçiminde değilse) aynen.
     const kodlu = { rows: [["Modüller", "Stok · stock-1", "X — 1 Adet", "1,00 TL", "1,00 TL", "0,00 TL"]] };
     assert.deepEqual(report.readableStoredReport(kodlu), kodlu);
