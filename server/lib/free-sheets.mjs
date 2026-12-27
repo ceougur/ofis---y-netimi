@@ -779,6 +779,9 @@ export function createFreeSheets({ store, audit, dataset, trash = null }) {
     return summary ? headersOf(columnsOf(requireSheet(summary.id))) : null;
   };
 
+  /** Serbest sayfa satırının bugünkü sekmesi; satır ya da sayfa silinmişse boş. */
+  const tabOf = caseKey => store.get("SELECT s.name FROM free_rows r JOIN free_sheets s ON s.id = r.sheet_id WHERE r.id = ? AND s.dataset_key = ? AND s.deleted_at IS NULL", String(caseKey || "").slice(FREE_PREFIX.length), current())?.name || "";
+
   // Oturum silinince serbest sayfaları da silinir.
   function purgeSession(datasetKey) {
     const ids = store.all("SELECT id FROM free_sheets WHERE dataset_key = ?", datasetKey).map(item => item.id);
@@ -800,5 +803,5 @@ export function createFreeSheets({ store, audit, dataset, trash = null }) {
     return `${row.sheets}|${row.cells}`;
   };
 
-  return { list, detail, viewRows, tabs, create, importSheet, rename, remove, restore, restoreRow, restoreColumn, restoreSheet, deletedSheets, setCells, renameColumn, addColumns, deleteColumn, addRows, deleteRow, fill, totals, undo, isFreeKey, setByField, addRecord, rawByKey, rowIsEmpty, columnIsEmpty, headersByName, purgeSession, fingerprint };
+  return { list, detail, viewRows, tabs, create, importSheet, rename, remove, restore, restoreRow, restoreColumn, restoreSheet, deletedSheets, setCells, renameColumn, addColumns, deleteColumn, addRows, deleteRow, fill, totals, undo, isFreeKey, setByField, addRecord, rawByKey, rowIsEmpty, columnIsEmpty, headersByName, tabOf, purgeSession, fingerprint };
 }

@@ -2021,7 +2021,7 @@ export const MIGRATIONS = [
   },
   {
     version: 70,
-    name: "v2.5.7 Hata Kaydı (error_log; yalnız ekleyici)",
+    name: "v2.5.7 Hata Kaydı, görevin sayfası (error_log, tasks.case_source / case_tab; yalnız ekleyici)",
     up(store) {
       // 2.5.7 — sürümün bütün paketlerinin alanları TEK adımda (docs/devir/2.5.7-KOD-GOREVI.md §3); her paket kendi bölümünü aşağıya ekler. Hiçbir satır doldurulmaz, eski satırlar
       // bugünkü sayıları verir. Eşgüçlü.
@@ -2054,6 +2054,11 @@ export const MIGRATIONS = [
           CREATE INDEX IF NOT EXISTS idx_error_log_last ON error_log(last_at);
           CREATE INDEX IF NOT EXISTS idx_trash_ref ON trash(ref);
         `);
+        // P5 1.8 Görevin Kayda Git'i: aynı Dosya No ofisin iki sayfasında iki ayrı kişinin olabilir; görev verildiği sayfanın anahtarını ve sekmenin asıl adını taşır. Eski görevde boş.
+        if (store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'tasks'")) {
+          addColumn(store, "tasks", "case_source", "TEXT NOT NULL DEFAULT ''");
+          addColumn(store, "tasks", "case_tab", "TEXT NOT NULL DEFAULT ''");
+        }
       });
     },
   },

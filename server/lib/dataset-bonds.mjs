@@ -446,14 +446,14 @@ const personName = (values, layout) => (layout.parts ? layout.parts.map(column =
 
 // ---------- Bağlı tablolar ----------
 // kind: uyarıda sayılan tür (null: taşınır ama sayılmaz — sohbet bağlantısı, eski mesaj). scope: anahtarın veri sayfasına bağlandığı kolon (yoksa
-// anahtar şirket genelidir). live: sayılan satırın koşulu (silinmişler taşınır, sayılmaz). guard: hedefte aynısı varsa taşınmaz (üzerine yazılmaz).
+// anahtar şirket genelidir). loose: sayfası yazılmamış (eski) satır her sayfada sayılır ve taşınır. live: sayılan satırın koşulu (silinmişler taşınır, sayılmaz). guard: hedefte aynısı varsa taşınmaz (üzerine yazılmaz).
 export const BOND_TABLES = Object.freeze([
   { table: "payments", kind: "payment", money: true },
   { table: "notes", kind: "note" },
   { table: "case_notes", kind: "note", unique: true },
   { table: "phones", kind: "phone" },
   { table: "liens", kind: "lien" },
-  { table: "tasks", kind: "task" },
+  { table: "tasks", kind: "task", scope: "case_source", loose: true },
   { table: "case_documents", kind: "document", live: "deleted_at IS NULL" },
   { table: "overrides", kind: "override", scope: "source_name", unique: true },
   { table: "deleted_records", kind: "deleted", scope: "source_name", unique: true },
@@ -500,7 +500,7 @@ export function unmatchedSentence(summary, { sync = false, removal = false } = {
  */
 export function createBondStore({ store, datasetKey, setting, bank = null }) {
   const scopeArgs = spec => (spec.scope ? [datasetKey] : []);
-  const scopeSql = spec => (spec.scope ? ` AND ${spec.scope} = ?` : "");
+  const scopeSql = spec => (spec.scope ? (spec.loose ? ` AND ${spec.scope} IN (?, '')` : ` AND ${spec.scope} = ?`) : "");
   const indexed = new Set(["payments", "notes", "case_notes", "phones", "liens", "case_documents", "overrides", "deleted_records", "accounts", "plans"]);
   const json = key => {
     try {

@@ -52,7 +52,7 @@
     const target = state?.sessions.find(item => item.key === key);
     if (reveal?.caseKey && !target) {
       // Uyarının sayfası silinmiş (başka bir yönetici, başka bilgisayar): kayıt açık sayfada aranmaz, takvim yenilenir.
-      HOF.toast("Bu uyarının sayfası silinmiş; uyarı listeden kaldırılıyor.", { type: "warn" });
+      HOF.toast(reveal.gone || "Bu uyarının sayfası silinmiş; uyarı listeden kaldırılıyor.", { type: "warn" });
       HOF.emit("dues:refresh");
       load().catch(() => {});
       return;

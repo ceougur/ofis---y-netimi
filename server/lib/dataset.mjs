@@ -682,6 +682,26 @@ export function createDatasetService({ store, audit, readGoogleSheet, bumpClient
     for (const [original, shown] of Object.entries(alias)) if (shown === top && !original.includes(TAB_SEP)) return [original, ...rest].join(TAB_SEP);
     return name;
   }
+  /**
+   * Görevin kaydı bugün nerede (2.5.7 1.8): sayfası silinmişse { deleted }, kayıt o sayfada yoksa { missing }, varsa görünen sekme adı. Kayıt yazıldığı sekmede değilse
+   * (sekmenin adı değişmiş ya da kayıt taşınmış) sayfada tek satırdaysa o satırın sekmesi; birden çok satırdaysa hangisi olduğu bilinmez → missing.
+   */
+  function placeOf(datasetKey, caseKey, tab) {
+    if (!knownKey(datasetKey)) return { deleted: true };
+    return withKey(datasetKey, () => {
+      if (freeProvider?.isFreeKey?.(caseKey)) {
+        const sheet = freeProvider.tabOf(caseKey);
+        return sheet ? { tab: sheet } : { missing: true };
+      }
+      if (!hasRecord(caseKey) || store.get("SELECT 1 AS found FROM deleted_records WHERE source_name = ? AND case_key = ?", datasetKey, caseKey)) return { missing: true };
+      const { alias, hidden } = tabSettings();
+      const found = store.all("SELECT tab FROM dataset_rows WHERE dataset_key = ? AND case_key = ?", datasetKey, caseKey).map(row => row.tab);
+      const here = found.filter(name => name === tab);
+      if (found.length > 1 && here.length !== 1) return { missing: true };
+      const place = here.length || !found.length ? tab : found[0];
+      return isHiddenTab(place, hidden) ? { missing: true } : { tab: displayTab(place, alias) };
+    });
+  }
   // Verinin (gizliler dahil) sekme adları: asıl ve görünen hâlleriyle (ad çakışması denetimi için).
   function tabNamesInUse() {
     const { alias } = tabSettings();
@@ -1981,7 +2001,7 @@ export function createDatasetService({ store, audit, readGoogleSheet, bumpClient
   return {
     view, summary, info, stage, commit, sync, unlink, remove, missingRows, resolveMissing, adoptLegacySheetUrl, hasData, start, stop, invalidate, onChange, identity, pinLegacyIdentity,
     sessions, selectSession, renameSession, deleteSession, currentKey: activeKey, settingKey: name => sk(name), withKey, setFreeProvider, dataTabs, baseValue, unflag, hasRecord, liveKey,
-    renameTab, hideTab, unhideTab, hiddenTabs, originalTab,
+    renameTab, hideTab, unhideTab, hiddenTabs, originalTab, placeOf,
     addColumn, hideColumn, unhideColumn, hiddenColumns, layoutTab, columnLayout: readLayout,
     setColumnOrder, nameField, recordNames,
   };
