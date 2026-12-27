@@ -1,0 +1,21 @@
+== e2e-not-yaris: 1 döküm, 111 tablo, 88 satır, fark 0
+== run: 9 döküm, 1167 tablo, 1293 satır, fark 1
+    01-destekofis-e2e-.json data/destekofis.sqlite audit_events 68 68 farklı satır 1 [(66, {'entity_id': ('LIS-20261227-D579DE57', 'LIS-20261227-9EFEAAD6')})]
+== senaryo-211: 1 döküm, 111 tablo, 548 satır, fark 0
+== senaryo-222: 1 döküm, 111 tablo, 248 satır, fark 0
+== senaryo-alacak-nedeni-255: 4 döküm, 500 tablo, 307 satır, fark 1
+    02-destekofis-test-.json data/destekofis.sqlite devir_history 2 2 farklı satır 2 [(0, {'data': ('-1{}|eJyVjr0KwkAQhN9l613YW+<k1>+<k2>/34ddjNGOJ7OwuL5G7N+TdC0HcK84bYhLXh/APhSQtg=', '-1{}|<k1>/QDBs8fSw9btQkFaqCKI+<k2>+<k3>/iasXzM0bYewfHD5IL/xfAFU6UHX')}), (1, {'account_id': ('<k3>', '<k4>'), 'data': ('-1{}|eJyVj81KBEEMhN8l5w4k/<k4>++0dKTrWrhljl4a+<k5>+O4xn0O/27MBl4ej5bspG+<k6>=', '-1{}|<k5>/<k6>/<k7>/<k8>=')})]
+== senaryo-banka-210: 2 döküm, 498 tablo, 934 satır, fark 2
+    00-destekofis-banka-210-.json data/destekofis.sqlite settings 24 24 farklı satır 1 [(6, {'value': ('{"companies":[{"id":"sirket-001","code":"001","name":"Şirket 1","dir":"","createdAt":"<an>","createdBy":""},{"id":"<k2>","code":"002","name":"İkinci Şirket","dir":"sirketler/002","createdAt":"<an>","createdBy":"<k0>"},{"id":"<k1>","code":"003","name":"Kabul Şirketi","dir":"sirketler/003","createdAt":"<an>","createdBy":"<k0>"},{"id":"<k3>","code":"004","name":"Rapor Şirketi","dir":"sirketler/004","createdAt":"<an>","createdBy":"<k0>"}]}', '{"companies":[{"id":"sirket-001","code":"001","name":"Şirket 1","dir":"","createdAt":"<an>","createdBy":""},{"id":"<k3>","code":"002","name":"İkinci Şirket","dir":"sirketler/002","createdAt":"<an>","createdBy":"<k0>"},{"id":"<k1>","code":"0
+    00-destekofis-banka-210-.json data/sirketler/003/destekofis.sqlite trash 3 3 farklı satır 1 [(0, {'payload_json': ('{"invoice":{"id":"<k1>","kind":"sale","scenario":"service_sale","status":"cancelled","series":"FIS","year":2026,"seq":4,"number":"<k2>","ettn":"<k3>","issue_date":"2026-10-08","issue_time":"09:03","account_id":"<k4>","party_json":"{\\"id\\":\\"<k4>\\",\\"name\\":\\"ABC Ltd.\\",\\"partyKind\\":\\"person\\",\\"firstName\\":\\"ABC\\",\\"familyName\\":\\"Ltd.\\",\\"taxNo\\":\\"\\",\\"taxOffice\\":\\"\\",\\"mersisNo\\":\\"\\",\\"tradeRegistry\\":\\"\\",\\"address\\":\\"\\",\\"district\\":\\"\\",\\"city\\":\\"\\",\\"postalCode\\":\\"\\",\\"country\\":\\"Türkiye\\",\\"phone\\":\\"\\",\\"email\\":\\"\\",\\"website\\":\\"\\",\\"iban\\":\\"\\",\\"eInvoice\\":false,\\"eAlias\\":
+== senaryo-cari-243: 1 döküm, 111 tablo, 119 satır, fark 0
+== senaryo-dokunmadan-fatura: 5 döküm, 815 tablo, 911 satır, fark 1
+    02-d4a1-devirli-.json data/destekofis.sqlite devir_history 1 1 farklı satır 1 [(0, {'data': ('-1{}|<k1>+<k2>+<k3>/bsj49f02rGWpSsgIh+PJsxf+<k4>==', '-1{}|<k1>+O+<k2>/ZyEo0k6JkpRq1pU/<k3>/<k4>=')})]
+== senaryo-dokunmadan-genel: 1 döküm, 296 tablo, 457 satır, fark 0
+== senaryo-dokunmadan-para: 1 döküm, 111 tablo, 1636 satır, fark 0
+== senaryo-ekran-254: 1 döküm, 333 tablo, 391 satır, fark 1
+    00-destekofis-ekran254-.json data/destekofis.sqlite settings 72 72 farklı satır 11 [(19, {'value': ('dataset://oturum-<k5>', 'dataset://oturum-<k4>')}), (26, {'value': ('Dosya Listesi.xlsx', 'İş Listesi.xlsx')})]
+== senaryo-gider-odemesi-255: 2 döküm, 111 tablo, 283 satır, fark 0
+== senaryo-gunluk-255: 6 döküm, 666 tablo, 425 satır, fark 0
+== senaryo-whatsapp-gonder-248: 3 döküm, 111 tablo, 1069 satır, fark 0
+TOPLAM 5052 tablo 8709 satır

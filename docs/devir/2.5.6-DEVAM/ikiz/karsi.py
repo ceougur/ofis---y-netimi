@@ -2,6 +2,9 @@ import json,re,sys,os,glob
 D='/root/destek-ortam/ana-ekran/ikiz/ekran'
 KIM=re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|\b[A-Za-z]{0,12}_?[0-9a-f]{12,}\b|\b[A-Za-z0-9_-]{22,}\b')
 AN=re.compile(r'\d{4}-\d\d-\d\d[T ]\d\d:\d\d(:\d\d(\.\d+)?)?(Z|[+-]\d\d:\d\d)?|\b1[6-9]\d{11}\b')
+def on(s):
+    for a,b in RAST: s=a.sub(b,s)
+    return s
 def norm(t):
     m={}
     def f(s):
@@ -10,8 +13,22 @@ def norm(t):
             x=x[0]
             if not re.search(r'\d',x): return x
             return '<k%d>'%m.setdefault(x,len(m))
-        return KIM.sub(g,s)
+        return KIM.sub(g,on(s))
     return [ {k:(f(v) if isinstance(v,str) else ('<an>' if isinstance(v,(int,float)) and 1.6e12<v<2e12 else v)) for k,v in r.items()} for r in t]
+RAST=[(re.compile(r'DEN-\d{8}-[0-9A-F]{8}'),'<deneme>'),(re.compile(r'"sig":"[^"]*"'),'"sig":"<imza>"'),(re.compile(r'sb1:[A-Za-z0-9+/=_-]+'),'<mühür>'),(re.compile(r'"lineKey":"k[0-9a-z]+"'),'"lineKey":"<r>"'),(re.compile(r'\bwa-[0-9a-z]{8}\b'),'<yığın>'),(re.compile(r'(devir-\d{4})-[0-9a-f]{8}'),r'\1-<r>')]
+SAY={}
+def suz(P,t):
+    o=[]
+    for r in P:
+        r=dict(r)
+        for k,v in r.items():
+            if isinstance(v,str):
+                for a,b in RAST: v=a.sub(b,v)
+                if v in('2.5.5','2.5.6') and t=='settings': v='<sürüm>'
+                r[k]=v
+        if t=='invoices' and 'issue_time' in r: r['issue_time']='<saat>'
+        o.append(r)
+    return sorted(o,key=lambda r:str(r.get('key'))) if t=='settings' else o
 topT=topS=0
 for s in (sys.argv[1:] or sorted(os.listdir(D))):
     e=sorted(os.path.basename(x) for x in glob.glob(f'{D}/{s}/eski/*.json')); y=sorted(os.path.basename(x) for x in glob.glob(f'{D}/{s}/yeni/*.json'))
@@ -30,7 +47,7 @@ for s in (sys.argv[1:] or sorted(os.listdir(D))):
                     if p!=q: fark.append((f,db,t,str(p)[:80],str(q)[:80]))
                     continue
                 sat+=len(p)
-                P,Q=norm(p),norm(q)
+                P,Q=(suz(norm(sorted(x,key=lambda r:str(r.get('key')))) if t=='settings' else norm(x),t) for x in (p,q))
                 if P!=Q:
                     if sorted(json.dumps(r,sort_keys=True) for r in P)==sorted(json.dumps(r,sort_keys=True) for r in Q): fark.append((f,db,t,'YALNIZ SIRA',len(P))); continue
                     n=[(i,{k:(P[i].get(k),Q[i].get(k)) for k in P[i] if P[i].get(k)!=Q[i].get(k)}) for i in range(min(len(P),len(Q))) if P[i]!=Q[i]]
