@@ -360,7 +360,7 @@ describe("2.5.7 K1 — silme kaydı ve geçmiş", () => {
     assert.notEqual(iptal.batch.id, batch.id);
     const satirlar = (await page("type=silmeler&q=Kimlik")).rows;
     assert.deepEqual(satirlar.map(row => [row.actorName, row.batch?.count || 1]).sort(), [["Selin Ak", 1], [satirlar.find(row => row.batch).actorName, 3]].sort());
-    server.app.store.run("UPDATE audit_events SET created_at = '2026-12-26T13:00:00.000Z' WHERE instr(payload_json, ?) > 0", batch.id);
+    server.app.store.run("UPDATE audit_events SET created_at = ? WHERE instr(payload_json, ?) > 0", new Date("2026-12-26T13:30:00").toISOString(), batch.id); // yerel saat; şimdi 14.32
     const gec = await must("geç", admin.post(`${W}/invoices/bulk-delete`, { ids: b.slice(4), force: true, batch }));
     assert.notEqual(gec.batch.id, batch.id);
   });
