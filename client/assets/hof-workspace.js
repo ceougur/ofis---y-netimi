@@ -356,6 +356,7 @@
           const result = await HOF.api(caseUrl(selected.key, "liens"), { method: "POST", body: data });
           HOF.toast(`Haciz kaydedildi. Düşüm tarihi: ${HOF.formatDate(result.expiresAt)}`, { type: "success" });
           afterCaseChange();
+          refreshBadges();
         },
       });
     },
@@ -1411,6 +1412,7 @@
         const result = await HOF.api(`/api/workspace/${HISTORY_PATH[item.type]}/${encodeURIComponent(item.id)}`, { method: "PUT", body: data });
         HOF.toast(item.type === "lien" ? `Haciz düzeltildi. Düşüm tarihi: ${HOF.formatDate(result.expiresAt)}` : `${HISTORY_LABEL[item.type]} düzeltildi.`, { type: "success" });
         afterCaseChange();
+        if (item.type === "lien") refreshBadges();
       },
     });
   }
@@ -1427,6 +1429,7 @@
       await HOF.api(`/api/workspace/${HISTORY_PATH[item.type]}/${encodeURIComponent(item.id)}`, { method: "DELETE" });
       HOF.toast(`${HISTORY_LABEL[item.type]} silindi.`, { type: "success" });
       afterCaseChange();
+      if (item.type === "lien") refreshBadges();
     } catch (error) {
       HOF.toastError(error);
     }

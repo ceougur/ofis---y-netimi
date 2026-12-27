@@ -129,6 +129,8 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
     }
     const needle = String(q || "").toLocaleLowerCase("tr-TR").trim();
     const totals = { count: 0, low: 0, out: 0, negative: 0, value: 0, services: 0 };
+    // Durum düğmelerinin ve göstergelerinin sayısı: arama ve kategori süzgecindeki bütün ürünlerden (Durum seçilince öbür durumlar 0 görünmesin). totals gösterilen listenindir.
+    const states = { low: 0, out: 0, negative: 0 };
     const categories = new Set();
     const out = [];
     for (const row of items) {
@@ -140,16 +142,21 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
       const service = row.kind === "service";
       // 2.4.3 (keşif B9): göstergeler ayrışık — her ürün tek göstergede: Kritik Seviyede (0 < miktar ≤ kritik), Tükenen (0), Eksi Stokta (< 0).
       // Önceden eksi ürün üçünde birden sayılıyordu. Dikkat isteyen ürünlerin listesi (sol menü rozeti, bildirim: alerts) eskisi gibi hepsini kapsar.
+      const isOut = !service && level.qty === 0;
+      const isNegative = !service && level.qty < 0;
+      if (level.state === "low") states.low += 1;
+      if (isOut) states.out += 1;
+      if (isNegative) states.negative += 1;
       if (state === "low" && level.state !== "low") continue;
-      if (state === "out" && (service || level.qty !== 0)) continue;
-      if (state === "negative" && (service || level.qty >= 0)) continue;
+      if (state === "out" && !isOut) continue;
+      if (state === "negative" && !isNegative) continue;
       if (state === "service" && !service) continue;
       if (state === "product" && service) continue;
       totals.count += 1;
       if (service) totals.services += 1;
       if (level.state === "low") totals.low += 1;
-      if (!service && level.qty === 0) totals.out += 1;
-      if (!service && level.qty < 0) totals.negative += 1;
+      if (isOut) totals.out += 1;
+      if (isNegative) totals.negative += 1;
       totals.value = roundMoney(totals.value + level.value);
       out.push({ id: row.id, kind: row.kind || "product", code: row.code, name: row.name, unit: unitLabel(row.unit), category: row.category, minQty: row.minQty, unitPrice: row.unitPrice, salePrice: row.salePrice || 0, vatRate: row.vatRate ?? null, note: row.note, ...level, lastMove: own.at(-1)?.date || "" });
     }
@@ -163,7 +170,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
     }[sort];
     // Kritik ürünler her sıralamada önce (göz önünde olsun).
     out.sort((a, b) => Number(b.low) - Number(a.low) || compare(a, b));
-    return { items: out, totals, categories: [...categories].sort(collator.compare), sort, canManage: canUser(user, "stock.manage"), canMove: canUser(user, "stock.move"), canSell: canUser(user, "stock.sell") || canUser(user, "stock.manage"), today: today() };
+    return { items: out, totals, states, categories: [...categories].sort(collator.compare), sort, canManage: canUser(user, "stock.manage"), canMove: canUser(user, "stock.move"), canSell: canUser(user, "stock.sell") || canUser(user, "stock.manage"), today: today() };
   }
 
   // Liste sayfa sayfa (limit/offset); toplamlar ve kategori listesi tüm süzgeç için.

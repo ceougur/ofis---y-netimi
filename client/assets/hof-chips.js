@@ -317,5 +317,5 @@
 
   HOF.onDom(paint);
   // width: süsün kolonda istediği ek yer (hof-grid.js otomatik genişliğe katar); key: genişliğin yeniden hesaplanma işareti.
-  HOF.chips = { tone: toneOf, initials, paint, width: column => DECOR_WIDTH[decorOf().columns.get(column)] || 0, key: () => decorOf().key };
+  HOF.chips = { tone: toneOf, initials, paint, width: column => DECOR_WIDTH[decorOf().columns.get(column)] || 0, bold: column => decorOf().split?.rest === column, key: () => decorOf().key };
 })();
