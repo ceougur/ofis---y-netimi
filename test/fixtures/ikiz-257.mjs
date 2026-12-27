@@ -25,15 +25,17 @@ const tl = minor => (minor / 100).toFixed(2);
  * çıkar (istisna değildir). Paket düzeltince yalnız "acik" satırı silinir, yol kendiliğinden kısa koşuya girer.
  */
 export const YOLLAR = {
-  "fatura-iptal": { hedef: "fatura", geri: "fatura-iptal", acik: "P3 — A41: kart, kart seçmeden alınan para ya da Alacak Yaz kadar da küçülür" },
-  "fatura-sil": { hedef: "fatura", geri: "fatura-sil", acik: "P3 — A41" },
+  "fatura-iptal": { hedef: "fatura", geri: "fatura-iptal" },
+  "fatura-sil": { hedef: "fatura", geri: "fatura-sil" },
   "tahsilat-sil": { hedef: "in", geri: "hareket-sil" },
   "alacak-sil": { hedef: "credit", geri: "hareket-sil" },
   "borc-sil": { hedef: "debt", geri: "hareket-sil" },
   "taksit-sil": { hazir: "kart", hedef: "taksit", geri: "taksit-sil" },
+  // Stoktan iade (faturasız, açık hesaba) kartı küçültür; silinince kart aynı taksitlere geri büyür.
+  "stok-iade-sil": { hazir: "kart", hedef: "stok-iade", geri: "stok-hareketi-sil" },
   "iade-iptal": { hazir: "fatura", hedef: "iade", geri: "fatura-iptal" },
   // Bir kısmı peşin, kalanı taksitli satış; iadenin parası nakit geri verilir; alış ve alıştan iade (2.5.6 listesi 1.4, 1.7: eski üreteç bunları üretmiyordu).
-  "pesin-taksitli-iptal": { hedef: "pesin-taksitli", geri: "fatura-iptal", acik: "P3 — A41" },
+  "pesin-taksitli-iptal": { hedef: "pesin-taksitli", geri: "fatura-iptal" },
   "nakit-iade-iptal": { hazir: "pesin-taksitli", hedef: "nakit-iade", geri: "fatura-iptal" },
   "alis-iptal": { hedef: "alis", geri: "fatura-iptal" },
   "alis-iade-iptal": { hazir: "alis", hedef: "alis-iade", geri: "fatura-iptal" },
@@ -149,6 +151,7 @@ async function taraf({ now, company = "" }) {
   };
   const adimlar = {
     satis,
+    "stok-iade": async (o, x, gun) => (await satis(o, x, gun, { kind: "in", reason: "return" })).moveId,
     kart: async (o, x, gun) => {
       await satis(o, x, gun, { installments: { count: x.n, firstDue: gun(x.ilk) } });
       const { plans } = await ok("cari oku", api.get(w(`accounts/${o.C}`)));
@@ -183,6 +186,7 @@ async function taraf({ now, company = "" }) {
     "fatura-iptal": id => ok("iptal", api.post(w(`invoices/${id}/cancel`), { reason: "İkiz", force: true, cashForce: true, stockForce: true })),
     "fatura-sil": id => ok("fatura sil", api.del(w(`invoices/${id}?cashForce=1&force=1&reason=%C4%B0kiz`))),
     "hareket-sil": (id, o) => ok("hareket sil", api.del(w(`accounts/${o.C}/entries/${id}?cashForce=1`))),
+    "stok-hareketi-sil": id => ok("stok hareketi sil", api.del(w(`stock/${T.item}/moves/${id}?cashForce=1&force=1`))),
     "taksit-sil": ({ plan, id }) => ok("taksit sil", api.del(w(`plans/${plan}/entries/${id}?cashForce=1`))),
     "cek-sil": id => ok("çek sil", api.del(w(`cheques/${id}?cashForce=1`))),
     "cek-geri": id => ok("çek geri al", api.post(w(`cheques/${id}/undo`), { cashForce: true, negativeOk: true })),
