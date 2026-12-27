@@ -1,0 +1,313 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "a41",
+ "bugun": "2026-10-15",
+ "aciklama": "A41 örnekleri",
+ "dayanak": "S-256-10, S151, S166, S255",
+ "adimlar": [
+  {
+   "id": "x1",
+   "islem": "cari_ac",
+   "ad": "A1",
+   "isim": "Deneme A1 Kişi",
+   "tarih": "2026-05-01"
+  },
+  {
+   "id": "x2",
+   "islem": "cari_ac",
+   "ad": "A2",
+   "isim": "Deneme A2 Kişi",
+   "tarih": "2026-05-01"
+  },
+  {
+   "id": "x3",
+   "islem": "cari_ac",
+   "ad": "A3",
+   "isim": "Deneme A3 Kişi",
+   "tarih": "2026-05-01"
+  },
+  {
+   "id": "x4",
+   "islem": "cari_ac",
+   "ad": "B1",
+   "isim": "Deneme B1 Kişi",
+   "tarih": "2026-05-01"
+  },
+  {
+   "id": "x5",
+   "islem": "cari_ac",
+   "ad": "B2",
+   "isim": "Deneme B2 Kişi",
+   "tarih": "2026-05-01"
+  },
+  {
+   "id": "x6",
+   "islem": "cari_ac",
+   "ad": "C1",
+   "isim": "Deneme C1 Kişi",
+   "tarih": "2026-05-01"
+  },
+  {
+   "id": "x7",
+   "islem": "cari_ac",
+   "ad": "D1",
+   "isim": "Deneme D1 Kişi",
+   "tarih": "2026-05-01"
+  },
+  {
+   "id": "x8",
+   "islem": "fatura",
+   "ad": "F1B1",
+   "cari": "B1",
+   "tarih": "2026-07-11",
+   "vade": "2026-12-10",
+   "tutar": "250",
+   "adet": 25
+  },
+  {
+   "id": "x9",
+   "islem": "fatura",
+   "ad": "F1B2",
+   "cari": "B2",
+   "tarih": "2026-07-11",
+   "vade": "2026-12-10",
+   "tutar": "250",
+   "adet": 25
+  },
+  {
+   "id": "x10",
+   "islem": "fatura",
+   "ad": "FC1",
+   "cari": "C1",
+   "tarih": "2026-07-11",
+   "tutar": "900"
+  },
+  {
+   "id": "x11",
+   "islem": "borc",
+   "cari": "D1",
+   "tutar": "400",
+   "tarih": "2026-07-11"
+  },
+  {
+   "id": "x12",
+   "islem": "fatura",
+   "ad": "F2B1",
+   "cari": "B1",
+   "tarih": "2026-07-20",
+   "vade": "2026-09-20",
+   "tutar": "250"
+  },
+  {
+   "id": "x13",
+   "islem": "fatura",
+   "ad": "F2B2",
+   "cari": "B2",
+   "tarih": "2026-07-20",
+   "vade": "2026-09-20",
+   "tutar": "250"
+  },
+  {
+   "id": "x14",
+   "islem": "kart_ac",
+   "ad": "KB1",
+   "cari": "B1",
+   "tutar": "300",
+   "taksit": 3,
+   "ilkVade": "2026-09-20",
+   "tarih": "2026-08-03",
+   "mevcut": true
+  },
+  {
+   "id": "x15",
+   "islem": "kart_ac",
+   "ad": "KB2",
+   "cari": "B2",
+   "tutar": "300",
+   "taksit": 3,
+   "ilkVade": "2026-09-20",
+   "tarih": "2026-08-03",
+   "mevcut": true
+  },
+  {
+   "id": "x16",
+   "islem": "kart_ac",
+   "ad": "KC1",
+   "cari": "C1",
+   "tutar": "900",
+   "taksit": 3,
+   "ilkVade": "2026-09-20",
+   "tarih": "2026-08-03",
+   "mevcut": true
+  },
+  {
+   "id": "x17",
+   "islem": "kart_ac",
+   "ad": "KD1",
+   "cari": "D1",
+   "tutar": "400",
+   "taksit": 2,
+   "ilkVade": "2026-09-20",
+   "tarih": "2026-08-03",
+   "mevcut": true
+  },
+  {
+   "id": "x18",
+   "islem": "stok_satis_taksit",
+   "ad": "KA1",
+   "cari": "A1",
+   "tutar": "1200",
+   "tarih": "2026-08-05",
+   "taksit": 6,
+   "ilkVade": "2026-09-05"
+  },
+  {
+   "id": "x19",
+   "islem": "stok_satis_taksit",
+   "ad": "KA2",
+   "cari": "A2",
+   "tutar": "1200",
+   "tarih": "2026-08-05",
+   "taksit": 6,
+   "ilkVade": "2026-09-05"
+  },
+  {
+   "id": "x20",
+   "islem": "stok_satis_taksit",
+   "ad": "KA3",
+   "cari": "A3",
+   "tutar": "1200",
+   "tarih": "2026-08-05",
+   "taksit": 6,
+   "ilkVade": "2026-09-05"
+  },
+  {
+   "id": "x21",
+   "islem": "iade",
+   "ad": "IB2",
+   "fatura": "F1B2",
+   "adet": 20,
+   "tarih": "2026-08-05"
+  },
+  {
+   "id": "x22",
+   "islem": "fatura",
+   "ad": "FD1",
+   "cari": "D1",
+   "tarih": "2026-08-10",
+   "tutar": "500"
+  },
+  {
+   "id": "x23",
+   "islem": "fatura",
+   "ad": "FA2",
+   "cari": "A2",
+   "tarih": "2026-08-20",
+   "vade": "2026-12-15",
+   "tutar": "300"
+  },
+  {
+   "id": "x24",
+   "islem": "tahsilat",
+   "cari": "B1",
+   "tutar": "100",
+   "tarih": "2026-09-13",
+   "fatura": "F1B1"
+  },
+  {
+   "id": "x25",
+   "islem": "tahsilat",
+   "cari": "B2",
+   "tutar": "100",
+   "tarih": "2026-09-13",
+   "fatura": "F1B2"
+  },
+  {
+   "id": "x26",
+   "islem": "kart_tahsilat",
+   "kayit": "KB1",
+   "tutar": "50",
+   "tarih": "2026-09-19"
+  },
+  {
+   "id": "x27",
+   "islem": "kart_tahsilat",
+   "kayit": "KB2",
+   "tutar": "50",
+   "tarih": "2026-09-19"
+  },
+  {
+   "id": "x28",
+   "islem": "tahsilat",
+   "cari": "A1",
+   "tutar": "350",
+   "tarih": "2026-09-20"
+  },
+  {
+   "id": "x29",
+   "islem": "tahsilat",
+   "cari": "A2",
+   "tutar": "350",
+   "tarih": "2026-09-20"
+  },
+  {
+   "id": "x30",
+   "islem": "tahsilat",
+   "cari": "A3",
+   "tutar": "350",
+   "tarih": "2026-09-20"
+  },
+  {
+   "id": "x31",
+   "islem": "tahsilat",
+   "cari": "C1",
+   "tutar": "500",
+   "tarih": "2026-09-21"
+  },
+  {
+   "id": "x32",
+   "islem": "tahsilat",
+   "cari": "D1",
+   "tutar": "400",
+   "tarih": "2026-09-21"
+  },
+  {
+   "id": "x33",
+   "islem": "stok_iade",
+   "cari": "A1",
+   "tutar": "100",
+   "tarih": "2026-10-10"
+  },
+  {
+   "id": "x34",
+   "islem": "stok_iade",
+   "cari": "C1",
+   "tutar": "100",
+   "tarih": "2026-10-10"
+  },
+  {
+   "id": "x35",
+   "islem": "iade",
+   "ad": "IB1",
+   "fatura": "F1B1",
+   "adet": 20,
+   "tarih": "2026-10-11"
+  },
+  {
+   "id": "x36",
+   "islem": "fatura_iptal",
+   "fatura": "FA2"
+  },
+  {
+   "id": "x37",
+   "islem": "fatura_iptal",
+   "fatura": "FD1"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true,
+   "acikToplam": true
+  }
+ ]
+}

@@ -1,0 +1,185 @@
+{
+ "dil": "destekofis-cari/3",
+ "ad": "a41b",
+ "bugun": "2026-10-15",
+ "aciklama": "A41, Alacak Yaz ile",
+ "dayanak": "S-254-KART-KALAN, S206, S210, S255",
+ "adimlar": [
+  {
+   "id": "y1",
+   "islem": "cari_ac",
+   "ad": "E1",
+   "isim": "Deneme E1 Kişi",
+   "tarih": "2026-05-01"
+  },
+  {
+   "id": "y2",
+   "islem": "cari_ac",
+   "ad": "E2",
+   "isim": "Deneme E2 Kişi",
+   "tarih": "2026-05-01"
+  },
+  {
+   "id": "y3",
+   "islem": "cari_ac",
+   "ad": "E3",
+   "isim": "Deneme E3 Kişi",
+   "tarih": "2026-05-01"
+  },
+  {
+   "id": "y4",
+   "islem": "cari_ac",
+   "ad": "E4",
+   "isim": "Deneme E4 Kişi",
+   "tarih": "2026-05-01"
+  },
+  {
+   "id": "y5",
+   "islem": "cari_ac",
+   "ad": "E5",
+   "isim": "Deneme E5 Kişi",
+   "tarih": "2026-05-01"
+  },
+  {
+   "id": "y6",
+   "islem": "stok_satis_taksit",
+   "ad": "KE1",
+   "cari": "E1",
+   "tutar": "1200",
+   "tarih": "2026-08-05",
+   "taksit": 6,
+   "ilkVade": "2026-09-05"
+  },
+  {
+   "id": "y7",
+   "islem": "stok_satis_taksit",
+   "ad": "KE2",
+   "cari": "E2",
+   "tutar": "1200",
+   "tarih": "2026-08-05",
+   "taksit": 6,
+   "ilkVade": "2026-09-05"
+  },
+  {
+   "id": "y8",
+   "islem": "stok_satis_taksit",
+   "ad": "KE3",
+   "cari": "E3",
+   "tutar": "1200",
+   "tarih": "2026-08-05",
+   "taksit": 6,
+   "ilkVade": "2026-09-05"
+  },
+  {
+   "id": "y9",
+   "islem": "stok_satis_taksit",
+   "ad": "KE4",
+   "cari": "E4",
+   "tutar": "1200",
+   "tarih": "2026-08-05",
+   "taksit": 6,
+   "ilkVade": "2026-09-05"
+  },
+  {
+   "id": "y10",
+   "islem": "stok_satis_taksit",
+   "ad": "KE5",
+   "cari": "E5",
+   "tutar": "1200",
+   "tarih": "2026-08-05",
+   "taksit": 6,
+   "ilkVade": "2026-09-05"
+  },
+  {
+   "id": "y11",
+   "islem": "fatura",
+   "ad": "FE1",
+   "cari": "E1",
+   "tarih": "2026-08-20",
+   "vade": "2026-12-15",
+   "tutar": "300",
+   "adet": 30
+  },
+  {
+   "id": "y12",
+   "islem": "fatura",
+   "ad": "FE4",
+   "cari": "E4",
+   "tarih": "2026-08-20",
+   "vade": "2026-12-15",
+   "tutar": "300",
+   "adet": 30
+  },
+  {
+   "id": "y13",
+   "islem": "fatura",
+   "ad": "FE5",
+   "cari": "E5",
+   "tarih": "2026-08-20",
+   "vade": "2026-12-15",
+   "tutar": "300",
+   "adet": 30
+  },
+  {
+   "id": "y14",
+   "islem": "alacak",
+   "cari": "E1",
+   "tutar": "350",
+   "tarih": "2026-09-20"
+  },
+  {
+   "id": "y15",
+   "islem": "alacak",
+   "cari": "E2",
+   "tutar": "350",
+   "tarih": "2026-09-20"
+  },
+  {
+   "id": "y16",
+   "islem": "alacak",
+   "cari": "E3",
+   "tutar": "350",
+   "tarih": "2026-09-20"
+  },
+  {
+   "id": "y17",
+   "islem": "alacak",
+   "cari": "E4",
+   "tutar": "350",
+   "tarih": "2026-09-20"
+  },
+  {
+   "id": "y18",
+   "islem": "alacak",
+   "cari": "E5",
+   "tutar": "350",
+   "tarih": "2026-09-20"
+  },
+  {
+   "id": "y19",
+   "islem": "stok_iade",
+   "cari": "E3",
+   "tutar": "100",
+   "tarih": "2026-10-10"
+  },
+  {
+   "id": "y20",
+   "islem": "iade",
+   "ad": "IE4",
+   "fatura": "FE4",
+   "adet": 10,
+   "tarih": "2026-10-10"
+  },
+  {
+   "id": "y21",
+   "islem": "fatura_iptal",
+   "fatura": "FE1"
+  },
+  {
+   "id": "k1",
+   "islem": "kontrol",
+   "gecikmis": true,
+   "acikToplam": true
+  }
+ ]
+}
