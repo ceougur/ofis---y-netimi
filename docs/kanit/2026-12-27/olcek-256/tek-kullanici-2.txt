@@ -1,0 +1,108 @@
+19:53:45 makine {"yuk":"1.24 0.61 0.24 1/278 3197","bosBellekGB":14.4,"bosDiskGB":112.4} · para satırı {"001":1000172,"002":120263} · veri 3140 MB
+19:53:47 ✓ taşınan 11 dosya üretildiği gibi (boy ve sha256; farklı 0)
+19:55:21 · Programın açılışı: 94172 ms · bellek 3782 MB
+19:55:25 · Cari Listesi (ilk sayfa): 4161 ms · en çok donma 4169 ms · bellek 3786 MB · 213 KB
+19:55:27 · Cari Listesi (ikinci açılış): 1231 ms · en çok donma 1235 ms · bellek 3794 MB · 213 KB
+19:55:27 · Cari arama: 129 ms (bütçe 1000) · en çok donma 130 ms · bellek 3794 MB · 6 KB
+19:55:27 · Banka Hareketleri (ilk sayfa): 96 ms (bütçe 1000) · en çok donma 96 ms · bellek 3794 MB · 37 KB
+19:55:27 · Banka Hareketleri (ana hesap): 373 ms (bütçe 1000) · en çok donma 373 ms · bellek 3794 MB · 39 KB
+19:55:28 · Banka Hareketleri'nde arama: 638 ms (bütçe 1000) · en çok donma 638 ms · bellek 3794 MB · 1 KB
+19:55:47 · Kasa (bu yıl): 18988 ms · en çok donma 16559 ms · bellek 5003 MB · 206097 KB
+19:55:59 · Gelir Tablosu: 11772 ms · en çok donma 16 ms · bellek 5011 MB · 6 KB
+19:56:21 · Bilanço: 21967 ms · en çok donma 150 ms · bellek 5011 MB · 26 KB
+19:56:33 · Büyük Defter (100 Kasa, bu yıl): 12173 ms · en çok donma 1305 ms · bellek 5111 MB · 26 KB
+19:56:37 · Banka Bakiye Raporu: 3815 ms · en çok donma 12 ms · bellek 5111 MB · 18 KB
+19:56:48 · Rapor: Cari Mizanı · bugün: 10749 ms · en çok donma 10754 ms · bellek 5111 MB · 23 KB
+19:56:48     satır 10014
+19:57:00 · Rapor: Cari Mizanı · bu ay: 11415 ms · en çok donma 11417 ms · bellek 5111 MB · 23 KB
+19:57:00     satır 10014
+19:57:12 · Rapor: Cari Mizanı · bu yıl: 12128 ms · en çok donma 12138 ms · bellek 5111 MB · 25 KB
+19:57:12     satır 10014
+19:57:33 · Rapor: Mizan (hesaplar) · bugün: 20759 ms · en çok donma 20686 ms · bellek 5111 MB · 4 KB
+19:57:33     satır 33
+19:57:51 · Rapor: Mizan (hesaplar) · bu ay: 18059 ms · en çok donma 18069 ms · bellek 5111 MB · 4 KB
+19:57:51     satır 33
+19:58:10 · Rapor: Mizan (hesaplar) · bu yıl: 19124 ms · en çok donma 19143 ms · bellek 5111 MB · 4 KB
+19:58:10     satır 33
+19:58:24 · Rapor: Yevmiye · bugün: 13710 ms · en çok donma 13715 ms · bellek 5111 MB
+19:58:24     satır 0
+19:58:38 · Rapor: Yevmiye · bu ay: 14208 ms · en çok donma 14210 ms · bellek 5111 MB · 15 KB
+19:58:38     satır 105519
+19:58:59 · Rapor: Yevmiye · bu yıl: 21052 ms · en çok donma 21055 ms · bellek 5111 MB · 15 KB
+19:58:59     satır 2238885
+20:00:10 · Rapor: Defter Mutabakatı · bugün: 70564 ms · en çok donma 70599 ms · bellek 5111 MB · 18 KB
+20:00:10     satır 190
+20:01:16 · Rapor: Defter Mutabakatı · bu ay: 65864 ms · en çok donma 65867 ms · bellek 5111 MB · 18 KB
+20:01:16     satır 190
+20:02:24 · Rapor: Defter Mutabakatı · bu yıl: 68435 ms · en çok donma 68451 ms · bellek 5111 MB · 18 KB
+20:02:24     satır 190
+20:02:39 · Rapor: Kasa Hareketleri · bugün: 14222 ms · en çok donma 14235 ms · bellek 5111 MB · 1 KB
+20:02:39     satır 1
+20:02:55 · Rapor: Kasa Hareketleri · bu ay: 15878 ms · en çok donma 15888 ms · bellek 5111 MB · 21 KB
+20:02:55     satır 22312
+20:03:16 · Rapor: Kasa Hareketleri · bu yıl: 21259 ms · en çok donma 21274 ms · bellek 5111 MB · 25 KB
+20:03:16     satır 457663
+20:03:22 · Rapor: Banka Hareketleri raporu · bugün: 5471 ms · en çok donma 12 ms · bellek 5111 MB · 12 KB
+20:03:22     satır 102
+20:03:28 · Rapor: Banka Hareketleri raporu · bu ay: 6801 ms · en çok donma 283 ms · bellek 5111 MB · 28 KB
+20:03:28     satır 20013
+20:03:47 · Rapor: Banka Hareketleri raporu · bu yıl: 18178 ms · en çok donma 21 ms · bellek 5111 MB · 31 KB
+20:03:47     satır 429812
+20:03:47 · Rapor: Bilanço (dönemle) · bugün: 6 ms · en çok donma 15 ms · bellek 5111 MB · 26 KB
+20:03:47     satır 154
+20:03:47 · Rapor: Bilanço (dönemle) · bu ay: 5 ms · en çok donma 11 ms · bellek 5111 MB · 26 KB
+20:03:47     satır 154
+20:03:47 · Rapor: Bilanço (dönemle) · bu yıl: 7 ms · en çok donma 13 ms · bellek 5111 MB · 26 KB
+20:03:47     satır 154
+20:04:03 · Rapor çıktısı: Kasa Hareketleri · bu ay · pdf: 16291 ms · en çok donma 16299 ms · bellek 5111 MB · 1960 KB
+20:04:19 · Rapor çıktısı: Kasa Hareketleri · bu ay · xlsx: 15295 ms · en çok donma 15301 ms · bellek 5111 MB · 797 KB
+20:04:55 · Ekran: giriş: 1128 ms · en çok donma 24964 ms · bellek 5111 MB
+20:05:09 · Ekran: Cari Listesi açılışı: 1975 ms · en çok donma 4138 ms · bellek 5111 MB
+20:05:11 · Ekran: Cari araması: 1620 ms · en çok donma 1304 ms · bellek 5111 MB
+20:05:19 · Ekran: Banka Hareketleri açılışı: 4233 ms · en çok donma 4121 ms · bellek 5111 MB
+20:05:20 · Yazım: cari tahsilat (nakit): 667 ms (bütçe 1000) · en çok donma 666 ms · bellek 5111 MB · 97 KB
+20:05:20 · Yazım: cari tahsilat (havale): 179 ms (bütçe 1000) · en çok donma 179 ms · bellek 5111 MB · 98 KB
+20:05:22 · Yazım: cari ödeme (nakit): 1827 ms (bütçe 1000) · en çok donma 1828 ms · bellek 5111 MB · 99 KB
+20:05:22 · Yazım: Banka Fişi (masraf): 70 ms (bütçe 1000) · en çok donma 71 ms · bellek 5111 MB · 2 KB
+20:05:23 · Yazım: Banka Fişi (masraf), ana hesap (en kalabalık hesap): 212 ms (bütçe 1000) · en çok donma 213 ms · bellek 5111 MB · 2 KB
+20:05:23 · Yazım: bankalar arası transfer: 104 ms (bütçe 1000) · en çok donma 103 ms · bellek 5111 MB · 3 KB
+20:05:23 · Yazım: satış faturası (peşin): 128 ms (bütçe 1000) · en çok donma 129 ms · bellek 5111 MB · 4 KB
+20:05:40 · Elle yedek (Tüm Şirketler): 17008 ms · en çok donma 17012 ms · bellek 5111 MB · 1 KB
+20:05:40 ✓ elle yedek: 2 dosya (iki şirket)
+20:06:08 ✓ yedek destekofis-001-2026-12-27T20-05-23-728Z-manuel.sqlite (2649 MB) integrity_check: ok
+20:06:10 ✓ yedek destekofis-002-2026-12-27T20-05-23-728Z-manuel.sqlite (321 MB) integrity_check: ok
+20:07:05 · Mutabakat Testi (001): 54070 ms · en çok donma 54090 ms · bellek 5111 MB · 28 KB
+20:07:05 ✓ 001 Mutabakat Testi: TAMAM
+20:07:20 · Mutabakat Testi (002): 14925 ms · en çok donma 14932 ms · bellek 5111 MB · 13 KB
+20:07:20 ✓ 002 Mutabakat Testi: TAMAM
+20:07:46 ✓ 001 tek kullanıcılı yazımlardan sonra: Kasa 87.570.349,77 (defter 87.570.349,77), Banka 105.621.712,53 (defter 105.621.712,53), farklı hesap 0 / 103
+20:07:49 ✓ 002 tek kullanıcılı yazımlardan sonra: Kasa 10.649.662,96 (defter 10.649.662,96), Banka 12.997.829,26 (defter 12.997.829,26), farklı hesap 0 / 15
+20:07:49 ✓ sunucu süreci ölçüm boyunca ayakta
+20:09:22 · Programın açılışı (5 Ocak, devirden önce): 91617 ms · bellek 3777 MB
+20:09:31 · Devir hazırlığı: 1 taslak fatura silme (002): 246 ms · en çok donma 247 ms · bellek 3841 MB
+20:09:52 · Devir hazırlığı: 2026 KDV mahsubu, Sırayla Mahsup Et (002): 20487 ms · en çok donma 3909 ms · bellek 3893 MB · 8 KB
+20:09:52   mahsup edilen ay 11
+20:09:58 · Devir ön denetimi (002): 6584 ms (bütçe 600000) · en çok donma 17 ms · bellek 4161 MB · 4038 KB
+20:10:51 · Devir (002): 52372 ms (bütçe 600000) · en çok donma 2347 ms · bellek 4465 MB · 20 KB
+20:10:51 ✓ 002 devir tamamlandı
+20:10:51 · Devir hazırlığı: 1 taslak fatura silme (001): 173 ms · en çok donma 179 ms · bellek 4465 MB
+20:13:39 · Devir hazırlığı: 2026 KDV mahsubu, Sırayla Mahsup Et (001): 167665 ms · en çok donma 26508 ms · bellek 4465 MB · 8 KB
+20:13:39   mahsup edilen ay 11
+20:14:36 · Devir ön denetimi (001): 57111 ms (bütçe 600000) · en çok donma 90 ms · bellek 7215 MB · 16007 KB
+20:24:20 · Devir (001): 583399 ms (bütçe 600000) · en çok donma 15292 ms · bellek 7281 MB · 37 KB
+20:24:20 ✓ 001 devir tamamlandı
+20:24:20 ✓ sunucu süreci devir boyunca ayakta
+20:24:51 · Programın açılışı (devirden sonra): 31223 ms · bellek 473 MB
+20:24:52 ✓ 002 devirden sonra: Kasa 10.649.662,96 (defter 10.649.662,96), Banka 12.997.829,26 (defter 12.997.829,26), farklı hesap 0 / 15
+20:24:52 · Mutabakat Testi (002, devirden sonra): 153 ms · en çok donma 154 ms · bellek 552 MB · 13 KB
+20:24:52 ✓ 002 devirden sonra Mutabakat Testi: TAMAM
+20:24:52 ✓ 002 yeni yıl dosyası: 18 para satırı (devirden önce 120263)
+20:24:53 ✓ 001 devirden sonra: Kasa 87.570.349,77 (defter 87.570.349,77), Banka 105.621.712,53 (defter 105.621.712,53), farklı hesap 0 / 103
+20:24:54 · Mutabakat Testi (001, devirden sonra): 817 ms · en çok donma 817 ms · bellek 631 MB · 28 KB
+20:24:54 ✓ 001 devirden sonra Mutabakat Testi: TAMAM
+20:24:54 ✓ 001 yeni yıl dosyası: 106 para satırı (devirden önce 1000172)
+20:24:54 boş disk 103.5 GB
+20:24:54 ✓ 5xx yanıt: 0
+20:24:54 61 ölçüm, 0 ölçülemedi · makine {"yuk":"3.00 2.29 1.78 1/270 3646","bosBellekGB":14.9,"bosDiskGB":103.5}
+20:24:54 19 denetim geçti, 0 başarısız
+20:24:54 [kanit] olcek-olcum: GEÇTİ · çıkış 0 · 19/19 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 6d3227d · linux 7.0.0-1020-azure x64 · Node v24.22.3

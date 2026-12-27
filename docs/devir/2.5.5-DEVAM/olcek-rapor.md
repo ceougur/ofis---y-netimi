@@ -80,3 +80,20 @@ Hata payı büyük (±%50 sayılmalı): büyümenin 100.000 ile 1.000.000 satır
 - Devir: 001 KDV mahsubu 154 sn, ön denetim 51 sn, devir 456 sn (bütçe 600); en yüksek bellek 6,8 GB. Devirden sonra açılış 30 sn, Mutabakat Testi 0,7 sn.
 - Yük işi 5. dakikada durdu (iş 161279885638): "001: yük için veri eksik (… ürün 0)". NEDEN ARAÇTA, üründe değil: hazırlık ilk 200 stok kalemini istiyordu; liste ada göre sıralı, bu büyüklükte ilk 1.000 kalemin hepsi hizmet. Gerçek programda yeniden üretildi (300 hizmet + 5 ürün: 200 kalemde ürün 0, 5.000 kalemde 5). Provada 100 kalem olduğu için görülmedi.
   Düzeltme: 5.000 kalem istenir. Hazır veriyle yeniden koşulur (`veri=52097907989`); tek kullanıcı ölçümü de ikinci kez alınır.
+
+## 27.12.2026 — 30 kullanıcı sonucu (koşu 52162455939, 6d3227d71): DOĞRULUK TAM, HIZ BU ÖLÇÜDE YETERSİZ
+Kanıt: `docs/kanit/2026-12-27/olcek-256/`. 151 / 151 denetim; sunucu hatası 0, kopan istek 0, çift / eksik kayıt 0; Kasa, banka, bağımsız defter ve Mutabakat Testi tutuyor; yük sırasında alınan yedekler sağlam. Bellek en çok 5,8 GB.
+
+| Aşama | Sonuç |
+|---|---|
+| İnsan hızı (ASIL SONUÇ; 30 kişi, 1.249 sn) | 63 iş bitti; bir işte beklenen toplam ortanca 461 sn, p95 831, en çok 959 · 2.246 isteğin 791'i 30 sn'yi aştı · en çok donma 61,8 sn |
+| 30 kişi aynı anda tahsilat (5 tur) | 150 / 150; ortanca 1,4 sn, sonuncusu 2,6 sn |
+| 30 kişi aynı anda rapor | Kasa Hareketleri ortanca 156 / sonuncusu 314 sn · Mizan 130 / 260 · Banka Bakiye 14 / 38 |
+| Sınır ölçümü (ofisin hızı değildir) | 21 iş, ortanca 75 sn |
+
+Yazmak hızlı, okumak yavaş. İki neden sayılardan görünüyor:
+1. Kasa Hareketleri, Mizan, Cari Mizanı, Yevmiye, Defter Mutabakatı, Mutabakat Testi, Kasa penceresi ve yedek ana iş parçacığında: hazırlanırken herkes bekliyor (tek kullanıcı tablosunda "en çok donma" = raporun süresi, 10–70 sn). Banka raporları, Bilanço ve Gelir Tablosu ayrı iş parçacığında: donma 10–280 ms.
+2. Her kayıttan sonra 30 kişinin açık penceresi yenileniyor: insan aşamasındaki 2.246 isteğin 1.458'i arka plan isteği.
+
+HÜKÜM (baş mimar): 1.000.000 satır × 30 kişi BİLİNEN SINIR. Çelişki denetimi: 11.10.2026 kullanıcı kararı "benim müşteri portföyüme göre sonraki ölçümler yeterli" (100.000 satır, 10–20 kişi) GEÇERLİ; bu ölçü onun on katı.
+Karşılaştırma için aynı araç, aynı insan hızı 100.000 satırda 30 kişiyle koşulur (bu commit).

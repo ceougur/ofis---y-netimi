@@ -1,0 +1,23 @@
+15:35:57   [001] para satırı 765.945 / 1.000.000 · 3993 yazım, 13 / sn, yazım başına 77.3 ms işlemci · 306 sn · ortanca ms {"satış faturası (peşin)":1247,"Kasa girişi":1120,"cari tahsilat havale":1202,"bankalar arası transfer":1167,"banka m
+16:19:07   [001] para satırı 819.340 / 1.000.000 · 3993 yazım, 12 / sn, yazım başına 80.8 ms işlemci · 2897 sn · ortanca ms {"Kasa girişi":1169,"cari tahsilat nakit":1217,"bankalar arası transfer":1201,"satış faturası (peşin)":1303,"cari ta
+17:04:18   [001] para satırı 872.728 / 1.000.000 · 3993 yazım, 11 / sn, yazım başına 87.9 ms işlemci · 5607 sn · ortanca ms {"Kasa girişi":1257,"cari tahsilat nakit":1383,"satış faturası (peşin)":1427,"bankalar arası transfer":1396,"cari ta
+17:51:59   [001] para satırı 926.259 / 1.000.000 · 3993 yazım, 11 / sn, yazım başına 93.3 ms işlemci · 8469 sn · ortanca ms {"Kasa girişi":1349,"banka masrafı":1415,"satış faturası (peşin)":1528,"bankalar arası transfer":1421,"cari tahsilat
+18:42:09   [001] para satırı 979.705 / 1.000.000 · 3993 yazım, 10 / sn, yazım başına 96 ms işlemci · 11478 sn · ortanca ms {"satış faturası (peşin)":1577,"cari tahsilat nakit":1506,"Kasa girişi":1390,"bankalar arası transfer":1461,"cari tah
+15:29:45 makine: {"yuk":"1.96 0.74 0.28 1/276 2223","bosBellekGB":14.6,"bosDiskGB":114.1}
+15:29:46 ✓ taşınan 11 dosya üretildiği gibi (boy ve sha256; farklı 0)
+15:30:51 parça 2: açılış 64155 ms, iş günü 2026-11-17, bütçe 270 dk, eşzamanlı 16
+19:02:08 ✓ sunucu süreci üretim boyunca ayakta
+19:02:30 ✓ 001 Kasa (100): program 87.570.118,66, defter 87.570.118,66, fark 0,00
+19:02:30 ✓ 001 Banka (102): program 105.621.498,97, defter 105.621.498,97, fark 0,00
+19:02:30 ✓ 001 banka hesapları: 103 hesabın bakiyesi defterle aynı (farklı 0)
+19:02:30 ✓ 001 doldurmanın faturaları yıla yayılı: 13 ay, en kalabalık ayın payı %9
+19:02:32 ✓ 001 izli yazım: 598321 yazımın her biri veri tabanında bir kez (eksik 0, çift 0, fazla 0; reddedilen 170)
+19:02:43 ✓ 002 Kasa (100): program 10.649.662,96, defter 10.649.662,96, fark 0,00
+19:02:43 ✓ 002 Banka (102): program 12.997.829,26, defter 12.997.829,26, fark 0,00
+19:02:43 ✓ 002 banka hesapları: 15 hesabın bakiyesi defterle aynı (farklı 0)
+19:02:43 ✓ 002 doldurmanın faturaları yıla yayılı: 13 ay, en kalabalık ayın payı %9
+19:02:44 ✓ 002 izli yazım: 71685 yazımın her biri veri tabanında bir kez (eksik 0, çift 0, fazla 0; reddedilen 35)
+19:02:46 PARÇA 2: 001 1.000.172 / 1.000.000, 002 120.263 / 120.000 para satırı · üretim 12677 sn · veri 3140 MB · en yüksek bellek 3307 MB · boş disk 113.4 GB · TAMAM
+19:02:46 ret: {"001":{"bankalar arası transfer 409 cash-negative":99,"banka masrafı 409 cash-negative":71},"002":{"banka masrafı 409 cash-negative":12,"bankalar arası transfer 409 cash-negative":23}}
+19:02:46 12 denetim geçti, 0 başarısız
+19:02:46 [kanit] olcek-veri-2: GEÇTİ · çıkış 0 · 12/12 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit a2e879c · linux 7.0.0-1020-azure x64 · Node v24.22.3
