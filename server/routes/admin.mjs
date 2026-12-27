@@ -155,6 +155,14 @@ export function registerAdminRoutes(router, context) {
       if (conflict) throw new HttpError(409, conflict);
     }
     const grants = body.grants === undefined ? null : grantsInput(body.grants);
+    // Yetki penceresi bütün işaretleri gönderir: pencere açıkken başka yöneticinin yaptığı değişiklik geri yazılmasın. seen göndermeyen istek (eski ekran) bugünkü gibi yazar.
+    if (grants && body.seen !== undefined) {
+      const seen = grantsInput(body.seen?.grants);
+      const current = grantsOf(target);
+      const same = list => key => [...(list[key] || [])].sort().join("|");
+      if (body.seen?.role !== access.roleKeyOf(target) || ["add", "remove"].some(key => same(seen)(key) !== same(current)(key)))
+        throw new HttpError(409, "Bu kişinin rolü ya da yetkileri siz pencereyi açtıktan sonra değiştirildi; kaydedilmedi. Güncel yetkilere bakıp değişikliğinizi yeniden işaretleyin.", { code: "STALE_GRANTS" });
+    }
     if (name) {
       const conflict = nameConflict(store, { name, exceptId: target.id });
       if (conflict) throw new HttpError(409, conflict);

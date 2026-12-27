@@ -477,13 +477,14 @@
         try {
           const grants = grantsFrom(checkedIn(panel), base, user.grants);
           const { added, removed } = shownDiff(grants);
-          await HOF.api(`/api/admin/users/${encodeURIComponent(user.id)}`, { method: "PATCH", body: { grants } });
+          await HOF.api(`/api/admin/users/${encodeURIComponent(user.id)}`, { method: "PATCH", body: { grants, seen: { role: user.roleKey, grants: user.grants } } });
           HOF.toast(`${user.name}: yetkiler kaydedildi${added || removed ? ` (${added} eklendi, ${removed} kaldırıldı)` : " (rolün varsayılanı)"}. Açık ekranı hemen güncellenir.`, { type: "success" });
           openPanelFor = "";
           loadUsers();
         } catch (error) {
           button.disabled = false;
           HOF.toastError(error);
+          if (error.data?.code === "STALE_GRANTS") loadUsers(); // pencere açık kalır, güncel işaretlerle yeniden çizilir
         }
       }
       return;

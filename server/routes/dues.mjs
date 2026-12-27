@@ -145,10 +145,11 @@ export function registerDueRoutes(router, { auth, store, dataset, profile, event
     const data = await compute();
     // Çek/senet kalemleri yalnız çekleri görebilenlere (kasa yetkisi olanlar) gider.
     // Fatura kalemleri yalnız faturaları görebilenlere.
+    // Taksitler yalnız taksit kartlarını görebilenlere (2.5.7; taksitin adı, tutarı ve telefonu karttan gelir).
     // Planlı banka işlemleri yalnız banka rakamını görebilene (bank.view ∨ overview.view; routes/overview.mjs canSeeBank ile aynı kural).
-    const see = { cheque: canUser(user, "cheques.view"), invoice: canUser(user, "invoices.view"), bank: canUser(user, "bank.view") || canUser(user, "overview.view"), account: accountDues.visible(user) };
+    const see = { cheque: canUser(user, "cheques.view"), invoice: canUser(user, "invoices.view"), bank: canUser(user, "bank.view") || canUser(user, "overview.view"), account: accountDues.visible(user), plan: canUser(user, "plans.view") };
     // 2.4.3 H2: sürüm, kişinin görebildiği kalem türlerini de taşır (yetkisi değişen kişi takvimi yeniden alır).
-    const version = `${data.version}.${Number(see.cheque)}${Number(see.invoice)}${Number(see.bank)}${Number(see.account)}`;
+    const version = `${data.version}.${seeKey(see)}`;
     if (url.searchParams.get("since") === version) return ok(res, { unchanged: true, version, today: data.today });
     sendBody(res, 200, bodyOf(data, see, version));
   });
@@ -156,17 +157,19 @@ export function registerDueRoutes(router, { auth, store, dataset, profile, event
   // sayfa yenileme, başka personelin kaydından sonra herkesin yeniden alması) hesap yapılmaz — süre büyük yanıtın her çağrıda yeniden JSON'a çevrilmesiydi (100 bin satırlık
   // veride ~39 bin kalem, ~21 MB; çağrı başına ~130 ms + çöp toplama). Gövde, hesabın sonucu (compute'un önbellekteki nesnesi) değişmediği sürece kişinin görebildiği kalem
   // türleri başına BİR KEZ üretilir. Sonuç nesnesi değişince (her veri değişikliği yeni nesne üretir) eski gövdeler onunla birlikte bırakılır (WeakMap) — bayat yanıt
-  // verilmez. Baytlar öncekiyle birebir: aynı nesnenin JSON.stringify çıktısı (test/takvim-govde-250.test.mjs). Görünürlük anahtarı sürümün son hanesiyle aynı dört bayrak:
+  // verilmez. Baytlar öncekiyle birebir: aynı nesnenin JSON.stringify çıktısı (test/takvim-govde-250.test.mjs). Görünürlük anahtarı sürümün son parçasıyla aynı:
   // yetkisi dar kişi başkasının gövdesini ALMAZ.
+  // Taksit yetkisi olmayanın anahtarı "t" ile ayrılır: yetkisi olanın sürümü ve gövdesi önceki baytlarıyla aynı kalır.
+  const seeKey = see => `${Number(see.cheque)}${Number(see.invoice)}${Number(see.bank)}${Number(see.account)}${see.plan ? "" : "t"}`;
   const bodies = new WeakMap(); // compute() sonucu → Map(görünürlük → Buffer)
   const BODY_VARIANTS = 3; // aynı sonuç için saklanan en çok görünürlük çeşidi (büyük veride gövde onlarca MB)
   function bodyOf(data, see, version) {
     let variants = bodies.get(data);
     if (!variants) bodies.set(data, (variants = new Map()));
-    const key = `${Number(see.cheque)}${Number(see.invoice)}${Number(see.bank)}${Number(see.account)}`;
+    const key = seeKey(see);
     let body = variants.get(key);
     if (!body) {
-      const items = data.items.filter(item => (item.source !== "cheque" || see.cheque) && (item.source !== "invoice" || see.invoice) && (item.source !== "bank" || see.bank) && (item.source !== accountDues.SOURCE || see.account));
+      const items = data.items.filter(item => (item.source !== "cheque" || see.cheque) && (item.source !== "invoice" || see.invoice) && (item.source !== "bank" || see.bank) && (item.source !== accountDues.SOURCE || see.account) && (item.source !== "plan" || see.plan));
       body = Buffer.from(JSON.stringify({ ok: true, data: { ...data, items, version } }), "utf8");
       if (variants.size >= BODY_VARIANTS) variants.clear();
       variants.set(key, body);

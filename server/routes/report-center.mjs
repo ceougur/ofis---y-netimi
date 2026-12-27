@@ -41,7 +41,7 @@ import { DOUBTFUL_REASONS, DOUBTFUL_STATUS_LABELS } from "../lib/doubtful-gl.mjs
 import { NO_GROUP, accountGroupIndex, groupChoice, groupTreeOf, matchesGroup } from "../lib/account-groups.mjs";
 import { COLLECTION_LABELS, COLLECTION_WAYS } from "../lib/account-collections.mjs";
 import { EXPENSE_CHOICES, expenseGl } from "../lib/expense-pairs.mjs";
-import { glChoices } from "../lib/gl-names.mjs";
+import { bankNameMask, glChoices } from "../lib/gl-names.mjs";
 import { defterReports, hesapBaglami, hesapHucresi, yevmiyeSuz } from "./reports-defter.mjs";
 import { maliReports } from "./reports-mali.mjs";
 
@@ -3468,6 +3468,13 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
   };
   // İş parçacığına giden kullanıcı: yetki kümesi ve kimlik (yapılandırılmış kopya; işlev taşımaz).
   const workerUser = user => ({ id: user?.id || "", username: user?.username || "", display_name: user?.display_name || "", role: user?.role || "", role_key: user?.role_key ?? null, roleKey: user?.roleKey ?? null, grants_json: user?.grants_json ?? null, ...(user?.perms instanceof Set ? { perms: user.perms } : {}) });
+  // 2.5.7 (2.4.3 C14): Banka Raporları yetkisi olmayana banka hesabı ve POS adı raporun hiçbir metninde gitmez; ekran, PDF ve Excel aynı yanıtı okur.
+  const withoutBankNames = (result, mask) => {
+    const deep = value => (Array.isArray(value) ? value.map(deep) : mask(value));
+    const out = { ...result };
+    for (const key of ["subtitle", "rows", "footer", "footers", "summary", "notes", "dipnotlar", "uyari"]) if (out[key]) out[key] = deep(out[key]);
+    return out;
+  };
   // limit (yalnız iş parçacığında): ilk n satır taşınır; toplam sayı ve TOPLAM satırı bütün satırlardan. inline: iş parçacığının kendisi.
   async function run(user, id, params, { limit = 0, inline = false } = {}) {
     const report = REGISTRY.get(String(id || ""));
@@ -3477,7 +3484,8 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
     // 11.10.2026 hız düzeltmesi: büyük banka raporu ayrı iş parçacığında (aynı kod, salt okunur anlık görüntü); ana iş parçacığı bu sürede
     // öbür isteklere yanıt verir. İşlem içinde (yazımın ortasında) çağrılırsa yerinde hazırlanır.
     if (report.worker && offload && !inline && !store.inTransaction) return offload({ id: report.id, query, user: workerUser(user), limit, time: clock().toISOString() });
-    const result = await report.build(query, user);
+    const built = await report.build(query, user);
+    const result = canUser(user, "bank.reports") ? built : withoutBankNames(built, bankNameMask(store));
     const rows = result.rows.slice(0, MAX_ROWS);
     // 2.4.3 UX24: footers (bir ya da birden çok TOPLAM satırı); footer yalnız tek satırlık TOPLAM için (eski okurlar).
     // 2.4.5 madde 6d: rapor kendi TOPLAM satırlarını verebilir (Ayrıntılı Cari Ekstre: Dönem Toplamı + Genel Toplam; kalem satırları toplanmaz).
