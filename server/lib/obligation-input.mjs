@@ -38,7 +38,9 @@ export function createObligationInput({ store }) {
   // (lib/obligation-queue.mjs returnBondLockable) S-KLDK-2 kuralını yalnız kilit VARKEN yazılmış iadeye uygular — kart tarafıyla (routes/invoices.mjs lockAwareOf) AYNI işaret.
   // 2.5.3 P1 (S-DKUD4586E-1 öneri A, S-FARK251-1 = B): kuralına giren satış iadesinin YAZILDIĞI ANDA kestiği taksitlerin kaydı (payment_json.heldCutItems — routes/invoices.mjs captureHeld);
   // kuyruk kayıtlı iadeyi kartın tahsilatlarından ÖNCE kaydın taksitlerine dağıtır (lib/obligation-queue.mjs). Öbür belgelerde NULL.
-  const COVER_CUTS = "CASE WHEN kind = 'sale_return' AND status = 'issued' AND payment_json LIKE '%coverCuts%' THEN json_extract(payment_json, '$.coverCuts') END AS coverCuts, CASE WHEN kind IN ('sale', 'smm') AND status = 'issued' AND payment_json LIKE '%editCuts%' THEN json_extract(payment_json, '$.editCuts') END AS editCuts, CASE WHEN kind IN ('sale_return', 'purchase_return') AND payment_json LIKE '%lockAwareReturn%' THEN json_extract(payment_json, '$.lockAwareReturn') END AS lockMark, CASE WHEN kind = 'sale_return' AND status = 'issued' AND payment_json LIKE '%heldCutItems%' THEN json_extract(payment_json, '$.heldCutItems') END AS heldCuts, CASE WHEN kind = 'sale_return' AND status = 'issued' AND payment_json LIKE '%keptCovers%' THEN json_extract(payment_json, '$.keptCovers') END AS keptCovers, CASE WHEN kind = 'sale_return' AND payment_json LIKE '%keptSplits%' THEN json_extract(payment_json, '$.keptSplits') END AS keptSplits";
+  // 2.5.7 (1.7): iadenin taksitli faturanın KENDİ kartından kestiği taksitler (payment_json.ownCutItems — routes/invoices.mjs retarget); kuyruk kartın o iadeden önceki büyüklüğünü bununla kurar
+  // (lib/obligation-queue.mjs invoicesAt). Öbür belgelerde NULL.
+  const COVER_CUTS = "CASE WHEN kind = 'sale_return' AND status = 'issued' AND payment_json LIKE '%coverCuts%' THEN json_extract(payment_json, '$.coverCuts') END AS coverCuts, CASE WHEN kind IN ('sale', 'smm') AND status = 'issued' AND payment_json LIKE '%editCuts%' THEN json_extract(payment_json, '$.editCuts') END AS editCuts, CASE WHEN kind IN ('sale_return', 'purchase_return') AND payment_json LIKE '%lockAwareReturn%' THEN json_extract(payment_json, '$.lockAwareReturn') END AS lockMark, CASE WHEN kind = 'sale_return' AND status = 'issued' AND payment_json LIKE '%heldCutItems%' THEN json_extract(payment_json, '$.heldCutItems') END AS heldCuts, CASE WHEN kind = 'sale_return' AND status = 'issued' AND payment_json LIKE '%keptCovers%' THEN json_extract(payment_json, '$.keptCovers') END AS keptCovers, CASE WHEN kind = 'sale_return' AND payment_json LIKE '%keptSplits%' THEN json_extract(payment_json, '$.keptSplits') END AS keptSplits, CASE WHEN kind = 'sale_return' AND status = 'issued' AND payment_json LIKE '%ownCutItems%' THEN json_extract(payment_json, '$.ownCutItems') END AS ownCuts";
   // 2.5.3 P1c — KS42-2 = A / KS43-2 = A (KULLANICI KARARLARI 12.12.2026 10:43 / 15:54 UTC): kapsayan Mevcut Borç kartının kilitli iadeli sınıfında 'Fazlasını Avans Yaz'lı Taksit
   // Tahsilatının YAZILDIĞI ANDAKİ bölünmesi (payment_json.keptSplits = { [taksit hareketi]: karta bağlanan TL } — routes/invoices.mjs keepSplit; sınıfın iade belgesinde). İade sonradan İPTAL
   // edilse de bölünme değişmez (KS43-2 = A) → durum süzgeci YOK (iptal edilmiş iade belgesinden de okunur). Öbür belgelerde NULL.
@@ -366,7 +368,18 @@ export function createObligationInput({ store }) {
     });
   };
   // 2.5.5 (S-KD3-3 = a): geçmişi gereken caride girdi hiç devredilmemiş dosyanınkidir (mergeHistory); öbürlerinde kartların K'deki taksit kapanışları eklenir (withDevir okur), geçmişi olmayan dosyada AYNEN.
-  const withExtras = (input, extras, accountId) => {
+  const withExtras = (input, extras, accountId) => withStockCuts(baseExtras(input, extras, accountId));
+  // 2.5.7 (S-256-10 = A): stoktan iadenin (açık hesaba) Mevcut Borç kartından düştüğü tutar — iadenin izinden (routes/stock.mjs trimReturn 'stock.return.cuts'; son kayıt geçerli). Kuyruk kartın
+  // gösterilen paylarını bununla adlandırır (lib/obligation-queue.mjs coverShares): iade kartı küçülttüyse aynı tutar ayrıca İade ile Kapanan'da sayılmaz. Yalnız kartı ve stok iadesi olan caride okunur.
+  function withStockCuts(input) {
+    if (!input.lines?.some(line => line.origin === "plan" && line.covers)) return input;
+    const moves = input.lines.filter(line => line.origin === "stock" && line.stockReason === "return" && line.sourceId).map(line => String(line.sourceId));
+    if (!moves.length) return input;
+    const cuts = new Map();
+    for (const row of store.all("SELECT a.entity_id AS id, a.payload_json AS payload FROM json_each(?) j CROSS JOIN audit_events a ON a.entity_id = j.value WHERE a.type = 'stock.return.cuts' ORDER BY a.rowid", JSON.stringify(moves))) cuts.set(row.id, parseJson(row.payload, {})?.cuts || {});
+    return cuts.size ? { ...input, stockCuts: cuts } : input;
+  }
+  const baseExtras = (input, extras, accountId) => {
     const history = extras.needs?.needed.has(accountId) ? readHistory(store, accountId, { tolerant: extras.tolerant }) : null;
     if (history) {
       const { schedules, dueDates, promises, linkTimes, linkMoments, lockNow, posRefunds, needs } = extras;
@@ -438,5 +451,5 @@ export function createObligationInput({ store }) {
     for (const [accountId, lines] of map) out.set(accountId, withExtras(batchSettleInput(accountId, lines, tables, day), extras, accountId));
     return out;
   }
-  return { offsetLabel, chequeLinks, settleTables, batchSettleInput, settleKey, lockResolver, doubtfulRecordsOf, obligationExtras, linkTimesOf, chequeLinkMoments, withExtras, accountSettleInput, ledgerLines, accountInput, batchInputs };
+  return { offsetLabel, chequeLinks, settleTables, batchSettleInput, settleKey, lockResolver, doubtfulRecordsOf, obligationExtras, linkTimesOf, chequeLinkMoments, withExtras, withStockCuts, accountSettleInput, ledgerLines, accountInput, batchInputs };
 }

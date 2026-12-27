@@ -29,7 +29,7 @@ const METHODS = ["", "cash", "bank", "card"];
 const EVENTS = ["", "receive", "issue", "endorse", "bounce"];
 const DOC_KINDS = ["sale", "purchase", "sale_return", "purchase_return", "smm"];
 const STATUSES = ["issued", "cancelled"];
-const EXTRAS = ["coverCuts", "editCuts", "lockMark", "heldCuts", "keptCovers", "keptSplits"];
+const EXTRAS = ["coverCuts", "editCuts", "lockMark", "heldCuts", "keptCovers", "keptSplits", "ownCuts"];
 // Listede olmayan değer metin olarak yazılır (biçim, yeni bir tür eklendiğinde onu kaybetmez).
 const code = (list, value) => (list.includes(value) ? list.indexOf(value) : String(value ?? ""));
 const uncode = (list, value) => (typeof value === "number" ? list[value] : value);
@@ -286,6 +286,8 @@ export function historyNeeds(store, accountId = null, { schedules = new Map(), a
         need(id);
         continue;
       }
+      // 2.5.7 (A32): taksitlere bölünmemiş kısmı olan Mevcut Borç kartında o kısım içine aldığı borçta durur; hangi borç olduğu yalnız geçmişte yazar.
+      if (card.covers && cents(card.total) > schedule.reduce((sum, row) => sum + cents(row.amount), 0)) need(id);
       const map = new Map(Object.entries(closures));
       out.closures.set(planId, map);
       const closed = itemId => (map.get(itemId || "rest") || []).reduce((sum, minor) => sum + minor, 0);
@@ -657,7 +659,7 @@ export function writeHistory(store, { input, queue }, { K, runId, at, collected 
     const base = { ...given, lines: given.lines.filter(isOld), offsets: [] };
     const summary = { ...(own.returns ? { r: own.returns } : {}) };
     const history = historyOf({ year, runId, createdAt: at, summary, body: own.body });
-    const merged = queue.buildObligations(mergeHistory({ ...base, lockAt }, history, null));
+    const merged = queue.buildObligations(input.withStockCuts(mergeHistory({ ...base, lockAt }, history, null)));
     const lineOf = new Map(history.lines.map(line => [line.id, line]));
     // Yıl sonunda satış ↔ alış netleşmiş caride yeni yılın bağsız parası netleşmeyi çözebilir (kuyruk: unnet) — geçmişi olmayan yolda o netleşme bilinmez.
     if (queue.nettedAt(merged)) summary.n = 1;
@@ -679,7 +681,9 @@ export function writeHistory(store, { input, queue }, { K, runId, at, collected 
         }
         // Kartın gününe sonradan yazılan Alacak Yaz / alış kapanış değil kırpmadır: göstergedeki payıyla taşınır (obligation-queue.mjs lateNetting).
         const shown = state?.get(itemId);
-        [kinds[2], kinds[3]] = [Math.max(kinds[2], cents(shown?.nettedNote)), Math.max(kinds[3], cents(shown?.nettedBuy))];
+        // 2.5.7: iadenin küçülttüğü kartta iadenin kapattığı taksiti göstergede para / Alacak Yaz / alış kapatmıştır (coverShares) — aşan pay iadeden düşer.
+        for (const [index, field] of ["collected", "", "nettedNote", "nettedBuy"].entries()) if (field) kinds[index] = Math.max(kinds[index], cents(shown?.[field]));
+        kinds[1] -= Math.min(kinds[1], Math.max(0, kinds.reduce((sum, minor) => sum + minor, 0) - closed));
         kinds[4] = closed - kinds.reduce((sum, minor) => sum + minor, 0);
         items[itemId] = kinds;
         if (!closures.has(card.planId)) closures.set(card.planId, new Map());

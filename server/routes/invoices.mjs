@@ -3300,14 +3300,20 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
         keptCoverItems[planId] = plans().cutTargets(planId, keptCovers[planId]).map(({ item, take }) => ({ id: item.id, seq: Number(item.seq) || 0, dueDate: String(item.dueDate || ""), note: item.note || "", take: roundMoney(take) }));
       }
     }
+    const ownItems = ownLog.length && pre.row.planId ? { [pre.row.planId]: ownLog } : null;
+    // 2.5.7 (1.7): kendi kartın kesim kaydı kırpmadan ÖNCE yazılır — kuyruk o kartın iadeden önceki büyüklüğünü bu kayıttan okur (lib/obligation-queue.mjs invoicesAt).
+    if (returnId && ownItems) store.run("UPDATE invoices SET payment_json = json_set(payment_json, '$.ownCutItems', json(?)) WHERE id = ?", JSON.stringify(ownItems), returnId);
+    // Kapsayan kartın az önceki kesintisi de önce yazılır: kuyruk kartın iadeden önceki büyüklüğünü bu kayıttan okur.
+    if (returnId && Object.keys(cuts).length) store.run("UPDATE invoices SET payment_json = json_set(payment_json, '$.coverCuts', json(?)) WHERE id = ?", JSON.stringify(cuts), returnId);
     if (plans()?.trimCovers) {
-      for (const plan of plans().trimCovers(pre.row.accountId, user, note, keptIds.length ? { keep: keptIds, keepShare: keptCovers } : {})) {
+      const done = roundMoney(ownLog.reduce((sum, item) => sum + item.take, 0) + Object.values(cuts).reduce((sum, value) => sum + value, 0));
+      const amount = Number(returnId ? store.get("SELECT try_payable AS amount FROM invoices WHERE id = ?", returnId)?.amount : 0) || 0;
+      for (const plan of plans().trimCovers(pre.row.accountId, user, note, { ...(returnId ? { returnId, originalId: pre.row.id, limit: Math.max(0, roundMoney(amount - done)) } : {}), ...(keptIds.length ? { keep: keptIds, keepShare: keptCovers } : {}) })) {
         cuts[plan.id] = roundMoney((cuts[plan.id] || 0) + plan.cut);
         cutItems[plan.id] = [...(cutItems[plan.id] || []), ...(plan.items || [])];
         touched.plans.add(plan.id);
       }
     }
-    const ownItems = ownLog.length && pre.row.planId ? { [pre.row.planId]: ownLog } : null;
     if (returnId) {
       const payment = parseJson(store.get("SELECT payment_json AS j FROM invoices WHERE id = ?", returnId)?.j, {});
       const hadKept = payment.keptCovers !== undefined;
@@ -3517,7 +3523,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       }
     }
     if (plans()?.trimCovers) {
-      for (const plan of plans().trimCovers(pre.row.accountId, user, note)) {
+      for (const plan of plans().trimCovers(pre.row.accountId, user, note, { limit: room })) {
         touched.plans.add(plan.id);
         out.cuts[plan.id] = roundMoney((out.cuts[plan.id] || 0) + plan.cut);
         out.items[plan.id] = [...(out.items[plan.id] || []), ...(plan.items || [])];

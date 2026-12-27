@@ -139,8 +139,11 @@ export function allocate(plan, items, entries, { today = isoDay(new Date()), soo
   const overdueAmount = roundMoney(overdue.reduce((sum, item) => sum + item.remaining, 0));
   const next = shaped.find(item => item.remaining > EPS && item.state !== "closed") || null;
   const unplanned = roundMoney(total - planned); // taksitlere bölünmemiş tutar (elle taksit girerken)
+  // 2.5.7 (G4): faturanın tamamı iade edilince kendi kartının tutarı ve taksitleri biter; kart açık iş değildir.
+  const returnedAll = !closed && Boolean(plan.invoiceId) && total <= EPS && !shaped.length;
   let state = "active";
   if (closed) state = "closed";
+  else if (returnedAll) state = "done";
   else if (total > EPS && remaining <= EPS && shaped.every(item => item.state === "paid")) state = "done";
   else if (overdue.length) state = "overdue";
   return {
@@ -148,6 +151,7 @@ export function allocate(plan, items, entries, { today = isoDay(new Date()), soo
     totals: { total, planned, unplanned, paidIn: roundMoney(paidIn), paidOut: roundMoney(paidOut), paid: net, remaining, ownPaid: net, ownRemaining: remaining, extra, overdue: overdueAmount, overdueCount: overdue.length },
     next: next ? { id: next.id, seq: next.seq, dueDate: next.dueDate, remaining: next.remaining, days: next.days, state: next.state } : null,
     state,
+    ...(returnedAll ? { returnedAll } : {}),
   };
 }
 

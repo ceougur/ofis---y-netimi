@@ -184,7 +184,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
 
   // Cari kartındaki taksit kartı özeti (detail ve waFacts AYNI eşlemeyle; İş Z 2.4.8).
   // next.no (2.5.1 Mİ): sıradaki taksitin görünen numarası (lib/plan-item-no.mjs; kartın taksitlerinden) — özet gösterimdir, kuyruğun girdisi değildir.
-  const planSummaryOf = plan => ({ id: plan.id, name: plan.name, refNo: plan.refNo, status: plan.status, state: plan.state, totals: plan.totals, next: plan.next ? withNo(plan.next, itemNumbers(plan.items || [])) : plan.next, itemCount: plan.itemCount, registeredOn: plan.registeredOn, total: plan.total, coversBalance: Boolean(plan.coversBalance) });
+  const planSummaryOf = plan => ({ id: plan.id, name: plan.name, refNo: plan.refNo, status: plan.status, state: plan.state, ...(plan.returnedAll ? { returnedAll: true } : {}), totals: plan.totals, next: plan.next ? withNo(plan.next, itemNumbers(plan.items || [])) : plan.next, itemCount: plan.itemCount, registeredOn: plan.registeredOn, total: plan.total, coversBalance: Boolean(plan.coversBalance) });
   // 2.5.3 P1f — B1 (S-P1-FREN = A — KULLANICI 21.12.2026 08:58 UTC, AYNEN: "önerini uygula ANCAK düzeltmeleri ana oturumda sen yap, ajana verme"; öneri: "WhatsApp / Ödeme Hatırlatma
   // ekranlardaki gecikmiş hesabını kullanır"; iş listesi D BM-253-SORU-P1FREN: "WhatsApp / Ödeme Hatırlatma'nın eski anlam gecikmişi kartın görünen dağılımını kullanır; ekranlar AYNEN"):
   // kartın GÖSTERİLEN dağılımı = kart penceresi (routes/plans.mjs queueSummaryOf — kart tahsilatı + kart seçilmeden alınan tahsilatın / avansın payı). Kartın kendi hesabı (lib/plans.mjs
@@ -1737,6 +1737,9 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         // tutarının artırılması cariyi eksiye götürüyorsa … reddedilsin (S-M2T2-1 / S-DKM2T3-1 ile aynı kural) … Öneri A: Değersiz'li caride eksiye götüren her kayıt değişikliği tek kural."): Ödeme
         // (POS İadesi dahil) ve Alacak satırının düzeltmesi de aynı denetimden geçer (Ödeme tutarını düşürme, Alacak tutarını artırma, başka cariye taşıma). Tahsilat düzeltmesi DENETLENMEZ —
         // BAŞ MİMAR KARARI 28.11 07:14 (4) BM-M2T4-3: "tahsilat artışı ve YENİ Alacak Yaz avans — KABUL".
+        // 2.5.7 (S-256-7 = A): azalan Borç Yaz, onu taksitlendiren kartı da küçültür (routes/plans.mjs shrinkForDebt).
+        const decrease = previous.kind === "debt" ? roundMoney(previous.amount - (!cariChange && input.kind === "debt" ? input.amount : 0)) : 0;
+        const covers = decrease > 0.005 ? plans()?.debtCovers?.(account.id, previous.id, user) : null;
         const writeOffGuard = WRITE_OFF_GUARDED.edit.has(previous.kind) ? writeOffBalanceGuard(store, account.id, { action: "entry-edit", kind: guardKindOf(previous) }) : null;
         const meta = finRef && !corporateOf(input, body, previous) ? posMetaOf(body) : null;
         const eventId = bank.eventFor("account_entries", { kind: input.kind, source: previous.source, date: input.date, method: input.method, event_id: previous.eventId, fin_ref: finRef, ...(meta ? { pos: meta } : {}) });
@@ -1761,12 +1764,14 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         saveExpenseDefault(user, body, party, expense);
         normalAfter?.(previous.id); // Ç5-A tur 3c: bağlı tahsilatın 120 payı yazımdan sonra (aşarsa 409, işlem geri alınır)
         writeOffGuard?.check();
+        if (covers) step.cards = plans().shrinkForDebt(user, account.id, previous.id, covers, decrease, "Borç Yaz düzeltildi");
         audit(user, "account.entry.updated", previous.id, { accountId: cariChange ? targetId : account.id, ...(cariChange ? { previousAccountId: account.id } : {}), previous, ...input, finRef });
         return { id: previous.id };
       },
       guard: (outcome, ctx) => step?.k7.guard?.(outcome, ctx),
     });
     step?.k7.prime(result);
+    for (const planId of step?.cards || []) changed(user, { kind: "plans", planId });
     if (cariChange) {
       touched(user, accountRow(targetId));
       touched(user, account);
@@ -1788,6 +1793,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     assertOffsetFree(previous);
     if (previous.kind === "in" || previous.kind === "out") cash?.guardChange?.(previous, null, url.searchParams.get("cashForce") === "1", previous.kind === "in" ? "Bu tahsilat silinince" : "Bu ödeme silinince");
     const k7 = negativeOf([previous.finRef], previous.date, negativeForced(null, url));
+    let cards = [];
     const result = bank.post({
       user,
       module: "account",
@@ -1804,8 +1810,10 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         const writeOffGuard = WRITE_OFF_GUARDED.delete.has(previous.kind) ? writeOffBalanceGuard(store, account.id, { action: "entry-delete", kind: guardKindOf(previous) }) : null;
         // 2.5.5 (S-PG-1): Gider Ödemesi karşılığıyla birlikte silinir; Silinenler'de tek öğe — karşılık yükte (geri alınca aynı kimlik, tutar ve yazım anıyla döner).
         const pair = expenses.removePair(user, { ...previous, accountId: account.id });
+        const covers = previous.kind === "debt" ? plans()?.debtCovers?.(account.id, previous.id, user) : null;
         store.run("DELETE FROM account_entries WHERE id = ?", previous.id);
         writeOffGuard?.check();
+        if (covers) cards = plans().shrinkForDebt(user, account.id, previous.id, covers, previous.amount, "Borç Yaz silindi", { removed: true });
         trash?.add({ kind: "account-entry", ref: previous.id, title: account.name, detail: previous.note || (Number(previous.expenseOpen) >= 0 ? "Gider Ödemesi" : KIND_TEXT[previous.kind]), payload: { ...previous, ...review, ...(pair ? { expense: pair } : {}), accountId: account.id, accountName: account.name }, user });
         audit(user, "account.entry.deleted", previous.id, { accountId: account.id, accountName: account.name, ...previous, ...(pair ? { expense: pair } : {}) });
         return { id: previous.id };
@@ -1813,6 +1821,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       guard: k7.guard,
     });
     k7.prime(result);
+    for (const planId of cards) changed(user, { kind: "plans", planId });
     touched(user, account);
     changed(user, { kind: "cash" });
     ok(res, viewOf(account.id, user));

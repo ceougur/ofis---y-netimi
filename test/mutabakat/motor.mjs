@@ -209,14 +209,15 @@ export function doubtfulModelOf(allEvents, parties) {
 }
 /**
  * İade / iptal sonrası Mevcut Borç kartlarının küçülmesi (karar metinlerinden): kartların taşıdığı borç carinin borcundan büyük kalmaz; fazlası en yeni karttan başlayarak düşer.
- * 2.5.5 (S-C5C-4 = A): birden çok kartta kartın ölçüsü en çok tahsil edilmemiş kısmıdır (kart seçilmeden alınan paranın kapattığı taksit açık sayılmaz); tek kartta kartın kendi kalanı.
- * cards: [[id, { total, paid, order }]] · shownPaid: Map(id → gösterilen Tahsil Edilen) · balance: carinin bakiyesi (kuruş). Dönüş: Map(kart → kesilecek tutar).
+ * 2.5.5 (S-C5C-4 = A), 2.5.7 (S-256-10 = A; ikiz ilkesi): kartın ölçüsü en çok kapanmamış kısmıdır (kart seçilmeden alınan paranın ya da Alacak Yaz'ın kapattığı taksit açık sayılmaz), tek kartta da.
+ * cards: [[id, { total, paid, order }]] · closed: Map(id → kartın kapanmış kısmı: gösterilen Toplam − Kalan) · balance: carinin bakiyesi (kuruş) · limit: iadenin tutarı, kesinti onu aşmaz.
+ * Dönüş: Map(kart → kesilecek tutar).
  */
-export function coverCuts(cards, shownPaid, balance) {
+export function coverCuts(cards, closed, balance, limit = Infinity) {
   const own = p => Math.max(0, p.total - Math.max(0, p.paid));
-  const left = new Map(cards.map(([id, p]) => [p, cards.length > 1 ? Math.min(own(p), Math.max(0, p.total - Math.min(p.total, shownPaid?.get(id) ?? 0))) : Math.min(own(p), p.total)]));
+  const left = new Map(cards.map(([id, p]) => [p, Math.min(own(p), Math.max(0, p.total - Math.min(p.total, closed?.get(id) ?? 0)))]));
   const cuts = new Map();
-  let excess = [...left.values()].reduce((sum, n) => sum + n, 0) - Math.max(0, balance);
+  let excess = Math.min(limit, [...left.values()].reduce((sum, n) => sum + n, 0) - Math.max(0, balance));
   for (const p of [...left.keys()].sort((a, b) => b.order - a.order)) {
     if (excess <= 0) break;
     const cut = Math.min(excess, left.get(p));
@@ -357,6 +358,7 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
   // 2.5.5 (S-C5C-4 = A, SK-57 / SK-58 / SK-59 = A): taksitlendirilebilecek borç = modelin bakiyesi − carinin BÜTÜN kartlarının (Mevcut Borç, Yeni Borç, taksitli fatura) GÖSTERİLEN Kalan'ı. Model paranın
   // taksitlere dağılımını (tek borç sırası) kurmaz: Kalan programın cari kartından okunur (dağılımın kendisi test/kart-kalan-sinir-255 ve cari kâhininde sınanır); bakiye modelindir.
   const shownPlans = async accountId => new Map((await api("GET", `/api/workspace/accounts/${accountId}`)).data.plans.map(row => [row.id, { total: centsOf(row.totals.total), paid: centsOf(row.totals.paid), left: centsOf(row.totals.remaining), items: row.itemCount }]));
+  const closedOf = shown => new Map([...shown].map(([id, row]) => [id, row.total - row.left]));
   const uncovered = async accountId => Math.max(0, (M.cari.get(accountId) || 0) - [...(await shownPlans(accountId)).values()].reduce((sum, row) => sum + row.left, 0));
   // Kasa'ya etkiler (tarihli): nakit eksi korumasının modeli ve işlem zinciri denetimi bunlardan hesaplanır.
   function cashEffects() {
@@ -866,13 +868,13 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
   // Dönüş: kart → kesilen tutar (iade faturası bunu saklar; iade iptal edilince kart aynı tutarda geri büyür — programın
   // payment_json.coverCuts kuralı, 2.0.24 G3).
   // 2.5.0 S234 = A: iade / stok iadesi yolunda Borçta Kalsın ile kapatılmış kart da kırpılır; İPTAL yolu (closed: false) kapalı kartı bugünkü gibi atlar (S226 = C).
-  // 2.5.5 (S-C5C-4 = A): birden çok kartta kartın ölçüsü en çok tahsil edilmemiş kısmıdır (kart seçilmeden alınan paranın kapattığı taksit açık sayılmaz); tek kartta kartın kendi kalanı.
+  // 2.5.7 (S-256-10 = A): kartın ölçüsü gösterilen Kalan'ıdır, tek kartta da; stok iadesinde kesinti iadenin tutarını (limit) aşmaz.
   // before: ölçünün iadeden ÖNCE okunmuş hâli (stok iadesi). Kart küçülünce kesilen borç kart dışı kalır ve kart seçilmeden alınan parayı kendine çeker; ölçü iadeden SONRA okunursa kartın
   // tahsil edilmiş kısmı eksik görünür ve model kartı fazla keser (Uzun Doğrulama 2.5.5, tohum 4 işlem 2304).
-  async function trimCovers(accountId, { closed = true, before = null } = {}) {
+  async function trimCovers(accountId, { closed = true, before = null, limit = Infinity } = {}) {
     const cards = [...M.plans.entries()].filter(([, p]) => p.accountId === accountId && p.covers && !p.invoiceId && (p.status === "active" || (closed && p.status === "closed")));
-    const shown = cards.length > 1 ? before || await shownPlans(accountId) : new Map();
-    const cuts = coverCuts(cards, new Map([...shown].map(([id, row]) => [id, row.paid])), M.cari.get(accountId));
+    const shown = cards.length ? before || await shownPlans(accountId) : new Map();
+    const cuts = coverCuts(cards, closedOf(shown), M.cari.get(accountId), limit);
     for (const [p, cut] of cuts) p.total -= cut;
     return cuts;
   }
@@ -886,7 +888,7 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
     const balance = M.cari.get(accountId);
     const measuredAfter = () => {
       const again = rows.map(row => [row.id, { total: row.was, paid: row.paid, order: row.order, row }]);
-      const cuts = coverCuts(again, new Map([...shown].map(([id, row]) => [id, row.paid])), balance);
+      const cuts = coverCuts(again, closedOf(shown), balance);
       return again.every(([, card]) => card.total - (cuts.get(card) || 0) === card.row.now);
     };
     const settled = (coverGapWithin(rows, money.loose) && coverSettled(rows, balance, money.cash, gone)) || (before && returnMovedMoney(rows) && measuredAfter());
@@ -910,11 +912,11 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
   // Stok iadesinden sonraki küçülme. Ölçü iadeden ÖNCE okunur; iade bir borcu kapatınca oradaki para öbür karta kayabilir ve program kaymış hâli ölçer (2.5.7 B26 üçüncü eksik: A kartı 400,
   // B kartı 200, cariye ödeme 600, A'ya tahsilat 1.000, iade 700 → para B'yi de kapatır, B kesilmez; model B'yi 0 sanır. Ters yönü: iade kartın borcunu kapatır, oradaki para karttan çıkar, program
   // daha çok keser). Kaymanın yeri dışarıdan okunamaz → birden çok kartta tutmayan sonuç ölçülemedi diye SAYILIR (report.coverReturn; ders 62). Tek kartta ve kart seçmeden alınmış para yokken birebir.
-  async function settleReturn(accountId, before) {
+  async function settleReturn(accountId, before, limit) {
     const cards = [...M.plans.entries()].filter(([, p]) => p.accountId === accountId && p.covers && !p.invoiceId && (p.status === "active" || p.status === "closed"));
     const was = new Map(cards.map(([, p]) => [p, p.total]));
     const money = coverMoney(M, accountId, { closed: true });
-    await trimCovers(accountId, { before });
+    await trimCovers(accountId, { before, limit });
     if (cards.length > 1) await compareCovers(accountId, cards, was, money, report.coverReturn, { before });
   }
 
@@ -1573,7 +1575,7 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
         if (pay === "cash") M.kasa[method] -= amount;
         else {
           cariAdd(src.accountId, -amount);
-          await settleReturn(src.accountId, before);
+          await settleReturn(src.accountId, before, amount);
         }
         M.moves.push({ id: r.data.moveId, itemId: src.itemId, kind: "in", qty, price4: src.price4, pay, method, accountId: src.accountId, amount, stored: amount, reason: "return", date: day, bankId: b?.id || "" });
         return;

@@ -181,9 +181,9 @@ describe("Ç7b tur 3 — kart küçülmesi (karar (4)), S15, S206 / S210 / S211,
     assert.equal((await totals(A)).balance, balance, "bakiye değişmedi");
   });
 
-  it("S206 / S211 ailesi: faturayı içine ALMAMIŞ Mevcut Borç kartı iptalde borçtan büyük kalırsa küçülür; kalanı 0'a inen kart kapanır (borçsuz açık kart kalmaz)", async () => {
-    // Elle Borç 400 → kart 400 (içine alır) → SONRA fatura 500 (kart onu içine almaz) → bağsız tahsilat 400 (bakiye 500) → fatura İptal Et → bakiye 0; kartın kalanı 400 > 0
-    // → kart 400 küçülür (tutar 0), kapanır. Bakiye ve Kasa değişmez.
+  it("S206 / S211 ailesi: faturayı içine ALMAMIŞ Mevcut Borç kartı iptalde kendi borcuyla kalır: kart seçilmeden ödenmiş kart ödenmiş görünür (S-256-10 = A)", async () => {
+    // Elle Borç 400 → kart 400 (içine alır) → SONRA fatura 500 (kart onu içine almaz) → bağsız tahsilat 400 (bakiye 500) → fatura İptal Et → bakiye 0. Kartın 400'ü tahsil edilmiştir
+    // (kalan 0): iptal karta dokunmaz. 2.5.6'ya kadar kartın kendi hesabı 400'ü açık sayıp kartı 0'a indiriyor, alınan para kartta görünmüyordu.
     const A = await acc();
     await must("Borç Yaz", api.post(`${W}/accounts/${A}/entries`, { kind: "debt", amount: "400", date: "2026-10-07", note: "Elle borç" }));
     const p = (await must("kart", api.post(`${W}/plans`, { accountId: A, name: "Mevcut T", total: "400", registeredOn: "2026-10-07", mode: "auto", count: 2, firstDue: "2026-10-10", coversBalance: true }))).id;
@@ -192,7 +192,9 @@ describe("Ç7b tur 3 — kart küçülmesi (karar (4)), S15, S206 / S210 / S211,
     assert.equal((await totals(A)).balance, 500);
     assert.deepEqual(planRow(p), { status: "active", total: 400, deletedAt: null }, "tahsilattan sonra kart dokunulmadı (borç 500 ≥ kart 400)");
     await must("iptal", api.post(`${W}/invoices/${f}/cancel`, { reason: "içine almamış kart" }));
-    assert.deepEqual(planRow(p), { status: "closed", total: 0, deletedAt: null }, "kart 400 küçüldü (tutar 0) ve kapandı");
+    assert.deepEqual(planRow(p), { status: "active", total: 400, deletedAt: null }, "iptal karta dokunmadı");
+    const { totals: kart, state } = await must("kart", api.get(`${W}/plans/${p}`));
+    assert.deepEqual([kart.total, kart.paid, kart.remaining, state], [400, 400, 0, "done"], "kart ödenmiş görünür");
     assert.equal((await totals(A)).balance, 0);
     await integrity("içine almamış kart");
   });

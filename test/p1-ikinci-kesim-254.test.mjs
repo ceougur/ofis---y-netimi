@@ -28,7 +28,7 @@ const HUCRELER = {
   // Kilitliyken iadenin 300'ü en eski borca, vadesi 20.01 olan Ocak satışına gider (kartın ilk taksiti 01.02) → kart 900 görünür; kilit kalkınca iade kendi faturasınındır: kart 600, Ocak satışı 300.
   S: {
     ad: "ikinci olay kilit KALKTIKTAN sonra: tahsilat 300 ve Ocak satışının iadesi", adimlar: [ocakSatisi, iade], kilitliKalan: [900], kalan: [600], bakiye: 900,
-    sonra: ["2027-02-16", async (p, o) => { await p.kayit(o.C, "in", 300, "2027-02-16"); await p.iade(o.C, o.ocak, "2027-02-16", 1); }], son: { kalan: 300, toplam: 300, bakiye: 300 },
+    sonra: ["2027-02-16", async (p, o) => { await p.kayit(o.C, "in", 300, "2027-02-16"); await p.iade(o.C, o.ocak, "2027-02-16", 1); }], son: { kalan: 300, toplam: 600, bakiye: 300 }, // 2.5.7: S-256-10 = A — kart seçilmeden alınan 300 karttan ayrıca kesilmez (600 / Tahsil Edilen 300 / 300; önceden toplam 300)
   },
   Z: { ad: "kart var, iade yok (kilit gidip gelir)", adimlar: [], kalan: [900], bakiye: 900 },
 };

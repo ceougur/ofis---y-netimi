@@ -272,14 +272,14 @@ describe("2.5.5 para-3 — kartın Kalan'ı ve yeni kart sınırı", { timeout: 
     await bekle(id, [900, 500, 0, 100, 0, 300], "L14");
     assert.equal(await bakiye(C), tl(300));
   });
-  it("L15 tek kartta bağsız tahsilattan sonra faturasız iade bugünkü gibi (S140 = A, S151 = B)", async () => {
+  it("L15 tek kartta bağsız tahsilattan sonra faturasız iade: kart iade kadar küçülür, alınan para kartta kalır (S-256-10 = A; S151 = B)", async () => {
     const C = await cari("L15");
     await satis(C, 900);
     const id = await ac(C, 900);
     await bagsiz(C, 500);
     await stoktanIade(C, 100);
     const { totals: t } = await kartOku(id);
-    assert.deepEqual([kurus(t.total), kurus(t.paid), kurus(t.remaining), await bakiye(C)], [300, 0, 300, 300].map(tl));
+    assert.deepEqual([kurus(t.total), kurus(t.paid), kurus(t.remaining), await bakiye(C)], [800, 500, 300, 300].map(tl));
   });
   it("L16 silinen ikinci kart geri yüklenir; arada 400 alınmışsa yüklenmez", async () => {
     const geri = async id => {

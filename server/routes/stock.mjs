@@ -418,7 +418,8 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
   // kart aynı taksitlere geri büyür (plans.growForInvoice items — iade iptaliyle aynı yardımcı); kaydı olmayan eski hareket bugünkü gibi (geri büyümez). Aynı işlemin içinde çağrılır.
   const RETURN_CUTS = "stock.return.cuts";
   function trimReturn(user, moveId, accountId, note) {
-    const trimmed = plans().trimCovers(accountId, user, note);
+    // 2.5.7: iade kartı en çok kendi tutarı kadar küçültür (iade faturasındaki gibi).
+    const trimmed = plans().trimCovers(accountId, user, note, { returnId: moveId, limit: Number(store.get("SELECT amount FROM stock_moves WHERE id = ?", moveId)?.amount) || 0 });
     if (trimmed.length) {
       const cuts = {};
       const items = {};
