@@ -251,7 +251,7 @@ function ortakHucreler(ver) {
     const x = ayni(ver(), "pos", "H1", { [D2]: [200, 200, 0], [SUBAT]: [200, 200, 0] });
     assert.deepEqual(acikSatir(x.li(D2)), [[x.o.li.f[0].no, "Alacak (Satış)", "01.12.2026", 500, 200]]);
     const [satir] = read(x.g.li.dosya(), "SELECT e.invoice_id AS bag, r.doc_no AS no, r.doc_date AS gun, r.year AS yil FROM account_entries e JOIN archive_refs r ON r.src_table = 'account_entries' AND r.src_id = e.id AND r.field = 'invoice_id' WHERE e.account_id = ? AND e.devir_role = 'pos'", x.o.li.C);
-    assert.deepEqual(satir, { bag: "", no: x.o.li.f[0].no, gun: "2026-12-01", yil: "2027" });
+    assert.deepEqual(satir, { bag: "", no: x.o.li.f[0].no, gun: "2026-12-01", yil: "2026" }); // 2.5.7 (S-255-44 = A): künyenin yılı faturanın durduğu arşivin yılı (eskiden bağın devredildiği 2027)
   });
   it("(H2) POS 04.01.2028'de bankaya geçer: 300; açık 200 değişmez", () => {
     const x = okunan(ver(), "pos", "H1");
