@@ -15,7 +15,7 @@ import { closingDayOf, priorResultsOf } from "../financial-statements.mjs";
 import { bookTypeOf } from "../book-type.mjs";
 import { LEDGER_RULE_VERSION, localDayOf, reconcile, trialBalance } from "../general-ledger.mjs";
 import { taxSharesOfEntries } from "../tax-shares.mjs";
-import { vatCarryWalk, vatOpeningResidue } from "../vat-carry.mjs";
+import { vatCarryAt, vatCarryWalk, vatOpeningResidue } from "../vat-carry.mjs";
 import { CLOSE_RULE_WAIVE, closeDaySql } from "../accounts.mjs";
 import { postedRuleDiffCorrections, ruleDiffCorrectionPlan, ruleDiffCorrectionYear } from "../ledger-opening.mjs";
 import { INVOICE_KINDS } from "../invoice-math.mjs";
@@ -798,6 +798,7 @@ function preflightFacts({ store, ledger, live, K, today, accountList, names = ne
   // 2.5.2 D4a TUR 8 (İş 2 — S-D4A2-1 = A, kullanıcı 03.12.2026 06:35 UTC): K ve öncesinde dönemi kapanmış, KDV mahsubu yapılmamış aylar (ön denetim DURDURUR — preflight.mjs).
   const kdvTablo = {};
   facts.kdvMahsupsuz = kdvMahsupsuzAylar({ store, live, K, tablo: kdvTablo });
+  if (!facts.aralikMahsubu.yapildi) facts.aralikMahsubu.bos = mahsubuBos(kdvTablo, live, month);
   // 2.5.2 KTA-2 (b) — S-DKD2-2 = A: mahsuptan sonra değişmiş aylar (preflight.mjs kdvMahsupSonrasiAylar; aynı ay tablosu).
   facts.kdvMahsupSonrasi = kdvMahsupSonrasiAylar({ months: kdvTablo.months, active: kdvTablo.active, K, lock: kdvTablo.lock, opening: kdvTablo.opening });
   // 2.5.3 P2 (KB2-5 = A, S-O1K-1 = A): Aralık mahsubunun ayrı satırla düştüğü önceki yıl payları — planın 191 dönem etiketi (plan.mjs vatCells) bu payları azalışın ayına yazar.
@@ -879,6 +880,13 @@ export function kdvMahsupsuzAylar({ store, live, K, tablo = null }) {
     out.push({ ay, hesaplananMinor: own.out, indirilecekMinor: own.input + carried, kilitli: Boolean(lock) && end <= lock, sonrakiMahsuplar: active.filter(item => item.month > ay).map(item => item.month) });
   }
   return out;
+}
+/** Ayda mahsup edilecek tutar yok: KDV hareketi, önceki mahsuplardan taşınan azalış ve devreden KDV (190) sıfır — KDV Mahsup Fişi o ayı aynı ölçüyle reddeder (routes/tax.mjs preview). */
+function mahsubuBos({ months, active, opening }, live, month) {
+  const own = months.get(month) || { out: 0, input: 0 };
+  if (own.out || own.input + vatCarryAt(ay => months.get(ay)?.input || 0, active, month, { opening }).carriedMinor) return false;
+  const devreden = live.reduce((sum, entry) => (entry.date < `${month}-01` ? (entry.lines || []).reduce((acc, line) => (line.account === "190" ? acc + (Number(line.debit) || 0) - (Number(line.credit) || 0) : acc), sum) : sum), 0);
+  return !(devreden > 0);
 }
 const monthEndOf = ym => {
   const at = new Date(Date.UTC(Number(ym.slice(0, 4)), Number(ym.slice(5, 7)), 0));

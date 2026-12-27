@@ -723,6 +723,17 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const note = KALEM_NOTE.exec(String(store.get("SELECT note FROM account_entries WHERE id = ?", originalIdValue)?.note || ""));
     return { year: kalem.year, no: note ? note[1] : "", date: note ? `${note[4]}-${note[3]}-${note[2]}` : "", id: kalem.id };
   }
+  /** Asıl faturası arşivde olan iadelere (liste satırları) asıl belgenin numarası ve günü: kartın okuduğu başvurular, tek sorguda. */
+  function withArchivedOriginals(list) {
+    const wanted = list.filter(row => INVOICE_KINDS[row.kind]?.return && !row.originalNumber);
+    if (!wanted.length || !archiveRefsReady()) return list;
+    const refs = new Map(store.all("SELECT src_id AS returnId, doc_no AS no, doc_date AS date FROM archive_refs WHERE src_table = 'invoices' AND field = 'original_id' AND src_id IN (SELECT value FROM json_each(?)) ORDER BY created_at, rowid", JSON.stringify(wanted.map(row => row.id))).map(row => [row.returnId, row]));
+    for (const row of wanted) {
+      const ref = refs.get(row.id) || archiveRefOfReturn(row.id, row.originalId);
+      if (ref) Object.assign(row, { originalNumber: ref.no || "", originalDate: ref.date || "" });
+    }
+    return list;
+  }
   /**
    * İadenin asıl faturası: `arsiv:<yıl>:<fatura>` → arşivden; canlı fatura → invoiceRow; kayıtlı iadenin (existing) devir biçimindeki bağı (kalem / '' + başvuru) → arşivden;
    * canlı dosyada olmayan ham kimlik → arşivlerde. Hiçbirinde yoksa dört alanlı ileti (404 return-original-missing).
@@ -1843,7 +1854,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       totals.open = roundMoney(totals.open + (row.open || 0));
       if (row.payState === "overdue") totals.overdue = roundMoney(totals.overdue + (row.open || 0));
     }
-    const out = { invoices, totals, tabCounts: tabCounts(query.account), canManage: canUser(user, "invoices.manage") };
+    const out = { invoices: withArchivedOriginals(invoices), totals, tabCounts: tabCounts(query.account), canManage: canUser(user, "invoices.manage") };
     // Gözden geçirme 2.4.3 (S2): "Tümünü Gönder" düğmesinin sayısı Gönderilecekler'in tamamı (sekme sayısı; cari süzgecinden bağımsız — sunucu
     // bütün bekleyenleri eski tarihliden başlayarak gönderir).
     if (query.tab === "pending") out.pendingTotal = query.account ? tabCounts("").pending : out.tabCounts.pending;

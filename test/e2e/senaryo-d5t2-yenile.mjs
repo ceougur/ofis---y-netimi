@@ -420,6 +420,7 @@ try {
   await Promise.all([page.waitForURL(/admin\.html/), page.click(`${TOP} [data-answer="yes"]`)]);
   // son-mm1 (S-MS-1 = A): takas başlamadan duran Bitir oturumu AÇIK bırakır ("Devri Yenileme Durdu" kartı); nedenler ve çakışma listesi aynı kartta.
   await page.waitForSelector('#adm-devir [data-devir-yenile-durum="durdu"]', { timeout: 180000 });
+  ok((await page.evaluate(() => window.HOF.companyId)) === co, "Bitir Yönetim'i düzeltilen şirketle açtı (2.5.7 D1)");
   const isDurdu = await must("durmuş iş", api.get(`/api/admin/devir/yenile/${isId}`));
   const tl = minor => (minor / 100).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const satirlar = await page.$$eval("#adm-devir [data-devir-cakisma-listesi] tbody tr", rows => rows.map(row => row.textContent.replace(/\s+/g, " ").trim()));

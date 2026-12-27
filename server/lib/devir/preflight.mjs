@@ -499,7 +499,8 @@ export function devirPreflight(facts = {}, plan = null, { isRoot = false, today 
   // ---- UYARIR (§5 + G4) ----
   const offset = facts.aralikMahsubu;
   // 2.5.2 D4a TUR 8 (İş 2): Aralık mahsupsuz ve KDV'si varsa DURDURUR (yukarıda) aynı şeyi söyler — uyarı yalnız durdurma yokken.
-  if (offset && !offset.yapildi && !unoffset.some(row => row.ay === offset.ay)) {
+  // Mahsup edilecek tutarı olmayan Aralık'ta (bos) uyarı da yok: KDV Mahsup Fişi o ayı reddeder, uyarı giderilemezdi.
+  if (offset && !offset.yapildi && !offset.bos && !unoffset.some(row => row.ay === offset.ay)) {
     // B-11 (BAŞ MİMAR önerisi): Ocak başındaki devirlerin çoğu buna düşer — belirgin uyarı + bağlantı.
     notice({
       kod: "aralik-mahsubu", baslik: "Önce Aralık Mahsubunu Yapın",

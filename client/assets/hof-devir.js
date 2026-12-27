@@ -395,10 +395,12 @@
       const alan = String(y.alan || "").trim();
       return alan ? `${okunur} · ${alan}` : okunur;
     }
+    /** Yönetim › Yıl Sonu Devri, verilen şirketle (admin.js ?sirket=). */
+    const yonetimAdresi = sirket => `/admin.html${sirket ? `?sirket=${encodeURIComponent(sirket)}` : ""}#devir`;
     // 2.5.3 P3a (B 224): program yeniden başlatılınca uygulanacak işlemin adı (sunucu archives[].yenile.bekleyen) — durum bandı 'Devri Yenile: …' yerine o işlemin adıyla.
     const BEKLEYEN_ISLEM = { "devri-geri-al": "Devri Geri Al", "devri-yenile": "Devri Yenile", devir: "Yıl Sonu Devri" };
 
-    return { yedekAdi, geriAlYedekMetni, BEKLEYEN_ISLEM, esc, gun, sayi, ASAMALAR, asamaAdi, asamaOrani, yoklamaAraligi, yenileYoklamaAraligi, yonelmeEki, gunEki, saatKadar, HEDEFLER, hedefOf, hedefAdresi, hedefKuraliKoy, iletiHtml, nedenlerHtml, hataNedenleri, raporHtml, ADIMLAR, ileriDurumu, devirYillari, arsivNotu, geriAlDurumu, yenileDurumu, cakismaHtml, sifirlaKilitCumlesi, yenileDugmesi, yenileSonucu, yenile001Sonucu, acilisBildirimi };
+    return { yedekAdi, geriAlYedekMetni, BEKLEYEN_ISLEM, yonetimAdresi, esc, gun, sayi, ASAMALAR, asamaAdi, asamaOrani, yoklamaAraligi, yenileYoklamaAraligi, yonelmeEki, gunEki, saatKadar, HEDEFLER, hedefOf, hedefAdresi, hedefKuraliKoy, iletiHtml, nedenlerHtml, hataNedenleri, raporHtml, ADIMLAR, ileriDurumu, devirYillari, arsivNotu, geriAlDurumu, yenileDurumu, cakismaHtml, sifirlaKilitCumlesi, yenileDugmesi, yenileSonucu, yenile001Sonucu, acilisBildirimi };
   })();
   /* D5-SAF-BITIS */
 
@@ -608,7 +610,7 @@
       title: baslik,
       eyebrow: "DEVİR DÜZELTME OTURUMU",
       size: "small",
-      body: `<div class="hof-devir" data-devir-oturum-kapandi="${surer ? "bitirildi" : "kapandi"}"><p class="hof-modal-text">${esc(cumle)}</p>${surer ? "" : (job.nedenler || []).map(item => D5.iletiHtml({ ...item, seviye: "durdurur" }, { nedenAdi: job.asama === "vazgecildi" ? "Açıklama" : "" })).join("")}<div class="hof-actions"><a class="hof-button hof-button-ghost" href="/" data-working-year>Çalışma Yılına Dön</a><a class="hof-button" href="/admin.html#devir" data-devir-yonetim>Yıl Sonu Devri'ne Git</a></div></div>`,
+      body: `<div class="hof-devir" data-devir-oturum-kapandi="${surer ? "bitirildi" : "kapandi"}"><p class="hof-modal-text">${esc(cumle)}</p>${surer ? "" : (job.nedenler || []).map(item => D5.iletiHtml({ ...item, seviye: "durdurur" }, { nedenAdi: job.asama === "vazgecildi" ? "Açıklama" : "" })).join("")}<div class="hof-actions"><a class="hof-button hof-button-ghost" href="/" data-working-year>Çalışma Yılına Dön</a><a class="hof-button" href="${esc(D5.yonetimAdresi(r.company))}" data-devir-yonetim>Yıl Sonu Devri'ne Git</a></div></div>`,
     });
     return modal;
   }
@@ -723,7 +725,8 @@
       ssSet(STORE_IS, { tur: "yenile", id: job.id || r.id, company: r.company, yil: r.year, yeniCalisma: job.yeniCalisma || "", an: new Date().toISOString() });
       oturumKapandi = true;
       clearTimeout(oturumTimer);
-      window.location.href = "/admin.html#devir";
+      // Yönetim sunucuda seçili şirketi değil düzeltilen şirketi açar (seçim başka pencerede değişmiş olabilir).
+      window.location.href = D5.yonetimAdresi(r.company);
     } catch (error) {
       oturumDugmeleri(false);
       HOF.modal({ title: "Oturum Bitirilemedi", eyebrow: "DEVİR DÜZELTME OTURUMU", size: "small", body: `<div class="hof-devir" data-devir-oturum-hata>${D5.hataNedenleri(error).map(item => D5.iletiHtml({ ...item, seviye: "durdurur" })).join("")}</div>` });

@@ -1,0 +1,136 @@
+// 2.5.7 P1 — devrin küçük maddeleri (2.5.7-KOD-GOREVI §4 P1):
+//   D1  düzeltme oturumunun Yönetim adresleri düzeltilen şirketi taşır (sunucuda seçili şirket başka olabilir).
+//   D18 KDV'si ve devreden KDV'si olmayan Aralık'ta "Önce Aralık Mahsubunu Yapın" uyarısı çıkmaz: KDV Mahsup Fişi de o ayı "mahsup edilecek tutar yok" diye reddeder. Mahsup yapılabilen Aralık'ta uyarı kalır.
+//   D8  asıl faturası arşivde olan iade listede ve İade Faturaları raporunda asıl belgenin numarasını gösterir (ikinci devirden sonra da).
+//   G8  geçen yıl Değersiz Alacak yazılmış cariyi alacaklıya götüren iade devirli dosyada da reddedilir (ikizle aynı kod, bakiye değişmez); alacaklıya götürmeyen iade ikisinde de kabul.
+// ESKİ KODDA KIRMIZI: D1 yonetimAdresi yok; D18 uyarı KDV'siz şirkette de çıkar; D8 "İade Edilen" boş; G8 devirli dosya 100'lük iadeyi kabul eder (bakiye −100).
+// DERS 59 — hangi yanlış kod bu testi geçerdi? D18'de uyarıyı büsbütün kaldıran ya da yalnız Aralık'ın hareketine bakan → "devreden" şirketi; D8'de yalnız ilk devrin başvurusunu okuyan → ikinci devir;
+// G8'de Değersiz satırı olan caride her iadeyi reddeden → (küçük iade) sınaması.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { after, before, describe, it } from "node:test";
+import vm from "node:vm";
+import { boot } from "./banka-210-ortak.mjs";
+import { previewOf } from "./fixtures/devir-d4b1-ortak.mjs";
+import { devret } from "./fixtures/ikiz-255-ortak.mjs";
+import { acik, islemler, saat } from "./fixtures/para-254-ortak.mjs";
+
+const KAYNAK = readFileSync(new URL("../client/assets/hof-devir.js", import.meta.url), "utf8");
+
+describe("D1 — düzeltme oturumundan Yönetim'e dönüş şirketi taşır", () => {
+  const kutu = { Intl, URLSearchParams };
+  vm.runInNewContext(`${KAYNAK.slice(KAYNAK.indexOf("/* D5-SAF-BASLA */"), KAYNAK.indexOf("/* D5-SAF-BITIS */"))}\nthis.D5 = D5;`, kutu);
+  it("adres şirketi taşır; şirket bilinmiyorsa yalnız bölüm", () => {
+    assert.equal(typeof kutu.D5.yonetimAdresi, "function", "D5.yonetimAdresi");
+    assert.equal(kutu.D5.yonetimAdresi("sirket-002"), "/admin.html?sirket=sirket-002#devir");
+    assert.equal(kutu.D5.yonetimAdresi(""), "/admin.html#devir");
+  });
+  it("oturumun Bitir / Vazgeç yolunda şirketsiz Yönetim adresi yok", () => {
+    const oturum = KAYNAK.slice(KAYNAK.indexOf("/* D5-SAF-BITIS */"));
+    assert.deepEqual(oturum.match(/location\.href = "\/admin\.html[^"]*"|data-devir-oturum-kapandi=[^\n]*href="\/admin\.html[^"]*"/g) || [], []);
+  });
+});
+
+describe("D18 — Aralık mahsubu uyarısı yalnız mahsup yapılabiliyorken", () => {
+  let side;
+  const kodlar = {};
+  const mahsup = {};
+  before(async () => {
+    const s = saat("2026-11-10");
+    side = await boot({ now: s.now });
+    const devreden = (await side.api.post("/api/companies", { name: "Devreden" })).data.company.id;
+    const kdvliBelge = async (id, kind, gun) => {
+      const p = islemler(side.api, id);
+      const accountId = await p.cari("Örnek Cari", "both");
+      await p.ok("fatura", side.api.post(p.w("invoices"), { kind, accountId, issueDate: gun, ...(kind === "purchase" ? { number: "A1" } : {}), lines: [{ name: "Hizmet", qty: 1, unitPrice: 1000, discountRate: 0, vatRate: 20 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true }));
+    };
+    const bak = async (ad, id) => {
+      const { result } = await previewOf(side.api, { company: id, cutoff: "2026-12-31" });
+      kodlar[ad] = ["uyarir", "durdurur"].map(tur => result.onDenetim[tur].map(row => row.kod).filter(kod => /mahsub|mahsup/.test(kod)));
+      const p = islemler(side.api, id);
+      mahsup[ad] = (await p.ok("mahsup ön izleme", side.api.get(p.w("tax/vat-offset?month=2026-12")))).preview;
+    };
+    await kdvliBelge(devreden, "purchase", "2026-11-10");
+    s.gun("2027-01-05");
+    const p = islemler(side.api, devreden);
+    await p.ok("Kasım mahsubu", side.api.post(p.w("tax/vat-offset"), { month: "2026-11" }));
+    await bak("devreden", devreden);
+    await bak("bos", "sirket-001");
+    await kdvliBelge("sirket-001", "sale", "2026-12-10");
+    await bak("hareketli", "sirket-001");
+  });
+  after(() => side?.server.close());
+
+  it("KDV'si ve devreden KDV'si olmayan şirkette uyarı yok; mahsup penceresi de o ayı reddeder", () => {
+    assert.match(mahsup.bos.blocks.join(" "), /mahsup edilecek tutar yok/);
+    assert.deepEqual(kodlar.bos, [[], []]);
+  });
+  it("Kasım'dan devreden KDV varken Aralık hareketsiz de olsa uyarı durur; mahsup yapılabilir", () => {
+    assert.equal(mahsup.devreden.allowed, true, JSON.stringify(mahsup.devreden.blocks));
+    assert.deepEqual(kodlar.devreden, [["aralik-mahsubu"], []]);
+  });
+  it("Aralık'ta KDV hareketi varken devir durur (değişmedi)", () => {
+    assert.equal(mahsup.hareketli.allowed, true, JSON.stringify(mahsup.hareketli.blocks));
+    assert.deepEqual(kodlar.hareketli.map(liste => liste.length), [0, 1]);
+  });
+});
+
+describe("D8 + G8 — geçen yılın belgesine iade", () => {
+  const sonuc = {};
+  before(async () => {
+    for (const devirli of [false, true]) {
+      const s = saat("2026-11-01");
+      const side = await boot({ now: s.now });
+      try {
+        const company = (await side.api.post("/api/companies", { name: "İade Şirketi" })).data.company.id;
+        const p = islemler(side.api, company);
+        const [C, D] = [await p.cari("Örnek Cari"), await p.cari("Şüpheli Cari")];
+        const f = await p.fatura(C, "2026-11-01", 8, acik, { fiyat: 100 });
+        const d = await p.fatura(D, "2026-11-01", 3, acik, { fiyat: 100 });
+        s.gun("2026-12-12");
+        await p.supheli(D, 300, "2026-12-12");
+        s.gun("2026-12-20");
+        await p.degersiz(D, 200, "2026-12-20");
+        s.gun("2027-01-05");
+        if (devirli) await devret(side.api, company, "2026-12-31");
+        else await p.kilit("2026-12-31");
+        if (devirli) for (const x of [f, d]) x.arsiv = `arsiv:2026:${x.id}`;
+        s.gun("2027-01-10");
+        const iade = await p.iade(C, f, "2027-01-10", 3);
+        const oku = async (iade, yil) => {
+          const satir = (await p.ok("liste", side.api.get(p.w(`invoices?tab=returns&account=${C}`)))).invoices.find(row => row.id === iade);
+          const { headers, rows } = await p.rapor("fatura-iade", `from=${yil}-01-01&to=${yil}-12-31`);
+          return { liste: satir && [satir.originalNumber, satir.originalDate], rapor: rows.filter(row => row[headers.indexOf("Cari")] === "Örnek Cari").map(row => row[headers.indexOf("İade Edilen")]) };
+        };
+        const r = { no: f.no, ilk: await oku(iade, 2027) };
+        const iadeIste = qty => side.api.post(p.w("invoices"), { kind: "sale_return", accountId: D, originalId: d.arsiv || d.id, issueDate: "2027-01-10", lines: [{ originLineId: d.line, name: "Hizmet", qty, unitPrice: 100, discountRate: 0, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true, cashForce: true });
+        const buyuk = await iadeIste(2);
+        r.buyuk = [buyuk.status, buyuk.data.code, (await p.oku(D)).bakiye];
+        r.ileti = String(buyuk.data.error || "");
+        const kucuk = await iadeIste(1);
+        r.kucuk = [kucuk.status, (await p.oku(D)).bakiye];
+        await p.mutabakat(devirli ? "devirli" : "ikiz");
+        s.gun("2028-01-05");
+        if (devirli) await devret(side.api, company, "2027-12-31");
+        s.gun("2028-01-10");
+        r.ikinci = await oku(await p.iade(C, f, "2028-01-10", 2), 2028);
+        sonuc[devirli ? "devirli" : "ikiz"] = r;
+      } finally {
+        await side.server.close();
+      }
+    }
+  }, { timeout: 100_000 });
+
+  for (const [an, ad] of [["ilk", "ilk devirden sonra"], ["ikinci", "ikinci devirden sonra"]]) {
+    it(`(D8) listede ve raporda asıl faturanın numarası — ${ad}`, () => {
+      for (const [dosya, r] of Object.entries(sonuc)) assert.deepEqual(r[an], { liste: [r.no, "2026-11-01"], rapor: [r.no] }, dosya);
+    });
+  }
+  it("(G8) cariyi alacaklıya götüren iade ikisinde de reddedilir; bakiye değişmez", () => {
+    for (const [ad, r] of Object.entries(sonuc)) assert.deepEqual(r.buyuk, [409, "doubtful-writeoff-balance", 10_000], ad);
+    assert.match(sonuc.devirli.ileti, /20\.12\.2026 tarihli 200,00 TL Değersiz Alacak satırı devredilmiş yılda \(2026 arşivinde\).*Devri Yenile/s);
+  });
+  it("(G8) alacaklıya götürmeyen iade ikisinde de kabul edilir", () => {
+    for (const [ad, r] of Object.entries(sonuc)) assert.deepEqual(r.kucuk, [200, 0], ad);
+  });
+});

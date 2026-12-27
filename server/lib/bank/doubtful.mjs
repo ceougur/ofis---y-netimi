@@ -21,6 +21,7 @@ import { createAccountLines } from "../account-lines.mjs";
 import { accountLedger, waivesSql } from "../accounts.mjs";
 import { doubtfulBefore } from "../obligation-queue.mjs";
 import { DEVIR_YEARS_KEY, devirYearsOfSetting } from "../devir/archives.mjs";
+import { hasHistory, readHistory } from "../devir/history.mjs";
 
 export const DOUBTFUL_TABLES = Object.freeze(["doubtful_receivables", "doubtful_provisions"]);
 export const DOUBTFUL_TYPES = Object.freeze(new Set(["doubtful_take", "doubtful_release", "doubtful_provision", "doubtful_writeoff"]));
@@ -894,25 +895,26 @@ export function ledgerBalanceMinor(store, party) {
  * eksiye götüren iptal / iade her durumda ret; ileti nedeni iki duruma göre anlatır.
  * 2.5.1 M2 tur 3 — S-M2T2-2 = A (aynı karar anı; AYNEN: "Değersiz Alacak'tan sonra fatura TUTARI Düzenle ile düşürülürse (2.900 → 100)? A (ÖNERİ): iade gibi reddedilsin (S241 = A ile
  * tutarlı) — bakiye 423,55 kalır."): borç yönlü belgenin (satış faturası, SMM, alıştan iade) Düzenle'si tutarı düşürüyorsa (ya da cari değişiyorsa) editInvoice aynı denetimi action "edit" ile çağırır.
- * Değersiz satırı olmayan caride hiçbir şey okunmaz (null).
+ * Değersiz satırı olmayan caride hiçbir şey okunmaz (null). Satır devredilmiş yıldaysa (arşivde) devrin geçmişinden okunur: devirli dosya devredilmemiş dosyayla aynı işlemi reddeder (S-KD3-3 = a).
  */
 // kind (2.5.1 M2 tur 5): cari hareketinin türü ("debt" | "out" | "credit") ya da "pos-refund" — iletinin sözcüğü (SK-64: işlemin kendi adıyla).
 export function writeOffBalanceGuard(store, party, { action = "cancel", kind = "" } = {}) {
   if (!party || !hasTable(store, "account_entries")) return null;
   const ownLines = () => store.all("SELECT id, source_id AS recordId, date, CAST(ROUND(amount * 100) AS INTEGER) AS minor FROM account_entries WHERE account_id = ? AND source = 'doubtful' AND kind = 'credit' ORDER BY created_at, rowid", party);
-  if (!ownLines().length) return null;
+  const pastLines = ownLines().length || !hasHistory(store) ? [] : (readHistory(store, party, { tolerant: true })?.lines || []).filter(line => line.origin === "doubtful" && line.credit > 0).map(line => ({ date: line.date, minor: Math.round(line.credit * 100) }));
+  if (!pastLines.length && !ownLines().length) return null;
   const before = ledgerBalanceMinor(store, party);
   return {
     before,
     check() {
-      const lines = ownLines();
+      const lines = pastLines.length ? pastLines : ownLines();
       if (!lines.length) return;
       const after = ledgerBalanceMinor(store, party);
       const total = lines.reduce((sum, line) => sum + line.minor, 0);
       // S-M2T2-1 = A: "Değersiz olmasaydı eksi olmazdı" koşulu yok — eksiye götüren her iptal / iade / tutar düşürme ret.
       if (!(after < before && after < 0)) return;
       const last = lines[lines.length - 1];
-      const room = writeOffRoomAfter(store, party, last);
+      const room = pastLines.length ? 0 : writeOffRoomAfter(store, party, last);
       const words = {
         cancel: { what: "Fatura iptal edilemez", act: "iptalden", by: "bu fatura olmasaydı", then: "faturayı iptal edin", op: "iptal" },
         return: { what: "İade faturası kaydedilemez", act: "iadeden", by: "bu iadeyle", then: "iadeyi kaydedin", op: "iade" },
@@ -938,6 +940,15 @@ export function writeOffBalanceGuard(store, party, { action = "cancel", kind = "
         "plan-distribute": { what: "Otomatik Dağıt kaydedilemez", act: "dağıtımdan", by: "bu dağıtımla", then: "Otomatik Dağıt'ı yeniden yapın", op: "taksit kartının toplamının düşürülmesi" },
       }[kind && kind !== "debt" ? `${action}:${kind}` : action] || { what: "İşlem kaydedilemez", act: "işlemden", by: "bu işlemle", then: "işlemi yeniden deneyin", op: "işlem" };
       const many = lines.length > 1 ? ` (carinin ${lines.length} Değersiz Alacak satırı, toplam ${tl(total)})` : "";
+      if (pastLines.length) {
+        const year = last.date.slice(0, 4);
+        throw new HttpError(
+          409,
+          `${words.what}: bu carinin ${dayText(last.date)} tarihli ${tl(last.minor)} Değersiz Alacak satırı${many} devredilmiş yılda (${year} arşivinde); ${words.act} sonra cari ${tl(-after)} alacaklı (eksi bakiye) olurdu. ` +
+            `Değersiz Alacak satırı olan caride ${words.op} cariyi alacaklıya götüremez. Ne yapmalı: yönetici Yönetim › Yıl Sonu Devri'nde Devri Yenile ile ${year} yılını açıp Değersiz Alacak satırını silsin (${WRITEOFF_FIX_WHERE}) ve yenilemeyi bitirsin, sonra ${words.then}. Hiçbir şey kaydedilmedi.`,
+          { code: "doubtful-writeoff-balance", balanceMinor: after, writeOffMinor: total, limitMinor: 0, date: last.date, year },
+        );
+      }
       const could = room > 0 ? `${words.by} o kayda en çok ${tl(room)} Değersiz Alacak yazılabilirdi` : `${words.by} o kayda Değersiz Alacak yazılamazdı`;
       // Neden: Değersiz yüzünden eksi (tur 2 cümlesi AYNEN) ya da Değersiz olmadan da eksi (S-M2T2-1 = A — Değersiz satırı silinse de cari alacaklı kalırdı).
       const why = after + total >= 0
