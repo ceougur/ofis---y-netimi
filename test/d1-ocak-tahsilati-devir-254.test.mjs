@@ -41,7 +41,7 @@ const ikiKayit = [supheli(800), supheli(1000, "2026-12-22"), tahsilat(100, "2027
 const HUCRELER = {
   A1: { ad: "tamamı (1.000) şüpheli; Ocak'ta X'e 500: 100'ü Y'ye kayar, 500'ün tamamı 128'den", adimlar: [...taban, supheli(1000), tahsilat(500, "2027-01-03", "X")], beklenen: { fatura: { Y: 500 }, bakiye: 500, supheli: 500 } },
   A2: { ad: "500'ü şüpheli (X'in tamamı + Y'nin 100'ü); Ocak'ta X'e 500", adimlar: [...taban, supheli(500), tahsilat(500, "2027-01-03", "X")], beklenen: { fatura: { Y: 500 }, bakiye: 500, supheli: 0 } },
-  A3: { ad: "bağsız para yerine 300'lük alış faturası; 1.200 şüpheli; Ocak'ta X'e 700", adimlar: [X, Y, alis(300, "2026-10-16"), supheli(1200), tahsilat(700, "2027-01-03", "X")], beklenen: { fatura: { Y: 500 }, bakiye: 500, supheli: 500 }, devirsizFatura: { X: 200, Y: 600 } },
+  A3: { ad: "bağsız para yerine 300'lük alış faturası; 1.200 şüpheli; Ocak'ta X'e 700 (S-256-1 = A: alış satışı devirden sonra da kapatmaz)", adimlar: [X, Y, alis(300, "2026-10-16"), supheli(1200), tahsilat(700, "2027-01-03", "X")], beklenen: { fatura: { X: 200, Y: 600 }, bakiye: 500, supheli: 500 } },
   A4: { ad: "Ocak'ta X'e 400 = 31.12 açığı: hiçbir para kaymaz", adimlar: [...taban, supheli(1000), tahsilat(400, "2027-01-03", "X")], beklenen: { fatura: { Y: 600 }, bakiye: 600, supheli: 600 } },
   A5: { ad: "X'in yalnız 200'ü şüpheli; Ocak'ta X'e 500: 200'ü 128'den, 300'ü 120'den", adimlar: [...taban, supheli(200), tahsilat(500, "2027-01-03", "X")], beklenen: { fatura: { Y: 500 }, bakiye: 500, supheli: 0 } },
   A6: { ad: "Ocak'ta X'e iki kez 300", adimlar: [...taban, supheli(1000), tahsilat(300, "2027-01-03", "X"), tahsilat(300, "2027-01-04", "X")], beklenen: { fatura: { Y: 400 }, bakiye: 400, supheli: 400 } },
@@ -85,13 +85,6 @@ const HUCRELER = {
   D6: { ad: "iki faturanın tamamı şüpheli, 12.01'de X'e bağlı 300'lük havale", adimlar: [...taban, supheli(1000, "2027-01-08"), havale(300, "2027-01-12", "X")], beklenen: { fatura: { X: 100, Y: 600 }, bakiye: 700, supheli: 700 } },
 };
 
-// A3: 31.12'de açık alış faturası devirde satışla netlenir (yıl sonu mahsubu — S-K4B2-4 = A, BAŞ MİMAR KARARI 27.11.2026 (2); BİLİNEN SINIR): devirsiz dosya iki faturayı brüt gösterir. Bakiye, 128, gecikmiş ve
-// yaşlandırma yine aynıdır; yalnız fatura listeleri (Açık Faturalar, Kapatılacak Fatura) ayrılır.
-const listesiz = (no, okuma) => {
-  if (!HUCRELER[no].devirsizFatura) return okuma;
-  const { fatura: f, secici, tutarlar, ...kalan } = okuma;
-  return kalan;
-};
 const yenile = async (api, company, duzelt = null) => {
   const is = await yenileBaslat(api, company);
   if (duzelt) await duzelt(islemler(api, company, url => oturum(url, company, is)));
@@ -140,13 +133,13 @@ describe("2.5.4 D1 tur 2 — şüpheli faturaya Ocak'ta bağlanmış tahsilat ve
     devirsiz = await kos(false);
     devirli = await kos(true);
   }, { timeout: 900_000 });
-  for (const [no, { ad, beklenen, devirsizFatura }] of Object.entries(HUCRELER)) {
+  for (const [no, { ad, beklenen }] of Object.entries(HUCRELER)) {
     it(`(${no}) ${ad}`, () => {
       const es = devirsiz.ilk[no];
       assert.ok(es, `devirsiz adım yapılamadı: ${devirsiz.hata[no]}`);
-      assert.deepEqual({ fatura: es.fatura, bakiye: es.bakiye, supheli: es.supheli }, { ...beklenen, fatura: devirsizFatura || beklenen.fatura }, "devirsiz ↔ elle");
+      assert.deepEqual({ fatura: es.fatura, bakiye: es.bakiye, supheli: es.supheli }, beklenen, "devirsiz ↔ elle");
       assert.ok(devirli.ilk[no], `devirli dosyada adım yapılamadı: ${devirli.hata[no]}`);
-      assert.deepEqual(listesiz(no, devirli.ilk[no]), listesiz(no, es), "devirli = devirsiz");
+      assert.deepEqual(devirli.ilk[no], es, "devirli = devirsiz");
       assert.deepEqual([devirli.ilk[no].fatura, devirli.ilk[no].secici], [beklenen.fatura, beklenen.fatura], "devirli ↔ elle: Açık Faturalar, Kapatılacak Fatura");
     });
   }
@@ -154,8 +147,7 @@ describe("2.5.4 D1 tur 2 — şüpheli faturaya Ocak'ta bağlanmış tahsilat ve
     const topla = f => Object.values(HUCRELER).reduce((sum, { beklenen }) => sum + f(beklenen), 0) * 100;
     const acik = f => Object.values(f).reduce((a, x) => a + x, 0);
     const elle = [topla(b => b.bakiye - b.supheli), topla(b => b.supheli), topla(b => acik(b.fatura))];
-    const brut = Object.values(HUCRELER).reduce((sum, { beklenen, devirsizFatura }) => sum + (devirsizFatura ? acik(devirsizFatura) - acik(beklenen.fatura) : 0), 0) * 100;
-    assert.deepEqual([devirsiz.ilk.sirket, devirli.ilk.sirket], [[elle[0], elle[1], elle[2] + brut], elle]);
+    assert.deepEqual([devirsiz.ilk.sirket, devirli.ilk.sirket], [elle, elle]);
   });
   it("(bağın biçimi) 31.12 açığına sığan bağ faturanın kaleminde kalır; sığmayan arşivdeki faturanın başvurusudur", () => {
     const bicim = no => devirli.baglar.filter(row => row.cari === devirli.O[no].C).map(row => {
@@ -177,7 +169,7 @@ describe("2.5.4 D1 tur 2 — şüpheli faturaya Ocak'ta bağlanmış tahsilat ve
     // B4, B6, B7: şüpheliden çıkarılmış faturasız borç ikinci devirde düz borçtur; onun yaşlandırma günü ikinci devirde ilk devrin gününden başlar (2.5.3'te de aynı, bütün faturasız borçlarda) → 2.5.5; gün sayısı karşılaştırılmaz.
     const eskiGun = new Set(["B4", "B6", "B7"]);
     for (const no in HUCRELER) {
-      const [a, b] = [devirli.ikinci[no], devirsiz.ikinci[no]].map(({ tutarlar, bakiye, supheli: s128, gecikmis, vadeler, yas }) => listesiz(no, { tutarlar, bakiye, s128, gecikmis, vadeler, ...(eskiGun.has(no) ? {} : { yas }) }));
+      const [a, b] = [devirli.ikinci[no], devirsiz.ikinci[no]].map(({ tutarlar, bakiye, supheli: s128, gecikmis, vadeler, yas }) => ({ tutarlar, bakiye, s128, gecikmis, vadeler, ...(eskiGun.has(no) ? {} : { yas }) }));
       assert.deepEqual(a, b, no);
     }
     assert.deepEqual(devirli.ikinci.sirket.slice(0, 2), devirsiz.ikinci.sirket.slice(0, 2), "120 ve 128");
