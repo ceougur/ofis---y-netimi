@@ -65,3 +65,9 @@ Hata payı büyük (±%50 sayılmalı): büyümenin 100.000 ile 1.000.000 satır
 
 ## SONRAKİ SÜRÜME
 - Bulgu 3 (dizin) ve hesap toplamının saklanması: milisaniye düzeyinde, yalnız çok büyük veride duyulur.
+
+## 27.12.2026 — v2.5.6 koduyla prova ve asıl koşunun başlatılması
+- Yerel (10.000 satır): üretim 11 / 11, tek kullanıcı + devir 19 / 19, yük 59 / 59. Ara kırmızılar ve nedenleri: 002'nin faturaları 10 aya yayılıyordu (üretim dilimi büyüktü); Anlık Durum Muhasebe rolüne 403 (gerçek ekran da istemiyor; on kişiden biri yönetici yapıldı). İkisi de araçta düzeldi, ürün kusuru yok.
+- GitHub prova 1 (52096154089): üretim 11 / 11; ölçüm ve yük işleri başlamadan düştü — ubuntu-latest Ubuntu 26.04'e geçti, Playwright 1.56 desteklemiyor. olcek.yml ubuntu-24.04'e sabitlendi (ci.yml ve release.yml zaten sabitti).
+- GitHub prova 2 (52097084832, `veri=52096154089` ile hazır veri): ölçüm + devir 19 / 19, yük 59 / 59, özet ve hüküm yeşil.
+- Hız: GitHub'da yazım başına 6–8 ms işlemci (bu makinede 13,7–15,7). Bütçe eşiği 25 ms'nin çok altında → asıl koşu başlatıldı. Süre hesabı (ölçüm değil, ±%50): üretim ~5–6 saat, 2 parça; ölçüm ve yükle ~8–10 saat.
