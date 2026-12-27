@@ -208,6 +208,7 @@
     "test:sema-kapisi-bs7": "node --disable-warning=ExperimentalWarning test/e2e/sema-kapisi-bs7.mjs",
     "test:baslarken-244": "node --disable-warning=ExperimentalWarning test/e2e/baslarken-244.mjs",
     "test:mutabakat": "node --disable-warning=ExperimentalWarning test/mutabakat/kos.mjs",
+    "test:ikiz": "node --disable-warning=ExperimentalWarning test/ikiz/kos.mjs",
     "test:guvenilirlik": "node --disable-warning=ExperimentalWarning test/guvenilirlik/kos.mjs",
     "test:kahin-ebelge": "python3 test/bagimsiz/ebelge/fark.py",
     "mutabakat": "node --disable-warning=ExperimentalWarning tools/mutabakat.mjs",
