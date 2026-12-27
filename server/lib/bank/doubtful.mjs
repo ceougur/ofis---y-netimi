@@ -1433,8 +1433,9 @@ export function createDoubtful({ store, bank, period, now, accounts, trash = nul
     if (kind === "provision" || kind === "provision-left") return { text: `${label} karşılığı kalan tutarı aşardı`, fix: "o kaydı" };
     return null;
   };
-  const assertNoConflict = (party, what, verb = "silinemez") => {
-    const problems = doubtfulProblems(store, { parties: [party] });
+  // known: işlemden önce de bozuk olan kayıtların anahtarları (Değersiz satırı silinirken); yalnız işlemin bozduğu engeller.
+  const assertNoConflict = (party, what, verb = "silinemez", known = null) => {
+    const problems = doubtfulProblems(store, { parties: [party] }).filter(item => !known?.has(item.key));
     if (!problems.length) return;
     const reasons = [...new Map(problems.map(item => conflictReason(item.key, verb)).filter(Boolean).map(item => [item.text, item])).values()];
     // Değersiz Alacak nedenli ret (S-DKM2-3 = C): dört parçalı ileti — ne oldu / neden / ne yapmalı / nereye; öbür nedenler eskisi gibi.
@@ -1485,10 +1486,11 @@ export function createDoubtful({ store, bank, period, now, accounts, trash = nul
     if (!entry) throw new HttpError(404, "Değersiz Alacak satırı bulunamadı.", { code: "doubtful-writeoff-missing" });
     period.assertOpen(entry.date, "Değersiz Alacak satırı");
     const head = store.get("SELECT id FROM fin_events WHERE type = 'doubtful_writeoff' AND src_table = 'account_entries' AND src_id = ? AND status = 'active'", entry.id);
+    const known = new Set(doubtfulProblems(store, { parties: [record.party] }).map(item => item.key));
     accounts().doubtfulEntry.remove(entry.id);
     setEventStatus(ctx, head?.id, "cancelled", user);
     const payload = { kind: "writeoff", id: entry.id, recordId: record.id, accountId: record.party, accountName: record.accountName, date: entry.date, amountMinor: toMinor(Number(entry.amount) || 0), entry, eventId: head?.id || "" };
-    assertNoConflict(record.party, "Değersiz Alacak satırı");
+    assertNoConflict(record.party, "Değersiz Alacak satırı", "silinemez", known);
     trash?.add({ kind: "doubtful-writeoff", ref: entry.id, title: record.accountName, detail: `Değersiz alacak ${tl(payload.amountMinor)} · ${dayText(entry.date)}`, payload, user });
     return { writeOff: payload };
   }

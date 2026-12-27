@@ -90,8 +90,8 @@ describe("2.5.5 — Mutabakat Testi hatayı ve çıkış yolunu yazar", () => {
     assert.equal((await denetim("doubtful:records")).ok, true, "yazılan yol farkı kapattı");
   });
 
-  // Bağımsız göz (dk-son-6): satır hem kalanı hem carinin borcunu aşınca iki kez sayılıyor, beş caride "(ve 7 satır daha)" yazıyordu; ayrıca yazılan yol (tek tek silme) reddediliyordu.
-  it("beş caride bozuk satır: üçü adıyla, kalanı cari sayısıyla; tek tek düzeltme kabul edilmediğinden destek yolu yazılır", async () => {
+  // Bağımsız göz (dk-son-6): satır hem kalanı hem carinin borcunu aşınca iki kez sayılıyor, beş caride "(ve 7 satır daha)" yazıyordu; ayrıca yazılan yol (tek tek silme) reddediliyordu; 2.5.7 1.9'dan beri kabul edilir.
+  it("beş caride bozuk satır: üçü adıyla, kalanı cari sayısıyla; yazılan yol (satırları sil) beş caride de çalışır", async () => {
     const satirlar = [];
     const kayitlar = [];
     for (const ad of ["Beş Bir", "Beş İki", "Beş Üç", "Beş Dört", "Beş Beş"]) {
@@ -102,14 +102,12 @@ describe("2.5.5 — Mutabakat Testi hatayı ve çıkış yolunu yazar", () => {
       satirlar.push(["account_entries", "amount", 7000, id], ["fin_events", "try_minor", 700000, baslik("doubtful_writeoff", id)]);
       kayitlar.push({ C, did, id });
     }
-    const geri = await boz(satirlar);
+    await boz(satirlar);
     const { ok, hint } = await denetim("doubtful:records");
     assert.equal(ok, false);
-    assert.match(hint, /^(?:Beş (?:Bir|İki|Üç|Dört|Beş): 25\.10\.2026 tarihli 7\.000,00 TL Değersiz Alacak satırı, o gün kayıtta kalan şüpheli tutarı \(6\.000,00 TL\) aşıyor(?:; )?){3} \(ve 2 cari daha\)\. Ne yapmalı: Birden çok caride olduğu için program tek tek düzeltmeyi kabul etmez; DestekOfis desteğine başvurun\.$/);
-    const { C, did, id } = kayitlar[0];
-    assert.equal((await api.del(`${W}/accounts/${C}/doubtful/${did}/write-offs/${id}`)).status, 409, "tek carinin satırını silmek gerçekten reddediliyor");
-    await geri();
-    assert.equal((await denetim("doubtful:records")).ok, true, "satırlar yerine kondu");
+    assert.match(hint, /^(?:Beş (?:Bir|İki|Üç|Dört|Beş): 25\.10\.2026 tarihli 7\.000,00 TL Değersiz Alacak satırı, o gün kayıtta kalan şüpheli tutarı \(6\.000,00 TL\) aşıyor(?:; )?){3} \(ve 2 cari daha\)\. Ne yapmalı: önce bu satırları silin \(cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi\)\. Bir faturaya .* Şüpheli tutar kalırsa Değersiz Alacak'ı yeniden yazın\.$/);
+    for (const { C, did, id } of kayitlar) await must("satırı sil", api.del(`${W}/accounts/${C}/doubtful/${did}/write-offs/${id}`));
+    assert.equal((await denetim("doubtful:records")).ok, true, "yazılan yol farkı kapattı");
   });
 
   it("satırı kaybolmuş başlık: carinin adı yazılır, iç kod yazılmaz", async () => {
