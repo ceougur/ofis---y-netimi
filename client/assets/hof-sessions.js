@@ -27,8 +27,9 @@
   const currentPage = () => state?.sessions.find(item => item.current) || null;
   const nameOf = item => item?.name || "Sayfa";
   const where = () => (HOF.home ? "Tablonun başındaki sayfa düğmesinden" : "Ortadaki sayfa şeridinden");
+  // Tablodaki sayı: dosyadan gelen satırlar + programda eklenenler (rowCount yalnız dosyadakiler).
   const meta = item =>
-    [`${number(item.rowCount)} kayıt`, item.recordCount ? `${number(item.recordCount)} yeni kayıt` : "", item.linked ? "Sheets'e bağlı" : ""].filter(Boolean).join(" · ");
+    [`${number((item.rowCount || 0) + (item.recordCount || 0))} kayıt${item.recordCount ? ` (${number(item.recordCount)} yeni)` : ""}`, item.linked ? "Sheets'e bağlı" : ""].filter(Boolean).join(" · ");
 
   async function load() {
     if (!HOF.user) return null;

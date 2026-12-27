@@ -17,6 +17,9 @@
   const MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
   const monthLabel = key => `${MONTHS[Number(key.slice(5, 7)) - 1]} ${key.slice(0, 4)}`;
 
+  // 360 toplamı "Diğer Vergi"nin kendi borcu değildir (o türün ayrı tahakkuku yok); KDV ile aynı tutar yan yana durunca iki ayrı borç sanılıyordu.
+  const typeLabel = (item, minor) => `${item.label} (${item.value === "other" ? "Bütün Vergiler Toplamı" : "Ödenecek"} ${money(minor)})`;
+
   async function taxPayment({ way = "bank", accountId = "", onDone = null } = {}) {
     let info;
     let choices = { accounts: [], forms: { bank: { defaultId: "" } } };
@@ -33,7 +36,7 @@
     if (way === "bank") fields.push({ name: "accountId", label: "Banka Hesabı", type: "select", required: true, value: accountId || choices.forms?.bank?.defaultId || accounts[0]?.id || "", options: accounts.map(item => ({ value: item.id, label: item.label })) });
     fields.push(
       { name: "date", label: "Ödeme Tarihi", type: "date", required: true, value: HOF.localToday(), max: "today" },
-      { name: "taxType", label: "Vergi Türü", type: "select", required: true, value: "kdv", options: TYPES.map(item => ({ value: item.value, label: `${item.label} (Ödenecek ${money(balance(item.value))})` })) },
+      { name: "taxType", label: "Vergi Türü", type: "select", required: true, value: "kdv", options: TYPES.map(item => ({ value: item.value, label: typeLabel(item, balance(item.value)) })) },
       { name: "amount", label: "Vergi Tutarı", required: true, inputmode: "decimal", placeholder: "0,00", help: "Beyannameyle ödenen vergi; 360 Ödenecek Vergi ve Fonlar hesabını kapatır (gider yazılmaz)." },
       { name: "lateAmount", label: "Gecikme Zammı / Faizi", inputmode: "decimal", placeholder: "0,00", help: "Varsa; 689 Diğer Olağandışı Gider ve Zararlar hesabına yazılır (kanunen kabul edilmeyen gider)." },
       { name: "description", label: "Açıklama", maxlength: 300, placeholder: "Örn. Eylül 2026 KDV beyannamesi" },
