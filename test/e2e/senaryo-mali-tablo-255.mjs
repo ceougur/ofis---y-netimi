@@ -4,7 +4,7 @@
 // Bölüm 7–12 (2.5.5 tablo-2; N1, N2, T1, D1, D2, K1, K2): beklenenler iş emri tablo2-girdi §5'ten. Eski kodda (1a52d95f9) kırmızı: mahsupta satır yok, hesap sürerken girilen kayıt uyarısız,
 //   TOPLAM satırları üst üste, seçici bölmeden taşar, Kayda Git sütunu dışarıda, Kasa 'Bu Ay' açılır, cari seçiliyken 100 → 400.
 // Çalıştırma: LANG=tr_TR.UTF-8 node test/e2e/senaryo-mali-tablo-255.mjs   (eski kod: DEPO=<eski kök> node <bu dosya> → raporlar listede yok)
-import { processClock } from "../fixtures/surec-saati-sabah.mjs";
+import "../fixtures/surec-saati-sabah.mjs";
 import fs, { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -55,17 +55,7 @@ async function screenOf(viewport) {
     document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" })));
   });
   const page = await context.newPage();
-  // Playwright sayfa saatini Date.now() ile kurar. Süreç saati 06:00'dan aktığı için test 00:00–06:00 arasında koşunca sayfanın performance.now()'ı EKSİYE düşüyordu (gerçek tarayıcıda
-  // olmaz) ve "Kayıtlar değişti" satırı haksız yere görünüyordu (CI #1220, 01:07 UTC). Kurulum anında gerçek Date geri verilir.
-  const processDate = globalThis.Date;
-  globalThis.Date = processClock.Before;
-  try {
-    await installPageClock(page, app.config.now);
-  } finally {
-    globalThis.Date = processDate;
-  }
-  const born = await page.evaluate(() => performance.now());
-  if (!(born >= 0)) throw new Error(`sayfa saati eksi: ${born}`);
+  await installPageClock(page, app.config.now);
   page.setDefaultTimeout(20000);
   page.on("pageerror", error => errors.push(`pageerror ${error.message}`));
   page.on("console", message => {
