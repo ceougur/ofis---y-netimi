@@ -4,3 +4,4 @@
 - Koşu 2: 52162455939, commit 6d3227d71 (aynı etiket + `veri=52097907989`): tek kullanıcı + devir ikinci kez, 30 kullanıcı; özet ve hüküm yeşil.
 - Komutlar `.github/workflows/olcek.yml`'de (`node tools/kanit.mjs kos …`). Dosyalar iş günlüğünün sonuç satırlarıdır; tam günlük GitHub'da 90 gün durur.
 - `uretim-1.txt`, `uretim-2.txt`: programın API'sinden veri üretimi · `tek-kullanici-1.txt`, `-2.txt`: iki ayrı koşu · `yuk-30-kisi-1000000-satir.txt`: 30 kullanıcı · `ozet-tablo.md`: ikinci koşunun tablosu.
+- Koşu 3: 52169122053, commit 425193090 (`[olcek satir=100000 kullanici=30 sure=1200]`): karşılaştırma; üretim 11 / 11, tek kullanıcı + devir 19 / 19, 30 kullanıcı 59 / 59. Dosyalar `*-100000*`.

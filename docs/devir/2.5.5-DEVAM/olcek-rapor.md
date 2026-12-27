@@ -97,3 +97,17 @@ Yazmak hızlı, okumak yavaş. İki neden sayılardan görünüyor:
 
 HÜKÜM (baş mimar): 1.000.000 satır × 30 kişi BİLİNEN SINIR. Çelişki denetimi: 11.10.2026 kullanıcı kararı "benim müşteri portföyüme göre sonraki ölçümler yeterli" (100.000 satır, 10–20 kişi) GEÇERLİ; bu ölçü onun on katı.
 Karşılaştırma için aynı araç, aynı insan hızı 100.000 satırda 30 kişiyle koşulur (bu commit).
+
+## 28.12.2026 — karşılaştırma: 100.000 satır × 30 kişi (koşu 52169122053, 425193090): 59 / 59
+| | 100.000 satır | 1.000.000 satır |
+|---|---|---|
+| Tek kullanıcı: cari arama / Cari Listesi / kayıt | 0,03 / 0,1–0,35 / 0,03–0,1 sn | 0,13 / 1–4 / 0,05–1,8 sn |
+| Tek kullanıcı: raporlar (bu ay), Defter Mutabakatı | 0,4–1,3 sn, 4,1 sn | 5–19 sn, 58–71 sn |
+| Programın açılışı | 6,5 sn | 77–94 sn |
+| 30 kişi, insan hızı: bir işte beklenen toplam (ortanca / p95) | 19,5 / 32,5 sn (661 iş) | 461 / 831 sn (63 iş) |
+| 30 kişi, insan hızı: 30 sn'yi aşan istek | 25 / 23.698 | 791 / 2.246 |
+| 30 kişi aynı anda tahsilat: ortanca / sonuncusu | 0,38 / 0,75 sn | 1,4 / 2,7 sn |
+| Yıl sonu devri (001) | 26 sn | 456–583 sn |
+
+100.000 satırda tek kişi için her şey hızlı; 30 kişi durmadan çalışınca her tıklama 3–4 sn bekliyor. İsteklerin %71'i (16.936 / 23.698) arka plan yenilemesi: her kayıttan sonra herkesin açık penceresi aynı listeyi yeniden istiyor, sunucu aynı yanıtı her kişi için baştan hesaplıyor.
+Aynı veriyle 10 kişi de ölçülür (bu commit): küçük ofisin gerçek hızı o sayıdan okunur.

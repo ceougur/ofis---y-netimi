@@ -1,0 +1,710 @@
+21:08:11 ===== 30 eşzamanlı kullanıcı · 1200 sn · 3 pencere · makine {"yuk":"2.42 0.85 0.34 1/300 3260","bosBellekGB":14.6,"bosDiskGB":118.8} =====
+21:08:36 raporlar (Muhasebe rolüyle 200): kasa-hareketleri, banka-bakiye, banka-hareket, banka-pos-hareketleri, banka-masraf, mizan, hesap-mizani, yevmiye, gelir-tablosu, bilanco, defter-mutabakati, cari-ekstre, cari-tahsilat, fatura-satis · dışında: {}
+21:28:44 AŞAMA insan: 1205 sn · 661 iş · bir işte beklenen toplam: ortanca 19510 ms, p95 32470, en çok 59635 · istek 23698, 30 sn'yi aşan 25 · en çok donma 8066 ms · bellek 2361 MB
+21:28:45   aynı anda 30 kişi · Aynı anda tahsilat: ortanca 335 ms, sonuncusu 690 ms, başarılı 30
+21:28:49   aynı anda 30 kişi · Aynı anda tahsilat: ortanca 377 ms, sonuncusu 731 ms, başarılı 30
+21:28:53   aynı anda 30 kişi · Aynı anda tahsilat: ortanca 351 ms, sonuncusu 713 ms, başarılı 30
+21:28:56   aynı anda 30 kişi · Aynı anda tahsilat: ortanca 375 ms, sonuncusu 720 ms, başarılı 30
+21:29:00   aynı anda 30 kişi · Aynı anda tahsilat: ortanca 398 ms, sonuncusu 751 ms, başarılı 30
+21:29:21   aynı anda 30 kişi · Aynı anda rapor (kasa-hareketleri, bu ay): ortanca 8859 ms, sonuncusu 17853 ms, başarılı 30
+21:29:29   aynı anda 30 kişi · Aynı anda rapor (banka-bakiye, bu ay): ortanca 2097 ms, sonuncusu 4635 ms, başarılı 30
+21:29:46   aynı anda 30 kişi · Aynı anda rapor (mizan, bu ay): ortanca 7432 ms, sonuncusu 14745 ms, başarılı 30
+21:29:49 AŞAMA ayniAnda: 65 sn · 240 iş · bir işte beklenen toplam: ortanca 573 ms, p95 13444, en çok 17852 · istek 240, 30 sn'yi aşan 0 · en çok donma 14043 ms · bellek 2361 MB
+21:34:57 AŞAMA sinir: 307 sn · 237 iş · bir işte beklenen toplam: ortanca 28649 ms, p95 71656, en çok 102227 · istek 6217, 30 sn'yi aşan 65 · en çok donma 7575 ms · bellek 2367 MB
+21:40:08 AŞAMA ekran: 306 sn · 0 iş · bir işte beklenen toplam: ortanca null ms, p95 null, en çok 0 · istek 0, 30 sn'yi aşan 0 · en çok donma 1197 ms · bellek 2367 MB
+21:40:18 {
+21:40:18  "kullanici": 30,
+21:40:18  "asamalar": {
+21:40:18   "insan": {
+21:40:18    "saniye": 1205,
+21:40:18    "donmaMs": 8066,
+21:40:18    "olayP95": 1783.6,
+21:40:18    "rssMB": 2020,
+21:40:18    "is": {
+21:40:18     "adet": 661,
+21:40:18     "p50": 19510,
+21:40:18     "p95": 32470,
+21:40:18     "enCok": 59635,
+21:40:18     "birSaniyeAlti": 1.1
+21:40:18    },
+21:40:18    "otuzSnAsan": 25
+21:40:18   },
+21:40:18   "ayniAnda": {
+21:40:18    "saniye": 65,
+21:40:18    "donmaMs": 14043,
+21:40:18    "olayP95": 10.2,
+21:40:18    "rssMB": 2409,
+21:40:18    "is": {
+21:40:18     "adet": 240,
+21:40:18     "p50": 573,
+21:40:18     "p95": 13444,
+21:40:18     "enCok": 17852,
+21:40:18     "birSaniyeAlti": 66.7
+21:40:18    },
+21:40:18    "otuzSnAsan": 0
+21:40:18   },
+21:40:18   "sinir": {
+21:40:18    "saniye": 307,
+21:40:18    "donmaMs": 7575,
+21:40:18    "olayP95": 5263.9,
+21:40:18    "rssMB": 2225,
+21:40:18    "is": {
+21:40:18     "adet": 237,
+21:40:18     "p50": 28649,
+21:40:18     "p95": 71656,
+21:40:18     "enCok": 102227,
+21:40:18     "birSaniyeAlti": 0.8
+21:40:18    },
+21:40:18    "otuzSnAsan": 65
+21:40:18   },
+21:40:18   "ekran": {
+21:40:18    "saniye": 306,
+21:40:18    "donmaMs": 1197,
+21:40:18    "olayP95": 25.1,
+21:40:18    "rssMB": 2088,
+21:40:18    "is": {
+21:40:18     "adet": 0,
+21:40:18     "p50": null,
+21:40:18     "p95": null,
+21:40:18     "enCok": 0,
+21:40:18     "birSaniyeAlti": null
+21:40:18    },
+21:40:18    "otuzSnAsan": 0
+21:40:18   }
+21:40:18  },
+21:40:18  "sunucu": {
+21:40:18   "istek": 30185,
+21:40:18   "istekSn": 16,
+21:40:18   "yazimBasarili": 754,
+21:40:18   "genel": {
+21:40:18    "p50": 3321,
+21:40:18    "p95": 6817,
+21:40:18    "enCok": 65210
+21:40:18   },
+21:40:18   "yedekSirasinda": {
+21:40:18    "adet": 352,
+21:40:18    "p50": 3852,
+21:40:18    "p95": 5773,
+21:40:18    "enCok": 14008
+21:40:18   },
+21:40:18   "yedekDisinda": {
+21:40:18    "p50": 3160,
+21:40:18    "p95": 5997,
+21:40:18    "enCok": 38022
+21:40:18   },
+21:40:18   "beklenen409": {},
+21:40:18   "beklenmeyen": {},
+21:40:18   "olayDongusu": {
+21:40:18    "p50": 10.1,
+21:40:18    "p95": 25.1,
+21:40:18    "p99": 400.8,
+21:40:18    "enCok": 1197,
+21:40:18    "rssMB": 2088,
+21:40:18    "enCokBellekMB": 2367
+21:40:18   },
+21:40:18   "besyuz": 0,
+21:40:18   "kopan": 0,
+21:40:18   "yinelenenBaglanti": 9
+21:40:18  },
+21:40:18  "ekran": {
+21:40:18   "girisMs": [
+21:40:18    1140,
+21:40:18    580,
+21:40:18    1010
+21:40:18   ],
+21:40:18   "cariPencereAcilisMs": 900,
+21:40:18   "bankaPencereAcilisMs": 95,
+21:40:18   "hareketlerIlkMs": 1622,
+21:40:18   "cariTusHarf": {
+21:40:18    "adet": 288,
+21:40:18    "p50": 3,
+21:40:18    "p95": 16,
+21:40:18    "enCok": 236
+21:40:18   },
+21:40:18   "cariAramaSonucu": {
+21:40:18    "adet": 72,
+21:40:18    "p50": 529,
+21:40:18    "p95": 1095,
+21:40:18    "enCok": 1354
+21:40:18   },
+21:40:18   "cariAramaZamanAsimi": 0,
+21:40:18   "hareketSuzgec": {
+21:40:18    "adet": 60,
+21:40:18    "p50": 69,
+21:40:18    "p95": 428,
+21:40:18    "enCok": 769
+21:40:18   },
+21:40:18   "hareketDahaFazla": {
+21:40:18    "adet": 60,
+21:40:18    "p50": 293,
+21:40:18    "p95": 567,
+21:40:18    "enCok": 930
+21:40:18   },
+21:40:18   "hesapSecenegi": {
+21:40:18    "adet": 60,
+21:40:18    "p50": 2,
+21:40:18    "p95": 4,
+21:40:18    "enCok": 8
+21:40:18   },
+21:40:18   "suzgecBasarisiz": 0,
+21:40:18   "suzgecDurumlari": [],
+21:40:18   "dahaFazlaBasarisiz": 0,
+21:40:18   "dahaFazlaDurumlari": [],
+21:40:18   "kaydetListede": {
+21:40:18    "adet": 30,
+21:40:18    "p50": 1428,
+21:40:18    "p95": 1982,
+21:40:18    "enCok": 2426
+21:40:18   },
+21:40:18   "kaydetGorunmedi": 0,
+21:40:18   "kaydetYazilmadi": 0,
+21:40:18   "kaydetListedeDurum": [],
+21:40:18   "bankaTur": 60,
+21:40:18   "bankaYenidenAcilis": 0,
+21:40:18   "kaydedilenler": [
+21:40:18    {
+21:40:18     "iz": "OLCEK-30-my6cblk0-E1",
+21:40:18     "kurus": 2132,
+21:40:18     "veritabaninda": 1,
+21:40:18     "listedeMs": 1131,
+21:40:18     "sorular": [],
+21:40:18     "post": [
+21:40:18      200
+21:40:18     ],
+21:40:18     "hata": ""
+21:40:18    },
+21:40:18    {
+21:40:18     "iz": "OLCEK-30-my6cblk0-E3",
+21:40:18     "kurus": 504,
+21:40:18     "veritabaninda": 1,
+21:40:18     "listedeMs": 1707,
+21:40:18     "sorular": [],
+21:40:18     "post": [
+21:40:18      200
+21:40:18     ],
+21:40:18     "hata": ""
+21:40:18    },
+21:40:18    {
+21:40:18     "iz": "OLCEK-30-my6cblk0-E5",
+21:40:18     "kurus": 2388,
+21:40:18     "veritabaninda": 1,
+21:40:18     "listedeMs": 1362,
+21:40:18     "sorular": [],
+21:40:18     "post": [
+21:40:18      200
+21:40:18     ],
+21:40:18     "hata": ""
+21:40:18    },
+21:40:18    {
+21:40:18     "iz": "OLCEK-30-my6cblk0-E7",
+21:40:18     "kurus": 1605,
+21:40:18     "veritabaninda": 1,
+21:40:18     "listedeMs": 1528,
+21:40:18     "sorular": [],
+21:40:18     "post": [
+21:40:18      200
+21:40:18     ],
+21:40:18     "hata": ""
+21:40:18    },
+21:40:18    {
+21:40:18     "iz": "OLCEK-30-my6cblk0-E9",
+21:40:18     "kurus": 2912,
+21:40:18     "veritabaninda": 1,
+21:40:18     "listedeMs": 1336,
+21:40:18     "sorular": [],
+21:40:18     "post": [
+21:40:18      200
+21:40:18     ],
+21:40:18     "hata": ""
+21:40:18    },
+21:40:18    {
+21:40:18     "iz": "OLCEK-30-my6cblk0-E11",
+21:40:18     "kurus": 771,
+21:40:18     "veritabaninda": 1,
+21:40:18     "listedeMs": 1891,
+21:40:18     "sorular": [],
+21:40:18     "post": [
+21:40:18      200
+21:40:18     ],
+21:40:18     "hata": ""
+21:40:18    },
+21:40:18    {
+21:40:18     "iz": "OLCEK-30-my6cblk0-E13",
+21:40:18     "kurus": 1349,
+21:40:18     "veritabaninda": 1,
+21:40:18     "listedeMs": 989,
+21:40:18     "sorular": [],
+21:40:18     "post": [
+21:40:18      200
+21:40:18     ],
+21:40:18     "hata": ""
+21:40:18    },
+21:40:18    {
+21:40:18     "iz": "OLCEK-30-my6cblk0-E15",
+21:40:18     "kurus": 2087,
+21:40:18     "veritabaninda": 1,
+21:40:18     "listedeMs": 1437,
+21:40:18     "sorular": [],
+21:40:18     "post": [
+21:40:18      200
+21:40:18     ],
+21:40:18     "hata": ""
+21:40:18    },
+21:40:18    {
+21:40:18     "iz": "OLCEK-30-my6cblk0-E17",
+21:40:18     "kurus": 2917,
+21:40:18     "veritabaninda": 1,
+21:40:18     "listedeMs": 1455,
+21:40:18     "sorular": [],
+21:40:18     "post": [
+21:40:18      200
+21:40:18     ],
+21:40:18     "hata": ""
+21:40:18    },
+21:40:18    {
+21:40:18     "iz": "OLCEK-30-my6cblk0-E19",
+21:40:18     "kurus": 746,
+21:40:18     "veritabaninda": 1,
+21:40:18     "listedeMs": 1182,
+21:40:18     "sorular": [],
+21:40:18     "post": [
+21:40:18      200
+21:40:18     ],
+21:40:18     "hata": ""
+21:40:18    },
+21:40:18    {
+21:40:18     "iz": "OLCEK-30-my6cblk0-E21",
+21:40:18     "kurus": 2590,
+21:40:18     "veritabaninda": 1,
+21:40:18     "listedeMs": 1982,
+21:40:18     "sorular": [],
+21:40:18     "post": [
+21:40:18      200
+21:40:18     ],
+21:40:18     "hata": ""
+21:40:18    },
+21:40:18    {
+21:40:18     "iz": "OLCEK-30-my6cblk0-E23",
+21:40:18     "kurus": 828,
+21:40:18     "veritabaninda": 1,
+21:40:18     "listedeMs": 949,
+21:40:18     "sorular": [],
+21:40:18     "post": [
+21:40:18      200
+21:40:18     ],
+21:40:18     "hata": ""
+21:40:18    },
+21:40:18    {
+21:40:18     "iz": "OLCEK-30-my6cblk0-E25",
+21:40:18     "kurus": 1463,
+21:40:18     "veritabaninda": 1,
+21:40:18     "listedeMs": 1131,
+21:40:18     "sorular": [],
+21:40:18     "post": [
+21:40:18      200
+21:40:18     ],
+21:40:18     "hata": ""
+21:40:18    },
+21:40:18    {
+21:40:18     "iz": "OLCEK-30-my6cblk0-E27",
+21:40:18     "kurus": 911,
+21:40:18     "veritabaninda": 1,
+21:40:18     "listedeMs": 1428,
+21:40:18     "sorular": [],
+21:40:18     "post": [
+21:40:18      200
+21:40:18     ],
+21:40:18     "hata": ""
+21:40:18    },
+21:40:18    {
+21:40:18     "iz": "OLCEK-30-my6cblk0-E29",
+21:40:18     "kurus": 2016,
+21:40:18     "veritabaninda": 1,
+21:40:18     "listedeMs": 1134,
+21:40:18     "sorular": [],
+21:40:18     "post": [
+21:40:18      200
+21:40:18     ],
+21:40:18     "hata": ""
+21:40:18    },
+21:40:18    {
+21:40:18     "iz": "OLCEK-30-my6cblk0-E31",
+21:40:18     "kurus": 719,
+21:40:18     "veritabaninda": 1,
+21:40:18     "listedeMs": 1250,
+21:40:18     "sorular": [],
+21:40:18     "post": [
+21:40:18      200
+21:40:18     ],
+21:40:18     "hata": ""
+21:40:18    },
+21:40:18    {
+21:40:18     "iz": "OLCEK-30-my6cblk0-E33",
+21:40:18     "kurus": 1296,
+21:40:18     "veritabaninda": 1,
+21:40:18     "listedeMs": 1954,
+21:40:18     "sorular": [],
+21:40:18     "post": [
+21:40:18      200
+21:40:18     ],
+21:40:18     "hata": ""
+21:40:18    },
+21:40:18    {
+21:40:18     "iz": "OLCEK-30-my6cblk0-E35",
+21:40:18     "kurus": 2931,
+21:40:18     "veritabaninda": 1,
+21:40:18     "listedeMs": 986,
+21:40:18     "sorular": [],
+21:40:18     "post": [
+21:40:18      200
+21:40:18     ],
+21:40:18     "hata": ""
+21:40:18    },
+21:40:18    {
+21:40:18     "iz": "OLCEK-30-my6cblk0-E37",
+21:40:18     "kurus": 932,
+21:40:18     "veritabaninda": 1,
+21:40:18     "listedeMs": 1504,
+21:40:18     "sorular": [],
+21:40:18     "post": [
+21:40:18      200
+21:40:18     ],
+21:40:18     "hata": ""
+21:40:18    },
+21:40:18    {
+21:40:18     "iz": "OLCEK-30-my6cblk0-E39",
+21:40:18     "kurus": 1862,
+21:40:18     "veritabaninda": 1,
+21:40:18     "listedeMs": 1953,
+21:40:18     "sorular": [],
+21:40:18     "post": [
+21:40:18      200
+21:40:18     ],
+21:40:18     "hata": ""
+21:40:18    },
+21:40:18    {
+21:40:18     "iz": "OLCEK-30-my6cblk0-E41",
+21:40:18     "kurus": 988,
+21:40:18     "veritabaninda": 1,
+21:40:18     "listedeMs": 1221,
+21:40:18     "sorular": [],
+21:40:18     "post": [
+21:40:18      200
+21:40:18     ],
+21:40:18     "hata": ""
+21:40:18    },
+21:40:18    {
+21:40:18     "iz": "OLCEK-30-my6cblk0-E43",
+21:40:18     "kurus": 2195,
+21:40:18     "veritabaninda": 1,
+21:40:18     "listedeMs": 1431,
+21:40:18     "sorular": [],
+21:40:18     "post": [
+21:40:18      200
+21:40:18     ],
+21:40:18     "hata": ""
+21:40:18    },
+21:40:18    {
+21:40:18     "iz": "OLCEK-30-my6cblk0-E45",
+21:40:18     "kurus": 872,
+21:40:18     "veritabaninda": 1,
+21:40:18     "listedeMs": 1487,
+21:40:18     "sorular": [],
+21:40:18     "post": [
+21:40:18      200
+21:40:18     ],
+21:40:18     "hata": ""
+21:40:18    },
+21:40:18    {
+21:40:18     "iz": "OLCEK-30-my6cblk0-E47",
+21:40:18     "kurus": 1142,
+21:40:18     "veritabaninda": 1,
+21:40:18     "listedeMs": 1235,
+21:40:18     "sorular": [],
+21:40:18     "post": [
+21:40:18      200
+21:40:18     ],
+21:40:18     "hata": ""
+21:40:18    },
+21:40:18    {
+21:40:18     "iz": "OLCEK-30-my6cblk0-E49",
+21:40:18     "kurus": 1489,
+21:40:18     "veritabaninda": 1,
+21:40:18     "listedeMs": 1526,
+21:40:18     "sorular": [],
+21:40:18     "post": [
+21:40:18      200
+21:40:18     ],
+21:40:18     "hata": ""
+21:40:18    },
+21:40:18    {
+21:40:18     "iz": "OLCEK-30-my6cblk0-E51",
+21:40:18     "kurus": 1952,
+21:40:18     "veritabaninda": 1,
+21:40:18     "listedeMs": 2426,
+21:40:18     "sorular": [],
+21:40:18     "post": [
+21:40:18      200
+21:40:18     ],
+21:40:18     "hata": ""
+21:40:18    },
+21:40:18    {
+21:40:18     "iz": "OLCEK-30-my6cblk0-E53",
+21:40:18     "kurus": 1205,
+21:40:18     "veritabaninda": 1,
+21:40:18     "listedeMs": 1300,
+21:40:18     "sorular": [],
+21:40:18     "post": [
+21:40:18      200
+21:40:18     ],
+21:40:18     "hata": ""
+21:40:18    },
+21:40:18    {
+21:40:18     "iz": "OLCEK-30-my6cblk0-E55",
+21:40:18     "kurus": 2341,
+21:40:18     "veritabaninda": 1,
+21:40:18     "listedeMs": 1486,
+21:40:18     "sorular": [],
+21:40:18     "post": [
+21:40:18      200
+21:40:18     ],
+21:40:18     "hata": ""
+21:40:18    },
+21:40:18    {
+21:40:18     "iz": "OLCEK-30-my6cblk0-E57",
+21:40:18     "kurus": 949,
+21:40:18     "veritabaninda": 1,
+21:40:18     "listedeMs": 1124,
+21:40:18     "sorular": [],
+21:40:18     "post": [
+21:40:18      200
+21:40:18     ],
+21:40:18     "hata": ""
+21:40:18    },
+21:40:18    {
+21:40:18     "iz": "OLCEK-30-my6cblk0-E59",
+21:40:18     "kurus": 629,
+21:40:18     "veritabaninda": 1,
+21:40:18     "listedeMs": 1857,
+21:40:18     "sorular": [],
+21:40:18     "post": [
+21:40:18      200
+21:40:18     ],
+21:40:18     "hata": ""
+21:40:18    }
+21:40:18   ],
+21:40:18   "baskasininKaydiListede": {
+21:40:18    "adet": 30,
+21:40:18    "p50": 2473,
+21:40:18    "p95": 2997,
+21:40:18    "enCok": 3025
+21:40:18   },
+21:40:18   "baskasininKaydiGorunmedi": 0,
+21:40:18   "baskasininListedeDurum": [
+21:40:18    "göründü",
+21:40:18    "göründü",
+21:40:18    "göründü",
+21:40:18    "göründü",
+21:40:18    "göründü",
+21:40:18    "göründü",
+21:40:18    "göründü",
+21:40:18    "göründü",
+21:40:18    "göründü",
+21:40:18    "göründü",
+21:40:18    "göründü",
+21:40:18    "göründü",
+21:40:18    "göründü",
+21:40:18    "göründü",
+21:40:18    "göründü",
+21:40:18    "göründü",
+21:40:18    "göründü",
+21:40:18    "göründü",
+21:40:18    "göründü",
+21:40:18    "göründü",
+21:40:18    "göründü",
+21:40:18    "göründü",
+21:40:18    "göründü",
+21:40:18    "göründü",
+21:40:18    "göründü",
+21:40:18    "göründü",
+21:40:18    "göründü",
+21:40:18    "göründü",
+21:40:18    "göründü",
+21:40:18    "göründü"
+21:40:18   ],
+21:40:18   "raporlarAcilis": {
+21:40:18    "adet": 46,
+21:40:18    "p50": 1330,
+21:40:18    "p95": 1742,
+21:40:18    "enCok": 2253
+21:40:18   },
+21:40:18   "bankaBakiyeOnIzleme": {
+21:40:18    "adet": 46,
+21:40:18    "p50": 875,
+21:40:18    "p95": 1453,
+21:40:18    "enCok": 1627
+21:40:18   },
+21:40:18   "pdf": {
+21:40:18    "adet": 46,
+21:40:18    "p50": 415,
+21:40:18    "p95": 884,
+21:40:18    "enCok": 1118,
+21:40:18    "durumlar": [
+21:40:18     200
+21:40:18    ],
+21:40:18    "bayt": 36741
+21:40:18   },
+21:40:18   "excel": {
+21:40:18    "adet": 46,
+21:40:18    "p50": 534,
+21:40:18    "p95": 1016,
+21:40:18    "enCok": 1533,
+21:40:18    "durumlar": [
+21:40:18     200
+21:40:18    ],
+21:40:18    "bayt": 6020
+21:40:18   },
+21:40:18   "yedekSirasindaCari": {
+21:40:18    "adet": 0,
+21:40:18    "p50": null,
+21:40:18    "p95": null,
+21:40:18    "enCok": null
+21:40:18   },
+21:40:18   "yedekSirasindaRapor": {
+21:40:18    "adet": 0,
+21:40:18    "p50": null,
+21:40:18    "p95": null,
+21:40:18    "enCok": null
+21:40:18   },
+21:40:18   "donma": {
+21:40:18    "ekran1": {
+21:40:18     "toplamMs": 12739,
+21:40:18     "enUzunMs": 215
+21:40:18    },
+21:40:18    "ekran2": {
+21:40:18     "toplamMs": 638,
+21:40:18     "enUzunMs": 108
+21:40:18    },
+21:40:18    "ekran3": {
+21:40:18     "toplamMs": 830,
+21:40:18     "enUzunMs": 252
+21:40:18    }
+21:40:18   },
+21:40:18   "bellekMB": {
+21:40:18    "ekran1": {
+21:40:18     "bas": {
+21:40:18      "jsHeapMB": 10.1,
+21:40:18      "nodes": 1895,
+21:40:18      "listeners": 721
+21:40:18     },
+21:40:18     "son": {
+21:40:18      "jsHeapMB": 11.8,
+21:40:18      "nodes": 26549,
+21:40:18      "listeners": 614
+21:40:18     }
+21:40:18    },
+21:40:18    "ekran2": {
+21:40:18     "bas": {
+21:40:18      "jsHeapMB": 7.2,
+21:40:18      "nodes": 1653,
+21:40:18      "listeners": 609
+21:40:18     },
+21:40:18     "son": {
+21:40:18      "jsHeapMB": 14.3,
+21:40:18      "nodes": 85801,
+21:40:18      "listeners": 1062
+21:40:18     }
+21:40:18    },
+21:40:18    "ekran3": {
+21:40:18     "bas": {
+21:40:18      "jsHeapMB": 10.4,
+21:40:18      "nodes": 2730,
+21:40:18      "listeners": 821
+21:40:18     },
+21:40:18     "son": {
+21:40:18      "jsHeapMB": 15.1,
+21:40:18      "nodes": 37922,
+21:40:18      "listeners": 1019
+21:40:18     }
+21:40:18    }
+21:40:18   },
+21:40:18   "kararsizTiklama": {},
+21:40:18   "hatalar": 0
+21:40:18  }
+21:40:18 }
+21:40:18 turler: Açılış: vadeler n=30 p50=68 p95=74 max=611 {"200":30}
+21:40:18         Cari penceresi n=603 p50=4251 p95=7821 max=36358 {"200":603}
+21:40:18         Stok uyarıları n=603 p50=4369 p95=9283 max=36936 {"200":603}
+21:40:18         Banka penceresi: özet n=286 p50=4389 p95=7964 max=37069 {"200":286}
+21:40:18         Banka penceresi: hesaplar n=286 p50=4444 p95=8273 max=37175 {"200":286}
+21:40:18         Banka penceresi: ödeme planları n=286 p50=4486 p95=9889 max=39269 {"200":286}
+21:40:18         Banka penceresi: son hareketler n=286 p50=6825 p95=45186 max=65210 {"200":286}
+21:40:18         Cari arama n=603 p50=3861 p95=8172 max=36511 {"200":603}
+21:40:18         Cari kartı n=603 p50=2505 p95=5123 max=8290 {"200":603}
+21:40:18         Cari kartı: faturalar n=603 p50=2919 p95=6466 max=40668 {"200":603}
+21:40:18         Dönem kilidi n=603 p50=3353 p95=11158 max=53101 {"200":603}
+21:40:18         Form: açık faturalar n=364 p50=2116 p95=4745 max=7808 {"200":364}
+21:40:18         Form: banka hesapları n=508 p50=2567 p95=6431 max=10633 {"200":508}
+21:40:18         Banka Hareketleri n=286 p50=3779 p95=8069 max=11147 {"200":286}
+21:40:18         Banka Hareketleri: fiş bilgisi n=286 p50=3779 p95=8069 max=11148 {"200":286}
+21:40:18         Banka Hareketleri: POS n=286 p50=3812 p95=8390 max=38022 {"200":286}
+21:40:18         Cari tahsilat (nakit) n=241 p50=3133 p95=7187 max=10746 {"200":241}
+21:40:18         Kayıttan sonra kart n=460 p50=3619 p95=5349 max=8079 {"200":460}
+21:40:18         Kayıttan sonra faturalar n=460 p50=4233 p95=7597 max=60266 {"200":460}
+21:40:18         Kayıttan sonra liste n=460 p50=4508 p95=12439 max=64136 {"200":460}
+21:40:18         Arka plan: açık pencere n=13994 p50=3170 p95=5644 max=50836 {"200":13994}
+21:40:18         Arka plan: vadeler n=6031 p50=3264 p95=5658 max=61411 {"200":6031}
+21:40:18         Cari ödeme (nakit) n=60 p50=4500 p95=7883 max=8429 {"200":60}
+21:40:18         Arka plan: ana sayfa özeti n=650 p50=3363 p95=5750 max=26494 {"200":650}
+21:40:18         Banka Fişi (masraf) n=80 p50=2667 p95=5102 max=7416 {"200":80}
+21:40:18         Kayıttan sonra hareketler n=144 p50=3630 p95=5623 max=8134 {"200":144}
+21:40:18         Kayıttan sonra banka hesapları n=144 p50=4458 p95=7193 max=9669 {"200":144}
+21:40:18         Kayıttan sonra banka özeti n=144 p50=4580 p95=8631 max=36245 {"200":144}
+21:40:18         Rapor açma n=49 p50=5168 p95=9672 max=11544 {"200":49}
+21:40:18         Fatura formu: hesaplama n=114 p50=2176 p95=4792 max=6122 {"200":114}
+21:40:18         Cari tahsilat (havale) n=197 p50=2463 p95=7357 max=9828 {"200":197}
+21:40:18         Bankalar arası transfer n=64 p50=3118 p95=5318 max=7161 {"200":64}
+21:40:18         Satış faturası (peşin nakit) n=112 p50=4614 p95=8265 max=10198 {"200":112}
+21:40:18         Banka Hareketleri (hesap süzgeci) n=128 p50=4788 p95=8203 max=10907 {"200":128}
+21:40:18         Rapor çıktısı (Excel) n=18 p50=7562 p95=22323 max=22323 {"200":18}
+21:40:18         Rapor çıktısı (PDF) n=23 p50=9371 p95=17154 max=32181 {"200":23}
+21:40:18         Aynı anda rapor (kasa-hareketleri) n=30 p50=8859 p95=17781 max=17852 {"200":30}
+21:40:18         Aynı anda rapor (banka-bakiye) n=30 p50=2097 p95=4630 max=4634 {"200":30}
+21:40:18         Aynı anda rapor (mizan) n=30 p50=7432 p95=14681 max=14745 {"200":30}
+21:40:18 işler (insan):
+21:40:18         Cari tahsilat (nakit) n=130 başarısız=0 p50=22927 p95=35571 max=50672
+21:40:18         Cari ödeme (nakit) n=42 başarısız=0 p50=21306 p95=32364 max=55493
+21:40:18         Banka Fişi (masraf) n=63 başarısız=0 p50=21656 p95=32381 max=42311
+21:40:18         Cariye bakma n=89 başarısız=0 p50=12774 p95=32311 max=43535
+21:40:18         Cari tahsilat (havale) n=88 başarısız=0 p50=21081 p95=35621 max=59068
+21:40:18         Bankalar arası transfer n=50 başarısız=0 p50=22936 p95=47547 max=54118
+21:40:18         Satış faturası (peşin nakit) n=80 başarısız=0 p50=21702 p95=31086 max=59635
+21:40:18         Banka Hareketlerine bakma n=89 başarısız=0 p50=13541 p95=23728 max=29203
+21:40:18         Rapor n=30 başarısız=0 p50=14562 p95=24243 max=25608
+21:40:18 işler (ayniAnda):
+21:40:18         Aynı anda tahsilat n=150 başarısız=0 p50=377 p95=706 max=750
+21:40:18         Aynı anda rapor (kasa-hareketleri, bu ay) n=30 başarısız=0 p50=8859 p95=17781 max=17852
+21:40:18         Aynı anda rapor (banka-bakiye, bu ay) n=30 başarısız=0 p50=2097 p95=4630 max=4634
+21:40:18         Aynı anda rapor (mizan, bu ay) n=30 başarısız=0 p50=7432 p95=14681 max=14745
+21:40:18 işler (sinir):
+21:40:18         Banka Hareketlerine bakma n=39 başarısız=0 p50=32964 p95=71656 max=74408
+21:40:18         Cariye bakma n=36 başarısız=0 p50=15024 p95=37989 max=60311
+21:40:18         Banka Fişi (masraf) n=17 başarısız=0 p50=48827 p95=72213 max=72213
+21:40:18         Satış faturası (peşin nakit) n=32 başarısız=0 p50=34219 p95=67466 max=99406
+21:40:18         Cari tahsilat (nakit) n=36 başarısız=0 p50=30435 p95=38008 max=77837
+21:40:18         Cari tahsilat (havale) n=34 başarısız=0 p50=32952 p95=90977 max=102227
+21:40:18         Rapor n=11 başarısız=0 p50=12131 p95=32344 max=32344
+21:40:18         Bankalar arası transfer n=14 başarısız=0 p50=36196 p95=77836 max=77836
+21:40:18         Cari ödeme (nakit) n=18 başarısız=0 p50=28535 p95=85240 max=85240
+21:40:18 işler (ekran):
+21:40:18         
+21:40:18 rapor satırları: {"banka-bakiye · bu ay · pdf":{"adet":1,"satir":null,"kb":36,"enCokMs":4450},"banka-bakiye · bu ay":{"adet":1,"satir":12,"kb":3,"enCokMs":7671},"banka-bakiye · bugün · pdf":{"adet":2,"satir":null,"kb":36,"enCokMs":13969},"banka-bakiye · bugün · xlsx":{"adet":1,"satir":null,"kb":6,"enCokMs":7562},"banka-bakiye · bugün":{"adet":3,"satir":12,"kb":3,"enCokMs":7051},"banka-masraf · bu ay · pdf":{"adet":2,"satir":null,"kb":56,"enCokMs":32181},"banka-masraf · bu ay · xlsx":{"adet":1,"satir":null,"kb":14,"enCokMs":10827},"banka-masraf · bu ay":{"adet":3,"satir":140,"kb":29,"enCokMs":8571},"banka-masraf · bu yıl · xlsx":{"adet":2,"satir":null,"kb":123,"enCokMs":15172},"banka-masraf · bu yıl":{"adet":2,"satir":257,"kb":36,"enCokMs":1510},"banka-masraf · bugün · pdf":{"adet":1,"satir":null,"kb":40,"enCokMs":17154},"banka-masraf · bugün · xlsx":{"adet":2,"satir":null,"kb":8,"enCokMs":4926},"banka-masraf · bugün":{"adet":3,"satir":7,"kb":10,"enCokMs":4752},"banka-pos-hareketleri · bu ay":{"adet":1,"satir":2477,"kb":32,"enCokMs":6736},"banka-pos-hareketleri · bu yıl · xlsx":{"adet":1,"satir":null,"kb":1537,"enCokMs":3026},"banka-pos-hareketleri · bu yıl":{"adet":1,"satir":43397,"kb":33,"enCokMs":2200},"banka-pos-hareketleri · bugün · pdf":{"adet":2,"satir":null,"kb":53,"enCokMs":14300},"banka-pos-hareketleri · bugün":{"adet":2,"satir":143,"kb":26,"enCokMs":7464},"bilanco · bu ay · pdf":{"adet":1,"satir":null,"kb":45,"enCokMs":13753},"bilanco · bu ay":{"adet":1,"satir":64,"kb":11,"enCokMs":5971},"bilanco · bu yıl · xlsx":{"adet":1,"satir":null,"kb":8,"enCokMs":2381},"bilanco · bu yıl":{"adet":1,"satir":64,"kb":11,"enCokMs":3120},"bilanco · bugün · pdf":{"adet":1,"satir":null,"kb":45,"enCokMs":5996},"bilanco · bugün":{"adet":1,"satir":64,"kb":11,"enCokMs":8566},"cari-ekstre · bu ay · xlsx":{"adet":1,"satir":null,"kb":5,"enCokMs":20214},"cari-ekstre · bu ay":{"adet":1,"satir":1,"kb":1,"enCokMs":2407},"cari-ekstre · bu yıl":{"adet":1,"satir":39,"kb":5,"enCokMs":3063},"cari-ekstre · bugün · pdf":{"adet":2,"satir":null,"kb":32,"enCokMs":12330},"cari-ekstre · bugün":{"adet":3,"satir":1,"kb":1,"enCokMs":3443},"cari-tahsilat · bu yıl · pdf":{"adet":1,"satir":null,"kb":204,"enCokMs":8756},"cari-tahsilat · bu yıl · xlsx":{"adet":1,"satir":null,"kb":75,"enCokMs":9615},"cari-tahsilat · bu yıl":{"adet":2,"satir":2014,"kb":20,"enCokMs":5680},"cari-tahsilat · bugün · pdf":{"adet":2,"satir":null,"kb":39,"enCokMs":12615},"cari-tahsilat · bugün":{"adet":2,"satir":4,"kb":2,"enCokMs":3010},"defter-mutabakati · bu ay · pdf":{"adet":1,"satir":null,"kb":42,"enCokMs":14286},"defter-mutabakati · bu ay":{"adet":2,"satir":100,"kb":9,"enCokMs":9672},"defter-mutabakati · bu yıl":{"adet":1,"satir":100,"kb":9,"enCokMs":8546},"defter-mutabakati · bugün":{"adet":1,"satir":100,"kb":9,"enCokMs":6361},"fatura-satis · bu ay · xlsx":{"adet":1,"satir":null,"kb":55,"enCokMs":4435},"fatura-satis · bu ay":{"adet":1,"satir":880,"kb":41,"enCokMs":844},"fatura-satis · bu yıl · pdf":{"adet":1,"satir":null,"kb":3016,"enCokMs":7768},"fatura-satis · bu yıl":{"adet":2,"satir":16716,"kb":41,"enCokMs":5418},"gelir-tablosu · bu ay · pdf":{"adet":1,"satir":null,"kb":41,"enCokMs":2641},"gelir-tablosu · bu ay · xlsx":{"adet":2,"satir":null,"kb":7,"enCokMs":22323},"gelir-tablosu · bu ay":{"adet":3,"satir":36,"kb":6,"enCokMs":11544},"gelir-tablosu · bu yıl · pdf":{"adet":1,"satir":null,"kb":42,"enCokMs":8200},"gelir-tablosu · bu yıl · xlsx":{"adet":2,"satir":null,"kb":7,"enCokMs":8967},"gelir-tablosu · bu yıl":{"adet":3,"satir":40,"kb":6,"enCokMs":7993},"gelir-tablosu · bugün · pdf":{"adet":1,"satir":null,"kb":39,"enCokMs":12988},"gelir-tablosu · bugün":{"adet":1,"satir":18,"kb":3,"enCokMs":5449},"hesap-mizani · bu ay · xlsx":{"adet":1,"satir":null,"kb":7,"enCokMs":11436},"hesap-mizani · bu ay":{"adet":1,"satir":33,"kb":4,"enCokMs":1798},"hesap-mizani · bugün · xlsx":{"adet":1,"satir":null,"kb":6,"enCokMs":6075},"hesap-mizani · bugün":{"adet":1,"satir":32,"kb":4,"enCokMs":5578},"kasa-hareketleri · bu ay":{"adet":1,"satir":2569,"kb":26,"enCokMs":5528},"kasa-hareketleri · bu yıl · pdf":{"adet":1,"satir":null,"kb":1958,"enCokMs":8309},"kasa-hareketleri · bu yıl":{"adet":1,"satir":46324,"kb":27,"enCokMs":10555},"kasa-hareketleri · bugün · xlsx":{"adet":1,"satir":null,"kb":5,"enCokMs":3269},"kasa-hareketleri · bugün":{"adet":1,"satir":6,"kb":1,"enCokMs":4014},"mizan · bu ay · pdf":{"adet":1,"satir":null,"kb":220,"enCokMs":13441},"mizan · bu ay":{"adet":1,"satir":2014,"kb":23,"enCokMs":3882},"yevmiye · bu ay · pdf":{"adet":1,"satir":null,"kb":887,"enCokMs":6073},"yevmiye · bu ay":{"adet":1,"satir":12537,"kb":15,"enCokMs":5014}}
+21:40:18 yedek: otomatik (zamanlayıcı turu) 475 ms 001 - Şirket 1/destekofis-001-2026-12-27T21-14-45-539Z.sqlite ok 100454, 002 - Ölçek İkinci Şirket/destekofis-002-2026-12-27T21-14-45-946Z.sqlite ok 12055 | elle (Şimdi Yedek Al — Tüm Şirketler) 13055 ms 001 - Şirket 1/destekofis-001-2026-12-27T21-21-58-559Z-manuel.sqlite ok 100618, 002 - Ölçek İkinci Şirket/destekofis-002-2026-12-27T21-21-58-559Z-manuel.sqlite ok 12096
+21:40:18 sonra: {"001":{"mutabakatTesti":"TAMAM","mutabakatTestiMs":3351,"kasa":{"program":"9.096.162,82","bagimsiz":"9.096.162,82","fark":"0,00"},"banka102":{"program":"10.424.306,84","bagimsiz":"10.424.306,84","fark":"0,00"},"hesaplar":[{"hesap":"Ziraat Bankası · Ana TL Hesabı T2101","program":"370.391,22","bagimsiz":"370.391,22","fark":"0,00"},{"hesap":"Garanti BBVA · Ana TL Hesabı T2101","program":"447.227,75","bagimsiz":"447.227,75","fark":"0,00"},{"hesap":"Garanti BBVA · Kurumsal Kart T2101","program":"-267.886,95","bagimsiz":"-267.886,95","fark":"0,00"},{"hesap":"Ziraat Bankası · Ölçek Ana Hesap 001-001","program":"1.214.526,07","bagimsiz":"1.214.526,07","fark":"0,00"},{"hesap":"Garanti BBVA · Ölçek Şube 001-002","program":"931.528,78","bagimsiz":"931.528,78","fark":"0,00"},{"hesap":"İş Bankası · Ölçek Şube 001-003","program":"982.990,98","bagimsiz":"982.990,98","fark":"0,00"},{"hesap":"Akbank · Ölçek Şube 001-004","program":"956.374,85","bagimsiz":"956.374,85","fark":"0,00"},{"hesap":"Halkbank · Ölçek Şube 001-005","program":"987.118,20","bagimsiz":"987.118,20","fark":"0,00"},{"hesap":"Ziraat Bankası · Ölçek Şube 001-006","program":"938.589,49","bagimsiz":"938.589,49","fark":"0,00"},{"hesap":"Garanti BBVA · Ölçek Şube 001-007","program":"946.370,77","bagimsiz":"946.370,77","fark":"0,00"},{"hesap":"İş Bankası · Ölçek Şube 001-008","program":"979.296,62","bagimsiz":"979.296,62","fark":"0,00"},{"hesap":"Akbank · Ölçek Şube 001-009","program":"992.118,29","bagimsiz":"992.118,29","fark":"0,00"},{"hesap":"Halkbank · Ölçek Şube 001-010","program":"1.010.836,86","bagimsiz":"1.010.836,86","fark":"0,00"}],"yukDefteri":{"kasa":"60.952,49","banka":"157.067,71"}},"002":{"mutabakatTesti":"TAMAM","mutabakatTestiMs":339,"kasa":{"program":"1.254.423,96","bagimsiz":"1.254.423,96","fark":"0,00"},"banka102":{"program":"6.028.351,58","bagimsiz":"6.028.351,58","fark":"0,00"},"hesaplar":[{"hesap":"Ziraat Bankası · Ana TL Hesabı T2102","program":"32.328,47","bagimsiz":"32.328,47","fark":"0,00"},{"hesap":"Garanti BBVA · Ana TL Hesabı T2102","program":"206.121,18","bagimsiz":"206.121,18","fark":"0,00"},{"hesap":"Garanti BBVA · Kurumsal Kart T2102","program":"-127.388,58","bagimsiz":"-127.388,58","fark":"0,00"},{"hesap":"Ziraat Bankası · Ölçek Ana Hesap 002-001","program":"557.652,67","bagimsiz":"557.652,67","fark":"0,00"},{"hesap":"Garanti BBVA · Ölçek Şube 002-002","program":"570.121,27","bagimsiz":"570.121,27","fark":"0,00"},{"hesap":"İş Bankası · Ölçek Şube 002-003","program":"563.710,53","bagimsiz":"563.710,53","fark":"0,00"},{"hesap":"Akbank · Ölçek Şube 002-004","program":"555.145,77","bagimsiz":"555.145,77","fark":"0,00"},{"hesap":"Halkbank · Ölçek Şube 002-005","program":"564.942,90","bagimsiz":"564.942,90","fark":"0,00"},{"hesap":"Ziraat Bankası · Ölçek Şube 002-006","program":"546.823,86","bagimsiz":"546.823,86","fark":"0,00"},{"hesap":"Garanti BBVA · Ölçek Şube 002-007","program":"558.923,41","bagimsiz":"558.923,41","fark":"0,00"},{"hesap":"İş Bankası · Ölçek Şube 002-008","program":"556.116,02","bagimsiz":"556.116,02","fark":"0,00"},{"hesap":"Akbank · Ölçek Şube 002-009","program":"554.807,49","bagimsiz":"554.807,49","fark":"0,00"},{"hesap":"Halkbank · Ölçek Şube 002-010","program":"549.582,03","bagimsiz":"549.582,03","fark":"0,00"}],"yukDefteri":{"kasa":"17.283,81","banka":"37.273,26"}}}
+21:40:18 izli kayıt: {"001":{"cariHareketi":393,"fatura":90,"bankaOlayi":174,"beklenen":{"cariHareketi":393,"fatura":90,"bankaOlayi":174}},"002":{"cariHareketi":105,"fatura":22,"bankaOlayi":30,"beklenen":{"cariHareketi":105,"fatura":22,"bankaOlayi":30}}} · para satırı önce {"001":100339,"002":12029} sonra {"001":101049,"002":12197}
+21:40:18 hatalar: yok
+21:40:18 
+21:40:18 59 denetim geçti, 0 başarısız
+21:40:18 SONUÇ: GEÇTİ — 30 kullanıcı: tamam
+21:40:18 
+21:40:18 [kanit] olcek-yuk: GEÇTİ · çıkış 0 · 59/59 geçti, 0 başarısız, 0 iptal, 0 atlanan · commit 4251930 · linux 7.0.0-1018-aws x64 · Node v24.22.3
