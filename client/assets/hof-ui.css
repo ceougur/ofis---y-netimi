@@ -1016,6 +1016,29 @@ body:has(.hof-modal-backdrop.is-visible) .hof-toasts:has(.hof-toast-long:not(.is
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+/* Toplu silme penceresinin belge listesi (2.5.7 S-257-1) */
+.hof-bulk-list {
+  max-height: 220px;
+  margin: 0;
+  padding: 8px 12px 8px 34px;
+  overflow: auto;
+  border: 1px solid var(--do-border);
+  border-radius: var(--do-radius-small);
+  color: var(--do-ink-soft);
+  font-size: 13px;
+}
+.hof-bulk-list li {
+  padding: 3px 0;
+}
+.hof-bulk-list span::before {
+  content: " · ";
+}
+.hof-bulk-reason {
+  margin: 0;
+  color: var(--do-danger);
+  font-size: 12px;
+  font-weight: 600;
+}
 .hof-alert {
   margin: -2px 0 14px;
   padding: 11px 13px;

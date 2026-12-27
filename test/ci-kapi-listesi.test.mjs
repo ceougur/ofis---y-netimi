@@ -189,6 +189,7 @@ const CI_DISI_ARAYUZ = [
   "test:senaryo", "test:senaryo-rapor", "test:senaryo-taslak",
   "test:senaryo-210", "test:senaryo-211", "test:senaryo-212", "test:senaryo-213", "test:senaryo-214", "test:senaryo-215", "test:senaryo-216",
   "test:senaryo-217", "test:senaryo-218", "test:senaryo-whatsapp",
+  "test:senaryo-gecmis-257", // 2.5.7 K1: iş akışı dosyaları bu pakette değişmez; ci.yml / release.yml adımı eklenince bu satır silinir (aşağıdaki "bayat" denetimi hatırlatır).
 ];
 
 describe("İş akışı betikleri ve dosyaları var; arayüz senaryosu CI'den sessizce düşmez (2.5.3 B 182 / B 190)", () => {

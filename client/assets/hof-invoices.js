@@ -3281,6 +3281,26 @@
       },
     });
   }
+  // BULK-SAF-BASLA (test/toplu-silme-penceresi-257.test.mjs tarayıcısız çağırır)
+  // 2.5.7 S-257-1 = A: toplu silmede belgeler tek tek listelenir; seçimde KAYDEDİLMİŞ belge varsa adet elle yazılır (kutu boş gelir, sayı tutmadan Sil açılmaz, nedeni görünür yazı).
+  // Yalnız taslak / iptal edilmiş seçiliyse ve tek belgede adet sorulmaz.
+  const bulkNeedsCount = docs => docs.length > 1 && docs.some(doc => doc.status === "issued");
+  const bulkListHtml = (docs, view) =>
+    docs.length > 1
+      ? `<ol class="hof-bulk-list" tabindex="0" aria-label="Silinecek Belgeler">${docs.map(doc => { const line = view(doc); return `<li><b>${HOF.esc(line.no)}</b><span>${HOF.esc(line.name)}</span><span>${HOF.esc(line.amount)}</span></li>`; }).join("")}</ol>`
+      : "";
+  const bulkCountHtml = docs =>
+    bulkNeedsCount(docs)
+      ? '<label class="hof-field"><span>Silinecek Belge Sayısı</span><input type="text" name="adet" inputmode="numeric" autocomplete="off" maxlength="4"></label><p class="hof-bulk-reason" data-bulk-reason role="status"></p>'
+      : "";
+  /** Sil'in kapalı olma nedeni; açıksa "". */
+  const bulkCountReason = (docs, typed) => {
+    if (!bulkNeedsCount(docs)) return "";
+    const value = String(typed ?? "").trim();
+    if (!value) return `Kaydedilmiş belge siliniyor. Silmek için seçili belge sayısını yazın.`;
+    return value === String(docs.length) ? "" : `Yazdığınız sayı seçili belge sayısını tutmuyor; ${docs.length} belge seçili.`;
+  };
+  // BULK-SAF-BITIS
   async function bulkDelete() {
     const docs = (view.list?.invoices || []).filter(doc => view.selected.has(doc.id));
     if (!docs.length) return;
@@ -3292,8 +3312,25 @@
       eyebrow: "TOPLU SİL",
       intro: `${[counts.issued ? `${counts.issued} kaydedilmiş` : "", counts.cancelled ? `${counts.cancelled} iptal edilmiş` : "", counts.draft ? `${counts.draft} taslak` : ""].filter(Boolean).join(", ")} · toplam ${money(Math.abs(total))}. ${deleteIntro("issued")} İade belgeleri önce silinir. İadesi olan, e-Belgesi gönderilmiş, kilitli dönemdeki ya da taksitinden tahsilat alınmış belge silinmez; nedeni belge belge bildirilir.`,
       fields: counts.issued ? [{ name: "reason", label: "Silme Nedeni", maxlength: 300, placeholder: "ör. Deneme kayıtları", autofocus: true }, ...(posCount ? [posOutcomeField(posCount)] : [])] : [],
+      extraHtml: `${bulkListHtml(docs, doc => ({ no: doc.displayNo || doc.number || docTitle(doc), name: doc.accountName || "", amount: money(doc.tryPayable) }))}${bulkCountHtml(docs)}`,
       submitLabel: `Seçilenleri Sil (${docs.length})`,
+      onOpen: dialog => {
+        const input = dialog.querySelector('input[name="adet"]');
+        if (!input) return;
+        const button = dialog.querySelector('button[type="submit"]');
+        const reason = dialog.querySelector("[data-bulk-reason]");
+        const sync = () => {
+          reason.textContent = bulkCountReason(docs, input.value);
+          reason.hidden = !reason.textContent;
+          button.disabled = Boolean(reason.textContent);
+          button.title = reason.textContent;
+        };
+        input.addEventListener("input", sync);
+        sync();
+      },
       onSubmit: async data => {
+        const closed = bulkCountReason(docs, data.adet);
+        if (closed) throw new Error(closed);
         const result = await bulkWithNegative("/api/workspace/invoices/bulk-delete", { ids: docs.map(doc => doc.id), reason: data.reason, force: true, ...(posCount ? { posOutcome: posOutcomeOf(data) } : {}) }, "delete");
         bulkOutcome(result, "silindi (Silinenler'den geri alınabilir)", "silinemedi");
         HOF.emit("invoices-changed", {});
@@ -3336,7 +3373,7 @@
       HOF.toast(`${no}: ${risky.length.toLocaleString("tr-TR")} belge banka hesabını eksiye düşürecekti.`, { type: "info" });
       return result;
     }
-    const again = await HOF.api(url, { method: "POST", body: { ...body, ids: risky.map(item => item.id), negativeOk: true } });
+    const again = await HOF.api(url, { method: "POST", body: { ...body, ids: risky.map(item => item.id), negativeOk: true, ...(result.batch ? { batch: result.batch } : {}) } });
     const byId = new Map((again.results || []).map(item => [item.id, item]));
     return { ...result, results: (result.results || []).map(item => byId.get(item.id) || item) };
   }
