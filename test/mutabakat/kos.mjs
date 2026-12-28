@@ -37,7 +37,7 @@ for (let seed = firstSeed; seed < firstSeed + seeds; seed++) {
     console.log(`  Kilitliyken iadesi yazılmış faturayı içine alabilecek Mevcut Borç kartına tahsilat: ${report.heldCover.candidates} aday, ${report.heldCover.shown} tanesinde sınır görünen Kalan`);
     console.log(`  Birden çok Mevcut Borç kartında fatura iptaliyle küçülme: ${report.coverCancel.cut} kez, ${report.coverCancel.adopted} tanesinde programın sayısı sınırlar içinde benimsendi (kuruşu kuruşuna karşılaştırılamadı)`);
     console.log(`  Birden çok Mevcut Borç kartında stok iadesiyle küçülme: ${report.coverReturn.cut} kez, ${report.coverReturn.adopted} tanesi ölçülemedi (iadenin kapattığı borçtaki para başka karta kaydı; programın sayısı sınırlar içinde benimsendi)`);
-    console.log(`  Borç Yaz azalınca / silinince küçülme: tek kartta ${report.coverDebt.single} (kuruşu kuruşuna), birden çok kartta ${report.coverDebt.cut} (${report.coverDebt.adopted} tanesi ölçülemedi, sınırlar içinde benimsendi); geri yüklemede büyüyen kart ${report.coverDebt.restored}`);
+    console.log(`  Borç Yaz azalınca / silinince küçülme: ${report.coverDebt.single} kez kuruşu kuruşuna, ${report.coverDebt.cut} kez başka kart da varken (${report.coverDebt.adopted} tanesinde programın sayısı sınırlar içinde benimsendi); geri yüklemede büyüyen kart ${report.coverDebt.restored}, ${report.coverDebt.partial} tanesi kısmen`);
     console.log(`  İade yolları (kabul edilen): ${JSON.stringify(report.iadeYollari)}`);
     console.log(`  Mutabakat kapısı süresi: ortanca ${ms[Math.floor(ms.length / 2)] ?? 0} ms, en çok ${ms.at(-1) ?? 0} ms`);
     if (report.mismatches.length) {

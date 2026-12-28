@@ -12,7 +12,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { allocateDoubtful } from "../server/lib/doubtful-gl.mjs";
 import { loginAdmin, startTestServer } from "./helpers.mjs";
-import { addDays, coverCuts, coverGapWithin, coverMoney, coverSettled, doubtfulModelOf, motorNow, returnMovedMoney, rng } from "./mutabakat/motor.mjs";
+import { addDays, coverCuts, coverGapWithin, coverMoney, coverSettled, debtCutSettled, doubtfulModelOf, motorNow, returnMovedMoney, rng } from "./mutabakat/motor.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const P = [{ id: "p" }];
@@ -193,6 +193,19 @@ describe("2.5.7 mutabakat modeli — ölçülemeyen küçülmenin sınırları",
     assert.equal(coverSettled(pay(20000), 100000, 100000), true);
     assert.equal(coverSettled(pay(19999), 100001, 100000), false);
     assert.equal(coverSettled(pay(19999).map(row => ({ ...row, items: 2 })), 100001, 100000), true);
+  });
+  it("debtCutSettled (2.5.7, S-256-7 = A): azalan Borç Yaz'da kart ancak öbür kartların borcu dışında kalan borca kadar küçülür", () => {
+    // Uzun Doğrulama tohum 3, işlem 1071 (kuruş): 48.878 silindi, bakiye 31.085,92; öbür kartların Kalan'ı 30.515,84 → bu karta 570,08 kalır.
+    const satir = now => [{ was: 874711, model: 874711, now, paid: 0, held: true }];
+    const kos = (now, ek = {}) => debtCutSettled(satir(now), { decrease: 4887800, balance: 3108592, left: 3051584 + now, later: 0, ...ek });
+    assert.equal(kos(57008), true);
+    assert.equal(kos(57007), false, "bir kuruş fazla kesen");
+    assert.equal(kos(0), false, "borcu kalan kartı bitiren");
+    assert.equal(kos(0, { later: 57008 }), true, "kalan borç karttan sonra yazılmışsa kartın yerine geçmeyebilir");
+    assert.equal(debtCutSettled([{ was: 50000, model: 50000, now: 40000, paid: 0, held: false }], { decrease: 60000, balance: 40000, left: 40000, later: 0 }), false, "borçtan önce açılmış kart");
+    assert.equal(debtCutSettled([{ was: 90000, model: 60000, now: 90000, paid: 0, held: true }], { decrease: 30000, balance: 60000, left: 90000, later: 0 }), false, "hiç kesmeyen (2.5.6)");
+    assert.equal(debtCutSettled([{ was: 90000, model: 60000, now: 50000, paid: 0, held: true }], { decrease: 30000, balance: 60000, left: 50000, later: 90000 }), false, "azalan borçtan çok kesen");
+    assert.equal(debtCutSettled([{ was: 90000, model: 60000, now: 60000, paid: 70000, held: true }], { decrease: 30000, balance: 60000, left: 60000, later: 0 }), false, "kendi tahsilatının altına inen");
   });
   it("coverGapWithin (E1): kart seçmeden alınmış para yoksa birebir; varsa her fark o paraya, toplam 0 ile o para arasına", () => {
     const f = (...farklar) => farklar.map(fark => ({ model: 50000, now: 50000 + fark }));
