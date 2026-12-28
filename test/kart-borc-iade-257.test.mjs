@@ -3,7 +3,7 @@
 //   KARARLAR: S-256-10 = A ve S151 = B (stoktan iade yalnız kartı küçültür; Kalan = kart − tahsilat), S-256-7 = A (kart, kalan borçtan büyük olduğu kadar küçülür), S206 = A (kalanı biten kart kapanır).
 // DERS 59 — "hangi yanlış kod geçerdi?": iadeyi vade sırasındaki ilk taksite yazan, vadesiz borçta geçer, vadeli borçta kartı "Tamamlandı" gösterir · kartı silinen borcun payı kadar küçülten 900 → 600'de
 //   geçer, 600 + 400'de düşer · geri yüklemede kartı yalnız büyüten, silmenin kapattığı kartta düşer; büyümeyi carinin bakiyesiyle sınırlayan, kart
-//   seçmeden para alınmışsa düşer · eski kartta payı bakiyeye bakmadan gösteren yeni dosyada geçer, eski kartta Kalan'ı 280 gösterir.
+//   seçmeden para alınmışsa düşer · eski kartta payı bakiyeye bakmadan gösteren yeni dosyada geçer, eski kartta Kalan'ı 430 gösterir.
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { before, describe, it } from "node:test";
