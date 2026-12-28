@@ -2,6 +2,12 @@
 
 Sürümler [anlamsal sürümleme](https://semver.org/lang/tr/) kurallarına uyar.
 
+## 2.5.7 — Taksit Kartı ve Devir Düzeltmeleri, Değişiklik Geçmişi
+
+- Yeni: Yönetim → Değişiklik Geçmişi kimin neyi, ne zaman, hangi bilgisayardan sildiğini ya da değiştirdiğini yazar; "Kaydım nerede?" araması, Excel ve Destek Dosyası; toplu silmede belgeler listelenir, kaydedilmiş belge varsa sayısı elle yazılır.
+- İyileştirmeler: iade, iptal ve borç silmeden sonra taksit kartının Kalan'ı ile Gecikmiş Borç doğru kalır; iptal edilen ya da silinen alışın fiyatı ürün kartında ve devirde kalmaz; yıl sonu devrinden sonra satış ve alış Açık Faturalar'da ayrı durur, ikinci yılın devri geçen yılın faturasında durmaz.
+- Önemli: devri 2.5.5 ya da 2.5.6 ile yaptıysanız düzeltmelerin geçen yıla da işlemesi için Devri Yenile'yi bir kez çalıştırın. Ayrıntı: docs/2.5.7-DEGISIKLIKLER.md.
+
 ## 2.5.6 — Yeni Ana Ekran
 
 - Yeni: ana ekran yenilendi; üstte renkli kutular (Fatura, Çek / Senet ve Taksitler eklendi), üst satırda arama, Rapor Al ve + Yeni, sağda Kart Özeti, Bugün ve Görevler sekmeleri, tabloda daha çok sütun ve satır.
