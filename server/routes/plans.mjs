@@ -343,10 +343,10 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const shownMap = notes ? notedMap(map, notes) : map;
     let shown = frozen ? { paid: ledger.totals.paid, remaining: ledger.totals.remaining, returned: 0, nettedNote: 0, nettedBuy: 0 } : shownTotals(plan, ledger.totals, shownMap, all.get(plan.accountId));
     if (!frozen && all.get(plan.accountId)?.avansSplit?.has(plan.id)) shown = splitShown(ledger.totals, remaining, shown);
-    // 2.5.7 (S129 = A: "Kalan 0 · Tamamlandı"): bölünmemiş kısmı da kapanmış kart (gösterilen Kalan 0) biter; o kısmı hâlâ açık olan bitmez.
+    // 2.5.7 (A32; S129 = A: "Kalan 0 · Tamamlandı"): Mevcut Borç kartı, bölünmemiş kısmı da kapanınca (gösterilen Kalan 0) biter; o kısmı hâlâ açık olan bitmez. Taksitsiz Yeni Borç / fatura kartı bugünkü gibi.
     const ownLeft = roundMoney(ledger.totals?.remaining ?? 0);
     const unplanned = plan.coversBalance ? roundMoney(Math.max(0, (ledger.totals?.total ?? 0) - (ledger.totals?.planned ?? 0))) : 0;
-    const settled = (ledger.totals?.total ?? 0) > 0.005 && remaining <= 0.005 && items.every(item => item.state === "paid") && (ownLeft <= 0.005 || (items.length > 0 && unplanned <= 0.005) || shown.remaining <= 0.005);
+    const settled = (ledger.totals?.total ?? 0) > 0.005 && remaining <= 0.005 && items.every(item => item.state === "paid") && (ownLeft <= 0.005 || (items.length > 0 && unplanned <= 0.005) || (all.get(plan.accountId)?.coverage?.has(plan.id) && shown.remaining <= 0.005));
     if (!closed) state = settled || (ledger.returnedAll && remaining <= 0.005) ? "done" : overdue.length || lateExtras.length ? "overdue" : "active";
     return {
       ...ledger,

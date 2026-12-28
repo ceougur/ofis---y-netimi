@@ -79,7 +79,7 @@ const digest = result => JSON.stringify([
 // ---------------- G-2 ----------------
 // ELLE — v2.4.9'un GERÇEK kodu (g2-matris; kart 1.000, Kayıt −30): taksiti olmayan kart (ayrı, Mevcut Borç, stoktan / faturadan taksitleri silinmiş, Excel'den taksitsiz)
 // kapatılmadıkça Aktif ('active' sekmesi, 'done' DEĞİL); kartın KENDİ tahsilatıyla tamamı ödenince Bitti; kart seçilmeden alınan cari tahsilatıyla ödenince Aktif (kartın kendi
-// kalanı 1.000). Mevcut Borç kartında taksitlere bölünmemiş kısım kalırken (eksik taksit) taksitler cari tahsilatıyla kapansa da Bitti değil (v2.4.9: Gecikti — S50 farkı: taksit
+// kalanı 1.000; 2.5.7'de Mevcut Borç / stoktan kartta Bitti — A32). Mevcut Borç kartında taksitlere bölünmemiş kısım kalırken (eksik taksit) taksitler cari tahsilatıyla kapansa da Bitti değil (v2.4.9: Gecikti — S50 farkı: taksit
 // ödendi → Aktif). Elle Kartı Kapat → Kapalı. Taksitsiz Mevcut Borç kartına sonra taksit girilince (−10, +20) kart borcu tüketir: [500 Gecikti, 500], Gecikmiş Borç 500.
 describe("2.5.0 Ç5-B tur 2b-1 — G-2: taksitsiz / eksik taksitli kart 'Bitti' olmaz (v2.4.9)", () => {
   let h;
@@ -118,7 +118,8 @@ describe("2.5.0 Ç5-B tur 2b-1 — G-2: taksitsiz / eksik taksitli kart 'Bitti' 
     // taksitleri silinmiş faturanın kartı — kalemin günü kartın açılış günü −30) ödenmemişse "Gecikti" (Geciken sekmesi) — zil / Vade Takip / cari kartındaki gecikmişle aynı.
     // v2.4.9 bu kartları Aktif gösteriyordu (fark testinde karar adıyla). Mevcut Borç / stoktan kartın taksitlendirilmemiş kısmı alttaki borç kalemidir (kartın değil) → Aktif.
     const OWN_REST = new Set(["Ayrı", "Faturadan", "Excel"]);
-    const wantOf = (kind, pay) => (pay === "yok" && OWN_REST.has(kind) ? ["overdue", "active/overdue"] : want[pay]);
+    // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.7 P3, A32; S129 = A "Kalan 0 · Tamamlandı"): Mevcut Borç / stoktan kartta bölünmemiş kısım cari tahsilatıyla kapanınca Kalan 0 → Bitti. Ayrı kartlar bugünkü gibi.
+    const wantOf = (kind, pay) => (pay === "yok" && OWN_REST.has(kind) ? ["overdue", "active/overdue"] : pay === "cari" && !OWN_REST.has(kind) ? want.kart : want[pay]);
     for (const [kind, make] of Object.entries(makers)) {
       for (const pay of ["yok", "kart", "cari"]) {
         const acc = kind === "Excel" ? { name: `Tur2b1 G2 ${kind} ${pay}` } : await h.account(`G2 ${kind} ${pay}`);
@@ -152,7 +153,7 @@ describe("2.5.0 Ç5-B tur 2b-1 — G-2: taksitsiz / eksik taksitli kart 'Bitti' 
     await h.must("Kartı Kapat", h.api.put(`/api/workspace/plans/${closed}`, { status: "closed" }));
     assert.deepEqual([(await h.plan(closed)).state, await h.tabs(closed)], ["closed", "closed"], "elle kapatılan taksitsiz kart Kapalı");
   });
-  it("eksik taksitli kart: taksitler kartla ödenince Bitti (v2.4.9); Mevcut Borç kartında taksitler cari tahsilatıyla kapanınca Aktif (taksitlendirilmemiş kısım var — v2.4.9 Gecikti, S50 farkı)", async () => {
+  it("eksik taksitli kart: taksitler kartla ödenince Bitti (v2.4.9); Mevcut Borç kartı borcun tamamı kapanmadan Bitti olmaz, cari tahsilatıyla tamamı kapanınca Bitti (S129 = A; 2.5.7 A32)", async () => {
     const a = await h.account("G2 Eksik Kart");
     const pa = await makers["Mevcut Borç"](a);
     await h.must("taksit", h.api.post(`/api/workspace/plans/${pa}/items`, { dueDate: day(-10), amount: "500" }));
@@ -163,9 +164,13 @@ describe("2.5.0 Ç5-B tur 2b-1 — G-2: taksitsiz / eksik taksitli kart 'Bitti' 
     const pb = await makers["Mevcut Borç"](b);
     await h.must("taksit", h.api.post(`/api/workspace/plans/${pb}/items`, { dueDate: day(-10), amount: "500" }));
     h.tick();
-    await h.entry(b, { kind: "in", amount: "1000", date: day(-5) });
+    // BEKLENTİ BİLEREK DEĞİŞTİ (2.5.7 P3, A32; S129 = A): 900 alınınca taksitin 100'ü açık (taksitlendirilmemiş kısmın günü önce gelir) → Gecikti; 1.000 alınınca Kalan 0 → Bitti (önceden tamamı ödense de Aktif, Kalan 500).
+    await h.entry(b, { kind: "in", amount: "900", date: day(-6) });
     const p = await h.plan(pb);
-    assert.deepEqual([p.items.map(i => [i.remaining, i.state]), p.state, await h.tabs(pb)], [[[0, "paid"]], "active", "active"], "taksit cari tahsilatıyla kapandı (S50), taksitlendirilmemiş 500 için kart Aktif");
+    assert.deepEqual([p.items.map(i => i.remaining), p.state, p.totals.paid, p.totals.remaining, await h.tabs(pb)], [[100], "overdue", 900, 100, "active/overdue"], "100 açıkken kart bitmez");
+    await h.entry(b, { kind: "in", amount: "100", date: day(-5) });
+    const q = await h.plan(pb);
+    assert.deepEqual([q.items.map(i => [i.remaining, i.state]), q.state, q.totals.remaining, await h.tabs(pb)], [[[0, "paid"]], "done", 0, "done"], "borcun tamamı cari tahsilatıyla kapandı → Bitti");
   });
 });
 
