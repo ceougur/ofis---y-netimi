@@ -316,7 +316,7 @@ export function coverMoney(M, accountId, { closed = false } = {}) {
 // rastgele seçimleri değişmez); model 128/129/644/654'ü plandan yazılmış kendi ayırma kuralıyla (doubtfulModel) hesaplar.
 // iadeYollari (2.5.7): bir kısmı peşin kalanı taksitli satış, taksitli satış faturasının ve veresiye stok satışının parasının geri verilmesi, stok kartından alıştan iade. Varsayılan kapalı: tohumlu
 // testlerin işlem sırası aynı kalır; uzun koşu (kos.mjs) ve test/mutabakat-iade-yollari-257 açar.
-export async function runReconciliation({ client, seed = 1, operations = 500, verifyEvery = 1, reportEvery = 50, burst = 40, span = 120, bank = true, pos = false, tahsileVer = true, k8 = true, supheli = true, iadeYollari = false, sigmaOf = null, log = () => {} }) {
+export async function runReconciliation({ client, seed = 1, operations = 500, verifyEvery = 1, reportEvery = 50, burst = 40, span = 120, bank = true, pos = false, tahsileVer = true, k8 = true, borcKarti = true, supheli = true, iadeYollari = false, sigmaOf = null, log = () => {} }) {
   const R = rng(seed);
   const api = async (method, url, body) => {
     const response = await (method === "GET" ? client.get(url) : method === "DELETE" ? client.del(url) : method === "PUT" ? client.put(url, body) : client.post(url, body));
@@ -944,7 +944,8 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
     const [written, dated] = [(e.madeAt ?? 0) <= (p.madeAt ?? 0), e.date <= p.registeredOn];
     return written && dated ? "evet" : written || dated ? "belki" : "hayir";
   };
-  const debtCovers = async e => (e.kind === "debt" && [...M.plans.values()].some(p => p.accountId === e.accountId && p.covers && !p.invoiceId && ["active", "closed"].includes(p.status)) ? shownPlans(e.accountId) : null);
+  // borcKarti: false → 2.5.7 öncesinin gerçek kodunu süren koşu (altın test): azalan borç kartı değiştirmez.
+  const debtCovers = async e => (borcKarti && e.kind === "debt" && [...M.plans.values()].some(p => p.accountId === e.accountId && p.covers && !p.invoiceId && ["active", "closed"].includes(p.status)) ? shownPlans(e.accountId) : null);
   async function settleDebt(e, before, decrease, gone) {
     const accountId = e.accountId;
     if (!before || !(decrease > 0)) return null;

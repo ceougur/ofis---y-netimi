@@ -557,7 +557,8 @@ describe("altın test: v2.0.26 ile bu dal aynı veride aynı Kasa, Banka ve POS,
         const admin = await old.login();
         // v2.0.26'da banka modülü yok: motorun banka ekseni kapalı (rastgele sıra eski motorla birebir aynı kalır). K8 taksit kuralı (2.3.0) da yok:
         // k8:false (kalan 0 olan karta tahsilat 2.0.26'da 200 döner; motor 409 beklememeli).
-        const report = await runReconciliation({ client: admin.client, seed: 210, operations: 260, verifyEvery: 100_000, reportEvery: 100_000, burst: 8, span: 120, bank: false, k8: false });
+        // borcKarti:false — azalan Borç Yaz'ın kartı küçültmesi 2.5.7 kuralıdır (S-256-7 = A), 2.0.26'da yok.
+        const report = await runReconciliation({ client: admin.client, seed: 210, operations: 260, verifyEvery: 100_000, reportEvery: 100_000, burst: 8, span: 120, bank: false, k8: false, borcKarti: false });
         assert.ok(report.operations >= 260, JSON.stringify(report.byKind));
         // Motorun "bugün"ü (sunucunun ledger/lock today) testin TODAY'i ile aynı olmalı: aşağıdaki elle adımlar ve karşılaştırmalar o güne yazılır.
         assert.equal(report.timeline.to, TODAY, `motorun günü ${report.timeline.to}, testin günü ${TODAY} (süreç saati ${new Date(processClock.now()).toISOString()})`);
