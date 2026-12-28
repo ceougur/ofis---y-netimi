@@ -1,0 +1,1226 @@
+From 5c7b536995d548daf0585aab4fb47f425fe7d82d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 27 Dec 2026 23:53:05 +0000
+Subject: [PATCH 01/10] =?UTF-8?q?P4:=20iadeli=20caride=20Gider=20=C3=96dem?=
+ =?UTF-8?q?esi=20do=C4=9Fru=20gideri=20yazar=20(1.4;=20S-256-5a=20=3D=20A,?=
+ =?UTF-8?q?=20S-256-5b=20=3D=20A)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+İadenin geri ödemesi ölçümde gün sırasıyla ve kalan tutarlarla yürür: iadeyle ilgisi olmayan işaretsiz ödeme geri ödeme sayılmaz, taksitli satışın iadesi ölçüme girer. Yazılmış ödemenin dağılımı değişmedi.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EhegDsZ9cjE9bBQTjjePDb
+---
+ server/lib/obligation-queue.mjs    | 61 +++++++++++++++++++++++-------
+ test/fixtures/gider-hakem-255.json | 14 ++++++-
+ test/gider-hakem-255.test.mjs      |  4 +-
+ 3 files changed, 63 insertions(+), 16 deletions(-)
+
+diff --git a/server/lib/obligation-queue.mjs b/server/lib/obligation-queue.mjs
+index 602b25df1..73111510e 100644
+--- a/server/lib/obligation-queue.mjs
++++ b/server/lib/obligation-queue.mjs
+@@ -581,6 +581,44 @@ function closureShares(state, idOf) {
+   return out;
+ }
+ 
++// 2.5.7 (1.4; S-255-37 = A, S-256-5a / 5b = A): Gider Ödemesi'nin ölçümünde (line.measure — lib/expense-payment.mjs) iadenin geri ödemesi. Bütün iade borcu "açık" değildir: iade, yalnız o güne kadar
++// alınmış ve boşta duran parayı iade borcuna çevirir; iadeden SONRA alınan para o satışın değildir. Para ve iadeler KALAN tutarlarıyla (başka borca sayılmış para düşülmüş) gün sırasıyla bir kez yürür:
++// Gider Ödemesi önce iade borcunu, işaretsiz ödeme en eskiyi (alınmış para dahil) kapatır; artanı sonradan alınan parayla döner. İşaretsiz ödemenin tamamı iadeye yazılınca geri verilmiş ya da iadeyle
++// ilgisi olmayan para yeniden borç sayılıyordu. taken / given: karşı tarafın verdiği ve ona verilen, kalanı olan bağsız para. Yazılmış ödemenin dağılımı (KS8.1) bu yola girmez.
++function measuredRefunds({ notes, taken, given, give }) {
++  const events = [
++    ...taken.map(item => ({ item, amount: item.left, type: "taken" })),
++    ...given.map(item => ({ item, amount: item.left, type: "given" })),
++    ...notes.map(({ item, key, cap }) => ({ item, amount: cap, type: "note", key })),
++  ].sort((a, b) => eventOrder(a.item, b.item));
++  const owed = []; // { key: iadenin kimliği ("" = alınmış para), left }
++  let advance = 0;
++  const settle = (rows, amount, onTake = () => {}) => {
++    let rest = amount;
++    for (const row of rows) {
++      const take = Math.min(rest, row.left);
++      if (!(take > 0)) continue;
++      row.left -= take;
++      rest -= take;
++      onTake(row, take);
++    }
++    return rest;
++  };
++  for (const { item, amount, type, key } of events) {
++    if (type === "taken") {
++      const back = Math.min(advance, amount);
++      advance -= back;
++      if (amount > back) owed.push({ key: "", left: amount - back });
++    } else if (type === "note") {
++      const rest = settle(owed.filter(row => !row.key), amount);
++      if (amount > rest) owed.push({ key, left: amount - rest });
++    } else {
++      const rows = item.line?.debtFirst ? [...owed.filter(row => row.key), ...owed.filter(row => !row.key)] : owed;
++      advance += settle(rows, amount, (row, take) => row.key && give(item.lineId, row.key, take));
++    }
++  }
++}
++
+ // 2.4.6 K-b + KS8.1 (BAŞ MİMAR; lib/invoice-settle.mjs passes ile aynı iki aşama, fatura durumu kuralıyla ölçülür, iki görünüm de aynı parçaları kullanır): iadeye bağlanmamış para
+ // (cari kartı Tahsilat / Ödeme, çek / senet) (a) karşı tarafın AÇIK iadesini kendi tarafının yükümlülükleriyle TEK sırada kapatır; (b) yükümlülüklerden ARTANI, bir borcu kapatmış
+ // iadenin (en eski önce; üst sınır iadenin geri ödeme dışında kapattığı, taksitli faturaya mahsup hariç) geri ödemesidir. İkisi de açık bağ gibi iadenin geri ödemesi sayılır.
+@@ -606,27 +644,24 @@ function implicitRefunds(input) {
+   const pseudo = openNotes.filter(note => hasMoney(note.side === "r" ? "p" : "r")).map(note => ({ noteKey: noteKeyOf(note), side: note.side === "r" ? "p" : "r", amount: note.left, date: note.date, at: note.at, rank: note.rank }));
+   const second = pseudo.length ? queueOnce(input, "side", null, { pseudo, pairMoney: false }) : first;
+   for (const item of second.items) if (item.kind === "pseudo") for (const c of item.closures) if (!c.reverse && c.payer?.lineId) give(c.payer.lineId, item.noteKey, c.amount);
++  const measuring = second.items.some(item => item.line?.measure);
+   for (const sideName of ["r", "p"]) {
+     const otherSide = sideName === "r" ? "p" : "r";
+-    const notes = second.items.filter(item => isNote(item) && item.side === otherSide).map(item => ({ key: noteKeyOf(item), item, cap: item.closures.filter(c => c.reverse && c.payer?.due && !c.payer.ownCard && c.payer.kind !== "pseudo").reduce((sum, c) => sum + c.amount, 0) })).filter(note => note.cap > 0).sort((a, b) => eventOrder(a.item, b.item));
++    // Taksitli faturaya mahsup, iadenin geri ödenebilir kısmı değildir; yalnız ölçümde sayılır (S-256-5b = A: parası kart seçmeden alınmış taksitli satışın iadesi, karttan alınmışla aynı gideri verir).
++    const notes = second.items.filter(item => isNote(item) && item.side === otherSide).map(item => ({ key: noteKeyOf(item), item, cap: item.closures.filter(c => c.reverse && c.payer?.due && (measuring || !c.payer.ownCard) && c.payer.kind !== "pseudo").reduce((sum, c) => sum + c.amount, 0) })).filter(note => note.cap > 0).sort((a, b) => eventOrder(a.item, b.item));
+     if (!notes.length) continue;
+-    // 2.5.5: ölçüm satırı (line.measure — arrive) iadeyi yalnız karşı tarafın o güne kadar alınmış ve boşta kalmış parası kadar geri öder: iadeden SONRA alınan para o satışın değildir. Fazlası
+-    // iadenin kapattığı borcu yeniden açardı, o borç "açık" değildir.
+-    const idle = second.items.filter(item => isMoney(item) && item.side === otherSide && item.left > 0).sort(eventOrder).map(({ date, left }) => ({ date, left }));
+-    for (const money of second.items.filter(item => isMoney(item) && item.side === sideName && item.left > 0).sort(eventOrder)) {
++    const free = side => second.items.filter(item => isMoney(item) && item.side === side && item.left > 0).sort(eventOrder);
++    if (measuring) {
++      measuredRefunds({ notes, taken: free(otherSide), given: free(sideName), give });
++      continue;
++    }
++    for (const money of free(sideName)) {
+       let rest = money.left;
+       for (const note of notes) {
+         if (!(rest > 0)) break;
+-        const own = money.line?.measure ? idle.reduce((sum, row) => sum + (row.date <= note.item.date ? row.left : 0), 0) : Infinity;
+-        const take = Math.min(rest, note.cap, own);
++        const take = Math.min(rest, note.cap);
+         if (!(take > 0)) continue;
+         note.cap -= take;
+-        // Her ödemenin iadeye giden payı boştaki en eski paradan düşer: geri verilmiş para sonraki ölçüde yeniden borç sayılmaz.
+-        idle.reduce((need, row) => {
+-          const part = Math.min(need, row.left);
+-          row.left -= part;
+-          return need - part;
+-        }, take);
+         rest -= take;
+         give(money.lineId, note.key, take);
+       }
+diff --git a/test/fixtures/gider-hakem-255.json b/test/fixtures/gider-hakem-255.json
+index 42a725a3d..90a23df6d 100644
+--- a/test/fixtures/gider-hakem-255.json
++++ b/test/fixtures/gider-hakem-255.json
+@@ -58,5 +58,17 @@
+   {"olay":[[2,"S",12],[3,"I",7,0],[5,"S",5],[7,"G",7],[9,"G",19],[12,"M",16]],"yil":3,"gider":[7000,19000,16000],"bakiye":10000},
+   {"olay":[[3,"O",2],[4,"C",9],[6,"O",8],[9,"S",9],[11,"I",2,3],[12,"M",12]],"yil":5,"gider":[12000],"bakiye":8000},
+   {"olay":[[3,"C",5],[4,"C",10],[6,"S",11],[9,"I",11,2],[12,"G",9],[15,"G",5]],"yil":4,"gider":[0,0],"bakiye":-1000},
+-  {"olay":[[3,"S",7],[4,"O",5],[5,"I",2,0],[8,"O",9],[9,"I",5,0],[10,"T",2],[11,"G",19]],"yil":6,"gider":[19000],"bakiye":12000}
++  {"olay":[[3,"S",7],[4,"O",5],[5,"I",2,0],[8,"O",9],[9,"I",5,0],[10,"T",2],[11,"G",19]],"yil":6,"gider":[19000],"bakiye":12000},
++  {"olay":[[1,"S",4],[3,"I",3,0],[5,"T",4],[7,"I",1,0],[10,"G",14],[13,"G",6]],"yil":2,"gider":[13000,6000],"bakiye":-3000},
++  {"olay":[[2,"T",1],[3,"S",6],[6,"O",3],[7,"T",8],[9,"I",6,1],[10,"M",14]],"yil":5,"gider":[8000],"bakiye":0},
++  {"olay":[[1,"S",3],[2,"I",3,0],[3,"T",12],[6,"S",7],[9,"I",3,3],[10,"G",9],[13,"G",8]],"yil":5,"gider":[6000,8000],"bakiye":-5000},
++  {"olay":[[1,"M",2],[4,"S",5],[5,"I",3,1],[7,"T",12],[9,"I",2,1],[10,"G",6],[11,"G",7]],"yil":2,"gider":[2000,4000,7000],"bakiye":-10000},
++  {"olay":[[2,"S",5],[5,"T",10],[8,"A",4],[11,"G",7],[14,"O",6],[16,"I",5,0],[19,"M",3]],"yil":3,"gider":[3000,0],"bakiye":-1000},
++  {"olay":[[1,"T",7],[2,"S",2],[3,"O",1],[4,"I",2,1],[7,"O",3],[9,"G",18],[12,"G",22]],"yil":5,"gider":[16000,22000],"bakiye":-1000},
++  {"olay":[[3,"S",3],[4,"O",3],[5,"S",1],[6,"I",1,2],[7,"C",4],[8,"T",10],[11,"M",25],[14,"G",14]],"yil":2,"gider":[22000,14000],"bakiye":-5000},
++  {"olay":[[2,"T",11],[3,"S",5],[5,"S",5],[6,"I",5,1],[9,"O",5],[11,"T",3],[13,"G",6],[15,"M",9]],"yil":6,"gider":[5000,9000],"bakiye":-3000},
++  {"olay":[[2,"S",10],[4,"O",1],[5,"T",12],[8,"I",10,0],[10,"T",1],[11,"T",5],[13,"S",1],[14,"G",21]],"yil":7,"gider":[11000],"bakiye":-6000},
++  {"olay":[[2,"T",12],[5,"T",4],[6,"T",10],[7,"S",7],[8,"I",7,3],[11,"O",6],[13,"O",6],[16,"G",15]],"yil":2,"gider":[8000],"bakiye":-7000},
++  {"olay":[[2,"T",9],[5,"S",4],[7,"I",4,1],[10,"S",5],[12,"S",8],[13,"T",12],[15,"I",8,4],[16,"O",11],[17,"G",6],[20,"G",8]],"yil":8,"gider":[1000,8000],"bakiye":0},
++  {"olay":[[2,"O",3],[3,"S",4],[6,"T",7],[9,"T",5],[12,"O",2],[14,"I",4,1],[17,"G",6],[20,"S",10],[22,"M",11],[23,"M",16]],"yil":6,"gider":[2000,11000,16000],"bakiye":7000}
+ ] }
+diff --git a/test/gider-hakem-255.test.mjs b/test/gider-hakem-255.test.mjs
+index e79ac9d1d..cb7016efc 100644
+--- a/test/gider-hakem-255.test.mjs
++++ b/test/gider-hakem-255.test.mjs
+@@ -1,8 +1,8 @@
+ // 2.5.5 Gider Ödemesi, HAKEMLİ (S-255-37 = A, S-255-39 = A): beklenen gider ve bakiye programı görmeden yazılmış cari modelinden (test/bagimsiz/cari/model.py). Diziler rastgele üretildi (satış, alış,
+-// tam / kısmi iade, Borç / Alacak Yaz, tahsilat, kutusuz ödeme, baştan ve sonradan işaretli ödeme); 24–25.12.2026'da önceki iki kodun yanıldığı diziler öne alındı.
++// tam / kısmi iade, Borç / Alacak Yaz, tahsilat, kutusuz ödeme, baştan ve sonradan işaretli ödeme); 24–25.12.2026'da önceki iki kodun yanıldığı diziler öne alındı; son 12'si 2.5.6'nın yanıldığı dizilerdir (2.5.7, 1.4).
+ // Her dizi iki kez yürür: devredilmemiş dosyada ve ilk `yil` olayı 2026'da, kalanı devirden sonra Ocak'ta olan devredilmiş dosyada (S-KD3-3 = a: devirli = devirsiz).
+ // DERS 59 — ayırt ettiği yanlış kod: iadeden sonra alınan parayı iadeye sayan · geri verilmiş iade parasını yeniden borç sayan · geçen yılın iadesini baştan ya da sonradan işaretlerken okumayan ·
+-//   kapanmış satış ↔ alış çiftini yeniden açan · alınan parayı borç sayan. Beklenenleri modelle yeniden karşılaştırma: python3 -I test/fixtures/gider-hakem-255.py
++//   kapanmış satış ↔ alış çiftini yeniden açan · alınan parayı borç sayan · iadeyle ilgisi olmayan kutusuz ödemeyi iadenin geri ödemesi sayan. Beklenenleri modelle yeniden karşılaştırma: python3 -I test/fixtures/gider-hakem-255.py
+ import assert from "node:assert/strict";
+ import { readFileSync } from "node:fs";
+ import { describe, it } from "node:test";
+-- 
+2.43.0
+
+
+From 1154c5ae8d46eee69bf4166ac8269348d10f96fb Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 27 Dec 2026 23:53:06 +0000
+Subject: [PATCH 02/10] =?UTF-8?q?P4:=20iade=20alaca=C4=9F=C4=B1=20uyar?=
+ =?UTF-8?q?=C4=B1s=C4=B1=20sat=C4=B1rlara=20bir=20kez=20da=C4=9F=C4=B1l?=
+ =?UTF-8?q?=C4=B1r,=20stok=20kart=C4=B1ndan=20iadede=20de=20=C3=A7=C4=B1ka?=
+ =?UTF-8?q?r;=20D=C3=BCzelt=20sonradan=20al=C4=B1nan=20paray=C4=B1=20s?=
+ =?UTF-8?q?=C3=B6yler=20(1.5,=20D6,=20A11,=20A12)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EhegDsZ9cjE9bBQTjjePDb
+---
+ client/assets/hof-accounts.js  |   9 +-
+ server/lib/expense-payment.mjs |  58 +++++++----
+ server/routes/accounts.mjs     |   6 +-
+ test/gider-formu-255.test.mjs  |  14 ++-
+ test/gider-iade-257.test.mjs   | 180 +++++++++++++++++++++++++++++++++
+ 5 files changed, 241 insertions(+), 26 deletions(-)
+ create mode 100644 test/gider-iade-257.test.mjs
+
+diff --git a/client/assets/hof-accounts.js b/client/assets/hof-accounts.js
+index cdd4add2a..c17434f4c 100644
+--- a/client/assets/hof-accounts.js
++++ b/client/assets/hof-accounts.js
+@@ -1290,7 +1290,7 @@
+     const owes = balance > 0.005;
+     // Cariden alınmış, geri verilmemiş para açık borç sayılmaz (S-255-37 = A): işaretli ödeme onu kapatmaz, işaretsiz ödeme kapatır. received: ödeme günündeki tutarı (yeni ödemede).
+     let received = 0;
+-    // Düzelt'te kutusu yeni işaretlenen ödeme: kaydedince yazılacak gider sunucudan ({ key, expense, received }; key: sorulan tarih ve tutar). Yanıt yoksa cümle tutar söylemez.
++    // Düzelt'te kutusu yeni işaretlenen ödeme: kaydedince yazılacak gider sunucudan ({ key, expense, received, returned }; key: sorulan tarih ve tutar). Yanıt yoksa cümle tutar söylemez.
+     let preview = null;
+     const previewKey = data => `${data.date}|${formAmount(data.amount)}`;
+     let covered = false;
+@@ -1329,7 +1329,8 @@
+         return amount > marked.open ? `Ödemenin ${tlText(marked.open)}'si açık borcu kapattı; kalan ${tlText(amount - marked.open)} gider karşılığıdır.` : "Ödemenin tamamı açık borcu kapatır; gider karşılığı yazılmaz.";
+       }
+       if (preview?.key !== previewKey(data) || typeof preview.expense !== "number") return "Açık borcunuzu aşan kısım gider karşılığı yazılır.";
+-      if (!(preview.expense > 0)) return "Bu ödeme açık borcu kapatmış; gider karşılığı yazılmaz.";
++      // returned: kapanan şey borç değil, ödemeden sonra bu cariden alınan paradır (tamamı ya da bir kısmı).
++      if (!(preview.expense > 0)) return `${preview.returned > 0 ? `Ödeme, ${preview.returned < amount ? "açık borcunuzla ve " : ""}bu cariden sonradan aldığınız parayla kapanmış` : "Bu ödeme açık borcu kapatmış"}; gider karşılığı yazılmaz.`;
+       return `Ödemenin ${tlText(preview.expense)}'si gider karşılığı yazılır${preview.received > 0 ? `; bu cariden aldığınız ${tlText(preview.received)} borcunuz olarak kalır` : ""}.`;
+     };
+     const lines = (data, open) =>
+@@ -1397,7 +1398,7 @@
+           const mine = (preview = { key });
+           try {
+             const result = await HOF.api(`/api/workspace/accounts/${encodeURIComponent(account.id)}/open-payable?date=${encodeURIComponent(data.date)}&payment=${encodeURIComponent(entry.id)}&amount=${formAmount(data.amount)}`);
+-            Object.assign(mine, { expense: Number(result.expense) || 0, received: Number(result.received) || 0 });
++            Object.assign(mine, { expense: Number(result.expense) || 0, received: Number(result.received) || 0, returned: Number(result.returned) || 0 });
+           } catch {
+             return; // okunamadı: cümle tutar söylemez, kayıt engellenmez
+           }
+@@ -1441,7 +1442,7 @@
+         // Düzelt'te karşılık değişmediyse genel bildirim (bakiye) yazılır.
+         if (!written || (marked && Math.round(written.amount * 100) === Math.round(marked.amount * 100))) return "";
+         if (marked) return `Hareket düzeltildi; gider karşılığı ${written.amount > 0 ? `${tlText(written.amount)} oldu` : "silindi"}.`;
+-        return `${entry ? "Hareket düzeltildi" : "Ödeme kaydedildi"}; ${written.amount > 0 ? `${tlText(written.amount)} gider karşılığı yazıldı.` : "açık borcu kapattı, gider karşılığı yazılmadı."}`;
++        return `${entry ? "Hareket düzeltildi" : "Ödeme kaydedildi"}; ${written.amount > 0 ? `${tlText(written.amount)} gider karşılığı yazıldı.` : `${entry && preview?.returned > 0 ? "ödeme sonradan aldığınız parayla kapanmış" : "açık borcu kapattı"}, gider karşılığı yazılmadı.`}`;
+       },
+     };
+   }
+diff --git a/server/lib/expense-payment.mjs b/server/lib/expense-payment.mjs
+index 67e87b65d..e884c503c 100644
+--- a/server/lib/expense-payment.mjs
++++ b/server/lib/expense-payment.mjs
+@@ -86,6 +86,7 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
+   /**
+    * İşaretsiz ödeme bugün işaretlenirse (kuruş): expense = gider yazılacak kısım, received = kaydedince borcumuz olarak kalacak alınmış para (ödeme onun hiçbirini kapatmamışsa 0). Ödeme borç
+    * sırasına baştan işaretlenmiş gibi konur: açık borçlara giden kısmı ve kendisinden SONRA alınmış parayla dönmüş kısmı gider değildir (S-PG-3, S-PG-6), kalanı giderdir (S-255-37 = A).
++   * returned: o dönmüş kısım (yalnız ekranın cümlesi için).
+    */
+   function markableOf(accountId, paymentId, date, payMinor) {
+     const all = linesOf(accountId);
+@@ -95,7 +96,8 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
+     const expense = Math.max(0, payMinor - spent(result, paymentId, () => true)) + stays;
+     // Cümlenin söylediği, kaydedince ekranda görünecek tutardır: ödeme yalnız borca giden kısmıyla sırada.
+     const saved = stays ? queueWith(line => (expense < payMinor ? [{ ...line, date, debit: (payMinor - expense) / 100, debtFirst: true }] : [])) : null;
+-    return { expense, received: saved ? sumOf(saved, item => item.side === "payable" && item.kind === "payment") : 0 };
++    const returned = spent(result, paymentId, closure => isMoney(closure) && closure.born > date);
++    return { expense, returned, received: saved ? sumOf(saved, item => item.side === "payable" && item.kind === "payment") : 0 };
+   }
+ 
+   /** Verilen cari satırlarından POS İadesi olanlar (kartla ödeme, elle, bağı bir POS kaydı, faturaya / iadeye bağsız — routes/accounts.mjs posRefundRemaining ile AYNI ölçüt). */
+@@ -197,30 +199,52 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
+   };
+   const codeFor = row => (Number(row.expenseOpen) >= 0 ? row.glReason : row.expenseDefault) || "other";
+   /**
+-   * Cari → alıştan iadelerin henüz geri alınmamış tutarı (kuruş). İade kendi faturasını kapatınca o faturaya yapılmış ödeme açığa çıkar: o tutar gider değil, tedarikçiden iade alacağıdır
+-   * (S-PG-6 stok alış iadesini de saymaz). Yalnız uyarıdır: tutar, etiket ve yazma kuralı değişmez. Geri alınan: ilk iadenin gününden sonra cariden alınan para (belgede ya da ayrıca).
++   * Ödeme → kalanının tedarikçiden iade alacağı olabilecek kısmı (kuruş). Alıştan iade bir borcumuzu kapatınca o borca yapılmış ödeme açığa çıkar: o tutar gider değil, tedarikçiden iade
++   * alacağıdır (S-PG-6 stok alış iadesini de saymaz). Yalnız uyarıdır: tutar, etiket ve yazma kuralı değişmez. Carinin geri alınmamış iadesi (ilk iadenin gününden sonra ondan alınan para
++   * düşülmüş) ödemelere BİR KEZ dağıtılır: önce iadeli faturayı ödemiş olanlara, sonra son iadenin gününe kadarkilere, artanı sonrakilere (2.5.7: önceden tamamı her ödemede yazıyordu).
++   * rows: yazılabilir ödemeler, en eski önce; queues: cari → borç sırası.
+    */
+-  function returnDues(accountIds) {
++  function returnDues(rows, queues) {
+     const out = new Map();
+-    for (const row of accountIds.length ? store.all("SELECT i.account_id AS id, SUM(i.try_payable) AS total, MIN(i.issue_date) AS since FROM json_each(?) j CROSS JOIN invoices i ON i.account_id = j.value WHERE i.kind = 'purchase_return' AND i.status = 'issued' GROUP BY i.account_id", JSON.stringify(accountIds)) : []) {
+-      const back = store.get("SELECT SUM(amount) AS n FROM account_entries WHERE account_id = ? AND kind = 'in' AND date >= ?", row.id, row.since)?.n;
+-      if (cents(row.total) > cents(back)) out.set(row.id, cents(row.total) - cents(back));
++    const byAccount = Map.groupBy(rows, row => row.accountId);
++    if (!byAccount.size) return out;
++    // Stok kartından Tedarikçiye İade (açık hesap) faturasızdır; kendi satırında açık duran kısmı ödemelerin içinde değildir.
++    const returns = store.all(
++      `SELECT i.account_id AS accountId, i.issue_date AS date, i.try_payable AS total, (SELECT e.id FROM account_entries e WHERE e.source = 'invoice' AND e.source_id = i.original_id LIMIT 1) AS paidRow, '' AS ownRow
++        FROM json_each(?1) j CROSS JOIN invoices i ON i.account_id = j.value WHERE i.kind = 'purchase_return' AND i.status = 'issued'
++      UNION ALL SELECT e.account_id, e.date, e.amount, '', e.id
++        FROM json_each(?1) j CROSS JOIN account_entries e ON e.account_id = j.value JOIN stock_moves m ON m.id = e.source_id WHERE e.source = 'stock' AND e.kind = 'debt' AND m.reason = 'preturn'
++      ORDER BY 2`, JSON.stringify([...byAccount.keys()]));
++    for (const [accountId, own] of Map.groupBy(returns, row => row.accountId)) {
++      const queue = queues.get(accountId);
++      const back = store.get("SELECT SUM(amount) AS n FROM account_entries WHERE account_id = ? AND kind = 'in' AND date >= ?", accountId, own[0].date)?.n;
++      const stockRows = new Set(own.map(row => row.ownRow).filter(Boolean));
++      let due = own.reduce((sum, row) => sum + cents(row.total), 0) - cents(back) - (queue ? sumOf(queue, item => stockRows.has(item.lineId) && item.side === "receivable") : 0);
++      const returned = new Set(own.map(row => row.paidRow).filter(Boolean));
++      const rank = row => (queue?.closuresOf(`line:${row.id}`).some(closure => returned.has(closure.lineId)) ? 0 : row.date <= own.at(-1).date ? 1 : 2);
++      for (const { row } of byAccount.get(accountId).map(row => ({ row, rank: rank(row) })).sort((x, y) => x.rank - y.rank)) {
++        const part = Math.min(row.remaining, due);
++        if (!(part > 0)) break;
++        out.set(row.id, part);
++        due -= part;
++      }
+     }
+     return out;
+   }
+   /** Avansı olan ödemeler (en eski önce); entryId verilirse yalnız o hareket. returnDue: kalanın iade alacağı olabilecek kısmı (varsa). */
+   function candidates({ entryId = "" } = {}) {
+     let list = [];
+-    if (entryId) {
+-      const rows = rowsOf([entryId]);
+-      if (rows.length) list = classify(rows, remainingsOf(queuesOf([rows[0].accountId])));
+-    } else {
+-      const all = allObligations();
+-      const remainings = remainingsOf(all ? all.values() : []);
+-      if (remainings.size) list = classify(rowsOf([...remainings.keys()]), remainings);
+-    }
+-    const dues = returnDues([...new Set(list.filter(row => !row.block).map(row => row.accountId))]);
+-    const dueOf = row => (row.block ? 0 : Math.min(row.remaining, dues.get(row.accountId) || 0));
++    let queues = new Map();
++    const [wanted] = entryId ? rowsOf([entryId]) : [];
++    if (wanted) queues = new Map([[wanted.accountId, queuesOf([wanted.accountId])[0]]]);
++    else if (!entryId) queues = allObligations() || queues;
++    const remainings = remainingsOf(queues.values());
++    // Tek ödemede de uyarı, carinin bütün ödemelerine göre dağıtılır (toplu pencereyle aynı).
++    const ids = new Set([...(wanted ? [entryId] : []), ...remainings.keys()]);
++    if (ids.size) list = classify(rowsOf([...ids]), remainings);
++    const dues = returnDues(list.filter(row => !row.block), queues);
++    if (entryId) list = list.filter(row => row.id === entryId);
++    const dueOf = row => dues.get(row.id) || 0;
+     return {
+       types: EXPENSE_CHOICES.map(({ code, label }) => ({ code, label })),
+       items: list.map(row => ({ ...(dueOf(row) ? { returnDue: dueOf(row) / 100 } : {}), entryId: row.id, accountId: row.accountId, accountName: row.name, refNo: row.refNo || "", date: row.date, note: row.note || "", amount: row.remaining / 100, entryAmount: cents(row.amount) / 100, expenseCode: isExpenseCode(codeFor(row)) ? codeFor(row) : "other", code: row.block, reason: row.reason })),
+diff --git a/server/routes/accounts.mjs b/server/routes/accounts.mjs
+index 56fe2637d..34195981d 100644
+--- a/server/routes/accounts.mjs
++++ b/server/routes/accounts.mjs
+@@ -2013,14 +2013,14 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
+     const account = accountRow(params.id);
+     const date = dateOf(url.searchParams.get("date"));
+     if (!realDay(date)) throw new HttpError(400, "Tarih için geçerli bir tarih seçin.");
+-    // Düzelt'te kutusu işaretlenen ödeme (payment, amount): kaydedince yazılacak gider ve borcumuz olarak kalacak alınmış para — yazımla aynı ölçü (markableOf).
++    // Düzelt'te kutusu işaretlenen ödeme (payment, amount): kaydedince yazılacak gider, borcumuz olarak kalacak alınmış para ve ödemenin sonradan alınan parayla dönmüş kısmı — yazımla aynı ölçü (markableOf).
+     const paymentId = text(url.searchParams.get("payment"));
+     if (paymentId) {
+       if (!store.get("SELECT 1 AS found FROM account_entries WHERE id = ? AND account_id = ? AND kind = 'out' AND source = ''", paymentId, account.id)) throw new HttpError(404, "Hareket bulunamadı.");
+       const amount = parseAmount(url.searchParams.get("amount"));
+       if (!(amount > 0)) throw new HttpError(400, "Tutar sıfırdan büyük olmalı.", { field: "amount" });
+-      const { expense, received } = expenses.markableOf(account.id, paymentId, date, Math.round(amount * 100));
+-      return ok(res, { date, expense: expense / 100, received: received / 100 });
++      const { expense, received, returned } = expenses.markableOf(account.id, paymentId, date, Math.round(amount * 100));
++      return ok(res, { date, expense: expense / 100, received: received / 100, ...(returned ? { returned: returned / 100 } : {}) });
+     }
+     const { open, received } = expenses.payableAt(account.id, date);
+     ok(res, { date, open: open / 100, received: received / 100 });
+diff --git a/test/gider-formu-255.test.mjs b/test/gider-formu-255.test.mjs
+index e0fdde391..c852fa59c 100644
+--- a/test/gider-formu-255.test.mjs
++++ b/test/gider-formu-255.test.mjs
+@@ -103,7 +103,7 @@ function istemci({ cari = {}, acik = {}, onizle = {}, yanit = {}, onay = [], deg
+           const deger = onizle[anahtar] ?? new Error("beklenmeyen ön okuma");
+           await bekle(deger.ms || 0);
+           if (deger instanceof Error) throw deger;
+-          return { date, expense: deger.expense ?? deger, received: deger.received ?? 0 };
++          return { date, expense: deger.expense ?? deger, received: deger.received ?? 0, ...(deger.returned ? { returned: deger.returned } : {}) };
+         }
+         kayit.istek.push({ url, date });
+         const cevap = acik[date] ?? 0;
+@@ -267,6 +267,12 @@ describe("Ödeme formu — gönderim tablosu (sözleşme §3)", () => {
+       await d.kaydet();
+       assert.deepEqual(d.kayit.bildirim, [beklenen]);
+     }
++    // 2.5.7 (A12): ödeme borcu değil, sonradan alınan parayı kapatmışsa bildirim de öyle söyler.
++    const e = istemci({ cari: { entries: [odeme()] }, onizle: { "2026-10-16|9000": { expense: 0, returned: 9000 } }, yanit: { expenseWritten: { amount: 0, open: 9000 } } });
++    (await e.ac("out", "aentry-1")).yaz("expense", true);
++    await bekle(5);
++    await e.kaydet();
++    assert.deepEqual(e.kayit.bildirim, ["Hareket düzeltildi; ödeme sonradan aldığınız parayla kapanmış, gider karşılığı yazılmadı."]);
+   });
+   test("Silme sorusu yalnız silinecek karşılık varsa söyler", async () => {
+     for (const [amount, var_] of [[9000, true], [0, false]]) {
+@@ -432,7 +438,7 @@ describe("Ödeme formu — bilgi satırları (iş emri 3.2)", () => {
+     const GENEL = "Açık borcunuzu aşan kısım gider karşılığı yazılır.";
+     const c = istemci({
+       cari: { entries: [odeme({ amount: 5000, avansLeft: 700 })] },
+-      onizle: { "2026-10-16|5000": 1000, "2026-10-16|6000": 2000, "2026-10-17|6000": 0, "2026-10-17|20000": { expense: 20000, received: 50000 }, "2026-10-17|7000": new Error("kopuk"), "2026-10-17|8000": { ms: 30, expense: 100 }, "2026-10-17|9000": 300 },
++      onizle: { "2026-10-16|5000": 1000, "2026-10-16|6000": 2000, "2026-10-17|6000": 0, "2026-10-17|20000": { expense: 20000, received: 50000 }, "2026-10-17|11000": { expense: 0, returned: 11000 }, "2026-10-17|12000": { expense: 0, returned: 4000 }, "2026-10-17|13000": { expense: 1000, returned: 12000 }, "2026-10-17|7000": new Error("kopuk"), "2026-10-17|8000": { ms: 30, expense: 100 }, "2026-10-17|9000": 300 },
+     });
+     const f = await c.ac("out", "aentry-1");
+     const satir = () => f.satir("data-expense-note").split(" | ")[0];
+@@ -447,6 +453,10 @@ describe("Ödeme formu — bilgi satırları (iş emri 3.2)", () => {
+     assert.equal(await degis("amount", "6.000"), "Ödemenin 2.000,00 TL'si gider karşılığı yazılır.");
+     assert.equal(await degis("date", "2026-10-17"), "Bu ödeme açık borcu kapatmış; gider karşılığı yazılmaz.");
+     assert.equal(await degis("amount", "20.000"), "Ödemenin 20.000,00 TL'si gider karşılığı yazılır; bu cariden aldığınız 50.000,00 TL borcunuz olarak kalır.");
++    // 2.5.7 (A12): kapanan şey borç değil, ödemeden sonra alınan parayla dönen avanstır.
++    assert.equal(await degis("amount", "11.000"), "Ödeme, bu cariden sonradan aldığınız parayla kapanmış; gider karşılığı yazılmaz.");
++    assert.equal(await degis("amount", "12.000"), "Ödeme, açık borcunuzla ve bu cariden sonradan aldığınız parayla kapanmış; gider karşılığı yazılmaz.");
++    assert.equal(await degis("amount", "13.000"), "Ödemenin 1.000,00 TL'si gider karşılığı yazılır.");
+     assert.equal(await degis("amount", "7.000"), GENEL, "okunamadı: tutar söylenmez");
+     // Geç gelen eski yanıt yenisini ezmez.
+     assert.equal(await degis("amount", "8.000"), GENEL);
+diff --git a/test/gider-iade-257.test.mjs b/test/gider-iade-257.test.mjs
+new file mode 100644
+index 000000000..da78faa72
+--- /dev/null
++++ b/test/gider-iade-257.test.mjs
+@@ -0,0 +1,180 @@
++// 2.5.7 P4 — GİDER ÖDEMESİ VE İADE: iadeli caride gider ölçüsü (1.4; S-256-5a = A, S-256-5b = A), "iade alacağınız var" uyarısının dağıtımı (1.5, D6), stok kartından Tedarikçiye İade'nin uyarısı (A11),
++// Düzelt'in "sonradan aldığınız para" bilgisi (A12; cümlesi gider-formu-255'te). Sayılar elle; rastgele dizilerin modelle sınaması gider-hakem-255'te.
++//
++// NASIL BOZULUR: iade tedarikçiyedir · taksitli satışın parası kart seçmeden alınmıştır · geri ödeme iadeden öncedir · iki iade vardır · kutu sonradan işaretlenir · dosya devredilmiştir · iki avans, tek iade ·
++//   iadenin bir kısmı geri alınmıştır · avansların biri çekledir · iade stok kartındandır ve kendi satırında açık durur · stok iadesi silinir.
++// DERS 59 — ayırt ettiği yanlış kod: iadeyle ilgisi olmayan kutusuz ödemeyi geri ödeme sayan (3: ikinci gider 5.000) · tedarikçiden alınan parayı iadenin geri ödemesi sayan (1: gider 10.000) · taksitli satışın
++//   iadesini atlayan (2: gider 12.000) · alacağın tamamını her satıra yazan (uyarı toplamı 720, 840, 600) · uyarıyı yalnız iade gününe kadarki ödemeye veren (toplamı 700; "sonradan" hiç uyarı yok) ·
++//   stok iadesini okumayan (uyarı yok) · stok iadesinin kendi satırında açık duran kısmını da sayan (ilgisiz 500'de 360).
++import assert from "node:assert/strict";
++import { after, before, describe, it } from "node:test";
++import { DEVIR_GUNU, SON_GUN, kos } from "./fixtures/ikiz-255-ortak.mjs";
++import { ACC, bootGO, must } from "./gider-odemesi-255-ortak.mjs";
++
++const esit = assert.deepEqual;
++const isaret = { expense: true, expenseCode: "salary" };
++const KAYIT = { alacak: "credit", tahsilat: "in", odeme: "out" };
++const taksitli = { cash: [], rest: "installments", installments: { count: 2, firstDue: "2027-02-01", everyMonths: 1 } };
++
++/**
++ * [bin TL, iadede belgenin sırası] ile yazılmış dizi → ikiz hücresi. Her olay ayrı gündedir; ilk `yil` olay 2026'dadır, kalanı devirden sonradır. "gider" baştan işaretli, "sonra" işaretsiz girilip
++ * hemen işaretlenen ödeme (hucreler ikisini de kurar).
++ */
++function hucre(olaylar, yil, yol) {
++  const gun = i => new Date(Date.parse(`${i < yil ? SON_GUN : DEVIR_GUNU}T00:00:00Z`) + (i < yil ? i - yil + 1 : i - yil) * 86_400_000).toISOString().slice(0, 10);
++  const adim = [[gun(0), async (p, o) => {
++    o.C = await p.cari(o.ad, "other");
++    o.gider = [];
++  }]];
++  for (const [i, [tur, bin, belge]] of olaylar.entries()) {
++    const d = gun(i);
++    const tutar = bin * 1000;
++    adim.push([d, async (p, o) => {
++      if (tur === "satis" || tur === "alis" || tur === "taksitli") o.f.push(await p.fatura(o.C, d, bin, tur === "taksitli" ? taksitli : { rest: "open" }, { fiyat: 1000, kind: tur === "alis" ? "purchase" : "sale" }));
++      else if (tur === "iade") await p.iade(o.C, o.f[belge], d, bin);
++      else if (tur === "karttan") await p.karttan(o.C, tutar, d);
++      else if (KAYIT[tur]) await p.kayit(o.C, KAYIT[tur], tutar, d);
++      else {
++        const y = await p.kayit(o.C, "out", tutar, d, yol === "baştan" ? isaret : {});
++        const { expenseWritten } = yol === "baştan" ? y : await p.ok("düzelt", p.api.put(p.w(`accounts/${o.C}/entries/${y.entryId}`), { cashForce: true, ...isaret }));
++        o.gider.push(expenseWritten.amount / 1000);
++      }
++    }]);
++  }
++  return { adim };
++}
++// ad: [olaylar, 2026'daki olay sayısı, beklenen giderler (bin TL), beklenen bakiye (bin TL; − borcumuz)]
++const DIZILER = {
++  "1 tedarikçiye tam iade, sonra borç aldık (S-256-5a)": [[["alis", 10], ["iade", 10, 0], ["tahsilat", 50], ["gider", 20]], 2, [20], -50],
++  "1b ödenmiş alışın kısmi iadesi, sonra borç aldık": [[["alis", 10], ["odeme", 10], ["iade", 4, 0], ["tahsilat", 50], ["gider", 20]], 3, [20], -46],
++  "2 taksitli satış, parası kart seçmeden (S-256-5b)": [[["taksitli", 4], ["tahsilat", 4], ["iade", 4, 0], ["gider", 12]], 3, [8], 0],
++  "2b aynı satış, parası karttan": [[["taksitli", 4], ["karttan", 4], ["iade", 4, 0], ["gider", 12]], 3, [8], 0],
++  "2c taksitli satışın iadesinden sonra alınan para": [[["taksitli", 10], ["iade", 10, 0], ["tahsilat", 50], ["gider", 20]], 2, [20], -50],
++  "3 iki iadenin arasında alınan para, iki ödeme": [[["satis", 4], ["iade", 3, 0], ["tahsilat", 4], ["iade", 1, 0], ["gider", 14], ["gider", 6]], 4, [13, 6], -3],
++  "3b geri ödeme iadeden önce": [[["satis", 10], ["tahsilat", 10], ["odeme", 4], ["iade", 4, 0], ["gider", 3]], 3, [3], 0],
++  "3c iki iadenin arasında geri ödeme": [[["satis", 10], ["tahsilat", 10], ["iade", 3, 0], ["odeme", 3], ["iade", 2, 0], ["gider", 4]], 4, [2], 0],
++  "3d iadesi geri ödenmiş, fazlası avans kalmış": [[["satis", 10], ["tahsilat", 10], ["iade", 3, 0], ["odeme", 7], ["iade", 2, 0], ["gider", 5]], 4, [5], 2],
++  "3e kutusuz ödeme alınan paradan (1.000 + 8.000, geri verilen 3.000)": [[["tahsilat", 1], ["satis", 6], ["odeme", 3], ["tahsilat", 8], ["iade", 6, 0], ["gider", 14]], 4, [8], 0],
++};
++
++describe("2.5.7 Gider Ödemesi — iadeli cari (1.4): baştan = sonradan işaretli, devirli = devirsiz", () => {
++  for (const devirli of [false, true]) {
++    it(`${Object.keys(DIZILER).length} örnek, ${devirli ? "devredilmiş" : "devredilmemiş"} dosya`, async () => {
++      const hucreler = Object.fromEntries(Object.entries(DIZILER).flatMap(([ad, [olaylar, yil]]) => ["baştan", "sonradan"].map(yol => [`${ad} · ${yol}`, hucre(olaylar, yil, yol)])));
++      const { ek } = await kos({ devirli, hucreler, okumalar: ["2027-01-20"], raporlu: false, sonra: async ({ p, O }) => {
++        const out = {};
++        for (const [ad, o] of Object.entries(O)) out[ad] = [o.gider, (await p.ok("cari", p.api.get(p.w(`accounts/${o.C}`)))).totals.balance / 1000];
++        return out;
++      } });
++      esit(ek, Object.fromEntries(Object.entries(DIZILER).flatMap(([ad, [, , gider, bakiye]]) => ["baştan", "sonradan"].map(yol => [`${ad} · ${yol}`, [gider, bakiye]]))));
++    });
++  }
++});
++
++const gun = n => `2026-10-${String(n).padStart(2, "0")}`;
++const bos = { cash: [], cheques: [], endorse: [], rest: "open" };
++let belgeNo = 0;
++/** Tedarikçinin tek işlemi: [gün, tür, tutar, iadede belgenin sırası]. Belgeler KDV'siz, 1 TL'lik birimle. */
++async function isle(go, mal, cari, [n, tur, tutar, belge]) {
++  const { C, belgeler } = cari;
++  if (tur === "alis") {
++    belgeNo += 1;
++    return belgeler.push(await must("alış", go.api.post("/api/workspace/invoices", { kind: "purchase", accountId: C, number: `D${belgeNo}`, issueDate: gun(n), lines: [{ name: "Mal", qty: tutar, unitPrice: 1, discountRate: 0, vatRate: 0, expenseCode: "other" }], payment: bos, force: true })));
++  }
++  if (tur === "iade") {
++    const { lines } = await must("fatura", go.api.get(`/api/workspace/invoices/${belgeler[belge].id}`));
++    return must("iade", go.api.post("/api/workspace/invoices", { kind: "purchase_return", originalId: belgeler[belge].id, issueDate: gun(n), lines: [{ originLineId: lines[0].id, qty: tutar }], payment: bos, force: true }));
++  }
++  if (tur === "stokIade") return must("Tedarikçiye İade", go.api.post(`/api/workspace/stock/${mal}/moves`, { kind: "out", reason: "preturn", qty: String(tutar), unitPrice: "1", pay: "account", accountId: C, date: gun(n) }));
++  if (tur === "cek") return go.cek(C, tutar, gun(n));
++  return go.yaz(C, { kind: KAYIT[tur], amount: tutar, date: gun(n) });
++}
++// ad: [işlemler, iade alacağı (geri alınmamış, ödemelerin içinde kalan), beklenen satırlar [kalan, uyarı]]. KURAL: uyarıların toplamı = iade alacağı ile yazılabilir avansın KÜÇÜĞÜ.
++const UYARILAR = {
++  "tek iade, ilgisiz ikinci avans": [[[1, "alis", 1200], [5, "odeme", 1200], [10, "iade", 360, 0], [20, "odeme", 500]], 360, [[360, 360], [500, null]]],
++  "tek iade iki satırda (D6)": [[[1, "alis", 1000], [3, "odeme", 900], [4, "odeme", 900], [10, "iade", 300, 0]], 300, [[200, 200], [900, 100]]],
++  "iki fatura, iki iade, iki ödeme": [[[1, "alis", 1200], [2, "alis", 600], [5, "odeme", 1800], [10, "iade", 360, 0], [11, "iade", 60, 1], [20, "odeme", 500]], 420, [[420, 420], [500, null]]],
++  "iadenin 100'ü geri alındı": [[[1, "alis", 1200], [5, "odeme", 1200], [10, "iade", 360, 0], [12, "tahsilat", 100], [20, "odeme", 500]], 260, [[260, 260], [500, null]]],
++  "tam iade, sonra bir ödeme daha": [[[1, "alis", 1200], [5, "odeme", 700], [10, "iade", 1200, 0], [12, "odeme", 500]], 1200, [[700, 700], [500, 500]]],
++  "iadeden sonra eski borcun tamamı ödendi": [[[1, "alis", 1200], [10, "iade", 360, 0], [14, "odeme", 840], [20, "odeme", 360]], 360, [[360, 360]]],
++  "avansın biri çekle (yazılamaz)": [[[1, "odeme", 500], [2, "alis", 1700], [5, "cek", 1200], [10, "iade", 360, 0], [20, "odeme", 400]], 360, [[360, null, "cheque"], [400, 360]]],
++  "stok kartından iade, sonra eski borcun tamamı ödendi (A11)": [[[1, "alis", 1200], [5, "stokIade", 360], [10, "odeme", 1200], [20, "odeme", 500]], 360, [[360, 360], [500, null]]],
++  "stok iadesi kendi satırında açık, avans ilgisiz": [[[1, "alis", 1200], [3, "odeme", 1200], [5, "stokIade", 360], [10, "odeme", 500]], 0, [[500, null]]],
++  "stok iadesinin bir kısmı yeni alışı kapattı": [[[1, "alis", 1200], [3, "odeme", 1200], [5, "stokIade", 360], [7, "alis", 200], [10, "odeme", 200]], 200, [[200, 200]]],
++  "stok iadesinin parası geri alındı": [[[1, "alis", 1200], [5, "stokIade", 360], [10, "odeme", 1200], [12, "tahsilat", 360], [15, "odeme", 500]], 0, [[500, null]]],
++  "faturalı ve stoktan iade birlikte": [[[1, "alis", 1200], [4, "iade", 100, 0], [5, "stokIade", 360], [10, "odeme", 1200], [20, "odeme", 500]], 460, [[460, 460], [500, null]]],
++};
++
++describe("2.5.7 Karşılığını Yaz — iade alacağı uyarısı satırlara bir kez dağılır (1.5, D6, A11)", () => {
++  let go;
++  let mal;
++  const cariler = {};
++  const oku = (liste, C) => liste.items.filter(row => row.accountId === C).map(row => [row.amount, row.returnDue ?? null, ...(row.code ? [row.code] : [])]);
++  before(async () => {
++    go = await bootGO();
++    mal = (await must("ürün", go.api.post("/api/workspace/stock", { kind: "goods", code: "URN-257", name: "Mal", unit: "Adet", salePrice: "2", unitPrice: "1", openingQty: "10000" }))).id;
++    const sirali = [];
++    for (const [ad, [islemler]] of Object.entries(UYARILAR)) {
++      cariler[ad] = await go.cari(ad, "supplier");
++      const cari = { C: cariler[ad], belgeler: [] };
++      sirali.push(...islemler.map(islem => [cari, islem]));
++    }
++    // İade belgeleri tarih sırasıyla kesilir: bütün carilerin işlemleri birlikte, gün gün.
++    for (const [cari, islem] of sirali.sort((x, y) => x[1][0] - y[1][0])) await isle(go, mal, cari, islem);
++  });
++  after(() => go?.server.close());
++
++  it("uyarıların toplamı = iade alacağı ile yazılabilir avansın küçüğü; tek ödeme penceresi toplu pencereyle aynı", async () => {
++    const liste = await go.adaylar();
++    esit(Object.fromEntries(Object.entries(cariler).map(([ad, C]) => [ad, oku(liste, C)])), Object.fromEntries(Object.entries(UYARILAR).map(([ad, [, , satirlar]]) => [ad, satirlar])));
++    for (const [ad, [, alacak]] of Object.entries(UYARILAR)) {
++      const satirlar = liste.items.filter(row => row.accountId === cariler[ad] && !row.code);
++      esit(satirlar.reduce((sum, row) => sum + (row.returnDue || 0), 0), Math.min(alacak, satirlar.reduce((sum, row) => sum + row.amount, 0)), ad);
++    }
++    for (const satir of liste.items) esit((await go.adaylar(`?entryId=${satir.entryId}`)).items, [satir], satir.accountName);
++    await go.mutabakat("uyarı");
++  });
++
++  it("uyarısız satırlar (Tümünü Seç) yazılınca iade alacağı gider olmaz: 500'ün tamamı gider, 360 alacak kalır ve uyarısı sürer", async () => {
++    for (const ad of ["tek iade, ilgisiz ikinci avans", "stok kartından iade, sonra eski borcun tamamı ödendi (A11)"]) {
++      const g770 = await go.mizan("770");
++      const secilen = (await go.adaylar()).items.filter(row => row.accountId === cariler[ad] && !row.code && !row.returnDue);
++      const { total } = await must("yaz", go.karsiliginiYaz(secilen.map(row => ({ entryId: row.entryId, amount: row.amount, expenseCode: "rent" }))));
++      esit([total, (await go.mizan("770")) - g770, await go.bakiye(cariler[ad]), oku(await go.adaylar(), cariler[ad])], [500, 500, 360, [[360, 360]]], ad);
++    }
++    await go.mutabakat("yazınca");
++  });
++
++  it("silinen stok iadesi uyarı bırakmaz", async () => {
++    const C = await go.cari("Silinen Stok İadesi", "supplier");
++    for (const islem of [[21, "alis", 1000], [22, "stokIade", 300], [23, "odeme", 1100]]) await isle(go, mal, { C, belgeler: [] }, islem);
++    esit(oku(await go.adaylar(), C), [[400, 300]]);
++    const { id } = go.store.get("SELECT m.id FROM stock_moves m WHERE m.account_id = ? AND m.reason = 'preturn'", C);
++    await must("hareketi sil", go.api.del(`/api/workspace/stock/${mal}/moves/${id}?cashForce=1`));
++    esit(oku(await go.adaylar(), C), [[100, null]]);
++  });
++});
++
++describe("2.5.7 Düzelt — ödemenin sonradan alınan parayla dönmüş kısmı ayrı söylenir (A12)", () => {
++  it("avans tamamen dönmüş, borçla birlikte dönmüş, bir kısmı dönmüş, sonraki alışa gitmiş; yazılan gider ön okumayla aynı", async () => {
++    const go = await bootGO();
++    try {
++      for (const [ad, once, sonra, cumle] of [
++        ["tamamı", 0, { kind: "in", amount: 20000 }, { expense: 0, received: 0, returned: 20000 }],
++        ["borç 5.000 ve para", 5000, { kind: "in", amount: 15000 }, { expense: 0, received: 0, returned: 15000 }],
++        ["bir kısmı", 0, { kind: "in", amount: 5000 }, { expense: 15000, received: 0, returned: 5000 }],
++        ["sonraki Alacak Yaz", 0, { kind: "credit", amount: 20000 }, { expense: 0, received: 0 }],
++      ]) {
++        const id = await go.cari(`A12 ${ad}`);
++        if (once) await go.alacak(id, once, "2026-10-01");
++        const { entryId } = await go.odeme(id, 20000, "2026-10-16");
++        await go.yaz(id, { ...sonra, date: "2026-10-20" });
++        esit(await must("ön okuma", go.api.get(`${ACC}/${id}/open-payable?date=2026-10-16&payment=${entryId}&amount=20000`)), { date: "2026-10-16", ...cumle }, ad);
++        esit((await go.duzelt(id, entryId, isaret)).expenseWritten, { amount: cumle.expense, open: 20000 - cumle.expense }, ad);
++      }
++      await go.mutabakat("A12");
++    } finally {
++      await go.server.close();
++    }
++  });
++});
+-- 
+2.43.0
+
+
+From 70a29eede8b8a9a606d8b3f127e32c31ab53b44b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 00:58:38 +0000
+Subject: [PATCH 03/10] =?UTF-8?q?P4:=20D=C3=BCzelt'te=20ge=C3=A7=20i=C5=9F?=
+ =?UTF-8?q?aretlenen=20=C3=B6deme,=20sonraki=20iadenin=20borcunu=20da=20ka?=
+ =?UTF-8?q?pat=C4=B1r;=20iade=20uyar=C4=B1s=C4=B1=20en=20eski=20=C3=B6deme?=
+ =?UTF-8?q?den=20da=C4=9F=C4=B1l=C4=B1r=20(1.4,=201.5)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EhegDsZ9cjE9bBQTjjePDb
+---
+ server/lib/expense-payment.mjs  | 12 +++++-------
+ server/lib/obligation-queue.mjs | 11 +++++++++--
+ test/gider-iade-257.test.mjs    | 22 ++++++++++++++++------
+ 3 files changed, 30 insertions(+), 15 deletions(-)
+
+diff --git a/server/lib/expense-payment.mjs b/server/lib/expense-payment.mjs
+index e884c503c..1e22e7f0a 100644
+--- a/server/lib/expense-payment.mjs
++++ b/server/lib/expense-payment.mjs
+@@ -201,7 +201,7 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
+   /**
+    * Ödeme → kalanının tedarikçiden iade alacağı olabilecek kısmı (kuruş). Alıştan iade bir borcumuzu kapatınca o borca yapılmış ödeme açığa çıkar: o tutar gider değil, tedarikçiden iade
+    * alacağıdır (S-PG-6 stok alış iadesini de saymaz). Yalnız uyarıdır: tutar, etiket ve yazma kuralı değişmez. Carinin geri alınmamış iadesi (ilk iadenin gününden sonra ondan alınan para
+-   * düşülmüş) ödemelere BİR KEZ dağıtılır: önce iadeli faturayı ödemiş olanlara, sonra son iadenin gününe kadarkilere, artanı sonrakilere (2.5.7: önceden tamamı her ödemede yazıyordu).
++   * düşülmüş) ödemelere en eskiden başlayarak BİR KEZ dağıtılır (2.5.7: önceden tamamı her ödemede yazıyordu); hangi ödemenin iadeye ait olduğu veride yoktur, toplam uyarı alacaktan az olmaz.
+    * rows: yazılabilir ödemeler, en eski önce; queues: cari → borç sırası.
+    */
+   function returnDues(rows, queues) {
+@@ -210,19 +210,17 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
+     if (!byAccount.size) return out;
+     // Stok kartından Tedarikçiye İade (açık hesap) faturasızdır; kendi satırında açık duran kısmı ödemelerin içinde değildir.
+     const returns = store.all(
+-      `SELECT i.account_id AS accountId, i.issue_date AS date, i.try_payable AS total, (SELECT e.id FROM account_entries e WHERE e.source = 'invoice' AND e.source_id = i.original_id LIMIT 1) AS paidRow, '' AS ownRow
++      `SELECT i.account_id AS accountId, i.issue_date AS date, i.try_payable AS total, '' AS stockRow
+         FROM json_each(?1) j CROSS JOIN invoices i ON i.account_id = j.value WHERE i.kind = 'purchase_return' AND i.status = 'issued'
+-      UNION ALL SELECT e.account_id, e.date, e.amount, '', e.id
++      UNION ALL SELECT e.account_id, e.date, e.amount, e.id
+         FROM json_each(?1) j CROSS JOIN account_entries e ON e.account_id = j.value JOIN stock_moves m ON m.id = e.source_id WHERE e.source = 'stock' AND e.kind = 'debt' AND m.reason = 'preturn'
+       ORDER BY 2`, JSON.stringify([...byAccount.keys()]));
+     for (const [accountId, own] of Map.groupBy(returns, row => row.accountId)) {
+       const queue = queues.get(accountId);
+       const back = store.get("SELECT SUM(amount) AS n FROM account_entries WHERE account_id = ? AND kind = 'in' AND date >= ?", accountId, own[0].date)?.n;
+-      const stockRows = new Set(own.map(row => row.ownRow).filter(Boolean));
++      const stockRows = new Set(own.map(row => row.stockRow).filter(Boolean));
+       let due = own.reduce((sum, row) => sum + cents(row.total), 0) - cents(back) - (queue ? sumOf(queue, item => stockRows.has(item.lineId) && item.side === "receivable") : 0);
+-      const returned = new Set(own.map(row => row.paidRow).filter(Boolean));
+-      const rank = row => (queue?.closuresOf(`line:${row.id}`).some(closure => returned.has(closure.lineId)) ? 0 : row.date <= own.at(-1).date ? 1 : 2);
+-      for (const { row } of byAccount.get(accountId).map(row => ({ row, rank: rank(row) })).sort((x, y) => x.rank - y.rank)) {
++      for (const row of byAccount.get(accountId)) {
+         const part = Math.min(row.remaining, due);
+         if (!(part > 0)) break;
+         out.set(row.id, part);
+diff --git a/server/lib/obligation-queue.mjs b/server/lib/obligation-queue.mjs
+index 73111510e..432178871 100644
+--- a/server/lib/obligation-queue.mjs
++++ b/server/lib/obligation-queue.mjs
+@@ -584,7 +584,7 @@ function closureShares(state, idOf) {
+ // 2.5.7 (1.4; S-255-37 = A, S-256-5a / 5b = A): Gider Ödemesi'nin ölçümünde (line.measure — lib/expense-payment.mjs) iadenin geri ödemesi. Bütün iade borcu "açık" değildir: iade, yalnız o güne kadar
+ // alınmış ve boşta duran parayı iade borcuna çevirir; iadeden SONRA alınan para o satışın değildir. Para ve iadeler KALAN tutarlarıyla (başka borca sayılmış para düşülmüş) gün sırasıyla bir kez yürür:
+ // Gider Ödemesi önce iade borcunu, işaretsiz ödeme en eskiyi (alınmış para dahil) kapatır; artanı sonradan alınan parayla döner. İşaretsiz ödemenin tamamı iadeye yazılınca geri verilmiş ya da iadeyle
+-// ilgisi olmayan para yeniden borç sayılıyordu. taken / given: karşı tarafın verdiği ve ona verilen, kalanı olan bağsız para. Yazılmış ödemenin dağılımı (KS8.1) bu yola girmez.
++// ilgisi olmayan para yeniden borç sayılıyordu. Ölçülen ödemenin (Düzelt'te sonradan işaretlenen) aldığı para, ödemeden SONRAKİ iadeyle iade borcuna dönerse ödeme onu kapatır (held). taken / given: karşı tarafın verdiği ve ona verilen, kalanı olan bağsız para. Yazılmış ödemenin dağılımı (KS8.1) bu yola girmez.
+ function measuredRefunds({ notes, taken, given, give }) {
+   const events = [
+     ...taken.map(item => ({ item, amount: item.left, type: "taken" })),
+@@ -592,6 +592,7 @@ function measuredRefunds({ notes, taken, given, give }) {
+     ...notes.map(({ item, key, cap }) => ({ item, amount: cap, type: "note", key })),
+   ].sort((a, b) => eventOrder(a.item, b.item));
+   const owed = []; // { key: iadenin kimliği ("" = alınmış para), left }
++  const held = { lineId: "", left: 0 };
+   let advance = 0;
+   const settle = (rows, amount, onTake = () => {}) => {
+     let rest = amount;
+@@ -612,9 +613,15 @@ function measuredRefunds({ notes, taken, given, give }) {
+     } else if (type === "note") {
+       const rest = settle(owed.filter(row => !row.key), amount);
+       if (amount > rest) owed.push({ key, left: amount - rest });
++      const back = Math.min(rest, held.left);
++      held.left -= back;
++      give(held.lineId, key, back);
+     } else {
+       const rows = item.line?.debtFirst ? [...owed.filter(row => row.key), ...owed.filter(row => !row.key)] : owed;
+-      advance += settle(rows, amount, (row, take) => row.key && give(item.lineId, row.key, take));
++      advance += settle(rows, amount, (row, take) => {
++        if (row.key) give(item.lineId, row.key, take);
++        else if (item.line?.measure) Object.assign(held, { lineId: item.lineId, left: held.left + take });
++      });
+     }
+   }
+ }
+diff --git a/test/gider-iade-257.test.mjs b/test/gider-iade-257.test.mjs
+index da78faa72..140493e1e 100644
+--- a/test/gider-iade-257.test.mjs
++++ b/test/gider-iade-257.test.mjs
+@@ -16,9 +16,11 @@ const isaret = { expense: true, expenseCode: "salary" };
+ const KAYIT = { alacak: "credit", tahsilat: "in", odeme: "out" };
+ const taksitli = { cash: [], rest: "installments", installments: { count: 2, firstDue: "2027-02-01", everyMonths: 1 } };
+ 
++const isaretle = (p, o, entryId) => p.ok("düzelt", p.api.put(p.w(`accounts/${o.C}/entries/${entryId}`), { cashForce: true, ...isaret }));
++
+ /**
+- * [bin TL, iadede belgenin sırası] ile yazılmış dizi → ikiz hücresi. Her olay ayrı gündedir; ilk `yil` olay 2026'dadır, kalanı devirden sonradır. "gider" baştan işaretli, "sonra" işaretsiz girilip
+- * hemen işaretlenen ödeme (hucreler ikisini de kurar).
++ * [bin TL, iadede belgenin sırası] ile yazılmış dizi → ikiz hücresi. Her olay ayrı gündedir; ilk `yil` olay 2026'dadır, kalanı devirden sonradır (0: hepsi). "gider" baştan işaretli, "sonra" işaretsiz girilip
++ * hemen işaretlenen ödeme (hucreler ikisini de kurar); "geç" bütün olaylardan sonra Düzelt'te işaretlenir.
+  */
+ function hucre(olaylar, yil, yol) {
+   const gun = i => new Date(Date.parse(`${i < yil ? SON_GUN : DEVIR_GUNU}T00:00:00Z`) + (i < yil ? i - yil + 1 : i - yil) * 86_400_000).toISOString().slice(0, 10);
+@@ -30,17 +32,20 @@ function hucre(olaylar, yil, yol) {
+     const d = gun(i);
+     const tutar = bin * 1000;
+     adim.push([d, async (p, o) => {
++      if (tur === "geç") return (o.gec ||= []).push([o.gider.push(null) - 1, (await p.kayit(o.C, "out", tutar, d)).entryId]);
+       if (tur === "satis" || tur === "alis" || tur === "taksitli") o.f.push(await p.fatura(o.C, d, bin, tur === "taksitli" ? taksitli : { rest: "open" }, { fiyat: 1000, kind: tur === "alis" ? "purchase" : "sale" }));
+       else if (tur === "iade") await p.iade(o.C, o.f[belge], d, bin);
+       else if (tur === "karttan") await p.karttan(o.C, tutar, d);
+       else if (KAYIT[tur]) await p.kayit(o.C, KAYIT[tur], tutar, d);
+       else {
+         const y = await p.kayit(o.C, "out", tutar, d, yol === "baştan" ? isaret : {});
+-        const { expenseWritten } = yol === "baştan" ? y : await p.ok("düzelt", p.api.put(p.w(`accounts/${o.C}/entries/${y.entryId}`), { cashForce: true, ...isaret }));
+-        o.gider.push(expenseWritten.amount / 1000);
++        o.gider.push((yol === "baştan" ? y : await isaretle(p, o, y.entryId)).expenseWritten.amount / 1000);
+       }
+     }]);
+   }
++  adim.push([gun(olaylar.length - 1), async (p, o) => {
++    for (const [no, entryId] of o.gec || []) o.gider[no] = (await isaretle(p, o, entryId)).expenseWritten.amount / 1000;
++  }]);
+   return { adim };
+ }
+ // ad: [olaylar, 2026'daki olay sayısı, beklenen giderler (bin TL), beklenen bakiye (bin TL; − borcumuz)]
+@@ -55,6 +60,9 @@ const DIZILER = {
+   "3c iki iadenin arasında geri ödeme": [[["satis", 10], ["tahsilat", 10], ["iade", 3, 0], ["odeme", 3], ["iade", 2, 0], ["gider", 4]], 4, [2], 0],
+   "3d iadesi geri ödenmiş, fazlası avans kalmış": [[["satis", 10], ["tahsilat", 10], ["iade", 3, 0], ["odeme", 7], ["iade", 2, 0], ["gider", 5]], 4, [5], 2],
+   "3e kutusuz ödeme alınan paradan (1.000 + 8.000, geri verilen 3.000)": [[["tahsilat", 1], ["satis", 6], ["odeme", 3], ["tahsilat", 8], ["iade", 6, 0], ["gider", 14]], 4, [8], 0],
++  // İşaretlendiği gün sorulan: ödemeden SONRAKİ iadenin borcunu da o ödeme kapatır, alınan paranın kalanı borcumuzdur (gider-alinan-para-255 hücre 16'nın iadeli hâli).
++  "4 geç işaret, iade ödemeden sonra": [[["tahsilat", 5], ["satis", 2], ["geç", 12], ["iade", 2, 0]], 2, [10], -3],
++  "4b geç işaret, para ve iade ödemeden sonra": [[["geç", 12], ["tahsilat", 9], ["satis", 10], ["iade", 6, 0], ["gider", 19]], 0, [3, 19], 4],
+ };
+ 
+ describe("2.5.7 Gider Ödemesi — iadeli cari (1.4): baştan = sonradan işaretli, devirli = devirsiz", () => {
+@@ -85,7 +93,7 @@ async function isle(go, mal, cari, [n, tur, tutar, belge]) {
+     const { lines } = await must("fatura", go.api.get(`/api/workspace/invoices/${belgeler[belge].id}`));
+     return must("iade", go.api.post("/api/workspace/invoices", { kind: "purchase_return", originalId: belgeler[belge].id, issueDate: gun(n), lines: [{ originLineId: lines[0].id, qty: tutar }], payment: bos, force: true }));
+   }
+-  if (tur === "stokIade") return must("Tedarikçiye İade", go.api.post(`/api/workspace/stock/${mal}/moves`, { kind: "out", reason: "preturn", qty: String(tutar), unitPrice: "1", pay: "account", accountId: C, date: gun(n) }));
++  if (tur === "stokIade" || tur === "stokSatis") return must(tur, go.api.post(`/api/workspace/stock/${mal}/moves`, { kind: "out", ...(tur === "stokIade" ? { reason: "preturn" } : {}), qty: String(tutar), unitPrice: "1", pay: "account", accountId: C, date: gun(n) }));
+   if (tur === "cek") return go.cek(C, tutar, gun(n));
+   return go.yaz(C, { kind: KAYIT[tur], amount: tutar, date: gun(n) });
+ }
+@@ -101,6 +109,7 @@ const UYARILAR = {
+   "stok kartından iade, sonra eski borcun tamamı ödendi (A11)": [[[1, "alis", 1200], [5, "stokIade", 360], [10, "odeme", 1200], [20, "odeme", 500]], 360, [[360, 360], [500, null]]],
+   "stok iadesi kendi satırında açık, avans ilgisiz": [[[1, "alis", 1200], [3, "odeme", 1200], [5, "stokIade", 360], [10, "odeme", 500]], 0, [[500, null]]],
+   "stok iadesinin bir kısmı yeni alışı kapattı": [[[1, "alis", 1200], [3, "odeme", 1200], [5, "stokIade", 360], [7, "alis", 200], [10, "odeme", 200]], 200, [[200, 200]]],
++  "stoktan nedensiz çıkış satıştır, iade değil": [[[1, "alis", 1200], [5, "stokSatis", 360], [10, "odeme", 1200], [20, "odeme", 500]], 0, [[500, null]]],
+   "stok iadesinin parası geri alındı": [[[1, "alis", 1200], [5, "stokIade", 360], [10, "odeme", 1200], [12, "tahsilat", 360], [15, "odeme", 500]], 0, [[500, null]]],
+   "faturalı ve stoktan iade birlikte": [[[1, "alis", 1200], [4, "iade", 100, 0], [5, "stokIade", 360], [10, "odeme", 1200], [20, "odeme", 500]], 460, [[460, 460], [500, null]]],
+ };
+@@ -163,10 +172,11 @@ describe("2.5.7 Düzelt — ödemenin sonradan alınan parayla dönmüş kısmı
+         ["tamamı", 0, { kind: "in", amount: 20000 }, { expense: 0, received: 0, returned: 20000 }],
+         ["borç 5.000 ve para", 5000, { kind: "in", amount: 15000 }, { expense: 0, received: 0, returned: 15000 }],
+         ["bir kısmı", 0, { kind: "in", amount: 5000 }, { expense: 15000, received: 0, returned: 5000 }],
++        ["ödemeden önce de 5.000 alınmış", -5000, { kind: "in", amount: 15000 }, { expense: 5000, received: 5000, returned: 15000 }],
+         ["sonraki Alacak Yaz", 0, { kind: "credit", amount: 20000 }, { expense: 0, received: 0 }],
+       ]) {
+         const id = await go.cari(`A12 ${ad}`);
+-        if (once) await go.alacak(id, once, "2026-10-01");
++        if (once) await go.yaz(id, { kind: once > 0 ? "credit" : "in", amount: Math.abs(once), date: "2026-10-01" });
+         const { entryId } = await go.odeme(id, 20000, "2026-10-16");
+         await go.yaz(id, { ...sonra, date: "2026-10-20" });
+         esit(await must("ön okuma", go.api.get(`${ACC}/${id}/open-payable?date=2026-10-16&payment=${entryId}&amount=20000`)), { date: "2026-10-16", ...cumle }, ad);
+-- 
+2.43.0
+
+
+From 0eb9201301aa79207dcd62bbc8c6c653d802cd0d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 02:01:31 +0000
+Subject: [PATCH 04/10] =?UTF-8?q?P4:=20ge=C3=A7=20i=C5=9Faretlenen=20?=
+ =?UTF-8?q?=C3=B6demenin=20iadeli=20=C3=B6rnekleri=20testte=20(1.4)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EhegDsZ9cjE9bBQTjjePDb
+---
+ test/gider-iade-257.test.mjs | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/test/gider-iade-257.test.mjs b/test/gider-iade-257.test.mjs
+index 140493e1e..33ed76c4d 100644
+--- a/test/gider-iade-257.test.mjs
++++ b/test/gider-iade-257.test.mjs
+@@ -61,8 +61,11 @@ const DIZILER = {
+   "3d iadesi geri ödenmiş, fazlası avans kalmış": [[["satis", 10], ["tahsilat", 10], ["iade", 3, 0], ["odeme", 7], ["iade", 2, 0], ["gider", 5]], 4, [5], 2],
+   "3e kutusuz ödeme alınan paradan (1.000 + 8.000, geri verilen 3.000)": [[["tahsilat", 1], ["satis", 6], ["odeme", 3], ["tahsilat", 8], ["iade", 6, 0], ["gider", 14]], 4, [8], 0],
+   // İşaretlendiği gün sorulan: ödemeden SONRAKİ iadenin borcunu da o ödeme kapatır, alınan paranın kalanı borcumuzdur (gider-alinan-para-255 hücre 16'nın iadeli hâli).
+-  "4 geç işaret, iade ödemeden sonra": [[["tahsilat", 5], ["satis", 2], ["geç", 12], ["iade", 2, 0]], 2, [10], -3],
+-  "4b geç işaret, para ve iade ödemeden sonra": [[["geç", 12], ["tahsilat", 9], ["satis", 10], ["iade", 6, 0], ["gider", 19]], 0, [3, 19], 4],
++  "4 geç işaret, iade ödemeden sonra": [[["tahsilat", 5], ["satis", 2], ["geç", 12], ["iade", 2, 0]], 0, [10], -3],
++  "4a aynı dizi, para ve satış geçen yıldan": [[["tahsilat", 5], ["satis", 2], ["geç", 12], ["iade", 2, 0]], 2, [10], -3],
++  "4b geç işaret, ödeme küçük: iade borcunun 1.000'ini kapatır": [[["tahsilat", 5], ["satis", 2], ["geç", 4], ["iade", 2, 0]], 0, [3], -4],
++  "4d üç geç ödeme, iade aralarında": [[["odeme", 12], ["satis", 8], ["tahsilat", 9], ["geç", 6], ["geç", 5], ["iade", 8, 0], ["geç", 7], ["alis", 11], ["gider", 6]], 0, [0, 3, 7, 6], 0],
++  "4c geç işaret, para ve iade ödemeden sonra": [[["geç", 12], ["tahsilat", 9], ["satis", 10], ["iade", 6, 0], ["gider", 19]], 0, [3, 19], 4],
+ };
+ 
+ describe("2.5.7 Gider Ödemesi — iadeli cari (1.4): baştan = sonradan işaretli, devirli = devirsiz", () => {
+-- 
+2.43.0
+
+
+From 575ba40eb59c3fa7dbda15e119f0feef4c2806c8 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 05:05:04 +0000
+Subject: [PATCH 05/10] =?UTF-8?q?P4=20d=C3=BCzeltme:=20iade=20uyar=C4=B1s?=
+ =?UTF-8?q?=C4=B1=20g=C3=BCn=20s=C4=B1ras=C4=B1yla=20y=C3=BCr=C3=BCr;=20so?=
+ =?UTF-8?q?nradan=20al=C4=B1nan=20ilgisiz=20para=20sonraki=20iadenin=20ala?=
+ =?UTF-8?q?ca=C4=9F=C4=B1n=C4=B1=20silmez=20(1.5)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EhegDsZ9cjE9bBQTjjePDb
+---
+ server/lib/expense-payment.mjs | 8 +++++---
+ test/gider-iade-257.test.mjs   | 4 ++++
+ 2 files changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/server/lib/expense-payment.mjs b/server/lib/expense-payment.mjs
+index 1e22e7f0a..759e10ad8 100644
+--- a/server/lib/expense-payment.mjs
++++ b/server/lib/expense-payment.mjs
+@@ -200,7 +200,7 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
+   const codeFor = row => (Number(row.expenseOpen) >= 0 ? row.glReason : row.expenseDefault) || "other";
+   /**
+    * Ödeme → kalanının tedarikçiden iade alacağı olabilecek kısmı (kuruş). Alıştan iade bir borcumuzu kapatınca o borca yapılmış ödeme açığa çıkar: o tutar gider değil, tedarikçiden iade
+-   * alacağıdır (S-PG-6 stok alış iadesini de saymaz). Yalnız uyarıdır: tutar, etiket ve yazma kuralı değişmez. Carinin geri alınmamış iadesi (ilk iadenin gününden sonra ondan alınan para
++   * alacağıdır (S-PG-6 stok alış iadesini de saymaz). Yalnız uyarıdır: tutar, etiket ve yazma kuralı değişmez. Carinin geri alınmamış iadesi (iadeden sonra ondan alınan para
+    * düşülmüş) ödemelere en eskiden başlayarak BİR KEZ dağıtılır (2.5.7: önceden tamamı her ödemede yazıyordu); hangi ödemenin iadeye ait olduğu veride yoktur, toplam uyarı alacaktan az olmaz.
+    * rows: yazılabilir ödemeler, en eski önce; queues: cari → borç sırası.
+    */
+@@ -217,9 +217,11 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
+       ORDER BY 2`, JSON.stringify([...byAccount.keys()]));
+     for (const [accountId, own] of Map.groupBy(returns, row => row.accountId)) {
+       const queue = queues.get(accountId);
+-      const back = store.get("SELECT SUM(amount) AS n FROM account_entries WHERE account_id = ? AND kind = 'in' AND date >= ?", accountId, own[0].date)?.n;
++      const back = store.all("SELECT date, SUM(amount) AS n FROM account_entries WHERE account_id = ? AND kind = 'in' AND date >= ? GROUP BY date", accountId, own[0].date);
+       const stockRows = new Set(own.map(row => row.stockRow).filter(Boolean));
+-      let due = own.reduce((sum, row) => sum + cents(row.total), 0) - cents(back) - (queue ? sumOf(queue, item => stockRows.has(item.lineId) && item.side === "receivable") : 0);
++      // Gün sırasıyla (aynı günde önce iade): alacaktan fazla alınan para, sonraki iadenin alacağından düşülmez.
++      const events = [...own.map(row => ({ date: row.date, minor: cents(row.total) })), ...back.map(row => ({ date: row.date, minor: -cents(row.n) }))].sort((a, b) => (a.date === b.date ? 0 : a.date < b.date ? -1 : 1));
++      let due = events.reduce((sum, event) => Math.max(0, sum + event.minor), 0) - (queue ? sumOf(queue, item => stockRows.has(item.lineId) && item.side === "receivable") : 0);
+       for (const row of byAccount.get(accountId)) {
+         const part = Math.min(row.remaining, due);
+         if (!(part > 0)) break;
+diff --git a/test/gider-iade-257.test.mjs b/test/gider-iade-257.test.mjs
+index 33ed76c4d..f890a0352 100644
+--- a/test/gider-iade-257.test.mjs
++++ b/test/gider-iade-257.test.mjs
+@@ -114,6 +114,10 @@ const UYARILAR = {
+   "stok iadesinin bir kısmı yeni alışı kapattı": [[[1, "alis", 1200], [3, "odeme", 1200], [5, "stokIade", 360], [7, "alis", 200], [10, "odeme", 200]], 200, [[200, 200]]],
+   "stoktan nedensiz çıkış satıştır, iade değil": [[[1, "alis", 1200], [5, "stokSatis", 360], [10, "odeme", 1200], [20, "odeme", 500]], 0, [[500, null]]],
+   "stok iadesinin parası geri alındı": [[[1, "alis", 1200], [5, "stokIade", 360], [10, "odeme", 1200], [12, "tahsilat", 360], [15, "odeme", 500]], 0, [[500, null]]],
++  // Alacak gün sırasıyla yürür: ilk iadeden sonra alınan fazla para, sonraki iadenin alacağını silmez.
++  "stok iadesi yeni alışla kapandı, alınıp geri verilen para, sonra faturalı iade": [[[1, "stokIade", 100], [2, "alis", 100], [3, "tahsilat", 5000], [4, "odeme", 5000], [5, "alis", 1200], [6, "odeme", 1200], [10, "iade", 400, 1], [20, "odeme", 500]], 400, [[400, 400], [500, null]]],
++  "iki faturalı iadenin arasında alınıp geri verilen para": [[[1, "alis", 100], [2, "iade", 100, 0], [3, "tahsilat", 5000], [4, "odeme", 5000], [5, "alis", 1200], [6, "odeme", 1200], [10, "iade", 400, 1], [20, "odeme", 500]], 400, [[400, 400], [500, null]]],
++  "iadenin parası aynı gün geri alındı": [[[1, "alis", 1200], [5, "odeme", 1200], [10, "iade", 360, 0], [10, "tahsilat", 360], [20, "odeme", 500]], 0, [[500, null]]],
+   "faturalı ve stoktan iade birlikte": [[[1, "alis", 1200], [4, "iade", 100, 0], [5, "stokIade", 360], [10, "odeme", 1200], [20, "odeme", 500]], 460, [[460, 460], [500, null]]],
+ };
+ 
+-- 
+2.43.0
+
+
+From 1a0d959f289f40067f55d992d4dca4afff335e9e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 05:14:18 +0000
+Subject: [PATCH 06/10] =?UTF-8?q?P4=20d=C3=BCzeltme:=20kaydedince=20=C3=A7?=
+ =?UTF-8?q?=C4=B1kan=20bildirim,=20=C3=B6demenin=20yaln=C4=B1z=20bir=20k?=
+ =?UTF-8?q?=C4=B1sm=C4=B1=20sonradan=20al=C4=B1nan=20parayla=20d=C3=B6nd?=
+ =?UTF-8?q?=C3=BCyse=20a=C3=A7=C4=B1k=20borcu=20da=20s=C3=B6yler=20(A12)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EhegDsZ9cjE9bBQTjjePDb
+---
+ client/assets/hof-accounts.js |  6 ++++--
+ test/gider-formu-255.test.mjs | 14 ++++++++------
+ 2 files changed, 12 insertions(+), 8 deletions(-)
+
+diff --git a/client/assets/hof-accounts.js b/client/assets/hof-accounts.js
+index c17434f4c..7a73e55f9 100644
+--- a/client/assets/hof-accounts.js
++++ b/client/assets/hof-accounts.js
+@@ -1293,6 +1293,8 @@
+     // Düzelt'te kutusu yeni işaretlenen ödeme: kaydedince yazılacak gider sunucudan ({ key, expense, received, returned }; key: sorulan tarih ve tutar). Yanıt yoksa cümle tutar söylemez.
+     let preview = null;
+     const previewKey = data => `${data.date}|${formAmount(data.amount)}`;
++    // Gideri olmayan ödemenin yalnız bir kısmı sonradan alınan parayla döndüyse kalanı açık borcu kapatmıştır.
++    const withDebt = amount => (preview.returned < amount ? "açık borcunuzla ve " : "");
+     let covered = false;
+     let defaultTouched = false;
+     let onSync = () => {};
+@@ -1330,7 +1332,7 @@
+       }
+       if (preview?.key !== previewKey(data) || typeof preview.expense !== "number") return "Açık borcunuzu aşan kısım gider karşılığı yazılır.";
+       // returned: kapanan şey borç değil, ödemeden sonra bu cariden alınan paradır (tamamı ya da bir kısmı).
+-      if (!(preview.expense > 0)) return `${preview.returned > 0 ? `Ödeme, ${preview.returned < amount ? "açık borcunuzla ve " : ""}bu cariden sonradan aldığınız parayla kapanmış` : "Bu ödeme açık borcu kapatmış"}; gider karşılığı yazılmaz.`;
++      if (!(preview.expense > 0)) return `${preview.returned > 0 ? `Ödeme, ${withDebt(amount)}bu cariden sonradan aldığınız parayla kapanmış` : "Bu ödeme açık borcu kapatmış"}; gider karşılığı yazılmaz.`;
+       return `Ödemenin ${tlText(preview.expense)}'si gider karşılığı yazılır${preview.received > 0 ? `; bu cariden aldığınız ${tlText(preview.received)} borcunuz olarak kalır` : ""}.`;
+     };
+     const lines = (data, open) =>
+@@ -1442,7 +1444,7 @@
+         // Düzelt'te karşılık değişmediyse genel bildirim (bakiye) yazılır.
+         if (!written || (marked && Math.round(written.amount * 100) === Math.round(marked.amount * 100))) return "";
+         if (marked) return `Hareket düzeltildi; gider karşılığı ${written.amount > 0 ? `${tlText(written.amount)} oldu` : "silindi"}.`;
+-        return `${entry ? "Hareket düzeltildi" : "Ödeme kaydedildi"}; ${written.amount > 0 ? `${tlText(written.amount)} gider karşılığı yazıldı.` : `${entry && preview?.returned > 0 ? "ödeme sonradan aldığınız parayla kapanmış" : "açık borcu kapattı"}, gider karşılığı yazılmadı.`}`;
++        return `${entry ? "Hareket düzeltildi" : "Ödeme kaydedildi"}; ${written.amount > 0 ? `${tlText(written.amount)} gider karşılığı yazıldı.` : `${entry && preview?.returned > 0 ? `ödeme ${withDebt(written.open)}sonradan aldığınız parayla kapanmış` : "açık borcu kapattı"}, gider karşılığı yazılmadı.`}`;
+       },
+     };
+   }
+diff --git a/test/gider-formu-255.test.mjs b/test/gider-formu-255.test.mjs
+index c852fa59c..2ed6724f4 100644
+--- a/test/gider-formu-255.test.mjs
++++ b/test/gider-formu-255.test.mjs
+@@ -267,12 +267,14 @@ describe("Ödeme formu — gönderim tablosu (sözleşme §3)", () => {
+       await d.kaydet();
+       assert.deepEqual(d.kayit.bildirim, [beklenen]);
+     }
+-    // 2.5.7 (A12): ödeme borcu değil, sonradan alınan parayı kapatmışsa bildirim de öyle söyler.
+-    const e = istemci({ cari: { entries: [odeme()] }, onizle: { "2026-10-16|9000": { expense: 0, returned: 9000 } }, yanit: { expenseWritten: { amount: 0, open: 9000 } } });
+-    (await e.ac("out", "aentry-1")).yaz("expense", true);
+-    await bekle(5);
+-    await e.kaydet();
+-    assert.deepEqual(e.kayit.bildirim, ["Hareket düzeltildi; ödeme sonradan aldığınız parayla kapanmış, gider karşılığı yazılmadı."]);
++    // 2.5.7 (A12): ödeme borcu değil, sonradan alınan parayı kapatmışsa bildirim de öyle söyler; yalnız bir kısmı o parayla dönmüşse borcu da söyler.
++    for (const [returned, kapanan] of [[9000, "sonradan aldığınız parayla"], [4000, "açık borcunuzla ve sonradan aldığınız parayla"]]) {
++      const e = istemci({ cari: { entries: [odeme()] }, onizle: { "2026-10-16|9000": { expense: 0, returned } }, yanit: { expenseWritten: { amount: 0, open: 9000 } } });
++      (await e.ac("out", "aentry-1")).yaz("expense", true);
++      await bekle(5);
++      await e.kaydet();
++      assert.deepEqual(e.kayit.bildirim, [`Hareket düzeltildi; ödeme ${kapanan} kapanmış, gider karşılığı yazılmadı.`]);
++    }
+   });
+   test("Silme sorusu yalnız silinecek karşılık varsa söyler", async () => {
+     for (const [amount, var_] of [[9000, true], [0, false]]) {
+-- 
+2.43.0
+
+
+From 7837c4f8f4b25f24dbac64dd70970c6c246c6878 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 05:39:57 +0000
+Subject: [PATCH 07/10] =?UTF-8?q?P4=20d=C3=BCzeltme:=20iadesi=20giderle=20?=
+ =?UTF-8?q?geri=20=C3=B6denmi=C5=9F=20caride=20sonraki=20al=C4=B1=C5=9F=20?=
+ =?UTF-8?q?gideri=20k=C3=BC=C3=A7=C3=BCltmez;=20ge=C3=A7=20i=C5=9Faretlene?=
+ =?UTF-8?q?n=20=C3=B6deme=20yaln=C4=B1z=20kendi=20g=C3=BCn=C3=BCnden=20?=
+ =?UTF-8?q?=C3=B6nceki=20sat=C4=B1=C5=9F=C4=B1n=20iadesiyle=20d=C3=B6ner,?=
+ =?UTF-8?q?=20al=C4=B1=C5=9Fla=20netle=C5=9Fmi=C5=9F=20sat=C4=B1=C5=9F?=
+ =?UTF-8?q?=C4=B1n=20iadesi=20onun=20giderini=20k=C3=BC=C3=A7=C3=BCltmez?=
+ =?UTF-8?q?=20(1.4)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EhegDsZ9cjE9bBQTjjePDb
+---
+ server/lib/obligation-queue.mjs | 54 ++++++++++++++++++++++-----------
+ test/gider-iade-257.test.mjs    | 10 ++++++
+ 2 files changed, 46 insertions(+), 18 deletions(-)
+
+diff --git a/server/lib/obligation-queue.mjs b/server/lib/obligation-queue.mjs
+index 432178871..e70f2a4f2 100644
+--- a/server/lib/obligation-queue.mjs
++++ b/server/lib/obligation-queue.mjs
+@@ -584,16 +584,19 @@ function closureShares(state, idOf) {
+ // 2.5.7 (1.4; S-255-37 = A, S-256-5a / 5b = A): Gider Ödemesi'nin ölçümünde (line.measure — lib/expense-payment.mjs) iadenin geri ödemesi. Bütün iade borcu "açık" değildir: iade, yalnız o güne kadar
+ // alınmış ve boşta duran parayı iade borcuna çevirir; iadeden SONRA alınan para o satışın değildir. Para ve iadeler KALAN tutarlarıyla (başka borca sayılmış para düşülmüş) gün sırasıyla bir kez yürür:
+ // Gider Ödemesi önce iade borcunu, işaretsiz ödeme en eskiyi (alınmış para dahil) kapatır; artanı sonradan alınan parayla döner. İşaretsiz ödemenin tamamı iadeye yazılınca geri verilmiş ya da iadeyle
+-// ilgisi olmayan para yeniden borç sayılıyordu. Ölçülen ödemenin (Düzelt'te sonradan işaretlenen) aldığı para, ödemeden SONRAKİ iadeyle iade borcuna dönerse ödeme onu kapatır (held). taken / given: karşı tarafın verdiği ve ona verilen, kalanı olan bağsız para. Yazılmış ödemenin dağılımı (KS8.1) bu yola girmez.
+-function measuredRefunds({ notes, taken, given, give }) {
++// ilgisi olmayan para yeniden borç sayılıyordu. Yazılmış ödemenin dağılımı (KS8.1) bu yola girmez. taken / given: karşı tarafın verdiği ve ona verilen, kalanı olan bağsız para.
++// Düzelt'te sonradan işaretlenen ödemeden (late) SONRAKİ iade: (1) ödemenin aldığı parayı iade borcuna çevirirse ödeme onu kapatır (held) — yalnız ödeme gününde yapılmış satışın iadesi (soldBy), para sonraki
++// satışın değildir; (2) alışla netleşmiş satışınsa (debts) yeniden açtığı borcu önce öbür ödemelerin artanı kapatır, bu ödemenin gideri küçülmez.
++function measuredRefunds({ late, debts, notes, taken, given, give }) {
+   const events = [
+     ...taken.map(item => ({ item, amount: item.left, type: "taken" })),
+-    ...given.map(item => ({ item, amount: item.left, type: "given" })),
+-    ...notes.map(({ item, key, cap }) => ({ item, amount: cap, type: "note", key })),
++    ...given.map(({ item, later }) => ({ item, amount: item.left, later, type: "given" })),
++    ...notes.map(({ item, key, cap, soldBy }) => ({ item, amount: cap, type: "note", key, soldBy })),
+   ].sort((a, b) => eventOrder(a.item, b.item));
+   const owed = []; // { key: iadenin kimliği ("" = alınmış para), left }
+-  const held = { lineId: "", left: 0 };
+-  let advance = 0;
++  const advances = []; // ödemelerin artanı: { lineId, left }
++  let held = 0;
++  let reopened = 0;
+   const settle = (rows, amount, onTake = () => {}) => {
+     let rest = amount;
+     for (const row of rows) {
+@@ -605,23 +608,29 @@ function measuredRefunds({ notes, taken, given, give }) {
+     }
+     return rest;
+   };
+-  for (const { item, amount, type, key } of events) {
++  for (const { item, amount, later, type, key, soldBy } of events) {
+     if (type === "taken") {
+-      const back = Math.min(advance, amount);
+-      advance -= back;
+-      if (amount > back) owed.push({ key: "", left: amount - back });
++      const rest = settle(advances, amount);
++      if (rest > 0) owed.push({ key: "", left: rest });
+     } else if (type === "note") {
+       const rest = settle(owed.filter(row => !row.key), amount);
+       if (amount > rest) owed.push({ key, left: amount - rest });
+-      const back = Math.min(rest, held.left);
+-      held.left -= back;
+-      give(held.lineId, key, back);
++      if (!late || eventOrder(item, late) < 0) continue;
++      const back = Math.min(rest, held, soldBy(late.date));
++      held -= back;
++      give(late.lineId, key, back);
++      const debt = debts.filter(row => eventOrder(row, item) < 0).reduce((sum, row) => sum + row.amount, 0) - reopened;
++      const wanted = Math.max(0, Math.min(rest - back, debt));
++      reopened += wanted - settle(advances.filter(row => row.lineId !== late.lineId), wanted, (row, take) => give(row.lineId, key, take));
+     } else {
+       const rows = item.line?.debtFirst ? [...owed.filter(row => row.key), ...owed.filter(row => !row.key)] : owed;
+-      advance += settle(rows, amount, (row, take) => {
++      const pay = (row, take) => {
+         if (row.key) give(item.lineId, row.key, take);
+-        else if (item.line?.measure) Object.assign(held, { lineId: item.lineId, left: held.left + take });
+-      });
++        else if (item === late) held += take;
++      };
++      settle(item === late ? rows : rows.filter(row => row.key), later, pay);
++      const rest = settle(rows, amount, pay);
++      if (rest > 0) advances.push({ lineId: item.lineId, left: rest });
+     }
+   }
+ }
+@@ -655,11 +664,20 @@ function implicitRefunds(input) {
+   for (const sideName of ["r", "p"]) {
+     const otherSide = sideName === "r" ? "p" : "r";
+     // Taksitli faturaya mahsup, iadenin geri ödenebilir kısmı değildir; yalnız ölçümde sayılır (S-256-5b = A: parası kart seçmeden alınmış taksitli satışın iadesi, karttan alınmışla aynı gideri verir).
+-    const notes = second.items.filter(item => isNote(item) && item.side === otherSide).map(item => ({ key: noteKeyOf(item), item, cap: item.closures.filter(c => c.reverse && c.payer?.due && (measuring || !c.payer.ownCard) && c.payer.kind !== "pseudo").reduce((sum, c) => sum + c.amount, 0) })).filter(note => note.cap > 0).sort((a, b) => eventOrder(a.item, b.item));
++    const closed = (item, wanted) => item.closures.filter(c => c.reverse && c.payer?.due && c.payer.kind !== "pseudo" && wanted(c.payer)).reduce((sum, c) => sum + c.amount, 0);
++    const notes = second.items
++      .filter(item => isNote(item) && item.side === otherSide)
++      .map(item => ({ key: noteKeyOf(item), item, cap: closed(item, due => measuring || !due.ownCard), soldBy: day => closed(item, due => due.date <= day) }))
++      .filter(note => note.cap > 0)
++      .sort((a, b) => eventOrder(a.item, b.item));
+     if (!notes.length) continue;
+     const free = side => second.items.filter(item => isMoney(item) && item.side === side && item.left > 0).sort(eventOrder);
+     if (measuring) {
+-      measuredRefunds({ notes, taken: free(otherSide), given: free(sideName), give });
++      // Gider Ödemesi kendi gününden SONRA doğan borcu o günün iade borcundan (ölçülen ödeme alınmış paradan da) önce kapatmaz: bu geçişte öyle borca giden kısmı (later) yürüyüşte önce onlara sayılır.
++      const later = item => (item.line?.debtFirst ? closed(item, due => due.date > item.date) : 0);
++      const given = second.items.filter(item => isMoney(item) && item.side === sideName).map(item => ({ item, later: later(item) })).filter(row => row.item.left + row.later > 0);
++      const debts = second.items.filter(item => item.due && item.kind !== "pseudo" && item.side === sideName);
++      measuredRefunds({ late: second.items.find(item => item.line?.measure && item.side === sideName), debts, notes, taken: free(otherSide), given, give });
+       continue;
+     }
+     for (const money of free(sideName)) {
+diff --git a/test/gider-iade-257.test.mjs b/test/gider-iade-257.test.mjs
+index f890a0352..7cebfb7fb 100644
+--- a/test/gider-iade-257.test.mjs
++++ b/test/gider-iade-257.test.mjs
+@@ -60,11 +60,21 @@ const DIZILER = {
+   "3c iki iadenin arasında geri ödeme": [[["satis", 10], ["tahsilat", 10], ["iade", 3, 0], ["odeme", 3], ["iade", 2, 0], ["gider", 4]], 4, [2], 0],
+   "3d iadesi geri ödenmiş, fazlası avans kalmış": [[["satis", 10], ["tahsilat", 10], ["iade", 3, 0], ["odeme", 7], ["iade", 2, 0], ["gider", 5]], 4, [5], 2],
+   "3e kutusuz ödeme alınan paradan (1.000 + 8.000, geri verilen 3.000)": [[["tahsilat", 1], ["satis", 6], ["odeme", 3], ["tahsilat", 8], ["iade", 6, 0], ["gider", 14]], 4, [8], 0],
++  // Yazılmış Gider Ödemesi'nin kapattığı iade borcu kapalı kalır: ödeme sonradan doğan alışa kaymaz.
++  "3f iadesi giderle geri ödenmiş, sonra alış": [[["satis", 3], ["tahsilat", 8], ["iade", 3, 0], ["gider", 3], ["alis", 4], ["gider", 4], ["gider", 5]], 4, [0, 0, 5], -5],
+   // İşaretlendiği gün sorulan: ödemeden SONRAKİ iadenin borcunu da o ödeme kapatır, alınan paranın kalanı borcumuzdur (gider-alinan-para-255 hücre 16'nın iadeli hâli).
+   "4 geç işaret, iade ödemeden sonra": [[["tahsilat", 5], ["satis", 2], ["geç", 12], ["iade", 2, 0]], 0, [10], -3],
+   "4a aynı dizi, para ve satış geçen yıldan": [[["tahsilat", 5], ["satis", 2], ["geç", 12], ["iade", 2, 0]], 2, [10], -3],
+   "4b geç işaret, ödeme küçük: iade borcunun 1.000'ini kapatır": [[["tahsilat", 5], ["satis", 2], ["geç", 4], ["iade", 2, 0]], 0, [3], -4],
+   "4d üç geç ödeme, iade aralarında": [[["odeme", 12], ["satis", 8], ["tahsilat", 9], ["geç", 6], ["geç", 5], ["iade", 8, 0], ["geç", 7], ["alis", 11], ["gider", 6]], 0, [0, 3, 7, 6], 0],
++  "4e geç işaret, satış ve iadesi ödemeden sonra: iade o ödemeyle dönmez": [[["tahsilat", 1], ["geç", 10], ["satis", 8], ["iade", 8, 0], ["gider", 8]], 0, [10, 8], -1],
++  "4f geç işaret, alışla netleşmiş satışın iadesini sonraki ödeme geri verir": [[["alis", 8], ["satis", 6], ["geç", 3], ["odeme", 9], ["iade", 2, 1], ["gider", 11]], 2, [1, 11], 7],
++  "4g aynı dizi, iadeyi önceki ödeme değil işaretsizi geri verir": [[["alis", 8], ["satis", 6], ["geç", 9], ["odeme", 3], ["iade", 2, 1]], 0, [7], 1],
++  // Geç işaretlenen ilk ödemenin (gider 0) sırada kalan 2.000'i alınmış paraya sayılmaz: üçüncünün gideri 4.000'dir (3.000 değil).
++  "4h üç geç işaret, satışın iadesi hepsinden sonra": [[["satis", 9], ["tahsilat", 3], ["geç", 2], ["alis", 10], ["geç", 2], ["tahsilat", 11], ["odeme", 6], ["geç", 4], ["iade", 9, 0], ["gider", 22]], 0, [0, 0, 4, 13], -5],
++  // Ödemenin artanı işaretlenene kadar sonraki alışı kapatmıştır: gideri yoktur, iade borcu ayrıca açıktır.
++  "4i geç işaret, artanı sonraki alışa gitmiş, sonra iade": [[["satis", 3], ["tahsilat", 3], ["geç", 2], ["alis", 4], ["iade", 3, 0]], 0, [0], -5],
++  "4j geç işaret, iadeyi geri ödemiş, sonra alış": [[["satis", 3], ["tahsilat", 8], ["iade", 3, 0], ["geç", 3], ["alis", 4], ["gider", 9]], 0, [0, 2], -2],
+   "4c geç işaret, para ve iade ödemeden sonra": [[["geç", 12], ["tahsilat", 9], ["satis", 10], ["iade", 6, 0], ["gider", 19]], 0, [3, 19], 4],
+ };
+ 
+-- 
+2.43.0
+
+
+From 464b8ed3d8239cd9cd3e172fb7b009fc2ead1843 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 05:52:42 +0000
+Subject: [PATCH 08/10] =?UTF-8?q?P4=20d=C3=BCzeltme:=20ge=C3=A7=20i=C5=9Fa?=
+ =?UTF-8?q?retlenen=20=C3=B6demenin=20bo=C5=9Ftaki=20paradan=20ald=C4=B1?=
+ =?UTF-8?q?=C4=9F=C4=B1=20k=C4=B1s=C4=B1m=20sonraki=20iadeyle=20iade=20bor?=
+ =?UTF-8?q?cuna=20d=C3=B6nmez=20(1.4)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EhegDsZ9cjE9bBQTjjePDb
+---
+ server/lib/obligation-queue.mjs | 8 ++++++--
+ test/gider-iade-257.test.mjs    | 2 ++
+ 2 files changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/server/lib/obligation-queue.mjs b/server/lib/obligation-queue.mjs
+index e70f2a4f2..5f0b00b04 100644
+--- a/server/lib/obligation-queue.mjs
++++ b/server/lib/obligation-queue.mjs
+@@ -585,8 +585,8 @@ function closureShares(state, idOf) {
+ // alınmış ve boşta duran parayı iade borcuna çevirir; iadeden SONRA alınan para o satışın değildir. Para ve iadeler KALAN tutarlarıyla (başka borca sayılmış para düşülmüş) gün sırasıyla bir kez yürür:
+ // Gider Ödemesi önce iade borcunu, işaretsiz ödeme en eskiyi (alınmış para dahil) kapatır; artanı sonradan alınan parayla döner. İşaretsiz ödemenin tamamı iadeye yazılınca geri verilmiş ya da iadeyle
+ // ilgisi olmayan para yeniden borç sayılıyordu. Yazılmış ödemenin dağılımı (KS8.1) bu yola girmez. taken / given: karşı tarafın verdiği ve ona verilen, kalanı olan bağsız para.
+-// Düzelt'te sonradan işaretlenen ödemeden (late) SONRAKİ iade: (1) ödemenin aldığı parayı iade borcuna çevirirse ödeme onu kapatır (held) — yalnız ödeme gününde yapılmış satışın iadesi (soldBy), para sonraki
+-// satışın değildir; (2) alışla netleşmiş satışınsa (debts) yeniden açtığı borcu önce öbür ödemelerin artanı kapatır, bu ödemenin gideri küçülmez.
++// Düzelt'te sonradan işaretlenen ödemeden (late) SONRAKİ iade: (1) ödemenin aldığı parayı iade borcuna çevirirse ödeme onu kapatır (held) — yalnız ödeme gününde yapılmış satışın iadesi (soldBy; para sonraki
++// satışın değildir) ve ödemenin o gün boşta duran paraya (reserved dışı) gitmeyen kısmı; (2) alışla netleşmiş satışınsa (debts) yeniden açtığı borcu önce öbür ödemelerin artanı kapatır, bu ödemenin gideri küçülmez.
+ function measuredRefunds({ late, debts, notes, taken, given, give }) {
+   const events = [
+     ...taken.map(item => ({ item, amount: item.left, type: "taken" })),
+@@ -595,6 +595,8 @@ function measuredRefunds({ late, debts, notes, taken, given, give }) {
+   ].sort((a, b) => eventOrder(a.item, b.item));
+   const owed = []; // { key: iadenin kimliği ("" = alınmış para), left }
+   const advances = []; // ödemelerin artanı: { lineId, left }
++  // Ödeme gününde boşta olmayan para: o gün yapılmış satışların, sonradan iade edilince açılacak bedeli.
++  const reserved = () => notes.filter(note => eventOrder(late, note.item) < 0).reduce((sum, note) => sum + note.soldBy(late.date), 0);
+   let held = 0;
+   let reopened = 0;
+   const settle = (rows, amount, onTake = () => {}) => {
+@@ -628,8 +630,10 @@ function measuredRefunds({ late, debts, notes, taken, given, give }) {
+         if (row.key) give(item.lineId, row.key, take);
+         else if (item === late) held += take;
+       };
++      const free = item === late ? Math.max(0, owed.filter(row => !row.key).reduce((sum, row) => sum + row.left, 0) - reserved()) : 0;
+       settle(item === late ? rows : rows.filter(row => row.key), later, pay);
+       const rest = settle(rows, amount, pay);
++      held = Math.max(0, held - free);
+       if (rest > 0) advances.push({ lineId: item.lineId, left: rest });
+     }
+   }
+diff --git a/test/gider-iade-257.test.mjs b/test/gider-iade-257.test.mjs
+index 7cebfb7fb..457eb95da 100644
+--- a/test/gider-iade-257.test.mjs
++++ b/test/gider-iade-257.test.mjs
+@@ -75,6 +75,8 @@ const DIZILER = {
+   // Ödemenin artanı işaretlenene kadar sonraki alışı kapatmıştır: gideri yoktur, iade borcu ayrıca açıktır.
+   "4i geç işaret, artanı sonraki alışa gitmiş, sonra iade": [[["satis", 3], ["tahsilat", 3], ["geç", 2], ["alis", 4], ["iade", 3, 0]], 0, [0], -5],
+   "4j geç işaret, iadeyi geri ödemiş, sonra alış": [[["satis", 3], ["tahsilat", 8], ["iade", 3, 0], ["geç", 3], ["alis", 4], ["gider", 9]], 0, [0, 2], -2],
++  // 18.000'in 10.000'i satışın parasıdır: ödeme boştaki 8.000'i alır, kalan 1.000'i sonraki alacağı kapatmıştır; satışın iadesi onunla dönmez.
++  "4k geç işaret, boştaki parayı almış, artanı sonraki alacağa gitmiş": [[["tahsilat", 18], ["satis", 10], ["geç", 9], ["alacak", 13], ["odeme", 9], ["iade", 10, 0]], 0, [8], -21],
+   "4c geç işaret, para ve iade ödemeden sonra": [[["geç", 12], ["tahsilat", 9], ["satis", 10], ["iade", 6, 0], ["gider", 19]], 0, [3, 19], 4],
+ };
+ 
+-- 
+2.43.0
+
+
+From 3dff7695f2303966caaba93384a866109ab1a0d8 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 06:27:26 +0000
+Subject: [PATCH 09/10] =?UTF-8?q?P4=20d=C3=BCzeltme:=20ge=C3=A7=20i=C5=9Fa?=
+ =?UTF-8?q?rette=20sat=C4=B1=C5=9F=C4=B1n=20paras=C4=B1ndan=20al=C4=B1nm?=
+ =?UTF-8?q?=C4=B1=C5=9F=20k=C4=B1s=C4=B1m,=20iadeyle=20sonradan=20al=C4=B1?=
+ =?UTF-8?q?nan=20paradan=20=C3=B6nce=20iade=20borcuna=20d=C3=B6ner=20(1.4)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EhegDsZ9cjE9bBQTjjePDb
+---
+ server/lib/obligation-queue.mjs | 13 +++++++------
+ test/gider-iade-257.test.mjs    |  1 +
+ 2 files changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/server/lib/obligation-queue.mjs b/server/lib/obligation-queue.mjs
+index 5f0b00b04..0bc8e2d07 100644
+--- a/server/lib/obligation-queue.mjs
++++ b/server/lib/obligation-queue.mjs
+@@ -615,14 +615,15 @@ function measuredRefunds({ late, debts, notes, taken, given, give }) {
+       const rest = settle(advances, amount);
+       if (rest > 0) owed.push({ key: "", left: rest });
+     } else if (type === "note") {
+-      const rest = settle(owed.filter(row => !row.key), amount);
+-      if (amount > rest) owed.push({ key, left: amount - rest });
+-      if (!late || eventOrder(item, late) < 0) continue;
+-      const back = Math.min(rest, held, soldBy(late.date));
++      const after = late && eventOrder(late, item) < 0;
++      const back = after ? Math.min(amount, held, soldBy(late.date)) : 0;
+       held -= back;
+-      give(late.lineId, key, back);
++      if (after) give(late.lineId, key, back);
++      const rest = settle(owed.filter(row => !row.key), amount - back);
++      if (amount - back > rest) owed.push({ key, left: amount - back - rest });
++      if (!after) continue;
+       const debt = debts.filter(row => eventOrder(row, item) < 0).reduce((sum, row) => sum + row.amount, 0) - reopened;
+-      const wanted = Math.max(0, Math.min(rest - back, debt));
++      const wanted = Math.max(0, Math.min(rest, debt));
+       reopened += wanted - settle(advances.filter(row => row.lineId !== late.lineId), wanted, (row, take) => give(row.lineId, key, take));
+     } else {
+       const rows = item.line?.debtFirst ? [...owed.filter(row => row.key), ...owed.filter(row => !row.key)] : owed;
+diff --git a/test/gider-iade-257.test.mjs b/test/gider-iade-257.test.mjs
+index 457eb95da..410df947f 100644
+--- a/test/gider-iade-257.test.mjs
++++ b/test/gider-iade-257.test.mjs
+@@ -77,6 +77,7 @@ const DIZILER = {
+   "4j geç işaret, iadeyi geri ödemiş, sonra alış": [[["satis", 3], ["tahsilat", 8], ["iade", 3, 0], ["geç", 3], ["alis", 4], ["gider", 9]], 0, [0, 2], -2],
+   // 18.000'in 10.000'i satışın parasıdır: ödeme boştaki 8.000'i alır, kalan 1.000'i sonraki alacağı kapatmıştır; satışın iadesi onunla dönmez.
+   "4k geç işaret, boştaki parayı almış, artanı sonraki alacağa gitmiş": [[["tahsilat", 18], ["satis", 10], ["geç", 9], ["alacak", 13], ["odeme", 9], ["iade", 10, 0]], 0, [8], -21],
++  "4l geç işaret, satışın parasından alınmış 1.000 sonradan alınan paraya karışmaz": [[["satis", 5], ["tahsilat", 13], ["geç", 9], ["tahsilat", 13], ["iade", 1, 0]], 0, [8], -21],
+   "4c geç işaret, para ve iade ödemeden sonra": [[["geç", 12], ["tahsilat", 9], ["satis", 10], ["iade", 6, 0], ["gider", 19]], 0, [3, 19], 4],
+ };
+ 
+-- 
+2.43.0
+
+
+From 66a2ddb269c0c8a571ecaa4671b9116b842c57c2 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 06:59:51 +0000
+Subject: [PATCH 10/10] =?UTF-8?q?P4=20d=C3=BCzeltme:=20ge=C3=A7=20i=C5=9Fa?=
+ =?UTF-8?q?retin=20iki=20s=C4=B1n=C4=B1r=20=C3=B6rne=C4=9Fi=20testte=20(1.?=
+ =?UTF-8?q?4)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EhegDsZ9cjE9bBQTjjePDb
+---
+ test/gider-iade-257.test.mjs | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/test/gider-iade-257.test.mjs b/test/gider-iade-257.test.mjs
+index 410df947f..1e200da90 100644
+--- a/test/gider-iade-257.test.mjs
++++ b/test/gider-iade-257.test.mjs
+@@ -78,6 +78,7 @@ const DIZILER = {
+   // 18.000'in 10.000'i satışın parasıdır: ödeme boştaki 8.000'i alır, kalan 1.000'i sonraki alacağı kapatmıştır; satışın iadesi onunla dönmez.
+   "4k geç işaret, boştaki parayı almış, artanı sonraki alacağa gitmiş": [[["tahsilat", 18], ["satis", 10], ["geç", 9], ["alacak", 13], ["odeme", 9], ["iade", 10, 0]], 0, [8], -21],
+   "4l geç işaret, satışın parasından alınmış 1.000 sonradan alınan paraya karışmaz": [[["satis", 5], ["tahsilat", 13], ["geç", 9], ["tahsilat", 13], ["iade", 1, 0]], 0, [8], -21],
++  "4m geç işaret, iadesi hiçbir borcu yeniden açmamış satış, sonra alacak": [[["satis", 3], ["geç", 9], ["odeme", 11], ["iade", 3, 0], ["alacak", 8]], 0, [1], 11],
+   "4c geç işaret, para ve iade ödemeden sonra": [[["geç", 12], ["tahsilat", 9], ["satis", 10], ["iade", 6, 0], ["gider", 19]], 0, [3, 19], 4],
+ };
+ 
+-- 
+2.43.0
+
