@@ -2212,7 +2212,9 @@ function assemble(input, side, net) {
     }
     const extra = {};
     const open = debts.reduce((sum, debt) => sum + Math.max(0, debt.left), 0);
-    spread(Math.max(0, unplanned - open), () => true, (type, amount) => add(extra, SHARE_FIELD[type], amount));
+    // Önce kartın kendi tahsilatı (kartın hesabında zaten sayılı): eski sürümün Alacak Yaz / alış kadar da kestiği kartta aynı pay ikinci kez düşmez.
+    const unpaid = spread(Math.max(0, unplanned - open), row => row.c.payer.line?.planId === card.planId, (type, amount) => add(extra, SHARE_FIELD[type], amount));
+    spread(unpaid, () => true, (type, amount) => add(extra, SHARE_FIELD[type], amount));
     return Object.keys(extra).length ? { ...extra, ...(bare ? { shown: true } : {}) } : null;
   };
   const installments = new Map();
