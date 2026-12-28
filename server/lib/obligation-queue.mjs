@@ -1755,6 +1755,24 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     if (money.length && item.left > 0) meet(item, lists, money);
     if (item.left > 0) listFor(item, true).push(item);
   };
+  // 2.5.7 (S-256-10 = A, S151 = B): stoktan iade kartı küçülttüyse (stockCuts) o pay kartın bıraktığı borcu kapatır, kartın kalan taksitini ödemez. Borcun vadesi taksitten sonraysa vade sırası taksiti
+  // kapatıyor, kart "Tamamlandı" görünürken borç kendi vadesiyle açık kalıyordu. Borç taksitten önce sıradaysa (vadesiz) sıra zaten borçtadır.
+  const stockCutLeft = new Map(); // `iade|kart` → kalan pay (kuruş)
+  const toShrunkDebt = (item, planId) => {
+    const cut = item.line?.origin === "stock" ? input.stockCuts?.get(item.line.sourceId)?.[planId] : 0;
+    if (!(cut > 0)) return;
+    const key = `${item.line.sourceId}|${planId}`;
+    let left = stockCutLeft.get(key) ?? cents(cut);
+    const card = cards.get(planId);
+    const own = [...new Set([...(card?.consumedFrom || []).map(row => row.target), ...[...(card?.measure?.set || [])].sort(s2)])];
+    for (const debt of own) {
+      const take = Math.min(item.left, left, debt.left);
+      if (!(take > 0) || (mode === "side" && debt.linkedOnly)) continue;
+      close(debt, item, take, item.lockFreed ? "locked" : "auto", item.born > debt.born ? item.born : debt.born);
+      left -= take;
+    }
+    stockCutLeft.set(key, left);
+  };
   function meet(item, lists, against) {
     if (against.length) {
       if (mode === "net" && item.due && item.sign < 0) against.sort((a, b) => (isPurchaseReturn(a) === isPurchaseReturn(b) ? s2(a, b) : isPurchaseReturn(a) ? -1 : 1));
@@ -1764,6 +1782,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
         if (mode === "side" && other.linkedOnly) continue;
         // Açık iade kalemini (implicitRefunds) yalnız bağsız para kapatır.
         if ((item.kind === "pseudo" && !(other.kind === "payment" && (other.line?.origin === "account" || other.line?.origin === "cheque"))) || (other.kind === "pseudo" && !(item.kind === "payment" && (item.line?.origin === "account" || item.line?.origin === "cheque")))) continue;
+        if (other.kind === "installment") toShrunkDebt(item, other.planId);
         const take = Math.min(item.left, other.left);
         if (!(take > 0)) continue;
         // Kapanan: fatura durumunda yükümlülük, net görünümde borç (+) kalemi; kapatan öbürü.
