@@ -1,6 +1,6 @@
 // 2.5.7 P5 — Küçük görünüm maddeleri (plan §4).
 //   D13  Vergi Ödemesi'nde "Diğer Vergi"nin yanında 360 toplamı "Ödenecek" diye yazılmaz · D15 Kasa'daki Vergi Ödemesi satırında ✎ yok (sunucu tax: true) · D17 sayfa düğmesi tablodaki
-//   sayıyı yazar.
+//   sayıyı yazar · 2.4 dövizli faturada kapatılmış kartın onay cümlesi sunucunun yaptığını söyler.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { after, before, describe, it } from "node:test";
@@ -54,5 +54,28 @@ describe("2.5.7 — küçük görünüm maddeleri", () => {
     assert.equal(satirlar.length, 3, "tablodaki kayıt");
     assert.equal(meta(sayfa), "3 kayıt (1 yeni)");
     assert.equal(meta({ rowCount: 2, recordCount: 0, linked: true }), "2 kayıt · Sheets'e bağlı");
+  });
+
+  it("2.4: dövizli faturada kur değişince pencere 'kart kapalı kalır' demez (sunucu kartı yeniden kurar); kur aynıysa der", async () => {
+    const ortam = { payBody: form => ({ cash: [], cheques: [], ...form.pay }), amountNum: Number };
+    const { planKeyOf, closedPlanStays } = parca("hof-invoices.js", "  const planKeyOf = ", "< 0.005;", "planKeyOf, closedPlanStays", ortam);
+    const tutar = /^ {6}modifyPayable: modify\?\.(\w+),$/m.exec(kaynak("hof-invoices.js"))[1];
+    const cari = (await must("cari", api.post(`${W}/accounts`, { name: "Dövizli Müşteri", type: "customer" }))).id;
+    const govde = rate => ({ kind: "sale", accountId: cari, issueDate: "2026-10-08", currency: "USD", rate, lines: [{ name: "Hizmet", qty: 1, unitPrice: 1000, vatRate: 20, discountRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "installments", installments: { count: 3, firstDue: "2026-11-08", everyMonths: 1 } }, force: true });
+    const { id } = await must("fatura", api.post(`${W}/invoices`, govde("41,2345")));
+    const oku = () => must("belge", api.get(`${W}/invoices/${id}`));
+    const kart = (await oku()).planId;
+    await must("Kartı Kapat", api.put(`${W}/plans/${kart}`, { status: "closed", closeRemaining: (await must("kart", api.get(`${W}/plans/${kart}`))).totals.remaining }));
+    const sonuc = [];
+    for (const rate of ["41,2345", "42"]) {
+      const form = { issueDate: "2026-10-08", account: { id: cari }, pay: { rest: "installments", installments: { count: 3, firstDue: "2026-11-08", everyMonths: 1 } }, modifyPlanClosed: true, modifyPayable: (await oku())[tutar] };
+      form.modifyPlanBefore = planKeyOf(form);
+      const hesap = await must("hesap", api.post(`${W}/invoices/calc`, { ...govde(rate), modifyId: id }));
+      const pencere = closedPlanStays(form, hesap);
+      await must("düzenle", api.post(`${W}/invoices/${id}/edit`, govde(rate)));
+      const { planId } = await oku();
+      sonuc.push([rate, pencere, planId === kart && (await must("kart", api.get(`${W}/plans/${planId}`))).status === "closed"]);
+    }
+    assert.deepEqual(sonuc, [["41,2345", true, true], ["42", false, false]], "[kur, pencerenin dediği, sunucunun yaptığı]");
   });
 });
