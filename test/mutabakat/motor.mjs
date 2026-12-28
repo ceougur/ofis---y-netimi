@@ -885,8 +885,8 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
   // 2.5.7 (S-256-10 = A): kartın ölçüsü gösterilen Kalan'ıdır, tek kartta da; stok iadesinde kesinti iadenin tutarını (limit) aşmaz.
   // before: ölçünün iadeden ÖNCE okunmuş hâli (stok iadesi). Kart küçülünce kesilen borç kart dışı kalır ve kart seçilmeden alınan parayı kendine çeker; ölçü iadeden SONRA okunursa kartın
   // tahsil edilmiş kısmı eksik görünür ve model kartı fazla keser (Uzun Doğrulama 2.5.5, tohum 4 işlem 2304).
-  async function trimCovers(accountId, { closed = true, before = null, limit = Infinity } = {}) {
-    const cards = [...M.plans.entries()].filter(([, p]) => p.accountId === accountId && p.covers && !p.invoiceId && (p.status === "active" || (closed && p.status === "closed")));
+  async function trimCovers(accountId, { closed = true, before = null, limit = Infinity, only = () => true } = {}) {
+    const cards = [...M.plans.entries()].filter(([, p]) => p.accountId === accountId && only(p) && p.covers && !p.invoiceId && (p.status === "active" || (closed && p.status === "closed")));
     const shown = cards.length ? before || await shownPlans(accountId) : new Map();
     const cuts = coverCuts(cards, closedOf(shown), M.cari.get(accountId), limit);
     for (const [p, cut] of cuts) p.total -= cut;
@@ -938,16 +938,22 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
   // kart 500: 400 silinince 500 kalır · 900 → 600 olunca 600 · 800 + 100'den 800 silinince 100). Tek kartta ve carinin başka kartı yokken sayı modelden, kuruşu kuruşuna. Başka kart varsa "kalan borç"
   // öbür kartların borcu dışında kalandır ve paranın hangi borca gittiğine bağlıdır (dağılımın kendisi cari kâhininde); programın sayısı ancak debtCutSettled'ın BÜTÜN şartlarını sağlıyorsa benimsenir ve
   // SAYILIR (report.coverDebt.adopted, ders 62). gone: borç cariden tümüyle kalktı (silindi, Alacak'a çevrildi) → kalanı 0 olan kart kapanır.
+  // Borç kartın içinde mi (kart açılırken var olan borçları alır): borç karttan önce yazılmış VE karttan geç tarihli değilse "evet", ikisi de değilse "hayir" (kart o borç yüzünden küçülmez; tohum 6 işlem 379),
+  // yazım sırası ile tarih çelişiyorsa (geriye tarihli borç, ileri tarihli borç) dağılıma bağlıdır: "belki" → programın sayısı yalnız sınırlar içinde benimsenir. madeAt: işlem sırası (ana döngü yazar).
+  const holds = (e, p) => {
+    const [written, dated] = [(e.madeAt ?? 0) <= (p.madeAt ?? 0), e.date <= p.registeredOn];
+    return written && dated ? "evet" : written || dated ? "belki" : "hayir";
+  };
   const debtCovers = async e => (e.kind === "debt" && [...M.plans.values()].some(p => p.accountId === e.accountId && p.covers && !p.invoiceId && ["active", "closed"].includes(p.status)) ? shownPlans(e.accountId) : null);
   async function settleDebt(e, before, decrease, gone) {
     const accountId = e.accountId;
     if (!before || !(decrease > 0)) return null;
     const cards = [...M.plans.entries()].filter(([, p]) => p.accountId === accountId && p.covers && !p.invoiceId && (p.status === "active" || p.status === "closed"));
     const was = new Map(cards.map(([, p]) => [p, p.total]));
-    await trimCovers(accountId, { before, limit: decrease });
+    await trimCovers(accountId, { before, limit: decrease, only: p => holds(e, p) === "evet" });
     const { plans, ledger } = (await api("GET", `/api/workspace/accounts/${accountId}`)).data;
     const shown = new Map(plans.map(row => [row.id, { total: centsOf(row.totals.total), left: centsOf(row.totals.remaining), status: row.status }]));
-    const rows = cards.map(([id, p]) => ({ p, was: was.get(p), model: p.total, now: shown.get(id)?.total ?? p.total, paid: p.paid, held: e.date <= p.registeredOn, at: ledger.findIndex(line => line.planId === id && line.kind === "plan") }));
+    const rows = cards.map(([id, p]) => ({ p, was: was.get(p), model: p.total, now: shown.get(id)?.total ?? p.total, paid: p.paid, held: holds(e, p) !== "hayir", at: ledger.findIndex(line => line.planId === id && line.kind === "plan") }));
     const exact = rows.every(row => row.now === row.model);
     if (rows.some(row => row.now < row.was || row.model < row.was)) report.coverDebt[cards.length > 1 || !exact ? "cut" : "single"] += 1;
     if (!exact) {
@@ -961,13 +967,13 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
     // Kesinti gerekirken hiç yapılmaması modelin tek kartlık ölçüsünden kaçar (2.5.6'nın davranışı): silmeden önce bakiyeye sığan kartlar sonra sığmıyorsa borcu taşıyan kartın kesilecek payı kalmamış olmalı.
     const total = list => [...list].reduce((sum, row) => sum + row.left, 0);
     const over = total(shown.values()) - Math.max(0, M.cari.get(accountId));
-    const spare = cards.reduce((sum, [id, p]) => sum + (e.date <= p.registeredOn ? Math.min(shown.get(id)?.left ?? 0, Math.max(0, p.total - Math.max(0, p.paid))) : 0), 0);
+    const spare = cards.reduce((sum, [id, p]) => sum + (holds(e, p) === "evet" ? Math.min(shown.get(id)?.left ?? 0, Math.max(0, p.total - Math.max(0, p.paid))) : 0), 0);
     const spent = rows.reduce((sum, row) => sum + row.was - row.now, 0);
     if (over > 0 && spare > 0 && spent < decrease && total(before.values()) <= M.cari.get(accountId) + decrease) throw Object.assign(new Error(`borç azalınca kart küçülmedi: kartların Kalan'ı bakiyeyi ${tl(over)} aşıyor (${accountId})`), { unexpected: true });
     const cuts = new Map();
     for (const [id, p] of cards) {
       // Kapanış programın "closed" demesinden değil, şartından: borç kalktı, kartın kendi hesabında kalan 0 (toplam − kendi tahsilatı; fatura iptalindeki ölçünün aynısı, settleCovers) ve kart o borçtan sonra açılmış. Borcu taşımayan kart kapanmaz; taşıyıp taşımadığı dağılıma bağlıysa program okunur.
-      const zero = gone && p.status === "active" && planLeft(p) === 0 && e.date <= p.registeredOn;
+      const zero = gone && p.status === "active" && planLeft(p) === 0 && holds(e, p) !== "hayir";
       const closed = zero && (p.total < was.get(p) || shown.get(id)?.status === "closed");
       if (closed) p.status = "closed";
       if (p.total < was.get(p) || closed) cuts.set(p, { cut: was.get(p) - p.total, closed });
@@ -2741,6 +2747,7 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
       log(`✗ işlem ${i + 1} ${kind}: ${error.message}`);
       if (!error.unexpected) throw error;
     }
+    for (const row of [...M.entries, ...M.plans.values()]) row.madeAt ??= i + 1;
     if ((i + 1) % verifyEvery === 0) {
       const p = await verify(`işlem ${i + 1} (${kind}, ${cur})`);
       if (p.length) { log(`✗ işlem ${i + 1} ${kind}:\n  ${p.join("\n  ")}`); break; }
