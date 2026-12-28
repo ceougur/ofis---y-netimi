@@ -270,9 +270,9 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
 
 ## Açık iş (yalnız güncel; eski blokların TAM metni `docs/GECMIS-KARARLAR.md`, son: "Arşiv 24.12.2026 (2)")
 - DURUM 64 — 2.5.6 (yeni ana ekran) YAYINDA (27.12.2026 09:36 UTC, v2.5.6 = bdec840ff; canlı denetim yeşil; site kılavuzu canlıda, ceougur/destekofis#42). Kayıt: docs/devir/2.5.6-IS-LISTESI.md.
-- SIRADA: (1) 2.5.7'nin KODU GELDİ (28.12.2026; birleşik uç yedek dalı claude/ajan-257-ana). HEDEF: ofisler 4 Ocak 2027 Pazartesi açılmadan yayında. Kalan her iş ANA OTURUMDA (kullanıcı 28.12.2026): eksikler, denetim, testler, depoya alma, GitHub, yayın. Öbür oturuma yeni iş ve düzeltme
-  iletisi YOK, yalnız sorusu yanıtlanır. Ağır denetim 31.12.2026 02:10 TSİ'de (zamanlanmış görev kurulu); sıralı liste docs/devir/2.5.7-IS-LISTESI.md "BÜTÜN PAKETLER GELDİ". WHATSAPP YENİLEMESİ 2.5.8'E (kullanıcı 28.12.2026): 2.5.8 en geç 31.01.2027, yetişmezse yenileme tek başına çıkar (16.02.2027'den ÖNCE
-  yayında; ikinci Meta başvurusu GEREKMEZ). Silineni Kurtarma 2.5.8; (2) büyük yük testi BİTTİ (28.12.2026; docs/devir/2.5.5-DEVAM/SON-ADAY.md madde 22; çok kişili ofiste hız 2.5.8'in ilk işi, S-258-1 = A); (3) eski kayıtlardaki müşteri bilgisi (ayrı gün, ayrıca onay).
+- SIRADA: (1) 2.5.7, limit yenilenince (31.12.2026 02:10 TSİ; zamanlanmış görev kurulu) sürer. KAPSAM (kullanıcı 28.12.2026, AYNEN: "Diğer sürüme bıraktığımız işleride bu sürümde yapacağız. Tüm bulgurlarda bu sürümde yapılacak be yayınlanacak."): 2.5.8'e bırakılan HER iş (çok kişili ofiste hız,
+  Silineni Kurtarma, WhatsApp yenilemesi, kalan bulgular) 2.5.7'de; tek liste docs/devir/2.5.7-IS-LISTESI.md "KAPSAM KARARI". 4 Ocak hedefi bu kapsamla büyük olasılıkla tutmaz; WhatsApp yenilemesi 16.02.2027'den ÖNCE yayında olmalı (ikinci Meta başvurusu GEREKMEZ).
+  DUR VE SOR (kullanıcı 28.12.2026): yeni hata çıkarsa düzeltilmeden sorulur. Bütün iş ANA OTURUMDA; öbür oturuma ileti YOK, yalnız sorusu yanıtlanır. (2) büyük yük testi BİTTİ (docs/devir/2.5.5-DEVAM/SON-ADAY.md madde 22); (3) eski kayıtlardaki müşteri bilgisi (ayrı gün, ayrıca onay).
 - AJAN SAYISI SINIRSIZ (kullanıcı 22.12.2026; aksini söyleyene kadar): birbirini BEKLEMEYEN işlerde alt ajanlar aynı anda başlatılır; sayıyı makinenin yükü belirler (ORTAM
   DENETİMİ, ders 52). Kullanıcıya yanıtlar KISA ("cevapların kısa olsun").
 - YEDEK DALI (kullanıcı 02.12 ve 03.12.2026, AYNEN: "ajanların biten işleri hemen kaydetmesi çok önemli"): her ajan her commit'ten sonra ve iş bitince KENDİ yedek dalına gönderir
