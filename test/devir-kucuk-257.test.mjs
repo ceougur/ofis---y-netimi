@@ -137,13 +137,13 @@ describe("D8 + G8 — geçen yılın belgesine iade", () => {
 
 // İletinin söylediği yol programla yürütülür: yanlış yıl (her zaman Değersiz'in yılı) ya da yanlış tutar (Değersiz'in tamamı) söyleyen ileti bu sınamalardan geçemez.
 describe("G8 — ret iletisinin yolu gerçekten yapılabilir", () => {
-  const hazirla = async (K, tahsilat = 0) => {
+  const hazirla = async (K, tahsilat = 0, adet = 3) => {
     const s = saat("2026-11-01");
     const side = await boot({ now: s.now });
     const company = (await side.api.post("/api/companies", { name: "Yol Şirketi" })).data.company.id;
     const p = islemler(side.api, company);
     const D = await p.cari("Şüpheli Cari");
-    const f = await p.fatura(D, "2026-11-01", 3, acik, { fiyat: 100 });
+    const f = await p.fatura(D, "2026-11-01", adet, acik, { fiyat: 100 });
     s.gun("2026-12-12");
     await p.supheli(D, 300, "2026-12-12");
     s.gun("2026-12-20");
@@ -171,7 +171,7 @@ describe("G8 — ret iletisinin yolu gerçekten yapılabilir", () => {
       const ret = await iade(2);
       assert.deepEqual([ret.durum, ret.kod, ret.bakiye], [409, "doubtful-writeoff-balance", 10_000]);
       assert.doesNotMatch(ret.ileti, /yılını açıp/);
-      assert.match(ret.ileti, /2026 yılının devri artık yenilenemez \(son devir 2027 yılına ait\), düzeltme kaydı girin: önce cari kartında Borç Yaz ile 100,00 TL yazın, sonra iadeyi kaydedin\. Hiçbir şey/);
+      assert.match(ret.ileti, /2026 yılının devri artık yenilenemez \(son devir 2027 yılına ait\), düzeltme kaydı girin: önce cari kartında Borç Yaz ile 100,00 TL yazın, sonra iadeyi kaydedin\. Daha önce de düzeltme yazdıysanız .* Hiçbir şey kaydedilmedi\./);
       await p.kayit(D, "debt", 100, gun);
       const son = await iade(2);
       assert.deepEqual([son.durum, son.bakiye], [200, 0]);
@@ -194,6 +194,38 @@ describe("G8 — ret iletisinin yolu gerçekten yapılabilir", () => {
       await side.server.close();
     }
   }, { timeout: 60_000 });
+  // Program hangi Borç Yaz'ın düzeltme olduğunu bilemez: iletideki kural (toplamın sınırı Değersiz tutarı, aşan kısım Alacak Yaz) elle izlenir. ÖNCEKİ HÂLİNDE KIRMIZI: kural iletide yok, müşterinin 100 alacağı kaybolur (bakiye 0).
+  for (const [bolunus, tahsilat, borcu, alacagi] of [[[3], 100, 300, 100], [[2, 1], 100, 300, 100], [[1, 1, 1], 100, 300, 100], [[2, 1, 1], 200, 500, 300]]) {
+    it(`iade ${bolunus.map(n => n * 100).join(" + ")}: iletiyi izleyen kullanıcı Değersiz'siz hesaba varır (${tahsilat} alacaklı)`, async () => {
+      const { side, p, D, gun, iade } = await hazirla(["2026-12-31", "2027-12-31"], tahsilat, bolunus.reduce((a, b) => a + b));
+      const kurus = metin => Math.round(Number(metin.replaceAll(".", "").replace(",", ".")) * 100);
+      let [borc, alacak] = [0, 0];
+      const alacakYaz = async tutar => {
+        await p.kayit(D, "credit", tutar / 100, gun);
+        alacak += tutar;
+      };
+      try {
+        for (const qty of bolunus) {
+          const ret = await iade(qty);
+          assert.equal(ret.durum, 409);
+          const yaz = kurus(/Borç Yaz ile ([\d.,]+) TL yazın/.exec(ret.ileti)[1]);
+          await p.kayit(D, "debt", yaz / 100, gun);
+          borc += yaz;
+          assert.equal((await iade(qty)).durum, 200);
+          const artan = /ardından Alacak Yaz ile ([\d.,]+) TL yazın/.exec(ret.ileti);
+          if (artan) await alacakYaz(kurus(artan[1]));
+          const kural = /Daha önce de düzeltme yazdıysanız Borç Yaz düzeltmelerinin toplamı Değersiz Alacak tutarını \(([\d.,]+) TL\) aşmaz: aşan kısmın henüz yazmadığınız bölümünü iadeden sonra Alacak Yaz ile yazın/.exec(ret.ileti);
+          assert.ok(kural, ret.ileti);
+          const kalan = borc - kurus(kural[1]) - alacak;
+          if (borc > yaz && kalan > 0) await alacakYaz(kalan);
+        }
+        assert.deepEqual([(await p.oku(D)).bakiye, borc, alacak], [-tahsilat, borcu, alacagi].map(tutar => tutar * 100));
+        await p.mutabakat(`iade ${bolunus.join(" + ")}`);
+      } finally {
+        await side.server.close();
+      }
+    }, { timeout: 60_000 });
+  }
   it("son devrin arşivindeki satırda Devri Yenile o devrin yılıyla; önceki yılın satırı açık düzeltme oturumunda da yenilenemez", async () => {
     const { side, company, p, iade } = await hazirla(["2027-12-31"]);
     try {

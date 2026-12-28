@@ -947,7 +947,9 @@ export function writeOffBalanceGuard(store, party, { action = "cancel", kind = "
         const fix = renewable
           ? `yönetici Yönetim › Yıl Sonu Devri'nde Devri Yenile ile ${year} yılını açıp Değersiz Alacak satırını silsin (${WRITEOFF_FIX_WHERE}) ve yenilemeyi bitirsin, sonra ${words.then}`
           : `${year} yılının devri artık yenilenemez (son devir ${lastYear} yılına ait), düzeltme kaydı girin: önce cari kartında Borç Yaz ile ${tl(-after)} yazın, sonra ${words.then}` +
-            (extra > 0 ? `; ardından Alacak Yaz ile ${tl(extra)} yazın (carinin ${tl(extra)} alacağı kalır)` : "");
+            (extra > 0 ? `; ardından Alacak Yaz ile ${tl(extra)} yazın (carinin ${tl(extra)} alacağı kalır)` : "") +
+            // Önceki Borç Yaz'lardan hangisinin düzeltme olduğu kayıttan bilinemez: parça parça iadede toplam sınırı kullanıcıya söylenir, yoksa Değersiz'i aşan alacağı kaybolurdu.
+            `. Daha önce de düzeltme yazdıysanız Borç Yaz düzeltmelerinin toplamı Değersiz Alacak tutarını (${tl(total)}) aşmaz: aşan kısmın henüz yazmadığınız bölümünü ${words.act} sonra Alacak Yaz ile yazın`;
         throw new HttpError(
           409,
           `${words.what}: bu carinin ${dayText(last.date)} tarihli ${tl(last.minor)} Değersiz Alacak satırı${many} devredilmiş yılda (${year} arşivinde); ${words.act} sonra cari ${tl(-after)} alacaklı (eksi bakiye) olurdu. ` +
