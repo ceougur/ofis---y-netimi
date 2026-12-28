@@ -126,9 +126,8 @@ function timelineOf(store, itemId, context) {
     const traces = store.all("SELECT type, created_at AS at, payload_json AS payload FROM audit_events WHERE entity_id = ? AND type IN ('stock.in', 'stock.return', 'stock.move.updated') ORDER BY rowid", move.id).map(row => ({ ...row, payload: parse(row.payload) }));
     const written = traces.find(row => row.type === "stock.in");
     const marks = traces.map(row => row.payload.cardPrice);
-    // Kartı giriş değil sonraki düzeltmesi yazdıysa (fiyatsız girişe sonradan yazılan fiyat) olay o düzeltmenin anındadır. İade olarak açılıp alışa çevrilen hareket karta hiç yazmamıştır.
-    const event = { kind: "document", id: move.id, at: traces.find(row => row.payload.cardPrice === true)?.at || written?.at || move.at, price: price4(move.price), day: move.day, sure: marks.includes(true), edited: traces.some(row => row.type === "stock.move.updated") };
-    if (!event.sure && traces.some(row => row.type === "stock.return")) continue;
+    const event = { kind: "document", id: move.id, at: written?.at || move.at, price: price4(move.price), day: move.day, sure: marks.includes(true), edited: traces.some(row => row.type === "stock.move.updated") };
+    if (!event.sure && traces.some(row => row.type === "stock.return")) continue; // iade olarak açılıp alışa çevrilen hareket karta hiç yazmamıştır
     if (written && !event.sure) {
       const entered = Number(written.payload.unitPrice) || 0;
       if (marks.includes(false) || !(entered > 0)) continue;
@@ -267,7 +266,7 @@ export function latePricesOf(store, K) {
     // Ondan sonra elle ya da Excel'den fiyat yazıldıysa belge kartta bir daha görünmez.
     const last = timelineOf(store, itemId, context).events.findLast(event => event.kind === "manual" || event.late || event.day <= K);
     if (last?.kind !== "document") continue;
-    // Aralık'ta girilip silinen (iadeye çevrilen), Ocak'ta geri gelen giriş: sırası kesim gününden önce, ama kartı Ocak'ta yazdı — yeni yılın her alışından önce sayılır.
+    // Aralık girişi, ama kartı Ocak'ta yazdı (silinmiş ya da iadeye çevrilmişken geri geldi, fiyatı sonradan yazıldı): yeni yılın her alışından önce sayılır.
     if (localDayOf(last.at) > K) out[itemId] = { at: last.at, price: last.price };
     else if (context.history && store.get("SELECT 1 AS found FROM stock_price_history WHERE item_id = ? AND changed_at >= ? AND ABS(new_price - ?) < 0.00005", itemId, since, last.price)) out[itemId] = { at: since, price: last.price };
   }
