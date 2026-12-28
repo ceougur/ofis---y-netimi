@@ -26,6 +26,8 @@ kural ve güncel durum yazılır; olay, gerekçe, alıntının tamamı ve kapana
   yürüt (kişi gir → cari → taksit → tahsilat → kasa → rapor). Mantık boşluğu (bağsız kayıt, çift cari, eşleşmeyen
   isim, boşa düşen kart, eksik yol) yakalanmadan "bitti" denmez.
 - Yanıt vermeden önce koddan doğrula; hafızadan anlatma. Ekran görüntüsüyle kanıtla.
+- SAYI KURALI (kullanıcı, 28.12.2026, AYNEN: "hesap hatası, rakam hatası, yanlış yere yada kişiye işleme durumları asla kabul edilemez"): böyle bulgu "seyrek", "eskiden de vardı" ya da DÜŞÜK diye baş mimarca
+  bilinen sınır yapılmaz, sonraki sürüme atılmaz; düzeltilir. Düzeltme başka sayıyı bozuyorsa girmez, kullanıcıya örnekle sorulur ve BEKLENİR; istisna yalnız kullanıcının o konu için verdiği açık karardır.
 
 ## Test kuralı (kullanıcı kararları, 2.0.7'den beri)
 - Teknik testler (birim, API, ekran açılıyor mu) yeterli değildir. Her sürümde **iş akışı testleri** de koşulur: gerçek kullanıcı senaryosu, sıfırdan, arayüzden,
