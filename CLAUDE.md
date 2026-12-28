@@ -289,6 +289,8 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
 - DÖNGÜ FRENİ (kullanıcı 21.12.2026, AYNEN: "kısır döngüye giriyor gibiyiz. sürekli gerileme vs oluyor farkındamısın"): (1) para çekirdeğine dokunan HER düzeltme turundan sonra ana
   oturum o turun ağacında BİR tam `npm test` koşar, sonraki tur ancak o yeşilse başlar; (2) aile başına tur tavanı: bir aile ikinci düzeltme turundan sonra hâlâ kırmızıysa yeni tur
   AÇILMAZ, nedeni kullanıcıya yazılır, fren sorusu sorulur ve BEKLENİR (ders 46 / 53); (3) bekleme zinciri kurulmaz: kâhin ya da ölçüm doğrulaması koda dokunmayan ajanı bekletmez.
+- BULGU ÖNCE SORULUR (kullanıcı 28.12.2026, AYNEN: "Bir sorunu yada bulguyu yapmadan önce bana sor, 3 şık ver, birisi önerin olsun diğeride uç nokta ise uç nokta olsun. Bende buna göre karar vereyim"): sorun / bulgu düzeltilmeden ÖNCE
+  sorulur, yanıt BEKLENİR: günlük işten örnek + 3 şık; biri ÖNERİ, konu uç noktaysa biri "Uç nokta, böyle kalsın". Birden çok bulgu tek iletide toplanır. Bulgularda ÖNERİYİ UYGULA ve 5 DK YETKİSİ geçmez; aşağıdaki satırın "düzeltir" sözü onaydan sonrası içindir.
 - BULGU DÜZELTMELERİ ANA OTURUMDA (kullanıcı 21.12.2026, AYNEN: "çıkan bulgu ve düzeltmeleri ana oturumda kendin yap gerçekten bir hataysa"): düzeltme ajanı açılmaz; ana oturum
   YALNIZ yeniden ürettiği ve karara / beklenen davranışa aykırı bulguyu düzeltir; önceden var olan anlam, tasarım tercihi ya da iyileştirme önerisi düzeltilmez (iş listesi B /
   SONRAKİ SÜRÜME, gerekçesi kullanıcıya yazılır). KAPSAM (BAŞ MİMAR YORUMU, kullanıcıya gösterildi): 2.5.3'ün bütün bulguları; 2.5.4 planı da böyle. Dar kontrol yine YENİ ajan; para / kapama kuralı sorusu (ders 43) sorulur.
