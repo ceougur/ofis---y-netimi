@@ -1106,7 +1106,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   //     bütün kartlar; iade faturasında (originalId: asıl fatura) yalnız o faturayı taşıyan kart. Öbür kartlar iadeden artan avansla ödenir (2B-S3 = A), bugünkü kalanlarıyla ölçülür.
   //   limit: iadenin kalan tutarı (kendi kartı ve kapsayan kartı kestikten sonra) — kesinti onu aşmaz.
   //   Asıl fatura dışında borç da taşıyan kartta iadeden sonraki dağılım bugünkü gibi kalır (S244 = C: kartın kendi hesabı, S-C5C-4 = A).
-  function trimCovers(accountId, user, note = "", { closed = true, keep = [], keepShare = {}, returnId = "", originalId = "", limit = Infinity } = {}) {
+  function trimCovers(accountId, user, note = "", { closed = true, keep = [], keepShare = {}, returnId = "", originalId = "", limit = Infinity, beside = false } = {}) {
     const account = accounts()?.detail ? accounts().detail(accountId, user, { withRemaining: false }) : null;
     if (!account) return [];
     const kept = new Set(keep);
@@ -1119,6 +1119,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     let queue;
     let room = limit;
     const covering = [];
+    const besideIds = [];
     for (const plan of account.plans || []) {
       if (plan.status === "closed" && !closed) continue;
       if (kept.has(plan.id)) {
@@ -1130,6 +1131,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       }
       const row = store.get("SELECT covers_balance AS c, total, status, close_rule AS closeRule, created_at AS createdAt, invoice_id AS invoiceId FROM plans WHERE id = ?", plan.id);
       if (!shrinkable(row)) continue;
+      if (beside && !(row?.c && !row.invoiceId)) besideIds.push(plan.id);
       // v2.0.24: faturanın kendi kartı faturanın açığını izler (iade faturasıyla küçülür); bakiyeye göre kırpılmaz.
       if (row?.c && !row.invoiceId && !pastOwnCard(plan.id, accountId)) covering.push({ id: plan.id, name: plan.name, total: Number(row.total) || 0, createdAt: row.createdAt, left: Math.min(Number(row.total) || 0, leftOf(plan)) });
     }
@@ -1165,7 +1167,13 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       }
     }
     const covered = covering.reduce((sum, plan) => roundMoney(sum + plan.left), 0);
-    let excess = Math.min(room, roundMoney(covered - Math.max(0, (Number(account.totals?.balance) || 0) - keptShown)));
+    // beside (2.5.7, fatura iptali): carinin kendi borcunu yazan öbür kartlarının (Yeni Borç, taksitli fatura) gösterilen Kalan'ı da bakiyenin içindedir; kapsayan karta kalan ondan sonrasıdır.
+    let besideShown = 0;
+    if (covering.length && besideIds.length) {
+      const view = queueByLedger(accountId, account.ledger);
+      for (const plan of account.plans || []) if (besideIds.includes(plan.id)) besideShown = roundMoney(besideShown + Math.max(0, (view && shownTotalsOf(plan, view)?.remaining) ?? leftOf(plan)));
+    }
+    let excess = Math.min(room, roundMoney(covered - Math.max(0, (Number(account.totals?.balance) || 0) - keptShown - besideShown)));
     const changedPlans = [];
     for (const plan of covering.sort((a, b) => Number(Boolean(b.own)) - Number(Boolean(a.own)) || (a.createdAt < b.createdAt ? 1 : -1))) {
       const over = roundMoney(Math.min(Math.max(0, excess), plan.left));
@@ -2456,7 +2464,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       const own = store.get("SELECT 1 AS found FROM plans WHERE id = ? AND account_id = ? AND deleted_at IS NULL AND status = 'active' AND covers_balance = 1 AND invoice_id = ''", planId, accountId);
       if (own && closeForInvoice(user, planId, { reason: "cover-invoice-cancelled", note })) changedIds.push(planId);
     }
-    for (const plan of trimCovers(accountId, user, note || "Fatura iptali", { closed: false })) {
+    for (const plan of trimCovers(accountId, user, note || "Fatura iptali", { closed: false, beside: true })) {
       if (!changedIds.includes(plan.id)) changedIds.push(plan.id);
       if (leftOf(plan.id) <= 0.005) closeForInvoice(user, plan.id, { reason: "cover-invoice-cancelled", note });
     }

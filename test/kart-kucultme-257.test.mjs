@@ -6,7 +6,7 @@
 //   TAMAMINI geri ekleyen S2'yi geçer, NAKIT'te düşer (Gecikmiş 600) · Kalan'ı bakiyeye eşitleyen tek kartlıları geçer, iki kartlılarda düşer.
 import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
-import { DEVIR_GUNU, OCAK, SUBAT, alis, borcKarti, borcYaz, cek, fatura, faturaya, g, iade, karsiliksiz, karttan, kos, parcaliFatura, tahsilat, taksitliFatura } from "./fixtures/ikiz-255-ortak.mjs";
+import { DEVIR_GUNU, OCAK, SUBAT, alis, borcKarti, borcYaz, cek, fatura, faturaya, g, iade, karsiliksiz, kart, karttan, kos, parcaliFatura, tahsilat, taksitliFatura } from "./fixtures/ikiz-255-ortak.mjs";
 
 const bos = { cash: [], cheques: [], endorse: [] };
 const kalem = tutar => ({ name: "Hizmet", qty: tutar / 10, unitPrice: 10, discountRate: 0, vatRate: 0 });
@@ -57,6 +57,8 @@ const H = {
   "1.7 iade 100, sonra iade düzenlenip 200": { adim: ikiBorc([iade("15.09", 0, 100), iadeDuzenle("16.09", 0, 0, "15.09", 200)]), bekle: [900, 900, [400, 0, 0, 0, 0, 400, [100, 300]], [500, 0, 0, 0, 0, 500, [250, 250]]] },
   "1.7 çek 200, iade 100, çek karşılıksız": { adim: ikiBorc([cek("14.09", 200, "10.10"), iade("15.09", 0, 100), karsiliksiz("11.10", 0)]), bekle: [1000, 1000, [500, 0, 0, 0, 0, 500, [200, 300]], [500, 0, 0, 0, 0, 500, [250, 250]]] },
   "1.7 NAKIT: iadenin parası geri verildi, taksitli kart küçülmedi": { adim: [parcaliFatura("01.09", 300, "01.09"), pesinTaksitli("02.09", 1000, 400, 2, "01.11"), borcKarti("13.09", "13.09", 300, 2, "12.11"), nakitIade("15.09", 1, 200)], bekle: [900, 900, [600, 0, 0, 0, 0, 600, [300, 300]], [300, 0, 0, 0, 0, 300, [150, 150]]] },
+  // Yanında Yeni Borç kartı varken iptal: bakiyenin 200'ü o kartın Kalan'ı, kapsayan karta 200 kalır (önceden 200 + 400 gösteriliyordu; bakiye 400).
+  "Yeni Borç kartı 600 (400'ü alınmış) ve 500'lük Mevcut Borç kartı, 300'lük fatura iptal": { adim: [kart("02.09", 1, 600, "01.12"), tahsilat("03.09", 400), fatura("04.09", 300, "20.12"), borcYaz("05.09", 200), borcKarti("06.09", "06.09", 500, 1, "15.12"), iptal("07.09", 0)], bekle: [400, 400, [600, 400, 0, 0, 0, 200, [200]], [200, 0, 0, 0, 0, 200, [200]]] },
   "A38 önceden 200 ödenmiş taksitli, Alacak Yaz 100, iade 500": { adim: [taksitliFatura("02.09", 600, 2, "01.11"), karttan("03.09", 0, 200), parcaliFatura("06.09", 500, "05.12"), borcKarti("13.09", "13.09", 500, 2, "12.11"), alacakYaz("13.09", 100), iade("15.09", 0, 500)], bekle: [300, 300, [200, 200, 0, 0, 0, 0, [0]], [500, 100, 0, 100, 0, 300, [150, 150]]] },
   "A38 Alacak Yaz'sız": { adim: [taksitliFatura("02.09", 600, 2, "01.11"), karttan("03.09", 0, 200), parcaliFatura("06.09", 500, "05.12"), borcKarti("13.09", "13.09", 500, 2, "12.11"), iade("15.09", 0, 500)], bekle: [400, 400, [200, 200, 0, 0, 0, 0, [0]], [500, 100, 0, 0, 0, 400, [150, 250]]] },
   "A39 Alacak Yaz 100, iade 100": { adim: tekKart([alacakYaz("10.09", 100), iade("15.09", 0, 100)]), bekle: [400, 400, [500, 0, 0, 100, 0, 400, [100, 300]]] },
