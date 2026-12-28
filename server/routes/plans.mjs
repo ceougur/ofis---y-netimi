@@ -2461,31 +2461,60 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     }
     return changedIds;
   }
-  // 2.5.7 (A28; S-256-7 = A): taksitlendirilmiş Borç Yaz azaltılınca / silinince onu içine almış Mevcut Borç kartı da küçülür — faturanın Düzenle'siyle aynı yol (S241 = A, S234-c): kartın o borçtan
-  // taşıdığı payın azalışı kadar, vadesi en önce gelen açık taksitten (shrinkPlan, 2B-S3 = A); borçtan büyük kalan kart iadedeki gibi kırpılır (trimCovers). Silinen borçla kalanı biten kart faturanın
-  // iptalindeki gibi kapanır (S206 = A). Borç artınca kart büyümez (S242 = A). debtCovers yazımdan ÖNCE okunur; borcu taşıyan kart yoksa null.
+  // 2.5.7 (A28; S-256-7 = A): taksitlendirilmiş Borç Yaz azaltılınca / silinince onu içine almış Mevcut Borç kartı, kart açılırken var olan borçların yetmediği kadar küçülür: vadesi en önce gelen açık
+  // taksitten (shrinkPlan, 2B-S3 = A); carinin borcundan büyük kalan kart iadedeki gibi kırpılır (trimCovers). Kartın yerine geçecek borç varsa kart durur (600 + 400'e 500'lük kart: 400 silinince
+  // 500). Kalanı biten kart faturanın iptalindeki gibi kapanır (S206 = A). Borç artınca kart büyümez (S242 = A). debtCovers yazımdan ÖNCE okunur; borcu taşıyan kart yoksa null.
+  const coverageNow = (accountId, user) => {
+    const account = accounts()?.detail?.(accountId, user, { withRemaining: false });
+    return account ? queueByLedger(accountId, account.ledger)?.coverage : null;
+  };
+  const taken = row => roundMoney(Object.values(row?.takes || {}).reduce((sum, value) => sum + value, 0));
   function debtCovers(accountId, entryId, user) {
     if (!hasShrinkableCover(accountId)) return null;
-    const account = accounts()?.detail?.(accountId, user, { withRemaining: false });
-    const coverage = account ? queueByLedger(accountId, account.ledger)?.coverage : null;
     const out = new Map();
-    for (const [planId, row] of coverage || []) if (row.takes?.[`line:${entryId}`] > 0.005 || row.debts?.includes(`line:${entryId}`)) out.set(planId, row.takes?.[`line:${entryId}`] || 0);
+    for (const [planId, row] of coverageNow(accountId, user) || []) if (row.takes?.[`line:${entryId}`] > 0.005 || row.debts?.includes(`line:${entryId}`)) out.set(planId, taken(row));
     return out.size ? out : null;
   }
-  function shrinkForDebt(user, accountId, entryId, covers, decrease, note, { removed = false } = {}) {
-    const touched = new Set();
-    if (!covers || !(decrease > 0.005)) return [];
-    const after = debtCovers(accountId, entryId, user);
+  // Dönüş: { ids, cuts: { [kart]: { cut, items, closed } } } — cuts Silinenler'deki kayda yazılır; borç geri yüklenince kart aynı taksitlerle geri büyür (regrowForDebt).
+  function shrinkForDebt(user, accountId, covers, decrease, note, { removed = false } = {}) {
+    const cuts = {};
+    const add = (planId, cut, items) => {
+      const row = (cuts[planId] ||= { cut: 0, items: [] });
+      row.cut = roundMoney(row.cut + cut);
+      row.items.push(...items);
+    };
+    if (!covers || !(decrease > 0.005)) return { ids: [], cuts };
+    const after = coverageNow(accountId, user);
     let room = decrease;
     for (const [planId, was] of covers) {
-      const cut = shrinkPlan(user, planId, roundMoney(Math.min(room, Math.max(0, was - (after?.get(planId) || 0)))), note);
+      const items = [];
+      const cut = shrinkPlan(user, planId, roundMoney(Math.min(room, Math.max(0, was - taken(after?.get(planId))))), note, { log: items });
       if (!(cut > 0)) continue;
       room = roundMoney(room - cut);
-      touched.add(planId);
+      add(planId, cut, items);
     }
-    for (const plan of trimCovers(accountId, user, note, { limit: room })) touched.add(plan.id);
-    if (removed) for (const planId of touched) if (leftOf(planId) <= 0.005 && store.get("SELECT 1 AS found FROM plans WHERE id = ? AND status = 'active'", planId)) closeForInvoice(user, planId, { reason: "cover-debt-removed", note });
-    return [...touched];
+    for (const plan of trimCovers(accountId, user, note, { limit: room })) add(plan.id, plan.cut, plan.items || []);
+    if (removed) for (const planId of new Set([...covers.keys(), ...Object.keys(cuts)])) if (leftOf(planId) <= 0.005 && store.get("SELECT 1 AS found FROM plans WHERE id = ? AND status = 'active'", planId)) {
+      closeForInvoice(user, planId, { reason: "cover-debt-removed", note });
+      if (cuts[planId]) cuts[planId].closed = true;
+    }
+    return { ids: Object.keys(cuts), cuts };
+  }
+  // Silinen Borç Yaz Silinenler'den dönünce: silmenin karttan kestiği taksitler kendi vade ve notuyla geri gelir, silmenin kapattığı kart yeniden açılır (stok iadesinin silinmesiyle aynı yol). Kart, carinin o
+  // günkü taksitlendirilmemiş borcunu aşmaz (arada başka kart açılmış ya da para alınmışsa o kadar az büyür).
+  function regrowForDebt(user, accountId, cuts, note) {
+    const ids = [];
+    for (const [planId, row] of Object.entries(cuts && typeof cuts === "object" ? cuts : {})) {
+      const plan = store.get("SELECT total, status, close_rule AS closeRule FROM plans WHERE id = ? AND deleted_at IS NULL AND account_id = ? AND covers_balance = 1", planId, accountId);
+      const amount = plan ? roundMoney(Math.min(Number(row?.cut) || 0, uncoveredDebt(accountId, user))) : 0;
+      if (!(amount > 0.005) || waivesRemaining(plan)) continue;
+      if (row.closed && plan.status === "closed") {
+        store.run("UPDATE plans SET status = 'active', closed_at = NULL, updated_by = ?, updated_at = ? WHERE id = ?", user.id, now(), planId);
+        audit(user, "plan.updated", planId, { previous: { status: "closed", total: plan.total }, status: "active", reason: "cover-debt-restored", note });
+      }
+      if (growForInvoice(user, planId, amount, roundMoney((Number(plan.total) || 0) + amount), note, { items: Array.isArray(row.items) ? row.items : null })) ids.push(planId);
+    }
+    return ids;
   }
   // Cari adı/telefonu değişince, adı/telefonu eski cariyle aynı olan kartlar da güncellenir (farklı adlı kart dokunulmaz).
   function followAccount(accountId, previous, next) {
@@ -2578,5 +2607,5 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // ikinci kez saymaz; aktarma "kartı var" der.
   const linkedCases = source => new Set(store.all("SELECT case_key AS k FROM plans WHERE deleted_at IS NULL AND case_key <> '' AND case_source = ?", source || "").map(row => row.k));
 
-  return { shownTotalsOf, queueSummaryOf, queueLedger: (plan, ledger, queue, day) => withQueue(plan, ledger, queue, day), queueAll: queueOf, uncoveredDebt, assertRestorable, assertCloseOpen, bouncedOf, assertRoom, collectRoom: planId => roomOf(planId)?.left ?? null, closeDayOf, trimCovers, shrinkPlan, shrinkListed, shrinkTail, heldOwnRemaining, cutTargets, settleCoverOnCancel, debtCovers, shrinkForDebt, hasOpenCover, hasShrinkableCover, leftOf, signedLeftOf, syncInvoiceCard, cashEntries, dueItems, openItems, fingerprint, ledgerPlansByAccount, list, detail, forCase, entriesForCase, summariesByAccount, forAccount, createForAccount, removeForInvoice, growForInvoice, followAccount, countForAccount, receiptSeq, nextRef, validDistribution: distributionInput, resolveGroups, groupTree, ensureGroup, groupFinder,createScheduled, scheduledStart, lockedStartReason, adoptPayment, adoptAccountEntry, linkedCases };
+  return { shownTotalsOf, queueSummaryOf, queueLedger: (plan, ledger, queue, day) => withQueue(plan, ledger, queue, day), queueAll: queueOf, uncoveredDebt, assertRestorable, assertCloseOpen, bouncedOf, assertRoom, collectRoom: planId => roomOf(planId)?.left ?? null, closeDayOf, trimCovers, shrinkPlan, shrinkListed, shrinkTail, heldOwnRemaining, cutTargets, settleCoverOnCancel, debtCovers, shrinkForDebt, regrowForDebt, hasOpenCover, hasShrinkableCover, leftOf, signedLeftOf, syncInvoiceCard, cashEntries, dueItems, openItems, fingerprint, ledgerPlansByAccount, list, detail, forCase, entriesForCase, summariesByAccount, forAccount, createForAccount, removeForInvoice, growForInvoice, followAccount, countForAccount, receiptSeq, nextRef, validDistribution: distributionInput, resolveGroups, groupTree, ensureGroup, groupFinder,createScheduled, scheduledStart, lockedStartReason, adoptPayment, adoptAccountEntry, linkedCases };
 }

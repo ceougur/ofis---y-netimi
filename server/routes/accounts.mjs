@@ -1764,7 +1764,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         saveExpenseDefault(user, body, party, expense);
         normalAfter?.(previous.id); // Ç5-A tur 3c: bağlı tahsilatın 120 payı yazımdan sonra (aşarsa 409, işlem geri alınır)
         writeOffGuard?.check();
-        if (covers) step.cards = plans().shrinkForDebt(user, account.id, previous.id, covers, decrease, "Borç Yaz düzeltildi");
+        // Başka cariye taşınan ya da Alacak'a çevrilen borç bu caride kalmaz: silinmiş gibi, borcu biten kart kapanır.
+        if (covers) step.cards = plans().shrinkForDebt(user, account.id, covers, decrease, "Borç Yaz düzeltildi", { removed: cariChange || input.kind !== "debt" }).ids;
         audit(user, "account.entry.updated", previous.id, { accountId: cariChange ? targetId : account.id, ...(cariChange ? { previousAccountId: account.id } : {}), previous, ...input, finRef });
         return { id: previous.id };
       },
@@ -1813,8 +1814,9 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         const covers = previous.kind === "debt" ? plans()?.debtCovers?.(account.id, previous.id, user) : null;
         store.run("DELETE FROM account_entries WHERE id = ?", previous.id);
         writeOffGuard?.check();
-        if (covers) cards = plans().shrinkForDebt(user, account.id, previous.id, covers, previous.amount, "Borç Yaz silindi", { removed: true });
-        trash?.add({ kind: "account-entry", ref: previous.id, title: account.name, detail: previous.note || (Number(previous.expenseOpen) >= 0 ? "Gider Ödemesi" : KIND_TEXT[previous.kind]), payload: { ...previous, ...review, ...(pair ? { expense: pair } : {}), accountId: account.id, accountName: account.name }, user });
+        const shrunk = covers ? plans().shrinkForDebt(user, account.id, covers, previous.amount, "Borç Yaz silindi", { removed: true }) : null;
+        cards = shrunk?.ids || [];
+        trash?.add({ kind: "account-entry", ref: previous.id, title: account.name, detail: previous.note || (Number(previous.expenseOpen) >= 0 ? "Gider Ödemesi" : KIND_TEXT[previous.kind]), payload: { ...previous, ...review, ...(pair ? { expense: pair } : {}), ...(cards.length ? { cards: shrunk.cuts } : {}), accountId: account.id, accountName: account.name }, user });
         audit(user, "account.entry.deleted", previous.id, { accountId: account.id, accountName: account.name, ...previous, ...(pair ? { expense: pair } : {}) });
         return { id: previous.id };
       },
@@ -2876,6 +2878,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     const kept = ["in", "out"].includes(payload.kind) ? bank.keepRef(payload.finRef, { method, date: payload.date }) : { ref: "", dropped: "" };
     // Yargıç K2 (plan §3.8, §9.2/7, §3.9): banka bağlı satırda kaynak modül yetkisi + bank.move, pasif hesap 400, K7 son durumla.
     const k7 = banking?.restore(user, { refs: [kept.ref], date: payload.date, force, permission: payload.kind === "in" ? "accounts.collect" : "accounts.manage" }) || { capture() {}, guard: null, prime() {} };
+    let cards = [];
     const result = bank.post({
       user,
       module: "account",
@@ -2909,6 +2912,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
           const columns = hasReviewColumns();
           if (review && columns.review) store.run(`UPDATE account_entries SET opening_review = ?${columns.gate ? ", opening_review_gate = ?" : ""} WHERE id = ?`, ...(columns.gate ? [review, review] : [review]), item.ref);
         }
+        // 2.5.7 (A28): silmenin küçülttüğü kart borçla birlikte döner.
+        if (payload.kind === "debt" && payload.cards) cards = plans()?.regrowForDebt?.(user, account.id, payload.cards, "Borç Yaz geri yüklendi") || [];
         trash.markRestored(item.id, user);
         audit(user, "account.entry.restored", item.ref, { accountId: account.id, kind: payload.kind, amount, date: payload.date, method, invoiceId, droppedInvoice: payload.invoiceId && !invoiceId ? payload.invoiceId : "", refundOf, droppedRefund: payload.refundOf && !refundOf ? payload.refundOf : "" });
       },
@@ -2916,6 +2921,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     k7.prime(result);
     changed(user, { accountId: account.id });
     changed(user, { kind: "cash" });
+    for (const planId of cards) changed(user, { kind: "plans", planId });
     if (payload.invoiceId && !invoiceId) {
       // v2.0.26 (gözden geçirme G8): hangi fatura ve neden bağlanmadığı söylenir (önceki cümle yarım kalıyordu).
       const dropped = store.get("SELECT number, status, plan_id AS planId FROM invoices WHERE id = ?", payload.invoiceId);
