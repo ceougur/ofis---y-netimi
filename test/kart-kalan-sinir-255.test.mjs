@@ -146,14 +146,14 @@ describe("2.5.5 para-3 — kartın Kalan'ı ve yeni kart sınırı", { timeout: 
     await p.karttan(C, 200, ileri(), id);
     await bekle(id, [900, 200, 0, 100, 50, 550], "kâğıt");
     const [ekstre, makbuz] = await oku(id);
-    for (const metin of ["Alacak Yaz ile kapanan: 100,00 TL (tahsilat sayılmaz)", "Alış ile kapanan: 50,00 TL (tahsilat sayılmaz)"]) assert.ok(ekstre.includes(metin), `ekstre: ${metin}`);
-    for (const metin of ["Alacak Yaz ile kapanan", "Alış ile kapanan", "550,00 TL"]) assert.ok(makbuz.includes(metin), `makbuz: ${metin} — ${makbuz.slice(0, 600)}`);
+    for (const metin of ["Alacak Yaz ile Kapanan: 100,00 TL (tahsilat sayılmaz)", "Alış ile Kapanan: 50,00 TL (tahsilat sayılmaz)"]) assert.ok(ekstre.includes(metin), `ekstre: ${metin}`);
+    for (const metin of ["Alacak Yaz ile Kapanan", "Alış ile Kapanan", "550,00 TL"]) assert.ok(makbuz.includes(metin), `makbuz: ${metin} — ${makbuz.slice(0, 600)}`);
     const D = await cari("Kâğıt düz");
     const duz = await yeniBorc(D);
     await p.karttan(D, 200, ileri(), duz);
-    for (const metin of await oku(duz)) assert.doesNotMatch(metin, /ile kapanan/);
+    for (const metin of await oku(duz)) assert.doesNotMatch(metin, /ile kapanan/i);
   });
-  // Ekran yürüyüşü (24.12.2026): makbuzda "İade / değersiz ile kapanan" tutarın üstüne biniyor, "Alacak Yaz ile kapanan" tutara bitişik duruyordu (ilki 2.5.4'te de).
+  // Ekran yürüyüşü (24.12.2026): makbuzda "İade / Değersiz ile Kapanan" tutarın üstüne biniyor, "Alacak Yaz ile Kapanan" tutara bitişik duruyordu (ilki 2.5.4'te de).
   it("makbuz ve Taksit Ekstresi: aynı satırdaki yazılar birbirine binmez (üç kapanış birden, büyük tutar)", async () => {
     const font = ad => loadFont(fileURLToPath(new URL(`../server/assets/fonts/LiberationSans-${ad}.ttf`, import.meta.url)));
     const olcu = new PdfDocument({ fonts: { regular: font("Regular"), bold: font("Bold") } });
@@ -169,7 +169,7 @@ describe("2.5.5 para-3 — kartın Kalan'ı ve yeni kart sınırı", { timeout: 
       const { status, buffer } = await p.api.raw("GET", p.w(url));
       assert.equal(status, 200, url);
       const satirlar = Map.groupBy(pdfYazilar(buffer).filter(({ text }) => text.trim()), ({ y }) => y);
-      assert.ok([...satirlar.values()].flat().some(({ text }) => /^İade \/ değersiz ile kapanan/.test(text)), `${url}: iade satırı`);
+      assert.ok([...satirlar.values()].flat().some(({ text }) => /^İade \/ Değersiz ile Kapanan/.test(text)), `${url}: iade satırı`);
       for (const yazilar of satirlar.values()) {
         yazilar.sort((a, b) => a.x - b.x);
         for (const [sirasi, { text, font: ad, size, x }] of yazilar.slice(0, -1).entries()) {

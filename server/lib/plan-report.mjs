@@ -65,7 +65,7 @@ const card = (page, doc, left, top, width, label, value, color = ink) => {
  * Kartın para dışı kapanan tutarları, kendi adıyla: iade / Değersiz Alacak (S151 = B, S158 = A), Alacak Yaz ve alış (S-254-KART-KALAN = B, S-255-9 = A). Tahsilat sayılmaz;
  * Toplam = Tahsil edilen + Kalan + bu tutarlar.
  */
-const closedOtherwise = totals => [["İade / değersiz ile kapanan", totals.returned], ["Alacak Yaz ile kapanan", totals.nettedNote], ["Alış ile kapanan", totals.nettedBuy]].filter(([, value]) => Number(value) > 0.005);
+const closedOtherwise = totals => [["İade / Değersiz ile Kapanan", totals.returned], ["Alacak Yaz ile Kapanan", totals.nettedNote], ["Alış ile Kapanan", totals.nettedBuy]].filter(([, value]) => Number(value) > 0.005);
 export function planStatementPdf(plan, { officeName = "", officeLines = null, userName = "", now = new Date() } = {}) {
   const doc = new PdfDocument({ fonts: loadFonts(), title: `Taksit Ekstresi · ${plan.name}`, author: officeName, subject: "Taksit Ekstresi" });
   const M = 40;
@@ -180,7 +180,7 @@ export function receiptPdf(plan, entry, { officeName = "", userName = "", now = 
   const W = A5.width - M * 2;
   const P = 16; // çerçeve içi boşluk
   const L = M + P; // etiket kolonu
-  // Değer kolonu: etiketler sığacak kadar sağda ("İade / değersiz ile kapanan" tutarın üstüne biniyordu); kapanan tutarı olmayan makbuz eskisi gibi.
+  // Değer kolonu: etiketler sığacak kadar sağda ("İade / Değersiz ile Kapanan" tutarın üstüne biniyordu); kapanan tutarı olmayan makbuz eskisi gibi.
   const closed = plan.balanceOnly ? [] : closedOtherwise(plan.totals);
   const V = L + Math.max(84, ...closed.map(([label]) => doc.measure(label, "regular", 8) + 10));
   const VW = M + W - P - V;
@@ -220,9 +220,9 @@ export function receiptPdf(plan, entry, { officeName = "", userName = "", now = 
   top += boxHeight + 16;
   if (plan.balanceOnly) row(plan.totals.remaining < 0 ? "Bakiye (alacaklı)" : "Güncel bakiye", tl(Math.abs(plan.totals.remaining)), { bold: true });
   else {
-    row("Toplam borç", tl(plan.totals.total));
-    row("Tahsil edilen", tl(plan.totals.paid));
-    row("Kalan borç", tl(plan.totals.remaining), { bold: true });
+    row("Toplam Borç", tl(plan.totals.total));
+    row("Tahsil Edilen", tl(plan.totals.paid));
+    row("Kalan Borç", tl(plan.totals.remaining), { bold: true });
     for (const [label, value] of closed) row(label, tl(value));
   }
   if (entry.actorName || userName) row("Tahsil eden", entry.actorName || userName);

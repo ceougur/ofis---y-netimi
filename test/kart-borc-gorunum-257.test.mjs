@@ -90,7 +90,7 @@ describe("2.5.7 P3 — Borç Yaz'ın kartı, iade edilmiş kart, formların sunu
       d5.push(free(await serbest(C)), (await ac(401)).status, (await ac(400)).status, free(await serbest(C)), free(await serbest(O["alış ile kapalı 110"].C)), free(await serbest(O["tek borç silindi"].C)));
       const yol = (await serbest(O["kapatılmış kart"].C)).data;
       const pdf = async url => { const x = await p.api.raw("GET", p.w(url)); return x.status === 200 ? pdfText(x.buffer) : `durum ${x.status}`; };
-      return { kart, bitmis: Boolean(bitmis[iadeli.id]), satir: hepsi[iadeli.id], bos: hepsi[kart["taksit girilmemiş kart"].id], cari, d5, yol, formlar, ekstre: await pdf(`plans/${kart["Borç Yaz 900 → 600"].id}/ekstre.pdf`), listePdf: await pdf("plans/liste.pdf?status=done") };
+      return { kart, bitmis: Boolean(bitmis[iadeli.id]), satir: hepsi[iadeli.id], bos: hepsi[kart["taksit girilmemiş kart"].id], cari, d5, yol, formlar, ekstre: await pdf(`plans/${kart["Borç Yaz 900 → 600"].id}/ekstre.pdf`), listePdf: await pdf("plans/liste.pdf?status=done"), rapor: (await p.rapor("taksit-kartlari", "planStatus=all")).rows.find(row => row.includes("Cari taksitli faturanın tamamı iade")) };
     };
     for (const devirli of [false, true]) r[devirli] = await kos({ devirli, hucreler: H, raporlu: false, sonra });
   });
@@ -104,9 +104,10 @@ describe("2.5.7 P3 — Borç Yaz'ın kartı, iade edilmiş kart, formların sunu
       ], bekle);
     });
     it(`G4: tamamı iade edilen faturanın kartı Bitti listesinde ve cari kartında "İade Edildi"; taksiti girilmemiş kart değil — ${yan}`, () => {
-      const { bitmis, satir, bos, cari, listePdf } = r[devirli].ek;
+      const { bitmis, satir, bos, cari, listePdf, rapor } = r[devirli].ek;
       assert.deepEqual([bitmis, satir.state, satir.returnedAll, cari.state, cari.returnedAll], [true, "done", true, "done", true]);
       assert.match(listePdf, /İade Edildi/);
+      assert.equal(rapor.at(-1), "İade Edildi", "Raporlar › Taksit Kartları");
       assert.deepEqual([bos.state === "done", bos.returnedAll], [false, undefined]);
     });
     it(`D5: 1.000 borcun 600'ü kartta → taksitlendirilebilecek 400 (401 reddedilir, 400 açılır, sonra 0) — ${yan}`, () => {

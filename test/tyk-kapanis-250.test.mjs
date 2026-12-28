@@ -514,7 +514,7 @@ describe("Ç5-B kapanış — S129 = A: kartın gösterilen Tahsil Edilen / Kala
     // Makbuz (kart tahsilatının): Tahsil edilen / Kalan borç kart penceresiyle aynı.
     const entryId = p.entries.find(entry => entry.kind === "in").id;
     const makbuz = pdfText(await raw(`/api/workspace/plans/${plan.id}/entries/${entryId}/makbuz.pdf`));
-    assert.ok(makbuz.includes(`Toplam borç\n${tlText(900)}\nTahsil edilen\n${tlText(500)}\nKalan borç\n${tlText(400)}`), `makbuz: ${makbuz.slice(0, 400)}`);
+    assert.ok(makbuz.includes(`Toplam Borç\n${tlText(900)}\nTahsil Edilen\n${tlText(500)}\nKalan Borç\n${tlText(400)}`), `makbuz: ${makbuz.slice(0, 400)}`);
     // Rapor Merkezi taksit vadeleri: satırın Ödenen / Kalan'ı kart penceresiyle aynı (2. taksit 200 / 100).
     const vade = await report("taksit-vadeleri", `from=${day(-60)}&to=${day(120)}`);
     const vHead = vade.headers;
