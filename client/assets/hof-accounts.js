@@ -1290,9 +1290,11 @@
     const owes = balance > 0.005;
     // Cariden alınmış, geri verilmemiş para açık borç sayılmaz (S-255-37 = A): işaretli ödeme onu kapatmaz, işaretsiz ödeme kapatır. received: ödeme günündeki tutarı (yeni ödemede).
     let received = 0;
-    // Düzelt'te kutusu yeni işaretlenen ödeme: kaydedince yazılacak gider sunucudan ({ key, expense, received }; key: sorulan tarih ve tutar). Yanıt yoksa cümle tutar söylemez.
+    // Düzelt'te kutusu yeni işaretlenen ödeme: kaydedince yazılacak gider sunucudan ({ key, expense, received, returned }; key: sorulan tarih ve tutar). Yanıt yoksa cümle tutar söylemez.
     let preview = null;
     const previewKey = data => `${data.date}|${formAmount(data.amount)}`;
+    // Gideri olmayan ödemenin yalnız bir kısmı sonradan alınan parayla döndüyse kalanı açık borcu kapatmıştır.
+    const withDebt = amount => (preview.returned < amount ? "açık borcunuzla ve " : "");
     let covered = false;
     let defaultTouched = false;
     let onSync = () => {};
@@ -1329,7 +1331,8 @@
         return amount > marked.open ? `Ödemenin ${tlText(marked.open)}'si açık borcu kapattı; kalan ${tlText(amount - marked.open)} gider karşılığıdır.` : "Ödemenin tamamı açık borcu kapatır; gider karşılığı yazılmaz.";
       }
       if (preview?.key !== previewKey(data) || typeof preview.expense !== "number") return "Açık borcunuzu aşan kısım gider karşılığı yazılır.";
-      if (!(preview.expense > 0)) return "Bu ödeme açık borcu kapatmış; gider karşılığı yazılmaz.";
+      // returned: kapanan şey borç değil, ödemeden sonra bu cariden alınan paradır (tamamı ya da bir kısmı).
+      if (!(preview.expense > 0)) return `${preview.returned > 0 ? `Ödeme, ${withDebt(amount)}bu cariden sonradan aldığınız parayla kapanmış` : "Bu ödeme açık borcu kapatmış"}; gider karşılığı yazılmaz.`;
       return `Ödemenin ${tlText(preview.expense)}'si gider karşılığı yazılır${preview.received > 0 ? `; bu cariden aldığınız ${tlText(preview.received)} borcunuz olarak kalır` : ""}.`;
     };
     const lines = (data, open) =>
@@ -1397,7 +1400,7 @@
           const mine = (preview = { key });
           try {
             const result = await HOF.api(`/api/workspace/accounts/${encodeURIComponent(account.id)}/open-payable?date=${encodeURIComponent(data.date)}&payment=${encodeURIComponent(entry.id)}&amount=${formAmount(data.amount)}`);
-            Object.assign(mine, { expense: Number(result.expense) || 0, received: Number(result.received) || 0 });
+            Object.assign(mine, { expense: Number(result.expense) || 0, received: Number(result.received) || 0, returned: Number(result.returned) || 0 });
           } catch {
             return; // okunamadı: cümle tutar söylemez, kayıt engellenmez
           }
@@ -1441,7 +1444,7 @@
         // Düzelt'te karşılık değişmediyse genel bildirim (bakiye) yazılır.
         if (!written || (marked && Math.round(written.amount * 100) === Math.round(marked.amount * 100))) return "";
         if (marked) return `Hareket düzeltildi; gider karşılığı ${written.amount > 0 ? `${tlText(written.amount)} oldu` : "silindi"}.`;
-        return `${entry ? "Hareket düzeltildi" : "Ödeme kaydedildi"}; ${written.amount > 0 ? `${tlText(written.amount)} gider karşılığı yazıldı.` : "açık borcu kapattı, gider karşılığı yazılmadı."}`;
+        return `${entry ? "Hareket düzeltildi" : "Ödeme kaydedildi"}; ${written.amount > 0 ? `${tlText(written.amount)} gider karşılığı yazıldı.` : `${entry && preview?.returned > 0 ? `ödeme ${withDebt(written.open)}sonradan aldığınız parayla kapanmış` : "açık borcu kapattı"}, gider karşılığı yazılmadı.`}`;
       },
     };
   }

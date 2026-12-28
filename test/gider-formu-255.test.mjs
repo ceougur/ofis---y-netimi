@@ -103,7 +103,7 @@ function istemci({ cari = {}, acik = {}, onizle = {}, yanit = {}, onay = [], deg
           const deger = onizle[anahtar] ?? new Error("beklenmeyen ön okuma");
           await bekle(deger.ms || 0);
           if (deger instanceof Error) throw deger;
-          return { date, expense: deger.expense ?? deger, received: deger.received ?? 0 };
+          return { date, expense: deger.expense ?? deger, received: deger.received ?? 0, ...(deger.returned ? { returned: deger.returned } : {}) };
         }
         kayit.istek.push({ url, date });
         const cevap = acik[date] ?? 0;
@@ -266,6 +266,14 @@ describe("Ödeme formu — gönderim tablosu (sözleşme §3)", () => {
       await d.ac("out", "aentry-1");
       await d.kaydet();
       assert.deepEqual(d.kayit.bildirim, [beklenen]);
+    }
+    // 2.5.7 (A12): ödeme borcu değil, sonradan alınan parayı kapatmışsa bildirim de öyle söyler; yalnız bir kısmı o parayla dönmüşse borcu da söyler.
+    for (const [returned, kapanan] of [[9000, "sonradan aldığınız parayla"], [4000, "açık borcunuzla ve sonradan aldığınız parayla"]]) {
+      const e = istemci({ cari: { entries: [odeme()] }, onizle: { "2026-10-16|9000": { expense: 0, returned } }, yanit: { expenseWritten: { amount: 0, open: 9000 } } });
+      (await e.ac("out", "aentry-1")).yaz("expense", true);
+      await bekle(5);
+      await e.kaydet();
+      assert.deepEqual(e.kayit.bildirim, [`Hareket düzeltildi; ödeme ${kapanan} kapanmış, gider karşılığı yazılmadı.`]);
     }
   });
   test("Silme sorusu yalnız silinecek karşılık varsa söyler", async () => {
@@ -432,7 +440,7 @@ describe("Ödeme formu — bilgi satırları (iş emri 3.2)", () => {
     const GENEL = "Açık borcunuzu aşan kısım gider karşılığı yazılır.";
     const c = istemci({
       cari: { entries: [odeme({ amount: 5000, avansLeft: 700 })] },
-      onizle: { "2026-10-16|5000": 1000, "2026-10-16|6000": 2000, "2026-10-17|6000": 0, "2026-10-17|20000": { expense: 20000, received: 50000 }, "2026-10-17|7000": new Error("kopuk"), "2026-10-17|8000": { ms: 30, expense: 100 }, "2026-10-17|9000": 300 },
+      onizle: { "2026-10-16|5000": 1000, "2026-10-16|6000": 2000, "2026-10-17|6000": 0, "2026-10-17|20000": { expense: 20000, received: 50000 }, "2026-10-17|11000": { expense: 0, returned: 11000 }, "2026-10-17|12000": { expense: 0, returned: 4000 }, "2026-10-17|13000": { expense: 1000, returned: 12000 }, "2026-10-17|7000": new Error("kopuk"), "2026-10-17|8000": { ms: 30, expense: 100 }, "2026-10-17|9000": 300 },
     });
     const f = await c.ac("out", "aentry-1");
     const satir = () => f.satir("data-expense-note").split(" | ")[0];
@@ -447,6 +455,10 @@ describe("Ödeme formu — bilgi satırları (iş emri 3.2)", () => {
     assert.equal(await degis("amount", "6.000"), "Ödemenin 2.000,00 TL'si gider karşılığı yazılır.");
     assert.equal(await degis("date", "2026-10-17"), "Bu ödeme açık borcu kapatmış; gider karşılığı yazılmaz.");
     assert.equal(await degis("amount", "20.000"), "Ödemenin 20.000,00 TL'si gider karşılığı yazılır; bu cariden aldığınız 50.000,00 TL borcunuz olarak kalır.");
+    // 2.5.7 (A12): kapanan şey borç değil, ödemeden sonra alınan parayla dönen avanstır.
+    assert.equal(await degis("amount", "11.000"), "Ödeme, bu cariden sonradan aldığınız parayla kapanmış; gider karşılığı yazılmaz.");
+    assert.equal(await degis("amount", "12.000"), "Ödeme, açık borcunuzla ve bu cariden sonradan aldığınız parayla kapanmış; gider karşılığı yazılmaz.");
+    assert.equal(await degis("amount", "13.000"), "Ödemenin 1.000,00 TL'si gider karşılığı yazılır.");
     assert.equal(await degis("amount", "7.000"), GENEL, "okunamadı: tutar söylenmez");
     // Geç gelen eski yanıt yenisini ezmez.
     assert.equal(await degis("amount", "8.000"), GENEL);

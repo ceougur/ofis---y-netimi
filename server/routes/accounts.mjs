@@ -2013,14 +2013,14 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     const account = accountRow(params.id);
     const date = dateOf(url.searchParams.get("date"));
     if (!realDay(date)) throw new HttpError(400, "Tarih için geçerli bir tarih seçin.");
-    // Düzelt'te kutusu işaretlenen ödeme (payment, amount): kaydedince yazılacak gider ve borcumuz olarak kalacak alınmış para — yazımla aynı ölçü (markableOf).
+    // Düzelt'te kutusu işaretlenen ödeme (payment, amount): kaydedince yazılacak gider, borcumuz olarak kalacak alınmış para ve ödemenin sonradan alınan parayla dönmüş kısmı — yazımla aynı ölçü (markableOf).
     const paymentId = text(url.searchParams.get("payment"));
     if (paymentId) {
       if (!store.get("SELECT 1 AS found FROM account_entries WHERE id = ? AND account_id = ? AND kind = 'out' AND source = ''", paymentId, account.id)) throw new HttpError(404, "Hareket bulunamadı.");
       const amount = parseAmount(url.searchParams.get("amount"));
       if (!(amount > 0)) throw new HttpError(400, "Tutar sıfırdan büyük olmalı.", { field: "amount" });
-      const { expense, received } = expenses.markableOf(account.id, paymentId, date, Math.round(amount * 100));
-      return ok(res, { date, expense: expense / 100, received: received / 100 });
+      const { expense, received, returned } = expenses.markableOf(account.id, paymentId, date, Math.round(amount * 100));
+      return ok(res, { date, expense: expense / 100, received: received / 100, ...(returned ? { returned: returned / 100 } : {}) });
     }
     const { open, received } = expenses.payableAt(account.id, date);
     ok(res, { date, open: open / 100, received: received / 100 });
