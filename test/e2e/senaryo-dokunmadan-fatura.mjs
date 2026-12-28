@@ -649,7 +649,7 @@ try {
 
   // ---------- 5) Fatura Ayarları ----------
   const G = "fatura-ayarlari";
-  const ayarIki = async (bilinenRet = null) => {
+  const ayarIki = async () => {
     for (const tur of ["1. kayıt", "2. kayıt"]) {
       tick();
       const once = await hal();
@@ -670,11 +670,6 @@ try {
       await page.click(`${inv} [data-act="save-settings"]`);
       await page.waitForTimeout(1200);
       const hata = await text(`${inv} [data-form-error]`);
-      if (bilinenRet) {
-        ok(bilinenRet.test(hata), `${tur}: BİLİNEN, 2.5.5'te düzelir: ayar kaydedilmiyor — ${hata || "kaydedildi"}`);
-        await karsilastir(tur, once);
-        return;
-      }
       ok(!hata, `${tur}: ayarlar kaydedildi${hata ? ` — ${hata}` : ""}`);
       if (hata) return;
       await karsilastir(tur, once);
@@ -686,7 +681,7 @@ try {
   });
   await step(G, "stopaj oranı kesirli (17,5)", async () => {
     await must("ayar", api.put(S, { defaults: { stoppageRate: 17.5 } }));
-    await ayarIki(/Stopaj oranı 0 ile 40 arasında olmalı\./);
+    await ayarIki();
   });
   await must("ayar geri", api.put(S, { seller: { ...FIRMA, firstName: "", familyName: "" }, defaults: { stoppageRate: 17 } }));
 

@@ -67,9 +67,11 @@ const dayStart = (iso, after = 0) => {
   return new Date(y, m - 1, d + after).toISOString();
 };
 
+// Faturada carinin yalnız adı aranır: party_json'ın bütününde cari kimliği de (rastgele harf ve rakam) durur, "300" gibi yalın bir sayı ilgisiz faturayı getirirdi.
+const PARTY_NAME = "CASE WHEN json_valid(party_json) THEN json_extract(party_json, '$.name') END";
 // Adı izde yazmayan eski kayıtlar için: aranan metni taşıyan kayıtların kimlikleri.
 const NAME_SOURCES = [
-  ["accounts", ["name", "ref_no"]], ["plans", ["name", "ref_no"]], ["stock_items", ["name", "code"]], ["cheques", ["serial_no", "drawer"]], ["invoices", ["number", "paper_no", "party_json"]],
+  ["accounts", ["name", "ref_no"]], ["plans", ["name", "ref_no"]], ["stock_items", ["name", "code"]], ["cheques", ["serial_no", "drawer"]], ["invoices", ["number", "paper_no", PARTY_NAME]],
   ["bank_accounts", ["name", "bank_name"]], ["pos_terminals", ["name"]], ["trash", ["title", "detail"], "ref"], ["case_documents", ["name", "case_title"]], ["fin_events", ["no", "description"]],
 ];
 const IDS_MAX = 2000;
@@ -430,7 +432,7 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
   // Programda duran kayıtlar: silinmemişse neden görünmediği (iptal edilmiş, taslakta, kapatılmış, pasif) söylenir. Personel kartı burada yoktur: adı bu ekrana hiç yazılmaz (KVKK, 2.4.4).
   // party: carisi olan satır (cari adıyla da bulunur, yanıtta yazılır); owner: üst kaydın adı (kart, ürün).
   const LIVE = [
-    { table: "invoices", kind: "Fatura", text: ["number", "paper_no", "party_json"], amounts: ["try_payable", "payable_total"], days: ["issue_date"] },
+    { table: "invoices", kind: "Fatura", text: ["number", "paper_no", PARTY_NAME], amounts: ["try_payable", "payable_total"], days: ["issue_date"] },
     { table: "accounts", kind: "Cari", text: ["name", "ref_no"], open: "deleted_at IS NULL", name: row => row.name },
     { table: "plans", kind: "Taksit kartı", text: ["name", "ref_no"], amounts: ["total"], days: ["registered_on"], open: "deleted_at IS NULL", name: row => row.name, amount: row => row.total },
     { table: "cheques", kind: "Çek / senet", text: ["serial_no", "drawer"], amounts: ["amount"], days: ["issue_date", "due_date"], open: "deleted_at IS NULL", name: row => row.serial_no, amount: row => row.amount, party: true },

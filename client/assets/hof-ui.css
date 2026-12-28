@@ -3244,6 +3244,11 @@ html.hof-no-haciz .filter-strip { display: none !important; }
   border: 1px solid var(--do-border);
   border-radius: 12px;
 }
+/* Boş listenin yazısı kutunun kenarına yapışmasın (tablo hücrelerinin iç boşluğu). */
+.hof-cash-list > .hof-empty {
+  margin: 0;
+  padding: 10px 12px;
+}
 .hof-cash-table thead th {
   position: sticky;
   top: 0;

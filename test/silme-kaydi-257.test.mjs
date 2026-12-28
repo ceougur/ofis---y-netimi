@@ -335,6 +335,15 @@ describe("2.5.7 K1 — silme kaydı ve geçmiş", () => {
     await must("sekme geri", admin.post(`${W}/tabs/unhide`, { tab: "Aktif", original: "Aktif" }));
   });
 
+  it("faturada cari kimliği aranmaz: kimlikten bir parça faturayı getirmez, carinin adı getirir", async () => {
+    const cari = (await must("cari", admin.post(`${W}/accounts`, { name: "Kimlikli Müşteri", type: "customer" }))).id;
+    const f = await fatura(cari, 0, { lines: [{ name: "Uydurma Kalem", qty: 1, unitPrice: 8181.81, vatRate: 0 }] });
+    const parca = cari.slice(0, 10);
+    assert.ok(server.app.store.get("SELECT party_json AS metin FROM invoices WHERE number = ?", f.number).metin.includes(parca), "ön koşul: kimlik faturanın içinde yazılı");
+    assert.deepEqual((await nerede(parca)).map(item => item.state), ["none"]);
+    assert.ok((await nerede("Kimlikli")).some(item => item.text.startsWith(`${f.number} (Kimlikli Müşteri, `)));
+  });
+
   it("belgenin satırı: belge aynı yanıttaysa ayrıca yazılmaz; yalnız satır bulunduysa hangi belgenin olduğu söylenir", async () => {
     const cari = (await must("cari", admin.post(`${W}/accounts`, { name: "Satırlı Müşteri", type: "customer" }))).id;
     const urun = await must("ürün", admin.post(`${W}/stock`, { name: "Satırlı Ürün", unit: "adet" }));
