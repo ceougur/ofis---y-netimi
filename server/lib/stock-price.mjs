@@ -99,6 +99,20 @@ export function importConfirms(store) {
   return itemId => bought.has(itemId) && !(seen.get(itemId) > bought.get(itemId));
 }
 
+/**
+ * Fatura Düzenle'si karta yalnız kart o an belgenin eski fiyatını taşıyorsa yazar (routes/invoices.mjs editedCardPrice). Kartın o anki fiyatı DURAN olaylardan okunur, kartın kendisinden değil:
+ * sonradan düşen belge o eşitliği bozmuş ya da kurmuş olabilir. Yazmayan düzeltme olay değildir.
+ */
+function writtenEdits(events, base) {
+  const out = [];
+  for (const event of events) {
+    const last = out.at(-1);
+    const card = last ? last.changes?.find(change => change.at >= event.at)?.from ?? last.price : base;
+    if (!event.edit || samePrice(card, event.edit.from)) out.push(event);
+  }
+  return out;
+}
+
 /** Ürünün fiyat olayları (sırayla) ve tabanı. older: fiyat geçmişi tutulmadan önce yazılıp üstüne yazılmış belgeler (yalnız devredilmemiş dosyada). */
 function timelineOf(store, itemId, context) {
   const { cut } = context;
@@ -113,20 +127,25 @@ function timelineOf(store, itemId, context) {
     `SELECT m.invoice_id AS id, m.amount / m.qty AS price, COALESCE(NULLIF(i.issued_at, ''), m.created_at) AS at, MIN(m.date, i.issue_date) AS day FROM stock_moves m JOIN invoices i ON i.id = m.invoice_id
       WHERE m.item_id = ? AND m.kind = 'in' AND m.reason = '' AND m.invoice_id <> '' AND m.qty > 0 AND m.amount > 0 ORDER BY m.rowid`, itemId,
   )) invoices.set(row.id, { kind: "document", id: row.id, at: row.at, price: price4(row.price), day: row.day });
+  // changes: belgenin fiyat düzeltmeleri (at, from: önceki fiyatı) — writtenEdits o andaki fiyatı bunlardan okur.
   for (const event of invoices.values()) {
     const edits = store.all("SELECT created_at AS at, payload_json AS payload FROM audit_events WHERE entity_id = ? AND type = 'invoice.edited' ORDER BY rowid", event.id);
-    const marks = edits.map(edit => ({ at: edit.at, ...parse(edit.payload).stockPrices }));
-    for (const mark of marks) if (mark.added?.includes(itemId)) event.at = mark.at;
-    events.push({ ...event, edited: edits.length > 0 });
-    // Karta yazan Düzenle: aynı fiyatlı daha yeni bir alış dursa da kart o an bu belgenin fiyatını almıştır (routes/invoices.mjs editedCardPrice).
-    for (const mark of marks) if (mark.card?.includes(itemId)) events.push({ ...event, at: mark.at, edited: true });
+    const changes = [];
+    for (const edit of edits) {
+      const { added = [], fallen = [] } = parse(edit.payload).stockPrices || {};
+      if (added.includes(itemId)) [event.at, changes.length] = [edit.at, 0];
+      for (const row of fallen) if (row.itemId === itemId) changes.push({ at: edit.at, from: price4(row.price), priced: row.next > 0 });
+    }
+    events.push({ ...event, changes, edited: edits.length > 0 });
+    for (const change of changes) if (change.priced) events.push({ ...event, changes, at: change.at, edit: change, edited: true });
   }
   // Faturasız girişler: karta yazmayan giriş (fiyatsız, ya da kartı düzeltme yetkisi olmayanın girişi) olay değildir. 2.5.7'den önce iz bunu söylemez: giriş anındaki kart fiyatına bakılır.
   for (const move of all(store, `SELECT id, unit_price AS price, created_at AS at, date AS day FROM stock_moves WHERE item_id = ? AND kind = 'in' AND reason = '' AND invoice_id = '' AND unit_price > 0${context.devirRun} ORDER BY rowid`, itemId)) {
     const traces = store.all("SELECT type, created_at AS at, payload_json AS payload FROM audit_events WHERE entity_id = ? AND type IN ('stock.in', 'stock.return', 'stock.move.updated') ORDER BY rowid", move.id).map(row => ({ ...row, payload: parse(row.payload) }));
     const written = traces.find(row => row.type === "stock.in");
     const marks = traces.map(row => row.payload.cardPrice);
-    const event = { kind: "document", id: move.id, at: written?.at || move.at, price: price4(move.price), day: move.day, sure: marks.includes(true), edited: traces.some(row => row.type === "stock.move.updated") };
+    const event = { kind: "document", id: move.id, at: written?.at || move.at, price: price4(move.price), day: move.day, sure: marks.includes(true), edited: traces.some(row => row.type === "stock.move.updated"),
+      changes: traces.filter(row => row.type === "stock.move.updated" && row.payload.previous).map(row => ({ at: row.at, from: price4(row.payload.previous.unitPrice) })) };
     if (!event.sure && traces.some(row => row.type === "stock.return")) continue; // iade olarak açılıp alışa çevrilen hareket karta hiç yazmamıştır
     if (written && !event.sure) {
       const entered = Number(written.payload.unitPrice) || 0;
@@ -150,13 +169,13 @@ function timelineOf(store, itemId, context) {
   events.sort(byTime);
   if (cut.K) {
     const base = cut.prices[itemId] ?? history.find(row => localDayOf(row.at) > cut.K)?.old ?? card;
-    return { events: events.filter(event => localDayOf(event.at) > cut.K), base: price4(base) };
+    return { events: writtenEdits(events.filter(event => localDayOf(event.at) > cut.K), price4(base)), base: price4(base) };
   }
   // Fiyat geçmişi tutulmadan önceki belgeler (göç 61 öncesi): fiyatı tabanda durmayan belgenin üstüne sonradan yazılmıştır; hangi sırayla olduğu bilinmez, taban onlardan sonradır.
   const first = history[0];
   const start = first?.old ?? card;
   const known = event => event.at >= first?.at || samePrice(event.price, start) || (event.kind === "document" && !event.overwritten && (event.edited || (first && samePrice(event.price, first.next))));
-  return { events: events.filter(known), older: events.filter(event => !known(event)), base: start };
+  return { events: writtenEdits(events.filter(known), start), older: events.filter(event => !known(event)), base: start };
 }
 
 /**

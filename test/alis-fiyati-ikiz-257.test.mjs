@@ -1,7 +1,8 @@
 // 2.5.7 P2 — Alış Fiyatı'nın İKİZ KARŞILAŞTIRMASI (prensip §2 2c): aynı rastgele dizi iki üründe yürür; birinde ayrıca yanlış alışlar ve girişler yazılıp geri alınır (İptal, Sil, Düzenle ile başka
 // ürüne, giriş silme), ikizinde hiç yazılmaz. Sonunda kart, Dönem Kilidi'nin sakladığı fiyat, 1 Ocak açılışı ve devirden sonra iptal edilen Ocak alışının ardından kart kuruşu kuruşuna aynıdır.
 // Yeni bir fiyat kaynağı ya da geri alma yolu ekleyen paket kendi adımını buraya ekler.
-// İSTİSNA (sayılır, ders 62): karta ELLE, o anda zaten yazan fiyat yeniden yazılırsa program iz bırakmaz (değişiklik yok); yanlış belge o fiyatı taşıyorsa ikizinden ayrılır.
+// İSTİSNA (sayılır, ders 62): karta ELLE, o anda zaten yazan fiyat yeniden yazılırsa program iz bırakmaz (değişiklik yok); yanlış belge o fiyatı taşıyorsa ikizinden ayrılır. Alışın Düzenle'si karta
+// yalnız kart o an belgenin eski fiyatını taşıyorsa yazar (editedCardPrice): yanlış belge bu eşitliği rastlantıyla KURARSA kart doğru belgenin yeni fiyatını alır ve çift sayılmaz (bozarsa sayılır).
 // Eski kodda (v2.5.6) KIRMIZI: aynı tohumlarda ölçümlerin üçte bire yakını ayrılır. 25751, 25754 ve 25768: Ocak'ta girilen Aralık belgesini devirde unutan ya da kartın yenilenmesini Excel sanan kod da ayrılır.
 import assert from "node:assert/strict";
 import { after, describe, it } from "node:test";
@@ -54,17 +55,17 @@ async function dizi(tohum, { cift = 12, havuz = false } = {}) {
     if (k < 2) {
       const once = r(4) === 0 ? fiyat() : 0;
       const bedelsiz = r(3) === 0;
-      c.dogru.push({ tur: "alış", tek: !once, id: await ikisi(u => o.alis([...(once ? [[u, once, 100]] : []), [u, f, 100], ...(bedelsiz ? [[u, 0, 1]] : [])], tarih)) });
-    } else if (k === 2) c.dogru.push({ tur: "giriş", id: await ikisi(u => o.giris(u, f, tarih, { qty: 100 })) });
+      c.dogru.push({ tur: "alış", f, tek: !once, id: await ikisi(u => o.alis([...(once ? [[u, once, 100]] : []), [u, f, 100], ...(bedelsiz ? [[u, 0, 1]] : [])], tarih)) });
+    } else if (k === 2) c.dogru.push({ tur: "giriş", f, id: await ikisi(u => o.giris(u, f, tarih, { qty: 100 })) });
     else if (k === 3) {
       if (ayni(await o.kart(c.U), f)) c.istisna = true;
       await ikisi(u => o.elle(u, f));
     } else if (k < 7) c.yanlis.push(r(3) ? { tur: "alış", f, gun: tarih, id: await o.alis([[c.U, f, 100]], tarih) } : { tur: "giriş", f, gun: tarih, id: await o.giris(c.U, f, tarih, { qty: 100 }) });
     else if (k === 7) {
       const d = c.dogru[r(c.dogru.length || 1)];
-      // Az sayıda fiyatlı dizide alışın Düzenle'si SINANMAZ: Düzenle karta yalnız kart o an belgenin eski fiyatını taşıyorsa yazar (editedCardPrice), kartta duran yanlış fiyat o eşitliği
-      // bozar ya da rastlantıyla kurar. Eşit fiyatlı iki alışın eskisi: alis-fiyati-257.test.mjs.
-      if (!d || (d.tur === "alış" && (!d.tek || havuz))) return;
+      if (!d || (d.tur === "alış" && !d.tek)) return;
+      if (havuz && d.tur === "alış" && ayni(await o.kart(c.U), d.f) && !ayni(await o.kart(c.T), d.f)) c.istisna = true;
+      d.f = f;
       for (const [n, u] of [c.U, c.T].entries()) {
         if (d.tur === "alış") await o.duzenle(d.id[n], [[u, f, 100]]);
         else await o.girisDuzelt(u, d.id[n], { unitPrice: String(f).replace(".", ",") });

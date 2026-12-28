@@ -1439,16 +1439,14 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const after = linesOf(existing.id);
       // 2.5.7: belgeden çıkan, bedelsize dönen ya da fiyatı değişen kalemin eski fiyatı kartta kalmışsa kart yenilenir. İzde ürünün kendisi de durur (kalemin adı değişebilir).
       const afterPrices = new Map((stock()?.invoiceStock?.pricesOf(existing.id) || []).map(row => [row.itemId, row.price]));
-      const fallen = beforePrices.filter(row => !afterPrices.has(row.itemId) || !samePrice(afterPrices.get(row.itemId), row.price)).map(row => ({ ...row, id: existing.id, at: existing.issuedAt }));
+      const fallen = beforePrices.filter(row => !afterPrices.has(row.itemId) || !samePrice(afterPrices.get(row.itemId), row.price)).map(row => ({ ...row, id: existing.id, at: existing.issuedAt, ...(afterPrices.has(row.itemId) ? { next: afterPrices.get(row.itemId) } : {}) }));
       const added = [...afterPrices.keys()].filter(itemId => !before.some(line => line.itemId === itemId));
-      // card: Düzenle'nin karta yazdığı ürünler (editedCardPrice).
-      const card = fallen.filter(row => afterPrices.has(row.itemId) && samePrice(stock().invoiceStock.itemFor(row.itemId).unitPrice, afterPrices.get(row.itemId))).map(row => row.itemId);
       audit(user, "invoice.edited", existing.id, {
         number: existing.number,
         kind: existing.kind,
         before: { accountId: existing.accountId, date: existing.issueDate, payable: existing.tryPayable, lines: before.map(line => ({ name: line.name, qty: line.qty, unitPrice: line.unitPrice, vatRate: line.vatRate })) },
         after: { accountId: doc.account.id, date: doc.date, payable: c2(doc.money.payable), lines: after.map(line => ({ name: line.name, qty: line.qty, unitPrice: line.unitPrice, vatRate: line.vatRate })) },
-        ...(fallen.length || added.length ? { stockPrices: { fallen, added, ...(card.length ? { card } : {}) } } : {}),
+        ...(fallen.length || added.length ? { stockPrices: { fallen, added } } : {}),
       });
       if (fallen.length) stock().invoiceStock.refreshPrices(fallen, { traced: true });
       writeOffGuard?.check();
