@@ -197,6 +197,11 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
    yazılı yanıtlanır; (3) kılavuz ve eski kararlar aranır. Üçü yapılmadıysa öneri yazılmaz; öneriyle birlikte programın bugün ne yaptığı bir cümleyle söylenir. Ajanların önerileri de bu süzgeçten geçer.
 6. "en mükemmeli hedefliyorsun, basit işleri karmaşıklaştırıyorsun, söyleneni genellemeye ve daha geniş manalar çıkarmaya çalışıyorsun" (28.12.2026) → Söylenen, söylendiği kadar uygulanır; daha geniş bir anlam
    çıkarılacaksa uygulanmadan önce tek cümleyle sorulur. İşi gören en basit yol seçilir.
+   ÖRNEKLE KARAR (kullanıcı, aynı gün: "her durumda değişebilir kararlar, bazen derin analiz gerekir bazen de abartmamak"). Ölçü: bu iş ofiste günlük olarak yapılıyor mu, yanlışsa müşteri ne kaybeder?
+   - DERİN ANALİZ gerekti: taksitli müşteride Gecikmiş Borç fazla çıkıyordu. Her ofiste olur, müşteriden yanlış para istenir → nedeni sonuna kadar arandı, doğruydu.
+   - ABARTMA oldu: hiçbir ofisin art arda yapmayacağı on adımlık rastgele işlem dizisindeki kart farkı saatlerce kovalandı, paket bekledi → ilk görüldüğünde tek cümleyle sorulmalıydı.
+   - GENELLEME oldu: "İstisna olarak kalsın" tek bir konu için söylenmişti; söz yalnız o konuya uygulanır, benzerlerine kendiliğinden yayılmaz.
+   Örneklerin hiçbirine benzemiyorsa ya da arada kalınırsa: kısa soru + öneri.
 
 ## Yazım düzeni (kullanıcı kararı, 30.09.2026 — bundan sonraki her eklemede)
 - Programın ürettiği adlar — pencere başlığı, düğme, sekme, menü, kolon başlığı, gösterge, form alanı, açılır liste
