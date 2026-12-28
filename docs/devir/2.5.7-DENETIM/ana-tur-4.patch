@@ -1,0 +1,176 @@
+From d3c55a5e97ae65ce025359de06500682b403c39e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 14:22:22 +0000
+Subject: [PATCH] =?UTF-8?q?2.5.7=20ana=20tur=204=20(yaln=C4=B1z=20ekran=20?=
+ =?UTF-8?q?denemeleri):=20kapal=C4=B1=20kart,=20vergi=20sat=C4=B1r=C4=B1?=
+ =?UTF-8?q?=20ve=20kapal=C4=B1=20iptal=20yeni=20davran=C4=B1=C5=9Fla;=20ka?=
+ =?UTF-8?q?rtlar=20y=C3=BCklenince=20okunur?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EhegDvmPQ9hx2ibfitm6og
+---
+ test/e2e/gg244-esmm-gonder.mjs        |  6 +++---
+ test/e2e/senaryo-d5t3-b5.mjs          |  8 ++++++--
+ test/e2e/senaryo-defter-243.mjs       | 18 ++++++++----------
+ test/e2e/senaryo-dkfix-250.mjs        | 21 ++++++++++++++++-----
+ test/e2e/senaryo-fatura-iptal-255.mjs |  9 +++------
+ 5 files changed, 36 insertions(+), 26 deletions(-)
+
+diff --git a/test/e2e/gg244-esmm-gonder.mjs b/test/e2e/gg244-esmm-gonder.mjs
+index 27d4238ce..3ad793f24 100644
+--- a/test/e2e/gg244-esmm-gonder.mjs
++++ b/test/e2e/gg244-esmm-gonder.mjs
+@@ -307,9 +307,9 @@ try {
+     ok(card.includes("Kâğıt makbuz olarak düzenlendi; e-SMM gönderilmez"), "kartta nedeni yazar");
+     // Ek (ana oturum, e-SMM ajanının gözlemi): e-SMM kullanıcısı kâğıt makbuz düzenlemez (kayıt 400 dönüyordu, düğme açıktı) → Düzenle pasif, nedeni görünür;
+     // kâğıt belgede e-Belge XML'i yok → "XML İndir" yok (doğuştan kâğıt faturadaki gibi); başlık makbuz dilinde.
+-    const modifyButton = await page.$(`${modal} [data-act="modify"]`);
+-    const modifyTitle = modifyButton ? await modifyButton.getAttribute("title") : "";
+-    ok(Boolean(modifyButton) && (await modifyButton.isDisabled()) && /kâğıt serbest meslek makbuzu düzenlemez/.test(modifyTitle || ""), `bırakılan makbuzda Düzenle pasif, nedeni: "${modifyTitle}"`);
++    // Kart yeniden çizilebilir: düğme iki ayrı okumada değil, tek okumada sorulur.
++    const { off: modifyOff, title: modifyTitle } = await page.$eval(`${modal} [data-act="modify"]`, node => ({ off: node.disabled, title: node.title }));
++    ok(modifyOff && /kâğıt serbest meslek makbuzu düzenlemez/.test(modifyTitle || ""), `bırakılan makbuzda Düzenle pasif, nedeni: "${modifyTitle}"`);
+     ok(/Düzenle kapalı: Bu makbuz kâğıt makbuz olarak bırakıldı/.test(card), "Düzenle'nin nedeni kartta görünür yazı");
+     ok(!(await page.$(`${modal} a[href$="/ubl.xml"]`)), "kâğıt makbuzda XML İndir yok");
+     const closersHead = await textOf(page, `${modal} .hof-inv-closers h5`);
+diff --git a/test/e2e/senaryo-d5t3-b5.mjs b/test/e2e/senaryo-d5t3-b5.mjs
+index 14aa544db..5e785b06d 100644
+--- a/test/e2e/senaryo-d5t3-b5.mjs
++++ b/test/e2e/senaryo-d5t3-b5.mjs
+@@ -142,7 +142,8 @@ async function rapor(page, id) {
+ async function kartlar(s) {
+   await fresh(s.page, `${s.BASE}/`);
+   await s.page.waitForSelector("#hof-pulse", { timeout: 60000 });
+-  await s.page.waitForFunction(() => /Toplam Alacak/.test(document.getElementById("hof-pulse")?.innerText || ""), null, { timeout: 30000 });
++  // Kartlar tek tek dolar: biri "Yükleniyor" iken okunursa önce ↔ sonra karşılaştırması ekranın hızını ölçer (2.5.7 adayında düştü).
++  await s.page.waitForFunction(() => { const t = document.getElementById("hof-pulse")?.innerText || ""; return /Toplam Alacak/.test(t) && !/Yükleniyor/.test(t); }, null, { timeout: 30000 });
+   return text(s.page, "#hof-pulse");
+ }
+ async function sirketlerOzeti(s, name) {
+@@ -242,7 +243,10 @@ try {
+   ok(Boolean(yasSonra) && yasSonra.join(" | ").includes("1.000,00") && yasSonra.join(" | ").includes("800,00") && yasSonra.join(" | ").includes("200,00"), `devirli Alacak Yaşlandırma: 1.000 = 800 + 200 (${JSON.stringify(yasSonra)})`);
+   ok(JSON.stringify(once.yas.satirlar) === JSON.stringify(sonra.yas.satirlar) && JSON.stringify(once.yas.toplam) === JSON.stringify(sonra.yas.toplam), "Alacak Yaşlandırma devirden önce = sonra");
+   // Ana sayfa kartları ve Şirketler Özeti: önce = sonra.
+-  ok(once.pulse === sonra.pulse, `özet kartları önce = sonra (${sonra.pulse.replace(/\n/g, " / ").slice(0, 300)})`);
++  // Fatura kutusu Faturalar penceresinin Açık Bakiye'sidir: devredilen belgeler arşivdedir, kutuya girmez (2.5.6'da da böyle; karar 2.5.8 listesinde). Öbür kutular aynı kalır.
++  const faturasiz = pulse => pulse.replace(/\nFatura\n[^\n]*\n[^\n]*/, "\nFatura");
++  ok(faturasiz(once.pulse) === faturasiz(sonra.pulse), `özet kartları (Fatura dışında) önce = sonra (${sonra.pulse.replace(/\n/g, " / ").slice(0, 300)})`);
++  ok(/\nFatura\n₺800,00\nAçık satış faturası\n/.test(once.pulse), "Fatura kutusu devirden önce açık 800'ü gösterir");
+   ok(JSON.stringify(once.ozet) === JSON.stringify(sonra.ozet), `Şirketler Özeti satırı önce = sonra (${JSON.stringify(sonra.ozet).slice(0, 400)})`);
+   ok(A.errors.length === 0, `sayfa hatası yok (${A.errors.join(" | ").slice(0, 300)})`);
+   console.log(`IADE-NO ${JSON.stringify({ tz: TZ, iadeNo })}`);
+diff --git a/test/e2e/senaryo-defter-243.mjs b/test/e2e/senaryo-defter-243.mjs
+index 712946f31..f149ba888 100644
+--- a/test/e2e/senaryo-defter-243.mjs
++++ b/test/e2e/senaryo-defter-243.mjs
+@@ -268,7 +268,7 @@ try {
+   // 2.5.0 birleşik tur 6 — S94 = A (kullanıcı 10.11.2026): Kasa açılışından önce tarihli Vergi Ödemesi (yedekten / eski sürümden / Silinenler'den) Kasa'dan
+   // düzeltilmek istenince ileti çıkış yolunu söyler. Veri API'den (programın kendi uçları): açılış yokken 02.10 KDV 50, silinir, Kasa açılışı 05.10, Silinenler'den
+   // geri alınır. Son adım: Kasa açılışı öncekileri etkilemesin.
+-  await step("S94 Kasa → açılıştan önce tarihli Vergi Ödemesi ✎ Düzelt → Kaydet: ileti 'açılış günü ya da sonrası / açılışı öne alma' yolunu söyler; satır değişmez", async () => {
++  await step("S94 Kasa → açılıştan önce tarihli Vergi Ödemesi: satırda ✎ yok (2.5.7 D15), Sil'in ipucu yolu söyler; düzeltme isteğinin iletisi 'açılış günü ya da sonrası / açılışı öne alma' yolunu söyler; satır değişmez", async () => {
+     await must("S94 Vergi Ödemesi (açılış yokken)", api.post("/api/workspace/tax/payments", { way: "cash", date: "2026-10-02", taxType: "kdv", amount: "50", description: "KDV S94", cashForce: true, similarOk: true, force: true }));
+     const taxId = app.store.get("SELECT id FROM cash_entries WHERE COALESCE(tax_json, '') <> '' AND date = '2026-10-02'")?.id;
+     ok(Boolean(taxId), "ön koşul: 02.10 Vergi Ödemesi Kasa'da");
+@@ -279,15 +279,13 @@ try {
+     await must("S94 geri yükle", api.post("/api/admin/trash/restore", { id: item?.id }));
+     await closeAll();
+     await page.click('#hof-sidecard [data-action="cash"]');
+-    await page.waitForSelector(`${MODAL} [data-edit="${taxId}"]`, { timeout: 15000 });
+-    await page.click(`${MODAL} [data-edit="${taxId}"]`);
+-    await page.waitForSelector(`${TOP} form [name="amount"]`, { timeout: 10000 });
+-    await fill("amount", "60");
+-    await page.click(`${TOP} form button[type="submit"]`);
+-    const shown = await page.waitForFunction(sel => {
+-      const box = document.querySelector(`${sel} .hof-form-error`);
+-      return box && box.textContent.trim() ? box.textContent.trim() : null;
+-    }, TOP, { timeout: 10000 }).then(handle => handle.jsonValue()).catch(() => "");
++    await page.waitForSelector(`${MODAL} [data-delete="${taxId}"]`, { timeout: 15000 });
++    ok((await page.$$(`${MODAL} [data-edit="${taxId}"]`)).length === 0 && (await page.$$(`${MODAL} [data-edit]`)).length > 0, "vergi satırında ✎ yok, öbür elle girilen satırda var");
++    const ipucu = await page.getAttribute(`${MODAL} [data-delete="${taxId}"]`, "title");
++    ok(/Vergi Ödemesi düzeltilmez; silip doğru tutarla yeniden girin/.test(ipucu || ""), `Sil'in ipucu yolu söyler: "${ipucu}"`);
++    // Başka pencereden ya da eski ekrandan gelen istek yine aynı iletiyi alır.
++    const put = await api.put(`/api/workspace/cash/${taxId}`, { type: "out", amount: "60", date: "2026-10-02", description: "KDV S94" });
++    const shown = String(put.data?.error || "");
+     ok(/^Bu hareket bir Vergi Ödemesi; Kasa'dan düzeltilmez\. Silip Vergi Ödemesi'nden doğru tutarla yeniden girin\. Hareket Kasa açılışından \(05\.10\.2026\) önce tarihli: yeniden girerken tarihi Kasa açılış günü ya da sonrası yapın; ödeme gerçekten açılıştan önceyse yönetici Kasa → Açılış Bakiyesi'nin tarihini öne alabilir\.$/.test(shown), `ileti: “${shown}”`);
+     await shot("s94-vergi-iletisi");
+     const row = app.store.get("SELECT amount, date FROM cash_entries WHERE id = ?", taxId);
+diff --git a/test/e2e/senaryo-dkfix-250.mjs b/test/e2e/senaryo-dkfix-250.mjs
+index 5aa2b03c2..c4286b5de 100644
+--- a/test/e2e/senaryo-dkfix-250.mjs
++++ b/test/e2e/senaryo-dkfix-250.mjs
+@@ -125,7 +125,7 @@ async function openPlanCard(planId, status = "all") {
+ // Düzenle → kalan ödeme (rest: "installments" Taksitlendir / "open" Açık Hesap (Vadeli) — tıklanır) → Değişiklikleri Kaydet → onay metni. answer: "yes" (kaydet) / "no" (Vazgeç).
+ // GÖZLEM (önceden var — v2.4.9'dan): kaydedilmiş taksitli faturanın Düzenle formu kalan ödemeyi 'Açık Hesap (Vadeli)' seçili açar (istemcinin payFrom'u payment.rest === "installments"
+ // arar; kaydedilmiş belgede rest tutardır, mode "installments"). Açılıştaki seçim `opened` olarak döner.
+-async function modifyAsk(id, { rest = "", answer = "yes" } = {}) {
++async function modifyAsk(id, { rest = "", count = "", answer = "yes" } = {}) {
+   await openInvoiceCard(id);
+   await page.click(`${inv} [data-act="modify"]`);
+   await page.waitForSelector(`${inv} [data-act="issue"]`, { timeout: 15000 });
+@@ -135,6 +135,11 @@ async function modifyAsk(id, { rest = "", answer = "yes" } = {}) {
+     await page.click(`${inv} input[data-rest="${rest}"]`);
+     await human();
+   }
++  if (count) {
++    await page.fill(`${inv} [data-payf="installments.count"]`, count);
++    await page.keyboard.press("Tab");
++    await human();
++  }
+   await page.click(`${inv} [data-act="issue"]`);
+   await page.waitForSelector(`${topSel} [data-answer="yes"]`, { timeout: 15000 });
+   await human();
+@@ -150,7 +155,8 @@ async function modifyAsk(id, { rest = "", answer = "yes" } = {}) {
+     },
+   };
+ }
+-const REOPEN = "Bu faturanın kapatılmış taksit kartı yeniden açılır; kalan borç yeni ödeme planına girer.";
++const REOPEN = "Bu faturanın kapatılmış taksit kartı yeniden açılır; kalan borç yeni ödeme planına girer, taksitlere elle verdiğiniz vade ve açıklamalar silinir.";
++const STAYS = "Bu faturanın kapatılmış taksit kartı kapalı kalır; taksitlerin vadeleri ve açıklamaları değişmez.";
+ const DROP = "Bu faturanın kapatılmış taksit kartı kaldırılır; kalan borç faturanın vadesiyle açık hesapta izlenir.";
+ 
+ try {
+@@ -223,9 +229,14 @@ try {
+     const p = planOf(f);
+     await closeByApi(p);
+     ok(planRow(p).status === "closed", "kart kapalı (veri tabanı)");
+-    // Düzenle formu kalan ödemeyi Açık Hesap seçili açar (GÖZLEM, önceden var) → Taksitlendir tıklanır (yeni ödeme planı).
+-    const { ask, answer, opened } = await modifyAsk(f, { rest: "installments" });
+-    console.log(`    GÖZLEM (önceden var): Düzenle formu açılışta kalan ödeme '${opened}' seçili`);
++    // 2.5.7 (S-256-4): hiçbir şey değişmeden kaydedilen faturada kart kapalı kalır, vadeleri korunur.
++    const ayni = await modifyAsk(f);
++    ok(ayni.opened === "installments" && ayni.ask.includes(STAYS) && !ayni.ask.includes(REOPEN) && !ayni.ask.includes(DROP), `değişiklik yokken onayda: "${STAYS}" — ${ayni.ask.slice(0, 420)}`);
++    await ayni.answer();
++    ok(planOf(f) === p && planRow(p).status === "closed" && !planRow(p).deletedAt, "değişmeden kaydedince kart aynı kart ve kapalı (veri tabanı)");
++    ok((await totals(B)).balance === 900, "değişmeden kaydedince bakiye 900");
++    // Ödeme planı değişince (3 → 4 taksit) kart yeniden açılır.
++    const { ask, answer } = await modifyAsk(f, { rest: "installments", count: "4" });
+     ok(ask.includes(REOPEN), `onayda: "${REOPEN}" — ${ask.slice(0, 420)}`);
+     ok(!ask.includes(DROP), "kaldırılır cümlesi YOK");
+     await shot("s235-duzenle-onayi-yeniden-acilir");
+diff --git a/test/e2e/senaryo-fatura-iptal-255.mjs b/test/e2e/senaryo-fatura-iptal-255.mjs
+index 4b5d2c9d3..51e8c7153 100644
+--- a/test/e2e/senaryo-fatura-iptal-255.mjs
++++ b/test/e2e/senaryo-fatura-iptal-255.mjs
+@@ -255,12 +255,9 @@ try {
+   await moveClock(clock, page, "2027-01-03T09:00:00");
+   await must("Aralık mahsubu", api.post(`${W}/tax/vat-offset`, { month: "2026-12" }));
+   await kartAc(aralik);
+-  await page.click(`${inv} [data-act="cancel"]`);
+-  await page.waitForSelector(`${top} [name="reason"]`);
+-  ok(/31\.12\.2026 tarihiyle ters kayıt yazılır/.test(await textOf(top)), "pencere ters kaydın gününü 31.12.2026 söyler");
+-  await page.click(`${top} button[type="submit"]`);
+-  await page.waitForFunction(sel => /hiçbir kayıt değişmedi/.test(document.querySelector(sel)?.textContent || "") || /hiçbir kayıt değişmedi/.test(document.querySelector(".hof-toast-stack, .hof-toasts, .hof-toast")?.textContent || ""), top);
+-  const ret = `${await textOf(top)} ${await textOf(".hof-toast")}`;
++  // 2.5.7 C2: reddedilecek iptal baştan kapalıdır; nedeni ve yolu düğmenin altında okunur.
++  ok(await page.$eval(`${inv} [data-act="cancel"]`, node => node.disabled), "İptal Et kapalı");
++  const ret = (await page.$$eval(`${inv} .hof-inv-blocks li`, nodes => nodes.map(node => node.textContent.replace(/\s+/g, " ").trim()))).find(satir => satir.startsWith("İptal Et kapalı:")) || "";
+   ok(/28\.12\.2026 tarihli.*Aralık 2026 KDV mahsubu yapılmış.*Ne yapmalı:.*mahsubunu geri alın, faturayı iptal edin, mahsubu yeniden yapın; ya da bu yıl iade faturası kesin\./.test(ret), "neden ve ne yapılacağı okunur");
+   await shot("e-yil-kapali");
+   ok(db("SELECT status FROM invoices WHERE id = ?", aralik)[0].status === "issued", "fatura iptal edilmedi");
+-- 
+2.43.0
+
