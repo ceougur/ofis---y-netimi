@@ -1,5 +1,5 @@
 // 2.5.7 P5 — Yanlış yönlendiren cümleler. Beklenen cümleler ELLE yazılır; yazılan yol programda yürütülür ve gerçekten çalışır.
-//   A6   Şüpheliden çıkarılmış alacakta çıkarma gününden önceye tahsilat: ret aynen, ileti ne olduğunu ve iki yolu yazar ("yöneticinize bildirin" değil).
+//   A6   Şüpheliden çıkarılmış alacakta çıkarma gününden önceye tahsilat: ret aynen, ileti ne olduğunu ve iki yolu yazar ("yöneticinize bildirin" değil); tahsilat dışındaki kayıtta "tahsilatı" demez.
 //   A37  "Devir Denetimi Tutmadı": Sadece Bakiyeyi Aktar seçiliyken Borç ve Alacakları Aktar önerilir.
 //   B11  Dosya No'su ve adı boş kayıt silinirken "—" yazmaz · B12 Teşekkür şablonu borcu ve ödemesi olmayana teşekkür yazmaz · D10 düğme yokken "Mahsup Et" denmez.
 //   A36  Kartı Kapat penceresi: carinin borcu yoksa "gecikmiş sayılır, Alacak Yaz kullanın" demez; borç Kalan'dan azsa borcu yazar.
@@ -40,7 +40,8 @@ describe("2.5.7 — yanlış yönlendiren cümleler", () => {
     const { C, did } = await kur("Selin Ak");
     const ret = await satir(C, "in", 700, "2026-10-10");
     assert.deepEqual([ret.status, ret.data.code], [409, "ledger-integrity"]);
-    assert.equal(ret.data.error, "Bu kayıt, 20.10.2026 tarihinde şüpheliden çıkarılan 500,00 TL tutarını değiştirir (bu kayıtla 0,00 TL kalırdı). Ne yapmalı: tahsilatı 20.10.2026 ya da sonraki bir tarihle girin. Tahsilat gerçekten daha önceyse cari kartı → Şüpheli Alacak'ta o şüpheli kaydını silin, tahsilatı girin; gerekiyorsa alacağı yeniden şüpheliye alın. Hiçbir değişiklik yazılmadı.");
+    assert.equal(ret.data.error, "Bu kayıt, 20.10.2026 tarihinde şüpheliden çıkarılan 500,00 TL tutarını değiştirir (bu kayıtla 0,00 TL kalırdı). Ne yapmalı: bu kaydı 20.10.2026 ya da sonraki bir tarihle girin. Kayıt gerçekten daha önceyse cari kartı → Şüpheli Alacak'ta o şüpheli kaydını silin, sonra bu kaydı girin; gerekiyorsa alacağı yeniden şüpheliye alın. Hiçbir değişiklik yazılmadı.");
+    for (const [ad, res] of [["Alacak Yaz", await satir(C, "credit", 700, "2026-10-10")], ["çek", await api.post(`${W}/cheques`, { direction: "in", kind: "cheque", accountId: C, amount: "700", dueDate: "2026-11-20", receivedOn: "2026-10-10", issueDate: "2026-10-10", number: "9" })]]) assert.deepEqual([ad, res.status, res.data.error], [ad, 409, ret.data.error]);
     await must("birinci yol: çıkarma günü", satir(C, "in", 700, "2026-10-20"));
     const { C: D, did: ikinci } = await kur("Deniz Su");
     await must("ikinci yol: şüpheli kaydı silinir", api.del(`${W}/accounts/${D}/doubtful/${ikinci}`));

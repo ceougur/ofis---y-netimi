@@ -98,12 +98,12 @@ const writeOffText = failures => {
   return `Bu kayıtla carinin ${what} şüpheli kaydın kalanını aşar: Değersiz Alacak, kayda düşen tahsilatlar çıkınca kalanı (en çok ${money((first.roomMinor || 0) / 100)}) aşamaz. ${fix}`;
 };
 
-// 2.5.7 A6: şüpheliden çıkarılmış alacakta çıkarma gününden önceye yazılan tahsilat çıkarılan tutarı değiştirir. Ret aynen; ileti ne olduğunu ve iki yolu yazar.
+// 2.5.7 A6: şüpheliden çıkarılmış alacakta çıkarma gününden önceye yazılan kayıt (tahsilat, Alacak Yaz, çek, iade) çıkarılan tutarı değiştirir. Ret aynen; ileti ne olduğunu ve iki yolu yazar.
 const releaseText = failures => {
   if (!failures.length || !failures.every(item => item.code === "doubtful:records" && Array.isArray(item.releases) && item.releases.length)) return "";
   const [first] = failures[0].releases;
   const day = String(first.date || "").split("-").reverse().join(".");
-  return `Bu kayıt, ${day} tarihinde şüpheliden çıkarılan ${money((first.minor || 0) / 100)} tutarını değiştirir (bu kayıtla ${money((first.leftMinor || 0) / 100)} kalırdı). Ne yapmalı: tahsilatı ${day} ya da sonraki bir tarihle girin. Tahsilat gerçekten daha önceyse cari kartı → Şüpheli Alacak'ta o şüpheli kaydını silin, tahsilatı girin; gerekiyorsa alacağı yeniden şüpheliye alın. Hiçbir değişiklik yazılmadı.`;
+  return `Bu kayıt, ${day} tarihinde şüpheliden çıkarılan ${money((first.minor || 0) / 100)} tutarını değiştirir (bu kayıtla ${money((first.leftMinor || 0) / 100)} kalırdı). Ne yapmalı: bu kaydı ${day} ya da sonraki bir tarihle girin. Kayıt gerçekten daha önceyse cari kartı → Şüpheli Alacak'ta o şüpheli kaydını silin, sonra bu kaydı girin; gerekiyorsa alacağı yeniden şüpheliye alın. Hiçbir değişiklik yazılmadı.`;
 };
 
 // 2.5.5: Mutabakat Testi'ndeki Şüpheli Alacak sapması hangi cari, hangi satır ve ne yapmalı diye yazar (yalnız yazı; denetim aynen).
