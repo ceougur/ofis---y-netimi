@@ -2,11 +2,12 @@
 // çalışır. Bakiye ve Gecikmiş net kalır (S-K4B2-4 = A). Beklenen sayılar elle yazıldı; ikiz (devredilmemiş dosya) ayrıca karşılaştırılır.
 // ESKİ KODDA KIRMIZI: A "2.500 satış, alış yok"; B "liste boş"; D "Mahsup tutarı karşı belgenin kalanını (2.500,00 TL) aşamaz"; E "liste boş"; F "alış 300" (eski avans 100'lük ödemeyi alış faturasına bırakıyordu).
 // G–L (P1 düzeltmesi): devirde artan parası olan cariye yeni yılda fatura, Borç Yaz ve çek de geçmişi okutur. İLK HÂLİNDE KIRMIZI: G "satış 250, alış 200"; H "satış 200, alış 250"; J, K, L yalnız 08.10'un 50'si ödenecek görünür.
+// M, N (ikinci düzeltme): Yeni Borç kartı da okutur. ÖNCEKİ HÂLİNDE KIRMIZI: M "alış 200"; N yalnız 08.10'un 50'si.
 // DERS 59 — hangi yanlış kod bu testi geçerdi? Yalnız tutarı büyüten (alış satırı yok) → A; Gecikmiş'i brüt yapan → A (4.000); yalnız devrin "+" işaretine bakan → son sınama (2.5.5 / 2.5.6 kaydı).
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { before, describe, it } from "node:test";
-import { OCAK, alis, borcYaz, elle, fatura, g, kos, odeme, tahsilat } from "./fixtures/ikiz-255-ortak.mjs";
+import { OCAK, alis, borcYaz, elle, fatura, g, kart, kos, odeme, tahsilat } from "./fixtures/ikiz-255-ortak.mjs";
 
 const satis = fatura("05.12", 4000, "20.12");
 const alisi = alis("10.12", 1500, "31.03");
@@ -38,6 +39,8 @@ const HUCRELER = {
   J: { ad: "450 satış, 600 tahsilat, 3 × 50 Alacak Yaz; Ocak'ta 100 satış", nakit: true, adim: [...artan, fatura("06.01", 100, "06.01")], acik: UC_ELLI, bakiye: -200, gecikmis: 0 },
   K: { ad: "aynı cari; Ocak'ta 100 Borç Yaz", nakit: true, adim: [...artan, borcYaz("06.01", 100, "06.01")], acik: UC_ELLI, bakiye: -200, gecikmis: 0 },
   L: { ad: "aynı cari; Ocak'ta 100'lük çek verilir", nakit: true, adim: [...artan, verilenCek("06.01", 100)], acik: UC_ELLI, bakiye: -200, gecikmis: 0 },
+  M: { ad: "200 alış, 250 tahsilat, 100 iade; Ocak'ta 4 × 100'lük Yeni Borç kartı", adim: [parcali("05.11", "purchase", "10.12"), tahsilat("20.11", 250), iade("10.12"), kart("10.01", 4, 100, "20.02")], acik: ["Borç (Alış) 100,00 TL"], bakiye: 50, gecikmis: 0 },
+  N: { ad: "J'deki cari; Ocak'ta 100'lük Yeni Borç kartı", nakit: true, adim: [...artan, kart("06.01", 1, 100, "06.01")], acik: UC_ELLI, bakiye: -200, gecikmis: 0 },
 };
 const sonra = async ({ p, O }) => {
   const acik = {};

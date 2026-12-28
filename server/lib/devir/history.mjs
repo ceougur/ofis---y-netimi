@@ -247,7 +247,7 @@ export function cardPrint(total, closed, schedule = []) {
 /**
  * Geçmişin okunacağı cariler ve okunmayanların taksit kapanışları — toplu SQL, cari başına sorgu yok. Ölçüt (biri yeter): devirde konan işaret · devirle gelen kart değişmiş · K'deki kalanından çok ya da
  * kapanmış hedefe bağ · taksit seçilmeden kapanmış taksiti olan karta tahsilat · eski yıl belgesine iade / iptal · karttan ya da faturaya geri ödeme, asıl satışı eski yılda olan POS iadesi · eski yıl çekinin sonraki olayı · şüpheli kayıt · eski yıl belgesine
- * Mahsup Et · yeni Mevcut Borç kartı · geçmişinde iade olan caride ters yönde bağsız para · avansı olan caride bağsız ödeme · iadesi ya da avansı olan caride yeni belge, çek, Borç / Alacak Yaz · satış ↔ alış netleşmesi.
+ * Mahsup Et · yeni Mevcut Borç kartı · geçmişinde iade olan caride ters yönde bağsız para · avansı olan caride bağsız ödeme · iadesi ya da avansı olan caride yeni belge, çek, Borç / Alacak Yaz, Yeni Borç kartı · satış ↔ alış netleşmesi.
  * Dönüş: { needed: Set, closures: Map(kart → Map(taksit → [kuruş × 4])), refs: Map(tablo|satır|alan → eski kimlik), lateRefunds: Map(iade satırı → asıl POS satışı), bounces: Map(dönen çekin cari satırı → sayıldığı kart) } ya da null (geçmiş yok).
  */
 export function historyNeeds(store, accountId = null, { schedules = new Map(), all = false } = {}) {
@@ -307,7 +307,8 @@ export function historyNeeds(store, accountId = null, { schedules = new Map(), a
     if (!paid.has(row.planId)) paid.set(row.planId, []);
     paid.get(row.planId).push(row);
   }
-  for (const card of cards.values()) if (!card.run && card.covers && heads.has(card.accountId)) need(card.accountId);
+  // Yeni kartın (Yeni Borç, taksitli fatura) taksitleri de yeni borçtur: iadesi ya da avansı olan caride yukarıdaki Borç Yaz ile aynı ölçüt.
+  for (const card of cards.values()) if (!card.run && heads.has(card.accountId) && (card.covers || heads.get(card.accountId).summary.r || hasAdvance(card.accountId))) need(card.accountId);
   for (const [id, head] of heads) {
     for (const [planId, [print, closures = {}, loose = 0]] of Object.entries(head.summary.k || {})) {
       const card = cards.get(planId);
