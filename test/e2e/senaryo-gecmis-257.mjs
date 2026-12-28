@@ -1,15 +1,16 @@
 // 2.5.7 K1 EKRANDAN — Silmenin kaydı ve "faturam nerede" sorusu (kullanıcı, 26.12.2026).
 //   1. Toplu fatura silme penceresi (S-257-1 = A): belgeler tek tek; adet kutusu boş, sayı tutmadan Sil kapalı ve nedeni yazılı; tutunca silinir.
 //   2. Yönetim › Değişiklik Geçmişi: Silmeler süzgecinde tek satır, "Belgeleri Göster" ile üç belge; kapanır.
-//   3. Numarayla arama: "Aranan Kayıt" cümlesi kim / ne zaman / nereden / kaç belgeyle birlikte; silinmemiş belgeye "silindi" denmez.
+//   3. Numarayla arama: "Aranan Kayıt" cümlesi kim / ne zaman / nereden / aynı seferde toplam kaç belge; silinmemiş belgeye "silindi" denmez.
 //   4. Hata Kaydı: reddedilen silme nedeniyle görünür. Destek Dosyası: pencere cümlesi ve inen dosya (ad ve telefon yok).
-//   5. Yetki: yönetici olmayan, geçmişi gören kullanıcıda Destek Dosyası ve Hata Kaydı görünmez.
+//   5. Yetki: yönetici olmayana Yönetim sayfası açılmaz, yolu söylenir; geçmişi Raporlar › Tüm Raporlar › İşlem Geçmişi'nden, yalnız görme yetkisi kadarıyla okur.
 //   6. Pencere açıkken seçili taslak kaydedilirse hiçbir belge silinmez; pencere güncel listeyle yeniden açılır ve adet sorar.
-// DERS 59 (beklenen ↔ yanlış kod): 1 "2" yazınca kapalı ↔ yalnız boşluğa bakan · 2 satır 1 ↔ belge başına satır · 3 "3 belgeyle birlikte" ↔ seçilen sayı (4) · 5 gizli ↔ yalnız sunucuda 403.
+//   7. On iki belgede pencere 1366 x 768 ve 1100 x 700'e sığar: sıra numaraları görünür, Vazgeç ve Sil kaydırmadan basılır. Süzgeç satırı 820 px'te: kutular aynı boyda, ipucu kesilmez.
+// DERS 59 (beklenen ↔ yanlış kod): 1 "2" yazınca kapalı ↔ yalnız boşluğa bakan · 2 satır 1 ↔ belge başına satır · 3 "toplam 3 belge" ↔ seçilen sayı (4) · 5 cari adı yok ↔ yetkiye bakmadan cariden okuyan · 7 görünür ↔ 220 px sabit liste.
 // Çalıştırma: npm run test:senaryo-gecmis-257
 import { readFileSync } from "node:fs";
 import { unzipSync } from "../fixtures/xlsx-oku.mjs";
-import { createUser } from "../helpers.mjs";
+import { createUser, installPageClock } from "../helpers.mjs";
 import { MODAL, W, ortam } from "./gider-255-ortak.mjs";
 
 const o = await ortam("senaryo-gecmis-257");
@@ -72,7 +73,7 @@ try {
     await o.page.waitForFunction(() => document.querySelectorAll("#adm-audit [data-batch]").length === 1, null, { timeout: 15000 });
     const rows = await satirlar();
     esit(rows.length, 1, "Silmeler süzgecinde satır");
-    ok(/Faturaları birlikte sildi/.test(rows[0]) && /3 belge birlikte silindi · 4 belge seçilmişti · Neden: Deneme kayıtları/.test(rows[0]), rows[0]);
+    ok(/Faturaları birlikte sildi/.test(rows[0]) && /Aynı seferde toplam 3 belge silindi · 4 belge seçilmişti · Neden: Deneme kayıtları/.test(rows[0]), rows[0]);
     await o.page.click("#adm-audit [data-batch]");
     await o.page.waitForSelector("#adm-audit .adm-batch li");
     const belgeler = await o.page.$$eval("#adm-audit .adm-batch li", nodes => nodes.map(node => node.innerText));
@@ -85,7 +86,7 @@ try {
     await o.page.click("#adm-audit-all");
     await ara(docs[0].number);
     const cumle = await o.metin("#adm-audit-where");
-    ok(cumle.includes(`${docs[0].number} (Işıl Çiçekçilik, ₺101,00) 05.11.2026`) && /tarafından sunucu bilgisayarından, 3 belgeyle birlikte silindi\./.test(cumle), cumle);
+    ok(cumle.includes(`${docs[0].number} (Işıl Çiçekçilik, ₺101,00) 05.11.2026`) && /tarafından sunucu bilgisayarından silindi; aynı seferde toplam 3 belge silindi\./.test(cumle), cumle);
     await shot("3-aranan-kayit");
     await ara(kalan.number);
     const duran = await o.metin("#adm-audit-where");
@@ -109,16 +110,33 @@ try {
     ok(metin.includes("Hata Kaydı") && metin.includes(docs[0].number) && !/Işıl|Çiçekçilik|0500 111 22 33/.test(metin), "dosyada belge numarası var, ad ve telefon yok");
   });
   await adim("5. Yönetici olmayan kullanıcı", async () => {
-    await createUser(o.server, api.client, { username: "uzman", role: "avukat", password: "Personel-2026!" });
+    // Yalnız geçmişi gören rol; 2.5.6'nın yazdığı biçimdeki izde cari adı ve tutar yoktur, bu kullanıcıya cariden de okunmaz.
+    const rol = await must("rol", api.post("/api/admin/roles", { name: "Denetçi", permissions: ["audit.view"] }));
+    await createUser(o.server, api.client, { username: "denetci", role: rol.key || rol.id, password: "Personel-2026!" });
+    o.store.run("UPDATE audit_events SET payload_json = ? WHERE entity_id = ? AND type = 'invoice.deleted'", JSON.stringify({ number: docs[0].number, accountId: C }), docs[0].id);
     const context = await o.browser.newContext({ viewport: { width: 1366, height: 900 }, locale: "tr-TR" });
     const page = await context.newPage();
+    await installPageClock(page, o.clock);
     await page.goto(`${o.server.base}/`);
-    await page.fill("#hof-auth input[name=username]", "uzman");
+    await page.fill("#hof-auth input[name=username]", "denetci");
     await page.fill("#hof-auth input[name=password]", "Personel-2026!");
     await Promise.all([page.waitForEvent("load"), page.click('#hof-auth button[type="submit"]')]);
     await page.waitForFunction(() => Boolean(window.HOF?.user), null, { timeout: 30000 });
-    await gecmis(page);
-    esit([await page.isVisible("#adm-audit"), await page.isVisible("#adm-support-file"), await page.isVisible("#adm-errors-box")], [true, false, false], "geçmiş görünür; Destek Dosyası ve Hata Kaydı görünmez");
+    await page.goto(`${o.server.base}/admin.html#audit`, { waitUntil: "load" });
+    await page.waitForSelector("#adm-denied", { state: "visible", timeout: 30000 });
+    esit([await page.isVisible("#adm-denied-audit"), await page.isVisible("#adm-app"), await page.isVisible("#adm-support-file"), await page.isVisible("#adm-errors-box")], [true, false, false, false], "Yönetim açılmaz, geçmişin yolu söylenir; Destek Dosyası ve Hata Kaydı görünmez");
+    await o.shot("5-yonetim-reddi", page);
+    await page.goto(`${o.server.base}/`, { waitUntil: "load" });
+    await page.click('.hof-side-item[data-action="analytics"]', { timeout: 30000 });
+    await page.click(`${MODAL} .hof-rep [data-tab="all"]`);
+    await page.waitForSelector(`${MODAL} [data-report="islem-gecmisi"]`, { timeout: 15000 });
+    esit(await page.$$eval(`${MODAL} [data-report]`, nodes => nodes.map(node => node.dataset.report)), ["islem-gecmisi"], "Raporlar'da yalnız İşlem Geçmişi");
+    await page.click(`${MODAL} [data-report="islem-gecmisi"]`);
+    await page.waitForFunction(no => [...document.querySelectorAll(".hof-rc-table tbody tr")].some(row => row.innerText.includes(no)), docs[0].number, { timeout: 15000 });
+    const satir = async no => (await page.$$eval(".hof-rc-table tbody tr", rows => rows.map(row => row.innerText.replace(/\s+/g, " ").trim()))).filter(text => text.includes(no) && /sildi/.test(text));
+    const eski = await satir(docs[0].number);
+    ok(eski.length === 1 && !/Çiçekçilik|101,00/.test(eski[0]), `izde yazmayan cari adı ve tutar okunmaz: ${eski.join(" | ")}`);
+    ok((await satir(docs[1].number)).some(text => text.includes("Işıl Çiçekçilik")), "izde yazan ad okunur");
     await o.shot("5-yetkisiz", page);
     await context.close();
   });
@@ -145,6 +163,50 @@ try {
     await o.yaz("2");
     await o.page.click(dugme);
     await o.page.waitForFunction(() => [...document.querySelectorAll(".hof-toast")].some(node => /2 belge silindi/.test(node.innerText)), null, { timeout: 15000 });
+  });
+  await adim("7. Pencere küçük ekrana sığar; süzgeç satırı dar pencerede", async () => {
+    const taslak = tutar => must("taslak", api.post(`${W}/invoices`, { kind: "sale", status: "draft", accountId: C, issueDate: "2026-11-02", lines: [{ name: "Hizmet", qty: 1, unitPrice: tutar, vatRate: 0 }], payment: { rest: "open" }, force: true, similarOk: true }));
+    const cok = [await fatura(700)];
+    for (let k = 1; k < 12; k += 1) cok.push(await taslak(700 + k));
+    await o.page.goto(`${o.server.base}/`, { waitUntil: "load" });
+    await o.page.waitForFunction(() => Boolean(window.HOF?.user), null, { timeout: 30000 });
+    await o.page.evaluate(() => void window.HOF.invoices.open());
+    await o.page.click(`${INV} [data-tab="all"]`);
+    for (const doc of cok) await o.page.check(`${INV} input[data-sel="${doc.id}"]`);
+    await o.page.click(`${INV} [data-act="bulk-delete"]`);
+    await o.page.waitForSelector(`${MODAL} input[name="adet"]`);
+    esit(await o.page.$eval(`${MODAL} .hof-bulk-list`, node => getComputedStyle(node).listStyleType), "decimal", "sıra numaraları");
+    for (const [width, height] of [[1366, 768], [1100, 700]]) {
+      await o.page.setViewportSize({ width, height });
+      await o.page.waitForTimeout(300);
+      const olcu = await o.page.evaluate(secici => {
+        const liste = document.querySelector(`${secici} .hof-bulk-list`);
+        const pencere = liste.closest(".hof-modal");
+        const gorunur = dugme => {
+          const kutu = dugme.getBoundingClientRect();
+          const alt = Math.min(innerHeight, pencere.getBoundingClientRect().bottom);
+          return kutu.top >= 0 && kutu.bottom <= alt && dugme.contains(document.elementFromPoint(kutu.left + kutu.width / 2, kutu.top + kutu.height / 2));
+        };
+        return { kaydirma: pencere.scrollTop, dugmeler: [...liste.closest("form").querySelectorAll(".hof-actions button")].map(gorunur), liste: Math.round(liste.getBoundingClientRect().height), tasan: liste.scrollHeight > liste.clientHeight, pencere: [pencere.scrollHeight, pencere.clientHeight] };
+      }, MODAL);
+      ok(olcu.kaydirma === 0 && olcu.dugmeler.length === 2 && olcu.dugmeler.every(Boolean) && olcu.tasan, `${width} x ${height}: Vazgeç ve Sil kaydırmadan görünür ${JSON.stringify(olcu)}`);
+      await shot(`7-pencere-${width}x${height}`);
+    }
+    await o.page.click(`${MODAL} form [data-cancel]`);
+    await o.page.setViewportSize({ width: 820, height: 900 });
+    await gecmis(o.page);
+    const satir = await o.page.evaluate(() => {
+      const kutular = [...document.querySelectorAll(".adm-audit-filters input, .adm-audit-filters select")];
+      const ara = document.querySelector("#adm-audit-q");
+      const stil = getComputedStyle(ara);
+      const kalem = document.createElement("canvas").getContext("2d");
+      kalem.font = `500 ${stil.fontSize} ${stil.fontFamily}`;
+      return { boylar: [...new Set(kutular.map(node => Math.round(node.getBoundingClientRect().height)))], yer: ara.clientWidth - parseFloat(stil.paddingLeft) - parseFloat(stil.paddingRight), yazi: Math.ceil(kalem.measureText(ara.placeholder).width) };
+    });
+    esit(satir.boylar, [44], "süzgeç kutularının boyu");
+    ok(satir.yazi + 20 <= satir.yer, `820 px: ipucu sığar (yazı ${satir.yazi}, yer ${satir.yer})`); // 20: arama kutusunun silme düğmesi
+    await shot("7-suzgec-820");
+    await o.page.setViewportSize({ width: 1366, height: 900 });
   });
 } catch (error) {
   ok(false, `beklenmeyen hata: ${error.stack || error.message}`);

@@ -171,8 +171,13 @@
 .adm-audit-filters .hof-field {
   flex: 1 1 150px;
 }
+/* 300 px: dar pencerede (820 px) büyüteç simgesinin yanında ipucu yazısı kesilmeden sığar. */
 .adm-audit-filters .adm-audit-search {
-  flex: 2 1 260px;
+  flex: 2 1 300px;
+}
+/* DERS 57: takvim simgesi kutuyu 46 px'e uzatır; komşu kutular 44 px (#adm-period-date'teki gibi). */
+.adm-audit-filters input[type="date"] {
+  height: 44px;
 }
 .adm-audit-where ul,
 .adm-batch ol {

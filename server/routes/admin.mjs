@@ -489,9 +489,10 @@ export function registerAdminRoutes(router, context) {
     const query = auditQuery(url);
     const auditLog = auditLogFor(user);
     const data = auditLog.all(query);
+    const together = auditLog.togetherNotes(data.rows);
     const rows = data.rows.map(row => {
       const { day, time } = stampOf(row.createdAt);
-      return { Zaman: `${day} ${time.replace(".", ":")}`, Kişi: row.actorName, İşlem: auditLabel(row.type, row.payload), Ayrıntı: auditLog.detailOf(row) };
+      return { Zaman: `${day} ${time.replace(".", ":")}`, Kişi: row.actorName, İşlem: auditLabel(row.type, row.payload), Ayrıntı: [auditLog.detailOf(row), together(row)].filter(Boolean).join(" · ") };
     });
     const buffer = buildXlsx([{ name: "Değişiklik Geçmişi", columns: ["Zaman", "Kişi", "İşlem", "Ayrıntı"], rows }], { now: clock(), title: "Değişiklik Geçmişi" });
     audit(user, "audit.exported", "xlsx", { count: rows.length, total: data.total, from: query.from, to: query.to });

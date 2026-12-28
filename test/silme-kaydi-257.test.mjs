@@ -4,6 +4,7 @@
 // Toplu grubu zamandan kuran kod: iki kişi aynı dakikada ayrı toplu siler. Sayfayı bellekten bölen kod: 60 kayıtta 1. ve 2. sayfa + toplam.
 // Düzeltme turu (bağımsız göz, K1 ilk hâli 26cc7bea3'te KIRMIZI): "sonradan silinen her faturanın iptalini gizleyen" kod: ayrıca yapılmış iptal listede kalır; geri yüklemeyi yalnız ada bakarak
 // eşleyen: iki sekmede aynı adlı sütun; sınırı iptallerle dolduran: 1 silme + 6 iptal; yetkiye bakmayan: yalnız geçmişi gören rol.
+// Düzeltme 1 (3d3e95e4e'de KIRMIZI): satırı SQL'den tümden eleyen: peşin tutarıyla arama boş döner; satırı hep yazan: fatura numarasıyla arama 4 yanıt verir.
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { ADMIN_PASSWORD, createUser, loginAdmin, startTestServer } from "./helpers.mjs";
@@ -112,7 +113,7 @@ describe("2.5.7 K1 — silme kaydı ve geçmiş", () => {
     assert.deepEqual((await nerede("Gizli Çalışan")).map(item => item.state), ["none"]);
   });
 
-  it("toplu silme: 4 belge seçilir, 1'i reddedilir → tek satır '3 belge birlikte', açılınca 3 belge; cümle '3 belgeyle birlikte'; ret Hata Kaydı'nda", async () => {
+  it("toplu silme: 4 belge seçilir, 1'i reddedilir → tek satır, açılınca 3 belge; her yerde 'aynı seferde toplam 3 belge silindi'; ret Hata Kaydı'nda", async () => {
     const belgeler = [await fatura(ids.cari, 101), await fatura(ids.cari, 102), await fatura(ids.cari, 103), await fatura(ids.cari, 104)];
     const { silen: iade } = { silen: await must("iade", admin.post(`${W}/invoices`, { kind: "sale_return", originalId: belgeler[3].id, accountId: ids.cari, issueDate: "2026-12-22", pricesIncludeVat: true, lines: [{ originLineId: server.app.store.get("SELECT id FROM invoice_lines WHERE invoice_id = ?", belgeler[3].id).id, name: "Uydurma Kalem", qty: 1, unitPrice: 104, vatRate: 0 }], payment: { rest: "open" }, force: true, similarOk: true })) };
     assert.ok(iade.id);
@@ -122,14 +123,25 @@ describe("2.5.7 K1 — silme kaydı ve geçmiş", () => {
     assert.equal(sayfa.total, 1, JSON.stringify(sayfa.rows.map(row => row.detail)));
     const satir = sayfa.rows[0];
     assert.equal(satir.label, "Faturaları birlikte sildi");
-    assert.match(satir.detail, /^3 belge birlikte silindi · 4 belge seçilmişti · Neden: Deneme · IP 192\.168\.1\.20 · toplam ₺306,00$/);
+    assert.match(satir.detail, /^Aynı seferde toplam 3 belge silindi · 4 belge seçilmişti · Neden: Deneme · IP 192\.168\.1\.20 · toplam ₺306,00$/);
     const liste = await must("belgeler", admin.get(`/api/admin/audit/batch/${satir.batch.id}`));
     assert.deepEqual(liste.map(item => item.payload.number).sort(), belgeler.slice(0, 3).map(b => b.number).sort());
     assert.ok(liste.every(item => /Işıl Çiçekçilik · ₺10[123],00/.test(item.detail)), JSON.stringify(liste.map(item => item.detail)));
     // Gruptan yalnız bir belge aranınca da satır bulunur, sayı gruptan okunur.
     assert.deepEqual((await page(`type=silmeler&q=${belgeler[0].number}`)).rows.map(row => row.batch.count), [3]);
     const [cumle] = await nerede(belgeler[1].number);
-    assert.ok(cumle.text.endsWith(`tarafından ${PC} adresli bilgisayardan, 3 belgeyle birlikte silindi.`), cumle.text);
+    assert.ok(cumle.text.endsWith(`tarafından ${PC} adresli bilgisayardan silindi; aynı seferde toplam 3 belge silindi.`), cumle.text);
+    // Dosyalarda belge başına satır vardır; sayı süzgeçten (burada tek belge) değil işlemin bütününden.
+    const { unzipSync } = await import("./fixtures/xlsx-oku.mjs");
+    const excel = unzipSync((await admin.raw("GET", `/api/admin/audit/export.xlsx?type=silmeler&q=${belgeler[0].number}`)).buffer);
+    assert.equal(excel.split("Aynı seferde toplam 3 belge silindi").length - 1, 1);
+    const destek = unzipSync((await admin.raw("GET", "/api/admin/audit/support.xlsx")).buffer);
+    assert.equal(destek.split("Aynı seferde toplam 3 belge silindi").length - 1, 3);
+    assert.ok(![satir.detail, cumle.text, excel, destek].some(text => /belgeyle birlikte|belge birlikte/.test(text)));
+    // Geri yüklenen yalnız bu belgedir; cümle öbürlerini de sayınca hangisi olduğu yazılır.
+    const oge = (await must("silinenler", admin.get("/api/admin/trash"))).find(item => item.ref === belgeler[2].id);
+    await must("geri yükle", admin.post("/api/admin/trash/restore", { id: oge.id }));
+    assert.match((await nerede(belgeler[2].number))[0].text, /aynı seferde toplam 3 belge silindi\. Bu belge 26\.12\.2026 14\.32'de .* tarafından Silinenler'den geri yüklendi\.$/);
     const ret = server.app.store.all("SELECT kind, status, count, entity_id AS id, message FROM error_log WHERE entity_id = ?", belgeler[3].id);
     assert.deepEqual(ret.map(row => [row.kind, row.status, row.count]), [["refused", 409, 1]]);
     assert.match(ret[0].message, /iade faturası var/);
@@ -266,7 +278,8 @@ describe("2.5.7 K1 — silme kaydı ve geçmiş", () => {
     await must("toplu iptal", admin.post(`${W}/invoices/bulk-cancel`, { ids: c.map(x => x.id), reason: "Yanlışlık" }));
     const rows = (await page(`q=${encodeURIComponent("iptal yanlışlık")}`)).rows;
     assert.deepEqual(rows.map(row => [row.label, row.batch.count]), [["Faturaları birlikte iptal etti", 2]]);
-    assert.ok(rows[0].detail.startsWith("2 belge birlikte iptal edildi"), rows[0].detail);
+    assert.ok(rows[0].detail.startsWith("Aynı seferde toplam 2 belge iptal edildi"), rows[0].detail);
+    assert.match((await nerede(c[0].number))[0].text, /tarafından sunucu bilgisayarından iptal edildi; aynı seferde toplam 2 belge iptal edildi\. Bu belge silinmedi, Faturalar › İptal Edilenler sekmesinde duruyor\.$/);
   });
 
   it("silinip geri yüklenen tablo kaydı, sekme ve sütun: kimin geri yüklediği; öbür sekmedeki aynı adlı sütun sayılmaz", async () => {
@@ -320,6 +333,42 @@ describe("2.5.7 K1 — silme kaydı ve geçmiş", () => {
     await must("sekme", admin.post(`${W}/tabs/hide`, { tab: "Aktif" }));
     assert.match((await nerede("öbür kişi")).find(item => item.state === "hidden").text, /silinmedi; bulunduğu Aktif sekmesi silinmiş, Silinenler'den geri yüklenir\.$/);
     await must("sekme geri", admin.post(`${W}/tabs/unhide`, { tab: "Aktif", original: "Aktif" }));
+  });
+
+  it("belgenin satırı: belge aynı yanıttaysa ayrıca yazılmaz; yalnız satır bulunduysa hangi belgenin olduğu söylenir", async () => {
+    const cari = (await must("cari", admin.post(`${W}/accounts`, { name: "Satırlı Müşteri", type: "customer" }))).id;
+    const urun = await must("ürün", admin.post(`${W}/stock`, { name: "Satırlı Ürün", unit: "adet" }));
+    await must("giriş", admin.post(`${W}/stock/${urun.id}/moves`, { kind: "in", qty: "50", unitPrice: "1", date: "2026-12-01", pay: "none" }));
+    const kalem = tutar => [{ itemId: urun.id, name: "Satırlı Ürün", qty: 1, unitPrice: tutar, vatRate: 0 }];
+    const pesin = await fatura(cari, 0, { lines: kalem(7171.71), payment: { cash: [{ amount: 1313.13, method: "cash" }, { amount: 1414.14, method: "bank", bankAccountId: ids.banka }], cheques: [{ instrument: "cheque", amount: 1515.15, dueDate: "2027-02-10", serialNo: "SR-55", bank: "Örnek Banka" }], rest: "open" } });
+    const taksitli = await fatura(cari, 0, { lines: [{ name: "Uydurma Kalem", qty: 1, unitPrice: 6464.64, vatRate: 0 }], payment: { cash: [], cheques: [], rest: "installments", installments: { count: 4, firstDue: "2027-01-20", everyMonths: 1 } } });
+    const store = server.app.store;
+    assert.equal(store.get("SELECT COUNT(*) AS n FROM account_entries WHERE account_id = ?", cari).n, 5, "satırlar gerçekten var");
+    const metin = async q => (await nerede(q)).map(item => item.text);
+    const yalniz = async (q, sayi) => { const texts = await metin(q); assert.equal(texts.length, sayi, `${q}: ${texts.join(" | ")}`); return texts; };
+    // Numara, tutar: cari, stok, Kasa / banka tahsilatı ve çekin cari satırı belgenin altında kalır.
+    assert.match((await yalniz(pesin.number, 1))[0], new RegExp(`^${pesin.number} \\(.*silinmedi; 20\\.12\\.2026 tarihiyle kayıtlı\\.$`));
+    await yalniz("7.171,71", 1);
+    assert.match((await yalniz("1.515,15", 1))[0], /^Çek \/ senet SR-55 /);
+    // Taksit kartı kendi kaydıdır, kalır; cari satırı yazılmaz.
+    assert.deepEqual((await yalniz("6.464,64", 2)).map(text => text.split(" (")[0]), [taksitli.number, "Taksit kartı Satırlı Müşteri"]);
+    // Yalnız satır: tutar belgeninkinden farklıdır, arama boş dönmez.
+    for (const [q, bas, no] of [["1.313,13", "Cari hareketi (Satırlı Müşteri, ₺1.313,13, 20.12.2026)", pesin.number], ["1.414,14", "Cari hareketi (Satırlı Müşteri, ₺1.414,14, 20.12.2026)", pesin.number]]) assert.deepEqual(await yalniz(q, 1), [`${bas} silinmedi; kayıtlı. Satış Faturası ${no} belgesinin satırıdır.`]);
+    const taksitler = await yalniz("1.616,16", 4);
+    assert.ok(taksitler.every(text => text.startsWith("Taksit (Satırlı Müşteri, ₺1.616,16, ") && text.endsWith(` silinmedi; kayıtlı. Satış Faturası ${taksitli.number} belgesinin satırıdır.`)), taksitler.join(" | "));
+    // Stoktan cariye satış: cari satırının üst kaydı stok hareketidir.
+    await must("stok satışı", admin.post(`${W}/stock/${urun.id}/moves`, { kind: "out", qty: "1", unitPrice: "1717.17", date: "2026-12-21", pay: "account", accountId: cari }));
+    assert.deepEqual(await yalniz("1.717,17", 1), ["Stok hareketi (Satırlı Ürün, ₺1.717,17, 21.12.2026) silinmedi; kayıtlı."]);
+    assert.ok((await metin("21.12.2026 Satırlı")).concat(await metin("Satırlı Müşteri 1.717,17")).some(text => text.endsWith("Stok hareketi (Satırlı Ürün, ₺1.717,17, 21.12.2026) kaydının satırıdır.")));
+    // Kullanıcının kendi tahsilatı bir belgenin satırı değildir: olduğu gibi yazılır; çok kayıtta elenenler onu gizlemez.
+    for (let k = 0; k < 7; k += 1) await fatura(cari, 30 + k);
+    await must("tahsilat", admin.post(`${W}/accounts/${cari}/entries`, { kind: "in", amount: "1.818,18", date: "2026-12-22", similarOk: true }));
+    assert.deepEqual(await yalniz("1.818,18", 1), ["Cari hareketi (Satırlı Müşteri, ₺1.818,18, 22.12.2026) silinmedi; kayıtlı."]);
+    assert.ok((await nerede("Satırlı Müşteri")).some(item => item.state === "more"), "sınırdan çok kayıt söylenir");
+    // Belgeyi göremeyen kullanıcıya satırın belgesi söylenmez.
+    const rol = await must("rol", admin.post("/api/admin/roles", { name: "Cari Denetçi", permissions: ["audit.view", "accounts.view"] }));
+    const dar = await createUser(server, admin, { username: "caridenetci", name: "Cari Denetçi", role: rol.key || rol.id });
+    assert.deepEqual((await must("dar", dar.get(`/api/admin/audit/where?q=${encodeURIComponent("1.313,13")}`))).answers.map(item => item.text), ["Cari hareketi (Satırlı Müşteri, ₺1.313,13, 20.12.2026) silinmedi; kayıtlı."]);
   });
 
   it("yetki: yalnız geçmişi gören rol, göremediği bölümün cari adını, tutarını ve duran kaydını okuyamaz", async () => {

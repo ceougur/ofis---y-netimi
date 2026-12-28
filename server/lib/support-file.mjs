@@ -72,8 +72,7 @@ export function buildSupportFile({ store, log, from = "", to = "", program, now 
   const ipText = ip => (LOCAL_IP.test(String(ip || "")) ? String(ip) : "");
   const own = ownPrefixes(store);
   const history = log.all({ from, to }, SUPPORT_ROWS_MAX);
-  const counts = new Map();
-  for (const row of history.rows) if (row.payload.batch?.id) counts.set(row.payload.batch.id, (counts.get(row.payload.batch.id) || 0) + 1);
+  const together = log.togetherNotes(history.rows);
   const events = history.rows.map(row => ({
     Zaman: when(row.createdAt),
     "Kullanıcı Hesabı": account(row.actorId, row.actorName),
@@ -83,7 +82,7 @@ export function buildSupportFile({ store, log, from = "", to = "", program, now 
     Tutar: amountOf(row.payload),
     "Kayıt Numarası": recordNo(row.entityId),
     "Cari Kayıt Numarası": recordNo(row.payload.accountId),
-    "Birlikte İşlenen": row.payload.batch?.id ? String(counts.get(row.payload.batch.id) || "") : "",
+    "Toplu İşlem": together(row),
   }));
   const range = log.rangeOf({ from, to }, "last_at");
   const errors = store
@@ -108,7 +107,7 @@ export function buildSupportFile({ store, log, from = "", to = "", program, now 
   const buffer = buildXlsx(
     [
       sheet("Program Bilgisi", ["Bilgi", "Değer"], info.map(([Bilgi, Değer]) => ({ Bilgi, Değer: String(Değer ?? "") }))),
-      sheet("İşlem Geçmişi", ["Zaman", "Kullanıcı Hesabı", "Bilgisayar", "İşlem", "Belge No", "Tutar", "Kayıt Numarası", "Cari Kayıt Numarası", "Birlikte İşlenen"], events),
+      sheet("İşlem Geçmişi", ["Zaman", "Kullanıcı Hesabı", "Bilgisayar", "İşlem", "Belge No", "Tutar", "Kayıt Numarası", "Cari Kayıt Numarası", "Toplu İşlem"], events),
       sheet("Hata Kaydı", ["Son Zaman", "İlk Zaman", "Adet", "Tür", "Kullanıcı Hesabı", "Bilgisayar", "İstek", "Durum", "Hata Kodu", "Yer", "Teknik İleti", "Kayıt Numarası", "Sürüm"], errors),
     ],
     { title: "Destek Dosyası", now },

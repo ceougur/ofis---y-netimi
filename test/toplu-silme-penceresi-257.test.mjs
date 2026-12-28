@@ -55,6 +55,18 @@ describe("2.5.7 K1 — toplu silme penceresi (saf)", () => {
     assert.equal(bulkCountReason(yeni, "2"), "");
   });
 
+  // Düzeltme 1 (3d3e95e4e'de KIRMIZI): numara silinmişti, 220 px'lik liste 1100 x 700'de düğmeleri aşağı itiyordu.
+  it("liste sıra numaralı; yüksekliği ekrana göre: 1366 x 768 ve 1100 x 700'de Vazgeç ve Sil kaydırmadan görünür", () => {
+    const css = oku("assets/hof-ui.css").split(/\r?\n/).join("\n");
+    const kural = /\n\.hof-bulk-list \{([^}]*)\}/.exec(css)[1];
+    assert.match(kural, /list-style: decimal;/);
+    const [, en, oran, cok] = /max-height: clamp\((\d+)px, (\d+)vh, (\d+)px\);/.exec(kural).map(Number);
+    // Liste dışındaki satırlar 526 px (kenar ve iç boşluk 58, başlıklar 61, açıklama 6 satır 137, iki kutu 137, neden 18, düğmeler 46, aralar 70); pencere ekrandan 36 px kısa.
+    for (const [ekran, sigar] of [[768, 732], [700, 664]]) assert.ok(526 + Math.min(cok, Math.max(en, (ekran * oran) / 100)) <= sigar, `${ekran} px`);
+    assert.ok(en >= 90, "en az üç belge görünür");
+    assert.match(css, /\.hof-form:has\(\.hof-bulk-list\):has\(\[name="posOutcome"\]\) > \.hof-actions \{\n  position: sticky;\n  bottom: 0;/);
+  });
+
   it("pencere bu işlevleri kullanır; sayı kaydederken de denetlenir", () => {
     const bas = kaynak.indexOf("function askBulkDelete(");
     const pencere = kaynak.slice(bas, kaynak.indexOf("async function bulkCancel()", bas));
@@ -78,12 +90,18 @@ describe("2.5.7 K1 — Değişiklik Geçmişi çizimi (saf)", () => {
   });
 
   it("satırlar: toplu silme tek satır ve düğmesi; metinler kaçışlı; boş liste cümlesi", () => {
-    const html = G.rowsHtml({ rows: [{ createdAt: "t1", actorName: "<i>A", label: "Faturaları birlikte sildi", detail: "12 belge birlikte silindi", deletion: true, batch: { id: "batch-1", count: 12 } }, { createdAt: "t2", actorName: "B", label: "Girdi", detail: "" }] });
+    const html = G.rowsHtml({ rows: [{ createdAt: "t1", actorName: "<i>A", label: "Faturaları birlikte sildi", detail: "Aynı seferde toplam 12 belge silindi", deletion: true, batch: { id: "batch-1", count: 12 } }, { createdAt: "t2", actorName: "B", label: "Girdi", detail: "" }] });
     assert.equal(html.match(/<tr/g).length, 2);
     assert.match(html, /class="is-deletion"[\s\S]*data-batch="batch-1"[^>]*>Belgeleri Göster \(12\)</);
     assert.ok(!html.includes("<i>A") && !/undefined|null/.test(html));
     assert.match(G.rowsHtml({ rows: [] }), /Bu süzgece uyan işlem yok\./);
     assert.equal(G.batchHtml("batch-1", [{ detail: "SAT1 · <x>" }, { detail: "", label: "Faturayı sildi" }]).match(/<li>/g).length, 2);
+  });
+
+  it("süzgeç satırı: tarih kutuları komşusuyla aynı boyda; arama kutusu ipucunu keser kadar daralmaz (DERS 57)", () => {
+    const css = oku("assets/admin.css").split(/\r?\n/).join("\n");
+    assert.match(css, /\.adm-audit-filters input\[type="date"\] \{\n  height: 44px;/);
+    assert.ok(Number(/\.adm-audit-filters \.adm-audit-search \{\n  flex: 2 1 (\d+)px;/.exec(css)[1]) >= 300);
   });
 
   it("sayfa düğmeleri: ilk ve son sayfada kapalı; toplam yazılır; sonuç yoksa düğme yok", () => {
