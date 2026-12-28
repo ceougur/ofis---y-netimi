@@ -7,12 +7,17 @@
 // 2. Kaydın yazılmış satırları kendi dökümündeki faturadan, faturasız kısmı faturasız borçtan, gerisi (kutusu işaretsiz satırlar da) sırayla düşer; yeni satır kalandan alınır. Yetmeyen tutar faturasızdır.
 // 3. Kalemin faturası: canlı dosyadan; yıl sonu devriyle gelen payda arşivden (salt okunur, yıl başına bir kez açılır).
 // 4. Fatura başına K = beyan edilen KDV (KDV − tevkifat), T = ödenecek; ikisi de kaydedilmiş satıştan iadeler düşülerek.
-// 5. Yıl sonu devri kalanı borç sırasının bıraktığı kalemlerle taşır (Değersiz satırı en eski borçtan düşmüş olarak): devirden önce Değersiz yazılmış ve borçların KDV oranı farklıysa
-//    kaydın kendi borcu bilinmez → pay hesaplanmaz, nedeni yazılır (carriedUnclear).
-// 6. Pay BİRİKİMLİ yuvarlanır: yuvarla(o faturadan bugüne kadar yazılan tutar × K ÷ T) − önceki paylar. Kutusu işaretsiz satırlar birikime girmez (vat_detail boş).
+// 5. Yıl sonu devri kalanı borç sırasının bıraktığı kalemlerle taşır (Değersiz satırı en eski borçtan düşmüş olarak). Devrin sakladığı geçmişte (devir_history) o yılın Değersiz satırları vardır:
+//    dökümleri arşivden okunur, pay devredilmemiş dosyadaki gibi hesaplanır (pastOf). Arşiv okunamıyorsa pay hesaplanmaz. Geçmişi olmayan yılda (2.5.4 ve öncesiyle devredilmiş) borçların KDV
+//    oranı farklıysa kaydın kendi borcu bilinmez → pay hesaplanmaz, nedeni yazılır (carriedUnclear).
+// 6. Borçlar bugünkü kayıt sırasıyla dağıtılır: Değersiz satırı yazıldıktan sonra sırada ondan önce duran kayıt listeden çıkarılmışsa satır başka borca kayar → borçlar karışıksa pay
+//    hesaplanmaz, nedeni yazılır (shiftedBy).
+// 7. Pay BİRİKİMLİ yuvarlanır: yuvarla(o faturadan bugüne kadar yazılan tutar × K ÷ T) − önceki paylar. Kutusu işaretsiz satırlar birikime girmez (vat_detail boş).
 import { bookTypeOf } from "../book-type.mjs";
-import { archiveYearsOf, withArchiveDb } from "../devir/archive-invoices.mjs";
+import { archiveYearsOf, closedArchives, withArchiveDb } from "../devir/archive-invoices.mjs";
 import { UNKNOWN_ITEM, doubtfulPieceOf } from "../devir/doubtful-piece.mjs";
+import { hasHistory, readHistory } from "../devir/history.mjs";
+import { DEVIR_YEARS_KEY, devirBaseOf } from "../devir/kurallar.mjs";
 import { minorText, toMinor } from "../minor.mjs";
 
 const lastPart = value => String(value || "").split(":").at(-1);
@@ -90,6 +95,8 @@ export const VAT_SHARE_WHY = Object.freeze({
   tiny: "Bu tutarın KDV payı bir kuruşun altında.",
   done: "Bu tutarın KDV payı daha önceki Değersiz Alacak satırında alındı.",
   devir: "Yıl sonu devrinden önce de Değersiz Alacak yazıldığı için kalanın hangi faturadan geldiği ayrılamıyor; KDV payı yok.",
+  past: "Geçen yılın Değersiz Alacak satırları arşivden okunamadı; KDV payı ayrılamaz.",
+  released: "Değersiz Alacak yazıldıktan sonra bir şüpheli alacak listeden çıkarıldığı için kalanın hangi faturadan geldiği ayrılamıyor; KDV payı yok.",
   noAmount: "Bu tarihle değersiz yazılabilecek tutar yok.",
 });
 const NOTE_REASON = { none: "faturadan doğmadığı", unknown: "faturası bulunamadığı", smm: "Serbest Meslek Makbuzu'ndan doğduğu", card: "sonradan taksitlendirildiği" };
@@ -163,25 +170,79 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
     return { refs, facts, missing: ref => (ref.invoice ? pending.has(ref.invoice) : pendingCards.has(ref.plan)) };
   }
 
-  const rowsOf = party => store.all("SELECT source_id AS recordId, CAST(ROUND(amount * 100) AS INTEGER) AS minor, vat_detail AS detail FROM account_entries WHERE account_id = ? AND source = 'doubtful' ORDER BY rowid", party)
-    .map(row => ({ ...row, detail: detailOf(row.detail) }));
+  // Dosyadaki (canlı ya da arşiv) Değersiz satırları ve şüpheli kayıtlar; kayıtlar kapama sırasıyla.
+  function rowsOf(party, db = store) {
+    const detail = db.get("SELECT 1 AS found FROM pragma_table_info('account_entries') WHERE name = 'vat_detail'") ? "vat_detail" : "''";
+    return db.all(`SELECT id, source_id AS recordId, created_at AS at, CAST(ROUND(amount * 100) AS INTEGER) AS minor, ${detail} AS detail FROM account_entries WHERE account_id = ? AND source = 'doubtful' ORDER BY rowid`, party)
+      .map(row => ({ ...row, detail: detailOf(row.detail) }));
+  }
+  const recordsIn = (party, db = store) => db.all("SELECT id, date, status, updated_at AS updatedAt FROM doubtful_receivables WHERE account_id = ? ORDER BY date, rowid", party);
 
-  // Devirle gelen kayıtta kalanın faturası belirsiz mi. Tek kayıtta devrin kalemleri kaydın kendi borçlarıdır (yazılmış dökümle birlikte faturanın tutarını aşmadıkça); birden çok kayıtta
-  // hangi borcun kime ait olduğu ancak bütün borçlar aynı oranda KDV'li faturaysa sonucu değiştirmez.
-  function carriedUnclear(party, recordId, debts, refs, facts) {
-    if (!store.get("SELECT 1 AS found FROM doubtful_receivables WHERE id = ? AND devir_run <> ''", recordId)) return false;
+  /**
+   * Devredilmiş yıllarda yazılmış Değersiz satırları: { rows, records, unread, unknown, lost }. rows: devrin geçmişinde duran satırlar (dökümleri arşivden); records: o yılların kayıtları, eskiden
+   * yeniye; unread: arşivlerden biri okunamadı ya da geçmişteki satır arşivde yok; unknown: geçmişte olmayan (2.5.4 ve öncesiyle devredilmiş) satırı bulunan yıllar, lost: o satırlar. Geçmiş
+   * bütün yılları tutuyorsa (whole) arşivler yalnız onda satır varsa açılır; tutmuyorsa devirle gelmiş kayıt sorulduğunda (carried) ya da böyle bir kayıt yeni yılda çıkarılmışsa.
+   */
+  function pastOf(party, carried = false) {
+    const history = hasHistory(store) ? readHistory(store, party, { tolerant: true }) : null;
+    const whole = Boolean(history) && !history.lines.some(line => String(line.id).startsWith("devir-"));
+    const known = new Set((history?.lines || []).filter(line => line.origin === "doubtful" && line.credit > 0).map(line => line.id));
+    const out = { rows: [], records: [], unread: false, unknown: [], lost: [] };
+    if (!known.size && (whole || (!carried && !store.get("SELECT 1 AS found FROM doubtful_receivables WHERE account_id = ? AND devir_run <> '' AND status <> 'open'", party)))) return out;
+    for (const year of closedArchives(companies, companyId, devirBaseOf(store.setting(DEVIR_YEARS_KEY, ""))).reverse()) {
+      const read = withArchiveDb(year.file, db => ({ rows: rowsOf(party, db), records: recordsIn(party, db) }));
+      if (!read) {
+        out.unread = true;
+        continue;
+      }
+      out.rows.push(...read.rows.filter(row => known.has(row.id)));
+      out.records.push(...read.records);
+      const lost = read.rows.filter(row => !known.has(row.id));
+      if (lost.length) out.unknown.push(year);
+      out.lost.push(...lost);
+    }
+    out.unread ||= out.rows.length < known.size;
+    return out;
+  }
+
+  // Kayıtlar geçen yılların Değersiz satırları yazılmamış sayılarak, devredilmemiş dosyadaki sırayla (gün → yazım sırası; o yıl kapanmış kayıt da).
+  function withPast(records, past) {
+    if (!past.rows.length) return records;
+    const order = new Map([...past.records, ...records].map(row => [row.id, row]));
+    const held = new Map(records.map(row => [row.id, row.remainingMinor]));
+    for (const row of past.rows) held.set(row.recordId, (held.get(row.recordId) || 0) + row.minor);
+    return [...order.values()].filter(row => held.has(row.id)).map(row => ({ id: row.id, date: row.date, remainingMinor: held.get(row.id) })).sort((a, b) => (a.date === b.date ? 0 : a.date < b.date ? -1 : 1));
+  }
+
+  // Yazıldıktan sonra, sırada hem kendisinden hem sorulan kayıttan önce duran bir kayıt listeden çıkarılmış ya da silinmiş Değersiz satırları (daha önceki kaydın borçları değişmez).
+  function shiftedBy(party, past, rows, recordId) {
+    if (!rows.length) return [];
+    const order = [...new Map([...past.records, ...recordsIn(party)].map(row => [row.id, row])).values()].sort((a, b) => (a.date === b.date ? 0 : a.date < b.date ? -1 : 1));
+    const place = id => order.findIndex(record => record.id === id);
+    const gone = order.slice(0, place(recordId)).filter(record => record.status === "released" || record.status === "cancelled");
+    return rows.filter(row => gone.some(record => record.updatedAt > row.at && place(record.id) < place(row.recordId)));
+  }
+  // Kayan satır payı değiştirir mi: carinin borçları birden çok faturadaysa (ya da bir kısmı faturasızsa) ve oranları farklıysa "rate"; oranlar aynı ama satırın payı alınmışsa "taken".
+  function shiftEffect(party, records, shifted) {
+    const { refs, facts } = sourcesOf(party, [...holdingsOf(party, [...records, { id: "", date: "9999-12-31", remainingMinor: Number.MAX_SAFE_INTEGER }]).values()].flat());
+    const homes = new Set(refs.map(ref => ref.invoice || ""));
+    const rates = new Set([...homes].map(id => (facts.get(id)?.totalMinor > 0 ? `${facts.get(id).kind} ${Math.round((facts.get(id).vatMinor / facts.get(id).totalMinor) * 1e3)}` : "")));
+    return homes.size < 2 ? "" : rates.size > 1 ? "rate" : shifted.some(row => row.detail.length) ? "taken" : "";
+  }
+
+  const carriedRecord = recordId => Boolean(store.get("SELECT 1 AS found FROM doubtful_receivables WHERE id = ? AND devir_run <> ''", recordId));
+  // Devirle gelen kayıtta kalanın faturası belirsiz mi (years: geçmişi olmayan yıllar). Tek kayıtta devrin kalemleri kaydın kendi borçlarıdır (yazılmış dökümle birlikte faturanın tutarını
+  // aşmadıkça); birden çok kayıtta hangi borcun kime ait olduğu ancak bütün borçlar aynı oranda KDV'li faturaysa sonucu değiştirmez.
+  function carriedUnclear(party, years, debts, refs, facts) {
     const rateOf = row => `${row.kind} ${Math.round(((Number(row.vat) - Number(row.withheld)) / Number(row.payable)) * 1e4)}`;
     const held = priorShares([debts.map((debt, index) => ({ fatura: refs[index].invoice || "", tutar: debt.minor }))]);
-    return archiveYearsOf(companies, companyId).some(year => withArchiveDb(year.file, db => {
-      const detail = db.get("SELECT 1 AS found FROM pragma_table_info('account_entries') WHERE name = 'vat_detail'") ? "vat_detail" : "''";
-      const written = db.all(`SELECT ${detail} AS detail FROM account_entries WHERE account_id = ? AND source = 'doubtful'`, party).map(row => detailOf(row.detail));
-      if (!written.length) return false;
+    return years.some(year => withArchiveDb(year.file, db => {
       if (Number(db.get("SELECT COUNT(*) AS n FROM doubtful_receivables WHERE account_id = ? AND status <> 'cancelled'", party).n) === 1)
-        return [...priorShares(written)].some(([invoice, { tutar }]) => facts.has(invoice) && tutar + (held.get(invoice)?.tutar || 0) > facts.get(invoice).totalMinor);
+        return [...priorShares(rowsOf(party, db).map(row => row.detail))].some(([invoice, { tutar }]) => facts.has(invoice) && tutar + (held.get(invoice)?.tutar || 0) > facts.get(invoice).totalMinor);
       const rates = new Set([...db.all(`SELECT ${INVOICE_COLUMNS} FROM invoices WHERE account_id = ? AND status = 'issued' AND kind IN ('sale', 'smm')`, party), ...facts.values()].map(rateOf));
       const unbilled = "SELECT 1 AS found FROM account_entries WHERE account_id = ?1 AND kind = 'debt' AND source <> 'invoice' UNION ALL SELECT 1 FROM plans WHERE account_id = ?1 AND invoice_id = '' LIMIT 1";
       return rates.size > 1 || held.has("") || Boolean(db.get(unbilled, party));
-    }) === true);
+    }) !== false);
   }
 
   /** Silinmiş satırın saklı payı bugün geri alınabilir mi: aynı faturaya sonradan yazılmış satırlarla birlikte faturanın tutarını ve KDV'sini aşmamalı. detail: satırın vat_detail metni. */
@@ -189,7 +250,7 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
     const parts = detailOf(detail);
     if (!parts.length) return true;
     const { facts } = sourcesOf(party, parts.map(({ fatura }) => ({ invoiceId: fatura })));
-    const prior = priorShares(rowsOf(party).map(row => row.detail));
+    const prior = priorShares([...pastOf(party).rows, ...rowsOf(party)].map(row => row.detail));
     return parts.every(({ fatura, tutar, pay }) => {
       const fact = facts.get(fatura);
       const before = prior.get(fatura) || { tutar: 0, pay: 0 };
@@ -206,7 +267,10 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
     const book = bookTypeOf(store);
     if (book === "professional") return closed("professional");
     if (!(minor > 0)) return closed("noAmount");
-    const debts = holdingsOf(party, records).get(recordId) || [];
+    const carried = carriedRecord(recordId);
+    const past = pastOf(party, carried);
+    const all = withPast(records, past);
+    const debts = holdingsOf(party, all).get(recordId) || [];
     const { refs, facts, missing } = sourcesOf(party, debts);
     // Payı hesaplanmayan borcun nedeni; faturalıysa boş.
     const apartOf = ref => {
@@ -217,8 +281,11 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
       return ref.unknown ? "unknown" : ref.covers ? "card" : "none";
     };
     const apart = refs.map(apartOf);
-    if (carriedUnclear(party, recordId, debts, refs, facts)) return closed("devir");
-    const rows = rowsOf(party);
+    if (carried && carriedUnclear(party, past.unknown, debts, refs, facts)) return closed("devir");
+    const rows = [...past.rows, ...rowsOf(party)];
+    const shifted = shiftedBy(party, past, [...past.lost, ...rows], recordId);
+    const shift = shifted.length ? shiftEffect(party, all, shifted) : "";
+    if (shift === "rate") return closed("released");
     const { taken, outsideMinor } = writeOffPieces({
       pieces: debts.map((debt, index) => ({ invoice: ["", "archive"].includes(apart[index]) ? refs[index].invoice || refs[index].plan : "", minor: debt.minor })),
       written: rows.filter(row => row.recordId === recordId),
@@ -232,10 +299,13 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
       else byInvoice.set(refs[index].invoice, (byInvoice.get(refs[index].invoice) || 0) + part);
     }
     if (!byInvoice.size) return closed(["smm", "unknown", "card"].find(why => other[why] > 0) || "none");
+    if (past.unread) return closed("past");
     const prior = priorShares(rows.map(row => row.detail));
     const shareOf = (fatura, tutar, before) => vatShareMinor({ minor: tutar, vat: facts.get(fatura).vatMinor, total: facts.get(fatura).totalMinor, prior: before });
     const detail = [...byInvoice].map(([fatura, tutar]) => ({ fatura, tutar, pay: shareOf(fatura, tutar, prior.get(fatura)) }));
     const total = detail.reduce((sum, row) => sum + row.pay, 0);
+    // Bütün faturalar aynı oranlıyken doğru pay tutarın payıdır; kayan satırın aldığı pay onu kesiyorsa tutar başka faturanındır.
+    if (shift === "taken" && Math.abs(total - detail.reduce((sum, row) => sum + shareOf(row.fatura, row.tutar), 0)) > detail.length) return closed("released");
     if (!total) return closed(detail.every(row => !(facts.get(row.fatura).vatMinor > 0)) ? "noVat" : detail.some(row => shareOf(row.fatura, row.tutar) > 0) ? "done" : "tiny");
     const note = Object.entries(other).filter(([, value]) => value > 0).map(([why, value]) => `Tutarın ${minorText(value)}'si ${NOTE_REASON[why]} için o kısma KDV payı hesaplanmadı.`).join(" ");
     return { minor: total, detail, why: "", note };
