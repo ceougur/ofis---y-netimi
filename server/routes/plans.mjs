@@ -334,12 +334,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     // Ç5-B tur 2b-1 (DK-C5BT2A G-2; beklenen v2.4.9 lib/plans.mjs allocate "total > 0 && kalan 0 && hepsi ödendi"): kuyruk kalanı Mevcut Borç kartında taksitlere
     // bölünmemiş borcu İÇERMEZ (o kısım alttaki borç kalemi olarak kalır — lib/accounts.mjs coverTotal = min(tutar, taksitler)); taksiti olmayan kartta taksit listesi boş →
     // "hepsi ödendi" doğru sayılıyor, kart açılır açılmaz "Bitti" oluyordu (v2.4.9: Aktif). Bitti için ayrıca: kartın KENDİ kalanı 0 (v2.4.9 kuralı) YA DA taksiti olup
-    // taksitlere bölünmemiş kapsam kalmamış (S50 = A: kart seçilmeden alınan tahsilatın kapattığı taksitler — bugünkü gibi). Taksitsiz kart yalnız kartın kendi tahsilatıyla
-    // ya da Kartı Kapat ile kapanır.
-    const ownLeft = roundMoney(ledger.totals?.remaining ?? 0);
-    const unplanned = plan.coversBalance ? roundMoney(Math.max(0, (ledger.totals?.total ?? 0) - (ledger.totals?.planned ?? 0))) : 0;
-    const settled = (ledger.totals?.total ?? 0) > 0.005 && remaining <= 0.005 && items.every(item => item.state === "paid") && (ownLeft <= 0.005 || (items.length > 0 && unplanned <= 0.005));
-    if (!closed) state = settled || (ledger.returnedAll && remaining <= 0.005) ? "done" : overdue.length || lateExtras.length ? "overdue" : "active";
+    // taksitlere bölünmemiş kapsam kalmamış (S50 = A: kart seçilmeden alınan tahsilatın kapattığı taksitler — bugünkü gibi) YA DA gösterilen Kalan 0 (aşağıda).
     const overdueExtras = lateExtras.map(item => ({ key: item.key, label: item.label, amount: item.remaining }));
     // S129 = A (KULLANICI KARARI 12.11 13:26 AYNEN: "taksit kartının penceresindeki 'Tahsil Edilen' / 'Kalan' göstergeleri, Taksitler listesindeki aynı sütunlar ve taksit
     // satırının 'Ödenen'i de TEK KUYRUKTAN gösterilir (ekranda tek sayı: örnekte kart 900, bağsız tahsilat 500 → Tahsil Edilen 500 · Kalan 400; kart 600, bağsız tahsilat
@@ -348,6 +343,11 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const shownMap = notes ? notedMap(map, notes) : map;
     let shown = frozen ? { paid: ledger.totals.paid, remaining: ledger.totals.remaining, returned: 0, nettedNote: 0, nettedBuy: 0 } : shownTotals(plan, ledger.totals, shownMap, all.get(plan.accountId));
     if (!frozen && all.get(plan.accountId)?.avansSplit?.has(plan.id)) shown = splitShown(ledger.totals, remaining, shown);
+    // 2.5.7 (S129 = A: "Kalan 0 · Tamamlandı"): bölünmemiş kısmı da kapanmış kart (gösterilen Kalan 0) biter; o kısmı hâlâ açık olan bitmez.
+    const ownLeft = roundMoney(ledger.totals?.remaining ?? 0);
+    const unplanned = plan.coversBalance ? roundMoney(Math.max(0, (ledger.totals?.total ?? 0) - (ledger.totals?.planned ?? 0))) : 0;
+    const settled = (ledger.totals?.total ?? 0) > 0.005 && remaining <= 0.005 && items.every(item => item.state === "paid") && (ownLeft <= 0.005 || (items.length > 0 && unplanned <= 0.005) || shown.remaining <= 0.005);
+    if (!closed) state = settled || (ledger.returnedAll && remaining <= 0.005) ? "done" : overdue.length || lateExtras.length ? "overdue" : "active";
     return {
       ...ledger,
       items,
@@ -428,12 +428,11 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   //   Tahsil Edilen − İade ile Kapanan (Kalan'ın sayısı değişmez: önceden iade Tahsil Edilen'in içindeydi). Tahsil Edilen + Kalan + İade ile Kapanan = Toplam (fazla tahsilat hariç).
   //   2.5.5 (S-254-KART-KALAN = B, S-255-9 = A): Alacak Yaz (nettedNote) ve alış (nettedBuy) ile kapanan kısım da Kalan'dan düşer, kendi adıyla. Tahsil Edilen + İade ile Kapanan + Alacak Yaz ile
   //   Kapanan + Alış ile Kapanan + Kalan = Toplam (fazla tahsilat hariç): sırayla, her biri kartın geri kalanını aşmadan.
-  //   2.5.7: taksitlere bölünmemiş kısmı kapatan tahsilat / iade / Alacak Yaz / alış (kuyruk: coverage.extra) yalnız iadenin küçülttüğü taksitsiz kartta gösterilir (shown; S-256-10 = A), öbürlerinde o
-  //   kısım bugünkü gibi durur (A32 — karar yok: docs/erp/C5B-TYK-TASARIM.md "Kararın SÖYLEMEDİĞİ dört durum").
+  //   2.5.7 (A32; S129 = A, S-254-KART-KALAN = B, S-255-9 = A, S151 = B): Mevcut Borç kartının taksitlere bölünmemiş kısmını kapatan tahsilat / iade / Alacak Yaz / alış da (kuyruk: coverage.extra)
+  //   kendi adıyla düşer: para karttan alınmış, carinin kartından alınmış ya da bölünmemiş kısım Otomatik Dağıt ile bölünmüş olsun, kartın Kalan'ı aynıdır.
   function shownTotals(plan, totals, map, tyk) {
     const total = totals.total || 0;
-    const closed = tyk?.coverage?.get(plan.id)?.extra;
-    const extra = closed?.shown ? closed : {};
+    const extra = tyk?.coverage?.get(plan.id)?.extra || {};
     const collected = collectedOf(map);
     const [returnedRaw, noteRaw, buyRaw] = ["returned", "nettedNote", "nettedBuy"].map(field => sumOf(map, field) + (extra[field] || 0));
     const unplannedPaid = plan.coversBalance ? Math.max(0, Math.min(totals.extra || 0, totals.unplanned || 0), extra.collected || 0) : 0;
@@ -1156,7 +1155,8 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
           const card = cards.get(plan.id);
           const rows = after?.installments?.get(plan.id);
           const open = [...(rows?.values() || [])].reduce((sum, row) => sum + Math.max(0, Number(row?.remaining) || 0), 0);
-          const unplanned = Math.max(0, (card.totals?.total || 0) - (card.totals?.planned || 0));
+          const closedRest = Object.values(after?.coverage?.get(plan.id)?.extra || {}).reduce((sum, value) => sum + value, 0);
+          const unplanned = Math.max(0, (card.totals?.total || 0) - (card.totals?.planned || 0) - closedRest);
           plan.gap = rows ? roundMoney(Math.min(plan.left, Math.max(0, (shownTotalsOf(card, after)?.remaining || 0) - open - unplanned))) : 0;
         }
         const view = originalId && !plan.own ? after : before || after;
@@ -2355,13 +2355,14 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // Kalanı düşülmüş eski kurallı kapalı kart bugünkü gibi değişmez.
   // items (2.5.0 İzleyen küçük tur — S238 = A, tasarım §19.3): iadenin kestiği taksitler (cutPlan log'u; iade belgesinde kayıtlı) — büyüme önce bunlara TERS sırayla geri yazılır (taksit duruyorsa tutarı
   // artar, silinmişse aynı kimlik / sıra / vade / notla yeniden açılır: iade hiç olmamış gibi). Kayıtla karşılanmayan büyüme (kaydı olmayan eski iade) bugünkü gibi son taksite.
-  function growForInvoice(user, planId, amount, cap, note = "", { items = null } = {}) {
+  // unplanned (2.5.7): büyümenin taksitlere bölünmemiş kısma ait payı — yalnız kartın tutarı artar, taksit yazılmaz (silinen Borç Yaz'ın geri yüklenmesi).
+  function growForInvoice(user, planId, amount, cap, note = "", { items = null, unplanned = 0 } = {}) {
     const plan = store.get("SELECT id, name, total, status, close_rule AS closeRule FROM plans WHERE id = ? AND deleted_at IS NULL", planId);
     if (!shrinkable(plan)) return null;
     const grow = roundMoney(Math.min(Number(amount) || 0, (Number(cap) || 0) - (Number(plan.total) || 0)));
     if (!(grow > 0.005)) return null;
     const stamp = now();
-    let rest = grow;
+    let rest = roundMoney(Math.max(0, grow - unplanned));
     for (const row of Array.isArray(items) ? [...items].reverse() : []) {
       if (!(rest > 0.005)) break;
       const back = roundMoney(Math.min(rest, Number(row?.take) || 0));
@@ -2468,20 +2469,23 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const account = accounts()?.detail?.(accountId, user, { withRemaining: false });
     return account ? queueByLedger(accountId, account.ledger)?.coverage : null;
   };
-  const taken = row => roundMoney(Object.values(row?.takes || {}).reduce((sum, value) => sum + value, 0));
+  // Kartın içine aldığı borç: stoktan iade kartı küçülttüyse o pay da (iade kartın borcunu kapatır, borcu karttan çıkarmaz) — silinen borç iadeden önceki kartla ölçülür.
+  const taken = row => roundMoney(Object.values(row?.takes || {}).reduce((sum, value) => sum + value, 0) + Math.min(row?.spare || 0, row?.stockCut || 0));
   function debtCovers(accountId, entryId, user) {
     if (!hasShrinkableCover(accountId)) return null;
     const out = new Map();
-    for (const [planId, row] of coverageNow(accountId, user) || []) if (row.takes?.[`line:${entryId}`] > 0.005 || row.debts?.includes(`line:${entryId}`)) out.set(planId, taken(row));
+    for (const [planId, row] of coverageNow(accountId, user) || []) if (row.takes?.[`line:${entryId}`] > 0.005 || row.debts?.includes(`line:${entryId}`) || row.opened?.includes(`line:${entryId}`)) out.set(planId, taken(row));
     return out.size ? out : null;
   }
-  // Dönüş: { ids, cuts: { [kart]: { cut, items, closed } } } — cuts Silinenler'deki kayda yazılır; borç geri yüklenince kart aynı taksitlerle geri büyür (regrowForDebt).
+  // Dönüş: { ids, cuts: { [kart]: { cut, items, rest, closed } } } — cuts Silinenler'deki kayda yazılır; borç geri yüklenince kart aynı taksitlerle geri büyür (regrowForDebt).
   function shrinkForDebt(user, accountId, covers, decrease, note, { removed = false } = {}) {
     const cuts = {};
     const add = (planId, cut, items) => {
       const row = (cuts[planId] ||= { cut: 0, items: [] });
       row.cut = roundMoney(row.cut + cut);
       row.items.push(...items);
+      // Taksitlere bölünmemiş kısımdan kesilen pay: geri yüklemede yalnız kartın tutarına döner, taksit olmaz.
+      row.rest = roundMoney((row.rest || 0) + cut - items.reduce((sum, item) => sum + (Number(item.take) || 0), 0));
     };
     if (!covers || !(decrease > 0.005)) return { ids: [], cuts };
     const after = coverageNow(accountId, user);
@@ -2512,7 +2516,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
         store.run("UPDATE plans SET status = 'active', closed_at = NULL, updated_by = ?, updated_at = ? WHERE id = ?", user.id, now(), planId);
         audit(user, "plan.updated", planId, { previous: { status: "closed", total: plan.total }, status: "active", reason: "cover-debt-restored", note });
       }
-      if (!growForInvoice(user, planId, amount, roundMoney((Number(plan.total) || 0) + amount), note, { items: Array.isArray(row.items) ? row.items : null })) continue;
+      if (!growForInvoice(user, planId, amount, roundMoney((Number(plan.total) || 0) + amount), note, { items: Array.isArray(row.items) ? row.items : null, unplanned: Number(row.rest) || 0 })) continue;
       ids.push(planId);
       const others = store.all("SELECT id FROM plans WHERE account_id = ? AND deleted_at IS NULL AND id <> ?", accountId, planId).map(other => other.id);
       trimCovers(accountId, user, note, { keep: others, limit: amount });

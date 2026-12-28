@@ -527,6 +527,7 @@ describe("2.5.5 para-3 — devredilmiş dosyada aynı sayılar", { timeout: 600_
     BOS: { adim: [fatura("01.12", 900), borcKarti("02.12", "02.12", 900, 3, "01.02"), taksitSil("03.12", 3)] },
     KARTTAN: { adim: [fatura("01.12", 900), borcKarti("02.12", "02.12", 900, 3, "01.02"), taksitSil("03.12", 3), karttan("05.12", 0, 350), tahsilat("07.01", 100)] },
     KENDI: { adim: [ikizAdimlari.kart("02.12", 3, 300, "01.02"), taksitSil("03.12", 3), karttan("05.12", 0, 350)] },
+    // KARTTAN (S129 = A): karttan 350, ocakta kart seçmeden 100; üçüncü taksiti silinmiş kartta 300 bölünmemiş. Bütün borç kartındır: Tahsil Edilen 450, Kalan carinin bakiyesi 450.
     // Aralıkta Borçta Kalsın ile kapatılmış kart: ocakta yeniden anlaşma (ret cümlesi yolu söyler).
     KAPALI: { adim: [ikizAdimlari.kart("01.12", 3, 300, "01.02"), karttan("05.12", 0, 200), ikizAdimlari.kartiKapat("09.12", 0)] },
     YENI: { adim: [ikizAdimlari.kart("10.12", 3, 300, "01.02"), alacakYaz("08.01", 100), ikizAdimlari.alis("09.01", 50)] },
@@ -535,7 +536,7 @@ describe("2.5.5 para-3 — devredilmiş dosyada aynı sayılar", { timeout: 600_
   };
   const BEKLENEN = {
     L1: [[900, 0, 0, 100, 0, 800]], L3: [[900, 0, 0, 0, 100, 800]], L4: [[900, 200, 0, 100, 50, 550]], L7: [[600, 300, 0, 0, 0, 300], [600, 0, 0, 0, 0, 600]], L7B: [[600, 300, 0, 0, 0, 300], [600, 0, 0, 0, 0, 600]],
-    BOS: [[900, 0, 0, 0, 0, 900]], KARTTAN: [[900, 350, 0, 0, 0, 550]], KENDI: [[900, 350, 0, 0, 0, 550]], KAPALI: [[900, 200, 0, 0, 0, 700]], L27: [[900, 0, 0, 100, 0, 800]], L28: [[900, 0, 0, 0, 300, 600]], YENI: [[900, 0, 0, 100, 50, 750]], DEVREDEN: [[900, 0, 0, 100, 50, 750]],
+    BOS: [[900, 0, 0, 0, 0, 900]], KARTTAN: [[900, 450, 0, 0, 0, 450]], KENDI: [[900, 350, 0, 0, 0, 550]], KAPALI: [[900, 200, 0, 0, 0, 700]], L27: [[900, 0, 0, 100, 0, 800]], L28: [[900, 0, 0, 0, 300, 600]], YENI: [[900, 0, 0, 100, 50, 750]], DEVREDEN: [[900, 0, 0, 100, 50, 750]],
   };
   const r = {};
   before(async () => {

@@ -2,7 +2,7 @@
 // devredilmiş ikizi yan yana; beklenen sayılar ELLE.
 //   KARARLAR: S-256-10 = A ve S151 = B (stoktan iade yalnız kartı küçültür; Kalan = kart − tahsilat), S-256-7 = A (kart, kalan borçtan büyük olduğu kadar küçülür), S206 = A (kalanı biten kart kapanır).
 // DERS 59 — "hangi yanlış kod geçerdi?": iadeyi vade sırasındaki ilk taksite yazan, vadesiz borçta geçer, vadeli borçta kartı "Tamamlandı" gösterir · kartı silinen borcun payı kadar küçülten 900 → 600'de
-//   geçer, 600 + 400'de düşer · geri yüklemede kartı yalnız büyüten, silmenin kapattığı kartta düşer; büyümeyi carinin bakiyesiyle sınırlayan, kart
+//   geçer, 600 + 400'de düşer · silinen borcu iadeden küçülmüş kartla ölçen iadesiz hücreleri geçer, "stoktan iade 100, 300 silindi"de düşer · geri yüklemede kartı yalnız büyüten, silmenin kapattığı kartta düşer; büyümeyi carinin bakiyesiyle sınırlayan, kart
 //   seçmeden para alınmışsa düşer · eski kartta payı bakiyeye bakmadan gösteren yeni dosyada geçer, eski kartta Kalan'ı 430 gösterir.
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
@@ -24,6 +24,16 @@ const stokIade = (gun, tutar) => elle(gun, async (p, o) => {
   p.urun ||= (await p.ok("ürün", p.api.post(p.w("stock"), { name: "Defter", unit: "Adet", unitPrice: "20", openingQty: "1000", openingCash: false, openingDate: "2026-09-01" }))).id;
   await p.ok("stoktan iade", p.api.post(p.w(`stock/${p.urun}/moves`), { kind: "in", reason: "return", qty: String(tutar / 20), unitPrice: "20", pay: "account", accountId: o.C, date: g(gun) }));
 });
+const stokIadeSil = gun => elle(gun, async (p, o) => {
+  const satir = (await p.ok("cari", p.api.get(p.w(`accounts/${o.C}`)))).ledger.find(row => row.origin === "stock");
+  await p.ok("stoktan iade sil", p.api.del(p.w(`stock/${p.urun}/moves/${satir.sourceId}`)));
+});
+/** Toplamının yalnız bir kısmı taksitlere bölünmüş kart. */
+const bolunmemis = (gun, toplam, vade, tutar) => elle(gun, async (p, o) => {
+  const id = (await p.ok("kart", p.api.post(p.w("plans"), { name: "Elle", registeredOn: g(gun), total: String(toplam), accountId: o.C, mode: "manual", coversBalance: true }))).id;
+  o.k.push(id);
+  await p.ok("taksit", p.api.post(p.w(`plans/${id}/items`), { dueDate: g(vade), amount: String(tutar) }));
+});
 const taksitsiz = (gun, tutar) => elle(gun, async (p, o) => { o.k.push((await p.ok("kart", p.api.post(p.w("plans"), { name: "Taksitsiz", registeredOn: g(gun), total: String(tutar), accountId: o.C, mode: "manual", coversBalance: true }))).id); });
 const ikinciKart = (gun, tutar) => elle(gun, async (p, o) => { o.ikinci = (await p.api.post(p.w("plans"), { name: "İkinci", registeredOn: g(gun), total: String(tutar), accountId: o.C, mode: "auto", count: 2, firstDue: g("26.10"), coversBalance: true })).status; });
 
@@ -31,6 +41,7 @@ const ikinciKart = (gun, tutar) => elle(gun, async (p, o) => { o.ikinci = (await
 // kart küçülmüş tutarıyla açık kalır ve Kalan = bakiye.
 const dortlu = (vade, son) => [fatura("02.09", 400, vade), borcKarti("03.09", "03.09", 400, 4, "26.10"), ...son];
 const uclu = son => [borc("02.11", 900, "05.11"), borcKarti("03.11", "03.11", 900, 3, "01.12"), ...son];
+const ikiBorc = [borc("01.11", 300, "05.11"), borc("02.11", 600, "05.11"), borcKarti("03.11", "03.11", 900, 3, "01.12")];
 const UC = ["2026-12-01 300", "2027-01-01 300", "2027-02-01 300"];
 // Beklenen: [20.01 Gecikmiş, 20.02 Gecikmiş, bakiye, kartlar: [durum ("" → bakılmaz), Toplam, Tahsil Edilen, İade ile Kapanan, Kalan, [taksit: vade kalan]]]
 const H = {
@@ -50,6 +61,17 @@ const H = {
     bekle: [600, 900, 1200, ["overdue", 900, 0, 0, 900, UC], ["active", 300, 0, 0, 300, ["2027-03-01 300"]]] },
   "600 + 400 borca 500'lük kart, 400 silindi": { adim: [borc("05.09", 600, "23.05"), borc("06.09", 400, "13.05"), borcKarti("09.10", "09.10", 500, 5, "05.11"), sil("16.10", 1)], bekle: [300, 400, 600, ["overdue", 500, 0, 0, 500, ["2026-11-05 100", "2026-12-05 100", "2027-01-05 100", "2027-02-05 100", "2027-03-05 100"]]] },
   "600 + 400 borca 500'lük kart, 600 silindi": { adim: [borc("05.09", 600, "23.05"), borc("06.09", 400, "13.05"), borcKarti("09.10", "09.10", 500, 5, "05.11"), sil("16.10", 0)], bekle: [200, 300, 400, ["overdue", 400, 0, 0, 400, ["2026-12-05 100", "2027-01-05 100", "2027-02-05 100", "2027-03-05 100"]]] },
+  // Stoktan iade kartın borcunu kapatır, borcu karttan çıkarmaz: silinen / azalan borç, iadeden önceki kartla ölçülür. 900 − 100 (iade) − 300 = 500.
+  "300 + 600 borç, stoktan iade 100, 300 silindi": { adim: [...ikiBorc, stokIade("05.11", 100), sil("10.11", 0)], bekle: [200, 500, 500, ["overdue", 500, 0, 0, 500, ["2027-01-01 200", "2027-02-01 300"]]] },
+  "300 + 600 borç, stoktan iade 100, 300 silindi, iade silindi": { adim: [...ikiBorc, stokIade("05.11", 100), sil("10.11", 0), stokIadeSil("12.11")], bekle: [300, 600, 600, ["overdue", 600, 0, 0, 600, ["2026-12-01 100", "2027-01-01 200", "2027-02-01 300"]]] },
+  "300 + 600 borç, stoktan iade 100, 300 başka cariye taşındı": { adim: [...ikiBorc, stokIade("05.11", 100), duzelt("10.11", 0, { tutar: 300, tasi: true })], bekle: [200, 500, 500, ["overdue", 500, 0, 0, 500, ["2027-01-01 200", "2027-02-01 300"]]] },
+  "900 borç, stoktan iade 100, borç 600'e düşürüldü": { adim: uclu([stokIade("05.11", 100), duzelt("10.11", 0, { tutar: 600 })]), bekle: [200, 500, 500, ["overdue", 500, 0, 0, 500, ["2027-01-01 200", "2027-02-01 300"]]] },
+  // Taksitlere bölünmemiş kısım geri yüklemede taksit olmaz: silinmeden önceki kart (Gecikmiş yalnız vadesi geçmiş 300).
+  "vadesi 28.03 olan 900 borç, 300'ü bölünmüş kart: silindi, geri yüklendi": { adim: [borc("02.11", 900, "28.03"), bolunmemis("03.11", 900, "01.12", 300), sil("10.11", 0), geriYukle("11.11", 0)], bekle: [300, 300, 900, ["overdue", 900, 0, 0, 900, ["2026-12-01 300"]]] },
+  "vadesi 28.03 olan 480 borç, taksitsiz kart: silindi, geri yüklendi": { adim: [borc("02.11", 480, "28.03"), taksitsiz("03.11", 480), sil("10.11", 0), geriYukle("11.11", 0)], bekle: [0, 0, 480, ["active", 480, 0, 0, 480, []]] },
+  // Kart açılırken iki borcu da içine aldı; iadeden sonraki tutarı (600) borçlardan birine eşit düşse de iade kartın öbür borcunu kapatır, taksitini değil.
+  "600 (09.11) + 180 (13.03) borç, kart 780, stoktan iade 180": { adim: [borc("01.09", 600, "09.11"), borc("02.09", 180, "13.03"), borcKarti("11.09", "11.09", 780, 3, "23.10"), stokIade("03.10", 180)],
+    bekle: [600, 600, 600, ["overdue", 600, 0, 0, 600, ["2026-10-23 180", "2026-11-23 160", "2026-12-23 260"]]] },
   "Borç Yaz Alacak Yaz'a çevrildi": { adim: uclu([duzelt("10.11", 0, { tutar: 900, kind: "credit" })]), bekle: [0, 0, -900, ["closed", 0, 0, 0, 0, []]] },
   "Borç Yaz başka cariye taşındı": { adim: uclu([duzelt("10.11", 0, { tutar: 900, tasi: true })]), bekle: [0, 0, 0, ["closed", 0, 0, 0, 0, []]] },
 };
