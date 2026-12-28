@@ -7,7 +7,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, sta
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { DEVIR_HISTORY_DAY, DEVIR_TABLE_CLASSES, PLAN_IMPORT_DAY, excelLateSql } from "./plan-reader.mjs";
-import { correctedPricesAt, cutPricesOf, writeDevirPrices } from "../stock-price.mjs";
+import { correctedPricesAt, cutPricesOf, latePricesOf, writeDevirPrices } from "../stock-price.mjs";
 import { kalemBelgesi } from "./open-items.mjs";
 import { ARCHIVE_MARK_KEY, DEVIR_YEARS_KEY, devirYearsOfSetting } from "./archives.mjs";
 import { pruneVouchersThrough } from "../ledger-vouchers.mjs";
@@ -514,8 +514,9 @@ export function pruneNewYear(store, K, plan, { runId = "", at = "" } = {}) {
     if (!has(store, table)) return;
     out[table] = (out[table] || 0) + changes(store.run(sql, ...args));
   };
-  // 2.5.7 (S-255-18 = A): kesim gününden önceki belgeler budanınca o günün fiyatı artık onlardan okunamaz — yanlış fiyatı düşmüş ürünlerin doğru fiyatı saklanır. Önceki yılın kaydının yerine geçer.
-  if (has(store, "stock_items")) writeDevirPrices(store, K, correctedPricesAt(store, K), at);
+  // 2.5.7 (S-255-18 = A): kesim gününden önceki belgeler budanınca o günün fiyatı artık onlardan okunamaz — yanlış fiyatı düşmüş ürünlerin doğru fiyatı saklanır; Ocak'ta girilen Aralık tarihli
+  // belgenin yeni yıl kartına yazdığı fiyat da (o belge de budanır). Önceki yılın kaydının yerine geçer.
+  if (has(store, "stock_items")) writeDevirPrices(store, K, correctedPricesAt(store, K), at, latePricesOf(store, K));
   // 2.5.2 D4a TUR 6 — KDV Özeti detayı (göç 63; BAŞ MİMAR KARARI BM-D4A3-1 (3)): K'den önce tarihli ama KDV günü (alışta KDV İndirim Dönemi'nin ilk günü — report-center KDV Özeti
   // vatDay ile AYNI kural) K'den SONRA olan faturanın KDV satırları, fatura budanmadan ÖNCE yeni yıl dosyasında saklanır (fatura × oran; başlık KDV'si / tevkifatı en düşük oranlı satırda).
   out.vat_invoice_openings = keepVatDetail(store, K, { runId, at });
