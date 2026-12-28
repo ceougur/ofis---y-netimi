@@ -1,0 +1,27 @@
+kod /root/destek-ortam/teslim-257/eski-kirmizi · veri /root/destek-ortam/teslim-257/hiz/eski · yük (başta) 0.90 0.93 0.97
+açılış 66930 ms
+veri: 1484 cari, 108553 cari satırı, 35934 fatura, 12084 kart; ölçülen kart plan-98b4c972-75a9-4653-a9ba-d6b3a5149f7d (5 taksit; carisinin satırı 96)
+en yoğun müşteri account-85390d6f-bcef-42bc-95e9-79a7071fe81c (96 satır); fatura invoice-7bfad5af-f674-49fd-86c2-710c6ff50062
+tur 1 · yük 1.32 1.04 1.01
+  Cari Listesi (ılık): 200 · 668.2 ms · olay döngüsü en çok 0 ms
+  cari kartı (ılık): 200 · 149.9 ms · olay döngüsü en çok 0 ms
+  fatura listesi (ılık): 200 · 806.2 ms · olay döngüsü en çok 0 ms
+  fatura kartı (ılık): 200 · 19.3 ms · olay döngüsü en çok 0 ms
+  Taksitler (ılık): 200 · 640.4 ms · olay döngüsü en çok 0 ms
+  kart penceresi (ılık): 200 · 44.4 ms · olay döngüsü en çok 35.8 ms
+  şüpheli kayıtlar (ılık): 200 · 1.9 ms · olay döngüsü en çok 0 ms
+  zil / takvim (ılık): 200 · 232.5 ms · olay döngüsü en çok 10.9 ms
+  Vade Takip (ılık): 200 · 1516 ms · olay döngüsü en çok 1491.1 ms
+  nakit akışı (ılık): 200 · 4074.6 ms · olay döngüsü en çok 3972 ms
+  Mizan (ılık): 200 · 1287 ms · olay döngüsü en çok 1286.6 ms
+  Açık Faturalar (ılık): 200 · 782.6 ms · olay döngüsü en çok 0 ms
+  Taksit Kartları (ılık): 200 · 622.8 ms · olay döngüsü en çok 615.5 ms
+  Alacak Yaşlandırma (ılık): 200 · 1964.3 ms · olay döngüsü en çok 1957.7 ms
+  İşlem Geçmişi (ılık): 200 · 16.3 ms · olay döngüsü en çok 15.2 ms
+  Değişiklik Geçmişi (ılık): 200 · 1.8 ms · olay döngüsü en çok 0 ms
+  YAZIM tahsilat: 200 · 188 ms · olay döngüsü en çok 0 ms · kapı yolu scoped · kapı 19 ms
+  YAZIM Borç Yaz (kartı olan cari): 200 · 189.1 ms · olay döngüsü en çok 175.4 ms · kapı yolu scoped · kapı 7.1 ms
+  YAZIM Borç Yaz sil: 404 · 3.2 ms · olay döngüsü en çok 0 ms · kapı yolu scoped · kapı 7.1 ms
+  kart penceresi (yazımdan sonra ilk): 200 · 62.1 ms · olay döngüsü en çok 0 ms
+  Cari Listesi (yazımdan sonra ilk): 200 · 1808.7 ms · olay döngüsü en çok 0 ms
+yük (sonda) 1.25 1.04 1.01
