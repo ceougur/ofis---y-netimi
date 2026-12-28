@@ -211,6 +211,7 @@ for (const [ad, surum] of [["bu kodun devri", ""], ["2.5.4'ün GERÇEK koduyla d
 
 // Devirden ÖNCE de Değersiz yazılmış müşteri. Devir, kalanı borç sırasının bıraktığı kalemlerle taşır (Değersiz satırı en eski borçtan düşmüş olarak); kaydın kendi borcu başka olabilir. Bu kodun devri geçen
 // yılın satırlarını saklar: pay devredilmemiş dosyadaki gibi (2.5.7, S-256-9 = A). 2.5.4'ün devrinde o bilgi yok: oran farklıysa yanlış sayı yerine nedeni yazılır. DERS 59: devrin kalemlerine güvenen kod → İki Kayıt 583,33 · Borç Yaz 1.180,00 · Eşit Tutar 600,00 · Silinen İlk Satır 583,33; hep susan kod → Tek Kayıt 0 · Aynı Oran 0.
+const CIKARMA = "Değersiz Alacak yazıldıktan sonra bir şüpheli alacak listeden çıkarıldığı için kalanın hangi faturadan geldiği ayrılamıyor; KDV payı yok.";
 const DEVIR = "Yıl sonu devrinden önce de Değersiz Alacak yazıldığı için kalanın hangi faturadan geldiği ayrılamıyor; KDV payı yok.";
 for (const [ad, surum] of [["bu kodun devri", ""], ["2.5.4'ün GERÇEK koduyla devredilmiş dosya", ESKI]]) {
   describe(`Değersiz KDV payı, devirden önce de Değersiz yazılmış — ${ad}`, { concurrency: false, skip: ad.startsWith("2.5.4") && !ESKI ? "v2.5.4 etiketi yok" : false }, () => {
@@ -236,16 +237,19 @@ for (const [ad, surum] of [["bu kodun devri", ""], ["2.5.4'ün GERÇEK koduyla d
       await kur("Aynı Oran", async C => { await fatura(C, 5000, 20, "2026-11-15"); await fatura(C, 5000, 20, "2026-11-20"); }, [6000, 6000]);
       await kur("Tek Kayıt", iki, [11500]);
       await kur("Silinen İlk Satır", iki, [11500]);
+      await kur("Kayıtları Kapanmış", iki, [6000, 5500]); // iki kayıt da 2026'da kapanır: yeni yıl dosyasında yoktur, 2027'de alacak yeniden şüpheliye alınır
       const YAZ = "2026-12-10";
       const kutu = surum ? {} : { vatShare: true };
       p.gun(YAZ);
-      for (const [kim, tutar] of [["İki Kayıt", 5500], ["Borç Yaz", 3000], ["Eşit Tutar", 6600], ["Aynı Oran", 6000]]) await p.degersiz(o[kim].C, o[kim].did[1], tutar, YAZ);
+      for (const [kim, tutar] of [["İki Kayıt", 5500], ["Borç Yaz", 3000], ["Eşit Tutar", 6600], ["Aynı Oran", 6000], ["Kayıtları Kapanmış", 5500]]) await p.degersiz(o[kim].C, o[kim].did[1], tutar, YAZ);
       await p.degersiz(o["Tek Kayıt"].C, o["Tek Kayıt"].did[0], 6000, YAZ, kutu);
       const { C: S, did: [s] } = o["Silinen İlk Satır"];
       await p.degersiz(S, s, 6000, YAZ);
       const ilk = p.satir(s);
       await p.degersiz(S, s, 5500, YAZ, kutu);
       await p.sil2(S, s, ilk);
+      const kapanmis = o["Kayıtları Kapanmış"];
+      await p.yaz("çıkar", `accounts/${kapanmis.C}/doubtful/${kapanmis.did[0]}/release`, { date: YAZ });
       await yilSonu(p);
       await devret(E, company, "2026-12-31");
       let D = E;
@@ -255,6 +259,9 @@ for (const [ad, surum] of [["bu kodun devri", ""], ["2.5.4'ün GERÇEK koduyla d
         p = dosyasi(D, company);
       }
       D.gun("2027-02-20");
+      kapanmis.did[0] = await p.supheliAl(kapanmis.C, 6000, "2027-02-20");
+      const yeniden = await p.form(kapanmis.C, kapanmis.did[0], "2027-02-20", "6000");
+      assert.deepEqual([yeniden.vatShareMinor, yeniden.vatShareWhy], [0, CIKARMA], "Kayıtları Kapanmış");
       const beklenen = surum
         ? { "İki Kayıt": [6000, 0, DEVIR], "Borç Yaz": [10080, 0, DEVIR], "Eşit Tutar": [6600, 0, DEVIR], "Aynı Oran": [6000, 100000, ""], "Tek Kayıt": [5500, 50000, ""] } // 2.5.4'te kutu yok: silinen satırın izi dökümde kalmaz (BİLİNEN SINIR)
         : { "İki Kayıt": [6000, 100000, ""], "Borç Yaz": [10080, 168000, ""], "Eşit Tutar": [6600, 110000, ""], "Aynı Oran": [6000, 100000, ""], "Tek Kayıt": [5500, 50000, ""], "Silinen İlk Satır": [6000, 100000, ""] };

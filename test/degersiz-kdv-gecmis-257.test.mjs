@@ -1,9 +1,9 @@
 // 2.5.7 1.11 (S-256-9 = A) — Değersiz Alacak'ın KDV payı, müşteriye devirden ÖNCE de Değersiz yazılmışken: devredilmiş dosya devredilmemiş ikizle aynı payı verir. Sayılar elle.
 //
 // NASIL BOZULUR: ödenmiş başka oranlı fatura / ödenmiş Borç Yaz / küçük fatura (kuruş yuvarlaması) · aynı günlü iki kayıttan ilki kapanmış · çıkarılıp yeniden alınmış kayıt · iki devir · arşiv
-//   okunamıyor · silinmiş satır geri yüklenirken geçen yıl alınmış pay · Değersiz'den sonra şüpheliden çıkarma (satır başka borca kayar).
+//   okunamıyor · silinmiş satır geri yüklenirken geçen yıl alınmış pay · Değersiz'den sonra şüpheliden çıkarma, geriye tarihli kayıt / borç ve geri yükleme (satır başka borca kayar) · önce çıkarılmış kaydın sonradan silinmesi (kaymaz).
 // DERS 59 (beklenen ↔ yanlış kod): İlk Kayıt Kapanmış 500 ↔ 0 (kayıt sırası arşivden okunmuyor) · Ödenmiş Fatura 1.000 ↔ 0 (susan eski kod) · Arşiv 0 ↔ 227,27 (okunamayan yılı "satır yok" sayan) ·
-//   Çıkarılan 0 ↔ 583,33, kutulu 83,33, aynı oranlı 500 · Geri Yükle ret ↔ 1.000'lik KDV'den 1.500 pay.
+//   Geriye Kayıt 0 ↔ 916,67 · Geriye Borç 0 ↔ 878,78 · Aradayken Yazılan 0 ↔ 1.000 · Çıkarılıp Silinen 583,33 ↔ 0 (boş yere susan) · Çıkarılan 0 ↔ 583,33, kutulu 83,33, aynı oranlı 500 · Geri Yükle ret ↔ 1.000'lik KDV'den 1.500 pay.
 import assert from "node:assert/strict";
 import { renameSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -19,6 +19,7 @@ import { tagsAvailable } from "./guvenilirlik/surumler.mjs";
 import { removeTestDir } from "./helpers.mjs";
 
 const CIKARMA = "Değersiz Alacak yazıldıktan sonra bir şüpheli alacak listeden çıkarıldığı için kalanın hangi faturadan geldiği ayrılamıyor; KDV payı yok.";
+const EKLENEN = "Değersiz Alacak yazıldıktan sonra daha eski tarihli bir şüpheli alacak ya da borç eklendiği için kalanın hangi faturadan geldiği ayrılamıyor; KDV payı yok.";
 const ARSIV = "Geçen yılın Değersiz Alacak satırları arşivden okunamadı; KDV payı ayrılamaz.";
 const FATURA = "2026-11-10";
 const SUP = "2026-12-01";
@@ -82,6 +83,13 @@ for (const [ad, surum] of [["bu kodun devri", ""], ["2.5.6'nın GERÇEK koduyla 
         "Geri Yükle": [iki, [11500]],
         "Kapanmış Borç": [(q, C) => q.kayit(C, "debt", 3000, FATURA, { dueDate: "2026-11-12" }), [3000]],
         "İki Devir": [iki, [6000, 5500]],
+        "Geriye Kayıt": [iki, [6000]],
+        "Sonraki Kayıt": [iki, [6000]],
+        "Geriye Borç": [iki, [11500]],
+        "Geriye Borç, Sonraki Vade": [iki, [11500]],
+        "Çıkarılıp Silinen": [iki, [6000, 5500]],
+        "Silinip Dönen": [iki, [6000, 5500]],
+        "Aradayken Yazılan": [iki, [6000, 5500]],
       };
       D.gun(FATURA);
       await her(async (q, x) => { for (const [kim, [borc]] of Object.entries(kur)) { x[kim] = { C: await q.cari(kim), did: [] }; await borc(q, x[kim].C); } });
@@ -89,17 +97,36 @@ for (const [ad, surum] of [["bu kodun devri", ""], ["2.5.6'nın GERÇEK koduyla 
       await her(async (q, x) => { for (const [kim, [, kayitlar]] of Object.entries(kur)) for (const tutar of kayitlar) x[kim].did.push(await q.supheliAl(x[kim].C, tutar, SUP)); });
       const yenidenAl = async (q, k, i, tutar, gun) => { await q.yaz("çıkar", `accounts/${k.C}/doubtful/${k.did[i]}/release`, { date: gun }); k.did[i] = await q.supheliAl(k.C, tutar, gun); };
       D.gun("2026-12-05");
-      await her((q, x) => yenidenAl(q, x["Yeniden Alınmış"], 0, 11500, "2026-12-05"));
+      const kayitSil = (q, k) => q.yaz("kaydı sil", `accounts/${k.C}/doubtful/${k.did[0]}`, undefined, "del");
+      const kayitDonsun = async (q, kim) => {
+        const items = await D.ok("Silinenler", D.api.get(q.w("").replace("/workspace/", "/admin/trash")));
+        D.tik();
+        await D.ok("kaydı geri yükle", D.api.post(q.w("").replace("/workspace/", "/admin/trash/restore"), { id: items.find(item => item.kind === "doubtful" && item.title === kim).id }));
+      };
+      await her(async (q, x) => {
+        await yenidenAl(q, x["Yeniden Alınmış"], 0, 11500, "2026-12-05");
+        const k = x["Çıkarılıp Silinen"];
+        await q.yaz("çıkar", `accounts/${k.C}/doubtful/${k.did[0]}/release`, { date: "2026-12-05" });
+        await kayitSil(q, x["Aradayken Yazılan"]);
+      });
       D.gun(YAZ);
       await her(async (q, x) => {
         for (const [kim, i, tutar, ek] of [["Ödenmiş Fatura", 1, 6000], ["Ödenmiş Borç Yaz", 1, 6000], ["Küçük Fatura", 1, 6000], ["İlk Kayıt Kapanmış", 0, 6000, kutu], ["Yeniden Alınmış", 0, 6000, kutu], ["Çıkarılan", 1, 5500], ["Çıkarılan Kutulu", 1, 5500, kutu],
-          ["Çıkarılan Aynı Oran", 1, 3000, kutu], ["Aynı Oran, Kutusuz", 1, 6000], ["Aynı Oran, Kutulu", 1, 1000, kutu], ["Silinen Kayıt", 1, 5500], ["Ters Sıra", 0, 6000], ["Önceki Kayıt", 2, 3000], ["Geri Yükle", 0, 3000, kutu], ["Kapanmış Borç", 0, 3000], ["İki Devir", 1, 5500]]) await q.degersiz(x[kim].C, x[kim].did[i], tutar, YAZ, ek);
+          ["Çıkarılan Aynı Oran", 1, 3000, kutu], ["Aynı Oran, Kutusuz", 1, 6000], ["Aynı Oran, Kutulu", 1, 1000, kutu], ["Silinen Kayıt", 1, 5500], ["Ters Sıra", 0, 6000], ["Önceki Kayıt", 2, 3000], ["Geri Yükle", 0, 3000, kutu], ["Kapanmış Borç", 0, 3000], ["İki Devir", 1, 5500],
+          ["Geriye Kayıt", 0, 6000], ["Sonraki Kayıt", 0, 6000], ["Geriye Borç", 0, 6000], ["Geriye Borç, Sonraki Vade", 0, 6000], ["Çıkarılıp Silinen", 1, 2000], ["Silinip Dönen", 1, 5500], ["Aradayken Yazılan", 1, 5500]]) await q.degersiz(x[kim].C, x[kim].did[i], tutar, YAZ, ek);
       });
       D.gun("2026-12-12");
       await her(async (q, x) => {
         const k = x["Silinen Kayıt"];
-        await q.yaz("kaydı sil", `accounts/${k.C}/doubtful/${k.did[0]}`, undefined, "del");
+        await kayitSil(q, k);
         k.did[0] = await q.supheliAl(k.C, 6000, "2026-12-12");
+        x["Geriye Kayıt"].did.push(await q.supheliAl(x["Geriye Kayıt"].C, 5500, "2026-11-25"));
+        x["Sonraki Kayıt"].did.push(await q.supheliAl(x["Sonraki Kayıt"].C, 5500, "2026-12-12"));
+        await q.kayit(x["Geriye Borç"].C, "debt", 5000, FATURA, { dueDate: "2026-11-11" });
+        await q.kayit(x["Geriye Borç, Sonraki Vade"].C, "debt", 5000, FATURA, { dueDate: "2026-12-30" });
+        await kayitSil(q, x["Çıkarılıp Silinen"]);
+        await kayitSil(q, x["Silinip Dönen"]);
+        for (const kim of ["Silinip Dönen", "Aradayken Yazılan"]) await kayitDonsun(q, kim);
       });
       D.gun("2027-01-02");
       await her(async q => { await q.mahsup("2026-11"); await q.mahsup("2026-12"); });
@@ -134,6 +161,14 @@ for (const [ad, surum] of [["bu kodun devri", ""], ["2.5.6'nın GERÇEK koduyla 
       for (const kim of ["Önceki Kayıt", "Aynı Oran, Kutusuz"]) await sorulur(kim, 0, 6000, YENI, [100000, ""]);
       await sorulur("Aynı Oran, Kutulu", 0, 4000, YENI, [66667, ""]); // sıra kaydı ama bütün borçlar %20: 4.000 × 1.000 ÷ 6.000
       await her((q, x) => q.reddedilir(x["Çıkarılan"].C, x["Çıkarılan"].did[0], 6000, YENI, /listeden çıkarıldığı için/));
+    });
+    it("Değersiz'den sonra sırada öne giren kayıt ya da borç varsa pay önerilmez; sona giren kayıt, borç ve sırayı bozmayan silme susturmaz", async () => {
+      for (const [kim, i, tutar] of [["Geriye Kayıt", 1, 5500], ["Geriye Borç", 0, 5500], ["Aradayken Yazılan", 0, 6000]]) await sorulur(kim, i, tutar, YENI, [0, EKLENEN]);
+      await sorulur("Sonraki Kayıt", 1, 5500, YENI, [50000, ""]);
+      await sorulur("Geriye Borç, Sonraki Vade", 0, 5500, YENI, [50000, ""]);
+      await sorulur("Çıkarılıp Silinen", 1, 3500, YENI, [58333, ""]); // 3.500 × 1.000 ÷ 6.000
+      await sorulur("Silinip Dönen", 0, 6000, YENI, [100000, ""]);
+      await her((q, x) => q.reddedilir(x["Geriye Kayıt"].C, x["Geriye Kayıt"].did[1], 5500, YENI, /daha eski tarihli bir şüpheli alacak ya da borç eklendiği için/));
     });
     it("arşiv dosyası yok ya da bozuk: geçen yıl Değersiz yazılmış müşteride pay önerilmez", async () => {
       const dosya = archiveFileOf(path.dirname(canli(company)), "2026");
