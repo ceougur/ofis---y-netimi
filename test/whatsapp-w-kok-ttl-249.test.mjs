@@ -599,7 +599,7 @@ describe("2.4.9 W-KÖK TUR 2 — bakım, kısa süreyle Süresi Doldu yazmadan �
   });
 
   it("(c) taze okuma DÜŞER (Meta 500, sonra yanıtsız): o turlar Süresi Doldu YAZILMAZ, PDF silinmez, günlük değişmez; sonraki başarılı turda Meta hâlâ 12 sa → Süresi Doldu + PDF silinir", async () => {
-    const ctx = await startWa();
+    const ctx = await startWa({ whatsappTimeoutMs: 1500 });
     try {
       setListedTtl(ctx.fake, 43_200);
       const one = await sendOne(ctx, await ctx.account("Okuma Düştü", "0532 111 22 66", 100));

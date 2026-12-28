@@ -327,7 +327,7 @@ describe("2.5.0 W-3 — saklama süresi (1 yıl + anonim iz) ve KVKK silme taleb
   });
 
   it("S31 + S36 (Ekstre): silinmiş Başarısız → Başarısızları Yeniden Dene 'İçeriği Silindi' (öbürü alınır); silinmiş Sonucu Belirsiz → Yine de Gönder 'İçeriği Silindi' + neden; aynı dönem 'Sonucu Belirsiz' eler (Yine de Gönder bayrağı da), sonraki dönem gider; yeni gönderim (Başarısız) gider", { timeout: 120_000 }, async () => {
-    const ctx = await startWa({ env: DEAD, now: { time: localIso(2026, 11, 3, 10), fixed: true } });
+    const ctx = await startWa({ whatsappTimeoutMs: 1500, env: DEAD, now: { time: localIso(2026, 11, 3, 10), fixed: true } });
     try {
       const a = await ctx.account("Ayşe Yılmaz", "0532 111 22 33", 500);
       const b = await ctx.account("Bora Demir", "0532 444 55 66", 300);
@@ -371,7 +371,7 @@ describe("2.5.0 W-3 — saklama süresi (1 yıl + anonim iz) ve KVKK silme taleb
   });
 
   it("S37 = B (Ödeme Hatırlatma): silinmiş Başarısız → Yeniden Dene ve silinmiş Sonucu Belirsiz → Yine de Gönder karttan YENİ içerikle gider; kart telefonu da silindiyse 'Telefon yok'", { timeout: 120_000 }, async () => {
-    const ctx = await startWa({ env: DEAD, now: { time: localIso(2026, 11, 3, 10), fixed: true } });
+    const ctx = await startWa({ whatsappTimeoutMs: 1500, env: DEAD, now: { time: localIso(2026, 11, 3, 10), fixed: true } });
     try {
       const f = await ctx.account("Ferda Uç", "0532 111 22 33");
       const t = await ctx.account("Tuna Ilgaz", "0532 444 55 66");

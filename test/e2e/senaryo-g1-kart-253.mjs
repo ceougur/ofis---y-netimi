@@ -32,6 +32,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
+import { withRealDate } from "../fixtures/gercek-saat.mjs";
 
 process.env.HUKUK_LICENSE_URL = "http://127.0.0.1:9";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -430,7 +431,8 @@ try {
   for (const c of [e.e7, e.kayit, e.tek]) await must("iade", apiE.post("/api/workspace/invoices", { kind: "sale_return", accountId: c.C, originalId: c.F, issueDate: "2027-01-10", lines: [{ originLineId: c.lineId, qty: 1 }], payment: {}, force: true, cashForce: true }));
   const contextE = await openPage(ctxE.server);
   // Süreç saati kaydırıldığından (surec-saati-sabah) akan sayfa saati sunucunun gününden ileri gidebilir; formun Tarih'i bugünü okur → sayfa sunucunun anına sabitlenir.
-  await page.clock.setFixedTime(ctxE.server.clock.ms());
+  const sayfaAni = ctxE.server.clock.ms(); // süreç saatiyle okunur, sayfaya gerçek Date ile yazılır
+  await withRealDate(() => page.clock.setFixedTime(sayfaAni));
   const secenekler = () => page.$$eval(`${TOP} .hof-form select[name="itemId"] option`, list => list.slice(1).map(option => option.textContent.replace(/\s+/g, " ").trim()));
   const acikForm = async () => {
     await page.waitForSelector(`${TOP} .hof-form select[name="itemId"]`, { timeout: 15000 });

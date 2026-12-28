@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { createApp } from "../server/app.mjs";
-import { REAL_DATE } from "./fixtures/surec-saati.mjs";
+import { withRealDate } from "./fixtures/gercek-saat.mjs";
 
 export const ADMIN_PASSWORD = "Test-Admin-2026!";
 
@@ -235,23 +235,7 @@ export async function createUser(server, admin, { username, role = "personel", p
 // Playwright sayfa saatini kendi sürecinin Date.now()'ı ile kurar ve sayfanın gerçek saatiyle ölçer. Süreç saati kaydırılmışsa (test/fixtures/surec-saati*.mjs) ikisi ayrılır:
 // 00:00–06:00 arasında sayfanın performance.now()'ı EKSİYE düşer (gerçek tarayıcıda olmaz; CI #1220), gündüz sayfa saati ileri kayar. Bu yüzden saat çağrıları gerçek Date ile
 // yapılır (ders 67). Verilecek an önceden okunur: sunucunun akan sahte saati de Date.now()'a bakar.
-let realDateDepth = 0;
-let shiftedDate = null;
-export async function withRealDate(work) {
-  const real = globalThis[REAL_DATE];
-  if (!real) return work();
-  if (realDateDepth === 0) {
-    shiftedDate = globalThis.Date;
-    globalThis.Date = real;
-  }
-  realDateDepth += 1;
-  try {
-    return await work();
-  } finally {
-    realDateDepth -= 1;
-    if (realDateDepth === 0) globalThis.Date = shiftedDate;
-  }
-}
+export { withRealDate };
 
 // Playwright tarayıcı saatini sunucunun saatine bağlar (v2.1.0). Sayfa açılmadan önce çağrılır: tarayıcıdaki `new Date()`
 // (form tarihleri, "Bu Ay" süzgeci) sunucunun bugünüyle aynı günü gösterir. Sabit sunucu saatinde tarayıcı da durur.

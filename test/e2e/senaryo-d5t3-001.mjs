@@ -23,6 +23,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
+import { withRealDate } from "../fixtures/gercek-saat.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -80,7 +81,7 @@ const BASE = `http://127.0.0.1:${port}`;
 const browser = await chromium.launch({ env: { ...process.env, LANG: "tr_TR.UTF-8" } });
 const newContext = async () => {
   const context = await browser.newContext({ viewport: { width: 1366, height: 960 }, locale: "tr-TR", deviceScaleFactor: 1 });
-  await context.clock.setFixedTime(new Date(NOW_ISO));
+  await withRealDate(() => context.clock.setFixedTime(new Date(NOW_ISO)));
   await context.addInitScript(() => {
     document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" })));
   });

@@ -242,7 +242,7 @@ describe("2.4.8 W2 — çift gönderim yok (§7a 9, 10)", () => {
   });
 
   it("zaman aşımı / bağlantı kopması → Sonucu Belirsiz, kendiliğinden yeniden GÖNDERİLMEZ, toplu iş SÜRER; Yine de Gönder onay ister", async () => {
-    const ctx = await startWa();
+    const ctx = await startWa({ whatsappTimeoutMs: 1500 });
     try {
       const a = await ctx.account("Zaman Aşımı", "0536 000 00 01", 10);
       const b = await ctx.account("Kopan Bağlantı", "0536 000 00 02", 10);

@@ -26,4 +26,5 @@ console.log(`Toplam: ${toplam.dizi} dizi, aynı ${toplam.ayni}, farklı ${toplam
 const enKisa = {};
 for (const x of ornek) if (!enKisa[x.yol] || x.adim.length < enKisa[x.yol].adim.length) enKisa[x.yol] = x;
 for (const x of Object.values(enKisa)) console.log(`\nEn kısa örnek (${x.yol}, dizi ${x.no}): ${x.fark.join(", ")}\n  ${x.adim.join("\n  ")}\n  geri alınan: ${JSON.stringify(x.a)}\n  ikizi:       ${JSON.stringify(x.b)} ${JSON.stringify(x.dosya)}`);
+console.log(`ikiz: ${toplam.ayni} geçti, ${toplam.fark + toplam.ret} kaldı`); // tools/kanit.mjs'in okuduğu özet satırı
 process.exit(toplam.fark || toplam.ret ? 1 : 0);

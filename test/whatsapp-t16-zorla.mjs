@@ -65,7 +65,7 @@ async function urunKip() {
   const { DatabaseSync } = await import("node:sqlite");
   const { PNID, URLS, startWa } = await import("./whatsapp-248-ortak.mjs");
   const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
-  const ctx = await startWa({ maxCompanies: 2, now: { time: new Date(2026, 10, 3, 10, 0, 0, 0).toISOString(), fixed: true } });
+  const ctx = await startWa({ whatsappTimeoutMs: 800, maxCompanies: 2, now: { time: new Date(2026, 10, 3, 10, 0, 0, 0).toISOString(), fixed: true } });
   let release = () => {};
   try {
     for (const tpl of ctx.fake.state.templates) if (tpl.name.startsWith("destekofis_")) tpl.message_send_ttl_seconds = 259_200;
@@ -94,7 +94,7 @@ async function urunKip() {
     if (ctx.fake.state.held !== 1 || before.state !== "sending") throw new Error("ön koşul kurulamadı");
     const applied = queue.applyStatuses([{ id: wamid, status: "delivered", timestamp: String(Math.floor(ctx.clock().getTime() / 1000)), recipient_id: "905334445566", biz_opaque_callback_data: before.id }], { phoneNumberId: PNID, signed: true });
     console.log(`2) imzalı 'delivered' (iş kimliğiyle) uygulandı: applied ${applied.applied} · satır ${job().state}`);
-    // Yanıt kapıda kalır → istemcinin süre sınırı (startWa: 800 ms) dolar; ileti isteği "yanıtsız" sonuçlanır.
+    // Yanıt kapıda kalır → istemcinin süre sınırı (800 ms) dolar; ileti isteği "yanıtsız" sonuçlanır.
     await turn;
     ctx.fake.state.hold = null;
     release();
