@@ -1018,7 +1018,7 @@ export function createBankVouchers({ store, bank, period, money, accounts, movem
     if (plan.status === "done") throw bad(409, "Gerçekleşmiş planlı işlem silinmez; fişi İşlem Kartı'ndan ters kaydedin.", "bank-plan-done");
     store.tx(() => {
       store.run("UPDATE bank_plans SET status = 'cancelled', updated_by = ?, updated_at = ? WHERE id = ?", user.id, stamp(), plan.id);
-      audit(user, "bank.plan.cancelled", plan.id, { previous: { status: plan.status, plannedDate: plan.planned_date } });
+      audit(user, "bank.plan.cancelled", plan.id, { name: plan.description, amountMinor: plan.amount_minor, date: plan.planned_date, previous: { status: plan.status, plannedDate: plan.planned_date } });
     });
     return planView(planRow(plan.id));
   }

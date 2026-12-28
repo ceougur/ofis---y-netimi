@@ -402,7 +402,7 @@ export function registerAdminRoutes(router, context) {
     if (typed !== target.code && typed.toLocaleLowerCase("tr-TR") !== target.name.toLocaleLowerCase("tr-TR")) throw new HttpError(400, `Onay için şirket kodunu (${target.code}) ya da adını yazın.`, { code: "confirm" });
     const row = store.get("SELECT password_hash AS hash FROM users WHERE id = ?", admin.id);
     if (!row || !verifyPassword(String(body.password || ""), row.hash)) throw new HttpError(403, "Parola doğrulanamadı; işlem yapılmadı.", { code: "password" });
-    const result = await backups.restoreCompany({ file: located.file, target, user: admin });
+    const result = await backups.restoreCompany({ file: located.file, target, user: admin, trace: { user: admin, at: clock(), payload: { company: target.code } } });
     const label = `${target.code} · ${target.name}`;
     if (result.staged) {
       audit(admin, "system.backup_restore_staged", located.file ? path.basename(located.file) : "", { company: target.code });

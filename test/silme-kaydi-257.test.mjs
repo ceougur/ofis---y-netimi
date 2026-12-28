@@ -335,6 +335,107 @@ describe("2.5.7 K1 — silme kaydı ve geçmiş", () => {
     await must("sekme geri", admin.post(`${W}/tabs/unhide`, { tab: "Aktif", original: "Aktif" }));
   });
 
+  // ANA TUR 5 (bağımsız göz; d3c55a5e9'da KIRMIZI). Hangi yanlış kod geçerdi? Silinen kartın satırını tümden eleyen: "bulunamadı … hiç kaydedilmemiştir" der. Kartın silinişini her taksit
+  // için yazan: 5 kez aynı cümle. Kart geri yüklenince de "silindi" diyen: son adım.
+  it("silinen taksit kartının tahsilatına ve taksitine 'kayıtlı' denmez: kartın silinişi bir kez söylenir; kart geri yüklenince yine kayıtlıdır", async () => {
+    const kart = await must("kart", admin.post(`${W}/plans`, { name: "Silinen Buzdolabı", total: "1.145", registeredOn: "2026-12-01", accountId: ids.cari }));
+    for (const ay of ["01", "02", "03", "04", "05"]) await must("taksit", admin.post(`${W}/plans/${kart.id}/items`, { dueDate: `2027-${ay}-11`, amount: "229" }));
+    await must("tahsilat", admin.post(`${W}/plans/${kart.id}/entries`, { kind: "in", amount: "217", date: "2026-12-23", method: "cash" }));
+    assert.match((await nerede("217"))[0].text, /^Taksit tahsilatı \(Silinen Buzdolabı, ₺217,00, 23\.12\.2026\) silinmedi; kayıtlı\.$/);
+    await must("kartı sil", admin.del(`${W}/plans/${kart.id}`));
+    const silindi = /kartıyla birlikte silindi: Taksit kartı Silinen Buzdolabı \(₺1\.145,00\) 26\.12\.2026 14\.32'de \S.* tarafından .*silindi\.$/;
+    for (const [ara, bas] of [["217", /^Taksit tahsilatı \(Silinen Buzdolabı, ₺217,00, 23\.12\.2026\) /], ["229", /^Taksit \(Silinen Buzdolabı, ₺229,00, 11\.05\.2027\) /], ["11.03.2027", /^Taksit \(Silinen Buzdolabı, ₺229,00, 11\.03\.2027\) /]]) {
+      const cevap = await nerede(ara);
+      assert.deepEqual(cevap.map(item => item.state), ["deleted"], `${ara}: ${JSON.stringify(cevap)}`);
+      assert.match(cevap[0].text, bas);
+      assert.match(cevap[0].text, silindi);
+    }
+    // Kartın kendisi zaten silme izinden söylendiyse satırları yinelenmez.
+    assert.equal((await nerede("Silinen Buzdolabı")).filter(item => item.state === "deleted").length, 1);
+    server.app.store.run("UPDATE plans SET deleted_at = NULL, deleted_by = NULL WHERE id = ?", kart.id);
+    assert.equal((await nerede("217"))[0].state, "live");
+  });
+
+  it("sayı ve sözcük programın iç kimliklerinde ve alan adlarında aranmaz; değerlerde aranır", async () => {
+    server.app.store.db.prepare("INSERT INTO audit_events (id, type, entity_id, actor_id, actor_name, payload_json, created_at) VALUES ('kimlik-1', 'cash.entry.deleted', 'cash-x', 'u', 'Bir', ?, '2026-12-26T09:00:00.000Z')")
+      .run(JSON.stringify({ accountId: "account-98765432-1abc-4def-8abc-1234567890ab", description: "Kimlikli \"satır\"", amount: 58 }));
+    for (const ara of ["98765432", "4def", "accountId"]) assert.equal((await nerede(ara))[0].state, "none", ara);
+    for (const ara of ['kimlikli "satır"', "58"]) assert.ok((await nerede(ara)).some(item => item.eventId === "kimlik-1"), ara);
+    server.app.store.run("DELETE FROM audit_events WHERE id = 'kimlik-1'");
+  });
+
+  it("ürünü silinmiş stok hareketi: hareket duruyor, ürünün silindiği söylenir", async () => {
+    const urun = await must("ürün", admin.post(`${W}/stock`, { name: "Silinen Dübel", unit: "adet" }));
+    await must("giriş", admin.post(`${W}/stock/${urun.id}/moves`, { kind: "in", qty: "7", unitPrice: "19", date: "2026-12-19", pay: "none" }));
+    await must("ürünü sil", admin.del(`${W}/stock/${urun.id}`));
+    assert.match((await nerede("133"))[0].text, /^Stok hareketi \(Silinen Dübel, ₺133,00, 19\.12\.2026\) silinmedi; kayıtlı, ürünü silinmiş\.$/);
+  });
+
+  it("programda 'Yeni Kayıt' ile eklenen tablo kaydı bulunur; silinince ve sekmesi silinince de doğru söylenir", async () => {
+    await must("kayıt", admin.post(`${W}/records`, { caseKey: "2026/900", values: { "Dosya No": "2026/900", "Ad Soyad": "Nurten Kaya", Tutar: "500" }, sheet: "Aktif" }));
+    for (const ara of ["Nurten Kaya", "2026/900"]) assert.match((await nerede(ara))[0].text, /^Tablo kaydı 2026\/900 · Nurten Kaya silinmedi; tabloda duruyor\.$/, ara);
+    await must("sekme", admin.post(`${W}/tabs/hide`, { tab: "Aktif" }));
+    assert.equal((await nerede("Nurten Kaya"))[0].state, "hidden");
+    await must("sekme geri", admin.post(`${W}/tabs/unhide`, { tab: "Aktif", original: "Aktif" }));
+    await must("sil", admin.post(`${W}/deleted`, { caseKey: "2026/900" }));
+    const cevap = await nerede("Nurten Kaya");
+    assert.deepEqual(cevap.map(item => item.state), ["deleted"], JSON.stringify(cevap));
+    await must("geri al", admin.post(`${W}/deleted/restore`, { caseKey: "2026/900" }));
+  });
+
+  it("2.5.6'nın adsız tablo silme izi: kişinin adıyla bulunur, ad satırdan okunur (dosyadan gelen ve programda eklenen)", async () => {
+    const store = server.app.store;
+    for (const [key, ad] of [["2026/2", "Öbür Kişi"], ["2026/900", "Nurten Kaya"]]) {
+      const { id } = await must("sil", admin.post(`${W}/deleted`, { caseKey: key }));
+      const { sourceName } = JSON.parse(store.get("SELECT payload_json AS p FROM audit_events WHERE entity_id = ? AND type = 'source.row.deleted' ORDER BY rowid DESC LIMIT 1", id).p);
+      // Gerçek v2.5.6 yükü: yalnız sourceName ve caseKey.
+      store.run("UPDATE audit_events SET payload_json = ? WHERE entity_id = ? AND type = 'source.row.deleted'", JSON.stringify({ sourceName, caseKey: key }), id);
+      const cevap = await nerede(ad);
+      assert.ok(cevap.some(item => item.state === "deleted" && item.text.startsWith(`Tablo kaydı ${key} · ${ad} 26.12.2026 14.32'de `)), `${ad}: ${JSON.stringify(cevap)}`);
+      assert.equal((await page(`type=silmeler&q=${encodeURIComponent(ad)}`)).rows[0]?.detail, `${key} · ${ad}`);
+      await must("geri al", admin.post(`${W}/deleted/restore`, { caseKey: key }));
+    }
+  });
+
+  it("planlı banka işlemi: dururken 'kayıtlı', silinince adıyla ve tutarıyla bulunur", async () => {
+    const plan = await must("plan", admin.post(`${W}/bank/plans`, { type: "other_out", accountId: ids.banka, amount: "4.321", plannedDate: "2027-01-10", description: "Dükkan kirası", repeat: "monthly" }));
+    for (const ara of ["dükkan kirası", "4.321", "10.01.2027"]) assert.match((await nerede(ara))[0].text, /^Planlı banka işlemi Dükkan kirası \(₺4\.321,00, 10\.01\.2027\) silinmedi; kayıtlı\.$/, ara);
+    await must("sil", admin.del(`${W}/bank/plans/${plan.id}`));
+    for (const ara of ["dükkan kirası", "4.321"]) assert.match((await nerede(ara))[0].text, /^Planlı banka işlemi Dükkan kirası \(₺4\.321,00\) 26\.12\.2026 14\.32'de .* silindi\.$/, ara);
+  });
+
+  it("İşlem Geçmişi raporu ekranla aynı satırları yazar: kayıtlı faturanın silinmesi tek satır", async () => {
+    const f = await fatura(ids.cari, 641);
+    await must("sil", admin.del(`${W}/invoices/${f.id}`));
+    const rapor = await must("rapor", admin.get(`${W}/report-center/islem-gecmisi?from=2026-12-26&to=2026-12-26`));
+    const satirlar = rapor.rows.filter(row => row.some(cell => String(cell).includes(f.number)));
+    const ekran = (await page(`q=${f.number}`)).rows;
+    assert.deepEqual(satirlar.map(row => row[2]).sort(), ekran.map(row => row.label).sort());
+    assert.equal(satirlar.filter(row => /iptal/i.test(row[2])).length, 0, JSON.stringify(satirlar));
+  });
+
+  it("iki şirket: 002'nin sıfırlanması ve geri yüklenmesi 001'de söylenmez, 002'de söylenir; geçmiş satırında hangi şirket olduğu yazar", async () => {
+    const yeni = await must("002", admin.post("/api/companies", { name: "İkinci Şirket" }));
+    const co = yeni.company?.id || yeni.id;
+    const sec = id => must("seç", admin.post("/api/companies/select", { id }));
+    await must("yedek", admin.post("/api/admin/backups", { company: co }));
+    const yedek = (await must("yedekler", admin.get("/api/admin/backups"))).find(item => item.companyId === co || item.code === "002" || /-002-/.test(item.name));
+    assert.ok(yedek, "002'nin yedeği");
+    await must("geri yükle", admin.post("/api/admin/backups/restore", { name: yedek.name, company: co, target: co, confirm: "002", password: ADMIN_PASSWORD }));
+    const bulunmaz = async () => (await nerede("Hiç Olmayan Kayıt"))[0].text;
+    assert.doesNotMatch(await bulunmaz(), /geri yüklendi|sıfırlandı/);
+    await sec(co);
+    assert.match(await bulunmaz(), /Şirket verisi 26\.12\.2026 14\.32'de \S.* tarafından yedekten geri yüklendi;/);
+    await sec("sirket-001");
+    await must("sıfırla", admin.post(`/api/companies/${co}/reset`, { mode: "all", confirm: "002", password: ADMIN_PASSWORD }));
+    assert.doesNotMatch(await bulunmaz(), /sıfırlandı/);
+    assert.match((await page("type=silmeler")).rows.find(row => row.type === "company.reset").detail, /^002 şirketi · Tümünü Sıfırla/);
+    await sec(co);
+    assert.match(await bulunmaz(), /tarafından sıfırlandı;/);
+    assert.doesNotMatch((await page("type=silmeler")).rows.find(row => row.type === "company.reset").detail, /şirketi/);
+    await sec("sirket-001");
+  });
+
   it("faturada cari kimliği aranmaz: kimlikten bir parça faturayı getirmez, carinin adı getirir", async () => {
     const cari = (await must("cari", admin.post(`${W}/accounts`, { name: "Kimlikli Müşteri", type: "customer" }))).id;
     const f = await fatura(cari, 0, { lines: [{ name: "Uydurma Kalem", qty: 1, unitPrice: 8181.81, vatRate: 0 }] });

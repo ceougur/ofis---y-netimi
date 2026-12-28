@@ -3282,13 +3282,14 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       standalone: true,
       build(query, user) {
         const range = rangeOf(query, "last30");
+        // 2.5.7 K1: iç tür adı ve alan adları yerine Değişiklik Geçmişi'ndeki ad ve ayrıntı; silinen belgenin silme sırasındaki iptal izi orada olduğu gibi ayrı satır değildir.
+        const log = createAuditLog({ store, can: auditSight(user), companyCode: company()?.code || "" });
+        const shown = log.whereOf({});
         const list = store.all(
           `SELECT type, entity_id AS entityId, actor_name AS actorName, payload_json AS payload, created_at AS createdAt FROM audit_events
-           WHERE (? = '' OR substr(created_at, 1, 10) >= ?) AND (? = '' OR substr(created_at, 1, 10) <= ?) ORDER BY created_at DESC LIMIT ?`,
-          range.from, range.from, range.to, range.to, MAX_ROWS,
+           WHERE ${shown.sql} AND (? = '' OR substr(created_at, 1, 10) >= ?) AND (? = '' OR substr(created_at, 1, 10) <= ?) ORDER BY created_at DESC LIMIT ?`,
+          ...shown.args, range.from, range.from, range.to, range.to, MAX_ROWS,
         );
-        // 2.5.7 K1: iç tür adı ve alan adları yerine Değişiklik Geçmişi'ndeki ad ve ayrıntı.
-        const log = createAuditLog({ store, can: auditSight(user) });
         const lines = list.map(row => ({ ...row, payload: parseJson(row.payload) || {} }));
         return { subtitle: rangeText(range), headers: ["Zaman", "Kişi", "İşlem", "Nesne", "Ayrıntı"], types: ["", "", "", "", ""], rows: lines.map(row => [stamp(row.createdAt), row.actorName, auditLabel(row.type, row.payload), log.subjectOf(row).kind, log.detailOf(row)]), summary: [["Kayıt", String(list.length)]] };
       },
