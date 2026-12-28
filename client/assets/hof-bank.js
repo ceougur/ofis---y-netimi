@@ -1941,6 +1941,14 @@
   function activeTlAccounts() {
     return (view.list?.accounts || []).filter(account => account.status === "active" && account.currency === "TRY");
   }
+  // Kilitli dönemdeki işlemde İşlem Tarihi kutusu bugünle açılır; başka değişiklik yoksa sunucu kaydı kendi tarihinde bırakır (dokunmadan kaydet). İki cümle de bunu söyler.
+  function correctIntro(card) {
+    const locked = card.locked ? ` Asıl işlem kilitli dönemde; ters kaydı bugün tarihli yazılır. Başka bir şey değiştirmezseniz işlem ${dateText(card.date)} tarihiyle kalır; yalnız tarihini bugüne almak için Ters Kaydet ile geri alıp yeniden girin.` : "";
+    return `${card.no} ters kaydedilir ve düzeltilmiş hâliyle yeni işlem yazılır (tek işlemde); ikisi de hareketlerde ve İşlem Geçmişi'nde kalır.${locked}`;
+  }
+  function unchangedText(card) {
+    return card.locked ? `Değişiklik yok; ${card.no} ${dateText(card.date)} tarihiyle kaldı. Bugüne almak için Ters Kaydet ile geri alıp yeniden girin.` : "Değişiklik yok; kayıt olduğu gibi kaldı.";
+  }
   const accountOption = account => ({ value: account.id, label: `${account.bankName} · ${account.name} (${account.code})` });
   /**
    * Fiş formu. mode: create (yeni fiş), correct (Düzelt: tür değişmez, ön değerler İşlem Kartı'ndan), plan (+ Planlı İşlem; KDV'li masraf
@@ -2010,7 +2018,7 @@
     HOF.formModal({
       title: mode === "correct" ? "İşlemi Düzelt" : mode === "plan" ? "Planlı İşlem" : VOUCHER_GROUPS[group].title,
       eyebrow: mode === "correct" ? card.no : moduleName().toLocaleUpperCase("tr-TR"),
-      intro: mode === "correct" ? `${card.no} ters kaydedilir ve düzeltilmiş hâliyle yeni işlem yazılır (tek işlemde); ikisi de hareketlerde ve İşlem Geçmişi'nde kalır.${card.locked ? " Asıl işlem kilitli dönemde; ters kaydı bugün tarihli yazılır." : ""}` : mode === "plan" ? "Kira, kredi taksiti, kart borcu ya da masraf talimatı gibi tekrar eden işlemleri planlayın. Planlı işlem bakiyeyi değiştirmez; bankada gerçekleşince “Gerçekleştir” ile kaydedilir." : "",
+      intro: mode === "correct" ? correctIntro(card) : mode === "plan" ? "Kira, kredi taksiti, kart borcu ya da masraf talimatı gibi tekrar eden işlemleri planlayın. Planlı işlem bakiyeyi değiştirmez; bankada gerçekleşince “Gerçekleştir” ile kaydedilir." : "",
       size: "wide",
       fields,
       extraHtml,
@@ -2072,7 +2080,7 @@
             HOF.toast("Planlı işlem eklendi. Bakiye değişmedi; bankada gerçekleşince “Gerçekleştir” ile kaydedin.", { type: "success" });
             openMovements({ account: moves.filter.account, planned: true });
           } else if (mode === "correct") {
-            if (result.unchanged) HOF.toast("Değişiklik yok; kayıt olduğu gibi kaldı.", { type: "info" });
+            if (result.unchanged) HOF.toast(unchangedText(card), { type: "info", ...(card.locked ? { timeout: 9000 } : {}) });
             else HOF.toast(result.replayed ? "Bu düzeltme zaten kaydedildi; ikinci kez yazılmadı." : `Düzeltildi: ${card.no} ters kaydedildi, yeni işlem ${result.next?.no || ""}.`, { type: "success" });
             if (result.next?.id) openEvent(result.next.id);
           } else {

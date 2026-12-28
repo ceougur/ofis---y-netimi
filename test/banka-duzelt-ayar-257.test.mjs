@@ -1,12 +1,15 @@
 // 2.5.7 P5 — Banka: dokunmadan kaydet.
-//   D19  Düzelt hiçbir şey değişmeden kaydedilince ters kayıt ve yeni kayıt yazılmaz; bir alan değişince bugünkü gibi yazılır.
+//   D19  Düzelt hiçbir şey değişmeden kaydedilince ters kayıt ve yeni kayıt yazılmaz; bir alan değişince bugünkü gibi yazılır. Kilitli dönemde
+//        yalnız bugünle açılan tarih kutusu değişiklik sayılmaz; pencere ve bildirim işlemin kendi tarihinde kaldığını yazar.
 //   G5   Masraf türü ayarlardan kaldırılmış (ya da adı değişmiş) masraf Düzelt'te kendi adı ve hesabıyla durur; 653'lük komisyon "EFT" (770) olmaz.
 //   G6   Banka Ayarları kaydedilince pasife alınmış varsayılan hesap / POS boşalmaz; hesap etkinleşince seçim geri gelir. Kullanıcı başkasını seçerse değişir.
 //   G2   Fatura Ayarları'nda virgüllü stopaj oranı (17,5) kaydedilir.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { after, before, describe, it } from "node:test";
+import vm from "node:vm";
 import { integrityOk } from "./banka-210-ortak.mjs";
-import { BANK, bootBank, expectStatus, must, openAccount } from "./banka-210-hesap-ortak.mjs";
+import { BANK, bootBank, expectStatus, lockPeriod, must, openAccount } from "./banka-210-hesap-ortak.mjs";
 import { ziraatPos } from "./banka-220-pos-ortak.mjs";
 
 const W = "/api/workspace";
@@ -136,5 +139,25 @@ describe("2.5.7 — Banka'da Düzelt ve ayarlar: dokunmadan kaydet", () => {
     }
     for (const yazilan of ["41", "-1", "yirmi"]) assert.equal((await api.put(`${W}/invoices/settings`, { defaults: { stoppageRate: yazilan } })).status, 400, `"${yazilan}"`);
     assert.equal(await oran(), 0);
+  });
+
+  it("D19: kilitli dönemdeki işlem dokunmadan kaydedilince kendi tarihinde kalır; pencere bunu ve bugüne alma yolunu yazar", async () => {
+    const eski = await kart((await must("masraf", api.post(`${BANK}/vouchers`, { type: "fee", accountId: banka.id, amount: "42", feeType: "havale", tax: "none", date: "2026-10-02" }))).id);
+    await lockPeriod(api, "2026-10-04");
+    const card = await kart(eski.id);
+    const once = adet();
+    const sonuc = await must("kutu bugünle açılır", duzelt(card.id, { ...govde(card), date: GUN }));
+    assert.deepEqual([card.locked, sonuc.unchanged, sonuc.next.date, adet() - once], [true, true, "2026-10-02", 0]);
+    const metin = readFileSync(new URL("../client/assets/hof-bank.js", import.meta.url), "utf8").replace(/\r\n/g, "\n");
+    const yaz = (ad, kayit) => vm.runInNewContext(`(${new RegExp(`\\n  function ${ad}\\([\\s\\S]*?\\n  }`).exec(metin)[0].trim()})`, { dateText: iso => iso.split("-").reverse().join(".") })(kayit);
+    assert.ok(yaz("correctIntro", card).endsWith("Asıl işlem kilitli dönemde; ters kaydı bugün tarihli yazılır. Başka bir şey değiştirmezseniz işlem 02.10.2026 tarihiyle kalır; yalnız tarihini bugüne almak için Ters Kaydet ile geri alıp yeniden girin."));
+    assert.equal(yaz("unchangedText", card), `Değişiklik yok; ${card.no} 02.10.2026 tarihiyle kaldı. Bugüne almak için Ters Kaydet ile geri alıp yeniden girin.`);
+    assert.deepEqual([yaz("correctIntro", eski).endsWith("İşlem Geçmişi'nde kalır."), yaz("unchangedText", eski)], [true, "Değişiklik yok; kayıt olduğu gibi kaldı."]);
+    // Yazılan yol: Ters Kaydet bugün tarihli yazılır, işlem bugünün tarihiyle yeniden girilir. Tutarı değişen Düzelt de bugüne yazar.
+    const tutar = await must("tutar değişti", duzelt(card.id, { ...govde(card), amount: "43", date: GUN }));
+    assert.deepEqual([tutar.unchanged, tutar.next.date, tutar.reversal.date], [undefined, GUN, GUN]);
+    await must("Ters Kaydet", api.post(`${BANK}/events/${tutar.next.id}/reverse`, {}));
+    await must("yeniden gir", api.post(`${BANK}/vouchers`, { type: "fee", accountId: banka.id, amount: "42", feeType: "havale", tax: "none", date: GUN, similarOk: true }));
+    await integrityOk(api, "D19 kilitli");
   });
 });
