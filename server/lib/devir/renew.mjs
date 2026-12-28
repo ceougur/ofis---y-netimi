@@ -17,7 +17,7 @@ import { invoiceItemKey, invoiceShareKey } from "./doubtful-piece.mjs";
 import { doubtfulState } from "../bank/doubtful.mjs";
 import { createObligationInput } from "../obligation-input.mjs";
 import { buildObligations } from "../obligation-queue.mjs";
-import { DEVIR_PRICES_KEY, newYearPrices, writeDevirPrices } from "../stock-price.mjs";
+import { DEVIR_PRICES_KEY, devirPricesOf, lastTraceAt, newYearPrices, refreshCardPrices, writeDevirPrices } from "../stock-price.mjs";
 
 export const RENEW_JOURNAL = "devri-yenile.json";
 export const DEVIR_SOURCE_FILE = "devir-kaynagi.sqlite";
@@ -346,7 +346,11 @@ function carrySessionPrices(store, K, at) {
     prices[id] = price;
     if (late[id] && !newYearPrices(store, id).some(row => row.kind === "document" && !row.late && row.at < late[id].at)) delete late[id];
   }
+  const before = devirPricesOf(store);
   writeDevirPrices(store, K, prices, at, { late });
+  // Oturumda düşen ya da düzeltilen geç belgenin fiyatını taşıyan kart: oturumun kartı değişmediyse aşağıdaki aktarım ürüne uğramaz.
+  const fallen = Object.entries(before.K === K ? before.late : {}).filter(([id, row]) => late[id]?.price !== row.price).map(([itemId, row]) => ({ itemId, id: "", at: row.at, price: row.price }));
+  if (fallen.length) refreshCardPrices(store, fallen, lastTraceAt(store) || at);
 }
 
 /** 'İki yerde' durağının kayıtları kullanıcının gördüğü adlarla: taksit satırları kartında toplanır. Dönüş: { adlar: [{ tur, ad, cari }], adet } (adet: ayrı kart sayısı). */
