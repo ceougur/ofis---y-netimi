@@ -134,3 +134,83 @@ describe("D8 + G8 — geçen yılın belgesine iade", () => {
     for (const [ad, r] of Object.entries(sonuc)) assert.deepEqual(r.kucuk, [200, 0], ad);
   });
 });
+
+// İletinin söylediği yol programla yürütülür: yanlış yıl (her zaman Değersiz'in yılı) ya da yanlış tutar (Değersiz'in tamamı) söyleyen ileti bu sınamalardan geçemez.
+describe("G8 — ret iletisinin yolu gerçekten yapılabilir", () => {
+  const hazirla = async (K, tahsilat = 0) => {
+    const s = saat("2026-11-01");
+    const side = await boot({ now: s.now });
+    const company = (await side.api.post("/api/companies", { name: "Yol Şirketi" })).data.company.id;
+    const p = islemler(side.api, company);
+    const D = await p.cari("Şüpheli Cari");
+    const f = await p.fatura(D, "2026-11-01", 3, acik, { fiyat: 100 });
+    s.gun("2026-12-12");
+    await p.supheli(D, 300, "2026-12-12");
+    s.gun("2026-12-20");
+    await p.degersiz(D, 200, "2026-12-20");
+    for (const kesim of K) {
+      if (kesim === "2027-12-31" && tahsilat) {
+        s.gun("2027-05-05");
+        await p.kayit(D, "in", tahsilat, "2027-05-05");
+      }
+      s.gun(`${Number(kesim.slice(0, 4)) + 1}-01-05`);
+      await devret(side.api, company, kesim);
+    }
+    const gun = `${Number(K.at(-1).slice(0, 4)) + 1}-01-10`;
+    s.gun(gun);
+    const iade = async (qty, ek = "", tarih = gun) => {
+      const url = p.w("invoices");
+      const r = await side.api.post(ek ? `${url}${url.includes("?") ? "&" : "?"}${ek}` : url, { kind: "sale_return", accountId: D, originalId: `arsiv:${K[0].slice(0, 4)}:${f.id}`, issueDate: tarih, lines: [{ originLineId: f.line, name: "Hizmet", qty, unitPrice: 100, discountRate: 0, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true, cashForce: true });
+      return { durum: r.status, kod: r.data.code || "", ileti: String(r.data.error || ""), bakiye: (await p.oku(D)).bakiye };
+    };
+    return { side, company, p, D, gun, iade };
+  };
+  it("ikinci devirden sonra: Devri Yenile değil, Borç Yaz ile düzeltme kaydı; iade sonra kabul edilir", async () => {
+    const { side, p, D, gun, iade } = await hazirla(["2026-12-31", "2027-12-31"]);
+    try {
+      const ret = await iade(2);
+      assert.deepEqual([ret.durum, ret.kod, ret.bakiye], [409, "doubtful-writeoff-balance", 10_000]);
+      assert.doesNotMatch(ret.ileti, /yılını açıp/);
+      assert.match(ret.ileti, /2026 yılının devri artık yenilenemez \(son devir 2027 yılına ait\), düzeltme kaydı girin: önce cari kartında Borç Yaz ile 100,00 TL yazın, sonra iadeyi kaydedin\. Hiçbir şey/);
+      await p.kayit(D, "debt", 100, gun);
+      const son = await iade(2);
+      assert.deepEqual([son.durum, son.bakiye], [200, 0]);
+      await p.mutabakat("düzeltme kaydından sonra");
+    } finally {
+      await side.server.close();
+    }
+  }, { timeout: 60_000 });
+  it("eksi bakiye Değersiz tutarını aşıyorsa artan kısım Alacak Yaz ile geri verilir", async () => {
+    const { side, p, D, gun, iade } = await hazirla(["2026-12-31", "2027-12-31"], 100);
+    try {
+      const ret = await iade(3);
+      assert.match(ret.ileti, /Borç Yaz ile 300,00 TL yazın, sonra iadeyi kaydedin; ardından Alacak Yaz ile 100,00 TL yazın \(carinin 100,00 TL alacağı kalır\)/);
+      await p.kayit(D, "debt", 300, gun);
+      assert.equal((await iade(3)).durum, 200);
+      await p.kayit(D, "credit", 100, gun);
+      assert.equal((await p.oku(D)).bakiye, -10_000);
+      await p.mutabakat("artan kısımdan sonra");
+    } finally {
+      await side.server.close();
+    }
+  }, { timeout: 60_000 });
+  it("son devrin arşivindeki satırda Devri Yenile o devrin yılıyla; önceki yılın satırı açık düzeltme oturumunda da yenilenemez", async () => {
+    const { side, company, p, iade } = await hazirla(["2027-12-31"]);
+    try {
+      assert.match((await iade(2)).ileti, /2027 arşivinde.*Devri Yenile ile 2027 yılını açıp/s);
+      await p.mutabakat("tek devir");
+    } finally {
+      await side.server.close();
+    }
+    const iki = await hazirla(["2026-12-31", "2027-12-31"]);
+    try {
+      const { data: job } = await iki.side.api.post("/api/admin/devir/yenile", { company: iki.company, year: "2027", yil: "2027", gerekce: "Aralık düzeltmesi", uyari: true });
+      for (let i = 0; i < 200 && (await iki.side.api.get(`/api/admin/devir/yenile/${job.id}`)).data.state !== "oturum"; i += 1) await new Promise(tamam => setTimeout(tamam, 50));
+      const ret = await iki.iade(2, `hofArchive=2027&yenile=${job.id}`, "2027-12-20");
+      assert.equal(ret.durum, 409);
+      assert.match(ret.ileti, /2026 yılının devri artık yenilenemez \(son devir 2027 yılına ait\)/);
+    } finally {
+      await iki.side.server.close();
+    }
+  }, { timeout: 100_000 });
+});

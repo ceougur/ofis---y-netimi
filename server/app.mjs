@@ -224,6 +224,7 @@ function buildApp(overrides, opening) {
   if (hub && !archive && inMaintenance()) db.exec("PRAGMA query_only = ON");
   openFault("after-open");
   const store = createStore(db);
+  if (renewMode) store.renewYear = String(archive.year);
   // Şirket kayıt defteri yalnız hub'da; çocuklar hub'ınkini görür. (v2.0.20: göçlerden önce kurulur; göç öncesi yedek de
   // şirketin kendi yedek klasörüne gider.)
   // maxCompanies yalnız programdan verilir (çok şirketli eski kurulumu canlandıran testler); kurulumda hep MAX_COMPANIES.

@@ -941,11 +941,17 @@ export function writeOffBalanceGuard(store, party, { action = "cancel", kind = "
       }[kind && kind !== "debt" ? `${action}:${kind}` : action] || { what: "İşlem kaydedilemez", act: "işlemden", by: "bu işlemle", then: "işlemi yeniden deneyin", op: "işlem" };
       const many = lines.length > 1 ? ` (carinin ${lines.length} Değersiz Alacak satırı, toplam ${tl(total)})` : "";
       if (pastLines.length) {
-        const year = last.date.slice(0, 4);
+        const { year, renewable, lastYear } = archiveOfLine(store, last.date);
+        // Son devirden önceki yıl yenilenemez (yenile:son-devir-degil): yol, düzeltme kaydıdır. Borç Yaz ile Değersiz'i aşan kısım carinin gerçek alacağıdır; Alacak Yaz ile geri verilir.
+        const extra = -after - total;
+        const fix = renewable
+          ? `yönetici Yönetim › Yıl Sonu Devri'nde Devri Yenile ile ${year} yılını açıp Değersiz Alacak satırını silsin (${WRITEOFF_FIX_WHERE}) ve yenilemeyi bitirsin, sonra ${words.then}`
+          : `${year} yılının devri artık yenilenemez (son devir ${lastYear} yılına ait), düzeltme kaydı girin: önce cari kartında Borç Yaz ile ${tl(-after)} yazın, sonra ${words.then}` +
+            (extra > 0 ? `; ardından Alacak Yaz ile ${tl(extra)} yazın (carinin ${tl(extra)} alacağı kalır)` : "");
         throw new HttpError(
           409,
           `${words.what}: bu carinin ${dayText(last.date)} tarihli ${tl(last.minor)} Değersiz Alacak satırı${many} devredilmiş yılda (${year} arşivinde); ${words.act} sonra cari ${tl(-after)} alacaklı (eksi bakiye) olurdu. ` +
-            `Değersiz Alacak satırı olan caride ${words.op} cariyi alacaklıya götüremez. Ne yapmalı: yönetici Yönetim › Yıl Sonu Devri'nde Devri Yenile ile ${year} yılını açıp Değersiz Alacak satırını silsin (${WRITEOFF_FIX_WHERE}) ve yenilemeyi bitirsin, sonra ${words.then}. Hiçbir şey kaydedilmedi.`,
+            `Değersiz Alacak satırı olan caride ${words.op} cariyi alacaklıya götüremez. Ne yapmalı: ${fix}. Hiçbir şey kaydedilmedi.`,
           { code: "doubtful-writeoff-balance", balanceMinor: after, writeOffMinor: total, limitMinor: 0, date: last.date, year },
         );
       }
@@ -972,6 +978,13 @@ export function writeOffBalanceGuard(store, party, { action = "cancel", kind = "
       );
     },
   };
+}
+/** Devredilmiş yıldaki satırın arşiv yılı; o yılın devri yenilenebilir mi (yalnız son devir; Devri Yenile oturumunda son devir oturumun yılıdır). */
+function archiveOfLine(store, date) {
+  const years = devirYearsOfSetting(store.get("SELECT value FROM settings WHERE key = ?", DEVIR_YEARS_KEY)?.value ?? "").sort((a, b) => (a.cutoff < b.cutoff ? -1 : 1));
+  const year = years.find(row => row.cutoff >= date)?.year || date.slice(0, 4);
+  const lastYear = store.renewYear || years.at(-1)?.year || year;
+  return { year, lastYear, renewable: year === lastYear };
 }
 const WRITEOFF_FIX_WHERE = "cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi";
 /**
