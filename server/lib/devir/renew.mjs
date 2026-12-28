@@ -17,7 +17,7 @@ import { invoiceItemKey, invoiceShareKey } from "./doubtful-piece.mjs";
 import { doubtfulState } from "../bank/doubtful.mjs";
 import { createObligationInput } from "../obligation-input.mjs";
 import { buildObligations } from "../obligation-queue.mjs";
-import { DEVIR_PRICES_KEY, devirPricesOf, newYearPrices, samePrice, writeDevirPrices } from "../stock-price.mjs";
+import { DEVIR_PRICES_KEY, newYearPrices, writeDevirPrices } from "../stock-price.mjs";
 
 export const RENEW_JOURNAL = "devri-yenile.json";
 export const DEVIR_SOURCE_FILE = "devir-kaynagi.sqlite";
@@ -336,24 +336,17 @@ function renewedCardPrice(store, id, cols) {
   return sameRow(store, "stock_items", id, cols) ? null : priceIn(store, "s", id);
 }
 const priceIn = (store, schema, id) => Number(store.get(`SELECT unit_price AS price FROM ${schema}.stock_items WHERE id = ?`, id)?.price) || 0;
-// Yeni yılın yanlış alışı sonradan iptal edilirse kart kesim gününün DÜZELTİLMİŞ fiyatına döner (stock-price.mjs). Oturumun fiyatı yeni yıldaki alıştan geliyorsa kesim gününün fiyatı değildir.
-// Ocak'ta girilmiş Aralık belgesi (late) devirden ÖNCE yazıldıysa yeni yılın sırasındadır; oturumda eklenen Aralık belgesi ise kesim gününün fiyatıdır (yeni yılda duran alış ondan sonra gelir).
-function carrySessionPrices(store, K, keys, at, firstAt) {
-  const own = devirPricesOf(store);
-  const fresh = JSON.parse(store.get("SELECT value FROM n.settings WHERE key = ?", DEVIR_PRICES_KEY)?.value || "{}");
-  const prices = { ...(own.K === K ? own.prices : {}), ...fresh.prices };
-  const late = { ...fresh.late };
-  for (const [id, row] of Object.entries(late)) if (row.at > (firstAt || at)) {
-    prices[id] = row.price;
-    delete late[id];
+// Yeni yılın yanlış alışı sonradan iptal edilirse kart kesim gününün DÜZELTİLMİŞ fiyatına döner (stock-price.mjs). O fiyat oturumun KARTINDAN okunmaz: kaynak devir öncesidir, kart Ocak alışını da
+// taşır; oturumda yazılanlardan okunur (latePricesOf session). Ocak'ta girilmiş Aralık belgesi (late) devirden ÖNCE yazıldıysa yeni yılın sırasındadır; oturumda eklenen Aralık belgesi ise kesim gününün
+// fiyatıdır (yeni yılda duran alış ondan sonra gelir). late, üstüne yazdığı alış yeni yılda duruyorsa kalır; öyle bir alış yoksa oturumun fiyatı geçer. Kaynak bütün oturumları taşır: önceki Yenile'nin
+// yazdığı kayıt okunmaz (o düzeltme geri alınmış olabilir).
+function carrySessionPrices(store, K, at) {
+  const { prices = {}, late = {}, session = {} } = JSON.parse(store.get("SELECT value FROM n.settings WHERE key = ?", DEVIR_PRICES_KEY)?.value || "{}");
+  for (const [id, price] of Object.entries(session)) {
+    prices[id] = price;
+    if (late[id] && !newYearPrices(store, id).some(row => row.kind === "document" && !row.late && row.at < late[id].at)) delete late[id];
   }
-  for (const id of keys) {
-    const price = priceIn(store, "s", id);
-    if (samePrice(price, priceIn(store, "b", id))) continue;
-    const last = newYearPrices(store, id).findLast(row => !row.late);
-    if (last?.kind !== "document" || !samePrice(last.price, price)) prices[id] = price;
-  }
-  writeDevirPrices(store, K, prices, at, late);
+  writeDevirPrices(store, K, prices, at, { late });
 }
 
 /** 'İki yerde' durağının kayıtları kullanıcının gördüğü adlarla: taksit satırları kartında toplanır. Dönüş: { adlar: [{ tur, ad, cari }], adet } (adet: ayrı kart sayısı). */
@@ -651,7 +644,7 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
   //    değişti); silinen → yeni yılda KALIR (listede). 2.5.4 yenile — TAKSİT satırı ayrı: kartın toplamı taksitlerinin toplamıdır, yarım aktarılan taksit kartı sessizce bozar → oturumda değişen satır
   //    yeni yılda yoksa (yeniden dağıtılmış kart) DURUR; silinen satır yeni yılda da silinir (değişmişse ya da yoksa DURUR; yeni yıl tahsilatı bağlıysa kendi nedeniyle DURUR — S-254-D2-1 = A).
   const clash = [];
-  if (has(store, "stock_items")) carrySessionPrices(store, K, [...(diff.tablolar.stock_items?.eklenen || []), ...(diff.tablolar.stock_items?.degisen || [])], at, firstAt);
+  if (has(store, "stock_items")) carrySessionPrices(store, K, at);
   const liveLock = services.period.lockedUntil() || "";
   const eskiSirali = liveLock >= K ? oldOrderReturns(store, { K, runId: oldRunId }) : [];
   const grown = grownCards(store, eskiKartlar, diff);

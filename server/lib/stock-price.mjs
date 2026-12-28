@@ -35,10 +35,10 @@ export function devirPricesOf(store) {
   const { K = "", prices = {}, late = {} } = has(store, "settings") ? parse(settingOf(store, DEVIR_PRICES_KEY)) : {};
   return { K, prices, late };
 }
-export function writeDevirPrices(store, K, prices, at, late = {}) {
+export function writeDevirPrices(store, K, prices, at, { late = {}, session } = {}) {
   store.run(
     "INSERT INTO settings (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at",
-    DEVIR_PRICES_KEY, JSON.stringify({ K, prices: prices instanceof Map ? Object.fromEntries(prices) : prices, late }), at,
+    DEVIR_PRICES_KEY, JSON.stringify({ K, prices: prices instanceof Map ? Object.fromEntries(prices) : prices, late, session }), at,
   );
 }
 
@@ -270,9 +270,13 @@ export function restoreCardPrice(store, itemId, moveId, now) {
 }
 /** Devirden (kesim gününden) sonra karta yazılanlar, sırayla: [{ kind: "document" | "manual", price, trace, late }] (trace: elle ve Excel'de izin kimliği; late: devirle budanan belge). */
 export const newYearPrices = (store, itemId) => timelineOf(store, itemId, contextOf(store)).events;
-/** Devrin budayacağı (tarihi K ve öncesi) belgelerden kartı K'den SONRA yazanlar, ürün başına sonuncusu: { ürün: { at, price } } — belge gidince yeni yılın kartı ondan okunamaz (DEVIR_PRICES_KEY late). */
-export function latePricesOf(store, K) {
-  if (!["stock_moves", "invoices", "audit_events"].every(table => has(store, table))) return {};
+/**
+ * late: devrin budayacağı (tarihi K ve öncesi) belgelerden kartı K'den SONRA yazanlar, ürün başına sonuncusu: { ürün: { at, price } } — belge gidince yeni yılın kartı ondan okunamaz (DEVIR_PRICES_KEY).
+ * firstAt (yalnız Devri Yenile): devrin ilk yazıldığı an. Kaynağa ondan sonra yazılan, düzeltme oturumlarınındır; yeni yılın sırasına girmez: session { ürün: oturumların son fiyatı }.
+ */
+export function latePricesOf(store, K, firstAt = "") {
+  const out = { late: {}, session: {} };
+  if (!["stock_moves", "invoices", "audit_events"].every(table => has(store, table))) return out;
   const context = contextOf(store);
   const since = dayAfterOf(K);
   const items = all(
@@ -280,14 +284,17 @@ export function latePricesOf(store, K) {
     `SELECT DISTINCT m.item_id AS id FROM stock_moves m LEFT JOIN invoices i ON i.id = m.invoice_id
       WHERE m.kind = 'in' AND m.reason = '' AND MIN(m.date, COALESCE(i.issue_date, m.date)) <= ? AND MAX(m.created_at, COALESCE(m.updated_at, ''), COALESCE(i.issued_at, '')) >= ?`, K, since,
   ).map(row => row.id);
-  const out = {};
+  if (firstAt && context.history) for (const row of all(store, "SELECT DISTINCT item_id AS id FROM stock_price_history WHERE changed_at > ?", firstAt)) items.push(row.id);
   for (const itemId of new Set([...items, ...Object.keys(context.cut.late)])) {
+    const { events } = timelineOf(store, itemId, context);
+    const own = firstAt ? events.findLast(event => event.at > firstAt) : null;
+    if (own) out.session[itemId] = own.price;
     // Ondan sonra elle ya da Excel'den fiyat yazıldıysa belge kartta bir daha görünmez.
-    const last = timelineOf(store, itemId, context).events.findLast(event => event.kind === "manual" || event.late || event.day <= K);
+    const last = events.findLast(event => (!firstAt || event.at <= firstAt) && (event.kind === "manual" || event.late || event.day <= K));
     if (last?.kind !== "document") continue;
     // Aralık girişi, ama kartı Ocak'ta yazdı (silinmiş ya da iadeye çevrilmişken geri geldi, fiyatı sonradan yazıldı): yeni yılın her alışından önce sayılır.
-    if (localDayOf(last.at) > K) out[itemId] = { at: last.at, price: last.price };
-    else if (context.history && store.get("SELECT 1 AS found FROM stock_price_history WHERE item_id = ? AND changed_at >= ? AND ABS(new_price - ?) < 0.00005", itemId, since, last.price)) out[itemId] = { at: since, price: last.price };
+    if (localDayOf(last.at) > K) out.late[itemId] = { at: last.at, price: last.price };
+    else if (context.history && store.get("SELECT 1 AS found FROM stock_price_history WHERE item_id = ? AND changed_at >= ? AND ABS(new_price - ?) < 0.00005", itemId, since, last.price)) out.late[itemId] = { at: since, price: last.price };
   }
   return out;
 }

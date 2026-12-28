@@ -508,7 +508,7 @@ function carryPartialPos(store, K, runId) {
  * ≤K budama (B tabloları; fiş defteri dar işlevle; A tablolarında planın açık kümesi kalır). Açık evrakın ≤K olayları silinir (yerine tek "devir" olayı — writeOpenings). Dış işlemin içinde.
  * Dönüş: { tablo: silinen satır }.
  */
-export function pruneNewYear(store, K, plan, { runId = "", at = "" } = {}) {
+export function pruneNewYear(store, K, plan, { runId = "", at = "", firstAt = "" } = {}) {
   const out = {};
   const del = (table, sql, ...args) => {
     if (!has(store, table)) return;
@@ -516,7 +516,7 @@ export function pruneNewYear(store, K, plan, { runId = "", at = "" } = {}) {
   };
   // 2.5.7 (S-255-18 = A): kesim gününden önceki belgeler budanınca o günün fiyatı artık onlardan okunamaz — yanlış fiyatı düşmüş ürünlerin doğru fiyatı saklanır; Ocak'ta girilen Aralık tarihli
   // belgenin yeni yıl kartına yazdığı fiyat da (o belge de budanır). Önceki yılın kaydının yerine geçer.
-  if (has(store, "stock_items")) writeDevirPrices(store, K, correctedPricesAt(store, K), at, latePricesOf(store, K));
+  if (has(store, "stock_items")) writeDevirPrices(store, K, correctedPricesAt(store, K), at, latePricesOf(store, K, firstAt));
   // 2.5.2 D4a TUR 6 — KDV Özeti detayı (göç 63; BAŞ MİMAR KARARI BM-D4A3-1 (3)): K'den önce tarihli ama KDV günü (alışta KDV İndirim Dönemi'nin ilk günü — report-center KDV Özeti
   // vatDay ile AYNI kural) K'den SONRA olan faturanın KDV satırları, fatura budanmadan ÖNCE yeni yıl dosyasında saklanır (fatura × oran; başlık KDV'si / tevkifatı en düşük oranlı satırda).
   out.vat_invoice_openings = keepVatDetail(store, K, { runId, at });

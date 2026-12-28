@@ -158,7 +158,7 @@ describe("Ocak'ta girilen Aralık belgesi", () => {
     const o = await ac({ sirket: true });
     const hali = halilar(o);
     const u = {};
-    for (const ad of ["alis", "giris", "eklenen", "arada", "elle", "geriGelen", "oturum", "oturumIptal", "oturumElle"]) u[ad] = (await hali()).u;
+    for (const ad of ["alis", "giris", "eklenen", "arada", "elle", "geriGelen", "oturum", "oturumIptal", "oturumElle", "aradaOturum", "aradaDuzelt", "geriAlinan"]) u[ad] = (await hali()).u;
     const kilim = await o.urun("Kilim", 50);
     o.gun(ARALIK);
     const eski = await o.alis([[kilim, 60]], ARALIK);
@@ -171,8 +171,10 @@ describe("Ocak'ta girilen Aralık belgesi", () => {
     await o.duzenle(eski, [[kilim, 60], [u.eklenen, 120]]);
     await o.alis([[u.arada, 180]], "2027-01-04");
     const ocak = await o.alis([[u.oturumIptal, 180]], "2027-01-04");
+    const ocakAlislari = [];
+    for (const ad of ["aradaOturum", "aradaDuzelt", "geriAlinan"]) ocakAlislari.push(await o.alis([[u[ad], 180]], "2027-01-04"));
     const gec = {};
-    for (const ad of ["arada", "elle", "oturum", "oturumIptal", "oturumElle"]) gec[ad] = await o.alis([[u[ad], 120]], ARALIK);
+    for (const ad of ["arada", "elle", "oturum", "oturumIptal", "oturumElle", "aradaOturum", "aradaDuzelt"]) gec[ad] = await o.alis([[u[ad], 120]], ARALIK);
     await o.elle(u.elle, 150);
     await o.geriYukle();
     await o.girisDuzelt(fiyatsiz, hareket, { unitPrice: "110" });
@@ -183,25 +185,35 @@ describe("Ocak'ta girilen Aralık belgesi", () => {
       for (const k of Object.keys(bekle)) await o.iptal(await o.alis([[u[k], 1000]], "2027-01-04"));
       assert.deepEqual(await kart(), bekle, `${ad}: yanlış alış iptal`);
     };
-    const bekle = { alis: 120, giris: 120, eklenen: 120, arada: 120, elle: 150, geriGelen: 110, oturum: 120, oturumIptal: 120, oturumElle: 120, fiyatsiz: 110 };
+    const bekle = { alis: 120, giris: 120, eklenen: 120, arada: 120, elle: 150, geriGelen: 110, oturum: 120, oturumIptal: 120, oturumElle: 120, fiyatsiz: 110, aradaOturum: 120, aradaDuzelt: 120, geriAlinan: 180 };
     await yanlis("devirden önce", bekle);
     o.gun("2027-01-08");
     await o.devret();
     await yanlis("devirden sonra", bekle);
     o.gun("2027-01-10");
+    let eklenen;
     const sonuc = await o.yenile(async y => {
       await y.alis([[u.oturum, 95]], ARALIK);
+      await y.alis([[u.aradaOturum, 95]], ARALIK);
+      await y.duzenle(gec.aradaDuzelt, [[u.aradaDuzelt, 95]]);
+      eklenen = await y.alis([[u.geriAlinan, 95]], ARALIK);
       await y.iptal(gec.oturumIptal);
       await y.elle(u.oturumElle, 130);
     });
     assert.equal(sonuc.state, "done", JSON.stringify(sonuc.nedenler || []).slice(0, 500));
-    await yanlis("Devri Yenile'den sonra", { ...bekle, oturum: 95, oturumIptal: 180, oturumElle: 130 });
+    // aradaOturum: Ocak'ın 180'inin üstüne yazılmış 120 yeni yılın sırasındadır, oturumda girilen 95 ondan öncedir.
+    await yanlis("Devri Yenile'den sonra", { ...bekle, oturum: 95, oturumIptal: 180, oturumElle: 130, aradaDuzelt: 95 });
     await o.iptal(ocak);
     assert.equal(await o.kart(u.oturumIptal), 100, "Ocak alışı da iptal: iki belge de kalmadı");
     o.gun("2027-01-12");
-    const iki = await o.yenile(y => y.alis([[kilim, 65]], ARALIK));
+    const iki = await o.yenile(async y => {
+      await y.alis([[kilim, 65]], ARALIK);
+      await y.iptal(eklenen);
+    });
     assert.equal(iki.state, "done", JSON.stringify(iki.nedenler || []).slice(0, 500));
-    await yanlis("ikinci Devri Yenile'den sonra", { ...bekle, oturum: 95, oturumIptal: 100, oturumElle: 130 });
+    await yanlis("ikinci Devri Yenile'den sonra", { ...bekle, oturum: 95, oturumIptal: 100, oturumElle: 130, aradaDuzelt: 95 });
+    for (const id of ocakAlislari) await o.iptal(id);
+    assert.deepEqual([await o.kart(u.aradaOturum), await o.kart(u.aradaDuzelt), await o.kart(u.geriAlinan)], [120, 95, 100], "Ocak alışları da iptal: birinci oturumda girilip ikincide iptal edilen 95 kalmaz");
     await o.kapat();
   });
 });
