@@ -128,7 +128,7 @@ function memoOf(store) {
   let memo = MEMO.get(store);
   if (!memo || memo.key !== key) {
     // Geçmişi yalnız devir yazar: devir_history değişmediyse ayrıştırılmış metin geçerlidir, yazımda yalnız satırın kendisi yeniden karşılaştırılır (readHistory).
-    memo = { key, rows: memo?.rows || new Map(), needs: new Map() };
+    memo = { key, rows: memo?.rows || new Map(), batch: new Map(), needs: new Map() };
     MEMO.set(store, memo);
   }
   return memo;
@@ -174,11 +174,9 @@ function historyOf({ year, runId, createdAt, summary, body }) {
 const UNREADABLE = new WeakMap();
 /** Geçmişi okunamayan carilerin adları (Mutabakat Testi yazar). */
 export const unreadableHistories = store => [...(UNREADABLE.get(store) || [])].map(id => nameOf(store, id)).sort((a, b) => a.localeCompare(b, "tr"));
-/** Carinin geçmişi (historyOf) ya da null. tolerant: birçok carinin birlikte okunduğu yol — satır okunamazsa null (o cari geçmişi olmayan dosyanın yolundan okunur); tek carinin ekranında açık hata. */
-export function readHistory(store, accountId, { tolerant = false } = {}) {
-  const row = store.get("SELECT year, run_id AS runId, data, created_at AS createdAt FROM devir_history WHERE account_id = ? ORDER BY year DESC LIMIT 1", accountId);
-  if (!row) return null;
-  const memo = memoOf(store);
+const HISTORY_COLUMNS = "account_id AS accountId, year, run_id AS runId, data, created_at AS createdAt";
+function parsedHistory(store, memo, row, tolerant) {
+  const { accountId } = row;
   const known = memo?.rows.get(accountId);
   if (known && known.data === row.data) return known.history;
   HISTORY_READS.count += 1;
@@ -198,6 +196,27 @@ export function readHistory(store, accountId, { tolerant = false } = {}) {
   UNREADABLE.get(store)?.delete(accountId);
   if (memo) memo.rows.set(accountId, { data: row.data, history });
   return history;
+}
+/** Carinin geçmişi (historyOf) ya da null. tolerant: birçok carinin birlikte okunduğu yol — satır okunamazsa null (o cari geçmişi olmayan dosyanın yolundan okunur); tek carinin ekranında açık hata. */
+export function readHistory(store, accountId, { tolerant = false } = {}) {
+  const row = store.get(`SELECT ${HISTORY_COLUMNS} FROM devir_history WHERE account_id = ? ORDER BY year DESC LIMIT 1`, accountId);
+  return row ? parsedHistory(store, memoOf(store), row, tolerant) : null;
+}
+/** Birçok carinin geçmişi (tolerant), cari başına sorgu yok: Map(cari → geçmiş ya da null). Aynı veri durumunda (memoOf) bir kez karşılaştırılmış satır yeniden okunmaz. */
+export function readHistories(store, accountIds) {
+  const out = new Map();
+  const memo = memoOf(store);
+  const ids = [];
+  for (const id of new Set(accountIds)) {
+    if (memo?.batch.has(id)) out.set(id, memo.batch.get(id));
+    else ids.push(id);
+  }
+  // Satırların metni büyüktür: hepsi birden belleğe alınmaz.
+  for (let at = 0; at < ids.length; at += 500) {
+    for (const row of store.all(`SELECT ${HISTORY_COLUMNS} FROM devir_history WHERE account_id IN (SELECT value FROM json_each(?)) ORDER BY year`, JSON.stringify(ids.slice(at, at + 500)))) out.set(row.accountId, parsedHistory(store, memo, row, true));
+  }
+  if (memo) for (const id of ids) memo.batch.set(id, out.get(id) || null);
+  return out;
 }
 
 // ---------- Geçen yıl taksite sayılmış çek ----------
@@ -537,19 +556,41 @@ const dayText = day => day.split("-").reverse().join(".");
  */
 export function historyRows(store, wanted) {
   const out = new Map();
-  for (const { id, accountId } of hasHistory(store) ? wanted : []) {
-    const history = KALEM.test(id) ? readHistory(store, accountId, { tolerant: true }) : null;
-    if (!history) continue;
-    const source = originalOf(id, history);
-    const invoice = id.includes("-kalem-inv:") ? history.invoices.find(row => row.id === source) : null;
-    const line = history.lines.find(row => (invoice ? row.origin === "invoice" && row.sourceId === source && (row.kind === "debt" || row.kind === "credit") : row.id === source));
-    if (!line) continue;
-    const doc = line.origin === "invoice" ? history.invoices.find(row => row.id === line.sourceId) : null;
-    const number = doc ? history.numbers.get(doc.id) || "" : "";
-    const what = doc ? `${number || "Fatura"}${DOC_TITLES[doc.kind] ? ` ${DOC_TITLES[doc.kind]}` : ""}` : line.origin === "account" && line.kind === "debt" ? "Borç Yaz" : line.origin === "account" && line.kind === "credit" ? "Alacak Yaz" : "Cari Kalemi";
-    out.set(id, { id, accountId, kind: line.debit > 0 ? "debt" : "credit", amount: line.debit || line.credit, date: line.date, dueDate: invoice?.dueDate || history.dueDates.get(line.id) || line.date, expectedDate: history.promises.get(line.id) || "", note: `Devir: ${what} (${dayText(line.date)})` });
+  const rows = hasHistory(store) ? wanted.filter(row => KALEM.test(row.id)) : [];
+  const histories = rows.length ? readHistories(store, rows.map(row => row.accountId)) : new Map();
+  for (const { id, accountId } of rows) {
+    const history = histories.get(accountId);
+    const row = history && historyRow(history, id);
+    if (row) out.set(id, { id, accountId, ...row });
   }
   return out;
+}
+// Ayrıştırılmış geçmiş değişmez: kalemin satırı bir kez aranır.
+const ROWS = new WeakMap();
+function historyRow(history, id) {
+  if (!ROWS.has(history)) ROWS.set(history, new Map());
+  const known = ROWS.get(history);
+  if (!known.has(id)) known.set(id, rowOfHistory(history, id));
+  return known.get(id);
+}
+function rowOfHistory(history, id) {
+  const source = originalOf(id, history);
+  const invoice = id.includes("-kalem-inv:") ? history.invoices.find(row => row.id === source) : null;
+  const line = history.lines.find(row => (invoice ? row.origin === "invoice" && row.sourceId === source && (row.kind === "debt" || row.kind === "credit") : row.id === source));
+  if (!line) return null;
+  const doc = line.origin === "invoice" ? history.invoices.find(row => row.id === line.sourceId) : null;
+  const number = doc ? history.numbers.get(doc.id) || "" : "";
+  const what = doc ? `${number || "Fatura"}${DOC_TITLES[doc.kind] ? ` ${DOC_TITLES[doc.kind]}` : ""}` : line.origin === "account" && line.kind === "debt" ? "Borç Yaz" : line.origin === "account" && line.kind === "credit" ? "Alacak Yaz" : "Cari Kalemi";
+  return { kind: line.debit > 0 ? "debt" : "credit", amount: line.debit || line.credit, date: line.date, dueDate: invoice?.dueDate || history.dueDates.get(line.id) || line.date, expectedDate: history.promises.get(line.id) || "", note: `Devir: ${what} (${dayText(line.date)})` };
+}
+
+/** Geçmişteki faturaların ve iade belgelerinin satırı olmayan devir kalemi kimlikleri (devirIndex rowOf ile aynı biçim). */
+export function documentRowIds(history) {
+  const returns = new Set(history.invoices.filter(invoice => DOC_TITLES[invoice.kind]).map(invoice => invoice.id));
+  return [
+    ...history.invoices.map(invoice => `devir-${history.year}-kalem-inv:${invoice.id}`),
+    ...history.lines.filter(line => line.origin === "invoice" && returns.has(line.sourceId)).map(line => `devir-${history.year}-kalem-line:${line.id}`),
+  ];
 }
 
 // ---------- Yazma (yalnız devir) ----------
@@ -564,8 +605,7 @@ export function collectHistory(store, input, K) {
   } catch {
     // POS tabloları yok
   }
-  const before = new Map(store.all("SELECT account_id AS id FROM devir_history").map(row => [row.id, null]));
-  for (const id of before.keys()) before.set(id, readHistory(store, id, { tolerant: true }));
+  const before = readHistories(store, store.all("SELECT account_id AS id FROM devir_history").map(row => row.id));
   for (const [id, given] of input.batchInputs(K, { history: "all" })) {
     const lines = given.lines.filter(line => line.date <= K && !(line.origin === "plan" && line.kind === "plan"));
     // Önceki devri geçmişsiz (2.5.4 ve öncesi) olan caride eski yıl satırları özet satırlardır: geçmiş yazılmaz, o carinin sayıları önceki sürümdeki yoldan sürer.

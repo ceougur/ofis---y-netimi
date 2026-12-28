@@ -12,7 +12,7 @@ import { createAccountLines } from "./account-lines.mjs";
 import { keptDueSql } from "./accounts.mjs";
 import { archiveReturnLinksOf } from "./devir/archive-invoices.mjs";
 import { withoutExpensePairs } from "./expense-pairs.mjs";
-import { historyNeeds, mergeHistory, readHistory } from "./devir/history.mjs";
+import { historyNeeds, mergeHistory, readHistories, readHistory } from "./devir/history.mjs";
 
 /**
  * 2.5.2 KİLİT PAKETİ TUR 3 (rapor §1 satır 1 — G1, ders 10): Dönem Kilidi'nin tek borç sırasına giren durumu — denetim izi (sayı / son satır) + ayarın kendisi (güncel kilit; iz kaybında da).
@@ -380,7 +380,7 @@ export function createObligationInput({ store }) {
     return cuts.size ? { ...input, stockCuts: cuts } : input;
   }
   const baseExtras = (input, extras, accountId) => {
-    const history = extras.needs?.needed.has(accountId) ? readHistory(store, accountId, { tolerant: extras.tolerant }) : null;
+    const history = !extras.needs?.needed.has(accountId) ? null : extras.tolerant ? (extras.histories ||= readHistories(store, extras.needs.needed)).get(accountId) : readHistory(store, accountId);
     if (history) {
       const { schedules, dueDates, promises, linkTimes, linkMoments, lockNow, posRefunds, needs } = extras;
       extras.devirLockAt ||= lockResolver({ devir: true });
