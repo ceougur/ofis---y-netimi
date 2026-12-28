@@ -200,7 +200,7 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
    ÖRNEKLE KARAR (kullanıcı, aynı gün: "her durumda değişebilir kararlar, bazen derin analiz gerekir bazen de abartmamak"). Ölçü: bu iş ofiste günlük olarak yapılıyor mu, yanlışsa müşteri ne kaybeder?
    - DERİN ANALİZ gerekti: taksitli müşteride Gecikmiş Borç fazla çıkıyordu. Her ofiste olur, müşteriden yanlış para istenir → nedeni sonuna kadar arandı, doğruydu.
    - ABARTMA oldu: hiçbir ofisin art arda yapmayacağı on adımlık rastgele işlem dizisindeki kart farkı saatlerce kovalandı, paket bekledi → ilk görüldüğünde tek cümleyle sorulmalıydı.
-   - GENELLEME oldu: "İstisna olarak kalsın" tek bir konu için söylenmişti; söz yalnız o konuya uygulanır, benzerlerine kendiliğinden yayılmaz.
+   - GENELLEME YAPILMAZ (örnek): "İstisna olarak kalsın" tek bir konu için söylendi; söz yalnız o konuya uygulanır, benzerlerine kendiliğinden yayılmaz.
    Örneklerin hiçbirine benzemiyorsa ya da arada kalınırsa: kısa soru + öneri.
 
 ## Yazım düzeni (kullanıcı kararı, 30.09.2026 — bundan sonraki her eklemede)
