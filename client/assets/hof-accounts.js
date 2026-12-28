@@ -1862,6 +1862,7 @@
     let suggested = first ? (first.offerMinor > 0 ? amountText(first.offerMinor) : "") : amountText(record.remainingMinor);
     let ticket = 0;
     let settleVat = async () => {}; // yanlış tarih yüzünden kalkan işaret, tarih düzeltilip beklemeden Kaydet'e basılınca da karara bağlanır (S-255-40)
+    let lostVat = () => ""; // kullanıcının işareti program tarafından kaldırılmış ve kutu hâlâ kapalıysa nedeni: onay KDV'siz açılırken söylenir
     const quoteOf = (date, amount) => HOF.api(doubtfulUrl(account.id, `/${encodeURIComponent(record.id)}/write-off?date=${encodeURIComponent(date)}${amount ? `&amount=${encodeURIComponent(amount)}` : ""}`));
     HOF.formModal({
       title: "Değersiz Alacak Yaz",
@@ -1888,6 +1889,8 @@
         let shown = { date: today, amount: "" };
         let marked = null;
         let droppedByDate = false;
+        let dropped = false;
+        lostVat = () => (dropped ? vatText.textContent : "");
         vatBox.addEventListener("change", () => {
           marked = vatBox.checked ? shown : null;
           droppedByDate = false;
@@ -1896,11 +1899,15 @@
           shown = at;
           vatBox.disabled = !(minor > 0) && !(typing && vatBox.checked);
           if (vatBox.disabled) {
-            if (vatBox.checked) droppedByDate = Boolean(marked) && at.date !== marked.date && at.amount === marked.amount;
+            if (vatBox.checked) {
+              droppedByDate = Boolean(marked) && at.date !== marked.date && at.amount === marked.amount;
+              dropped = true;
+            }
             vatBox.checked = false;
           } else if (minor > 0) {
             if (droppedByDate) vatBox.checked = true;
             droppedByDate = false;
+            dropped = false;
             if (vatBox.checked) marked = at;
           }
           vatText.textContent = message;
@@ -1972,7 +1979,8 @@
           if (!(quote.vatShareMinor > 0)) throw new Error(quote.vatShareWhy);
           vat = `KDV payı ${tlText(quote.vatShareMinor / 100)}`;
         }
-        const go = await HOF.confirm({ title: "Değersiz Alacak Yaz", message: `${String(data.amount).trim()} ₺ değersiz alacak yazılacak${vat ? ` · ${vat} İndirilecek KDV'ye alınacak` : ""}: ${account.name} carisinin bakiyesi o tutar kadar kapanır, ${vat ? "KDV payı dışındaki kısım" : "tutar"} gider olarak defterde kalır. Kayıt sonra silinirse ${HOF.trashHint()} Devam edilsin mi?`, confirmLabel: "Değersiz Alacak Yaz", danger: true });
+        const lost = vat ? "" : lostVat();
+        const go = await HOF.confirm({ title: "Değersiz Alacak Yaz", message: `${String(data.amount).trim()} ₺ değersiz alacak yazılacak${vat ? ` · ${vat} İndirilecek KDV'ye alınacak` : ""}: ${account.name} carisinin bakiyesi o tutar kadar kapanır, ${vat ? "KDV payı dışındaki kısım" : "tutar"} gider olarak defterde kalır.${lost ? ` İşaretlediğiniz KDV payı yazılmayacak: ${lost}` : ""} Kayıt sonra silinirse ${HOF.trashHint()} Devam edilsin mi?`, confirmLabel: "Değersiz Alacak Yaz", danger: true });
         if (!go) {
           const error = dialog?.dialog?.querySelector(".hof-form-error");
           if (error) error.textContent = "Kaydedilmedi: değersiz alacak yazımı onaylanmadı.";
