@@ -277,9 +277,9 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
 
 ## Açık iş (yalnız güncel; eski blokların TAM metni `docs/GECMIS-KARARLAR.md`, son: "Arşiv 24.12.2026 (2)")
 - DURUM 64 — 2.5.6 (yeni ana ekran) YAYINDA (27.12.2026 09:36 UTC, v2.5.6 = bdec840ff; canlı denetim yeşil; site kılavuzu canlıda, ceougur/destekofis#42). Kayıt: docs/devir/2.5.6-IS-LISTESI.md.
-- SIRADA: (1) 2.5.7, limit yenilenince (31.12.2026 02:10 TSİ; zamanlanmış görev kurulu) sürer. KAPSAM (kullanıcı 28.12.2026, AYNEN: "Diğer sürüme bıraktığımız işleride bu sürümde yapacağız. Tüm bulgurlarda bu sürümde yapılacak be yayınlanacak."): 2.5.8'e bırakılan HER iş (çok kişili ofiste hız,
-  Silineni Kurtarma, WhatsApp yenilemesi, kalan bulgular) 2.5.7'de; tek liste docs/devir/2.5.7-IS-LISTESI.md "KAPSAM KARARI". 4 Ocak hedefi bu kapsamla büyük olasılıkla tutmaz; WhatsApp yenilemesi 16.02.2027'den ÖNCE yayında olmalı (ikinci Meta başvurusu GEREKMEZ).
-  DUR VE SOR (kullanıcı 28.12.2026): yeni hata çıkarsa düzeltilmeden sorulur. Bütün iş ANA OTURUMDA; öbür oturuma ileti YOK, yalnız sorusu yanıtlanır. (2) büyük yük testi BİTTİ (docs/devir/2.5.5-DEVAM/SON-ADAY.md madde 22); (3) eski kayıtlardaki müşteri bilgisi (ayrı gün, ayrıca onay).
+- SIRADA: (1) 2.5.7 YAZILMIŞ HÂLİYLE çıkar (kullanıcı 28.12.2026, AYNEN: "Bu haliyle çıksın ama tüm testleri yap şimdi sadece ajan testi kullanma, iki göz ajanı kullanma"): testler şimdi koşar, bu sürümde ajan açılmaz; hedef 4 Ocak 2027 sabahından önce.
+  2.5.8: çok kişili ofiste hız, Silineni Kurtarma, WhatsApp yenilemesi (16.02.2027'den ÖNCE yayında; ikinci Meta başvurusu GEREKMEZ), kalan bulgular; liste docs/devir/2.5.7-IS-LISTESI.md. Bulgu önce sorulur (aşağıda). Öbür oturuma ileti YOK, yalnız sorusu yanıtlanır.
+  (2) eski kayıtlardaki müşteri bilgisi (ayrı gün, ayrıca onay).
 - AJAN SAYISI SINIRSIZ (kullanıcı 22.12.2026; aksini söyleyene kadar): birbirini BEKLEMEYEN işlerde alt ajanlar aynı anda başlatılır; sayıyı makinenin yükü belirler (ORTAM
   DENETİMİ, ders 52). Kullanıcıya yanıtlar KISA ("cevapların kısa olsun").
 - YEDEK DALI (kullanıcı 02.12 ve 03.12.2026, AYNEN: "ajanların biten işleri hemen kaydetmesi çok önemli"): her ajan her commit'ten sonra ve iş bitince KENDİ yedek dalına gönderir
