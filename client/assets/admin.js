@@ -6,165 +6,6 @@
   const $ = selector => document.querySelector(selector);
   let me = null;
 
-  const EVENT_LABELS = {
-    "auth.login": "Giriş yaptı",
-    "auth.login_failed": "Hatalı giriş denemesi",
-    "profile.updated": "Profilini güncelledi",
-    "profile.password_changed": "Parolasını değiştirdi",
-    "user.created": "Kullanıcı oluşturdu",
-    "user.updated": "Kullanıcıyı güncelledi",
-    "user.password_reset": "Parola sıfırladı",
-    "user.sessions_revoked": "Oturumları kapattı",
-    "user.renamed": "Kullanıcının adını düzeltti",
-    "user.deleted": "Kullanıcıyı sildi",
-    "user.restored": "Silinen kullanıcıyı geri aldı",
-    // 2.4.7 M2: mobil cihaz eşleme.
-    "mobile.access.granted": "Uzaktan bağlanma izni verdi",
-    "mobile.access.revoked": "Uzaktan bağlanma iznini kaldırdı",
-    "mobile.code.created": "Mobil eşleme karekodu oluşturdu",
-    "mobile.device.paired": "Mobil cihaz eşledi",
-    "mobile.device.revoked": "Mobil cihazı sildi",
-    "mobile.login": "Mobil cihazdan giriş yaptı",
-    "mobile.login_failed": "Mobil cihazdan hatalı giriş denemesi",
-    // 2.4.8 W1: WhatsApp Business API bağlantısı (belirteç işlem geçmişine yazılmaz).
-    "whatsapp.connection.saved": "WhatsApp bağlantısını kaydetti",
-    "whatsapp.connection.removed": "WhatsApp bağlantısını kaldırdı",
-    "whatsapp.connection.tested": "WhatsApp bağlantısını sınadı",
-    "whatsapp.selftest.sent": "WhatsApp deneme iletisi gönderdi",
-    "whatsapp.selftest.failed": "WhatsApp deneme iletisi gönderilemedi",
-    "whatsapp.prepared": "WhatsApp gönderim listesi hazırladı",
-    "role.created": "Rol oluşturdu",
-    "role.updated": "Rolü düzenledi",
-    "role.deleted": "Rolü sildi",
-    "source.row.created": "Yeni kayıt ekledi",
-    "source.row.deleted": "Kayıt sildi",
-    "source.row.restored": "Silinen kaydı geri aldı",
-    "source.tab.renamed": "Sekmeyi yeniden adlandırdı",
-    "source.tab.hidden": "Sekmeyi sildi",
-    "source.tab.restored": "Sekmeyi geri yükledi",
-    "source.column.added": "Tabloya sütun ekledi",
-    "source.column.hidden": "Tablodan sütun sildi",
-    "source.column.restored": "Sütunu geri yükledi",
-    "source.cell.updated": "Hücre düzeltti",
-    "source.excel.uploaded": "Excel tablosu yükledi",
-    "dataset.imported": "Veri içeri aldı",
-    "dataset.removed": "Veriyi kaldırdı",
-    // 2.4.4 31e: yükleme/eşitlemede kayda bağlı veriler (tahsilat, not, düzeltme, "Ödendi Say", cari bağı…).
-    "dataset.bonds.moved": "Kayıt bağlarını yeni satırlara taşıdı",
-    "dataset.bonds.unmatched": "Eşleşmeyen kayıt bağlarını onayladı",
-    "dataset.unlinked": "Sheet bağlantısını kaldırdı",
-    "dataset.missing.remove": "Sheet'te olmayan kayıtları kaldırdı",
-    "dataset.missing.keep": "Sheet'te olmayan kayıtları tuttu",
-    "dataset.exported": "Tabloyu Excel'e aktardı",
-    "dataset.session.created": "Yeni sayfa açtı",
-    "dataset.session.renamed": "Sayfanın adını değiştirdi",
-    "dataset.session.deleted": "Sayfayı sildi",
-    "company.selected": "Şirket seçti",
-    "company.created": "Yeni şirket açtı",
-    "company.updated": "Şirketin adını/kodunu değiştirdi",
-    "company.deleted": "Şirketi sildi",
-    "company.access": "Şirket yetkisini değiştirdi",
-    "company.reset": "Şirket verisini sıfırladı",
-    // 2.4.4 Personel Özlük (KVKK): yalnız değişen alanların adları gösterilir; değer işlem geçmişine yazılmaz.
-    "staff.created": "Personel kartı ekledi",
-    "staff.updated": "Personel kartını düzeltti",
-    "staff.deleted": "Personel kartını sildi",
-    "case.document.created": "Belge ekledi",
-    "case.document.deleted": "Belgeyi sildi",
-    "case.document.restored": "Belgeyi geri yükledi",
-    "case.document.exported": "Belgeleri dışa aktardı (.zip)",
-    "case.payment.restored": "Tahsilatı geri yükledi",
-    "cash.entry.restored": "Kasa hareketini geri yükledi",
-    "free.sheet.deleted": "Serbest sayfayı sildi",
-    "free.sheet.restored": "Serbest sayfayı geri yükledi",
-    "free.row.deleted": "Serbest sayfada satır sildi",
-    "free.row.restored": "Serbest sayfada satırı geri yükledi",
-    "free.column.deleted": "Serbest sayfada kolon sildi",
-    "free.column.restored": "Serbest sayfada kolonu geri yükledi",
-    "profile.sector": "Sektörü değiştirdi",
-    "profile.sector.custom.created": "Kendi sektörünü oluşturdu",
-    "profile.sector.custom.updated": "Kendi sektörünü düzenledi",
-    "profile.sector.custom.deleted": "Kendi sektörünü sildi",
-    "profile.label": "Başlığı değiştirdi",
-    "profile.labels.reset": "Başlıkları varsayılana döndürdü",
-    "case.note.created": "Not ekledi",
-    "case.phone.created": "Telefon ekledi",
-    "case.payment.created": "Tahsilat işledi",
-    "case.payment.updated": "Tahsilatı düzeltti",
-    "case.payment.deleted": "Tahsilatı sildi",
-    "cash.entry.created": "Kasaya hareket ekledi",
-    "cash.opening.entered": "Kasa açılış bakiyesini girdi",
-    "cash.opening.corrected": "Kasa açılış bakiyesini düzeltti",
-    "cash.exported": "Kasa dökümünü PDF indirdi",
-    "dues.settled": "Tahsilat kalemini ödendi saydı",
-    "dues.cancelled": "Ödeme sözünü iptal etti",
-    "dues.reopened": "Tahsilat kalemini yeniden açtı",
-    "cash.entry.updated": "Kasa hareketini düzeltti",
-    "cash.entry.deleted": "Kasa hareketini sildi",
-    // Banka (v2.1.0): hesaplar, açılış, Kurulum Sihirbazı, Hesabı Atanmamış Eski Hareketler, Banka Ayarları.
-    "bank.account.created": "Banka hesabı açtı",
-    "bank.account.updated": "Banka hesabını düzeltti",
-    "bank.account.passive": "Banka hesabını pasife aldı",
-    "bank.account.active": "Banka hesabını etkinleştirdi",
-    "bank.account.deleted": "Banka hesabını sildi",
-    "bank.account.opening.entered": "Banka açılış bakiyesini girdi",
-    "bank.account.opening.corrected": "Banka açılış bakiyesini düzeltti",
-    // 2.5.0 Ç5-A: Açılış Olabilir Kayıtlar kararları (routes/opening-review.mjs).
-    "account.opening.confirmed": "Açılış Olabilir kaydını açılış saydı",
-    "account.opening.rejected": "Açılış Olabilir kaydını açılış saymadı",
-    "account.opening.reopened": "Açılış Olabilir kaydının kararını geri aldı",
-    "bank.legacy.assigned": "Eski banka hareketini hesaba atadı",
-    "bank.legacy.reclassed": "Hesabı atanmamış POS / kart bakiyesini aktardı",
-    "bank.setup": "Banka Kurulum Sihirbazı'nı çalıştırdı",
-    "bank.setup.undone": "Banka kurulumunu geri aldı",
-    "bank.settings.updated": "Banka ayarlarını değiştirdi",
-    "bank.settings.reset": "Banka ayarlarını varsayılana döndürdü",
-    // Aşama 4 (Banka Hareketleri): Banka Fişi, Ters Kaydet, Düzelt, açıklama ve Planlı İşlemler.
-    "bank.voucher.created": "Banka fişi kaydetti",
-    "bank.transfer.created": "Bankalar arası transfer yaptı",
-    "bank.voucher.reversed": "Banka fişini ters kaydetti",
-    "bank.voucher.corrected": "Banka fişini düzeltti",
-    "bank.event.info": "Banka işleminin açıklamasını düzeltti",
-    "bank.plan.created": "Planlı banka işlemi ekledi",
-    "bank.plan.executed": "Planlı banka işlemini gerçekleştirdi",
-    "bank.plan.skipped": "Planlı banka işleminin bu dönemini atladı",
-    "bank.plan.cancelled": "Planlı banka işlemini sildi",
-    "case.lien.created": "Haciz kaydetti",
-    "case.status_note.updated": "Kayıt notunu güncelledi",
-    "case.status_note.imported": "Yerel notları aktardı",
-    "task.created": "Görev atadı",
-    "task.completed": "Görevi tamamladı",
-    "message.created": "Mesaj gönderdi",
-    "settings.client.updated": "Ofis ayarını değiştirdi",
-    "settings.office.updated": "Ofis adını değiştirdi",
-    // 2.5.0 Ç4 dar kontrol DÜŞÜK: Fatura Ayarları'nın yazdığı üç tür (server/routes/invoices.mjs) ham anahtar görünüyordu; üçü "Ayarlar" süzgecinde de (admin.mjs AUDIT_GROUPS).
-    "invoice.settings.updated": "Fatura Ayarları'nı değiştirdi",
-    "office.report_header.updated": "Tabela Adı / Rapor ve Ekstre Başlığı'nı değiştirdi",
-    "accounting.book_type.updated": "Defter Türü'nü değiştirdi",
-    "system.backup_created": "Yedek aldı",
-    "system.backup_downloaded": "Yedek indirdi",
-    "system.backup_restored": "Yedekten geri yükledi",
-    "system.backup_restore_staged": "Yedekten geri yüklemeyi başlattı",
-    "system.backup_restore_cancelled": "Bekleyen geri yüklemeden vazgeçti",
-    "system.backup_restore_failed": "Yedekten geri yükleme yapılamadı",
-    // Drive'a yedek 2.1.0'da kaldırıldı; eski sürümlerde yazılmış kayıtlar işlem geçmişinde okunur kalır.
-    "system.cloud_backup_set": "Drive yedeğini bağladı (eski sürüm)",
-    "system.cloud_backup_cleared": "Drive yedeğini kaldırdı (eski sürüm)",
-    "system.update_checked": "Güncellemeleri denetledi",
-    "system.update_requested": "Güncellemeyi başlattı",
-    "system.update_settings": "Güncelleme ayarını değiştirdi",
-    "system.network_settings": "Vekil sunucu ayarını değiştirdi",
-    "license.trial_started": "Ücretsiz deneme başladı",
-    "license.activated": "Lisansı etkinleştirdi",
-    "license.code_applied": "Etkinleştirme kodu uyguladı",
-    "license.assigned": "Lisans servisten tanımlandı",
-    "license.contact_sent": "Firma bilgilerini gönderdi",
-    "license.checked": "Lisansı doğruladı",
-    "license.state_changed": "Lisans durumu değişti",
-    "license.transition_started": "Lisans geçiş dönemi başladı",
-    "license.tamper": "Lisans kaydında değişiklik fark edildi",
-  };
-
   const formatSize = bytes => {
     if (!bytes) return "0 B";
     const units = ["B", "KB", "MB", "GB"];
@@ -636,13 +477,14 @@
         try {
           const grants = grantsFrom(checkedIn(panel), base, user.grants);
           const { added, removed } = shownDiff(grants);
-          await HOF.api(`/api/admin/users/${encodeURIComponent(user.id)}`, { method: "PATCH", body: { grants } });
+          await HOF.api(`/api/admin/users/${encodeURIComponent(user.id)}`, { method: "PATCH", body: { grants, seen: { role: user.roleKey, grants: user.grants } } });
           HOF.toast(`${user.name}: yetkiler kaydedildi${added || removed ? ` (${added} eklendi, ${removed} kaldırıldı)` : " (rolün varsayılanı)"}. Açık ekranı hemen güncellenir.`, { type: "success" });
           openPanelFor = "";
           loadUsers();
         } catch (error) {
           button.disabled = false;
           HOF.toastError(error);
+          if (error.data?.code === "STALE_GRANTS") loadUsers(); // pencere açık kalır, güncel işaretlerle yeniden çizilir
         }
       }
       return;
@@ -900,62 +742,6 @@
       HOF.toastError(error);
     }
   });
-
-  // ---------- Değişiklik geçmişi ----------
-  const detail = event => {
-    const payload = event.payload || {};
-    const parts = [];
-    if (event.type === "user.renamed" || (event.type === "user.updated" && (payload.previousName || payload.previousUsername))) {
-      if (payload.previousName) parts.push(`Ad: "${payload.previousName}" → "${payload.name}"`);
-      if (payload.previousUsername) parts.push(`Kullanıcı adı: ${payload.previousUsername} → ${payload.username}`);
-      if (event.type === "user.renamed") return parts.join(" · ");
-    }
-    if (event.type === "user.deleted") return [`${payload.name} (${payload.username})`, payload.openTasks ? `${payload.openTasks} açık görev${payload.reassignedTo ? ` → ${payload.reassignedTo}` : " kişide kaldı"}` : ""].filter(Boolean).join(" · ");
-    if (event.type === "user.restored") return `${payload.name} (${payload.username})`;
-    if (event.type.startsWith("role.")) return [payload.name, payload.permissions ? `${payload.permissions.length} yetki` : ""].filter(Boolean).join(" · ");
-    if (event.type === "user.updated" && payload.grants) parts.push(`Kişiye özel: ${payload.grants.add?.length || 0} eklendi, ${payload.grants.remove?.length || 0} kaldırıldı`);
-    if (payload.caseKey) parts.push(`Kayıt ${payload.caseKey}`);
-    if (payload.field) parts.push(`${payload.field}: "${payload.previousValue ?? ""}" → "${payload.value ?? ""}"`);
-    if (payload.username && !payload.previousUsername) parts.push(`${payload.username}${payload.role ? ` (${HOF.roleLabels[payload.role] || payload.role})` : ""}`);
-    else if (!payload.username && payload.role && event.type === "user.updated") parts.push(`Rol: ${HOF.roleLabels[payload.role] || payload.role}${payload.active === false ? " · pasif" : ""}`);
-    if (payload.fileName) parts.push(`${payload.fileName} · ${payload.rows} kayıt`);
-    if (event.type === "dataset.imported") {
-      const modes = { initial: "ilk yükleme", merge: "devamı olarak", replace: "yerine koyarak" };
-      parts.push(`${payload.label || ""} · ${modes[payload.mode] || payload.mode} · ${payload.rows} kayıt (${payload.added || 0} yeni, ${payload.updated || 0} güncellendi${payload.removed ? `, ${payload.removed} kaldırıldı` : ""})`);
-    }
-    if (event.type === "dataset.removed") parts.push(`${payload.removed} kayıt`);
-    if (event.type.startsWith("dataset.bonds.")) {
-      const list = payload.moves || payload.unmatched || [];
-      const names = [...new Set(list.map(item => item.name).filter(Boolean))];
-      parts.push(`${payload.count} kayıt${names.length ? `: ${names.slice(0, 12).join(", ")}${names.length > 12 ? "…" : ""}` : ""}`);
-    }
-    if (event.type.startsWith("profile.sector.custom")) parts.push(payload.name || "");
-    if (event.type === "profile.sector") parts.push(`${payload.name}${payload.source === "confirmed" ? " (analiz önerisi onaylandı)" : ""}`);
-    if (event.type === "profile.label") parts.push(`${payload.name}: "${payload.previous || "varsayılan"}" → "${payload.value || "varsayılan"}"`);
-    if (event.type.startsWith("dataset.missing.")) parts.push(`${payload.rows} kayıt`);
-    if (payload.amount) parts.push(HOF.formatMoney(payload.amount));
-    if (payload.title) parts.push(payload.title);
-    if (payload.recipient) parts.push(`Alıcı: ${payload.recipient}`);
-    if (payload.key && event.type.startsWith("settings.")) parts.push(payload.key);
-    // Ekran adları sunucudan (admin.mjs → lib/book-type.mjs bookTypeLabel; tek yardımcı).
-    if (event.type === "accounting.book_type.updated") parts.push(`${payload.fromLabel || payload.from || ""} → ${payload.toLabel || payload.to || ""}`);
-    if (payload.ip) parts.push(`IP ${payload.ip}`);
-    if (event.type.startsWith("staff.") && Array.isArray(payload.fields) && payload.fields.length) parts.push(`Alanlar: ${payload.fields.join(", ")}`);
-    return parts.join(" · ");
-  };
-  async function loadAudit() {
-    const body = $("#adm-audit");
-    const type = $("#adm-audit-type").value;
-    try {
-      const events = await HOF.api(`/api/admin/audit?limit=300&type=${encodeURIComponent(type)}`);
-      body.innerHTML = events.length
-        ? events.map(item => `<tr><td>${esc(HOF.formatDateTime(item.createdAt))}</td><td>${esc(item.actorName)}</td><td>${esc(EVENT_LABELS[item.type] || item.type)}</td><td class="adm-detail">${esc(detail(item))}</td></tr>`).join("")
-        : '<tr><td colspan="4">Kayıt yok.</td></tr>';
-    } catch (error) {
-      body.innerHTML = `<tr><td colspan="4">${esc(error.message)}</td></tr>`;
-    }
-  }
-  $("#adm-audit-type").addEventListener("change", loadAudit);
 
   // ---------- Silinenler (v2.0.2) ----------
   // 2.3.0 İz 5.6: işlem geçmişinden silinen not / telefon / haciz ayrı süzgeçte.
@@ -2003,7 +1789,8 @@
   // 2.4.7 M2: Mobil Cihazlar (hof-mobile-devices.js).
   // 2.4.8 W1: WhatsApp (hof-whatsapp-ayar.js).
   // 2.5.2 D5 TUR 1: Yıl Sonu Devri (hof-devir.js).
-  const loaders = { users: loadUsers, backups: loadBackups, audit: loadAudit, trash: loadTrash, companies: loadCompanies, system: loadSystem, license: loadLicense, mobile: () => HOF.mobileDevices?.load(), whatsapp: () => HOF.whatsappSettings?.load(), devir: () => HOF.devirEkrani?.yukle() };
+  // 2.5.7 K1: Değişiklik Geçmişi (hof-gecmis.js).
+  const loaders = { users: loadUsers, backups: loadBackups, audit: () => HOF.gecmis?.load(), trash: loadTrash, companies: loadCompanies, system: loadSystem, license: loadLicense, mobile: () => HOF.mobileDevices?.load(), whatsapp: () => HOF.whatsappSettings?.load(), devir: () => HOF.devirEkrani?.yukle() };
   function selectTab(name) {
     document.querySelectorAll(".adm-tabs [data-tab]").forEach(button => button.setAttribute("aria-selected", String(button.dataset.tab === name)));
     document.querySelectorAll(".adm-panel").forEach(panel => {

@@ -68,6 +68,19 @@ const HISTORY_KINDS = {
 };
 const SEQUENCE = /^(sıra|sira|sıra no|no|#|sn|s\.?\s?no|nr)$/i;
 
+// Satırın okunur adı: sıra numarası dışındaki ilk iki dolu değer (ör. "Ali Veli · 2026/101").
+export const rowTitle = values => {
+  const parts = [];
+  for (const [column, value] of Object.entries(values || {})) {
+    if (column.startsWith("__") || SEQUENCE.test(column.trim())) continue;
+    const textValue = String(value ?? "").trim();
+    if (!textValue || /^[-–—]+$/.test(textValue)) continue;
+    parts.push(textValue.length > 40 ? `${textValue.slice(0, 38)}…` : textValue);
+    if (parts.length === 2) break;
+  }
+  return parts.join(" · ");
+};
+
 export function registerTrashRoutes(router, { store, bank, auth, audit, events, dataset, profile, free, trash, documents, accounts = null, stock = null, cheques = null, invoices = null, plans = null, period = null, bankModule = () => null, doubtful = () => null, money: moneyLines = null, now: clock = systemClock }) {
   const now = () => clock().toISOString();
   // Yargıç K2 (plan §3.8 "Silinenler'den geri yükleme", §9.2/7, §3.9 K7): banka bağlı satır geri yüklenirken kaynak modül yetkisi + bank.move,
@@ -82,18 +95,6 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
       // oturum listesi okunamazsa ad yazılmaz
     }
     return names;
-  };
-  // Satırın okunur adı: sıra numarası dışındaki ilk iki dolu değer (ör. "Ali Veli · 2026/101").
-  const rowTitle = values => {
-    const parts = [];
-    for (const [column, value] of Object.entries(values || {})) {
-      if (column.startsWith("__") || SEQUENCE.test(column.trim())) continue;
-      const textValue = String(value ?? "").trim();
-      if (!textValue || /^[-–—]+$/.test(textValue)) continue;
-      parts.push(textValue.length > 40 ? `${textValue.slice(0, 38)}…` : textValue);
-      if (parts.length === 2) break;
-    }
-    return parts.join(" · ");
   };
   const rowOf = (datasetKey, caseKey) => {
     const row = store.get("SELECT tab, values_json FROM dataset_rows WHERE dataset_key = ? AND case_key = ? LIMIT 1", datasetKey, caseKey);

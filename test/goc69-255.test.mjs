@@ -28,7 +28,7 @@ const goclu = () => {
   return store;
 };
 function semaDenetimi(store) {
-  assert.equal(store.get("PRAGMA user_version").user_version, 69);
+  assert.equal(store.get("PRAGMA user_version").user_version, LATEST_VERSION); // 2.5.7: BEKLENTİ BİLEREK DEĞİŞTİ (göç 70 — Hata Kaydı; KOD-GOREVI §3 tek göç)
   assert.deepEqual(YENI.account_entries.map(name => sutun(store, "account_entries", name)), ["TEXT:1:''", "INTEGER:1:-1", "INTEGER:1:0", "TEXT:1:''"]);
   assert.equal(sutun(store, "accounts", "expense_default"), "TEXT:1:''");
   assert.equal(sutun(store, "invoices", "cancel_date"), "TEXT:1:''");
@@ -52,9 +52,9 @@ function dokum(file, sutunlar = null) {
 }
 
 describe("2.5.5 göç 69 — yeni dosya", () => {
-  it("son göç 69; sütunların türü, varsayılanı, kısmi dizinler ve devir_history", () => {
-    assert.equal(LATEST_VERSION, 69);
-    assert.equal(MIGRATIONS.filter(item => item.version > 68).length, 1, "2.5.5'in bütün alanları tek adımda");
+  it("göç 69: sütunların türü, varsayılanı, kısmi dizinler ve devir_history", () => {
+    assert.ok(LATEST_VERSION >= 69); // 2.5.7: BEKLENTİ BİLEREK DEĞİŞTİ (son göç 70)
+    assert.equal(MIGRATIONS.filter(item => item.version === 69).length, 1, "2.5.5'in bütün alanları tek adımda");
     semaDenetimi(goclu());
   });
   it("devir_history'de cari ve yıl başına tek satır; boş alan yazılamaz", () => {
@@ -117,7 +117,7 @@ describe(`2.5.5 göç 69 — 2.5.4'ün gerçek koduyla (${ESKI}) üretilmiş dos
   it("göç 69 uygulandı, önce tam yedek alındı; şema yeni dosyayla aynı", () => {
     semaDenetimi(side.app.store);
     const adlar = readdirSync(dirs.backupDir, { recursive: true }).map(String);
-    assert.ok(adlar.some(name => name.includes("pre-migration-v69")), adlar.join(", "));
+    assert.ok(adlar.some(name => name.includes(`pre-migration-v${LATEST_VERSION}`)), adlar.join(", "));
   });
 
   it("eski satırların hepsi aynı; yalnız açılışın yazdığı tablolar değişebilir", () => {

@@ -12,6 +12,7 @@ import { ADMIN_PASSWORD } from "../helpers.mjs";
 import { apiOf } from "../banka-210-ortak.mjs";
 import { NOW, basicScenario } from "../fixtures/devir-d4b2-ortak.mjs";
 import { PNID, TOKEN, URLS, WABA, startWa } from "../whatsapp-248-ortak.mjs";
+import { withRealDate } from "../fixtures/gercek-saat.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const OUT = process.env.EKRAN_DIR || path.join(path.dirname(fileURLToPath(import.meta.url)), "artifacts", "senaryo-devirwa-254");
@@ -52,7 +53,7 @@ try {
   await must("sınır 1", ctx.api.put(u(URLS.sending), { dailyCap: 1 }));
 
   const context = await browser.newContext({ viewport: { width: 1366, height: 960 }, locale: "tr-TR" });
-  await context.clock.setFixedTime(new Date(NOW.time));
+  await withRealDate(() => context.clock.setFixedTime(new Date(NOW.time)));
   // Program dışına istek YOK (Meta, wa.me …): çıkmaya çalışan istek kesilir ve sayılır.
   const external = [];
   await context.route(url => !["127.0.0.1", "localhost"].includes(url.hostname), route => (external.push(route.request().url()), route.abort()));

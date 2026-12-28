@@ -2,7 +2,7 @@
 // avans notu YALNIZ avansı söyler. Para sayısı DEĞİŞMEZ.
 // İstemcinin GERÇEK kodu koşar: client/assets/hof-plans.js ve hof-accounts.js sahte pencerede yüklenir (formülün kopyası yok), veri programın kendi API'siyle kurulur.
 // Beklenen sayılar ELLE (kart 3 × 300; taksitler 01.02 / 01.03 / 01.04.2027; kilit 31.12.2026):
-//   E1 avans 100 + stok iadesi 300 → not 100,00 · E2 yalnız stok iadesi 300 → not yok · E3 yalnız alış 300 → not yok · E4 avans 300 → 300,00 · E5 kendi kartı, kilitli iade 300 + avans 100 → 100,00
+//   E1 avans 100 + stok iadesi 300 → not 100,00 · E2 yalnız stok iadesi 300 → not yok · E3 yalnız alış 300 → avans notu yok · E4 avans 300 → 300,00 · E5 kendi kartı, kilitli iade 300 + avans 100 → 100,00
 //   E6 avanssız karışık (kart tahsilatı 150 + 200, stok iadesi 300, kilitli iade 300) → not yok · E7 kilitli iade 150 → listede "… kalan ₺300,00 (₺150,00 kadarı iade / değersiz ile …)"
 //   E10 / E11 kayıttaki Taksit Planı = kart penceresi (kilitli iade 300 1. taksiti kapatır) → sıradaki 2. taksit, ₺ düğmesi yalnız 2. ve 3.'de
 //   E12–E16 tek taksitli 900, kilitli iade 300: kart penceresi / satırın ₺'si / kayıt / cari kartı seçicisi / zil → önerilen 600,00; 600,01 yazılmaz.
@@ -141,13 +141,17 @@ describe("2.5.4 d4 — taksit tahsilat formu: sınır tek alandan, listede neden
   }, { timeout: 180_000 });
   after(() => ctx?.server.close());
 
-  for (const [no, ad, beklenen] of [["E1", "e1", "100,00"], ["E2", "e2", ""], ["E3", "e3", ""], ["E4", "e4", "300,00"], ["E5", "e5", "100,00"], ["E6", "e6", ""]])
+  for (const [no, ad, beklenen] of [["E1", "e1", "100,00"], ["E2", "e2", ""], ["E4", "e4", "300,00"], ["E5", "e5", "100,00"], ["E6", "e6", ""]])
     it(`${no} — avans notu: ${beklenen ? `${beklenen} TL` : "yok"}`, async t => {
       const plan = await pencere(k[ad]);
       const f = ui.form(plan);
       t.diagnostic(JSON.stringify({ f, totals: { paid: plan.totals.paid, ownPaid: plan.totals.ownPaid, returned: plan.totals.returned, queueRemaining: plan.totals.queueRemaining } }));
       assert.equal(f.not, beklenen ? not(beklenen) : "");
     });
+  // 2.5.7 A29 (S-256-6): avans notu yine yok; alış ile kapalı kısmı tek satır söyler (önceden bu formda satır yoktu).
+  it("E3 — avans notu yok, alış ile kapalı kısım yazılı", async () => {
+    assert.equal(ui.form(await pencere(k.e3)).not, "Kartın 300,00 TL'si alış ile kapalı, kalan 600,00 TL.");
+  });
   it("E1–E4 — cümle ve listedeki neden: iade, avans ve alacak ayrı ayrı adıyla", async () => {
     const satir = async (ad, i) => ui.form(await pencere(k[ad])).liste[i];
     assert.equal(await satir("e1", 0), "1. taksit · 01.02.2027 · kalan ₺300,00 (iade / değersiz ile kapalı görünüyor)");

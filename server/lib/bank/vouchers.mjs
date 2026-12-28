@@ -34,7 +34,7 @@ import { bankPassiveError, negativeConfirmed } from "./module-ref.mjs";
 import { GROUP_LABELS, VOUCHER_TYPES, isVoucherType, typeLabel } from "./event-types.mjs";
 import { CHART } from "../general-ledger.mjs";
 import { ROLE_GL, TAX_TYPES, assertLines, cardPaymentLines, feeLines, feeSplit, interestInLines, interestOutLines, loanDrawLines, loanRepayLines, otherLines, roleOfAccount, taxPaymentLines, transferLines } from "./voucher.mjs";
-import { minorPlain } from "./movements.mjs";
+import { STORED_FEE_TYPE, minorPlain } from "./movements.mjs";
 import { FEE_GL } from "./settings.mjs";
 
 const BANK_KINDS = new Set(["demand", "commercial", "other"]);
@@ -113,7 +113,7 @@ export function createBankVouchers({ store, bank, period, money, accounts, movem
     const types = values.fee.types || [];
     const key = text(body.feeType) || (types.find(type => type.key === "diger") || types[0])?.key || "";
     const feeType = types.find(type => type.key === key);
-    if (!feeType) throw bad(400, `Masraf türü tanınmadı (${key.slice(0, 40)}). Banka Ayarları → Masraf Türleri'nden seçin.`, "bank-fee-type", { field: "feeType" });
+    if (!feeType) throw bad(400, "Seçilen masraf türü Banka Ayarları → Masraf Türleri'nde yok; kaldırılmış olabilir. Pencereyi yeniden açıp listedeki türlerden birini seçin.", "bank-fee-type", { field: "feeType" });
     const tax = text(body.tax) || values.fee.tax;
     if (!Object.hasOwn(FEE_TAXES, tax)) throw bad(400, "Masraf vergisi BSMV Dahil, BSMV Hariç, KDV Dahil, KDV Hariç ya da Yok olmalı.", "bank-tax", { field: "tax" });
     const vat = VAT_TAXES.has(tax);
@@ -141,7 +141,7 @@ export function createBankVouchers({ store, bank, period, money, accounts, movem
     const types = values.fee.types || [];
     const key = text(raw.feeType) || (types.find(type => type.key === channelKey) ? channelKey : types.find(type => type.key === "eft") ? "eft" : (types.find(type => type.key === "diger") || types[0])?.key || "");
     const feeType = types.find(type => type.key === key);
-    if (!feeType) throw bad(400, `Ücret türü tanınmadı (${key.slice(0, 40)}). Banka Ayarları → Masraf Türleri'nden seçin.`, "bank-fee-type", { field: "feeType" });
+    if (!feeType) throw bad(400, "Seçilen ücret türü Banka Ayarları → Masraf Türleri'nde yok; kaldırılmış olabilir. Pencereyi yeniden açıp listedeki türlerden birini seçin.", "bank-fee-type", { field: "feeType" });
     const ratePpm = tax === "none" ? 0 : parsePpm(given(raw.feeRate) ? raw.feeRate : "5", { label: "BSMV Oranı" });
     const mapped = feeType.gl === "653" ? values.gl.commission : values.gl.fee;
     const gl = FEE_GL.includes(mapped) ? mapped : feeType.gl;
@@ -224,11 +224,13 @@ export function createBankVouchers({ store, bank, period, money, accounts, movem
    * Fişin tanımı (doğrulanmış; yazım yok). dateMode: "move" (hareket tarihi: ileri tarih ve kilit denetimi), "plan" (planlı tarih: yalnız
    * biçim ve hesabın açılışı). fallbackDate: tarih gönderilmezse kullanılacak gün (Düzelt, Planlı İşlem).
    */
-  function specOf(body = {}, { dateMode = "move", fallbackDate = "", forPlan = false } = {}) {
+  function specOf(body = {}, { dateMode = "move", fallbackDate = "", forPlan = false, stored = null } = {}) {
     if (!body || typeof body !== "object" || Array.isArray(body)) throw bad(400, "İşlem bilgisi okunamadı.", "bank-voucher");
     const type = typeOf(body.type, { transfer: true });
     const rule = TYPE_RULES[type];
     const values = settings();
+    // Düzelt: kaydın masraf türü ayarlarda artık yoksa kendi adı ve hesabıyla durur.
+    if (stored) values.fee = { ...values.fee, types: [...(values.fee.types || []), { key: STORED_FEE_TYPE, name: stored.feeTypeName, gl: stored.gl }] };
     const isTransfer = type === "transfer";
     // Aşama 9 (plan Aşama 9 Nasıl Bozarım, kullanıcı kararı: döviz ertelendi): farklı para birimli hesaplar arasında transfer 400; ertelenen
     // döviz al/sat ekranda önerilmez. Aynı para birimli döviz hesapları da bu sürümde transfer edilmez (Banka Fişi yalnız TL hesapta).
@@ -609,8 +611,34 @@ export function createBankVouchers({ store, bank, period, money, accounts, movem
   }
 
   /** POST /bank/events/:id/correct: Ters Kaydet + yeni fiş tek işlemde → { original, reversal, next }. Tür değişmez. */
+  // Düzelt'in gövdesi: gönderilen alanlar formun ön değerlerinin (İşlem Kartı → form) üstüne yazılır; tarih gönderilmezse fallbackDate.
+  function correctSpec(current, card, body) {
+    const lock = period.lockedUntil();
+    const fallbackDate = lock && current.date <= lock ? today() : current.date;
+    const merged = { ...(card.form || {}), ...(body || {}), type: current.type };
+    delete merged.date;
+    if (given(body?.date)) merged.date = body.date;
+    if (body?.lines === undefined) delete merged.lines;
+    // Faiz gelirinde yalnız brüt değiştiyse stopaj formdaki ORANLA yeniden hesaplanır (eski tutar yeni brütü aşabilirdi).
+    if (current.type === "interest_in" && given(body?.amount) && !given(body?.stoppageAmount)) delete merged.stoppageAmount;
+    return specOf(merged, { fallbackDate, stored: card.form?.feeType === STORED_FEE_TYPE ? card.fee || card.transfer : null });
+  }
+  /** Düzelt hiçbir şey değişmeden kaydedildi mi? İki tarafın da fişi aynı yoldan kurulur (form olduğu gibi ↔ gönderilen); kurulamıyorsa karar asıl yolundur. */
+  function untouched(event, body) {
+    const current = fresh(event.id);
+    if (current?.status !== "active" || body?.lines !== undefined || (given(body?.type) && text(body.type) !== current.type)) return false;
+    const card = movements.cardOf(current);
+    const plain = spec => JSON.stringify([spec.date, spec.valueDate, spec.channel, spec.account.id, spec.counter?.id || "", spec.amountMinor, spec.lines, spec.vat, spec.description, spec.reference]);
+    try {
+      return plain(correctSpec(current, card, body)) === plain(correctSpec(current, card, given(body?.amount) ? { amount: card.form?.amount } : {}));
+    } catch {
+      return false;
+    }
+  }
   function correct(user, ref, body = {}, { requestId = "" } = {}) {
     const event = movements.mustEvent(ref);
+    // DOKUNMADAN KAYDET: değişiklik yoksa ters kayıt ve yeni kayıt yazılmaz.
+    if (untouched(event, body)) return { original: movements.card(event.id), reversal: null, next: movements.card(event.id), unchanged: true };
     const auditEntry = { type: "bank.voucher.corrected", entityId: event.id, payload: {} };
     let reversalId = "";
     let date = "";
@@ -629,16 +657,7 @@ export function createBankVouchers({ store, bank, period, money, accounts, movem
         // MM3 (2.4.3): Vergi Ödemesi düzeltilmez — Ters Kaydet ile geri alınır, doğru tutarla Vergi Ödemesi'nden yeniden girilir.
         if (current.type === "tax_payment") throw bad(409, "Vergi Ödemesi düzeltilmez. Ters Kaydet ile geri alıp doğru tutarla Vergi Ödemesi'nden yeniden girin.", "tax-payment-correct");
         const card = movements.cardOf(current);
-        const lock = period.lockedUntil();
-        const fallbackDate = lock && current.date <= lock ? today() : current.date;
-        // Gönderilen alanlar formun ön değerlerinin (İşlem Kartı → form) üstüne yazılır; tarih gönderilmezse fallbackDate.
-        const merged = { ...(card.form || {}), ...(body || {}), type: current.type };
-        delete merged.date;
-        if (given(body?.date)) merged.date = body.date;
-        if (body?.lines === undefined) delete merged.lines;
-        // Faiz gelirinde yalnız brüt değiştiyse stopaj formdaki ORANLA yeniden hesaplanır (eski tutar yeni brütü aşabilirdi).
-        if (current.type === "interest_in" && given(body?.amount) && !given(body?.stoppageAmount)) delete merged.stoppageAmount;
-        const spec = specOf(merged, { fallbackDate });
+        const spec = correctSpec(current, card, body);
         date = spec.date;
         before = balancesOf([current.bank_ref, current.counter_ref, spec.account.id, spec.counter?.id]);
         const done = reverseInside(user, current, { reason: `Düzeltildi · ${current.no}` });
@@ -769,18 +788,28 @@ export function createBankVouchers({ store, bank, period, money, accounts, movem
   /**
    * 2.3.0 İz 3.3 (plan §8.9 "Akış kaynakları: … Planlı Banka, Planlanan Transferler", §8.10 Banka Nakit Akış Raporu; 2.1.0 eşleme 301 "Vade Takip /
    * Zil banka kalemleri (planlı işlemler)"): gerçekleştirilmemiş planlı işlemler, Nakit Akış / Vade Takip kalemi biçiminde (TL). Deftere girmez; tutar
-   * planın kendisidir (planlı transferin ücreti, planlı faizin stopajı yazılmaz — gerçekleştiğinde fişten okunur).
+   * planın tutarıdır; kredi taksitinin faizi ve ödenen faizin BSMV / KKDF'si anapara / faizin üstüne eklenir (2.5.7 B7; planlı işlem listesi ve Gerçekleştir penceresi gibi).
+   * Planlı transferin ücreti, planlı faiz gelirinin stopajı ve BSMV Hariç girilen planlı masrafın BSMV'si (100 yazılır, bankadan 105 çıkar) tutara girmez — gerçekleştiğinde fişten okunur.
    *   - fee, interest_out, other_out, card_payment, loan_repay → bankadan çıkış; interest_in, other_in, loan_draw → bankaya giriş;
    *   - transfer → iç hareket (internal: true; Gerçek Banka toplamında 0: Banka Nakit Akış Raporu "Planlanan Transfer" kolonu, genel Nakit Akış'a
    *     girmez, Vade Takip'te tutarsız kalem olarak adıyla).
    * Tekrarlı plan yalnız bir sonraki tarihiyle (planned_date) yazılır; sonraki tekrar gerçekleştirilince doğar. Yazmaz.
    */
   const PLAN_OUT = new Set(["fee", "interest_out", "other_out", "card_payment", "loan_repay"]);
+  const PLAN_EXTRA = { loan_repay: ["interestAmount", "Faiz"], interest_out: ["taxAmount", "BSMV / KKDF"] };
+  const planExtraOf = row => {
+    const [field, name] = PLAN_EXTRA[row.kind] || [];
+    try {
+      return { name, minor: field ? optionalAmount(payloadOf(row)[field], name) : 0 };
+    } catch {
+      return { name, minor: 0 };
+    }
+  };
   const amountText = amount => `${new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(amount)} TL`;
   function planFlows() {
     let rows = [];
     try {
-      rows = store.all("SELECT id, kind, bank_account_id AS accountId, to_account_id AS toAccountId, amount_minor AS amountMinor, planned_date AS date, repeat, description FROM bank_plans WHERE status = 'planned' ORDER BY planned_date, created_at");
+      rows = store.all("SELECT id, kind, bank_account_id AS accountId, to_account_id AS toAccountId, amount_minor AS amountMinor, planned_date AS date, repeat, description, payload_json FROM bank_plans WHERE status = 'planned' ORDER BY planned_date, created_at");
     } catch {
       return []; // banka tabloları yoksa (göç öncesi veri) planlı işlem yok
     }
@@ -788,9 +817,10 @@ export function createBankVouchers({ store, bank, period, money, accounts, movem
     const label = id => (map.get(id) ? `${map.get(id).bank_name} · ${map.get(id).name}` : "");
     return rows.map(row => {
       const transfer = row.kind === "transfer";
-      const amount = Number(row.amountMinor) / 100;
+      const extra = planExtraOf(row);
+      const amount = (Number(row.amountMinor) + extra.minor) / 100;
       // 2.4.6 (2.4.5 gezinti B7): pil / zil / Vade Takip etiketi bir ad — yazım düzeni (her sözcük büyük): "Planlı Diğer Gider".
-      const name = `Planlı ${typeLabel(row.kind)}`;
+      const name = `Planlı ${typeLabel(row.kind)}${extra.minor ? ` (${extra.name} ${amountText(extra.minor / 100)} Dahil)` : ""}`;
       return {
         date: row.date,
         direction: transfer ? "" : PLAN_OUT.has(row.kind) ? "out" : "in",
@@ -913,6 +943,15 @@ export function createBankVouchers({ store, bank, period, money, accounts, movem
     out.date = given(body?.date) ? body.date : plan.planned_date;
     return out;
   }
+  /** Planın masraf türü sonradan kaldırıldıysa ret aynen; Gerçekleştir penceresinde tür kutusu olmadığından ileti yapılacak işi söyler. */
+  function planSpec(plan, body) {
+    try {
+      return specOf(planBody(plan, body));
+    } catch (error) {
+      if (error?.extra?.code !== "bank-fee-type" || given(body?.feeType)) throw error;
+      throw bad(400, "Bu planlı işlemin masraf türü Banka Ayarları'ndan kaldırılmış; işlem bu türle kaydedilmez. Ne yapmalı: planlı işlemi silin, listedeki türlerden biriyle yeniden ekleyin. Hiçbir kayıt yazılmadı.", "bank-fee-type", { field: "feeType", planId: plan.id });
+    }
+  }
   /** POST /bank/plans/:id/execute → { plan, event }. Vadesi gelmemiş planı tarihsiz gerçekleştirmek 400 date-future (ileri tarihli satır yazılmaz). */
   function executePlan(user, id, body = {}, { requestId = "" } = {}) {
     mustPlan(id);
@@ -931,7 +970,7 @@ export function createBankVouchers({ store, bank, period, money, accounts, movem
         if (plan.status === "done") throw bad(409, "Bu planlı işlem zaten gerçekleşti.", "bank-plan-done", { planId: id });
         if (plan.status === "cancelled") throw bad(409, "Bu planlı işlem iptal edilmiş.", "bank-plan-cancelled", { planId: id });
         assertExpected(plan, body);
-        const spec = specOf(planBody(plan, body));
+        const spec = planSpec(plan, body);
         date = spec.date;
         before = balancesOf([spec.account.id, spec.counter?.id]);
         const written = writeSpec(user, spec, { similarOk });
@@ -979,7 +1018,7 @@ export function createBankVouchers({ store, bank, period, money, accounts, movem
     if (plan.status === "done") throw bad(409, "Gerçekleşmiş planlı işlem silinmez; fişi İşlem Kartı'ndan ters kaydedin.", "bank-plan-done");
     store.tx(() => {
       store.run("UPDATE bank_plans SET status = 'cancelled', updated_by = ?, updated_at = ? WHERE id = ?", user.id, stamp(), plan.id);
-      audit(user, "bank.plan.cancelled", plan.id, { previous: { status: plan.status, plannedDate: plan.planned_date } });
+      audit(user, "bank.plan.cancelled", plan.id, { name: plan.description, amountMinor: plan.amount_minor, date: plan.planned_date, previous: { status: plan.status, plannedDate: plan.planned_date } });
     });
     return planView(planRow(plan.id));
   }

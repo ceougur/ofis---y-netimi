@@ -1016,6 +1016,40 @@ body:has(.hof-modal-backdrop.is-visible) .hof-toasts:has(.hof-toast-long:not(.is
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+/* Toplu silme penceresinin belge listesi (2.5.7 S-257-1) */
+.hof-bulk-list {
+  /* Ekrana göre: 1100 x 700'de de Vazgeç ve Sil kaydırmadan görünür (liste dışındaki satırlar 526 px). */
+  max-height: clamp(96px, 18vh, 220px);
+  margin: 0;
+  padding: 8px 12px 8px 34px;
+  list-style: decimal; /* ana sayfanın genel sıfırlaması sıra numaralarını siliyordu (hof-devir.css'teki ders) */
+  overflow: auto;
+  border: 1px solid var(--do-border);
+  border-radius: var(--do-radius-small);
+  color: var(--do-ink-soft);
+  font-size: 13px;
+}
+.hof-bulk-list li {
+  padding: 3px 0;
+}
+.hof-bulk-list span::before {
+  content: " · ";
+}
+/* POS İşlemi sorusu da varken pencere kısa ekrana sığmaz: düğmeler altta yapışık kalır. */
+.hof-form:has(.hof-bulk-list):has([name="posOutcome"]) > .hof-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  padding-top: 8px;
+  background: var(--do-surface);
+  box-shadow: 0 28px 0 var(--do-surface);
+}
+.hof-bulk-reason {
+  margin: 0;
+  color: var(--do-danger);
+  font-size: 12px;
+  font-weight: 600;
+}
 .hof-alert {
   margin: -2px 0 14px;
   padding: 11px 13px;
@@ -3209,6 +3243,11 @@ html.hof-no-haciz .filter-strip { display: none !important; }
   overflow: auto;
   border: 1px solid var(--do-border);
   border-radius: 12px;
+}
+/* Boş listenin yazısı kutunun kenarına yapışmasın (tablo hücrelerinin iç boşluğu). */
+.hof-cash-list > .hof-empty {
+  margin: 0;
+  padding: 10px 12px;
 }
 .hof-cash-table thead th {
   position: sticky;

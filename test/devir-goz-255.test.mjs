@@ -52,7 +52,7 @@ const HUCRELER = {
   G7: { adim: [pesinliTaksitli("10.11"), taksite("10.12", 0, 3, 200), iade("22.01", 0, 50)] },
   G9A: { adim: [taksitliFatura("17.11", 600, 3, "10.01"), karttan("18.12", 0, 600), iade("20.12", 0, 50)] },
   G9B: { adim: [taksitliFatura("18.11", 600, 3, "10.01"), karttan("18.12", 0, 400), iade("21.12", 0, 300)] },
-  // Geçen yıl satış ↔ alış netleşmesi olan caride (devirde yerinde kalır, S-K4B2-4) aynı iki iade: parası alınmış satışınki satırdır, taksitli faturanınki avanstır.
+  // Geçen yıl satış ↔ alış netleşmesi olan caride aynı iki iade: artanları öbür satışın kalanını kapatır.
   G10A: { adim: [fatura("01.11", 300, "20.11"), alis("02.11", 300, "25.11"), parcaliFatura("10.11", 500, "10.12"), faturaya("20.11", 2, 500), iade("15.12", 2, 200)] },
   G10B: { adim: [fatura("01.11", 300, "20.11"), alis("02.11", 300, "25.11"), taksitliFatura("17.11", 600, 3, "10.01"), karttan("18.12", 0, 600), iade("20.12", 2, 50)] },
 };
@@ -208,10 +208,9 @@ describe("2.5.5 para-1 — iki bağımsız gözün bulguları (devirli = devredi
     ikisi("Açık Faturalar", x => x.ek.G9, [[], []]);
     ikisi("bakiye", x => [x[MART].G9A.bakiye / 100, x[MART].G9B.bakiye / 100], [-50, -100]);
   });
-  it("(G10) geçen yıl netleşen caride de parası alınmış satışın iadesi (200) satır, taksitli faturanın iadesinden artan (50) avanstır", () => {
-    // İkizde iade önce öbür satışın kalanına gider (300 → 100 ve 250), iki yön ayrı durur; devirde satış ile alış geçen yıl birbirini kapatmıştır, yalnız net açık gelir. Bakiye aynı.
-    assert.deepEqual(r.ikiz.ek.G10, [["Alacak (Satış) 100,00 TL", "Borç (Alış) 300,00 TL"], ["Alacak (Satış) 250,00 TL", "Borç (Alış) 300,00 TL"]]);
-    assert.deepEqual(r.devirli.ek.G10, [["Borç (Satıştan İade) 200,00 TL"], []]);
+  it("(G10) geçen yıl satışı alışıyla netleşen caride iade önce öbür satışın kalanına gider, iki yön ayrı durur", () => {
+    // S-256-1 = A: devir yalnız net açığı taşısa da liste devredilmemiş dosyanınkidir (300 → 100 ve 250). Bakiye aynı.
+    ikisi("Açık Faturalar", x => x.ek.G10, [["Alacak (Satış) 100,00 TL", "Borç (Alış) 300,00 TL"], ["Alacak (Satış) 250,00 TL", "Borç (Alış) 300,00 TL"]]);
     ikisi("bakiye", x => [x[MART].G10A.bakiye / 100, x[MART].G10B.bakiye / 100], [-200, -50]);
   });
   it("(G6B) yeni yılda alış ve tahsilat: iki satışın kalanı ayrı ayrı 300", () => {

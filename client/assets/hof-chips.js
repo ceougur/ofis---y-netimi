@@ -15,12 +15,13 @@
   const COLORED_ROLES = new Set(["status", "category"]);
   const HUES = 8;
   const fold = value => HOF.fold ? HOF.fold(value) : String(value || "").toLocaleLowerCase("tr-TR").replace(/ı/g, "i").replace(/ş/g, "s").replace(/ğ/g, "g").replace(/ç/g, "c").replace(/ö/g, "o").replace(/ü/g, "u").replace(/[^a-z0-9]+/g, " ").trim();
-  const toneOf = value => {
+  // person: kişi adı durum değildir ("Red Kit", "Ayşe Açık"); yalnız kendi sabit rengini alır.
+  const toneOf = (value, person = false) => {
     const text = fold(value);
     if (!text || text === "—" || text === "-") return "";
-    if (GOOD.test(text)) return "good";
-    if (BAD.test(text)) return "bad";
-    if (WARN.test(text)) return "warn";
+    if (!person && GOOD.test(text)) return "good";
+    if (!person && BAD.test(text)) return "bad";
+    if (!person && WARN.test(text)) return "warn";
     let hash = 0;
     for (let index = 0; index < text.length; index += 1) hash = (hash * 31 + text.charCodeAt(index)) >>> 0;
     return `h${hash % HUES}`;
@@ -133,7 +134,7 @@
   const vary = (node, name, value) => {
     if (node.style.getPropertyValue(name) !== value) value ? node.style.setProperty(name, value) : node.style.removeProperty(name);
   };
-  const initials = text => text.split(/\s+/).filter(word => /^\p{L}/u.test(word)).map(word => word[0].toLocaleUpperCase("tr-TR")).slice(0, 2).join("");
+  const initials = text => text.split(/\s+/).filter(word => /^\p{L}/u.test(word)).map(word => word[0].toLocaleUpperCase("tr-TR")).slice(0, 2).join("") || /\p{N}/u.exec(text)?.[0] || ""; // harfi olmayan ad ("7"): dairede ilk rakamı
   const pen = document.createElement("canvas").getContext("2d");
   let penFont = "";
   const lengths = new Map();
@@ -208,7 +209,7 @@
         const bad = keys[r] ? issuesByKey.get(keys[r]) : null;
         for (let index = 0; index < cells.length; index += 1) {
           const cell = cells[index];
-          const tone = colored[index] ? toneOf(cell.textContent) : "";
+          const tone = colored[index] ? toneOf(cell.textContent, people.has(names[index])) : "";
           if (tone) {
             if (cell.dataset.tone !== tone) cell.dataset.tone = tone;
           } else if (cell.dataset.tone) delete cell.dataset.tone;
@@ -233,7 +234,7 @@
         const value = cell.querySelector(".detail-value");
         if (!value) continue;
         const column = HOF.columnOf(cell.querySelector(".detail-label"));
-        const tone = roles.has(column) ? toneOf(value.textContent) : "";
+        const tone = roles.has(column) ? toneOf(value.textContent, people.has(column)) : "";
         if (tone) {
           if (value.dataset.tone !== tone) value.dataset.tone = tone;
         } else if (value.dataset.tone) delete value.dataset.tone;
@@ -316,5 +317,5 @@
 
   HOF.onDom(paint);
   // width: süsün kolonda istediği ek yer (hof-grid.js otomatik genişliğe katar); key: genişliğin yeniden hesaplanma işareti.
-  HOF.chips = { tone: toneOf, paint, width: column => DECOR_WIDTH[decorOf().columns.get(column)] || 0, key: () => decorOf().key };
+  HOF.chips = { tone: toneOf, initials, paint, width: column => DECOR_WIDTH[decorOf().columns.get(column)] || 0, bold: column => decorOf().split?.rest === column, key: () => decorOf().key };
 })();

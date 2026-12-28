@@ -64,6 +64,16 @@
     return context.measureText(text).width;
   };
 
+  // Tutar kolonu veride "10000" durur, tabloda "10.000,00" çizilir: genişlik çizilen yazıdan ölçülür. Sayı kesilince başka sayı gibi okunur; number kolonda en uzun değer esastır.
+  const NUMBER = /^[-+]?\d[\d.,]*\s*(?:₺|TL)?$/;
+  const cellTexts = (raws, drawn) => {
+    const money = HOF.moneyCell || String;
+    const formatted = drawn.some(({ raw, text }) => raw && text !== raw && money(raw) === text);
+    const texts = formatted ? raws.map(raw => (raw ? money(raw) : "")) : raws;
+    const filled = texts.filter(Boolean);
+    return { texts, number: filled.length > 0 && filled.every(text => NUMBER.test(text)) };
+  };
+
   let sizedFor = "";
   function size(table) {
     const head = table.tHead?.rows[0];
@@ -96,19 +106,20 @@
       const label = upper ? th.textContent.trim().toLocaleUpperCase("tr-TR") : th.textContent.trim();
       const pad = pads[c === 0 ? 0 : 1];
       const headNeed = textWidth(label, headFont) + label.length * headSpacing + pad;
-      const font = rows[0]?.cells[c]?.querySelector("strong") ? cellFont.replace(/^\d+/, "700") : cellFont;
-      const texts = names
+      const font = rows[0]?.cells[c]?.querySelector("strong") || (HOF.home && HOF.chips?.bold(HOF.columnOf(th))) ? cellFont.replace(/^\d+/, "700") : cellFont;
+      const raws = names
         ? dataSample.map(row => String(row[names[c]] ?? "").trim())
         : sample.map(row => {
             const cell = row.cells[c];
             return cell ? (cell.getAttribute("title") ?? cell.textContent ?? "").trim() : "";
           });
+      const { texts, number } = cellTexts(raws, sample.map(row => ({ raw: (row.cells[c]?.getAttribute("title") ?? "").trim(), text: (row.cells[c]?.textContent ?? "").trim() })));
       const values = texts.map(text => (text ? textWidth(text.length > 80 ? text.slice(0, 80) : text, font) : 0)).sort((a, b) => a - b);
       // Hücrelerin %90'ı sığsın (tek bir çok uzun değer kolonu şişirmesin).
       const most = values.length ? values[Math.min(values.length - 1, Math.floor(values.length * 0.9))] : 0;
       // 2.5.6: en uzun değer öbürlerinden pek uzun değilse ("Ümraniye" ile "Üsküdar") kolon ona göre açılır, kesilmez.
       const longest = values[values.length - 1] || 0;
-      const p90 = HOF.home && longest <= most * 1.35 ? longest : most;
+      const p90 = number || (HOF.home && longest <= most * 1.35) ? longest : most;
       return Math.round(Math.min(MAX, Math.max(c === 0 ? FIRST_MIN : MIN, headNeed, p90 ? p90 + pad + extra(HOF.columnOf(th)) : 0)));
     });
     const saved = savedWidths(heads);

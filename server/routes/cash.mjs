@@ -162,6 +162,7 @@ export function registerCashRoutes(router, context) {
     }
     // 2.5.2 D4a tur 1 — DEVİRLİ = DEVİRSİZ: yıl sonu devrinin Kasa açılışı (cash_entries.devir_run dolu; K+1 gün başı) devirsiz dosyada K+1'den önceki hareketlerin toplamıdır →
     // dönem K+1'de (ya da açılış gününde) başlıyorsa "Devir" satırına girer, dönem giriş / çıkışına GİRMEZ. Kullanıcının kendi Kasa açılışı (devir_run boş) bugünkü gibi (03.10.2026).
+    const taxes = new Set(hasTaxColumn() ? store.all("SELECT id FROM cash_entries WHERE tax_json <> ''").map(row => row.id) : []);
     const devirOpenings = new Set(store.all("SELECT id FROM cash_entries WHERE devir_run <> ''").map(row => row.id));
     for (const entry of rowsInOrder) {
       const signed = entry.kind === "in" ? entry.amount : -entry.amount;
@@ -193,7 +194,7 @@ export function registerCashRoutes(router, context) {
         : entry.source === "stock" ? canUser(user, "stock.manage")
         : entry.source === "cheque" || entry.source === "invoice" || entry.source === "bank" || entry.source === "bankLine" ? false
         : canUser(user, "cash.manage") || (entry.source === "payment" && own && canUser(user, "payments.create"));
-      list.push({ ...entry, balance, editable });
+      list.push({ ...entry, balance, editable, ...(entry.source === "manual" && taxes.has(entry.id) ? { tax: true } : {}) });
     }
     return {
       entries: list,
@@ -487,8 +488,9 @@ export function registerCashRoutes(router, context) {
   // 2.5.0 birleşik tur 6 (KULLANICI KARARI 10.11.2026 13:16, S94 = A): Kasa açılışından önce tarihli (yedekten / eski sürümden / Silinenler'den gelen) Vergi Ödemesi
   // aynı tarihle yeniden girilemez (S12: 409 cash-before-opening) — ileti çıkış yolunu söyler: açılış günü / sonrası tarihle yeniden girmek ya da yöneticinin Kasa
   // açılışını öne alması. Açılıştan sonraki Vergi Ödemesi'nin iletisi değişmez.
+  const hasTaxColumn = () => Boolean(store.get("SELECT 1 AS found FROM pragma_table_info('cash_entries') WHERE name = 'tax_json'"));
   const assertNotTaxPayment = id => {
-    if (!store.get("SELECT 1 AS found FROM pragma_table_info('cash_entries') WHERE name = 'tax_json'")) return;
+    if (!hasTaxColumn()) return;
     const row = store.get("SELECT tax_json AS t, date FROM cash_entries WHERE id = ?", id);
     if (!row?.t) return;
     const opening = cashOpeningDate(store);

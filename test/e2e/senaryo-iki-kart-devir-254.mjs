@@ -13,6 +13,7 @@ import { boot } from "../banka-210-ortak.mjs";
 import { ROOT, readAll, restart, takas } from "../fixtures/devir-d4b2-ortak.mjs";
 import { islemler, saat } from "../fixtures/para-254-ortak.mjs";
 import { ADMIN_PASSWORD } from "../helpers.mjs";
+import { withRealDate } from "../fixtures/gercek-saat.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const OUT = process.env.EKRAN_DIR || path.join(path.dirname(fileURLToPath(import.meta.url)), "artifacts", "senaryo-iki-kart-devir-254");
@@ -43,7 +44,8 @@ async function yuru(devirli) {
   let side = await boot({ now: s.now });
   const context = await browser.newContext({ viewport: { width: 1366, height: 960 }, locale: "tr-TR", deviceScaleFactor: 1 });
   try {
-    await context.clock.setFixedTime(s.now());
+    const an = s.now(); // süreç saatiyle okunur, sayfaya gerçek Date ile yazılır
+    await withRealDate(() => context.clock.setFixedTime(an));
     await context.addInitScript(() => {
       document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" })));
     });
@@ -87,7 +89,8 @@ async function yuru(devirli) {
     }
     s.gun("2027-01-20");
     await side.api.post("/api/workspace/bank/setup/dismiss", {});
-    await context.clock.setFixedTime(s.now());
+    const yeniAn = s.now(); // süreç saatiyle okunur, sayfaya gerçek Date ile yazılır
+    await withRealDate(() => context.clock.setFixedTime(yeniAn));
     await gir();
     await page.waitForSelector("#hof-sidecard", { timeout: 60000 });
     await page.waitForFunction(() => window.HOF?.accounts?.open && window.HOF?.plans?.open);

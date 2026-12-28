@@ -224,10 +224,10 @@ describe("D3 tur 3 — (a)(c) ön izleme reddi ve beklenmeyen hata: Türkçe dö
   });
   after(() => ctx?.server.close());
 
-  it("(c) temiz şirket: DURDURUR yok, yalnız uyarı (Aralık mahsubu, 001) → geçilebilir", async () => {
+  it("(c) temiz şirket: DURDURUR yok, yalnız uyarı (yeniden başlatma; mahsup edilecek KDV yok → Aralık mahsubu uyarısı da yok, 2.5.7 D18) → geçilebilir", async () => {
     const job = await waitPreview(ctx.api, { company: "sirket-001", cutoff: K });
     assert.deepEqual(job.result.onDenetim.durdurur, []);
-    assert.deepEqual(job.result.onDenetim.uyarir.map(row => row.kod), ["aralik-mahsubu", "yeniden-baslatma"]);
+    assert.deepEqual(job.result.onDenetim.uyarir.map(row => row.kod), ["yeniden-baslatma"]);
     assert.equal(job.result.onDenetim.gecebilir, true);
     const section = job.result.rapor.rows.filter(row => row[0] === "Devri Durduran Nedenler");
     assert.deepEqual(section, [["Devri Durduran Nedenler", "Yok", "Devri durduran neden yok.", "", "", ""]]);

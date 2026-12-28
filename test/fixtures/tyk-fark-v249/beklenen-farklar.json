@@ -1064,6 +1064,30 @@
    "yeni": "\"0|700\"",
    "karar": "S151 = B + S129 = A",
    "not": "birleşik tur 8 (DÜŞÜK-E — yeni alan): S151 = B — faturasız iade 300 tahsilat değildir: Tahsil Edilen 0, iadeyle kapanan 300 Kalan'dan düşer (Kalan 700), ayrı gösterilir; S129 = A gösterge tek kuyruktan."
+  },
+  {
+   "cari": "TYKF T10 Cari Tahsilatıyla Ödenmiş Taksitsiz Mevcut Borç",
+   "alan": "kart1.durum",
+   "eski": "\"active\"",
+   "yeni": "\"done\"",
+   "karar": "S129 = A + S50",
+   "not": "2.5.7 (A32): Mevcut Borç kartının taksitlere bölünmemiş kısmı da kart seçilmeden gelen parayla kapanır; borcun tamamı ödendi: Tahsil Edilen 1.000, Kalan 0, kart Bitti (S129 = A \"Kalan 0 · Tamamlandı\"). v2.4.9 kartın kendi hesabını gösteriyordu."
+  },
+  {
+   "cari": "TYKF T10 Cari Tahsilatıyla Ödenmiş Taksitsiz Mevcut Borç",
+   "alan": "kart1.sekme",
+   "eski": "\"active\"",
+   "yeni": "\"done\"",
+   "karar": "S129 = A + S50",
+   "not": "2.5.7 (A32): Mevcut Borç kartının taksitlere bölünmemiş kısmı da kart seçilmeden gelen parayla kapanır; borcun tamamı ödendi: Tahsil Edilen 1.000, Kalan 0, kart Bitti (S129 = A \"Kalan 0 · Tamamlandı\"). v2.4.9 kartın kendi hesabını gösteriyordu."
+  },
+  {
+   "cari": "TYKF T10 Cari Tahsilatıyla Ödenmiş Taksitsiz Mevcut Borç",
+   "alan": "kart1.gosterge",
+   "eski": "\"0|1000\"",
+   "yeni": "\"1000|0\"",
+   "karar": "S129 = A + S50",
+   "not": "2.5.7 (A32): Mevcut Borç kartının taksitlere bölünmemiş kısmı da kart seçilmeden gelen parayla kapanır; borcun tamamı ödendi: Tahsil Edilen 1.000, Kalan 0, kart Bitti (S129 = A \"Kalan 0 · Tamamlandı\"). v2.4.9 kartın kendi hesabını gösteriyordu."
   }
  ]
 }

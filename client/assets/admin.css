@@ -161,6 +161,35 @@
   color: var(--do-muted);
   word-break: break-word;
 }
+/* Değişiklik Geçmişi (2.5.7 K1) */
+.adm-audit-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+.adm-audit-filters .hof-field {
+  flex: 1 1 150px;
+}
+/* 300 px: dar pencerede (820 px) büyüteç simgesinin yanında ipucu yazısı kesilmeden sığar. */
+.adm-audit-filters .adm-audit-search {
+  flex: 2 1 300px;
+}
+/* DERS 57: takvim simgesi kutuyu 46 px'e uzatır; komşu kutular 44 px (#adm-period-date'teki gibi). */
+.adm-audit-filters input[type="date"] {
+  height: 44px;
+}
+.adm-audit-where ul,
+.adm-batch ol {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 20px;
+}
+.adm-audit-pager {
+  align-items: center;
+  margin-top: 12px;
+}
 .adm-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));

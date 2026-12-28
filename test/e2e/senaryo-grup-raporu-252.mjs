@@ -16,6 +16,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
+import { withRealDate } from "../fixtures/gercek-saat.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -385,7 +386,8 @@ try {
   const clockPage = await context.newPage();
   clockPage.setDefaultTimeout(15000);
   clockPage.on("pageerror", error => errors.push(`pageerror (saat sayfası) ${error.message}`));
-  await clockPage.clock.install({ time: Date.now() });
+  const sayfaAni = Date.now(); // süreç saatiyle okunur, sayfaya gerçek Date ile yazılır
+  await withRealDate(() => clockPage.clock.install({ time: sayfaAni }));
   await clockPage.goto(`${BASE}/`, { waitUntil: "load" });
   await clockPage.waitForSelector(".dynamic-table tbody tr", { timeout: 20000 });
   await clockPage.click('.hof-side-item[data-action="analytics"]');
@@ -395,7 +397,7 @@ try {
   await clockPage.waitForFunction(sel => document.querySelector(`${sel} [data-report="cari-tahsilat"]`)?.classList.contains("is-on"), RC);
   for (const [day, from, to, why] of CASES) {
     const [y, m, d] = day.split("-").map(Number);
-    await clockPage.clock.setFixedTime(new Date(y, m - 1, d, 10, 0, 0));
+    await withRealDate(() => clockPage.clock.setFixedTime(new Date(y, m - 1, d, 10, 0, 0)));
     const got = await weekBoxes(clockPage);
     ok(got[0] === from && got[1] === to, `M10 ${why}: ${day} → ${got.join(" – ")} (beklenen ${from} – ${to})`);
   }

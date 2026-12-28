@@ -310,7 +310,8 @@ const DEVIR_UYGULAMA_NEDENLERI = Object.freeze({
   // KTA-2 (f) (BAŞ MİMAR NETLEŞTİRMESİ 10.12.2026): (1) Ne Oldu kullanıcı dilinde — tutmayan denetimin kısa cümlesi (teknik ad görünmez; aynı cümle bir kez) ve hangi dosyada hangi hesap /
   // alt hesap / cari, beklenen ve bulunan (en çok ilk 3 fark); (2) Ne Yapmalı — canlı dosyada da Mutabakat kırmızıysa o maddeyi düzeltme + Mutabakat Testi'ni çalıştırma; canlı yeşilse bunun
   // bir program hatası olduğu açıkça (destek tek çıkış, nedeniyle); ölçülemediyse Mutabakat adımı kalır (ders 4). Değişmezlerin hesabı DEĞİŞMEZ — yalnız ileti.
-  degismez: ({ adlar = [], farklar = [], canliKirmizi = null } = {}) => {
+  // secenek (2.5.7 A37): Sadece Bakiyeyi Aktar seçiliyken veride düzeltilecek kayıt görünmüyorsa öbür seçim önerilir; açılış iki seçimde ayrı kurulur, açık kalemler ikisinde de geçer.
+  degismez: ({ adlar = [], farklar = [], canliKirmizi = null, secenek = "" } = {}) => {
     const shown = farklar.slice(0, 3);
     const live = Array.isArray(canliKirmizi);
     const liveRed = live && canliKirmizi.length > 0;
@@ -319,6 +320,7 @@ const DEVIR_UYGULAMA_NEDENLERI = Object.freeze({
     const diffs = shown.length ? `. ${shown.length === 1 ? "Fark" : `İlk ${countText(shown.length)} fark`}: ${shown.map(diffText).join("; ")}${farklar.length > shown.length ? ` (ve ${countText(farklar.length - shown.length)} fark daha)` : ""}` : "";
     const liveNames = live ? canliKirmizi.slice(0, 3).map(ad => `“${ad}”`) : [];
     const liveList = liveRed ? listText(canliKirmizi.length > 3 ? [...liveNames, `${countText(canliKirmizi.length - 3)} madde daha`] : liveNames) : "";
+    const obur = secenek === "sadece-bakiye" ? ["Seçenekler adımında Cari Bakiye Tipi'ni “Borç ve Alacakları Aktar” yapıp devri yeniden deneyin (açık faturalar, taksitler ve borçlar iki seçimde de yeni yıla geçer)"] : [];
     const base = "Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı";
     return {
       baslik: "Devir Denetimi Tutmadı",
@@ -329,10 +331,10 @@ const DEVIR_UYGULAMA_NEDENLERI = Object.freeze({
           ? `${base}. Canlı dosyanızın Mutabakat Testi yeşil: verilerinizde düzeltilecek bir tutarsızlık yok, fark devrin kendi hesabında — bu bir program hatasıdır`
           : base,
       neYapmali: liveRed
-        ? [`Mutabakat Testi'nde kırmızı maddeyi (${liveList}) açın ve gösterdiği kayıtları düzeltin`, "Mutabakat Testi'ni yeniden çalıştırın; kırmızı madde kalmasın", "Ön Denetim adımında Yeniden Denetle'ye basıp devri yeniden deneyin", "Mutabakat Testi yeşilken devir yine durursa Devir Raporu'nu (PDF) destek ekibine iletin"]
+        ? [`Mutabakat Testi'nde kırmızı maddeyi (${liveList}) açın ve gösterdiği kayıtları düzeltin`, "Mutabakat Testi'ni yeniden çalıştırın; kırmızı madde kalmasın", "Ön Denetim adımında Yeniden Denetle'ye basıp devri yeniden deneyin", ...obur, "Mutabakat Testi yeşilken devir yine durursa Devir Raporu'nu (PDF) destek ekibine iletin"]
         : live
-          ? ["Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur", "Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde"]
-          : ["Mutabakat Testi'ni çalıştırın; kırmızı madde varsa gösterdiği kayıtları düzeltin", "Ön Denetim adımında Yeniden Denetle'ye basıp devri yeniden deneyin", "Mutabakat Testi yeşilken devir yine durursa Devir Raporu'nu (PDF) destek ekibine iletin"],
+          ? [...(obur.length ? [...obur, "Yine durursa Devir Raporu'nu (PDF) indirip destek ekibine iletin"] : ["Devir Raporu'nu (PDF) indirip destek ekibine iletin; program hatası düzeltilmeden devir yeniden denense de aynı yerde durur"]), "Bu arada programı her zamanki gibi kullanabilirsiniz; devir yapılmadı, verileriniz yerinde"]
+          : ["Mutabakat Testi'ni çalıştırın; kırmızı madde varsa gösterdiği kayıtları düzeltin", "Ön Denetim adımında Yeniden Denetle'ye basıp devri yeniden deneyin", ...obur, "Mutabakat Testi yeşilken devir yine durursa Devir Raporu'nu (PDF) destek ekibine iletin"],
       nereye: liveRed || !live ? DEVIR_TARGETS.mutabakatTesti : DEVIR_TARGETS.devirRaporu,
       guvence: KOPYA_GUVENCE,
     };
@@ -690,7 +692,9 @@ const DEVIR_GERI_AL_NEDENLERI = Object.freeze({
   }),
   "disk-dolu": ({ gerekBayt = 0, bosBayt = null } = {}) => ({
     baslik: "Diskte Yer Yok",
-    neOldu: `Devri geri almak için diskte en az ${fileSize(gerekBayt)} boş yer gerekiyor${bosBayt !== null && bosBayt !== undefined ? `, ${fileSize(bosBayt)} var` : ""}`,
+    neOldu: gerekBayt
+      ? `Devri geri almak için diskte en az ${fileSize(gerekBayt)} boş yer gerekiyor${bosBayt !== null && bosBayt !== undefined ? `, ${fileSize(bosBayt)} var` : ""}`
+      : "Devri geri alma hazırlanırken diskte yer kalmadı",
     neden: "Geri alma devir öncesi yedeği hazırlamak ve şirketin şu anki dosyasının güvenlik kopyasını almak için yer ister; yer yetmezse yarım kalır, bu yüzden başlatılmadı",
     neYapmali: ["Programın kurulu olduğu diskte yer açın", "Devri geri almayı yeniden başlatın"],
     nereye: DEVIR_TARGETS.yilSonuDevri,

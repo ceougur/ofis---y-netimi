@@ -326,12 +326,12 @@ describe("2.5.4 D1b — kalemi sürüm farkıyla azalan / kalkan caride Devri Ye
 // arşiv başvurusudur; Mutabakat onu bozuk bağ sayıyor, devir 'Devir Denetimi Tutmadı … program hatasıdır' diye duruyordu (2.5.3'te de).
 describe("2.5.4 D1b — kilitli Aralık belgesiyle Ocak'ta yapılan Mahsup Et: devir durmaz", () => {
   const satis = fiyat => ({ fiyat }), alis = fiyat => ({ fiyat, kind: "purchase" });
-  // S1 400 (20.11), karşı belge (10.12), S2 300 (03.01), Dönem Kilidi 31.12, Mahsup Et (03.01). Beklenen: bakiye = gecikmiş (vadeler belge günü); açık: devirsiz S1 tam, devirli S1 = K'de netleşmiş kalan
-  // (S-K4B2-4 = A'nın yanıtındaki örnek: 400 − 150 = 250).
+  // S1 400 (20.11), karşı belge (10.12), S2 300 (03.01), Dönem Kilidi 31.12, Mahsup Et (03.01). Beklenen: bakiye = gecikmiş (vadeler belge günü); açık: iki dosyada da S1 tam
+  // (S-256-1 = A: devirden sonra satış ve alış ayrı durur; önceden devirli S1 net 250 idi).
   const hucreler = {
-    MH1: { ad: "S2'den, Aralık alış faturasıyla 150", karsi: (p, o) => p.fatura(o.C, "2026-12-10", 1, acik, alis(150)), mahsup: (p, o) => p.mahsup(o.s2.id, "invoice", o.k.id, 150, "2027-01-03"), bakiye: 55000, devirsiz: [["Alacak (Satış)", 40000], ["Alacak (Satış)", 15000]], devirli: [["Alacak (Satış)", 25000], ["Alacak (Satış)", 15000]] },
-    MH2: { ad: "aynı mahsup alış faturasından girilir", karsi: (p, o) => p.fatura(o.C, "2026-12-10", 1, acik, alis(150)), mahsup: (p, o) => p.mahsup(o.k.id, "invoice", o.s2.id, 150, "2027-01-03"), bakiye: 55000, devirsiz: [["Alacak (Satış)", 40000], ["Alacak (Satış)", 15000]], devirli: [["Alacak (Satış)", 25000], ["Alacak (Satış)", 15000]] },
-    MH3: { ad: "karşı belge Alacak Yaz satırı", karsi: async (p, o) => ({ id: (await p.kayit(o.C, "credit", 150, "2026-12-10")).entryId }), mahsup: (p, o) => p.mahsup(o.s2.id, "entry", o.k.id, 150, "2027-01-03"), bakiye: 55000, devirsiz: [["Alacak (Satış)", 40000], ["Alacak (Satış)", 15000]], devirli: [["Alacak (Satış)", 25000], ["Alacak (Satış)", 15000]] },
+    MH1: { ad: "S2'den, Aralık alış faturasıyla 150", karsi: (p, o) => p.fatura(o.C, "2026-12-10", 1, acik, alis(150)), mahsup: (p, o) => p.mahsup(o.s2.id, "invoice", o.k.id, 150, "2027-01-03"), bakiye: 55000, devirsiz: [["Alacak (Satış)", 40000], ["Alacak (Satış)", 15000]], devirli: [["Alacak (Satış)", 40000], ["Alacak (Satış)", 15000]] },
+    MH2: { ad: "aynı mahsup alış faturasından girilir", karsi: (p, o) => p.fatura(o.C, "2026-12-10", 1, acik, alis(150)), mahsup: (p, o) => p.mahsup(o.k.id, "invoice", o.s2.id, 150, "2027-01-03"), bakiye: 55000, devirsiz: [["Alacak (Satış)", 40000], ["Alacak (Satış)", 15000]], devirli: [["Alacak (Satış)", 40000], ["Alacak (Satış)", 15000]] },
+    MH3: { ad: "karşı belge Alacak Yaz satırı", karsi: async (p, o) => ({ id: (await p.kayit(o.C, "credit", 150, "2026-12-10")).entryId }), mahsup: (p, o) => p.mahsup(o.s2.id, "entry", o.k.id, 150, "2027-01-03"), bakiye: 55000, devirsiz: [["Alacak (Satış)", 40000], ["Alacak (Satış)", 15000]], devirli: [["Alacak (Satış)", 40000], ["Alacak (Satış)", 15000]] },
   };
   const kosMahsup = async devret => {
     const s = saat("2026-01-02");

@@ -25,6 +25,8 @@
 import { roundMoney } from "./money.mjs";
 
 export const VAT_RATES = Object.freeze([0, 1, 10, 20]);
+/** Belge serilerinin varsayılanı (Fatura Ayarları → Seri ve Numara). */
+export const DEFAULT_SERIES = Object.freeze({ paper: "FIS", earsiv: "EAR", efatura: "EFT", smm: "SMM", esmm: "ESM", internal: "IAD" });
 // Fatura türleri: cariye etki yönü, stok yönü, UBL belge türü.
 // own: numarayı biz veririz (seri + yıl + sıra); değilse belge karşı tarafındır (alış faturası; müşterinin kestiği iade
 // faturası) ve numarası elle yazılır. send: e-Belge olarak biz göndeririz.

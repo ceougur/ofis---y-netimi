@@ -254,9 +254,9 @@ describe("2.5.0 Ç4 Defter Türü", () => {
       await server.close();
     }
     const { readFileSync } = await import("node:fs");
-    const source = readFileSync(new URL("../client/assets/admin.js", import.meta.url), "utf8");
+    const source = readFileSync(new URL("../server/lib/audit-catalog.mjs", import.meta.url), "utf8");
     for (const [type, label] of [["invoice.settings.updated", "Fatura Ayarları'nı değiştirdi"], ["office.report_header.updated", "Tabela Adı / Rapor ve Ekstre Başlığı'nı değiştirdi"], ["accounting.book_type.updated", "Defter Türü'nü değiştirdi"]]) {
-      assert.ok(source.includes(`"${type}": "${label}",`), `admin.js EVENT_LABELS: ${type} → ${label}`);
+      assert.ok(source.includes(`"${type}": "${label}",`), `audit-catalog.mjs: ${type} → ${label}`);
     }
   });
 

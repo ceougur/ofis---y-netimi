@@ -272,6 +272,9 @@ export async function startMockEdm({ serveWsdl = true, contract = {} } = {}) {
       respond(`<Unknown/>`);
     });
   });
+  // Boştaki bağlantıyı sahte sunucu kapatmaz (Node varsayılanı 5 sn): test süreci bir istek uçtayken bundan uzun donarsa istek kapanmış bağlantıya düşer, ECONNRESET alır
+  // (2.5.5 tam testi: T7, T9 "fetch failed"). Kopan bağlantı yalnız bilerek kurulur (resetOps, cut). Sınama: test/einvoice-mock-donma-257.test.mjs.
+  server.keepAliveTimeout = 0;
   await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
   const url = `http://127.0.0.1:${server.address().port}/EFaturaEDM21ea/EFaturaEDM.svc`;
   // Kullanıcı taslağı EDM portalından gönderdi (programın haberi yok).
@@ -280,5 +283,10 @@ export async function startMockEdm({ serveWsdl = true, contract = {} } = {}) {
     state.sent.push({ ...draft, fromDraft: true, portal: true });
     state.statuses.set(uuid, ["SEND - SUCCEED"]);
   };
-  return { url, state, sendFromPortal, close: () => new Promise(resolve => server.close(resolve)) };
+  // Kapanışta boştaki bağlantıları Node kapatır; o an yanıt bekleyen bağlantı yanıttan sonra eskisi gibi 5 sn içinde kapansın (süresiz açık kalıp kapanışı bekletmesin).
+  const close = () => new Promise(resolve => {
+    server.keepAliveTimeout = 5000;
+    server.close(resolve);
+  });
+  return { url, state, sendFromPortal, close };
 }

@@ -76,7 +76,7 @@ export async function runScenario({ seed, steps: stepCount = 45 }) {
   const pick = list => list[Math.floor(random() * list.length)];
   const root = mkdtempSync(path.join(tmpdir(), "destekofis-wa3hiz-"));
   const dataDir = path.join(root, "data");
-  const ctx = await startWa({ env: DEAD, dataDir, maxCompanies: 2, now: { time: START, fixed: true } });
+  const ctx = await startWa({ whatsappTimeoutMs: 800, env: DEAD, dataDir, maxCompanies: 2, now: { time: START, fixed: true } });
   const log = [];
   try {
     const queues = new Map();

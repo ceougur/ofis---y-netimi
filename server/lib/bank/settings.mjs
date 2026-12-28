@@ -282,7 +282,7 @@ function validate(sectionId, key, value, { accountOk = () => true, posOk = () =>
 /**
  * Banka ayarları servisi. accountOk(id): varsayılan tahsilat hesabı olabilir mi (etkin, TL, havale seçicisinde); posOk(id): etkin POS.
  */
-export function createBankSettings({ store, accountOk = () => false, posOk = () => false, laterOk = () => false }) {
+export function createBankSettings({ store, accountOk = () => false, posOk = () => false, nameOf = () => "", laterOk = () => false }) {
   const raw = () => {
     try {
       const value = JSON.parse(store.setting(SETTINGS_KEY, "") || "{}");
@@ -311,16 +311,39 @@ export function createBankSettings({ store, accountOk = () => false, posOk = () 
     }
     return out;
   }
+  /**
+   * Varsayılan hesap / POS pasife alınınca read() boş ("ilk açılan") döner. Kayıtlı seçim burada durur: { "account.defaultAccountId": { id, label } }. Ayarlar başka bir şey için
+   * kaydedilince silinmez, hesap yeniden etkinleşince geçerli olur; seçim ancak kullanıcı listeden başkasını seçince değişir.
+   */
+  function passiveDefaults() {
+    const stored = raw();
+    const out = {};
+    for (const section of SPEC) {
+      for (const [key, , item] of editable(section)) {
+        const id = ["account", "pos"].includes(item.type) ? stored?.[section.id]?.[key] : "";
+        if (typeof id === "string" && id && !(item.type === "account" ? accountOk(id) : posOk(id)) && nameOf(item.type, id)) out[`${section.id}.${key}`] = { id, label: nameOf(item.type, id) };
+      }
+    }
+    return out;
+  }
+  const withPassive = values => {
+    for (const [field, { id }] of Object.entries(passiveDefaults())) {
+      const [section, key] = field.split(".");
+      values[section][key] = id;
+    }
+    return values;
+  };
   /** Kısmi güncelleme: { bölüm: { anahtar: değer } }. Hepsi doğrulanır; biri hatalıysa hiçbiri yazılmaz. Dönüş: { previous, next }. */
   function update(values, userId = null) {
     if (!values || typeof values !== "object" || Array.isArray(values)) throw bad("Ayar değerleri tanınmadı.");
-    const previous = read();
+    const passive = passiveDefaults();
+    const previous = withPassive(read());
     const next = clone(previous);
     for (const [sectionId, items] of Object.entries(values)) {
       if (!SPEC.some(section => section.id === sectionId)) throw bad(`Tanınmayan ayar bölümü: ${sectionId}.`, { field: sectionId });
       if (!items || typeof items !== "object" || Array.isArray(items)) throw bad(`${sectionId} bölümü tanınmadı.`, { field: sectionId });
       for (const [key, value] of Object.entries(items)) {
-        const checked = validate(sectionId, key, value, { accountOk, posOk });
+        const checked = value && value === passive[`${sectionId}.${key}`]?.id ? value : validate(sectionId, key, value, { accountOk, posOk });
         // Gizli ayar değiştirilemez (aynı değeri yeniden göndermek serbest): ekranda yok, özelliği bu sürümde yok.
         if (hiddenSetting(sectionId, key) && !laterOk() && JSON.stringify(checked) !== JSON.stringify(previous[sectionId][key])) {
           const label = itemOf(sectionId, key)?.[1] || key;
@@ -340,7 +363,7 @@ export function createBankSettings({ store, accountOk = () => false, posOk = () 
   }
   /** Varsayılanlara Dön: { section } bir bölüm, { level } Temel ya da Gelişmiş, hiçbiri: tümü. */
   function reset({ section = "", level = "" } = {}, userId = null) {
-    const previous = read();
+    const previous = withPassive(read());
     const base = defaults();
     let targets;
     if (section) {
@@ -380,5 +403,5 @@ export function createBankSettings({ store, accountOk = () => false, posOk = () 
       })),
     }));
   }
-  return { read, update, reset, sections, defaults };
+  return { read, update, reset, sections, defaults, passiveDefaults };
 }

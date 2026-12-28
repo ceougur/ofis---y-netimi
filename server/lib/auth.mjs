@@ -2,6 +2,7 @@
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { isIP } from "node:net";
 import os from "node:os";
+import { traceRequest } from "./audit.mjs";
 import { HttpError, REMOTE_SESSION, clientIp, isRemoteRequest, parseCookies } from "./http.mjs";
 import { DEFAULT_ADMIN_PASSWORD } from "./config.mjs";
 import { DUMMY_HASH, hashPassword, passwordProblem, verifyPassword } from "./passwords.mjs";
@@ -118,7 +119,7 @@ export function createAuth({ store, config, audit, access = null }) {
       if (!remote?.userId) return null;
       const row = store.get(`SELECT ${USER_COLUMNS} FROM users u WHERE u.id = ?`, remote.userId);
       if (!row || !row.active || row.deleted_at) return null;
-      return resolve(row);
+      return traceRequest(resolve(row), clientIp(req, config.trustProxy));
     }
     const token = sessionToken(req);
     if (!token) return null;
@@ -128,7 +129,7 @@ export function createAuth({ store, config, audit, access = null }) {
       hashToken(token),
     );
     if (!row || !row.active || row.deleted_at || new Date(row.expires_at) <= new Date()) return null;
-    return resolve(row);
+    return traceRequest(resolve(row), clientIp(req, config.trustProxy));
   }
 
   function startSession(res, userId) {

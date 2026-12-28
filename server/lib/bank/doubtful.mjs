@@ -21,6 +21,8 @@ import { createAccountLines } from "../account-lines.mjs";
 import { accountLedger, waivesSql } from "../accounts.mjs";
 import { doubtfulBefore } from "../obligation-queue.mjs";
 import { DEVIR_YEARS_KEY, devirYearsOfSetting } from "../devir/archives.mjs";
+import { withArchiveDb } from "../devir/archive-invoices.mjs";
+import { hasHistory, readHistory } from "../devir/history.mjs";
 
 export const DOUBTFUL_TABLES = Object.freeze(["doubtful_receivables", "doubtful_provisions"]);
 export const DOUBTFUL_TYPES = Object.freeze(new Set(["doubtful_take", "doubtful_release", "doubtful_provision", "doubtful_writeoff"]));
@@ -690,7 +692,7 @@ export function doubtfulProblems(store, { parties = null } = {}) {
     if (record.status === "released" && record.closeEventId) {
       const close = header(record.closeEventId);
       // Önceki güne düşen geriye tarihli tahsilat tolerans dışıdır (yargıç G).
-      if (close && !releaseHolds(close.tryMinor, s)) fail(`${record.id}:close-amount`, `${tag}: Şüpheliden Çıkar başlığı ${tl(close.tryMinor)}, yevmiyedeki çıkarılan ${tl(s.released)} (çıkarma gününden önceye düşen tahsilat kalanı değiştirirdi); tahsilatı çıkarma gününden sonraya yazın ya da kaydı silip yeniden alın`);
+      if (close && !releaseHolds(close.tryMinor, s)) fail(`${record.id}:close-amount`, `${tag}: Şüpheliden Çıkar başlığı ${tl(close.tryMinor)}, yevmiyedeki çıkarılan ${tl(s.released)} (çıkarma gününden önceye düşen tahsilat kalanı değiştirirdi); tahsilatı çıkarma gününden sonraya yazın ya da kaydı silip yeniden alın`, { release: { party: record.party, date: record.closedDate, minor: Number(close.tryMinor) || 0, leftMinor: s.released } });
     }
   }
   for (const [key, hit] of derived.allocations) {
@@ -884,6 +886,30 @@ export function ledgerBalanceMinor(store, party) {
   for (const line of ledger) sum += Math.round((Number(line.debit) || 0) * 100) - Math.round((Number(line.credit) || 0) * 100);
   return sum;
 }
+// Devredilmiş yılların arşivleri (server/app.mjs bağlar: devir-archives closedArchives) ve her arşivin Değersiz satırları: Map(cari → [{ recordId, date, minor }]). Arşiv başına bir kez okunur; Devri
+// Yenile arşivi yeni çalışma kimliğiyle yazar.
+const archivesOf = new WeakMap();
+export const bindArchives = (store, list) => archivesOf.set(store, { list, read: new Map() });
+function archivedWriteOffs(store, party) {
+  const { list, read } = archivesOf.get(store) || {};
+  return (list?.() || []).toReversed().flatMap(({ file, runId }) => {
+    const key = `${file}|${runId}`;
+    if (!read.has(key)) {
+      const rows = withArchiveDb(file, db => db.all("SELECT account_id AS party, source_id AS recordId, date, CAST(ROUND(amount * 100) AS INTEGER) AS minor FROM account_entries WHERE source = 'doubtful' AND kind = 'credit' ORDER BY created_at, rowid"));
+      if (!rows) return []; // okunamayan arşiv saklanmaz: sonraki istekte yeniden denenir
+      const parties = new Map();
+      for (const { party: id, ...line } of rows) parties.set(id, [...(parties.get(id) || []), line]);
+      read.set(key, parties);
+    }
+    return read.get(key).get(party) || [];
+  });
+}
+/** Carinin devredilmiş yıllarda yazılmış Değersiz satırları: devrin geçmişinden; geçmişi olmayan yılda (Sadece Bakiyeyi Aktar, 2.5.4 ve öncesi) arşivden. */
+export function pastWriteOffs(store, party) {
+  const history = hasHistory(store) ? readHistory(store, party, { tolerant: true }) : null;
+  const lines = (history?.lines || []).filter(line => line.origin === "doubtful" && line.credit > 0).map(line => ({ recordId: line.sourceId, date: line.date, minor: Math.round(line.credit * 100) }));
+  return lines.length || (history && !history.lines.some(line => String(line.id).startsWith("devir-"))) ? lines : archivedWriteOffs(store, party);
+}
 /**
  * 2.5.1 M2 tur 2 — S-DKM2-2 = A (dar kontrol DK-M2 ORTA-2; 27.11 23:47 UTC KULLANICI KARARIYLA ÖNERİ UYGULANDI — 20:26 yetkisi, AYNEN: "bir süre ekran başında olmayacağım. sorularına baş mimar
  * önerilerini uygula"): "Değersiz Alacak yazıldıktan sonra faturanın iptali ya da iadesi cariyi eksiye düşürüyorsa … A (ÖNERİ): iptal de iade de reddedilsin — ileti 'önce Değersiz Alacak satırını
@@ -894,25 +920,26 @@ export function ledgerBalanceMinor(store, party) {
  * eksiye götüren iptal / iade her durumda ret; ileti nedeni iki duruma göre anlatır.
  * 2.5.1 M2 tur 3 — S-M2T2-2 = A (aynı karar anı; AYNEN: "Değersiz Alacak'tan sonra fatura TUTARI Düzenle ile düşürülürse (2.900 → 100)? A (ÖNERİ): iade gibi reddedilsin (S241 = A ile
  * tutarlı) — bakiye 423,55 kalır."): borç yönlü belgenin (satış faturası, SMM, alıştan iade) Düzenle'si tutarı düşürüyorsa (ya da cari değişiyorsa) editInvoice aynı denetimi action "edit" ile çağırır.
- * Değersiz satırı olmayan caride hiçbir şey okunmaz (null).
+ * Değersiz satırı olmayan caride hiçbir şey okunmaz (null). Satır devredilmiş yıldaysa pastWriteOffs okur: devirli dosya devredilmemiş dosyayla aynı işlemi reddeder (S-KD3-3 = a).
  */
 // kind (2.5.1 M2 tur 5): cari hareketinin türü ("debt" | "out" | "credit") ya da "pos-refund" — iletinin sözcüğü (SK-64: işlemin kendi adıyla).
 export function writeOffBalanceGuard(store, party, { action = "cancel", kind = "" } = {}) {
   if (!party || !hasTable(store, "account_entries")) return null;
   const ownLines = () => store.all("SELECT id, source_id AS recordId, date, CAST(ROUND(amount * 100) AS INTEGER) AS minor FROM account_entries WHERE account_id = ? AND source = 'doubtful' AND kind = 'credit' ORDER BY created_at, rowid", party);
-  if (!ownLines().length) return null;
+  const pastLines = ownLines().length ? [] : pastWriteOffs(store, party);
+  if (!pastLines.length && !ownLines().length) return null;
   const before = ledgerBalanceMinor(store, party);
   return {
     before,
     check() {
-      const lines = ownLines();
+      const lines = pastLines.length ? pastLines : ownLines();
       if (!lines.length) return;
       const after = ledgerBalanceMinor(store, party);
       const total = lines.reduce((sum, line) => sum + line.minor, 0);
       // S-M2T2-1 = A: "Değersiz olmasaydı eksi olmazdı" koşulu yok — eksiye götüren her iptal / iade / tutar düşürme ret.
       if (!(after < before && after < 0)) return;
       const last = lines[lines.length - 1];
-      const room = writeOffRoomAfter(store, party, last);
+      const room = pastLines.length ? 0 : writeOffRoomAfter(store, party, last);
       const words = {
         cancel: { what: "Fatura iptal edilemez", act: "iptalden", by: "bu fatura olmasaydı", then: "faturayı iptal edin", op: "iptal" },
         return: { what: "İade faturası kaydedilemez", act: "iadeden", by: "bu iadeyle", then: "iadeyi kaydedin", op: "iade" },
@@ -938,6 +965,28 @@ export function writeOffBalanceGuard(store, party, { action = "cancel", kind = "
         "plan-distribute": { what: "Otomatik Dağıt kaydedilemez", act: "dağıtımdan", by: "bu dağıtımla", then: "Otomatik Dağıt'ı yeniden yapın", op: "taksit kartının toplamının düşürülmesi" },
       }[kind && kind !== "debt" ? `${action}:${kind}` : action] || { what: "İşlem kaydedilemez", act: "işlemden", by: "bu işlemle", then: "işlemi yeniden deneyin", op: "işlem" };
       const many = lines.length > 1 ? ` (carinin ${lines.length} Değersiz Alacak satırı, toplam ${tl(total)})` : "";
+      if (pastLines.length) {
+        const { year, renewable, lastYear } = archiveOfLine(store, last.date);
+        // Son devirden önceki yıl yenilenemez (yenile:son-devir-degil): yol, düzeltme kaydıdır. Borç Yaz ile Değersiz'i aşan kısım carinin gerçek alacağıdır; Alacak Yaz ile geri verilir.
+        const extra = -after - total;
+        // Tamamı değersiz yazılmış kayıt yeni yıla taşınmamıştır: yalnız satır silinirse kayıt yeniden açılır ve yenileme bitmez (yenile:tasinan-kalem). Yeni yılda duran kayıt silinirse de bitmez.
+        const carried = lines.map(line => Boolean(store.get("SELECT 1 AS found FROM doubtful_receivables WHERE id = ?", line.recordId || "")));
+        const drop = carried.every(Boolean)
+          ? `Değersiz Alacak satırını silsin (${WRITEOFF_FIX_WHERE})`
+          : `Değersiz Alacak satırını (${WRITEOFF_FIX_WHERE}), ardından ${carried.some(Boolean) ? "yeni yılda görünmeyen (tamamı değersiz yazılmış)" : "aynı"} şüpheli alacak kaydını silsin (kaydın satırındaki × düğmesi)`;
+        const fix = renewable
+          ? `yönetici Yönetim › Yıl Sonu Devri'nde Devri Yenile ile ${year} yılını açıp ${drop} ve yenilemeyi bitirsin, sonra ${words.then}${carried.every(Boolean) ? "" : "; kalan alacak hâlâ şüpheliyse yeniden Şüpheliye Alın"}`
+          : `${year} yılının devri artık yenilenemez (son devir ${lastYear} yılına ait), düzeltme kaydı girin: önce cari kartında Borç Yaz ile ${tl(-after)} yazın, sonra ${words.then}` +
+            (extra > 0 ? `; ardından Alacak Yaz ile ${tl(extra)} yazıp çıkan soruyu onaylayın (carinin ${tl(extra)} alacağı kalır)` : "") +
+            // Önceki Borç Yaz'lardan hangisinin düzeltme olduğu kayıttan bilinemez: parça parça iadede toplam sınırı kullanıcıya söylenir, yoksa Değersiz'i aşan alacağı kaybolurdu.
+            `. Daha önce de düzeltme yazdıysanız Borç Yaz düzeltmelerinin toplamı Değersiz Alacak tutarını (${tl(total)}) aşmaz: aşan kısmın henüz yazmadığınız bölümünü ${words.act} sonra Alacak Yaz ile yazın`;
+        throw new HttpError(
+          409,
+          `${words.what}: bu carinin ${dayText(last.date)} tarihli ${tl(last.minor)} Değersiz Alacak satırı${many} devredilmiş yılda (${year} arşivinde); ${words.act} sonra cari ${tl(-after)} alacaklı (eksi bakiye) olurdu. ` +
+            `Değersiz Alacak satırı olan caride ${words.op} cariyi alacaklıya götüremez. Ne yapmalı: ${fix}. Hiçbir şey kaydedilmedi.`,
+          { code: "doubtful-writeoff-balance", balanceMinor: after, writeOffMinor: total, limitMinor: 0, date: last.date, year },
+        );
+      }
       const could = room > 0 ? `${words.by} o kayda en çok ${tl(room)} Değersiz Alacak yazılabilirdi` : `${words.by} o kayda Değersiz Alacak yazılamazdı`;
       // Neden: Değersiz yüzünden eksi (tur 2 cümlesi AYNEN) ya da Değersiz olmadan da eksi (S-M2T2-1 = A — Değersiz satırı silinse de cari alacaklı kalırdı).
       const why = after + total >= 0
@@ -961,6 +1010,13 @@ export function writeOffBalanceGuard(store, party, { action = "cancel", kind = "
       );
     },
   };
+}
+/** Devredilmiş yıldaki satırın arşiv yılı; o yılın devri yenilenebilir mi (yalnız son devir; Devri Yenile oturumunda son devir oturumun yılıdır). */
+function archiveOfLine(store, date) {
+  const years = devirYearsOfSetting(store.get("SELECT value FROM settings WHERE key = ?", DEVIR_YEARS_KEY)?.value ?? "").sort((a, b) => (a.cutoff < b.cutoff ? -1 : 1));
+  const year = years.find(row => row.cutoff >= date)?.year || date.slice(0, 4);
+  const lastYear = store.renewYear || years.at(-1)?.year || year;
+  return { year, lastYear, renewable: year === lastYear };
 }
 const WRITEOFF_FIX_WHERE = "cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi";
 /**
@@ -1407,8 +1463,9 @@ export function createDoubtful({ store, bank, period, now, accounts, trash = nul
     if (kind === "provision" || kind === "provision-left") return { text: `${label} karşılığı kalan tutarı aşardı`, fix: "o kaydı" };
     return null;
   };
-  const assertNoConflict = (party, what, verb = "silinemez") => {
-    const problems = doubtfulProblems(store, { parties: [party] });
+  // known: işlemden önce de bozuk olan kayıtların anahtarları (Değersiz satırı silinirken); yalnız işlemin bozduğu engeller.
+  const assertNoConflict = (party, what, verb = "silinemez", known = null) => {
+    const problems = doubtfulProblems(store, { parties: [party] }).filter(item => !known?.has(item.key));
     if (!problems.length) return;
     const reasons = [...new Map(problems.map(item => conflictReason(item.key, verb)).filter(Boolean).map(item => [item.text, item])).values()];
     // Değersiz Alacak nedenli ret (S-DKM2-3 = C): dört parçalı ileti — ne oldu / neden / ne yapmalı / nereye; öbür nedenler eskisi gibi.
@@ -1459,10 +1516,11 @@ export function createDoubtful({ store, bank, period, now, accounts, trash = nul
     if (!entry) throw new HttpError(404, "Değersiz Alacak satırı bulunamadı.", { code: "doubtful-writeoff-missing" });
     period.assertOpen(entry.date, "Değersiz Alacak satırı");
     const head = store.get("SELECT id FROM fin_events WHERE type = 'doubtful_writeoff' AND src_table = 'account_entries' AND src_id = ? AND status = 'active'", entry.id);
+    const known = new Set(doubtfulProblems(store, { parties: [record.party] }).map(item => item.key));
     accounts().doubtfulEntry.remove(entry.id);
     setEventStatus(ctx, head?.id, "cancelled", user);
     const payload = { kind: "writeoff", id: entry.id, recordId: record.id, accountId: record.party, accountName: record.accountName, date: entry.date, amountMinor: toMinor(Number(entry.amount) || 0), entry, eventId: head?.id || "" };
-    assertNoConflict(record.party, "Değersiz Alacak satırı");
+    assertNoConflict(record.party, "Değersiz Alacak satırı", "silinemez", known);
     trash?.add({ kind: "doubtful-writeoff", ref: entry.id, title: record.accountName, detail: `Değersiz alacak ${tl(payload.amountMinor)} · ${dayText(entry.date)}`, payload, user });
     return { writeOff: payload };
   }

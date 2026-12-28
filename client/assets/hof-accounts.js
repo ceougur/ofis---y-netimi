@@ -581,7 +581,7 @@
       return `<small class="hof-muted" data-lock-cut="${esc(line.id)}">Bu ${line.kind === "out" ? "ödemenin" : "tahsilatın"} ${esc(money(cut))} tutarındaki kısmı, ${closed} kilitli dönemde kapandığı için vadesi en önce gelen açık borca gitti.</small>`;
     };
     const ledgerRow = line => `<tr class="is-${esc(line.kind)}"><td>${esc(HOF.formatDate(line.date))}</td><td><b>${esc(line.label)}${line.method ? ` <span class="hof-method-tag is-${esc(line.method)}"${entryById.get(line.id)?.cardRefund === true ? " data-card-refund" : ""}>${esc(HOF.methodLabel(line.method, line.kind === "in" || line.kind === "out" ? line.kind : "", { cardRefund: entryById.get(line.id)?.cardRefund === true }))}</span>` : ""}${line.receiptNo ? ` <span class="hof-plan-receipt">Makbuz ${esc(line.receiptNo)}</span>` : ""}${line.invoiceId && line.origin === "account" ? ` <a href="#" class="hof-plan-receipt" data-open-invoice="${esc(line.invoiceId)}" title="Bu kayıt seçilen faturayı kapatır">Faturaya Bağlı</a>` : ""}${line.refundOf && line.origin === "account" ? ` <span class="hof-plan-receipt" data-refund-of="${esc(line.refundOf)}" title="${esc(`Geri ödenen iade: ${entryById.get(line.id)?.refundLabel || "iade"}`)}">İadeye Bağlı</span>` : ""}${line.doubtfulNormal ? ` <span class="hof-plan-receipt" data-doubtful-normal title="Şüpheli alacaktan düşmedi; normal cari hesaba (120) işlendi">Normal Cariye İşlendi</span>` : entryById.get(line.id)?.doubtfulNormalPart > 0 ? ` <span class="hof-plan-receipt" data-doubtful-normal-part title="${esc(`Tahsilatın ${money(entryById.get(line.id).doubtfulNormalPart)} tutarı normal cari hesaba (120) işlendi; kalanı faturanın şüpheli alacaktaki payından (128) düştü`)}">Kısmen Normal Cariye İşlendi (${esc(money(entryById.get(line.id).doubtfulNormalPart))})</span>` : ""}</b>${line.note ? `<small>${esc(line.note)}</small>` : ""}${dueNote(line)}${lockCutNote(line)}</td><td class="num">${line.debit ? esc(money(line.debit)) : ""}</td><td class="num">${line.credit ? esc(money(line.credit)) : ""}</td><td class="num">${balanceHtml(line.balance)}</td><td class="hof-cash-actions">${lineActions(line)}</td></tr>`;
-    const planRow = plan => `<tr data-open-plan="${esc(plan.id)}" tabindex="0" class="is-${esc(plan.state)}"><td class="hof-plan-no">${esc(plan.refNo || "")}</td><td><b>${esc(plan.name)}</b><small>${plan.itemCount ? `${plan.itemCount} taksit` : "Taksit kurulmadı"}${plan.next ? ` · sıradaki ${esc(HOF.formatDate(plan.next.dueDate))}` : ""}</small></td><td class="num">${esc(money(plan.totals.total))}</td><td class="num hof-cash-in">${esc(money(plan.totals.paid))}</td><td class="num${plan.totals.remaining > 0 ? " hof-cash-out" : ""}">${esc(money(plan.totals.remaining))}</td><td>${plan.status === "closed" ? '<span class="hof-plan-badge is-muted">Kapalı</span>' : plan.state === "overdue" ? `<span class="hof-plan-badge is-late">${plan.totals.overdueCount} taksit gecikti</span>` : plan.state === "done" ? '<span class="hof-plan-badge is-done">Tamamlandı</span>' : '<span class="hof-plan-badge is-info">Devam Ediyor</span>'}</td></tr>`;
+    const planRow = plan => `<tr data-open-plan="${esc(plan.id)}" tabindex="0" class="is-${esc(plan.state)}"><td class="hof-plan-no">${esc(plan.refNo || "")}</td><td><b>${esc(plan.name)}</b><small>${plan.itemCount ? `${plan.itemCount} taksit` : plan.returnedAll ? "Faturanın tamamı iade edildi" : "Taksit kurulmadı"}${plan.next ? ` · sıradaki ${esc(HOF.formatDate(plan.next.dueDate))}` : ""}</small></td><td class="num">${esc(money(plan.totals.total))}</td><td class="num hof-cash-in">${esc(money(plan.totals.paid))}</td><td class="num${plan.totals.remaining > 0 ? " hof-cash-out" : ""}">${esc(money(plan.totals.remaining))}</td><td>${plan.status === "closed" ? '<span class="hof-plan-badge is-muted">Kapalı</span>' : plan.state === "overdue" ? `<span class="hof-plan-badge is-late">${plan.totals.overdueCount} taksit gecikti</span>` : plan.returnedAll && plan.state === "done" ? '<span class="hof-plan-badge is-muted">İade Edildi</span>' : plan.state === "done" ? '<span class="hof-plan-badge is-done">Tamamlandı</span>' : '<span class="hof-plan-badge is-info">Devam Ediyor</span>'}</td></tr>`;
     const caseCell = account.caseKey
       ? account.caseSource && HOF.datasetKey && account.caseSource !== HOF.datasetKey
         ? `${esc(account.caseTitle || account.caseKey)} <small class="hof-muted">· başka sayfada</small>`
@@ -646,8 +646,7 @@
       // 2.5.5: devredilmiş dosyada geçen yılın açık faturası bu listede değil, Hareketler'deki devir satırındadır.
       const carried = account.ledger.some(line => /^devir-\d{4}-kalem-inv:/.test(line.id));
       // Ödenmiş, taksitlendirilmiş ya da tamamı şüpheliye alınmış faturanın devir satırı yoktur: "faturası yok" denmez, yeri söylenir.
-      const closedYear = !data.invoices.length && !carried && Boolean(await HOF.devirArsiv?.taban?.());
-      if (ticket !== invoiceTicket || !slot.isConnected) return;
+      const closedYear = !data.invoices.length && !carried && Boolean(data.devirBase);
       slot.innerHTML = data.invoices.length
         ? `<table class="hof-table hof-cash-table"><thead><tr><th>Tarih</th><th>No</th><th>Tür</th><th>Durum</th><th class="num">Tutar</th><th class="num">Açık</th></tr></thead><tbody>${data.invoices
             .map(doc => `<tr data-open-invoice="${esc(doc.id)}" tabindex="0" class="${doc.status === "cancelled" ? "is-muted" : ""}"><td>${esc(HOF.formatDate(doc.issueDate))}</td><td><b>${esc(doc.displayNo || "Taslak")}</b></td><td>${esc(doc.kindLabel)}</td><td>${esc(doc.status === "issued" ? doc.payStateLabel : doc.statusLabel)}</td><td class="num">${esc(money(doc.tryPayable))}</td><td class="num">${doc.status === "issued" && doc.open > 0.004 ? esc(money(doc.open)) : "—"}</td></tr>`)
@@ -1290,9 +1289,11 @@
     const owes = balance > 0.005;
     // Cariden alınmış, geri verilmemiş para açık borç sayılmaz (S-255-37 = A): işaretli ödeme onu kapatmaz, işaretsiz ödeme kapatır. received: ödeme günündeki tutarı (yeni ödemede).
     let received = 0;
-    // Düzelt'te kutusu yeni işaretlenen ödeme: kaydedince yazılacak gider sunucudan ({ key, expense, received }; key: sorulan tarih ve tutar). Yanıt yoksa cümle tutar söylemez.
+    // Düzelt'te kutusu yeni işaretlenen ödeme: kaydedince yazılacak gider sunucudan ({ key, expense, received, returned }; key: sorulan tarih ve tutar). Yanıt yoksa cümle tutar söylemez.
     let preview = null;
     const previewKey = data => `${data.date}|${formAmount(data.amount)}`;
+    // Gideri olmayan ödemenin yalnız bir kısmı sonradan alınan parayla döndüyse kalanı açık borcu kapatmıştır.
+    const withDebt = amount => (preview.returned < amount ? "açık borcunuzla ve " : "");
     let covered = false;
     let defaultTouched = false;
     let onSync = () => {};
@@ -1329,7 +1330,8 @@
         return amount > marked.open ? `Ödemenin ${tlText(marked.open)}'si açık borcu kapattı; kalan ${tlText(amount - marked.open)} gider karşılığıdır.` : "Ödemenin tamamı açık borcu kapatır; gider karşılığı yazılmaz.";
       }
       if (preview?.key !== previewKey(data) || typeof preview.expense !== "number") return "Açık borcunuzu aşan kısım gider karşılığı yazılır.";
-      if (!(preview.expense > 0)) return "Bu ödeme açık borcu kapatmış; gider karşılığı yazılmaz.";
+      // returned: kapanan şey borç değil, ödemeden sonra bu cariden alınan paradır (tamamı ya da bir kısmı).
+      if (!(preview.expense > 0)) return `${preview.returned > 0 ? `Ödeme, ${withDebt(amount)}bu cariden sonradan aldığınız parayla kapanmış` : "Bu ödeme açık borcu kapatmış"}; gider karşılığı yazılmaz.`;
       return `Ödemenin ${tlText(preview.expense)}'si gider karşılığı yazılır${preview.received > 0 ? `; bu cariden aldığınız ${tlText(preview.received)} borcunuz olarak kalır` : ""}.`;
     };
     const lines = (data, open) =>
@@ -1397,7 +1399,7 @@
           const mine = (preview = { key });
           try {
             const result = await HOF.api(`/api/workspace/accounts/${encodeURIComponent(account.id)}/open-payable?date=${encodeURIComponent(data.date)}&payment=${encodeURIComponent(entry.id)}&amount=${formAmount(data.amount)}`);
-            Object.assign(mine, { expense: Number(result.expense) || 0, received: Number(result.received) || 0 });
+            Object.assign(mine, { expense: Number(result.expense) || 0, received: Number(result.received) || 0, returned: Number(result.returned) || 0 });
           } catch {
             return; // okunamadı: cümle tutar söylemez, kayıt engellenmez
           }
@@ -1441,7 +1443,7 @@
         // Düzelt'te karşılık değişmediyse genel bildirim (bakiye) yazılır.
         if (!written || (marked && Math.round(written.amount * 100) === Math.round(marked.amount * 100))) return "";
         if (marked) return `Hareket düzeltildi; gider karşılığı ${written.amount > 0 ? `${tlText(written.amount)} oldu` : "silindi"}.`;
-        return `${entry ? "Hareket düzeltildi" : "Ödeme kaydedildi"}; ${written.amount > 0 ? `${tlText(written.amount)} gider karşılığı yazıldı.` : "açık borcu kapattı, gider karşılığı yazılmadı."}`;
+        return `${entry ? "Hareket düzeltildi" : "Ödeme kaydedildi"}; ${written.amount > 0 ? `${tlText(written.amount)} gider karşılığı yazıldı.` : `${entry && preview?.returned > 0 ? `ödeme ${withDebt(written.open)}sonradan aldığınız parayla kapanmış` : "açık borcu kapattı"}, gider karşılığı yazılmadı.`}`;
       },
     };
   }
@@ -1860,6 +1862,7 @@
     let suggested = first ? (first.offerMinor > 0 ? amountText(first.offerMinor) : "") : amountText(record.remainingMinor);
     let ticket = 0;
     let settleVat = async () => {}; // yanlış tarih yüzünden kalkan işaret, tarih düzeltilip beklemeden Kaydet'e basılınca da karara bağlanır (S-255-40)
+    let lostVat = () => ""; // kullanıcının işareti program tarafından kaldırılmış ve geri gelmemişse nedeni: onay KDV'siz açılırken söylenir
     const quoteOf = (date, amount) => HOF.api(doubtfulUrl(account.id, `/${encodeURIComponent(record.id)}/write-off?date=${encodeURIComponent(date)}${amount ? `&amount=${encodeURIComponent(amount)}` : ""}`));
     HOF.formModal({
       title: "Değersiz Alacak Yaz",
@@ -1886,20 +1889,27 @@
         let shown = { date: today, amount: "" };
         let marked = null;
         let droppedByDate = false;
+        let dropped = ""; // programın kaldırdığı işaretin nedeni; işaret geri gelince ya da kullanıcı kutuya dokununca boşalır
+        lostVat = () => (dropped && !vatBox.disabled ? `işaret kalktı (${dropped.replace(/\.$/, "")}); pay için kutuyu yeniden işaretleyin.` : dropped);
         vatBox.addEventListener("change", () => {
           marked = vatBox.checked ? shown : null;
           droppedByDate = false;
+          dropped = "";
         });
         const showVat = (minor, message, at = shown, typing = false) => {
           shown = at;
           vatBox.disabled = !(minor > 0) && !(typing && vatBox.checked);
           if (vatBox.disabled) {
             if (vatBox.checked) droppedByDate = Boolean(marked) && at.date !== marked.date && at.amount === marked.amount;
+            if (vatBox.checked || dropped) dropped = message;
             vatBox.checked = false;
           } else if (minor > 0) {
             if (droppedByDate) vatBox.checked = true;
             droppedByDate = false;
-            if (vatBox.checked) marked = at;
+            if (vatBox.checked) {
+              marked = at;
+              dropped = "";
+            }
           }
           vatText.textContent = message;
         };
@@ -1970,7 +1980,8 @@
           if (!(quote.vatShareMinor > 0)) throw new Error(quote.vatShareWhy);
           vat = `KDV payı ${tlText(quote.vatShareMinor / 100)}`;
         }
-        const go = await HOF.confirm({ title: "Değersiz Alacak Yaz", message: `${String(data.amount).trim()} ₺ değersiz alacak yazılacak${vat ? ` · ${vat} İndirilecek KDV'ye alınacak` : ""}: ${account.name} carisinin bakiyesi o tutar kadar kapanır, ${vat ? "KDV payı dışındaki kısım" : "tutar"} gider olarak defterde kalır. Kayıt sonra silinirse ${HOF.trashHint()} Devam edilsin mi?`, confirmLabel: "Değersiz Alacak Yaz", danger: true });
+        const lost = vat ? "" : lostVat();
+        const go = await HOF.confirm({ title: "Değersiz Alacak Yaz", message: `${String(data.amount).trim()} ₺ değersiz alacak yazılacak${vat ? ` · ${vat} İndirilecek KDV'ye alınacak` : ""}: ${account.name} carisinin bakiyesi o tutar kadar kapanır, ${vat ? "KDV payı dışındaki kısım" : "tutar"} gider olarak defterde kalır.${lost ? ` İşaretlediğiniz KDV payı yazılmayacak: ${lost}` : ""} Kayıt sonra silinirse ${HOF.trashHint()} Devam edilsin mi?`, confirmLabel: "Değersiz Alacak Yaz", danger: true });
         if (!go) {
           const error = dialog?.dialog?.querySelector(".hof-form-error");
           if (error) error.textContent = "Kaydedilmedi: değersiz alacak yazımı onaylanmadı.";

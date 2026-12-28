@@ -736,6 +736,7 @@
       modifyNumber: modify?.number || "",
       // 2.5.0 S235 = B: faturanın KENDİ taksit kartı kapatılmışsa (Kartı Kapat) Düzenle onayı kartın yeniden açılacağını / kaldırılacağını söyler (davranış değişmez).
       modifyPlanClosed: Boolean(modify?.plan && modify.plan.status === "closed"),
+      modifyPayable: modify?.tryPayable,
       // 2.7: Düzenle'de kaydedilmiş peşin satırların hesaplardaki etkisi (bakiyede zaten var).
       payOriginal: modify ? payOriginalOf(modify) : null,
       // 2.4.4 (uzman UX10): ilk çizimde odak formun başlangıç alanına (focusFormStart); sonraki yeniden çizimler odağı oynatmaz.
@@ -744,6 +745,7 @@
     // 2.5.4 (BM-254-MS-UX): kaydedilmiş açık hesaplı belgenin vadesi belgenin kendisindedir, ödeme bölümünün kaydında yok — kutu boş geliyor, kaydedince vade sessizce fatura tarihine (ya da carinin vade gününe)
     // dönüyordu. Vadesi fatura tarihiyle aynıysa tarih ileri alınınca vade geride kalıp kaydı durdurmasın diye kutu tarihi izler.
     if (modify?.payment?.mode === "open" && modify.dueDate) Object.assign(form.pay, { dueDate: modify.dueDate, dueFollows: modify.dueDate === modify.issueDate });
+    form.modifyPlanBefore = form.modifyPlanClosed ? planKeyOf(form) : "";
     view.form = form;
     setMode("form");
     if (draft?.originalId) return attachOriginal(draft.originalId, { keepLines: true, excludeReturn: form.modifyId });
@@ -1937,6 +1939,14 @@
     dueDate: dueOf(form),
     installments: { count: form.pay.installments.count, firstDue: firstDueOf(form), everyMonths: form.pay.installments.everyMonths },
   });
+  // Kapatılmış kartın kapalı kalma ölçüsü (S-256-4; sunucuda ownPlanToKeep): tarih, müşteri, peşin alınan ve ödeme planı; belgenin tutarı kaydederken ayrıca karşılaştırılır.
+  const planKeyOf = form => {
+    const { cash, cheques, rest, installments } = payBody(form);
+    const paid = [...cash, ...cheques].reduce((sum, item) => sum + Math.round(amountNum(item.amount) * 100), 0);
+    return JSON.stringify([form.issueDate, form.account?.id || "", rest, Number(installments.count) || 0, installments.firstDue, Number(installments.everyMonths) || 1, paid]);
+  };
+  // Tutar sunucudaki gibi TL karşılığıyla: dövizli faturada yalnız kur değişse de kart yeniden kurulur.
+  const closedPlanStays = (form, calc) => Boolean(form.modifyPlanClosed) && planKeyOf(form) === form.modifyPlanBefore && Math.abs(Number(calc.try.payable) - Number(form.modifyPayable)) < 0.005;
   function scheduleCalc(delay = 300) {
     clearTimeout(calcTimer);
     calcPending = true;
@@ -2659,7 +2669,9 @@
         const sendText = held ? ` ${held.text}` : eSend === "later" ? " Belge Gönderilecekler'de bekler; e-Belge numarası entegratöre gönderilirken verilir." : eSend === "now" ? " Belge kaydedilir kaydedilmez entegratöre (e-Belge) gönderilir." : "";
         if (form.modifyId) {
           // 2.5.0 S235 = B (docs/erp/C7B-FATURA-TASARIM.md §18.4): kapatılmış kendi taksit kartı — Düzenle yeni ödeme planı kurar (kart açılır) ya da kartı kaldırır; onay bunu söyler.
-          const closedPlanText = form.modifyPlanClosed ? (form.pay.rest === "installments" ? " Bu faturanın kapatılmış taksit kartı yeniden açılır; kalan borç yeni ödeme planına girer." : " Bu faturanın kapatılmış taksit kartı kaldırılır; kalan borç faturanın vadesiyle açık hesapta izlenir.") : "";
+          // 2.5.7 (S-256-4): tutar, tarih, müşteri ve plan aynıysa kart kapalı kalır; değiştiyse elle verilen vade ve açıklamalar gider.
+          const sameClosed = closedPlanStays(form, c);
+          const closedPlanText = sameClosed ? " Bu faturanın kapatılmış taksit kartı kapalı kalır; taksitlerin vadeleri ve açıklamaları değişmez." : form.modifyPlanClosed ? (form.pay.rest === "installments" ? " Bu faturanın kapatılmış taksit kartı yeniden açılır; kalan borç yeni ödeme planına girer, taksitlere elle verdiğiniz vade ve açıklamalar silinir." : " Bu faturanın kapatılmış taksit kartı kaldırılır; kalan borç faturanın vadesiyle açık hesapta izlenir.") : "";
           const sure = await HOF.confirm({
             title: "Değişiklikler Kaydedilsin mi?",
             message: `${form.modifyNumber} numaralı ${kindLabel(form.kind).toLocaleLowerCase("tr-TR")} yeni haliyle kaydedilecek: ${curMoney(c.totals.payable, c.currency)} (${who}). Eski stok, cari, Kasa, taksit ve çek/senet kayıtları geri alınır, yenileri yazılır; numara değişmez. Değişiklik işlem geçmişine yazılır.${closedPlanText}${stocklessText}`,
@@ -2806,7 +2818,8 @@
     });
     // v2.0.23: taksitli fatura kendi taksit kartıyla kapanır; mahsup edilmez (sunucu da reddeder).
     const canOffset = doc.canManage && doc.open > 0.004 && !doc.planId;
-    const hint = doc.planId ? " Taksitli fatura kendi taksit kartıyla kapanır; tahsilat taksit kartından girilir." : sideOf(doc.kind) === "sale" ? " Aynı cariye kesilen alış faturası ve Alacak Yaz satırı kendiliğinden ödeme sayılmaz; karşılıklı kapama için Mahsup Et." : " Aynı cariye kesilen satış faturası ve Borç Yaz satırı kendiliğinden ödeme sayılmaz; karşılıklı kapama için Mahsup Et.";
+    // Düğme yoksa "Mahsup Et" denmez: Mevcut Borç kartının içindeki faturanın açığı karttadır, taksitlerinden kapanır.
+    const hint = doc.planId ? " Taksitli fatura kendi taksit kartıyla kapanır; tahsilat taksit kartından girilir." : !canOffset ? (doc.inPlan > 0.004 ? " Bu fatura taksit kartının içinde; kartın taksitlerinden kapanır." : "") : sideOf(doc.kind) === "sale" ? " Aynı cariye kesilen alış faturası ve Alacak Yaz satırı kendiliğinden ödeme sayılmaz; karşılıklı kapama için Mahsup Et." : " Aynı cariye kesilen satış faturası ve Borç Yaz satırı kendiliğinden ödeme sayılmaz; karşılıklı kapama için Mahsup Et.";
     // 2.5.1 KİLİT PAKETİ TUR 2 — BM (d) (karar 28 = A "program bunu kayıtta yazar"): bu faturaya bağlı olup fatura kilitli dönemde kapandığı için faturaya yazılamayan tutar (sunucu lockCuts).
     // 2.5.3 G1 — madde 7 (B 179): faturanın yalnız kart dışı kısmı kapanmışsa (sunucu lockCutRest) cümle bunu söyler.
     const lockCutHtml = (doc.lockCuts || []).map(cut => `<p class="hof-muted" data-lock-cut>${esc(HOF.formatDate(cut.date))} tarihli ${esc(cut.label || "ödeme")} ${esc(money(cut.amount))} bu faturaya bağlıydı; ${doc.lockCutRest === true ? "faturanın kart dışı kısmı" : "fatura"} kilitli dönemde kapandığı için bu tutar vadesi en önce gelen açık borca gitti.</p>`).join("");
@@ -3281,20 +3294,74 @@
       },
     });
   }
+  // BULK-SAF-BASLA (test/toplu-silme-penceresi-257.test.mjs tarayıcısız çağırır)
+  // 2.5.7 S-257-1 = A: toplu silmede belgeler tek tek listelenir; seçimde KAYDEDİLMİŞ belge varsa adet elle yazılır (kutu boş gelir, sayı tutmadan Sil açılmaz, nedeni görünür yazı).
+  // Yalnız taslak / iptal edilmiş seçiliyse ve tek belgede adet sorulmaz.
+  const bulkNeedsCount = docs => docs.length > 1 && docs.some(doc => doc.status === "issued");
+  const bulkListHtml = (docs, view) =>
+    docs.length > 1
+      ? `<ol class="hof-bulk-list" tabindex="0" aria-label="Silinecek Belgeler">${docs.map(doc => { const line = view(doc); return `<li><b>${HOF.esc(line.no)}</b><span>${HOF.esc(line.name)}</span><span>${HOF.esc(line.amount)}</span></li>`; }).join("")}</ol>`
+      : "";
+  const bulkCountHtml = docs =>
+    bulkNeedsCount(docs)
+      ? '<label class="hof-field"><span>Silinecek Belge Sayısı</span><input type="text" name="adet" inputmode="numeric" autocomplete="off" maxlength="4"></label><p class="hof-bulk-reason" data-bulk-reason role="status"></p>'
+      : "";
+  /** Sil'in kapalı olma nedeni; açıksa "". */
+  const bulkCountReason = (docs, typed) => {
+    if (!bulkNeedsCount(docs)) return "";
+    const value = String(typed ?? "").trim();
+    if (!value) return `Kaydedilmiş belge siliniyor. Silmek için seçili belge sayısını yazın.`;
+    return value === String(docs.length) ? "" : `Yazdığınız sayı seçili belge sayısını tutmuyor; ${docs.length} belge seçili.`;
+  };
+  /** Pencere açıkken durumu değişen belgeler (sunucunun yanıtı) seçimin üstüne yazılır; pencere bu listeyle yeniden sorar. */
+  const bulkRefresh = (docs, documents) => {
+    const fresh = new Map((documents || []).map(doc => [doc.id, doc]));
+    return docs.map(doc => ({ ...doc, ...(fresh.get(doc.id) || {}) }));
+  };
+  // BULK-SAF-BITIS
   async function bulkDelete() {
     const docs = (view.list?.invoices || []).filter(doc => view.selected.has(doc.id));
-    if (!docs.length) return;
+    if (docs.length) askBulkDelete(docs);
+  }
+  function askBulkDelete(docs, note = "") {
     const total = docs.reduce((sum, doc) => sum + (isReturn(doc.kind) ? -1 : 1) * (Number(doc.tryPayable) || 0), 0);
     const counts = { draft: docs.filter(doc => doc.status === "draft").length, issued: docs.filter(doc => doc.status === "issued").length, cancelled: docs.filter(doc => doc.status === "cancelled").length };
     const posCount = docs.filter(doc => doc.status === "issued" && doc.posCash).length;
     HOF.formModal({
       title: `${docs.length.toLocaleString("tr-TR")} Belge Silinsin mi?`,
       eyebrow: "TOPLU SİL",
-      intro: `${[counts.issued ? `${counts.issued} kaydedilmiş` : "", counts.cancelled ? `${counts.cancelled} iptal edilmiş` : "", counts.draft ? `${counts.draft} taslak` : ""].filter(Boolean).join(", ")} · toplam ${money(Math.abs(total))}. ${deleteIntro("issued")} İade belgeleri önce silinir. İadesi olan, e-Belgesi gönderilmiş, kilitli dönemdeki ya da taksitinden tahsilat alınmış belge silinmez; nedeni belge belge bildirilir.`,
+      intro: `${note ? `${note} ` : ""}${[counts.issued ? `${counts.issued} kaydedilmiş` : "", counts.cancelled ? `${counts.cancelled} iptal edilmiş` : "", counts.draft ? `${counts.draft} taslak` : ""].filter(Boolean).join(", ")} · toplam ${money(Math.abs(total))}. ${deleteIntro("issued")} İade belgeleri önce silinir. İadesi olan, e-Belgesi gönderilmiş, kilitli dönemdeki ya da taksitinden tahsilat alınmış belge silinmez; nedeni belge belge bildirilir.`,
       fields: counts.issued ? [{ name: "reason", label: "Silme Nedeni", maxlength: 300, placeholder: "ör. Deneme kayıtları", autofocus: true }, ...(posCount ? [posOutcomeField(posCount)] : [])] : [],
+      extraHtml: `${bulkListHtml(docs, doc => ({ no: doc.displayNo || doc.number || docTitle(doc), name: doc.accountName || "", amount: money(doc.tryPayable) }))}${bulkCountHtml(docs)}`,
       submitLabel: `Seçilenleri Sil (${docs.length})`,
-      onSubmit: async data => {
-        const result = await bulkWithNegative("/api/workspace/invoices/bulk-delete", { ids: docs.map(doc => doc.id), reason: data.reason, force: true, ...(posCount ? { posOutcome: posOutcomeOf(data) } : {}) }, "delete");
+      onOpen: dialog => {
+        const input = dialog.querySelector('input[name="adet"]');
+        if (!input) return;
+        const button = dialog.querySelector('button[type="submit"]');
+        const reason = dialog.querySelector("[data-bulk-reason]");
+        const sync = () => {
+          reason.textContent = bulkCountReason(docs, input.value);
+          reason.hidden = !reason.textContent;
+          button.disabled = Boolean(reason.textContent);
+          button.title = reason.textContent;
+        };
+        input.addEventListener("input", sync);
+        sync();
+      },
+      onSubmit: async (data, modal) => {
+        const closed = bulkCountReason(docs, data.adet);
+        if (closed) throw new Error(closed);
+        let result;
+        try {
+          result = await bulkWithNegative("/api/workspace/invoices/bulk-delete", { ids: docs.map(doc => doc.id), reason: data.reason, force: true, typedCount: bulkNeedsCount(docs) ? docs.length : 0, ...(posCount ? { posOutcome: posOutcomeOf(data) } : {}) }, "delete");
+        } catch (error) {
+          if (error?.data?.code !== "bulk-count-required") throw error;
+          // Hiçbir belge silinmedi: seçili taslak bu arada kaydedilmiş. Pencere güncel listeyle yeniden açılır ve adet sorar.
+          modal.close(true);
+          askBulkDelete(bulkRefresh(docs, error.data.documents), "Pencere açıkken seçili bir belge kaydedildi; hiçbir belge silinmedi.");
+          loadList();
+          return true;
+        }
         bulkOutcome(result, "silindi (Silinenler'den geri alınabilir)", "silinemedi");
         HOF.emit("invoices-changed", {});
         HOF.emit("accounts-changed");
@@ -3336,7 +3403,7 @@
       HOF.toast(`${no}: ${risky.length.toLocaleString("tr-TR")} belge banka hesabını eksiye düşürecekti.`, { type: "info" });
       return result;
     }
-    const again = await HOF.api(url, { method: "POST", body: { ...body, ids: risky.map(item => item.id), negativeOk: true } });
+    const again = await HOF.api(url, { method: "POST", body: { ...body, ids: risky.map(item => item.id), negativeOk: true, ...(body.typedCount === undefined ? {} : { typedCount: body.typedCount ? risky.length : 0 }), ...(result.batch ? { batch: result.batch } : {}) } });
     const byId = new Map((again.results || []).map(item => [item.id, item]));
     return { ...result, results: (result.results || []).map(item => byId.get(item.id) || item) };
   }

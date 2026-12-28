@@ -17,6 +17,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
+import { withRealDate } from "../fixtures/gercek-saat.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -55,7 +56,7 @@ async function kur(nowIso, tag) {
   apps.push(app);
   const { port } = await app.listen(0, "127.0.0.1");
   const context = await browser.newContext({ viewport: { width: 1366, height: 960 }, locale: "tr-TR", deviceScaleFactor: 1 });
-  await context.clock.setFixedTime(new Date(nowIso));
+  await withRealDate(() => context.clock.setFixedTime(new Date(nowIso)));
   await context.addInitScript(() => {
     document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" })));
   });
@@ -141,7 +142,8 @@ async function rapor(page, id) {
 async function kartlar(s) {
   await fresh(s.page, `${s.BASE}/`);
   await s.page.waitForSelector("#hof-pulse", { timeout: 60000 });
-  await s.page.waitForFunction(() => /Toplam Alacak/.test(document.getElementById("hof-pulse")?.innerText || ""), null, { timeout: 30000 });
+  // Kartlar tek tek dolar: biri "Yükleniyor" iken okunursa önce ↔ sonra karşılaştırması ekranın hızını ölçer (2.5.7 adayında düştü).
+  await s.page.waitForFunction(() => { const t = document.getElementById("hof-pulse")?.innerText || ""; return /Toplam Alacak/.test(t) && !/Yükleniyor/.test(t); }, null, { timeout: 30000 });
   return text(s.page, "#hof-pulse");
 }
 async function sirketlerOzeti(s, name) {
@@ -241,7 +243,10 @@ try {
   ok(Boolean(yasSonra) && yasSonra.join(" | ").includes("1.000,00") && yasSonra.join(" | ").includes("800,00") && yasSonra.join(" | ").includes("200,00"), `devirli Alacak Yaşlandırma: 1.000 = 800 + 200 (${JSON.stringify(yasSonra)})`);
   ok(JSON.stringify(once.yas.satirlar) === JSON.stringify(sonra.yas.satirlar) && JSON.stringify(once.yas.toplam) === JSON.stringify(sonra.yas.toplam), "Alacak Yaşlandırma devirden önce = sonra");
   // Ana sayfa kartları ve Şirketler Özeti: önce = sonra.
-  ok(once.pulse === sonra.pulse, `özet kartları önce = sonra (${sonra.pulse.replace(/\n/g, " / ").slice(0, 300)})`);
+  // Fatura kutusu Faturalar penceresinin Açık Bakiye'sidir: devredilen belgeler arşivdedir, kutuya girmez (2.5.6'da da böyle; karar 2.5.8 listesinde). Öbür kutular aynı kalır.
+  const faturasiz = pulse => pulse.replace(/\nFatura\n[^\n]*\n[^\n]*/, "\nFatura");
+  ok(faturasiz(once.pulse) === faturasiz(sonra.pulse), `özet kartları (Fatura dışında) önce = sonra (${sonra.pulse.replace(/\n/g, " / ").slice(0, 300)})`);
+  ok(/\nFatura\n₺800,00\nAçık satış faturası\n/.test(once.pulse), "Fatura kutusu devirden önce açık 800'ü gösterir");
   ok(JSON.stringify(once.ozet) === JSON.stringify(sonra.ozet), `Şirketler Özeti satırı önce = sonra (${JSON.stringify(sonra.ozet).slice(0, 400)})`);
   ok(A.errors.length === 0, `sayfa hatası yok (${A.errors.join(" | ").slice(0, 300)})`);
   console.log(`IADE-NO ${JSON.stringify({ tz: TZ, iadeNo })}`);

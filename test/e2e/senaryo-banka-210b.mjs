@@ -576,6 +576,7 @@ try {
     const form = `${modal} .hof-form:has([name="reason"])`;
     await page.waitForSelector(`${form} [name="reason"]`, { timeout: 8000 });
     await page.fill(`${form} [name="reason"]`, "toplu silme denemesi");
+    await page.fill(`${form} [name="adet"]`, "2"); // 2.5.7 S-257-1 = A: kaydedilmiş belgede adet elle yazılır.
     await page.click(`${form} button[type="submit"]`);
     const q = await answer("yes");
     ok(/2 belge/.test(q.question) && q.yes === "Yine de Sil", `tek soru: ${q.question.slice(0, 160)} · “${q.yes}”`);

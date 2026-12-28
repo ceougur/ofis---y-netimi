@@ -15,7 +15,7 @@ export function createRouter() {
         })
         .join("/")}$`,
     );
-    routes.push({ method, regex, names, handler });
+    routes.push({ method, pattern, regex, names, handler });
   };
   return {
     get: add("GET"),
@@ -38,7 +38,7 @@ export function createRouter() {
             params[name] = found[index + 1];
           }
         });
-        return { handler: route.handler, params };
+        return { handler: route.handler, params, pattern: route.pattern };
       }
       return pathMatched ? { methodNotAllowed: true } : null;
     },

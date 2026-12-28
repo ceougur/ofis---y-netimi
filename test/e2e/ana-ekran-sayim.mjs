@@ -19,6 +19,7 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { withRealDate } from "../fixtures/gercek-saat.mjs";
 
 process.env.TZ = "Europe/Istanbul";
 process.env.HUKUK_LICENSE_URL = "http://127.0.0.1:9";
@@ -152,8 +153,8 @@ async function sayfaAc(tarayici, yan, { rol = "yonetici", adres = "/", an = AN, 
   const s = await baglam.newPage();
   s.setDefaultTimeout(10000);
   await s.addInitScript(sayfaKitapligi);
-  await s.clock.install({ time: Date.parse(an) });
-  await s.clock.setFixedTime(Date.parse(an));
+  await withRealDate(() => s.clock.install({ time: Date.parse(an) }));
+  await withRealDate(() => s.clock.setFixedTime(Date.parse(an)));
   const iz = { istekler: [], acik: 0, son: Date.now(), hatalar: [], tut: false, acilan: [] };
   await baglam.route(u => !String(u).startsWith(yan.taban), r => { iz.istekler.push({ satir: `DIŞ ${r.request().method()} ${new URL(r.request().url()).origin}${new URL(r.request().url()).pathname}`, kod: "gitmedi" }); return r.abort(); });
   await baglam.route(`${yan.taban}/api/**`, r => {

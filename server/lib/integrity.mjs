@@ -98,10 +98,19 @@ const writeOffText = failures => {
   return `Bu kayıtla carinin ${what} şüpheli kaydın kalanını aşar: Değersiz Alacak, kayda düşen tahsilatlar çıkınca kalanı (en çok ${money((first.roomMinor || 0) / 100)}) aşamaz. ${fix}`;
 };
 
+// 2.5.7 A6: şüpheliden çıkarılmış alacakta çıkarma gününden önceye yazılan kayıt (tahsilat, Alacak Yaz, çek, iade) çıkarılan tutarı değiştirir. Ret aynen; ileti ne olduğunu ve iki yolu yazar.
+const releaseText = failures => {
+  if (!failures.length || !failures.every(item => item.code === "doubtful:records" && Array.isArray(item.releases) && item.releases.length)) return "";
+  const [first] = failures[0].releases;
+  const day = String(first.date || "").split("-").reverse().join(".");
+  return `Bu kayıt, ${day} tarihinde şüpheliden çıkarılan ${money((first.minor || 0) / 100)} tutarını değiştirir (bu kayıtla ${money((first.leftMinor || 0) / 100)} kalırdı). Ne yapmalı: yeni bir kayıt giriyorsanız ${day} ya da sonraki bir tarihle girin. Kayıt gerçekten daha önceyse ya da var olan bir kaydı düzeltiyor veya siliyorsanız: önce cari kartı → Şüpheli Alacak'ta o şüpheli kaydını silin, sonra bu işlemi yeniden yapın; gerekiyorsa alacağı yeniden şüpheliye alın. Hiçbir değişiklik yazılmadı.`;
+};
+
 // 2.5.5: Mutabakat Testi'ndeki Şüpheli Alacak sapması hangi cari, hangi satır ve ne yapmalı diye yazar (yalnız yazı; denetim aynen).
 const SPLIT_PAYMENT = "Bir faturaya kalanından fazla tahsilat yazılmışsa ikiye bölün: faturanın kalanı kadarını faturaya, artanını fatura seçmeden girin.";
-const plainSample = sample => String(sample).replace(/ ?\b[a-z]+-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b/g, "").replace(/ ?\((?:S\d+|doubtful_[a-z]+)\)/g, "").replace(/^ ?\((.*?)\): /, "$1: ").trim();
-// Kapı, bozukluk birden çok carideyken tek carinin düzeltmesini de reddeder (sapmanın sayısı değişince yeni sapma sayılır): tek tek düzeltme yolu yazılmaz.
+// Karar numarası cümlenin sonundadır; carinin adındaki "(S12)" silinmez.
+const plainSample = sample => String(sample).replace(/ ?\b[a-z]+-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b/g, "").replace(/ ?\(S\d+\)$/, "").replace(/ ?\(doubtful_[a-z]+\)/g, "").replace(/^ ?\((.*?)\): /, "$1: ").trim();
+// Kapı, carinin borcu açık şüpheli tutarın altındaysa ve bu birden çok carideyse tek carinin düzeltmesini de reddeder (sapmanın sayısı değişince yeni sapma sayılır): tek tek düzeltme yolu yazılmaz.
 const MANY_PARTIES = "Birden çok caride olduğu için program tek tek düzeltmeyi kabul etmez; DestekOfis desteğine başvurun.";
 const doubtfulRecordsHint = (problems, nameOf) => {
   const parties = new Map(); // cari → satır → cümle (aynı satırın iki sapması bir kez yazılır)
@@ -120,15 +129,16 @@ const doubtfulRecordsHint = (problems, nameOf) => {
   const many = parties.size > 1;
   const texts = many ? [...parties.values()].map(rows => rows.values().next().value) : [...parties.values()].flatMap(rows => [...rows.values()]);
   const what = `${texts.slice(0, 3).join("; ")}${texts.length > 3 ? ` (ve ${texts.length - 3} ${many ? "cari" : "satır"} daha)` : ""}`;
-  if (many) return `${what}. Ne yapmalı: ${MANY_PARTIES}`;
   if (!problems.every(item => item.figure || item.line)) return `${what}. Ne yapmalı: cari kartındaki Şüpheli Alacak kaydını açıp düzeltin.`;
-  return `${what}. Ne yapmalı: önce bu satırı silin (${WRITEOFF_WHERE}). ${SPLIT_PAYMENT} Şüpheli tutar kalırsa Değersiz Alacak'ı yeniden yazın.`;
+  return `${what}. Ne yapmalı: önce ${texts.length > 1 ? "bu satırları" : "bu satırı"} silin (${WRITEOFF_WHERE}). ${SPLIT_PAYMENT} Şüpheli tutar kalırsa Değersiz Alacak'ı yeniden yazın.`;
 };
 const doubtfulBalanceHint = (figures, count, nameOf) =>
   `${figures.slice(0, 3).map(item => `${nameOf(item.party)}: borcu ${money(item.balanceMinor / 100)}, açık şüpheli tutarı ${money(item.openMinor / 100)}`).join("; ")}${count > 3 ? ` (ve ${count - 3} cari daha)` : ""}. Ne yapmalı: ${count > 1 ? MANY_PARTIES : `${SPLIT_PAYMENT} Tahsilat, şüpheliye alma gününden önceki bir tarihle yazılmışsa tarihini düzeltin.`}`;
 const doubtfulText = failures => {
   const writeOff = writeOffText(failures);
   if (writeOff) return writeOff;
+  const release = releaseText(failures);
+  if (release) return release;
   if (!failures.length || !failures.every(item => item.code === "doubtful:balance")) return "";
   const party = failures[0].figures?.[0];
   if (!party) return "";
@@ -647,7 +657,11 @@ export function createIntegrity({ store, ledger, accounts = () => null, stock = 
       const problems = doubtfulProblems(store);
       // 2.5.1 M2 tur 2: ret yalnız Değersiz Alacak sınırı (S270 — writeoff-limit / writeoff-balance) nedeniyse anlaşılır ileti için rakamlar (doubtfulText); alan yalnız o zaman var.
       const writeOffs = problems.length && problems.every(item => item.figure) ? problems.slice(0, 5).map(item => item.figure) : null;
-      checks.push({ code: "doubtful:records", name: "Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)", ok: problems.length === 0, count: problems.length, sample: problems.slice(0, 5).map(item => item.sample), ...(writeOffs ? { writeOffs } : {}), ...(problems.length ? { hint: doubtfulRecordsHint(problems, nameOf) } : {}) });
+      const releases = problems.length && problems.every(item => item.release) ? problems.slice(0, 5).map(item => item.release) : null;
+      const records = { code: "doubtful:records", name: "Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)", ok: problems.length === 0, count: problems.length, sample: problems.slice(0, 5).map(item => item.sample), ...(writeOffs ? { writeOffs } : {}), ...(releases ? { releases } : {}), ...(problems.length ? { hint: doubtfulRecordsHint(problems, nameOf) } : {}) };
+      // Kapı, bozuk kayıtların kimliğini tabandakilerle karşılaştırır; yanıta ve günlüğe girmez (sayılmayan alan).
+      Object.defineProperty(records, "keys", { value: problems.map(item => item.key), enumerable: false });
+      checks.push(records);
       lap("doubtful");
     }
     // 2.5.0 Ç3 (lib/ledger-snapshots.mjs checks): donmuş defter ("ledger:snapshot") ve Kural Değişikliği Farkı ("ledger:rule-diff", uyarı). YALNIZ tam taramada (açılış, Mutabakat
@@ -1148,6 +1162,10 @@ export function createIntegrity({ store, ledger, accounts = () => null, stock = 
   // kilitli dönemin kapı dışı değişikliği kendi denetimleriyle (period-lock, ledger:snapshot) sapma olarak bulunur. docs/erp/C5-ACILIS-TASARIM.md §14.
   const driftsOf = failures => failures.filter(item => !item.notice && item.code !== "ledger:rule-diff");
   let baseline = new Set();
+  // Şüpheli Alacak Kayıtları'nda taban sayı değil kayıtların kendisidir: bozuk satırlardan birini silmek sayıyı azaltır, yeni sapma sayılmaz.
+  let baselineRecords = new Set();
+  const recordKeysOf = failures => new Set(failures.find(item => item.code === "doubtful:records")?.keys || []);
+  const shrinks = item => item.code === "doubtful:records" && Boolean(item.keys?.length) && item.keys.every(key => baselineRecords.has(key));
   let pending = null;
   let pendingDecision = null;
   // 2.5.0 Ç2 tur 3: günlük ayrıntısı hiçbir zaman kesilmiş JSON olmaz (lib/log-detail.mjs). Liste sınırı YOK (Infinity): ≤ 20.000 karakterde çıktı JSON.stringify ile bayt bayt
@@ -1180,6 +1198,7 @@ export function createIntegrity({ store, ledger, accounts = () => null, stock = 
     // 2.5.0 Ç5-K tur 2: uyarı (notice) sapma değildir — taban, açılış günlüğü ve sunucu günlüğü yalnız sapmaları taşır (Ç5-A tur 1d: kural farkı da — driftsOf).
     const drifts = driftsOf(result.failures);
     baseline = new Set(drifts.map(signature));
+    baselineRecords = recordKeysOf(drifts);
     baselineFamilies = familiesOf(baseline);
     legacyRows = measureLegacyRows(baseline);
     legacyCheques = new Set(drift);
@@ -1231,7 +1250,7 @@ export function createIntegrity({ store, ledger, accounts = () => null, stock = 
         const result = run({ events: touched || new Set() });
         const runMs = performance.now() - gateStarted;
         // Olay bazlı (scoped) denetim tabana bakmaz: dokunulan olayda eski olmayan her sapma engeller.
-        const fresh = result.failures.filter(item => (item.scoped ? (item.gateCount ?? item.count ?? 0) > 0 : !baseline.has(signature(item))));
+        const fresh = result.failures.filter(item => (item.scoped ? (item.gateCount ?? item.count ?? 0) > 0 : !baseline.has(signature(item)) && !shrinks(item)));
         // Kapanmış dönem: kilit aynıyken kilit altındaki satırlar değişmiş olamaz.
         const lock = period()?.lockedUntil?.() || "";
         const lockStarted = performance.now();
@@ -1264,6 +1283,7 @@ export function createIntegrity({ store, ledger, accounts = () => null, stock = 
             if (family) distrust.add(family);
           }
           baseline = new Set(pending.failures.map(signature));
+          baselineRecords = recordKeysOf(pending.failures);
           baselineFamilies = familiesOf(baseline);
           // Yalnız kuruş / tarih biçimi sapması olan tablolar okunur (yoksa sorgu yok).
           legacyRows = measureLegacyRows(baseline);

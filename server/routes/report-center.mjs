@@ -9,10 +9,12 @@
 // allocate, Stok → stock.list, Çek → cheques.list); ekrandaki rakamla rapordaki rakam aynıdır.
 import { ledgerInvoicesFrom } from "../lib/invoice-cancel.mjs";
 import { accountLedger } from "../lib/accounts.mjs";
+import { auditLabel } from "../lib/audit-catalog.mjs";
+import { auditSight, createAuditLog } from "../lib/audit-log.mjs";
 import { DIRECTIONS, EVENT_LABELS, INSTRUMENTS, STATUSES } from "../lib/cheques.mjs";
 import { isAllTimeStart, presetRange, statement } from "../lib/finance-report.mjs";
 import { methodLabel } from "../lib/pay-method.mjs";
-import { HttpError, limited, ok, readJson, sendBuffer, text } from "../lib/http.mjs";
+import { HttpError, limited, ok, parseJson, readJson, sendBuffer, text } from "../lib/http.mjs";
 import { roundMoney } from "../lib/money.mjs";
 import { shownColumns, shownRow } from "../lib/dataset.mjs";
 import { canUser } from "../lib/permissions.mjs";
@@ -39,7 +41,7 @@ import { DOUBTFUL_REASONS, DOUBTFUL_STATUS_LABELS } from "../lib/doubtful-gl.mjs
 import { NO_GROUP, accountGroupIndex, groupChoice, groupTreeOf, matchesGroup } from "../lib/account-groups.mjs";
 import { COLLECTION_LABELS, COLLECTION_WAYS } from "../lib/account-collections.mjs";
 import { EXPENSE_CHOICES, expenseGl } from "../lib/expense-pairs.mjs";
-import { glChoices } from "../lib/gl-names.mjs";
+import { bankNameMask, glChoices } from "../lib/gl-names.mjs";
 import { defterReports, hesapBaglami, hesapHucresi, yevmiyeSuz } from "./reports-defter.mjs";
 import { maliReports } from "./reports-mali.mjs";
 
@@ -2782,7 +2784,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           subtitle: { active: "Açık kartlar", closed: "Kapatılan kartlar", all: "Tüm kartlar" }[status],
           headers: ["No", "Ad", "Cari", "Grup", "Kayıt", "Toplam", "Ödenen", "Kalan", "Geciken", "Sıradaki Vade", "Durum"],
           types: ["", "", "", "", "", "money", "money", "money", "money", "", ""],
-          rows: data.plans.map(plan => [plan.refNo, plan.name, plan.accountName, [plan.groupName, plan.subgroupName].filter(Boolean).join(" › "), dayText(plan.registeredOn), money(plan.totals.total), money(plan.totals.paid), money(plan.totals.remaining), plan.totals.overdue ? money(plan.totals.overdue) : "", plan.next ? `${dayText(plan.next.dueDate)} · ${tl(plan.next.remaining)}` : "", stateText[plan.state] || plan.state]),
+          rows: data.plans.map(plan => [plan.refNo, plan.name, plan.accountName, [plan.groupName, plan.subgroupName].filter(Boolean).join(" › "), dayText(plan.registeredOn), money(plan.totals.total), money(plan.totals.paid), money(plan.totals.remaining), plan.totals.overdue ? money(plan.totals.overdue) : "", plan.next ? `${dayText(plan.next.dueDate)} · ${tl(plan.next.remaining)}` : "", (plan.returnedAll && plan.state === "done" ? "İade Edildi" : stateText[plan.state]) || plan.state]),
           summary: [["Kart", String(data.totals.count)], ["Toplam", money(data.totals.total)], ["Ödenen", money(data.totals.paid)], ["Kalan", money(data.totals.remaining)], ["Geciken", money(data.totals.overdue)]],
         };
       },
@@ -3278,26 +3280,18 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       preset: "last30",
       permission: "audit.view",
       standalone: true,
-      build(query) {
+      build(query, user) {
         const range = rangeOf(query, "last30");
+        // 2.5.7 K1: iç tür adı ve alan adları yerine Değişiklik Geçmişi'ndeki ad ve ayrıntı; silinen belgenin silme sırasındaki iptal izi orada olduğu gibi ayrı satır değildir.
+        const log = createAuditLog({ store, can: auditSight(user), companyCode: company()?.code || "" });
+        const shown = log.whereOf({});
         const list = store.all(
           `SELECT type, entity_id AS entityId, actor_name AS actorName, payload_json AS payload, created_at AS createdAt FROM audit_events
-           WHERE (? = '' OR substr(created_at, 1, 10) >= ?) AND (? = '' OR substr(created_at, 1, 10) <= ?) ORDER BY created_at DESC LIMIT ?`,
-          range.from, range.from, range.to, range.to, MAX_ROWS,
+           WHERE ${shown.sql} AND (? = '' OR substr(created_at, 1, 10) >= ?) AND (? = '' OR substr(created_at, 1, 10) <= ?) ORDER BY created_at DESC LIMIT ?`,
+          ...shown.args, range.from, range.from, range.to, range.to, MAX_ROWS,
         );
-        const detail = json => {
-          try {
-            const value = JSON.parse(json || "{}");
-            return Object.entries(value)
-              .filter(([, item]) => item !== null && item !== undefined && item !== "" && typeof item !== "object")
-              .slice(0, 6)
-              .map(([key, item]) => `${key}: ${String(item).slice(0, 60)}`)
-              .join(" · ");
-          } catch {
-            return "";
-          }
-        };
-        return { subtitle: rangeText(range), headers: ["Zaman", "Kişi", "İşlem", "Nesne", "Ayrıntı"], types: ["", "", "", "", ""], rows: list.map(row => [stamp(row.createdAt), row.actorName, row.type, row.entityId, detail(row.payload)]), summary: [["Kayıt", String(list.length)]] };
+        const lines = list.map(row => ({ ...row, payload: parseJson(row.payload) || {} }));
+        return { subtitle: rangeText(range), headers: ["Zaman", "Kişi", "İşlem", "Nesne", "Ayrıntı"], types: ["", "", "", "", ""], rows: lines.map(row => [stamp(row.createdAt), row.actorName, auditLabel(row.type, row.payload), log.subjectOf(row).kind, log.detailOf(row)]), summary: [["Kayıt", String(list.length)]] };
       },
     },
   ];
@@ -3475,6 +3469,13 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
   };
   // İş parçacığına giden kullanıcı: yetki kümesi ve kimlik (yapılandırılmış kopya; işlev taşımaz).
   const workerUser = user => ({ id: user?.id || "", username: user?.username || "", display_name: user?.display_name || "", role: user?.role || "", role_key: user?.role_key ?? null, roleKey: user?.roleKey ?? null, grants_json: user?.grants_json ?? null, ...(user?.perms instanceof Set ? { perms: user.perms } : {}) });
+  // 2.5.7 (2.4.3 C14): Banka Raporları yetkisi olmayana banka hesabı ve POS adı raporun hiçbir metninde gitmez; ekran, PDF ve Excel aynı yanıtı okur.
+  const withoutBankNames = (result, mask) => {
+    const deep = value => (Array.isArray(value) ? value.map(deep) : mask(value));
+    const out = { ...result };
+    for (const key of ["subtitle", "rows", "footer", "footers", "summary", "notes", "dipnotlar", "uyari"]) if (out[key]) out[key] = deep(out[key]);
+    return out;
+  };
   // limit (yalnız iş parçacığında): ilk n satır taşınır; toplam sayı ve TOPLAM satırı bütün satırlardan. inline: iş parçacığının kendisi.
   async function run(user, id, params, { limit = 0, inline = false } = {}) {
     const report = REGISTRY.get(String(id || ""));
@@ -3484,7 +3485,8 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
     // 11.10.2026 hız düzeltmesi: büyük banka raporu ayrı iş parçacığında (aynı kod, salt okunur anlık görüntü); ana iş parçacığı bu sürede
     // öbür isteklere yanıt verir. İşlem içinde (yazımın ortasında) çağrılırsa yerinde hazırlanır.
     if (report.worker && offload && !inline && !store.inTransaction) return offload({ id: report.id, query, user: workerUser(user), limit, time: clock().toISOString() });
-    const result = await report.build(query, user);
+    const built = await report.build(query, user);
+    const result = canUser(user, "bank.reports") ? built : withoutBankNames(built, bankNameMask(store));
     const rows = result.rows.slice(0, MAX_ROWS);
     // 2.4.3 UX24: footers (bir ya da birden çok TOPLAM satırı); footer yalnız tek satırlık TOPLAM için (eski okurlar).
     // 2.4.5 madde 6d: rapor kendi TOPLAM satırlarını verebilir (Ayrıntılı Cari Ekstre: Dönem Toplamı + Genel Toplam; kalem satırları toplanmaz).

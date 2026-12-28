@@ -181,6 +181,19 @@ export function createBackup(db, backupDir, { label = "", keep = 30, company = n
   return { name, path: target, size: statSync(target).size, folder: path.basename(backupDir), company: company ? { id: company.id, code: company.code, name: company.name } : null, identity };
 }
 
+// 2.4.9 S1 tur 1: yedek hatasının kullanıcıya giden Türkçe nedeni (SQLite birincil sonuç kodu = errcode & 0xff; dosya sistemi error.code). 2.5.7 B14: elle yedekte de.
+// Bilinen nedenlerde yalnız Türkçe metin; bilinmeyende ham ileti ardından. Ham ileti audit'te (backupError) ve sunucu günlüğünde kalır.
+export function backupFailureReason(error) {
+  const primary = Number(error?.errcode) & 0xff;
+  const code = String(error?.code || "");
+  if (primary === 11 || primary === 26) return "veri dosyası bozuk";
+  if (primary === 13 || code === "ENOSPC") return "disk dolu";
+  if (primary === 5 || primary === 6 || code === "EBUSY") return "dosya başka bir programca kullanılıyor";
+  if (code === "EACCES" || code === "EPERM") return "yedek klasörüne yazma izni yok";
+  const raw = error?.message || String(error || "");
+  return raw ? `beklenmeyen hata: ${raw}` : "beklenmeyen hata";
+}
+
 // Yedekteki defter kopyası (geri yüklemede app.mjs syncUsageOf yalnız BİRLEŞTİRİR: INSERT OR IGNORE). Şirketin canlı dosyasında bu tablo yalnız geri yüklenen yedekten gelir.
 // Tablo adı SQL metinlerinde açık yazılır (kaynak tarayan K6 statik denetimi şablon tablo adını tanımaz). USAGE_BACKUP_TABLE okuma tarafı için.
 export const USAGE_BACKUP_TABLE = "edoc_usage_defter";
@@ -249,9 +262,9 @@ export function moveBackupFolder(from, to) {
  * (v1.0.0'da yalnızca 6 saatlik setInterval vardı; sunucu her akşam kapanıyorsa yedek hiç alınmayabiliyordu.)
  * v2.0.20: `targets()` birden çok hedef döndürür (her şirket ayrı: { backupDir, label, run }); verilmezse tek veritabanı.
  */
-export function startBackupScheduler({ db, backupDir, intervalHours, keep, startDelayMs, log, targets = null }) {
+export function startBackupScheduler({ db, backupDir, intervalHours, keep, startDelayMs, log, targets = null, onError = null }) {
   const list = targets || (() => [{ backupDir, label: "", run: () => createBackup(db, backupDir, { keep }) }]);
-  const tick = () => runDueBackups({ targets: list, intervalHours, log });
+  const tick = () => runDueBackups({ targets: list, intervalHours, log, onError });
   const first = setTimeout(tick, startDelayMs);
   const timer = setInterval(tick, Math.min(intervalHours * 3_600_000, 30 * 60_000));
   first.unref();
@@ -262,8 +275,8 @@ export function startBackupScheduler({ db, backupDir, intervalHours, keep, start
   };
 }
 
-/** Zamanı gelen hedefleri yedekler (son yedeği `intervalHours`'tan eski ya da hiç yedeği olmayan). Asla fırlatmaz. */
-export function runDueBackups({ targets, intervalHours, log }) {
+/** Zamanı gelen hedefleri yedekler (son yedeği `intervalHours`'tan eski ya da hiç yedeği olmayan). Asla fırlatmaz. onError(error, target): Hata Kaydı (2.5.7 K1; kendisi hata vermez). */
+export function runDueBackups({ targets, intervalHours, log, onError = null }) {
   const intervalMs = intervalHours * 3_600_000;
   const results = [];
   let items = [];
@@ -271,6 +284,7 @@ export function runDueBackups({ targets, intervalHours, log }) {
     items = targets();
   } catch (error) {
     log?.error?.("Yedeklenecek şirketler okunamadı", error);
+    onError?.(error, null);
     return results;
   }
   for (const target of items) {
@@ -293,6 +307,7 @@ export function runDueBackups({ targets, intervalHours, log }) {
       log?.info?.(`Yedek oluşturuldu: ${result.name}`);
     } catch (error) {
       log?.error?.(`Yedekleme hatası${target.label ? ` (${target.label})` : ""}`, error);
+      onError?.(error, target);
     }
   }
   return results;

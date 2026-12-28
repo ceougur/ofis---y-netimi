@@ -15,6 +15,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
+import { withRealDate } from "../fixtures/gercek-saat.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -92,7 +93,7 @@ const errors = [];
 const gurultu = () => document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" })));
 async function pencere({ width = 1366, height = 768, saat = null } = {}) {
   const context = await browser.newContext({ viewport: { width, height }, locale: "tr-TR", deviceScaleFactor: 1 });
-  if (saat) await context.clock.setFixedTime(new Date(saat));
+  if (saat) await withRealDate(() => context.clock.setFixedTime(new Date(saat)));
   await context.addInitScript(gurultu);
   context.on("page", item => item.on("pageerror", error => errors.push(`pageerror ${error.message}`)));
   return context;
@@ -662,6 +663,8 @@ await step("F4 Kayda Git yalnız kayıt kesin aynıysa: tek sayfa, iki sayfa, ok
   for (const [title, caseKey] of [["Numaralı", "2026/12"], ["Dosyasız", veliKey]]) await must(title, s.api.post("/api/workspace/tasks", { title, caseKey, assigneeId: admin.id, priority: "normal" }));
   const p = await giris(s, "admin", PASS);
   const hazir = kisi => p.waitForFunction(ad => window.HOF?.data?.rows?.some(row => row["Müvekkil"] === ad) && window.HOF.plans?.recordLabel, kisi, { timeout: 30000 });
+  // 2.5.7 1.8: görev sayfasını saklar; "eski" = 2.5.6 ve öncesinde yazılmış, sayfası boş görev (kural aynen).
+  const eski = async is => { s.app.store.run("CREATE TEMP TABLE gorev_yer AS SELECT id, case_source, case_tab FROM tasks"); s.app.store.run("UPDATE tasks SET case_source = '', case_tab = ''"); try { return await is(); } finally { s.app.store.run("UPDATE tasks SET case_source = (SELECT y.case_source FROM gorev_yer y WHERE y.id = tasks.id), case_tab = (SELECT y.case_tab FROM gorev_yer y WHERE y.id = tasks.id)"); s.app.store.run("DROP TABLE gorev_yer"); } };
   const satir = baslik => p.$$eval(`${TOP} [data-list] article`, (nodes, ad) => { const node = nodes.find(item => item.querySelector("b").textContent.trim() === ad); return { yazi: node.querySelector("small").textContent.replace(/\s+/g, " ").trim(), git: Boolean(node.querySelector("[data-go]")) }; }, baslik);
   const gorevler = async () => {
     await p.evaluate(() => { window.HOF.workspace.openTasks("mine"); });
@@ -694,28 +697,47 @@ await step("F4 Kayda Git yalnız kayıt kesin aynıysa: tek sayfa, iki sayfa, ok
   await p.route(LISTE, route => route.fulfill({ status: 500, contentType: "application/json", body: JSON.stringify({ ok: false, error: "Sunucu işlemi tamamlayamadı." }) }));
   await p.reload({ waitUntil: "load" });
   await hazir("Nil Er");
-  [no] = await gorevler();
-  ok(!no.git && / 2026\/12 /.test(no.yazi), `F4-4 sayfa listesi 500: pencere açık, düğme yok: ${no.yazi}`);
+  [no] = await eski(gorevler);
+  ok(!no.git && / 2026\/12 /.test(no.yazi), `F4-4 sayfa listesi 500, eski görev: pencere açık, düğme yok: ${no.yazi}`);
   await shot(p, "f4-liste-500");
+  await kapat();
+  [no] = await gorevler();
+  ok(no.git, "F4-4 sayfası yazılı görev açık sayfadaysa sayfa listesine bakmaz, düğme çizilir");
   await p.unroute(LISTE);
 
   // İkinci sayfada aynı Dosya No başka kişinin.
   await yukle("Rehber", [["Dosya No", "Müvekkil", "Durum"], ["2026/12", "Mehmet Başka", "Açık"], ["2026/40", "Lale Uz", "Açık"]], "session");
   await p.reload({ waitUntil: "load" });
   await hazir("Mehmet Başka");
-  [no] = await gorevler();
-  ok(!no.git && / 2026\/12 /.test(no.yazi), `F4-2 iki sayfa, Rehber açık: ${no.yazi}; düğme ${no.git}`);
-  await shot(p, "f4-iki-sayfa");
+  [no] = await eski(gorevler);
+  ok(!no.git && / 2026\/12 /.test(no.yazi), `F4-2 iki sayfa, Rehber açık, eski görev: ${no.yazi}; düğme ${no.git}`);
   await kapat();
-  await Promise.all([p.waitForEvent("load"), p.evaluate(() => { window.HOF.sessions.select(window.HOF.sessions.pages().find(item => !item.current).key); })]);
+  [no] = await gorevler();
+  ok(no.git, `F4-6 iki sayfa, Rehber açık: Nil'in görevinde düğme var: ${no.yazi}`);
+  await shot(p, "f4-iki-sayfa");
+  await Promise.all([p.waitForEvent("load"), p.click(`${TOP} [data-go="2026/12"]`)]);
   await hazir("Nil Er");
+  await p.waitForFunction(() => /Nil Er/.test(document.querySelector("table tr.selected")?.textContent || ""), null, { timeout: 15000 }).catch(() => {});
+  ok(/Nil Er/.test(await text(p, "table tr.selected")), "F4-6 Kayda Git görevin sayfasına geçer ve Nil Er'i açar, Mehmet Başka'yı değil");
   [no, veli] = await gorevler();
-  ok(!no.git && veli.git && / Veli Dosyasız /.test(veli.yazi), `F4-3 iki sayfa, Dosyalar açık: numaralı ${no.git}, dosyasız ${JSON.stringify(veli)}`);
+  ok(no.git && veli.git && / Veli Dosyasız /.test(veli.yazi), `F4-3 iki sayfa, Dosyalar açık: numaralı ${no.git}, dosyasız ${JSON.stringify(veli)}`);
   await p.setViewportSize({ width: 390, height: 844 });
   await shot(p, "f4-iki-sayfa-dar");
   await p.setViewportSize({ width: 1366, height: 768 });
   const veliKart = await kart(veliKey);
   ok(/Veli Dosyasız/.test(veliKart), `F4-3 açılan kart: ${veliKart.slice(0, 60)}`);
+
+  // Rehber'de Mehmet'e verilen görev, sayfası silinince başka kişiyi açmaz; düğmenin yerinde nedeni yazar.
+  const rehber = (await must("sayfalar", s.api.get("/api/workspace/sessions"))).sessions.find(item => item.name === "Rehber").key;
+  await must("Rehber'e geç", s.api.post("/api/workspace/sessions/select", { key: rehber }));
+  await must("Mehmet'in görevi", s.api.post("/api/workspace/tasks", { title: "Numaralı 2", caseKey: "2026/12", assigneeId: admin.id, priority: "normal" }));
+  await must("Rehber silinir", s.api.post("/api/workspace/sessions/delete", { key: rehber, confirm: true }));
+  await p.reload({ waitUntil: "load" });
+  await hazir("Nil Er");
+  await gorevler();
+  const silinmis = await satir("Numaralı 2");
+  ok(!silinmis.git && /2026\/12 · sayfası silinmiş/.test(silinmis.yazi), `F4-7 silinmiş sayfanın görevi: ${JSON.stringify(silinmis)}`);
+  await shot(p, "f4-sayfa-silinmis");
   await p.context().close();
   await s.app.close();
 });
@@ -728,13 +750,15 @@ await step("F4 tek sayfa, çok sekmeli Excel: iki sekmede geçen Dosya No'da Kay
   const staged = await must("çok sekmeli", s.api.post("/api/workspace/dataset/stage", { kind: "excel", fileName: "cok.xlsx", sheets }));
   await must("onay", s.api.post("/api/workspace/dataset/commit", { stageId: staged.stageId, mode: "replace", confirm: true }));
   const admin = await must("ben", s.api.get("/api/auth/me"));
+  // Sekmesi yazılmamış görev (eski sayfa ya da mobil): iki sekmede geçen numaranın hangisi olduğu bilinmez, düğme çizilmez; sekmesi yazılanda çizilir ve o sekmeyi açar.
+  await must("sekmeli", s.api.post("/api/workspace/tasks", { title: "Görev Mehmet", caseKey: "2026/12", caseTab: "Arşiv", assigneeId: admin.id, priority: "normal" }));
   for (const caseKey of ["2026/12", "2026/40", "2026/41"]) await must(caseKey, s.api.post("/api/workspace/tasks", { title: `Görev ${caseKey}`, caseKey, assigneeId: admin.id, priority: "normal" }));
   const p = await giris(s, "admin", PASS);
   await p.waitForFunction(() => window.HOF?.data?.rows?.filter(row => row.__hofKey === "2026/12").length === 2 && window.HOF.plans?.recordLabel, null, { timeout: 30000 });
   await p.evaluate(() => { window.HOF.workspace.openTasks("mine"); });
   await p.waitForSelector(`${TOP} [data-list] article`);
   const dugmeler = await p.$$eval(`${TOP} [data-list] article`, nodes => Object.fromEntries(nodes.map(node => [node.querySelector("b").textContent.trim(), Boolean(node.querySelector("[data-go]"))])));
-  ok(JSON.stringify([dugmeler["Görev 2026/12"], dugmeler["Görev 2026/40"], dugmeler["Görev 2026/41"]]) === "[false,true,true]", `F4-5 ${JSON.stringify(dugmeler)}`);
+  ok(JSON.stringify([dugmeler["Görev 2026/12"], dugmeler["Görev 2026/40"], dugmeler["Görev 2026/41"]]) === "[false,true,true]" && dugmeler["Görev Mehmet"], `F4-5 ${JSON.stringify(dugmeler)}`);
   await shot(p, "f4-iki-sekme");
   // Program açılışta ilk sekmenin ilk kaydını seçili getirir: seçili satır tıklamadan önce de vardır, aranan kişi beklenir.
   const once = await text(p, "table tr.selected");
@@ -742,6 +766,10 @@ await step("F4 tek sayfa, çok sekmeli Excel: iki sekmede geçen Dosya No'da Kay
   await p.waitForFunction(() => /Can Ak/.test(document.querySelector("table tr.selected")?.textContent || ""), null, { timeout: 8000 }).catch(() => {});
   const secili = await text(p, "table tr.selected");
   ok(!/Can Ak/.test(once) && /Can Ak/.test(secili), `F4-5 tek sekmedeki kayıt açılır: önce '${once}', sonra '${secili}'`);
+  await p.evaluate(() => { window.HOF.workspace.openTasks("mine"); });
+  await p.click(`${TOP} [data-go="2026/12"]`);
+  await p.waitForFunction(() => /Mehmet Başka/.test(document.querySelector("table tr.selected")?.textContent || ""), null, { timeout: 8000 }).catch(() => {});
+  ok(/Mehmet Başka/.test(await text(p, "table tr.selected")), "F4-8 görevin sekmesindeki kişi açılır, öbür sekmedeki değil");
   await p.context().close();
   await s.app.close();
 });
