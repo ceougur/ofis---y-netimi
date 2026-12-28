@@ -307,9 +307,9 @@ try {
     ok(card.includes("Kâğıt makbuz olarak düzenlendi; e-SMM gönderilmez"), "kartta nedeni yazar");
     // Ek (ana oturum, e-SMM ajanının gözlemi): e-SMM kullanıcısı kâğıt makbuz düzenlemez (kayıt 400 dönüyordu, düğme açıktı) → Düzenle pasif, nedeni görünür;
     // kâğıt belgede e-Belge XML'i yok → "XML İndir" yok (doğuştan kâğıt faturadaki gibi); başlık makbuz dilinde.
-    const modifyButton = await page.$(`${modal} [data-act="modify"]`);
-    const modifyTitle = modifyButton ? await modifyButton.getAttribute("title") : "";
-    ok(Boolean(modifyButton) && (await modifyButton.isDisabled()) && /kâğıt serbest meslek makbuzu düzenlemez/.test(modifyTitle || ""), `bırakılan makbuzda Düzenle pasif, nedeni: "${modifyTitle}"`);
+    // Kart yeniden çizilebilir: düğme iki ayrı okumada değil, tek okumada sorulur.
+    const { off: modifyOff, title: modifyTitle } = await page.$eval(`${modal} [data-act="modify"]`, node => ({ off: node.disabled, title: node.title }));
+    ok(modifyOff && /kâğıt serbest meslek makbuzu düzenlemez/.test(modifyTitle || ""), `bırakılan makbuzda Düzenle pasif, nedeni: "${modifyTitle}"`);
     ok(/Düzenle kapalı: Bu makbuz kâğıt makbuz olarak bırakıldı/.test(card), "Düzenle'nin nedeni kartta görünür yazı");
     ok(!(await page.$(`${modal} a[href$="/ubl.xml"]`)), "kâğıt makbuzda XML İndir yok");
     const closersHead = await textOf(page, `${modal} .hof-inv-closers h5`);
