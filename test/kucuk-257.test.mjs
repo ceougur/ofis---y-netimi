@@ -8,7 +8,7 @@ import vm from "node:vm";
 import { boot, must } from "./banka-210-ortak.mjs";
 
 const W = "/api/workspace";
-const kaynak = dosya => readFileSync(new URL(`../client/assets/${dosya}`, import.meta.url), "utf8");
+const kaynak = dosya => readFileSync(new URL(`../client/assets/${dosya}`, import.meta.url), "utf8").replaceAll("\r\n", "\n"); // Windows kopyasında satır sonu CRLF (ders 27)
 /** Kaynaktaki iki yazı arasını (ikincisi dahil) çalıştırır, istenen adları döndürür. */
 const parca = (dosya, bas, son, adlar, ortam = {}) => {
   const metin = kaynak(dosya);

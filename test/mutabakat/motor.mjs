@@ -318,7 +318,7 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
   // ---------- Bağımsız model ----------
   // deleted: Silinenler'deki cari hareketleri (Yargıç K2: geri yükleme K7'den ve dönem kilidinden geçer).
   const M = { kasa: { cash: 0, bank: 0, card: 0 }, cari: new Map(), stok: new Map(), plans: new Map(), cash: [], entries: [], moves: [], planEntries: [], invoices: new Map(), drafts: new Map(), cheques: new Map(), invCash: [], chqCash: [], bankLines: [], deleted: [], payments: [], posLines: [], posSales: [], pendingS206: [] };
-  const report = { seed, operations: 0, byKind: {}, rejectedAsExpected: 0, rejections: {}, mismatches: [], checks: 0, reportChecks: 0, integrityMs: [], timeline: { from: D0, to: T }, locks: [], heldCover: { candidates: 0, shown: 0 }, coverCancel: { cut: 0, adopted: 0 }, coverReturn: { cut: 0, adopted: 0 }, iadeYollari: {}, yilDonumu: { kronolojiOncekiYilRet: 0, kronolojiOncekiYilKabul: 0 } };
+  const report = { seed, operations: 0, byKind: {}, rejectedAsExpected: 0, rejections: {}, mismatches: [], checks: 0, reportChecks: 0, integrityMs: [], timeline: { from: D0, to: T }, locks: [], heldCover: { candidates: 0, shown: 0 }, coverCancel: { cut: 0, adopted: 0 }, coverReturn: { cut: 0, adopted: 0 }, coverDebt: { cut: 0, adopted: 0, single: 0, restored: 0 }, iadeYollari: {}, yilDonumu: { kronolojiOncekiYilRet: 0, kronolojiOncekiYilKabul: 0 } };
   const count = kind => (report.byKind[kind] = (report.byKind[kind] || 0) + 1);
   const accepted = way => (report.iadeYollari[way] = (report.iadeYollari[way] || 0) + 1); // yalnız programın kabul ettikleri
   const accounts = [];
@@ -920,6 +920,42 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
     if (cards.length > 1) await compareCovers(accountId, cards, was, money, report.coverReturn, { before });
   }
 
+  // 2.5.7 (S-256-7 = A, KULLANICI: "Taksitlendirilmiş Borç Yaz azaltılınca kart da küçülür; silinince de aynı yolla"; okunuşu S7: kart yalnız kalan borçtan büyük kaldığı kadar küçülür — 600 + 400 borç,
+  // kart 500: 400 silinince 500 kalır · 900 → 600 olunca 600 · 800 + 100'den 800 silinince 100). Ölçü borç azalmadan ÖNCE okunur (before), kesinti azalan tutarı aşmaz. Tek kartta kuruşu kuruşuna;
+  // birden çok kartta tutmayan sonuç iptaldeki gibi sınırlardan geçerse benimsenir ve SAYILIR (report.coverDebt). gone: borç cariden tümüyle kalktı (silindi, Alacak'a çevrildi) → kalanı 0 kart kapanır.
+  const debtCovers = async e => (e.kind === "debt" && [...M.plans.values()].some(p => p.accountId === e.accountId && p.covers && !p.invoiceId && ["active", "closed"].includes(p.status)) ? shownPlans(e.accountId) : null);
+  async function settleDebt(accountId, before, decrease, gone) {
+    if (!before || !(decrease > 0)) return null;
+    const cards = [...M.plans.entries()].filter(([, p]) => p.accountId === accountId && p.covers && !p.invoiceId && (p.status === "active" || p.status === "closed"));
+    const was = new Map(cards.map(([, p]) => [p, p.total]));
+    const money = coverMoney(M, accountId, { closed: true });
+    await trimCovers(accountId, { before, limit: decrease });
+    if (cards.length > 1) await compareCovers(accountId, cards, was, money, report.coverDebt, { before });
+    else if ([...was].some(([p, total]) => p.total < total)) report.coverDebt.single += 1;
+    const cuts = new Map();
+    for (const [p, total] of was) {
+      const closed = gone && p.status === "active" && planLeft(p) === 0;
+      if (closed) p.status = "closed";
+      if (p.total < total || closed) cuts.set(p, { cut: total - p.total, closed });
+    }
+    return cuts;
+  }
+  // Silinen Borç Yaz Silinenler'den dönünce silmenin kestiği pay karta döner, silmenin kapattığı kart yeniden açılır (hiç silinmemiş gibi); arada borç başka karta alınmışsa kartların Kalan'ı carinin
+  // borcunu aşmasın diye fazlası bu karttan düşer. before: geri yüklemeden önce okunan kartlar.
+  async function regrowDebt(accountId, cuts, before) {
+    for (const [p, { cut, closed }] of cuts || []) {
+      const id = [...M.plans.entries()].find(([, plan]) => plan === p)?.[0];
+      if (!id || !["active", "closed"].includes(p.status) || p.accountId !== accountId) continue;
+      if (closed && p.status === "closed") p.status = "active";
+      p.total += cut;
+      const shown = before.get(id);
+      const others = [...before].reduce((sum, [other, row]) => sum + (other === id ? 0 : row.left), 0);
+      const back = coverCuts([[id, p]], new Map([[id, shown ? shown.total - shown.left : 0]]), (M.cari.get(accountId) || 0) - others, cut);
+      p.total -= back.get(p) || 0;
+      report.coverDebt.restored += 1;
+    }
+  }
+
   // ---------- Fatura (v2.0.15): bağımsız model ----------
   // Her fatura modelde: tür, cari, tarih, kalemler (kuruş), TL ödenecek, cariye/Kasa'ya/stoğa/çeke/taksite etkileri.
   // İptalde bu etkiler birebir geri alınır; iade faturası asıl faturanın kalan miktarından kesilir.
@@ -1460,11 +1496,13 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
         const next = { ...e, kind: flip, amount, method, bankId: e.bankId && method === e.method ? e.bankId : "" };
         const eff = x => ({ method: x.kind === "in" || x.kind === "out" ? x.method : "", cents: x.kind === "in" ? x.amount : -x.amount });
         const force = R.chance(0.5);
+        const covers = await debtCovers(e);
         const r = await api("PUT", `/api/workspace/accounts/${e.accountId}/entries/${e.id}`, { kind: flip, amount: tl(amount), method, note: "Düzeltildi", date: e.date, cashForce: force, ...(e.bankId ? { negativeOk: true } : {}) });
         if (negative(r, changeOuts(eff(e), eff(next), e.date), force, kind)) return;
         mustOk(r, kind);
         const sign = x => (x.kind === "debt" || x.kind === "out" ? x.amount : -x.amount);
         cariAdd(e.accountId, sign(next) - sign(e));
+        await settleDebt(e.accountId, covers, e.amount - (flip === "debt" ? amount : 0), flip !== "debt");
         if (e.kind === "in" || e.kind === "out") { M.kasa[e.method] -= e.kind === "in" ? e.amount : -e.amount; M.kasa[method] += e.kind === "in" ? amount : -amount; }
         Object.assign(e, next);
         return;
@@ -1474,10 +1512,12 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
         if (!e) return;
         const force = R.chance(0.5);
         const query = [force ? "cashForce=1" : "", e.bankId ? "negativeOk=1" : ""].filter(Boolean).join("&");
+        const covers = await debtCovers(e);
         const r = await api("DELETE", `/api/workspace/accounts/${e.accountId}/entries/${e.id}${query ? `?${query}` : ""}`);
         if (e.kind === "in" && negative(r, [[e.method, e.amount, e.date]], force, kind)) return;
         mustOk(r, kind);
         cariAdd(e.accountId, e.kind === "debt" || e.kind === "out" ? -e.amount : e.amount);
+        e.coverCuts = await settleDebt(e.accountId, covers, e.amount, true);
         if (e.kind === "in") M.kasa[e.method] -= e.amount;
         if (e.kind === "out") M.kasa[e.method] += e.amount;
         M.entries.splice(M.entries.indexOf(e), 1);
@@ -1495,11 +1535,14 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
         const change = e.bankId && (e.kind === "in" || e.kind === "out") ? [{ bankId: e.bankId, cents: e.kind === "in" ? e.amount : -e.amount, date: e.date }] : [];
         const goesNegative = change.length && change[0].cents < 0 && bankGoesNegative(change, e.date);
         const negativeOk = goesNegative && R.chance(0.6);
+        const covers = e.coverCuts?.size ? await shownPlans(e.accountId) : null;
         const r = await api("POST", "/api/admin/trash/restore", { id: item.id, ...(negativeOk ? { negativeOk: true } : {}) });
         if (!open(e.date)) return expectReject(r, "period-locked", kind);
         if (goesNegative && !negativeOk) return expectReject(r, "cash-negative", kind);
         mustOk(r, kind);
         cariAdd(e.accountId, e.kind === "debt" || e.kind === "out" ? e.amount : -e.amount);
+        if (covers) await regrowDebt(e.accountId, e.coverCuts, covers);
+        e.coverCuts = null;
         if (e.kind === "in") M.kasa[e.method] += e.amount;
         if (e.kind === "out") M.kasa[e.method] -= e.amount;
         M.deleted.splice(M.deleted.indexOf(e), 1);
