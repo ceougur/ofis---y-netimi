@@ -72,6 +72,10 @@ const H = {
   // Kart açılırken iki borcu da içine aldı; iadeden sonraki tutarı (600) borçlardan birine eşit düşse de iade kartın öbür borcunu kapatır, taksitini değil.
   "600 (09.11) + 180 (13.03) borç, kart 780, stoktan iade 180": { adim: [borc("01.09", 600, "09.11"), borc("02.09", 180, "13.03"), borcKarti("11.09", "11.09", 780, 3, "23.10"), stokIade("03.10", 180)],
     bekle: [600, 600, 600, ["overdue", 600, 0, 0, 600, ["2026-10-23 180", "2026-11-23 160", "2026-12-23 260"]]] },
+  // İade ikinci (yeni) kartı küçültür ve onun borcunu kapatır; aynı 40 TL ilk kartın gecikmiş taksitini de kapatmaz. 370 + 460 = bakiye 830.
+  "iki kart, stoktan iade 40": { adim: [fatura("01.11", 500, "20.01"), borcKarti("02.11", "02.11", 500, 5, "15.12"), tahsilat("20.11", 130), borc("04.12", 500, "14.04"), borcKarti("14.12", "14.12", 500, 5, "13.03"), stokIade("16.12", 40)],
+    bekle: [70, 170, 830, ["overdue", 500, 130, 0, 370, ["2026-12-15 0", "2027-01-15 70", "2027-02-15 100", "2027-03-15 100", "2027-04-15 100"]], ["active", 460, 0, 0, 460, ["2027-03-13 60", "2027-04-13 100", "2027-05-13 100", "2027-06-13 100", "2027-07-13 100"]]] },
+  "ödenmiş kartın borcu silindi, geri yüklendi": { adim: [borc("02.11", 100, "05.11"), borcKarti("03.11", "03.11", 100, 1, "01.12"), karttan("05.11", 0, 100), sil("10.11", 0), geriYukle("11.11", 0)], bekle: [0, 0, 0, ["done", 100, 100, 0, 0, ["2026-12-01 0"]]] },
   "Borç Yaz Alacak Yaz'a çevrildi": { adim: uclu([duzelt("10.11", 0, { tutar: 900, kind: "credit" })]), bekle: [0, 0, -900, ["closed", 0, 0, 0, 0, []]] },
   "Borç Yaz başka cariye taşındı": { adim: uclu([duzelt("10.11", 0, { tutar: 900, tasi: true })]), bekle: [0, 0, 0, ["closed", 0, 0, 0, 0, []]] },
 };

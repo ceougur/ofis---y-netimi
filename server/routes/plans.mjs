@@ -2500,7 +2500,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     for (const plan of trimCovers(accountId, user, note, { limit: room })) add(plan.id, plan.cut, plan.items || []);
     if (removed) for (const planId of new Set([...covers.keys(), ...Object.keys(cuts)])) if (leftOf(planId) <= 0.005 && store.get("SELECT 1 AS found FROM plans WHERE id = ? AND status = 'active'", planId)) {
       closeForInvoice(user, planId, { reason: "cover-debt-removed", note });
-      if (cuts[planId]) cuts[planId].closed = true;
+      (cuts[planId] ||= { cut: 0, items: [], rest: 0 }).closed = true;
     }
     return { ids: Object.keys(cuts), cuts };
   }
@@ -2511,7 +2511,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     for (const [planId, row] of Object.entries(cuts && typeof cuts === "object" ? cuts : {})) {
       const plan = store.get("SELECT total, status, close_rule AS closeRule FROM plans WHERE id = ? AND deleted_at IS NULL AND account_id = ? AND covers_balance = 1", planId, accountId);
       const amount = plan ? roundMoney(Number(row?.cut) || 0) : 0;
-      if (!(amount > 0.005) || waivesRemaining(plan)) continue;
+      if (!plan || !(amount > 0.005 || row?.closed) || waivesRemaining(plan)) continue;
       if (row.closed && plan.status === "closed") {
         store.run("UPDATE plans SET status = 'active', closed_at = NULL, updated_by = ?, updated_at = ? WHERE id = ?", user.id, now(), planId);
         audit(user, "plan.updated", planId, { previous: { status: "closed", total: plan.total }, status: "active", reason: "cover-debt-restored", note });
