@@ -447,6 +447,8 @@ export function createObligationInput({ store }) {
     const map = ledgers || ledgerLines({ ids });
     const tables = settleTables();
     const extras = obligationExtras(null, null, { history });
+    // Az cari istenince yalnız onların geçmişi okunur (işlem içinde bellek yok: her çağrı bütün geçmişleri yeniden ayrıştırırdı).
+    if (extras.needs?.needed.size) extras.histories = readHistories(store, [...map.keys()].filter(id => extras.needs.needed.has(id)));
     const out = new Map();
     for (const [accountId, lines] of map) out.set(accountId, withExtras(batchSettleInput(accountId, lines, tables, day), extras, accountId));
     return out;
