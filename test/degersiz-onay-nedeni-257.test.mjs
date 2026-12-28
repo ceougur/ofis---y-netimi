@@ -82,6 +82,22 @@ describe("2.5.7 A17 — onay, kalkan KDV Payı işaretinin nedenini yazar", { co
     const onay = await p.kaydet();
     assert.equal(onay.match(NEDEN)?.[1], "Bu alacağın faturasında KDV yok.", onay);
   });
+  it("tutar değişirken kopan bağlantı geri geldi: işaret geri gelmez, neden onayda kalır; kullanıcı kutuya dokununca düşer", async () => {
+    let bagli = true;
+    const p = await pencere(() => { if (!bagli) throw new Error(kapa); return payli(50000); });
+    p.isaretle(true);
+    bagli = false;
+    await p.yazTutar("24");
+    bagli = true;
+    await p.yazTutar("2400");
+    assert.deepEqual([p.kutu.checked, p.kutu.disabled], [false, false]);
+    const onay = await p.kaydet();
+    assert.equal(onay.match(NEDEN)?.[1], "işaret kalktı (KDV payı okunamadı); pay için kutuyu yeniden işaretleyin.", onay);
+    p.isaretle(true);
+    assert.match(await p.kaydet(), /KDV payı 500,00 TL İndirilecek KDV'ye alınacak/);
+    p.isaretle(false);
+    assert.doesNotMatch(await p.kaydet(), /KDV payı/);
+  });
   it("işaret hiç konmadıysa ya da kullanıcı kaldırdıysa onay bugünkü gibi", async () => {
     let bagli = true;
     const p = await pencere(() => { if (!bagli) throw new Error(kapa); return payli(50000); });

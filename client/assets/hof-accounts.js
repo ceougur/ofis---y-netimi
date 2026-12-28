@@ -1862,7 +1862,7 @@
     let suggested = first ? (first.offerMinor > 0 ? amountText(first.offerMinor) : "") : amountText(record.remainingMinor);
     let ticket = 0;
     let settleVat = async () => {}; // yanlış tarih yüzünden kalkan işaret, tarih düzeltilip beklemeden Kaydet'e basılınca da karara bağlanır (S-255-40)
-    let lostVat = () => ""; // kullanıcının işareti program tarafından kaldırılmış ve kutu hâlâ kapalıysa nedeni: onay KDV'siz açılırken söylenir
+    let lostVat = () => ""; // kullanıcının işareti program tarafından kaldırılmış ve geri gelmemişse nedeni: onay KDV'siz açılırken söylenir
     const quoteOf = (date, amount) => HOF.api(doubtfulUrl(account.id, `/${encodeURIComponent(record.id)}/write-off?date=${encodeURIComponent(date)}${amount ? `&amount=${encodeURIComponent(amount)}` : ""}`));
     HOF.formModal({
       title: "Değersiz Alacak Yaz",
@@ -1889,26 +1889,27 @@
         let shown = { date: today, amount: "" };
         let marked = null;
         let droppedByDate = false;
-        let dropped = false;
-        lostVat = () => (dropped ? vatText.textContent : "");
+        let dropped = ""; // programın kaldırdığı işaretin nedeni; işaret geri gelince ya da kullanıcı kutuya dokununca boşalır
+        lostVat = () => (dropped && !vatBox.disabled ? `işaret kalktı (${dropped.replace(/\.$/, "")}); pay için kutuyu yeniden işaretleyin.` : dropped);
         vatBox.addEventListener("change", () => {
           marked = vatBox.checked ? shown : null;
           droppedByDate = false;
+          dropped = "";
         });
         const showVat = (minor, message, at = shown, typing = false) => {
           shown = at;
           vatBox.disabled = !(minor > 0) && !(typing && vatBox.checked);
           if (vatBox.disabled) {
-            if (vatBox.checked) {
-              droppedByDate = Boolean(marked) && at.date !== marked.date && at.amount === marked.amount;
-              dropped = true;
-            }
+            if (vatBox.checked) droppedByDate = Boolean(marked) && at.date !== marked.date && at.amount === marked.amount;
+            if (vatBox.checked || dropped) dropped = message;
             vatBox.checked = false;
           } else if (minor > 0) {
             if (droppedByDate) vatBox.checked = true;
             droppedByDate = false;
-            dropped = false;
-            if (vatBox.checked) marked = at;
+            if (vatBox.checked) {
+              marked = at;
+              dropped = "";
+            }
           }
           vatText.textContent = message;
         };
