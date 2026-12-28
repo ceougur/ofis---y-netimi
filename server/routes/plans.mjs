@@ -2500,19 +2500,22 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     }
     return { ids: Object.keys(cuts), cuts };
   }
-  // Silinen Borç Yaz Silinenler'den dönünce: silmenin karttan kestiği taksitler kendi vade ve notuyla geri gelir, silmenin kapattığı kart yeniden açılır (stok iadesinin silinmesiyle aynı yol). Kart, carinin o
-  // günkü taksitlendirilmemiş borcunu aşmaz (arada başka kart açılmış ya da para alınmışsa o kadar az büyür).
+  // Silinen Borç Yaz Silinenler'den dönünce: silmenin karttan kestiği taksitler kendi vade ve notuyla geri gelir, silmenin kapattığı kart yeniden açılır (stok iadesinin silinmesiyle aynı yol). Kart hiç
+  // silinmemiş gibi olur; arada başka kart açılmışsa kartların görünen Kalan'ı carinin borcunu aşmasın diye fazlası bu karttan geri alınır (trimCovers — silmedeki ölçünün aynısı; öbür kartlar değişmez).
   function regrowForDebt(user, accountId, cuts, note) {
     const ids = [];
     for (const [planId, row] of Object.entries(cuts && typeof cuts === "object" ? cuts : {})) {
       const plan = store.get("SELECT total, status, close_rule AS closeRule FROM plans WHERE id = ? AND deleted_at IS NULL AND account_id = ? AND covers_balance = 1", planId, accountId);
-      const amount = plan ? roundMoney(Math.min(Number(row?.cut) || 0, uncoveredDebt(accountId, user))) : 0;
+      const amount = plan ? roundMoney(Number(row?.cut) || 0) : 0;
       if (!(amount > 0.005) || waivesRemaining(plan)) continue;
       if (row.closed && plan.status === "closed") {
         store.run("UPDATE plans SET status = 'active', closed_at = NULL, updated_by = ?, updated_at = ? WHERE id = ?", user.id, now(), planId);
         audit(user, "plan.updated", planId, { previous: { status: "closed", total: plan.total }, status: "active", reason: "cover-debt-restored", note });
       }
-      if (growForInvoice(user, planId, amount, roundMoney((Number(plan.total) || 0) + amount), note, { items: Array.isArray(row.items) ? row.items : null })) ids.push(planId);
+      if (!growForInvoice(user, planId, amount, roundMoney((Number(plan.total) || 0) + amount), note, { items: Array.isArray(row.items) ? row.items : null })) continue;
+      ids.push(planId);
+      const others = store.all("SELECT id FROM plans WHERE account_id = ? AND deleted_at IS NULL AND id <> ?", accountId, planId).map(other => other.id);
+      trimCovers(accountId, user, note, { keep: others, limit: amount });
     }
     return ids;
   }

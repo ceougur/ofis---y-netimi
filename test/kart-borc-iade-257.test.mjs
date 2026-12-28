@@ -2,7 +2,8 @@
 // devredilmiş ikizi yan yana; beklenen sayılar ELLE.
 //   KARARLAR: S-256-10 = A ve S151 = B (stoktan iade yalnız kartı küçültür; Kalan = kart − tahsilat), S-256-7 = A (kart, kalan borçtan büyük olduğu kadar küçülür), S206 = A (kalanı biten kart kapanır).
 // DERS 59 — "hangi yanlış kod geçerdi?": iadeyi vade sırasındaki ilk taksite yazan, vadesiz borçta geçer, vadeli borçta kartı "Tamamlandı" gösterir · kartı silinen borcun payı kadar küçülten 900 → 600'de
-//   geçer, 600 + 400'de düşer · geri yüklemede kartı yalnız büyüten, silmenin kapattığı kartta düşer · eski kartta payı bakiyeye bakmadan gösteren yeni dosyada geçer, eski kartta Kalan'ı 280 gösterir.
+//   geçer, 600 + 400'de düşer · geri yüklemede kartı yalnız büyüten, silmenin kapattığı kartta düşer; büyümeyi carinin bakiyesiyle sınırlayan, kart
+//   seçmeden para alınmışsa düşer · eski kartta payı bakiyeye bakmadan gösteren yeni dosyada geçer, eski kartta Kalan'ı 280 gösterir.
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { before, describe, it } from "node:test";
@@ -44,6 +45,9 @@ const H = {
     bekle: [50, 150, 750, ["overdue", 1100, 350, 0, 750, ["2026-12-01 0", "2027-01-01 50", "2027-02-01 100", "2027-03-01 200", "2027-04-01 200", "2027-05-01 200"]]] },
   "Borç Yaz silindi, geri yüklendi": { adim: uclu([sil("10.11", 0), geriYukle("11.11", 0)]), bekle: [600, 900, 900, ["overdue", 900, 0, 0, 900, UC]] },
   "800 + 100'den 800 silindi, geri yüklendi": { adim: [borc("01.11", 800, "05.11"), borc("02.11", 100, "05.11"), borcKarti("03.11", "03.11", 900, 3, "01.12"), sil("10.11", 0), geriYukle("11.11", 0)], bekle: [600, 900, 900, ["overdue", 900, 0, 0, 900, UC]] },
+  "kart seçmeden 120 alındı, Borç Yaz silindi, geri yüklendi": { adim: uclu([tahsilat("05.11", 120), sil("10.11", 0), geriYukle("11.11", 0)]), bekle: [480, 780, 780, ["overdue", 900, 120, 0, 780, ["2026-12-01 180", "2027-01-01 300", "2027-02-01 300"]]] },
+  "arada başka borç ve kartı yazıldı, silinen Borç Yaz geri yüklendi": { adim: uclu([sil("10.11", 0), borc("11.11", 300, "15.05"), borcKarti("12.11", "12.11", 300, 1, "01.03"), geriYukle("13.11", 0)]),
+    bekle: [600, 900, 1200, ["overdue", 900, 0, 0, 900, UC], ["active", 300, 0, 0, 300, ["2027-03-01 300"]]] },
   "600 + 400 borca 500'lük kart, 400 silindi": { adim: [borc("05.09", 600, "23.05"), borc("06.09", 400, "13.05"), borcKarti("09.10", "09.10", 500, 5, "05.11"), sil("16.10", 1)], bekle: [300, 400, 600, ["overdue", 500, 0, 0, 500, ["2026-11-05 100", "2026-12-05 100", "2027-01-05 100", "2027-02-05 100", "2027-03-05 100"]]] },
   "600 + 400 borca 500'lük kart, 600 silindi": { adim: [borc("05.09", 600, "23.05"), borc("06.09", 400, "13.05"), borcKarti("09.10", "09.10", 500, 5, "05.11"), sil("16.10", 0)], bekle: [200, 300, 400, ["overdue", 400, 0, 0, 400, ["2026-12-05 100", "2027-01-05 100", "2027-02-05 100", "2027-03-05 100"]]] },
   "Borç Yaz Alacak Yaz'a çevrildi": { adim: uclu([duzelt("10.11", 0, { tutar: 900, kind: "credit" })]), bekle: [0, 0, -900, ["closed", 0, 0, 0, 0, []]] },
