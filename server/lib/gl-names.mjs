@@ -48,7 +48,7 @@ export function bankNameMask(store) {
   }
   const rows = [
     ...(hasTable(store, "bank_accounts") ? store.all("SELECT id, gl_sub AS sub, code, bank_name AS bank, name FROM bank_accounts WHERE gl_sub <> ''") : []),
-    ...(hasTable(store, "pos_terminals") ? store.all("SELECT id, gl_sub AS sub, code, '' AS bank, name FROM pos_terminals WHERE gl_sub <> ''") : []),
+    ...(hasTable(store, "pos_terminals") ? store.all("SELECT id, gl_sub AS sub, code, '' AS bank, name, 1 AS pos FROM pos_terminals WHERE gl_sub <> ''") : []),
   ];
   // Önce bugünkü adlar: eski adı başka hesabın bugünkü adı olan hesap onun kodunu almasın.
   for (const eski of [false, true]) {
@@ -58,7 +58,8 @@ export function bankNameMask(store) {
       for (const name of names) {
         if (row.bank) for (const bank of banks) put(joined(bank, name), row.sub);
         put(`${row.sub} ${joined(row.code, name)}`, row.sub);
-        put(`Açılış Bakiyesi · ${name}`, `Açılış Bakiyesi · ${row.sub}`);
+        if (row.pos) put(`POS Gün Sonu · ${name}`, `POS Gün Sonu · ${row.sub}`);
+        else put(`Açılış Bakiyesi · ${name}`, `Açılış Bakiyesi · ${row.sub}`);
       }
     }
   }

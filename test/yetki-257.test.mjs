@@ -53,12 +53,16 @@ describe("2.5.7 — yetkisi olmayana ad ve tutar gitmez", () => {
   it("C5: Banka Raporları yetkisi olmayana hiçbir raporda banka hesabı / POS adı yazılmaz, yerinde alt hesap kodu; yetkisi olana bugünkü gibi", async () => {
     const zumrut = await openAccount(api, { bankName: "Zümrüt Bankası", name: "Gizli", kind: "demand", usePos: true, useCheque: true, opening: { date: "2026-10-01", amount: "1.000", confirmed: true } });
     const ikinci = await openAccount(api, { bankName: "Zümrüt Bankası", name: "Gizli İki", kind: "demand", opening: { date: "2026-10-01", amount: "500", confirmed: true } });
-    await openPos(api, ziraatPos(zumrut.id, { name: "Gizli POS" }));
+    const pos = await openPos(api, ziraatPos(zumrut.id, { name: "Gizli POS" }));
+    const eskiPos = await openPos(api, ziraatPos(zumrut.id, { name: "Saklı POS", merchantNo: "257" }));
     const cari = (await must("cari", api.post(`${W}/accounts`, { name: "Çekli Müşteri", type: "customer" }))).id;
     const cek = await must("çek", api.post(`${W}/cheques`, { direction: "in", kind: "cheque", accountId: cari, amount: "700", dueDate: "2026-10-20", date: GUN, number: "111" }));
     await must("tahsile", api.post(`${W}/cheques/${cek.id}/actions`, { action: "bank-deposit", date: GUN, bankAccountId: zumrut.id }));
+    // Gün sonu fişi POS'un adıyla yazılır (POS Gün Sonu · <ad>); 05.10 satışı 07.10'da bankaya geçmiş olur.
+    for (const posId of [pos.id, eskiPos.id]) await must("kartla tahsilat", api.post(`${W}/accounts/${cari}/entries`, { kind: "in", amount: "300", method: "card", posId, posTerminalId: posId, date: "2026-10-05", similarOk: true }));
     // Metinler yazıldıkları günkü adı taşır: sonradan değişen ad eskisini açığa çıkarmaz.
     await must("ad değişti", api.put(`${BANK}/accounts/${ikinci.id}`, { bankName: "Yakut Bankası", name: "Saklı" }));
+    await must("POS adı değişti", api.put(`${BANK}/pos/${eskiPos.id}`, { ...ziraatPos(zumrut.id, { merchantNo: "257" }), name: "Yakut POS" }));
     const yetkili = (await kisi("banka-goren", "avukat", { add: ["overview.view"], remove: [] })).client;
     const { client: yetkisiz } = await kisi("banka-gormeyen", "avukat", { add: ["overview.view"], remove: ["bank.reports"] });
     const AD = /Zümrüt|Yakut|Gizli|Saklı/;
@@ -75,6 +79,7 @@ describe("2.5.7 — yetkisi olmayana ad ve tutar gitmez", () => {
     }
     assert.deepEqual({ adli, sizan }, { adli: RAPORLAR, sizan: [] });
     assert.ok(metin.yevmiye.includes("Açılış Bakiyesi · 102.01") && metin.yevmiye.includes("Açılış Bakiyesi · 102.02"), metin.yevmiye.slice(0, 600));
+    for (const id of ["yevmiye", "buyuk-defter", "banka-pos-hareketleri"]) for (const kod of ["108.01", "108.02"]) assert.ok(metin[id].includes(`POS Gün Sonu · ${kod}`), `${id}: POS Gün Sonu · ${kod}`);
     assert.ok(metin["cek-hareketleri"].includes("Bankaya tahsile verildi (102.01)"));
     assert.ok(metin["defter-mutabakati"].includes("Alt Hesap Mutabakatı (102.01)"));
     const pdf = await yetkisiz.raw("GET", `${W}/report-center/yevmiye/pdf?from=2026-10-01&to=2026-10-31`);
