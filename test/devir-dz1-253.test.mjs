@@ -104,7 +104,8 @@ describe("DZ1 M2 / M4 — 2.5.2'nin SAKLI Devir Raporu okunurken Türkçe (ekran
       assert.ok(!(row[0] === "Hareketler" && INTERNAL.test(row[1])), `ekranda iç ad: ${row[1]}`);
       assert.ok(!row.some(cell => STOCK_ID.test(String(cell))), `ekranda iç stok kimliği: ${row.join(" | ")}`);
     }
-    assert.deepEqual(got.summary, stored.rapor.summary, "özet aynen");
+    assert.ok(stored.rapor.summary.some(([ad]) => ad === "Veri Sürümü"), "ön koşul: 2.5.2 özetinde iç kimlik kutusu");
+    assert.deepEqual(got.summary, stored.rapor.summary.filter(([ad]) => ad !== "Veri Sürümü"), "özet aynen; iç kimlik kutusu (Veri Sürümü) okunurken atılır (2.5.7 plan §4 D9)");
 
     // PDF
     const pdf = await api.raw("GET", `/api/admin/devir/rapor.pdf?${Q}`);

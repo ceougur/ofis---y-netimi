@@ -77,6 +77,8 @@ const OLD_CLOSING_NAME = "Kapanış Öncesi / Sonrası";
 /** 2.5.7 (plan §4 D9): bağ satırında satırın iç kimliği ("plan-…", "aentry-…") yazılmaz; saklı eski raporda okurken atılır. */
 const LINK_ID = / [a-z]+-\S+ \((\d{2}\.\d{2}\.\d{4}|)\) → /;
 const CARRIED_ITEM = "Devreden Açık Kalem";
+/** Aynı karar: 2.5.6 ve öncesinin özetindeki iç kimlik kutusu saklı raporda okurken atılır. */
+const DATA_VERSION = "Veri Sürümü";
 const LINK_LABELS = new Set(["Bağı Arşiv Başvurusuna Çevrilen Ödeme", "Bağı Açık Kaleme Yönelen Ödeme"]);
 /**
  * 2.5.3 DZ1 (M2 / M4 — DKB DÜŞÜK-1 / -3; BAŞ MİMAR KARARI K1): SAKLI Devir Raporu (arsiv/<yıl>/devir-raporu.json) OKUNURKEN — 2.5.2 ve önceki sürümlerin yazdığı raporda
@@ -98,7 +100,7 @@ export function readableStoredReport(rapor) {
     }
     return row;
   });
-  return { ...rapor, rows };
+  return { ...rapor, rows, ...(Array.isArray(rapor.summary) ? { summary: rapor.summary.filter(box => box?.[0] !== DATA_VERSION) } : {}) };
 }
 
 /** Rapor tablosunun kolonları (ekran = PDF = Excel). */
