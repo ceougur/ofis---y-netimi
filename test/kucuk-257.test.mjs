@@ -56,6 +56,28 @@ describe("2.5.7 — küçük görünüm maddeleri", () => {
     assert.equal(meta({ rowCount: 2, recordCount: 0, linked: true }), "2 kayıt · Sheets'e bağlı");
   });
 
+  it("D17: gizlenen sekmeye eklenmiş kayıt sayılmaz, sekme geri gelince sayılır; aynı numara dosyayla yeniden gelse de sayı tablodaki kadardır", async () => {
+    const yukle = async (sheets, mode) => {
+      const hazir = await must("yükle", api.post(`${W}/dataset/stage`, { kind: "excel", fileName: "iki.xlsx", sheets: sheets.map(([name, ...rows]) => ({ name, matrix: [["Dosya No", "Ad"], ...rows], start: { r: 0, c: 0 } })) }));
+      await must("uygula", api.post(`${W}/dataset/commit`, { stageId: hazir.stageId, mode, confirm: true }));
+    };
+    const { meta } = parca("hof-sessions.js", "  const meta = item =>", '.join(" · ");', "meta", { number: String });
+    const sayilar = async () => {
+      const sayfa = (await must("sayfalar", api.get(`${W}/sessions`))).sessions.find(item => item.current);
+      const { rows } = (await api.client.get(`/api/trpc/sheets.getRows?input=${encodeURIComponent(JSON.stringify({ json: {} }))}`)).data.result.data.json;
+      return [meta(sayfa), rows.length];
+    };
+    await yukle([["Süren", ["2027/1", "Kayıt Bir"]], ["Biten", ["2027/2", "Kayıt İki"]]], "replace");
+    for (const [no, sheet] of [["2027/3", "Süren"], ["2027/4", "Biten"]]) await must("yeni kayıt", api.post(`${W}/records`, { values: { "Dosya No": no, Ad: `Kayıt ${no}` }, sheet }));
+    const hepsi = await sayilar();
+    await must("sekme gizle", api.post(`${W}/tabs/hide`, { tab: "Biten", confirm: true }));
+    const gizli = await sayilar();
+    await yukle([["Süren", ["2027/3", "Dosyadan Da Gelen"]]], "merge");
+    const ekli = await sayilar();
+    await must("sekme geri", api.post(`${W}/tabs/unhide`, { original: "Biten" }));
+    assert.deepEqual([hepsi, gizli, ekli, await sayilar()], [["5 kayıt (3 yeni)", 5], ["3 kayıt (2 yeni)", 3], ["4 kayıt (2 yeni)", 4], ["6 kayıt (3 yeni)", 6]], "önceki sınamanın kaydı (2026/3) sekmesi kalkınca Süren'de görünür");
+  });
+
   it("2.4: dövizli faturada kur değişince pencere 'kart kapalı kalır' demez (sunucu kartı yeniden kurar); kur aynıysa der", async () => {
     const ortam = { payBody: form => ({ cash: [], cheques: [], ...form.pay }), amountNum: Number };
     const { planKeyOf, closedPlanStays } = parca("hof-invoices.js", "  const planKeyOf = ", "< 0.005;", "planKeyOf, closedPlanStays", ortam);

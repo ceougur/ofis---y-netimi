@@ -771,27 +771,34 @@ export function createDatasetService({ store, audit, readGoogleSheet, bumpClient
   const rowCount = () => store.get("SELECT COUNT(*) AS count FROM dataset_rows WHERE dataset_key = ?", activeKey()).count;
   const hasData = () => rowCount() > 0 || recordCount() > 0 || Boolean(linkedUrl());
   // Sayfa şeridindeki sayı (2.0.25, müşteri: "sekmeyi sildim, yukarıda hâlâ 109 kayıt diyor"): "Sekmeyi Sil" sekmeyi
-  // ekrandan kaldırır, veri durur; şerit gizli sekmenin satırlarını ve "Kaydı Sil" ile silinen satırları saymaz.
-  // Sekmesiz eski satırın yerleşimi (placeRecord) burada izlenmez. Gizli sekme sayımı bütün satırları tarar; sonuç
-  // satır sayısı, silinen sayısı, veri değişim zamanı ve gizli sekme ayarıyla önbellekte tutulur.
+  // ekrandan kaldırır, veri durur; şerit gizli sekmenin satırlarını, oraya programda eklenmiş kayıtları (2.5.7) ve "Kaydı Sil" ile silinen
+  // satırları saymaz. Sekmesiz eski satırın yerleşimi (placeRecord) burada izlenmez. Gizli sekme sayımı bütün satırları tarar; sonuç
+  // satır ve kayıt sayısı, silinen sayısı, değişim zamanları ve gizli sekme ayarıyla önbellekte tutulur.
   const visibleCounts = new Map();
-  function visibleRowCount() {
+  function visibleCount() {
     const key = activeKey();
     const total = rowCount();
     const removed = store.get("SELECT COUNT(*) AS count FROM deleted_records d JOIN dataset_rows r ON r.dataset_key = d.source_name AND r.case_key = d.case_key WHERE d.source_name = ?", key).count;
+    // records: şeritteki "yeni kayıt" sayısı — uygulamada eklenip silinmemiş kayıtlar.
+    const live = "FROM records r WHERE r.source_name = ? AND NOT EXISTS (SELECT 1 FROM deleted_records d WHERE d.source_name = r.source_name AND d.case_key = r.case_key)";
+    const added = store.get(`SELECT COUNT(*) AS count, MAX(r.updated_at) AS at ${live}`, key);
     const { hidden } = tabSettings();
-    if (!Object.keys(hidden).length) return total - removed;
-    const stamp = `${total}|${removed}|${sget(S.changedAt, "")}|${JSON.stringify(hidden)}`;
+    if (!Object.keys(hidden).length) return { rows: total - removed, records: added.count };
+    const stamp = `${total}|${removed}|${added.count}|${added.at || ""}|${sget(S.changedAt, "")}|${JSON.stringify(hidden)}`;
     const cached = visibleCounts.get(key);
     if (cached?.stamp === stamp) return cached.count;
-    let count = 0;
-    const sql = "SELECT COALESCE(NULLIF(r.tab, ''), json_extract(r.values_json, '$.__sheet'), '') AS tab, COUNT(*) AS count FROM dataset_rows r WHERE r.dataset_key = ? AND NOT EXISTS (SELECT 1 FROM deleted_records d WHERE d.source_name = r.dataset_key AND d.case_key = r.case_key) GROUP BY 1";
-    for (const row of store.all(sql, key)) if (!isHiddenTab(row.tab, hidden)) count += row.count;
+    const count = { rows: 0, records: added.count };
+    const tabs = new Set();
+    const sql = "SELECT COALESCE(NULLIF(r.tab, ''), json_extract(r.values_json, '$.__sheet'), '') AS tab, SUM(NOT EXISTS (SELECT 1 FROM deleted_records d WHERE d.source_name = r.dataset_key AND d.case_key = r.case_key)) AS count FROM dataset_rows r WHERE r.dataset_key = ? GROUP BY 1";
+    for (const row of store.all(sql, key)) {
+      if (row.tab) tabs.add(row.tab);
+      if (!isHiddenTab(row.tab, hidden)) count.rows += row.count;
+    }
+    // Eklendiği sekme artık tabloda yoksa kayıt başka sekmede görünür (placeRecord): sayılır.
+    if (tabs.size) for (const row of store.all(`SELECT COALESCE(json_extract(r.values_json, '$.__sheet'), '') AS tab, COUNT(*) AS count ${live} GROUP BY 1`, key)) if (isHiddenTab(row.tab, hidden) && (tabs.has(row.tab) || row.tab === APP_TAB)) count.records -= row.count;
     visibleCounts.set(key, { stamp, count });
     return count;
   }
-  // Şeritteki "yeni kayıt" sayısı: uygulamada eklenip silinmemiş kayıtlar.
-  const liveRecordCount = () => store.get("SELECT COUNT(*) AS count FROM records r WHERE r.source_name = ? AND NOT EXISTS (SELECT 1 FROM deleted_records d WHERE d.source_name = r.source_name AND d.case_key = r.case_key)", activeKey()).count;
 
   function tabsOf(rows) {
     const tabs = [];
@@ -1903,14 +1910,15 @@ export function createDatasetService({ store, audit, readGoogleSheet, bumpClient
     const list = [{ key: DATASET_KEY, name: setting(REG.defaultName, ""), createdAt: null }, ...extra].map(item =>
       withKey(item.key, () => {
         const label = sget(S.label, "");
+        const visible = visibleCount();
         return {
           key: item.key,
           name: item.name || label || (item.key === DATASET_KEY ? "İlk Sayfa" : "Sayfa"),
           label,
-          rowCount: visibleRowCount(),
+          rowCount: visible.rows,
           // totalRowCount: gizlenen sekmeler dahil bütün satırlar (sayfa silinirken bunların hepsi silinir).
           totalRowCount: rowCount(),
-          recordCount: liveRecordCount(),
+          recordCount: visible.records,
           linked: Boolean(linkedUrl()),
           changedAt: sget(S.changedAt, "") || null,
           createdAt: item.createdAt || null,
