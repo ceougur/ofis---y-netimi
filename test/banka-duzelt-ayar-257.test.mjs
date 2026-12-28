@@ -73,6 +73,8 @@ describe("2.5.7 — Banka'da Düzelt ve ayarlar: dokunmadan kaydet", () => {
     const pos = turler.find(item => item.name === "POS Komisyonu");
     const yaz = tur => must("masraf", api.post(`${BANK}/vouchers`, { type: "fee", accountId: banka.id, amount: "40", feeType: tur.key, tax: "none", date: GUN }));
     const kaldirilan = await yaz(pos);
+    const plan = await must("plan", api.post(`${BANK}/plans`, { kind: "fee", accountId: banka.id, amount: "40", feeType: pos.key, tax: "none", plannedDate: GUN }));
+    const planliTransfer = await must("transfer planı", api.post(`${BANK}/plans`, { kind: "transfer", accountId: banka.id, toAccountId: oteki.id, amount: "100", feeAmount: "5", feeTax: "none", feeType: pos.key, plannedDate: GUN }));
     const adiDegisen = await yaz(turler.find(item => item.name === "EFT"));
     await must("tür kaldırılır", api.put(`${BANK}/settings`, { values: { fee: { types: turler.filter(item => item !== pos).map(item => (item.name === "EFT" ? { ...item, name: "EFT Ücreti" } : item)) } } }));
     const oku = async id => { const card = await kart(id); return { card, sonuc: [card.fee.feeTypeName, card.fee.gl] }; };
@@ -85,6 +87,13 @@ describe("2.5.7 — Banka'da Düzelt ve ayarlar: dokunmadan kaydet", () => {
     assert.deepEqual((await oku((await must("adı değişen", duzelt(eski.card.id, { ...govde(eski.card), description: "not" }))).next.id)).sonuc, ["EFT", "770"]);
     // Kaydın kendi türü yalnız o kaydın Düzelt'inde geçerlidir; yeni masrafta yazılamaz.
     expectStatus(await api.post(`${BANK}/vouchers`, { type: "fee", accountId: banka.id, amount: "40", feeType: ilk.card.form.feeType, tax: "none", date: GUN }), 400, "bank-fee-type", "yeni masraf");
+    // Planlı işlem kaldırılmış türle gerçekleşmez (kural aynen); ileti iç anahtarı ("pos-komisyonu") değil yapılacak işi yazar.
+    for (const { id } of [plan, planliTransfer]) {
+      const ret = await api.post(`${BANK}/plans/${id}/execute`, { similarOk: true });
+      expectStatus(ret, 400, "bank-fee-type", "planın türü kaldırılmış");
+      assert.equal(ret.data.error, "Bu planlı işlemin masraf türü Banka Ayarları'ndan kaldırılmış; işlem bu türle kaydedilmez. Ne yapmalı: planlı işlemi silin, listedeki türlerden biriyle yeniden ekleyin. Hiçbir kayıt yazılmadı.");
+      await must("plan silinir", api.del(`${BANK}/plans/${id}`));
+    }
     await integrityOk(api, "G5");
   });
 

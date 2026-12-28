@@ -113,7 +113,7 @@ export function createBankVouchers({ store, bank, period, money, accounts, movem
     const types = values.fee.types || [];
     const key = text(body.feeType) || (types.find(type => type.key === "diger") || types[0])?.key || "";
     const feeType = types.find(type => type.key === key);
-    if (!feeType) throw bad(400, `Masraf türü tanınmadı (${key.slice(0, 40)}). Banka Ayarları → Masraf Türleri'nden seçin.`, "bank-fee-type", { field: "feeType" });
+    if (!feeType) throw bad(400, "Seçilen masraf türü Banka Ayarları → Masraf Türleri'nde yok; kaldırılmış olabilir. Pencereyi yeniden açıp listedeki türlerden birini seçin.", "bank-fee-type", { field: "feeType" });
     const tax = text(body.tax) || values.fee.tax;
     if (!Object.hasOwn(FEE_TAXES, tax)) throw bad(400, "Masraf vergisi BSMV Dahil, BSMV Hariç, KDV Dahil, KDV Hariç ya da Yok olmalı.", "bank-tax", { field: "tax" });
     const vat = VAT_TAXES.has(tax);
@@ -141,7 +141,7 @@ export function createBankVouchers({ store, bank, period, money, accounts, movem
     const types = values.fee.types || [];
     const key = text(raw.feeType) || (types.find(type => type.key === channelKey) ? channelKey : types.find(type => type.key === "eft") ? "eft" : (types.find(type => type.key === "diger") || types[0])?.key || "");
     const feeType = types.find(type => type.key === key);
-    if (!feeType) throw bad(400, `Ücret türü tanınmadı (${key.slice(0, 40)}). Banka Ayarları → Masraf Türleri'nden seçin.`, "bank-fee-type", { field: "feeType" });
+    if (!feeType) throw bad(400, "Seçilen ücret türü Banka Ayarları → Masraf Türleri'nde yok; kaldırılmış olabilir. Pencereyi yeniden açıp listedeki türlerden birini seçin.", "bank-fee-type", { field: "feeType" });
     const ratePpm = tax === "none" ? 0 : parsePpm(given(raw.feeRate) ? raw.feeRate : "5", { label: "BSMV Oranı" });
     const mapped = feeType.gl === "653" ? values.gl.commission : values.gl.fee;
     const gl = FEE_GL.includes(mapped) ? mapped : feeType.gl;
@@ -788,8 +788,8 @@ export function createBankVouchers({ store, bank, period, money, accounts, movem
   /**
    * 2.3.0 İz 3.3 (plan §8.9 "Akış kaynakları: … Planlı Banka, Planlanan Transferler", §8.10 Banka Nakit Akış Raporu; 2.1.0 eşleme 301 "Vade Takip /
    * Zil banka kalemleri (planlı işlemler)"): gerçekleştirilmemiş planlı işlemler, Nakit Akış / Vade Takip kalemi biçiminde (TL). Deftere girmez; tutar
-   * bankadan çıkacak olandır: kredi taksitinin faizi ve ödenen faizin BSMV / KKDF'si anapara / faizin üstüne eklenir (2.5.7 B7; planlı işlem listesi ve Gerçekleştir penceresi gibi).
-   * Planlı transferin ücreti, planlı faizin stopajı yazılmaz — gerçekleştiğinde fişten okunur.
+   * planın tutarıdır; kredi taksitinin faizi ve ödenen faizin BSMV / KKDF'si anapara / faizin üstüne eklenir (2.5.7 B7; planlı işlem listesi ve Gerçekleştir penceresi gibi).
+   * Planlı transferin ücreti, planlı faiz gelirinin stopajı ve BSMV Hariç girilen planlı masrafın BSMV'si (100 yazılır, bankadan 105 çıkar) tutara girmez — gerçekleştiğinde fişten okunur.
    *   - fee, interest_out, other_out, card_payment, loan_repay → bankadan çıkış; interest_in, other_in, loan_draw → bankaya giriş;
    *   - transfer → iç hareket (internal: true; Gerçek Banka toplamında 0: Banka Nakit Akış Raporu "Planlanan Transfer" kolonu, genel Nakit Akış'a
    *     girmez, Vade Takip'te tutarsız kalem olarak adıyla).
@@ -943,6 +943,15 @@ export function createBankVouchers({ store, bank, period, money, accounts, movem
     out.date = given(body?.date) ? body.date : plan.planned_date;
     return out;
   }
+  /** Planın masraf türü sonradan kaldırıldıysa ret aynen; Gerçekleştir penceresinde tür kutusu olmadığından ileti yapılacak işi söyler. */
+  function planSpec(plan, body) {
+    try {
+      return specOf(planBody(plan, body));
+    } catch (error) {
+      if (error?.extra?.code !== "bank-fee-type" || given(body?.feeType)) throw error;
+      throw bad(400, "Bu planlı işlemin masraf türü Banka Ayarları'ndan kaldırılmış; işlem bu türle kaydedilmez. Ne yapmalı: planlı işlemi silin, listedeki türlerden biriyle yeniden ekleyin. Hiçbir kayıt yazılmadı.", "bank-fee-type", { field: "feeType", planId: plan.id });
+    }
+  }
   /** POST /bank/plans/:id/execute → { plan, event }. Vadesi gelmemiş planı tarihsiz gerçekleştirmek 400 date-future (ileri tarihli satır yazılmaz). */
   function executePlan(user, id, body = {}, { requestId = "" } = {}) {
     mustPlan(id);
@@ -961,7 +970,7 @@ export function createBankVouchers({ store, bank, period, money, accounts, movem
         if (plan.status === "done") throw bad(409, "Bu planlı işlem zaten gerçekleşti.", "bank-plan-done", { planId: id });
         if (plan.status === "cancelled") throw bad(409, "Bu planlı işlem iptal edilmiş.", "bank-plan-cancelled", { planId: id });
         assertExpected(plan, body);
-        const spec = specOf(planBody(plan, body));
+        const spec = planSpec(plan, body);
         date = spec.date;
         before = balancesOf([spec.account.id, spec.counter?.id]);
         const written = writeSpec(user, spec, { similarOk });
