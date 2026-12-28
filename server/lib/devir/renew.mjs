@@ -351,9 +351,7 @@ function carrySessionPrices(store, K, keys, at, firstAt) {
     const price = priceIn(store, "s", id);
     if (samePrice(price, priceIn(store, "b", id))) continue;
     const last = newYearPrices(store, id).findLast(row => !row.late);
-    if (last?.kind === "document" && samePrice(last.price, price)) continue;
-    prices[id] = price;
-    if (late[id] && !samePrice(late[id].price, price)) delete late[id];
+    if (last?.kind !== "document" || !samePrice(last.price, price)) prices[id] = price;
   }
   writeDevirPrices(store, K, prices, at, late);
 }
