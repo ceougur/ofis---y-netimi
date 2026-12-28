@@ -966,8 +966,8 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
     if (over > 0 && spare > 0 && spent < decrease && total(before.values()) <= M.cari.get(accountId) + decrease) throw Object.assign(new Error(`borç azalınca kart küçülmedi: kartların Kalan'ı bakiyeyi ${tl(over)} aşıyor (${accountId})`), { unexpected: true });
     const cuts = new Map();
     for (const [id, p] of cards) {
-      // Kapanış programın "closed" demesinden değil, şartından: borç kalktı, kartın kalanı 0 ve kart o borçtan sonra açılmış. Borcu taşımayan kart kapanmaz; taşıyıp taşımadığı dağılıma bağlıysa program okunur.
-      const zero = gone && p.status === "active" && (shown.get(id)?.left ?? planLeft(p)) === 0 && e.date <= p.registeredOn;
+      // Kapanış programın "closed" demesinden değil, şartından: borç kalktı, kartın kendi hesabında kalan 0 (toplam − kendi tahsilatı; fatura iptalindeki ölçünün aynısı, settleCovers) ve kart o borçtan sonra açılmış. Borcu taşımayan kart kapanmaz; taşıyıp taşımadığı dağılıma bağlıysa program okunur.
+      const zero = gone && p.status === "active" && planLeft(p) === 0 && e.date <= p.registeredOn;
       const closed = zero && (p.total < was.get(p) || shown.get(id)?.status === "closed");
       if (closed) p.status = "closed";
       if (p.total < was.get(p) || closed) cuts.set(p, { cut: was.get(p) - p.total, closed });
