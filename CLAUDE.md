@@ -269,7 +269,8 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
 ## Açık iş (yalnız güncel; eski blokların TAM metni `docs/GECMIS-KARARLAR.md`, son: "Arşiv 24.12.2026 (2)")
 - DURUM 64 — 2.5.6 (yeni ana ekran) YAYINDA (27.12.2026 09:36 UTC, v2.5.6 = bdec840ff; canlı denetim yeşil; site kılavuzu canlıda, ceougur/destekofis#42). Kayıt: docs/devir/2.5.6-IS-LISTESI.md.
 - SIRADA: (1) 2.5.7 KODU YAZILIYOR (27.12.2026'dan başlayarak; kullanıcı kararı): WhatsApp dışındaki bütün kodu ÖBÜR OTURUM kendi kopyasında yazar, yama olarak ana oturuma gönderir, depoya yazmaz (görev docs/devir/2.5.7-KOD-GOREVI.md);
-  denetim, testler, depoya alma, GitHub, yayın ve WhatsApp yenilemesi ANA OTURUMDA (yenileme 16.02.2027'den ÖNCE yayında; ikinci Meta başvurusu GEREKMEZ); ağır denetim 31.12.2026 04:00 TSİ'de (zamanlanmış görev kurulu). Liste ve yanıtlanmış dört
+  denetim, testler, depoya alma, GitHub, yayın ve WhatsApp yenilemesi ANA OTURUMDA (yenileme 16.02.2027'den ÖNCE yayında; ikinci Meta başvurusu GEREKMEZ); ağır denetim 31.12.2026 04:00 TSİ'de (zamanlanmış görev kurulu).
+  28.12.2026'dan beri (kullanıcı; öbür oturumun limiti azaldı) öbür oturuma ileti ve yeni iş YOK: paketini bitirince teslim eder, gelen paketteki eksikleri ve kalan işleri ANA OTURUM yapar. Liste ve yanıtlanmış dört
   soru docs/devir/2.5.7-IS-LISTESI.md + 2.5.6 listesinin ana ekran dışındaki işleri; Silineni Kurtarma 2.5.8; (2) büyük yük testi BİTTİ (28.12.2026; docs/devir/2.5.5-DEVAM/SON-ADAY.md madde 22; çok kişili ofiste hız 2.5.8'in ilk işi, S-258-1 = A); (3) eski kayıtlardaki müşteri bilgisi (ayrı gün, ayrıca onay).
 - AJAN SAYISI SINIRSIZ (kullanıcı 22.12.2026; aksini söyleyene kadar): birbirini BEKLEMEYEN işlerde alt ajanlar aynı anda başlatılır; sayıyı makinenin yükü belirler (ORTAM
   DENETİMİ, ders 52). Kullanıcıya yanıtlar KISA ("cevapların kısa olsun").
