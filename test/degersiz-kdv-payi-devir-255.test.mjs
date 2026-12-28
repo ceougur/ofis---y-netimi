@@ -238,10 +238,11 @@ for (const [ad, surum] of [["bu kodun devri", ""], ["2.5.4'ün GERÇEK koduyla d
       await kur("Tek Kayıt", iki, [11500]);
       await kur("Silinen İlk Satır", iki, [11500]);
       await kur("Kayıtları Kapanmış", iki, [6000, 5500]); // iki kayıt da 2026'da kapanır: yeni yıl dosyasında yoktur, 2027'de alacak yeniden şüpheliye alınır
+      await kur("Yeni Borç", iki, [6000, 5500]);
       const YAZ = "2026-12-10";
       const kutu = surum ? {} : { vatShare: true };
       p.gun(YAZ);
-      for (const [kim, tutar] of [["İki Kayıt", 5500], ["Borç Yaz", 3000], ["Eşit Tutar", 6600], ["Aynı Oran", 6000], ["Kayıtları Kapanmış", 5500]]) await p.degersiz(o[kim].C, o[kim].did[1], tutar, YAZ);
+      for (const [kim, tutar] of [["İki Kayıt", 5500], ["Borç Yaz", 3000], ["Eşit Tutar", 6600], ["Aynı Oran", 6000], ["Kayıtları Kapanmış", 5500], ["Yeni Borç", 5500]]) await p.degersiz(o[kim].C, o[kim].did[1], tutar, YAZ);
       await p.degersiz(o["Tek Kayıt"].C, o["Tek Kayıt"].did[0], 6000, YAZ, kutu);
       const { C: S, did: [s] } = o["Silinen İlk Satır"];
       await p.degersiz(S, s, 6000, YAZ);
@@ -262,6 +263,10 @@ for (const [ad, surum] of [["bu kodun devri", ""], ["2.5.4'ün GERÇEK koduyla d
       kapanmis.did[0] = await p.supheliAl(kapanmis.C, 6000, "2027-02-20");
       const yeniden = await p.form(kapanmis.C, kapanmis.did[0], "2027-02-20", "6000");
       assert.deepEqual([yeniden.vatShareMinor, yeniden.vatShareWhy], [0, CIKARMA], "Kayıtları Kapanmış");
+      const yeni = o["Yeni Borç"]; // 2027'nin faturası 2027'nin kaydında: devirle gelen satırların yeni günü onu susturmaz
+      await p.fatura(yeni.C, "2027-02-20", { net: 5000, kdv: 20 });
+      const pay = await p.form(yeni.C, await p.supheliAl(yeni.C, 6000, "2027-02-20"), "2027-02-20", "6000");
+      assert.deepEqual([pay.vatShareMinor, pay.vatShareWhy], [100000, ""], "Yeni Borç");
       const beklenen = surum
         ? { "İki Kayıt": [6000, 0, DEVIR], "Borç Yaz": [10080, 0, DEVIR], "Eşit Tutar": [6600, 0, DEVIR], "Aynı Oran": [6000, 100000, ""], "Tek Kayıt": [5500, 50000, ""] } // 2.5.4'te kutu yok: silinen satırın izi dökümde kalmaz (BİLİNEN SINIR)
         : { "İki Kayıt": [6000, 100000, ""], "Borç Yaz": [10080, 168000, ""], "Eşit Tutar": [6600, 110000, ""], "Aynı Oran": [6000, 100000, ""], "Tek Kayıt": [5500, 50000, ""], "Silinen İlk Satır": [6000, 100000, ""] };

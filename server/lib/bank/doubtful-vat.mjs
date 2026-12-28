@@ -231,7 +231,7 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
     // Silinip geri yüklenmiş kayıt, aradaki sürede yazılan satır için sonradan girmiş kayıttır.
     const away = store.all(`SELECT ref, deleted_at AS "from", restored_at AS "to" FROM trash WHERE kind = 'doubtful' AND restored_at IS NOT NULL AND ref ${IN_LIST}`, ids(new Set(upTo.map(record => record.id))));
     const enteredAfter = (record, at) => record.at > at || away.some(gap => gap.ref === record.id && gap.from <= at && gap.to > at);
-    const lateDebt = (record, at) => record.at <= at && (holdings.get(record.id) || []).some(debt => debt.at > at && !String(debt.lineId).startsWith("devir-"));
+    const lateDebt = (record, at) => (holdings.get(record.id) || []).some(debt => debt.at > at && !String(debt.lineId).startsWith("devir-"));
     return rows.flatMap(row => {
       const own = place(row.recordId);
       if (upTo.some((record, index) => index < own && record.left > row.at)) return [{ row, why: "released" }];

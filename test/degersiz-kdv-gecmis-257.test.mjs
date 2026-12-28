@@ -85,6 +85,7 @@ for (const [ad, surum] of [["bu kodun devri", ""], ["2.5.6'nın GERÇEK koduyla 
         "İki Devir": [iki, [6000, 5500]],
         "Geriye Kayıt": [iki, [6000]],
         "Sonraki Kayıt": [iki, [6000]],
+        "Sonraki Kayda Borç": [iki, [6000]],
         "Geriye Borç": [iki, [11500]],
         "Geriye Borç, Sonraki Vade": [iki, [11500]],
         "Çıkarılıp Silinen": [iki, [6000, 5500]],
@@ -113,7 +114,7 @@ for (const [ad, surum] of [["bu kodun devri", ""], ["2.5.6'nın GERÇEK koduyla 
       await her(async (q, x) => {
         for (const [kim, i, tutar, ek] of [["Ödenmiş Fatura", 1, 6000], ["Ödenmiş Borç Yaz", 1, 6000], ["Küçük Fatura", 1, 6000], ["İlk Kayıt Kapanmış", 0, 6000, kutu], ["Yeniden Alınmış", 0, 6000, kutu], ["Çıkarılan", 1, 5500], ["Çıkarılan Kutulu", 1, 5500, kutu],
           ["Çıkarılan Aynı Oran", 1, 3000, kutu], ["Aynı Oran, Kutusuz", 1, 6000], ["Aynı Oran, Kutulu", 1, 1000, kutu], ["Silinen Kayıt", 1, 5500], ["Ters Sıra", 0, 6000], ["Önceki Kayıt", 2, 3000], ["Geri Yükle", 0, 3000, kutu], ["Kapanmış Borç", 0, 3000], ["İki Devir", 1, 5500],
-          ["Geriye Kayıt", 0, 6000], ["Sonraki Kayıt", 0, 6000], ["Geriye Borç", 0, 6000], ["Geriye Borç, Sonraki Vade", 0, 6000], ["Çıkarılıp Silinen", 1, 2000], ["Silinip Dönen", 1, 5500], ["Aradayken Yazılan", 1, 5500]]) await q.degersiz(x[kim].C, x[kim].did[i], tutar, YAZ, ek);
+          ["Geriye Kayıt", 0, 6000], ["Sonraki Kayıt", 0, 6000], ["Sonraki Kayda Borç", 0, 6000], ["Geriye Borç", 0, 6000], ["Geriye Borç, Sonraki Vade", 0, 6000], ["Çıkarılıp Silinen", 1, 2000], ["Silinip Dönen", 1, 5500], ["Aradayken Yazılan", 1, 5500]]) await q.degersiz(x[kim].C, x[kim].did[i], tutar, YAZ, ek);
       });
       D.gun("2026-12-12");
       await her(async (q, x) => {
@@ -122,6 +123,8 @@ for (const [ad, surum] of [["bu kodun devri", ""], ["2.5.6'nın GERÇEK koduyla 
         k.did[0] = await q.supheliAl(k.C, 6000, "2026-12-12");
         x["Geriye Kayıt"].did.push(await q.supheliAl(x["Geriye Kayıt"].C, 5500, "2026-11-25"));
         x["Sonraki Kayıt"].did.push(await q.supheliAl(x["Sonraki Kayıt"].C, 5500, "2026-12-12"));
+        await q.kayit(x["Sonraki Kayda Borç"].C, "debt", 5000, FATURA, { dueDate: "2026-11-17" });
+        x["Sonraki Kayda Borç"].did.push(await q.supheliAl(x["Sonraki Kayda Borç"].C, 10500, "2026-12-12"));
         await q.kayit(x["Geriye Borç"].C, "debt", 5000, FATURA, { dueDate: "2026-11-11" });
         await q.kayit(x["Geriye Borç, Sonraki Vade"].C, "debt", 5000, FATURA, { dueDate: "2026-12-30" });
         await kayitSil(q, x["Çıkarılıp Silinen"]);
@@ -165,6 +168,7 @@ for (const [ad, surum] of [["bu kodun devri", ""], ["2.5.6'nın GERÇEK koduyla 
     it("Değersiz'den sonra sırada öne giren kayıt ya da borç varsa pay önerilmez; sona giren kayıt, borç ve sırayı bozmayan silme susturmaz", async () => {
       for (const [kim, i, tutar] of [["Geriye Kayıt", 1, 5500], ["Geriye Borç", 0, 5500], ["Aradayken Yazılan", 0, 6000]]) await sorulur(kim, i, tutar, YENI, [0, EKLENEN]);
       await sorulur("Sonraki Kayıt", 1, 5500, YENI, [50000, ""]);
+      await sorulur("Sonraki Kayda Borç", 1, 10500, YENI, [50000, ""]); // 5.000 Borç Yaz + 5.500 fatura
       await sorulur("Geriye Borç, Sonraki Vade", 0, 5500, YENI, [50000, ""]);
       await sorulur("Çıkarılıp Silinen", 1, 3500, YENI, [58333, ""]); // 3.500 × 1.000 ÷ 6.000
       await sorulur("Silinip Dönen", 0, 6000, YENI, [100000, ""]);
