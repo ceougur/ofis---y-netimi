@@ -100,8 +100,9 @@ describe("2.5.7 — yanlış yönlendiren cümleler", () => {
     const plan = await oku();
     const hesap = await must("cari", api.get(`${W}/accounts/${C}`));
     const borc = Number(hesap.totals?.balance ?? hesap.balance);
-    assert.deepEqual([plan.totals.remaining, borc], [500, 0], "ön koşul: kart 500 gösterir, borç yok");
+    assert.deepEqual([plan.totals.remaining, borc], [0, 0], "taksitlere bölünmemiş 500 de kapanır: kart borcu olmayan caride Kalan göstermez (A32, S129 = A)");
     const mesaj = islev("hof-plans.js", "closeMessage", { money: value => `₺${value.toFixed(2)}` });
+    // Bu örnekte kart artık 500 göstermez; cümle, ekrandaki Kalan borçtan ayrı kalırsa (ör. pencere açıkken borç kapanırsa) yine doğru olmalı.
     const acik = " Gerekirse kart “Yeniden Aç” ile açılır.";
     assert.equal(mesaj(plan, 500, borc), `“Ece Kaya” kartı kapatılsın mı? Kartta Kalan ₺500.00 görünüyor ama carinin borcu yok: ödeme planı biter, borç kalmaz. Alacak Yaz girmeyin.${acik}`);
     assert.equal(mesaj(plan, 1000, 300), `Kalan ₺1000.00 açıkken “Ece Kaya” kartı kapatılsın mı? Ödeme planı biter; carinin borcu ₺300.00 olarak kalır, yarından itibaren gecikmiş sayılır. Vazgeçmek için cari kartında Alacak Yaz kullanın.${acik}`);
