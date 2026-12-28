@@ -247,7 +247,7 @@ export function cardPrint(total, closed, schedule = []) {
 /**
  * Geçmişin okunacağı cariler ve okunmayanların taksit kapanışları — toplu SQL, cari başına sorgu yok. Ölçüt (biri yeter): devirde konan işaret · devirle gelen kart değişmiş · K'deki kalanından çok ya da
  * kapanmış hedefe bağ · taksit seçilmeden kapanmış taksiti olan karta tahsilat · eski yıl belgesine iade / iptal · karttan ya da faturaya geri ödeme, asıl satışı eski yılda olan POS iadesi · eski yıl çekinin sonraki olayı · şüpheli kayıt · eski yıl belgesine
- * Mahsup Et · yeni Mevcut Borç kartı · geçmişinde iade olan caride ters yönde bağsız para · avansı olan caride bağsız ödeme · satış ↔ alış netleşmesi.
+ * Mahsup Et · yeni Mevcut Borç kartı · geçmişinde iade olan caride ters yönde bağsız para · avansı olan caride bağsız ödeme · iadesi ya da avansı olan caride yeni belge, çek, Borç / Alacak Yaz · satış ↔ alış netleşmesi.
  * Dönüş: { needed: Set, closures: Map(kart → Map(taksit → [kuruş × 4])), refs: Map(tablo|satır|alan → eski kimlik), lateRefunds: Map(iade satırı → asıl POS satışı), bounces: Map(dönen çekin cari satırı → sayıldığı kart) } ya da null (geçmiş yok).
  */
 export function historyNeeds(store, accountId = null, { schedules = new Map(), all = false } = {}) {
@@ -280,12 +280,12 @@ export function historyNeeds(store, accountId = null, { schedules = new Map(), a
   // Cari satırları: devir kalemine bağ (toplamı kalemi aşıyorsa), geri ödenen iade / faturaya geri ödeme, ters yönde bağsız para.
   for (const row of store.all(`SELECT e.account_id AS id, SUM(e.amount) AS amount, MAX(t.amount) AS room, MAX(e.kind = 'out' AND t.kind = 'debt' OR e.kind = 'in' AND t.kind = 'credit') AS back
       FROM account_entries e JOIN account_entries t ON t.id = e.invoice_id WHERE e.invoice_id LIKE 'devir-%'${own("e.account_id")} GROUP BY e.account_id, e.invoice_id`, ...args)) if (row.back || cents(row.amount) > cents(row.room)) need(row.id);
-  for (const row of store.all(`SELECT id, account_id AS accountId, kind, source, refund_of AS refundOf, invoice_id AS invoiceId FROM account_entries WHERE date > ? AND devir_run = '' AND (kind IN ('in', 'out') OR kind IN ('credit', 'debt') AND source NOT IN ('invoice', 'cheque'))${own("account_id")}`, cutoff, ...args)) {
+  for (const row of store.all(`SELECT id, account_id AS accountId, kind, source, refund_of AS refundOf, invoice_id AS invoiceId FROM account_entries WHERE date > ? AND devir_run = '' AND kind IN ('in', 'out', 'credit', 'debt')${own("account_id")}`, cutoff, ...args)) {
     const head = heads.get(row.accountId);
     if (!head) continue;
-    // İadesi geri ödenmiş caride Alacak Yaz / Borç Yaz: devirsiz dosyada açık faturayı kapatır, devrin toplam satırını değil.
+    // İadesi ya da avansı olan caride yeni yılın belgesi, çeki, Alacak Yaz / Borç Yaz'ı: devirsiz dosyada eski kalemi kapatır (ya da artan paradan kapanır), devrin toplam satırını değil.
     if (row.kind === "credit" || row.kind === "debt") {
-      if (head.summary.r) need(row.accountId);
+      if (head.summary.r || hasAdvance(row.accountId)) need(row.accountId);
       continue;
     }
     if (row.refundOf || out.refs.has(`account_entries|${row.id}|invoice_id`) || out.refs.has(`account_entries|${row.id}|refund_of`)) need(row.accountId);
