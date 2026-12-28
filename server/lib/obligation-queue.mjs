@@ -1597,6 +1597,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     // Karttan SONRA doğan borç (aynı gün sonra kesilen fatura, geriye tarihli borç) kapsanmaz — v2.0.23 kuralı (invoice-settle.mjs coverPlans / bornAt); kart kartı tüketmez.
     const eligible = target => target.kind !== "installment" && target.kind !== "plan-rest" && !(card.at && target.recorded && target.recorded > card.at);
     const candidates = pool.filter(eligible);
+    if (card.coverGross > card.coverTotal) card.openCandidates = candidates;
     if (card.coverGross > card.coverTotal) card.openDebts = candidates.map(target => target.key); // taksitlere bölünmemiş kısım bu borçlarda durur (routes/plans.mjs trimCovers)
     const openDebt = candidates.reduce((sum, target) => sum + target.left, 0) + pool.filter(target => (target.kind === "installment" || target.kind === "plan-rest") && target.planId !== card.planId).reduce((sum, target) => sum + target.left, 0);
     // Kart açıldığında carinin bütün açık borcunu içine almışsa o borçların hepsi kartındır: stoktan iadenin küçülttüğü tutar ya da taksitlere bölünmüş kısım tek bir borca eşit düşse de
@@ -2146,8 +2147,11 @@ function assemble(input, side, net) {
   const inCover = card => keptCoverPlans.has(card.planId);
   const shownExtra = new Map();
   const closureUsed = new Map();
+  const debtsOfCard = card => card.measure?.set || [];
   const coverShares = (card, map, cutRows, stockCuts) => {
-    const debts = [...new Set([...(card.measure?.set || []), ...(card.openedOver || [])])];
+    // Tutarı değil yalnız BÖLÜNMÜŞ kısmı tek bir borca eşit düşen kart (S110-elle seçimi) o borçtan ibaret değildir: bölünmemiş kısmı öbür borçlarda durur.
+    const wide = card.rule === "S110-elle" && !debtsOfCard(card).some(debt => (debt.amount0 ?? debt.amount) >= card.coverGross) ? card.openCandidates || [] : [];
+    const debts = [...new Set([...debtsOfCard(card), ...(card.openedOver || []), ...wide])];
     const unplanned = Math.max(0, (card.coverGross || 0) - (card.coverTotal || 0));
     const cutsOf = stockCuts ? card.installments.flatMap(inst => inst.closures.filter(c => !c.reverse && c.payer?.line?.origin === "stock" && (stockCuts.get(c.payer.line.sourceId)?.[card.planId] || 0) > 0).map(c => ({ inst, c }))) : [];
     if (!(cutRows.size || (debts.length && (unplanned || cutsOf.length)))) return null;

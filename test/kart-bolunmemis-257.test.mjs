@@ -41,6 +41,8 @@ const H = {
   "başka fatura kesildi, 700 alındı, o fatura iptal edildi": { adim: kart([fatura("03.11", 300, "30.12"), tahsilat("10.11", 700), iptal("20.11", 1)]), bekle: [0, 200, ["active", 900, 700, 0, 0, 0, 200, [0, 0]]] },
   "350 alındı, 200 şüpheliye alındı (Kalan aynı)": { adim: kart([tahsilat("10.11", 350), supheli("20.11", 200)]), bekle: [50, 550, ["overdue", 900, 350, 0, 0, 0, 550, [0, 250]]] },
   "borç 1.200, kart 900, 350 alındı": { adim: [parcaliFatura("01.11", 1200, "01.05"), bolunmemis("02.11", 900, [["01.12", 300], ["01.01", 300]]), tahsilat("10.11", 350)], bekle: [250, 850, null] },
+  // Kart 590, bölünmüş kısmı (180) borçlardan birine eşit, borçların toplamı 840: 430 kapanınca bakiye 410 → Kalan 410'u aşmaz (önceden 590).
+  "borçlar 180 + 660, kart 590'ın 180'i bölünmüş": { adim: [borcYaz("01.09", 180), parcaliFatura("02.09", 660), bolunmemis("11.09", 590, [["24.09", 90], ["31.10", 90]]), alis("25.09", 30), alacakYaz("05.10", 140), tahsilat("11.10", 260)], bekle: [410, 410, null] },
   "iki borç, biri bölünmüş kısma eşit": { adim: [borcYaz("01.09", 180), borcYaz("02.09", 240, "16.10"), bolunmemis("11.09", 420, [["17.10", 90], ["23.11", 90]]), tahsilat("20.09", 10), tahsilat("03.10", 50), alacakYaz("15.10", 30)], bekle: [330, 330, ["overdue", 420, 60, 0, 30, 0, 330, null]] },
   "taksitsiz kart, kart seçmeden 300": { adim: taksitsiz([tahsilat("10.11", 300)]), bekle: [0, 200, ["active", 500, 300, 0, 0, 0, 200, []]] },
   "taksitsiz kart, karttan 300": { adim: taksitsiz([karttan("10.11", 0, 300)]), bekle: [0, 200, ["active", 500, 300, 0, 0, 0, 200, []]] },
@@ -68,7 +70,7 @@ describe("2.5.7 P3 (A32) — bölünmemiş kısım da Kalan'dan düşer (devirli
       const { sayi } = r[devirli].ek[ad];
       assert.deepEqual([r[devirli][SUBAT][ad].gecikmis / 100, r[devirli][SUBAT][ad].bakiye / 100], [gecikmis, bakiye], "Gecikmiş Borç, bakiye");
       if (beklenen) assert.deepEqual(beklenen[7] ? sayi : sayi.slice(0, 7), beklenen[7] ? beklenen : beklenen.slice(0, 7));
-      else assert.ok(sayi[6] <= bakiye && Math.abs(sayi[2] + sayi[6] - 900) < 0.005, `Tahsil Edilen + Kalan = kart, Kalan bakiyeyi aşmaz: ${sayi}`);
+      else assert.ok(sayi[6] <= bakiye && Math.abs(sayi.slice(2, 7).reduce((sum, n) => sum + n, 0) - sayi[1]) < 0.005, `kapananlar + Kalan = kart, Kalan bakiyeyi aşmaz: ${sayi}`);
       if (beklenen) assert.equal(sayi[6], Math.max(0, bakiye), "kart carinin bütün borcunu taşıyor: Kalan = bakiye");
     });
     it(`S118 = B: tahsilat formunun sınırı kartın kendi hesabında kalır — ${yan}`, () => {
