@@ -2041,7 +2041,7 @@
         const feeTaxBox = field("feeTax")?.closest(".hof-field");
         const feeTypeBox = field("feeType")?.closest(".hof-field");
         if (initialType === "transfer" && feeTaxBox && feeTypeBox) feeTaxBox.after(feeTypeBox);
-        wireVoucher(formNode, { meta, accounts, initialType, accountId: accountId || form0.accountId || "", initialGl: form0.gl || "", defaultTax, rateTouched, glLabel, picker, mode });
+        wireVoucher(formNode, { meta, accounts, initialType, accountId: accountId || form0.accountId || "", initialGl: form0.gl || "", defaultTax, rateTouched, glLabel, picker, mode, feeTypes });
       },
       onSubmit: async data => {
         const kind = data.type || initialType;
@@ -2150,7 +2150,7 @@
     node.focus?.();
   }
   /** Türe ve vergiye göre alanları açar/kapatır, hesap listesini kurar, önizlemeyi günceller (yalnız gösterir; kural sunucuda). */
-  function wireVoucher(form, { meta, accounts, initialType, accountId, initialGl = "", defaultTax, rateTouched, glLabel, picker, mode }) {
+  function wireVoucher(form, { meta, accounts, initialType, accountId, initialGl = "", defaultTax, rateTouched, glLabel, picker, mode, feeTypes }) {
     const field = name => form.querySelector(`[name="${name}"]`);
     const show = (name, visible) => {
       const node = name === "partyId" ? picker || form.querySelector("[data-party-note]") : field(name)?.closest(".hof-field");
