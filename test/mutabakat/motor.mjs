@@ -253,14 +253,15 @@ export function coverSettled(rows, balance, cash, gone = 0) {
 /**
  * 2.5.7 (S-256-7 = A, S7): azalan / silinen Borç Yaz'dan sonra, carinin başka kartı da varken programın kart tutarları ancak karardan çıkan şartların HEPSİNİ sağlıyorsa benimsenir:
  * (1) kart büyümez, kendi tahsilatının altına inmez; (2) kesilenlerin toplamı azalan borcu aşmaz; (3) borçtan ÖNCE açılmış kart (held: false) o borcu taşımaz, zorunlu kesintiden fazla kesilmez;
- * (4) kesinti zorunlu olandan (model) az değildir; (5) gereksiz kesinti yok: kesilen varsa kartların toplam Kalan'ı carinin bakiyesinden ancak en eski kesilen karttan SONRA yazılmış borçlar (later) kadar
+ * (4) kesinti zorunlu olandan (model; ölçüsü borç azalmadan önceki Tahsil Edilen) ancak borç azalınca kartlara kayan para (moved) kadar az olabilir ve o zaman kartların Kalan'ı bakiyeye sığmış olmalıdır; (5) gereksiz kesinti yok: kesilen varsa kartların toplam Kalan'ı carinin bakiyesinden ancak en eski kesilen karttan SONRA yazılmış borçlar (later) kadar
  * küçük olabilir — öyle borç yoksa toplam, bakiyeye kuruşu kuruşuna eşittir.
  * rows: [{ was, model, now, paid, held }] · left: programın bütün kartlarının Kalan toplamı · kuruş.
  */
-export function debtCutSettled(rows, { decrease, balance, left, later }) {
+export function debtCutSettled(rows, { decrease, balance, left, later, moved = 0 }) {
   const cut = rows.reduce((sum, row) => sum + row.was - row.now, 0);
   if (rows.some(row => row.now > row.was || row.now < Math.min(row.was, Math.max(0, row.paid)))) return false;
-  if (cut > decrease || rows.reduce((sum, row) => sum + row.was - row.model, 0) > cut) return false;
+  const short = rows.reduce((sum, row) => sum + row.was - row.model, 0) - cut;
+  if (cut > decrease || (short > 0 && (short > moved || left > Math.max(0, balance)))) return false;
   if (rows.some(row => !row.held && row.now < row.model)) return false;
   return cut === 0 || Math.max(0, balance) - left <= later;
 }
@@ -945,22 +946,42 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
     return written && dated ? "evet" : written || dated ? "belki" : "hayir";
   };
   // borcKarti: false → 2.5.7 öncesinin gerçek kodunu süren koşu (altın test): azalan borç kartı değiştirmez.
-  const debtCovers = async e => (borcKarti && e.kind === "debt" && [...M.plans.values()].some(p => p.accountId === e.accountId && p.covers && !p.invoiceId && ["active", "closed"].includes(p.status)) ? shownPlans(e.accountId) : null);
+  const debtCovers = async e => (borcKarti && e.kind === "debt" && [...M.plans.values()].some(p => p.accountId === e.accountId && p.covers && !p.invoiceId && ["active", "closed"].includes(p.status)) ? cardView(e.accountId) : null);
+  // Cari kartı: kartların gösterilen sayıları + her kartın defterdeki satırından ÖNCEKİ bakiye (atOpen: kart açılırken var olan borç, alınmış para düşülmüş).
+  async function cardView(accountId) {
+    const { plans, ledger } = (await api("GET", `/api/workspace/accounts/${accountId}`)).data;
+    const view = new Map(plans.map(row => [row.id, { total: centsOf(row.totals.total), paid: centsOf(row.totals.paid), left: centsOf(row.totals.remaining), items: row.itemCount, status: row.status }]));
+    let balance = 0;
+    ledger.forEach((line, at) => {
+      const row = line.kind === "plan" && view.get(line.planId);
+      if (row) Object.assign(row, { at, atOpen: balance });
+      balance += centsOf(line.debit || 0) - centsOf(line.credit || 0);
+    });
+    return Object.assign(view, { ledger });
+  }
   async function settleDebt(e, before, decrease, gone) {
     const accountId = e.accountId;
     if (!before || !(decrease > 0)) return null;
     const cards = [...M.plans.entries()].filter(([, p]) => p.accountId === accountId && p.covers && !p.invoiceId && (p.status === "active" || p.status === "closed"));
     const was = new Map(cards.map(([, p]) => [p, p.total]));
     await trimCovers(accountId, { before, limit: decrease, only: p => holds(e, p) === "evet" });
-    const { plans, ledger } = (await api("GET", `/api/workspace/accounts/${accountId}`)).data;
-    const shown = new Map(plans.map(row => [row.id, { total: centsOf(row.totals.total), left: centsOf(row.totals.remaining), status: row.status }]));
-    const rows = cards.map(([id, p]) => ({ p, was: was.get(p), model: p.total, now: shown.get(id)?.total ?? p.total, paid: p.paid, held: holds(e, p) !== "hayir", at: ledger.findIndex(line => line.planId === id && line.kind === "plan") }));
+    const shown = await cardView(accountId);
+    const { ledger } = shown;
+    const rows = cards.map(([id, p]) => ({ p, was: was.get(p), model: p.total, now: shown.get(id)?.total ?? p.total, paid: p.paid, held: holds(e, p) !== "hayir", at: shown.get(id)?.at ?? -1 }));
+    // Kart, açılırken var olan borçtan (azalmış hâliyle) büyük kalmaz: tohum 9 işlem 1229'da kart 4.195,03 = 10.09'daki bakiye. Silmeden önce de sığmıyorsa (geriye tarihli tahsilat, iade) ölçülmez.
+    for (const [id, p] of cards) {
+      const [then, now] = [before.get(id), shown.get(id)];
+      if (holds(e, p) !== "evet" || then?.atOpen === undefined || now?.atOpen === undefined || was.get(p) > then.atOpen) continue;
+      const most = Math.max(0, p.paid, now.atOpen);
+      if (now.total > most) throw Object.assign(new Error(`borç azalınca kart küçülmedi: kart ${tl(now.total)}, açıldığı gündeki borç ${tl(most)} (${id})`), { unexpected: true });
+    }
     const exact = rows.every(row => row.now === row.model);
     if (rows.some(row => row.now < row.was || row.model < row.was)) report.coverDebt[cards.length > 1 || !exact ? "cut" : "single"] += 1;
     if (!exact) {
       const oldest = Math.min(...rows.filter(row => row.now < row.was).map(row => row.at));
       const later = ledger.slice(Math.max(0, oldest)).reduce((sum, line) => sum + (line.kind === "debt" || line.kind === "out" ? centsOf(line.debit || 0) : 0), 0);
-      if (debtCutSettled(rows, { decrease, balance: M.cari.get(accountId), left: [...shown.values()].reduce((sum, row) => sum + row.left, 0), later })) {
+      const moved = cards.reduce((sum, [id]) => sum + Math.max(0, (shown.get(id)?.paid ?? 0) - (before.get(id)?.paid ?? 0)), 0);
+      if (debtCutSettled(rows, { decrease, moved, balance: M.cari.get(accountId), left: [...shown.values()].reduce((sum, row) => sum + row.left, 0), later })) {
         report.coverDebt.adopted += 1;
         for (const row of rows) row.p.total = row.now;
       }

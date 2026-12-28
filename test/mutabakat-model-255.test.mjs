@@ -204,6 +204,11 @@ describe("2.5.7 mutabakat modeli — ölçülemeyen küçülmenin sınırları",
     assert.equal(kos(0, { later: 57008 }), true, "kalan borç karttan sonra yazılmışsa kartın yerine geçmeyebilir");
     assert.equal(debtCutSettled([{ was: 50000, model: 50000, now: 40000, paid: 0, held: false }], { decrease: 60000, balance: 40000, left: 40000, later: 0 }), false, "borçtan önce açılmış kart");
     assert.equal(debtCutSettled([{ was: 90000, model: 60000, now: 90000, paid: 0, held: true }], { decrease: 30000, balance: 60000, left: 90000, later: 0 }), false, "hiç kesmeyen (2.5.6)");
+    // Tohum 9 işlem 1229: kart 18.379,66 → 4.195,03 (açıldığı gündeki borç); model 4.124,68 der, aradaki 70,35 borç azalınca karta kayan paradır, Kalan 0.
+    const kayan = (now, ek = {}) => debtCutSettled([{ was: 1837966, model: 412468, now, paid: 0, held: true }], { decrease: 5093254, balance: -874264, left: 0, later: 0, moved: 7035, ...ek });
+    assert.equal(kayan(419503), true);
+    assert.equal(kayan(419504), false, "kayan paradan bir kuruş az kesen");
+    assert.equal(kayan(419503, { left: 7035, balance: 0 }), false, "Kalan'ı bakiyeye sığmayan");
     assert.equal(debtCutSettled([{ was: 90000, model: 60000, now: 50000, paid: 0, held: true }], { decrease: 30000, balance: 60000, left: 50000, later: 90000 }), false, "azalan borçtan çok kesen");
     assert.equal(debtCutSettled([{ was: 90000, model: 60000, now: 60000, paid: 70000, held: true }], { decrease: 30000, balance: 60000, left: 60000, later: 0 }), false, "kendi tahsilatının altına inen");
   });
