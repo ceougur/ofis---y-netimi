@@ -124,7 +124,7 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
     const glob = globOf(term);
     // Alan adlarında ve kimliklerde (rastgele harf ve rakam) aranmaz: "217" gibi yalın bir sayı ilgisiz silmeyi getirirdi. Önce satırın bütünü (hızlı), tutan satırda değerler tek tek.
     add(
-      `CASE WHEN payload_json GLOB ? AND json_valid(payload_json) THEN EXISTS (SELECT 1 FROM json_tree(payload_json) v WHERE v.atom GLOB ? AND (v.atom NOT GLOB '*????????-????-????-????-????????????' OR v.atom = ?)) ELSE 0 END`,
+      `CASE WHEN payload_json GLOB ? AND json_valid(payload_json) THEN EXISTS (SELECT 1 FROM json_tree(payload_json) v WHERE v.atom GLOB ? AND ((v.atom NOT GLOB '*????????-????-????-????-????????????' AND v.atom NOT GLOB 'ev-*-????????-????-????') OR v.atom = ?)) ELSE 0 END`,
       globOf(JSON.stringify(term).slice(1, -1)), glob, term,
     );
     add("actor_name GLOB ?", glob);

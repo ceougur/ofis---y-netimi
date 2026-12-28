@@ -13,7 +13,7 @@ import { matrixText, parseAmount, roundMoney } from "../lib/money.mjs";
 import { bankForm } from "../lib/bank/module-ref.mjs";
 import { posMetaOf } from "../lib/bank/pos.mjs";
 import { canUser } from "../lib/permissions.mjs";
-import { dayText, isoDay } from "../lib/plans.mjs";
+import { dayText, isoDay, unplannedCut } from "../lib/plans.mjs";
 import { methodInput } from "../lib/pay-method.mjs";
 import { createReportHeader } from "../lib/report-header.mjs";
 import { tablePdf, tl } from "../lib/report-pdf.mjs";
@@ -447,7 +447,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
     for (const [planId, cut] of Object.entries(cuts)) {
       const total = Number(store.get("SELECT total FROM plans WHERE id = ? AND deleted_at IS NULL", planId)?.total);
       if (!Number.isFinite(total)) continue;
-      if (plans().growForInvoice(user, planId, Number(cut) || 0, roundMoney(total + (Number(cut) || 0)), note, { items: Array.isArray(record.items?.[planId]) ? record.items[planId] : null })) grown.push(planId);
+      if (plans().growForInvoice(user, planId, Number(cut) || 0, roundMoney(total + (Number(cut) || 0)), note, { items: Array.isArray(record.items?.[planId]) ? record.items[planId] : null, unplanned: unplannedCut(cut, record.items?.[planId]) })) grown.push(planId);
     }
     audit(user, RETURN_CUTS, moveId, { accountId: record.accountId || "", cuts: {}, items: {}, undone: true });
     return grown;
@@ -593,7 +593,9 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
         const { product, previous, input, finRef, k7 } = step;
         k7.capture();
         // 2.5.7 G13: açılış stokuna para yazılmaz (amount 0, değeri miktar × birim fiyat); düzeltme tutar yazınca kartın Toplam Giriş'i açılış kadar büyüyordu.
-        const opening = openingFlag({ ...input, isOpening: Number(previous.isOpening) === 1 });
+        // Para yazılan alıma çevrilip geri alınan açılış, açıklaması programın metni olmasa da açılıştır: ilk hâli düzeltme izinden okunur.
+        const wasOpening = Number(previous.isOpening) === 1 || Boolean(input.pay === "none" && previous.pay !== "none" && store.get("SELECT 1 AS found FROM audit_events WHERE entity_id = ? AND type = 'stock.move.updated' AND json_extract(payload_json, '$.previous.isOpening') = 1 LIMIT 1", previous.id));
+        const opening = openingFlag({ ...input, isOpening: wasOpening });
         if (opening) input.amount = Number(previous.isOpening) === 1 && previous.qty === input.qty && samePrice(previous.unitPrice, input.unitPrice) ? previous.amount : 0;
         // Peşin ↔ açık hesap geçişi: para satırı olmaktan çıkan hareketin olayı iptal olur, yeniden peşin olan yeni olay alır.
         const eventId = bank.eventFor("stock_moves", { kind: previous.kind, pay: input.pay, amount: input.amount, date: input.date, method: input.method || "cash", fin_ref: finRef, event_id: previous.eventId, pos: finRef ? posMetaOf(body) : null });

@@ -6,7 +6,8 @@
 //   devredilmemiş dosyada kayıtlı ilk değişiklikten önceki fiyat; devredilmiş dosyada kesim günündeki fiyat (kesimden önceki belgeler arşivdedir, önceki olaylar okunmaz).
 import { localDayOf } from "./general-ledger.mjs";
 import { devirBaseOf } from "./devir/kurallar.mjs";
-import { DEVIR_YEARS_KEY } from "./devir/archives.mjs";
+import { withArchiveDb } from "./devir/archive-invoices.mjs";
+import { DEVIR_YEARS_KEY, devirYearsOfSetting } from "./devir/archives.mjs";
 import { leanRows } from "./lean-rows.mjs";
 
 /**
@@ -297,6 +298,20 @@ export function latePricesOf(store, K, firstAt = "") {
     else if (context.history && store.get("SELECT 1 AS found FROM stock_price_history WHERE item_id = ? AND changed_at >= ? AND ABS(new_price - ?) < 0.00005", itemId, since, last.price)) out.late[itemId] = { at: since, price: last.price };
   }
   return out;
+}
+/**
+ * 2.5.7'den önce yapılmış devir DEVIR_PRICES_KEY'i yazmamıştır: Ocak'ta girilen Aralık belgesinin fiyatı yalnız arşivden okunur. Açılışta bir kez tamamlanır (server/app.mjs); arşiv okunamazsa sonraki
+ * açılışta yeniden denenir. archives: archiveYearsOf. Dönüş: yazıldı mı.
+ */
+export function recoverDevirPrices(store, archives, at) {
+  const K = devirBaseOf(settingOf(store, DEVIR_YEARS_KEY));
+  if (!K || devirPricesOf(store).K >= K) return false;
+  const file = archives.find(entry => entry.cutoff === K)?.file;
+  const firstAt = devirYearsOfSetting(settingOf(store, DEVIR_YEARS_KEY)).find(row => row.cutoff === K)?.first || "";
+  const found = file ? withArchiveDb(file, db => latePricesOf(db, K, firstAt)) : null;
+  if (!found) return false;
+  writeDevirPrices(store, K, found.session, at, { late: found.late });
+  return true;
 }
 
 // K gününden sonraki ilk an (yerel gece yarısı), izlerin saat biçiminde.

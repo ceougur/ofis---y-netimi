@@ -225,3 +225,6 @@ export function parseDay(value) {
   if (Number.isFinite(serial) && serial > 20000 && serial < 80000) return isoDay(new Date(Date.UTC(1899, 11, 30) + serial * DAY + 12 * 3_600_000));
   return "";
 }
+
+/** Karttan kesilen tutarın taksitlere bölünmemiş kısma ait payı: kesim geri alınınca yalnız kartın tutarına döner, taksit olmaz. items: kesilen taksitlerin kaydı; kaydı olmayan eski kesimde 0. */
+export const unplannedCut = (cut, items) => (Array.isArray(items) ? Math.max(0, roundMoney((Number(cut) || 0) - items.reduce((sum, item) => sum + (Number(item?.take) || 0), 0))) : 0);

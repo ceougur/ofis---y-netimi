@@ -184,10 +184,10 @@ describe("G8 — ret iletisinin yolu gerçekten yapılabilir", () => {
     const { side, p, D, gun, iade } = await hazirla(["2026-12-31", "2027-12-31"], 100);
     try {
       const ret = await iade(3);
-      assert.match(ret.ileti, /Borç Yaz ile 300,00 TL yazın, sonra iadeyi kaydedin; ardından Alacak Yaz ile 100,00 TL yazın \(carinin 100,00 TL alacağı kalır\)/);
+      assert.match(ret.ileti, /Borç Yaz ile 300,00 TL yazın, sonra iadeyi kaydedin; ardından Alacak Yaz ile 100,00 TL yazıp çıkan soruyu onaylayın \(carinin 100,00 TL alacağı kalır\)/);
       await p.kayit(D, "debt", 300, gun);
       assert.equal((await iade(3)).durum, 200);
-      await p.kayit(D, "credit", 100, gun);
+      await p.kayit(D, "credit", 100, gun, { writeOffOk: true });
       assert.equal((await p.oku(D)).bakiye, -10_000);
       await p.mutabakat("artan kısımdan sonra");
     } finally {
@@ -201,7 +201,7 @@ describe("G8 — ret iletisinin yolu gerçekten yapılabilir", () => {
       const kurus = metin => Math.round(Number(metin.replaceAll(".", "").replace(",", ".")) * 100);
       let [borc, alacak] = [0, 0];
       const alacakYaz = async tutar => {
-        await p.kayit(D, "credit", tutar / 100, gun);
+        await p.kayit(D, "credit", tutar / 100, gun, { writeOffOk: true });
         alacak += tutar;
       };
       try {
@@ -212,7 +212,7 @@ describe("G8 — ret iletisinin yolu gerçekten yapılabilir", () => {
           await p.kayit(D, "debt", yaz / 100, gun);
           borc += yaz;
           assert.equal((await iade(qty)).durum, 200);
-          const artan = /ardından Alacak Yaz ile ([\d.,]+) TL yazın/.exec(ret.ileti);
+          const artan = /ardından Alacak Yaz ile ([\d.,]+) TL yazıp çıkan soruyu onaylayın/.exec(ret.ileti);
           if (artan) await alacakYaz(kurus(artan[1]));
           const kural = /Daha önce de düzeltme yazdıysanız Borç Yaz düzeltmelerinin toplamı Değersiz Alacak tutarını \(([\d.,]+) TL\) aşmaz: aşan kısmın henüz yazmadığınız bölümünü iadeden sonra Alacak Yaz ile yazın/.exec(ret.ileti);
           assert.ok(kural, ret.ileti);

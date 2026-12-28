@@ -40,7 +40,7 @@ describe("2.5.7 — yanlış yönlendiren cümleler", () => {
     const { C, did } = await kur("Selin Ak");
     const ret = await satir(C, "in", 700, "2026-10-10");
     assert.deepEqual([ret.status, ret.data.code], [409, "ledger-integrity"]);
-    assert.equal(ret.data.error, "Bu kayıt, 20.10.2026 tarihinde şüpheliden çıkarılan 500,00 TL tutarını değiştirir (bu kayıtla 0,00 TL kalırdı). Ne yapmalı: bu kaydı 20.10.2026 ya da sonraki bir tarihle girin. Kayıt gerçekten daha önceyse cari kartı → Şüpheli Alacak'ta o şüpheli kaydını silin, sonra bu kaydı girin; gerekiyorsa alacağı yeniden şüpheliye alın. Hiçbir değişiklik yazılmadı.");
+    assert.equal(ret.data.error, "Bu kayıt, 20.10.2026 tarihinde şüpheliden çıkarılan 500,00 TL tutarını değiştirir (bu kayıtla 0,00 TL kalırdı). Ne yapmalı: yeni bir kayıt giriyorsanız 20.10.2026 ya da sonraki bir tarihle girin. Kayıt gerçekten daha önceyse ya da var olan bir kaydı düzeltiyor veya siliyorsanız: önce cari kartı → Şüpheli Alacak'ta o şüpheli kaydını silin, sonra bu işlemi yeniden yapın; gerekiyorsa alacağı yeniden şüpheliye alın. Hiçbir değişiklik yazılmadı.");
     for (const [ad, res] of [["Alacak Yaz", await satir(C, "credit", 700, "2026-10-10")], ["çek", await api.post(`${W}/cheques`, { direction: "in", kind: "cheque", accountId: C, amount: "700", dueDate: "2026-11-20", receivedOn: "2026-10-10", issueDate: "2026-10-10", number: "9" })]]) assert.deepEqual([ad, res.status, res.data.error], [ad, 409, ret.data.error]);
     await must("birinci yol: çıkarma günü", satir(C, "in", 700, "2026-10-20"));
     const { C: D, did: ikinci } = await kur("Deniz Su");

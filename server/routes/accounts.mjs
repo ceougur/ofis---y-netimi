@@ -14,7 +14,7 @@ import { methodInput } from "../lib/pay-method.mjs";
 import { doubtfulKeepOf, doubtfulSkipOf } from "../lib/doubtful-gl.mjs";
 import { negativeConfirmed } from "../lib/bank/module-ref.mjs";
 import { posMetaOf } from "../lib/bank/pos.mjs";
-import { doubtfulState, ledgerBalanceMinor, writeOffBalanceGuard } from "../lib/bank/doubtful.mjs";
+import { doubtfulState, ledgerBalanceMinor, pastWriteOffs, writeOffBalanceGuard } from "../lib/bank/doubtful.mjs";
 import { ADVANCE_LABEL, assertExpenseAllowed, createExpensePayment, expenseCodeOf, isAdvanceItem } from "../lib/expense-payment.mjs";
 import { EXPENSE_CHOICES, expenseLabel, isExpenseCode } from "../lib/expense-pairs.mjs";
 import { ACCOUNT_TYPES, ENTRY_KINDS, TYPE_DEFAULT, accountLedger, accountTypeKey, balanceSide, classifyAccountType, closeDaySql, devirClosedAtK, isAccountType, isDevirCardEntry, mapAccountHeaders, waivedOf, waivesSql } from "../lib/accounts.mjs";
@@ -1271,7 +1271,9 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
   // 2.5.5 (S-MMI-7): Değersiz Alacak'lı caride YENİ Alacak Yaz cariyi alacaklı yapıyorsa sorulur (reddedilmez: BM-M2T4-3 — "Yine de Kaydet" = writeOffOk). Satır yazıldıktan sonra ölçülür;
   // soru işlemi geri alır.
   const assertCreditOverWriteOff = (accountId, body) => {
-    if (body?.writeOffOk === true || !store.get("SELECT 1 AS found FROM account_entries WHERE account_id = ? AND source = 'doubtful' LIMIT 1", accountId)) return;
+    if (body?.writeOffOk === true) return;
+    const own = Boolean(store.get("SELECT 1 AS found FROM account_entries WHERE account_id = ? AND source = 'doubtful' LIMIT 1", accountId));
+    if (!own && !pastWriteOffs(store, accountId).length) return;
     const after = ledgerBalanceMinor(store, accountId);
     if (after >= 0) return;
     const creditBalance = roundMoney(-after / 100);

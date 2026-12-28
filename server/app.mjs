@@ -83,6 +83,9 @@ import { RENEW_SEND_BLOCKED, RENEW_WRITE_ALLOWED } from "./lib/devir/renew.mjs";
 import { archiveStatus, prepareArchive } from "./lib/devir/archive-open.mjs";
 import { MAINTENANCE_CODE, applyWriteGuard, archiveMaintenanceMessage, createMaintenance, isMaintenanceAbort } from "./lib/devir/maintenance.mjs";
 import { registerDevirRoutes } from "./routes/devir.mjs";
+import { archiveYearsOf, closedArchives } from "./lib/devir/archive-invoices.mjs";
+import { bindArchives } from "./lib/bank/doubtful.mjs";
+import { recoverDevirPrices } from "./lib/stock-price.mjs";
 import { bakimKapisiIletisi, devirTakasIletisi, devirYenileIletisi } from "./lib/devir/iletiler.mjs";
 import { rollbackRootDevirSync } from "./lib/devir/swap.mjs";
 import { resolveDbPath } from "./lib/db-path.mjs";
@@ -650,12 +653,20 @@ function buildApp(overrides, opening) {
   // BS-7: yeni şemalı dosyada açılış onarımları koşmaz (eski kodun onarım kuralı yeni sürümün verisine uygulanmaz).
   // 2.5.0 D2: arşiv örneğinde (salt okunur) ve bakım kipinde açılan şirkette de koşmaz (bakım bitince sonraki açılışta koşar).
   const openRepairs = !quietGate && !inMaintenance();
+  bindArchives(store, () => closedArchives(companies, companyId, context.period?.devirBase?.() || ""));
   if (openRepairs) {
     try {
       repairBank({ store, now: config.now, period: context.period, log });
     } catch (error) {
       log.error?.("Açılış onarımı çalışmadı", error);
       errorLog.recordJob("Açılış onarımı", error);
+    }
+    // 2.5.7: önceki sürümle yapılmış devirde Ocak'ta girilen Aralık belgesinin Alış Fiyatı arşivden tamamlanır (lib/stock-price.mjs).
+    try {
+      recoverDevirPrices(store, archiveYearsOf(companies, companyId), config.now().toISOString());
+    } catch (error) {
+      log.error?.("Devrin alış fiyatları tamamlanamadı", error);
+      errorLog.recordJob("Devrin alış fiyatlarının tamamlanması", error);
     }
   }
   // Açılış onarımı (v2.1.0, Canlı Hata 2): 2.0.24–2.0.26'da iade + peşin geri ödemesiyle yanlış büyümüş taksit kartları (yalnız ödenmemiş

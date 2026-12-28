@@ -358,8 +358,8 @@ describe("2.5.7 K1 — silme kaydı ve geçmiş", () => {
 
   it("sayı ve sözcük programın iç kimliklerinde ve alan adlarında aranmaz; değerlerde aranır", async () => {
     server.app.store.db.prepare("INSERT INTO audit_events (id, type, entity_id, actor_id, actor_name, payload_json, created_at) VALUES ('kimlik-1', 'cash.entry.deleted', 'cash-x', 'u', 'Bir', ?, '2026-12-26T09:00:00.000Z')")
-      .run(JSON.stringify({ accountId: "account-98765432-1abc-4def-8abc-1234567890ab", description: "Kimlikli \"satır\"", amount: 58 }));
-    for (const ara of ["98765432", "4def", "accountId"]) assert.equal((await nerede(ara))[0].state, "none", ara);
+      .run(JSON.stringify({ accountId: "account-98765432-1abc-4def-8abc-1234567890ab", eventId: "ev-0my7f35ek0133-c8a8bd02-e365-49f9", description: "Kimlikli \"satır\"", amount: 58 }));
+    for (const ara of ["98765432", "4def", "accountId", "0133", "8bd02"]) assert.equal((await nerede(ara))[0].state, "none", ara);
     for (const ara of ['kimlikli "satır"', "58"]) assert.ok((await nerede(ara)).some(item => item.eventId === "kimlik-1"), ara);
     server.app.store.run("DELETE FROM audit_events WHERE id = 'kimlik-1'");
   });
