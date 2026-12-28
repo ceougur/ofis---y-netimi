@@ -2,7 +2,7 @@
 // ürüne, giriş silme), ikizinde hiç yazılmaz. Sonunda kart, Dönem Kilidi'nin sakladığı fiyat, 1 Ocak açılışı ve devirden sonra iptal edilen Ocak alışının ardından kart kuruşu kuruşuna aynıdır.
 // Yeni bir fiyat kaynağı ya da geri alma yolu ekleyen paket kendi adımını buraya ekler.
 // İSTİSNA (sayılır, ders 62): karta ELLE, o anda zaten yazan fiyat yeniden yazılırsa program iz bırakmaz (değişiklik yok); yanlış belge o fiyatı taşıyorsa ikizinden ayrılır.
-// Eski kodda (v2.5.6) KIRMIZI: aynı tohumlarda ölçümlerin üçte bire yakını ayrılır.
+// Eski kodda (v2.5.6) KIRMIZI: aynı tohumlarda ölçümlerin üçte bire yakını ayrılır. 25751, 25754 ve 25768: Ocak'ta girilen Aralık belgesini devirde unutan ya da kartın yenilenmesini Excel sanan kod da ayrılır.
 import assert from "node:assert/strict";
 import { after, describe, it } from "node:test";
 import { liveOf } from "./fixtures/devir-d4c1-ortak.mjs";
@@ -47,37 +47,41 @@ async function dizi(tohum, { cift = 12, havuz = false } = {}) {
   };
   const adim = async c => {
     const f = fiyat();
-    const k = r(12);
+    const k = r(13);
+    // Ocak'ta girilen belgelerin üçte biri Aralık tarihlidir (fatura geç gelir): devirle budanır, yazdığı fiyat yeni yılın kartında kalır.
+    const tarih = gun > "2027" && r(3) === 0 ? "2026-12-20" : gun;
     const ikisi = async is => [await is(c.U), await is(c.T)];
     if (k < 2) {
       const once = r(4) === 0 ? fiyat() : 0;
       const bedelsiz = r(3) === 0;
-      c.dogru.push({ tur: "alış", tek: !once, id: await ikisi(u => o.alis([...(once ? [[u, once, 100]] : []), [u, f, 100], ...(bedelsiz ? [[u, 0, 1]] : [])], gun)) });
-    } else if (k === 2) c.dogru.push({ tur: "giriş", id: await ikisi(u => o.giris(u, f, gun, { qty: 100 })) });
+      c.dogru.push({ tur: "alış", tek: !once, id: await ikisi(u => o.alis([...(once ? [[u, once, 100]] : []), [u, f, 100], ...(bedelsiz ? [[u, 0, 1]] : [])], tarih)) });
+    } else if (k === 2) c.dogru.push({ tur: "giriş", id: await ikisi(u => o.giris(u, f, tarih, { qty: 100 })) });
     else if (k === 3) {
       if (ayni(await o.kart(c.U), f)) c.istisna = true;
       await ikisi(u => o.elle(u, f));
-    } else if (k < 7) c.yanlis.push(r(3) ? { tur: "alış", f, gun, id: await o.alis([[c.U, f, 100]], gun) } : { tur: "giriş", f, gun, id: await o.giris(c.U, f, gun, { qty: 100 }) });
+    } else if (k < 7) c.yanlis.push(r(3) ? { tur: "alış", f, gun: tarih, id: await o.alis([[c.U, f, 100]], tarih) } : { tur: "giriş", f, gun: tarih, id: await o.giris(c.U, f, tarih, { qty: 100 }) });
     else if (k === 7) {
       const d = c.dogru[r(c.dogru.length || 1)];
-      // Eşit fiyatlı iki alıştan eskisi düzeltilince kart ona döner (2.5.4 kuralı editedCardPrice): iki üründe de aynı olay, ama kartta duran yanlış fiyat o eşitliği bozabilir.
+      // Az sayıda fiyatlı dizide alışın Düzenle'si SINANMAZ: Düzenle karta yalnız kart o an belgenin eski fiyatını taşıyorsa yazar (editedCardPrice), kartta duran yanlış fiyat o eşitliği
+      // bozar ya da rastlantıyla kurar. Eşit fiyatlı iki alışın eskisi: alis-fiyati-257.test.mjs.
       if (!d || (d.tur === "alış" && (!d.tek || havuz))) return;
       for (const [n, u] of [c.U, c.T].entries()) {
         if (d.tur === "alış") await o.duzenle(d.id[n], [[u, f, 100]]);
         else await o.girisDuzelt(u, d.id[n], { unitPrice: String(f).replace(".", ",") });
       }
-    } else if (k === 8) await ikisi(u => o.giris(u, f, gun, { qty: 100, kim: depocu }));
+    } else if (k === 8) await ikisi(u => o.giris(u, f, tarih, { qty: 100, kim: depocu }));
     else if (k === 9) await o.excel([[`U${c.i}`, f], [`T${c.i}`, f]]);
     else if (k === 10) {
       const d = c.dogru.find(item => item.tur === "giriş");
       if (!d) return;
       await o.girisSil(c.U, d.id[0]);
       await o.geriYukle();
-    } else {
+    } else if (k === 11) await o.excel([["Başka", fiyat()]]);
+    else {
       if (c.yanlis.length) await geriAl(c, c.yanlis.splice(r(c.yanlis.length), 1)[0]);
       return;
     }
-    c.adim.push(`${["alış", "alış", "giriş", "elle", "YANLIŞ", "YANLIŞ", "YANLIŞ", "düzelt", "depocu", "Excel", "sil + geri yükle"][k]} ${f}`);
+    c.adim.push(`${["alış", "alış", "giriş", "elle", "YANLIŞ", "YANLIŞ", "YANLIŞ", "düzelt", "depocu", "Excel", "sil + geri yükle", "başka ürünün Excel'i"][k]} ${f}${tarih === gun ? "" : " (Aralık tarihli)"}`);
   };
   const olcum = [];
   const olc = (c, ad, a, b) => olcum.push({ ad, c, a, b, ayni: ayni(a, b) });
@@ -112,7 +116,7 @@ async function dizi(tohum, { cift = 12, havuz = false } = {}) {
 }
 
 describe("Alış Fiyatı: geri alınan alış hiç yapılmamış gibi", () => {
-  for (const [ad, tohumlar, secenek] of [["ayrı fiyatlar", [25731, 25732], {}], ["az sayıda, sık yinelenen fiyat", [25741, 25742], { havuz: true }]]) {
+  for (const [ad, tohumlar, secenek] of [["ayrı fiyatlar", [25751, 25754], {}], ["az sayıda, sık yinelenen fiyat", [25741, 25768], { havuz: true }]]) {
     it(ad, async () => {
       const olcum = [];
       for (const tohum of tohumlar) olcum.push(...(await dizi(tohum, secenek)));
