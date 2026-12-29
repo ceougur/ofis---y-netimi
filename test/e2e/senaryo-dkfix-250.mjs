@@ -125,7 +125,7 @@ async function openPlanCard(planId, status = "all") {
 // Düzenle → kalan ödeme (rest: "installments" Taksitlendir / "open" Açık Hesap (Vadeli) — tıklanır) → Değişiklikleri Kaydet → onay metni. answer: "yes" (kaydet) / "no" (Vazgeç).
 // GÖZLEM (önceden var — v2.4.9'dan): kaydedilmiş taksitli faturanın Düzenle formu kalan ödemeyi 'Açık Hesap (Vadeli)' seçili açar (istemcinin payFrom'u payment.rest === "installments"
 // arar; kaydedilmiş belgede rest tutardır, mode "installments"). Açılıştaki seçim `opened` olarak döner.
-async function modifyAsk(id, { rest = "", answer = "yes" } = {}) {
+async function modifyAsk(id, { rest = "", count = "", answer = "yes" } = {}) {
   await openInvoiceCard(id);
   await page.click(`${inv} [data-act="modify"]`);
   await page.waitForSelector(`${inv} [data-act="issue"]`, { timeout: 15000 });
@@ -133,6 +133,11 @@ async function modifyAsk(id, { rest = "", answer = "yes" } = {}) {
   const opened = await page.evaluate(sel => document.querySelector(`${sel} input[name="hof-inv-rest"]:checked`)?.dataset.rest || "", inv);
   if (rest) {
     await page.click(`${inv} input[data-rest="${rest}"]`);
+    await human();
+  }
+  if (count) {
+    await page.fill(`${inv} [data-payf="installments.count"]`, count);
+    await page.keyboard.press("Tab");
     await human();
   }
   await page.click(`${inv} [data-act="issue"]`);
@@ -150,7 +155,8 @@ async function modifyAsk(id, { rest = "", answer = "yes" } = {}) {
     },
   };
 }
-const REOPEN = "Bu faturanın kapatılmış taksit kartı yeniden açılır; kalan borç yeni ödeme planına girer.";
+const REOPEN = "Bu faturanın kapatılmış taksit kartı yeniden açılır; kalan borç yeni ödeme planına girer, taksitlere elle verdiğiniz vade ve açıklamalar silinir.";
+const STAYS = "Bu faturanın kapatılmış taksit kartı kapalı kalır; taksitlerin vadeleri ve açıklamaları değişmez.";
 const DROP = "Bu faturanın kapatılmış taksit kartı kaldırılır; kalan borç faturanın vadesiyle açık hesapta izlenir.";
 
 try {
@@ -223,9 +229,14 @@ try {
     const p = planOf(f);
     await closeByApi(p);
     ok(planRow(p).status === "closed", "kart kapalı (veri tabanı)");
-    // Düzenle formu kalan ödemeyi Açık Hesap seçili açar (GÖZLEM, önceden var) → Taksitlendir tıklanır (yeni ödeme planı).
-    const { ask, answer, opened } = await modifyAsk(f, { rest: "installments" });
-    console.log(`    GÖZLEM (önceden var): Düzenle formu açılışta kalan ödeme '${opened}' seçili`);
+    // 2.5.7 (S-256-4): hiçbir şey değişmeden kaydedilen faturada kart kapalı kalır, vadeleri korunur.
+    const ayni = await modifyAsk(f);
+    ok(ayni.opened === "installments" && ayni.ask.includes(STAYS) && !ayni.ask.includes(REOPEN) && !ayni.ask.includes(DROP), `değişiklik yokken onayda: "${STAYS}" — ${ayni.ask.slice(0, 420)}`);
+    await ayni.answer();
+    ok(planOf(f) === p && planRow(p).status === "closed" && !planRow(p).deletedAt, "değişmeden kaydedince kart aynı kart ve kapalı (veri tabanı)");
+    ok((await totals(B)).balance === 900, "değişmeden kaydedince bakiye 900");
+    // Ödeme planı değişince (3 → 4 taksit) kart yeniden açılır.
+    const { ask, answer } = await modifyAsk(f, { rest: "installments", count: "4" });
     ok(ask.includes(REOPEN), `onayda: "${REOPEN}" — ${ask.slice(0, 420)}`);
     ok(!ask.includes(DROP), "kaldırılır cümlesi YOK");
     await shot("s235-duzenle-onayi-yeniden-acilir");

@@ -26,6 +26,8 @@ kural ve güncel durum yazılır; olay, gerekçe, alıntının tamamı ve kapana
   yürüt (kişi gir → cari → taksit → tahsilat → kasa → rapor). Mantık boşluğu (bağsız kayıt, çift cari, eşleşmeyen
   isim, boşa düşen kart, eksik yol) yakalanmadan "bitti" denmez.
 - Yanıt vermeden önce koddan doğrula; hafızadan anlatma. Ekran görüntüsüyle kanıtla.
+- SAYI KURALI (kullanıcı, 28.12.2026, AYNEN: "hesap hatası, rakam hatası, yanlış yere yada kişiye işleme durumları asla kabul edilemez"): böyle bulgu "seyrek", "eskiden de vardı" ya da DÜŞÜK diye baş mimarca
+  bilinen sınır yapılmaz, sonraki sürüme atılmaz; düzeltilir. Düzeltme başka sayıyı bozuyorsa girmez, kullanıcıya örnekle sorulur ve BEKLENİR; istisna yalnız kullanıcının o konu için verdiği açık karardır.
 
 ## Test kuralı (kullanıcı kararları, 2.0.7'den beri)
 - Teknik testler (birim, API, ekran açılıyor mu) yeterli değildir. Her sürümde **iş akışı testleri** de koşulur: gerçek kullanıcı senaryosu, sıfırdan, arayüzden,
@@ -193,6 +195,13 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
 5. "BİR ÖNERİ YADA YENİLİK YAPARKEN PROGRAMIN GENEL İŞLEŞİYİNİ BİLMEK GEREKİYOR AMA, BEN YAKALAYAMAM Kİ HER SEFERİNDE BÖYLE" (24.12.2026) → ÖNERİ SÜZGECİ: öneri, soru ya da yeni davranış
    kullanıcıya yazılmadan ÖNCE (1) aynı iş BUGÜNKÜ programda baştan sona yürütülür: eksik, tam ve FAZLA tutar (avans), taksitli, iadeli, davalık cari; (2) "bu, hangi günlük işi bozar ya da yanıltır?"
    yazılı yanıtlanır; (3) kılavuz ve eski kararlar aranır. Üçü yapılmadıysa öneri yazılmaz; öneriyle birlikte programın bugün ne yaptığı bir cümleyle söylenir. Ajanların önerileri de bu süzgeçten geçer.
+6. "en mükemmeli hedefliyorsun, basit işleri karmaşıklaştırıyorsun, söyleneni genellemeye ve daha geniş manalar çıkarmaya çalışıyorsun" (28.12.2026) → Söylenen, söylendiği kadar uygulanır; daha geniş bir anlam
+   çıkarılacaksa uygulanmadan önce tek cümleyle sorulur. İşi gören en basit yol seçilir.
+   ÖRNEKLE KARAR (kullanıcı, aynı gün: "her durumda değişebilir kararlar, bazen derin analiz gerekir bazen de abartmamak"). Ölçü: bu iş ofiste günlük olarak yapılıyor mu, yanlışsa müşteri ne kaybeder?
+   - DERİN ANALİZ gerekti: taksitli müşteride Gecikmiş Borç fazla çıkıyordu. Her ofiste olur, müşteriden yanlış para istenir → nedeni sonuna kadar arandı, doğruydu.
+   - ABARTMA oldu: hiçbir ofisin art arda yapmayacağı on adımlık rastgele işlem dizisindeki kart farkı saatlerce kovalandı, paket bekledi → ilk görüldüğünde tek cümleyle sorulmalıydı.
+   - GENELLEME YAPILMAZ (örnek): "İstisna olarak kalsın" tek bir konu için söylendi; söz yalnız o konuya uygulanır, benzerlerine kendiliğinden yayılmaz.
+   Örneklerin hiçbirine benzemiyorsa ya da arada kalınırsa: kısa soru + öneri.
 
 ## Yazım düzeni (kullanıcı kararı, 30.09.2026 — bundan sonraki her eklemede)
 - Programın ürettiği adlar — pencere başlığı, düğme, sekme, menü, kolon başlığı, gösterge, form alanı, açılır liste
@@ -267,8 +276,10 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
   kullanıcıya açıkça söylenir. DÜŞÜK bulgu sonraki sürüme; UD + windows.yml ×2 aynı commit'te.
 
 ## Açık iş (yalnız güncel; eski blokların TAM metni `docs/GECMIS-KARARLAR.md`, son: "Arşiv 24.12.2026 (2)")
-- DURUM 62 — 2.5.5 YAYINDA (26.12.2026 06:46 UTC, yayını kullanıcı açtı; v2.5.5 = 829b13f76). Canlı denetim yeşil; site kılavuzu ve Mali Raporlar bölümü canlıda (ceougur/destekofis#41). Birleştirme onayı yalnız 2.5.5 içindi, sonrakine GEÇMEZ. Kayıt: docs/devir/2.5.5-IS-LISTESI.md (+ -KAYIT).
-- SIRADA: (1) WhatsApp yenileme denemesi BİTTİ, TUTTU: ikinci Meta başvurusu GEREKMEZ, kodu 2.5.6'da (16.02.2027'den önce; docs/devir/2.5.6-IS-LISTESI.md "İLK İŞ"); (2) büyük yük testi, GitHub boşalınca (docs/devir/2.5.5-DEVAM/SON-ADAY.md madde 22); (3) eski kayıtlardaki müşteri bilgisi (ayrı gün, ayrıca onay); (4) 2.5.6: liste docs/devir/2.5.6-IS-LISTESI.md, BAŞLANGIÇ 30.12.2026 04:00 TSİ (kullanıcı 26.12.2026, AYNEN: "tamam, 30 aralık 2026 saat 04 de başlayalım 2.5.6 sürümüne, haftalık limit yaklaşık o saatte yenilenecek"; o saate zamanlanmış görev kuruldu, o güne dek kod yazılmaz); on sorunun on iki kararı da kesin (listenin §3'ü, S-256-…), açık soru yok; YENİ ANA EKRAN ÖNE ALINDI, tek başına 2.5.6 olur, yapımı 26.12.2026'da başladı (kullanıcı, AYNEN: "sadece bunu yapsak olur"; S-256-F2b, plan docs/devir/ana-ekran-tasarim/GECIS-PLANI.md); listedeki öbür işler 2.5.7, onların başlangıcı 30 Aralık 04:00.
+- DURUM 64 — 2.5.6 (yeni ana ekran) YAYINDA (27.12.2026 09:36 UTC, v2.5.6 = bdec840ff; canlı denetim yeşil; site kılavuzu canlıda, ceougur/destekofis#42). Kayıt: docs/devir/2.5.6-IS-LISTESI.md.
+- SIRADA: (1) 2.5.7 YAZILMIŞ HÂLİYLE çıkar (kullanıcı 28.12.2026, AYNEN: "Bu haliyle çıksın ama tüm testleri yap şimdi sadece ajan testi kullanma, iki göz ajanı kullanma"): testler şimdi koşar, bu sürümde ajan açılmaz; hedef 4 Ocak 2027 sabahından önce.
+  2.5.8: çok kişili ofiste hız, Silineni Kurtarma, WhatsApp yenilemesi (16.02.2027'den ÖNCE yayında; ikinci Meta başvurusu GEREKMEZ), kalan bulgular; liste docs/devir/2.5.8-IS-LISTESI.md. Bulgu önce sorulur (aşağıda). Öbür oturuma ileti YOK, yalnız sorusu yanıtlanır.
+  (2) eski kayıtlardaki müşteri bilgisi (ayrı gün, ayrıca onay).
 - AJAN SAYISI SINIRSIZ (kullanıcı 22.12.2026; aksini söyleyene kadar): birbirini BEKLEMEYEN işlerde alt ajanlar aynı anda başlatılır; sayıyı makinenin yükü belirler (ORTAM
   DENETİMİ, ders 52). Kullanıcıya yanıtlar KISA ("cevapların kısa olsun").
 - YEDEK DALI (kullanıcı 02.12 ve 03.12.2026, AYNEN: "ajanların biten işleri hemen kaydetmesi çok önemli"): her ajan her commit'ten sonra ve iş bitince KENDİ yedek dalına gönderir
@@ -278,6 +289,8 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
 - DÖNGÜ FRENİ (kullanıcı 21.12.2026, AYNEN: "kısır döngüye giriyor gibiyiz. sürekli gerileme vs oluyor farkındamısın"): (1) para çekirdeğine dokunan HER düzeltme turundan sonra ana
   oturum o turun ağacında BİR tam `npm test` koşar, sonraki tur ancak o yeşilse başlar; (2) aile başına tur tavanı: bir aile ikinci düzeltme turundan sonra hâlâ kırmızıysa yeni tur
   AÇILMAZ, nedeni kullanıcıya yazılır, fren sorusu sorulur ve BEKLENİR (ders 46 / 53); (3) bekleme zinciri kurulmaz: kâhin ya da ölçüm doğrulaması koda dokunmayan ajanı bekletmez.
+- BULGU ÖNCE SORULUR (kullanıcı 28.12.2026, AYNEN: "Bir sorunu yada bulguyu yapmadan önce bana sor, 3 şık ver, birisi önerin olsun diğeride uç nokta ise uç nokta olsun. Bende buna göre karar vereyim"): sorun / bulgu düzeltilmeden ÖNCE
+  sorulur, yanıt BEKLENİR: günlük işten örnek + 3 şık; biri ÖNERİ, konu uç noktaysa biri "Uç nokta, böyle kalsın". Birden çok bulgu tek iletide toplanır. Bulgularda ÖNERİYİ UYGULA ve 5 DK YETKİSİ geçmez; aşağıdaki satırın "düzeltir" sözü onaydan sonrası içindir.
 - BULGU DÜZELTMELERİ ANA OTURUMDA (kullanıcı 21.12.2026, AYNEN: "çıkan bulgu ve düzeltmeleri ana oturumda kendin yap gerçekten bir hataysa"): düzeltme ajanı açılmaz; ana oturum
   YALNIZ yeniden ürettiği ve karara / beklenen davranışa aykırı bulguyu düzeltir; önceden var olan anlam, tasarım tercihi ya da iyileştirme önerisi düzeltilmez (iş listesi B /
   SONRAKİ SÜRÜME, gerekçesi kullanıcıya yazılır). KAPSAM (BAŞ MİMAR YORUMU, kullanıcıya gösterildi): 2.5.3'ün bütün bulguları; 2.5.4 planı da böyle. Dar kontrol yine YENİ ajan; para / kapama kuralı sorusu (ders 43) sorulur.
@@ -350,8 +363,7 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
   dönünce özetlenir. SINIRLAR: birleştirme isteği → master, yayın, canlı Supabase / DNS / Cloudflare Worker dağıtımı, müşteri / kimlik bilgisi, ders 43 ve fren sorusu yetkiye GİRMEZ.
 - SÜREN KURALLAR (24.10.2026; tam metin "Arşiv 02.11.2026 (3)"): KARAR REVİZYONU (YÜKSEK / ORTA düzeltilir, DÜŞÜK sonraya + SAKINCA SÜZGECİ), DURMA KURALI, RAPOR DÜZENİ (yeni sürümde
   "başla"da iş listesi + rapor işi; ara rapor 3 saatte bir, ortam alarmıyla). Uploads'ta imza anahtarı + EDM belgeleri (kapsayıcı yenilenince yeniden istenir).
-- BEKLEYEN / KISA NOTLAR (tam metinler "Arşiv 02.11.2026 (3)" ve "22.12.2026 (1)"): Operatör Merkezi'ne Cloudflare mobil limitleri kartı; PLANLI ölçek / yük testi (30 kullanıcı,
-  1.000.000 satır; sunucu + arayüz; tarih kullanıcıda), 2.0.24'ün DENENMEYEN / BİLİNEN SINIRLAR listesi ve 2.1.0 kapsam ölçümü; Edge'in kaydetme önerisi kullanıcının makinesinde doğrulanacak; canlıda EDM birim kodu kabulü yinelenir; döviz (§3.12)
+- BEKLEYEN / KISA NOTLAR (tam metinler "Arşiv 02.11.2026 (3)" ve "22.12.2026 (1)"): Operatör Merkezi'ne Cloudflare mobil limitleri kartı; ölçek / yük testi YAPILDI (28.12.2026), 2.0.24'ün DENENMEYEN / BİLİNEN SINIRLAR listesi ve 2.1.0 kapsam ölçümü; Edge'in kaydetme önerisi kullanıcının makinesinde doğrulanacak; canlıda EDM birim kodu kabulü yinelenir; döviz (§3.12)
   ertelendi, kapalı; CI #742 Windows Node 24 guncelleme-gercek S2 (ders 18: Windows'ta iki yeşil görülmeden kapanmaz). MÜŞTERİ İSTEĞİ (emlakçı): kayıt kartından "WhatsApp'tan Paylaş" —
   BEKLER. DEVİR MODÜLÜ planı docs/devir/DEVIR-PLANI.md (yöntem Wolvox: kesim tarihinde ikiye ayır), arka plan DEVIR-MODULU.md. ERP YOL HARİTASI docs/erp/ERP-YOL-HARITASI.md: yalnız plan,
   her adım ayrı sürüm, kullanıcı "başla" deyince; hedef müşteri herkes. FİYAT: KARAR "SINIRSIZ 40 bin TL" (devir, döviz, mobil, WhatsApp yapıldıkça dahil); BEKLENEN KARAR:

@@ -4401,3 +4401,18 @@ Aşağıdaki metin CLAUDE.md'nin 12.12.2026 temizliğinden önceki hâlinden AYN
   indiriyor; site kılavuzu yenilendi (ceougur/destekofis#38, kullanıcı onayıyla). Birleştirme onayı yalnız 2.5.4 içindi, sonrakine GEÇMEZ. Kapı düzeltmeleri CANLIDA (25.12.2026, kullanıcı onayıyla); kalan ayrı iş: eski kayıtlardaki müşteri bilgisi (yazma adımı o gün ayrıca onay). Teslim notu docs/devir/2.5.4-DEVAM/TESLIM-NOTU.md.
 - SÜREN 2.5.5: plan docs/devir/2.5.5-PLAN-TASLAK.md, iş listesi docs/devir/2.5.5-IS-LISTESI.md (+ -KAYIT), dalga planı docs/devir/2.5.5-DEVAM/DALGA-1.md, KALDIĞIM YER docs/devir/2.5.5-DEVAM/DURUM.md, son aday kapısının sırası aynı klasörde SON-ADAY.md, iş emirleri ve görev metinleri docs/devir/2.5.5-DEVAM/
   (taban etiketi t255-taban). İLK KOD DALGASI 24.12.2026 02:03 UTC'de AÇILDI (D BM-255-DALGA-1; yedi ajan, ZEMİN ana oturumda); 2.5.5'in kodu çalışma dalına ve GitHub'a son aday kapısından önce girmez (yalnız yedek dalları). 2.5.4'ün kaydı: docs/devir/2.5.4-IS-LISTESI.md (+ -KAYIT).
+
+## Arşiv 27.12.2026 (2)
+
+Açık iş satırı, 2.5.6 yayımlanınca AYNEN taşındı:
+
+- DURUM 63 — 2.5.6 (yeni ana ekran) ANA DALDA (27.12.2026 06:13 UTC, bdec840ff; PR ceougur/ofis---y-netimi#48; kullanıcı onayı yalnız 2.5.6 içindi, sonrakine GEÇMEZ): ana dalın testleri yeşil, imzalı paket gönderildi → yayını kullanıcı açar → canlı denetim → site kılavuzu PR'ı (birleşimi ayrıca onay). Yayında olan: 2.5.5 (v2.5.5 = 829b13f76). Kayıt: docs/devir/2.5.6-IS-LISTESI.md.
+
+## Arşiv 27.12.2026 (1) — CLAUDE.md Açık iş, DURUM 62 ve SIRADA (2.5.6 ana dala alınınca kaldırıldı, AYNEN)
+- DURUM 62 — 2.5.5 YAYINDA (26.12.2026 06:46 UTC, yayını kullanıcı açtı; v2.5.5 = 829b13f76). Canlı denetim yeşil; site kılavuzu ve Mali Raporlar bölümü canlıda (ceougur/destekofis#41). Birleştirme onayı yalnız 2.5.5 içindi, sonrakine GEÇMEZ. Kayıt: docs/devir/2.5.5-IS-LISTESI.md (+ -KAYIT).
+- SIRADA: (1) WhatsApp yenileme denemesi BİTTİ, TUTTU: ikinci Meta başvurusu GEREKMEZ, kodu 2.5.6'da (16.02.2027'den önce; docs/devir/2.5.6-IS-LISTESI.md "İLK İŞ"); (2) büyük yük testi, GitHub boşalınca (docs/devir/2.5.5-DEVAM/SON-ADAY.md madde 22); (3) eski kayıtlardaki müşteri bilgisi (ayrı gün, ayrıca onay); (4) 2.5.6: liste docs/devir/2.5.6-IS-LISTESI.md, BAŞLANGIÇ 30.12.2026 04:00 TSİ (kullanıcı 26.12.2026, AYNEN: "tamam, 30 aralık 2026 saat 04 de başlayalım 2.5.6 sürümüne, haftalık limit yaklaşık o saatte yenilenecek"; o saate zamanlanmış görev kuruldu, o güne dek kod yazılmaz); on sorunun on iki kararı da kesin (listenin §3'ü, S-256-…), açık soru yok; YENİ ANA EKRAN ÖNE ALINDI, tek başına 2.5.6 olur, yapımı 26.12.2026'da başladı (kullanıcı, AYNEN: "sadece bunu yapsak olur"; S-256-F2b, plan docs/devir/ana-ekran-tasarim/GECIS-PLANI.md); listedeki öbür işler 2.5.7, onların başlangıcı 30 Aralık 04:00.
+
+## Arşiv 28.12.2026 (kapsam kararından önceki SIRADA satırı, AYNEN)
+- SIRADA: (1) 2.5.7'nin KODU GELDİ (28.12.2026; birleşik uç yedek dalı claude/ajan-257-ana). HEDEF: ofisler 4 Ocak 2027 Pazartesi açılmadan yayında. Kalan her iş ANA OTURUMDA (kullanıcı 28.12.2026): eksikler, denetim, testler, depoya alma, GitHub, yayın. Öbür oturuma yeni iş ve düzeltme
+  iletisi YOK, yalnız sorusu yanıtlanır. Ağır denetim 31.12.2026 02:10 TSİ'de (zamanlanmış görev kurulu); sıralı liste docs/devir/2.5.7-IS-LISTESI.md "BÜTÜN PAKETLER GELDİ". WHATSAPP YENİLEMESİ 2.5.8'E (kullanıcı 28.12.2026): 2.5.8 en geç 31.01.2027, yetişmezse yenileme tek başına çıkar (16.02.2027'den ÖNCE
+  yayında; ikinci Meta başvurusu GEREKMEZ). Silineni Kurtarma 2.5.8; (2) büyük yük testi BİTTİ (28.12.2026; docs/devir/2.5.5-DEVAM/SON-ADAY.md madde 22; çok kişili ofiste hız 2.5.8'in ilk işi, S-258-1 = A); (3) eski kayıtlardaki müşteri bilgisi (ayrı gün, ayrıca onay).

@@ -6,7 +6,7 @@
 import "../fixtures/surec-saati-sabah.mjs";
 import { pdfText } from "../banka-210-ortak.mjs";
 import { boot, restart, takas } from "../fixtures/devir-d4b2-ortak.mjs";
-import { ADMIN_PASSWORD, installPageClock } from "../helpers.mjs";
+import { ADMIN_PASSWORD, createUser, installPageClock, loginAdmin } from "../helpers.mjs";
 import { KART, MODAL, SAHTE, UST, W, ortam } from "./gider-255-ortak.mjs";
 
 const o = await ortam("senaryo-alacak-nedeni-255");
@@ -185,26 +185,31 @@ try {
       const { job } = await takas(taraf.api);
       ok(job.state === "done", `kurulum: devir ${job.state}`);
       taraf = await restart(taraf);
-      const context = await o.browser.newContext({ viewport: { width: 1366, height: 900 }, locale: "tr-TR" });
-      const sayfa = await context.newPage();
-      await installPageClock(sayfa, taraf.server.clock);
-      await sayfa.goto(`${taraf.server.base}/`);
-      await sayfa.fill("#hof-auth input[name=username]", "admin");
-      await sayfa.fill("#hof-auth input[name=password]", ADMIN_PASSWORD);
-      await Promise.all([sayfa.waitForEvent("load"), sayfa.click('#hof-auth button[type="submit"]')]);
-      await sayfa.waitForSelector("#hof-sidecard", { timeout: 60000 });
-      const cumle = async id => {
-        await sayfa.evaluate(value => void window.HOF.accounts.open(value), id);
-        await sayfa.waitForSelector(`${KART} [data-acc-invoices] .hof-empty`);
-        await sayfa.waitForTimeout(600);
-        return (await sayfa.textContent(`${KART} [data-acc-invoices]`)).replace(/\s+/g, " ").trim();
-      };
-      const uc = " Üstteki Satış Faturası ya da Alış Faturası ile kesin.";
-      esit(await cumle(devreden), `Bu yıl faturası yok. Geçen yıldan devreden faturası Hareketler'deki devir satırında.${uc}`, "devreden");
-      await shot("25-devreden", sayfa);
-      // Kapanmış faturanın devir satırı yoktur (iddia sınaması, mali 1): devredilmiş dosyada "faturası yok" denmez, yeri söylenir; hiç faturası olmamış caride de doğru kalsın diye "varsa".
-      for (const [id, ad] of [[odenmis, "ödenmiş"], [bos, "faturasız"]]) esit(await cumle(id), `Bu yıl faturası yok. Geçen yıldan faturası varsa arşivdedir.${uc}`, ad);
-      await context.close();
+      const ofis = await loginAdmin(taraf.server);
+      await createUser(taraf.server, ofis, { username: "avukat", role: "avukat" });
+      // 2.5.7 1.10: devrin son günü fatura listesinden okunur; Avukat da yöneticiyle aynı cümleyi görür.
+      for (const [rol, kullanici, parola] of [["yönetici", "admin", ADMIN_PASSWORD], ["avukat", "avukat", "Personel-2026!"]]) {
+        const context = await o.browser.newContext({ viewport: { width: 1366, height: 900 }, locale: "tr-TR" });
+        const sayfa = await context.newPage();
+        await installPageClock(sayfa, taraf.server.clock);
+        await sayfa.goto(`${taraf.server.base}/`);
+        await sayfa.fill("#hof-auth input[name=username]", kullanici);
+        await sayfa.fill("#hof-auth input[name=password]", parola);
+        await Promise.all([sayfa.waitForEvent("load"), sayfa.click('#hof-auth button[type="submit"]')]);
+        await sayfa.waitForSelector("#hof-sidecard", { timeout: 60000 });
+        const cumle = async id => {
+          await sayfa.evaluate(value => void window.HOF.accounts.open(value), id);
+          await sayfa.waitForSelector(`${KART} [data-acc-invoices] .hof-empty`);
+          await sayfa.waitForTimeout(600);
+          return (await sayfa.textContent(`${KART} [data-acc-invoices]`)).replace(/\s+/g, " ").trim();
+        };
+        const uc = (await sayfa.evaluate(() => window.HOF.can("invoices.manage"))) ? " Üstteki Satış Faturası ya da Alış Faturası ile kesin." : "";
+        esit(await cumle(devreden), `Bu yıl faturası yok. Geçen yıldan devreden faturası Hareketler'deki devir satırında.${uc}`, `${rol}: devreden`);
+        await shot(`25-devreden-${rol === "avukat" ? "avukat" : "yonetici"}`, sayfa);
+        // Kapanmış faturanın devir satırı yoktur (iddia sınaması, mali 1): devredilmiş dosyada "faturası yok" denmez, yeri söylenir; hiç faturası olmamış caride de doğru kalsın diye "varsa".
+        for (const [id, ad] of [[odenmis, "ödenmiş"], [bos, "faturasız"]]) esit(await cumle(id), `Bu yıl faturası yok. Geçen yıldan faturası varsa arşivdedir.${uc}`, `${rol}: ${ad}`);
+        await context.close();
+      }
     } finally {
       await taraf.server.close();
     }

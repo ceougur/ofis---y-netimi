@@ -8,6 +8,7 @@ import { parseAmount, roundMoney } from "../lib/money.mjs";
 import { bankForm } from "../lib/bank/module-ref.mjs";
 import { posMetaOf } from "../lib/bank/pos.mjs";
 import { canUser } from "../lib/permissions.mjs";
+import { rowTitle } from "./trash.mjs";
 import { systemClock } from "../lib/clock.mjs";
 
 const CASE_KEY_MAX = 300;
@@ -279,6 +280,14 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
     ok(res, store.all(`SELECT d.id, d.case_key AS caseKey, d.source_name AS sourceName, d.deleted_by AS deletedBy, COALESCE(u.display_name, '') AS actorName, d.deleted_at AS deletedAt FROM deleted_records d LEFT JOIN users u ON u.id = d.deleted_by WHERE (? = '' OR d.source_name = ?) ORDER BY d.deleted_at DESC`, source, source));
   });
 
+  // 2.5.7 K1: silinen kaydın kullanıcının yazdığı adı izde durur (satır sonradan tablodan kalkarsa da okunur).
+  const rowNameOf = (source, key) => {
+    const row =
+      store.get("SELECT tab, values_json AS valuesJson FROM dataset_rows WHERE dataset_key = ? AND case_key = ? LIMIT 1", source, key) ||
+      store.get("SELECT '' AS tab, values_json AS valuesJson FROM records WHERE source_name = ? AND case_key = ?", source, key);
+    const values = row ? parseJson(row.valuesJson) : null;
+    return (values && dataset?.recordNames?.([{ datasetKey: source, key, tab: row.tab || values.__sheet || "", values }])[0]) || rowTitle(values);
+  };
   router.post("/api/workspace/deleted", async ({ req, res }) => {
     const user = auth.requirePermission(req, "records.delete");
     const body = await readJson(req);
@@ -288,7 +297,7 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
     const existing = store.get("SELECT id FROM deleted_records WHERE source_name = ? AND case_key = ?", source, key);
     const recordId = existing?.id || newId("deleted");
     store.run("INSERT INTO deleted_records (id, source_name, case_key, deleted_by, deleted_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(source_name, case_key) DO UPDATE SET deleted_by = excluded.deleted_by, deleted_at = excluded.deleted_at", recordId, source, key, user.id, now());
-    audit(user, "source.row.deleted", recordId, { sourceName: source, caseKey: key });
+    audit(user, "source.row.deleted", recordId, { sourceName: source, caseKey: key, name: rowNameOf(source, key) });
     changed(user, "records", { caseKey: key });
     ok(res, { id: recordId, sourceName: source, caseKey: key });
   });
@@ -368,7 +377,7 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
   router.get("/api/workspace/cases/:key/activity", async ({ req, res, params }) => {
     const user = auth.requireUser(req);
     const key = caseKeyOf(params.key);
-    const list = (sql, type) => store.all(sql, key).map(row => ({ ...row, type }));
+    const list = (sql, type, ...args) => store.all(sql, key, ...args).map(row => ({ ...row, type }));
     // Taksit Kartlarını Görme yetkisi olmayana kartın hareketleri gösterilmez (aşağıdaki cari hareketleriyle aynı kural).
     const planEntries = canUser(user, "plans.view") && plans()?.entriesForCase ? plans().entriesForCase(key, dataset.currentKey()) : [];
     // 2.4.3 (keşif A2): kayıt bir cariye bağlıysa kayıt kartından girilen tahsilat cari defterine yazılır (hof-workspace.js actions.payment);
@@ -402,8 +411,8 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
       ...list(`SELECT p.id, p.phone, p.label, p.created_at AS createdAt, p.updated_at AS updatedAt, COALESCE(u.display_name, '') AS actorName, COALESCE(e.display_name, '') AS updatedByName FROM phones p LEFT JOIN users u ON u.id = p.created_by LEFT JOIN users e ON e.id = p.updated_by WHERE p.case_key = ?`, "phone"),
       ...list(`SELECT p.id, p.amount, p.date, p.note, p.method, p.fin_ref AS finRef, p.created_by AS actorId, p.created_at AS createdAt, p.updated_at AS updatedAt, COALESCE(u.display_name, '') AS actorName, COALESCE(e.display_name, '') AS updatedByName FROM payments p LEFT JOIN users u ON u.id = p.created_by LEFT JOIN users e ON e.id = p.updated_by WHERE p.case_key = ?${paymentTrace("p.")}`, "payment"),
       ...list(`SELECT l.id, l.title, l.placed_at AS placedAt, l.expires_at AS expiresAt, l.status, l.created_at AS createdAt, l.updated_at AS updatedAt, COALESCE(u.display_name, '') AS actorName, COALESCE(e.display_name, '') AS updatedByName FROM liens l LEFT JOIN users u ON u.id = l.created_by LEFT JOIN users e ON e.id = l.updated_by WHERE l.case_key = ?`, "lien"),
-      // Dosya geçmişindeki görevler de görev yetkisine uyar (personel yalnızca kendi görevlerini görür).
-      ...visibleTasks(user, list(`SELECT t.id, t.title, COALESCE(a.display_name, t.assignee) AS assignee, t.assignee_id AS assigneeId, t.due_date AS dueDate, t.priority, t.status, t.created_by AS actorId, t.created_at AS createdAt, COALESCE(u.display_name, '') AS actorName FROM tasks t LEFT JOIN users u ON u.id = t.created_by LEFT JOIN users a ON a.id = t.assignee_id WHERE t.case_key = ?`, "task")),
+      // Dosya geçmişindeki görevler de görev yetkisine uyar (personel yalnızca kendi görevlerini görür). Başka sayfada aynı Dosya No'lu kişiye verilen görev burada görünmez.
+      ...visibleTasks(user, list(`SELECT t.id, t.title, COALESCE(a.display_name, t.assignee) AS assignee, t.assignee_id AS assigneeId, t.due_date AS dueDate, t.priority, t.status, t.created_by AS actorId, t.created_at AS createdAt, COALESCE(u.display_name, '') AS actorName FROM tasks t LEFT JOIN users u ON u.id = t.created_by LEFT JOIN users a ON a.id = t.assignee_id WHERE t.case_key = ? AND t.case_source IN ('', ?)`, "task", sourceNameOf())),
       // Kayda bağlı taksit kartlarının tahsilat ve ödemeleri (v2.0.6): karttan girilen tahsilat kişinin geçmişinde de görünür.
       ...planEntries.map(entry => ({ ...entry, type: "plan-entry" })),
       ...accountEntries,
@@ -547,7 +556,7 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
         store.run("DELETE FROM payments WHERE id = ?", payment.id);
         // Silinenler (v2.0.2): yönetim panelinden geri yüklenebilir.
         trash?.add({ kind: "payment", ref: payment.id, title: full.caseTitle || full.caseKey || "Tahsilat", detail: full.note, payload: full, user });
-        audit(user, "case.payment.deleted", payment.id, { caseKey: payment.caseKey, amount: payment.amount, date: payment.date, note: payment.note, method: full.method, finRef: full.finRef });
+        audit(user, "case.payment.deleted", payment.id, { caseKey: payment.caseKey, caseTitle: full.caseTitle, amount: payment.amount, date: payment.date, note: payment.note, method: full.method, finRef: full.finRef });
         return { id: payment.id };
       },
     });
@@ -663,6 +672,8 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
 
   // ---- Görevler ve mesajlar ----
   const TASK_LIST_LIMIT = 500;
+  // Görevin kaydı hangi sayfada, hangi sekmede (dataset.placeOf); sayfası yazılmamış eski görevde alan yok, ekran açık tabloya bakar.
+  const withPlace = ({ caseSource, caseTab, ...task }) => (task.caseKey && caseSource && dataset?.placeOf ? { ...task, place: { session: caseSource, ...dataset.placeOf(caseSource, task.caseKey, caseTab) } } : task);
   router.get("/api/workspace/tasks", async ({ req, res, url }) => {
     const user = auth.requireUser(req);
     const status = text(url.searchParams.get("status")) || "open";
@@ -670,9 +681,9 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
     const given = !mine && url.searchParams.get("given") === "1";
     // 2.5.5 E1: kişiye göre süzülen listede sınır SÜZGEÇTEN SONRA uygulanır (ofisin 500 acil görevi kişinin kendi görevlerini gizliyordu).
     const personal = mine || given || !canUser(user, "tasks.viewAll");
-    const rows = store.all(`SELECT t.id, t.title, t.case_key AS caseKey, COALESCE(a.display_name, t.assignee) AS assignee, t.assignee_id AS assigneeId, t.due_date AS dueDate, t.priority, t.status, t.created_by AS actorId, COALESCE(u.display_name, '') AS actorName, t.created_at AS createdAt, t.completed_at AS completedAt, COALESCE(c.display_name, t.completed_by) AS completedByName FROM tasks t LEFT JOIN users u ON u.id = t.created_by LEFT JOIN users c ON c.id = t.completed_by LEFT JOIN users a ON a.id = t.assignee_id WHERE (? = 'all' OR t.status = ?) ORDER BY CASE t.priority WHEN 'urgent' THEN 0 WHEN 'high' THEN 1 ELSE 2 END, CASE WHEN t.due_date = '' THEN 1 ELSE 0 END, t.due_date, t.created_at DESC LIMIT ?`, status, status, personal ? -1 : TASK_LIST_LIMIT);
+    const rows = store.all(`SELECT t.id, t.title, t.case_key AS caseKey, t.case_source AS caseSource, t.case_tab AS caseTab, COALESCE(a.display_name, t.assignee) AS assignee, t.assignee_id AS assigneeId, t.due_date AS dueDate, t.priority, t.status, t.created_by AS actorId, COALESCE(u.display_name, '') AS actorName, t.created_at AS createdAt, t.completed_at AS completedAt, COALESCE(c.display_name, t.completed_by) AS completedByName FROM tasks t LEFT JOIN users u ON u.id = t.created_by LEFT JOIN users c ON c.id = t.completed_by LEFT JOIN users a ON a.id = t.assignee_id WHERE (? = 'all' OR t.status = ?) ORDER BY CASE t.priority WHEN 'urgent' THEN 0 WHEN 'high' THEN 1 ELSE 2 END, CASE WHEN t.due_date = '' THEN 1 ELSE 0 END, t.due_date, t.created_at DESC LIMIT ?`, status, status, personal ? -1 : TASK_LIST_LIMIT);
     const shown = mine ? rows.filter(row => assignedTo(user, row)) : given ? rows.filter(row => row.actorId === user.id) : visibleTasks(user, rows);
-    ok(res, shown.slice(0, TASK_LIST_LIMIT));
+    ok(res, shown.slice(0, TASK_LIST_LIMIT).map(withPlace));
   });
 
   router.post("/api/workspace/tasks", async ({ req, res }) => {
@@ -692,7 +703,9 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
     const person = picked || resolveUserByName(store, typed);
     const assignee = person?.display_name || typed;
     const assigneeId = person?.id || null;
-    store.run("INSERT INTO tasks (id, title, case_key, assignee, assignee_id, due_date, priority, status, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, 'open', ?, ?)", itemId, title, key, assignee, assigneeId, text(body.dueDate).slice(0, 10), priority, user.id, now());
+    const caseSource = key ? sourceNameOf() : "";
+    const caseTab = key && dataset?.originalTab ? dataset.originalTab(text(body.caseTab).slice(0, 300)) : "";
+    store.run("INSERT INTO tasks (id, title, case_key, case_source, case_tab, assignee, assignee_id, due_date, priority, status, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'open', ?, ?)", itemId, title, key, caseSource, caseTab, assignee, assigneeId, text(body.dueDate).slice(0, 10), priority, user.id, now());
     audit(user, "task.created", itemId, { title, caseKey: key, assignee });
     // Öncelik ve son tarih olayda da gider: acil görev alan kişinin ekranında kırmızı uyarı çıkar (v2.0.5).
     changed(user, "task", { caseKey: key || null, title, assignee, assigneeId, priority, dueDate: text(body.dueDate).slice(0, 10) }, taskAudience({ assignee, assignee_id: assigneeId, created_by: user.id }));

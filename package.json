@@ -1,6 +1,6 @@
 {
   "name": "destekofis",
-  "version": "2.5.6",
+  "version": "2.5.7",
   "private": true,
   "description": "DestekOfis — ofisler için merkezi kayıt takip ve yönetim sunucusu (server/client); yüklenen veriye göre sektöre uyum sağlar",
   "type": "module",
@@ -158,6 +158,7 @@
     "test:senaryo-degersiz-kdv-payi-255": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-degersiz-kdv-payi-255.mjs",
     "test:senaryo-kart-kalan-255": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-kart-kalan-255.mjs",
     "test:senaryo-mutabakat-yazisi-255": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-mutabakat-yazisi-255.mjs",
+    "test:senaryo-gecmis-257": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-gecmis-257.mjs",
     "test:senaryo-ui251-gorunum": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-ui251-gorunum.mjs",
     "test:senaryo-mi1-251": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-mi1-251.mjs",
     "test:senaryo-mi2-251": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-mi2-251.mjs",
@@ -208,6 +209,7 @@
     "test:sema-kapisi-bs7": "node --disable-warning=ExperimentalWarning test/e2e/sema-kapisi-bs7.mjs",
     "test:baslarken-244": "node --disable-warning=ExperimentalWarning test/e2e/baslarken-244.mjs",
     "test:mutabakat": "node --disable-warning=ExperimentalWarning test/mutabakat/kos.mjs",
+    "test:ikiz": "node --disable-warning=ExperimentalWarning test/ikiz/kos.mjs",
     "test:guvenilirlik": "node --disable-warning=ExperimentalWarning test/guvenilirlik/kos.mjs",
     "test:kahin-ebelge": "python3 test/bagimsiz/ebelge/fark.py",
     "mutabakat": "node --disable-warning=ExperimentalWarning tools/mutabakat.mjs",

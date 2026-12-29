@@ -114,7 +114,7 @@ export function registerReportRoutes(router, { auth, store, dataset, profile, pl
         for (const item of computeDeadlines({ rows, tabs, now, exclude: dues.sources, forced, aheadDays: AHEAD.aheadDays })) items.push({ ...item, session: session.key, sessionName: session.name, deadline: true });
       });
     }
-    return { sessions: sessions.map(item => ({ key: item.key, name: item.name, rowCount: item.rowCount })), records, items, dormant, columnsBySession, split };
+    return { sessions: sessions.map(item => ({ key: item.key, name: item.name, rowCount: item.rowCount + (item.recordCount || 0) })), records, items, dormant, columnsBySession, split };
   }
   // Tüm oturumların takvimi önbellekte: oturumlar, tahsilatlar, taksit kartları ve gün değişmedikçe yeniden hesaplanmaz
   // (birleşik Vade takip ve Nakit akış her süzgeç değişiminde buradan okur).

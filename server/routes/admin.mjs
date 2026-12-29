@@ -2,22 +2,22 @@
 import { createReadStream, statSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { auditLabel } from "../lib/audit-catalog.mjs";
+import { auditSight, createAuditLog, stampOf } from "../lib/audit-log.mjs";
 import { BACKUP_NAME } from "../lib/backup.mjs";
 import { bookTypeLabel } from "../lib/book-type.mjs";
 import { auditBackups } from "../lib/backup-audit.mjs";
-import { HttpError, SECURITY_HEADERS, limited, ok, parseJson, readJson, text } from "../lib/http.mjs";
+import { screenOf } from "../lib/error-log.mjs";
+import { HttpError, SECURITY_HEADERS, limited, ok, readJson, sendBuffer, text } from "../lib/http.mjs";
+import { rowTitle } from "./trash.mjs";
 import { nameConflict } from "../lib/names.mjs";
 import { hashPassword, passwordProblem, verifyPassword } from "../lib/passwords.mjs";
 import { ADMIN_ONLY, GRANTABLE, NOT_YET_PERMISSIONS, PERMISSION_GROUPS, ROLE_LABELS, grantsOf, isGrantable, parseGrants } from "../lib/permissions.mjs";
 import { migrateBankGrants, withGrantsDone } from "../lib/bank/grants.mjs";
 import { compareVersions } from "../lib/semver.mjs";
+import { buildSupportFile, programInfo } from "../lib/support-file.mjs";
+import { buildXlsx } from "../lib/xlsx-write.mjs";
 import { prepareNetworkSettings, readNetworkSettings, splitProxy, writeNetworkSettings } from "../lib/net-proxy.mjs";
-
-// Değişiklik Geçmişi süzgeci (client/admin.html #adm-audit-type) → kapsadığı tür önekleri. Listede olmayan süzgeç değeri kendi önekidir.
-// 2.5.0 Ç4 dar kontrol DÜŞÜK: Fatura Ayarları'nın yazdığı üç tür (fatura ayarı, Tabela Adı / Rapor Başlığı, Defter Türü) "Ayarlar"a girmiyordu.
-export const AUDIT_GROUPS = Object.freeze({
-  "settings.": Object.freeze(["settings.", "invoice.settings.updated", "office.report_header.updated", "accounting.book_type.updated"]),
-});
 
 // Personel bilgisayarlarının bağlanabileceği yerel ağ adresleri (sanal/yerel bağdaştırıcılar hariç).
 function lanAddresses(port) {
@@ -40,6 +40,7 @@ export function registerAdminRoutes(router, context) {
   // 2.4.4: bütün şirket kanallarında (002 dahil); yalnız bu örneğin kanalı değil.
   const dropLive = userId => (context.closeLive ? context.closeLive({ userId }) : events?.closeWhere(client => client.userId === userId));
   const now = () => new Date().toISOString();
+  const clock = config.now || (() => new Date());
   // Gözden geçirme D5 (K4): rol ve kişi kaydı katalogdaki yetkileri yazar; Aşama 3'e kadar katalogda olmayan banka yetkileri (ve "verildi"
   // işareti) bu yazımda düşer. Aynı istekte bugünkü yetkilerden yeniden türetilir (yalnız işaretsiz satırlar; ekranda görünmez).
   const bankGrants = () => store.tx(() => migrateBankGrants(store));
@@ -154,6 +155,14 @@ export function registerAdminRoutes(router, context) {
       if (conflict) throw new HttpError(409, conflict);
     }
     const grants = body.grants === undefined ? null : grantsInput(body.grants);
+    // Yetki penceresi bütün işaretleri gönderir: pencere açıkken başka yöneticinin yaptığı değişiklik geri yazılmasın. seen göndermeyen istek (eski ekran) bugünkü gibi yazar.
+    if (grants && body.seen !== undefined) {
+      const seen = grantsInput(body.seen?.grants);
+      const current = grantsOf(target);
+      const same = list => key => [...(list[key] || [])].sort().join("|");
+      if (body.seen?.role !== access.roleKeyOf(target) || ["add", "remove"].some(key => same(seen)(key) !== same(current)(key)))
+        throw new HttpError(409, "Bu kişinin rolü ya da yetkileri siz pencereyi açtıktan sonra değiştirildi; kaydedilmedi. Güncel yetkilere bakıp değişikliğinizi yeniden işaretleyin.", { code: "STALE_GRANTS" });
+    }
     if (name) {
       const conflict = nameConflict(store, { name, exceptId: target.id });
       if (conflict) throw new HttpError(409, conflict);
@@ -367,7 +376,7 @@ export function registerAdminRoutes(router, context) {
     const done = results.filter(item => item.name);
     const failed = results.filter(item => !item.name).map(item => ({ companyId: item.companyId, company: item.company ? `${item.company.code} · ${item.company.name}` : "", error: item.error, code: item.code || "" }));
     // Veri dosyası paylaşan şirket (v2.0.21) bir hata değil, yöneticinin yapacağı iş: 409 ve nedeni.
-    if (!done.length) throw new HttpError(failed.length && failed.every(item => item.code === "company-shared") ? 409 : 500, `Yedek alınamadı: ${failed.map(item => `${item.company}: ${item.error}`).join("; ") || "bilinmeyen hata"}`, { code: failed[0]?.code || "" });
+    if (!done.length) throw new HttpError(failed.length && failed.every(item => item.code === "company-shared") ? 409 : 500, `Yedek alınamadı: ${failed.map(item => `${item.company}: ${item.error}`).join("; ") || "bilinmeyen hata"}${failed.some(item => item.code === "disk-full") ? ". Yedek klasörünün bulunduğu diskte yer açıp yeniden deneyin." : ""}`, { code: failed[0]?.code || "" });
     for (const item of done) audit(admin, "system.backup_created", item.name, { size: item.size, company: item.company?.code || "", scope });
     const selected = companies.selectedFor(admin);
     const primary = done.find(item => item.companyId === selected) || done[0];
@@ -393,7 +402,7 @@ export function registerAdminRoutes(router, context) {
     if (typed !== target.code && typed.toLocaleLowerCase("tr-TR") !== target.name.toLocaleLowerCase("tr-TR")) throw new HttpError(400, `Onay için şirket kodunu (${target.code}) ya da adını yazın.`, { code: "confirm" });
     const row = store.get("SELECT password_hash AS hash FROM users WHERE id = ?", admin.id);
     if (!row || !verifyPassword(String(body.password || ""), row.hash)) throw new HttpError(403, "Parola doğrulanamadı; işlem yapılmadı.", { code: "password" });
-    const result = await backups.restoreCompany({ file: located.file, target, user: admin });
+    const result = await backups.restoreCompany({ file: located.file, target, user: admin, trace: { user: admin, at: clock(), payload: { company: target.code } } });
     const label = `${target.code} · ${target.name}`;
     if (result.staged) {
       audit(admin, "system.backup_restore_staged", located.file ? path.basename(located.file) : "", { company: target.code });
@@ -444,26 +453,73 @@ export function registerAdminRoutes(router, context) {
     createReadStream(file).pipe(res);
   });
 
+  // ---------- Değişiklik Geçmişi (2.5.7 K1: lib/audit-log.mjs) ----------
+  const roleName = key => {
+    const labels = context.profile?.profile?.()?.roleLabels;
+    const { builtIn, custom } = access.list(labels ? { ...ROLE_LABELS, ...labels } : ROLE_LABELS);
+    return [...builtIn, ...custom].find(role => role.key === key)?.label || key;
+  };
+  // Geçmişi görmek programdaki kayıtları görmek değildir: izde yazmayan ad, tutar ve duran kayıt isteği yapanın görme yetkisiyle okunur (lib/audit-log.mjs auditSight).
+  const rowNames = rows => {
+    const named = context.dataset?.recordNames?.(rows) || [];
+    return rows.map((row, index) => named[index] || rowTitle(row.values));
+  };
+  const auditLogFor = user => createAuditLog({ store, roleName, can: auditSight(user), rowNames, hiddenTabs: () => context.dataset?.hiddenTabs?.() || [], companyCode: context.company?.()?.code || "" });
+  const auditQuery = url => {
+    const get = name => text(url.searchParams.get(name));
+    const day = name => (/^\d{4}-\d{2}-\d{2}$/.test(get(name)) && !Number.isNaN(Date.parse(get(name))) ? get(name) : "");
+    return { type: get("type"), from: day("from"), to: day("to"), actor: get("actor").slice(0, 120), q: get("q").slice(0, 120), page: get("page"), size: get("size") };
+  };
+  const XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+  const today = () => clock().toLocaleDateString("tr-TR", { day: "2-digit", month: "2-digit", year: "numeric" });
+
+  // page verilirse sayfa ({ rows, total, page, pages, size }); verilmezse eski biçim (yalnız satırlar, limit ve type ile).
   router.get("/api/admin/audit", async ({ req, res, url }) => {
-    auth.requirePermission(req, "audit.view");
+    const auditLog = auditLogFor(auth.requirePermission(req, "audit.view"));
+    const query = auditQuery(url);
+    if (url.searchParams.has("page")) return ok(res, auditLog.page(query));
     const limit = Math.max(1, Math.min(1000, Number(url.searchParams.get("limit") || 200)));
-    const type = text(url.searchParams.get("type"));
-    // Süzgeç önek; bir süzgeç birden çok öneki kapsayabilir (AUDIT_GROUPS). LIKE'ın joker karakterleri (% _) önekte düz okunur.
-    // 2.5.0 BİRLEŞİK TUR 1 (birleşik dar kontrol DÜŞÜK-1, Ç4 küçük tur gerilemesi): yalnız AUDIT_GROUPS'un kendi anahtarları grup sayılır — "constructor",
-    // "toString", "__proto__", "hasOwnProperty" gibi değerler nesnenin kalıtılan alanını okuyup 500 veriyordu; şimdi her biri kendi önekidir (200, eşleşen satır).
-    const prefixes = Object.hasOwn(AUDIT_GROUPS, type) ? AUDIT_GROUPS[type] : [type];
-    const likes = prefixes.map(prefix => `${prefix.replace(/[\\%_]/g, ch => `\\${ch}`)}%`);
-    const rows = store.all(
-      `SELECT id, type, entity_id AS entityId, actor_id AS actorId, actor_name AS actorName, payload_json AS payloadJson, created_at AS createdAt
-       FROM audit_events WHERE (? = '' OR ${likes.map(() => "type LIKE ? ESCAPE '\\'").join(" OR ")}) ORDER BY created_at DESC LIMIT ?`,
-      type, ...likes, limit,
-    );
-    ok(res, rows.map(({ payloadJson, ...row }) => {
-      const payload = parseJson(payloadJson);
-      // 2.5.0 Ç4 dar kontrol DÜŞÜK: Defter Türü değişikliğinde kayıtlı kodların ekran adları (tek yardımcı lib/book-type.mjs).
-      if (row.type === "accounting.book_type.updated" && payload && typeof payload === "object") return { ...row, payload: { ...payload, fromLabel: bookTypeLabel(payload.from), toLabel: bookTypeLabel(payload.to) } };
-      return { ...row, payload };
-    }));
+    ok(res, auditLog.all({ type: query.type }, limit).rows.map(row => (row.type === "accounting.book_type.updated" ? { ...row, payload: { ...row.payload, fromLabel: bookTypeLabel(row.payload.from), toLabel: bookTypeLabel(row.payload.to) } } : row)));
+  });
+  router.get("/api/admin/audit/people", async ({ req, res }) => {
+    ok(res, auditLogFor(auth.requirePermission(req, "audit.view")).people());
+  });
+  // Birlikte silinen / iptal edilen belgeler (toplu satır açılınca).
+  router.get("/api/admin/audit/batch/:id", async ({ req, res, params }) => {
+    ok(res, auditLogFor(auth.requirePermission(req, "audit.view")).batch(params.id));
+  });
+  // "Kaydım nerede?": aranan kayıt silinmişse kim, ne zaman, nereden; duruyorsa durumu; izi yoksa öyle.
+  router.get("/api/admin/audit/where", async ({ req, res, url }) => {
+    ok(res, auditLogFor(auth.requirePermission(req, "audit.view")).whereIs(auditQuery(url).q));
+  });
+  router.get("/api/admin/audit/export.xlsx", async ({ req, res, url }) => {
+    const user = auth.requirePermission(req, "audit.view");
+    const query = auditQuery(url);
+    const auditLog = auditLogFor(user);
+    const data = auditLog.all(query);
+    const together = auditLog.togetherNotes(data.rows);
+    const rows = data.rows.map(row => {
+      const { day, time } = stampOf(row.createdAt);
+      return { Zaman: `${day} ${time.replace(".", ":")}`, Kişi: row.actorName, İşlem: auditLabel(row.type, row.payload), Ayrıntı: [auditLog.detailOf(row), together(row)].filter(Boolean).join(" · ") };
+    });
+    const buffer = buildXlsx([{ name: "Değişiklik Geçmişi", columns: ["Zaman", "Kişi", "İşlem", "Ayrıntı"], rows }], { now: clock(), title: "Değişiklik Geçmişi" });
+    audit(user, "audit.exported", "xlsx", { count: rows.length, total: data.total, from: query.from, to: query.to });
+    sendBuffer(res, buffer, { type: XLSX, name: `Degisiklik-Gecmisi ${today()}.xlsx` });
+  });
+  // Hata Kaydı: beklenmeyen program hataları ve reddedilen silmeler (lib/error-log.mjs). İletinin tamamı yalnız yöneticiye.
+  router.get("/api/admin/audit/errors", async ({ req, res }) => {
+    auth.requirePermission(req, "system.manage");
+    ok(res, store.all("SELECT id, kind, first_at AS firstAt, last_at AS lastAt, count, actor_name AS actorName, ip, method, route, status, code, message, place, version FROM error_log ORDER BY last_at DESC, rowid DESC LIMIT 200").map(row => ({ ...row, screen: screenOf(row.route, row.method) })));
+  });
+  // Destek Dosyası: yalnız yönetici; program dosyayı hiçbir yere göndermez.
+  router.get("/api/admin/audit/support.xlsx", async ({ req, res, url }) => {
+    const admin = auth.requirePermission(req, "system.manage");
+    const { from, to } = auditQuery(url);
+    const now = clock();
+    const program = programInfo({ store, config, companyCode: context.company?.()?.code || "", licenseState: context.license?.status?.().state || "", from, to, now });
+    const file = buildSupportFile({ store, log: auditLogFor(admin), from, to, program, now });
+    audit(admin, "audit.support.exported", "xlsx", { count: file.events, errors: file.errors, from, to });
+    sendBuffer(res, file.buffer, { type: XLSX, name: `DestekOfis-Destek-Dosyasi ${today()}.xlsx` });
   });
 
   router.get("/api/admin/office", async ({ req, res }) => {

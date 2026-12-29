@@ -234,7 +234,7 @@ describe("taksit modülü API (v2.0.4)", () => {
     assert.match(text, /Örnek Şirket Turizm/);
     assert.ok(!/DestekOfis/i.test(text));
     const statementText = pdfText((await admin.raw("GET", `/api/workspace/plans/${plan.id}/ekstre.pdf`)).buffer);
-    assert.match(statementText, /Örnek Şirket Turizm · Taksit ekstresi/);
+    assert.match(statementText, /Örnek Şirket Turizm · Taksit Ekstresi/);
     assert.ok(!/DestekOfis/i.test(statementText), "ekstre de program adı taşımaz");
     server.app.store.setSetting("office.name", "");
   });

@@ -19,10 +19,11 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameS
 import { copyFile as copyFileAsync } from "node:fs/promises";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { BACKUP_META_TABLE, BACKUP_NAME, compareBackups, companyFolderName, createBackup, listBackups, parseBackupName, readBackupIdentity } from "./backup.mjs";
+import { createAudit } from "./audit.mjs";
+import { BACKUP_META_TABLE, BACKUP_NAME, backupFailureReason, compareBackups, companyFolderName, createBackup, listBackups, parseBackupName, readBackupIdentity } from "./backup.mjs";
 import { REGISTRY_COPY, ROOT_COMPANY_ID, readRegistryFile } from "./companies.mjs";
 import { resolveDbPath } from "./db-path.mjs";
-import { createStore, openDatabase } from "./db.mjs";
+import { createStore, isDiskFull, openDatabase } from "./db.mjs";
 import { HttpError } from "./http.mjs";
 import { LATEST_VERSION, runMigrations } from "./migrations.mjs";
 import { readDevirYears } from "./devir/archives.mjs";
@@ -167,7 +168,7 @@ function transplantCommon(db, fromFile) {
  * Hazırlık sırasında canlı dosyaya dokunulmaz; hata olursa hazırlık dosyası silinir.
  */
 // notice (2.5.2 D4b tur 2): false yalnız devrin 001 hazırlığında — devir geri yükleme değildir, "yedek geri yüklendi" (yeniden numara riski) bildirimi yazılmaz.
-export function prepareRestoreFile({ source, dbPath, transplantFrom = null, clientStateFloor = 0, keepSettings = {}, counterFloor = {}, log = null, notice = true }) {
+export function prepareRestoreFile({ source, dbPath, transplantFrom = null, clientStateFloor = 0, keepSettings = {}, counterFloor = {}, log = null, notice = true, trace = null }) {
   const temp = `${dbPath}.geri-yukleme`;
   const clean = () => {
     for (const suffix of ["", "-wal", "-shm", "-journal"]) rmSync(`${temp}${suffix}`, { force: true });
@@ -195,6 +196,8 @@ export function prepareRestoreFile({ source, dbPath, transplantFrom = null, clie
       const own = Number.parseInt(db.prepare("SELECT value FROM settings WHERE key = ?").get(key)?.value || "0", 10) || 0;
       if (Number.parseInt(value, 10) > own) db.prepare("INSERT INTO settings (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at").run(key, String(Number.parseInt(value, 10)), new Date().toISOString());
     }
+    // 2.5.7 K1: geri yükleme şirketin KENDİ geçmişinde de durur (yedekteki geçmiş geri gelince iz yalnız 001'de kalıyordu).
+    if (trace) createAudit(createStore(db), { now: () => trace.at })(trace.user, "system.backup_restored", path.basename(source), trace.payload);
     const restoredAt = new Date().toISOString();
     const backupAt = stampToIso(parseBackupName(path.basename(source))?.stamp || "");
     if (notice) db.prepare("INSERT INTO settings (key, value, updated_at, updated_by) VALUES (?, ?, ?, NULL) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at, updated_by = NULL").run(RESTORE_NOTICE_KEY, JSON.stringify({ at: restoredAt, backupAt }), restoredAt);
@@ -420,7 +423,8 @@ export function createCompanyBackups({ registry, dataDir, keep = 30, log = null,
         return result ? { ...result, companyId: company.id } : { companyId: company.id, company: identityOf(company), error: "Şirketin veri dosyası bulunamadı." };
       } catch (error) {
         log?.error?.(`Yedek alınamadı (${labelOf(company)})`, error);
-        return { companyId: company.id, company: identityOf(company), error: error.message, code: error.extra?.code || "" };
+        // 2.5.7 B14: neden Türkçe (backupFailureReason); ham ileti yalnız sunucu günlüğünde.
+        return { companyId: company.id, company: identityOf(company), error: error instanceof HttpError ? error.message : backupFailureReason(error), code: error.extra?.code || (isDiskFull(error) ? "disk-full" : "") };
       }
     });
   }
@@ -608,7 +612,7 @@ export function createCompanyBackups({ registry, dataDir, keep = 30, log = null,
     return registry
       .list()
       .filter(company => !isBusy(company.id) && !isPaused(company.id) && !registry.sharesRoot?.(company))
-      .map(company => ({ backupDir: folderOf(company), label: labelOf(company), run: () => backup(company), changedAt: () => changedAt(company) }));
+      .map(company => ({ backupDir: folderOf(company), label: labelOf(company), code: company.code, run: () => backup(company), changedAt: () => changedAt(company) }));
   }
 
   // Yönetim → Şirketler: veri dosyası, boyutu, cari/kayıt sayısı, son yedek ve yedek klasörü.
@@ -741,7 +745,7 @@ export function createCompanyBackups({ registry, dataDir, keep = 30, log = null,
   // allowPaused: yalnız bakım kipini kendisi tutan iş (D4 Devri Geri Al) — öbür her yol bakımdaki şirkete 503.
   // geriAl (2.5.2 D4c tur 1): yalnız Devri Geri Al (lib/devir/undo.mjs) — { id, devirRunId, yil }; 001'de hazırlık işarete yazılır (stageRootUndo), 002+'da BUGÜNKÜ geri yükleme yolu aynen.
   // ops: dosya işlemleri (YALNIZ TEST — Devri Geri Al'ın kilitli dosya benzetimi; üretimde FILE_OPS).
-  async function restoreCompany({ file, target, user, devirCheck = true, allowPaused = false, geriAl = null, ops = FILE_OPS }) {
+  async function restoreCompany({ file, target, user, trace = null, devirCheck = true, allowPaused = false, geriAl = null, ops = FILE_OPS }) {
     if (isBusy(target.id)) throw new HttpError(409, busy.get(target.id) || "Bu şirkette başka bir işlem sürüyor; birkaç saniye sonra yeniden deneyin.");
     if (!allowPaused && isPaused(target.id)) throw new HttpError(503, `“${labelOf(target)}” şirketinde bakım (yıl sonu devri) sürüyor; bittikten sonra yeniden deneyin.`, { code: "maintenance" });
     assertNotShared(target, "geri yükleme");
@@ -777,7 +781,7 @@ export function createCompanyBackups({ registry, dataDir, keep = 30, log = null,
       }
       let temp;
       try {
-        temp = prepareRestoreFile({ source: file, dbPath, clientStateFloor: floor, keepSettings: { "office.name": officeName }, counterFloor: counters, log });
+        temp = prepareRestoreFile({ source: file, dbPath, clientStateFloor: floor, keepSettings: { "office.name": officeName }, counterFloor: counters, log, trace });
       } catch (error) {
         throw new HttpError(500, `Yedek hazırlanamadı; şirketin verisi değişmedi (${error.message}).`);
       }

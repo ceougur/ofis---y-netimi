@@ -2019,6 +2019,49 @@ export const MIGRATIONS = [
       });
     },
   },
+  {
+    version: 70,
+    name: "v2.5.7 Hata Kaydı, görevin sayfası (error_log, tasks.case_source / case_tab; yalnız ekleyici)",
+    up(store) {
+      // 2.5.7 — sürümün bütün paketlerinin alanları TEK adımda (docs/devir/2.5.7-KOD-GOREVI.md §3); her paket kendi bölümünü aşağıya ekler. Hiçbir satır doldurulmaz, eski satırlar
+      // bugünkü sayıları verir. Eşgüçlü.
+      store.raw("migration.v70", () => {
+        // K1 Silme ve Hata Kaydı: beklenmeyen program hatası ve reddedilen silme (lib/error-log.mjs; en çok 1 MB, eskisi düşer, aynı hata sayacını artırır). İşlem geçmişine kolon ve
+        // dizin gerekmedi: silmenin ek bilgileri var olan JSON alanında, süzgeç ve arama 100 bin satırda var olan dizinlerle saniyenin altında. Silinenler'in ref dizini: geçmiş satırının adı
+        // ve tutarı silinen belgeden okunur; dizinsizken 10.000 silmenin Excel'i bütün programı 11 sn bekletiyordu.
+        store.exec(`
+          CREATE TABLE IF NOT EXISTS error_log (
+            id TEXT PRIMARY KEY,
+            sig TEXT NOT NULL,
+            kind TEXT NOT NULL,
+            first_at TEXT NOT NULL,
+            last_at TEXT NOT NULL,
+            count INTEGER NOT NULL DEFAULT 1,
+            actor_id TEXT NOT NULL DEFAULT '',
+            actor_name TEXT NOT NULL DEFAULT '',
+            ip TEXT NOT NULL DEFAULT '',
+            method TEXT NOT NULL DEFAULT '',
+            route TEXT NOT NULL DEFAULT '',
+            status INTEGER NOT NULL DEFAULT 0,
+            code TEXT NOT NULL DEFAULT '',
+            message TEXT NOT NULL DEFAULT '',
+            place TEXT NOT NULL DEFAULT '',
+            entity_id TEXT NOT NULL DEFAULT '',
+            version TEXT NOT NULL DEFAULT '',
+            bytes INTEGER NOT NULL DEFAULT 0
+          );
+          CREATE UNIQUE INDEX IF NOT EXISTS idx_error_log_sig ON error_log(sig);
+          CREATE INDEX IF NOT EXISTS idx_error_log_last ON error_log(last_at);
+          CREATE INDEX IF NOT EXISTS idx_trash_ref ON trash(ref);
+        `);
+        // P5 1.8 Görevin Kayda Git'i: aynı Dosya No ofisin iki sayfasında iki ayrı kişinin olabilir; görev verildiği sayfanın anahtarını ve sekmenin asıl adını taşır. Eski görevde boş.
+        if (store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'tasks'")) {
+          addColumn(store, "tasks", "case_source", "TEXT NOT NULL DEFAULT ''");
+          addColumn(store, "tasks", "case_tab", "TEXT NOT NULL DEFAULT ''");
+        }
+      });
+    },
+  },
 ];
 /** Excel / Sheets "Açılış portföyü" evrakının ilk olay notu (routes/cheques.mjs OPENING_PORTFOLIO_NOTE ile AYNI metin; göç 49). */
 const OPENING_PORTFOLIO_NOTE = "Açılış portföyü (Excel/Sheets)";

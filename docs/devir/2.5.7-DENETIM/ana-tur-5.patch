@@ -1,0 +1,449 @@
+From 2c59d0b06a034b3cb9d717089feade99ae277e99 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 14:28:18 +0000
+Subject: [PATCH] =?UTF-8?q?2.5.7=20ana=20tur=205=20(K1):=20'Kayd=C4=B1m=20?=
+ =?UTF-8?q?nerede'=20silinen=20kart=C4=B1n=20sat=C4=B1rlar=C4=B1na=20kay?=
+ =?UTF-8?q?=C4=B1tl=C4=B1=20demez,=20programda=20eklenen=20tablo=20kayd?=
+ =?UTF-8?q?=C4=B1n=C4=B1=20ve=202.5.6'n=C4=B1n=20ads=C4=B1z=20silmesini=20?=
+ =?UTF-8?q?bulur,=20iki=20=C5=9Firketin=20izini=20kar=C4=B1=C5=9Ft=C4=B1rm?=
+ =?UTF-8?q?az?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EhegDvmPQ9hx2ibfitm6og
+---
+ server/lib/audit-log.mjs        |  80 +++++++++++++++++++------
+ server/lib/bank/vouchers.mjs    |   2 +-
+ server/lib/company-backups.mjs  |   9 ++-
+ server/routes/admin.mjs         |   2 +-
+ server/routes/report-center.mjs |   9 +--
+ test/silme-kaydi-257.test.mjs   | 101 ++++++++++++++++++++++++++++++++
+ 6 files changed, 176 insertions(+), 27 deletions(-)
+
+diff --git a/server/lib/audit-log.mjs b/server/lib/audit-log.mjs
+index d65440ecf..e0d297198 100644
+--- a/server/lib/audit-log.mjs
++++ b/server/lib/audit-log.mjs
+@@ -72,9 +72,11 @@ const PARTY_NAME = "CASE WHEN json_valid(party_json) THEN json_extract(party_jso
+ // Adı izde yazmayan eski kayıtlar için: aranan metni taşıyan kayıtların kimlikleri.
+ const NAME_SOURCES = [
+   ["accounts", ["name", "ref_no"]], ["plans", ["name", "ref_no"]], ["stock_items", ["name", "code"]], ["cheques", ["serial_no", "drawer"]], ["invoices", ["number", "paper_no", PARTY_NAME]],
+-  ["bank_accounts", ["name", "bank_name"]], ["pos_terminals", ["name"]], ["trash", ["title", "detail"], "ref"], ["case_documents", ["name", "case_title"]], ["fin_events", ["no", "description"]],
++  ["bank_accounts", ["name", "bank_name"]], ["pos_terminals", ["name"]], ["trash", ["title", "detail"], "ref"], ["case_documents", ["name", "case_title"]], ["fin_events", ["no", "description"]], ["bank_plans", ["description"]],
+ ];
+ const IDS_MAX = 2000;
++// Tablo kaydının durduğu yer: dosyadan gelen satır ve programda "Yeni Kayıt" ile eklenen kayıt (tablo, sayfa anahtarının alanı).
++const ROW_TABLES = [["dataset_rows", "dataset_key"], ["records", "source_name"]];
+ // Geçmişi görme yetkisi (audit.view) programdaki kayıtları görme yetkisi DEĞİLDİR: izde yazmayan ad, tutar ve duran kayıt ancak o bölümü görebilen kullanıcıya okunur.
+ const TABLE_PERMISSIONS = {
+   invoices: "invoices.view", accounts: "accounts.view", account_entries: "accounts.view", plans: "plans.view", plan_items: "plans.view", plan_entries: "plans.view", cheques: "cheques.view",
+@@ -101,6 +103,8 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
+       const hidden = table === "trash" && hiddenTrash.length ? " AND kind NOT IN (SELECT value FROM json_each(?))" : "";
+       for (const row of store.all(`SELECT ${key} AS id FROM ${table} WHERE (${columns.map(column => `${column} GLOB ?`).join(" OR ")})${hidden} LIMIT ${IDS_MAX}`, ...columns.map(() => glob), ...(hidden ? [JSON.stringify(hiddenTrash)] : []))) if (row.id) ids.add(row.id);
+     }
++    // Silinen tablo kaydı: 2.5.6 ve öncesinin izinde ad yazmaz; satırın kendisi tabloda durur (izin kimliği silme kaydınındır).
++    for (const [table, source] of ROW_TABLES) if (has("deleted_records") && has(table)) for (const row of store.all(`SELECT x.id FROM deleted_records x JOIN ${table} r ON r.${source} = x.source_name AND r.case_key = x.case_key WHERE r.values_json GLOB ? LIMIT ${IDS_MAX}`, glob)) ids.add(row.id);
+     return [...ids];
+   };
+ 
+@@ -118,7 +122,11 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
+       return { sql: `(${parts.join(" OR ")})`, args };
+     }
+     const glob = globOf(term);
+-    add("payload_json GLOB ?", globOf(JSON.stringify(term).slice(1, -1)));
++    // Alan adlarında ve kimliklerde (rastgele harf ve rakam) aranmaz: "217" gibi yalın bir sayı ilgisiz silmeyi getirirdi. Önce satırın bütünü (hızlı), tutan satırda değerler tek tek.
++    add(
++      `CASE WHEN payload_json GLOB ? AND json_valid(payload_json) THEN EXISTS (SELECT 1 FROM json_tree(payload_json) v WHERE v.atom GLOB ? AND (v.atom NOT GLOB '*????????-????-????-????-????????????' OR v.atom = ?)) ELSE 0 END`,
++      globOf(JSON.stringify(term).slice(1, -1)), glob, term,
++    );
+     add("actor_name GLOB ?", glob);
+     add("entity_id = ?", term);
+     const needle = foldText(term);
+@@ -217,6 +225,15 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
+   // ---------- Okunur satır ----------
+   const nameOf = (table, id) => (id && has(table) ? store.get(`SELECT name FROM ${table} WHERE id = ?`, String(id))?.name || "" : "");
+   const trashOf = (ref, table) => (ref && can(table) && has("trash") ? store.get("SELECT kind, title, detail, payload_json AS payloadJson FROM trash WHERE ref = ? ORDER BY rowid DESC LIMIT 1", String(ref)) : null);
++  const rowLabel = (key, name) => (name.includes(key) ? name : [key, name].filter(Boolean).join(" · "));
++  /** Adı izde yazmayan (2.5.6 ve öncesi) silinmiş tablo kaydı: dosya no ve satırdaki ad; satır artık yoksa boş. */
++  function rowTextOf(source, key) {
++    for (const [table, column] of ROW_TABLES) {
++      const row = source && key && has(table) ? store.get(`SELECT ${table === "records" ? "''" : "tab"} AS tab, values_json AS valuesJson FROM ${table} WHERE ${column} = ? AND case_key = ? LIMIT 1`, String(source), String(key)) : null;
++      if (row) return rowLabel(String(key), String(rowNames([{ datasetKey: source, key, tab: row.tab, values: parseJson(row.valuesJson) || {} }])[0] || ""));
++    }
++    return "";
++  }
+   const minor = value => (value === undefined || value === null ? undefined : Number(value) / 100);
+   /** İzin konusu: { kind, no, name, amount, date, reason }. Bulunamayan alan boş. */
+   function subjectOf({ type, entityId, payload }) {
+@@ -275,7 +292,7 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
+       }
+     } else if (type.startsWith("source.row.")) {
+       out.kind = "Tablo kaydı";
+-      out.name = String(p.name || p.caseKey || "");
++      out.name = String(p.name || rowTextOf(p.sourceName, p.caseKey) || p.caseKey || "");
+     } else if (type.startsWith("source.") || type.startsWith("dataset.") || type.startsWith("free.")) {
+       out.kind = type.startsWith("source.tab.") ? "Sekme" : type.startsWith("source.column.") || type.startsWith("free.column.") ? "Sütun" : type.startsWith("free.row.") ? "Serbest sayfa satırı" : type.startsWith("dataset.session.") || type.startsWith("free.sheet.") ? "Sayfa" : "Tablo";
+       out.name = String(/^(source|free)\.column\./.test(type) ? p.column || p.name || "" : p.name || p.label || "");
+@@ -328,7 +345,7 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
+       parts.push(subject.no || (type.startsWith("invoice.draft.") ? "Taslak" : ""), subject.name, subject.amount === undefined ? "" : moneyText(subject.amount), money ? subject.date : "");
+     }
+     if (type === "user.updated" && payload.grants) parts.push(`Kişiye özel: ${payload.grants.add?.length || 0} eklendi, ${payload.grants.remove?.length || 0} kaldırıldı`);
+-    if (payload.caseKey && !type.startsWith("case.payment.") && !parts.includes(payload.caseKey)) parts.push(`Kayıt ${payload.caseKey}`);
++    if (payload.caseKey && !type.startsWith("case.payment.") && !parts.some(part => String(part ?? "").split(" · ").includes(payload.caseKey))) parts.push(`Kayıt ${payload.caseKey}`);
+     if (payload.field) parts.push(`${payload.field}: "${payload.previousValue ?? ""}" → "${payload.value ?? ""}"`);
+     if (type.startsWith("user.") && !["user.deleted", "user.restored"].includes(type) && payload.username && !payload.previousUsername) parts.push(`${payload.username}${payload.role ? ` (${roleName(payload.role)})` : ""}`);
+     else if (!payload.username && payload.role && type === "user.updated") parts.push(`Rol: ${roleName(payload.role)}${payload.active === false ? " · pasif" : ""}`);
+@@ -349,6 +366,9 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
+       const subject = subjectOf(event);
+       parts.push(subject.name, payload.column && payload.column !== subject.name ? payload.column : "");
+     }
++    // Başka şirketin sıfırlanması ve geri yüklenmesi de 001'in geçmişinde durur: hangi şirket olduğu yazılır.
++    const other = companyOf(event);
++    if (other && other !== companyCode) parts.push(`${other} şirketi`);
+     if (type === "company.reset") parts.push(payload.mode === "all" ? "Tümünü Sıfırla" : "Tüm Hareketleri Sil");
+     if (type.startsWith("dataset.missing.")) parts.push(`${payload.rows} kayıt`);
+     if (payload.title && !type.startsWith("case.")) parts.push(payload.title);
+@@ -363,6 +383,8 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
+     return [...new Set(parts.map(part => String(part ?? "").trim()).filter(Boolean))].join(" · ");
+   }
+ 
++  /** Sıfırlama ve geri yükleme izinin şirketi; yazılmamışsa boş (dosyanın kendi şirketi). */
++  const companyOf = ({ type, payload }) => String((type === "company.reset" ? payload.code : type.startsWith("system.backup_restore") ? payload.company : "") || "");
+   const VERBS = [[/\.cancelled$/, "iptal edildi"], [/\.reversed$/, "ters kaydedildi"], [/^company\.reset$/, "sıfırlandı"], [/^system\.backup_restore/, "geri yüklendi"], [/\.undone$/, "geri alındı"], [/\.removed$/, "kaldırıldı"]];
+   const verbOf = (type, payload) => (closesPlan(type, payload) ? "kapatıldı" : type === "bank.plan.cancelled" ? "silindi" : VERBS.find(([pattern]) => pattern.test(type))?.[1] || "silindi");
+   const placeText = ip => (!ip || ip === "unknown" ? "" : ip === "uzak" ? "uzaktan bağlanan cihazdan" : ip === "127.0.0.1" ? "sunucu bilgisayarından" : `${ip} adresli bilgisayardan`);
+@@ -442,6 +464,7 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
+     { table: "bank_accounts", kind: "Banka hesabı", text: ["bank_name", "name", "iban"], open: "deleted_at IS NULL", name: row => [row.bank_name, row.name].filter(Boolean).join(" · ") },
+     // Yalnız Banka penceresinden girilen fiş: cari, Kasa ve çekten doğan banka satırı kendi kaydıyla bulunur; ters kaydedilenin yanıtı silme izindedir.
+     { table: "fin_events", kind: "Banka işlemi", text: ["no", "description", "counter_name"], amounts: ["amount_minor / 100.0"], days: ["date"], open: "status = 'active' AND reversal_of = '' AND src_table = ''", name: row => [row.no, row.description].filter(Boolean).join(" "), amount: row => row.amount_minor / 100 },
++    { table: "bank_plans", kind: "Planlı banka işlemi", text: ["description"], amounts: ["amount_minor / 100.0"], days: ["planned_date"], open: "status = 'planned'", name: row => row.description, amount: row => row.amount_minor / 100 },
+     { table: "case_documents", kind: "Belge", text: ["name", "case_title"], open: "deleted_at IS NULL", name: row => [row.name, row.case_title].filter(Boolean).join(" · ") },
+     { table: "free_sheets", kind: "Serbest sayfa", text: ["name"], open: "deleted_at IS NULL", name: row => row.name },
+     { table: "users", kind: "Kullanıcı", text: ["display_name", "username"], open: "deleted_at IS NULL", name: row => row.display_name },
+@@ -487,10 +510,17 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
+     return "";
+   }
+   const invoiceParent = invoice => (invoice ? ` ${invoice.number ? `${INVOICE_KINDS[invoice.kind]?.label || "Fatura"} ${invoice.number}` : invoiceText(invoice)} belgesinin satırıdır.` : "");
+-  /** { rows, more }: more, bir türde sınırdan çok kayıt var. */
+-  function liveRows(terms) {
++  // Silinen taksit kartının taksit ve tahsilat satırları tabloda durur ama programda görünmez: "kayıtlı" denmez, kartın silinişi söylenir (kart başına bir kez).
++  const ON_DELETED_PLAN = "plan_id IN (SELECT id FROM plans WHERE deleted_at IS NOT NULL)";
++  function deletedPlanSentence(spec, row) {
++    const trace = store.get(`SELECT ${COLUMNS} FROM audit_events WHERE entity_id = ? AND type = 'plan.deleted' ORDER BY rowid DESC LIMIT 1`, row.plan_id);
++    return { state: "deleted", ...(trace ? { eventId: trace.id } : {}), text: `${liveText(spec, row)} kartıyla birlikte silindi${trace ? `: ${sentenceOf(rowOf(trace))}` : "."}` };
++  }
++  /** { rows, more }: more, bir türde sınırdan çok kayıt var. said: yanıtı silme izinden zaten verilmiş kayıtların kimlikleri. */
++  function liveRows(terms, said = new Set()) {
+     const out = [];
+     const answered = new Map();
++    const gonePlans = new Set(said);
+     let more = false;
+     for (const spec of LIVE) {
+       if (!has(spec.table)) continue;
+@@ -510,32 +540,43 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
+         return parts.length ? `(${parts.join(" OR ")})` : "0";
+       });
+       const free = notUnder(spec.parents || [], answered);
+-      const rows = store.all(`SELECT * FROM ${spec.table} WHERE ${[...(spec.open ? [spec.open] : []), ...wheres, free.sql].join(" AND ")} ORDER BY rowid DESC LIMIT ${LIVE_MAX + 1}`, ...args, ...free.args);
++      const ofPlan = spec.owner?.[0] === "plans" && has("plans");
++      const rows = store.all(`SELECT * FROM ${spec.table} WHERE ${[...(spec.open ? [spec.open] : []), ...(ofPlan ? [`NOT ${ON_DELETED_PLAN}`] : []), ...wheres, free.sql].join(" AND ")} ORDER BY rowid DESC LIMIT ${LIVE_MAX + 1}`, ...args, ...free.args);
+       if (rows.length > LIVE_MAX) more = Boolean(rows.pop());
+       answered.set(spec.table, rows.map(row => row.id));
+       for (const row of rows) out.push(liveSentence({ spec, row }));
++      if (!ofPlan) continue;
++      const gone = store.all(`SELECT *, MAX(rowid) AS last FROM ${spec.table} WHERE ${[ON_DELETED_PLAN, ...wheres].join(" AND ")} GROUP BY plan_id ORDER BY last DESC LIMIT ${LIVE_MAX + 1}`, ...args).filter(row => !gonePlans.has(row.plan_id));
++      if (gone.length > LIVE_MAX) more = Boolean(gone.pop());
++      for (const row of gone) {
++        gonePlans.add(row.plan_id);
++        out.push(deletedPlanSentence(spec, row));
++      }
+     }
+     return { rows: [...out, ...tableRows(terms)], more };
+   }
+-  /** Tablo kaydı: dosya no, satırın değerleri ve elle düzeltilmiş hücreler; "Kaydı Sil" ile silinen satırın yanıtı silme izindedir, silinen sekmedeki satırda sekme söylenir. */
++  /** Tablo kaydı (dosyadan gelen ve programda eklenen): dosya no, satırın değerleri ve elle düzeltilmiş hücreler; "Kaydı Sil" ile silinen satırın yanıtı silme izindedir, silinen sekmedeki satırda sekme söylenir. */
+   function tableRows(terms) {
+-    if (!has("dataset_rows")) return [];
++    if (!has("dataset_rows") || !has("records")) return [];
+     const args = [];
+     const wheres = terms.map(term => {
+       args.push(globOf(term), globOf(JSON.stringify(term).slice(1, -1)), globOf(term));
+       return "(r.case_key GLOB ? OR r.values_json GLOB ? OR r.case_key IN (SELECT o.case_key FROM overrides o WHERE o.source_name = r.dataset_key AND o.value GLOB ?))";
+     });
+     const rows = store.all(
+-      `SELECT r.dataset_key AS datasetKey, r.case_key AS key, r.tab, r.values_json AS valuesJson FROM dataset_rows r
+-       WHERE ${wheres.join(" AND ")} AND NOT EXISTS (SELECT 1 FROM deleted_records x WHERE x.source_name = r.dataset_key AND x.case_key = r.case_key) ORDER BY r.rowid DESC LIMIT ${LIVE_MAX + 1}`,
++      `SELECT r.dataset_key AS datasetKey, r.case_key AS key, r.tab, r.values_json AS valuesJson, r.loaded FROM (
++         SELECT dataset_key, case_key, tab, values_json, 1 AS loaded, rowid AS seq FROM dataset_rows
++         UNION ALL SELECT n.source_name, n.case_key, COALESCE(json_extract(n.values_json, '$.__sheet'), ''), n.values_json, EXISTS (SELECT 1 FROM dataset_rows d WHERE d.dataset_key = n.source_name), n.rowid FROM records n
++           WHERE NOT EXISTS (SELECT 1 FROM dataset_rows d WHERE d.dataset_key = n.source_name AND d.case_key = n.case_key)) r
++       WHERE ${wheres.join(" AND ")} AND NOT EXISTS (SELECT 1 FROM deleted_records x WHERE x.source_name = r.dataset_key AND x.case_key = r.case_key) ORDER BY r.seq DESC LIMIT ${LIVE_MAX + 1}`,
+       ...args,
+     ).map(({ valuesJson, ...row }) => ({ ...row, values: parseJson(valuesJson) || {} }));
+     if (!rows.length) return [];
+     const names = rowNames(rows);
+     const hidden = hiddenTabs();
+     return rows.map((row, index) => {
+-      const name = names[index] || "";
+-      const text = `Tablo kaydı ${name.includes(row.key) ? name : [row.key, name].filter(Boolean).join(" · ")}`;
++      const text = `Tablo kaydı ${rowLabel(row.key, names[index] || "")}`;
++      if (!row.loaded) return { state: "hidden", text: `${text} silinmedi; bulunduğu tablonun verisi kaldırılmış.` };
+       const gone = hidden.find(tab => tab.datasetKey === row.datasetKey && (tab.original === row.tab || row.tab.startsWith(`${tab.original} › `)));
+       return gone ? { state: "hidden", text: `${text} silinmedi; bulunduğu ${gone.name || gone.original} sekmesi silinmiş, Silinenler'den geri yüklenir.` } : { state: "live", text: `${text} silinmedi; tabloda duruyor.` };
+     });
+@@ -549,7 +590,7 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
+   const invoiceText = row => `${row.number || INVOICE_KINDS[row.kind]?.label || "Fatura"} (${[parseJson(row.party_json)?.name, moneyText(row.try_payable)].filter(Boolean).join(", ")})`;
+   function liveText(spec, row) {
+     const party = spec.party ? nameOf("accounts", row.account_id) : spec.owner ? nameOf(spec.owner[0], row[spec.owner[1]]) : "";
+-    const day = dayText(row.date || row.due_date || "");
++    const day = dayText(row.date || row.due_date || row.planned_date || "");
+     return `${[spec.kind, spec.name?.(row)].filter(Boolean).join(" ")}${party || spec.amount ? ` (${[party, spec.amount ? moneyText(spec.amount(row)) : "", day].filter(Boolean).join(", ")})` : ""}`;
+   }
+   function liveSentence({ spec, row }) {
+@@ -568,7 +609,9 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
+     if (spec.table === "accounts" && row.status && row.status !== "active") return { state: "passive", text: `${text} silinmedi; cari pasif durumda.` };
+     if (spec.table === "bank_accounts" && row.status !== "active") return { state: "passive", text: `${text} silinmedi; hesap pasif durumda.` };
+     if (spec.table === "users" && !row.active) return { state: "passive", text: `${text} silinmedi; hesap pasif durumda.` };
+-    return { state: "live", text: `${text} silinmedi; kayıtlı.${parentSentence(spec, row)}` };
++    // Ürün silinince hareketleri silinmez; raporlarda kalır.
++    const orphan = spec.table === "stock_moves" && has("stock_items") && store.get("SELECT 1 AS found FROM stock_items WHERE id = ? AND deleted_at IS NOT NULL", row.item_id);
++    return { state: "live", text: `${text} silinmedi; kayıtlı${orphan ? ", ürünü silinmiş" : ""}.${parentSentence(spec, row)}` };
+   }
+   /** Silmeden SONRAKİ ilk geri yükleme izi. Tablo kaydının silme izi silme kimliğiyle, geri yükleme izi dosya no ile yazılır; sütun ve serbest sayfa satırında kimlik ortaktır, sekme / satır da tutmalıdır. */
+   function restoreOf({ seq, type, entityId, payload: p }) {
+@@ -578,9 +621,10 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
+     const keys = { "source.row.deleted": ["sourceName"], "source.column.hidden": ["tab"], "free.row.deleted": ["row"], "free.column.deleted": ["column"] }[type] || [];
+     return restored.find(({ payload }) => keys.every(key => payload[key] === p[key])) || null;
+   }
+-  /** Bulunamayan kaydı açıklayan son sıfırlama / yedekten geri yükleme (geçmişin kendisi de o anda silinmiş ya da yedektekine dönmüştür). */
++  /** Bulunamayan kaydı açıklayan son sıfırlama / yedekten geri yükleme (geçmişin kendisi de o anda silinmiş ya da yedektekine dönmüştür). Başka şirketin izi (001'in dosyasında durur) sayılmaz. */
+   function lostSentence() {
+-    const event = store.all(`SELECT ${COLUMNS} FROM audit_events WHERE type IN ('company.reset', 'system.backup_restored') ORDER BY rowid DESC LIMIT 20`).map(rowOf).find(({ type, payload }) => type === "company.reset" || !payload.company || !companyCode || payload.company === companyCode);
++    const ours = event => !companyCode || [companyCode, ""].includes(companyOf(event));
++    const event = store.all(`SELECT ${COLUMNS} FROM audit_events WHERE type IN ('company.reset', 'system.backup_restored') ORDER BY rowid DESC LIMIT 20`).map(rowOf).find(ours);
+     if (!event) return "";
+     const { day, time } = stampOf(event.createdAt);
+     return event.type === "company.reset"
+@@ -605,7 +649,7 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
+     }
+     if (deleted.length > LIVE_MAX) answers.push({ state: "more", text: "Bu aramaya uyan başka silme de var; hepsi aşağıdaki listede (İşlem Türü: Silmeler)." });
+     // Faturaları göremeyen kullanıcıya duran belgenin iptali yalnız izinden söylenir.
+-    const found = liveRows(terms);
++    const found = liveRows(terms, new Set(deleted.map(event => event.entityId)));
+     const live = [...(has("invoices") ? [] : events(standing, LIVE_MAX + 1).map(cancelledSentence)), ...found.rows];
+     answers.push(...live.slice(0, LIVE_SHOWN));
+     if (found.more || live.length > LIVE_SHOWN) answers.push({ state: "more", text: "Bu aramaya uyan başka kayıt da var; numara, ad ya da tutarla daraltın." });
+diff --git a/server/lib/bank/vouchers.mjs b/server/lib/bank/vouchers.mjs
+index 2b274b0cf..0b2041628 100644
+--- a/server/lib/bank/vouchers.mjs
++++ b/server/lib/bank/vouchers.mjs
+@@ -1018,7 +1018,7 @@ export function createBankVouchers({ store, bank, period, money, accounts, movem
+     if (plan.status === "done") throw bad(409, "Gerçekleşmiş planlı işlem silinmez; fişi İşlem Kartı'ndan ters kaydedin.", "bank-plan-done");
+     store.tx(() => {
+       store.run("UPDATE bank_plans SET status = 'cancelled', updated_by = ?, updated_at = ? WHERE id = ?", user.id, stamp(), plan.id);
+-      audit(user, "bank.plan.cancelled", plan.id, { previous: { status: plan.status, plannedDate: plan.planned_date } });
++      audit(user, "bank.plan.cancelled", plan.id, { name: plan.description, amountMinor: plan.amount_minor, date: plan.planned_date, previous: { status: plan.status, plannedDate: plan.planned_date } });
+     });
+     return planView(planRow(plan.id));
+   }
+diff --git a/server/lib/company-backups.mjs b/server/lib/company-backups.mjs
+index 4e3de3df4..abf7652e5 100644
+--- a/server/lib/company-backups.mjs
++++ b/server/lib/company-backups.mjs
+@@ -19,6 +19,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameS
+ import { copyFile as copyFileAsync } from "node:fs/promises";
+ import path from "node:path";
+ import { DatabaseSync } from "node:sqlite";
++import { createAudit } from "./audit.mjs";
+ import { BACKUP_META_TABLE, BACKUP_NAME, backupFailureReason, compareBackups, companyFolderName, createBackup, listBackups, parseBackupName, readBackupIdentity } from "./backup.mjs";
+ import { REGISTRY_COPY, ROOT_COMPANY_ID, readRegistryFile } from "./companies.mjs";
+ import { resolveDbPath } from "./db-path.mjs";
+@@ -167,7 +168,7 @@ function transplantCommon(db, fromFile) {
+  * Hazırlık sırasında canlı dosyaya dokunulmaz; hata olursa hazırlık dosyası silinir.
+  */
+ // notice (2.5.2 D4b tur 2): false yalnız devrin 001 hazırlığında — devir geri yükleme değildir, "yedek geri yüklendi" (yeniden numara riski) bildirimi yazılmaz.
+-export function prepareRestoreFile({ source, dbPath, transplantFrom = null, clientStateFloor = 0, keepSettings = {}, counterFloor = {}, log = null, notice = true }) {
++export function prepareRestoreFile({ source, dbPath, transplantFrom = null, clientStateFloor = 0, keepSettings = {}, counterFloor = {}, log = null, notice = true, trace = null }) {
+   const temp = `${dbPath}.geri-yukleme`;
+   const clean = () => {
+     for (const suffix of ["", "-wal", "-shm", "-journal"]) rmSync(`${temp}${suffix}`, { force: true });
+@@ -195,6 +196,8 @@ export function prepareRestoreFile({ source, dbPath, transplantFrom = null, clie
+       const own = Number.parseInt(db.prepare("SELECT value FROM settings WHERE key = ?").get(key)?.value || "0", 10) || 0;
+       if (Number.parseInt(value, 10) > own) db.prepare("INSERT INTO settings (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at").run(key, String(Number.parseInt(value, 10)), new Date().toISOString());
+     }
++    // 2.5.7 K1: geri yükleme şirketin KENDİ geçmişinde de durur (yedekteki geçmiş geri gelince iz yalnız 001'de kalıyordu).
++    if (trace) createAudit(createStore(db), { now: () => trace.at })(trace.user, "system.backup_restored", path.basename(source), trace.payload);
+     const restoredAt = new Date().toISOString();
+     const backupAt = stampToIso(parseBackupName(path.basename(source))?.stamp || "");
+     if (notice) db.prepare("INSERT INTO settings (key, value, updated_at, updated_by) VALUES (?, ?, ?, NULL) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at, updated_by = NULL").run(RESTORE_NOTICE_KEY, JSON.stringify({ at: restoredAt, backupAt }), restoredAt);
+@@ -742,7 +745,7 @@ export function createCompanyBackups({ registry, dataDir, keep = 30, log = null,
+   // allowPaused: yalnız bakım kipini kendisi tutan iş (D4 Devri Geri Al) — öbür her yol bakımdaki şirkete 503.
+   // geriAl (2.5.2 D4c tur 1): yalnız Devri Geri Al (lib/devir/undo.mjs) — { id, devirRunId, yil }; 001'de hazırlık işarete yazılır (stageRootUndo), 002+'da BUGÜNKÜ geri yükleme yolu aynen.
+   // ops: dosya işlemleri (YALNIZ TEST — Devri Geri Al'ın kilitli dosya benzetimi; üretimde FILE_OPS).
+-  async function restoreCompany({ file, target, user, devirCheck = true, allowPaused = false, geriAl = null, ops = FILE_OPS }) {
++  async function restoreCompany({ file, target, user, trace = null, devirCheck = true, allowPaused = false, geriAl = null, ops = FILE_OPS }) {
+     if (isBusy(target.id)) throw new HttpError(409, busy.get(target.id) || "Bu şirkette başka bir işlem sürüyor; birkaç saniye sonra yeniden deneyin.");
+     if (!allowPaused && isPaused(target.id)) throw new HttpError(503, `“${labelOf(target)}” şirketinde bakım (yıl sonu devri) sürüyor; bittikten sonra yeniden deneyin.`, { code: "maintenance" });
+     assertNotShared(target, "geri yükleme");
+@@ -778,7 +781,7 @@ export function createCompanyBackups({ registry, dataDir, keep = 30, log = null,
+       }
+       let temp;
+       try {
+-        temp = prepareRestoreFile({ source: file, dbPath, clientStateFloor: floor, keepSettings: { "office.name": officeName }, counterFloor: counters, log });
++        temp = prepareRestoreFile({ source: file, dbPath, clientStateFloor: floor, keepSettings: { "office.name": officeName }, counterFloor: counters, log, trace });
+       } catch (error) {
+         throw new HttpError(500, `Yedek hazırlanamadı; şirketin verisi değişmedi (${error.message}).`);
+       }
+diff --git a/server/routes/admin.mjs b/server/routes/admin.mjs
+index b37063c68..fc1aee763 100644
+--- a/server/routes/admin.mjs
++++ b/server/routes/admin.mjs
+@@ -402,7 +402,7 @@ export function registerAdminRoutes(router, context) {
+     if (typed !== target.code && typed.toLocaleLowerCase("tr-TR") !== target.name.toLocaleLowerCase("tr-TR")) throw new HttpError(400, `Onay için şirket kodunu (${target.code}) ya da adını yazın.`, { code: "confirm" });
+     const row = store.get("SELECT password_hash AS hash FROM users WHERE id = ?", admin.id);
+     if (!row || !verifyPassword(String(body.password || ""), row.hash)) throw new HttpError(403, "Parola doğrulanamadı; işlem yapılmadı.", { code: "password" });
+-    const result = await backups.restoreCompany({ file: located.file, target, user: admin });
++    const result = await backups.restoreCompany({ file: located.file, target, user: admin, trace: { user: admin, at: clock(), payload: { company: target.code } } });
+     const label = `${target.code} · ${target.name}`;
+     if (result.staged) {
+       audit(admin, "system.backup_restore_staged", located.file ? path.basename(located.file) : "", { company: target.code });
+diff --git a/server/routes/report-center.mjs b/server/routes/report-center.mjs
+index 7eaae5f39..096fecdc3 100644
+--- a/server/routes/report-center.mjs
++++ b/server/routes/report-center.mjs
+@@ -3282,13 +3282,14 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax
+       standalone: true,
+       build(query, user) {
+         const range = rangeOf(query, "last30");
++        // 2.5.7 K1: iç tür adı ve alan adları yerine Değişiklik Geçmişi'ndeki ad ve ayrıntı; silinen belgenin silme sırasındaki iptal izi orada olduğu gibi ayrı satır değildir.
++        const log = createAuditLog({ store, can: auditSight(user), companyCode: company()?.code || "" });
++        const shown = log.whereOf({});
+         const list = store.all(
+           `SELECT type, entity_id AS entityId, actor_name AS actorName, payload_json AS payload, created_at AS createdAt FROM audit_events
+-           WHERE (? = '' OR substr(created_at, 1, 10) >= ?) AND (? = '' OR substr(created_at, 1, 10) <= ?) ORDER BY created_at DESC LIMIT ?`,
+-          range.from, range.from, range.to, range.to, MAX_ROWS,
++           WHERE ${shown.sql} AND (? = '' OR substr(created_at, 1, 10) >= ?) AND (? = '' OR substr(created_at, 1, 10) <= ?) ORDER BY created_at DESC LIMIT ?`,
++          ...shown.args, range.from, range.from, range.to, range.to, MAX_ROWS,
+         );
+-        // 2.5.7 K1: iç tür adı ve alan adları yerine Değişiklik Geçmişi'ndeki ad ve ayrıntı.
+-        const log = createAuditLog({ store, can: auditSight(user) });
+         const lines = list.map(row => ({ ...row, payload: parseJson(row.payload) || {} }));
+         return { subtitle: rangeText(range), headers: ["Zaman", "Kişi", "İşlem", "Nesne", "Ayrıntı"], types: ["", "", "", "", ""], rows: lines.map(row => [stamp(row.createdAt), row.actorName, auditLabel(row.type, row.payload), log.subjectOf(row).kind, log.detailOf(row)]), summary: [["Kayıt", String(list.length)]] };
+       },
+diff --git a/test/silme-kaydi-257.test.mjs b/test/silme-kaydi-257.test.mjs
+index f1f0e9c79..111133c3a 100644
+--- a/test/silme-kaydi-257.test.mjs
++++ b/test/silme-kaydi-257.test.mjs
+@@ -335,6 +335,107 @@ describe("2.5.7 K1 — silme kaydı ve geçmiş", () => {
+     await must("sekme geri", admin.post(`${W}/tabs/unhide`, { tab: "Aktif", original: "Aktif" }));
+   });
+ 
++  // ANA TUR 5 (bağımsız göz; d3c55a5e9'da KIRMIZI). Hangi yanlış kod geçerdi? Silinen kartın satırını tümden eleyen: "bulunamadı … hiç kaydedilmemiştir" der. Kartın silinişini her taksit
++  // için yazan: 5 kez aynı cümle. Kart geri yüklenince de "silindi" diyen: son adım.
++  it("silinen taksit kartının tahsilatına ve taksitine 'kayıtlı' denmez: kartın silinişi bir kez söylenir; kart geri yüklenince yine kayıtlıdır", async () => {
++    const kart = await must("kart", admin.post(`${W}/plans`, { name: "Silinen Buzdolabı", total: "1.145", registeredOn: "2026-12-01", accountId: ids.cari }));
++    for (const ay of ["01", "02", "03", "04", "05"]) await must("taksit", admin.post(`${W}/plans/${kart.id}/items`, { dueDate: `2027-${ay}-11`, amount: "229" }));
++    await must("tahsilat", admin.post(`${W}/plans/${kart.id}/entries`, { kind: "in", amount: "217", date: "2026-12-23", method: "cash" }));
++    assert.match((await nerede("217"))[0].text, /^Taksit tahsilatı \(Silinen Buzdolabı, ₺217,00, 23\.12\.2026\) silinmedi; kayıtlı\.$/);
++    await must("kartı sil", admin.del(`${W}/plans/${kart.id}`));
++    const silindi = /kartıyla birlikte silindi: Taksit kartı Silinen Buzdolabı \(₺1\.145,00\) 26\.12\.2026 14\.32'de \S.* tarafından .*silindi\.$/;
++    for (const [ara, bas] of [["217", /^Taksit tahsilatı \(Silinen Buzdolabı, ₺217,00, 23\.12\.2026\) /], ["229", /^Taksit \(Silinen Buzdolabı, ₺229,00, 11\.05\.2027\) /], ["11.03.2027", /^Taksit \(Silinen Buzdolabı, ₺229,00, 11\.03\.2027\) /]]) {
++      const cevap = await nerede(ara);
++      assert.deepEqual(cevap.map(item => item.state), ["deleted"], `${ara}: ${JSON.stringify(cevap)}`);
++      assert.match(cevap[0].text, bas);
++      assert.match(cevap[0].text, silindi);
++    }
++    // Kartın kendisi zaten silme izinden söylendiyse satırları yinelenmez.
++    assert.equal((await nerede("Silinen Buzdolabı")).filter(item => item.state === "deleted").length, 1);
++    server.app.store.run("UPDATE plans SET deleted_at = NULL, deleted_by = NULL WHERE id = ?", kart.id);
++    assert.equal((await nerede("217"))[0].state, "live");
++  });
++
++  it("sayı ve sözcük programın iç kimliklerinde ve alan adlarında aranmaz; değerlerde aranır", async () => {
++    server.app.store.db.prepare("INSERT INTO audit_events (id, type, entity_id, actor_id, actor_name, payload_json, created_at) VALUES ('kimlik-1', 'cash.entry.deleted', 'cash-x', 'u', 'Bir', ?, '2026-12-26T09:00:00.000Z')")
++      .run(JSON.stringify({ accountId: "account-98765432-1abc-4def-8abc-1234567890ab", description: "Kimlikli \"satır\"", amount: 58 }));
++    for (const ara of ["98765432", "4def", "accountId"]) assert.equal((await nerede(ara))[0].state, "none", ara);
++    for (const ara of ['kimlikli "satır"', "58"]) assert.ok((await nerede(ara)).some(item => item.eventId === "kimlik-1"), ara);
++    server.app.store.run("DELETE FROM audit_events WHERE id = 'kimlik-1'");
++  });
++
++  it("ürünü silinmiş stok hareketi: hareket duruyor, ürünün silindiği söylenir", async () => {
++    const urun = await must("ürün", admin.post(`${W}/stock`, { name: "Silinen Dübel", unit: "adet" }));
++    await must("giriş", admin.post(`${W}/stock/${urun.id}/moves`, { kind: "in", qty: "7", unitPrice: "19", date: "2026-12-19", pay: "none" }));
++    await must("ürünü sil", admin.del(`${W}/stock/${urun.id}`));
++    assert.match((await nerede("133"))[0].text, /^Stok hareketi \(Silinen Dübel, ₺133,00, 19\.12\.2026\) silinmedi; kayıtlı, ürünü silinmiş\.$/);
++  });
++
++  it("programda 'Yeni Kayıt' ile eklenen tablo kaydı bulunur; silinince ve sekmesi silinince de doğru söylenir", async () => {
++    await must("kayıt", admin.post(`${W}/records`, { caseKey: "2026/900", values: { "Dosya No": "2026/900", "Ad Soyad": "Nurten Kaya", Tutar: "500" }, sheet: "Aktif" }));
++    for (const ara of ["Nurten Kaya", "2026/900"]) assert.match((await nerede(ara))[0].text, /^Tablo kaydı 2026\/900 · Nurten Kaya silinmedi; tabloda duruyor\.$/, ara);
++    await must("sekme", admin.post(`${W}/tabs/hide`, { tab: "Aktif" }));
++    assert.equal((await nerede("Nurten Kaya"))[0].state, "hidden");
++    await must("sekme geri", admin.post(`${W}/tabs/unhide`, { tab: "Aktif", original: "Aktif" }));
++    await must("sil", admin.post(`${W}/deleted`, { caseKey: "2026/900" }));
++    const cevap = await nerede("Nurten Kaya");
++    assert.deepEqual(cevap.map(item => item.state), ["deleted"], JSON.stringify(cevap));
++    await must("geri al", admin.post(`${W}/deleted/restore`, { caseKey: "2026/900" }));
++  });
++
++  it("2.5.6'nın adsız tablo silme izi: kişinin adıyla bulunur, ad satırdan okunur (dosyadan gelen ve programda eklenen)", async () => {
++    const store = server.app.store;
++    for (const [key, ad] of [["2026/2", "Öbür Kişi"], ["2026/900", "Nurten Kaya"]]) {
++      const { id } = await must("sil", admin.post(`${W}/deleted`, { caseKey: key }));
++      const { sourceName } = JSON.parse(store.get("SELECT payload_json AS p FROM audit_events WHERE entity_id = ? AND type = 'source.row.deleted' ORDER BY rowid DESC LIMIT 1", id).p);
++      // Gerçek v2.5.6 yükü: yalnız sourceName ve caseKey.
++      store.run("UPDATE audit_events SET payload_json = ? WHERE entity_id = ? AND type = 'source.row.deleted'", JSON.stringify({ sourceName, caseKey: key }), id);
++      const cevap = await nerede(ad);
++      assert.ok(cevap.some(item => item.state === "deleted" && item.text.startsWith(`Tablo kaydı ${key} · ${ad} 26.12.2026 14.32'de `)), `${ad}: ${JSON.stringify(cevap)}`);
++      assert.equal((await page(`type=silmeler&q=${encodeURIComponent(ad)}`)).rows[0]?.detail, `${key} · ${ad}`);
++      await must("geri al", admin.post(`${W}/deleted/restore`, { caseKey: key }));
++    }
++  });
++
++  it("planlı banka işlemi: dururken 'kayıtlı', silinince adıyla ve tutarıyla bulunur", async () => {
++    const plan = await must("plan", admin.post(`${W}/bank/plans`, { type: "other_out", accountId: ids.banka, amount: "4.321", plannedDate: "2027-01-10", description: "Dükkan kirası", repeat: "monthly" }));
++    for (const ara of ["dükkan kirası", "4.321", "10.01.2027"]) assert.match((await nerede(ara))[0].text, /^Planlı banka işlemi Dükkan kirası \(₺4\.321,00, 10\.01\.2027\) silinmedi; kayıtlı\.$/, ara);
++    await must("sil", admin.del(`${W}/bank/plans/${plan.id}`));
++    for (const ara of ["dükkan kirası", "4.321"]) assert.match((await nerede(ara))[0].text, /^Planlı banka işlemi Dükkan kirası \(₺4\.321,00\) 26\.12\.2026 14\.32'de .* silindi\.$/, ara);
++  });
++
++  it("İşlem Geçmişi raporu ekranla aynı satırları yazar: kayıtlı faturanın silinmesi tek satır", async () => {
++    const f = await fatura(ids.cari, 641);
++    await must("sil", admin.del(`${W}/invoices/${f.id}`));
++    const rapor = await must("rapor", admin.get(`${W}/report-center/islem-gecmisi?from=2026-12-26&to=2026-12-26`));
++    const satirlar = rapor.rows.filter(row => row.some(cell => String(cell).includes(f.number)));
++    const ekran = (await page(`q=${f.number}`)).rows;
++    assert.deepEqual(satirlar.map(row => row[2]).sort(), ekran.map(row => row.label).sort());
++    assert.equal(satirlar.filter(row => /iptal/i.test(row[2])).length, 0, JSON.stringify(satirlar));
++  });
++
++  it("iki şirket: 002'nin sıfırlanması ve geri yüklenmesi 001'de söylenmez, 002'de söylenir; geçmiş satırında hangi şirket olduğu yazar", async () => {
++    const yeni = await must("002", admin.post("/api/companies", { name: "İkinci Şirket" }));
++    const co = yeni.company?.id || yeni.id;
++    const sec = id => must("seç", admin.post("/api/companies/select", { id }));
++    await must("yedek", admin.post("/api/admin/backups", { company: co }));
++    const yedek = (await must("yedekler", admin.get("/api/admin/backups"))).find(item => item.companyId === co || item.code === "002" || /-002-/.test(item.name));
++    assert.ok(yedek, "002'nin yedeği");
++    await must("geri yükle", admin.post("/api/admin/backups/restore", { name: yedek.name, company: co, target: co, confirm: "002", password: ADMIN_PASSWORD }));
++    const bulunmaz = async () => (await nerede("Hiç Olmayan Kayıt"))[0].text;
++    assert.doesNotMatch(await bulunmaz(), /geri yüklendi|sıfırlandı/);
++    await sec(co);
++    assert.match(await bulunmaz(), /Şirket verisi 26\.12\.2026 14\.32'de \S.* tarafından yedekten geri yüklendi;/);
++    await sec("sirket-001");
++    await must("sıfırla", admin.post(`/api/companies/${co}/reset`, { mode: "all", confirm: "002", password: ADMIN_PASSWORD }));
++    assert.doesNotMatch(await bulunmaz(), /sıfırlandı/);
++    assert.match((await page("type=silmeler")).rows.find(row => row.type === "company.reset").detail, /^002 şirketi · Tümünü Sıfırla/);
++    await sec(co);
++    assert.match(await bulunmaz(), /tarafından sıfırlandı;/);
++    assert.doesNotMatch((await page("type=silmeler")).rows.find(row => row.type === "company.reset").detail, /şirketi/);
++    await sec("sirket-001");
++  });
++
+   it("faturada cari kimliği aranmaz: kimlikten bir parça faturayı getirmez, carinin adı getirir", async () => {
+     const cari = (await must("cari", admin.post(`${W}/accounts`, { name: "Kimlikli Müşteri", type: "customer" }))).id;
+     const f = await fatura(cari, 0, { lines: [{ name: "Uydurma Kalem", qty: 1, unitPrice: 8181.81, vatRate: 0 }] });
+-- 
+2.43.0
+

@@ -173,7 +173,7 @@ export function registerDocumentRoutes(router, { store, auth, audit, events, con
     if (!row) throw new HttpError(404, "Belge bulunamadı; silinmiş olabilir.");
     if (!canDelete(user, row)) throw new HttpError(403, "Başkasının eklediği belgeyi yalnızca yönetici silebilir.");
     store.run("UPDATE case_documents SET deleted_at = ?, deleted_by = ? WHERE id = ?", now(), user.id, row.id);
-    audit(user, "case.document.deleted", row.id, { caseKey: row.case_key, name: row.name });
+    audit(user, "case.document.deleted", row.id, { caseKey: row.case_key, caseTitle: row.case_title, name: row.name });
     changed(user, row.case_key);
     ok(res, { id: row.id });
   });

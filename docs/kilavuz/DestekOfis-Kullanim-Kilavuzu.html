@@ -11,7 +11,7 @@
 <section class="cover">
   <div class="brand"><b>D</b> DestekOfis</div>
   <h1>Kısa Kullanım Kılavuzu</h1>
-  <p class="sub">Sürüm 2.5.6 · Yalnızca bilmeniz gerekenler</p>
+  <p class="sub">Sürüm 2.5.7 · Yalnızca bilmeniz gerekenler</p>
 </section>
 
 <p>DestekOfis, Excel'de ya da Google Sheets'te tuttuğunuz tabloyu ofisteki herkesin aynı anda kullandığı bir çalışma alanına dönüştürür. Tablonuzu yüklersiniz; program kolonlarınızı tanır, ekranları ona göre kurar. Siz kayıtlara not, tahsilat, görev ve belge eklersiniz; <b>Excel dosyanız hiç bozulmaz</b>.</p>
@@ -313,7 +313,7 @@
   <li><b>+ Giriş</b> / <b>− Çıkış</b>: miktar ve birim fiyatı yazın; para seçtiğiniz yola, <b>Açık Hesap</b>'ta cariye yazılır.</li>
   <li><b>↩ Müşteri İadesi:</b> ürün stoğa girer; parası müşteriye geri ödenir ya da borcundan düşülür.</li>
   <li><b>↪ Tedarikçiye İade:</b> ürün stoktan çıkar; parası geri alınır ya da tedarikçiye olan borcunuzdan düşer.</li>
-  <li><b>Alış Fiyatı</b> son alışınızdan gelir. Yanlış fiyatla girdiğiniz alışı iptal ettiyseniz ya da sildiyseniz ürün kartındaki <b>Alış Fiyatı</b>'nı elle düzeltin; yıl sonu devri de bu fiyatı kullanır.</li>
+  <li><b>Alış Fiyatı</b> son alışınızdan gelir. Yanlış fiyatla girdiğiniz alışı iptal eder ya da silerseniz kart önceki fiyata döner; elle ya da Excel'den yazdığınız fiyat kalır.</li>
   <li><b>Kritik seviye:</b> ürün bu miktara inince listede üstte kırmızı görünür, sol menüde rozet çıkar.</li>
   <li><b>Hizmet kalemi:</b> <i>Kalem Türü</i>'nü <i>Hizmet</i> yapın (yıkama, servis ücreti…); stoğu tutulmaz.</li>
   <li><b>Kasiyer:</b> <i>Yönetim → Yeni Rol</i>'de <b>Satış Yapma</b> yetkisi verilen kişi ürün kartına dokunmadan satış ve iade girer.</li>
@@ -438,6 +438,8 @@
   <li><b>Kurtarma anahtarı:</b> <b>Kurtarma Anahtarı Oluştur</b> → yazdırın. Parolanızı unutursanız giriş ekranında <b>Parolamı Unuttum</b> → anahtar + yeni parola. Anahtar da kayıpsa <b>sunucu bilgisayarında</b> aynı ekrandan <b>Sunucu Kodu Oluştur</b>; kodu Başlat menüsündeki <b>DestekOfis → Yönetici kurtarma kodunu aç</b> gösterir (10 dakika geçerli).</li>
   <li><b>Yedekler:</b> program 6 saatte bir kendiliğinden yedek alır; hemen almak için <b>Yönetim → Yedekler → Şimdi Yedek Al</b>. <b>Geri Yükle</b> yedeği yalnız kendi şirketine yükler; önce bugünkü veri ayrıca yedeklenir. Geri yükledikten sonra <b>Fatura Ayarları → Numaralar</b>'dan sıradaki numarayı elinizdeki ve EDM'deki son numaranın ilerisine alın. Yedekler sunucudaki <i>backups</i> klasöründedir; düzenli olarak harici diske kopyalayın.</li>
   <li><b>Silinenler:</b> silinen kayıt, sekme, belge, tahsilat, kasa hareketleri ve faturalar <b>Yönetim → Silinenler</b>'dedir; <b>Geri Yükle</b> eski yerine getirir. Silinen fatura ise <i>İptal Edildi</i> olarak döner; gerekiyorsa yeniden girin.</li>
+  <li>Bir kaydı bulamıyorsanız <b>Yönetim → Değişiklik Geçmişi</b>'nde numara, ad, tutar ya da tarihle arayın: kaydı kimin, ne zaman, hangi bilgisayardan sildiği ya da kaydın durduğu yazar. Liste kişiye, tarihe ve işlem türüne göre süzülür, Excel'e alınır.</li>
+  <li>Birkaç faturayı birlikte silerken seçtiğiniz belgeler pencerede listelenir. İçlerinde kaydedilmiş belge varsa silmek için seçili belge sayısını yazarsınız.</li>
   <li><b>Şirketler:</b> <b>Yönetim → Şirketler</b>: <b>+ Yeni Şirket</b>, <b>Adını / Kodunu Değiştir</b>, <b>Kullanıcı Yetkileri</b> (kim hangi şirketi görür), <b>Birleşik Rapor</b> (şirketlerin toplamları yan yana). <b>Verisini Sıfırla</b> ve <b>Sil</b> önce yedek alır; öbür şirket etkilenmez. Kullanıcı <i>Şirket Yetkisi Yok</i> yazısını görüyorsa <b>Kullanıcı Yetkileri</b>'nden ona bir şirket işaretleyin.</li>
   <li><b>Eksi bakiye denetimi:</b> Nakit Kasa için <b>Yönetim → Sistem → Eksi Bakiye Denetimi</b>: <b>Uyar (Sorulur)</b>, <b>Engelle</b> (kaydetmez), <b>Kontrol Yok</b>.</li>
   <li><b>Dönem kilidi:</b> ay kapandığında <b>Yönetim → Sistem → Dönem Kilidi ve Mutabakat</b>'ta son günü seçip <b>Kilitle</b>; o tarih ve öncesine hareket eklenemez, düzeltilemez, silinemez. Düzeltmek gerekirse kilidi kaydın gününden önceki güne alın, düzeltin, sonra kilidi eski gününe geri alın. Kart, defterlerin tutarlı olup olmadığını da gösterir.</li>
@@ -484,7 +486,7 @@
 <h3>Yıl Sonu Devri</h3>
 <p><b>Yönetim → Yıl Sonu Devri</b>: biten yılın kayıtları o yılın arşivine ayrılır, açılış bakiyeleri yeni yıla geçer. Devir şirket başınadır; yalnız yönetici yapar.</p>
 <ol class="steps">
-  <li>Devirden önce geçen yıla <b>Dönem Kilidi</b> koyun; yeni yılın fiyatını, alışını ya da stok girişini önce girdiyseniz kilidi koymayın, koyduysanız kaldırın (kilit, ürünlerin o anki <b>Alış Fiyatı</b>'nı saklar). Yanlış fiyatla girip iptal ettiğiniz alış varsa ürünün <b>Alış Fiyatı</b>'nı düzeltin, kilidi ondan sonra koyun (varsa kaldırıp yeniden koyun); bu durumda yeni yılda fiyatı değişen öteki ürünleri kilitten önce eski fiyatına döndürün. KDV mahsubu yapılmamış ayları <b>KDV Mahsup Fişi Oluştur</b> penceresindeki <b>Sırayla Mahsup Et</b> ile bitirin.</li>
+  <li>Devirden önce geçen yıla <b>Dönem Kilidi</b> koyun. Kilit, 31 Aralık'ın <b>Alış Fiyatı</b>'nı saklar; yeni yılın alışını önce girmiş olmanız bunu değiştirmez. Ürün kartına elle ya da Excel'den yazdığınız fiyat ise geçerli sayılır: yeni yılın fiyatını elle yazacaksanız devirden sonra yazın. KDV mahsubu yapılmamış ayları <b>KDV Mahsup Fişi Oluştur</b> penceresindeki <b>Sırayla Mahsup Et</b> ile bitirin.</li>
   <li><b>Yıl Sonu Devrini Başlat</b> → <b>Devir İçin Son İşlem Tarihi</b>'ni (yılın son günü) seçin → <b>İleri</b>.</li>
   <li><b>Ön Denetim</b>: devri durduran bir neden varsa ne olduğu, ne yapmanız gerektiği ve nereye gideceğiniz ekranda yazar. Giderip <b>Yeniden Denetle</b>'ye basın. Uyarılar devri durdurmaz. <i>Karşılığı Girilmemiş Ödeme</i> uyarısında ödeme gider ise devirden önce <b>Karşılığını Yaz</b> ile kapatın; gerçekten avanssa bir şey yapmayın.</li>
   <li><b>Seçenekler</b>: <i>Borç ve Alacakları Aktar</i> ya da <i>Sadece Bakiyeyi Aktar</i>.</li>
@@ -535,6 +537,7 @@
     <tr><td>"DestekOfis … sürümüne güncellendi"</td><td>Yazdığınızı kaydedip <b>Yenile</b>'ye basın.</td></tr>
     <tr><td>Yönetici parolasını unuttum</td><td>Giriş ekranında <b>Parolamı Unuttum</b> (17. bölüm).</td></tr>
     <tr><td>Bir şeyi yanlışlıkla sildim</td><td>Hemen çıkan bildirimdeki <b>Geri Al</b>; sonra ise <b>Yönetim → Silinenler → Geri Yükle</b>.</td></tr>
+    <tr><td>Girdiğim kaydı bulamıyorum</td><td><b>Yönetim → Değişiklik Geçmişi</b>'nde numarasını, adını ya da tutarını arayın; silinmişse kimin, ne zaman sildiği yazar.</td></tr>
     <tr><td>Kira ödedim, ev sahibi bana borçlu görünüyor</td><td>Ödemenin karşılığı girilmemiş: cari kartında ödemenin satırındaki <b>Karşılığını Yaz</b>'a basın (9. bölüm).</td></tr>
     <tr><td>Fatura silinmiyor</td><td>Nedeni fatura kartında yazar. KDV mahsubu yapılmış ayın faturasında <b>İptal Et</b>'i kullanın (13. bölüm).</td></tr>
     <tr><td>Kredi kartıyla ödeme banka bakiyesini düşürmedi</td><td>Doğrudur: şirket kartının borcuna yazılır. Kart borcunu bankadan ödeyince kartın ayrıntısında <b>+ Kart Borcu Ödemesi</b> girin.</td></tr>
@@ -545,7 +548,7 @@
 </table>
 <div class="box tip"><b class="t">Teknik Destek ve Satın Alımlar İçin</b>Telefon: <b>0536 771 50 55</b> · E-posta: <b>destek@destekofis.net</b></div>
 
-<p class="foot">DestekOfis 2.5.6 · Kısa Kullanım Kılavuzu · Ekran görüntüleri örnek verilerle hazırlanmıştır.</p>
+<p class="foot">DestekOfis 2.5.7 · Kısa Kullanım Kılavuzu · Ekran görüntüleri örnek verilerle hazırlanmıştır.</p>
 </main>
 </body>
 </html>

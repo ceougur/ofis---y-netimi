@@ -156,7 +156,7 @@ export function runApplyDry({ livePath, workDir, job, time, previewStamp = "", r
         // 2.5.5 (S-KD3-3 = a): borç sırasının geçmişi budamadan ÖNCE toplanır, açılışlar yazıldıktan sonra yazılır; "Yalnız Bakiye" devrinde kalem taşınmadığı için hiç yazılmaz.
         const input = createObligationInput({ store: yeniStore });
         const collected = plan.meta.secenek === "sadece-bakiye" ? null : collectHistory(yeniStore, input, job.K);
-        const budama = pruneNewYear(yeniStore, job.K, plan, { runId, at });
+        const budama = pruneNewYear(yeniStore, job.K, plan, { runId, at, firstAt: job.devirAni });
         if (test?.diskDolu === "budama") throw diskFull("budama");
         const yazim = writeOpenings(yeniStore, ys, { K: job.K, plan, runId, user, at, liveLock: live.lock, firstAt: job.devirAni });
         const gecmis = collected ? writeHistory(yeniStore, { input, queue }, { K: job.K, runId, at, collected }) : { satir: 0, isaretli: 0 };

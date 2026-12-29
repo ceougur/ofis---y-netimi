@@ -12,7 +12,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { allocateDoubtful } from "../server/lib/doubtful-gl.mjs";
 import { loginAdmin, startTestServer } from "./helpers.mjs";
-import { addDays, coverCuts, coverSettled, doubtfulModelOf, motorNow, rng } from "./mutabakat/motor.mjs";
+import { addDays, coverCuts, coverGapWithin, coverMoney, coverSettled, debtCutSettled, doubtfulModelOf, motorNow, returnMovedMoney, rng } from "./mutabakat/motor.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const P = [{ id: "p" }];
@@ -130,13 +130,15 @@ describe("2.5.5 mutabakat modeli — birden çok Mevcut Borç kartında iade (S-
       return cards.map(([, p]) => p.total - (cuts.get(p) || 0));
     };
     assert.deepEqual(kesim(once), [114000, 6000]);
-    // Tohum 4'ün yanlışı: küçülmeden sonra okunan ölçü.
-    assert.deepEqual(kesim(sonra), [92830, 0]);
+    // Tohum 4'ün yanlışı: küçülmeden sonra okunan ölçü (2.5.7'ye kadar iade Tahsil Edilen'den de düştüğü için fark 928,30 / 0'a varıyordu; S-256-10 = A).
+    assert.deepEqual(kesim(sonra), [114000, 5170]);
   });
-  it("coverCuts: tek kartta kartın kendi kalanı (gösterilen Tahsil Edilen'e bakılmaz); fazla yoksa kesmez; kendi tahsilatından aşağı inmez", () => {
+  it("coverCuts: tek kartta da kapanmış kısım açık sayılmaz (S-256-10 = A); fazla yoksa kesmez; kendi tahsilatından aşağı inmez; iadenin tutarını aşmaz", () => {
     const k = (total, paid, order) => ({ total, paid, order });
     const [a, b] = [k(100000, 0, 1), k(100000, 30000, 1)];
-    assert.deepEqual([...coverCuts([["a", a]], new Map([["a", 40000]]), 70000).values()], [30000]);
+    assert.deepEqual([...coverCuts([["a", a]], new Map([["a", 40000]]), 70000).values()], []);
+    assert.deepEqual([...coverCuts([["a", a]], new Map([["a", 40000]]), 50000).values()], [10000]);
+    assert.deepEqual([...coverCuts([["a", a]], new Map(), 50000, 20000).values()], [20000]);
     assert.deepEqual([...coverCuts([["b", b]], null, 0).values()], [70000]);
     assert.equal(coverCuts([["a", a]], null, 100000).size, 0);
   });
@@ -175,5 +177,106 @@ describe("2.5.5 mutabakat modeli — birden çok Mevcut Borç kartında iade (S-
     // Borç kalmadıysa kartlarda yalnız tahsilat kalır.
     assert.equal(coverSettled(kart(67000, 0), -55000, 74000), true);
     assert.equal(coverSettled(kart(75000, 0), -55000, 74000), false);
+  });
+});
+
+// 2.5.7 (B26 + E1): ölçülemeyen küçülmenin sınırları. DERS 59 — carinin BÜTÜN parasıyla sınırlı eski kural, parası çok olan caride en eski karttan kesen programı geçiriyordu; kapanan / fazla ödenmiş
+// kartın parasını saymayan eski üst sınır ise doğru programa kırmızı diyordu.
+describe("2.5.7 mutabakat modeli — ölçülemeyen küçülmenin sınırları", () => {
+  const iki = (a, b, ek = {}) => [{ order: 1, paid: 0, was: 100000, now: a, shown: 0, ...ek }, { order: 2, paid: 0, was: 100000, now: b, shown: 0, ...ek }];
+  it("coverSettled: carinin 1.000 parası varken en ESKİ karttan kesen program benimsenmez; kaymanın payı kartın taksit sayısıyla büyür", () => {
+    // A 1.000 + B 1.000 (yeni), kart seçmeden 1.000 tahsilat, iptalden sonra borç 1.300: 700 yeni karttan düşmeliydi.
+    assert.equal(coverSettled(iki(30000, 100000), 130000, 100000), false);
+    assert.equal(coverSettled(iki(100000, 30000), 130000, 100000), true);
+    // Yeni kart 200 taşıyor (kartta para görünmüyor), eskisi 200 kesilmiş: 200'lük borç en çok 200 kaydırır; 199,99 kesilseydi kaydıramazdı.
+    const pay = kesilen => [{ order: 1, paid: 0, was: 100000, now: 100000 - kesilen, shown: 0 }, { order: 2, paid: 0, was: 20000, now: 20000, shown: 0 }];
+    assert.equal(coverSettled(pay(20000), 100000, 100000), true);
+    assert.equal(coverSettled(pay(19999), 100001, 100000), false);
+    assert.equal(coverSettled(pay(19999).map(row => ({ ...row, items: 2 })), 100001, 100000), true);
+  });
+  it("debtCutSettled (2.5.7, S-256-7 = A): azalan Borç Yaz'da kart ancak öbür kartların borcu dışında kalan borca kadar küçülür", () => {
+    // Uzun Doğrulama tohum 3, işlem 1071 (kuruş): 48.878 silindi, bakiye 31.085,92; öbür kartların Kalan'ı 30.515,84 → bu karta 570,08 kalır.
+    const satir = now => [{ was: 874711, model: 874711, now, paid: 0, held: true }];
+    const kos = (now, ek = {}) => debtCutSettled(satir(now), { decrease: 4887800, balance: 3108592, left: 3051584 + now, later: 0, ...ek });
+    assert.equal(kos(57008), true);
+    assert.equal(kos(57007), false, "bir kuruş fazla kesen");
+    assert.equal(kos(0), false, "borcu kalan kartı bitiren");
+    assert.equal(kos(0, { later: 57008 }), true, "kalan borç karttan sonra yazılmışsa kartın yerine geçmeyebilir");
+    assert.equal(debtCutSettled([{ was: 50000, model: 50000, now: 40000, paid: 0, held: false }], { decrease: 60000, balance: 40000, left: 40000, later: 0 }), false, "borçtan önce açılmış kart");
+    assert.equal(debtCutSettled([{ was: 90000, model: 60000, now: 90000, paid: 0, held: true }], { decrease: 30000, balance: 60000, left: 90000, later: 0 }), false, "hiç kesmeyen (2.5.6)");
+    // Tohum 9 işlem 1229: kart 18.379,66 → 4.195,03 (açıldığı gündeki borç); model 4.124,68 der, aradaki 70,35 borç azalınca karta kayan paradır, Kalan 0.
+    const kayan = (now, ek = {}) => debtCutSettled([{ was: 1837966, model: 412468, now, paid: 0, held: true }], { decrease: 5093254, balance: -874264, left: 0, later: 0, moved: 7035, ...ek });
+    assert.equal(kayan(419503), true);
+    assert.equal(kayan(419504), false, "kayan paradan bir kuruş az kesen");
+    assert.equal(kayan(419503, { left: 7035, balance: 0 }), false, "Kalan'ı bakiyeye sığmayan");
+    assert.equal(debtCutSettled([{ was: 90000, model: 60000, now: 50000, paid: 0, held: true }], { decrease: 30000, balance: 60000, left: 50000, later: 90000 }), false, "azalan borçtan çok kesen");
+    assert.equal(debtCutSettled([{ was: 90000, model: 60000, now: 60000, paid: 70000, held: true }], { decrease: 30000, balance: 60000, left: 60000, later: 0 }), false, "kendi tahsilatının altına inen");
+  });
+  it("coverGapWithin (E1): kart seçmeden alınmış para yoksa birebir; varsa her fark o paraya, toplam 0 ile o para arasına", () => {
+    const f = (...farklar) => farklar.map(fark => ({ model: 50000, now: 50000 + fark }));
+    assert.equal(coverGapWithin(f(0, 0), 0), true);
+    for (const x of [f(1, 0), f(-1, 1), f(-1, 0)]) assert.equal(coverGapWithin(x, 0), false);
+    assert.equal(coverGapWithin(f(10000, 0), 10000), true);
+    assert.equal(coverGapWithin(f(10001, 0), 10000), false); // bir kartta paradan çok
+    assert.equal(coverGapWithin(f(6000, 6000), 10000), false); // toplamda paradan çok
+    assert.equal(coverGapWithin(f(-10000, 10000), 10000), true); // karttan karta
+    assert.equal(coverGapWithin(f(-10001, 10001), 10000), false);
+    assert.equal(coverGapWithin(f(-1, 0), 10000), false); // toplamda modelden çok kesti
+  });
+  it("coverMoney: kart seçmeden alınan para; borcu bitmiş (fazla ödenmiş ya da kapanmış) kartın tahsilatı da öbür karta sayılabilir, borcu süren kartınki sayılmaz", () => {
+    const M = (plans, ek = {}) => ({ entries: [], cheques: new Map(), invoices: new Map(), plans: new Map(plans.map((p, i) => [`p${i}`, { accountId: "c", covers: true, invoiceId: "", status: "active", ...p }])), ...ek });
+    assert.deepEqual(coverMoney(M([{ total: 100000, paid: 30000 }]), "c"), { loose: 0, cash: 30000 });
+    assert.deepEqual(coverMoney(M([{ total: 40000, paid: 100000 }, { total: 20000, paid: 0 }]), "c"), { loose: 100000, cash: 140000 }); // fazlası 600; kart küçülürse tamamı kayar
+    assert.deepEqual(coverMoney(M([{ total: 0, paid: 25000, status: "closed" }]), "c"), { loose: 25000, cash: 25000 }); // iptalle kapanan kartın parası
+    assert.deepEqual(coverMoney(M([{ total: 50000, paid: 20000, status: "closed" }]), "c"), { loose: 0, cash: 0 });
+    assert.deepEqual(coverMoney(M([{ total: 50000, paid: 20000, status: "closed" }]), "c", { closed: true }), { loose: 0, cash: 20000 });
+    const cariler = { entries: [{ accountId: "c", kind: "in", amount: 100 }, { accountId: "c", kind: "out", amount: 7 }, { accountId: "d", kind: "in", amount: 9 }],
+      cheques: new Map([[1, { accountId: "c", direction: "in", amount: 1000 }], [2, { accountId: "c", direction: "out", amount: 3 }]]),
+      invoices: new Map([[1, { accountId: "c", status: "issued", cashRows: [{ kind: "in", amount: 10000 }, { kind: "out", amount: 5 }] }], [2, { accountId: "c", status: "cancelled", cashRows: [{ kind: "in", amount: 11 }] }]]) };
+    assert.deepEqual(coverMoney(M([], cariler), "c"), { loose: 11100, cash: 11100 });
+  });
+  it("iade kartın borcunu kapatınca (kart 400 + kart 200, cariye ödeme 600, birinciye tahsilat 1.000, iade 700) para öbür karta kayar; program iadeden önceki ölçüyle keser: 400 / 0 (S-256-10 = A, S166 = B: iade kartı küçültür, ödemiş sayılmaz)", async t => {
+    const server = await startTestServer({ bankPickLegacy: true, now: motorNow() });
+    t.after(() => server.close());
+    const api = await loginAdmin(server), W = "/api/workspace";
+    const ok = async (ad, istek) => {
+      const r = await istek;
+      assert.equal(r.status, 200, `${ad}: ${JSON.stringify(r.data).slice(0, 300)}`);
+      return r.data.data ?? r.data;
+    };
+    const kurus = n => Math.round(Number(n) * 100), gun = k => addDays(new Date(motorNow()).toISOString().slice(0, 10), -k);
+    const item = (await ok("ürün", api.post(`${W}/stock`, { name: "Ürün", unit: "Adet", salePrice: "10", code: "U2" }))).id;
+    await ok("stok", api.post(`${W}/stock/${item}/moves`, { kind: "in", qty: "1000", unitPrice: "1", pay: "none", date: gun(90) }));
+    await ok("kasa", api.post(`${W}/cash`, { kind: "in", amount: "5000", method: "cash", description: "açılış", date: gun(90) }));
+    const C = (await ok("cari", api.post(`${W}/accounts`, { name: "Ölçülemeyen Müşteri", type: "customer", registeredOn: gun(90) }))).id;
+    const sira = [];
+    const oku = async () => {
+      const d = await ok("cari kartı", api.get(`${W}/accounts/${C}`));
+      for (const p of d.plans) if (!sira.includes(p.id)) sira.push(p.id);
+      return { bakiye: kurus(d.totals.balance), kart: sira.map(id => d.plans.find(p => p.id === id)).map(p => ({ total: kurus(p.totals.total), paid: kurus(p.totals.paid), items: p.itemCount })) };
+    };
+    for (const [qty, k, vade] of [[40, 80, 75], [20, 78, 40]]) {
+      await ok("taksitli satış", api.post(`${W}/stock/${item}/moves`, { kind: "out", qty: String(qty), unitPrice: "10", pay: "account", accountId: C, date: gun(k), force: true, installments: { count: 1, firstDue: gun(vade) } }));
+      await oku();
+    }
+    await ok("ödeme", api.post(`${W}/accounts/${C}/entries`, { kind: "out", amount: "600", method: "cash", date: gun(70), cashForce: true }));
+    await ok("tahsilat", api.post(`${W}/plans/${sira[0]}/entries`, { kind: "in", amount: "1000", method: "cash", date: gun(65), overpay: true }));
+    const once = await oku();
+    await ok("iade", api.post(`${W}/stock/${item}/moves`, { kind: "in", reason: "return", qty: "70", unitPrice: "10", pay: "account", accountId: C, date: gun(60) }));
+    const sonra = await oku();
+    // Elle: iadeden önce 1.000 tahsilat sırayla kart A 400 + ödeme 600'ü kapatır, B'de 0 görünür → B'nin 200'ü açıktır, iade onu küçültür. 2.5.6'ya kadar ölçü iadeden sonra okunuyor, B kesilmiyordu (400 / 200).
+    assert.equal(sonra.bakiye, -50000);
+    assert.deepEqual([once.kart.map(k => k.paid), sonra.kart.map(k => k.total)], [[100000, 0], [40000, 0]]);
+    const kartlar = once.kart.map((k, i) => [sira[i], { total: k.total, paid: i ? 0 : 100000, order: i }]);
+    const kes = kaynak => coverCuts(kartlar, new Map(sira.map((id, i) => [id, kaynak.kart[i].paid])), sonra.bakiye);
+    const model = kesim => kartlar.map(([, p]) => p.total - (kesim.get(p) || 0));
+    assert.deepEqual(model(kes(once)), sonra.kart.map(k => k.total));
+  });
+  it("returnMovedMoney: karttaki para iadenin kesmesiyle açıklanamayacak kadar azaldıysa iade kaydırmıştır; açıklanabiliyorsa birebir kalınır", () => {
+    const kart = (once, sonra, items = 1) => [{ was: 100000, now: 80000, before: once, shown: sonra, items }];
+    assert.equal(returnMovedMoney(kart(50000, 30000)), false);
+    assert.equal(returnMovedMoney(kart(50000, 29999)), true);
+    assert.equal(returnMovedMoney(kart(50000, 10000, 2)), false);
+    assert.equal(returnMovedMoney(kart(30000, 50000)), false);
   });
 });

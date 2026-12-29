@@ -112,7 +112,8 @@ describe("N4: başarısız, askıda ve farklı anahtarlı giriş", () => {
     assert.ok(results.every(item => item.status === "rejected" && item.reason.code === "integrator-unreachable"), JSON.stringify(results.map(item => item.reason?.code)));
     assert.equal(attempts, 1, `askıdaki giriş denemesi ${attempts}; beklenen 1 (bekleyenler aynı girişi bekledi)`);
     hang = false;
-    await client.ensureSession();
+    // İkinci giriş gerçek ağ isteğidir: 400 ms'lik sınır yalnız askıdaki giriş içindir, süreç donarsa bunu da düşürürdü (giriş kaydı istemciler arasında ortaktır).
+    await smmClient({ fetchImpl }).ensureSession();
     assert.equal(attempts, 2, "askıdaki girişin kaydı silindi: yeni giriş başladı");
     assert.equal(smmLogins(), 1, "yeni giriş EDM'ye ulaştı");
   });
@@ -167,15 +168,20 @@ describe("N4: oturum düşünce yeniden giriş, Bağlantıyı Test Et, önbellek
   });
   test("T9 (koruma) resetEdmCaches bekleyen girişi de temizler: sonraki çağrı askıdaki girişi beklemez", async () => {
     let hang = true;
-    const fetchImpl = (url, init = {}) => (hang && /LoginRequest/.test(String(init.body || "")) ? new Promise((resolve, reject) => init.signal.addEventListener("abort", () => reject(Object.assign(new Error("aborted"), { name: "AbortError" })))) : fetch(url, init));
-    const client = smmClient({ fetchImpl, timeoutMs: 3000 });
-    const stuck = client.ensureSession().catch(error => error);
-    await sleep(50);
+    let birak = null; // askıdaki girişi test bitirir: "beklemedi" süreyle değil sırayla ölçülür (süreç donunca süre ölçüsü haksız yere düşer)
+    const fetchImpl = (url, init = {}) => (hang && /LoginRequest/.test(String(init.body || "")) ? new Promise((resolve, reject) => {
+      birak = () => reject(Object.assign(new Error("aborted"), { name: "AbortError" }));
+      init.signal.addEventListener("abort", birak);
+    }) : fetch(url, init));
+    const client = smmClient({ fetchImpl, timeoutMs: 30_000 });
+    let bitti = false;
+    const stuck = client.ensureSession().catch(error => error).finally(() => (bitti = true));
+    while (!birak) await sleep(5);
     resetEdmCaches();
     hang = false;
-    const started = Date.now();
     await client.ensureSession();
-    assert.ok(Date.now() - started < 1500, `önbellek boşaltıldıktan sonraki giriş askıdakini bekledi (${Date.now() - started} ms)`);
+    assert.equal(bitti, false, "önbellek boşaltıldıktan sonraki giriş askıdakini bekledi");
+    birak();
     assert.equal((await stuck).code, "integrator-unreachable");
   });
 });

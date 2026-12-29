@@ -1,0 +1,5 @@
+# ALAN C — Yıl sonu devri, Değersiz / Şüpheli Alacak ve KDV payı, mutabakat (2.1, 2.2, A24, D1, D8, D18, G8, 1.9, 1.10, 1.11, A14, A17)
+DOSYALAR: server/lib/devir/** (history, plan-reader, plan, renew, apply, open-items, report, iletiler, preflight, archive-invoices) · server/lib/bank/doubtful.mjs, doubtful-vat.mjs · server/lib/integrity.mjs, ledger-snapshots.mjs · server/routes/devir.mjs · client/assets/hof-devir.js.
+AYRICA BAK: devirli = devirsiz (aynı işler, aynı sayılar); Devri Yenile; 2.5.5 / 2.5.6 ile devredilmiş dosyanın yeni kodla açılması ve göç 70; geçen yıl Değersiz yazılmış cariye yeni yılda iade, tahsilat, iptal; KDV payı iki kez indiriliyor mu; önbellek ve toplu okuma (readHistories, batchInputs) carileri karıştırıyor mu, eskiyor mu; arşiv yılı salt okunur mu.
+DEVİR NEDEN DURDU (kullanıcı, AYNEN): "devir yapılırken bir sebeple duruyorya, nedenini kullanıcıya açıkça türkçe yazsın program" → değişen her durma cümlesi açık Türkçe mi, söylediği yol gerçekten yürüyor mu.
+İLGİLİ YENİ TESTLER: test/devir-*-257, degersiz-*-257, mutabakat-iade-yollari-257.

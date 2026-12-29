@@ -1,0 +1,108 @@
+diff --git a/server/lib/plans.mjs b/server/lib/plans.mjs
+index 01db673f3..656519a99 100644
+--- a/server/lib/plans.mjs
++++ b/server/lib/plans.mjs
+@@ -225,3 +225,6 @@ export function parseDay(value) {
+   if (Number.isFinite(serial) && serial > 20000 && serial < 80000) return isoDay(new Date(Date.UTC(1899, 11, 30) + serial * DAY + 12 * 3_600_000));
+   return "";
+ }
++
++/** Karttan kesilen tutarın taksitlere bölünmemiş kısma ait payı: kesim geri alınınca yalnız kartın tutarına döner, taksit olmaz. items: kesilen taksitlerin kaydı; kaydı olmayan eski kesimde 0. */
++export const unplannedCut = (cut, items) => (Array.isArray(items) ? Math.max(0, roundMoney((Number(cut) || 0) - items.reduce((sum, item) => sum + (Number(item?.take) || 0), 0))) : 0);
+diff --git a/server/routes/invoices.mjs b/server/routes/invoices.mjs
+index a773483f1..a0baf88de 100644
+--- a/server/routes/invoices.mjs
++++ b/server/routes/invoices.mjs
+@@ -45,7 +45,7 @@ import { doubtfulState, ledgerBalanceMinor, writeOffBalanceGuard } from "../lib/
+ import { canUser } from "../lib/permissions.mjs";
+ import { assertRowVersion } from "../lib/row-version.mjs";
+ import { createSecretBox } from "../lib/secret-box.mjs";
+-import { addMonths, dayText, isoDay } from "../lib/plans.mjs";
++import { addMonths, dayText, isoDay, unplannedCut } from "../lib/plans.mjs";
+ import { createReportHeader, readReportHeader, REPORT_HEADER_KEY, reportHeaderInput } from "../lib/report-header.mjs";
+ import { BOOK_TYPE_KEY, bookTypeChoices, bookTypeInput, bookTypeOf } from "../lib/book-type.mjs";
+ import { tablePdf, tl } from "../lib/report-pdf.mjs";
+@@ -3112,7 +3112,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
+           const cut = roundMoney(Number(done?.cut) || 0);
+           const log = Array.isArray(done?.items) ? done.items : [];
+           const total = Number(store.get("SELECT total FROM plans WHERE id = ? AND deleted_at IS NULL", planId)?.total);
+-          if (cut > 0.005 && Number.isFinite(total) && p.growForInvoice) p.growForInvoice(actor, planId, cut, roundMoney(total + cut), note, { items: log });
++          if (cut > 0.005 && Number.isFinite(total) && p.growForInvoice) p.growForInvoice(actor, planId, cut, roundMoney(total + cut), note, { items: log, unplanned: unplannedCut(cut, done?.items) });
+           const left = roundMoney((Number(cuts[planId]) || 0) - cut);
+           if (left > 0.005) cuts[planId] = left;
+           else delete cuts[planId];
+@@ -3664,7 +3664,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
+     for (const [planId, cut] of Object.entries(cuts)) {
+       const total = Number(store.get("SELECT total FROM plans WHERE id = ? AND deleted_at IS NULL", planId)?.total);
+       if (!Number.isFinite(total) || !plans()?.growForInvoice) continue;
+-      if (plans().growForInvoice(user, planId, Number(cut) || 0, roundMoney(total + (Number(cut) || 0)), note, { items: Array.isArray(items[planId]) ? items[planId] : null })) touched.plans.add(planId);
++      if (plans().growForInvoice(user, planId, Number(cut) || 0, roundMoney(total + (Number(cut) || 0)), note, { items: Array.isArray(items[planId]) ? items[planId] : null, unplanned: unplannedCut(cut, items[planId]) })) touched.plans.add(planId);
+     }
+   }
+ 
+diff --git a/server/routes/plans.mjs b/server/routes/plans.mjs
+index 4594ad94e..17827cac7 100644
+--- a/server/routes/plans.mjs
++++ b/server/routes/plans.mjs
+@@ -1157,9 +1157,11 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
+           const card = cards.get(plan.id);
+           const rows = after?.installments?.get(plan.id);
+           const open = [...(rows?.values() || [])].reduce((sum, row) => sum + Math.max(0, Number(row?.remaining) || 0), 0);
++          // Bölünmemiş kısmın iadeyle kapanan payı Kalan'da görünmez; kart iade kadar yine küçülür (S-256-10 = A) — tamamı bölünmüş kartla aynı.
++          const returned = after?.coverage?.get(plan.id)?.extra?.returned || 0;
+           const closedRest = Object.values(after?.coverage?.get(plan.id)?.extra || {}).reduce((sum, value) => sum + value, 0);
+           const unplanned = Math.max(0, (card.totals?.total || 0) - (card.totals?.planned || 0) - closedRest);
+-          plan.gap = rows ? roundMoney(Math.min(plan.left, Math.max(0, (shownTotalsOf(card, after)?.remaining || 0) - open - unplanned))) : 0;
++          plan.gap = rows ? roundMoney(Math.min(plan.left, Math.max(0, (shownTotalsOf(card, after)?.remaining || 0) - open - unplanned) + returned)) : 0;
+         }
+         const view = originalId && !plan.own ? after : before || after;
+         const shown = view ? shownTotalsOf(cards.get(plan.id), view) : null;
+@@ -1167,7 +1169,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
+       }
+     }
+     const covered = covering.reduce((sum, plan) => roundMoney(sum + plan.left), 0);
+-    // beside (2.5.7, fatura iptali): carinin kendi borcunu yazan öbür kartlarının (Yeni Borç, taksitli fatura) gösterilen Kalan'ı da bakiyenin içindedir; kapsayan karta kalan ondan sonrasıdır.
++    // beside (2.5.7; fatura iptali, azalan / silinen Borç Yaz): carinin kendi borcunu yazan öbür kartlarının (Yeni Borç, taksitli fatura) gösterilen Kalan'ı da bakiyenin içindedir; kapsayan karta kalan ondan sonrasıdır.
+     let besideShown = 0;
+     if (covering.length && besideIds.length) {
+       const view = queueByLedger(accountId, account.ledger);
+@@ -2363,7 +2365,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
+   // Kalanı düşülmüş eski kurallı kapalı kart bugünkü gibi değişmez.
+   // items (2.5.0 İzleyen küçük tur — S238 = A, tasarım §19.3): iadenin kestiği taksitler (cutPlan log'u; iade belgesinde kayıtlı) — büyüme önce bunlara TERS sırayla geri yazılır (taksit duruyorsa tutarı
+   // artar, silinmişse aynı kimlik / sıra / vade / notla yeniden açılır: iade hiç olmamış gibi). Kayıtla karşılanmayan büyüme (kaydı olmayan eski iade) bugünkü gibi son taksite.
+-  // unplanned (2.5.7): büyümenin taksitlere bölünmemiş kısma ait payı — yalnız kartın tutarı artar, taksit yazılmaz (silinen Borç Yaz'ın geri yüklenmesi).
++  // unplanned (2.5.7): büyümenin taksitlere bölünmemiş kısma ait payı — yalnız kartın tutarı artar, taksit yazılmaz (silinen Borç Yaz'ın geri yüklenmesi, iadenin silinmesi ve iptali; lib/plans.mjs unplannedCut).
+   function growForInvoice(user, planId, amount, cap, note = "", { items = null, unplanned = 0 } = {}) {
+     const plan = store.get("SELECT id, name, total, status, close_rule AS closeRule FROM plans WHERE id = ? AND deleted_at IS NULL", planId);
+     if (!shrinkable(plan)) return null;
+@@ -2505,7 +2507,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
+       room = roundMoney(room - cut);
+       add(planId, cut, items);
+     }
+-    for (const plan of trimCovers(accountId, user, note, { limit: room })) add(plan.id, plan.cut, plan.items || []);
++    for (const plan of trimCovers(accountId, user, note, { limit: room, beside: true })) add(plan.id, plan.cut, plan.items || []);
+     if (removed) for (const planId of new Set([...covers.keys(), ...Object.keys(cuts)])) if (leftOf(planId) <= 0.005 && store.get("SELECT 1 AS found FROM plans WHERE id = ? AND status = 'active'", planId)) {
+       closeForInvoice(user, planId, { reason: "cover-debt-removed", note });
+       (cuts[planId] ||= { cut: 0, items: [], rest: 0 }).closed = true;
+diff --git a/server/routes/stock.mjs b/server/routes/stock.mjs
+index 23aeef69f..ce917beef 100644
+--- a/server/routes/stock.mjs
++++ b/server/routes/stock.mjs
+@@ -13,7 +13,7 @@ import { matrixText, parseAmount, roundMoney } from "../lib/money.mjs";
+ import { bankForm } from "../lib/bank/module-ref.mjs";
+ import { posMetaOf } from "../lib/bank/pos.mjs";
+ import { canUser } from "../lib/permissions.mjs";
+-import { dayText, isoDay } from "../lib/plans.mjs";
++import { dayText, isoDay, unplannedCut } from "../lib/plans.mjs";
+ import { methodInput } from "../lib/pay-method.mjs";
+ import { createReportHeader } from "../lib/report-header.mjs";
+ import { tablePdf, tl } from "../lib/report-pdf.mjs";
+@@ -447,7 +447,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events,
+     for (const [planId, cut] of Object.entries(cuts)) {
+       const total = Number(store.get("SELECT total FROM plans WHERE id = ? AND deleted_at IS NULL", planId)?.total);
+       if (!Number.isFinite(total)) continue;
+-      if (plans().growForInvoice(user, planId, Number(cut) || 0, roundMoney(total + (Number(cut) || 0)), note, { items: Array.isArray(record.items?.[planId]) ? record.items[planId] : null })) grown.push(planId);
++      if (plans().growForInvoice(user, planId, Number(cut) || 0, roundMoney(total + (Number(cut) || 0)), note, { items: Array.isArray(record.items?.[planId]) ? record.items[planId] : null, unplanned: unplannedCut(cut, record.items?.[planId]) })) grown.push(planId);
+     }
+     audit(user, RETURN_CUTS, moveId, { accountId: record.accountId || "", cuts: {}, items: {}, undone: true });
+     return grown;

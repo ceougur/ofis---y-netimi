@@ -486,4 +486,5 @@
   }
 
   HOF.docShare = { open };
+  HOF.moneyCell = deger => hfCell(deger, "money"); // tablodaki tutar yazısı (hof-grid.js kolon genişliği)
 })();

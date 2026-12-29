@@ -369,6 +369,7 @@ try {
   F.evrak = await satis("çek + senet + açık", C.evrak, 9, "2026-10-02", { lines: kalem("1000"), payment: odeme({ cheques: [{ instrument: "cheque", amount: "333,33", dueDate: "2026-12-11", serialNo: "CK-901", bank: "Akbank Moda", drawer: "Başka Keşideci A.Ş." }, { instrument: "note", amount: "444,44", dueDate: "2027-01-14", serialNo: "SN-902", bank: "", drawer: "Mehmet Kefil" }], dueDate: "2026-11-29" }) });
   F.taksit = await satis("bir kısmı peşin, kalanı taksitli", C.taksit, 10, "2026-10-02", { lines: kalem("1000,01"), payment: odeme({ cash: [{ amount: "200,01", method: "cash", lineKey: "t1" }], rest: "installments", installments: { count: 4, firstDue: "2026-11-19", everyMonths: 2 } }) });
   F.elle = await satis("taksidi elle değiştirilmiş", C.elle, 11, "2026-10-02", { lines: kalem("900"), payment: odeme({ rest: "installments", installments: { count: 3, firstDue: "2026-11-12", everyMonths: 1 } }) });
+  F.kapaliKart = await satis("taksit kartı kapatılmış", C.taksit, 11, "2026-10-02", { lines: kalem("700"), payment: odeme({ rest: "installments", installments: { count: 3, firstDue: "2026-11-15", everyMonths: 1 } }) });
   F.smm = await satis("serbest meslek makbuzu", C.acik, 12, "2026-10-02", { scenario: "smm", stoppageRate: "20", despatchNo: "", despatchDate: "", lines: [{ name: "Dava Vekâleti", unit: "Adet", qty: "1", unitPrice: "2222,22", vatRate: 20, description: "İlk duruşma" }], payment: odeme({ dueDate: "2026-11-30" }) });
   F.smmKisi = await satis("makbuz, gerçek kişi stopajsız", C.hekim, 13, "2026-10-02", { scenario: "smm", stoppageRate: "0", despatchNo: "", despatchDate: "", lines: [{ name: "Danışma", unit: "Adet", qty: "1", unitPrice: "1500", vatRate: 10 }], payment: odeme({ dueDate: "2026-12-01" }) });
   F.fiyatFarki = await satis("fiyat farkı", C.acik, 14, "2026-10-02", { scenario: "price_difference", lines: kalem("55,55"), payment: odeme({ dueDate: "2026-12-02" }) });
@@ -416,6 +417,13 @@ try {
   const taksitler = (await must("kart", api.get(`${W}/plans/${elleKart}`))).items;
   await must("taksit düzelt", api.put(`${W}/plans/${elleKart}/items/${taksitler[1].id}`, { dueDate: "2026-12-29", amount: "300", rowVersion: taksitler[1].rowVersion }));
 
+  // Taksit kartı elle değiştirilip kapatılmış (Borçta Kalsın): dokunmadan kaydetmek kartı yeniden açmaz, elle verilen vade ve açıklama durur (S-256-4).
+  const kapaliKart = row("SELECT plan_id AS p FROM invoices WHERE id = ?", F.kapaliKart).p;
+  const kapaliTaksit = (await must("kart", api.get(`${W}/plans/${kapaliKart}`))).items[1];
+  await must("taksit düzelt", api.put(`${W}/plans/${kapaliKart}/items/${kapaliTaksit.id}`, { dueDate: "2026-12-28", note: "söz verdi", rowVersion: kapaliTaksit.rowVersion }));
+  const { totals: kapaliToplam } = await must("kart", api.get(`${W}/plans/${kapaliKart}`));
+  await must("Kartı Kapat", api.put(`${W}/plans/${kapaliKart}`, { status: "closed", closeRemaining: kapaliToplam.remaining }));
+
   // Taslaklar: formun gönderdiği gövdeyle (POST status: draft).
   const TASLAK = {};
   const taslakOdeme = odeme({ cash: [{ amount: "12,34", method: "bank", bankAccountId: banka2, lineKey: "d1" }], cheques: [{ instrument: "note", amount: "56,78", dueDate: "2027-02-03", serialNo: "TS-1", bank: "Halkbank", drawer: "Taslak Keşidecisi", bankAccountId: "" }], dueDate: "2027-01-05", installments: { count: "3", firstDue: "", everyMonths: "1" } });
@@ -434,7 +442,7 @@ try {
   const belgeler = [
     ["açık hesap: kesirli stoklu, tevkifatlı, istisnalı, iskontolu kalemler; vade 23.11", "acik"], ["KDV dahil, zor yuvarlama; vade 24.11", "dahil"], ["vadesi geçmiş, kısmen tahsil edilmiş", "gecmis"], ["vadesi fatura günü (carinin vade günü 30)", "gunu"],
     ["vade günü 30, elle verilmiş vade 05.12", "gun30"], ["peşin nakit (tamamı ödenmiş)", "nakit"], ["bir kısmı havale + nakit, kalanı açık", "havale"], ["POS, 3 taksit, provizyon ve son 4 hane", "pos"], ["alınan çek + senet, kalanı açık", "evrak"], ["bir kısmı peşin, kalanı taksitli", "taksit"],
-    ["taksit kartı elle değiştirilmiş", "elle"], ["serbest meslek makbuzu", "smm"], ["makbuz: gerçek kişi, stopajsız", "smmKisi"], ["fiyat farkı", "fiyatFarki"], ["mal alışı: KDV dönemi, havale + açık", "alis"], ["gider alışı: stopaj, kredi kartı + açık", "gider"], ["verilen çek + senet", "verilen"],
+    ["taksit kartı elle değiştirilmiş", "elle"], ["taksit kartı kapatılmış", "kapaliKart"], ["serbest meslek makbuzu", "smm"], ["makbuz: gerçek kişi, stopajsız", "smmKisi"], ["fiyat farkı", "fiyatFarki"], ["mal alışı: KDV dönemi, havale + açık", "alis"], ["gider alışı: stopaj, kredi kartı + açık", "gider"], ["verilen çek + senet", "verilen"],
     ["satıştan iade: havaleyle kısmi ödeme", "iade"], ["satıştan iade: müşteri numara vermemiş", "iadeNosuz"], ["alıştan iade: nakit", "alisIade"], ["mahsup edilmiş satış", "mahsupSatis"], ["mahsup edilmiş alış", "mahsupAlis"], ["şüpheliye alınmış", "supheli"], ["Mevcut Borç kartının içinde", "borckart"],
     ["tekrarlanan faturanın şablonu", "tekrar"],
   ];
@@ -641,7 +649,7 @@ try {
 
   // ---------- 5) Fatura Ayarları ----------
   const G = "fatura-ayarlari";
-  const ayarIki = async (bilinenRet = null) => {
+  const ayarIki = async () => {
     for (const tur of ["1. kayıt", "2. kayıt"]) {
       tick();
       const once = await hal();
@@ -662,11 +670,6 @@ try {
       await page.click(`${inv} [data-act="save-settings"]`);
       await page.waitForTimeout(1200);
       const hata = await text(`${inv} [data-form-error]`);
-      if (bilinenRet) {
-        ok(bilinenRet.test(hata), `${tur}: BİLİNEN, 2.5.5'te düzelir: ayar kaydedilmiyor — ${hata || "kaydedildi"}`);
-        await karsilastir(tur, once);
-        return;
-      }
       ok(!hata, `${tur}: ayarlar kaydedildi${hata ? ` — ${hata}` : ""}`);
       if (hata) return;
       await karsilastir(tur, once);
@@ -678,7 +681,7 @@ try {
   });
   await step(G, "stopaj oranı kesirli (17,5)", async () => {
     await must("ayar", api.put(S, { defaults: { stoppageRate: 17.5 } }));
-    await ayarIki(/Stopaj oranı 0 ile 40 arasında olmalı\./);
+    await ayarIki();
   });
   await must("ayar geri", api.put(S, { seller: { ...FIRMA, firstName: "", familyName: "" }, defaults: { stoppageRate: 17 } }));
 

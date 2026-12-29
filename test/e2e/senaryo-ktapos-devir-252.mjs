@@ -15,6 +15,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
+import { withRealDate } from "../fixtures/gercek-saat.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -61,10 +62,10 @@ const page = await context.newPage();
 page.setDefaultTimeout(20000);
 const setClock = async iso => {
   app.config.now.set(iso);
-  await page.clock.setFixedTime(new Date(iso));
+  await withRealDate(() => page.clock.setFixedTime(new Date(iso)));
 };
-await page.clock.install({ time: new Date(options.now.time) });
-await page.clock.setFixedTime(new Date(options.now.time));
+await withRealDate(() => page.clock.install({ time: new Date(options.now.time) }));
+await withRealDate(() => page.clock.setFixedTime(new Date(options.now.time)));
 const MODAL = ".hof-modal-backdrop.is-visible";
 const api = (method, url, body) =>
   page.evaluate(

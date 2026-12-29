@@ -302,6 +302,25 @@ try {
     await o.kapat();
   });
 
+  await adim("18d Tarih düzeltilirken bağlantı kopar: işaret kalkar, onay nedenini yazar (2.5.7 A17)", async () => {
+    const oku = url => url.pathname.endsWith("/write-off") && url.searchParams.has("date");
+    await ac(karisik);
+    await o.doldur("amount", "2.400");
+    await tarihtenCik();
+    await page.click(KUTU);
+    await page.route(oku, route => (route.request().method() === "GET" ? route.abort() : route.continue()));
+    await page.focus(`${UST} [name="date"]`);
+    await page.keyboard.type("10202026", { delay: 60 });
+    await tarihtenCik();
+    esit(await kutu(), { isaret: false, kapali: true, yazi: "KDV payı okunamadı." }, "okunamayan pay: işaret kalkar");
+    const onay = await onaya();
+    ok(onay.includes("İşaretlediğiniz KDV payı yazılmayacak: KDV payı okunamadı."), `onay nedeni yazar: ${onay.slice(0, 260)}`);
+    await shot("18d-onay-nedeni");
+    await page.click(`${UST} [data-answer="no"]`);
+    await page.unroute(oku);
+    await o.kapat();
+  });
+
   await adim("Mutabakat Testi", async () => {
     const sonuc = await must("mutabakat", api.get(`${W}/ledger/integrity`));
     esit([sonuc.ok, sonuc.checks.length > 10], [true, true], "yeşil");

@@ -26,6 +26,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 import { sayfaKutusunuAc } from "./ana-ekran-yardimci.mjs";
+import { withRealDate } from "../fixtures/gercek-saat.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -67,7 +68,7 @@ const BASE = `http://127.0.0.1:${port}`;
 const browser = await chromium.launch({ env: { ...process.env, LANG: "tr_TR.UTF-8" } });
 const newContext = async () => {
   const context = await browser.newContext({ viewport: { width: 1366, height: 960 }, locale: "tr-TR", deviceScaleFactor: 1 });
-  await context.clock.setFixedTime(new Date(NOW_ISO));
+  await withRealDate(() => context.clock.setFixedTime(new Date(NOW_ISO)));
   await context.addInitScript(() => {
     document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" })));
   });
@@ -420,6 +421,7 @@ try {
   await Promise.all([page.waitForURL(/admin\.html/), page.click(`${TOP} [data-answer="yes"]`)]);
   // son-mm1 (S-MS-1 = A): takas başlamadan duran Bitir oturumu AÇIK bırakır ("Devri Yenileme Durdu" kartı); nedenler ve çakışma listesi aynı kartta.
   await page.waitForSelector('#adm-devir [data-devir-yenile-durum="durdu"]', { timeout: 180000 });
+  ok((await page.evaluate(() => window.HOF.companyId)) === co, "Bitir Yönetim'i düzeltilen şirketle açtı (2.5.7 D1)");
   const isDurdu = await must("durmuş iş", api.get(`/api/admin/devir/yenile/${isId}`));
   const tl = minor => (minor / 100).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const satirlar = await page.$$eval("#adm-devir [data-devir-cakisma-listesi] tbody tr", rows => rows.map(row => row.textContent.replace(/\s+/g, " ").trim()));

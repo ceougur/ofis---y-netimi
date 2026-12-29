@@ -23,6 +23,7 @@ import { leanRows, leanStore } from "./lean-rows.mjs";
 import { postedRuleDiffCorrections, ruleDiffCorrectionPlan, ruleDiffCorrectionYear } from "./ledger-opening.mjs";
 import { voucherNoText } from "./ledger-vouchers.mjs";
 import { correctedThrough } from "./lock-guide.mjs";
+import { lockPricesOf } from "./stock-price.mjs";
 import { LEDGER_VALUATION_CARDS_TRIGGERS_V54, LEDGER_VALUATION_CARDS_TRIGGER_NAMES, LEDGER_SNAPSHOT_TRIGGERS_V47, LEDGER_SNAPSHOT_TRIGGER_NAMES } from "./migrations.mjs";
 
 /**
@@ -1343,12 +1344,19 @@ export function frozenSums(store, { from = "", through = "", split = "", ruleThr
 
 /**
  * Dondurma koşusu açılırken (insertRun, kind freeze — aynı işlem) ürün kartlarının değerlemeye giren alanları (tür, kart alış fiyatı, silinme) koşuya yazılır: tek INSERT … SELECT (hizmet dahil —
- * sonradan Ürün'e çevrilen kalem kilitli yıla girmesin). Tablo yoksa (göç 54 öncesi bellek içi araç) yazılmaz. write: koşunun yazım işlevi (ownChanges sayacı).
+ * sonradan Ürün'e çevrilen kalem kilitli yıla girmesin). Fiyat kilit gününün fiyatıdır (2.5.7, S-256-2 = A; stock-price.mjs lockPricesOf): kilitten önce girilmiş yeni yıl alışı eski yılın
+ * değerini değiştirmez. Gün koşunun kendi satırından okunur (onarımın yeniden dondurması dahil). Tablo yoksa (göç 54 öncesi bellek içi araç) yazılmaz. write: koşunun yazım işlevi (ownChanges sayacı).
  */
 export function freezeValuationCards(store, run, write = (sql, ...args) => store.run(sql, ...args)) {
   if (!has(store, "ledger_valuation_cards") || !has(store, "stock_items")) return 0;
   const kind = store.all("PRAGMA table_info(stock_items)").some(row => row.name === "kind") ? "kind" : "'product'";
-  return Number(write(`INSERT INTO ledger_valuation_cards (run, item_id, kind, unit_price, deleted_at) SELECT ?, id, ${kind}, CAST(unit_price AS REAL), deleted_at FROM stock_items`, run)?.changes) || 0;
+  const through = store.get("SELECT through FROM ledger_snapshot_runs WHERE no = ?", run)?.through || "";
+  const prices = JSON.stringify(Object.fromEntries(lockPricesOf(store, through)));
+  return Number(write(
+    `WITH locked AS MATERIALIZED (SELECT key AS item, value AS price FROM json_each(?))
+     INSERT INTO ledger_valuation_cards (run, item_id, kind, unit_price, deleted_at)
+     SELECT ?, i.id, i.kind, CAST(COALESCE(l.price, i.unit_price) AS REAL), i.deleted_at FROM (SELECT id, ${kind} AS kind, unit_price, deleted_at FROM stock_items) i LEFT JOIN locked l ON l.item = i.id`, prices, run,
+  )?.changes) || 0;
 }
 
 /**

@@ -23,10 +23,12 @@ export const URLS = {
 };
 
 /** Program + sahte Meta; options startTestServer'a geçer (dataDir verilirse aynı veriyle yeniden açılır). */
+// İstek sınırı 60 sn (2.5.7; CI #1217, ders 67): kısa sınırda test süreci istek uçtayken donarsa program "bağlantı koptu" sanır, test nedensiz kırmızı olur. Yanıtsız Meta'yı
+// (state.hang) BİLEREK deneyen test kısa sınırı kendisi verir.
 export async function startWa({ fake = null, connect = true, ack = true, office = OFFICE, ...options } = {}) {
   const graph = fake || (await startFakeGraph({ token: TOKEN, phoneNumberId: PNID, wabaId: WABA }));
   if (!fake) graph.state.templates.push(...PROGRAM_TEMPLATES());
-  const server = await startTestServer({ now: { time: "2026-11-03T09:00:00+03:00", fixed: true }, whatsappGraphUrl: graph.url, whatsappTimeoutMs: 800, whatsappGapMs: 0, ...options });
+  const server = await startTestServer({ now: { time: "2026-11-03T09:00:00+03:00", fixed: true }, whatsappGraphUrl: graph.url, whatsappTimeoutMs: 60_000, whatsappGapMs: 0, ...options });
   let api;
   try {
     api = await loginAdmin(server);

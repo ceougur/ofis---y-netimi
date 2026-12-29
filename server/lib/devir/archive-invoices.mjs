@@ -9,14 +9,14 @@ import { openDatabase } from "../db.mjs";
 import { archiveFileOf } from "./archives.mjs";
 
 const TOKEN = /^arsiv:(\d{4}):(.{1,120})$/;
-const KALEM_INV = /^devir-(\d{4})-kalem-inv:(.+)$/;
+const KALEM_INV = /^(?:devir-\d{4}-kalem-inv:)*devir-(\d{4})-kalem-inv:(.+)$/;
 /** `arsiv:<yıl>:<fatura>` → { year, id } ya da null. */
 export function parseArchiveInvoiceId(value) {
   const match = TOKEN.exec(String(value || ""));
   return match ? { year: match[1], id: match[2] } : null;
 }
 export const archiveInvoiceToken = (year, id) => `arsiv:${year}:${id}`;
-/** Devir fatura kaleminin kimliği (`devir-<yıl>-kalem-inv:<fatura>`) → { year, id } ya da null. */
+/** Devir fatura kaleminin kimliği (`devir-<yıl>-kalem-inv:<fatura>`) → { year, id } ya da null. Ardışık devirlerde kimlik iç içedir: belge EN İÇTEKİ yılın arşivindedir. */
 export function parseKalemInvoiceId(value) {
   const match = KALEM_INV.exec(String(value || ""));
   return match ? { year: match[1], id: match[2] } : null;

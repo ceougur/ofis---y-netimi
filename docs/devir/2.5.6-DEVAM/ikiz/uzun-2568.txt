@@ -1,0 +1,5 @@
+(node:23990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+temiz tohum 2568 {"dizi":226,"cokKart":210,"kesen":122,"cokKesen":111,"parali":126,"paraliCokKesen":58,"kurus":111,"s206":0,"s206Kart":0,"karsilastirilmayan":0,"kalanAsan":0,"fark":1}
+{"adim":["kart 61.30 -74 (2 tk -74)","credit 1220.04 -74","İPTAL-fatura 606.00 -20","in 1001.14 -70","kart 520.60 -64 (2 tk -45)"],"bakiye":[-163928,-163928],"once":["61.30/61.30/active","520.60/0.00/active"],"beklenen":["61.30","0.00"],"prog":["0.00/0.00/closed","0.00/0.00/closed"]}
+cikis 0

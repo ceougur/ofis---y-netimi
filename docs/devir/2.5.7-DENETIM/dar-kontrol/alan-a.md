@@ -1,0 +1,4 @@
+# ALAN A — Gecikmiş Borç ve taksit kartı (A41, A28, A29, A22, A32, A38, A39, D5, D11, G1, G4, 1.7, 2.5)
+DOSYALAR: server/lib/obligation-queue.mjs, obligation-input.mjs, plans.mjs, plan-report.mjs, dataset-bonds.mjs · server/routes/plans.mjs, accounts.mjs, dues.mjs · client/assets/hof-plans.js, hof-accounts.js, hof-chips.js · bunları çağıran cari listesi, cari kartı, kayıt detayı, mobil özet, Ödeme Hatırlatma, raporlar.
+AYRICA BAK: kart küçülmesi (iptal, silme, iade, Alacak Yaz) sonrası silineni geri yükleme; iki kart yan yana; bölünmemiş tutar; karttan ve kartsız tahsilat karışık; kartın tutar / alınan / kalan / durum dörtlüsü bütün ekranlarda aynı mı; ekrandaki Gecikmiş Borç `totals.overdueDebt`, hatırlatma `totals.reminderDebt` (eski `totals.overdue` okunmaz).
+İLGİLİ YENİ TESTLER: test/kart-*-257.test.mjs, test/ikiz-geri-alma-257.test.mjs, test/ikiz/. Testin dişine de bak: rastlantıyla geçen var mı?

@@ -54,7 +54,7 @@ const skipOf = data => (data?.people || []).map(person => person.skip || "gönde
 const preview = async (ctx, ids, kind = "statement") => skipOf(await ok(ctx.api.post(URLS.preview, { kind, ids, ...(kind === "statement" ? { preset: "thisMonth" } : {}) }), "önizleme"));
 const buAy = async ctx => (await ok(ctx.api.get(URLS.stats), "Bu Ay")).delivered;
 const setCard = async (ctx, id, patch) => ok(ctx.api.put(`/api/workspace/accounts/${id}`, { ...(await ok(ctx.api.get(`/api/workspace/accounts/${id}`), "kart")), ...patch }), "kart güncelle");
-/** Sonucu Belirsiz iş üretir: istek Meta'ya gider, yanıt hiç gelmez (istemci süre sınırı — startWa 800 ms; bu ön koşulun kendisi süredir ve yalnız "yanıt yok" olayıdır). */
+/** Sonucu Belirsiz iş üretir: istek Meta'ya gider, yanıt hiç gelmez (istemci süre sınırı — testin verdiği 1,5 sn; bu ön koşulun kendisi süredir ve yalnız "yanıt yok" olayıdır). */
 async function uncertainBatch(ctx, ids, kind = "statement") {
   ctx.fake.state.hang = /messages/;
   const made = await ok(ctx.batch({ kind, ids, ...(kind === "statement" ? { preset: "thisMonth" } : {}) }), "toplu iş");
@@ -69,7 +69,7 @@ const anyway = (ctx, jobId) => ctx.api.post(`/api/workspace/whatsapp/jobs/${jobI
 // =================================================================================================================================================
 describe("2.5.0 WhatsApp tur 3 — S70 = A: Atlandı işe geç teslim her sırada Teslim Edildi / Okundu (kime kaç kez aynen)", () => {
   it("W3T-70b zincir: işteki Yine de Gönder'in işi Silme Talebi / İstemiyor ile Atlandı → kaynağın ESKİ belirsiz iletisine geç teslim / okundu → zincir işi Teslim Edildi / Okundu; ileti 2, Bu Ay 2, aynı dönem Daha Önce; yinelenen ve sonraki failed etkisiz", { timeout: 120_000 }, async () => {
-    const ctx = await startWa({ env: DEAD, now: NOW });
+    const ctx = await startWa({ env: DEAD, now: NOW, whatsappTimeoutMs: 1500 });
     try {
       const zs = await ctx.account("Zafer Silme", "0545 100 20 30", 300);
       const zi = await ctx.account("Zuhal İstemez", "0545 200 30 40", 400);
@@ -155,7 +155,7 @@ describe("2.5.0 WhatsApp tur 3 — S70 = A: Atlandı işe geç teslim her sırad
   });
 
   it("W3T-70d J10 (Y20-3): zincir işi kaynağın teslimiyle 'Atlandı — Daha Önce Gönderildi'; AYNI denemenin yinelenen teslimi değiştirmez; ÖBÜR eski denemesine teslim → Teslim Edildi; ileti 2, Bu Ay 2", { timeout: 120_000 }, async () => {
-    const ctx = await startWa({ env: DEAD, now: NOW });
+    const ctx = await startWa({ env: DEAD, now: NOW, whatsappTimeoutMs: 1500 });
     try {
       const jd = await ctx.account("Jale Çift", "0547 100 20 30", 600);
       const t1 = await uncertainBatch(ctx, [jd.id]);
@@ -189,7 +189,7 @@ describe("2.5.0 WhatsApp tur 3 — S70 = A: Atlandı işe geç teslim her sırad
   });
 
   it("W3T-70a Meta Bekletti işi 2. deneme anında İstemiyor ile Atlandı → kendi 1. iletisine geç okundu → Okundu, POST 1 (S59 düzeni — eski kodda da yeşil: yolun komşusu)", { timeout: 120_000 }, async () => {
-    const ctx = await startWa({ env: DEAD, now: NOW });
+    const ctx = await startWa({ env: DEAD, now: NOW, whatsappTimeoutMs: 1500 });
     try {
       const d = await ctx.account("Hasan Çelik", "0535 444 55 66", 750);
       const made = await ok(ctx.batch({ kind: "statement", ids: [d.id], preset: "thisMonth" }), "toplu iş");
@@ -215,7 +215,7 @@ describe("2.5.0 WhatsApp tur 3 — S70 = A: Atlandı işe geç teslim her sırad
 // =================================================================================================================================================
 describe("2.5.0 WhatsApp tur 3 — S71 = A: içerik + kart telefonu silinmiş Hatırlatma'da Yine de Gönder kişiyi ALMAZ (Telefon yok), iş Sonucu Belirsiz", () => {
   it("W3T-71 işteki Yine de Gönder → 400 'Telefon yok' (bekleyen iş varken de — Zaten Kuyrukta'dan ÖNCE), iş Sonucu Belirsiz, ileti yok; telefon girilince Yine de Gönder alır, karttan gider (ilke 4)", { timeout: 120_000 }, async () => {
-    const ctx = await startWa({ env: DEAD, now: NOW });
+    const ctx = await startWa({ env: DEAD, now: NOW, whatsappTimeoutMs: 1500 });
     try {
       const yb = await ctx.account("Yasemin Belirsiz", "0549 510 61 71");
       await ok(ctx.api.post("/api/workspace/plans", { accountId: yb.id, name: "Taksit", total: "1200", count: 3, firstDue: "2026-11-15", startDate: "2026-11-03" }), "taksit kartı");

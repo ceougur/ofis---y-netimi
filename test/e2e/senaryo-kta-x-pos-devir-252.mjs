@@ -15,6 +15,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
+import { withRealDate } from "../fixtures/gercek-saat.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -61,10 +62,10 @@ page.setDefaultTimeout(20000);
 /** Sunucu ve tarayıcı saati birlikte (sabit). */
 const setClock = async iso => {
   app.config.now.set(iso);
-  await page.clock.setFixedTime(new Date(iso));
+  await withRealDate(() => page.clock.setFixedTime(new Date(iso)));
 };
-await page.clock.install({ time: new Date(options.now.time) });
-await page.clock.setFixedTime(new Date(options.now.time));
+await withRealDate(() => page.clock.install({ time: new Date(options.now.time) }));
+await withRealDate(() => page.clock.setFixedTime(new Date(options.now.time)));
 const MODAL = ".hof-modal-backdrop.is-visible";
 const TOP = `${MODAL}:nth-last-child(1 of ${MODAL})`;
 const bankWin = ".hof-bank-modal";
@@ -197,7 +198,7 @@ try {
   await shot("04-devir-tamam");
 
   // ---------- Yeni yıl: Banka › POS ----------
-  await page.clock.setFixedTime(new Date(DEVIR_ISO));
+  await withRealDate(() => page.clock.setFixedTime(new Date(DEVIR_ISO)));
   const traces = Number(app.store.get("SELECT COUNT(*) AS n FROM account_entries WHERE devir_role = 'pos'").n);
   ok(traces === 2, `veri tabanı: yeni yılda 2 POS izi satırı (devir_role 'pos') — ${traces}`);
   const jan = await must("Ocak mizanı", api("GET", "/api/workspace/ledger?from=2027-01-01&to=2027-01-31"));

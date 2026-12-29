@@ -1,0 +1,921 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index a782d57c8..5bd0812b4 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -189,6 +189,8 @@ jobs:
+       - run: node tools/kanit.mjs kos e2e-tarih-form-tarama-252 npm run test:tarih-form-tarama-252
+       # 2.5.6 S-256-F2e — arama ve form kutularına insan hızında yazma taraması (yazı kesilmez, imleç kaçmaz, ipucu kesik görünmez)
+       - run: node tools/kanit.mjs kos e2e-yazma-tarama-256 npm run test:yazma-tarama-256
++      # 2.5.7 Silme ve Hata Kaydı — Yönetim › İşlem Geçmişi: kim, ne zaman, neyi sildi; Kaydım Nerede; Hata Kaydı
++      - run: node tools/kanit.mjs kos e2e-senaryo-gecmis-257 npm run test:senaryo-gecmis-257
+       # 2.5.6 F2 — yeni ana ekran: bugünkü her düğme yeni yerinde ve çalışır, yetki, sekiz ekran boyu, 2.5.5'ten kalan ayarlar
+       - run: node tools/kanit.mjs kos e2e-senaryo-ana-ekran-256 npm run test:senaryo-ana-ekran-256
+       # 2.5.6 F2 — ana ekranın sekiz kutusu: kutudaki sayı = açılan penceredeki sayı
+@@ -419,7 +421,7 @@ jobs:
+           NEEDS_JSON: ${{ toJSON(needs) }}
+         run: >-
+           node tools/kanit.mjs kapi kanit --commit "$GITHUB_SHA"
+-          --beklenen kahin-defter,kahin-cari,kahin-tutar,kahin-maliyet,kahin-ebelge-model,kahin-ebelge-mutasyon,kahin-ebelge-senaryo,kahin-muhasebe-model,kahin-muhasebe-mutasyon,npm-test-p1-ubuntu-latest-node22,npm-test-p1-ubuntu-latest-node24,npm-test-p1-windows-latest-node22,npm-test-p1-windows-latest-node24,npm-test-p2-ubuntu-latest-node22,npm-test-p2-ubuntu-latest-node24,npm-test-p2-windows-latest-node22,npm-test-p2-windows-latest-node24,e2e-e2e,e2e-senaryo-219,e2e-senaryo-220,e2e-senaryo-220-yedek,e2e-senaryo-221,e2e-senaryo-222,e2e-senaryo-223,e2e-senaryo-224,e2e-senaryo-225,e2e-senaryo-225-uyari,e2e-senaryo-yedeksiz-sil-249,e2e-senaryo-226,e2e-senaryo-iz1-sayfa,e2e-senaryo-iz1-kasa-acilis,e2e-senaryo-banka-210,e2e-senaryo-banka-210b,e2e-senaryo-banka-210-temel,e2e-senaryo-banka-210-eski-satir,e2e-senaryo-banka-220,e2e-senaryo-pos-220,e2e-kilavuz-metin,e2e-senaryo-tahsile-ver-220,e2e-senaryo-k8-230,e2e-senaryo-iz32-230,e2e-senaryo-pos-kart-249,e2e-senaryo-kart-iade-gecmis-250,e2e-senaryo-tyk-tur2a-250,e2e-banka-210-saat,e2e-banka-210-kart-onbellek,e2e-banka-210-daha-fazla,e2e-banka-230-hareket-yaris,e2e-acilis-yanit-yaris,e2e-banka-210-ekran-aciklama,e2e-guncelleme-gercek,e2e-senaryo-supheli-230,e2e-senaryo-iz5-230,e2e-senaryo-entegrator-240,e2e-senaryo-ebelge-242,e2e-senaryo-ebelge-243,e2e-senaryo-form-izolasyon-243,e2e-senaryo-fatura-243,e2e-senaryo-cari-243,e2e-senaryo-banka-rapor-243,e2e-hiz-243-arka-plan,e2e-fatura-243-daha-fazla-yaris,e2e-suzgec-cubugu-yaris,e2e-suzgec-tarih-yazim,e2e-fatura-243-duzen-kaymasi,e2e-gg243-arka-plan-yazma,e2e-gg243-odak-dugme,e2e-gg243-kopyala,e2e-gg243-odak-kalem-sil,e2e-gg243-tumunu-gonder,e2e-gg243-odak-silme-diger,e2e-gg243-banka-kart-aciklama,e2e-gg243-dar2-ekran,e2e-uiux-a-243,e2e-senaryo-defter-243,e2e-uiux-b-243,e2e-sirket-canli-yetki-244,e2e-sema-kapisi-bs7,e2e-senaryo-personel-244,e2e-senaryo-portal-244,e2e-baslarken-244,e2e-senaryo-kayit-tahsilat-244,e2e-senaryo-cari-vade-245,e2e-senaryo-kayit-bag-31e,e2e-senaryo-pil-karti-245,e2e-senaryo-serit-sira-245,e2e-senaryo-ekstre-ayrinti-245,e2e-senaryo-ekstre-ayrinti-247,e2e-senaryo-iade-246,e2e-senaryo-netten-brute-244,e2e-gg244-secilenleri-gonder,e2e-gg244-esmm-gonder,e2e-uiux-244-ux9-ux10,e2e-senaryo-ux18-244,e2e-uiux-ui11-244,e2e-gg244-numara-tarih-onay,e2e-senaryo-maliyet-246,e2e-senaryo-mobil-247,e2e-senaryo-mobil-eslesme-247,e2e-senaryo-mobil-ozet-247,e2e-senaryo-mobil-yazma-247,kahin-mobil-yazma,e2e-senaryo-mobil-tunel-247,e2e-senaryo-whatsapp-ayar-248,e2e-senaryo-whatsapp-donem-248,e2e-senaryo-whatsapp-sablon-248,e2e-senaryo-whatsapp-gonder-248,e2e-senaryo-whatsapp-kvkk-250,e2e-senaryo-mobil-iphone-248,e2e-senaryo-defter-turu-250,e2e-senaryo-duzeltme-kilidi-250,e2e-senaryo-duzeltme-kilidi-tur3-250,e2e-senaryo-c7b-kabul-250,e2e-senaryo-kdv-donemi-250,e2e-senaryo-c7b-tur3-250,e2e-senaryo-c7bt-ayni-ad-250,e2e-senaryo-dkfix-250,e2e-senaryo-izt-250,e2e-senaryo-izt2-250,e2e-senaryo-izt3-250,e2e-senaryo-s223-250,e2e-senaryo-s231-250,e2e-senaryo-izt4-250,e2e-senaryo-donem-kilidi-ilerleme-250,e2e-senaryo-kasa-acilis-uyari-250,e2e-senaryo-acilis-duzeni-250,e2e-senaryo-acilis-olabilir-250,e2e-senaryo-acilis-eslestirme-250,e2e-senaryo-supheli-kuyruk-250,e2e-senaryo-kart-faizi-250,e2e-senaryo-kdv-devreden-251,e2e-senaryo-kdv-zincir-251,e2e-senaryo-kdv-mahsup-sonrasi-251,e2e-senaryo-kdv-kayitsiz-atlama-252,e2e-senaryo-grup-raporu-252,e2e-senaryo-bkt1-cari-252,e2e-senaryo-bkt1-bildirim-252,e2e-tarih-elle-tarama-252,e2e-senaryo-kilit-kural-farki-251,e2e-senaryo-kilit2-bag-izi-251,e2e-senaryo-kilit3-takvim-252,e2e-senaryo-kilit4a-252,e2e-senaryo-kilit4b1-252,e2e-senaryo-kilit4b2-252,e2e-senaryo-kilit4b3-252,e2e-senaryo-d5t2-yenile-252,e2e-senaryo-son-mm1-252,e2e-senaryo-d5t3-001-252,e2e-senaryo-d5t3-bekleme-252,e2e-senaryo-d5t3-b5-252,e2e-senaryo-kta-x-pos-devir-252,e2e-senaryo-ktapos-devir-252,e2e-senaryo-kta2-ileti-252,e2e-senaryo-ktb-sirayla-mahsup-252,e2e-senaryo-ktaiade-iade-devir-252,e2e-senaryo-ui251-gorunum,e2e-senaryo-mi1-251,e2e-senaryo-mi2-251,e2e-senaryo-degersiz-siniri-m2-251,e2e-senaryo-degersiz-iptal-m2t2-251,e2e-senaryo-bkt2-rapor-merkezi-252,e2e-senaryo-bkt2-canli-252,e2e-senaryo-bkt3-canli-yukleme-252,e2e-senaryo-d4a11-rapor-merkezi-252,e2e-tarih-form-tarama-252,e2e-yazma-tarama-256,e2e-senaryo-ana-ekran-256,e2e-senaryo-kutular-256,e2e-senaryo-p3a-devir-253,e2e-senaryo-kilit-iletileri-253,e2e-senaryo-banka-h1-253,e2e-senaryo-g1-kart-253,e2e-senaryo-msux-253,e2e-senaryo-ekran-254,e2e-senaryo-sutun-sirasi-254,e2e-senaryo-wa-resim-254,e2e-senaryo-devir-254,e2e-senaryo-kilit-bekleme-254,e2e-senaryo-devirwa-254,e2e-senaryo-odeme-hatirlatma-254,e2e-senaryo-iki-kart-devir-254,e2e-senaryo-gunluk-255,e2e-senaryo-gider-odemesi-255,e2e-senaryo-alacak-nedeni-255,e2e-senaryo-kucuk-255,e2e-senaryo-mali-tablo-255,e2e-senaryo-onizle-255,e2e-senaryo-fatura-iptal-255,e2e-senaryo-degersiz-kdv-payi-255,e2e-senaryo-kart-kalan-255,e2e-senaryo-mutabakat-yazisi-255,e2e-senaryo-dokunmadan-fatura,e2e-senaryo-dokunmadan-para,e2e-senaryo-dokunmadan-genel
++          --beklenen kahin-defter,kahin-cari,kahin-tutar,kahin-maliyet,kahin-ebelge-model,kahin-ebelge-mutasyon,kahin-ebelge-senaryo,kahin-muhasebe-model,kahin-muhasebe-mutasyon,npm-test-p1-ubuntu-latest-node22,npm-test-p1-ubuntu-latest-node24,npm-test-p1-windows-latest-node22,npm-test-p1-windows-latest-node24,npm-test-p2-ubuntu-latest-node22,npm-test-p2-ubuntu-latest-node24,npm-test-p2-windows-latest-node22,npm-test-p2-windows-latest-node24,e2e-e2e,e2e-senaryo-219,e2e-senaryo-220,e2e-senaryo-220-yedek,e2e-senaryo-221,e2e-senaryo-222,e2e-senaryo-223,e2e-senaryo-224,e2e-senaryo-225,e2e-senaryo-225-uyari,e2e-senaryo-yedeksiz-sil-249,e2e-senaryo-226,e2e-senaryo-iz1-sayfa,e2e-senaryo-iz1-kasa-acilis,e2e-senaryo-banka-210,e2e-senaryo-banka-210b,e2e-senaryo-banka-210-temel,e2e-senaryo-banka-210-eski-satir,e2e-senaryo-banka-220,e2e-senaryo-pos-220,e2e-kilavuz-metin,e2e-senaryo-tahsile-ver-220,e2e-senaryo-k8-230,e2e-senaryo-iz32-230,e2e-senaryo-pos-kart-249,e2e-senaryo-kart-iade-gecmis-250,e2e-senaryo-tyk-tur2a-250,e2e-banka-210-saat,e2e-banka-210-kart-onbellek,e2e-banka-210-daha-fazla,e2e-banka-230-hareket-yaris,e2e-acilis-yanit-yaris,e2e-banka-210-ekran-aciklama,e2e-guncelleme-gercek,e2e-senaryo-supheli-230,e2e-senaryo-iz5-230,e2e-senaryo-entegrator-240,e2e-senaryo-ebelge-242,e2e-senaryo-ebelge-243,e2e-senaryo-form-izolasyon-243,e2e-senaryo-fatura-243,e2e-senaryo-cari-243,e2e-senaryo-banka-rapor-243,e2e-hiz-243-arka-plan,e2e-fatura-243-daha-fazla-yaris,e2e-suzgec-cubugu-yaris,e2e-suzgec-tarih-yazim,e2e-fatura-243-duzen-kaymasi,e2e-gg243-arka-plan-yazma,e2e-gg243-odak-dugme,e2e-gg243-kopyala,e2e-gg243-odak-kalem-sil,e2e-gg243-tumunu-gonder,e2e-gg243-odak-silme-diger,e2e-gg243-banka-kart-aciklama,e2e-gg243-dar2-ekran,e2e-uiux-a-243,e2e-senaryo-defter-243,e2e-uiux-b-243,e2e-sirket-canli-yetki-244,e2e-sema-kapisi-bs7,e2e-senaryo-personel-244,e2e-senaryo-portal-244,e2e-baslarken-244,e2e-senaryo-kayit-tahsilat-244,e2e-senaryo-cari-vade-245,e2e-senaryo-kayit-bag-31e,e2e-senaryo-pil-karti-245,e2e-senaryo-serit-sira-245,e2e-senaryo-ekstre-ayrinti-245,e2e-senaryo-ekstre-ayrinti-247,e2e-senaryo-iade-246,e2e-senaryo-netten-brute-244,e2e-gg244-secilenleri-gonder,e2e-gg244-esmm-gonder,e2e-uiux-244-ux9-ux10,e2e-senaryo-ux18-244,e2e-uiux-ui11-244,e2e-gg244-numara-tarih-onay,e2e-senaryo-maliyet-246,e2e-senaryo-mobil-247,e2e-senaryo-mobil-eslesme-247,e2e-senaryo-mobil-ozet-247,e2e-senaryo-mobil-yazma-247,kahin-mobil-yazma,e2e-senaryo-mobil-tunel-247,e2e-senaryo-whatsapp-ayar-248,e2e-senaryo-whatsapp-donem-248,e2e-senaryo-whatsapp-sablon-248,e2e-senaryo-whatsapp-gonder-248,e2e-senaryo-whatsapp-kvkk-250,e2e-senaryo-mobil-iphone-248,e2e-senaryo-defter-turu-250,e2e-senaryo-duzeltme-kilidi-250,e2e-senaryo-duzeltme-kilidi-tur3-250,e2e-senaryo-c7b-kabul-250,e2e-senaryo-kdv-donemi-250,e2e-senaryo-c7b-tur3-250,e2e-senaryo-c7bt-ayni-ad-250,e2e-senaryo-dkfix-250,e2e-senaryo-izt-250,e2e-senaryo-izt2-250,e2e-senaryo-izt3-250,e2e-senaryo-s223-250,e2e-senaryo-s231-250,e2e-senaryo-izt4-250,e2e-senaryo-donem-kilidi-ilerleme-250,e2e-senaryo-kasa-acilis-uyari-250,e2e-senaryo-acilis-duzeni-250,e2e-senaryo-acilis-olabilir-250,e2e-senaryo-acilis-eslestirme-250,e2e-senaryo-supheli-kuyruk-250,e2e-senaryo-kart-faizi-250,e2e-senaryo-kdv-devreden-251,e2e-senaryo-kdv-zincir-251,e2e-senaryo-kdv-mahsup-sonrasi-251,e2e-senaryo-kdv-kayitsiz-atlama-252,e2e-senaryo-grup-raporu-252,e2e-senaryo-bkt1-cari-252,e2e-senaryo-bkt1-bildirim-252,e2e-tarih-elle-tarama-252,e2e-senaryo-kilit-kural-farki-251,e2e-senaryo-kilit2-bag-izi-251,e2e-senaryo-kilit3-takvim-252,e2e-senaryo-kilit4a-252,e2e-senaryo-kilit4b1-252,e2e-senaryo-kilit4b2-252,e2e-senaryo-kilit4b3-252,e2e-senaryo-d5t2-yenile-252,e2e-senaryo-son-mm1-252,e2e-senaryo-d5t3-001-252,e2e-senaryo-d5t3-bekleme-252,e2e-senaryo-d5t3-b5-252,e2e-senaryo-kta-x-pos-devir-252,e2e-senaryo-ktapos-devir-252,e2e-senaryo-kta2-ileti-252,e2e-senaryo-ktb-sirayla-mahsup-252,e2e-senaryo-ktaiade-iade-devir-252,e2e-senaryo-ui251-gorunum,e2e-senaryo-mi1-251,e2e-senaryo-mi2-251,e2e-senaryo-degersiz-siniri-m2-251,e2e-senaryo-degersiz-iptal-m2t2-251,e2e-senaryo-bkt2-rapor-merkezi-252,e2e-senaryo-bkt2-canli-252,e2e-senaryo-bkt3-canli-yukleme-252,e2e-senaryo-d4a11-rapor-merkezi-252,e2e-tarih-form-tarama-252,e2e-yazma-tarama-256,e2e-senaryo-gecmis-257,e2e-senaryo-ana-ekran-256,e2e-senaryo-kutular-256,e2e-senaryo-p3a-devir-253,e2e-senaryo-kilit-iletileri-253,e2e-senaryo-banka-h1-253,e2e-senaryo-g1-kart-253,e2e-senaryo-msux-253,e2e-senaryo-ekran-254,e2e-senaryo-sutun-sirasi-254,e2e-senaryo-wa-resim-254,e2e-senaryo-devir-254,e2e-senaryo-kilit-bekleme-254,e2e-senaryo-devirwa-254,e2e-senaryo-odeme-hatirlatma-254,e2e-senaryo-iki-kart-devir-254,e2e-senaryo-gunluk-255,e2e-senaryo-gider-odemesi-255,e2e-senaryo-alacak-nedeni-255,e2e-senaryo-kucuk-255,e2e-senaryo-mali-tablo-255,e2e-senaryo-onizle-255,e2e-senaryo-fatura-iptal-255,e2e-senaryo-degersiz-kdv-payi-255,e2e-senaryo-kart-kalan-255,e2e-senaryo-mutabakat-yazisi-255,e2e-senaryo-dokunmadan-fatura,e2e-senaryo-dokunmadan-para,e2e-senaryo-dokunmadan-genel
+           --ayni-sayi npm-test-p1-,npm-test-p2-
+           --atlanan-yok npm-test-
+           --parca npm-test-p:2
+diff --git a/.github/workflows/release.yml b/.github/workflows/release.yml
+index 088d0e711..d24b386f4 100644
+--- a/.github/workflows/release.yml
++++ b/.github/workflows/release.yml
+@@ -144,6 +144,7 @@ jobs:
+       - run: npm run test:senaryo-d4a11-rapor-merkezi-252
+       - run: npm run test:tarih-form-tarama-252
+       - run: npm run test:yazma-tarama-256
++      - run: npm run test:senaryo-gecmis-257
+       - run: npm run test:senaryo-ana-ekran-256
+       - run: npm run test:senaryo-kutular-256
+       - run: npm run test:senaryo-kilit-kural-farki-251
+diff --git a/.github/workflows/uzun-dogrulama.yml b/.github/workflows/uzun-dogrulama.yml
+index 787f38b59..aa6975467 100644
+--- a/.github/workflows/uzun-dogrulama.yml
++++ b/.github/workflows/uzun-dogrulama.yml
+@@ -191,11 +191,33 @@ jobs:
+           path: kanit-cikti/
+           if-no-files-found: warn
+ 
++  ikiz:
++    # 2.5.7 İkiz karşılaştırması (prensip belgesi §2 2c): geri alınan işlem hiç yapılmamış gibi olur; aynı dizi iki müşteride yürür, sonuç kuruşu kuruşuna aynı çıkar.
++    if: (!github.event.repository.private) && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[uzun-dogrulama]'))
++    name: İkiz karşılaştırması (tohum 3 × 1.000 dizi)
++    runs-on: ubuntu-latest
++    timeout-minutes: 60
++    steps:
++      - uses: actions/checkout@v4
++      - uses: actions/setup-node@v4
++        with:
++          node-version: 24
++          cache: npm
++      - run: npm ci
++      - name: İkiz (kanıt kaydıyla)
++        run: node tools/kanit.mjs kos ikiz-tohum3-1000 --sure 50 -- npm run test:ikiz -- --tohum 3 --adet 1000
++      - uses: actions/upload-artifact@v4
++        if: always()
++        with:
++          name: kanit-ikiz
++          path: kanit-cikti/
++          if-no-files-found: warn
++
+   kapi:
+     if: always() && (!github.event.repository.private) && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[uzun-dogrulama]'))
+     name: Uzun Doğrulama Kapısı
+     runs-on: ubuntu-latest
+-    needs: [mutabakat, mutabakat_uzun, guvenilirlik, kahin_ebelge, kahin_cari, kahin_tutar]
++    needs: [mutabakat, mutabakat_uzun, guvenilirlik, kahin_ebelge, kahin_cari, kahin_tutar, ikiz]
+     steps:
+       - uses: actions/checkout@v4
+       - uses: actions/setup-node@v4
+@@ -211,4 +233,4 @@ jobs:
+           NEEDS_JSON: ${{ toJSON(needs) }}
+         run: >-
+           node tools/kanit.mjs kapi kanit --commit "$GITHUB_SHA"
+-          --beklenen kahin-ebelge-tohum1-5-islem300,kahin-cari-tohum1-30-islem120,kahin-tutar-tohum1-20-adet200,mutabakat-uzun-10000,mutabakat-ubuntu-latest-tohum1,mutabakat-ubuntu-latest-tohum2,mutabakat-ubuntu-latest-tohum3,mutabakat-ubuntu-latest-tohum4,mutabakat-ubuntu-latest-tohum5,mutabakat-ubuntu-latest-tohum6,mutabakat-ubuntu-latest-tohum7,mutabakat-ubuntu-latest-tohum8,mutabakat-ubuntu-latest-tohum9,mutabakat-ubuntu-latest-tohum10,mutabakat-windows-latest-tohum1,guvenilirlik-ubuntu-latest-bos-tohum1,guvenilirlik-ubuntu-latest-bos-tohum2,guvenilirlik-ubuntu-latest-bos-tohum3,guvenilirlik-ubuntu-latest-bos-tohum4,guvenilirlik-ubuntu-latest-bos-tohum5,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum1,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum2,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum3,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum4,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum5,guvenilirlik-windows-latest-bos-tohum1
++          --beklenen ikiz-tohum3-1000,kahin-ebelge-tohum1-5-islem300,kahin-cari-tohum1-30-islem120,kahin-tutar-tohum1-20-adet200,mutabakat-uzun-10000,mutabakat-ubuntu-latest-tohum1,mutabakat-ubuntu-latest-tohum2,mutabakat-ubuntu-latest-tohum3,mutabakat-ubuntu-latest-tohum4,mutabakat-ubuntu-latest-tohum5,mutabakat-ubuntu-latest-tohum6,mutabakat-ubuntu-latest-tohum7,mutabakat-ubuntu-latest-tohum8,mutabakat-ubuntu-latest-tohum9,mutabakat-ubuntu-latest-tohum10,mutabakat-windows-latest-tohum1,guvenilirlik-ubuntu-latest-bos-tohum1,guvenilirlik-ubuntu-latest-bos-tohum2,guvenilirlik-ubuntu-latest-bos-tohum3,guvenilirlik-ubuntu-latest-bos-tohum4,guvenilirlik-ubuntu-latest-bos-tohum5,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum1,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum2,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum3,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum4,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum5,guvenilirlik-windows-latest-bos-tohum1
+diff --git a/test/ci-kapi-listesi.test.mjs b/test/ci-kapi-listesi.test.mjs
+index 42787da6d..78a8bc040 100644
+--- a/test/ci-kapi-listesi.test.mjs
++++ b/test/ci-kapi-listesi.test.mjs
+@@ -155,7 +155,7 @@ describe("Uzun Doğrulama Kapısı — beklenen liste ↔ matris", () => {
+     }));
+   };
+   it("mutabakat ve güvenilirlik matrislerinin her kaydı kapıda bekleniyor, fazlası yok; plan alt sınırı karşılanıyor", () => {
+-    const ran = new Set([...namesOf("mutabakat"), ...namesOf("mutabakat_uzun"), ...namesOf("guvenilirlik"), ...namesOf("kahin_ebelge"), ...namesOf("kahin_cari"), ...namesOf("kahin_tutar")]);
++    const ran = new Set([...namesOf("mutabakat"), ...namesOf("mutabakat_uzun"), ...namesOf("guvenilirlik"), ...namesOf("kahin_ebelge"), ...namesOf("kahin_cari"), ...namesOf("kahin_tutar"), ...namesOf("ikiz")]);
+     const expected = new Set((uzun.match(/--beklenen (\S+)/)?.[1] || "").split(","));
+     assert.deepEqual([...ran].filter(name => !expected.has(name)), [], "koşuyor ama kapı beklemiyor");
+     assert.deepEqual([...expected].filter(name => !ran.has(name)), [], "kapı bekliyor ama koşmuyor");
+@@ -166,10 +166,12 @@ describe("Uzun Doğrulama Kapısı — beklenen liste ↔ matris", () => {
+     // Hesabın eşzamanlı iş sınırı (Free: 20) normal CI ile paylaşılır: uzun koşular en çok 6 + 6 iş.
+     for (const job of ["mutabakat", "guvenilirlik"]) assert.match(blockOf(job), /\n {6}max-parallel: [1-6]\n/, `${job}: max-parallel en çok 6`);
+     // Maliyet güvencesi: depo özel yapılırsa (dakikalar ücretli) uzun işler hiç başlamaz.
+-    for (const job of ["mutabakat", "mutabakat_uzun", "guvenilirlik", "kahin_ebelge", "kahin_cari", "kahin_tutar", "kapi"]) assert.match(blockOf(job), /\n {4}if: .*\(!github\.event\.repository\.private\)/, `${job}: yalnız herkese açık depoda`);
++    for (const job of ["mutabakat", "mutabakat_uzun", "guvenilirlik", "kahin_ebelge", "kahin_cari", "kahin_tutar", "ikiz", "kapi"]) assert.match(blockOf(job), /\n {4}if: .*\(!github\.event\.repository\.private\)/, `${job}: yalnız herkese açık depoda`);
+     // Tek sıralı uzun mutabakat (kullanıcı önerisi + baş mimar kararı 10.10.2026): 10.000 işlem, her işlemde doğrulama, kapıda bekleniyor.
+     assert.match(blockOf("mutabakat_uzun"), /--islem 10000 --tohum \d+ --tohumlar 1\n/);
+     assert.ok(expected.has("mutabakat-uzun-10000"));
++    // İkiz karşılaştırması (prensip belgesi §2 2c (1)): son adayda en az 1.000 dizi.
++    assert.match(blockOf("ikiz"), /--adet 1000\n/);
+   });
+ });
+ 
+@@ -189,7 +191,6 @@ const CI_DISI_ARAYUZ = [
+   "test:senaryo", "test:senaryo-rapor", "test:senaryo-taslak",
+   "test:senaryo-210", "test:senaryo-211", "test:senaryo-212", "test:senaryo-213", "test:senaryo-214", "test:senaryo-215", "test:senaryo-216",
+   "test:senaryo-217", "test:senaryo-218", "test:senaryo-whatsapp",
+-  "test:senaryo-gecmis-257", // 2.5.7 K1: iş akışı dosyaları bu pakette değişmez; ci.yml / release.yml adımı eklenince bu satır silinir (aşağıdaki "bayat" denetimi hatırlatır).
+ ];
+ 
+ describe("İş akışı betikleri ve dosyaları var; arayüz senaryosu CI'den sessizce düşmez (2.5.3 B 182 / B 190)", () => {
+diff --git a/test/e2e/ana-ekran-sayim.mjs b/test/e2e/ana-ekran-sayim.mjs
+index 00aaf0a5f..a77644650 100644
+--- a/test/e2e/ana-ekran-sayim.mjs
++++ b/test/e2e/ana-ekran-sayim.mjs
+@@ -19,6 +19,7 @@ import { createRequire } from "node:module";
+ import { tmpdir } from "node:os";
+ import path from "node:path";
+ import { fileURLToPath, pathToFileURL } from "node:url";
++import { withRealDate } from "../fixtures/gercek-saat.mjs";
+ 
+ process.env.TZ = "Europe/Istanbul";
+ process.env.HUKUK_LICENSE_URL = "http://127.0.0.1:9";
+@@ -152,8 +153,8 @@ async function sayfaAc(tarayici, yan, { rol = "yonetici", adres = "/", an = AN,
+   const s = await baglam.newPage();
+   s.setDefaultTimeout(10000);
+   await s.addInitScript(sayfaKitapligi);
+-  await s.clock.install({ time: Date.parse(an) });
+-  await s.clock.setFixedTime(Date.parse(an));
++  await withRealDate(() => s.clock.install({ time: Date.parse(an) }));
++  await withRealDate(() => s.clock.setFixedTime(Date.parse(an)));
+   const iz = { istekler: [], acik: 0, son: Date.now(), hatalar: [], tut: false, acilan: [] };
+   await baglam.route(u => !String(u).startsWith(yan.taban), r => { iz.istekler.push({ satir: `DIŞ ${r.request().method()} ${new URL(r.request().url()).origin}${new URL(r.request().url()).pathname}`, kod: "gitmedi" }); return r.abort(); });
+   await baglam.route(`${yan.taban}/api/**`, r => {
+diff --git a/test/e2e/senaryo-d5-devir-252.mjs b/test/e2e/senaryo-d5-devir-252.mjs
+index b7e90d270..d5c183f12 100644
+--- a/test/e2e/senaryo-d5-devir-252.mjs
++++ b/test/e2e/senaryo-d5-devir-252.mjs
+@@ -24,6 +24,7 @@ import path from "node:path";
+ import { fileURLToPath, pathToFileURL } from "node:url";
+ import { chromium } from "playwright";
+ import { pdfText, xlsxSheets } from "../banka-210-ortak.mjs";
++import { withRealDate } from "../fixtures/gercek-saat.mjs";
+ 
+ process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+ const HERE = path.dirname(fileURLToPath(import.meta.url));
+@@ -70,7 +71,7 @@ const livePath = () => app.config.dbPath;
+ const browser = await chromium.launch({ env: { ...process.env, LANG: "tr_TR.UTF-8" } });
+ const newContext = async () => {
+   const context = await browser.newContext({ viewport: { width: 1366, height: 960 }, locale: "tr-TR", deviceScaleFactor: 1 });
+-  await context.clock.setFixedTime(new Date(NOW_ISO));
++  await withRealDate(() => context.clock.setFixedTime(new Date(NOW_ISO)));
+   await context.addInitScript(() => {
+     document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" })));
+   });
+diff --git a/test/e2e/senaryo-d5-devirsiz-dom-252.mjs b/test/e2e/senaryo-d5-devirsiz-dom-252.mjs
+index 4d87287b1..fb66d635d 100644
+--- a/test/e2e/senaryo-d5-devirsiz-dom-252.mjs
++++ b/test/e2e/senaryo-d5-devirsiz-dom-252.mjs
+@@ -12,6 +12,7 @@ import { tmpdir } from "node:os";
+ import path from "node:path";
+ import { fileURLToPath, pathToFileURL } from "node:url";
+ import { chromium } from "playwright";
++import { withRealDate } from "../fixtures/gercek-saat.mjs";
+ 
+ process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+ const HERE = path.dirname(fileURLToPath(import.meta.url));
+@@ -33,7 +34,7 @@ const { port } = await app.listen(0, "127.0.0.1");
+ const BASE = `http://127.0.0.1:${port}`;
+ const browser = await chromium.launch({ env: { ...process.env, LANG: "tr_TR.UTF-8" } });
+ const context = await browser.newContext({ viewport: { width: 1366, height: 960 }, locale: "tr-TR", deviceScaleFactor: 1 });
+-await context.clock.setFixedTime(new Date(NOW_ISO));
++await withRealDate(() => context.clock.setFixedTime(new Date(NOW_ISO)));
+ await context.addInitScript(() => {
+   document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" })));
+ });
+diff --git a/test/e2e/senaryo-d5-v251-devir-252.mjs b/test/e2e/senaryo-d5-v251-devir-252.mjs
+index a6a68deb2..ffb7e1760 100644
+--- a/test/e2e/senaryo-d5-v251-devir-252.mjs
++++ b/test/e2e/senaryo-d5-v251-devir-252.mjs
+@@ -16,6 +16,7 @@ import { tmpdir } from "node:os";
+ import path from "node:path";
+ import { fileURLToPath, pathToFileURL } from "node:url";
+ import { chromium } from "playwright";
++import { withRealDate } from "../fixtures/gercek-saat.mjs";
+ 
+ process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+ const HERE = path.dirname(fileURLToPath(import.meta.url));
+@@ -61,7 +62,7 @@ const ok = (cond, label) => {
+ };
+ const browser = await chromium.launch({ env: { ...process.env, LANG: "tr_TR.UTF-8" } });
+ const context = await browser.newContext({ viewport: { width: 1366, height: 960 }, locale: "tr-TR", deviceScaleFactor: 1 });
+-await context.clock.setFixedTime(new Date(NOW_ISO));
++await withRealDate(() => context.clock.setFixedTime(new Date(NOW_ISO)));
+ await context.addInitScript(() => {
+   document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" })));
+ });
+diff --git a/test/e2e/senaryo-d5t2-devirsiz.mjs b/test/e2e/senaryo-d5t2-devirsiz.mjs
+index db0837311..7b6a3f253 100644
+--- a/test/e2e/senaryo-d5t2-devirsiz.mjs
++++ b/test/e2e/senaryo-d5t2-devirsiz.mjs
+@@ -12,6 +12,7 @@ import { tmpdir } from "node:os";
+ import path from "node:path";
+ import { fileURLToPath, pathToFileURL } from "node:url";
+ import { chromium } from "playwright";
++import { withRealDate } from "../fixtures/gercek-saat.mjs";
+ 
+ process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+ const HERE = path.dirname(fileURLToPath(import.meta.url));
+@@ -63,7 +64,7 @@ async function login(context, port, user, pass) {
+ }
+ const newContext = async () => {
+   const context = await browser.newContext({ viewport: { width: 1366, height: 960 }, locale: "tr-TR", deviceScaleFactor: 1 });
+-  await context.clock.setFixedTime(new Date(NOW_ISO));
++  await withRealDate(() => context.clock.setFixedTime(new Date(NOW_ISO)));
+   return context;
+ };
+ // Bekleyen istek kalmayınca (0,6 sn sessizlik) ekran oturmuş sayılır.
+diff --git a/test/e2e/senaryo-d5t2-v251.mjs b/test/e2e/senaryo-d5t2-v251.mjs
+index 4db1de427..4b1701840 100644
+--- a/test/e2e/senaryo-d5t2-v251.mjs
++++ b/test/e2e/senaryo-d5t2-v251.mjs
+@@ -17,6 +17,7 @@ import { tmpdir } from "node:os";
+ import path from "node:path";
+ import { fileURLToPath, pathToFileURL } from "node:url";
+ import { chromium } from "playwright";
++import { withRealDate } from "../fixtures/gercek-saat.mjs";
+ 
+ process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+ const HERE = path.dirname(fileURLToPath(import.meta.url));
+@@ -66,7 +67,7 @@ const ok = (cond, label) => {
+ };
+ const browser = await chromium.launch({ env: { ...process.env, LANG: "tr_TR.UTF-8" } });
+ const context = await browser.newContext({ viewport: { width: 1366, height: 960 }, locale: "tr-TR", deviceScaleFactor: 1 });
+-await context.clock.setFixedTime(new Date(NOW_ISO));
++await withRealDate(() => context.clock.setFixedTime(new Date(NOW_ISO)));
+ await context.addInitScript(() => {
+   document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" })));
+ });
+diff --git a/test/e2e/senaryo-d5t2-yenile.mjs b/test/e2e/senaryo-d5t2-yenile.mjs
+index bb843e439..c0ecb8ffa 100644
+--- a/test/e2e/senaryo-d5t2-yenile.mjs
++++ b/test/e2e/senaryo-d5t2-yenile.mjs
+@@ -26,6 +26,7 @@ import path from "node:path";
+ import { fileURLToPath, pathToFileURL } from "node:url";
+ import { chromium } from "playwright";
+ import { sayfaKutusunuAc } from "./ana-ekran-yardimci.mjs";
++import { withRealDate } from "../fixtures/gercek-saat.mjs";
+ 
+ process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+ const HERE = path.dirname(fileURLToPath(import.meta.url));
+@@ -67,7 +68,7 @@ const BASE = `http://127.0.0.1:${port}`;
+ const browser = await chromium.launch({ env: { ...process.env, LANG: "tr_TR.UTF-8" } });
+ const newContext = async () => {
+   const context = await browser.newContext({ viewport: { width: 1366, height: 960 }, locale: "tr-TR", deviceScaleFactor: 1 });
+-  await context.clock.setFixedTime(new Date(NOW_ISO));
++  await withRealDate(() => context.clock.setFixedTime(new Date(NOW_ISO)));
+   await context.addInitScript(() => {
+     document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" })));
+   });
+diff --git a/test/e2e/senaryo-d5t3-001.mjs b/test/e2e/senaryo-d5t3-001.mjs
+index 344964e79..30c99fdf3 100644
+--- a/test/e2e/senaryo-d5t3-001.mjs
++++ b/test/e2e/senaryo-d5t3-001.mjs
+@@ -23,6 +23,7 @@ import { tmpdir } from "node:os";
+ import path from "node:path";
+ import { fileURLToPath, pathToFileURL } from "node:url";
+ import { chromium } from "playwright";
++import { withRealDate } from "../fixtures/gercek-saat.mjs";
+ 
+ process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+ const HERE = path.dirname(fileURLToPath(import.meta.url));
+@@ -80,7 +81,7 @@ const BASE = `http://127.0.0.1:${port}`;
+ const browser = await chromium.launch({ env: { ...process.env, LANG: "tr_TR.UTF-8" } });
+ const newContext = async () => {
+   const context = await browser.newContext({ viewport: { width: 1366, height: 960 }, locale: "tr-TR", deviceScaleFactor: 1 });
+-  await context.clock.setFixedTime(new Date(NOW_ISO));
++  await withRealDate(() => context.clock.setFixedTime(new Date(NOW_ISO)));
+   await context.addInitScript(() => {
+     document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" })));
+   });
+diff --git a/test/e2e/senaryo-d5t3-b5.mjs b/test/e2e/senaryo-d5t3-b5.mjs
+index 2035e779e..14aa544db 100644
+--- a/test/e2e/senaryo-d5t3-b5.mjs
++++ b/test/e2e/senaryo-d5t3-b5.mjs
+@@ -17,6 +17,7 @@ import { tmpdir } from "node:os";
+ import path from "node:path";
+ import { fileURLToPath, pathToFileURL } from "node:url";
+ import { chromium } from "playwright";
++import { withRealDate } from "../fixtures/gercek-saat.mjs";
+ 
+ process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+ const HERE = path.dirname(fileURLToPath(import.meta.url));
+@@ -55,7 +56,7 @@ async function kur(nowIso, tag) {
+   apps.push(app);
+   const { port } = await app.listen(0, "127.0.0.1");
+   const context = await browser.newContext({ viewport: { width: 1366, height: 960 }, locale: "tr-TR", deviceScaleFactor: 1 });
+-  await context.clock.setFixedTime(new Date(nowIso));
++  await withRealDate(() => context.clock.setFixedTime(new Date(nowIso)));
+   await context.addInitScript(() => {
+     document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" })));
+   });
+diff --git a/test/e2e/senaryo-d5t3-bekleme.mjs b/test/e2e/senaryo-d5t3-bekleme.mjs
+index 6aee8a297..9c8a9a2e1 100644
+--- a/test/e2e/senaryo-d5t3-bekleme.mjs
++++ b/test/e2e/senaryo-d5t3-bekleme.mjs
+@@ -17,6 +17,7 @@ import { tmpdir } from "node:os";
+ import path from "node:path";
+ import { fileURLToPath, pathToFileURL } from "node:url";
+ import { chromium } from "playwright";
++import { withRealDate } from "../fixtures/gercek-saat.mjs";
+ 
+ process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+ const HERE = path.dirname(fileURLToPath(import.meta.url));
+@@ -55,7 +56,7 @@ await open();
+ const BASE = `http://127.0.0.1:${port}`;
+ const browser = await chromium.launch({ env: { ...process.env, LANG: "tr_TR.UTF-8" } });
+ const context = await browser.newContext({ viewport: { width: 1366, height: 960 }, locale: "tr-TR", deviceScaleFactor: 1 });
+-await context.clock.setFixedTime(new Date(NOW_ISO));
++await withRealDate(() => context.clock.setFixedTime(new Date(NOW_ISO)));
+ await context.addInitScript(() => {
+   document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" })));
+ });
+diff --git a/test/e2e/senaryo-d5t3-v251.mjs b/test/e2e/senaryo-d5t3-v251.mjs
+index ea812e901..25e36c086 100644
+--- a/test/e2e/senaryo-d5t3-v251.mjs
++++ b/test/e2e/senaryo-d5t3-v251.mjs
+@@ -17,6 +17,7 @@ import { tmpdir } from "node:os";
+ import path from "node:path";
+ import { fileURLToPath, pathToFileURL } from "node:url";
+ import { chromium } from "playwright";
++import { withRealDate } from "../fixtures/gercek-saat.mjs";
+ 
+ process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+ const HERE = path.dirname(fileURLToPath(import.meta.url));
+@@ -73,7 +74,7 @@ const ok = (cond, label) => {
+ };
+ const browser = await chromium.launch({ env: { ...process.env, LANG: "tr_TR.UTF-8" } });
+ const context = await browser.newContext({ viewport: { width: 1366, height: 960 }, locale: "tr-TR", deviceScaleFactor: 1 });
+-await context.clock.setFixedTime(new Date(NOW_ISO));
++await withRealDate(() => context.clock.setFixedTime(new Date(NOW_ISO)));
+ await context.addInitScript(() => {
+   document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" })));
+ });
+diff --git a/test/e2e/senaryo-devir-254.mjs b/test/e2e/senaryo-devir-254.mjs
+index 5c9f96d7f..9f7463318 100644
+--- a/test/e2e/senaryo-devir-254.mjs
++++ b/test/e2e/senaryo-devir-254.mjs
+@@ -12,6 +12,7 @@ import { tmpdir } from "node:os";
+ import path from "node:path";
+ import { fileURLToPath, pathToFileURL } from "node:url";
+ import { chromium } from "playwright";
++import { withRealDate } from "../fixtures/gercek-saat.mjs";
+ 
+ process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+ const HERE = path.dirname(fileURLToPath(import.meta.url));
+@@ -54,7 +55,7 @@ await ac();
+ const BASE = `http://127.0.0.1:${port}`;
+ const browser = await chromium.launch({ env: { ...process.env, LANG: "tr_TR.UTF-8" } });
+ const context = await browser.newContext({ viewport: { width: 1366, height: 960 }, locale: "tr-TR", deviceScaleFactor: 1 });
+-await context.clock.setFixedTime(new Date(NOW_ISO));
++await withRealDate(() => context.clock.setFixedTime(new Date(NOW_ISO)));
+ await context.addInitScript(() => {
+   document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" })));
+ });
+@@ -272,7 +273,7 @@ try {
+   for (const item of acilan) await item.close();
+   await yonetim.close();
+   const ctxP = await browser.newContext({ viewport: { width: 1366, height: 960 }, locale: "tr-TR" });
+-  await ctxP.clock.setFixedTime(new Date(NOW_ISO));
++  await withRealDate(() => ctxP.clock.setFixedTime(new Date(NOW_ISO)));
+   const personel = await ctxP.newPage();
+   await giris(personel, "personel1", "Personel-Kisi-2026!");
+   await personel.waitForFunction(() => window.HOF?.user, null, { timeout: 60000 });
+diff --git a/test/e2e/senaryo-devirwa-254.mjs b/test/e2e/senaryo-devirwa-254.mjs
+index 47da56772..23f4f1b4d 100644
+--- a/test/e2e/senaryo-devirwa-254.mjs
++++ b/test/e2e/senaryo-devirwa-254.mjs
+@@ -12,6 +12,7 @@ import { ADMIN_PASSWORD } from "../helpers.mjs";
+ import { apiOf } from "../banka-210-ortak.mjs";
+ import { NOW, basicScenario } from "../fixtures/devir-d4b2-ortak.mjs";
+ import { PNID, TOKEN, URLS, WABA, startWa } from "../whatsapp-248-ortak.mjs";
++import { withRealDate } from "../fixtures/gercek-saat.mjs";
+ 
+ process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+ const OUT = process.env.EKRAN_DIR || path.join(path.dirname(fileURLToPath(import.meta.url)), "artifacts", "senaryo-devirwa-254");
+@@ -52,7 +53,7 @@ try {
+   await must("sınır 1", ctx.api.put(u(URLS.sending), { dailyCap: 1 }));
+ 
+   const context = await browser.newContext({ viewport: { width: 1366, height: 960 }, locale: "tr-TR" });
+-  await context.clock.setFixedTime(new Date(NOW.time));
++  await withRealDate(() => context.clock.setFixedTime(new Date(NOW.time)));
+   // Program dışına istek YOK (Meta, wa.me …): çıkmaya çalışan istek kesilir ve sayılır.
+   const external = [];
+   await context.route(url => !["127.0.0.1", "localhost"].includes(url.hostname), route => (external.push(route.request().url()), route.abort()));
+diff --git a/test/e2e/senaryo-g1-kart-253.mjs b/test/e2e/senaryo-g1-kart-253.mjs
+index af8195d84..a5fc0aec4 100644
+--- a/test/e2e/senaryo-g1-kart-253.mjs
++++ b/test/e2e/senaryo-g1-kart-253.mjs
+@@ -32,6 +32,7 @@ import fs from "node:fs";
+ import path from "node:path";
+ import { fileURLToPath, pathToFileURL } from "node:url";
+ import { chromium } from "playwright";
++import { withRealDate } from "../fixtures/gercek-saat.mjs";
+ 
+ process.env.HUKUK_LICENSE_URL = "http://127.0.0.1:9";
+ const HERE = path.dirname(fileURLToPath(import.meta.url));
+@@ -430,7 +431,8 @@ try {
+   for (const c of [e.e7, e.kayit, e.tek]) await must("iade", apiE.post("/api/workspace/invoices", { kind: "sale_return", accountId: c.C, originalId: c.F, issueDate: "2027-01-10", lines: [{ originLineId: c.lineId, qty: 1 }], payment: {}, force: true, cashForce: true }));
+   const contextE = await openPage(ctxE.server);
+   // Süreç saati kaydırıldığından (surec-saati-sabah) akan sayfa saati sunucunun gününden ileri gidebilir; formun Tarih'i bugünü okur → sayfa sunucunun anına sabitlenir.
+-  await page.clock.setFixedTime(ctxE.server.clock.ms());
++  const sayfaAni = ctxE.server.clock.ms(); // süreç saatiyle okunur, sayfaya gerçek Date ile yazılır
++  await withRealDate(() => page.clock.setFixedTime(sayfaAni));
+   const secenekler = () => page.$$eval(`${TOP} .hof-form select[name="itemId"] option`, list => list.slice(1).map(option => option.textContent.replace(/\s+/g, " ").trim()));
+   const acikForm = async () => {
+     await page.waitForSelector(`${TOP} .hof-form select[name="itemId"]`, { timeout: 15000 });
+diff --git a/test/e2e/senaryo-grup-raporu-252.mjs b/test/e2e/senaryo-grup-raporu-252.mjs
+index bcb83d56e..e6d810d33 100644
+--- a/test/e2e/senaryo-grup-raporu-252.mjs
++++ b/test/e2e/senaryo-grup-raporu-252.mjs
+@@ -16,6 +16,7 @@ import { tmpdir } from "node:os";
+ import path from "node:path";
+ import { fileURLToPath, pathToFileURL } from "node:url";
+ import { chromium } from "playwright";
++import { withRealDate } from "../fixtures/gercek-saat.mjs";
+ 
+ process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+ const HERE = path.dirname(fileURLToPath(import.meta.url));
+@@ -385,7 +386,8 @@ try {
+   const clockPage = await context.newPage();
+   clockPage.setDefaultTimeout(15000);
+   clockPage.on("pageerror", error => errors.push(`pageerror (saat sayfası) ${error.message}`));
+-  await clockPage.clock.install({ time: Date.now() });
++  const sayfaAni = Date.now(); // süreç saatiyle okunur, sayfaya gerçek Date ile yazılır
++  await withRealDate(() => clockPage.clock.install({ time: sayfaAni }));
+   await clockPage.goto(`${BASE}/`, { waitUntil: "load" });
+   await clockPage.waitForSelector(".dynamic-table tbody tr", { timeout: 20000 });
+   await clockPage.click('.hof-side-item[data-action="analytics"]');
+@@ -395,7 +397,7 @@ try {
+   await clockPage.waitForFunction(sel => document.querySelector(`${sel} [data-report="cari-tahsilat"]`)?.classList.contains("is-on"), RC);
+   for (const [day, from, to, why] of CASES) {
+     const [y, m, d] = day.split("-").map(Number);
+-    await clockPage.clock.setFixedTime(new Date(y, m - 1, d, 10, 0, 0));
++    await withRealDate(() => clockPage.clock.setFixedTime(new Date(y, m - 1, d, 10, 0, 0)));
+     const got = await weekBoxes(clockPage);
+     ok(got[0] === from && got[1] === to, `M10 ${why}: ${day} → ${got.join(" – ")} (beklenen ${from} – ${to})`);
+   }
+diff --git a/test/e2e/senaryo-iki-kart-devir-254.mjs b/test/e2e/senaryo-iki-kart-devir-254.mjs
+index e30fdba6c..f253419e8 100644
+--- a/test/e2e/senaryo-iki-kart-devir-254.mjs
++++ b/test/e2e/senaryo-iki-kart-devir-254.mjs
+@@ -13,6 +13,7 @@ import { boot } from "../banka-210-ortak.mjs";
+ import { ROOT, readAll, restart, takas } from "../fixtures/devir-d4b2-ortak.mjs";
+ import { islemler, saat } from "../fixtures/para-254-ortak.mjs";
+ import { ADMIN_PASSWORD } from "../helpers.mjs";
++import { withRealDate } from "../fixtures/gercek-saat.mjs";
+ 
+ process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+ const OUT = process.env.EKRAN_DIR || path.join(path.dirname(fileURLToPath(import.meta.url)), "artifacts", "senaryo-iki-kart-devir-254");
+@@ -43,7 +44,8 @@ async function yuru(devirli) {
+   let side = await boot({ now: s.now });
+   const context = await browser.newContext({ viewport: { width: 1366, height: 960 }, locale: "tr-TR", deviceScaleFactor: 1 });
+   try {
+-    await context.clock.setFixedTime(s.now());
++    const an = s.now(); // süreç saatiyle okunur, sayfaya gerçek Date ile yazılır
++    await withRealDate(() => context.clock.setFixedTime(an));
+     await context.addInitScript(() => {
+       document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" })));
+     });
+@@ -87,7 +89,8 @@ async function yuru(devirli) {
+     }
+     s.gun("2027-01-20");
+     await side.api.post("/api/workspace/bank/setup/dismiss", {});
+-    await context.clock.setFixedTime(s.now());
++    const yeniAn = s.now(); // süreç saatiyle okunur, sayfaya gerçek Date ile yazılır
++    await withRealDate(() => context.clock.setFixedTime(yeniAn));
+     await gir();
+     await page.waitForSelector("#hof-sidecard", { timeout: 60000 });
+     await page.waitForFunction(() => window.HOF?.accounts?.open && window.HOF?.plans?.open);
+diff --git a/test/e2e/senaryo-kilit-bekleme-254.mjs b/test/e2e/senaryo-kilit-bekleme-254.mjs
+index 297f0daf7..00b2c9191 100644
+--- a/test/e2e/senaryo-kilit-bekleme-254.mjs
++++ b/test/e2e/senaryo-kilit-bekleme-254.mjs
+@@ -11,6 +11,7 @@ import { tmpdir } from "node:os";
+ import path from "node:path";
+ import { fileURLToPath, pathToFileURL } from "node:url";
+ import { chromium } from "playwright";
++import { withRealDate } from "../fixtures/gercek-saat.mjs";
+ 
+ process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+ const HERE = path.dirname(fileURLToPath(import.meta.url));
+@@ -31,7 +32,7 @@ const { port } = await app.listen(0, "127.0.0.1");
+ const BASE = `http://127.0.0.1:${port}`;
+ const browser = await chromium.launch({ env: { ...process.env, LANG: "tr_TR.UTF-8" } });
+ const context = await browser.newContext({ viewport: { width: 1366, height: 960 }, locale: "tr-TR", deviceScaleFactor: 1 });
+-await context.clock.setFixedTime(new Date(NOW_ISO));
++await withRealDate(() => context.clock.setFixedTime(new Date(NOW_ISO)));
+ await context.addInitScript(() => {
+   document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" })));
+ });
+diff --git a/test/e2e/senaryo-kta-x-pos-devir-252.mjs b/test/e2e/senaryo-kta-x-pos-devir-252.mjs
+index 1b472c7aa..22c3c845b 100644
+--- a/test/e2e/senaryo-kta-x-pos-devir-252.mjs
++++ b/test/e2e/senaryo-kta-x-pos-devir-252.mjs
+@@ -15,6 +15,7 @@ import { tmpdir } from "node:os";
+ import path from "node:path";
+ import { fileURLToPath, pathToFileURL } from "node:url";
+ import { chromium } from "playwright";
++import { withRealDate } from "../fixtures/gercek-saat.mjs";
+ 
+ process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+ const HERE = path.dirname(fileURLToPath(import.meta.url));
+@@ -61,10 +62,10 @@ page.setDefaultTimeout(20000);
+ /** Sunucu ve tarayıcı saati birlikte (sabit). */
+ const setClock = async iso => {
+   app.config.now.set(iso);
+-  await page.clock.setFixedTime(new Date(iso));
++  await withRealDate(() => page.clock.setFixedTime(new Date(iso)));
+ };
+-await page.clock.install({ time: new Date(options.now.time) });
+-await page.clock.setFixedTime(new Date(options.now.time));
++await withRealDate(() => page.clock.install({ time: new Date(options.now.time) }));
++await withRealDate(() => page.clock.setFixedTime(new Date(options.now.time)));
+ const MODAL = ".hof-modal-backdrop.is-visible";
+ const TOP = `${MODAL}:nth-last-child(1 of ${MODAL})`;
+ const bankWin = ".hof-bank-modal";
+@@ -197,7 +198,7 @@ try {
+   await shot("04-devir-tamam");
+ 
+   // ---------- Yeni yıl: Banka › POS ----------
+-  await page.clock.setFixedTime(new Date(DEVIR_ISO));
++  await withRealDate(() => page.clock.setFixedTime(new Date(DEVIR_ISO)));
+   const traces = Number(app.store.get("SELECT COUNT(*) AS n FROM account_entries WHERE devir_role = 'pos'").n);
+   ok(traces === 2, `veri tabanı: yeni yılda 2 POS izi satırı (devir_role 'pos') — ${traces}`);
+   const jan = await must("Ocak mizanı", api("GET", "/api/workspace/ledger?from=2027-01-01&to=2027-01-31"));
+diff --git a/test/e2e/senaryo-kta2-ileti-252.mjs b/test/e2e/senaryo-kta2-ileti-252.mjs
+index 3b7da22f3..ba1567734 100644
+--- a/test/e2e/senaryo-kta2-ileti-252.mjs
++++ b/test/e2e/senaryo-kta2-ileti-252.mjs
+@@ -17,6 +17,7 @@ import path from "node:path";
+ import { DatabaseSync } from "node:sqlite";
+ import { fileURLToPath, pathToFileURL } from "node:url";
+ import { chromium } from "playwright";
++import { withRealDate } from "../fixtures/gercek-saat.mjs";
+ 
+ process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+ const HERE = path.dirname(fileURLToPath(import.meta.url));
+@@ -62,7 +63,7 @@ const readDb = (sql, ...args) => {
+ 
+ const browser = await chromium.launch({ env: { ...process.env, LANG: "tr_TR.UTF-8" } });
+ const context = await browser.newContext({ viewport: { width: 1366, height: 960 }, locale: "tr-TR", deviceScaleFactor: 1 });
+-await context.clock.setFixedTime(new Date(NOW_ISO));
++await withRealDate(() => context.clock.setFixedTime(new Date(NOW_ISO)));
+ await context.addInitScript(() => {
+   document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" })));
+ });
+diff --git a/test/e2e/senaryo-ktaiade-iade-devir-252.mjs b/test/e2e/senaryo-ktaiade-iade-devir-252.mjs
+index 713b899db..8c9484e21 100644
+--- a/test/e2e/senaryo-ktaiade-iade-devir-252.mjs
++++ b/test/e2e/senaryo-ktaiade-iade-devir-252.mjs
+@@ -15,6 +15,7 @@ import { tmpdir } from "node:os";
+ import path from "node:path";
+ import { fileURLToPath, pathToFileURL } from "node:url";
+ import { chromium } from "playwright";
++import { withRealDate } from "../fixtures/gercek-saat.mjs";
+ 
+ process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+ const HERE = path.dirname(fileURLToPath(import.meta.url));
+@@ -64,10 +65,10 @@ page.setDefaultTimeout(20000);
+ const setClock = async iso => {
+   options.now = { time: iso, fixed: true };
+   app.config.now.set(iso);
+-  await page.clock.setFixedTime(new Date(iso));
++  await withRealDate(() => page.clock.setFixedTime(new Date(iso)));
+ };
+-await page.clock.install({ time: new Date(options.now.time) });
+-await page.clock.setFixedTime(new Date(options.now.time));
++await withRealDate(() => page.clock.install({ time: new Date(options.now.time) }));
++await withRealDate(() => page.clock.setFixedTime(new Date(options.now.time)));
+ const MODAL = ".hof-modal-backdrop.is-visible";
+ const INV = ".hof-invoices-modal";
+ const api = (method, url, body) =>
+diff --git a/test/e2e/senaryo-ktapos-devir-252.mjs b/test/e2e/senaryo-ktapos-devir-252.mjs
+index 8c8d8b57c..09ffa7894 100644
+--- a/test/e2e/senaryo-ktapos-devir-252.mjs
++++ b/test/e2e/senaryo-ktapos-devir-252.mjs
+@@ -15,6 +15,7 @@ import { tmpdir } from "node:os";
+ import path from "node:path";
+ import { fileURLToPath, pathToFileURL } from "node:url";
+ import { chromium } from "playwright";
++import { withRealDate } from "../fixtures/gercek-saat.mjs";
+ 
+ process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+ const HERE = path.dirname(fileURLToPath(import.meta.url));
+@@ -61,10 +62,10 @@ const page = await context.newPage();
+ page.setDefaultTimeout(20000);
+ const setClock = async iso => {
+   app.config.now.set(iso);
+-  await page.clock.setFixedTime(new Date(iso));
++  await withRealDate(() => page.clock.setFixedTime(new Date(iso)));
+ };
+-await page.clock.install({ time: new Date(options.now.time) });
+-await page.clock.setFixedTime(new Date(options.now.time));
++await withRealDate(() => page.clock.install({ time: new Date(options.now.time) }));
++await withRealDate(() => page.clock.setFixedTime(new Date(options.now.time)));
+ const MODAL = ".hof-modal-backdrop.is-visible";
+ const api = (method, url, body) =>
+   page.evaluate(
+diff --git a/test/e2e/senaryo-kucuk-255.mjs b/test/e2e/senaryo-kucuk-255.mjs
+index bdecc2c88..8ed27113c 100644
+--- a/test/e2e/senaryo-kucuk-255.mjs
++++ b/test/e2e/senaryo-kucuk-255.mjs
+@@ -15,6 +15,7 @@ import { tmpdir } from "node:os";
+ import path from "node:path";
+ import { fileURLToPath, pathToFileURL } from "node:url";
+ import { chromium } from "playwright";
++import { withRealDate } from "../fixtures/gercek-saat.mjs";
+ 
+ process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+ const HERE = path.dirname(fileURLToPath(import.meta.url));
+@@ -92,7 +93,7 @@ const errors = [];
+ const gurultu = () => document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" })));
+ async function pencere({ width = 1366, height = 768, saat = null } = {}) {
+   const context = await browser.newContext({ viewport: { width, height }, locale: "tr-TR", deviceScaleFactor: 1 });
+-  if (saat) await context.clock.setFixedTime(new Date(saat));
++  if (saat) await withRealDate(() => context.clock.setFixedTime(new Date(saat)));
+   await context.addInitScript(gurultu);
+   context.on("page", item => item.on("pageerror", error => errors.push(`pageerror ${error.message}`)));
+   return context;
+diff --git a/test/e2e/senaryo-msux-253.mjs b/test/e2e/senaryo-msux-253.mjs
+index a9c0d6110..0421058e9 100644
+--- a/test/e2e/senaryo-msux-253.mjs
++++ b/test/e2e/senaryo-msux-253.mjs
+@@ -14,6 +14,7 @@ import { tmpdir } from "node:os";
+ import path from "node:path";
+ import { fileURLToPath, pathToFileURL } from "node:url";
+ import { chromium } from "playwright";
++import { withRealDate } from "../fixtures/gercek-saat.mjs";
+ 
+ process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+ const HERE = path.dirname(fileURLToPath(import.meta.url));
+@@ -34,7 +35,7 @@ const { port } = await app.listen(0, "127.0.0.1");
+ const BASE = `http://127.0.0.1:${port}`;
+ const browser = await chromium.launch({ env: { ...process.env, LANG: "tr_TR.UTF-8" } });
+ const context = await browser.newContext({ viewport: { width: 1366, height: 960 }, locale: "tr-TR", deviceScaleFactor: 1 });
+-await context.clock.setFixedTime(new Date(NOW_ISO));
++await withRealDate(() => context.clock.setFixedTime(new Date(NOW_ISO)));
+ await context.addInitScript(() => {
+   document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" })));
+ });
+diff --git a/test/e2e/senaryo-p3a-devir-253.mjs b/test/e2e/senaryo-p3a-devir-253.mjs
+index 46e67c979..1e1eb6ee9 100644
+--- a/test/e2e/senaryo-p3a-devir-253.mjs
++++ b/test/e2e/senaryo-p3a-devir-253.mjs
+@@ -24,6 +24,7 @@ import { tmpdir } from "node:os";
+ import path from "node:path";
+ import { fileURLToPath, pathToFileURL } from "node:url";
+ import { chromium } from "playwright";
++import { withRealDate } from "../fixtures/gercek-saat.mjs";
+ 
+ process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+ const HERE = path.dirname(fileURLToPath(import.meta.url));
+@@ -63,7 +64,7 @@ const BASE = `http://127.0.0.1:${port}`;
+ const browser = await chromium.launch({ env: { ...process.env, LANG: "tr_TR.UTF-8" } });
+ const newContext = async (viewport = { width: 1366, height: 960 }) => {
+   const ctx = await browser.newContext({ viewport, locale: "tr-TR", deviceScaleFactor: 1 });
+-  await ctx.clock.setFixedTime(new Date(NOW_ISO));
++  await withRealDate(() => ctx.clock.setFixedTime(new Date(NOW_ISO)));
+   await ctx.addInitScript(() => {
+     document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" })));
+   });
+diff --git a/test/e2e/senaryo-son-mm1.mjs b/test/e2e/senaryo-son-mm1.mjs
+index 08c99a950..46912d38f 100644
+--- a/test/e2e/senaryo-son-mm1.mjs
++++ b/test/e2e/senaryo-son-mm1.mjs
+@@ -14,6 +14,7 @@ import { tmpdir } from "node:os";
+ import path from "node:path";
+ import { fileURLToPath, pathToFileURL } from "node:url";
+ import { chromium } from "playwright";
++import { withRealDate } from "../fixtures/gercek-saat.mjs";
+ 
+ process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+ const HERE = path.dirname(fileURLToPath(import.meta.url));
+@@ -53,7 +54,7 @@ const BASE = `http://127.0.0.1:${port}`;
+ const browser = await chromium.launch({ env: { ...process.env, LANG: "tr_TR.UTF-8" } });
+ const newContext = async () => {
+   const context = await browser.newContext({ viewport: { width: 1366, height: 960 }, locale: "tr-TR", deviceScaleFactor: 1 });
+-  await context.clock.setFixedTime(new Date(NOW_ISO));
++  await withRealDate(() => context.clock.setFixedTime(new Date(NOW_ISO)));
+   await context.addInitScript(() => {
+     document.addEventListener("DOMContentLoaded", () => document.head.appendChild(Object.assign(document.createElement("style"), { textContent: "#hof-license-bar,.hof-license-notice{display:none!important}" })));
+   });
+diff --git a/test/fixtures/gercek-saat.mjs b/test/fixtures/gercek-saat.mjs
+new file mode 100644
+index 000000000..ed80b956b
+--- /dev/null
++++ b/test/fixtures/gercek-saat.mjs
+@@ -0,0 +1,21 @@
++// Playwright saat çağrılarını gerçek Date ile yapar (ders 67; gerekçe test/helpers.mjs installPageClock'un üstünde). Kendi dosyasındadır: sunucu kodunu içe aktarmayan
++// ekran denemeleri de (eski sürümün ağacıyla koşanlar) kullanır.
++import { REAL_DATE } from "./surec-saati.mjs";
++
++let realDateDepth = 0;
++let shiftedDate = null;
++export async function withRealDate(work) {
++  const real = globalThis[REAL_DATE];
++  if (!real) return work();
++  if (realDateDepth === 0) {
++    shiftedDate = globalThis.Date;
++    globalThis.Date = real;
++  }
++  realDateDepth += 1;
++  try {
++    return await work();
++  } finally {
++    realDateDepth -= 1;
++    if (realDateDepth === 0) globalThis.Date = shiftedDate;
++  }
++}
+diff --git a/test/helpers.mjs b/test/helpers.mjs
+index 3e8b7a947..26aff6f04 100644
+--- a/test/helpers.mjs
++++ b/test/helpers.mjs
+@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from "node:fs";
+ import { tmpdir } from "node:os";
+ import path from "node:path";
+ import { createApp } from "../server/app.mjs";
+-import { REAL_DATE } from "./fixtures/surec-saati.mjs";
++import { withRealDate } from "./fixtures/gercek-saat.mjs";
+ 
+ export const ADMIN_PASSWORD = "Test-Admin-2026!";
+ 
+@@ -235,23 +235,7 @@ export async function createUser(server, admin, { username, role = "personel", p
+ // Playwright sayfa saatini kendi sürecinin Date.now()'ı ile kurar ve sayfanın gerçek saatiyle ölçer. Süreç saati kaydırılmışsa (test/fixtures/surec-saati*.mjs) ikisi ayrılır:
+ // 00:00–06:00 arasında sayfanın performance.now()'ı EKSİYE düşer (gerçek tarayıcıda olmaz; CI #1220), gündüz sayfa saati ileri kayar. Bu yüzden saat çağrıları gerçek Date ile
+ // yapılır (ders 67). Verilecek an önceden okunur: sunucunun akan sahte saati de Date.now()'a bakar.
+-let realDateDepth = 0;
+-let shiftedDate = null;
+-export async function withRealDate(work) {
+-  const real = globalThis[REAL_DATE];
+-  if (!real) return work();
+-  if (realDateDepth === 0) {
+-    shiftedDate = globalThis.Date;
+-    globalThis.Date = real;
+-  }
+-  realDateDepth += 1;
+-  try {
+-    return await work();
+-  } finally {
+-    realDateDepth -= 1;
+-    if (realDateDepth === 0) globalThis.Date = shiftedDate;
+-  }
+-}
++export { withRealDate };
+ 
+ // Playwright tarayıcı saatini sunucunun saatine bağlar (v2.1.0). Sayfa açılmadan önce çağrılır: tarayıcıdaki `new Date()`
+ // (form tarihleri, "Bu Ay" süzgeci) sunucunun bugünüyle aynı günü gösterir. Sabit sunucu saatinde tarayıcı da durur.
+diff --git a/test/ikiz/kos.mjs b/test/ikiz/kos.mjs
+index a624003bd..c6fdd5d96 100644
+--- a/test/ikiz/kos.mjs
++++ b/test/ikiz/kos.mjs
+@@ -26,4 +26,5 @@ console.log(`Toplam: ${toplam.dizi} dizi, aynı ${toplam.ayni}, farklı ${toplam
+ const enKisa = {};
+ for (const x of ornek) if (!enKisa[x.yol] || x.adim.length < enKisa[x.yol].adim.length) enKisa[x.yol] = x;
+ for (const x of Object.values(enKisa)) console.log(`\nEn kısa örnek (${x.yol}, dizi ${x.no}): ${x.fark.join(", ")}\n  ${x.adim.join("\n  ")}\n  geri alınan: ${JSON.stringify(x.a)}\n  ikizi:       ${JSON.stringify(x.b)} ${JSON.stringify(x.dosya)}`);
++console.log(`ikiz: ${toplam.ayni} geçti, ${toplam.fark + toplam.ret} kaldı`); // tools/kanit.mjs'in okuduğu özet satırı
+ process.exit(toplam.fark || toplam.ret ? 1 : 0);
+diff --git a/test/wa3hiz-250/senaryo.mjs b/test/wa3hiz-250/senaryo.mjs
+index d5e1fc053..5ae5c10f4 100644
+--- a/test/wa3hiz-250/senaryo.mjs
++++ b/test/wa3hiz-250/senaryo.mjs
+@@ -76,7 +76,7 @@ export async function runScenario({ seed, steps: stepCount = 45 }) {
+   const pick = list => list[Math.floor(random() * list.length)];
+   const root = mkdtempSync(path.join(tmpdir(), "destekofis-wa3hiz-"));
+   const dataDir = path.join(root, "data");
+-  const ctx = await startWa({ env: DEAD, dataDir, maxCompanies: 2, now: { time: START, fixed: true } });
++  const ctx = await startWa({ whatsappTimeoutMs: 800, env: DEAD, dataDir, maxCompanies: 2, now: { time: START, fixed: true } });
+   const log = [];
+   try {
+     const queues = new Map();
+diff --git a/test/whatsapp-248-ortak.mjs b/test/whatsapp-248-ortak.mjs
+index 9aef5ccaa..284de7e6b 100644
+--- a/test/whatsapp-248-ortak.mjs
++++ b/test/whatsapp-248-ortak.mjs
+@@ -23,10 +23,12 @@ export const URLS = {
+ };
+ 
+ /** Program + sahte Meta; options startTestServer'a geçer (dataDir verilirse aynı veriyle yeniden açılır). */
++// İstek sınırı 60 sn (2.5.7; CI #1217, ders 67): kısa sınırda test süreci istek uçtayken donarsa program "bağlantı koptu" sanır, test nedensiz kırmızı olur. Yanıtsız Meta'yı
++// (state.hang) BİLEREK deneyen test kısa sınırı kendisi verir.
+ export async function startWa({ fake = null, connect = true, ack = true, office = OFFICE, ...options } = {}) {
+   const graph = fake || (await startFakeGraph({ token: TOKEN, phoneNumberId: PNID, wabaId: WABA }));
+   if (!fake) graph.state.templates.push(...PROGRAM_TEMPLATES());
+-  const server = await startTestServer({ now: { time: "2026-11-03T09:00:00+03:00", fixed: true }, whatsappGraphUrl: graph.url, whatsappTimeoutMs: 800, whatsappGapMs: 0, ...options });
++  const server = await startTestServer({ now: { time: "2026-11-03T09:00:00+03:00", fixed: true }, whatsappGraphUrl: graph.url, whatsappTimeoutMs: 60_000, whatsappGapMs: 0, ...options });
+   let api;
+   try {
+     api = await loginAdmin(server);
+diff --git a/test/whatsapp-t16-zorla.mjs b/test/whatsapp-t16-zorla.mjs
+index a97bce136..0d8facafd 100644
+--- a/test/whatsapp-t16-zorla.mjs
++++ b/test/whatsapp-t16-zorla.mjs
+@@ -65,7 +65,7 @@ async function urunKip() {
+   const { DatabaseSync } = await import("node:sqlite");
+   const { PNID, URLS, startWa } = await import("./whatsapp-248-ortak.mjs");
+   const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+-  const ctx = await startWa({ maxCompanies: 2, now: { time: new Date(2026, 10, 3, 10, 0, 0, 0).toISOString(), fixed: true } });
++  const ctx = await startWa({ whatsappTimeoutMs: 800, maxCompanies: 2, now: { time: new Date(2026, 10, 3, 10, 0, 0, 0).toISOString(), fixed: true } });
+   let release = () => {};
+   try {
+     for (const tpl of ctx.fake.state.templates) if (tpl.name.startsWith("destekofis_")) tpl.message_send_ttl_seconds = 259_200;
+@@ -94,7 +94,7 @@ async function urunKip() {
+     if (ctx.fake.state.held !== 1 || before.state !== "sending") throw new Error("ön koşul kurulamadı");
+     const applied = queue.applyStatuses([{ id: wamid, status: "delivered", timestamp: String(Math.floor(ctx.clock().getTime() / 1000)), recipient_id: "905334445566", biz_opaque_callback_data: before.id }], { phoneNumberId: PNID, signed: true });
+     console.log(`2) imzalı 'delivered' (iş kimliğiyle) uygulandı: applied ${applied.applied} · satır ${job().state}`);
+-    // Yanıt kapıda kalır → istemcinin süre sınırı (startWa: 800 ms) dolar; ileti isteği "yanıtsız" sonuçlanır.
++    // Yanıt kapıda kalır → istemcinin süre sınırı (800 ms) dolar; ileti isteği "yanıtsız" sonuçlanır.
+     await turn;
+     ctx.fake.state.hold = null;
+     release();
+diff --git a/test/whatsapp-tur3-250.test.mjs b/test/whatsapp-tur3-250.test.mjs
+index a0efa021e..b72fc612c 100644
+--- a/test/whatsapp-tur3-250.test.mjs
++++ b/test/whatsapp-tur3-250.test.mjs
+@@ -54,7 +54,7 @@ const skipOf = data => (data?.people || []).map(person => person.skip || "gönde
+ const preview = async (ctx, ids, kind = "statement") => skipOf(await ok(ctx.api.post(URLS.preview, { kind, ids, ...(kind === "statement" ? { preset: "thisMonth" } : {}) }), "önizleme"));
+ const buAy = async ctx => (await ok(ctx.api.get(URLS.stats), "Bu Ay")).delivered;
+ const setCard = async (ctx, id, patch) => ok(ctx.api.put(`/api/workspace/accounts/${id}`, { ...(await ok(ctx.api.get(`/api/workspace/accounts/${id}`), "kart")), ...patch }), "kart güncelle");
+-/** Sonucu Belirsiz iş üretir: istek Meta'ya gider, yanıt hiç gelmez (istemci süre sınırı — startWa 800 ms; bu ön koşulun kendisi süredir ve yalnız "yanıt yok" olayıdır). */
++/** Sonucu Belirsiz iş üretir: istek Meta'ya gider, yanıt hiç gelmez (istemci süre sınırı — testin verdiği 1,5 sn; bu ön koşulun kendisi süredir ve yalnız "yanıt yok" olayıdır). */
+ async function uncertainBatch(ctx, ids, kind = "statement") {
+   ctx.fake.state.hang = /messages/;
+   const made = await ok(ctx.batch({ kind, ids, ...(kind === "statement" ? { preset: "thisMonth" } : {}) }), "toplu iş");
+@@ -69,7 +69,7 @@ const anyway = (ctx, jobId) => ctx.api.post(`/api/workspace/whatsapp/jobs/${jobI
+ // =================================================================================================================================================
+ describe("2.5.0 WhatsApp tur 3 — S70 = A: Atlandı işe geç teslim her sırada Teslim Edildi / Okundu (kime kaç kez aynen)", () => {
+   it("W3T-70b zincir: işteki Yine de Gönder'in işi Silme Talebi / İstemiyor ile Atlandı → kaynağın ESKİ belirsiz iletisine geç teslim / okundu → zincir işi Teslim Edildi / Okundu; ileti 2, Bu Ay 2, aynı dönem Daha Önce; yinelenen ve sonraki failed etkisiz", { timeout: 120_000 }, async () => {
+-    const ctx = await startWa({ env: DEAD, now: NOW });
++    const ctx = await startWa({ env: DEAD, now: NOW, whatsappTimeoutMs: 1500 });
+     try {
+       const zs = await ctx.account("Zafer Silme", "0545 100 20 30", 300);
+       const zi = await ctx.account("Zuhal İstemez", "0545 200 30 40", 400);
+@@ -155,7 +155,7 @@ describe("2.5.0 WhatsApp tur 3 — S70 = A: Atlandı işe geç teslim her sırad
+   });
+ 
+   it("W3T-70d J10 (Y20-3): zincir işi kaynağın teslimiyle 'Atlandı — Daha Önce Gönderildi'; AYNI denemenin yinelenen teslimi değiştirmez; ÖBÜR eski denemesine teslim → Teslim Edildi; ileti 2, Bu Ay 2", { timeout: 120_000 }, async () => {
+-    const ctx = await startWa({ env: DEAD, now: NOW });
++    const ctx = await startWa({ env: DEAD, now: NOW, whatsappTimeoutMs: 1500 });
+     try {
+       const jd = await ctx.account("Jale Çift", "0547 100 20 30", 600);
+       const t1 = await uncertainBatch(ctx, [jd.id]);
+@@ -189,7 +189,7 @@ describe("2.5.0 WhatsApp tur 3 — S70 = A: Atlandı işe geç teslim her sırad
+   });
+ 
+   it("W3T-70a Meta Bekletti işi 2. deneme anında İstemiyor ile Atlandı → kendi 1. iletisine geç okundu → Okundu, POST 1 (S59 düzeni — eski kodda da yeşil: yolun komşusu)", { timeout: 120_000 }, async () => {
+-    const ctx = await startWa({ env: DEAD, now: NOW });
++    const ctx = await startWa({ env: DEAD, now: NOW, whatsappTimeoutMs: 1500 });
+     try {
+       const d = await ctx.account("Hasan Çelik", "0535 444 55 66", 750);
+       const made = await ok(ctx.batch({ kind: "statement", ids: [d.id], preset: "thisMonth" }), "toplu iş");
+@@ -215,7 +215,7 @@ describe("2.5.0 WhatsApp tur 3 — S70 = A: Atlandı işe geç teslim her sırad
+ // =================================================================================================================================================
+ describe("2.5.0 WhatsApp tur 3 — S71 = A: içerik + kart telefonu silinmiş Hatırlatma'da Yine de Gönder kişiyi ALMAZ (Telefon yok), iş Sonucu Belirsiz", () => {
+   it("W3T-71 işteki Yine de Gönder → 400 'Telefon yok' (bekleyen iş varken de — Zaten Kuyrukta'dan ÖNCE), iş Sonucu Belirsiz, ileti yok; telefon girilince Yine de Gönder alır, karttan gider (ilke 4)", { timeout: 120_000 }, async () => {
+-    const ctx = await startWa({ env: DEAD, now: NOW });
++    const ctx = await startWa({ env: DEAD, now: NOW, whatsappTimeoutMs: 1500 });
+     try {
+       const yb = await ctx.account("Yasemin Belirsiz", "0549 510 61 71");
+       await ok(ctx.api.post("/api/workspace/plans", { accountId: yb.id, name: "Taksit", total: "1200", count: 3, firstDue: "2026-11-15", startDate: "2026-11-03" }), "taksit kartı");
+diff --git a/test/whatsapp-w-kok-ttl-249.test.mjs b/test/whatsapp-w-kok-ttl-249.test.mjs
+index 6955896f8..0958e0f67 100644
+--- a/test/whatsapp-w-kok-ttl-249.test.mjs
++++ b/test/whatsapp-w-kok-ttl-249.test.mjs
+@@ -599,7 +599,7 @@ describe("2.4.9 W-KÖK TUR 2 — bakım, kısa süreyle Süresi Doldu yazmadan 
+   });
+ 
+   it("(c) taze okuma DÜŞER (Meta 500, sonra yanıtsız): o turlar Süresi Doldu YAZILMAZ, PDF silinmez, günlük değişmez; sonraki başarılı turda Meta hâlâ 12 sa → Süresi Doldu + PDF silinir", async () => {
+-    const ctx = await startWa();
++    const ctx = await startWa({ whatsappTimeoutMs: 1500 });
+     try {
+       setListedTtl(ctx.fake, 43_200);
+       const one = await sendOne(ctx, await ctx.account("Okuma Düştü", "0532 111 22 66", 100));
+diff --git a/test/whatsapp-w2-cekirdek-248.test.mjs b/test/whatsapp-w2-cekirdek-248.test.mjs
+index 62919b203..2a9d71b23 100644
+--- a/test/whatsapp-w2-cekirdek-248.test.mjs
++++ b/test/whatsapp-w2-cekirdek-248.test.mjs
+@@ -242,7 +242,7 @@ describe("2.4.8 W2 — çift gönderim yok (§7a 9, 10)", () => {
+   });
+ 
+   it("zaman aşımı / bağlantı kopması → Sonucu Belirsiz, kendiliğinden yeniden GÖNDERİLMEZ, toplu iş SÜRER; Yine de Gönder onay ister", async () => {
+-    const ctx = await startWa();
++    const ctx = await startWa({ whatsappTimeoutMs: 1500 });
+     try {
+       const a = await ctx.account("Zaman Aşımı", "0536 000 00 01", 10);
+       const b = await ctx.account("Kopan Bağlantı", "0536 000 00 02", 10);
+diff --git a/test/whatsapp-w3-saklama-250.test.mjs b/test/whatsapp-w3-saklama-250.test.mjs
+index 02bf58374..606ac1949 100644
+--- a/test/whatsapp-w3-saklama-250.test.mjs
++++ b/test/whatsapp-w3-saklama-250.test.mjs
+@@ -327,7 +327,7 @@ describe("2.5.0 W-3 — saklama süresi (1 yıl + anonim iz) ve KVKK silme taleb
+   });
+ 
+   it("S31 + S36 (Ekstre): silinmiş Başarısız → Başarısızları Yeniden Dene 'İçeriği Silindi' (öbürü alınır); silinmiş Sonucu Belirsiz → Yine de Gönder 'İçeriği Silindi' + neden; aynı dönem 'Sonucu Belirsiz' eler (Yine de Gönder bayrağı da), sonraki dönem gider; yeni gönderim (Başarısız) gider", { timeout: 120_000 }, async () => {
+-    const ctx = await startWa({ env: DEAD, now: { time: localIso(2026, 11, 3, 10), fixed: true } });
++    const ctx = await startWa({ whatsappTimeoutMs: 1500, env: DEAD, now: { time: localIso(2026, 11, 3, 10), fixed: true } });
+     try {
+       const a = await ctx.account("Ayşe Yılmaz", "0532 111 22 33", 500);
+       const b = await ctx.account("Bora Demir", "0532 444 55 66", 300);
+@@ -371,7 +371,7 @@ describe("2.5.0 W-3 — saklama süresi (1 yıl + anonim iz) ve KVKK silme taleb
+   });
+ 
+   it("S37 = B (Ödeme Hatırlatma): silinmiş Başarısız → Yeniden Dene ve silinmiş Sonucu Belirsiz → Yine de Gönder karttan YENİ içerikle gider; kart telefonu da silindiyse 'Telefon yok'", { timeout: 120_000 }, async () => {
+-    const ctx = await startWa({ env: DEAD, now: { time: localIso(2026, 11, 3, 10), fixed: true } });
++    const ctx = await startWa({ whatsappTimeoutMs: 1500, env: DEAD, now: { time: localIso(2026, 11, 3, 10), fixed: true } });
+     try {
+       const f = await ctx.account("Ferda Uç", "0532 111 22 33");
+       const t = await ctx.account("Tuna Ilgaz", "0532 444 55 66");

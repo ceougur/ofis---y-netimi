@@ -105,7 +105,9 @@ describe("yedek alırken kesinti ve disk dolu", () => {
       const response = await h.api.post("/api/admin/backups", { scope: "one", companyId: one.id });
       assert.equal(response.status, 500, JSON.stringify(response.data));
       assert.match(response.data.error, /Yedek alınamadı/);
-      assert.match(response.data.error, /disk is full/);
+      // B14 (2.5.7) — BEKLENTİ BİLEREK DEĞİŞTİ: neden Türkçe (önce /disk is full/), ham SQLite iletisi kullanıcıya gitmez.
+      assert.match(response.data.error, /disk dolu.*diskte yer açıp yeniden deneyin/);
+      assert.doesNotMatch(response.data.error, /disk is full/);
       // Tüm Şirketler: öbür şirketler yedeklenir, alınamayan açıkça bildirilir.
       const all = await h.api.post("/api/admin/backups", { scope: "all" });
       assert.equal(all.status, 200, JSON.stringify(all.data));

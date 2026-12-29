@@ -3,6 +3,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { createApp } from "../server/app.mjs";
+import { withRealDate } from "./fixtures/gercek-saat.mjs";
 
 export const ADMIN_PASSWORD = "Test-Admin-2026!";
 
@@ -231,18 +232,28 @@ export async function createUser(server, admin, { username, role = "personel", p
   return client;
 }
 
+// Playwright sayfa saatini kendi sürecinin Date.now()'ı ile kurar ve sayfanın gerçek saatiyle ölçer. Süreç saati kaydırılmışsa (test/fixtures/surec-saati*.mjs) ikisi ayrılır:
+// 00:00–06:00 arasında sayfanın performance.now()'ı EKSİYE düşer (gerçek tarayıcıda olmaz; CI #1220), gündüz sayfa saati ileri kayar. Bu yüzden saat çağrıları gerçek Date ile
+// yapılır (ders 67). Verilecek an önceden okunur: sunucunun akan sahte saati de Date.now()'a bakar.
+export { withRealDate };
+
 // Playwright tarayıcı saatini sunucunun saatine bağlar (v2.1.0). Sayfa açılmadan önce çağrılır: tarayıcıdaki `new Date()`
 // (form tarihleri, "Bu Ay" süzgeci) sunucunun bugünüyle aynı günü gösterir. Sabit sunucu saatinde tarayıcı da durur.
 export async function installPageClock(page, clock) {
-  await page.clock.install({ time: clock.ms() });
-  if (clock.isFixed?.()) await page.clock.setFixedTime(clock.ms());
+  const time = clock.ms();
+  await withRealDate(async () => {
+    await page.clock.install({ time });
+    if (clock.isFixed?.()) await page.clock.setFixedTime(time);
+  });
+  const born = await page.evaluate(() => performance.now());
+  if (!(born >= 0)) throw new Error(`sayfa saati eksi: ${born}`);
 }
 // Sunucu saatini ve bağlı sayfaların saatini birlikte değiştirir. time: Date/sayı/ISO metni ya da { days, hours, minutes } (ilerlet).
 export async function moveClock(clock, pages, time) {
   if (time && typeof time === "object" && !(time instanceof Date)) clock.advance(time);
   else clock.set(time);
   for (const page of [pages].flat().filter(Boolean)) {
-    if (clock.isFixed?.()) await page.clock.setFixedTime(clock.ms());
-    else await page.clock.setSystemTime(clock.ms());
+    const ms = clock.ms();
+    await withRealDate(() => (clock.isFixed?.() ? page.clock.setFixedTime(ms) : page.clock.setSystemTime(ms)));
   }
 }

@@ -86,6 +86,7 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
   /**
    * İşaretsiz ödeme bugün işaretlenirse (kuruş): expense = gider yazılacak kısım, received = kaydedince borcumuz olarak kalacak alınmış para (ödeme onun hiçbirini kapatmamışsa 0). Ödeme borç
    * sırasına baştan işaretlenmiş gibi konur: açık borçlara giden kısmı ve kendisinden SONRA alınmış parayla dönmüş kısmı gider değildir (S-PG-3, S-PG-6), kalanı giderdir (S-255-37 = A).
+   * returned: o dönmüş kısım (yalnız ekranın cümlesi için).
    */
   function markableOf(accountId, paymentId, date, payMinor) {
     const all = linesOf(accountId);
@@ -95,7 +96,8 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
     const expense = Math.max(0, payMinor - spent(result, paymentId, () => true)) + stays;
     // Cümlenin söylediği, kaydedince ekranda görünecek tutardır: ödeme yalnız borca giden kısmıyla sırada.
     const saved = stays ? queueWith(line => (expense < payMinor ? [{ ...line, date, debit: (payMinor - expense) / 100, debtFirst: true }] : [])) : null;
-    return { expense, received: saved ? sumOf(saved, item => item.side === "payable" && item.kind === "payment") : 0 };
+    const returned = spent(result, paymentId, closure => isMoney(closure) && closure.born > date);
+    return { expense, returned, received: saved ? sumOf(saved, item => item.side === "payable" && item.kind === "payment") : 0 };
   }
 
   /** Verilen cari satırlarından POS İadesi olanlar (kartla ödeme, elle, bağı bir POS kaydı, faturaya / iadeye bağsız — routes/accounts.mjs posRefundRemaining ile AYNI ölçüt). */
@@ -197,30 +199,52 @@ export function createExpensePayment({ store, bank, now, today, audit, addEntry,
   };
   const codeFor = row => (Number(row.expenseOpen) >= 0 ? row.glReason : row.expenseDefault) || "other";
   /**
-   * Cari → alıştan iadelerin henüz geri alınmamış tutarı (kuruş). İade kendi faturasını kapatınca o faturaya yapılmış ödeme açığa çıkar: o tutar gider değil, tedarikçiden iade alacağıdır
-   * (S-PG-6 stok alış iadesini de saymaz). Yalnız uyarıdır: tutar, etiket ve yazma kuralı değişmez. Geri alınan: ilk iadenin gününden sonra cariden alınan para (belgede ya da ayrıca).
+   * Ödeme → kalanının tedarikçiden iade alacağı olabilecek kısmı (kuruş). Alıştan iade bir borcumuzu kapatınca o borca yapılmış ödeme açığa çıkar: o tutar gider değil, tedarikçiden iade
+   * alacağıdır (S-PG-6 stok alış iadesini de saymaz). Yalnız uyarıdır: tutar, etiket ve yazma kuralı değişmez. Carinin geri alınmamış iadesi (iadeden sonra ondan alınan para
+   * düşülmüş) ödemelere en eskiden başlayarak BİR KEZ dağıtılır (2.5.7: önceden tamamı her ödemede yazıyordu); hangi ödemenin iadeye ait olduğu veride yoktur, toplam uyarı alacaktan az olmaz.
+   * rows: yazılabilir ödemeler, en eski önce; queues: cari → borç sırası.
    */
-  function returnDues(accountIds) {
+  function returnDues(rows, queues) {
     const out = new Map();
-    for (const row of accountIds.length ? store.all("SELECT i.account_id AS id, SUM(i.try_payable) AS total, MIN(i.issue_date) AS since FROM json_each(?) j CROSS JOIN invoices i ON i.account_id = j.value WHERE i.kind = 'purchase_return' AND i.status = 'issued' GROUP BY i.account_id", JSON.stringify(accountIds)) : []) {
-      const back = store.get("SELECT SUM(amount) AS n FROM account_entries WHERE account_id = ? AND kind = 'in' AND date >= ?", row.id, row.since)?.n;
-      if (cents(row.total) > cents(back)) out.set(row.id, cents(row.total) - cents(back));
+    const byAccount = Map.groupBy(rows, row => row.accountId);
+    if (!byAccount.size) return out;
+    // Stok kartından Tedarikçiye İade (açık hesap) faturasızdır; kendi satırında açık duran kısmı ödemelerin içinde değildir.
+    const returns = store.all(
+      `SELECT i.account_id AS accountId, i.issue_date AS date, i.try_payable AS total, '' AS stockRow
+        FROM json_each(?1) j CROSS JOIN invoices i ON i.account_id = j.value WHERE i.kind = 'purchase_return' AND i.status = 'issued'
+      UNION ALL SELECT e.account_id, e.date, e.amount, e.id
+        FROM json_each(?1) j CROSS JOIN account_entries e ON e.account_id = j.value JOIN stock_moves m ON m.id = e.source_id WHERE e.source = 'stock' AND e.kind = 'debt' AND m.reason = 'preturn'
+      ORDER BY 2`, JSON.stringify([...byAccount.keys()]));
+    for (const [accountId, own] of Map.groupBy(returns, row => row.accountId)) {
+      const queue = queues.get(accountId);
+      const back = store.all("SELECT date, SUM(amount) AS n FROM account_entries WHERE account_id = ? AND kind = 'in' AND date >= ? GROUP BY date", accountId, own[0].date);
+      const stockRows = new Set(own.map(row => row.stockRow).filter(Boolean));
+      // Gün sırasıyla (aynı günde önce iade): alacaktan fazla alınan para, sonraki iadenin alacağından düşülmez.
+      const events = [...own.map(row => ({ date: row.date, minor: cents(row.total) })), ...back.map(row => ({ date: row.date, minor: -cents(row.n) }))].sort((a, b) => (a.date === b.date ? 0 : a.date < b.date ? -1 : 1));
+      let due = events.reduce((sum, event) => Math.max(0, sum + event.minor), 0) - (queue ? sumOf(queue, item => stockRows.has(item.lineId) && item.side === "receivable") : 0);
+      for (const row of byAccount.get(accountId)) {
+        const part = Math.min(row.remaining, due);
+        if (!(part > 0)) break;
+        out.set(row.id, part);
+        due -= part;
+      }
     }
     return out;
   }
   /** Avansı olan ödemeler (en eski önce); entryId verilirse yalnız o hareket. returnDue: kalanın iade alacağı olabilecek kısmı (varsa). */
   function candidates({ entryId = "" } = {}) {
     let list = [];
-    if (entryId) {
-      const rows = rowsOf([entryId]);
-      if (rows.length) list = classify(rows, remainingsOf(queuesOf([rows[0].accountId])));
-    } else {
-      const all = allObligations();
-      const remainings = remainingsOf(all ? all.values() : []);
-      if (remainings.size) list = classify(rowsOf([...remainings.keys()]), remainings);
-    }
-    const dues = returnDues([...new Set(list.filter(row => !row.block).map(row => row.accountId))]);
-    const dueOf = row => (row.block ? 0 : Math.min(row.remaining, dues.get(row.accountId) || 0));
+    let queues = new Map();
+    const [wanted] = entryId ? rowsOf([entryId]) : [];
+    if (wanted) queues = new Map([[wanted.accountId, queuesOf([wanted.accountId])[0]]]);
+    else if (!entryId) queues = allObligations() || queues;
+    const remainings = remainingsOf(queues.values());
+    // Tek ödemede de uyarı, carinin bütün ödemelerine göre dağıtılır (toplu pencereyle aynı).
+    const ids = new Set([...(wanted ? [entryId] : []), ...remainings.keys()]);
+    if (ids.size) list = classify(rowsOf([...ids]), remainings);
+    const dues = returnDues(list.filter(row => !row.block), queues);
+    if (entryId) list = list.filter(row => row.id === entryId);
+    const dueOf = row => dues.get(row.id) || 0;
     return {
       types: EXPENSE_CHOICES.map(({ code, label }) => ({ code, label })),
       items: list.map(row => ({ ...(dueOf(row) ? { returnDue: dueOf(row) / 100 } : {}), entryId: row.id, accountId: row.accountId, accountName: row.name, refNo: row.refNo || "", date: row.date, note: row.note || "", amount: row.remaining / 100, entryAmount: cents(row.amount) / 100, expenseCode: isExpenseCode(codeFor(row)) ? codeFor(row) : "other", code: row.block, reason: row.reason })),

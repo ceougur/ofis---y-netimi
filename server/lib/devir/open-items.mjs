@@ -21,7 +21,7 @@
 
 import { withArchiveDb } from "./archive-invoices.mjs";
 import { doubtfulPieceOf } from "./doubtful-piece.mjs";
-import { hasHistory, historyRows } from "./history.mjs";
+import { documentRowIds, hasHistory, historyRows, readHistories } from "./history.mjs";
 
 const DEVIR_INVOICE_ITEM = "devir-____-kalem-inv:%";
 /**
@@ -46,6 +46,13 @@ export function kalemBelgesi(note) {
   if (!match) return { no: "", date: "" };
   const [year, month, day] = match.slice(-3).reverse();
   return { no: KALEM_LABELS.has(match[1]) ? "" : match[1], date: `${year}-${month}-${day}` };
+}
+/** Devir kaleminin belgesinin künyesi: { yil: belgenin durduğu arşiv yılı (ardışık devirlerde en içteki), no, tarih }; devir kalemi değilse null. */
+export function kalemKunyesi(id, note) {
+  const year = KALEM_ID.exec(String(id || ""))?.[1];
+  if (!year) return null;
+  const { no, date } = kalemBelgesi(note);
+  return { yil: year, no, tarih: date };
 }
 const cents = value => Math.round((Number(value) || 0) * 100);
 const dayDiff = (date, day) => Math.round((Date.parse(`${date}T00:00:00Z`) - Date.parse(`${day}T00:00:00Z`)) / 86_400_000);
@@ -87,14 +94,18 @@ function netStatesOf(obligations, withoutDoubtful) {
 /** 31.12'de kapalıyken yeni yılda yeniden açılan belgelerin satırı veri tabanında yoktur: geçmişten (yalnız gösterim; bağ hedefi değildir). */
 function reopenedRows(store, states, rows, returns) {
   const known = new Set(rows.map(row => row.id));
+  const open = state => state?.accountId && cents(state.remaining) > cents(state.covered);
+  // Açık eski kalemlerin çoğu fatura değildir (binlerce hareket): kalemler tek tek değil, carinin geçmişindeki belgelerden aranır.
+  const accounts = new Set();
+  for (const [id, state] of states || []) if (open(state) && !accounts.has(state.accountId) && !known.has(id) && KALEM_ROW.test(id)) accounts.add(state.accountId);
+  if (!accounts.size) return [];
   const wanted = [];
-  for (const [id, state] of states || []) if (state.accountId && !known.has(id) && KALEM_ROW.test(id) && cents(state.remaining) > cents(state.covered)) wanted.push({ id, accountId: state.accountId });
-  if (!wanted.length) return [];
-  const written = new Set(store.all("SELECT id FROM account_entries WHERE id IN (SELECT value FROM json_each(?))", JSON.stringify(wanted.map(row => row.id))).map(row => row.id));
-  const people = new Map(store.all("SELECT id, name, phone FROM accounts WHERE deleted_at IS NULL AND id IN (SELECT value FROM json_each(?))", JSON.stringify(wanted.map(row => row.accountId))).map(row => [row.id, row]));
-  return [...historyRows(store, wanted.filter(row => !written.has(row.id) && people.has(row.accountId))).values()]
-    .filter(row => row.id.includes("-kalem-inv:") || (returns && RETURN_NOTE.test(row.note)))
-    .map(row => ({ ...row, accountName: people.get(row.accountId).name, phone: people.get(row.accountId).phone }));
+  for (const [accountId, history] of readHistories(store, accounts)) if (history) for (const id of documentRowIds(history)) if (!known.has(id) && open(states.get(id))) wanted.push({ id, accountId });
+  const found = [...historyRows(store, wanted).values()].filter(row => row.id.includes("-kalem-inv:") || (returns && RETURN_NOTE.test(row.note)));
+  if (!found.length) return [];
+  const written = new Set(store.all("SELECT id FROM account_entries WHERE id IN (SELECT value FROM json_each(?))", JSON.stringify(found.map(row => row.id))).map(row => row.id));
+  const people = new Map(store.all("SELECT id, name, phone FROM accounts WHERE deleted_at IS NULL AND id IN (SELECT value FROM json_each(?))", JSON.stringify(found.map(row => row.accountId))).map(row => [row.id, row]));
+  return found.filter(row => !written.has(row.id) && people.has(row.accountId)).map(row => ({ ...row, accountName: people.get(row.accountId).name, phone: people.get(row.accountId).phone }));
 }
 /**
  * Devir fatura kalemleri, invoices().openItems satır biçiminde ({ id, number, kind, side, accountId, accountName, phone, dueDate, issueDate, payable, open, state, days, devirKalemi }).

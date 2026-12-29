@@ -1,0 +1,119 @@
+From 0eb6f25f1f3ead0aa9e29f5e2d86847504750d02 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 11:07:34 +0000
+Subject: [PATCH] =?UTF-8?q?2.5.7=20ana=20tur=201:=20aranan=20kay=C4=B1tta?=
+ =?UTF-8?q?=20cari=20kimli=C4=9Fi=20aranmaz;=20bo=C5=9F=20liste=20kutusunu?=
+ =?UTF-8?q?n=20i=C3=A7=20bo=C5=9Flu=C4=9Fu;=20virg=C3=BCll=C3=BC=20stopaj?=
+ =?UTF-8?q?=20oran=C4=B1=20kaydediliyor=20(senaryo=20beklentisi)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01EhegDvmPQ9hx2ibfitm6og
+---
+ client/assets/hof-ui.css               | 5 +++++
+ server/lib/audit-log.mjs               | 6 ++++--
+ test/e2e/senaryo-dokunmadan-fatura.mjs | 9 ++-------
+ test/silme-kaydi-257.test.mjs          | 9 +++++++++
+ 4 files changed, 20 insertions(+), 9 deletions(-)
+
+diff --git a/client/assets/hof-ui.css b/client/assets/hof-ui.css
+index 9ff260806..7f0e2fea2 100644
+--- a/client/assets/hof-ui.css
++++ b/client/assets/hof-ui.css
+@@ -3244,6 +3244,11 @@ html.hof-no-haciz .filter-strip { display: none !important; }
+   border: 1px solid var(--do-border);
+   border-radius: 12px;
+ }
++/* Boş listenin yazısı kutunun kenarına yapışmasın (tablo hücrelerinin iç boşluğu). */
++.hof-cash-list > .hof-empty {
++  margin: 0;
++  padding: 10px 12px;
++}
+ .hof-cash-table thead th {
+   position: sticky;
+   top: 0;
+diff --git a/server/lib/audit-log.mjs b/server/lib/audit-log.mjs
+index f66e14b9f..d65440ecf 100644
+--- a/server/lib/audit-log.mjs
++++ b/server/lib/audit-log.mjs
+@@ -67,9 +67,11 @@ const dayStart = (iso, after = 0) => {
+   return new Date(y, m - 1, d + after).toISOString();
+ };
+ 
++// Faturada carinin yalnız adı aranır: party_json'ın bütününde cari kimliği de (rastgele harf ve rakam) durur, "300" gibi yalın bir sayı ilgisiz faturayı getirirdi.
++const PARTY_NAME = "CASE WHEN json_valid(party_json) THEN json_extract(party_json, '$.name') END";
+ // Adı izde yazmayan eski kayıtlar için: aranan metni taşıyan kayıtların kimlikleri.
+ const NAME_SOURCES = [
+-  ["accounts", ["name", "ref_no"]], ["plans", ["name", "ref_no"]], ["stock_items", ["name", "code"]], ["cheques", ["serial_no", "drawer"]], ["invoices", ["number", "paper_no", "party_json"]],
++  ["accounts", ["name", "ref_no"]], ["plans", ["name", "ref_no"]], ["stock_items", ["name", "code"]], ["cheques", ["serial_no", "drawer"]], ["invoices", ["number", "paper_no", PARTY_NAME]],
+   ["bank_accounts", ["name", "bank_name"]], ["pos_terminals", ["name"]], ["trash", ["title", "detail"], "ref"], ["case_documents", ["name", "case_title"]], ["fin_events", ["no", "description"]],
+ ];
+ const IDS_MAX = 2000;
+@@ -430,7 +432,7 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
+   // Programda duran kayıtlar: silinmemişse neden görünmediği (iptal edilmiş, taslakta, kapatılmış, pasif) söylenir. Personel kartı burada yoktur: adı bu ekrana hiç yazılmaz (KVKK, 2.4.4).
+   // party: carisi olan satır (cari adıyla da bulunur, yanıtta yazılır); owner: üst kaydın adı (kart, ürün).
+   const LIVE = [
+-    { table: "invoices", kind: "Fatura", text: ["number", "paper_no", "party_json"], amounts: ["try_payable", "payable_total"], days: ["issue_date"] },
++    { table: "invoices", kind: "Fatura", text: ["number", "paper_no", PARTY_NAME], amounts: ["try_payable", "payable_total"], days: ["issue_date"] },
+     { table: "accounts", kind: "Cari", text: ["name", "ref_no"], open: "deleted_at IS NULL", name: row => row.name },
+     { table: "plans", kind: "Taksit kartı", text: ["name", "ref_no"], amounts: ["total"], days: ["registered_on"], open: "deleted_at IS NULL", name: row => row.name, amount: row => row.total },
+     { table: "cheques", kind: "Çek / senet", text: ["serial_no", "drawer"], amounts: ["amount"], days: ["issue_date", "due_date"], open: "deleted_at IS NULL", name: row => row.serial_no, amount: row => row.amount, party: true },
+diff --git a/test/e2e/senaryo-dokunmadan-fatura.mjs b/test/e2e/senaryo-dokunmadan-fatura.mjs
+index d48d44a59..bc11a4140 100644
+--- a/test/e2e/senaryo-dokunmadan-fatura.mjs
++++ b/test/e2e/senaryo-dokunmadan-fatura.mjs
+@@ -649,7 +649,7 @@ try {
+ 
+   // ---------- 5) Fatura Ayarları ----------
+   const G = "fatura-ayarlari";
+-  const ayarIki = async (bilinenRet = null) => {
++  const ayarIki = async () => {
+     for (const tur of ["1. kayıt", "2. kayıt"]) {
+       tick();
+       const once = await hal();
+@@ -670,11 +670,6 @@ try {
+       await page.click(`${inv} [data-act="save-settings"]`);
+       await page.waitForTimeout(1200);
+       const hata = await text(`${inv} [data-form-error]`);
+-      if (bilinenRet) {
+-        ok(bilinenRet.test(hata), `${tur}: BİLİNEN, 2.5.5'te düzelir: ayar kaydedilmiyor — ${hata || "kaydedildi"}`);
+-        await karsilastir(tur, once);
+-        return;
+-      }
+       ok(!hata, `${tur}: ayarlar kaydedildi${hata ? ` — ${hata}` : ""}`);
+       if (hata) return;
+       await karsilastir(tur, once);
+@@ -686,7 +681,7 @@ try {
+   });
+   await step(G, "stopaj oranı kesirli (17,5)", async () => {
+     await must("ayar", api.put(S, { defaults: { stoppageRate: 17.5 } }));
+-    await ayarIki(/Stopaj oranı 0 ile 40 arasında olmalı\./);
++    await ayarIki();
+   });
+   await must("ayar geri", api.put(S, { seller: { ...FIRMA, firstName: "", familyName: "" }, defaults: { stoppageRate: 17 } }));
+ 
+diff --git a/test/silme-kaydi-257.test.mjs b/test/silme-kaydi-257.test.mjs
+index bce89c4cb..f1f0e9c79 100644
+--- a/test/silme-kaydi-257.test.mjs
++++ b/test/silme-kaydi-257.test.mjs
+@@ -335,6 +335,15 @@ describe("2.5.7 K1 — silme kaydı ve geçmiş", () => {
+     await must("sekme geri", admin.post(`${W}/tabs/unhide`, { tab: "Aktif", original: "Aktif" }));
+   });
+ 
++  it("faturada cari kimliği aranmaz: kimlikten bir parça faturayı getirmez, carinin adı getirir", async () => {
++    const cari = (await must("cari", admin.post(`${W}/accounts`, { name: "Kimlikli Müşteri", type: "customer" }))).id;
++    const f = await fatura(cari, 0, { lines: [{ name: "Uydurma Kalem", qty: 1, unitPrice: 8181.81, vatRate: 0 }] });
++    const parca = cari.slice(0, 10);
++    assert.ok(server.app.store.get("SELECT party_json AS metin FROM invoices WHERE number = ?", f.number).metin.includes(parca), "ön koşul: kimlik faturanın içinde yazılı");
++    assert.deepEqual((await nerede(parca)).map(item => item.state), ["none"]);
++    assert.ok((await nerede("Kimlikli")).some(item => item.text.startsWith(`${f.number} (Kimlikli Müşteri, `)));
++  });
++
+   it("belgenin satırı: belge aynı yanıttaysa ayrıca yazılmaz; yalnız satır bulunduysa hangi belgenin olduğu söylenir", async () => {
+     const cari = (await must("cari", admin.post(`${W}/accounts`, { name: "Satırlı Müşteri", type: "customer" }))).id;
+     const urun = await must("ürün", admin.post(`${W}/stock`, { name: "Satırlı Ürün", unit: "adet" }));
+-- 
+2.43.0
+

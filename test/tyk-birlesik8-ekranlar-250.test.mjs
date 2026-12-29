@@ -78,7 +78,7 @@ describe("Birleşik tur 8 — İş 1: kartın göstergeleri yer tablosunun HER y
     const inTab = await must(`Taksitler ${tab}`, api.get(`/api/workspace/plans?status=${tab}`));
     out["2 Taksitler sekmesi"] = pick(inTab.plans.find(row => row.id === planId) || { totals: {}, state: "YOK" });
     const ekstre = pdfText(await h.raw(`/api/workspace/plans/${planId}/ekstre.pdf`));
-    out["4 taksit ekstresi PDF"] = ekstre.includes(`Tahsil edilen\n${tlText(win.totals.paid)}\nKalan\n${tlText(win.totals.remaining)}`);
+    out["4 taksit ekstresi PDF"] = ekstre.includes(`Tahsil Edilen\n${tlText(win.totals.paid)}\nKalan\n${tlText(win.totals.remaining)}`);
     const listePdf = pdfText(await h.raw("/api/workspace/plans/liste.pdf?status=all"));
     out["3 Taksit Listesi PDF"] = listePdf.includes(`${tlText(win.totals.paid)}\n${tlText(win.totals.remaining)}`);
     if (caseKey) {
@@ -209,6 +209,24 @@ describe("Birleşik tur 8 — İş 1: kartın göstergeleri yer tablosunun HER y
     assert.deepEqual([seen.win.totals.paid, w.overdueCount || 0, w.next, w.nextDue, w.items[1][2]], [300, 0, 2, TODAY, "today"], "kart penceresi: 2. taksit bugün, geciken yok");
     assert.equal(seen.out["12 Cari Listesi"].overdueCount, 0, "Cari Listesi: vadesi bugün olan taksit geciken sayılmaz");
     assert.deepEqual(sameAsWindow(seen), []);
+  });
+
+  it("komşu 6 — taksitlere BÖLÜNMEMİŞ kısmı olan Mevcut Borç kartı (2.5.7 A32; S129 = A): borç 900, kart 900 = 2 × 300 + 300 bölünmemiş, bağsız 350 ⇒ her yerde Tahsil Edilen 350 · Kalan 550; borcun tamamı alınınca Kalan 0 · Tamamlandı", async () => {
+    const acc = await h.account("Bölünmemiş");
+    await h.entry(acc, { kind: "debt", amount: "900", date: day(-60) });
+    const plan = await h.must("kart", h.api.post("/api/workspace/plans", { name: acc.name, registeredOn: day(-40), total: "900", accountId: acc.id, mode: "manual", coversBalance: true }));
+    for (const vade of [day(-10), day(20)]) await h.must("taksit", h.api.post(`/api/workspace/plans/${plan.id}/items`, { dueDate: vade, amount: "300" }));
+    h.linkCase(plan.id, "TUR8-KAYIT-6");
+    await h.entry(acc, { kind: "in", amount: "350", date: day(-5) });
+    const seen = await everywhere(acc, plan.id, "TUR8-KAYIT-6");
+    assert.deepEqual([seen.win.totals.total, seen.win.totals.paid, seen.win.totals.remaining, seen.win.totals.ownRemaining], [900, 350, 550, 900]);
+    assert.deepEqual(sameAsWindow(seen), []);
+    const toplam = (await h.must("Taksitler", h.api.get(`/api/workspace/plans?status=all&q=${encodeURIComponent(acc.name)}`))).totals;
+    assert.deepEqual([toplam.count, toplam.paid, toplam.remaining], [1, 350, 550], "Taksitler listesinin toplam satırı");
+    await h.entry(acc, { kind: "in", amount: "550", date: day(-4) });
+    const son = await everywhere(acc, plan.id, "TUR8-KAYIT-6");
+    assert.deepEqual([son.win.totals.paid, son.win.totals.remaining, son.win.state], [900, 0, "done"]);
+    assert.deepEqual(sameAsWindow(son), []);
   });
 
   it("mobil uçlar yer tablosundaki uçlara gider (17: aynı sayılar) — cari listesi, cari kartı, taksit özeti", () => {

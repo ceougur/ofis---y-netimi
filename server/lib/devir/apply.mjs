@@ -6,8 +6,9 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, statfsSync } from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
-import { DEVIR_HISTORY_DAY, DEVIR_TABLE_CLASSES, PLAN_IMPORT_DAY, cutPricesOf, excelLateSql } from "./plan-reader.mjs";
-import { kalemBelgesi } from "./open-items.mjs";
+import { DEVIR_HISTORY_DAY, DEVIR_TABLE_CLASSES, PLAN_IMPORT_DAY, excelLateSql } from "./plan-reader.mjs";
+import { correctedPricesAt, cutPricesOf, latePricesOf, writeDevirPrices } from "../stock-price.mjs";
+import { kalemKunyesi } from "./open-items.mjs";
 import { ARCHIVE_MARK_KEY, DEVIR_YEARS_KEY, devirYearsOfSetting } from "./archives.mjs";
 import { pruneVouchersThrough } from "../ledger-vouchers.mjs";
 import { pruneThrough } from "../ledger-snapshots.mjs";
@@ -46,7 +47,7 @@ export const APPLY_RULES = Object.freeze({
   chat_conversations: { arsiv: "aynen", yeniYil: "aynen" }, chat_members: { arsiv: "aynen", yeniYil: "aynen" }, chat_messages: { arsiv: "aynen", yeniYil: "aynen" },
   dataset_rows: { arsiv: "aynen", yeniYil: "aynen" }, dataset_imports: { arsiv: "aynen", yeniYil: "aynen" }, free_sheets: { arsiv: "aynen", yeniYil: "aynen" }, free_rows: { arsiv: "aynen", yeniYil: "aynen" },
   free_cells: { arsiv: "aynen", yeniYil: "aynen" }, free_history: { arsiv: "aynen", yeniYil: "aynen" }, plan_groups: { arsiv: "aynen", yeniYil: "aynen" }, accounts: { arsiv: "aynen", yeniYil: "aynen" },
-  stock_items: { arsiv: "aynen", yeniYil: "aynen" }, audit_events: { arsiv: "aynen", yeniYil: "aynen" }, integrity_log: { arsiv: "aynen", yeniYil: "aynen" }, edoc_usage: { arsiv: "aynen", yeniYil: "aynen" },
+  stock_items: { arsiv: "aynen", yeniYil: "aynen" }, audit_events: { arsiv: "aynen", yeniYil: "aynen" }, error_log: { arsiv: "aynen", yeniYil: "aynen" }, integrity_log: { arsiv: "aynen", yeniYil: "aynen" }, edoc_usage: { arsiv: "aynen", yeniYil: "aynen" },
   edoc_usage_meta: { arsiv: "aynen", yeniYil: "aynen" }, einvoice_inbox: { arsiv: "aynen", yeniYil: "aynen" }, invoice_repeats: { arsiv: "aynen", yeniYil: "aynen" },
   message_sends: { arsiv: "anonim", yeniYil: "aynen" }, wa_batches: { arsiv: "aynen", yeniYil: "aynen" }, wa_jobs: { arsiv: "anonim", yeniYil: "aynen" }, wa_job_pdfs: { arsiv: "anonim", yeniYil: "aynen" },
   maliyet_sekmeler: { arsiv: "aynen", yeniYil: "aynen" }, maliyet_kartlar: { arsiv: "aynen", yeniYil: "aynen" }, maliyet_satirlar: { arsiv: "aynen", yeniYil: "aynen" },
@@ -163,8 +164,7 @@ export function checkFreeSpace({ dir, need, free = null }) {
   }
   return { ok: available >= need, free: available, need };
 }
-/** Hata disk dolduğu için mi (SQLite'ın iletisi / kodu ya da işletim sisteminin ENOSPC'si). */
-export const isDiskFull = error => error?.code === "SQLITE_FULL" || error?.errcode === 13 || /disk is full|ENOSPC/i.test(`${error?.code || ""} ${error?.message || ""}`);
+export { isDiskFull } from "../db.mjs";
 
 /**
  * TEK tutarlı kopya ve ondan iki çalışma dosyası (tasarım §4.1 adım 3; G1.3 canlı dosya değişmez). openReadOnly: (yol) → salt okunur bağlantı (canlının VACUUM INTO'su; WAL anlık
@@ -317,6 +317,8 @@ export function prepareArchive(store, services, { K, plan, runId, companyId = ""
   // 2.5.2 D4a TUR 6 (S-D4B1-1 = A): arşivin ürün kartları K günü sonundaki fiyatı taşır (planın değerlemesi — plan-reader cardPricesAtCut — ile aynı); kapanışla dondurulan kartlar da
   // K günününkü olur, arşivin raporları kapanış fişleriyle aynı değeri okur. updated_at değişmez → fiyat geçmişine (göç 61 tetikleyicisi) yazılmaz. Yalnız ARŞİV kopyası.
   const cutPrices = cutPricesOf(store, K);
+  // Arşivin kartları bu fiyatlarla donar (stock-price.mjs lockPricesOf devrin kestiği günde bunları okur; yeni yılda elle yazılan fiyat arşive girmez).
+  store.tx(() => store.raw("devir.apply.arsiv", () => writeDevirPrices(store, K, cutPrices, at)));
   if (cutPrices.size) {
     out.kartFiyatiK = store.tx(() => store.raw("devir.apply.arsiv", () => {
       const update = store.db.prepare("UPDATE stock_items SET unit_price = ? WHERE id = ?");
@@ -409,8 +411,8 @@ function keepPosTrace(store, K, runId) {
  * kopyasında budanır; bağ yönlendirmesi (plan-reader linksAfter → 9 / 9b) yalnız K'den SONRAKİ satırları kapsar → iz satırının bağı yetim kalıyor, yeni yılın Mutabakat'ı ('Fatura kapama
  * bağı ve mahsup fişleri') kırmızı, devir 'Devir Denetimi Tutmadı' ile duruyordu. İz satırı K'nin resminin parçasıdır (cari okuyucuları 0 sayar — tahsilat K bakiyesinde, devrin cari
  * açılışında): bağın yeni yılda işlevi yok — 9b'nin 'kapanmış ≤K belgeye yönelen bağ' biçimiyle '' + arşiv başvurusu (B1: bağ sessizce kopmaz; arşivdeki satır AYNEN). Sonuç bağsız eşle
- * (düzen ivB) aynı: devirli = devirsiz. Dönüş (okuma, budamadan ÖNCE): [{ table, rowId, field, invoiceId, no, date }].
- * 2.5.5 para-2: ikinci devirde bağın hedefi önceki devrin kalemi de olabilir (fatura o yılın arşivindedir): belge no ve gün kalemin açıklamasından.
+ * (düzen ivB) aynı: devirli = devirsiz. Dönüş (okuma, budamadan ÖNCE): [{ table, rowId, field, invoiceId, year, no, date }] (year boş: devredilen yıl).
+ * 2.5.5 para-2: ikinci devirde bağın hedefi önceki devrin kalemi de olabilir (fatura o yılın arşivindedir): yıl, belge no ve gün kalemin künyesinden.
  */
 function posTraceBondsOf(store, K) {
   if (!has(store, "pos_sales") || !has(store, "pos_items") || !has(store, "invoices")) return [];
@@ -431,7 +433,10 @@ function posTraceBondsOf(store, K) {
           WHERE t.${field} LIKE 'devir-____-kalem-%' AND t.date <= ?1 AND t.${key} <> '' AND t.${key} IN (${events}) ORDER BY t.id`,
         K,
       );
-      for (const row of kalemler) out.push({ table, rowId: row.id, field, invoiceId: row.inv, ...kalemBelgesi(row.note) });
+      for (const row of kalemler) {
+        const { yil, no, tarih } = kalemKunyesi(row.inv, row.note) || { yil: "", no: "", tarih: "" };
+        out.push({ table, rowId: row.id, field, invoiceId: row.inv, year: yil, no, date: tarih });
+      }
     }
   }
   return out;
@@ -445,7 +450,7 @@ function posTraceBondsCut(store, bonds, { runId, at, K }) {
   let n = 0;
   for (const bond of bonds) {
     if (!changes(store.run(`UPDATE ${bond.table} SET ${bond.field} = '' WHERE id = ? AND ${bond.field} = ? AND devir_run = ?`, bond.rowId, bond.invoiceId, runId))) continue;
-    insertRef?.run(`${runId}:${bond.table}:${bond.rowId}:${bond.field}`, runId, bond.table, bond.rowId, bond.field, K.slice(0, 4), bond.no, bond.date, bond.invoiceId, at || new Date().toISOString());
+    insertRef?.run(`${runId}:${bond.table}:${bond.rowId}:${bond.field}`, runId, bond.table, bond.rowId, bond.field, bond.year || K.slice(0, 4), bond.no, bond.date, bond.invoiceId, at || new Date().toISOString());
     n += 1;
   }
   return n;
@@ -506,12 +511,15 @@ function carryPartialPos(store, K, runId) {
  * ≤K budama (B tabloları; fiş defteri dar işlevle; A tablolarında planın açık kümesi kalır). Açık evrakın ≤K olayları silinir (yerine tek "devir" olayı — writeOpenings). Dış işlemin içinde.
  * Dönüş: { tablo: silinen satır }.
  */
-export function pruneNewYear(store, K, plan, { runId = "", at = "" } = {}) {
+export function pruneNewYear(store, K, plan, { runId = "", at = "", firstAt = "" } = {}) {
   const out = {};
   const del = (table, sql, ...args) => {
     if (!has(store, table)) return;
     out[table] = (out[table] || 0) + changes(store.run(sql, ...args));
   };
+  // 2.5.7 (S-255-18 = A): kesim gününden önceki belgeler budanınca o günün fiyatı artık onlardan okunamaz — yanlış fiyatı düşmüş ürünlerin doğru fiyatı saklanır; Ocak'ta girilen Aralık tarihli
+  // belgenin yeni yıl kartına yazdığı fiyat da (o belge de budanır). Önceki yılın kaydının yerine geçer.
+  if (has(store, "stock_items")) writeDevirPrices(store, K, correctedPricesAt(store, K), at, latePricesOf(store, K, firstAt));
   // 2.5.2 D4a TUR 6 — KDV Özeti detayı (göç 63; BAŞ MİMAR KARARI BM-D4A3-1 (3)): K'den önce tarihli ama KDV günü (alışta KDV İndirim Dönemi'nin ilk günü — report-center KDV Özeti
   // vatDay ile AYNI kural) K'den SONRA olan faturanın KDV satırları, fatura budanmadan ÖNCE yeni yıl dosyasında saklanır (fatura × oran; başlık KDV'si / tevkifatı en düşük oranlı satırda).
   out.vat_invoice_openings = keepVatDetail(store, K, { runId, at });

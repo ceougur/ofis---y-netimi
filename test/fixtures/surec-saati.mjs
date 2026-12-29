@@ -2,6 +2,8 @@
 // aynı süreçte içe aktarılır) okuduğu Date'i verilen andan başlatır; saat gerçek zamanla AKAR (yalnız başlangıç kayar). `new Date()`, `Date()`
 // ve `Date.now()` kayar; bağımsız değişkenli `new Date(x)`, Date.UTC/parse ve `instanceof Date` (yerleşik API'lerin ürettiği Date'ler dahil)
 // olduğu gibi kalır. Zamanlayıcılar (setTimeout) ve SQLite etkilenmez (programın SQL'inde saat okunmaz).
+/** Kaydırılmadan önceki Date'in durduğu yer: sayfa saatini kuran yardımcı (test/helpers.mjs) okur. Simge ortaktır, dosyanın iki kopyası (eski kod ağacı) aynı yere bakar. */
+export const REAL_DATE = Symbol.for("destekofis.test.gercekDate");
 const pad = n => String(n).padStart(2, "0");
 
 /** Saati `start` (ms) anından akıtır; önceki Date'i ve yerel günü okuyanları döndürür. */
@@ -14,6 +16,7 @@ export function installProcessClock(start) {
     apply: () => new Before(nowMs()).toString(),
     get: (target, prop, receiver) => (prop === "now" ? nowMs : Reflect.get(target, prop, receiver)),
   });
+  globalThis[REAL_DATE] ??= Before;
   globalThis.Date = Clock;
   const dayOf = ms => {
     const d = new Before(ms);

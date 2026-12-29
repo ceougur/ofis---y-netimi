@@ -326,9 +326,11 @@ function returnDocIndex(entries, docs) {
   for (const entry of entries) {
     const doc = wanted.get(entry.id);
     if (!doc) continue;
-    for (const line of entry.lines || []) {
-      if (!line.party) continue;
-      const key = returnKeyOf(line.party, entry.date, doc.kind, Math.abs((Number(line.debit) || 0) - (Number(line.credit) || 0)));
+    // Şüpheli müşterinin iadesi defterde iki satırdır (120 ve 128): belgenin tutarı carinin satırlarının toplamıdır.
+    const parties = new Map();
+    for (const line of entry.lines || []) if (line.party) parties.set(line.party, (parties.get(line.party) || 0) + (Number(line.debit) || 0) - (Number(line.credit) || 0));
+    for (const [party, minor] of parties) {
+      const key = returnKeyOf(party, entry.date, doc.kind, Math.abs(minor));
       const list = out.get(key) || [];
       if (!list.includes(doc)) list.push(doc);
       out.set(key, list);
@@ -828,7 +830,7 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
       // 2.5.2 D4a TUR 5 (İş 3): evrağın fatura bağı açık kaleme yönelse de arşivdeki faturanın künyesini taşır (ekran "Arşiv <yıl> · Fatura No …" — apply.mjs 9b başvurusu).
       // 2.5.4 D1b tur 2: iadenin asıl fatura bağı da — devirden SONRA kaydedilen iade gibi (routes/invoices.mjs writeArchiveRef). Künye olmadan tek borç sırası iadeyi faturanın kendi kartına
       // bağlayamıyor, iadenin karta yazılmayan kısmı Açık Faturalar'da açık 'Borç (Satıştan İade)' satırı kalıyordu (devirsizde carinin avansıdır, satır yoktur).
-      const arsiv = { yil: year, no: doc?.number || "", tarih: doc?.date || link.docDate || "" };
+      const arsiv = link.arsiv || { yil: year, no: doc?.number || "", tarih: doc?.date || link.docDate || "" };
       const archiveOf = link.table === "cheques" || link.table === "invoices" ? { arsiv } : {};
       // 2.5.2 D4a TUR 14 (BM-K4B4-1 (4) 'BM-K4B4-DEVIR'; durum #13): taksit kartının fatura bağı (plans.invoice_id) devir KALEMİNE yönelmez — kart faturanın taşıdığı kalanı kendisi
       // taşır (kart → net pay), kalem bir cari satırıdır, fatura değildir: Mutabakat 'Fatura ↔ taksit kartı bağı' (invoice:plan) kalem kimliğini fatura bulamayıp devri durduruyordu

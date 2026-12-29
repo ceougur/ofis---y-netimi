@@ -99,7 +99,8 @@ describe("raporlama uçları (tam yığın)", () => {
   let admin;
   const excel = (fileName, sheet, matrix) => ({ kind: "excel", fileName, sheets: [{ name: sheet, matrix }] });
   before(async () => {
-    server = await startTestServer();
+    // Vadeler sabit (25.09–05.10.2026): gerçek günle açılırsa 28.12.2026'dan sonra "durgun" (90 gün) sayılıp Vade Takip'ten çıkarlar (ders 13).
+    server = await startTestServer({ now: { time: "2026-09-27T09:00:00+03:00", fixed: true } });
     admin = await loginAdmin(server);
     const first = await admin.post("/api/workspace/dataset/stage", excel("Icra.xlsx", "İcra", [["DOSYA NO", "BORÇLU", "KALAN", "VADE", "DURUM", "MAHKEME"], ["2026/1", "Ali Veli", "6.000,00", "25.09.2026", "Açık", "Konya 3"], ["2026/2", "Ayşe Kaya", "5.000,00", "30.09.2026", "Açık", "Konya 5"]]));
     await admin.post("/api/workspace/dataset/commit", { stageId: first.data.data.stageId, mode: "replace" });

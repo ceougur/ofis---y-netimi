@@ -1,0 +1,29 @@
+kod /root/destek-ortam/teslim-257/agac · veri /root/destek-ortam/teslim-257/hiz/kopya256 · yük (başta) 1.49 1.25 1.09
+açılış 20515 ms
+veri: 1484 cari, 108561 cari satırı, 35934 fatura, 12084 kart; ölçülen kart plan-98b4c972-75a9-4653-a9ba-d6b3a5149f7d (5 taksit; carisinin satırı 104)
+en yoğun müşteri account-85390d6f-bcef-42bc-95e9-79a7071fe81c (104 satır); fatura invoice-7bfad5af-f674-49fd-86c2-710c6ff50062
+tur 1 · yük 1.34 1.24 1.09
+  Cari Listesi (ılık): 200 · 973 ms · olay döngüsü en çok 0 ms
+  cari kartı (ılık): 200 · 148.7 ms · olay döngüsü en çok 143.4 ms
+  fatura listesi (ılık): 200 · 572 ms · olay döngüsü en çok 569.9 ms
+  fatura kartı (ılık): 200 · 24.2 ms · olay döngüsü en çok 0 ms
+  Taksitler (ılık): 200 · 736.1 ms · olay döngüsü en çok 0 ms
+  kart penceresi (ılık): 200 · 38.8 ms · olay döngüsü en çok 37.4 ms
+  şüpheli kayıtlar (ılık): 200 · 2.1 ms · olay döngüsü en çok 0 ms
+  zil / takvim (ılık): 200 · 260.5 ms · olay döngüsü en çok 14.2 ms
+  Vade Takip (ılık): 200 · 1733.4 ms · olay döngüsü en çok 1722.8 ms
+  nakit akışı (ılık): 200 · 3981.9 ms · olay döngüsü en çok 3869.2 ms
+  Mizan (ılık): 200 · 1592 ms · olay döngüsü en çok 1590.7 ms
+  Açık Faturalar (ılık): 200 · 835.4 ms · olay döngüsü en çok 0 ms
+  Taksit Kartları (ılık): 200 · 647.5 ms · olay döngüsü en çok 0 ms
+  Alacak Yaşlandırma (ılık): 200 · 2401.1 ms · olay döngüsü en çok 2397 ms
+  İşlem Geçmişi (ılık): 200 · 56.5 ms · olay döngüsü en çok 50.7 ms
+  Değişiklik Geçmişi (ılık): 200 · 3.4 ms · olay döngüsü en çok 0 ms
+  Kaydım nerede (numara) (ılık): 200 · 120.9 ms · olay döngüsü en çok 0 ms
+  Kaydım nerede (tutar) (ılık): 200 · 210.2 ms · olay döngüsü en çok 0 ms
+  YAZIM tahsilat: 200 · 204.2 ms · olay döngüsü en çok 0 ms · kapı yolu scoped · kapı 20.5 ms
+  YAZIM Borç Yaz (kartı olan cari): 200 · 208 ms · olay döngüsü en çok 0 ms · kapı yolu scoped · kapı 8.8 ms
+  YAZIM Borç Yaz sil: 404 · 4.6 ms · olay döngüsü en çok 0 ms · kapı yolu scoped · kapı 8.8 ms
+  kart penceresi (yazımdan sonra ilk): 200 · 88.3 ms · olay döngüsü en çok 0 ms
+  Cari Listesi (yazımdan sonra ilk): 200 · 1723.4 ms · olay döngüsü en çok 0 ms
+yük (sonda) 1.43 1.27 1.10

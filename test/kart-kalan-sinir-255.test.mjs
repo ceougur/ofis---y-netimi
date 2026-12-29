@@ -146,14 +146,14 @@ describe("2.5.5 para-3 — kartın Kalan'ı ve yeni kart sınırı", { timeout: 
     await p.karttan(C, 200, ileri(), id);
     await bekle(id, [900, 200, 0, 100, 50, 550], "kâğıt");
     const [ekstre, makbuz] = await oku(id);
-    for (const metin of ["Alacak Yaz ile kapanan: 100,00 TL (tahsilat sayılmaz)", "Alış ile kapanan: 50,00 TL (tahsilat sayılmaz)"]) assert.ok(ekstre.includes(metin), `ekstre: ${metin}`);
-    for (const metin of ["Alacak Yaz ile kapanan", "Alış ile kapanan", "550,00 TL"]) assert.ok(makbuz.includes(metin), `makbuz: ${metin} — ${makbuz.slice(0, 600)}`);
+    for (const metin of ["Alacak Yaz ile Kapanan: 100,00 TL (tahsilat sayılmaz)", "Alış ile Kapanan: 50,00 TL (tahsilat sayılmaz)"]) assert.ok(ekstre.includes(metin), `ekstre: ${metin}`);
+    for (const metin of ["Alacak Yaz ile Kapanan", "Alış ile Kapanan", "550,00 TL"]) assert.ok(makbuz.includes(metin), `makbuz: ${metin} — ${makbuz.slice(0, 600)}`);
     const D = await cari("Kâğıt düz");
     const duz = await yeniBorc(D);
     await p.karttan(D, 200, ileri(), duz);
-    for (const metin of await oku(duz)) assert.doesNotMatch(metin, /ile kapanan/);
+    for (const metin of await oku(duz)) assert.doesNotMatch(metin, /ile kapanan/i);
   });
-  // Ekran yürüyüşü (24.12.2026): makbuzda "İade / değersiz ile kapanan" tutarın üstüne biniyor, "Alacak Yaz ile kapanan" tutara bitişik duruyordu (ilki 2.5.4'te de).
+  // Ekran yürüyüşü (24.12.2026): makbuzda "İade / Değersiz ile Kapanan" tutarın üstüne biniyor, "Alacak Yaz ile Kapanan" tutara bitişik duruyordu (ilki 2.5.4'te de).
   it("makbuz ve Taksit Ekstresi: aynı satırdaki yazılar birbirine binmez (üç kapanış birden, büyük tutar)", async () => {
     const font = ad => loadFont(fileURLToPath(new URL(`../server/assets/fonts/LiberationSans-${ad}.ttf`, import.meta.url)));
     const olcu = new PdfDocument({ fonts: { regular: font("Regular"), bold: font("Bold") } });
@@ -169,7 +169,7 @@ describe("2.5.5 para-3 — kartın Kalan'ı ve yeni kart sınırı", { timeout: 
       const { status, buffer } = await p.api.raw("GET", p.w(url));
       assert.equal(status, 200, url);
       const satirlar = Map.groupBy(pdfYazilar(buffer).filter(({ text }) => text.trim()), ({ y }) => y);
-      assert.ok([...satirlar.values()].flat().some(({ text }) => /^İade \/ değersiz ile kapanan/.test(text)), `${url}: iade satırı`);
+      assert.ok([...satirlar.values()].flat().some(({ text }) => /^İade \/ Değersiz ile Kapanan/.test(text)), `${url}: iade satırı`);
       for (const yazilar of satirlar.values()) {
         yazilar.sort((a, b) => a.x - b.x);
         for (const [sirasi, { text, font: ad, size, x }] of yazilar.slice(0, -1).entries()) {
@@ -272,14 +272,14 @@ describe("2.5.5 para-3 — kartın Kalan'ı ve yeni kart sınırı", { timeout: 
     await bekle(id, [900, 500, 0, 100, 0, 300], "L14");
     assert.equal(await bakiye(C), tl(300));
   });
-  it("L15 tek kartta bağsız tahsilattan sonra faturasız iade bugünkü gibi (S140 = A, S151 = B)", async () => {
+  it("L15 tek kartta bağsız tahsilattan sonra faturasız iade: kart iade kadar küçülür, alınan para kartta kalır (S-256-10 = A; S151 = B)", async () => {
     const C = await cari("L15");
     await satis(C, 900);
     const id = await ac(C, 900);
     await bagsiz(C, 500);
     await stoktanIade(C, 100);
     const { totals: t } = await kartOku(id);
-    assert.deepEqual([kurus(t.total), kurus(t.paid), kurus(t.remaining), await bakiye(C)], [300, 0, 300, 300].map(tl));
+    assert.deepEqual([kurus(t.total), kurus(t.paid), kurus(t.remaining), await bakiye(C)], [800, 500, 300, 300].map(tl));
   });
   it("L16 silinen ikinci kart geri yüklenir; arada 400 alınmışsa yüklenmez", async () => {
     const geri = async id => {
@@ -527,6 +527,7 @@ describe("2.5.5 para-3 — devredilmiş dosyada aynı sayılar", { timeout: 600_
     BOS: { adim: [fatura("01.12", 900), borcKarti("02.12", "02.12", 900, 3, "01.02"), taksitSil("03.12", 3)] },
     KARTTAN: { adim: [fatura("01.12", 900), borcKarti("02.12", "02.12", 900, 3, "01.02"), taksitSil("03.12", 3), karttan("05.12", 0, 350), tahsilat("07.01", 100)] },
     KENDI: { adim: [ikizAdimlari.kart("02.12", 3, 300, "01.02"), taksitSil("03.12", 3), karttan("05.12", 0, 350)] },
+    // KARTTAN (S129 = A): karttan 350, ocakta kart seçmeden 100; üçüncü taksiti silinmiş kartta 300 bölünmemiş. Bütün borç kartındır: Tahsil Edilen 450, Kalan carinin bakiyesi 450.
     // Aralıkta Borçta Kalsın ile kapatılmış kart: ocakta yeniden anlaşma (ret cümlesi yolu söyler).
     KAPALI: { adim: [ikizAdimlari.kart("01.12", 3, 300, "01.02"), karttan("05.12", 0, 200), ikizAdimlari.kartiKapat("09.12", 0)] },
     YENI: { adim: [ikizAdimlari.kart("10.12", 3, 300, "01.02"), alacakYaz("08.01", 100), ikizAdimlari.alis("09.01", 50)] },
@@ -535,7 +536,7 @@ describe("2.5.5 para-3 — devredilmiş dosyada aynı sayılar", { timeout: 600_
   };
   const BEKLENEN = {
     L1: [[900, 0, 0, 100, 0, 800]], L3: [[900, 0, 0, 0, 100, 800]], L4: [[900, 200, 0, 100, 50, 550]], L7: [[600, 300, 0, 0, 0, 300], [600, 0, 0, 0, 0, 600]], L7B: [[600, 300, 0, 0, 0, 300], [600, 0, 0, 0, 0, 600]],
-    BOS: [[900, 0, 0, 0, 0, 900]], KARTTAN: [[900, 350, 0, 0, 0, 550]], KENDI: [[900, 350, 0, 0, 0, 550]], KAPALI: [[900, 200, 0, 0, 0, 700]], L27: [[900, 0, 0, 100, 0, 800]], L28: [[900, 0, 0, 0, 300, 600]], YENI: [[900, 0, 0, 100, 50, 750]], DEVREDEN: [[900, 0, 0, 100, 50, 750]],
+    BOS: [[900, 0, 0, 0, 0, 900]], KARTTAN: [[900, 450, 0, 0, 0, 450]], KENDI: [[900, 350, 0, 0, 0, 550]], KAPALI: [[900, 200, 0, 0, 0, 700]], L27: [[900, 0, 0, 100, 0, 800]], L28: [[900, 0, 0, 0, 300, 600]], YENI: [[900, 0, 0, 100, 50, 750]], DEVREDEN: [[900, 0, 0, 100, 50, 750]],
   };
   const r = {};
   before(async () => {

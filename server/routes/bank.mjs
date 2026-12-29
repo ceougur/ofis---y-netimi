@@ -64,7 +64,9 @@ export function registerBankRoutes(router, context) {
     const values = service.settings.read();
     const sections = service.settings.sections().map(section => ({ ...section, items: section.items.map(item => (item.type === "fixed" ? item : { ...item, value: values[section.id]?.[item.key] })) }));
     // chart: hesap eşlemelerinde kodun yanında hesap adı (770 Genel Yönetim Giderleri …).
-    return { values, defaults: service.settings.defaults(), sections, chart: CHART };
+    // passive: pasife alınmış varsayılan hesap / POS; ekran onu "Pasif" diye seçili gösterir, başka ayar kaydedilince silinmez.
+    const passive = service.settings.passiveDefaults();
+    return { values, defaults: service.settings.defaults(), sections, chart: CHART, ...(Object.keys(passive).length ? { passive } : {}) };
   };
 
   // ---------- Özet, seçici, ayarlar ----------
@@ -372,7 +374,7 @@ export function registerBankRoutes(router, context) {
     const event = movements.eventRow(params.ref);
     if (event?.type === "fee" && text(body?.tax) && vouchers.needsInvoice({ type: "fee", tax: text(body.tax) })) auth.requirePermission(req, "invoices.manage");
     const result = vouchers.correct(user, params.ref, body, { requestId: requestIdOf(req, body) });
-    if (!result.replayed) changed(user, { eventId: result.next?.id });
+    if (!result.replayed && !result.unchanged) changed(user, { eventId: result.next?.id });
     ok(res, result);
   });
   router.put(`${BASE}/events/:ref/info`, async ({ req, res, params }) => {

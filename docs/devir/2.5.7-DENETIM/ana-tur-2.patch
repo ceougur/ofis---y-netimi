@@ -1,0 +1,118 @@
+diff --git a/client/assets/hof-bank.js b/client/assets/hof-bank.js
+index de7264a6f..9ebfad4dc 100644
+--- a/client/assets/hof-bank.js
++++ b/client/assets/hof-bank.js
+@@ -2041,7 +2041,7 @@
+         const feeTaxBox = field("feeTax")?.closest(".hof-field");
+         const feeTypeBox = field("feeType")?.closest(".hof-field");
+         if (initialType === "transfer" && feeTaxBox && feeTypeBox) feeTaxBox.after(feeTypeBox);
+-        wireVoucher(formNode, { meta, accounts, initialType, accountId: accountId || form0.accountId || "", initialGl: form0.gl || "", defaultTax, rateTouched, glLabel, picker, mode });
++        wireVoucher(formNode, { meta, accounts, initialType, accountId: accountId || form0.accountId || "", initialGl: form0.gl || "", defaultTax, rateTouched, glLabel, picker, mode, feeTypes });
+       },
+       onSubmit: async data => {
+         const kind = data.type || initialType;
+@@ -2150,7 +2150,7 @@
+     node.focus?.();
+   }
+   /** Türe ve vergiye göre alanları açar/kapatır, hesap listesini kurar, önizlemeyi günceller (yalnız gösterir; kural sunucuda). */
+-  function wireVoucher(form, { meta, accounts, initialType, accountId, initialGl = "", defaultTax, rateTouched, glLabel, picker, mode }) {
++  function wireVoucher(form, { meta, accounts, initialType, accountId, initialGl = "", defaultTax, rateTouched, glLabel, picker, mode, feeTypes }) {
+     const field = name => form.querySelector(`[name="${name}"]`);
+     const show = (name, visible) => {
+       const node = name === "partyId" ? picker || form.querySelector("[data-party-note]") : field(name)?.closest(".hof-field");
+diff --git a/test/e2e/senaryo-dokunmadan-para.mjs b/test/e2e/senaryo-dokunmadan-para.mjs
+index a0531e6be..a7dc4c1e9 100644
+--- a/test/e2e/senaryo-dokunmadan-para.mjs
++++ b/test/e2e/senaryo-dokunmadan-para.mjs
+@@ -696,7 +696,7 @@ try {
+     const sade = await hareketi({ kind: "out", qty: "0,375", unitPrice: "", date: "2026-08-22", note: "Ofis tüketimi", pay: "none" });
+     const kartlar = [`${W}/stock/${urun.id}`, cariKarti(musteri), cariKarti(tedarikci)];
+     const ac = id => stokTikla(urun.id, `[data-edit-move="${id}"]`);
+-    await pencere("Girişi Düzelt (açılış stoku)", { ac: ac(acilis), kartlar, kutu: { qty: 6, unitPrice: 80, pay: "none", date: "2026-08-02" }, bilinen: [{ neden: "açılış stoku satırına tutar yazılıyor; Toplam Giriş artıyor", db: [/^stock_moves\.amount: 0 → 480$/], sayi: [/\.amount: 0 → 480$/, /\.inAmount: [\d.]+ → [\d.]+$/] }] });
++    await pencere("Girişi Düzelt (açılış stoku)", { ac: ac(acilis), kartlar, kutu: { qty: 6, unitPrice: 80, pay: "none", date: "2026-08-02" } });
+     await pencere("Girişi Düzelt (havale)", { ac: ac(havale), kartlar, kutu: { qty: 4.5, unitPrice: 81.35, pay: "bank", bankAccountId: garanti.id, date: "2026-08-11", note: "Toplu alım" } });
+     await pencere("Girişi Düzelt (kredi kartı)", { ac: ac(kartla), kartlar, kutu: { qty: 3, unitPrice: 82.1, pay: "card", cardAccountId: kart2.id, date: "2026-08-12", note: "Kartla alım" } });
+     await pencere("Girişi Düzelt (açık hesap)", { ac: ac(veresiyeAlis), kartlar, kutu: { qty: 11, unitPrice: 79.9, pay: "account", accountId: tedarikci, date: "2026-08-13", note: "Veresiye alım" } });
+@@ -817,7 +817,8 @@ try {
+     await page.waitForSelector(`${BANKA} ${secici}`);
+     await otur();
+   };
+-  // 'Düzelt' eski fişi ters kaydedip yenisini yazar: yeni işlem formda ve defterde eskisinin aynısı olmalı; bütün hesap ve cari bakiyeleri aynı kalmalı.
++  // 'Düzelt' (2.5.7, D19): hiçbir şey değişmeden kaydedilince ters kayıt ve yeni kayıt yazılmaz. Yalnız açıklama değişince eski fiş ters kaydedilip yenisi yazılır: yeni işlem formda ve
++  // defterde açıklaması dışında eskisinin aynısı olmalı; bütün hesap ve cari bakiyeleri aynı kalmalı.
+   const ayrinti = async id => (await must("işlem", api.get(`${B}/events/${id}`)));
+   const islemOzeti = async id => {
+     const kart = await ayrinti(id);
+@@ -833,25 +834,33 @@ try {
+     mizan: (await must("mizan", api.get(`${B}/sub-trial`))),
+   });
+   const mizanYalin = value => JSON.stringify(value, (key, item) => (/debit|credit|borc|alacak|count|generatedAt|at$/i.test(key) ? undefined : item));
+-  const duzelt = async (ad, id, kutu, more = {}) => {
+-    let simdiki = id;
+-    let ozet = await islemOzeti(id);
+-    let once = await bakiyeler();
++  const duzelt = async (ad, id, kutu) => {
++    const ozet = await islemOzeti(id);
++    const once_ = await bakiyeler();
++    const sonuncu = () => store.get("SELECT id FROM fin_events WHERE type = ? AND status = 'active' AND reversal_of = '' ORDER BY seq DESC LIMIT 1", ozet.tur)?.id;
++    const sayilarAyni = async (on, gorOnce, gorSonra) => {
++      const cariFark = gorunumFarki(gorOnce, gorSonra).filter(item => /^(accounts|plans|stock|cash|cheques)\./.test(item));
++      ok(!cariFark.length, `${on}: cari, taksit, stok, kasa ve çek sayıları aynı${cariFark.length ? ` — ${cariFark.slice(0, 8).join(" ; ")}` : ""}`);
++      const son = await bakiyeler();
++      ok(JSON.stringify(once_.banka) === JSON.stringify(son.banka) && mizanYalin(once_.mizan) === mizanYalin(son.mizan), `${on}: hesap bakiyeleri aynı${JSON.stringify(once_.banka) === JSON.stringify(son.banka) ? "" : ` — ${JSON.stringify(once_.banka)} → ${JSON.stringify(son.banka)}`}`);
++    };
+     await pencere(ad, {
+-      ac: (...args) => bankaIslemi(simdiki, "ev-correct")(...args), kutu, ...more,
+-      karsilastir: async ({ on, gorOnce, gorSonra, bil, nedeni }) => {
+-        const cariFark = gorunumFarki(gorOnce, gorSonra).filter(item => /^(accounts|plans|stock|cash|cheques)\./.test(item));
+-        ok(!cariFark.length, `${on}: cari, taksit, stok, kasa ve çek sayıları aynı${cariFark.length ? ` — ${cariFark.slice(0, 8).join(" ; ")}` : ""}`);
+-        const yeniId = store.get("SELECT id FROM fin_events WHERE type = ? AND status = 'active' AND reversal_of = '' ORDER BY seq DESC LIMIT 1", ozet.tur)?.id;
+-        if (!ok(yeniId && yeniId !== simdiki, `${on}: düzeltilmiş yeni işlem yazıldı`)) return;
+-        const sonraki = await islemOzeti(yeniId);
+-        const farklar = gorunumFarki(yaprak(ozet), yaprak(sonraki));
+-        ok(bireBir(farklar, bil?.islem), `${on}: ${bil?.islem ? `${nedeni}: yeni işlemde yalnız ${bil.islem.length} fark` : "yeni işlem eskisinin aynısı (form, fiş satırları, gün, valör, fatura)"}${farklar.length ? ` — ${farklar.slice(0, 10).join(" ; ")}` : ""}`);
+-        const son = await bakiyeler();
+-        ok(JSON.stringify(once.banka) === JSON.stringify(son.banka) && mizanYalin(once.mizan) === mizanYalin(son.mizan), `${on}: hesap bakiyeleri aynı${JSON.stringify(once.banka) === JSON.stringify(son.banka) ? "" : ` — ${JSON.stringify(once.banka)} → ${JSON.stringify(son.banka)}`}`);
+-        simdiki = yeniId;
+-        ozet = sonraki;
+-        once = son;
++      ac: (...args) => bankaIslemi(id, "ev-correct")(...args), kutu,
++      karsilastir: async ({ once, sonra, on, gorOnce, gorSonra }) => {
++        const satirlar = farkSatirlari(fark(once, sonra, {}));
++        ok(!satirlar.length && store.get("SELECT status FROM fin_events WHERE id = ?", id).status === "active", `${on}: değişiklik yok, ters kayıt ve yeni kayıt yazılmadı${satirlar.length ? ` — ${satirlar.slice(0, 10).join(" ; ")}` : ""}`);
++        await sayilarAyni(on, gorOnce, gorSonra);
++      },
++    });
++    await pencere(`${ad}, yalnız açıklama değişince`, {
++      ac: (...args) => bankaIslemi(id, "ev-correct")(...args), kutu, tur: 1, dokun: () => page.fill(`${UST} form [name="description"]`, "Yeni açıklama"),
++      karsilastir: async ({ on, gorOnce, gorSonra }) => {
++        const yeniId = sonuncu();
++        if (!ok(yeniId && yeniId !== id && store.get("SELECT status FROM fin_events WHERE id = ?", id).status !== "active", `${on}: eskisi ters kaydedildi, düzeltilmiş yeni işlem yazıldı`)) return;
++        const farklar = gorunumFarki(yaprak(ozet), yaprak(await islemOzeti(yeniId)));
++        const baska = farklar.filter(item => !/^\.(form\.description|aciklama|fatura\.note): "Dekont açıklaması" → "Yeni açıklama"$/.test(item));
++        ok(farklar.length > baska.length && !baska.length, `${on}: yeni işlem açıklaması dışında eskisinin aynısı (form, fiş satırları, gün, valör, fatura)${baska.length ? ` — ${baska.slice(0, 10).join(" ; ")}` : ""}`);
++        await sayilarAyni(on, gorOnce, gorSonra);
+       },
+     });
+   };
+@@ -917,9 +926,7 @@ try {
+     const anahtar = (await must("ayarlar", api.get(`${B}/settings`))).values.fee.types.find(item => item.name === "Kiralık Kasa").key;
+     const kasaMasrafi = await fis({ type: "fee", accountId: garanti.id, amount: "63,15", date: "2026-08-29", feeType: anahtar, tax: "bsmv_incl", taxRate: "5", ...ek });
+     await must("masraf türünü kaldır", api.put(`${B}/settings`, { values: { fee: { types: turler } } }));
+-    const turEft = { neden: "ayarlardan kaldırılmış masraf türü EFT'ye dönüyor, hesabı 653 yerine 770", kutu: [/^feeType: kutuda "eft", kayıtta "kiralık-kasa"$/] };
+-    const hesapDegisir = no => new RegExp(`^\\.satirlar\\[${no}\\]: .*gl\\\\":\\\\"653.* → .*gl\\\\":\\\\"770`);
+-    await duzelt("İşlemi Düzelt (masraf türü ayarlardan kaldırılmış)", kasaMasrafi, { accountId: garanti.id, date: "2026-08-29", feeType: anahtar, amount: 63.15, ...ek }, { bilinen: [{ ...turEft, islem: [/^\.form\.feeType: "" → "eft"$/, hesapDegisir(0), hesapDegisir(1)] }, turEft] });
++    await duzelt("İşlemi Düzelt (masraf türü ayarlardan kaldırılmış)", kasaMasrafi, { accountId: garanti.id, date: "2026-08-29", feeType: "kayittaki-tur", amount: 63.15, ...ek });
+   });
+   await adim("pos-karti", "POS'u Düzenle (her alanı standarttan farklı; komisyon vergisi sağlayıcının standardı değil) ve Komisyon Oranları", async () => {
+     const ac = (id, act) => async () => {
+@@ -975,8 +982,7 @@ try {
+       await pencere("Banka Ayarları (hepsi standarttan farklı)", { ...ortak, kutu });
+       await must("Varsayılan POS pasif", api.post(`${B}/pos/${ayarPosu.id}/status`, { status: "passive" }));
+       await must("Varsayılan hesap pasif", api.post(`${B}/accounts/${ayarHesabi.id}/status`, { status: "passive" }));
+-      const varsayilan = { neden: "pasife alınmış varsayılan hesap ve POS, başka bir ayar kaydedilince boşalıyor", kutu: [/^account\.defaultAccountId: kutuda "", kayıtta "bacc-/, /^account\.defaultPosId: kutuda "", kayıtta "pos-/] };
+-      await pencere("Banka Ayarları (varsayılan hesap ve POS pasif)", { ...ortak, kutu, bilinen: [{ ...varsayilan, db: [/^settings\.value: \{"account":\{"defaultAccountId":"bacc-.* → \{"account":\{"defaultAccountId":"","defaultPosId":""\}/] }, varsayilan] });
++      await pencere("Banka Ayarları (varsayılan hesap ve POS pasif)", { ...ortak, kutu });
+     } finally {
+       await must("ayarları sıfırla", api.post(`${B}/settings/reset`, {}));
+     }

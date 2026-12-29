@@ -255,12 +255,9 @@ try {
   await moveClock(clock, page, "2027-01-03T09:00:00");
   await must("Aralık mahsubu", api.post(`${W}/tax/vat-offset`, { month: "2026-12" }));
   await kartAc(aralik);
-  await page.click(`${inv} [data-act="cancel"]`);
-  await page.waitForSelector(`${top} [name="reason"]`);
-  ok(/31\.12\.2026 tarihiyle ters kayıt yazılır/.test(await textOf(top)), "pencere ters kaydın gününü 31.12.2026 söyler");
-  await page.click(`${top} button[type="submit"]`);
-  await page.waitForFunction(sel => /hiçbir kayıt değişmedi/.test(document.querySelector(sel)?.textContent || "") || /hiçbir kayıt değişmedi/.test(document.querySelector(".hof-toast-stack, .hof-toasts, .hof-toast")?.textContent || ""), top);
-  const ret = `${await textOf(top)} ${await textOf(".hof-toast")}`;
+  // 2.5.7 C2: reddedilecek iptal baştan kapalıdır; nedeni ve yolu düğmenin altında okunur.
+  ok(await page.$eval(`${inv} [data-act="cancel"]`, node => node.disabled), "İptal Et kapalı");
+  const ret = (await page.$$eval(`${inv} .hof-inv-blocks li`, nodes => nodes.map(node => node.textContent.replace(/\s+/g, " ").trim()))).find(satir => satir.startsWith("İptal Et kapalı:")) || "";
   ok(/28\.12\.2026 tarihli.*Aralık 2026 KDV mahsubu yapılmış.*Ne yapmalı:.*mahsubunu geri alın, faturayı iptal edin, mahsubu yeniden yapın; ya da bu yıl iade faturası kesin\./.test(ret), "neden ve ne yapılacağı okunur");
   await shot("e-yil-kapali");
   ok(db("SELECT status FROM invoices WHERE id = ?", aralik)[0].status === "issued", "fatura iptal edilmedi");

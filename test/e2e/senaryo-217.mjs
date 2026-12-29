@@ -358,6 +358,10 @@ try {
     await admin.click(`${inv} [data-act="bulk-delete"]`);
     await admin.waitForSelector(`${modal} input[name="reason"]`, { timeout: 8000 });
     await admin.fill(`${modal} input[name="reason"]`, "deneme kayıtları");
+    // 2.5.7 S-257-1 = A: kaydedilmiş belge varken belgeler listelenir; adet elle yazılmadan Sil kapalıdır.
+    ok((await admin.$$(`${modal} .hof-bulk-list li`)).length === 3, "pencerede 3 belge tek tek listelendi");
+    ok((await admin.inputValue(`${modal} input[name="adet"]`)) === "" && (await admin.isDisabled(`${modal} form [type="submit"]`)), "adet kutusu boş, Sil kapalı");
+    await admin.fill(`${modal} input[name="adet"]`, "3");
     await admin.click(`${modal} form [type="submit"]`);
     await admin.waitForFunction(() => [...document.querySelectorAll(".hof-toast")].some(node => /^3 belge silindi/.test(node.innerText.trim())), null, { timeout: 15000 });
     ok(!(await call(admin, "/api/workspace/invoices?tab=all&limit=100")).data.invoices.some(doc => live.includes(doc.id)), "kaydedilmiş 3 belge komple silindi");
