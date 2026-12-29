@@ -147,6 +147,7 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
 65. AJANIN TABANI GÖNDERİLEBİLİR COMMIT OLUR: yalnız yerelde kalması gereken commit (bekleyen yama, deneme) ajana taban verilmez — ajanın raporu tabanıyla birlikte uzağa gider; ana oturum taban vermeden önce tabanın uzakta olduğunu `git branch -r --contains <taban>` ile okur.
 66. YENİ KAPI ADIMI, KAPININ ARACIYLA YERELDE KOŞULUR: ci.yml'ye eklenen her adım gönderilmeden önce ci.yml'deki satırıyla (`node tools/kanit.mjs kos …`) koşulur, "GEÇTİ" hükmü görülür; testin kendi çıkış kodunun 0 olması yetmez (tanınmayan özet satırı BELİRSİZ = kırmızı).
 67. İKİ SAHTE SAAT ÜST ÜSTE BİNMEZ: süreç saati kaydırılmış testte tarayıcı saati gerçek `Date` ile kurulur; ekran testi gece (00:00–06:00 UTC) de koşulup görülür; sahte sunucu / kısa süre sınırı, test süreci 8 sn donsa da programa "bağlantı koptu" dedirtmez.
+68. DIŞ SERVİS SIRADAN HESAPLA DENENİR: dış servis onayından sonra, ilk müşteriden ÖNCE, uygulamada hiçbir rolü olmayan sıradan bir hesapla baştan sona bağlantı denenir ve panelde her iznin erişim düzeyi okunur; yönetici / geliştirici hesabıyla geçen deneme tek başına kanıt değildir (Meta, EDM ve sonrakiler).
 
 ### Verimlilik (kullanıcı, 12.10.2026: "geçmişte yaptığın hatalardan aldığın dersleri göz önüne al; gereksiz zaman ve kullanım limitimi harcayacak işlemlerden uzak dur!")
 - Kanıt için GEREKEN kadar koşulur, fazlası değil: geliştirme sırasında yalnız değişen alanın testleri; tam `npm test` iş başına bir kez (bitişte); uzun koşular

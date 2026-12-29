@@ -4416,3 +4416,9 @@ Açık iş satırı, 2.5.6 yayımlanınca AYNEN taşındı:
 - SIRADA: (1) 2.5.7'nin KODU GELDİ (28.12.2026; birleşik uç yedek dalı claude/ajan-257-ana). HEDEF: ofisler 4 Ocak 2027 Pazartesi açılmadan yayında. Kalan her iş ANA OTURUMDA (kullanıcı 28.12.2026): eksikler, denetim, testler, depoya alma, GitHub, yayın. Öbür oturuma yeni iş ve düzeltme
   iletisi YOK, yalnız sorusu yanıtlanır. Ağır denetim 31.12.2026 02:10 TSİ'de (zamanlanmış görev kurulu); sıralı liste docs/devir/2.5.7-IS-LISTESI.md "BÜTÜN PAKETLER GELDİ". WHATSAPP YENİLEMESİ 2.5.8'E (kullanıcı 28.12.2026): 2.5.8 en geç 31.01.2027, yetişmezse yenileme tek başına çıkar (16.02.2027'den ÖNCE
   yayında; ikinci Meta başvurusu GEREKMEZ). Silineni Kurtarma 2.5.8; (2) büyük yük testi BİTTİ (28.12.2026; docs/devir/2.5.5-DEVAM/SON-ADAY.md madde 22; çok kişili ofiste hız 2.5.8'in ilk işi, S-258-1 = A); (3) eski kayıtlardaki müşteri bilgisi (ayrı gün, ayrıca onay).
+
+## Ders 68'in olayı (29.12.2026)
+
+Kullanıcı kararı (29.12.2026, AYNEN: "Ekle, çok utandım. Eli boş döndüm"). İlk gerçek müşteri bağlantısında WhatsApp'ı Bağla çalışmadı; Facebook penceresi "Özellik Kullanılmıyor" yazdı.
+Meta oturumunun bildirdiği neden: public_profile izni standart erişimdeydi; bu düzeyde yalnız uygulamada rolü olan hesaplar bağlanabiliyor. 18.12.2026'daki deneme uygulamanın yönetici hesabıyla yapıldığı için fark görülmemişti.
+Programın kodu değişmedi.
