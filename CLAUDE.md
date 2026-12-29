@@ -277,7 +277,7 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
   kullanıcıya açıkça söylenir. DÜŞÜK bulgu sonraki sürüme; UD + windows.yml ×2 aynı commit'te.
 
 ## Açık iş (yalnız güncel; eski blokların TAM metni `docs/GECMIS-KARARLAR.md`, son: "Arşiv 24.12.2026 (2)")
-- DURUM 65 — 2.5.7 (Taksit Kartı ve Devir Düzeltmeleri, Değişiklik Geçmişi) YAYINDA (29.12.2026 19:59 UTC, v2.5.7 = 7b76df789; canlı denetim yeşil). Kayıt: docs/devir/2.5.7-IS-LISTESI.md.
+- DURUM 65 — 2.5.7 (Taksit Kartı ve Devir Düzeltmeleri, Değişiklik Geçmişi) YAYINDA (29.12.2026 19:59 UTC, v2.5.7 = 7b76df789; canlı denetim yeşil; site kılavuzu canlıda, ceougur/destekofis#45). Kayıt: docs/devir/2.5.7-IS-LISTESI.md.
 - SIRADA: (1) 2.5.8 ("başla" denince): çok kişili ofiste hız, Silineni Kurtarma, WhatsApp yenilemesi (16.02.2027'den ÖNCE yayında), kalan bulgular ve 2.5.7'de yapılmayan testler (ZORUNLU, kullanıcı 29.12.2026: "Eksik testleri sonraki sürümde mutlaka yapalım diğer sürümle beraber");
   liste docs/devir/2.5.8-IS-LISTESI.md. "Ajan kullanma" kararı yalnız 2.5.7 içindi. Bulgu önce sorulur (aşağıda). Öbür oturuma ileti YOK, yalnız sorusu yanıtlanır.
   (2) eski kayıtlardaki müşteri bilgisi (ayrı gün, ayrıca onay).
