@@ -2625,7 +2625,8 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
         if (!rec) return;
         const s = dm.records.get(rec.id);
         const over = R.chance(0.15);
-        const amount = over ? s.remaining + moneyCents(1, 100) : R.chance(0.5) ? s.remaining : moneyCents(1, Math.max(1, Math.floor(s.remaining / 100)));
+        // Kırpma karşılıktakiyle aynı (2.4.8 MZ): kalan 1 TL'nin altındayken 1 TL deneniyor, programın doğru reddi fark sayılıyordu (tohum 51 × 3.000, işlem 2314: kalan 0,58).
+        const amount = over ? s.remaining + moneyCents(1, 100) : R.chance(0.5) ? s.remaining : Math.min(s.remaining, moneyCents(1, Math.max(1, Math.floor(s.remaining / 100))));
         const r = await api("POST", `/api/workspace/accounts/${rec.party}/doubtful/${rec.id}/write-off`, { amount: tl(amount), date: day, note: "Değersiz" });
         if (!open(day)) return expectReject(r, "period-locked", kind);
         // S264 = A (UD turu 3) yalnız o günün BAĞLI (faturaya bağlı) payını sınıra geri sayar; motorun şüpheli müşterilerinin tahsilatı bağsızdır → sınır gün sonu kalanı (değişmedi).
