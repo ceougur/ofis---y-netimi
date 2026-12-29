@@ -18,6 +18,11 @@ const firstSeed = arg("tohum", 1);
 const seeds = arg("tohumlar", 2);
 const every = arg("her", 1);
 const burst = arg("eszamanli", 60);
+// --bolum 5001-7000: aynı dizi (işlem sayısı ve tohum aynı) baştan yürür, yalnız bu aralık her işlemde doğrulanır, 7000'de durur. Uzun Doğrulama'da tek işe sığmayan dizi böyle bölünür; aralıkların
+// boşluksuz birleşimi test/ci-kapi-listesi.test.mjs'te tutulur. Eşzamanlı istek yağmuru yalnız son bölümdedir.
+const part = process.argv.includes("--bolum") ? process.argv[process.argv.indexOf("--bolum") + 1] : "";
+const [verifyFrom, stopAt] = part ? part.split("-").map(Number) : [1, operations];
+if (!(verifyFrom >= 1 && verifyFrom <= stopAt && stopAt <= operations)) throw new Error(`--bolum geçersiz: ${part} (1-${operations} içinde, örnek 1-${operations})`);
 let failed = 0;
 for (let seed = firstSeed; seed < firstSeed + seeds; seed++) {
   // bankPickLegacy (2.1.0 Aşama 5–6): motorun havalelerinin bir kısmı eski sürüm gibi hesap seçmeden yazılır (Hesabı Atanmamış). Aşama 7–8: cari
@@ -26,7 +31,7 @@ for (let seed = firstSeed; seed < firstSeed + seeds; seed++) {
   const started = performance.now();
   try {
     const admin = await loginAdmin(server);
-    const report = await runReconciliation({ client: admin, seed, operations, verifyEvery: every, burst, pos: !process.argv.includes("--pos-yok"), iadeYollari: !process.argv.includes("--iade-yollari-yok"), sigmaOf: sigmaReader(server), log: line => console.log(line) });
+    const report = await runReconciliation({ client: admin, seed, operations, verifyEvery: every, verifyFrom, stopAt, burst, pos: !process.argv.includes("--pos-yok"), iadeYollari: !process.argv.includes("--iade-yollari-yok"), sigmaOf: sigmaReader(server), log: line => console.log(line) });
     const seconds = (performance.now() - started) / 1000;
     const ms = report.integrityMs.slice().sort((a, b) => a - b);
     console.log(`\nTohum ${seed}: ${report.operations} işlem, ${report.checks} doğrulama, ${report.rejectedAsExpected} beklenen ret (eksiye düşürme / aşım), eşzamanlı ${report.burst?.requests || 0} istek · ${seconds.toFixed(1)} sn`);
@@ -44,7 +49,7 @@ for (let seed = firstSeed; seed < firstSeed + seeds; seed++) {
       failed += 1;
       console.log(`  ✗ UYUŞMAZLIK (${report.mismatches.length}):`);
       for (const m of report.mismatches.slice(0, 10)) console.log(`    ${m.at}\n      ${m.problems.join("\n      ")}`);
-    } else console.log("  ✓ Her işlemden sonra Kasa, cariler, stok, taksit kartları, faturalar, çek/senet ve ana defter kuruşu kuruşuna tutarlı.");
+    } else console.log(`  ✓ Her işlemden sonra${part ? ` (${verifyFrom}–${stopAt}. işlemler)` : ""} Kasa, cariler, stok, taksit kartları, faturalar, çek/senet ve ana defter kuruşu kuruşuna tutarlı.`);
   } finally {
     await server.close();
   }

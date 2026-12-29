@@ -317,7 +317,7 @@ export function coverMoney(M, accountId, { closed = false } = {}) {
 // rastgele seçimleri değişmez); model 128/129/644/654'ü plandan yazılmış kendi ayırma kuralıyla (doubtfulModel) hesaplar.
 // iadeYollari (2.5.7): bir kısmı peşin kalanı taksitli satış, taksitli satış faturasının ve veresiye stok satışının parasının geri verilmesi, stok kartından alıştan iade. Varsayılan kapalı: tohumlu
 // testlerin işlem sırası aynı kalır; uzun koşu (kos.mjs) ve test/mutabakat-iade-yollari-257 açar.
-export async function runReconciliation({ client, seed = 1, operations = 500, verifyEvery = 1, reportEvery = 50, burst = 40, span = 120, bank = true, pos = false, tahsileVer = true, k8 = true, borcKarti = true, supheli = true, iadeYollari = false, sigmaOf = null, log = () => {} }) {
+export async function runReconciliation({ client, seed = 1, operations = 500, verifyEvery = 1, verifyFrom = 1, stopAt = operations, reportEvery = 50, burst = 40, span = 120, bank = true, pos = false, tahsileVer = true, k8 = true, borcKarti = true, supheli = true, iadeYollari = false, sigmaOf = null, log = () => {} }) {
   const R = rng(seed);
   const api = async (method, url, body) => {
     const response = await (method === "GET" ? client.get(url) : method === "DELETE" ? client.del(url) : method === "PUT" ? client.put(url, body) : client.post(url, body));
@@ -2740,7 +2740,8 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
   for (let i = 0; i < items.length; i++) await op("alim").catch(() => {});
   await op("kasa").catch(() => {});
 
-  for (let i = 0; i < operations; i++) {
+  // Bölüm (kos.mjs --bolum): dizi baştan sona aynı yürür (doğrulama rastgele çekim yapmaz); yalnız verifyFrom … stopAt arası doğrulanır, stopAt'tan sonrası koşulmaz.
+  for (let i = 0; i < Math.min(operations, stopAt); i++) {
     // Kronoloji: çizelge geçmişten bugüne sıralı ilerler (geri gitmez).
     const next = addDays(D0, Math.floor(((i + 1) * span) / operations));
     if (next > cur) cur = next > T ? T : next;
@@ -2771,6 +2772,7 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
       if (!error.unexpected) throw error;
     }
     for (const row of [...M.entries, ...M.plans.values()]) row.madeAt ??= i + 1;
+    if (i + 1 < verifyFrom) continue;
     if ((i + 1) % verifyEvery === 0) {
       const p = await verify(`işlem ${i + 1} (${kind}, ${cur})`);
       if (p.length) { log(`✗ işlem ${i + 1} ${kind}:\n  ${p.join("\n  ")}`); break; }
@@ -2781,7 +2783,7 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
     }
   }
   // Eşzamanlı istek yağmuru: aynı ürünlere ve carilere aynı anda satış, tahsilat, kasa (onaylı; sıra bağımsız).
-  if (burst && !report.mismatches.length) {
+  if (burst && stopAt >= operations && !report.mismatches.length) {
     // Yağmurdaki Kasa çıkışları onaylıdır; "Engelle" ayarında onaylı çıkış da reddedileceği için ayar Uyar'a alınır.
     const warnAll = { cash: "warn", bank: "warn", card: "warn" };
     if ((await api("PUT", "/api/admin/negative-policy", warnAll)).status === 200) applyPolicy(warnAll);

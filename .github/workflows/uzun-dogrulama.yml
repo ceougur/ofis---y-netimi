@@ -63,9 +63,15 @@ jobs:
 
   mutabakat_uzun:
     if: (!github.event.repository.private) && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[uzun-dogrulama]'))
-    name: Mutabakat (tek sıralı uzun koşu, 10.000 işlem)
+    name: Mutabakat (tek sıralı uzun koşu, 10.000 işlem, ${{ matrix.bolum }})
     runs-on: ubuntu-latest
     timeout-minutes: 345
+    # 29.12.2026: dizi tek işe sığmıyor (345 dk'da kesildi). Aynı 10.000 işlemlik dizi her bölümde baştan yürür, her bölüm kendi aralığını HER işlemde doğrular; aralıklar boşluksuz (test/ci-kapi-listesi).
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        bolum: [1-5000, 5001-7000, 7001-8600, 8601-10000]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -77,11 +83,11 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Mutabakat uzun (kanıt kaydıyla)
-        run: node tools/kanit.mjs kos mutabakat-uzun-10000 --sure 330 -- npm run test:mutabakat -- --islem 10000 --tohum 11 --tohumlar 1
+        run: node tools/kanit.mjs kos mutabakat-uzun-10000-${{ matrix.bolum }} --sure 330 -- npm run test:mutabakat -- --islem 10000 --tohum 11 --tohumlar 1 --bolum ${{ matrix.bolum }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: kanit-mutabakat-uzun
+          name: kanit-mutabakat-uzun-${{ matrix.bolum }}
           path: kanit-cikti/
           if-no-files-found: warn
 
@@ -233,4 +239,4 @@ jobs:
           NEEDS_JSON: ${{ toJSON(needs) }}
         run: >-
           node tools/kanit.mjs kapi kanit --commit "$GITHUB_SHA"
-          --beklenen ikiz-tohum3-1000,kahin-ebelge-tohum1-5-islem300,kahin-cari-tohum1-30-islem120,kahin-tutar-tohum1-20-adet200,mutabakat-uzun-10000,mutabakat-ubuntu-latest-tohum1,mutabakat-ubuntu-latest-tohum2,mutabakat-ubuntu-latest-tohum3,mutabakat-ubuntu-latest-tohum4,mutabakat-ubuntu-latest-tohum5,mutabakat-ubuntu-latest-tohum6,mutabakat-ubuntu-latest-tohum7,mutabakat-ubuntu-latest-tohum8,mutabakat-ubuntu-latest-tohum9,mutabakat-ubuntu-latest-tohum10,mutabakat-windows-latest-tohum1,guvenilirlik-ubuntu-latest-bos-tohum1,guvenilirlik-ubuntu-latest-bos-tohum2,guvenilirlik-ubuntu-latest-bos-tohum3,guvenilirlik-ubuntu-latest-bos-tohum4,guvenilirlik-ubuntu-latest-bos-tohum5,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum1,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum2,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum3,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum4,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum5,guvenilirlik-windows-latest-bos-tohum1
+          --beklenen ikiz-tohum3-1000,kahin-ebelge-tohum1-5-islem300,kahin-cari-tohum1-30-islem120,kahin-tutar-tohum1-20-adet200,mutabakat-uzun-10000-1-5000,mutabakat-uzun-10000-5001-7000,mutabakat-uzun-10000-7001-8600,mutabakat-uzun-10000-8601-10000,mutabakat-ubuntu-latest-tohum1,mutabakat-ubuntu-latest-tohum2,mutabakat-ubuntu-latest-tohum3,mutabakat-ubuntu-latest-tohum4,mutabakat-ubuntu-latest-tohum5,mutabakat-ubuntu-latest-tohum6,mutabakat-ubuntu-latest-tohum7,mutabakat-ubuntu-latest-tohum8,mutabakat-ubuntu-latest-tohum9,mutabakat-ubuntu-latest-tohum10,mutabakat-windows-latest-tohum1,guvenilirlik-ubuntu-latest-bos-tohum1,guvenilirlik-ubuntu-latest-bos-tohum2,guvenilirlik-ubuntu-latest-bos-tohum3,guvenilirlik-ubuntu-latest-bos-tohum4,guvenilirlik-ubuntu-latest-bos-tohum5,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum1,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum2,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum3,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum4,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum5,guvenilirlik-windows-latest-bos-tohum1

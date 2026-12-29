@@ -132,7 +132,7 @@ describe("Uzun Doğrulama Kapısı — beklenen liste ↔ matris", () => {
   const namesOf = job => {
     const block = blockOf(job);
     const arr = key => (block.match(new RegExp(`^ {8}${key}:\\s*\\[([^\\]]*)\\]`, "m"))?.[1] || "").split(",").map(item => item.trim()).filter(Boolean);
-    const keys = ["os", "taban", "tohum"].filter(key => arr(key).length);
+    const keys = ["os", "taban", "tohum", "bolum"].filter(key => arr(key).length);
     let combos = [{}];
     for (const key of keys) combos = combos.flatMap(combo => arr(key).map(value => ({ ...combo, [key]: value })));
     // include listesi: "include:" satırından sonra girintisi 10 ve üstü olan satırlar; her "- " yeni bir birleşim.
@@ -168,8 +168,10 @@ describe("Uzun Doğrulama Kapısı — beklenen liste ↔ matris", () => {
     // Maliyet güvencesi: depo özel yapılırsa (dakikalar ücretli) uzun işler hiç başlamaz.
     for (const job of ["mutabakat", "mutabakat_uzun", "guvenilirlik", "kahin_ebelge", "kahin_cari", "kahin_tutar", "ikiz", "kapi"]) assert.match(blockOf(job), /\n {4}if: .*\(!github\.event\.repository\.private\)/, `${job}: yalnız herkese açık depoda`);
     // Tek sıralı uzun mutabakat (kullanıcı önerisi + baş mimar kararı 10.10.2026): 10.000 işlem, her işlemde doğrulama, kapıda bekleniyor.
-    assert.match(blockOf("mutabakat_uzun"), /--islem 10000 --tohum \d+ --tohumlar 1\n/);
-    assert.ok(expected.has("mutabakat-uzun-10000"));
+    // 29.12.2026: tek işe sığmadığı için dört bölümde; her bölüm aynı diziyi yürütür, bölümler 1 … 10.000'i boşluksuz ve çakışmasız kapsar (doğrulanmayan işlem kalmaz).
+    assert.match(blockOf("mutabakat_uzun"), /--islem 10000 --tohum \d+ --tohumlar 1 --bolum \$\{\{ matrix\.bolum \}\}\n/);
+    const parts = [...expected].filter(name => name.startsWith("mutabakat-uzun-10000-")).map(name => name.split("-").slice(-2).map(Number)).sort((a, b) => a[0] - b[0]);
+    assert.equal(parts.reduce((next, [from, to]) => (from === next && to >= from ? to + 1 : NaN), 1), 10001, `bölümler 1 … 10.000'i kapsamıyor: ${JSON.stringify(parts)}`);
     // İkiz karşılaştırması (prensip belgesi §2 2c (1)): son adayda en az 1.000 dizi.
     assert.match(blockOf("ikiz"), /--adet 1000\n/);
   });

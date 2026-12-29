@@ -1,0 +1,14 @@
+eski-kirmizi  kartsız   100 fatura · orta süre ms: fatura kartı 3 · cari kartı 7 · tahsilat yaz 26 · fatura iptal 21
+agac          kartsız   100 fatura · orta süre ms: fatura kartı 3 · cari kartı 7 · tahsilat yaz 26 · fatura iptal 24
+eski-kirmizi  kartlı    100 fatura · orta süre ms: fatura kartı 2 · cari kartı 9 · tahsilat yaz 32 · fatura iptal 23
+agac          kartlı    100 fatura · orta süre ms: fatura kartı 6 · cari kartı 9 · tahsilat yaz 32 · fatura iptal 22
+eski-kirmizi  kartsız   300 fatura · orta süre ms: fatura kartı 4 · cari kartı 17 · tahsilat yaz 46 · fatura iptal 31
+agac          kartsız   300 fatura · orta süre ms: fatura kartı 4 · cari kartı 17 · tahsilat yaz 47 · fatura iptal 33
+eski-kirmizi  kartlı    300 fatura · orta süre ms: fatura kartı 2 · cari kartı 23 · tahsilat yaz 57 · fatura iptal 32
+agac          kartlı    300 fatura · orta süre ms: fatura kartı 9 · cari kartı 20 · tahsilat yaz 56 · fatura iptal 32
+eski-kirmizi  kartsız  1000 fatura · orta süre ms: fatura kartı 10 · cari kartı 65 · tahsilat yaz 111 · fatura iptal 50
+agac          kartsız  1000 fatura · orta süre ms: fatura kartı 9 · cari kartı 66 · tahsilat yaz 116 · fatura iptal 50
+eski-kirmizi  kartlı   1000 fatura · orta süre ms: fatura kartı 2 · cari kartı 75 · tahsilat yaz 143 · fatura iptal 50
+agac          kartlı   1000 fatura · orta süre ms: fatura kartı 26 · cari kartı 74 · tahsilat yaz 144 · fatura iptal 52
+
+[exited with code 0]
