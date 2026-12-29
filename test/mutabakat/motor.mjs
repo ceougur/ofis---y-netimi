@@ -968,12 +968,12 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
     const shown = await cardView(accountId);
     const { ledger } = shown;
     const rows = cards.map(([id, p]) => ({ p, was: was.get(p), model: p.total, now: shown.get(id)?.total ?? p.total, paid: p.paid, held: holds(e, p) !== "hayir", at: shown.get(id)?.at ?? -1 }));
-    // Kart, açılırken var olan borçtan (azalmış hâliyle) büyük kalmaz: tohum 9 işlem 1229'da kart 4.195,03 = 10.09'daki bakiye. Silmeden önce de sığmıyorsa (geriye tarihli tahsilat, iade) ölçülmez.
+    // Kart, açılırken var olan borçtan (azalmış hâliyle) büyük kalmaz: tohum 9 işlem 1229'da kart 4.195,03 = 10.09'daki bakiye. Yalnız AÇIK taksit kesilir (S-256-7): önceden kapanmış kısım durur (tohum 6 işlem 2735: 220,58). Silmeden önce de sığmıyorsa (geriye tarihli tahsilat, iade) ölçülmez.
     for (const [id, p] of cards) {
       const [then, now] = [before.get(id), shown.get(id)];
       if (holds(e, p) !== "evet" || then?.atOpen === undefined || now?.atOpen === undefined || was.get(p) > then.atOpen) continue;
-      const most = Math.max(0, p.paid, now.atOpen);
-      if (now.total > most) throw Object.assign(new Error(`borç azalınca kart küçülmedi: kart ${tl(now.total)}, açıldığı gündeki borç ${tl(most)} (${id})`), { unexpected: true });
+      const most = Math.max(0, p.paid, then.paid, now.atOpen);
+      if (now.total > most) throw Object.assign(new Error(`borç azalınca kart küçülmedi: kart ${tl(now.total)}, en çok ${tl(most)} olabilirdi (açıldığı gündeki borç ya da kapanmış kısmı; ${id})`), { unexpected: true });
     }
     const exact = rows.every(row => row.now === row.model);
     if (rows.some(row => row.now < row.was || row.model < row.was)) report.coverDebt[cards.length > 1 || !exact ? "cut" : "single"] += 1;
