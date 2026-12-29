@@ -4422,3 +4422,10 @@ Açık iş satırı, 2.5.6 yayımlanınca AYNEN taşındı:
 Kullanıcı kararı (29.12.2026, AYNEN: "Ekle, çok utandım. Eli boş döndüm"). İlk gerçek müşteri bağlantısında WhatsApp'ı Bağla çalışmadı; Facebook penceresi "Özellik Kullanılmıyor" yazdı.
 Meta oturumunun bildirdiği neden: public_profile izni standart erişimdeydi; bu düzeyde yalnız uygulamada rolü olan hesaplar bağlanabiliyor. 18.12.2026'daki deneme uygulamanın yönetici hesabıyla yapıldığı için fark görülmemişti.
 Programın kodu değişmedi.
+
+## Arşiv 29.12.2026 (2.5.7 yayımlanınca Açık iş'ten kalkan blok, AYNEN)
+
+- DURUM 64 — 2.5.6 (yeni ana ekran) YAYINDA (27.12.2026 09:36 UTC, v2.5.6 = bdec840ff; canlı denetim yeşil; site kılavuzu canlıda, ceougur/destekofis#42). Kayıt: docs/devir/2.5.6-IS-LISTESI.md.
+- SIRADA: (1) 2.5.7 YAZILMIŞ HÂLİYLE çıkar (kullanıcı 28.12.2026, AYNEN: "Bu haliyle çıksın ama tüm testleri yap şimdi sadece ajan testi kullanma, iki göz ajanı kullanma"): testler şimdi koşar, bu sürümde ajan açılmaz; hedef 4 Ocak 2027 sabahından önce.
+  2.5.8: çok kişili ofiste hız, Silineni Kurtarma, WhatsApp yenilemesi (16.02.2027'den ÖNCE yayında; ikinci Meta başvurusu GEREKMEZ), kalan bulgular; liste docs/devir/2.5.8-IS-LISTESI.md. Bulgu önce sorulur (aşağıda). Öbür oturuma ileti YOK, yalnız sorusu yanıtlanır.
+  (2) eski kayıtlardaki müşteri bilgisi (ayrı gün, ayrıca onay).
