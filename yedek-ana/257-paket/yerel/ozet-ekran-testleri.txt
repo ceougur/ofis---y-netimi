@@ -1,0 +1,110 @@
+== gecmis
+  ✓ 820 px: ipucu sığar (yazı 188, yer 269)
+  ✓ sayfa hatası yok
+
+✓ senaryo-gecmis-257: 30 geçti, 0 kaldı, 0 denenmedi
+== senaryo-210
+✓ m16: eski oturumlar kapandı
+✓ tarayıcı hatası yok
+
+58/58 denetim geçti. Ekran görüntüleri: /home/user/ofis---y-netimi/test/e2e/artifacts/senaryo-210
+== senaryo-211
+■ Tarayıcı hataları
+✓ hiçbir ekranda tarayıcı hatası yok
+
+60/60 denetim geçti. Ekran görüntüleri: /home/user/ofis---y-netimi/test/e2e/artifacts/senaryo-211
+== senaryo-212
+■ Tarayıcı hataları
+✓ hiçbir ekranda tarayıcı hatası yok
+
+24/24 denetim geçti. Ekran görüntüleri: /home/user/ofis---y-netimi/test/e2e/artifacts/senaryo-212
+== senaryo-213
+■ Tarayıcı hataları
+✓ hiçbir ekranda tarayıcı hatası yok
+
+64 / 64 kontrol geçti.
+== senaryo-214
+✓ Sohbet → mesaj yazma (gelen mesaj sırasında): "merhaba" kesintisiz yazıldı (odak, değer ve imleç her harfte yerinde)
+✓ gelen mesaj iş parçacığına düştü (yazma kutusu bozulmadan)
+
+48 / 48 kontrol geçti.
+== senaryo-215
+✓ kaşe / imza ayarı kaydedildi
+✓ satış PDF'inde logo görseli gömülü
+
+73 / 73 kontrol geçti.
+== senaryo-216
+✓ Ürün Bazında Satış raporunda Stok Kodu kolonu (Stok Kodu; 1 satır)
+✓ stok raporunda Stok Kodu kolonu (Stok Kodu)
+
+55 / 55 kontrol geçti.
+== senaryo-217
+✓ sıfırlama sonrası 002 Kasa 0
+✓ 001 verisi aynı (Kasa 19000, 2 cari)
+
+69 / 69 kontrol geçti.
+== senaryo-218
+  ✓ cari Tablodaki Kayıt alanıyla kayda bağlı (2026/2)
+  ✓ "2026/2" adıyla cari yok
+
+50 / 50 denetim geçti.
+== senaryo-d5-devir-252
+  ✓ yetkisiz: sihirbaz çizilmez
+  ✓ sayfa hatası yok ()
+
+senaryo-d5-devir-252: 76 denetim geçti, 0 başarısız
+== senaryo-d5-v251-devir-252
+  ✓ arşivde cari kartında yazma düğmesi yok (yazma: —; görünen düğmeler: ×, ← Liste, Yazdır, Ayrıntılı Ekstre, Tümünü Gör, Tümü 4, Borç 2, Alacak 2, Tahsilat / Ödeme 1, Taksit 0, Fatura, Fatura, ↗, Listeye Dön,
+  ✓ sayfa hatası yok ()
+
+senaryo-d5-v251-devir-252: 17 denetim geçti, 0 başarısız
+== senaryo-d5t2-v251
+  ✓ arşiv dosyası yerinde
+  ✓ sayfa hatası yok ()
+
+senaryo-d5t2-v251: 24 denetim geçti, 0 başarısız
+== senaryo-d5t3-v251
+  ✓ çalışma yılında Ege kartı: borç toplamı EKRANDA ₺2.300,00
+  ✓ sayfa hatası yok ()
+
+senaryo-d5t3-v251: 20 denetim geçti, 0 başarısız
+== senaryo-is-akisi-248
+
+Sahte Meta toplam: ileti isteği 21, kabul 21, PDF 15, silinen PDF 9
+
+186 geçti, 0 kaldı
+== senaryo-raporlar
+✓ yetki verilen personelde tarayıcı hatası yok
+✓ tarayıcı hatası yok
+
+87/87 denetim geçti. Ekran görüntüleri: /home/user/ofis---y-netimi/test/e2e/artifacts/senaryo-rapor
+== senaryo-tablodan-aktar
+■ Tarayıcı konsolu
+✓ konsolda hata yok
+
+30/30 denetim geçti
+== senaryo-tarih-248
+  - TTL bildirilmedi: 30 gün + 1 sa'te PDF silinmedi — program 1 kez sildi, Meta yanıtı 400 (medya ömrü 30 gün: Meta medyayı kendisi düşürmüş; beklenen)
+  - TTL reddeden hesap: 30 gün + 1 sa'te PDF silinmedi — program 1 kez sildi, Meta yanıtı 400 (medya ömrü 30 gün: Meta medyayı kendisi düşürmüş; beklenen)
+
+43 geçti, 0 kaldı
+== senaryo-taslak
+✓ taslak indirmek mevcut veriye dokunmaz
+✓ tarayıcı hatası yok
+
+31/31 denetim geçti. Ekran görüntüleri: /home/user/ofis---y-netimi/test/e2e/artifacts/senaryo-taslak
+== senaryo-whatsapp
+■ Tarayıcı hataları
+✓ hiçbir ekranda tarayıcı hatası yok
+
+45 / 45 kontrol geçti.
+== ui-ux-217
+■ Dar ekran — Cari kart
+  58-dar-ekran-cari-kart.png
+
+406 / 407 denetim geçti (59 ekran). Bulgular: /home/user/ofis---y-netimi/test/e2e/artifacts/ui-ux-217/bulgular.md
+== yuruyus-s229-250
+  ✓ açık alış (alış faturası 30.000 kendi tarafında): 30000
+
+sayfa hatası: yok
+BEKLENEN DEĞİL: 0
