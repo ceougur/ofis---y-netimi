@@ -684,9 +684,13 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   //     no, tarih, eski hedef; devrin çalışma kimliğiyle: Devri Yenile / Geri Al aynı satırı tanır);
   //   - defter, KDV (iade ayı) ve stok (yeni yıl) normal fatura kuralıyla — DEĞİŞMEZ; asıl faturanın kartı / kapsayan kartları devirli dosyada K'de donmuştur (retarget çalışmaz — devirsiz
   //     K kilitli eşinde de S-KS35-2 = A / S-KLDK-2 = A kartı küçültmez).
-  const archiveEntries = () => archiveYearsOf(companies, companyId);
   // 2.5.5: geçen yılların iadeleri devredilmiş yılların arşivlerinden sayılır.
   const laterArchives = () => closedArchives(companies, companyId, period?.devirBase?.() || "");
+  // 2.5.8 (ET-58): Devri Yenile oturumunda düzeltilen yıl dosyanın kendisidir; faturası arşivinden ikinci kez sunulmaz.
+  const archiveEntries = () => {
+    const closed = new Set(laterArchives().map(entry => entry.year));
+    return archiveYearsOf(companies, companyId).filter(entry => closed.has(entry.year));
+  };
   const archiveRefsReady = () => Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'archive_refs'"));
   const ARCHIVE_RETURN_HELP = "İade, asıl faturası seçilmeden kaydedilmez. Ne yapmalı: Fatura → Satıştan İade (ya da Alıştan İade) penceresinde üstteki arama kutusundan faturayı yeniden seçin; geçen yılın faturaları listede ayrı grupta ('<yıl> (Devredilmiş Yıl)') durur.";
   const returnOriginalMissing = (id, year = "") =>
@@ -735,11 +739,12 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     return list;
   }
   /**
-   * İadenin asıl faturası: `arsiv:<yıl>:<fatura>` → arşivden; canlı fatura → invoiceRow; kayıtlı iadenin (existing) devir biçimindeki bağı (kalem / '' + başvuru) → arşivden;
+   * İadenin asıl faturası: `arsiv:<yıl>:<fatura>` → arşivden (faturası bu dosyada açıksa kendisi); canlı fatura → invoiceRow; kayıtlı iadenin (existing) devir biçimindeki bağı (kalem / '' + başvuru) → arşivden;
    * canlı dosyada olmayan ham kimlik → arşivlerde. Hiçbirinde yoksa dört alanlı ileti (404 return-original-missing).
    */
   function returnOriginalOf(originalId, existing = null) {
     const token = parseArchiveInvoiceId(originalId);
+    if (token && store.get("SELECT 1 AS found FROM invoices WHERE id = ?", token.id)) return invoiceRow(token.id);
     if (token) {
       const found = archivedOriginal(token.year, token.id);
       if (!found) throw returnOriginalMissing(token.id, token.year);
