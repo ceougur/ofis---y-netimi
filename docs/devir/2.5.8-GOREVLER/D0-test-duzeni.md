@@ -8,9 +8,8 @@
 3. Firefox ve Safari motoru denemesi (Z-4): `claude/ajan-258-motor` dalında geçici iş akışı, sonuç ekran görüntüleriyle okunur; kalıcı işe ondan sonra geçilir.
    SONUÇ (31.12.2026 09.05; GitHub'ın Linux ve Mac makineleri, görüntülere bakıldı):
    - Firefox 142: masaüstü gezintisi (senaryo-211) üç koşuda 60 / 60; telefon gezintisi 77 / 77; tek kullanıcının tarayıcısında 8 sekmenin 8'i açıldı. Ara sıra bitmeyen açılış deneme aracındandı (40'ta 15; tarayıcı ayarıyla 40'ta 0).
-   - Safari'nin motoru (WebKit 26.0): telefon gezintisi 77 / 77 (Linux ve Mac). Masaüstü gezintisi KUSUR 1 düzeltilmiş kopyada iki koşuda 60 / 60.
+   - Safari'nin motoru (WebKit 26.0): telefon gezintisi 77 / 77 (Linux ve Mac). Masaüstü gezintisi iki kusuru da düzeltilmiş kopyada iki koşuda 60 / 60; bugünkü hâliyle stok adımında duruyor (8 koşuda 8).
    - Gerçek Safari 27.2 (macOS 15 ve 26): Excel yüklü ekran 40 kez yenilendi, 40'ı açıldı. Deneme motorundaki çökme yalnız o derlemenin kusurudur; gezintide araya boş sayfa konarak geçilir (`dosyadanSonraYenile`).
-   - KUSUR 1 (S-258-53, sorulur; onaysız düzeltilmez): yenilemede ana ekran bazen eski görünümle açılıyor (gerçek Safari'de 100 yenilemede 6).
-   - BİLİNEN SINIR adayı: Stok › Yeni Ürün'de "Ürünü Aç"a 0 ms basılırsa (yalnız otomatik araç) Safari'de basış boşa gidiyor; 10, 30, 60 ve 120 ms'de gitmiyor. İnsan basışında görülmediği için sorulmaz ve düzeltilmez; test insan gibi 30 ms basar.
-   KALICI İŞ: `ajan-258-d0` dalında hazır, ikinci göndermeyle gider: Uzun Doğrulama'da "Ekran gezintisi (Firefox)" ve "Telefon gezintisi (Safari'nin motoru)". Safari'nin masaüstü gezintisi S-258-53 düzeltilince aynı işe eklenir (düzeltilmezse ara sıra kırmızı olurdu).
+   - İKİ KUSUR (S-258-53, soruldu; onaysız düzeltilmez): (1) yenilemede ana ekran bazen eski görünümle açılıyor (gerçek Safari'de 100 yenilemede 6); (2) Stok › Yeni Ürün'de "Ürünü Aç"a ilk basış WebKit 26.0'da hep, Safari 27.2'de yalnız 0 ms'lik otomatik basışta boşa gidiyor.
+   KALICI İŞ: `ajan-258-d0` dalında hazır, ikinci göndermeyle gider: Uzun Doğrulama'da "Ekran gezintisi (Firefox)" ve "Telefon gezintisi (Safari'nin motoru)". Safari'nin masaüstü gezintisi S-258-53 düzeltilince aynı işe eklenir (düzeltilmezse kırmızı olurdu).
 Bitti ölçüsü: iki commit'in CI hükmü ayrı ayrı `node tools/kanit.mjs ci <sha> --bekle <dk>` ile YEŞİL; UD işlerinin en uzunu 240 dakikanın altında (iş süreleri okunur, plana yazılır).
