@@ -2,7 +2,7 @@
 // Örnek: 900 satış, taksitler 200 / 300 / 400 (1 Aralık, 1 Ocak, 1 Şubat), aynı kişiden 250'lik alış. Dört yol da 0 / 250 / 400 kalan, 5 Aralık / 5 Ocak / 5 Şubat'ta Gecikmiş 0 / 250 / 650.
 // "NASIL BOZULUR?": mahsuptan önce / sonra karttan, seçilen taksite, cariden para alınmış · kart kısmen bölünmüş (kalanın vadesi taksitlerin önünde, arasında) · iki mahsup, biri kaldırılır · mahsuptan önce / sonra
 //   iade · kart açılmadan önce avans · Borç Yaz'ın kartı · iki faturanın iki kartı · hangi borcun olduğu belli olmayan kartlar · şüpheli · Borçta Kalsın · yıl kilidi · devirden önce Ocak'ta mahsup · v2.5.7'nin dosyası.
-// DERS 59 — HANGİ YANLIŞ KOD GEÇERDİ? Sondan düşen (eski) → dört yol; ödenmiş taksitin yerini de sayan → "önce karttan 200"ün dökümü; seçilen taksiti kaydıran → "3. taksite 400"; bölünmemiş kısmı hep önce sayan → KISMİ;
+// DERS 59 — HANGİ YANLIŞ KOD GEÇERDİ? Sondan düşen (eski) → dört yol; ödenmiş taksitin yerini de sayan → "önce karttan 200"ün dökümü; yalnız ilk mahsubun gününe bakan → "mahsup, karttan, mahsup, karttan"; seçilen taksiti kaydıran → "3. taksite 400"; bölünmemiş kısmı hep önce sayan → KISMİ;
 //   hep sonra sayan → VADESİZ KISIM; iadenin küçülttüğünü ikinci kez düşen → İADE SONRA (KISMİ); avansı mahsuba ekleyen → AVANS; öbür faturanın kartından düşen → İKİ FATURA.
 import assert from "node:assert/strict";
 import { mkdtempSync } from "node:fs";
@@ -10,7 +10,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { after, before, describe, it } from "node:test";
 import { boot } from "./banka-210-ortak.mjs";
-import { DEVIR_GUNU, OCAK, alis, devret, elle, faturaya, g, iade, kartiKapat, karttan, kos, parcaliFatura, supheli, tahsilat, taksite } from "./fixtures/ikiz-255-ortak.mjs";
+import { DEVIR_GUNU, OCAK, alis, devret, elle, faturaya, g, iade, kartiKapat, karttan, kos, parcaliFatura, supheli, tahsilat, taksitIadesi, taksite } from "./fixtures/ikiz-255-ortak.mjs";
 import { islemler, saat } from "./fixtures/para-254-ortak.mjs";
 import { CURRENT, bootVersion, tagsAvailable } from "./guvenilirlik/surumler.mjs";
 import { rng } from "./mutabakat/motor.mjs";
@@ -61,6 +61,9 @@ const H = {
   "önce 3. taksite 400": { adim: [...S, taksite("03.12", 0, 3, 400), mahsup("08.12", 250)], gec: [200, 250, 250], bak: 250, kart: [[0, 250, 0]], dokum: [[0, 200], [0, 50], [400, 0]] },
   "önce cariden 100": { adim: [...S, tahsilat("03.11", 100), mahsup("05.11", 250)], gec: [0, 150, 550], bak: 550, kart: [[0, 150, 400]], dokum: [[100, 100], [0, 150], [0, 0]] },
   "önce karttan 700, Mahsup Et 150": { adim: [...S, karttan("01.12", 0, 700), mahsup("08.12", 150)], gec: [0, 0, 50], bak: 50, kart: [[0, 0, 50]], dokum: [[200, 0], [300, 0], [200, 150]] },
+  // Her ay mal alınıp mahsup edilir, arada karttan para alınır (ders 63): her kapanış yazıldığı sıradaki yerinde kalır. 1 Aralık 200 = 100 mahsup + 100 para; 1 Ocak 300 = 50 para + 120 mahsup + 60 para.
+  "mahsup, karttan, mahsup, karttan": { adim: [...S, mahsup("05.11", 100), karttan("10.11", 0, 150), mahsup("05.12", 120), karttan("10.12", 0, 60)], gec: [0, 70, 470], bak: 470, kart: [[0, 70, 400]], dokum: [[100, 100], [110, 120], [0, 0]] },
+  "karttan 300 alınır, 250'si geri verilir, 100 alınır, mahsup 250": { adim: [...S, karttan("03.11", 0, 300), taksitIadesi("04.11", 0, 250), karttan("05.11", 0, 100), mahsup("06.11", 250)], gec: [0, 100, 500], bak: 500, kart: [[0, 100, 400]], dokum: [[150, 50], [0, 200], [0, 0]] },
   // AVANS: kart, avanstan artan 800 için.
   "önce 100 avans, kart 800": { adim: [tahsilat("31.10", 100), parcaliFatura("01.11", 900, "01.12"), elleKart("02.11", 800, [["01.12", 200], ["01.01", 300], ["01.02", 300]]), mahsup("05.11", 250)], gec: [0, 250, 550], bak: 550, kart: [[0, 250, 300]] },
   // KISMİ: sıra 1 Aralık 200, 15 Ocak bölünmemiş 400, 1 Şubat 300.
