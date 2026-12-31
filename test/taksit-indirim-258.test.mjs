@@ -5,9 +5,10 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { after, before, describe, it } from "node:test";
-import { boot } from "./banka-210-ortak.mjs";
+import { apiOf, boot } from "./banka-210-ortak.mjs";
 import { DEVIR_GUNU, OCAK, araVer, borcKarti, borcYaz, dagit, elle, g, kart, karttan, kos, supheli, tahsilat, taksitVadesi, taksite, taksitliFatura } from "./fixtures/ikiz-255-ortak.mjs";
 import { islemler, saat } from "./fixtures/para-254-ortak.mjs";
+import { createUser } from "./helpers.mjs";
 import { createLogger } from "../server/lib/logger.mjs";
 
 const TUR = "indirim";
@@ -132,7 +133,22 @@ describe("2.5.8 — indirimin sınırları ve tahsilat formu", { timeout: 300_00
   it("indirim gelir tablosunda satıştan indirim (611); Kasa'ya girmez", async () => {
     assert.equal(Math.abs(await p.hesap("611")) / 100, 1200);
   });
-  it("kapalı kart ve carisiz kart: ne yapılacağını söyleyen ret", async () => {
+  it("yetki: Alacak Yaz yetkisi olmayan indirim yazamaz ve nedenini okur; banka yetkisi aranmaz", async () => {
+    const rol = async (name, permissions) => {
+      const { id } = (await p.ok("rol", p.api.post("/api/admin/roles", { name, description: "", permissions })));
+      const uye = apiOf(await createUser(side.server, p.api.client, { username: `kart-${name.toLowerCase()}`, role: id }));
+      const users = await p.ok("kullanıcılar", p.api.get("/api/admin/users"));
+      await p.ok("şirket", p.api.put(`/api/companies/access/${users.find(x => x.username === `kart-${name.toLowerCase()}`).id}`, { companies: [p.company] }));
+      return (await uye.post(p.w(`plans/${K}/discount`), { amount: "10" }));
+    };
+    const yok = await rol("Taksit", ["plans.view", "plans.manage", "accounts.view"]);
+    assert.equal(yok.status, 403);
+    assert.match(yok.error || yok.data?.error, /Alacak Yaz yetkisi gerekir/);
+    assert.equal((await oku()).totals.remaining, 8800);
+    assert.equal((await rol("Bankasiz", ["plans.view", "plans.manage", "accounts.view", "accounts.manage"])).status, 200);
+    assert.equal((await oku()).totals.remaining, 8790);
+  });
+  it("kapalı kart: ne yapılacağını söyleyen ret", async () => {
     await p.ok("kapat", p.api.put(p.w(`plans/${K}`), { status: "closed" }));
     const kapali = await yaz({ amount: "100" });
     assert.deepEqual([kapali.status, kapali.code || kapali.data?.code], [409, "plan-closed"]);
