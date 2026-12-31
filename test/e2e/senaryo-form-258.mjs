@@ -85,7 +85,8 @@ try {
     esit(await page.$$eval(`${F} [data-hits="0"] li[data-item]`, nodes => nodes.map(node => (/Kıskaç|Kısa Dolap/.exec(node.textContent) || [""])[0])), ["Kısa Dolap", "Kıskaç"], "“Kıs” önerileri");
     await o.yaz("kaç");
     await page.keyboard.press("Enter");
-    await odakBekle(0, "qty");
+    // İmleç Miktar'a hemen geçer; ürün, sorgunun yanıtıyla gelir.
+    await page.waitForFunction(sel => document.querySelector(sel)?.value === "KSK", `${F} ${satir(0, "code")}`, { timeout: 5000 }).catch(() => null);
     esit(await Promise.all(["name", "code", "unitPrice"].map(alan => deger(0, alan))), ["Kıskaç", "KSK", "50,00"], "hızlı yazım + Enter: yazılan ürün gelir");
     esit(await odak(), "qty", "imleç Miktar'da");
     esit(await taslakKaydet(), "KSK/Kıskaç/1 · 60", "kaydedilen fatura");
