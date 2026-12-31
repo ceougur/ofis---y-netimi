@@ -817,6 +817,9 @@ function buildApp(overrides, opening) {
     if (archiveGate) throw new HttpError(403, archiveGate.message, { code: ARCHIVE_READ_ONLY_CODE, archive: archiveGate });
     // 2.5.2 D4c TUR 2: düzeltme oturumunda yalnız düzeltme ekranlarının uçları yazar (e-Belge gönderimi yok).
     if (renewMode && (!RENEW_WRITE_ALLOWED.test(pathname) || RENEW_SEND_BLOCKED.test(pathname))) {
+      // 2.5.8 (teklif planı kural 14): neden ayrıca yazılır.
+      if (/^\/api\/workspace\/offers(\/|$)/.test(pathname))
+        throw new HttpError(403, `${archive.year} devir düzeltme oturumunda teklif ve sipariş yazılmaz: yeni yılın faturaları bu dosyada görünmediği için siparişin kalanı yanlış çıkardı. Oturumu bitirip teklif ve siparişi çalışma yılında düzenleyin.`, { code: "devir-renew-read-only" });
       throw new HttpError(403, `${archive.year} devir düzeltme oturumunda yalnız fatura, cari, kasa, stok, çek / senet, taksit, banka ve KDV mahsup kayıtları ile Dönem Kilidi değiştirilir; bu işlem oturumda yapılamaz.`, { code: "devir-renew-read-only" });
     }
   }
