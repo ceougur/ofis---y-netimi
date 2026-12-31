@@ -64,7 +64,7 @@ const collator = new Intl.Collator("tr", { numeric: true, sensitivity: "base" })
 
 const MONEY_FORMAT = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-export function registerAccountRoutes(router, { store, bank, auth, audit, events, trash, config = {}, dataset = null, cash = null, period = null, plans = () => null, cheques = () => null, invoices = () => null, bankModule = () => null, doubtful = () => null, now: clock = systemClock, companies = null, companyId = "" }) {
+export function registerAccountRoutes(router, { store, bank, auth, audit, events, trash, config = {}, dataset = null, cash = null, period = null, plans = () => null, cheques = () => null, invoices = () => null, bankModule = () => null, doubtful = () => null, offers = () => null, now: clock = systemClock, companies = null, companyId = "" }) {
   const invoiceModule = () => (typeof invoices === "function" ? invoices() : invoices) || null;
   // İş saati (v2.1.0): context.now (config.now); sahte saatli testlerde de tek kaynak.
   const now = () => clock().toISOString();
@@ -1194,7 +1194,9 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       if (error instanceof HttpError) return { message: error.message, extra: error.extra, status: error.status };
       throw error;
     }
-    return null;
+    // 2.5.8 (teklif planı kural 16): açık teklif ya da siparişi olan cari silinmez (hareket değildir; Pasife Al önerilmez).
+    const open = offers()?.accountBlock(account.id);
+    return open ? { message: open.message, extra: { code: "offer-linked", offers: open.numbers } } : null;
   }
   function assertUnlocked(accountId, what) {
     const lock = lockedSince(accountId);
@@ -2935,5 +2937,12 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     return `Cari hareketi geri eklendi; bakiye ve Kasa yeniden hesaplandı.${kept.dropped ? ` ${bank.droppedText(kept.dropped)}` : ""}`;
   }
 
-  return { exists, accountRow, createFromPlan, matchPerson, planDuplicate, personIndex, personIndexFor, matchName, stockEntry, invoiceEntry, posEntry, doubtfulEntry, taxIdentity, fingerprint, deletedList, restoreDeleted, restoreEntry, detail, waFacts, list, groupSummary, allLedgers, assertUnlocked, invoiceLink, dueItems, openDueItems, dueFingerprint };
+  // 2.5.8: kabul edilen teklifin alıcısından yeni müşteri carisi (routes/offers.mjs; aday denetimi orada, aynı işlemde). Yetkili'nin caride kolonu yok, ek bilgi olarak yazılır.
+  function createFromOffer(user, party, offerNo) {
+    const input = accountInput({ ...party, type: "customer", fields: party.contact ? [{ label: "Yetkili", value: party.contact }] : [] }, user);
+    const id = insertAccount(user, input);
+    audit(user, "account.created", id, { name: input.name, type: input.type, from: "offer", offerNo });
+    return id;
+  }
+  return { exists, accountRow, createFromPlan, createFromOffer, matchPerson, planDuplicate, personIndex, personIndexFor, matchName, stockEntry, invoiceEntry, posEntry, doubtfulEntry, taxIdentity, fingerprint, deletedList, restoreDeleted, restoreEntry, detail, waFacts, list, groupSummary, allLedgers, assertUnlocked, invoiceLink, dueItems, openDueItems, dueFingerprint };
 }

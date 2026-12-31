@@ -38,7 +38,6 @@ export const AUDIT_LABELS = Object.freeze({
   "whatsapp.connection.removed": "WhatsApp bağlantısını kaldırdı",
   "whatsapp.connection.tested": "WhatsApp bağlantısını sınadı",
   "whatsapp.token.expired": "WhatsApp erişim belirtecinin süresi doldu",
-  "whatsapp.token.renewed": "WhatsApp bağlantısının süresi kendiliğinden uzatıldı",
   "whatsapp.embedded.steps": "WhatsApp'ı Bağla adımlarını yürüttü",
   "whatsapp.hook.registered": "WhatsApp durum bildirimini açtı",
   "whatsapp.hook.failed": "WhatsApp durum bildirimi açılamadı",
@@ -358,6 +357,20 @@ export const AUDIT_LABELS = Object.freeze({
   // Ayarlar
   "settings.client.updated": "Ofis ayarını değiştirdi",
   "settings.office.updated": "Ofis adını değiştirdi",
+  "offer.created": "Teklif kaydetti",
+  "offer.updated": "Teklifi düzeltti",
+  "offer.deleted": "Teklifi sildi",
+  "offer.restored": "Silinen teklifi geri yükledi",
+  "offer.accepted": "Teklifi kabul etti",
+  "offer.rejected": "Teklifi reddedildi olarak işaretledi",
+  "offer.reopened": "Teklifin reddini geri aldı",
+  "offer.settings.updated": "Teklif geçerlilik gününü değiştirdi",
+  "order.created": "Sipariş kaydetti",
+  "order.updated": "Siparişi düzeltti",
+  "order.deleted": "Siparişi sildi",
+  "order.restored": "Silinen siparişi geri yükledi",
+  "order.closed": "Siparişin kalanını kapattı",
+  "order.opened": "Siparişi yeniden açtı",
   "invoice.settings.updated": "Fatura Ayarları'nı değiştirdi",
   "office.report_header.updated": "Tabela Adı / Rapor ve Ekstre Başlığı'nı değiştirdi",
   "accounting.book_type.updated": "Defter Türü'nü değiştirdi",
@@ -408,7 +421,7 @@ export const AUDIT_TEMPLATES = Object.freeze({
 // Silme sayılan türler ve silme gibi sonuç verenler (fatura iptali, ters kayıt, Şirket Verisini Sıfırla, yedekten geri yükleme): "Silmeler" süzgeci. Taksit kartını kapatma ayrı tür değildir
 // (plan.updated); CLOSED_PLAN_SQL ile eklenir. Bu izlere bilgisayar ve birlikte silinen belgeler de yazılır (lib/audit.mjs).
 export const DELETION_TYPES = Object.freeze([
-  "invoice.deleted", "invoice.draft.deleted", "invoice.cancelled", "invoice.offset.removed",
+  "invoice.deleted", "invoice.draft.deleted", "invoice.cancelled", "invoice.offset.removed", "offer.deleted", "order.deleted",
   "account.deleted", "account.entry.deleted", "case.payment.deleted",
   "doubtful.deleted", "doubtful.provision.deleted", "doubtful.writeoff.deleted",
   "plan.deleted", "plan.item.deleted", "plan.entry.deleted", "plan.group.deleted", "plan.import-undone",
@@ -441,8 +454,9 @@ export function auditLabel(type, payload = null) {
  * 2.5.0 Ç4 dar kontrol DÜŞÜK: Fatura Ayarları'nın yazdığı üç tür (fatura ayarı, Tabela Adı / Rapor Başlığı, Defter Türü) "Ayarlar"a girmiyordu.
  */
 export const AUDIT_GROUPS = Object.freeze({
-  "settings.": Object.freeze(["settings.", "invoice.settings.updated", "office.report_header.updated", "accounting.book_type.updated", "cash.negative-policy", "bank.settings.", "profile.sector", "profile.label", "profile.column"]),
+  "settings.": Object.freeze(["settings.", "invoice.settings.updated", "offer.settings.updated", "office.report_header.updated", "accounting.book_type.updated", "cash.negative-policy", "bank.settings.", "profile.sector", "profile.label", "profile.column"]),
   fatura: Object.freeze(["invoice."]),
+  teklif: Object.freeze(["offer.", "order."]),
   cari: Object.freeze(["account.", "doubtful.", "case.payment."]),
   taksit: Object.freeze(["plan.", "account.bulk-plan", "dues."]),
   cek: Object.freeze(["cheque."]),

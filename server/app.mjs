@@ -62,6 +62,7 @@ import { registerDocumentRoutes } from "./routes/documents.mjs";
 import { registerFreeRoutes } from "./routes/free.mjs";
 import { createFreeSheets } from "./lib/free-sheets.mjs";
 import { createTrash } from "./lib/trash.mjs";
+import { registerOfferRoutes } from "./routes/offers.mjs";
 import { registerTrashRoutes } from "./routes/trash.mjs";
 import { registerChatRoutes } from "./routes/chat.mjs";
 import { registerDatasetRoutes } from "./routes/dataset.mjs";
@@ -101,7 +102,6 @@ import { mobileSyncFromConfig } from "./lib/mobile-sync.mjs";
 import { registerMobileAdminRoutes } from "./routes/mobile-admin.mjs";
 import { registerMobileTunnelRoutes } from "./routes/mobile-tunnel.mjs";
 import { attachTunnel } from "./lib/tunnel/attach.mjs";
-import { renewalDue } from "./lib/whatsapp/connection.mjs";
 import { createWhatsappHub } from "./lib/whatsapp/hub.mjs";
 import { createWhatsappHook, isHookRequest } from "./lib/whatsapp/hook.mjs";
 import { createWriteLock } from "./lib/write-lock.mjs";
@@ -628,15 +628,17 @@ function buildApp(overrides, opening) {
   // "/api/workspace/plans/:id" kalıbından önce kaydedilir (yönlendirici ilk eşleşeni seçer).
   context.planTransfer = registerPlanTransfer(router, { ...context, plans: () => context.plans, accounts: () => context.accounts });
   context.plans = registerPlanRoutes(router, { ...context, accounts: () => context.accounts, cheques: () => context.cheques, invoices: () => context.invoices, bankModule: () => context.bankAccounts?.module });
-  context.accounts = registerAccountRoutes(router, { ...context, plans: () => context.plans, cheques: () => context.cheques, invoices: () => context.invoices, bankModule: () => context.bankAccounts?.module, doubtful: () => context.doubtful });
+  context.accounts = registerAccountRoutes(router, { ...context, offers: () => context.offers, plans: () => context.plans, cheques: () => context.cheques, invoices: () => context.invoices, bankModule: () => context.bankAccounts?.module, doubtful: () => context.doubtful });
   // Şüpheli Ticari Alacaklar (2.3.0 İz 1; plan §3.11b): cari kartının 128/129 işlemleri; cari servisine (bakiye, Değersiz Alacak satırı) istek anında ulaşır.
   context.doubtful = registerDoubtfulRoutes(router, { ...context, accounts: () => context.accounts, invoices: () => context.invoices, bankModule: () => context.bankAccounts?.module });
   context.openingReview = registerOpeningReviewRoutes(router, context); // 2.5.0 Ç5-A: KG-16 "Açılış Olabilir" uçları (routes/opening-review.mjs)
-  context.stock = registerStockRoutes(router, { ...context, accounts: () => context.accounts, plans: () => context.plans, bankModule: () => context.bankAccounts?.module });
+  context.stock = registerStockRoutes(router, { ...context, offers: () => context.offers, accounts: () => context.accounts, plans: () => context.plans, bankModule: () => context.bankAccounts?.module });
   // Çek / Senet (v2.0.7): cari ve taksit defterine bağlı; Kasa tahsil/ödeme olaylarını okur.
   context.cheques = registerChequeRoutes(router, { ...context, accounts: () => context.accounts, plans: () => context.plans, bankModule: () => context.bankAccounts?.module });
   // Fatura (v2.0.15): belge birincil kayıt; stok, cari, Kasa (peşin), çek/senet ve taksit (vadeli) aynı işlemde yazılır.
-  context.invoices = registerInvoiceRoutes(router, { ...context, accounts: () => context.accounts, stock: () => context.stock, plans: () => context.plans, cheques: () => context.cheques, bankModule: () => context.bankAccounts?.module });
+  context.invoices = registerInvoiceRoutes(router, { ...context, offers: () => context.offers, accounts: () => context.accounts, stock: () => context.stock, plans: () => context.plans, cheques: () => context.cheques, bankModule: () => context.bankAccounts?.module });
+  // 2.5.8 Teklif ve Sipariş: para, stok ve defter yazmaz; kabulde cari açar (routes/offers.mjs).
+  context.offers = registerOfferRoutes(router, { ...context, accounts: () => context.accounts, stock: () => context.stock, invoices: () => context.invoices });
   // Ana Defter (v2.0.13): alt defterlerden türetilen çift yönlü yevmiye, hesap planı mizanı ve mutabakat kapısı.
   // 2.5.0 Ç3: kilitli dönemin donmuş defteri (lib/ledger-snapshots.mjs). __testLedgerRule / __testFreezeHook / freezeBatchLines YALNIZ test oluşturucusundan (üretimde yok).
   context.ledger = registerLedgerRoutes(router, { ...context, cash: () => context.cash, accounts: () => context.accounts, integrity: () => context.integrity, pos: () => context.bankAccounts?.pos,
@@ -1410,24 +1412,6 @@ function buildApp(overrides, opening) {
     }
   }
 
-  // 2.5.8: bu süreçte açılmamış şirketin WhatsApp belirteci bitişe 30 gün kala yenilensin diye şirket açılır (posDueCompanies kalıbı; yenilemeyi kendi kuyruğunun bakım turu
-  // yapar). Açılışta ve günde bir. Salt okunur lisansta ve kapıcı adresi yokken yenileme yapılamaz → açılmaz.
-  let waRenewTimer = null;
-  function renewWhatsappCompanies() {
-    if (hub || closed || !license.writable() || !context.mobileSync?.enabled?.()) return;
-    for (const company of companies.list()) {
-      if (!company || company.id === companyId || children.has(company.id) || company.deletedAt || company.deleted_at || maintenance?.has(company.id)) continue;
-      try {
-        const value = withCompanyDb(company, temp => temp.prepare("SELECT value FROM settings WHERE key = 'whatsapp.meta'").get()?.value ?? "");
-        if (!renewalDue(value, new Date(config.now()).getTime())) continue;
-        appFor(company);
-        log.info?.(`WhatsApp bağlantısı yenilenecek şirket açıldı: ${company.code} · ${company.name}`);
-      } catch (error) {
-        log.warn?.(`WhatsApp bağlantı süresi denetimi: ${company.code} okunamadı (${error.message})`);
-      }
-    }
-  }
-
   // Otomatik yedek (v2.0.20): ortak katmanda tek zamanlayıcı BÜTÜN şirketleri yedekler — bu açılışta hiç açılmamış şirket
   // de (veri tabanı kısa süreliğine salt okunur açılır); her şirket kendi klasörüne.
   const stopBackups = config.scheduleBackups && !hub
@@ -1511,7 +1495,7 @@ function buildApp(overrides, opening) {
   // korunur (sıfırlamadan sonra numara yeniden kullanılmaz).
   // 2.4.8 W2: WhatsApp Business API gönderimleri (wa_batches, wa_jobs) mesaj geçmişi gibi hareketle silinir; süren toplu gönderim makine defterinde de durdurulur
   // (sıfırlanan şirkette eski iş dirilmez; 24 saat sayacı ve aylık sayım defterde kalır).
-  const MOVEMENT_TABLES = ["cash_entries", "payments", "account_entries", "stock_moves", "invoice_offsets", "invoice_repeats", "invoice_lines", "invoices", "einvoice_inbox", "plan_entries", "plan_items", "plan_imports", "plans", "cheque_events", "cheques", "integrity_log", "message_sends", "wa_job_pdfs", "wa_jobs", "wa_batches", "trash", "audit_events", "error_log",
+  const MOVEMENT_TABLES = ["cash_entries", "payments", "account_entries", "stock_moves", "invoice_offsets", "invoice_repeats", "invoice_lines", "invoices", "trade_doc_lines", "trade_docs", "einvoice_inbox", "plan_entries", "plan_items", "plan_imports", "plans", "cheque_events", "cheques", "integrity_log", "message_sends", "wa_job_pdfs", "wa_jobs", "wa_batches", "trash", "audit_events", "error_log",
     "fin_events", "bank_lines", "pos_sales", "pos_items", "cheque_collections", "bank_statements", "bank_statement_lines", "bank_matches", "bank_plans", "bank_jobs", "request_keys",
     // 2.5.0 Ç3: "ledger_snapshots" (2.1.0'dan beri bu listedeydi) çıkarıldı — donmuş defter silme tetikleyicisi bu döngüyü düşürürdü; clearSnapshots siler (aşağıda).
     // 2.3.0 İz 1 (plan §3.11b/4 "Şirket Verisini Sıfırla listeleri"): şüpheli alacak kayıtları ve karşılıkları hareketle silinir.
@@ -1695,7 +1679,6 @@ function buildApp(overrides, opening) {
     },
     mobileRemote: context.mobileRemote,
     mobileSync: context.mobileSync, // 2.4.7 M3
-    renewWhatsappCompanies, // 2.5.8: günlük tarama (testler elle çağırır)
     whatsapp, // 2.4.8 W2: defter, işçi, bağlantı kaydı (testler ve araçlar)
     // Uzaktan erişim dinleyicisi (2.4.7 M2): yalnız yerel döngü adresinde (tünel istemcisi aynı bilgisayardan bağlanır); ofis ağına açılmaz.
     listenRemote(port = 0, host = "127.0.0.1") {
@@ -1719,9 +1702,6 @@ function buildApp(overrides, opening) {
           if (!hub) {
             whatsapp.scheduler.start();
             setImmediate(openWhatsappCompanies);
-            setImmediate(renewWhatsappCompanies);
-            waRenewTimer ||= setInterval(renewWhatsappCompanies, 24 * 3_600_000);
-            waRenewTimer.unref?.();
           }
           if (!hub && overrides.posQueue !== false) {
             posQueue.start();
@@ -1745,7 +1725,6 @@ function buildApp(overrides, opening) {
       if (!hub) await whatsapp.scheduler.stop();
       posQueue.stop();
       clearInterval(posHubTimer);
-      clearInterval(waRenewTimer);
       stopBackups();
       clearInterval(sessionTimer);
       clearInterval(context.integrity?.scanTimer);
