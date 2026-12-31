@@ -294,9 +294,14 @@ def saf_net(m, cari, netles=True, kesim=None, zincir=None):
         if f["tur"] == "satis" and f["taksitli"]:
             plan = f.get("taksit") or {}
             n, ilk = int(plan.get("sayi", 1)), plan.get("ilkVade") or f["tarih"]
+            taksitli_ = f["tutar"] - f.get("p54kes", 0)  # bakım 54 (§66 Y54-7): son taksitleri silinen kartta taksitler baştan bu toplama kadar; kalanı faturanın gününde
             for i in range(n):
                 tutar = f["tutar"] // n + (f["tutar"] - (f["tutar"] // n) * n if i == n - 1 else 0)
+                tutar = min(tutar, taksitli_)
+                taksitli_ -= tutar
                 S.append([1, True, f["tarih"], _ay_sonra(ilk, i), (f["seq"], i + 1), tutar, "%s#%d" % (ad, i + 1), None, ad])
+            if f.get("p54kes"):
+                S.append([1, True, f["tarih"], f["tarih"], (f["seq"], n + 1), f["p54kes"], "%s#%d" % (ad, n + 1), None, ad])
             continue
         S.append([1 if f["tur"] == "satis" else -1, True, f["tarih"], f["tarih"], (f["seq"], 0), f["tutar"], ad, None, None])
     for hn, h in m.hareketler.items():
