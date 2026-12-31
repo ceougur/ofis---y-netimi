@@ -130,9 +130,15 @@ describe("2.5.8 — WhatsApp bağlantısı kendiliğinden yenilenir", () => {
     assert.equal((await c.kart()).tokenExpiry.expiredBy, "meta", "ön koşul: Süresi Doldu (Meta)");
     await c.bakim();
     assert.equal(c.meta.degisimler().length, 0);
+    // Bilgileri Değiştir (belirteç aynı kalır): yol artık Elle Bağla, süre sürer ama program yenilemez.
+    c.ilk = c.bagla();
+    assert.equal((await c.api.put(URLS.conn, { phoneNumberId: PNID, wabaId: WABA })).status, 200);
+    c.gun(101 + 40);
+    await c.bakim();
+    assert.deepEqual([(await c.kart()).tokenExpiry.daysLeft, (await c.kart()).autoRenew, c.meta.degisimler().length], [20, undefined, 0]);
     const elle = c.meta.ver({ bitis: T0 + 4000 * GUN });
     assert.equal((await c.api.put(URLS.conn, { phoneNumberId: PNID, wabaId: WABA, token: elle })).status, 200);
-    c.gun(160);
+    c.gun(200);
     await c.bakim();
     const kart = await sina(c);
     assert.deepEqual([kart.mode, kart.autoRenew, c.meta.degisimler().length], ["manual", undefined, 0]);
@@ -166,6 +172,28 @@ describe("2.5.8 — WhatsApp bağlantısı kendiliğinden yenilenir", () => {
       await c.bakim();
       assert.deepEqual(c.meta.degisimler().map(i => i.params.fb_exchange_token).sort(), [ilk, ikinciBelirtec].sort(), "iki şirket kendi belirtecini yeniler");
       for (const sorgu of ["", q]) assert.equal((await c.kart(sorgu)).tokenExpiry.expiresAt, iso(c.clock.ms() + SURE_SN * 1000), sorgu || "001");
+    } finally {
+      await c.kapat();
+      removeTestDir(kok);
+    }
+  });
+
+  it("düşen denemeden sonra program aynı gün yeniden açılırsa ikinci deneme yok (günde bir kuralı dosyada)", async () => {
+    const kok = mkdtempSync(path.join(tmpdir(), "wa-yenile-"));
+    const yer = { dataDir: path.join(kok, "data"), backupDir: path.join(kok, "backups") };
+    let c = await startYenileme({ t0: T0, ...yer });
+    try {
+      c.meta.hata = { ileti: "Rejected" };
+      c.gun(31);
+      await c.bakim();
+      const onceki = { fake: c.fake, meta: c.meta, kapi: c.kapi, clock: c.clock, lisans: c.lisans };
+      await c.server.close();
+      c = await startYenileme({ t0: T0, onceki, ...yer });
+      await c.bakim();
+      assert.equal(c.meta.degisimler().length, 1);
+      c.gun(32);
+      await c.bakim();
+      assert.equal(c.meta.degisimler().length, 2, "ertesi gün yeniden");
     } finally {
       await c.kapat();
       removeTestDir(kok);
@@ -315,6 +343,7 @@ describe("2.5.8 — WhatsApp bağlantısı kendiliğinden yenilenir", () => {
     await c.bakim();
     await c.bakim();
     c.store.setSetting = asil;
+    assert.deepEqual([c.gunluk.some(s => /yenilenemedi: kayıt yazılamadı/.test(s)), c.gunluk.some(s => /bakım turu çalışmadı/.test(s))], [true, false], "günlükte neden; bakım turu sürdü");
     assert.equal(c.meta.degisimler().length, 1);
     assert.deepEqual([(await c.kart()).tokenExpiry.expiresAt, await kullanilan(c) === c.ilk], [iso(BITIS), true]);
     c.gun(33);
