@@ -8,7 +8,12 @@ import assert from "node:assert/strict";
 import { readdirSync, renameSync } from "node:fs";
 import path from "node:path";
 import { after, before, describe, it } from "node:test";
+import { DatabaseSync } from "node:sqlite";
 import { AUDIT_LABELS } from "../server/lib/audit-catalog.mjs";
+import { createStore } from "../server/lib/db.mjs";
+import { WRITE_PERMISSIONS } from "../server/lib/license.mjs";
+import { MIGRATIONS, runMigrations } from "../server/lib/migrations.mjs";
+import { permissionsFor } from "../server/lib/permissions.mjs";
 import { UNDO_COUNT_TABLES } from "../server/lib/devir/undo.mjs";
 import { xlsxSheets } from "./banka-210-ortak.mjs";
 import { archiveFileOf } from "../server/lib/devir/archives.mjs";
@@ -29,6 +34,41 @@ before(async () => {
   k = await kur();
 });
 after(() => k?.server.close());
+
+describe("yetki ve göç 71", () => {
+  it("yerleşik roller fatura yetkisine göre alır; lisansı bitmiş ofiste yalnız yazma gizlenir", () => {
+    for (const role of ["admin", "avukat", "muhasebe", "personel"]) {
+      const own = new Set(permissionsFor(role));
+      assert.deepEqual([own.has("offers.view"), own.has("offers.manage")], [own.has("invoices.view"), own.has("invoices.manage")], role);
+    }
+    assert.deepEqual([WRITE_PERMISSIONS.includes("offers.manage"), WRITE_PERMISSIONS.includes("offers.view")], [true, false]);
+  });
+  it("özel rol ve kişiye özel ayar göçte fatura yetkisine bakarak alır; başka satır değişmez; ikinci koşu aynı", () => {
+    const store = createStore(new DatabaseSync(":memory:"));
+    runMigrations(store);
+    const kolon = table => store.all(`PRAGMA table_info(${table})`).filter(column => column.notnull && column.dflt_value === null && !column.pk).map(column => column.name);
+    const ekle = (table, row) => {
+      const full = { ...Object.fromEntries(kolon(table).map(name => [name, /_at$/.test(name) ? "2026-01-01T00:00:00.000Z" : `x-${row.id}`])), ...row };
+      store.run(`INSERT INTO ${table} (${Object.keys(full).join(", ")}) VALUES (${Object.keys(full).map(() => "?").join(", ")})`, ...Object.values(full));
+    };
+    ekle("roles", { id: "satis", name: "Satış", permissions_json: JSON.stringify(["invoices.view", "invoices.manage", "stock.view"]) });
+    ekle("roles", { id: "bakan", name: "Bakan", permissions_json: JSON.stringify(["invoices.view"]) });
+    ekle("roles", { id: "kasiyer", name: "Kasiyer", permissions_json: JSON.stringify(["cash.view"]) });
+    ekle("users", { id: "u1", username: "u1", role: "muhasebe", grants_json: JSON.stringify({ add: [], remove: ["invoices.manage"] }) });
+    ekle("users", { id: "u2", username: "u2", role: "personel", role_key: "kasiyer", grants_json: JSON.stringify({ add: ["invoices.view"], remove: [] }) });
+    const goc = MIGRATIONS.find(item => item.version === 71);
+    const hal = () => ({
+      roller: Object.fromEntries(store.all("SELECT id, permissions_json AS p FROM roles").map(row => [row.id, JSON.parse(row.p).filter(key => key.startsWith("offers."))])),
+      kisiler: Object.fromEntries(store.all("SELECT id, grants_json AS g FROM users WHERE id IN ('u1', 'u2')").map(row => [row.id, JSON.parse(row.g)])),
+    });
+    goc.up(store);
+    const bir = hal();
+    assert.deepEqual(bir.roller, { satis: ["offers.view", "offers.manage"], bakan: ["offers.view"], kasiyer: [] });
+    assert.deepEqual(bir.kisiler, { u1: { add: [], remove: ["invoices.manage", "offers.manage"] }, u2: { add: ["invoices.view", "offers.view"], remove: [] } });
+    goc.up(store);
+    assert.deepEqual(hal(), bir);
+  });
+});
 
 describe("silme engelleri", () => {
   it("cari: açık teklif ya da siparişte silinmez; reddedilince / kapatılınca silinir", async () => {
