@@ -1,7 +1,5 @@
 # teklif-sunucu — RAPOR
 
-SÜREN KOŞU: ikinci komşu koşusu (UTC + Europe/Istanbul); sonuçları bölüm 6'ya yazılacak.
-
 ## 1. SONUÇ
 Teklif ve Sipariş'in sunucu tarafı bitti: göç 71, `/api/workspace/offers` uçları (teklif, teklifsiz sipariş, kabul, ret, kapat / aç, kopya, liste, PDF / Excel), kalanın faturadan hesabı (arşiv yılları dahil), öbür modüllerle bağlar ve "Siparişte" miktarı. Fatura tarafına (`order_line_id`'nin yazılması) dokunulmadı; o iş teklif-fatura paketinde. Taban `5e0fc9d3e`; dal `ajan-258-teklif-sunucu`, yedek `claude/ajan-258-teklif-sunucu`. Uç sözleşmesi: aynı klasörde `SOZLESME.md`.
 
@@ -35,13 +33,17 @@ Liste sorgu sayısı sabittir (teklif 4, sipariş 7; 1 satırda da 5.000'de de).
 | devir-d3-damga-kaynak | "veri dışı" listesine `offer.`, `order.` | plan bölüm 4 (`DATA_AUDIT_TYPES`) |
 
 ## 5. Eski kod, mutasyon, rastgele dizi
-- Taban commit'in ayrı kopyasında dört dosya: yaşam 19 / 19, kabul 11 / 11, çıktı 6 / 7, bağlar 12 / 12 kırmızı; neden "Endpoint bulunamadı" (404) ya da "no such table: trade_docs". Yeşil kalan tek test fatura PDF özetidir (değişmediğinin kanıtı; ayrıca 7 örnek belge eski ve yeni kodda bayt bayt aynı).
-  Yetki / göç testleri (2) bu koşudan sonra eklendi; eski kodda koşulmadı.
+- Taban commit'in ayrı kopyasında dört dosya: yaşam 19 / 19, kabul 11 / 11, çıktı 6 / 7, bağlar 14 / 14 kırmızı; neden "Endpoint bulunamadı" (404) "no such table: trade_docs", yetki / göç testlerinde yetkinin ve göç 71'in olmaması. Yeşil kalan tek test fatura PDF özetidir (değişmediğinin kanıtı; ayrıca 7 örnek belge eski ve yeni kodda bayt bayt aynı).
 - Elle mutasyon 12 / 12 yakalandı: taslak kalanı düşürür · arşiv okunmaz · düzenlenen fatura kendini sayar · son gün süresi dolar · silinen numara yeniden verilir · satır sil-yaz · faturalananın altına iner · görülmeyen aday atlanır · kabulde miktar artar · kabul sürüme bakmaz · TL ve döviz tek toplam · kapalı sipariş Siparişte sayılır.
 - Rastgele dizi: 160 işlem × 2 tohum, testin kendi sayımına karşı; ayrılan 0. Eski kodda uç olmadığı için düzelen / bozulan sayısı yoktur.
 
 ## 6. DENENEN / DENENMEYEN / BİLİNEN SINIRLAR
-KOSU_SONUCU
+DENENEN (her dosya ayrı süreç, TZ=UTC, `HUKUK_LICENSE_URL` kapalı adres): 94 test dosyası; son hâlde hepsi çıkış 0, atlanan 0.
+- Yeni: teklif-258 19 / 19, teklif-kabul-258 11 / 11, teklif-cikti-258 7 / 7, teklif-baglar-258 14 / 14 (Europe/Istanbul'da da).
+- Komşular (90 dosya): haritadaki 17 ad, ders 58'in beşi, göç 71'in on dosyası, yetki, geri yükleme / yedek, devir ve Devri Yenile, fatura-215 / 216 / 217, e-Belge PDF, Silinenler, İşlem Geçmişi, stok, mobil, kaynak tarayıcılar, mutabakat-213, mutabakat-model-255.
+- İlk koşuda 5 dosya kırmızıydı, nedeni okunup düzeltildi: `trace` adlı yardımcı iz tarayıcısıyla çakışıyordu (adı değişti); `offers.view` okuma listesinde yoktu (bölüm 4); "Nerede Geçiyor"da bölüm sırası (sona alındı, beklenti değişmedi); ikisi yeni testlerin kendi kurulumu.
+- Bu 5 düzeltmeden önce yeşil olan komşular düzeltmeden sonra bütünüyle yinelenmedi; dokunulan yerin testleri yinelendi.
+- Belge PDF'leri ve liste PDF'i görüntüye çevrilip gözle okundu.
 
 DENENMEYEN: tam `npm test`, e2e, Windows, kâhin (hepsi ana oturumun / CI'nin) · ekran (teklif-ekran paketi) · gerçek fatura ekranından dönüşüm (bağ testte veri tabanına elle konuldu) · çok yıllı arşivle hız.
 
