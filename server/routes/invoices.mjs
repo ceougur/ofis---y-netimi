@@ -3682,8 +3682,31 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     for (const [planId, cut] of Object.entries(cuts)) {
       const total = Number(store.get("SELECT total FROM plans WHERE id = ? AND deleted_at IS NULL", planId)?.total);
       if (!Number.isFinite(total) || !plans()?.growForInvoice) continue;
-      if (plans().growForInvoice(user, planId, Number(cut) || 0, roundMoney(total + (Number(cut) || 0)), note, { items: Array.isArray(items[planId]) ? items[planId] : null, unplanned: unplannedCut(cut, items[planId]) })) touched.plans.add(planId);
+      if (plans().growForInvoice(user, planId, Number(cut) || 0, roundMoney(total + (Number(cut) || 0)), note, { items: Array.isArray(items[planId]) ? items[planId] : null, unplanned: unplannedCut(cut, items[planId]) })) {
+        touched.plans.add(planId);
+        (touched.grown ||= []).push({ id: planId, grow: Number(cut) || 0 });
+      }
     }
+  }
+
+  // S-258-14 = A (ET-14): since'ten sonra kaydedilmiş iade faturalarının Mevcut Borç kartlarından kestiği tutar geri konur, action yapılır, aynı tutar o günkü kartta bugünkü sırayla (vadesi en önce
+  // gelen açık taksitten) yeniden kesilir ve kesim kaydı yenilenir (stoktan iadenin eşi: routes/stock.mjs recutReturns). action'a yeniden kesen işlev verilir (dönüşü değişen kartlar).
+  function recutReturns(user, accountId, since, action) {
+    const touched = { plans: new Set() };
+    const rows = store.all("SELECT id, payment_json AS paymentJson FROM invoices WHERE account_id = ? AND +kind = 'sale_return' AND +status = 'issued' AND created_at > ? AND payment_json LIKE '%coverCuts%' ORDER BY rowid", accountId, since);
+    for (const row of [...rows].reverse()) restoreCuts(user, row, touched, "Borç Yaz geri yüklendi");
+    return action(() => {
+      for (const row of rows) {
+        const [cuts, items] = [{}, {}];
+        for (const [planId, cut] of Object.entries(parseJson(row.paymentJson, {}).coverCuts || {})) {
+          const log = [];
+          const done = plans().shrinkPlan(user, planId, Number(cut) || 0, "Borç Yaz geri yüklendi", { log });
+          if (done > 0) [cuts[planId], items[planId]] = [done, log];
+        }
+        store.run("UPDATE invoices SET payment_json = json_set(payment_json, '$.coverCuts', json(?), '$.coverCutItems', json(?)) WHERE id = ?", JSON.stringify(cuts), JSON.stringify(items), row.id);
+      }
+      return [...touched.plans];
+    });
   }
 
   // Kesimi kesin reddedecek e-Belge sorunları (satıcı, alıcı, iade referansı, tür karışımı). Hesaplama ucu (calc) da aynısını döner (B7).
@@ -4205,7 +4228,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // da varsa o borç kendi vadesiyle carinin kuyruğuna döner; tahsilatı avans); öbür kartlar borçtan büyük kalırsa küçülür (fazlası avans), borcu kalmayan kapanır.
       if (saleKind && plans()?.settleCoverOnCancel) for (const planId of plans().settleCoverOnCancel(user, invoice.accountId, `Fatura iptali ${invoice.number || ""}`.trim(), { coverIds })) touched.plans.add(planId);
       // İade iptali: asıl faturanın taksit kartı iadeyle küçüldüyse geri büyür (müşteri borcu yine taksitlerde izlenir).
-      if (invoice.kind === "sale_return" && plans()?.shrinkPlan) undoReturnCuts(user, invoice, touched, `İade iptali ${invoice.number}`, { ownWithoutRecord: true });
+      if (invoice.kind === "sale_return" && plans()?.shrinkPlan) {
+        undoReturnCuts(user, invoice, touched, `İade iptali ${invoice.number}`, { ownWithoutRecord: true });
+        plans().settleGrown?.(user, invoice.accountId, touched.grown, `İade iptali ${invoice.number}`);
+      }
       // v2.0.17: iptal edilen belgenin mahsup fişleri ve ona bağlanmış tahsilat/ödemelerin bağı kalkar (satırlar kalır,
       // kapama yeniden hesaplanır: otomatik en eski açık faturaya).
       store.run("DELETE FROM invoice_offsets WHERE invoice_id = ? OR (counter_type = 'invoice' AND counter_id = ?)", invoice.id, invoice.id);
@@ -6994,5 +7020,5 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     doc.paymentDraft = {};
     return writeDraft(user, doc);
   }
-  return { pendingCoverCuts, openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, doubtfulHoldingsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, searchItems, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, settleLegacyHeld, ownCardHeld, heldInvoicesOf, coverKeptClass, coverKeptLeft, keepSplit, keptPlanIds, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
+  return { recutReturns, pendingCoverCuts, openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, doubtfulHoldingsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, searchItems, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, settleLegacyHeld, ownCardHeld, heldInvoicesOf, coverKeptClass, coverKeptLeft, keepSplit, keptPlanIds, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
 }
