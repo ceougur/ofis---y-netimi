@@ -2564,8 +2564,12 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // Yeniden hesapta kural: işaret true VE güncel kilit zinciri hâlâ kapsıyor (kilit kalkınca / geri alınınca kural düşer — KS35-1 = A, 4b-3 #12).
   const LOCK_AWARE = "lockAwareReturn";
   // İadenin taksit kartlarında yaptığı kesimin kaydı (payment_json alanları; 2.5.5 G7: iadenin yalnız açıklaması düzeltilince aynen taşınır).
-  const RETURN_CUT_FIELDS = [LOCK_AWARE, "coverCuts", "coverCutItems", "ownCutItems", "keptCovers", "keptCoverItems", "keptCut", "keptSplits", "heldCutItems"];
+  const RETURN_CUT_FIELDS = [LOCK_AWARE, "coverCuts", "coverCutItems", "ownCutItems", "ownCut", "keptCovers", "keptCoverItems", "keptCut", "keptSplits", "heldCutItems"];
   const returnCutsOf = json => Object.fromEntries(Object.entries(parseJson(json, {})).filter(([key]) => RETURN_CUT_FIELDS.includes(key)));
+  const hasReturnCuts = json => {
+    const payment = parseJson(json, {});
+    return ["coverCuts", "ownCutItems", "ownCut"].some(key => Object.keys(payment[key] || {}).length > 0);
+  };
   const lockMarkOf = json => {
     const value = parseJson(json, {})[LOCK_AWARE];
     return value === true || value === false ? value : null;
@@ -3294,6 +3298,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     // S-KLDK-2 = A / S-KS35-2 = A: kuralına giren iade kapsayan Mevcut Borç kartını da KESMEZ (bağsız tahsilat gibi); trimCovers (carinin borcundan büyük kart) AYNEN.
     const keptReturn = Boolean(returnId && lockAware && (pre.past || lockKeptReturns(pre.row.id, returnId).size));
     const ownLog = [];
+    const ownTotal = () => (pre.row.planId ? Number(store.get("SELECT total FROM plans WHERE id = ?", pre.row.planId)?.total) || 0 : 0);
+    const ownBefore = ownTotal();
     ownCard(user, pre.row, touched, note, { log: ownLog });
     const cuts = {};
     // S238 = A (§19.3): kesilen taksitler kart kart (iade iptali / düzenlemesi aynı taksitlere geri yazar).
@@ -3336,6 +3342,9 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const ownItems = ownLog.length && pre.row.planId ? { [pre.row.planId]: ownLog } : null;
     // 2.5.7 (1.7): kendi kartın kesim kaydı kırpmadan ÖNCE yazılır — kuyruk o kartın iadeden önceki büyüklüğünü bu kayıttan okur (lib/obligation-queue.mjs invoicesAt).
     if (returnId && ownItems) store.run("UPDATE invoices SET payment_json = json_set(payment_json, '$.ownCutItems', json(?)) WHERE id = ?", JSON.stringify(ownItems), returnId);
+    // 2.5.8 (ET-05): kesimin bir kısmı kartın taksitlere bölünmemiş kısmından düştüyse kesimin bütünü ayrıca yazılır — devirden sonra iade iptal edilince kart bununla geri büyür (undoReturnCuts).
+    const ownCut = roundMoney(ownBefore - ownTotal());
+    if (returnId && ownCut > ownLog.reduce((sum, item) => sum + item.take, 0) + 0.005) store.run("UPDATE invoices SET payment_json = json_set(payment_json, '$.ownCut', json(?)) WHERE id = ?", JSON.stringify({ [pre.row.planId]: ownCut }), returnId);
     // Kapsayan kartın az önceki kesintisi de önce yazılır: kuyruk kartın iadeden önceki büyüklüğünü bu kayıttan okur.
     if (returnId && Object.keys(cuts).length) store.run("UPDATE invoices SET payment_json = json_set(payment_json, '$.coverCuts', json(?)) WHERE id = ?", JSON.stringify(cuts), returnId);
     if (plans()?.trimCovers) {
@@ -3668,8 +3677,17 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   function undoReturnCuts(user, returnRow, touched, note, { ownWithoutRecord = true } = {}) {
     restoreCuts(user, { id: returnRow.id }, touched, note);
     const original = store.get("SELECT id, plan_id AS planId, payment_json AS paymentJson FROM invoices WHERE id = ?", returnRow.originalId);
+    const { ownCutItems: ownItems, ownCut } = parseJson(store.get("SELECT payment_json AS j FROM invoices WHERE id = ?", returnRow.id)?.j, {});
+    // 2.5.8 (ET-05; devirli = devirsiz — S-KD3-3 = a): devirden ÖNCE yazılmış iadenin asıl faturası arşivdedir, hedef ondan okunamaz; kart iadenin kendi kaydındaki taksitlere geri büyür.
+    if (!original) {
+      for (const planId of new Set([...Object.keys(ownItems || {}), ...Object.keys(ownCut || {})])) {
+        const items = Array.isArray(ownItems?.[planId]) ? ownItems[planId] : [];
+        const cut = roundMoney(Number(ownCut?.[planId]) || items.reduce((sum, item) => sum + (Number(item?.take) || 0), 0));
+        const total = Number(store.get("SELECT total FROM plans WHERE id = ? AND deleted_at IS NULL", planId)?.total);
+        if (cut > 0.005 && Number.isFinite(total) && plans()?.growForInvoice?.(user, planId, cut, roundMoney(total + cut), note, { items })) touched.plans.add(planId);
+      }
+    }
     if (!original?.planId) return;
-    const ownItems = parseJson(store.get("SELECT payment_json AS j FROM invoices WHERE id = ?", returnRow.id)?.j, {}).ownCutItems;
     const restore = ownItems && Array.isArray(ownItems[original.planId]) ? ownItems[original.planId] : null;
     if (restore || ownWithoutRecord) ownCard(user, original, touched, note, { restore });
   }
@@ -3837,7 +3855,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // (S-KTA2-1 = B dalı), iade faturanın yeni yıla taşınan KENDİ kartını kapatmıyordu. Ölçü retarget ile AYNI (kopya yok): yeni iade → yazım anındaki kilit (underLock, asıl faturanın
       // günü = arşivdeki fatura); Düzenle → ESKİ belgenin işareti (S-K4B4-1 = A; yoksa yazılmaz).
       if (doc.kind === "sale_return" && doc.original?.archived) {
-        const mark = edit ? lockMarkOf(edit.paymentJson) : underLock(bondLockNow(), String(doc.original.issueDate || ""), doc.date);
+        // 2.5.8 (ET-05): devirden önce kart kesmiş iadenin Düzenle'si kartları geri büyüttü (undoReturnCuts) — yeni iade kartta, devirden sonra yazılan iade gibi durur (yeniden kesilmez).
+        const mark = edit && !(!sameReturn && hasReturnCuts(edit.paymentJson)) ? lockMarkOf(edit.paymentJson) : underLock(bondLockNow(), String(doc.original.issueDate || ""), doc.date);
         if (mark !== null) {
           const payment = parseJson(store.get("SELECT payment_json AS j FROM invoices WHERE id = ?", invoiceId)?.j, {});
           if (payment[LOCK_AWARE] !== mark) store.run("UPDATE invoices SET payment_json = ? WHERE id = ?", JSON.stringify({ ...payment, [LOCK_AWARE]: mark }), invoiceId);
