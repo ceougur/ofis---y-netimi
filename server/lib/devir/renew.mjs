@@ -472,8 +472,9 @@ export function cardsBeforeCancel(db, before) {
   }
 }
 /**
- * O kartların yeni yıldaki hâli: iade yeni yılda iptal edilince kart orada büyümez (fatura arşivdedir), oturumun kopyasında büyür (devredilmemiş dosyadaki gibi). Dönüş: Map(kart → { ayni, yazisi,
- * oturumda }): ayni — kartın tutarı, durumu ve taksitleri devirden sonra yeni yılda değişmemiş; yazisi — yalnız yazısı (CARD_TEXT) değişmiş; kapandi — yalnız kapatılmış; oturumda — kullanıcı onu düzeltme oturumunda değiştirmiş.
+ * O kartların yeni yıldaki hâli. İade 2.5.7 ve öncesinde iptal edildiyse kart yeni yılda büyümedi (fatura arşivdedir), oturumun kopyasında büyür (devredilmemiş dosyadaki gibi); 2.5.8'de iptal kartı yeni
+ * yılda da büyütür, iki hâl de kullanıcının değişikliği değildir. Dönüş: Map(kart → { ayni, yazisi, kapandi, oturumda, tam }): ayni — kartın tutarı, durumu ve taksitleri devirden sonra yeni yılda elle
+ * değişmemiş; yazisi — yalnız yazısı (CARD_TEXT) değişmiş; kapandi — yalnız kapatılmış; oturumda — kullanıcı onu düzeltme oturumunda değiştirmiş; tam — toplamı oturumdakiyle aynı (söylenecek eksik yok).
  */
 function grownCards(store, eskiKartlar, diff) {
   const out = new Map();
@@ -481,14 +482,15 @@ function grownCards(store, eskiKartlar, diff) {
   const items = ["eklenen", "degisen", "silinen"].flatMap(key => diff.tablolar.plan_items?.[key] || []);
   if (items.length) for (const row of store.all("SELECT plan_id AS id FROM s.plan_items WHERE id IN (SELECT value FROM json_each(?1)) UNION SELECT plan_id FROM b.plan_items WHERE id IN (SELECT value FROM json_each(?1))", JSON.stringify(items))) touched.add(row.id);
   for (const card of eskiKartlar) {
-    const live = Object.fromEntries(Object.keys(PLAN_CARD).map(table => [table, cardRows(store, "main", table, card.id, cardCols(store, table))]));
-    const same = drop => Object.keys(PLAN_CARD).every(table => {
+    const [live, grownHere] = ["main", "b"].map(schema => Object.fromEntries(Object.keys(PLAN_CARD).map(table => [table, cardRows(store, schema, table, card.id, cardCols(store, table))])));
+    const same = drop => [card, grownHere].some(base => Object.keys(PLAN_CARD).every(table => {
       const text = rows => JSON.stringify(rows.map(row => Object.entries(row).filter(([col]) => table !== "plans" || !drop.includes(col))));
-      return text(live[table]) === text(card[table]);
-    });
+      return text(live[table]) === text(base[table]);
+    }));
     const ayni = same(CARD_TEXT);
     const kapandi = !ayni && live.plans[0]?.status === "closed" && same([...CARD_TEXT, ...CARD_CLOSE]);
-    out.set(card.id, { ayni, yazisi: ayni && !same([]), kapandi, oturumda: touched.has(card.id) });
+    const tam = Boolean(store.get("SELECT 1 AS found FROM main.plans p JOIN s.plans x ON x.id = p.id AND x.total = p.total WHERE p.id = ?", card.id));
+    out.set(card.id, { ayni, yazisi: ayni && !same([]), kapandi, oturumda: touched.has(card.id), tam });
   }
   return out;
 }
@@ -799,12 +801,12 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
   }
   const heldPlans = new Set([...held.satirlar].map(id => store.get("SELECT plan_id AS id FROM main.plan_items WHERE id = ?", id)?.id));
   let cards = 0;
-  for (const [id, { ayni, yazisi, kapandi, oturumda }] of grown) {
+  for (const [id, { ayni, yazisi, kapandi, oturumda, tam }] of grown) {
     if (ayni && !(yazisi && oturumda)) {
       if (!heldPlans.has(id)) writeCard(store, id, yazisi);
       cards += 1;
     } else if (oturumda) clash.push({ tablo: "plans", satir: id, neden: "iki-yerde-degisti" });
-    else out.yeniYildaKalan.push({ tablo: "plans", satir: id, neden: "yeni-yilda-degismis", kapandi, ...store.get("SELECT p.name AS ad, COALESCE(a.name, '') AS cari FROM main.plans p LEFT JOIN main.accounts a ON a.id = p.account_id WHERE p.id = ?", id) });
+    else if (!tam) out.yeniYildaKalan.push({ tablo: "plans", satir: id, neden: "yeni-yilda-degismis", kapandi, ...store.get("SELECT p.name AS ad, COALESCE(a.name, '') AS cari FROM main.plans p LEFT JOIN main.accounts a ON a.id = p.account_id WHERE p.id = ?", id) });
   }
   if (cards) out.birlestirilen.iade_kartlari = { degisen: cards };
   if (clash.length) nedenler.push({ kod: "yenile-iki-yerde", ayrinti: { ...clashNames(store, clash), kayitlar: clash.slice(0, 40) } });

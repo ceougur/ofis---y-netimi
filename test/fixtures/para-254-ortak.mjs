@@ -9,6 +9,13 @@ export const taksit = (count, cash = []) => ({ cash, rest: "installments", insta
 export const kurus = value => Math.round((Number(value) || 0) * 100);
 /** Rapor hücresindeki tutar ("3.600,00 TL") → kuruş. */
 export const hucreKurus = text => kurus(String(text ?? "").replace(/\./g, "").replace(",", ".").replace(/[^\d.-]/g, ""));
+/** Taksit Kartları raporunun satırları sabit sütun sırasıyla: kapanış sütunları (2.5.8, ET-44) yalnız listedeki bir kartta böyle tutar varsa gelir; başka müşterinin iadesi bu müşterinin satırını farklı göstermesin. */
+const KAPANIS = ["İade / Değersiz ile Kapanan", "Alacak Yaz ile Kapanan", "Alış ile Kapanan"];
+export const kartSatirlari = ({ headers, rows }) => {
+  const at = ad => headers.indexOf(ad);
+  assert.ok(at("Ödenen") > 0 && at("Kalan") > at("Ödenen"), `Taksit Kartları sütunları: ${headers.join(", ")}`);
+  return rows.map(row => [...row.slice(0, at("Ödenen") + 1), ...KAPANIS.map(ad => (at(ad) < 0 ? "" : row[at(ad)])), ...row.slice(at("Kalan"))]);
+};
 
 /** Akan sahte saat (yerel 10:00 — her saat diliminde aynı gün): gün değişir, gün içinde gerçek süre akar (aynı günün kayıtları yazım sırasını korur). */
 export function saat(ilk) {
@@ -83,7 +90,10 @@ export function islemler(api, company, adres = url => at(url, company)) {
     },
     /** Cari kartının hareketleri (ekranda görünen): [gün, açıklama, borç, alacak]. */
     hareketler: async C => (await ok("cari oku", api.get(w(`accounts/${C}`)))).ledger.map(line => [line.date, line.note, kurus(line.debit), kurus(line.credit)]),
-    rapor: (id, sorgu = "") => ok(id, api.get(w(`report-center/${id}${sorgu ? `?${sorgu}` : ""}`))),
+    rapor: async (id, sorgu = "") => {
+      const rapor = await ok(id, api.get(w(`report-center/${id}${sorgu ? `?${sorgu}` : ""}`)));
+      return id === "taksit-kartlari" ? { ...rapor, rows: kartSatirlari(rapor) } : rapor;
+    },
     /** Açık Faturalar raporu: satış satırları ({ no, vade, gun, tutar, kalan }), 'Açık Alacak' özeti ve raporun notları. */
     acikFaturalar: async (C = "") => {
       const r = await ok("Açık Faturalar", api.get(w(`report-center/acik-faturalar${C ? `?account=${C}` : ""}`)));
