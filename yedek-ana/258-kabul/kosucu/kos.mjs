@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // Bağımsız TEKLİF / SİPARİŞ kâhini — kara kutu koşucusu (2.5.8). Olay dili ve beklenen çıktı OLAYLAR.md'de; beklenen her sayı model.py'den gelir (programın kodunu görmeden yazıldı), koşucu sayı HESAPLAMAZ.
-//   node test/bagimsiz/siparis/kos.mjs [senaryo.json …] [--tohum 1-5 --islem 60] [--yolu-olan] [--cikti <klasör>]
+//   node test/bagimsiz/siparis/kos.mjs [senaryo.json …] [--tohum 1-5 --islem 60] [--yolu-olan | --siparissiz] [--cikti <klasör>]
 // Her senaryo ayrı, boş bir programda yürür; olaylar programın gerçek HTTP uçlarıyla gönderilir, her olaydan sonra durum programın KENDİ uçlarından okunup modelinkiyle karşılaştırılır.
 // Programda daha olmayan yol (ör. siparişten fatura) senaryoyu orada durdurur: "YOL YOK" sayılır, geçti sayılmaz (ders 62). Modelin sustuğu (sus / null) alanlar da sayılır.
 // --yolu-olan: programda daha olmayan yolların olayları diziden baştan çıkarılır (model de kısaltılmış diziyi okur); çıkarılan olay sayısı yazılır.
+// --siparissiz: siparişten kesilen fatura, aynı satırlarla siparişsiz fatura olur (paranın sırası, taksit ve bakiye bugünkü programla; kapora kutusu işaretsiz); sonra --yolu-olan gibi.
 // Çıkış 0: fark yok. Son satır "N/M denetim geçti".
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -27,7 +28,7 @@ const W = "/api/workspace";
 const T = `${W}/offers`;
 class YolYok extends Error {}
 // Programda yolu olan olaylar (surucu OLAY); siparişten fatura paketi gelince büyür.
-const YOLU_OLAN = new Set(["gun_gecti", "cari_ac", "teklif_yaz", "teklif_duzenle", "teklif_sil", "teklif_geri_yukle", "teklif_reddet", "ret_geri_al", "teklif_kabul", "siparis_yaz", "siparis_duzenle", "siparis_sil", "siparis_geri_yukle", "kalani_kapat", "yeniden_ac", "tahsilat", "borc", "tahsilat_degistir", "tahsilat_sil", "borc_degistir", "borc_sil"]);
+const YOLU_OLAN = new Set(["gun_gecti", "cari_ac", "teklif_yaz", "teklif_duzenle", "teklif_sil", "teklif_geri_yukle", "teklif_reddet", "ret_geri_al", "teklif_kabul", "siparis_yaz", "siparis_duzenle", "siparis_sil", "siparis_geri_yukle", "kalani_kapat", "yeniden_ac", "tahsilat", "borc", "tahsilat_degistir", "tahsilat_sil", "borc_degistir", "borc_sil", "taksit_karti", "fatura_yaz", "taslagi_kaydet", "fatura_duzenle", "fatura_kopyala", "fatura_iptal", "fatura_sil"]);
 class Red extends Error {
   constructor(status, body) {
     super(`${status} ${body?.error || body?.message || ""}`);
@@ -88,6 +89,18 @@ async function surucu(ilkGun) {
   const gec = async (harita, ad, yol) => iste("post", `${T}/${al(harita, ad).id}/${yol}`, {});
   const geriYukle = async (tur, id) => iste("post", "/api/admin/trash/restore", { type: tur, id: `${tur}:${id}` });
 
+  // KDV dahil fiyat, %20, iskontosuz kâğıt fatura (OLAYLAR.md §1); force: fatura uyarıları, cashForce: Kasa eksiye düşer — ikisi de bu modelin konusu değildir.
+  const faturaGovdesi = async g => ({
+    kind: "sale", profile: "KAGIT", accountId: cariNo(g.cari), issueDate: g.tarih, pricesIncludeVat: true, lines: (await satirlar(g.satirlar)).map(({ id, ...satir }) => satir), force: true, cashForce: true, stockForce: true,
+    payment: {
+      cash: Number(g.pesin) > 0 ? [{ amount: g.pesin, method: "cash" }] : [], cheques: [], endorse: [],
+      ...(g.taksit ? { rest: "installments", installments: { count: g.taksit.adet, firstDue: g.taksit.ilkVade, everyMonths: g.taksit.aralik } } : { rest: "open", ...(g.vade ? { dueDate: g.vade } : {}) }),
+    },
+  });
+  const taksitleri = async planId => {
+    const { items } = await iste("get", `${W}/plans/${planId}`);
+    return items.map(item => ({ vade: item.dueDate, tutar: lira(kurus(item.amount)), kalan: lira(kurus(item.remaining)) }));
+  };
   const paraDegistir = async (ad, o) => {
     const kayit = al(ac.para, ad);
     const yeni = { ...kayit.girdi, ...(o.tutar ? { amount: o.tutar } : {}), ...(o.tarih ? { date: o.tarih } : {}), ...(o.vade ? { dueDate: o.vade } : {}) };
@@ -131,6 +144,43 @@ async function surucu(ilkGun) {
     kalani_kapat: async o => gec(ac.siparis, o.siparis, "close"),
     yeniden_ac: async o => gec(ac.siparis, o.siparis, "open"),
     tahsilat: async o => paraYaz(o, { kind: "in", method: "cash", amount: o.tutar, date: o.tarih }),
+    // Süren taksit kartı kendi borcunu taşır (cariye borç yazar).
+    taksit_karti: async o => {
+      const kart = await iste("post", `${W}/plans`, { name: `Kart ${o.ad}`, registeredOn: o.tarih, total: o.tutar, accountId: al(ac.cari, o.cari), mode: "auto", count: String(o.taksit.adet), firstDue: o.taksit.ilkVade, everyMonths: o.taksit.aralik });
+      ac.kart.set(o.ad, { id: kart.id ?? kart.plan.id });
+    },
+    fatura_yaz: async o => {
+      if (o.siparis) throw new YolYok("siparişten fatura");
+      if (o.onceAvansiDus) throw new YolYok("Önce Avansı Düş");
+      const girdi = { cari: o.cari, tarih: o.tarih, satirlar: o.satirlar, taksit: o.taksit || null, pesin: o.pesin || "0", vade: o.vade || "" };
+      const fatura = await iste("post", `${W}/invoices`, { ...(await faturaGovdesi(girdi)), ...(o.tur === "taslak" ? { status: "draft" } : {}) });
+      ac.fatura.set(o.ad, { id: fatura.id, girdi, taslak: o.tur === "taslak" });
+    },
+    taslagi_kaydet: async o => {
+      const kayit = al(ac.fatura, o.fatura);
+      const okunan = await iste("get", `${W}/invoices/${kayit.id}`);
+      await iste("post", `${W}/invoices/${kayit.id}/issue`, { force: true, cashForce: true, stockForce: true, updatedAt: okunan.updatedAt });
+      kayit.taslak = false;
+    },
+    // Kopyala: form kaynağın satırlarıyla dolu açılır, yeni fatura olarak kaydedilir; peşin ve taksit planı kopyalanmaz (OLAYLAR.md §2). Tekrarla ayrı bir iştir (belirli aralıkla taslak üretir).
+    fatura_kopyala: async o => {
+      if (o.yol === "tekrar") throw new YolYok("Tekrarla");
+      if (o.onceAvansiDus) throw new YolYok("Önce Avansı Düş");
+      const kaynak = al(ac.fatura, o.fatura).girdi;
+      await OLAY.fatura_yaz({ ...o, siparis: null, cari: kaynak.cari, satirlar: kaynak.satirlar });
+    },
+    fatura_duzenle: async o => {
+      const kayit = al(ac.fatura, o.fatura);
+      if (o.onceAvansiDus) throw new YolYok("Önce Avansı Düş");
+      const girdi = { ...kayit.girdi, ...Object.fromEntries(["cari", "tarih", "satirlar", "pesin", "taksit", "vade"].filter(alan => alan in o).map(alan => [alan, o[alan]])) };
+      const okunan = await iste("get", `${W}/invoices/${kayit.id}`);
+      const govde = { ...(await faturaGovdesi(girdi)), updatedAt: okunan.updatedAt };
+      if (kayit.taslak) await iste("put", `${W}/invoices/${kayit.id}`, { ...govde, status: "draft" });
+      else await iste("post", `${W}/invoices/${kayit.id}/edit`, govde);
+      kayit.girdi = girdi;
+    },
+    fatura_iptal: async o => iste("post", `${W}/invoices/${al(ac.fatura, o.fatura).id}/cancel`, { reason: "vazgeçildi", force: true, cashForce: true, stockForce: true }),
+    fatura_sil: async o => iste("del", `${W}/invoices/${al(ac.fatura, o.fatura).id}?force=1&cashForce=1&stockForce=1`),
     tahsilat_degistir: async o => paraDegistir(o.tahsilat, o),
     borc_degistir: async o => paraDegistir(o.borc, o),
     tahsilat_sil: async o => iste("del", `${W}/accounts/${al(ac.cari, al(ac.para, o.tahsilat).cari)}/entries/${al(ac.para, o.tahsilat).id}`),
@@ -138,8 +188,9 @@ async function surucu(ilkGun) {
     borc: async o => paraYaz(o, { kind: "debt", amount: o.tutar, date: o.tarih, dueDate: o.vade || o.tarih }),
   };
 
+  let sira = 0;
   async function durum(beklenen) {
-    const out = { teklifler: {}, siparisler: {}, sipariste: {}, cariler: {} };
+    const out = { teklifler: {}, siparisler: {}, sipariste: {}, cariler: {}, faturalar: {}, digerBorclar: {} };
     const [teklifler, siparisler, stok] = await Promise.all([iste("get", `${T}?kind=offer`), iste("get", `${T}?kind=order`), iste("get", `${W}/stock`)]);
     const satir = new Map([...teklifler.items, ...siparisler.items].map(row => [row.id, row]));
     const no = number => ({ yil: Number(number.slice(3, 7)), sira: Number(number.slice(7)) });
@@ -154,16 +205,39 @@ async function surucu(ilkGun) {
     }
     const adlar = new Map(await Promise.all([...ac.urun].map(async ([anahtar, id]) => [await id, anahtar.split("|")[0]])));
     for (const urun of stok.items || stok) if (Number(urun.ordered) > 0 && adlar.has(urun.id)) out.sipariste[adlar.get(urun.id)] = sayi((Number(out.sipariste[adlar.get(urun.id)]) || 0) + Number(urun.ordered));
+    const borclar = new Map();
     for (const ad of Object.keys(beklenen.cariler || {})) {
       if (!ac.cari.has(ad)) continue;
       const kart = await iste("get", `${W}/accounts/${ac.cari.get(ad)}`);
       out.cariler[ad] = { borc: lira(kurus(kart.totals.balance)) };
+      for (const satir of kart.entries) borclar.set(satir.id, satir);
+    }
+    for (const [ad, b] of Object.entries(beklenen.digerBorclar || {})) {
+      if (!b || "sus" in b) continue;
+      if (ac.kart.has(ad)) out.digerBorclar[ad] = { taksitler: await taksitleri(ac.kart.get(ad).id) };
+      else if (ac.para.has(ad)) out.digerBorclar[ad] = { kalan: lira(kurus(borclar.get(ac.para.get(ad).id)?.remaining)) };
+    }
+    for (const [ad, b] of Object.entries(beklenen.faturalar || {})) {
+      if (!b || "sus" in b || !ac.fatura.has(ad)) continue;
+      const cevap = await api.get(`${W}/invoices/${ac.fatura.get(ad).id}`);
+      if (cevap.status === 404) {
+        out.faturalar[ad] = { durum: "Silindi" };
+        continue;
+      }
+      const f = cevap.data?.data ?? cevap.data;
+      const durumAdi = { draft: "Taslak", issued: "Fatura", cancelled: "İptal" }[f.status];
+      out.faturalar[ad] = { durum: durumAdi, siparis: null };
+      if (f.status !== "issued") continue;
+      if (b.taksitler?.length) out.faturalar[ad].taksitler = f.plan ? await taksitleri(f.plan.id) : [];
+      else if ("kalan" in b) out.faturalar[ad].kalan = lira(kurus(f.open));
     }
     return out;
   }
   return {
     async yurut(olay) {
-      server.clock.set(`${olay.bugun}T09:00:00`);
+      // Saat her olayda ilerler: aynı gün yazılan kayıtların sırası yazıldıkları andır; sabit saatte düzenlenen fatura yerini kaybetmiş görünür (ders 14).
+      sira += 1;
+      server.clock.set(new Date(new Date(`${olay.bugun}T09:00:00`).getTime() + sira * 1000));
       if (!OLAY[olay.olay]) throw new YolYok(olay.olay);
       await OLAY[olay.olay](olay);
     },
@@ -184,7 +258,64 @@ function redSinifi(olay, error) {
   if (code === "order-closed") return "siparis_kapali";
   if (code === "offer-state") return /reddedilmiş değil/.test(metin) ? "reddedilmis_degil" : "durum_uygun_degil";
   if (/yeniden kabul edilmiş/.test(metin)) return "baska_siparis_yasiyor";
+  if (code === "order-invoiced") {
+    if (/carisi değiştirilemez/.test(metin)) return "cari_degistirilemez";
+    if (/para birimi değiştirilemez/.test(metin)) return "para_birimi_degistirilemez";
+    if (/siparişten çıkarılamaz/.test(metin)) return "faturali_satir_silinemez";
+    if (/(ürünü|birimi) değiştirilemez/.test(metin)) return "faturali_satir_urunu";
+    if (/bundan az olamaz/.test(metin)) return "faturalananin_altinda";
+    return "yasayan_fatura";
+  }
+  if (code === "invoice-cancelled") return "zaten_iptal";
+  if (code === "invoice-draft") return "taslak_iptal";
+  if (code === "invoice-has-returns" || (code === "invoice-locked" && /iade faturası var/.test(metin))) return "iade_var";
+  if (code === "invoice-not-issued" || code === "repeat-invalid" || (code === "invoice-locked" && /iptali Ana Defter'e yazıldı/.test(metin))) return "iptal_edilmis";
+  if (code === "chronology" || code === "invoice-restore-chronology") return "numara_tarih_sirasi";
+  if (code === "due-before-start" || code === "due-date-before") return "vade_once";
+  if (code === "invoice-paid-elsewhere") return "odeme_sayilmis";
+  if (/^\d+ Geçerlilik .* teklif tarihinden .* önce olamaz/.test(metin)) return "gecerlilik_once";
   return `? ${metin}`;
+}
+
+/** Siparişten kesilen faturaları, kesildikleri andaki sipariş satırlarıyla siparişsiz faturaya çevirir; iade, kopya ve taslağa çeviremediği olaylar çıkar. */
+function siparissiz(olaylar) {
+  const siparis = new Map();
+  const teklif = new Map();
+  const fatura = new Map();
+  const satirlariYaz = (kayit, liste) => (kayit.satir = new Map(liste.map(s => [s.satir, s])));
+  const cevir = (liste, s) => liste.map(satir => (satir.satir === null ? satir : { satir: null, urun: satir.urun ?? s?.satir.get(satir.satir)?.urun ?? null, miktar: satir.miktar, birimFiyat: satir.birimFiyat ?? s?.satir.get(satir.satir)?.birimFiyat }));
+  const out = [];
+  for (const olay of olaylar) {
+    const o = structuredClone(olay);
+    delete o.bekle;
+    if (o.olay === "teklif_yaz") satirlariYaz(teklif.set(o.ad, { cari: o.cari }).get(o.ad), o.satirlar);
+    if (o.olay === "teklif_duzenle" && o.satirlar) satirlariYaz(teklif.get(o.teklif), o.satirlar);
+    if (o.olay === "teklif_kabul") siparis.set(o.siparis, { cari: o.cari || teklif.get(o.teklif).cari, satir: teklif.get(o.teklif).satir });
+    if (o.olay === "siparis_yaz") satirlariYaz(siparis.set(o.ad, { cari: o.cari }).get(o.ad), o.satirlar);
+    if (o.olay === "siparis_duzenle") {
+      if (o.satirlar) satirlariYaz(siparis.get(o.siparis), o.satirlar);
+      if (o.cari) siparis.get(o.siparis).cari = o.cari;
+    }
+    if (o.olay === "fatura_yaz") {
+      const s = o.siparis ? siparis.get(o.siparis) : null;
+      if (s) Object.assign(o, { siparis: null, cari: s.cari, satirlar: cevir(o.satirlar, s) });
+      delete o.onceAvansiDus;
+      delete o.onay;
+      fatura.set(o.ad, s);
+    }
+    if (o.olay === "fatura_duzenle") {
+      if (o.satirlar) o.satirlar = cevir(o.satirlar, fatura.get(o.fatura));
+      delete o.onceAvansiDus;
+      delete o.onay;
+    }
+    if (o.olay === "fatura_kopyala") {
+      delete o.onceAvansiDus;
+      delete o.onay;
+      fatura.set(o.ad, fatura.get(o.fatura));
+    }
+    out.push(o);
+  }
+  return out;
 }
 
 /** Beklenen ↔ okunan; { denetim, susan, farklar }. Beklenendeki her yazılı alan karşılaştırılır; sus / null sayılır. */
@@ -196,6 +327,13 @@ function karsilastir(beklenen, okunan) {
       for (const key of Object.keys(b)) bak(`${yol}.${key}`, b[key], o?.[key]);
       return;
     }
+    if (Array.isArray(b) && b.some(oge => oge && typeof oge === "object")) {
+      // Taksit listesi: önce sayısı, sonra öğe öğe; modelin sustuğu (null) alan sayılır, öbürleri karşılaştırılır.
+      out.denetim += 1;
+      if (!Array.isArray(o) || o.length !== b.length) return void out.farklar.push(`${yol}: beklenen ${b.length} öğe, program ${Array.isArray(o) ? o.length : JSON.stringify(o)}`);
+      b.forEach((oge, i) => bak(`${yol}[${i + 1}]`, oge, o[i]));
+      return;
+    }
     out.denetim += 1;
     const ayni = typeof b === "string" && /^-?\d+(\.\d+)?$/.test(b) ? Number(b) === Number(o ?? "x") : JSON.stringify(b) === JSON.stringify(o);
     if (!ayni) out.farklar.push(`${yol}: beklenen ${JSON.stringify(b)}, program ${JSON.stringify(o)}`);
@@ -204,10 +342,16 @@ function karsilastir(beklenen, okunan) {
   for (const [ad, b] of Object.entries(beklenen.siparisler || {})) bak(`sipariş ${ad}`, b?.durum === "Silindi" ? { durum: "Silindi" } : b, okunan.siparisler[ad]);
   if (beklenen.sipariste && !("sus" in beklenen.sipariste)) for (const ad of new Set([...Object.keys(beklenen.sipariste), ...Object.keys(okunan.sipariste)])) bak(`siparişte ${ad}`, ad in beklenen.sipariste ? beklenen.sipariste[ad] : "0", okunan.sipariste[ad] ?? "0");
   for (const [ad, b] of Object.entries(beklenen.cariler || {})) if (b && !("sus" in b)) bak(`cari ${ad}`, { borc: b.borc }, okunan.cariler[ad]);
+  for (const [ad, b] of Object.entries(beklenen.digerBorclar || {})) bak(`borç ${ad}`, b, okunan.digerBorclar[ad]);
+  for (const [ad, b] of Object.entries(beklenen.faturalar || {})) {
+    if (!b || "sus" in b) bak(`fatura ${ad}`, b, null);
+    else bak(`fatura ${ad}`, Object.fromEntries(["durum", "siparis", ...(b.durum === "Fatura" ? ["taksitler", "kalan"] : [])].filter(alan => alan in b && !(b.durum === "Silindi" && alan !== "durum")).map(alan => [alan, b[alan]])), okunan.faturalar[ad]);
+  }
   return out;
 }
 
 const dosyalar = argv.filter((a, i) => a.endsWith(".json") && argv[i - 1] !== "--cikti");
+const KISALT = argv.includes("--yolu-olan") || argv.includes("--siparissiz");
 const isler = [];
 if (opt("--tohum")) {
   const [bas, son = bas] = opt("--tohum").split("-").map(Number);
@@ -217,7 +361,8 @@ if (opt("--tohum")) {
 const toplam = { senaryo: 0, olay: 0, kalanOlay: 0, denetim: 0, fark: 0, susan: 0, yolYok: new Map(), tam: 0, cikarilan: 0, susanOlay: new Map() };
 for (const is of isler) {
   const senaryo = JSON.parse(is.metin);
-  if (argv.includes("--yolu-olan")) {
+  if (argv.includes("--siparissiz")) senaryo.olaylar = siparissiz(senaryo.olaylar);
+  if (KISALT) {
     const once = senaryo.olaylar.length;
     senaryo.olaylar = senaryo.olaylar.filter(olay => YOLU_OLAN.has(olay.olay));
     toplam.cikarilan += once - senaryo.olaylar.length;
@@ -230,7 +375,7 @@ for (const is of isler) {
       kayitlar = py("model.py", [girdi]);
     } catch (error) {
       // Kısaltılmış dizide sırası bozulan olay (ör. artık silinebilen siparişe yazma) da çıkarılır; başka hata koşuyu durdurur.
-      const sira = argv.includes("--yolu-olan") ? /SenaryoHatasi: olay (\d+) /.exec(String(error.stderr))?.[1] : null;
+      const sira = KISALT ? /SenaryoHatasi: olay (\d+) /.exec(String(error.stderr))?.[1] : null;
       if (!sira) throw error;
       senaryo.olaylar.splice(Number(sira) - 1, 1);
       toplam.cikarilan += 1;

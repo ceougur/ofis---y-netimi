@@ -1,0 +1,10 @@
+import { api, W, al, must, cari, oku, server } from "./program.mjs";
+const yaz = async (id, body) => { const y = await al(api.post(`${W}/accounts/${id}/entries`, body)); if (!y.ok) console.log("  RED", JSON.stringify(body), y.s, y.m); return y.d; };
+const bas = async (ad, id) => { const d = await must("oku", api.get(`${W}/accounts/${id}`)); console.log(ad, "bakiye", d.totals.balance, "·", d.entries.map(e => `${e.kind} ${e.amount} ${e.date}${e.dueDate ? ` v${e.dueDate}` : ""} kalan ${e.remaining ?? "-"}`).join(" | ")); };
+const B = (t, v) => ({ kind: "debt", amount: t, date: "2026-10-01", dueDate: v });
+const T = (t, g) => ({ kind: "in", method: "cash", amount: t, date: g });
+let a = await cari("A önce avans, geç vadeli önce yazıldı"); await yaz(a, T("450", "2026-09-30")); await yaz(a, B("300", "2026-12-01")); await yaz(a, B("400", "2026-11-01")); await bas("1", a);
+a = await cari("B önce avans, erken vadeli önce yazıldı"); await yaz(a, T("450", "2026-09-30")); await yaz(a, B("400", "2026-11-01")); await yaz(a, B("300", "2026-12-01")); await bas("2", a);
+a = await cari("C aynı gün tahsilat"); await yaz(a, B("300", "2026-12-01")); await yaz(a, B("400", "2026-11-01")); await yaz(a, T("450", "2026-10-01")); await bas("3", a);
+a = await cari("D borçlar önce yazıldı, tahsilat sonra ama dünün tarihiyle"); await yaz(a, B("300", "2026-12-01")); await yaz(a, B("400", "2026-11-01")); await yaz(a, T("450", "2026-09-30")); await bas("4", a);
+process.exit(0);
