@@ -3,7 +3,7 @@
 Taban: 5e0fc9d3e · dal ajan-258-devir · yedek claude/ajan-258-devir. SÜREN KOŞU: yok.
 
 ## 1. SONUÇ
-(yazılıyor) Biten adım: 0 (ET-58), 0b (ET-27), 1 (S8), 2 (4-p1.7), 3 (A24), 4 (ET-47 a, b).
+(yazılıyor) Biten adım: 0 (ET-58), 0b (ET-27), 1 (S8), 2 (4-p1.7), 3 (A24), 4 (ET-47 a, b), 5 (ET-57), 6 (4-p1.11; ilk denemede tuttu).
 
 ## 2. Kabul tablosu
 | Adım | Örnek | Eski | Yeni | Beklenen |
@@ -25,5 +25,10 @@ Taban: 5e0fc9d3e · dal ajan-258-devir · yedek claude/ajan-258-devir. SÜREN KO
 | ET-47 b | satış 400, Alacak Yaz 600; Ocak satışı 900 mahsup: aday / kalan / Gecikmiş | 200 / 700 / 0 | 600 / 300 / 400 | 600 / 300 / 400 |
 | ET-47 b | satış da 600 | aday yok | 600 | 600 |
 | ET-47 a | Mahsup Et'te geçen yılın faturası | "Borç Yaz · 01.01.2027 · Devir: FIS… " | "Satış Faturası FIS… · belge günü" | devirsizdeki ad |
+| ET-47 | mahsuba giren Alacak Yaz 600, Devri Yenile oturumunda silinir / 300'e iner | yok (mahsup yapılamıyordu) | Bitir çakışma cümlesiyle durur, sayılar aynı kalır | S-YEN-1 = A |
+| ET-57 alıcı | kilitli yıl ya da ay: satış 400, alış 400; yeni satış 1.000 ile 400 mahsup. Vade Takip ve Zil / Yaşlandırma gecikmişi | yok / 0 | 400 mahsup günüyle / 400 | 400 / 400 |
+| ET-57 satıcı | satış 12.000, alış 1.200; yeni alış 12.000 mahsup. Vade Takip, Zil | yok | 1.200 "Ödenecek Borç" | 1.200 |
+| ET-57 | Nakit Akışı: kesilen kısım | yeni faturanın vadesinde | mahsup gününde, bir kez | bir kez |
+| 4-p1.11 | alış 360, tahsilat 100, ödeme 410; iade 140 (08.01.2027), ödeme 540; ikinci devir; 14.01.2028 borç 450: Vade Gecikme | 407 | 381 | 381 |
 
 (*) Görev metni 409 yazıyor; program iptal edilmiş faturaya iadeyi her yerde 400 ile reddeder ("İptal edilmiş ya da taslak faturanın iadesi olmaz."). İlk satırdaki davranışla aynı kaldı, kod değiştirilmedi.
