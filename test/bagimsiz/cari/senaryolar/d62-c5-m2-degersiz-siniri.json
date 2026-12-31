@@ -185,20 +185,7 @@
   "k1:cari:A19:bakiye": 327355
  },
  "elleYok": [],
- "elleBelirsiz": [
-  [
-   "cari A12",
-   "SK-55"
-  ],
-  [
-   "cari A18",
-   "SK-55"
-  ],
-  [
-   "cari A19",
-   "SK-55"
-  ]
- ],
+ "elleBelirsiz": [],
  "adimlar": [
   {
    "id": "c-a1",
