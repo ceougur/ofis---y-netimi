@@ -169,6 +169,13 @@ describe("fatura sonradan değişirse (S-258-55 = A)", () => {
     const c = await kart(await duzelt(f, {}, 31000));
     assert.deepEqual([c.taksit, await borc(cari)], [bes(5800), [29000, 0]]);
   });
+  it("tutar 1.000 artar, artan peşin yazılırsa taksitlenecek kısım aynıdır ama kart yine bölünür: 3.000 eski borçtan sonra 2.000 düşer, 5 × 5.600", async () => {
+    const { cari, f } = await kaporali();
+    saat("20.10");
+    await kayit(cari, "debt", 3000, "15.09");
+    const c = await kart(await duzelt(f, { payment: { cash: [{ amount: 1000, method: "cash", lineKey: "p" }] } }, 31000));
+    assert.deepEqual([c.taksit, await borc(cari)], [bes(5600), [28000, 0]]);
+  });
   it("elle değiştirilmiş taksitte bugünkü kural sürer: vadeler durur, fark son taksite (S-255-16, S-255-20 = A)", async () => {
     const { f } = await kaporali();
     const ilk = await kart(f);

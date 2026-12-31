@@ -176,7 +176,7 @@ async function surucu(ilkGun) {
         kutuElle += 1;
         o = { ...o, onceAvansiDus: true };
       }
-      const girdi = { accountId: o.accountId || (o.siparis ? al(ac.siparis, o.siparis).accountId : cariNo(o.cari)), siparis: o.siparis || "", tarih: o.tarih, lines: o.lines || (await faturaSatirlari(o.satirlar, o.siparis)), taksit: o.taksit || null, pesin: o.pesin || "0", vade: o.vade || "", onceAvansiDus: o.onceAvansiDus, onay: o.onay };
+      const girdi = { accountId: o.accountId || (o.cari ? cariNo(o.cari) : al(ac.siparis, o.siparis).accountId), siparis: o.siparis || "", tarih: o.tarih, lines: o.lines || (await faturaSatirlari(o.satirlar, o.siparis)), taksit: o.taksit || null, pesin: o.pesin || "0", vade: o.vade || "", onceAvansiDus: o.onceAvansiDus, onay: o.onay };
       const fatura = await iste("post", `${W}/invoices`, { ...(await faturaGovdesi(girdi)), ...(o.tur === "taslak" ? { status: "draft" } : {}) });
       ac.fatura.set(o.ad, { id: fatura.id, girdi, taslak: o.tur === "taslak" });
     },
