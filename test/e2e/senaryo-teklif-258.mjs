@@ -775,8 +775,10 @@ try {
     esit(await page.$$eval(`${T} [data-hits="0"] li[data-item] b`, nodes => nodes.map(node => node.textContent.trim())), ["8690077 Kısa Dolap", "KSK Kıskaç"], "“Kıs” önerileri");
     await o.yaz("kaç");
     await page.keyboard.press("Enter");
-    await page.waitForFunction(sel => document.activeElement === document.querySelector(sel), `${T} ${satir(0, "qty")}`, { timeout: 5000 }).catch(() => null);
+    // İmleç Miktar'a hemen geçer; ürün, sorgunun yanıtıyla gelir.
+    await page.waitForFunction(sel => document.querySelector(sel)?.value === "KSK", `${T} ${satir(0, "code")}`, { timeout: 5000 }).catch(() => null);
     esit(await Promise.all(["name", "code", "unitPrice"].map(alan => page.inputValue(`${T} ${satir(0, alan)}`))), ["Kıskaç", "KSK", "50,00"], "hızlı yazım + Enter: yazılan ürün gelir");
+    esit(await page.evaluate(sel => document.activeElement === document.querySelector(sel), `${T} ${satir(0, "qty")}`), true, "hızlı yazım + Enter: imleç Miktar'da");
     // Tam uyan ad yoksa eski listeden seçilmez; yeni liste açılır, Enter ondan seçer.
     await tikla('[data-act="add-line"]');
     await o.yaz("Kıs");
