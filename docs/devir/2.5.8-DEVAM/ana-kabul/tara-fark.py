@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """tara.mjs çıktılarını karşılaştırır.
-  python3 -I tara-fark.py icerik <eski.json[,eski2.json]> <yeni.json[,yeni2.json]>   → hangi kart / liste / rapor değişti, hangi alan, eski → yeni
+  python3 -I tara-fark.py icerik <eski.json[,eski2.json]> <yeni.json[,yeni2.json]> [--devir]   → hangi kart / liste / rapor değişti, hangi alan, eski → yeni
   python3 -I tara-fark.py sure   <eski.json> <yeni.json>                             → uç başına süre; saniye düzeyinde kötüleşen BAK
 """
-import json, sys
+import json, re, sys
 from collections import Counter
 
 kip, a, b = sys.argv[1:4]
+DEVIR = '--devir' in sys.argv  # iki AYRI devrin çıktısı: her devir kendi kimliklerini üretir, kimlik ve damga farkı sayılmaz (sayısı yazılır)
 def oku(s):
     d = {}
     for p in s.split(','): d.update(json.load(open(p, encoding='utf8')))
@@ -32,8 +33,11 @@ def yaprak(x, y, yol=''):
     elif isinstance(x, list):
         if len(x) != len(y): yield f'{yol}[adet]', len(x), len(y)
         for i, (p, q) in enumerate(zip(x, y)): yield from yaprak(p, q, f'{yol}[]')
-    elif x != y: yield yol, x, y
+    elif x != y:
+        if DEVIR and isinstance(x, str) and isinstance(y, str) and KIMLIK.sub('#', x) == KIMLIK.sub('#', y): atlanan[yol] += 1; return
+        yield yol, x, y
 
+KIMLIK = re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|\d{4}-\d\d-\d\dT[\d:.]+Z?|\bdevir-?[0-9a-f]{6,}\b'); atlanan = Counter()
 tur = Counter(); alan = Counter(); ornek = {}
 for k in E:
     if k not in Y: tur[k.split(' ')[0] + ' KAYIP'] += 1; continue
@@ -45,6 +49,7 @@ for k in E:
 fazla = [k for k in Y if k not in E]
 print(f'karşılaştırılan {sum(1 for k in E if k in Y)} yanıt · farklı {sum(v for k, v in tur.items() if "KAYIP" not in k)} · eskide olup yenide olmayan {sum(v for k, v in tur.items() if "KAYIP" in k)} · yalnız yenide {len(fazla)}')
 print('tür başına farklı:', dict(tur))
+if atlanan: print('yalnız kimlik / damga farkı (sayılmadı):', sum(atlanan.values()), dict(atlanan.most_common(5)))
 for s, n in alan.most_common(60):
     print(f'  {n:6} × {s}')
     for k, x, y in ornek[s][:2]: print(f'           {k}: {json.dumps(x, ensure_ascii=False)[:110]} → {json.dumps(y, ensure_ascii=False)[:110]}')
