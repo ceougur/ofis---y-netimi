@@ -887,13 +887,12 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
     return value;
   }
   const deletedList = () =>
-    store.all("SELECT i.id, i.name, i.unit, i.deleted_at AS deletedAt, i.deleted_by AS actorId, COALESCE(u.display_name, '') AS actorName FROM stock_items i LEFT JOIN users u ON u.id = i.deleted_by WHERE i.deleted_at IS NOT NULL").map(item => ({
+    store.all("SELECT i.id, i.name, i.unit, i.deleted_at AS deletedAt, COALESCE(u.display_name, '') AS actorName FROM stock_items i LEFT JOIN users u ON u.id = i.deleted_by WHERE i.deleted_at IS NOT NULL").map(item => ({
       id: `stock:${item.id}`,
       kind: "stock",
       title: item.name,
       detail: `Birim: ${item.unit}`,
       deletedAt: item.deletedAt,
-      actorId: item.actorId,
       actorName: item.actorName,
       restorable: true,
       note: "Hareketleriyle Stok listesine geri döner.",

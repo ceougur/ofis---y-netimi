@@ -852,8 +852,7 @@ export function createIntegrity({ store, ledger, accounts = () => null, stock = 
           // yıla `devir-<yıl>-kalem-inv:<fatura>` cari satırı olarak yazar ve K sonrası bağı ona yöneltir (BM-T2-1 = (b); tek borç sırası onu faturanın kalemi gibi okur — lib/obligation-
           // queue.mjs withDevir (3)). Kalem AYNI carinin devir satırıysa bağ geçerlidir. İki tarafı da ≤K belgeye yönelen K sonrası Mahsup Et (bağ değerleri devir kalemi ya da '') yeni yılda
           // yeniden uygulanmaz (BM-T4-1 — withDevir (4)): denetim onu saymaz. Devirsiz dosyada (devir satırı yok) sorgular ÖNCEKİYLE AYNI (eşdeğerlik testi devir-d4a4-bekleyen).
-          // 2.5.8: bütün carileri 31.12'de netleşmiş dosyada devir satırı olmayabilir; devrin tabanı da devirli dosyayı gösterir.
-          const devirFile = store.all("PRAGMA table_info(account_entries)").some(col => col.name === "devir_run") && Boolean(store.get("SELECT 1 AS found FROM account_entries WHERE devir_run <> '' LIMIT 1") || devirBaseOf(store.setting?.(DEVIR_YEARS_KEY, "") || ""));
+          const devirFile = store.all("PRAGMA table_info(account_entries)").some(col => col.name === "devir_run") && Boolean(store.get("SELECT 1 AS found FROM account_entries WHERE devir_run <> '' LIMIT 1"));
           const KALEM = "'devir-[0-9][0-9][0-9][0-9]-kalem-*'";
           const KALEM_INV = "'devir-[0-9][0-9][0-9][0-9]-kalem-inv:*'";
           // Mahsubun bir tarafı devrin yazdığı biçimdeyse (devir kalemi ya da devrin boşalttığı bağ — '' + archive_refs başvurusu, apply.mjs 9b) BM-T4-1 sayılır; başvurusuz '' bozuk

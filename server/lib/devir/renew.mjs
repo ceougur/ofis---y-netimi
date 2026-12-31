@@ -14,7 +14,7 @@ import { nextDayOf, writeOpenings } from "./apply.mjs";
 import { ARCHIVE_ROOT, archiveDirOf, archiveFileOf, readArchiveFacts, readDevirYears } from "./archives.mjs";
 import { ARCHIVE_TRASH_DIR } from "./swap.mjs";
 import { invoiceItemKey, invoiceShareKey } from "./doubtful-piece.mjs";
-import { kalemKunyesi, writtenByDevir } from "./open-items.mjs";
+import { kalemKunyesi } from "./open-items.mjs";
 import { doubtfulState } from "../bank/doubtful.mjs";
 import { createObligationInput } from "../obligation-input.mjs";
 import { buildObligations } from "../obligation-queue.mjs";
@@ -628,7 +628,6 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
   const bonds = bondsOfNewYear(store);
   const carried = like => store.all("SELECT id, account_id AS cari, amount FROM main.account_entries WHERE devir_run = ? AND id LIKE ?", oldRunId, like).map(row => ({ ...row, minor: Math.abs(minorOf(row.amount)) }));
   const oldItems = addInvoiceShares(new Map(carried(KALEM).map(row => [row.id, { cari: row.cari, minor: row.minor }])), carried("devir-____-supheli-%").map(row => [row.id, row.minor]));
-  const openedItems = new Set(store.all("SELECT id, created_at AS createdAt FROM main.account_entries WHERE devir_run = ? AND id LIKE ?", oldRunId, KALEM).filter(row => !writtenByDevir(row)).map(row => row.id));
   const newPlanItems = planItemsOf(newPlan);
   const oldPlanItems = planItemsOf(oldPlan);
   // İş 7: çakışma satırına cari adı ve belge no (yeni planın kalemi; kalem kalmadıysa önceki planınki; ad yoksa yeni yıl dosyasındaki cari kartı).
@@ -637,19 +636,7 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
   const brokenItems = new Set(broken.map(row => invoiceItemKey(`devir-${K.slice(0, 4)}-kalem-inv:${row.fatura}`)));
   // Kaleme yalnız o iade bağlıysa neden iadenin kendi iletisindedir (iki ileti aynı şeyi söylemez).
   const onlyReturns = row => row.satirlar.every(item => item.tablo === "invoices") && brokenItems.has(invoiceItemKey(row.kalem));
-  // 2.5.8 ET-47: geçen yılın Alacak / Borç Yaz'ı mahsuba TAM tutarıyla girer; satırı mahsupta 0,00 TL ile açılmışsa bağın karşılığı planın kaleminde değil kaydın kendisindedir (oturumda silindi / küçüldü mü).
-  const [oldFull, newFull, unchangedFull] = [new Map(oldItems), new Map(newPlanItems), new Map(oldPlanItems)];
-  for (const kalem of openedItems) {
-    const id = /^devir-\d{4}-kalem-line:(.+)$/.exec(kalem)?.[1];
-    const entryIn = schema => (id ? store.get(`SELECT account_id AS cari, amount FROM ${schema}.account_entries WHERE id = ? AND source = '' AND kind IN ('debt', 'credit')`, id) : null);
-    const before = entryIn("b");
-    if (!before) continue;
-    const after = entryIn("s");
-    for (const map of [oldFull, unchangedFull]) map.set(kalem, { cari: before.cari, minor: Math.abs(minorOf(before.amount)) });
-    if (after) newFull.set(kalem, { cari: after.cari, minor: Math.abs(minorOf(after.amount)) });
-    else newFull.delete(kalem);
-  }
-  const conflicts = renewConflicts({ bonds, oldItems: oldFull, newItems: newFull, unchangedItems: unchangedFull })
+  const conflicts = renewConflicts({ bonds, oldItems, newItems: newPlanItems, unchangedItems: oldPlanItems })
     .filter(row => !onlyReturns(row))
     .map(row => {
       const item = newPlanItems.get(row.kalem) || oldPlanItems.get(row.kalem) || {};
@@ -798,8 +785,7 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
   // 2.5.4 D1b: önceki devrin yazdığı değer DOSYADAN okunur — belgenin devir kalemi dosyadaysa bağ ona yönelmişti, yoksa boşaltılmıştı (kart bağı hep boşalır — plan.mjs links). Önceki PLANDAN okunmaz: o plan
   // bugünkü kodla yeniden kurulur, eski sürümün yazmadığı kalemi gösterebilir; devrin boşalttığı bağ 'kullanıcı değiştirdi' sayılıp korunur, iade / tahsilat faturasından kopardı.
   // 2.5.4 D1 tur 2: `bagsiz` bağın faturasının kalemi dosyadadır ama devir bağı boşaltmıştı (plan.mjs) — başvurusu varsa yazdığı değer ''.
-  // 2.5.8: belge yeni yılda seçilince yazılan 0,00 TL'lik kalem (open-items.mjs openReopened) devrin yazdığı değildir.
-  const writtenBy = link => (link.tablo === "plans" || (link.bagsiz && emptied.has(bondKeyOf(link))) ? "" : ["inv", "line"].map(kind => `devir-${K.slice(0, 4)}-kalem-${kind}:${link.eskiHedef}`).find(id => oldItems.has(id) && !openedItems.has(id)) || "");
+  const writtenBy = link => (link.tablo === "plans" || (link.bagsiz && emptied.has(bondKeyOf(link))) ? "" : ["inv", "line"].map(kind => `devir-${K.slice(0, 4)}-kalem-${kind}:${link.eskiHedef}`).find(id => oldItems.has(id)) || "");
   const oldLinks = new Map((oldPlan?.newYear?.baglar || []).map(link => [bondKeyOf(link), link]));
   const links = [];
   for (const link of newPlan.newYear?.baglar || []) {

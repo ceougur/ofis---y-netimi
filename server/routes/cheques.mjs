@@ -552,7 +552,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
   // değişmez (B 101/121 / A 120; verilende B 320 / A 103/321): bağ yalnız fatura kapamasını belirler. Karşılıksız dönen evrak bağlı faturayı yeniden
   // açar (lib/invoice-settle.mjs). Şüpheli alacak kuralı değişmez: evrak satırı (alacak) şüpheliden düşer — BİLİNEN SINIR (doubtful-gl.mjs).
   const BOND_EXTRA = { code: "cheque-invoice", field: "invoiceId" };
-  function invoiceBond(input, value, user, { posted = true } = {}) {
+  function invoiceBond(input, value, { posted = true } = {}) {
     const id = limited(value ?? "", 120, "Kapatılacak fatura");
     if (!id) return "";
     if (input.planId) throw new HttpError(400, "Taksit kartına sayılan evrak faturaya bağlanmaz; Taksite Say'ı ya da Kapatılacak Fatura'yı seçin.", BOND_EXTRA);
@@ -560,9 +560,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
     if (!posted) throw new HttpError(409, "Cariye işlenmemiş (açılış portföyü) evrak faturayı kapatmaz.", BOND_EXTRA);
     const link = accounts()?.invoiceLink;
     if (!link) throw new HttpError(503, "Fatura bağı şu an denetlenemiyor; birazdan yeniden deneyin.", BOND_EXTRA);
-    const bond = link(input.accountId, input.direction === "out" ? "out" : "in", id, "", { extra: BOND_EXTRA, planHint: "Evrakı taksit kartına sayın: evrak formunda Taksite Say'dan faturanın kartını seçin." });
-    accounts().openLinked(user, input.accountId, bond); // çağıran evrakın kendi işlemidir
-    return bond;
+    return link(input.accountId, input.direction === "out" ? "out" : "in", id, "", { extra: BOND_EXTRA, planHint: "Evrakı taksit kartına sayın: evrak formunda Taksite Say'dan faturanın kartını seçin." });
   }
   // Evrakın bugünkü bağı: faturayla kaydedilen evrakta (cheques.invoice_id dolu) "" — onun bağı faturanın kendisidir.
   const bondOf = (cheque, first) => (!cheque.invoiceId && first && (first.kind === "receive" || first.kind === "issue") ? first.invoiceId || "" : "");
@@ -623,7 +621,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
     const body = await readJson(req);
     const created = withLinkedHint(hint => bank.post({ user, module: "cheque", op: "create", requestId: banking.requestId(req, body), scope: "cheque.create", body, write: () => {
       const input = chequeAccountOf(coreInput(body, null, { dated: true }), body);
-      const bond = invoiceBond(input, body.invoiceId, user);
+      const bond = invoiceBond(input, body.invoiceId);
       Object.assign(hint, { direction: input.direction, amount: input.amount, accountId: input.accountId, invoiceId: bond });
       if (body.allowDuplicate !== true) assertUnique(input);
       const result = insertCheque(user, input, { eventInvoiceId: bond });
@@ -670,7 +668,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
         collections.assertNotDeposited(previous, "kapatacağı fatura değiştirilemez");
         period?.assertOpen(previous.issueDate, "Bu çek/senet");
       }
-      const nextBond = asked && (asked !== bond || coreChange) ? invoiceBond(input, asked, user, { posted: isPosted(first) }) : asked;
+      const nextBond = asked && (asked !== bond || coreChange) ? invoiceBond(input, asked, { posted: isPosted(first) }) : asked;
       Object.assign(hint, { direction: input.direction, amount: input.amount, accountId: input.accountId, invoiceId: previous.invoiceId ? "" : nextBond });
       if (coreChange) {
         // Tek olaylı (alındı/verildi) kayıt: eski defter etkileri geri alınır, yenileri yazılır (aynı işlem bloğunda).
@@ -1106,13 +1104,12 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
   const countForPlan = planId => store.get("SELECT COUNT(*) AS n FROM cheques WHERE deleted_at IS NULL AND plan_id = ?", planId).n;
   // Silinenler (routes/trash.mjs).
   const deletedList = () =>
-    store.all("SELECT c.id, c.direction, c.instrument, c.serial_no AS serialNo, c.amount, c.due_date AS dueDate, c.drawer, COALESCE(a.name, '') AS accountName, c.deleted_at AS deletedAt, c.deleted_by AS actorId, COALESCE(u.display_name, '') AS actorName FROM cheques c LEFT JOIN accounts a ON a.id = c.account_id LEFT JOIN users u ON u.id = c.deleted_by WHERE c.deleted_at IS NOT NULL AND c.invoice_id = ''").map(item => ({
+    store.all("SELECT c.id, c.direction, c.instrument, c.serial_no AS serialNo, c.amount, c.due_date AS dueDate, c.drawer, COALESCE(a.name, '') AS accountName, c.deleted_at AS deletedAt, COALESCE(u.display_name, '') AS actorName FROM cheques c LEFT JOIN accounts a ON a.id = c.account_id LEFT JOIN users u ON u.id = c.deleted_by WHERE c.deleted_at IS NOT NULL AND c.invoice_id = ''").map(item => ({
       id: `cheque:${item.id}`,
       kind: "cheque",
       title: `${DIRECTIONS[item.direction]} ${INSTRUMENTS[item.instrument].toLocaleLowerCase("tr-TR")}${item.serialNo ? ` No ${item.serialNo}` : ""} · ${item.accountName || item.drawer}`,
       detail: `${tl(item.amount)} · vade ${dayText(item.dueDate)}`,
       deletedAt: item.deletedAt,
-      actorId: item.actorId,
       actorName: item.actorName,
       restorable: true,
       note: "Portföye geri döner; cari/taksit hareketi yeniden yazılır.",
@@ -1146,7 +1143,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
       if (bond) {
         let kept = "";
         try {
-          kept = invoiceBond(cheque, bond, user, { posted: effects.length > 0 });
+          kept = invoiceBond(cheque, bond, { posted: effects.length > 0 });
         } catch {
           kept = "";
         }

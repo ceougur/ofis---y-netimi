@@ -438,7 +438,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const extra = tyk?.coverage?.get(plan.id)?.extra || {};
     const collected = collectedOf(map);
     const [returnedRaw, noteRaw, buyRaw] = ["returned", "nettedNote", "nettedBuy"].map(field => sumOf(map, field) + (extra[field] || 0));
-    const unplannedPaid = tyk?.coverage?.has(plan.id) ? Math.max(0, Math.min(totals.extra || 0, totals.unplanned || 0), extra.collected || 0) : 0;
+    const unplannedPaid = plan.coversBalance ? Math.max(0, Math.min(totals.extra || 0, totals.unplanned || 0), extra.collected || 0) : 0;
     // Kartın KENDİ fazla tahsilatı (kart toplamını aşan; K8 "Fazlasını Avans Yaz" — plan §3.10/3) bugünkü gibi Tahsil Edilen'de görünür ("fazla ₺…" notuyla; karar yok).
     const ownOver = roundMoney((totals.ownPaid ?? totals.paid ?? 0) - total);
     const over = ownOver > 0 ? Math.max(0, roundMoney(ownOver - bouncedOf(plan.id))) : 0;
@@ -914,8 +914,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // order "tail" (2.5.0 Ç7b tur 3 devam 3 — S218 = B; tasarım §16.9): YALNIZ açılış onarımı (2.1.0; 2.0.24–2.0.26'da yanlış büyümüş kartı küçülten) ve onun kilit aynası — ESKİ YÖN:
   // son taksitten geriye, taksit tutarından (onarım eski bir hatayı geri alır; 2.1.0'dan beri her kurulum bu kartları bu yönle onardı). Karar (4) yalnız YENİ küçülmeler içindir
   // (iade, iptal / silme, trimCovers). Ziyaret edilen her taksit (kesilen 0 olsa da) döner — eski cutPlan / ayna döngüsüyle birebir.
-  const unplannedOf = (planId, items) => roundMoney((Number(store.get("SELECT total FROM plans WHERE id = ?", planId)?.total) || 0) - items.reduce((sum, item) => sum + (Number(item.amount) || 0), 0));
-  function cutTargets(planId, cut, open = null, { order = "due", unsplit = false } = {}) {
+  function cutTargets(planId, cut, open = null, { order = "due" } = {}) {
     const items = itemsOf(planId);
     if (order === "tail") {
       const tail = [];
@@ -942,8 +941,6 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       left.set(item.id, roundMoney(left.get(item.id) - take));
       rest = roundMoney(rest - take);
     }
-    // unsplit (2.5.8; stoktan iade — karar (4) "ödenmiş kısma dokunulmaz"): açık taksit kalmadıysa artan, kartın taksitlere bölünmemiş kısmından düşer.
-    if (unsplit && rest > 0.005) rest = roundMoney(Math.max(0, rest - Math.max(0, unplannedOf(planId, items))));
     for (const item of [...items].reverse()) {
       if (!(rest > 0.005)) break;
       const take = roundMoney(Math.min(rest, left.get(item.id)));
@@ -960,9 +957,9 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // log (2.5.0 İzleyen küçük tur — S238 = A; tasarım §19.3): verilirse kesilen her taksit (kimlik, sıra, vade, not, kesilen) eklenir — iade belgesine yazılır, iade iptali aynı taksitlere geri yazar.
   // share (2.5.7): azalan borcun karttaki payı (shareOf) — taksitler o borcun taksitlerdeki payı kadar küçülür, artanı onun taksitlere bölünmemiş kısmından düşer; yoksa öbür borcun taksitleri kesilir ve o
   // borç vadesiz kalıp gecikmiş görünürdü.
-  function cutPlan(plan, cut, user, { accountId = "", reason = "", open = null, order = "due", log = null, share = null, unsplit = false } = {}) {
+  function cutPlan(plan, cut, user, { accountId = "", reason = "", open = null, order = "due", log = null, share = null } = {}) {
     const loose = share?.loose > 0.005 ? Math.max(0, Math.min(share.loose, cut - share.planned, plan.total - itemsOf(plan.id).reduce((sum, item) => sum + (Number(item.amount) || 0), 0))) : 0;
-    for (const { item, take } of cutTargets(plan.id, roundMoney(cut - loose), open, { order, unsplit })) {
+    for (const { item, take } of cutTargets(plan.id, roundMoney(cut - loose), open, { order })) {
       if (log && take > 0.005) log.push({ id: item.id, seq: item.seq, dueDate: item.dueDate, note: item.note || "", take: roundMoney(take) });
       const amount = roundMoney((Number(item.amount) || 0) - take);
       const linked = store.get("SELECT 1 AS found FROM plan_entries WHERE item_id = ?", item.id);
@@ -1201,7 +1198,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       // Kesilecek taksitler: kuyruktaki açık kısımdan; asıl faturayı taşıyan kartta kartın kendi hesabından (shrinkPlan ile aynı taksitler — bağlı ve bağsız ödenmiş fatura aynı sonucu verir).
       if (queue === undefined) queue = openByQueue(accountId, account.ledger);
       const items = [];
-      const total = cutPlan(plan, cut, user, { accountId, reason: note || "İade / alacak", open: plan.own && !plan.mixed ? null : queue?.get(plan.id) || null, log: items, share: shares?.get(plan.id) || plan.share || null, unsplit: Boolean(returnId) && !originalId });
+      const total = cutPlan(plan, cut, user, { accountId, reason: note || "İade / alacak", open: plan.own && !plan.mixed ? null : queue?.get(plan.id) || null, log: items, share: shares?.get(plan.id) || plan.share || null });
       changedPlans.push({ id: plan.id, name: plan.name, from: plan.total, to: total, cut, items });
       excess = roundMoney(excess - over);
       room = roundMoney(room - cut);
@@ -2491,8 +2488,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   }
   // 2.5.7 (A28; S-256-7 = A): taksitlendirilmiş Borç Yaz azaltılınca / silinince onu içine almış Mevcut Borç kartı, kart açılırken var olan borçların yetmediği kadar küçülür: vadesi en önce gelen açık
   // taksitten (shrinkPlan, 2B-S3 = A); carinin borcundan büyük kalan kart iadedeki gibi kırpılır (trimCovers). Kartın yerine geçecek borç varsa kart durur (600 + 400'e 500'lük kart: 400 silinince
-  // 500). Kalanı biten kart faturanın iptalindeki gibi kapanır (S206 = A). Borç artınca kart büyümez (S242 = A). debtCovers yazımdan ÖNCE okunur; küçülebilecek kart yoksa null.
-  // 2.5.8 (S-258-42 = A): kart açıldığı gün yazılan Alacak Yaz / alış borcu netleştirdiyse borç hiçbir kartta görünmez (boş harita); kart yine bakiyeden büyük kaldığı kadar kırpılır.
+  // 500). Kalanı biten kart faturanın iptalindeki gibi kapanır (S206 = A). Borç artınca kart büyümez (S242 = A). debtCovers yazımdan ÖNCE okunur; borcu taşıyan kart yoksa null.
   const coverageNow = (accountId, user) => {
     const account = accounts()?.detail?.(accountId, user, { withRemaining: false });
     return account ? queueByLedger(accountId, account.ledger)?.coverage : null;
@@ -2501,13 +2497,12 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // Taksitlere bölünmemiş kısım da (whole) o borçlardadır: karttan sonra yazılan başka borç onu gizlemez.
   // Borcun karttaki payı: taksitlerdeki (planned) ve taksitlere bölünmemiş kısımdaki (loose).
   const shareOf = (row, key) => ({ planned: row?.takes?.[key] || 0, loose: row?.wholeOn?.[key] || 0 });
-  // Önce açılmış kartın bölünmemiş kısmına ayrılmış borç o kartındır (borrowed): bu kartın içine aldığı borç sayılmaz, silinen borcun yerine geçmez.
-  const taken = row => roundMoney(Object.values(row?.takes || {}).reduce((sum, value) => sum + value, 0) - (row?.borrowed || 0) + (row?.whole || 0) + Math.min(row?.spare || 0, row?.stockCut || 0));
+  const taken = row => roundMoney(Object.values(row?.takes || {}).reduce((sum, value) => sum + value, 0) + (row?.whole || 0) + Math.min(row?.spare || 0, row?.stockCut || 0));
   function debtCovers(accountId, entryId, user) {
     if (!hasShrinkableCover(accountId)) return null;
     const out = new Map();
     for (const [planId, row] of coverageNow(accountId, user) || []) if (row.takes?.[`line:${entryId}`] > 0.005 || row.debts?.includes(`line:${entryId}`) || row.opened?.includes(`line:${entryId}`)) out.set(planId, { was: taken(row), share: shareOf(row, `line:${entryId}`) });
-    return out;
+    return out.size ? out : null;
   }
   // Faturayı içine almış Mevcut Borç kartları (fatura iptali, S206 = A): shares = taksitlerin faturadaki payı (kart / bağ defteri). Taksitleri faturadan artık pay taşımayan ama bölünmemiş kısmı hâlâ
   // faturada duran kart da: [kart kimliği, pay].

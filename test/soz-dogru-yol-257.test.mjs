@@ -87,7 +87,7 @@ describe("2.5.7 — yanlış yönlendiren cümleler", () => {
     }
     assert.ok(yollar("borc-alacak", []).some(item => /aynı yerde durur/.test(item)));
     assert.ok(!yollar("sadece-bakiye", []).some(item => /aynı yerde durur/.test(item)), "denenmemiş yol varken 'aynı yerde durur' denmez");
-    assert.match(readFileSync(new URL("../server/routes/devir.mjs", import.meta.url), "utf8"), /canliKirmizi: live \? live\.kirmizi : null, secenek: entry\.option[ ,]/, "devir işi seçimini iletiye verir");
+    assert.match(readFileSync(new URL("../server/routes/devir.mjs", import.meta.url), "utf8"), /canliKirmizi: live \? live\.kirmizi : null, secenek: entry\.option \}/, "devir işi seçimini iletiye verir");
   });
 
   it("A36: borcu kalmamış caride Kartı Kapat olmayan borcu gecikmiş saymaz, Alacak Yaz önermez", async () => {

@@ -46,7 +46,7 @@ export function globOf(term) {
   }
   return `${out}*`;
 }
-export const foldText = value => String(value ?? "").toLocaleLowerCase("tr-TR").replace(/[ıi̇]/g, "i").replace(/ç/g, "c").replace(/ş/g, "s").replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ö/g, "o");
+const foldText = value => String(value ?? "").toLocaleLowerCase("tr-TR").replace(/[ıi̇]/g, "i").replace(/ç/g, "c").replace(/ş/g, "s").replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ö/g, "o");
 /** "1.250,50" · "1250,5" · "1250.5" → 1250.5; tutar değilse null. */
 export function amountOf(term) {
   const raw = term.replace(/(₺|tl)$/i, "").replace(/^₺/, "");
@@ -60,7 +60,7 @@ export function dayOf(term) {
   return iso && !Number.isNaN(Date.parse(`${iso}T00:00:00Z`)) ? iso : "";
 }
 // "1.250,50 ₺", "₺ 1.250,50" ve "1.250,50 TL" tek parçadır (para birimi ayrı sözcük sayılsa tutar bulunmaz).
-export const termsOf = q => String(q || "").slice(0, NEEDLE_MAX).replace(/\p{Cc}+/gu, " ").replace(/(\d)\s+(₺|tl)(?=\s|$)/giu, "$1$2").replace(/₺\s+(?=\d)/g, "₺").split(/\s+/).filter(Boolean).slice(0, 8);
+const termsOf = q => String(q || "").slice(0, NEEDLE_MAX).replace(/\p{Cc}+/gu, " ").replace(/(\d)\s+(₺|tl)(?=\s|$)/giu, "$1$2").replace(/₺\s+(?=\d)/g, "₺").split(/\s+/).filter(Boolean).slice(0, 8);
 /** Yerel günün başlangıç anı (ISO); after: ertesi günün başlangıcı. */
 const dayStart = (iso, after = 0) => {
   const [y, m, d] = iso.split("-").map(Number);
