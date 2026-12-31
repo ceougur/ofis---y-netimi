@@ -356,7 +356,7 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
   telefon ↔ masaüstü sayı karşılaştırması.
 - REFERANS PROGRAMLAR (kullanıcı 12.11.2026): öneri ve kararda Mikro, Netsis, Logo, Akınsoft gibi yaygın programlar referans alınabilir; para / kapama kuralında karar hakkı kullanıcıda
   (ders 43) — sorularda 'yaygın programlarda nasıl' satırı; davranış ancak belgesi / ekranı okunmuşsa dayanak yazılır, hafızadan değil.
-- SORU DÜZENİ (kullanıcı 06.11.2026 ve 23.12.2026, AYNEN: "sorularını anlayacağım şekilde ve önerinin de olduğu şıklarla sor" → günlük işten örnekle, terimsiz; şıklar A / B / C, öneri şıkkın yanında; örnekteki sayı
+- SORU DÜZENİ (kullanıcı 31.12.2026, AYNEN: "Uç durumsa uç durum diye belirt şıklarda" → her soruda ve toplu sorunun her satırında "Uç durum" / "Uç durum değil" yazar, uç durumsa şıkta "Uç durum, böyle kalsın" olur; kullanıcı 06.11.2026 ve 23.12.2026, AYNEN: "sorularını anlayacağım şekilde ve önerinin de olduğu şıklarla sor" → günlük işten örnekle, terimsiz; şıklar A / B / C, öneri şıkkın yanında; örnekteki sayı
   sorulmadan önce doğrulanır): uç / seyrek konuda seçeneklere "Uç durum böyle kalsın (BİLİNEN SINIR olarak yazılır)" eklenir; öneri yine yazılır; ajan metinlerindeki
   "KULLANICIYA SORULMALI" kalıbına da girer. Seçilirse kod / kâhin değişmez, iş listesi B'ye ve BİLİNEN SINIRLAR'a yazılır.
 - 5 DK YETKİSİ (son yenilemeler 21.12.2026, AYNEN: "Eğer gerçekten hataysa bulgular ana oturumda kendin düzelt. Bir süre ekran başında olmayacağım bana bir sorun olursa 5 dk içinde cevap
