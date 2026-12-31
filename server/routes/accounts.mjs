@@ -1306,6 +1306,16 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     if (value && kind !== "in") throw new HttpError(400, "“Normal Cari Hesaba İşle” yalnız tahsilatta seçilir.", { code: "doubtful-skip-kind", field: "doubtfulSkip" });
     return later && value === previous.doubtfulKept ? SKIP_LATER : value;
   };
+  const boxOf = skip => (Number(skip) === SKIP_LATER ? SKIP_LATER : Number(skip) === 1);
+  // 2.5.8: aynı gün kuralını bu tahsilattan en son program mı kaldırdı (tutar düzeltilince normal borca sığmadığı için)? Kutuya son dokunan kullanıcıysa onun dediği kalır.
+  const ruleDropped = entryId => {
+    for (const { json } of store.all("SELECT payload_json AS json FROM audit_events WHERE entity_id = ? AND type = 'account.entry.updated' ORDER BY rowid DESC", entryId)) {
+      const { normalAuto, previous, doubtfulSkip } = JSON.parse(json || "{}");
+      if (typeof normalAuto === "boolean") return !normalAuto;
+      if (boxOf(previous?.doubtfulSkip) !== boxOf(doubtfulSkip)) return false;
+    }
+    return false;
+  };
   // Normal cari hesaba işlenen tahsilat (işaret ya da Kapatılacak Fatura bağı) carinin şüpheli dışı borç bakiyesini (120 = kart − açık şüpheli)
   // aşamaz: aşan kısım şüpheli alacaktan düşmek zorundadır (tam kapı doubtful:balance aynı kuralı sonradan "ledger-integrity" ile reddederdi;
   // burada açık 409 doubtful-normal-exceeds). Düzeltmede yalnız eklenen fark sayılır.
@@ -1730,11 +1740,11 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         const input = entryInput({ ...base, ...body, kind: flip }, party.id, base);
         assertOffsetFree(previous, input);
         // S81 (S56 gibi): yeni hâl şüpheli kaydı açık bir cariye 120'den yazıyorsa sınır o carinin şüpheli dışı bakiyesi; cari değişince önceki satırın payı sayılmaz.
-        // 2.5.8 (S-258-11, S-258-59 = A): günü ya da carisi düzeltilen tahsilat baştan bu hâliyle yazılmış gibidir, yeni gününde kendisinden sonra alınmış kayıttan düşmez. Kutuya dokunulduysa kullanıcının
+        // 2.5.8 (S-258-11, S-258-59 = A): günü ya da carisi düzeltilen (tutarı sığmadığı için kuraldan çıkmışsa tutarı düzeltilen) tahsilat baştan bu hâliyle yazılmış gibidir, kendisinden sonra alınmış kayıttan düşmez. Kutuya dokunulduysa kullanıcının
         // dediği olur; kullanıcının kendi işareti kalır.
-        const boxed = Number(previous.doubtfulSkip) === SKIP_LATER ? SKIP_LATER : Number(previous.doubtfulSkip) === 1;
+        const boxed = boxOf(previous.doubtfulSkip);
         const untouched = input.kind === "in" && input.doubtfulSkip === boxed;
-        const moved = cariChange || input.date !== previous.date;
+        const moved = cariChange || input.date !== previous.date || (roundMoney(input.amount) !== roundMoney(previous.amount) && ruleDropped(previous.id));
         if (untouched && !boxed && moved && doubtful()?.takenAfter(party.id, input.date, previous.createdAt)) input.doubtfulSkip = SKIP_LATER;
         const normalAfter = assertNormalRoom(party, input, cariChange ? null : previous);
         // 2.4.9 P1 tur 2: kart iadesi kuralları POST'la aynı — iade olmayan satır müşteride iadeye çevrilirken kartla ödeme denetimi (DÜŞÜK-2), etkin kart

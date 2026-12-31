@@ -179,6 +179,33 @@ describe("Aynı gün önce ödeme, sonra şüpheli: faturaya bağlı ödeme ve e
     assert.deepEqual(await hal(C), [350, 300, [0, 50], [0]]);
   });
 
+  it("yanlış yazılan tutar düzeltilince kural geri gelir (hiç yanlış yazılmamış gibi); kutuyu kullanıcı kaldırdıysa kaldırılmış kalır", async () => {
+    const C = await borclu("Yanlış tutar", 800);
+    await p.supheli(C, 100, "2026-11-05");
+    await p.kayit(C, "in", 300, GUN);
+    await p.supheli(C, 400, GUN);
+    const ilk = [500, 100, [0, 400], [200]];
+    assert.deepEqual(await hal(C), ilk);
+    await p.ok("300 → 3.000", duzelt(C, 300, { amount: "3000" }));
+    await p.ok("not", duzelt(C, 3000, { note: "elden" }));
+    await p.ok("3.000 → 450", duzelt(C, 3000, { amount: "450" }));
+    assert.deepEqual(await hal(C), [350, 300, [0, 50], [0]], "450 de sığmaz");
+    await p.ok("450 → 300", duzelt(C, 450, { amount: "300" }));
+    assert.deepEqual(await hal(C), ilk);
+    await p.ok("kutu kaldırılır", duzelt(C, 300, { doubtfulSkip: false }));
+    await p.ok("300 → 450", duzelt(C, 300, { amount: "450" }));
+    await p.ok("450 → 300", duzelt(C, 450, { amount: "300" }));
+    assert.deepEqual(await hal(C), [500, 300, [0, 200], [0]]);
+
+    const [B, f] = await faturali("Yanlış tutar, bağlı", 500);
+    await p.kayit(B, "in", 100, GUN, { invoiceId: f.id });
+    await p.supheli(B, 400, GUN);
+    await p.ok("100 → 150", duzelt(B, 100, { amount: "150" }));
+    assert.deepEqual(await hal(B), [350, 100, [250], [0]]);
+    await p.ok("150 → 100", duzelt(B, 150, { amount: "100" }));
+    assert.deepEqual(await hal(B), [400, 0, [400], [100]]);
+  });
+
   it("kaydın tamamı Değersiz yazıldıysa sabah ödemesinin tutarı artırılır, silinip geri yüklenir: fazlası avanstır (ret yok)", async () => {
     for (const bagli of [true, false]) {
       const ad = `Değersizden Sonra ${bagli ? "Bağlı" : "Bağsız"}`;
