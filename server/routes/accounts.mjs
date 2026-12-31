@@ -1330,10 +1330,11 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     return later && value === previous.doubtfulKept ? SKIP_LATER : value;
   };
   const boxOf = skip => (Number(skip) === SKIP_LATER ? SKIP_LATER : Number(skip) === 1);
-  // 2.5.8: aynı gün kuralını bu tahsilattan en son program mı kaldırdı (tutar düzeltilince normal borca sığmadığı için)? Kutuya son dokunan kullanıcıysa onun dediği kalır.
+  // 2.5.8: aynı gün kuralını bu tahsilattan en son program mı kaldırdı (düzeltilince ya da geri yüklenince normal borca sığmadığı için)? Kutuya son dokunan kullanıcıysa onun dediği kalır.
   const ruleDropped = entryId => {
-    for (const { json } of store.all("SELECT payload_json AS json FROM audit_events WHERE entity_id = ? AND type = 'account.entry.updated' ORDER BY rowid DESC", entryId)) {
-      const { normalAuto, previous, doubtfulSkip } = JSON.parse(json || "{}");
+    for (const { json } of store.all("SELECT payload_json AS json FROM audit_events WHERE entity_id = ? AND type IN ('account.entry.updated', 'account.entry.restored') ORDER BY rowid DESC", entryId)) {
+      const { ruleDropped: dropped, normalAuto, previous, doubtfulSkip } = JSON.parse(json || "{}");
+      if (dropped) return true;
       if (typeof normalAuto === "boolean") return !normalAuto;
       if (boxOf(previous?.doubtfulSkip) !== boxOf(doubtfulSkip)) return false;
     }
@@ -1823,11 +1824,13 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
           }
         }
         saveExpenseDefault(user, body, party, expense);
+        let dropped = false;
         try {
           normalAfter?.(previous.id); // Ç5-A tur 3c: bağlı tahsilatın 120 payı yazımdan sonra (aşarsa 409, işlem geri alınır)
         } catch (error) {
           // 2.5.8: aynı gün kuralının normal caride tuttuğu tutar normal borca sığmıyorsa kural bu tahsilattan kalkar, tahsilat 2.5.7'deki gibi şüpheliden düşer (ret yok).
           if (input.doubtfulSkip !== SKIP_LATER || error?.extra?.code !== "doubtful-normal-exceeds") throw error;
+          dropped = true;
           input.doubtfulSkip = false;
           store.run("UPDATE account_entries SET doubtful_skip = 0 WHERE id = ?", previous.id);
           if (input.invoiceId) normalAfter(previous.id, false);
@@ -1840,7 +1843,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         if (previous.kind === "credit" && (cariChange || input.kind !== previous.kind || roundMoney(input.amount) !== roundMoney(previous.amount))) plans()?.respreadDiscount?.(user, account.id, previous.id);
         const normalNow = input.doubtfulSkip === SKIP_LATER ? doubtful().keptMinor(party.id, previous.id) > 0 : input.doubtfulSkip;
         const normalChanged = normalWas === null || normalWas === normalNow ? null : normalNow;
-        audit(user, "account.entry.updated", previous.id, { accountId: cariChange ? targetId : account.id, ...(cariChange ? { previousAccountId: account.id } : {}), previous, ...input, finRef, ...(normalChanged === null ? {} : { normalAuto: normalChanged }) });
+        audit(user, "account.entry.updated", previous.id, { accountId: cariChange ? targetId : account.id, ...(cariChange ? { previousAccountId: account.id } : {}), previous, ...input, finRef, ...(normalChanged === null ? {} : { normalAuto: normalChanged }), ...(dropped ? { ruleDropped: true } : {}) });
         return { id: previous.id };
       },
       guard: (outcome, ctx) => step?.k7.guard?.(outcome, ctx),
@@ -2958,6 +2961,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     // bağsız döner ve söylenir (Kapatılacak Fatura bağıyla aynı düzen).
     let refundOf = "";
     let refundDropped = "";
+    let dropped = false;
     if (payload.refundOf) {
       try {
         refundOf = refundLink(account.id, payload.kind, payload.refundOf, { invoiceId });
@@ -3006,7 +3010,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
           );
           // 2.5.8: tahsilat silinmişken alınan kayıtla birlikte normal borca sığmıyorsa aynı gün kuralı bu tahsilattan kalkar (şüpheliden düşer; geri yükleme reddedilmez).
           const room = doubtfulSkip === SKIP_LATER ? doubtful().headroom(account.id) : null;
-          if (room?.openMinor > 0 && room.roomMinor < 0) store.run("UPDATE account_entries SET doubtful_skip = 0 WHERE id = ?", item.ref);
+          dropped = room?.openMinor > 0 && room.roomMinor < 0;
+          if (dropped) store.run("UPDATE account_entries SET doubtful_skip = 0 WHERE id = ?", item.ref);
           // 2.5.0 Ç5-A tur 1e (S51 = A; B8): KG-16 durumu ve kapının kopyası aynı işlemde (para alanı değil; tutar / yön / tarih yukarıda).
           const review = restoredOpeningReview(payload, isOpening);
           const columns = hasReviewColumns();
@@ -3023,7 +3028,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
           cards = plans().regrowForDebt(user, account.id, payload.cards, note, { exceptId: item.id, recut: () => returnRecut()?.recutLater(user, { accountId: account.id, since: item.deleted_at || "", note, restored: true }).cards });
         }
         trash.markRestored(item.id, user);
-        audit(user, "account.entry.restored", item.ref, { accountId: account.id, kind: payload.kind, amount, date: payload.date, method, invoiceId, droppedInvoice: payload.invoiceId && !invoiceId ? payload.invoiceId : "", refundOf, droppedRefund: payload.refundOf && !refundOf ? payload.refundOf : "" });
+        audit(user, "account.entry.restored", item.ref, { accountId: account.id, kind: payload.kind, amount, date: payload.date, method, invoiceId, droppedInvoice: payload.invoiceId && !invoiceId ? payload.invoiceId : "", refundOf, droppedRefund: payload.refundOf && !refundOf ? payload.refundOf : "", ...(dropped ? { ruleDropped: true } : {}) });
       },
     });
     k7.prime(result);

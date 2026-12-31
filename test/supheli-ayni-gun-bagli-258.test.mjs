@@ -197,6 +197,28 @@ describe("Aynı gün önce ödeme, sonra şüpheli: faturaya bağlı ödeme ve e
     await p.ok("450 → 300", duzelt(C, 450, { amount: "300" }));
     assert.deepEqual(await hal(C), [500, 300, [0, 200], [0]]);
 
+    // Yanlış yazılmadan önce ödemenin tamamı eski şüpheli kaydını kapatıyorsa da: normal caride tutulan kısmı 0'dır, kural yine de geri gelir.
+    for (const [ad, ...yol] of [["Tamamı eski kayda", 100, 3000, 300], ["Arada küçültülür", 300, 50, 3000, 300], ["Eski tutara döner", 100, 3000, 100, 300]]) {
+      const E = await borclu(ad, 800);
+      await p.supheli(E, 100, "2026-11-05");
+      await p.kayit(E, "in", yol[0], GUN);
+      await p.supheli(E, 400, GUN);
+      for (const [i, yeni] of yol.slice(1).entries()) await p.ok(`${yol[i]} → ${yeni}`, duzelt(E, yol[i], { amount: String(yeni) }));
+      assert.deepEqual(await hal(E), ilk, ad);
+    }
+    // Silinmişken alınan 300 yüzünden geri yüklenince sığmayan ödeme: o kayıt silinip tutar düzeltilince kural geri gelir.
+    const G = await borclu("Geri yüklenen", 800);
+    await p.supheli(G, 100, "2026-11-05");
+    await p.kayit(G, "in", 300, GUN);
+    await p.supheli(G, 400, GUN);
+    await sil(G, 300);
+    const fazla = await supheli(G, 300, GUN);
+    await geriYukle("Geri yüklenen", "account-entry");
+    assert.deepEqual((await hal(G)).slice(0, 2), [500, 0], "kalan borcun tamamı şüpheli");
+    await kayitSil(G, fazla);
+    await p.ok("300 → 290", duzelt(G, 300, { amount: "290" }));
+    assert.deepEqual(await hal(G), [510, 110, [0, 400], [190]]);
+
     const [B, f] = await faturali("Yanlış tutar, bağlı", 500);
     await p.kayit(B, "in", 100, GUN, { invoiceId: f.id });
     await p.supheli(B, 400, GUN);
