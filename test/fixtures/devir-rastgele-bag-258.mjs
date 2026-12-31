@@ -1,5 +1,6 @@
 // 2.5.8 — tohumlu rastgele ikiz: aynı işler iki dosyada (devirli / 31.12 kilitli devirsiz) iki yıl yürür; yeni yıllarda Kapatılacak Fatura listesinden rastgele belgeye bağlı tahsilat / ödeme ve Mahsup Et.
-// Karşılaştırılan: bakiye, gecikmiş, kart, Açık Faturalar satırları, Kapatılacak Fatura'nın iki listesi, her adımın yanıtı. Mutabakat her okumada yeşil.
+// Karşılaştırılan: bakiye, gecikmiş, kart, Açık Faturalar satırları, Kapatılacak Fatura'nın iki listesi, Vade Takip, Zil, Nakit Akışı ve Alacak Yaşlandırma (gün ve yön başına), her adımın yanıtı.
+// Mutabakat her okumada yeşil. ayKilidi: 2027 Haziran'ı iki dosyada da Temmuz'da kilitlenir (Mahsup Et'in kilide sığmayan kısmı doğar).
 import { boot } from "../banka-210-ortak.mjs";
 import { devret } from "./ikiz-255-ortak.mjs";
 import { islemler, saat } from "./para-254-ortak.mjs";
@@ -46,7 +47,14 @@ function adimlar(R) {
 }
 const sade = no => String(no).replace(/^A[0-9A-F]+-/, "A-");
 
-async function yurut(cariler, devirli, say) {
+/** Vade kalemleri gün ve yön başına toplanır: adları devirli dosyada ayrı olabilir ("(kalan)"), tutarları olamaz. */
+const gunluk = satirlar => {
+  const toplam = new Map();
+  for (const row of satirlar) toplam.set(`${row.date || row.dueDate} ${row.direction}`, (toplam.get(`${row.date || row.dueDate} ${row.direction}`) || 0) + Math.round(row.amount * 100));
+  return [...toplam].map(([ad, kurus]) => `${ad} ${kurus / 100}`).sort();
+};
+
+async function yurut(cariler, devirli, say, ayKilidi) {
   const s = saat("2026-09-01");
   const side = await boot({ now: s.now });
   try {
@@ -57,11 +65,17 @@ async function yurut(cariler, devirli, say) {
     const liste = async (o, side2) => (await p.secici(o.C, side2)).map(row => ({ ...row, ad: `${sade(row.no)} ${row.kalan / 100}` })).sort((a, b) => (a.ad < b.ad ? -1 : 1));
     const oku = async ad => {
       await p.mutabakat(ad);
-      for (const o of O) {
+      const aralik = "from=2026-01-01&to=2029-12-31";
+      const vade = (await p.ok("Vade Takip", p.api.get(p.w(`overview/vade-takip?${aralik}`)))).rows;
+      const nakit = await p.ok("Nakit Akışı", p.api.get(p.w(`overview/nakit-akisi?${aralik}`)));
+      const zil = (await p.ok("Zil", p.api.get(p.w("dues")))).items;
+      const yaslandirma = (await p.rapor("alacak-yaslandirma")).rows;
+      for (const [i, o] of O.entries()) {
+        const benim = satirlar => gunluk(satirlar.filter(row => (row.party || row.person) === `Cari ${i}`));
         const { headers, rows } = await p.rapor("acik-faturalar", `account=${o.C}`);
         const sutun = ["Fatura Tarihi", "Taraf", "Kalan"].map(x => headers.indexOf(x));
         const { bakiye, gecikmis, kart } = await p.oku(o.C);
-        o.oku[ad] = [bakiye, gecikmis, kart, rows.map(row => sutun.map(i => row[i]).join(" ")).sort(), (await liste(o, "sale")).map(row => row.ad), (await liste(o, "purchase")).map(row => row.ad)];
+        o.oku[ad] = [bakiye, gecikmis, kart, rows.map(row => sutun.map(i => row[i]).join(" ")).sort(), (await liste(o, "sale")).map(row => row.ad), (await liste(o, "purchase")).map(row => row.ad), benim(vade), benim(zil), benim([...nakit.overdue, ...nakit.rows]), yaslandirma.filter(row => row[0] === `Cari ${i}`)];
       }
     };
     const yap = async (o, adim, a) => {
@@ -97,9 +111,10 @@ async function yurut(cariler, devirli, say) {
       }
       return "ok";
     };
-    const gunler = [...new Set([...cariler.flat().map(a => a.gun), "2027-01-05", ...OKUMA])].sort();
+    const gunler = [...new Set([...cariler.flat().map(a => a.gun), "2027-01-05", ...(ayKilidi ? ["2027-07-01"] : []), ...OKUMA])].sort();
     for (const gun of gunler) {
       s.gun(gun);
+      if (ayKilidi && gun === "2027-07-01") await p.kilit("2027-06-30");
       if (gun.endsWith("-01-05")) {
         const yil = String(Number(gun.slice(0, 4)) - 1);
         if (devirli) {
@@ -116,12 +131,12 @@ async function yurut(cariler, devirli, say) {
   }
 }
 /** Dönüş: { fark: [ayrılan carinin ilk farkı: adım ya da okuma], say: devirli dosyada yapılan bağlı kayıt ve mahsup }. */
-export async function rastgeleIkiz({ tohum, adet }) {
+export async function rastgeleIkiz({ tohum, adet, ayKilidi = false }) {
   const R = rastgele(tohum);
   const cariler = Array.from({ length: adet }, () => adimlar(R).sort((a, b) => (a.gun < b.gun ? -1 : a.gun > b.gun ? 1 : 0)));
-  const ikiz = await yurut(cariler, false, { yapilan: 0, mahsup: 0, elle: 0 });
+  const ikiz = await yurut(cariler, false, { yapilan: 0, mahsup: 0, elle: 0 }, ayKilidi);
   const say = { yapilan: 0, mahsup: 0, elle: 0 };
-  const devirli = await yurut(cariler, true, say);
+  const devirli = await yurut(cariler, true, say, ayKilidi);
   const fark = [];
   for (let i = 0; i < adet; i += 1) if (JSON.stringify(ikiz[i]) !== JSON.stringify(devirli[i])) {
     const adim = ikiz[i].yol.findIndex((satir, sira) => satir !== devirli[i].yol[sira]);

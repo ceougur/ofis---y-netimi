@@ -317,8 +317,8 @@ describe("2.5.8 — önceki sürümlerin gerçek koduyla devredilmiş dosya: Dev
 });
 
 describe("2.5.8 — tohumlu rastgele ikiz: iki yıl, listeden bağlı tahsilat / ödeme / Mahsup Et", () => {
-  for (const tohum of [21, 22]) it(`tohum ${tohum}: 30 caride her adım ve her sayı aynı`, { timeout: 400_000 }, async () => {
-    const { fark, say } = await rastgeleIkiz({ tohum, adet: 30 });
+  for (const [tohum, ayKilidi] of [[21, false], [22, false], [22, true]]) it(`tohum ${tohum}${ayKilidi ? ", yıl içinde ay kilitlenir" : ""}: 30 caride her adım ve her sayı aynı`, { timeout: 400_000 }, async () => {
+    const { fark, say } = await rastgeleIkiz({ tohum, adet: 30, ayKilidi });
     assert.ok(say.yapilan >= 8 && say.mahsup >= 5, `yeterli bağ: ${JSON.stringify(say)}`);
     assert.deepEqual(fark, []);
   });
