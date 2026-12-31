@@ -43,6 +43,20 @@ describe("cari adayları", () => {
     const { account } = bekle(await kabul(t, { newAccount: true, seen: [firma.id] }));
     assert.equal(account.created, true);
   });
+  it("telefon kutusunda iki numara: carinin ya da teklifin herhangi bir numarası tutarsa cari önerilir, ikinci cari açılmaz", async () => {
+    const kart = {};
+    for (const [ad, phone] of [["Cep ve Sabit", "0533 444 55 66 / 0216 111 22 44"], ["Sabit Önce", "0216 222 33 44 - 0534 555 66 77"], ["Notlu", "0535 666 77 88 (eşi)"], ["Yurt Dışı", "+49 1512 3456789 (2)"]]) kart[ad] = (await k.cari(ad, { phone })).id;
+    const oner = async phone => {
+      const t = await k.teklif({ party: { name: `Yeni Firma ${phone}`, phone } });
+      const r = await k.admin.post(`${T}/${t.id}/accept`, { updatedAt: t.updatedAt });
+      return r.status === 409 ? r.data.candidates.map(item => [item.name, item.reasons.join("+")]) : r.status;
+    };
+    for (const [phone, ad] of [["0533 444 55 66", "Cep ve Sabit"], ["+90 216 111 22 44", "Cep ve Sabit"], ["05345556677", "Sabit Önce"], ["0216 999 88 77 / 0535 666 77 88", "Notlu"], ["+49 1512 3456789", "Yurt Dışı"], ["0049 1512 3456789-12", "Yurt Dışı"]])
+      assert.deepEqual(await oner(phone), [[ad, "phone"]], phone);
+    // Hiçbir numarası tutmayan firmaya yeni cari açılır; altı haneli yazı numara sayılmaz.
+    for (const phone of ["0533 444 55 67", "111 222"]) assert.equal(await oner(phone), 200, phone);
+  });
+
   it("11111111111 (kimliği bilinmeyen alıcı) eşleşmeye girmez", async () => {
     await k.cari("Nihai Tüketici", { taxNo: "11111111111" });
     const t = await k.teklif({ party: { name: "Ayrı Kişi", taxNo: "11111111111" } });

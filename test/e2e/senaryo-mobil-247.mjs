@@ -14,10 +14,10 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { chromium } from "playwright";
 import { CURRENT, bootVersion } from "../guvenilirlik/surumler.mjs";
 import { ADMIN_PASSWORD } from "../helpers.mjs";
 import { GARANTI_IBAN, ZIRAAT_IBAN } from "../banka-210-hesap-ortak.mjs";
+import { tarayiciAc } from "./tarayici.mjs";
 
 const root = mkdtempSync(path.join(tmpdir(), "senaryo-mobil-247-"));
 const shots = process.env.EKRAN_DIR || path.join(path.dirname(fileURLToPath(import.meta.url)), "artifacts", "senaryo-mobil-247");
@@ -119,7 +119,7 @@ const desk = async (company = "") => {
 const first = await desk();
 console.log(`Masaüstü: Kasa ${first.cash}, Banka ${first.bank}, ${first.accounts.total} cari, ${first.stock.total} ürün`);
 
-const browser = await chromium.launch();
+const browser = await tarayiciAc();
 const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, userAgent: IPHONE, locale: "tr-TR", acceptDownloads: true });
 page = await phone.newPage();
 const pageErrors = [];
