@@ -380,7 +380,11 @@ export function lockPricesOf(store, K) {
   const out = cutPricesOf(store, K);
   if (!has(store, "audit_events") || !has(store, "settings")) return out;
   const context = contextOf(store);
-  if (context.cut.K === K) return out;
+  if (context.cut.K === K) {
+    // Devrin yazdığı 0 da fiyattır: fiyatı silinip kilitlenmiş kart arşivde eski girişinin fiyatını almaz (açılışı 0'dır).
+    for (const [itemId, price] of Object.entries(context.cut.prices)) out.set(itemId, price);
+    return out;
+  }
   const since = dayAfterOf(K);
   const manual = all(store, "SELECT entity_id AS itemId, created_at AS at, payload_json AS payload FROM audit_events WHERE created_at >= ? AND type = 'stock.item.updated' ORDER BY rowid", since)
     .map(row => ({ itemId: row.itemId, at: row.at, ...parse(row.payload) }))

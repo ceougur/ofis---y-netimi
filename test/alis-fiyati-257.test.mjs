@@ -11,9 +11,11 @@ import path from "node:path";
 import { after, describe, it } from "node:test";
 import { archiveFileOf } from "../server/lib/devir/archives.mjs";
 import { integrityOk } from "./banka-210-ortak.mjs";
+import { at } from "./fixtures/devir-d4b2-ortak.mjs";
 import { liveOf } from "./fixtures/devir-d4c1-ortak.mjs";
 import { read } from "./fixtures/d4c2-yenile-ortak.mjs";
 import { ofis } from "./fixtures/alis-fiyati-257.mjs";
+import { devret as yiliDevret } from "./fixtures/supheli-devir-254-ortak.mjs";
 import { tagsAvailable } from "./guvenilirlik/surumler.mjs";
 
 const acik = new Set();
@@ -150,6 +152,104 @@ describe("Alış Fiyatı: yanlış belge kalkınca kart ve devir açılışı", 
     await o.devret();
     const tutar = acilis(o);
     assert.deepEqual(Object.fromEntries(Object.keys(bekle).map(k => [k, tutar.get(u[k].u)])), { alis: 2000, yanlis: 2000, elleDuzelt: 2000, zam: 2600, excel: 2800, once: 2000, giris: 2100 });
+    await o.kapat();
+  });
+});
+
+// 2.5.8 (7; S236 = A, S-256-2 = A). HANGİ YANLIŞ KOD GEÇERDİ? Arşive bugünkü kartı yazan "kilitten sonra zam" ürününde (130), yalnız fiyatı saklanan karttan alan "sonra Hizmet" ve "sonra geri
+// yüklenen" ürünlerinde, saklanan 0'ı fiyat saymayan "fiyatı silinen" üründe, kaldırılmış kilidin kartını okuyan ikinci sınavda, silinme gününe bakmayan "Ocak'ta silinip geri yüklenen" üründe kırmızı olur.
+describe("Kilitten sonra devredilen arşivin stok değeri yeni yılın açılışıdır", () => {
+  const W = url => `/api/workspace/${url}`;
+  const arsivde = async (o, yil) => {
+    const oku = async url => {
+      const { status, data } = await o.api.get(`${at(W(url), o.co)}&hofArchive=${yil}`);
+      assert.equal(status, 200, url);
+      return data;
+    };
+    const stok = await oku("stock?limit=100");
+    const mizan = (await oku("ledger")).trial.accounts.find(row => row.code === "153")?.balance;
+    assert.equal((await oku("ledger/integrity")).ok, true, "arşivin Mutabakat Testi");
+    return { urunler: Object.fromEntries(stok.items.map(item => [item.id, item.value])), stokSayfasi: stok.totals.value, degerleme: (await oku(`financial-statements/stock-valuation?date=${yil}-12-31`)).totals.dssMinor / 100, mizan };
+  };
+  const toplam = tutar => [...tutar.values()].reduce((sum, value) => sum + value, 0);
+  const kart = async (o, u, body) => assert.equal((await o.api.put(at(W(`stock/${u}`), o.co), body)).status, 200);
+  const sil = async (o, u) => assert.equal((await o.api.del(at(W(`stock/${u}?force=1`), o.co))).status, 200);
+  const geriYukle = async (o, u) => {
+    const satir = (await o.api.get(at("/api/admin/trash", o.co))).data.find(row => row.id.endsWith(u));
+    assert.equal((await o.api.post(at("/api/admin/trash/restore", o.co), { id: satir.id, force: true })).status, 200);
+  };
+
+  it("Ocak'ta elle / Excel'den değişen fiyat, tür değişikliği ve silinip geri yüklenen ürün; Devri Yenile'den sonra da", async () => {
+    const o = await ac({ sirket: true });
+    const hali = halilar(o);
+    const u = {};
+    for (const ad of ["yanlis", "zam", "excel", "sonraZam", "fiyatiSilinen", "sonraHizmet", "onceHizmet", "sonraGeri", "yenidenSilinen", "ocaktaGeri"]) u[ad] = await hali();
+    o.gun(ARALIK);
+    await o.elle(u.yanlis.u, 1000);
+    for (const ad of ["sonraGeri", "yenidenSilinen"]) await sil(o, u[ad].u);
+    o.gun("2027-01-05");
+    await o.elle(u.yanlis.u, 100);
+    await o.elle(u.zam.u, 130);
+    await o.excel([[u.excel.ad, 140]]);
+    await kart(o, u.fiyatiSilinen.u, { unitPrice: "" });
+    await kart(o, u.onceHizmet.u, { kind: "service" });
+    await sil(o, u.ocaktaGeri.u);
+    await o.kilit("2026-12-31");
+    await o.elle(u.sonraZam.u, 130);
+    await kart(o, u.sonraHizmet.u, { kind: "service" });
+    await kart(o, u.onceHizmet.u, { kind: "product" });
+    for (const ad of ["sonraGeri", "yenidenSilinen", "ocaktaGeri"]) await geriYukle(o, u[ad].u);
+    await sil(o, u.yenidenSilinen.u);
+    o.gun("2027-01-08");
+    await o.devret();
+    const bekle = { yanlis: 2000, zam: 2600, excel: 2800, sonraZam: 2000, fiyatiSilinen: 0, sonraHizmet: 2000, ocaktaGeri: 2000 };
+    const bak = async asama => {
+      const [tutar, arsiv] = [acilis(o), await arsivde(o, "2026")];
+      for (const [ad, deger] of Object.entries(bekle)) assert.deepEqual([tutar.get(u[ad].u) ?? 0, arsiv.urunler[u[ad].u]], [deger, deger], `${asama} · ${ad}: açılış ve arşivin Stok Değeri`);
+      assert.deepEqual([toplam(tutar), arsiv.stokSayfasi, arsiv.degerleme, arsiv.mizan], [13400, 13400, 13400, 13400], asama);
+    };
+    await bak("devir");
+    assert.equal((await o.yenile(async () => {})).state, "done");
+    await bak("Devri Yenile");
+    assert.deepEqual([await o.kart(u.yanlis.u), await o.kart(u.sonraZam.u)], [100, 130], "yeni yılın kartı arşivden etkilenmez");
+    await o.kapat();
+  });
+
+  it("kilit 31 Aralık'tan sonraki günde, yeniden konmuş ya da geri alınmış; ikinci devir", async () => {
+    const o = await ac({ sirket: true });
+    const hali = halilar(o);
+    const [yanlis, alis] = [(await hali()).u, (await hali()).u];
+    o.gun(ARALIK);
+    await o.elle(yanlis, 1000);
+    o.gun("2027-01-03");
+    await o.elle(yanlis, 120);
+    await o.kilit("2026-12-31");
+    await o.kilit("");
+    o.gun("2027-01-04");
+    await o.elle(yanlis, 100);
+    await o.alis([[alis, 180]], "2027-01-04");
+    o.gun("2027-01-06");
+    await o.kilit("2027-01-05");
+    o.gun("2027-01-08");
+    await o.devret();
+    const bak = async (yil, tutar) => {
+      const { degerleme, mizan } = await arsivde(o, yil);
+      assert.deepEqual([toplam(acilis(o)), degerleme, mizan], [tutar, tutar, tutar], yil);
+    };
+    // 5 Ocak'ta kilitlenen kart Ocak alışının 180'idir; açılış onu okur (20 × 180), arşiv de.
+    await bak("2026", 5600);
+    o.gun("2027-06-01");
+    const paspas = await o.urun("Paspas", 50);
+    await o.giris(paspas, 50, "2027-06-01", { qty: 10 });
+    o.gun("2027-12-28");
+    await o.elle(paspas, 500);
+    o.gun("2028-01-05");
+    await o.elle(paspas, 55);
+    await o.kilit("2027-12-31");
+    await o.kilit("2027-11-30");
+    await yiliDevret(o.api, o.co, "2027-12-31");
+    // Kilit geri alındı: saklanan 55 okunmaz, 31 Aralık'ın fiyatı 500 geçerlidir (S-D4B1-1 = A).
+    await bak("2027", 5600 + 180 + 5000);
     await o.kapat();
   });
 });
