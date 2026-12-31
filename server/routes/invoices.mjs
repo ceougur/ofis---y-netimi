@@ -33,7 +33,7 @@ import { CURRENCIES, DEFAULT_SERIES, EXEMPTIONS, EXPENSES, INVOICE_KINDS, Invoic
 import { PAY_STATES, settleInvoices } from "../lib/invoice-settle.mjs";
 import { CLOSER_MODES, bondLockOf, buildObligations, devirSideOf, doubtfulHoldings, lockChainOf } from "../lib/obligation-queue.mjs";
 import { cardShareKey, invoiceItemKey, invoiceShareKey } from "../lib/devir/doubtful-piece.mjs";
-import { hasHistory, isSummaryRow } from "../lib/devir/history.mjs";
+import { hasHistory, isSummaryRow, sourceOf } from "../lib/devir/history.mjs";
 import { planInLabel, planItemNumbers } from "../lib/plan-item-no.mjs";
 import { createObligationInput, lockPrintOf } from "../lib/obligation-input.mjs";
 import { editCutsOf } from "../lib/cover-scope.mjs";
@@ -56,7 +56,7 @@ import { createZip } from "../lib/zip.mjs";
 import { keptOf, mergeFloor } from "../lib/number-floor.mjs";
 import { systemClock } from "../lib/clock.mjs";
 import { RESTORE_NOTICE_KEY } from "../lib/company-backups.mjs";
-import { attachDevirSide, openReopened, reopenedOf } from "../lib/devir/open-items.mjs";
+import { attachDevirSide, kalemBelgesi, openReopened, pastManualEntries, reopenedOf } from "../lib/devir/open-items.mjs";
 import { archiveInvoiceToken, archiveReturnCandidates, archiveYearsOf, closedArchives, parseArchiveInvoiceId, parseKalemInvoiceId, readArchiveInvoice, writeReturnArchiveRef } from "../lib/devir/archive-invoices.mjs";
 import { samePrice } from "../lib/stock-price.mjs";
 
@@ -5353,7 +5353,13 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       .map(({ item, state }) => ({ ...shape(item, state), open: state?.open ?? 0 }))
       .filter(item => item.open > 0.004 && !item.planId)
       .map(item => ({ id: item.id, number: item.number, displayNo: item.displayNo, kindLabel: item.kindLabel, issueDate: item.issueDate, tryPayable: item.tryPayable, open: item.open, shownOpen: item.inPlan > 0.005 ? roundMoney(item.open - item.inPlan) : item.open }));
-    const used = new Map(store.all("SELECT counter_id AS id, SUM(amount) AS total FROM invoice_offsets WHERE counter_type = 'entry' AND account_id = ? GROUP BY counter_id", row.accountId).map(item => [item.id, Number(item.total) || 0]));
+    // Karşı satırın kimliği: devir kaleminde eski satırınki; Devri Yenile'nin boşalttığı bağda arşiv başvurusunki.
+    const used = new Map();
+    for (const { id, total } of store.all(
+      `SELECT ${archiveRefsReady() ? "COALESCE(NULLIF(o.counter_id, ''), (SELECT r.archive_id FROM archive_refs r WHERE r.src_table = 'invoice_offsets' AND r.src_id = o.id AND r.field = 'counter_id'), '')" : "o.counter_id"} AS id, SUM(o.amount) AS total
+       FROM invoice_offsets o WHERE o.counter_type = 'entry' AND o.account_id = ? GROUP BY 1`,
+      row.accountId,
+    )) used.set(sourceOf(id), roundMoney((used.get(sourceOf(id)) || 0) + (Number(total) || 0)));
     const entryKind = side === "sale" ? "credit" : "debt";
     // 2.5.4 D1 (S-KD3-3 = a: devirli = devirsiz): devrin fatura kaleminde kalan, karşı faturadaki gibi kalemin kendi açığıdır (tek borç sırasından; şüpheli payı içinde, tahsilatı düşülmüş).
     // Şüpheli payın kendi satırı aday değildir: fatura payının tutarı kalemin açığındadır, ikinci kez mahsup edilirdi; taksit kartının payı taksitlerindedir — taksit devirsizde de aday değildir.
@@ -5363,8 +5369,23 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const past = hasHistory(store);
     const devirStates = past || rowsOfKind.some(entry => invoiceItemKey(entry.id)) ? devirStatesOf(row.accountId) : null;
     if (past) rowsOfKind.push(...reopenedOf(store, row.accountId, devirStates).filter(item => item.kind === entryKind));
-    const leftOf = entry => (devirStates && invoiceItemKey(entry.id) ? devirStates.get(entry.id)?.remaining || 0 : roundMoney(Number(entry.amount) - (used.get(entry.id) || 0)));
-    const entries = rowsOfKind.map(entry => ({ ...entry, label: entry.kind === "credit" ? "Alacak Yaz" : "Borç Yaz", left: leftOf(entry) })).filter(entry => entry.left > 0.004);
+    // 2.5.8 (ET-47; S-258-13 = A, devirli = devirsiz): geçen yılın faturası numarasıyla ve belge günüyle; geçen yılın Alacak / Borç Yaz'ı mahsupları düşülmüş TAM tutarıyla (31.12'de başka belgeye
+    // netleşmiş kısmı da serbesttir, mahsup o netleşmeyi çözer).
+    if (past) {
+      const bySource = new Map(rowsOfKind.map(entry => [sourceOf(entry.id), entry]));
+      for (const old of pastManualEntries(store, row.accountId, entryKind)) {
+        const written = bySource.get(sourceOf(old.id));
+        if (written) Object.assign(written, { amount: old.amount, date: old.date, note: "" });
+        else rowsOfKind.push({ ...old, note: "" });
+      }
+    }
+    const shapeEntry = entry => {
+      const left = roundMoney(Number(entry.amount) - (used.get(sourceOf(entry.id)) || 0));
+      if (!invoiceItemKey(entry.id)) return { ...entry, label: entryKind === "credit" ? "Alacak Yaz" : "Borç Yaz", left };
+      const doc = kalemBelgesi(entry.note);
+      return { ...entry, label: `${entryKind === "credit" ? "Alış" : "Satış"} Faturası ${doc.no}`.trim(), date: doc.date || entry.date, note: "", left: devirStates ? devirStates.get(entry.id)?.remaining || 0 : left };
+    };
+    const entries = rowsOfKind.map(shapeEntry).filter(entry => entry.left > 0.004).sort((a, b) => (a.date === b.date ? 0 : a.date < b.date ? -1 : 1));
     const offsets = store.all(`${OFFSET_SQL} WHERE invoice_id = ? OR (counter_type = 'invoice' AND counter_id = ?) ORDER BY date, created_at`, row.id, row.id).map(offset => ({ ...offset, label: offsetLabel(offset.invoiceId === row.id ? offset : { ...offset, counterType: "invoice", counterId: offset.invoiceId }) }));
     // open: Mahsup sınırı (faturanın kendi açığı; DEĞİŞMEZ). suggest: formun önerdiği ve "Açık tutar" diye gösterdiği — GÖSTERİLEN açık (S230 = A).
     return { invoiceId: row.id, open: state?.open ?? row.tryPayable, suggest: shownState(row, state)?.open ?? row.tryPayable, side, invoices, entries, offsets, canManage: canUser(user, "invoices.manage") };
