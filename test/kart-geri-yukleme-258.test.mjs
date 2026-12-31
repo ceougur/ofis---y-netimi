@@ -1,5 +1,5 @@
 // 2.5.8 (S-258-12 = A) — silinen Mevcut Borç kartı Silinenler'den hiç silinmemiş gibi döner: parası cariden alınmış olsa da, silindikten SONRA para alınmış olsa da. Taksitlendirdiği borç artık
-// yoksa (silindi, azaltıldı, iade edildi, başka karta alındı) dönmez ve hiçbir şey değişmez. Devredilmemiş = devredilmiş; beklenen sayılar ELLE, ayrıca kartı hiç silinmemiş ikizle karşılaştırılır.
+// yoksa (silindi, azaltıldı, başka karta alındı) dönmez ve hiçbir şey değişmez; silinmişken yazılmış iade ise kart dönünce taksitlerinden düşer (S-258-68 = A). Devredilmemiş = devredilmiş; beklenen sayılar ELLE, ayrıca kartı hiç silinmemiş ikizle karşılaştırılır.
 // DERS 59: denetimi büsbütün kaldıran kod RET hücrelerinde, kartın yalnız kendi tahsilatını sayan eski ölçü ilk hücrede, parayı silme günündeki kalandan düşen kod "sildikten sonra 200" hücresinde,
 // kapalı kartı denetlemeyen kod son RET hücresinde düşer.
 import assert from "node:assert/strict";
@@ -44,6 +44,8 @@ const H = {
   "Borçta Kalsın ile kapatılmış kart": { adim: [...BIR, para("06.11", 300), kartiKapat("07.11", 0), kartSil("08.11"), kartGeri("09.11")], bekle: [[600, 600], [900, 600]] },
   "100'ü şüpheli": { adim: [...BIR, para("06.11", 300), supheli("07.11", 100), kartSil("08.11"), kartGeri("09.11")], bekle: [[null, 600], null] },
   "faturanın borcu": { adim: [parcaliFatura("01.11", 900), borcKarti("05.11", "05.11", 900, 3, "05.12"), para("06.11", 300), kartSil("08.11"), kartGeri("09.11")], bekle: [[300, 600], [900, 600]] },
+  // S-258-68 = A: silinmişken yazılmış iade, kart dönünce taksitlerinden düşer (vadesi önce gelenden: 0 / 200 / 300).
+  "silinmişken satıştan 400 iade": { adim: [parcaliFatura("01.11", 900), borcKarti("05.11", "05.11", 900, 3, "05.12"), kartSil("08.11"), iade("09.11", 400), kartGeri("10.11")], bekle: [[200, 500], [500, 500]] },
   "aralıkta silinir, ocakta döner": { adim: [...BIR, para("06.11", 300), kartSil("20.12"), tahsilat("11.01", 100), kartGeri("12.01")], bekle: [[200, 500], [900, 500]] },
   // Devirle gelen kart silinemez (devir açılış satırı).
   "ocakta silinir, ocakta döner": { devirsiz: true, adim: [...BIR, para("06.11", 300), kartSil("10.01"), tahsilat("11.01", 100), kartGeri("12.01")], bekle: [[200, 500], [900, 500]] },
@@ -52,7 +54,6 @@ const RET = {
   "borç silindi": [...BIR, para("06.11", 300), kartSil("08.11"), hareketSil("09.11", "b", 0), kartGeri("10.11")],
   "borç 400'e düzeltildi": [...BIR, kartSil("08.11"), azalt("09.11", 0, 400), kartGeri("10.11")],
   "kalan borca yeni kart açıldı": [...BIR, para("06.11", 300), kartSil("08.11"), borcKarti("09.11", "09.11", 600, 2, "05.12"), kartGeri("10.11")],
-  "satıştan iade": [parcaliFatura("01.11", 900), borcKarti("05.11", "05.11", 900, 3, "05.12"), kartSil("08.11"), iade("09.11", 400), kartGeri("10.11")],
   "kapatılmış kartın borcuna yeni kart açıldı": [...BIR, kartiKapat("07.11", 0), kartSil("08.11"), borcKarti("09.11", "09.11", 900, 3, "05.12"), kartGeri("10.11")],
 };
 const sayi = r => [r.gecikmis, r.geciken, r.bakiye, r.supheli, ...r.kartlar.map(k => `${k.toplam}/${k.kalan}/${k.satirlar.join(" ")}`)];
@@ -93,7 +94,7 @@ describe("2.5.8 — taksitlendirdiği borç kalmamış kart geri yüklenmez", { 
     };
     r.ek = (await kos({ devirli: false, hucreler, okumalar: [], raporlu: false, sonra })).ek;
   });
-  const BAKIYE = { "borç silindi": -300, "borç 400'e düzeltildi": 400, "kalan borca yeni kart açıldı": 600, "satıştan iade": 500, "kapatılmış kartın borcuna yeni kart açıldı": 900 };
+  const BAKIYE = { "borç silindi": -300, "borç 400'e düzeltildi": 400, "kalan borca yeni kart açıldı": 600, "kapatılmış kartın borcuna yeni kart açıldı": 900 };
   for (const ad of Object.keys(RET)) it(ad, () => {
     const { status, ileti, cop: durur, once } = r.ek[ad];
     assert.equal(status, 409, ileti);

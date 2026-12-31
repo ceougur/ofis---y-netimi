@@ -198,7 +198,8 @@ describe("2.5.8 — indirimli kartın borcu kalkarsa", { timeout: 300_000 }, () 
     if (tur === "MB") o.b = (await p.kayit(o.C, "debt", 12000, N)).entryId;
     if (tur === "FMB") o.f = (await p.fatura(o.C, N, 40, { rest: "open" })).id;
     if (tur === "F") {
-      o.f = (await p.fatura(o.C, N, 40, { cash: [], rest: "installments", installments: { count: 6, firstDue: O, everyMonths: 1 } })).id;
+      o.belge = await p.fatura(o.C, N, 40, { cash: [], rest: "installments", installments: { count: 6, firstDue: O, everyMonths: 1 } });
+      o.f = o.belge.id;
       o.k = (await p.ok("fatura", p.api.get(p.w(`invoices/${o.f}`)))).planId;
     } else o.k = await p.kart(o.C, N, 12000, 6, O, tur !== "YB");
     if (vade) await p.ok("vade", p.api.put(p.w(`plans/${o.k}/items/${(await kartOf(o.k)).items[2].id}`), { dueDate: vade }));
@@ -243,7 +244,7 @@ describe("2.5.8 — indirimli kartın borcu kalkarsa", { timeout: 300_000 }, () 
     await p.ok("taksitsiz", duzenle(f, () => ({ payment: { cash: [], rest: "open" } }))());
     assert.equal(await bakiye(f.C), 10800);
     const iadeli = await kur("F");
-    await p.ok("mal iadesi", p.api.post(p.w("invoices"), { kind: "sale_return", accountId: iadeli.C, originalId: iadeli.f, issueDate: "2026-12-12", lines: satir(10).lines, payment: { rest: "open" }, similarOk: true }));
+    await p.iade(iadeli.C, iadeli.belge, "2026-12-12", 10);
     assert.equal(await bakiye(iadeli.C), 7800, "12.000 − 1.200 indirim − 3.000 iade");
     const avansli = await kur("MB");
     const ilgisiz = (await p.fatura(avansli.C, N, 1, { rest: "open" })).id;

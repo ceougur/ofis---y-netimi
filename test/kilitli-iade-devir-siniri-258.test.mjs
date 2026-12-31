@@ -1,7 +1,7 @@
 // 2.5.8 ET-06 (S-258-13 = A): dönem kilitliyken alınmış iade, yıl devrinden sonra da taksit kartının tahsilat sınırından düşer (devirli = devredilmemiş — S-KD3-3 = a; S118 = B, KS41-2 = B).
 // Eski davranış: iade belgesi devirde arşive gidince kart sınırı onu görmüyordu — form 900 önerir, 900 tahsilat sorulmadan geçer, müşteri 300 alacaklı görünürdü (doğrusu 409 "kalan 600").
 // Satış 900 = 3 × 300 (01.09; vade 15.12 / 15.02 / 15.04), Eylül kilitli (05.10), iade kilitten SONRA. İkiz: aynı adımlar, 05.01'de devir yerine 31.12 kilidi. Beklenen sayılar ELLE.
-// NASIL BOZULUR: ikinci devir · Devri Yenile (iadenin oturumda iptali) · parası geri verilen iade · kart ödenmişken iade · iki iade (biri arşivde) · tahsilatın iadeden önce / sonra olması · Mevcut Borç kartı ·
+// NASIL BOZULUR: ikinci devir · devirden sonra Ocak'ın kilitlenmesi (aylık kilidi olan ve olmayan dosya) · Devri Yenile (iadenin oturumda iptali) · parası geri verilen iade · kart ödenmişken iade · iki iade (biri arşivde) · tahsilatın iadeden önce / sonra olması · Mevcut Borç kartı ·
 //   Cari Listesi'nin toplu okuması · Aylık kilit yokken alınan iade (kartı keser, tutulan pay yok) · eski sürümle devredilmiş dosya.
 // DERS 59 — hangi yanlış kod bu testi geçerdi? Sınırı görünen Kalan'dan alan: E, M (cariden ayrıca alınan para: Kalan 300, sınır 600); geri verilen parayı düşmeyen: G, G1; iadeyi kartın 31.12'deki açılışına göre
 //   kesen: C1 (taksit iadesinden sonra 0 der); yalnız arşivdeki ya da yalnız canlı iadeyi okuyan: F, K4; yalnız tek kartı düzeltip listeyi unutan: 'liste' sütunu; kilitsiz iadeyi iki kez düşen: N; iadenin
@@ -76,10 +76,16 @@ const KILITSIZ = { N: { ad: "kilit yokken alınan iade kartı keser: sınır 600
 const SONRADAN = { S: { ad: "kilit iadeden sonra konmuş: 600, ikinci kez düşülmez", adim: [satis(), eskiIade("05.11", 300), kilit("10.11", "2026-10-31")], sinir: 600, kalan: 600, fazla: 900, bakiye: 0 } };
 // Kilidi iadeden sonra kaldırılmış dosya: kart o gün iade kadar küçüldü (KS35-1 = A).
 const KALKMIS = { R: { ad: "kilitliyken alınan iade, kilit kaldırılmış: kart 600, ikinci kez düşülmez", adim: [kilit("05.10", "2026-09-30"), satis(), eskiIade("05.11", 300), kilit("10.11", "")], sinir: 600, kalan: 600, fazla: 900, bakiye: 0 } };
+// Aylık kilit hiç konmamış dosyada yeni yılda alınan iade: Ocak kilitlenince ya da 2027 de devredilince kilit zincirinde devrin 31.12'si durur (denetim izinde yoktur; unutan kod 900 önerir ve alır).
+const OCAK_IADESI = {
+  A2: { ad: "yeni yılda 300 iade", adim: [satis(), iade("07.01", 0, 300)], sinir: 600, kalan: 600, fazla: 900, bakiye: 0 },
+  B2: { ad: "yeni yılda malın tamamı iade", adim: [satis(), iade("07.01", 0, 900)], sinir: 0, kalan: 0, fazla: 900, bakiye: 0 },
+  K5: { ad: "Mevcut Borç kartı, yeni yılda 300 iade", adim: [acikSatis, borcKarti, iade("07.01", 0, 300)], sinir: 600, liste: 900, kalan: 600, fazla: 900, bakiye: 0 },
+};
 const OKUMA = "2027-01-09";
 const hucreleri = H0 => Object.fromEntries(Object.entries(H0).map(([no, h]) => [no, { adim: h.adim }]));
 
-async function dizi(hucreler, devirli, { yenile = false, ikinciDevir = false } = {}) {
+async function dizi(hucreler, devirli, { yenile = false, ikinciDevir = false, ocakKilidi = false } = {}) {
   const kaynak = hucreleri(hucreler);
   if (hucreler === H) kaynak.A = { adim: [kilit("05.10", "2026-09-30"), ...kaynak.A.adim] };
   const { ek } = await kos({
@@ -90,6 +96,11 @@ async function dizi(hucreler, devirli, { yenile = false, ikinciDevir = false } =
       if (yenile && devirli) {
         const son = await bitir(side.api, await yenileBaslat(side.api, company));
         assert.equal(son.state, "done", `Devri Yenile: ${JSON.stringify(son.nedenler || son).slice(0, 600)}`);
+      }
+      if (ocakKilidi) {
+        s.gun("2027-02-05");
+        gun = "2027-02-05";
+        await p.kilit("2027-01-31");
       }
       if (ikinciDevir) {
         s.gun("2028-01-05");
@@ -113,7 +124,7 @@ const beklenen = h => ({ form: h.sinir, cari: h.sinir, liste: h.liste ?? h.sinir
 const waSiz = ({ wa: _, ...r }) => r;
 
 describe("2.5.8 ET-06 — kilitliyken alınmış iade devirden sonra kart sınırından düşer", () => {
-  for (const [ad, hucreler, secim] of [["yeni devir", H, {}], ["Devri Yenile'den sonra", H, { yenile: true }], ["ikinci devirden sonra", H, { ikinciDevir: true }], ["aylık kilit hiç konmamış dosya", KILITSIZ, {}], ["aylık kilit iadeden sonra konmuş dosya", SONRADAN, {}], ["aylık kilidi kaldırılmış dosya", KALKMIS, {}]]) {
+  for (const [ad, hucreler, secim] of [["yeni devir", H, {}], ["Devri Yenile'den sonra", H, { yenile: true }], ["ikinci devirden sonra", H, { ikinciDevir: true }], ["aylık kilit hiç konmamış dosya", KILITSIZ, {}], ["aylık kilit iadeden sonra konmuş dosya", SONRADAN, {}], ["aylık kilidi kaldırılmış dosya", KALKMIS, {}], ["devirden sonra Ocak kilitlenince", OCAK_IADESI, { ocakKilidi: true }], ["aylık kilitsiz dosyada ikinci devirden sonra", OCAK_IADESI, { ikinciDevir: true }]]) {
     describe(ad, () => {
       let ikiz;
       let devirli;

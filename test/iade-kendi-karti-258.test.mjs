@@ -66,6 +66,8 @@ const H = {
   "ikinci kartından 300, borç Düzenle ile 100": { adim: [...birinci, ...ikinciBorc, karttan("15.09", 1, 300), borcAzalt("20.09", 0, 100)], bekle: [[100, 400, ...ayni(400)], 400, [600, 200, 400], [100, 100, 0]] },
   "ikinci kartından 300, borç silinir": { adim: [...birinci, ...ikinciBorc, karttan("15.09", 1, 300), borcSil("20.09", 0)], bekle: [[0, 300, ...ayni(300)], 300, [600, 300, 300], null] },
   "ikinci kartından 300, borç silinir, geri yüklenir": { adim: [...birinci, ...ikinciBorc, karttan("15.09", 1, 300), borcSil("20.09", 0), borcGeri("21.09", 0)], bekle: [[300, 800, ...ayni(800)], 800, [600, 0, 600], [500, 300, 200]] },
+  // Ödenmiş eski borç silinince parası yeni işe geçer (kart 410, bölünmemiş 210'u ödenmiş); yeni işin borcu da 100'e inince kart borçtan büyük kalmaz.
+  "ödenmiş eski borç silinir, yeni borç 100'e iner": { adim: [borc("01.09", 560, "07.11"), tahsilat("02.09", 340), borc("03.09", 410, "18.12"), kart("04.09", 410, [["27.11", 100], ["01.02", 100]]), borcSil("05.09", 0), borcAzalt("07.09", 1, 100)], bekle: [[0, 0, ...ayni(0)], -240, [100, 100, 0]] },
   // Kesilmiş fatura Düzenle ile azaltılır ya da iptal edilir.
   "100 önce, ikinci fatura Düzenle ile 100": { adim: [...birinci, yuz("05.09"), ...ikinci, faturaAzalt("20.09", 1, "10.09", 100, "02.10")], bekle: [[200, 600, ...ayni(600)], 600, [600, 100, 500], [100, 0, 100]] },
   "ikinci kartından 300, fatura Düzenle ile 100": { adim: [...birinci, ...ikinci, karttan("15.09", 1, 300), faturaAzalt("20.09", 1, "10.09", 100, "02.10")], bekle: [[100, 400, ...ayni(400)], 400, [600, 200, 400], [100, 100, 0]] },
@@ -114,6 +116,6 @@ describe("2.5.8 — iade kendi işinin kartından düşer, serbest kalan para va
     // null: borcu bütünüyle kalkan (kapanan) kart; yalnız Kalan'ı 0 olmalı.
     const kartOkunan = r[devirli].ek[ad].map((row, i) => (kartlar[i] === null && row[2] === 0 ? null : row));
     assert.deepEqual({ gecikmis: okunan.map(o => o.gecikmis / 100), bakiye: okunan.at(-1).bakiye / 100, kartlar: kartOkunan }, { gecikmis, bakiye, kartlar });
-    assert.equal(kartlar.reduce((sum, row) => sum + (row?.[2] || 0), 0) <= bakiye, true, "elle yazılan kart toplamı borcu aşmaz");
+    assert.equal(kartlar.reduce((sum, row) => sum + (row?.[2] || 0), 0) <= Math.max(0, bakiye), true, "elle yazılan kart toplamı borcu aşmaz");
   });
 });

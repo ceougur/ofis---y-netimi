@@ -2816,7 +2816,15 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       room = roundMoney(room - cut);
       add(planId, cut, items);
     }
-    for (const plan of own ? [] : trimCovers(accountId, user, note, { limit: room, beside: true })) add(plan.id, plan.cut, plan.items || []);
+    // Bölünmemiş kısım kesilince ona sayılmış ödeme avansa döner, Kalan yeniden doğabilir: kartlar borcu aşmayana kadar sürer.
+    for (let more = !own; more && room > 0.005; ) {
+      const trimmed = trimCovers(accountId, user, note, { limit: room, beside: true });
+      for (const plan of trimmed) {
+        add(plan.id, plan.cut, plan.items || []);
+        room = roundMoney(room - plan.cut);
+      }
+      more = trimmed.length > 0;
+    }
     if (removed) for (const planId of new Set([...covers.shares.keys(), ...Object.keys(cuts)])) if (leftOf(planId) <= 0.005 && store.get("SELECT 1 AS found FROM plans WHERE id = ? AND status = 'active'", planId)) {
       closeForInvoice(user, planId, { reason: "cover-debt-removed", note });
       (cuts[planId] ||= { cut: 0, items: [], rest: 0 }).closed = true;

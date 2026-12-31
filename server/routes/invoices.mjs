@@ -2646,7 +2646,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     } catch {
       now = "";
     }
-    return bondLockOf({ lockAt: lockResolver(), lockNow: /^\d{4}-\d{2}-\d{2}$/.test(now) ? now : "" });
+    // Devrin koyduğu kilit denetim izinde yoktur; borç sırası onu ekleyerek okur (obligation-input.mjs extras.devirLockAt), kartın sınırı da: yoksa Ocak kilitlenince devirden sonraki iade unutulur.
+    return bondLockOf({ lockAt: lockResolver({ devir: true }), lockNow: /^\d{4}-\d{2}-\d{2}$/.test(now) ? now : "" });
   };
   // Asıl faturaya bağlı, kuralına giren (işaretli, kilitten sonra, fatura kilitli dönemde) etkin iadeler → iade kimliği kümesi. exceptId: sorulan tek iade (retarget) için.
   // 2.5.3 P1f (hız — ders 47; temiz 100 binde Cari Listesi ~17 sn, WhatsApp alıcı listesi ~18–20 sn idi): tür / durum kolonları tekli + ile kapatılır — istatistiksiz planlayıcı idx_invoices_status'a kayıp her
@@ -3106,7 +3107,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   const LOCK_DAY = /^\d{4}-\d{2}-\d{2}$/;
   const lockDayOf = value => (LOCK_DAY.test(String(value || "")) ? String(value) : "");
   // bondLockNow ile AYNI zincir (izdeki zincir + verilen güncel gün); gün boşsa kilit yok.
-  const bondChainOf = day => (day ? lockChainOf([...(lockResolver().chain || []), day]) : []);
+  const bondChainOf = day => (day ? lockChainOf([...(lockResolver({ devir: true }).chain || []), day]) : []);
   const bondOfChain = chain => (chain.length ? bondLockOf({ lockAt: Object.assign(() => "", { chain: chain.slice(0, -1) }), lockNow: chain[chain.length - 1] }) : () => "");
   const relockMarkOf = chain => JSON.stringify({ v: 1, chain });
   function relockStored() {
