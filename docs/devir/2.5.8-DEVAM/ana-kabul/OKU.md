@@ -16,4 +16,4 @@ Bir paket geldiğinde sırayla (BASLA.md bölüm 4). Veri kopyaları ve çıktı
 
 ## Dar kontrol metni
 `python3 -I dar/metin.py <paket> <eski ağaç> <yeni ağaç> <taban commit> <uç commit>` → `dar/<paket>.md`. Soruları, örnekleri ve kullanıcının yanıtını 2.5.8-SORULAR.md'den aynen alır; ortak kurallar `dar/ORTAK.md`. Ajan yalnız bu ikisini, prensip belgesinin §3'ünü ve farkı görür.
-Baş mimar yorumu varsa önce `dar/yorum-<paket>.md` yazılır. Paketler: whatsapp, devir, devir-sayi, kart-a, kart-b, kart-c, teklif-sunucu; öbürleri sırası gelince tabloya eklenir.
+Baş mimar yorumu varsa önce `dar/yorum-<paket>.md` yazılır. Paketler: whatsapp, devir, devir-sayi, kart-a, kart-b, kart-c, teklif (sunucu + ekran); öbürleri sırası gelince tabloya eklenir.

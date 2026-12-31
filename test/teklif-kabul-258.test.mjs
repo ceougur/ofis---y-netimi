@@ -43,6 +43,20 @@ describe("cari adayları", () => {
     const { account } = bekle(await kabul(t, { newAccount: true, seen: [firma.id] }));
     assert.equal(account.created, true);
   });
+  it("telefon kutusunda iki numara: carinin ya da teklifin herhangi bir numarası tutarsa cari önerilir, ikinci cari açılmaz", async () => {
+    const kart = {};
+    for (const [ad, phone] of [["Cep ve Sabit", "0533 444 55 66 / 0216 111 22 44"], ["Sabit Önce", "0216 222 33 44 - 0534 555 66 77"], ["Notlu", "0535 666 77 88 (eşi)"], ["Yurt Dışı", "+49 1512 3456789 (2)"]]) kart[ad] = (await k.cari(ad, { phone })).id;
+    const oner = async phone => {
+      const t = await k.teklif({ party: { name: `Yeni Firma ${phone}`, phone } });
+      const r = await k.admin.post(`${T}/${t.id}/accept`, { updatedAt: t.updatedAt });
+      return r.status === 409 ? r.data.candidates.map(item => [item.name, item.reasons.join("+")]) : r.status;
+    };
+    for (const [phone, ad] of [["0533 444 55 66", "Cep ve Sabit"], ["+90 216 111 22 44", "Cep ve Sabit"], ["05345556677", "Sabit Önce"], ["0216 999 88 77 / 0535 666 77 88", "Notlu"], ["+49 1512 3456789", "Yurt Dışı"], ["0049 1512 3456789-12", "Yurt Dışı"]])
+      assert.deepEqual(await oner(phone), [[ad, "phone"]], phone);
+    // Hiçbir numarası tutmayan firmaya yeni cari açılır; altı haneli yazı numara sayılmaz.
+    for (const phone of ["0533 444 55 67", "111 222"]) assert.equal(await oner(phone), 200, phone);
+  });
+
   it("11111111111 (kimliği bilinmeyen alıcı) eşleşmeye girmez", async () => {
     await k.cari("Nihai Tüketici", { taxNo: "11111111111" });
     const t = await k.teklif({ party: { name: "Ayrı Kişi", taxNo: "11111111111" } });
@@ -110,6 +124,18 @@ describe("tek işlem", () => {
     assert.deepEqual(order.lines.map(line => [line.name, line.qty, line.sourceLineId]), [["Kapı", 6, kapi.id], ["Kasa", 4, kasa.id]]);
     assert.deepEqual([order.deliveryDate, order.paymentTerms, order.issueDate, order.source.number], ["2027-02-01", "%50 peşin", "2027-01-10", t.number]);
     assert.equal(asil(), once);
+  });
+  it("boş miktar sıfır, boş sipariş tarihi bugün sayılmaz: sipariş ve cari açılmaz, alan söylenir", async () => {
+    const t = await k.teklif({ party: { name: "Boş Kutu AŞ" }, lines: [{ name: "Dolap", qty: 3, unitPrice: 100, vatRate: 20 }, { name: "Montaj", qty: 1, unitPrice: 50, vatRate: 20 }] });
+    const once = sayi();
+    for (const qty of ["", null, "beş"]) {
+      const red = hata(await kabul(t, { lines: [{ id: t.lines[0].id, qty }, { id: t.lines[1].id, qty: 1 }] }), 400, "offer-invalid", /1\. kalem: kabul edilen miktarı yazın; siparişe girmeyecekse 0 yazın/);
+      assert.deepEqual([red.field, red.line], ["qty", 0]);
+    }
+    for (const orderDate of ["", "2027-02-30"]) hata(await kabul(t, { orderDate }), 400, "offer-invalid", /Sipariş tarihi geçerli bir tarih değil/);
+    assert.deepEqual(sayi(), once);
+    const { order } = bekle(await kabul(t, { lines: [{ id: t.lines[0].id, qty: "0" }, { id: t.lines[1].id, qty: "1" }] }));
+    assert.deepEqual([order.issueDate, order.lines.map(line => `${line.name} ${line.qty}`)], ["2027-01-10", ["Montaj 1"]]);
   });
   it("süresi dolmuş teklif sorulur, onaylanınca kabul edilir; bu arada değişmiş teklif 409", async () => {
     const t = await k.teklif({ party: { name: "Geç Kalan" }, validUntil: "2027-01-12" });

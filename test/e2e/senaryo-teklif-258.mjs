@@ -12,10 +12,13 @@
 // DERS 59 (beklenen ↔ yanlış kod): 1 genel toplam 41.200 ↔ iskontoyu atlayan 41.920, bütün kalemleri %20 sayan 43.200 · 2 sipariş 17.480 ↔ teklifin tamamı 41.200, tam miktar 28.480 · 5 ikinci kişi seçilir ↔ ilk adayı alan
 //   · 9 Kalır 2 ↔ taslağı ya da kapalı siparişi sayan · 11 fiyat kutusu boş ↔ 1.000 TL'yi 1.000 USD yazan.
 //  15. + Yeni menüsü, Hızlı Arama, kaydedilmemiş form sorusu, WhatsApp / E-Posta metni, arşiv yılı.
+//  16–21. Bağımsız incelemenin ekran bulguları (31.12.2026): 16 hızlı yazımda ürün, yavaş ağda miktar · 17 takvimde olmayan gün · 18 seçilmemiş cari, kabulde boş miktar · 19 1024 genişlik
+//      · 20 silinmiş carinin teklifi (dokunmadan kaydet) · 21 Hızlı Arama'dan geçişte form sorusu.
 // Çalıştırma: npm run test:senaryo-teklif-258
 import { readFileSync } from "node:fs";
 import { pdfText, xlsxSheets } from "../banka-210-ortak.mjs";
 import { createUser, installPageClock, startTestServer } from "../helpers.mjs";
+import { fark, farkSatirlari, oku } from "./dokunmadan-ortak.mjs";
 import { MODAL, UST, W, ortam } from "./gider-255-ortak.mjs";
 
 const o = await ortam("senaryo-teklif-258");
@@ -660,6 +663,240 @@ try {
       window.HOF.archiveYear = yil;
       return kalan;
     }), ["offers.view"], "arşiv yılı salt okunur");
+  });
+
+  const yeniForm = async firma => {
+    await o.kapat();
+    await page.evaluate(() => void window.HOF.offers.open({ kind: "offer", create: true }));
+    await page.waitForSelector(`${T} [data-p="name"]`);
+    await page.waitForTimeout(200);
+    if (firma) await kutu('[data-p="name"]', firma);
+  };
+  const hata = () => o.metin(`${T} [data-form-error]`);
+  const kayitlar = () => [sayi("trade_docs"), sayi("accounts")];
+  // Olmayan gün: kutu yazılanı gösterir, değeri boştur (başsız Chromium ay/gün/yıl sırası bekler).
+  const olmayanGun = async selector => {
+    await page.focus(selector);
+    await o.yaz("11312026");
+    await page.keyboard.press("Tab");
+    esit(await page.$eval(selector, node => [node.value, node.validity.badInput]), ["", true], "takvimde olmayan gün yazıldı");
+  };
+  const kabulAc = async id => {
+    await kartAc(id);
+    await tikla('[data-act="accept"]');
+    await page.waitForSelector(`${UST} .hof-offer-accept`);
+  };
+  const kabulHatasi = async () => {
+    await page.click(`${UST} .hof-offer-accept button[type="submit"]`);
+    await page.waitForTimeout(500);
+    return o.metin(`${UST} [data-accept-error]`);
+  };
+
+  await adim("16. Hızlı yazımda ürün, yavaş ağda miktar", async () => {
+    await must("kıskaç", api.post(`${W}/stock`, { name: "Kıskaç", code: "KSK", unit: "Adet", unitPrice: 10, salePrice: 50, vatRate: 20, openingQty: 5 }));
+    await must("kısa dolap", api.post(`${W}/stock`, { name: "Kısa Dolap", code: "8690077", unit: "Adet", unitPrice: 4000, salePrice: 9000, vatRate: 20, openingQty: 5 }));
+    // Listede hâlâ "Kıs" sonuçları varken adın kalanı yazılıp Enter'a basılır.
+    await yeniForm("Hızlı Yazan Ltd");
+    await page.click(`${T} ${satir(0, "name")}`);
+    // "K" listesi (üç ürün) araya girebilir: "Kıs" sonuçları iki ürün olunca sürer.
+    const oneri = (index, adet) => page.waitForFunction(([sel, n]) => document.querySelectorAll(sel).length === n, [`${T} [data-hits="${index}"]:not([hidden]) li[data-item]`, adet], { timeout: 5000 }).catch(() => null);
+    await o.yaz("Kıs");
+    await oneri(0, 2);
+    esit(await page.$$eval(`${T} [data-hits="0"] li[data-item] b`, nodes => nodes.map(node => node.textContent.trim())), ["8690077 Kısa Dolap", "KSK Kıskaç"], "“Kıs” önerileri");
+    await o.yaz("kaç");
+    await page.keyboard.press("Enter");
+    await page.waitForFunction(sel => document.activeElement === document.querySelector(sel), `${T} ${satir(0, "qty")}`, { timeout: 5000 }).catch(() => null);
+    esit(await Promise.all(["name", "code", "unitPrice"].map(alan => page.inputValue(`${T} ${satir(0, alan)}`))), ["Kıskaç", "KSK", "50,00"], "hızlı yazım + Enter: yazılan ürün gelir");
+    // Tam uyan ad yoksa eski listeden seçilmez; yeni liste açılır, Enter ondan seçer.
+    await tikla('[data-act="add-line"]');
+    await o.yaz("Kıs");
+    await oneri(1, 2);
+    await o.yaz("ka");
+    await page.keyboard.press("Enter");
+    await oneri(1, 1);
+    esit([await page.inputValue(`${T} ${satir(1, "name")}`), await page.inputValue(`${T} ${satir(1, "code")}`)], ["Kıska", ""], "yarım adda Enter eski listenin ilk ürününü yazmaz");
+    await page.keyboard.press("Enter");
+    await page.waitForFunction(sel => document.activeElement === document.querySelector(sel), `${T} ${satir(1, "qty")}`, { timeout: 5000 }).catch(() => null);
+    esit(await page.inputValue(`${T} ${satir(1, "code")}`), "KSK", "yenilenen listede Enter gösterilen ürünü seçer");
+
+    // Yavaş ağ: barkod + Enter'ın yanıtı kullanıcı Miktar'ı yazarken gelir.
+    await yeniForm("Yavaş Ağ Ltd");
+    const items = url => /\/api\/workspace\/offers\/items$/.test(url.pathname);
+    await page.route(items, async route => {
+      await new Promise(done => setTimeout(done, 700));
+      await route.continue().catch(() => null); // unroute'tan sonra bitenler
+    });
+    await page.click(`${T} ${satir(0, "code")}`);
+    await page.keyboard.type("8690077");
+    await page.keyboard.press("Enter");
+    await page.waitForTimeout(500);
+    await page.click(`${T} ${satir(0, "qty")}`);
+    await page.keyboard.press("Control+A");
+    for (const rakam of "12345") {
+      await page.keyboard.type(rakam);
+      await page.waitForTimeout(110);
+    }
+    await page.waitForFunction(([sel, ad]) => document.querySelector(sel)?.value === ad, [`${T} ${satir(0, "name")}`, "Kısa Dolap"], { timeout: 5000 });
+    await page.unroute(items);
+    esit([await page.inputValue(`${T} ${satir(0, "qty")}`), await page.evaluate(() => document.activeElement?.dataset?.f)], ["12345", "qty"], "barkodun yanıtı miktar yazılırken gelir: rakamlar yerinde");
+  });
+
+  await adim("17. Takvimde olmayan gün (31.11.2026)", async () => {
+    const once = kayitlar();
+    for (const [alan, ad] of [["issueDate", "Teklif Tarihi"], ["validUntil", "Geçerlilik Tarihi"], ["deliveryDate", "Teslim Tarihi"]]) {
+      await yeniForm("Tarih Ltd");
+      await kutu(satir(0, "name"), "Özel İş");
+      await kutu(satir(0, "unitPrice"), "100");
+      await olmayanGun(`${T} [data-f="${alan}"]`);
+      await tikla('[data-act="save"]');
+      await page.waitForTimeout(500);
+      esit([await hata(), await page.evaluate(() => document.activeElement?.dataset?.f || ""), kayitlar()], [`${ad} geçerli bir tarih değil. Takvimden seçin.`, alan, once], `${ad}: 31.11.2026 kaydedilmez`);
+      if (alan === "issueDate") await shot("17-olmayan-gun");
+    }
+    // Düzeltilince kaydedilir (geçerlilik teklif tarihinden önce olamaz: önce o).
+    for (const alan of ["deliveryDate", "validUntil", "issueDate"]) await tarihYaz(`[data-f="${alan}"]`, "2026-11-30");
+    await kaydet();
+    const son = store.get("SELECT id, issue_date AS a, valid_until AS b, delivery_date AS c FROM trade_docs ORDER BY rowid DESC LIMIT 1");
+    esit([son.a, son.b, son.c], ["2026-11-30", "2026-11-30", "2026-11-30"], "düzeltilen tarihler");
+    await tikla('[data-act="edit"]');
+    await page.waitForSelector(`${T} [data-f="issueDate"]`);
+    await page.$eval(`${T} [data-f="issueDate"]`, node => {
+      node.value = "";
+      node.dispatchEvent(new Event("input", { bubbles: true }));
+      node.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    await tikla('[data-act="save"]');
+    await page.waitForTimeout(500);
+    esit([await hata(), store.get("SELECT issue_date AS a FROM trade_docs WHERE id = ?", son.id).a], ["Teklif Tarihi'ni yazın.", "2026-11-30"], "boşaltılan Teklif Tarihi bugün sayılmaz");
+    // Kabul penceresinin iki tarihi.
+    for (const [alan, ad] of [["orderDate", "Sipariş Tarihi"], ["deliveryDate", "Teslim Tarihi"]]) {
+      const teklif = await teklifYaz({ party: { name: `Tarihli Kabul ${ad}` } });
+      const ilk = kayitlar();
+      await kabulAc(teklif.id);
+      await olmayanGun(`${UST} [name="${alan}"]`);
+      esit([await kabulHatasi(), kayitlar()], [`${ad} geçerli bir tarih değil. Takvimden seçin.`, ilk], `kabulde ${ad}: 31.11.2026 geçmez`);
+    }
+  });
+
+  await adim("18. Seçilmemiş cari ve boş miktar", async () => {
+    const musteri = await o.cari("Kabul Müşterisi", "customer", { phone: "0500 222 33 44" });
+    const satirlar = [{ name: "Dolap", unit: "Adet", qty: 3, unitPrice: 100, vatRate: 20 }, { name: "Montaj", unit: "Adet", qty: 1, unitPrice: 50, vatRate: 20 }];
+    const bosalan = await teklifYaz({ accountId: musteri, lines: satirlar });
+    let once = kayitlar();
+    await kabulAc(bosalan.id);
+    await page.click(`${UST} [data-qty="0"]`);
+    await page.keyboard.press("Control+A");
+    await page.keyboard.press("Backspace");
+    esit([await kabulHatasi(), await page.evaluate(() => document.activeElement?.dataset?.qty), kayitlar()], ["“Dolap” için kabul edilen miktarı yazın; siparişe girmeyecekse 0 yazın.", "0", once], "boş miktar sıfır sayılmaz");
+    await shot("18a-bos-miktar");
+    // Elle yazılmış teklif; kutuya kayıtlı müşterinin adı yazılır, listeden seçilmez.
+    const teklif = await teklifYaz({ party: { name: "Demir Ticaret" }, lines: satirlar });
+    once = kayitlar();
+    await kabulAc(teklif.id);
+    await page.click(`${UST} [data-acc-query]`);
+    await o.yaz("Kabul Müşterisi");
+    await page.waitForSelector(`${UST} .hof-case-picker-list li[data-id]`);
+    await page.click(`${UST} .hof-modal-title`);
+    await page.waitForTimeout(300);
+    esit([await kabulHatasi(), kayitlar()], ["“Kabul Müşterisi” listeden seçilmedi. Cariyi listeden seçin; yeni cari açılacaksa kutuyu boşaltın.", once], "yazılıp seçilmemiş cariyle sipariş açılmaz");
+    await shot("18b-secilmemis-cari");
+    await page.click(`${UST} .hof-modal-title`);
+    await page.click(`${UST} [data-acc-query]`);
+    await page.click(`${UST} .hof-case-picker-list li[data-id]`);
+    await bildirimSil();
+    await page.click(`${UST} .hof-offer-accept button[type="submit"]`);
+    await bildirim("siparişi açıldı");
+    esit([store.get("SELECT account_id AS cari FROM trade_docs WHERE source_id = ?", teklif.id).cari === musteri, kayitlar()], [true, [once[0] + 1, once[1]]], "seçilen cariye tek sipariş, yeni cari yok");
+    // Formda Cariden Seç açıkken yazılıp seçilmemiş ad: neden ve yol söylenir.
+    await yeniForm("");
+    await tikla('[data-by="1"]');
+    await o.yaz("Kabul Müşterisi");
+    await page.waitForTimeout(400);
+    await kutu(satir(0, "name"), "Özel İş");
+    await kutu(satir(0, "unitPrice"), "100");
+    await tikla('[data-act="save"]');
+    await page.waitForTimeout(500);
+    esit(await hata(), "Müşteriyi listeden seçin; cari açmadan teklif verecekseniz “Elle Yaz”a geçin.", "formda seçilmemiş cari");
+  });
+
+  await adim("19. 1024 genişlikte kalem kutuları", async () => {
+    await o.kapat();
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await yeniForm("Dar Ekran Ltd");
+    await page.click(`${T} ${satir(0, "code")}`);
+    await page.keyboard.type("8690001");
+    await page.keyboard.press("Enter");
+    await page.waitForFunction(sel => document.activeElement === document.querySelector(sel), `${T} ${satir(0, "qty")}`);
+    await page.waitForTimeout(500);
+    const sigan = await page.evaluate(sel => {
+      const kalem = document.createElement("canvas").getContext("2d");
+      return Object.fromEntries(["code", "qty", "unit", "unitPrice", "vatRate"].map(alan => {
+        const node = document.querySelector(`${sel} [data-l="0"][data-f="${alan}"]`);
+        const s = getComputedStyle(node);
+        kalem.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+        const metin = node.tagName === "SELECT" ? node.selectedOptions[0].textContent : node.value;
+        const yer = node.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
+        return [alan, `${metin}: ${kalem.measureText(metin).width <= yer ? "sığar" : `kesik (${Math.round(yer)} piksel)`}`];
+      }));
+    }, T);
+    esit(sigan, { code: "8690001: sığar", qty: "1: sığar", unit: "Adet: sığar", unitPrice: "10.000,00: sığar", vatRate: "%10: sığar" }, "1024 genişlikte kalem kutuları");
+    ok((await page.$eval(`${T} ${satir(0, "vatRate")}`, node => node.getBoundingClientRect().width)) >= 84, "KDV kutusu en az 84 piksel (faturadaki gibi)");
+    await shot("19-form-1024");
+    await o.kapat();
+    await page.setViewportSize({ width: 1366, height: 768 });
+  });
+
+  await adim("20. Silinmiş carinin teklifi", async () => {
+    // Süresi dolmuş teklif cariyi sildirir (plan kural 16); silinmiş carinin teklifi dokunulmadan kaydedilince hiçbir bilgi değişmez.
+    const giden = await o.cari("Silinen Müşteri", "customer", { phone: "0500 333 44 55", address: "Uzun Sok. 5", district: "Konak", city: "İzmir", postalCode: "35000", country: "Türkiye" });
+    const kalan = await teklifYaz({ accountId: giden, party: { contact: "Muhasebe" }, issueDate: "2026-09-01", validUntil: "2026-09-15" });
+    const silme = await api.del(`${W}/accounts/${giden}`);
+    esit([silme.status, silme.data?.error || ""], [200, ""], "yalnız süresi dolmuş teklifi olan cari silinir");
+    if (silme.status !== 200) {
+      const ret = await must("ret", api.post(`${W}/offers/${kalan.id}/reject`, { updatedAt: kalan.updatedAt }));
+      await must("sil", api.del(`${W}/accounts/${giden}`));
+      await must("ret geri", api.post(`${W}/offers/${kalan.id}/reopen`, { updatedAt: ret.updatedAt }));
+    }
+    await kartAc(kalan.id);
+    const dokunma = async (ad, degistir = async () => null) => {
+      const ilk = oku(store);
+      await tikla('[data-act="edit"]');
+      await page.waitForSelector(`${T} [data-p="name"]`);
+      await page.waitForTimeout(500);
+      await degistir();
+      await kaydet();
+      await page.waitForTimeout(300);
+      return farkSatirlari(fark(ilk, oku(store))).map(metin => `${ad}: ${metin}`);
+    };
+    esit(await dokunma("dokunmadan"), [], "silinmiş carinin teklifi dokunmadan kaydedildi");
+    await dokunma("yetkili", () => kutu('[data-p="contact"]', "Satın Alma"));
+    const alici = () => {
+      const row = store.get("SELECT account_id AS cari, party_json AS p FROM trade_docs WHERE id = ?", kalan.id);
+      const p = JSON.parse(row.p);
+      return [row.cari === giden, p.contact, p.address, p.city, p.postalCode, p.country];
+    };
+    esit(alici(), [true, "Satın Alma", "Uzun Sok. 5", "İzmir", "35000", "Türkiye"], "yalnız Yetkili değişti: cari bağı ve adres durur");
+    await dokunma("telefon", () => kutu('[data-p="phone"]', "0500 333 44 66"));
+    esit(alici(), [false, "Satın Alma", "Uzun Sok. 5", "İzmir", "35000", "Türkiye"], "alıcı elle değişti: silinmiş cariye bağ kalkar, adresin posta kodu durur");
+    await dokunma("adres", () => kutu('[data-p="city"]', "Manisa"));
+    esit(alici(), [false, "Satın Alma", "Uzun Sok. 5", "Manisa", "", ""], "adres değişti: ekranda görünmeyen eski posta kodu kalmaz");
+  });
+
+  await adim("21. Dolu formdan Hızlı Arama ile geçiş", async () => {
+    await yeniForm("Uzun Form Ltd");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Control+K");
+    await page.waitForTimeout(300);
+    await o.yaz("yeni teklif");
+    await page.waitForTimeout(500);
+    await page.keyboard.press("Enter");
+    await page.waitForTimeout(700);
+    const soru = await o.metin(`${UST} .hof-modal-title`);
+    esit(soru, "Kaydedilmemiş Değişiklik", "Hızlı Arama'dan geçişte soru");
+    await page.click(`${UST} [data-answer="no"]`, { timeout: 2000 }).catch(() => null);
+    await page.waitForTimeout(300);
+    esit(await page.inputValue(`${T} [data-p="name"]`), "Uzun Form Ltd", "Forma Dön: yazılan duruyor");
+    await o.kapat();
   });
 
   await o.kapat();

@@ -244,4 +244,21 @@ describe(`2.5.5 ZEMİN Z2 — 2.5.4'ün gerçek koduyla (${ESKI}) devredilmiş d
       assert.deepEqual(await oku(islemler(side.api, company), O[ad]), BEKLENEN, ad);
     }
   });
+
+  // 2.5.8 dar kontrol (31.12.2026): yedekte Teklif ve Sipariş tablosu yoktu, sayım onu atlıyordu → "Devirden sonra girilen kayıt yok" deniyor, belgeler gidiyordu.
+  it("Devri Geri Al: eski sürümle devredilmiş dosyada yazılan teklif ve sipariş devirden sonra girilen kayıttır", async () => {
+    const say = async () => {
+      const { data } = await side.api.get(`/api/admin/devir/geri-al/on-bilgi?company=${encodeURIComponent(iki)}`);
+      return [data.sonrakiKayit.toplam, data.sonrakiKayit.tablolar.find(row => row.tablo === "trade_docs")];
+    };
+    const [once258, yok] = await say();
+    assert.equal(yok, undefined);
+    const yaz = async body => {
+      const son = await side.api.post(`/api/workspace/offers?hofCompany=${iki}`, { lines: [{ name: "Mutfak dolabı", qty: 1, unit: "Adet", unitPrice: 30000, vatRate: 20 }], ...body });
+      assert.equal(son.status, 200, JSON.stringify(son.data).slice(0, 300));
+    };
+    await yaz({ kind: "offer", party: { name: "Yıldız İnşaat" } });
+    await yaz({ kind: "order", accountId: O["002"].ayse });
+    assert.deepEqual(await say(), [once258 + 2, { tablo: "trade_docs", ad: "Teklif ve Siparişler", eklenen: 2, degisen: 0, silinen: 0 }]);
+  });
 });
