@@ -2780,12 +2780,16 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         const status = ["active", "closed", "all"].includes(query.planStatus) ? query.planStatus : "active";
         const data = plans().list(admin, { status, sort: "no" });
         const stateText = { active: "Açık", done: "Bitti", overdue: "Gecikmiş", closed: "Kapatıldı" };
+        // 2.5.8 ET-44 (S-258-14 = A): tahsilat dışında kapanan tutarlar, kartın Taksit Ekstresi'ndeki adlarıyla; sütun yalnız böyle bir tutar varsa gelir. Toplam = Ödenen + bunlar + Kalan.
+        const others = [["İade / Değersiz ile Kapanan", "returned"], ["Alacak Yaz ile Kapanan", "nettedNote"], ["Alış ile Kapanan", "nettedBuy"]]
+          .map(([name, field]) => ({ name, field, total: roundMoney(data.plans.reduce((sum, plan) => sum + (Number(plan.totals[field]) || 0), 0)) }))
+          .filter(item => item.total > 0.005);
         return {
           subtitle: { active: "Açık kartlar", closed: "Kapatılan kartlar", all: "Tüm kartlar" }[status],
-          headers: ["No", "Ad", "Cari", "Grup", "Kayıt", "Toplam", "Ödenen", "Kalan", "Geciken", "Sıradaki Vade", "Durum"],
-          types: ["", "", "", "", "", "money", "money", "money", "money", "", ""],
-          rows: data.plans.map(plan => [plan.refNo, plan.name, plan.accountName, [plan.groupName, plan.subgroupName].filter(Boolean).join(" › "), dayText(plan.registeredOn), money(plan.totals.total), money(plan.totals.paid), money(plan.totals.remaining), plan.totals.overdue ? money(plan.totals.overdue) : "", plan.next ? `${dayText(plan.next.dueDate)} · ${tl(plan.next.remaining)}` : "", (plan.returnedAll && plan.state === "done" ? "İade Edildi" : stateText[plan.state]) || plan.state]),
-          summary: [["Kart", String(data.totals.count)], ["Toplam", money(data.totals.total)], ["Ödenen", money(data.totals.paid)], ["Kalan", money(data.totals.remaining)], ["Geciken", money(data.totals.overdue)]],
+          headers: ["No", "Ad", "Cari", "Grup", "Kayıt", "Toplam", "Ödenen", ...others.map(item => item.name), "Kalan", "Geciken", "Sıradaki Vade", "Durum"],
+          types: ["", "", "", "", "", "money", "money", ...others.map(() => "money"), "money", "money", "", ""],
+          rows: data.plans.map(plan => [plan.refNo, plan.name, plan.accountName, [plan.groupName, plan.subgroupName].filter(Boolean).join(" › "), dayText(plan.registeredOn), money(plan.totals.total), money(plan.totals.paid), ...others.map(item => (plan.totals[item.field] > 0.005 ? money(plan.totals[item.field]) : "")), money(plan.totals.remaining), plan.totals.overdue ? money(plan.totals.overdue) : "", plan.next ? `${dayText(plan.next.dueDate)} · ${tl(plan.next.remaining)}` : "", (plan.returnedAll && plan.state === "done" ? "İade Edildi" : stateText[plan.state]) || plan.state]),
+          summary: [["Kart", String(data.totals.count)], ["Toplam", money(data.totals.total)], ["Ödenen", money(data.totals.paid)], ...others.map(item => [item.name, money(item.total)]), ["Kalan", money(data.totals.remaining)], ["Geciken", money(data.totals.overdue)]],
         };
       },
     },
