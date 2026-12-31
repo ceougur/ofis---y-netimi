@@ -108,12 +108,13 @@ describe("Şüpheliye almadan önce girilmiş aynı günkü tahsilat (ET-19)", (
     assert.deepEqual([once.hesap, once.isaret], [hesap.id, 0]);
     const { record } = await p.ok("sorumlu şüpheliye alır", sorumlu.post(yol(`accounts/${C}/doubtful`), { amount: "400", date: GUN, reason: "lawsuit", note: "" }));
     assert.equal(record.remainingMinor, 40000);
-    assert.deepEqual(satir(), { ...once, isaret: 1 }, "yalnız işaret değişir; tutar, gün, yol ve hesap aynı");
+    assert.deepEqual(satir(), { ...once, isaret: 2 }, "yalnız işaret değişir; tutar, gün, yol ve hesap aynı");
     await p.ok("sorumlu siler", sorumlu.del(yol(`accounts/${C}/doubtful/${record.id}`)));
-    assert.deepEqual(satir(), once, "hiç yapılmamış gibi");
+    // Aynı gün kuralının işareti (2) satırda kalır; o gün sonradan alınmış kayıt olmadıkça etkisi yoktur.
+    assert.deepEqual(satir(), { ...once, isaret: 2 }, "kayıt silinince");
     const elle = await sorumlu.put(yol(`accounts/${C}/entries/${entryId}`), { kind: "in", amount: "100", date: GUN, method: "bank", finRef: hesap.id, note: "havale", doubtfulSkip: true });
     assert.deepEqual([elle.status, elle.code], [403, "bank-permission"], "elle işaret: kural değişmedi");
-    assert.deepEqual(satir(), once);
+    assert.deepEqual(satir(), { ...once, isaret: 2 });
   });
 
   it("yanlış alınan kayıt silinince ve geri yüklenince hiç yapılmamış gibi: işaret kayıtla gider, gelir", async () => {
@@ -224,7 +225,8 @@ describe("Şüpheliye almadan önce girilmiş aynı günkü tahsilat (ET-19)", (
     assert.deepEqual(await hal(C), [[300, 150, [150]], ["200:-"]]);
   });
 
-  it("faturaya bağlanan ödemenin payı kuyruktan ölçülür, bağ kalkınca yeniden önce yazılmış ödemedir", async () => {
+  // S-258-59 = A (31.12.2026): SK-55 = C'nin "faturaya bağlıysa düşer" sonucu, şüpheliden ÖNCE yazılmış ödemede kalktı.
+  it("önce yazılmış ödeme faturaya bağlanınca da, bağı kalkınca da şüpheliden düşmez", async () => {
     const [C, ikiz] = [await p.cari("Bağ"), await p.cari("Bağ İkizi")];
     const f = {};
     for (const id of [C, ikiz]) f[id] = await p.fatura(id, "2026-11-01", 1, { rest: "open" }, { fiyat: 500 });
@@ -232,7 +234,7 @@ describe("Şüpheliye almadan önce girilmiş aynı günkü tahsilat (ET-19)", (
     await p.kayit(ikiz, "in", 100, GUN, { invoiceId: f[ikiz].id });
     for (const id of [C, ikiz]) await p.supheli(id, 400, GUN);
     await p.ok("bağlanır", duzelt(C, { invoiceId: f[C].id }));
-    assert.deepEqual([await hal(C), await hal(ikiz)], [[[400, 100, [300]], ["100:-"]], [[400, 100, [300]], ["100:-"]]]);
+    assert.deepEqual([await hal(C), await hal(ikiz)], [[[400, 0, [400]], ["100:işaretli"]], [[400, 0, [400]], ["100:işaretli"]]]);
     await p.ok("bağ kalkar", duzelt(C, { invoiceId: "" }));
     assert.deepEqual(await hal(C), [[400, 0, [400]], ["100:işaretli"]]);
   });
@@ -303,7 +305,7 @@ describe("Şüpheliye almadan önce girilmiş aynı günkü tahsilat (ET-19)", (
     assert.deepEqual(await normal(C), ["100:-"]);
   });
 
-  it("kapsam dışı bugünkü gibi: karttan taksit, alınan çek, faturaya bağlı tahsilat", async () => {
+  it("kapsam dışı bugünkü gibi: karttan taksit, alınan çek", async () => {
     const T = await p.cari("Taksit");
     const kart = await p.kart(T, "2026-11-01", 500, 5, "2026-11-02");
     await p.karttan(T, 100, GUN, kart);
@@ -311,10 +313,6 @@ describe("Şüpheliye almadan önce girilmiş aynı günkü tahsilat (ET-19)", (
     const K = await cari("Çek");
     await p.ok("çek", p.api.post(p.w("cheques"), { direction: "in", instrument: "cheque", accountId: K, amount: "100", issueDate: GUN, dueDate: "2026-12-05", serialNo: "1", bank: "Ziraat" }));
     await p.supheli(K, 400, GUN);
-    const F = await p.cari("Bağlı");
-    const f = await p.fatura(F, "2026-11-01", 1, { rest: "open" }, { fiyat: 500 });
-    await p.kayit(F, "in", 100, GUN, { invoiceId: f.id });
-    await p.supheli(F, 400, GUN);
-    assert.deepEqual({ taksit: await oku(T), cek: await oku(K), bagli: await oku(F) }, { taksit: [400, 0, [300]], cek: [400, 100, [300]], bagli: [400, 100, [300]] });
+    assert.deepEqual({ taksit: await oku(T), cek: await oku(K) }, { taksit: [400, 0, [300]], cek: [400, 100, [300]] });
   });
 });

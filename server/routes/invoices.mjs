@@ -5080,20 +5080,22 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // bir kez. normalMinor = tutar − pay; tamamı 128'den düşen satır listeye girmez (iptal onu normal cariden çıkarmaz).
   function doubtfulRelinks(invoiceId) {
     const rows = store.all(
-      `SELECT e.id, e.account_id AS accountId, e.date, e.amount FROM account_entries e
-       WHERE e.invoice_id = ? AND e.kind = 'in' AND e.doubtful_skip = 0 AND e.source <> 'invoice'
+      `SELECT e.id, e.account_id AS accountId, e.date, e.amount, e.doubtful_skip AS skip, e.created_at AS at FROM account_entries e
+       WHERE e.invoice_id = ? AND e.kind = 'in' AND e.doubtful_skip <> 1 AND e.source <> 'invoice'
          AND EXISTS (SELECT 1 FROM doubtful_receivables d WHERE d.account_id = e.account_id AND d.status NOT IN ('cancelled', 'released'))
        ORDER BY e.date, e.rowid`,
       invoiceId,
     );
     if (!rows.length) return [];
-    const allocations = doubtfulState(store, { parties: [...new Set(rows.map(row => row.accountId))] }).allocations;
+    const { records, state, allocations } = doubtfulState(store, { parties: [...new Set(rows.map(row => row.accountId))] });
+    // 2.5.8 (S-258-59 = A): aynı gün kuralı bağ kalkınca da sürer — o tahsilat yalnız kendisinden önce alınmış kaydın kalanı kadar düşebilir.
+    const reachOf = row => (row.skip ? records.filter(record => record.party === row.accountId && !(record.date === row.date && record.createdAt >= row.at)).reduce((sum, record) => sum + state.get(record.id).remaining, 0) : Infinity);
     const shareOf = id => (allocations.get(`account:${id}`)?.records || []).reduce((sum, item) => sum + item.minor, 0);
     return rows
-      .map(({ accountId, ...row }) => {
+      .map(row => {
         const amountMinor = Math.round((Number(row.amount) || 0) * 100);
         const shareMinor = Math.min(amountMinor, shareOf(row.id));
-        return { ...row, normalMinor: amountMinor - shareMinor, shareMinor };
+        return { id: row.id, date: row.date, amount: row.amount, normalMinor: Math.min(amountMinor - shareMinor, reachOf(row)), shareMinor };
       })
       .filter(row => row.normalMinor > 0);
   }

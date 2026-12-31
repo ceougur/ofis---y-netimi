@@ -34,10 +34,15 @@ export const doubtfulSkipOf = ({ kind, source = "", invoiceId = "", doubtfulSkip
   kind === "in" && (doubtfulSkip === true || Number(doubtfulSkip) === 1 || source === "invoice" || Boolean(invoiceId));
 /**
  * 2.5.0 Ç5-A tur 3c (§19.1): tahsilat satırı şüpheliden HİÇ düşmeyip tamamı 120'de kalır mı (defterin ayırıcısı)? "Normal Cari Hesaba İşle" işareti ya da fatura peşini (15.10.2026
- * kararı, değişmez). Kapatılacak Fatura bağı burada YOK: bağlı satırın payı ayırıcının `linked` kuralıyla. SQL ikizi: lib/bank/doubtful.mjs doubtfulCredits (e.doubtful_skip = 0 AND e.source <> 'invoice').
+ * kararı, değişmez). Kapatılacak Fatura bağı burada YOK: bağlı satırın payı ayırıcının `linked` kuralıyla. SQL ikizi: lib/bank/doubtful.mjs doubtfulCredits (e.doubtful_skip <> 1 AND e.source <> 'invoice').
  */
 export const doubtfulKeepOf = ({ kind, source = "", doubtfulSkip = 0 } = {}) =>
   kind === "in" && (doubtfulSkip === true || Number(doubtfulSkip) === 1 || source === "invoice");
+/**
+ * 2.5.8 (S-258-11, S-258-59 = A): doubtful_skip = 2, programın işareti — ödeme, yazıldıktan SONRA aynı gün şüpheliye alınan kayıtlardan düşmez. Daha önce alınmış kayıttan bugünkü gibi düşer (Kapatılacak
+ * Fatura bağlısında faturanın payı kadar), artanı normal caride kalır. Tutar saklanmaz, ayırıcı her okumada kayıtlardan bulur: kayıt silinince, geri yüklenince ya da ödeme düzeltilince sayı eskimez.
+ */
+export const SKIP_LATER = 2;
 
 export const DOUBTFUL_GL = Object.freeze({ doubtful: "128", provision: "129", groundless: "644", expense: "654", loss: "659" });
 // 2b: devir açılışının karşı hesabı ve sınıfı (lib/general-ledger.mjs OPENING_GL "519" / OPENING_CLASS 2 ile AYNI değer — o modül bu modülü içe aktarır; döngü kurulmasın diye sabit burada;
@@ -107,12 +112,13 @@ const fresh = record => {
 /**
  * Ayırma kuralı.
  * @param {{ records: Array<{ id, party, date, amountMinor, status, closedDate }>, provisions: Array<{ id, recordId, date, amountMinor }>,
- *           credits: Array<{ key, ref?, party, date, minor, target?, skip?, openedOn? }>, linked? }} input  credits: kontrol hesabını alacaklandıran satırlar
+ *           credits: Array<{ key, ref?, party, date, minor, target?, skip?, early?, openedOn? }>, linked? }} input  credits: kontrol hesabını alacaklandıran satırlar
  *           (kuruş, artı); target: Değersiz Alacak satırının kaydı ('' = hedefsiz); skip: 120'de kalır (doubtfulSkipOf); openedOn: taksit
  *           kartının açılış tarihi (kayıttan sonra açılan karttan düşmez)
+ *           early: SKIP_LATER işaretli ödeme — aynı gün ondan sonra alınan kayıttan düşmez
  * @returns {{ allocations: Map<string, { records: Array<{ recordId, minor }>, provisionUsed: number, lossMinor: number, outsideMinor?: number }>,
  *             extras: Array<{ kind: 'release644' | 'release' | 'release644close', recordId, party, date, minor, key? }>,
- *             state: Map<string, object> }}
+ *             state: Map<string, object>, kept: Map<string, number> }}  kept: early kuralının tuttuğu satırın normal caride kalan kuruşu
  */
 // 2.5.0 Ç5-A tur 3c (S14, S25 (a)(b)(c), S39, S168 = B; C5-ACILIS-TASARIM §19.1): `linked(credit, view)` verilirse hedefsiz alacak satırı için çağrılır (lib/bank/doubtful.mjs linkedShares —
 // kuyruğun BAĞI olan satır): null → bağsız, bugünkü kural (en eski açık kayıttan); dizi [{ recordId, minor }] → faturanın kuyrukta (satırdan önceki anda) şüpheli sayılan kısmı — 128 =
@@ -121,6 +127,7 @@ const fresh = record => {
 export function allocateDoubtful({ records = [], provisions = [], credits = [], linked = null, writeOrder = null } = {}) {
   const state = new Map();
   const allocations = new Map();
+  const kept = new Map();
   const extras = [];
   const byParty = new Map();
   for (const record of records) {
@@ -255,25 +262,28 @@ export function allocateDoubtful({ records = [], provisions = [], credits = [], 
             extras.push({ kind: "release644", recordId: record.id, party, date: credit.date, minor: release, key: credit.key });
           }
         };
+        const later = credit.early ? open.filter(record => record.date === credit.date && String(record.createdAt || "") >= event.write().at) : [];
+        const reach = later.length ? open.filter(record => !later.includes(record)) : open;
         // Ç5-A tur 3c: kuyruğun bağı olan satır — faturanın o anki şüpheli payı kadar, payı tutan kayıtlardan; kalan 120 (yukarıdaki not).
         const shares = linked && !credit.openedOn
-          ? linked(credit, { open: open.filter(record => (state.get(record.id)?.remaining ?? 0) > 0).map(record => ({ id: record.id, date: record.date, remainingMinor: state.get(record.id).remaining })), done, known: group.refs })
+          ? linked(credit, { open: reach.filter(record => (state.get(record.id)?.remaining ?? 0) > 0).map(record => ({ id: record.id, date: record.date, remainingMinor: state.get(record.id).remaining })), done, known: group.refs })
           : null;
         if (shares) {
-          const live = new Map(open.map(record => [record.id, record]));
+          const live = new Map(reach.map(record => [record.id, record]));
           for (const share of shares) {
             if (left <= 0) break;
             const record = live.get(share.recordId);
             if (record) collect(record, Math.max(0, Math.round(Number(share.minor) || 0)));
           }
         } else {
-          for (const record of open) {
+          for (const record of reach) {
             if (left <= 0) break;
             // Taksit kartı şüpheli kaydından SONRA açıldıysa o kayıttan düşmez (yeni satışın parası); önce ya da aynı gün açılan kart düşer.
             if (credit.openedOn && credit.openedOn > record.date) continue;
             collect(record, Infinity);
           }
         }
+        if (left > 0 && later.some(record => (state.get(record.id)?.remaining ?? 0) > 0)) kept.set(credit.key, left);
       }
       done.add(credit.ref ?? credit.key);
       if (hit.records.length || credit.target) allocations.set(credit.key, hit);
@@ -281,7 +291,7 @@ export function allocateDoubtful({ records = [], provisions = [], credits = [], 
       for (let k = open.length - 1; k >= 0; k -= 1) if ((state.get(open[k].id)?.remaining ?? 0) <= 0) open.splice(k, 1);
     }
   }
-  return { allocations, extras, state };
+  return { allocations, extras, state, kept };
 }
 
 /** Kaydın görünümü için toplamlar (kuruş → TL de); state yoksa alınmış ama defterde olmayan (silinmiş cari) kayıt. */
@@ -325,7 +335,7 @@ export function applyDoubtfulToJournal(entries, doubtful) {
     entry.lines.forEach((line, index) => {
       if (!line.party || line.credit <= 0 || controlOf.get(line.party) !== line.account) return;
       const key = `${entry.id}#${index}`;
-      credits.push({ key, ref: entry.id, party: line.party, date: entry.date, minor: line.credit, target: entry.doubtful?.record || "", skip: entry.doubtful?.skip === true, openedOn: entry.doubtful?.openedOn || "" });
+      credits.push({ key, ref: entry.id, party: line.party, date: entry.date, minor: line.credit, target: entry.doubtful?.record || "", skip: entry.doubtful?.skip === true, early: entry.doubtful?.early === true, openedOn: entry.doubtful?.openedOn || "" });
       lineRefs.set(key, { entry, line });
     });
   }

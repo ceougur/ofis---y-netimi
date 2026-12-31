@@ -62,7 +62,7 @@ export function bagliParalar(bozuk, plan, store) {
   for (const bag of plan.newYear.baglar) {
     if (bag.yeniHedef || bag.alan !== "invoice_id" || !["account_entries", "cheque_events"].includes(bag.tablo)) continue;
     const row = bag.tablo === "account_entries"
-      ? store.get("SELECT e.id, e.account_id AS cari, a.name AS ad, 'in' AS tur, e.receipt_no AS no, e.amount AS tutar, e.date AS tarih FROM account_entries e JOIN accounts a ON a.id = e.account_id WHERE e.id = ? AND e.kind = 'in' AND e.source = '' AND e.doubtful_skip = 0", bag.satir)
+      ? store.get("SELECT e.id, e.account_id AS cari, a.name AS ad, 'in' AS tur, e.receipt_no AS no, e.amount AS tutar, e.date AS tarih FROM account_entries e JOIN accounts a ON a.id = e.account_id WHERE e.id = ? AND e.kind = 'in' AND e.source = '' AND e.doubtful_skip <> 1", bag.satir)
       : store.get("SELECT e.id, c.account_id AS cari, a.name AS ad, c.instrument AS tur, c.serial_no AS no, c.amount AS tutar, v.date AS tarih, CASE WHEN EXISTS (SELECT 1 FROM cheque_collections k WHERE k.cheque_id = c.id AND k.status = 'pending') THEN 'banka' WHEN (SELECT COUNT(*) FROM cheque_events x WHERE x.cheque_id = c.id) > 1 THEN 'islem' ELSE '' END AS engel FROM cheque_events v JOIN cheques c ON c.id = v.cheque_id AND c.direction = 'in' AND c.deleted_at IS NULL JOIN accounts a ON a.id = c.account_id JOIN account_entries e ON e.source = 'cheque' AND e.kind = 'credit' AND e.account_id = c.account_id AND e.source_id = c.id WHERE v.id = ? AND v.kind = 'receive'", bag.satir);
     if (!row || !cariler.has(row.cari)) continue;
     const tutarMinor = Math.round(Number(row.tutar) * 100);

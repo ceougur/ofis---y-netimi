@@ -12,7 +12,7 @@ import { hasHistory, historyRows } from "../lib/devir/history.mjs";
 import { devirBondReason, openReopened, withOriginalPayables } from "../lib/devir/open-items.mjs";
 import { createHash, randomUUID } from "node:crypto";
 import { methodInput } from "../lib/pay-method.mjs";
-import { doubtfulKeepOf, doubtfulSkipOf } from "../lib/doubtful-gl.mjs";
+import { SKIP_LATER, doubtfulKeepOf, doubtfulSkipOf } from "../lib/doubtful-gl.mjs";
 import { negativeConfirmed } from "../lib/bank/module-ref.mjs";
 import { posMetaOf } from "../lib/bank/pos.mjs";
 import { doubtfulState, ledgerBalanceMinor, pastWriteOffs, writeOffBalanceGuard } from "../lib/bank/doubtful.mjs";
@@ -269,13 +269,13 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     // payından (lib/bank/doubtful.mjs doubtfulState allocations — assertNormalRoom'un allocatedMinor'ı ile aynı kaynak; ikinci hesap yok). Kart açılışında cari
     // başına en çok BİR kez ve yalnız ilk bağlı satır gerektirince (ders 47; bağlı tahsilatı olmayan şüpheli carisinde ek iş yok); yalnız şüpheli kaydı olan caride. İşaretli ("Normal Cari Hesaba İşle") ve fatura peşini tahsilatı ayırıcıya girmez (doubtfulKeepOf) →
     // tamamı 120. Bağlı satır: pay 0 → "Normal Cariye İşlendi"; pay = tutar → etiket yok (tamamı 128'den); arada → "Kısmen Normal Cariye İşlendi" + 120'ye düşen tutar.
-    let allocations = null;
-    const shareOf = entryId => {
-      allocations ||= doubtfulState(store, { parties: [account.id] }).allocations;
-      return (allocations.get(`account:${entryId}`)?.records || []).reduce((sum, item) => sum + item.minor, 0);
-    };
+    // 2.5.8 (S-258-11, S-258-59 = A): programın işareti (SKIP_LATER) yalnız bir tutarı normal caride tutuyorsa görünür — kutu işaretli gelir, etiket pay kadar.
+    let split = null;
+    const splitOf = () => (split ||= doubtfulState(store, { parties: [account.id] }));
+    const shareOf = entryId => (splitOf().allocations.get(`account:${entryId}`)?.records || []).reduce((sum, item) => sum + item.minor, 0);
+    const isKept = entry => hasDoubtful && Number(entry.doubtfulSkip) === SKIP_LATER && splitOf().kept.has(`account:${entry.id}`);
     const normalOf = entry => {
-      if (!hasDoubtful || !doubtfulSkipOf(entry)) return { doubtfulNormal: false };
+      if (!hasDoubtful || !(doubtfulSkipOf(entry) || isKept(entry))) return { doubtfulNormal: false };
       if (doubtfulKeepOf(entry)) return { doubtfulNormal: true };
       const amountMinor = Math.round((Number(entry.amount) || 0) * 100);
       const shareMinor = Math.min(amountMinor, shareOf(entry.id));
@@ -292,7 +292,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     // 2.5.2 D4a TUR 12 (D1 — BM-D4A10-1 (4)(5c)): devrin yazdığı açılış satırı (devir_run) düzenlenemez işaretli — ekranda Düzelt / Sil çıkmaz (başka yoldan gelen istek yine
     // açık iletili 409 devir-row). Devirsiz dosyada (devir tabanı '') sorgu yok, yanıt AYNEN.
     const devirRows = period?.devirBase?.() ? new Set(store.all("SELECT id FROM account_entries WHERE account_id = ? AND devir_run <> ''", account.id).map(row => row.id)) : null;
-    const entries = entriesOf(account.id).map(entry => ({ ...entry, doubtfulSkip: Number(entry.doubtfulSkip) === 1, ...normalOf(entry), editable: entry.source === "" && !devirRows?.has(entry.id) && (manage || (entry.createdBy === user.id && entry.kind === "in")), ...(entry.kind === "in" && entry.method === "card" && cardIds.has(entry.finRef) ? { cardRefund: true } : {}), ...(entry.refundOf ? { refundLabel: refundText(entry.refundOf) } : {}) }));
+    const entries = entriesOf(account.id).map(entry => ({ ...entry, doubtfulSkip: Number(entry.doubtfulSkip) === 1 || isKept(entry), ...normalOf(entry), editable: entry.source === "" && !devirRows?.has(entry.id) && (manage || (entry.createdBy === user.id && entry.kind === "in")), ...(entry.kind === "in" && entry.method === "card" && cardIds.has(entry.finRef) ? { cardRefund: true } : {}), ...(entry.refundOf ? { refundLabel: refundText(entry.refundOf) } : {}) }));
     const planList = plans()?.forAccount ? plans().forAccount(account.id, user) : [];
     const ledger = accountLedger(entries, planList);
     // 2.4.5 madde 6 (BAŞ MİMAR KARARI K6.2): elle Borç / Alacak ve Açılış Bakiyesi satırının Kalan'ı (TL, kuruşa yuvarlı) — fatura kapamasıyla aynı
@@ -1298,11 +1298,13 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
   };
   // Karar 15.10.2026 (plan §3.11b/2): "Normal Cari Hesaba İşle" — tahsilat şüpheliden düşmez, 120'de kalır (lib/doubtful-gl.mjs doubtfulSkipOf).
   // Yalnız tahsilatta (kind 'in'); borç/alacak/ödemede verilirse 400. Düzeltmede anahtar yoksa önceki işaret korunur.
+  // 2.5.8: programın işareti (SKIP_LATER) kutuya dokunulmadıkça kalır; kutunun gösterdiği previous.doubtfulKept'tir.
   const doubtfulSkipInput = (body, kind, previous = null) => {
-    if (!body || !Object.hasOwn(body, "doubtfulSkip") || body.doubtfulSkip === undefined) return previous ? Number(previous.doubtfulSkip) === 1 : false;
+    const later = Number(previous?.doubtfulSkip) === SKIP_LATER;
+    if (!body || !Object.hasOwn(body, "doubtfulSkip") || body.doubtfulSkip === undefined || (later && Number(body.doubtfulSkip) === SKIP_LATER)) return later ? SKIP_LATER : Number(previous?.doubtfulSkip) === 1;
     const value = body.doubtfulSkip === true || body.doubtfulSkip === 1 || body.doubtfulSkip === "1" || body.doubtfulSkip === "true";
     if (value && kind !== "in") throw new HttpError(400, "“Normal Cari Hesaba İşle” yalnız tahsilatta seçilir.", { code: "doubtful-skip-kind", field: "doubtfulSkip" });
-    return value;
+    return later && value === previous.doubtfulKept ? SKIP_LATER : value;
   };
   // Normal cari hesaba işlenen tahsilat (işaret ya da Kapatılacak Fatura bağı) carinin şüpheli dışı borç bakiyesini (120 = kart − açık şüpheli)
   // aşamaz: aşan kısım şüpheli alacaktan düşmek zorundadır (tam kapı doubtful:balance aynı kuralı sonradan "ledger-integrity" ile reddederdi;
@@ -1314,9 +1316,10 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
   const assertNormalRoom = (account, input, previous = null) => {
     if (input.kind !== "in" || account.type !== "customer" || !doubtful()?.headroom) return null;
     const flagged = doubtfulKeepOf({ kind: "in", doubtfulSkip: input.doubtfulSkip });
-    if (!flagged && !input.invoiceId) return null;
+    const later = input.doubtfulSkip === SKIP_LATER;
+    if (!flagged && !later && !input.invoiceId) return null;
     const room = doubtful().headroom(account.id);
-    if (!(room.openMinor > 0)) return null;
+    if (!(room.openMinor > 0) && !later) return null;
     // Önceki satırın ZATEN 120'de olan kısmı sayılmaz (işaretliyse tamamı; değilse ayırma kuralının şüpheliye düşürmediği kısmı — ör. kayıt
     // tarihinden önceki tahsilat, Ç5-A tur 3c'den beri bağlı tahsilatın 120 payı; kontrol turu 2 K3: önceden tamamı yeni sayılıp defter değişmediği hâlde 409).
     const previousMinor = previous && previous.kind === "in"
@@ -1720,25 +1723,18 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         // v2.0.13: borç ↔ alacak yönü düzeltilebilir (yanlış yönde yazılan açılış bakiyesi gibi); tahsilat/ödeme yön değiştirmez.
         const flip = ["debt", "credit"].includes(previous.kind) && ["debt", "credit"].includes(text(body.kind)) ? text(body.kind) : previous.kind;
         // Cari değişiminde bağ yeni carinin belgesine kurulur (S54 / S79): eski bağ "değişmeyen bağ" sayılmaz.
-        const base = cariChange ? { ...previous, invoiceId: "", refundOf: "" } : previous;
+        const doubtfulKept = Number(previous.doubtfulSkip) === SKIP_LATER && doubtful()?.keptMinor(account.id, previous.id) > 0;
+        const base = { ...previous, ...(cariChange ? { invoiceId: "", refundOf: "" } : {}), doubtfulKept };
         const input = entryInput({ ...base, ...body, kind: flip }, party.id, base);
         assertOffsetFree(previous, input);
         // S81 (S56 gibi): yeni hâl şüpheli kaydı açık bir cariye 120'den yazıyorsa sınır o carinin şüpheli dışı bakiyesi; cari değişince önceki satırın payı sayılmaz.
-        // 2.5.8 (S-258-11 = A): günü, carisi ya da fatura bağı düzeltilen tahsilatta programın koyduğu işaret eskimez, baştan bu hâliyle yazılmış gibi yeniden belirlenir. Kutuya dokunulduysa kullanıcının
-        // dediği olur; kullanıcının kendi işareti de kalır (lib/bank/doubtful.mjs markFor → null). Programın işareti normal borca sığmıyorsa kalkar: tahsilat 2.5.7'deki gibi şüpheliden düşer.
-        const marked = Number(previous.doubtfulSkip) === 1;
-        const moved = cariChange || input.date !== previous.date || (input.invoiceId || "") !== (previous.invoiceId || "");
-        const auto = input.kind === "in" && input.doubtfulSkip === marked && (moved || (marked && input.amount !== Number(previous.amount))) ? (doubtful()?.markFor?.(previous, { from: account.id, party: party.id, date: input.date, invoiceId: input.invoiceId }) ?? null) : null;
-        if (auto !== null) input.doubtfulSkip = auto;
-        const room = () => assertNormalRoom(party, input, cariChange ? null : previous);
-        let normalAfter;
-        try {
-          normalAfter = room();
-        } catch (error) {
-          if (!auto) throw error;
-          input.doubtfulSkip = false;
-          normalAfter = room();
-        }
+        // 2.5.8 (S-258-11, S-258-59 = A): günü ya da carisi düzeltilen tahsilat baştan bu hâliyle yazılmış gibidir, yeni gününde kendisinden sonra alınmış kayıttan düşmez. Kutuya dokunulduysa kullanıcının
+        // dediği olur; kullanıcının kendi işareti kalır.
+        const boxed = Number(previous.doubtfulSkip) === SKIP_LATER ? SKIP_LATER : Number(previous.doubtfulSkip) === 1;
+        const untouched = input.kind === "in" && input.doubtfulSkip === boxed;
+        const moved = cariChange || input.date !== previous.date;
+        if (untouched && !boxed && moved && doubtful()?.takenAfter(party.id, input.date, previous.createdAt)) input.doubtfulSkip = SKIP_LATER;
+        const normalAfter = assertNormalRoom(party, input, cariChange ? null : previous);
         // 2.4.9 P1 tur 2: kart iadesi kuralları POST'la aynı — iade olmayan satır müşteride iadeye çevrilirken kartla ödeme denetimi (DÜŞÜK-2), etkin kart
         // yoksa 400 (DÜŞÜK-1). Var olan iade satırının tutar / tarih / kart düzeltmesi serbest.
         if (!wasCardRefund(previous)) assertCardRefundRoom(party, input, body);
@@ -1752,10 +1748,10 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         cash?.guardChange?.(cashSide(previous), cashSide(input), body.cashForce === true);
         const k7 = negativeOf([previous.finRef, finRef], previous.date < input.date ? previous.date : input.date, negativeForced(body));
         current.push(previous);
-        step = { previous, input, finRef, k7, normalAfter, party, expense, reason, auto };
+        step = { previous, input, finRef, k7, normalAfter, party, expense, reason, normalWas: untouched ? boxed === true || doubtfulKept : null };
       },
       write: () => {
-        const { previous, input, finRef, k7, normalAfter, party, expense, reason, auto } = step;
+        const { previous, input, finRef, k7, normalAfter, party, expense, reason, normalWas } = step;
         k7.capture();
         // 2.5.1 M2 tur 4 — S-DKM2T3-1 = A (28.11 04:49 UTC — KULLANICI KARARIYLA ÖNERİ UYGULANDI, 20:26 yetkisi; AYNEN: "Borç Yaz silme / düzeltmesi de aynı kuralla reddedilsin — bakiye 423,55
         // kalır, ileti aynı dört alanlı düzende"): Değersiz Alacak satırı olan caride Borç Yaz satırının düzeltmesi (tutar düşürme, Alacak'a çevirme, başka cariye taşıma) cariyi eksiye götürüyorsa
@@ -1771,7 +1767,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         const meta = finRef && !corporateOf(input, body, previous) ? posMetaOf(body) : null;
         const eventId = bank.eventFor("account_entries", { kind: input.kind, source: previous.source, date: input.date, method: input.method, event_id: previous.eventId, fin_ref: finRef, ...(meta ? { pos: meta } : {}) });
         openLinked(user, party.id, input.invoiceId);
-        store.run("UPDATE account_entries SET kind = ?, amount = ?, date = ?, note = ?, method = ?, invoice_id = ?, fin_ref = ?, event_id = ?, doubtful_skip = ?, due_date = ?, expected_date = ?, refund_of = ?, updated_by = ?, updated_at = ? WHERE id = ?", input.kind, input.amount, input.date, input.note, input.method, input.invoiceId, finRef, eventId, input.doubtfulSkip ? 1 : 0, previous.source ? "" : input.dueDate, previous.source ? "" : input.expectedDate, previous.source ? "" : input.refundOf, user.id, now(), previous.id);
+        store.run("UPDATE account_entries SET kind = ?, amount = ?, date = ?, note = ?, method = ?, invoice_id = ?, fin_ref = ?, event_id = ?, doubtful_skip = ?, due_date = ?, expected_date = ?, refund_of = ?, updated_by = ?, updated_at = ? WHERE id = ?", input.kind, input.amount, input.date, input.note, input.method, input.invoiceId, finRef, eventId, Number(input.doubtfulSkip), previous.source ? "" : input.dueDate, previous.source ? "" : input.expectedDate, previous.source ? "" : input.refundOf, user.id, now(), previous.id);
         // Ç5-B: cari değişimi aynı satırda (kimlik, Kasa / banka hareketi ve iz aynı); defterde cari boyutu yeni cariye geçer.
         if (cariChange) store.run("UPDATE account_entries SET account_id = ? WHERE id = ?", targetId, previous.id);
         // 2.5.5 (S-MMI-2): Alacak Yaz'ın nedeni (yalnız borç / alacak satırında; ödemenin gl_reason'ı gider türüdür).
@@ -1790,11 +1786,21 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
           }
         }
         saveExpenseDefault(user, body, party, expense);
-        normalAfter?.(previous.id); // Ç5-A tur 3c: bağlı tahsilatın 120 payı yazımdan sonra (aşarsa 409, işlem geri alınır)
+        try {
+          normalAfter?.(previous.id); // Ç5-A tur 3c: bağlı tahsilatın 120 payı yazımdan sonra (aşarsa 409, işlem geri alınır)
+        } catch (error) {
+          // 2.5.8: aynı gün kuralının normal caride tuttuğu tutar normal borca sığmıyorsa kural bu tahsilattan kalkar, tahsilat 2.5.7'deki gibi şüpheliden düşer (ret yok).
+          if (input.doubtfulSkip !== SKIP_LATER || error?.extra?.code !== "doubtful-normal-exceeds") throw error;
+          input.doubtfulSkip = false;
+          store.run("UPDATE account_entries SET doubtful_skip = 0 WHERE id = ?", previous.id);
+          if (input.invoiceId) normalAfter(previous.id);
+        }
         writeOffGuard?.check();
         // Başka cariye taşınan ya da Alacak'a çevrilen borç bu caride kalmaz: silinmiş gibi, borcu biten kart kapanır.
         if (covers) step.cards = plans().shrinkForDebt(user, account.id, covers, decrease, "Borç Yaz düzeltildi", { removed: cariChange || input.kind !== "debt" }).ids;
-        audit(user, "account.entry.updated", previous.id, { accountId: cariChange ? targetId : account.id, ...(cariChange ? { previousAccountId: account.id } : {}), previous, ...input, finRef, ...(auto !== null ? { normalAuto: input.doubtfulSkip } : {}) });
+        const normalNow = input.doubtfulSkip === SKIP_LATER ? doubtful().keptMinor(party.id, previous.id) > 0 : input.doubtfulSkip;
+        const normalChanged = normalWas === null || normalWas === normalNow ? null : normalNow;
+        audit(user, "account.entry.updated", previous.id, { accountId: cariChange ? targetId : account.id, ...(cariChange ? { previousAccountId: account.id } : {}), previous, ...input, finRef, ...(normalChanged === null ? {} : { normalAuto: normalChanged }) });
         return { id: previous.id };
       },
       guard: (outcome, ctx) => step?.k7.guard?.(outcome, ctx),
@@ -2936,12 +2942,15 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
             addEntry({ id: payload.expense.createdBy || user.id }, account.id, { id: payload.expense.id, kind: "credit", amount: roundMoney(Number(payload.expense.amount)), date: payload.date, note: payload.note || "", source: "expense", sourceId: item.ref, glReason, createdAt: payload.expense.createdAt });
           }
           openLinked(user, account.id, invoiceId);
+          // Karar 15.10.2026: "Normal Cari Hesaba İşle" işareti silinmeden önceki hâliyle döner. 2.5.8 (S-258-11 = A): işaretsiz tahsilat silinmişken aynı gün şüpheliye alındıysa o tutardan da düşmez —
+          // hiç silinmemiş olsaydı düşmezdi. Silindiği anda sonradan alınmış bir kayıttan düşüyorduysa yine düşer.
+          const taken = payload.kind === "in" ? doubtful()?.takenAfter(account.id, payload.date, payload.createdAt || "") || "" : "";
+          const doubtfulSkip = payload.kind !== "in" ? 0 : Number(payload.doubtfulSkip) || (taken && taken >= item.deleted_at ? SKIP_LATER : 0);
           store.run(
-            // Karar 15.10.2026: "Normal Cari Hesaba İşle" işareti (doubtful_skip) silinmeden önceki hâliyle döner; programın koyduğu işaret, dayandığı şüpheli kayıt arada silindiyse dönmez (2.5.8).
             "INSERT INTO account_entries (id, account_id, kind, amount, date, note, receipt_no, source, source_id, method, invoice_id, fin_ref, event_id, created_by, created_at, updated_by, updated_at, doubtful_skip, due_date, expected_date, is_opening, refund_of, gl_reason, expense_open_minor) VALUES (?, ?, ?, ?, ?, ?, ?, '', '', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             item.ref, account.id, payload.kind, amount, payload.date, payload.note || "", payload.receiptNo || null, method, invoiceId, kept.ref,
             bank.eventFor("account_entries", { kind: payload.kind, source: "", date: payload.date, method, event_id: payload.eventId || "" }), payload.createdBy || user.id, payload.createdAt || now(), user.id, now(),
-            payload.kind === "in" && Number(payload.doubtfulSkip) === 1 && (doubtful()?.markFor?.({ ...payload, id: item.ref }, { from: account.id, invoiceId }) ?? true) ? 1 : 0,
+            doubtfulSkip,
             // 2.4.5 madde 6: Vade Tarihi / Beklenen Ödeme Tarihi silinmeden önceki hâliyle (2.4.4'te silinen satırın yükünde yok → boş).
             ...restoredDue(payload),
             isOpening,
@@ -2949,6 +2958,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
             refundOf,
             glReason, expenseOpenMinor,
           );
+          // 2.5.8: tahsilat silinmişken alınan kayıtla birlikte normal borca sığmıyorsa aynı gün kuralı bu tahsilattan kalkar (şüpheliden düşer; geri yükleme reddedilmez).
+          if (doubtfulSkip === SKIP_LATER && doubtful().headroom(account.id).roomMinor < 0) store.run("UPDATE account_entries SET doubtful_skip = 0 WHERE id = ?", item.ref);
           // 2.5.0 Ç5-A tur 1e (S51 = A; B8): KG-16 durumu ve kapının kopyası aynı işlemde (para alanı değil; tutar / yön / tarih yukarıda).
           const review = restoredOpeningReview(payload, isOpening);
           const columns = hasReviewColumns();
