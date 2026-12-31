@@ -1,13 +1,14 @@
 // 2.0.17 madde 4 (kullanıcı: "güncelleme geç geliyor"): periyodik denetim, 30 sn zaman aşımı, elle denetimde 3 deneme,
 // per_page=10, API'siz yedek yol (releases/latest/download/destekofis-guncelleme.json), mesai içinde erteleme.
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import http from "node:http";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { after, before, describe, it } from "node:test";
 import { createUpdateOrchestrator, isQuietTime } from "../server/lib/update-orchestrator.mjs";
 import { createUpdater } from "../server/lib/updater.mjs";
+import { waitingSwapOf } from "../server/supervisor.mjs";
 import { buildRelease, makeKeys, makeVersion, releaseFiles, startMockGithub } from "./update-helpers.mjs";
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -274,6 +275,25 @@ describe("ET-56: uygulanmayı bekleyen devir varken güncelleme sonra kurulur", 
     await orchestrator.idle();
     orchestrator.stop();
   };
+
+  it("işaret dosyadan okunur: yoksa boş, varsa kimliği, değişince kimliği de değişir; okunamazsa boş (servis durmaz)", () => {
+    const dir = mkdtempSync(path.join(tmpdir(), "destekofis-et56-"));
+    try {
+      const file = path.join(dir, "geri-yukleme.json");
+      assert.equal(waitingSwapOf(dir), "");
+      writeFileSync(file, "{}");
+      const first = waitingSwapOf(dir);
+      assert.match(first, /^[\d.]+-2$/);
+      writeFileSync(file, '{"a":1}');
+      assert.notEqual(waitingSwapOf(dir), first);
+      const locked = () => {
+        throw Object.assign(new Error("EPERM: operation not permitted, stat"), { code: "EPERM" });
+      };
+      assert.equal(waitingSwapOf(dir, locked), "");
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
 
   it("açılışta bekleyen devir varsa önce program eski sürümle açılıp devri uygular, güncelleme ondan sonra kurulur; işaret yoksa bugünkü gibi önce kurulur", async () => {
     const bekleyen = kur({ isaret: "devir-1", hazirMs: 40 });

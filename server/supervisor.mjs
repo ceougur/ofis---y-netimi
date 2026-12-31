@@ -102,6 +102,18 @@ const prefixLines = (stream, prefix, target) => {
   stream.on("end", () => buffer && target.write(`${prefix}${buffer}\n`));
 };
 
+/**
+ * Hazırlanmış devrin / geri yüklemenin işareti (2.5.8 ET-56): dosyanın kimliği, yoksa "". Okunamazsa da "" (2.5.7'deki gibi güncelleme beklemez): denetim zamanlayıcıdan da çağrılır, hatası servisi durdurmasın.
+ */
+export function waitingSwapOf(dataDir, stat = statSync) {
+  try {
+    const marker = stat(path.join(dataDir, RESTORE_MARKER), { throwIfNoEntry: false });
+    return marker ? `${marker.mtimeMs}-${marker.size}` : "";
+  } catch {
+    return "";
+  }
+}
+
 export async function startSupervisor(options = {}) {
   const env = { ...process.env, ...(options.env || {}) };
   const installRoot = path.resolve(options.installRoot || env.HUKUK_INSTALL_ROOT || APP_ROOT);
@@ -464,10 +476,7 @@ export async function startSupervisor(options = {}) {
       ...(timings.deferRecheckMs !== undefined ? { deferRecheckMs: timings.deferRecheckMs } : {}),
       ...(timings.startupCheckMs !== undefined ? { startupCheckMs: timings.startupCheckMs } : {}),
       ...(options.quietTime ? { quietTime: options.quietTime } : {}),
-      waitingSwap: () => {
-        const marker = statSync(path.join(dataDir, RESTORE_MARKER), { throwIfNoEntry: false });
-        return marker ? `${marker.mtimeMs}-${marker.size}` : "";
-      },
+      waitingSwap: () => waitingSwapOf(dataDir),
     });
   }
   const updateUnavailable = layout.installed
