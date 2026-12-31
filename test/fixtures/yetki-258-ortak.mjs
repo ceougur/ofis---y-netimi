@@ -149,6 +149,7 @@ export async function taksitVerisi(side, s) {
   const indirimli = await kart({ name: "İNDİRİMLİKART", total: "5290", accountId: sekizinci }, [["2026-11-25", "2657"], ["2026-12-05", "2633"]]);
   await must("indirim", api.post(`${W}/plans/${indirimli}/discount`, { amount: "346", spread: "last" }));
   const indirimSatiri = (await must("cari", api.get(`${W}/accounts/${sekizinci}`))).ledger.find(line => line.credit).id;
+  const indirimliFatura = (await fatura(sekizinci, { payment: acikKalan }, 88)).id; // Mahsup Et listesi: indirim satırı aday değildir
   const taslak = await fatura(fatma, { kind: "purchase", number: "A-2", status: "draft", payment: { ...acikKalan, endorse: [(await must("çekler", api.get(`${W}/cheques`))).cheques[0].id] } }, 900);
   // Öbür uçların kimlikleri: teklif, belge, serbest sayfa, sohbet.
   await must("teklif", api.post(`${W}/offers`, { kind: "offer", accountId: hasan, lines: [{ name: "Danışma", qty: 1, unitPrice: 10, vatRate: 0 }] }));
@@ -156,7 +157,7 @@ export async function taksitVerisi(side, s) {
   await must("personel kartı", api.post(`${W}/staff`, { fullName: "Zeynep Ak" }));
   await must("serbest sayfa", api.post(`${W}/free`, { name: "Serbest" }));
   s.gun("2026-11-10");
-  return { caseKey, hasan, fatma, ucuncu, dorduncu, gizli, sakli, ortulu, stokKarti, kapanan, silinen, besinci, altinci, yedinci, sekizinci, kapsayan, iadeli, kilitli, indirimli, indirimSatiri, taslak: taslak.id, kapsanan, iade: iade.id, kilitliFatura, satis: satis.id, alis: alis.id, urun: satilan.id };
+  return { caseKey, hasan, fatma, ucuncu, dorduncu, gizli, sakli, ortulu, stokKarti, kapanan, silinen, besinci, altinci, yedinci, sekizinci, kapsayan, iadeli, kilitli, indirimli, indirimSatiri, indirimliFatura, taslak: taslak.id, kapsanan, iade: iade.id, kilitliFatura, satis: satis.id, alis: alis.id, urun: satilan.id };
 }
 
 // Kart adı, taksit açıklaması, taksit tutarları ve kartların kalanı. Kart toplamı (7.777, 6.066, 5.150) borç satırının tutarı olarak görünür kalır.
@@ -171,7 +172,7 @@ function dolduran(side, v) {
   const kimlikler = [
     [`${W}/accounts/`, CARILER.map(ad => v[ad])],
     [`${W}/plans/`, [v.gizli, v.sakli, v.ortulu, v.stokKarti, v.kapanan, v.kapsayan, v.iadeli, v.kilitli, v.indirimli]],
-    [`${W}/invoices/`, [v.satis, v.alis, v.kapsanan, v.iade, v.kilitliFatura, v.taslak]],
+    [`${W}/invoices/`, [v.satis, v.alis, v.kapsanan, v.iade, v.kilitliFatura, v.indirimliFatura, v.taslak]],
     [`${W}/cheques/`, sut("SELECT id FROM cheques")],
     [`${W}/stock/`, [v.urun]],
     [`${W}/cases/`, [encodeURIComponent(v.caseKey)]],

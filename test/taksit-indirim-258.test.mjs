@@ -75,6 +75,7 @@ Object.assign(H, {
   "şüphelide 3.000": { adim: [...KARTLAR["Yeni Borç"], ...ODENMIS, indirim("10.12", 1200), supheli("11.12", 3000)], bekle: [alti(0, 1760, 1760), null] },
   "sonradan fazla ödeme": { adim: [...KARTLAR["Yeni Borç"], ...ODENMIS, indirim("10.12", 1200), tahsilat("08.01", 9000)], bekle: [Array(6).fill(0), 0], avans: 200 },
 });
+const MAHSUP = ["Mevcut Borç, ödenmiş, eşit", "Fatura, ocakta indirim", "Yeni Borç, ocakta yazılır, silinir, geri yüklenir"];
 const sayi = r => [r.gecikmis, r.geciken, r.bakiye, ...r.kartlar.map(k => `${k.toplam}/${k.kalan}/${k.satirlar.join(" ")}`)];
 
 describe("2.5.8 — taksit indirimi (devirli = devirsiz)", { timeout: 900_000 }, () => {
@@ -82,7 +83,16 @@ describe("2.5.8 — taksit indirimi (devirli = devirsiz)", { timeout: 900_000 },
   before(async () => {
     const hucreler = {};
     for (const [ad, h] of Object.entries(H)) Object.assign(hucreler, { [ad]: h }, h.ikiz && { [`${ad} — ikiz`]: { adim: h.adim.filter(x => !x.tur) } });
-    for (const devirli of [false, true]) r[devirli] = await kos({ devirli, hucreler, okumalar: [OCAK], raporlu: false });
+    // İndirim kartındır: Ocak'ta kesilen yeni faturanın Mahsup Et listesinde yalnız öbür Alacak Yaz (500) çıkar.
+    const sonra = async ({ p, O }) => Object.fromEntries(await Promise.all(MAHSUP.map(async ad => {
+      await p.kayit(O[ad].C, "credit", 500, OCAK);
+      const { id } = await p.fatura(O[ad].C, OCAK, 10, { rest: "open" });
+      return [ad, (await p.ok("mahsup", p.api.get(p.w(`invoices/${id}/offsets`)))).entries.map(row => row.left)];
+    })));
+    for (const devirli of [false, true]) r[devirli] = await kos({ devirli, hucreler, okumalar: [OCAK], raporlu: false, sonra });
+  });
+  for (const devirli of [false, true]) it(`indirim başka faturaya mahsup edilmez — ${devirli ? `${DEVIR_GUNU} günü devredilmiş` : "devredilmemiş"}`, () => {
+    assert.deepEqual(MAHSUP.map(ad => r[devirli].ek[ad]), MAHSUP.map(() => [500]));
   });
   for (const devirli of [false, true]) for (const [ad, { bekle: [taksitler, gecikmis], kendi = taksitler, sira = 0, oncu = 0, avans = 0, ikiz }] of Object.entries(H)) it(`${ad} — ${devirli ? `${DEVIR_GUNU} günü devredilmiş` : "devredilmemiş"}`, () => {
     const o = r[devirli][OCAK][ad];

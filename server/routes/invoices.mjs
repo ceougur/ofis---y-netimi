@@ -5627,6 +5627,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const old = new Set(manual.map(entry => sourceOf(entry.id)));
       rowsOfKind = rowsOfKind.filter(entry => !entry.id.startsWith("devir-") || invoiceItemKey(entry.id) || old.has(sourceOf(entry.id)));
     }
+    // S-258-7 = A: taksit indirimi kartın taksitlerinden düşmüştür, başka belgeye mahsup edilmez (edilirse kart sessizce indirimsiz kalırdı).
+    if (entryKind === "credit") rowsOfKind = rowsOfKind.filter(entry => !store.get("SELECT 1 AS found FROM audit_events WHERE entity_id = ? AND type = 'account.discount.spread' LIMIT 1", sourceOf(entry.id)));
     const kinds = new Map((history?.invoices || []).map(doc => [doc.id, doc.kind]));
     const shapeEntry = entry => {
       const left = roundMoney(Number(entry.amount) - (used.get(sourceOf(entry.id)) || 0));
@@ -5655,8 +5657,9 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const counter = (counterType === "invoice" ? candidates.invoices : candidates.entries).find(item => item.id === counterId);
     if (!counter) throw new HttpError(409, counterType === "invoice" ? "Karşı fatura bu carinin açık, karşı yöndeki faturası olmalı." : "Karşı satır bu carinin kapanmamış Alacak/Borç Yaz satırı olmalı.", { code: "offset-counter-not-open" });
     const counterLeft = counterType === "invoice" ? counter.open : counter.left;
-    if (amount > candidates.open + 0.004) throw new HttpError(409, `Mahsup tutarı faturanın açık tutarını (${tl(candidates.open)}) aşamaz.`, { code: "offset-exceeds-open" });
-    if (amount > counterLeft + 0.004) throw new HttpError(409, `Mahsup tutarı karşı belgenin kalanını (${tl(counterLeft)}) aşamaz.`, { code: "offset-exceeds-counter" });
+    const cards = seesPlans(user);
+    if (amount > candidates.open + 0.004) throw new HttpError(409, `Mahsup tutarı faturanın açık tutarını (${tl(cards ? candidates.open : candidates.suggest)}) aşamaz.`, { code: "offset-exceeds-open" });
+    if (amount > counterLeft + 0.004) throw new HttpError(409, `Mahsup tutarı karşı belgenin kalanını (${tl(cards ? counterLeft : counter.shownOpen ?? counterLeft)}) aşamaz.`, { code: "offset-exceeds-counter" });
     if (date < row.issueDate || (counterType === "invoice" && date < counter.issueDate) || (counterType === "entry" && date < counter.date)) throw new HttpError(409, "Mahsup tarihi iki belgenin tarihinden önce olamaz.", { code: "offset-date-before" });
     const id = newId("offset");
     store.tx(() => {
@@ -5681,7 +5684,9 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   }
   router.get("/api/workspace/invoices/:id/offsets", async ({ req, res, params }) => {
     const user = requireView(req);
-    ok(res, offsetCandidates(invoiceRow(params.id), user));
+    const view = offsetCandidates(invoiceRow(params.id), user);
+    // Kartları görmeyene açık tutar her yerde gösterilen açıktır: farkı, faturanın karttaki payıdır (S-258-19 = A). Sınırı sunucu yine kendi açığından denetler.
+    ok(res, seesPlans(user) ? view : { ...view, open: view.suggest, invoices: view.invoices.map(item => ({ ...item, open: item.shownOpen })) });
   });
   router.post("/api/workspace/invoices/:id/offsets", async ({ req, res, params }) => {
     const user = requireManage(req);

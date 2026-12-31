@@ -164,6 +164,9 @@ describe("Taksit Kartlarını Görme yetkisi olmayana kart bilgisi gitmez", { co
     assert.deepEqual([tamSatir.inPlan, "inPlan" in darSatir, "ownOpen" in darSatir, darSatir.inCard, darSatir.open], [4501, false, false, true, tamSatir.open]);
     const kapatan = async ad => (await oku(ad, `${W}/invoices/${v.iade}`)).closers.map(item => [item.label, item.note, item.amount]);
     assert.deepEqual([await kapatan("goren"), await kapatan("muhasebe-dar")], [[["Taksit Kartı · 1. taksit", "İADELİKART", 800]], [["Taksit Kartı · 1. taksit", "", 800]]]);
+    // Mahsup Et'in yanıtı: görmeyende açık tutar gösterilen açıktır (farkı, karttaki pay olurdu).
+    const mahsup = async ad => { const view = await oku(ad, `${W}/invoices/${v.kapsanan}/offsets`); return [view.open, view.suggest]; };
+    assert.deepEqual([await mahsup("goren"), await mahsup("muhasebe-dar")], [[5274, 773], [773, 773]]);
     // Yetkili kişi kendi oturumunda iptali denerse kart adını, görmeyen adsız cümleyi okur; ikisinde de fatura durur.
     const iptal = async ad => { const res = await roller[ad].client.post(`${W}/invoices/${v.kilitliFatura}/cancel`, { reason: "deneme" }); return [res.status, res.error]; };
     assert.deepEqual([await iptal("goren"), await iptal("muhasebe-dar")], ["(“KİLİTLİKART”) ", ""].map(ad => [409, `Faturanın taksit kartı ${ad}kapatılmış ve 1 tahsilatı var; fatura iptal edilemez. Önce kartı Yeniden Aç ile açın.`]));
