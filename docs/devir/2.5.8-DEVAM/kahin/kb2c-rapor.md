@@ -6,8 +6,6 @@ Taban `6d0894820`; dal `claude/ajan-258-kb2c`. Kural yorumu, elle tablolar, soru
 Girdinin §1, §3 ve §4'ünün bütün örnekleri modele girdi. On bir yeni senaryo var (k55-01 … k55-11, 1.000 elle sayı). Dokuz eski senaryonun elle beklentisi değişti; hepsi girdiyle açıklanır, açıklanmayan 0.
 Yeni rastgele sınıf k55 modelden ayrı yazılmış simülasyonla ve ikiziyle aynı sonucu verir. İki soru kullanıcıya kaldı. Programa karşı hiçbir koşu yapılmadı.
 
-SÜREN KOŞU: tam `oz-test.py` (UTC, bütün mutantlarla), sonucu aşağıya yazılır.
-
 ## Değişen, yeni, kalkan beklenenler (2.5.0 kural seti)
 Elle beklentisi değişenler:
 | Senaryo, cari | Anahtar | Eski → yeni | Dayanak |
@@ -46,6 +44,12 @@ Tabanın kâhini, yalnız `taksitler` okuması eklenmiş ve `stok_iade_*` adıml
 Yeni 548 – 554'ün yedisi de DEĞERLE, beklenen hücrede kırmızı: 548 TE Değersiz adımı (ret → ok) ve d62 A10 (ok → ret) — TA'nın gecikmişi planlanan 100 yerine SUS'a düşer (S138 = C); 549 TC gecikmiş (0 → 100); 550 VA K2 Tutar / Alınan (0 → 300); 551 XA KA Alınan (0 → 200);
 552 VA K1 Alınan (300 → 0) ve XA; 553 VF K1 Alınan (0 → 200) ve QC (kart geri yüklenmez); 554 QB ve BJ (ok → ret).
 d62'nin yeni sayıları 367 ve 375 numaralı eski mutantları görünmez kılmıştı; k55-11 (bağlı çek) ikisini de yeniden yakalar.
+
+## Öz test
+- Tam `oz-test.py`, UTC, tek parça, 16.26 – 16.51 arası: 34.619 / 34.619, çıkış 0; 343 mutantın hepsi yakalandı. (Önce mutant döngüsü olmadan: 34.276 / 34.276.)
+- Yeni ve değişen senaryolar ile k54-05 ve d73 (22 dosya, 2.643 beklenti, susma satırları dahil): UTC ve Europe/Istanbul'da fark 0.
+- Rastgele k55 (tohum başına 20 müşteri): tohum 1 – 5, iki saat diliminde 3.220 / 3.220; tohum 5 – 30'da 17.331 aynı, 22 değer susuldu, fark 0. İkiz: tohum 1 – 5'te 3.792 anahtar, fark 0.
+- Rastgele sınıf bir model hatası buldu ve düzeltildi: silinmiş kart dururken yazılan iade, kart geri gelince kartı küçültmüyordu (tohum 13).
 
 ## KULLANICIYA SORULMALI
 Örnekler ve şıklar KARARLAR §67'nin aynı başlığında. Bakiye ve Kalan hiçbir şıkta değişmez, yalnız kartın Tutar / Alınan'ı:
