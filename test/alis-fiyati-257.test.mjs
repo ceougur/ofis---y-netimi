@@ -386,16 +386,22 @@ describe("Aralık'ta silinip Ocak'ta Silinenler'den geri yüklenen giriş hiç s
     const hali = halilar(o);
     o.gun(ARALIK);
     const { u } = await kur(o, hali);
+    // Araya giren Ocak alışı devirden sonra iptal edilmiş: kart 31 Aralık'ın yanlış 100'ündedir, düşmüş bir belgenin fiyatı değildir (yöneticiye sorulmaz); Devri Yenile düzeltir.
+    const araya = await kur(o, hali);
     const kilim = await o.urun("Kilim", 50);
     o.gun("2027-01-04");
-    await o.geriYukle();
+    const ocak = await o.alis([[araya.u, 180]], "2027-01-04");
+    for (let n = 0; n < 2; n += 1) await o.geriYukle();
     o.gun("2027-01-08");
     await o.devret();
+    await o.iptal(ocak);
     await o.kapat();
     o = await ac({ onceki: o, gun: "2027-01-10" });
     assert.deepEqual([acilis(o).get(u), await o.kart(u)], [2100, 150], "açılış olduğu gibi");
+    assert.deepEqual([acilis(o).get(araya.u), await o.kart(araya.u)], [2100, 100], "açılış ve kart olduğu gibi");
     assert.equal((await o.yenile(y => y.alis([[kilim, 60]], ARALIK))).state, "done");
     assert.deepEqual([acilis(o).get(u), await o.kart(u)], [3150, 150]);
+    assert.deepEqual([acilis(o).get(araya.u), await o.kart(araya.u)], [3150, 150]);
     await o.kapat();
   });
 });
