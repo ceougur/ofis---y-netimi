@@ -91,7 +91,7 @@ const shot = async (page, name, options = {}) => {
 const ok = (cond, msg) => {
   results.push({ ok: Boolean(cond), msg });
   console.log(`${cond ? "✓" : "✗"} ${msg}`);
-  if (!cond) throw new Error(`BAŞARISIZ: ${msg}`);
+  if (!cond && process.env.E2E_DEVAM !== "1") throw new Error(`BAŞARISIZ: ${msg}`);
 };
 const step = async (title, fn) => {
   console.log(`\n■ ${title}`);
@@ -193,6 +193,7 @@ try {
       return { settings: Boolean(settings), aboveUser: settings && settings.height > 0 && settings.bottom <= box("#hof-sidecard .hof-user").top, belowMenu: settings && settings.top >= Math.max(...[...document.querySelectorAll("#hof-sidecard .hof-side-item")].map(node => node.getBoundingClientRect().bottom)), oldHidden: [...document.querySelectorAll(".sidebar .nav-item")].every(node => getComputedStyle(node).display === "none"), oldVisible: [...document.querySelectorAll(".sidebar .nav-item")].filter(node => getComputedStyle(node).display !== "none").map(node => node.textContent.trim()).join(", "), text: document.querySelector("#hof-side-settings")?.textContent.trim(),
         // Tanılama (başarısızlıkta iletiye yazılır): zaman, bizim düğmemizin durumu, kenar çubuğundaki bütün düğmeler.
         diag: {
+          fark: (() => { const son = Math.max(...[...document.querySelectorAll("#hof-sidecard .hof-side-item")].map(node => node.getBoundingClientRect().bottom)); return settings ? [settings.top, son, settings.top - son] : null; })(),
           t: Math.round(performance.now()),
           sidecard: Boolean(document.getElementById("hof-sidecard")),
           own: (node => (node ? { display: getComputedStyle(node).display, h: Math.round(node.getBoundingClientRect().height), afterCard: node.previousElementSibling?.id || node.previousElementSibling?.className || "" } : "yok"))(document.getElementById("hof-side-settings")),
