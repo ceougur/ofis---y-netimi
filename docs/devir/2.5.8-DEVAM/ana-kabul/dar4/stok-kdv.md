@@ -2,15 +2,15 @@
 
 Önce `ORTAK.md` (aynı klasör) okunur ve uygulanır.
 
-- YENİ ağaç: `/tmp/claude-0/s/464153500745/scratchpad/kabul258/y3-tam` (içinde sürümün öbür paketleri de var; onlar bu incelemenin konusu değildir. Bir hata yalnız öbür paketle birlikteyken çıkıyorsa yine bulgudur.)
+- YENİ ağaç: `/tmp/claude-0/s/464153500745/scratchpad/kabul258/dar4/yeni` (içinde sürümün öbür paketleri de var; onlar bu incelemenin konusu değildir. Bir hata yalnız öbür paketle birlikteyken çıkıyorsa yine bulgudur.)
 - ESKİ ağaç: `/tmp/claude-0/s/464153500745/scratchpad/kabul258/teklif-sunucu/eski` (müşterideki 2.5.7)
 
 ## FARK (bu paketin bütün kodu; test dosyalarını da aynı aralıkta `-- test` ile okuyun)
-- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/y3-tam show --format=%h 4ed5b6f5c -- server client bulut`
-- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/y3-tam show --format=%h e095d72c6 -- server client bulut`
-- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/y3-tam show --format=%h 1019896683 -- server client bulut`
-- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/y3-tam show --format=%h 9cf1306bf -- server client bulut`
-- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/y3-tam show --format=%h 48d42f514 -- server client bulut`
+- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar4/yeni show --format=%h 4ed5b6f5c -- server client bulut`
+- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar4/yeni show --format=%h e095d72c6 -- server client bulut`
+- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar4/yeni show --format=%h 1019896683 -- server client bulut`
+- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar4/yeni show --format=%h 9cf1306bf -- server client bulut`
+- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar4/yeni show --format=%h 48d42f514 -- server client bulut`
 
 ## BU PAKETTEKİ SATIRLAR
 - 67'nin 6. satırı (devreden KDV) · 14'ün ET-59 satırı

@@ -2,11 +2,11 @@
 
 Önce `ORTAK.md` (aynı klasör) okunur ve uygulanır.
 
-- YENİ ağaç: `/tmp/claude-0/s/464153500745/scratchpad/kabul258/y3-tam` (içinde sürümün öbür paketleri de var; onlar bu incelemenin konusu değildir. Bir hata yalnız öbür paketle birlikteyken çıkıyorsa yine bulgudur.)
+- YENİ ağaç: `/tmp/claude-0/s/464153500745/scratchpad/kabul258/dar4/yeni` (içinde sürümün öbür paketleri de var; onlar bu incelemenin konusu değildir. Bir hata yalnız öbür paketle birlikteyken çıkıyorsa yine bulgudur.)
 - ESKİ ağaç: `/tmp/claude-0/s/464153500745/scratchpad/kabul258/teklif-sunucu/eski` (müşterideki 2.5.7)
 
 ## FARK (bu paketin bütün kodu; test dosyalarını da aynı aralıkta `-- test` ile okuyun)
-- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/y3-tam diff 14c952281 2dca2928c -- server client bulut`
+- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar4/yeni diff 14c952281 2dca2928c -- server client bulut`
 
 ## BU PAKETTEKİ SATIRLAR
 - siparişten fatura, siparişte kalan, kapora, taksitlere bölme, iptal / silme / geri yükleme, Siparişi İptal Et düğmesi, E-Posta düğmesi
