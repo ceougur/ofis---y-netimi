@@ -115,7 +115,7 @@ export function offerXlsx(doc, { seller = {}, signLines = null, officeName = "",
 const listHeads = kind => ["Tarih", kind === "order" ? "Sipariş No" : "Teklif No", "Alıcı", kind === "order" ? "Teslim Tarihi" : "Geçerlilik", "Durum"];
 const listCells = row => [dayText(row.issueDate), row.number, row.partyName, dayText(row.kind === "order" ? row.deliveryDate : row.validUntil), row.stateLabel];
 // Para birimleri toplanmaz: tek para biriminde bir TOPLAM, birden çoğunda para birimi başına bir satır.
-const totalLabel = (data, sum) => (data.totals.byCurrency.length > 1 ? `TOPLAM ${unitOf(sum.currency)} (${sum.count} belge)` : "TOPLAM");
+const totalLabel = (data, sum) => (data.totals.byCurrency.length > 1 ? `TOPLAM ${unitOf(sum.currency)}` : "TOPLAM");
 
 export function offerListPdf(data, { now, header, userName }) {
   const cell = (value, currency) => `${money(value)} ${unitOf(currency)}`;
@@ -127,7 +127,7 @@ export function offerListPdf(data, { now, header, userName }) {
     headers: [...listHeads(data.kind), "Matrah", "KDV", "Toplam"],
     types: ["", "", "", "", "", "money", "money", "money"],
     rows: data.items.map(row => [...listCells(row), ...amounts(row)]),
-    footers: data.totals.byCurrency.map(sum => [totalLabel(data, sum), "", "", "", "", ...amounts(sum)]),
+    footers: data.totals.byCurrency.map(sum => [totalLabel(data, sum), `${sum.count} belge`, "", "", "", ...amounts(sum)]),
     notes: data.remainingError ? [data.remainingError] : undefined,
     ...header,
     userName,
@@ -143,7 +143,7 @@ export function offerListXlsx(data, { now, preamble }) {
       columns,
       preamble,
       rows: data.items.map(row => ({ ...Object.fromEntries(listCells(row).map((value, index) => [heads[index], value])), ...amounts(row) })),
-      footers: data.totals.byCurrency.map(sum => ({ [heads[0]]: totalLabel(data, sum), ...amounts(sum) })),
+      footers: data.totals.byCurrency.map(sum => ({ [heads[0]]: totalLabel(data, sum), [heads[1]]: `${sum.count} belge`, ...amounts(sum) })),
       footnotes: data.remainingError ? [data.remainingError] : [],
     }],
     { now, title: data.title },

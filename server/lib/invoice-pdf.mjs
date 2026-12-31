@@ -233,7 +233,7 @@ function drawInvoice(doc, invoice, { footer = "", logo = null, signatureArea = f
     (invoice.discountNetTotal ?? invoice.discountTotal) > 0 ? ["Toplam İskonto", money(invoice.discountNetTotal ?? invoice.discountTotal, currency)] : null,
     ["Matrah (KDV Hariç)", money(invoice.netTotal, currency)],
     ...(invoice.byRate || []).map(item => [`KDV %${item.rate} (Matrah ${numberFormat.format(item.net)})`, money(item.vat, currency)]),
-    ["Vergiler Dahil Toplam", money(invoice.grossTotal, currency)],
+    texts ? null : ["Vergiler Dahil Toplam", money(invoice.grossTotal, currency)],
     withholding ? ["KDV Tevkifatı (Alıcı Öder)", `− ${money(invoice.withheldTotal, currency)}`] : null,
     invoice.stoppageTotal > 0 ? [`Gelir Vergisi Stopajı %${String(invoice.stoppageRate).replace(".", ",")}`, `− ${money(invoice.stoppageTotal, currency)}`] : null,
     [texts ? texts.total : "Ödenecek Tutar", money(invoice.payableTotal, currency)],
