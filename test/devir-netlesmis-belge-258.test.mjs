@@ -8,11 +8,17 @@
 // DERS 59 — hangi yanlış kod bu testi geçerdi? Yalnız listeye ekleyen → bağ 404; kalemi 0 yerine tutarıyla yazan → bakiye; satırı işlem dışında yazan → reddedilen istekten sonra satır 0; satırı 01.01'e yazan →
 //   KILIT (Mutabakat kapanmış dönem); Alacak Yaz'ın mahsubunu düşmeyen → AY3'ün ikinci adayı 350; Mutabakat'ı yalnız devir satırından tanıyan → "bütün cariler netleşmiş".
 import assert from "node:assert/strict";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { before, describe, it } from "node:test";
+import { boot } from "./banka-210-ortak.mjs";
+import { bootVersion, tagsAvailable } from "./guvenilirlik/surumler.mjs";
+import { removeTestDir } from "./helpers.mjs";
 import { bitir, yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
 import { at } from "./fixtures/devir-d4b2-ortak.mjs";
-import { alis, borcYaz, cek, elle, fatura, faturaya, g, karsiliksiz, kos, odeme, sorgu, tahsilat, taksitliFatura } from "./fixtures/ikiz-255-ortak.mjs";
-import { islemler } from "./fixtures/para-254-ortak.mjs";
+import { alis, borcYaz, cek, devret, elle, fatura, faturaya, g, karsiliksiz, kos, odeme, sorgu, tahsilat, taksitliFatura } from "./fixtures/ikiz-255-ortak.mjs";
+import { islemler, saat } from "./fixtures/para-254-ortak.mjs";
 import { rastgeleIkiz } from "./fixtures/devir-rastgele-bag-258.mjs";
 
 const alacakYaz = (gun, tutar) => elle(gun, async (p, o) => { o.e = (await p.kayit(o.C, "credit", tutar, g(gun))).entryId; });
@@ -180,6 +186,60 @@ describe("2.5.8 — mahsuba giren geçen yıl kaydı Devri Yenile oturumunda de�
       assert.deepEqual([(await p.oku(o.C)).bakiye / 100, await acikListe(p, o.C)], h.neden ? once : [h.bakiye, h.acik]);
       await p.mutabakat("oturumdan sonra");
     } });
+  });
+});
+
+describe("2.5.8 — önceki sürümlerin gerçek koduyla devredilmiş dosya: Devri Yenile gerekmez", () => {
+  for (const surum of ["v2.5.5", "v2.5.6", "v2.5.7"]) it(surum, { timeout: 200_000, skip: tagsAvailable([surum]) ? false : `${surum} etiketi yok` }, async () => {
+    const kok = mkdtempSync(path.join(tmpdir(), "netlesmis-surum-"));
+    const dizin = { dataDir: path.join(kok, "data"), backupDir: path.join(kok, "backups") };
+    const s = saat("2026-12-05");
+    const O = {};
+    let side = await bootVersion(surum, { ...dizin, now: s.now, env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" } });
+    try {
+      const api = await side.login();
+      const company = (await api.post("/api/companies", { name: "Sürüm" })).data.company.id;
+      let p = islemler(api, company);
+      const belge = (C, gun, kind, tutar, vade) => p.fatura(C, gun, 1, { rest: "open" }, { kind, fiyat: tutar, vade });
+      for (const [no, tutar] of [["NET", 400], ["KESIM", 400], ["AY", 600]]) {
+        O[no] = { C: await p.cari(no) };
+        await belge(O[no].C, "2026-12-05", "sale", tutar, "2026-12-20");
+      }
+      s.gun("2026-12-10");
+      for (const no of ["NET", "KESIM"]) await belge(O[no].C, "2026-12-10", "purchase", 400, "2026-12-20");
+      await p.kayit(O.AY.C, "credit", 600, "2026-12-10");
+      s.gun("2027-01-05");
+      await devret(api, company);
+      await side.close();
+      side = null;
+      const yeni = await boot({ ...dizin, now: s.now });
+      side = { close: () => yeni.server.close() };
+      p = islemler(yeni.api, company);
+      s.gun("2027-01-11");
+      await p.kayit(O.NET.C, "in", 400, "2027-01-11", { invoiceId: (await p.secici(O.NET.C))[0].id });
+      for (const [no, tutar, yeniTutar] of [["KESIM", 400, 1000], ["AY", 600, 900]]) {
+        const f = await belge(O[no].C, "2027-01-11", "sale", yeniTutar, "2027-04-20");
+        const [aday] = await adaylar(p, f);
+        assert.equal(aday.kalan, tutar, no);
+        await p.mahsup(f.id, aday.tur, aday.id, tutar, "2027-01-11");
+      }
+      s.gun("2027-01-20");
+      const bak = async ad => {
+        const vade = (await p.ok("Vade Takip", p.api.get(p.w("overview/vade-takip?from=2026-01-01&to=2027-12-31")))).rows.filter(row => row.party === "KESIM").map(row => [row.date, row.amount]);
+        const r = {};
+        for (const [no, o] of Object.entries(O)) { const { bakiye, gecikmis } = await p.oku(o.C); r[no] = [bakiye / 100, gecikmis, await acikListe(p, o.C)]; }
+        assert.deepEqual(r, { NET: [-400, "0/0", ["alış 400"]], KESIM: [1000, "40000/0", ["satış 400", "satış 600"]], AY: [900, "60000/0", ["satış 300", "satış 600"]] }, ad);
+        assert.deepEqual(vade, [["2027-01-11", 400], ["2027-04-20", 600]], `${ad}: Vade Takip`);
+        await p.mutabakat(ad);
+      };
+      await bak("güncel kodda");
+      const son = await bitir(yeni.api, await yenileBaslat(yeni.api, company));
+      assert.equal(son.state, "done", JSON.stringify(son.nedenler || son).slice(0, 900));
+      await bak("Devri Yenile");
+    } finally {
+      await side?.close();
+      await removeTestDir(kok);
+    }
   });
 });
 
