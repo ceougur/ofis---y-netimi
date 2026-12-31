@@ -45,7 +45,7 @@ import { HttpError, isRemoteRequest, limited, ok, readJson, text } from "../lib/
 import { roundMoney } from "../lib/money.mjs";
 import { systemClock } from "../lib/clock.mjs";
 import { createWhatsappConnection, summaryOf } from "../lib/whatsapp/connection.mjs";
-import { createEmbeddedSignup, exchangeToken, requestOrigin } from "../lib/whatsapp/embedded.mjs";
+import { createEmbeddedSignup, requestOrigin } from "../lib/whatsapp/embedded.mjs";
 import { createWaQueue } from "../lib/whatsapp/queue.mjs";
 import { createReportHeader } from "../lib/report-header.mjs";
 import { waNumber, waPresetRange as presetRange } from "../lib/whatsapp/alici.mjs";
@@ -246,10 +246,8 @@ export function registerWhatsappRoutes(router, { store, auth, audit, accounts = 
     }
     return false;
   }
+  const connection = createWhatsappConnection({ store, config, audit, now: clock, onChange: summary => whatsapp?.registry?.set(companyId, summary), hooks: whatsapp?.ledger || null, publicUrl: () => mobileRemote?.publicUrl?.() || "", sharedWaba });
   const writable = () => !license || license.writable();
-  // 2.5.8: "WhatsApp'ı Bağla" belirtecinin yenilenmesi kapıcı üzerinden (lib/whatsapp/connection.mjs renewIfDue; bakım turu ve Bağlantıyı Sına).
-  const renewal = { available: () => Boolean(mobileSyncOf()?.enabled?.()), writable, exchange: token => exchangeToken(mobileSyncOf(), token), log };
-  const connection = createWhatsappConnection({ store, config, audit, now: clock, onChange: summary => whatsapp?.registry?.set(companyId, summary), hooks: whatsapp?.ledger || null, publicUrl: () => mobileRemote?.publicUrl?.() || "", sharedWaba, renewal });
   const view = () => connection.view({ writable: writable() });
   router.get("/api/workspace/whatsapp/connection", async ({ req, res }) => {
     auth.requirePermission(req, "system.manage");

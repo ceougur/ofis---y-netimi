@@ -71,7 +71,7 @@ const dayStart = (iso, after = 0) => {
 const PARTY_NAME = "CASE WHEN json_valid(party_json) THEN json_extract(party_json, '$.name') END";
 // Adı izde yazmayan eski kayıtlar için: aranan metni taşıyan kayıtların kimlikleri.
 const NAME_SOURCES = [
-  ["accounts", ["name", "ref_no"]], ["plans", ["name", "ref_no"]], ["stock_items", ["name", "code"]], ["cheques", ["serial_no", "drawer"]], ["invoices", ["number", "paper_no", PARTY_NAME]],
+  ["accounts", ["name", "ref_no"]], ["plans", ["name", "ref_no"]], ["stock_items", ["name", "code"]], ["cheques", ["serial_no", "drawer"]], ["invoices", ["number", "paper_no", PARTY_NAME]], ["trade_docs", ["number", PARTY_NAME]],
   ["bank_accounts", ["name", "bank_name"]], ["pos_terminals", ["name"]], ["trash", ["title", "detail"], "ref"], ["case_documents", ["name", "case_title"]], ["fin_events", ["no", "description"]], ["bank_plans", ["description"]],
 ];
 const IDS_MAX = 2000;
@@ -79,10 +79,10 @@ const IDS_MAX = 2000;
 const ROW_TABLES = [["dataset_rows", "dataset_key"], ["records", "source_name"]];
 // Geçmişi görme yetkisi (audit.view) programdaki kayıtları görme yetkisi DEĞİLDİR: izde yazmayan ad, tutar ve duran kayıt ancak o bölümü görebilen kullanıcıya okunur.
 const TABLE_PERMISSIONS = {
-  invoices: "invoices.view", accounts: "accounts.view", account_entries: "accounts.view", plans: "plans.view", plan_items: "plans.view", plan_entries: "plans.view", cheques: "cheques.view",
+  invoices: "invoices.view", trade_docs: "offers.view", accounts: "accounts.view", account_entries: "accounts.view", plans: "plans.view", plan_items: "plans.view", plan_entries: "plans.view", cheques: "cheques.view",
   payments: "cash.view", cash_entries: "cash.view", stock_items: "stock.view", stock_moves: "stock.view", bank_accounts: "bank.view", bank_plans: "bank.view", fin_events: "bank.view", pos_terminals: "bank.view", users: "users.manage",
 };
-const AREAS = { "invoices.view": "Fatura", "accounts.view": "Cari", "plans.view": "Taksit", "cheques.view": "Çek / Senet", "cash.view": "Kasa", "stock.view": "Stok", "bank.view": "Banka", "users.manage": "Kullanıcılar" };
+const AREAS = { "invoices.view": "Fatura", "offers.view": "Teklif ve Sipariş", "accounts.view": "Cari", "plans.view": "Taksit", "cheques.view": "Çek / Senet", "cash.view": "Kasa", "stock.view": "Stok", "bank.view": "Banka", "users.manage": "Kullanıcılar" };
 // Silinenler'deki öğenin türü → bölümü (listede olmayan tür: kayda bağlı not, telefon, haciz ve serbest sayfa; kaydı gören herkes görür).
 const TRASH_TABLES = { invoice: "invoices", cheque: "cheques", cash: "cash_entries", payment: "payments", "account-entry": "account_entries", doubtful: "account_entries", "doubtful-provision": "account_entries", "doubtful-writeoff": "account_entries", "plan-entry": "plan_entries", "stock-move": "stock_moves" };
 /** Kullanıcı bu tablonun kaydını görebilir mi (createAuditLog can). */
@@ -250,6 +250,17 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
       out.name = p.accountName || parseJson(row?.partyJson || deleted?.party_json || "{}")?.name || nameOf("accounts", p.accountId || row?.accountId || deleted?.account_id);
       if (out.amount === undefined && (row || deleted)) out.amount = Number(row?.payable ?? deleted?.try_payable) || 0;
       out.date ||= dayText(row?.date || deleted?.issue_date);
+    } else if (/^(offer|order)\./.test(type) && type !== "offer.settings.updated") {
+      // Dövizli belgenin tutarı TL yazılmaz: adın yanında kendi para birimiyle.
+      const row = has("trade_docs") ? store.get("SELECT number, party_json AS partyJson, payable_total AS payable, currency, issue_date AS date FROM trade_docs WHERE id = ?", entityId) : null;
+      const currency = p.currency || row?.currency || "TRY";
+      const total = Number(p.payable ?? row?.payable) || 0;
+      out.kind = type.startsWith("order.") ? "Sipariş" : "Teklif";
+      out.no = String(p.number || row?.number || "");
+      out.name = p.name || parseJson(row?.partyJson || "{}")?.name || "";
+      out.amount = currency === "TRY" ? total : undefined;
+      if (currency !== "TRY") out.name = `${out.name} (${new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(total)} ${currency})`.trim();
+      out.date ||= dayText(row?.date);
     } else if (type.startsWith("plan.")) {
       out.kind = type.startsWith("plan.group.") ? "Taksit grubu" : type.startsWith("plan.item.") ? "Taksit" : type.startsWith("plan.entry.") || type === "plan.collected" || type === "plan.refunded" ? "Taksit tahsilatı" : "Taksit kartı";
       out.name = p.planName || p.name || nameOf("plans", p.planId || entityId) || p.title || "";
@@ -330,7 +341,7 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
   function detailOf(event, { count = 0 } = {}) {
     const { type, payload = {} } = event;
     const parts = [];
-    const money = /^(invoice|account|doubtful|plan|cheque|stock|cash|bank|tax)\.|^case\.payment\./.test(type);
+    const money = /^(invoice|offer|order|account|doubtful|plan|cheque|stock|cash|bank|tax)\.|^case\.payment\./.test(type);
     if (type === "user.renamed" || (type === "user.updated" && (payload.previousName || payload.previousUsername))) {
       if (payload.previousName) parts.push(`Ad: "${payload.previousName}" → "${payload.name}"`);
       if (payload.previousUsername) parts.push(`Kullanıcı adı: ${payload.previousUsername} → ${payload.username}`);
@@ -473,6 +484,7 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
     { table: "account_entries", kind: "Cari hareketi", text: ["note"], amounts: ["amount"], days: ["date"], amount: row => row.amount, party: true, parents: [["invoices", "source_id", "invoice"], ["cheques", "source_id", "cheque"], ["stock_moves", "source_id", "stock"], ["fin_events", "source_id", "bank"]] },
     { table: "plan_entries", kind: "Taksit tahsilatı", text: ["note"], amounts: ["amount"], days: ["date"], owner: ["plans", "plan_id"], amount: row => row.amount, parents: [["cheques", "cheque_id"], ["plans", "plan_id"]] },
     { table: "plan_items", kind: "Taksit", text: ["note"], amounts: ["amount"], days: ["due_date"], owner: ["plans", "plan_id"], amount: row => row.amount, parents: [["plans", "plan_id"]] },
+    { table: "trade_docs", kind: "Teklif / sipariş", text: ["number", PARTY_NAME], amounts: ["payable_total"], days: ["issue_date"], open: "deleted_at IS NULL", name: row => [row.number, parseJson(row.party_json)?.name].filter(Boolean).join(" · ") },
   ];
   const INVOICE_BORN = ["cheques", "plans"]; // faturadan doğan çek ve taksit kartı (invoice_id): satırları faturanın da satırıdır
   const LIVE_MAX = 5; // tür başına okunan satır ve yanıttaki silme sayısı

@@ -62,9 +62,7 @@
     let digits = "";
     let first = "";
     let end = start;
-    // Bitmiş numaranın sonundaki "(2)" ya da "-12" numaraya girmez (sunucudaki TAIL_NOTE ile aynı kural).
-    const note = part => (digits.length >= 10 && part[2].length <= 3 && /\($/.test(part[1]) && text[group.lastIndex] === ")") || (digits.length >= 12 && part[2].length <= 2 && part[1] === "-");
-    for (let part = group.exec(text); part && !(digits.length >= 8 && over(part)) && !note(part) && digits.length + part[2].length <= 15; part = group.exec(text)) {
+    for (let part = group.exec(text); part && !(digits.length >= 8 && over(part)) && digits.length + part[2].length <= 15; part = group.exec(text)) {
       first ||= part[2];
       digits += part[2];
       end = group.lastIndex;

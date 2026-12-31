@@ -139,8 +139,7 @@ export async function startFakeGraph({ token, phoneNumberId, wabaId, appId = "15
       // Oturum kimliği base64 "/" içerebilir: adres parçalara bölünmeden bütün olarak okunur.
       const uploadStep = req.method === "POST" && entry.path.startsWith("/upload:");
       const presented = (uploadStep ? /^OAuth (.+)$/ : /^Bearer (.+)$/).exec(entry.auth)?.[1] || "";
-      // 2.5.8: accept(belirteç) verilirse geçerliliği o söyler (süreli belirteçler: test/whatsapp-yenileme-ortak.mjs); yoksa tek belirteç (state.token).
-      if (state.accept ? !state.accept(presented) : presented !== state.token) {
+      if (presented !== state.token) {
         // echoToken: en kötü durum — Graph hata metni belirteci yankılar (program bunu ekrana/kayda taşımamalı).
         return reply(401, metaError(190, state.echoToken ? `Invalid OAuth access token - Cannot parse access token: ${presented}` : "Invalid OAuth access token - Cannot parse access token"));
       }

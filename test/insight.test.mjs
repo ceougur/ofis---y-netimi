@@ -8,7 +8,6 @@ import { after, before, describe, it } from "node:test";
 import { sheetMatrix } from "../client/assets/hof-excel-format.js";
 import { detectIdentity } from "../server/lib/dataset-identity.mjs";
 import { analyzeDataset } from "../server/lib/insight/analyze.mjs";
-import { phonesIn } from "../server/lib/insight/cells.mjs";
 import { analyzeColumn, analyzeColumns, CASE_NO, primaryColumns } from "../server/lib/insight/columns.mjs";
 import { computeKpis, listRecords } from "../server/lib/insight/kpi.mjs";
 import { assessQuality } from "../server/lib/insight/quality.mjs";
@@ -48,13 +47,6 @@ async function importExcel(admin, body, mode = "replace") {
 }
 
 describe("doğrulayıcılar", () => {
-  it("Veri Sağlığı: ülke koduyla yazılmış doğru yurt dışı numara geçerli sayılır (WhatsApp ile aynı kural); eksik, fazla haneli ve ülke kodsuz numara geçersiz kalır", () => {
-    for (const [yazi, gecerli, gecersiz] of [
-      ["+49 1512 3456789", 1, 0], ["0049 1512 3456789 (2)", 1, 0], ["+1 (505) 123-4567", 1, 0], ["+47 912 34 567 (eşi)", 1, 0], ["+49 1512 3456789 / 0532 101 11 11", 2, 0],
-      ["0532 101 11 11", 1, 0], ["0212 555 11 22", 1, 0], ["0532 101 11 111", 0, 1], ["+90 532 101 11 111", 0, 1], ["+49 1512 3456789 12345", 0, 1], ["1500 111 2233445", 0, 1], ["+1234567", 0, 1],
-    ]) assert.deepEqual(phonesIn(yazi), { valid: gecerli, invalid: gecersiz }, yazi);
-  });
-
   it("T.C., VKN ve IBAN sağlamaları; telefon, plaka, il", () => {
     assert.equal(isTckn("10000000146"), true);
     assert.equal(isTckn("10000000147"), false, "kontrol hanesi yanlış");
