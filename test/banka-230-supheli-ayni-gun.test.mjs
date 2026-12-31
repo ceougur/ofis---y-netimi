@@ -150,6 +150,108 @@ describe("Şüpheliye almadan önce girilmiş aynı günkü tahsilat (ET-19)", (
     assert.deepEqual([await oku(C), await isaret(C)], [[370, 370, []], ["100:-", "30:işaretli"]], "ikincisi de silindi");
   });
 
+  // Dar kontrol (31.12.2026): işaret "aynı gün, önce yazılmış" bilgisidir; tahsilat düzeltilince baştan o hâliyle yazılmış gibi yeniden belirlenir. İKİZ her adımda baştan doğru yazılmış müşteridir.
+  // DERS 59 — HANGİ YANLIŞ KOD GEÇERDİ? İşareti olduğu gibi bırakan (8'den 7'ye dönüş ve ters yön), her düzeltmede kaldıran (tutar düzeltmesi, kullanıcının işareti), yalnız güne bakan (fatura bağı, sonra alınmış kayıt).
+  const ONCE = "2026-11-07";
+  const tek = async C => (await p.ok("cari", p.api.get(p.w(`accounts/${C}`)))).entries.find(row => row.kind === "in");
+  /** Ekrandaki Düzenle: formdaki her alan, kutunun açıldığı andaki hâliyle birlikte gider. */
+  const duzelt = async (C, ek) => {
+    const row = await tek(C);
+    return p.api.put(p.w(`accounts/${C}/entries/${row.id}`), { kind: "in", amount: String(row.amount), date: row.date, note: row.note, method: row.method, finRef: row.finRef || "", invoiceId: row.invoiceId || "", doubtfulSkip: row.doubtfulSkip, cashForce: true, ...ek });
+  };
+  const hal = async C => [await oku(C), await isaret(C)];
+
+  it("tahsilatın günü düzeltilince işaret eskimez: ertesi güne alınan ödeme şüpheliden düşer, geri alınınca düşmez; kayıt silinince iz kalmaz", async () => {
+    const [C, ikiz] = [await cari("Gün İleri"), await cari("Gün İleri İkizi")];
+    await p.kayit(C, "in", 100, ONCE);
+    const kayitlar = [];
+    for (const id of [C, ikiz]) kayitlar.push((await p.supheli(id, 400, ONCE)).record.id);
+    await p.kayit(ikiz, "in", 100, GUN);
+    assert.deepEqual(await hal(C), [[400, 0, [400]], ["100:işaretli"]]);
+    await p.ok("7'den 8'e", duzelt(C, { date: GUN }));
+    assert.deepEqual([await hal(C), await hal(ikiz)], [[[400, 100, [300]], ["100:-"]], [[400, 100, [300]], ["100:-"]]]);
+    const { rows } = await p.ok("geçmiş", p.api.get(at("/api/admin/audit?page=1&size=5", company)));
+    assert.match(rows.find(row => row.type === "account.entry.updated").detail, /Şüpheli alacaktan düşüldü$/);
+    await p.ok("8'den 7'ye", duzelt(C, { date: ONCE }));
+    assert.deepEqual(await hal(C), [[400, 0, [400]], ["100:işaretli"]], "yanlış düzeltme geri alındı");
+    await p.ok("yeniden 8'e", duzelt(C, { date: GUN }));
+    for (const [i, id] of [C, ikiz].entries()) await p.ok("sil", p.api.del(p.w(`accounts/${id}/doubtful/${kayitlar[i]}`)));
+    for (const id of [C, ikiz]) await p.supheli(id, 400, ONCE);
+    assert.deepEqual([await hal(C), await hal(ikiz)], [[[400, 100, [300]], ["100:-"]], [[400, 100, [300]], ["100:-"]]], "kayıt silinip yeniden alındı");
+  });
+
+  it("ters yön: şüpheliye alınan güne düzeltilen, önce yazılmış ödeme düşmez; o kayıt silinince işareti kalkar, geri yüklenince döner", async () => {
+    const [C, ikiz] = [await cari("Gün Geri"), await cari("Gün Geri İkizi")];
+    await p.kayit(C, "in", 100, ONCE);
+    await p.kayit(ikiz, "in", 100, GUN);
+    const { record } = await p.supheli(C, 400, GUN);
+    await p.supheli(ikiz, 400, GUN);
+    await p.ok("7'den 8'e", duzelt(C, { date: GUN }));
+    assert.deepEqual([await hal(C), await hal(ikiz)], [[[400, 0, [400]], ["100:işaretli"]], [[400, 0, [400]], ["100:işaretli"]]]);
+    await p.ok("sil", p.api.del(p.w(`accounts/${C}/doubtful/${record.id}`)));
+    assert.deepEqual(await hal(C), [[400, 400, []], ["100:-"]]);
+    const list = await p.ok("Silinenler", p.api.get(at("/api/admin/trash", company)));
+    await p.ok("geri yükle", p.api.post(at("/api/admin/trash/restore", company), { id: (list.items || list).find(row => row.kind === "doubtful" && row.title.includes("Gün Geri")).id }));
+    assert.deepEqual(await hal(C), [[400, 0, [400]], ["100:işaretli"]]);
+  });
+
+  it("şüpheliden sonra yazılmış ödeme hangi güne düzeltilirse düzeltilsin düşer; kullanıcının kendi işareti ve kaldırdığı işaret kalır", async () => {
+    const S = await cari("Sonra Yazılmış");
+    await p.supheli(S, 400, ONCE);
+    await p.kayit(S, "in", 100, GUN);
+    await p.ok("8'den 7'ye", duzelt(S, { date: ONCE }));
+    assert.deepEqual(await hal(S), [[400, 100, [300]], ["100:-"]]);
+    const K = await cari("Kullanıcının İşareti");
+    await p.supheli(K, 400, "2026-11-05");
+    await p.kayit(K, "in", 100, ONCE, { doubtfulSkip: true });
+    await p.ok("7'den 8'e", duzelt(K, { date: GUN }));
+    assert.deepEqual(await hal(K), [[400, 0, [400]], ["100:işaretli"]]);
+    const E = await cari("Elle Kaldırılan");
+    await p.kayit(E, "in", 100, ONCE);
+    await p.supheli(E, 400, ONCE);
+    await p.ok("kutu kaldırılır", duzelt(E, { doubtfulSkip: false }));
+    await p.ok("yalnız açıklama", duzelt(E, { note: "elden" }));
+    assert.deepEqual(await hal(E), [[400, 100, [300]], ["100:-"]]);
+  });
+
+  it("tutar düzeltmesi: normal borca sığıyorsa işaret kalır, sığmıyorsa ödeme 2.5.7'deki gibi şüpheliden düşer (ret yok)", async () => {
+    const C = await cari("Tutar");
+    await p.kayit(C, "in", 100, GUN);
+    await p.supheli(C, 350, GUN);
+    await p.ok("100'den 120'ye", duzelt(C, { amount: "120" }));
+    assert.deepEqual(await hal(C), [[380, 30, [350]], ["120:işaretli"]]);
+    await p.ok("120'den 200'e", duzelt(C, { amount: "200" }));
+    assert.deepEqual(await hal(C), [[300, 150, [150]], ["200:-"]]);
+  });
+
+  it("faturaya bağlanan ödemenin payı kuyruktan ölçülür, bağ kalkınca yeniden önce yazılmış ödemedir", async () => {
+    const [C, ikiz] = [await p.cari("Bağ"), await p.cari("Bağ İkizi")];
+    const f = {};
+    for (const id of [C, ikiz]) f[id] = await p.fatura(id, "2026-11-01", 1, { rest: "open" }, { fiyat: 500 });
+    await p.kayit(C, "in", 100, GUN);
+    await p.kayit(ikiz, "in", 100, GUN, { invoiceId: f[ikiz].id });
+    for (const id of [C, ikiz]) await p.supheli(id, 400, GUN);
+    await p.ok("bağlanır", duzelt(C, { invoiceId: f[C].id }));
+    assert.deepEqual([await hal(C), await hal(ikiz)], [[[400, 100, [300]], ["100:-"]], [[400, 100, [300]], ["100:-"]]]);
+    await p.ok("bağ kalkar", duzelt(C, { invoiceId: "" }));
+    assert.deepEqual(await hal(C), [[400, 0, [400]], ["100:işaretli"]]);
+  });
+
+  it("Silinenler'den dönen ödeme: dayandığı kayıt arada silindiyse işareti dönmez, duruyorsa döner", async () => {
+    const [C, D] = [await cari("Dönen Ödeme"), await cari("Dönen Ödeme, Kaydı Duran")];
+    const kayit = {};
+    for (const id of [C, D]) {
+      await p.kayit(id, "in", 100, GUN);
+      kayit[id] = (await p.supheli(id, 400, GUN)).record.id;
+      await p.ok("ödeme silinir", p.api.del(p.w(`accounts/${id}/entries/${(await tek(id)).id}?cashForce=1`)));
+    }
+    await p.ok("kayıt silinir", p.api.del(p.w(`accounts/${C}/doubtful/${kayit[C]}`)));
+    const list = await p.ok("Silinenler", p.api.get(at("/api/admin/trash", company)));
+    for (const item of (list.items || list).filter(row => row.kind !== "doubtful" && row.title.includes("Dönen Ödeme"))) await p.ok("geri yükle", p.api.post(at("/api/admin/trash/restore", company), { id: item.id, force: true }));
+    await p.supheli(C, 400, ONCE);
+    assert.deepEqual([await hal(C), await hal(D)], [[[400, 100, [300]], ["100:-"]], [[400, 0, [400]], ["100:işaretli"]]]);
+  });
+
   it("eski kaydı kapatan ödeme o kaydındır: yeni kayıt alınınca eski kayıt yeniden açılmaz", async () => {
     const C = await cari("Eski Kayıt");
     await p.supheli(C, 100, "2026-11-03");
