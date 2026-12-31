@@ -30,13 +30,14 @@ import { waysFor } from "../lib/bank/money-lines.mjs";
 import { coverBounds, isCovered } from "../lib/bank/opening-cover.mjs";
 import { TRANSFER_CHANNELS } from "../lib/bank/vouchers.mjs";
 import { TAX_LABELS, taxChoiceOf } from "../lib/bank/pos-math.mjs";
-import { CHART, stockOpeningValue } from "../lib/general-ledger.mjs";
+import { CHART, JOURNAL_CLASS, entryClass, stockOpeningValue } from "../lib/general-ledger.mjs";
+import { incomeLineOf } from "../lib/financial-statements.mjs";
 import { EXPENSES, INVOICE_KINDS } from "../lib/invoice-math.mjs";
 import { DETAIL_HEADERS, detailedStatement, projectColumns } from "../lib/statement-detail.mjs";
 import { reconcileReceivables } from "../lib/receivable-aging.mjs";
 import { archiveYearsOf } from "../lib/devir/archive-invoices.mjs";
 import { devirOpenInvoiceItems, unlistedDoubtful, withOriginalPayables } from "../lib/devir/open-items.mjs";
-import { fromYear } from "../lib/text-case.mjs";
+import { fromYear, titleCase } from "../lib/text-case.mjs";
 import { DOUBTFUL_REASONS, DOUBTFUL_STATUS_LABELS } from "../lib/doubtful-gl.mjs";
 import { NO_GROUP, accountGroupIndex, groupChoice, groupTreeOf, matchesGroup } from "../lib/account-groups.mjs";
 import { COLLECTION_LABELS, COLLECTION_WAYS } from "../lib/account-collections.mjs";
@@ -234,6 +235,13 @@ function chequeMoveTotals({ headers, types, rows, directions }) {
   }
   return out;
 }
+
+// 2.5.8 ET-10 (S-258-14 = A): Gider Raporu'nun faturasız öbür giderleri, defterin gider satırlarından (Gelir Tablosu ile aynı kaynak ve aynı hesap sınıfı). Fatura (iptali dahil) ve Gider
+// Ödemesi raporda türüyle yazılıdır, kapanış maddeleri gider değildir: üçü de atlanır.
+const EXPENSE_ITEMS = new Set(["E", "G", "H", "J"]);
+const EXPENSE_NAMES = Object.freeze({ "Cari (alacak yaz)": "Alacak Yaz", "Taksit kartı kapatıldı": "Kapatılan Taksit Kartı", "Vergi Ödemesi": "Vergi Gecikme Zammı", tax_payment: "Vergi Gecikme Zammı" });
+// Faturalısının gider türü olan işlemler o türün satırına eklenir: banka masrafı (masraf türü komisyonsa 653), POS komisyonu, faiz.
+const EXPENSE_CODES = Object.freeze({ fee: "bank", transfer: "bank", pos_settlement: "commission", "POS Komisyonu": "commission", "POS Komisyon İadesi": "commission", interest_out: "finance", loan_repay: "finance" });
 
 export function registerReportCenter(router, { store, auth, audit, dataset, tax = () => null, company = () => null, cash = () => null, accounts = () => null, plans = () => null, stock = () => null, cheques = () => null, invoices = () => null, overview = () => null, ledger = () => null, integrity = () => null, doubtful = () => null, money: moneyApi = null, bankAccounts = null, now: clock = systemClock, offload = null, sharedStore = null, companies = null, companyId = "", financialStatements = () => null }) {
   const today = () => isoDay(clock());
@@ -2623,14 +2631,14 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       id: "gider-raporu",
       group: "Fatura",
       title: "Gider Raporu (Türüne Göre)",
-      description: "Hizmet ve gider alış faturalarının ve gider ödemelerinin gider türüne (kira, elektrik, internet, danışmanlık, demirbaş…) ve aya göre KDV hariç toplamı.",
+      description: "Hizmet ve gider alış faturalarının ve gider ödemelerinin gider türüne (kira, elektrik, internet, danışmanlık, demirbaş…) ve aya göre KDV hariç toplamı; faturasız öbür giderler (Kasa çıkışı, banka masrafı, POS komisyonu, Alacak Yaz…) kendi adıyla. Demirbaş, Gelir Tablosu'nda gider değildir; iptal edilen faturayı Gelir Tablosu iptal gününde ters yazar.",
       params: ["range"],
       preset: "thisYear",
       build(query) {
         const range = rangeOf(query, "thisYear");
         // Adlar tek listeden (fatura türleri + Gider Ödemesi'nin Maaş ve Personel'i). Türü yazılmamış kalem 770.90'dadır: "Diğer Giderler" seçilmiş türüyle karışmaz (S-MMI-4 = A).
         const labels = new Map([...Object.entries(EXPENSES).map(([code, item]) => [code, item.label]), ...EXPENSE_CHOICES.map(item => [item.code, item.label])]);
-        const labelOf = row => labels.get(row.code) || (!row.code && row.account === "770.90" ? "Sınıflandırılmamış" : labels.get("other"));
+        const labelOf = row => row.name || labels.get(row.code) || (!row.code && row.account === "770.90" ? "Sınıflandırılmamış" : labels.get("other"));
         // v2.1.0 (R2): gruplama l.expense_code ile ("GROUP BY code" takma ad yerine invoice_lines.code kolonunu alıyor, bütün türler tek satırda
         // birleşiyordu); KDV'li banka masrafı ve komisyon faturasının türleri adıyla.
         const list = store.all(
@@ -2657,6 +2665,11 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           }
           target.net = roundMoney(target.net + row.minor / 100);
           target.payments = (target.payments || 0) + row.payments;
+        }
+        for (const row of otherExpenses(ledger().book({ from: range.from, to: range.to }), range)) {
+          const target = row.name ? null : byKey.get(keyOf(row));
+          if (target) target.net = roundMoney(target.net + row.net);
+          else list.push(row);
         }
         list.sort((a, b) => (a.month === b.month ? b.net - a.net : a.month < b.month ? -1 : 1));
         const total = roundMoney(list.reduce((sum, row) => sum + row.net, 0));
@@ -3445,6 +3458,43 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
     }
     out.sort((a, b) => (lateFirst ? a.item.days - b.item.days : 0) || (a.item.dueDate < b.item.dueDate ? -1 : a.item.dueDate > b.item.dueDate ? 1 : 0) || collator.compare(a.plan.name, b.plan.name));
     return out;
+  }
+
+  /** Defter maddeleri → faturasız giderlerin satırları (gider türü ya da işlemin adı; ay + ad + hesap başına bir satır). Toplamı 0 olan satır (ters kaydedilmiş işlem) yazılmaz. */
+  function otherExpenses(entries, range) {
+    const found = [];
+    for (const entry of entries) {
+      if ((range.from && entry.date < range.from) || (range.to && entry.date > range.to)) continue;
+      if (/^invoice(-cancel)?:/.test(entry.id) || entry.source === "Cari (gider karşılığı)" || entryClass(entry) === JOURNAL_CLASS["voucher-close"]) continue;
+      const lines = entry.lines.filter(line => EXPENSE_ITEMS.has(incomeLineOf(line.account)?.kalem));
+      if (lines.length) found.push({ entry, lines });
+    }
+    // Banka Fişi işlem türüyle; ters kayıt, tersine çevirdiği işlemin türüyle (aynı satırda birbirini götürür).
+    const eventIds = found.filter(item => item.entry.id.startsWith("bank:")).map(item => item.entry.id.slice(5));
+    const types = new Map(eventIds.length ? store.all("SELECT e.id, COALESCE(o.type, e.type) AS type FROM fin_events e LEFT JOIN fin_events o ON o.id = e.reversal_of WHERE e.id IN (SELECT value FROM json_each(?))", JSON.stringify(eventIds)).map(row => [row.id, row.type]) : []);
+    const kindOf = entry => {
+      const type = entry.id.startsWith("bank:") ? types.get(entry.id.slice(5)) : "";
+      const key = type || entry.source;
+      if (EXPENSE_CODES[key]) return { code: EXPENSE_CODES[key], name: "" };
+      if (key !== "Kasa") return { code: "", name: EXPENSE_NAMES[key] || (type ? typeLabel(type) : titleCase(entry.source)) };
+      // Eski sürümde Kasa'dan bankayla ya da kartla da ödenebiliyordu.
+      const way = entry.lines.find(line => ["102", "108", "309"].includes(line.account))?.account;
+      return { code: "", name: !way ? "Kasa Çıkışı" : way === "309" ? "Kredi Kartı ile Ödeme" : "Banka ile Ödeme" };
+    };
+    const rows = new Map();
+    for (const { entry, lines } of found) {
+      const kind = kindOf(entry);
+      for (const line of lines) {
+        const code = kind.code === "bank" && line.account === "653" ? "commission" : kind.code;
+        const month = entry.date.slice(0, 7);
+        const account = line.sub || line.account;
+        const key = [month, code, kind.name, account].join("|");
+        const row = rows.get(key) || { month, code, name: kind.name, account, minor: 0 };
+        rows.set(key, row);
+        row.minor += (Number(line.debit) || 0) - (Number(line.credit) || 0);
+      }
+    }
+    return [...rows.values()].filter(row => row.minor).map(({ minor, ...row }) => ({ ...row, net: minor / 100, vat: 0, count: 0 }));
   }
 
   // ---------- Uçlar ----------
