@@ -767,7 +767,7 @@ function coverForcing(input, mode, pieces, late = null) {
     const consumed = card?.consumedFrom || [];
     if (!shift && !consumed.length) continue;
     const date = consumed.reduce((max, entry) => (entry.target.born > max ? entry.target.born : max), String(cover.date || ""));
-    forced.set(cover.planId, { entries: consumed.map(entry => ({ key: entry.target.key, take: entry.take })), date, rule: card?.rule || "s2", guess: Boolean(card?.guess), advanceKeys: (card?.advanceSet || []).map(target => target.key), whole: card?.wholeFrom || null });
+    forced.set(cover.planId, { entries: consumed.map(entry => ({ key: entry.target.key, take: entry.take })), date, rule: card?.rule || "s2", guess: Boolean(card?.guess), advanceKeys: (card?.advanceSet || []).map(target => target.key), whole: card?.wholeFrom || null, roomAt: card?.roomAt || null });
   }
   return forced.size ? forced : null;
 }
@@ -1706,14 +1706,17 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     if (card.guess) for (const target of candidates) target.guessed = true;
     card.advanceSet = advanceSet;
     // S-258-9 = A: kartın açılırken içine aldığı borçlardan (bölünmemiş kısmıyla) bugün eksilen tutar (borç → kuruş); gone: kartın bugünkü tutarına yetmeyen kısım (iadenin küçülttüğü kadarı düşülmüş).
-    // Mahsup Et'in karttan düştüğü pay ikisini de aşmaz.
+    // Mahsup Et'in karttan düştüğü pay ikisini de aşmaz. Önceki kartların bölünmemiş kısmının durduğu pay (wholeMark) onlarındır.
+    const roomOn = key => (itemByKey.has(key) ? Math.max(0, itemByKey.get(key).left - (itemByKey.get(key).wholeMark || 0)) : Infinity);
+    card.roomAt = new Map(candidates.map(target => [target.key, roomOn(target.key)]));
     const short = plan ? new Map(forcedCard.whole || []) : null;
     for (const entry of plan || []) short.set(entry.key, (short.get(entry.key) || 0) + entry.take);
     let gone = capacity + Math.max(0, card.coverGross - card.coverTotal);
-    for (const [key, amount] of short || []) {
-      const have = Math.min(amount, Math.max(0, itemByKey.has(key) ? itemByKey.get(key).left - (itemByKey.get(key).wholeHeld || 0) : amount));
+    for (const [key, taken] of short || []) {
+      const amount = Math.min(taken, forcedCard.roomAt?.get(key) ?? taken);
+      const have = Math.min(amount, roomOn(key));
       short.set(key, amount - have);
-      gone -= have;
+      gone -= have + taken - amount;
     }
     if (plan) {
       for (const entry of plan) {
@@ -1764,7 +1767,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
         gone -= part;
       }
     }
-    card.measure = { preA, overhang, preDebt, short, gone, wholeAt: (!card.guess && forcedCard?.whole) || null, set: advanceSet || items.filter(item => item.sign > 0 && DEBT_KINDS.has(item.kind) && !item.ownCard && eligible(item)) };
+    card.measure = { preA, overhang, preDebt, short, gone, wholeAt: forcedCard?.whole || null, set: advanceSet || items.filter(item => item.sign > 0 && DEBT_KINDS.has(item.kind) && !item.ownCard && eligible(item)) };
     card.consumed = cap - preA - preDebt - leftover;
     card.capacity = capacity; // lateCovers (Y-1): kırpmadan önceki taksit toplamı
     card.wanted = { advance: preA, trim: overhang + preDebt + leftover };
