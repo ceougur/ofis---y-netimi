@@ -6487,7 +6487,7 @@ class Model:
                 kt["aktif"] = True
                 kt.pop("is54")
                 kt.pop("hay55", None)
-            if olay and not kt.get("silindi"):
+            if (olay or any(x.get("silindi") for x in ham.kartlar.values())) and not kt.get("silindi"):
                 kt["h55"] = next(iter(kt["ic54"] or [None]))
             else:
                 kt.pop("h55", None)
