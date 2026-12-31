@@ -1,0 +1,15 @@
+{"ad": "e08-taslak",
+ "aciklama": "Taslak faturalanan sayılmaz; taslak yazarken öbür taslaklar sayılır, fatura yazarken sayılmaz; taslak kaydedilince yer değiştirir",
+ "kural": ["K3.3", "K3.9"],
+ "olaylar": [
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M1"},
+  {"olay": "siparis_yaz", "bugun": "2026-10-01", "ad": "S1", "cari": "M1", "tarih": "2026-10-01", "satirlar": [{"satir": "1", "urun": "A", "miktar": "100", "birimFiyat": "120"}]},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "D1", "tur": "taslak", "siparis": "S1", "tarih": "2026-10-02", "satirlar": [{"satir": "1", "miktar": "30"}], "toplam": "3600.00", "bekle": {"siparis": {"S1": {"durum": "Açık", "1": ["100", "0", "30", "100"]}}, "sipariste": {"A": "100"}, "cari": {"M1": "0"}}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "F1", "siparis": "S1", "tarih": "2026-10-02", "satirlar": [{"satir": "1", "miktar": "60"}], "toplam": "7200.00", "bekle": {"siparis": {"S1": {"durum": "Kısmen Faturalandı", "1": ["100", "60", "30", "40"]}}}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "D2", "tur": "taslak", "siparis": "S1", "tarih": "2026-10-02", "satirlar": [{"satir": "1", "miktar": "10.001"}], "toplam": "1200.12", "bekle": {"sonuc": "red", "neden": "fazla_onayi"}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "D2", "tur": "taslak", "siparis": "S1", "tarih": "2026-10-02", "satirlar": [{"satir": "1", "miktar": "10"}], "toplam": "1200.00", "bekle": {"siparis": {"S1": {"1": ["100", "60", "40", "40"]}}}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-03", "ad": "F2", "siparis": "S1", "tarih": "2026-10-03", "satirlar": [{"satir": "1", "miktar": "40"}], "toplam": "4800.00", "bekle": {"siparis": {"S1": {"durum": "Tamamlandı", "1": ["100", "100", "40", "0"]}}, "cari": {"M1": "12000"}}},
+  {"olay": "taslagi_kaydet", "bugun": "2026-10-03", "fatura": "D1", "bekle": {"sonuc": "red", "neden": "fazla_onayi"}},
+  {"olay": "taslagi_kaydet", "bugun": "2026-10-03", "fatura": "D1", "onay": true, "bekle": {"siparis": {"S1": {"1": ["100", "130", "10", "0"]}}, "cari": {"M1": "15600"}, "fatura": {"D1": {"durum": "Fatura"}}}},
+  {"olay": "fatura_sil", "bugun": "2026-10-04", "fatura": "D2", "bekle": {"siparis": {"S1": {"1": ["100", "130", "0", "0"]}}}}
+ ]}

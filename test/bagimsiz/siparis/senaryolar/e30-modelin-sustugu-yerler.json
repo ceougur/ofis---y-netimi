@@ -1,0 +1,19 @@
+{"ad": "e30-modelin-sustugu-yerler",
+ "aciklama": "Girdinin söylemediği durumlar: model susar, dokunulan belge karşılaştırılmaz, komşusu karşılaştırılır (KARARLAR.md SORU listesi)",
+ "kural": ["SORU 4", "SORU 1", "SORU 9"],
+ "olaylar": [
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M1"},
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M2"},
+  {"olay": "siparis_yaz", "bugun": "2026-10-01", "ad": "S1", "cari": "M1", "tarih": "2026-10-01", "satirlar": [{"satir": "1", "urun": "A", "miktar": "10", "birimFiyat": "120"}]},
+  {"olay": "siparis_yaz", "bugun": "2026-10-01", "ad": "S2", "cari": "M1", "tarih": "2026-10-01", "satirlar": [{"satir": "1", "urun": "B", "miktar": "10", "birimFiyat": "120"}]},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "F1", "siparis": "S1", "tarih": "2026-10-02", "satirlar": [{"satir": "1", "miktar": "10"}], "toplam": "1200.00"},
+  {"olay": "siparis_duzenle", "bugun": "2026-10-02", "siparis": "S1", "satirlar": [{"satir": "1", "urun": "A", "miktar": "12", "birimFiyat": "120"}], "bekle": {"sonuc": "sus", "siparis": {"S1": {"durum": null}, "S2": {"durum": "Açık"}}, "sipariste": {"A": null, "B": "10"}, "cari": {"M1": "1200"}}},
+  {"olay": "teklif_yaz", "bugun": "2026-10-02", "ad": "T1", "cari": "M1", "tarih": "2026-10-02", "gecerlilik": null, "satirlar": [{"satir": "1", "urun": "C", "miktar": "1", "birimFiyat": "120"}]},
+  {"olay": "teklif_kabul", "bugun": "2026-10-02", "teklif": "T1", "siparis": "S3", "tarih": "2026-10-02"},
+  {"olay": "siparis_sil", "bugun": "2026-10-02", "siparis": "S3"},
+  {"olay": "teklif_sil", "bugun": "2026-10-02", "teklif": "T1", "bekle": {"sonuc": "sus", "teklif": {"T1": null}}},
+  {"olay": "borc", "bugun": "2026-10-03", "ad": "B1", "cari": "M2", "tarih": "2026-10-01", "vade": "2026-11-01", "tutar": "100.00"},
+  {"olay": "borc", "bugun": "2026-10-03", "ad": "B2", "cari": "M2", "tarih": "2026-10-01", "vade": "2026-11-01", "tutar": "100.00"},
+  {"olay": "tahsilat", "bugun": "2026-10-03", "ad": "P1", "cari": "M2", "tarih": "2026-10-03", "tutar": "150.00", "bekle": {"borc": {"B1": null, "B2": null}, "cari": {"M2": "50"}}},
+  {"olay": "tahsilat", "bugun": "2026-10-03", "ad": "P2", "cari": "M2", "tarih": "2026-10-03", "tutar": "50.00", "bekle": {"borc": {"B1": "0", "B2": "0"}, "cari": {"M2": "0"}}}
+ ]}

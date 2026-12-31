@@ -1063,7 +1063,7 @@ def denetle(senaryo, cikti):
                     s = d["siparisler"][ad].get("satirlar", {}).get(k)
                     esit("%s %s/%s" % (yer, ad, k), [_sayi(q) for q in x], s and [_sayi(s[a]) for a in ("miktar", "faturalanan", "taslakta", "kalan")])
         for ad, v in b.get("sipariste", {}).items():
-            esit("%s Siparişte %s" % (yer, ad), _sayi(v), _sayi(d["sipariste"].get(ad)))
+            esit("%s Siparişte %s" % (yer, ad), _sayi(v), _sayi(d["sipariste"].get(ad, "0")))
         for ad, v in b.get("cari", {}).items():
             esit("%s %s borç" % (yer, ad), _sayi(v), _sayi(d["cariler"][ad]["borc"]))
         for ad, v in b.get("avans", {}).items():

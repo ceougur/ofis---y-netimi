@@ -1,0 +1,14 @@
+{"ad": "e07-fazla-onayi",
+ "aciklama": "Onaysız fazla red; onaylı fazlada kalan 0, faturalanan olduğu gibi; bir satırın fazlası öbürünü kapatmaz; aynı satır iki kez toplanır; iki siparişin satırı tek faturada olmaz",
+ "kural": ["K3.2", "K3.9", "K3.12", "K4.1"],
+ "olaylar": [
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M1"},
+  {"olay": "siparis_yaz", "bugun": "2026-10-01", "ad": "S1", "cari": "M1", "tarih": "2026-10-01", "satirlar": [{"satir": "1", "urun": "A", "miktar": "10", "birimFiyat": "120"}, {"satir": "2", "urun": "B", "miktar": "5", "birimFiyat": "120"}]},
+  {"olay": "siparis_yaz", "bugun": "2026-10-01", "ad": "S2", "cari": "M1", "tarih": "2026-10-01", "satirlar": [{"satir": "1", "urun": "B", "miktar": "4", "birimFiyat": "120"}]},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "F1", "siparis": "S1", "tarih": "2026-10-02", "satirlar": [{"satir": "1", "miktar": "10.001"}], "toplam": "1200.12", "bekle": {"sonuc": "red", "neden": "fazla_onayi"}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "F1", "siparis": "S1", "tarih": "2026-10-02", "satirlar": [{"satir": "1", "miktar": "6"}, {"satir": "1", "miktar": "4.001"}], "toplam": "1200.12", "bekle": {"sonuc": "red", "neden": "fazla_onayi"}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "F1", "siparis": "S1", "tarih": "2026-10-02", "satirlar": [{"satir": "1", "miktar": "1"}, {"siparis": "S2", "satir": "1", "miktar": "1", "birimFiyat": "120"}], "toplam": "240.00", "bekle": {"sonuc": "red", "neden": "karisik_siparis"}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "F1", "siparis": "S1", "tarih": "2026-10-02", "satirlar": [{"satir": "1", "miktar": "12"}], "toplam": "1440.00", "onay": true, "bekle": {"siparis": {"S1": {"durum": "Kısmen Faturalandı", "1": ["10", "12", "0", "0"], "2": ["5", "0", "0", "5"]}}, "sipariste": {"A": "0", "B": "9"}}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-03", "ad": "F2", "siparis": "S1", "tarih": "2026-10-03", "satirlar": [{"satir": "2", "miktar": "2"}, {"satir": "2", "miktar": "3"}], "toplam": "600.00", "bekle": {"siparis": {"S1": {"durum": "Tamamlandı"}}, "sipariste": {"B": "4"}}},
+  {"olay": "fatura_iptal", "bugun": "2026-10-04", "fatura": "F1", "bekle": {"siparis": {"S1": {"durum": "Kısmen Faturalandı", "1": ["10", "0", "0", "10"]}}, "sipariste": {"A": "10"}}}
+ ]}

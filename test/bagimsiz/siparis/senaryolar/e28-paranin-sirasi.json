@@ -1,0 +1,22 @@
+{"ad": "e28-paranin-sirasi",
+ "aciklama": "Vade önce, eşitse eski belge; kapanmış borç sonraki tarihli borçla açılmaz; geriye dönük borç o tarihte varmış gibi; aynı gün borç önce sayılır",
+ "kural": ["K7.2", "K7.3"],
+ "olaylar": [
+  {"olay": "cari_ac", "bugun": "2026-10-15", "cari": "M1"},
+  {"olay": "cari_ac", "bugun": "2026-10-15", "cari": "M2"},
+  {"olay": "cari_ac", "bugun": "2026-10-15", "cari": "M3"},
+  {"olay": "borc", "bugun": "2026-10-15", "ad": "B1", "cari": "M1", "tarih": "2026-10-01", "vade": "2026-12-01", "tutar": "1000.00"},
+  {"olay": "tahsilat", "bugun": "2026-10-15", "ad": "P1", "cari": "M1", "tarih": "2026-10-05", "tutar": "1000.00"},
+  {"olay": "borc", "bugun": "2026-10-15", "ad": "B2", "cari": "M1", "tarih": "2026-10-10", "vade": "2026-10-20", "tutar": "500.00", "bekle": {"borc": {"B1": "0", "B2": "500"}}},
+  {"olay": "borc", "bugun": "2026-10-15", "ad": "B3", "cari": "M1", "tarih": "2026-10-02", "vade": "2026-10-03", "tutar": "700.00", "bekle": {"borc": {"B1": "700", "B2": "500", "B3": "0"}, "cari": {"M1": "1200"}}},
+  {"olay": "tahsilat", "bugun": "2026-10-15", "ad": "P2", "cari": "M1", "tarih": "2026-10-12", "tutar": "100.00", "bekle": {"borc": {"B1": "700", "B2": "400"}}},
+  {"olay": "borc", "bugun": "2026-10-15", "ad": "B5", "cari": "M2", "tarih": "2026-09-15", "vade": "2026-11-01", "tutar": "400.00"},
+  {"olay": "borc", "bugun": "2026-10-15", "ad": "B4", "cari": "M2", "tarih": "2026-09-01", "vade": "2026-11-01", "tutar": "400.00"},
+  {"olay": "tahsilat", "bugun": "2026-10-15", "ad": "P3", "cari": "M2", "tarih": "2026-10-01", "tutar": "500.00", "bekle": {"borc": {"B4": "0", "B5": "300"}}},
+  {"olay": "tahsilat", "bugun": "2026-10-15", "ad": "P4", "cari": "M3", "tarih": "2026-10-01", "tutar": "500.00", "bekle": {"avans": {"M3": "500"}}},
+  {"olay": "borc", "bugun": "2026-10-15", "ad": "B6", "cari": "M3", "tarih": "2026-10-01", "vade": "2026-12-01", "tutar": "300.00"},
+  {"olay": "borc", "bugun": "2026-10-15", "ad": "B7", "cari": "M3", "tarih": "2026-10-01", "vade": "2026-11-01", "tutar": "400.00", "bekle": {"borc": {"B6": "200", "B7": "0"}, "cari": {"M3": "200"}, "avans": {"M3": "0"}}},
+  {"olay": "tahsilat_degistir", "bugun": "2026-10-15", "tahsilat": "P4", "tutar": "450.00", "bekle": {"borc": {"B6": "250", "B7": "0"}, "cari": {"M3": "250"}}},
+  {"olay": "tahsilat_degistir", "bugun": "2026-10-15", "tahsilat": "P4", "tarih": "2026-09-30", "bekle": {"borc": {"B6": "250", "B7": "0"}}},
+  {"olay": "borc_sil", "bugun": "2026-10-15", "borc": "B7", "bekle": {"borc": {"B6": "0"}, "avans": {"M3": "150"}, "cari": {"M3": "-150"}}}
+ ]}
