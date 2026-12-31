@@ -90,6 +90,17 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
     if (lines.length && lines.every(line => line.remaining <= 0)) return "done";
     return lines.some(line => line.invoiced > 0) ? "partial" : "open";
   };
+  // S-258-72: düğmenin adı durum adının kuralından gelir; kapatılınca "İptal Edildi" olacak siparişte "Siparişi İptal Et".
+  const CLOSE_LABEL = { cancelled: "Siparişi İptal Et", closed: "Kalanı Kapat" };
+  const closeLabelOf = (lines, unreadable = "") => CLOSE_LABEL[orderState({ status: "closed" }, lines, unreadable)];
+  /** Siparişleri kapatmanın yolu, düğmenin o siparişlerde yazan adıyla. lines: satır → kalan bilgisi (orderRemaining().lines); rows: { id, docId }. */
+  function closeHint(rows, left) {
+    const byDoc = new Map();
+    for (const row of rows) byDoc.set(row.docId, [...(byDoc.get(row.docId) || []), left.lines.get(row.id)]);
+    const labels = new Set([...byDoc.values()].map(lines => closeLabelOf(lines, left.unreadable)));
+    if (labels.size > 1) return `${CLOSE_LABEL.cancelled}'e (bir kısmı faturalanan siparişte ${CLOSE_LABEL.closed}'a) basın`;
+    return labels.has(CLOSE_LABEL.cancelled) ? `${CLOSE_LABEL.cancelled}'e basın` : `${CLOSE_LABEL.closed}'a basın`;
+  }
   const archiveText = year =>
     `Kalan miktar hesaplanamıyor: ${year} arşivi açılamadı (dosya bulunamadı ya da bozuk); o yıl kesilen faturalar sayılamıyor. Yönetici Yönetim › Yedekler › Devir Yedekleri'nden ${year} arşivini geri yüklemeli.`;
   const unknownRemaining = year => new HttpError(409, `${archiveText(year)} Hiçbir kayıt değişmedi.`, { code: "order-remaining-unknown", year });
@@ -107,6 +118,7 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
     const blocks = { edit: "", delete: "", accept: "", invoice: "" };
     let state;
     let remainingError = "";
+    let closeLabel = "";
     let linked = { invoices: [] };
     let source = null;
     let order = null;
@@ -115,6 +127,7 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
       const left = orderRemaining(lines.map(line => line.id));
       const values = [...left.lines.values()];
       state = orderState(row, values, left.unreadable);
+      closeLabel = closeLabelOf(values, left.unreadable);
       remainingError = left.unreadable ? archiveText(left.unreadable) : "";
       lines = lines.map(line => {
         const { invoiced, draft, remaining, over } = left.lines.get(line.id);
@@ -170,6 +183,7 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
       order,
       invoices: linked.invoices.map(invoice => ({ ...invoice, statusLabel: INVOICE_STATUS[invoice.status] || invoice.status })),
       remainingError,
+      closeLabel,
       notices,
       closedAt: row.closedAt,
       closedBy: personName(row.closedBy),
@@ -734,7 +748,7 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
 
   // ---------- Öbür modüller ----------
   /** Cari / ürün silmenin engeli (kural 16): açık teklif ve sipariş. Dönüş: null ya da { message, numbers }. */
-  const openDocs = (sql, ...args) => store.all(`SELECT d.kind, d.number FROM trade_docs d WHERE d.deleted_at IS NULL AND d.status = 'open' AND ${sql} ORDER BY d.kind, d.year, d.seq`, ...args);
+  const openDocs = (sql, ...args) => store.all(`SELECT d.id, d.kind, d.number FROM trade_docs d WHERE d.deleted_at IS NULL AND d.status = 'open' AND ${sql} ORDER BY d.kind, d.year, d.seq`, ...args);
   function accountBlock(accountId) {
     // Süresi dolmuş teklif engel değildir (durumu okurken hesaplanır; veri tabanında 'open' durur).
     const rows = openDocs("d.account_id = ? AND d.account_id <> '' AND (d.kind = 'order' OR d.valid_until = '' OR d.valid_until >= ?)", accountId, today());
@@ -742,14 +756,19 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
     const offers = rows.filter(row => row.kind === "offer").length;
     const what = offers === rows.length ? "teklifi" : offers ? "teklifi ve siparişi" : "siparişi";
     const numbers = rows.map(row => row.number);
-    return { message: `Bu carinin açık ${what} var (${listText(numbers)}); cari silinmez. ${offers ? "Teklifi Reddedildi olarak işaretleyin ya da silin." : ""}${offers && offers < rows.length ? " " : ""}${offers < rows.length ? "Siparişte Kalanı Kapat'a basın ya da siparişi silin." : ""}`, numbers };
+    const lines = store.all("SELECT id, doc_id AS docId FROM trade_doc_lines WHERE doc_id IN (SELECT value FROM json_each(?))", JSON.stringify(rows.filter(row => row.kind === "order").map(row => row.id)));
+    return { message: `Bu carinin açık ${what} var (${listText(numbers)}); cari silinmez. ${offers ? "Teklifi Reddedildi olarak işaretleyin ya da silin." : ""}${offers && offers < rows.length ? " " : ""}${offers < rows.length ? `Siparişte ${closeHint(lines, orderRemaining(lines.map(line => line.id)))} ya da siparişi silin.` : ""}`, numbers };
   }
   function itemBlock(item) {
-    const lines = store.all("SELECT l.id, d.number FROM trade_doc_lines l JOIN trade_docs d ON d.id = l.doc_id WHERE l.item_id = ? AND l.item_id <> '' AND d.kind = 'order' AND d.status = 'open' AND d.deleted_at IS NULL ORDER BY d.year, d.seq", item.id);
+    const lines = store.all("SELECT l.id, d.id AS docId, d.number FROM trade_doc_lines l JOIN trade_docs d ON d.id = l.doc_id WHERE l.item_id = ? AND l.item_id <> '' AND d.kind = 'order' AND d.status = 'open' AND d.deleted_at IS NULL ORDER BY d.year, d.seq", item.id);
     if (!lines.length) return null;
     const left = orderRemaining(lines.map(line => line.id));
-    const numbers = [...new Set(lines.filter(line => left.unreadable || left.lines.get(line.id).remaining > 0).map(line => line.number))];
-    return numbers.length ? { message: `“${item.name}” açık siparişte (${listText(numbers)}); ürün silinmez. Önce siparişi faturalayın, Kalanı Kapat'a basın ya da satırı siparişten çıkarın.`, numbers } : null;
+    const open = lines.filter(line => left.unreadable || left.lines.get(line.id).remaining > 0);
+    if (!open.length) return null;
+    const numbers = [...new Set(open.map(line => line.number))];
+    // Düğmenin adı siparişin BÜTÜN satırlarına bakar: ürünün kendi satırı faturalanmamış olsa da başka satırı faturalanmış olabilir.
+    const all = store.all("SELECT id, doc_id AS docId FROM trade_doc_lines WHERE doc_id IN (SELECT value FROM json_each(?))", JSON.stringify([...new Set(open.map(line => line.docId))]));
+    return { message: `“${item.name}” açık siparişte (${listText(numbers)}); ürün silinmez. Önce siparişi faturalayın, ${closeHint(all, orderRemaining(all.map(line => line.id)))} ya da satırı siparişten çıkarın.`, numbers };
   }
   // Silinenler (routes/trash.mjs).
   const deletedList = () =>

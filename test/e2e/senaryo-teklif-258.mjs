@@ -431,12 +431,25 @@ try {
     await shot("10a-tahsilat");
     await page.click(`${UST} form [data-cancel]`);
     await page.waitForTimeout(300);
+    // S-258-72: hiç faturası olmayan siparişte düğme ve onay penceresi "Siparişi İptal Et".
+    esit(await o.metin(`${T} [data-act="close"]`), "Siparişi İptal Et", "faturasız siparişte düğmenin adı");
     await tikla('[data-act="close"]');
+    await page.waitForSelector(`${UST} [data-answer="yes"]`);
+    esit([await o.metin(`${UST} .hof-modal-title`), await o.metin(`${UST} [data-answer="yes"]`)], ["Siparişi İptal Et", "Siparişi İptal Et"], "onay penceresi düğmenin adını taşır");
     await page.click(`${UST} [data-answer="yes"]`);
     await page.waitForFunction(sel => /İptal Edildi/.test(document.querySelector(sel)?.textContent || ""), `${T} .hof-plan-title`);
     await shot("10b-kapatildi");
     await tikla('[data-act="open"]');
     await page.waitForFunction(sel => /Açık/.test(document.querySelector(sel)?.textContent || ""), `${T} .hof-plan-title`);
+    // Bir kısmı faturalanmışsa "Kalanı Kapat" kalır (bağ burada veri tabanına elle konur; ekrandan faturalama senaryo-siparis-fatura-258'de).
+    const kesin = await must("fatura", api.post(`${W}/invoices`, { kind: "sale", profile: "KAGIT", accountId: veli1, issueDate: "2026-11-05", status: "issued", lines: [{ name: "Dolap", unit: "Adet", qty: 1, unitPrice: 500, vatRate: 20 }] }));
+    store.run("UPDATE invoice_lines SET order_line_id = ? WHERE invoice_id = ?", siparis.lines[0].id, kesin.id);
+    await kartAc(siparis.id);
+    esit(await o.metin(`${T} [data-act="close"]`), "Kalanı Kapat", "kısmen faturalı siparişte düğmenin adı");
+    await tikla('[data-act="close"]');
+    await page.waitForSelector(`${UST} [data-answer="yes"]`);
+    ok((await o.metin(`${UST} .hof-modal-title`)) === "Kalanı Kapat", "onay penceresi: Kalanı Kapat");
+    await page.click(`${UST} [data-answer="no"]`);
     const once = sayi("trade_docs");
     await tikla('[data-act="copy"]');
     await page.waitForSelector(`${T} [data-act="save"]`);

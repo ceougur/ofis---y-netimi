@@ -926,6 +926,8 @@
     setMode("card");
     renderCard();
   }
+  // S-258-72: hiç faturası olmayan siparişte düğme "Siparişi İptal Et"; adı sunucu verir (durum adının kuralı), işleyiş aynıdır.
+  const cancels = doc => doc.closeLabel === "Siparişi İptal Et";
   const pdfUrl = doc => `${API}/${encodeURIComponent(doc.id)}/belge.pdf`;
   // Faturaya dönüştürme fatura ekranının işidir (HOF.invoices.fromOrder); yoksa düğme pasif kalır ve nedeni yazar.
   const fromOrder = () => HOF.invoices?.fromOrder;
@@ -955,7 +957,7 @@
       const why = invoiceWhy(doc);
       if (manage && ["open", "partial", "unknown"].includes(doc.state)) steps.push(button("invoice", "Faturaya Dönüştür", { ghost: false, off: Boolean(why) || !canDo(doc, "invoice"), tip: why }));
       if (manage && HOF.can("accounts.collect") && doc.accountId && !doc.accountDeleted) steps.push(button("collect", "+ Tahsilat", { tip: "Kapora ya da ödeme cariye yazılır" }));
-      if (canDo(doc, "close")) steps.push(button("close", "Kalanı Kapat", { tip: "Gitmeyecek miktar için sipariş kapatılır" }));
+      if (canDo(doc, "close")) steps.push(button("close", esc(doc.closeLabel), { tip: cancels(doc) ? "Sipariş iptal edilir; Yeniden Aç ile geri alınır" : "Gitmeyecek miktar için sipariş kapatılır" }));
       if (canDo(doc, "open")) steps.push(button("open", "Yeniden Aç"));
     }
     const edits = manage ? [button("edit", "Düzenle", { off: !canDo(doc, "edit"), tip: blocks.edit }), button("copy", "Kopyala", { tip: `Aynı kalemlerle yeni ${name.one.toLocaleLowerCase("tr-TR")}` }), button("delete", "Sil", { danger: true, off: !canDo(doc, "delete"), tip: blocks.delete })] : [];
@@ -1054,8 +1056,9 @@
     if (act === "reject") return post(doc, "reject", `${number} reddedildi olarak işaretlendi.`);
     if (act === "reopen") return post(doc, "reopen", `${number} için ret geri alındı.`);
     if (act === "close") {
-      if (!(await HOF.confirm({ title: "Kalanı Kapat", message: `${number} siparişinin faturalanmamış miktarı kapatılacak; Yeniden Aç ile geri alınır. Alınan kapora müşterinin alacağı olarak durur.`, confirmLabel: "Kalanı Kapat", safeFocus: true }))) return;
-      return post(doc, "close", `${number} kapatıldı.`);
+      const what = cancels(doc) ? `${number} siparişi iptal edilecek` : `${number} siparişinin faturalanmamış miktarı kapatılacak`;
+      if (!(await HOF.confirm({ title: doc.closeLabel, message: `${what}; Yeniden Aç ile geri alınır. Alınan kapora müşterinin alacağı olarak durur.`, confirmLabel: doc.closeLabel, safeFocus: true }))) return;
+      return post(doc, "close", cancels(doc) ? `${number} iptal edildi.` : `${number} kapatıldı.`);
     }
     if (act === "open") return post(doc, "open", `${number} yeniden açıldı.`);
     if (act === "collect") return HOF.accounts?.collect(doc.accountId, { note: `${number} siparişi için kapora` });
