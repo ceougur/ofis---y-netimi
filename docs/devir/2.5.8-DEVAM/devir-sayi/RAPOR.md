@@ -33,17 +33,17 @@ v2.5.7 koduyla devredilmiş dosya yeni kodla açıldı (iki seçenek; Mutabakat 
 | aynı test A19 | 100: ret (sınır 73,55) → kabul (sınır 123,55) | S-258-11 = A; bkz. §7 (2) |
 | mutabakat/motor.mjs modeli | aynı günün önceki tahsilatı şüpheliden düşmez | S-258-11 = A |
 
-KÂHİN (değiştirilmedi): @@KAHIN@@
+KÂHİN (değiştirilmedi): kahin-defter 187 denetim, 0 fark. kahin-cari 43.038 / 43.055: 17 fark, hepsi d62'nin A12, A15, A16 hücreleri (`a12d2`, `a15d2`, `a16d2`: doubtful-closed → kabul; bakiye 423,55 → 373,55 ve ona bağlı kalan / takvim / projeksiyon / Vade Takip satırları), S-258-11. CI'nin kahin-cari adımı bakıma kadar KIRMIZI kalır. muhasebe-surucu (şüphelili senaryolar, UTC): S-258-13 → s27, s50, s204a, s232 C1'in `ekstre_toplam / satirlar / aciklama`'sı (Borç / Alacak Toplamı satırları kalkar, yalnız açık kalem); S-258-11 → s52 (10.10: 500 tahsilat, sonra 2.000 şüpheli: 128 2.100 → 2.600, 120 13.000 → 12.500). @@RAST@@
 
 ## 5. Kırmızılar, mutasyon, rastgele
-- Eski kodda kırmızı, nedeni okundu: devir-toplamlar-258 (6100/3750 ↔ 3600/1250; 1200/0 ↔ 700/500), banka-230-supheli-ayni-gun (300 ↔ 400), devir-gecmis-255 P26 ("geçmiş satırı 0 ↔ 5"), devir-gecmis-rastgele-255 Sadece Bakiyeyi Aktar tohum 1 (19 sayı farkı), guncelleme-217 ("kurulum | aç, devri uygula"), supheli-kart-bag-devir-258 ("program hatasıdır"), guncelleme-hazir (n): @@HAZIR@@.
+- Eski kodda kırmızı, nedeni okundu: devir-toplamlar-258 (6100/3750 ↔ 3600/1250; 1200/0 ↔ 700/500), banka-230-supheli-ayni-gun (300 ↔ 400), devir-gecmis-255 P26 ("geçmiş satırı 0 ↔ 5"), devir-gecmis-rastgele-255 Sadece Bakiyeyi Aktar tohum 1 (19 sayı farkı), guncelleme-217 ("kurulum | aç, devri uygula"), supheli-kart-bag-devir-258 ("program hatasıdır"), guncelleme-hazir (n): açılışta yalnız "app/9.0.1", 9.0.0 hiç açılmadı.
 - Mutasyon 16: hepsi yakalandı (ET-03 4, ET-01 3, ET-19 3, ET-56 4, ET-55 1, ayrıca eşdeğer çıkan 1'in yerine konan 1). İki mutant ilk koşuda yaşadı; hücre eklendi, yeniden koşuldu, kırmızı.
 - Rastgele dizi (80 cari × 2 seçenek, şüpheli / Değersiz / tahsilat / çıkar): toplam farkı 72 → 3, Tahsil Edilen / Değersiz farkı 14 + 14 → 0, BOZULAN 0. Bakiye, gecikmiş, kalan, yanıt kodu farkı iki kodda da 0. Kalan 3 cari eski kodda da aynı sayıyı veriyor (§6 sınır 1).
 - devir-gecmis-rastgele-255 iki seçenekle TAM: 16 / 16 (724 sn). Kalıcı testte Sadece Bakiyeyi Aktar 3 tohum.
 - Mutabakat motoru: 1.500 işlem × 6 tohum yeşil ama aynı gün sırası hiç oluşmadı; şüphelisi yoğunlaştırılmış kopyada (800 işlem, tohum 1) 3 kez oluştu: yeni model yeşil, eski model kırmızı (128: 76,02 ↔ 0).
 
 ## 6. DENENEN / DENENMEYEN / BİLİNEN SINIRLAR
-DENENEN: @@DENENEN@@
+DENENEN: her adımın kabul ve komşu testleri (UTC): devir-d3 (bag, uzman, tarih, stok, ileti, ileti-tum, supheli, plan), d4a (1, 3, 5, 6, 9, 10, 11), d4b1 (uygula, durma, sinif), d4b2, d4c1, d4c4, ktb-tur11, cek-taksit-255, p5-ikinci-devir-253, ikinci-yil-257, d1-supheli-fatura-254, d2-bakim; bütün banka-230-supheli*, supheli-230/240/250/251*, degersiz-*; donmus-defter, defter-kaynak-iz, kta2, soz-dogru-yol; mutabakat testleri (9), guvenilirlik-221 (5), ders 58 tarayıcıları (5): kırmızı 0. TZ=Europe/Istanbul: 14 para testi yeşil. Görevdeki "devir-d4b1-ileti" adında dosya yok; öbür ileti testleri koşuldu.
 DENENMEYEN: tam `npm test`, e2e yığını, 100 binlik ölçüm (devir-d3-hacim dahil; hazır büyük veri ve özel kilit ister), Windows (ET-56 ve guncelleme-hazir için CI'de iki yeşil ana oturumda), Devri Yenile'nin Bitir'i ET-55 nedeniyle durursa çare (yalnız devrin kendi iletisi değişti).
 SINIRLAR: (1) Borcunun tamamı şüphelide olan caride özet satır yazılmaz (M12, önceden de böyle): bakiye doğru, Borç / Alacak toplamı geçen yılı içermez. (2) Şüpheli kaydı iptal edilince tahsilattaki işaret kalır. (3) Bir kısmı eski şüpheli kaydı kapatmış ödemenin artanı işaretlenmez. (4) 2.5.7'den 2.5.8'e geçişte ET-56 önlemi yok (eski servis yöneticisi çalışıyor).
 

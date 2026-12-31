@@ -161,9 +161,9 @@ describe("Otomatik güncelleme: arka planda indir, sonraki açılışta kur (ger
       });
       await waitFor(async () => (await next.appVersion()) === "9.0.1", { timeoutMs: 90_000, interval: 300, message: "devirden sonra 9.0.1 kurulmadı" });
       assert.deepEqual(appStarts(next.bootLog()), ["app/9.0.0", "app/9.0.1"], "önce çalışan sürüm, sonra yenisi");
-      const log = next.bootLog();
-      const applied = log.indexOf("Yedekten geri yüklendi");
-      assert.ok(applied > 0 && applied < log.search(/Uygulama başlatılıyor \(app[\\/]9\.0\.1/), "hazırlık güncellemeden önce uygulandı");
+      // Yedek adları an taşır: hazırlığın uygulanma yedeği, güncelleme öncesi yedekten eskidir.
+      const [uygulama, guncelleme] = ["geri-yukleme-oncesi", "guncelleme-oncesi-9-0-0"].map(ad => readdirSync(dir).find(file => file.includes(ad)));
+      assert.ok(uygulama && guncelleme && uygulama.slice(0, uygulama.indexOf("-geri")) < guncelleme.slice(0, guncelleme.indexOf("-guncelleme")), `hazırlık güncellemeden önce uygulandı: ${uygulama} · ${guncelleme}`);
       assert.ok(!existsSync(path.join(root, "data", "geri-yukleme.json")), "işaret kalmadı");
       assert.deepEqual(counts(root), before, "yedekteki sayılar geri geldi");
     });
