@@ -555,6 +555,31 @@ try {
     await open("cash", "Kasa", async () => {
       await form('[data-add="in"]', "Kasaya Tahsilat Ekle");
     });
+    // 2.5.8 Teklif ve Sipariş: Fatura penceresinin üstündeki iki liste ve formları; kaydedilmiş teklif, kabul penceresi, sipariş kartı.
+    await admin.click('#hof-sidecard [data-action="invoices"]');
+    await admin.waitForSelector(".hof-invoices-modal [data-offer-tab]", { timeout: 15000 });
+    const teklif = await call(admin, "/api/workspace/offers", { kind: "offer", party: { name: "Gezinti Müşterisi", phone: "0532 000 00 01" }, lines: [{ name: "Dolap", unit: "Adet", qty: 1, unitPrice: 100, vatRate: 20 }] });
+    ok(teklif.data?.id, "gezinti için teklif");
+    for (const [tur, ad] of [["offer", "Teklifler"], ["order", "Siparişler"]]) {
+      await admin.click(`${modal} [data-offer-tab="${tur}"]`);
+      await admin.waitForSelector(".hof-offers-modal .hof-offer-table", { timeout: 15000 });
+      await auditLabels(admin, `Fatura › ${ad}`);
+      await admin.click('.hof-offers-modal [data-act="new"]');
+      await admin.waitForSelector(".hof-offers-modal [data-lines] tr");
+      await auditLabels(admin, `Fatura › ${ad} › yeni form`);
+      await admin.click('.hof-offers-modal [data-act="cancel-form"]');
+      await admin.waitForSelector(".hof-offers-modal .hof-offer-table");
+    }
+    await admin.evaluate(id => void window.HOF.offers.open({ id }), teklif.data.id);
+    await admin.waitForSelector(".hof-offers-modal .hof-offer-doc-lines");
+    await auditLabels(admin, "Fatura › Teklif kartı");
+    await admin.click('.hof-offers-modal [data-act="accept"]');
+    await admin.waitForSelector(".hof-offer-accept");
+    await auditLabels(admin, "Fatura › Teklif Kabul Edildi");
+    await admin.click('.hof-offer-accept button[type="submit"]');
+    await admin.waitForFunction(() => /Sipariş SIP/.test(document.querySelector(".hof-offers-modal .hof-plan-title")?.textContent || ""));
+    await auditLabels(admin, "Fatura › Sipariş kartı");
+    await closeTop(admin);
     // v2.1.0 Banka (plan §8.12): ilk açılışta Kurulum Sihirbazı, sonra sekmeler (Hareketler ve Planlı İşlemler dahil), Gelişmiş Ayarlar ve hesap formu.
     await open("bank", "Banka · Kurulum Sihirbazı", async () => {
       if (await admin.$(".hof-bank-wiz-modal")) await closeTop(admin);
