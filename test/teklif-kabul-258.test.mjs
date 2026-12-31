@@ -45,16 +45,20 @@ describe("cari adayları", () => {
   });
   it("telefon kutusunda iki numara: carinin ya da teklifin herhangi bir numarası tutarsa cari önerilir, ikinci cari açılmaz", async () => {
     const kart = {};
-    for (const [ad, phone] of [["Cep ve Sabit", "0533 444 55 66 / 0216 111 22 44"], ["Sabit Önce", "0216 222 33 44 - 0534 555 66 77"], ["Notlu", "0535 666 77 88 (eşi)"], ["Yurt Dışı", "+49 1512 3456789 (2)"]]) kart[ad] = (await k.cari(ad, { phone })).id;
+    for (const [ad, phone] of [["Cep ve Sabit", "0500 111 22 41 / 0216 111 22 44"], ["Sabit Önce", "0216 111 33 44 - 0500 111 22 42"], ["Notlu", "0500 111 22 43 (eşi)"], ["Yurt Dışı", "+49 1512 3456789 (2)"], ["Alan Kodu Ayrı", "(0216) - 111 55 02"], ["Bitişik", "0500/1112245"]]) kart[ad] = (await k.cari(ad, { phone })).id;
     const oner = async phone => {
       const t = await k.teklif({ party: { name: `Yeni Firma ${phone}`, phone } });
       const r = await k.admin.post(`${T}/${t.id}/accept`, { updatedAt: t.updatedAt });
       return r.status === 409 ? r.data.candidates.map(item => [item.name, item.reasons.join("+")]) : r.status;
     };
-    for (const [phone, ad] of [["0533 444 55 66", "Cep ve Sabit"], ["+90 216 111 22 44", "Cep ve Sabit"], ["05345556677", "Sabit Önce"], ["0216 999 88 77 / 0535 666 77 88", "Notlu"], ["+49 1512 3456789", "Yurt Dışı"], ["0049 1512 3456789-12", "Yurt Dışı"]])
+    for (const [phone, ad] of [
+      ["0500 111 22 41", "Cep ve Sabit"], ["+90 216 111 22 44", "Cep ve Sabit"], ["05001112242", "Sabit Önce"], ["0216 111 88 77 / 0500 111 22 43", "Notlu"], ["+49 1512 3456789", "Yurt Dışı"], ["0049 1512 3456789-12", "Yurt Dışı"], ["+49 1512 3456789 dahili 12", "Yurt Dışı"],
+      // Aynı numaranın öbür yazılışları: alan kodundan sonra "/" ya da " - ", sondaki dahili / ek, "+90 0…", yalnız boşlukla ayrılmış iki numara.
+      ["0500/111 22 41", "Cep ve Sabit"], ["0500 - 111 22 43", "Notlu"], ["0216/111 55 02", "Alan Kodu Ayrı"], ["0216 111 55 02 dahili 12", "Alan Kodu Ayrı"], ["0500 111 22 45 (2)", "Bitişik"], ["0500 111 22 45-12", "Bitişik"], ["+90 0500 111 22 45", "Bitişik"], ["0216 111 88 77 0500 111 22 45", "Bitişik"],
+    ])
       assert.deepEqual(await oner(phone), [[ad, "phone"]], phone);
-    // Hiçbir numarası tutmayan firmaya yeni cari açılır; altı haneli yazı numara sayılmaz.
-    for (const phone of ["0533 444 55 67", "111 222"]) assert.equal(await oner(phone), 200, phone);
+    // Hiçbir numarası tutmayan firmaya yeni cari açılır: son yedi hanesi aynı olan başka şehrin numarası, on hanesi Türk cebine benzeyen yurt dışı numara önerilmez; altı haneli yazı numara sayılmaz.
+    for (const phone of ["0500 111 22 47", "0312 / 111 55 02", "0501 - 111 22 43", "+50 0111 2241", "111 222"]) assert.equal(await oner(phone), 200, phone);
   });
 
   it("11111111111 (kimliği bilinmeyen alıcı) eşleşmeye girmez", async () => {

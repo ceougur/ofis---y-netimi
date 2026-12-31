@@ -807,6 +807,26 @@ try {
     await page.click(`${UST} .hof-offer-accept button[type="submit"]`);
     await bildirim("siparişi açıldı");
     esit([store.get("SELECT account_id AS cari FROM trade_docs WHERE source_id = ?", teklif.id).cari === musteri, kayitlar()], [true, [once[0] + 1, once[1]]], "seçilen cariye tek sipariş, yeni cari yok");
+    // Önerilen müşteri işaretliyken kutuya başka carinin adı yazılır, listeden seçilmez.
+    const baska = await o.cari("Başka Müşteri", "customer");
+    const onerili = await teklifYaz({ party: { name: "Kabul Müşterisi" }, lines: satirlar });
+    once = kayitlar();
+    await kabulAc(onerili.id);
+    await page.click(`${UST} .hof-offer-accept button[type="submit"]`);
+    await page.waitForSelector(`${UST} [name="candidate"]`);
+    await page.click(`${UST} [name="candidate"][value="${musteri}"]`);
+    await page.click(`${UST} [data-acc-query]`);
+    await o.yaz("Başka Müşteri");
+    await page.waitForSelector(`${UST} .hof-case-picker-list li[data-id="${baska}"]`);
+    esit([await kabulHatasi(), kayitlar()], ["“Başka Müşteri” listeden seçilmedi. Cariyi listeden seçin; yukarıdaki işaretli seçenek geçerliyse kutuyu boşaltın.", once], "işaretli müşteri varken yazılan cari yok sayılmaz");
+    await shot("18c-isaretli-ve-yazili");
+    await page.click(`${UST} [data-acc-query]`);
+    await page.keyboard.press("Control+A");
+    await page.keyboard.press("Backspace");
+    await bildirimSil();
+    await page.click(`${UST} .hof-offer-accept button[type="submit"]`);
+    await bildirim("siparişi açıldı");
+    esit([store.get("SELECT account_id AS cari FROM trade_docs WHERE source_id = ?", onerili.id).cari === musteri, kayitlar()], [true, [once[0] + 1, once[1]]], "kutu boşaltılınca işaretli müşteriye yazılır");
     // Formda Cariden Seç açıkken yazılıp seçilmemiş ad: neden ve yol söylenir.
     await yeniForm("");
     await tikla('[data-by="1"]');

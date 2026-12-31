@@ -1183,7 +1183,7 @@
       if (!form.elements.orderDate.value) return refuse("Sipariş Tarihi'ni yazın.", form.elements.orderDate);
       const blank = [...form.querySelectorAll("[data-qty]")].find(input => !input.value.trim());
       if (blank) return refuse(`“${doc.lines[Number(blank.dataset.qty)].name}” için kabul edilen miktarı yazın; siparişe girmeyecekse 0 yazın.`, blank);
-      if (typedAccount() && !state.choice) return refuse(`“${typedAccount()}” listeden seçilmedi. Cariyi listeden seçin; yeni cari açılacaksa kutuyu boşaltın.`, form.querySelector("[data-acc-query]"));
+      if (typedAccount()) return refuse(`“${typedAccount()}” listeden seçilmedi. Cariyi listeden seçin; ${state.choice ? "yukarıdaki işaretli seçenek geçerliyse" : "yeni cari açılacaksa"} kutuyu boşaltın.`, form.querySelector("[data-acc-query]"));
       error.textContent = "";
       if (state.candidates.length && !state.choice && !state.account) {
         error.textContent = state.canCreate ? "Listeden müşteriyi seçin ya da Yeni Cari Aç'ı işaretleyin." : "Listeden müşteriyi seçin.";
