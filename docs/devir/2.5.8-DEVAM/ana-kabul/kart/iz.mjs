@@ -20,6 +20,7 @@ for (const [i, adim] of dizi.split(";").entries()) {
     const kalan = b.t - tak.reduce((q, [, t]) => q + t, 0); for (const [v, t] of kim === "T" && kalan > 0 ? [...tak, [b.v, kalan]] : tak) { const r2 = await api.post(w(`plans/${r.data.id}/items`), { dueDate: gun(v), amount: String(t) }); if (r2.status !== 200) console.log("TAKSİT RED", r2.status, r2.data?.error); } }
   else if (a === "in") H.push((await entry("in", x)).entryId);
   else if (a === "alacak") await entry("credit", x);
+  else if (a === "karttan") { const r = await api.post(w(`plans/${K[Number(y) - 1].id}/entries`), { kind: "in", amount: String(x), method: "cash", date: d, similarOk: true, cashForce: true }); if (r.status !== 200) console.log("RED karttan", r.status, r.data?.error); }
   else if (a === "stokiade") { const r = await api.post(w(`stock/${urun}/moves`), { kind: "in", reason: "return", qty: String(Number(x) / 10), unitPrice: "10", pay: "account", accountId: C, date: d }); if (r.status !== 200) console.log("RED", r.status, r.data?.error); M.push(r.data.moveId); }
   else if (a === "stoksil") { const r = await api.del(w(`stock/${urun}/moves/${M[Number(x) - 1]}?cashForce=1&force=1`)); if (r.status !== 200) console.log("RED", r.status, r.data?.error); }
   else if (a === "borcsil") { const r = await api.del(w(`accounts/${C}/entries/${B[Number(x) - 1].id}?cashForce=1`)); if (r.status !== 200) console.log("RED", r.status, r.data?.error); }
