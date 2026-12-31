@@ -1,0 +1,8 @@
+$ python3 -I karsilastir.py --tohum 1-5 --dizi 1000 --islem 60 --kucult (taban 338e41cf5)
+tohum 1: 1000 dizi, 76681 olay, fark 0
+tohum 2: 1000 dizi, 76674 olay, fark 0
+tohum 3: 1000 dizi, 76778 olay, fark 0
+tohum 4: 1000 dizi, 76604 olay, fark 0
+tohum 5: 1000 dizi, 76392 olay, fark 0
+{'dizi': 5000, 'üreticinin almadığı deneme': 395, 'alınmadı: iadeli carinin faturasına para sayılmış mı (kapsam dışı)': 188, 'olay': 383129, 'sonuc kabul': 294800, 'karşılaştırılan değer': 37511738, 'sonuc red': 88329, 'susulan bölüm: iade kapora kapsamının dışında': 38854, 'null ilk model': 358173, 'susulan bölüm: yenileme çalışması sürüyor': 41707, 'alınmadı: teklifi sonradan reddedilmiş ya da silinmiş siparişi geri yükleme (SORU 2)': 150, 'alınmadı: bütün satırları siparişten kopmuş fatura sonradan taksitlenirken seçimin geliş hâli (SORU 4)': 35, 'alınmadı: siparişin carisi değiştikten sonra silinmiş faturasını geri yükleme (SORU 1)': 22}
+çıkış 0

@@ -94,6 +94,11 @@ B4 e45. Yakalanmayan yanlışlar: y04, y18, y21 e50 · y09 e36 · y12 e44.
 3. §2, N1: Siparişi silinmiş teklif reddedildi, sonra ret geri alındı. Durumu "Kabul Edildi, Siparişi Yok" mu, "Bekliyor" / "Süresi Doldu" mu görünür? (Yalnız görünen ad; işlemleri iki okumada da aynı ve karşılaştırılıyor.)
 4. N17: Siparişten kesilmiş ama bütün satırları siparişten kopmuş taksitsiz fatura sonradan taksitlenirse "Önce Avansı Düş" işaretli mi gelir?
 
+### Susulan sayımı (31.12.2026; 5 tohum × 1.000 dizi, 383.129 olay; ham: `docs/devir/2.5.8-DEVAM/teklif-kahin/duzeltme-*.txt`)
+- Dizide `sus` olayı 0. Diziye alınmayan deneme 395 (önce 9.072): iadeli cari (kapsam dışı) 188 · SORU 2 150 · SORU 4 35 · SORU 1 22.
+- `null` değer 358.173 (önce 555.635). Nedeni 1.000 dizide ayrıca sayıldı: 64.892'si iadeli cari M3, 45'i SORU 3; M1, M2 ve Y… carilerinde 0. Yenileme aralığında durum 41.707 kez okunmadı.
+- İki model bu turda aynı elden güncellendi (hesap yolları ayrı): fark 0, kuralın iki yerde aynı OKUNDUĞUNU değil iki yazımın tuttuğunu gösterir. Okumanın kanıtı girdinin örnekleri ve elle senaryolardır.
+
 ## Kapsam dışı (girdi)
 Kalemden toplama kuruş hesabı (G12); iade, değersiz alacak, çek / senet, karttan alınan tahsilat, taksitleri elle değiştirilmiş kart (G49): iade girilen carinin borcu ve taksitleri `null` olur, siparişi karşılaştırılır;
 böyle carinin faturasına para sayılıp sayılmadığı da bilinmez, sonradan taksitleme üretilmez (N17). Yenilemede bağlı satırın miktarını artırma (N10). Kartın ilk vadesinin kartın gününden önce olması (N13 yalnız fatura ve borç der).
