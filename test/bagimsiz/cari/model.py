@@ -6290,6 +6290,9 @@ class Model:
                 for ad, x in tk.items():
                     tum[ad] = tum.get(ad, 0) + x
             ham = {ad: (self.hareketler.get(ad) or self.faturalar.get(ad) or self.kapaticilar.get(ad) or {}).get("tutar") for ad, k in t["kalemler"].items() if k["tur"] == "n" and not k.get("kart")}
+            for i_ in self.faturalar.values():
+                if i_["tur"] == "iade" and i_["durum"] == "kesildi" and isinstance(i_.get("s234"), dict) and i_.get("asil") in ham:
+                    ham[i_["asil"]] -= i_["s234"]["kucul"] + i_["s234"].get("dis", 0)  # iadeyle küçülen iş
             return max(0, self.bakiye(cari)) if all("S254" in x for x in t["neden"]) and all(tum.get(ad, 0) == x for ad, x in ham.items()) else None
         if self._capraz250(cari):
             nk = self._net_kart(cari)

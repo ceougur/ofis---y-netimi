@@ -117,6 +117,9 @@
     ayrıca kurar; mutantlar 530–534 DEĞERLE.
 44. Bakım 53 (§65; Gider Ödemesi: açık borç, o gün AÇIK duran kalemlerdir): gp09 (DEĞİŞTİ), gp15 … gp19 elle tabloları; ölçü ayrıca modelden bağımsız kurulur (saf_gider_olcu — önceki durum + saf_net);
     mutantlar 535–539 DEĞERLE.
+45. Bakım 54 (§66; KULLANICI S-258-10 = A, S-258-11 = A, S-258-14 = A, S-258-42 = A): k54-01 … k54-04 (kısmen bölünmüş kartlar, dört ayrı günde), k54-05 (aynı gün ödeme ve şüpheli) elle tabloları;
+    d62, d70, d73'ün elle tablosu §66'ya göre güncellendi; rastgele `--tur k54` tohum 1–5: kart kart Kalan, taksit / bölünmemiş Ödenen, gecikmiş ve Kalan toplamı modelden AYRI yazılmış simülasyonla
+    (saf_kart54) aynı; mutantlar 540–547 DEĞERLE.
 Çıktı: TAP benzeri sayılar + son satır "N/M denetim geçti". Çıkış 0 yalnız hepsi geçerse.
 """
 import importlib.util
@@ -498,6 +501,79 @@ def m2_degismez(m):
                     kalan[a_] -= d_
                     x -= d_
     return kalan
+
+
+def saf_kart54(sen, son):
+    """Bakım 54 (§66 Y54-6): kısmen bölünmüş kartların SAF hesabı — yalnız senaryo adımlarından, model.py'nin hiçbir işlevi kullanılmaz (kuruş çevirme dışında). Bölünmemiş kısım, kartın taşıdığı
+    borcun gününde tek taksittir. Her cari için (son adıma kadar): {"kalan": {kart: kuruş}, "odenen": {kart: [bölünmemiş, taksitler]}, "gecikmis", "stok": faturasız iade var mı, "bakiye"}."""
+    cariler, kart_carisi, fatura = {}, {}, {}
+
+    def dagit(c):
+        """Kart kalemlerinin kalanı: önce karttan alınan para kendi kartına, sonra cariden alınan (ve kartını aşan) para bütün kartlara; ikisi de vadesi ilk gelenden."""
+        kalan = {(no, i): t for no, k in c["kart"].items() for i, (_v, t) in enumerate(k["kalem"])}
+        havuz = c["para"]
+        for no, k in c["kart"].items():
+            p = k["para"]
+            for i in sorted(range(len(k["kalem"])), key=lambda i_: (k["kalem"][i_][0], i_)):
+                x = min(p, kalan[(no, i)])
+                kalan[(no, i)] -= x
+                p -= x
+            havuz += p
+        for no, i in sorted(kalan, key=lambda a: (c["kart"][a[0]]["kalem"][a[1]][0], c["kart"][a[0]]["sira"], a[1])):
+            x = min(havuz, kalan[(no, i)])
+            kalan[(no, i)] -= x
+            havuz -= x
+        return kalan
+
+    for a in sen["adimlar"][:son]:
+        i, t = a["islem"], M.kurus(a["tutar"]) if "tutar" in a else 0
+        if i == "cari_ac":
+            cariler[a["ad"]] = {"kart": {}, "para": 0, "is": None, "bakiye": 0, "stok": False}
+            continue
+        c = cariler.get(a.get("cari"))
+        if i in ("fatura", "borc"):
+            c["is"], c["bakiye"] = (a.get("ad"), a["tarih"]), c["bakiye"] + t
+            if i == "fatura":
+                fatura[a["ad"]] = {"cari": a["cari"], "birim": t // a["adet"], "kart": None}
+        elif i == "kart_ac":
+            bol = M.kurus(a["taksitli"]) if "taksitli" in a else t
+            n = a["taksit"]
+            pay = [bol // n] * (n - 1) + [bol - bol // n * (n - 1)] if bol else []
+            kalem = [(c["is"][1], t - bol)] + [(_ay_sonra(a["ilkVade"], j), x) for j, x in enumerate(pay)]
+            c["kart"][a["ad"]] = {"kalem": kalem, "para": 0, "sira": len(c["kart"]), "p": bol < t}
+            kart_carisi[a["ad"]] = c
+            if c["is"][0]:
+                fatura[c["is"][0]]["kart"] = a["ad"]
+        elif i == "kart_tahsilat":
+            c = kart_carisi[a["kayit"]]
+            c["kart"][a["kayit"]]["para"] += t
+            c["bakiye"] -= t
+        elif i == "tahsilat":
+            c["para"] += t
+            c["bakiye"] -= t
+            c["sonPara"] = (a["id"], t)
+        elif i == "hareket_sil":
+            c = next(x for x in cariler.values() if x.get("sonPara", ("",))[0] == a["hareket"])
+            c["para"] -= c["sonPara"][1]
+            c["bakiye"] += c["sonPara"][1]
+        elif i == "stok_iade":
+            c["stok"], c["bakiye"] = True, c["bakiye"] - t
+        elif i == "iade":
+            f = fatura[a["fatura"]]
+            c, kes = cariler[f["cari"]], f["birim"] * a["adet"]
+            c["bakiye"] -= kes
+            kalan, k = dagit(c), c["kart"][f["kart"]]
+            for j in sorted(range(len(k["kalem"])), key=lambda j_: (k["kalem"][j_][0], j_)):
+                x = min(kes, kalan[(f["kart"], j)])
+                k["kalem"][j] = (k["kalem"][j][0], k["kalem"][j][1] - x)
+                kes -= x
+    for c in cariler.values():
+        kalan = dagit(c)
+        c["kalan"] = {no: sum(kalan[(no, i)] for i in range(len(k["kalem"]))) for no, k in c["kart"].items()}
+        c["odenen"] = {no: [k["kalem"][i][1] - kalan[(no, i)] for i in range(len(k["kalem"]))] for no, k in c["kart"].items()}
+        c["sifir"] = {no: any(x[1] == 0 for x in k["kalem"][0 if k["p"] else 1:]) for no, k in c["kart"].items()}
+        c["gecikmis"] = sum(x for (no, i), x in kalan.items() if c["kart"][no]["kalem"][i][0] < sen["bugun"])
+    return cariler
 
 
 def main():
@@ -1102,6 +1178,37 @@ def main():
     go_say = sum(saf_gider_olcu(yukle(p), denetle, os.path.basename(p)) for p in v3 if p in tabanlar and any(a.get("gider") is True for a in yukle(p)["adimlar"]))
     print("  Gider Ödemesi ölçüsü (bakım 53): %d işaretli ödeme saf denetlendi" % go_say)
     denetle("bakım 53 ölçü denetimi boş değil", go_say >= 20, str(go_say))
+    # 17. bakım 54 (§66): kısmen bölünmüş kartlar — SAF simülasyon ↔ model, rastgele k54
+    say54 = defaultdict(int)
+    for t in (1, 2, 3, 4, 5):
+        r = subprocess.run([sys.executable, "-I", os.path.join(BURASI, "uretici.py"), "--tur", "k54", "--tohum", str(t), "--islem", "60"], capture_output=True, check=True)
+        sen = json.loads(r.stdout)
+        _m, out = calistir(sen)
+        denetle("k54 tohum %d: bütün adımlar kabul" % t, not [k for k, v in out.items() if v["b"] == "ret"], "")
+        for i_, a in enumerate(sen["adimlar"]):
+            if a["islem"] != "kontrol":
+                continue
+            for cari, c in saf_kart54(sen, i_).items():
+                bek = {"cari:%s:bakiye" % cari: c["bakiye"]}
+                if any(k["p"] for k in c["kart"].values()):
+                    bek["cari:%s:kartKalanToplam" % cari] = c["bakiye"]
+                if c["stok"]:
+                    say54["stok"] += 1  # S254 = C / S162 = B: kart kart Kalan ve gecikmiş eski kararla SUS — yalnız bakiye ve toplam
+                else:
+                    say54["cari"] += 1
+                    bek["cari:%s:gecikmis" % cari] = c["gecikmis"]
+                    for no, k in c["kart"].items():
+                        bek["kart:%s:kalan" % no] = c["kalan"][no]
+                        if not c["sifir"][no]:
+                            for j, x in enumerate(c["odenen"][no]):
+                                if j or k["p"]:
+                                    bek["kart:%s:%s:odenen" % (no, "taksit%d" % j if j else "bolunmemis")] = x
+                for anahtar, x in bek.items():
+                    say54["denetim"] += 1
+                    g = out.get("%s:%s" % (a["id"], anahtar), {}).get("b")
+                    denetle("k54 tohum %d %s:%s saf" % (t, a["id"], anahtar), g == x, "saf %s · model %s" % (x, g))
+    print("  k54 (bakım 54): %d saf denetim; cari × kontrol %d (ayrıca faturasız iadeli %d)" % (say54["denetim"], say54["cari"], say54["stok"]))
+    denetle("bakım 54 saf denetim boş değil", say54["denetim"] >= 2000 and say54["stok"] > 0, str(dict(say54)))
     toplam = gecen + kalan
     if satirlar:
         print("BAŞARISIZ:")

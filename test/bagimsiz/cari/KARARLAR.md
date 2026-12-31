@@ -8970,7 +8970,7 @@ devir eşi: 31.12.2026, şu adımdan sonra — k54-01 … k54-04: k-L3; k-LM5; f
 | EA | iki kart da kapanır: dağıtım sırası AYIRT ETMEZ → EB ve F eklendi. EB'de P'yi sona atan 300 / 400'den başlar |
 | HB, GA | toplam Kalan yalnız "kartlarda borçtan fazla ya da az görünüyor" hatasını tutar; hangi kart olduğunu HC, GB tutar |
 | HA | iadeyi en eski borca veren yol da K1'i küçültür: 0 / 400 (Kalan toplamı aynı, kartlar yer değiştirir) |
-| MA | P'yi saymayan 4.000; P'yi son taksit sayan 5.000 ama gecikmiş 1.000 (MC'de 1.500 / 2.500 …) |
+| MA | P'yi saymayan 4.000; P'yi son taksit sayan 5.000 ama gecikmiş 1.000 (MC'de 1.000 / 1.000 / 1.500) |
 | NA | indirimi silinen borçta bırakan 1.000; NB aynı sayıyı ters yazım sırasından ister |
 | J | K3'ün silinen borcun yerine kayması 600 / 600 / 0 verir; toplamı 1.200 aynı, yalnız kart kart Kalan ayırır |
 | SA | 300 / 100: gecikmiş ve Değersiz sınırı ayrı ayrı tutar; bakiye 400 AYIRT ETMEZ |
