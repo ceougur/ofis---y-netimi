@@ -13,3 +13,4 @@ export async function tarayiciAc(secenek = {}) {
   console.log(`Tarayıcı motoru: ${acilan} ${browser.version()}`);
   return browser;
 }
+// deneme: yarım iş
