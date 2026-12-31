@@ -147,6 +147,9 @@ describe("2.5.8 — telefonda cari ve stok listesinin tamamı", () => {
     const hedef = tel.adlar()[80];
     tel.yaz(hedef);
     assert.deepEqual([tel.adlar(), tel.sayi()], [[hedef], "Aranıyor…"], "kaydırarak gelen satır da");
+    await tel.ara("0532 111");
+    tel.yaz(hedef);
+    assert.deepEqual([tel.adlar(), tel.sayi()], [[hedef], "Aranıyor…"], "araya başka arama girse de");
     tel.yaz("0532 111");
     assert.deepEqual([tel.adlar(), /bulunamadı/.test(tel.icerik())], [[], false], "sunucu yanıtlamadan 'bulunamadı' denmez");
     // İlk aramanın yanıtı bekletilir; ikinci arama önce biter, sonra ilk yanıt ulaşır.
