@@ -29,7 +29,7 @@ import { statementData, statementFileName, statementPdf } from "../statement-pdf
 import { e164Of, waPresetRange } from "./alici.mjs";
 import { HOOK_SEEN_KEY, HOOK_SEEN_MODE_KEY, isTokenRejectCode } from "./connection.mjs";
 import { allPeriodStartOf, localDayOf, periodKeyOf, periodKeysOf, queueKeysOf, rollingSinceOf, sameKeys, sentSinceOf } from "./donem.mjs";
-import { DAY_MS, hookAppOf } from "./defter.mjs";
+import { DAY_MS, hookAppOf, WA_LEDGER_BROKEN } from "./defter.mjs";
 import { META_D0, META_DEFAULT_TTL_SECONDS, MetaGraphError, classifyMetaCode, createMetaTemplates, neverReachedMeta, tierInfo } from "./meta-graph.mjs";
 import { deliveryTtlRules, listedDeliveryTtl, noteDeliveryTtl, noteListing, sendingVerdict } from "./templates.mjs";
 import { SKIP_ERASED, SKIP_REQUEST, SKIP_RETENTION, candidateBound, checkpoint as walCheckpoint, erasedMarker, erasedOf, retentionDue, retentionStartSql, scrubDigits, wamidDigest, wamidForms, withSecureDelete } from "./saklama.mjs";
@@ -298,7 +298,7 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
     // İş P2: arka plan işçisi şirket dosyasını kilitli gördü (İş P1 işareti) ve bu toplu işte gidecek ileti var → ekranda neden. Yalnız SÜREN toplu iş: duraklatılmış iş
     // kullanıcıyı bekler (gönderim kilidi beklemiyor), Devam Et'in kendi hatası görünür. İşaret kalkınca (≤ 30 sn) not da kalkar.
     const open = OPEN_JOB.reduce((sum, state) => sum + (c[state] || 0), 0);
-    const lockNote = row.state === "running" && open > 0 && lockShown ? LOCK_NOTES[lockShown] : null;
+    const lockNote = row.state === "running" && open > 0 ? (ledger.broken ? WA_LEDGER_BROKEN : LOCK_NOTES[lockShown] || null) : null;
     const actor = store.get("SELECT display_name AS name FROM users WHERE id = ?", row.created_by)?.name || "";
     return {
       id: row.id,
@@ -733,6 +733,7 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
   // "Gönder" onay işaretlenene dek pasif kalır); toplu iş açma reddeder.
   // T2-8: aynı engel süren toplu işte de geçerlidir — Devam Et reddedilir, işçi her adımda ve ileti isteğinden hemen önce denetler (pauseCode / pauseReason).
   function startBlock() {
+    if (ledger.broken) return { code: "whatsapp-ledger-broken", message: WA_LEDGER_BROKEN, pauseCode: "ledger", pauseReason: WA_LEDGER_BROKEN };
     // 2.5.0 W-1(a) / W-2: bağlantının süresi doldu (Meta 190 ya da bitiş anı geçti) ya da bağlantı kaldırılıyor — yeni gönderim başlatılamaz, süren toplu iş duraklar
     // (Yeniden Bağla → Devam Et). Neden görünür Türkçe yazı (lib/whatsapp/connection.mjs sendBlock).
     const link = connection.sendBlock?.();

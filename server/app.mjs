@@ -407,6 +407,8 @@ function buildApp(overrides, opening) {
   let queueRecoverPending = false;
   const recoverWhatsappQueue = () => {
     queueRecoverPending = false;
+    // 2.5.8 (S-258-23): bozuk gönderim kaydının yerindeki boş defterle toparlama süren işleri yanlış kapatırdı; kayıt kenara alınınca toparlanır (whatsapp.recoverQueues).
+    if (whatsapp.ledger.broken || quietGate || !context.whatsapp.queue) return;
     try {
       const recovered = context.whatsapp.queue.recover();
       if (Object.values(recovered).some(Boolean)) log.info?.(`WhatsApp gönderim kuyruğu açılışta toparlandı: ${JSON.stringify(recovered)}`);
@@ -762,6 +764,12 @@ function buildApp(overrides, opening) {
     whatsapp.registry.set(companyId, context.whatsapp.connection.summary());
     whatsapp.scheduler.register(companyId, context.whatsapp.queue);
     undo.push(() => whatsapp.scheduler.unregister(companyId)); // yalnız bu örnek kaydettiyse (kayıttan hemen sonra)
+  }
+  if (!hub) {
+    whatsapp.recoverQueues = () => {
+      recoverWhatsappQueue();
+      for (const child of children.values()) child.recoverWhatsappQueue();
+    };
   }
   openFault("after-register");
   // ANLIK DURUM (v2.0.7): Kasa, Cari, Stok ve Çek/Senet'in kendi hesaplarını okur (tek kaynak); raporlar.
@@ -1695,6 +1703,7 @@ function buildApp(overrides, opening) {
     },
     mobileRemote: context.mobileRemote,
     mobileSync: context.mobileSync, // 2.4.7 M3
+    recoverWhatsappQueue,
     renewWhatsappCompanies, // 2.5.8: günlük tarama (testler elle çağırır)
     whatsapp, // 2.4.8 W2: defter, işçi, bağlantı kaydı (testler ve araçlar)
     // Uzaktan erişim dinleyicisi (2.4.7 M2): yalnız yerel döngü adresinde (tünel istemcisi aynı bilgisayardan bağlanır); ofis ağına açılmaz.

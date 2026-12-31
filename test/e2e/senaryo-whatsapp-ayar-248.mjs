@@ -29,8 +29,9 @@
 //   A8 TAŞINAN BAĞLANTI (pencereyi açan yok — bağlantı e-postayla gelmiş): "Bu bağlantı yalnız DestekOfis programından açılır…"; SDK yüklenmez, kapıcıya istek gitmez.
 //   A9 SALDIRGANIN SAYFASI (genel köken) pencereyi açar ve DOĞRU sırrı postMessage ile verir: yok sayılır; aynı ileti; SDK yok, kapıcıya istek yok.
 //   A10 program yerel olmayan adla açılmış (uzak.ofis.example): WhatsApp'ı Bağla pasif + "ofisteki bilgisayardan yapılır" yazısı; Elle Bağla etkin; API 409.
+//   A11 (2.5.8, S-258-23) gönderim kaydının dosyası bozuk: program açılır, kartta "Gönderim Kapalı" + neden, Bozuk Kaydı Kenara Al (onaylı) → gönderim açık, dosya saklı.
 // Çıkış: "N geçti, M kaldı" (kaldıysa 1). Ekran görüntüleri EKRAN_DIR (varsayılan test/e2e/artifacts/senaryo-whatsapp-ayar-248).
-import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -798,6 +799,47 @@ await step("A10 program yerel olmayan adla açık (uzak.ofis.example): WhatsApp'
   ok(api.status === 409 && api.body.code === "whatsapp-embedded-local", `API 409 whatsapp-embedded-local (${api.status} ${api.body.code || ""})`);
   await tab.screenshot({ path: path.join(shots, "wa-248-11-uzak-ad.png"), fullPage: true }).catch(() => null);
   await remote.close();
+});
+
+await step("A11 gönderim kaydı bozuk: program açılır, Gönderim Kapalı + neden; Bozuk Kaydı Kenara Al → gönderim açık, dosya saklanır", async () => {
+  const dataDir = path.join(root, "bozuk");
+  mkdirSync(dataDir, { recursive: true });
+  writeFileSync(path.join(dataDir, "whatsapp-gonderim.sqlite"), Buffer.alloc(8192, 0x41));
+  const third = await startTestServer({ dataDir, backupDir: path.join(root, "bozuk-yedek"), env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" }, whatsappGraphUrl: fake.url, whatsappWorker: "manual", log: { info() {}, warn() {}, debug() {}, error() {} } });
+  try {
+    const api = createClient(third.base);
+    await api.login("admin", ADMIN_PASSWORD);
+    ok((await api.put("/api/workspace/whatsapp/connection", { phoneNumberId: PNID, wabaId: WABA, token: TOKEN })).status === 200, "ön koşul: bağlantı kayıtlı");
+    ok((await api.post("/api/workspace/whatsapp/connection/test", {})).status === 200, "ön koşul: bağlantı sınandı");
+    const ctx3 = await browser.newContext({ viewport: { width: 1366, height: 768 } });
+    const tab = await ctx3.newPage();
+    tab.setDefaultTimeout(20000);
+    tab.on("pageerror", error => pageErrors.push(`bozuk kayıt: ${error.message}`));
+    await login(tab, third.base);
+    await tab.goto(`${third.base}/admin.html#whatsapp`);
+    await tab.waitForSelector('[data-wa-action="set-aside"]');
+    ok((await tab.textContent("[data-wa-state]")).trim() === "Gönderim Kapalı", `durum: ${await tab.textContent("[data-wa-state]")}`);
+    ok(/dosyası bozulmuş.*gönderim kapalı.*öbür bölümleri çalışır/.test(await tab.textContent("[data-wa-record-why]")), "neden görünür yazıyla");
+    await tab.waitForFunction(() => /bilinmiyor/.test(document.querySelector("#adm-wa-sending")?.textContent || ""));
+    ok(true, "Bu Ay sayısı 0 değil, 'bilinmiyor'");
+    await tab.screenshot({ path: path.join(shots, "wa-248-12-bozuk-kayit.png") });
+    await tab.setViewportSize({ width: 390, height: 844 });
+    await tab.screenshot({ path: path.join(shots, "wa-248-12-bozuk-kayit-390.png") });
+    await tab.setViewportSize({ width: 1366, height: 768 });
+    await tab.click('[data-wa-action="set-aside"]');
+    await tab.waitForSelector(`${TOP} .hof-modal-text, ${TOP} p`);
+    await tab.waitForTimeout(300);
+    await tab.screenshot({ path: path.join(shots, "wa-248-12-bozuk-kayit-onay.png") });
+    ok(/silinmez.*saklanır/.test(await tab.textContent(TOP)), "onay penceresi: dosya silinmez, saklanır");
+    await tab.click(`${TOP} button:has-text("Kenara Al")`);
+    await tab.waitForSelector('[data-wa-action="set-aside"]', { state: "detached" });
+    ok((await tab.textContent("[data-wa-state]")).trim() === "Bağlı", `gönderim yeniden açık: ${await tab.textContent("[data-wa-state]")}`);
+    ok(readdirSync(dataDir).filter(name => name.startsWith("whatsapp-gonderim.sqlite.bozuk-")).length === 1, "bozuk dosya saklandı");
+    await tab.screenshot({ path: path.join(shots, "wa-248-12-bozuk-kayit-sonra.png") });
+    await ctx3.close();
+  } finally {
+    await third.close();
+  }
 });
 
 ok(externalRequests.length === 0, `yerel olmayan istek yok (${externalRequests.slice(0, 3).join(" | ") || "—"})`);
