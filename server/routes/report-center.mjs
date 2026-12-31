@@ -17,7 +17,7 @@ import { methodLabel } from "../lib/pay-method.mjs";
 import { HttpError, limited, ok, parseJson, readJson, sendBuffer, text } from "../lib/http.mjs";
 import { roundMoney } from "../lib/money.mjs";
 import { shownColumns, shownRow } from "../lib/dataset.mjs";
-import { canUser } from "../lib/permissions.mjs";
+import { canUser, seesPlans } from "../lib/permissions.mjs";
 import { allocate, dayText, isoDay } from "../lib/plans.mjs";
 import { itemNumbers, itemText, planItemNumbers } from "../lib/plan-item-no.mjs";
 import { tl } from "../lib/report-pdf.mjs";
@@ -338,6 +338,11 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
     }
     return key => out.get(key) || (String(key || "").startsWith("satir:") ? "" : String(key || ""));
   }
+  // Finans Raporları kart adını taşır; yalnız Banka Raporları yetkisi olan kişi Taksit Kartlarını Görme yetkisi yoksa adı görmez.
+  const shapeFor = user => {
+    const lines = moneyLines();
+    return seesPlans(user) || canUser(user, "overview.view") ? lines.shape : line => ({ ...lines.shape(line), planName: "" });
+  };
   const cashLabel = entry => {
     if (entry.source === "payment") return [entry.caseTitle, entry.description].filter(Boolean).join(" · ") || "Tahsilat";
     if (entry.source === "plan") return [entry.planName, entry.description].filter(Boolean).join(" · ");
@@ -1028,7 +1033,8 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       permission: "bank.reports",
       standalone: true,
       worker: true,
-      build(query) {
+      build(query, user) {
+        const shape = shapeFor(user);
         const range = rangeOf(query, "thisYear");
         const move = query.bankMove || "";
         if (move && !Object.hasOwn(BANK_MOVES, move)) throw new HttpError(400, "Hareket süzgeci Dış Hareketler ya da Transfer olmalı.", { code: "bank-filter", field: "bankMove" });
@@ -1049,7 +1055,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           const key = keyOf(choice, line);
           // 2.5.0 Ç7a tur 2b: açılışta sayılmış satır listede kalır (tutar / bakiye hücreleri boş), anahtarın devrini ve yürüyen bakiyesini açmaz.
           if (line.counted) {
-            if (!move) body.push([dayText(line.date), line.event_no || "", keyLabel(choice, key), lineType(line), countedLabel(line, cashLabel(moneyLines().shape(line)) || ""), "", "", "", "", ""]);
+            if (!move) body.push([dayText(line.date), line.event_no || "", keyLabel(choice, key), lineType(line), countedLabel(line, cashLabel(shape(line)) || ""), "", "", "", "", ""]);
             continue;
           }
           if (!balance.has(key)) {
@@ -1072,7 +1078,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           if (line.kind === "in") totals.allIn += Number(line.cents);
           else totals.allOut += Number(line.cents);
           if (line.adjust ? Boolean(move) : move === "external" ? !(line.ext_in || line.ext_out) : move === "internal" ? !(line.tr_in || line.tr_out) : false) continue;
-          const entry = moneyLines().shape(line);
+          const entry = shape(line);
           let label = cashLabel(entry) || entry.description || "";
           if (line.adjust) label = `${label} (Açılış ve Devir Düzeltmesi: ${line.adjust > 0 ? "+" : "−"}${cents(Math.abs(line.adjust))})`;
           const cell = value => (value ? cents(value) : "");
@@ -1679,7 +1685,8 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
       permission: "bank.reports",
       standalone: true,
       worker: true,
-      build(query) {
+      build(query, user) {
+        const shape = shapeFor(user);
         const range = rangeOf(query, "thisYear");
         const choice = anyAccountChoice(query.anyAccount);
         const names = partyNames();
@@ -1687,7 +1694,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         const poses = posRows();
         const totals = { in: 0, out: 0, plans: new Set() };
         const rows = scopedLines(choice, range).filter(line => Number(line.src) === 6).map(line => {
-          const entry = moneyLines().shape(line);
+          const entry = shape(line);
           const amount = line.counted ? 0 : Number(line.cents) || 0;
           totals[line.kind === "in" ? "in" : "out"] += amount;
           totals.plans.add(entry.planId);

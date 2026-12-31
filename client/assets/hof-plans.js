@@ -771,6 +771,11 @@
           if (plan && ((error?.status === 409 && error?.data?.code === "plan-stale") || error?.status === 404) && modal) loadPlan(plan.id, { quiet: true }).catch(() => null);
           throw error;
         }
+        // Kartları görmeyen (yalnız Taksit Yönetimi) açtığı kartın penceresini de görmez.
+        if (!HOF.can("plans.view")) {
+          HOF.emit("plans-changed", { planId: result.id, caseKey: "" });
+          return HOF.toast("Taksit kartı açıldı.", { type: "success" });
+        }
         await loadGroups();
         HOF.toast(plan ? "Kart güncellendi." : data.items === "manual" ? "Taksit kartı açıldı; şimdi taksitleri tek tek girin." : "Taksit kartı açıldı.", { type: "success" });
         view.planId = result.id;

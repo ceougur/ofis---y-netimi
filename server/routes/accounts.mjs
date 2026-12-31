@@ -25,7 +25,7 @@ import { COLLECTION_LABELS, COLLECTION_WAYS, PERIOD_LABELS, addCollected, collec
 import { NO_GROUP, matchesGroup } from "../lib/account-groups.mjs";
 import { HttpError, limited, ok, readJson, sendBuffer, text } from "../lib/http.mjs";
 import { matrixText, parseAmount, roundMoney } from "../lib/money.mjs";
-import { canUser } from "../lib/permissions.mjs";
+import { canUser, seesPlans } from "../lib/permissions.mjs";
 import { receiptPdf } from "../lib/plan-report.mjs";
 import { dayText, isoDay, parseDay } from "../lib/plans.mjs";
 import { createReportHeader } from "../lib/report-header.mjs";
@@ -401,7 +401,23 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
   const EXPENSE_TYPES = EXPENSE_CHOICES.map(({ code, label }) => ({ code, label }));
 
   // Ekrana / PDF'e giden cari kartı (S129 = A): taksit özeti ve "Taksitten Kalan" kart penceresiyle aynı sayılar.
-  const viewOf = (id, user) => detail(id, user, { shown: true });
+  const viewOf = (id, user) => (seesPlans(user) ? detail(id, user, { shown: true }) : withoutCards(detail(id, user, { shown: true })));
+  // Bakiye, Gecikmiş Borç ve hareket satırlarının tutarı kalır: müşteriye borcu söylenir, ekstre tutar.
+  const CARD_LINE_FIELDS = ["id", "origin", "kind", "opening", "cheque", "date", "collectedOn", "at", "label", "note", "receiptNo", "method", "debit", "credit", "balance"];
+  function withoutCards(view) {
+    const names = new Map(view.plans.map(plan => [plan.id, plan.name]));
+    const ledger = view.ledger.map(line => {
+      if (line.origin !== "plan") return line;
+      const rest = Object.fromEntries(CARD_LINE_FIELDS.filter(key => key in line).map(key => [key, line[key]]));
+      const name = names.get(line.planId) || "";
+      if (line.kind === "plan") rest.note = (/ · \d+ taksit(?= · |$)/.exec(line.note.slice(name.length))?.[0] || "").slice(3);
+      else if (line.kind === "plan-close") rest.note = "kalan düşüldü";
+      return rest;
+    });
+    const { planTotal, planRemaining, overdueInstallments, overdue, overdueCount, ...totals } = view.totals;
+    return { ...view, plans: [], plansHidden: true, ledger, totals };
+  }
+  const cardFree = ({ planCount, activePlans, planRemaining, planOwnRemaining, overdueInstallments, overdueInstallmentCount, planOverdueCount, next, ...row }) => row;
 
   // İş Z (2.4.8, T9 ORTA: 2.000 carili şirkette WhatsApp önizlemesi ~23 sn, olay döngüsü kilitli): WhatsApp toplu gönderiminin önizleme / açma okuması
   // (lib/whatsapp/queue.mjs plan()). Cari kartının (detail) AYNI çekirdeği — accountRow (silinmiş / olmayan cari 404), entriesOf, plans().forAccount, accountLedger —
@@ -429,7 +445,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
 
   // Liste: hareket toplamları tek sorguda, taksit özetleri tek geçişte (5 bin caride de hızlı).
   const SORTS = new Set(["no", "name", "balance", "registered", "overdue"]);
-  const listQuery = params => ({
+  const listQuery = (params, user) => ({
     q: text(params.get("q")).slice(0, 120),
     group: text(params.get("group")),
     subgroup: text(params.get("subgroup")),
@@ -438,7 +454,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     balance: ["debtor", "creditor", "zero", "nonzero", "overdue", "all"].includes(text(params.get("balance"))) ? text(params.get("balance")) : "all",
     sort: SORTS.has(text(params.get("sort"))) ? text(params.get("sort")) : "no",
     // Taksit durumu (v2.0.11, Taksitler › Cari Seç): "none" açık taksit kartı olmayanlar, "has" olanlar.
-    plan: ["none", "has"].includes(text(params.get("plan"))) ? text(params.get("plan")) : "",
+    plan: seesPlans(user) && ["none", "has"].includes(text(params.get("plan"))) ? text(params.get("plan")) : "",
     // 2.5.1 Mİ-2: dönemlik tahsilat (Bugün / Dün / Bu Hafta / Bu Ay / Tarih Aralığı) ve "Bu Dönemde Ödeme Yapanlar". Dönem yoksa liste BUGÜNKÜ gibi.
     period: Object.hasOwn(PERIOD_LABELS, text(params.get("period"))) ? text(params.get("period")) : "",
     from: text(params.get("from")).slice(0, 10),
@@ -745,14 +761,15 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
   }
 
   // Liste sayfa sayfa gelir (200 bin caride tek yanıt 80 MB olurdu): limit/offset; toplamlar ve sayı tüm süzgeç için.
-  const pageOf = (data, key, params) => {
+  const pageOf = (data, key, params, user) => {
     const limit = Math.min(5000, Math.max(1, Math.trunc(Number(params.get("limit")) || 300)));
     const offset = Math.max(0, Math.trunc(Number(params.get("offset")) || 0));
-    return { ...data, [key]: data[key].slice(offset, offset + limit).map(withExtra), total: data[key].length, offset, limit, hasMore: offset + limit < data[key].length };
+    const shown = data[key].slice(offset, offset + limit).map(withExtra);
+    return { ...data, [key]: seesPlans(user) ? shown : shown.map(cardFree), ...(seesPlans(user) ? {} : { totals: cardFree(data.totals), plansHidden: true }), total: data[key].length, offset, limit, hasMore: offset + limit < data[key].length };
   };
   router.get("/api/workspace/accounts", async ({ req, res, url }) => {
     const user = auth.requirePermission(req, "accounts.view");
-    ok(res, pageOf(list(user, listQuery(url.searchParams)), "accounts", url.searchParams));
+    ok(res, pageOf(list(user, listQuery(url.searchParams, user)), "accounts", url.searchParams, user));
   });
 
   // 2.5.1 Mİ-2 — GRUP ÖZETİ (KULLANICI 27.11, AYNEN: "… A grubu carisi, B grubu carisi, yada firma hangi isimlerle kaç tane cari grubu açtıysa, grup bazında çeşitli
@@ -812,20 +829,21 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     return { groups, totals, period: data.period, canManage: data.canManage, today: data.today };
   }
   // Grup Özeti'nin sütunları (ekran = PDF = Excel): Diğer ve Önceden Ödenen yalnız değer varsa.
-  function groupSummaryColumns(summary) {
+  function groupSummaryColumns(summary, cards = true) {
     const ways = COLLECTION_WAYS.filter(way => way !== "other" || summary.totals.collected.other > 0.005);
     return [
       ["name", "Grup", "text"],
       ["count", "Cari", "number"],
       ["balance", "Bakiye", "money"],
-      ["planRemaining", "Taksitlerden Kalan", "money"],
+      ...(cards ? [["planRemaining", "Taksitlerden Kalan", "money"]] : []),
       ["overdue", "Gecikmiş Borç", "money"],
-      ["lateInstallments", "Geciken Taksit", "number"],
+      ...(cards ? [["lateInstallments", "Geciken Taksit", "number"]] : []),
       ["total", "Tahsilat", "money"],
       ...ways.map(way => [way, COLLECTION_LABELS[way], "money"]),
       ...(summary.totals.collected.opening > 0.005 ? [["opening", COLLECTION_LABELS.opening, "money"]] : []),
     ];
   }
+  const cardFreeGroup = ({ planRemaining, lateInstallments, ...row }) => ({ ...row, ...(row.subgroups ? { subgroups: row.subgroups.map(cardFreeGroup) } : {}) });
   const groupCell = (row, key) => (key === "name" ? row.name : key === "total" || COLLECTION_WAYS.includes(key) || key === "opening" ? row.collected[key] : row[key]);
   const flatGroupRows = summary => summary.groups.flatMap(row => [row, ...row.subgroups.map(sub => ({ ...sub, name: `   › ${sub.name}`, sub: true }))]);
   const periodText = period => (period ? `${period.label}: ${period.from === period.to ? dayText(period.from) : `${dayText(period.from)} – ${dayText(period.to)}`}` : "");
@@ -1925,8 +1943,9 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
   const PDF_ROWS = 20_000;
   router.get("/api/workspace/accounts/liste.pdf", async ({ req, res, url }) => {
     const user = auth.requirePermission(req, "accounts.view");
-    const query = listQuery(url.searchParams);
+    const query = listQuery(url.searchParams, user);
     const data = list(user, query);
+    const cards = seesPlans(user);
     const clipped = data.accounts.length > PDF_ROWS;
     if (clipped) data.accounts = data.accounts.slice(0, PDF_ROWS);
     const title = limited(url.searchParams.get("title"), 60, "Başlık") || "Cari";
@@ -1935,9 +1954,9 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       title: `${title} Listesi`,
       // 2.5.1 Mİ-2: dönem seçiliyse dönem, "Bu Dönemde Ödeme Yapanlar" ve Tahsilat sütunu (ekrandaki sütunla aynı) + özet satırında kırılım.
       subtitle: [STATUS_TEXT[query.status], query.type ? ACCOUNT_TYPES[query.type] : "", query.q ? `“${query.q}”` : "", periodText(data.period), query.paid && data.period ? "Bu Dönemde Ödeme Yapanlar" : "", clipped ? `ilk ${PDF_ROWS.toLocaleString("tr-TR")} satır (tamamı Excel'de)` : ""].filter(Boolean).join(" · "),
-      headers: ["No", "Ad / Unvan", "Tür", "Grup", "Telefon", "Kayıt", "Borç", "Alacak", "Bakiye", "Taksitten Kalan", ...(data.period ? ["Tahsilat"] : []), "Bilgi Notu"],
-      types: ["text", "text", "text", "text", "text", "text", "money", "money", "money", "money", ...(data.period ? ["money"] : []), "text"],
-      rows: data.accounts.map(item => [item.refNo, item.name, ACCOUNT_TYPES[item.type] || "", [item.groupName, item.subgroupName].filter(Boolean).join(" › "), item.phone, dayText(item.registeredOn), tl(item.debit), tl(item.credit), `${tl(Math.abs(item.balance))} ${sideText(item.balance)}`.trim(), item.planRemaining ? tl(item.planRemaining) : "", ...(data.period ? [item.collected.total ? tl(item.collected.total) : ""] : []), item.note || ""]),
+      headers: ["No", "Ad / Unvan", "Tür", "Grup", "Telefon", "Kayıt", "Borç", "Alacak", "Bakiye", ...(cards ? ["Taksitten Kalan"] : []), ...(data.period ? ["Tahsilat"] : []), "Bilgi Notu"],
+      types: ["text", "text", "text", "text", "text", "text", "money", "money", "money", ...(cards ? ["money"] : []), ...(data.period ? ["money"] : []), "text"],
+      rows: data.accounts.map(item => [item.refNo, item.name, ACCOUNT_TYPES[item.type] || "", [item.groupName, item.subgroupName].filter(Boolean).join(" › "), item.phone, dayText(item.registeredOn), tl(item.debit), tl(item.credit), `${tl(Math.abs(item.balance))} ${sideText(item.balance)}`.trim(), ...(cards ? [item.planRemaining ? tl(item.planRemaining) : ""] : []), ...(data.period ? [item.collected.total ? tl(item.collected.total) : ""] : []), item.note || ""]),
       summary: [["Cari", String(data.totals.count)], ["Borçlular", tl(data.totals.debtor)], ["Alacaklılar", tl(data.totals.creditor)], ["Gecikmiş Borç", `${tl(data.totals.overdue)} · ${data.totals.overdueCount} kalem`], ...(data.period ? collectedSummary(data.totals) : [])],
       userName: user.display_name || user.username || "",
       ...header.pdf({ brand: office() }),
@@ -1948,13 +1967,14 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
   // Tüm cariler Excel'e: bilinen alanlar, bakiye ve kartın ek alanlarının hepsi (her ek alan bir kolon).
   router.get("/api/workspace/accounts/export.xlsx", async ({ req, res, url }) => {
     const user = auth.requirePermission(req, "accounts.view");
-    const query = listQuery(url.searchParams);
+    const query = listQuery(url.searchParams, user);
     const data = list(user, query);
     const fieldsById = new Map(store.all("SELECT id, fields_json AS fieldsJson FROM accounts WHERE deleted_at IS NULL").map(row => [row.id, parseFields(row.fieldsJson)]));
     // 2.5.1 Mİ-2: dönem seçiliyse Tahsilat ve yol kırılımı sütunları. "Geciken" sütunu satırların "Gecikmiş Borç" anahtarıyla eşleşmediğinden Excel'de hep BOŞ kalıyordu —
     // sütunun adı ekrandaki kartın adı "Gecikmiş Borç" oldu (değer aynı alandan).
+    const cards = seesPlans(user);
     const collectedColumns = data.period ? ["Tahsilat", ...COLLECTION_WAYS.map(way => COLLECTION_LABELS[way]), COLLECTION_LABELS.opening] : [];
-    const base = ["Cari No", "Ad / Unvan", "Tür", "Grup", "Alt Grup", "Telefon", "E-Posta", "Adres", "Kayıt Tarihi", "Durum", "Borç", "Alacak", "Bakiye", "Taksitten Kalan", "Gecikmiş Borç", ...collectedColumns, "Bilgi Notu"];
+    const base = ["Cari No", "Ad / Unvan", "Tür", "Grup", "Alt Grup", "Telefon", "E-Posta", "Adres", "Kayıt Tarihi", "Durum", "Borç", "Alacak", "Bakiye", ...(cards ? ["Taksitten Kalan"] : []), "Gecikmiş Borç", ...collectedColumns, "Bilgi Notu"];
     const extras = [...new Set(data.accounts.flatMap(item => (fieldsById.get(item.id) || []).map(field => field.label)))].filter(label => !base.includes(label));
     const money = value => MONEY_FORMAT.format(value || 0);
     const rows = data.accounts.map(item => {
@@ -1972,7 +1992,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         Borç: money(item.debit),
         Alacak: money(item.credit),
         Bakiye: money(item.balance),
-        "Taksitten Kalan": money(item.planRemaining),
+        ...(cards ? { "Taksitten Kalan": money(item.planRemaining) } : {}),
         "Gecikmiş Borç": money(item.overdue),
         ...(data.period ? { Tahsilat: money(item.collected.total), ...Object.fromEntries([...COLLECTION_WAYS, "opening"].map(way => [COLLECTION_LABELS[way], money(item.collected[way])])) } : {}),
         "Bilgi Notu": item.note,
@@ -1991,14 +2011,15 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
   // 2.5.1 Mİ-2: Grup Özeti (ekran), PDF ve Excel — aynı hesap, aynı satırlar ve sütunlar, alt TOPLAM satırı.
   router.get("/api/workspace/accounts/group-summary", async ({ req, res, url }) => {
     const user = auth.requirePermission(req, "accounts.view");
-    ok(res, groupSummary(user, listQuery(url.searchParams)));
+    const summary = groupSummary(user, listQuery(url.searchParams, user));
+    ok(res, seesPlans(user) ? summary : { ...summary, groups: summary.groups.map(cardFreeGroup), totals: cardFreeGroup(summary.totals), plansHidden: true });
   });
   const groupSubtitle = (query, summary) => [periodText(summary.period), STATUS_TEXT[query.status], query.type ? ACCOUNT_TYPES[query.type] : "", query.q ? `“${query.q}”` : "", query.balance !== "all" ? BALANCE_TEXT[query.balance] || "" : "", query.paid ? "Bu Dönemde Ödeme Yapanlar" : ""].filter(Boolean).join(" · ");
   router.get("/api/workspace/accounts/group-summary.pdf", async ({ req, res, url }) => {
     const user = auth.requirePermission(req, "accounts.view");
-    const query = listQuery(url.searchParams);
+    const query = listQuery(url.searchParams, user);
     const summary = groupSummary(user, query);
-    const columns = groupSummaryColumns(summary);
+    const columns = groupSummaryColumns(summary, seesPlans(user));
     const format = (type, value) => (type === "money" ? tl(value || 0) : type === "number" ? String(value || 0) : String(value ?? ""));
     const title = limited(url.searchParams.get("title"), 60, "Başlık") || "Cari";
     const pdf = tablePdf({
@@ -2017,9 +2038,9 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
   });
   router.get("/api/workspace/accounts/group-summary.xlsx", async ({ req, res, url }) => {
     const user = auth.requirePermission(req, "accounts.view");
-    const query = listQuery(url.searchParams);
+    const query = listQuery(url.searchParams, user);
     const summary = groupSummary(user, query);
-    const columns = groupSummaryColumns(summary);
+    const columns = groupSummaryColumns(summary, seesPlans(user));
     const money = value => MONEY_FORMAT.format(value || 0);
     const cellOf = (type, value) => (type === "money" ? money(value) : type === "number" ? Number(value || 0) : String(value ?? ""));
     const rows = flatGroupRows(summary).map(row => Object.fromEntries(columns.map(([key, label, type]) => [label, cellOf(type, groupCell(row, key))])));

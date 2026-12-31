@@ -1,0 +1,256 @@
+// 2.5.8 S-258-19 = A: Taksit Kartlarını Görme yetkisi olmayan kişi taksit kartının adını, tutarını ve sıradaki taksidi hiçbir yanıtta görmez; Bakiye, Gecikmiş Borç ve hareket satırlarının tutarı
+// görünür. Yetkisi olanın yanıtı değişmez.
+// "NASIL BOZULUR?": 1) yalnız ekranda gizlenir; 2) bilgi PDF / Excel sütununda, süzgeçte (kimin kartı var), aramada, toplamda, hata iletisinde, canlı olayda kalır; 3) kart adı cari adıyla aynıdır, ad
+// yanlış yerden silinir; 4) yetkili kişinin yanıtı ya da iç hesap değişir (bakiye, gecikmiş, kart kırpma); 5) yalnız Görme kaldırılmıştır, Tahsilat ve Yönetim durur; 6) telefonun son özeti (ofis
+// kapalıyken) eski kuralla hazırlanır; 7) yetki açık pencerede kaldırılır / geri verilir; 8) yarın yeni bir uç eklenir.
+// DERS 59 — HANGİ YANLIŞ KOD GEÇERDİ? Uç listesi elle yazılsaydı yeni uç görülmezdi: liste yönlendirici kayıtlarından toplanır, çözülemeyen kayıt testi düşürür. Adı metinden arayıp silen kod "kart adı =
+// cari adı" satırında ayrılır. Bütün taksit alanlarını silip bakiyeyi de değiştiren kod sayı karşılaştırmasında ayrılır.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { after, before, describe, it } from "node:test";
+import vm from "node:vm";
+import { boot, must, pdfText, xlsxSheets } from "./banka-210-ortak.mjs";
+import { devret } from "./fixtures/ikiz-255-ortak.mjs";
+import { saat } from "./fixtures/para-254-ortak.mjs";
+import { KARTLAR, W, adresler, izleri, kisi, metin, sirketten, taksitVerisi, tara } from "./fixtures/yetki-258-ortak.mjs";
+import { createLogger } from "../server/lib/logger.mjs";
+import { mobilOfis } from "./fixtures/yetki-258-mobil.mjs";
+
+// Kararın dışında kalan yerler, nedeniyle.
+const FINANS = [ // Finans Raporları yetkisi kart kart alacağı gösterir (2.5.7: Vade Takip ile aynı ölçü)
+  "overview/ekstre", "overview/ekstre.pdf", "overview/ekstre.xlsx", "overview/nakit-akisi", "overview/nakit-akisi.pdf", "overview/nakit-akisi.xlsx", "overview/vade-takip", "overview/vade-takip.pdf", "overview/vade-takip.xlsx",
+  "report-center/:id", "report-center/:id/pdf", "report-center/:id/xlsx",
+].map(uc => `${W}/${uc}`).concat("/api/mobil"); // telefonda yalnız Raporlar
+const SILINEN = ["/api/admin/trash"]; // Kayıt Silme yetkisi: silinen kartın adı ve toplamı Silinenler'de (neyi geri yükleyeceğini bilir)
+const GECMIS = ["/api/admin/audit", "/api/admin/audit/export.xlsx", `${W}/state`, `${W}/report-center/:id`, `${W}/report-center/:id/pdf`, `${W}/report-center/:id/xlsx`]; // İşlem Geçmişi yetkisi: Değişiklik Geçmişi ve son işlemler
+// Yetkisi olanda kart bilgisi taşıyan uçlar: tarama bunları görmüyorsa kördür.
+const KARTLI = ["accounts", "accounts/:id", "accounts/:id/ekstre.pdf", "bank/accounts/:id", "cash", "cash.pdf", "cheques", "cheques/:id", "cheques/export.xlsx", "invoices/:id", "invoices/portfolio", "plans", "plans/:id", "plans/liste.pdf", "dues", "cases/:key/plans", "cases/:key/activity"].map(uc => `${W}/${uc}`).concat("/api/mobil");
+const YALNIZ_GORME = ["plans.view"];
+const HEPSI = ["plans.view", "plans.collect", "plans.manage"];
+
+describe("Taksit Kartlarını Görme yetkisi olmayana kart bilgisi gitmez", { concurrency: false }, () => {
+  let side;
+  let api;
+  let v;
+  let liste;
+  const roller = {};
+  before(async () => {
+    const s = saat("2026-11-01");
+    side = await boot({ log: createLogger("silent"), now: s.now });
+    api = side.api;
+    v = await taksitVerisi(side, s);
+    // Aynı adlı kart: adı cari adıyla aynı olduğunda cari adı yerinde kalır.
+    v.adas = (await must("cari", api.post(`${W}/accounts`, { name: "Aynı Adlı", type: "customer" }))).id;
+    v.adasKart = (await must("kart", api.post(`${W}/plans`, { name: "Aynı Adlı", registeredOn: "2026-11-06", total: "910", accountId: v.adas, mode: "auto", count: 2, firstDue: "2026-12-10" }))).id;
+    v.raporlar = (await must("merkez", api.get(`${W}/report-center`))).reports.map(rapor => rapor.id);
+    liste = adresler(side, v);
+    const ac = async (ad, rol, grants) => { roller[ad] = await kisi(side.server, api, ad, rol, grants); };
+    await ac("goren", "muhasebe", null);
+    await ac("muhasebe-dar", "muhasebe", { remove: YALNIZ_GORME });
+    await ac("muhasebe-raporsuz", "muhasebe", { remove: [...HEPSI, "overview.view"] });
+    await ac("avukat-dar", "avukat", { remove: YALNIZ_GORME });
+    await ac("avukat-gecmissiz", "avukat", { remove: [...HEPSI, "audit.view"], add: ["whatsapp.send"] });
+    await ac("personel-dar", "personel", { remove: YALNIZ_GORME });
+  });
+  after(() => side.server.close());
+  const oku = (ad, url) => must(`${ad} ${url}`, roller[ad].client.get(encodeURI(url)));
+
+  it("bütün GET uçları, bütün roller: kart adı, taksit tutarı ve açıklaması yalnız izinli yerlerde", { timeout: 300_000 }, async () => {
+    const goren = await tara(roller.goren.client, liste);
+    assert.deepEqual(KARTLI.filter(uc => !goren.sizan.has(uc)), [], "yetkisi olanda kart görünür (taramanın gözü açık)");
+    const izinli = { "muhasebe-dar": FINANS, "muhasebe-raporsuz": [], "avukat-dar": [...SILINEN, ...GECMIS], "avukat-gecmissiz": SILINEN, "personel-dar": [] };
+    for (const [ad, yerler] of Object.entries(izinli)) {
+      const { sizan, okunan } = await tara(roller[ad].client, liste);
+      assert.ok(okunan.size > 40, `${ad}: ${okunan.size} uç okundu`);
+      assert.deepEqual([...sizan].filter(([uc]) => !yerler.includes(uc)), [], ad);
+    }
+  });
+
+  it("raporlar: yalnız Banka Raporları yetkisi olan kart adını görmez; İşlem Geçmişi kendi yetkisiyle", async () => {
+    const adli = async ad => {
+      const out = [];
+      for (const { id } of (await oku(ad, `${W}/report-center`)).reports) {
+        const res = await roller[ad].client.raw("GET", `${W}/report-center/${id}/xlsx?preset=all&account=${v.hasan}`);
+        if (res.status === 200 && izleri(metin(res)).length) out.push(id);
+      }
+      return out;
+    };
+    assert.deepEqual([await adli("avukat-gecmissiz"), await adli("avukat-dar")], [[], ["islem-gecmisi"]]);
+    const satir = (await oku("avukat-dar", `${W}/report-center/taksit-banka-hareketleri?preset=all`)).rows;
+    assert.deepEqual(satir.map(row => [row[2], row[3], row[7]]), [["", "Hasan Çınar", "303,00 TL"]], "satır, cari ve tutar kalır");
+    assert.equal((await oku("muhasebe-dar", `${W}/report-center/taksit-banka-hareketleri?preset=all`)).rows[0][2], "GİZLİKART", "Finans Raporları yetkisi olan bugünkü gibi");
+  });
+
+  it("sayılar aynı: bakiye, Gecikmiş Borç, hareket satırlarının tutarı; satırların toplamı bakiyeyi tutar", async () => {
+    const kalan = ({ planTotal, planRemaining, overdueInstallments, overdue, overdueCount, ...rest }) => rest;
+    for (const cari of [v.hasan, v.fatma, v.ucuncu, v.dorduncu, v.adas]) {
+      const [tam, dar] = [await oku("goren", `${W}/accounts/${cari}`), await oku("personel-dar", `${W}/accounts/${cari}`)];
+      assert.deepEqual(dar.totals, kalan(tam.totals));
+      assert.deepEqual(dar.ledger.map(line => [line.id, line.date, line.label, line.debit, line.credit, line.balance]), tam.ledger.map(line => [line.id, line.date, line.label, line.debit, line.credit, line.balance]));
+      assert.equal(Math.round(dar.ledger.reduce((sum, line) => sum + (line.debit - line.credit) * 100, 0)), Math.round(dar.totals.balance * 100));
+      assert.deepEqual([dar.plans, dar.plansHidden, "plansHidden" in tam], [[], true, false]);
+    }
+    const [tam, dar] = [await oku("goren", `${W}/accounts`), await oku("personel-dar", `${W}/accounts`)];
+    const satir = item => [item.id, item.name, item.debit, item.credit, item.balance, item.overdue, item.overdueCount];
+    assert.deepEqual([dar.accounts.map(satir), dar.totals.balance, dar.totals.overdue, dar.total], [tam.accounts.map(satir), tam.totals.balance, tam.totals.overdue, tam.total]);
+    assert.ok(tam.totals.planRemaining > 0 && !("planRemaining" in dar.totals), "sayfa toplamı da gitmez");
+    assert.deepEqual(Object.keys(tam.accounts[0]).filter(key => !(key in dar.accounts[0])).sort(), ["activePlans", "next", "overdueInstallmentCount", "overdueInstallments", "planCount", "planOverdueCount", "planOwnRemaining", "planRemaining"]);
+  });
+
+  it("satırın açıklaması: ad gider, taksit sayısı kalır; kart adı cari adıyla aynıysa cari adı yerinde", async () => {
+    const not = async (ad, cari) => (await oku(ad, `${W}/accounts/${cari}`)).ledger.filter(line => line.kind === "plan").map(line => line.note);
+    assert.deepEqual(await not("goren", v.hasan), ["GİZLİKART · 2 taksit", "SAKLIKART · 2 taksit · 4.440,00 TL borç taksitlendirildi"]);
+    assert.deepEqual(await not("personel-dar", v.hasan), ["2 taksit", "2 taksit"]);
+    const adas = await oku("personel-dar", `${W}/accounts/${v.adas}`);
+    assert.deepEqual([adas.name, adas.ledger.map(line => line.note)], ["Aynı Adlı", ["2 taksit"]]);
+    const pdf = await roller["personel-dar"].client.raw("GET", `${W}/accounts/${v.adas}/ekstre.pdf`);
+    assert.match(pdfText(pdf.buffer), /Cari Ekstre · Aynı Adlı/);
+  });
+
+  it("süzgeç, arama ve sütunlar: kimin kartı olduğu anlaşılmaz", async () => {
+    const adlar = async (ad, ek) => (await oku(ad, `${W}/accounts${ek}`)).accounts.map(item => item.name);
+    const hepsi = await adlar("personel-dar", "");
+    assert.deepEqual([await adlar("personel-dar", "?plan=has"), await adlar("personel-dar", "?plan=none")], [hepsi, hepsi]);
+    assert.ok((await adlar("goren", "?plan=none")).length < hepsi.length);
+    const cek = async (ad, q) => (await oku(ad, `${W}/cheques?q=${q}`)).total;
+    assert.deepEqual([await cek("goren", "gizlikar"), await cek("avukat-dar", "gizlikar"), await cek("avukat-dar", "77")], [1, 0, 1]);
+    const basliklar = async (ad, url) => Object.values(xlsxSheets((await roller[ad].client.raw("GET", url)).buffer))[0].find(row => row.length > 5);
+    const fark = async url => { const dar = await basliklar("avukat-dar", url); return (await basliklar("goren", url)).filter(ad => !dar.includes(ad)); };
+    assert.deepEqual([await fark(`${W}/accounts/export.xlsx`), await fark(`${W}/accounts/group-summary.xlsx?period=thisMonth`), await fark(`${W}/cheques/export.xlsx`)], [["Taksitten Kalan"], ["Taksitlerden Kalan", "Geciken Taksit"], ["Taksit Kartı"]]);
+    for (const url of [`${W}/accounts/liste.pdf`, `${W}/accounts/group-summary.pdf`, `${W}/accounts/${v.hasan}/ekstre.pdf`]) {
+      const yazi = async ad => pdfText((await roller[ad].client.raw("GET", url)).buffer);
+      assert.match(await yazi("goren"), /Taksit(ten|lerden) Kalan/, url);
+      assert.doesNotMatch(await yazi("personel-dar"), /Taksit(ten|lerden) Kalan|Geciken Taksit/, url);
+    }
+    const grup = await oku("personel-dar", `${W}/accounts/group-summary`);
+    assert.deepEqual([JSON.stringify(grup).includes("planRemaining"), JSON.stringify(grup).includes("lateInstallments"), grup.totals.overdue > 0], [false, false, true]);
+  });
+
+  it("fatura: kartın adı, tutarı ve ödeme planı gitmez; belgenin Kalan'ı ve durumu kalır; Düzenle'yi yapabilen planı alır", async () => {
+    const [tam, dar, raporsuz] = [await oku("goren", `${W}/invoices/${v.satis}`), await oku("muhasebe-dar", `${W}/invoices/${v.satis}`), await oku("muhasebe-raporsuz", `${W}/invoices/${v.satis}`)];
+    assert.equal(tam.plan.name, "ÖRTÜLÜKART");
+    assert.deepEqual([dar.plan, dar.payment.installments], [{ status: "active" }, tam.payment.installments]);
+    assert.deepEqual([raporsuz.plan, "installments" in raporsuz.payment], [{ status: "active" }, false]);
+    for (const key of ["open", "paid", "payState", "payStateLabel", "dueDate"]) assert.equal(dar[key], tam[key], key);
+    assert.match(tam.cancelNotice, /505,00 TL/);
+    assert.match(dar.cancelNotice, /Taksit kartına alınan tahsilat iptalden sonra/);
+  });
+
+  it("yazma yanıtları ve hata iletileri: kart bilgisi taşımaz, kayıt doğru yazılır", async () => {
+    const { client } = roller["muhasebe-dar"];
+    const temiz = (ad, res, durum = 200) => { assert.equal(res.status, durum, `${ad}: ${JSON.stringify(res.data)}`); assert.deepEqual(izleri(JSON.stringify(res)), [], ad); return res; };
+    temiz("cari tahsilat", await client.post(`${W}/accounts/${v.hasan}/entries`, { kind: "in", method: "cash", amount: "12", date: "2026-11-10", similarOk: true }));
+    const cek = side.db.prepare("SELECT id, plan_id AS plan FROM cheques").get();
+    const once = temiz("çek", await client.get(`${W}/cheques/${cek.id}`)).data;
+    assert.equal(once.planId, cek.plan, "karşılıksız ve Düzenle bağı bilir");
+    temiz("çek düzelt", await client.put(`${W}/cheques/${cek.id}`, { serialNo: "78", updatedAt: once.updatedAt }));
+    assert.equal(side.db.prepare("SELECT plan_id AS plan FROM cheques WHERE id = ?").get(cek.id).plan, cek.plan, "evrakın kart bağı durur");
+    const karta = govde => client.post(`${W}/plans/${v.sakli}/entries`, { kind: "in", method: "cash", date: "2026-11-10", similarOk: true, ...govde });
+    assert.deepEqual(Object.keys(temiz("karttan", await karta({ amount: "13" })).data).sort(), ["entryId", "id"]);
+    for (const [ad, govde, durum] of [["kalanı aşan", { amount: "99999" }, 409], ["fazla iade", { kind: "out", amount: "9999" }, 400]]) assert.doesNotMatch(temiz(ad, await karta(govde), durum).error, /TL|₺/, `${ad}: kartın kalanı yazmaz`);
+    temiz("yeni kart sınırı", await client.post(`${W}/plans`, { name: "Yeni", total: "99999", accountId: v.dorduncu, coversBalance: true, registeredOn: "2026-11-10", mode: "manual" }), 400);
+    temiz("sınır", await client.get(`${W}/plans/taksitlendirilebilir?account=${v.dorduncu}`));
+    temiz("faturayı sil", await client.del(`${W}/invoices/${v.satis}`), 409);
+    const kart = await must("kart", api.get(`${W}/plans/${v.sakli}`));
+    assert.equal(kart.totals.ownPaid ?? kart.entries.reduce((sum, entry) => sum + entry.amount, 0), 13, "tahsilat kartın defterine yazıldı");
+  });
+
+  it("canlı olay kart bilgisi taşımaz; yetki geri verilince aynı oturum kartları görür, kaldırılınca görmez", async () => {
+    const { client, id } = roller["personel-dar"];
+    const akis = await fetch(`${side.server.base}/api/events`, { headers: { cookie: client.client.cookie } });
+    const okuyucu = akis.body.getReader();
+    await must("kart adı", api.put(`${W}/plans/${v.gizli}`, { note: "GİZLİNOT", total: "7778" }));
+    let yazi = "";
+    while (!yazi.includes('"plans"')) yazi += new TextDecoder().decode((await okuyucu.read()).value);
+    await okuyucu.cancel();
+    assert.deepEqual(izleri(yazi), []);
+    const yetki = remove => api.client.patch(`/api/admin/users/${id}`, { grants: { add: [], remove } });
+    assert.equal((await yetki([])).status, 200);
+    assert.equal((await oku("personel-dar", `${W}/accounts/${v.hasan}`)).plans.length, 2);
+    assert.equal((await yetki(YALNIZ_GORME)).status, 200);
+    assert.equal((await oku("personel-dar", `${W}/accounts/${v.hasan}`)).plans.length, 0);
+  });
+
+  it("ekran: Cari Listesi, Grup Özeti ve cari kartında taksit sütunu, kutusu, bölümü çizilmez; yetkilide çizilir", async () => {
+    const kaynak = readFileSync(new URL("../client/assets/hof-accounts.js", import.meta.url), "utf8").replace(/\r\n/g, "\n");
+    const ciz = (ad, view) => {
+      const bas = kaynak.indexOf(`  function ${ad}() {`);
+      const son = kaynak.indexOf("\n  }\n", bas);
+      let html = "";
+      const HOF = { can: () => true, formatDate: String, invoices: {}, swap: (_, yeni) => { html = yeni; } };
+      const saf = { esc: String, money: String, HOF: new Proxy(HOF, { get: (hedef, key) => (key in hedef ? hedef[key] : bosluk()) }), body: () => ({ querySelector: () => null, querySelectorAll: () => [] }), view, LEDGER_FILTERS: [["all", "Tümü", () => true]], WAYS: [], OPENING_LABEL: "", swapPeriod: (_, yeni) => { html = yeni; }, groupColumns: null };
+      const bosluk = () => new Proxy(() => "", { get: (_, key) => (key === Symbol.toPrimitive ? () => "" : key === "map" ? () => [] : key === "size" ? 0 : key === "has" ? () => false : bosluk()) });
+      const ortam = new Proxy(saf, { has: (_, key) => typeof key === "string" && !(key in globalThis), get: (hedef, key) => (key === Symbol.unscopables ? undefined : key in hedef ? hedef[key] : bosluk()) });
+      const sutunlar = /  const groupColumns = data => \[[\s\S]*?\n  \];/.exec(kaynak)[0].replace("const groupColumns =", "groupColumns =");
+      vm.runInThisContext(`(function (ortam) { with (ortam) { ${sutunlar}\n${kaynak.slice(bas, son)}\n  }\n${ad}(); } })`)(ortam);
+      return html;
+    };
+    const var_ = { list: /<th>Taksit<\/th>|Taksitlerden Kalan/, groups: /Taksitlerden Kalan|Geciken Taksit/, card: /Taksit Kartları|Taksitten Kalan|data-open-plan/ };
+    for (const [ad, gorur] of [["goren", true], ["personel-dar", false]]) {
+      const cizim = {
+        list: ciz("renderList", { list: await oku(ad, `${W}/accounts`), selected: new Set(), excluded: new Set(), q: "" }),
+        groups: ciz("renderGroups", { groups: await oku(ad, `${W}/accounts/group-summary`), openGroups: new Set(), q: "" }),
+        card: ciz("renderCard", { account: await oku(ad, `${W}/accounts/${v.hasan}`), ledgerFilter: "all" }),
+      };
+      for (const [yer, html] of Object.entries(cizim)) {
+        assert.ok(html.length > 300, `${yer} çizildi`);
+        assert.equal(var_[yer].test(html), gorur, `${ad} ${yer}`);
+        if (!gorur) { assert.deepEqual(izleri(html), [], yer); assert.doesNotMatch(html, /undefined|NaN/, yer); }
+      }
+      assert.match(cizim.card, /Gecikmiş Borç/);
+    }
+  });
+});
+
+describe("devredilmiş dosya", { concurrency: false }, () => {
+  it("yeni yılda ve arşivde de kart bilgisi gitmez; bakiye ve Gecikmiş Borç aynı", { timeout: 300_000 }, async () => {
+    const s = saat("2026-11-01");
+    const side = await boot({ log: createLogger("silent"), now: s.now });
+    try {
+      const sirket = (await must("şirket", side.api.post("/api/companies", { name: "İkinci Şirket" }))).company.id;
+      const { api, db } = sirketten(side, sirket);
+      const v = await taksitVerisi({ api }, s);
+      const { client, id } = await kisi(side.server, side.api, "personel-dar", "personel", { remove: YALNIZ_GORME });
+      await must("şirket kutusu", side.api.put(`/api/companies/access/${id}`, { companies: [sirket] }));
+      s.gun("2027-01-05");
+      await devret(side.api, sirket, "2026-12-31");
+      const dosya = db();
+      const liste = adresler({ db: dosya }, v);
+      dosya.close();
+      for (const arsiv of ["", "2026"]) {
+        const [dar, tam] = [sirketten({ api: client }, sirket, arsiv).api, sirketten(side, sirket, arsiv).api];
+        assert.deepEqual([...(await tara(dar, liste, "2575")).sizan], [], arsiv || "yeni yıl");
+        const oku = async kim => (await must("cari", kim.get(`${W}/accounts/${v.hasan}`))).totals;
+        const [a, b] = [await oku(dar), await oku(tam)];
+        assert.deepEqual([a.balance, a.overdueDebt, "planRemaining" in a, b.planRemaining > 0], [b.balance, b.overdueDebt, false, true]);
+      }
+    } finally {
+      await side.server.close();
+    }
+  });
+});
+
+describe("telefon: ofis kapalıyken açılan son özet aynı kurala uyar", { concurrency: false }, () => {
+  it("özet kişinin kendi yetkisiyle hazırlanır: kart bölümü ve kart bilgisi yok, cariler ve bakiyeler var", { timeout: 120_000 }, async () => {
+    const ofis = await mobilOfis("2026-11-01T10:00:00+03:00");
+    try {
+      const s = { gun: gun => ofis.saat(`${gun}T10:00:00+03:00`) };
+      const v = await taksitVerisi(ofis, s);
+      const telefonlar = {};
+      for (const [ad, grants] of [["goren", {}], ["gormeyen", { remove: YALNIZ_GORME }]]) {
+        await kisi(ofis.server, ofis.api, ad, "personel", grants);
+        telefonlar[ad] = await ofis.esle(ad, "Personel-2026!");
+      }
+      assert.equal((await ofis.sync.uploadNow()).ok, true);
+      const oku = async ad => { const r = await ofis.ozet(telefonlar[ad]); assert.equal(r.status, 200, r.text); return Object.values(r.veri.sirketler)[0]; };
+      const [tam, dar] = [await oku("goren"), await oku("gormeyen")];
+      assert.ok("/plans" in tam && KARTLAR.some(ad => JSON.stringify(tam).includes(ad)));
+      assert.deepEqual(["/plans" in dar, izleri(JSON.stringify(dar))], [false, []]);
+      assert.deepEqual(dar["/accounts"], tam["/accounts"]);
+      const kart = bolum => bolum[`/accounts/${v.hasan}`].totals;
+      assert.deepEqual([kart(dar).balance, kart(dar).overdueDebt], [kart(tam).balance, kart(tam).overdueDebt]);
+    } finally {
+      await ofis.close();
+    }
+  });
+});
