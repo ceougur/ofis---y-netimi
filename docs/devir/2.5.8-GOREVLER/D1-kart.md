@@ -8,7 +8,7 @@ BEKLER: 2. adım, S-258-14 (1-İ) ve S-258-10 (1-K) yanıtı "YANITLAR"da yazıl
 AYNI ANDA ÇALIŞAN KOMŞU: `server/routes/invoices.mjs` (DEVİR-BELGE, STOK-BANKA) ve `client/assets/hof-invoices.js` (STOK-BANKA). Siz yalnız 4. adımın yerlerine dokunursunuz (plan değişikliği: invoices.mjs touchedCardDelta çevresi; hof-invoices.js plan ve onay penceresi). `server/lib/obligation-queue.mjs` ve `server/routes/plans.mjs` yalnız sizindir.
 Planlar: `docs/devir/2.5.8-GOREVLER/plan-arastirma/isler/kart-sayi/plan.md` (1 ve 2) · `…/isler/sinirlar/plan.md` (13/2-p3.184) · `…/isler/kart-ekran/plan.md` (10).
 1. **1**: iki kartı da kısmen bölünmüş müşteride kartların Kalan'ı (toplam bakiyeyi aşmaz, 1.000 olması gereken 700 görünmez).
-2. **1-İ ve 1-K** (1-İ → S-258-14, 1-K → S-258-10; 1 ile AYNI turda): stoktan iade bir kartı bitirince artanın iki kez düşmesi · karttan alınan paranın iki kartta birden sayılması. 1-İ'ye hayır denirse `deneme-soru-I-B.patch` hâli.
+2. **1-İ ve 1-K** (1-İ → S-258-14, 1-K → S-258-10; 1 ile AYNI turda): stoktan iade bir kartı bitirince artanın iki kez düşmesi · karttan alınan paranın iki kartta birden sayılması. 1-İ'ye hayır denirse 1. işin yaması 1-İ parçası olmadan yazılır (yeri: aynı planın "1-İ" bölümü).
    DİKKAT (rastgele denetim, tohum 201): 1'in düzeltmesi 1-K'nin A'sı OLMADAN, karttan tahsilatlı bir müşteride (201/47) bugün tutan Kalan toplamını bozuyor; A ile bozulan 0. 1-K'ye A denmezse o müşteri önce açıklanır, bozulan 0 olmadan birleşmez (ders 64).
    2. iş ÇIKTI (2.5.7'de düzelmiş): yalnız M1–M7 hücreleri yeni teste girer.
 3. **13/2-p3.184**: kart açıldığı gün indirim yazılmışsa borç silinince kart da küçülür (`server/routes/plans.mjs` debtCovers).
@@ -19,8 +19,8 @@ Planlar: `…/isler/kart-ekran/plan.md` (9) · `…/isler/kart-ek/plan.md` (ET-1
 5. **9** (S-258-12): silinen kart geri gelir. 1'den ÖNCE yapılmaz: Kalan zaten bakiyeyi aşan iki kartta toplam denetimi haksız reddeder.
 6. **ET-14** (S-258-14): geri yüklenen borç, araya giren iadeyi hiç silinmemiş gibi böler (taramadaki yön tersti: bugün 160, doğrusu 100). 1 birleştikten sonra iki kalan fark (bölünmemiş kısımlı kart) yeniden koşulur.
 7. **ET-28** (S-258-14): çekte Taksite Say "Hayır" bağı kaldırır; aynı kökten iki 400 hatası (cari değiştirme, Kapatılacak Fatura seçme) da kapanır (`client/assets/hof-cheques.js`). Kalıcı ekran testi AKAN saatle.
-8. **ET-16** (S-258-8): Yeni Borç kartının tarihi bugün, adı "Borç Tarihi"; Mevcut Borç'ta carinin tarihi aynen. Tek kart, Toplu Taksitlendir ve Excel yolu birlikte. Beklentisi değişen: duzeltmeler-212, senaryo-212 (2.0.12).
-9. **21** (S-258-7; S-258-5'in biçimi): taksitte pazarlık indirimi. Borç sırasının girdisine dokunur.
+8. **ET-16** (S-258-8): Yeni Borç kartının tarihi bugün, adı "Borç Tarihi"; Mevcut Borç'ta carinin tarihi aynen. Tek kart, Toplu Taksitlendir ve Excel yolu birlikte. Taksitler listesinin PDF / Excel'i (plans.mjs) ve Taksit Kartları raporundaki (report-center.mjs) tarih sütununun başlığı da "Kayıt / Borç Tarihi" olur; yoksa 2.0.12'nin şikâyeti geri gelir. Beklentisi değişen: duzeltmeler-212, senaryo-212 (2.0.12).
+9. **21** (S-258-7; S-258-5'in biçimi): taksitte pazarlık indirimi. Borç sırasının girdisine dokunur. Faturalı kartta indirimden sonra Fatura listesindeki "Açık" tutarın ne göstereceği `…/isler/son-kart/plan.md` K2'de; o satır okunmadan başlanmaz.
 10. **ET-15** (S-258-30; plan `…/isler/sinirlar/plan.md` 13/2-p3.182): 2.5.6'nın fazla küçülttüğü kartların listesi; hiçbir rakam kendiliğinden değişmez.
 
 ## PARÇA C (B birleştikten sonra, ayrı tur) — **ET-17** (S-258-9): Mahsup Et ilk taksitten düşsün
