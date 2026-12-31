@@ -42,7 +42,7 @@ export const YOLLAR = {
   "cek-sil": { hedef: "cek", geri: "cek-sil" },
   "cek-tahsil-geri": { hazir: "cek", hedef: "cek-tahsil", geri: "cek-geri" },
   "cek-karsiliksiz-geri": { hazir: "cek", hedef: "cek-karsiliksiz", geri: "cek-geri" },
-  "kart-sil-geri": { hazir: "kart", hedef: "kart-sil", geri: "geri-yukle", acik: "409 cover-exceeds: kart seçmeden para alınmışsa ya da Alacak Yaz varsa silinen kart geri yüklenmez" },
+  "kart-sil-geri": { hazir: "kart", hedef: "kart-sil", geri: "geri-yukle" },
   "tahsilat-sil-geri": { hazir: "in", hedef: "in-sil", geri: "geri-yukle" },
   "cek-sil-geri": { hazir: "cek", hedef: "cek-sil", geri: "geri-yukle" },
 };
