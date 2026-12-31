@@ -468,6 +468,8 @@ class Gecis:
         self.evrak, self.pos, self.supheli, self.kart, self.yoldaki = {}, {}, {}, {}, {}
         self.uyarilar, self.acilis_olabilir = [], []
         self.kg16 = {}                       # S47 / S51 (README W2, W3, W10): aday kimliği → {cari, yon, tutar, tarih, seq, onay}
+        self.gun_ici = {}                    # bakım 27 — S-258-11 = A (README İ27-1): (cari, gün) → o gün Al'dan önce yazılmış faturasız ödemelerden ilkinin yazım sırası
+        self.gun_ici_odeme = set()           # bakım 27: Al'dan önce yazıldığı için kuyrukta Al'dan önce sayılan ödemeler (kaynak kimliği)
         self.supheli_olay = []               # (tarih, seq, cari, "tahsil" | "degersiz", tutar, kayıt, hedef) — şüpheli kuyruğu (M13, K3; S14 hedef)
         # S14 A (README Y1–Y5): şüpheli caride faturaya bağlı çek / senet → plan {tahsilat: [(kayıt, tutar)]} (Dosya.gecis yakınsatır), adaylar ölçülür
         self.s14 = dict(s14 or {})
@@ -516,7 +518,17 @@ class Gecis:
         rs = self.supheli.get(c, [])
         return sum(r["kalan"] for r in rs), sum(r["karsilik"] for r in rs)
 
-    def _supheliden_dus(self, k, c, t, kart_tarihi=None):
+    def _sonraki_al(self, k, r):
+        """Bakım 27 (README İ27-1): r, k ile aynı gün ve k'den SONRA yazılmış şüpheli kaydı mı."""
+        rk = self.d.kaynaklar.get(r["id"])
+        return r["tarih"] == k.tarih and rk is not None and rk.seq > k.seq
+
+    def _gun_ici_mi(self, k, yol):
+        """Bakım 27 — S-258-11 = A'nın kapsamı (README İ27-1, İ27-3): carinin kartından faturasız nakit / havale / POS. Taksit kartı, çek / senet, faturaya bağlı para, Kredi
+        Kartına İade eski gün sırasında; donmuş 2.4.9 türetmesi de."""
+        return yol in ("nakit", "havale", "pos") and not k.v.get("fatura") and not k.v.get("taksit_karti") and self.donma is None
+
+    def _supheliden_dus(self, k, c, t, kart_tarihi=None, gun_ici=False):
         """K3: carinin alacak satırı kayıt tarihinden sonra geldiyse ÖNCE şüpheli tutardan düşer (A 128; en eski kayıt önce; aşan A 120).
         Taksit tahsilatı yalnız kartın açılış tarihi ≤ kayıt tarihi olan kayıtlardan düşer (kart_tarihi). K6: karşılık > kalan → 644."""
         sat, cozulme, kalan = [], [], t
@@ -524,6 +536,8 @@ class Gecis:
             if kalan <= 0:
                 break
             if r["kalan"] <= 0 or r["tarih"] > k.tarih or (kart_tarihi is not None and kart_tarihi > r["tarih"]):
+                continue
+            if gun_ici and kalan == t and self._sonraki_al(k, r):     # bakım 27 (README İ27-1); daha eski kaydı kısmen kapatmış ödemenin artanı eski kuralda (İ27-3)
                 continue
             kalan -= self._kayittan_dus(k, c, r, min(kalan, r["kalan"]), sat, cozulme)
         return sat, cozulme, kalan
@@ -904,7 +918,11 @@ class Gecis:
             kt = self.kart.get(v["taksit_karti"])
             if kt is not None and kt.get("ilk_kaynak", kt["kaynak"]) != "mevcut_borc":
                 kart_t = kt["tarih"]
-        sup, cozulme, kalan = self._supheliden_dus(k, c, t, kart_t) if uygun else ([], [], t)
+        gun_ici = self._gun_ici_mi(k, yol)
+        sup, cozulme, kalan = self._supheliden_dus(k, c, t, kart_t, gun_ici) if uygun else ([], [], t)
+        if gun_ici and not sup and any(self._sonraki_al(k, r) for r in self.supheli.get(c, [])):
+            self.gun_ici_odeme.add(k.id)
+            self.gun_ici[(c, k.tarih)] = min(k.seq, self.gun_ici.get((c, k.tarih), k.seq))
         if not uygun and self.donma is not None and k.tarih <= self.donma and self._s14_aday_mi(k, c, yol):
             raise AssertionError(f"senaryo hatası: A7 s93 — 2.4.9 kuralıyla donan dönemde şüpheli caride faturaya bağlı tahsilat ({k.id}); kâhinin 2.4.9 S14 türetmesi "
                                  "eski sürümün gerçek koduyla doğrulanmadı — kâhin susar (README bakım 13 Ü17)")
@@ -3003,6 +3021,19 @@ class Dosya:
                 if mm.kaynak == gk and (ss["e"] or {}).get("k") == "odeme:" + gk:
                     azalt[(mm.id, ii)] = azalt.get((mm.id, ii), 0) + s["a"]
                     break
+        # bakım 27 — S-258-11 = A (README İ27-1): Al'dan önce yazılmış faturasız ödemesi olan günde o ödemeler, onlardan sonra yazılan Al'lar ve ilk Al'dan sonra yazılan borçlar
+        # YAZIM sırasıyla (1.5; önceki borçlardan sonra); o Al'ların Değersiz'i 1.7; öbür alacak satırları eski yerinde (2)
+        al_sirasi = {m.kaynak: m.seq for m, _, s in satirlar if (s["e"] or {}).get("tur") == "supheli_transfer"}
+        ilk_al = {}
+        for m, _, s in satirlar:
+            if m.kaynak in al_sirasi and m.seq > g.gun_ici.get((c, m.tarih), m.seq):
+                ilk_al[m.tarih] = min(m.seq, ilk_al.get(m.tarih, m.seq))
+
+        def gun_yeri(m, s):
+            if m.tarih in ilk_al and m.sinif == 1:
+                if m.kaynak in g.gun_ici_odeme or (m.kaynak in al_sirasi and m.seq >= ilk_al[m.tarih]) or (s["b"] and m.tur not in GUN_SINIFI and m.seq > ilk_al[m.tarih]):
+                    return 3, 1.5
+            return GUN_SINIFI.get(m.tur, 3), 0 if s["b"] else 2
         olaylar = []
         for m, i, s in satirlar:
             if (m.id, i) in cikar:
@@ -3010,7 +3041,7 @@ class Dosya:
             tutar = (s["b"] or s["a"]) - azalt.get((m.id, i), 0)
             if tutar <= 0:
                 continue
-            olaylar.append(((m.tarih, m.sinif, GUN_SINIFI.get(m.tur, 3), 0 if s["b"] else 2, m.seq, m.id, i), "satir", (m, i, s, tutar)))
+            olaylar.append(((m.tarih, m.sinif, *gun_yeri(m, s), m.seq, m.id, i), "satir", (m, i, s, tutar)))
         for kid, kt in g.kart.items():
             if kt["cari"] != c:
                 continue
@@ -3032,7 +3063,10 @@ class Dosya:
                 olaylar.append(((tarih, 1, 3, 2, seq, "", -1), "mahsup", (k1, k2, tut, kid)))
         for (tarih, seq, cc, tur, tut, kayit, hedef) in g.supheli_olay:
             if cc == c and tarih <= t:
-                olaylar.append(((tarih, 1, GUN_SINIFI["degersiz_yaz"] if tur.startswith("degersiz") else 3, 2, seq, "", -1), "supheli", (tur, tut, kayit, hedef)))
+                yer = (GUN_SINIFI["degersiz_yaz"], 2) if tur.startswith("degersiz") else (3, 2)
+                if tur.startswith("degersiz") and tarih in ilk_al and al_sirasi.get(kayit, -1) >= ilk_al[tarih]:
+                    yer = (3, 1.7)                    # bakım 27 (README İ27-1)
+                olaylar.append(((tarih, 1, *yer, seq, "", -1), "supheli", (tur, tut, kayit, hedef)))
         for (tarih, seq, cc, tid, hedef, tut) in g.s14_aday:   # S14 (README Y2): tahsilat anı ölçümü, o tahsilatın şüpheli kapamasından ÖNCE
             if cc == c and tarih <= t:
                 olaylar.append(((tarih, 1, 3, 2, seq, "", -2), "s14", (tid, hedef, tut)))
@@ -4883,8 +4917,10 @@ class Model:
             out["cariler"][c] = {"bakiye": ch_bal, "acilis": artik}
             out["ekstre_cariler"].append(c)
             # bakım 23 — S-255-2 = A (README İ23-4): devir ekstresi de cari görünümüdür — iptal edilen faturanın iki maddesi toplamlara girmez
-            hb = sum(s["b"] for m in arsiv.maddeler() if m.tarih <= K and not m.ek.get("iptal_izi") for s in m.satirlar if s["h"] == ch and s["c"] == c)
-            ha = sum(s["a"] for m in arsiv.maddeler() if m.tarih <= K and not m.ek.get("iptal_izi") for s in m.satirlar if s["h"] == ch and s["c"] == c)
+            # bakım 27 — S-258-13 = A, üçüncü satır (README İ27-6): toplamlar 120 + 128; Şüpheli Alacağa Al ve Şüpheliden Çıkar tutarın yalnız yerini değiştirir, SAYILMAZ
+            hs = [s for m in arsiv.maddeler() if m.tarih <= K and not m.ek.get("iptal_izi") and m.tur not in ("supheliye_al", "supheliden_cikar")
+                  for s in m.satirlar if s["h"] in (ch, "128") and s["c"] == c]
+            hb, ha = sum(s["b"] for s in hs) - bal.get(("128", c), 0), sum(s["a"] for s in hs)
             satir, bak = [], 0
 
             def yaz(aciklama, borc, alacak, vade=None):
