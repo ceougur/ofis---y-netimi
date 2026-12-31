@@ -4,6 +4,8 @@ KULLANICI (31.12.2026 09.21 TSİ, AYNEN): "sabah raporu hazırlayan oturuma mobi
 KULLANICI (aynı sabah, AYNEN): "whatsapp özel bilgi istiyor ben yapıyım demiştin bir önceki sefer" → WHATSAPP bu görevde YOK, ana oturumda kalır.
 BAŞ MİMAR KARARI: ikinci iş STOK-BANKA. Özel bilgi ve canlı servis istemez, başka paketi beklemez; 2.5.7'nin Alış Fiyatı kodunu siz yazdınız.
 
+KULLANICI (31.12.2026 ~18.00 TSİ, AYNEN): "diğer oturuma düzeltme işi verme teslim ettiğinde düzeltme çıkarsa kendin yap" → teslimlerde çıkan düzeltmeyi ana oturum yazar; öbür oturuma geri gönderilmez.
+
 **Tek cümle:** iki işi şimdi, kendi kopyanızda yazın; her birini yama ve notla ana oturuma teslim edin; depoya, dala, GitHub'a hiçbir şey göndermeyin.
 
 ## Görevler
