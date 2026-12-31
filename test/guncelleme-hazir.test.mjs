@@ -22,6 +22,7 @@ import assert from "node:assert/strict";
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { DatabaseSync } from "node:sqlite";
 import { after, before, describe, it } from "node:test";
 import { ADMIN_PASSWORD, buildTestRelease, client, counts, prepareInstall, releaseEntry, sleep, startActivity, startFeed, startService, stopAllActivity, waitFor } from "./guncelleme-gercek/ortak.mjs";
 
@@ -149,11 +150,13 @@ describe("Otomatik güncelleme: arka planda indir, sonraki açılışta kur (ger
       assert.equal((await admin.post("/api/admin/backups", { company: "001" })).status, 200, "yedek");
       const dir = path.join(root, "backups", "001 - Şirket 1");
       const name = readdirSync(dir).filter(file => file.endsWith(".sqlite")).sort().at(-1);
-      const eklenen = await admin.post("/api/admin/users", { username: "sonradan", name: "Yedekten Sonra", role: "personel", password: "Sonradan-Parola-2026", mustChangePassword: false });
-      assert.equal(eklenen.status, 200, `yedekten sonraki kayıt: ${JSON.stringify(eklenen.data).slice(0, 200)}`);
       // Programın kendi hazırlığı (lib/company-backups.mjs stageRootRestore): kopya + işaret; süreç açılmadan kapandı.
       const next = await restart({ retryDelays: [] }, () => {
-        assert.equal(counts(root).kullanici, before.kullanici + 1, "ön koşul: canlıda yedekten sonraki kayıt var");
+        // Yedekten sonra canlı ayrışır (lisans servisi olmadığından programın ekranı bu testte kayıt yazdırmaz): geri gelen sayı, hazırlığın gerçekten uygulandığını gösterir.
+        const live = new DatabaseSync(path.join(root, "data", "destekofis.sqlite"));
+        live.exec("UPDATE cash_entries SET amount = amount + 40");
+        live.close();
+        assert.notDeepEqual(counts(root), before, "ön koşul: canlı yedekten farklı");
         const stage = path.join(root, "data", "geri-yukleme");
         mkdirSync(stage, { recursive: true });
         copyFileSync(path.join(dir, name), path.join(stage, name));
@@ -161,9 +164,9 @@ describe("Otomatik güncelleme: arka planda indir, sonraki açılışta kur (ger
       });
       await waitFor(async () => (await next.appVersion()) === "9.0.1", { timeoutMs: 90_000, interval: 300, message: "devirden sonra 9.0.1 kurulmadı" });
       assert.deepEqual(appStarts(next.bootLog()), ["app/9.0.0", "app/9.0.1"], "önce çalışan sürüm, sonra yenisi");
-      const log = next.bootLog();
-      const applied = log.indexOf("Yedekten geri yüklendi");
-      assert.ok(applied > 0 && applied < log.search(/Uygulama başlatılıyor \(app[\\/]9\.0\.1/), "hazırlık güncellemeden önce uygulandı");
+      // Yedek adları an taşır: hazırlığın uygulanma yedeği, güncelleme öncesi yedekten eskidir.
+      const [uygulama, guncelleme] = ["geri-yukleme-oncesi", "guncelleme-oncesi-9-0-0"].map(ad => readdirSync(dir).find(file => file.includes(ad)));
+      assert.ok(uygulama && guncelleme && uygulama.slice(0, uygulama.indexOf("-geri")) < guncelleme.slice(0, guncelleme.indexOf("-guncelleme")), `hazırlık güncellemeden önce uygulandı: ${uygulama} · ${guncelleme}`);
       assert.ok(!existsSync(path.join(root, "data", "geri-yukleme.json")), "işaret kalmadı");
       assert.deepEqual(counts(root), before, "yedekteki sayılar geri geldi");
     });
