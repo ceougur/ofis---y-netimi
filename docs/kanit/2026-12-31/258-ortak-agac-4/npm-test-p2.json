@@ -1,0 +1,45 @@
+{
+  "ad": "258-ortak-agac-4/npm-test-p2",
+  "komut": "node tools/test-parca.mjs 2/2",
+  "commit": "501f3957cec418f4a3a1199db000d583107120ca",
+  "dal": "HEAD",
+  "kirli": 0,
+  "izlenmeyen": 0,
+  "platform": "linux 6.18.44-fc-v5796 x64",
+  "node": "v22.23.5",
+  "cpu": 4,
+  "bellek_gb": 16,
+  "basladi": "2026-12-31T17:40:57.846Z",
+  "sure_sn": 4842.7,
+  "cikis_kodu": 1,
+  "sinyal": null,
+  "zaman_asimi": false,
+  "ozet": {
+    "bicim": "node:test",
+    "toplam": 5271,
+    "gecen": 5270,
+    "basarisiz": 1,
+    "iptal": 0,
+    "atlanan": 0
+  },
+  "parca": {
+    "no": 2,
+    "toplam": 2,
+    "dosya": 536,
+    "depo": 1072,
+    "ozet": "b2801b9d2324c5418c66211b7bc9b73897e2f1dac51b4355c5348f8e752fd8a7"
+  },
+  "hukum": "BAŞARISIZ",
+  "neden": "çıkış 1; 1 başarısız, 0 iptal",
+  "basarisiz_testler": [
+    {
+      "ad": "2.5.1 M2 tur 5 — ORTA-A: Otomatik Dağıt kartın toplamını düşürüp Değersiz'li cariyi eksiye götürüyorsa kart düzenlemesiyle aynı ret (atomik) › dönem kilidi Kayıt Tarihi'ni kapsıyorsa kilit iletisi Değersiz iletisinden ÖNCE gelir",
+      "konum": "test/supheli-degersiz-m2t5-251.test.mjs:305:3",
+      "hata": "Bu kartın Borç Tarihi 12.09.2026 tarihli; 30.09.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 01.10.2026 ya da sonraki bir gün seçin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 11.09.2026 yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden 30.09.2026 gününe almalı. Gidilecek yer: Yönetim › Sistem › Dönem Kilidi. Verileriniz değişmedi. (beklenen , gelen Bu kartın Borç Tarihi 12.09.2026 tarihli; 30.09.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 01.10.2026 ya da sonraki bir gün seçin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 11.09.2026 yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden 30.09.2026 gününe almalı. Gidilecek yer: Yönetim › Sistem › Dönem Kilidi. Verileriniz değişmedi.)"
+    }
+  ],
+  "ham_cikti": "docs/kanit/2026-12-31/258-ortak-agac-4/npm-test-p2.log.gz",
+  "klasor": "/tmp/claude-0/s/464153500745/scratchpad/kabul258/y3-tam",
+  "ham_cikti_sha256": "fe7353bf574672ab3bbea9bc15e239c2d031c42a1fbcdfc975f591ca430f9b76",
+  "ham_cikti_bayt": 2256576
+}
