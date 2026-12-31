@@ -57,8 +57,10 @@ SAYAC = collections.Counter()
 def farklar(a, b, yol=()):
     """a: ilk model, b: ikinci. null / sus karşılaştırılmaz ama sayılır."""
     if isinstance(a, dict) and "sus" in a:
-        SAYAC["sus"] += 1
-        return
+        SAYAC["susulan bölüm: " + a["sus"]] += 1
+        a = {k: v for k, v in a.items() if k != "sus"}  # carinin borcu dağıtım susulsa da bellidir; yine karşılaştırılır
+        if not a:
+            return
     if isinstance(a, dict) and isinstance(b, dict):
         for k in sorted(set(a) | set(b), key=str):
             if yol == ("sipariste",):  # OLAYLAR.md §3: listede olmayan ürün 0'dır
