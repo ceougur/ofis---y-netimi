@@ -85,7 +85,7 @@ export const rowTitle = values => {
   return parts.join(" · ");
 };
 
-export function registerTrashRoutes(router, { store, bank, auth, audit, events, dataset, profile, free, trash, documents, accounts = null, stock = null, cheques = null, invoices = null, offers = null, plans = null, period = null, bankModule = () => null, doubtful = () => null, money: moneyLines = null, now: clock = systemClock }) {
+export function registerTrashRoutes(router, { store, bank, auth, audit, events, dataset, profile, free, trash, documents, accounts = null, stock = null, cheques = null, invoices = null, offers = null, plans = null, returnRecut = null, period = null, bankModule = () => null, doubtful = () => null, money: moneyLines = null, now: clock = systemClock }) {
   const now = () => clock().toISOString();
   // Yargıç K2 (plan §3.8 "Silinenler'den geri yükleme", §9.2/7, §3.9 K7): banka bağlı satır geri yüklenirken kaynak modül yetkisi + bank.move,
   // pasif hesap 400, eksi bakiye son durumla (Engelle 409 cash-blocked, Uyar 409 cash-negative + accountId → "Yine de Geri Yükle" cashForce ya da negativeOk; hakem K5).
@@ -333,12 +333,13 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
     }
 
     if (source === "plan") {
-      const plan = store.get("SELECT id, name FROM plans WHERE id = ? AND deleted_at IS NOT NULL", ref);
+      const plan = store.get("SELECT id, name, account_id AS accountId, deleted_at AS deletedAt FROM plans WHERE id = ? AND deleted_at IS NOT NULL", ref);
       if (!plan) throw new HttpError(404, "Bu taksit kartı zaten geri yüklenmiş.");
       plans?.assertRestorable?.(plan.id);
       // Eski veride (2.1.0 öncesi) kart banka bağlı tahsilatıyla silinmiş olabilir: geri gelince o satırlar hesaba döner (K2 kapıları).
       const bound = store.get("SELECT GROUP_CONCAT(DISTINCT fin_ref) AS refs, MIN(date) AS day FROM plan_entries WHERE plan_id = ? AND fin_ref <> '' AND opening = 0 AND cheque_id = ''", plan.id);
       const k7 = banking.restore(user, { refs: String(bound?.refs || "").split(","), date: bound?.day || "", force: banking.forced(body), permission: "plans.manage" });
+      let cards = [];
       const result = bank.post({
         user,
         module: "plans",
@@ -349,13 +350,15 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
           store.run(`UPDATE plans SET ${FREEZE_CLOSE}, deleted_at = NULL, deleted_by = NULL, updated_by = ?, updated_at = ? WHERE id = ?`, user.id, now(), plan.id);
           // Kartın carisi (v2.0.6) sonradan silindiyse o da geri gelir; kart sahipsiz kalmaz.
           store.run("UPDATE accounts SET deleted_at = NULL, deleted_by = NULL, updated_by = ?, updated_at = ? WHERE deleted_at IS NOT NULL AND id = (SELECT account_id FROM plans WHERE id = ?)", user.id, now(), plan.id);
+          // S-258-12 = A: kart hiç silinmemiş gibi döner — silinmişken yazılmış iadeler kartı, yazıldıkları andaki deftere göre keser.
+          cards = returnRecut?.recutLater(user, { accountId: plan.accountId, since: plan.deletedAt, note: "Kart geri yüklendi" }).cards || [];
           plans?.assertRestoredFits?.(plan.id, user);
           audit(user, "plan.restored", plan.id, { name: plan.name });
         },
         guard: k7.guard,
       });
       k7.prime(result);
-      publish(user, { kind: "plans", planId: plan.id });
+      for (const planId of new Set([plan.id, ...cards])) publish(user, { kind: "plans", planId });
       publish(user, { kind: "cash" });
       return ok(res, { restored: "plan", message: `“${plan.name}” taksit kartı geri geldi.` });
     }

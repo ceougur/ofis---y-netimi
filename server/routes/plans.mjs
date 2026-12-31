@@ -2745,13 +2745,15 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // Silinen Borç Yaz Silinenler'den dönünce: silmenin karttan kestiği taksitler kendi vade ve notuyla geri gelir, silmenin kapattığı kart yeniden açılır (stok iadesinin silinmesiyle aynı yol). Kart hiç
   // silinmemiş gibi olur; arada başka kart açılmışsa kartların görünen Kalan'ı carinin borcunu aşmasın diye fazlası bu karttan geri alınır (trimCovers — silmedeki ölçünün aynısı; öbür kartlar değişmez).
   // S-258-14 = A (ET-14): recut — silme ile geri yükleme arasında yazılmış iadeler bütün kartlar büyüdükten SONRA kartı yeniden keser; geri almanın ölçüsü ondan sonra okunur.
+  // Karttaki iki borç da silinmişse kartı son silinen kapatır; öbürü önce dönse de kart açılır (kullanıcının kapattığı kart kapalı kalır).
+  const closedByRemoval = planId => store.get("SELECT json_extract(payload_json, '$.reason') AS reason FROM audit_events WHERE entity_id = ? AND type = 'plan.updated' AND json_extract(payload_json, '$.status') = 'closed' AND json_extract(payload_json, '$.previous.status') <> 'closed' ORDER BY rowid DESC LIMIT 1", planId)?.reason === "cover-debt-removed";
   function regrowForDebt(user, accountId, cuts, note, { recut = null, exceptId = "" } = {}) {
     const grown = [];
     for (const [planId, row] of Object.entries(cuts && typeof cuts === "object" ? cuts : {})) {
       const plan = store.get("SELECT total, status, close_rule AS closeRule FROM plans WHERE id = ? AND deleted_at IS NULL AND account_id = ? AND covers_balance = 1", planId, accountId);
       const amount = plan ? roundMoney(Number(row?.cut) || 0) : 0;
       if (!plan || !(amount > 0.005 || row?.closed) || waivesRemaining(plan)) continue;
-      if (row.closed && plan.status === "closed") {
+      if (plan.status === "closed" && (row.closed || closedByRemoval(planId))) {
         store.run("UPDATE plans SET status = 'active', closed_at = NULL, updated_by = ?, updated_at = ? WHERE id = ?", user.id, now(), planId);
         audit(user, "plan.updated", planId, { previous: { status: "closed", total: plan.total }, status: "active", reason: "cover-debt-restored", note });
       }
