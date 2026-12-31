@@ -162,6 +162,7 @@
     "test:senaryo-kart-258": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-kart-258.mjs",
     "test:senaryo-mutabakat-yazisi-255": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-mutabakat-yazisi-255.mjs",
     "test:senaryo-teklif-258": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-teklif-258.mjs",
+    "test:senaryo-siparis-fatura-258": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-siparis-fatura-258.mjs",
     "test:senaryo-form-258": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-form-258.mjs",
     "test:senaryo-silinenler-258": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-silinenler-258.mjs",
     "test:senaryo-devir-fatura-258": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-devir-fatura-258.mjs",

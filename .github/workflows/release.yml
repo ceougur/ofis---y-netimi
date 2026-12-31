@@ -147,6 +147,7 @@ jobs:
       - run: npm run test:yazma-tarama-256
       - run: npm run test:senaryo-gecmis-257
       - run: npm run test:senaryo-teklif-258
+      - run: npm run test:senaryo-siparis-fatura-258
       - run: npm run test:senaryo-form-258
       - run: npm run test:senaryo-silinenler-258
       - run: npm run test:senaryo-fiyat-sorusu-258
