@@ -19,7 +19,7 @@ Sorgusuz `GET /api/admin/trash` eski düz diziyi döner. Sorgu (`q, type, from, 
 ## 3. Değişen dosyalar
 - `server/lib/trash-list.mjs` (yeni): tür grupları, sıra, arama, süzgeç, sayfa. `server/lib/trash.mjs`: sınır kalktı; içeriğin bütünü yerine satırda yazan dört alan okunur. `server/routes/trash.mjs`: sorgulu yanıt; belgenin dosyası yalnız gösterilen satırda denetlenir.
 - `server/routes/{accounts,stock,cheques,offers}.mjs`: silinen listesine silenin kimliği eklendi (yanıta yazılmaz). `server/lib/audit-log.mjs`: iki yardımcı dışa açıldı, davranış aynı.
-- `client/admin.html`, `client/assets/admin.js`; `admin.css`'ten kullanılmayan `.adm-filter` kalktı. Süzgeç satırı ve sayfa düğmeleri Değişiklik Geçmişi'nin sınıfları ve işlevi.
+- `client/admin.html`, `client/assets/admin.js`; `admin.css`'ten kullanılmayan `.adm-filter` kalktı. Süzgeç satırı Değişiklik Geçmişi'yle aynı stil kuralını, sayfa düğmeleri aynı işlevi kullanır.
 - Testler: `test/silinenler-arama-258.test.mjs`, `test/e2e/senaryo-silinenler-258.mjs`; package.json, ci.yml adımı, `--beklenen`, release.yml.
 
 Seçimler (plan susuyordu, "değerlendir"):
@@ -40,13 +40,14 @@ Yok.
 
 ## 6. Denenen / denenmeyen / sınırlar
 DENENEN: planın listesi (1.001. satır, aynı adlı iki cari, İ / ı, "1.250,50" = "1250,5", silinmiş kullanıcının sildiği, arama açıkken geri yükleme, eksik / bozuk eski satır, 5.000 satır); türlerin hepsi kendi süzgecinde ve Tümü'nde; toplam = bütün sayfalar; yetkisize 403; aynı saniyede 1.004 satır; iki şirket; devredilmiş yılın arşivi (okunur, geri yükleme 403).
-Komşu: 117 test dosyası, 1.962 test, 0 kırmızı, 0 atlanan. Ekran: @@EKRAN@@
+Komşu: 117 test dosyası, 1.962 test, 0 kırmızı, 0 atlanan. Ekran: yeni `senaryo-silinenler-258` ci.yml satırıyla 105 / 105 GEÇTİ (1366 × 768 ve 390 × 844 görüntülerine bakıldı); `gecmis-257` 30, `217` 69, `iz5-230` 44, `supheli-230` 67, `cari-243` 70, `izt3-250` 18, `banka-210` 430, `banka-210b` 90, `yazma-tarama-256` 107, `tarih-form-tarama-252` 14, `211` 61, hepsinde 0 kırmızı.
+`gecmis-257` ilk koşuda 2 kırmızıydı, nedeni benim değişikliğimdi (Silinenler'e Değişiklik Geçmişi'nin sınıf adını vermiştim, test iki paneli birden sayıyordu); Silinenler kendi sınıfını aldı, testin beklentisi değişmedi. 117 dosyalık komşu taraması ve öbür ekran senaryoları bu son stil düzeltmesinden ÖNCE koşuldu; sonrasında iki senaryo ile stil / kapı testleri yinelendi.
 DENENMEYEN: tam `npm test`, bütün e2e yığını, Windows, 100 binlik ölçüm (ana oturum / CI); tarayıcıda arşiv (Yönetim arşiv kipinde hiç açılmaz, API'den denendi).
 BİLİNEN SINIR: listeye bakılırken başkası kayıt siler ya da geri yüklerse sonraki sayfa bir satır kayar (Değişiklik Geçmişi'ndeki gibi). Tür bazında görme yetkisi bugün yoktu, eklenmedi: "Kayıt Silme" yetkisi olan bütün silinenleri görür; toplam ve arama bundan fazlasını söylemez.
 
 ## 7. Yeni bulgu (düzeltilmedi, soru)
 **Makbuz numarası Silinenler'de yazmıyor.** Ayşe Yılmaz'dan 500 TL alındı, Makbuz 1 verildi, tahsilat silindi. Değişiklik Geçmişi satırı "Makbuz 1 · Ayşe Yılmaz · ₺500,00"; Silinenler satırı "Ayşe Yılmaz · ₺500,00 · 21.12.2026 · Tahsilat", makbuz numarası yok. Müşteri elindeki makbuzla gelirse Silinenler'de numarayla bulunmaz; ad, tutar ya da tarihle bulunur. Neden: satırın ayrıntısına numara yazılmıyor.
-- A) Satırda "Makbuz 1" yazsın, numarayla da bulunsun (ÖNERİ; küçük iş, eski silinenlerde de çalışır).
+- A) Satırda "Makbuz 1" yazsın, numarayla da bulunsun (ÖNERİ; küçük iş, numara silinen içerikte zaten saklı).
 - B) Numara yalnız Değişiklik Geçmişi'nde aransın.
 - C) Uç nokta, böyle kalsın.
 
