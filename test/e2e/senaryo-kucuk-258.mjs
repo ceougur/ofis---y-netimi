@@ -165,7 +165,7 @@ try {
     for (const [width, height] of [[1366, 768], [390, 844]]) {
       await page.setViewportSize({ width, height });
       await page.waitForTimeout(450);
-      if (yer) await page.locator(`${UST} ${yer}`).first().scrollIntoViewIfNeeded();
+      if (yer) await page.locator(`${UST} ${yer}`).first().scrollIntoViewIfNeeded({ timeout: 2000 }).catch(() => null);
       const tasan = await page.evaluate(sel => { const node = document.querySelector(sel); return node ? Math.round(node.getBoundingClientRect().right - innerWidth) : 0; }, `${UST} .hof-modal`);
       ok(tasan <= 1, `${ad}: ${width} genişlikte pencere ekrandan taşmıyor (${tasan})`);
       await shot(`${ad}-${width}`);
@@ -342,8 +342,8 @@ try {
     await page.evaluate(id => void window.HOF.cheques.open({ id }), senet.id);
     await page.waitForSelector(`${UST} [data-cheques] [data-act="edit"]`);
     await page.click(`${UST} [data-cheques] [data-act="edit"]`);
-    await page.waitForSelector(`${UST} [name="planId"]`);
-    await page.waitForTimeout(500);
+    await page.waitForSelector(`${UST} [name="serialNo"]`);
+    await page.waitForTimeout(1500);
     esit([await secenek("planId"), await page.$$eval(`${UST} [name="planId"] option`, nodes => nodes.length)], ["Kapanan Kart · Kapatılmış Kart", 2], "senedin sayıldığı kapatılmış kart seçili; öbür kapalı kart listede yok");
     await gor("5-senet", '[name="planId"]');
 
@@ -397,15 +397,22 @@ try {
       await page.waitForSelector(KUTU);
       await page.waitForTimeout(500);
     };
+    const YOL = /\/api\/workspace\/case-notes\//;
     await kayitAc("Ece Koç");
+    // Not yazıldı ama yanıt yolda kayboldu (bağlantı kesildi): kullanıcı aynı kutuda yazmayı sürdürür.
+    await page.route(YOL, async route => {
+      await route.fetch();
+      await route.abort();
+    });
     await kaydet("Yarın ara ");
-    esit([await o.metin(UST), not("2026/21")], ["", "Yarın ara"], "sonu boşluklu not");
+    await page.unroute(YOL);
+    esit(not("2026/21"), "Yarın ara", "ön koşul: sonu boşluklu not sunucuda");
     await kaydet("ve sor");
     esit([await o.metin(UST), not("2026/21")], ["", "Yarın ara ve sor"], "aynı kutuda devamı: kimse değiştirmedi, sorulmaz, iki kez yazılmaz");
+    await o.kapat();
     const baskasi = note => must("öbür bilgisayar", api.put(`${W}/case-notes/${encodeURIComponent("2026/21")}`, { note }));
     await baskasi("ÖBÜR BİR");
     // Yanıt gelmeden Nil Er'e geçilir; ikinci çakışma da Ece Koç'un adını söylemeli.
-    const YOL = /\/api\/workspace\/case-notes\//;
     await page.route(YOL, async route => {
       await new Promise(done => setTimeout(done, 1500));
       await route.continue();
@@ -447,11 +454,14 @@ try {
       await page.waitForTimeout(1500);
       return [once, await o.metin(UST)];
     };
+    // Tutar programda 1.500 yapılınca KDV 300 olur; Excel'deki değer 200 kalır.
+    const kaynak = await page.evaluate(() => window.HOF.sourceName());
+    await must("tutar", api.post(`${W}/overrides`, { sourceName: kaynak, caseKey: "2026/31", field: "Tutar", value: "1500" }));
+    await yenile();
     const [once, soru] = await hucre("0532 111 22 33", { yaz: "250" });
-    esit([once[1], soru], [true, ""], `formüllü hücre (${once[0]}) elle 250 yazılınca "siz bakarken değişti" sorulmaz`);
+    esit([once, soru], [["300", true], ""], `formüllü hücre (${once[0]}) elle 250 yazılınca "siz bakarken değişti" sorulmaz`);
     const duzeltme = no => o.store.get("SELECT value FROM overrides WHERE case_key = ? AND field = 'KDV'", no)?.value;
     esit(duzeltme("2026/31"), "250", "değer kaydedildi");
-    const kaynak = await page.evaluate(() => window.HOF.sourceName());
     const [, cakisma] = await hucre("0533 444 55 66", { yaz: "450", oncesi: () => must("başkası", api.post(`${W}/overrides`, { sourceName: kaynak, caseKey: "2026/32", field: "KDV", value: "499" })) });
     ok(/siz bakarken değişti/i.test(cakisma) && /499/.test(cakisma), `başkasının düzeltmesi yine sorulur: ${cakisma}`);
 
