@@ -10,7 +10,7 @@
 //   Sonuç: her carinin dilimlerinin toplamı = borç bakiyesi; raporun cari toplamı = borçlu carilerin bakiyeleri toplamı. Portföydeki alınan evrak cari
 //   bakiyesinde değildir (alınınca cari alacaklanır); ayrı kalem olarak yaşlanır. Carisiz taksit kartları da bakiyeye bağlı değildir.
 import { createObligationInput } from "./obligation-input.mjs";
-import { buildObligations } from "./obligation-queue.mjs";
+import { buildObligations, devirSideOf } from "./obligation-queue.mjs";
 import { MOVEMENT_DAY_GLOB, doubtfulPieceOf, isItemPiece } from "./devir/doubtful-piece.mjs";
 import { historyAccounts, historyMovements, sourceOf } from "./devir/history.mjs";
 
@@ -27,7 +27,6 @@ const isKalemPieceRest = id => KALEM_REST.test(id) && isKalemPiece(id.replace(KA
 // 2.5.4 D1 tur 2 (sınıf listesi, test/d1-supheli-sinif-254; devirli = devirsiz): devreden FATURA kalemi faturadır — devirsiz dosyada fatura satırı gibi hiçbir durumda faturasız hareket sayılmaz. Açık
 // kalem zaten çağıranın kalemlerindedir (skip); yeni yılda KAPANMIŞ kalem ise hareket sayılıyor, carinin kalan faturasız borcu kapanmış faturanın vadesiyle yaşlanıyordu.
 const DEVIR_INVOICE_ITEM = /^devir-\d{4}-kalem-inv:/;
-const DEVIR_RETURN = /^Devir: .+ (?:Alıştan|Satıştan) İade \(/;
 
 /**
  * 2.5.3 P4a (B 235 — S-BRLD-1 = A): borçlu (bakiyesi artı) carilerin AÇIK alıştan iade belgelerinin cari satırları → açık tutar (kuruş). Açık kısım programın tek borç sırasından (cari kartı,
@@ -59,6 +58,18 @@ function openPurchaseReturns(store, accounts, day) {
 }
 
 /**
+ * 2.5.8 ET-57 (S-258-14 = A): Mahsup Et'in kilitli döneme sığmayan AÇIK kısmı mahsup gününün faturasız hareketidir (kaynak: tek borç sırası, origin 'offset'; cari satırı yoktur). Yalnız mahsubu ve
+ * faturasız kalanı olan caride okunur. skip: kalanı çağıranda kendi kalemi olan kesimler.
+ */
+function offsetCutsOf(store, queueOf, skip) {
+  if (!store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'invoice_offsets'")) return () => [];
+  const owners = new Set(store.all("SELECT DISTINCT account_id AS id FROM invoice_offsets").map(row => row.id));
+  return accountId => (owners.has(accountId) ? queueOf(accountId).items : [])
+    .filter(item => item.origin === "offset" && item.side === "receivable" && item.remaining > 0.005 && !skip?.has(item.lineId))
+    .map(item => ({ id: item.lineId, accountId, date: item.date, amount: item.remaining }));
+}
+
+/**
  * accounts: [{ id, name, balance }] (silinmemiş cariler; balance cari kartı bakiyesi, borç artı). items: [{ accountId, date, amount, … }] carinin
  * kalemleri (açık taksit, açık satış faturası; tutar TL). Dönüş: { items: düşülmüş kalemler (tutarı 0'a inen çıkar), unbilled: [{ accountId, name, date,
  * amount }] }. day: bugün (dağıtılacak hareket bulunamazsa faturasız kalemin tarihi). skip (2.4.6 madde 11; isteğe bağlı): kalanı kendi kalemi olan cari
@@ -81,12 +92,22 @@ export function reconcileReceivables(store, { accounts = [], items: given = [], 
   // Faturasız borç hareketleri (tarih yeniden eskiye): fatura satırı faturanın kalemidir; taksit kartının borcu taksit kalemlerindedir (cari satırı değil).
   const moves = new Map();
   // 2.5.5: devrin geçmişi olan caride hareketler devir satırlarından değil geçmişin asıl hareketlerinden (devredilmemiş dosyadaki gün ve tutar) + yeni yılın satırlarından; şüpheli pay kalemindedir.
-  // Geçmiş yalnız faturasız kalanı olan caride okunur (movesOf). Açık iade belgesi kalemi ve fatura kalemi bugünkü yoldan.
+  // Geçmiş yalnız faturasız kalanı olan caride okunur (movesOf). Fatura kalemi bugünkü yoldan.
   const withHistory = historyAccounts(store);
   const skipped = withHistory.size && skip ? new Set([...skip].map(sourceOf)) : null;
+  // Carinin tek borç sırası: yalnız mahsubu ya da geçmişinde alıştan iadesi olan ve faturasız kalanı bulunan caride kurulur.
+  let input = null;
+  const queueOf = accountId => buildObligations((input ||= createObligationInput({ store })).accountInput(accountId, day));
+  const cutsOf = offsetCutsOf(store, queueOf, skip);
+  const returnsOf = accountId => new Map([...(devirSideOf(queueOf(accountId)) || [])].filter(([, state]) => state.side === "receivable").map(([id, state]) => [sourceOf(id), state.remaining]));
   const movesOf = accountId => {
-    const own = moves.get(accountId) || [];
-    return withHistory.has(accountId) ? [...own, ...(historyMovements(store, accountId) || []).filter(row => !skipped?.has(row.id))].sort((a, b) => (a.date > b.date ? -1 : a.date < b.date ? 1 : 0)) : own;
+    const own = [...(moves.get(accountId) || [])];
+    // Kesim kendi gününün sırasına girer; devrin vadesiz özet satırları yine en sonda (aşağıdaki sorgunun sırası).
+    for (const cut of cutsOf(accountId)) {
+      const index = own.findIndex(row => row.date < cut.date || (row.devirRun && !row.dueDate));
+      own.splice(index < 0 ? own.length : index, 0, cut);
+    }
+    return withHistory.has(accountId) ? [...own, ...(historyMovements(store, accountId, () => returnsOf(accountId)) || []).filter(row => !skipped?.has(row.id))].sort((a, b) => (a.date > b.date ? -1 : a.date < b.date ? 1 : 0)) : own;
   };
   const hasEntries = Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'account_entries'"));
   if (hasEntries) {
@@ -121,7 +142,7 @@ export function reconcileReceivables(store, { accounts = [], items: given = [], 
     const paired = new Map(store.all("SELECT source_id AS id, SUM(CAST(ROUND(amount * 100) AS INTEGER)) AS minor FROM account_entries WHERE source = 'expense' GROUP BY source_id").map(row => [row.id, Number(row.minor) || 0]));
     for (const row of store.all(`SELECT id, account_id AS accountId, ${devir} AS date, amount${hasDevirRows ? ", due_date AS dueDate, devir_run AS devirRun, note" : ""} FROM account_entries WHERE kind IN ('debt', 'out') AND (source <> 'invoice'${purchaseReturns}) AND amount > 0 ORDER BY ${summaryLast}${devir} DESC, created_at DESC, rowid DESC`, ...(returnOpen.size ? [JSON.stringify([...returnOpen.keys()])] : []))) {
       if (skip?.has(row.id) || (hasDevirRows && DEVIR_INVOICE_ITEM.test(row.id))) continue;
-      if (row.devirRun && withHistory.has(row.accountId) && !DEVIR_RETURN.test(row.note)) continue;
+      if (row.devirRun && withHistory.has(row.accountId)) continue;
       if (returnOpen.has(row.id)) row.amount = returnOpen.get(row.id) / 100;
       if (paired.has(row.id)) {
         const left = cents(row.amount) - paired.get(row.id);

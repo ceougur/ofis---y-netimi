@@ -8,7 +8,7 @@ import { assertNotDevirRow, devirRunOf } from "../lib/devir/kurallar.mjs";
 import { DEVIR_TARGETS, devirIletisi } from "../lib/devir/iletiler.mjs";
 import { archiveYearsOf, withArchiveDb } from "../lib/devir/archive-invoices.mjs";
 import { hasHistory, historyRows } from "../lib/devir/history.mjs";
-import { devirBondReason, withOriginalPayables } from "../lib/devir/open-items.mjs";
+import { devirBondReason, openReopened, withOriginalPayables } from "../lib/devir/open-items.mjs";
 import { createHash, randomUUID } from "node:crypto";
 import { methodInput } from "../lib/pay-method.mjs";
 import { doubtfulKeepOf, doubtfulSkipOf } from "../lib/doubtful-gl.mjs";
@@ -127,7 +127,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     return { dueDate, expectedDate };
   }
   // 31.12'de kapalıyken yeni yılda yeniden açılan kalemin cari kartındaki satırı: devrin tamamı şüpheliye alınmış fatura kalemi gibi 0,00 TL (tutarı Borç / Alacak Toplamı'nın içindedir, bakiye
-  // değişmez), altında Vade ve Kalan; yalnız ekranda (ekstrede yok — reopened). Devrin satırlarının sonuna girer; düzeltilemez, bağ hedefi değildir (veri tabanında satırı yok — lib/devir/history.mjs historyRows).
+  // değişmez), altında Vade ve Kalan; yalnız ekranda (ekstrede yok — reopened). Devrin satırlarının sonuna girer; düzeltilemez (veri tabanında satırı yok — lib/devir/history.mjs historyRows; faturanınki seçilince yazılır).
   function withReopened(accountId, entries, lines, tyk) {
     if (!tyk || !hasHistory(store)) return lines;
     const known = new Set(entries.map(entry => entry.id));
@@ -1226,6 +1226,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     // keepEvent (gözden geçirme D2): fatura düzenlenirken özeti (yön, tutar, yol, tarih) aynı kalan peşin satır eski işlem başlığıyla yeniden
     // yazılır (İşlem No değişmez); bank.post satırı kalmayan olayı iptal eder, satırı geri gelen olayı yeniden etkin yapar.
     // pos (2.2.0): POS satırının taksit sayısı, provizyon, kart son 4 hanesi, asıl POS işlemi (bank.post'un POS kancası okur).
+    openLinked(user, accountId, invoiceId);
     const eventId = bank.eventFor("account_entries", { kind, source, date, method: way, event_id: keepEvent, fin_ref: finRef, ...(pos ? { pos } : {}) });
     // finRef (v2.1.0 Aşama 4): banka hesabına bağlı satır (şimdilik yalnız Banka → KDV'li masrafın faturasının havale ödemesi; modül formlarındaki
     // hesap seçimi Aşama 5/7).
@@ -1379,9 +1380,10 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     // lib/obligation-queue.mjs onu faturanın kalemi gibi okur). Düzeltmede bu bağ GEÇERLİDİR (önceden fatura tablosunda bulunamadığından sessizce '' oluyordu — KAYIT BAĞI B1: bağ sessizce
     // kopmaz); yeni kayıtta da aynı caride ve yönde seçilebilir (Kapatılacak Fatura seçicisi kalemi listeler — routes/invoices.mjs). Devirsiz dosyada kalem yok → yol AYNEN.
     if (!invoice && /^devir-\d{4}-kalem-inv:/.test(invoiceId)) {
-      const item = store.get("SELECT id, kind, account_id AS accountId FROM account_entries WHERE id = ? AND devir_run <> ''", invoiceId);
+      const item = store.get("SELECT id, kind, account_id AS accountId FROM account_entries WHERE id = ? AND devir_run <> ''", invoiceId) || historyRows(store, [{ id: invoiceId, accountId }]).get(invoiceId);
       if (keep && invoiceId === keep && item && item.accountId === accountId) return item.id;
       if (!item || item.accountId !== accountId) throw new HttpError(404, "Kapatılacak fatura bu caride bulunamadı.", extra);
+      if (item.planned) throw new HttpError(409, `Bu fatura taksitli; kendi taksit kartıyla kapanır. ${planHint}`, extra);
       const itemSide = item.kind === "debt" ? "in" : item.kind === "credit" ? "out" : "";
       if (itemSide !== kind) throw new HttpError(409, kind === "in" ? "Tahsilat yalnız satış faturasını ya da alıştan iadeyi (tedarikçinin geri ödemesi) kapatır; alış faturası ve satıştan iade için Ödeme girin." : "Ödeme yalnız alış faturasını ya da satıştan iadeyi (müşteriye geri ödeme) kapatır; satış faturası ve alıştan iade için Tahsilat girin.", extra);
       return item.id;
@@ -1399,6 +1401,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     if (RETURN_KINDS.has(invoice.kind) && plannedReturn(invoice.id)) throw new HttpError(409, PLANNED_RETURN_TEXT, { ...extra, code: extra.code || "refund-planned" });
     return invoice.id;
   };
+  // 2.5.8 (A24): bağ, satırı yazılmamış eski faturaya kuruluyorsa kalemi bağı yazan işlemin içinde yazılır (invoiceLink yalnız doğrular; istek reddedilirse satır da kalmaz).
+  const openLinked = (user, accountId, invoiceId) => openReopened(store, accountId, invoiceId, { userId: user.id, at: now(), lock: period?.lockedUntil?.() || "" });
   // 2.4.6 madde 9 (DB1; v2.1.0 R1 düzeni — iade belgesinin kendi geri ödemesi): cari kartından girilen Ödeme / Tahsilat'ın geri ödediği iade (formda
   // "Kapatılacak Fatura" seçeneği — K-d; saklandığı yer account_entries.refund_of, invoice_id boş kalır: şüpheli alacak kuralı ve yevmiye değişmez).
   // Ödeme → müşteriye geri ödenen satıştan iade (iade faturası ya da faturasız stok Satış İadesi, açık hesap); Tahsilat → tedarikçinin geri ödediği alıştan
@@ -1747,6 +1751,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         const writeOffGuard = WRITE_OFF_GUARDED.edit.has(previous.kind) ? writeOffBalanceGuard(store, account.id, { action: "entry-edit", kind: guardKindOf(previous) }) : null;
         const meta = finRef && !corporateOf(input, body, previous) ? posMetaOf(body) : null;
         const eventId = bank.eventFor("account_entries", { kind: input.kind, source: previous.source, date: input.date, method: input.method, event_id: previous.eventId, fin_ref: finRef, ...(meta ? { pos: meta } : {}) });
+        openLinked(user, party.id, input.invoiceId);
         store.run("UPDATE account_entries SET kind = ?, amount = ?, date = ?, note = ?, method = ?, invoice_id = ?, fin_ref = ?, event_id = ?, doubtful_skip = ?, due_date = ?, expected_date = ?, refund_of = ?, updated_by = ?, updated_at = ? WHERE id = ?", input.kind, input.amount, input.date, input.note, input.method, input.invoiceId, finRef, eventId, input.doubtfulSkip ? 1 : 0, previous.source ? "" : input.dueDate, previous.source ? "" : input.expectedDate, previous.source ? "" : input.refundOf, user.id, now(), previous.id);
         // Ç5-B: cari değişimi aynı satırda (kimlik, Kasa / banka hareketi ve iz aynı); defterde cari boyutu yeni cariye geçer.
         if (cariChange) store.run("UPDATE account_entries SET account_id = ? WHERE id = ?", targetId, previous.id);
@@ -2667,7 +2672,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
   // Edilecek Borç', ödeme gününde vadeli)"): çek / senetle (tedarikçiye verilen / ciro edilen evrak — cari satırı source 'cheque') ve banka kaynaklı (POS komisyon tahsili
   // — source 'bank', origin 'pos-fee') verilen avans da kalemdir; gecikmiş toplamı her ekranda aynı (EK-1 §1 (iii)). Kalemin hareketi carinin defterinde (Kayda Git).
   const RECEIVABLE_ITEM_ORIGINS = new Set(["account", "stock", "invoice", "cheque", "pos-fee"]);
-  const dueItemOf = item => item.lineId && ((DUE_ITEM_KINDS.has(item.kind) && item.due) || (item.side === "receivable" && item.kind !== "invoice" && RECEIVABLE_ITEM_ORIGINS.has(item.origin)));
+  // 2.5.8 ET-57 (S-258-14 = A; S-KS35-6 = A, S96 = A): Mahsup Et'in kilitli döneme sığmayan kısmı (origin 'offset') iki yönde de kalemdir — kilitsiz dosyada aynı borç faturanın kalanında görünür.
+  const dueItemOf = item => item.lineId && (item.origin === "offset" || (DUE_ITEM_KINDS.has(item.kind) && item.due) || (item.side === "receivable" && item.kind !== "invoice" && RECEIVABLE_ITEM_ORIGINS.has(item.origin)));
   function openDueItems(day = today()) {
     const all = invoiceModule()?.allObligations ? invoiceModule().allObligations() : null;
     if (!all) return [];
@@ -2686,6 +2692,11 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       const owner = store.get("SELECT name, phone, ref_no AS refNo, type FROM accounts WHERE id = ? AND deleted_at IS NULL", row.accountId);
       if (owner) rowsById.set(id, { ...row, ...owner, source: "" });
     }
+    // Mahsubun kesilen kısmının cari satırı yoktur: gün ve açıklama mahsup kaydından, tutar kalemden.
+    const cuts = new Map(wanted.filter(item => item.origin === "offset").map(item => [item.lineId, item]));
+    if (cuts.size) for (const row of store.all(`SELECT 'offset-cut:' || o.id AS id, o.account_id AS accountId, o.date, o.note, a.name, a.phone, a.ref_no AS refNo, a.type
+      FROM json_each(?) j JOIN invoice_offsets o ON o.id = substr(j.value, 12) JOIN accounts a ON a.id = o.account_id AND a.deleted_at IS NULL`, JSON.stringify([...cuts.keys()])))
+      rowsById.set(row.id, { ...row, amount: cuts.get(row.id).amount, note: row.note || "Mahsup Et", source: "", dueDate: "", expectedDate: "" });
     // 2.5.5 (S-PG-6; go-sozlesme.md §7): Tedarikçi / Diğer carisine verilen, karşılığı girilmemiş ödeme kendi adıyla (avans: true) — tutar, gün, durum, yön, kimlik AYNEN. POS İadesi değil.
     const posRefunds = expenses.posRefundIds(wanted.filter(item => item.origin === "account" && isAdvanceItem(item, { type: rowsById.get(item.lineId)?.type })).map(item => item.lineId));
     const out = [];
@@ -2898,6 +2909,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
           if (expenseOpenMinor >= 0 && payload.expense?.id && Number(payload.expense.amount) > 0) {
             addEntry({ id: payload.expense.createdBy || user.id }, account.id, { id: payload.expense.id, kind: "credit", amount: roundMoney(Number(payload.expense.amount)), date: payload.date, note: payload.note || "", source: "expense", sourceId: item.ref, glReason, createdAt: payload.expense.createdAt });
           }
+          openLinked(user, account.id, invoiceId);
           store.run(
             // Karar 15.10.2026: "Normal Cari Hesaba İşle" işareti (doubtful_skip) silinmeden önceki hâliyle döner.
             "INSERT INTO account_entries (id, account_id, kind, amount, date, note, receipt_no, source, source_id, method, invoice_id, fin_ref, event_id, created_by, created_at, updated_by, updated_at, doubtful_skip, due_date, expected_date, is_opening, refund_of, gl_reason, expense_open_minor) VALUES (?, ?, ?, ?, ?, ?, ?, '', '', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
@@ -2944,5 +2956,5 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     audit(user, "account.created", id, { name: input.name, type: input.type, from: "offer", offerNo });
     return id;
   }
-  return { exists, accountRow, createFromPlan, createFromOffer, matchPerson, planDuplicate, personIndex, personIndexFor, matchName, stockEntry, invoiceEntry, posEntry, doubtfulEntry, taxIdentity, fingerprint, deletedList, restoreDeleted, restoreEntry, detail, waFacts, list, groupSummary, allLedgers, assertUnlocked, invoiceLink, dueItems, openDueItems, dueFingerprint };
+  return { exists, accountRow, createFromPlan, createFromOffer, matchPerson, planDuplicate, personIndex, personIndexFor, matchName, stockEntry, invoiceEntry, posEntry, doubtfulEntry, taxIdentity, fingerprint, deletedList, restoreDeleted, restoreEntry, detail, waFacts, list, groupSummary, allLedgers, assertUnlocked, invoiceLink, openLinked, dueItems, openDueItems, dueFingerprint };
 }

@@ -246,7 +246,7 @@ export function cardPrint(total, closed, schedule = []) {
 }
 /**
  * Geçmişin okunacağı cariler ve okunmayanların taksit kapanışları — toplu SQL, cari başına sorgu yok. Ölçüt (biri yeter): devirde konan işaret · devirle gelen kart değişmiş · K'deki kalanından çok ya da
- * kapanmış hedefe bağ · taksit seçilmeden kapanmış taksiti olan karta tahsilat · eski yıl belgesine iade / iptal · karttan ya da faturaya geri ödeme, asıl satışı eski yılda olan POS iadesi · eski yıl çekinin sonraki olayı · şüpheli kayıt · eski yıl belgesine
+ * kapanmış hedefe bağ · taksit seçilmeden kapanmış taksiti olan karta tahsilat · yeni yılda iade (faturadan ya da stoktan) · karttan ya da faturaya geri ödeme, asıl satışı eski yılda olan POS iadesi · eski yıl çekinin sonraki olayı · şüpheli kayıt · eski yıl belgesine
  * Mahsup Et · yeni Mevcut Borç kartı · geçmişinde iade olan caride ters yönde bağsız para · avansı olan caride bağsız ödeme · iadesi ya da avansı olan caride yeni belge, çek, Borç / Alacak Yaz, Yeni Borç kartı · satış ↔ alış netleşmesi.
  * Dönüş: { needed: Set, closures: Map(kart → Map(taksit → [kuruş × 4])), refs: Map(tablo|satır|alan → eski kimlik), lateRefunds: Map(iade satırı → asıl POS satışı), bounces: Map(dönen çekin cari satırı → sayıldığı kart) } ya da null (geçmiş yok).
  */
@@ -292,8 +292,10 @@ export function historyNeeds(store, accountId = null, { schedules = new Map(), a
     if (row.refundOf || out.refs.has(`account_entries|${row.id}|invoice_id`) || out.refs.has(`account_entries|${row.id}|refund_of`)) need(row.accountId);
     else if (row.source !== "invoice" && !row.invoiceId && ((row.kind === "out" && (head.summary.r & 1 || hasAdvance(row.accountId))) || (row.kind === "in" && head.summary.r & 2))) need(row.accountId);
   }
-  // Eski yıl belgesine iade (iptal edilmişi de) ve Mahsup Et.
-  for (const row of store.all(`SELECT id, account_id AS accountId, original_id AS originalId FROM invoices WHERE kind IN ('sale_return', 'purchase_return')${own("account_id")}`, ...args)) if (isDevirId(row.originalId) || out.refs.has(`invoices|${row.id}|original_id`)) need(row.accountId);
+  // Yeni yılın iadesi (iptal edilmişi de; faturadan ya da stoktan): eski yılda bağsız verilmiş para iadenin karşılığı sayılabilir, sırası devrin toplam satırından okunamaz (2.5.8; önceden yalnız eski yıl belgesine iade).
+  for (const row of store.all(`SELECT DISTINCT account_id AS id FROM invoices WHERE kind IN ('sale_return', 'purchase_return')${own("account_id")}`, ...args)) need(row.id);
+  for (const row of store.all(`SELECT DISTINCT e.account_id AS id FROM account_entries e JOIN stock_moves m ON m.id = e.source_id AND m.reason IN ('return', 'preturn') WHERE e.source = 'stock' AND e.date > ?${own("e.account_id")}`, cutoff, ...args)) need(row.id);
+  // Eski yıl belgesine Mahsup Et.
   for (const row of store.all(`SELECT id, account_id AS accountId, invoice_id AS a, counter_id AS b FROM invoice_offsets WHERE 1 = 1${own("account_id")}`, ...args)) if (isDevirId(row.a) || isDevirId(row.b) || !row.a || !row.b) need(row.accountId);
   // Eski yıl çekinin cariye satır yazan sonraki olayı (karşılıksız, geri alma); evrakın bağı kapanmış belgeye yöneliyorsa da.
   for (const row of store.all(`SELECT DISTINCT e.account_id AS id FROM cheque_events x JOIN cheque_events d ON d.cheque_id = x.cheque_id AND d.kind = 'devir' JOIN account_entries e ON e.source = 'cheque' AND e.source_id = x.cheque_id WHERE x.kind NOT IN ('devir', 'endorse')${own("e.account_id")}`, ...args)) need(row.id);
@@ -543,12 +545,20 @@ export function historyCardEntries(store, accountId, planId) {
 }
 /** Geçmişi olan cariler. */
 export const historyAccounts = store => new Set(hasHistory(store) ? store.all("SELECT DISTINCT account_id AS id FROM devir_history").map(row => row.id) : []);
-/** Carinin faturasız borç hareketleri (Alacak Yaşlandırma'nın gün dayanağı), yeniden eskiye: [{ id, date, amount }]. Geçmişi olmayan caride null. */
-export function historyMovements(store, accountId) {
+/**
+ * Carinin faturasız borç hareketleri (Alacak Yaşlandırma'nın gün dayanağı), yeniden eskiye: [{ id, date, amount }]. Geçmişi olmayan caride null. Alıştan iade belgesi, devredilmemiş dosyadaki gibi, bugün AÇIK
+ * tutarıyla harekettir (2.5.8 4-p1.11): openReturns() → Map(asıl satır kimliği → açık TL), yalnız iadesi olan caride çağrılır.
+ */
+export function historyMovements(store, accountId, openReturns = () => new Map()) {
   const history = readHistory(store, accountId, { tolerant: true });
   if (!history) return null;
+  const returns = new Set(history.invoices.filter(row => row.kind === "purchase_return").map(row => row.id));
+  const isReturn = line => line.origin === "invoice" && returns.has(line.sourceId);
+  const open = returns.size ? openReturns() : null;
   return history.lines
-    .filter(line => line.origin !== "plan" && line.origin !== "invoice" && (line.kind === "debt" || line.kind === "out") && line.debit > 0)
+    .filter(line => line.origin !== "plan" && (line.origin !== "invoice" || isReturn(line)) && (line.kind === "debt" || line.kind === "out") && line.debit > 0)
+    .map(line => (isReturn(line) ? { ...line, debit: open.get(line.id) || 0 } : line))
+    .filter(line => line.debit > 0)
     .map((line, index) => ({ line, index }))
     .sort((a, b) => (a.line.date !== b.line.date ? (a.line.date < b.line.date ? 1 : -1) : a.line.at !== b.line.at ? (a.line.at < b.line.at ? 1 : -1) : b.index - a.index))
     .map(({ line }) => ({ id: line.id, date: line.date, amount: line.debit }));
@@ -557,8 +567,8 @@ const RETURN_ROW = /^Devir: .+ (?:Alıştan|Satıştan) İade \(/;
 const DOC_TITLES = Object.freeze({ sale_return: "Satıştan İade", purchase_return: "Alıştan İade" });
 const dayText = day => day.split("-").reverse().join(".");
 /**
- * Veri tabanında satırı olmayan devir kalemleri: wanted [{ id, accountId }] → Map(kimlik → { id, accountId, kind, amount, date, dueDate, expectedDate, note }), devrin yazacağı biçimde (plan.mjs itemText).
- * Yalnız gösterim; bağ hedefi değildir.
+ * Veri tabanında satırı olmayan devir kalemleri: wanted [{ id, accountId }] → Map(kimlik → { id, accountId, kind, planned: taksitli fatura mı, amount, date, dueDate, expectedDate, note }), devrin yazacağı biçimde (plan.mjs itemText).
+ * Fatura kaleminin satırı, belge ilk kez seçilince yazılır (open-items.mjs openReopened).
  */
 export function historyRows(store, wanted) {
   const out = new Map();
@@ -582,12 +592,13 @@ function historyRow(history, id) {
 function rowOfHistory(history, id) {
   const source = originalOf(id, history);
   const invoice = id.includes("-kalem-inv:") ? history.invoices.find(row => row.id === source) : null;
+  if (DOC_TITLES[invoice?.kind]) return null; // iade belgesinin kalemi cari satırınındır
   const line = history.lines.find(row => (invoice ? row.origin === "invoice" && row.sourceId === source && (row.kind === "debt" || row.kind === "credit") : row.id === source));
   if (!line) return null;
   const doc = line.origin === "invoice" ? history.invoices.find(row => row.id === line.sourceId) : null;
   const number = doc ? history.numbers.get(doc.id) || "" : "";
   const what = doc ? `${number || "Fatura"}${DOC_TITLES[doc.kind] ? ` ${DOC_TITLES[doc.kind]}` : ""}` : line.origin === "account" && line.kind === "debt" ? "Borç Yaz" : line.origin === "account" && line.kind === "credit" ? "Alacak Yaz" : "Cari Kalemi";
-  return { kind: line.debit > 0 ? "debt" : "credit", amount: line.debit || line.credit, date: line.date, dueDate: invoice?.dueDate || history.dueDates.get(line.id) || line.date, expectedDate: history.promises.get(line.id) || "", note: `Devir: ${what} (${dayText(line.date)})` };
+  return { kind: line.debit > 0 ? "debt" : "credit", planned: Boolean(doc?.planId), amount: line.debit || line.credit, date: line.date, dueDate: invoice?.dueDate || history.dueDates.get(line.id) || line.date, expectedDate: history.promises.get(line.id) || "", note: `Devir: ${what} (${dayText(line.date)})` };
 }
 
 /** Geçmişteki faturaların ve iade belgelerinin satırı olmayan devir kalemi kimlikleri (devirIndex rowOf ile aynı biçim). */
@@ -747,7 +758,8 @@ export function writeHistory(store, { input, queue }, { K, runId, at, collected 
       if (piece) own.body.a.push([piece.id, line.id]);
     }
     // Şüpheli kaydı olan caride geçmiş zaten okunur; öbürlerinde K+1 günü iki yol aynı açık kalemleri vermeli.
-    const documents = new Set(base.lines.filter(line => line.id.includes("-kalem-inv:") || RETURN_ROW.test(line.note || "")).map(line => line.id));
+    // 2.5.8 (S8): 31.12'de satırı yazılmamış ama açık duran eski belge de karşılaştırılır; yoksa geçmiş okunmaz, belge ikinci devirden sonra Açık Faturalar'dan düşer.
+    const documents = new Set([...documentRowIds(history), ...base.lines.filter(line => line.id.includes("-kalem-inv:") || RETURN_ROW.test(line.note || "")).map(line => line.id)]);
     const picture = given => openPicture(queue.buildObligations(given), queue.devirSideOf, documents);
     const reason = own.always ? "tutulan-kapsam" : doubtful.has(id) ? "" : pictureGap(picture({ ...base, devirClosures: closures }), openPicture(merged, queue.devirSideOf, documents));
     const needed = Boolean(reason);

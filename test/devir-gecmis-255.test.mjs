@@ -130,7 +130,7 @@ describe("2.5.5 para-1 — (P23) bütün listeler aynı gecikmişi gösterir", (
       assert.deepEqual(r.acikFaturalar.map(row => [row.no, row.vade, row.gun, row.kalan]), ikiz.acikFaturalar.map(row => [row.no, row.vade, row.gun, row.kalan]), "Açık Faturalar");
     });
   }
-  it("(P23) satırı olmayan kalem cari kartında 0,00 TL satırıyla ve Kalan'ıyla görünür, düzeltilemez; Kapatılacak Fatura'da seçilemez", () => {
+  it("(P23) satırı olmayan kalem cari kartında 0,00 TL satırıyla ve Kalan'ıyla görünür, düzeltilemez; Kapatılacak Fatura'da devirsizdeki gibi seçilir", () => {
     const { SATIRSIZF, SATIRSIZB } = sonuc.devirli.ek;
     const satirsiz = ek => ek.kart.filter(row => row[0].startsWith("Devir: "));
     assert.equal(satirsiz(SATIRSIZF).length, 1, JSON.stringify(SATIRSIZF.kart));
@@ -139,7 +139,8 @@ describe("2.5.5 para-1 — (P23) bütün listeler aynı gecikmişi gösterir", (
     assert.deepEqual(satirsiz(SATIRSIZB), [["Devir: Borç Yaz (05.12.2026)", "2027-01-15", 300, 0, false]]);
     // Ekranın tablosu (ledger): satır oradadır, bakiyeyi değiştirmez.
     for (const ek of [SATIRSIZF, SATIRSIZB]) assert.deepEqual(ek.ekran, [[satirsiz(ek)[0][0], 0, 300]]);
-    assert.deepEqual(SATIRSIZF.secici, []);
+    // 2.5.8 (A24): önceden [] — satırı olmayan kalem bağ hedefi değildi; kalemi artık seçildiği işlemde yazılır (test/devir-netlesmis-belge-258).
+    assert.deepEqual(SATIRSIZF.secici, [30000]);
     assert.equal(sonuc["devredilmemiş"][SUBAT].SATIRSIZF.acikFaturalar.length, 1);
   });
 });
