@@ -244,7 +244,7 @@
             : `${item.days} GÜN SONRA ${soonWord} VAR`,
         title: who(item),
         when: item.state === "overdue" ? `${Math.abs(item.days)} gün gecikti` : item.state === "month" ? "Bu ay" : item.state === "today" ? "Bugün" : item.days === 1 ? "Yarın" : `${item.days} gün kaldı`,
-        text: `${item.caseNo && item.person ? `${item.caseNo} · ` : ""}${item.label}${item.note ? ` · ${item.note}` : ""} · ${item.kind === "month" ? item.dueText : `vade ${item.dueText}`} · ${amount}`,
+        text: `${item.caseNo && item.person ? `${item.caseNo} · ` : ""}${item.label}${item.note ? ` · ${item.note}` : ""} · ${item.kind === "month" ? item.dueText : `${/\(Ödeme Sözü\)$/.test(item.label || "") ? "söz günü" : "vade"} ${item.dueText}`} · ${amount}`,
         caseKey: item.caseKey,
         tab: item.tab,
         planId: item.planId || "",

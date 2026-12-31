@@ -1091,7 +1091,12 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // gelir ("Taksit Tahsilatı · N. taksit", N saklanan sıra — kuyruğun girdisi bayt bayt aynı kalır); GÖSTERİLEN metin görünen numarayla (lib/plan-item-no.mjs). Yalnız fatura
   // penceresi (detay) — liste satırlarının kapatanları ekranda yazılmaz.
   const PLAN_IN_LABEL = /^(Taksit Tahsilatı|Açılış \(devir\))( · \d+\. taksit)?$/;
-  function numberedClosers(closers) {
+  function numberedClosers(closers, rowId = "") {
+    closers = (closers || []).map(item => {
+      if (item.mode !== "offset" || !String(item.id || "").startsWith("offset:")) return item;
+      const offset = store.get("SELECT invoice_id AS invoiceId, counter_type AS counterType, counter_id AS counterId FROM invoice_offsets WHERE id = ?", item.id.slice(7));
+      return offset?.counterType === "invoice" && offset.counterId === rowId ? { ...item, label: offsetLabel({ ...offset, counterId: offset.invoiceId }) } : item; // karşı belgenin kartında asıl belgenin adı
+    });
     const ids = (closers || []).filter(item => String(item.id || "").startsWith("plan-entry:") && PLAN_IN_LABEL.test(item.label || "")).map(item => item.id.slice(11));
     if (!ids.length) return closers;
     const entries = new Map(store.all("SELECT id, plan_id AS planId, item_id AS itemId, opening FROM plan_entries WHERE id IN (SELECT value FROM json_each(?))", JSON.stringify([...new Set(ids)])).map(entry => [entry.id, entry]));
@@ -1409,6 +1414,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       for (const item of keepCheques.values()) item.place = store.get("SELECT created_at AS at, created_by AS by FROM account_entries WHERE source = 'cheque' AND source_id = ? ORDER BY created_at, rowid LIMIT 1", item.id) || null;
       // 2.5.5 S-255-12 = A ("Ödeme ilk faturada kalsın."): satırlar silinip yeniden yazılır; düzenlemeden ÖNCE durdukları yeri korusunlar diye ilk satırın anı ve yazanı taşınır. Faturanın kesim
       // anı (issued_at) kullanılmaz: önceki sürümde düzenlenip sırası kaymış fatura kendiliğinden yer değiştirmesin. Cari değiştiyse cari satırları yeni caride sona yazılır, stok yerinde kalır.
+      const oldEndorsed = new Set(store.all("SELECT cheque_id AS id FROM cheque_events WHERE invoice_id = ? AND kind = 'endorse'", existing.id).map(item => item.id));
       const firstMove = store.get("SELECT created_at AS at, created_by AS by FROM account_entries WHERE source = 'invoice' AND source_id = ? ORDER BY created_at, rowid LIMIT 1", existing.id) || null;
       const first = doc.account.id === existing.accountId ? firstMove : null;
       reverseEffects(user, existing, touched, { force, edit: true, keepPlanId: keepPlan?.id || "" });
@@ -1424,7 +1430,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const recut = existing.kind === "sale_return" && (existing.originalId || doc.original?.archived) && !sameReturn;
       if (recut) undoReturnCuts(user, existing, touched, `İade düzenlendi ${existing.number}`, { ownWithoutRecord: false });
       const pre = recut ? originalStateOf(doc.original, existing.accountId) : null;
-      const written = writeIssued(user, doc, payment, { id: existing.id, force, edit: existing, pre, keepEvents, keepers, keepPlan, oldCard, keepCheques, sameReturn, first, firstMove });
+      const written = writeIssued(user, doc, payment, { id: existing.id, force, edit: existing, pre, keepEvents, keepers, keepPlan, oldCard, keepCheques, sameReturn, first, firstMove, oldEndorsed });
       // 2.5.0 İzleyen tur 2 — S241 = A (tasarım §20.1): Düzenle azalışlarının kaydı (payment_json.editCuts; kuyruk ve kapama defteri her kaydı faturaya gelen iade gibi okur — lib/cover-scope.mjs
       // withEditCuts). writeIssued ödeme alanını formdan yeniden yazar: önceki kayıtlar taşınır (artışta en yeniden geriye azalır — artan tutar kartı büyütmez, faturanın vadesiyle ayrı
       // açık durur: S242 = A); cari değişince ya da fatura taksitliye dönünce kayıtlar düşer (BİLİNEN SINIR §20.1). Yeni azalış kaydı kart payının azalışı ölçüldükten SONRA eklenir
@@ -1602,7 +1608,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     }
     return {
       ...shaped,
-      closers: numberedClosers(returnInstallmentClosers(row, shaped.closers)),
+      closers: numberedClosers(returnInstallmentClosers(row, shaped.closers), row.id),
       updatedAt: versionOfRow(row),
       party: parseJson(row.partyJson, {}),
       seller: parseJson(row.sellerJson, {}),
@@ -3776,7 +3782,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   }
   // MM1: yazılan referans 16 karakter ama harf/rakam dışı (ör. "/") ise ayrıca söylenir.
   const returnRefShape = doc => (doc.returnRef && doc.returnRef.length === 16 && !RETURN_REF.test(doc.returnRef) ? ["İade Edilen Belge No (e-Belge Referansı) yalnız harf (A–Z) ve rakam içermeli."] : []);
-  function writeIssued(user, doc, payment, { id = null, force = {}, defer = false, edit = null, pre = undefined, keepEvents = null, keepers = null, keepPlan = null, oldCard = null, keepCheques = null, sameReturn = false, first = null, firstMove = null } = {}) {
+  function writeIssued(user, doc, payment, { id = null, force = {}, defer = false, edit = null, pre = undefined, keepEvents = null, keepers = null, keepPlan = null, oldCard = null, keepCheques = null, sameReturn = false, first = null, firstMove = null, oldEndorsed = null } = {}) {
     const s = doc.settings;
     const meta = doc.meta;
     // "Kes, Sonra Gönder" (e-Belge): bütün etkiler şimdi işlenir; resmî numara entegratöre gönderilirken verilir.
@@ -4001,7 +4007,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       }
       if (writtenCheques.length) cheques().invoiceCheques.assertDistinct(writtenCheques);
       for (const item of payment.endorse) {
-        const endorsed = cheques().invoiceCheques.endorse(user, item.id, { accountId: doc.account.id, date: doc.date, invoiceId, note: number, first });
+        const endorsed = cheques().invoiceCheques.endorse(user, item.id, { accountId: doc.account.id, date: doc.date, invoiceId, note: number, first: oldEndorsed?.has(item.id) ? first : null });
         touched.cheques.chequeIds.push(endorsed.id);
         for (const effect of endorsed.effects) if (effect.accountId) touched.accounts.add(effect.accountId);
       }

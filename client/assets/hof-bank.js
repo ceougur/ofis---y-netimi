@@ -2068,6 +2068,7 @@
         if (kind === "transfer") {
           Object.assign(body, { toAccountId: data.toAccountId, channel: data.channel || "" });
           if (mode !== "plan" && String(data.valueDate || "").trim()) body.valueDate = data.valueDate;
+          else if (mode === "correct") body.valueDate = data.date; // boşaltılan valör = işlem tarihi
           const fee = String(data.feeAmount || "").trim();
           body.feeAmount = fee || "0";
           if (fee) Object.assign(body, { feeTax: data.feeTax, feeType: data.feeType, ...(data.feeTax !== "none" && String(data.feeRate || "").trim() ? { feeRate: data.feeRate } : {}) });
@@ -2080,6 +2081,12 @@
             if (mode === "correct") return api(`/events/${encodeURIComponent(card.id)}/correct`, { method: "POST", body: payload, requestId });
             return api(kind === "transfer" ? "/transfers" : "/vouchers", { method: "POST", body: payload, requestId });
           };
+          if (mode === "create" && kind === "card_payment") {
+            const target = accounts.find(account => account.id === data.cardAccountId);
+            const debt = Math.max(0, -Number(target?.balanceMinor || 0));
+            const over = previewMinor(data.amount) - debt;
+            if (target && over > 0 && !(await HOF.confirm({ title: "Kart Borcundan Fazla Ödeme", message: `${accountOption(target).label} kartının borcu ${fmt(debt)}. Ödeme kaydedilirse ${fmt(over)} kartta alacak olarak kalır.`, confirmLabel: "Yine de Kaydet", cancelLabel: "Vazgeç" }))) return true;
+          }
           const result = await withConfirms(send);
           afterWrite();
           if (mode === "plan") {
@@ -2184,7 +2191,8 @@
       if (select && kind !== lastType) {
         const allowed = accounts.filter(account => mainKinds(kind, mode).includes(account.kind));
         const current = select.value || accountId;
-        const pick = allowed.find(account => account.id === current) || allowed.find(account => account.kind === "demand") || allowed[0];
+        const loanBank = LOAN_KINDS.has(kind) ? accounts.find(account => account.id === field("loanAccountId")?.value)?.bankName : "";
+        const pick = allowed.find(account => account.id === current && !loanBank) || allowed.find(account => loanBank && account.bankName === loanBank) || allowed.find(account => account.id === current) || allowed.find(account => account.kind === "demand") || allowed[0];
         select.innerHTML = allowed.map(account => `<option value="${esc(account.id)}" ${account.id === pick?.id ? "selected" : ""}>${esc(accountOption(account).label)}</option>`).join("");
         const gl = field("gl");
         const options = kind === "other_in" ? meta.gl?.income || [] : kind === "other_out" ? meta.gl?.expense || [] : [];

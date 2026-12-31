@@ -253,7 +253,7 @@
         }
       }
       list.innerHTML = hits.length
-        ? hits.map(row => `<li role="option" data-key="${esc(row.__hofKey)}"><b>${esc(recordLabel(row))}</b><small>${esc(String(row.__sheet || "").trim())}</small></li>`).join("")
+        ? hits.map(row => `<li role="option" data-key="${esc(row.__hofKey)}"><b>${esc(recordLabel(row))}</b><small>${esc([String(row.__sheet || "").trim(), HOF.workspace?.extractPhones?.(Object.entries(row).filter(([name]) => !name.startsWith("__")).map(([, cell]) => cell).join(" · "))?.[0]].filter(Boolean).join(" · "))}</small></li>`).join("")
         : '<li class="is-empty">Eşleşen kayıt yok</li>';
       list.hidden = false;
     };

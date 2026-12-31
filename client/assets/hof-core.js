@@ -535,7 +535,7 @@
       // (HOF.bank.withConfirms: hesabın adı ve bakiyesiyle, işlemin adıyla "Yine de İptal Et / Sil / Geri Yükle"). Burada yalnız Kasa sorulur.
       if (error.data?.accountId) throw error;
       // Yola göre başlık ve öneri (Nakit Kasa, Banka, Kredi Kartı). "Engelle" ayarında sunucu cash-blocked döner, sorulmaz.
-      const where = { cash: ["Kasa Eksiye Düşecek", "Ödeme bankadan ya da başka bir kasadan yapıldıysa yolu değiştirin."], bank: ["Banka Bakiyesi Eksiye Düşecek", "Hesapta kredili mevduat varsa ya da tahsilat henüz girilmediyse kaydedebilirsiniz."], card: ["Kredi Kartı Bakiyesi Eksiye Düşecek", "İade tutarını ve ödeme yolunu kontrol edin."] }[error.data?.method] || ["Bakiye Eksiye Düşecek", ""];
+      const where = { cash: ["Kasa Eksiye Düşecek", "Ödeme bankadan ya da kredi kartıyla yapıldıysa ödeme yolunu değiştirin."], bank: ["Banka Bakiyesi Eksiye Düşecek", "Hesapta kredili mevduat varsa ya da tahsilat henüz girilmediyse kaydedebilirsiniz."], card: ["Kredi Kartı Bakiyesi Eksiye Düşecek", "İade tutarını ve ödeme yolunu kontrol edin."] }[error.data?.method] || ["Bakiye Eksiye Düşecek", ""];
       // v2.0.26 (G7): silmede sunucu nedeni söyler ("… silinince Nakit Kasa'dan … düşer"); yol değiştirme önerisi silmeye uymaz.
       // 2. gözden geçirme İ5: düzeltmede de sunucu nedeni söyler (explained: "… düzeltilince …"); öneri eklenmez.
       const explained = removing || error.data?.explained === true;
@@ -1740,6 +1740,7 @@
           const select = event.target.closest?.("select[data-choice]");
           if (select && select.value === OTHER_CHOICE) HOF.freeChoice(select);
         });
+        form.addEventListener("input", () => (error.textContent = ""));
         form.addEventListener("submit", async event => {
           event.preventDefault();
           error.textContent = "";

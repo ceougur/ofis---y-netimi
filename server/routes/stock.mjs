@@ -14,7 +14,7 @@ import { bankForm } from "../lib/bank/module-ref.mjs";
 import { posMetaOf } from "../lib/bank/pos.mjs";
 import { canUser } from "../lib/permissions.mjs";
 import { dayText, isoDay, unplannedCut } from "../lib/plans.mjs";
-import { methodInput } from "../lib/pay-method.mjs";
+import { methodInput, methodLabel } from "../lib/pay-method.mjs";
 import { createReportHeader } from "../lib/report-header.mjs";
 import { tablePdf, tl } from "../lib/report-pdf.mjs";
 import { unitLabel } from "../lib/units.mjs";
@@ -719,7 +719,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
   router.get("/api/workspace/stock/:id/hareketler.pdf", async ({ req, res, params, url }) => {
     const user = auth.requirePermission(req, "stock.view");
     const item = detail(params.id, user);
-    const payText = move => (move.pay === "cash" ? (move.kind === "in" ? (move.reason === "return" ? "Kasa'dan iade edildi" : "Kasa'dan ödendi") : move.reason === "preturn" ? "Kasa'ya iade alındı" : "Kasa'ya tahsil") : move.pay === "account" ? `Cari: ${move.accountName}` : "");
+    const payText = move => (move.pay === "cash" && (move.method || "cash") !== "cash" ? `${methodLabel(move.method, move.kind === "out" || move.reason === "return" ? "in" : "out")} ile ${move.kind === "in" ? (move.reason === "return" ? "iade edildi" : "ödendi") : move.reason === "preturn" ? "iade alındı" : "tahsil"}` : move.pay === "cash" ? (move.kind === "in" ? (move.reason === "return" ? "Kasa'dan iade edildi" : "Kasa'dan ödendi") : move.reason === "preturn" ? "Kasa'ya iade alındı" : "Kasa'ya tahsil") : move.pay === "account" ? `Cari: ${move.accountName}` : "");
     const pdf = tablePdf({
       now: clock(),
       title: `Stok Hareketleri · ${item.name}`,

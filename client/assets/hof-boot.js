@@ -187,7 +187,7 @@
       return HOF.toast(`Not silinmedi. ${degisti} Silecekseniz kaydı yeniden açıp son notu görerek silin.`, { type: "error" });
     }
     const both = await HOF.confirm({
-      title: "Bu Kaydın Notu Değişti",
+      title: openRecord() === press.open ? "Bu Kaydın Notu Değişti" : "Kaydın Notu Değişti",
       message: `${degisti} Sizin yazınız: “${kisa(press.text)}”. İkisi birlikte kaydedilsin mi? Vazgeçerseniz yazınız kaydedilmez${openRecord() === press.open ? ", kutuda durur" : ""}.`,
       confirmLabel: "İkisini Birlikte Kaydet",
     });
@@ -196,17 +196,18 @@
       return;
     }
     const filled = fillNoteBox(press, other);
-    HOF.saveNote(caseKey, `${other}\n${press.text}`, other);
+    HOF.saveNote(caseKey, `${other}\n${press.text}`, other, press);
     if (!filled) notePresses.get(caseKey).known = press.known; // kutuya konamayan not görülmüş sayılmaz: sonraki basış onu silmez, yine sorulur
   }
   // seen: kutunun açılıştaki yazısı (pakette hofB0). Gidemeyen basıştan sonra o yazı merkezde değildir: o basışın gördüğü not gönderilir (tarayıcıda duran not değil — onu eşitleme getirmiş,
   // kullanıcı görmemiş olabilir).
-  HOF.saveNote = (key, text, seen) => {
+  const plainNote = value => String(value ?? "").replace(/\r\n/g, "\n").trim(); // sunucu notu kırparak saklar
+  HOF.saveNote = (key, text, seen, sahip = null) => {
     const caseKey = String(key);
     const notes = parseNotes(localGet(NOTES_KEY));
     const last = notePresses.get(caseKey);
     const base = last?.failed && last.text === seen ? last.seen : seen;
-    const press = { text, open: openRecord(), title: HOF.selectedCase?.()?.title || caseKey, seen: base, known: new Set([...(last?.known || []), base, text]), before: notes[caseKey], prior: last?.text === notes[caseKey] ? last : null, failed: false };
+    const press = { text, open: sahip?.open ?? openRecord(), title: sahip?.title ?? (HOF.selectedCase?.()?.title || caseKey), seen: base, known: new Set([...(last?.known || []), base, text]), before: notes[caseKey], prior: last?.text === notes[caseKey] ? last : null, failed: false };
     localNote(caseKey, text); // tarayıcının deposu kapalıysa hata pakete döner ("Not kaydedilemedi")
     notePresses.set(caseKey, press);
     const send = from =>
@@ -214,7 +215,7 @@
         () => notePresses.get(caseKey) === press && HOF.toast("Görüşme notu kaydedildi; tüm bilgisayarlarda görünür.", { type: "success" }), // yanıt beklenirken yeniden basıldıysa sonucu son basış söyler
         error => {
           const other = error?.data?.code === "case-note-stale" ? error.data : null;
-          if (other && press.known.has(other.note)) return send(other.note); // kendi gördüğü ya da yazdığı not (yoldaki önceki basışı düşmüş olabilir): başkasınınki ezilmiyor, sorulmaz
+          if (other && [...press.known].some(text => plainNote(text) === plainNote(other.note))) return send(other.note); // kendi gördüğü ya da yazdığı not (yoldaki önceki basışı düşmüş olabilir): başkasınınki ezilmiyor, sorulmaz
           if (other) return notePresses.get(caseKey) === press ? mergeNote(caseKey, press, other) : void (press.failed = true);
           press.failed = true;
           if (notePresses.get(caseKey) === press) HOF.toast(`Not merkezi sunucuya kaydedilemedi: ${error.message}`, { type: "error", timeout: 6000 });

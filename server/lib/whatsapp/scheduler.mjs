@@ -73,6 +73,7 @@ export function createWaScheduler({ gapMs = 1000, idleMs = 30_000, maintainMs = 
         result = await queue.step();
       } catch (error) {
         log.error?.(`WhatsApp işçisi (${key}) hata verdi`, error);
+        queue.recordError?.(error); // şirketin Hata Kaydı'na (Destek Dosyası)
         result = { did: true };
       }
       if (result.did) {
