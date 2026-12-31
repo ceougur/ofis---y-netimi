@@ -19,6 +19,7 @@ import { createReportHeader } from "../lib/report-header.mjs";
 import { assertRowVersion } from "../lib/row-version.mjs";
 import { ANONYMOUS_TCKN } from "../lib/tax-id.mjs";
 import { UNITS } from "../lib/units.mjs";
+import { waNumber } from "../lib/whatsapp/alici.mjs";
 import { systemClock } from "../lib/clock.mjs";
 
 const BASE = "/api/workspace/offers";
@@ -315,15 +316,20 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
   }
 
   // ---------- Kabul Et ----------
-  const digits = value => String(value || "").replace(/\D/g, "").replace(/^(?:0090|90(?=\d{10}$)|0)/, "");
+  /** Telefon kutusundaki numaralar, birden çok olabilir ("0532 … / 0216 …"); sonundaki ek girmez. Yedi haneden kısası eşleşmeye katılmaz. */
+  const phonesOf = value =>
+    String(value || "")
+      .split(/[,;/|\r\n]|\s[-–—]\s/)
+      .map(part => (waNumber(part).wa || part.replace(/\D/g, "")).replace(/^(?:90(?=\d{10}$)|0)/, ""))
+      .filter(number => number.length >= 7);
   /** Alıcıyla aynı olabilecek cariler: vergi no → telefon → ad (kural: önce var olan önerilir). 11111111111 kimlik sayılmaz. */
   function candidatesOf(party) {
     const taxNo = party.taxNo && party.taxNo !== ANONYMOUS_TCKN ? party.taxNo : "";
-    const phone = digits(party.phone).length >= 7 ? digits(party.phone) : "";
+    const phones = new Set(phonesOf(party.phone));
     const name = foldPersonName(party.name);
     const found = [];
     for (const row of store.all("SELECT id, name, ref_no AS refNo, phone, tax_no AS taxNo, type, status FROM accounts WHERE deleted_at IS NULL ORDER BY rowid")) {
-      const reasons = [taxNo && String(row.taxNo || "").replace(/\s+/g, "") === taxNo ? "taxNo" : "", phone && digits(row.phone) === phone ? "phone" : "", name && foldPersonName(row.name) === name ? "name" : ""].filter(Boolean);
+      const reasons = [taxNo && String(row.taxNo || "").replace(/\s+/g, "") === taxNo ? "taxNo" : "", phones.size && phonesOf(row.phone).some(number => phones.has(number)) ? "phone" : "", name && foldPersonName(row.name) === name ? "name" : ""].filter(Boolean);
       if (reasons.length) found.push({ ...row, typeLabel: ACCOUNT_TYPES[row.type] || "", reasons });
     }
     const rank = { taxNo: 0, phone: 1, name: 2 };
