@@ -149,10 +149,11 @@ describe("Otomatik güncelleme: arka planda indir, sonraki açılışta kur (ger
       assert.equal((await admin.post("/api/admin/backups", { company: "001" })).status, 200, "yedek");
       const dir = path.join(root, "backups", "001 - Şirket 1");
       const name = readdirSync(dir).filter(file => file.endsWith(".sqlite")).sort().at(-1);
-      assert.equal((await admin.post("/api/workspace/cash", { kind: "in", amount: "40", description: "Yedekten sonra" })).status, 200, "yedekten sonraki kasa girişi");
+      const eklenen = await admin.post("/api/admin/users", { username: "sonradan", name: "Yedekten Sonra", role: "personel", password: "Sonradan-Parola-2026", mustChangePassword: false });
+      assert.equal(eklenen.status, 200, `yedekten sonraki kayıt: ${JSON.stringify(eklenen.data).slice(0, 200)}`);
       // Programın kendi hazırlığı (lib/company-backups.mjs stageRootRestore): kopya + işaret; süreç açılmadan kapandı.
       const next = await restart({ retryDelays: [] }, () => {
-        assert.equal(counts(root).kasa, before.kasa + 1, "ön koşul: canlıda yedekten sonraki giriş var");
+        assert.equal(counts(root).kullanici, before.kullanici + 1, "ön koşul: canlıda yedekten sonraki kayıt var");
         const stage = path.join(root, "data", "geri-yukleme");
         mkdirSync(stage, { recursive: true });
         copyFileSync(path.join(dir, name), path.join(stage, name));
