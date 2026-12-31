@@ -54,6 +54,7 @@ const HUCRELER = {
   AY2: { ad: "satış 600 Alacak Yaz'ın tamamını almış", adim: [fatura("05.12", 600, "20.12"), alacakYaz("10.12", 600), fatura("09.01", 900, "20.04"), mahsup("11.01", 1, 600)], bakiye: 900, gecikmis: 600, acik: ["satış 300", "satış 600"], aday: [[["Alacak Yaz", 600]]] },
   // Gecikmiş net sıradan (S-K4B2-4 = A): 300 tahsilat ilk mahsubun açtığı 250'yi ve yeni faturanın 50'sini kapatır, ikinci mahsup 350 açar.
   AY3: { ad: "aynı Alacak Yaz iki kez mahsup edilir", adim: [fatura("05.12", 600, "20.12"), alacakYaz("10.12", 600), fatura("09.01", 900, "20.04"), mahsup("11.01", 1, 250), tahsilat("14.01", 300), mahsup("16.01", 1, 350)], bakiye: 600, gecikmis: 350, acik: ["satış 300", "satış 300"], aday: [[["Alacak Yaz", 600]], [["Alacak Yaz", 350]]] },
+  AY4: { ad: "Alacak Yaz'ın 200'ü eski yılda mahsup edilmiş", adim: [fatura("05.12", 200, "20.12"), fatura("06.12", 400, "21.12"), alacakYaz("10.12", 600), mahsup("12.12", 0, 200), fatura("09.01", 900, "20.04"), mahsup("11.01", 2, 400)], bakiye: 900, gecikmis: 400, acik: ["satış 400", "satış 500"], aday: [[["Alacak Yaz", 600]], [["Alacak Yaz", 400]]] },
   BY: { ad: "alış 400, Borç Yaz 600; Ocak alışı 900 Borç Yaz'la mahsup", adim: [alis("05.12", 400, "20.12"), borcYaz("10.12", 600), alis("09.01", 900, "20.04"), mahsup("11.01", 1, 600), odeme("15.01", 100)], bakiye: -600, gecikmis: 0, acik: ["alış 300", "alış 300"], aday: [[["Borç Yaz", 600]]] },
 };
 // Bir hücrenin adımı reddedilirse öbürleri yürür; ret o hücrenin sınamasında okunur.
@@ -125,7 +126,7 @@ describe("2.5.8 — geçen yılın netleşmiş belgesi yeni yılda seçilir (dev
 
 describe("2.5.8 — kalem seçildiği işlemde yazılır", () => {
   it("ret satır bırakmaz; aynı anda iki istek tek satır; taksitli ve kapanmış fatura; kilitli ay; bütün cariler netleşmişken Devri Yenile", { timeout: 300_000 }, async () => {
-    const HUCRE = { RET: { adim: ikili }, IKI: { adim: ikili }, KILIT: { adim: ikili }, KMAHSUP: { adim: ikili }, TAKSIT: { adim: [taksitliFatura("05.12", 400, 2, "20.12"), alis("10.12", 400, "20.12")] } };
+    const HUCRE = { RET: { adim: ikili }, IKI: { adim: ikili }, KILIT: { adim: ikili }, KMAHSUP: { adim: ikili }, COP: { adim: ikili }, TAKSIT: { adim: [taksitliFatura("05.12", 400, 2, "20.12"), alis("10.12", 400, "20.12")] } };
     await kos({ devirli: true, hucreler: HUCRE, okumalar: ["2027-01-20"], raporlu: false, sonra: async ({ p, O, side, company, dosya, s }) => {
       const yaz = (o, ek) => p.api.post(p.w(`accounts/${o.C}/entries`), { kind: "in", amount: "400", date: "2027-01-20", note: "bağlı", method: "cash", similarOk: true, cashForce: true, ...ek });
       const hedef = async o => (await p.secici(o.C))[0]?.id;
@@ -138,6 +139,14 @@ describe("2.5.8 — kalem seçildiği işlemde yazılır", () => {
       const id = await hedef(O.IKI);
       assert.deepEqual((await Promise.all([yaz(O.IKI, { amount: "150", invoiceId: id }), yaz(O.IKI, { amount: "250", invoiceId: id })])).map(r => r.status), [200, 200]);
       assert.deepEqual(satirlar(dosya, O.IKI.C).map(row => row.amount), [0]);
+      // Bağlı tahsilat silinir, Devri Yenile koşar (kalemin satırı kalkar), sonra Silinenler'den geri yüklenir: kalem yeniden yazılır.
+      await p.ok("bağlı", yaz(O.COP, { invoiceId: await hedef(O.COP) }));
+      const cop1 = await bagliKayit(p, O.COP);
+      await p.ok("sil", p.api.del(p.w(`accounts/${O.COP.C}/entries/${cop1}`)));
+      assert.equal((await bitir(side.api, await yenileBaslat(side.api, company))).state, "done");
+      const arada = satirlar(dosya, O.COP.C).length;
+      await geriAl(p, cop1);
+      assert.deepEqual([arada, satirlar(dosya, O.COP.C).map(row => row.amount), await acikListe(p, O.COP.C)], [0, [0], ["alış 400"]], "geri yüklenen bağ");
       const taksitli = await yaz(O.TAKSIT, { invoiceId: `devir-2026-kalem-inv:${O.TAKSIT.f[0].id}` });
       assert.equal(await hedef(O.TAKSIT), undefined, "taksitli fatura listede yok");
       assert.equal(taksitli.status, 409);
