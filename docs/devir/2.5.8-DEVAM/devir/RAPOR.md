@@ -49,8 +49,9 @@ Taban: 5e0fc9d3e · dal ajan-258-devir · yedek claude/ajan-258-devir. SÜREN KO
 | devir-gecmis-255 P23 | satırı olmayan kalem seçilemez, liste [] | seçilir, [300,00] | S-KD3-3 = a, D1 adım 3 |
 | devir-kta-is9-mahsup A | "Borç Yaz" | "Satış Faturası FIS2026…" | S-258-13 = A |
 | devir-kta-is9-mahsup D | "Alacak Yaz" | "Alış Faturası …" | S-258-13 = A |
+| kilit4b2-iade-mahsup-252, S-KS35-6 (2 sınama × 2 giriş) | takvim 250 + 150 (gecikmiş 550) | takvim 250 + 150 + kesilen 150 = 550 | S-258-14 = A (S96 = A) |
 
 ## 5. Dişler
 - Eski kodda kırmızı (hepsi beklenen nedenle): iade-oturum-tek-satir 5 / 7 · devir-ikinci-yil-257 yeni hücre · devir-yeni-yil-iadesi 5 / 6 · devir-netlesmis-belge ilk 21 sınamanın 21'i (listede yok, aday yok, 200,00'ü aşamaz) · mahsup-kesilen-kisim 29 / 48 (kalan 19: kilitsiz ikiz ve kaldırılmış mahsup) · yaslandirma-ikinci-devir 2 / 6 (407 ≠ 381).
 - Mutasyon: 14 elle; 13'ü yakalandı (12, 13 ve 14 ilk koşuda yaşadı, eksik hücreler eklendi). Yaşayan 1: Yaşlandırma'da kesilen kısmın `skip` denetimi (Vade Takip kalemi bakiyeden zaten düşülüyor; koruma).
-- Rastgele ikiz (devirli ↔ 31.12 kilitli, iki yıl, her adım ve her sayı): tohum 21–32, 40'ar cari, 480 cari; 255 bağlı kayıt, 275 mahsup; ayrılan 0. Kalıcı testte tohum 21 ve 22, 30'ar cari: eski kodda 21 ve 20 cari ayrı, yenide 0 (BOZULAN 0).
+- Rastgele ikiz (devirli ↔ 31.12 kilitli, iki yıl, her adım ve her sayı): tohum 21–32, 40'ar cari, 480 cari; 254 bağlı kayıt, 275 mahsup; ayrılan 0. Kalıcı testte tohum 21 ve 22, 30'ar cari: eski kodda 21 ve 20 cari ayrı, yenide 0 (BOZULAN 0).
