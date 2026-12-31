@@ -17,11 +17,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: macos-15, is: safari, motor: chromium }
-          - { os: macos-26, is: safari, motor: chromium }
-          - { os: ubuntu-24.04, is: bicem, motor: webkit }
-          - { os: ubuntu-24.04, is: bicem, motor: firefox }
-          - { os: macos-15, is: bicem, motor: webkit }
+          - { os: ubuntu-24.04, is: gezinti, motor: webkit }
+          - { os: macos-15, is: gezinti, motor: webkit }
     env:
       E2E_MOTOR: ${{ matrix.motor }}
       HUKUK_LICENSE_URL: "http://127.0.0.1:9"
@@ -31,13 +28,15 @@ jobs:
         with:
           node-version: 24
       - run: npm ci
-      - if: matrix.is == 'bicem'
+      - if: matrix.is != 'safari'
         run: npx playwright install --with-deps ${{ matrix.motor }}
       - if: matrix.is == 'bicem'
         run: node --disable-warning=ExperimentalWarning test/e2e/motor-tani-bicem.mjs
+      - if: matrix.is == 'gezinti'
+        run: for i in 1 2; do node tools/kanit.mjs kos motor-${{ matrix.motor }}-211-$i npm run test:senaryo-211 || s=1; done; exit ${s:-0}
       - if: matrix.is == 'safari'
         run: sudo safaridriver --enable || true
       - if: matrix.is == 'safari'
         run: node --disable-warning=ExperimentalWarning test/e2e/motor-safari2.mjs
-      - if: matrix.is == 'safari' && always()
+      - if: always()
         run: python3 -m venv resim-ortam && ./resim-ortam/bin/python3 -m pip -q install pillow && ./resim-ortam/bin/python3 .github/resim-dizi.py

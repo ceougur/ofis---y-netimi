@@ -19,7 +19,7 @@ import { createApp } from "../../server/app.mjs";
 import { okulServisiXlsx } from "../fixtures/okul-servisi-ornek.mjs";
 import { escClose } from "./esc-kapat.mjs";
 import { kullaniciMenusunuAc } from "./ana-ekran-yardimci.mjs";
-import { ayrilirkenKesildi, tarayiciAc } from "./tarayici.mjs";
+import { ayrilirkenKesildi, dosyadanSonraYenile, tarayiciAc } from "./tarayici.mjs";
 
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "artifacts", "senaryo-211");
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -175,7 +175,7 @@ try {
     await admin.waitForSelector(".hof-analysis-result:not([hidden])", { timeout: 20000 });
     await admin.click(".hof-analysis-result [data-apply]");
     await admin.waitForTimeout(1200);
-    await admin.reload();
+    await dosyadanSonraYenile(admin);
     await admin.waitForSelector(".dynamic-table tbody tr", { timeout: 20000 });
     ok((await admin.$$eval(".dynamic-table tbody tr", rows => rows.length)) === 6, "6 öğrenci kaydı tabloda");
     await auditLabels(admin, "ana ekran");
