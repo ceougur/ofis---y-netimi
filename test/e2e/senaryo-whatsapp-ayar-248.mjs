@@ -29,7 +29,7 @@
 //   A8 TAŞINAN BAĞLANTI (pencereyi açan yok — bağlantı e-postayla gelmiş): "Bu bağlantı yalnız DestekOfis programından açılır…"; SDK yüklenmez, kapıcıya istek gitmez.
 //   A9 SALDIRGANIN SAYFASI (genel köken) pencereyi açar ve DOĞRU sırrı postMessage ile verir: yok sayılır; aynı ileti; SDK yok, kapıcıya istek yok.
 //   A10 program yerel olmayan adla açılmış (uzak.ofis.example): WhatsApp'ı Bağla pasif + "ofisteki bilgisayardan yapılır" yazısı; Elle Bağla etkin; API 409.
-//   A11 (2.5.8, S-258-23) gönderim kaydının dosyası bozuk: program açılır, kartta "Gönderim Kapalı" + neden, Bozuk Kaydı Kenara Al (onaylı) → gönderim açık, dosya saklı.
+//   A11 (2.5.8, S-258-23) gönderim kaydının dosyası bozuk: program açılır, kartta "Gönderim Kapalı" + neden, Bozuk Kaydı Kenara Al (onaylı) → gönderim açık, dosya saklı. e-Belge sayacı da bozuk: bir kez bilgi penceresi.
 // Çıkış: "N geçti, M kaldı" (kaldıysa 1). Ekran görüntüleri EKRAN_DIR (varsayılan test/e2e/artifacts/senaryo-whatsapp-ayar-248).
 import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -804,7 +804,7 @@ await step("A10 program yerel olmayan adla açık (uzak.ofis.example): WhatsApp'
 await step("A11 gönderim kaydı bozuk: program açılır, Gönderim Kapalı + neden; Bozuk Kaydı Kenara Al → gönderim açık, dosya saklanır", async () => {
   const dataDir = path.join(root, "bozuk");
   mkdirSync(dataDir, { recursive: true });
-  writeFileSync(path.join(dataDir, "whatsapp-gonderim.sqlite"), Buffer.alloc(8192, 0x41));
+  for (const name of ["whatsapp-gonderim.sqlite", "e-belge-kullanim.sqlite"]) writeFileSync(path.join(dataDir, name), Buffer.alloc(8192, 0x41));
   const third = await startTestServer({ dataDir, backupDir: path.join(root, "bozuk-yedek"), env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" }, whatsappGraphUrl: fake.url, whatsappWorker: "manual", log: { info() {}, warn() {}, debug() {}, error() {} } });
   try {
     const api = createClient(third.base);
@@ -816,6 +816,18 @@ await step("A11 gönderim kaydı bozuk: program açılır, Gönderim Kapalı + n
     tab.setDefaultTimeout(20000);
     tab.on("pageerror", error => pageErrors.push(`bozuk kayıt: ${error.message}`));
     await login(tab, third.base);
+    await tab.waitForSelector(`${TOP} [data-edoc-usage-notice]`);
+    await tab.waitForTimeout(300);
+    ok(/bozulmuştu.*yeniden kurdu.*değişmedi/.test(await tab.textContent(TOP)), "e-Belge sayacı da bozuktu: ana ekranda bir bilgi penceresi (ne oldu, ne değişmedi)");
+    await tab.screenshot({ path: path.join(shots, "wa-248-12-ebelge-sayaci.png") });
+    const seen = tab.waitForResponse(res => res.url().includes("/api/admin/edoc-usage-notice") && res.request().method() === "DELETE");
+    await tab.click(`${TOP} [data-edoc-usage-ok]`);
+    await seen;
+    const asked = tab.waitForResponse(res => res.url().includes("/api/admin/edoc-usage-notice"));
+    await tab.reload();
+    await asked;
+    await tab.waitForTimeout(500);
+    ok((await tab.$$("[data-edoc-usage-notice]")).length === 0, "Anladım'dan sonra yeniden gösterilmez");
     await tab.goto(`${third.base}/admin.html#whatsapp`);
     await tab.waitForSelector('[data-wa-action="set-aside"]');
     ok((await tab.textContent("[data-wa-state]")).trim() === "Gönderim Kapalı", `durum: ${await tab.textContent("[data-wa-state]")}`);

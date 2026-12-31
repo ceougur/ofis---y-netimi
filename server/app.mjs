@@ -91,7 +91,7 @@ import { rollbackRootDevirSync } from "./lib/devir/swap.mjs";
 import { resolveDbPath } from "./lib/db-path.mjs";
 import { createReportRunner } from "./lib/report-runner.mjs";
 import { USAGE_MONTHS, journalRowsOf, summarizeUsage, windowMonths } from "./lib/einvoice/kullanim.mjs";
-import { openUsageLedger } from "./lib/einvoice/kullanim-defteri.mjs";
+import { openUsageLedger, USAGE_NOTICE_KEY } from "./lib/einvoice/kullanim-defteri.mjs";
 import { USAGE_BACKUP_TABLE } from "./lib/backup.mjs";
 import { isoDay } from "./lib/plans.mjs";
 import { MOBILE_PREFIX, captureResponse, isPhone, resolveMobile, transformMobile } from "./lib/mobile.mjs";
@@ -356,6 +356,8 @@ function buildApp(overrides, opening) {
   }
   // 2.4.7 E4 (S4): açılışta bütün şirketlerin izi kullanım defterine aktarılır (önceki çalışmada deftere eklenemeyen satır tamamlanır).
   if (!hub) syncUsageAll();
+  // 2.5.8 (S-258-23): bozuk sayaç yeniden kuruldu → yöneticiye bir kez (routes/invoices.mjs edoc-usage-notice; "Anladım" siler).
+  if (usageLedger.rebuilt && !hub && !writeGate) store.setSetting(USAGE_NOTICE_KEY, JSON.stringify({ at: new Date(config.now()).toISOString(), file: usageLedger.rebuilt }));
   // 2.0.21 öncesinden gelen şirketler (gözden geçirme bulgusu): veri dosyası olan her şirket "açılmış" sayılır; dosyası
   // sonradan kaybolursa sessizce boş veri tabanı açılmaz (2.0.21'deki ilk açılışını beklemeden). BS-7: yeni şemalı 001'e yazılmaz.
   if (!hub && !schemaGate) {
@@ -563,6 +565,9 @@ function buildApp(overrides, opening) {
         }
       },
       counts: ({ from = "" } = {}) => usageLedger.counts({ from, companyId }),
+      // Kurulumun tek bildirimi: ortak katmanın deposunda.
+      notice: () => Boolean((hub ? hub.store : store).setting(USAGE_NOTICE_KEY, "")),
+      clearNotice: () => (hub ? hub.store : store).run("DELETE FROM settings WHERE key = ?", USAGE_NOTICE_KEY),
     },
   };
   if (stagedRestore?.devir?.yenile) {
