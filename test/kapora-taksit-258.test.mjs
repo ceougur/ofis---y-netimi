@@ -240,6 +240,20 @@ describe("sipariş, taslak, iptal", () => {
     const yeni = bekle(await k.admin.post(`${W}/invoices`, faturaGovdesi(siparis, [10], taksitli({}))));
     assert.deepEqual([(await kart(yeni)).taksit, await borc(cari)], [bes(5000), [25000, 0]]);
   });
+  it("kutuya dokunulmadan yazılan taslakta işaret durur: satırı siparişten kopsa da kaydedilen kart işaretlidir; işaretsiz yazılan işaretsiz kalır", async () => {
+    for (const [secim, beklenen] of [[{}, bes(5000)], [{ deductAdvance: false }, bes(6000)]]) {
+      const { cari, siparis } = await siparisli(0);
+      await kayit(cari, "in", 5000, "05.10");
+      const taslak = bekle(await k.admin.post(`${W}/invoices`, faturaGovdesi(siparis, [10], { ...taksitli(secim), status: "draft" })));
+      const { deductAdvance, ...odeme } = taslak.payment;
+      assert.equal(deductAdvance !== false, secim.deductAdvance !== false);
+      const govdesi = duzenleGovdesi(taslak);
+      const kopuk = bekle(await k.admin.put(`${W}/invoices/${taslak.id}`, { ...govdesi, status: "draft", payment: secim.deductAdvance === false ? taslak.payment : odeme, lines: [{ name: "Vestiyer", qty: 1, unit: "Adet", unitPrice: 30000, vatRate: 0 }] }));
+      assert.equal(kopuk.order, undefined);
+      const f = bekle(await k.admin.post(`${W}/invoices/${taslak.id}/issue`, {}));
+      assert.deepEqual((await kart(f)).taksit, beklenen);
+    }
+  });
   it("yazılar (S-258-56): 5.000'in 3.000'i eski borca sayıldı; hiç düşmüyorsa düşecek tutar 0; siparişsizde son gün alınan para", async () => {
     const { cari, siparis } = await siparisli(0);
     await kayit(cari, "debt", 3000, "15.09");

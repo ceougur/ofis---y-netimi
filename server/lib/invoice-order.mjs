@@ -59,6 +59,7 @@ export function createInvoiceOrder({ store, offers = () => null, renewing = () =
     if (order.accountId !== accountId) throw refuse(`${order.number} siparişi başka carinin; bu siparişin faturası yalnız kendi carisine yazılır.`, "order-account", { field: "accountId", orderId: order.id });
     return lines.some(line => line.orderLineId) ? order : null;
   }
+  const closedRefusal = order => refuse(`${order.number} siparişi kapatılmış; bu siparişten fatura ve taslak yazılmaz. Önce sipariş kartında Yeniden Aç'a basın.`, "order-closed", { orderId: order.id });
   const sumsOf = rows => {
     const sums = new Map();
     for (const { orderLineId, qty } of rows) if (orderLineId) sums.set(orderLineId, round3((sums.get(orderLineId) || 0) + (Number(qty) || 0)));
@@ -93,6 +94,9 @@ export function createInvoiceOrder({ store, offers = () => null, renewing = () =
    * (eksi stok onayından AYRI alan).
    */
   function assertWrite(doc, { draft = false, edited = "", selfId = "", confirmed = false } = {}) {
+    // Kapatılmış siparişin taslağı, bütün satırları siparişten koparılarak da yazılmaz: düzenlenmez, silinir (N7).
+    const bound = !edited && selfId ? orderOf(selfId) : null;
+    if (bound?.status === "closed") throw closedRefusal(bound);
     if (!doc.order) return;
     const order = [...linesByIds(doc.lines.map(line => line.orderLineId)).values()][0]?.order;
     if (!order || order.deletedAt) throw refuse("Sipariş siz bakarken silindi; bu siparişten fatura yazılamaz. Önce Yönetim › Silinenler'den siparişi geri yükleyin.", "order-deleted");
@@ -100,7 +104,7 @@ export function createInvoiceOrder({ store, offers = () => null, renewing = () =
     const before = edited ? savedSums(edited) : null;
     const grows = !before || [...sums].some(([id, qty]) => qty > (before.get(id) || 0));
     if (grows && renewing()) throw refuse(RENEW_TEXT, "order-renewing");
-    if (!edited && order.status === "closed") throw refuse(`${order.number} siparişi kapatılmış; bu siparişten fatura ve taslak yazılmaz. Önce sipariş kartında Yeniden Aç'a basın.`, "order-closed", { orderId: order.id });
+    if (!edited && order.status === "closed") throw closedRefusal(order);
     assertRoom(order, sums, { exceptId: selfId || edited, before, drafts: draft }, confirmed);
   }
 

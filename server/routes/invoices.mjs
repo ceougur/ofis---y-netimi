@@ -2404,11 +2404,22 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // 2.5.8 "Önce Avansı Düş" (S-258-44, 51, 55 = A; docs/devir/2.5.8-TEKLIF-PLANI.md bölüm 8b): yalnız taksitli satış faturasında. Kart toplamı fatura kalanıdır; taksitlere avanstan artan bölünür
   // (düşen avans kartın taksitlere bölünmemiş, vadesi fatura günü olan kısmıdır). Seçim yazılmamışsa siparişten kesilende işaretli, siparişsizde işaretsiz. İşaretsiz ve siparişsiz faturada null:
   // bugünkü yol, ödeme alanına hiçbir şey yazılmaz. same: toplam, peşin, taksit planı, cari ve seçim değişmedi → kart ve düşen avans aynen (tarih değişse de).
+  function deductWanted(p, doc, existing) {
+    if (typeof p.deductAdvance === "boolean") return p.deductAdvance;
+    const saved = parseJson(existing?.paymentJson, {});
+    if (saved.mode === "installments") return saved.deductAdvance === true;
+    return saved.rest === "installments" && typeof saved.deductAdvance === "boolean" ? saved.deductAdvance : Boolean(doc.order);
+  }
+  /** Taslağın ödeme bilgisi formdan geldiği gibi durur; taksitli taslakta kutunun ekranda görünen hâli de yazılır (satırları sonradan siparişten kopsa da seçim durur). */
+  function draftPayment(body, doc, existing = null) {
+    const p = body.payment && typeof body.payment === "object" ? body.payment : parseJson(existing?.paymentJson, {});
+    return doc.kind === "sale" && p.rest === "installments" && deductWanted(p, doc, existing) ? { ...p, deductAdvance: true } : p;
+  }
   function deductChoice(p, doc, payment, existing) {
     if (doc.kind !== "sale" || payment.mode !== "installments") return null;
     const saved = existing?.status === "issued" ? parseJson(existing.paymentJson, {}) : {};
     const planned = saved.mode === "installments";
-    const wanted = typeof p.deductAdvance === "boolean" ? p.deductAdvance : planned ? saved.deductAdvance === true : Boolean(doc.order);
+    const wanted = deductWanted(p, doc, existing);
     if (!wanted && !doc.order) return null;
     const same = planned && saved.deductAdvance === true && doc.account.id === existing.accountId && c2(doc.money.payable) === roundMoney(existing.tryPayable) && Math.abs((Number(saved.rest) || 0) - payment.rest) < 0.005 && sameInstallments(saved.installments, payment.installments);
     return { wanted, same, saved: Number(saved.advance) || 0 };
@@ -4904,7 +4915,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     // Kimlik belgeyle AYNI işlemde yazılır (v2.1.0): biri geri alınırsa (kapı sapması, kimlik yazılamadı) ikisi birden.
     if (body.status === "draft") {
       const doc = documentInput(body, { mode: "draft" });
-      doc.paymentDraft = body.payment && typeof body.payment === "object" ? body.payment : {};
+      doc.paymentDraft = draftPayment(body, doc);
       const id = store.tx(() => {
         const written = writeDraft(user, doc, { orderOk: body.orderForce === true });
         requests.remember(requestKey, hash, written);
@@ -4932,7 +4943,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const body = await readJson(req, { limit: 2_000_000 });
     assertInvoiceVersion(body, existing.id);
     const doc = documentInput(body, { mode: "draft", existing });
-    doc.paymentDraft = body.payment && typeof body.payment === "object" ? body.payment : parseJson(existing.paymentJson, {});
+    doc.paymentDraft = draftPayment(body, doc, existing);
     writeDraft(user, doc, { id: existing.id, orderOk: body.orderForce === true });
     ok(res, detail(existing.id, user));
   });

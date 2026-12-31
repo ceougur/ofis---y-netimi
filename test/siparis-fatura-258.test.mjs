@@ -205,6 +205,11 @@ describe("retler", () => {
     for (const extra of [{}, { status: "draft" }]) hata(await kes(siparis, [1], extra), 409, "order-closed", /Önce sipariş kartında Yeniden Aç'a basın/);
     hata(await k.admin.post(`${W}/invoices/${taslak.id}/issue`, {}), 409, "order-closed");
     hata(await k.admin.put(`${W}/invoices/${taslak.id}`, { ...duzenleGovdesi(await faturaOku(taslak.id)), status: "draft" }), 409, "order-closed");
+    // Bütün satırları siparişten koparılarak da yazılmaz ve kaydedilmez; taslak olduğu gibi durur.
+    const kopuk = { ...duzenleGovdesi(await faturaOku(taslak.id)), lines: [{ name: "Raf", qty: 1, unit: "Adet", unitPrice: 10, vatRate: 20 }] };
+    hata(await k.admin.put(`${W}/invoices/${taslak.id}`, { ...kopuk, status: "draft" }), 409, "order-closed");
+    hata(await k.admin.post(`${W}/invoices/${taslak.id}/issue`, kopuk), 409, "order-closed");
+    assert.deepEqual(await kalan(siparis.id), [[2, 3, 8, 0]]);
     const govde = duzenleGovdesi(await faturaOku(f.id));
     bekle(await k.admin.post(`${W}/invoices/${f.id}/edit`, { ...govde, lines: [{ ...govde.lines[0], qty: 5 }] }));
     bekle(await k.admin.del(`${W}/invoices/${taslak.id}`));
