@@ -46,7 +46,7 @@ BİLİNEN SINIRLAR:
 
 ## 7. Yeni bulgular (düzeltilmedi)
 **B1 — KDV Mahsup Fişi penceresinde ay kutusu alttaki cümleye değiyor** (`client/assets/hof-tax.js`; RAPOR ajanı gördü, bu pakette bakılmadı). Sayılar doğru. Uç durum değil. A (ÖNERİ): GÖRÜNÜM paketinde boşluk verilsin. B: Sonraki sürüme kalsın. C: Böyle kalsın.
-**B2 — Telefon genişliğinde (390) fatura formunda belge numarası sağdan kesiliyor** (senaryo görüntüsü 2-kdv-mahsup-390; bu paketten önce de böyle, forma dokunulmadı). Bilgisayarda düzgün. Uç durum (dar pencere). A (ÖNERİ): GÖRÜNÜM paketinde numara alta insin. B: Sonraki sürüme. C: Uç durum, böyle kalsın.
+**B2 — Telefon genişliğinde (390) fatura formunda belge numarası sağdan kesiliyor** (senaryo görüntüsünde görüldü; bu paket form başlığına ve onun biçimine dokunmadı, `git diff` ile bakıldı). Bilgisayarda düzgün. Uç durum (dar pencere). A (ÖNERİ): GÖRÜNÜM paketinde numara alta insin. B: Sonraki sürüme. C: Uç durum, böyle kalsın.
 
 ## 8. Kılavuz ve sürüm notu sözleri
 Kılavuz: "Kayda Git, kişinin kendi kaydını açar; kişi tabloda yoksa program sorar." · "Müşterinin adını kartta düzelttiyseniz faturayı Düzenle ile yeniden kaydedin; belge yeni adı ve adresi alır." · "KDV mahsubu yapılmış ayın faturasını değiştirirseniz program uyarır; mahsubu geri alıp yeniden yapın."
