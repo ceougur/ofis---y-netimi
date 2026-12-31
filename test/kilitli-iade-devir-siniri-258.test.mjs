@@ -14,6 +14,7 @@ import { after, before, describe, it } from "node:test";
 import { matchMobileWrite } from "../server/lib/mobile-write.mjs";
 import { boot } from "./banka-210-ortak.mjs";
 import { bitir, oturum, yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
+import { rastgele } from "./fixtures/devir-rastgele-iade-258.mjs";
 import { DEVIR_GUNU, borcYaz, devret, elle, g, iade, karttan, kos, once, parcaliFatura, tahsilat, taksitIadesi } from "./fixtures/ikiz-255-ortak.mjs";
 import { islemler, saat } from "./fixtures/para-254-ortak.mjs";
 import { bootVersion, tagsAvailable } from "./guvenilirlik/surumler.mjs";
@@ -157,6 +158,16 @@ describe("2.5.8 ET-06 — Devri Yenile oturumunda iptal edilen iade sınırdan �
         await p.mutabakat("oturumdan sonra");
       },
     });
+  });
+});
+
+describe("2.5.8 ET-05 / ET-06 / ET-02 — tohumlu rastgele ikiz", () => {
+  // 4: aylık kilit 30.09'da (iade kartta tutulur); 7: aylık kilit yok (iade kartı keser). Okuma programın her adıma yanıtını da içerir.
+  for (const tohum of [4, 7]) it(`tohum ${tohum}: 16 caride bakiye, kart, sınır, Faturalar'ın açığı ve her adımın yanıtı devirli = devredilmemiş`, { timeout: 400_000 }, async () => {
+    const [ikiz, devirli] = [await rastgele({ tohum, adet: 16, devirli: false }), await rastgele({ tohum, adet: 16, devirli: true })];
+    const yanitlar = Object.values(ikiz)[0];
+    for (const parca of ["iptal", "düzelt", "karttan", "çek"]) assert.ok(Object.values(yanitlar).some(r => r.yanit.includes(`${parca} `) && r.yanit.includes("oldu")), `karışımda ${parca} var`);
+    assert.deepEqual(devirli, ikiz);
   });
 });
 

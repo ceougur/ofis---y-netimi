@@ -441,7 +441,11 @@ describe("2.5.8 ET-05 — devirden önce yazılmış Ocak iadesi devirden sonra 
     S: { ad: "düzeltilen iadeden sonra karttan 900 alınmaz, 800 alınır", adim: [satis, iadeAl("04.01", 300), duzelt("12.01", 100), dene("14.01", 900), dene("14.01", 800)], bekle: [[0, 0, 0, 0], [0, 0, 0, 0]], yanit: ["409 plan-overpay 800,00", "alındı"] },
     N: { ad: "iade değiştirilmeden kaydedilir: kart 600 kalır, 700 alınmaz, 600 alınır", adim: [satis, iadeAl("04.01", 300), duzelt("12.01", 300), dene("14.01", 700), dene("14.01", 600)], bekle: [[0, 0, 0, 0], [0, 0, 0, 0]], yanit: ["409 plan-overpay 600,00", "alındı"] },
     N1: { ad: "değiştirilmeden kaydedilen iade iptal edilir", adim: [satis, iadeAl("04.01", 300), duzelt("12.01", 300), iptal("13.01")], bekle: TAM },
-    SW: { ad: "aynısı Mevcut Borç kartında", adim: [parcaliFatura("01.12", 900), borcKarti, iadeAl("04.01", 300), duzelt("12.01", 100), dene("14.01", 900), dene("14.01", 800)], bekle: [[0, 0, 0, 0], [0, 0, 0, 0]], yanit: ["409 plan-overpay 800,00", "alındı"] },
+    // Karttan 500 alınmış, iki 400'lük iade: ikincisi karta sığmaz (kart 500'de dolu); ilki geri alınınca açılan yeri ikincisi alır — müşterinin borcu yokken karttan tahsilat alınmaz.
+    R1: { ad: "karta sığmayan ikinci iade varken ilki 300'e düzeltilir: karttan 100 alınmaz", adim: [satis, devirdenOnce(karttan("20.12", 0, 500)), iadeAl("04.01", 400), iadeAl("04.01", 400), duzelt("12.01", 300), dene("14.01", 100)], bekle: [[-300, 0, 0, 0], [-300, 0, 0, 0]], yanit: ["409 plan-paid 0,00"] },
+    R2: { ad: "aynısı, ilki iptal", adim: [satis, devirdenOnce(karttan("20.12", 0, 500)), iadeAl("04.01", 400), iadeAl("04.01", 400), iptal("12.01", 0), dene("14.01", 100)], bekle: [[0, 0, 0, 0], [0, 0, 0, 0]], yanit: ["409 plan-paid 0,00"] },
+    R3: { ad: "aynısı, ikisi de iptal: kart 900, kalan 400 son taksitte (10.02)", adim: [satis, devirdenOnce(karttan("20.12", 0, 500)), iadeAl("04.01", 400), iadeAl("04.01", 400), iptal("12.01", 0), iptal("13.01", 1)], bekle: [[400, 0, 400, 0], [400, 400, 400, 0]] },
+    SW: { ad: "Mevcut Borç kartında 100'e düzeltilen iadeden sonra karttan 900 alınmaz, 800 alınır", adim: [parcaliFatura("01.12", 900), borcKarti, iadeAl("04.01", 300), duzelt("12.01", 100), dene("14.01", 900), dene("14.01", 800)], bekle: [[0, 0, 0, 0], [0, 0, 0, 0]], yanit: ["409 plan-overpay 800,00", "alındı"] },
   };
   const okunur = v => [v.bakiye / 100, v.gecikmis / 100, v.kartlar.reduce((sum, kart) => sum + kart.kalan, 0) / 100, v.acikFaturalar.length];
   const hepsi = (gorulen, nolar = Object.keys(H)) => Object.fromEntries(nolar.map(no => [no, okunur(gorulen[no])]));
@@ -482,7 +486,8 @@ describe("2.5.8 ET-05 — devirden önce yazılmış Ocak iadesi devirden sonra 
         assert.deepEqual([OCAK, SUBAT].map(gun => okunur(r[gun][no])), h.bekle, `${ad} ↔ elle: ${JSON.stringify(r[OCAK][no].kartlar)}`);
         assert.deepEqual(r.ek.yanit[no], h.yanit, `${ad}: karttan tahsilatın yanıtı`);
       }
-      // Düzeltilen iade devirli dosyada kartta "iade" olarak durur (devirden sonra yazılan iade gibi): Toplam 900, Kalan aynı.
+      // Mevcut Borç kartında düzeltilen iade kartta "iade" olarak durur (devirden sonra yazılan iade gibi): Toplam 900, Kalan aynı. Faturanın kendi kartında Toplam da aynıdır.
+      if (!["W", "SW"].includes(no)) assert.deepEqual([OCAK, SUBAT].map(gun => devirli[gun][no].kartlar.map(kart => kart.toplam)), [OCAK, SUBAT].map(gun => ikiz[gun][no].kartlar.map(kart => kart.toplam)), "kartın Toplam'ı");
       assert.deepEqual([OCAK, SUBAT].map(gun => devirli[gun][no].kartlar.map(kart => kart.satirlar.map(satir => satir.split("→")[1]).filter(Number))), [OCAK, SUBAT].map(gun => ikiz[gun][no].kartlar.map(kart => kart.satirlar.map(satir => satir.split("→")[1]).filter(Number))), "taksitlerin kalanı");
     });
   }

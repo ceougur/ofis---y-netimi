@@ -2597,9 +2597,9 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // İadenin taksit kartlarında yaptığı kesimin kaydı (payment_json alanları; 2.5.5 G7: iadenin yalnız açıklaması düzeltilince aynen taşınır).
   const RETURN_CUT_FIELDS = [LOCK_AWARE, "coverCuts", "coverCutItems", "ownCutItems", "ownCut", "keptCovers", "keptCoverItems", "keptCut", "keptSplits", "heldCutItems"];
   const returnCutsOf = json => Object.fromEntries(Object.entries(parseJson(json, {})).filter(([key]) => RETURN_CUT_FIELDS.includes(key)));
-  const hasReturnCuts = json => {
+  const hasCuts = (json, ...keys) => {
     const payment = parseJson(json, {});
-    return ["coverCuts", "ownCutItems", "ownCut"].some(key => Object.keys(payment[key] || {}).length > 0);
+    return keys.some(key => Object.keys(payment[key] || {}).length > 0);
   };
   const lockMarkOf = json => {
     const value = parseJson(json, {})[LOCK_AWARE];
@@ -3708,17 +3708,46 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // 2.5.0 İzleyen tur 2 — İş 4 (S238 = A; tasarım §19.3, §20.4): iade iptali ve iade Düzenle'si TEK yardımcıdan — iadenin küçülttüğü kapsayan Mevcut Borç kartları (coverCutItems) ve asıl
   // faturanın KENDİ kartı (ownCutItems) kayıtlı taksitlere geri büyür. Çağrı iadenin eski etkileri geri alındıktan SONRA (kendi kartın hedefi faturanın iadesiz açığıdır — ownTarget).
   // ownWithoutRecord: kendi kartın kesim kaydı yoksa (eski iade) iptalde bugünkü gibi son taksite büyür; Düzenle'de büyütülmez (yeni iadenin farkı retarget → ownCard ile — bugünkü yol).
+  const cutPlansOf = json => {
+    const { ownCutItems, ownCut } = parseJson(json, {});
+    return new Set([...Object.keys(ownCutItems || {}), ...Object.keys(ownCut || {})]);
+  };
+  /**
+   * Asıl faturası arşivdeki, devirden önce yazılmış iadenin karttan daha düşülmemiş kısmı karttan düşer ve iadenin kesim kaydına eklenir. Kartta tutulan (işaretli) iadeye dokunulmaz.
+   * itemised: false — öbür iadenin aldığı yer: yalnız tutar yazılır (o iade iptal edilirse kart, devredilmemiş dosyadaki gibi son taksitten büyür).
+   */
+  function cutArchivedCard(user, planId, returnId, touched, note, { itemised = true } = {}) {
+    const row = store.get("SELECT payable_total AS amount, payment_json AS j FROM invoices WHERE id = ?", returnId);
+    if (!row || lockAwareOf(row.j)) return;
+    const payment = parseJson(row.j, {});
+    const items = Array.isArray(payment.ownCutItems?.[planId]) ? payment.ownCutItems[planId] : [];
+    const sumOf = list => list.reduce((sum, item) => sum + (Number(item?.take) || 0), 0);
+    const before = Number(payment.ownCut?.[planId]) || sumOf(items);
+    const log = [];
+    const cut = plans()?.shrinkPlan?.(user, planId, roundMoney((Number(row.amount) || 0) - refundOf(returnId) - before), note, { log }) || 0;
+    if (!(cut > 0.005)) return;
+    touched.plans.add(planId);
+    const merged = itemised ? [...items, ...log] : items;
+    const total = roundMoney(before + cut);
+    const next = { ...payment, ...(merged.length ? { ownCutItems: { ...payment.ownCutItems, [planId]: merged } } : {}), ...(total > sumOf(merged) + 0.005 ? { ownCut: { ...payment.ownCut, [planId]: total } } : {}) };
+    store.run("UPDATE invoices SET payment_json = ? WHERE id = ?", JSON.stringify(next), returnId);
+  }
   function undoReturnCuts(user, returnRow, touched, note, { ownWithoutRecord = true } = {}) {
     restoreCuts(user, { id: returnRow.id }, touched, note);
     const original = store.get("SELECT id, plan_id AS planId, payment_json AS paymentJson FROM invoices WHERE id = ?", returnRow.originalId);
     const { ownCutItems: ownItems, ownCut } = parseJson(store.get("SELECT payment_json AS j FROM invoices WHERE id = ?", returnRow.id)?.j, {});
     // 2.5.8 (ET-05; devirli = devirsiz — S-KD3-3 = a): devirden ÖNCE yazılmış iadenin asıl faturası arşivdedir, hedef ondan okunamaz; kart iadenin kendi kaydındaki taksitlere geri büyür.
     if (!original) {
-      for (const planId of new Set([...Object.keys(ownItems || {}), ...Object.keys(ownCut || {})])) {
+      for (const planId of cutPlansOf(JSON.stringify({ ownCutItems: ownItems, ownCut }))) {
         const items = Array.isArray(ownItems?.[planId]) ? ownItems[planId] : [];
         const cut = roundMoney(Number(ownCut?.[planId]) || items.reduce((sum, item) => sum + (Number(item?.take) || 0), 0));
         const total = Number(store.get("SELECT total FROM plans WHERE id = ? AND deleted_at IS NULL", planId)?.total);
-        if (cut > 0.005 && Number.isFinite(total) && plans()?.growForInvoice?.(user, planId, cut, roundMoney(total + cut), note, { items })) touched.plans.add(planId);
+        if (!(cut > 0.005) || !Number.isFinite(total) || !plans()?.growForInvoice?.(user, planId, cut, roundMoney(total + cut), note, { items })) continue;
+        touched.plans.add(planId);
+        // Aynı faturanın, kart dolu olduğu için yazıldığı gün karta sığmamış öbür iadesi açılan yeri alır (devredilmemiş dosyada hedef faturanın bütün iadelerinden okunur).
+        const others = store.all(`SELECT r.src_id AS id FROM archive_refs r JOIN archive_refs mine ON mine.archive_id = r.archive_id AND mine.src_table = 'invoices' AND mine.field = 'original_id' AND mine.src_id = ?
+          JOIN invoices i ON i.id = r.src_id AND i.kind = 'sale_return' AND i.status = 'issued' WHERE r.src_table = 'invoices' AND r.field = 'original_id' AND r.src_id <> ? ORDER BY i.rowid`, returnRow.id, returnRow.id);
+        for (const { id } of others) cutArchivedCard(user, planId, id, touched, note, { itemised: false });
       }
     }
     if (!original?.planId) return;
@@ -3889,8 +3918,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // (S-KTA2-1 = B dalı), iade faturanın yeni yıla taşınan KENDİ kartını kapatmıyordu. Ölçü retarget ile AYNI (kopya yok): yeni iade → yazım anındaki kilit (underLock, asıl faturanın
       // günü = arşivdeki fatura); Düzenle → ESKİ belgenin işareti (S-K4B4-1 = A; yoksa yazılmaz).
       if (doc.kind === "sale_return" && doc.original?.archived) {
-        // 2.5.8 (ET-05): devirden önce kart kesmiş iadenin Düzenle'si kartları geri büyüttü (undoReturnCuts) — yeni iade kartta, devirden sonra yazılan iade gibi durur (yeniden kesilmez).
-        const mark = edit && !(!sameReturn && hasReturnCuts(edit.paymentJson)) ? lockMarkOf(edit.paymentJson) : underLock(bondLockNow(), String(doc.original.issueDate || ""), doc.date);
+        // 2.5.8 (ET-05): devirden önce Mevcut Borç kartını kesmiş iadenin Düzenle'si kartı geri büyüttü (undoReturnCuts) — yeni iade kartta, devirden sonra yazılan iade gibi durur (yeniden kesilmez).
+        const mark = edit && !(!sameReturn && hasCuts(edit.paymentJson, "coverCuts")) ? lockMarkOf(edit.paymentJson) : underLock(bondLockNow(), String(doc.original.issueDate || ""), doc.date);
         if (mark !== null) {
           const payment = parseJson(store.get("SELECT payment_json AS j FROM invoices WHERE id = ?", invoiceId)?.j, {});
           if (payment[LOCK_AWARE] !== mark) store.run("UPDATE invoices SET payment_json = ? WHERE id = ?", JSON.stringify({ ...payment, [LOCK_AWARE]: mark }), invoiceId);
@@ -4006,6 +4035,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       if (doc.kind === "sale_return" && !sameReturn) retarget(user, before, touched, `İade ${number}`, invoiceId, { lockMark: edit ? lockMarkOf(edit.paymentJson) : "yeni" });
       // 2.5.3 P1 (devirli = devirsiz — BM-UD4586-DVR-1 = A): arşivdeki faturaya yazılan işaretli iadenin kesim kaydı (retarget arşivdeki faturada çalışmaz — kartı yeni yıla taşınan kopyadır).
       if (doc.kind === "sale_return" && doc.original?.archived && !sameReturn) captureArchivedHeld(invoiceId);
+      // 2.5.8 (ET-05): devirden önce faturanın kendi kartını kesmiş iadenin Düzenle'si kartı yeni tutarıyla yeniden keser.
+      if (edit && !sameReturn && doc.kind === "sale_return" && doc.original?.archived && hasCuts(edit.paymentJson, "ownCutItems", "ownCut")) for (const planId of cutPlansOf(edit.paymentJson)) cutArchivedCard(user, planId, invoiceId, touched, `İade ${number}`);
       // 2.2.0 (plan §4.3/4): POS komisyon faturası taslağı kaydedilince o ayın KDV'li kesinti ve iade satırları bu faturaya bağlanır (aynı işlem).
       if (id && !edit) bankModule?.()?.pos?.invoiceIssued?.(user, invoiceId);
       // cardPrice (2.5.7): belge ürün kartının fiyat geçmişi tutulurken yazıldı (lib/stock-price.mjs).
