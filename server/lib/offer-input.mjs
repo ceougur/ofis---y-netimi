@@ -64,10 +64,10 @@ export function partyInput(raw) {
   }
   return party;
 }
-/** Cariye bağlı belgenin alıcısı: carinin güncel bilgisi; caride boş olan alan belgede yazılıysa (teklifte girilmişti) belgede kalır. */
-export function partyFromAccount(account, previous = null, contact = "") {
+/** Cariye bağlı belgenin alıcısı yalnız carinin kartındandır; kartta boş olan boş kalır, belgedekiyle tamamlanmaz (S-258-58 = A). Yetkili'nin kartta kutusu yoktur, belgenindir. */
+export function partyFromAccount(account, contact = "") {
   const party = {};
-  for (const key of Object.keys(PARTY_FIELDS)) party[key] = key === "contact" ? contact : String(account[key] || previous?.[key] || "");
+  for (const key of Object.keys(PARTY_FIELDS)) party[key] = key === "contact" ? contact : String(account[key] || "");
   return party;
 }
 

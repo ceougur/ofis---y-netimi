@@ -231,7 +231,7 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
         throw kind === "order" ? accountRequired("Seçilen cari bulunamadı; silinmiş olabilir. Silinenler'den geri yükleyin ya da başka cari seçin.") : invalid("Seçilen cari bulunamadı; silinmiş olabilir. Başka cari seçin ya da alıcıyı elle yazın.", "accountId");
       const own = existing?.accountId === accountId;
       const contact = body.party?.contact === undefined ? (own ? previous.contact || "" : "") : partyInput({ name: "-", contact: body.party.contact }).contact;
-      party = partyFromAccount(accounts().accountRow(accountId), own ? previous : null, contact);
+      party = partyFromAccount(accounts().accountRow(accountId), contact);
     } else {
       if (kind === "order") throw accountRequired("Siparişin carisini seçin. Sipariş yalnız var olan cariye yazılır; yeni müşteriyi önce Cariler'den “+ Yeni Cari” ile açın ya da ona teklif verin.");
       party = partyInput(body.party === undefined && previous ? previous : body.party);
@@ -385,7 +385,7 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
     const computed = computeLines(lines, head);
     const account = accountFor(user, row, party, body);
     const accountRow = accounts().accountRow(account.id);
-    const doc = { kind: "order", ...head, accountId: account.id, party: partyFromAccount(accountRow, party, party.contact || ""), lines: computed, totals: totalsOf(computed, head.pricesIncludeVat) };
+    const doc = { kind: "order", ...head, accountId: account.id, party: partyFromAccount(accountRow, party.contact || ""), lines: computed, totals: totalsOf(computed, head.pricesIncludeVat) };
     const order = insertDoc(user, doc, { sourceId: row.id });
     setStatus(user, row, "accepted");
     audit(user, "offer.accepted", row.id, { ...docInfo(row), orderId: order.id, orderNumber: order.number, accountId: account.id, accountCreated: account.created });

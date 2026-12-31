@@ -113,6 +113,32 @@ describe("cari adayları", () => {
   });
 });
 
+// S-258-58 = A. DERS 59: yalnız kabulü düzelten kod son hücreden geçemezdi (kartta silinen ilçe, siparişin düzenlenmesinde belgedekiyle geri gelirdi); Yetkili'yi de boşaltan kod ilkinden.
+describe("siparişin alıcısı carinin kartından (S-258-58)", () => {
+  const YAZILAN = { name: "Kuzey Yapı", contact: "Ali Bey", phone: "0216 111 22 33", email: "bilgi@kuzey.example", address: "Bağdat Cad. 10", district: "Kadıköy", city: "İstanbul", postalCode: "34710", taxOffice: "Kadıköy", taxNo: "1234567890" };
+  const BOS = { contact: "", phone: "", email: "", address: "", district: "", city: "", postalCode: "", country: "", taxOffice: "", taxNo: "" };
+  it("elle yazılmış teklif kayıtlı cariyle kabul edilince kartta boş olan boş kalır; Yetkili tekliftendir", async () => {
+    const cari = await k.cari("Kuzey Mimarlık", { address: "Kızılay Cad. 5 Çankaya Ankara" });
+    const t = await k.teklif({ party: YAZILAN });
+    const { order } = bekle(await kabul(t, { accountId: cari.id }));
+    assert.deepEqual(order.party, { ...BOS, name: "Kuzey Mimarlık", contact: "Ali Bey", address: "Kızılay Cad. 5 Çankaya Ankara" });
+    // Teklif yazıldığı gibi durur; cari kartına da hiçbir şey yazılmaz.
+    assert.deepEqual(bekle(await k.admin.get(`${T}/${t.id}`)).party, { ...BOS, ...YAZILAN });
+    assert.deepEqual({ ...k.store.get("SELECT phone, city, district, tax_no AS taxNo FROM accounts WHERE id = ?", cari.id) }, { phone: "", city: "", district: "", taxNo: "" });
+  });
+  it("cariye yazılmış teklif: sonradan karttan silinen bilgi ne kabulde ne siparişin düzenlenmesinde geri gelir", async () => {
+    const cari = await k.cari("Güney Mimarlık", { address: "Çarşı Cad. 1", district: "Konak", city: "İzmir", phone: "0500 111 22 47" });
+    const t = await k.teklif({ accountId: cari.id, party: { contact: "Muhasebe" } });
+    assert.deepEqual([t.party.district, t.party.city], ["Konak", "İzmir"]);
+    k.store.run("UPDATE accounts SET district = '' WHERE id = ?", cari.id);
+    const { order } = bekle(await kabul(t));
+    assert.deepEqual([order.party.address, order.party.district, order.party.city], ["Çarşı Cad. 1", "", "İzmir"]);
+    k.store.run("UPDATE accounts SET address = 'Liman Yolu 7', city = '' WHERE id = ?", cari.id);
+    const yeni = bekle(await k.admin.put(`${T}/${order.id}`, { updatedAt: order.updatedAt, note: "arandı" }));
+    assert.deepEqual(yeni.party, { ...BOS, name: "Güney Mimarlık", contact: "Muhasebe", phone: "0500 111 22 47", address: "Liman Yolu 7" });
+  });
+});
+
 describe("tek işlem", () => {
   it("çift tıklama ve iki kullanıcı aynı anda: bir sipariş, bir cari; ikinci kullanıcı siparişin numarasını okur", async () => {
     const muhasebe = await createUser(k.server, k.admin, { username: "muh258", role: "muhasebe" });
