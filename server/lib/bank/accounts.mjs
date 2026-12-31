@@ -644,7 +644,7 @@ export function createBankAccounts({ store, bank, period, money, ledger, now = s
     // pasife alınırsa para pasif hesaba sessizce geçerdi. Önce POS → Bekleyenleri Yeni Hesaba Taşı.
     if (status !== "active") {
       const waiting = store.get("SELECT COUNT(DISTINCT s.id) AS n FROM pos_items i JOIN pos_sales s ON s.id = i.sale_id WHERE i.status = 'pending' AND s.bank_account_id = ?", row.id);
-      if (Number(waiting?.n) > 0) throw new HttpError(409, `${row.bank_name} · ${row.name} hesabına geçecek bekleyen POS tutarı var (${waiting.n} işlem); pasife alınamaz. Önce POS → Bekleyenleri Yeni Hesaba Taşı ile başka bir hesaba taşıyın.`, { code: "bank-pos-pending" });
+      if (Number(waiting?.n) > 0) throw new HttpError(409, `${row.bank_name} · ${row.name} hesabına geçecek bekleyen POS tutarı var (${waiting.n} işlem); pasife alınamaz. Önce Banka → POS'ta bu POS'un Düzenle'sinden Bağlı Banka Hesabı'nı değiştirin, sonra aynı satırda çıkan Bekleyenleri Yeni Hesaba Taşı'ya basın.`, { code: "bank-pos-pending" });
     }
     bank.post({
       user, module: "bank", op: "update", prev: { status: row.status },

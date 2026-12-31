@@ -203,7 +203,8 @@
   const orderedNote = item => (item.ordered === undefined || !HOF.offers ? "" : `<small class="hof-stock-ordered">${esc(HOF.offers.orderedText({ available: item.qty, ordered: item.ordered }))}</small>`);
 
   // ---------- Kart ----------
-  const payText = move => (move.pay === "cash" ? (move.kind === "in" ? (move.reason === "return" ? "Kasa’dan iade edildi" : "Kasa’dan ödendi") : move.reason === "preturn" ? "Kasa’ya iade alındı" : "Kasa’ya tahsil edildi") : move.pay === "account" ? `Cari: ${move.accountName || "—"}` : "");
+  // Havale / POS / kartla ödenen harekette yol yazılır: Kasa yalnız nakittir (S-258-16).
+  const payText = move => (move.pay === "cash" && (move.method || "cash") !== "cash" ? `${HOF.methodLabel(move.method, move.kind === "out" || move.reason === "return" ? "in" : "out")} ile ${move.kind === "in" ? (move.reason === "return" ? "iade edildi" : "ödendi") : move.reason === "preturn" ? "iade alındı" : "tahsil edildi"}` : move.pay === "cash" ? (move.kind === "in" ? (move.reason === "return" ? "Kasa’dan iade edildi" : "Kasa’dan ödendi") : move.reason === "preturn" ? "Kasa’ya iade alındı" : "Kasa’ya tahsil edildi") : move.pay === "account" ? `Cari: ${move.accountName || "—"}` : "");
   function renderCard() {
     const root = body();
     const item = view.item;

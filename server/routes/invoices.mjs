@@ -1091,7 +1091,12 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // gelir ("Taksit Tahsilatı · N. taksit", N saklanan sıra — kuyruğun girdisi bayt bayt aynı kalır); GÖSTERİLEN metin görünen numarayla (lib/plan-item-no.mjs). Yalnız fatura
   // penceresi (detay) — liste satırlarının kapatanları ekranda yazılmaz.
   const PLAN_IN_LABEL = /^(Taksit Tahsilatı|Açılış \(devir\))( · \d+\. taksit)?$/;
-  function numberedClosers(closers) {
+  function numberedClosers(closers, rowId = "") {
+    closers = (closers || []).map(item => {
+      if (item.mode !== "offset" || !String(item.id || "").startsWith("offset:")) return item;
+      const offset = store.get("SELECT invoice_id AS invoiceId, counter_type AS counterType, counter_id AS counterId FROM invoice_offsets WHERE id = ?", item.id.slice(7));
+      return offset?.counterType === "invoice" && offset.counterId === rowId ? { ...item, label: offsetLabel({ ...offset, counterId: offset.invoiceId }) } : item; // karşı belgenin kartında asıl belgenin adı
+    });
     const ids = (closers || []).filter(item => String(item.id || "").startsWith("plan-entry:") && PLAN_IN_LABEL.test(item.label || "")).map(item => item.id.slice(11));
     if (!ids.length) return closers;
     const entries = new Map(store.all("SELECT id, plan_id AS planId, item_id AS itemId, opening FROM plan_entries WHERE id IN (SELECT value FROM json_each(?))", JSON.stringify([...new Set(ids)])).map(entry => [entry.id, entry]));
@@ -1602,7 +1607,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     }
     return {
       ...shaped,
-      closers: numberedClosers(returnInstallmentClosers(row, shaped.closers)),
+      closers: numberedClosers(returnInstallmentClosers(row, shaped.closers), row.id),
       updatedAt: versionOfRow(row),
       party: parseJson(row.partyJson, {}),
       seller: parseJson(row.sellerJson, {}),
