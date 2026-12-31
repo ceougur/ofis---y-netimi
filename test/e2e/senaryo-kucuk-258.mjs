@@ -262,9 +262,22 @@ try {
     esit(await durum(), [["PRT-1 true"], true], "çek işaretli, kalan 949,75");
     ok(!/· ·/.test(await o.metin(`${UST} .hof-inv-endorse`)), await o.metin(`${UST} .hof-inv-endorse`));
     await gor("3-ciro", ".hof-inv-endorse");
+    // Yanlış tedarikçi seçilmiş: cari değişince çek işaretli kalır, portföy açılır.
+    await o.cari("Demirci Ltd.", "supplier");
+    const cariSec = async ad => {
+      await page.click(`${UST} [data-acc-query]`);
+      await page.keyboard.press("Control+A");
+      await o.yaz(ad);
+      await page.waitForSelector(`${UST} .hof-case-picker-list li[data-id]:has-text("${ad}")`);
+      await page.click(`${UST} .hof-case-picker-list li[data-id]:has-text("${ad}")`);
+      await page.waitForTimeout(900);
+    };
+    await cariSec("Demirci");
+    esit(await durum(), [["PRT-1 true"], true], "cari değişince de çek işaretli, kalan 949,75");
     await page.click(`${UST} [data-act="pay-endorse"]`);
     await page.waitForTimeout(900);
     esit([await durum(), await page.$$eval(`${UST} [data-act="pay-endorse"]`, nodes => nodes.length)], [[["PRT-1 true", "PRT-2 false"], true], 0], "Portföyden Ciro Et portföyün kalanını ekler");
+    ok(!/iterable|undefined/.test(await page.$$eval(".hof-toast", nodes => nodes.map(node => node.innerText).join(" "))), "bildirimde iç ileti yok");
     await page.click(`${UST} [data-endorse]:not(:checked)`);
     await page.waitForTimeout(900);
     await page.click(`${UST} [data-act="issue"]`);
@@ -272,7 +285,33 @@ try {
     await page.click(`${UST} [data-answer="yes"]`);
     await page.waitForTimeout(2500);
     const yeni = await must("belge", api.get(`${W}/invoices/${f.id}`));
-    esit([yeni.payment.endorse.length, yeni.open], [2, 849.75], "PRT-2 de işaretlenip kaydedilince");
+    esit([yeni.accountName, yeni.payment.endorse.length, yeni.open], ["Demirci Ltd.", 2, 849.75], "PRT-2 de işaretlenip kaydedilince");
+
+    // Taslak: ciro için seçilen çek yeniden açılınca işaretlidir; o arada elden çıkmışsa söylenir ve seçimden düşer.
+    const [uc, dort] = [await cek("PRT-3", "300"), await cek("PRT-4", "200")];
+    const taslakAc = async id => {
+      await o.kapat();
+      await page.evaluate(ref => void window.HOF.invoices.openDoc(ref), id);
+      await page.waitForSelector(`${UST} [data-act="edit"]`);
+      await page.click(`${UST} [data-act="edit"]`);
+      await page.waitForSelector(`${UST} [data-pay]`);
+      await page.waitForTimeout(900);
+    };
+    const secim = async () => [await page.$$eval(`${UST} [data-endorse]`, nodes => nodes.map(node => `${/PRT-\d/.exec(node.parentElement.innerText)[0]} ${node.checked}`)), /Kalan[^0-9]*([\d.,]+)/.exec(await o.metin(`${UST} [data-pay-rest]`))?.[1]];
+    const taslak = await alis(T, "AL-2", "2026-11-03", 1000, { status: "draft", payment: { ...bos, endorse: [uc.id, dort.id] } });
+    await taslakAc(taslak.id);
+    esit(await secim(), [["PRT-3 true", "PRT-4 true"], "700,00"], "taslakta iki çek işaretli, kalan 700");
+    await gor("3-taslak-ciro", ".hof-inv-endorse");
+    await must("PRT-4 tahsil", api.post(`${W}/cheques/${dort.id}/actions`, { action: "collect", date: BUGUN, method: "cash" }));
+    await taslakAc(taslak.id);
+    esit(await secim(), [["PRT-3 true"], "900,00"], "elden çıkan çek seçimden düşer, kalan 900");
+    ok(/Taslakta ciro için seçilmiş 1 evrak artık portföyde değil/.test(await page.$$eval(".hof-toast", nodes => nodes.map(node => node.innerText).join(" "))), "bildirim nedenini söyler");
+    await page.click(`${UST} [data-act="issue"]`);
+    await page.waitForSelector(`${UST} [data-answer="yes"]`);
+    await page.click(`${UST} [data-answer="yes"]`);
+    await page.waitForTimeout(2500);
+    const kayit = await must("belge", api.get(`${W}/invoices/${taslak.id}`));
+    esit([kayit.status, kayit.payment.endorse.length, kayit.open], ["issued", 1, 900], "taslak kaydedilince");
   });
 
   await adim("4. Banka: borçtan fazla kart ödemesi, kredinin bankası, valör", async () => {

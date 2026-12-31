@@ -751,7 +751,7 @@
   function startForm({ scenario, account = null, draft = null, copyOf = null, modify = null }) {
     if (!canManage()) return HOF.toast("Fatura kaydetme yetkiniz yok.", { type: "error" });
     if (modify) draft = { ...modify, id: "" };
-    const ownEndorsed = (modify?.cheques || []).filter(item => modify.payment?.endorse?.includes(item.id));
+    const ownEndorsed = modify ? (modify.cheques || []).filter(item => modify.payment?.endorse?.includes(item.id)) : draft?.draftEndorse || [];
     view.bankChoices = null;
     const source = draft || copyOf;
     const sc = meta.scenarios[scenario || source?.scenario] || meta.scenarios[source?.kind];
@@ -796,7 +796,7 @@
       calcError: "",
       returnHits: null,
       returnQuery: "",
-      // 2.5.8 S-258-16: Düzenle'de belgenin kendi ciro çekleri işaretli gelir (portfolioOwn); portföyün kalanını "Portföyden Ciro Et" ekler.
+      // 2.5.8 S-258-16: Düzenle'de belgenin kendi ciro çekleri, taslakta seçilmiş olanlar işaretli gelir (portfolioOwn); portföyün kalanını "Portföyden Ciro Et" ekler.
       portfolio: ownEndorsed.length ? ownEndorsed : null,
       portfolioOwn: ownEndorsed.length > 0,
       busy: false,
@@ -819,6 +819,11 @@
     if (modify?.payment?.mode === "open" && modify.dueDate) Object.assign(form.pay, { dueDate: modify.dueDate, dueFollows: modify.dueDate === modify.issueDate });
     form.modifyPlanBefore = form.modifyPlanClosed || form.modifyHandSet ? planKeyOf(form) : "";
     form.modifyCardBefore = form.modifyHandSet ? cardKeyOf(form) : "";
+    const gone = modify ? 0 : form.pay.endorse.length - ownEndorsed.length;
+    if (gone > 0) {
+      form.pay.endorse = ownEndorsed.map(item => item.id);
+      HOF.toast(`Taslakta ciro için seçilmiş ${gone} evrak artık portföyde değil; ödemeyi yeniden seçin.`, { type: "info" });
+    }
     view.form = form;
     setMode("form");
     if (draft?.originalId) return attachOriginal(draft.originalId, { keepLines: true, excludeReturn: form.modifyId });
@@ -1122,7 +1127,12 @@
     form.account = account?.id ? { id: account.id, name: account.name } : null;
     form.profile = "";
     clearFormError();
-    form.portfolio = null;
+    // İşaretli ciro çekleri (ve belgenin kendi çekleri) cari değişince de kalır, listenin gerisi yeni cariye göre yeniden istenir; evrak, alındığı cariye ciro edilemez.
+    const kept = (form.portfolio || []).filter(item => item.accountId !== form.account?.id && (item.endorsed || form.pay.endorse.includes(item.id)));
+    form.pay.endorse = form.pay.endorse.filter(id => kept.some(item => item.id === id));
+    form.portfolio = kept.length ? kept : null;
+    form.portfolioOwn = kept.length > 0;
+    renderPay();
     for (const line of form.lines) line.prices = null;
     refreshAllPrices();
     scheduleCalc(0);
@@ -2683,7 +2693,8 @@
     if (act === "pay-endorse") {
       try {
         const data = await HOF.api("/api/workspace/invoices/portfolio");
-        form.portfolio = [...(form.portfolioOwn ? form.portfolio : []), ...(data.cheques || []).filter(item => item.accountId !== form.account?.id)];
+        const own = form.portfolioOwn ? form.portfolio : [];
+        form.portfolio = [...own, ...(data.cheques || []).filter(item => item.accountId !== form.account?.id && !own.some(row => row.id === item.id))];
         form.portfolioOwn = false;
       } catch (error) {
         HOF.toastError(error);

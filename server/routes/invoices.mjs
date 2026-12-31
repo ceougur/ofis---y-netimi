@@ -1598,6 +1598,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     if (offset <= 0.004) return null;
     return { balance, offset: canUser(user, "invoices.manage") ? offset : 0 };
   }
+  const draftEndorseOf = row => {
+    const chosen = parseJson(row.paymentJson, {}).endorse;
+    return Array.isArray(chosen) && chosen.length && cheques()?.invoiceCheques ? cheques().invoiceCheques.portfolio().filter(item => chosen.includes(item.id)) : [];
+  };
   function detail(id, user, { excludeReturnId = "", payHint = false } = {}) {
     const row = invoiceRow(id);
     const lines = linesOf(row.id);
@@ -1664,7 +1668,9 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       lines: lines.map(line => ({ ...line, goods: Boolean(line.goods), returned: returned.get(line.id) || 0, expenseLabel: EXPENSES[line.expenseCode]?.label || "" })),
       returnable,
       returns,
-      cheques: linkedCheques.map(cheque => ({ id: cheque.id, direction: cheque.direction, instrument: cheque.instrument, instrumentLabel: cheque.instrumentLabel, serialNo: cheque.serialNo, bank: cheque.bank, amount: cheque.amount, dueDate: cheque.dueDate, status: cheque.status, statusLabel: cheque.statusLabel, endorsed: cheque.invoiceId !== row.id })),
+      cheques: linkedCheques.map(cheque => ({ id: cheque.id, direction: cheque.direction, instrument: cheque.instrument, instrumentLabel: cheque.instrumentLabel, serialNo: cheque.serialNo, bank: cheque.bank, amount: cheque.amount, dueDate: cheque.dueDate, status: cheque.status, statusLabel: cheque.statusLabel, endorsed: cheque.invoiceId !== row.id, accountId: cheque.accountId })),
+      // 2.5.8: taslakta ciro için seçilmiş evraktan portföyde duranlar; taslağın formu işaretli açar.
+      ...(row.status === "draft" ? { draftEndorse: draftEndorseOf(row) } : {}),
       plan,
       // S230 = A: "Taksit Kartında: <kart adı> · <tutar>" — kartın bu faturadan aldığı ve henüz ödenmemiş kısım, kart kart (fatura kartında karta bağlantı).
       inPlans: inPlansOf(row, state),
