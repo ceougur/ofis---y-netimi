@@ -147,14 +147,14 @@ export function heldCoverRoom(own, totals) {
  * → alacak satırı → çıkar). al: kalan = tutar · karşılık: karşılık += tutar · alacak satırı: önce en eski açık kayıttan düşer, artan cariye; düşümden
  * sonra karşılık > kalan ise aşan kısım 644 (konusu kalmayan) · Değersiz Alacak (hedefli): kendi kaydından düşer, borcu önce karşılıktan (129),
  * kalanı 659 · çıkar: kalan 120'ye döner, karşılık 644'e. Dönüş: { open (128), provision (129 eksi), groundless (644), expense (654), loss (659),
- * records: Map(id → { remaining, provision, closed }) }.
+ * records: Map(id → { remaining, provision, closed }), collected: Map(alacak satırı → kayıtlardan düştüğü tutar) }.
  */
 export function doubtfulModelOf(allEvents, parties) {
   // Aynı gün: al → karşılık → değersiz (hedefli) → tahsilat → çıkar (kâhin dili §4.15; programla aynı — 15.10.2026).
   const ORDER = { take: 0, provision: 1, writeoff: 2, credit: 3, release: 4 };
   const orderOf = e => (e.kind === "credit" && e.target ? ORDER.writeoff : ORDER[e.kind]);
   const state = new Map();
-  const out = { open: 0, provision: 0, groundless: 0, expense: 0, loss: 0, records: state, writeOffOverflow: 0 };
+  const out = { open: 0, provision: 0, groundless: 0, expense: 0, loss: 0, records: state, writeOffOverflow: 0, collected: new Map() };
   for (const party of parties) {
     const events = allEvents.filter(e => e.party === party.id).sort((a, b) => (a.date === b.date ? orderOf(a) - orderOf(b) || a.seq - b.seq : a.date < b.date ? -1 : 1));
     const open = [];
@@ -201,6 +201,7 @@ export function doubtfulModelOf(allEvents, parties) {
           if (s.provision > s.remaining) { out.groundless += s.provision - s.remaining; s.provision = s.remaining; }
           if (s.remaining === 0) { s.closed = true; open.splice(open.indexOf(id), 1); }
         }
+        out.collected.set(e, e.cents - left);
       }
     }
   }
@@ -264,6 +265,15 @@ export function debtCutSettled(rows, { decrease, balance, left, later, moved = 0
   if (cut > decrease || (short > 0 && (short > moved || left > Math.max(0, balance)))) return false;
   if (rows.some(row => !row.held && row.now < row.model)) return false;
   return cut === 0 || Math.max(0, balance) - left <= later;
+}
+/**
+ * Borç Yaz azalınca, o borçtan sonra açılmış kartın en çok kaç olabileceği (kuruş): kapanmış kısmı (paid: modelin ve programın okuduğu en büyük Tahsil Edilen) ya da kart açılırken var olan borç (open: alınmış para düşülmüş
+ * bakiye). S101 = A: azalan borcu kapatmış para, kartın yerine geçen öbür borca kayar ve kartın o kadarı ödenmiş sayılır (tohum 1 işlem 1609, 31.12.2026: 50.284'lük borç silindi, 3.796,29'luk kart tamamen
+ * ödenmiş kaldı). Kayan para azalıştan (decrease), kart açılmadan alınmış paradan (money) ve kartın o anki Tahsil Edilen'inden (covered) büyük olamaz; kart da açılırken yazılı borçların toplamını (debts) aşamaz.
+ */
+export function debtCutCeiling({ paid, open, decrease, debts, money, covered }) {
+  const shifted = Math.max(0, Math.min(decrease, money, covered));
+  return Math.max(0, paid, open, Math.min(debts, Math.max(0, open) + shifted));
 }
 /**
  * 2.5.7 E1: programın sayısı modelinkinden ancak kart seçmeden alınmış para (loose) kadar ayrılabilir. O para yoksa karşılaştırma birebirdir; varsa hiçbir kartın farkı onu aşmaz ve farkların
@@ -947,15 +957,18 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
   };
   // borcKarti: false → 2.5.7 öncesinin gerçek kodunu süren koşu (altın test): azalan borç kartı değiştirmez.
   const debtCovers = async e => (borcKarti && e.kind === "debt" && [...M.plans.values()].some(p => p.accountId === e.accountId && p.covers && !p.invoiceId && ["active", "closed"].includes(p.status)) ? cardView(e.accountId) : null);
-  // Cari kartı: kartların gösterilen sayıları + her kartın defterdeki satırından ÖNCEKİ bakiye (atOpen: kart açılırken var olan borç, alınmış para düşülmüş).
+  // Cari kartı: kartların gösterilen sayıları + her kartın defterdeki satırından ÖNCEKİ bakiye (atOpen: kart açılırken var olan borç, alınmış para düşülmüş), o güne kadar yazılmış borçların toplamı (debts)
+  // ve alınmış para (money: tahsilat, alınan evrak).
   async function cardView(accountId) {
     const { plans, ledger } = (await api("GET", `/api/workspace/accounts/${accountId}`)).data;
     const view = new Map(plans.map(row => [row.id, { total: centsOf(row.totals.total), paid: centsOf(row.totals.paid), left: centsOf(row.totals.remaining), items: row.itemCount, status: row.status }]));
-    let balance = 0;
+    let [balance, debts, money] = [0, 0, 0];
     ledger.forEach((line, at) => {
       const row = line.kind === "plan" && view.get(line.planId);
-      if (row) Object.assign(row, { at, atOpen: balance });
+      if (row) Object.assign(row, { at, atOpen: balance, debts, money });
       balance += centsOf(line.debit || 0) - centsOf(line.credit || 0);
+      if (line.kind === "debt") debts += centsOf(line.debit || 0);
+      if (line.kind === "in" || (line.kind === "credit" && line.origin === "cheque")) money += centsOf(line.credit || 0);
     });
     return Object.assign(view, { ledger });
   }
@@ -972,7 +985,7 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
     for (const [id, p] of cards) {
       const [then, now] = [before.get(id), shown.get(id)];
       if (holds(e, p) !== "evet" || then?.atOpen === undefined || now?.atOpen === undefined || was.get(p) > then.atOpen) continue;
-      const most = Math.max(0, p.paid, then.paid, now.atOpen);
+      const most = debtCutCeiling({ paid: Math.max(p.paid, then.paid), open: now.atOpen, decrease, debts: now.debts, money: now.money, covered: now.paid });
       if (now.total > most) throw Object.assign(new Error(`borç azalınca kart küçülmedi: kart ${tl(now.total)}, en çok ${tl(most)} olabilirdi (açıldığı gündeki borç ya da kapanmış kısmı; ${id})`), { unexpected: true });
     }
     const exact = rows.every(row => row.now === row.model);
@@ -2596,6 +2609,9 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
         if (over) return expectReject(r, "doubtful-exceeds-balance", `${kind}/aşım`);
         mustOk(r, kind);
         if (!r.data?.record?.id) throw Object.assign(new Error(`${kind}: yanıtta kayıt yok ${r.text}`), { unexpected: true });
+        // S-258-11 = A (2.5.8, kullanıcı): aynı gün şüpheliye almadan ÖNCE girilmiş ödeme şüpheliden düşmez; o ana kadar başka bir şüpheli kayıttan düşmüş ödeme o kaydındır.
+        const { collected } = doubtfulModel();
+        D.events = D.events.filter(e => !(e.kind === "credit" && !e.target && e.party === c.id && e.date === day && !collected.get(e)));
         D.events.push({ kind: "take", party: c.id, date: day, cents: amount, id: r.data.record.id, seq: ++D.seq });
         D.records.set(r.data.record.id, { id: r.data.record.id, party: c.id, date: day, cents: amount, provisions: [], writeOffs: 0, closedDate: "" });
         return;

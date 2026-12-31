@@ -1,0 +1,14 @@
+$ python3 -I kor_nokta.py --tohum 1-2 --dizi 1500 --islem 80 (taban ba48221f7)
+3000 dizi, 128499 olay, sayısı / hükmü ayrılan dizi 0
+
+kurulan hâl (dizi): fatura: ilk vade fatura gününde / öncesinde (red) 2059, fatura: ilk vade fatura gününde / öncesinde 2013, sipariş silme (red) 1821, taslak: ilk vade fatura gününde / öncesinde 1736, sipariş tarihi 1658, sipariş silme 1651, kabul 1650, kabul (red) 1512, peşin değişir 1379, sipariş para birimi 1356, birimi değişen satır 1356, sipariş carisi 1299, iptalin kopyası 1295, geçerlilik / tarih düzenleme 1261, plan / seçim değişir 1217, fatura tarihi değişir (red) 1186, fatura carisi (red) 1171, geçerlilik / tarih düzenleme (red) 1120, sipariş carisi (red) 1109, sipariş para birimi (red) 1075, toplam ve tarih birlikte değişir (red) 1057, taslağın kaydı, taksitli (red) 994, taslak: ilk vade fatura gününde / öncesinde (red) 952, fatura geri yükleme 888, sipariş geri yükleme 871, geriye dönük taksitli 861, iptalin kopyası (red) 799, yeni cari açılır 738, plan / seçim değişir (red) 706, yeni cari açılır (red) 654, karışık sipariş (red) 616, fatura tarihi değişir 592, toplam ve tarih birlikte değişir 586, fatura carisi 583, geriye dönük taksitli (red) 525, taslağın kaydı, taksitli 522, sipariş tarihi (red) 404, peşin değişir (red) 381, fatura geri yükleme (red) 310, taslağın kaydı (red) 285, taslağın kaydı 279, birimi değişen satır (red) 244, belge yılı başka 147, kabul son gün 141, sipariş geri yükleme (red) 124, siparişi silinmiş fatura (red) 108, siparişi silinmiş fatura 19, kabul son gün (red) 11
+
+neden listesi farkı:
+
+ilk modelin sustuğu / durduğu: 
+  40 siparişin carisi değiştikten sonra silinmiş faturasını geri yükleme (SORU 1) 
+  37 SENARYO BOZUK: peşin / toplam 
+  2 SENARYO BOZUK: taksitsize dönen, eskiden vadesi olan faturada vade açıkça verilir
+
+null / susulan: {'karşılaştırılan değer': 5725171}
+çıkış 0

@@ -9,7 +9,7 @@ import { bodyHash, createIdempotency } from "../lib/idempotency.mjs";
 import { CURRENCIES, VAT_RATES, amountInWords } from "../lib/invoice-math.mjs";
 import { foldPersonName } from "../lib/names.mjs";
 import { ACCOUNT_TYPES } from "../lib/accounts.mjs";
-import { KIND_LABEL, PREFIX, addDays, computeLines, dayText, headInput, invalid, linesInput, onDay, partyFromAccount, partyInput, qtyInput, totalsOf } from "../lib/offer-input.mjs";
+import { KIND_LABEL, PREFIX, addDays, computeLines, dayText, headInput, invalid, linesInput, onDay, partyFromAccount, partyInput, phoneKeys, qtyInput, totalsOf } from "../lib/offer-input.mjs";
 import { offerListPdf, offerListXlsx, offerPdf, offerXlsx, sellerHead } from "../lib/offer-output.mjs";
 import { createOrderRemaining } from "../lib/order-remaining.mjs";
 import { closedArchives } from "../lib/devir/archive-invoices.mjs";
@@ -223,7 +223,10 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
     const previous = existing ? parseJson(existing.partyJson, {}) : null;
     const accountId = body.accountId === undefined && existing ? existing.accountId : text(body.accountId);
     let party;
-    if (accountId) {
+    if (kind === "offer" && body.accountId === undefined && accountId && !accounts().exists(accountId)) {
+      // Carisi silinmiş teklif: alıcı ve bağ olduğu gibi kalır (cari geri yüklenirse teklif yine onundur); yalnız Yetkili değişebilir.
+      party = body.party?.contact === undefined ? previous : { ...previous, contact: partyInput({ name: "-", contact: body.party.contact }).contact };
+    } else if (accountId) {
       if (!accounts().exists(accountId))
         throw kind === "order" ? accountRequired("Seçilen cari bulunamadı; silinmiş olabilir. Silinenler'den geri yükleyin ya da başka cari seçin.") : invalid("Seçilen cari bulunamadı; silinmiş olabilir. Başka cari seçin ya da alıcıyı elle yazın.", "accountId");
       const own = existing?.accountId === accountId;
@@ -315,15 +318,14 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
   }
 
   // ---------- Kabul Et ----------
-  const digits = value => String(value || "").replace(/\D/g, "").replace(/^(?:0090|90(?=\d{10}$)|0)/, "");
   /** Alıcıyla aynı olabilecek cariler: vergi no → telefon → ad (kural: önce var olan önerilir). 11111111111 kimlik sayılmaz. */
   function candidatesOf(party) {
     const taxNo = party.taxNo && party.taxNo !== ANONYMOUS_TCKN ? party.taxNo : "";
-    const phone = digits(party.phone).length >= 7 ? digits(party.phone) : "";
+    const phones = phoneKeys(party.phone);
     const name = foldPersonName(party.name);
     const found = [];
     for (const row of store.all("SELECT id, name, ref_no AS refNo, phone, tax_no AS taxNo, type, status FROM accounts WHERE deleted_at IS NULL ORDER BY rowid")) {
-      const reasons = [taxNo && String(row.taxNo || "").replace(/\s+/g, "") === taxNo ? "taxNo" : "", phone && digits(row.phone) === phone ? "phone" : "", name && foldPersonName(row.name) === name ? "name" : ""].filter(Boolean);
+      const reasons = [taxNo && String(row.taxNo || "").replace(/\s+/g, "") === taxNo ? "taxNo" : "", phones.size && [...phoneKeys(row.phone)].some(key => phones.has(key)) ? "phone" : "", name && foldPersonName(row.name) === name ? "name" : ""].filter(Boolean);
       if (reasons.length) found.push({ ...row, typeLabel: ACCOUNT_TYPES[row.type] || "", reasons });
     }
     const rank = { taxNo: 0, phone: 1, name: 2 };
@@ -377,7 +379,7 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
       notices.push(`“${line.name}” stoktan silinmiş; siparişe stoksuz satır olarak yazıldı, faturada stok düşmez.`);
     }
     const head = headInput(
-      { ...row, pricesIncludeVat: Boolean(row.vatIncluded), issueDate: body.orderDate || today(), deliveryDate: body.deliveryDate === undefined ? row.deliveryDate : body.deliveryDate },
+      { ...row, pricesIncludeVat: Boolean(row.vatIncluded), issueDate: body.orderDate === undefined ? today() : body.orderDate, deliveryDate: body.deliveryDate === undefined ? row.deliveryDate : body.deliveryDate },
       { kind: "order", today: today(), validDays: 0, pricesIncludeVat: false },
     );
     const computed = computeLines(lines, head);
@@ -732,9 +734,10 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
 
   // ---------- Öbür modüller ----------
   /** Cari / ürün silmenin engeli (kural 16): açık teklif ve sipariş. Dönüş: null ya da { message, numbers }. */
-  const openDocs = (sql, id) => store.all(`SELECT d.kind, d.number FROM trade_docs d WHERE d.deleted_at IS NULL AND d.status = 'open' AND ${sql} ORDER BY d.kind, d.year, d.seq`, id);
+  const openDocs = (sql, ...args) => store.all(`SELECT d.kind, d.number FROM trade_docs d WHERE d.deleted_at IS NULL AND d.status = 'open' AND ${sql} ORDER BY d.kind, d.year, d.seq`, ...args);
   function accountBlock(accountId) {
-    const rows = openDocs("d.account_id = ? AND d.account_id <> ''", accountId);
+    // Süresi dolmuş teklif engel değildir (durumu okurken hesaplanır; veri tabanında 'open' durur).
+    const rows = openDocs("d.account_id = ? AND d.account_id <> '' AND (d.kind = 'order' OR d.valid_until = '' OR d.valid_until >= ?)", accountId, today());
     if (!rows.length) return null;
     const offers = rows.filter(row => row.kind === "offer").length;
     const what = offers === rows.length ? "teklifi" : offers ? "teklifi ve siparişi" : "siparişi";

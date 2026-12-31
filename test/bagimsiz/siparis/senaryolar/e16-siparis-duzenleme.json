@@ -1,0 +1,21 @@
+{"ad": "e16-siparis-duzenleme",
+ "aciklama": "Miktar faturalananın altına inmez; faturadaki / taslaktaki satır silinmez; bağlı belgesi olanın carisi ve para birimi değişmez",
+ "kural": ["K4.5"],
+ "olaylar": [
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M1"},
+  {"olay": "cari_ac", "bugun": "2026-10-01", "cari": "M2"},
+  {"olay": "siparis_yaz", "bugun": "2026-10-01", "ad": "S1", "cari": "M1", "tarih": "2026-10-01", "satirlar": [{"satir": "1", "urun": "A", "miktar": "100", "birimFiyat": "120"}, {"satir": "2", "urun": "B", "miktar": "50", "birimFiyat": "120"}, {"satir": "3", "urun": "C", "miktar": "8", "birimFiyat": "120"}]},
+  {"olay": "siparis_yaz", "bugun": "2026-10-01", "ad": "S2", "cari": "M1", "tarih": "2026-10-01", "satirlar": [{"satir": "1", "urun": "A", "miktar": "5", "birimFiyat": "120"}]},
+  {"olay": "siparis_duzenle", "bugun": "2026-10-01", "siparis": "S1", "cari": "M2"},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "F1", "siparis": "S1", "tarih": "2026-10-02", "satirlar": [{"satir": "1", "miktar": "60"}], "toplam": "7200.00", "bekle": {"cari": {"M2": "7200", "M1": "0"}}},
+  {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "D1", "tur": "taslak", "siparis": "S1", "tarih": "2026-10-02", "satirlar": [{"satir": "2", "miktar": "10"}], "toplam": "1200.00"},
+  {"olay": "siparis_duzenle", "bugun": "2026-10-03", "siparis": "S1", "satirlar": [{"satir": "1", "urun": "A", "miktar": "59.999", "birimFiyat": "120"}, {"satir": "2", "urun": "B", "miktar": "50", "birimFiyat": "120"}, {"satir": "3", "urun": "C", "miktar": "8", "birimFiyat": "120"}], "bekle": {"sonuc": "red", "neden": "faturalananin_altinda"}},
+  {"olay": "siparis_duzenle", "bugun": "2026-10-03", "siparis": "S1", "satirlar": [{"satir": "2", "urun": "B", "miktar": "50", "birimFiyat": "120"}, {"satir": "3", "urun": "C", "miktar": "8", "birimFiyat": "120"}], "bekle": {"sonuc": "red", "neden": "faturali_satir_silinemez"}},
+  {"olay": "siparis_duzenle", "bugun": "2026-10-03", "siparis": "S1", "satirlar": [{"satir": "1", "urun": "A", "miktar": "100", "birimFiyat": "120"}, {"satir": "3", "urun": "C", "miktar": "8", "birimFiyat": "120"}], "bekle": {"sonuc": "red", "neden": "faturali_satir_silinemez"}},
+  {"olay": "siparis_duzenle", "bugun": "2026-10-03", "siparis": "S1", "cari": "M1", "bekle": {"sonuc": "red", "neden": "cari_degistirilemez"}},
+  {"olay": "siparis_duzenle", "bugun": "2026-10-03", "siparis": "S1", "paraBirimi": "USD", "bekle": {"sonuc": "red", "neden": "para_birimi_degistirilemez"}},
+  {"olay": "siparis_duzenle", "bugun": "2026-10-04", "siparis": "S1", "satirlar": [{"satir": "1", "urun": "A", "miktar": "60", "birimFiyat": "120"}, {"satir": "2", "urun": "B", "miktar": "50", "birimFiyat": "120"}, {"satir": "4", "urun": "D", "miktar": "2", "birimFiyat": "120"}], "bekle": {"siparis": {"S1": {"durum": "Kısmen Faturalandı", "1": ["60", "60", "0", "0"], "2": ["50", "0", "10", "50"], "4": ["2", "0", "0", "2"]}}, "sipariste": {"A": "5", "B": "50", "C": "0", "D": "2"}}},
+  {"olay": "siparis_duzenle", "bugun": "2026-10-04", "siparis": "S1", "satirlar": [{"satir": "1", "urun": "A", "miktar": "60", "birimFiyat": "120"}, {"satir": "2", "urun": "B", "miktar": "9", "birimFiyat": "120"}, {"satir": "4", "urun": "D", "miktar": "2", "birimFiyat": "120"}], "bekle": {"siparis": {"S1": {"2": ["9", "0", "10", "9"]}}}},
+  {"olay": "fatura_iptal", "bugun": "2026-10-05", "fatura": "F1", "bekle": {"siparis": {"S1": {"durum": "Açık", "1": ["60", "0", "0", "60"]}}, "cari": {"M2": "0"}}},
+  {"olay": "siparis_duzenle", "bugun": "2026-10-05", "siparis": "S1", "cari": "M1", "bekle": {"sonuc": "red", "neden": "cari_degistirilemez"}}
+ ]}

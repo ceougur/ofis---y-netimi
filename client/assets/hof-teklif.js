@@ -74,6 +74,8 @@
   }
   async function open({ kind = "", id = "", create = false, account = null, fresh = false } = {}) {
     if (!canView()) return HOF.toast("Teklif ekranı, Teklifleri Görme yetkisi olan hesaplara açıktır.", { type: "error" });
+    // Dolu form açıkken Hızlı Arama'dan gelinirse önce sorulur.
+    if (modal && view.mode === "form" && modal.isDirty() && !(await HOF.closeQuestion())) return;
     if (fresh) Object.assign(view, newView());
     if (!modal) {
       modal = HOF.modal({
@@ -277,6 +279,15 @@
     ["city", "İl", 80],
   ];
   const emptyParty = () => Object.fromEntries(PARTY.map(([key]) => [key, ""]));
+  const partyKept = (form, keys) => keys.every(key => form.party[key].trim() === String(form.firstParty[key] ?? "").trim());
+  function partyBody(form) {
+    if (form.byAccount) return { accountId: form.account?.id || "", party: { contact: form.party.contact } };
+    // Carisi silinmiş teklifte alıcıya dokunulmadıysa cari bağı ve bilgiler belgede olduğu gibi kalır (gövdede yok = değişmedi).
+    if (form.deletedAccount && partyKept(form, PARTY.map(([key]) => key).filter(key => key !== "contact"))) return { party: { contact: form.party.contact } };
+    // Posta kodu ve ülkenin formda kutusu yok: adres değişmedikçe belgedeki kalır.
+    const { postalCode = "", country = "" } = partyKept(form, ["address", "district", "city"]) ? form.firstParty : {};
+    return { accountId: "", party: { ...form.party, postalCode, country } };
+  }
   const newKey = () => Math.random().toString(36).slice(2, 10);
   const blankLine = vat => ({ key: newKey(), id: "", itemId: "", itemName: "", code: "", name: "", description: "", unit: "Adet", qty: "1", unitPrice: "", discountRate: "", vatRate: String(vat ?? meta?.defaults?.vatRate ?? 20), more: false, net: null, stock: null, autoPrice: "", codeMiss: false });
   const lineFrom = line => ({
@@ -312,6 +323,8 @@
       // Sipariş her zaman caridendir; teklif elle yazılan firmaya da verilir.
       byAccount: kind === "order" || Boolean(accountId),
       party,
+      firstParty: { ...base.party },
+      deletedAccount: edit && Boolean(base.accountDeleted),
       issueDate: base.issueDate || today,
       validUntil: source ? base.validUntil || "" : days && kind === "offer" ? shiftDay(today, days) : "",
       validAuto: !source && days > 0,
@@ -512,6 +525,7 @@
           .join("") || `<li class="is-empty">${!q ? "Stok kartı yok." : anchor === "code" ? "Bu Stok Kodu ile ürün yok." : "Stokta bu adla ürün yok; yazdığınız ad serbest satır olur."}</li>`;
       list.dataset.items = JSON.stringify(items);
       list.dataset.anchor = anchor;
+      list.dataset.q = q;
       list.hidden = false;
       placeHits(list);
     }, 180);
@@ -567,11 +581,12 @@
     const same = field === "code" ? items.filter(item => item.exact) : items.filter(item => plain(item.name) === plain(typed));
     const at = form.lines.indexOf(line);
     if (same.length === 1) {
+      // Yanıt gelene kadar kullanıcı başka kutuya geçtiyse (Miktar'ı yazıyor) odak ve imleç yerinde kalır.
       const active = document.activeElement;
-      return pickItem(at, same[0], { focus: !leave || !active || active === document.body || active === lineInput(at, "name") });
+      return pickItem(at, same[0], { focus: !active || active === document.body || active === lineInput(at, "name") || (!leave && active === lineInput(at, "code")) });
     }
+    if (!leave) return searchItems(at, typed, field);
     if (field !== "code") return;
-    if (!leave) return searchItems(at, typed, "code");
     line.codeMiss = !same.length;
     syncNote(at);
   }
@@ -590,8 +605,7 @@
   const usedLines = form => form.lines.filter(line => line.itemId || line.name.trim());
   const formBody = form => ({
     kind: form.kind,
-    accountId: form.byAccount ? form.account?.id || "" : "",
-    party: form.byAccount ? { contact: form.party.contact } : { ...form.party },
+    ...partyBody(form),
     issueDate: form.issueDate,
     ...(form.kind === "offer" ? { validUntil: form.validUntil } : {}),
     deliveryDate: form.deliveryDate,
@@ -659,6 +673,11 @@
     if (!slot) return;
     slot.innerHTML = `${esc(message)}${reload ? ' <button type="button" class="hof-link-button" data-act="reload-form">Güncel Hâlini Aç</button>' : ""}`;
     slot.scrollIntoView({ block: "nearest" });
+  }
+  // Takvimde olmayan (31.11.2026) ya da yarım yazılan gün: kutu yazılanı gösterir, değeri boştur; boş tarih sayılıp kaydedilmez.
+  function dateProblem(root) {
+    const input = [...(root?.querySelectorAll('input[type="date"]') || [])].find(node => node.validity?.badInput || (node.value && !HOF.fullDate(node.value)));
+    return input ? { input, message: `${input.closest("label").querySelector("span").firstChild.textContent.trim()} geçerli bir tarih değil. Takvimden seçin.` } : null;
   }
   const NUMERIC = new Set(["qty", "unitPrice", "discountRate", "rate"]);
   const HEAD = new Set(["issueDate", "validUntil", "deliveryDate", "paymentTerms", "deliveryTerms", "note", "rate", "discountRate"]);
@@ -772,6 +791,8 @@
       event.preventDefault();
       if (field === "code" && target.value.trim()) return void rememberPick(view.form, pickTyped(index, "code", target.value.trim()));
       if (!list || list.hidden) return;
+      // Liste hâlâ önceki harflerinse ilk satırı yazılan ürün değildir: tam uyan ad bağlanır, yoksa yeni liste açılır.
+      if (list.dataset.q !== target.value.trim()) return void rememberPick(view.form, pickTyped(index, "name", target.value.trim()));
       const item = list.querySelector("li.is-exact[data-item]") || list.querySelector("li[data-item]");
       if (item) return pickFromList(item);
       list.hidden = true;
@@ -845,6 +866,14 @@
     const form = view.form;
     if (!form || form.busy) return;
     clearError();
+    const refuse = (message, focus) => {
+      showError(message);
+      focus();
+    };
+    const wrong = dateProblem(body());
+    if (wrong) return refuse(wrong.message, () => focusNode(wrong.input));
+    if (!form.issueDate) return refuse(`${names(form.kind).date}'ni yazın.`, () => focusNode(body()?.querySelector('[data-f="issueDate"]')));
+    if (form.kind === "offer" && form.byAccount && !form.account) return refuse("Müşteriyi listeden seçin; cari açmadan teklif verecekseniz “Elle Yaz”a geçin.", focusParty);
     form.busy = true;
     const button = body()?.querySelector('[data-act="save"]');
     if (button) button.disabled = true;
@@ -1118,6 +1147,7 @@
         .map(item => option(item.id, `${item.name}${item.refNo ? ` · No ${item.refNo}` : ""}`, [item.phone, item.taxNo ? `Vergi No ${item.taxNo}` : "", item.typeLabel, (item.reasons || []).map(reason => REASONS[reason]).filter(Boolean).join(", ")].filter(Boolean).join(" · ")))
         .join("")}${state.canCreate ? option("new", "Yeni Cari Aç", "Teklifteki bilgilerle ayrı bir cari açılır") : '<small class="hof-muted">Yeni cari açmak için Cari Yönetimi yetkisi gerekir; listeden ya da aşağıdaki kutudan bir cari seçin.</small>'}`;
     }
+    const typedAccount = () => (state.account ? "" : form.querySelector("[data-acc-query]")?.value.trim() || "");
     form.querySelector("[data-cancel]").onclick = () => box.close();
     form.addEventListener("input", event => {
       error.textContent = "";
@@ -1126,7 +1156,7 @@
     form.addEventListener("change", event => {
       if (event.target.name !== "candidate") return;
       state.choice = event.target.value;
-      if (state.account) {
+      if (state.account || typedAccount()) {
         const wanted = state.choice;
         picker?.setAccount(null);
         state.choice = wanted;
@@ -1138,12 +1168,22 @@
       updatedAt: doc.updatedAt,
       orderDate: form.elements.orderDate.value,
       deliveryDate: form.elements.deliveryDate.value,
-      lines: doc.lines.map((line, index) => ({ id: line.id, qty: form.querySelector(`[data-qty="${index}"]`).value.trim() || "0" })),
+      lines: doc.lines.map((line, index) => ({ id: line.id, qty: form.querySelector(`[data-qty="${index}"]`).value.trim() })),
       ...(linked ? {} : state.account ? { accountId: state.account.id } : state.choice === "new" ? { newAccount: true, seen: state.candidates.map(item => item.id) } : state.choice ? { accountId: state.choice } : {}),
       ...(state.expiredOk ? { expiredOk: true } : {}),
     });
     async function submit(invoice) {
       if (state.busy) return;
+      const refuse = (message, node) => {
+        error.textContent = message;
+        focusNode(node);
+      };
+      const wrong = dateProblem(form);
+      if (wrong) return refuse(wrong.message, wrong.input);
+      if (!form.elements.orderDate.value) return refuse("Sipariş Tarihi'ni yazın.", form.elements.orderDate);
+      const blank = [...form.querySelectorAll("[data-qty]")].find(input => !input.value.trim());
+      if (blank) return refuse(`“${doc.lines[Number(blank.dataset.qty)].name}” için kabul edilen miktarı yazın; siparişe girmeyecekse 0 yazın.`, blank);
+      if (typedAccount()) return refuse(`“${typedAccount()}” listeden seçilmedi. Cariyi listeden seçin; ${state.choice ? "yukarıdaki işaretli seçenek geçerliyse" : "yeni cari açılacaksa"} kutuyu boşaltın.`, form.querySelector("[data-acc-query]"));
       error.textContent = "";
       if (state.candidates.length && !state.choice && !state.account) {
         error.textContent = state.canCreate ? "Listeden müşteriyi seçin ya da Yeni Cari Aç'ı işaretleyin." : "Listeden müşteriyi seçin.";

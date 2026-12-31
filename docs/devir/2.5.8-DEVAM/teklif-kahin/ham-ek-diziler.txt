@@ -1,0 +1,88 @@
+-- 1a taslak, ilk vade fatura günü, kapora 5.000; taslağı kaydet
+   ilk    {"F1": {"durum": "Fatura", "siparis": "S1", "dusenAvans": null, "taksitlenecek": null, "dusenKisimKalan": null, "taksitler": null}} {"M1": {"borc": "25000.00", "avans": null, "sus": "aynı gün ve aynı vadeli iki borcun kendi arasındaki sırası (SORU 9)"}}
+   ikinci {"F1": {"durum": "Fatura", "siparis": "S1", "dusenAvans": "5000.00", "taksitlenecek": "25000.00", "dusenKisimKalan": "0.00", "taksitler": [{"vade": "2026-10-05", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2026-11-05", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2026-12-05", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-01-05", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-02-05", "tutar": "5000.00", "kalan": "5000.00"}]}} {"M1": {"borc": "25000.00", "avans": "0.00"}}
+   fark 0 []
+-- 1b AYNISI taslaksız
+   ilk    {"F1": {"durum": "Fatura", "siparis": "S1", "dusenAvans": "5000.00", "taksitlenecek": "25000.00", "dusenKisimKalan": null, "taksitler": [{"vade": "2026-10-05", "tutar": "5000.00", "kalan": null}, {"vade": "2026-11-05", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2026-12-05", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-01-05", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-02-05", "tutar": "5000.00", "kalan": "5000.00"}]}} {"M1": {"borc": "25000.00", "avans": "0.00"}}
+   ikinci {"F1": {"durum": "Fatura", "siparis": "S1", "dusenAvans": "5000.00", "taksitlenecek": "25000.00", "dusenKisimKalan": "0.00", "taksitler": [{"vade": "2026-10-05", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2026-11-05", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2026-12-05", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-01-05", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-02-05", "tutar": "5000.00", "kalan": "5000.00"}]}} {"M1": {"borc": "25000.00", "avans": "0.00"}}
+   fark 0 []
+-- 1c taslak, ilk vade faturadan 1 gün önce; taslağı kaydet
+   ilk    {"F1": {"durum": "Fatura", "siparis": "S1", "dusenAvans": "0.00", "taksitlenecek": "30000.00", "dusenKisimKalan": "0.00", "taksitler": [{"vade": "2026-10-04", "tutar": "6000.00", "kalan": "1000.00"}, {"vade": "2026-11-04", "tutar": "6000.00", "kalan": "6000.00"}, {"vade": "2026-12-04", "tutar": "6000.00", "kalan": "6000.00"}, {"vade": "2027-01-04", "tutar": "6000.00", "kalan": "6000.00"}, {"vade": "2027-02-04", "tutar": "6000.00", "kalan": "6000.00"}]}} {"M1": {"borc": "25000.00", "avans": "0.00"}}
+   ikinci {"F1": {"durum": "Fatura", "siparis": "S1", "dusenAvans": "5000.00", "taksitlenecek": "25000.00", "dusenKisimKalan": "5000.00", "taksitler": [{"vade": "2026-10-04", "tutar": "5000.00", "kalan": "0.00"}, {"vade": "2026-11-04", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2026-12-04", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-01-04", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-02-04", "tutar": "5000.00", "kalan": "5000.00"}]}} {"M1": {"borc": "25000.00", "avans": "0.00"}}
+   fark 13 [(5, 'durum', ('faturalar', 'F1', 'dusenAvans'), '0.00', '5000.00', []), (5, 'durum', ('faturalar', 'F1', 'dusenKisimKalan'), '0.00', '5000.00', []), (5, 'durum', ('faturalar', 'F1', 'taksitlenecek'), '30000.00', '25000.00', [])]
+-- 1d AYNISI taslaksız
+   ilk    {"F1": {"durum": "Fatura", "siparis": "S1", "dusenAvans": "5000.00", "taksitlenecek": "25000.00", "dusenKisimKalan": "5000.00", "taksitler": [{"vade": "2026-10-04", "tutar": "5000.00", "kalan": "0.00"}, {"vade": "2026-11-04", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2026-12-04", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-01-04", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-02-04", "tutar": "5000.00", "kalan": "5000.00"}]}} {"M1": {"borc": "25000.00", "avans": "0.00"}}
+   ikinci {"F1": {"durum": "Fatura", "siparis": "S1", "dusenAvans": "5000.00", "taksitlenecek": "25000.00", "dusenKisimKalan": "5000.00", "taksitler": [{"vade": "2026-10-04", "tutar": "5000.00", "kalan": "0.00"}, {"vade": "2026-11-04", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2026-12-04", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-01-04", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-02-04", "tutar": "5000.00", "kalan": "5000.00"}]}} {"M1": {"borc": "25000.00", "avans": "0.00"}}
+   fark 0 []
+-- 1e taslak, ilk vade fatura günü, kapora 36.000 (tam aşan)
+   ilk    {"F1": {"durum": "Fatura", "siparis": "S1", "dusenAvans": "30000.00", "taksitlenecek": "0.00", "dusenKisimKalan": "0.00", "taksitler": []}} {"M1": {"borc": "-6000.00", "avans": "6000.00"}}
+   ikinci {"F1": {"durum": "Fatura", "siparis": "S1", "dusenAvans": "30000.00", "taksitlenecek": "0.00", "dusenKisimKalan": "0.00", "taksitler": []}} {"M1": {"borc": "-6000.00", "avans": "6000.00"}}
+   fark 0 []
+-- 1f EN KISA: siparişsiz taslak, ilk vade 1 gün önce
+   ilk    {"F1": {"durum": "Fatura", "siparis": null, "dusenAvans": "0.00", "taksitlenecek": "30000.00", "dusenKisimKalan": "0.00", "taksitler": [{"vade": "2026-10-04", "tutar": "6000.00", "kalan": "1000.00"}, {"vade": "2026-11-04", "tutar": "6000.00", "kalan": "6000.00"}, {"vade": "2026-12-04", "tutar": "6000.00", "kalan": "6000.00"}, {"vade": "2027-01-04", "tutar": "6000.00", "kalan": "6000.00"}, {"vade": "2027-02-04", "tutar": "6000.00", "kalan": "6000.00"}]}} {"M1": {"borc": "25000.00", "avans": "0.00"}}
+   ikinci {"F1": {"durum": "Fatura", "siparis": null, "dusenAvans": "5000.00", "taksitlenecek": "25000.00", "dusenKisimKalan": "5000.00", "taksitler": [{"vade": "2026-10-04", "tutar": "5000.00", "kalan": "0.00"}, {"vade": "2026-11-04", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2026-12-04", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-01-04", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-02-04", "tutar": "5000.00", "kalan": "5000.00"}]}} {"M1": {"borc": "25000.00", "avans": "0.00"}}
+   fark 13 [(4, 'durum', ('faturalar', 'F1', 'dusenAvans'), '0.00', '5000.00', []), (4, 'durum', ('faturalar', 'F1', 'dusenKisimKalan'), '0.00', '5000.00', []), (4, 'durum', ('faturalar', 'F1', 'taksitlenecek'), '30000.00', '25000.00', [])]
+-- 1g EN KISA: siparişsiz taslak, ilk vade fatura günü
+   ilk    {"F1": {"durum": "Fatura", "siparis": null, "dusenAvans": null, "taksitlenecek": null, "dusenKisimKalan": null, "taksitler": null}} {"M1": {"borc": "25000.00", "avans": null, "sus": "aynı gün ve aynı vadeli iki borcun kendi arasındaki sırası (SORU 9)"}}
+   ikinci {"F1": {"durum": "Fatura", "siparis": null, "dusenAvans": "5000.00", "taksitlenecek": "25000.00", "dusenKisimKalan": "0.00", "taksitler": [{"vade": "2026-10-05", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2026-11-05", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2026-12-05", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-01-05", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-02-05", "tutar": "5000.00", "kalan": "5000.00"}]}} {"M1": {"borc": "25000.00", "avans": "0.00"}}
+   fark 0 []
+-- 2 silinen taksitli fatura, araya eski borç girdikten sonra geri yüklenir
+   ilk    {"F1": {"durum": "Fatura", "siparis": "S1", "dusenAvans": null, "taksitlenecek": null, "dusenKisimKalan": null, "taksitler": null}} {"M1": {"borc": "28000.00", "avans": null, "sus": "geri yüklenen faturada düşen avans (SORU 13)"}}
+   ikinci {"F1": {"durum": "Fatura", "siparis": "S1", "dusenAvans": "5000.00", "taksitlenecek": "25000.00", "dusenKisimKalan": "3000.00", "taksitler": [{"vade": "2026-11-10", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2026-12-10", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-01-10", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-02-10", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-03-10", "tutar": "5000.00", "kalan": "5000.00"}]}} {"M1": {"borc": "28000.00", "avans": "0.00"}}
+   fark 0 []
+-- 3 yalnız fatura tarihi geri alınır, kapora yeni tarihten sonra
+   ilk    {"F1": {"durum": "Fatura", "siparis": "S1", "dusenAvans": null, "taksitlenecek": null, "dusenKisimKalan": null, "taksitler": null}} {"M1": {"borc": "25000.00", "avans": null, "sus": "yalnız tarihi / carisi değişen faturada düşen avans (SORU 13)"}}
+   ikinci {"F1": {"durum": "Fatura", "siparis": "S1", "dusenAvans": "5000.00", "taksitlenecek": "25000.00", "dusenKisimKalan": "0.00", "taksitler": [{"vade": "2026-11-10", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2026-12-10", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-01-10", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-02-10", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-03-10", "tutar": "5000.00", "kalan": "5000.00"}]}} {"M1": {"borc": "25000.00", "avans": "0.00"}}
+   fark 0 []
+-- 4a tamamlanmış siparişte cari değiştirme
+   5 siparis_duzenle ilk: sus ['tamamlanmış siparişi düzenleme (SORU 4)'] · ikinci: red ['cari_degistirilemez']
+   ilk    {"F1": {"durum": "Fatura", "siparis": "S1", "kalan": "30000.00"}} {"M1": {"borc": "30000.00", "avans": "0.00"}, "M2": {"borc": "0.00", "avans": "0.00"}}
+   ikinci {"F1": {"durum": "Fatura", "siparis": "S1", "kalan": "30000.00"}} {"M1": {"borc": "30000.00", "avans": "0.00"}, "M2": {"borc": "0.00", "avans": "0.00"}}
+   fark 0 []
+-- 4b tamamlanmış siparişte miktarı faturalananın altına indirme
+   4 siparis_duzenle ilk: sus ['tamamlanmış siparişi düzenleme (SORU 4)'] · ikinci: red ['faturalananin_altinda']
+   ilk    {"F1": {"durum": "Fatura", "siparis": "S1", "kalan": "30000.00"}} {"M1": {"borc": "30000.00", "avans": "0.00"}}
+   ikinci {"F1": {"durum": "Fatura", "siparis": "S1", "kalan": "30000.00"}} {"M1": {"borc": "30000.00", "avans": "0.00"}}
+   fark 0 []
+-- 4c tamamlanmış siparişin faturalı satırını silme
+   4 siparis_duzenle ilk: sus ['tamamlanmış siparişi düzenleme (SORU 4)'] · ikinci: red ['faturali_satir_silinemez']
+   ilk    {"F1": {"durum": "Fatura", "siparis": "S1", "kalan": "30000.00"}} {"M1": {"borc": "30000.00", "avans": "0.00"}}
+   ikinci {"F1": {"durum": "Fatura", "siparis": "S1", "kalan": "30000.00"}} {"M1": {"borc": "30000.00", "avans": "0.00"}}
+   fark 0 []
+-- 5 kapalı siparişten onaysız fazla fatura (neden listesi)
+   4 fatura_yaz ilk: red ['siparis_kapali'] · ikinci: red ['siparis_kapali', 'fazla_onayi']
+   ilk    {} {"M1": {"borc": "0.00", "avans": "0.00"}}
+   ikinci {} {"M1": {"borc": "0.00", "avans": "0.00"}}
+   fark 1 [(4, 'neden', ('fatura_yaz',), ['siparis_kapali'], ['siparis_kapali', 'fazla_onayi'], [])]
+-- 6 süresi geçmiş ve zaten siparişe dönmüş teklifin ikinci kabulü, artırılmış miktarla
+   4 teklif_kabul ilk: red ['siparise_donmus'] · ikinci: red ['miktar_artisi', 'siparise_donmus']
+   ilk    {} {"M1": {"borc": "0.00", "avans": "0.00"}}
+   ikinci {} {"M1": {"borc": "0.00", "avans": "0.00"}}
+   fark 1 [(4, 'neden', ('teklif_kabul',), ['siparise_donmus'], ['miktar_artisi', 'siparise_donmus'], [])]
+-- 7 süresi geçmiş teklif, sipariş tarihi geçerlilik içinde
+   3 teklif_kabul ilk: sus ['geçerlilik günü bugüne göre başka, sipariş tarihine göre başka (SORU 3)'] · ikinci: red ['sure_onayi']
+   ilk    {} {"M1": {"borc": "0.00", "avans": "0.00"}}
+   ikinci {} {"M1": {"borc": "0.00", "avans": "0.00"}}
+   fark 0 []
+-- 8 taksitsiz fatura sonradan taksitlenir, seçim yazılı değil
+   ilk model durdu: SenaryoHatasi olay 5 (fatura_duzenle): sonradan taksitlenen faturada 'Önce Avansı Düş' açıkça verilir
+-- 9 geriye dönük fatura: kapora faturadan sonra girilmiş ama eski tarihli
+   ilk    {"F1": {"durum": "Fatura", "siparis": "S1", "dusenAvans": "5000.00", "taksitlenecek": "25000.00", "dusenKisimKalan": "0.00", "taksitler": [{"vade": "2026-11-10", "tutar": "5000.00", "kalan": "1000.00"}, {"vade": "2026-12-10", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-01-10", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-02-10", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-03-10", "tutar": "5000.00", "kalan": "5000.00"}]}} {"M1": {"borc": "21000.00", "avans": "0.00"}}
+   ikinci {"F1": {"durum": "Fatura", "siparis": "S1", "dusenAvans": "5000.00", "taksitlenecek": "25000.00", "dusenKisimKalan": "0.00", "taksitler": [{"vade": "2026-11-10", "tutar": "5000.00", "kalan": "1000.00"}, {"vade": "2026-12-10", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-01-10", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-02-10", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-03-10", "tutar": "5000.00", "kalan": "5000.00"}]}} {"M1": {"borc": "21000.00", "avans": "0.00"}}
+   fark 0 []
+-- 10 aynı siparişten iki parça fatura, kapora ikisine yeter
+   ilk    {"F1": {"durum": "Fatura", "siparis": "S1", "dusenAvans": "12000.00", "taksitlenecek": "0.00", "dusenKisimKalan": "0.00", "taksitler": []}, "F2": {"durum": "Fatura", "siparis": "S1", "dusenAvans": "8000.00", "taksitlenecek": "16000.00", "dusenKisimKalan": "0.00", "taksitler": [{"vade": "2026-11-10", "tutar": "8000.00", "kalan": "8000.00"}, {"vade": "2026-12-10", "tutar": "8000.00", "kalan": "8000.00"}]}} {"M1": {"borc": "16000.00", "avans": "0.00"}}
+   ikinci {"F1": {"durum": "Fatura", "siparis": "S1", "dusenAvans": "12000.00", "taksitlenecek": "0.00", "dusenKisimKalan": "0.00", "taksitler": []}, "F2": {"durum": "Fatura", "siparis": "S1", "dusenAvans": "8000.00", "taksitlenecek": "16000.00", "dusenKisimKalan": "0.00", "taksitler": [{"vade": "2026-11-10", "tutar": "8000.00", "kalan": "8000.00"}, {"vade": "2026-12-10", "tutar": "8000.00", "kalan": "8000.00"}]}} {"M1": {"borc": "16000.00", "avans": "0.00"}}
+   fark 0 []
+-- 11 düşen avans, sonra tahsilat silinir, sonra yalnız ürün satırı değişir (toplam aynı)
+   ilk    {"F1": {"durum": "Fatura", "siparis": "S1", "dusenAvans": "5000.00", "taksitlenecek": "25000.00", "dusenKisimKalan": "5000.00", "taksitler": [{"vade": "2026-11-10", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2026-12-10", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-01-10", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-02-10", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-03-10", "tutar": "5000.00", "kalan": "5000.00"}]}} {"M1": {"borc": "30000.00", "avans": "0.00"}}
+   ikinci {"F1": {"durum": "Fatura", "siparis": "S1", "dusenAvans": "5000.00", "taksitlenecek": "25000.00", "dusenKisimKalan": "5000.00", "taksitler": [{"vade": "2026-11-10", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2026-12-10", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-01-10", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-02-10", "tutar": "5000.00", "kalan": "5000.00"}, {"vade": "2027-03-10", "tutar": "5000.00", "kalan": "5000.00"}]}} {"M1": {"borc": "30000.00", "avans": "0.00"}}
+   fark 0 []
+-- 12 aynı gün iki taksitsiz borç, para yarısına yeter
+   ilk    {} {"M1": {"borc": "800.00", "avans": "0.00"}}
+   ikinci {} {"M1": {"borc": "800.00", "avans": "0.00"}}
+   fark 0 []
+-- 13 fatura günü aynı gün kesilen iki fatura, kapora ikisine yetmez
+   ilk    {"F1": {"durum": "Fatura", "siparis": "S1", "dusenAvans": "12000.00", "taksitlenecek": "0.00", "dusenKisimKalan": null, "taksitler": []}, "F2": {"durum": "Fatura", "siparis": "S1", "dusenAvans": null, "taksitlenecek": null, "dusenKisimKalan": null, "taksitler": null}} {"M1": {"borc": "23000.00", "avans": null, "sus": "aynı gün ve aynı vadeli iki borcun kendi arasındaki sırası (SORU 9)"}}
+   ikinci {"F1": {"durum": "Fatura", "siparis": "S1", "dusenAvans": "12000.00", "taksitlenecek": "0.00", "dusenKisimKalan": "0.00", "taksitler": []}, "F2": {"durum": "Fatura", "siparis": "S1", "dusenAvans": "1000.00", "taksitlenecek": "23000.00", "dusenKisimKalan": "0.00", "taksitler": [{"vade": "2026-11-10", "tutar": "11500.00", "kalan": "11500.00"}, {"vade": "2026-12-10", "tutar": "11500.00", "kalan": "11500.00"}]}} {"M1": {"borc": "23000.00", "avans": "0.00"}}
+   fark 0 []
