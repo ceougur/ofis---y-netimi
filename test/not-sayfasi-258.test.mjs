@@ -151,12 +151,24 @@ describe("ET-30: aynı Dosya No iki sayfada", { concurrency: false }, () => {
     } finally { await kapat(); }
   });
 
+  it("aylık liste: iki sayfadaki kaydın adı aynıysa aynı kişidir; notları iki sayfada da görünür, işaretsiz; adı başka olan ayrı kalır", async () => {
+    try {
+      await tabloYukle(api, "Aralık", [[NO, "NİL ER"], ["2026/40", "Can Ak"]], "session");
+      const aralik = await d.sayfa("Aralık");
+      await d.yaz(aralik, "Ek", "05321234567");
+      const NILIN = hepsi(NIL, soru(ESKI), ["05321234567", "Ek haczi", "Ek notu"]);
+      assert.deepEqual([await d.gecmis(ilk), await d.gecmis(aralik), await d.gecmis(rehber)], [NILIN, NILIN, hepsi(MEHMET, soru(ESKI))]);
+      await d.yaz(ilk, "Lale", "05321112233", { no: "2026/40" });
+      assert.deepEqual(await d.gecmis(aralik, "2026/40"), [], "Lale Uz ile Can Ak");
+    } finally { await kapat(); }
+  });
+
   it("numaranın sayfaları tabloyu taramadan bulunur (her kart açılışında okunur)", async () => {
     try {
       const okunan = [];
       const { ownCaseRows } = await import("../server/lib/case-page.mjs");
       ownCaseRows({ all: (sql, ...args) => { okunan.push(sql); return side.db.prepare(sql).all(...args); } }, { key: NO, page: ilk, rows: [{ id: nil.note }] });
-      const adimlar = okunan.flatMap(sql => side.db.prepare(`EXPLAIN QUERY PLAN ${sql}`).all(...(sql.includes("?1") ? [NO] : ["[]"])).map(row => row.detail));
+      const adimlar = okunan.flatMap(sql => side.db.prepare(`EXPLAIN QUERY PLAN ${sql}`).all(...(sql.includes("?1") ? Array(sql.includes("?2") ? 2 : 1).fill(NO) : ["[]"])).map(row => row.detail));
       assert.deepEqual(adimlar.filter(adim => /^SCAN (dataset_rows|records|r|d|a|deleted_records|audit_events)\b(?!.*INDEX)/.test(adim)), [], adimlar.join("\n"));
       assert.ok(adimlar.some(adim => /SEARCH r (?:EXISTS )?USING .*INDEX .*\(dataset_key=\? AND case_key=\?\)/.test(adim)), adimlar.join("\n"));
     } finally { await kapat(); }
