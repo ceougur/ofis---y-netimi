@@ -1099,9 +1099,7 @@
   function shareEmail(doc) {
     const mail = String(doc.party?.email || "").trim();
     if (!mail) return HOF.toast(doc.accountId ? "Alıcının e-posta adresi yok; cari kartına yazıp belgeyi Düzenle ile yeniden kaydedin." : "Alıcının e-posta adresi yok; Düzenle ile yazın.", { type: "error" });
-    downloadPdf(doc);
-    window.location.href = `mailto:${encodeURIComponent(mail)}?subject=${encodeURIComponent(`${names(doc.kind).one} ${doc.number}`)}&body=${encodeURIComponent(shareText(doc, "\n\n"))}`;
-    HOF.toast("PDF indirildi; açılan e-posta penceresine ekleyip gönderin.", { type: "info", timeout: 6000 });
+    return HOF.sendMail({ to: mail, subject: `${names(doc.kind).one} ${doc.number}`, body: shareText(doc, "\n\n"), download: () => downloadPdf(doc) });
   }
 
   // ---------- Kabul ----------

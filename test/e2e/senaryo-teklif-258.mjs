@@ -668,6 +668,63 @@ try {
     await bildirimSil();
     await tikla('[data-act="email"]');
     ok(/e-posta adresi yok; Düzenle ile yazın/.test(await bildirim("e-posta adresi yok")), "e-postasız alıcıda yol söylenir");
+    // S-258-74: E-Posta ilk basışta bir kez sorar, seçim bu bilgisayarda kalır; teklif, sipariş ve faturada aynı yardımcı. Dışarıya bağlanılmaz, açılan adres okunur.
+    const adresOku = async () => {
+      const url = new URL((await page.evaluate(() => window.__acilan)).at(-1));
+      return [url.origin + url.pathname, url.searchParams.get("to"), url.searchParams.get("su"), duz(url.searchParams.get("body"))];
+    };
+    await page.evaluate(() => { window.__acilan = []; window.localStorage.removeItem("hof-mail-app"); });
+    await kartAc(taze.id);
+    await shot("15-eposta-dugmesi");
+    await tikla('[data-act="email"]');
+    await page.waitForSelector(`${UST} [data-mail-app]`);
+    esit(await page.$$eval(`${UST} [data-mail-app]`, nodes => nodes.map(node => node.textContent)), ["Bilgisayardaki E-Posta Programı", "Gmail"], "ilk basışta iki seçenek");
+    await shot("15-eposta-soru");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await shot("15-eposta-soru-390");
+    await page.setViewportSize({ width: 1366, height: 768 });
+    // Vazgeçen hiçbir şey indirmez, seçim yazılmaz.
+    await page.keyboard.press("Escape");
+    await page.waitForSelector(`${UST} [data-mail-app]`, { state: "detached" });
+    esit(await page.evaluate(() => [window.__acilan.length, window.localStorage.getItem("hof-mail-app")]), [0, null], "vazgeçince seçim yazılmaz");
+    await bildirimSil();
+    await tikla('[data-act="email"]');
+    const [inenPosta] = await Promise.all([page.waitForEvent("download"), page.click(`${UST} [data-mail-app="gmail"]`)]);
+    ok(Boolean(await inenPosta.path()), "seçimden sonra PDF iner");
+    const teklifAdresi = ["https://mail.google.com/mail/", "paylas@ornek.test", `Teklif ${taze.number}`];
+    let adres = await adresOku();
+    esit(adres.slice(0, 3), teklifAdresi, "Gmail adresi: alıcı ve konu");
+    ok(adres[3].startsWith(`Sayın Paylaşılan Firma, 05.11.2026 tarihli ${taze.number} numaralı teklifimiz: ₺1.200,00.`), `Gmail iletisinin metni: ${adres[3]}`);
+    ok(/Gmail iletisine ekleyip gönderin/.test(await bildirim("PDF indirildi")), "bildirim Gmail'i söyler");
+    await shot("15-eposta-bildirim");
+    // Hatırlanır: siparişte ve faturada sorulmadan Gmail açılır.
+    const postaSiparisi = await must("sipariş", api.post(`${W}/offers`, { kind: "order", accountId: ayse, issueDate: "2026-11-05", lines: [{ name: "Raf", unit: "Adet", qty: 1, unitPrice: 100, vatRate: 20 }] }));
+    const postaFaturasi = await must("fatura", api.post(`${W}/invoices`, { kind: "sale", profile: "KAGIT", accountId: ayse, issueDate: "2026-11-05", status: "issued", lines: [{ name: "Raf", unit: "Adet", qty: 1, unitPrice: 100, vatRate: 20 }] }));
+    await kartAc(postaSiparisi.id);
+    await Promise.all([page.waitForEvent("download"), tikla('[data-act="email"]')]);
+    esit((await adresOku()).slice(1, 3), ["ayse@ornek.test", `Sipariş ${postaSiparisi.number}`], "siparişte sorulmaz, Gmail açılır");
+    await o.kapat();
+    await page.evaluate(id => void window.HOF.invoices.open({ id }), postaFaturasi.id);
+    const F = `${MODAL} .hof-invoices-modal`;
+    await page.waitForSelector(`${F} [data-act="email"]`);
+    await bildirimSil();
+    await Promise.all([page.waitForEvent("download"), page.click(`${F} [data-act="email"]`)]);
+    adres = await adresOku();
+    ok(adres[1] === "ayse@ornek.test" && adres[3].includes("05.11.2026 tarihli") && adres[3].includes("₺120,00"), `faturada da Gmail: ${adres.slice(1).join(" | ")}`);
+    esit(await page.evaluate(() => window.__acilan.length), 3, "üç basış, üç ileti");
+    // Bildirimdeki Değiştir yeniden sorar; PDF ikinci kez inmez.
+    await bildirim("Değiştir");
+    let ikinciInen = 0;
+    const say = () => { ikinciInen += 1; };
+    page.on("download", say);
+    await page.click(".hof-toast .hof-toast-action");
+    await page.waitForSelector(`${UST} [data-mail-app="program"]`);
+    await bildirimSil();
+    await page.click(`${UST} [data-mail-app="program"]`);
+    ok(/e-posta penceresine ekleyip gönderin/.test(await bildirim("PDF indirildi")), "bildirim e-posta programını söyler");
+    page.off("download", say);
+    esit([ikinciInen, ...(await page.evaluate(() => [window.__acilan.length, window.localStorage.getItem("hof-mail-app")]))], [0, 3, "program"], "Değiştir: seçim program oldu, Gmail açılmadı, PDF yeniden inmedi");
+    await page.evaluate(() => window.localStorage.removeItem("hof-mail-app"));
     // Arşiv yılında okuma yetkisi kalır, yazma düşer.
     esit(await page.evaluate(() => {
       const yil = window.HOF.archiveYear;

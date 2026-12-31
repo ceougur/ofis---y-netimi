@@ -1625,6 +1625,62 @@
       });
     });
 
+  // ---------- E-Posta (S-258-74 = A; fatura, teklif ve sipariş) ----------
+  // İlk basışta bir kez sorulur, seçim bu bilgisayarda kalır (sunucuya yazılmaz); bildirimdeki "Değiştir" yeniden sorar. PDF iner, kullanıcı elle ekler.
+  const MAIL_KEY = "hof-mail-app";
+  let mailApp = "";
+  const readMailApp = () => {
+    try {
+      mailApp = window.localStorage.getItem(MAIL_KEY) || mailApp;
+    } catch {
+      /* depo kapalı: seçim yalnız bu sayfada kalır */
+    }
+    return ["program", "gmail"].includes(mailApp) ? mailApp : "";
+  };
+  const askMailApp = () =>
+    new Promise(resolve => {
+      let chosen = "";
+      const modal = HOF.modal({
+        title: "E-Posta Nereden Gönderilsin?",
+        eyebrow: "E-POSTA",
+        size: "small",
+        body: '<p class="hof-modal-text">Seçiminiz bu bilgisayarda hatırlanır; sonradan bildirimdeki Değiştir ile değiştirilir.</p><div class="hof-actions"><button type="button" class="hof-button" data-mail-app="program" autofocus>Bilgisayardaki E-Posta Programı</button><button type="button" class="hof-button" data-mail-app="gmail">Gmail</button></div>',
+        onClose: () => {
+          if (!chosen) resolve("");
+        },
+      });
+      modal.dialog.addEventListener("click", event => {
+        chosen = event.target.closest("[data-mail-app]")?.dataset.mailApp || "";
+        if (!chosen) return;
+        mailApp = chosen;
+        try {
+          window.localStorage.setItem(MAIL_KEY, chosen);
+        } catch {
+          /* depo kapalı */
+        }
+        // Yeni sekme tıklamanın içinde açılmalı (açılır pencere engeli): önce yanıt, sonra kapanış.
+        resolve(chosen);
+        modal.close();
+      });
+    });
+  /** download: PDF'i indiren işlev; Değiştir'le yeniden açılırken ikinci kez inmez. */
+  HOF.sendMail = async ({ to, subject, body, download = null }) => {
+    const open = async app => {
+      if (!app) return;
+      download?.();
+      download = null;
+      const enc = encodeURIComponent;
+      if (app === "gmail") window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${enc(to)}&su=${enc(subject)}&body=${enc(body)}`, "_blank", "noopener");
+      else window.location.href = `mailto:${enc(to)}?subject=${enc(subject)}&body=${enc(body)}`;
+      HOF.toast(app === "gmail" ? "PDF indirildi; açılan Gmail iletisine ekleyip gönderin." : "PDF indirildi; açılan e-posta penceresine ekleyip gönderin.", {
+        type: "info",
+        timeout: 12000,
+        action: { label: "Değiştir", onClick: async () => open(await askMailApp()) },
+      });
+    };
+    return open(readMailApp() || (await askMailApp()));
+  };
+
   // ---------- Tarayıcının "kaydet" önerileri (2.4.2, kullanıcı 17.10.2026: "adres, numara, şifre doldururken Google 'kaydet' diyor, kafa
   // karıştırıyor") ----------
   // Giriş ve kendi parolanı değiştirme formları ([data-autofill-keep]) dışında: alanlarda otomatik doldurma kapalı (autocomplete="off");

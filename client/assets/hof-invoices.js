@@ -3310,16 +3310,14 @@
       },
     });
   }
-  // PDF'i indirir (e-posta programına eklenir) ve cari kartındaki adrese hazır metinle e-posta penceresi açar.
+  // PDF'i indirir ve cari kartındaki adrese hazır metinle ileti açar (e-posta programı ya da Gmail: HOF.sendMail).
   function sendEmail(doc, mail) {
     if (!mail) return HOF.toast("Cari kartında e-posta adresi yok; Cari ekranından ekleyin.", { type: "error" });
     const word = edoc() && doc.profile !== "KAGIT" ? kindLabel(doc.kind) : "Belgeniz";
     const due = doc.open > 0.004 && doc.dueDate ? ` Vade: ${HOF.formatDate(doc.dueDate)}.` : "";
     const subject = `${word} ${doc.displayNo || ""} · ${meta.settings.sellerName || ""}`.replace(/\s+/g, " ").trim();
     const text = `Sayın ${doc.accountName},\n\n${HOF.formatDate(doc.issueDate)} tarihli ${doc.displayNo} numaralı ${word.toLocaleLowerCase("tr-TR")}: ${curMoney(doc.payableTotal, doc.currency)}.${due}\nPDF ektedir.\n\n${meta.settings.sellerName || ""}`;
-    downloadPdf(doc);
-    window.location.href = `mailto:${encodeURIComponent(mail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
-    HOF.toast("PDF indirildi; açılan e-posta penceresine ekleyip gönderin.", { type: "info", timeout: 6000 });
+    return HOF.sendMail({ to: mail, subject, body: text, download: () => downloadPdf(doc) });
   }
   function downloadPdf(doc) {
     const a = document.createElement("a");
