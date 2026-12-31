@@ -2627,6 +2627,18 @@ function assemble(input, side, net) {
       });
       spread(moved, row => row.left > 0, (type, amount) => add(extra, SHARE_FIELD[type], amount), rows);
     }
+    // Mahsup Et'in bölünmemiş kısma düşen payı (taksitlere düşeni trimShares sayar): karşı kaydın adıyla.
+    let bareOffset = moved;
+    for (const debt of bareOffset > 0 ? debts : []) for (const c of debt.closures) {
+      if (c.mode !== "offset" || c.reverse || !(c.payer.at > String(card.at || ""))) continue;
+      const item = net.items.find(row => row !== debt && row.due && row.closures.some(other => other.payer === c.payer));
+      const left = item ? trimLeft.get(item) ?? item.amount0 ?? item.amount : 0;
+      const take = Math.min(bareOffset, c.amount, left);
+      if (!(take > 0)) continue;
+      trimLeft.set(item, left - take);
+      add(extra, SHARE_FIELD[closureTypeOf(item)], take);
+      bareOffset -= take;
+    }
     return Object.keys(extra).length ? extra : null;
   };
   const installments = new Map();

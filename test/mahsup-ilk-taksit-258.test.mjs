@@ -36,6 +36,15 @@ const mahsupKaldir = (gun, sira) => elle(gun, async (p, o) => {
   await p.iptal(o.a[sira]);
 });
 
+/** Kart Sil, sonra Silinenler'den Geri Yükle. */
+const kartSilGeri = gun => elle(gun, async (p, o) => {
+  const cop = ek => p.w("x").replace("/api/workspace/x", `/api/admin/trash${ek}`);
+  await p.ok("kart sil", p.api.del(p.w(`plans/${o.k[0]}`)));
+  const silinen = (await p.ok("Silinenler", p.api.get(cop("")))).find(row => row.id === `plan:${o.k[0]}`);
+  const res = await p.api.post(cop("/restore"), { id: silinen.id });
+  if (res.status !== 200) o.k.pop(); // geri yüklenemeyen kart okunmaz: hücre "taksitlerin kalanı" ile kırmızı olur, öbürleri sürer
+});
+
 const TAM = [["01.12", 200], ["01.01", 300], ["01.02", 400]];
 const S = [parcaliFatura("01.11", 900, "01.12"), elleKart("02.11", 900, TAM)];
 // Taksitlere bölünmüş 500, bölünmemiş 400 (faturanın vadesiyle).
@@ -67,9 +76,12 @@ const H = {
   // AVANS: kart, avanstan artan 800 için.
   "önce 100 avans, kart 800": { adim: [tahsilat("31.10", 100), parcaliFatura("01.11", 900, "01.12"), elleKart("02.11", 800, [["01.12", 200], ["01.01", 300], ["01.02", 300]]), mahsup("05.11", 250)], gec: [0, 250, 550], bak: 550, kart: [[0, 250, 300]] },
   // KISMİ: sıra 1 Aralık 200, 15 Ocak bölünmemiş 400, 1 Şubat 300.
-  "kısmen bölünmüş, 250": { adim: [...KISMI("15.01"), mahsup("05.11", 250)], gec: [0, 0, 650], ocak20: 350, bak: 650, kart: [[0, 300]] },
-  "kısmen bölünmüş, 700": { adim: [...KISMI("15.01"), mahsup("05.11", 700)], gec: [0, 0, 200], ocak20: 0, bak: 200, kart: [[0, 200]] },
-  "kısmen bölünmüş, önce karttan 100": { adim: [...KISMI("15.01"), karttan("03.11", 0, 100), mahsup("05.11", 250)], gec: [0, 0, 550], ocak20: 250, bak: 550, kart: [[0, 300]], dokum: [[100, 100], [0, 0]] },
+  "kısmen bölünmüş, 250": { adim: [...KISMI("15.01"), mahsup("05.11", 250)], gec: [0, 0, 650], ocak20: 350, bak: 650, kart: [[0, 300]], ust: [0, 250] },
+  "kısmen bölünmüş, düğmesiz alış 250": { adim: [...KISMI("15.01"), alis("05.11", 250)], gec: [0, 0, 650], ocak20: 350, bak: 650, kart: [[0, 300]], ust: [0, 250] },
+  "kısmen bölünmüş, 700": { adim: [...KISMI("15.01"), mahsup("05.11", 700)], gec: [0, 0, 200], ocak20: 0, bak: 200, kart: [[0, 200]], ust: [0, 700] },
+  "kısmen bölünmüş, iki mahsup 250 + 200": { adim: [...KISMI("15.01"), mahsup("05.11", 250), mahsup("06.11", 200)], gec: [0, 0, 450], ocak20: 150, bak: 450, kart: [[0, 300]], ust: [0, 450] },
+  "kısmen bölünmüş, önce karttan 100": { adim: [...KISMI("15.01"), karttan("03.11", 0, 100), mahsup("05.11", 250)], gec: [0, 0, 550], ocak20: 250, bak: 550, kart: [[0, 300]], dokum: [[100, 100], [0, 0]], ust: [100, 250] },
+  "kısmen bölünmüş, 250; kart silinip geri yüklenir": { adim: [...KISMI("15.01"), mahsup("05.11", 250), kartSilGeri("06.11")], gec: [0, 0, 650], ocak20: 350, bak: 650, kart: [[0, 300]], ust: [0, 250] },
   "VADESİZ KISIM: bölünmemiş 400'ün vadesi 15 Kasım, 250": { adim: [...KISMI("15.11"), mahsup("05.11", 250)], gec: [350, 350, 650], bak: 650, kart: [[200, 300]] },
   // Kart açılmadan önceki mahsup karttan düşmez: sonraki bağlı tahsilat (100) bugünkü gibi bölünmemiş kısımdan (150 → 50).
   "Mahsup Et 250 karttan önce, faturaya bağlı 100 sonra": { adim: [parcaliFatura("01.11", 900, "15.01"), mahsup("01.11", 250), elleKart("02.11", 650, [["01.12", 200], ["01.02", 300]]), faturaya("05.11", 0, 100)], gec: [200, 200, 550], ocak20: 250, bak: 550, kart: [[200, 300]] },
@@ -103,6 +115,8 @@ describe("2.5.8 ET-17 — Mahsup Et kartın ilk açık taksitinden düşer (devi
     assert.equal(oku[SUBAT5][ad].bakiye / 100, h.bak, "bakiye");
     const kartlar = oku.ek[ad];
     assert.deepEqual(kartlar.map(kart => kart.items.map(item => Number(item.remaining))), h.kart, "taksitlerin kalanı");
+    assert.equal(kartlar.reduce((sum, kart) => sum + Number(kart.totals.remaining), 0), h.kalan ?? h.bak, "kartların Kalan'ı = borç (S-255-9 = A)");
+    if (h.ust) assert.deepEqual([Number(kartlar[0].totals.paid), Number(kartlar[0].totals.nettedBuy)], h.ust, "kartın üstünde Tahsil Edilen, Alış");
     if (h.dokum) assert.deepEqual(kartlar[0].items.map(item => [Number(item.paid), Number(item.nettedBuy)]), h.dokum, "taksitlerin [Alınan, Mahsup / alış] payı");
   });
   it("dört yol bütün ekranlarda aynı (kart, cari, liste, Kalan)", () => {
