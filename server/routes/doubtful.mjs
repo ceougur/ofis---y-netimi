@@ -67,7 +67,7 @@ export function registerDoubtfulRoutes(router, { store, bank, auth, audit, event
     let result = null;
     const posted = bank.post({ user, module: "doubtful", op: "create", requestId: banking.requestId(req, body), scope: "doubtful.take", body: { ...body, accountId: params.id }, write: ctx => {
       const done = doubtful.take(ctx, { user, accountId: params.id, body });
-      audit(user, "doubtful.take", done.record.id, { accountId: done.account.id, accountName: done.account.name, amountMinor: done.minor, date: done.date, reason: done.reason, note: done.note, chequeId: done.record.chequeId, eventNo: done.event.no });
+      audit(user, "doubtful.take", done.record.id, { accountId: done.account.id, accountName: done.account.name, amountMinor: done.minor, date: done.date, reason: done.reason, note: done.note, chequeId: done.record.chequeId, eventNo: done.event.no, ...(done.normalEntries.length ? { normalEntries: done.normalEntries } : {}) });
       result = { record: done.record };
       return { id: done.record.id };
     } });

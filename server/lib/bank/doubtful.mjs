@@ -1261,6 +1261,17 @@ export function createDoubtful({ store, bank, period, now, accounts, trash = nul
   const describe = (record, head) => [head, record.reasonLabel, record.chequeSerialNo ? `Evrak No ${record.chequeSerialNo}` : "", record.accountName].filter(Boolean).join(" · ");
 
   /**
+   * 2.5.8 ET-19 (S-258-11 = A): şüpheliye alınırken aynı gün DAHA ÖNCE yazılmış elle tahsilat sağlam borcu kapatmıştır, alınan tutardan düşmez → take bu satırlara "Normal Cari Hesaba İşle" işaretini
+   * koyar (tahsilat formundaki kutunun aynısı; oradan kaldırılabilir). Aynı günün sıra kuralı (K3) ve sonradan yazılan tahsilat değişmez. Dışında: başka şüpheli kayıttan düşmüş tahsilat (o kaydındır),
+   * faturaya bağlı tahsilat (payı kuyruktan), karttan alınan taksit ve çek (işaret taşımazlar).
+   */
+  function unallocatedReceipts(accountId, date) {
+    const rows = store.all("SELECT id, date, amount FROM account_entries WHERE account_id = ? AND date = ? AND kind = 'in' AND source = '' AND invoice_id = '' AND doubtful_skip = 0 AND devir_run = '' ORDER BY rowid", accountId, date);
+    if (!rows.length) return [];
+    const { allocations } = doubtfulState(store, { parties: [accountId] });
+    return rows.filter(row => !allocations.get(`account:${row.id}`)?.records.length);
+  }
+  /**
    * Şüpheli Alacağa Al (§3.11b/2): yalnız müşteri carisi; tutar ≤ borç bakiyesi − açık şüpheli; neden; karşılıksız evrak kısayolu (chequeId:
    * bu carinin karşılıksız alınan evrakı → neden ve tutar evraktan). Yazılanlar: doubtful_receivables (open) + fin_events (doubtful_take).
    */
@@ -1287,6 +1298,7 @@ export function createDoubtful({ store, bank, period, now, accounts, trash = nul
       throw new HttpError(400, `Şüpheliye alınacak tutar (${tl(minor)}) carinin borç bakiyesini aşıyor: bakiye ${tl(room.balanceMinor)}${room.openMinor ? `, zaten şüphelide ${tl(room.openMinor)}` : ""} → en çok ${tl(Math.max(0, room.roomMinor))}.`, { code: "doubtful-exceeds-balance", field: "amount", balanceMinor: room.balanceMinor, openMinor: room.openMinor });
     }
     const note = limited(body.note ?? "", 300, "Açıklama");
+    const earlier = unallocatedReceipts(account.id, date);
     const id = `dbt-${randomUUID()}`;
     const label = { reasonLabel: DOUBTFUL_REASONS[reason], chequeSerialNo: cheque?.serialNo || "", accountName: account.name };
     const event = openEvent(ctx, { type: "doubtful_take", date, srcTable: "doubtful_receivables", srcId: id, partyId: account.id, minor, chequeId: cheque?.id || "", description: describe(label, "Şüpheli alacağa alındı"), user });
@@ -1295,8 +1307,9 @@ export function createDoubtful({ store, bank, period, now, accounts, trash = nul
       id, account.id, date, minor, reason, note, cheque?.id || "", event.id, byId(user), stamp(),
     );
     bank.assertWrittenNonMoney("doubtful_receivables", id);
+    for (const row of earlier) store.run("UPDATE account_entries SET doubtful_skip = 1, updated_by = ?, updated_at = ? WHERE id = ?", byId(user), stamp(), row.id);
     const record = recordRow(id);
-    return { record: view(record, stateOf(record).state, stateOf(record).allocations), event, account, minor, date, reason, note };
+    return { record: view(record, stateOf(record).state, stateOf(record).allocations), event, account, minor, date, reason, note, normalEntries: earlier };
   }
   /** Açık (kalanı olan) kayıt; değilse 409 doubtful-closed. */
   function openRecord(accountId, did) {
