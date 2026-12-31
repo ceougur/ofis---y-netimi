@@ -1,6 +1,6 @@
 # 2.5.8 / YETKİ — kimin neyi gördüğü (11, ET-52, ET-30)
 
-Ad: `yetki` · Dal: `ajan-258-yetki` · Taban: MOBİL, KART A ve DEVİR-BELGE birleştikten sonraki commit (ana oturum verir; aynı uçlar). Önce `ORTAK-KOD.md` okunur. Para çekirdeği DEĞİL. GÖÇ YOK (not ve görev kaydının sayfası, 2.5.6'da görevde olduğu gibi var olan alanda saklanır; saklanamıyorsa durup yazın).
+Ad: `yetki` · Dal: `ajan-258-yetki` · Taban: MOBİL, KART A ve DEVİR-BELGE birleştikten sonraki commit (ana oturum verir; aynı uçlar). ÖBÜR OTURUMDA yazılıyor (31.12.2026; tabanı ve teslim düzeni `OBUR-OTURUM.md` "ÜÇÜNCÜ İŞ"): burada ajan başlatılmaz. Önce `ORTAK-KOD.md` okunur. Para çekirdeği DEĞİL. GÖÇ YOK (not ve görev kaydının sayfası, 2.5.6'da görevde olduğu gibi var olan alanda saklanır; saklanamıyorsa durup yazın).
 Planlar: `plan-arastirma/isler/kart-ekran/plan.md` "11" (`is11` taraması) · `…/rapor-ek/plan.md` "ET-52" ve "ET-30".
 
 ## Sıra (her adım ayrı commit)

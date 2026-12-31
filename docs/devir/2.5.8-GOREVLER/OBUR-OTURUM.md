@@ -31,3 +31,16 @@ KULLANICI (31.12.2026 ~18.00 TSİ, AYNEN): "diğer oturuma düzeltme işi verme 
 11. **Sorular ve yeni bulgular ana oturuma:** kullanıcıya sormayın. Yeni bulgu düzeltilmez; koşulmuş örnek, neden, üç şık ve önerinizle yazılır, kullanıcıya ana oturum sorar. Yanıtı beklerken öbür işe geçin.
 
 Birleştirme, yeniden koşu, dar kontrol, 100 binlik ölçüm, GitHub, Windows ve yayın ana oturumundur.
+
+# ÜÇÜNCÜ İŞ: YETKİ (31.12.2026 19.29 TSİ)
+
+KULLANICI (31.12.2026 19.27 TSİ, AYNEN): "Orta büyüklükte bir işi telefon işini yapan oturuma yaptırabilirsin senin için de uygunsa" · "O oturum biraz ağır çalışıyor o yüzden büyük iş verme bence"
+BAŞ MİMAR KARARI: verilen TEK iş YETKİ (`D2-yetki.md`, üç maddesi; yanıtlar içinde). Neden: orta boy, hesap çekirdeğine dokunmuyor, göç yok, başka paketi beklemiyor; az önce yazdığınız telefon ve Faturalar ekranlarına komşu. Başka iş verilmez, düzeltme geri gönderilmez.
+
+Yukarıdaki "Şartlar" aynen geçerlidir (kendi kopyanız, gönderme yok, yama + not + sha256, ara yama). Farklı olanlar:
+1. **Taban:** `6dbd8391f7768e8b8ab3faa503597ec590da0649`, dal `claude/ajan-258-birlesim3` (ortak ağaç; beş paketiniz içinde). `git fetch origin claude/ajan-258-birlesim3` yalnız okumadır. "Eski kod" kırmızısı bu tabanda görülür; müşterideki sürümle (v2.5.7) fark ayrıca yazılır. ORTAK-KOD'un "İkinci dalga" ve "Üçüncü dalga" bölümleri sizin için de geçerlidir.
+2. **Başlama:** elinizdeki son tam testin sonucu sayfanıza yazıldıktan sonra ve en erken 20.00 TSİ (kullanıcı, 19.22, AYNEN: "Saat 20 ye kadar yeni ajan başlatma").
+3. **Teslim üç küçük yamayla**, hazır olan beklemeden gelir: `yetki-1` = madde 1 (Taksit Kartlarını Görme) · `yetki-2` = madde 2 (şirket kutusu, Birleşik Rapor düğmesi, "geçen yıl arşivde" notu) · `yetki-3` = madde 3 (aynı dosya numarası iki sayfada).
+4. **Hafif düzen:** yamaları BİR alt ajan yazar, BİR alt ajan üçüne birden tek turda yalnız hata arar; ikinci tur yalnız yetkisi olmayana bilgi sızdıran bulgu için. Tam `npm test` yalnız `yetki-3`ten sonra bir kez; öbürlerinde yeni testler ve görevde yazılı komşular.
+5. **Aynı anda yazılan komşular:** TAKSİT KARTI B (`plans.mjs`, `hof-plans.js`, `accounts.mjs`, `report-center.mjs`), EKRAN (`invoices.mjs`, Ayarlar ve Faturalar ekranları), ana oturum (`client/mobil/{app,yazma}.js`, `mobile-sync.mjs`, `hof-invoices.js`, `hof-teklif.js`, `cover-scope.mjs`, `obligation-queue.mjs`). Buralara en küçük satırla dokunun, notta yazın.
+6. Yetkisi olmayanın yanıtından bir alan çıkarken yetkili kişinin yanıtı bayt bayt aynı kalır; telefonun son özeti (ofis kapalıyken) de aynı kurala uyar.
