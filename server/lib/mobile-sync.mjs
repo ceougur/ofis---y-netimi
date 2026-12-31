@@ -27,6 +27,10 @@ export const OZET_KURALLARI = Object.freeze({
   stokAyrinti: 30,
   azamiBayt: 6 * 1024 * 1024, // yüklenecek zarf (bütün kullanıcılar) aşarsa kırpılır (sigdir; kapıcı en çok 8 MB alır)
   darListe: 500, // kırpılan listede kalan satır
+  // Yükleme 30 sn'de bitmezse (mobile-ozet.mjs) neden hat da olabilir, yanıt vermeyen kapıcı da. 256 KB'ı 30 sn'de taşıyamayan hat 70 kbit/sn'den yavaştır:
+  // daha küçük zarfta askı hattan sayılmaz, kapsam küçülmez. Büyük zarfta da ancak art arda ikinci askıda küçülür.
+  yavasHatBayt: 256 * 1024,
+  darKapsamMs: 2 * 60 * 60_000, // küçülen kapsam bu süre hatırlanır, sonra tam kapsam yeniden denenir (yavaş hatta 8 turdan 1'i boşa gider)
   turMs: 30_000, // zamanlayıcı turu
   // 2.4.8: kapıcı kaydı "kapi-lisans" ile reddedince (süresi dolmuş deneme, engelli lisans) AYNI imza (lisans belirteci + cihaz listesi) için bu süre boyunca
   // kapıcıya yeniden kayıt gönderilmez, son ret yanıtı döner. Yoksa her turda (30 sn) bir istek: ofis başına günde ~2.880 Worker isteği, ~35 böyle ofis
@@ -122,7 +126,7 @@ export function createMobileSync({ store, license, mobileRemote, dispatch, clock
     : null;
   let ofis = null;
   let hazir = null;
-  const durum = { son: null, kayit: null, kirliIlk: null, kirliSon: null, veriGun: "", veriSayisi: 0, sonVeri: 0, sonKayitImzasi: "", lisansRet: null, kayitHatasi: null, bekleyenGuvenlik: false, kapsam: 0 }; // kapsam: hattın taşıyabildiği ilk KIRPMALAR sırası (program açık kaldıkça)
+  const durum = { son: null, kayit: null, kirliIlk: null, kirliSon: null, veriGun: "", veriSayisi: 0, sonVeri: 0, sonKayitImzasi: "", lisansRet: null, kayitHatasi: null, bekleyenGuvenlik: false, kapsam: 0, kapsamBitis: 0, aski: 0 }; // kapsam: hattın taşıyabildiği ilk KIRPMALAR sırası (kapsamBitis'e dek) · aski: art arda zaman aşımı
   let kuyruk = Promise.resolve();
   let tur = null;
   let kapali = false;
@@ -194,16 +198,16 @@ export function createMobileSync({ store, license, mobileRemote, dispatch, clock
 
   // İlk okumaya sığmayan listelerin kalanı okunur; dönüş: özetin deneneceği ilk kapsam. Uç her okumada bütün listeyi yeniden hesaplar (binlerce kayıtta
   // masaüstünü bekletir): bütün listelerin zarfa sığmayacağı ilk sayfalardan belliyse kalanı okunmaz. 1,5: ilk sayfadan yapılan tahminin payı.
-  async function listeleriTamamla(kullanicilar) {
+  async function listeleriTamamla(kullanicilar, kapsam) {
     const yarim = kullanicilar.flatMap(({ userId, veri }) => Object.entries(veri.sirketler).flatMap(([sirketId, bolum]) => LISTELER.filter(({ yol }) => bolum[yol]?.hasMore).map(liste => ({ userId, sirketId, bolum, liste }))));
     const boy = yarim.reduce((toplam, { bolum, liste: { yol, anahtar } }) => toplam + (zarfBoyu(bolum[yol][anahtar]) * bolum[yol].total) / bolum[yol][anahtar].length, 0);
-    if (durum.kapsam >= DAR_KAPSAM || boy > OZET_KURALLARI.azamiBayt * 1.5) return Math.max(durum.kapsam, DAR_KAPSAM);
+    if (kapsam >= DAR_KAPSAM || boy > OZET_KURALLARI.azamiBayt * 1.5) return Math.max(kapsam, DAR_KAPSAM);
     for (const { userId, sirketId, bolum, liste } of yarim) {
       const butun = await butunListe(userId, liste, sirketId, bolum[liste.yol]);
       if (butun) bolum[liste.yol] = butun;
       else for (const key of Object.keys(bolum)) if (key === liste.yol || key.startsWith(`${liste.yol}/`)) delete bolum[key];
     }
-    return durum.kapsam;
+    return kapsam;
   }
 
   async function kullaniciOzeti(userId, uretim) {
@@ -357,7 +361,9 @@ export function createMobileSync({ store, license, mobileRemote, dispatch, clock
       n += 1;
       kullanicilar.push({ anahtar: `u${n}`, userId, veri, cihazlar: devs.map(d => ({ id: d.id, sifre: d.encKey })) });
     }
-    const ilkKapsam = await listeleriTamamla(kullanicilar);
+    // Kapanışta denemeye süre yok (kapanisMs): süresi geçmiş olsa da hattın taşıdığı bilinen kapsam yüklenir.
+    const hatKapsami = t < durum.kapsamBitis || neden === "kapanis" ? durum.kapsam : 0;
+    const ilkKapsam = await listeleriTamamla(kullanicilar, hatKapsami);
     const { zarf, kapsam } = await sigdir(
       kullanicilar.map(k => k.veri),
       veriler => ozetPaketle({ ofis: ofis.id, sira, uretim, kullanicilar: kullanicilar.map((k, i) => ({ ...k, veri: veriler[i] })), imzaAnahtari: ofis.imzaAnahtari }),
@@ -367,13 +373,20 @@ export function createMobileSync({ store, license, mobileRemote, dispatch, clock
     const sonuc = await istemci.ozetYukle(ofis, zarf);
     if (sonuc.ok) {
       durum.kirliIlk = durum.kirliSon = null;
+      durum.aski = 0;
+      if (!hatKapsami) durum.kapsam = 0;
       return sonucYaz({ ok: true, data: { sira, cihaz: liste.length, kullanici: kullanicilar.length, bayt: zarf.length } });
     }
-    // Hat bu boyu süresinde taşıyamadı: sonraki turda bir küçük kapsam yüklenir (yoksa her yükleme aynı yerde düşer, özet hiç yenilenmezdi).
-    if (sonuc.zamanAsimi && kapsam < KIRPMALAR.length - 1) {
-      durum.kapsam = kapsam + 1;
-      durum.kirliIlk ??= t;
+    if (sonuc.zamanAsimi) {
+      durum.kirliIlk ??= t; // sonraki turda yinelenir
       durum.kirliSon ??= t;
+      // Hat bu boyu süresinde taşıyamıyor: bir küçük kapsam yüklenir (yoksa her yükleme aynı yerde düşer, özet hiç yenilenmezdi). Süresi dolunca denenen tam
+      // kapsam yine düşerse bilinen küçük kapsama tek turda dönülür.
+      durum.aski += 1;
+      if (zarf.length > OZET_KURALLARI.yavasHatBayt && (durum.aski > 1 || kapsam < durum.kapsam)) {
+        durum.kapsam = Math.min(Math.max(durum.kapsam, kapsam + 1), KIRPMALAR.length - 1);
+        durum.kapsamBitis = t + OZET_KURALLARI.darKapsamMs;
+      }
     }
     return sonucYaz(sonuc);
   }

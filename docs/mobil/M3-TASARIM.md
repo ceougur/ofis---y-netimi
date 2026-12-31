@@ -45,8 +45,8 @@ evrensel sertifikası `*.destekofis.net`'i kapsar (ek ücret yok). `m.` kalır: 
   yok). Ekranda "Raporlar ofis sunucusu açıkken alınır" yazar.
 - Boyut: ofis başına tek nesne. Yüklenecek zarf 6 MB'ı aşarsa ayrıntılar kırpılır (bütün liste ve bakiyeler kalır); yine aşarsa listeler 500 satıra iner,
   ayrıntılar geri gelir (2.5.7'deki kapsam; telefon "500 / 10.000 kayıt" yazar); o da sığmazsa ikisi birden. Kapıcının üst sınırı 8 MB. Bütün listelerin
-  sığmayacağı ilk sayfalardan belliyse kalan sayfalar hiç okunmaz. Yükleme 30 sn'lik süresinde bitmezse (yavaş hat) sonraki turda bir küçük kapsam yüklenir;
-  program kapanana dek o kapsamdan başlanır. Kaba ölçü (cari = ürün sayısı, bir kullanıcı, bir şirket): 500 → 58 KB, 2.000 → 185 KB,
+  sığmayacağı ilk sayfalardan belliyse kalan sayfalar hiç okunmaz. 256 KB'tan büyük zarf art arda iki kez 30 sn'lik süresinde yüklenemezse (yavaş hat)
+  bir küçük kapsam yüklenir; 2 saat sonra tam kapsam yeniden denenir. Kaba ölçü (cari = ürün sayısı, bir kullanıcı, bir şirket): 500 → 58 KB, 2.000 → 185 KB,
   10.000 → 857 KB; 10.000 × 2 şirket × 3 kullanıcı → 5,0 MB.
 
 ## 3. Şifreleme (MASVS-CRYPTO-1/2, ASVS V6.2.1–6.2.5: yalnız standart, WebCrypto'da hazır algoritmalar)

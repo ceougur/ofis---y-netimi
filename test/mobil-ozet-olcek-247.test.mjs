@@ -351,7 +351,8 @@ describe("2.5.8 — özet bütün carileri ve ürünleri ince satırla taşır",
 // Gerçek yükleme yolu: program zarfı üretir, kapıcı (8 MB sınırıyla) alır, telefon açar.
 // NASIL BOZULUR → HANGİ YANLIŞ KOD GEÇERDİ?
 //   sınırı ölçüp kırpılmamış veriyi yükleyen → zarfın boyu ve telefondaki satırlar · kırpmayı bildirmeyen → kirpildi · sığmayacak listeyi yine okuyan → okuma sayısı
-//   tahminle sığan listeyi de kırpan → iki kullanıcıdan önceki tam özet · her ağ hatasında küçülten → sunucusuz kapıcı adımı
+//   tahminle sığan listeyi de kırpan → iki kullanıcıdan önceki tam özet · tek askıda ya da küçük zarfta küçülten → tek askı, 60 ve 700 cari adımları
+//   küçük kapsamı hep hatırlayan ya da hiç hatırlamayan → 2 saat adımları · süresi dolunca basamakları baştan inen → "tek turda dönülür"
 describe("2.5.8 — sığmayan ya da hattın taşıyamadığı özet gerçek yüklemede kırpılır", () => {
   const W = "/api/workspace";
   const N = 7_000;
@@ -413,6 +414,60 @@ describe("2.5.8 — sığmayan ya da hattın taşıyamadığı özet gerçek yü
     await ctx?.close();
   });
 
+  // Zamanlı yükleme: veri değişir, 16 dakika geçer. Dönüş: [yüklendi mi, hata kodu].
+  const zamanAsimi = () => { throw new DOMException("The operation was aborted due to timeout", "TimeoutError"); };
+  const degisiklik = async c => assert.equal((await c.admin.post(`${W}/cash`, { kind: "in", amount: "10", description: "Kasa" })).status, 200);
+  const turAt = async (c, sure = { minutes: 16 }) => { for (const saat of [c.gercek, c.ofisSaati]) saat.advance(sure); const r = await c.sync.tick(); return [r?.ok, r?.code]; };
+  const ozetBoyu = async (c, telefon) => { const veri = await veriOf(c, telefon); const bolum = Object.values(veri.sirketler)[0]; return [bolum["/accounts"].accounts.length, bolum["/accounts"].total, kartSayisi(bolum), veri.kirpildi === true]; };
+
+  // 1 kullanıcı, 7.000 cari + 7.000 ürün: sonraki testler kullanıcı ekler, bu test önce koşar.
+  it("0,3 Mbit/sn hat: art arda ikinci askıdan sonra bir küçük kapsam denenir, taşınan kapsam 2 saat hatırlanır; sonra tam özet yeniden denenir, hat düzelmişse yüklenir", async () => {
+    const DAR = [500, N, 80, true];
+    const TAM = [N, N, 80, false];
+    const bak = () => ozetBoyu(ctx, tel);
+    const tur = async sure => { await degisiklik(ctx); return turAt(ctx, sure); };
+    await yukle();
+    const tamBoy = yuklenen.at(-1);
+    assert.ok((tamBoy * 8) / 300_000 > 30, `ön koşul: tam özet bu hatta 30 sn'ye sığmaz (${tamBoy})`);
+    // Kapıcıya ulaşılamaması (iki kez) ve tek askı: küçülme yok.
+    hat = () => { throw new TypeError("fetch failed"); };
+    for (let i = 0; i < 2; i += 1) assert.deepEqual(await tur(), [false, "kapi-ag"]);
+    hat = zamanAsimi;
+    assert.deepEqual(await tur(), [false, "kapi-ag"]);
+    hat = () => {};
+    assert.equal((await turAt(ctx))[0], true, "değişiklik olmasa da yinelenir");
+    assert.deepEqual(await bak(), TAM, "tek askı");
+
+    const yavas = boy => { if ((boy * 8) / 300_000 > 30) zamanAsimi(); };
+    hat = yavas;
+    const once = yuklenen.length;
+    for (let i = 0; i < 3; i += 1) assert.deepEqual(await tur(), [false, "kapi-ag"], `${i + 1}. tur`);
+    assert.equal((await tur())[0], true);
+    assert.deepEqual(await bak(), DAR, "hattın taşıdığı kapsam");
+    const boylar = yuklenen.slice(once);
+    assert.deepEqual([boylar.length, boylar[1] > tamBoy * 0.99, boylar[2] < boylar[1], boylar[3] < 1_125_000], [4, true, true, true], `tam, tam, ayrıntısız, dar (${boylar})`);
+    // Küçük kapsamdayken tek askı daha da küçültmez.
+    hat = zamanAsimi;
+    assert.equal((await tur())[0], false);
+    hat = yavas;
+    assert.equal((await tur())[0], true);
+    assert.deepEqual(await bak(), DAR, "küçük kapsamda tek askı");
+    // Süresi dolunca tam özet bir kez denenir (program o sırada kapanıyorsa denenmez); hat hâlâ yavaşsa sonraki turda bilinen kapsama dönülür.
+    for (const saat of [ctx.gercek, ctx.ofisSaati]) saat.advance({ hours: 2 });
+    assert.equal((await ctx.sync.uploadNow("kapanis")).ok, true, "kapanışta bilinen kapsam");
+    assert.equal((await tur())[0], false);
+    assert.ok(yuklenen.at(-1) > tamBoy * 0.99, "tam özet yeniden denendi");
+    assert.equal((await tur())[0], true, "tek turda dönülür");
+    assert.deepEqual(await bak(), DAR);
+    hat = () => {};
+    assert.equal((await tur())[0], true);
+    assert.deepEqual(await bak(), DAR, "süresi dolmadan denenmez");
+    assert.equal((await tur({ hours: 2 }))[0], true);
+    assert.deepEqual(await bak(), TAM, "hat düzelmiş");
+    assert.equal((await ctx.sync.uploadNow("kapanis")).ok, true);
+    assert.deepEqual(await bak(), TAM, "küçük kapsam unutuldu");
+  });
+
   it("bir kullanıcı: tam özet; iki kullanıcı: zarf 6 MB'ı aşar, 500 satır + ayrıntı yüklenir ve telefon açar; üç kullanıcı: listelerin kalanı hiç okunmaz", async () => {
     assert.equal(await okumaSayisi(yukle), 4, "iki liste, ikişer okuma");
     const { veri: tamVeri, bolum: tam } = await oku();
@@ -429,42 +484,35 @@ describe("2.5.8 — sığmayan ya da hattın taşıyamadığı özet gerçek yü
     }
   });
 
-  it("yükleme zaman aşımına düşerse sonraki turda bir küçük kapsam denenir ve hatırlanır; kapıcıya ulaşılamaması kapsamı küçültmez", async () => {
-    const zamanAsimi = () => { throw new DOMException("The operation was aborted due to timeout", "TimeoutError"); };
+  it("küçük özette askı kapsamı küçültmez: 60 ve 700 caride 1, 2, 3 ve 5 askıdan sonra ilk yükleme bütün cariler ve ayrıntılarla; değişiklik beklemeden yinelenir", async () => {
     const ctx2 = await kurulum({ licenseId: "LIS-OZET-HAT" });
     try {
-      for (let i = 1; i <= 60; i += 1) assert.equal((await ctx2.admin.post(`${W}/accounts`, { name: `Hat Carisi ${i}`, refNo: String(i) })).status, 200);
-      const tel2 = await ctx2.yeniTelefon();
-      await ctx2.sync.idle();
-      const bak = async () => { const veri = await veriOf(ctx2, tel2); const bolum = Object.values(veri.sirketler)[0]; return [bolum["/accounts"].accounts.length, kartSayisi(bolum), veri.kirpildi === true, bolum["/cash"].totals.balance]; };
-      const kasa = async () => assert.equal((await ctx2.admin.post(`${W}/cash`, { kind: "in", amount: "10", description: "Kasa" })).status, 200);
-      const tur = async () => { for (const saat of [ctx2.gercek, ctx2.ofisSaati]) saat.advance({ minutes: 16 }); const once = yuklenen.length; const r = await ctx2.sync.tick(); return [r?.ok, r?.code, yuklenen.slice(once)]; };
-
-      hat = () => { throw new TypeError("fetch failed"); };
-      await kasa();
-      assert.deepEqual((await tur()).slice(0, 2), [false, "kapi-ag"], "kapıcıya ulaşılamadı");
-      hat = () => {};
-      const [, , [tamBoy]] = await tur();
-      assert.deepEqual(await bak(), [60, 50, false, 10], "hat gelince tam özet");
-
-      // Güvenlik yüklemesi (bekleyen veri değişikliği yok) zaman aşımına düşer: yine de sonraki turda küçük kapsamla yinelenir.
-      hat = boy => { if (boy >= tamBoy * 0.9) zamanAsimi(); };
+      let acik = 0;
+      let tel2;
+      for (const adet of [60, 700]) {
+        const r = await ctx2.admin.post(`${W}/accounts/import`, { matrix: [["Cari No", "Ad"], ...Array.from({ length: adet - acik }, (_, i) => [String(acik + i + 1), `Hat Carisi ${acik + i + 1}`])], headerAt: 0, roles: { 0: "seq", 1: "name" }, mode: "skip", type: "customer" });
+        assert.equal(r.status, 200, JSON.stringify(r.data).slice(0, 300));
+        acik = adet;
+        tel2 ??= await ctx2.yeniTelefon();
+        await ctx2.sync.idle();
+        for (const aski of [1, 2, 3, 5]) {
+          await degisiklik(ctx2);
+          hat = zamanAsimi;
+          for (let i = 0; i < aski; i += 1) assert.deepEqual(await turAt(ctx2), [false, "kapi-ag"]);
+          hat = () => {};
+          assert.equal((await turAt(ctx2))[0], true);
+          assert.deepEqual([aski, ...(await ozetBoyu(ctx2, tel2))], [aski, adet, adet, 50, false]);
+        }
+        assert.ok(yuklenen.at(-1) < OZET_KURALLARI.yavasHatBayt, `ön koşul: küçük zarf (${yuklenen.at(-1)})`);
+      }
+      // Güvenlik yüklemesi (bekleyen veri değişikliği yok) askıda kalırsa sonraki turda yinelenir.
       assert.equal(ctx2.sync.status().bekleyen, false, "ön koşul");
-      assert.deepEqual((({ ok, code }) => [ok, code])(await ctx2.sync.uploadNow("guvenlik")), [false, "kapi-ag"]);
-      let sonuc = await tur();
-      assert.deepEqual([sonuc[0], sonuc[2].length], [true, 1]);
-      assert.deepEqual(await bak(), [60, 0, true, 10], "ayrıntısız bütün liste");
-      await kasa();
-      sonuc = await tur();
-      assert.deepEqual([sonuc[0], sonuc[2].length], [true, 1], "taşınamayan kapsam yeniden denenmez");
-      assert.deepEqual(await bak(), [60, 0, true, 20]);
-      // En küçük kapsam da taşınamazsa program aynı kapsamla dener, hata vermez.
       hat = zamanAsimi;
-      await kasa();
-      for (let i = 0; i < 4; i += 1) assert.deepEqual((await tur()).slice(0, 2), [false, "kapi-ag"]);
+      assert.equal((await ctx2.sync.uploadNow("guvenlik")).ok, false);
       hat = () => {};
-      assert.equal((await tur())[0], true);
-      assert.deepEqual(await bak(), [60, 0, true, 30]);
+      const once = yuklenen.length;
+      await turAt(ctx2);
+      assert.equal(yuklenen.length - once, 1);
     } finally {
       await ctx2.close();
     }
