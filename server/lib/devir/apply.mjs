@@ -322,7 +322,9 @@ export function prepareArchive(store, services, { K, plan, runId, companyId = ""
   // 2.5.2 D4a TUR 6 (S-D4B1-1 = A): arşivin ürün kartları K günü sonundaki fiyatı taşır (planın değerlemesi — plan-reader cardPricesAtCut — ile aynı); kapanışla dondurulan kartlar da
   // K günününkü olur, arşivin raporları kapanış fişleriyle aynı değeri okur. updated_at değişmez → fiyat geçmişine (göç 61 tetikleyicisi) yazılmaz. Yalnız ARŞİV kopyası.
   const cutPrices = cutPricesOf(store, K);
-  for (const [id, card] of kept) cutPrices.set(id, card.unitPrice);
+  // Yalnız değeri KARTTAN gelen ürüne: içinde yılın faturalı alışı ya da açılışı olan ürünün açılışı alışların ortalamasıdır (planın dayanağı), kilitteki kart fiyatı ona girmez.
+  const averaged = new Set((plan.newYear?.stok || []).filter(row => row.dayanak === "ortalama").map(row => row.urun));
+  for (const [id, card] of kept) if (!averaged.has(id)) cutPrices.set(id, card.unitPrice);
   // Arşivin kartları bu fiyatlarla donar (stock-price.mjs lockPricesOf devrin kestiği günde bunları okur; yeni yılda elle yazılan fiyat arşive girmez).
   store.tx(() => store.raw("devir.apply.arsiv", () => writeDevirPrices(store, K, cutPrices, at)));
   if (cutPrices.size) {

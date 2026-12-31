@@ -220,7 +220,7 @@ function fallenOfItem(store, itemId) {
   return out;
 }
 /** Duran belgesi kalmamış fiyatlar: iptal edilen ve silinen alışlar, silinen ya da düzeltilen girişler, Düzenle ile değişen kalemler. Dönüş: Map(ürün → [{ id, at, price }]). */
-function fallenOf(store) {
+export function fallenOf(store) {
   const out = new Map();
   const add = ({ id = "", itemId, at, price }) => {
     if (!itemId || !(price > 0)) return;
