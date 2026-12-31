@@ -20,9 +20,9 @@ after(() => k?.server.close());
 
 describe("cari adayları", () => {
   it("aynı adlı iki kişi: ikisi de listelenir, hiçbir şey yazılmaz; seçilenle devam eder", async () => {
-    const bir = await k.cari("Mehmet Yılmaz", { phone: "0532 111 11 11" });
-    const iki = await k.cari("MEHMET YILMAZ", { phone: "0532 222 22 22", similarOk: true });
-    const t = await k.teklif({ party: { name: "Mehmet Yılmaz", phone: "+90 532 222 22 22" } });
+    const bir = await k.cari("Mehmet Yılmaz", { phone: "0532 111 22 33" });
+    const iki = await k.cari("MEHMET YILMAZ", { phone: "0532 123 45 67", similarOk: true });
+    const t = await k.teklif({ party: { name: "Mehmet Yılmaz", phone: "+90 532 123 45 67" } });
     const once = sayi();
     const red = hata(await kabul(t), 409, "account-candidates", /Aynı müşteriyse listeden seçin/);
     // Telefonu da tutan önce.
@@ -57,11 +57,13 @@ describe("cari adayları", () => {
     assert.deepEqual(hata(await kabul(t, { newAccount: true, seen: gorulen }), 409, "account-candidates").candidates.map(item => item.id).sort(), [bir.id, iki.id].sort());
   });
   it("yeni carinin bilgisi tekliften dolar; Yetkili ek bilgi olur; izde teklif numarası var", async () => {
-    const party = { name: "Kuzey Mobilya", contact: "Ali Bey", phone: "0212 555 44 33", email: "bilgi@kuzey.example", address: "Çarşı Cad. 5", city: "Bursa", district: "Nilüfer", postalCode: "16110", taxOffice: "Nilüfer", taxNo: "1234567890" };
+    const party = { name: "Kuzey Mobilya", contact: "Ali Bey", phone: "0216 111 22 33", email: "bilgi@kuzey.example", address: "Çarşı Cad. 5", city: "Bursa", district: "Nilüfer", postalCode: "16110", taxOffice: "Nilüfer", taxNo: "1234567890" };
     k.store.run("UPDATE accounts SET tax_no = '' WHERE tax_no = '1234567890'");
     const t = await k.teklif({ party });
-    const { account, order } = bekle(await kabul(t));
+    const { account, order, offer } = bekle(await kabul(t));
     const row = k.store.get("SELECT * FROM accounts WHERE id = ?", account.id);
+    // Teklif elle yazılmıştı, kendisi cariye bağlanmaz; kartı siparişin carisini gösterir.
+    assert.deepEqual([offer.accountId, offer.order.accountId, offer.order.accountName, offer.order.accountDeleted], ["", account.id, "Kuzey Mobilya", false]);
     assert.deepEqual([row.name, row.type, row.phone, row.email, row.address, row.city, row.district, row.postal_code, row.tax_office, row.tax_no], ["Kuzey Mobilya", "customer", party.phone, party.email, party.address, "Bursa", "Nilüfer", "16110", "Nilüfer", "1234567890"]);
     assert.match(JSON.stringify(row), /Yetkili.*Ali Bey/);
     assert.equal(order.party.contact, "Ali Bey");

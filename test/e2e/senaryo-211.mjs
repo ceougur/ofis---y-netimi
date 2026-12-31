@@ -558,7 +558,7 @@ try {
     // 2.5.8 Teklif ve Sipariş: Fatura penceresinin üstündeki iki liste ve formları; kaydedilmiş teklif, kabul penceresi, sipariş kartı.
     await admin.click('#hof-sidecard [data-action="invoices"]');
     await admin.waitForSelector(".hof-invoices-modal [data-offer-tab]", { timeout: 15000 });
-    const teklif = await call(admin, "/api/workspace/offers", { kind: "offer", party: { name: "Gezinti Müşterisi", phone: "0532 000 00 01" }, lines: [{ name: "Dolap", unit: "Adet", qty: 1, unitPrice: 100, vatRate: 20 }] });
+    const teklif = await call(admin, "/api/workspace/offers", { kind: "offer", party: { name: "Gezinti Müşterisi", phone: "0500 111 22 33" }, lines: [{ name: "Dolap", unit: "Adet", qty: 1, unitPrice: 100, vatRate: 20 }] });
     ok(teklif.data?.id, "gezinti için teklif");
     for (const [tur, ad] of [["offer", "Teklifler"], ["order", "Siparişler"]]) {
       await admin.click(`${modal} [data-offer-tab="${tur}"]`);

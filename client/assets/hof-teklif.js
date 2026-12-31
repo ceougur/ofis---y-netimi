@@ -947,6 +947,8 @@
       })
       .join("");
     const linked = order ? doc.source : doc.order;
+    // Elle yazılan teklif cariye bağlı değildir; kabul edilince siparişinin carisi gösterilir.
+    const owner = doc.accountId ? { id: doc.accountId, name: party.name, deleted: doc.accountDeleted } : doc.order?.accountId ? { id: doc.order.accountId, name: doc.order.accountName, deleted: doc.order.accountDeleted } : null;
     HOF.swap(
       root,
       `<div class="hof-plan-head">
@@ -961,7 +963,7 @@
       ${(doc.notices || []).map(text => `<p class="hof-inv-banner">${esc(text)}</p>`).join("")}
       ${doc.closedAt ? `<p class="hof-inv-banner">${esc(HOF.formatDateTime(doc.closedAt))} tarihinde kapatıldı${doc.closedBy ? ` (${esc(doc.closedBy)})` : ""}. Kalan miktar faturalanmayacak.</p>` : ""}
       <dl class="hof-chq-facts">
-        ${fact("Cari", doc.accountId ? (doc.accountDeleted || !HOF.can("accounts.view") ? `${esc(party.name)}${doc.accountDeleted ? " (silinmiş)" : ""}` : `<a href="#" data-open-account="${esc(doc.accountId)}">${esc(party.name)}</a>`) : "Cari açılmadı")}
+        ${fact("Cari", !owner ? "Bağlı cari yok" : owner.deleted || !HOF.can("accounts.view") ? `${esc(owner.name)}${owner.deleted ? " (silinmiş)" : ""}` : `<a href="#" data-open-account="${esc(owner.id)}">${esc(owner.name)}</a>`)}
         ${fact("Yetkili", esc(party.contact || ""))}
         ${fact("Telefon", esc(party.phone || ""))}
         ${fact("E-Posta", esc(mail))}

@@ -135,7 +135,8 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
       if (born) {
         const left = orderRemaining(linesOf(born.id).map(line => line.id));
         const bornState = orderState(born, [...left.lines.values()], left.unreadable);
-        order = { id: born.id, number: born.number, state: bornState, stateLabel: STATES.order[bornState] };
+        // Elle yazılan teklifin carisi kabulde siparişe yazılır: teklif kartı onu gösterir.
+        order = { id: born.id, number: born.number, state: bornState, stateLabel: STATES.order[bornState], accountId: born.accountId, accountName: parseJson(born.partyJson, {}).name || "", accountDeleted: !accounts().exists(born.accountId) };
         blocks.edit = blocks.delete = blocks.accept = acceptedText(row, born);
       } else if (row.status === "rejected") blocks.edit = blocks.accept = rejectedText(row);
       state = offerState(row, Boolean(born), day);

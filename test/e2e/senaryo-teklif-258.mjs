@@ -31,9 +31,9 @@ const sonBelge = async kind => (await must("liste", api.get(`${W}/offers?kind=${
 
 const masa = await must("masa", api.post(`${W}/stock`, { name: "Yemek Masası", code: "8690001", unit: "Adet", unitPrice: 6000, salePrice: 10000, vatRate: 10, openingQty: 10 }));
 const sandalye = await must("sandalye", api.post(`${W}/stock`, { name: "Sandalye", code: "8690002", unit: "Adet", unitPrice: 500, salePrice: 1000, vatRate: 20, openingQty: 40 }));
-const ayse = await o.cari("Ayşe Demir", "customer", { phone: "0533 111 11 11", email: "ayse@ornek.test" });
-const veli1 = await o.cari("Veli Kaya", "customer", { phone: "0544 100 10 10" });
-const veli2 = await o.cari("Veli Kaya", "customer", { phone: "0544 200 20 20" });
+const ayse = await o.cari("Ayşe Demir", "customer", { phone: "0532 123 45 67", email: "ayse@ornek.test" });
+const veli1 = await o.cari("Veli Kaya", "customer", { phone: "0532 111 22 33" });
+const veli2 = await o.cari("Veli Kaya", "customer", { phone: "0216 111 22 33" });
 
 let page;
 const tikla = selector => page.click(`${T} ${selector}`);
@@ -115,11 +115,11 @@ try {
     await page.waitForSelector(`${T} [data-p="name"]`);
     esit(await page.evaluate(() => document.activeElement?.dataset?.p), "name", "odak Firma / Ad Soyad'da");
     esit([await page.inputValue(`${T} [data-f="issueDate"]`), await page.inputValue(`${T} [data-f="validUntil"]`)], ["2026-11-05", "2026-11-20"], "tarihler (hazır 15 gün)");
-    for (const metin of ["Yıldız Mobilya", "Selim Yıldız", "0532 444 55 66", "selim@yildiz.test", "Kadıköy", "1234567890", "Bağdat Cad. 5", "Kadıköy", "İstanbul"]) {
+    for (const metin of ["Yıldız Mobilya", "Selim Yıldız", "0500 111 22 33", "selim@yildiz.test", "Kadıköy", "1234567890", "Bağdat Cad. 5", "Kadıköy", "İstanbul"]) {
       await o.yaz(metin);
       await page.keyboard.press("Tab");
     }
-    esit(await page.$$eval(`${T} [data-p]`, nodes => nodes.map(node => node.value)), ["Yıldız Mobilya", "Selim Yıldız", "0532 444 55 66", "selim@yildiz.test", "Kadıköy", "1234567890", "Bağdat Cad. 5", "Kadıköy", "İstanbul"], "alıcı alanları Tab sırasıyla doldu");
+    esit(await page.$$eval(`${T} [data-p]`, nodes => nodes.map(node => node.value)), ["Yıldız Mobilya", "Selim Yıldız", "0500 111 22 33", "selim@yildiz.test", "Kadıköy", "1234567890", "Bağdat Cad. 5", "Kadıköy", "İstanbul"], "alıcı alanları Tab sırasıyla doldu");
     // Barkod + Enter → ürün; miktar 2 × 10.000, KDV %10.
     await page.click(`${T} ${satir(0, "code")}`);
     await o.yaz("8690001");
@@ -194,7 +194,7 @@ try {
     // 10.000 (%10) + 5.400 (%20) = 15.400 + 1.000 + 1.080 = 17.480
     esit([kart.state, kart.totals.payable, kart.lines.map(line => `${line.name} ${line.qty}`)], ["open", 17480, ["Yemek Masası 1", "Sandalye 6"]], "sipariş");
     const cari = await must("cari", api.get(`${W}/accounts/${kart.accountId}`));
-    esit([cari.name, cari.phone, cari.taxNo, cari.city, cari.totals.balance], ["Yıldız Mobilya", "0532 444 55 66", "1234567890", "İstanbul", 0], "açılan cari");
+    esit([cari.name, cari.phone, cari.taxNo, cari.city, cari.totals.balance], ["Yıldız Mobilya", "0500 111 22 33", "1234567890", "İstanbul", 0], "açılan cari");
     const asil = await belge(teklif.id);
     esit([asil.state, asil.totals.payable, asil.order.number], ["accepted", 41200, "SIP2026000001"], "teklifin aslı değişmedi");
     esit(await page.$$eval(`${T} .hof-offer-doc-lines thead th`, nodes => nodes.map(node => node.textContent)), ["#", "Ürün / Hizmet", "Sipariş", "Faturalanan", "Kalan", "Birim Fiyat", "İsk.", "KDV", "Tutar"], "sipariş kolonları");
@@ -205,6 +205,7 @@ try {
     await page.waitForFunction(sel => /Kabul Edildi/.test(document.querySelector(sel)?.textContent || ""), `${T} .hof-plan-title`);
     ok(await page.isDisabled(`${T} [data-act="edit"]`), "siparişe dönmüş teklifte Düzenle kapalı");
     ok(/SIP2026000001/.test(await o.metin(`${T} .hof-inv-blocks`)), `neden yazılı: ${await o.metin(`${T} .hof-inv-blocks`)}`);
+    esit(await page.$eval(`${T} .hof-chq-facts dd`, node => [node.textContent.trim(), Boolean(node.querySelector("[data-open-account]"))]), ["Yıldız Mobilya", true], "elle yazılan teklifin kartında kabulde açılan cari");
     await shot("2c-kabul-edilmis-teklif");
   });
 
@@ -222,7 +223,7 @@ try {
     await shot("3a-cariden");
     await kaydet();
     const teklif = await belge((await sonBelge("offer")).id);
-    esit([teklif.accountId, teklif.party.phone, teklif.totals.payable], [ayse, "0533 111 11 11", 11000], "cariye bağlı teklif");
+    esit([teklif.accountId, teklif.party.phone, teklif.totals.payable], [ayse, "0532 123 45 67", 11000], "cariye bağlı teklif");
     const cariler = sayi("accounts");
     await tikla('[data-act="accept"]');
     ok(!(await page.$(`${UST} [data-acc-query]`)), "cari sorulmaz");
@@ -258,14 +259,14 @@ try {
   });
 
   await adim("5. Aynı adlı iki kişi", async () => {
-    const teklif = await teklifYaz({ party: { name: "Veli Kaya", phone: "0544 200 20 20" } });
+    const teklif = await teklifYaz({ party: { name: "Veli Kaya", phone: "0216 111 22 33" } });
     await kartAc(teklif.id);
     const once = [sayi("accounts"), sayi("trade_docs")];
     await tikla('[data-act="accept"]');
     await page.click(`${UST} .hof-offer-accept button[type="submit"]`);
     await page.waitForSelector(`${UST} [name="candidate"]`);
     const adaylar = await page.$$eval(`${UST} .hof-offer-candidate`, nodes => nodes.map(node => node.innerText.replace(/\s+/g, " ").trim()));
-    ok(adaylar.length === 3 && /0544 200 20 20/.test(adaylar[0]) && /telefon aynı/.test(adaylar[0]) && /0544 100 10 10/.test(adaylar[1]) && /Yeni Cari Aç/.test(adaylar[2]) && !/bakiye/.test(adaylar.join("")), adaylar.join(" || "));
+    ok(adaylar.length === 3 && /0216 111 22 33/.test(adaylar[0]) && /telefon aynı/.test(adaylar[0]) && /0532 111 22 33/.test(adaylar[1]) && /Yeni Cari Aç/.test(adaylar[2]) && !/bakiye/.test(adaylar.join("")), adaylar.join(" || "));
     await shot("5a-adaylar");
     await page.click(`${UST} .hof-offer-accept button[type="submit"]`);
     await page.waitForTimeout(400);
@@ -277,7 +278,7 @@ try {
     await bildirim("siparişi açıldı");
     esit([(await belge((await sonBelge("order")).id)).accountId === veli2, sayi("accounts")], [true, once[0]], "seçilen kişiye bağlandı, yeni cari yok");
     // "Yeni Cari Aç": üçüncü Veli Kaya bilerek açılır.
-    const ikinci = await teklifYaz({ party: { name: "Veli Kaya", phone: "0544 300 30 30" } });
+    const ikinci = await teklifYaz({ party: { name: "Veli Kaya", phone: "0224 111 22 33" } });
     await kartAc(ikinci.id);
     await tikla('[data-act="accept"]');
     await page.click(`${UST} .hof-offer-accept button[type="submit"]`);
@@ -461,6 +462,7 @@ try {
     esit(ayak.map(([cur]) => cur), ["TRY", "USD"], "para birimi başına ayrı TOPLAM");
     const tlToplam = data.items.filter(item => item.currency === "TRY").reduce((sum, item) => sum + Math.round(item.payable * 100), 0) / 100;
     esit(ayak[0][1], new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY" }).format(tlToplam), "TL toplamı = satırlar");
+    esit(await page.$eval(`${T} .hof-offer-table tfoot`, node => [getComputedStyle(node).position, getComputedStyle(node, "::after").backgroundColor]), ["sticky", "rgb(238, 246, 241)"], "TOPLAM satırları tek blok; arasından alttaki satır görünmez");
     await shot("11b-liste");
     await kutu('[data-filter="q"]', "Export");
     await page.keyboard.press("Enter");
@@ -614,8 +616,8 @@ try {
     ok(true, "Hızlı Arama › Yeni Teklif formu açtı");
     await o.kapat();
     // Paylaşma: PDF iner, hazır metin tarihe uygun; süresi dolanda "geçerlidir" yazmaz.
-    const taze = await teklifYaz({ party: { name: "Paylaşılan Firma", phone: "0532 999 88 77", email: "paylas@ornek.test" }, validUntil: "2026-11-20" });
-    const eski = await teklifYaz({ party: { name: "Paylaşılan Firma", phone: "0532 999 88 77" }, issueDate: "2026-10-01", validUntil: "2026-10-16" });
+    const taze = await teklifYaz({ party: { name: "Paylaşılan Firma", phone: "0500 111 22 33", email: "paylas@ornek.test" }, validUntil: "2026-11-20" });
+    const eski = await teklifYaz({ party: { name: "Paylaşılan Firma", phone: "0500 111 22 33" }, issueDate: "2026-10-01", validUntil: "2026-10-16" });
     await page.evaluate(() => { window.__acilan = []; window.open = url => { window.__acilan.push(String(url)); return null; }; });
     for (const teklif of [taze, eski]) {
       await kartAc(teklif.id);
@@ -623,7 +625,7 @@ try {
       ok(Boolean(await inen.path()), `${teklif.number} PDF'i indi`);
     }
     const metinler = (await page.evaluate(() => window.__acilan)).map(url => duz(decodeURIComponent(url)));
-    ok(/^https:\/\/wa\.me\/905329998877\?text=/.test(metinler[0]) && metinler[0].includes(`Sayın Paylaşılan Firma, 05.11.2026 tarihli ${taze.number} numaralı teklifimiz: ₺1.200,00. 20.11.2026 tarihine kadar geçerlidir. PDF ektedir.`), metinler[0]);
+    ok(/^https:\/\/wa\.me\/905001112233\?text=/.test(metinler[0]) && metinler[0].includes(`Sayın Paylaşılan Firma, 05.11.2026 tarihli ${taze.number} numaralı teklifimiz: ₺1.200,00. 20.11.2026 tarihine kadar geçerlidir. PDF ektedir.`), metinler[0]);
     ok(!/geçerlidir/.test(metinler[1]), `süresi dolmuş: ${metinler[1]}`);
     await kartAc(eski.id);
     await bildirimSil();

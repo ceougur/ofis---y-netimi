@@ -79,7 +79,7 @@ Liste yanıtı: `{ kind, items, total, offset, limit, hasMore, counts, totals, r
 
 ## 4. Form gövdesi (`POST /`, `PUT /:id`, `POST /calc`, `GET /:id/copy` yanıtı)
 ```json
-{ "kind": "offer", "accountId": "", "party": { "name": "Yıldız Mobilya", "contact": "Ayşe Yıldız", "phone": "0532 000 00 00", "email": "", "address": "", "city": "", "district": "", "taxOffice": "", "taxNo": "" },
+{ "kind": "offer", "accountId": "", "party": { "name": "Yıldız Mobilya", "contact": "Ayşe Yıldız", "phone": "0500 111 22 33", "email": "", "address": "", "city": "", "district": "", "taxOffice": "", "taxNo": "" },
   "issueDate": "2027-01-04", "validUntil": "2027-01-19", "deliveryDate": "", "paymentTerms": "", "deliveryTerms": "", "note": "",
   "currency": "TRY", "rate": "", "pricesIncludeVat": false, "discountRate": 0,
   "lines": [{ "id": "", "itemId": "", "code": "", "name": "Mutfak dolabı", "description": "240 × 90 cm", "unit": "Adet", "qty": 1, "unitPrice": 25000, "discountRate": 0, "vatRate": 20 }] }
