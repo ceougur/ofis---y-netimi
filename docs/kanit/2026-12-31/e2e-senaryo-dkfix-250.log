@@ -41,7 +41,7 @@
 
 ■ E) GÖZLEM — kartı açık taksitli faturada Düzenle → değiştirmeden Kaydet
     [soru] "Değişiklikler Kaydedilsin mi?" → Değişiklikleri Kaydet (beklenen soru)
-    GÖZLEM: açılışta seçili 'installments'; kayıttan sonra faturanın kartı 'plan-c3f5840c-714a-451e-a62d-aa63eea447c4', eski kart {"status":"active","total":900,"deletedAt":null}, bakiye 900
+    GÖZLEM: açılışta seçili 'installments'; kayıttan sonra faturanın kartı 'plan-8b6618e1-c5a0-4e7f-bdec-3f458a724c15', eski kart {"status":"active","total":900,"deletedAt":null}, bakiye 900
 
 ■ F) G24 — elle vade ve açıklama verilmiş açık kart: değişiklik yokken ve yalnız miktar değişince cümle yok; taksit sayısı değişince var
     [soru] "Değişiklikler Kaydedilsin mi?" → Vazgeç (beklenen soru)

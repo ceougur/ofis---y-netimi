@@ -27,8 +27,48 @@ Planın kural tablosu (`kart-sayi/tablo.mjs`, 46 satır): eski 21, yeni 45 doğr
 - `server/lib/obligation-queue.mjs`: kart ölçüsü kartın tutarı; bölünmemiş pay o kartın; stoktan iade (1-İ); karttan alınan para (1-K); döküm sırası.
 - `server/lib/invoice-settle.mjs`: kapama defteri aynı kural. Notun (a) maddesi: bölünmemiş pay artık kuyruktaki gibi önce seçilen, sonra öbür borçlardan ayrılıyor.
 - `server/routes/invoices.mjs`: `plan.handSet`; "elle dokunulmuş" ölçüsü tek işlevde (`handSetItems`), Düzenle'nin davranışı aynı. `client/assets/hof-invoices.js`: onay cümlesi.
-- Yeni testler: `kart-fatura-fazla-258` (24), `kart-iki-kismen-258` (90; İş 2'nin M1–M7'si içinde), `kart-ayni-gun-indirim-258` (24), `plan-degisince-uyari-258` (11). `test/e2e/senaryo-dkfix-250.mjs` F–H adımları.
+- Yeni testler: `kart-fatura-fazla-258` (24), `kart-iki-kismen-258` (92; İş 2'nin M1–M7'si içinde), `kart-ayni-gun-indirim-258` (24), `plan-degisince-uyari-258` (11). `test/e2e/senaryo-dkfix-250.mjs` F–H adımları.
 - Plandan ayrılan: 10'un cümlesine "tutar" eklendi ("vade, tutar ve açıklamalar"): yalnız tutarı elle değiştirilmiş taksit de siliniyor.
 
 ## 4. Beklentisi değişen test
 Yok (koşulanlarda).
+
+## 5. Kırmızı, mutasyon, rastgele dizi
+Eski kodda kırmızı (yeni kodda hepsi yeşil, UTC ve Europe/Istanbul):
+- kart-fatura-fazla: 16 / 24; "Tahsil 6.000, Kalan 6.000; beklenen 4.000, 8.000". Yeşil kalan 8'i önceden de doğru olan hâller (Mevcut Borç, cariden alınan, tamamı alınan, taksit silinmeden kapatılan).
+- kart-iki-kismen: @@KIRMIZI@@; "300 + 300, beklenen 0 + 200". Yeşil kalanlar M1–M5, M7 ve önceden doğru iade / iptal hücreleri.
+- kart-ayni-gun-indirim: 16 / 24; "Toplam 1.200, beklenen 1.000". plan-degisince-uyari: 1 / 11 (işaret yok); öbür 10'u davranışın DEĞİŞMEDİĞİNİ tutar.
+
+Elle mutasyon 25, hepsi yakalandı: ET-60 3 · kuyruk 11 (biri, "iadenin kapattığı borç düşülmez", `c7b-tur3-kart-250`'de) · kapama defteri 5 (ekran sayılarında görünmedikleri için 4 birim denetimi eklendi) · plans.mjs 3 · fatura işareti 3.
+"Hangi yanlış kod geçerdi?" yanıtı her test dosyasının başında.
+
+Rastgele dizi (eski ↔ yeni; ikizi tam bölünmüş kart). Düzelen / BOZULAN:
+| Küme | Müşteri | Kalan toplamı = bakiye | Gecikmiş = ikiz | Kart sayıları = ikiz |
+|---|---|---|---|---|
+| tohum 2, 11–15, 101–103 | 464 | 25 / 0 | 78 / 0 | 50 / 0 |
+| karttan tahsilat 201, 202 (201/47 dahil) | 96 | 18 / 0 | 24 / 0 | 28 / 0 |
+| karttan + silme + iptal 401–404 (yeni) | 228 | 28 / 0 | 58 / 0 | 44 / 0 |
+| iade ağırlıklı 501–503 (yeni) | 175 | 15 / 0 | 40 / 0 | 45 / 0 |
+| yanında kartsız borç 301, 302 | 97 | 1 / 0 | 20 / 0 | 13 / 0 |
+| kart günü indirim / alış, borç sil / azalt / geri yükle 1–6 (yeni) | 360 | 14 / 0 | — | — |
+
+Toplam 1.420 müşteri, BOZULAN 0. Son kümede eskide doğru olan 2 alacaklı müşterinin (Kalan 0) yalnız kart Toplam'ı değişti; 2 müşteride (1/46, 3/22) Kalan hâlâ bakiyeden büyük, eskide de öyleydi (art arda silme + borçtan büyük indirim, S-257-6 sınıfı).
+
+## 6. DENENEN / DENENMEYEN / BİLİNEN SINIRLAR
+DENENEN: devirli = devirsiz her hücrede · avanslı, şüpheli kayıtlı, Borçta Kalsın ile kapatılmış, iki ve üç kart, Ocak'ta tahsilat · komşu 179 dosya, 2.635 test: 2.634 geçti; kalan 1 (`kucuk-257`) kendi değişikliğimdendi, düzeltildi, @@IS9@@
+@@IS8@@
+Ekran: `senaryo-dkfix-250` kanit.mjs ile GEÇTİ 36 / 36; onay penceresi 1366 × 768 ve 390 × 844'te görüldü, taşma yok.
+DENENMEYEN: tam npm test, 5.000+ mutabakat, büyük veride hız, iki kişi aynı anda, kart penceresinin ekran görüntüsü (sayılar API'den okundu), form açıkken başkasının vade değiştirmesi, dövizli faturada yeni cümle, 2.5.5 / 2.5.6 ile devredilmiş dosya.
+BİLİNEN SINIR: tek borcu iki karta kısmen bölen müşteride hangi kartın önce düştüğüne kural yok (tablo 21; toplam doğru).
+
+## 7. Yeni bulgular
+**B1. Kart açılmadan önce alınmış para (planın (b) notu; 15/37, 101/14). Nedeni bulundu, DÜZELTİLMEDİ.** Koşuldu (iki kodda aynı): 300 borç ve kartı var, 200 tahsil edildi. Sonra 600 borç yazıldı, kart açıldı: 300'ü 1 Aralık'a taksitli, 300'ü taksitsiz (1 Haziran). Yanlış girilen 300'lük borç silindi, 200 bu karta geçti; borç 400.
+20 Ocak'ta Gecikmiş 300 yazıyor. Aynı para karttan sonra alınmış ya da kartın tamamı taksitli olsaydı 100 yazardı. Kalan (400) ve bakiye doğru. Neden: kart açılmadan önce alınan para, kuyrukta kartın borcunu kart açılmadan kapatıyor; kart açılınca bu pay önce taksitsiz kısımdan düşülüyor. Seyrek: ilk borcun silinmesi ya da iptali şart.
+- A (ÖNERİ): 200 önce vadesi gelen taksitten düşsün, Gecikmiş 100 yazsın; tam taksitli kartla aynı olur.
+- B: Sayı böyle kalsın, borç silinirken program "alınan para kartın taksitsiz kısmına sayıldı" desin.
+- C: Uç nokta, böyle kalsın.
+
+## 8. Kılavuz ve sürüm notu
+- Yeni söz (fatura Düzenle onayı): "Bu faturanın taksitleri yeni ödeme planına göre eşit bölünür; taksitlere elle verdiğiniz vade, tutar ve açıklamalar silinir." Açık Hesap seçilince: "Bu faturanın taksit kartı kaldırılır; taksitlere elle verdiğiniz vade, tutar ve açıklamalar silinir."
+- Kılavuzdaki "… taksitler yeniden bölünür" cümlesinin yanına "program kaydetmeden önce bunu söyler" eklenebilir.
+- Sürüm notu: "Birden çok taksit kartı olan müşteride kartların kalanı borçla aynı olur; bazı müşterilerde Gecikmiş Borç artar (önceden eksik yazıyordu)."

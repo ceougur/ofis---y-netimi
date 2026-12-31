@@ -1,16 +1,16 @@
 {
   "ad": "e2e-senaryo-dkfix-250",
   "komut": "npm run test:senaryo-dkfix-250",
-  "commit": "7ccc876a23d2b400c2a08fc4779d1b36d84f9d33",
+  "commit": "2450259f2cb4005e85fab0ab398a1b1775d7774e",
   "dal": "ajan-258-kart",
-  "kirli": 1,
+  "kirli": 0,
   "izlenmeyen": 0,
   "platform": "linux 6.18.44-fc-v5796 x64",
   "node": "v22.23.5",
   "cpu": 4,
   "bellek_gb": 16,
-  "basladi": "2026-12-31T08:01:29.185Z",
-  "sure_sn": 249.8,
+  "basladi": "2026-12-31T09:37:56.776Z",
+  "sure_sn": 244.9,
   "cikis_kodu": 0,
   "sinyal": null,
   "zaman_asimi": false,
@@ -27,6 +27,6 @@
   "basarisiz_testler": [],
   "ham_cikti": "docs/kanit/2026-12-31/e2e-senaryo-dkfix-250.log",
   "klasor": "/home/user/ofis---y-netimi/.claude/worktrees/agent-aecd402b68f5d5dc9",
-  "ham_cikti_sha256": "dad54f81b25de4c84f6569d197057b72f5641e691d4fd52b62c0aba66471a5e1",
+  "ham_cikti_sha256": "3f7806064a9e3448bd2f72eefa0e6d6d3beec1458c03a210d12c662b7b24a551",
   "ham_cikti_bayt": 9768
 }
