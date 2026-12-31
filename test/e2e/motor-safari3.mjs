@@ -19,16 +19,18 @@ const kos = async (ad, ek) => {
   const cek = async adi => writeFileSync(path.join(OUT, `${String(++no).padStart(2, "0")}-${adi}.png`), Buffer.from(await istek("GET", `${S}/screenshot`), "base64"));
   const urunler = async () => { const { cookies } = { cookies: await istek("GET", `${S}/cookie`) }; const r = await fetch(`${BASE}/api/workspace/stock`, { headers: { cookie: cookies.map(c => `${c.name}=${c.value}`).join("; ") } }); return (await r.json()).data.items.map(x => `${x.name}/${x.unit}`); };
   // İnsan gibi: fare düğmenin ortasına gider, basar, 80 ms sonra bırakır.
-  const fare = async sec => { const id = await el(sec); await istek("POST", `${S}/actions`, { actions: [{ type: "pointer", id: "fare", parameters: { pointerType: "mouse" }, actions: [{ type: "pointerMove", duration: 120, origin: { "element-6066-11e4-a52e-4f735466cecf": id }, x: 0, y: 0 }, { type: "pointerDown", button: 0 }, { type: "pause", duration: 80 }, { type: "pointerUp", button: 0 }] }] }); };
+  const fare = async (sec, ms) => { const id = await el(sec); await istek("POST", `${S}/actions`, { actions: [{ type: "pointer", id: "fare", parameters: { pointerType: "mouse" }, actions: [{ type: "pointerMove", duration: 120, origin: { "element-6066-11e4-a52e-4f735466cecf": id }, x: 0, y: 0 }, { type: "pointerDown", button: 0 }, ...(ms ? [{ type: "pause", duration: ms }] : []), { type: "pointerUp", button: 0 }] }] }); };
   try {
     await istek("POST", `${S}/window/rect`, { width: 1440, height: 1000 }).catch(() => null);
     await istek("POST", `${S}/url`, { url: `${BASE}/` }); await var_("#hof-auth input[name=username]"); await yaz("#hof-auth input[name=username]", "admin"); await yaz("#hof-auth input[name=password]", PASS); await tikla('#hof-auth button[type="submit"]'); await var_("#hof-sidecard"); await bekle(1500);
-    for (const [i, [urun, yol]] of [["Çay", "fare"], ["Şeker", "sürücü"], ["Kahve", "fare"], ["Un", "sürücü"]].entries()) {
+    const SURELER = [0, 0, 10, 10, 30, 30, 60, 60, 120, 120, -1];
+    for (const [i, ms] of SURELER.entries()) {
+      const urun = `Ürün${i}x`, yol = ms < 0 ? "sürücü" : `parmak ${ms} ms basılı`;
       await js(`[...document.querySelectorAll('${modal} .hof-modal-close')].reverse().forEach(b => b.click());`); await bekle(900);
       await js("document.querySelector('#hof-sidecard [data-action=\"stock\"]').click();"); await var_(".hof-stock-modal [data-act=new]"); await bekle(600); await tikla(".hof-stock-modal [data-act=new]"); await var_(`${modal} select[name="unit"]`); await bekle(600);
       await yaz(`${modal} input[name="name"]`, urun); await tikla(`${modal} select[name="unit"] option[value="Kg"]`).catch(e => console.log(`   birim: ${e.message.slice(0, 120)}`)); await yaz(`${modal} input[name="unitPrice"]`, "100");
       await js(`document.querySelector('${modal} form button[type="submit"]').scrollIntoView({ block: "center" });`); await bekle(400); if (i === 0) await cek("form-dolu");
-      let basis = 0; for (; basis < 3; ) { if (!(await js(`return !!document.querySelector('${modal} form button[type="submit"]');`))) break; basis += 1; await (yol === "fare" ? fare : tikla)(`${modal} form button[type="submit"]`); await bekle(1500); const l = await urunler(); if (l.some(x => x.startsWith(`${urun}/`))) break; if (basis === 1) await cek(`basildi-acilmadi-${i}`); }
+      let basis = 0; for (; basis < 3; ) { if (!(await js(`return !!document.querySelector('${modal} form button[type="submit"]');`))) break; basis += 1; await (ms < 0 ? tikla(`${modal} form button[type="submit"]`) : fare(`${modal} form button[type="submit"]`, ms)); await bekle(1500); const l = await urunler(); if (l.some(x => x.startsWith(`${urun}/`))) break; if (basis === 1) await cek(`basildi-acilmadi-${i}`); }
       const son = (await urunler()).find(x => x.startsWith(`${urun}/`)); console.log(`DENEY "Ürünü Aç" (${yol}): ${son || "KAYDOLMADI"} · ${basis}. basışta`);
     }
     await cek("son");
