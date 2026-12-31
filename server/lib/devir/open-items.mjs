@@ -149,9 +149,10 @@ export function openReopened(store, bank, accountId, id, { userId, at, lock = ""
  * Devir fatura kalemleri, invoices().openItems satır biçiminde ({ id, number, kind, side, accountId, accountName, phone, dueDate, issueDate, payable, open, state, days, devirKalemi }).
  * entryStates: () => Map(satır kimliği → { side, remaining, covered }) — yalnız kalem varsa çağrılır (tek borç sırası bir kez kurulur).
  * obligations: () => Map(cari → tek borç sırasının sonucu) — verilirse entryStates yerine kalemin NET kalanı (netStatesOf); withoutDoubtful: şüpheliye alınmış kısım hariç (openItems ile aynı ad).
- * Kalanı 0 olan kalem dönmez. Silinmiş carinin kalemi dönmez (fatura listesi gibi). accountId: yalnız o cari (entryStates o carinin devirSideOf durumu olabilir).
+ * Kalanı 0 olan kalem dönmez. Silinmiş carinin kalemi dönmez (fatura listesi gibi). accountId: yalnız o cari (entryStates o carinin devirSideOf durumu olabilir). covered: kalanının tamamı Mevcut Borç
+ * kartında olan fatura da döner (açık 0; Faturalar listesi onu da açık belge sayar).
  */
-export function devirOpenInvoiceItems(store, day, { entryStates, obligations = null, withoutDoubtful = false, returns = false, accountId = "" } = {}) {
+export function devirOpenInvoiceItems(store, day, { entryStates, obligations = null, withoutDoubtful = false, returns = false, accountId = "", covered = false } = {}) {
   const invoiceItems = hasDevirInvoiceItems(store);
   const returnItems = returns === true && hasDevirReturnItems(store);
   const history = hasHistory(store);
@@ -173,7 +174,8 @@ export function devirOpenInvoiceItems(store, day, { entryStates, obligations = n
     const state = sideStates?.get ? sideStates.get(row.id) || null : states?.get ? states.get(row.id) : null;
     if (!state) continue;
     const openMinor = cents(state.remaining) - cents(state.covered);
-    if (!(openMinor > 0)) continue;
+    const inCard = covered && !(openMinor > 0) && cents(state.covered) > 0;
+    if (!(openMinor > 0) && !inCard) continue;
     const ret = RETURN_NOTE.exec(String(row.note || ""));
     if (ret) {
       // Açık iade belgesi: alıştan iade tedarikçinin borcu (Açık Alacak), satıştan iade müşterinin alacağı (Açık Borç) — devirsiz invoices().openItems RETURN_SIDE ile aynı yön.
@@ -219,7 +221,7 @@ export function devirOpenInvoiceItems(store, day, { entryStates, obligations = n
       issueDate: note ? `${note[4]}-${note[3]}-${note[2]}` : row.date,
       payable: payableMinor / 100,
       open: openMinor / 100,
-      state: days < 0 ? "overdue" : openMinor < payableMinor ? "partial" : "open",
+      state: inCard ? "installment" : days < 0 ? "overdue" : openMinor < payableMinor ? "partial" : "open",
       days,
       devirKalemi: true,
     });
@@ -311,7 +313,7 @@ export function withOriginalPayables(items, archives = []) {
  * Dönüş: [{ source: arşivdeki kimlik, line: iade belgesinin cari satırı mı, kind, planned, accountName, number, issueDate, open, covered, state }] — state Faturalar listesinin ödeme durumuyla aynı adlar.
  */
 export function carriedInvoices(store, day, { entryStates, obligationsOf, sideOf, accountId = "" }) {
-  const out = devirOpenInvoiceItems(store, day, { entryStates, returns: true, accountId }).map(item => {
+  const out = devirOpenInvoiceItems(store, day, { entryStates, returns: true, accountId, covered: true }).map(item => {
     const [, , form, source] = KALEM_ID.exec(item.id);
     const covered = Number(sideOf(obligationsOf(item.accountId))?.get(item.id)?.covered) || 0;
     return { ...item, source, line: form === "line", planned: false, covered, state: item.isReturn ? "return" : item.state };

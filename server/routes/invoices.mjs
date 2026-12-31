@@ -6710,7 +6710,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const buffer = buildXlsx([
       { name: "Faturalar", columns, rows },
       { name: "Kalemler", columns: ["Fatura No", "Tarih", "Cari", "Stok Kodu", "Kalem", "Miktar", "Birim", "Birim Fiyat", "İskonto %", "Matrah", "KDV %", "KDV", "Tevkifat", "Toplam"], rows: lineRows },
-      ...(summary.length ? [{ name: "Özet", columns: ["Özet", "Tutar (TL)"], rows: summary.map(([Özet, value]) => ({ Özet, "Tutar (TL)": money(value) })) }] : []),
+      ...(summary.length ? [{ name: "Özet", columns: ["Özet", "Tutar (TL)"], rows: summary.map(([label, value]) => ({ Özet: label, "Tutar (TL)": money(value) })) }] : []),
     ], { now: clock(), title: "Faturalar" });
     audit(user, "invoice.exported", "xlsx", { count: rows.length });
     sendBuffer(res, buffer, { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", name: "Faturalar.xlsx", inline: false });
