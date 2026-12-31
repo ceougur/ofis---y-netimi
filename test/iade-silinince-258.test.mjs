@@ -24,8 +24,8 @@ const stoktan = (gun, tutar) => elle(gun, async (p, o) => {
 const stokSil = (gun, sira) => geriAlinan(elle(gun, (p, o) => p.ok("iade sil", p.api.del(p.w(`stock/${o.urun}/moves/${o.m[sira]}?cashForce=1&force=1`)))));
 const stokDuzelt = (gun, sira, yazildigi, tutar) => elle(gun, (p, o) => p.ok("iade düzelt", p.api.put(p.w(`stock/${o.urun}/moves/${o.m[sira]}`), { ...stokGovde(o, yazildigi, tutar), force: true, cashForce: true })));
 const iptal = (gun, sira) => geriAlinan(elle(gun, (p, o) => p.iptal(o.i[sira])));
-const iadeDuzelt = (gun, sira, yazildigi, tutar) => elle(gun, async (p, o) => {
-  const f = o.f[0];
+const iadeDuzelt = (gun, sira, yazildigi, tutar, fatura = 0) => elle(gun, async (p, o) => {
+  const f = o.f[fatura];
   await p.ok("iade faturası düzelt", p.api.post(p.w(`invoices/${o.i[sira]}/edit`), { kind: "sale_return", accountId: o.C, originalId: f.id, issueDate: g(yazildigi), lines: [{ name: "Hizmet", qty: tutar / 10, unitPrice: 10, discountRate: 0, vatRate: 0, originLineId: f.line }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true, cashForce: true }));
 });
 const cop = (p, url = "") => p.w("x").replace("/api/workspace/x", `/api/admin/trash${url}`);
@@ -35,6 +35,7 @@ const geriYukle = (gun, kim) => geriAlinan(elle(gun, async (p, o) => {
 }));
 const borcSil = (gun, sira) => geriAlinan(elle(gun, (p, o) => p.ok("borç sil", p.api.del(p.w(`accounts/${o.C}/entries/${o.b[sira]}`)))));
 const kartSil = (gun, sira) => geriAlinan(elle(gun, (p, o) => p.ok("kart sil", p.api.del(p.w(`plans/${o.k[sira]}?cashForce=1&force=1`)))));
+const kartDurum = (gun, sira, status) => elle(gun, (p, o) => p.ok(`kart ${status}`, p.api.put(p.w(`plans/${o.k[sira]}`), { status })));
 const indirim = (gun, sira, tutar) => elle(gun, (p, o) => p.ok("indirim", p.api.post(p.w(`plans/${o.k[sira]}/discount`), { amount: String(tutar), spread: "equal" })));
 
 const UC = [["03.11", 230], ["01.12", 230], ["07.01", 250]];
@@ -43,6 +44,8 @@ const ISF = [parcaliFatura("01.09", 710), kart("02.09", 710, UC)];
 const altmis = tahsilat("15.09", 60);
 const KART = [parcaliFatura("01.09", 900), kart("02.09", 900, [["05.10", 300], ["05.12", 300], ["05.02", 300]]), tahsilat("10.09", 300)];
 const IKI = [borc("03.09", 510), borc("03.09", 340), kart("04.09", 850, [["10.11", 280], ["16.12", 280], ["03.01", 290]])];
+// Biri önce, öbürü sonra vadeli iki iş; ikincinin kartından 250 alınmış.
+const CIFT = [parcaliFatura("01.09", 600), kart("02.09", 600, [["10.10", 200], ["10.11", 200], ["10.12", 200]]), parcaliFatura("05.09", 500), kart("06.09", 500, [["20.11", 250], ["20.12", 250]]), karttan("10.09", 1, 250)];
 
 // bekle: [[10.11, 10.12, 20.01 Gecikmiş], bakiye], sonra her kart [Toplam, Kalan, taksitlerin kalanı]. ikiz: geri alınan işlemlerin yapılmadığı dizi (verilmezse işaretli adımlar çıkarılır).
 const H = {
@@ -62,6 +65,12 @@ const H = {
   "karttan 400 alındıktan sonra iade faturası 40 → 160": { adim: [...ISF, iade("09.09", 0, 40), iade("11.09", 0, 180), karttan("15.09", 0, 400), iadeDuzelt("16.09", 0, "09.09", 160)], ikizsiz: true, bekle: [[0, 0, 0], -30, [400, 0, [0, 0, 0]]] },
   "400 alındıktan sonra stoktan iade 40 → 160": { adim: [...IS, stoktan("09.09", 40), stoktan("11.09", 180), tahsilat("15.09", 400), stokDuzelt("16.09", 0, "09.09", 160)], ikiz: [...IS, stoktan("09.09", 160), stoktan("11.09", 180), tahsilat("15.09", 400)], bekle: [[0, 0, 0], -30, [370, 0, [0, 0, 0]]] },
   "stoktan iade silinir, geri yüklenir": { adim: [...IS, stoktan("09.09", 160), stoktan("11.09", 180), stokSil("12.09", 0), geriYukle("13.09", o => o.m[0]), altmis], bekle: [[100, 120, 310], 310, [370, 310, [100, 20, 190]]] },
+  // İkinci işin iadesi büyütülünce kartı biter (100, alınmış); serbest kalan 150 vadesi önce gelen taksite geçer. Küçültülünce geri döner. (Vadesi o gün olan taksit gecikmiş sayılmaz.)
+  "ödenmiş karttan iade 100 → 400": { adim: [...CIFT, iade("15.09", 1, 100), iadeDuzelt("16.09", 0, "15.09", 400, 1)], ikiz: [...CIFT, iade("15.09", 1, 400)], bekle: [[50, 250, 450], 450, [600, 450, [50, 200, 200]], [100, 0, [0]]] },
+  "ödenmiş karttan iade 400 → 100": { adim: [...CIFT, iade("15.09", 1, 400), iadeDuzelt("16.09", 0, "15.09", 100, 1)], ikiz: [...CIFT, iade("15.09", 1, 100)], bekle: [[200, 400, 750], 750, [600, 600, [200, 200, 200]], [400, 150, [0, 150]]] },
+  // Kapatılmış kartta kalan hemen istenir; yeniden açılınca taksitler hiç yazılmamış iadedeki gibidir.
+  "kart kapatılır, iade silinir": { adim: [...IS, geriAlinan(stoktan("09.09", 160)), kartDurum("10.09", 0, "closed"), stoktan("11.09", 180), stokSil("12.09", 0)], bekle: [[530, 530, 530], 530, [530, 530, [180, 100, 250]]] },
+  "kart kapatılır, iade silinir, kart açılır": { adim: [...IS, geriAlinan(stoktan("09.09", 160)), stoktan("11.09", 180), kartDurum("12.09", 0, "closed"), stokSil("13.09", 0), kartDurum("14.09", 0, "active")], bekle: [[180, 280, 530], 530, [530, 530, [180, 100, 250]]] },
   // Faturanın KENDİ taksit kartı.
   "taksitli fatura, iade faturası iptal edilir": { adim: [taksitliFatura("01.09", 690, 3, "03.11"), geriAlinan(iade("09.09", 0, 160)), iade("11.09", 0, 180), iptal("12.09", 0), altmis], bekle: [[0, 220, 450], 450, [510, 450, [0, 220, 230]]] },
   // Sonradan yapılmış indirim de yeni taksitlere göre dağılır.
