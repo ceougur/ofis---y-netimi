@@ -1,0 +1,120 @@
+// 2.5.8 — tohumlu rastgele ikiz: aynı işler iki dosyada (devirli / 31.12 kilitli devirsiz) iki yıl yürür; yeni yıllarda Kapatılacak Fatura listesinden rastgele belgeye bağlı tahsilat / ödeme ve Mahsup Et.
+// Karşılaştırılan: bakiye, gecikmiş, kart, Açık Faturalar satırları, Kapatılacak Fatura'nın iki listesi, her adımın yanıtı. Mutabakat her okumada yeşil.
+import { boot } from "../banka-210-ortak.mjs";
+import { devret } from "./ikiz-255-ortak.mjs";
+import { islemler, saat } from "./para-254-ortak.mjs";
+
+const OKUMA = ["2027-01-10", "2028-01-05", "2028-01-31"];
+const rastgele = tohum => {
+  let x = (tohum * 2654435761) >>> 0;
+  return n => {
+    x = (x + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(x ^ (x >>> 15), x | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) % n;
+  };
+};
+function adimlar(R) {
+  const [adim, belge] = [[], []];
+  const uret = (yil, ilkAy, sonAy, adet, yeni) => {
+    const alisGun = new Set();
+    const gunler = Array.from({ length: adet }, () => `${yil}-${String(ilkAy + R(sonAy - ilkAy + 1)).padStart(2, "0")}-${String(1 + R(28)).padStart(2, "0")}`).sort();
+    for (const ham of gunler) {
+      const gun = ham.startsWith("2028-01") && ham < "2028-01-06" ? "2028-01-06" : ham;
+      const [tutar, zar] = [50 * (1 + R(12)), R(100)];
+      if (zar < (yeni ? 40 : 60)) {
+        const kind = R(2) || alisGun.has(gun) ? "sale" : "purchase";
+        if (kind === "purchase") alisGun.add(gun);
+        const vade = `${yil}-12-${10 + R(18)}`;
+        belge.push(tutar / 50);
+        adim.push({ gun, tur: "belge", sira: belge.length - 1, kind, tutar, vade: vade < gun ? gun : vade });
+      } else if (zar < (yeni ? 45 : 65) && belge.some(Boolean)) {
+        const sira = R(belge.length);
+        if (!belge[sira]) continue;
+        const adet2 = 1 + R(belge[sira]);
+        belge[sira] -= adet2;
+        adim.push({ gun, tur: "iade", sira, adet: adet2 });
+      } else if (yeni && zar < 60) adim.push({ gun, tur: "bagli", kind: R(2) ? "in" : "out", r: R(1000), pay: [0.5, 1, 1, 1.5][R(4)] });
+      else if (yeni && zar < 90) adim.push({ gun, tur: "mahsup", r: R(1000), q: R(1000), pay: [0.5, 1][R(2)] });
+      else adim.push({ gun, tur: "kayit", kind: ["in", "out", "debt", "credit"][R(4)], tutar });
+    }
+  };
+  uret(2026, 10, 12, 3 + R(4), false);
+  uret(2027, 2, 12, 3 + R(4), true);
+  uret(2028, 1, 1, 1 + R(2), true);
+  return adim;
+}
+const sade = no => String(no).replace(/^A[0-9A-F]+-/, "A-");
+
+async function yurut(cariler, devirli, say) {
+  const s = saat("2026-09-01");
+  const side = await boot({ now: s.now });
+  try {
+    const company = (await side.api.post("/api/companies", { name: "Rastgele" })).data.company.id;
+    const p = islemler(side.api, company);
+    const O = [];
+    for (let i = 0; i < cariler.length; i += 1) O.push({ C: await p.cari(`Cari ${i}`), f: [], yol: [], oku: {} });
+    const liste = async (o, side2) => (await p.secici(o.C, side2)).map(row => ({ ...row, ad: `${sade(row.no)} ${row.kalan / 100}` })).sort((a, b) => (a.ad < b.ad ? -1 : 1));
+    const oku = async ad => {
+      await p.mutabakat(ad);
+      for (const o of O) {
+        const { headers, rows } = await p.rapor("acik-faturalar", `account=${o.C}`);
+        const sutun = ["Fatura Tarihi", "Taraf", "Kalan"].map(x => headers.indexOf(x));
+        const { bakiye, gecikmis, kart } = await p.oku(o.C);
+        o.oku[ad] = [bakiye, gecikmis, kart, rows.map(row => sutun.map(i => row[i]).join(" ")).sort(), (await liste(o, "sale")).map(row => row.ad), (await liste(o, "purchase")).map(row => row.ad)];
+      }
+    };
+    const yap = async (o, adim, a) => {
+      if (a.tur === "belge") o.f[a.sira] = await p.fatura(o.C, a.gun, a.tutar / 50, { rest: "open" }, { kind: a.kind, fiyat: 50, vade: a.vade });
+      else if (a.tur === "iade") return p.iade(o.C, o.f[a.sira], a.gun, a.adet).then(() => "ok", error => `ret ${/: (\d{3})/.exec(error.message)?.[1]}`);
+      else if (a.tur === "kayit") await p.kayit(o.C, a.kind, a.tutar, a.gun);
+      else if (a.tur === "bagli") {
+        const adaylar = await liste(o, a.kind === "in" ? "sale" : "purchase");
+        if (!adaylar.length) return "liste boş";
+        const hedef = adaylar[a.r % adaylar.length];
+        await p.kayit(o.C, a.kind, Math.max(1, Math.round((hedef.kalan / 100) * a.pay)), a.gun, { invoiceId: hedef.id });
+        say.yapilan += 1;
+        return hedef.ad;
+      } else {
+        const iki = { sale: await liste(o, "sale"), purchase: await liste(o, "purchase") };
+        const benim = adim.filter(b => b.tur === "belge" && o.f[b.sira] && b.gun.slice(0, 4) === a.gun.slice(0, 4))
+          .map(b => ({ f: o.f[b.sira], satir: iki[b.kind].find(row => row.id === o.f[b.sira].id), karsi: iki[b.kind === "sale" ? "purchase" : "sale"] })).filter(b => b.satir && b.karsi.length);
+        if (!benim.length) return "yok";
+        const bu = benim[a.r % benim.length];
+        const hedef = bu.karsi[a.q % bu.karsi.length];
+        const tutar = Math.max(1, Math.round((Math.min(bu.satir.kalan, hedef.kalan) / 100) * a.pay));
+        await p.mahsup(bu.f.id, hedef.id.startsWith("devir-") ? "entry" : "invoice", hedef.id, tutar, a.gun);
+        say.mahsup += 1;
+        return `${bu.satir.ad} × ${hedef.ad} ← ${tutar}`;
+      }
+      return "ok";
+    };
+    const gunler = [...new Set([...cariler.flat().map(a => a.gun), "2027-01-05", ...OKUMA])].sort();
+    for (const gun of gunler) {
+      s.gun(gun);
+      if (gun.endsWith("-01-05")) {
+        const yil = String(Number(gun.slice(0, 4)) - 1);
+        if (devirli) {
+          await devret(side.api, company, `${yil}-12-31`);
+          for (const [i, o] of O.entries()) for (const a of cariler[i]) if (a.tur === "belge" && a.gun.startsWith(yil) && o.f[a.sira]) o.f[a.sira].arsiv = `arsiv:${yil}:${o.f[a.sira].id}`;
+        } else await p.kilit(`${yil}-12-31`);
+      }
+      for (const [i, adim] of cariler.entries()) for (const a of adim) if (a.gun === gun) O[i].yol.push(`${gun} ${a.tur} ${a.kind || ""} ${a.tutar || a.adet || ""} ${await yap(O[i], adim, a)}`);
+      if (OKUMA.includes(gun)) await oku(gun);
+    }
+    return O.map(({ yol, oku: okunan }) => ({ yol, okunan }));
+  } finally {
+    await side.server.close();
+  }
+}
+/** Dönüş: { fark: [ayrılan carinin adımları ve iki okuması], say: devirli dosyada yapılan bağlı kayıt ve mahsup }. */
+export async function rastgeleIkiz({ tohum, adet }) {
+  const R = rastgele(tohum);
+  const cariler = Array.from({ length: adet }, () => adimlar(R).sort((a, b) => (a.gun < b.gun ? -1 : a.gun > b.gun ? 1 : 0)));
+  const ikiz = await yurut(cariler, false, { yapilan: 0, mahsup: 0 });
+  const say = { yapilan: 0, mahsup: 0 };
+  const devirli = await yurut(cariler, true, say);
+  const fark = [];
+  for (let i = 0; i < adet; i += 1) if (JSON.stringify(ikiz[i]) !== JSON.stringify(devirli[i])) fark.push({ cari: i, ikiz: ikiz[i], devirli: devirli[i] });
+  return { fark, say };
+}

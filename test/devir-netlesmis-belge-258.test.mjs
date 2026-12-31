@@ -1,0 +1,157 @@
+// 2.5.8 (A24, ET-47; S-258-13 = A, S-KD3-3 = a: devirli = devirsiz) — geçen yılın belgesi yeni yılda seçilir.
+//   A24    31.12'de karşı belgeyle netleşmiş açık fatura (devir satırı yazılmamış) Kapatılacak Fatura'da, çekte ve Mahsup Et'te seçilir; kalemi seçildiği işlemde 0,00 TL ile yazılır.
+//   ET-47  Mahsup Et'te geçen yılın faturası numarasıyla ve belge günüyle; geçen yılın Alacak / Borç Yaz'ı mahsupları düşülmüş tam tutarıyla.
+// İkiz: aynı işler devredilmemiş, 31.12 KİLİTLİ dosyada (kilitsiz ikizde Mahsup Et'in Gecikmiş'i başkadır — S-K4B2-4 = A).
+// "Nasıl bozulur?": tutar eksik / fazla · çek, karşılıksız çek · silinip geri yüklenir · mahsup kaldırılır · aynı anda iki istek · istek reddedilir · ay kilitlenir · bağ devirden önce ve sonra aynı faturaya
+//   · Devri Yenile (iki kez) · bütün cariler netleşmiş · taksitli fatura seçilmez · iki mahsup üst üste · tohumlu rastgele ikiz (iki yıl).
+// ESKİ KODDA KIRMIZI: seçici boş; mahsupta Alacak Yaz 600 yerine 200; ad "Borç Yaz".
+// DERS 59 — hangi yanlış kod bu testi geçerdi? Yalnız listeye ekleyen → bağ 404; kalemi 0 yerine tutarıyla yazan → bakiye; satırı işlem dışında yazan → reddedilen istekten sonra satır 0; satırı 01.01'e yazan →
+//   KILIT (Mutabakat kapanmış dönem); Alacak Yaz'ın mahsubunu düşmeyen → AY3'ün ikinci adayı 350; Mutabakat'ı yalnız devir satırından tanıyan → "bütün cariler netleşmiş".
+import assert from "node:assert/strict";
+import { before, describe, it } from "node:test";
+import { bitir, yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
+import { at } from "./fixtures/devir-d4b2-ortak.mjs";
+import { alis, borcYaz, cek, devret, elle, fatura, faturaya, g, karsiliksiz, kos, odeme, sorgu, tahsilat, taksitliFatura } from "./fixtures/ikiz-255-ortak.mjs";
+import { rastgeleIkiz } from "./fixtures/devir-rastgele-bag-258.mjs";
+
+const alacakYaz = (gun, tutar) => elle(gun, async (p, o) => { o.e = (await p.kayit(o.C, "credit", tutar, g(gun))).entryId; });
+const bagla = (gun, sira, tutar) => faturaya(gun, sira, tutar);
+const adaylar = async (p, f) => { const d = await p.ok("Mahsup Et", p.api.get(p.w(`invoices/${f.id}/offsets`))); return [...d.invoices.map(x => ({ ad: `${x.kindLabel} ${x.displayNo}`, gun: x.issueDate, kalan: x.shownOpen, tur: "invoice", id: x.id })), ...d.entries.map(x => ({ ad: x.label, gun: x.date, kalan: x.left, not: x.note, tur: "entry", id: x.id }))]; };
+/** Yeni yılın sira'ncı faturasını tek adayla mahsup et; aday (ad, gün, kalan) kaydedilir. */
+const mahsup = (gun, sira, tutar) => elle(gun, async (p, o) => {
+  const liste = await adaylar(p, o.f[sira]);
+  (o.aday ||= []).push(liste.map(({ ad, gun: tarih, kalan }) => [ad, tarih, kalan]));
+  assert.ok(liste.length, `${o.ad}: Mahsup Et'te aday yok`);
+  await p.mahsup(o.f[sira].id, liste[0].tur, liste[0].id, tutar, g(gun));
+});
+const ikili = [fatura("05.12", 400, "20.12"), alis("10.12", 400, "20.12")];
+const cop = async (p, kimlik) => (await p.ok("Silinenler", p.api.get(at("/api/admin/trash", p.company)))).find(row => row.ref === kimlik).id;
+const geriAl = async (p, kimlik) => p.ok("geri yükle", p.api.post(at("/api/admin/trash/restore", p.company), { id: await cop(p, kimlik), force: true }));
+const bagliKayit = async (p, o) => (await p.ok("cari", p.api.get(p.w(`accounts/${o.C}`)))).entries.find(row => row.note.startsWith("bağlı")).id;
+
+// beklenen: 20.02.2027'de açık belgeler (taraf ve Kalan), bakiye, gecikmiş (TL). Elle yazıldı.
+const HUCRELER = {
+  A: { ad: "netleşmiş satışa 400 tahsilat", adim: [...ikili, bagla("11.01", 0, 400)], bakiye: -400, gecikmis: 0, acik: ["alış 400"] },
+  C: { ad: "satış 4.000, alış 1.500; Ocak satışı 2.000 alışla mahsup", adim: [fatura("05.12", 4000, "20.12"), alis("10.12", 1500, "20.12"), fatura("09.01", 2000, "20.04"), mahsup("11.01", 2, 1500)], bakiye: 4500, gecikmis: 4000, acik: ["satış 4000", "satış 500"] },
+  F: { ad: "satış 400 ve 600, alış 1.000; 600'lük fatura ödenir", adim: [fatura("05.12", 400, "20.12"), fatura("06.12", 600, "21.12"), alis("10.12", 1000, "20.12"), bagla("11.01", 1, 600)], bakiye: -600, gecikmis: 0, acik: ["alış 1000", "satış 400"] },
+  EKSIK: { ad: "eksik tahsilat 150", adim: [...ikili, bagla("11.01", 0, 150)], bakiye: -150, gecikmis: 0, acik: ["alış 400", "satış 250"] },
+  FAZLA: { ad: "fazla tahsilat 1.000", adim: [...ikili, bagla("11.01", 0, 1000)], bakiye: -1000, gecikmis: 0, acik: ["alış 400"] },
+  ALIS: { ad: "netleşmiş alışa 400 ödeme", adim: [...ikili, elle("11.01", async (p, o) => p.kayit(o.C, "out", 400, "2027-01-11", { invoiceId: (await p.secici(o.C, "purchase"))[0].id }))], bakiye: 400, gecikmis: 400, acik: ["satış 400"] },
+  CEK: { ad: "alınan çek satışa bağlı", adim: [...ikili, elle("11.01", async (p, o) => cek("11.01", 400, "01.04", { invoiceId: (await p.secici(o.C))[0].id })[1](p, o))], bakiye: -400, gecikmis: 0, acik: ["alış 400"] },
+  KARSILIKSIZ: { ad: "bağlı çek karşılıksız döner", adim: [...ikili, elle("11.01", async (p, o) => cek("11.01", 400, "12.01", { invoiceId: (await p.secici(o.C))[0].id })[1](p, o)), karsiliksiz("14.01", 0)], bakiye: 0, gecikmis: 0, acik: ["alış 400", "satış 400"] },
+  SILGERI: { ad: "bağlı tahsilat silinir, geri yüklenir", adim: [...ikili, bagla("11.01", 0, 400), elle("12.01", async (p, o) => { const id = await bagliKayit(p, o); await p.ok("sil", p.api.del(p.w(`accounts/${o.C}/entries/${id}`))); assert.equal((await p.secici(o.C)).length, 1); await geriAl(p, id); })], bakiye: -400, gecikmis: 0, acik: ["alış 400"] },
+  DUZELT: { ad: "bağsız tahsilat sonradan bağlanır", adim: [...ikili, tahsilat("11.01", 400), elle("12.01", async (p, o) => { const { entries } = await p.ok("cari", p.api.get(p.w(`accounts/${o.C}`))); const kayit = entries.find(row => row.kind === "in"); const hedef = (await p.secici(o.C))[0]; if (hedef) await p.ok("düzelt", p.api.put(p.w(`accounts/${o.C}/entries/${kayit.id}`), { kind: "in", amount: "150", date: "2027-01-11", note: kayit.note, method: "cash", invoiceId: hedef.id, cashForce: true, similarOk: true })); })], bakiye: -400, gecikmis: 0, acik: ["alış 400"] },
+  KALDIR: { ad: "mahsup yapılır, kaldırılır", adim: [...ikili, fatura("09.01", 1000, "20.04"), mahsup("11.01", 2, 400), elle("12.01", async (p, o) => { const { offsets } = await p.ok("mahsuplar", p.api.get(p.w(`invoices/${o.f[2].id}/offsets`))); await p.ok("kaldır", p.api.del(p.w(`invoices/${o.f[2].id}/offsets/${offsets[0].id}`))); })], bakiye: 1000, gecikmis: 0, acik: ["alış 400", "satış 1000", "satış 400"] },
+  ONCEBAG: { ad: "aynı faturaya devirden önce ve sonra tahsilat", adim: [...ikili, [g("03.01"), async (p, o) => p.kayit(o.C, "in", 100, "2027-01-03", { invoiceId: o.f[0].id, note: "ilk" }), { once: true }], bagla("11.01", 0, 200)], bakiye: -300, gecikmis: 0, acik: ["alış 400", "satış 100"] },
+  AY: { ad: "satış 400, Alacak Yaz 600; Ocak satışı 900 Alacak Yaz'la mahsup", adim: [fatura("05.12", 400, "20.12"), alacakYaz("10.12", 600), fatura("09.01", 900, "20.04"), mahsup("11.01", 1, 600)], bakiye: 700, gecikmis: 400, acik: ["satış 300", "satış 400"], aday: [[["Alacak Yaz", 600]]] },
+  AY2: { ad: "satış 600 Alacak Yaz'ın tamamını almış", adim: [fatura("05.12", 600, "20.12"), alacakYaz("10.12", 600), fatura("09.01", 900, "20.04"), mahsup("11.01", 1, 600)], bakiye: 900, gecikmis: 600, acik: ["satış 300", "satış 600"], aday: [[["Alacak Yaz", 600]]] },
+  AY3: { ad: "aynı Alacak Yaz iki kez mahsup edilir", adim: [fatura("05.12", 600, "20.12"), alacakYaz("10.12", 600), fatura("09.01", 900, "20.04"), mahsup("11.01", 1, 250), tahsilat("14.01", 300), mahsup("16.01", 1, 350)], bakiye: 600, gecikmis: 300, acik: ["satış 300", "satış 300"], aday: [[["Alacak Yaz", 600]], [["Alacak Yaz", 350]]] },
+  BY: { ad: "alış 400, Borç Yaz 600; Ocak alışı 900 Borç Yaz'la mahsup", adim: [alis("05.12", 400, "20.12"), borcYaz("10.12", 600), alis("09.01", 900, "20.04"), mahsup("11.01", 1, 600), odeme("15.01", 100)], bakiye: -600, gecikmis: 0, acik: ["alış 300", "alış 300"], aday: [[["Borç Yaz", 600]]] },
+};
+const EKRAN = ["bakiye", "gecikmis", "geciken", "liste", "kartlar", "alacak-yaslandirma"];
+const acikListe = async (p, C) => {
+  const { headers, rows } = await p.rapor("acik-faturalar", `account=${C}`);
+  const [taraf, kalan] = ["Taraf", "Kalan"].map(ad => headers.indexOf(ad));
+  return rows.map(row => `${/Satış\)/.test(row[taraf]) ? "satış" : "alış"} ${row[kalan].replace(/\./g, "").replace(/,00 TL$/, "")}`).sort();
+};
+const satirlar = (dosya, C) => sorgu(dosya, "SELECT id, amount, date FROM account_entries WHERE account_id = ? AND id LIKE 'devir-%-kalem-%'", C);
+
+describe("2.5.8 — geçen yılın netleşmiş belgesi yeni yılda seçilir (devirli = 31.12 kilitli devirsiz)", () => {
+  const sonuc = {};
+  const oku = async (p, O) => Object.fromEntries(await Promise.all(Object.entries(O).map(async ([no, o]) => {
+    const { bakiye, gecikmis } = await p.oku(o.C);
+    const secici = async side => (await p.secici(o.C, side)).map(row => [row.no, row.kalan]).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(row => row[1]);
+    return [no, { bakiye: bakiye / 100, gecikmis: Number(gecikmis.split("/")[0]) / 100, acik: await acikListe(p, o.C), satis: await secici("sale"), alis: await secici("purchase") }];
+  })));
+  before(async () => {
+    for (const devirli of [false, true]) {
+      sonuc[devirli ? "devirli" : "ikiz"] = await kos({ devirli, hucreler: HUCRELER, okumalar: ["2027-01-20", "2027-02-20"], sonra: async ({ p, O, side, company, dosya }) => {
+        const ek = { son: await oku(p, O), aday: Object.fromEntries(Object.entries(O).map(([no, o]) => [no, o.aday || []])), no: Object.fromEntries(Object.entries(O).map(([no, o]) => [no, o.f.map(f => f.no)])) };
+        if (!devirli) return ek;
+        ek.satir = satirlar(dosya, O.A.C);
+        ek.yenile = [];
+        for (let tur = 0; tur < 2; tur += 1) {
+          const son = await bitir(side.api, await yenileBaslat(side.api, company));
+          assert.equal(son.state, "done", `Devri Yenile ${tur + 1}: ${JSON.stringify(son.nedenler || son).slice(0, 900)}`);
+          ek.yenile.push(await oku(p, O));
+          await p.mutabakat(`Devri Yenile ${tur + 1}`);
+        }
+        ek.sahipsiz = [["account_entries", "invoice_id"], ["cheque_events", "invoice_id"], ["invoice_offsets", "counter_id"]].flatMap(([tablo, alan]) => sorgu(dosya, `SELECT '${tablo}' AS tablo, ${alan} AS hedef FROM ${tablo} WHERE ${alan} LIKE 'devir-%' AND ${alan} NOT IN (SELECT id FROM account_entries)`));
+        // Devri Yenile'den sonra da mahsup edilmiş Alacak Yaz yeniden sunulmaz.
+        ek.kalanAday = (await adaylar(p, O.AY3.f[1])).map(row => [row.ad, row.kalan]);
+        return ek;
+      } });
+    }
+  }, { timeout: 600_000 });
+
+  for (const [no, h] of Object.entries(HUCRELER)) {
+    it(`(${no}) ${h.ad}`, () => {
+      const [ikiz, devirli] = [sonuc.ikiz, sonuc.devirli];
+      for (const [ad, r] of [["ikiz", ikiz.ek.son], ["devirli", devirli.ek.son], ["Devri Yenile", devirli.ek.yenile[0]], ["ikinci Devri Yenile", devirli.ek.yenile[1]]]) {
+        assert.deepEqual({ bakiye: r[no].bakiye, gecikmis: r[no].gecikmis, acik: r[no].acik }, { bakiye: h.bakiye, gecikmis: h.gecikmis, acik: h.acik }, ad);
+        assert.deepEqual([r[no].satis, r[no].alis], [ikiz.ek.son[no].satis, ikiz.ek.son[no].alis], `${ad}: Kapatılacak Fatura listesi`);
+      }
+      for (const gun of ["2027-01-20", "2027-02-20"]) for (const alan of EKRAN) assert.deepEqual(devirli[gun][no][alan], ikiz[gun][no][alan], `${gun} ${alan}`);
+      if (h.aday) for (const r of [ikiz, devirli]) assert.deepEqual(r.ek.aday[no].map(liste => liste.map(([ad, , kalan]) => [ad, kalan])), h.aday, "Mahsup Et adayları");
+    });
+  }
+  it("seçilen belgenin kalemi tek satır ve 0,00 TL; sahipsiz bağ yok; bitmiş Alacak Yaz yeniden sunulmaz", () => {
+    assert.deepEqual(sonuc.devirli.ek.satir.map(row => [row.amount, row.date]), [[0, "2027-01-01"]]);
+    assert.deepEqual(sonuc.devirli.ek.sahipsiz, []);
+    assert.deepEqual(sonuc.devirli.ek.kalanAday, []);
+  });
+  it("Mahsup Et'te geçen yılın faturası devirsizdeki gibi: türü, numarası, belge günü", () => {
+    for (const no of ["C", "KALDIR"]) {
+      assert.deepEqual(sonuc.devirli.ek.aday[no].map(liste => liste.map(([ad, gun, kalan]) => [ad.replace(/\S+$/, ""), gun, kalan])), sonuc.ikiz.ek.aday[no].map(liste => liste.map(([ad, gun, kalan]) => [ad.replace(/\S+$/, ""), gun, kalan])));
+      assert.equal(sonuc.devirli.ek.aday[no][0][0][0], `Alış Faturası ${sonuc.devirli.ek.no[no][1]}`);
+      assert.equal(sonuc.devirli.ek.aday[no][0][0][1], "2026-12-10");
+    }
+    assert.equal(sonuc.devirli.ek.aday.AY[0][0][1], "2026-12-10", "Alacak Yaz hareket günüyle");
+  });
+});
+
+describe("2.5.8 — kalem seçildiği işlemde yazılır", () => {
+  it("ret satır bırakmaz; aynı anda iki istek tek satır; taksitli ve kapanmış fatura; kilitli ay; bütün cariler netleşmişken Devri Yenile", { timeout: 300_000 }, async () => {
+    const HUCRE = { RET: { adim: ikili }, IKI: { adim: ikili }, KILIT: { adim: ikili }, KMAHSUP: { adim: ikili }, TAKSIT: { adim: [taksitliFatura("05.12", 400, 2, "20.12"), alis("10.12", 400, "20.12")] } };
+    await kos({ devirli: true, hucreler: HUCRE, okumalar: ["2027-01-20"], raporlu: false, sonra: async ({ p, O, side, company, dosya, s }) => {
+      const yaz = (o, ek) => p.api.post(p.w(`accounts/${o.C}/entries`), { kind: "in", amount: "400", date: "2027-01-20", note: "bağlı", method: "cash", similarOk: true, cashForce: true, ...ek });
+      const hedef = async o => (await p.secici(o.C))[0]?.id;
+      assert.equal(sorgu(dosya, "SELECT COUNT(*) AS n FROM account_entries WHERE devir_run <> ''")[0].n, 0, "ön koşul: hiç devir satırı yok");
+      const ret = await yaz(O.RET, { method: "bank", bankAccountId: "yok", invoiceId: await hedef(O.RET) });
+      assert.ok(ret.status >= 400, `ret beklenir: ${ret.status}`);
+      assert.equal((await yaz(O.RET, { kind: "out", invoiceId: await hedef(O.RET) })).status, 409, "yön");
+      assert.equal((await yaz(O.RET, { invoiceId: await hedef(O.IKI) })).status, 404, "başka carinin faturası");
+      assert.deepEqual(satirlar(dosya, O.RET.C), []);
+      const id = await hedef(O.IKI);
+      assert.deepEqual((await Promise.all([yaz(O.IKI, { amount: "150", invoiceId: id }), yaz(O.IKI, { amount: "250", invoiceId: id })])).map(r => r.status), [200, 200]);
+      assert.deepEqual(satirlar(dosya, O.IKI.C).map(row => row.amount), [0]);
+      const taksitli = await yaz(O.TAKSIT, { invoiceId: `devir-2026-kalem-inv:${O.TAKSIT.f[0].id}` });
+      assert.equal(await hedef(O.TAKSIT), undefined, "taksitli fatura listede yok");
+      assert.equal(taksitli.status, 409);
+      assert.match(taksitli.error, /taksitli/);
+      // Ocak kilitli: satır kilitli döneme girmez, Mutabakat yeşil kalır.
+      s.gun("2027-02-05");
+      const yeni = await p.fatura(O.KMAHSUP.C, "2027-02-05", 1, { rest: "open" }, { fiyat: 1000, vade: "2027-04-20" });
+      await p.kilit("2027-01-31");
+      await p.ok("kilitli ayda bağlı tahsilat", yaz(O.KILIT, { date: "2027-02-05", invoiceId: await hedef(O.KILIT) }));
+      const [aday] = await adaylar(p, yeni);
+      await p.mahsup(yeni.id, aday.tur, aday.id, 400, "2027-02-05");
+      for (const no of ["KILIT", "KMAHSUP"]) assert.deepEqual(satirlar(dosya, O[no].C).map(row => [row.amount, row.date]), [[0, "2027-02-01"]], no);
+      await p.mutabakat("Ocak kilitli");
+      const once = await Promise.all(Object.values(O).map(o => acikListe(p, o.C)));
+      assert.deepEqual(once.slice(1, 4), [["alış 400"], ["alış 400"], ["satış 400", "satış 600"]]);
+      const son = await bitir(side.api, await yenileBaslat(side.api, company));
+      assert.equal(son.state, "done", JSON.stringify(son.nedenler || son).slice(0, 900));
+      assert.deepEqual(await Promise.all(Object.values(O).map(o => acikListe(p, o.C))), once, "Devri Yenile sayıları değiştirmez");
+      await p.mutabakat("Devri Yenile");
+    } });
+  });
+});
+
+describe("2.5.8 — tohumlu rastgele ikiz: iki yıl, listeden bağlı tahsilat / ödeme / Mahsup Et", () => {
+  for (const tohum of [21, 22]) it(`tohum ${tohum}: 30 caride her adım ve her sayı aynı`, { timeout: 400_000 }, async () => {
+    const { fark, say } = await rastgeleIkiz({ tohum, adet: 30 });
+    assert.ok(say.yapilan >= 8 && say.mahsup >= 5, `yeterli bağ: ${JSON.stringify(say)}`);
+    assert.deepEqual(fark, []);
+  });
+});
