@@ -110,6 +110,8 @@ describe("2.5.8 — planlı banka işleminin tahmini, bankanın çektiği tutard
       assert.deepEqual(zil.map(item => [item.direction, item.amount, item.label]), beklenen, "zil / Tahsilat Takvimi");
       assert.equal(new Set(zil.map(item => item.id)).size, zil.length, "zilde kalem kimlikleri ayrı");
       assert.ok(zil.every(item => item.bankPlanId === plan.id), "her kalem planı açar");
+      // Ücret alıcıdan değil gönderen hesaptan çıkar.
+      assert.deepEqual(zil.filter(item => item.direction).map(item => item.person), kalemler.filter(([yon]) => yon).map(() => "Ziraat Bankası · Vadesiz"), "kalemin hesabı");
       const vade = await must("vade takip", api.get(`${W}/overview/vade-takip?preset=open&sources=bank`));
       assert.deepEqual(vade.rows.map(row => [row.direction, row.amount, row.label]).sort(), [...beklenen].sort(), "Vade Takip");
       const akis = (await must("nakit akış", api.get(`${W}/overview/nakit-akisi?preset=next90&table=0`))).rows.filter(row => /^Planlı /.test(row.label));

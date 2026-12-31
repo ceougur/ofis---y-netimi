@@ -53,10 +53,11 @@ try {
     await o.page.fill(`${MODAL} input[name="adet"]`, "205");
     await o.page.click(`${MODAL} form [type="submit"]`);
     const yazi = await bildirim("işlem yarıda kaldı");
-    ok(yazi.startsWith("200 belge silindi (Silinenler'den geri alınabilir); işlem yarıda kaldı, kalan 5 belge seçili bırakıldı: "), `ne kadarının silindiği yazılır: ${yazi}`);
+    ok(yazi.startsWith("200 belge silindi (Silinenler'den geri alınabilir); işlem yarıda kaldı, 5 belgenin sonucu alınamadı, işlenmeyenler seçili bırakıldı: "), `ne kadarının silindiği yazılır: ${yazi}`);
     await shot("2-yarida");
     esit(satirlar().length, 5, "kalan belge");
     await o.page.waitForFunction(() => /\(5\)/.test(document.querySelector('[data-act="bulk-delete"]')?.textContent || ""), null, { timeout: 20000 });
+    esit(await o.page.$$eval("[data-sel]:checked", kutular => kutular.length), 5, "listede işaretli satır");
     await o.page.click('[data-act="bulk-delete"]');
     await o.page.fill(`${MODAL} input[name="adet"]`, "5");
     await o.page.click(`${MODAL} form [type="submit"]`);

@@ -1,5 +1,6 @@
 // 2.5.8 (S-258-42; 1-k1.92 = ET-49): 200'den çok belge seçilince hepsi işlenir. Ekranın kendi kodu (hof-invoices.js bulkIssue … bulkOutcome) gerçek sunucuya karşı, tarayıcısız koşar.
-// ESKİ KODDA (v2.5.7) KIRMIZI: 205 taslaktan yalnız 200'ü işlenir, kalan 5 söylenmez; 201 kimlikli istek 200 döner.
+// ESKİ KODDA (v2.5.7) KIRMIZI: 205 taslaktan yalnız 200'ü işlenir, kalan 5 söylenmez; 201 kimlikli istek 200 döner. Yarıda kalınca seçili kalması gereken belge 200 satırla yenilenen listede
+// yoktur (0 ≠ 5), düğmeler onu görmez.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { after, before, describe, it } from "node:test";
@@ -14,10 +15,16 @@ describe("2.5.8 — toplu işlemde 200'den çok belge", () => {
   let server;
   let admin;
   let cari;
-  before(async () => {
+  const ofis = async () => {
     ({ server, api: admin } = await boot({ now: SIMDI }));
     cari = (await must("cari", admin.post(`${W}/accounts`, { name: "Işıl Çiçekçilik", type: "customer" }))).id;
-  });
+  };
+  /** Fiş numarası geri tarihe verilmez: yeni bir 200'lük kaydetme boş dosyada başlar. */
+  const yeniOfis = async () => {
+    await server.close();
+    await ofis();
+  };
+  before(ofis);
   after(() => server.close());
 
   // Yazım sırası tarih sırasından farklı: taslaklar karışık günlerle girilir (seri numarası tarih sırasında verilmeli).
@@ -27,14 +34,22 @@ describe("2.5.8 — toplu işlemde 200'den çok belge", () => {
     return out;
   }
   const satirlar = ids => server.app.store.all("SELECT id, status, issue_date AS gun, issue_time AS saat, created_at AS yazim, seq FROM invoices WHERE id IN (SELECT value FROM json_each(?))", JSON.stringify(ids));
-  /** Ekran: listedeki ids seçili. araya(n, url, body): n'inci istekten önce çalışır; hata atarsa istek gitmez. */
-  async function ekran(ids, { araya = null, onayla = true } = {}) {
+  const eskidenYeniye = rows => [...rows].sort((a, b) => `${a.gun} ${a.saat} ${a.yazim}`.localeCompare(`${b.gun} ${b.saat} ${b.yazim}`));
+  const koptu = () => Object.assign(new Error("Sunucuya ulaşılamadı. Ağ bağlantısını kontrol edin."), { status: 0 });
+  /** Ekran: listedeki ids seçili; listeyi ekranın kendi loadList'i yükler, Daha Fazla Göster'e sonuna kadar basılır. araya(n, url, body): n'inci
+   *  toplu istekten önce çalışır; hata atarsa istek gitmez. sonra(n, yanıt): istek işlendikten sonra; hata atarsa yanıt kaybolur. kayit.agYok: liste de alınamaz. */
+  async function ekran(ids, { araya = null, sonra = null, onayla = true, tab = "all" } = {}) {
     const src = readFileSync(new URL("../client/assets/hof-invoices.js", import.meta.url), "utf8");
-    const bas = src.indexOf("  async function bulkIssue() {");
-    const kod = src.slice(bas, src.indexOf("  // Gözden geçirme 2.4.3 (S2): Gönderilecekler'in tamamı", bas));
-    const liste = (await must("liste", admin.get(`${W}/invoices?limit=5000`))).invoices;
-    const kayit = { istek: [], ileti: [], soru: 0, pencere: null };
-    const view = { list: { invoices: liste }, selected: new Set(ids) };
+    const core = readFileSync(new URL("../client/assets/hof-core.js", import.meta.url), "utf8");
+    const parca = (bas, son) => {
+      const at = src.indexOf(bas);
+      const end = src.indexOf(son, at);
+      assert.ok(at > 0 && end > at, `kaynakta yok: ${bas}`);
+      return src.slice(at, end);
+    };
+    const kod = [parca("  const listParams = (extra = {}) =>", "  const statusPill = doc =>"), parca("  const selectedBy = status =>", "  const emptyText = () =>"), parca("  async function bulkIssue() {", "  // Gözden geçirme 2.4.3 (S2): Gönderilecekler'in tamamı")].join("\n");
+    const kayit = { istek: [], liste: [], ileti: [], soru: 0, pencere: null, yuk: null, agYok: false };
+    const view = { mode: "list", tab, q: "", from: "", to: "", pay: "", profile: "", account: null, list: null, selected: new Set() };
     const meta = (await must("meta", admin.get(`${W}/invoices/meta`)));
     const isReturn = kind => Boolean(meta.kinds?.[kind]?.return);
     const HOF = {
@@ -44,19 +59,40 @@ describe("2.5.8 — toplu işlemde 200'den çok belge", () => {
       toastError: error => kayit.ileti.push(`HATA ${error.message}`),
       emit: () => {},
       formModal: options => { kayit.pencere = options; },
-      api: async (url, { body }) => {
-        await araya?.(kayit.istek.length, url, body);
+      api: async (url, { method = "GET", body } = {}) => {
+        if (method === "GET") {
+          if (kayit.agYok) throw koptu();
+          kayit.liste.push(Object.fromEntries(new URL(url, "http://x").searchParams));
+          return must("liste", admin.get(url));
+        }
+        const sira = kayit.istek.length;
+        await araya?.(sira, url, body);
         kayit.istek.push(JSON.parse(JSON.stringify(body)));
         const res = await admin.post(url, body);
         if (res.status !== 200) throw Object.assign(new Error(res.data?.error || res.error), { status: res.status, data: res.data });
-        return res.data;
+        return (await sonra?.(sira, res.data)) || res.data;
       },
     };
-    const api = vm.runInNewContext(`${kod}; ({ bulkIssue, bulkDelete, bulkCancel, bulkWithNegative, bulkOutcome })`, {
-      HOF, view, meta, isReturn, edoc: () => false, money: value => String(value), docTitle: doc => doc.displayNo, posOutcomeField: () => ({}), posOutcomeOf: () => "refunded", loadList: () => {},
-      selectedBy: status => view.list.invoices.filter(doc => view.selected.has(doc.id) && doc.status === status),
+    const kapi = core.indexOf("HOF.listGate = () => {");
+    vm.runInNewContext(core.slice(kapi, core.indexOf("HOF.listPending =", kapi)), { HOF });
+    const yinele = HOF.listRetry;
+    HOF.listRetry = load => (kayit.yuk = yinele(load));
+    const api = vm.runInNewContext(`${kod}; ({ bulkIssue, bulkDelete, bulkCancel, bulkWithNegative, bulkOutcome, loadList, selectedBy })`, {
+      HOF, view, meta, isReturn, URLSearchParams, lists: HOF.listGate(), renderList: () => {}, edoc: () => false, money: value => String(value), docTitle: doc => doc.displayNo, posOutcomeField: () => ({}), posOutcomeOf: () => "refunded",
     });
-    return { ...api, view, kayit, gonder: data => kayit.pencere.onSubmit(data, { close: () => {} }) };
+    await api.loadList();
+    while (view.list.hasMore) await api.loadList(true);
+    for (const id of ids) view.selected.add(id);
+    kayit.liste.length = 0;
+    return {
+      ...api, view, kayit,
+      gonder: data => kayit.pencere.onSubmit(data, { close: () => {} }),
+      /** Yenilenen ekran: [seçim çubuğundaki sayı, listede görünen seçili, Seçilenleri Kaydet (n), Seçilenleri İptal Et (n)]. */
+      ekranda: async () => {
+        await kayit.yuk;
+        return [view.selected.size, view.list.invoices.filter(doc => view.selected.has(doc.id)).length, api.selectedBy("draft").length, api.selectedBy("issued").length];
+      },
+    };
   }
 
   it("sunucu 200'den fazlasını kesmez, 400 ile söyler; hiçbir belgeye dokunmaz; yinelenen kimlik fazla sayılmaz", async () => {
@@ -137,11 +173,11 @@ describe("2.5.8 — toplu işlemde 200'den çok belge", () => {
   it("ikinci parçada bağlantı koparsa kaç belgenin işlendiği tek cümlede; kalanlar seçili", async () => {
     const ids = await taslaklar(204, 1500);
     const kes = async sira => {
-      if (sira === 1) throw new Error("Sunucuya ulaşılamadı. Ağ bağlantısını kontrol edin.");
+      if (sira === 1) throw koptu();
     };
     const kaydet = await ekran(ids, { araya: kes });
     await kaydet.bulkIssue();
-    assert.deepEqual(kaydet.kayit.ileti, ["200 belge kaydedildi; işlem yarıda kaldı, kalan 4 belge seçili bırakıldı: Sunucuya ulaşılamadı. Ağ bağlantısını kontrol edin."]);
+    assert.deepEqual(kaydet.kayit.ileti, ["200 belge kaydedildi; işlem yarıda kaldı, 4 belgenin sonucu alınamadı, işlenmeyenler seçili bırakıldı: Sunucuya ulaşılamadı. Ağ bağlantısını kontrol edin."]);
     const kalan = satirlar(ids).filter(row => row.status === "draft").map(row => row.id);
     assert.deepEqual([...kaydet.view.selected].sort(), kalan.sort());
     assert.equal(kalan.length, 4);
@@ -156,6 +192,7 @@ describe("2.5.8 — toplu işlemde 200'den çok belge", () => {
 
     // İptal de aynı yoldan: yeni tarihli önce, 200 + 4.
     const iptal = await ekran(ids);
+    iptal.view.list.invoices.reverse(); // liste zaten yeni tarihli önce gelir; sırayı ekranın kendisi kurmalı
     await iptal.bulkCancel();
     await iptal.gonder({ reason: "Deneme" });
     assert.deepEqual(iptal.kayit.istek.map(body => body.ids.length), [200, 4]);
@@ -175,7 +212,7 @@ describe("2.5.8 — toplu işlemde 200'den çok belge", () => {
       toast: () => {},
       api: async (_, { body }) => {
         istek.push([body.ids.length, body.typedCount, body.negativeOk === true, body.batch?.id || "", body.selected]);
-        if (body.negativeOk && istek.length > 5) throw new Error("Koptu.");
+        if (body.negativeOk && istek.length > 5) throw Object.assign(new Error("Koptu."), { status: 0 });
         return { results: body.ids.map(id => (riskli.has(id) && !body.negativeOk ? { id, ok: false, code: "cash-negative", accountId: "b1", number: id, message: "eksi" } : { id, ok: true })), batch: { id: "batch-1" } };
       },
     };
@@ -196,7 +233,140 @@ describe("2.5.8 — toplu işlemde 200'den çok belge", () => {
     ]);
     // Yinelenen istek de yarıda kalırsa ilk geçişin sonucu kaybolmaz.
     e.bulkOutcome(sonuc, "silindi", "silinemedi");
-    assert.deepEqual(e.kayit.ileti, ["405 belge silindi; işlem yarıda kaldı, kalan 5 belge seçili bırakıldı: Koptu."]);
+    assert.deepEqual(e.kayit.ileti, ["405 belge silindi; işlem yarıda kaldı, 5 belgenin sonucu alınamadı, işlenmeyenler seçili bırakıldı: Koptu."]);
     assert.equal(e.view.selected.size, 5);
+  });
+
+  // "Seçili bırakıldı" denen belge ekranda da seçili olmalı: düğmeler yalnız listedekini görür, liste ise baştan 200 satır yüklenir.
+  it("iptal yarıda kalır, bağlantı listeyi de yükletmez, o arada yeni fatura girilir: kalan 5 belge listede ve düğmede durur; yeniden denenince biter", async () => {
+    await yeniOfis();
+    const ids = await taslaklar(205, 3000);
+    const kaydet = await ekran(ids);
+    await kaydet.bulkIssue();
+    const son = eskidenYeniye(satirlar(ids)).slice(0, 5).map(row => row.id);
+    const iptal = await ekran(ids, {
+      araya: async sira => {
+        if (sira !== 1 || iptal.kayit.ikinci) return;
+        iptal.kayit.agYok = true;
+        throw koptu();
+      },
+    });
+    await iptal.bulkCancel();
+    await iptal.gonder({ reason: "Deneme" });
+    assert.equal(iptal.kayit.ileti[0], "200 belge iptal edildi; işlem yarıda kaldı, 5 belgenin sonucu alınamadı, işlenmeyenler seçili bırakıldı: Sunucuya ulaşılamadı. Ağ bağlantısını kontrol edin.");
+    assert.deepEqual((await iptal.ekranda()).slice(0, 2), [5, 5], "liste alınamadı: seçim durur");
+    await must("yeni fatura", admin.post(`${W}/invoices`, { kind: "sale", accountId: cari, issueDate: gunOnce(0), lines: [{ name: "Halı", qty: 1, unitPrice: 10, vatRate: 20 }] }));
+    iptal.kayit.agYok = false;
+    for (const quiet of [true, false]) {
+      iptal.loadList(false, { quiet });
+      assert.deepEqual(await iptal.ekranda(), [5, 5, 0, 5], `bağlantı gelince (${quiet ? "arka plan" : "karttan dönüş"})`);
+    }
+    assert.deepEqual([...iptal.view.selected].sort(), [...son].sort());
+    Object.assign(iptal.kayit, { ikinci: true, ileti: [] });
+    await iptal.bulkCancel();
+    assert.equal(iptal.kayit.pencere.title, "5 Belge İptal Edilsin mi?");
+    await iptal.gonder({ reason: "Deneme" });
+    assert.deepEqual([iptal.kayit.ileti, await iptal.ekranda()], [["5 belge iptal edildi."], [0, 0, 0, 0]]);
+    assert.ok(satirlar(ids).every(row => row.status === "cancelled"));
+  });
+
+  it("kopma olmadan: iptal edilemeyen en eski 3 belge listede seçili kalır; silme kaydında seçimin sayısı yazar", async () => {
+    await yeniOfis();
+    const ids = await taslaklar(205, 4000);
+    await (await ekran(ids)).bulkIssue();
+    const iadeli = eskidenYeniye(satirlar(ids)).slice(0, 3);
+    for (const row of iadeli) {
+      const line = server.app.store.get("SELECT id FROM invoice_lines WHERE invoice_id = ?", row.id).id;
+      await must("iade", admin.post(`${W}/invoices`, { kind: "sale_return", originalId: row.id, accountId: cari, issueDate: row.gun, lines: [{ originLineId: line, qty: 1 }] }));
+    }
+    const iptal = await ekran(ids);
+    await iptal.bulkCancel();
+    await iptal.gonder({ reason: "Üç iadeli" });
+    assert.match(iptal.kayit.ileti[0], /^202 belge iptal edildi; 3 belge iptal edilemedi: /);
+    assert.deepEqual(await iptal.ekranda(), [3, 3, 0, 3]);
+    assert.deepEqual([...iptal.view.selected].sort(), iadeli.map(row => row.id).sort());
+    const { rows } = await must("geçmiş", admin.get(`/api/admin/audit?page=1&q=${encodeURIComponent("Üç iadeli")}`));
+    assert.deepEqual(rows.filter(row => row.batch).map(row => [row.batch.count, /205 belge seçilmişti/.test(row.detail)]), [[202, true]]);
+  });
+
+  it("420 taslağın silinmesi ikinci parçada koparsa sonucu alınamayan ile hiç gönderilmeyen ayrı yazılır; ikinci tur 220'sini de siler", async () => {
+    await yeniOfis();
+    const ids = await taslaklar(420, 5000);
+    const sil = await ekran(ids, {
+      araya: async sira => {
+        if (sira === 1 && !sil.kayit.ikinci) throw koptu();
+      },
+    });
+    await sil.bulkDelete();
+    await sil.gonder({ reason: "" });
+    assert.deepEqual(sil.kayit.ileti, ["200 belge silindi (Silinenler'den geri alınabilir); işlem yarıda kaldı, 200 belgenin sonucu alınamadı, 20 belge hiç gönderilmedi, işlenmeyenler seçili bırakıldı: Sunucuya ulaşılamadı. Ağ bağlantısını kontrol edin."]);
+    assert.deepEqual(await sil.ekranda(), [220, 220, 220, 0]);
+    Object.assign(sil.kayit, { ikinci: true, ileti: [] });
+    await sil.bulkDelete();
+    assert.equal(sil.kayit.pencere.title, "220 Belge Silinsin mi?");
+    await sil.gonder({ reason: "" });
+    assert.deepEqual([sil.kayit.ileti, await sil.ekranda(), satirlar(ids).length], [["220 belge silindi (Silinenler'den geri alınabilir)."], [0, 0, 0, 0], 0]);
+  });
+
+  it("ikinci parça işlendi ama yanıtı kayboldu: işlenen belge yenilenen listede seçimden düşer (kaydet, iptal, sil; Taslaklar sekmesinde de)", async () => {
+    await yeniOfis();
+    const ids = await taslaklar(203, 6000);
+    const sonra = async sira => {
+      if (sira === 1) throw koptu();
+    };
+    const cumle = (kac, is) => [`200 belge ${is}; işlem yarıda kaldı, ${kac} belgenin sonucu alınamadı, işlenmeyenler seçili bırakıldı: Sunucuya ulaşılamadı. Ağ bağlantısını kontrol edin.`];
+    const kaydet = await ekran(ids, { sonra, tab: "drafts" });
+    await kaydet.bulkIssue();
+    assert.deepEqual([kaydet.kayit.ileti, await kaydet.ekranda()], [cumle(3, "kaydedildi"), [0, 0, 0, 0]]);
+    assert.ok(satirlar(ids).every(row => row.status === "issued"));
+    const iptal = await ekran(ids, { sonra });
+    await iptal.bulkCancel();
+    await iptal.gonder({ reason: "" });
+    assert.deepEqual([iptal.kayit.ileti, await iptal.ekranda()], [cumle(3, "iptal edildi"), [0, 0, 0, 0]]);
+    const taslak = await taslaklar(203, 6500); // iptal edilmiş belgenin defteri varsa silinmez
+    const sil = await ekran(taslak, {
+      // Yanıt beklenirken canlı yenileme silinenleri listeden düşürmüş olabilir.
+      sonra: async sira => {
+        if (sira !== 1) return;
+        await sil.loadList(false, { quiet: true });
+        throw koptu();
+      },
+    });
+    await sil.bulkDelete();
+    await sil.gonder({ reason: "" });
+    assert.deepEqual([sil.kayit.ileti, await sil.ekranda(), satirlar(taslak).length], [cumle(3, "silindi (Silinenler'den geri alınabilir)"), [0, 0, 0, 0], 0]);
+  });
+
+  it("ikinci parçanın entegratör uyarısı da bir kez söylenir", async () => {
+    await yeniOfis();
+    const uyari = "Entegratör girişi reddedildi.";
+    const kaydet = await ekran(await taslaklar(201, 7000), { sonra: async (sira, yanit) => (sira === 1 ? { ...yanit, notice: uyari } : yanit) });
+    await kaydet.bulkIssue();
+    assert.deepEqual(kaydet.kayit.ileti, ["201 belge kaydedildi.", uyari]);
+  });
+
+  it("süzgeç değişince seçim eskisi gibi: seçilenler durur, yeni liste 200 satırla gelir; başkasının sildiği belge yenilemede seçimden düşer; yeni süzgeç yüklenemezse seçim boşalır", async () => {
+    await yeniOfis();
+    const ids = await taslaklar(203, 8000);
+    const e = await ekran(ids);
+    e.view.q = "bulunmayan";
+    await e.loadList();
+    assert.deepEqual([await e.ekranda(), e.kayit.liste.map(istek => istek.limit)], [[203, 0, 0, 0], ["200"]]);
+    e.view.q = "";
+    await e.loadList();
+    assert.deepEqual([(await e.ekranda())[0], e.kayit.liste.at(-1).limit], [203, "200"]);
+    await e.loadList(true);
+    await must("başkası siler", admin.del(`${W}/invoices/${ids[7]}`));
+    await e.loadList(false, { quiet: true });
+    assert.deepEqual(await e.ekranda(), [202, 202, 202, 0]);
+    // Seçim yokken yenileme bugünkü gibi baştan 200 satır.
+    e.view.selected.clear();
+    await e.loadList();
+    assert.equal(e.view.list.invoices.length, 200);
+    e.view.selected.add(ids[0]);
+    e.view.q = "başka";
+    e.kayit.agYok = true;
+    await e.loadList();
+    assert.deepEqual([e.view.selected.size, e.view.list, e.view.listError], [0, null, "Sunucuya ulaşılamadı. Ağ bağlantısını kontrol edin."]);
   });
 });
