@@ -17,8 +17,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: ubuntu-24.04, is: gezinti, motor: webkit }
-          - { os: macos-15, is: gezinti, motor: webkit }
+          - { os: ubuntu-24.04, is: basis, motor: webkit }
+          - { os: macos-15, is: basis, motor: webkit }
     env:
       E2E_MOTOR: ${{ matrix.motor }}
       HUKUK_LICENSE_URL: "http://127.0.0.1:9"
@@ -32,6 +32,8 @@ jobs:
         run: npx playwright install --with-deps ${{ matrix.motor }}
       - if: matrix.is == 'bicem'
         run: node --disable-warning=ExperimentalWarning test/e2e/motor-tani-bicem.mjs
+      - if: matrix.is == 'basis'
+        run: node --disable-warning=ExperimentalWarning test/e2e/motor-tani-basis.mjs
       - if: matrix.is == 'gezinti'
         run: for i in 1 2; do node tools/kanit.mjs kos motor-${{ matrix.motor }}-211-$i npm run test:senaryo-211 || s=1; done; exit ${s:-0}
       - if: matrix.is == 'safari'
