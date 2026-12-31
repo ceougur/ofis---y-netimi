@@ -608,6 +608,8 @@ describe("2.0.24 Rapor Merkezi: bütün raporlar, bütün süzgeçler, ekran/PDF
       assert.equal(summaryOf(data, "Ödenen"), sum(list, p => p.paid));
       assert.equal(summaryOf(data, "Kalan"), r2(sum(list, p => p.total) - sum(list, p => p.paid)));
     },
+    // 2.5.8 (S-258-30): yalnız 2.5.7'den önceki sürümün küçülttüğü kartlar; bu dosya bugünkü sürümle yazılır (dolu hâli test/eski-kart-listesi-258.test.mjs).
+    "kontrol-edilecek-taksit-kartlari": data => assert.equal(data.rows.length, 0),
     "taksit-vadeleri"(data, c, range) {
       // Vade raporunda "Tüm Zamanlar" sınırsızdır (ileri vadeli taksit de listelenir; report-center.mjs dueRangeOf).
       const items = E.plans.flatMap(p => p.items).filter(it => within(it.due, c.q.preset === "all" ? null : range));
@@ -696,7 +698,7 @@ describe("2.0.24 Rapor Merkezi: bütün raporlar, bütün süzgeçler, ekran/PDF
   });
 
   // Her rapor kendi testinde: bütün süzgeç birleşimleri × ekran + PDF + Excel.
-  const REPORT_IDS = ["kasa-hareketleri", "kasa-gunluk", "kasa-kaynak", "kasa-aylik", "hesap-mizani", "yevmiye", "defter-mutabakati", "mutabakat-gunlugu", "banka-pos-hareketleri", "mizan", "cari-listesi", "cari-ekstre", "cari-hareketleri", "cari-tahsilat", "grup-tahsilat-gecikme", "alacak-yaslandirma", "fatura-satis", "fatura-alis", "fatura-iade", "kdv-ozeti", "ba-bs", "urun-satis-karlilik", "cari-satis-alis", "gider-raporu", "stopaj-tevkifat", "acik-faturalar", "taksit-kartlari", "taksit-vadeleri", "geciken-taksitler", "taksit-performans", "taksit-tahsilatlari", "cek-portfoy", "cek-hareketleri", "cek-vade-dagilimi", "stok-durumu", "stok-hareketleri", "stok-ozet", "stok-kategori", "kayit-tahsilatlari", "notlar", "gorevler", "belgeler", "tablo-verisi", "islem-gecmisi", "supheli-alacaklar"];
+  const REPORT_IDS = ["kasa-hareketleri", "kasa-gunluk", "kasa-kaynak", "kasa-aylik", "hesap-mizani", "yevmiye", "defter-mutabakati", "mutabakat-gunlugu", "banka-pos-hareketleri", "mizan", "cari-listesi", "cari-ekstre", "cari-hareketleri", "cari-tahsilat", "grup-tahsilat-gecikme", "alacak-yaslandirma", "fatura-satis", "fatura-alis", "fatura-iade", "kdv-ozeti", "ba-bs", "urun-satis-karlilik", "cari-satis-alis", "gider-raporu", "stopaj-tevkifat", "acik-faturalar", "taksit-kartlari", "kontrol-edilecek-taksit-kartlari", "taksit-vadeleri", "geciken-taksitler", "taksit-performans", "taksit-tahsilatlari", "cek-portfoy", "cek-hareketleri", "cek-vade-dagilimi", "stok-durumu", "stok-hareketleri", "stok-ozet", "stok-kategori", "kayit-tahsilatlari", "notlar", "gorevler", "belgeler", "tablo-verisi", "islem-gecmisi", "supheli-alacaklar"];
   const stats = { reports: 0, combos: 0, requests: 0, footerColumns: 0 };
   test("katalog = testteki rapor listesi (yeni rapor eklenirse test de genişler)", () => {
     // v2.1.0 Aşama 14: Banka grubu (bank.reports) ayrı testte (test/banka-210-raporlar.test.mjs) her süzgeçle denenir.

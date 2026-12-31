@@ -21,7 +21,7 @@ const para = value => new Intl.NumberFormat("tr-TR", { style: "currency", curren
 /** Yeni Taksit Kartı ve kart tahsilat formu: istemcinin gerçek kodu (hof-plans.js), yalnız dokunduğu düğümlerle. */
 function istemci(p) {
   const dugum = (ek = {}) => ({ value: "", dataset: {}, hidden: false, textContent: "", classList: { add() {}, remove() {}, toggle() {} }, options: [], addEventListener(tur, is) { this[`on${tur}`] = is; }, after() {}, before() {}, append() {}, appendChild: x => x,
-    closest() { return (this.ust ||= dugum()); }, querySelector(sel) { return ((this.alt ||= {})[sel] ||= dugum()); }, querySelectorAll: () => [], ...ek });
+    closest() { return (this.ust ||= dugum()); }, get firstChild() { return (this.ilk ||= dugum()); }, querySelector(sel) { return ((this.alt ||= {})[sel] ||= dugum()); }, querySelectorAll: () => [], ...ek });
   let acilan = null, form = null;
   const HOF = {
     esc: value => String(value ?? ""), formatMoney: para, formatDate: String, can: () => true, listGate: () => ({}), requestId: () => "istek", methodField: value => ({ name: "method", value }), payMethods: () => [["cash", "Nakit"]], whenReady() {}, on() {}, normalize: String,
