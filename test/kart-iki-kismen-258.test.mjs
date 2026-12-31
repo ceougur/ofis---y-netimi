@@ -31,6 +31,7 @@ const tahsilatSil = gun => elle(gun, async (p, o) => {
   const satir = (await p.ok("cari", p.api.get(p.w(`accounts/${o.C}`)))).ledger.find(row => row.kind === "in");
   await p.ok("tahsilat sil", p.api.del(p.w(`accounts/${o.C}/entries/${satir.id}?cashForce=1`)));
 });
+const karttanAvans = (gun, sira, tutar) => elle(gun, (p, o) => p.ok("karttan, fazlası avans", p.api.post(p.w(`plans/${o.k[sira]}/entries`), { kind: "in", amount: String(tutar), method: "cash", date: g(gun), overpay: true, similarOk: true, cashForce: true })));
 const iadeIptal = gun => elle(gun, (p, o) => p.iptal(o.i[0].id ?? o.i[0]));
 
 const ayir = (a, b, yaz = borc) => [yaz("01.11", 600, "01.05"), elleKart("02.11", 600, a), yaz("03.11", 600, "01.06"), elleKart("04.11", 600, b)];
@@ -78,6 +79,7 @@ const H = {
   "ikinci kartından 500, stoktan iade 100": { mayis: 600, adim: AB([karttan("10.11", 1, 500), stokIade("11.11", 100)]), bekle: [300, 300, 600, [600, 0, 600, [300]], [500, 500, 0, [0]]] },
   "ikinci kartından 500, 300'ü şüpheli": { mayis: null, adim: AB([karttan("10.11", 1, 500), supheli("11.11", 300)]), bekle: [null, null, 700, [600, 0, 600, [300]], [600, 500, 100, [0]]] },
   "ikinci kartından 600 (tamamı)": { mayis: 600, adim: AB([karttan("10.11", 1, 600)]), bekle: [300, 300, 600, [600, 0, 600, [300]], [600, 600, 0, [0]]] },
+  "tek borç 1.200, iki kart kısmen, ikinci kartından 800 (Fazlasını Avans Yaz)": { mayis: 400, adim: [borc("01.11", 1200, "01.05"), elleKart("02.11", 600, [["01.12", 300]]), elleKart("04.11", 600, [["01.01", 300]]), karttanAvans("10.11", 1, 800)], bekle: [100, 100, 400, [600, 200, 400, [100]], [600, 800, 0, [0]]] },
   "ikinci kartından Ocak'ta 500": { mayis: 600, adim: AB([karttan("10.01", 1, 500)]), bekle: [300, 300, 700, [600, 0, 600, [300]], [600, 500, 100, [0]]] },
   // İş 2 (2.5.7'de düzelmiş): iade silinir, düzeltilir, iptal edilir — bölünmemiş kısımdan kesilen pay taksit yazılmaz.
   "M1 stoktan iade 700, silinir": { mayis: 900, adim: BIR(stokIade("10.11", 700), stokSil("11.11")), bekle: [300, 300, 900, [900, 0, 900, [300]]] },

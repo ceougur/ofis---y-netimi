@@ -1821,7 +1821,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
           for (const planId of Object.keys(cuts)) toShrunkDebt(item, planId);
           const isDebt = debt => debt.kind !== "installment" && debt.kind !== "plan-rest";
           let room = Object.values(cuts).reduce((sum, cut) => sum + cents(cut), 0) - item.closures.reduce((sum, row) => sum + (isDebt(row.payer) ? row.amount : 0), 0);
-          for (const debt of against) {
+          for (const debt of room > 0 ? against : []) {
             const take = debt.sign > 0 && isDebt(debt) && !(mode === "side" && debt.linkedOnly) ? Math.min(item.left, room, debt.left - (debt.wholeHeld || 0)) : 0;
             if (!(take > 0)) continue;
             close(debt, item, take, item.lockFreed ? "locked" : "auto", item.born > debt.born ? item.born : debt.born);
