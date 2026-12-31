@@ -21,11 +21,11 @@ export const OZET_KURALLARI = Object.freeze({
   veriAraligiMs: 15 * 60_000, // en çok 15 dakikada bir veri yüklemesi
   hareketsizMs: 10 * 60_000, // 10 dakika hareketsizlikte
   gunlukVeri: 40, // günde en çok 40 veri yüklemesi (29.10.2026 Q3, 5 dk yetkisiyle: Eylül planındaki 20 yoğun ofiste öğleden sonra doluyordu; güvenlik yüklemeleri sayılmaz; kapıcının kendi sınırı günde 200)
-  carSatir: 500, // cari listesinde en çok
+  listeOkuma: 5_000, // liste uçlarının bir okumada verdiği en çok satır; liste bitene dek okunur (2.5.8 S-258-18 = A: ofis kapalıyken bütün cariler ve ürünler)
   cariAyrinti: 50, // ayrıntısı özete giren ilk cariler
-  stokSatir: 500,
   stokAyrinti: 30,
-  azamiBayt: 6 * 1024 * 1024, // aşılırsa ayrıntılar kırpılır
+  azamiBayt: 6 * 1024 * 1024, // yüklenecek zarf (bütün kullanıcılar) aşarsa kırpılır (sigdir; kapıcı en çok 8 MB alır)
+  darListe: 500, // kırpılan listede kalan satır
   turMs: 30_000, // zamanlayıcı turu
   // 2.4.8: kapıcı kaydı "kapi-lisans" ile reddedince (süresi dolmuş deneme, engelli lisans) AYNI imza (lisans belirteci + cihaz listesi) için bu süre boyunca
   // kapıcıya yeniden kayıt gönderilmez, son ret yanıtı döner. Yoksa her turda (30 sn) bir istek: ofis başına günde ~2.880 Worker isteği, ~35 böyle ofis
@@ -55,6 +55,29 @@ export function yazmaTuru(method, pathname) {
   if (pathname === "/api/workspace/whatsapp/connection/expiry-notice") return null;
   if (/^\/api\/(admin\/(users|roles|mobile)|companies|license)(\/|$)/.test(pathname) || pathname === "/api/mobil/eslesme") return "guvenlik";
   return "veri";
+}
+
+// Listenin özete giren alanları: yalnız telefonun satırda gösterdikleri (adres, vergi no, telefon, not buluta gitmez; binlerce satır küçük kalır).
+const LISTELER = [
+  { yol: "/accounts", anahtar: "accounts", alanlar: ["id", "name", "refNo", "balance"], ayrinti: "cariAyrinti" },
+  { yol: "/stock", anahtar: "items", alanlar: ["id", "name", "code", "category", "qty", "unit"], ayrinti: "stokAyrinti" },
+];
+const ayrintisiz = bolum => Object.fromEntries(Object.entries(bolum).filter(([key]) => !/^\/(accounts|stock)\/./.test(key)));
+const darListeli = bolum => {
+  const dar = { ...bolum };
+  for (const { yol, anahtar } of LISTELER) if (dar[yol]) dar[yol] = { ...dar[yol], [anahtar]: dar[yol][anahtar].slice(0, OZET_KURALLARI.darListe), hasMore: dar[yol].total > OZET_KURALLARI.darListe };
+  return dar;
+};
+// Sığmayan özet sırayla: ayrıntısız bütün liste → ayrıntılı dar liste (2.5.7'deki kapsam) → ikisi birden.
+const KIRPMALAR = [null, ayrintisiz, darListeli, bolum => ayrintisiz(darListeli(bolum))];
+/** Kullanıcıların özetlerinden zarfı üretir (paketle(veriler) → metin); sınıra sığan ilk kapsamı verir. Kapıcı 8 MB'ı aşan özeti hiç almaz, telefon eskisinde kalırdı. */
+export async function sigdir(veriler, paketle, azami = OZET_KURALLARI.azamiBayt) {
+  let zarf;
+  for (const kirp of KIRPMALAR) {
+    zarf = await paketle(kirp ? veriler.map(veri => ({ ...veri, sirketler: Object.fromEntries(Object.entries(veri.sirketler).map(([id, bolum]) => [id, kirp(bolum)])), kirpildi: true })) : veriler);
+    if (zarf.length <= azami) break;
+  }
+  return zarf;
 }
 
 /**
@@ -129,6 +152,26 @@ export function createMobileSync({ store, license, mobileRemote, dispatch, clock
     return { status: captured.res.statusCode, ok: captured.res.statusCode === 200 && payload?.ok === true, data: payload?.data };
   }
 
+  // Listenin tamamı. Okumalar arasında masaüstüne sıra verilir (icIstek); bu arada kayıt silinir ya da girerse sonraki okuma kayar: toplam
+  // değişirse liste baştan okunur (en çok üç kez), iki kez gelen satır kimliğiyle bir kez yazılır. Dönüş: ince satırlar + total; uç vermezse null.
+  async function butunListe(userId, yol, anahtar, alanlar) {
+    for (let deneme = 1; ; deneme += 1) {
+      const satirlar = new Map();
+      const toplamlar = new Set();
+      let okunan = 0;
+      let sayfa;
+      do {
+        sayfa = await icIstek(userId, `${yol}&limit=${OZET_KURALLARI.listeOkuma}&offset=${okunan}`);
+        if (!sayfa.ok) return null;
+        for (const satir of sayfa.data[anahtar]) satirlar.set(satir.id, Object.fromEntries(alanlar.map(alan => [alan, satir[alan]])));
+        okunan += sayfa.data[anahtar].length;
+        toplamlar.add(sayfa.data.total);
+      } while (sayfa.data.hasMore);
+      const { total } = sayfa.data;
+      if ((toplamlar.size === 1 && satirlar.size === total) || deneme === 3) return { [anahtar]: [...satirlar.values()], total, hasMore: false };
+    }
+  }
+
   async function kullaniciOzeti(userId, uretim) {
     const oturum = await icIstek(userId, "/api/mobil/session");
     if (!oturum.ok) return null;
@@ -141,20 +184,13 @@ export function createMobileSync({ store, license, mobileRemote, dispatch, clock
         const r = await icIstek(userId, `/api/mobil${p}?${q}`);
         if (r.ok) bolum[p] = r.data;
       }
-      const cariler = await icIstek(userId, `/api/workspace/accounts?limit=${OZET_KURALLARI.carSatir}&${hq}`);
-      if (cariler.ok) {
-        bolum["/accounts"] = cariler.data;
-        for (const item of (cariler.data.accounts || []).slice(0, OZET_KURALLARI.cariAyrinti)) {
-          const r = await icIstek(userId, `/api/mobil/accounts/${encodeURIComponent(item.id)}?${q}`);
-          if (r.ok) bolum[`/accounts/${item.id}`] = r.data;
-        }
-      }
-      const stok = await icIstek(userId, `/api/workspace/stock?limit=${OZET_KURALLARI.stokSatir}&${hq}`);
-      if (stok.ok) {
-        bolum["/stock"] = stok.data;
-        for (const item of (stok.data.items || []).slice(0, OZET_KURALLARI.stokAyrinti)) {
-          const r = await icIstek(userId, `/api/mobil/stock/${encodeURIComponent(item.id)}?${q}`);
-          if (r.ok) bolum[`/stock/${item.id}`] = r.data;
+      for (const { yol, anahtar, alanlar, ayrinti } of LISTELER) {
+        const liste = await butunListe(userId, `/api/workspace${yol}?${hq}`, anahtar, alanlar);
+        if (!liste) continue;
+        bolum[yol] = liste;
+        for (const item of liste[anahtar].slice(0, OZET_KURALLARI[ayrinti])) {
+          const r = await icIstek(userId, `/api/mobil${yol}/${encodeURIComponent(item.id)}?${q}`);
+          if (r.ok) bolum[`${yol}/${item.id}`] = r.data;
         }
       }
       sirketler[company.id] = bolum;
@@ -162,13 +198,7 @@ export function createMobileSync({ store, license, mobileRemote, dispatch, clock
     // 2.4.8 L1 kâhin F6: mobil hakkın İLETİSİ özete konmaz — yükleme anında donar (hoşgörüde / yenilemeden sonra "Lisansınız 3 gün sonra bitiyor." kalırdı).
     // Telefon iletiyi OKUMA anında kapıcıdan alır (x-do-mobil-ileti; kapıcının elindeki en yeni lisansla mobilHakIletisi); özette yalnız yedek durum kalır.
     const hak = oturum.data?.mobilHak;
-    const veri = { v: 1, uretim, oturum: { ...oturum.data, mobilHak: hak ? { durum: hak.durum, yuklemeAni: true } : null }, sirketler };
-    // Boyut sınırı: önce ayrıntılar (cari/stok kartları) kırpılır; liste ve bakiyeler kalır.
-    if (JSON.stringify(veri).length > OZET_KURALLARI.azamiBayt / 2) {
-      for (const bolum of Object.values(sirketler)) for (const key of Object.keys(bolum)) if (/^\/(accounts|stock)\/./.test(key)) delete bolum[key];
-      veri.kirpildi = true;
-    }
-    return veri;
+    return { v: 1, uretim, oturum: { ...oturum.data, mobilHak: hak ? { durum: hak.durum, yuklemeAni: true } : null }, sirketler };
   }
 
   // ---------- Kapıcıya kayıt (lisans belirteci + cihaz listesi + işaret sırrı) ----------
@@ -293,7 +323,10 @@ export function createMobileSync({ store, license, mobileRemote, dispatch, clock
       n += 1;
       kullanicilar.push({ anahtar: `u${n}`, veri, cihazlar: devs.map(d => ({ id: d.id, sifre: d.encKey })) });
     }
-    const zarf = await ozetPaketle({ ofis: ofis.id, sira, uretim, kullanicilar, imzaAnahtari: ofis.imzaAnahtari });
+    const zarf = await sigdir(
+      kullanicilar.map(k => k.veri),
+      veriler => ozetPaketle({ ofis: ofis.id, sira, uretim, kullanicilar: kullanicilar.map((k, i) => ({ ...k, veri: veriler[i] })), imzaAnahtari: ofis.imzaAnahtari }),
+    );
     const sonuc = await istemci.ozetYukle(ofis, zarf);
     if (sonuc.ok) {
       durum.kirliIlk = durum.kirliSon = null;
