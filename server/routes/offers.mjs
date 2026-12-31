@@ -40,7 +40,7 @@ const LINE_SQL = `SELECT l.id, l.doc_id AS docId, l.seq, l.item_id AS itemId, l.
 const qtyText = value => new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 3 }).format(Number(value) || 0);
 const listText = numbers => (numbers.length > 3 ? `${numbers.slice(0, 3).join(", ")} ve ${numbers.length - 3} belge daha` : numbers.join(", "));
 
-export function registerOfferRoutes(router, { auth, store, audit, events, access, companies = null, companyId = "", period, accounts, stock, invoices, now: clock = systemClock }) {
+export function registerOfferRoutes(router, { auth, store, audit, events, access, companies = null, companyId = "", period, accounts, invoices, now: clock = systemClock }) {
   const now = () => clock().toISOString();
   const today = () => (typeof clock.today === "function" ? clock.today() : now().slice(0, 10));
   const newId = prefix => `${prefix}-${randomUUID()}`;

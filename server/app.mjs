@@ -638,7 +638,7 @@ function buildApp(overrides, opening) {
   // Fatura (v2.0.15): belge birincil kayıt; stok, cari, Kasa (peşin), çek/senet ve taksit (vadeli) aynı işlemde yazılır.
   context.invoices = registerInvoiceRoutes(router, { ...context, offers: () => context.offers, accounts: () => context.accounts, stock: () => context.stock, plans: () => context.plans, cheques: () => context.cheques, bankModule: () => context.bankAccounts?.module });
   // 2.5.8 Teklif ve Sipariş: para, stok ve defter yazmaz; kabulde cari açar (routes/offers.mjs).
-  context.offers = registerOfferRoutes(router, { ...context, accounts: () => context.accounts, stock: () => context.stock, invoices: () => context.invoices });
+  context.offers = registerOfferRoutes(router, { ...context, accounts: () => context.accounts, invoices: () => context.invoices });
   // Ana Defter (v2.0.13): alt defterlerden türetilen çift yönlü yevmiye, hesap planı mizanı ve mutabakat kapısı.
   // 2.5.0 Ç3: kilitli dönemin donmuş defteri (lib/ledger-snapshots.mjs). __testLedgerRule / __testFreezeHook / freezeBatchLines YALNIZ test oluşturucusundan (üretimde yok).
   context.ledger = registerLedgerRoutes(router, { ...context, cash: () => context.cash, accounts: () => context.accounts, integrity: () => context.integrity, pos: () => context.bankAccounts?.pos,
