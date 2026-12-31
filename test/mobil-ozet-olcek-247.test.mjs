@@ -4,7 +4,8 @@
 // GERÇEK program + yerel kapıcı (test/mobil-gg247-ortak.mjs; dış istek yok, ders 30); saat sahte ve sabit (ders 13). M-H2 ölçüsü olay döngüsünün TEK turunda
 // çalışan veri tabanı sorgusu / yüklemenin bütün sorguları (süre değil sayı — makinenin hızından ve tek seferlik duraklamadan bağımsız; CIK 2.5.2, aşağıda).
 import assert from "node:assert/strict";
-import { after, before, describe, it } from "node:test";
+import { createHash } from "node:crypto";
+import { after, afterEach, before, describe, it } from "node:test";
 import { OZET_KURALLARI, sigdir } from "../server/lib/mobile-sync.mjs";
 import { createUser } from "./helpers.mjs";
 import { kurulum } from "./mobil-gg247-ortak.mjs";
@@ -280,9 +281,192 @@ describe("2.5.8 — özet bütün carileri ve ürünleri ince satırla taşır",
     assert.deepEqual(denenen, asamalar, "hiç sığmayan");
     for (const [i, boy] of boylar.entries()) {
       denenen.length = 0;
-      const zarf = await sigdir(veriler, paketle, boy);
-      assert.deepEqual([zarf.length, denenen], [boy, asamalar.slice(0, i + 1)], `${i + 1}. kapsam sığınca durur ve o yüklenir`);
+      const { zarf, kapsam } = await sigdir(veriler, paketle, boy);
+      assert.deepEqual([zarf.length, kapsam, denenen], [boy, i, asamalar.slice(0, i + 1)], `${i + 1}. kapsam sığınca durur ve o yüklenir`);
     }
-    assert.ok(OZET_KURALLARI.azamiBayt < 8 * 1024 * 1024, "sınır kapıcınınkinden küçük");
+    denenen.length = 0;
+    assert.equal((await sigdir(veriler, paketle, Infinity, 2)).kapsam, 2);
+    assert.deepEqual(denenen, [asamalar[2]], "hattın taşıyamadığı kapsamlar yeniden denenmez");
+    assert.equal(OZET_KURALLARI.azamiBayt, 6 * 1024 * 1024, "docs/mobil/M3-TASARIM.md; kapıcının sınırı 8 MB");
+  });
+
+  /** Özet hazırlanırken cari listesinin her okumasını sayar; degistir(yanıt): programın yanıtını okumadan önce değiştirir. */
+  const okumalariIzle = async (degistir, is) => {
+    const asil = JSON.parse;
+    const okunan = [];
+    JSON.parse = function (...ek) {
+      const yanit = asil.apply(this, ek);
+      if (!Array.isArray(yanit?.data?.accounts) || yanit.data.limit !== OZET_KURALLARI.listeOkuma) return yanit;
+      okunan.push(yanit.data.offset);
+      return degistir(yanit, okunan.length) || yanit;
+    };
+    try {
+      return { bolum: await is(), okunan };
+    } finally {
+      JSON.parse = asil;
+    }
+  };
+
+  it("okumalar arasında baştan bir cari silinir, sona biri girer (toplam aynı kalır): sınırdaki cari atlanmaz, silinen yazılmaz", async () => {
+    const { store } = ctx.server.app;
+    const sil = (id, deger) => store.run("UPDATE accounts SET deleted_at = ? WHERE id = ?", deger, id);
+    sil(cariler[0].id, "2026-11-18T07:00:00.000Z"); // sıradaki yeri listenin sonu (yukarıda taşındı)
+    const once = (await hepsi(`${W}/accounts`, "accounts")).length;
+    const { bolum: b } = await okumalariIzle((yanit, kacinci) => {
+      if (kacinci !== 1) return;
+      sil(cariler[1].id, "2026-11-18T07:00:00.000Z");
+      sil(cariler[0].id, null);
+    }, yukleVeOku);
+    const sonra = await hepsi(`${W}/accounts`, "accounts");
+    assert.deepEqual([sonra.length, sonra.at(-1).id, sonra.some(o => o.id === cariler[1].id)], [once, cariler[0].id, false], "ön koşul");
+    bolumAyni(b["/accounts"], "accounts", ince(sonra, CARI));
+  });
+
+  it("ikinci okuma düşerse yarım liste tam liste gibi yazılmaz: cari bölümü o özette yoktur, stok yerinde", async () => {
+    const { bolum: b, okunan } = await okumalariIzle((yanit, kacinci) => (kacinci === 2 ? { ok: false } : null), yukleVeOku);
+    assert.deepEqual(okunan, [0, 4999], "ön koşul: ikinci okuma yapıldı");
+    assert.deepEqual(Object.keys(b).filter(key => key.startsWith("/accounts")), []);
+    assert.equal(b["/stock"].items.length, N);
+  });
+
+  it("sığmayacak kadar uzun listenin yalnız ilk sayfası okunduysa o sayfa tam liste diye yüklenmez: 500 satır, kırpılmış özet", async () => {
+    let veri;
+    const { bolum: b, okunan } = await okumalariIzle(yanit => { yanit.data.total = 1_000_000; }, async () => {
+      const yuklenen = await yukleVeOku();
+      veri = await veriOf(ctx, tel);
+      return yuklenen;
+    });
+    assert.deepEqual(okunan, [0]);
+    assert.deepEqual([b["/accounts"].accounts.length, b["/accounts"].total, b["/accounts"].hasMore, b["/stock"].items.length, veri.kirpildi], [500, 1_000_000, true, 500, true]);
+  });
+
+  it("liste her okumada değişiyorsa özet sonsuza dek okumaz: üç denemeden sonra okunanla yüklenir, yinelenen satır yok", async () => {
+    const { bolum: b, okunan } = await okumalariIzle((yanit, kacinci) => { yanit.data.total += kacinci; }, yukleVeOku);
+    assert.deepEqual(okunan, [0, 4999, 0, 4999, 0, 4999]);
+    const idler = b["/accounts"].accounts.map(o => o.id);
+    assert.deepEqual([idler.length, new Set(idler).size], [(await hepsi(`${W}/accounts`, "accounts")).length, idler.length]);
+  });
+});
+
+// Gerçek yükleme yolu: program zarfı üretir, kapıcı (8 MB sınırıyla) alır, telefon açar.
+// NASIL BOZULUR → HANGİ YANLIŞ KOD GEÇERDİ?
+//   sınırı ölçüp kırpılmamış veriyi yükleyen → zarfın boyu ve telefondaki satırlar · kırpmayı bildirmeyen → kirpildi · sığmayacak listeyi yine okuyan → okuma sayısı
+//   tahminle sığan listeyi de kırpan → iki kullanıcıdan önceki tam özet · her ağ hatasında küçülten → sunucusuz kapıcı adımı
+describe("2.5.8 — sığmayan ya da hattın taşıyamadığı özet gerçek yüklemede kırpılır", () => {
+  const W = "/api/workspace";
+  const N = 7_000;
+  const PAROLA = "Sira-Personel-2026!";
+  const gercekFetch = globalThis.fetch;
+  let ctx;
+  let tel;
+  const yuklenen = []; // kapıcıya gönderilen zarfların boyu
+  let hat = () => {}; // hata fırlatırsa yükleme düşer
+  // Sıkışmayan ad / kategori: gerçek adların büyük ofisteki boyunu daha az satırla verir.
+  const rastgele = (tohum, boy) => Array.from({ length: Math.ceil(boy / 86) }, (_, i) => createHash("sha512").update(`${tohum}|${i}`).digest("base64url")).join("").slice(0, boy);
+  const okumaSayisi = async is => {
+    const asil = JSON.parse;
+    let n = 0;
+    JSON.parse = function (...ek) {
+      const yanit = asil.apply(this, ek);
+      if (yanit?.data?.limit === OZET_KURALLARI.listeOkuma) n += 1;
+      return yanit;
+    };
+    try {
+      await is();
+    } finally {
+      JSON.parse = asil;
+    }
+    return n;
+  };
+  const yukle = async () => assert.equal((await ctx.sync.uploadNow("elle")).ok, true);
+  const oku = async () => { const veri = await veriOf(ctx, tel); return { veri, bolum: Object.values(veri.sirketler)[0] }; };
+  const kartSayisi = bolum => Object.keys(bolum).filter(key => /^\/(accounts|stock)\/./.test(key)).length;
+  const kullaniciEkle = async username => {
+    await createUser(ctx.server, ctx.admin, { username, role: "muhasebe", password: PAROLA });
+    assert.equal((await ctx.yeniTelefon(username, PAROLA)).login.status, 200);
+    await ctx.sync.idle();
+  };
+  before(async () => {
+    globalThis.fetch = async (adres, secenek = {}) => {
+      if (secenek.method === "PUT" && String(adres).endsWith("/ozet")) {
+        yuklenen.push(secenek.body.length);
+        hat(secenek.body.length);
+      }
+      return gercekFetch(adres, secenek);
+    };
+    ctx = await kurulum({ licenseId: "LIS-OZET-KIRP" });
+    const yukleExcel = async (uc, basliklar, roller, satir) => {
+      for (let once = 0; once < N; once += 5_000) {
+        const r = await ctx.admin.post(`${W}/${uc}/import`, { matrix: [basliklar, ...Array.from({ length: Math.min(5_000, N - once) }, (_, i) => satir(once + i + 1))], headerAt: 0, roles: Object.fromEntries(roller.map((rol, i) => [i, rol])), mode: "skip", type: "customer" });
+        assert.equal(r.status, 200, JSON.stringify(r.data).slice(0, 300));
+      }
+    };
+    await yukleExcel("accounts", ["Cari No", "Ad", "Bakiye"], ["seq", "name", "balance"], i => [String(i), rastgele(`c${i}`, 160), String(100 + i)]);
+    await yukleExcel("stock", ["Kod", "Ürün", "Birim", "Kategori", "Miktar"], ["code", "name", "unit", "category", "qty"], i => [rastgele(`k${i}`, 60), rastgele(`u${i}`, 160), "Adet", rastgele(`g${i}`, 80), String(i)]);
+    tel = await ctx.yeniTelefon();
+    assert.equal(tel.login.status, 200, JSON.stringify(tel.login.data));
+    await ctx.sync.idle();
+  });
+  afterEach(() => { hat = () => {}; });
+  after(async () => {
+    globalThis.fetch = gercekFetch;
+    await ctx?.close();
+  });
+
+  it("bir kullanıcı: tam özet; iki kullanıcı: zarf 6 MB'ı aşar, 500 satır + ayrıntı yüklenir ve telefon açar; üç kullanıcı: listelerin kalanı hiç okunmaz", async () => {
+    assert.equal(await okumaSayisi(yukle), 4, "iki liste, ikişer okuma");
+    const { veri: tamVeri, bolum: tam } = await oku();
+    assert.deepEqual([tam["/accounts"].accounts.length, tam["/stock"].items.length, kartSayisi(tam), tamVeri.kirpildi], [N, N, 80, undefined]);
+    assert.ok(yuklenen.at(-1) * 2 > 6 * 1024 * 1024 && yuklenen.at(-1) * 2 < 8 * 1024 * 1024, `ön koşul: iki kullanıcının tam özeti programın sınırını aşar, kapıcınınkini aşmaz (${yuklenen.at(-1)})`);
+
+    for (const [ad, okuma] of [["kirp1", 8], ["kirp2", 6]]) {
+      await kullaniciEkle(ad);
+      assert.equal(await okumaSayisi(yukle), okuma, `${ad}: okuma`);
+      const { veri, bolum } = await oku();
+      assert.deepEqual([bolum["/accounts"].accounts.length, bolum["/accounts"].total, bolum["/accounts"].hasMore, bolum["/stock"].items.length, bolum["/stock"].total, kartSayisi(bolum), veri.kirpildi], [500, N, true, 500, N, 80, true], ad);
+      assert.deepEqual(bolum["/accounts"].accounts, tam["/accounts"].accounts.slice(0, 500), `${ad}: ilk 500 cari`);
+      assert.ok(yuklenen.at(-1) < 1024 * 1024, `${ad}: yüklenen zarf kırpılmış olan (${yuklenen.at(-1)})`);
+    }
+  });
+
+  it("yükleme zaman aşımına düşerse sonraki turda bir küçük kapsam denenir ve hatırlanır; kapıcıya ulaşılamaması kapsamı küçültmez", async () => {
+    const zamanAsimi = () => { throw new DOMException("The operation was aborted due to timeout", "TimeoutError"); };
+    const ctx2 = await kurulum({ licenseId: "LIS-OZET-HAT" });
+    try {
+      for (let i = 1; i <= 60; i += 1) assert.equal((await ctx2.admin.post(`${W}/accounts`, { name: `Hat Carisi ${i}`, refNo: String(i) })).status, 200);
+      const tel2 = await ctx2.yeniTelefon();
+      await ctx2.sync.idle();
+      const bak = async () => { const veri = await veriOf(ctx2, tel2); const bolum = Object.values(veri.sirketler)[0]; return [bolum["/accounts"].accounts.length, kartSayisi(bolum), veri.kirpildi === true, bolum["/cash"].totals.balance]; };
+      const kasa = async () => assert.equal((await ctx2.admin.post(`${W}/cash`, { kind: "in", amount: "10", description: "Kasa" })).status, 200);
+      const tur = async () => { for (const saat of [ctx2.gercek, ctx2.ofisSaati]) saat.advance({ minutes: 16 }); const once = yuklenen.length; const r = await ctx2.sync.tick(); return [r?.ok, r?.code, yuklenen.slice(once)]; };
+
+      hat = () => { throw new TypeError("fetch failed"); };
+      await kasa();
+      assert.deepEqual((await tur()).slice(0, 2), [false, "kapi-ag"], "kapıcıya ulaşılamadı");
+      hat = () => {};
+      const [, , [tamBoy]] = await tur();
+      assert.deepEqual(await bak(), [60, 50, false, 10], "hat gelince tam özet");
+
+      // Güvenlik yüklemesi (bekleyen veri değişikliği yok) zaman aşımına düşer: yine de sonraki turda küçük kapsamla yinelenir.
+      hat = boy => { if (boy >= tamBoy * 0.9) zamanAsimi(); };
+      assert.equal(ctx2.sync.status().bekleyen, false, "ön koşul");
+      assert.deepEqual((({ ok, code }) => [ok, code])(await ctx2.sync.uploadNow("guvenlik")), [false, "kapi-ag"]);
+      let sonuc = await tur();
+      assert.deepEqual([sonuc[0], sonuc[2].length], [true, 1]);
+      assert.deepEqual(await bak(), [60, 0, true, 10], "ayrıntısız bütün liste");
+      await kasa();
+      sonuc = await tur();
+      assert.deepEqual([sonuc[0], sonuc[2].length], [true, 1], "taşınamayan kapsam yeniden denenmez");
+      assert.deepEqual(await bak(), [60, 0, true, 20]);
+      // En küçük kapsam da taşınamazsa program aynı kapsamla dener, hata vermez.
+      hat = zamanAsimi;
+      await kasa();
+      for (let i = 0; i < 4; i += 1) assert.deepEqual((await tur()).slice(0, 2), [false, "kapi-ag"]);
+      hat = () => {};
+      assert.equal((await tur())[0], true);
+      assert.deepEqual(await bak(), [60, 0, true, 30]);
+    } finally {
+      await ctx2.close();
+    }
   });
 });

@@ -1076,6 +1076,35 @@ describe("2.5.8 — karttan Listeye Dön: kaldığı yer, arama ve güncel bakiy
     while (tel.belge.querySelector("[data-yz-drop]")) tel.dokun("[data-yz-drop]");
   });
 
+  it("Genel Bakış, ofis kapalı: 'bütün cariler ve ürünler' yalnız özette hepsi varken yazılır (eski sürümün özeti, dar liste, ayrıntısız kırpma, yetkisiz bölüm yazmaz)", async () => {
+    const ozet = await import("../client/mobil/ozet.js");
+    const oturum = await must("oturum", api.get("/api/mobil/session"));
+    const c = tel.$("company").value;
+    const cari = { accounts: (await cariler()).map(({ id, name, refNo, balance }) => ({ id, name, refNo, balance })), hasMore: false };
+    cari.total = cari.accounts.length;
+    const stok = { items: await urunler(), hasMore: false };
+    stok.total = stok.items.length;
+    const dar = (bolum, anahtar) => ({ ...bolum, [anahtar]: bolum[anahtar].slice(0, 40), hasMore: true });
+    try {
+      for (const [ne, bolum, ek, yazar] of [
+        ["tam özet", { "/accounts": cari, "/stock": stok }, {}, true],
+        ["eski sürümün özeti (500 satır)", { "/accounts": dar(cari, "accounts"), "/stock": stok }, {}, false],
+        ["dar ürün listesi", { "/accounts": cari, "/stock": dar(stok, "items") }, {}, false],
+        ["ayrıntısız kırpma", { "/accounts": cari, "/stock": stok }, { kirpildi: true }, false],
+        ["stok yetkisi yok", { "/accounts": cari }, {}, false],
+        ["cari yetkisi yok", { "/stock": stok }, {}, false],
+      ]) {
+        ozet.enter({ uretim: "2026-12-31T06:00:00.000Z", oturum: { ...oturum, company: c }, sirketler: { [c]: bolum }, ...ek });
+        await tel.git("home");
+        const not = tel.belge.querySelector("[data-home-note]").textContent;
+        assert.match(not, /^Sunucu kapalıyken bilgiler salt okunurdur\./, ne);
+        assert.deepEqual([ne, / Bütün cariler ve ürünler listelenir; hareketler ilk 50 cari ve ilk 30 üründe görünür\.$/.test(not), /[Bb]ütün/.test(not)], [ne, yazar, yazar]);
+      }
+    } finally {
+      ozet.leave();
+    }
+  });
+
   it("kart açıkken ofis kapanır: dönüşte aynı uzunlukta son özetin satırları, arama ve yer durur; ayrıntısı özette olmayan karttan da dönülür", async () => {
     const hepsi = await cariler();
     const ozette = hepsi.map(o => ({ id: o.id, name: o.name, refNo: o.refNo, balance: o.balance - 0.25 }));

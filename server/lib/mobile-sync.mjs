@@ -11,6 +11,7 @@
 // ve daralan yetki hemen yansır). Program kapanırken bekleyen değişiklik varsa son hâl yüklenir ("sunucu kapalıyken son hâl").
 // Lisans yazılabilir değilse yüklenmez (K14); kapıcıya yalnız lisansın son hâli bildirilir.
 import { Readable } from "node:stream";
+import { gzipSync } from "node:zlib";
 import { HttpError, REMOTE_REQUEST, REMOTE_SESSION, parseCookies } from "./http.mjs";
 import { DEVICE_COOKIE, KAPI_SILINDI_SETTING, REMOTE_ERRORS, publicKeyOf } from "./mobile-remote.mjs";
 import { captureResponse } from "./mobile.mjs";
@@ -70,15 +71,20 @@ const darListeli = bolum => {
 };
 // Sığmayan özet sırayla: ayrıntısız bütün liste → ayrıntılı dar liste (2.5.7'deki kapsam) → ikisi birden.
 const KIRPMALAR = [null, ayrintisiz, darListeli, bolum => ayrintisiz(darListeli(bolum))];
-/** Kullanıcıların özetlerinden zarfı üretir (paketle(veriler) → metin); sınıra sığan ilk kapsamı verir. Kapıcı 8 MB'ı aşan özeti hiç almaz, telefon eskisinde kalırdı. */
-export async function sigdir(veriler, paketle, azami = OZET_KURALLARI.azamiBayt) {
-  let zarf;
-  for (const kirp of KIRPMALAR) {
-    zarf = await paketle(kirp ? veriler.map(veri => ({ ...veri, sirketler: Object.fromEntries(Object.entries(veri.sirketler).map(([id, bolum]) => [id, kirp(bolum)])), kirpildi: true })) : veriler);
-    if (zarf.length <= azami) break;
+const DAR_KAPSAM = KIRPMALAR.indexOf(darListeli);
+/**
+ * Kullanıcıların özetlerinden zarfı üretir (paketle(veriler) → metin); ilk kapsamdan başlayıp sınıra sığan ilkini verir: { zarf, kapsam }.
+ * Kapıcı 8 MB'ı aşan özeti hiç almaz, telefon eskisinde kalırdı.
+ */
+export async function sigdir(veriler, paketle, azami = OZET_KURALLARI.azamiBayt, ilk = 0) {
+  for (let kapsam = ilk; ; kapsam += 1) {
+    const kirp = KIRPMALAR[kapsam];
+    const zarf = await paketle(kirp ? veriler.map(veri => ({ ...veri, sirketler: Object.fromEntries(Object.entries(veri.sirketler).map(([id, bolum]) => [id, kirp(bolum)])), kirpildi: true })) : veriler);
+    if (zarf.length <= azami || kapsam === KIRPMALAR.length - 1) return { zarf, kapsam };
   }
-  return zarf;
 }
+// Satırların zarftaki yaklaşık boyu: sıkıştırılır, şifrelenir, base64 yazılır.
+const zarfBoyu = satirlar => (gzipSync(JSON.stringify(satirlar)).length * 4) / 3;
 
 /**
  * @param {object} o
@@ -116,7 +122,7 @@ export function createMobileSync({ store, license, mobileRemote, dispatch, clock
     : null;
   let ofis = null;
   let hazir = null;
-  const durum = { son: null, kayit: null, kirliIlk: null, kirliSon: null, veriGun: "", veriSayisi: 0, sonVeri: 0, sonKayitImzasi: "", lisansRet: null, kayitHatasi: null, bekleyenGuvenlik: false };
+  const durum = { son: null, kayit: null, kirliIlk: null, kirliSon: null, veriGun: "", veriSayisi: 0, sonVeri: 0, sonKayitImzasi: "", lisansRet: null, kayitHatasi: null, bekleyenGuvenlik: false, kapsam: 0 }; // kapsam: hattın taşıyabildiği ilk KIRPMALAR sırası (program açık kaldıkça)
   let kuyruk = Promise.resolve();
   let tur = null;
   let kapali = false;
@@ -152,24 +158,52 @@ export function createMobileSync({ store, license, mobileRemote, dispatch, clock
     return { status: captured.res.statusCode, ok: captured.res.statusCode === 200 && payload?.ok === true, data: payload?.data };
   }
 
-  // Listenin tamamı. Okumalar arasında masaüstüne sıra verilir (icIstek); bu arada kayıt silinir ya da girerse sonraki okuma kayar: toplam
-  // değişirse liste baştan okunur (en çok üç kez), iki kez gelen satır kimliğiyle bir kez yazılır. Dönüş: ince satırlar + total; uç vermezse null.
-  async function butunListe(userId, yol, anahtar, alanlar) {
+  async function listeSayfasi(userId, { yol, anahtar, alanlar }, sirketId, offset) {
+    const r = await icIstek(userId, `/api/workspace${yol}?hofCompany=${encodeURIComponent(sirketId)}&limit=${OZET_KURALLARI.listeOkuma}&offset=${offset}`);
+    if (!r.ok) return null;
+    return { [anahtar]: r.data[anahtar].map(satir => Object.fromEntries(alanlar.map(alan => [alan, satir[alan]]))), total: r.data.total, hasMore: r.data.hasMore };
+  }
+
+  // Listenin tamamı (ilk: okunmuş ilk sayfa). Okumalar arasında masaüstüne sıra verilir (icIstek); bu arada kayıt silinir ya da girerse sonraki okuma
+  // kayar. Her okuma öncekinin son satırından başlar: o satır yerinde değilse ya da toplam değiştiyse liste baştan okunur (en çok üç kez); iki kez gelen
+  // satır kimliğiyle bir kez yazılır. Uç vermezse null.
+  async function butunListe(userId, liste, sirketId, ilk) {
+    const { anahtar } = liste;
+    let sayfa = ilk;
     for (let deneme = 1; ; deneme += 1) {
       const satirlar = new Map();
       const toplamlar = new Set();
-      let okunan = 0;
-      let sayfa;
-      do {
-        sayfa = await icIstek(userId, `${yol}&limit=${OZET_KURALLARI.listeOkuma}&offset=${okunan}`);
-        if (!sayfa.ok) return null;
-        for (const satir of sayfa.data[anahtar]) satirlar.set(satir.id, Object.fromEntries(alanlar.map(alan => [alan, satir[alan]])));
-        okunan += sayfa.data[anahtar].length;
-        toplamlar.add(sayfa.data.total);
-      } while (sayfa.data.hasMore);
-      const { total } = sayfa.data;
-      if ((toplamlar.size === 1 && satirlar.size === total) || deneme === 3) return { [anahtar]: [...satirlar.values()], total, hasMore: false };
+      let offset = 0;
+      let kaydi = false;
+      for (;;) {
+        for (const satir of sayfa[anahtar]) satirlar.set(satir.id, satir);
+        toplamlar.add(sayfa.total);
+        if (!sayfa.hasMore) break;
+        const son = sayfa[anahtar].at(-1).id;
+        offset += sayfa[anahtar].length - 1;
+        sayfa = await listeSayfasi(userId, liste, sirketId, offset);
+        if (!sayfa) return null;
+        kaydi ||= sayfa[anahtar][0]?.id !== son;
+      }
+      const { total } = sayfa;
+      if ((!kaydi && toplamlar.size === 1 && satirlar.size === total) || deneme === 3) return { [anahtar]: [...satirlar.values()], total, hasMore: false };
+      sayfa = await listeSayfasi(userId, liste, sirketId, 0);
+      if (!sayfa) return null;
     }
+  }
+
+  // İlk okumaya sığmayan listelerin kalanı okunur; dönüş: özetin deneneceği ilk kapsam. Uç her okumada bütün listeyi yeniden hesaplar (binlerce kayıtta
+  // masaüstünü bekletir): bütün listelerin zarfa sığmayacağı ilk sayfalardan belliyse kalanı okunmaz. 1,5: ilk sayfadan yapılan tahminin payı.
+  async function listeleriTamamla(kullanicilar) {
+    const yarim = kullanicilar.flatMap(({ userId, veri }) => Object.entries(veri.sirketler).flatMap(([sirketId, bolum]) => LISTELER.filter(({ yol }) => bolum[yol]?.hasMore).map(liste => ({ userId, sirketId, bolum, liste }))));
+    const boy = yarim.reduce((toplam, { bolum, liste: { yol, anahtar } }) => toplam + (zarfBoyu(bolum[yol][anahtar]) * bolum[yol].total) / bolum[yol][anahtar].length, 0);
+    if (durum.kapsam >= DAR_KAPSAM || boy > OZET_KURALLARI.azamiBayt * 1.5) return Math.max(durum.kapsam, DAR_KAPSAM);
+    for (const { userId, sirketId, bolum, liste } of yarim) {
+      const butun = await butunListe(userId, liste, sirketId, bolum[liste.yol]);
+      if (butun) bolum[liste.yol] = butun;
+      else for (const key of Object.keys(bolum)) if (key === liste.yol || key.startsWith(`${liste.yol}/`)) delete bolum[key];
+    }
+    return durum.kapsam;
   }
 
   async function kullaniciOzeti(userId, uretim) {
@@ -178,17 +212,17 @@ export function createMobileSync({ store, license, mobileRemote, dispatch, clock
     const sirketler = {};
     for (const company of oturum.data.companies || []) {
       const q = `company=${encodeURIComponent(company.id)}`;
-      const hq = `hofCompany=${encodeURIComponent(company.id)}`;
       const bolum = {};
       for (const p of ["/cash", "/bank", "/bank/accounts", "/plans", "/overview"]) {
         const r = await icIstek(userId, `/api/mobil${p}?${q}`);
         if (r.ok) bolum[p] = r.data;
       }
-      for (const { yol, anahtar, alanlar, ayrinti } of LISTELER) {
-        const liste = await butunListe(userId, `/api/workspace${yol}?${hq}`, anahtar, alanlar);
-        if (!liste) continue;
-        bolum[yol] = liste;
-        for (const item of liste[anahtar].slice(0, OZET_KURALLARI[ayrinti])) {
+      for (const liste of LISTELER) {
+        const { yol, anahtar, ayrinti } = liste;
+        const ilk = await listeSayfasi(userId, liste, company.id, 0); // kalanı: listeleriTamamla
+        if (!ilk) continue;
+        bolum[yol] = ilk;
+        for (const item of ilk[anahtar].slice(0, OZET_KURALLARI[ayrinti])) {
           const r = await icIstek(userId, `/api/mobil${yol}/${encodeURIComponent(item.id)}?${q}`);
           if (r.ok) bolum[`${yol}/${item.id}`] = r.data;
         }
@@ -321,16 +355,25 @@ export function createMobileSync({ store, license, mobileRemote, dispatch, clock
       const veri = await kullaniciOzeti(userId, uretim);
       if (!veri) continue;
       n += 1;
-      kullanicilar.push({ anahtar: `u${n}`, veri, cihazlar: devs.map(d => ({ id: d.id, sifre: d.encKey })) });
+      kullanicilar.push({ anahtar: `u${n}`, userId, veri, cihazlar: devs.map(d => ({ id: d.id, sifre: d.encKey })) });
     }
-    const zarf = await sigdir(
+    const ilkKapsam = await listeleriTamamla(kullanicilar);
+    const { zarf, kapsam } = await sigdir(
       kullanicilar.map(k => k.veri),
       veriler => ozetPaketle({ ofis: ofis.id, sira, uretim, kullanicilar: kullanicilar.map((k, i) => ({ ...k, veri: veriler[i] })), imzaAnahtari: ofis.imzaAnahtari }),
+      OZET_KURALLARI.azamiBayt,
+      ilkKapsam,
     );
     const sonuc = await istemci.ozetYukle(ofis, zarf);
     if (sonuc.ok) {
       durum.kirliIlk = durum.kirliSon = null;
       return sonucYaz({ ok: true, data: { sira, cihaz: liste.length, kullanici: kullanicilar.length, bayt: zarf.length } });
+    }
+    // Hat bu boyu süresinde taşıyamadı: sonraki turda bir küçük kapsam yüklenir (yoksa her yükleme aynı yerde düşer, özet hiç yenilenmezdi).
+    if (sonuc.zamanAsimi && kapsam < KIRPMALAR.length - 1) {
+      durum.kapsam = kapsam + 1;
+      durum.kirliIlk ??= t;
+      durum.kirliSon ??= t;
     }
     return sonucYaz(sonuc);
   }

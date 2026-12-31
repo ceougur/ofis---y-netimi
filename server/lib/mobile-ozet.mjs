@@ -176,7 +176,7 @@ export function kapiIstemcisi({ url, fetchImpl, simdi, kayitSimdi = simdi, kayit
         signal: AbortSignal.timeout(30_000),
       });
     } catch (error) {
-      return { ok: false, code: "kapi-ag", error: `Kapıcıya ulaşılamadı (${error?.cause?.code || error?.name || "ağ"}).` };
+      return { ok: false, code: "kapi-ag", error: `Kapıcıya ulaşılamadı (${error?.cause?.code || error?.name || "ağ"}).`, ...(error?.name === "TimeoutError" ? { zamanAsimi: true } : {}) };
     }
     const tarih = Date.parse(yanit.headers?.get?.("date") || "");
     if (Number.isFinite(tarih)) saatOlc(tarih);

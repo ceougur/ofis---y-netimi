@@ -22,6 +22,12 @@ export function bagla(deps) {
   el("offline-open")?.addEventListener("click", openFromLogin);
 }
 export const aktif = () => Boolean(offline.veri);
+/** Son özet şirketin bütün carilerini ve ürünlerini taşıyor mu. Eski sürümün özetinde, kırpılmış özette ve yetkisi olmayan bölümde hayır. */
+export function tamListe(company) {
+  const c = offline.veri?.sirketler?.[company];
+  const tam = (yol, anahtar) => Array.isArray(c?.[yol]?.[anahtar]) && c[yol][anahtar].length === c[yol].total;
+  return !offline.veri?.kirpildi && tam("/accounts", "accounts") && tam("/stock", "items");
+}
 
 // ---------- Eşleme ----------
 export async function sifreAnahtari() {
