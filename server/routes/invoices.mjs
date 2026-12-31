@@ -1580,6 +1580,9 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const manage = canUser(user, "invoices.manage");
     const kind = INVOICE_KINDS[row.kind];
     const activeReturns = returns.filter(item => item.status === "issued").length;
+    // 2.5.8 (G24): taksitlerine elle dokunulmuş açık kartın en erken vadesi — Düzenle'de kart yeniden kurulacaksa onay penceresi elle verilenlerin silineceğini söyler.
+    const handSet = plan?.status === "active" && manage && row.status === "issued" && !modifyBlock(row, activeReturns, plan) ? handSetItems(ownPlanToKeep(row))?.[0].dueDate : "";
+    if (handSet) plan.handSet = handSet;
     const bankFee = row.status === "issued" ? bankFeeOf(row.id) : null;
     const cancelLimit = cancelWindowOf(row);
     const cancelRecheck = cancelRecheckOf(row, cancelLimit);
@@ -3598,15 +3601,20 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   const samePlanShape = (keep, payment) =>
     Boolean(keep) && payment.mode === "installments" && Math.abs((Number(payment.rest) || 0) - keep.total) < 0.005 && Number(payment.installments?.count) === Number(keep.installments.count) &&
     String(payment.installments?.firstDue || "") === String(keep.installments.firstDue || "") && Number(payment.installments?.everyMonths || 1) === Number(keep.installments.everyMonths || 1);
+  // Kartın taksitleri, faturanın kayıtlı ödeme planından farklıysa (vade, tutar ya da açıklama elle değişmiş); değilse null.
+  function handSetItems(keep) {
+    if (!(keep?.total > 0)) return null;
+    const items = store.all("SELECT due_date AS dueDate, amount, note FROM plan_items WHERE plan_id = ? ORDER BY due_date, seq", keep.id);
+    const shape = list => JSON.stringify(list.map(item => [item.dueDate, Math.round((Number(item.amount) || 0) * 100), item.note || ""]));
+    return items.length && shape(items) !== shape(plans().validDistribution(keep.installments, keep.total)) ? items : null;
+  }
   // 2.5.5 G3 (S-255-10 = B: elle verilen vade ve açıklama durur, tutar farkı son taksite): Düzenle'de elle dokunulmuş kendi kartın yeni kalanla farkı (kuruş farkı 0 olabilir: yalnız fatura
   // tarihi değişti). null: kart korunmaz, bugünkü yol (yeni plan). keep.total ↔ kayıtlı kalan: kartı başka kayıt (iade) kesmişse korunmaz.
   function touchedCardDelta(keep, edit, doc, payment) {
     if (!keep || keep.closed || !edit || payment.mode !== "installments" || doc.account.id !== edit.accountId || !samePlanShape({ ...keep, total: Number(payment.rest) || 0 }, payment)) return null;
     if (Math.abs((Number(parseJson(edit.paymentJson, {}).rest) || 0) - keep.total) >= 0.005) return null;
-    const items = store.all("SELECT due_date AS dueDate, amount, note FROM plan_items WHERE plan_id = ? ORDER BY due_date, seq", keep.id);
-    if (!items.length || items.some(item => item.dueDate < doc.date)) return null;
-    const shape = list => JSON.stringify(list.map(item => [item.dueDate, Math.round((Number(item.amount) || 0) * 100), item.note || ""]));
-    if (shape(items) === shape(plans().validDistribution(keep.installments, keep.total))) return null;
+    const items = handSetItems(keep);
+    if (!items || items.some(item => item.dueDate < doc.date)) return null;
     return roundMoney((Number(payment.rest) || 0) - keep.total);
   }
   /**

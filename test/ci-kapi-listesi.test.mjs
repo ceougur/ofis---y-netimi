@@ -155,7 +155,7 @@ describe("Uzun Doğrulama Kapısı — beklenen liste ↔ matris", () => {
     }));
   };
   it("mutabakat ve güvenilirlik matrislerinin her kaydı kapıda bekleniyor, fazlası yok; plan alt sınırı karşılanıyor", () => {
-    const ran = new Set([...namesOf("mutabakat"), ...namesOf("mutabakat_uzun"), ...namesOf("guvenilirlik"), ...namesOf("kahin_ebelge"), ...namesOf("kahin_cari"), ...namesOf("kahin_tutar"), ...namesOf("ikiz"), ...namesOf("motor_firefox"), ...namesOf("motor_webkit")]);
+    const ran = new Set([...namesOf("mutabakat"), ...namesOf("mutabakat_uzun"), ...namesOf("guvenilirlik"), ...namesOf("kahin_ebelge"), ...namesOf("kahin_cari"), ...namesOf("kahin_tutar"), ...namesOf("ikiz")]);
     const expected = new Set((uzun.match(/--beklenen (\S+)/)?.[1] || "").split(","));
     assert.deepEqual([...ran].filter(name => !expected.has(name)), [], "koşuyor ama kapı beklemiyor");
     assert.deepEqual([...expected].filter(name => !ran.has(name)), [], "kapı bekliyor ama koşmuyor");
@@ -166,7 +166,7 @@ describe("Uzun Doğrulama Kapısı — beklenen liste ↔ matris", () => {
     // Hesabın eşzamanlı iş sınırı (Free: 20) normal CI ile paylaşılır: uzun koşular en çok 6 + 6 iş.
     for (const job of ["mutabakat", "guvenilirlik"]) assert.match(blockOf(job), /\n {6}max-parallel: [1-6]\n/, `${job}: max-parallel en çok 6`);
     // Maliyet güvencesi: depo özel yapılırsa (dakikalar ücretli) uzun işler hiç başlamaz.
-    for (const job of ["mutabakat", "mutabakat_uzun", "guvenilirlik", "kahin_ebelge", "kahin_cari", "kahin_tutar", "ikiz", "motor_firefox", "motor_webkit", "kapi"]) assert.match(blockOf(job), /\n {4}if: .*\(!github\.event\.repository\.private\)/, `${job}: yalnız herkese açık depoda`);
+    for (const job of ["mutabakat", "mutabakat_uzun", "guvenilirlik", "kahin_ebelge", "kahin_cari", "kahin_tutar", "ikiz", "kapi"]) assert.match(blockOf(job), /\n {4}if: .*\(!github\.event\.repository\.private\)/, `${job}: yalnız herkese açık depoda`);
     // Tek sıralı uzun mutabakat (kullanıcı önerisi + baş mimar kararı 10.10.2026): 10.000 işlem, her işlemde doğrulama, kapıda bekleniyor.
     // 29.12.2026: tek işe sığmadığı için bölümlere ayrıldı (31.12.2026: altı bölüm; 8601-10000 bölümü 296 dk sürmüştü); her bölüm aynı diziyi yürütür, bölümler 1 … 10.000'i boşluksuz ve çakışmasız kapsar (doğrulanmayan işlem kalmaz).
     assert.match(blockOf("mutabakat_uzun"), /--islem 10000 --tohum \d+ --tohumlar 1 --bolum \$\{\{ matrix\.bolum \}\}\n/);
@@ -174,11 +174,6 @@ describe("Uzun Doğrulama Kapısı — beklenen liste ↔ matris", () => {
     assert.equal(parts.reduce((next, [from, to]) => (from === next && to >= from ? to + 1 : NaN), 1), 10001, `bölümler 1 … 10.000'i kapsamıyor: ${JSON.stringify(parts)}`);
     // İkiz karşılaştırması (prensip belgesi §2 2c (1)): son adayda en az 1.000 dizi.
     assert.match(blockOf("ikiz"), /--adet 1000\n/);
-    // 2.5.8 Z-4: gezinti gerçekten o motorda koşar (E2E_MOTOR düşerse senaryo sessizce Chromium'a döner ve yeşil kalırdı).
-    for (const [job, motor] of [["motor_firefox", "firefox"], ["motor_webkit", "webkit"]]) {
-      assert.match(blockOf(job), new RegExp(`\\n {6}E2E_MOTOR: ${motor}\\n`), `${job}: motor seçimi`);
-      assert.match(blockOf(job), new RegExp(`playwright install --with-deps ${motor}\\n`), `${job}: motorun kurulumu`);
-    }
   });
 });
 

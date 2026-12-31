@@ -33,12 +33,12 @@ jobs:
         node: [22, 24]
         parca: [1, 2]
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v4
         with:
           # Etiketler: gerçek eski sürümlerin (v2.0.17…) koduyla üretilen veriden güncelleme testleri (2.0.21).
           fetch-depth: 0
           fetch-tags: true
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
           cache: npm
@@ -50,7 +50,7 @@ jobs:
         run: node tools/kanit.mjs kos npm-test-p${{ matrix.parca }}-${{ matrix.os }}-node${{ matrix.node }} node tools/test-parca.mjs ${{ matrix.parca }}/2
         env:
           KANIT_DIR: kanit-cikti
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: kanit-${{ matrix.os }}-node${{ matrix.node }}-p${{ matrix.parca }}
@@ -65,12 +65,12 @@ jobs:
     env:
       KANIT_DIR: kanit-cikti
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v4
         with:
           # Etiketler: senaryo-banka-210-temel adım 10 eski veriyi GERÇEK v2.0.23 koduyla üretir (ileri tarihli eski havale).
           fetch-depth: 0
           fetch-tags: true
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
@@ -309,13 +309,13 @@ jobs:
       - run: node tools/kanit.mjs kos e2e-sirket-canli-yetki-244 npm run test:sirket-canli-yetki-244
       - run: node tools/kanit.mjs kos e2e-sema-kapisi-bs7 npm run test:sema-kapisi-bs7
       - run: node tools/kanit.mjs kos e2e-baslarken-244 npm run test:baslarken-244
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: e2e-ekran-goruntuleri
           path: test/e2e/artifacts/
           if-no-files-found: ignore
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: kanit-e2e
@@ -330,12 +330,12 @@ jobs:
     env:
       KANIT_DIR: kanit-cikti
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v4
         with:
           # Etiketler: mobil yazma kâhininin E27'si eski veriyi GERÇEK v2.4.6 koduyla üretir.
           fetch-depth: 0
           fetch-tags: true
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
@@ -362,7 +362,7 @@ jobs:
       # 29.10.2026"; kanıt docs/kanit/2026-10-29/kahin-bakim-r123). --haric: E02 çifti — BİLİNEN KÂHİN FARKI (havale yoluna POS kimliği: plan sonucu adıyla yazmıyor;
       # ürün sahibi / baş mimar kararı bekler); karar verilince listeden çıkar.
       - run: node tools/kanit.mjs kos kahin-mobil-yazma npm run test:kahin-mobil-yazma -- --haric E02-es-havale-pos-mobil,E02-es-havale-pos-masaustu
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: kanit-kahin
@@ -378,8 +378,8 @@ jobs:
     env:
       KANIT_DIR: kanit-cikti
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
@@ -389,7 +389,7 @@ jobs:
       - run: node tools/kanit.mjs kos kahin-muhasebe-mutasyon python3 test/bagimsiz/muhasebe/mutasyon.py
         env:
           MUTASYON_HIZLI: "1"
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: kanit-kahin-mutasyon
@@ -407,11 +407,11 @@ jobs:
     needs: [test, e2e, kahin, kahin-mutasyon]
     if: always()
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v4
         with:
           pattern: kanit-*
           path: kanit
@@ -431,12 +431,12 @@ jobs:
     runs-on: ubuntu-latest
     needs: [kapi]
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 24
       - run: node tools/package.mjs
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v4
         with:
           name: destekofis-paket
           path: dist/

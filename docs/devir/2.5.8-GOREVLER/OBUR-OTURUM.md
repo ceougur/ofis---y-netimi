@@ -1,0 +1,31 @@
+# 2.5.8 — öbür oturumun iki görevi: MOBİL ve STOK-BANKA
+
+KULLANICI (31.12.2026 09.21 TSİ, AYNEN): "sabah raporu hazırlayan oturuma mobil işini kendi kopyasında yaptırabilirsin, düzeltmeyi ana dala atmaz yine sana verir 2.5.7 deki gibi, mahsuru olmayan başka 1 ajanın işinide verebilirsin hemen aynı şartlarda. karar senin"
+KULLANICI (aynı sabah, AYNEN): "whatsapp özel bilgi istiyor ben yapıyım demiştin bir önceki sefer" → WHATSAPP bu görevde YOK, ana oturumda kalır.
+BAŞ MİMAR KARARI: ikinci iş STOK-BANKA. Özel bilgi ve canlı servis istemez, başka paketi beklemez; 2.5.7'nin Alış Fiyatı kodunu siz yazdınız.
+
+**Tek cümle:** iki işi şimdi, kendi kopyanızda yazın; her birini yama ve notla ana oturuma teslim edin; depoya, dala, GitHub'a hiçbir şey göndermeyin.
+
+## Görevler
+| İş | Görev metni | Teslim sırası |
+|---|---|---|
+| MOBİL | `D1-mobil.md` (bütün maddeleri; yanıtlar içinde) | `mobil-1` = 18/1 (bütün cariler ve stok) → `mobil-2` = 18/3 (kaldığı yere dönsün) → `mobil-3` = 18/2 (ofis kapalıyken bütün cariler) |
+| STOK-BANKA | `D1-stok-banka.md` (bütün maddeleri; yanıtlar içinde) | her madde ayrı commit; `stok-banka-1` = 7, 13/3-p2.8, ET-64 · `stok-banka-2` = kalanı |
+
+İkisi birbirinden bağımsızdır: iki ayrı kopya, iki ayrı yama dizisi, aynı anda yürüyebilir. MOBİL 18/1'i hazır olunca bekletmeyin, önce o gelsin.
+
+## Şartlar
+Önce `ORTAK-KOD.md` okunur ve bağlayıcıdır; yanında `docs/devir/2.5.7-KOD-GOREVI.md` §3 (ekran testi tarifi), §6, §7 ve §8 aynen sürer. Yalnız şunlar farklıdır:
+1. **Taban:** ana oturumun iletisinde yazan commit (dal `claude/epic-thompson-w0lc2l`; ürün kodu v2.5.7 ile aynı). `git fetch --unshallow --tags origin` yalnız okumadır.
+2. **Gönderme yok:** ORTAK-KOD'daki "yedek dalına gönderin" ve ajan dalı sizin için GEÇMEZ. Depoya, dala, GitHub'a, canlı hiçbir servise yazmazsınız.
+3. **Teslim:** paket başına `git format-patch <önceki teslimin son commit'i> --stdout` + `<ad>-NOT.md`, 2.5.7'deki gibi özel sayfanıza dosya olarak (sonu `.txt`), yanında sha256; ardından ana oturuma üç satırlık ileti. NOT, ORTAK-KOD'daki rapor başlıklarıyla yazılır. Gönderilmiş yama değişmez, düzeltme üstüne yeni commit'tir.
+4. **İş kaybı olmasın:** yarım iş için en geç saatte bir `ara-<ad>.patch.txt` aynı sayfaya konur (üstüne yazılır).
+5. **Alt ajan:** her işi temiz bağlamlı BİR alt ajan yazar (efor `high`, sizin modelinizle); siz farkı ve testleri okuyup yeniden koşarsınız; ardından yazanın notunu görmeyen başka bir ajan yalnız hata arar. Bulgu düzelir, ikinci turdan sonra hâlâ kırmızıysa o madde çıkarılır ve yazılır.
+6. **Yollar:** ORTAK-KOD'daki `/root/destek-ortam` ve `/tmp/claude-0/…` ana oturumun makinesidir; sizde kendi klasörünüz geçer. Yük kuralı kendi makineniz içindir.
+7. **Tam `npm test`:** paket başına bir kez, kendi makinenizde (2.5.7'deki gibi). ORTAK-KOD'un "koşmayın" listesinin kalanı aynen: 5.000+ mutabakat, 100 binlik ölçüm, bütün e2e yığını ana oturumda.
+8. **MOBİL 18/2** WhatsApp işinin birleşmesini BEKLEMEZ (`D1-mobil.md`'deki o koşul sizin için kalktı): `server/lib/mobile-sync.mjs`'de yalnız kendi satırlarınıza dokunun, çakışmayı ana oturum çözer.
+9. **STOK-BANKA komşuları:** `server/routes/invoices.mjs` ve `client/assets/hof-invoices.js`'e aynı anda başka ajanlar da dokunuyor; yalnız görevde yazılı yerlere girin. GÖÇ YOK.
+10. **Commit imzası:** `Co-Authored-By: Claude <noreply@anthropic.com>` + kendi oturumunuzun `Claude-Session` satırı. Model adı koda, commit'e, nota yazılmaz.
+11. **Sorular ve yeni bulgular ana oturuma:** kullanıcıya sormayın. Yeni bulgu düzeltilmez; koşulmuş örnek, neden, üç şık ve önerinizle yazılır, kullanıcıya ana oturum sorar. Yanıtı beklerken öbür işe geçin.
+
+Birleştirme, yeniden koşu, dar kontrol, 100 binlik ölçüm, GitHub, Windows ve yayın ana oturumundur.
