@@ -69,6 +69,7 @@ const H = {
   "birinci fatura bütünüyle iade, ikinci kart kısmen, 200": { mayis: 0, adim: [parcaliFatura("01.11", 550, "01.05"), elleKart("02.11", 550, [["20.12", 550]]), borc("03.11", 330, "01.06"), elleKart("04.11", 330, [["01.12", 90]]), iade("10.11", 0, 550), tahsilat("20.11", 200)], bekle: [0, 0, 130, [0, 0, 0, null], [330, 200, 130, [0]]] },
   // 1-İ: stoktan iade ikinci kartı bitirir; artan 200 birinci karttan bir kez düşer (sondan küçülür: 300 + 100).
   "iki kart TAM, stoktan iade 800": { mayis: 400, adim: [...ayir(...TAM), stokIade("10.11", 800)], bekle: [300, 400, 400, [400, 0, 400, [300, 100]], [0, 0, 0, null]] },
+  "ikinci kart hiç bölünmemiş, stoktan iade 100": { mayis: 600, adim: [...ayir([["01.12", 300]], []), stokIade("10.11", 100)], bekle: [300, 300, 1100, [600, 0, 600, [300]], [500, 0, 500, []]] },
   // 1-K: karttan alınan, taksitleri aşan para o kartta kalır.
   "ikinci kartından 500": { mayis: 600, adim: AB([karttan("10.11", 1, 500)]), bekle: [300, 300, 700, [600, 0, 600, [300]], [600, 500, 100, [0]]] },
   "ikinci kartından, açıldığı gün 500": { mayis: 600, adim: AB([karttan("04.11", 1, 500)]), bekle: [300, 300, 700, [600, 0, 600, [300]], [600, 500, 100, [0]]] },
