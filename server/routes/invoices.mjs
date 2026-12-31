@@ -58,7 +58,7 @@ import { systemClock } from "../lib/clock.mjs";
 import { RESTORE_NOTICE_KEY } from "../lib/company-backups.mjs";
 import { archivedFaces, attachDevirSide, carriedInvoices, entryOffsets, kalemBelgesi, openReopened, pastManualEntries, reopenedOf } from "../lib/devir/open-items.mjs";
 import { archiveInvoiceToken, archiveReturnCandidates, archiveYearsOf, closedArchives, parseArchiveInvoiceId, parseKalemInvoiceId, readArchiveInvoice, writeReturnArchiveRef } from "../lib/devir/archive-invoices.mjs";
-import { samePrice } from "../lib/stock-price.mjs";
+import { reboughtItems, samePrice } from "../lib/stock-price.mjs";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -1339,6 +1339,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const force = forceOf(body);
     const before = linesOf(existing.id);
     const beforePrices = stock()?.invoiceStock?.pricesOf(existing.id) || [];
+    const rebought = reboughtItems(store, existing.id, beforePrices);
     const oldCash = store.all("SELECT kind, amount, method, date, event_id AS eventId, fin_ref AS finRef, created_by AS createdBy FROM account_entries WHERE source = 'invoice' AND source_id = ? AND kind IN ('in', 'out') ORDER BY rowid", existing.id);
     // Aşama 7 (plan §3.8): eski peşin satırların satır anahtarı (lineKey) payment_json'daki sırayla (satırlar o sırayla yazıldı); anahtarsız eski
     // faturada i0, i1… (ekran da öyle gönderir). Hesap (fin_ref) satırın kendisinden: Banka'dan "Bu Hesaba Ata" sonradan bağlamış olabilir.
@@ -1424,7 +1425,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const recut = existing.kind === "sale_return" && (existing.originalId || doc.original?.archived) && !sameReturn;
       if (recut) undoReturnCuts(user, existing, touched, `İade düzenlendi ${existing.number}`, { ownWithoutRecord: false });
       const pre = recut ? originalStateOf(doc.original, existing.accountId) : null;
-      const written = writeIssued(user, doc, payment, { id: existing.id, force, edit: existing, pre, keepEvents, keepers, keepPlan, oldCard, keepCheques, sameReturn, first, firstMove });
+      const written = writeIssued(user, doc, payment, { id: existing.id, force, edit: { ...existing, rebought }, pre, keepEvents, keepers, keepPlan, oldCard, keepCheques, sameReturn, first, firstMove });
       // 2.5.0 İzleyen tur 2 — S241 = A (tasarım §20.1): Düzenle azalışlarının kaydı (payment_json.editCuts; kuyruk ve kapama defteri her kaydı faturaya gelen iade gibi okur — lib/cover-scope.mjs
       // withEditCuts). writeIssued ödeme alanını formdan yeniden yazar: önceki kayıtlar taşınır (artışta en yeniden geriye azalır — artan tutar kartı büyütmez, faturanın vadesiyle ayrı
       // açık durur: S242 = A); cari değişince ya da fatura taksitliye dönünce kayıtlar düşer (BİLİNEN SINIR §20.1). Yeni azalış kaydı kart payının azalışı ölçüldükten SONRA eklenir
@@ -2555,8 +2556,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   const saleCostOf = (itemId, recorded) => recorded.get(itemId)?.cost || Number(stock()?.invoiceStock?.itemFor(itemId)?.unitPrice) || 0;
   // 2.5.4: Düzenle yeni bir alış değildir — kartın Alış Fiyatı yalnız bu faturadaki fiyat değiştiyse ve kart hâlâ bu faturanın fiyatını taşıyorsa yenilenir (0: yazılmaz). Eski alış açılıp
   // kaydedilince sonraki alışın ya da elle yazılanın yerine eski fiyat geçiyordu. Faturaya yeni eklenen ürün yeni alış sayılır.
-  function editedCardPrice(itemId, price, previous) {
+  // 2.5.8 (S-258-25 = A): aynı fiyattan daha yeni alış varsa kart onundur; eski faturanın düzeltmesi yazmaz.
+  function editedCardPrice(edit, itemId, price, previous) {
     if (!previous) return price;
+    if (edit.rebought.has(itemId)) return 0;
     const card = Number(stock().invoiceStock.itemFor(itemId).unitPrice) || 0;
     return price !== previous.price && samePrice(card, previous.price) ? price : 0;
   }
@@ -3955,7 +3958,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
             reason: stockReason(doc.kind),
             invoiceId,
             force: force.stock === true,
-            unitCost: doc.kind !== "purchase" || index !== lastLineOf.get(input.itemId) ? 0 : edit ? editedCardPrice(input.itemId, linePrices[index], recorded.get(input.itemId)) : linePrices[index],
+            unitCost: doc.kind !== "purchase" || index !== lastLineOf.get(input.itemId) ? 0 : edit ? editedCardPrice(edit, input.itemId, linePrices[index], recorded.get(input.itemId)) : linePrices[index],
             first: firstMove && { ...firstMove, by: keepers?.goods({ itemId: input.itemId, kind: stockKind(doc.kind), qty: line.qty })?.createdBy || user.id },
           });
           touched.items.add(input.itemId);

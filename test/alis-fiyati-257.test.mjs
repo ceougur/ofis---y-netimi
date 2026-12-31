@@ -88,11 +88,26 @@ describe("Alış Fiyatı: yanlış belge kalkınca kart ve devir açılışı", 
     await S("110'luk giriş silinip geri yüklenir", 110, 2310, async u => { await o.girisSil(u, await o.giris(u, 110, ARALIK)); await o.geriYukle(); });
     await S("110'luk giriş iadeye, sonra yeniden alışa çevrilir", 110, 2310, async u => { const id = await o.giris(u, 110, ARALIK); await o.girisDuzelt(u, id, { reason: "return" }); assert.equal(await o.kart(u), 100); await o.girisDuzelt(u, id, { reason: "" }); });
     await S("iade olarak girilen 110 alışa çevrilir: karta hiç yazmamıştı", 100, 2100, async u => { await o.girisDuzelt(u, await o.giris(u, 110, ARALIK, { reason: "return" }), { reason: "" }); await o.iptal(await o.alis([[u, 1000]], ARALIK)); });
-    await S("100'lük iki alıştan eskisi Düzenle ile 130: kart 130, sonraki yanlışta da", 130, null, async u => { const id = await o.alis([[u, 100]], ARALIK); await o.alis([[u, 100]], ARALIK); await o.duzenle(id, [[u, 130]]); await o.iptal(await o.alis([[u, 1000]], ARALIK)); });
+    // 2.5.8 S-258-25 = A: aynı fiyattan iki alışın eskisi düzeltilince kart en son alışta kalır (2.5.7'de 130, 130 ve 150 bekleniyordu).
+    await S("100'lük iki alıştan eskisi Düzenle ile 130: kart 100 (S-258-25), sonraki yanlışta da", 100, null, async u => { const id = await o.alis([[u, 100]], ARALIK); await o.alis([[u, 100]], ARALIK); await o.duzenle(id, [[u, 130]]); await o.iptal(await o.alis([[u, 1000]], ARALIK)); });
     await S("alış 110, alış 150, yanlış 130; ilki Düzenle ile 130: kartı yazan yanlıştır, Düzenle değil", 150, null, async u => { const id = await o.alis([[u, 110]], ARALIK); await o.alis([[u, 150]], ARALIK); const yanlis = await o.alis([[u, 130]], ARALIK); await o.duzenle(id, [[u, 130]]); await o.iptal(yanlis); });
-    await S("alış 110, alış 110, yanlış 150; ilki Düzenle ile 130: yanlış olmasa kart 130 olurdu", 130, null, async u => { const id = await o.alis([[u, 110]], ARALIK); await o.alis([[u, 110]], ARALIK); const yanlis = await o.alis([[u, 150]], ARALIK); await o.duzenle(id, [[u, 130]]); await o.iptal(yanlis); });
-    await S("alış 110, giriş 110, ilki Düzenle ile 150, sonra giriş 130 yapılır: kart 150 kalır", 150, null, async u => { const id = await o.alis([[u, 110]], ARALIK); const g = await o.giris(u, 110, ARALIK); await o.duzenle(id, [[u, 150]]); await o.girisDuzelt(u, g, { unitPrice: "130" }); await o.iptal(await o.alis([[u, 1000]], ARALIK)); });
+    await S("alış 110, alış 110, yanlış 150; ilki Düzenle ile 130: kart ikinci alışın 110'unda (S-258-25)", 110, null, async u => { const id = await o.alis([[u, 110]], ARALIK); await o.alis([[u, 110]], ARALIK); const yanlis = await o.alis([[u, 150]], ARALIK); await o.duzenle(id, [[u, 130]]); await o.iptal(yanlis); });
+    await S("alış 110, giriş 110, ilki Düzenle ile 150, sonra giriş 130 yapılır: son alış giriştir (S-258-25)", 130, null, async u => { const id = await o.alis([[u, 110]], ARALIK); const g = await o.giris(u, 110, ARALIK); await o.duzenle(id, [[u, 150]]); await o.girisDuzelt(u, g, { unitPrice: "130" }); await o.iptal(await o.alis([[u, 1000]], ARALIK)); });
     await S("110'luk iki alış, ilki bedelsize çevrilir, sonra 130 yazılır: kart ikincinin fiyatında", 110, null, async u => { const id = await o.alis([[u, 110]], ARALIK); await o.alis([[u, 110]], ARALIK); for (const f of [0, 130]) await o.duzenle(id, [[u, f], [kilim, 60]]); await o.iptal(await o.alis([[u, 1000]], ARALIK)); });
+    // S-258-25'in sıraları. HANGİ YANLIŞ KOD GEÇERDİ? Düzenle'de karta hiç yazmayan "yenisi düzeltilir"de (100), yalnız kartın SON olayına bakan "sonra Excel 100"de (130), sonradan düşen alışı sayan
+    // "ikincisi yanlışmış"ta (100), yalnız Düzenle anına bakıp iptalde yeniden okumayan "eski düzelir, ikincisi iptal"de kırmızı olur.
+    await S("100'lük iki alıştan yenisi Düzenle ile 130: kart 130", 130, null, async u => { await o.alis([[u, 100]], ARALIK); await o.duzenle(await o.alis([[u, 100]], ARALIK), [[u, 130]]); await o.iptal(await o.alis([[u, 1000]], ARALIK)); });
+    await S("100'lük üç alıştan ortadaki 130: kart 100", 100, null, async u => { await o.alis([[u, 100]], ARALIK); const id = await o.alis([[u, 100]], ARALIK); await o.alis([[u, 100]], ARALIK); await o.duzenle(id, [[u, 130]]); });
+    await S("100'lük alış ve 100'lük giriş, alış 130: kart 100", 100, null, async u => { const id = await o.alis([[u, 100]], ARALIK); await o.giris(u, 100, ARALIK); await o.duzenle(id, [[u, 130]]); });
+    await S("100'lük iki alış, sonra Excel 100, eskisi 130: kart 100", 100, null, async (u, ad) => { const id = await o.alis([[u, 100]], ARALIK); await o.alis([[u, 100]], ARALIK); await o.excel([[ad, 100]]); await o.duzenle(id, [[u, 130]]); });
+    await S("100'lük tek alış, sonra Excel 100, alış 130: kart 130 (bugünkü)", 130, null, async (u, ad) => { const id = await o.alis([[u, 100]], ARALIK); await o.excel([[ad, 100]]); await o.duzenle(id, [[u, 130]]); });
+    await S("100'lük iki alış, eskisi 130, sonra 140: kart 100", 100, null, async u => { const id = await o.alis([[u, 100]], ARALIK); await o.alis([[u, 100]], ARALIK); for (const f of [130, 140]) await o.duzenle(id, [[u, f]]); });
+    await S("100'lük iki alış, eskisi 130, sonra ikincisi iptal: kart 130", 130, null, async u => { const id = await o.alis([[u, 100]], ARALIK); const iki = await o.alis([[u, 100]], ARALIK); await o.duzenle(id, [[u, 130]]); await o.iptal(iki); });
+    await S("100'lük iki alış, ikincisi iptal edilir, sonra ilki 130: kart 130", 130, null, async u => { const id = await o.alis([[u, 100]], ARALIK); await o.iptal(await o.alis([[u, 100]], ARALIK)); await o.duzenle(id, [[u, 130]]); });
+    await S("100'lük iki alış, ikincisi 120 yapılır, sonra ilki 130: kart 120", 120, null, async u => { const id = await o.alis([[u, 100]], ARALIK); await o.duzenle(await o.alis([[u, 100]], ARALIK), [[u, 120]]); await o.duzenle(id, [[u, 130]]); });
+    await S("alış 100, alış 120, elle 100, ilki 130: kart 130 (bugünkü)", 130, null, async u => { const id = await o.alis([[u, 100]], ARALIK); await o.alis([[u, 120]], ARALIK); await o.elle(u, 100); await o.duzenle(id, [[u, 130]]); });
+    await S("alış 100, alış 110, elle 100, ilki 110, sonra 130: kart 130 (bugünkü)", 130, null, async u => { const id = await o.alis([[u, 100]], ARALIK); await o.alis([[u, 110]], ARALIK); await o.elle(u, 100); for (const f of [110, 130]) await o.duzenle(id, [[u, f]]); });
+    await S("alış 110, alış 130, yanlış 110, ilki 150, yanlış iptal: kart 130", 130, null, async u => { const id = await o.alis([[u, 110]], ARALIK); await o.alis([[u, 130]], ARALIK); const yanlis = await o.alis([[u, 110]], ARALIK); await o.duzenle(id, [[u, 150]]); await o.iptal(yanlis); });
     await S("depocunun 500'lük girişi karta geçmez", 100, 2100, async u => { await o.giris(u, 500, ARALIK, { kim: depocu }); assert.equal(await o.kart(u), 100); await o.iptal(await o.alis([[u, 1000]], ARALIK)); });
     await S("depocunun kartla aynı fiyatlı girişi sonradan 5 yapılır: karta geçmez", 100, 2100, async u => { const id = await o.giris(u, 100, ARALIK, { kim: depocu }); await o.girisDuzelt(u, id, { unitPrice: "5" }); await o.iptal(await o.alis([[u, 1000]], ARALIK)); });
     await S("fiyatsız girişe sonradan yazılan 110 fiyatlı karta geçmez", 100, 2100, async u => { await o.girisDuzelt(u, await o.giris(u, "", ARALIK), { unitPrice: "110" }); await o.iptal(await o.alis([[u, 1000]], ARALIK)); });
@@ -570,6 +585,8 @@ describe("Eski sürümün verisi", () => {
     for (const u of [faturali, urunu]) await o.alis([[u, 130]], "2026-12-05");
     await o.giris(girisli, 130, "2026-12-05");
     const baska = await o.alis([[urunu, 1000]], "2026-12-05");
+    const esit = await o.urun("Eşit Halı", 100);
+    const [ilk] = [await o.alis([[esit, 130]], "2026-12-05"), await o.alis([[esit, 130]], "2026-12-05")];
     const yanlis = [await o.alis([[faturali, 1000]], "2026-12-05"), await o.alis([[girisli, 1000]], "2026-12-05")];
     await o.kapat();
     o = await ac({ onceki: o, gun: "2026-12-20" });
@@ -577,6 +594,9 @@ describe("Eski sürümün verisi", () => {
     await o.duzenle(baska, [[girisli, 1000]]);
     for (const id of [baska, ...yanlis]) await o.iptal(id);
     assert.deepEqual([await o.kart(excelli), await o.kart(faturali), await o.kart(girisli), await o.kart(urunu)], [150, 130, 130, 130]);
+    await o.duzenle(ilk, [[esit, 140]]);
+    await o.iptal(await o.alis([[esit, 1000]], "2026-12-20"));
+    assert.equal(await o.kart(esit), 130, "S-258-25: eski sürümün aynı fiyatlı iki alışından eskisi düzeltilir");
     await o.iptal(await o.alis([[excelli, 150]], "2026-12-20"));
     await o.iptal(await o.alis([[excelli, 1000]], "2026-12-20"));
     assert.equal(await o.kart(excelli), 150, "fiyatı karttakiyle aynı olan alış kartı değiştirmemişti");

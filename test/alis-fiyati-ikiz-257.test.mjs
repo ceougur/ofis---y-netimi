@@ -1,8 +1,8 @@
 // 2.5.7 P2 — Alış Fiyatı'nın İKİZ KARŞILAŞTIRMASI (prensip §2 2c): aynı rastgele dizi iki üründe yürür; birinde ayrıca yanlış alışlar ve girişler yazılıp geri alınır (İptal, Sil, Düzenle ile başka
 // ürüne, giriş silme), ikizinde hiç yazılmaz. Sonunda kart, Dönem Kilidi'nin sakladığı fiyat, 1 Ocak açılışı ve devirden sonra iptal edilen Ocak alışının ardından kart kuruşu kuruşuna aynıdır.
 // Yeni bir fiyat kaynağı ya da geri alma yolu ekleyen paket kendi adımını buraya ekler.
-// İSTİSNA (sayılır, ders 62): karta ELLE, o anda zaten yazan fiyat yeniden yazılırsa program iz bırakmaz (değişiklik yok); iki karttan yalnız birinde öyleyse ikizler ayrılabilir. Alışın Düzenle'si karta
-// yalnız kart o an belgenin eski fiyatını taşıyorsa yazar (editedCardPrice): yanlış belge bu eşitliği rastlantıyla KURARSA kart doğru belgenin yeni fiyatını alır ve çift sayılmaz (bozarsa sayılır).
+// İSTİSNA (sayılır, ders 62): karta ELLE, o anda zaten yazan fiyat yeniden yazılırsa program iz bırakmaz (değişiklik yok); iki karttan yalnız birinde öyleyse ikizler ayrılabilir. (2.5.7'nin
+// ikinci istisnası, yanlış belgenin fiyatının düzeltilen alışınkine rastlaması, 2.5.8'de S-258-25 = A ile kalktı: daha yeni aynı fiyatlı belge varken Düzenle karta yazmaz.)
 // Eski kodda (v2.5.6) KIRMIZI: aynı tohumlarda ölçümlerin üçte bire yakını ayrılır. 25751, 25754 ve 25970: Ocak'ta girilen Aralık belgesini devirde unutan ya da kartın yenilenmesini Excel sanan kod da ayrılır; 25949: kart yeni
 // fiyata eşit diye onu Düzenle'nin yazdığını sanan kod.
 import assert from "node:assert/strict";
@@ -67,7 +67,6 @@ async function dizi(tohum, { cift = 12, havuz = false } = {}) {
       if (!d || (d.tur === "alış" && !d.tek)) return;
       // Az sayıda fiyatlı dizide Düzenle'nin yarısı, kartta duran yanlış belgenin fiyatını yazar (kart yeni fiyata eşittir ama onu yazan Düzenle değildir).
       if (havuz && d.tur === "alış" && c.yanlis.length && r(2)) f = c.yanlis.at(-1).f;
-      if (havuz && d.tur === "alış" && ayni(await o.kart(c.U), d.f) && !ayni(await o.kart(c.T), d.f)) c.istisna = true;
       d.f = f;
       for (const [n, u] of [c.U, c.T].entries()) {
         if (d.tur === "alış") await o.duzenle(d.id[n], [[u, f, 100]]);
