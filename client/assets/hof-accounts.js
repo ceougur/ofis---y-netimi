@@ -849,7 +849,7 @@
       { name: "district", label: "İlçe", maxlength: 80, value: a.district || "" },
       { name: "city", label: "İl", maxlength: 80, value: a.city || "" },
       { name: "postalCode", label: "Posta Kodu", maxlength: 10, value: a.postalCode || "" },
-      { name: "country", label: "Ülke", maxlength: 80, value: a.country || "Türkiye" },
+      { name: "country", label: "Ülke", maxlength: 80, value: a.country || (a.id ? "" : "Türkiye") },
       { name: "mersisNo", label: "MERSİS No", maxlength: 16, inputmode: "numeric", value: a.mersisNo || "" },
       { name: "tradeRegistry", label: "Ticaret Sicil No", maxlength: 40, value: a.tradeRegistry || "" },
       { name: "website", label: "Web Sitesi", maxlength: 200, value: a.website || "" },
@@ -1215,6 +1215,8 @@
           if (view.id === fresh.id) applyAccount(fresh);
           throw new Error("Bu cari siz düzenlerken başka biri tarafından değiştirildi; güncel hâli yüklendi. Değiştirdiğiniz alanlar formda duruyor; kontrol edip yeniden kaydedin.");
         }
+        const hane = String(data.phone || "").replace(/\D/g, "").length;
+        if (hane && hane < 10 && data.phone !== (account?.phone || "")) HOF.toast(`Telefon ${hane} haneli, eksik olabilir. WhatsApp ile yazabilmek için alan koduyla 10 hane gerekir (05xx xxx xx xx).`, { type: "info", timeout: 9000 });
         HOF.toast(options.savedMessage || (account ? "Cari güncellendi." : "Cari açıldı."), { type: "success", ...(options.savedMessage ? { timeout: 8000 } : {}) });
         if (typeof options.onSaved === "function") {
           HOF.emit("accounts-changed", { accountId: result.id });
@@ -2327,8 +2329,7 @@
         if (!Object.values(roles).includes("name")) throw new Error("Ad Soyad / Unvan kolonunu seçin.");
         const typeMap = form ? typeChoices(form) : {};
         const result = await HOF.importApi("/api/workspace/accounts/import", { method: "POST", body: { matrix, headerAt: preview.headerAt, roles, type: data.type, typeMap, mode: data.mode, groupName: data.groupName, openingSide: data.openingSide || "auto", fileName }, requestId });
-        view.status = "all";
-        view.mode = "list";
+        Object.assign(view, { status: "all", mode: "list", q: "", type: "", group: "", subgroup: "", balance: "all", paid: false }); // S-258-16: eski arama yeni yüklenenleri gizlemesin
         if (!modal) open();
         else {
           renderList();
@@ -2450,7 +2451,7 @@
     if (act === "reveal") {
       event.preventDefault();
       modal.close();
-      return HOF.revealRecord?.(account.caseKey);
+      return HOF.revealRecord?.(account.caseKey, { title: account.caseTitle || "" });
     }
     if (act === "edit") return editAccount(account);
     if (act === "doubtfulTake" || button.dataset.dbtAct || button.dataset.dbtProvDel || button.dataset.dbtWoDel) return onDoubtfulClick(button, account);

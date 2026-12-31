@@ -891,7 +891,8 @@
         { label: "Ödenecek (verilen)", html: moneyHtml(sum.out.open.amount), help: `${sum.out.open.count} evrak`, tone: "is-out" },
         { label: "Vadesi Geçmiş", html: moneyHtml(sum.in.overdue.amount + sum.out.overdue.amount), help: `${sum.in.overdue.count + sum.out.overdue.count} evrak`, tone: sum.in.overdue.count + sum.out.overdue.count ? "is-bad" : "" },
         { label: "7 Gün İçinde", html: moneyHtml(sum.in.today.amount + sum.in.soon.amount + sum.out.today.amount + sum.out.soon.amount), help: "bugün dahil" },
-        { label: "Listelenen", html: moneyHtml(d.listed.amount), help: `${d.listed.count} evrak` },
+        // Alınanla verilen birbirine eklenmez (S-258-16).
+        d.listed.in && d.listed.out ? { label: "Listelenen", html: `${d.listed.count} evrak`, help: `alınan ${money(d.listed.in)} · verilen ${money(d.listed.out)}` } : { label: "Listelenen", html: moneyHtml(d.listed.amount), help: `${d.listed.count} evrak` },
       ])}
       <div class="hof-rep-table"><table class="hof-table"><thead><tr><th>Vade</th><th>Evrak</th><th>No / Banka</th><th>Kimden / Kime</th><th>Durum</th><th class="num">Tutar</th></tr></thead><tbody>${rows || '<tr><td colspan="6" class="hof-empty">Bu süzgeçte evrak yok.</td></tr>'}</tbody></table></div>
       ${d.hasMore ? `<p class="hof-rep-note">Ekranda ilk ${d.cheques.length.toLocaleString("tr-TR")} evrak; tamamı PDF ve Excel'de.</p>` : ""}`;

@@ -775,6 +775,7 @@ function buildApp(overrides, opening) {
     if (inMaintenance()) queueRecoverPending = true;
     else recoverWhatsappQueue();
     whatsapp.registry.set(companyId, context.whatsapp.connection.summary());
+    context.whatsapp.queue.recordError = error => errorLog.recordJob("WhatsApp gönderimi", error);
     whatsapp.scheduler.register(companyId, context.whatsapp.queue);
     undo.push(() => whatsapp.scheduler.unregister(companyId)); // yalnız bu örnek kaydettiyse (kayıttan hemen sonra)
   }

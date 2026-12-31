@@ -256,7 +256,7 @@
         }
       }
       list.innerHTML = hits.length
-        ? hits.map(row => `<li role="option" data-key="${esc(row.__hofKey)}"><b>${esc(recordLabel(row))}</b><small>${esc(String(row.__sheet || "").trim())}</small></li>`).join("")
+        ? hits.map(row => `<li role="option" data-key="${esc(row.__hofKey)}"><b>${esc(recordLabel(row))}</b><small>${esc([String(row.__sheet || "").trim(), phoneOf(row)].filter(Boolean).join(" · "))}</small></li>`).join("")
         : '<li class="is-empty">Eşleşen kayıt yok</li>';
       list.hidden = false;
     };
@@ -1600,7 +1600,7 @@
       if (!plan?.caseKey) return;
       if (foreignCase(plan)) return HOF.toast("Bu kart başka bir sayfadaki kayda bağlı; o sayfaya geçince açılır.", { type: "info" });
       modal.close();
-      return HOF.revealRecord?.(plan.caseKey);
+      return HOF.revealRecord?.(plan.caseKey, { title: plan.caseTitle || "" });
     }
     if (act === "account") {
       event.preventDefault();

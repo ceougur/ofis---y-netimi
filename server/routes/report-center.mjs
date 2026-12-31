@@ -2976,7 +2976,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
           headers: ["Vade", "Yön", "Tür", "No", "Banka", "Kimden / Kime", "Durum", "Tutar"],
           types: ["", "", "", "", "", "", "", "money"],
           rows: data.cheques.map(row => [dayText(row.dueDate), row.directionLabel, row.instrumentLabel, row.serialNo, row.bank, row.status === "endorsed" ? `${row.party} → ${row.endorseAccountName}` : row.party, row.statusLabel, money(row.amount)]),
-          summary: [["Listelenen", `${data.listed.count} · ${tl(data.listed.amount)}`], ["Portföyde (alınan)", tl(data.summary.in.open.amount)], ["Bankada Tahsilde", tl(deposited.amount)], ["Ödenecek (verilen)", tl(data.summary.out.open.amount)], ["Vadesi Geçmiş Alınan", tl(data.summary.in.overdue.amount)]],
+          summary: [["Listelenen", `${data.listed.count} · ${data.listed.in && data.listed.out ? `alınan ${tl(data.listed.in)} · verilen ${tl(data.listed.out)}` : tl(data.listed.amount)}`], ["Portföyde (alınan)", tl(data.summary.in.open.amount)], ["Bankada Tahsilde", tl(deposited.amount)], ["Ödenecek (verilen)", tl(data.summary.out.open.amount)], ["Vadesi Geçmiş Alınan", tl(data.summary.in.overdue.amount)]],
           // Alınan ve verilen evrak birbirine eklenmez: karışık listede her yönün kendi TOPLAM satırı (Net yok); Yön süzülünce tek TOPLAM.
           footerGroups: { column: "Yön", groups: ["in", "out"].map(key => ({ label: `TOPLAM ${DIRECTIONS[key]}`, values: [DIRECTIONS[key]] })) },
         };

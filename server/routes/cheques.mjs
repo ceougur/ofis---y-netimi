@@ -173,7 +173,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
     const invoiceLinked = Boolean(cheque.invoiceId || invoiceArchive);
     const canEditCore = manage && history.length === 1 && !invoiceLinked && !coreLocked && !cheque.deposited;
     // v2.0.26 (2. gözden geçirme İ3): formun giriş metni ve kartın kilit notu sunucuda, sunucunun gerçek kuralıyla (PUT/DELETE/undo)
-    // aynı sırada seçilir: faturadan gelen → faturayı iptal; işlem görmüş → önce son işlemi geri al (son işlem ya da evrak kilitli
+    // aynı sırada seçilir: faturadan gelen → faturanın Düzenle'si; işlem görmüş → önce son işlemi geri al (son işlem ya da evrak kilitli
     // dönemdeyse bunun için önce kilit açılmalı); yalnız ilk olaylı ve kilitli → kilit. Önceden istemci kilit metnini öne alıyordu:
     // kilitli dönemde tahsil edilmiş çekte "kilidi açın" deniyor, kilit açılınca "önce son işlemi geri alın" 409'u geliyordu.
     const received = cheque.direction === "in" ? "alındı" : "verildi";
@@ -183,7 +183,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
     if (manage && !canEditCore) {
       if (cheque.deposited) coreNote = depositNote;
       else if (invoiceArchive) coreNote = archiveLockText(invoiceArchive, "yalnız vade, no, banka ve açıklama değiştirilebilir; tutar, cari ve tarih faturadan gelir, evrak silinemez");
-      else if (cheque.invoiceId) coreNote = `Bu evrak ${cheque.invoiceNumber || "bir fatura"} ile kaydedildi; yalnız vade, no, banka ve açıklama değiştirilebilir. Tutar, cari ve tarih faturadan gelir; değiştirmek için faturayı iptal edin.`;
+      else if (cheque.invoiceId) coreNote = `Bu evrak ${cheque.invoiceNumber || "bir fatura"} ile kaydedildi; yalnız vade, no, banka ve açıklama değiştirilebilir. Tutar, cari ve tarih faturadan gelir; değiştirmek için faturayı açıp Düzenle'yi kullanın.`;
       else if (history.length > 1)
         coreNote = `İşlem görmüş evrakta yalnız vade, no, banka ve açıklama değiştirilebilir. Tutar, cari ve tarih için önce son işlemi geri alın.${
           undoLocked ? ` Son işlem (${EVENT_LABELS[last.kind] || last.kind}, ${dayText(last.date)}) kapatılmış (kilitli) dönemde (${dayText(lock)} ve öncesi); geri almak için önce yönetici dönem kilidini açmalı.`
@@ -274,7 +274,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
       created: (a, b) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0),
     }[sort];
     out.sort(compare);
-    const listed = out.reduce((acc, row) => ({ count: acc.count + 1, amount: roundMoney(acc.amount + row.amount) }), { count: 0, amount: 0 });
+    const listed = out.reduce((acc, row) => ({ ...acc, count: acc.count + 1, amount: roundMoney(acc.amount + row.amount), [row.direction]: roundMoney(acc[row.direction] + row.amount) }), { count: 0, amount: 0, in: 0, out: 0 });
     // Doğrulama tur 2 (plan §3.14 "Portföyde ile Bankada Tahsilde ayrı"): özetin "Portföyde (alınan)"ı (in.open) tahsildeki evrakı içermez — pencere,
     // PDF ve Çek / Senet Portföyü raporu aynı sayıyı gösterir; tahsildeki "deposited"ta. Vade kümeleri (gecikmiş, bugün, 7 gün) tahsildekini de sayar.
     const summary = portfolioSummary(rows, day);
@@ -339,7 +339,8 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
   // geri al, sil, düzenle): vazgeçilen kalan (689) kilitli günde değişirdi.
   const CLOSED_CARD = "Bu evrakın sayıldığı taksit tahsilatı değiştirilemez (karşılıksız, geri alma, silme ve düzenleme kartı değiştirir).";
   // first (2.5.5 S-255-12): Düzenle ile yeniden yazılan faturanın evrakında cari satırının ilk yazıldığı an ve yazan { at, by }.
-  function applyEffects(user, cheque, planned, { first = null } = {}) {
+  // receipt (2.5.8 S-258-16): çek düzeltilince taksit makbuzunun numarası değişmez, müşterinin elindeki makbuz programda durur.
+  function applyEffects(user, cheque, planned, { first = null, receipt = null } = {}) {
     const done = [];
     for (const effect of planned) {
       if (effect.type === "account-entry") {
@@ -358,7 +359,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
         if (!plan) throw new HttpError(409, "Çekin sayıldığı taksit kartı silinmiş. Çekte taksit kartını kaldırın.");
         plans()?.assertCloseOpen?.(plan.id, CLOSED_CARD);
         const id = newId("entry");
-        const receiptNo = plans()?.receiptSeq ? plans().receiptSeq() : null;
+        const receiptNo = receipt ?? (plans()?.receiptSeq ? plans().receiptSeq() : null);
         const itemId = effect.itemId && store.get("SELECT 1 AS found FROM plan_items WHERE id = ? AND plan_id = ?", effect.itemId, plan.id) ? effect.itemId : null;
         // K8 (plan §3.10/3; yargıç 2.3.0 #1, 15.10.2026): çekle sayılan taksit tahsilatı da kartın kalanına bakar — ödenmiş kart 409 plan-paid,
         // kalanı aşan 409 plan-overpay, ödenmiş taksit 409 installment-paid (routes/plans.mjs assertRoom ile aynı kodlar/metinler). Çek yolunda
@@ -517,12 +518,16 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
     return { ...input, bankAccountId: "" };
   }
   // Aynı seri numaralı (aynı yön, tür ve banka) kayıt varsa yanlışlıkla ikinci kez girilmesin.
+  // 2.5.8 S-258-15 (ET-K2): verilen çekte banka adı hesaptan gelir ve hesabın adı sonradan değişebilir; aynı HESABIN aynı no'lu çeki de aynı çektir. Senet no'su hesaba bağlı değildir.
+  const twinOf = (input, exceptId = "") =>
+    store.get(
+      `SELECT id FROM cheques WHERE deleted_at IS NULL AND serial_no = ? AND direction = ? AND instrument = ?
+        AND (bank = ? COLLATE NOCASE OR (instrument = 'cheque' AND bank_account_id <> '' AND bank_account_id = ?)) AND id <> ?`,
+      input.serialNo, input.direction, input.instrument, input.bank, input.bankAccountId || "", exceptId,
+    );
   function assertUnique(input, exceptId = "") {
     if (!input.serialNo) return;
-    const twin = store.get(
-      "SELECT id FROM cheques WHERE deleted_at IS NULL AND serial_no = ? AND direction = ? AND instrument = ? AND bank = ? COLLATE NOCASE AND id <> ?",
-      input.serialNo, input.direction, input.instrument, input.bank, exceptId,
-    );
+    const twin = twinOf(input, exceptId);
     if (twin) throw new HttpError(409, `${INSTRUMENTS[input.instrument]} No ${input.serialNo}${input.bank ? ` (${input.bank})` : ""} zaten kayıtlı.`, { code: "cheque-duplicate", id: twin.id });
   }
   // invoiceId: faturayla birlikte kaydedilen evrak (faturanın parçası; cheques.invoice_id + olay bağı). eventInvoiceId (2.4.4 UX18): yalnız olayın
@@ -648,7 +653,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
       if (coreChange || (body.dueDate !== undefined && text(body.dueDate) !== previous.dueDate)) collections.assertNotDeposited(previous, "tutarı, carisi, tarihi ve vadesi değiştirilemez");
       const previousArchive = invoiceArchiveOf(previous);
       if (coreChange && previousArchive) throw new HttpError(409, archiveLockText(previousArchive, "tutarı, carisi ve tarihi değiştirilemez"), { code: "invoice-linked", invoiceId: previous.invoiceId, archive: previousArchive });
-      if (coreChange && previous.invoiceId) throw new HttpError(409, `Bu evrak ${previous.invoiceNumber || "bir fatura"} ile kaydedildi; tutarı, carisi ve tarihi faturadan gelir. Değiştirmek için faturayı iptal edin.`, { code: "invoice-linked", invoiceId: previous.invoiceId });
+      if (coreChange && previous.invoiceId) throw new HttpError(409, `Bu evrak ${previous.invoiceNumber || "bir fatura"} ile kaydedildi; tutarı, carisi ve tarihi faturadan gelir. Değiştirmek için faturayı açıp Düzenle'yi kullanın.`, { code: "invoice-linked", invoiceId: previous.invoiceId });
       if (coreChange && history.length > 1) throw new HttpError(409, "Tahsil, ciro ya da ödeme yapılmış evrakın tutarı, carisi ve tarihi değiştirilemez. Önce son işlemi geri alın.");
       // v2.0.26 (A6): kapanmış dönemdeki evrakın tutarı, carisi, kartı ve tarihi değişmez; yeni tarih de kilitli/ileri olamaz.
       if (coreChange) period?.assertOpen(previous.issueDate, "Bu çek/senet");
@@ -663,7 +668,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
       // 31a F6: faturayla kaydedilen evrak faturanın parçasıdır (bağı faturanın kendisi; fatura iptalinde evrak geri alınır) — bağı kaldırma ya da
       // değiştirme isteği nedenli reddedilir (önceden 200 dönüp hiçbir şey yapmıyordu); aynı değer serbest.
       if (previousArchive && given && text(body.invoiceId) !== previous.invoiceId) throw new HttpError(409, archiveLockText(previousArchive, "faturanın parçasıdır; bağı kaldırılmaz ya da değişmez"), { code: "invoice-linked", invoiceId: previous.invoiceId, field: "invoiceId", archive: previousArchive });
-      if (previous.invoiceId && given && text(body.invoiceId) !== previous.invoiceId) throw new HttpError(409, `Bu evrak ${previous.invoiceNumber || "bir fatura"} ile kaydedildi; faturanın parçasıdır, kapatacağı fatura kaldırılmaz ya da değişmez. Değiştirmek için faturayı iptal edin.`, { code: "invoice-linked", invoiceId: previous.invoiceId, field: "invoiceId" });
+      if (previous.invoiceId && given && text(body.invoiceId) !== previous.invoiceId) throw new HttpError(409, `Bu evrak ${previous.invoiceNumber || "bir fatura"} ile kaydedildi; faturanın parçasıdır, kapatacağı fatura kaldırılmaz ya da değişmez. Değiştirmek için faturayı açıp Düzenle'yi kullanın.`, { code: "invoice-linked", invoiceId: previous.invoiceId, field: "invoiceId" });
       const asked = previous.invoiceId || !given ? bond : text(body.invoiceId);
       if (asked !== bond) {
         if (history.length > 1) throw new HttpError(409, "Tahsil, ciro ya da ödeme yapılmış evrakın kapatacağı fatura değiştirilemez. Önce son işlemi geri alın.", BOND_EXTRA);
@@ -675,11 +680,13 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
       if (coreChange) {
         // Tek olaylı (alındı/verildi) kayıt: eski defter etkileri geri alınır, yenileri yazılır (aynı işlem bloğunda).
         const oldEffects = effectsOf(first);
+        const oldEntry = oldEffects.find(effect => effect.table === "plan_entries" && effect.op === "insert");
+        const receipt = oldEntry ? store.get("SELECT receipt_no AS no FROM plan_entries WHERE id = ?", oldEntry.id)?.no || null : null;
         revertEffects(oldEffects, user);
         const cheque = { ...previous, ...input };
         const kind = initialEvent(previous.direction);
         const posted = oldEffects.length > 0 || !first.note.startsWith("Açılış");
-        const effects = posted ? applyEffects(user, cheque, plannedEffects(cheque, kind, { date: input.issueDate, note: noteFor(cheque, kind) })) : [];
+        const effects = posted ? applyEffects(user, cheque, plannedEffects(cheque, kind, { date: input.issueDate, note: noteFor(cheque, kind) }), { receipt }) : [];
         // Faturayla kaydedilen evrakın bağı (cheques.invoice_id) faturanındır, değişmez; UX18 bağı (yalnız olay) yeni değeriyle.
         store.run("UPDATE cheque_events SET date = ?, amount = ?, account_id = ?, effects_json = ?, invoice_id = ? WHERE id = ?", input.issueDate, input.amount, input.accountId, JSON.stringify(effects), previous.invoiceId || nextBond, first.id);
         touched = { accountIds: [...touchedBy(oldEffects).accountIds, ...touchedBy(effects).accountIds], planIds: [...touchedBy(oldEffects).planIds, ...touchedBy(effects).planIds] };
@@ -875,7 +882,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
       types: ["", "", "", "", "", "", "", "money"],
       rows: rows.map(row => [dayText(row.dueDate), row.directionLabel, row.instrumentLabel, row.serialNo, row.bank, row.status === "endorsed" ? `${row.party} → ${row.endorseAccountName}` : row.party, row.statusLabel, tl(row.amount)]),
       summary: [
-        ["Listelenen", `${data.listed.count} · ${tl(data.listed.amount)}`],
+        ["Listelenen", `${data.listed.count} · ${data.listed.in && data.listed.out ? `alınan ${tl(data.listed.in)} · verilen ${tl(data.listed.out)}` : tl(data.listed.amount)}`],
         ["Portföyde (alınan)", `${data.summary.in.open.count} · ${tl(data.summary.in.open.amount)}`],
         ["Bankada Tahsilde", `${data.summary.deposited.count} · ${tl(data.summary.deposited.amount)}`],
         ["Ödenecek (verilen)", `${data.summary.out.open.count} · ${tl(data.summary.out.open.amount)}`],
@@ -1127,7 +1134,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
     period?.restoreDate(raw.issueDate, "Bu çek/senet");
     bank.post({ user, module: "cheque", op: "restore", prev: { chequeId: raw.id }, write: () => {
       if (raw.accountId && !accounts()?.exists?.(raw.accountId)) throw new HttpError(409, "Evrakın carisi silinmiş. Önce cariyi geri yükleyin.");
-      if (raw.serialNo && store.get("SELECT 1 AS found FROM cheques WHERE deleted_at IS NULL AND serial_no = ? AND direction = ? AND instrument = ? AND bank = ? COLLATE NOCASE", raw.serialNo, raw.direction, raw.instrument, raw.bank)) {
+      if (raw.serialNo && twinOf(raw)) {
         throw new HttpError(409, `${INSTRUMENTS[raw.instrument]} No ${raw.serialNo} bu arada yeniden girilmiş; ikisi aynı anda duramaz.`);
       }
       const first = store.get("SELECT id, kind, effects_json AS effectsJson, invoice_id AS invoiceId FROM cheque_events WHERE cheque_id = ? ORDER BY created_at, rowid LIMIT 1", raw.id);
