@@ -9,8 +9,9 @@
 //   9. "Elde 10 · Siparişte 8 · Kalır 2": stok listesi, stok kartı, teklif ve fatura ürün önerisi; siparişi olmayan üründe yok; satış durmaz.
 //  10. Kalanı Kapat / Yeniden Aç, + Tahsilat penceresinin açıklaması; Kopyala. 11. Dövizli teklif: kur isteğe bağlı, TL stok fiyatı döviz diye yazılmaz, TOPLAM para birimi başına.
 //  12. 1366 × 768 ve 390 × 844 yerleşimi; komşu düğmelerle aynı görünüm (ders 57). 13. Yetkisiz ve yalnız gören kullanıcı. 14. Lisansı bitmiş ofis.
-// DERS 59 (beklenen ↔ yanlış kod): 1 genel toplam 41.400 ↔ iskontoyu atlayan 42.000, KDV'yi iskontosuz alan 41.500 · 2 sipariş 21.420 ↔ teklifin tamamı 41.400 · 5 ikinci kişi seçilir ↔ ilk adayı alan
+// DERS 59 (beklenen ↔ yanlış kod): 1 genel toplam 41.200 ↔ iskontoyu atlayan 41.920, bütün kalemleri %20 sayan 43.200 · 2 sipariş 17.480 ↔ teklifin tamamı 41.200, tam miktar 28.480 · 5 ikinci kişi seçilir ↔ ilk adayı alan
 //   · 9 Kalır 2 ↔ taslağı ya da kapalı siparişi sayan · 11 fiyat kutusu boş ↔ 1.000 TL'yi 1.000 USD yazan.
+//  15. + Yeni menüsü, Hızlı Arama, kaydedilmemiş form sorusu, WhatsApp / E-Posta metni, arşiv yılı.
 // Çalıştırma: npm run test:senaryo-teklif-258
 import { readFileSync } from "node:fs";
 import { pdfText, xlsxSheets } from "../banka-210-ortak.mjs";
@@ -583,6 +584,57 @@ try {
     } finally {
       await server.close();
     }
+  });
+
+  await adim("15. + Yeni, Hızlı Arama, paylaşma, kaydedilmemiş form, arşiv", async () => {
+    await o.kapat();
+    await page.click(".hof-new-toggle");
+    const yeni = await page.$$eval(".hof-new-menu [data-new]", nodes => nodes.map(node => node.innerText.trim()));
+    ok(yeni.includes("Yeni Teklif") && !yeni.some(ad => /Sipariş/.test(ad)), `+ Yeni: ${yeni.join(", ")}`);
+    await page.click(`.hof-new-menu [data-new="${yeni.indexOf("Yeni Teklif")}"]`);
+    await page.waitForSelector(`${T} [data-p="name"]`);
+    await o.yaz("Yarım Kalan");
+    await page.keyboard.press("Tab");
+    await tikla('.hof-plan-back');
+    await page.waitForSelector(`${UST} [data-answer="no"]`);
+    await page.click(`${UST} [data-answer="no"]`);
+    await page.waitForTimeout(300);
+    esit(await page.inputValue(`${T} [data-p="name"]`), "Yarım Kalan", "Forma Dön: yazılan duruyor");
+    await page.keyboard.press("Escape");
+    await page.click(`${UST} [data-answer="yes"]`);
+    await page.waitForFunction(sel => !document.querySelector(sel), MODAL);
+    await page.keyboard.press("Control+K");
+    await page.waitForTimeout(300);
+    await o.yaz("yeni teklif");
+    await page.waitForTimeout(400);
+    await page.keyboard.press("Enter");
+    await page.waitForSelector(`${T} [data-p="name"]`);
+    ok(true, "Hızlı Arama › Yeni Teklif formu açtı");
+    await o.kapat();
+    // Paylaşma: PDF iner, hazır metin tarihe uygun; süresi dolanda "geçerlidir" yazmaz.
+    const taze = await teklifYaz({ party: { name: "Paylaşılan Firma", phone: "0532 999 88 77", email: "paylas@ornek.test" }, validUntil: "2026-11-20" });
+    const eski = await teklifYaz({ party: { name: "Paylaşılan Firma", phone: "0532 999 88 77" }, issueDate: "2026-10-01", validUntil: "2026-10-16" });
+    await page.evaluate(() => { window.__acilan = []; window.open = url => { window.__acilan.push(String(url)); return null; }; });
+    for (const teklif of [taze, eski]) {
+      await kartAc(teklif.id);
+      const [inen] = await Promise.all([page.waitForEvent("download"), tikla('[data-act="whatsapp"]')]);
+      ok(Boolean(await inen.path()), `${teklif.number} PDF'i indi`);
+    }
+    const metinler = (await page.evaluate(() => window.__acilan)).map(url => duz(decodeURIComponent(url)));
+    ok(/^https:\/\/wa\.me\/905329998877\?text=/.test(metinler[0]) && metinler[0].includes(`Sayın Paylaşılan Firma, 05.11.2026 tarihli ${taze.number} numaralı teklifimiz: ₺1.200,00. 20.11.2026 tarihine kadar geçerlidir. PDF ektedir.`), metinler[0]);
+    ok(!/geçerlidir/.test(metinler[1]), `süresi dolmuş: ${metinler[1]}`);
+    await kartAc(eski.id);
+    await bildirimSil();
+    await tikla('[data-act="email"]');
+    ok(/e-posta adresi yok; Düzenle ile yazın/.test(await bildirim("e-posta adresi yok")), "e-postasız alıcıda yol söylenir");
+    // Arşiv yılında okuma yetkisi kalır, yazma düşer.
+    esit(await page.evaluate(() => {
+      const yil = window.HOF.archiveYear;
+      window.HOF.archiveYear = "2025";
+      const kalan = window.HOF.archivePermissions(["offers.view", "offers.manage"]);
+      window.HOF.archiveYear = yil;
+      return kalan;
+    }), ["offers.view"], "arşiv yılı salt okunur");
   });
 
   await o.kapat();
