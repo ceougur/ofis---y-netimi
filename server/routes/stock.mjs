@@ -226,7 +226,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
         if (!item || !samePrice(item.card, card) || !samePrice(item.price, price)) out[!item && decided(text(id), card, price) ? "decided" : "skipped"] += 1;
         else if (fix === true) {
           const previous = itemRow(item.id);
-          updateItem(user, previous, itemInput({ ...previous, unitPrice: item.price }, previous));
+          updateItem(user, previous, itemInput({ ...previous, unitPrice: item.price }, previous), { priceReview: true });
           out.fixed.push(item.id);
         } else {
           kept[item.id] = item.card;
@@ -365,9 +365,10 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
   // sessizce geri yazıyordu (B Satış Fiyatı'nı 15 → 20 yaptı, yalnız notu değiştiren A'nın formu 15'i yazdı; arada girilen alımın 12'lik fiyatı 10'a döndü). Gövdede
   // updatedAt yoksa (eski istemci) denetim yok.
   const ITEM_STALE = { code: "stock-item-stale", message: "Bu stok kartı siz açtıktan sonra başka biri tarafından değiştirildi; değişikliğiniz kaydedilmedi. Kartı yenileyip yeniden deneyin." };
-  function updateItem(user, previous, input) {
+  // trace: izin ek alanı. priceReview: onaylanan fiyat elle yazılmış sayılmaz, Dönem Kilidi onu 31 Aralık'a taşımaz ve Devri Yenile'yi durdurmaz (lib/stock-price.mjs).
+  function updateItem(user, previous, input, trace = {}) {
     store.run("UPDATE stock_items SET kind = ?, code = ?, name = ?, unit = ?, category = ?, min_qty = ?, unit_price = ?, sale_price = ?, vat_rate = ?, note = ?, updated_by = ?, updated_at = ? WHERE id = ?", input.kind, input.code, input.name, input.unit, input.category, input.minQty, input.unitPrice, input.salePrice, input.vatRate ?? null, input.note, user.id, now(), previous.id);
-    audit(user, "stock.item.updated", previous.id, { previous: { name: previous.name, minQty: previous.minQty, unitPrice: previous.unitPrice }, ...input });
+    audit(user, "stock.item.updated", previous.id, { previous: { name: previous.name, minQty: previous.minQty, unitPrice: previous.unitPrice }, ...input, ...trace });
   }
   router.put("/api/workspace/stock/:id", async ({ req, res, params }) => {
     const user = auth.requirePermission(req, "stock.manage");

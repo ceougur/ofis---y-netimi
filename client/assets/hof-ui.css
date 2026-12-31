@@ -1016,6 +1016,13 @@ body:has(.hof-modal-backdrop.is-visible) .hof-toasts:has(.hof-toast-long:not(.is
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+/* Alış Fiyatı Yanlış Kalmış Ürünler (2.5.8 ET-64): fiyat başlıkları sayıların üstünde, seçim yazısı tablodan ayrı. */
+[data-price-table] th.num {
+  text-align: right;
+}
+[data-price-table] + .hof-modal-text {
+  margin-top: 12px;
+}
 /* Toplu silme penceresinin belge listesi (2.5.7 S-257-1) */
 .hof-bulk-list {
   /* Ekrana göre: 1100 x 700'de de Vazgeç ve Sil kaydırmadan görünür (liste dışındaki satırlar 526 px). */

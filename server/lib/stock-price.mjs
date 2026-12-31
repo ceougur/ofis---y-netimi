@@ -155,9 +155,9 @@ function timelineOf(store, itemId, context) {
       const entered = Number(written.payload.unitPrice) || 0;
       if (marks.includes(false) || !(entered > 0)) continue;
       event.sure = samePrice(priceAt(written.at), entered);
-      // Dosyada hiç fiyat geçmişi yoksa (2.5.2'den önceki sürümden yeni geçilmiş) fiyatı kartta durmayan girişin üstüne geçmişten önce yazılmıştır; kartı düzeltme yetkisi olmayanın girişi karta geçmemiştir.
+      // Fiyatı kartta durmayan girişin üstüne, fiyat geçmişi başlamadan (2.5.2'den önce) yazılmıştır; kartı düzeltme yetkisi olmayanın girişi ise karta hiç geçmemiştir.
       const start = history[0]?.at || context.start;
-      if (!event.sure && !(start ? written.at < start : canWriteCard(store, written.actor))) continue;
+      if (!event.sure && ((start && written.at >= start) || !canWriteCard(store, written.actor))) continue;
       event.overwritten = !event.sure;
     }
     events.push(event);
@@ -167,8 +167,9 @@ function timelineOf(store, itemId, context) {
     if (price > 0) events.push({ kind: "manual", id: "", trace: row.id, at: row.at, price });
   }
   for (const row of store.all("SELECT id, created_at AS at, payload_json AS payload FROM audit_events WHERE entity_id = ? AND type = 'stock.item.updated' ORDER BY rowid", itemId)) {
-    const { unitPrice, previous = {} } = parse(row.payload);
-    if (!samePrice(unitPrice, previous.unitPrice)) events.push({ kind: "manual", id: "", trace: row.id, at: row.at, price: price4(unitPrice) });
+    const { unitPrice, previous = {}, priceReview } = parse(row.payload);
+    // Yanlış Alış Fiyatı penceresinde onaylanan fiyat (priceReview) elle yazılmış değildir: duran belgelerin fiyatıdır, sırada onlar durur.
+    if (!priceReview && !samePrice(unitPrice, previous.unitPrice)) events.push({ kind: "manual", id: "", trace: row.id, at: row.at, price: price4(unitPrice) });
   }
   const late = cut.late[itemId];
   if (late) events.push({ kind: "document", id: "", at: late.at, price: price4(late.price), late: true });
@@ -434,7 +435,7 @@ export function lockPricesOf(store, K) {
   const since = dayAfterOf(K);
   const manual = all(store, "SELECT entity_id AS itemId, created_at AS at, payload_json AS payload FROM audit_events WHERE created_at >= ? AND type = 'stock.item.updated' ORDER BY rowid", since)
     .map(row => ({ itemId: row.itemId, at: row.at, ...parse(row.payload) }))
-    .filter(row => !samePrice(row.unitPrice, row.previous?.unitPrice))
+    .filter(row => !row.priceReview && !samePrice(row.unitPrice, row.previous?.unitPrice))
     .map(row => ({ itemId: row.itemId, at: row.at, price: price4(row.unitPrice) }));
   const imports = context.history ? context.imports.filter(item => item.at >= since) : [];
   // Yüklemelerin yazdığı fiyat ürün başına yalnız SONUNCUSU: geçmiş sondan geriye, ilk yükleme satırına kadar okunur (süre yükleme sayısıyla büyümez).

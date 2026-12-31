@@ -10,9 +10,9 @@
   function render(items) {
     const opening = items.some(item => item.opening);
     return `<p class="hof-modal-text">Bu ürünlere yanlış fiyattan girilen bir alış sonradan iptal edilmiş, silinmiş ya da düzeltilmiş; programın eski sürümü kartın Alış Fiyatı'nı geri almamış. Stok değeri bu yüzden yanlış görünebilir.</p>
-      <p class="hof-modal-text">Doğru Görünen Alış Fiyatı, duran alışlardan ve elle yazılan fiyatlardan bulundu. Düzeltilecek ürünleri seçin: fiyat, karta elle yazılmış gibi kaydedilir. Seçmediğiniz ürünlerin fiyatı değişmez ve yeniden sorulmaz.</p>
+      <p class="hof-modal-text">Doğru Görünen Alış Fiyatı, duran alışlardan ve elle yazılan fiyatlardan bulundu. Düzeltilecek ürünleri seçin. Seçmediğiniz ürünlerin fiyatı değişmez ve yeniden sorulmaz.</p>
       ${opening ? `<p class="hof-modal-text" data-price-opening>Bu ürünlerden bazıları yeni yıla da yanlış fiyattan devredilmiş. Yeni yılın açılış stoğu için Yönetim › Yıl Sonu Devri'nde Devri Yenile'yi bir kez çalıştırın.</p>` : ""}
-      <table class="hof-table" data-price-table><thead><tr><th><input type="checkbox" data-price-all aria-label="Bütün ürünleri seç"></th><th>Ürün</th><th>Karttaki Alış Fiyatı</th><th>Doğru Görünen Alış Fiyatı</th></tr></thead><tbody>
+      <table class="hof-table" data-price-table><thead><tr><th><input type="checkbox" data-price-all aria-label="Bütün ürünleri seç"></th><th>Ürün</th><th class="num">Karttaki Alış Fiyatı</th><th class="num">Doğru Görünen Alış Fiyatı</th></tr></thead><tbody>
       ${items.map(item => `<tr><td><input type="checkbox" data-price-pick="${esc(item.id)}" aria-label="${esc(`${item.name} seç`)}"></td><td>${esc(item.name)}</td><td class="num">${esc(price(item.card))}</td><td class="num">${esc(price(item.price))}</td></tr>`).join("")}
       </tbody></table>
       <p class="hof-modal-text" data-price-why role="status"></p>
