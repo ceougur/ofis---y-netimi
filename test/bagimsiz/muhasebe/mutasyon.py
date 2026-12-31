@@ -162,7 +162,7 @@ MUTANTLAR = [
      [("                if b and b > yk and (yk < ok or not yk):", "                if b and b > ok:")]),
     # ---- ana oturum ek maddeleri (K3 şüpheli alacak satırları, R-04 fatura geri yükleme)
     ("N28 K3: alacak satırı şüpheliden düşmez (tahsilat)",
-     [("sup, cozulme, kalan = self._supheliden_dus(k, c, t, kart_t) if uygun else ([], [], t)", "sup, cozulme, kalan = ([], [], t)")]),
+     [("sup, cozulme, kalan = self._supheliden_dus(k, c, t, kart_t, gun_ici) if uygun else ([], [], t)", "sup, cozulme, kalan = ([], [], t)")]),
     ("N29 K3: Normal Cari Hesaba İşle yok sayılır", [('uygun = not v.get("normal_cari") and not v.get("fatura")', 'uygun = not v.get("fatura")')]),
     ("N30 K3: birden çok kayıtta en yeni önce", [('for r in self.supheli.get(c, []):\n            if kalan <= 0:', 'for r in reversed(self.supheli.get(c, [])):\n            if kalan <= 0:')]),
     ("N31 K3 (c): taksit tahsilatında kart tarihi kapısı yok",
@@ -177,7 +177,7 @@ MUTANTLAR = [
     ("N37 silinen kaydedilmiş fatura geri yüklenince etkin döner", [('k.durum = "iptal"                         # kaydedilmiş', 'k.durum = "aktif"                         # kaydedilmiş')]),
     ("N38 KG-3 A: carisiz Kasa girişi de 336.90'a (onaylanan metne aykırı)", [("return CARISIZ_PASIF if kayit else CARISIZ_GELIR", "return CARISIZ_PASIF")]),
     # ---- kâhin bakımı 2 (EK-2 / EK-2B + kullanıcı kararları 05.11 21:08 ve 21:30; README R1–R21)
-    ("B01 R1 karar (1): aynı gün borç önce değil, giriş sırası", [('0 if s["b"] else 2, m.seq, m.id, i)', '2, m.seq, m.id, i)')]),
+    ("B01 R1 karar (1): aynı gün borç önce değil, giriş sırası", [('return GUN_SINIFI.get(m.tur, 3), 0 if s["b"] else 2', 'return GUN_SINIFI.get(m.tur, 3), 2')]),
     ("B02 R2 karar (2): serbest kalan bağsız ödeme KENDİ tarihinde değil bağ gününde dağılır",
      [('self.cakisma[(self.ev, y["id"])] += n', 'self._eski_serbest(x, y, n) if x is not None else None')]),
     ("B03 R3 karar (3): kilitli dönemdeki bağsız kapanış kilitten sonraki bağla geri alınır",
@@ -1015,7 +1015,7 @@ MUTANTLAR = [
     ("B234 iptalde mal fatura gününde geri girer", [('self.stok.append((k.iptal["ters"], 1,', 'self.stok.append((tarih, 1,')]),
     ("B234b alış iptalinde yalnız miktar düşer", [('None if deger is None else -deger, IPTAL_STOK_TERSI', 'None if deger is None else 0, IPTAL_STOK_TERSI')]),
     ("B235 iptalin izi kuyruğa / ekstreye girer (EK-3 E3-S1 A)", [('if m.ek.get("iptal_izi"):                 # bakım 23', 'if False:                 # bakım 23')]),
-    ("B235c devir ekstresinde iptalin izi (borç toplamı)", [('sum(s["b"] for m in arsiv.maddeler() if m.tarih <= K and not m.ek.get("iptal_izi") for s in', 'sum(s["b"] for m in arsiv.maddeler() if m.tarih <= K for s in')]),
+    ("B235c devir ekstresinde iptalin izi (toplamlar)", [('if m.tarih <= K and not m.ek.get("iptal_izi") and m.tur not in', 'if m.tarih <= K and m.tur not in')]),
     ("B235b şüpheliye al sınırı defter bakiyesinden", [('bak = d.cari_bakiyeler(tarih).get((d.cari_hesap(c), c), 0)', 'bak = d.bakiyeler(tarih).get((d.cari_hesap(c), c), 0)')]),
     ("B236 iptali yazılmış belge silinir", [('if k.tur in FATURA_TURLERI and k.durum == "iptal" and k.iptal:', 'if False:')]),
     ("B236b mahsuplu aydaki fatura silinir", [('raise Red("FATURA_SIL_KDV_MAHSUPLU", k.id)', 'pass')]),
