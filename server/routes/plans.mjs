@@ -345,7 +345,8 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     // GÖSTERİLEN sayılardır (shownTotals); kartın kendi hesabı totals.ownPaid / ownRemaining (lib/plans.mjs allocate) — sınır, Mutabakat Testi, mutabakat motoru bunları okur.
     const shownMap = notes ? notedMap(map, notes) : map;
     let shown = frozen ? { paid: ledger.totals.paid, remaining: ledger.totals.remaining, returned: 0, nettedNote: 0, nettedBuy: 0 } : shownTotals(plan, ledger.totals, shownMap, all.get(plan.accountId));
-    const discount = frozen ? 0 : roundMoney(Math.min(shown.nettedNote, items.reduce((sum, item) => sum + (item.discount || 0), 0)));
+    // Bölünmemiş kısma düşen indirim ("rest" satırı) da İndirim'dir.
+    const discount = frozen ? 0 : roundMoney(Math.min(shown.nettedNote, [...(map?.values() || [])].reduce((sum, row) => sum + discountOf(row), 0)));
     if (!frozen && all.get(plan.accountId)?.avansSplit?.has(plan.id)) shown = splitShown(ledger.totals, remaining, shown);
     // 2.5.7 (A32; S129 = A: "Kalan 0 · Tamamlandı"): Mevcut Borç kartı, bölünmemiş kısmı da kapanınca (gösterilen Kalan 0) biter; o kısmı hâlâ açık olan bitmez. Taksitsiz Yeni Borç / fatura kartı bugünkü gibi.
     const ownLeft = roundMoney(ledger.totals?.remaining ?? 0);

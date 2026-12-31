@@ -2983,7 +2983,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         if (payload.kind === "debt" && plans()?.regrowForDebt) {
           // S-258-14 = A (ET-14): silme ile geri yükleme arasında yazılmış iadeler kartı, borç hiç silinmemiş gibi yeniden keser (borcun kendi kartı olmasa da: iade o borçtan da düşebilirdi).
           const note = "Borç Yaz geri yüklendi";
-          cards = plans().regrowForDebt(user, account.id, payload.cards, note, { exceptId: item.id, recut: () => returnRecut()?.recutLater(user, { accountId: account.id, since: item.deleted_at || "", note }).cards });
+          cards = plans().regrowForDebt(user, account.id, payload.cards, note, { exceptId: item.id, recut: () => returnRecut()?.recutLater(user, { accountId: account.id, since: item.deleted_at || "", note, restored: true }).cards });
         }
         trash.markRestored(item.id, user);
         audit(user, "account.entry.restored", item.ref, { accountId: account.id, kind: payload.kind, amount, date: payload.date, method, invoiceId, droppedInvoice: payload.invoiceId && !invoiceId ? payload.invoiceId : "", refundOf, droppedRefund: payload.refundOf && !refundOf ? payload.refundOf : "" });

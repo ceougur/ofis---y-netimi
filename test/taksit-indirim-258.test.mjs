@@ -252,6 +252,21 @@ describe("2.5.8 — indirimli kartın borcu kalkarsa", { timeout: 300_000 }, () 
     await p.ok("ilgisiz fatura iptal", p.api.post(p.w(`invoices/${ilgisiz}/cancel`), zorla));
     assert.equal(await bakiye(avansli.C), -2200, "12.000 borç, 1.200 indirim, 13.000 ödeme");
   });
+  // Taksitlere bölünmemiş kısma düşen indirim de İndirim'dir ("Alacak Yaz ile Kapanan" değil); formun sınırı indirimlidir.
+  it("bölünmemiş kısımda: taksitsiz 1.200'lük kartta 300 indirim · 3 × 400'lük kartta 300 indirimden sonra 3. taksit silinir", async () => {
+    const taksitsiz = (await p.ok("kart", p.api.post(p.w("plans"), { accountId: await p.cari("Taksitsiz"), name: "Taksitsiz", total: "1200", mode: "manual", registeredOn: N, coversBalance: false }))).id;
+    const uclu = await p.kart(await p.cari("Üçlü"), N, 1200, 3, O, false);
+    for (const k of [taksitsiz, uclu]) await p.ok("indirim", p.api.post(p.w(`plans/${k}/discount`), { amount: "300", spread: "equal" }));
+    await p.ok("3. taksit silinir", sil(`plans/${uclu}/items/${(await kartOf(uclu)).items[2].id}`));
+    for (const k of [taksitsiz, uclu]) {
+      const { totals: t, collectLeft } = await kartOf(k);
+      assert.deepEqual([t.total, t.discount, t.nettedNote - t.discount, t.remaining, collectLeft], [1200, 300, 0, 900, 900]);
+    }
+    const rapor = await p.rapor("taksit-kartlari", "planStatus=all");
+    const satir = rapor.rows.find(row => row.includes("Taksitsiz"));
+    assert.equal(satir[rapor.headers.indexOf("İndirim")], "300,00 TL");
+    assert.equal(rapor.headers.includes("Alacak Yaz ile Kapanan"), false, "Alacak Yaz'ı olan kart yok");
+  });
   it("taksitli fatura 9.000'e iner: indirim yeni taksitlere eşit bölünür, form 7.800'ü sınır alır", async () => {
     const o = await kur("F");
     await p.ok("9.000", duzenle(o, () => satir(30))());

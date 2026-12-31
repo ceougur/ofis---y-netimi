@@ -29,20 +29,24 @@ export function createReturnRecut({ store, audit, plans, sources }) {
     });
   }
   // Değişiklik Geçmişi ara adımları (kesimi geri al, yeniden kes) değil sonucu yazar: kart başına bir satır, iade başına son kesimi.
-  function traceResult(user, rowid, cards, before, after, note) {
+  function traceResult(user, rowid, cards, before, after, note, since) {
     const rows = store.all("SELECT rowid AS seq, type, entity_id AS id FROM audit_events WHERE rowid > ? AND type IN ('plan.grown', 'plan.trimmed', ?) ORDER BY rowid", rowid, CUTS);
     const last = new Map(rows.filter(row => row.type === CUTS).map(row => [row.id, row.seq]));
     store.run("DELETE FROM audit_events WHERE rowid IN (SELECT value FROM json_each(?))", JSON.stringify(rows.filter(row => last.get(row.id) !== row.seq).map(row => row.seq)));
-    for (const id of cards) audit(user, "plan.recut", id, { from: before.get(id).total, to: after.get(id).total, reason: note });
+    for (const id of cards) audit(user, "plan.recut", id, { from: before.get(id).total, to: after.get(id).total, reason: note, since });
   }
+  // Borç ya da kart Silinenler'deyken yeniden paylaştırılmış iadeler, o borç / kart yokmuş gibi kesilmişti: geri yükleme onların ilkinden başlar.
+  const whileAway = (ids, since) => store.all("SELECT entity_id AS id, payload_json AS json FROM audit_events WHERE type = 'plan.recut' AND created_at > ?", since)
+    .reduce((first, row) => { const from = (ids.has(row.id) && JSON.parse(row.json).since) || first; return from < first ? from : first; }, since);
   /**
    * Çağıranın işleminde, o iadenin kendi değişikliği yazıldıktan sonra. since: o iadenin yazım anı; include: iade duruyorsa kimliği (kendisi de o andaki deftere göre yeniden keser);
-   * grown: iadenin büyüttüğü kartlar [{ id, grow }]. Dönüş: { cards: değişen kartlar, grown: kartların net büyümesi }.
+   * grown: iadenin büyüttüğü kartlar [{ id, grow }]; restored: geri yüklenen borç / kart (since: silindiği an). Dönüş: { cards: değişen kartlar, grown: kartların net büyümesi }.
    */
-  function recutLater(user, { accountId, since, include = "", note = "", grown = [] }) {
+  function recutLater(user, { accountId, since: from, include = "", note = "", grown = [], restored = false }) {
     const unchanged = { cards: [], grown };
-    const before = accountId && since ? cardsOf(accountId) : new Map();
+    const before = accountId && from ? cardsOf(accountId) : new Map();
     if (!before.size) return unchanged;
+    const since = restored ? whileAway(before, from) : from;
     const oldest = [...before.values()][0].at;
     const rows = sources()
       .filter(Boolean)
@@ -61,7 +65,7 @@ export function createReturnRecut({ store, audit, plans, sources }) {
         // Karttan alınmış para kartın yeni tutarına sığmıyorsa (sonradan büyütülen iade) paylaştırma bugünkü gibi kalır: kart, alınanın altına inmez.
         const overpaid = id => after.get(id).total < before.get(id).total - 0.005 && plans()?.signedLeftOf(id) < -0.005;
         if (!cards.length || cards.some(overpaid) || changedByHand(cards, since)) throw keep;
-        traceResult(user, rowid, cards, before, after, note);
+        traceResult(user, rowid, cards, before, after, note, since);
         for (const id of cards) plans()?.respreadLater?.(user, id, since);
         const net = new Map(grown.map(plan => [plan.id, plan.grow]));
         for (const id of cards) net.set(id, roundMoney((net.get(id) || 0) + after.get(id).total - before.get(id).total));
