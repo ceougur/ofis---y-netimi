@@ -337,7 +337,6 @@
     if (value !== null && !rates.includes(Number(value))) rates.push(Number(value));
     return rates.map(rate => `<option value="${rate}" ${value !== null && Number(value) === rate ? "selected" : ""}>%${esc(inputNum(rate))}</option>`).join("");
   };
-  const UNITS = ["Adet", "Kg", "Gr", "Lt", "M", "M²", "M³", "Takım", "Paket", "Koli", "Kutu", "Saat", "Gün", "Hafta", "Ay"];
   function renderForm() {
     const root = body();
     const form = view.form;
@@ -369,7 +368,7 @@
           </span></div>
         <div class="hof-rep-table hof-inv-lines-scroll"><table class="hof-table hof-offer-lines"><thead><tr><th class="hof-offer-no">#</th><th class="hof-offer-code">Stok Kodu</th><th class="hof-offer-name">Ürün / Hizmet</th><th class="hof-offer-qty num">Miktar</th><th class="hof-offer-unit">Birim</th><th class="hof-offer-price num">Birim Fiyat</th><th class="hof-offer-disc num">İsk. %</th><th class="hof-offer-vat">KDV</th><th class="hof-offer-net num">Tutar</th><th class="hof-offer-act"></th></tr></thead><tbody data-lines></tbody></table></div>
         <div class="hof-inv-add"><button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="add-line">+ Kalem Ekle</button><small>Stok Kodu (barkod) ya da ürün adı yazın; stoktaki ürünler listelenir. Stokta olmayan iş (özel ölçü, montaj) serbest yazılır.</small></div>
-        <datalist id="hof-offer-units">${UNITS.map(unit => `<option value="${esc(unit)}"></option>`).join("")}</datalist>
+        <datalist id="hof-offer-units">${(meta.units || []).map(unit => `<option value="${esc(unit)}"></option>`).join("")}</datalist>
       </section>
       <div class="hof-inv-bottom">
         <section class="hof-inv-pay hof-offer-terms"><h4>Koşullar</h4>
