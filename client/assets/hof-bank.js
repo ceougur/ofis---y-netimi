@@ -1651,7 +1651,7 @@
           ${td("Hesap", `${esc(plan.accountLabel || "—")}${plan.toAccountLabel ? `<small>${esc(plan.toAccountLabel)}</small>` : ""}`)}
           ${td("Tekrar", esc(plan.repeatLabel))}
           ${td("Açıklama", esc(plan.description || "—"))}
-          ${td("Tutar", `<b>${esc(signed(amount))}</b>${planExtraMinor(plan) ? `<small data-plan-extra>+ ${esc(PLAN_EXTRA[plan.kind].short)} ${esc(fmt(planExtraMinor(plan)))}</small>` : ""}`, "num")}
+          ${td("Tutar", `<b>${esc(signed(amount))}</b>${plan.extra?.minor ? `<small data-plan-extra>${plan.extra.minor < 0 ? "−" : "+"} ${esc(plan.extra.name)} ${esc(fmt(Math.abs(plan.extra.minor)))}</small>` : ""}`, "num")}
           ${td("Durum", plan.due ? '<span class="hof-plan-badge is-soon">Vadesi Geldi</span>' : '<span class="hof-plan-badge is-info">Planlı</span>')}
           <td class="hof-bank-actions-cell">${actions}</td>
         </tr>`;
@@ -2454,10 +2454,10 @@
   // bankanın çektiği toplamı yazıyor, faiz ikinci kez düşüyordu.
   const PLAN_EXTRA = { loan_repay: { name: "interestAmount", label: "Faiz Tutarı", short: "Faiz" }, interest_out: { name: "taxAmount", label: "BSMV / KKDF Tutarı", short: "BSMV / KKDF" } };
   const planExtraMinor = plan => (PLAN_EXTRA[plan.kind] ? previewMinor(plan.spec?.[PLAN_EXTRA[plan.kind].name]) || 0 : 0);
-  /** Plan penceresinde kutusu olmayan ek kesinti: transferin ücreti, gelen faizin stopajı. */
+  /** Plan penceresinde kutusu olmayan ek kesinti: transferin ücreti ve masrafın BSMV'si (sunucunun hesapladığı tutar), gelen faizin stopajı. */
   const planExtraNote = plan => {
-    const fee = plan.kind === "transfer" ? previewMinor(plan.spec?.feeAmount) || 0 : 0;
-    if (fee) return ` Transfer ücreti (${fmt(fee)}) ayrıca çıkar.`;
+    const added = ["transfer", "fee"].includes(plan.kind) ? plan.extra?.minor || 0 : 0;
+    if (added > 0) return ` ${plan.kind === "fee" ? "BSMV" : "Transfer ücreti"} (${fmt(added)}) ayrıca çıkar.`;
     const rate = plan.kind === "interest_in" ? previewPpm(plan.spec?.stoppageRate) || 0 : 0;
     return rate ? ` Stopaj (%${plan.spec.stoppageRate}) bu tutardan ayrıca kesilir.` : "";
   };
