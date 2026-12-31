@@ -10,7 +10,7 @@
 // ÜÇÜNCÜ TUR (bağımsız kontrolün bulgusu; kullanıcı kararı S-254-D1B-FREN = A): çevrilen bağın künyesini devrin satırı olarak yazan kod İLK yenilemeyi geçer, İKİNCİSİNDE künyeyi siler — Z8 (Mutabakat kırmızı,
 //   yenileme durur), Z7, Z10, Z11 (künye sessizce kaybolur). Bu yüzden yenileme ÜST ÜSTE ÜÇ KEZ koşar ve her birinden sonra bütün sayılar + künyeler okunur.
 // 2.5.8 (S-258-13 = A, ET-05): böyle bir iade devirden SONRA iptal edilir ya da düzeltilirse kesilen taksit eski yerine döner — son bölüm. Hangi yanlış kod geçerdi? Büyümeyi son taksite yazan: A
-//   (20.01'de Gecikmiş 0); kesim kaydını silmeyen: C (kart 1.200); düzeltilen iadeyi kartta tutmayan: B ve W'nun sınırı (900 tahsilat geçer, müşteri 100 alacaklı görünür); bölünmemiş kısmı unutan: P.
+//   (20.01'de Gecikmiş 0); değiştirilmeden kaydedilen iadeyi hem kesilmiş hem tutulan sayan: N (sınır 300); kesim kaydını silmeyen: C (kart 1.200); düzeltilen iadeyi kartta tutmayan: B ve W'nun sınırı (900 tahsilat geçer, müşteri 100 alacaklı görünür); bölünmemiş kısmı unutan: P.
 import assert from "node:assert/strict";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -439,6 +439,8 @@ describe("2.5.8 ET-05 — devirden önce yazılmış Ocak iadesi devirden sonra 
     W: { ad: "Mevcut Borç kartında 300 iade 100'e düzeltilir", adim: [parcaliFatura("01.12", 900), borcKarti, iadeAl("04.01", 300), duzelt("12.01", 100)], bekle: YUZ },
     W1: { ad: "Mevcut Borç kartında iptal", adim: [parcaliFatura("01.12", 900), borcKarti, iadeAl("04.01", 300), iptal("12.01")], bekle: TAM },
     S: { ad: "düzeltilen iadeden sonra karttan 900 alınmaz, 800 alınır", adim: [satis, iadeAl("04.01", 300), duzelt("12.01", 100), dene("14.01", 900), dene("14.01", 800)], bekle: [[0, 0, 0, 0], [0, 0, 0, 0]], yanit: ["409 plan-overpay 800,00", "alındı"] },
+    N: { ad: "iade değiştirilmeden kaydedilir: kart 600 kalır, 700 alınmaz, 600 alınır", adim: [satis, iadeAl("04.01", 300), duzelt("12.01", 300), dene("14.01", 700), dene("14.01", 600)], bekle: [[0, 0, 0, 0], [0, 0, 0, 0]], yanit: ["409 plan-overpay 600,00", "alındı"] },
+    N1: { ad: "değiştirilmeden kaydedilen iade iptal edilir", adim: [satis, iadeAl("04.01", 300), duzelt("12.01", 300), iptal("13.01")], bekle: TAM },
     SW: { ad: "aynısı Mevcut Borç kartında", adim: [parcaliFatura("01.12", 900), borcKarti, iadeAl("04.01", 300), duzelt("12.01", 100), dene("14.01", 900), dene("14.01", 800)], bekle: [[0, 0, 0, 0], [0, 0, 0, 0]], yanit: ["409 plan-overpay 800,00", "alındı"] },
   };
   const okunur = v => [v.bakiye / 100, v.gecikmis / 100, v.kartlar.reduce((sum, kart) => sum + kart.kalan, 0) / 100, v.acikFaturalar.length];
