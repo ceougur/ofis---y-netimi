@@ -1,7 +1,5 @@
 # 2.5.8 — RAPOR ajanı (D2-rapor)
 
-SÜREN KOŞU: komşu testler (UTC); ardından ilgili e2e'ler ve TZ=Europe/Istanbul.
-
 ## 1. Sonuç
 ET-44, ET-10, a3 / a4 / a13, ET-35 ve ET-26 yapıldı (S-258-14, 15, 16 = A). Taban `d9b022c66`, dal `claude/ajan-258-rapor`. Göç yok, hiçbir defter / kapama / KDV hesabı değişmedi; yalnız raporların gösterdiği ve iki uyarı değişti. Bir yeni bulgu var (B1), düzeltilmedi, soruluyor.
 
@@ -34,13 +32,13 @@ Plandan ayrılan üç yer: (1) sütun adı "İade ile Kapanan" değil **"İade /
 Karar S-258-14 = A: `raporlar-224` "gider-raporu" 2.000 → 2.050 ve `raporlar-210-banka` 2.100 → 2.150 (ikisinde de 50 TL'lik kırtasiye Kasa çıkışı artık raporda). Başka beklenti değişmedi.
 
 ## 5. Kırmızılar ve mutasyon
-Taban kopyasında (`d9b022c66`), nedenleri okundu: ET-44 1/3 düştü (sütun yok) · gider-raporu 6/8 (faturasız gider satırları yok) · rapor-yazilari 5/6 (cari boş, belge 4, eski adlar) · kdv-mahsup-eskiyen 5/6 (neden / uyarı boş). Yeşil kalanlar davranışı koruyan hücreler. Gider raporunun devir hücresi sonradan eklendi, eski kodda koşulmadı.
+Taban kopyasında (`d9b022c66`), nedenleri okundu: ET-44 1/3 düştü (sütun yok) · gider-raporu 7/9 (faturasız gider satırları yok; devir hücresi dahil) · rapor-yazilari 5/6 (cari boş, belge 4, eski adlar) · kdv-mahsup-eskiyen 5/6 (neden / uyarı boş). Yeşil kalanlar davranışı koruyan hücreler.
 Elle mutasyon: 19 / 19 yakalandı (gider 7, kart 2, yazı 2, ET-35 4, ET-26 4). Rastgele dizi koşulmadı (para çekirdeğine dokunulmadı).
 
 ## 6. Denenen / denenmeyen / bilinen sınırlar
-DENENEN: @@KOMSU@@
-Ekran görüntüsüne bakıldı (1366×768 ve 390×844; sayfa hatası 0): Gider Raporu, Taksit Kartları, Büyük Defter, KDV Özeti (telefon görüntüsü alındı, bakılmadı), KDV Mahsup Fişi. Birleşik Rapor'un yalnız PDF'ine bakıldı.
-DENENMEYEN: tam `npm test`, bütün e2e, Windows, 100 binlik ölçüm (yasak / ana oturumda); Bilanço'daki ET-35 cümlesi ekranda (yalnız sunucu yanıtında okundu); "Kapatılan Taksit Kartı" gideri (yalnız eski kural kartında doğar, hücresi yok).
+DENENEN: 88 test dosyası, ayrı ayrı, TZ=UTC: hepsi geçti (çıkış 0, atlanan 0). İçinde planın listesi, bütün `kdv-ozeti-*`, KDV'li devir testleri, `mali-tablo-*`, bütün `test/*-258` ve kaynak tarayıcılar var. TZ=Europe/Istanbul: üç yeni test ve raporlar-224 geçti. Ekran senaryoları: 220 (25/25), mali-tablo-255 (85/85), kdv-zincir-251 (12/12), ktb-sirayla-mahsup-252 (19/19). Boş dönem, tek kayıt, tek gün, Tüm Zamanlar, ileri tarihli hareket, yetkisiz kullanıcı (403), devredilmiş dosya ve arşiv yılı denendi.
+Ekran görüntüsüne bakıldı (1366×768 ve 390×844; sayfa hatası 0): Gider Raporu, Taksit Kartları, Büyük Defter, KDV Özeti, KDV Mahsup Fişi, Bilanço (ET-35 cümlesi). Birleşik Rapor'un yalnız PDF'ine bakıldı.
+DENENMEYEN: tam `npm test`, bütün e2e, Windows, 100 binlik ölçüm (yasak / ana oturumda); Yönetim › Birleşik Rapor penceresi ekranda (yalnız sunucu yanıtı, PDF ve Excel); "Kapatılan Taksit Kartı" gideri (yalnız eski kural kartında doğar, hücresi yok).
 BİLİNEN SINIRLAR:
 - Fazla tahsilatlı kartta (500'lük kart, 650 ödenen) satır eşitliği tutmaz; önceden de böyleydi.
 - Stoktan iade kartın Toplam'ını küçültür, ayrı sütuna düşmez (700 → 490).
