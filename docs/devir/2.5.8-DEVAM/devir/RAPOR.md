@@ -3,7 +3,7 @@
 Taban: 5e0fc9d3e · dal ajan-258-devir · yedek claude/ajan-258-devir. SÜREN KOŞU: yok.
 
 ## 1. SONUÇ
-(yazılıyor) Biten adım: 0 (ET-58), 0b (ET-27), 1 (S8), 2 (4-p1.7).
+(yazılıyor) Biten adım: 0 (ET-58), 0b (ET-27), 1 (S8), 2 (4-p1.7), 3 (A24), 4 (ET-47 a, b).
 
 ## 2. Kabul tablosu
 | Adım | Örnek | Eski | Yeni | Beklenen |
@@ -19,5 +19,11 @@ Taban: 5e0fc9d3e · dal ajan-258-devir · yedek claude/ajan-258-devir. SÜREN KO
 | 4-p1.7 | aynı, Kasım satışı taksitli: kart Kalan | 400 | 350 | 350 |
 | 4-p1.7 | stoktan satış iadesi 50, 50 geri ödeme, sonra 600 satış | 400 / 600 | 350 / 600 | 350 / 600 |
 | 4-p1.7 | tedarikçi: stoktan alış iadesi 50 | 400 / 600 | 350 / 600 | 350 / 600 |
+| A24 | 31.12'de satış 400 ↔ alış 400; Ocak'ta Kapatılacak Fatura | liste boş | iki belge de seçilir | devirsiz = seçilir |
+| A24 | satış 4.000, alış 1.500; Ocak satışı 2.000 alışla mahsup: yeni satışın kalanı / Gecikmiş | 2.000 / 2.500 (aday yok) | 500 / 4.000 | 500 / 4.000 |
+| A24 | satış 400 ve 600, alış 1.000; 600'lük fatura ödenir: açık satış | 600 | 400 | 400 |
+| ET-47 b | satış 400, Alacak Yaz 600; Ocak satışı 900 mahsup: aday / kalan / Gecikmiş | 200 / 700 / 0 | 600 / 300 / 400 | 600 / 300 / 400 |
+| ET-47 b | satış da 600 | aday yok | 600 | 600 |
+| ET-47 a | Mahsup Et'te geçen yılın faturası | "Borç Yaz · 01.01.2027 · Devir: FIS… " | "Satış Faturası FIS… · belge günü" | devirsizdeki ad |
 
 (*) Görev metni 409 yazıyor; program iptal edilmiş faturaya iadeyi her yerde 400 ile reddeder ("İptal edilmiş ya da taslak faturanın iadesi olmaz."). İlk satırdaki davranışla aynı kaldı, kod değiştirilmedi.

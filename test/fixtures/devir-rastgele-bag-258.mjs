@@ -77,11 +77,12 @@ async function yurut(cariler, devirli, say) {
         return hedef.ad;
       } else {
         // Bu yılın açık faturası, penceresinin gösterdiği adaylardan biriyle (fatura, Alacak Yaz / Borç Yaz).
+        // Açık iade belgesinin devir kalemi ("Devir: … Alıştan İade") devirli dosyada aday, devirsizde değil: 2.5.8 / devir raporu, yeni bulgu 1 (kullanıcıya sorulur); burada seçilmez.
         const benim = [];
         for (const b of adim) {
           if (b.tur !== "belge" || !o.f[b.sira] || b.gun.slice(0, 4) !== a.gun.slice(0, 4)) continue;
           const d = await p.ok("Mahsup Et", p.api.get(p.w(`invoices/${o.f[b.sira].id}/offsets`)));
-          const karsi = [...d.invoices.map(x => ({ tur: "invoice", id: x.id, ad: `${x.kindLabel} ${sade(x.displayNo)} ${x.issueDate}`, kalan: x.shownOpen })), ...d.entries.map(x => ({ tur: "entry", id: x.id, ad: `${sade(x.label).replace(/ A[0-9A-F]+-/, " A-")} ${x.date}`, kalan: x.left }))]
+          const karsi = [...d.invoices.map(x => ({ tur: "invoice", id: x.id, ad: `${x.kindLabel} ${sade(x.displayNo)} ${x.issueDate}`, kalan: x.shownOpen })), ...d.entries.filter(x => !x.note.startsWith("Devir: ")).map(x => ({ tur: "entry", id: x.id, ad: `${sade(x.label).replace(/ A[0-9A-F]+-/, " A-")} ${x.date}`, kalan: x.left }))]
             .sort((x, y) => (x.ad === y.ad ? x.kalan - y.kalan : x.ad < y.ad ? -1 : 1));
           if (d.open > 0.004 && karsi.length) benim.push({ f: o.f[b.sira], open: d.open, karsi });
         }
