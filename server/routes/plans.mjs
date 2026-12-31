@@ -19,6 +19,7 @@ import { createAccountLines } from "../lib/account-lines.mjs";
 import { oldRulePinnedPlans } from "../lib/ledger-opening.mjs";
 import { itemNumbers, itemText, numberedView, planItemNumbers, withNo } from "../lib/plan-item-no.mjs";
 import { isDevirCardEntry, waivesRemaining, waivesSql } from "../lib/accounts.mjs";
+import { writtenBy } from "../lib/as-of.mjs";
 import { extractSchedules, spreadPaid } from "../lib/insight/schedules.mjs";
 import { tabContext } from "../lib/insight/dues.mjs";
 import { planStatementPdf, receiptPdf } from "../lib/plan-report.mjs";
@@ -247,7 +248,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
               COALESCE(u.display_name, '') AS actorName
        FROM plan_entries e LEFT JOIN users u ON u.id = e.created_by WHERE e.plan_id = ? ORDER BY e.date, e.created_at, e.rowid`,
       planId,
-    );
+    ).filter(entry => writtenBy(store, entry.createdAt));
   const planRow = id => {
     const plan = store.get(`${PLAN_SQL} WHERE p.id = ? AND p.deleted_at IS NULL`, limited(id, 120, "Kart"));
     if (!plan) throw new HttpError(404, "Taksit kartı bulunamadı. Silinmiş olabilir.");
@@ -705,6 +706,10 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   const respreadDiscount = (user, accountId, entryId) => {
     const planId = spreadOf(entryId)?.planId;
     if (planId && store.get("SELECT 1 AS found FROM plans WHERE id = ? AND account_id = ? AND deleted_at IS NULL", planId, accountId)) respreadPlan(user, planId);
+  };
+  /** since'ten sonra kartta yapılmış indirim varsa indirimler kartın bugünkü taksitlerine yeniden dağıtılır (lib/return-recut.mjs). */
+  const respreadLater = (user, planId, since) => {
+    if (store.get("SELECT 1 AS found FROM audit_events WHERE entity_id = ? AND type = 'plan.discounted' AND created_at > ? LIMIT 1", planId, since)) respreadPlan(user, planId);
   };
   // 2.5.3 G1b — açık nokta (a) (S118 = B; KS41-2 = B / KS42-1 = A; dk-g1 ön kapsam (6)): Tahsilat formunun sınırı ve önerisi sunucunun tahsilat sınırıyla AYNI hesaptan (roomOf —
   // assertRoom'un kalanı; cari kartının seçicisindeki collectLeft ile aynı küme ve hesap). Yalnız sınırın kartın kendi hesabından ayrılabildiği AÇIK kartlarda: Mevcut Borç kartı
@@ -1774,7 +1779,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // v2.0.13 (mutabakat testi bulgusu): kartın net tahsilatı (tahsilat − iade) eksiye düşemez. Tahsil edilenden fazla
   // iade, iadeden sonra tahsilatın silinmesi ya da küçültülmesi kartı "eksi ödenmiş" bırakıyor, kalan toplamdan büyük
   // görünüyordu (iadede kart kırpması toplamı eksiye düşürüyordu).
-  const netPaid = (planId, exceptId = "") => roundMoney(store.all("SELECT id, kind, amount FROM plan_entries WHERE plan_id = ?", planId).filter(e => e.id !== exceptId).reduce((sum, e) => sum + (e.kind === "in" ? Number(e.amount) || 0 : -(Number(e.amount) || 0)), 0) - bouncedOf(planId));
+  const netPaid = (planId, exceptId = "") => roundMoney(store.all("SELECT id, kind, amount, created_at AS createdAt FROM plan_entries WHERE plan_id = ?", planId).filter(e => e.id !== exceptId && writtenBy(store, e.createdAt)).reduce((sum, e) => sum + (e.kind === "in" ? Number(e.amount) || 0 : -(Number(e.amount) || 0)), 0) - bouncedOf(planId));
   const assertNetPaid = (planId, change, exceptId = "") => {
     const after = roundMoney(netPaid(planId, exceptId) + change);
     if (after < -0.005) throw new HttpError(400, `Bu kartta tahsil edilen net tutar ${tl(roundMoney(after - change))}; iade ya da düzeltme sonrası ${tl(after)} olur. İade tahsil edilenden fazla olamaz.`, { code: "refund-exceeds" });
@@ -2527,7 +2532,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const imported = new Set(store.all("SELECT id FROM plans WHERE account_id = ? AND import_id <> ''", accountId).map(row => row.id));
     // 2.5.4 (BM-254-IKI-KART): devirle gelen kartın devrin net satırındaki payı (lib/account-lines.mjs ile aynı alan) — yalnız devir kartında; öbür kartların yanıtı değişmez.
     const devirShares = new Map(store.all("SELECT id, devir_open_minor AS share FROM plans WHERE account_id = ? AND devir_run <> ''", accountId).map(row => [row.id, row.share]));
-    const rows = store.all(`${PLAN_SQL} WHERE p.deleted_at IS NULL AND p.account_id = ? ORDER BY (p.status = 'active') DESC, p.created_at`, accountId);
+    const rows = store.all(`${PLAN_SQL} WHERE p.deleted_at IS NULL AND p.account_id = ? ORDER BY (p.status = 'active') DESC, p.created_at`, accountId).filter(plan => writtenBy(store, plan.createdAt));
     const sales = saleSources(rows.filter(plan => plan.coversBalance && !imported.has(plan.id)).map(plan => plan.id));
     // 2.5.2 D4a TUR 13 — O1 (S-DKA611-1 = A): Ana Defter'in eski kural kararı (lib/ledger-opening.mjs oldRulePinnedPlans) — cari defteri (lib/accounts.mjs excelPaid) aynı kartı aynı yerde tutar.
     // 2.5.2 G1 (S-DKA611-1 = A, BM-G1-0): cari tarafı frozenInside verir — 'ikisi de içeride' kart da (donmuş defterde maddesi varsa) eski yerinde (lib/account-lines.mjs ile AYNI karar).
@@ -2869,5 +2874,5 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // ikinci kez saymaz; aktarma "kartı var" der.
   const linkedCases = source => new Set(store.all("SELECT case_key AS k FROM plans WHERE deleted_at IS NULL AND case_key <> '' AND case_source = ?", source || "").map(row => row.k));
 
-  return { coverBefore, cutOwnCover, respreadDiscount, shownTotalsOf, queueSummaryOf, queueLedger: (plan, ledger, queue, day) => withQueue(plan, ledger, queue, day), queueAll: queueOf, uncoveredDebt, invoiceCovers, invoiceShares, assertRestorable, assertRestoredFits, assertCloseOpen, bouncedOf, assertRoom, collectRoom: planId => roomOf(planId)?.left ?? null, closeDayOf, trimCovers, shrinkPlan, shrinkListed, shrinkTail, heldOwnRemaining, cutTargets, settleCoverOnCancel, debtCovers, shrinkForDebt, regrowForDebt, settleGrown, hasOpenCover, hasShrinkableCover, leftOf, signedLeftOf, syncInvoiceCard, cashEntries, dueItems, openItems, fingerprint, ledgerPlansByAccount, list, detail, forCase, entriesForCase, summariesByAccount, forAccount, createForAccount, removeForInvoice, growForInvoice, followAccount, countForAccount, receiptSeq, nextRef, validDistribution: distributionInput, resolveGroups, groupTree, ensureGroup, groupFinder,createScheduled, scheduledStart, lockedStartReason, adoptPayment, adoptAccountEntry, linkedCases };
+  return { coverBefore, cutOwnCover, respreadDiscount, respreadLater, shownTotalsOf, queueSummaryOf, queueLedger: (plan, ledger, queue, day) => withQueue(plan, ledger, queue, day), queueAll: queueOf, uncoveredDebt, invoiceCovers, invoiceShares, assertRestorable, assertRestoredFits, assertCloseOpen, bouncedOf, assertRoom, collectRoom: planId => roomOf(planId)?.left ?? null, closeDayOf, trimCovers, shrinkPlan, shrinkListed, shrinkTail, heldOwnRemaining, cutTargets, settleCoverOnCancel, debtCovers, shrinkForDebt, regrowForDebt, settleGrown, hasOpenCover, hasShrinkableCover, leftOf, signedLeftOf, syncInvoiceCard, cashEntries, dueItems, openItems, fingerprint, ledgerPlansByAccount, list, detail, forCase, entriesForCase, summariesByAccount, forAccount, createForAccount, removeForInvoice, growForInvoice, followAccount, countForAccount, receiptSeq, nextRef, validDistribution: distributionInput, resolveGroups, groupTree, ensureGroup, groupFinder,createScheduled, scheduledStart, lockedStartReason, adoptPayment, adoptAccountEntry, linkedCases };
 }

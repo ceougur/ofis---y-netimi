@@ -65,7 +65,7 @@ const collator = new Intl.Collator("tr", { numeric: true, sensitivity: "base" })
 
 const MONEY_FORMAT = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-export function registerAccountRoutes(router, { store, bank, auth, audit, events, trash, config = {}, dataset = null, cash = null, period = null, plans = () => null, stock = () => null, cheques = () => null, invoices = () => null, bankModule = () => null, doubtful = () => null, offers = () => null, now: clock = systemClock, companies = null, companyId = "" }) {
+export function registerAccountRoutes(router, { store, bank, auth, audit, events, trash, config = {}, dataset = null, cash = null, period = null, plans = () => null, stock = () => null, cheques = () => null, invoices = () => null, bankModule = () => null, doubtful = () => null, offers = () => null, returnRecut = () => null, now: clock = systemClock, companies = null, companyId = "" }) {
   const invoiceModule = () => (typeof invoices === "function" ? invoices() : invoices) || null;
   // İş saati (v2.1.0): context.now (config.now); sahte saatli testlerde de tek kaynak.
   const now = () => clock().toISOString();
@@ -2530,12 +2530,12 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
   // hareketi orada da düşer.
   // Stok hareketi cariye yazılınca (routes/stock.mjs): borç/alacak satırı stok hareketine bağlı açılır, düzeltilir, silinir.
   const stockEntry = {
-    upsert(user, move, { accountId, kind, amount, date, note }) {
+    upsert(user, move, { accountId, kind, amount, date, note, createdAt = "" }) {
       // Açık hesaba yazılan stok hareketinin cari borcu/alacağı para satırı değildir (Kasa'yı değiştirmez).
       const existing = store.get("SELECT id FROM account_entries WHERE source = 'stock' AND source_id = ?", move);
       let id = existing?.id;
       if (existing) store.run("UPDATE account_entries SET account_id = ?, kind = ?, amount = ?, date = ?, note = ?, updated_by = ?, updated_at = ? WHERE id = ?", accountId, kind, amount, date, note, user.id, now(), existing.id);
-      else id = addEntry(user, accountId, { kind, amount, date, note, source: "stock", sourceId: move }).id;
+      else id = addEntry(user, accountId, { kind, amount, date, note, source: "stock", sourceId: move, createdAt }).id;
       // Yazılan satırın kendisi denetlenir (gözden geçirme D10).
       bank.assertWrittenNonMoney("account_entries", id);
     },
@@ -2974,10 +2974,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         // 2.5.7 (A28): silmenin küçülttüğü kart borçla birlikte döner.
         if (payload.kind === "debt" && payload.cards && plans()?.regrowForDebt) {
           // S-258-14 = A (ET-14): silme ile geri yükleme arasında yazılmış iadeler kartı, borç hiç silinmemiş gibi yeniden keser.
-          const since = item.deleted_at || "";
-          const regrow = recut => plans().regrowForDebt(user, account.id, payload.cards, "Borç Yaz geri yüklendi", { recut, exceptId: item.id });
-          const own = Object.keys(payload.cards);
-          cards = stock().recutReturns(user, account.id, since, own, stockCuts => invoiceModule().recutReturns(user, account.id, since, own, invoiceCuts => regrow(() => [...invoiceCuts(), ...stockCuts()])));
+          const note = "Borç Yaz geri yüklendi";
+          cards = plans().regrowForDebt(user, account.id, payload.cards, note, { exceptId: item.id, recut: () => returnRecut()?.recutLater(user, { accountId: account.id, since: item.deleted_at || "", note }).cards });
         }
         trash.markRestored(item.id, user);
         audit(user, "account.entry.restored", item.ref, { accountId: account.id, kind: payload.kind, amount, date: payload.date, method, invoiceId, droppedInvoice: payload.invoiceId && !invoiceId ? payload.invoiceId : "", refundOf, droppedRefund: payload.refundOf && !refundOf ? payload.refundOf : "" });

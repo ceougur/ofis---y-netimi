@@ -7,6 +7,7 @@
 import { assertNotDevirRow, devirRoleOf, devirRunOf } from "../lib/devir/kurallar.mjs";
 import { randomUUID } from "node:crypto";
 import { STOCK_OPENING_NOTES, mapStockHeaders, parseQty, roundQty, stockLevel } from "../lib/accounts.mjs";
+import { asOf } from "../lib/as-of.mjs";
 import { inferRolesByValues, findHeaderRow, sanitizeCell, validateRows } from "../lib/import-gate.mjs";
 import { HttpError, limited, ok, parseJson, readJson, sendBuffer, text } from "../lib/http.mjs";
 import { matrixText, parseAmount, roundMoney } from "../lib/money.mjs";
@@ -39,7 +40,7 @@ const qtyText = value => qtyFormat.format(Number(value) || 0);
 const afterText = (qty, unit) => `Kayıttan sonra stok: ${qtyText(qty)} ${unit} olacak.`;
 const collator = new Intl.Collator("tr", { numeric: true, sensitivity: "base" });
 
-export function registerStockRoutes(router, { store, bank, auth, audit, events, trash, cash = null, period = null, accounts = () => null, plans = () => null, bankModule = () => null, offers = () => null, archives = () => [], canAsk = () => true, now: clock = systemClock }) {
+export function registerStockRoutes(router, { store, bank, auth, audit, events, trash, cash = null, period = null, accounts = () => null, plans = () => null, bankModule = () => null, offers = () => null, returnRecut = () => null, archives = () => [], canAsk = () => true, now: clock = systemClock }) {
   // İş saati (v2.1.0): context.now (config.now).
   const now = () => clock().toISOString();
   const today = () => isoDay(clock());
@@ -506,45 +507,24 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
     return grown;
   }
   const lastCuts = moveId => parseJson(store.get("SELECT payload_json AS j FROM audit_events WHERE type = ? AND entity_id = ? ORDER BY rowid DESC LIMIT 1", RETURN_CUTS, moveId)?.j, {})?.cuts || {};
-  // S-258-14 = A (ET-14): since'ten sonra yazılmış stoktan iadelerin kesimi geri alınır, action yapılır, iadeler yazım sırasıyla kartı yeniden keser (Düzelt'teki yolun aynısı). Kart o
-  // sırada borçsuz kaldığı için hiçbir şey kesmemiş iade de girer: borç silinmemiş olsaydı kesecekti. Geri yüklenen borcun kartlarına (planIds) hiç dokunmayan ve yeniden kesilince de aynı karttan
-  // aynı tutarı kesen iade, sonrasında para alınmış ya da alacak yazılmışsa yerinde kalır: kestiği taksitler o paraya göre yer değiştirmez. Bunu görmek için bir kez denenir (iç işlem), öylesi varsa deneme geri alınıp onsuz yapılır.
-  function recutReturns(user, accountId, since, planIds, action) {
-    const moves = store.all("SELECT id, item_id AS itemId, kind, qty, unit_price AS unitPrice, amount, reason, note, created_at AS createdAt FROM stock_moves WHERE account_id = ? AND kind = 'in' AND reason = 'return' AND pay = 'account' AND created_at > ? ORDER BY created_at, rowid", accountId, since);
-    const recut = rows => {
-      for (const move of [...rows].reverse()) undoReturnCuts(user, move.id, "Borç Yaz geri yüklendi");
-      return action(() => rows.flatMap(move => {
-        const item = store.get("SELECT id, name, unit FROM stock_items WHERE id = ?", move.itemId) || { name: "", unit: "" };
-        return trimReturn(user, move.id, accountId, accountNote(item, move)).map(plan => plan.id);
-      }));
-    };
-    const before = new Map(moves.map(move => [move.id, lastCuts(move.id)]));
-    const paidSince = move => store.get("SELECT 1 AS found FROM account_entries WHERE account_id = ? AND kind <> 'debt' AND COALESCE(source, '') <> 'stock' AND created_at > ? LIMIT 1", accountId, move.createdAt);
-    const apart = moves.filter(move => Object.keys(before.get(move.id)).length && !Object.keys(before.get(move.id)).some(id => planIds.includes(id)) && paidSince(move));
-    if (!apart.length) return recut(moves);
-    const settled = new Set();
-    const stop = new Error("deneme");
-    try {
-      return store.tx(() => {
-        const result = recut(moves);
-        for (const move of apart) {
-          const [was, is] = [before.get(move.id), lastCuts(move.id)];
-          if (Object.keys(was).length === Object.keys(is).length && Object.entries(was).every(([id, cut]) => Math.abs(Number(cut) - (Number(is[id]) || 0)) < 0.005)) settled.add(move.id);
-        }
-        if (settled.size) throw stop;
-        return result;
-      });
-    } catch (error) {
-      if (error !== stop) throw error;
-      return recut(moves.filter(move => !settled.has(move.id)));
-    }
-  }
-  function syncAccount(user, item, moveId, move, previousAccountId = "") {
+  // lib/return-recut.mjs'in stok ayağı: faturasız müşteri iadeleri (açık hesaba).
+  const returnCuts = {
+    list: accountId =>
+      store
+        .all("SELECT id, item_id AS itemId, kind, qty, unit_price AS unitPrice, amount, reason, note, created_at AS at FROM stock_moves WHERE account_id = ? AND kind = 'in' AND reason = 'return' AND pay = 'account' ORDER BY created_at, rowid", accountId)
+        .map(move => ({ ...move, accountId, cards: Object.keys(lastCuts(move.id)) })),
+    undo: (user, move, note) => undoReturnCuts(user, move.id, note),
+    cut(user, move, note) {
+      const item = store.get("SELECT name, unit FROM stock_items WHERE id = ?", move.itemId) || { name: "", unit: "" };
+      asOf(store, { until: move.at, ref: move.id }, () => trimReturn(user, move.id, move.accountId, note || accountNote(item, move)));
+    },
+  };
+  function syncAccount(user, item, moveId, move, previousAccountId = "", createdAt = "") {
     const service = accounts();
     if (!service?.stockEntry) return [];
     const touched = new Set([previousAccountId].filter(Boolean));
     if (move.pay === "account") {
-      service.stockEntry.upsert(user, moveId, { accountId: move.accountId, kind: move.kind === "in" ? "credit" : "debt", amount: move.amount, date: move.date, note: accountNote(item, move) });
+      service.stockEntry.upsert(user, moveId, { accountId: move.accountId, kind: move.kind === "in" ? "credit" : "debt", amount: move.amount, date: move.date, note: accountNote(item, move), createdAt });
       touched.add(move.accountId);
     } else service.stockEntry.remove(moveId);
     return [...touched];
@@ -697,8 +677,11 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
         const grown = [];
         if (!same && previous.reason === "return" && previous.pay === "account") grown.push(...undoReturnCuts(user, previous.id, "Stok iadesi düzeltildi"));
         if (!same && input.reason === "return" && input.pay === "account" && plans()?.trimCovers) for (const plan of trimReturn(user, previous.id, input.accountId, accountNote(product, input))) cards.add(plan.id);
-        plans()?.settleGrown?.(user, previous.accountId, grown, "Stok iadesi düzeltildi");
-        for (const plan of grown) cards.add(plan.id);
+        // S-258-68 = A: düzeltilen iade baştan bu hâliyle yazılmış gibidir; ondan sonraki iadeler kartı yeniden keser.
+        const stays = back(input) && (!back(previous) || input.accountId === previous.accountId);
+        const later = same || !(back(previous) || back(input)) ? null : returnRecut()?.recutLater(user, { accountId: stays ? input.accountId : previous.accountId, since: previous.createdAt, include: stays ? previous.id : "", note: "Stok iadesi düzeltildi", grown });
+        plans()?.settleGrown?.(user, previous.accountId, later?.grown || grown, "Stok iadesi düzeltildi");
+        for (const id of [...grown.map(plan => plan.id), ...(later?.cards || [])]) cards.add(id);
         // 2.5.7 (S-256-3a = A): düzeltilen girişin fiyatı kartta duruyorsa kart da düzelir; iadeye çevrilen giriş hiç alınmamış gibidir, yeniden alışa çevrilince fiyatı geri gelir. Fiyatsız girişe sonradan yazılan fiyat fiyatsız karta geçer.
         const purchase = previous.kind === "in" && !previous.reason && canUser(user, "stock.manage");
         const cardPrice = purchase && !input.reason && input.unitPrice > 0 && !(Number(previous.unitPrice) > 0) && !(Number(product.unitPrice) > 0);
@@ -741,8 +724,10 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
         // 2.5.0 İzleyen tur 2 — İş 5 (S238 = A'nın komşusu; §20.5): silinen müşteri iadesinin kestiği taksitler aynı taksitlere geri büyür (iade iptali gibi).
         if (previous.reason === "return" && previous.pay === "account") {
           const grown = undoReturnCuts(user, previous.id, "Stok iadesi silindi");
-          plans()?.settleGrown?.(user, previous.accountId, grown, "Stok iadesi silindi");
-          cards = grown.map(plan => plan.id);
+          // S-258-68 = A: silinen iadeden sonraki iadeler taksitlere yeniden paylaştırılır.
+          const later = returnRecut()?.recutLater(user, { accountId: previous.accountId, since: previous.createdAt, note: "Stok iadesi silindi", grown });
+          plans()?.settleGrown?.(user, previous.accountId, later?.grown || grown, "Stok iadesi silindi");
+          cards = [...new Set([...grown.map(plan => plan.id), ...(later?.cards || [])])];
         }
         trash?.add({ kind: "stock-move", ref: previous.id, title: item.name, detail: `${previous.kind === "in" ? "Giriş" : "Çıkış"} ${qtyText(previous.qty)} ${item.unit}${previous.note ? ` · ${previous.note}` : ""}`, payload: { ...previous, itemId: item.id, itemName: item.name, unit: item.unit }, user });
         audit(user, "stock.move.deleted", previous.id, { itemId: item.id, itemName: item.name, ...previous });
@@ -1025,9 +1010,15 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
             entry.ref, item.id, move.kind, move.qty, move.unitPrice, move.amount, move.date, move.note, move.pay, move.reason, move.method, move.accountId, kept.ref,
             bank.eventFor("stock_moves", { kind: move.kind, pay: move.pay, amount: move.amount, date: move.date, method: move.method, event_id: payload.eventId || "" }), openingFlag(move), payload.createdBy || user.id, payload.createdAt || now(), user.id, now(),
           );
-          syncAccount(user, item, entry.ref, move);
+          const back = move.reason === "return" && move.pay === "account";
+          syncAccount(user, item, entry.ref, move, "", back ? payload.createdAt : "");
           // 2.5.0 İzleyen tur 2 — İş 5 (§20.5): geri yüklenen müşteri iadesi kartı yeniden küçültür (silmede geri büyümüştü; kayıtla).
-          if (move.reason === "return" && move.pay === "account" && plans()?.trimCovers) cards = trimReturn(user, entry.ref, move.accountId, accountNote(item, move)).map(plan => plan.id);
+          if (back && plans()?.trimCovers) {
+            cards = trimReturn(user, entry.ref, move.accountId, accountNote(item, move)).map(plan => plan.id);
+            // S-258-68 = A: hiç silinmemiş gibi — kart, iadenin ilk yazıldığı andaki deftere göre kesilir; sonraki iadeler de yeniden.
+            const later = returnRecut()?.recutLater(user, { accountId: move.accountId, since: payload.createdAt || "", include: entry.ref, note: "Stok iadesi geri yüklendi" });
+            cards = [...new Set([...cards, ...(later?.cards || [])])];
+          }
         }
         trash.markRestored(entry.id, user);
         audit(user, "stock.move.restored", entry.ref, { itemId: item.id, kind: move.kind, qty: move.qty });
@@ -1049,5 +1040,5 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
     return `${row.m}|${row.i}`;
   };
 
-  return { alerts, recutReturns, deletedList, restoreDeleted, restoreMove, fingerprint, list, detail, invoiceStock, itemRow };
+  return { alerts, returnCuts, deletedList, restoreDeleted, restoreMove, fingerprint, list, detail, invoiceStock, itemRow };
 }

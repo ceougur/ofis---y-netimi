@@ -9,6 +9,7 @@ import { lockAtOf, lockHistory } from "./obligation-queue.mjs";
 import { doubtfulState } from "./bank/doubtful.mjs";
 import { dayText } from "./plans.mjs";
 import { createAccountLines } from "./account-lines.mjs";
+import { viewingPast, writtenBy } from "./as-of.mjs";
 import { keptDueSql } from "./accounts.mjs";
 import { archiveReturnLinksOf } from "./devir/archive-invoices.mjs";
 import { withoutExpensePairs } from "./expense-pairs.mjs";
@@ -188,7 +189,7 @@ export function createObligationInput({ store }) {
       const { records, state } = doubtfulState(store, parties ? { parties } : {});
       for (const record of records) {
         const s = state.get(record.id);
-        if (s && s.remaining > 0) groupInto(out, record.party, { id: record.id, date: record.date, remainingMinor: s.remaining });
+        if (s && s.remaining > 0 && writtenBy(store, record.createdAt)) groupInto(out, record.party, { id: record.id, date: record.date, remainingMinor: s.remaining });
       }
     } catch {
       return out; // şüpheli tabloları yoksa (göç öncesi veri)
@@ -410,9 +411,15 @@ export function createObligationInput({ store }) {
   // Bir carinin kapama girdisi (tek carili yol): carinin defteri + faturaları + bağlar (paymentStates ve entryStates aynı kuralla).
   // withDue (2.5.0 İzleyen tur 2, §20.2): kapama defterinin kapsam seçimi (lib/cover-scope.mjs) elle borcun Vade Tarihi'ni de okur — kuyruk girdisi dueDates'i ekten (withExtras) alır;
   // kapama defteri tek başına kurulurken (routes/invoices.mjs settledFor) carinin vadeli elle satırları burada okunur (obligationExtras'ın tek cari sorgusunun vade kısmı).
+  // lib/as-of.mjs: geçmişteki bir anın defterinde yalnız satırı (ya da taksit kartı) o defterde olan faturalar vardır.
+  function shownIn(ledger) {
+    if (!viewingPast(store)) return () => true;
+    const refs = new Set(ledger.flatMap(line => [line.sourceId, line.planId]).filter(Boolean));
+    return invoice => refs.has(invoice.id) || refs.has(invoice.planId);
+  }
   function accountSettleInput(accountId, ledger, day, { withDue = false } = {}) {
     // Bu carinin bütün faturaları (listede olmayanlar da kapamada yer tutar).
-    const all = store.all(`SELECT id, kind, status, try_payable AS payable, original_id AS originalId, due_date AS dueDate, plan_id AS planId, COALESCE(NULLIF(issued_at, ''), created_at) AS issuedAt, ${COVER_CUTS} FROM invoices WHERE account_id = ?`, accountId);
+    const all = store.all(`SELECT id, kind, status, try_payable AS payable, original_id AS originalId, due_date AS dueDate, plan_id AS planId, COALESCE(NULLIF(issued_at, ''), created_at) AS issuedAt, ${COVER_CUTS} FROM invoices WHERE account_id = ?`, accountId).filter(shownIn(ledger));
     const links = new Map();
     // 2.5.0 TEK ADAY HIZ (t3hiz): `+source` (yukarıdaki datedSql notu — idx_account_entries_source bütün fatura peşinlerini dolaşıyordu, ~40 ms); küme aynı, sıra eski planınki.
     for (const entry of store.all("SELECT id, source_id AS invoiceId FROM account_entries WHERE account_id = ? AND +source = 'invoice' AND kind IN ('in', 'out') ORDER BY source_id, rowid", accountId)) links.set(entry.id, entry.invoiceId);
@@ -430,7 +437,7 @@ export function createObligationInput({ store }) {
       WHERE ev.rowid IN (SELECT x.rowid FROM cheques y CROSS JOIN cheque_events x ON x.cheque_id = y.id WHERE y.account_id = ?1
         UNION SELECT x.rowid FROM cheques y CROSS JOIN cheque_events x ON x.cheque_id = y.id WHERE y.endorse_account_id = ?1
         UNION SELECT rowid FROM cheque_events WHERE account_id = ?1) ORDER BY ev.rowid`, accountId), planned, links, chequeEvents, reversals);
-    const offsets = store.all("SELECT id, invoice_id AS invoiceId, counter_type AS counterType, counter_id AS counterId, amount, date, note, created_at AS createdAt FROM invoice_offsets WHERE account_id = ? ORDER BY date, created_at", accountId).map(offset => ({ ...offset, label: offsetLabel(offset) }));
+    const offsets = store.all("SELECT id, invoice_id AS invoiceId, counter_type AS counterType, counter_id AS counterId, amount, date, note, created_at AS createdAt FROM invoice_offsets WHERE account_id = ? ORDER BY date, created_at", accountId).filter(offset => writtenBy(store, offset.createdAt)).map(offset => ({ ...offset, label: offsetLabel(offset) }));
     const plansById = new Map();
     for (const invoice of all.filter(item => item.planId)) {
       const plan = store.get("SELECT total FROM plans WHERE id = ? AND deleted_at IS NULL", invoice.planId);
