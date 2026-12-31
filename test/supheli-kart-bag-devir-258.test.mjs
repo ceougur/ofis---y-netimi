@@ -2,7 +2,7 @@
 // şüpheliden düşmez; devirden sonra düşerdi → devir 'Devir Denetimi Tutmadı' ile durur. İleti hangi carinin hangi kaydı olduğunu ve çaresini yazar; çare uygulanınca aynı devir geçer.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { DEVIR_UYGULAMA_NEDENLERI } from "../server/lib/devir/iletiler.mjs";
+import { devirUygulamaIletisi } from "../server/lib/devir/iletiler.mjs";
 import { previewOf } from "./fixtures/devir-d4b1-ortak.mjs";
 import { waitJob } from "./fixtures/devir-d4b2-ortak.mjs";
 import { DEVIR_GUNU, SON_GUN, borcKarti, elle, fatura, g, kos, once, supheli } from "./fixtures/ikiz-255-ortak.mjs";
@@ -60,7 +60,7 @@ describe("Devri durduran faturaya bağlı çek / tahsilat (ET-55)", { concurrenc
         const satir = kart.entries.find(row => row.kind === "in");
         await p.ok("tahsilat düzenle", p.api.put(p.w(`accounts/${O.TAH.C}/entries/${satir.id}`), { ...O.TAH.tahsilat.govde, invoiceId: "", updatedAt: satir.updatedAt }));
         const sonra = await devret();
-        assert.equal(sonra.state, "done", JSON.stringify(sonra.nedenler || sonra.error).slice(0, 900));
+        assert.equal(sonra.state, "done", JSON.stringify(sonra).slice(0, 900));
         const supheliKalan = async o => (await p.ok("şüpheli", p.api.get(p.w(`accounts/${o.C}/doubtful`)))).records.filter(row => row.status === "open").reduce((sum, row) => sum + row.remainingMinor, 0);
         const okunan = {};
         for (const [ad, o] of Object.entries(O)) okunan[ad] = [Math.round((await p.ok("cari", p.api.get(p.w(`accounts/${o.C}`)))).totals.balance * 100) / 100, (await supheliKalan(o)) / 100];
@@ -71,7 +71,7 @@ describe("Devri durduran faturaya bağlı çek / tahsilat (ET-55)", { concurrenc
 
   it("canlı dosyanın Mutabakat Testi de kırmızıysa ya da böyle kayıt yoksa ileti değişmez; beşten çok kayıtta ilk beşi ve gerisinin sayısı yazılır", () => {
     const kayit = (cari, tur = "in", ek = {}) => ({ cari, tur, no: "", tutarMinor: 20000, tarih: "2027-01-04", faturaNo: "", ...ek });
-    const ileti = girdi => DEVIR_UYGULAMA_NEDENLERI.degismez({ adlar: [], farklar: [], canliKirmizi: [], ...girdi });
+    const ileti = girdi => devirUygulamaIletisi("degismez", { adlar: [], farklar: [], canliKirmizi: [], ...girdi });
     assert.match(ileti({}).neden, /program hatası/);
     assert.deepEqual(ileti({ canliKirmizi: ["Kasa"], bagliPara: [kayit("A")] }), ileti({ canliKirmizi: ["Kasa"] }));
     const tek = ileti({ bagliPara: [kayit("A", "note", { no: "7" })] });

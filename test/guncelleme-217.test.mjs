@@ -233,6 +233,7 @@ describe("ET-56: uygulanmayı bekleyen devir varken güncelleme sonra kurulur", 
       addHistory() {},
       // Kurulumun ilk adımı: sınama burada biter (yalnız sıra okunur).
       download: async () => {
+        iz.push("kurulum");
         throw new Error("test: indirme yok");
       },
     };
