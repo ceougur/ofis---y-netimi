@@ -45,6 +45,9 @@ const altmis = tahsilat("15.09", 60);
 const KART = [parcaliFatura("01.09", 900), kart("02.09", 900, [["05.10", 300], ["05.12", 300], ["05.02", 300]]), tahsilat("10.09", 300)];
 const IKI = [borc("03.09", 510), borc("03.09", 340), kart("04.09", 850, [["10.11", 280], ["16.12", 280], ["03.01", 290]])];
 // Biri önce, öbürü sonra vadeli iki iş; ikincinin kartından 250 alınmış.
+// Düzeltilen iadeden sonra başka iade yok; arada para alınmış ya da indirim yapılmış.
+const AB = [parcaliFatura("01.09", 600), kart("02.09", 600, [["05.11", 300], ["05.01", 300]]), parcaliFatura("03.09", 500), kart("04.09", 500, [["05.10", 250], ["01.12", 250]])];
+const TEK = AB.slice(0, 2);
 const CIFT = [parcaliFatura("01.09", 600), kart("02.09", 600, [["10.10", 200], ["10.11", 200], ["10.12", 200]]), parcaliFatura("05.09", 500), kart("06.09", 500, [["20.11", 250], ["20.12", 250]]), karttan("10.09", 1, 250)];
 
 // bekle: [[10.11, 10.12, 20.01 Gecikmiş], bakiye], sonra her kart [Toplam, Kalan, taksitlerin kalanı]. ikiz: geri alınan işlemlerin yapılmadığı dizi (verilmezse işaretli adımlar çıkarılır).
@@ -68,6 +71,10 @@ const H = {
   // İkinci işin iadesi büyütülünce kartı biter (100, alınmış); serbest kalan 150 vadesi önce gelen taksite geçer. Küçültülünce geri döner. (Vadesi o gün olan taksit gecikmiş sayılmaz.)
   "ödenmiş karttan iade 100 → 400": { adim: [...CIFT, iade("15.09", 1, 100), iadeDuzelt("16.09", 0, "15.09", 400, 1)], ikiz: [...CIFT, iade("15.09", 1, 400)], bekle: [[50, 250, 450], 450, [600, 450, [50, 200, 200]], [100, 0, [0]]] },
   "ödenmiş karttan iade 400 → 100": { adim: [...CIFT, iade("15.09", 1, 400), iadeDuzelt("16.09", 0, "15.09", 100, 1)], ikiz: [...CIFT, iade("15.09", 1, 100)], bekle: [[200, 400, 750], 750, [600, 600, [200, 200, 200]], [400, 150, [0, 150]]] },
+  // Düzeltilen iade, sonrasında başka iade yazılmamışsa da yazıldığı andaki deftere göre yeniden kesilir: arada alınan 230, 5 Kasım taksitine geçer.
+  "iade faturası 300 → 400, arada 230 alınır": { adim: [...AB, iade("08.09", 1, 300), tahsilat("09.09", 230), iadeDuzelt("10.09", 0, "08.09", 400, 1)], ikiz: [...AB, iade("08.09", 1, 400), tahsilat("09.09", 230)], bekle: [[70, 170, 470], 470, [600, 370, [70, 300]], [100, 100, [100]]] },
+  "iade faturası 400 → 300, arada 230 alınır": { adim: [...AB, iade("08.09", 1, 400), tahsilat("09.09", 230), iadeDuzelt("10.09", 0, "08.09", 300, 1)], ikiz: [...AB, iade("08.09", 1, 300), tahsilat("09.09", 230)], bekle: [[70, 270, 570], 570, [600, 370, [70, 300]], [200, 200, [200]]] },
+  "stoktan iade 300 → 400, arada 230 alınır": { adim: [...AB, stoktan("08.09", 300), tahsilat("09.09", 230), stokDuzelt("10.09", 0, "08.09", 400)], ikiz: [...AB, stoktan("08.09", 400), tahsilat("09.09", 230)], bekle: [[170, 170, 470], 470, [600, 470, [170, 300]], [100, 0, [0]]] },
   // Kapatılmış kartta kalan hemen istenir; yeniden açılınca taksitler hiç yazılmamış iadedeki gibidir.
   "kart kapatılır, iade silinir": { adim: [...IS, geriAlinan(stoktan("09.09", 160)), kartDurum("10.09", 0, "closed"), stoktan("11.09", 180), stokSil("12.09", 0)], bekle: [[530, 530, 530], 530, [530, 530, [180, 100, 250]]] },
   "kart kapatılır, iade silinir, kart açılır": { adim: [...IS, geriAlinan(stoktan("09.09", 160)), stoktan("11.09", 180), kartDurum("12.09", 0, "closed"), stokSil("13.09", 0), kartDurum("14.09", 0, "active")], bekle: [[180, 280, 530], 530, [530, 530, [180, 100, 250]]] },
@@ -75,6 +82,9 @@ const H = {
   "taksitli fatura, iade faturası iptal edilir": { adim: [taksitliFatura("01.09", 690, 3, "03.11"), geriAlinan(iade("09.09", 0, 160)), iade("11.09", 0, 180), iptal("12.09", 0), altmis], bekle: [[0, 220, 450], 450, [510, 450, [0, 220, 230]]] },
   // Sonradan yapılmış indirim de yeni taksitlere göre dağılır.
   "arada indirim": { adim: [...IS, geriAlinan(stoktan("09.09", 160)), stoktan("11.09", 180), indirim("12.09", 0, 90), stokSil("13.09", 0), altmis], bekle: [[90, 160, 380], 380, [530, 380, [90, 70, 220]]] },
+  "arada indirim, sonra iade yok: iade faturası iptal edilir": { adim: [...TEK, iade("07.09", 0, 100), geriAlinan(iade("08.09", 0, 250)), indirim("09.09", 0, 30), iptal("10.09", 1)], bekle: [[185, 185, 470], 470, [500, 470, [185, 285]]] },
+  "arada indirim, sonra iade yok: stoktan iade silinir": { adim: [...TEK, stoktan("07.09", 100), geriAlinan(stoktan("08.09", 250)), indirim("09.09", 0, 30), stokSil("10.09", 1)], bekle: [[185, 185, 470], 470, [500, 470, [185, 285]]] },
+  "arada indirim, sonra iade yok: iade faturası 250 → 100": { adim: [...TEK, iade("07.09", 0, 250), indirim("09.09", 0, 30), iadeDuzelt("10.09", 0, "07.09", 100)], ikiz: [...TEK, iade("07.09", 0, 100), indirim("09.09", 0, 30)], bekle: [[185, 185, 470], 470, [500, 470, [185, 285]]] },
   // Kullanıcının elle yeniden böldüğü karta dokunulmaz: silinen iade yalnız kendi kestiği taksitleri geri verir.
   "kart arada yeniden dağıtılır": { adim: [...IS, stoktan("09.09", 160), stoktan("11.09", 180), dagit("12.09", 0, 2, "01.12"), stokSil("13.09", 0)], ikizsiz: true, bekle: [[70, 345, 530], 530, [530, 530, [70, 185, 90, 185]]] },
   // Silinmişken üzerine iade yazılmış kart ve borç.

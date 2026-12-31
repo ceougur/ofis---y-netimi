@@ -1736,6 +1736,8 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     const soleKeys = new Set([...(wholeAt || card.wholeFrom || new Map()).keys(), ...(card.consumedFrom || []).map(entry => entry.target.key)]);
     const sole = whole > 0 && !card.guess && soleKeys.size === 1 ? itemByKey.get([...soleKeys][0]) : null;
     if (sole) card.wholeShort = { debt: sole, amount: whole, money: moneyOn(sole) };
+    // Kart açılırken borcun açık kısmından kart dışında kalan: kart açılmadan önce ödenmiş peşinat burada yoktur (soleOf).
+    card.outside = new Map([...soleKeys].map(key => itemByKey.get(key)).filter(Boolean).map(debt => [debt.key, Math.max(0, debt.left - (debt.wholeHeld || 0))]));
     // İadeyle küçülmüş kartın borcunda iadenin payı: sonraki kart o payı açık borç sanıp seçmesin.
     if (!card.guess && cutBack > 0) {
       let gone = cutBack;
@@ -1894,10 +1896,12 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     // 2.5.8 (S-258-10 = A): Mevcut Borç kartından alınan, taksitleri aşan para o kartta kalır: önce kartın bölünmemiş kısmının durduğu borcu kapatır, artanı sıradakine gider.
     if (item.fromCard) {
       const card = cards.get(item.fromCard);
+      const done = card ? (card.wholeDone ||= new Map()) : null; // kartın bölünmemiş payı bir kez kapanır: artan para, aynı borçta duran başka kartın payına yazılmaz
       for (const [key, share] of card?.kind === "cover" && !card.guess ? card.wholeFrom || [] : []) {
         const debt = itemByKey.get(key);
-        const take = debt && !(mode === "side" && debt.linkedOnly) ? Math.min(item.left, debt.left, share) : 0;
+        const take = debt && !(mode === "side" && debt.linkedOnly) ? Math.min(item.left, debt.left, share - (done.get(key) || 0)) : 0;
         if (!(take > 0)) continue;
+        done.set(key, (done.get(key) || 0) + take);
         close(debt, item, take, item.lockFreed ? "locked" : "auto", item.born > debt.born ? item.born : debt.born);
         debt.wholeHeld = Math.max(0, (debt.wholeHeld || 0) - take);
         debt.wholeMark = Math.max(0, (debt.wholeMark || 0) - take);
@@ -2623,13 +2627,12 @@ function assemble(input, side, net) {
     for (const { target, take } of card.consumedFrom || []) out[target.key] = tl(Math.round((out[target.key] || 0) * 100) + take);
     return out;
   };
-  // S-258-62 = A: kart tek borcun kartıysa o borç — vadesi ve bağlı ödeme / iade düşülmüş tutarı (routes/plans.mjs cutOwnCover: borcun tamamı kartta mı).
+  // S-258-62 = A: kart tek borcun kartıysa o borç — vadesi ve kart açılırken açık olup karta alınmamış kısmı (routes/plans.mjs cutOwnCover: borcun açığının tamamı kartta mı).
   const soleOf = card => {
     const keys = new Set([...(card.consumedFrom || []).map(entry => entry.target.key), ...(card.wholeFrom?.keys() || [])]);
     const debt = keys.size === 1 && !card.guess ? net.itemByKey.get([...keys][0]) : null;
     if (!debt) return {};
-    const bound = debt.closures.reduce((sum, c) => (!c.reverse && (c.mode === "linked" || c.mode === "offset") ? sum + c.amount : sum), 0);
-    return { sole: { key: debt.key, vade: debt.vade, amount: tl(debt.amount - bound) } };
+    return { sole: { key: debt.key, vade: debt.vade, outside: tl(card.outside?.get(debt.key) || 0) } };
   };
   const freedOf = planId => {
     const freed = coverFreedOf(input).get(planId) || 0;

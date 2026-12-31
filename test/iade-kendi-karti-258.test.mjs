@@ -1,7 +1,7 @@
 // 2.5.8 (S-258-62 = A, S-258-64 = A) — iade, borç silme ve borç azaltma yalnız KENDİ işinin kartından düşer; karşılığı kalmayan ödenmiş para müşterinin öbür açık borçlarına, vadesi önce gelenden başlayarak
-// geçer; kartın bölünmemiş kısmı, borcun kendi vadesinde duran bir taksit gibidir. Devredilmemiş dosya ile devredilmiş ikizi; beklenen sayılar ELLE (kararların örnekleri ve onların türevleri).
+// geçer; kartın bölünmemiş kısmı, borcun kendi vadesinde duran bir taksit gibidir. Kart açılmadan alınan peşinat kuralı değiştirmez. Devredilmemiş dosya ile devredilmiş ikizi; beklenen sayılar ELLE (kararların örnekleri ve onların türevleri).
 // DERS 59: iadeyi en eski borca yazan kod "ikinci işten 400" hücrelerinde (kartlar 400 / 200), parayı iki kartta gösteren kod "kartından 300" hücrelerinde (Alınan 300 / 300), bölünmemiş kısmı sona bırakan kod
-// "vadesi önce" hücrelerinde (Gecikmiş 300), serbest kalan parayı ilk işe yazan kod "üç iş" hücrelerinde (KA 400, KB 500) düşer.
+// "vadesi önce" hücrelerinde (Gecikmiş 300), serbest kalan parayı ilk işe yazan kod "üç iş" hücrelerinde (KA 400, KB 500), peşinatı kart dışında açık borç sayan kod "peşinat" hücrelerinde (Gecikmiş 300; öbür kart 300) düşer.
 import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
 import { DEVIR_GUNU, MAYIS, OCAK, SUBAT, elle, g, iade, karttan, kos, parcaliFatura, tahsilat, taksite } from "./fixtures/ikiz-255-ortak.mjs";
@@ -26,6 +26,7 @@ const kart = (gun, toplam, taksitler) => elle(gun, async (p, o) => {
 const faturaAzalt = (gun, sira, faturaGunu, tutar, vade) => elle(gun, (p, o) => p.vadeDegistir(o.C, { ...o.f[sira], fiyat: 10 }, g(faturaGunu), tutar / 10, { rest: "open" }, g(vade)));
 const faturaIptal = (gun, sira) => elle(gun, (p, o) => p.iptal(o.f[sira].id));
 const iadeIptal = (gun, sira = 0) => elle(gun, (p, o) => p.iptal(o.i[sira]));
+const fazlasiAvans = (gun, sira, tutar) => elle(gun, (p, o) => p.ok("fazlasını avans yaz", p.api.post(p.w(`plans/${o.k[sira]}/entries`), { kind: "in", amount: String(tutar), method: "cash", date: g(gun), similarOk: true, cashForce: true, overpay: true })));
 
 // A — iki iş, ikisinin de borcu bütünüyle taksitli (kararın birinci ve üçüncü satırı).
 const K1 = [["21.10", 300], ["22.11", 300]];
@@ -47,6 +48,9 @@ const UC_ERKEN = [[["01.02", 300], ["01.04", 300]], [["05.10", 250], ["07.11", 2
 // S — S-258-64: bölünmemiş 300'ün vadesi 5 Kasım, taksitler Aralık – Şubat.
 const S = (...son) => [parcaliFatura("10.09", 600, "05.11"), kart("11.09", 600, [["01.12", 100], ["01.01", 100], ["01.02", 100]]), ...son];
 const S_BORC = (...son) => [borc("10.09", 600, "05.11"), kart("11.09", 600, [["01.12", 100], ["01.01", 100], ["01.02", 100]]), ...son];
+// P — peşinatı cari kartından alınmış, kalanı kart açılıp taksitlenmiş iş (100 peşinat, kart 600 ya da 500): peşinat kart dışında ödenmiştir, kesim kuralı aynıdır.
+const P = is => [is("01.09", 700, "05.11"), tahsilat("02.09", 100), kart("03.09", 600, [["01.12", 100], ["01.01", 100], ["01.02", 100]])];
+const P2 = is => [is("01.09", 600, "01.10"), tahsilat("02.09", 100), kart("03.09", 500, [["10.11", 250], ["10.12", 250]]), parcaliFatura("04.09", 400, "03.10"), kart("05.09", 400, [["20.10", 400]])];
 const ayni = tutar => [tutar, tutar, tutar];
 
 // Beklenen: [Gecikmiş Borç (26.10, 25.11, 20.01, 20.02, 12.05), bakiye, ...kart [Tutar, Alınan, Kalan]] — ELLE.
@@ -90,6 +94,13 @@ const H = {
   "vadesi önce: karttan 400": { adim: S(karttan("10.10", 0, 400)), bekle: [[0, 0, 100, 200, 200], 200, [600, 400, 200]] },
   "vadesi önce: karttan 200, cariden 100, karttan 100": { adim: S(karttan("10.10", 0, 200), yuz("12.10"), karttan("14.10", 0, 100)), bekle: [[0, 0, 100, 200, 200], 200, [600, 400, 200]] },
   "vadesi önce: Hangi Taksite 2., 100": { adim: S(taksite("10.10", 0, 2, 100)), bekle: [[0, 300, 400, 500, 500], 500, [600, 100, 500]] },
+  "100 peşinat cariden, 200 iade": { adim: [...P(parcaliFatura), iade("10.09", 0, 200)], bekle: [[0, 100, 300, 400, 400], 400, [400, 0, 400]] },
+  "100 peşinat cariden, borç Düzenle ile 200 azalır": { adim: [...P(borc), borcAzalt("10.09", 0, 500)], bekle: [[0, 100, 300, 400, 400], 400, [400, 0, 400]] },
+  "100 peşinat cariden, iki iş, birinciden 500 iade": { adim: [...P2(parcaliFatura), iade("06.09", 0, 500)], bekle: [[400, 400, ...ayni(400)], 400, [0, 0, 0], [400, 0, 400]] },
+  "100 peşinat cariden, iki iş, birinciden 550 iade": { adim: [...P2(parcaliFatura), iade("06.09", 0, 550)], bekle: [[350, 350, ...ayni(350)], 350, [0, 0, 0], [400, 50, 350]] },
+  // Geri alınan iade ya da borç silme, sonradan karttan alınan fazla parayı "Alınan"dan düşürmez.
+  "ikinci kartından 300, tamamı iade, iade iptal, karttan 300 (100'ü avans)": { adim: [...birinci, ...ikinci, karttan("15.09", 1, 300), iade("20.09", 1, 500), iadeIptal("21.09"), fazlasiAvans("22.09", 1, 300)], bekle: [[200, 500, ...ayni(500)], 500, [600, 100, 500], [500, 600, 0]] },
+  "ikinci kartından 300, borç silinir, geri yüklenir, karttan 300 (100'ü avans)": { adim: [...birinci, ...ikinciBorc, karttan("15.09", 1, 300), borcSil("20.09", 0), borcGeri("21.09", 0), fazlasiAvans("22.09", 1, 300)], bekle: [[200, 500, ...ayni(500)], 500, [600, 100, 500], [500, 600, 0]] },
   // Fatura iptal edilince serbest kalan 160'ın 40'ı, birinci işin kartından para alındıkça öbür işin kartına geçer; o kartın bölünmemiş 250'si açık kalır.
   "fatura iptal, sonra öbür karttan 30 ve 110": { adim: [borc("03.09", 400, "18.01"), kart("04.09", 400, [["05.10", 20], ["16.10", 20]]), tahsilat("05.09", 250), parcaliFatura("06.09", 370, "06.01"), kart("07.09", 370, [["03.10", 70], ["18.10", 70]]), tahsilat("08.09", 160), borc("09.09", 500, "16.12"), kart("10.09", 500, [["16.09", 120], ["03.10", 130]]), faturaIptal("14.09", 0), karttan("20.09", 0, 30), karttan("30.09", 0, 110)], bekle: [[100, 100, 350, 350, 350], 350, [400, 400, 0], null, [500, 150, 350]] },
   // İade kilitten / devirden sonra: geçen yılın ödemesi sayıldığı borçta kalır, kartın Tutar'ı küçülmez (S-KLDK-2 = A), Kalan'ı düşer.

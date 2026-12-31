@@ -1448,7 +1448,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const pre = recut ? originalStateOf(doc.original, existing.accountId) : null;
       const written = writeIssued(user, doc, payment, { id: existing.id, force, edit: { ...existing, rebought }, pre, keepEvents, keepers, keepPlan, oldCard, keepCheques, sameReturn, first, firstMove, oldEndorsed });
       // S-258-68 = A: düzeltilen iade baştan bu hâliyle yazılmış gibidir; ondan sonraki iadeler kartı yeniden keser.
-      if (recut && firstMove) for (const planId of returnRecut()?.recutLater(user, { accountId: existing.accountId, since: firstMove.at, include: first ? existing.id : "", note: `İade düzenlendi ${existing.number}` }).cards || []) touched.plans.add(planId);
+      if (recut && firstMove) for (const planId of returnRecut()?.recutLater(user, { accountId: existing.accountId, since: firstMove.at, include: first ? existing.id : "", note: `İade düzenlendi ${existing.number}`, grown: touched.grown }).cards || []) touched.plans.add(planId);
       // 2.5.0 İzleyen tur 2 — S241 = A (tasarım §20.1): Düzenle azalışlarının kaydı (payment_json.editCuts; kuyruk ve kapama defteri her kaydı faturaya gelen iade gibi okur — lib/cover-scope.mjs
       // withEditCuts). writeIssued ödeme alanını formdan yeniden yazar: önceki kayıtlar taşınır (artışta en yeniden geriye azalır — artan tutar kartı büyütmez, faturanın vadesiyle ayrı
       // açık durur: S242 = A); cari değişince ya da fatura taksitliye dönünce kayıtlar düşer (BİLİNEN SINIR §20.1). Yeni azalış kaydı kart payının azalışı ölçüldükten SONRA eklenir

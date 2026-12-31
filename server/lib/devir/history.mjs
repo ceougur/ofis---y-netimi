@@ -637,7 +637,8 @@ export function collectHistory(store, input, K) {
     const own = map => [...(map || [])].filter(([lineId]) => indexOf.has(lineId));
     accounts.set(id, {
       returns: (invoices.some(row => row.kind === "sale_return" && row.status === "issued") || lines.some(line => line.stockReason === "return") ? 1 : 0) | (invoices.some(row => row.kind === "purchase_return" && row.status === "issued") || lines.some(line => line.stockReason === "preturn") ? 2 : 0),
-      always: invoices.some(row => row.keptCovers),
+      // Karttan ödenmiş pay kesmiş iade ya da fatura azaltması (coverFreed): kartın Alınan'ı o belgeden okunur, geçmiş her zaman açılır.
+      always: invoices.some(row => row.keptCovers || row.coverFreed || String(row.editCuts || "").includes('"freed"')),
       body: {
         l: lines.map(line => packLine(line, { ...given, linkTimes: given.linkTimes || new Map(), linkMoments: given.linkMoments || new Map(), indexOf })),
         i: invoices.map(invoice => packInvoice(invoice, numbers.get(invoice.id) || old?.numbers.get(invoice.id))),
