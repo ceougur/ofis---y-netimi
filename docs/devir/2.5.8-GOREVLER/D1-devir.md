@@ -20,8 +20,10 @@ Planlar: `docs/devir/2.5.8-GOREVLER/plan-arastirma/isler/devir-belge/plan.md` (3
 6. **13/4-p1.11**: ikinci devirden sonra Yaşlandırma'nın gün sayısı. İlk deneme tutmazsa ikinci tur AÇILMAZ, raporda yazılır (en erken Ocak 2028).
 ET-58, ET-27, ET-47 ve ET-57'ye "YANITLAR"da onay yazılmadıkça dokunulmaz.
 
-## YANITLAR (ana oturum doldurur)
-_(kullanıcı yanıtı bekleniyor)_
+## YANITLAR (ana oturum doldurdu)
+- S-258-13 = A (öneri) · Yıl sonu devrinden sonra yanlış görünenler: Hepsi düzelsin. İZİNLİ: ET-58, ET-02, ET-03, ET-01, ET-05, ET-06, ET-56, ET-47 (a, b), ET-07, ET-27.
+- S-258-14 = A (öneri) · Günlük işte yanlış görünenler: Dokuzu da düzelsin. İZİNLİ: ET-59, ET-60, ET-57, 1-İ, ET-14, ET-28, ET-64, ET-10, ET-44.
+- S-258-42 = A (öneri) · Notlardan çıkan yedi küçük düzeltme: Yedisi de düzelsin. İZİNLİ: 2-p3.184, 1-k1.92, 6-p5.5, 3-p2.8, 4-p1.7, 4-p1.11, T1-23.
 
 ## Bitti ölçüsü
 - Devirli = devirsiz: aynı günlük iş iki dosyada yürür, fark 0 (her faturanın kalanı, Gecikmiş, kart Kalan'ı, Açık Faturalar satırları, Yaşlandırma, Vade Takip, bakiye ayrı ayrı okunur). Rastgele ikiz: `is34-tara.mjs` düzeninden iki tohum kalıcı teste girer; geliştirirken en az dört tohum.

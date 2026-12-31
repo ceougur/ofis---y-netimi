@@ -22,8 +22,10 @@ Ayrıntı ve gerekçe: `docs/devir/2.5.8-GOREVLER/plan-arastirma/isler/whatsapp/
 Planlar: `docs/devir/2.5.8-GOREVLER/plan-arastirma/isler/whatsapp/plan.md` (20) · `…/isler/rapor-ek/plan.md` (ET-39, ET-51). Her biri ayrı commit; 16 bunlarsız da tek başına yayımlanabilir kalır.
 ET-51'in e-Belge yarısı (aynı soru, S-258-23; ayrı commit): kullanım kaydı bozulunca program açılmıyor (denendi: `…/isler/son-ad-stok/plan.md` S7a, `s7.mjs`, `s7c.mjs`; ana oturum yayın kodunda gördü). Dosya kenara alınır, sayaç şirketlerden yeniden kurulur, yönetici bir kez bilgilendirilir. Yer: `server/lib/einvoice/kullanim-defteri.mjs` openUsageLedger. S4 (27.10.2026) durur: Yedekten Geri Yükle ve Şirket Verisini Sıfırla sayacı etkilemez. Dosya taşıyan test yazıldığı gün Windows'ta koşar (ders 48).
 
-## YANITLAR (ana oturum doldurur)
-_(kullanıcı yanıtı bekleniyor)_
+## YANITLAR (ana oturum doldurdu)
+- S-258-24 = A (öneri) · Meta'ya günde 2.000 soru: Meta "hayır" dedikçe program daha seyrek sorsun, en çok 10 dakikada bir. Asıl neden, bilgiler gelince ayrıca aranır.
+- S-258-22 = A (öneri) · Yurt dışı telefonun sonundaki ek: Sondaki "(2)" ya da "-12" numaraya katılmasın, ileti doğru kişiye gitsin.
+- S-258-23 = A (öneri) · Bozulan kayıt yüzünden program açılmıyor: Program açılsın. WhatsApp kaydı bozulduysa yalnız gönderim kapalı dursun, nedeni yazsın; yönetici tek düğmeyle açsın, kimseye ikinci kez ileti gitmez (tek istisna: aynı gün şirket eski bir yedekten de geri yüklendiyse). e-Fatura sayacı bozulduysa program onu kayıtlarınızdan yeniden kursun.
 
 ## Bitti ölçüsü
 `test/whatsapp-yenileme-258.test.mjs` ve `test/kapi-wa-yenile-258.test.mjs` planda sayılan bütün hücrelerle; whatsapp-w7-bagla-248'e dört hücre. Sahte Meta dolmuş anahtarı ve başka uygulamanınkini reddeder (ders 61). Planın "Komşular" listesi yeşil; adı planda geçmeyenler: whatsapp-213, eh3-yurt-disi-numara-254, whatsapp-w3-saklama-250, whatsapp-u5-teslim-denemesi-gocu-248, whatsapp-tur1-bildirim-yolu-250, whatsapp-w5-sablon, whatsapp-w1a-goc-250, whatsapp-tur3-250, whatsapp-bs1-hata-kodu-250, whatsapp-g1-graph-surum-250. Ekran görüntüsü: Bağlantı Süresi'nin üç hâli (yenilenir, deneme düştü, son 7 gün).

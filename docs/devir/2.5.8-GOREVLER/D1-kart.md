@@ -31,8 +31,17 @@ Planlar: `…/isler/kart-ekran/plan.md` (9) · `…/isler/kart-ek/plan.md` (ET-1
 Para kuralı, kâhin bakımı ister. Önce elle beklenen tablo (dört yol × üç gün; eşit olmayan taksit, 250'lik alış), devredilmiş ve eski mahsuplu dosyadaki etkisi okunur; tutmazsa DÖNGÜ FRENİ.
 ET-06 bu ajanda DEĞİL: DEVİR'in ikinci parçasında (kök neden kilit + devir, `routes/invoices.mjs` ve `lib/devir/history.mjs`).
 
-## YANITLAR (ana oturum doldurur)
-_(kullanıcı yanıtı bekleniyor)_
+## YANITLAR (ana oturum doldurdu)
+- S-258-14 = A (öneri) · Günlük işte yanlış görünenler: Dokuzu da düzelsin. İZİNLİ: ET-59, ET-60, ET-57, 1-İ, ET-14, ET-28, ET-64, ET-10, ET-44.
+- S-258-10 = A (öneri) · Kartın içinden alınan para: Para alındığı kartta kalsın: ikinci kartta 100, birinci kartta 600 kalır; 20 Ocak'ta gecikmiş 300 görünür (bugün 100). Kartın tamamı taksitliyken program zaten böyle yapıyor.
+- S-258-42 = A (öneri) · Notlardan çıkan yedi küçük düzeltme: Yedisi de düzelsin. İZİNLİ: 2-p3.184, 1-k1.92, 6-p5.5, 3-p2.8, 4-p1.7, 4-p1.11, T1-23.
+- S-258-49 = A (öneri) · Aralık'ta kapattığınız taksit kartını Ocak'ta açmak: Kart yeni yılda da Yeniden Aç ile açılsın, kalanı taksite bölünsün. Geçen yılın sayıları değişmez.
+- S-258-12 = A (öneri) · Silinen taksit kartı geri gelmiyor: Kart yine geri gelsin, 200 TL taksitlerden düşsün (kalan 400). Hiç silinmemiş gibi.
+- S-258-37 = A (öneri) · Seyrek altı durum: İlk üçü düzelsin, son üçü böyle kalsın. İZİNLİ: ET-63 (Adım 2), 2-p3:186, borcu silinmiş kart.
+- S-258-8 = A (öneri) · Eski müşteriye yeni taksit: borç hangi güne yazılsın?: Yeni borç bugünün tarihiyle yazılsın; kutunun ve Taksit Kartları raporundaki sütunun adı Borç Tarihi olsun ki o şikâyet geri gelmesin. Var olan borcu taksite bölen kartta müşterinin kayıt tarihi bugünkü gibi kalsın.
+- S-258-7 = A (öneri) · Taksitte pazarlık indirimi: Kartta İndirim düğmesi olsun. Toplam 12.000 kalır, yanında 1.200 indirim ayrı yazar; Kalan ve müşterinin borcu 8.800 olur. İndirimi ister beş taksite bölersiniz, ister son taksitten düşersiniz; tahsilat penceresi de indirimli taksiti (1.760) önerir. Silinince kart eski hâline döner.
+- S-258-30 = A (öneri) · 2.5.6'nın fazla küçülttüğü taksit kartları: Program bakılacak kartları listelesin, taksit gününü siz düzeltin. Hiçbir rakam habersiz değişmez.
+- S-258-9 = A (öneri) · Mahsup Et hangi taksitten düşsün?: İlk taksitten düşsün; tahsilat ve Alacak Yaz gibi. Mahsup edilmiş eski kartlarda da gecikmiş tutar buna göre değişir, borç değişmez.
 
 ## Bitti ölçüsü
 - Her iş için plandaki yeni test: eski kodda beklenen nedenle kırmızı, yeni kodda yeşil; en az üç elle mutasyon.

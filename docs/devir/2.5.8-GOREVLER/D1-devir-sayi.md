@@ -15,8 +15,10 @@ Planlar: `docs/devir/2.5.8-GOREVLER/plan-arastirma/isler/devir-toplam/plan.md` (
 5. **ET-55** (S-258-41; yanıt B ise): YALNIZ ileti. Devir "Devir Denetimi Tutmadı" ile durduğunda ve carinin şüpheli kaydı ile faturaya bağlı yeni yıl tahsilatı / çeki varsa çare yazılır: o tahsilatın ya da çekin Düzenle'sinde Kapatılacak Fatura "Otomatik" yapılıp devir yeniden denenir (`server/lib/devir/iletiler.mjs`; hangi cari, hangi kayıt,
    tutar ve tarihiyle). Hesap yolu (keptOffDoubtful yaması) ALINMAZ: çok seyrek, beş çekirdek dosyaya dokunuyor.
 
-## YANITLAR (ana oturum doldurur)
-_(kullanıcı yanıtı bekleniyor)_
+## YANITLAR (ana oturum doldurdu)
+- S-258-13 = A (öneri) · Yıl sonu devrinden sonra yanlış görünenler: Hepsi düzelsin. İZİNLİ: ET-58, ET-02, ET-03, ET-01, ET-05, ET-06, ET-56, ET-47 (a, b), ET-07, ET-27.
+- S-258-11 = A (öneri) · Aynı gün hem ödeme hem şüpheli alacak: Şüpheli 400, gecikmiş 0 olsun. Şüpheliye aldıktan sonra gelen ödeme bugünkü gibi şüpheliden düşsün. Aynı gün taksit kartından ya da çekle alınan parada bugünkü sonuç sürer.
+- S-258-41 = B (öneri) · Davalık müşterinin çeki yüzünden duran devir: Devir dursun ama nedenini ve çeki nasıl düzelteceğinizi yazsın; sayılar yukarıdaki gibi değişir.
 
 ## Bitti ölçüsü
 - Yeni testler: `test/devir-toplamlar-258.test.mjs` (kart, Cari Listesi, ekstre, Şüpheli Alacaklar raporu = devredilmemiş ikiz; ikinci devir), devir-gecmis-255'e iki seçeneğin eşitliği, guncelleme-217 ve guncelleme-hazir'e bekleyen devir, ET-55 için iletinin testi.

@@ -21,5 +21,7 @@ Adım 2'de yayımlanır; çalışma dalına ilk dalgayla girmez. `hof-invoices.j
 `test/e2e/senaryo-teklif-258.mjs`: gerçek tıklama, insan hızı ve Tab ile: elle yazılan firmaya teklif → PDF / Excel → kabul (yeni cari) · cariden teklif → kabul · aynı adlı iki kişi · ret ve geri alma · süresi dolmuş · yetkisiz kullanıcı · lisansı bitmiş ofis · iki kullanıcı aynı teklifte. Dört yere yazılır (package.json, ci.yml adımı, `--beklenen`, release.yml).
 Dokunmadan Kaydet: teklif ve sipariş pencereleri için yeni adım ve `test/duzenleme-pencereleri.test.mjs` satırı. Ayrıca yazim-duzeni, insight, banka-210-arayuz, asset-version, senaryo-211 (gezintiye yeni pencere eklenir, elle koşulur), senaryo-215, senaryo-ana-ekran-256 yeşil.
 
-## YANITLAR (ana oturum doldurur)
-_(kullanıcı yanıtı bekleniyor)_
+## YANITLAR (ana oturum doldurdu)
+- S-258-47 = A (öneri) · Teklifler nerede açılsın?: Fatura penceresinin üstünde: Faturalar · Teklifler · Siparişler. + Yeni menüsünde de Teklif olur.
+- S-258-46 = A (öneri) · Siparişteki mal stokta nasıl görünsün?: Ürünün yanında "Elde 10 · Siparişte 8 · Kalır 2" yazsın; satış durmaz.
+

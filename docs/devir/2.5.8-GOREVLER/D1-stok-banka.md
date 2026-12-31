@@ -15,8 +15,11 @@ Planlar: 7 → `docs/devir/2.5.8-GOREVLER/plan-arastirma/isler/devir-belge/plan.
 AYNI ANDA ÇALIŞAN KOMŞU: `server/routes/invoices.mjs` (DEVİR-BELGE, KART A) ve `client/assets/hof-invoices.js` (KART A). Siz yalnız toplu işlem yerlerine (bulkIds ve istemcideki toplu düğmeler) ve 5. iş onaylıysa alış fiyatı satırlarına dokunursunuz.
 Komşu testlerden adı planlarda geçmeyenler: numara-silinen-244, numara-silinen-tarih-244, numara-tekil-244, iptal-ters-kayit-255, ebelge-244-yerel-iptal, ertelenen-224, hata-kaydi-257 (toplu uçlar) · kapi-uyari-245, kalan-metin-246, e2e banka-210-planli-yaris (planlı işlem).
 
-## YANITLAR (ana oturum doldurur)
-_(kullanıcı yanıtı bekleniyor)_
+## YANITLAR (ana oturum doldurdu)
+- S-258-42 = A (öneri) · Notlardan çıkan yedi küçük düzeltme: Yedisi de düzelsin. İZİNLİ: 2-p3.184, 1-k1.92, 6-p5.5, 3-p2.8, 4-p1.7, 4-p1.11, T1-23.
+- S-258-14 = A (öneri) · Günlük işte yanlış görünenler: Dokuzu da düzelsin. İZİNLİ: ET-59, ET-60, ET-57, 1-İ, ET-14, ET-28, ET-64, ET-10, ET-44.
+- S-258-25 = A (öneri) · Eski alış faturası düzeltilince kart fiyatı: 100 kalsın: en son alış fiyatı. Fiyatlar farklıyken program zaten böyle yapıyor.
+- S-258-26 = A (öneri) · Aralık'ta silinip Ocak'ta geri yüklenen stok girişi: Hiç silinmemiş gibi: 3.150. Yalnız böyle geri alınan üründe değişir; kilitli yıl değişmez.
 
 ## Bitti ölçüsü
 Her iş için plandaki yeni test ya da hücreler + komşular; `test/alis-fiyati-257.test.mjs`'nin etiket isteyen üç hücresi etiketli ağaçta koşulur. Devir arşivi: 2.5.7 ile yapılmış yanlış arşivin Devri Yenile ile düzeldiği, kendiliğinden düzelmediği raporda BİLİNEN SINIR olarak yazılır.

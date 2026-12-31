@@ -18,8 +18,9 @@ Sunucu DEĞİŞMEZ (sayfalama yolu hazır).
 ## BEKLER
 18/3 (Listeye Dön kaldığı yere dönsün; S-258-17) ve 18/2 (ofis bilgisayarı kapalıyken 500 sınırı; S-258-18): kullanıcı yanıtı "YANITLAR"da yazılı değilse dokunulmaz. Yazılıysa sıra 18/1 → 18/3 → 18/2, her biri ayrı commit; 18/2 ancak WHATSAPP'ın 16. işi birleştikten sonra yazılır (ikisi de `server/lib/mobile-sync.mjs`) (plan: isler/mobil/plan.md); 18/2'den sonra mobil özet ölçümü yinelenir.
 
-## YANITLAR (ana oturum doldurur)
-_(kullanıcı yanıtı bekleniyor)_
+## YANITLAR (ana oturum doldurdu)
+- S-258-17 = A (öneri) · Telefonda karttan listeye dönüş: Kaldığı yere, aramasıyla dönsün.
+- S-258-18 = A (öneri) · Ofis kapalıyken telefonda bütün cariler: Bütün cariler ve ürünler ad ve bakiyeyle görünsün; hareketler yine yalnız ilk 50 caride.
 
 ## Bitti ölçüsü
 Yeni `test/e2e/senaryo-mobil-liste-258.mjs` (planın "TESTLER"i: ekrandaki adlar = masaüstü API'sinin adları, sırayla; cari ve stok; arama; araya ekleme ve silme; geciktirilmiş yanıt; şirket değişimi; bağlantı kopması) + ci.yml ve package.json satırı; `test/mobil-ozet-247.test.mjs`'e çevrimdışı `hasMore` denetimi.

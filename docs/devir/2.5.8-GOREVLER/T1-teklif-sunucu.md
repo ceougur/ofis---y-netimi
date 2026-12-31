@@ -23,5 +23,8 @@ Komşular: harita-sunucu'daki bütün test adları + sema-kapisi-bs7, geri yükl
 ## BEKLER
 S-258-46 (stokta "Siparişte" bilgisi) yanıtlanmadan stok listesine dokunulmaz. S-258-44, 45 bu paketi ilgilendirmez.
 
-## YANITLAR (ana oturum doldurur)
-_(kullanıcı yanıtı bekleniyor)_
+## YANITLAR (ana oturum doldurdu)
+- S-258-44 = A (öneri) · Kaporalı taksitli satış: Kapora önce düşsün, kalan 25.000 taksitlensin: 5 × 5.000.
+- S-258-45 = A (öneri) · Eski borcu da olan müşterinin kaporası: Bugünkü gibi: para en eski borçtan başlasın. İsterseniz tahsilatı sonradan o faturaya bağlarsınız.
+- S-258-46 = A (öneri) · Siparişteki mal stokta nasıl görünsün?: Ürünün yanında "Elde 10 · Siparişte 8 · Kalır 2" yazsın; satış durmaz.
+
