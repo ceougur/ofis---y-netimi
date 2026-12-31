@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        motor: [webkit]
+        motor: [firefox, webkit]
     env:
       KANIT_DIR: kanit-cikti
       E2E_MOTOR: ${{ matrix.motor }}
@@ -27,5 +27,5 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps ${{ matrix.motor }}
       - name: Tanı
-        run: node --disable-warning=ExperimentalWarning test/e2e/motor-tani.mjs
+        run: node --disable-warning=ExperimentalWarning test/e2e/motor-tani-ff.mjs
         env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" }
