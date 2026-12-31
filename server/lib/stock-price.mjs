@@ -323,9 +323,9 @@ const lastImportAt = store => store.get("SELECT MAX(created_at) AS at FROM audit
 /**
  * 2.5.8 (S-258-14 = A, ET-64): 2.5.7'den önce iptal edilen / silinen / düzeltilen yanlış alışın fiyatını hâlâ taşıyan kartlar. Yalnız okur; fiyatı yönetici onaylar (routes/stock.mjs price-review).
  * Devredilmiş dosyada belge son arşivdedir; arşiv okunamazsa doğru fiyat bilinmez, liste boştur. Yanlış alıştan SONRA Excel yüklendiyse ürün atlanır: karttakiyle aynı gelen fiyat izde yazmaz, kartı
- * Excel de onaylamış olabilir. Dönüş: [{ id, name, card, price, opening }] (opening: yeni yılın açılışı da yanlış fiyatla yazılmış).
+ * Excel de onaylamış olabilir. kept: "olduğu gibi kalsın" denen kartlar { ürün: fiyat }. Dönüş: [{ id, name, card, price, opening }] (opening: yeni yılın açılışı da yanlış fiyatla yazılmış).
  */
-export function staleCardPrices(store, archives = []) {
+export function staleCardPrices(store, archives = [], kept = {}) {
   const context = contextOf(store);
   const { K } = context.cut;
   const fallen = fallenOf(store);
@@ -345,7 +345,7 @@ export function staleCardPrices(store, archives = []) {
   const out = [];
   for (const [id, rows] of fallen) {
     const item = store.get("SELECT name, unit_price AS card FROM stock_items WHERE id = ? AND deleted_at IS NULL", id);
-    const same = item ? rows.filter(row => samePrice(row.price, item.card)) : [];
+    const same = item && !(id in kept && samePrice(kept[id], item.card)) ? rows.filter(row => samePrice(row.price, item.card)) : [];
     if (!same.length || same.some(row => row.at < imported)) continue;
     const written = writtenPrice(store, id, context, { fallen: rows });
     if (!written || samePrice(written.price, item.card)) continue;

@@ -202,11 +202,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
   // değişmedikçe yeniden sorulmaz. Arşivde, düzeltme oturumunda ve salt okunur açılan şirkette sorulmaz.
   const PRICE_KEPT_KEY = "stock.priceKept";
   const keptPrices = () => parseJson(store.setting(PRICE_KEPT_KEY, ""), {});
-  const priceReview = () => {
-    if (!canAsk()) return [];
-    const kept = keptPrices();
-    return staleCardPrices(store, archives()).filter(item => !(item.id in kept && samePrice(kept[item.id], item.card)));
-  };
+  const priceReview = () => (canAsk() ? staleCardPrices(store, archives(), keptPrices()) : []);
   router.get("/api/workspace/stock/price-review", async ({ req, res }) => {
     auth.requirePermission(req, "system.manage");
     ok(res, { items: priceReview() });
