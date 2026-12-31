@@ -1111,7 +1111,7 @@
       if (!slot || !state.candidates.length) return;
       const option = (value, title, note) => `<label class="hof-offer-candidate"><input type="radio" name="candidate" value="${esc(value)}" ${state.choice === value ? "checked" : ""}><span><b>${esc(title)}</b><small>${esc(note)}</small></span></label>`;
       slot.innerHTML = `<h4>Bu Müşteri Kayıtlı Olabilir</h4><p>${esc(state.asked)}</p>${state.candidates
-        .map(item => option(item.id, `${item.name}${item.refNo ? ` · No ${item.refNo}` : ""}`, [item.phone, item.taxNo ? `Vergi No ${item.taxNo}` : "", item.typeLabel, `bakiye ${HOF.formatMoney(item.balance)}`, (item.reasons || []).map(reason => REASONS[reason]).filter(Boolean).join(", ")].filter(Boolean).join(" · ")))
+        .map(item => option(item.id, `${item.name}${item.refNo ? ` · No ${item.refNo}` : ""}`, [item.phone, item.taxNo ? `Vergi No ${item.taxNo}` : "", item.typeLabel, (item.reasons || []).map(reason => REASONS[reason]).filter(Boolean).join(", ")].filter(Boolean).join(" · ")))
         .join("")}${state.canCreate ? option("new", "Yeni Cari Aç", "Teklifteki bilgilerle ayrı bir cari açılır") : '<small class="hof-muted">Yeni cari açmak için Cari Yönetimi yetkisi gerekir; listeden ya da aşağıdaki kutudan bir cari seçin.</small>'}`;
     }
     form.querySelector("[data-cancel]").onclick = () => box.close();
@@ -1265,7 +1265,7 @@
     return [
       { group: "Sayfa", label: "Teklifler", path, keywords: ["Teklif", "Fiyat Teklifi", "Proforma"], run: () => open({ kind: "offer" }) },
       { group: "Sayfa", label: "Siparişler", path, keywords: ["Sipariş", "Açık Sipariş"], run: () => open({ kind: "order" }) },
-      ...(canManage() ? [{ group: "İşlem", create: { order: 35, icon: "invoices" }, label: "Yeni Teklif", path, keywords: ["Fiyat Teklifi", "Teklif Ver"], run: () => open({ kind: "offer", create: true }) }] : []),
+      ...(canManage() ? [{ group: "İşlem", create: { order: 45, icon: "invoices" }, label: "Yeni Teklif", path, keywords: ["Fiyat Teklifi", "Teklif Ver"], run: () => open({ kind: "offer", create: true }) }] : []),
     ];
   });
   window.addEventListener("resize", () => placeOpenHits());

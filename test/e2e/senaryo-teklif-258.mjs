@@ -263,7 +263,7 @@ try {
     await page.click(`${UST} .hof-offer-accept button[type="submit"]`);
     await page.waitForSelector(`${UST} [name="candidate"]`);
     const adaylar = await page.$$eval(`${UST} .hof-offer-candidate`, nodes => nodes.map(node => node.innerText.replace(/\s+/g, " ").trim()));
-    ok(adaylar.length === 3 && /0544 200 20 20/.test(adaylar[0]) && /telefon aynı/.test(adaylar[0]) && /0544 100 10 10/.test(adaylar[1]) && /Yeni Cari Aç/.test(adaylar[2]), adaylar.join(" || "));
+    ok(adaylar.length === 3 && /0544 200 20 20/.test(adaylar[0]) && /telefon aynı/.test(adaylar[0]) && /0544 100 10 10/.test(adaylar[1]) && /Yeni Cari Aç/.test(adaylar[2]) && !/bakiye/.test(adaylar.join("")), adaylar.join(" || "));
     await shot("5a-adaylar");
     await page.click(`${UST} .hof-offer-accept button[type="submit"]`);
     await page.waitForTimeout(400);
