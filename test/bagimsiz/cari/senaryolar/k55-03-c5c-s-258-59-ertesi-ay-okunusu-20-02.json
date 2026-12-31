@@ -2,7 +2,7 @@
  "dil": "destekofis-cari/3",
  "ad": "k55-03-c5c-s-258-59-ertesi-ay-okunusu-20-02",
  "bugun": "2027-02-20",
- "aciklama": "2.5.8 bakım 55 (KARARLAR §67 Y55-4): k55-01'in carileri ertesi ay okunur; sayılar aynı kalır. TJ: ertesi gün faturaya 50 (faturanın 400'ü şüpheli → 350). TD: ertesi ay Değersiz en çok 620 (620,01 ret, 620 kabul → bakiye 0); 100'ü şüpheliden düşen yol 520 der. Beklenenler ELLE.",
+ "aciklama": "2.5.8 bakım 55 (KARARLAR §67 Y55-4): k55-01'in carileri ertesi ay okunur; sayılar aynı kalır. TB: ertesi günden başlayarak bağlı 100 Değersiz sınırından düşer (300). TE, TB, TJ gecikmiş S138 = C (yazılmaz). TJ: ertesi gün faturaya 50 (faturanın 400'ü şüpheli → 350). TD: ertesi ay Değersiz en çok 620 (620,01 ret, 620 kabul → bakiye 0); 100'ü şüpheliden düşen yol 520 der. Beklenenler ELLE.",
  "dayanak": "KARARLAR §67 Y55-1, Y55-4; S-258-59 = A, S264 = A",
  "adimlar": [
   {
@@ -31,6 +31,13 @@
    "islem": "cari_ac",
    "ad": "TE",
    "isim": "Kb55 TE",
+   "tarih": "2026-01-02"
+  },
+  {
+   "id": "c-TB",
+   "islem": "cari_ac",
+   "ad": "TB",
+   "isim": "Kb55 TB",
    "tarih": "2026-01-02"
   },
   {
@@ -70,6 +77,14 @@
    "cari": "TE",
    "tarih": "2026-12-01",
    "id": "te1"
+  },
+  {
+   "islem": "fatura",
+   "ad": "FTB",
+   "tutar": "500",
+   "cari": "TB",
+   "tarih": "2026-12-01",
+   "id": "tb1"
   },
   {
    "islem": "fatura",
@@ -181,6 +196,22 @@
    "id": "te4"
   },
   {
+   "islem": "supheli_al",
+   "ad": "STB",
+   "cari": "TB",
+   "tutar": "400",
+   "tarih": "2027-01-20",
+   "id": "tb2"
+  },
+  {
+   "islem": "tahsilat",
+   "cari": "TB",
+   "tutar": "100",
+   "tarih": "2027-01-20",
+   "fatura": "FTB",
+   "id": "tb3"
+  },
+  {
    "islem": "tahsilat",
    "cari": "TJ",
    "tutar": "100",
@@ -203,6 +234,13 @@
    "tarih": "2027-01-21",
    "fatura": "FTJ",
    "id": "tj4"
+  },
+  {
+   "islem": "degersiz",
+   "supheli": "STB",
+   "tutar": "300,01",
+   "tarih": "2027-02-20",
+   "id": "tb4"
   },
   {
    "islem": "degersiz",
@@ -258,25 +296,42 @@
   }
  ],
  "elleBeklenen": {
+  "adim:tb4:durum": "ret",
   "adim:ta4:durum": "ret",
   "adim:tc6:durum": "ret",
   "adim:te5:durum": "ret",
   "adim:tj5:durum": "ret",
   "k1:cari:TA:bakiye": 40000,
   "k1:cari:TA:gecikmis": 0,
+  "k1:cari:TB:bakiye": 40000,
   "k1:cari:TC:bakiye": 40000,
   "k1:cari:TC:gecikmis": 0,
   "k1:cari:TD:bakiye": 62000,
   "k1:cari:TD:gecikmis": 0,
   "k1:cari:TE:bakiye": 90000,
-  "k1:cari:TE:gecikmis": 0,
   "k1:cari:TJ:bakiye": 35000,
-  "k1:cari:TJ:gecikmis": 0,
   "adim:td6:durum": "ret",
   "adim:td7:durum": "ok",
   "k2:cari:TD:bakiye": 0,
   "k2:cari:TD:gecikmis": 0
  },
- "elleYok": [],
- "elleBelirsiz": []
+ "elleYok": [
+  "k1:cari:TB:gecikmis",
+  "k1:cari:TE:gecikmis",
+  "k1:cari:TJ:gecikmis"
+ ],
+ "elleBelirsiz": [
+  [
+   "cari TB",
+   "S138"
+  ],
+  [
+   "cari TE",
+   "S138"
+  ],
+  [
+   "cari TJ",
+   "S138"
+  ]
+ ]
 }

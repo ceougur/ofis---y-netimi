@@ -528,13 +528,11 @@
   "k1:cari:TA:bakiye": 40000,
   "k1:cari:TA:gecikmis": 0,
   "k1:cari:TB:bakiye": 40000,
-  "k1:cari:TB:gecikmis": 10000,
   "k1:cari:TC:bakiye": 40000,
   "k1:cari:TC:gecikmis": 0,
   "k1:cari:TD:bakiye": 62000,
   "k1:cari:TD:gecikmis": 0,
   "k1:cari:TE:bakiye": 90000,
-  "k1:cari:TE:gecikmis": 0,
   "k1:cari:TF:bakiye": 40000,
   "k1:cari:TF:gecikmis": 0,
   "k1:cari:TG:bakiye": 62000,
@@ -576,6 +574,26 @@
   "k5:cari:TI:bakiye": 62000,
   "k5:cari:TI:gecikmis": 0
  },
- "elleYok": [],
- "elleBelirsiz": []
+ "elleYok": [
+  "k1:cari:TB:gecikmis",
+  "k1:cari:TE:gecikmis",
+  "k2:cari:TB:gecikmis",
+  "k2:cari:TE:gecikmis",
+  "k3:cari:TB:gecikmis",
+  "k3:cari:TE:gecikmis",
+  "k4:cari:TB:gecikmis",
+  "k4:cari:TE:gecikmis",
+  "k5:cari:TB:gecikmis",
+  "k5:cari:TE:gecikmis"
+ ],
+ "elleBelirsiz": [
+  [
+   "cari TB",
+   "S138"
+  ],
+  [
+   "cari TE",
+   "S138"
+  ]
+ ]
 }

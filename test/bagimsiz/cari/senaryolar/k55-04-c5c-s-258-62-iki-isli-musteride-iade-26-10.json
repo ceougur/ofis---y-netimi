@@ -762,8 +762,6 @@
   "k1:kart:K2UA:toplam": 10000,
   "k1:kart:K2UA:odenen": 0,
   "k1:kart:K2UA:kalan": 10000,
-  "k1:kart:K2UA:taksit1:odenen": 0,
-  "k1:kart:K2UA:taksit2:odenen": 0,
   "k1:cari:UB:bakiye": 60000,
   "k1:cari:UB:gecikmis": 30000,
   "k1:kart:K1UB:toplam": 60000,
@@ -774,8 +772,6 @@
   "k1:kart:K2UB:toplam": 10000,
   "k1:kart:K2UB:odenen": 10000,
   "k1:kart:K2UB:kalan": 0,
-  "k1:kart:K2UB:taksit1:odenen": 10000,
-  "k1:kart:K2UB:taksit2:odenen": 0,
   "k1:cari:UC:bakiye": 100000,
   "k1:cari:UC:gecikmis": 50000,
   "k1:kart:K1UC:toplam": 60000,
@@ -808,8 +804,6 @@
   "k1:kart:K2VB:toplam": 10000,
   "k1:kart:K2VB:odenen": 10000,
   "k1:kart:K2VB:kalan": 0,
-  "k1:kart:K2VB:taksit1:odenen": 10000,
-  "k1:kart:K2VB:taksit2:odenen": 0,
   "k1:cari:VC:bakiye": 80000,
   "k1:cari:VC:gecikmis": 30000,
   "k1:kart:K1VC:toplam": 60000,
@@ -851,9 +845,7 @@
   "k1:kart:K1VF:taksit2:odenen": 0,
   "k1:kart:K2VF:toplam": 30000,
   "k1:kart:K2VF:odenen": 30000,
-  "k1:kart:K2VF:kalan": 0,
-  "k1:kart:K2VF:taksit1:odenen": 30000,
-  "k1:kart:K2VF:taksit2:odenen": 0
+  "k1:kart:K2VF:kalan": 0
  },
  "elleYok": [],
  "elleBelirsiz": []
