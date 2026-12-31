@@ -33,7 +33,7 @@ import { CURRENCIES, DEFAULT_SERIES, EXEMPTIONS, EXPENSES, INVOICE_KINDS, Invoic
 import { PAY_STATES, settleInvoices } from "../lib/invoice-settle.mjs";
 import { CLOSER_MODES, bondLockOf, buildObligations, devirSideOf, doubtfulHoldings, lockChainOf } from "../lib/obligation-queue.mjs";
 import { cardShareKey, invoiceItemKey, invoiceShareKey } from "../lib/devir/doubtful-piece.mjs";
-import { isSummaryRow } from "../lib/devir/history.mjs";
+import { hasHistory, isSummaryRow } from "../lib/devir/history.mjs";
 import { planInLabel, planItemNumbers } from "../lib/plan-item-no.mjs";
 import { createObligationInput, lockPrintOf } from "../lib/obligation-input.mjs";
 import { editCutsOf } from "../lib/cover-scope.mjs";
@@ -56,7 +56,7 @@ import { createZip } from "../lib/zip.mjs";
 import { keptOf, mergeFloor } from "../lib/number-floor.mjs";
 import { systemClock } from "../lib/clock.mjs";
 import { RESTORE_NOTICE_KEY } from "../lib/company-backups.mjs";
-import { attachDevirSide } from "../lib/devir/open-items.mjs";
+import { attachDevirSide, openReopened, reopenedOf } from "../lib/devir/open-items.mjs";
 import { archiveInvoiceToken, archiveReturnCandidates, archiveYearsOf, closedArchives, parseArchiveInvoiceId, parseKalemInvoiceId, readArchiveInvoice, writeReturnArchiveRef } from "../lib/devir/archive-invoices.mjs";
 import { samePrice } from "../lib/stock-price.mjs";
 
@@ -4427,7 +4427,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
        FROM account_entries e WHERE e.account_id = ? AND e.kind = ? AND e.devir_run <> '' AND e.id LIKE 'devir-____-kalem-inv:%' ORDER BY e.due_date, e.id`,
       accountId, kind,
     );
-    const kuyruk = rows.length ? devirStatesOf(accountId) : null;
+    const past = hasHistory(store);
+    const kuyruk = rows.length || past ? devirStatesOf(accountId) : null;
+    // 2.5.8 (A24): 31.12'de karşı belgeyle netleşmiş açık faturanın satırı yoktur; seçilince yazılır.
+    if (past) rows.push(...reopenedOf(store, accountId, kuyruk).filter(row => row.kind === kind).map(row => ({ ...row, openingDate: `${Number(row.id.slice(6, 10)) + 1}-01-01`, paid: 0 })));
     const kurus = value => Math.round((Number(value) || 0) * 100);
     const out = [];
     for (const row of rows) {
@@ -5357,7 +5360,9 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const rowsOfKind = store
       .all("SELECT id, kind, amount, date, note FROM account_entries WHERE account_id = ? AND source = '' AND kind = ? ORDER BY date, created_at", row.accountId, entryKind)
       .filter(entry => !invoiceShareKey(entry.id) && !cardShareKey(entry.id) && !isSummaryRow(entry.id));
-    const devirStates = rowsOfKind.some(entry => invoiceItemKey(entry.id)) ? devirStatesOf(row.accountId) : null;
+    const past = hasHistory(store);
+    const devirStates = past || rowsOfKind.some(entry => invoiceItemKey(entry.id)) ? devirStatesOf(row.accountId) : null;
+    if (past) rowsOfKind.push(...reopenedOf(store, row.accountId, devirStates).filter(item => item.kind === entryKind));
     const leftOf = entry => (devirStates && invoiceItemKey(entry.id) ? devirStates.get(entry.id)?.remaining || 0 : roundMoney(Number(entry.amount) - (used.get(entry.id) || 0)));
     const entries = rowsOfKind.map(entry => ({ ...entry, label: entry.kind === "credit" ? "Alacak Yaz" : "Borç Yaz", left: leftOf(entry) })).filter(entry => entry.left > 0.004);
     const offsets = store.all(`${OFFSET_SQL} WHERE invoice_id = ? OR (counter_type = 'invoice' AND counter_id = ?) ORDER BY date, created_at`, row.id, row.id).map(offset => ({ ...offset, label: offsetLabel(offset.invoiceId === row.id ? offset : { ...offset, counterType: "invoice", counterId: offset.invoiceId }) }));
@@ -5384,6 +5389,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     if (date < row.issueDate || (counterType === "invoice" && date < counter.issueDate) || (counterType === "entry" && date < counter.date)) throw new HttpError(409, "Mahsup tarihi iki belgenin tarihinden önce olamaz.", { code: "offset-date-before" });
     const id = newId("offset");
     store.tx(() => {
+      if (counterType === "entry") openReopened(store, row.accountId, counterId, { userId: user.id, at: now(), lock: period?.lockedUntil?.() || "" });
       store.run("INSERT INTO invoice_offsets (id, account_id, invoice_id, counter_type, counter_id, amount, date, note, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", id, row.accountId, row.id, counterType, counterId, amount, date, note, user.id, now());
       audit(user, "invoice.offset", row.id, { number: row.number, counterType, counterId, amount, date, note });
     });

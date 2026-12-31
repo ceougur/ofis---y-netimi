@@ -559,8 +559,8 @@ const RETURN_ROW = /^Devir: .+ (?:Alıştan|Satıştan) İade \(/;
 const DOC_TITLES = Object.freeze({ sale_return: "Satıştan İade", purchase_return: "Alıştan İade" });
 const dayText = day => day.split("-").reverse().join(".");
 /**
- * Veri tabanında satırı olmayan devir kalemleri: wanted [{ id, accountId }] → Map(kimlik → { id, accountId, kind, amount, date, dueDate, expectedDate, note }), devrin yazacağı biçimde (plan.mjs itemText).
- * Yalnız gösterim; bağ hedefi değildir.
+ * Veri tabanında satırı olmayan devir kalemleri: wanted [{ id, accountId }] → Map(kimlik → { id, accountId, kind, planned: taksitli fatura mı, amount, date, dueDate, expectedDate, note }), devrin yazacağı biçimde (plan.mjs itemText).
+ * Fatura kaleminin satırı, belge ilk kez seçilince yazılır (open-items.mjs openReopened).
  */
 export function historyRows(store, wanted) {
   const out = new Map();
@@ -584,12 +584,13 @@ function historyRow(history, id) {
 function rowOfHistory(history, id) {
   const source = originalOf(id, history);
   const invoice = id.includes("-kalem-inv:") ? history.invoices.find(row => row.id === source) : null;
+  if (DOC_TITLES[invoice?.kind]) return null; // iade belgesinin kalemi cari satırınındır
   const line = history.lines.find(row => (invoice ? row.origin === "invoice" && row.sourceId === source && (row.kind === "debt" || row.kind === "credit") : row.id === source));
   if (!line) return null;
   const doc = line.origin === "invoice" ? history.invoices.find(row => row.id === line.sourceId) : null;
   const number = doc ? history.numbers.get(doc.id) || "" : "";
   const what = doc ? `${number || "Fatura"}${DOC_TITLES[doc.kind] ? ` ${DOC_TITLES[doc.kind]}` : ""}` : line.origin === "account" && line.kind === "debt" ? "Borç Yaz" : line.origin === "account" && line.kind === "credit" ? "Alacak Yaz" : "Cari Kalemi";
-  return { kind: line.debit > 0 ? "debt" : "credit", amount: line.debit || line.credit, date: line.date, dueDate: invoice?.dueDate || history.dueDates.get(line.id) || line.date, expectedDate: history.promises.get(line.id) || "", note: `Devir: ${what} (${dayText(line.date)})` };
+  return { kind: line.debit > 0 ? "debt" : "credit", planned: Boolean(doc?.planId), amount: line.debit || line.credit, date: line.date, dueDate: invoice?.dueDate || history.dueDates.get(line.id) || line.date, expectedDate: history.promises.get(line.id) || "", note: `Devir: ${what} (${dayText(line.date)})` };
 }
 
 /** Geçmişteki faturaların ve iade belgelerinin satırı olmayan devir kalemi kimlikleri (devirIndex rowOf ile aynı biçim). */

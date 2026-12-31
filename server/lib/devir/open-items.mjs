@@ -91,13 +91,14 @@ function netStatesOf(obligations, withoutDoubtful) {
   return out;
 }
 
-/** 31.12'de kapalıyken yeni yılda yeniden açılan belgelerin satırı veri tabanında yoktur: geçmişten (yalnız gösterim; bağ hedefi değildir). */
-function reopenedRows(store, states, rows, returns) {
+/** 31.12'de kapalıyken yeni yılda açık duran belgelerin satırı veri tabanında yoktur: geçmişten. accountId: states TEK carinin durumuysa (devirSideOf) o cari. */
+function reopenedRows(store, states, rows, returns, accountId = "") {
   const known = new Set(rows.map(row => row.id));
-  const open = state => state?.accountId && cents(state.remaining) > cents(state.covered);
+  const ownerOf = state => accountId || state?.accountId;
+  const open = state => state && ownerOf(state) && cents(state.remaining) > cents(state.covered);
   // Açık eski kalemlerin çoğu fatura değildir (binlerce hareket): kalemler tek tek değil, carinin geçmişindeki belgelerden aranır.
   const accounts = new Set();
-  for (const [id, state] of states || []) if (open(state) && !accounts.has(state.accountId) && !known.has(id) && KALEM_ROW.test(id)) accounts.add(state.accountId);
+  for (const [id, state] of states || []) if (open(state) && !accounts.has(ownerOf(state)) && !known.has(id) && KALEM_ROW.test(id)) accounts.add(ownerOf(state));
   if (!accounts.size) return [];
   const wanted = [];
   for (const [accountId, history] of readHistories(store, accounts)) if (history) for (const id of documentRowIds(history)) if (!known.has(id) && open(states.get(id))) wanted.push({ id, accountId });
@@ -106,6 +107,30 @@ function reopenedRows(store, states, rows, returns) {
   const written = new Set(store.all("SELECT id FROM account_entries WHERE id IN (SELECT value FROM json_each(?))", JSON.stringify(found.map(row => row.id))).map(row => row.id));
   const people = new Map(store.all("SELECT id, name, phone FROM accounts WHERE deleted_at IS NULL AND id IN (SELECT value FROM json_each(?))", JSON.stringify(found.map(row => row.accountId))).map(row => [row.id, row]));
   return found.filter(row => !written.has(row.id) && people.has(row.accountId)).map(row => ({ ...row, accountName: people.get(row.accountId).name, phone: people.get(row.accountId).phone }));
+}
+/**
+ * 2.5.8 (A24; S-KD3-3 = a): carinin satırı yazılmamış açık eski faturaları — Kapatılacak Fatura ve Mahsup Et'te seçilir. states: carinin devirSideOf sonucu. Taksitli fatura kendi kartından kapanır,
+ * listeye girmez. Dönüş: historyRows satırları.
+ */
+export const reopenedOf = (store, accountId, states) => (states && hasHistory(store) ? reopenedRows(store, states, [], false, accountId).filter(row => !row.planned) : []);
+const devirDayOf = id => `${Number(id.slice(6, 10)) + 1}-01-01`;
+/** Devir kaleminin satırını devir mi yazdı: belge seçilince yazılan satır (openReopened) devrin yazım anını taşımaz. */
+export const writtenByDevir = row => row.createdAt === `${devirDayOf(row.id)}T00:00:00.000Z`;
+/**
+ * Seçilen belgenin devir kalemini 0,00 TL ile yazar (tamamı şüpheliye alınmış faturanın kalemi gibi — S-MSUX-1 = A; tutarı devrin toplam satırındadır, bakiye ve defter değişmez). Bağı / mahsubu yazan
+ * işlemin içinde çağrılır; satır varsa ya da belge devir kalemi değilse bir şey yapmaz. Kilitli döneme satır girmez: gün, Dönem Kilidi'nin ertesi günüdür.
+ */
+export function openReopened(store, accountId, id, { userId, at, lock = "" }) {
+  if (!/^devir-\d{4}-kalem-(?:inv|line):/.test(String(id || "")) || store.get("SELECT 1 AS found FROM account_entries WHERE id = ?", id)) return;
+  const row = historyRows(store, [{ id, accountId }]).get(id);
+  if (!row) return;
+  const day = devirDayOf(id);
+  const free = lock >= day ? new Date(Date.parse(`${lock}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10) : day;
+  store.run(
+    `INSERT INTO account_entries (id, account_id, kind, amount, date, note, source, source_id, due_date, expected_date, is_opening, created_by, created_at, devir_run, devir_role)
+     SELECT ?, ?, ?, 0, ?, ?, '', '', ?, ?, 0, ?, ?, run_id, '' FROM devir_history WHERE account_id = ? ORDER BY year DESC LIMIT 1`,
+    id, accountId, row.kind, free, row.note, row.dueDate, row.expectedDate, userId, at, accountId,
+  );
 }
 /**
  * Devir fatura kalemleri, invoices().openItems satır biçiminde ({ id, number, kind, side, accountId, accountName, phone, dueDate, issueDate, payable, open, state, days, devirKalemi }).
