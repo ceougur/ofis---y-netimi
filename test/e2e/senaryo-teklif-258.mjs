@@ -111,6 +111,17 @@ try {
     await page.waitForSelector(`${T} .hof-offer-table`);
     ok((await o.metin(T)).includes("Henüz teklif yok."), "boş liste cümlesi");
     await shot("1b-bos-liste");
+    // S-258-47 = C (kullanıcı, 31.12.2026): sol menüde de Banka'nın hemen altında; Fatura penceresinin üstündeki düğmeler yerinde kalır.
+    await o.kapat();
+    const menu = await page.$$eval("#hof-sidecard .hof-side-item", nodes => nodes.filter(node => node.getClientRects().length).map(node => node.querySelector(".hof-side-text").textContent.trim()));
+    esit(menu.slice(menu.indexOf("Taksitler"), menu.indexOf("Taksitler") + 4), ["Taksitler", "Banka", "Teklif", "Raporlar"], "sol menü: Teklif, Banka'nın hemen altında");
+    await page.click('#hof-sidecard [data-action="offers"]');
+    await page.waitForSelector(`${T} .hof-offer-table`);
+    esit([await o.metin(`${T} .hof-modal-title`), await page.$$eval(`${T} .hof-offer-switch button`, nodes => nodes.map(node => `${node.textContent}${node.getAttribute("aria-pressed") === "true" ? "*" : ""}`))], ["Teklif", ["Faturalar", "Teklifler*", "Siparişler"]], "sol menüden açılan pencere");
+    await tikla('[data-offer-tab="invoice"]');
+    await page.waitForSelector(`${MODAL} .hof-invoices-modal [data-offer-tab]`);
+    await page.click(`${MODAL} .hof-invoices-modal [data-offer-tab="offer"]`);
+    await page.waitForSelector(`${T} .hof-offer-table`);
     await tikla('[data-act="new"]');
     await page.waitForSelector(`${T} [data-p="name"]`);
     esit(await page.evaluate(() => document.activeElement?.dataset?.p), "name", "odak Firma / Ad Soyad'da");
@@ -534,6 +545,7 @@ try {
     const gormeyen = await girisYap(o.server, "gormeyen");
     await gormeyen.page.evaluate(() => void window.HOF.invoices.open());
     await gormeyen.page.waitForSelector(`${MODAL} .hof-inv-table`);
+    esit(await gormeyen.page.$$eval("#hof-sidecard .hof-side-item", nodes => nodes.filter(node => node.getClientRects().length).map(node => node.dataset.action).filter(action => ["invoices", "offers"].includes(action))), ["invoices"], "yetkisi olmayanın sol menüsünde Teklif yok, Fatura var");
     esit([await gormeyen.page.$(`${MODAL} [data-offer-tab]`), await gormeyen.page.evaluate(() => window.HOF.palette?.creates?.().some(item => item.label === "Yeni Teklif") ?? false)], [null, false], "yetkisi olmayanda Teklifler / Siparişler ve Yeni Teklif yok");
     await gormeyen.kapat();
     const teklif = await teklifYaz({ party: { name: "Tek Kişi" } });
@@ -614,6 +626,15 @@ try {
     await page.keyboard.press("Enter");
     await page.waitForSelector(`${T} [data-p="name"]`);
     ok(true, "Hızlı Arama › Yeni Teklif formu açtı");
+    await o.kapat();
+    // Hızlı Arama'da liste tek kalemdir (menüdeki adıyla); "Teklifler" ve "Proforma" da bulur. Yöneticinin değiştirdiği ad menüde ve pencerede aynıdır.
+    esit(await page.evaluate(async () => Promise.all(["teklifler", "proforma"].map(async soz => (await window.HOF.search.query(soz)).filter(item => item.group === "Sayfa").map(item => item.label)))), [["Teklif"], ["Teklif"]], "Hızlı Arama: teklif listesi bir kez");
+    await must("ad", api.put(`${W}/labels/batch`, { labels: { "side.offers": "Fiyat Teklifi" } }));
+    await page.waitForFunction(() => document.querySelector('#hof-sidecard [data-action="offers"] .hof-side-text')?.textContent === "Fiyat Teklifi", null, { timeout: 8000 });
+    await page.click('#hof-sidecard [data-action="offers"]');
+    await page.waitForSelector(`${T} .hof-offer-table`);
+    esit(await o.metin(`${T} .hof-modal-title`), "Fiyat Teklifi", "değiştirilen ad pencerede");
+    await must("ad geri", api.put(`${W}/labels/batch`, { labels: { "side.offers": "" } }));
     await o.kapat();
     // Paylaşma: PDF iner, hazır metin tarihe uygun; süresi dolanda "geçerlidir" yazmaz.
     const taze = await teklifYaz({ party: { name: "Paylaşılan Firma", phone: "0500 111 22 33", email: "paylas@ornek.test" }, validUntil: "2026-11-20" });

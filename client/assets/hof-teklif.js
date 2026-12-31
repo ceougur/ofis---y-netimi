@@ -1,5 +1,5 @@
 /* DestekOfis — Teklif ve Sipariş (2.5.8; plan docs/devir/2.5.8-TEKLIF-PLANI.md, uçlar /api/workspace/offers).
- * Fatura penceresinin üstündeki Faturalar · Teklifler · Siparişler seçiminin Teklifler ve Siparişler yüzü: liste, form, belge görünümü ve kabul penceresi.
+ * Sol menüdeki Teklif'ten ve Fatura penceresinin üstündeki Faturalar · Teklifler · Siparişler seçiminden açılır (S-258-47 = C): liste, form, belge görünümü ve kabul penceresi.
  * Teklif ve sipariş para, stok, defter yazmaz. Toplamlar sunucunun hesabından gelir (faturayla aynı hesap); kalan miktarlar da sunucudan okunur. */
 (() => {
   "use strict";
@@ -14,6 +14,8 @@
   const newView = () => ({ mode: "list", kind: "offer", state: "", q: "", from: "", to: "", preset: "", sort: "date", list: null, listError: "", id: "", doc: null, form: null });
   const view = newView();
 
+  // Sol menüdeki ad (Banka'nın hemen altındaki kalem); yönetici kalemle değiştirebilir.
+  const moduleName = () => HOF.uiLabel?.("side.offers", "Teklif") || "Teklif";
   const canView = () => HOF.can("offers.view");
   // Arşiv yılında ve Devri Yenile oturumunda yazma yetkisi listeden düşer (HOF.archivePermissions): düğmelerin tamamı buna bağlıdır.
   const canManage = () => canView() && HOF.can("offers.manage");
@@ -75,7 +77,7 @@
     if (fresh) Object.assign(view, newView());
     if (!modal) {
       modal = HOF.modal({
-        title: HOF.uiLabel?.("side.invoices", "Fatura") || "Fatura",
+        title: moduleName(),
         eyebrow: "OPERASYON",
         size: "wide",
         body: '<div class="hof-plans hof-invoices hof-offers" data-offers><p class="hof-empty">Yükleniyor…</p></div>',
@@ -1263,11 +1265,10 @@
   HOF.offers = { open, switchHtml, orderedText, canView };
   HOF.search?.register(() => {
     if (!canView()) return [];
-    const path = HOF.uiLabel?.("side.invoices", "Fatura") || "Fatura";
+    const path = moduleName();
     return [
-      { group: "Sayfa", label: "Teklifler", path, keywords: ["Teklif", "Fiyat Teklifi", "Proforma"], run: () => open({ kind: "offer" }) },
       { group: "Sayfa", label: "Siparişler", path, keywords: ["Sipariş", "Açık Sipariş"], run: () => open({ kind: "order" }) },
-      ...(canManage() ? [{ group: "İşlem", create: { order: 45, icon: "invoices" }, label: "Yeni Teklif", path, keywords: ["Fiyat Teklifi", "Teklif Ver"], run: () => open({ kind: "offer", create: true }) }] : []),
+      ...(canManage() ? [{ group: "İşlem", create: { order: 45, icon: "offers" }, label: "Yeni Teklif", path, keywords: ["Fiyat Teklifi", "Teklif Ver"], run: () => open({ kind: "offer", create: true }) }] : []),
     ];
   });
   window.addEventListener("resize", () => placeOpenHits());
