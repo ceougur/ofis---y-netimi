@@ -19,6 +19,7 @@
 // ile verir (Açık Faturalar); Genel Bakış ve Alacak Yaşlandırma iadeyi okumaz — varsayılan (returns verilmezse) bu yüzden AYNEN (iade kalemi dönmez).
 // BİLİNEN SINIR (AYNEN): "Devirli dosyada iade belgesinin Fatura Tutarı devredilen (açık) tutardır; belgenin asıl toplamı arşiv yılındadır."
 
+import { INVOICE_KINDS } from "../invoice-math.mjs";
 import { withArchiveDb } from "./archive-invoices.mjs";
 import { doubtfulPieceOf } from "./doubtful-piece.mjs";
 import { documentRowIds, hasHistory, historyRows, readHistories, sourceOf } from "./history.mjs";
@@ -113,6 +114,7 @@ function reopenedRows(store, states, rows, returns, accountId = "") {
  * listeye girmez. Dönüş: historyRows satırları.
  */
 export const reopenedOf = (store, accountId, states) => (states && hasHistory(store) ? reopenedRows(store, states, [], false, accountId).filter(row => !row.planned) : []);
+const isManual = line => line.origin === "account" && (line.kind === "debt" || line.kind === "credit");
 /**
  * 2.5.8 (ET-47 (b); S-258-13 = A): geçen yılların elle yazılmış Alacak Yaz / Borç Yaz'ları, 31.12'de başka belgeye netleşmiş kısımlarıyla: [{ id: devir kalemi, kind, amount: tutar − eski mahsupları,
  * date: hareket günü }]. Geçmişi olmayan devirde (Sadece Bakiyeyi Aktar) boş.
@@ -122,8 +124,22 @@ export function pastManualEntries(store, accountId, kind) {
   if (!history) return [];
   const used = new Map();
   for (const offset of history.offsets) if (offset.counterType === "entry") used.set(offset.counterId, (used.get(offset.counterId) || 0) + cents(offset.amount));
-  return history.lines.filter(line => line.origin === "account" && line.kind === kind)
+  return history.lines.filter(line => isManual(line) && line.kind === kind)
     .map(line => ({ id: `devir-${history.year}-kalem-line:${line.id}`, kind, amount: (cents(line.debit || line.credit) - (used.get(line.id) || 0)) / 100, date: line.date }));
+}
+/**
+ * Mahsubun geçen yıldaki belgesi, devredilmemiş dosyadaki adıyla (S-258-57 = A): "Alış A-12", "Alacak Yaz 10.12.2026"; başka kalemde ve geçmişi olmayan devirde "". field: mahsubun belgeyi tutan sütunu —
+ * devirde satırı yazılmamış (31.12'de kapanmış) belgede boştur, kimlik arşiv başvurusundadır.
+ */
+export function pastCounterName(store, offsetId, field = "counter_id") {
+  const row = hasHistory(store) ? store.get(`SELECT account_id AS accountId, ${field} AS id FROM invoice_offsets WHERE id = ?`, offsetId) : null;
+  const past = row && (!row.id || KALEM_ROW.test(row.id)) ? readHistories(store, [row.accountId]).get(row.accountId) : null;
+  if (!past) return "";
+  const source = sourceOf(row.id) || store.get("SELECT archive_id AS id FROM archive_refs WHERE src_table = 'invoice_offsets' AND src_id = ? AND field = ?", offsetId, field)?.id || "";
+  const doc = past.invoices.find(invoice => invoice.id === source);
+  if (doc) return `${INVOICE_KINDS[doc.kind].short} ${past.numbers.get(source) || ""}`.trim();
+  const line = past.lines.find(item => item.id === source && isManual(item));
+  return line ? `${line.kind === "credit" ? "Alacak Yaz" : "Borç Yaz"} ${line.date.split("-").reverse().join(".")}` : "";
 }
 /** Carinin (until verildiyse o güne kadarki) satır mahsupları, belgenin asıl kimliğiyle (devir kaleminde eski satırınki; Devri Yenile'nin boşalttığı bağda arşiv başvurusunki): Map(kimlik → TL). */
 export function entryOffsets(store, accountId, until = "") {

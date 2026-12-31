@@ -5371,7 +5371,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const entryKind = side === "sale" ? "credit" : "debt";
     // 2.5.4 D1 (S-KD3-3 = a: devirli = devirsiz): devrin fatura kaleminde kalan, karşı faturadaki gibi kalemin kendi açığıdır (tek borç sırasından; şüpheli payı içinde, tahsilatı düşülmüş).
     // Şüpheli payın kendi satırı aday değildir: fatura payının tutarı kalemin açığındadır, ikinci kez mahsup edilirdi; taksit kartının payı taksitlerindedir — taksit devirsizde de aday değildir.
-    const rowsOfKind = store
+    let rowsOfKind = store
       .all("SELECT id, kind, amount, date, note FROM account_entries WHERE account_id = ? AND source = '' AND kind = ? ORDER BY date, created_at", row.accountId, entryKind)
       .filter(entry => !invoiceShareKey(entry.id) && !cardShareKey(entry.id) && !isSummaryRow(entry.id));
     const past = hasHistory(store);
@@ -5379,15 +5379,20 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     if (past) rowsOfKind.push(...reopenedOf(store, row.accountId, devirStates).filter(item => item.kind === entryKind));
     // 2.5.8 (ET-47; S-258-13 = A, devirli = devirsiz): geçen yılın faturası numarasıyla ve belge günüyle; geçen yılın Alacak / Borç Yaz'ı mahsupları düşülmüş TAM tutarıyla (31.12'de başka belgeye
     // netleşmiş kısmı da serbesttir, mahsup o netleşmeyi çözer).
-    if (past) {
+    const history = past ? readHistory(store, row.accountId) : null;
+    if (history) {
       const bySource = new Map(rowsOfKind.map(entry => [sourceOf(entry.id), entry]));
-      for (const old of pastManualEntries(store, row.accountId, entryKind)) {
+      const manual = pastManualEntries(store, row.accountId, entryKind);
+      for (const old of manual) {
         const written = bySource.get(sourceOf(old.id));
         if (written) Object.assign(written, { amount: old.amount, date: old.date, note: "" });
         else rowsOfKind.push({ ...old, note: "" });
       }
+      // S-258-57 = A: devrin öbür satırları (iade belgesi, fazla ödeme; Borç Yaz'ın şüpheli payı) devredilmemiş dosyada aday değildir. Pay, tam tutarıyla listelenen Borç Yaz'ın içindedir.
+      const old = new Set(manual.map(entry => sourceOf(entry.id)));
+      rowsOfKind = rowsOfKind.filter(entry => !entry.id.startsWith("devir-") || invoiceItemKey(entry.id) || old.has(sourceOf(entry.id)));
     }
-    const kinds = new Map((past ? readHistory(store, row.accountId)?.invoices || [] : []).map(doc => [doc.id, doc.kind]));
+    const kinds = new Map((history?.invoices || []).map(doc => [doc.id, doc.kind]));
     const shapeEntry = entry => {
       const left = roundMoney(Number(entry.amount) - (used.get(sourceOf(entry.id)) || 0));
       if (!invoiceItemKey(entry.id)) return { ...entry, label: entryKind === "credit" ? "Alacak Yaz" : "Borç Yaz", left };
@@ -5396,7 +5401,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       return { ...entry, label: `${title} ${doc.no}`.trim(), date: doc.date || entry.date, note: "", left: devirStates ? devirStates.get(entry.id)?.remaining || 0 : left };
     };
     const entries = rowsOfKind.map(shapeEntry).filter(entry => entry.left > 0.004).sort((a, b) => (a.date === b.date ? 0 : a.date < b.date ? -1 : 1));
-    const offsets = store.all(`${OFFSET_SQL} WHERE invoice_id = ? OR (counter_type = 'invoice' AND counter_id = ?) ORDER BY date, created_at`, row.id, row.id).map(offset => ({ ...offset, label: offsetLabel(offset.invoiceId === row.id ? offset : { ...offset, counterType: "invoice", counterId: offset.invoiceId }) }));
+    const offsets = store.all(`${OFFSET_SQL} WHERE invoice_id = ? OR (counter_type = 'invoice' AND counter_id = ?) ORDER BY date, created_at`, row.id, row.id).map(offset => ({ ...offset, label: offsetLabel(offset.invoiceId === row.id ? offset : { ...offset, counterType: "invoice", counterId: offset.invoiceId, field: "invoice_id" }) }));
     // open: Mahsup sınırı (faturanın kendi açığı; DEĞİŞMEZ). suggest: formun önerdiği ve "Açık tutar" diye gösterdiği — GÖSTERİLEN açık (S230 = A).
     return { invoiceId: row.id, open: state?.open ?? row.tryPayable, suggest: shownState(row, state)?.open ?? row.tryPayable, side, invoices, entries, offsets, canManage: canUser(user, "invoices.manage") };
   }

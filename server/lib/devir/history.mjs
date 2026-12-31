@@ -649,12 +649,13 @@ export function collectHistory(store, input, K) {
   return accounts;
 }
 
-// Açık yükümlülük dizisi (K+1): sıra, kalem / taksit, vade, kalan, şüpheli pay; yükümlülük olmayan alacağın yalnız toplamı; taksitlerin kapanışı; devir kalemlerinin fatura durumu. Kalemin kendi günü karşılaştırılmaz.
+// Açık yükümlülük dizisi (K+1): sıra, kalem / taksit, vade, kalan, şüpheli pay; yükümlülük olmayan alacağın yalnız toplamı (mahsubun kilide sığmayan kısmı vade listelerinde kalemdir, kendi satırıyla); taksitlerin kapanışı;
+// devir kalemlerinin fatura durumu. Kalemin kendi günü karşılaştırılmaz.
 const openPicture = (result, sideOf, documents) => {
   let avans = 0;
   const rows = [];
   for (const item of result.items) {
-    if (item.side === "payable" && !item.due) avans += cents(item.remaining);
+    if (item.side === "payable" && !item.due && item.origin !== "offset") avans += cents(item.remaining);
     else rows.push([item.lineId || `${item.planId}:${item.itemId}`, item.vade, cents(item.remaining), cents(item.doubtful)]);
   }
   // Fatura durumunu yalnız fatura ve iade belgesi kalemleri okur (devir/open-items.mjs, routes/invoices.mjs Kapatılacak Fatura ve Mahsup Et); Borç Yaz kaleminin Kalan'ı `rows`tadır.

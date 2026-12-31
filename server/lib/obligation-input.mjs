@@ -13,6 +13,7 @@ import { keptDueSql } from "./accounts.mjs";
 import { archiveReturnLinksOf } from "./devir/archive-invoices.mjs";
 import { withoutExpensePairs } from "./expense-pairs.mjs";
 import { historyNeeds, mergeHistory, readHistories, readHistory } from "./devir/history.mjs";
+import { pastCounterName } from "./devir/open-items.mjs";
 
 /**
  * 2.5.2 KİLİT PAKETİ TUR 3 (rapor §1 satır 1 — G1, ders 10): Dönem Kilidi'nin tek borç sırasına giren durumu — denetim izi (sayı / son satır) + ayarın kendisi (güncel kilit; iz kaybında da).
@@ -46,6 +47,8 @@ export function createObligationInput({ store }) {
   // edilse de bölünme değişmez (KS43-2 = A) → durum süzgeci YOK (iptal edilmiş iade belgesinden de okunur). Öbür belgelerde NULL.
   // v2.0.17: mahsup fişinin karşı belgesinin adı ("Mahsup · ALS2026…" / "Mahsup · Alacak Yaz 15.09.2026").
   function offsetLabel(offset) {
+    const past = !offset.counterId || offset.counterId.startsWith("devir-") ? pastCounterName(store, offset.id, offset.field) : "";
+    if (past) return `Mahsup · ${past}`;
     if (offset.counterType === "invoice") {
       const counter = store.get("SELECT number, kind FROM invoices WHERE id = ?", offset.counterId);
       return counter ? `Mahsup · ${INVOICE_KINDS[counter.kind]?.short || "Fatura"} ${counter.number}` : "Mahsup · fatura";
