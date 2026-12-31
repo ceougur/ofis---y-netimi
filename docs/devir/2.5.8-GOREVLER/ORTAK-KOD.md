@@ -18,6 +18,12 @@ Okunacaklar, sırayla: görev metniniz → görevinizde adı geçen plan bölüm
 - ÜÇ GİZLİ KOMŞU (ortak ağacın tam testinde çıktı): para tablosuna yazan her yeni SQL `test/banka-210-post-statik` + `test/bank-post-izinli.json`'a girer · yeni göç ya da yetki `test/banka-210-goc` · banka hesabına bağlı ödemeye dokunan yol, BANKA YETKİSİ OLMAYAN kullanıcıyla da denenir (`bank.move` yok, cari yetkileri var): 2.5.7'de yapabildiğini yapabilmelidir.
 - Kâhin bakımı 1 birleşene kadar iki adım zaten kırmızıdır, sizin işiniz değildir: kahin-cari'de d62 A12 / A15 / A16; muhasebe sürücüsünde s27, s50, s52, s204a, s232. Bunların DIŞINDA bir fark görürseniz sizindir.
 
+## Üçüncü dalga (31.12.2026 19.00'dan sonra başlayanlar; "İkinci dalga"nın bütün maddeleri de geçerlidir, yalnız taban değişti)
+- Taban YENİ ortak ağaçtır (`claude/ajan-258-birlesim3`; commit görev iletisinde). İkinci dalganın tabanına ek olarak içinde: onaylanan düzeltmeler (S-258-57 … 60), Raporlar, Mobil 1 (telefonda bütün cariler ve stok), Stok-Banka 1 (yanlış kalmış alış fiyatları), Devir-Fatura (geçen yıldan devreden açık faturalar, Ocak iadesi), iki modelin ilk bakımı.
+- Aynı anda yazılan komşular: TAKSİT KARTI B (`plans.mjs`, `obligation-input.mjs`, `obligation-queue.mjs`, `hof-plans.js`), öbür oturumda MOBİL 2 / 3 ve STOK-BANKA 2 (`cheques.mjs`, `bank/*`, mobil dosyalar), ana oturumda S-258-62. Onların işlevlerine dokunmanız gerekiyorsa en küçük satırla dokunun ve raporun 3. bölümünde yazın.
+- Şüpheli alacağın aynı gün kuralı (S-258-11 ve 59 = A): ödeme, kendisinden SONRA yazılan şüpheli kaydı kapatmaz. Komşu testi `test/supheli-ayni-gun-bagli-258.test.mjs`.
+- Kâhin bakımı 2 birleşene kadar kahin-cari'de d62'nin S-258-59 hücreleri kırmızıdır, sizin işiniz değildir.
+
 ## Kapsam
 - Yalnız görevinizdeki iş yazılır. Planın "ÇÖZÜM"ünden ayrılmanız gerekirse en basit yolu seçin, nedenini rapora yazın. Söylenenden geniş iş yok.
 - YENİ BULGU düzeltilmez: örneği (gerçek programda koşulmuş sayıyla), nedeni ve üç şıklı kısa soruyla rapora yazılır; kararı kullanıcı verir. Kendi değişikliğinizin getirdiği gerileme bulgu değildir, düzeltilir.

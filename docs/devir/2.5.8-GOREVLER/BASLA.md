@@ -38,7 +38,7 @@ Teklif planını bağımsız göz daha okumadı: aynı anda yeni bir `destek-aja
 Makine 4 çekirdek: saat kullanıcının kararıdır, hepsi 10.00'da başlar; yük ORTAK-KOD'daki "YÜK" kuralıyla ajanlarda, ağır koşularda ana oturumda tutulur. Fatura bağı ve devir ajanlarının metni T2-*; kâhinin girdisi ayrı dosyada (2.5.8-TEKLIF-PLANI.md bölüm 6).
 
 ## 2c. Sonraki dalgalar (şartı dolan başlar; metinler hazır)
-Her birinin tabanı, şartındaki paketler çalışma dalına BİRLEŞMİŞ ve CI'si okunmuş commit'tir. Aynı satırdakiler aynı anda koşabilir; yer, makinenin yüküne göre açılır.
+Her birinin tabanı, şartındaki paketleri içeren ortak ağaçtır (31.12.2026 18.45'ten beri `claude/ajan-258-birlesim3`; önceden "çalışma dalına birleşmiş ve CI'si okunmuş commit" yazıyordu — paketler birbirini beklemesin diye değişti; ortak ağacın tam testi koşar, CI çalışma dalına alınınca okunur). Aynı satırdakiler aynı anda koşabilir; yer, makinenin yüküne göre açılır.
 Kullanıcı (31.12.2026 18.25, AYNEN): "yeni kod dalgası başlatacaksan saat 19 dan sonra  başlat" → 31.12.2026 19.00'dan önce yeni kod ajanı başlatılmaz.
 
 | Sıra | Ad | Görev metni | Şart (birleşmiş) |
