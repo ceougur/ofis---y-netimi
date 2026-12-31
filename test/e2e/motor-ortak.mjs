@@ -1,7 +1,7 @@
 // DENEME ortak parçası (yalnız claude/ajan-258-motor dalı): programı boş veriyle açar; istenirse "cross-origin-opener-policy" başlığını düşürür (kök neden ayrımı için).
 import http from "node:http";
 import { execSync } from "node:child_process";
-import { existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir, networkInterfaces, tmpdir } from "node:os";
 import path from "node:path";
 import { createApp } from "../../server/app.mjs";
@@ -15,9 +15,9 @@ http.ServerResponse.prototype.writeHead = function writeHead(kod, ...k) {
   return asil.call(this, kod, ...k);
 };
 export const agAdresi = () => Object.values(networkInterfaces()).flat().find(x => x.family === "IPv4" && !x.internal)?.address || "127.0.0.1";
-export const programAc = async (adres = "127.0.0.1") => {
+export const programAc = async (adres = "127.0.0.1", ek = {}) => {
   const root = mkdtempSync(path.join(tmpdir(), "destekofis-dn-")); const excel = path.join(root, "ornek.xlsx"); writeFileSync(excel, okulServisiXlsx());
-  const app = createApp({ dataDir: path.join(root, "data"), backupDir: path.join(root, "backups"), logLevel: "warn", scheduleBackups: false, env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false } });
+  const app = createApp({ dataDir: path.join(root, "data"), backupDir: path.join(root, "backups"), logLevel: "warn", scheduleBackups: false, env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false }, ...ek });
   const { port } = await app.listen(0, "0.0.0.0"); return { app, excel, root, BASE: `http://${adres}:${port}` };
 };
 // macOS çöküş raporu: çöken iş parçacığının ilk kareleri (motorun kendi işlev adları).
@@ -27,5 +27,14 @@ export const cokusRaporu = async () => {
   if (!existsSync(RAPOR)) return console.log("   çöküş raporu klasörü yok");
   const yeni = readdirSync(RAPOR).filter(f => !gorulen.has(f) && f.endsWith(".ips")); console.log(`   çöküş raporu ${yeni.length}`);
   for (const f of yeni.slice(0, 2)) { gorulen.add(f); try { const t = readFileSync(path.join(RAPOR, f), "utf8"); const j = JSON.parse(t.slice(t.indexOf("\n") + 1)); const is = j.threads.find(x => x.triggered) || j.threads[0]; console.log(`   ${f}: ${j.procName} · ${j.exception?.type} ${j.exception?.signal || ""} ${JSON.stringify(j.asi || j.termination?.indicator || "").slice(0, 300)}`); for (const k of is.frames.slice(0, 26)) console.log(`     # ${j.usedImages[k.imageIndex]?.name || "?"} ${k.symbol || `+${k.imageOffset}`} ${k.symbolLocation ?? ""}`.slice(0, 220)); } catch (e) { console.log(`   rapor okunamadı ${f} ${e.message}`); } }
+};
+// hof-home.css yanıtını geciktirir (biçem ↔ betik sırası denemesi).
+const asilSon = http.ServerResponse.prototype.end; ayar.bicemGecikme = 0;
+http.ServerResponse.prototype.end = function end(...a) { if (ayar.bicemGecikme && /hof-home\.css/.test(this.req?.url || "")) { setTimeout(() => asilSon.apply(this, a), ayar.bicemGecikme); return this; } return asilSon.apply(this, a); };
+// ÇÖZÜM ADAYI (yalnız deneme): biçem bağlantılarından sonra "defer" olmayan boş bir betik; ayrıştırıcı biçemler gelene dek orada bekler, defer betikler ondan sonra koşar.
+export const cozumluIstemci = () => {
+  const hedef = path.join(mkdtempSync(path.join(tmpdir(), "destekofis-ist-")), "client"); cpSync(path.resolve("client"), hedef, { recursive: true });
+  const html = path.join(hedef, "index.html"); const t = readFileSync(html, "utf8"); const im = '    <script defer src="/assets/hof-core.js'; if (t.split(im).length !== 2) throw new Error("index.html beklenen yerde değil");
+  writeFileSync(html, t.replace(im, `    <script src="/assets/hof-bekle.js?v=2.5.7"></script>\n${im}`)); writeFileSync(path.join(hedef, "assets", "hof-bekle.js"), "/* biçemler geldi */\n"); return hedef;
 };
 export const komut = k => { try { return execSync(k).toString().trim(); } catch (e) { return `(${String(e.message).split("\n")[0]})`; } };

@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   motor:
-    name: ${{ matrix.is }} (${{ matrix.os }})
+    name: ${{ matrix.is }} (${{ matrix.os }}, ${{ matrix.motor }})
     if: ${{ !github.event.repository.private }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
@@ -15,34 +15,27 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: ubuntu-24.04, is: yalin, motor: webkit }
-          - { os: macos-15, is: yalin, motor: webkit }
+          - { os: macos-15, is: safari, motor: chromium }
+          - { os: macos-26, is: safari, motor: chromium }
+          - { os: ubuntu-24.04, is: bicem, motor: webkit }
+          - { os: ubuntu-24.04, is: bicem, motor: firefox }
+          - { os: macos-15, is: bicem, motor: webkit }
     env:
-      KANIT_DIR: kanit-cikti
       E2E_MOTOR: ${{ matrix.motor }}
       HUKUK_LICENSE_URL: "http://127.0.0.1:9"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
-          cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps ${{ matrix.motor }}
-      - if: matrix.is == 'yalin'
-        run: node --disable-warning=ExperimentalWarning test/e2e/motor-tani-yalin.mjs
-      - if: matrix.is == 'dosya'
-        run: node --disable-warning=ExperimentalWarning test/e2e/motor-tani-dosya.mjs
-      - if: matrix.is == 'gezinti'
-        run: for i in 1 2 3; do node tools/kanit.mjs kos motor-firefox-211-$i npm run test:senaryo-211 || exit 1; done
-      # Çöken motorun iç yığını: çekirdek dökümü + gdb (dışa açık işlev adları).
-      - if: matrix.is == 'yigin'
-        run: |
-          sudo apt-get install -y -q gdb > /dev/null
-          sudo sysctl -w kernel.core_pattern=/tmp/dokum.%e.%p; ulimit -c unlimited
-          DENEYLER=tikla node --disable-warning=ExperimentalWarning test/e2e/motor-tani-kapanis.mjs || true
-          ls -la /tmp/dokum.* || true
-          for d in $(ls /tmp/dokum.* | head -1); do
-            exe=$(find ~/.cache/ms-playwright -name 'WPEWebProcess' -type f | head -1); echo "exe $exe"
-            LD_LIBRARY_PATH=$(dirname $(find ~/.cache/ms-playwright -name 'libWPEWebKit-*.so*' | head -1)) timeout 240 gdb -batch -ex "set print frame-arguments none" -ex "bt 60" "$exe" "$d" 2>&1 | grep '^#' | cut -c1-260 || true
-          done
+      - if: matrix.is == 'bicem'
+        run: npx playwright install --with-deps ${{ matrix.motor }}
+      - if: matrix.is == 'bicem'
+        run: node --disable-warning=ExperimentalWarning test/e2e/motor-tani-bicem.mjs
+      - if: matrix.is == 'safari'
+        run: sudo safaridriver --enable || true
+      - if: matrix.is == 'safari'
+        run: node --disable-warning=ExperimentalWarning test/e2e/motor-safari2.mjs
+      - if: matrix.is == 'safari' && always()
+        run: python3 -m venv resim-ortam && ./resim-ortam/bin/python3 -m pip -q install pillow && ./resim-ortam/bin/python3 .github/resim-dizi.py
