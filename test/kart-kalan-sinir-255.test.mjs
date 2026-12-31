@@ -441,7 +441,7 @@ describe("2.5.5 para-3 — kartın Kalan'ı ve yeni kart sınırı", { timeout: 
     assert.deepEqual([(await kart(ilk)).sayi, (await kart(ikinci.id)).sayi, await bakiye(C)], [[500, 0, 0, 300, 200, 0].map(tl), [400, 0, 0, 0, 100, 300].map(tl), tl(300)]);
   });
 
-  // Karar (2): Mahsup Et kartın taşıdığı faturayı kapatır, kart o kadar az borç taşır ve son taksitten kırpılır (300 + 300 + 0). Mahsuptan önce de sonra da Kalan 600: yanlış kod mahsuptan sonra 900'e döner.
+  // Karar (2): Mahsup Et kartın taşıdığı faturayı kapatır, kart o kadar az borç taşır; S-258-9 = A: ilk açık taksitten düşer (0 + 300 + 300). Mahsuptan önce de sonra da Kalan 600: yanlış kod mahsuptan sonra 900'e döner.
   it("L28 Mahsup Et kartın Kalan'ını değiştirmez: alışla kapanan tutar kendi adıyla durur", async () => {
     const C = await cari("L28");
     const satisId = (await satis(C, 900)).id;
@@ -452,10 +452,10 @@ describe("2.5.5 para-3 — kartın Kalan'ı ve yeni kart sınırı", { timeout: 
     assert.deepEqual([once.sayi, once.taksit], [beklenen, [0, 300, 300].map(tl)], "mahsuptan önce");
     await p.mahsup(satisId, "invoice", alisId, 100, ileri());
     const yarim = await kart(id);
-    assert.deepEqual([yarim.sayi, yarim.taksit], [beklenen, [100, 300, 200].map(tl)], "yarım mahsup");
+    assert.deepEqual([yarim.sayi, yarim.taksit], [beklenen, [0, 300, 300].map(tl)], "yarım mahsup");
     await p.mahsup(satisId, "invoice", alisId, 200, ileri());
     const tam = await kart(id);
-    assert.deepEqual([tam.sayi, tam.taksit, await bakiye(C)], [beklenen, [300, 300, 0].map(tl), tl(600)], "tam mahsup");
+    assert.deepEqual([tam.sayi, tam.taksit, await bakiye(C)], [beklenen, [0, 300, 300].map(tl), tl(600)], "tam mahsup");
     // Sınır: 600 + 400 − 600 = 400 (yanlış kod 1.000 − 900 = 100 der).
     await satis(C, 400);
     await ret(C, 400.01, sinir("400,00"));
