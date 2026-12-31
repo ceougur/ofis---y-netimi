@@ -47,17 +47,27 @@ export function ownSaleOf(card, items, get) {
  * @param {number} o.openDebt  carinin o andaki açık borcu (kartın adayları + öbür kartların / taksitli faturaların açık taksitleri; kuruş)
  * @param {Array<object>} o.candidates  kartın tüketebileceği açık kalemler, s2 sırasıyla
  * @param {Array<object>} o.items  carinin bütün kalemleri (kendi satış taraması)
- * @param {{ left(x): number, elle(x): boolean } & Parameters<typeof ownSaleOf>[2]} o.get
- * @returns {{ rule: "s2" | "S110-satis" | "S110-elle" | "S120", chosen: Array<object>, own: object | null, elle: Array<object> }}
+ * @param {{ left(x): number, elle(x): boolean, guessed?(x): boolean, returned?(x): number } & Parameters<typeof ownSaleOf>[2]} o.get  guessed: borcu belli olmayan bir kartın gördüğü kalem;
+ *   returned: kalemin, küçülmüş kartında iadeye giden payı
+ * @param {number} [o.room]  kartın iadeyle küçülmüş kısmı (kuruş)
+ * @returns {{ rule: "s2" | "S110-satis" | "S110-elle" | "S120", chosen: Array<object>, own: object | null, elle: Array<object>, sure: boolean }}  sure (S-258-66 = A): kartın hangi borcun kartı olduğu
+ *   belli — kendi satışı, tutarı tutan tek borç, tek açık borç ya da açık borçların hepsi karta sığıyor
  */
-export function chooseCover({ card, cap, openDebt, candidates, items, get }) {
-  if (!(openDebt > cap) || card.source === "transfer") return { rule: "s2", chosen: candidates, own: null, elle: [] };
+export function chooseCover({ card, cap, openDebt, candidates, items, get, room = 0 }) {
+  const blurred = target => Boolean(get.guessed?.(target));
+  if (!(openDebt > cap) || card.source === "transfer") return { rule: "s2", chosen: candidates, own: null, elle: [], sure: !(openDebt > cap) && !candidates.some(blurred) };
   const own = ownSaleOf(card, items, get);
-  if (own) return { rule: "S110-satis", chosen: candidates.includes(own) ? [own] : [], own, elle: [] };
+  if (own) return { rule: "S110-satis", chosen: candidates.includes(own) ? [own] : [], own, elle: [], sure: true };
   const elle = candidates.filter(get.elle);
   const equal = elle.filter(target => get.left(target) === cap);
-  if (equal.length === 1) return { rule: "S110-elle", chosen: equal, own: null, elle: equal };
-  return { rule: "S120", chosen: [...elle, ...candidates.filter(target => !get.elle(target))], own: null, elle };
+  if (equal.length === 1) return { rule: "S110-elle", chosen: equal, own: null, elle: equal, sure: !blurred(equal[0]) };
+  const chosen = [...elle, ...candidates.filter(target => !get.elle(target))];
+  const loose = target => get.left(target) - (get.returned?.(target) || 0);
+  const free = candidates.filter(target => loose(target) > 0);
+  const same = free.filter(target => loose(target) === cap);
+  const alone = same.length === 1 && same[0] === chosen.find(target => loose(target) > 0);
+  const allFit = free.reduce((sum, target) => sum + loose(target), 0) <= cap + room;
+  return { rule: "S120", chosen, own: null, elle, sure: (free.length < 2 || allFit || alone) && !free.some(blurred) };
 }
 
 // ---------- S241 = A (2.5.0 İzleyen tur 2; tasarım §20.1): Düzenle ile azaltma İADEYLE AYNI ----------

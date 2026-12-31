@@ -573,8 +573,10 @@ function settleLedgerOnce({ lines, invoices, links = new Map(), chequeEvents = n
   const coverKind = line => (line.origin === "invoice" ? (RETURNS.has(kindOf(line)) ? "note" : "invoice") : line.origin === "account" && (line.kind === "debt" || line.kind === "credit") ? "entry" : line.origin === "cheque" && chequeEvents.get(line.id) === "bounce" ? "bounce" : line.origin === "stock" ? "stock" : "due");
   const COVER_DEBTS = new Set(["invoice", "entry", "stock", "bounce"]);
   const wholeHeld = new Map(); // 2.5.8: kartın taksitlere bölünmemiş kısmının durduğu pay (kalem → kuruş)
+  const guessed = new Set(); // S-258-66 = A: borcu belli olmayan kartın gördüğü borçlar (kuyruktaki guessed ile aynı)
   const coverGet = {
     left: item => item.free - (wholeHeld.get(item.lineId) || 0),
+    guessed: item => guessed.has(item.lineId),
     elle: item => item.line.origin === "account" && item.line.kind === "debt" && cents(item.line.debit) > 0,
     stockSale: item => item.line.origin === "stock" && cents(item.line.debit) > 0 && !item.line.stockReason,
     debt: item => !item.planned && !item.pseudo && !item.refundOf && cents(item.line.debit) > 0 && COVER_DEBTS.has(coverKind(item.line)),
@@ -604,7 +606,9 @@ function settleLedgerOnce({ lines, invoices, links = new Map(), chequeEvents = n
     }
     for (const value of books.values()) if (value > 0) other += value;
     const openDebt = candidates.reduce((sum, item) => sum + item.free, 0) + other;
-    return { chosen: chooseCover({ card: plan, cap: Math.max(plan.total, plan.gross), openDebt, candidates, items: obligations, get: coverGet }).chosen, candidates };
+    const choose = total => chooseCover({ card: plan, cap: total, openDebt, candidates, items: obligations, get: coverGet });
+    const byTotal = choose(Math.max(plan.total, plan.gross));
+    return { chosen: (byTotal.sure ? byTotal : choose(plan.total)).chosen, candidates, sure: byTotal.sure };
   };
   const other = { receivable: "payable", payable: "receivable" };
   // Kapamanın geçişleri (kapsam döngüsü ve son kapama AYNI kuralla — 2.4.6 B1: kart anındaki kapsam da bağsız geri ödemeyi görür):
@@ -663,7 +667,7 @@ function settleLedgerOnce({ lines, invoices, links = new Map(), chequeEvents = n
     // 2.4.6: iadeye bağlı ve bağsız geri ödeme kapsamda da aynı kuralla bölünür (kartın açıldığı ana kadarki satırlarla; geri ödeme borç değildir, kapsanmaz).
     // 2.5.0 İzleyen tur 2 (§20.2): hangi borcun karta girdiği Tek Yükümlülük Kuyruğu'yla AYNI seçimle (lib/cover-scope.mjs chooseCover — S110 / S120; açık borç kart tutarını aşmıyorsa
     // bütün açık borç s2 sırasıyla). Önceden en YENİ borçtan (newestFirst) — kuyruk başka kalemi seçiyordu.
-    const { chosen, candidates } = coverChoice(plan, passes(known, knownOffsets, coverage, false).receivable.obligations, known);
+    const { chosen, candidates, sure } = coverChoice(plan, passes(known, knownOffsets, coverage, false).receivable.obligations, known);
     const taken = item => parts.get(item.lineId) || 0;
     for (const reserved of [item => wholeHeld.get(item.lineId) || 0, () => 0]) for (const item of chosen) {
       const take = Math.min(item.free - taken(item) - reserved(item), rest);
@@ -671,8 +675,9 @@ function settleLedgerOnce({ lines, invoices, links = new Map(), chequeEvents = n
       parts.set(item.lineId, taken(item) + take);
       rest -= take;
     }
-    // Kartın taksitlere bölünmemiş kısmının durduğu borç (kuyruktaki wholeHeld ile aynı): sonraki kart önce ondan artanı alır.
-    let whole = Math.max(0, plan.gross - plan.total);
+    // Kartın taksitlere bölünmemiş kısmının durduğu borç (kuyruktaki wholeHeld ile aynı): sonraki kart önce ondan artanı alır. Kartın borcu belli değilse tutulmaz.
+    if (!sure) for (const item of candidates) guessed.add(item.lineId);
+    let whole = sure ? Math.max(0, plan.gross - plan.total) : 0;
     for (const item of whole > 0 ? new Set([...chosen, ...candidates]) : []) {
       const take = Math.min(whole, item.free - taken(item) - (wholeHeld.get(item.lineId) || 0));
       if (!(take > 0)) continue;

@@ -109,6 +109,20 @@ const H = {
   "M7 stoktan iade 700, silinir, geri yüklenir, silinir": { mayis: 900, adim: BIR(stokIade("10.11", 700), stokSil("11.11"), stokGeri("12.11"), stokSil("13.11")), bekle: [300, 300, 900, [900, 0, 900, [300]]] },
 };
 
+// S-258-66 = A — borçlar kartlardan ÖNCE girilmiş, kartlar taksitlere tam bölünmemiş: hangi kartın hangi borcun olduğu belli değilse hesap 2.5.7'deki gibidir; bütün borç kartlardaysa kartların Kalan
+// toplamı bakiyedir, geçmiş taksit ve vade eksiksiz gecikir. Beklenenler ELLE (ilk satırda iki eş karttan hangisinin 500, hangisinin 0 göründüğü 2.5.7'nin gerçek kodundan); düzeltmeden önce Kalan toplamı 1.000 (borç 500) ve Gecikmiş 120 (borç 150) çıkıyordu.
+const fatura = (gun, tutar, vade) => parcaliFatura(gun, tutar, vade);
+const ONCE = {
+  "600 ve 600 borç, kartlar hiç bölünmemiş, 700": { mayis: 0, adim: [borc("01.11", 600, "01.05"), borc("02.11", 600, "01.06"), elleKart("03.11", 600, []), elleKart("04.11", 600, []), tahsilat("10.11", 700)], bekle: [0, 0, 500, [600, 100, 500, []], [600, 600, 0, []]] },
+  "fatura 380 bölünmemiş, borç 30 iki taksit, 30 alınır, 230 Alacak Yaz": { mayis: 150, adim: [fatura("01.11", 380, "10.01"), borc("02.11", 30, "10.03"), elleKart("03.11", 380, []), elleKart("04.11", 30, [["01.12", 10], ["08.12", 20]]), tahsilat("10.11", 30), alacakYaz("13.11", 230)], bekle: [150, 150, 150, [380, 0, 150, []], [30, 30, 0, [0, 0]]] },
+  "faturalar 340 ve 180, birinci kart kısmen, 330": { mayis: 190, adim: [fatura("01.11", 340, "01.05"), fatura("02.11", 180, "10.03"), elleKart("03.11", 340, [["01.12", 80], ["05.01", 90]]), elleKart("04.11", 180, [["01.01", 180]]), tahsilat("10.11", 330)], bekle: [20, 20, 190, [340, 150, 190, [0, 20]], [180, 180, 0, [0]]] },
+  "faturalar 450 ve 560, iki kart kısmen, 240 + 130 + 70": { mayis: 570, adim: [fatura("01.11", 450, "05.01"), fatura("02.11", 560, "28.04"), elleKart("03.11", 450, [["01.12", 40], ["05.12", 50]]), elleKart("04.11", 560, [["03.12", 80], ["01.03", 80]]), tahsilat("10.11", 240), tahsilat("15.11", 130), tahsilat("20.11", 70)], bekle: [90, 90, 570, [450, 360, 90, [0, 0]], [560, 80, 480, [0, 80]]] },
+  "270 × 3, birinci kart bölünmemiş, 170, sonra üçüncü kartından 230": { mayis: 140, adim: [borc("01.11", 270, "01.06"), fatura("02.11", 270, "10.03"), borc("03.11", 270, "10.01"), elleKart("04.11", 270, []), elleKart("05.11", 270, [["12.12", 110]]), elleKart("06.11", 270, [["01.12", 20]]), tahsilat("10.11", 170), karttan("11.11", 2, 230)], bekle: [0, 0, 410, [270, 0, 270, []], [270, 130, 140, [0]], [270, 270, 0, [0]]] },
+  "faturalar 580 ve 480 (kart hemen açılmış), ikinci kartından 70 + 270, 350, stoktan iade 160": { mayis: 210, adim: [fatura("01.11", 580, "28.01"), elleKart("02.11", 580, [["01.01", 520]]), fatura("03.11", 480, "10.01"), elleKart("04.11", 480, [["01.12", 120], ["28.12", 120]]), karttan("10.11", 1, 70), tahsilat("12.11", 350), karttan("20.11", 1, 270), stokIade("25.11", 160)], bekle: [null, 210, 210, [560, 350, 210, null], [340, 340, 0, null]] },
+};
+for (const hucre of Object.values(ONCE)) hucre.hepsiKartta = true;
+Object.assign(H, ONCE);
+
 describe("2.5.8 — iki kartı da kısmen bölünmüş müşteri (devirli = devirsiz)", { timeout: 300_000 }, () => {
   const r = {};
   before(async () => {
@@ -122,12 +136,13 @@ describe("2.5.8 — iki kartı da kısmen bölünmüş müşteri (devirli = devi
     };
     for (const devirli of [false, true]) r[devirli] = await kos({ devirli, hucreler: H, okumalar: [OCAK, SUBAT, MAYIS], raporlu: false, sonra });
   });
-  for (const devirli of [false, true]) for (const [ad, { mayis, bekle: [ocak, subat, bakiye, ...kartlar] }] of Object.entries(H)) it(`${ad} — ${devirli ? `${DEVIR_GUNU} günü devredilmiş` : "devredilmemiş"}`, () => {
+  for (const devirli of [false, true]) for (const [ad, { mayis, hepsiKartta, bekle: [ocak, subat, bakiye, ...kartlar] }] of Object.entries(H)) it(`${ad} — ${devirli ? `${DEVIR_GUNU} günü devredilmiş` : "devredilmemiş"}`, () => {
     const { [OCAK]: o, [SUBAT]: s, [MAYIS]: m } = r[devirli];
     const olculen = (deger, beklenen) => (beklenen === null ? null : deger / 100);
     assert.deepEqual([olculen(o[ad].gecikmis, ocak), olculen(s[ad].gecikmis, subat), olculen(m[ad].gecikmis, mayis), m[ad].bakiye / 100], [ocak, subat, mayis, bakiye], "20.01, 20.02, 12.05 Gecikmiş Borç, bakiye");
     // null = o alan bu satırda denetlenmez (iptal edilmiş kartın Toplam'ı gibi)
     assert.deepEqual(r[devirli].ek[ad].map((kart, i) => kart.map((deger, j) => (kartlar[i][j] === null ? null : deger))), kartlar);
+    if (hepsiKartta) assert.equal(r[devirli].ek[ad].reduce((toplam, [, , kalan]) => Math.round((toplam + kalan) * 100) / 100, 0), bakiye, "kartların Kalan toplamı = bakiye");
   });
 });
 

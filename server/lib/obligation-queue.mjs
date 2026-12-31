@@ -752,7 +752,7 @@ function coverForcing(input, mode, pieces, late = null) {
     const consumed = card?.consumedFrom || [];
     if (!shift && !consumed.length) continue;
     const date = consumed.reduce((max, entry) => (entry.target.born > max ? entry.target.born : max), String(cover.date || ""));
-    forced.set(cover.planId, { entries: consumed.map(entry => ({ key: entry.target.key, take: entry.take })), date, rule: card?.rule || "s2", advanceKeys: (card?.advanceSet || []).map(target => target.key) });
+    forced.set(cover.planId, { entries: consumed.map(entry => ({ key: entry.target.key, take: entry.take })), date, rule: card?.rule || "s2", guess: Boolean(card?.guess), advanceKeys: (card?.advanceSet || []).map(target => target.key) });
   }
   return forced.size ? forced : null;
 }
@@ -1563,6 +1563,8 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
   // AYNEN taşındı (satışın tanınması: v2.4.9 verisinde iade kesintisi kayıtlı değil — fikstür C; aynı kayıt anı da yeter).
   const coverGet = {
     left: target => target.left - (target.wholeHeld || 0), // 2.5.8: önceki kartın bölünmemiş kısmına ayrılmış pay hariç
+    guessed: target => target.guessed,
+    returned: target => target.returnedPart || 0,
     elle: isElle,
     stockSale: item => item.kind === "stock" && item.sign > 0 && !item.line?.stockReason,
     debt: item => item.sign > 0 && DEBT_KINDS.has(item.kind) && !item.ownCard,
@@ -1613,7 +1615,11 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     // Seçim (S110 / S120); advanceSet: S101'in "kartın taşıdığı borç" kümesi (kapanmışlar dahil).
     // S123 = C (BİLİNEN SINIR — kural yok): elle borçlar kartı doldurmuyorsa artan kapasite bu kartın ÖNCEKİ kuralıyla (öbür açık borçlar s2 sırasıyla) — kod
     // tabanın davranışını o kısımda sürdürür (ayrı kural yazılmadı; sayılar tur 2b-2 raporunda). Elle borcu hiç olmayan caride kart böylece boş kalmaz.
-    const pick = chooseCover({ card: coverOf(card), cap: cap + Math.max(0, card.coverGross - card.coverTotal), openDebt, candidates, items, get: coverGet });
+    // 2.5.8 (S-258-66 = A): kartın hangi borcun kartı olduğu, bölünmemiş kısmı dahil tutarıyla aranır. Belli değilse (birden çok borç açık, biri tek başına tutmuyor) seçim 2.5.7'deki gibi yalnız
+    // taksitlerin toplamıyladır ve bölünmemiş kısım hiçbir borçta tutulmaz: sonraki kartların payı ve kartların Kalan toplamı kaymaz. O borçlara dokunan sonraki kart da belli sayılmaz.
+    const choose = total => chooseCover({ card: coverOf(card), cap: total, openDebt, candidates, items, get: coverGet, room: cutBack });
+    const byTotal = choose(cap + Math.max(0, card.coverGross - card.coverTotal));
+    const pick = byTotal.sure ? byTotal : choose(cap);
     const chosen = pick.chosen;
     let advanceSet = null;
     card.rule = pick.rule;
@@ -1632,6 +1638,8 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       card.rule = forcedCard.rule;
       advanceSet = forcedCard.rule === "s2" ? null : (forcedCard.advanceKeys || []).map(key => itemByKey.get(key)).filter(Boolean);
     }
+    card.guess = forcedCard ? forcedCard.guess : !byTotal.sure;
+    if (card.guess) for (const target of candidates) target.guessed = true;
     card.advanceSet = advanceSet;
     if (plan) {
       for (const entry of plan) {
@@ -1656,14 +1664,24 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     // 2.5.7 (A28): taksitlere bölünmemiş kısmın durduğu borçlar — taksitlerin tükettiğinden artan, önceki kartların bölünmemiş kısmına ayrılmamış açık. Yalnız ölçü (routes/plans.mjs taken): kuyruk değişmez.
     let whole = Math.max(0, (card.coverGross || 0) - (card.coverTotal || 0));
     for (const target of whole > 0 ? new Set([...chosen, ...candidates]) : []) {
-      const take = Math.min(whole, Math.max(0, target.left - (target.wholeHeld || 0)));
+      const take = Math.min(whole, Math.max(0, target.left - (target.wholeMark || 0)));
       if (!(take > 0)) continue;
-      target.wholeHeld = (target.wholeHeld || 0) + take;
+      target.wholeMark = (target.wholeMark || 0) + take;
+      if (!card.guess) target.wholeHeld = (target.wholeHeld || 0) + take;
       card.wholeTake = (card.wholeTake || 0) + take;
       (card.wholeFrom ||= new Map()).set(target.key, take);
       whole -= take;
     }
     if (card.spare) card.spare = Math.max(0, card.spare - (card.wholeTake || 0));
+    // İadeyle küçülmüş kartın borcunda iadenin payı: sonraki kart o payı açık borç sanıp seçmesin.
+    if (!card.guess && cutBack > 0) {
+      let gone = cutBack;
+      for (const target of chosen) {
+        const part = Math.min(gone, Math.max(0, target.left - (target.wholeHeld || 0) - (target.returnedPart || 0)));
+        if (part > 0) target.returnedPart = (target.returnedPart || 0) + part;
+        gone -= part;
+      }
+    }
     card.measure = { preA, overhang, preDebt, set: advanceSet || items.filter(item => item.sign > 0 && DEBT_KINDS.has(item.kind) && !item.ownCard && eligible(item)) };
     card.consumed = cap - preA - preDebt - leftover;
     card.capacity = capacity; // lateCovers (Y-1): kırpmadan önceki taksit toplamı
@@ -1776,12 +1794,13 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     // 2.5.8 (S-258-10 = A): Mevcut Borç kartından alınan, taksitleri aşan para o kartta kalır: önce kartın bölünmemiş kısmının durduğu borcu kapatır, artanı sıradakine gider.
     if (String(item.key || "").startsWith("card-excess:")) {
       const card = cards.get(item.key.slice(12));
-      for (const [key, share] of card?.kind === "cover" ? card.wholeFrom || [] : []) {
+      for (const [key, share] of card?.kind === "cover" && !card.guess ? card.wholeFrom || [] : []) {
         const debt = itemByKey.get(key);
         const take = debt && !(mode === "side" && debt.linkedOnly) ? Math.min(item.left, debt.left, share) : 0;
         if (!(take > 0)) continue;
         close(debt, item, take, item.lockFreed ? "locked" : "auto", item.born > debt.born ? item.born : debt.born);
         debt.wholeHeld = Math.max(0, (debt.wholeHeld || 0) - take);
+        debt.wholeMark = Math.max(0, (debt.wholeMark || 0) - take);
       }
       if (!(item.left > 0)) return;
     }
@@ -2239,8 +2258,16 @@ function assemble(input, side, net) {
       return 0;
     };
     const shares = new Map();
+    // Borcu belli kart önce kendi borcundan pay alır; kalanı öbürleriyle birlikte dağıtılır.
+    for (const card of list) for (const debt of card.guess ? [] : under.get(card)) {
+      const take = Math.min(card.wholeFrom?.get(debt.key) || 0, free.get(debt));
+      if (!(take > 0)) continue;
+      free.set(debt, free.get(debt) - take);
+      held.get(card).set(debt, take);
+      shares.set(card, (shares.get(card) || 0) + take);
+    }
     for (const card of list) {
-      let want = unplannedOf(card);
+      let want = unplannedOf(card) - (shares.get(card) || 0);
       for (let take = -1; want > 0 && take !== 0; want -= take) take = reach(card, want, new Set());
       shares.set(card, unplannedOf(card) - want);
     }
@@ -2248,8 +2275,8 @@ function assemble(input, side, net) {
   })();
   const coverShares = (card, map, cutRows, stockCuts) => {
     // Birden çok kartın bölünmemiş kısmı aynı borçları gösteriyorsa önce bu kartınkinin durduğu borç, en son başka kartınkinin durduğu borç: aynı ödeme öbür kartın payını tüketmesin.
-    const heldBy = debt => (card.wholeFrom?.has(debt.key) ? 0 : debt.wholeHeld > 0 ? 2 : 1);
-    const debts = openShares || card.wholeFrom ? debtsUnder(card).sort((a, b) => heldBy(a) - heldBy(b)) : debtsUnder(card); // 2.5.8: kısmen bölünmüş tek kartta da kendi borcu önce
+    const heldBy = debt => (card.wholeFrom?.has(debt.key) ? 0 : debt.wholeMark > 0 ? 2 : 1);
+    const debts = openShares || (card.wholeFrom && !card.guess) ? debtsUnder(card).sort((a, b) => heldBy(a) - heldBy(b)) : debtsUnder(card); // 2.5.8: kısmen bölünmüş tek kartta da kendi borcu önce
     const unplanned = unplannedOf(card);
     const cutsOf = stockCuts ? card.installments.flatMap(inst => inst.closures.filter(c => !c.reverse && c.payer?.line?.origin === "stock" && (stockCuts.get(c.payer.line.sourceId)?.[card.planId] || 0) > 0).map(c => ({ inst, c }))) : [];
     if (!(cutRows.size || (debts.length && (unplanned || cutsOf.length)))) return null;
