@@ -143,9 +143,10 @@ describe("2.5.8 — telefonda cari ve stok listesinin tamamı", () => {
 
   it("yazarken: ekrandaki satırlar hemen süzülür, 'bulunamadı' denmez; hızlı yazmada yalnız son aramanın yanıtı görünür", async () => {
     await tel.git("accounts");
-    const hedef = tel.adlar()[7];
+    await tel.devam();
+    const hedef = tel.adlar()[80];
     tel.yaz(hedef);
-    assert.deepEqual([tel.adlar(), tel.sayi()], [[hedef], "Aranıyor…"]);
+    assert.deepEqual([tel.adlar(), tel.sayi()], [[hedef], "Aranıyor…"], "kaydırarak gelen satır da");
     tel.yaz("0532 111");
     assert.deepEqual([tel.adlar(), /bulunamadı/.test(tel.icerik())], [[], false], "sunucu yanıtlamadan 'bulunamadı' denmez");
     // İlk aramanın yanıtı bekletilir; ikinci arama önce biter, sonra ilk yanıt ulaşır.

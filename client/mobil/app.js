@@ -71,6 +71,7 @@ const matches=(o,q,...names)=>!q||names.some(n=>String(o?.[n]??'').toLocaleLower
 // 2.5.8 iş 18: cari ve stok listesi TEK parça. Listenin bütün durumu state.list'te durur: ekrandaki arama (q), yanıtı gelmiş arama (answered), satırlar, toplam;
 // base = aramasız satırlar (yazarken ekranda hemen süzülür). Yeni liste hep YENİ nesnedir: eski nesneye gelen geç yanıt yazılmaz.
 // Devam sayfası öncekinin son OVERLAP satırıyla örtüşerek istenir: araya kayıt girer ya da silinirse örtüşme tutmaz, yüklenen kısım baştan okunur (satır atlanmaz, yinelenmez).
+// SINIR: iki istek arasında yukarıda bir kayıt girip bir kayıt çıkarsa son satırlar kaymaz; o değişiklik ↻ ile görünür.
 const PAGE_ROWS=50,OVERLAP=10,PAGE_MAX=100; // PAGE_MAX: sunucunun telefona verdiği en çok satır (server/lib/mobile.mjs listQuery)
 const LISTS={
  accounts:{url:'/accounts',key:'accounts',count:'kayıt',more:'cari',search:['name','refNo','code'],desc:'Müşteri ve tedarikçi hesaplarını inceleyin.',hint:'Cari adı veya numarası',label:'Cari ara',empty:'Kayıt bulunamadı.'},
