@@ -1,0 +1,4 @@
+- Süresi dolmak üzere olan bağlantı anahtarı, yenilenmek için DestekOfis'in kapıcısına şifreli bağlantıyla (HTTPS) gider; kapıcı onu saklamaz, yeni anahtarı programın kendi anahtarına şifreleyip döner.
+- Yenileme bitişe 30 gün kala başlar, günde en çok bir kez denenir; Meta kabul etmezse eski anahtar ve eski bitiş günü aynen kalır, kartta kısa neden yazar.
+- "Bozuk Kaydı Kenara Al" programı yeniden başlatmaz. Kayıt bozukken yalnız gönderim kapalıdır; bağlantı, KVKK silmesi, geri yükleme ve yıl sonu devri açıktır.
+- Bozuk e-Belge sayacı düğme istemeden kendiliğinden yeniden kurulur; yöneticiye bir kez bildirilir.

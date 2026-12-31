@@ -1,0 +1,7 @@
+- "Bu Müşteri Kayıtlı Olabilir" listesinde bakiye yazılmaz (cari yetkisi olmayan da görebilir).
+- Siparişi silinen teklif yeniden düzenlenebilir, reddedilebilir, silinebilir ve kabul edilebilir; silinen sipariş geri yüklenince teklifi yeniden Kabul Edildi olur. Teklif bu arada yeniden kabul edilmişse eski sipariş geri yüklenmez, nedeni yazılır.
+- Geçerlilik, işlemin yapıldığı güne bakılarak denetlenir (siparişe yazılan tarihe değil); süresi dolmuş teklif sorulup kabul edilebilir.
+- Numara belge yılına göre sayılır; silinen numara yeniden verilmez; belge tarihi başka yıla düzeltilirse numara değişmez.
+- Stok kartı sonradan silinmiş satır, kabulde siparişe stoksuz satır olarak geçer ve bu söylenir.
+- Bekleyen teklifi ya da açık siparişi olan cari silinmez; süresi dolmuş ve reddedilmiş teklif engel değildir.
+- Çıktıda müşteri imza kutusu basılmaz.
