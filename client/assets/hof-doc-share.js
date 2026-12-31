@@ -71,9 +71,7 @@
     const eksik = { hata: "Numara eksik ya da fazla haneli." };
     if (!metin) return { hata: "Kime? kutusuna cep telefonu yazın." };
     const ulke = /^(?:\+|00)[\s(]*([1-9]\d*)/.exec(metin);
-    // Bitmiş numaranın sonundaki "(2)" ya da "-12" numaraya girmez (sunucudaki TAIL_NOTE ile aynı kural).
-    const ek = /^([^\d+]*(?:\+|00)(?:(?:\D*\d){10,}(?=\s*\(\d{1,3}\)\s*$)|(?:\D*\d){12,}(?=-\d{1,2}\s*$))).*$/;
-    const hane = (ulke && !ulke[1].startsWith("90") ? metin.replace(ek, "$1") : metin).replace(/^00/, "").replace(/\D/g, "");
+    const hane = metin.replace(/^00/, "").replace(/\D/g, "");
     if (ulke && !hane.startsWith("90")) {
       if (hane.length === 10 && hane[0] === "5" && ulke[1].length !== 2) return { no: `90${hane}` };
       return hane.length >= 8 && hane.length <= 15 ? { no: hane } : eksik;
