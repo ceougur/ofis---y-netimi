@@ -359,7 +359,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
         if (!plan) throw new HttpError(409, "Çekin sayıldığı taksit kartı silinmiş. Çekte taksit kartını kaldırın.");
         plans()?.assertCloseOpen?.(plan.id, CLOSED_CARD);
         const id = newId("entry");
-        const receiptNo = plans()?.receiptSeq ? plans().receiptSeq() : null;
+        const receiptNo = receipt ?? (plans()?.receiptSeq ? plans().receiptSeq() : null);
         const itemId = effect.itemId && store.get("SELECT 1 AS found FROM plan_items WHERE id = ? AND plan_id = ?", effect.itemId, plan.id) ? effect.itemId : null;
         // K8 (plan §3.10/3; yargıç 2.3.0 #1, 15.10.2026): çekle sayılan taksit tahsilatı da kartın kalanına bakar — ödenmiş kart 409 plan-paid,
         // kalanı aşan 409 plan-overpay, ödenmiş taksit 409 installment-paid (routes/plans.mjs assertRoom ile aynı kodlar/metinler). Çek yolunda
@@ -680,11 +680,13 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
       if (coreChange) {
         // Tek olaylı (alındı/verildi) kayıt: eski defter etkileri geri alınır, yenileri yazılır (aynı işlem bloğunda).
         const oldEffects = effectsOf(first);
+        const oldEntry = oldEffects.find(effect => effect.table === "plan_entries" && effect.op === "insert");
+        const receipt = oldEntry ? store.get("SELECT receipt_no AS no FROM plan_entries WHERE id = ?", oldEntry.id)?.no || null : null;
         revertEffects(oldEffects, user);
         const cheque = { ...previous, ...input };
         const kind = initialEvent(previous.direction);
         const posted = oldEffects.length > 0 || !first.note.startsWith("Açılış");
-        const effects = posted ? applyEffects(user, cheque, plannedEffects(cheque, kind, { date: input.issueDate, note: noteFor(cheque, kind) })) : [];
+        const effects = posted ? applyEffects(user, cheque, plannedEffects(cheque, kind, { date: input.issueDate, note: noteFor(cheque, kind) }), { receipt }) : [];
         // Faturayla kaydedilen evrakın bağı (cheques.invoice_id) faturanındır, değişmez; UX18 bağı (yalnız olay) yeni değeriyle.
         store.run("UPDATE cheque_events SET date = ?, amount = ?, account_id = ?, effects_json = ?, invoice_id = ? WHERE id = ?", input.issueDate, input.amount, input.accountId, JSON.stringify(effects), previous.invoiceId || nextBond, first.id);
         touched = { accountIds: [...touchedBy(oldEffects).accountIds, ...touchedBy(effects).accountIds], planIds: [...touchedBy(oldEffects).planIds, ...touchedBy(effects).planIds] };

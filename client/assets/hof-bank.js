@@ -1395,6 +1395,7 @@
     const missing = [...form.querySelectorAll("[required]")].find(input => !String(input.value || "").trim());
     if (missing) {
       error.textContent = `"${missing.closest(".hof-field")?.querySelector("span")?.textContent.replace(/\s*\*\s*$/, "").trim()}" alanı boş bırakılamaz.`;
+      HOF.clearWhenFilled(missing, error);
       missing.focus();
       return;
     }
@@ -2068,6 +2069,7 @@
         if (kind === "transfer") {
           Object.assign(body, { toAccountId: data.toAccountId, channel: data.channel || "" });
           if (mode !== "plan" && String(data.valueDate || "").trim()) body.valueDate = data.valueDate;
+          else if (mode === "correct") body.valueDate = data.date; // boşaltılan valör = işlem tarihi
           const fee = String(data.feeAmount || "").trim();
           body.feeAmount = fee || "0";
           if (fee) Object.assign(body, { feeTax: data.feeTax, feeType: data.feeType, ...(data.feeTax !== "none" && String(data.feeRate || "").trim() ? { feeRate: data.feeRate } : {}) });
@@ -2374,11 +2376,22 @@
     // v2.2.0 (İz 2.3): Kart Borcu Ödemesi'nde ödeyen hesap kartın bağlı olduğu banka hesabıyla dolu gelir (kullanıcı hesabı kendisi
     // değiştirmediyse; Düzelt'te asıl işlemin hesabı korunur). Bağlı banka pasif ya da seçilemiyorsa önceki varsayılan kalır.
     let payerTouched = mode === "correct";
+    // 2.5.8 S-258-16: kredi işleminde de kredinin bankasındaki hesap (Vadesiz varsa o) gelir; o bankada hesap yoksa önceki varsayılan kalır.
     const syncPayer = () => {
-      if (typeNow() !== "card_payment" || payerTouched) return;
-      const card = accounts.find(account => account.id === field("cardAccountId")?.value);
+      const kind = typeNow();
       const select = field("accountId");
-      if (card?.parentId && select && [...select.options].some(option => option.value === card.parentId)) select.value = card.parentId;
+      if (payerTouched || !select) return;
+      const options = [...select.options].map(option => accounts.find(account => account.id === option.value)).filter(Boolean);
+      let pick = null;
+      if (kind === "card_payment") pick = options.find(account => account.id === accounts.find(card => card.id === field("cardAccountId")?.value)?.parentId);
+      else if (LOAN_KINDS.has(kind)) {
+        const bankName = accounts.find(account => account.id === field("loanAccountId")?.value)?.bankName;
+        const same = options.filter(account => account.bankName === bankName);
+        pick = same.find(account => account.id === select.value) || same.find(account => account.kind === "demand") || same[0];
+      }
+      if (!pick || pick.id === select.value) return;
+      select.value = pick.id;
+      syncBalanceLines();
     };
     form.addEventListener("change", event => {
       if (event.target.matches?.('[name="accountId"]')) payerTouched = true;
@@ -2389,7 +2402,7 @@
         lastVat = vatNow;
       }
       sync();
-      if (event.target.matches?.('[name="cardAccountId"], [name="type"]')) syncPayer();
+      if (event.target.matches?.('[name="cardAccountId"], [name="loanAccountId"], [name="type"]')) syncPayer();
     });
     form.addEventListener("input", event => {
       if (event.target.matches?.('[name="taxRate"]')) rateTouched.value = true;

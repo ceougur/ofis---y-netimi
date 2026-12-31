@@ -714,6 +714,7 @@
   function startForm({ scenario, account = null, draft = null, copyOf = null, modify = null }) {
     if (!canManage()) return HOF.toast("Fatura kaydetme yetkiniz yok.", { type: "error" });
     if (modify) draft = { ...modify, id: "" };
+    const ownEndorsed = (modify?.cheques || []).filter(item => modify.payment?.endorse?.includes(item.id));
     view.bankChoices = null;
     const source = draft || copyOf;
     const sc = meta.scenarios[scenario || source?.scenario] || meta.scenarios[source?.kind];
@@ -758,7 +759,9 @@
       calcError: "",
       returnHits: null,
       returnQuery: "",
-      portfolio: null,
+      // 2.5.8 S-258-16: Düzenle'de belgenin kendi ciro çekleri işaretli gelir (portfolioOwn); portföyün kalanını "Portföyden Ciro Et" ekler.
+      portfolio: ownEndorsed.length ? ownEndorsed : null,
+      portfolioOwn: ownEndorsed.length > 0,
       busy: false,
       modifyId: modify?.id || "",
       // 2.5.5 G2: formun açıldığı andaki sürüm — arada başkası kaydettiyse sunucu reddeder (Kopyala ve yeni belgede yok).
@@ -1493,7 +1496,7 @@
       form.kind === "purchase" && chequeOk
         ? form.portfolio
           ? form.portfolio.length
-            ? `<div class="hof-inv-endorse"><b>Portföyden Ciro Edilecek Çek / Senet</b>${form.portfolio.map(item => `<label class="hof-rep-check"><input type="checkbox" data-endorse="${esc(item.id)}" ${form.pay.endorse.includes(item.id) ? "checked" : ""}> ${esc(item.instrumentLabel || "Çek")} ${esc(item.serialNo || "")} · ${esc(item.party || item.accountName || "")} · vade ${esc(HOF.formatDate(item.dueDate))} · <b>${esc(money(item.amount))}</b></label>`).join("")}</div>`
+            ? `<div class="hof-inv-endorse"><b>Portföyden Ciro Edilecek Çek / Senet</b>${form.portfolio.map(item => `<label class="hof-rep-check"><input type="checkbox" data-endorse="${esc(item.id)}" ${form.pay.endorse.includes(item.id) ? "checked" : ""}> ${esc(item.instrumentLabel || "Çek")} ${esc(item.serialNo || "")} · ${item.party || item.accountName ? `${esc(item.party || item.accountName)} · ` : ""}vade ${esc(HOF.formatDate(item.dueDate))} · <b>${esc(money(item.amount))}</b></label>`).join("")}</div>`
             : '<p class="hof-muted">Portföyde ciro edilebilecek evrak yok.</p>'
           : ""
         : "";
@@ -1504,7 +1507,7 @@
       <div class="hof-inv-pay-add">
         ${payWays(form.kind).map(method => `<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="pay-add-cash" data-method="${esc(method)}">+ ${esc(methodLabel(method))}</button>`).join("")}
         ${chequeOk ? `<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="pay-add-cheque">+ Çek / Senet</button>` : ""}
-        ${form.kind === "purchase" && chequeOk && !form.portfolio ? '<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="pay-endorse">Portföyden Ciro Et</button>' : ""}
+        ${form.kind === "purchase" && chequeOk && (!form.portfolio || form.portfolioOwn) ? '<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="pay-endorse">Portföyden Ciro Et</button>' : ""}
         <button type="button" class="hof-button hof-button-small" data-act="pay-rest" ${restOf(form) > 0.004 ? "" : "disabled"}>${esc(restVerb(form))}</button>
       </div>
       <div class="hof-inv-pay-choose" data-pay-choose hidden><span>Kalan <b data-pay-choose-amount>${esc(money(Math.max(0, restOf(form))))}</b> hangi yolla ${paySign() > 0 ? "tahsil edilsin" : "ödensin"}?</span>${payWays(form.kind).map(method => `<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="pay-rest-method" data-method="${esc(method)}">${esc(methodLabel(method))}</button>`).join("")}<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="pay-rest-cancel">Vazgeç</button></div>
@@ -2602,10 +2605,11 @@
     if (act === "pay-endorse") {
       try {
         const data = await HOF.api("/api/workspace/invoices/portfolio");
-        form.portfolio = (data.cheques || []).filter(item => item.accountId !== form.account?.id);
+        form.portfolio = [...(form.portfolioOwn ? form.portfolio : []), ...(data.cheques || []).filter(item => item.accountId !== form.account?.id)];
+        form.portfolioOwn = false;
       } catch (error) {
         HOF.toastError(error);
-        form.portfolio = [];
+        if (!form.portfolioOwn) form.portfolio = [];
       }
       return renderPay();
     }

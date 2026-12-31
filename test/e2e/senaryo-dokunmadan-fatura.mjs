@@ -450,7 +450,7 @@ try {
   // S-255-12 = A (2.5.5): düzenlenen fatura yerinde kalır; bağsız 90 ilk faturada durur.
   await step(A, "aynı gün aynı vadeli iki faturadan ilki, bağsız tahsilat onda", () => ikiKez(F.sira1));
   await step(A, "portföyden ciro: çek formda görünür", () =>
-    ikiKez(F.ciro, { ek: (tur, kutu) => ok(!/PRT-1/.test(kutu.odemeYazi) && /1\.200,00/.test(kutu.kalanYazi), `${tur}: BİLİNEN, 2.5.5'te düzelir: ciro edilen çek (PRT-1, 250,25) formda görünmüyor, kalan 949,75 yerine 1.200,00: '${kutu.odemeYazi.slice(0, 160)}'`) }));
+    ikiKez(F.ciro, { ek: (tur, kutu) => ok(/PRT-1/.test(kutu.odemeYazi) && /949,75/.test(kutu.kalanYazi), `${tur}: S-258-16 = A: ciro edilen çek (PRT-1, 250,25) formda işaretli, kalan 949,75: '${kutu.odemeYazi.slice(0, 160)}'`) }));
 
   await step(A, "stoğu zaten eksi olan ürün: değişiklik yokken 'Stok Eksiye Düşecek' sorulmaz", () => ikiKez(F.eksi, { bilinenSoru: /Stok Eksiye Düşecek/ }));
 

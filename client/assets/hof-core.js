@@ -1717,6 +1717,16 @@
     return input;
   };
 
+  // 2.5.8 S-258-16: "… alanı boş bırakılamaz" yazısı o kutu dolunca kalkar; yerine yazılan başka neden (sunucununki) sonraki Kaydet'e dek durur.
+  HOF.clearWhenFilled = (input, node) => {
+    const written = node.textContent;
+    const check = () => {
+      if (!String(input.value || "").trim()) return;
+      input.removeEventListener("input", check);
+      if (node.textContent === written) node.textContent = "";
+    };
+    input.addEventListener("input", check);
+  };
   HOF.formModal = ({ title, eyebrow, intro = "", introHtml = "", fields = [], submitLabel = "Kaydet", size = "", onSubmit, extraHtml = "", onClose, onOpen: afterOpen = null }) =>
     HOF.modal({
       title,
@@ -1754,6 +1764,7 @@
           if (missing) {
             const label = missing.closest(".hof-field")?.querySelector("span")?.textContent.replace(/\s*\*\s*$/, "").trim();
             error.textContent = label ? `"${label}" alanı boş bırakılamaz.` : "Lütfen zorunlu alanları doldurun.";
+            HOF.clearWhenFilled(missing, error);
             missing.closest(".hof-field")?.scrollIntoView({ block: "center" });
             missing.focus();
             return;

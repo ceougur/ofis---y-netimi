@@ -622,11 +622,10 @@ try {
     await pencere("Çek Düzenle (tahsile verilmiş)", { ac: cekDuzenle(tahsilde.id), kartlar: kartlar(tahsilde), kutu: { ...ortak, serialNo: "A-105" } });
     await pencere("Çek Düzenle (tahsil edilmiş)", { ac: cekDuzenle(tahsil.id), kartlar: kartlar(tahsil), kutu: { ...ortak, dueDate: "2026-09-08", serialNo: "A-106" } });
     await pencere("Çek Düzenle (karşılıksız)", { ac: cekDuzenle(karsiliksiz.id), kartlar: kartlar(karsiliksiz), kutu: { ...ortak, dueDate: "2026-09-16", serialNo: "A-107" } });
-    // Evrakın sayıldığı kart kapanınca kart, formun "Taksite Say" listesinden (yalnız etkin kartlar) düşer.
+    // S-258-16 = A: evrakın sayıldığı kart kapansa da formun "Taksite Say" listesinde kendi adıyla seçili durur.
     const kalan = (await must("kart", api.get(taksitKarti(kart)))).totals.remaining;
     await must("Kartı Kapat", api.put(taksitKarti(kart), { status: "closed", closeRemaining: kalan }));
-    const kapaliKart = { neden: "kapanmış kart Taksite Say listesinde yok; kayıt değişmiyor", kutu: [/^planId: kutuda "", kayıtta "plan-/] };
-    await pencere("Senet Düzenle (sayıldığı taksit kartı kapalı)", { ac: cekDuzenle(taksitli.id), kartlar: kartlar(taksitli), kutu: { ...ortak, amount: 810.25, dueDate: "2026-11-23", issueDate: "2026-08-21", serialNo: "S-102", accountId: id, planId: kart }, bilinen: [kapaliKart, kapaliKart] });
+    await pencere("Senet Düzenle (sayıldığı taksit kartı kapalı)", { ac: cekDuzenle(taksitli.id), kartlar: kartlar(taksitli), kutu: { ...ortak, amount: 810.25, dueDate: "2026-11-23", issueDate: "2026-08-21", serialNo: "S-102", accountId: id, planId: kart } });
   });
   await adim("cek-verilen", "Verilen çek / senet Düzenle: Çek Hesabı (ikinci hesap), Ödeme Hesabı önerisi, ödenmiş çek, hesabı pasif / işareti kalkmış çek, faturaya bağlı", async () => {
     const id = await cari("Verilen Çek Tedarikçisi", { type: "supplier" });

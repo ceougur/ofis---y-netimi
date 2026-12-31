@@ -302,9 +302,9 @@
           if (direction !== "in" || !account?.id) return;
           try {
             const detail = await HOF.api(`/api/workspace/accounts/${encodeURIComponent(account.id)}`);
-            const active = (detail.plans || []).filter(plan => plan.status === "active");
+            const active = (detail.plans || []).filter(plan => plan.status === "active" || (cheque?.planId && plan.id === cheque.planId));
             if (!active.length) return;
-            planSlot.innerHTML = HOF.fieldHtml({ name: "planId", label: "Taksite Say (isteğe bağlı)", type: "select", value: cheque?.planId || "", options: [{ value: "", label: "Hayır — carinin borcundan düş" }, ...active.map(plan => ({ value: plan.id, label: `${plan.name} · kalan ${money(plan.totals.remaining)}${plan.next ? ` · sıradaki ${HOF.formatDate(plan.next.dueDate)}` : ""}` }))], help: "Seçilen karttaki en eski açık taksitten başlayarak ödenmiş sayılır; çek karşılıksız çıkarsa taksit yeniden açılır." });
+            planSlot.innerHTML = HOF.fieldHtml({ name: "planId", label: "Taksite Say (isteğe bağlı)", type: "select", value: cheque?.planId || "", options: [{ value: "", label: "Hayır — carinin borcundan düş" }, ...active.map(plan => ({ value: plan.id, label: plan.status !== "active" ? `${plan.name} · Kapatılmış Kart` : `${plan.name} · kalan ${money(plan.totals.remaining)}${plan.next ? ` · sıradaki ${HOF.formatDate(plan.next.dueDate)}` : ""}` }))], help: "Seçilen karttaki en eski açık taksitten başlayarak ödenmiş sayılır; çek karşılıksız çıkarsa taksit yeniden açılır." });
             planSlot.hidden = false;
           } catch {
             // taksit kartları okunamazsa seçim gösterilmez
