@@ -1943,18 +1943,16 @@
     installments: { count: form.pay.installments.count, firstDue: firstDueOf(form), everyMonths: form.pay.installments.everyMonths },
   });
   // Kapatılmış kartın kapalı kalma ölçüsü (S-256-4; sunucuda ownPlanToKeep): tarih, müşteri, peşin alınan ve ödeme planı; belgenin tutarı kaydederken ayrıca karşılaştırılır.
-  const cardKeyOf = form => {
-    const { rest, installments } = payBody(form);
-    return JSON.stringify([form.account?.id || "", rest, Number(installments.count) || 0, installments.firstDue, Number(installments.everyMonths) || 1]);
-  };
   const planKeyOf = form => {
-    const { cash, cheques } = payBody(form);
+    const { cash, cheques, rest, installments } = payBody(form);
     const paid = [...cash, ...cheques].reduce((sum, item) => sum + Math.round(amountNum(item.amount) * 100), 0);
-    return JSON.stringify([form.issueDate, cardKeyOf(form), paid]);
+    return JSON.stringify([form.issueDate, form.account?.id || "", rest, Number(installments.count) || 0, installments.firstDue, Number(installments.everyMonths) || 1, paid]);
   };
+  const closedPlanStays = (form, calc) => Boolean(form.modifyPlanClosed) && planStays(form, calc);
   // Tutar sunucudaki gibi TL karşılığıyla: dövizli faturada yalnız kur değişse de kart yeniden kurulur.
   const planStays = (form, calc) => planKeyOf(form) === form.modifyPlanBefore && Math.abs(Number(calc.try.payable) - Number(form.modifyPayable)) < 0.005;
-  const closedPlanStays = (form, calc) => Boolean(form.modifyPlanClosed) && planStays(form, calc);
+  // Kartı yeniden kurduran alanlar: planKeyOf'un tarih ve peşin dışındakileri.
+  const cardKeyOf = form => JSON.stringify(JSON.parse(planKeyOf(form)).slice(1, -1));
   // 2.5.8 (G24; sunucuda touchedCardDelta): açık kart yeniden kurulursa elle verilenler silinir — müşteri, ödeme biçimi ya da taksit alanı değişti; ya da fatura tarihi en erken taksitin ilerisine alındı.
   // Yalnız tutar, peşin ya da not değişince kart durur, cümle çıkmaz.
   const handSetText = (form, calc) => {
