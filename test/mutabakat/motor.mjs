@@ -147,14 +147,14 @@ export function heldCoverRoom(own, totals) {
  * → alacak satırı → çıkar). al: kalan = tutar · karşılık: karşılık += tutar · alacak satırı: önce en eski açık kayıttan düşer, artan cariye; düşümden
  * sonra karşılık > kalan ise aşan kısım 644 (konusu kalmayan) · Değersiz Alacak (hedefli): kendi kaydından düşer, borcu önce karşılıktan (129),
  * kalanı 659 · çıkar: kalan 120'ye döner, karşılık 644'e. Dönüş: { open (128), provision (129 eksi), groundless (644), expense (654), loss (659),
- * records: Map(id → { remaining, provision, closed }) }.
+ * records: Map(id → { remaining, provision, closed }), collected: Map(alacak satırı → kayıtlardan düştüğü tutar) }.
  */
 export function doubtfulModelOf(allEvents, parties) {
   // Aynı gün: al → karşılık → değersiz (hedefli) → tahsilat → çıkar (kâhin dili §4.15; programla aynı — 15.10.2026).
   const ORDER = { take: 0, provision: 1, writeoff: 2, credit: 3, release: 4 };
   const orderOf = e => (e.kind === "credit" && e.target ? ORDER.writeoff : ORDER[e.kind]);
   const state = new Map();
-  const out = { open: 0, provision: 0, groundless: 0, expense: 0, loss: 0, records: state, writeOffOverflow: 0 };
+  const out = { open: 0, provision: 0, groundless: 0, expense: 0, loss: 0, records: state, writeOffOverflow: 0, collected: new Map() };
   for (const party of parties) {
     const events = allEvents.filter(e => e.party === party.id).sort((a, b) => (a.date === b.date ? orderOf(a) - orderOf(b) || a.seq - b.seq : a.date < b.date ? -1 : 1));
     const open = [];
@@ -201,6 +201,7 @@ export function doubtfulModelOf(allEvents, parties) {
           if (s.provision > s.remaining) { out.groundless += s.provision - s.remaining; s.provision = s.remaining; }
           if (s.remaining === 0) { s.closed = true; open.splice(open.indexOf(id), 1); }
         }
+        out.collected.set(e, e.cents - left);
       }
     }
   }
@@ -2596,6 +2597,9 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
         if (over) return expectReject(r, "doubtful-exceeds-balance", `${kind}/aşım`);
         mustOk(r, kind);
         if (!r.data?.record?.id) throw Object.assign(new Error(`${kind}: yanıtta kayıt yok ${r.text}`), { unexpected: true });
+        // S-258-11 = A (2.5.8, kullanıcı): aynı gün şüpheliye almadan ÖNCE girilmiş ödeme şüpheliden düşmez; o ana kadar başka bir şüpheli kayıttan düşmüş ödeme o kaydındır.
+        const { collected } = doubtfulModel();
+        D.events = D.events.filter(e => !(e.kind === "credit" && !e.target && e.party === c.id && e.date === day && !collected.get(e)));
         D.events.push({ kind: "take", party: c.id, date: day, cents: amount, id: r.data.record.id, seq: ++D.seq });
         D.records.set(r.data.record.id, { id: r.data.record.id, party: c.id, date: day, cents: amount, provisions: [], writeOffs: 0, closedDate: "" });
         return;

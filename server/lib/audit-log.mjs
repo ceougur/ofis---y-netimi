@@ -383,6 +383,8 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
     if (type === "company.reset") parts.push(payload.mode === "all" ? "Tümünü Sıfırla" : "Tüm Hareketleri Sil");
     if (type.startsWith("dataset.missing.")) parts.push(`${payload.rows} kayıt`);
     if (payload.title && !type.startsWith("case.")) parts.push(payload.title);
+    // 2.5.8 ET-19: şüpheliye alınırken aynı gün önce girilmiş tahsilata program işaret koyar (lib/bank/doubtful.mjs take).
+    if (type === "doubtful.take" && payload.normalEntries?.length) parts.push(`Aynı gün önce girilen tahsilat (${payload.normalEntries.map(row => moneyText(row.amount)).join(", ")}) Normal Cari Hesaba İşlendi`);
     if (payload.recipient) parts.push(`Alıcı: ${payload.recipient}`);
     if (payload.key && type.startsWith("settings.")) parts.push(payload.key);
     if (type.startsWith("system.backup") && !String(event.entityId).startsWith("backup")) parts.push(String(event.entityId || ""));

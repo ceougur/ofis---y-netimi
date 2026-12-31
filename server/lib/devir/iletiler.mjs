@@ -311,7 +311,8 @@ const DEVIR_UYGULAMA_NEDENLERI = Object.freeze({
   // alt hesap / cari, beklenen ve bulunan (en çok ilk 3 fark); (2) Ne Yapmalı — canlı dosyada da Mutabakat kırmızıysa o maddeyi düzeltme + Mutabakat Testi'ni çalıştırma; canlı yeşilse bunun
   // bir program hatası olduğu açıkça (destek tek çıkış, nedeniyle); ölçülemediyse Mutabakat adımı kalır (ders 4). Değişmezlerin hesabı DEĞİŞMEZ — yalnız ileti.
   // secenek (2.5.7 A37): Sadece Bakiyeyi Aktar seçiliyken veride düzeltilecek kayıt görünmüyorsa öbür seçim önerilir; açılış iki seçimde ayrı kurulur, açık kalemler ikisinde de geçer.
-  degismez: ({ adlar = [], farklar = [], canliKirmizi = null, secenek = "" } = {}) => {
+  // bagliPara (2.5.8 ET-55, S-258-41 = B; devir-worker.mjs bagliParalar): canlı yeşilken farkı doğuran seçili Kapatılacak Fatura'lar — neden ve çare onlarla yazılır (program hatası denmez).
+  degismez: ({ adlar = [], farklar = [], canliKirmizi = null, secenek = "", bagliPara = [] } = {}) => {
     const shown = farklar.slice(0, 3);
     const live = Array.isArray(canliKirmizi);
     const liveRed = live && canliKirmizi.length > 0;
@@ -322,6 +323,25 @@ const DEVIR_UYGULAMA_NEDENLERI = Object.freeze({
     const liveList = liveRed ? listText(canliKirmizi.length > 3 ? [...liveNames, `${countText(canliKirmizi.length - 3)} madde daha`] : liveNames) : "";
     const obur = secenek === "sadece-bakiye" ? ["Seçenekler adımında Cari Bakiye Tipi'ni “Borç ve Alacakları Aktar” yapıp devri yeniden deneyin (açık faturalar, taksitler ve borçlar iki seçimde de yeni yıla geçer)"] : [];
     const base = "Denetimden geçmeyen devir arşivin ve yeni yılın bakiyelerini bozardı; devir uygulanmadı";
+    if (live && !liveRed && bagliPara.length) {
+      const ilk = bagliPara.slice(0, 5);
+      const tek = bagliPara.length === 1;
+      const kayit = row => `“${row.cari}” carisinin ${dayText(row.tarih)} tarihli ${tlText(row.tutarMinor)} tutarındaki ${{ cheque: "çeki", note: "senedi" }[row.tur] || "tahsilatı"}${row.no ? ` (${row.tur === "in" ? "Makbuz" : "Evrak No"} ${row.no}${row.faturaNo ? `, Fatura ${row.faturaNo}` : ""})` : row.faturaNo ? ` (Fatura ${row.faturaNo})` : ""}`;
+      const liste = listText([...ilk.map(kayit), ...(bagliPara.length > ilk.length ? [`${countText(bagliPara.length - ilk.length)} kayıt daha`] : [])]);
+      return {
+        baslik: "Devir Denetimi Tutmadı",
+        neOldu: `Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi${what}${diffs}`,
+        neden: `${base}. Şüpheli alacağı olan caride ${liste} geçen yılın bir faturasına bağlı. Fatura taksit kartına alındığı ya da kapandığı için ${tek ? "bu para" : "bu paralar"} bugün şüpheli alacaktan düşmüyor; devirden sonra fatura arşivde kalır ve ${tek ? "para" : "paralar"} şüpheli alacaktan düşerdi`,
+        neYapmali: [
+          `${tek ? "Bu kaydı" : "Bu kayıtları sırayla"} Düzenle ile açın (tahsilat cari kartında, çek ve senet Çek / Senet penceresinde), Kapatılacak Fatura'yı “Otomatik” yapıp kaydedin; ${tek ? "para" : "paralar"} o zaman carinin şüpheli alacağından düşer`,
+          "Ön Denetim adımında Yeniden Denetle'ye basıp devri yeniden deneyin",
+          ...obur,
+          "Yine durursa Devir Raporu'nu (PDF) indirip destek ekibine iletin",
+        ],
+        nereye: DEVIR_TARGETS.cari,
+        guvence: KOPYA_GUVENCE,
+      };
+    }
     return {
       baslik: "Devir Denetimi Tutmadı",
       neOldu: `Devrin hazırladığı arşiv ve yeni yıl kopyaları son denetimden geçmedi${what}${diffs}`,

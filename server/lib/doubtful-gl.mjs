@@ -95,11 +95,13 @@ const by = (a, b) => {
   return a.tie < b.tie ? -1 : a.tie > b.tie ? 1 : 0;
 };
 const fresh = record => {
-  // 2.5.2 D4a TUR 5 (İş 2 — 2b): devirle gelen kayıt yeni yılda K'deki açık tutarıyla (devir_open_minor) başlar; alınan tutar ile açık tutarın farkı ≤K'de düşen kısımdır (tahsilat ve
-  // Değersiz birlikte — ayrımı arşivde; d4a5-tasarim.md 'Kısa tasarım / 2b').
+  // 2.5.2 D4a TUR 5 (İş 2 — 2b): devirle gelen kayıt yeni yılda K'deki açık tutarıyla (devir_open_minor) başlar; alınan tutar ile açık tutarın farkı ≤K'de düşen kısımdır.
+  // 2.5.8 ET-01 (S-258-13 = A): o kısmın Değersiz payı yükleyiciden gelir (devirWrittenOffMinor — lib/bank/doubtful.mjs addPastWriteOffs); bilinmiyorsa hepsi tahsilat görünür (eskisi gibi).
   const open = devirOpenOf(record);
   const remaining = open === null ? record.amountMinor : open;
-  return { taken: record.amountMinor, collected: Math.max(0, record.amountMinor - remaining), writtenOff: 0, released: 0, remaining, provision: 0, provisionAdded: 0, provisionReleased: 0, provisionUsed: 0, lost: 0, closedOn: "", lastCreditDate: "", collectedSameDay: 0, collectedOnCloseDay: 0 };
+  const closed = Math.max(0, record.amountMinor - remaining);
+  const writtenOff = open === null ? 0 : Number(record.devirWrittenOffMinor) || 0;
+  return { taken: record.amountMinor, collected: closed - writtenOff, writtenOff, released: 0, remaining, provision: 0, provisionAdded: 0, provisionReleased: 0, provisionUsed: 0, lost: 0, closedOn: "", lastCreditDate: "", collectedSameDay: 0, collectedOnCloseDay: 0 };
 };
 
 /**

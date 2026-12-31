@@ -15,7 +15,7 @@ import { bootVersion, tagsAvailable } from "./guvenilirlik/surumler.mjs";
 import { removeTestDir } from "./helpers.mjs";
 import { __devirUygulamaTest } from "../server/routes/devir.mjs";
 import {
-  DEVIR_GUNU, OCAK, SON_GUN, SUBAT, borcKarti, borcYaz, cek, dagit, devret, fatura, faturaya, gorunum, iade, karsiliksiz, kart, kartiKapat, karttan, kos, once, ozet, parcaliFatura, sorgu, supheli, supheliyiCoz, tahsilat, taksitIadesi, taksite, taksitliFatura,
+  DEVIR_GUNU, OCAK, SON_GUN, SUBAT, alis, borcKarti, borcYaz, cek, dagit, devret, elle, fatura, faturaya, g, gorunum, iade, karsiliksiz, kart, kartiKapat, karttan, kos, once, ozet, parcaliFatura, sorgu, supheli, supheliyiCoz, tahsilat, taksitIadesi, taksite, taksitliFatura,
 } from "./fixtures/ikiz-255-ortak.mjs";
 
 const P01 = [kart("01.12", 3, 300, "01.02"), taksite("10.12", 0, 3, 300)];
@@ -146,10 +146,38 @@ describe("2.5.5 para-1 — (P23) bütün listeler aynı gecikmişi gösterir", (
 
 describe("2.5.5 para-1 — geçmişin dosyası", () => {
   const P1 = { P01: { adim: P01 } };
-  it("(P26) 'Yalnız Bakiye' devrinde geçmiş yazılmaz", async () => {
-    const r = await kos({ devirli: true, hucreler: P1, option: "sadece-bakiye", raporlu: false, sonra: async ({ dosya }) => sorgu(dosya, "SELECT COUNT(*) AS n FROM devir_history")[0].n });
-    assert.equal(r.ek, 0);
-    assert.deepEqual([r[OCAK].P01.bakiye, r[SUBAT].P01.bakiye], [60_000, 60_000]);
+  // 2.5.8 ET-07 (S-258-13 = A): önceden "Yalnız Bakiye devrinde geçmiş yazılmaz" denetleniyordu; taksit kartının kapanışı o seçenekte yanlış görünüyordu.
+  it("(P26) Sadece Bakiyeyi Aktar: geçmiş yazılır; taksit kartı ve Gecikmiş öbür seçenekle ve devredilmemiş ikizle aynı", async () => {
+    const alacakYaz = (gun, tutar) => elle(gun, (p, o) => p.kayit(o.C, "credit", tutar, g(gun)));
+    // Taksite sayılan çek (Karttan, Çek / Senet).
+    const cekTaksite = (gun, no, tutar, vade) => elle(gun, async (p, o) => {
+      const { items } = await p.ok("kart", p.api.get(p.w(`plans/${o.k[0]}`)));
+      o.c = [(await p.ok("çek", p.api.post(p.w("cheques"), { direction: "in", instrument: "cheque", accountId: o.C, planId: o.k[0], itemId: items[no - 1].id, amount: String(tutar), issueDate: g(gun), dueDate: g(vade), serialNo: "1", bank: "Ziraat" }))).id];
+    });
+    const KART = kart("02.11", 3, 200, "01.12");
+    // beklenen: 20.02'de [bakiye, kartın Kalan'ı, Tahsil Edilen, taksitlerin kalanı]
+    const hucreler = {
+      CEK: { adim: [KART, cekTaksite("05.11", 1, 200, "08.01"), karsiliksiz("10.01", 0)], beklenen: [600, 600, 0, "200,200,200"] },
+      ALACAK: { adim: [KART, alacakYaz("20.11", 200)], beklenen: [400, 400, 0, "0,200,200"] },
+      ALIS: { adim: [KART, alis("20.11", 200)], beklenen: [400, 400, 0, "0,200,200"] },
+      IKINCI: { adim: [KART, taksite("05.12", 0, 2, 200), tahsilat("12.01", 100)], beklenen: [300, 300, 300, "100,0,200"] },
+      BAGSIZ: { adim: [KART, tahsilat("05.12", 300), tahsilat("12.01", 100)], beklenen: [200, 200, 400, "0,0,200"] },
+    };
+    const sonra = async ({ p, O, dosya }) => ({
+      gecmis: sorgu(dosya, "SELECT COUNT(*) AS n FROM devir_history")[0].n,
+      kart: Object.fromEntries(await Promise.all(Object.entries(O).map(async ([no, o]) => [no, (await p.ok("kart", p.api.get(p.w(`plans/${o.k[0]}`)))).totals]))),
+    });
+    const dosyalar = {};
+    for (const [ad, secim] of Object.entries({ ikiz: { devirli: false }, "Borç ve Alacakları Aktar": { devirli: true }, "Sadece Bakiyeyi Aktar": { devirli: true, option: "sadece-bakiye" } })) dosyalar[ad] = await kos({ hucreler, sonra, ...secim });
+    for (const [ad, r] of Object.entries(dosyalar)) {
+      assert.equal(r.ek.gecmis, ad === "ikiz" ? 0 : 5, `${ad}: geçmiş satırı`);
+      for (const [no, h] of Object.entries(hucreler)) {
+        const okunan = r[SUBAT][no];
+        const { remaining, paid } = r.ek.kart[no];
+        assert.deepEqual([okunan.bakiye / 100, remaining, paid, ozet({ gecikmis: 0, kartlar: okunan.kartlar }).slice(4)], h.beklenen, `${ad} ${no}`);
+        for (const gun of [OCAK, SUBAT]) assert.deepEqual([r[gun][no].gecikmis, r[gun][no]["alacak-yaslandirma"]], [dosyalar.ikiz[gun][no].gecikmis, dosyalar.ikiz[gun][no]["alacak-yaslandirma"]], `${ad} ${no} ${gun}: Gecikmiş ve Alacak Yaşlandırma = ikiz`);
+      }
+    }
   });
   it("(P29) Devri Yenile iki kez: sayılar aynı, cari başına TEK satır, satır yeni çalışmanın", async () => {
     const satirlar = dosya => sorgu(dosya, "SELECT account_id AS id, year, run_id AS run FROM devir_history ORDER BY account_id");

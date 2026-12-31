@@ -43,7 +43,7 @@ const summarize = found =>
     ? { version: found.version, notes: found.manifest.notes, releasedAt: found.manifest.releasedAt, size: found.manifest.package.size, channel: found.manifest.channel, releaseUrl: found.releaseUrl || null }
     : null;
 
-export function createUpdateOrchestrator({ updater, controller, appsDir, runningVersion, runningDir = null, log, retryDelays = [60_000, 180_000, 600_000, 1_200_000], trialTimeoutMs = 90_000, periodicCheckMs = PERIODIC_CHECK_MS, periodicJitterMs = PERIODIC_JITTER_MS, deferRecheckMs = DEFER_RECHECK_MS, startupCheckMs = STARTUP_CHECK_MS, quietTime = isQuietTime, random = Math.random, applyDelayMs = 400 }) {
+export function createUpdateOrchestrator({ updater, controller, appsDir, runningVersion, runningDir = null, log, retryDelays = [60_000, 180_000, 600_000, 1_200_000], trialTimeoutMs = 90_000, periodicCheckMs = PERIODIC_CHECK_MS, periodicJitterMs = PERIODIC_JITTER_MS, deferRecheckMs = DEFER_RECHECK_MS, startupCheckMs = STARTUP_CHECK_MS, quietTime = isQuietTime, random = Math.random, applyDelayMs = 400, waitingSwap = () => "" }) {
   const status = { state: "idle", progress: null, lastFound: null, lastFoundAt: 0, lastResult: null, incompatible: null, lastError: null, skipped: [] };
   const aborter = new AbortController();
   let job = null;
@@ -65,8 +65,17 @@ export function createUpdateOrchestrator({ updater, controller, appsDir, running
   const held = () => {
     const at = Date.now();
     for (const [key, until] of holds) if (until <= at) holds.delete(key);
-    return holds.size > 0;
+    return holds.size > 0 || swapWaits();
   };
+  // 2.5.8 ET-56 (S-258-13 = A): ilk şirketin hazırlanmış yıl sonu devri (ya da geri yüklemesi) ancak program açılırken, hazırlayan sürümle uygulanır; önce yeni sürüm kurulursa uygulanmaz ve kullanıcı
+  // devri baştan yapar. İşaret (waitingSwap: dosyanın kimliği, yoksa "") dururken güncelleme kurulmaz. Uygulama bir kez açılmayı denediyse aynı işaret artık bekletmez (silinemeyen dosya ya da açılamayan
+  // sürüm güncellemeyi sonsuza dek durdurmasın).
+  let triedSwap = "";
+  const swapWaits = () => {
+    const id = waitingSwap();
+    return Boolean(id) && id !== triedSwap;
+  };
+  const heldText = () => (holds.size ? "Bir şirkette yıl sonu devri sürüyor; güncelleme devir bitince" : "İlk şirketin hazırlanan yıl sonu devri ya da geri yüklemesi programın yeniden açılmasını bekliyor; güncelleme o uygulandıktan sonra");
   // Bulunan sürüm çalışan uygulamadan gerçekten yeni mi? (Servis yöneticisi yeniden başlamadan sürüm değişmiş olabilir.)
   const newer = found => Boolean(found?.version) && compareVersions(found.version, controller.appVersion()) > 0;
 
@@ -295,8 +304,8 @@ export function createUpdateOrchestrator({ updater, controller, appsDir, running
         await controller.waitReady?.(30_000);
         // 2.5.0 D2: indirme sürerken bir şirket bakım kipine (devir) girdiyse eski sürüm durdurulmaz — kurulum burada bırakılır (periyodik denetim yeniden bulur).
         if (held()) {
-          status.lastResult = { outcome: "held", version, reason: "Bir şirkette yıl sonu devri sürüyor; güncelleme devir bitince kurulacak.", at: now() };
-          log.info(`${version} sürümü kurulmadı: bir şirkette bakım (yıl sonu devri) sürüyor; devir bitince yeniden denenecek.`);
+          status.lastResult = { outcome: "held", version, reason: `${heldText()} kurulacak.`, at: now() };
+          log.info(`${version} sürümü şimdi kurulmadı. ${heldText()} yeniden denenecek.`);
           return;
         }
         status.state = "switching";
@@ -358,8 +367,15 @@ export function createUpdateOrchestrator({ updater, controller, appsDir, running
       controller.setPhase("updating", `${current.version} sürümü doğrulanıyor`);
       await trial({ version: current.version, previous: current.previous, backup: current.backup, schemaBefore: current.schemaBefore, companies: current.companies });
     } else {
-      checkedAtStartup = await installPreparedAtStartup();
+      const swap = waitingSwap();
+      if (swap) log.info("İlk şirketin yıl sonu devri ya da geri yüklemesi uygulanacak; hazır güncelleme varsa ondan sonra kurulur.");
+      else checkedAtStartup = await installPreparedAtStartup();
       if (!controller.isRunning() && !stopped) await controller.start();
+      if (swap) {
+        // Büyük dosyada uygulama uzun sürebilir; hazır olmadan denetim başlarsa kurulum uygulamayı yarıda kapatırdı.
+        await controller.waitReady?.(trialTimeoutMs);
+        triedSwap = swap;
+      }
     }
     // "Kendiliğinden kur" kapalıyken de açılışta denetlenir (2.1.0); kapalıysa bulunan sürüm yalnız "hazır" görünür.
     if (!stopped && !checkedAtStartup) runCheck({ auto: true }).catch(error => log.error("Güncelleme denetimi hatası", error));
@@ -444,7 +460,7 @@ export function createUpdateOrchestrator({ updater, controller, appsDir, running
     }
     if (action === "apply") {
       if (job) throw new UpdateError("Bir güncelleme zaten sürüyor.", "BUSY");
-      if (held()) throw new UpdateError("Bir şirkette yıl sonu devri sürüyor; güncelleme devir bitince kurulabilir.", "MAINTENANCE");
+      if (held()) throw new UpdateError(`${heldText()} kurulabilir.${holds.size ? "" : " Programı kapatıp açın, sonra yeniden deneyin."}`, "MAINTENANCE");
       if (payload.retryFailed) {
         // Yönetici daha önce kurulamayan sürümü yeniden denemek istedi.
         for (const version of Object.keys(updater.state().failed)) updater.clearFailure(version);
