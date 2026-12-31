@@ -39,6 +39,7 @@ Makine 4 çekirdek: saat kullanıcının kararıdır, hepsi 10.00'da başlar; y�
 
 ## 2c. Sonraki dalgalar (şartı dolan başlar; metinler hazır)
 Her birinin tabanı, şartındaki paketler çalışma dalına BİRLEŞMİŞ ve CI'si okunmuş commit'tir. Aynı satırdakiler aynı anda koşabilir; yer, makinenin yüküne göre açılır.
+Kullanıcı (31.12.2026 18.25, AYNEN): "yeni kod dalgası başlatacaksan saat 19 dan sonra  başlat" → 31.12.2026 19.00'dan önce yeni kod ajanı başlatılmaz.
 
 | Sıra | Ad | Görev metni | Şart (birleşmiş) |
 |---|---|---|---|
