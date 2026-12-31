@@ -1,17 +1,22 @@
 // 2.5.8 ET-35 ve ET-26 (S-258-15 = A): eskiyen KDV mahsubunu Bilanço ve sonraki ayın mahsup ön izlemesi de söyler; hiçbiri durdurmaz, hiçbir sayı değişmez.
 //   ET-35: Devri Yenile Aralık'ın KDV'sini değiştirir → Ocak fişinin devredeni eskir. Bilanço'nun "KDV Mahsubu Güncel Değil" nedeninde ay, eski ve yeni devreden.
 //   ET-26: önceki ayın mahsubu güncel değilken sonraki ayın KDV Mahsup Fişi penceresi uyarır; cümle KDV Özeti'nin notuyla aynı (S-M1-3 = C).
+//   S-258-67 (6) = A: eskiyen mahsup yenilenmeden İKİNCİ yıl devredilmez — devir durur, nedenini yazar; mahsup yenilenince geçer ve 2028 doğru açılır.
 // NASIL BOZULUR? devreden arttı / azaldı · mahsup yenilendi · fiş geri alındı · azalan İndirilecek KDV (S4: sonraki mahsupta düşer, eskimez) · arada mahsuplu ay · aynı gün iptal · zincirin sonraki ayı.
 // HANGİ YANLIŞ KOD GEÇERDİ? Yalnız artışı arayan → "azaldı" · devrin 01.01 günlü açılışını Ocak'ın devredeni saymayan → Yenile'den ÖNCE de neden çıkar · geri alınmış fişi sayan → "yenilendi" ·
 //   her farkı eskimiş sayan → S4 hücresi · yalnız bir önceki aya bakan → Ekim · ön izlemeyi durduran → "durdurmaz".
+//   Devirde: farkı sonraki mahsupta kullanılmış ayı da durduran → "Şubat kullandı" · son mahsuba yalnız "190 ≥ 0" diye bakan → "azaldı, Şubat mahsuplu" · mahsubu doğru olanı durduran → bütün "sonra" adımları.
 // Sayılar elle: Aralık satış KDV 200, alış 1.000 + 320 → devreden 1.120; Ocak satış KDV 3.000 → ödenecek 1.880.
 import assert from "node:assert/strict";
 import { after, describe, it } from "node:test";
 import { boot } from "./banka-210-ortak.mjs";
+import { previewOf } from "./fixtures/devir-d4b1-ortak.mjs";
 import { at } from "./fixtures/devir-d4b2-ortak.mjs";
 import { bitir, yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
 import { devret } from "./fixtures/ikiz-255-ortak.mjs";
 import { islemler, saat } from "./fixtures/para-254-ortak.mjs";
+import { iletiDenetimi } from "../server/lib/devir/iletiler.mjs";
+import * as devreden from "../server/lib/vat-carry.mjs";
 
 const NOT = "mahsup fişi güncel değil — mahsubu geri alıp yeniden mahsup edin";
 const acik = [];
@@ -160,5 +165,100 @@ describe("ET-26 — önceki ayın mahsubu güncel değilken sonraki ayın ön iz
     assert.deepEqual(await o.uyari("2026-12"), [`Ekim 2026 (${NOT}).`]);
     await o.alis("2026-11-20", 70);
     assert.deepEqual(await o.uyari("2026-12"), [`Ekim 2026, Kasım 2026 (${NOT}).`]);
+  });
+});
+
+describe("S-258-67 (6) — eskiyen Ocak mahsubuyla ikinci yıl devri", () => {
+  const ARTTI = { devreden: "1.440,00 TL oldu (320,00 TL arttı)", degistir: (o, q) => o.alis("2026-12-20", 320, q) };
+  const AZALDI = { devreden: "800,00 TL oldu (320,00 TL azaldı)", degistir: (o, q, id) => o.iptal(id, q) };
+  /** 2026 devredilir, Ocak mahsup edilir (devreden 1.120), Devri Yenile Aralık'ı değiştirir. */
+  const eskit = async yon => {
+    const o = await ofis("2026-12-10");
+    const { side, company } = o;
+    await o.satis("2026-12-05", 200);
+    await o.alis("2026-12-06", 1000);
+    const id = await o.alis("2026-12-07", 320);
+    o.s.gun("2027-01-05");
+    const aralik = await o.mahsup("2026-12");
+    await devret(side.api, company);
+    o.s.gun("2027-01-15");
+    await o.satis("2027-01-15", 3000);
+    o.s.gun("2027-02-03");
+    await o.mahsup("2027-01");
+    o.s.gun("2027-02-05");
+    const job = await yenileBaslat(side.api, company);
+    const oturum = url => `${at(url, company)}&hofArchive=2026&yenile=${job.id}`;
+    const q = islemler(side.api, company, oturum);
+    await q.ok("Aralık mahsubunu geri al", side.api.post(q.w(`tax/vat-offset/${aralik.id}/reverse`), {}));
+    await q.ok("kilit", side.api.put(oturum("/api/admin/period-lock"), { lockedUntil: "2026-11-30", force: true }));
+    await yon.degistir(o, q, id);
+    await o.mahsup("2026-12", q);
+    assert.equal((await bitir(side.api, job)).state, "done");
+    return o;
+  };
+  const subat = async (o, kdv) => {
+    o.s.gun("2027-02-10");
+    await o.satis("2027-02-10", kdv);
+    o.s.gun("2027-03-02");
+    return o.mahsup("2027-02");
+  };
+  const durduran = async o => {
+    o.s.gun("2028-01-05");
+    const job = await previewOf(o.side.api, { company: o.company, cutoff: "2027-12-31" });
+    assert.equal(job.state, "done", JSON.stringify(job.error));
+    return job.result.onDenetim.durdurur;
+  };
+  const devredilir = async (o, beklenen) => {
+    await devret(o.side.api, o.company, "2027-12-31");
+    assert.deepEqual(await o.hesaplar(), beklenen, "2028 açılışı: 190, 360");
+  };
+
+  for (const [ad, yon, eski, yeni] of [["arttı", ARTTI, [32000, -188000], [0, -156000]], ["azaldı", AZALDI, [-32000, -188000], [0, -220000]]]) {
+    it(`${ad}: devir durur, nedenini yazar; mahsup yenilenince geçer`, async () => {
+      const o = await eskit(yon);
+      const [neden, ...baska] = await durduran(o);
+      assert.deepEqual([neden?.kod, neden?.baslik, baska.map(row => row.kod)], ["kdv-mahsup-sonrasi-degisti", "Mahsuptan Sonra Değişen KDV Ayı Var", []]);
+      assert.equal(neden.neOldu, `Ocak 2027 KDV mahsubundan sonra bu aya gelen devreden KDV değişti (ör. 2026 yılının son mahsubu Devri Yenile'de yeniden yapıldı): Devreden KDV 1.120,00 TL iken ${yon.devreden}.`);
+      assert.equal(neden.neden, "Mahsup eski devredenle kaldığı için ödenecek ve devreden KDV yeni yıla yanlış geçer, bu yüzden devir duruyor.");
+      assert.deepEqual(neden.neYapmali.slice(0, -1), ["Raporlar › Tüm Raporlar › KDV Özeti (Beyanname Hazırlığı) › KDV Mahsup Fişi Oluştur penceresinin mahsup listesinde Ocak 2027 satırında Geri Al'ı seçin.", "Ocak 2027'yi yeniden mahsup edin."]);
+      assert.deepEqual(iletiDenetimi(neden), [], "iç kod / İngilizce yok");
+      const basla = await o.side.api.post("/api/admin/devir/uygula", { company: o.company, cutoff: "2027-12-31", option: "borc-alacak", previewId: (await previewOf(o.side.api, { company: o.company, cutoff: "2027-12-31" })).id });
+      assert.equal(basla.status, 409);
+      assert.deepEqual(await o.hesaplar(), eski, "devir yapılmadı");
+
+      await o.geriAl("2027-01");
+      await o.mahsup("2027-01");
+      assert.deepEqual(await durduran(o), []);
+      await devredilir(o, yeni);
+    });
+  }
+
+  it("arttı, farkı Şubat mahsubu kullandı: yeni yıla yanlış sayı geçmez, devir durmaz", async () => {
+    const o = await eskit(ARTTI);
+    const fis = await subat(o, 500);
+    assert.deepEqual([fis.carryInMinor, fis.payableMinor], [32000, 18000]);
+    assert.deepEqual(await durduran(o), []);
+    await devredilir(o, [0, -206000]); // Ocak yenilenseydi de: 1.560 + 500
+  });
+
+  it("azaldı, Şubat da mahsuplu: devir durur; önce Şubat'ın, sonra Ocak'ın mahsubu geri alınır", async () => {
+    const o = await eskit(AZALDI);
+    assert.equal((await subat(o, 500)).carryInMinor, 0);
+    const [neden, ...baska] = await durduran(o);
+    assert.deepEqual(baska, []);
+    assert.match(neden.neOldu, /^Ocak 2027 KDV mahsubundan sonra .*800,00 TL oldu \(320,00 TL azaldı\)\.$/);
+    assert.match(neden.neYapmali[0], /^Sonraki ayın mahsubu yapılmış \(Şubat 2027\); .*önce bu mahsubu geri alın\.$/);
+    assert.equal(neden.neYapmali[2], "Ocak 2027'yi ve Şubat 2027'yi en eskiden başlayarak sırayla yeniden mahsup edin.");
+    for (const ay of ["2027-02", "2027-01"]) await o.geriAl(ay);
+    for (const ay of ["2027-01", "2027-02"]) await o.mahsup(ay);
+    await devredilir(o, [0, -270000]); // 2.200 + 500
+  });
+
+  it("ölçü: giderilemeyen fark durdurmaz; birden çok fark varsa kapanmayanın ilk ayı", () => {
+    const defter = satirlar => satirlar.map(([date, minor], i) => ({ id: `v${i}`, date, lines: [{ account: "190", debit: Math.max(0, minor), credit: Math.max(0, -minor) }] }));
+    const ilk = (fisler, satirlar) => devreden.vatPendingCarry(devreden.vatOffsetCarries(fisler.map(([month, carryInMinor]) => ({ month, carryInMinor })), defter(satirlar)))?.month;
+    assert.equal(ilk([["2027-01", 0], ["2027-02", 0]], [["2026-12-31", -50]]), undefined, "elle yazılmış 190 alacağı: yeniden mahsup kapatmaz");
+    assert.equal(ilk([["2027-01", 0], ["2027-02", 500], ["2027-03", 0]], [["2026-12-31", 500], ["2027-02-28", -500]]), undefined, "geç girilen devreden Şubat'ta kullanıldı");
+    assert.equal(ilk([["2027-01", 0], ["2027-02", 500], ["2027-03", 0], ["2027-04", 0]], [["2026-12-31", 500], ["2027-02-28", -500], ["2027-02-10", 70]]), "2027-03", "Ocak kapandı; Mart'ın 70'i kapanmadı");
   });
 });

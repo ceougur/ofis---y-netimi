@@ -232,6 +232,37 @@ function residueOfYear(sorted, year) {
   return open.filter(cell => yearOf(cell.period) >= closing).reduce((sum, cell) => sum + cell.minor, kept);
 }
 
+/**
+ * Etkin mahsupların kullandığı devreden (before) ile ay başına kadarki bugünkü 190 (balance; eksi olabilir) — KDV Mahsup Fişi ön izlemesinin kuralı (routes/tax.mjs figureTable; devrin vergi
+ * açılışı kesim gününde sayılır). Fiş kesildikten sonra 190 Devri Yenile ile (geçen yılın son mahsubu başka devredenle yeniden yapılır) ya da elle yazılmış fişle değişir.
+ */
+export function vatOffsetCarries(offsets, entries) {
+  const moves = [];
+  for (const entry of entries) {
+    for (const line of entry.lines || []) {
+      if (line.account === "190") moves.push([String(entry.id).startsWith("voucher-open:devir-vat:") ? dayBefore(entry.date) : entry.date, (Number(line.debit) || 0) - (Number(line.credit) || 0)]);
+    }
+  }
+  return [...offsets].sort((a, b) => (a.month < b.month ? -1 : a.month > b.month ? 1 : 0)).map(row => {
+    const balance = moves.reduce((sum, [date, minor]) => (date < `${row.month}-01` ? sum + minor : sum), 0);
+    return { month: row.month, before: Number(row.carryInMinor) || 0, balance, now: Math.max(0, balance) };
+  });
+}
+/**
+ * 2.5.8 S-258-67 (6): devredeni değişmiş, farkı yılın SON mahsubuna kadar hiçbir mahsupta kullanılmamış fiş — yeniden yapılacak ilk mahsup; yoksa undefined. Fark sonraki bir mahsubun
+ * devredenine girdiyse (o ay 190'ı olduğu gibi kullandıysa) yeni yıla yanlış sayı geçmez.
+ */
+export function vatPendingCarry(rows) {
+  let start = rows.length;
+  while (start > 0 && rows[start - 1].balance !== rows[start - 1].before) start -= 1;
+  return rows.slice(start).find(row => row.now !== row.before);
+}
+export function dayBefore(day) {
+  const date = new Date(`${day}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() - 1);
+  return date.toISOString().slice(0, 10);
+}
+
 export function monthLastDay(ym) {
   return new Date(Date.UTC(Number(String(ym).slice(0, 4)), Number(String(ym).slice(5, 7)), 0)).toISOString().slice(0, 10);
 }
