@@ -38,6 +38,15 @@ Planlar: `…/isler/kart-ekran/plan.md` (9) · `…/isler/kart-ek/plan.md` (ET-1
 9. **21** (S-258-7; S-258-5'in biçimi): taksitte pazarlık indirimi. Borç sırasının girdisine dokunur; faturalı kartta fatura tarafını ET-59 çözer.
 10. **ET-15** (S-258-30; plan `…/isler/sinirlar/plan.md` 13/2-p3.182): 2.5.6'nın fazla küçülttüğü kartların listesi; hiçbir rakam kendiliğinden değişmez.
 
+## PARÇA C'YE BAŞLARKEN (ana oturum, 31.12.2026; Parça B bitti)
+- Taban ortak ağaçtır: Parça B, S-258-66 (kartın hangi borcun olduğu belli değilse hesap 2.5.7'deki gibi) ve ET-59 (taksitli faturada Alacak Yaz faturanın açığından da düşer) içindedir. Kart rakamını değiştiren TEK iş ET-17'dir; başka satır değişirse bulgudur, düzeltmeyin, yazın.
+- Plan: `…/isler/kart-ek/plan.md` "ET-17" (BUGÜN tablosu, neden, dayanak kararlar, etkilenen yerler). Oradaki satır numaraları kaydı; yer işlev adıyla aranır (`prepay` kırpması, `trimmed`).
+- KAPSAM: yalnız Mevcut Borç kartının içindeki faturaya ya da borca yapılan Mahsup Et. Taksitli faturanın kendi kartında Mahsup Et kapalıdır (409), öyle kalır. Taksit indiriminin (İndirim) yeri kullanıcının seçtiği yerdir (eşit ya da son taksit), değişmez.
+- ELLE TABLO: 900 satış, taksitler 200 / 300 / 400 (1 Aralık, 1 Ocak, 1 Şubat), aynı kişiden 250'lik alış. Dört yol (düğmesiz, Mahsup Et, 250 tahsilat, 250 Alacak Yaz) × üç gün (5 Aralık, 5 Ocak, 5 Şubat): dördü de 0 / 250 / 400 kalan ve Gecikmiş 0 / 250 / 650. Devredilmiş dosyada, Aralık'ta ve Ocak'ta yapılmış Mahsup Et'le ayrıca.
+- KOMŞULAR: `kart-iki-kismen-258`, `taksit-indirim-258`, `kart-geri-yukleme-258`, `borc-geri-yukle-iade-258`, `taksitli-fatura-alacak-yaz-258`, `devir-kta-is9-mahsup`, `devir-mahsup-aday-258`, `kapama-ks7-245`, bütün mutabakat testleri. Rastgele ikiz (ders 64) karışımına `alis,mahsup` girer; düzelen ve BOZULAN yazılır, bozulan 0.
+- Kâhin kodu görmeyen ayrı ajanla bakılır; siz modele dokunmazsınız. Değişecek kâhin satırlarını raporda örnekle yazın.
+- S-258-62 ve 64 (iade yalnız kendi işinin kartını küçültsün; karttan alınan paranın iadesi) ana oturumda yazılacak; aynı yere dokunursanız raporda söyleyin.
+
 ## PARÇA C (B birleştikten sonra, ayrı tur) — **ET-17** (S-258-9): Mahsup Et ilk taksitten düşsün
 Para kuralı, kâhin bakımı ister. Önce elle beklenen tablo (dört yol × üç gün; eşit olmayan taksit, 250'lik alış), devredilmiş ve eski mahsuplu dosyadaki etkisi okunur; tutmazsa DÖNGÜ FRENİ.
 ET-06 bu ajanda DEĞİL: DEVİR'in ikinci parçasında (kök neden kilit + devir, `routes/invoices.mjs` ve `lib/devir/history.mjs`).
