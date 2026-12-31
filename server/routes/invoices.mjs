@@ -33,7 +33,7 @@ import { CURRENCIES, DEFAULT_SERIES, EXEMPTIONS, EXPENSES, INVOICE_KINDS, Invoic
 import { PAY_STATES, settleInvoices } from "../lib/invoice-settle.mjs";
 import { CLOSER_MODES, bondLockOf, buildObligations, devirSideOf, doubtfulHoldings, lockChainOf } from "../lib/obligation-queue.mjs";
 import { cardShareKey, invoiceItemKey, invoiceShareKey } from "../lib/devir/doubtful-piece.mjs";
-import { hasHistory, isSummaryRow, sourceOf } from "../lib/devir/history.mjs";
+import { hasHistory, isSummaryRow, pastCardHeld, pastCoverKept, pastHeldPlans, sourceOf } from "../lib/devir/history.mjs";
 import { planInLabel, planItemNumbers } from "../lib/plan-item-no.mjs";
 import { createObligationInput, lockPrintOf } from "../lib/obligation-input.mjs";
 import { editCutsOf } from "../lib/cover-scope.mjs";
@@ -2682,9 +2682,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     if (!plan?.covers || plan.invoiceId || !plan.accountId) return "";
     // Asıl fatura arşivdeyse günü iadenin arşiv başvurusunda (devirli = devirsiz).
     const rows = store.all("SELECT r.id, r.issue_date AS date, r.payment_json AS j, r.original_id AS originalId, o.issue_date AS od FROM invoices r LEFT JOIN invoices o ON o.id = r.original_id WHERE r.account_id = ? AND r.kind = 'sale_return' AND r.status = 'issued' AND r.payment_json LIKE '%keptCovers%' ORDER BY r.rowid", plan.accountId);
-    if (!rows.length) return "";
+    const past = pastCoverKept(store, plan.accountId, planId);
+    if (!rows.length && !past.length) return "";
     const bond = bondLockNow();
-    const hit = rows.find(row => lockAwareOf(row.j) && keptPlansOf(parseJson(row.j, {})).includes(planId) && underLock(bond, String(row.od || archiveRefOfReturn(row.id, row.originalId)?.date || ""), String(row.date || "")));
+    const hit = rows.find(row => lockAwareOf(row.j) && keptPlansOf(parseJson(row.j, {})).includes(planId) && underLock(bond, String(row.od || archiveRefOfReturn(row.id, row.originalId)?.date || ""), String(row.date || ""))) || past.find(row => underLock(bond, row.originDay, row.date)); // 2.5.8 (ET-06): iade de arşivde
     return hit ? hit.id : "";
   }
   // Sınıftaki kartın GÖRÜNEN Kalan'ı (TL): tek kuyrukta kartın taksitlerinin kalanı (iadenin ve kart seçilmeden alınan paranın kapattığı düşülmüş). Sınıf dışında null (bugünkü sınır).
@@ -2776,6 +2777,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
         : store.all(`SELECT DISTINCT a.archive_id AS a FROM archive_refs a JOIN invoices r ON r.id = a.src_id WHERE a.src_table = 'invoices' AND a.field = 'original_id' AND a.archive_id <> ''
         AND r.kind = 'sale_return' AND r.status = 'issued' AND r.payment_json LIKE '%"${LOCK_AWARE}":true%'`)).map(row => row.a);
       if (archived.length) for (const row of store.all("SELECT DISTINCT src_id AS planId FROM archive_refs WHERE src_table = 'plans' AND field = 'invoice_id' AND archive_id IN (SELECT value FROM json_each(?))", JSON.stringify(archived))) out.add(row.planId);
+      for (const id of pastHeldPlans(store, scoped ? accountsJson : null)) out.add(id);
     } catch {
       // arşiv başvurusu tablosu yoksa (çok eski dosya) devirli kart yoktur
     }
@@ -2788,12 +2790,13 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   function archivedCardHeld(planId) {
     let ref = null;
     try {
-      ref = store.get("SELECT archive_id AS a FROM archive_refs WHERE src_table = 'plans' AND src_id = ? AND field = 'invoice_id' AND archive_id <> ''", planId);
+      ref = store.get("SELECT r.archive_id AS a, r.doc_date AS day, p.account_id AS accountId FROM archive_refs r JOIN plans p ON p.id = r.src_id WHERE r.src_table = 'plans' AND r.src_id = ? AND r.field = 'invoice_id' AND r.archive_id <> ''", planId);
       if (!ref) return null;
       const rows = store.all(`SELECT i.id, i.issue_date AS date, i.payable_total AS amount, i.payment_json AS j, r.doc_date AS originDay FROM archive_refs r JOIN invoices i ON i.id = r.src_id
         WHERE r.src_table = 'invoices' AND r.field = 'original_id' AND r.archive_id = ? AND i.kind = 'sale_return' AND i.status = 'issued' ORDER BY i.rowid`, ref.a);
       const bond = bondLockNow();
-      const returns = [];
+      // 2.5.8 (ET-06): iade de devredilmiş yıldaysa arşivdedir; kartta tuttuğu pay devrin geçmişinden okunur.
+      const returns = pastCardHeld(store, ref.accountId, planId).filter(ret => ret.originalId === ref.a && ret.amount > 0.005 && underLock(bond, String(ref.day || ""), ret.date));
       for (const ret of rows) {
         if (!lockAwareOf(ret.j) || !underLock(bond, String(ret.originDay || ""), ret.date)) continue;
         const amount = roundMoney(Math.max(0, (Number(ret.amount) || 0) - refundOf(ret.id)));

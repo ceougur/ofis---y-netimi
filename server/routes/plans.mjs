@@ -570,8 +570,8 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   }
   // 2.5.5: devirle gelen kartın tek açılış satırı parayı en eski taksitten doldurur; geçmişi varsa eski yılın tahsilatları kendi taksitleriyle okunur. Yalnız 'hangi taksit açık' sorusunda (taksit
   // seçerek tahsilat ve kart penceresinin satır düğmesi / önerisi); kartın toplamları değişmez.
-  function withPastEntries(planId, accountId, entries) {
-    const past = entries.some(isDevirCardEntry) ? historyCardEntries(store, accountId, planId) : null;
+  function withPastEntries(planId, accountId, entries, { tolerant = false } = {}) {
+    const past = entries.some(isDevirCardEntry) ? historyCardEntries(store, accountId, planId, { tolerant }) : null;
     if (!past) return entries;
     const back = bouncesOf(planId).map(({ id, amount, date, at }) => ({ id, itemId: "", kind: "out", amount, date, createdAt: at }));
     const fresh = entries.filter(entry => !isDevirCardEntry(entry) && !past.some(old => old.id === `plan-entry:${entry.id}`));
@@ -596,10 +596,10 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const held = invoices()?.ownCardHeld?.(plan.id);
     if (!held) return view;
     const entries = entriesOf(plan.id);
-    const own = heldLedger(plan, itemsOf(plan.id), entries, entries, held);
-    if (!own) return view;
-    // Devirle gelen kartta hangi taksitin açık olduğu geçmişle okunur (withPast ile aynı küme); toplamlar kartın kendi satırlarından.
+    // Devirle gelen kartta hangi taksitin açık olduğu ve iadenin yazıldığı gün kartta kalan geçmişle okunur (withPast ile aynı küme); toplamlar kartın kendi satırlarından.
     const past = withPastEntries(plan.id, plan.accountId, entries);
+    const own = heldLedger(plan, itemsOf(plan.id), past, entries, held);
+    if (!own) return view;
     const ledger = past === entries ? own.ledger : heldLedger(plan, itemsOf(plan.id), past, past, held).ledger;
     const left = new Map(ledger.items.map(item => [item.id, item.remaining]));
     return {
@@ -612,11 +612,11 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // 2.5.3 P1 — B 259: kartın KENDİ kalanı tutulan iade payıyla (withHeld'in ownRemaining'i; tutulan pay yoksa null — çağıran Toplam − ödenen kullanır).
   // 2.5.3 P1f (hız): pre — liste yolunun TEK sorguda okuduğu fatura (invoices.heldInvoicesOf); verilmezse kart başına okunur.
   function heldOwnRemaining(planId, pre = null) {
-    const plan = store.get("SELECT id, total, status FROM plans WHERE id = ? AND deleted_at IS NULL", planId);
+    const plan = store.get("SELECT id, total, status, account_id AS accountId FROM plans WHERE id = ? AND deleted_at IS NULL", planId);
     const held = plan ? invoices()?.ownCardHeld?.(plan.id, pre) : null;
     if (!held) return null;
     const entries = entriesOf(plan.id);
-    const own = heldLedger(plan, itemsOf(plan.id), entries, entries, held);
+    const own = heldLedger(plan, itemsOf(plan.id), withPastEntries(plan.id, plan.accountId, entries, { tolerant: true }), entries, held);
     return own ? roundMoney(own.ledger.totals.remaining) : null;
   }
   const detailView = (id, user) => {
@@ -1614,12 +1614,13 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // hesabı okur. Hesap AYNEN (önceki assertRoom gövdesi): kartın kendi kalanı tutulan iade payıyla (heldLedger), içine aldığı faturaya kilit varken iadesi yazılmış Mevcut Borç kartında
   // görünen Kalan daha küçükse o (coverKeptLeft — yalnız yeni tahsilat / geri yükleme).
   function roomOf(planId, row = null, { exceptId = "", op = "create" } = {}) {
-    const plan = row || store.get("SELECT total, status FROM plans WHERE id = ? AND deleted_at IS NULL", planId);
+    const plan = row || store.get("SELECT total, status, account_id AS accountId FROM plans WHERE id = ? AND deleted_at IS NULL", planId);
     if (!plan) return null;
     // 2.5.2 ud4586e (K8 — BM-UD4586E-K8): kilitli hâlde kuralına giren iadenin kartta tutulan payı kartın KENDİ kalanından düşer (toplam − tutulan pay − net kart tahsilatı).
     const held = invoices()?.ownCardHeld?.(planId) || null;
-    const history = held ? entriesOf(planId) : null;
-    const own = held ? heldLedger({ total: plan.total, status: plan.status }, itemsOf(planId), history, history.filter(entry => entry.id !== exceptId), held) : null;
+    const entries = held ? entriesOf(planId) : null;
+    // 2.5.8 (ET-06): iade geçen yıldaysa o gün kartta kalan, geçen yılın kendi tahsilatlarıyla okunur (kartın açılış satırı 31.12 günlüdür).
+    const own = held ? heldLedger({ total: plan.total, status: plan.status }, itemsOf(planId), withPastEntries(planId, plan.accountId, entries, { tolerant: true }), entries.filter(entry => entry.id !== exceptId), held) : null;
     let left = roundMoney(Math.max(0, (Number(plan.total) || 0) - (own ? own.cut : 0) - Math.max(0, netPaid(planId, exceptId))));
     // 2.5.3 P1b — KS41-2 = B / KS42-1 = A / KS42-2 = A (KULLANICI KARARLARI 12.12.2026 07:57 / 10:43 UTC): içine aldığı faturaya kilit VARKEN yazılmış iadesi olan (kilit hâlâ kapsıyor) Mevcut
     // Borç kartında sınır kartın GÖRÜNEN Kalan'ı (iadenin ve kart seçilmeden alınan paranın kapattığı düşülmüş); aşan seçeneksiz RET, 'Fazlasını Avans Yaz'da fazla = tutar − görünen Kalan
