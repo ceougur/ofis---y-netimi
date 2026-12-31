@@ -14,9 +14,9 @@ Agent aracı · tür `destek-ajan` · efor `high` · `isolation: worktree` · ar
 |---|---|---|
 | whatsapp | D1-whatsapp.md | yok (20, ET-39, ET-51 yanıtlıysa) |
 | mobil | D1-mobil.md | yok (18/3, 18/2 yanıtlıysa) |
-| devir | D1-devir.md | yok (ET-47, ET-57 yanıtlıysa) |
+| devir | D1-devir.md | yok (ET-58, ET-47, ET-57 yanıtlıysa) |
 | devir-sayi | D1-devir-sayi.md | S-258-11 ya da S-258-13 onaylı; ikisi de değilse başlatılmaz |
-| kart | D1-kart.md, yalnız PARÇA A | yok (1-İ, 1-K yanıtlıysa) |
+| kart | D1-kart.md, yalnız PARÇA A | yok (ET-60, 1-İ, 1-K yanıtlıysa) |
 | stok-banka | D1-stok-banka.md | yok (3-p2.6, 3-p2.10 yanıtlıysa) |
 
 Ajanın metni (aynen; `<…>` doldurulur):

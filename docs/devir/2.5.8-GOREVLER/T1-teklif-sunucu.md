@@ -1,0 +1,27 @@
+# 2.5.8 / TEKLİF — sunucu: tablolar, uçlar, kabul, çıktı
+
+Ad: `teklif-sunucu` · Dal: `ajan-258-teklif-sunucu` · Taban: ana oturumun verdiği commit (ürün kodu v2.5.7). Önce `ORTAK-KOD.md`, sonra `docs/devir/2.5.8-TEKLIF-PLANI.md` (tamamı), sonra `plan-arastirma/teklif/harita-sunucu.md` ve `harita-baglar.md`.
+Bu paket Adım 2'de yayımlanır, kendi dalında bekler; çalışma dalına ilk dalgayla birlikte GİRMEZ. ORTAK-KOD'un "GÖÇ YOK" maddesinin istisnasıdır: göç 71 burada açılır. DEĞERSİZ paketinin göçü de aynı numaraya eklenecek; göç kaydı buna uygun, yalnız ekleyici ve yinelenebilir yazılır.
+
+## Yapılacak (sıra SABİT, her adım ayrı commit)
+1. **UÇ SÖZLEŞMESİ** (ilk commit, kod değil): `docs/devir/2.5.8-DEVAM/teklif-sunucu/SOZLESME.md` — her ucun adresi, gövdesi, yanıtı, hata kodu ve iletisi; belge nesnesinin alanları. Ekran ajanı bununla başlar; sonradan değişen alan aynı gün buraya yazılır.
+2. **Göç 71**: `trade_docs`, `trade_doc_lines`, `invoice_lines.order_line_id` + kısmi dizin (plan bölüm 4). Eski satır doldurulmaz. "70" yazan testler harita-sunucu T1'de; numarayı bilerek değiştirin, başka beklentiyi değil.
+3. **`server/routes/offers.mjs`** (`/api/workspace/offers`): liste (tür, durum, tarih, arama, sayfa, alt toplam), oku, hesapla (`computeInvoice`; cari istemez), kaydet, düzenle (satır kimliği DURUR, sil-yaz yok), sil, reddet / geri al, kapat / yeniden aç, kopyala. Tarihte `movementDate` KULLANILMAZ; dönem kilidi yok. Süresi dolma OKURKEN hesaplanır; hiçbir GET veri tabanına yazmaz.
+4. **Kabul** tek işlemde: aday cari denetimi SUNUCUDA (vergi no → telefon → ad; 11111111111 eşleşmeye girmez) → aday varsa 409 ve adaylar → seçim ya da "yeni aç" → cari + sipariş + teklif durumu birlikte. Cari Yönetimi yetkisi olmayan yeni cari açamaz. Miktar düşürülebilir, artırılamaz; teklifin aslı değişmez.
+5. **Kalan**: tek toplu sorgu + `closedArchives` okuması (`order_line_id` sütunu olmayan arşiv 0 sayılır; açılamayan arşivde "hesaplanamıyor" + ileti). Fatura tarafı bu pakette YAZILMAZ; `order_line_id` dolu satırlar testte doğrudan veri tabanına konarak sınanır. Dışa açılan işlev: `orderRemaining(lineIds, { exceptInvoiceId })`; teklif-fatura ajanı bunu fatura yazma işleminin içinden çağıracak.
+6. **Çıktı**: `server/lib/invoice-pdf.mjs`'e isteğe bağlı belge metinleri (başlık FİYAT TEKLİFİ / SİPARİŞ FORMU, No, geçerlilik, koşullar, kapanış cümlesi); verilmezse fatura, fiş, makbuz ve proforma BAYT BAYT aynı (eski kopyayla karşılaştırma testi). Başlıkta logo + Tabela Adı (`report-header` signLines; tabela boşsa unvan), altında telefon, e-posta, adres, vergi no her ayarda. İmza kutusu yok. Excel `buildXlsx` ile, tutarlar gerçek sayı. Liste PDF / Excel'i alt TOPLAM'lı.
+7. **Bağlananlar**: iki yetki (Teklifleri Görme `offers.view`, Teklif Yönetimi `offers.manage`; yerleşik rollere fatura yetkisine göre, özel role göçle) · `WRITE_PERMISSIONS` · iz türleri, adları, silme ve arama listeleri · Silinenler (tür adı, geri yükleme) · devir sınıfı iki listede ("aynen": iki dosyada da) · `UNDO_COUNT_TABLES` · `DATA_AUDIT_TYPES` ("veri dışı") · Şirket Verisini Sıfırla · Destek Dosyası sayısı (ad yok) · cari ve ürün silme engeli · olay türü (`offers`, yetkisi olmayana gitmez; Anlık Durum'u yenilemez).
+
+## "Yazmadığımı kanıtla" denetimi
+Teklif ve siparişin her ucu çağrılır; önce / sonra `account_entries`, `stock_moves`, `payments`, `plans`, defter ve banka tabloları bayt bayt aynı, Mutabakat Testi geçer. Tek istisna kabulde açılan cari satırıdır.
+
+## Testler
+`test/teklif-258.test.mjs` (yaşam, numara, durumlar, süresi dolma — sahte saatle), `test/teklif-kabul-258.test.mjs` (aynı adlı iki kişi, vergi no'lu firma, iki kişi aynı anda, çift tıklama, yetkisiz), `test/teklif-cikti-258.test.mjs` (fatura çıktısı aynı; tabela üç ayarda; döviz; 500 kalem), `test/teklif-baglar-258.test.mjs` (7. adımın her satırı; sıfırlama sonrası iki tablo boş).
+Komşular: harita-sunucu'daki bütün test adları + sema-kapisi-bs7, geri yükleme testleri (ders 10), devir-d4b1-sinif, devir-d4a13-sifirla-kapsam, gecmis-turleri-257, izin testleri, fatura-215 / 217, ebelge testleri (PDF).
+10.000 teklifli dosyada liste ≤ 1 sn; satır başına sorgu yok.
+
+## BEKLER
+S-258-46 (stokta "Siparişte" bilgisi) yanıtlanmadan stok listesine dokunulmaz. S-258-44, 45 bu paketi ilgilendirmez.
+
+## YANITLAR (ana oturum doldurur)
+_(kullanıcı yanıtı bekleniyor)_

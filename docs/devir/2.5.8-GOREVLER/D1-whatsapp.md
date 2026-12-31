@@ -20,7 +20,7 @@ Ayrıntı ve gerekçe: `docs/devir/2.5.8-GOREVLER/plan-arastirma/isler/whatsapp/
 ## BEKLER
 20 (Meta arızasında seyrek sorma; S-258-24), ET-39 (yurt dışı numaranın sonundaki "(2)" ve "-12"; S-258-22), ET-51 (gönderim kaydı bozulunca program açılsın; S-258-23): kullanıcı yanıtı "YANITLAR"da yazılı değilse dokunulmaz.
 Planlar: `docs/devir/2.5.8-GOREVLER/plan-arastirma/isler/whatsapp/plan.md` (20) · `…/isler/rapor-ek/plan.md` (ET-39, ET-51). Her biri ayrı commit; 16 bunlarsız da tek başına yayımlanabilir kalır.
-ET-51'de önce denenir: e-Belge kullanım kaydı (`server/app.mjs:280`) bozulursa program açılıyor mu? Açılmıyorsa düzeltilmez, raporda bulgu olarak sorulur.
+ET-51'in e-Belge yarısı (aynı soru, S-258-23; ayrı commit): kullanım kaydı bozulunca program açılmıyor (denendi: `…/isler/son-ad-stok/plan.md` S7a, `s7.mjs`, `s7c.mjs`; ana oturum yayın kodunda gördü). Dosya kenara alınır, sayaç şirketlerden yeniden kurulur, yönetici bir kez bilgilendirilir. Yer: `server/lib/einvoice/kullanim-defteri.mjs` openUsageLedger. S4 (27.10.2026) durur: Yedekten Geri Yükle ve Şirket Verisini Sıfırla sayacı etkilemez. Dosya taşıyan test yazıldığı gün Windows'ta koşar (ders 48).
 
 ## YANITLAR (ana oturum doldurur)
 _(kullanıcı yanıtı bekleniyor)_

@@ -1,4 +1,4 @@
-# 2.5.8 / DEVİR-BELGE — yıl sonu devrinden sonra belge ve bağ (4, 13/4-p1.7, 3, ET-47, ET-57, 13/4-p1.11)
+# 2.5.8 / DEVİR-BELGE — yıl sonu devrinden sonra belge ve bağ (ET-58, 4, 13/4-p1.7, 3, ET-47, ET-57, 13/4-p1.11)
 
 Ad: `devir` · Dal: `ajan-258-devir` · Taban: ana oturumun verdiği commit (ürün kodu v2.5.7). Önce `docs/devir/2.5.8-GOREVLER/ORTAK-KOD.md` okunur.
 NEDEN İLK DALGADA: ofisler ilk gerçek yıl sonu devrini Ocak 2027'de yapıyor. PARA ÇEKİRDEĞİ (okuma koşulu ve belge bağı). GÖÇ YOK (ET-56: veri düzeni değişirse o açılıştaki devir uygulanmıyor).
@@ -6,15 +6,17 @@ Aynı anda çalışan komşular: `server/routes/invoices.mjs`'de KART A ve STOK-
 
 ## Sıra (SABİT; her adım ayrı commit)
 Planlar: `docs/devir/2.5.8-GOREVLER/plan-arastirma/isler/devir-belge/plan.md` (3 ve 4) · `…/isler/sinirlar/plan.md` (13/4-p1.7, 13/4-p1.11) · `…/isler/devir-toplam/plan.md` "ET-47". `deneme*.patch`'ler örnektir, olduğu gibi alınmaz.
+0. **ET-58** (soru S-258-13, ilk satır; İLK ADIM, çünkü ilk Devri Yenile Ocak 2027'de yapılacak): Devri Yenile oturumunda geçen yılın faturası bir kez görünür, iade kendi faturasına bağlanır; iptal edilmiş faturaya iade 409. Yer: `server/routes/invoices.mjs` ~687 `archiveEntries` (yalnız daha sonraki arşivlerin yılları) ve `returnOriginalOf` (arşiv kimliği dosyada yaşayan faturaysa onun kendisi). Plan: `…/isler/son-devir/plan.md` V1; ana oturumun betikleri `…/ana/v1b.mjs`, `v1c.mjs`.
 1. **4** (S8): `server/lib/devir/history.mjs` writeHistory'nin `documents` kümesine geçmişteki belgeler de girer.
 2. **13/4-p1.7**: `historyNeeds`: yeni yılda herhangi bir satış / alış iadesi (belge ya da stoktan iade) olan cari geçmişten okunur.
 3. **3** (A24'ün kalanı): 31.12'de karşılıklı kapanmış belge Kapatılacak Fatura'da, çekte ve Mahsup Et'te seçilebilir; seçilince devir kalemi 0,00 TL ile AYNI işlemde yazılır (invoiceLink yalnız doğrular). Mutabakat'ın "devirli dosya" tanıması devrin tabanından da okur
    (planın TUZAK'ı). Beklentisi değişen tek satır: test/devir-gecmis-255.test.mjs:142 (P23; 2.5.5'in teknik sınırıydı, karar değil).
 4. **ET-47 (a, b)** (soru S-258-13): Mahsup Et listesinde geçen yılın belgesi numarasıyla; geçen yılın Alacak / Borç Yaz'ı mahsupları düşülmüş tam tutarıyla. (c) iki eski belgenin birbirine kapatılması YAPILMAZ.
-5. **ET-57** (soru S-258-13): Mahsup Et ile kapanan geçen yıl borcunun kesildiği tutar Vade Takip ve Alacak Yaşlandırma'da da görünsün. Neden iki yerde: `server/routes/accounts.mjs` ~2670 RECEIVABLE_ITEM_ORIGINS "offset" kökenini tanımıyor VE kalemin lineId'si `offset-cut:…` olduğu için `openDueItems` cari satırını bulamayıp kalemi atlıyor; satır mahsup kaydından kurulmalı. `obligation-queue.mjs`'ye DOKUNULMAZ (kalem orada `:1180, :1210`'da doğuyor).
-   Alacak Yaşlandırma'nın nedeni ve tam plan: `…/isler/son-devir/plan.md` V4. Yeniden üretim: `…/isler/devir-belge/is3l.mjs`, `…/ana/avans-uc-ekran.mjs` (cari kartı 400, öbür ikisi 0; olağan ödemede üçü de 400).
+5. **ET-57** (soru S-258-14): ay ya da yıl kilitliyken Mahsup Et'in kilide sığmayan kısmı Vade Takip'te de görünsün; yalnız devirde değil, HER kilitli ayda ve İKİ YÖNDE (alıcı ve satıcı). Yeniden üretim: `…/ana/uc/vade.mjs` (kilitsiz ikizde 1.200, kilitlide satır yok), `…/isler/son-uclar/u6n.mjs`; devirde `…/isler/devir-belge/is3l.mjs`, `…/ana/avans-uc-ekran.mjs` (cari kartı 400, Vade Takip ve Alacak Yaşlandırma 0).
+   Neden: `server/routes/accounts.mjs` ~2670 RECEIVABLE_ITEM_ORIGINS "offset" kökenini tanımıyor VE kalemin lineId'si `offset-cut:…` olduğu için `openDueItems` cari satırını bulamayıp kalemi atlıyor; satır mahsup kaydından kurulmalı. Satıcı yönünde kalem "alınan avans" sayılıyor, ayrıca ele alınır. `obligation-queue.mjs`'ye DOKUNULMAZ (kalem orada doğuyor).
+   Alacak Yaşlandırma'nın nedeni ve tam plan: `…/isler/son-devir/plan.md` V4 ve `…/isler/son-uclar/plan.md` U6a. Ölçü: Vade Takip toplamı = cari bakiyesinin açık kısmı, kilitli = kilitsiz. Gecikmiş Borç ve bakiye değişmez.
 6. **13/4-p1.11**: ikinci devirden sonra Yaşlandırma'nın gün sayısı. İlk deneme tutmazsa ikinci tur AÇILMAZ, raporda yazılır (en erken Ocak 2028).
-4 ve 5'e "YANITLAR"da onay yazılmadıkça dokunulmaz.
+ET-58, ET-47 ve ET-57'ye "YANITLAR"da onay yazılmadıkça dokunulmaz.
 
 ## YANITLAR (ana oturum doldurur)
 _(kullanıcı yanıtı bekleniyor)_
