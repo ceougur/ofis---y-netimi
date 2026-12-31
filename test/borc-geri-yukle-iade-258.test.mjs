@@ -40,6 +40,8 @@ const H = {
   "60'ı şüpheli": { adim: [...IKI, supheli("05.11", 60), borcSil("06.11", 1), stokIade("07.11", 100), geriYukle("08.11", 1)], bekle: [[null, 220], null] },
   // S-258-37: iki kart, alış, iki borç silinir, ilk silinen önce döner (2.5.7'de ikinci kart 100 / 0, Gecikmiş 200).
   "iki kart, alış, iki borç": { adim: [borc("01.11", 800), borcKarti("01.11", "01.11", 800, 1, "10.02"), alis("02.11", 300, "02.11"), borc("03.11", 300), borcKarti("03.11", "03.11", 300, 1, "15.02"), karttan("04.11", 0, 300), karttan("04.11", 1, 100), borcSil("06.11", 0), borcSil("07.11", 1), geriYukle("08.11", 0), geriYukle("09.11", 1)], bekle: [[0, 400], [800, 200, null], [300, 200, null]] },
+  // Alış iki borcu da kapatmış: ilk dönen borcun kartı, öbür borç Silinenler'deyken fazla büyümez; fazlası öbür borçla döner.
+  "iki kart, iki alış, arada iade": { adim: [borc("01.11", 500), borcKarti("01.11", "01.11", 500, 1, "10.02"), alis("02.11", 10, "02.11"), borc("02.11", 30), borcKarti("03.11", "03.11", 30, 1, "15.02"), alis("03.11", 150, "03.11"), karttan("04.11", 1, 30), borcSil("05.11", 0), borcSil("05.11", 1), stokIade("06.11", 150), geriYukle("07.11", 0), geriYukle("08.11", 1)], bekle: [[0, 190], null] },
   // S-258-37: borcu silinip kapanmış kart, iade silinince büyümez; borç da dönerse tam döner.
   "borcu silinmiş kart, iade silinir": { adim: [...TEK, geriAlinan(stokIade("06.11", 100)), kalici(borcSil("07.11", 0)), iadeSil("08.11", 0)], bekle: [[0, 0], [0, 0, []]] },
   "… borç da döner": { adim: [...TEK, geriAlinan(stokIade("06.11", 100)), borcSil("07.11", 0), iadeSil("08.11", 0), geriYukle("09.11", 0)], aralik: 100, bekle: [[200, 300], [300, 300, [100, 100, 100]]] },
