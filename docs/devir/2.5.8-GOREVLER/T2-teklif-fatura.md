@@ -3,8 +3,6 @@
 Ad: `teklif-fatura` · Dal: `ajan-258-teklif-fatura` · Taban: teklif-sunucu, KART B, DEVİR-BELGE ve STOK-BANKA birleştikten sonraki commit (ana oturum verir). Önce `ORTAK-KOD.md` okunur. Fatura yazma yoluna dokunur: PARA ÇEKİRDEĞİ kuralları geçerli. GÖÇ YOK (alan 71'de açıldı).
 Okunacaklar: `docs/devir/2.5.8-TEKLIF-PLANI.md` kural 3–11, 15, 16 ve bölüm 4, 5, 7 · `plan-arastirma/teklif/harita-baglar.md` (tuzak T1–T5, T9, T11) · `harita-ekran.md` (fatura formu). Para yolu DEĞİŞMEZ: dönüşüm, bugünkü fatura formunu dolu açar.
 
-BEKLER: S-258-54, S-258-55 ve S-258-56'nın yanıtı "YANITLAR"da yazılı değilse 5. adım BAŞLAMAZ (öbür adımlar sürer).
-
 ## Sıra (her adım ayrı commit)
 0. **Sunucu ekleri** (planın bağımsız okumasından, `docs/devir/2.5.8-DEVAM/teklif-okuma/RAPOR.md` C5, C7): taslak faturası olan sipariş silinmez · teklifin yaşayan siparişi varsa silinmiş eski siparişi geri yüklenmez · siparişi silinmiş fatura geri yüklenirken önce sipariş istenir. Her ret nedenini ve yolunu yazar.
 1. **Bağ satırda** (kural 4): fatura kalemi sipariş kalemini gösterir; taşınacak beş yer T4'te. Faturayı Düzenle taşır; Kopyala, Tekrarla, iade, toplu faturalama, gelen e-Fatura ve Excel TAŞIMAZ. İstisna (A4): İPTAL EDİLMİŞ siparişli faturanın kopyası taşır, form "SIP… siparişinden" yazar. Ürünü ya da birimi değişen satır kopar, form bunu yazar; stoksuz satıra ürün seçmek koparmaz (C8).
@@ -33,7 +31,9 @@ BEKLER: S-258-54, S-258-55 ve S-258-56'nın yanıtı "YANITLAR"da yazılı deği
 - S-258-45 = A (öneri) · Eski borcu da olan müşterinin kaporası: Bugünkü gibi: para en eski borçtan başlasın. İsterseniz tahsilatı sonradan o faturaya bağlarsınız.
 - S-258-51 = A (öneri; AYNEN "a şıkkı") · Siparişsiz satışta kapora: faturada "Önce Avansı Düş" kutusu; siparişten gelende işaretli, siparişsizde işaretsiz.
 
-- S-258-54 (parça faturada kuruş farkı) · S-258-55 (kaporalı fatura sonradan değişirse) · S-258-56 (süren taksiti olan müşterinin kaporası): SORULDU, yanıt bekleniyor.
+- S-258-54 = A (öneri; AYNEN "Üç soruya A") · Parça parça faturalanan siparişte kuruş farkı: böyle kalsın, kılavuza bir cümle yazılsın.
+- S-258-55 = A (öneri; aynı yanıt) · Kaporası düşülmüş taksitli fatura sonradan değişirse: kapora ilk kayıttaki tutarıyla kalsın (5.000); 36.000'e çıkan fatura 5 × 6.200, ilk aydan 1.200 kalır.
+- S-258-56 = A (öneri; aynı yanıt) · Taksiti süren müşteriden yeni iş için kapora: kural aynı kalsın; program kaporayı alırken ve faturayı keserken bunu açıkça yazsın.
 
 ## Bitti ölçüsü
 - Yeni testler: `test/siparis-fatura-258.test.mjs` (parça parça, düzenle, sil, iptal, geri yükle, iade, taslak, döviz, KDV dahil, iskonto; üç parçanın kuruş toplamı), `test/siparis-fatura-yaris-258.test.mjs` (iki kişi, çift tıklama, kopan bağlantı), `test/kapora-taksit-258.test.mjs` (yukarıdaki tablo, iki kod).
