@@ -609,6 +609,8 @@ describe("2.0.24 Rapor Merkezi: bütün raporlar, bütün süzgeçler, ekran/PDF
       assert.equal(summaryOf(data, "Ödenen"), sum(list, p => p.paid));
       assert.equal(summaryOf(data, "Kalan"), r2(sum(list, p => p.total) - sum(list, p => p.paid)));
     },
+    // 2.5.8 (S-258-30): yalnız 2.5.7'den önceki sürümün küçülttüğü kartlar; bu dosya bugünkü sürümle yazılır (dolu hâli test/eski-kart-listesi-258.test.mjs).
+    "kontrol-edilecek-taksit-kartlari": data => assert.equal(data.rows.length, 0),
     "taksit-vadeleri"(data, c, range) {
       // Vade raporunda "Tüm Zamanlar" sınırsızdır (ileri vadeli taksit de listelenir; report-center.mjs dueRangeOf).
       const items = E.plans.flatMap(p => p.items).filter(it => within(it.due, c.q.preset === "all" ? null : range));
@@ -697,7 +699,7 @@ describe("2.0.24 Rapor Merkezi: bütün raporlar, bütün süzgeçler, ekran/PDF
   });
 
   // Her rapor kendi testinde: bütün süzgeç birleşimleri × ekran + PDF + Excel.
-  const REPORT_IDS = ["kasa-hareketleri", "kasa-gunluk", "kasa-kaynak", "kasa-aylik", "hesap-mizani", "yevmiye", "defter-mutabakati", "mutabakat-gunlugu", "banka-pos-hareketleri", "mizan", "cari-listesi", "cari-ekstre", "cari-hareketleri", "cari-tahsilat", "grup-tahsilat-gecikme", "alacak-yaslandirma", "fatura-satis", "fatura-alis", "fatura-iade", "kdv-ozeti", "ba-bs", "urun-satis-karlilik", "cari-satis-alis", "gider-raporu", "stopaj-tevkifat", "acik-faturalar", "taksit-kartlari", "taksit-vadeleri", "geciken-taksitler", "taksit-performans", "taksit-tahsilatlari", "cek-portfoy", "cek-hareketleri", "cek-vade-dagilimi", "stok-durumu", "stok-hareketleri", "stok-ozet", "stok-kategori", "kayit-tahsilatlari", "notlar", "gorevler", "belgeler", "tablo-verisi", "islem-gecmisi", "supheli-alacaklar"];
+  const REPORT_IDS = ["kasa-hareketleri", "kasa-gunluk", "kasa-kaynak", "kasa-aylik", "hesap-mizani", "yevmiye", "defter-mutabakati", "mutabakat-gunlugu", "banka-pos-hareketleri", "mizan", "cari-listesi", "cari-ekstre", "cari-hareketleri", "cari-tahsilat", "grup-tahsilat-gecikme", "alacak-yaslandirma", "fatura-satis", "fatura-alis", "fatura-iade", "kdv-ozeti", "ba-bs", "urun-satis-karlilik", "cari-satis-alis", "gider-raporu", "stopaj-tevkifat", "acik-faturalar", "taksit-kartlari", "kontrol-edilecek-taksit-kartlari", "taksit-vadeleri", "geciken-taksitler", "taksit-performans", "taksit-tahsilatlari", "cek-portfoy", "cek-hareketleri", "cek-vade-dagilimi", "stok-durumu", "stok-hareketleri", "stok-ozet", "stok-kategori", "kayit-tahsilatlari", "notlar", "gorevler", "belgeler", "tablo-verisi", "islem-gecmisi", "supheli-alacaklar"];
   const stats = { reports: 0, combos: 0, requests: 0, footerColumns: 0 };
   test("katalog = testteki rapor listesi (yeni rapor eklenirse test de genişler)", () => {
     // v2.1.0 Aşama 14: Banka grubu (bank.reports) ayrı testte (test/banka-210-raporlar.test.mjs) her süzgeçle denenir.
@@ -843,9 +845,11 @@ describe("2.0.24 Rapor Merkezi: bütün raporlar, bütün süzgeçler, ekran/PDF
 });
 
 // 2.5.8 ET-44 (S-258-14 = A) — tahsilat dışında kapanan tutar Taksit Kartları raporunda kendi sütununda. Sayılar elle: her kart başka yoldan ve başka tutarla kapanır.
-// "Hangi yanlış kod geçerdi?": üçünü tek sütunda toplayan → başlık ve hücreler; Değersiz'i Ödenen'e katan → Ödenen 200; TOPLAM'ı yalnız eski sütunlardan yazan → dip satır; sütunu boşken de yazan → son hücre.
+// "Hangi yanlış kod geçerdi?": hepsini tek sütunda toplayan → başlık ve hücreler; Değersiz'i Ödenen'e katan → Ödenen 200; indirimi (S-258-7) Alacak Yaz'da da sayan → 150 + 45; TOPLAM'ı yalnız eski sütunlardan
+// yazan → dip satır; sütunu boşken de yazan → son hücre.
 describe("2.5.8 ET-44 — Taksit Kartları: Toplam = Ödenen + tahsilat dışında kapananlar + Kalan", () => {
-  const BASLIK = { iade: "İade / Değersiz ile Kapanan", not: "Alacak Yaz ile Kapanan", alis: "Alış ile Kapanan" };
+  const BASLIK = { iade: "İade / Değersiz ile Kapanan", indirim: "İndirim", not: "Alacak Yaz ile Kapanan", alis: "Alış ile Kapanan" };
+  const SUTUN = ["Toplam", "Ödenen", ...Object.values(BASLIK), "Kalan"];
   let side;
   let p;
   const kapat = [];
@@ -869,7 +873,9 @@ describe("2.5.8 ET-44 — Taksit Kartları: Toplam = Ödenen + tahsilat dışın
       const alis = await kartli("Hem Alıp Hem Satan", 1200);
       const kapali = await kartli("Kapatılan", 400);
       await p.karttan(kapali.cari, 90, "2026-11-02", kapali.kart);
+      const indirimli = await kartli("İndirim Yapılan", 500);
       s.gun("2026-11-06");
+      await p.ok("İndirim", side.api.post(p.w(`plans/${indirimli.kart}/discount`), { amount: "45", spread: "last" }));
       await p.kayit(not.cari, "credit", 150, "2026-11-06");
       await p.supheli(degersiz.cari, 170, "2026-11-06");
       await p.degersiz(degersiz.cari, 170, "2026-11-06");
@@ -887,37 +893,38 @@ describe("2.5.8 ET-44 — Taksit Kartları: Toplam = Ödenen + tahsilat dışın
   const oku = async (durum = "all") => {
     const rapor = await p.rapor("taksit-kartlari", `planStatus=${durum}`);
     const hucre = (row, ad) => (rapor.headers.includes(ad) ? moneyOf(row[rapor.headers.indexOf(ad)]) ?? 0 : null);
-    const say = row => ["Toplam", "Ödenen", BASLIK.iade, BASLIK.not, BASLIK.alis, "Kalan"].map(ad => hucre(row, ad));
+    const say = row => SUTUN.map(ad => hucre(row, ad));
     return { rapor, say, satir: Object.fromEntries(rapor.rows.map(row => [row[rapor.headers.indexOf("Cari")], say(row)])) };
   };
 
   test("böyle kapanan kart yokken sütunlar bugünkü gibi", async () => {
     const { rapor, satir } = await oku();
-    assert.deepEqual(rapor.headers, ["No", "Ad", "Cari", "Grup", "Kayıt", "Toplam", "Ödenen", "Kalan", "Geciken", "Sıradaki Vade", "Durum"]);
-    assert.deepEqual(satir, { "Düz Ödeyen": [300, 60, null, null, null, 240] });
+    assert.deepEqual(rapor.headers, ["No", "Ad", "Cari", "Grup", "Kayıt / Borç Tarihi", "Toplam", "Ödenen", "Kalan", "Geciken", "Sıradaki Vade", "Durum"]);
+    assert.deepEqual(satir, { "Düz Ödeyen": [300, 60, null, null, null, null, 240] });
   });
 
-  test("üç yol, üç sütun; her satırda ve TOPLAM'da eşitlik; ekran = PDF = Excel", async () => {
+  test("dört yol, dört sütun; her satırda ve TOPLAM'da eşitlik; ekran = PDF = Excel", async () => {
     await kapat[0]();
     const { rapor, say, satir } = await oku();
     assert.deepEqual(satir, {
-      "Düz Ödeyen": [300, 60, 0, 0, 0, 240],
-      "Alacak Yazılan": [600, 100, 0, 150, 0, 350],
-      "Değersiz Yazılan": [900, 200, 170, 0, 0, 530],
-      "Hem Alıp Hem Satan": [1200, 0, 0, 0, 330, 870],
-      Kapatılan: [400, 90, 0, 0, 0, 310],
-      "Mal İade Eden": [800, 0, 400, 0, 0, 400],
+      "Düz Ödeyen": [300, 60, 0, 0, 0, 0, 240],
+      "Alacak Yazılan": [600, 100, 0, 0, 150, 0, 350],
+      "Değersiz Yazılan": [900, 200, 170, 0, 0, 0, 530],
+      "Hem Alıp Hem Satan": [1200, 0, 0, 0, 0, 330, 870],
+      Kapatılan: [400, 90, 0, 0, 0, 0, 310],
+      "İndirim Yapılan": [500, 0, 0, 45, 0, 0, 455],
+      "Mal İade Eden": [800, 0, 400, 0, 0, 0, 400],
     });
-    const toplam = [4200, 450, 570, 150, 330, 2700];
+    const toplam = [4700, 450, 570, 45, 150, 330, 3155];
     assert.deepEqual(say(rapor.footer), toplam);
     for (const [ad, [t, ...parca]] of Object.entries({ ...satir, TOPLAM: say(rapor.footer) })) assert.equal(sum(parca), t, ad);
-    assert.deepEqual(rapor.summary.slice(1, 7).map(([ad, tutar]) => [ad, moneyOf(tutar)]), ["Toplam", "Ödenen", BASLIK.iade, BASLIK.not, BASLIK.alis, "Kalan"].map((ad, index) => [ad, toplam[index]]));
+    assert.deepEqual(rapor.summary.slice(1, 8).map(([ad, tutar]) => [ad, moneyOf(tutar)]), SUTUN.map((ad, index) => [ad, toplam[index]]));
     assert.equal(rapor.headers.length, rapor.types.length);
     const dosya = async uzanti => (await side.api.raw("GET", p.w(`report-center/taksit-kartlari/${uzanti}?planStatus=all`))).buffer;
     const pdf = pdfText(await dosya("pdf"));
     const excel = xlsxRows(await dosya("xlsx"));
     const baslik = excel.find(row => row.includes("Ödenen") && row.includes("Kalan") && row.includes("Durum"));
-    for (const [ad, tutar] of [[BASLIK.iade, "570,00 TL"], [BASLIK.not, "150,00 TL"], [BASLIK.alis, "330,00 TL"]]) {
+    for (const [ad, tutar] of [[BASLIK.iade, "570,00 TL"], [BASLIK.indirim, "45,00 TL"], [BASLIK.not, "150,00 TL"], [BASLIK.alis, "330,00 TL"]]) {
       assert.ok(pdf.includes(ad) && pdf.includes(tutar), `PDF: ${ad} ${tutar}`);
       const kolon = baslik.indexOf(ad);
       assert.ok(kolon > 0, `Excel sütunu: ${ad}`);
@@ -929,6 +936,6 @@ describe("2.5.8 ET-44 — Taksit Kartları: Toplam = Ödenen + tahsilat dışın
   test("Kapatılan kartlar süzgecinde tahsilat dışı sütun yok; satır yine tutar", async () => {
     const { rapor, satir } = await oku("closed");
     assert.ok(!Object.values(BASLIK).some(ad => rapor.headers.includes(ad)), rapor.headers.join(" | "));
-    assert.deepEqual(satir, { Kapatılan: [400, 90, null, null, null, 310] });
+    assert.deepEqual(satir, { Kapatılan: [400, 90, null, null, null, null, 310] });
   });
 });

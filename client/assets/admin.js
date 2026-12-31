@@ -1091,6 +1091,9 @@
           : `Mutabakat: ${failures.length} denetimde sapma var (${failures.map(item => (legacyOnly(item) ? `${item.name} — eski sürümden kalan ${item.legacy} satır; yeni işlemler engellenmez` : item.name)).join(", ")}). ${failures.filter(item => !legacyOnly(item)).map(item => item.hint || "").filter(Boolean).join(" ")} Raporlar › Defter Mutabakatı'nda ayrıntıyı görün.`.replace(/\s+/g, " ")) + ruleDiffText.replace(/\s+/g, " ").trimEnd() + noticeText;
       health.classList.toggle("adm-error-text", !clean && !onlyLegacy);
       health.classList.toggle("adm-warn-text", clean ? notices.length + ruleDiffs.length > 0 : onlyLegacy);
+      // S-258-30 = A: eski sürümün küçülttüğü, günü geçmiş kartlar yalnız söylenir; sayı değişmez. Okunamazsa cümle yazılmaz (rapor kendi nedenini söyler).
+      const cards = await HOF.api("/api/workspace/report-center/kontrol-edilecek-taksit-kartlari").catch(() => null);
+      if (cards?.rows?.length) health.textContent += ` Kontrol edilecek ${cards.total ?? cards.rows.length} taksit kartı var: Rapor Merkezi › Taksit › Kontrol Edilecek Taksit Kartları.`;
     } catch (error) {
       // Ç3 tur 3 (Ç3 küçük işler (c)): Mutabakat Testi çalışamazsa satır sessizce boşalmaz — neden görünür (ders 4: okunamayan boş değildir).
       health.textContent = `Mutabakat Testi çalıştırılamadı: ${error?.message || String(error)}`;

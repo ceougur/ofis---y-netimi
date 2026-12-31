@@ -7,7 +7,7 @@ import { boot } from "../banka-210-ortak.mjs";
 import { previewOf } from "./devir-d4b1-ortak.mjs";
 import { waitJob } from "./devir-d4b2-ortak.mjs";
 import { liveOf } from "./devir-d4c1-ortak.mjs";
-import { islemler, kurus, saat } from "./para-254-ortak.mjs";
+import { islemler, kurus, raporSatirlari, saat } from "./para-254-ortak.mjs";
 import { createLogger } from "../../server/lib/logger.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
@@ -111,9 +111,9 @@ export async function gorunum(p, O, { raporlu = true } = {}) {
   if (raporlu) for (const [id, sorgular] of [["alacak-yaslandirma", [""]], ["taksit-kartlari", ["planStatus=all"]], ["taksit-vadeleri", ["from=2026-01-01&to=2027-03-31", "from=2027-04-01&to=2030-12-31"]], ["geciken-taksitler", [""]]]) {
     const satirlar = [];
     for (const s of sorgular) {
-      const { rows, total } = await p.rapor(id, s);
-      assert.equal(rows.length, total, `${id}: rapor kesilmemiş`);
-      satirlar.push(...rows);
+      const rapor = await p.rapor(id, s);
+      assert.equal(rapor.rows.length, rapor.total, `${id}: rapor kesilmemiş`);
+      satirlar.push(...raporSatirlari(id, rapor));
     }
     raporlar[id] = Object.fromEntries(adlar.map(ad => [ad, satirlar.filter(row => row.includes(ad)).map(row => row.map(String))]));
   }

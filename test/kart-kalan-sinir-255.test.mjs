@@ -281,7 +281,8 @@ describe("2.5.5 para-3 — kartın Kalan'ı ve yeni kart sınırı", { timeout: 
     const { totals: t } = await kartOku(id);
     assert.deepEqual([kurus(t.total), kurus(t.paid), kurus(t.remaining), await bakiye(C)], [800, 500, 300, 300].map(tl));
   });
-  it("L16 silinen ikinci kart geri yüklenir; arada 400 alınmışsa yüklenmez", async () => {
+  // 2.5.8 S-258-12 = A: arada alınan 400 sırayla kartlara sayılır, kart yine döner (önceden ret).
+  it("L16 silinen ikinci kart geri yüklenir; arada 400 alınmışsa da", async () => {
     const geri = async id => {
       const oge = (await p.ok("Silinenler", p.api.get(p.w("").replace("/api/workspace/", "/api/admin/trash")))).find(row => row.id === `plan:${id}`);
       assert.ok(oge, "kart Silinenler'de");
@@ -295,9 +296,9 @@ describe("2.5.5 para-3 — kartın Kalan'ı ve yeni kart sınırı", { timeout: 
     const iki = await l7();
     await p.ok("kartı sil", p.api.del(p.w(`plans/${iki.son}`)));
     await bagsiz(iki.C, 400);
-    const red = await geri(iki.son);
-    assert.equal(red.status, 409);
-    assert.match(red.error || red.data.error, /taksitlendirilebilecek borç 200,00 TL, kartın kalanı 600,00 TL/);
+    const donen = await geri(iki.son);
+    assert.equal(donen.status, 200, JSON.stringify(donen.data).slice(0, 400));
+    assert.deepEqual([(await kart(iki.ilk)).sayi.at(-1), (await kart(iki.son)).sayi.at(-1)], [0, 500].map(tl));
   });
   it("L17 Borçta Kalsın ile kapatılan ikinci kartın borcu yeniden kart açtırmaz", async () => {
     const { C, son } = await l7();
@@ -561,11 +562,11 @@ describe("2.5.5 para-3 — devredilmiş dosyada aynı sayılar", { timeout: 600_
       assert.equal(r[taraf].ek.yeni[0], 400);
       assert.match(r[taraf].ek.yeni[1], /^Bu carinin taksitlendirilecek borcu yok/);
     });
+    // 2.5.8 S-258-49 = A: devirden sonra da yol Yeniden Aç (önceden Devri Yenile).
     it(`L30 ${taraf} dosyada geçen yıl kapatılmış kart: ret cümlesi çalışan yolu söyler`, () => {
       const [status, ileti] = r[taraf].ek.anlasma;
       assert.equal(status, 400);
-      if (taraf === "ikiz") assert.match(ileti, / Kapattığınız “[^”]+” kartında 700,00 TL duruyor; yeniden taksitlendirmek için o kartı Yeniden Aç ile açıp Otomatik Dağıt ile bölün\.$/);
-      else assert.match(ileti, / 2026 yılında kapattığınız “[^”]+” kartında 700,00 TL duruyor; o kart yeni yılda açılmaz\. Yeniden taksitlendirmek için yönetici Yıl Sonu Devri'nden Devri Yenile ile 2026 yılını açmalı, kartta Yeniden Aç ve Otomatik Dağıt yapıp Bitir'e basmalı\.$/);
+      assert.match(ileti, / Kapattığınız “[^”]+” kartında 700,00 TL duruyor; yeniden taksitlendirmek için o kartı Yeniden Aç ile açıp Otomatik Dağıt ile bölün\.$/);
     });
   }
 });

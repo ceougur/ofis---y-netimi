@@ -30,11 +30,12 @@ import { waysFor } from "../lib/bank/money-lines.mjs";
 import { coverBounds, isCovered } from "../lib/bank/opening-cover.mjs";
 import { TRANSFER_CHANNELS } from "../lib/bank/vouchers.mjs";
 import { TAX_LABELS, taxChoiceOf } from "../lib/bank/pos-math.mjs";
-import { CHART, JOURNAL_CLASS, entryClass, stockOpeningValue } from "../lib/general-ledger.mjs";
+import { CHART, JOURNAL_CLASS, entryClass, localDayOf as localDay, stockOpeningValue } from "../lib/general-ledger.mjs";
 import { incomeLineOf } from "../lib/financial-statements.mjs";
 import { EXPENSES, INVOICE_KINDS } from "../lib/invoice-math.mjs";
 import { DETAIL_HEADERS, detailedStatement, projectColumns } from "../lib/statement-detail.mjs";
 import { reconcileReceivables } from "../lib/receivable-aging.mjs";
+import { trimmedCards } from "../lib/trimmed-cards.mjs";
 import { archiveYearsOf } from "../lib/devir/archive-invoices.mjs";
 import { devirOpenInvoiceItems, unlistedDoubtful, withOriginalPayables } from "../lib/devir/open-items.mjs";
 import { fromYear, titleCase } from "../lib/text-case.mjs";
@@ -2798,15 +2799,40 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         const data = plans().list(admin, { status, sort: "no" });
         const stateText = { active: "Açık", done: "Bitti", overdue: "Gecikmiş", closed: "Kapatıldı" };
         // 2.5.8 ET-44 (S-258-14 = A): tahsilat dışında kapanan tutarlar, kartın Taksit Ekstresi'ndeki adlarıyla; sütun yalnız böyle bir tutar varsa gelir. Toplam = Ödenen + bunlar + Kalan.
-        const others = [["İade / Değersiz ile Kapanan", "returned"], ["Alacak Yaz ile Kapanan", "nettedNote"], ["Alış ile Kapanan", "nettedBuy"]]
-          .map(([name, field]) => ({ name, field, total: roundMoney(data.plans.reduce((sum, plan) => sum + (Number(plan.totals[field]) || 0), 0)) }))
+        // Taksit indirimi (S-258-7 = A) Alacak Yaz satırıdır, kendi adıyla ayrı sütunda.
+        const others = [["İade / Değersiz ile Kapanan", totals => totals.returned], ["İndirim", totals => totals.discount], ["Alacak Yaz ile Kapanan", totals => (totals.nettedNote || 0) - (totals.discount || 0)], ["Alış ile Kapanan", totals => totals.nettedBuy]]
+          .map(([name, of]) => ({ name, of: plan => roundMoney(of(plan.totals) || 0) }))
+          .map(item => ({ ...item, total: roundMoney(data.plans.reduce((sum, plan) => sum + item.of(plan), 0)) }))
           .filter(item => item.total > 0.005);
         return {
           subtitle: { active: "Açık kartlar", closed: "Kapatılan kartlar", all: "Tüm kartlar" }[status],
-          headers: ["No", "Ad", "Cari", "Grup", "Kayıt", "Toplam", "Ödenen", ...others.map(item => item.name), "Kalan", "Geciken", "Sıradaki Vade", "Durum"],
+          headers: ["No", "Ad", "Cari", "Grup", "Kayıt / Borç Tarihi", "Toplam", "Ödenen", ...others.map(item => item.name), "Kalan", "Geciken", "Sıradaki Vade", "Durum"],
           types: ["", "", "", "", "", "money", "money", ...others.map(() => "money"), "money", "money", "", ""],
-          rows: data.plans.map(plan => [plan.refNo, plan.name, plan.accountName, [plan.groupName, plan.subgroupName].filter(Boolean).join(" › "), dayText(plan.registeredOn), money(plan.totals.total), money(plan.totals.paid), ...others.map(item => (plan.totals[item.field] > 0.005 ? money(plan.totals[item.field]) : "")), money(plan.totals.remaining), plan.totals.overdue ? money(plan.totals.overdue) : "", plan.next ? `${dayText(plan.next.dueDate)} · ${tl(plan.next.remaining)}` : "", (plan.returnedAll && plan.state === "done" ? "İade Edildi" : stateText[plan.state]) || plan.state]),
+          rows: data.plans.map(plan => [plan.refNo, plan.name, plan.accountName, [plan.groupName, plan.subgroupName].filter(Boolean).join(" › "), dayText(plan.registeredOn), money(plan.totals.total), money(plan.totals.paid), ...others.map(item => (item.of(plan) > 0.005 ? money(item.of(plan)) : "")), money(plan.totals.remaining), plan.totals.overdue ? money(plan.totals.overdue) : "", plan.next ? `${dayText(plan.next.dueDate)} · ${tl(plan.next.remaining)}` : "", (plan.returnedAll && plan.state === "done" ? "İade Edildi" : stateText[plan.state]) || plan.state]),
           summary: [["Kart", String(data.totals.count)], ["Toplam", money(data.totals.total)], ["Ödenen", money(data.totals.paid)], ...others.map(item => [item.name, money(item.total)]), ["Kalan", money(data.totals.remaining)], ["Geciken", money(data.totals.overdue)]],
+        };
+      },
+    },
+    // S-258-30 = A (ET-15): eski sürümün fazla küçülttüğü olabilecek açık ve günü geçmiş kartlar; yalnız liste (lib/trimmed-cards.mjs).
+    {
+      id: "kontrol-edilecek-taksit-kartlari",
+      group: "Taksit",
+      title: "Kontrol Edilecek Taksit Kartları",
+      description: "2.5.7'den önceki sürümün iade, iptal ya da silme sonrası küçülttüğü, bugün gecikmiş görünen açık kartlar. Bakiye doğrudur; taksitlerin günü yanlış olabilir.",
+      params: [],
+      build() {
+        const cuts = trimmedCards(store);
+        const cards = cuts.size ? plans().list(admin, { status: "active", sort: "no" }).plans.filter(plan => cuts.has(plan.id) && plan.totals.overdue > 0.005) : [];
+        return {
+          subtitle: cards.length ? "Müşterinin borcu doğrudur; program hiçbir rakamı değiştirmedi. Kartı açın, taksitlerin tutar ve vadesini müşteriyle konuştuğunuz plana göre ✎ ile düzeltin. Düzenlenen kart listeden düşer." : "Kontrol edilecek kart yok.",
+          headers: ["No", "Kart", "Cari", "Küçüldüğü Tarih", "Neden", "Eski Toplam", "Yeni Toplam", "Kalan", "Geciken"],
+          types: ["", "", "", "", "", "money", "money", "money", "money"],
+          rows: cards.map(plan => {
+            const cut = cuts.get(plan.id);
+            return [plan.refNo, plan.name, plan.accountName, dayText(localDay(cut.at)), cut.reason, money(cut.from), money(cut.to), money(plan.totals.remaining), money(plan.totals.overdue)];
+          }),
+          summary: [["Kart", String(cards.length)]],
+          rowLinks: n => cards.slice(0, n).map(plan => ({ tur: "taksit", id: plan.id })),
         };
       },
     },

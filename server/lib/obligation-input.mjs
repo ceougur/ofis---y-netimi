@@ -374,13 +374,26 @@ export function createObligationInput({ store }) {
   const withExtras = (input, extras, accountId) => withStockCuts(baseExtras(input, extras, accountId));
   // 2.5.7 (S-256-10 = A): stoktan iadenin (açık hesaba) Mevcut Borç kartından düştüğü tutar — iadenin izinden (routes/stock.mjs trimReturn 'stock.return.cuts'; son kayıt geçerli). Kuyruk kartın
   // gösterilen paylarını bununla adlandırır (lib/obligation-queue.mjs coverShares): iade kartı küçülttüyse aynı tutar ayrıca İade ile Kapanan'da sayılmaz. Yalnız kartı ve stok iadesi olan caride okunur.
-  function withStockCuts(input) {
+  function withStockCuts(plain) {
+    const input = withDiscounts(plain);
     if (!input.lines?.some(line => line.origin === "plan" && line.covers)) return input;
     const moves = input.lines.filter(line => line.origin === "stock" && line.stockReason === "return" && line.sourceId).map(line => String(line.sourceId));
     if (!moves.length) return input;
     const cuts = new Map();
     for (const row of store.all("SELECT a.entity_id AS id, a.payload_json AS payload FROM json_each(?) j CROSS JOIN audit_events a ON a.entity_id = j.value WHERE a.type = 'stock.return.cuts' ORDER BY a.rowid", JSON.stringify(moves))) cuts.set(row.id, parseJson(row.payload, {})?.cuts || {});
     return cuts.size ? { ...input, stockCuts: cuts } : input;
+  }
+  // S-258-7 = A: taksit kartında yapılan indirim (Alacak Yaz satırı) hangi karttan, hangi taksitlerden düşecek — satırın izinden (routes/accounts.mjs 'account.discount.spread'; son kayıt geçerli).
+  function withDiscounts(input) {
+    if (!input.lines?.some(line => line.origin === "plan")) return input;
+    const credits = input.lines.filter(line => line.origin === "account" && line.kind === "credit").map(line => String(line.id));
+    if (!credits.length) return input;
+    const discounts = new Map();
+    for (const row of store.all("SELECT a.entity_id AS id, a.payload_json AS payload FROM json_each(?) j CROSS JOIN audit_events a ON a.entity_id = j.value WHERE a.type = 'account.discount.spread' ORDER BY a.rowid", JSON.stringify(credits))) {
+      const { planId = "", items = {} } = parseJson(row.payload, {}) || {};
+      discounts.set(row.id, { planId, items });
+    }
+    return discounts.size ? { ...input, discounts } : input;
   }
   const baseExtras = (input, extras, accountId) => {
     const history = !extras.needs?.needed.has(accountId) ? null : extras.tolerant ? (extras.histories ||= readHistories(store, extras.needs.needed)).get(accountId) : readHistory(store, accountId);

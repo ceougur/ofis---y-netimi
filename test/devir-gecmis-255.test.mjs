@@ -10,7 +10,7 @@ import { DatabaseSync } from "node:sqlite";
 import { bitir, yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
 import { boot } from "./banka-210-ortak.mjs";
 import { liveOf } from "./fixtures/devir-d4c1-ortak.mjs";
-import { islemler, saat } from "./fixtures/para-254-ortak.mjs";
+import { islemler, kapanissiz, kartSatiriTutar, saat } from "./fixtures/para-254-ortak.mjs";
 import { bootVersion, tagsAvailable } from "./guvenilirlik/surumler.mjs";
 import { removeTestDir } from "./helpers.mjs";
 import { __devirUygulamaTest } from "../server/routes/devir.mjs";
@@ -296,6 +296,8 @@ const ESKI_DOSYA = {
   P49: { adim: P49_ADIM, beklenen: [150, 150] },
 };
 const iadeKaydi = (dosya, cari) => Object.values(JSON.parse(sorgu(dosya, "SELECT payment_json AS j FROM invoices WHERE account_id = ? AND kind = 'sale_return'", cari)[0].j).heldCutItems)[0].map(row => row.take);
+// Taksit Kartları'nda tahsilat dışında kapananların sütunu o sürümde yoktu (S-258-14 = A): satır onlarsız karşılaştırılır, sütunlu satırın toplamı ayrıca denetlenir.
+const kapanissizGorunum = g => ({ ...g, "taksit-kartlari": g["taksit-kartlari"].map(kapanissiz) });
 const P49B = { P49b: { adim: [...P49_ADIM, faturaya("12.01", 0, 300)], beklenen: [150, 150] } };
 describe(`2.5.5 para-1 — ${ESKI} ile devredilmiş dosya`, { skip: tagsAvailable([ESKI]) ? false : `${ESKI} etiketi yok` }, () => {
   const kokler = [];
@@ -364,7 +366,8 @@ describe(`2.5.5 para-1 — ${ESKI} ile devredilmiş dosya`, { skip: tagsAvailabl
     assert.deepEqual([gecikmis(r.once, "P48"), gecikmis(r.once, "P49"), ozet(r.once.gorunum.P01)], [50, 0, "0 · 0,300,300"], "ön koşul: eski sürümde yanlış");
     for (const no of Object.keys(ESKI_DOSYA)) {
       if (["P48", "P49"].includes(no)) assert.equal(gecikmis(r.simdi, no), 150, `${no} düzelir`);
-      else assert.deepEqual(r.simdi.gorunum[no], r.once.gorunum[no], `${no}: ${ESKI}'teki gibi`);
+      else assert.deepEqual(kapanissizGorunum(r.simdi.gorunum[no]), kapanissizGorunum(r.once.gorunum[no]), `${no}: ${ESKI}'teki gibi`);
+      for (const row of r.simdi.gorunum[no]["taksit-kartlari"]) assert.equal(...kartSatiriTutar(row), `${no}: Toplam = Ödenen + kapanışlar + Kalan`);
       assert.equal(r.simdi.gorunum[no].bakiye, r.once.gorunum[no].bakiye, `${no}: bakiye`);
     }
     assert.deepEqual([r.simdi.hesap, r.simdi.fark, r.simdi.kirmizi], [r.once.hesap, [], []], "120, 128; Kural Değişikliği Farkı ve kırmızı yok");
