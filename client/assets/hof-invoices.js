@@ -1382,6 +1382,7 @@
   let itemTimer = 0;
   let itemTicket = 0;
   let searchRow = -1;
+  let searchDue = false; // yazılan adın / kodun listesi daha gelmedi
   // v2.0.16 (müşteri): öneri listesi tablonun kaydırma kutusunda kırpılıyordu (altı görünmüyordu). Liste artık pencereye
   // göre sabit konumlu: yazılan kutunun hemen altında, altta yer yoksa üstünde açılır; pencere kayınca yeniden yerleşir.
   function placeHits(list) {
@@ -1404,6 +1405,7 @@
   function searchItems(index, q, anchor = "name") {
     clearTimeout(itemTimer);
     searchRow = index;
+    searchDue = true;
     itemTimer = setTimeout(async () => {
       const own = ++itemTicket;
       let items = [];
@@ -1413,6 +1415,7 @@
         items = [];
       }
       if (own !== itemTicket) return;
+      searchDue = false;
       const list = body()?.querySelector(`[data-hits="${index}"]`);
       const form = view.form;
       const line = form?.lines[index];
@@ -1437,12 +1440,27 @@
     const list = node.closest("[data-hits]");
     pickItem(Number(list.dataset.hits), JSON.parse(list.dataset.items || "[]").find(item => item.id === node.dataset.item));
   };
+  // Miktar'a geçilince kutudaki "1" seçilidir (Tab'daki gibi): yazılan miktar onun yerine geçer, önüne eklenmez.
+  function focusQty(index) {
+    const box = lineInput(index, "qty");
+    box?.focus();
+    box?.select();
+  }
+  /** Enter'da imleç yanıt beklenmeden Miktar'a geçmişti; ürün bulunamadı ve henüz miktar yazılmadıysa yazılan kutuya döner. */
+  function backFromQty(index, field) {
+    const [qty, box] = [lineInput(index, "qty"), lineInput(index, field)];
+    if (!box || document.activeElement !== qty || qty.selectionStart !== 0 || qty.selectionEnd !== qty.value.length) return false;
+    box.focus();
+    box.setSelectionRange(box.value.length, box.value.length);
+    return true;
+  }
   // Seçimden sonra bekleyen/yolda olan arama yanıtı listeyi yeniden açmasın (13.10.2026: yavaş sunucuda geç gelen yanıt seçili satırın
   // üstüne listeyi geri getiriyordu). Başka satırın araması sürer.
   function dropSearch(index) {
     if (searchRow !== index) return;
     clearTimeout(itemTimer);
     itemTicket += 1;
+    searchDue = false;
   }
   function pickItem(index, item, { focus = true } = {}) {
     const form = view.form;
@@ -1453,7 +1471,7 @@
     // Önce odaktaki kutudan çık: çıkarken tetiklenen "change" yazılan değeri ("fk-a4") satıra geri yazmasın; sonra
     // kartın adı ve Stok Kodu yazılır ve satır yeniden çizilir (odak korunması yazılan metni de geri getirmez).
     if (focus) document.activeElement?.blur?.();
-    Object.assign(line, { itemId: item.id, name: item.name, pickedName: item.name, code: item.code || "", unit: item.unit || "Adet", itemKind: item.kind, available: item.available, newItem: false, newSalePrice: "" });
+    Object.assign(line, { itemId: item.id, name: item.name, pickedName: item.name, code: item.code || "", pickedCode: item.code || "", unit: item.unit || "Adet", itemKind: item.kind, available: item.available, newItem: false, newSalePrice: "" });
     // 2.4.3 (H8): stok kartında KDV oranı tanımlıysa kalemin KDV'si ondan gelir (kullanıcı değiştirebilir); tanımsızsa formun varsayılanı kalır.
     if (item.vatRate !== null && item.vatRate !== undefined && item.vatRate !== "") line.vatRate = String(item.vatRate);
     const price = form.side === "sale" ? item.salePrice : item.unitPrice;
@@ -1466,7 +1484,7 @@
     renderLines();
     loadPrices(index);
     scheduleCalc();
-    if (focus) body()?.querySelector(`[data-l="${index}"][data-f="qty"]`)?.focus();
+    if (focus) focusQty(index);
   }
   // "+ Yeni Stok Kartı": kalem stoklu mal olur; kart, fatura (ya da taslak) kaydedilince aynı işlemde açılır.
   function markNewItem(index, { focus = true } = {}) {
@@ -1477,7 +1495,7 @@
     renderLines();
     scheduleCalc(0);
     // 2.4.3 (keşif B13): stoktan seçilen kalemdeki gibi odak Miktar'da (önceden Birim'e atlıyordu; hızlı yazan miktarı Birim kutusuna yazıyordu).
-    if (focus) body()?.querySelector(`[data-l="${index}"][data-f="qty"]`)?.focus();
+    if (focus) focusQty(index);
   }
 
   // ---------- Ödeme ----------
@@ -2327,7 +2345,7 @@
         return scheduleCalc(0);
       }
       // Ad kutusundan Tab / tıklamayla çıkılınca da (yalnız Enter ya da listeden değil) tam adı yazılan ürün bağlanır; yoksa satır stoksuz hizmet kalemi olarak kalıyor, stok düşmüyordu. (Stoğa Mal Alışı'nda bunun DİKKAT uyarısı var.)
-      if (target.dataset.f === "name" && form.scenario === "goods_sale" && !line.itemId && !line.newItem && !String(line.code || "").trim() && target.value.trim()) {
+      if (target.dataset.f === "name" && form.scenario === "goods_sale" && !line.itemId && !line.newItem && codeFree(line) && target.value.trim()) {
         rememberPick(form, pickByName(Number(target.dataset.l), target.value.trim()));
       }
       if (target.dataset.f === "vatRate") {
@@ -2432,10 +2450,11 @@
           event.preventDefault();
           return void rememberPick(view.form, pickByCode(index, target.value.trim()));
         }
-        if (list && !list.hidden) {
+        const waiting = searchDue && searchRow === index && Boolean(target.value.trim());
+        if (list && (!list.hidden || waiting)) {
           event.preventDefault();
-          // Liste hâlâ önceki harflerinse ilk satırı yazılan ürün değildir: tam uyan ad bağlanır, yoksa yeni liste açılır.
-          if (list.dataset.q !== target.value.trim()) return void rememberPick(view.form, pickByName(index, target.value.trim(), { ask: true }));
+          // Liste daha gelmediyse ya da hâlâ önceki harflerinse ilk satırı yazılan ürün değildir: tam uyan ad bağlanır, yoksa yeni liste açılır.
+          if (waiting || list.dataset.q !== target.value.trim()) return void rememberPick(view.form, pickByName(index, target.value.trim(), { ask: true }));
           const first = list.querySelector("li.is-exact[data-item]") || list.querySelector("li[data-item]");
           if (first) pickFromList(first);
           else if (list.querySelector("li[data-new-item]")) markNewItem(index);
@@ -2454,6 +2473,8 @@
   }
   // Adı aranırken yanıt alınamayan kalemler (bağlantı o an koptu): Kaydet bir kez daha arar, yine olmazsa durur — yoksa satır sessizce stoksuz hizmet kalemi olarak kaydedilir.
   const nameMissed = new WeakSet();
+  // Kod boşsa ya da ad elle değiştirilmeden önce seçilen ürünün koduysa yazılan ad ürünü belirler; kullanıcının yazdığı kod ezilmez.
+  const codeFree = line => !String(line.code || "").trim() || String(line.code).trim() === line.pickedCode;
   /** Kaydet, süren ürün aramasının bitmesini bekler. */
   function rememberPick(form, promise) {
     const pick = Promise.all([form.pickPending, promise]).finally(() => {
@@ -2466,13 +2487,22 @@
     const active = document.activeElement;
     return !active || active === document.body || stays.some(field => active === lineInput(index, field));
   };
+  let namePick = "";
   /**
    * Tam adı yazılmış TEK ürün satıra bağlanır; aynı adda birden çok ürün varsa ya da satır bu arada değiştiyse dokunulmaz. Odak kullanıcının gittiği yerde kalır.
-   * ask: Enter'a basıldı, açık liste önceki harflerindi — bağlanacak ürün yoksa yazılanın kendi listesi açılır (hiç ürün çıkmadıysa Enter "+ Yeni Stok Kartı"dır).
+   * ask: Enter'a basıldı, açık liste önceki harflerindi — imleç yanıt beklenmeden Miktar'a geçer (yazılan miktar ada eklenmesin); bağlanacak ürün yoksa yazılanın kendi listesi açılır (hiç ürün
+   * çıkmadıysa Enter "+ Yeni Stok Kartı"dır).
    */
   async function pickByName(index, name, { ask = false } = {}) {
     const form = view.form;
     const asked = form.lines[index];
+    const key = `${index}|${name}`;
+    if (!ask && namePick === key) return; // Miktar'a geçerken ad kutusundan çıkıldı: aynı arama sürüyor
+    if (ask) {
+      namePick = key;
+      dropSearch(index);
+      focusQty(index);
+    }
     const plain = value => String(value || "").trim().toLocaleLowerCase("tr-TR");
     let items = [];
     try {
@@ -2481,6 +2511,8 @@
     } catch {
       if (asked) nameMissed.add(asked);
       return;
+    } finally {
+      if (ask && namePick === key) namePick = "";
     }
     const same = items.filter(item => plain(item.name) === plain(name));
     const at = view.form === form ? form.lines.indexOf(asked) : -1;
@@ -2489,6 +2521,7 @@
     if (same.length === 1) return pickItem(at, same[0], { focus });
     if (!ask) return;
     if (!items.length && canCreateItem(form, asked)) return markNewItem(at, { focus });
+    backFromQty(at, "name");
     searchItems(at, name);
   }
   // leave (UI4): kod kutusundan Tab / tıklamayla çıkıldı — liste açılmaz; eşleşme yoksa satırda not; odak kullanıcının gittiği yerde kalır (aynı
@@ -2501,6 +2534,7 @@
     if (!line || (leave && codePick === key)) return;
     codePick = key;
     dropSearch(index);
+    if (!leave) focusQty(index); // Enter: yazılan miktar koda eklenmesin
     const linked = line.itemId;
     let items = [];
     try {
@@ -2515,7 +2549,7 @@
     if (at < 0 || String(line.code || "").trim() !== code || line.itemId !== linked) return;
     const exact = items.find(item => item.exact);
     if (exact) return pickItem(at, exact, { focus: mayFocus(at, leave ? ["name"] : ["name", "code"]) });
-    if (!leave) return searchItems(at, code, "code");
+    if (!leave && backFromQty(at, "code")) return searchItems(at, code, "code");
     const note = body()?.querySelector(`[data-stock-note="${at}"]`);
     if (note) note.innerHTML = '<span class="hof-inv-warn" data-code-miss>Bu kodla ürün yok; adı yazın ya da kodu düzeltin.</span>';
   }
@@ -2727,7 +2761,8 @@
     };
     const firstLineFocus = () => focusNode(lineInput(firstEmptyLine(form), isReturn(form.kind) ? "qty" : "name"));
     if (error) error.textContent = "";
-    const wrongDate = HOF.dateProblem(body()) || form.lostDate;
+    const lostBox = form.lostDate && body()?.querySelector(form.lostDate.box);
+    const wrongDate = HOF.dateProblem(body()) || (lostBox && !lostBox.value ? form.lostDate : null);
     form.lostDate = null;
     if (wrongDate) return fail(wrongDate.message, () => focusNode(wrongDate.input || body()?.querySelector(wrongDate.box)));
     // v2.0.23 (2. gözden geçirme): yük, bekleyen hesap ve "Tamamı Peşin" bitmeden kuruluyordu (sunucu yavaşken ekranda peşin

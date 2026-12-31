@@ -154,6 +154,66 @@ try {
     esit([await deger(0, "name"), await taslakKaydet()], ["Montaj", "/Montaj/1 · 360"], "silinen satırın ürünü başka satıra yazılmaz");
   });
 
+  await adim("9. Enter'dan sonra hemen miktar", async () => {
+    // Miktar'a TIKLAMADAN 125 yazılır: kutuda duran 1'in önüne (1251) ya da Kod / Ad kutusuna (8690077125, Kıskaç3) gitmez. [ad, seçim, ağ]
+    const secimler = {
+      "barkod + Enter, 1 sn sonra": async () => {
+        await page.click(`${F} ${satir(0, "code")}`);
+        await page.keyboard.type("8690077");
+        await page.keyboard.press("Enter");
+        await page.waitForTimeout(1000);
+      },
+      "listeden fareyle": async () => {
+        await page.click(`${F} ${satir(0, "name")}`);
+        await o.yaz("Kısa");
+        await oneri(0, 1);
+        await page.click(`${F} [data-hits="0"] li[data-item]`);
+        await page.waitForTimeout(400);
+      },
+      "kod + Tab": async () => {
+        await page.click(`${F} ${satir(0, "code")}`);
+        await page.keyboard.type("8690077");
+        await page.keyboard.press("Tab");
+        await page.waitForTimeout(700);
+      },
+    };
+    for (const [ad, sec] of Object.entries(secimler)) {
+      await yeniFatura();
+      await sec();
+      await o.yaz("125");
+      esit([await deger(0, "name"), await deger(0, "code"), await deger(0, "qty")], ["Kısa Dolap", "8690077", "125"], ad);
+      esit(await taslakKaydet(), "8690077/Kısa Dolap/125 · 1350000", `${ad}: kayıt`);
+    }
+    await yeniFatura();
+    await yavas(URUNLER, async () => {
+      await page.click(`${F} ${satir(0, "code")}`);
+      await page.keyboard.type("8690077");
+      await page.keyboard.press("Enter");
+      await page.waitForTimeout(250);
+      await o.yaz("125");
+      await page.waitForFunction(([sel, ad]) => document.querySelector(sel)?.value === ad, [`${F} ${satir(0, "name")}`, "Kısa Dolap"], { timeout: 5000 }).catch(() => null);
+    });
+    esit([await deger(0, "code"), await deger(0, "qty")], ["8690077", "125"], "yavaş ağda barkod + Enter + 125");
+    esit(await taslakKaydet(), "8690077/Kısa Dolap/125 · 1350000", "yavaş ağda barkodun kaydı");
+    // Ad + Enter + 3: açık liste önceki harflerin (Kıs), sonra hiç açılmamış liste (ad bir solukta yazıldı).
+    for (const [ad, yaz] of [["açık eski liste", async () => { await o.yaz("Kıs"); await oneri(0, 2); await page.keyboard.type("kaç"); }], ["liste hiç açılmadan", () => page.keyboard.type("Kıskaç")]]) {
+      await yeniFatura();
+      await page.click(`${F} ${satir(0, "name")}`);
+      await yaz();
+      await page.keyboard.press("Enter");
+      await page.keyboard.type("3");
+      await page.waitForFunction(sel => document.querySelector(sel)?.value === "KSK", `${F} ${satir(0, "code")}`, { timeout: 5000 }).catch(() => null);
+      esit([await deger(0, "name"), await deger(0, "qty"), await taslakKaydet()], ["Kıskaç", "3", "KSK/Kıskaç/3 · 180"], ad);
+    }
+    // Olmayan barkod: imleç yazılan kutuya döner, liste nedenini söyler.
+    await yeniFatura();
+    await page.click(`${F} ${satir(0, "code")}`);
+    await page.keyboard.type("000999");
+    await page.keyboard.press("Enter");
+    await page.waitForSelector(`${F} [data-hits="0"]:not([hidden]) li.is-empty`, { timeout: 5000 }).catch(() => null);
+    esit([await odak(), await o.metin(`${F} [data-hits="0"]:not([hidden]) li.is-empty`), await deger(0, "qty")], ["code", "Bu Stok Kodu ile ürün yok.", "1"], "olmayan barkod");
+  });
+
   await adim("3. Kısa ekranda öneri listesi", async () => {
     await page.setViewportSize({ width: 1366, height: 600 });
     await yeniFatura();
@@ -217,6 +277,23 @@ try {
     await page.waitForTimeout(500);
     esit([await formHatasi(), await page.$eval(`${F} [data-payf="dueDate"]`, node => node === document.activeElement).catch(() => "form kapandı"), kayitlar()], ["Vade Tarihi geçerli bir tarih değil. Takvimden seçin.", true, once], "bölüm yeniden çizilse de söylenir");
     esit(await taslakKaydet(), "KSK/Kıskaç/1 · 60", "vade boş bırakılırsa kaydedilir");
+    // Kutu sonradan geçerli tarihle dolarsa ya da satırı silinirse ilk Kaydet kaydeder.
+    await yazilan();
+    await page.waitForSelector(`${F} [data-payf="dueDate"]`);
+    await olmayanGun(`${F} [data-payf="dueDate"]`);
+    await page.click(`${F} [data-rest="installments"]`);
+    await page.click(`${F} [data-rest="open"]`);
+    await page.waitForTimeout(300);
+    const [bugun] = await page.$eval(`${F} [data-f="issueDate"]`, node => [node.value]);
+    await page.fill(`${F} [data-payf="dueDate"]`, bugun);
+    esit(await taslakKaydet(), "KSK/Kıskaç/1 · 60", "yerine geçerli vade yazılınca");
+    await yazilan();
+    await page.click(`${F} [data-act="pay-add-cheque"]`);
+    await page.waitForSelector(`${F} [data-pay="cheques"][data-f="dueDate"]`);
+    await olmayanGun(`${F} [data-pay="cheques"][data-f="dueDate"]`);
+    await page.click(`${F} [data-pay="cheques"][data-act="pay-remove"]`);
+    await page.waitForTimeout(300);
+    esit(await taslakKaydet(), "KSK/Kıskaç/1 · 60", "tarihi yanlış çek satırı silinince");
   });
 
   await adim("5. Takvimde olmayan gün: öbür formlar", async () => {
@@ -362,6 +439,11 @@ try {
     const ilk = await oku(1, "unitPrice");
     await kod(govde, 1, "8690077", "Kısa Dolap");
     esit([ilk, await oku(1, "unitPrice")], ["50,00", "9.000,00"], "aynı satırda ürün değişince yeni ürünün fiyatı gelir");
+    // Ad kutusuna başka ürünün adı yazılıp Tab'la çıkılır: kod, fiyat ve stok bağı da onun olur (önceki ürünün kodu engel değil).
+    await doldur(govde, 1, "name", "Kıskaç");
+    await page.waitForFunction(sel => document.querySelector(sel)?.value === "KSK", `${govde} ${satir(1, "code")}`, { timeout: 5000 }).catch(() => null);
+    esit([await oku(1, "name"), await oku(1, "code"), await oku(1, "unitPrice")], ["Kıskaç", "KSK", "50,00"], "ürün adla değişince");
+    await kod(govde, 1, "8690077", "Kısa Dolap");
     await doldur(govde, 1, "unitPrice", "75");
     await kod(govde, 1, "KSK", "Kıskaç");
     esit([await oku(1, "name"), await oku(1, "unitPrice")], ["Kıskaç", "75"], "elle yazılan fiyat ürün değişince kalır");

@@ -509,11 +509,33 @@
   const hideHits = () => body()?.querySelectorAll(".hof-inv-item-hits:not([hidden])").forEach(list => (list.hidden = true));
   const askItems = async q => (await HOF.api(`${API}/items?q=${encodeURIComponent(q)}`)).items;
   const unlink = line => Object.assign(line, { itemId: "", stock: null, codeMiss: false });
+  let searchDue = -1; // yazılan adı / kodu aranan, listesi daha gelmemiş satır
+  function dropSearch() {
+    clearTimeout(itemTimer);
+    itemTicket += 1;
+    searchDue = -1;
+  }
+  // Miktar'a geçilince kutudaki "1" seçilidir (Tab'daki gibi): yazılan miktar onun yerine geçer, önüne eklenmez.
+  function focusQty(index) {
+    const box = lineInput(index, "qty");
+    box?.focus();
+    box?.select();
+  }
+  /** Enter'da imleç yanıt beklenmeden Miktar'a geçmişti; ürün bulunamadı ve henüz miktar yazılmadıysa yazılan kutuya döner. */
+  function backFromQty(index, field) {
+    const [qty, box] = [lineInput(index, "qty"), lineInput(index, field)];
+    if (!box || document.activeElement !== qty || qty.selectionStart !== 0 || qty.selectionEnd !== qty.value.length) return false;
+    box.focus();
+    box.setSelectionRange(box.value.length, box.value.length);
+    return true;
+  }
   function searchItems(index, q, anchor) {
     clearTimeout(itemTimer);
+    searchDue = index;
     itemTimer = setTimeout(async () => {
       const own = ++itemTicket;
       const items = await askItems(q).catch(() => []);
+      if (own === itemTicket) searchDue = -1;
       const list = body()?.querySelector(`[data-hits="${index}"]`);
       if (own !== itemTicket || !list || document.activeElement !== lineInput(index, anchor)) return;
       list.innerHTML =
@@ -546,10 +568,9 @@
     const form = view.form;
     const line = form?.lines[index];
     if (!item || !line) return;
-    clearTimeout(itemTimer);
-    itemTicket += 1;
+    dropSearch();
     if (focus) document.activeElement?.blur?.();
-    Object.assign(line, { itemId: item.id, itemName: item.name, name: item.name, code: item.code || "", unit: item.unit || "Adet", codeMiss: false, stock: { kind: item.kind, available: item.available, ordered: item.ordered, salePrice: item.salePrice } });
+    Object.assign(line, { itemId: item.id, itemName: item.name, itemCode: item.code || "", name: item.name, code: item.code || "", unit: item.unit || "Adet", codeMiss: false, stock: { kind: item.kind, available: item.available, ordered: item.ordered, salePrice: item.salePrice } });
     if (!form.allVat && item.vatRate !== null && item.vatRate !== undefined && item.vatRate !== "") line.vatRate = String(item.vatRate);
     if (!line.unitPrice || line.unitPrice === line.autoPrice) {
       line.unitPrice = "";
@@ -559,21 +580,29 @@
     hideHits();
     renderLines();
     scheduleCalc(0);
-    if (focus) lineInput(index, "qty")?.focus();
+    if (focus) focusQty(index);
   }
-  // Yazılan kod / ad tek bir ürüne tam uyuyorsa o ürün seçilir (barkod + Enter, Tab ile çıkış). Kutudan çıkıldıysa odak kullanıcının gittiği yerde kalır.
+  // Yazılan kod / ad tek bir ürüne tam uyuyorsa o ürün seçilir (barkod + Enter, Tab ile çıkış). Enter'da imleç yanıt beklenmeden Miktar'a geçer (yazılan miktar koda / ada eklenmesin); kutudan
+  // çıkıldıysa odak kullanıcının gittiği yerde kalır.
+  let typedPick = "";
   async function pickTyped(index, field, typed, { leave = false } = {}) {
     const form = view.form;
     const line = form?.lines[index];
-    if (!line || !typed) return;
-    clearTimeout(itemTimer);
-    itemTicket += 1;
+    const key = `${index}|${field}|${typed}`;
+    if (!line || !typed || (leave && typedPick === key)) return; // Enter'la başlayan aynı arama sürüyor
+    dropSearch();
+    if (!leave) {
+      typedPick = key;
+      focusQty(index);
+    }
     let items;
     try {
       items = await askItems(typed);
     } catch (error) {
       if (view.form === form) line.lookupFailed = true;
       return;
+    } finally {
+      if (!leave && typedPick === key) typedPick = "";
     }
     if (view.form !== form || form.lines.indexOf(line) < 0 || line.itemId || String(line[field] || "").trim() !== typed || (field === "code" && leave && !nameFree(line))) return;
     line.lookupFailed = false;
@@ -585,13 +614,15 @@
       const active = document.activeElement;
       return pickItem(at, same[0], { focus: !active || active === document.body || active === lineInput(at, "name") || (!leave && active === lineInput(at, "code")) });
     }
-    if (!leave) return searchItems(at, typed, field);
+    if (!leave && backFromQty(at, field)) return searchItems(at, typed, field);
     if (field !== "code") return;
     line.codeMiss = !same.length;
     syncNote(at);
   }
   // Adı boş ya da önceki seçimden kalmış satırda yazılan kod ürünü belirler; kullanıcının yazdığı ad ezilmez.
   const nameFree = line => !line.name.trim() || line.name === line.itemName;
+  // Kod boşsa ya da ad elle değiştirilmeden önce seçilen ürünün koduysa yazılan ad ürünü belirler; kullanıcının yazdığı kod ezilmez.
+  const codeFree = line => !line.code.trim() || line.code.trim() === line.itemCode;
   const rememberPick = (form, promise) => {
     const all = Promise.all([form.pick, promise]).finally(() => {
       if (form.pick === all) form.pick = null;
@@ -732,7 +763,7 @@
       line[field] = target.value;
       const typed = target.value.trim();
       if (field === "code" && typed && !line.itemId && nameFree(line)) rememberPick(form, pickTyped(index, "code", typed, { leave: true }));
-      if (field === "name" && typed && !line.itemId && !line.code.trim()) rememberPick(form, pickTyped(index, "name", typed, { leave: true }));
+      if (field === "name" && typed && !line.itemId && codeFree(line)) rememberPick(form, pickTyped(index, "name", typed, { leave: true }));
       if (field === "vatRate") {
         syncAutoPrice(form, line);
         renderLines();
@@ -786,9 +817,10 @@
       if (event.key !== "Enter") return;
       event.preventDefault();
       if (field === "code" && target.value.trim()) return void rememberPick(view.form, pickTyped(index, "code", target.value.trim()));
-      if (!list || list.hidden) return;
-      // Liste hâlâ önceki harflerinse ilk satırı yazılan ürün değildir: tam uyan ad bağlanır, yoksa yeni liste açılır.
-      if (list.dataset.q !== target.value.trim()) return void rememberPick(view.form, pickTyped(index, "name", target.value.trim()));
+      const waiting = searchDue === index && Boolean(target.value.trim());
+      if (!list || (list.hidden && !waiting)) return;
+      // Liste daha gelmediyse ya da hâlâ önceki harflerinse ilk satırı yazılan ürün değildir: tam uyan ad bağlanır, yoksa yeni liste açılır.
+      if (waiting || list.dataset.q !== target.value.trim()) return void rememberPick(view.form, pickTyped(index, "name", target.value.trim()));
       const item = list.querySelector("li.is-exact[data-item]") || list.querySelector("li[data-item]");
       if (item) return pickFromList(item);
       list.hidden = true;
