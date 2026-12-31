@@ -1,4 +1,4 @@
-"""Dar kontrol metnini üretir: python3 -I metin.py <paket> <eski ağaç> <yeni ağaç> <taban commit> <uç commit> [2.5.7 ağacı] [--fark <taban>..<uç>]…  → dar/<paket>.md
+"""Dar kontrol metnini üretir: python3 -I metin.py <paket> <eski ağaç> <yeni ağaç> <taban commit> <uç commit> [2.5.7 ağacı] [--fark <taban>..<uç>]… [--agac <commit>]  → dar/<paket>.md
 Kararlar 2.5.8-SORULAR.md'den AYNEN alınır (kullanıcının gördüğü soru, örnek ve seçilen şık); paketin soru numaraları ve bakılacak yerler aşağıdaki tabloda."""
 import re
 import sys
@@ -90,11 +90,16 @@ def main():
     # --fark <taban>..<uç> (yinelenebilir): paketin kodu ortak ağaca birden çok adımda girdiyse öbür aralıklar.
     ekler = [sys.argv[i + 1].split("..") for i, s in enumerate(sys.argv) if s == "--fark"]
     sys.argv = [s for i, s in enumerate(sys.argv) if s != "--fark" and sys.argv[i - 1] != "--fark"]
+    # --agac <commit>: YENİ ağaç farkın ucunda değil, başka paketlerin de birleştiği ortak deneme ağacının bu commit'indeyse.
+    agac = sys.argv[sys.argv.index("--agac") + 1] if "--agac" in sys.argv else ""
+    if agac:
+        yer = sys.argv.index("--agac")
+        del sys.argv[yer:yer + 2]
     paket, eski, yeni, taban, uc = sys.argv[1:6]
     baslik, sorular, isler, ek_isler, bak = PAKETLER[paket]
     metin = SORULAR.read_text(encoding="utf8")
     bolum = [f"# DAR KONTROL — {paket}: {baslik}", "", "Önce `ORTAK.md` (aynı klasör) okunur ve uygulanır.", "",
-             f"- YENİ ağaç: `{yeni}` ({uc[:9]})", f"- ESKİ ağaç: `{eski}` ({'düzeltmeden önceki hâl, ' + taban[:9] if paket.startswith('duzeltme') else '2.5.7'})",
+             f"- YENİ ağaç: `{yeni}` " + (f"({agac[:9]}; ortak deneme ağacı: içinde sürümün başka paketleri de var, onlar bu incelemenin konusu değildir. Bir hata yalnız öbür paketle birlikteyken çıkıyorsa yine bulgudur, öyle yazın)" if agac else f"({uc[:9]})"), f"- ESKİ ağaç: `{eski}` ({'düzeltmeden önceki hâl, ' + taban[:9] if paket.startswith('duzeltme') else '2.5.7'})",
              f"- FARK: `git -C {yeni} diff {taban} {uc} -- server client bulut test package.json`",
              *[f"- FARK (aynı paket, sonraki adım): `git -C {yeni} diff {a} {b} -- server client bulut test package.json`" for a, b in ekler],
              *(["- 2.5.7 ağacı (müşterideki sürüm; \"ikisinde de\" ayrımı için): `" + sys.argv[6] + "`"] if len(sys.argv) > 6 else []),
