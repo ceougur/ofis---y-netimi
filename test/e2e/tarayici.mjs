@@ -6,8 +6,12 @@ const MOTORLAR = { chromium, firefox, webkit };
 export const motorAdi = process.env.E2E_MOTOR || "chromium";
 if (!MOTORLAR[motorAdi]) throw new Error(`E2E_MOTOR tanınmadı: ${motorAdi} (chromium, firefox ya da webkit)`);
 
+// Firefox: sunucunun "cross-origin-opener-policy" başlığı yeni oturumun ilk sayfasını ayrı sürece taşır; Playwright o geçişte sayfanın izini ara sıra kaybeder: sayfa açılır, sunucu bütün dosyaları
+// yanıtlar ama page.goto hiç bitmez. 31.12.2026'da 40'ar açılışla sayıldı: başlık varken 15 takılma, başlık yokken 0, bu ayar kapalıyken 0. Programın başlığı değişmez, yalnız denemede açılan Firefox'un ayarı.
+const MOTOR_AYARI = { firefox: { firefoxUserPrefs: { "browser.tabs.remote.useCrossOriginOpenerPolicy": false } } };
+
 export async function tarayiciAc(secenek = {}) {
-  const browser = await MOTORLAR[motorAdi].launch(secenek);
+  const browser = await MOTORLAR[motorAdi].launch({ ...MOTOR_AYARI[motorAdi], ...secenek });
   const acilan = browser.browserType().name();
   if (acilan !== motorAdi) throw new Error(`Açılan tarayıcı ${acilan}, istenen ${motorAdi}`);
   console.log(`Tarayıcı motoru: ${acilan} ${browser.version()}`);

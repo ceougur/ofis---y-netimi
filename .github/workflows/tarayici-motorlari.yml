@@ -1,4 +1,4 @@
-# 2.5.8 Z-4 DENEMESİ: gerçek Safari (macOS), WebKit'in Mac derlemesinde çöküşün nedeni, Firefox'ta ara sıra bitmeyen açılış. Yalnız claude/ajan-258-motor dalında koşar; kapıya girmez.
+# 2.5.8 Z-4 DENEMESİ. Yalnız claude/ajan-258-motor dalında koşar; kapıya girmez.
 name: Tarayıcı Motorları (deneme)
 on:
   push:
@@ -15,12 +15,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: macos-15, is: safari }
-          - { os: macos-26, is: safari }
-          - { os: macos-15, is: webkit }
-          - { os: ubuntu-24.04, is: firefox }
+          - { os: ubuntu-24.04, is: dosya, motor: webkit }
+          - { os: macos-15, is: dosya, motor: webkit }
+          - { os: ubuntu-24.04, is: yigin, motor: webkit }
+          - { os: ubuntu-24.04, is: gezinti, motor: firefox }
     env:
-      E2E_MOTOR: ${{ matrix.is == 'safari' && 'chromium' || matrix.is }}
+      KANIT_DIR: kanit-cikti
+      E2E_MOTOR: ${{ matrix.motor }}
       HUKUK_LICENSE_URL: "http://127.0.0.1:9"
     steps:
       - uses: actions/checkout@v4
@@ -29,18 +30,19 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - if: matrix.is != 'safari'
-        run: npx playwright install --with-deps ${{ matrix.is }}
-      - if: matrix.is == 'safari'
+      - run: npx playwright install --with-deps ${{ matrix.motor }}
+      - if: matrix.is == 'dosya'
+        run: node --disable-warning=ExperimentalWarning test/e2e/motor-tani-dosya.mjs
+      - if: matrix.is == 'gezinti'
+        run: for i in 1 2 3; do node tools/kanit.mjs kos motor-firefox-211-$i npm run test:senaryo-211 || exit 1; done
+      # Çöken motorun iç yığını: çekirdek dökümü + gdb (dışa açık işlev adları).
+      - if: matrix.is == 'yigin'
         run: |
-          sudo safaridriver --enable || true
-          node --disable-warning=ExperimentalWarning test/e2e/motor-safari.mjs
-      - if: matrix.is == 'webkit'
-        run: node --disable-warning=ExperimentalWarning test/e2e/motor-tani-mac.mjs
-      - if: matrix.is == 'firefox'
-        run: node --disable-warning=ExperimentalWarning test/e2e/motor-tani-coop.mjs
-        env: { ADET: "40" }
-      # Ekran görüntüleri küçük tek sayfalara dizilip günlüğe yazılır (ek dosya indirme bu oturumda kapalı); okuyan taraf çözüp BAKAR.
-      - if: ${{ !cancelled() && matrix.is == 'safari' }}
-        run: |
-          python3 -m venv resim-ortam && ./resim-ortam/bin/pip -q install pillow && ./resim-ortam/bin/python .github/resim-dizi.py || true
+          sudo apt-get install -y -q gdb > /dev/null
+          sudo sysctl -w kernel.core_pattern=/tmp/dokum.%e.%p; ulimit -c unlimited
+          DENEYLER=tikla node --disable-warning=ExperimentalWarning test/e2e/motor-tani-kapanis.mjs || true
+          ls -la /tmp/dokum.* || true
+          for d in $(ls /tmp/dokum.* | head -1); do
+            exe=$(find ~/.cache/ms-playwright -name 'WPEWebProcess' -type f | head -1); echo "exe $exe"
+            LD_LIBRARY_PATH=$(dirname $(find ~/.cache/ms-playwright -name 'libWPEWebKit-*.so*' | head -1)) timeout 240 gdb -batch -ex "set print frame-arguments none" -ex "bt 60" "$exe" "$d" 2>&1 | grep '^#' | cut -c1-260 || true
+          done
