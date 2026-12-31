@@ -1,6 +1,6 @@
 # 2.5.8 kod ajanları — ortak yönerge
 
-Ana oturum yazdı (31.12.2026). Kullanıcı yanıtları 31.12.2026 07.47'de verdi; ilk dalga başladı. Kararı S-258-6 = B: bütün işler TEK SÜRÜMDE (2.5.8) çıkar. Bağlamınızdaki CLAUDE.md aynen geçerli; burada yalnız bu sürüme özgü olan yazılı.
+Ana oturum yazdı (31.12.2026). Kullanıcı yanıtları 31.12.2026 07.47'de verdi; ilk dalga saat 10.00'da başlar. Kararı S-258-6 = B: bütün işler TEK SÜRÜMDE (2.5.8) çıkar. Bağlamınızdaki CLAUDE.md aynen geçerli; burada yalnız bu sürüme özgü olan yazılı.
 Okunacaklar, sırayla: görev metniniz → görevinizde adı geçen plan bölümü (`docs/devir/2.5.8-GOREVLER/plan-arastirma/isler/<ad>/plan.md`, yalnız kendi işinizin başlığı) → `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` §5.
 
 ## Çalışma yeri

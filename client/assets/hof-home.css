@@ -55,6 +55,7 @@ html.hof-home {
   --home-cek: #b03a68;
   --home-taksit: #4353b5;
   --home-banka: #1f5f93;
+  --home-teklif: #5c7320;
   --home-rapor: #2f6470;
   --home-personel: #56658f;
   --home-kilavuz: #5d6a66;
@@ -926,7 +927,7 @@ html.hof-home #hof-sidecard > #hof-side-settings {
   justify-content: center;
   gap: 4px;
   width: 100%;
-  min-height: calc(var(--home-simge-boy) + var(--home-kalem-yazi)); /* çekmecede kullanıcı kutusu açıkken de adla simge üst üste binmez */
+  min-height: calc(var(--menu-simge) + var(--home-kalem-yazi)); /* çekmecede kullanıcı kutusu açıkken de adla simge üst üste binmez */
   max-height: 70px;
   margin: 0;
   padding: 0;
@@ -953,18 +954,18 @@ html.hof-home #hof-sidecard .hof-side-icon,
 html.hof-home #hof-sidecard > #hof-side-settings > svg {
   box-sizing: border-box;
   flex: none;
-  width: var(--home-simge-boy);
-  height: var(--home-simge-boy);
+  width: var(--menu-simge);
+  height: var(--menu-simge);
   border-radius: 28%;
   background: var(--home-renk, var(--home-ayar));
   color: #fff;
 }
 html.hof-home #hof-sidecard .hof-side-icon > svg {
-  width: var(--home-cizgi-simge);
-  height: var(--home-cizgi-simge);
+  width: var(--menu-simge-ic);
+  height: var(--menu-simge-ic);
 }
 html.hof-home #hof-sidecard > #hof-side-settings > svg {
-  padding: calc((var(--home-simge-boy) - var(--home-cizgi-simge)) / 2);
+  padding: calc((var(--menu-simge) - var(--menu-simge-ic)) / 2);
   stroke-width: 1.8;
 }
 html.hof-home #hof-sidecard .hof-side-text,
@@ -1009,6 +1010,10 @@ html.hof-home .hof-new-icon[data-module="plans"] {
 html.hof-home .hof-side-item[data-action="bank"],
 html.hof-home .hof-new-icon[data-module="bank"] {
   --home-renk: var(--home-banka);
+}
+html.hof-home .hof-side-item[data-action="offers"],
+html.hof-home .hof-new-icon[data-module="offers"] {
+  --home-renk: var(--home-teklif);
 }
 html.hof-home .hof-side-item[data-action="liens"] {
   --home-renk: var(--home-borc);
@@ -1185,16 +1190,30 @@ html.hof-home #hof-sidecard .hof-user-menu > [data-action="logout"] > svg {
   color: #a83232;
 }
 
-/* Alçalan ekran: çizimin dört basamağı. 14. kalem (Haciz Uyarıları) yalnız icra takibi açık ofiste vardır; orada simge biraz daha küçüktür. */
+/* Alçalan ekran: çizimin dört basamağı (--home-simge-boy). Kalemlerin hepsi kaymadan sığmayacaksa simge, ekranın yüksekliğinden kendiliğinden küçülür:
+   (yükseklik − marka ve kullanıcı düğmesi − arşiv şeridi) / kalem − ad − aralık. 14 kalem vardır (2.5.8: Teklif, Ayarlar dahil); 15.'si (Haciz Uyarıları) yalnız icra takibi açık ofiste. */
 html.hof-home {
   --home-simge-boy: 36px;
   --home-cizgi-simge: 21px;
   --home-kalem-yazi: 14px;
+  --menu-ara: 8px;
+  --menu-adet: 14;
+  --menu-sabit: 161px;
+  --menu-ust-serit: 0px;
+  --menu-simge: max(14px, min(var(--home-simge-boy), calc((100vh - var(--menu-sabit) - var(--menu-ust-serit)) / var(--menu-adet) - var(--home-kalem-yazi) - var(--menu-ara))));
+  --menu-simge-ic: min(var(--home-cizgi-simge), calc(var(--menu-simge) * 0.72));
+}
+html.hof-home:not(.hof-no-haciz) {
+  --menu-adet: 15;
+}
+html.hof-home.hof-has-archive-bar {
+  --menu-ust-serit: var(--hof-arsiv-serit, 44px);
 }
 @media (max-height: 1039px) {
   html.hof-home {
     --home-simge-boy: 32px;
     --home-cizgi-simge: 19px;
+    --menu-ara: 7px;
   }
   html.hof-home #hof-sidecard button.hof-side-item,
   html.hof-home #hof-sidecard > #hof-side-settings {
@@ -1205,9 +1224,8 @@ html.hof-home {
   html.hof-home {
     --home-simge-boy: 27px;
     --home-cizgi-simge: 17px;
-  }
-  html.hof-home:not(.hof-no-haciz) {
-    --home-simge-boy: 25px;
+    --menu-ara: 5px;
+    --menu-sabit: 125px;
   }
   html.hof-home .sidebar {
     padding: 9px 0 8px;
@@ -1256,9 +1274,8 @@ html.hof-home {
   html.hof-home {
     --home-simge-boy: 23px;
     --home-cizgi-simge: 15px;
-  }
-  html.hof-home:not(.hof-no-haciz) {
-    --home-simge-boy: 22px;
+    --menu-ara: 2.5px;
+    --menu-sabit: 106px;
   }
   html.hof-home .sidebar {
     padding: 6px 0;
@@ -1294,24 +1311,19 @@ html.hof-home {
   }
 }
 @media (max-height: 639px) {
-  html.hof-home:not(.hof-no-haciz) {
-    --home-simge-boy: 20px;
-  }
   html.hof-home .sidebar .brand-subtitle {
     -webkit-line-clamp: 1;
     text-wrap: wrap;
   }
 }
-/* Büyütülmüş Windows (%150: 911 × 512) ve üstte arşiv şeridi varken alçak ekran: menü yine kaymadan sığar. */
+/* Büyütülmüş Windows (%150: 911 × 512): menü yine kaymadan sığar. */
 @media (max-height: 599px) {
-  html.hof-home,
-  html.hof-home:not(.hof-no-haciz) {
+  html.hof-home {
     --home-simge-boy: 18px;
     --home-cizgi-simge: 13px;
     --home-kalem-yazi: 13px;
-  }
-  html.hof-home:not(.hof-no-haciz) {
-    --home-simge-boy: 16px;
+    --menu-ara: 2px;
+    --menu-sabit: 98px;
   }
   html.hof-home #hof-sidecard .hof-user-toggle {
     padding-top: 0;
@@ -1321,14 +1333,6 @@ html.hof-home {
     height: 22px;
     border-radius: 7px;
     font-size: 10px;
-  }
-}
-@media (max-height: 659px) {
-  html.hof-home.hof-has-archive-bar,
-  html.hof-home.hof-has-archive-bar:not(.hof-no-haciz) {
-    --home-simge-boy: 18px;
-    --home-cizgi-simge: 13px;
-    --home-kalem-yazi: 13px;
   }
 }
 
