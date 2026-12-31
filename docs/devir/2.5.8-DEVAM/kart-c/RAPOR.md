@@ -33,6 +33,8 @@ KÂHİN: `kahin-cari` taban ile satır satır aynı (499 ✗, hepsi tabanda da v
 - `ikiz/kos.mjs` tohum 3 × 40 ve `kart-sil-geri`: 40 + 40, farklı 0.
 - Komşular (UTC): 130 dosya, 2.233 test; 5 kırmızı: biri §4, dördü tabanda da kırmızı (§7 e). 130 dosya ve `kahin-cari` / `kahin-defter` / `ikiz`, son küçük değişiklikten (21d8c8426: mahsup ve paranın yazılış sırası) öncedir; ondan sonra para komşularından 35 dosya, 1.070 test UTC ve Europe/Istanbul'da koştu: kırmızı yalnız tabandaki iki hücre.
 
+- Yineleme (bu klasörde): `node model.mjs <ağaç> <tohum> 25` · `node tek.mjs <ağaç> <tohum 3–10> 60` · `[ONCE=1|KARTSIZ=1] node fuzz-ikiz.mjs <ağaç> <tohum> 40 <işlemler>`.
+
 ## 6. DENENEN / DENENMEYEN / BİLİNEN SINIRLAR
 DENENEN: avans, şüpheli, Borçta Kalsın, iki kart, borcu belli olmayan kartlar, iki mahsup ve biri kaldırılır, mahsuptan önce / sonra iade, çek ve karşılıksızı, taksit iadesi, dağıt, vade değiştir, kart silinip geri yüklenir, ikinci satış; hepsi devirli ve devirsiz. Vade Takip, Zil, Yaşlandırma, Taksit Kartları, Taksit Vadeleri ve Geciken Taksitler raporları dört yolda aynı.
 DENENMEYEN: tam `npm test`, e2e ve ekran görüntüsü (ekran kodu değişmedi), 100 binlik hız ölçümü (ölçülen: mahsuplu kartta kuyruk en çok bir geçiş fazla döner), muhasebe sürücüsü, WhatsApp hatırlatmasının mahsuplu kartta gönderimi, 2.5.5 ile devredilmiş dosya, Devri Yenile, Windows.
