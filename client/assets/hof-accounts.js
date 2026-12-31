@@ -2068,7 +2068,7 @@
     const debt = Number(account.totals?.balance) || 0;
     if (!(debt > 0.005)) return "";
     const plan = account.plans?.some(item => item.status === "active" && item.totals.remaining > 0.005);
-    return `Bu müşterinin ${money(debt)} açık borcu${plan ? " ve taksidi" : ""} var. Alacağınız para önce ${plan ? "onlara" : "ona"} sayılır, artanı avans olarak bekler.`;
+    return `Bu müşterinin ${tlText(debt)} açık borcu${plan ? " ve taksidi" : ""} var. Alacağınız para önce ${plan ? "onlara" : "ona"} sayılır, artanı avans olarak bekler.`;
   }
   function collect(account, preset = null) {
     if (preset?.deposit) preset = { ...preset, warn: depositWarning(account) };

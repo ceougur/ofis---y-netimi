@@ -958,7 +958,7 @@
         <label class="hof-field"><span>Saat</span><input type="time" data-f="issueTime" value="${esc(form.issueTime)}"></label>
         <label class="hof-field" data-profile-field hidden><span>Belge Türü</span><select data-f="profile"></select><small data-profile-note></small></label>
         ${ret ? "" : `<label class="hof-field"><span>Para Birimi</span><select data-f="currency">${currencies}</select></label>`}
-        <label class="hof-field" data-rate-field ${form.currency === "TRY" ? "hidden" : ""}><span>Kur (1 ${esc(form.currency)} = ? TL) <i aria-hidden="true">*</i></span><input data-f="rate" inputmode="decimal" value="${esc(form.rate)}" ${ret ? "readonly" : ""} placeholder="ör. 34,25">${form.order?.rate > 0 && form.currency !== "TRY" ? `<small data-order-rate>Siparişteki kur: ${esc(amountText(form.order.rate))}</small>` : ""}</label>
+        <label class="hof-field" data-rate-field ${form.currency === "TRY" ? "hidden" : ""}><span>Kur (1 ${esc(form.currency)} = ? TL) <i aria-hidden="true">*</i></span><input data-f="rate" inputmode="decimal" value="${esc(form.rate)}" ${ret ? "readonly" : ""} placeholder="ör. 34,25">${form.order?.rate > 0 && form.currency !== "TRY" ? `<small data-order-rate>Siparişteki kur: ${esc(new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 6 }).format(form.order.rate))}</small>` : ""}</label>
         ${numberField}
         ${form.kind === "purchase" ? `<label class="hof-field" data-vat-period-field style="grid-column: span 2"><span>KDV İndirim Dönemi</span><select data-f="vatPeriod">${vatPeriodOptions(form)}</select><small data-vat-period-note>${esc(form.vatPeriodNote || VAT_PERIOD_HINT)}</small></label>` : ""}
       </section>
@@ -1936,6 +1936,7 @@
           : "";
   }
   // 2.5.8 (S-258-44, 51, 56 = A): carinin avansı ve "Önce Avansı Düş" kutusu. Sayılar sunucunun ön hesabından (calc.advance); burada hesap yapılmaz.
+  const tlText = value => `${new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(value) || 0)} TL`; // cümlede ek alır: "5.000,00 TL'nin"
   function advanceHtml(form) {
     const a = form.calc?.advance;
     if (!a || !asksAdvance(form)) return "";
@@ -1944,13 +1945,13 @@
     const from = gone ? (gone.order ? "Alınan" : `${HOF.formatDate(gone.date)} günü alınan`) : "";
     const text = gone
       ? a.usable > 0
-        ? `${from} ${money(gone.received)}'nin ${money(gone.elsewhere)}'si eski borçlara sayıldı, bu faturadan ${money(a.usable)} düşer. Peşin'e yeniden yazmayın.`
-        : `${from} ${money(gone.received)} eski borçlara sayıldı, bu faturadan düşmez. Peşin'e yeniden yazmayın.${planned ? " Kaporanın bu faturadan düşmesini isterseniz tahsilatı silip faturanın taksit kartından yeniden yazın." : ""}`
+        ? `${from} ${tlText(gone.received)}'nin ${tlText(gone.elsewhere)}'si eski borçlara sayıldı, bu faturadan ${tlText(a.usable)} düşer. Peşin'e yeniden yazmayın.`
+        : `${from} ${tlText(gone.received)} eski borçlara sayıldı, bu faturadan düşmez. Peşin'e yeniden yazmayın.${planned ? " Kaporanın bu faturadan düşmesini isterseniz tahsilatı silip faturanın taksit kartından yeniden yazın." : ""}`
       : a.usable > 0
-        ? `Bu carinin ${money(a.usable)} avansı var; fatura kaydedilince kendiliğinden düşer, Peşin'e yeniden yazmayın.`
+        ? `Bu carinin ${tlText(a.usable)} avansı var; fatura kaydedilince kendiliğinden düşer, Peşin'e yeniden yazmayın.`
         : "";
     const box = planned && (a.usable > 0 || a.amount > 0);
-    const result = !box ? "" : a.checked ? (a.split > 0 ? `Önce ${money(a.amount)} düşer, ${money(a.split)} taksitlere bölünür.` : "Avans faturanın tamamını karşılıyor; taksit kartı açılmaz.") : `İşaretlemezseniz ${money(a.split)} taksitlere bölünür, avans ilk taksitlerden düşer.`;
+    const result = !box ? "" : a.checked ? (a.split > 0 ? `Önce ${tlText(a.amount)} düşer, ${tlText(a.split)} taksitlere bölünür.` : "Avans faturanın tamamını karşılıyor; taksit kartı açılmaz.") : `İşaretlemezseniz ${tlText(a.split)} taksitlere bölünür, avans ilk taksitlerden düşer.`;
     if (!text && !box) return "";
     return `<div class="hof-inv-advance" data-advance>${text ? `<p>${esc(text)}</p>` : ""}${box ? `<label class="hof-rep-check"><input type="checkbox" data-deduct ${a.checked ? "checked" : ""}> Önce Avansı Düş</label><small data-advance-result>${esc(result)}</small>` : ""}</div>`;
   }
@@ -2687,6 +2688,7 @@
           index = form.pay.cash.length - 1;
         }
         renderPay();
+        refreshRest();
       })();
       form.payPending = job;
       try {
@@ -2708,6 +2710,7 @@
       const removed = Number(target.dataset.i);
       form.pay[group].splice(removed, 1);
       renderPay();
+      refreshRest();
       // Dar kontrol 2.4.3 (ek 4): silinen ödeme satırından sonra odak başka satırın ×'ine gitmez, kaybolmaz: aynı konumdaki (yoksa son) satırın
       // tutarı, satır kalmadıysa ilk "+ …" ekleme düğmesi.
       const left = form.pay[group].length;
