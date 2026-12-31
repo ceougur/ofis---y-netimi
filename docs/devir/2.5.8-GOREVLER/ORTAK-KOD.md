@@ -24,6 +24,12 @@ Okunacaklar, sırayla: görev metniniz → görevinizde adı geçen plan bölüm
 - Şüpheli alacağın aynı gün kuralı (S-258-11 ve 59 = A): ödeme, kendisinden SONRA yazılan şüpheli kaydı kapatmaz. Komşu testi `test/supheli-ayni-gun-bagli-258.test.mjs`.
 - Ortak ağaçta kahin-cari'de iki yer kırmızıdır, sizin işiniz değildir: d62'nin S-258-59 hücreleri ve yeni k54 senaryoları (cari modelinin 55. bakımı daha birleşmedi; `kart-c`'nin tabanında birleşik). Bunların DIŞINDA bir fark görürseniz sizindir.
 
+## Dördüncü dalga (01.01.2027'den sonra başlayanlar; önceki iki bölümün maddeleri de geçerlidir, yalnız taban değişti)
+- Taban görev iletisindeki commit'tir (ortak ağaç: Teklif → Sipariş → Fatura, Taksit Kartı A–C, iade ve indirim düzeltmeleri, YETKİ, Raporlar, Ekran, Devir üçlüsü, Mobil, Stok-Banka, WhatsApp). Plandaki satır numaraları kaydı; yer işlev adıyla aranır.
+- YETKİ artık ağaçtadır. Kartları görmeyen kişiye giden HER yanıtta kart adı, tutarı ve taksiti yazmaz: yeni yanıt alanı, hata iletisi, PDF / Excel sütunu ya da canlı olay ekliyorsanız `test/taksit-yetkisi-258.test.mjs`'e satır eklenir. Kutusu kaldırılmış şirket (`test/sirket-kutusu-258.test.mjs`) ve notun kişisi (`test/not-sayfasi-258.test.mjs`) da komşudur.
+- Taksitli müşteride kurallar: iade ve borç silme yalnız kendi işinin kartından düşer (S-258-62), karttan alınan para önce vadesi gelen kısma yazılır (64), silinen iade hiç yazılmamış gibidir (68), indirim ayrı satırdır ve indirim dururken kart silinmez, faturası iptal edilmez (S-258-7), Mahsup Et ilk açık taksitten düşer (S-258-9). Kart ya da iade yoluna dokunan işte komşu: `iade-kendi-karti-258`, `iade-silinince-258`, `kart-iki-kismen-258`, `taksit-indirim-258`, `mahsup-ilk-taksit-258`, `kart-geri-yukleme-258`, `borc-geri-yukle-iade-258`.
+- Kullanıcıya sorulmuş, yanıtı beklenen konular `docs/devir/2.5.8-SORULAR-5.md` ve `-6.md`'dedir (S-258-75 … 86): bulgu değildir, düzeltilmez; bir adımınız onlardan birinin sayısını değiştirirse raporda yazılır.
+
 ## Kapsam
 - Yalnız görevinizdeki iş yazılır. Planın "ÇÖZÜM"ünden ayrılmanız gerekirse en basit yolu seçin, nedenini rapora yazın. Söylenenden geniş iş yok.
 - YENİ BULGU düzeltilmez: örneği (gerçek programda koşulmuş sayıyla), nedeni ve üç şıklı kısa soruyla rapora yazılır; kararı kullanıcı verir. Kendi değişikliğinizin getirdiği gerileme bulgu değildir, düzeltilir.

@@ -8,6 +8,7 @@ Kullanıcı kararı S-258-35 = A: hangi sırayla işaretlenirse işaretlensin ay
 2. Kural S-255-37 = A (2.5.5-IS-LISTESI.md:385): alınmış, geri verilmemiş para Gider Ödemesi'nde açık borç sayılmaz; alış, Alacak Yaz, açılış ve iade borcu eskisi gibi önce kapanır. Bu kural DEĞİŞMEZ; yalnız sıra bağımsızlığı aranır.
 3. En çok iki yol, deneme kopyasında: her yol için tohumlu rastgele dizi (en az 3 × 1.000), düzelen ve BOZULAN ayrı; işaret sırası karıştırılır, aynı sonuç beklenir. Bozulan 0 olmayan yol önerilmez.
 4. Eski dosyada güncellemeyle değişecek sayılar: kaç kişi, hangi alan, örnek (2.5.7'nin gerçek verisiyle).
+5. Gider Ödemesi penceresinde artık uyarı yazısı var (S-258-15 = A; `gider-fatura-uyari-258`): o yalnız yazıdır, sayıyı değiştirmez; yolunuz onu da doğru bırakmalı.
 KAPALI: 1.4 (iadeli müşterinin kalan sapmaları; kullanıcı istisna saydı) ve S-257-6a / 6b.
 
 ## Çıktı

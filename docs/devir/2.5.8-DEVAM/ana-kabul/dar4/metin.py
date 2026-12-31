@@ -1,0 +1,103 @@
+"""Üçüncü bağımsız kontrol dalgasının metinleri (ikinci dalganın düzeltmeleri + YETKİ + Mahsup Et): python3 -I metin.py <YENİ ağaç> <ESKİ ağaç (2.5.7)>  → dar4/<paket>.md
+Sorular, kullanıcının gördüğü hâliyle AYNEN alınır (2.5.8-SORULAR.md, -2 … -6). Paketin kapsamı commit listesiyle verilir."""
+import re
+import sys
+from pathlib import Path
+
+KOK = Path(__file__).resolve().parents[5]
+BELGE = "\n".join((KOK / f"docs/devir/2.5.8-SORULAR{ek}.md").read_text(encoding="utf8") for ek in ("", "-2", "-3", "-4", "-5", "-6"))
+YENI, ESKI = sys.argv[1:3]
+
+SATIR = {
+    13: ["ET-58", "ET-02", "ET-03", "ET-01", "ET-05", "ET-06", "ET-56", "ET-47", "ET-07", "ET-27"],
+    14: ["ET-59", "ET-60", "ET-57", "1-İ", "ET-14", "ET-28", "ET-64", "ET-10", "ET-44"],
+    42: ["2-p3.184", "1-k1.92", "6-p5.5", "3-p2.8", "4-p1.7", "4-p1.11", "T1-23"],
+    37: ["ET-63", "2-p3:186", "borcu silinmiş kart", "kalsın", "kalsın", "kalsın"],
+}
+
+PAKETLER = {
+    "kart": dict(
+        baslik="Taksitli müşteri, ikinci düzeltme: kartın kalanı, iade, pazarlık indirimi, Mahsup Et",
+        fark=["ab85f0a1d", "4c5605ef2", "9c7342edb", "73f025ee7"],
+        sorular=[7, 9, 10, 12, 62, 64, 66, 68], isler="7'nin tamamı · 9 (Mahsup Et) · 62, 64, 66 ve 68'in bu farkta bulunan satırları",
+        yorum=[
+            "İndirimi duran kart silinemez; taksitli faturası iptal edilemez, silinemez ya da indirimin altına düzeltilemez; kart başka cariye bağlanamaz. Önce \"Taksit indirimi\" satırı silinir (Değersiz Alacak'taki onaylı kuralla aynı). Mal iadesinde ret yoktur.",
+            "Fatura düzenlenince indirim yeni taksitlere kendi türüyle (eşit / son taksitten) yeniden bölünür. Kartın bölünmemiş kısmına düşen indirim de İndirim'dir; karttan alınabilecek en çok tutar indirimli kalandır.",
+            "İade ya da borç silme yalnız KENDİ işinin açık borcundan düşer; o işte karşılığı kalmayan ödenmiş para müşterinin öbür açık borçlarına geçer. Bölünmemiş kısım, borcun kendi vadesinde duran bir taksit gibidir.",
+            "Mahsup Et'te seçilen satışın kartında tutar ilk açık taksitten başlayarak düşer; borç ve kartın Kalan'ı değişmez. Mahsuptan önce yazılmış kapanışlar yerinde kalır.",
+            "SORULDU, bulgu değildir: 75, 76, 77, 78, 79 (beşinci grup) · 81 (eski faturası açık müşterinin yeni kartı) · 85'in 6. satırı · 86'nın dört satırı.",
+        ],
+        bak="ölçü 1: açık kartların Kalan toplamı = borç; ölçü 2: Alınan'ların toplamı alınan parayı aşmaz; ölçü 3: geri alınan işlem hiç yapılmamış gibi (ikiz); ölçü 4: devirli = devirsiz · indirim: yaz, sil, geri yükle, düzelt; bölünmüş / kısmen bölünmüş kart; indirim + iade, iade + indirim; faturayı düzelt, iptal et, sil; kartı sil, başka cariye bağla · Mahsup Et: ikizi Alacak Yaz ve tahsilat; geri alma; iki mahsup; kısmî kart; iadeli, indirimli, avanslı kart; devirden sonra · tek borcu iki karta bölen müşteri; karttan fazla para (Fazlasını Avans Yaz)"),
+    "stok-kdv": dict(
+        baslik="Alış Fiyatı, KDV mahsubu, aynı gün kuralı, faturanın vadesi: ikinci düzeltme",
+        fark=["4ed5b6f5c", "e095d72c6", "1019896683", "9cf1306bf", "48d42f514"],
+        sorular=[25, 26, 59, 67, 14], isler="67'nin 6. satırı (devreden KDV) · 14'ün ET-59 satırı",
+        yorum=[
+            "\"En son alış\" belgenin gününden okunur. Fiyatlar farklıysa her alış üstüne yazar (2.5.6'dan beri). Kartı düzeltme yetkisi olmayan geri yüklemede fiyat kendiliğinden değişmez, öneri yazılır.",
+            "Eskiyen KDV mahsubunun farkını sonraki bir ayın mahsubu kısmen ya da tamamen kullandıysa yeni yıla yanlış sayı geçmez; geçecekse devir durur ve nedenini yazar.",
+            "S-258-59: kısmen tutulan ödemede aşan yalnız 50 iken 250'nin tamamı şüpheliden düşer (Şüpheli 250, Gecikmiş 200); \"Normal Cari Hesaba İşle\" kutusu kullanıcınındır.",
+            "Faturanın vadesi, kalanı alacakla kapanmışsa \"Vadesi Geçmiş\" yazmaz (S-258-14 = A).",
+            "SORULDU, bulgu değildir: 78 (çekli Değersiz sınırı) · 86'nın 3. ve 4. satırı.",
+        ],
+        bak="kart fiyatı: geç girilen eski günlü alış, aynı gün iki alış, düzelt / sil / iptal / geri yükle, yetkisiz kullanıcı, alış iadesi, dövizli · KDV mahsubu: yapılmamış, eskimiş, yenilenmiş; sonraki ay tam / kısmen kullanmış; alışı satışından çok ay; iki yıl arka arkaya devir, Devri Yenile · aynı gün: önce ödeme sonra şüpheli, ödeme faturaya / karta bağlı, kısmen tutulan ödeme, düzelt / sil / geri yükle · fatura vadesi: Alacak Yaz, avans, iade ve mahsupla kapanan fatura; listede, kutuda, raporda, telefonda aynı söz"),
+    "ekran": dict(
+        baslik="Fatura formu, ciro çeki, Kayda Git, iptal penceresi, telefon özeti: ikinci düzeltme",
+        fark=["449f4adcf", "4ac270e4c", "e93e533ab", "06c94ce19"],
+        sorular=[16, 48, 57, 67], isler="16'nın ciro çeki ve iptal yazısı satırları · 57'nin tarih ve ürün satırları · 67'nin 1., 2. ve 5. satırı",
+        yorum=[
+            "Enter'da imleç yanıt beklenmeden Miktar'a geçer, kutunun içi seçili gelir. Üründen gelen fiyat ürün değişince değişir, elle yazılan kalır.",
+            "Taslakta ve Düzenle'de belgenin kendi ciro çeki işaretli gelir; cari değişince de kalır; portföyden çıkmış çek listeden düşer ve söylenir.",
+            "Kayda Git yalnız o kişi tabloda bulunamazsa sorar; kişinin adı kayıttan değil carinin / kartın saklı adından karşılaştırılır.",
+            "KDV mahsubu yapılmış ayın alışı iptal edilirken yazılan ay, iptal ayı ile alışın KDV İndirim Dönemi'nden sonra gelendir.",
+            "Program kapanırken araya kayıt girdiyse telefon özeti aynı beş saniyelik süre içinde bir kez daha yüklenir.",
+            "SORULDU, bulgu değildir: 80 · 83 (KDV'si boş ürün) · 84 (özel tireli numara) · 85'in 1–5. satırları.",
+        ],
+        bak="insan hızında yazım, Tab, Enter, fare, barkod, yavaş ve sırası karışan yanıt; miktarın üstüne yazma; satır sil + ekle · ciro: taslak, Düzenle, cari değişimi, başka faturada kullanılmış çek, silinen çek, iki kişi aynı anda · Kayda Git'i çağıran HER yer: adı değişmiş, taşınmış, silinmiş kişi · iptal ve silme pencerelerinin söylediği ay ve tutar gerçekle aynı mı · telefon özeti: kapanışta tahsilat, iki şirket, internet yok, yükleme sürerken ikinci kayıt"),
+    "yetki": dict(
+        baslik="Taksit Kartlarını Görme yetkisi, boş şirket kutusu, iki sayfada aynı Dosya No",
+        fark=["6dbd8391f..e429f81cf"],
+        sorular=[19, 20, 21], isler="hepsi",
+        yorum=[
+            "Kartları görmeyen kişi kartın adını, tutarını, taksitlerini ve sıradaki taksidi hiçbir yanıtta almaz; Bakiye, Gecikmiş Borç ve hareket satırlarının tutarı aynen görünür. İzinli yerler: Finans Raporları yetkisi, İşlem Geçmişi yetkisi, Kayıt Silme yetkisi (Silinenler).",
+            "Müşteriye giden Fatura PDF'i basana göre değişmez. Kartları görmeyenin elle gönderdiği WhatsApp ekstresinde kart adı ve sıradaki taksit yazmaz; Otomatik Gönder aynen.",
+            "Devirde kapatılmış kartın kalanı yeni yılın ekstresinde taksit taksit yazar (kart adı yok); böyle kalır.",
+            "Kutusuna hiç dokunulmamış kişi 001'i görür; bütün kutuları kaldırılmış kişi hiçbir şirketi göremez; yönetici her zaman hepsini görür.",
+            "Aynı adlı kişi iki sayfadaysa aynı kişi sayılır, notu ikisinde de işaretsiz görünür. Eski satır ve sayfası bugün olmayan satır \"kime ait olduğu belli değil\" yazısıyla görünür.",
+            "SORULDU, bulgu değildir: 82 (yüklenen belgeler).",
+        ],
+        bak="kartları görmeyen kişi, tek tek yetkilerle: her GET ve yazma ucunun yanıtı, hata iletisi, canlı olay, PDF, Excel, arama, telefon özeti; kart adıyla arama ve sıralama ipucu veriyor mu; yeni yıl ve arşiv · kısıtlı kişinin değiştirmeden kaydettiği form saklı bilgiyi siliyor mu (açıklama, plan, bağ) · yetki pencere açıkken alınınca / verilince · şirket: eski bağlantı, iki pencere, telefon, silinen şirket · notlar: numara değişimi, sayfa adı değişimi, yeniden yükleme, Kayıt Sil ve geri alma, devir; başkasının notunu düzeltme / silme yetkisi"),
+}
+
+
+def soru(no):
+    m = re.search(rf"^### S-258-{no} · .*?(?=^### |^## |\Z)", BELGE, re.S | re.M)
+    if not m:
+        raise SystemExit(f"S-258-{no} bulunamadı")
+    satirlar = m.group(0).split("\nDayanak:")[0].rstrip().split("\n")
+    if no in SATIR:
+        ilk = next(i for i, s in enumerate(satirlar) if s.startswith("|---")) + 1
+        son = next((i for i in range(ilk, len(satirlar)) if not satirlar[i].startswith("|")), len(satirlar))
+        if son - ilk != len(SATIR[no]):
+            raise SystemExit(f"S-258-{no}: tabloda {son - ilk} satır var, listede {len(SATIR[no])}")
+        for i, kod in zip(range(ilk, son), SATIR[no]):
+            satirlar[i] = f"| [{kod}] " + satirlar[i][2:]
+    return "\n".join(satirlar)
+
+
+for paket, p in PAKETLER.items():
+    fark = []
+    for f in p["fark"]:
+        fark.append(f"- `git -C {YENI} diff {f.replace('..', ' ')} -- server client bulut`" if ".." in f else f"- `git -C {YENI} show --format=%h {f} -- server client bulut`")
+    b = [f"# BAĞIMSIZ KONTROL — {paket}: {p['baslik']}", "", "Önce `ORTAK.md` (aynı klasör) okunur ve uygulanır.", "",
+         f"- YENİ ağaç: `{YENI}` (içinde sürümün öbür paketleri de var; onlar bu incelemenin konusu değildir. Bir hata yalnız öbür paketle birlikteyken çıkıyorsa yine bulgudur.)",
+         f"- ESKİ ağaç: `{ESKI}` (müşterideki 2.5.7)", "", "## FARK (bu paketin bütün kodu; test dosyalarını da aynı aralıkta `-- test` ile okuyun)", *fark, "",
+         "## BU PAKETTEKİ SATIRLAR", "- " + p["isler"], "", "## BAKILACAK YERLER (yön verir, sınırlamaz)", "- " + p["bak"], ""]
+    if p.get("ek"):
+        b += ["## KULLANICININ İSTEĞİ", *[f"- {s}" for s in p["ek"]], ""]
+    b += ["## KULLANICININ YANITLADIĞI SORULAR (kullanıcının gördüğü hâliyle AYNEN)", ""]
+    for no in p["sorular"]:
+        b += [soru(no), "", "**KULLANICININ YANITI: A**", ""]
+    b += ["## BAŞ MİMAR YORUMLARI (değerlendirin: karar metnine uyuyor mu?)", *[f"- {s}" for s in p["yorum"]], ""]
+    yol = Path(__file__).with_name(f"{paket}.md")
+    yol.write_text("\n".join(b), encoding="utf8")
+    print(f"{paket}: {len(yol.read_text(encoding='utf8'))} karakter")

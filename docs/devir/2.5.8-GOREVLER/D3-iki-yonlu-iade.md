@@ -15,4 +15,5 @@ Mehmet Usta'ya 1.000 TL mal sattınız, ondan 800 TL mal aldınız; iki taraf da
 ## Bitti ölçüsü
 - `test/iki-yonlu-iade-258.test.mjs`: tablo (iade önce / sonra, tam / kısmi, ödeme önce / sonra, taksitli, vade eşit / farklı, devirli = devirsiz) + tohumlu rastgele dizi bağımsız modele karşı; düzelen ve BOZULAN ayrı, bozulan 0 (ders 64).
 - Bağımsız cari kâhinine bu durum eklenmesi gerekir; onu ana oturum ayrı ajana yazdırır (siz `test/bagimsiz/**`'e dokunmazsınız), var olan kâhin 0 farkla koşar.
-- Komşular: `tyk-250`, `tyk-iade-geri-odeme`, `stok-alis-iadesi-246`, `ikiz-*`, `iade-*`, `ux18-*`, `mutabakat*`, `guvenilirlik*`, devir testleri; Vade Takip, Yaşlandırma, Açık Faturalar aynı sonucu verir.
+- Taban kodda kart tarafı değişti (S-258-62, 64, 68, 9): `implicitRefunds` çağrısının ardından kartların tutarı yeniden kesiliyor olabilir. Taksitli hücrelerde kartların Kalan toplamı = borç ve kartın kendi işi değişmemiş olmalı.
+- Komşular: `iade-kendi-karti-258`, `iade-silinince-258`, `borc-geri-yukle-iade-258`, `kart-iki-kismen-258`, `mahsup-ilk-taksit-258`, `taksit-indirim-258`, `tyk-250`, `tyk-iade-geri-odeme`, `stok-alis-iadesi-246`, `ikiz-*`, `iade-*`, `ux18-*`, `mutabakat*`, `guvenilirlik*`, devir testleri; Vade Takip, Yaşlandırma, Açık Faturalar aynı sonucu verir.
