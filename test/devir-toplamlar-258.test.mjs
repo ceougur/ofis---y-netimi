@@ -158,11 +158,12 @@ describe("Geçen yılın Değersiz'i devirden sonra da Değersiz (ET-01)", () =>
 // Nasıl bozulur? her sekme × ödeme durumu × cari × tarih × arama × belge türü · taksitli fatura (kalem yok, kartı var) · Mevcut Borç kartına alınmış kısım · yeni yılda tahsilat ve iade · karşı yönlü
 // iki belge · şüpheli · taslak · Devri Yenile · ikinci devir (kalemin yılı belgenin yılı değil) · önceki sürümlerin devrettiği dosya.
 // Hangi yanlış kod geçerdi? Taksitliyi unutan → TK. Mevcut Borç kartındaki payı düşmeyen → MB. Alışı satışa katan → NET, AL. Gecikmişi yalnız geçen taksitle sayan → TK (800'ün 200'ü).
-// Aramada yalnız no'ya bakan → ARA. 31.12'deki açığı sayan → K2, IAD, BA. Taslağı sayan → YENI. İadenin alacağını fatura açığı sayan → SI.
+// Aramada yalnız no'ya bakan → ARA. İadeyi fatura gibi süzen → PS, PA. Karttaki payı kısmi ödeme sayan → MBY. 31.12'deki açığı sayan → K2, IAD, BA. Taslağı sayan → YENI. İadenin alacağını fatura açığı sayan → SI.
 const satis = (gun, ad, tutar, ek = {}) => elle(gun, async (p, o) => {
   o.f.push(await p.ok("fatura", p.api.post(p.w("invoices"), { kind: "sale", accountId: o.C, issueDate: g(gun), lines: [{ name: ad, qty: 1, unitPrice: tutar, discountRate: 0, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true, ...ek })));
 });
 const pesinatli = (gun, pesin) => elle(gun, (p, o) => p.fatura(o.C, g(gun), 90, { cash: [{ amount: pesin, method: "cash" }], rest: "installments", installments: { count: 2, firstDue: g("10.01"), everyMonths: 1 } }, { fiyat: 10 }));
+const pesin = (gun, kind) => elle(gun, async (p, o) => { o.f.push(await p.fatura(o.C, g(gun), 50, { cash: [{ amount: 500, method: "cash" }], rest: "none" }, { fiyat: 10, kind })); });
 const borcuKarta = (gun, tutar) => elle(gun, (p, o) => p.borcKarti(o.C, g(gun), tutar, 3, g("10.01")));
 // 20.01.2027'de elle beklenen "açık/vadesi geçmiş": s satış, a alış; taksitli: Açık Faturalar raporunda olmayan (Taksit Kartları'nda izlenen) kısım.
 const FATURALAR = {
@@ -177,10 +178,14 @@ const FATURALAR = {
   TKI: { adim: [taksitliFatura("01.12", 900, 3, "10.01"), once(iade("04.01", 0, 200)), iade("08.01", 0, 100)], s: "600/0", taksitli: 600 },
   NET: { adim: [fatura("01.11", 900, "01.12"), alis("02.11", 500, "02.12")], s: "900/900", a: "500/500" },
   MB: { adim: [fatura("01.11", 900, "01.12"), once(borcuKarta("10.12", 300))], s: "600/600" },
+  MBY: { adim: [fatura("01.11", 900, "05.03"), borcuKarta("08.01", 300)], s: "600/0" },
   SU: { adim: [fatura("01.11", 1000, "01.12"), once(supheli("05.12", 400))], s: "1000/1000" },
   YENI: { adim: [fatura("01.11", 300, "01.12"), fatura("07.01", 250, "10.01"), satis("07.01", "Taslak", 777, { status: "draft" })], s: "550/550" },
   IAD: { adim: [parcaliFatura("01.11", 600, "01.12"), iade("08.01", 0, 200)], s: "400/400" },
   SI: { adim: [parcaliFatura("01.11", 500, "01.12"), once(tahsilat("05.11", 500)), once(iade("10.12", 0, 200))] },
+  // Peşin satışın ve peşin alışın açık iadesi: İade sekmesinde açık, ödeme durumu süzgeçlerine ve vadesi geçmişe girmez.
+  PS: { adim: [pesin("01.11", "sale"), once(iade("10.12", 0, 200))], i: "200/0", borc: 200 },
+  PA: { adim: [pesin("01.11", "purchase"), once(iade("10.12", 0, 200))], i: "200/0", alacak: 200 },
   BA: { adim: [fatura("01.11", 500, "01.12"), fatura("02.11", 600, "02.12"), faturaya("08.01", 1, 600)], s: "500/500" },
   ARA: { adim: [satis("01.11", "Meşe Masa", 1100, { note: "Çankaya şantiyesi", orderNo: "SIP-77" }), satis("02.11", "Dolap", 90)], s: "1190/1190" },
 };
@@ -208,17 +213,18 @@ async function faturaOku(p, O) {
 /** Elle beklenen: cari cari, bütün satışların toplamı ve Açık Faturalar raporu (taksitli olanlar Taksit Kartları'ndadır). */
 function elleDenetle(r, ad) {
   const ekle = (toplam, deger) => (deger || "0/0").split("/").map((n, i) => toplam[i] + Number(n));
-  let [satisToplam, alisToplam, taksitli] = [[0, 0], [0, 0], 0];
+  let [satisToplam, alisToplam, alacak, borc] = [[0, 0], [0, 0], 0, 0];
   for (const [no, h] of Object.entries(FATURALAR)) {
     assert.equal(r.cariler[`${no}|sale|`], h.s || "0/0", `${ad} ${no}: satış`);
     assert.equal(r.cariler[`${no}|purchase|`], h.a || "0/0", `${ad} ${no}: alış`);
-    [satisToplam, alisToplam, taksitli] = [ekle(satisToplam, h.s), ekle(alisToplam, h.a), taksitli + (h.taksitli || 0)];
+    assert.equal(r.cariler[`${no}|returns|`], h.i || "0/0", `${ad} ${no}: iade`);
+    [satisToplam, alisToplam, alacak, borc] = [ekle(satisToplam, h.s), ekle(alisToplam, h.a), alacak + (h.alacak || 0) - (h.taksitli || 0), borc + (h.borc || 0)];
   }
   const kutu = r.suzgecler[JSON.stringify({ tab: "sale", pay: "open" })];
   assert.equal(kutu.split(" ")[0], satisToplam.join("/"), `${ad}: Fatura kutusu`);
   assert.equal(r.suzgecler[JSON.stringify({ tab: "purchase", pay: "" })], alisToplam.join("/"), `${ad}: Alış sekmesi`);
-  assert.equal(hucreKurus(r.rapor["Açık Alacak"]) / 100, satisToplam[0] - taksitli, `${ad}: kutu − taksitliler = Açık Faturalar raporu`);
-  assert.equal(hucreKurus(r.rapor["Açık Borç"]) / 100, alisToplam[0], `${ad}: Açık Borç`);
+  assert.equal(hucreKurus(r.rapor["Açık Alacak"]) / 100, satisToplam[0] + alacak, `${ad}: kutu − taksitliler + alıştan iadeler = Açık Faturalar raporu`);
+  assert.equal(hucreKurus(r.rapor["Açık Borç"]) / 100, alisToplam[0] + borc, `${ad}: Açık Borç`);
 }
 
 describe("Devreden açık faturalar Fatura kutusunda ve Faturalar'da sayılır (ET-02)", () => {
@@ -263,6 +269,13 @@ describe("Devreden açık faturalar Fatura kutusunda ve Faturalar'da sayılır (
     assert.deepEqual([ek.ikinci, ek.secici], [undefined, undefined]);
     assert.match(ek.pdf, /Geçen Yıldan Devreden Açık.{0,40}2\.500,00/);
     assert.deepEqual(ek.ozet, [["Açık (Listedeki Faturalar)", 250], ["Geçen Yıldan Devreden Açık", 2500], ["Açık Bakiye", 2750]]);
+  });
+
+  // BİLİNEN SINIR: faturanın 300'ünü kartın devirden ÖNCE aldığı yeni yıl dosyasında yazmaz; Ödenmedi süzgecindeki fatura Kısmi Ödendi'de sayılır (Açık Faturalar raporunun "Kısmi"si gibi). Tutar aynıdır.
+  it("vadesi gelmemiş faturanın bir kısmını geçen yıl Mevcut Borç kartı almış: tutar aynı, yalnız Ödenmedi / Kısmi Ödendi ayrımı ayrı", { timeout: 300_000 }, async () => {
+    const oku = async devirli => (await kos({ devirli, hucreler: { MBV: { adim: [fatura("01.11", 900, "05.03"), once(borcuKarta("10.12", 300))] } }, okumalar: [], raporlu: false, sonra: async ({ p }) => Promise.all(["", "open", "unpaid", "partial"].map(pay => gosterge(p, { tab: "sale", pay }))) })).ek;
+    assert.deepEqual(await oku(false), ["600/0", "600/0 1 belge", "600/0", "0/0"], "ikiz");
+    assert.deepEqual(await oku(true), ["600/0", "600/0 1 belge", "0/0", "600/0"], "devirli");
   });
 
   for (const surum of ["v2.5.5", "v2.5.6", "v2.5.7"]) {
