@@ -466,7 +466,6 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
   // party: carisi olan satır (cari adıyla da bulunur, yanıtta yazılır); owner: üst kaydın adı (kart, ürün).
   const LIVE = [
     { table: "invoices", kind: "Fatura", text: ["number", "paper_no", PARTY_NAME], amounts: ["try_payable", "payable_total"], days: ["issue_date"] },
-    { table: "trade_docs", kind: "Teklif / sipariş", text: ["number", PARTY_NAME], amounts: ["payable_total"], days: ["issue_date"], open: "deleted_at IS NULL", name: row => [row.number, parseJson(row.party_json)?.name].filter(Boolean).join(" · ") },
     { table: "accounts", kind: "Cari", text: ["name", "ref_no"], open: "deleted_at IS NULL", name: row => row.name },
     { table: "plans", kind: "Taksit kartı", text: ["name", "ref_no"], amounts: ["total"], days: ["registered_on"], open: "deleted_at IS NULL", name: row => row.name, amount: row => row.total },
     { table: "cheques", kind: "Çek / senet", text: ["serial_no", "drawer"], amounts: ["amount"], days: ["issue_date", "due_date"], open: "deleted_at IS NULL", name: row => row.serial_no, amount: row => row.amount, party: true },
@@ -485,6 +484,7 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
     { table: "account_entries", kind: "Cari hareketi", text: ["note"], amounts: ["amount"], days: ["date"], amount: row => row.amount, party: true, parents: [["invoices", "source_id", "invoice"], ["cheques", "source_id", "cheque"], ["stock_moves", "source_id", "stock"], ["fin_events", "source_id", "bank"]] },
     { table: "plan_entries", kind: "Taksit tahsilatı", text: ["note"], amounts: ["amount"], days: ["date"], owner: ["plans", "plan_id"], amount: row => row.amount, parents: [["cheques", "cheque_id"], ["plans", "plan_id"]] },
     { table: "plan_items", kind: "Taksit", text: ["note"], amounts: ["amount"], days: ["due_date"], owner: ["plans", "plan_id"], amount: row => row.amount, parents: [["plans", "plan_id"]] },
+    { table: "trade_docs", kind: "Teklif / sipariş", text: ["number", PARTY_NAME], amounts: ["payable_total"], days: ["issue_date"], open: "deleted_at IS NULL", name: row => [row.number, parseJson(row.party_json)?.name].filter(Boolean).join(" · ") },
   ];
   const INVOICE_BORN = ["cheques", "plans"]; // faturadan doğan çek ve taksit kartı (invoice_id): satırları faturanın da satırıdır
   const LIVE_MAX = 5; // tür başına okunan satır ve yanıttaki silme sayısı

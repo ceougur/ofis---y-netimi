@@ -8,7 +8,6 @@
 // "Kısmen Faturalandı". Süreyi "≥" ile karşılaştıran: son günde Bekliyor, ertesi gün Süresi Doldu ayrı sınanır.
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
-import { createOrderRemaining } from "../server/lib/order-remaining.mjs";
 import { T, W, bekle, hata, kur, ozet } from "./fixtures/teklif-258.mjs";
 
 let k;
@@ -237,6 +236,7 @@ describe("kalan: fatura tarafının okuyacağı işlev ve rastgele diziler", () 
     const bir = await k.fatura(cari.id, line, 4);
     await k.fatura(cari.id, line, 0.5, { lines: [{ name: "Kapı", qty: 0.125, unitPrice: 1, vatRate: 20 }, { name: "Kapı", qty: 0.375, unitPrice: 1, vatRate: 20 }] });
     bekle(await k.admin.post(`${W}/invoices`, { kind: "sale_return", profile: "KAGIT", accountId: cari.id, issueDate: "2027-01-10", status: "issued", originalId: bir.id, lines: [{ name: "Kapı", qty: 1, unit: "Adet", unitPrice: 1500, vatRate: 20 }] }));
+    const { createOrderRemaining } = await import("../server/lib/order-remaining.mjs");
     const { orderRemaining } = createOrderRemaining({ store: k.store });
     const al = (...args) => orderRemaining([line, "yok"], ...args).lines;
     assert.deepEqual([...al().values()], [{ orderId: s.id, qty: 10, invoiced: 4.5, draft: 0, remaining: 5.5, over: 0 }]);

@@ -13,6 +13,7 @@ import { UNDO_COUNT_TABLES } from "../server/lib/devir/undo.mjs";
 import { xlsxSheets } from "./banka-210-ortak.mjs";
 import { archiveFileOf } from "../server/lib/devir/archives.mjs";
 import { dataDirOf } from "./fixtures/devir-d4c1-ortak.mjs";
+import { oturum, yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
 import { YEAR, basicScenario, boot, restart, takas } from "./fixtures/devir-d4b2-ortak.mjs";
 import { ADMIN_PASSWORD, createUser } from "./helpers.mjs";
 import { T, W, bekle, hata, kur } from "./fixtures/teklif-258.mjs";
@@ -227,6 +228,11 @@ describe("yıl sonu devri", () => {
       // Faturası arşivde olan sipariş silinmez.
       hata(await side.api.del(`${T}/${order.id}`), 409, "order-invoiced", new RegExp(f.number));
       assert.ok(ids.c);
+      // Devri Yenile oturumunda teklif / sipariş yazılmaz, nedeni yazar (kural 14).
+      const oturumIsi = await yenileBaslat(side.api, "sirket-001");
+      const yazma = await side.api.post(oturum(`${T}/${order.id}/close`, "sirket-001", oturumIsi), {});
+      hata(yazma, 403, "devir-renew-read-only", /yeni yılın faturaları bu dosyada görünmediği için siparişin kalanı yanlış çıkardı/);
+      bekle(await side.api.post(`/api/admin/devir/yenile/${oturumIsi.id}/vazgec`, {}));
       // Arşiv dosyası yok: sayı uydurulmaz.
       const dosya = archiveFileOf(dataDirOf(side, "sirket-001"), YEAR);
       const { dataDir, backupDir } = side.server;
