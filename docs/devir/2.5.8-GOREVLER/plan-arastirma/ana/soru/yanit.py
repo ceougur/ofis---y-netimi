@@ -20,7 +20,8 @@ MADDE = {
     37: {'A': 'ET-63 (Adım 2), 2-p3:186, borcu silinmiş kart', 'B': 'altısı', 'C': 'hiçbiri'}}
 DOSYA = {'D1-whatsapp': [24, 22, 23], 'D1-mobil': [17, 18], 'D1-devir': [13, 14, 42], 'D1-devir-sayi': [13, 11, 41], 'D1-kart': [14, 10, 42, 49, 12, 37, 8, 7, 30, 9],
          'D1-stok-banka': [42, 14, 25, 26], 'T1-teklif-sunucu': [44, 45, 46], 'T1-teklif-ekran': [47, 46],
-         'D2-devir-fatura': [13], 'D2-rapor': [14, 15, 16], 'D2-ekran': [48, 42, 15, 16], 'D2-yetki': [19, 20, 21]}
+         'D2-devir-fatura': [13], 'D2-rapor': [14, 15, 16], 'D2-ekran': [48, 42, 15, 16], 'D2-yetki': [19, 20, 21],
+         'D3-kurtarma': [31, 32, 33, 34, 40], 'D3-degersiz': [27, 28, 29, 50], 'D3-iki-yonlu-iade': [37], 'D3-gorunum': [38], 'D3-hazir-rapor': [39], 'D3-gider-sirasi': [35]}
 if '--yalniz' in sys.argv: DOSYA = {a: n for a, n in DOSYA.items() if a.startswith(sys.argv[sys.argv.index('--yalniz') + 1])}
 def satir(n):
     h = secim.get(n)

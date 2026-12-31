@@ -34,7 +34,23 @@ Başlattıktan sonra ajanların kaydından model ve efor bir kez okunur.
 
 Teklif planını bağımsız göz daha okumadı: aynı anda yeni bir `destek-ajan` (efor `high`, yalnız okur) TEKLIF-PLANI ile iki T1 metnini çürütmeye çalışır: hangi günlük işte yanlış sayı çıkar; hangi mevcut yol (fatura düzenleme ve silme, Mahsup Et, stok, e-Belge, yıl sonu devri, yedek, yetki, telefon) plana girmemiş? Koddan gösterdiği eksik plana işlenir; çalışan teklif-sunucu'ya ek kapsam gönderilmez (ders 46), eklenen iş sonraki teklif ajanınındır; kural isteyen kullanıcıya sorulur.
 
-Makine 4 çekirdek: saat kullanıcının kararıdır, hepsi 10.00'da başlar; yük ORTAK-KOD'daki "YÜK" kuralıyla ajanlarda, ağır koşularda ana oturumda tutulur. Fatura bağı, devir ve kâhin ajanlarının görev metni sunucu paketi birleşince yazılır (2.5.8-TEKLIF-PLANI.md bölüm 6).
+Makine 4 çekirdek: saat kullanıcının kararıdır, hepsi 10.00'da başlar; yük ORTAK-KOD'daki "YÜK" kuralıyla ajanlarda, ağır koşularda ana oturumda tutulur. Fatura bağı ve devir ajanlarının metni T2-*; kâhinin girdisi ayrı dosyada (2.5.8-TEKLIF-PLANI.md bölüm 6).
+
+## 2c. Sonraki dalgalar (şartı dolan başlar; metinler hazır)
+Her birinin tabanı, şartındaki paketler çalışma dalına BİRLEŞMİŞ ve CI'si okunmuş commit'tir. Aynı satırdakiler aynı anda koşabilir; yer, makinenin yüküne göre açılır.
+
+| Sıra | Ad | Görev metni | Şart (birleşmiş) |
+|---|---|---|---|
+| 2 | devir-fatura | D2-devir-fatura.md | devir |
+| 2 | kart (B), sonra kart (C) | D1-kart.md | kart A; sonra kart B |
+| 2 | rapor · ekran · yetki | D2-rapor · D2-ekran · D2-yetki | kendi metinlerindeki taban |
+| 2 | kurtarma, YALNIZ 1. ADIM | D3-kurtarma.md | yok (Silinenler listesi; para değil) |
+| 3 | teklif-fatura, ardından teklif-devir | T2-teklif-fatura.md · T2-teklif-devir.md | teklif-sunucu, kart B, devir, stok-banka |
+| 3 | kurtarma, kalanı | D3-kurtarma.md | kart C, devir-fatura, teklif-fatura |
+| 3 | degersiz | D3-degersiz.md | kart C, devir-sayi, devir-fatura, ekran, rapor |
+| 3 | iki-yonlu-iade · gider-sirasi (yalnız çözüm) | D3-iki-yonlu-iade.md · D3-gider-sirasi.md | degersiz |
+| 3 | hazir-rapor | D3-hazir-rapor.md | rapor, kart C |
+| 3 | gorunum-rapor · gorunum-ekran | D3-gorunum.md | ekran, rapor, yetki |
 
 ## 3. Aynı anda ana oturum
 D0-test-duzeni.md (TD-1, Z-3 düzeltmesi, ardından GitHub eylem sürümleri): commit → CI okunur.
