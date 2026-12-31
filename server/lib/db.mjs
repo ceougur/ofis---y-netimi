@@ -1,5 +1,5 @@
 // SQLite bağlantısı ve küçük sorgu yardımcıları (node:sqlite, bağımlılıksız).
-import { existsSync, renameSync } from "node:fs";
+import { existsSync, readdirSync, renameSync } from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 
@@ -105,6 +105,14 @@ export function setAsideDatabase(file) {
     throw error;
   }
   return moved.includes("") ? path.basename(aside) : "";
+}
+/** setAsideDatabase'in sakladığı dosyalar (-wal / -shm dahil): [{ path, at }]; at = saklandığı an (ISO), adından okunamazsa "". */
+export function setAsideFiles(file) {
+  const [dir, prefix] = [path.dirname(file), `${path.basename(file)}.bozuk-`];
+  return readdirSync(dir).filter(name => name.startsWith(prefix)).map(name => {
+    const at = /^(\d{4}-\d\d-\d\dT\d\d)-(\d\d)-(\d\d)-(\d{3}Z)/.exec(name.slice(prefix.length));
+    return { path: path.join(dir, name), at: at ? `${at[1]}:${at[2]}:${at[3]}.${at[4]}` : "" };
+  });
 }
 
 export function createStore(db) {

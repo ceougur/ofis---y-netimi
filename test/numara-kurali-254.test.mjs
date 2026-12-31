@@ -55,6 +55,11 @@ const TEK = [
   ["+358 457 123 45-67", "3584571234567"], ["+358 40 1234567-12", "358401234567"], ["+52 1 55 1234 56-78", "5215512345678"], ["+52 55 1234 5678-12", "525512345678"], ["+961 3 123 456 - 12", "9613123456"], ["+961 70 123 456-12", "96170123456"], ["+372 512 3456-12", "3725123456"], ["+960 771 2345-12", "9607712345"],
   // İkinci dar kontrol (31.12.2026): on üç haneli Benin ve Laos cebinin son öbeği kesilmez, on haneli Küba numarasının eki atılır.
   ["+229 01-97-12-34-56", "2290197123456"], ["+229 01 97 12 34 56-12", "2290197123456"], ["+856 20 5512 34-56", "8562055123456"], ["+856 20 5512 3456 (2)", "8562055123456"], ["+53 5001 1122-12", "5350011122"], ["+53 5001 11-22", "5350011122"],
+  // S-258-57 = A (bulgu 5): sözcükle, köşeli ayraçla ya da "/" ile yazılan not da numaraya girmez; uzun dahili numarada da.
+  ["+33 6 12 34 56 78 dahili 12", "33612345678"], ["+33 6 12 34 56 78 dahili 1234", "33612345678"], ["0033 6 12 34 56 78 dahili 12", "33612345678"], ["+31 6 12345678 [2]", "31612345678"], ["+961 3 123 456 / 12", "9613123456"],
+  ["+1 (505) 123-4567 x12", "15051234567"], ["+49 1512 3456789 #2", D], ["+49 1512 3456789 (2. hat)", D], ["+47 912 34 567-1234", "4791234567"], ["+47 912 34 567 (1234)", "4791234567"], ["+49 (0) 1512 3456789 dahili 12", D],
+  // Boşluklu tire numaranın kendi ayracıysa numara tam okunur.
+  ["+7 912 345 - 67 - 89", "79123456789"], ["+7 912 345 - 67 - 89 - 12", "79123456789"], ["+380 50 123 - 45 - 67", "380501234567"], ["+44 7911 - 123 - 456", "447911123456"], ["+49 1512 - 345 - 6789", D],
   // 2.5.5 F6: İtalya'da 0 numaranın parçasıdır.
   ["+39 (0)6 1234 5678", "390612345678"], ["0039 (0)6 1234 5678", "390612345678"], ["+(39) (0)6 1234 5678", "390612345678"],
   ["+39 (06) 1234 5678", "390612345678"], ["+39 06 1234 5678", "390612345678"], ["0 (500) 111 22 33", T], ["+49 1512 (0) 3456789", "49151203456789"],
@@ -77,6 +82,12 @@ const YAZI = [
   ["+505 111 22 33 - 2", ["905051112233"]], ["+500 111 22 33 - 12", [T]], ["+500 111 22 33 0500 444 55 66", [T, T2]],
 ];
 
+// Ülke kodu "+"sız yazılmış numarayı yalnız sunucu okur (kart Türk numarası arar, kutu "+" ister): not orada da numaraya girmez, 0'sız Türk cebi eki yüzünden yurt dışı sayılmaz.
+const ARTISIZ = [
+  ["49 1512 3456789", D], ["49 1512 3456789 (2)", D], ["49 1512 3456789 dahili 12", D], ["49 1512 3456789-12", D], ["7 912 345-67-89", "79123456789"], ["593 98 765 4321", "593987654321"],
+  ["500 111 22 33 dahili 12", T], ["500 111 22 33 (12)", T], ["500 111 22 33-12", ""], ["500 111 22 33 / 12", T], ["0500 111 22 33 dahili 12", ""], ["0500 111 22 33-12", ""], ["55 11 91234 5678", "5511912345678"],
+];
+
 const ayni = (yazi, beklenen, ad = "") => {
   assert.deepEqual(kartNumaralari(yazi), beklenen, `kart: ${JSON.stringify(yazi)} ${ad}`);
 };
@@ -90,6 +101,10 @@ describe("Telefon yazısı → WhatsApp numarası", () => {
       ayni(yazi, beklenen ? [beklenen] : []);
       assert.deepEqual(pencereNumaralari(yazi), beklenen ? [beklenen] : [], `pencere: ${yazi}`);
     }
+  });
+
+  it("ülke kodu '+'sız yazılmış numaranın sonundaki not da iletiyi başka numaraya göndermez (sunucu)", () => {
+    for (const [yazi, beklenen] of ARTISIZ) assert.equal(sunucuNumarasi(yazi), beklenen, yazi);
   });
 
   it("'+' başka yazının içinde: oda sayısı ve enerji sınıfı ülke kodu sayılmaz; iki numara karışmaz; arkadaki sayı numaraya eklenmez", () => {

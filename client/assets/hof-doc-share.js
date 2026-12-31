@@ -64,13 +64,15 @@
   // Düğmenin yazısı ve kutuya yazdığı. "+53 50011122": 5 ile başlayan on haneli yabancı numarada ülke kodu ayrı yazılır; bitişik yazılsa kutu onu 90'ı
   // unutulmuş Türk cebi diye okurdu (yukarıdaki kural) ve başkasının sohbeti açılırdı.
   const numaraYazisi = no => (/^905\d{9}$/.test(no) ? `0${no.slice(2, 5)} ${no.slice(5, 8)} ${no.slice(8, 10)} ${no.slice(10)}` : /^5\d{9}$/.test(no) ? `+${no.slice(0, 2)} ${no.slice(2)}` : `+${no}`);
-  // Bitmiş yurt dışı numaranın sonundaki "(2)", "-12" ya da " - 12" numaraya girmez (2.5.8; sunucudaki dropTail ile aynı kural).
-  const EK = /(?:(\(\s*\d{1,3}\s*\))|[-–—]\s*\d{1,3})\D*$/;
+  // Bitmiş yurt dışı numaranın sonundaki "(2)", "-12", "/ 12", "[2]" ya da "dahili 12" numaraya girmez (2.5.8; sunucudaki dropNote ile aynı kural).
   const tamBoy = hane => (/^(?:3[26]|4[57]|53|65|354|372|96[01])/.test(hane) ? 10 : /^(?:4[39]|5[245]|62|86|22[59]|234|358|856|880|964|977)/.test(hane) ? 12 : 11);
-  function eksiz(metin) {
-    for (let ek = EK.exec(metin); ek; ek = EK.exec(metin)) {
-      const hane = metin.slice(0, ek.index).replace(/\D/g, "").replace(/^00/, "");
-      if (hane.length < (ek[1] ? 10 : tamBoy(hane))) break;
+  const haneler = metin => metin.replace(/\D/g, "").replace(/^00/, "");
+  function notsuz(yazi) {
+    const not = [...yazi.matchAll(/[^\d\s)./–—-]/g)].find(isaret => haneler(yazi.slice(0, isaret.index)).length >= (isaret[0] === "(" ? 10 : 8));
+    let metin = not ? yazi.slice(0, not.index) : yazi;
+    for (let ek = /[-–—/]\s*\d{1,5}\D*$/.exec(metin); ek; ek = /[-–—/]\s*\d{1,5}\D*$/.exec(metin)) {
+      const hane = haneler(metin.slice(0, ek.index));
+      if (hane.length < tamBoy(hane)) break;
       metin = metin.slice(0, ek.index);
     }
     return metin;
@@ -82,7 +84,7 @@
     const eksik = { hata: "Numara eksik ya da fazla haneli." };
     if (!metin) return { hata: "Kime? kutusuna cep telefonu yazın." };
     const ulke = /^(?:\+|00)[\s(]*([1-9]\d*)/.exec(metin);
-    const hane = (ulke && !ulke[1].startsWith("90") ? eksiz(metin) : metin).replace(/^00/, "").replace(/\D/g, "");
+    const hane = (ulke && !ulke[1].startsWith("90") ? notsuz(metin) : metin).replace(/^00/, "").replace(/\D/g, "");
     if (ulke && !hane.startsWith("90")) {
       if (hane.length === 10 && hane[0] === "5" && ulke[1].length !== 2) return { no: `90${hane}` };
       return hane.length >= 8 && hane.length <= 15 ? { no: hane } : eksik;

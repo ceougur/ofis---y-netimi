@@ -27,11 +27,11 @@
 //      anonimleşir (anonymizeJobs; tetikler yalnız bu dönüşüme izin verir). Silme TALEPLERİ bu dosyada DEĞİL, aynı klasörde ayrı dosyadadır (whatsapp-silme-talepleri.sqlite;
 //      lib/whatsapp/saklama.mjs): gönderim defteri bilgisayara özgüdür, talep kaydı veri klasörüyle taşınır (KULLANICI KARARI S38) ve yedeğe girmez (S32).
 // Zamanlar iş saatinden (config.now) ISO metni; karşılaştırmalar metin üzerinden (hepsi toISOString biçiminde, UTC).
-import { mkdirSync } from "node:fs";
+import { mkdirSync, unlinkSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import path from "node:path";
-import { assertSoundFile, isBrokenFile, openDatabase, PROBE_CLOSED, probeWritableDb, setAsideDatabase } from "../db.mjs";
-import { checkpoint, openErasureRequests, wamidDigest, wamidForms, withSecureDelete } from "./saklama.mjs";
+import { assertSoundFile, isBrokenFile, openDatabase, PROBE_CLOSED, probeWritableDb, setAsideDatabase, setAsideFiles } from "../db.mjs";
+import { checkpoint, openErasureRequests, retentionDue, wamidDigest, wamidForms, withSecureDelete } from "./saklama.mjs";
 
 export const WA_LEDGER_FILE = "whatsapp-gonderim.sqlite";
 const SCHEMA = `
@@ -970,6 +970,12 @@ function buildWaLedger(db, { file, dir, log, fault }) {
         log.warn?.(`WhatsApp gönderim defteri: ${jobId} kapanışı yazılamadı (${error.message}).`);
         return false;
       }
+    },
+    /** 2.5.8 (S-258-57 = A): kenara alınmış bozuk kayıt (içinde telefonlar var) saklandığı andan 1 takvim yılı sonra silinir. Dönüş: silinen dosya; silinemezse hata fırlatır (sonraki turda yine). */
+    dropSetAside(nowMs) {
+      const due = setAsideFiles(file).filter(item => retentionDue(item.at, nowMs));
+      for (const item of due) unlinkSync(item.path);
+      return due.length;
     },
     /** Silme talebi (makine düzeyi, ayrı dosya): yazılır; yazılamazsa hata fırlatır. Dönüş: kayıttaki an (aynı kişinin önceki talebi de kapsanır). */
     addErasureRequest: (companyId, accountId, at) => erasures().add(companyId, accountId, at),

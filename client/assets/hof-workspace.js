@@ -50,7 +50,8 @@
     // Numaradan sonra gelen oda sayısı ("… 33 2+1") numaraya katılmaz.
     const group = new RegExp(String.raw`(${PHONE_GAP})(\d{3,}|\d{1,2}(?!\d|\+\d(?!\d)|[^\S\r\n]\+[^\S\r\n]\d(?!\d)))`, "y");
     // "+49 1512 3456789 - 0500 …": boşluklu tire ya da başka bir yazının başlaması, tamamlanmış numaradan sonra yeni yazıdır.
-    const over = part => /[^\S\r\n]-[^\S\r\n]/.test(part[1]) || NEXT_THING.test(text.slice(group.lastIndex - part[2].length));
+    const dash = part => /[^\S\r\n]-[^\S\r\n]/.test(part[1]);
+    const next = part => NEXT_THING.test(text.slice(group.lastIndex - part[2].length));
     // 51–58 ile başlayan üç haneli ülke kodu yoktur: 90'ı unutulmuş cep on hanede biter. 50x ve 59x ülke kodu da olabilir ("+593 987 65 43 21"): rakamlar
     // sürerse yurt dışıdır.
     FORGOTTEN_90.lastIndex = start;
@@ -58,17 +59,18 @@
     if (mobile) {
       group.lastIndex = FORGOTTEN_90.lastIndex;
       const more = group.exec(text);
-      if (/^5[1-8]/.test(mobile[1]) || !more || over(more)) return { end: FORGOTTEN_90.lastIndex, number: `90${mobile.slice(1).join("")}` };
+      if (/^5[1-8]/.test(mobile[1]) || !more || dash(more) || next(more)) return { end: FORGOTTEN_90.lastIndex, number: `90${mobile.slice(1).join("")}` };
     }
     group.lastIndex = start;
     let digits = "";
     let first = "";
     let end = start;
-    // Bitmiş numaranın sonundaki "(2)", "-12" ya da " -12" numaraya girmez (2.5.8; sunucudaki dropTail ile aynı kural).
+    // Bitmiş numaranın sonundaki "(2)", "-12" ya da " -12" numaraya girmez (2.5.8; sunucudaki dropNote ile aynı kural).
     const note = part =>
-      part[2].length <= 3 &&
-      ((digits.length >= 10 && /\([^\S\r\n]*$/.test(part[1]) && /^[^\S\r\n]*\)/.test(text.slice(group.lastIndex))) || (digits.length >= wholeLength(digits) && /^[^\S\r\n]*-[^\S\r\n]*$/.test(part[1])));
-    for (let part = group.exec(text); part && !(digits.length >= 8 && over(part)) && !note(part) && digits.length + part[2].length <= 15; part = group.exec(text)) {
+      (digits.length >= 10 && /\([^\S\r\n]*$/.test(part[1])) || (part[2].length <= 5 && digits.length >= wholeLength(digits) && /^[^\S\r\n]*-[^\S\r\n]*$/.test(part[1]));
+    // Boşluklu tire de numaranın kendi ayracı olabilir ("+7 912 345 - 67 - 89"): numara ancak ülkesinin boyunda biter.
+    const over = part => (digits.length >= 8 && next(part)) || (digits.length >= wholeLength(digits) && dash(part));
+    for (let part = group.exec(text); part && !over(part) && !note(part) && digits.length + part[2].length <= 15; part = group.exec(text)) {
       first ||= part[2];
       digits += part[2];
       end = group.lastIndex;

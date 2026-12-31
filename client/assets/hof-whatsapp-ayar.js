@@ -521,9 +521,9 @@
     await load();
   }
 
-  // 2.5.8 (S-258-23 = A): bozuk gönderim kaydı ".bozuk-<an>" adıyla saklanır, program yeni kayıtla sürer.
+  // 2.5.8 (S-258-23 = A, S-258-57 = A): bozuk gönderim kaydı ".bozuk-<an>" adıyla bir yıl saklanır, program yeni kayıtla sürer.
   async function setAside(button) {
-    const sure = await HOF.confirm({ title: "Bozuk kayıt kenara alınsın mı?", message: "Bozuk dosya silinmez, adı değiştirilip saklanır; WhatsApp gönderimi yeni bir kayıtla yeniden açılır. Bu dönemin iletisini almış kişiye yeniden gönderilmez. Yarım kalan gönderimler durur, kalan kişilere siz yeniden gönderirsiniz. Bu ay gönderilen ileti sayısı sıfırdan başlar. Şirketi bugün eski bir yedekten geri yüklediyseniz o yedekten sonra ileti almış kişiler tanınmaz; onlara yeniden göndermeden önce denetleyin.", confirmLabel: "Kenara Al" });
+    const sure = await HOF.confirm({ title: "Bozuk kayıt kenara alınsın mı?", message: "Bozuk dosya adı değiştirilip saklanır, bir yıl sonra kendiliğinden silinir; WhatsApp gönderimi yeni bir kayıtla yeniden açılır. Bu dönemin iletisini almış kişiye yeniden gönderilmez. Yarım kalan gönderimler durur, kalan kişilere siz yeniden gönderirsiniz. Bu ay gönderilen ileti sayısı sıfırdan başlar. Bu ay şirketi eski bir yedekten geri yüklediyseniz ya da Şirket Verisini Sıfırla'yı kullandıysanız bu ay ileti almış bazı kişiler tanınmaz; onlara yeniden göndermeden önce denetleyin.", confirmLabel: "Kenara Al" });
     if (!sure) return;
     button.disabled = true;
     button.classList.add("is-busy");

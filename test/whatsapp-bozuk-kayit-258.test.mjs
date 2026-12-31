@@ -190,6 +190,39 @@ describe("WhatsApp gönderim kaydı bozuksa (S-258-23 = A)", () => {
     await o.close(ctx);
   });
 
+  it("kenara alınan kayıt (içinde telefonlar var) bir takvim yılı sonra kendiliğinden silinir; daha yenisi, adı değiştirilmiş kopya ve programın kaydı kalır", async () => {
+    const wa = await startWa({ log: quiet });
+    openServers.add(wa.server).add(wa.fake);
+    const dir = path.dirname(wa.wa.ledger.file);
+    const old = "2025-11-03T06-00-00-000Z"; // programın saati 03.11.2026 09.00 (İstanbul): tam bir yıl
+    const young = "2025-11-03T06-00-00-001Z";
+    const names = ["", "-wal", "-shm"].map(tail => `${FILE}.bozuk-${old}${tail}`);
+    const keep = [`${FILE}.bozuk-${young}`, `${FILE}.bozuk-yedegim`, `einvoice-kullanim.sqlite.bozuk-${old}`];
+    for (const name of [...names, ...keep]) writeFileSync(path.join(dir, name), "x");
+    await wa.drain();
+    const left = readdirSync(dir).filter(name => name.includes(".bozuk-"));
+    assert.deepEqual(left.sort(), [...keep].sort());
+    assert.ok(existsSync(path.join(dir, FILE)));
+    await down(wa.server);
+    await down(wa.fake);
+  });
+
+  it("programın kendi kenara aldığı kayıt da bir yıl sonra silinir, bir gün önce durur", async () => {
+    const o = await broken();
+    assert.equal((await o.ctx.api.post(ASIDE, {})).status, 200);
+    const asides = () => readdirSync(o.dataDir).filter(name => name.includes(".bozuk-")).length;
+    await down(o.ctx.server);
+    const year = days => new Date(Date.now() + (365 + days) * 86_400_000).toISOString();
+    for (const [days, count] of [[-1, 1], [2, 0]]) {
+      const ctx = await startWa({ dataDir: o.dataDir, dbPath: path.join(o.dataDir, "d.sqlite"), backupDir: path.join(o.dataDir, "yedek"), log: quiet, fake: o.fake, connect: false, ack: false, office: null, now: { time: year(days), fixed: true } });
+      openServers.add(ctx.server);
+      await ctx.wa.scheduler.maintain();
+      assert.equal(asides(), count, `${days} gün`);
+      await down(ctx.server);
+    }
+    await down(o.fake);
+  });
+
   it("yetkisiz kullanıcı kenara alamaz; bozuk değilken düğme ucu dosyaya dokunmaz", async () => {
     const o = await broken();
     const staff = await createUser(o.ctx.server, o.ctx.api, { username: "personel1", role: "personel" });

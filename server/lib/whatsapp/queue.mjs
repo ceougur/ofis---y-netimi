@@ -1376,6 +1376,11 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
     } catch (error) {
       log.warn?.(`WhatsApp gönderim defterinin saklama süresi okunamadı (${error?.code || error?.message || error}).`);
     }
+    try {
+      ledger.dropSetAside?.(nowT);
+    } catch (error) {
+      log.warn?.(`WhatsApp: kenara alınmış eski gönderim kaydı silinemedi (${error?.code || error?.message || error}); bir saat sonra yeniden denenecek.`);
+    }
     return out;
   }
 
