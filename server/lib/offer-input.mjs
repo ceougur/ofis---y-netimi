@@ -57,8 +57,9 @@ const numberOf = (value, label, field, { min = 0, max = 1e12, ...extra } = {}) =
   return number;
 };
 export const qtyInput = (value, at, line, { zero = false } = {}) => {
-  const qty = typeof value === "number" ? value : parseQty(value);
-  if (!Number.isFinite(qty) || qty < 0 || (!zero && qty <= 0) || qty > 1e9) throw invalid(`${at}: miktar sıfırdan büyük olmalı.`, "qty", { line });
+  // Boş ya da rakamsız yazı sıfır sayılmaz.
+  const qty = typeof value === "number" ? value : /\d/.test(String(value ?? "")) ? parseQty(value) : Number.NaN;
+  if (!Number.isFinite(qty) || qty < 0 || (!zero && qty <= 0) || qty > 1e9) throw invalid(`${at}: ${zero ? "kabul edilen miktarı yazın; siparişe girmeyecekse 0 yazın" : "miktar sıfırdan büyük olmalı"}.`, "qty", { line });
   return Math.round(qty * 1000) / 1000;
 };
 
@@ -145,7 +146,8 @@ const TERMS = Object.freeze({ paymentTerms: [500, "Ödeme Koşulu"], deliveryTer
 export function headInput(body, { kind, existing = null, today, validDays, pricesIncludeVat }) {
   const own = kind === "order" ? "Sipariş" : "Teklif";
   const pick = key => (body[key] === undefined ? existing?.[key] : body[key]);
-  const issueDate = dateInput(pick("issueDate") || today, `${own} tarihi`, "issueDate", { required: true });
+  // Gövdede hiç yoksa bugün; boş ya da takvimde olmayan gün bugün sayılmaz.
+  const issueDate = dateInput(pick("issueDate") === undefined ? today : pick("issueDate"), `${own} tarihi`, "issueDate", { required: true });
   let validUntil = "";
   if (kind === "offer") {
     const given = pick("validUntil");

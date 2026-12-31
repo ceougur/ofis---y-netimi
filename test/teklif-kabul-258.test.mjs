@@ -125,6 +125,18 @@ describe("tek işlem", () => {
     assert.deepEqual([order.deliveryDate, order.paymentTerms, order.issueDate, order.source.number], ["2027-02-01", "%50 peşin", "2027-01-10", t.number]);
     assert.equal(asil(), once);
   });
+  it("boş miktar sıfır, boş sipariş tarihi bugün sayılmaz: sipariş ve cari açılmaz, alan söylenir", async () => {
+    const t = await k.teklif({ party: { name: "Boş Kutu AŞ" }, lines: [{ name: "Dolap", qty: 3, unitPrice: 100, vatRate: 20 }, { name: "Montaj", qty: 1, unitPrice: 50, vatRate: 20 }] });
+    const once = sayi();
+    for (const qty of ["", null, "beş"]) {
+      const red = hata(await kabul(t, { lines: [{ id: t.lines[0].id, qty }, { id: t.lines[1].id, qty: 1 }] }), 400, "offer-invalid", /1\. kalem: kabul edilen miktarı yazın; siparişe girmeyecekse 0 yazın/);
+      assert.deepEqual([red.field, red.line], ["qty", 0]);
+    }
+    for (const orderDate of ["", "2027-02-30"]) hata(await kabul(t, { orderDate }), 400, "offer-invalid", /Sipariş tarihi geçerli bir tarih değil/);
+    assert.deepEqual(sayi(), once);
+    const { order } = bekle(await kabul(t, { lines: [{ id: t.lines[0].id, qty: "0" }, { id: t.lines[1].id, qty: "1" }] }));
+    assert.deepEqual([order.issueDate, order.lines.map(line => `${line.name} ${line.qty}`)], ["2027-01-10", ["Montaj 1"]]);
+  });
   it("süresi dolmuş teklif sorulur, onaylanınca kabul edilir; bu arada değişmiş teklif 409", async () => {
     const t = await k.teklif({ party: { name: "Geç Kalan" }, validUntil: "2027-01-12" });
     k.server.clock.set("2027-01-13T09:00:00");

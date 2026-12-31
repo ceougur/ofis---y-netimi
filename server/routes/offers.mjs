@@ -224,7 +224,10 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
     const previous = existing ? parseJson(existing.partyJson, {}) : null;
     const accountId = body.accountId === undefined && existing ? existing.accountId : text(body.accountId);
     let party;
-    if (accountId) {
+    if (kind === "offer" && body.accountId === undefined && accountId && !accounts().exists(accountId)) {
+      // Carisi silinmiş teklif: alıcı ve bağ olduğu gibi kalır (cari geri yüklenirse teklif yine onundur); yalnız Yetkili değişebilir.
+      party = body.party?.contact === undefined ? previous : { ...previous, contact: partyInput({ name: "-", contact: body.party.contact }).contact };
+    } else if (accountId) {
       if (!accounts().exists(accountId))
         throw kind === "order" ? accountRequired("Seçilen cari bulunamadı; silinmiş olabilir. Silinenler'den geri yükleyin ya da başka cari seçin.") : invalid("Seçilen cari bulunamadı; silinmiş olabilir. Başka cari seçin ya da alıcıyı elle yazın.", "accountId");
       const own = existing?.accountId === accountId;
@@ -383,7 +386,7 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
       notices.push(`“${line.name}” stoktan silinmiş; siparişe stoksuz satır olarak yazıldı, faturada stok düşmez.`);
     }
     const head = headInput(
-      { ...row, pricesIncludeVat: Boolean(row.vatIncluded), issueDate: body.orderDate || today(), deliveryDate: body.deliveryDate === undefined ? row.deliveryDate : body.deliveryDate },
+      { ...row, pricesIncludeVat: Boolean(row.vatIncluded), issueDate: body.orderDate === undefined ? today() : body.orderDate, deliveryDate: body.deliveryDate === undefined ? row.deliveryDate : body.deliveryDate },
       { kind: "order", today: today(), validDays: 0, pricesIncludeVat: false },
     );
     const computed = computeLines(lines, head);
@@ -738,9 +741,10 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
 
   // ---------- Öbür modüller ----------
   /** Cari / ürün silmenin engeli (kural 16): açık teklif ve sipariş. Dönüş: null ya da { message, numbers }. */
-  const openDocs = (sql, id) => store.all(`SELECT d.kind, d.number FROM trade_docs d WHERE d.deleted_at IS NULL AND d.status = 'open' AND ${sql} ORDER BY d.kind, d.year, d.seq`, id);
+  const openDocs = (sql, ...args) => store.all(`SELECT d.kind, d.number FROM trade_docs d WHERE d.deleted_at IS NULL AND d.status = 'open' AND ${sql} ORDER BY d.kind, d.year, d.seq`, ...args);
   function accountBlock(accountId) {
-    const rows = openDocs("d.account_id = ? AND d.account_id <> ''", accountId);
+    // Süresi dolmuş teklif engel değildir (durumu okurken hesaplanır; veri tabanında 'open' durur).
+    const rows = openDocs("d.account_id = ? AND d.account_id <> '' AND (d.kind = 'order' OR d.valid_until = '' OR d.valid_until >= ?)", accountId, today());
     if (!rows.length) return null;
     const offers = rows.filter(row => row.kind === "offer").length;
     const what = offers === rows.length ? "teklifi" : offers ? "teklifi ve siparişi" : "siparişi";
