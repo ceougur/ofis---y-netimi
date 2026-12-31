@@ -1,6 +1,6 @@
 # 2.5.8 / devir — rapor (taslak)
 
-Taban: 5e0fc9d3e · dal ajan-258-devir · yedek claude/ajan-258-devir. SÜREN KOŞU: ikinci komşu listesi (124 dosya).
+Taban: 5e0fc9d3e · dal ajan-258-devir · yedek claude/ajan-258-devir. SÜREN KOŞU: 2.000 carili hız ölçümü, iki e2e.
 
 ## 1. SONUÇ
 (yazılıyor) Biten adım: 0 (ET-58), 0b (ET-27), 1 (S8), 2 (4-p1.7), 3 (A24), 4 (ET-47 a, b), 5 (ET-57), 6 (4-p1.11; ilk denemede tuttu).
@@ -55,3 +55,30 @@ Taban: 5e0fc9d3e · dal ajan-258-devir · yedek claude/ajan-258-devir. SÜREN KO
 - Eski kodda kırmızı (hepsi beklenen nedenle): iade-oturum-tek-satir 5 / 7 · devir-ikinci-yil-257 yeni hücre · devir-yeni-yil-iadesi 5 / 6 · devir-netlesmis-belge ilk 21 sınamanın 21'i (listede yok, aday yok, 200,00'ü aşamaz) · mahsup-kesilen-kisim 29 / 48 (kalan 19: kilitsiz ikiz ve kaldırılmış mahsup) · yaslandirma-ikinci-devir 2 / 6 (407 ≠ 381).
 - Mutasyon: 14 elle; 13'ü yakalandı (12, 13 ve 14 ilk koşuda yaşadı, eksik hücreler eklendi). Yaşayan 1: Yaşlandırma'da kesilen kısmın `skip` denetimi (Vade Takip kalemi bakiyeden zaten düşülüyor; koruma).
 - Rastgele ikiz (devirli ↔ 31.12 kilitli, iki yıl, her adım ve her sayı): tohum 21–32, 40'ar cari, 480 cari; 254 bağlı kayıt, 275 mahsup; ayrılan 0. Kalıcı testte tohum 21 ve 22, 30'ar cari: eski kodda 21 ve 20 cari ayrı, yenide 0 (BOZULAN 0).
+
+## 6. DENENEN / DENENMEYEN / BİLİNEN SINIRLAR
+DENENEN
+- Yeni testler UTC ve Europe/Istanbul'da yeşil: iade-oturum-tek-satir 7, devir-yeni-yil-iadesi 6, devir-netlesmis-belge 29, mahsup-kesilen-kisim 48, yaslandirma-ikinci-devir 6; devir-ikinci-yil-257 13.
+- Komşular: 59 dosya / 804 sınama (UTC, ET-57'den önce) ve 124 dosya / 1.920 sınama (İstanbul, son kod; bütün mutabakat ve güvenilirlik testleri, ders 58 tarayıcıları dahil): atlanan 0; tek kırmızı dosya kilit4b2 (§4), güncel beklentiyle 18 / 18.
+- Kâhinler: kahin-cari 246 senaryo, 43.055 denetim, 0 fark (412 bilinen sınır, 0 yapım aşaması); kahin-defter 187 denetim, 0 fark.
+- Üç dosya türü: yeni devir, ikinci devir, v2.5.5 / v2.5.6 / v2.5.7 koduyla devredilmiş dosya (kalıcı test). Eski dosyada A24, ET-47, ET-57 ve 4-p1.7 güncellemeyle hemen çalışır, Devri Yenile gerekmez; Devri Yenile de sayıları değiştirmez. S8 geçmişe yazılan kaydı düzelttiği için bir sonraki devirde ya da Devri Yenile'de işler.
+- "Sadece Bakiyeyi Aktar" (v2.5.7 ile devredilmiş): eski belge listede yoktur (bugünkü gibi), yeni işler ve Devri Yenile sorunsuz; teste bağlanmadı.
+- Ekran 1366×768 ve 390×844: Kapatılacak Fatura, Mahsup Et, fatura kartı, cari kartı, Vade Takip, Bildirimler; görüntülere bakıldı, taşma yok.
+
+DENENMEYEN
+- Tam `npm test`, bütün e2e yığını, 100 binlik ölçüm, Windows (ana oturum / CI). Yetkisi kısıtlı kullanıcıda Nakit Akışı. Telefon uygulaması ekranı. WhatsApp hatırlatma tutarı (Gecikmiş'ten okunur, değişmedi).
+
+BİLİNEN SINIRLAR
+- Seçilen eski belge cari hareketlerinde 0,00 TL'lik satır olarak görünür (bakiye değişmez).
+- Devri Yenile oturumunda, yeni yılda mahsup edilmiş eski FATURA iptal edilirse Bitir durmaz; mahsup düşer, yeni fatura yeniden açık görünür (devredilmemiş dosyadaki sayılar, Mutabakat yeşil).
+- Silinmiş iadenin faturası iptal edilirken "iade-iptali" iletisi "iptal ettiğiniz" der; metin devir-sayi'nin dosyasında (iletiler.mjs), dokunulmadı.
+
+## 7. Yeni bulgular (düzeltilmedi, sorulacak)
+1. **Açık alıştan iade Mahsup Et'te aday oluyor (yalnız devirli dosya, eskiden beri).** Örnek: Aralık'ta tedarikçiden 500'lük mal, ödendi, 200'lük iade; devir; Ocak'ta 900'lük alış. Devredilmemiş dosyada Mahsup Et listesi boş; devirlide "Borç Yaz · 200" çıkar, mahsup yapılabilir. Bakiye (−700), Gecikmiş ve Açık Faturalar aynı kalır. A (ÖNERİ): listede çıkmasın, devirsizdeki gibi. B: "Alıştan İade" adıyla çıksın. C: uç nokta, böyle kalsın.
+2. **Mahsuptan sonra fatura kartındaki ad eski.** Mahsup Et penceresi "Alış Faturası A-12 · 10.12.2026" gösteriyor; mahsuptan sonra "Bu Faturayı Kapatanlar"da "Mahsup · Alacak Yaz 01.01.2027 (Devir: A-12 (10.12.2026))" yazıyor. Sayı doğru. A (ÖNERİ): kartta da "Mahsup · Alış Faturası A-12". B: böyle kalsın. C: pencere de eski adına dönsün.
+
+## 8. Kılavuz ve sürüm notu için ekranda değişen sözler
+- Mahsup Et › Karşı Belge: geçen yılın faturası "Satış Faturası <no>" / "Alış Faturası <no>" ve belge günüyle; Alacak Yaz / Borç Yaz kendi günü ve mahsupları düşülmüş tam tutarıyla. Önceden "Alacak Yaz / Borç Yaz · 01.01.… · Devir: …".
+- Kapatılacak Fatura: 31 Aralık'ta karşı belgeyle netleşmiş eski faturalar da listede ("Arşiv 2026 · FIS… · Kalan …").
+- Vade Takip, Bildirimler, Takvim: yeni satır "Tahsil Edilecek Borç" / "Ödenecek Borç", açıklama "Mahsup Et" (mahsuba yazılan açıklama varsa o).
+- Yeni pencere, düğme, sütun yok.
