@@ -2041,8 +2041,8 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     }
     card.wanted = { advance: preA + advance, trim: overhang + preDebt + Math.max(0, card.leftover - advance) };
   }
-  // S-258-9 = A (ET-17): kart açıldıktan sonra kartın borcuna yapılan Mahsup Et, tahsilat ve Alacak Yaz gibi kartın önce vadesi gelen açık kısmından düşer. Kart tahsilatının, avansın ve Mahsup Et'ten
-  // önce yazılmış kapanışların payı yerinde kalır; taksitlere bölünmemiş kısım borcun kendi vadesiyle sıradadır (payı borçta zaten eksik: taksitten düşen kadarı oraya geri döner — extra).
+  // S-258-9 = A (ET-17): kart açıldıktan sonra kartın borcuna yapılan Mahsup Et, tahsilat ve Alacak Yaz gibi kartın önce vadesi gelen açık kısmından düşer. Avansın, seçilen taksite alınan paranın ve Mahsup
+  // Et'ten önce yazılmış kapanışların payı yerinde kalır; taksitlere bölünmemiş kısım borcun kendi vadesiyle sıradadır (payı borçta zaten eksik: taksitten düşen kadarı oraya geri döner — extra).
   const offsetUsed = new Map();
   for (const card of measured) {
     const { overhang, short, gone, wholeAt, set } = card.measure;
@@ -2066,8 +2066,16 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       }
     }
     if (!(paid > 0) && !card.extra) continue;
-    const before = c => c.payer?.kind !== "advance" && (c.mode === "linked" || String(c.payer?.recorded || "\uffff") <= since);
-    const ownPaid = inst => inst.closures.reduce((sum, c) => (!c.reverse && before(c) ? sum + c.amount : sum), 0);
+    let earlyPaid = card.payments.reduce((sum, p) => (p.line.devirOpening || String(p.line.at || "") <= since ? sum + p.amount - (p.targeted || 0) : sum), 0);
+    const ownPaid = inst => inst.closures.reduce((sum, c) => {
+      if (c.reverse || c.payer?.kind === "advance") return sum;
+      if (c.payer?.key === `card:${card.planId}`) {
+        const take = Math.max(0, Math.min(c.amount, earlyPaid));
+        earlyPaid -= take;
+        return sum + take;
+      }
+      return c.mode === "linked" || String(c.payer?.recorded || "\uffff") <= since ? sum + c.amount : sum;
+    }, 0);
     const parts = [...card.installments].sort(s2).map(inst => ({ inst, vade: inst.vade, free: Math.max(0, (inst.amount0 ?? inst.amount) - ownPaid(inst)) }));
     let early = advance;
     for (const part of parts) {
