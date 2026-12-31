@@ -3,7 +3,7 @@
 // Yeni bir fiyat kaynağı ya da geri alma yolu ekleyen paket kendi adımını buraya ekler.
 // İSTİSNA (sayılır, ders 62): karta ELLE, o anda zaten yazan fiyat yeniden yazılırsa program iz bırakmaz (değişiklik yok); iki karttan yalnız birinde öyleyse ikizler ayrılabilir. (2.5.7'nin
 // ikinci istisnası, yanlış belgenin fiyatının düzeltilen alışınkine rastlaması, 2.5.8'de S-258-25 = A ile kalktı: daha yeni aynı fiyatlı belge varken Düzenle karta yazmaz.)
-// Eski kodda (v2.5.6) KIRMIZI: aynı tohumlarda ölçümlerin üçte bire yakını ayrılır. 25751, 25754 ve 25970: Ocak'ta girilen Aralık belgesini devirde unutan ya da kartın yenilenmesini Excel sanan kod da ayrılır; 25949: kart yeni
+// Eski kodda (v2.5.6) KIRMIZI: aynı tohumlarda ölçümlerin üçte bire yakını ayrılır (27601, 27603: v2.5.7'de de; Aralık'ta silinen girişi 31 Aralık'ta yok sayan kod). 25751, 25754 ve 25970: Ocak'ta girilen Aralık belgesini devirde unutan ya da kartın yenilenmesini Excel sanan kod da ayrılır; 25949: kart yeni
 // fiyata eşit diye onu Düzenle'nin yazdığını sanan kod.
 import assert from "node:assert/strict";
 import { after, describe, it } from "node:test";
@@ -19,7 +19,8 @@ const ayni = (a, b) => Math.abs((Number(a) || 0) - (Number(b) || 0)) < 0.00005;
 // Az sayıda fiyat: aynı fiyatın birden çok kaynaktan gelmesi (alış 130, Excel 130) sık çıkar.
 const HAVUZ = [90, 100, 110, 130, 150, 1000, 0.012, 0.016];
 
-async function dizi(tohum, { cift = 12, havuz = false } = {}) {
+// donen: "sil + geri yükle" adımında giriş Aralık'ta silinir, Ocak'ta geri yüklenir (2.5.8 S-258-26 = A: hiç silinmemiş gibi).
+async function dizi(tohum, { cift = 12, havuz = false, donen = false } = {}) {
   let s = tohum;
   const r = n => {
     s = (s * 1103515245 + 12345) & 0x7fffffff;
@@ -35,7 +36,7 @@ async function dizi(tohum, { cift = 12, havuz = false } = {}) {
   for (let i = 0; i < cift; i += 1) {
     const acilis = r(2) ? "2000" : "";
     const ilk = r(5) ? fiyat() : "";
-    ciftler.push({ U: await o.urun(`U${i}`, ilk, { openingQty: acilis }), T: await o.urun(`T${i}`, ilk, { openingQty: acilis }), i, dogru: [], yanlis: [], adim: [`kart ${ilk}${acilis && " açılışlı"}`], istisna: false });
+    ciftler.push({ U: await o.urun(`U${i}`, ilk, { openingQty: acilis }), T: await o.urun(`T${i}`, ilk, { openingQty: acilis }), i, dogru: [], yanlis: [], donecek: [], adim: [`kart ${ilk}${acilis && " açılışlı"}`], istisna: false });
   }
   const geriAl = async (c, d) => {
     if (d.tur === "giriş") await o.girisSil(c.U, d.id);
@@ -49,7 +50,8 @@ async function dizi(tohum, { cift = 12, havuz = false } = {}) {
   };
   const adim = async c => {
     let f = fiyat();
-    const k = r(13);
+    let k = r(13);
+    if (donen && gun < "2027" && r(2)) k = c.dogru.some(item => item.tur === "giriş") ? 10 : 2;
     // Ocak'ta girilen belgelerin üçte biri Aralık tarihlidir (fatura geç gelir): devirle budanır, yazdığı fiyat yeni yılın kartında kalır.
     const tarih = gun > "2027" && r(3) === 0 ? "2026-12-20" : gun;
     const ikisi = async is => [await is(c.U), await is(c.T)];
@@ -78,7 +80,10 @@ async function dizi(tohum, { cift = 12, havuz = false } = {}) {
       const d = c.dogru.find(item => item.tur === "giriş");
       if (!d) return;
       await o.girisSil(c.U, d.id[0]);
-      await o.geriYukle();
+      if (donen && gun < "2027") {
+        c.dogru.splice(c.dogru.indexOf(d), 1);
+        c.donecek.push(d);
+      } else await o.geriYukle(d.id[0]);
     } else if (k === 11) await o.excel([["Başka", fiyat()]]);
     else {
       if (c.yanlis.length) await geriAl(c, c.yanlis.splice(r(c.yanlis.length), 1)[0]);
@@ -90,7 +95,16 @@ async function dizi(tohum, { cift = 12, havuz = false } = {}) {
   const olc = (c, ad, a, b) => olcum.push({ ad, c, a, b, ayni: ayni(a, b) });
   for (let n = 0; n < 5; n += 1) for (const c of ciftler) await adim(c);
   o.gun((gun = "2027-01-04"));
+  const geriGelen = async c => {
+    for (const d of c.donecek.splice(0)) {
+      await o.geriYukle(d.id[0]);
+      c.adim.push(`GERİ GELDİ giriş ${d.f}`);
+    }
+  };
+  // Yarısı Ocak'ın ilk işi olarak, yarısı Ocak alışlarından sonra döner.
+  for (const c of ciftler) if (c.i % 2) await geriGelen(c);
   for (let n = 0; n < 2; n += 1) for (const c of ciftler) await adim(c);
+  for (const c of ciftler) await geriGelen(c);
   // Ocak'ta yazılan yanlışların yarısı devirden SONRA geri alınır.
   for (const c of ciftler) {
     const kalan = [];
@@ -119,7 +133,7 @@ async function dizi(tohum, { cift = 12, havuz = false } = {}) {
 }
 
 describe("Alış Fiyatı: geri alınan alış hiç yapılmamış gibi", () => {
-  for (const [ad, tohumlar, secenek] of [["ayrı fiyatlar", [25751, 25754], {}], ["az sayıda, sık yinelenen fiyat", [25949, 25970], { havuz: true }]]) {
+  for (const [ad, tohumlar, secenek] of [["ayrı fiyatlar", [25751, 25754], {}], ["az sayıda, sık yinelenen fiyat", [25949, 25970], { havuz: true }], ["Aralık'ta silinip Ocak'ta geri yüklenen giriş", [27601, 27603], { donen: true }]]) {
     it(ad, async () => {
       const olcum = [];
       for (const tohum of tohumlar) olcum.push(...(await dizi(tohum, secenek)));

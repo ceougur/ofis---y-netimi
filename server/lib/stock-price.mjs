@@ -391,19 +391,23 @@ function historyPricesAt(store, K) {
   )) out.set(row.itemId, Number(row.oldPrice) || 0);
   return out;
 }
-/** O günkü fiyatı düşmüş bir belgeden gelen ürünler: Map(ürün → duran belgelere göre o günün fiyatı). */
+// K'den SONRA Silinenler'den dönen girişler (S-258-26 = A: hiç silinmemiş sayılır): Set(hareket).
+const restoredAfter = (store, K) => new Set(all(store, "SELECT entity_id AS id FROM audit_events WHERE type = 'stock.move.restored' AND created_at >= ?", dayAfterOf(K)).map(row => row.id));
+/** O günkü fiyatı düşmüş bir belgeden gelen ya da o gün silinmiş olup sonradan geri gelen girişe ait olan ürünler: Map(ürün → duran belgelere göre o günün fiyatı). */
 export function correctedPricesAt(store, K, prices = historyPricesAt(store, K)) {
   const out = new Map();
   const fallen = fallenOf(store);
   const context = fallen.size ? contextOf(store) : null;
+  const restored = fallen.size ? restoredAfter(store, K) : null;
   const saved = devirPricesOf(store);
   for (const [itemId, rows] of fallen) {
     const item = store.get("SELECT unit_price AS price FROM stock_items WHERE id = ?", itemId);
     if (!item) continue;
     const price = prices.has(itemId) ? prices.get(itemId) : Number(item.price) || 0;
-    if (!rows.some(row => localDayOf(row.at) <= K && samePrice(row.price, price))) continue;
+    const gone = rows.some(row => localDayOf(row.at) <= K && samePrice(row.price, price));
+    if (!gone && !rows.some(row => restored.has(row.id))) continue;
     const written = writtenPrice(store, itemId, context, { until: K, fallen: rows });
-    if (written && !samePrice(written.price, price)) out.set(itemId, written.price);
+    if (written && !samePrice(written.price, price) && (gone || restored.has(written.id))) out.set(itemId, written.price);
   }
   if (saved.K === K) for (const [itemId, price] of Object.entries(saved.prices)) out.set(itemId, price);
   return out;

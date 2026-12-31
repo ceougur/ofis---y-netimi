@@ -85,9 +85,10 @@ function islemler(ortak, adres, tik) {
       tik();
       await must("girişi sil", api.del(w(`stock/${urun}/moves/${id}?force=1&cashForce=1`)));
     },
-    geriYukle: async () => {
+    /** id: hareketin kimliği (yoksa en son silinen). */
+    geriYukle: async (id = "") => {
       tik();
-      const [item] = (await must("Silinenler", api.get(adres("/api/admin/trash")))).filter(row => row.kind === "stock-move");
+      const [item] = (await must("Silinenler", api.get(adres("/api/admin/trash")))).filter(row => row.kind === "stock-move" && (!id || row.ref === id));
       await must("geri yükle", api.post(adres("/api/admin/trash/restore"), { id: item.id, force: true }));
     },
     elle: (urun, unitPrice) => yaz("kartı düzelt", "put", `stock/${urun}`, { unitPrice: sayi(unitPrice) }),

@@ -10,7 +10,7 @@ import assert from "node:assert/strict";
 import path from "node:path";
 import { after, describe, it } from "node:test";
 import { archiveFileOf } from "../server/lib/devir/archives.mjs";
-import { integrityOk } from "./banka-210-ortak.mjs";
+import { integrityOk, must } from "./banka-210-ortak.mjs";
 import { at } from "./fixtures/devir-d4b2-ortak.mjs";
 import { liveOf } from "./fixtures/devir-d4c1-ortak.mjs";
 import { read } from "./fixtures/d4c2-yenile-ortak.mjs";
@@ -307,6 +307,95 @@ describe("Kilitten sonra devredilen arşivin stok değeri yeni yılın açılı�
     const toplamlar = await bak("ikinci devir", "2027", { zamsiz: 5000, kartli: 2600, yeni: 550 });
     // Stok sayfası miktar × karttır: kartı yıl içinde alış ortalamasından ayrılan ürün orada ayrı görünür (eskiden de öyle), değerleme ve mizan açılışla aynıdır.
     assert.deepEqual(toplamlar.slice(0, 3), [28150, 28150, 28150]);
+    await o.kapat();
+  });
+});
+
+// 2.5.8 (S-258-26 = A). HANGİ YANLIŞ KOD GEÇERDİ? Geri gelen her girişin fiyatını yazan "sonra alış" ve "sonra elle" ürünlerinde (150), yalnız kartı düzelten açılışta (2.100), yeniden
+// silineni sayan "yenidenSilinen" ürününde, girişin silinmeden önceki fiyatını okuyan "duzeltilen" ürününde kırmızı olur.
+describe("Aralık'ta silinip Ocak'ta Silinenler'den geri yüklenen giriş hiç silinmemiş gibidir", () => {
+  const kur = async (o, hali, aralik = async () => {}) => {
+    const { u } = await hali();
+    const g = await o.giris(u, 150, ARALIK);
+    await o.girisSil(u, g);
+    await aralik(u);
+    return { u, g };
+  };
+  const arsivDegeri = async (o, urun) => (await must("arşivin stoku", o.api.get(`${at("/api/workspace/stock?limit=100", o.co)}&hofArchive=2026`))).items.find(item => item.id === urun)?.value;
+  for (const kilitli of [false, true]) {
+    it(`20 × 100 + 1 × 150: açılış ve arşiv 3.150${kilitli ? " (31 Aralık kilitli)" : ""}; araya giren Ocak alışı iptal edilince kart 150`, async () => {
+      const o = await ac({ sirket: true });
+      const hali = halilar(o);
+      o.gun(ARALIK);
+      const s = {
+        yalin: await kur(o, hali),
+        ocakAlisi: await kur(o, hali),
+        sonraElle: await kur(o, hali, u => o.elle(u, 120)),
+        sonraAlis: await kur(o, hali, u => o.alis([[u, 130]], ARALIK)),
+        yenidenSilinen: await kur(o, hali),
+        duzeltilen: await kur(o, hali),
+      };
+      o.gun("2027-01-04");
+      const ocak = await o.alis([[s.ocakAlisi.u, 180]], "2027-01-04");
+      for (const { g } of Object.values(s)) await o.geriYukle(g);
+      await o.girisSil(s.yenidenSilinen.u, s.yenidenSilinen.g);
+      await o.girisDuzelt(s.duzeltilen.u, s.duzeltilen.g, { unitPrice: "160" });
+      if (kilitli) {
+        await o.kilit("2026-12-31");
+        assert.deepEqual(Object.values(s).map(({ u }) => donmus(o, u)), [150, 150, 120, 130, 100, 160], "kilidin sakladığı fiyat");
+      }
+      const kart = async () => Promise.all(Object.values(s).map(({ u }) => o.kart(u)));
+      assert.deepEqual(await kart(), [150, 180, 120, 130, 100, 160], "devirden önce");
+      o.gun("2027-01-08");
+      await o.devret();
+      const bekle = [3150, 3150, 2520, 2860, 2000, 3360];
+      const bak = async asama => {
+        const tutar = acilis(o);
+        assert.deepEqual(Object.values(s).map(({ u }) => tutar.get(u)), bekle, `${asama}: açılış`);
+        assert.deepEqual(await Promise.all(Object.values(s).map(({ u }) => arsivDegeri(o, u))), bekle, `${asama}: arşiv`);
+      };
+      await bak("devir");
+      const kilim = await o.urun("Kilim", 50);
+      assert.equal((await o.yenile(async () => {})).state, "done");
+      await bak("Devri Yenile");
+      await o.iptal(ocak);
+      for (const { u } of [...Object.values(s), { u: kilim }]) await o.iptal(await o.alis([[u, 1000]], "2027-01-08"));
+      assert.deepEqual(await kart(), [150, 150, 120, 130, 100, 160], "Ocak alışı ve yanlış alışlar iptal");
+      await o.kapat();
+    });
+  }
+
+  it("kilitli yıl değişmez: kilitten sonra geri yüklenemez, saklanan fiyat aynı kalır; kilit açılıp yeniden konunca 150", async () => {
+    const o = await ac({ sirket: true });
+    const hali = halilar(o);
+    o.gun(ARALIK);
+    const { u, g } = await kur(o, hali);
+    o.gun("2027-01-04");
+    await o.kilit("2026-12-31");
+    await assert.rejects(o.geriYukle(g), /kapatılmış \(kilitli\) dönemdir/);
+    assert.deepEqual([donmus(o, u), await o.kart(u)], [100, 100]);
+    await o.kilit("");
+    await o.geriYukle(g);
+    await o.kilit("2026-12-31");
+    assert.equal(donmus(o, u), 150);
+    await o.kapat();
+  });
+
+  it("2.5.7 ile devredilmiş dosya kendiliğinden değişmez; Devri Yenile açılışı 3.150 yapar", { skip: tagsAvailable(["v2.5.7"]) ? false : "v2.5.7 etiketi yok" }, async () => {
+    let o = await ac({ sirket: true, surum: "v2.5.7" });
+    const hali = halilar(o);
+    o.gun(ARALIK);
+    const { u } = await kur(o, hali);
+    const kilim = await o.urun("Kilim", 50);
+    o.gun("2027-01-04");
+    await o.geriYukle();
+    o.gun("2027-01-08");
+    await o.devret();
+    await o.kapat();
+    o = await ac({ onceki: o, gun: "2027-01-10" });
+    assert.deepEqual([acilis(o).get(u), await o.kart(u)], [2100, 150], "açılış olduğu gibi");
+    assert.equal((await o.yenile(y => y.alis([[kilim, 60]], ARALIK))).state, "done");
+    assert.deepEqual([acilis(o).get(u), await o.kart(u)], [3150, 150]);
     await o.kapat();
   });
 });
