@@ -8,7 +8,7 @@ Koşucu: `kos.mjs` · Rastgele üretici: `uretici.py` · Elle senaryolar: `senar
 ## GÜNCEL KURALLAR DİZİNİ (bakım 48'de eklendi, 22.12.2026)
 
 Her satır: konu — geçerli metnin yeri — o metni değiştiren / tamamlayan bölüm. Dizin kural KOYMAZ; metin ile dizin ayrışırsa bölüm metni geçer. Yeni bakım yalnız bu dizini ve kendi bölümünü okur, gereken satırın
-bölümüne gider; dizini aynı commit'te günceller. §0 – §66'nın metinleri aşağıda yerinde ve AYNEN durur (bakım geçmişi).
+bölümüne gider; dizini aynı commit'te günceller. §0 – §67'nin metinleri aşağıda yerinde ve AYNEN durur (bakım geçmişi).
 
 | Konu | Geçerli bölüm | Değiştiren / tamamlayan |
 |---|---|---|
@@ -32,10 +32,12 @@ bölümüne gider; dizini aynı commit'te günceller. §0 – §66'nın metinler
 | Kart kendi borcunu taşır (açık borç > kart) | §20 Y8-1 – Y8-5 | elle borçlar §21; yalnız faturalar §38 Y26-6; S200 sırası §35 Y23-5 |
 | Çok kalemli karta gelen ödemenin dağılımı | §22 Y10-1, §23 Y11-2, §24 Y12-2 | taksitlere bölünmemiş kalan §61 Y49-3; kısmen bölünmüş kart §66 Y54-6 (bölünmemiş kısım taşıdığı borcun kendi vadesinde tek taksit) |
 | Kısmen bölünmüş kart: Kalan, gecikmiş, karttan ve cariden tahsilat, iade; kartların Kalan toplamı; faturanın silinen son taksitleri | §66 Y54-6, Y54-7, Y54-9 | faturasız iadede §40 Y28-7 (S254 = C) ve §28 Y17-5 (S162 = B) AYNEN |
-| Borcu silinen / geri yüklenen işin kartı | §66 Y54-10 | karta para ya da iade gelmişse SUS |
-| Kartın gününde yazılmış indirim (Alacak Yaz) | §66 Y54-8 | §61 Y49-1 |
+| Borcu silinen / geri yüklenen işin kartı | §66 Y54-10 | karta para ya da iade gelmişse SUS; bu SUS §67 Y55-9 ile KALKTI: kart kapanır (Kalan 0), para öbür borçlara geçer, borç geri yüklenince hiç silinmemiş gibi |
+| Mevcut Borç kartlı müşteride iade: hangi taksitten düşer, açığı aşan kısmın parası nereye geçer | §67 Y55-7, Y55-8 (S-258-62 = A) | iade §36 Y24-3; karttan önce ödenmiş kısım §51 Y39-3 (KS38-3 = A) AYNEN; faturasız iade iki kartta §40 Y28-7 (S254 = C) AYNEN |
+| Silinip geri yüklenen kart, borç, iade: hiç silinmemiş gibi | §67 Y55-10, Y55-11 (S-258-12 = A, S-258-14 = A, S-258-37 = A) | §63 Y51-6'nın "arada para alınmışsa ret" kolunun yerine; ret yalnız borç arada başka karta alınmışsa |
+| Kartın gününde yazılmış indirim (Alacak Yaz) | §66 Y54-8 | §61 Y49-1; sonra borç silinirse Tutar / Alınan SUS §67 Y55-12 |
 | Şüpheli Alacağa alınan tutarın görünümü | §25 Y14-1 – Y14-8 | §26 Y15-1 – Y15-3; belge açığı değişmez §60 Y48-2 |
-| Aynı gün önce ödeme, sonra Şüpheli Alacağa Al | §66 Y54-1 – Y54-3 (S-258-11 = A) | faturaya bağlı ödemenin payı §42 Y30-1 AYNEN; taksit kartından ve çekle alınan para, iade, Alacak Yaz eski kural (§8, §25) |
+| Aynı gün önce ödeme, sonra Şüpheli Alacağa Al | §66 Y54-1 – Y54-3 (S-258-11 = A) | faturaya bağlı ödemenin payı §42 Y30-1 AYNEN — bu cümle TAHSİLATTA §67 Y55-1 (S-258-59 = A) ile KALKTI: bağlı tahsilat ve önceki kaydı kapatan ödemenin artanı da düşmez (§67 Y55-1, Y55-2), bağlı ÇEKTE sürer; taksit kartından ve çekle alınan para, iade, Alacak Yaz eski kural (§8, §25) |
 | Şüpheli kaydın silinmesi ve geri yüklenmesi | §66 Y54-5 (hiç alınmamış / silinmemiş gibi) | §45 Y33-3'ün "kâhinin sınırı" kolunun yerine; S-DKM2-3 = C ve kendi Değersiz'i olan kayıt SUS AYNEN |
 | Şüpheli alacak sınırı (toplam borç ölçüsü) | §27 Y16-1 | §28 Y17-1 |
 | Şüpheliye aktarılmış faturaya bağlı tahsilat / evrak | §31 Y20-1 – Y20-3 | §33 Y21b-5, §42 Y30-1; TAHSİLATTA faturanın açığını aşan kısım §62 Y50-1 / Y50-2 (S-255-31 = A; §61 Y49-2'nin yalnız "tutar faturanın tutarını aşmıyor, başka normal borç yok" kolu sürer), bu kol DÖNEM KİLİDİ yürürlükteyken yazılan tahsilatta KAPALI §63 Y51-1 – Y51-3 (S-255-33 = A); evrakta §31 / §32 AYNEN |
@@ -9126,3 +9128,35 @@ devir eşi: 31.12.2026, şu adımdan sonra — k55-05 (yok, bütün günler 2026
 | QE k2 | iadeyi kart yokken ölçülmüş bırakan yol K2'de 05.06'yı 50 / 150 verir; Alınan 100 kalır |
 | TD | 100'ü şüpheliden düşen yol ertesi ay Değersiz 520'yi sınır sayar |
 | TE | iki kaydı tek sayan yol toplam 900'ü tutturur; sınır kayıt kayıt okunur |
+
+### Kod sırasında netleşen (bakım 55 — KODDAN SONRA; yukarıdaki yorum ve elle tablolar DEĞİŞTİRİLMEDİ)
+- **Y55-12'de "NB, NP" yazıyor; yalnız NB değişti.** NP'de indirim karttan SONRA yazılmıştır (k54-01 … 04 adımları okundu): Tutar 1.000 yazılmaya devam eder.
+- **Elle yazılıp senaryoya alınmayan hücreler:** UA, UB, VB, VF'de tutarı 0'a inen taksitlerin satırı (§36 Y24-9 (iv): böyle taksitin satırı kararda yok) ve TB, TE, TJ'nin Gecikmiş Borç'u (S138 = C: tamamı şüpheliye alınmış ya da
+  şüphelisi yarım kapanmış faturada görünüm SUS). Kalan, Tutar, Alınan ve bakiye satırları durur; TB'nin şüpheli tutarı Değersiz sınırından okunur (300).
+- **Y55-7'nin son cümlesi daraldı:** "başka açık borcu yoksa eski kural AYNEN" yalnız TEK İŞLİ müşteride sürer. Öbür işleri tamamen ödenmiş müşteride (kart var, borcu yok) açığı aşan iadenin parası avanstır; kartın Tutar / Alınan'ından
+  çıkıp çıkmadığı girdide yok → o iki sayı yazılmaz (soru 1); Kalan, bakiye ve gecikmiş yazılır.
+- **SK-55'in d62'deki üç susması kalktı** (A12, A18, A19: bağlı TAHSİLAT artık düşmez). Bağlı ÇEKTE kural sürdüğü için k55-11 eklendi (sayılar elle, §31 Y20-1 ve §42 Y30-1'den): WA pay 2.850, Değersiz sınırı 150, bakiye 3.223,55; WB pay iki okumalı, susar.
+- **S155 = A'nın sonucu:** bağlı ödeme artık şüpheliyi küçültmediğinden, o ödemenin faturası Değersiz silindikten sonra da iptal EDİLEMEZ (kalan bakiye 523,55 < şüpheli 3.000): d69 B3, B5, B14 ve d62 A26 (ok → ret).
+- **Rastgele `--tur k55`** (cari sayısı = işlem / 3, en az 20). Üretilmez: kartsız açık borç dururken faturaya açılan kart (birden çok borcu içine alır, SK-46), faturasız iade iki kartta (S254 = C), S-258-64 ve S-258-65'in hâlleri.
+- **Var olan sınıfların çıktısı** (ux18, s1, m2, c5c, m28, k40, k54; tohum 1 … 3, 60 işlem): m2 tohum 2 ve 3 dışında aynı. m2 Değersiz tutarını kâhinin sınırına göre seçer; sınır S-258-59 ile değiştiği için yalnız `tutar` alanları değişti, üreticinin kodu ve tohum akışı aynı.
+
+### SÜRÜCÜ İÇİN (bakım 55)
+- `kart_ac {taksitler: [["2026-10-05", "300"], …]}`: kart, vadesi ve tutarı tek tek verilen taksitlerle açılır (`taksit` / `ilkVade` yoktur; `tutar` kartın tutarıdır, taksitlerin toplamı ondan az olabilir → kalan kısım bölünmemiştir).
+- `stok_iade_sil {id, iade}` / `stok_iade_geri_yukle {id, iade}`: `iade`, faturasız iadeyi yazan adımın kimliğidir (Sil ve Silinenler › Geri Yükle). `hareket_sil` / `hareket_geri_yukle` borç kaydı ve tahsilat için, `kart_sil` / `kart_geri_yukle` kart için önceki gibidir.
+- Kapanan ya da borcu silinmiş işin kartında yalnız `<k>:kart:<no>:kalan` = 0 yazılmış olabilir; kart listede yoksa Kalan 0 sayılır.
+
+### KULLANICIYA SORULMALI (bakım 55)
+1. **İadenin parası, müşterinin başka borcu kalmamışken (Uç durum).** Müşterinin iki işi var. Birincisi tamamen ödendi. İkinci iş 500 TL, kartına 300 TL ödenmiş; sonra bu işin 400 TL'lik malı geri geldi. Müşteri 200 TL alacaklı oldu, üç şıkta da bu böyle ve kartta borç kalmaz. İkinci işin kartında ne yazsın?
+   **A (öneri): Uç durum, böyle kalsın** — bu iki sayı denetlenmez, program bugün ne yazıyorsa o kalır. **B:** Tutar 100, Alınan 100 (fazla ödenen 200 avansa geçti). **C:** Tutar 300, Alınan 300 (tek işli müşterideki gibi ödenen para kartta görünmeye devam eder).
+2. **Karttan önce ödenmiş para ve iade (Uç durum değil; eski karar KS38-3 = A ile yeni karar S-258-62 = A yan yana).** 900 TL'lik iş, 300 TL peşin alındı, kalan 600 taksitlendirildi. Sonra 200 TL'lik mal geri geldi. Kalan borç iki okumada da 400. Eski karar: "iade önce kartın dışındaki kısmı kapatır, o para karta geçer" → kartta
+   Tutar 600, Alınan 200, Kalan 400. Yeni kararın sözü: "iade kendi işinin açık taksitinden düşer" → Tutar 400, Alınan 0, Kalan 400. **A (öneri):** eski karar sürsün (600 / 200 / 400; kâhin bugün bunu uygular). **B:** yeni kural bunu da kapsasın (400 / 0 / 400). **C:** iki sayı denetlenmesin, yalnız Kalan.
+
+### BAŞ MİMAR GÖRSÜN (bakım 55)
+- Fatura iptali: yukarıdaki S155 sonucu kullanıcıya görünen bir değişikliktir (önce ödeme, sonra şüpheliye alma, sonra fatura iptali → artık ret). Karar metinleri (S-258-59 = A, S155 = A) bunu açıkça söylemez, birlikte uygulanınca çıkar.
+- S-258-12 = A ile §63 Y51-6: arada BAŞKA karta alınan borçta ret duruyor (QK). Girdinin sözü yalnız "arada para alınmış" hâlidir.
+- S138 = C yüzünden TB, TE, TJ'de Gecikmiş Borç kâhince denetlenmiyor; program tarafında elle bakılması iyi olur (beklenen: TB 100).
+
+### DENENMEYEN / BİLİNEN SINIRLAR (bakım 55)
+- Tahsilat tutarını düzeltme (Y55-6) dilde yok, yalnız yazıldı. Yılı devredilmiş ikiz dilde yok: yalnız "devir eşi" satırı. S-258-64 ve S-258-65 yanıtlanmadı; kurulmadı ve üretilmez.
+- Dönem kilidi altında, Borçta Kalsın ile kapatılmış kartta ve taksit düzenlemesinden sonra iki işli iade: senaryo yok. Şüpheli alacağı da olan kartlı müşteride iki işli iade: senaryo yok.
+- Saf simülasyon ve ikiz denetimini de aynı el yazdı: bağımsız kâhin sayılmaz, modelin iç tutarlılığını tutar. Programa karşı hiçbir koşu yapılmadı.
