@@ -36,5 +36,7 @@ Okunacaklar: `docs/devir/2.5.8-TEKLIF-PLANI.md` kural 3–11, 15, 16 ve bölüm 
 - DOKUNMADAN KAYDET: siparişe bağlı taslak ve kaydedilmiş fatura (bağ düşerse kırmızı).
 - e2e `senaryo-siparis-fatura-258`: mobilyacı örneği uçtan uca (teklif → kabul → kapora → yarısı faturalanır → kalanı taksitli → iade), dört yere yazılır.
 - Mutasyon en az dört: denetimi işlemin dışına al · bağı Düzenle'de düşür · taslağı say · avansı eski borca bakmadan düş.
+- Kılavuz metni (HTML'e DOKUNULMAZ): `docs/devir/2.5.8-DEVAM/teklif-fatura/KILAVUZ.md` — siparişten fatura, kalan, "Önce Avansı Düş" kutusu; her biri iki üç cümle, günlük örnekle.
+- `test/kapora-taksit-258.test.mjs` iki kutu tablosunu da taşır; kutusuz faturanın kartı v2.5.7'nin gerçek koduyla aynı çıkar.
 - Siparişi olmayan dosyada fatura yanıtları ve çıktıları önce / sonra bayt bayt aynı.
 - Komşular: bütün fatura, iade, taksitli fatura, e-Belge, ikiz, mutabakat, güvenilirlik testleri; e2e senaryo-215, senaryo-217, fatura senaryoları.
