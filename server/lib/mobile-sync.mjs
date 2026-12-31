@@ -583,15 +583,18 @@ export function createMobileSync({ store, license, mobileRemote, dispatch, clock
       saat: saat.olcumMs === null ? null : { farkMs: saat.farkMs, olcum: new Date(saat.olcumMs).toISOString() },
     }),
     start: baslat,
-    // Kapanışta: bekleyen veri değişikliği varsa son hâl yüklenir (en çok kapanisMs beklenir).
+    // Kapanışta: bekleyen veri değişikliği varsa son hâl yüklenir (en çok kapanisMs beklenir). O yükleme sürerken öbür bilgisayardan kayıt girildiyse aynı süre içinde bir kez daha
+    // yüklenir (2.5.8, S-258-67 5. satır).
     async flush() {
       // İş R1 (sertleştirme): tur zamanlayıcısı her durumda silinir (kapanmış örnekte tur çalışmaz).
       clearInterval(tur);
       tur = null;
       if (!etkin()) return;
-      if (durum.kirliIlk !== null && cihazlar().some(d => d.encKey)) {
-        await Promise.race([sirala("kapanis"), new Promise(resolve => setTimeout(resolve, OZET_KURALLARI.kapanisMs).unref?.())]);
-      }
+      let sureVar = true;
+      const sure = new Promise(resolve => setTimeout(() => resolve((sureVar = false)), OZET_KURALLARI.kapanisMs).unref?.());
+      const bekliyor = () => sureVar && durum.kirliIlk !== null && cihazlar().some(d => d.encKey);
+      const sonHali = async () => bekliyor() && (await sirala("kapanis")).ok && bekliyor() && sirala("kapanis");
+      await Promise.race([sonHali(), sure]);
       await Promise.race([kuyruk, new Promise(resolve => setTimeout(resolve, OZET_KURALLARI.kapanisMs).unref?.())]);
       kapali = true;
     },

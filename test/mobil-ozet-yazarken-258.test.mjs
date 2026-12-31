@@ -104,4 +104,34 @@ describe("2.5.8 — özet yüklenirken girilen kayıt, ardından bilgisayar kapa
       await ofis.ctx.close();
     }
   });
+
+  // Kayıt, kapanışın kendi yüklemesi sürerken giriliyor (öbür bilgisayar daha açık). Yanlış kod: yalnız önceki yüklemenin işaretine bakan (900 kalır) · araya kayıt girmese de,
+  // internet yokken de yineleyen (yükleme sayısı).
+  const kapanis = async (licenseId, { arada = 0, internet = true } = {}) => {
+    const ofis = await ofisAc(licenseId);
+    const asil = globalThis.fetch;
+    let yukleme = 0;
+    try {
+      await ofis.tahsilat(100);
+      globalThis.fetch = async (adres, secenek = {}) => {
+        if (String(adres).startsWith(ofis.ctx.kapi.base) && /ozet/.test(adres) && (secenek.method || "GET") !== "GET") {
+          yukleme += 1;
+          if (!internet) throw new TypeError("fetch failed");
+          if (arada && yukleme === 1) await ofis.tahsilat(arada);
+        }
+        return asil(adres, secenek);
+      };
+      await ofis.ctx.sync.flush();
+      globalThis.fetch = asil;
+      return [await ofis.masaustu(), await ofis.ozette(), yukleme];
+    } finally {
+      globalThis.fetch = asil;
+      await ofis.ctx.close();
+    }
+  };
+  it("kapanış özeti yüklenirken girilen 400 de telefona gider", async () => assert.deepEqual(await kapanis("LIS-KAPANIS-ARA-258", { arada: 400 }), [500, 500, 2]));
+  it("araya kayıt girmezse kapanış bir kez yükler; internet yoksa yinelemez", async () => {
+    assert.deepEqual(await kapanis("LIS-KAPANIS-BIR-258"), [900, 900, 1]);
+    assert.deepEqual(await kapanis("LIS-KAPANIS-YOK-258", { internet: false }), [900, 1000, 1]);
+  });
 });
