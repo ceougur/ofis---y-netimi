@@ -1357,7 +1357,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const force = forceOf(body);
     const before = linesOf(existing.id);
     const beforePrices = stock()?.invoiceStock?.pricesOf(existing.id) || [];
-    const rebought = reboughtItems(store, existing.id, beforePrices);
+    const rebought = reboughtItems(store, existing.id, beforePrices, doc.date);
     const oldCash = store.all("SELECT kind, amount, method, date, event_id AS eventId, fin_ref AS finRef, created_by AS createdBy FROM account_entries WHERE source = 'invoice' AND source_id = ? AND kind IN ('in', 'out') ORDER BY rowid", existing.id);
     // Aşama 7 (plan §3.8): eski peşin satırların satır anahtarı (lineKey) payment_json'daki sırayla (satırlar o sırayla yazıldı); anahtarsız eski
     // faturada i0, i1… (ekran da öyle gönderir). Hesap (fin_ref) satırın kendisinden: Banka'dan "Bu Hesaba Ata" sonradan bağlamış olabilir.
@@ -2580,7 +2580,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   const saleCostOf = (itemId, recorded) => recorded.get(itemId)?.cost || Number(stock()?.invoiceStock?.itemFor(itemId)?.unitPrice) || 0;
   // 2.5.4: Düzenle yeni bir alış değildir — kartın Alış Fiyatı yalnız bu faturadaki fiyat değiştiyse ve kart hâlâ bu faturanın fiyatını taşıyorsa yenilenir (0: yazılmaz). Eski alış açılıp
   // kaydedilince sonraki alışın ya da elle yazılanın yerine eski fiyat geçiyordu. Faturaya yeni eklenen ürün yeni alış sayılır.
-  // 2.5.8 (S-258-25 = A): aynı fiyattan daha yeni alış varsa kart onundur; eski faturanın düzeltmesi yazmaz.
+  // 2.5.8 (S-258-25 = A): aynı fiyattan daha yeni günlü alış varsa kart onundur; eski faturanın düzeltmesi yazmaz.
   function editedCardPrice(edit, itemId, price, previous) {
     if (!previous) return price;
     if (edit.rebought.has(itemId)) return 0;

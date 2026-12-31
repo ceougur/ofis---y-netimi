@@ -103,9 +103,9 @@ function islemler(ortak, adres, tik) {
       ortak.cari ||= (await yaz("cari", "post", "accounts", { name: "Toptancı", type: "supplier" })).id;
       return (await yaz("alış", "post", "invoices", govde(kalemler, `A${(ortak.no += 1)}`, date, ek))).id;
     },
-    duzenle: async (id, kalemler) => {
+    duzenle: async (id, kalemler, gun = "") => {
       const d = await must("faturayı oku", api.get(w(`invoices/${id}`)));
-      await yaz("düzenle", "post", `invoices/${id}/edit`, govde(kalemler, d.number, d.issueDate, { updatedAt: d.updatedAt }));
+      await yaz("düzenle", "post", `invoices/${id}/edit`, govde(kalemler, d.number, gun || d.issueDate, { updatedAt: d.updatedAt }));
     },
     iptal: id => yaz("iptal", "post", `invoices/${id}/cancel`, { reason: "Yanlış giriş", force: true, cashForce: true, stockForce: true }),
     topluIptal: ids => yaz("toplu iptal", "post", "invoices/bulk-cancel", { ids, reason: "Yanlış giriş", force: true, cashForce: true, stockForce: true }),

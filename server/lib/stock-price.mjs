@@ -103,11 +103,18 @@ export function importConfirms(store) {
 
 // Olayın o andaki fiyatı (belgenin fiyatı sonradan düzeltilmiş olabilir).
 const priceThen = (event, at) => event.changes?.find(change => change.at >= at)?.from ?? event.price;
-/** Belgeden SONRA yazılmış, o anda aynı fiyatı taşıyan başka alış ya da giriş var mı (S-258-25 = A: kart en son alışın fiyatıdır). Belgenin kendi olayı bilinmiyorsa yok sayılır. */
-function rebought(events, id, price, at) {
+/**
+ * O anda aynı fiyatı taşıyan DAHA YENİ bir alış ya da giriş var mı (S-258-25 = A: kart en son alışın fiyatıdır). Yenilik belgenin gününden okunur, aynı günde yazılış sırasından: 3 Aralık'ın faturası
+ * 8 Aralık'ınkinden sonra girilse de en son alış 8 Aralık'ınkidir. Belgenin kendi olayı bilinmiyorsa yok sayılır. day: düzeltilen belgenin yeni günü.
+ */
+function rebought(events, id, price, at, day = "") {
   const own = events.findLastIndex(event => event.id === id);
-  return own >= 0 && events.slice(own + 1).some(event => event.kind === "document" && samePrice(priceThen(event, at), price));
+  if (own < 0) return false;
+  const on = day || events[own].day;
+  return events.some((event, index) => event.id !== id && event.kind === "document" && (event.day > on || (event.day === on && index > own)) && samePrice(priceThen(event, at), price));
 }
+// Geç girilen belge kartın fiyatını değiştirmiyorsa sahibini de değiştirmez: aynı fiyatlı daha yeni günlü alış duruyorsa sırada ondan önce gelir (S-258-25 = A). Dönüş: o alışın yeri ya da -1.
+const ownerOf = (events, event, card) => (event.kind === "document" && samePrice(card, priceThen(event, event.at)) ? events.findLastIndex(row => row.kind === "document" && row.day > event.day && samePrice(priceThen(row, event.at), card)) : -1);
 /**
  * Fatura Düzenle'si karta yalnız kart o an belgenin eski fiyatını taşıyorsa ve o fiyatla daha yeni bir alış yoksa yazar (routes/invoices.mjs editedCardPrice). Kartın o anki fiyatı DURAN
  * olaylardan okunur, kartın kendisinden değil: sonradan düşen belge o eşitliği bozmuş ya da kurmuş olabilir. Yazmayan düzeltme olay değildir.
@@ -117,7 +124,12 @@ function writtenEdits(events, base) {
   for (const event of events) {
     const last = out.at(-1);
     const card = last ? priceThen(last, event.at) : base;
-    if (!event.edit || (samePrice(card, event.edit.from) && !rebought(out, event.id, event.edit.from, event.at))) out.push(event);
+    if (event.edit) {
+      if (samePrice(card, event.edit.from) && !rebought(out, event.id, event.edit.from, event.at)) out.push(event);
+      continue;
+    }
+    const owner = ownerOf(out, event, card);
+    out.splice(owner < 0 ? out.length : owner, 0, event);
   }
   return out;
 }
@@ -179,7 +191,7 @@ function timelineOf(store, itemId, context) {
     if (!priceReview && !samePrice(unitPrice, previous.unitPrice)) events.push({ kind: "manual", id: "", trace: row.id, at: row.at, price: price4(unitPrice) });
   }
   const late = cut.late[itemId];
-  if (late) events.push({ kind: "document", id: "", at: late.at, price: price4(late.price), late: true });
+  if (late) events.push({ kind: "document", id: "", at: late.at, price: price4(late.price), day: cut.K, late: true });
   events.sort(byTime);
   if (cut.K) {
     const base = cut.prices[itemId] ?? history.find(row => localDayOf(row.at) > cut.K)?.old ?? card;
@@ -283,11 +295,12 @@ export function restoreCardPrice(store, itemId, moveId, now) {
   if (!samePrice(written.price, card)) setCard(store, itemId, written.price, now);
 }
 /**
- * Alış faturasının ürünlerinden (prices: invoicePricesOf) o fiyatla sonradan yeniden alınmış olanlar: Set(ürün). Düzenle bunların kartına yazmaz. Faturanın etkisi geri alınmadan ÖNCE çağrılır.
+ * Alış faturasının ürünlerinden (prices: invoicePricesOf) o fiyatla daha yeni bir günde yeniden alınmış olanlar: Set(ürün). Düzenle bunların kartına yazmaz. Faturanın etkisi geri alınmadan ÖNCE
+ * çağrılır; day: faturanın düzeltmeden sonraki günü.
  */
-export function reboughtItems(store, invoiceId, prices) {
+export function reboughtItems(store, invoiceId, prices, day) {
   const context = prices.length ? contextOf(store) : null;
-  return new Set(prices.filter(({ itemId, price }) => rebought(timelineOf(store, itemId, context).events, invoiceId, price, "9999")).map(row => row.itemId));
+  return new Set(prices.filter(({ itemId, price }) => rebought(timelineOf(store, itemId, context).events, invoiceId, price, "9999", day)).map(row => row.itemId));
 }
 /** Devirden (kesim gününden) sonra karta yazılanlar, sırayla: [{ kind: "document" | "manual", price, trace, late }] (trace: elle ve Excel'de izin kimliği; late: devirle budanan belge). */
 export const newYearPrices = (store, itemId) => timelineOf(store, itemId, contextOf(store)).events;
