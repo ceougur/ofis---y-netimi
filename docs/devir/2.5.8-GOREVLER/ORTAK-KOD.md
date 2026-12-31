@@ -19,10 +19,10 @@ Okunacaklar, sırayla: görev metniniz → görevinizde adı geçen plan bölüm
 - Kâhin bakımı 1 birleşene kadar iki adım zaten kırmızıdır, sizin işiniz değildir: kahin-cari'de d62 A12 / A15 / A16; muhasebe sürücüsünde s27, s50, s52, s204a, s232. Bunların DIŞINDA bir fark görürseniz sizindir.
 
 ## Üçüncü dalga (31.12.2026 19.00'dan sonra başlayanlar; "İkinci dalga"nın bütün maddeleri de geçerlidir, yalnız taban değişti)
-- Taban YENİ ortak ağaçtır (`claude/ajan-258-birlesim3`; commit görev iletisinde). İkinci dalganın tabanına ek olarak içinde: onaylanan düzeltmeler (S-258-57 … 60), Raporlar, Mobil 1 (telefonda bütün cariler ve stok), Stok-Banka 1 (yanlış kalmış alış fiyatları), Devir-Fatura (geçen yıldan devreden açık faturalar, Ocak iadesi), iki modelin ilk bakımı.
-- Aynı anda yazılan komşular: TAKSİT KARTI B (`plans.mjs`, `obligation-input.mjs`, `obligation-queue.mjs`, `hof-plans.js`), öbür oturumda MOBİL 2 / 3 ve STOK-BANKA 2 (`cheques.mjs`, `bank/*`, mobil dosyalar), ana oturumda S-258-62. Onların işlevlerine dokunmanız gerekiyorsa en küçük satırla dokunun ve raporun 3. bölümünde yazın.
+- Taban görev iletisindeki commit'tir (`teklif-fatura`: ortak ağaç `claude/ajan-258-birlesim3`; `kart-c`: `claude/ajan-258-iade-62`). İkinci dalganın tabanına ek olarak içinde: onaylanan düzeltmeler (S-258-57 … 60, 66, 67), Raporlar, Mobil 1–3, Stok-Banka 1–2, Devir-Fatura, Taksit Kartı B, WhatsApp, taksitli faturada indirim (S-258-14). Bu tabanın tam `npm test`'i 31.12.2026'da koştu: 10.912 test, üç eski beklenti düzeltildi, kalan kırmızı yok.
+- Aynı anda yazılan komşular: `kart-c` (`obligation-queue.mjs`), `teklif-fatura` (`offers.mjs`, `invoices.mjs`, `hof-invoices.js`, `hof-teklif.js`), ana oturumda S-258-68 (`stock.mjs`, `invoices.mjs`'nin iade yolu, `plans.mjs`), öbür oturumda YETKİ (yetki denetimleri, düğme görünürlüğü). Onların işlevlerine dokunmanız gerekiyorsa en küçük satırla dokunun ve raporun 3. bölümünde yazın.
 - Şüpheli alacağın aynı gün kuralı (S-258-11 ve 59 = A): ödeme, kendisinden SONRA yazılan şüpheli kaydı kapatmaz. Komşu testi `test/supheli-ayni-gun-bagli-258.test.mjs`.
-- Kâhin bakımı 2 birleşene kadar kahin-cari'de iki yer kırmızıdır, sizin işiniz değildir: d62'nin S-258-59 hücreleri ve yeni k54 senaryoları. Bunların DIŞINDA bir fark görürseniz sizindir.
+- Ortak ağaçta kahin-cari'de iki yer kırmızıdır, sizin işiniz değildir: d62'nin S-258-59 hücreleri ve yeni k54 senaryoları (cari modelinin 55. bakımı daha birleşmedi; `kart-c`'nin tabanında birleşik). Bunların DIŞINDA bir fark görürseniz sizindir.
 
 ## Kapsam
 - Yalnız görevinizdeki iş yazılır. Planın "ÇÖZÜM"ünden ayrılmanız gerekirse en basit yolu seçin, nedenini rapora yazın. Söylenenden geniş iş yok.
