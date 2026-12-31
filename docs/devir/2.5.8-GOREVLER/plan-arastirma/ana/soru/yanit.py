@@ -19,7 +19,9 @@ MADDE = {
     42: {'A': '2-p3.184, 1-k1.92, 6-p5.5, 3-p2.8, 4-p1.7, 4-p1.11, T1-23', 'B': '2-p3.184, 1-k1.92, 6-p5.5, 3-p2.8', 'C': 'hiçbiri'},
     37: {'A': 'ET-63 (Adım 2), 2-p3:186, borcu silinmiş kart', 'B': 'altısı', 'C': 'hiçbiri'}}
 DOSYA = {'D1-whatsapp': [24, 22, 23], 'D1-mobil': [17, 18], 'D1-devir': [13, 14, 42], 'D1-devir-sayi': [13, 11, 41], 'D1-kart': [14, 10, 42, 49, 12, 37, 8, 7, 30, 9],
-         'D1-stok-banka': [42, 14, 25, 26], 'T1-teklif-sunucu': [44, 45, 46], 'T1-teklif-ekran': [47, 46]}
+         'D1-stok-banka': [42, 14, 25, 26], 'T1-teklif-sunucu': [44, 45, 46], 'T1-teklif-ekran': [47, 46],
+         'D2-devir-fatura': [13], 'D2-rapor': [14, 15, 16], 'D2-ekran': [48, 42, 15, 16], 'D2-yetki': [19, 20, 21]}
+if '--yalniz' in sys.argv: DOSYA = {a: n for a, n in DOSYA.items() if a.startswith(sys.argv[sys.argv.index('--yalniz') + 1])}
 def satir(n):
     h = secim.get(n)
     if not h: return f'- S-258-{n} ({S[n]["ad"]}): yanıt yok, DOKUNULMAZ.'
@@ -27,7 +29,7 @@ def satir(n):
     return f'- S-258-{n} = {h}{" (öneri)" if o else " (ÖNERİDEN FARKLI)"} · {S[n]["ad"]}: {t}' + (f' İZİNLİ: {MADDE[n][h]}.' if n in MADDE else '')
 for ad, L in DOSYA.items():
     p = K + ad + '.md'; t = open(p, encoding='utf8').read()
-    m = re.search(r'(?ms)^## YANITLAR \(ana oturum doldurur\)\n.*?(?=^## |\Z)', t); assert m, p
+    m = re.search(r'(?ms)^## YANITLAR \(ana oturum doldur(?:ur|du)\)\n.*?(?=^## |\Z)', t); assert m, p
     yeni = '## YANITLAR (ana oturum doldurdu)\n' + '\n'.join(satir(n) for n in L) + '\n\n'
     print('==', ad); print(yeni)
     if '--yaz' in sys.argv: open(p, 'w', encoding='utf8').write(t[:m.start()] + yeni + t[m.end():])

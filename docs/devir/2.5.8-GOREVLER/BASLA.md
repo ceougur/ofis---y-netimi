@@ -40,5 +40,5 @@ D0-test-duzeni.md (TD-1, Z-3 düzeltmesi, ardından GitHub eylem sürümleri): c
 
 ## 4. Bir paket bitince (sırayla)
 Rapor okunur → fark okunur → yeni testler ve eski kod kırmızısı ana oturumda koşulur (iki saat dilimi) → komşu testler ve mutabakat → para paketinde bir tam `npm test` → değişen yolun 100 binlik ölçümü → ekran yürüyüşü, görüntüye bakılır → birleştir → gönder → CI okunur → dar kontrol (yeni ajan; raporu ve görev metnini görmez).
-Birleşme sırası, aynı dosyaya dokunanlar için: devir → devir-sayi → devir-fatura → kart A → kart B → kart C → rapor-ekran. Öbürleri bittiği sırayla.
+Birleşme sırası, aynı dosyaya dokunanlar için: devir → devir-sayi → devir-fatura → kart A → kart B → kart C → ekran. Rapor ve yetki kendi şartları dolunca; öbürleri bittiği sırayla.
 YENİ BULGU düzeltilmez: toplanır, tek iletide üç şıkla sorulur, beklenir.
