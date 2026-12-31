@@ -6,6 +6,7 @@
 // Hangi yanlış kod geçerdi? Yalnız açık şüpheliyi düşen → COZ (çıkarılan 700 fazla kalır). 128'in borcunu düşen → ikinci devir. Yalnız kartı düzelten → Cari Listesi ve
 // ekstre raporu. Yalnız raporu düzelten → kart da okunur. Düşen her tutarı Değersiz sayan → KISMI ve IKI'de tahsilat var. Geçen yılın Değersiz'ini KDV payı hesabına iki kez katan → KDV2.
 import assert from "node:assert/strict";
+import { DatabaseSync } from "node:sqlite";
 import { describe, it } from "node:test";
 import { boot } from "./banka-210-ortak.mjs";
 import { SUBAT, borcYaz, devret, elle, fatura, g, kos, once, supheli, supheliyiCoz, tahsilat } from "./fixtures/ikiz-255-ortak.mjs";
@@ -105,6 +106,8 @@ const SUPHELI_HUCRELER = {
   // 2.500 + 500 KDV; 3.000'in 1.000'i geçen yıl silindi: 600'ün payı 100.
   KDV: { adim: [kdvli("01.11", 2500, 20), supheli("05.11", 3000), degersiz("10.11", 1000), kdvMahsup], supheli: ["3000: 0 / 1000 / 0 / 2000 Şüpheli Alacakta"], pay: { 600: 100, 2000: 333.33 } },
   // 1.000 + 200 KDV'li ve 1.000 KDV'siz fatura; 300 tahsil (KDV'liden), 500 Değersiz (KDV'liden 500, kalan 400) → 600'ün 400'ü KDV'liden (66,67), 200'ü KDV'sizden.
+  // 1.200 KDV'li (200) ve 1.000 KDV'siz fatura, 700'ü şüpheliye: Değersiz 200'den sonra kalan 500; pay hesabı 200'ü bir kez ekler.
+  KDV3: { adim: [kdvli("01.11", 1000, 0), kdvli("02.11", 1000, 20), supheli("05.11", 1500), degersiz("10.11", 200)], supheli: ["1500: 0 / 200 / 0 / 1300 Şüpheli Alacakta"], pay: {} },
   KDV2: { adim: [kdvli("01.11", 1000, 20), kdvli("02.11", 1000, 0), supheli("05.11", 2200), tahsilat("06.11", 300), degersiz("10.11", 500)], supheli: ["2200: 300 / 500 / 0 / 1400 Şüpheli Alacakta"], pay: { 600: 66.67, 100: 16.67 } },
 };
 const supheliOku = async (p, C) => {
@@ -128,12 +131,19 @@ describe("Geçen yılın Değersiz'i devirden sonra da Değersiz (ET-01)", () =>
         assert.deepEqual(r.cari[no].satirlar, h.supheli.slice(ad === "devirli" ? h.arsivde || 0 : 0), `${ad} ${no}`);
         for (const [tutar, pay] of Object.entries(h.pay || {})) assert.equal(r.cari[no].pay[tutar], pay, `${ad} ${no}: ${tutar} TL'nin KDV payı`);
       }
-      assert.deepEqual(r.rapor, [ad === "devirli" ? 2700 : 3700, 4200, 9300], `${ad}: raporun TOPLAM satırı`);
+      assert.deepEqual(r.rapor, [ad === "devirli" ? 2700 : 3700, 4400, 10600], `${ad}: raporun TOPLAM satırı`);
     }
     for (const [no, h] of Object.entries(SUPHELI_HUCRELER)) if (!h.arsivde) assert.deepEqual(devirli.cari[no], ikiz.cari[no], `${no}: devirli = ikiz`);
   });
 
-  it("Sadece Bakiyeyi Aktar", async () => {
-    assert.deepEqual((await supheliYurut(true, { A5: SUPHELI_HUCRELER.A5 }, "sadece-bakiye")).cari.A5.satirlar, ["3000: 1200 / 0 / 0 / 1800 Şüpheli Alacakta"]);
+  it("Sadece Bakiyeyi Aktar: aynı; geçmişi olmayan dosyada (2.5.5–2.5.7'nin o seçeneği) düşen tutarın hepsi Tahsil Edilen'de kalır", async () => {
+    const r = await kos({ devirli: true, hucreler: { A5: SUPHELI_HUCRELER.A5 }, option: "sadece-bakiye", okumalar: [SUBAT], raporlu: false, sonra: async x => {
+      const yeni = (await herCari(supheliOku)(x)).A5.satirlar;
+      const db = new DatabaseSync(x.dosya);
+      db.exec("DELETE FROM devir_history");
+      db.close();
+      return { yeni, gecmissiz: (await herCari(supheliOku)(x)).A5.satirlar };
+    } });
+    assert.deepEqual(r.ek, { yeni: SUPHELI_HUCRELER.A5.supheli, gecmissiz: ["3000: 1200 / 0 / 0 / 1800 Şüpheli Alacakta"] });
   });
 });

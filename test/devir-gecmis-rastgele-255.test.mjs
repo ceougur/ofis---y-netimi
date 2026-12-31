@@ -1,7 +1,8 @@
 // 2.5.5 para-1 P40 (docs/devir/2.5.5-DEVAM/para-1-girdi.md §5; S-KD3-3 = a) — RASTGELE İKİZ: tohum başına en az 60 cari, aynı adımlar devredilmemiş ve programın kendi devriyle devredilmiş dosyada.
 //   (a) devirli = ikiz (Gecikmiş, taksitler, şüpheli); (b) "geçmişi hepsinde oku" = "gerekirse oku" (ölçüt müşteri kaçırmaz); (c) birleşik girdi = ikizin girdisi (kimlikler sıra numarasıyla).
 // Kapsam dışı (iş emri; eski kodda AYNI): devirden önce kapatılmış kartın kendi Kalan'ı ve ona yeni yılda Taksit İadesi (program devredilmiş yılda kapatılmış karta dokundurmaz). Gecikmiş, bakiye ve şüpheli yine
-//   karşılaştırılır. Aralık'ta satış ↔ alış netleşmiş carinin Açık Faturalar'ı da karşılaştırılır (S-256-1 = A). Tek tohum: IKIZ_TOHUM=3 node --test test/devir-gecmis-rastgele-255.test.mjs
+//   karşılaştırılır. Aralık'ta satış ↔ alış netleşmiş carinin Açık Faturalar'ı da karşılaştırılır (S-256-1 = A). 
+// İki devir seçeneği de koşar (2.5.8 ET-07; ikinci yılın devri de aynı seçenekle). Tek tohum: IKIZ_TOHUM=3 IKIZ_SECENEK=sadece-bakiye node --test test/devir-gecmis-rastgele-255.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
@@ -17,6 +18,7 @@ const [alis, borcKarti, borcYaz, cek, dagit, elleKart, fatura, faturaya, iade, k
   ["alis", "borcKarti", "borcYaz", "cek", "dagit", "elleKart", "fatura", "faturaya", "iade", "kart", "karsiliksiz", "kartiKapat", "karttan", "odeme", "parcaliFatura", "supheli", "supheliyiCoz", "tahsilat", "taksitIadesi", "taksitVadesi", "taksite", "taksitliFatura"].map(ad => adli(ad, ikizAdimlari[ad]));
 
 const TOHUMLAR = process.env.IKIZ_TOHUM ? process.env.IKIZ_TOHUM.split(",").map(Number) : [1, 2, 3, 4, 5, 6, 7, 8];
+const SECENEKLER = process.env.IKIZ_SECENEK ? process.env.IKIZ_SECENEK.split(",") : ["borc-alacak", "sadece-bakiye"];
 const CARI = Number(process.env.IKIZ_CARI) || 64;
 const OKUMALAR = [OCAK, SUBAT, MAYIS];
 
@@ -130,15 +132,15 @@ const girdiler = (dosya, gun = MAYIS) => okuyucu(dosya, store => {
   return new Map([...gerek].map(([id, own]) => [id, { girdi: girdi(hepsi.get(id)), gerek: resim(buildObligations(own), belgeler), hepsi: resim(buildObligations(hepsi.get(id)), belgeler) }]));
 });
 
-for (const tohum of TOHUMLAR) {
-  test(`P40 rastgele ikiz, tohum ${tohum}: devirli dosya devredilmemiş ikiziyle aynı, ölçüt müşteri kaçırmıyor`, async () => {
+for (const option of SECENEKLER) for (const tohum of TOHUMLAR) {
+  test(`P40 rastgele ikiz, ${option}, tohum ${tohum}: devirli dosya devredilmemiş ikiziyle aynı, ölçüt müşteri kaçırmıyor`, async () => {
     const z = rastgele(tohum * 7919);
     const hucreler = Object.fromEntries(Array.from({ length: CARI }, (_, index) => [`T${tohum}-${index}`, hucre(z)]));
     // İkinci yıl devri (31.12.2027; devirli dosyada geçmiş artık iki yılın geçmişidir): 2028'de sayılar ve ölçüt yine ikizle aynı.
     const sonra = async ({ p, O, dosya, side, company, s }) => {
       const ek = { O, carilar: girdiler(dosya) };
       s.gun("2028-01-05");
-      if (sorgu(dosya, "SELECT COUNT(*) AS n FROM devir_history")[0].n) await devret(side.api, company, "2027-12-31");
+      if (sorgu(dosya, "SELECT COUNT(*) AS n FROM devir_history")[0].n) await devret(side.api, company, "2027-12-31", option);
       else await p.kilit("2027-12-31");
       s.gun(IKINCI_YIL);
       ek.ikinci = await gorunum(p, O, { raporlu: false });
@@ -146,7 +148,7 @@ for (const tohum of TOHUMLAR) {
       await p.mutabakat(`${IKINCI_YIL}`);
       return ek;
     };
-    const ortak = { hucreler, okumalar: OKUMALAR, raporlu: false, sonra };
+    const ortak = { hucreler, option, okumalar: OKUMALAR, raporlu: false, sonra };
     const ikiz = await kos({ devirli: false, ...ortak });
     const devirli = await kos({ devirli: true, ...ortak });
     const farklar = { adim: [], a: [], b: [], c: [] };
@@ -187,7 +189,7 @@ for (const tohum of TOHUMLAR) {
       }
     }
     const ozet = Object.entries(farklar).map(([ad, liste]) => `${ad}: ${liste.length}`).join(", ");
-    console.log(`P40 tohum ${tohum}: ${gecmisli} cari karşılaştırıldı (adımı ayrışan bilinen sınır: ${sinir}); fark ${ozet}`);
+    console.log(`P40 ${option} tohum ${tohum}: ${gecmisli} cari karşılaştırıldı (adımı ayrışan bilinen sınır: ${sinir}); fark ${ozet}`);
     const dok = Object.entries(farklar).flatMap(([ad, liste]) => liste.slice(0, Number(process.env.IKIZ_DOK) || 4).map(satir => `(${ad}) ${satir}`)).join("\n");
     assert.ok(gecmisli >= Math.min(CARI, 60) * 0.85, `karşılaştırılan cari sayısı: ${gecmisli} · ${farklar.adim.slice(0, 5).join(" | ")}`);
     assert.equal(Object.values(farklar).reduce((sum, liste) => sum + liste.length, 0), 0, `fark ${ozet}\n${dok}`);
