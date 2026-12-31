@@ -591,7 +591,8 @@ describe("2.0.24 Rapor Merkezi: bütün raporlar, bütün süzgeçler, ekran/PDF
       assert.equal(summaryOf(data, "Net Alış"), sum(list.filter(r => r.kind === "purchase"), r => r.net));
     },
     "gider-raporu"(data, c, range) {
-      assert.equal(summaryOf(data, "Toplam Gider"), within(ago(50), range) ? 2000 : 0, "kira gideri");
+      // 2.5.8 S-258-14 = A: faturasız Kasa çıkışı (kırtasiye 50) da gider.
+      assert.equal(summaryOf(data, "Toplam Gider"), (within(ago(50), range) ? 2000 : 0) + (within(ago(40), range) ? 50 : 0), "kira 2.000 + kırtasiye 50");
     },
     "acik-faturalar"(data, c) {
       const filter = key => !c.account || c.account === key;
