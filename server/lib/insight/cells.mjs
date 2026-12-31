@@ -10,6 +10,7 @@
 //   text   — rakam içermeyen uzun ifade (açıklama, not)
 //   mixed  — rakam içeren ama yukarıdakilerden biri olmayan her şey: tarih + not ("12.03.2025 tebliğ"), birden çok tarih,
 //            tutar + not ("1.500 TL + faiz"), birden çok telefon, kod ("İstanbul 5. İcra")…
+import { waNumber } from "../whatsapp/alici.mjs";
 import { currencyOf, isBlank } from "./columns.mjs";
 import { foldText, isTckn, isTrPhone, parseAmount, parseDate } from "./validators.mjs";
 
@@ -62,6 +63,7 @@ export function looksLikeIdentifier(text) {
 
 // Hücredeki telefon numaraları: geçerli olanların sayısı ve telefona benzeyip geçersiz olanların sayısı. Numaralar
 // "/", ",", ";", " - ", "ve", "veya" ya da satır sonuyla ayrılmış olabilir; numaranın yanındaki not ("(eşi)") sayılmaz.
+const FOREIGN = /^[^\d+]*(?:\+|00)[\s(]*[1-9]/;
 const PHONE_SPLIT = /\s*(?:[/,;|\r\n]|\s[-–]\s|\sve\s|\sveya\s)\s*/i;
 export function phonesIn(text) {
   let valid = 0;
@@ -70,7 +72,8 @@ export function phonesIn(text) {
     const run = PHONE_RUN.exec(part);
     if (!run) continue;
     if (run[0].replace(/\D+/g, "").length < 7) continue;
-    if (isTrPhone(run[0])) valid += 1;
+    // Ülke koduyla yazılmış yurt dışı numara (2.5.8, S-258-22 = A; WhatsApp ile aynı okuyucu).
+    if (isTrPhone(run[0]) || (FOREIGN.test(part) && waNumber(part).valid)) valid += 1;
     else invalid += 1;
   }
   return { valid, invalid };
