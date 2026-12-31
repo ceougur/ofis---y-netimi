@@ -71,6 +71,10 @@ const H = {
   "kısmen bölünmüş, 700": { adim: [...KISMI("15.01"), mahsup("05.11", 700)], gec: [0, 0, 200], ocak20: 0, bak: 200, kart: [[0, 200]] },
   "kısmen bölünmüş, önce karttan 100": { adim: [...KISMI("15.01"), karttan("03.11", 0, 100), mahsup("05.11", 250)], gec: [0, 0, 550], ocak20: 250, bak: 550, kart: [[0, 300]], dokum: [[100, 100], [0, 0]] },
   "VADESİZ KISIM: bölünmemiş 400'ün vadesi 15 Kasım, 250": { adim: [...KISMI("15.11"), mahsup("05.11", 250)], gec: [350, 350, 650], bak: 650, kart: [[200, 300]] },
+  // Kart açılmadan önceki mahsup karttan düşmez: sonraki bağlı tahsilat (100) bugünkü gibi bölünmemiş kısımdan (150 → 50).
+  "Mahsup Et 250 karttan önce, faturaya bağlı 100 sonra": { adim: [parcaliFatura("01.11", 900, "15.01"), mahsup("01.11", 250), elleKart("02.11", 650, [["01.12", 200], ["01.02", 300]]), faturaya("05.11", 0, 100)], gec: [200, 200, 550], ocak20: 250, bak: 550, kart: [[200, 300]] },
+  // Bir faturaya iki kart: mahsup ikinci kartın ilk taksitinden (5 Aralık 200, kalan 50 Şubat'tan).
+  "bir faturanın iki kartı": { adim: [parcaliFatura("01.11", 900, "01.12"), elleKart("02.11", 400, [["20.12", 200], ["20.01", 200]]), elleKart("03.11", 500, [["05.12", 200], ["01.02", 300]]), mahsup("08.11", 250)], gec: [0, 200, 650], bak: 650, kart: [[200, 200], [0, 250]] },
   // İADE: 300'lük iade ilk taksitlerden keser (200, 400 kalır); 250 sonra da önce de bir kez düşer.
   "iade 300 sonra": { adim: [...S, mahsup("08.12", 250), iade("10.12", 0, 300)], gec: [200, 0, 350], bak: 350, kart: [[0, 350]] },
   "iade 300 önce": { adim: [...S, iade("05.12", 0, 300), mahsup("08.12", 250)], gec: [0, 0, 350], bak: 350, kart: [[0, 350]] },
