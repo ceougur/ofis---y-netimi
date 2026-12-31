@@ -140,6 +140,16 @@ try {
     await acar("taşınan Can Ak: taksit kartı", () => karttan(canKart), "2026/40 Can Ak Açık");
     ok((await gorevden("Can'ı ara")).includes("Bu görev “Karşı Taraf” sekmesindeki 2026/40 kaydına verilmişti"), "taşınan kaydın görevinde sorar");
 
+    // Tablodaki ad düzeltildi ("Sna Er" → "Sena Er"): bağ eski adı saklar, cari ve kart bugünkü adı taşır; kişi tabloda durduğu için sorulmaz.
+    await yukle("Dosyalar", [tablo("Bizim İşler", ["2026/12", "Nil Er"], ["2026/40", "Can Ak"], ["2026/45", "Sna Er"]), tablo("Karşı Taraf", ["2026/41", "Ece Koç"], ["2026/45", "Lale Uz"])]);
+    const sena = await bagli("Sena Er", "2026/45", "Sna Er");
+    const senaKart = (await must("Sena'nın kartı", api.post(`${W}/plans`, { name: "Daire 5", accountId: sena, total: 300, registeredOn: "2026-09-01", caseKey: "2026/45", caseSource: dosyalar, caseTitle: "Sna Er", items: [{ dueDate: "2026-10-20", amount: 300 }] }))).id;
+    await yukle("Dosyalar", [tablo("Bizim İşler", ["2026/12", "Nil Er"], ["2026/40", "Can Ak"], ["2026/45", "Sena Er"]), tablo("Karşı Taraf", ["2026/41", "Ece Koç"], ["2026/45", "Lale Uz"])]);
+    await yenile();
+    await acar("adı düzeltilen Sena Er: cari kartı", () => cariden(sena), "2026/45 Sena Er Açık");
+    await acar("adı düzeltilen Sena Er: taksit kartı", () => karttan(senaKart), "2026/45 Sena Er Açık");
+    await acar("adı düzeltilen Sena Er: zil", () => zilden("Daire 5"), "2026/45 Sena Er Açık");
+
     // İkinci sayfada aynı numara başka kişide: kart kendi sayfasını bilir, açık sayfadaki yabancıyı açmaz.
     await yukle("Rehber", [tablo("Rehber", ["2026/40", "Mehmet Başka"], ["2026/77", "Ali Can"])], "session");
     await must("Rehber sayfası", api.post(`${W}/sessions/select`, { key: await sayfa("Rehber") }));

@@ -1,7 +1,7 @@
 // 2.5.8 S-258-15 (ET-K3) — KDV mahsubu yapılmış ayın KDV'sini değiştirecek fatura yazılırken, düzenlenirken ve iptal edilirken uyarı yazar; hiçbirini durdurmaz.
 //
 // NASIL BOZULUR: değişmeden açılan belge · KDV arttı / azaldı · yalnız tevkifat değişti · KDV'siz belge · tarih mahsuplu aydan çıktı / iki mahsuplu ay arasında · alışın KDV İndirim Dönemi ·
-//   dövizli belge (TL KDV) · mahsup geri alındı · iptal günü mahsuplu ayda (ayın son günü) / sonraki ayda · uyarı kaydı durduruyor
+//   dövizli belge (TL KDV) · mahsup geri alındı · iptal günü mahsuplu ayda (ayın son günü) / sonraki ayda · alışın indirim dönemi iptal ayından sonra · uyarı kaydı durduruyor
 // "Hangi yanlış kod geçerdi?": mahsuplu ayda hep yazan "değişmeden" ve KDV'siz hücrede, yalnız yeni aya bakan "aydan çıktı" hücresinde, KDV'ye bakıp tevkifatı atlayan tevkifat hücresinde düşer.
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
@@ -93,6 +93,7 @@ describe("2.5.8 ET-K3 — mahsuplu ayın faturasında uyarı", () => {
   it("mahsup ayın son gününde yapıldıysa o gün iptal edilen belgede pencere uyarır, iptal durmaz ve ay eskir; mahsup geri alınınca uyarı kalkar", async () => {
     D.gun("2026-11-30");
     const [yeni, oburu] = [await D.fatura(M, "2026-11-30", { net: 5000, kdv: 20 }), await D.fatura(M, "2026-11-30", { net: 200, kdv: 20 })];
+    const aralikta = await D.fatura(T, "2026-11-30", { kind: "purchase", net: 500, kdv: 20, vatPeriod: "2026-12" });
     await D.mahsup("2026-11");
     const KASIM = "Kasım 2026";
     const notu = async () => (await D.oku(`invoices/${yeni}`)).cancelEntryNotice;
@@ -100,6 +101,9 @@ describe("2.5.8 ET-K3 — mahsuplu ayın faturasında uyarı", () => {
     assert.deepEqual(await onHesap("2026-11-30"), [cumle([KASIM])]);
     const kasim = async () => JSON.stringify((await D.fisler()).find(row => row.month === "2026-11" && row.status === "active"));
     const once = await kasim();
+    assert.equal((await D.oku(`invoices/${aralikta}`)).cancelEntryNotice, "Ana Defter'de faturanın kaydı kalır; 30.11.2026 tarihiyle ters kayıt yazılır.", "KDV'si Aralık'ta indirilecek alış");
+    await D.iptal(aralikta);
+    assert.equal(await kasim(), once, "Aralık'ta indirilecek alışın iptali Kasım mahsubunu eskitmez");
     await D.iptal(oburu);
     assert.notEqual(await kasim(), once, "iptal edildi, ay eskidi");
     await D.fisGeriAl("2026-11");

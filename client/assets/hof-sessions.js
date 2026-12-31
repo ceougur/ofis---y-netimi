@@ -49,7 +49,7 @@
   }
 
   // ---------- Sayfaya geçiş ----------
-  const placeOf = ({ tab = "", title = "", from = "" }) => ({ tab, title, from }); // HOF.revealRecord'un seçenekleri
+  const placeOf = ({ tab = "", title = "", names = [], from = "" }) => ({ tab, title, names, from }); // HOF.revealRecord'un seçenekleri
   async function select(key, { reveal = null } = {}) {
     const target = state?.sessions.find(item => item.key === key);
     if (reveal?.caseKey && !target) {

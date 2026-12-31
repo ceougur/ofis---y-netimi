@@ -4506,10 +4506,14 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     if (JSON.stringify(after) === JSON.stringify(before)) return [];
     return [vatOffsetText([...new Set([before?.month, after?.month].filter(Boolean))].sort(), "Kaydederseniz", "Kayıttan sonra")];
   }
-  /** İptal penceresinde: ters kayıt iptal gününün ayına yazılır (cancelDayOf); belgenin kendi ayının mahsubu ancak iptal aynı aydaysa eskir. */
+  /**
+   * İptal penceresinde: ters kaydın KDV'si iptal gününün ayına (cancelDayOf), alışın KDV İndirim Dönemi daha sonraysa o döneme yazılır (lib/invoice-cancel.mjs); belgenin kendi ayının mahsubu
+   * ancak ikisi aynı aysa eskir.
+   */
   function vatOffsetCancelText(row) {
     if (!Number(row.tryVat) && !Number(row.tryWithheld)) return "";
-    const [month, own] = [cancelDayOf(row).slice(0, 7), vatMonthOf(row)];
+    const own = vatMonthOf(row);
+    const month = [cancelDayOf(row).slice(0, 7), own].sort()[1];
     if (vatOffsetActive(month)) return ` ${vatOffsetText([month], "İptal ederseniz", "İptalden sonra")}`;
     return vatOffsetActive(own) ? ` ${periodLabel(own)} KDV mahsubu yapılmış; iptalin KDV'si ${periodLabel(month)} ayına yazılır, yapılmış mahsup değişmez.` : "";
   }

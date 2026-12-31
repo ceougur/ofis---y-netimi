@@ -115,7 +115,7 @@
   /** Kayda Git: kalemin ya da görevin sayfası açık değilse o sayfaya geçilir. Taksit kaleminde kartın sakladığı kayıt adı gider: numara başka kişideyse sorulur. */
   function goToRecord(alert) {
     const { place, item } = alert;
-    const reveal = { caseKey: alert.caseKey, tab: alert.tab || "", title: item?.caseTitle || "", from: place?.from || "" };
+    const reveal = { caseKey: alert.caseKey, tab: alert.tab || "", title: item?.caseTitle || "", names: item ? [item.accountName, item.person] : [], from: place?.from || "" };
     const page = place ? place.session : item?.foreign ? item.session : item?.caseSource || "";
     if (!page || page === HOF.datasetKey) return HOF.revealRecord?.(alert.caseKey, reveal);
     return HOF.sessions?.select?.(page, { reveal: place ? { ...reveal, gone: "Görevin sayfası silinmiş." } : item.foreign ? reveal : { ...reveal, gone: "Kartın bağlı olduğu sayfa silinmiş." } });

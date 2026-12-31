@@ -2461,6 +2461,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
           planId: plan.id,
           itemId: item.id,
           person: plan.name,
+          accountName: plan.accountName || "",
           caseNo: where,
           caseKey: plan.caseKey || "",
           caseSource: plan.caseSource || "",
