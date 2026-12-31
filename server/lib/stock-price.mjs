@@ -302,6 +302,17 @@ export function reboughtItems(store, invoiceId, prices, day) {
   const context = prices.length ? contextOf(store) : null;
   return new Set(prices.filter(({ itemId, price }) => rebought(timelineOf(store, itemId, context).events, invoiceId, price, "9999", day)).map(row => row.itemId));
 }
+/**
+ * Günü değişen belgeyle "en son alış" da değişebilir (S-258-25 = A). Kartı bugünkü sıranın fiyatını taşıyan ürünler: [{ itemId, price }] — düzeltmeden ÖNCE okunur, düzeltmeden sonra
+ * refreshCardPrices'a verilir. Kartın fiyatı sıradan açıklanamıyorsa (eski sürümde izsiz düzeltilmiş belge) ürün listeye girmez, kart olduğu gibi kalır.
+ */
+export function settledPrices(store, itemIds) {
+  const context = itemIds.length ? contextOf(store) : null;
+  return itemIds.flatMap(itemId => {
+    const price = price4(store.get("SELECT unit_price AS price FROM stock_items WHERE id = ?", itemId)?.price);
+    return samePrice(writtenPrice(store, itemId, context)?.price, price) ? [{ itemId, price }] : [];
+  });
+}
 /** Devirden (kesim gününden) sonra karta yazılanlar, sırayla: [{ kind: "document" | "manual", price, trace, late }] (trace: elle ve Excel'de izin kimliği; late: devirle budanan belge). */
 export const newYearPrices = (store, itemId) => timelineOf(store, itemId, contextOf(store)).events;
 /** Yeni yılda karta yazılan hiçbir fiyat durmuyorsa kartın fiyatı, kesim gününün (düzeltilmiş) fiyatı: Map(ürün → fiyat). */

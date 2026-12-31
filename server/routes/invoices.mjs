@@ -59,7 +59,7 @@ import { systemClock } from "../lib/clock.mjs";
 import { RESTORE_NOTICE_KEY } from "../lib/company-backups.mjs";
 import { archivedFaces, attachDevirSide, carriedInvoices, entryOffsets, kalemBelgesi, openReopened, pastManualEntries, reopenedOf } from "../lib/devir/open-items.mjs";
 import { archiveInvoiceToken, archiveReturnCandidates, archiveYearsOf, closedArchives, parseArchiveInvoiceId, parseKalemInvoiceId, readArchiveInvoice, writeReturnArchiveRef } from "../lib/devir/archive-invoices.mjs";
-import { reboughtItems, samePrice } from "../lib/stock-price.mjs";
+import { reboughtItems, samePrice, settledPrices } from "../lib/stock-price.mjs";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -1358,6 +1358,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const before = linesOf(existing.id);
     const beforePrices = stock()?.invoiceStock?.pricesOf(existing.id) || [];
     const rebought = reboughtItems(store, existing.id, beforePrices, doc.date);
+    const settled = doc.date === existing.issueDate ? [] : settledPrices(store, beforePrices.map(row => row.itemId));
     const oldCash = store.all("SELECT kind, amount, method, date, event_id AS eventId, fin_ref AS finRef, created_by AS createdBy FROM account_entries WHERE source = 'invoice' AND source_id = ? AND kind IN ('in', 'out') ORDER BY rowid", existing.id);
     // Aşama 7 (plan §3.8): eski peşin satırların satır anahtarı (lineKey) payment_json'daki sırayla (satırlar o sırayla yazıldı); anahtarsız eski
     // faturada i0, i1… (ekran da öyle gönderir). Hesap (fin_ref) satırın kendisinden: Banka'dan "Bu Hesaba Ata" sonradan bağlamış olabilir.
@@ -1490,7 +1491,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
         after: { accountId: doc.account.id, date: doc.date, payable: c2(doc.money.payable), lines: after.map(line => ({ name: line.name, qty: line.qty, unitPrice: line.unitPrice, vatRate: line.vatRate })) },
         ...(fallen.length || added.length ? { stockPrices: { fallen, added } } : {}),
       });
-      if (fallen.length) stock().invoiceStock.refreshPrices(fallen, { traced: true });
+      if (fallen.length || settled.length) stock().invoiceStock.refreshPrices([...fallen, ...settled], { traced: true });
       writeOffGuard?.check();
       discounts?.check("Fatura düzenlenemez", { debt: doc.account.id === existing.accountId ? c2(doc.money.payable) : undefined });
       return written;

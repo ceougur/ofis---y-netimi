@@ -119,6 +119,24 @@ describe("Alış Fiyatı: yanlış belge kalkınca kart ve devir açılışı", 
     await S("5'inin ve 8'inin 100'lüğü; ikincisi 3'üne alınıp 130 yapılır: kart 100", 100, null, async u => { await o.alis([[u, 100]], "2026-12-05"); const id = await o.alis([[u, 100]], YENI); await o.duzenle(id, [[u, 130]], ESKI); }, 80, 0);
     await S("8'inin 100'lük girişinden sonra 3'ünün 100'lük girişi; 8'ininki 130: kart 130", 130, null, async u => { const id = await o.giris(u, 100, YENI); await o.giris(u, 100, ESKI); await o.girisDuzelt(u, id, { unitPrice: "130" }); }, 80, 0);
     await S("aynı sıra, 3'ününki 130: kart 100", 100, null, async u => { await o.giris(u, 100, YENI); const id = await o.giris(u, 100, ESKI); await o.girisDuzelt(u, id, { unitPrice: "130" }); }, 80, 0);
+    // Yalnız günü değişen alış: kart o anda yeni sıranın fiyatını alır, sonradan iptal edilen ilgisiz bir alış fiyatı değiştirmez. HANGİ YANLIŞ KOD GEÇERDİ? Günü hiç okumayan kod ilk iki satırın ve
+    // girişlerin ara denetiminde; yalnız günü düzeltilen belgenin fiyatına bakan kod öbür belgenin günü değişen satırda; kartı her gün düzeltmesinde yeniden yazan kod son iki satırda kırmızı olur.
+    const gunle = async (yaz, duzelt, gun, sonra, u) => {
+      await yaz();
+      await duzelt(gun);
+      assert.equal(await o.kart(u), sonra, `günü ${gun}`);
+      await o.iptal(await o.alis([[u, 1000]], YENI));
+    };
+    const FATURA = { al: (u, f, g) => o.alis([[u, f]], g), duz: (u, id, f, g) => o.duzenle(id, [[u, f]], g) };
+    const GIRIS = { al: (u, f, g) => o.giris(u, f, g), duz: (u, id, f, g) => o.girisDuzelt(u, id, { unitPrice: String(f), ...(g && { date: g }) }) };
+    for (const [ad, { al, duz }] of [["alışı", FATURA], ["girişi", GIRIS]]) {
+      await S(`3'ünün ve 5'inin 100'lük ${ad}; ilki 130, sonra günü 8: kart 130`, 130, null, async u => { const id = await al(u, 100, ESKI); await al(u, 100, "2026-12-05"); await gunle(() => duz(u, id, 130), g => duz(u, id, 130, g), YENI, 130, u); }, 80, 0);
+      await S(`8'inin ve geç yazılan 5'inin 100'lük ${ad}; ilki 130, sonra günü 3: kart 100`, 100, null, async u => { const id = await al(u, 100, YENI); await al(u, 100, "2026-12-05"); await gunle(() => duz(u, id, 130), g => duz(u, id, 130, g), ESKI, 100, u); }, 80, 0);
+      await S(`3'ünün ve 5'inin 100'lük ${ad}; ilki 130, ikincinin günü 2: kart 130`, 130, null, async u => { const id = await al(u, 100, ESKI); const iki = await al(u, 100, "2026-12-05"); await gunle(() => duz(u, id, 130), g => duz(u, iki, 100, g), "2026-12-02", 130, u); }, 80, 0);
+      await S(`3'ünün ve 5'inin 100'lük ${ad}; ilki 130, sonra aynı anda 140 ve günü 8: kart 140`, 140, null, async u => { const id = await al(u, 100, ESKI); await al(u, 100, "2026-12-05"); await gunle(() => duz(u, id, 130), g => duz(u, id, 140, g), YENI, 140, u); }, 80, 0);
+      await S(`100'lük ${ad}, kart elle 120, sonra günü değişir: kart 120`, 120, null, async u => { const id = await al(u, 100, ESKI); await gunle(() => o.elle(u, 120), g => duz(u, id, 100, g), YENI, 120, u); }, 80, 0);
+      await S(`8'inin 100'lük, sonra 3'ünün 90'lık ${ad} (kart 90); ilkinin günü değişir: kart 90`, 90, null, async u => { const id = await al(u, 100, YENI); await gunle(() => al(u, 90, ESKI), g => duz(u, id, 100, g), "2026-12-07", 90, u); }, 80, 0);
+    }
     await S("8'inin 100'lüğünden sonra 3'ününki; 3'ününki 130, 8'ininki iptal: kart 130", 130, null, async u => { const yeni = await o.alis([[u, 100]], YENI); const id = await o.alis([[u, 100]], ESKI); await o.duzenle(id, [[u, 130]]); await o.iptal(yeni); }, 80, 0);
     await S("8'inin 100'lüğünden sonra 3'ünün 90'lığı: kart 90 (her alış üstüne yazar), 90'lık iptal: 100", 100, null, async u => { await o.alis([[u, 100]], YENI); const id = await o.alis([[u, 90]], ESKI); assert.equal(await o.kart(u), 90); await o.iptal(id); }, 80, 0);
     await S("depocunun 500'lük girişi karta geçmez", 100, 2100, async u => { await o.giris(u, 500, ARALIK, { kim: depocu }); assert.equal(await o.kart(u), 100); await o.iptal(await o.alis([[u, 1000]], ARALIK)); });

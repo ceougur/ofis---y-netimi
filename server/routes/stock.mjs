@@ -24,7 +24,7 @@ import { VAT_RATES } from "../lib/invoice-math.mjs";
 import { systemClock } from "../lib/clock.mjs";
 import { IMPORT_SCOPES, createImportRequests } from "../lib/import-request.mjs";
 import { assertRowVersion, rowVersion, sameFields } from "../lib/row-version.mjs";
-import { importConfirms, invoicePricesOf, lastTraceAt, refreshCardPrices, restoreCardPrice, samePrice, staleCardPrices } from "../lib/stock-price.mjs";
+import { importConfirms, invoicePricesOf, lastTraceAt, refreshCardPrices, restoreCardPrice, samePrice, settledPrices, staleCardPrices } from "../lib/stock-price.mjs";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const validDate = value => DATE.test(value) && !Number.isNaN(new Date(value).getTime());
@@ -659,6 +659,8 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
       write: () => {
         const { product, previous, input, finRef, k7 } = step;
         k7.capture();
+        const purchase = previous.kind === "in" && !previous.reason && canUser(user, "stock.manage");
+        const settled = purchase && !input.reason && previous.date !== input.date ? settledPrices(store, [item.id]) : [];
         // 2.5.7 G13: açılış stokuna para yazılmaz (amount 0, değeri miktar × birim fiyat); düzeltme tutar yazınca kartın Toplam Giriş'i açılış kadar büyüyordu.
         // Para yazılan alıma çevrilip geri alınan açılış, açıklaması programın metni olmasa da açılıştır: ilk hâli düzeltme izinden okunur.
         const wasOpening = Number(previous.isOpening) === 1 || Boolean(input.pay === "none" && previous.pay !== "none" && store.get("SELECT 1 AS found FROM audit_events WHERE entity_id = ? AND type = 'stock.move.updated' AND json_extract(payload_json, '$.previous.isOpening') = 1 LIMIT 1", previous.id));
@@ -683,11 +685,11 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
         plans()?.settleGrown?.(user, previous.accountId, later?.grown || grown, "Stok iadesi düzeltildi");
         for (const id of [...grown.map(plan => plan.id), ...(later?.cards || [])]) cards.add(id);
         // 2.5.7 (S-256-3a = A): düzeltilen girişin fiyatı kartta duruyorsa kart da düzelir; iadeye çevrilen giriş hiç alınmamış gibidir, yeniden alışa çevrilince fiyatı geri gelir. Fiyatsız girişe sonradan yazılan fiyat fiyatsız karta geçer.
-        const purchase = previous.kind === "in" && !previous.reason && canUser(user, "stock.manage");
         const cardPrice = purchase && !input.reason && input.unitPrice > 0 && !(Number(previous.unitPrice) > 0) && !(Number(product.unitPrice) > 0);
         if (cardPrice) store.run("UPDATE stock_items SET unit_price = ?, updated_at = ? WHERE id = ?", input.unitPrice, now(), item.id);
         audit(user, "stock.move.updated", previous.id, { itemId: item.id, previous, ...input, finRef, ...(cardPrice ? { cardPrice } : {}) });
-        if (purchase && (input.reason || !samePrice(previous.unitPrice, input.unitPrice))) refreshCardPrices(store, [{ itemId: item.id, price: previous.unitPrice, id: previous.id, at: previous.createdAt }], lastTraceAt(store));
+        const fallen = purchase && (input.reason || !samePrice(previous.unitPrice, input.unitPrice)) ? [{ itemId: item.id, price: previous.unitPrice, id: previous.id, at: previous.createdAt }] : [];
+        if (fallen.length || settled.length) refreshCardPrices(store, [...fallen, ...settled], lastTraceAt(store));
         else if (previous.kind === "in" && previous.reason === "return" && !input.reason && input.unitPrice > 0 && canUser(user, "stock.manage")) restoreCardPrice(store, item.id, previous.id, lastTraceAt(store));
         return { id: previous.id };
       },

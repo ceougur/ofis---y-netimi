@@ -19,14 +19,15 @@ const ayni = (a, b) => Math.abs((Number(a) || 0) - (Number(b) || 0)) < 0.00005;
 // Az sayıda fiyat: aynı fiyatın birden çok kaynaktan gelmesi (alış 130, Excel 130) sık çıkar.
 const HAVUZ = [90, 100, 110, 130, 150, 1000, 0.012, 0.016];
 
-// donen: "sil + geri yükle" adımında giriş Aralık'ta silinir, Ocak'ta geri yüklenir (2.5.8 S-258-26 = A: hiç silinmemiş gibi).
-async function dizi(tohum, { cift = 12, havuz = false, donen = false } = {}) {
+// donen: "sil + geri yükle" adımında giriş Aralık'ta silinir, Ocak'ta geri yüklenir (2.5.8 S-258-26 = A: hiç silinmemiş gibi). gunlu: doğru belgelerin günü de düzeltilir, iki üründe birden (S-258-25 = A);
+// aynı fiyatlı iki alışın birinin fiyatı, sonra günü düzeltilsin diye fiyat ikidir ve dizi uzundur.
+async function dizi(tohum, { cift = 12, havuz = false, donen = false, gunlu = false } = {}) {
   let s = tohum;
   const r = n => {
     s = (s * 1103515245 + 12345) & 0x7fffffff;
     return Math.floor(s / 65536) % n;
   };
-  const fiyat = () => (havuz ? HAVUZ[r(HAVUZ.length)] : Math.round((50 + r(90000) / 100) * (r(6) ? 1 : 0.0001) * 10000) / 10000);
+  const fiyat = () => (gunlu ? [100, 130][r(2)] : havuz ? HAVUZ[r(HAVUZ.length)] : Math.round((50 + r(90000) / 100) * (r(6) ? 1 : 0.0001) * 10000) / 10000);
   const o = await ofis({ sirket: true, gun: "2026-12-05" });
   acik.add(o);
   let gun = "2026-12-05";
@@ -52,6 +53,19 @@ async function dizi(tohum, { cift = 12, havuz = false, donen = false } = {}) {
     let f = fiyat();
     let k = r(13);
     if (donen && gun < "2027" && r(2)) k = c.dogru.some(item => item.tur === "giriş") ? 10 : 2;
+    if (gunlu && r(2)) k = [0, 2, 7][r(3)];
+    if (gunlu && k === 3) return; // elle yazılan aynı fiyat iz bırakmaz (yukarıdaki istisna)
+    if (gunlu && c.dogru.length && r(3) === 0) {
+      const d = c.dogru[r(c.dogru.length)];
+      const yeni = `2026-12-0${1 + r(5)}`;
+      if (gun > "2027" || (d.tur === "alış" && !d.tek)) return;
+      for (const [n, u] of [c.U, c.T].entries()) {
+        if (d.tur === "alış") await o.duzenle(d.id[n], [[u, d.f, 100]], yeni);
+        else await o.girisDuzelt(u, d.id[n], { date: yeni });
+      }
+      c.adim.push(`günü düzelt ${d.tur} ${d.f} → ${yeni.slice(8)}`);
+      return;
+    }
     // Ocak'ta girilen belgelerin üçte biri Aralık tarihlidir (fatura geç gelir): devirle budanır, yazdığı fiyat yeni yılın kartında kalır.
     const tarih = gun > "2027" && r(3) === 0 ? "2026-12-20" : gun;
     const ikisi = async is => [await is(c.U), await is(c.T)];
@@ -93,7 +107,7 @@ async function dizi(tohum, { cift = 12, havuz = false, donen = false } = {}) {
   };
   const olcum = [];
   const olc = (c, ad, a, b) => olcum.push({ ad, c, a, b, ayni: ayni(a, b) });
-  for (let n = 0; n < 5; n += 1) for (const c of ciftler) await adim(c);
+  for (let n = 0; n < (gunlu ? 10 : 5); n += 1) for (const c of ciftler) await adim(c);
   o.gun((gun = "2027-01-04"));
   const geriGelen = async c => {
     for (const d of c.donecek.splice(0)) {
@@ -133,7 +147,7 @@ async function dizi(tohum, { cift = 12, havuz = false, donen = false } = {}) {
 }
 
 describe("Alış Fiyatı: geri alınan alış hiç yapılmamış gibi", () => {
-  for (const [ad, tohumlar, secenek] of [["ayrı fiyatlar", [25751, 25754], {}], ["az sayıda, sık yinelenen fiyat", [25949, 25970], { havuz: true }], ["Aralık'ta silinip Ocak'ta geri yüklenen giriş", [27601, 27603], { donen: true }]]) {
+  for (const [ad, tohumlar, secenek] of [["ayrı fiyatlar", [25751, 25754], {}], ["az sayıda, sık yinelenen fiyat", [25949, 25970], { havuz: true }], ["Aralık'ta silinip Ocak'ta geri yüklenen giriş", [27601, 27603], { donen: true }], ["günü düzeltilen alış ve giriş", [25811, 25813], { gunlu: true }]]) {
     it(ad, async () => {
       const olcum = [];
       for (const tohum of tohumlar) olcum.push(...(await dizi(tohum, secenek)));
