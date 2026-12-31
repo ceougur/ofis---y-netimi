@@ -5,3 +5,5 @@
 - Stok kartı sonradan silinmiş satır, kabulde siparişe stoksuz satır olarak geçer ve bu söylenir.
 - Bekleyen teklifi ya da açık siparişi olan cari silinmez; süresi dolmuş ve reddedilmiş teklif engel değildir.
 - Çıktıda müşteri imza kutusu basılmaz.
+- Teklifler / Siparişler penceresinin başlığı ve arama yolu sol menüdeki adı gösterir ("Teklif"; kullanıcı kalemle değiştirebilir); Faturalar'ınki "Fatura" kalır. Hızlı Arama'da Teklifler bir kez çıkar.
+- Sol menüde 14. kalem alçak ekranda da kaydırmadan sığsın diye bütün simgeler ekran yüksekliğine göre biraz küçülür (1536 × 864'te 32 → 29 piksel; 1366 × 768'de değişmez).

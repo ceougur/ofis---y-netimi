@@ -14,9 +14,14 @@ OKUMAYIN: `server/**`, `client/**`, `bulut/**`, öbür testler, öbür plan, iş
 Model dosyalarını DEĞİŞTİRMEZSİNİZ; yalnız kendi klasörünüze yazarsınız. Rapor: `docs/devir/2.5.8-DEVAM/teklif-kahin/IKINCI-GOZ.md` (komut, tohum, ham sonuç; en çok 80 satır).
 
 ## Bölüm 2 — DÜZELTME (dal `ajan-258-teklif-kahin-duzelt`, yalnız ikinci göz hata ya da kör nokta bulduysa)
+0. NETLEŞTİRMELER (31.12.2026 12.00): kural metninin güncel hâlindeki bölüm 8 (N1–N24) modelin bütün sorularını yanıtlar; bu, modelin TEK toplu bakımıdır. Önce dalınıza güncel metni alın: `git fetch -q origin claude/epic-thompson-w0lc2l && git checkout FETCH_HEAD -- docs/devir/2.5.8-GOREVLER/T2-teklif-kahin-girdi.md docs/devir/2.5.8-GOREVLER/T2-teklif-kahin-goz.md` ve commit edin (metni siz DEĞİŞTİRMEZSİNİZ).
+   - Her N maddesi hem `model.py`'ye hem ikinci modele (`ikinci_model.py`) işlenir; ikisi birbirinden kopyalanmaz, her biri metinden yazılır. Her N maddesine en az bir elle senaryo (metindeki örnekler dahil). Yeni red sınıfları `OLAYLAR.md` §3 tablosuna girer.
+   - Üretici artık şunları da üretir: aynı gün birden çok borç / fatura ve bekleyen avans (N21), ilk vadesi fatura günü olan ve ayın 29–31'ine düşen taksit (N13, N16), 100'e bölünmeyen taksit payı (N15), yalnız tarihi değişen fatura (N12, N18), tamamlanmış siparişin artırılması (N4), iptal edilmiş faturaya ve iadeli faturaya dokunma (N11), kapalı siparişin taslağı (N7), taksitsiz faturanın sonradan taksitlenmesi (N17). `numara_tarih_sirasi` yüzünden reddedilen taslakta üretici yarı yarıya taslağın tarihini bugüne çeker ve yeniden kaydeder.
+   - Öncelikli elle senaryolar: ikinci taksitli faturada kapora bir daha düşmez (y04) · yalnız toplam değişince düşen avans yeniden bulunur (y21) · taksit aralığı (y12) · vadeli taksitsiz faturanın sırası (y18) · kapalı sipariş silinip geri gelince kapalı kalır (y09).
+   - Bitince `sus` sayısı ve nedeni yeniden yazılır; kapsam dışı olanlar (iadeli carinin parası, yenilemede miktar artışı) dışında susulan yer kalmamalı.
 1. İkinci gözün raporunu okuyun; her MODEL HATASI'nı kural metnindeki satırla karşılaştırıp kendiniz doğrulayın (ikinci göz de yanılabilir), sonra `model.py`'de düzeltin; her düzeltme için bir elle senaryo ekleyin (düzeltmesiz modelde kırmızı).
 2. Kör noktalar için `uretici.py`'yi genişletin, yakalanmayan yanlışlar için senaryo ekleyin.
-3. `oz-test.py` ve `karsilastir.py` (5 tohum × 1.000) yeniden koşar: fark 0. Kalan fark varsa SORU'dur, sayısı yazılır.
+3. `oz-test.py`, `karsilastir.py` (5 tohum × 1.000) ve `kor_nokta.py` yeniden koşar: fark 0. Kalan fark varsa SORU'dur, sayısı yazılır.
 4. `KARARLAR.md` ve `OLAYLAR.md` güncellenir.
 
 ## Ortak

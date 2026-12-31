@@ -4,7 +4,7 @@ Ad: `teklif-ekran` · Dal: `ajan-258-teklif-ekran` · Taban: teklif-sunucu ajan�
 2.5.8'in içindedir (S-258-6 = B, tek sürüm); çalışma dalına ana oturum alır. `hof-invoices.js`'te aynı anda KART A ve STOK-BANKA çalışıyor: orada yalnız `TABS` çevresi ve "+ Yeni" kaydı değişir.
 
 ## Yapılacak
-1. **Yer** (S-258-47 = A): Fatura penceresinin üstünde Faturalar · Teklifler · Siparişler; "+ Yeni" menüsünde ve Hızlı Arama'da "Yeni Teklif". Sol menüye kalem EKLENMEZ (menü sırası ve sığması testlerle kilitli).
+1. **Yer** (S-258-47 = A): Fatura penceresinin üstünde Faturalar · Teklifler · Siparişler; "+ Yeni" menüsünde ve Hızlı Arama'da "Yeni Teklif". (31.12.2026 11.23: sol menü kalemini ana oturum ekledi, S-258-47 = C.) Bu pakette sol menüye kalem EKLENMEZ (menü sırası ve sığması testlerle kilitli).
 2. **`client/assets/hof-teklif.js`**: liste (durum süzgeci, tarih, arama, alt TOPLAM, 200'er sayfa, PDF / Excel), form, belge görünümü. Kalem satırı sade yazılır: stoktan öneri (barkod + Enter, Tab), serbest satır, miktar, birim, fiyat, iskonto, KDV. Çalışan fatura formu ORTAKLAŞTIRILMAZ, ona dokunulmaz.
 3. **Alıcı**: "Cariden Seç" ya da elle Firma / Ad Soyad, Yetkili, Telefon, E-Posta, Adres, İl, İlçe, Vergi Dairesi, Vergi No. Yalnız ad zorunlu.
 3b. **Teklifsiz sipariş** (S-258-52 = A): Siparişler'de "+ Yeni Sipariş"; aynı form, üstte cari seçimi (fatura formundaki gibi, zorunlu; elle alıcı alanları görünmez), tarih adı "Sipariş Tarihi", geçerlilik yok, "Kaydet". "+ Yeni" menüsüne ve Hızlı Arama'ya yalnız "Yeni Teklif" konur.
@@ -24,7 +24,7 @@ Ad: `teklif-ekran` · Dal: `ajan-258-teklif-ekran` · Taban: teklif-sunucu ajan�
 Dokunmadan Kaydet: teklif ve sipariş pencereleri için yeni adım ve `test/duzenleme-pencereleri.test.mjs` satırı. Ayrıca yazim-duzeni, insight, banka-210-arayuz, asset-version, senaryo-211 (gezintiye yeni pencere eklenir, elle koşulur), senaryo-215, senaryo-ana-ekran-256 yeşil.
 
 ## YANITLAR (ana oturum doldurdu)
-- S-258-47 = A (öneri) · Teklifler nerede açılsın?: Fatura penceresinin üstünde: Faturalar · Teklifler · Siparişler. + Yeni menüsünde de Teklif olur.
+- S-258-47 = C (önce A idi; kullanıcı 31.12.2026 11.23'te değiştirdi, AYNEN: "teklif modülü için sol menüde bir ikon olacaksa, banka ikonunun altına koyalım" · "fatura penceresinin üstünden de yapılabilsin. orda da kalsın buton") · Teklifler nerede açılsın?: Fatura penceresinin üstünde Faturalar · Teklifler · Siparişler KALIR, + Yeni menüsünde de Teklif olur; ayrıca sol menüde Banka simgesinin hemen altında Teklif simgesi (ana oturum yaptı, d70c4c4f9).
 - S-258-52 = A (öneri; AYNEN "a şıkkı") · Teklif yazmadan sipariş: Siparişler'de "+ Yeni Sipariş" de olsun, aynı form, cari baştan seçilir.
 - S-258-46 = A (öneri) · Siparişteki mal stokta nasıl görünsün?: Ürünün yanında "Elde 10 · Siparişte 8 · Kalır 2" yazsın; satış durmaz.
 

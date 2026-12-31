@@ -4,7 +4,7 @@ Ad: `teklif-devir` · Dal: `ajan-258-teklif-devir` · Taban: teklif-fatura, DEV�
 
 ## İş
 1. **Devir**: bütün teklif ve siparişler kendi numarasıyla iki dosyada da durur. 100 sandalyenin 60'ı Aralık'ta faturalandıysa yeni yılda kalan 40 (arşivden okunur). 31 Aralık / 1 Ocak sınırı, ikinci devir (iki arşiv), Aralık'ta tamamı faturalanan sipariş (Tamamlandı kalır), Aralık'ta kapatılan sipariş.
-2. **Devri Yenile oturumu**: teklif / sipariş yazılmaz, siparişten fatura kesilmez; ileti nedeni ve yolu yazar. Oturumda Aralık faturası iptal edilirse ya da miktarı değişirse, uygulanınca yeni yılda kalan ona uyar. **Devri Geri Al**: sipariş ve bağ devirden önceki hâlinde.
+2. **Devri Yenile oturumu**: teklif / sipariş yazılmaz (hiçbir değişiklik: düzenleme, silme, geri yükleme, kabul, ret, Kalanı Kapat, Yeniden Aç dahil), siparişten fatura ve taslak yazılmaz, siparişli taslak faturaya çevrilmez; ileti nedeni ve yolu yazar. Oturumda Aralık faturası iptal edilirse ya da miktarı değişirse, uygulanınca yeni yılda kalan ona uyar. **Devri Geri Al**: sipariş ve bağ devirden önceki hâlinde.
 3. **Arşiv yok ya da bozuk**: kalan "hesaplanamıyor", dönüşüm durur, liste açılır; arşiv yerine konunca kendiliğinden düzelir.
 4. **Güncelleme ve yedek**: v2.5.7'nin ve bir önceki iki sürümün gerçek koduyla üretilmiş dosya açılır (eski arşivlerde sütun yok → 0 sayılır); 2.5.7 ile devredilmiş dosya; yedekten geri yükleme; Şirket Verisini Sıfırla sonrası iki tablo boş, numara 1'den.
 5. Numara: yeni yılda `TKF2027000001`; eski yılın belgesi numarasını korur; silinen numara yeniden verilmez.
