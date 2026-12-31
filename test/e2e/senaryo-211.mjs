@@ -15,11 +15,11 @@ import fs, { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { chromium } from "playwright";
 import { createApp } from "../../server/app.mjs";
 import { okulServisiXlsx } from "../fixtures/okul-servisi-ornek.mjs";
 import { escClose } from "./esc-kapat.mjs";
 import { kullaniciMenusunuAc } from "./ana-ekran-yardimci.mjs";
-import { ayrilirkenKesildi, dosyadanSonraYenile, tarayiciAc } from "./tarayici.mjs";
 
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "artifacts", "senaryo-211");
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -31,7 +31,7 @@ writeFileSync(excel, okulServisiXlsx());
 const app = createApp({ dataDir: path.join(root, "data"), backupDir: path.join(root, "backups"), logLevel: "warn", scheduleBackups: false, env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false, machineId: "a1b2c3d4e5f60718293a4b5c6d7e8f93" } });
 const { port } = await app.listen(0, "127.0.0.1");
 const BASE = `http://127.0.0.1:${port}`;
-const browser = await tarayiciAc();
+const browser = await chromium.launch();
 const errors = [];
 const newPage = async () => {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: "tr-TR", acceptDownloads: true });
@@ -78,7 +78,7 @@ const newPage = async () => {
   page.on("pageerror", error => errors.push(`pageerror ${error.message}`));
   page.on("console", message => {
     if (message.type() === "log" && message.text().startsWith("[s211-zorla]")) console.log(message.text());
-    if (message.type() === "error" && !ayrilirkenKesildi(message.text()) && !/api\/auth\/me|Failed to load resource/.test(`${message.location().url} ${message.text()}`)) errors.push(`${message.text()} @ ${message.location().url}`);
+    if (message.type() === "error" && !/api\/auth\/me|Failed to load resource/.test(`${message.location().url} ${message.text()}`)) errors.push(`${message.text()} @ ${message.location().url}`);
   });
   return page;
 };
@@ -175,7 +175,7 @@ try {
     await admin.waitForSelector(".hof-analysis-result:not([hidden])", { timeout: 20000 });
     await admin.click(".hof-analysis-result [data-apply]");
     await admin.waitForTimeout(1200);
-    await dosyadanSonraYenile(admin);
+    await admin.reload();
     await admin.waitForSelector(".dynamic-table tbody tr", { timeout: 20000 });
     ok((await admin.$$eval(".dynamic-table tbody tr", rows => rows.length)) === 6, "6 öğrenci kaydı tabloda");
     await auditLabels(admin, "ana ekran");
@@ -190,7 +190,7 @@ try {
     const place = await admin.evaluate(() => {
       const box = selector => document.querySelector(selector)?.getBoundingClientRect();
       const settings = box("#hof-side-settings");
-      return { settings: Boolean(settings), aboveUser: settings && settings.height > 0 && settings.bottom <= box("#hof-sidecard .hof-user").top, belowMenu: settings && settings.top >= Math.max(...[...document.querySelectorAll("#hof-sidecard .hof-side-item")].map(node => node.getBoundingClientRect().bottom)) - 0.5, oldHidden: [...document.querySelectorAll(".sidebar .nav-item")].every(node => getComputedStyle(node).display === "none"), oldVisible: [...document.querySelectorAll(".sidebar .nav-item")].filter(node => getComputedStyle(node).display !== "none").map(node => node.textContent.trim()).join(", "), text: document.querySelector("#hof-side-settings")?.textContent.trim(),
+      return { settings: Boolean(settings), aboveUser: settings && settings.height > 0 && settings.bottom <= box("#hof-sidecard .hof-user").top, belowMenu: settings && settings.top >= Math.max(...[...document.querySelectorAll("#hof-sidecard .hof-side-item")].map(node => node.getBoundingClientRect().bottom)), oldHidden: [...document.querySelectorAll(".sidebar .nav-item")].every(node => getComputedStyle(node).display === "none"), oldVisible: [...document.querySelectorAll(".sidebar .nav-item")].filter(node => getComputedStyle(node).display !== "none").map(node => node.textContent.trim()).join(", "), text: document.querySelector("#hof-side-settings")?.textContent.trim(),
         // Tanılama (başarısızlıkta iletiye yazılır): zaman, bizim düğmemizin durumu, kenar çubuğundaki bütün düğmeler.
         diag: {
           t: Math.round(performance.now()),
