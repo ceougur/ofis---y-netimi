@@ -319,6 +319,42 @@ export function recoverDevirPrices(store, archives, at) {
   return true;
 }
 
+const lastImportAt = store => store.get("SELECT MAX(created_at) AS at FROM audit_events WHERE entity_id = 'import' AND type = 'stock.imported' AND json_extract(payload_json, '$.updated') > 0")?.at || "";
+/**
+ * 2.5.8 (S-258-14 = A, ET-64): 2.5.7'den önce iptal edilen / silinen / düzeltilen yanlış alışın fiyatını hâlâ taşıyan kartlar. Yalnız okur; fiyatı yönetici onaylar (routes/stock.mjs price-review).
+ * Devredilmiş dosyada belge son arşivdedir; arşiv okunamazsa doğru fiyat bilinmez, liste boştur. Yanlış alıştan SONRA Excel yüklendiyse ürün atlanır: karttakiyle aynı gelen fiyat izde yazmaz, kartı
+ * Excel de onaylamış olabilir. Dönüş: [{ id, name, card, price, opening }] (opening: yeni yılın açılışı da yanlış fiyatla yazılmış).
+ */
+export function staleCardPrices(store, archives = []) {
+  const context = contextOf(store);
+  const { K } = context.cut;
+  const fallen = fallenOf(store);
+  let imported = lastImportAt(store);
+  let archive = null;
+  if (K) {
+    const file = archives.find(entry => entry.cutoff === K)?.file;
+    archive = file ? withArchiveDb(file, db => {
+      const known = devirPricesOf(db).K === K; // 2.5.7 ve sonrasının devri doğru fiyatı yeni yıla da yazmıştır
+      return { fallen: fallenOf(db), imported: lastImportAt(db), prices: known ? null : Object.fromEntries(correctedPricesAt(db, K)) };
+    }) : null;
+    if (!archive) return [];
+    for (const [itemId, rows] of archive.fallen) fallen.set(itemId, [...(fallen.get(itemId) || []), ...rows]);
+    if (archive.imported > imported) imported = archive.imported;
+    if (archive.prices) context.cut = { ...context.cut, prices: { ...archive.prices, ...context.cut.prices } };
+  }
+  const out = [];
+  for (const [id, rows] of fallen) {
+    const item = store.get("SELECT name, unit_price AS card FROM stock_items WHERE id = ? AND deleted_at IS NULL", id);
+    const same = item ? rows.filter(row => samePrice(row.price, item.card)) : [];
+    if (!same.length || same.some(row => row.at < imported)) continue;
+    const written = writtenPrice(store, id, context, { fallen: rows });
+    if (!written || samePrice(written.price, item.card)) continue;
+    const opening = Boolean(archive?.prices) && Boolean(store.get("SELECT 1 AS found FROM stock_moves WHERE item_id = ? AND devir_run <> '' AND ABS(unit_price - ?) < 0.00005", id, item.card));
+    out.push({ id, name: item.name, card: price4(item.card), price: written.price, opening });
+  }
+  return out.sort((a, b) => a.name.localeCompare(b.name, "tr"));
+}
+
 // K gününden sonraki ilk an (yerel gece yarısı), izlerin saat biçiminde.
 function dayAfterOf(K) {
   const day = new Date(`${K}T00:00:00`);

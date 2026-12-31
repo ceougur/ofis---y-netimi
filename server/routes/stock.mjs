@@ -23,7 +23,7 @@ import { VAT_RATES } from "../lib/invoice-math.mjs";
 import { systemClock } from "../lib/clock.mjs";
 import { IMPORT_SCOPES, createImportRequests } from "../lib/import-request.mjs";
 import { assertRowVersion, rowVersion, sameFields } from "../lib/row-version.mjs";
-import { importConfirms, invoicePricesOf, lastTraceAt, refreshCardPrices, restoreCardPrice, samePrice } from "../lib/stock-price.mjs";
+import { importConfirms, invoicePricesOf, lastTraceAt, refreshCardPrices, restoreCardPrice, samePrice, staleCardPrices } from "../lib/stock-price.mjs";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const validDate = value => DATE.test(value) && !Number.isNaN(new Date(value).getTime());
@@ -39,7 +39,7 @@ const qtyText = value => qtyFormat.format(Number(value) || 0);
 const afterText = (qty, unit) => `Kayıttan sonra stok: ${qtyText(qty)} ${unit} olacak.`;
 const collator = new Intl.Collator("tr", { numeric: true, sensitivity: "base" });
 
-export function registerStockRoutes(router, { store, bank, auth, audit, events, trash, cash = null, period = null, accounts = () => null, plans = () => null, bankModule = () => null, now: clock = systemClock }) {
+export function registerStockRoutes(router, { store, bank, auth, audit, events, trash, cash = null, period = null, accounts = () => null, plans = () => null, bankModule = () => null, archives = () => [], canAsk = () => true, now: clock = systemClock }) {
   // İş saati (v2.1.0): context.now (config.now).
   const now = () => clock().toISOString();
   const today = () => isoDay(clock());
@@ -198,6 +198,47 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
     ok(res, { show, day });
   });
 
+  // 2.5.8 (ET-64): eski sürümde iptal edilen yanlış alışın fiyatını taşıyan kartlar yöneticiye bir kez sorulur (lib/stock-price.mjs staleCardPrices). "Böyle Kalsın" denen kart, fiyatı
+  // değişmedikçe yeniden sorulmaz. Arşivde, düzeltme oturumunda ve salt okunur açılan şirkette sorulmaz.
+  const PRICE_KEPT_KEY = "stock.priceKept";
+  const keptPrices = () => parseJson(store.setting(PRICE_KEPT_KEY, ""), {});
+  const priceReview = () => {
+    if (!canAsk()) return [];
+    const kept = keptPrices();
+    return staleCardPrices(store, archives()).filter(item => !(item.id in kept && samePrice(kept[item.id], item.card)));
+  };
+  router.get("/api/workspace/stock/price-review", async ({ req, res }) => {
+    auth.requirePermission(req, "system.manage");
+    ok(res, { items: priceReview() });
+  });
+  // Gövde: { items: [{ id, card, price, fix }] } — ekranda gösterilen iki fiyat ve karar. Arada kartı değişen ürüne dokunulmaz (skipped).
+  router.post("/api/workspace/stock/price-review", async ({ req, res }) => {
+    const user = auth.requirePermission(req, "system.manage");
+    const { items } = (await readJson(req)) || {};
+    if (!Array.isArray(items) || !items.length) throw new HttpError(400, "Kararı kaydedilecek ürün yok. Pencereyi kapatıp yeniden açın.");
+    const result = store.tx(() => {
+      const open = new Map(priceReview().map(item => [item.id, item]));
+      const kept = keptPrices();
+      const out = { fixed: [], kept: 0, skipped: 0 };
+      for (const { id, card, price, fix } of items) {
+        const item = open.get(text(id));
+        if (!item || !samePrice(item.card, card) || !samePrice(item.price, price)) out.skipped += 1;
+        else if (fix === true) {
+          const previous = itemRow(item.id);
+          updateItem(user, previous, itemInput({ ...previous, unitPrice: item.price }, previous));
+          out.fixed.push(item.id);
+        } else {
+          kept[item.id] = item.card;
+          out.kept += 1;
+        }
+      }
+      if (out.kept) store.setSetting(PRICE_KEPT_KEY, JSON.stringify(kept), user.id);
+      return out;
+    });
+    for (const itemId of result.fixed) changed(user, { itemId });
+    ok(res, { fixed: result.fixed.length, kept: result.kept, skipped: result.skipped });
+  });
+
   // ---------- Ürün kartı ----------
   const itemInput = (body, previous = null) => {
     const name = limited(body.name, 160, "Ürün adı");
@@ -323,6 +364,10 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
   // sessizce geri yazıyordu (B Satış Fiyatı'nı 15 → 20 yaptı, yalnız notu değiştiren A'nın formu 15'i yazdı; arada girilen alımın 12'lik fiyatı 10'a döndü). Gövdede
   // updatedAt yoksa (eski istemci) denetim yok.
   const ITEM_STALE = { code: "stock-item-stale", message: "Bu stok kartı siz açtıktan sonra başka biri tarafından değiştirildi; değişikliğiniz kaydedilmedi. Kartı yenileyip yeniden deneyin." };
+  function updateItem(user, previous, input) {
+    store.run("UPDATE stock_items SET kind = ?, code = ?, name = ?, unit = ?, category = ?, min_qty = ?, unit_price = ?, sale_price = ?, vat_rate = ?, note = ?, updated_by = ?, updated_at = ? WHERE id = ?", input.kind, input.code, input.name, input.unit, input.category, input.minQty, input.unitPrice, input.salePrice, input.vatRate ?? null, input.note, user.id, now(), previous.id);
+    audit(user, "stock.item.updated", previous.id, { previous: { name: previous.name, minQty: previous.minQty, unitPrice: previous.unitPrice }, ...input });
+  }
   router.put("/api/workspace/stock/:id", async ({ req, res, params }) => {
     const user = auth.requirePermission(req, "stock.manage");
     const opened = itemRow(params.id);
@@ -341,8 +386,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
       wrote = true;
       if (store.get("SELECT 1 AS found FROM stock_items WHERE deleted_at IS NULL AND name = ? COLLATE NOCASE AND unit = ? COLLATE NOCASE AND id <> ?", input.name, input.unit, previous.id)) throw new HttpError(409, `“${input.name}” (${input.unit}) adlı başka bir ürün var.`);
       if (String(input.code).toLocaleLowerCase("tr-TR") !== String(previous.code || "").toLocaleLowerCase("tr-TR")) assertCodeFree(input.code, previous.id);
-      store.run("UPDATE stock_items SET kind = ?, code = ?, name = ?, unit = ?, category = ?, min_qty = ?, unit_price = ?, sale_price = ?, vat_rate = ?, note = ?, updated_by = ?, updated_at = ? WHERE id = ?", input.kind, input.code, input.name, input.unit, input.category, input.minQty, input.unitPrice, input.salePrice, input.vatRate ?? null, input.note, user.id, now(), previous.id);
-      audit(user, "stock.item.updated", previous.id, { previous: { name: previous.name, minQty: previous.minQty, unitPrice: previous.unitPrice }, ...input });
+      updateItem(user, previous, input);
       return detail(previous.id, user);
     });
     if (wrote) changed(user, { itemId: opened.id });

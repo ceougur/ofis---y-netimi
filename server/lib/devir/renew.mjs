@@ -18,7 +18,8 @@ import { kalemKunyesi } from "./open-items.mjs";
 import { doubtfulState } from "../bank/doubtful.mjs";
 import { createObligationInput } from "../obligation-input.mjs";
 import { buildObligations } from "../obligation-queue.mjs";
-import { DEVIR_PRICES_KEY, cutBasesOf, devirPricesOf, lastTraceAt, newYearPrices, refreshCardPrices, samePrice, writeDevirPrices } from "../stock-price.mjs";
+import { withArchiveDb } from "./archive-invoices.mjs";
+import { DEVIR_PRICES_KEY, correctedPricesAt, cutBasesOf, devirPricesOf, lastTraceAt, newYearPrices, refreshCardPrices, samePrice, writeDevirPrices } from "../stock-price.mjs";
 
 export const RENEW_JOURNAL = "devri-yenile.json";
 export const DEVIR_SOURCE_FILE = "devir-kaynagi.sqlite";
@@ -357,7 +358,11 @@ function carrySessionPrices(store, K, at) {
   writeDevirPrices(store, K, prices, at, { late });
   // Oturumda düşen ya da düzeltilen Aralık belgesinin (geç belge dahil) fiyatını taşıyan kart: oturumun kartı değişmediyse aşağıdaki aktarım ürüne uğramaz.
   const fallen = Object.entries(before.K === K ? before.late : {}).filter(([id, row]) => late[id]?.price !== row.price).map(([itemId, row]) => ({ itemId, id: "", at: row.at, price: row.price }));
-  for (const [itemId, price] of cutBasesOf(store, ids)) if (!samePrice(price, old.get(itemId))) fallen.push({ itemId, id: "", at: "", price: old.get(itemId) });
+  // Fiyatı oturumdan ÖNCE de düzelmiş ürünün (2.5.7'den önceki devir) kartına dokunulmaz: o fiyat yöneticiye sorulur (stock-price.mjs staleCardPrices).
+  const source = store.all("PRAGMA database_list").find(row => row.name === "b").file;
+  const earlier = (ids.length && withArchiveDb(source, db => correctedPricesAt(db, K))) || new Map();
+  const asked = id => session[id] === undefined && earlier.has(id) && samePrice(earlier.get(id), prices[id]);
+  for (const [itemId, price] of cutBasesOf(store, ids)) if (!samePrice(price, old.get(itemId)) && !asked(itemId)) fallen.push({ itemId, id: "", at: "", price: old.get(itemId) });
   if (fallen.length) refreshCardPrices(store, fallen, lastTraceAt(store) || at);
 }
 
