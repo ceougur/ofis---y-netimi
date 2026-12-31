@@ -1116,8 +1116,8 @@ def denetle(senaryo, cikti):
         for ad, v in b.get("fatura", {}).items():
             f = d["faturalar"].get(ad, {})
             for k, x in v.items():
-                if k == "durum":
-                    esit("%s %s durum" % (yer, ad), x, f.get("durum"))
+                if k in ("durum", "siparis"):
+                    esit("%s %s %s" % (yer, ad, k), x, f.get(k))
                 elif k in ("tutarlar", "kalanlar", "vadeler"):
                     alan = {"tutarlar": "tutar", "kalanlar": "kalan", "vadeler": "vade"}[k]
                     cevir = (lambda q: q) if k == "vadeler" else _sayi

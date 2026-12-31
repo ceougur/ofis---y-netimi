@@ -17,6 +17,6 @@
   {"olay": "borc", "bugun": "2026-10-15", "ad": "B6", "cari": "M3", "tarih": "2026-10-01", "vade": "2026-12-01", "tutar": "300.00"},
   {"olay": "borc", "bugun": "2026-10-15", "ad": "B7", "cari": "M3", "tarih": "2026-10-01", "vade": "2026-11-01", "tutar": "400.00", "bekle": {"borc": {"B6": "200", "B7": "0"}, "cari": {"M3": "200"}, "avans": {"M3": "0"}}},
   {"olay": "tahsilat_degistir", "bugun": "2026-10-15", "tahsilat": "P4", "tutar": "450.00", "bekle": {"borc": {"B6": "250", "B7": "0"}, "cari": {"M3": "250"}}},
-  {"olay": "tahsilat_degistir", "bugun": "2026-10-15", "tahsilat": "P4", "tarih": "2026-09-30", "bekle": {"borc": {"B6": "250", "B7": "0"}}},
+  {"olay": "tahsilat_degistir", "bugun": "2026-10-15", "tahsilat": "P4", "tarih": "2026-09-30", "bekle": {"borc": {"B6": "0", "B7": "250"}}},
   {"olay": "borc_sil", "bugun": "2026-10-15", "borc": "B7", "bekle": {"borc": {"B6": "0"}, "avans": {"M3": "150"}, "cari": {"M3": "-150"}}}
  ]}

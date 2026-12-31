@@ -9,6 +9,8 @@
   {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "D2", "tur": "taslak", "siparis": "S1", "tarih": "2026-10-02", "satirlar": [{"satir": "1", "miktar": "10.001"}], "toplam": "1200.12", "bekle": {"sonuc": "red", "neden": "fazla_onayi"}},
   {"olay": "fatura_yaz", "bugun": "2026-10-02", "ad": "D2", "tur": "taslak", "siparis": "S1", "tarih": "2026-10-02", "satirlar": [{"satir": "1", "miktar": "10"}], "toplam": "1200.00", "bekle": {"siparis": {"S1": {"1": ["100", "60", "40", "40"]}}}},
   {"olay": "fatura_yaz", "bugun": "2026-10-03", "ad": "F2", "siparis": "S1", "tarih": "2026-10-03", "satirlar": [{"satir": "1", "miktar": "40"}], "toplam": "4800.00", "bekle": {"siparis": {"S1": {"durum": "Tamamlandı", "1": ["100", "100", "40", "0"]}}, "cari": {"M1": "12000"}}},
+  {"olay": "taslagi_kaydet", "bugun": "2026-10-03", "fatura": "D1", "bekle": {"sonuc": "red", "neden": ["fazla_onayi", "numara_tarih_sirasi"]}},
+  {"olay": "fatura_duzenle", "bugun": "2026-10-03", "fatura": "D1", "tarih": "2026-10-03", "onay": true},
   {"olay": "taslagi_kaydet", "bugun": "2026-10-03", "fatura": "D1", "bekle": {"sonuc": "red", "neden": "fazla_onayi"}},
   {"olay": "taslagi_kaydet", "bugun": "2026-10-03", "fatura": "D1", "onay": true, "bekle": {"siparis": {"S1": {"1": ["100", "130", "10", "0"]}}, "cari": {"M1": "15600"}, "fatura": {"D1": {"durum": "Fatura"}}}},
   {"olay": "fatura_sil", "bugun": "2026-10-04", "fatura": "D2", "bekle": {"siparis": {"S1": {"1": ["100", "130", "0", "0"]}}}}

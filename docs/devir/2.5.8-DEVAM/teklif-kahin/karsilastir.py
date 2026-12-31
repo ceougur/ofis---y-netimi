@@ -243,8 +243,8 @@ def elle(b, d, neden):
                 yield ("fatura", k, alan), [float(x) for x in w], [None if x is None else float(x) for x in q]
             elif alan == "vadeler":
                 yield ("fatura", k, alan), w, [x["vade"] for x in t]
-            elif alan == "durum":
-                yield ("fatura", k, alan), w, f["durum"]
+            elif alan in ("durum", "siparis"):
+                yield ("fatura", k, alan), w or "-", f[alan] or "-"
             else:
                 yield ("fatura", k, alan), float(w), None if f.get(alan) is None else float(f[alan])
     if "neden" in b:
