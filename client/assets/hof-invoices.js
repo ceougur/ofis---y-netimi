@@ -2991,7 +2991,7 @@
     // v2.0.23: taksitli fatura kendi taksit kartıyla kapanır; mahsup edilmez (sunucu da reddeder).
     const canOffset = doc.canManage && doc.open > 0.004 && !doc.planId;
     // Düğme yoksa "Mahsup Et" denmez: Mevcut Borç kartının içindeki faturanın açığı karttadır, taksitlerinden kapanır.
-    const hint = doc.planId ? " Taksitli fatura kendi taksit kartıyla kapanır; tahsilat taksit kartından girilir." : !canOffset ? (doc.inPlan > 0.004 ? " Bu fatura taksit kartının içinde; kartın taksitlerinden kapanır." : "") : sideOf(doc.kind) === "sale" ? " Aynı cariye kesilen alış faturası ve Alacak Yaz satırı kendiliğinden ödeme sayılmaz; karşılıklı kapama için Mahsup Et." : " Aynı cariye kesilen satış faturası ve Borç Yaz satırı kendiliğinden ödeme sayılmaz; karşılıklı kapama için Mahsup Et.";
+    const hint = doc.planId ? " Taksitli fatura kendi taksit kartıyla kapanır; tahsilat taksit kartından girilir." : !canOffset ? (doc.inPlan > 0.004 || doc.inCard ? " Bu fatura taksit kartının içinde; kartın taksitlerinden kapanır." : "") : sideOf(doc.kind) === "sale" ? " Aynı cariye kesilen alış faturası ve Alacak Yaz satırı kendiliğinden ödeme sayılmaz; karşılıklı kapama için Mahsup Et." : " Aynı cariye kesilen satış faturası ve Borç Yaz satırı kendiliğinden ödeme sayılmaz; karşılıklı kapama için Mahsup Et.";
     // 2.5.1 KİLİT PAKETİ TUR 2 — BM (d) (karar 28 = A "program bunu kayıtta yazar"): bu faturaya bağlı olup fatura kilitli dönemde kapandığı için faturaya yazılamayan tutar (sunucu lockCuts).
     // 2.5.3 G1 — madde 7 (B 179): faturanın yalnız kart dışı kısmı kapanmışsa (sunucu lockCutRest) cümle bunu söyler.
     const lockCutHtml = (doc.lockCuts || []).map(cut => `<p class="hof-muted" data-lock-cut>${esc(HOF.formatDate(cut.date))} tarihli ${esc(cut.label || "ödeme")} ${esc(money(cut.amount))} bu faturaya bağlıydı; ${doc.lockCutRest === true ? "faturanın kart dışı kısmı" : "fatura"} kilitli dönemde kapandığı için bu tutar vadesi en önce gelen açık borca gitti.</p>`).join("");
@@ -3017,10 +3017,10 @@
   }
   // 31f U13: kısmen ödenmiş belgede büyük rakam KALAN (QuickBooks/Xero "Balance Due"); belgenin toplamı altında küçük yazılır. Tutarlar sunucudan, hesap değişmez.
   // S230 = A: Mevcut Borç kartının aldığı kısım (inPlan) da kısmi gösterimdir — büyük rakam Kalan, altında "taksit kartında".
-  const isPartial = doc => doc.status === "issued" && !isReturn(doc.kind) && doc.open > 0.004 && (doc.paid > 0.004 || doc.inPlan > 0.004 || doc.noted > 0.004);
+  const isPartial = doc => doc.status === "issued" && !isReturn(doc.kind) && doc.open > 0.004 && (doc.paid > 0.004 || doc.inPlan > 0.004 || doc.inCard || doc.noted > 0.004);
   function headAmountHtml(doc) {
     const cur = doc.currency;
-    if (isPartial(doc)) return `<span>Kalan</span><strong>${esc(money(doc.open))}</strong><small class="hof-inv-head-rest">${esc(totalLabel(doc))} ${esc(curMoney(doc.payableTotal, cur))}${cur !== "TRY" ? ` (${esc(money(doc.tryPayable))})` : ""}${doc.paid > 0.004 ? ` · ödenen ${esc(money(doc.paid))}` : ""}${doc.noted > 0.004 ? ` · Alacak Yaz ile kapanan ${esc(money(doc.noted))}` : ""}${doc.inPlan > 0.004 ? ` · taksit kartında ${esc(money(doc.inPlan))}` : ""}</small>`;
+    if (isPartial(doc)) return `<span>Kalan</span><strong>${esc(money(doc.open))}</strong><small class="hof-inv-head-rest">${esc(totalLabel(doc))} ${esc(curMoney(doc.payableTotal, cur))}${cur !== "TRY" ? ` (${esc(money(doc.tryPayable))})` : ""}${doc.paid > 0.004 ? ` · ödenen ${esc(money(doc.paid))}` : ""}${doc.noted > 0.004 ? ` · Alacak Yaz ile kapanan ${esc(money(doc.noted))}` : ""}${doc.inPlan > 0.004 || doc.inCard ? ` · ${doc.inCard ? "bir kısmı taksit kartında" : `taksit kartında ${esc(money(doc.inPlan))}`}` : ""}</small>`;
     return `<span>${esc(headAmountLabel(doc))}</span><strong>${esc(curMoney(doc.payableTotal, cur))}</strong>${cur !== "TRY" ? `<small>${esc(money(doc.tryPayable))}</small>` : ""}`;
   }
   function renderCard() {
@@ -3050,7 +3050,7 @@
     const payments = [
       ...(doc.payments || []).map(item => `<li>${esc(HOF.formatDate(item.date))} · ${item.kind === "in" ? "Tahsilat" : "Ödeme"} (${esc(item.methodLabel)}) <b>${esc(money(item.amount))}</b></li>`),
       ...(doc.cheques || []).map(item => `<li>${item.endorsed ? "Ciro Edilen " : ""}${esc(item.instrumentLabel)}${item.serialNo ? ` No ${esc(item.serialNo)}` : ""} · vade ${esc(HOF.formatDate(item.dueDate))} · <b>${esc(money(item.amount))}</b> · ${esc(item.statusLabel)} ${HOF.can("cheques.view") ? `<a href="#" data-open-cheque="${esc(item.id)}">Evrak Kartı</a>` : ""}</li>`),
-      doc.plan ? `<li>Taksit Kartı: <a href="#" data-open-plan="${esc(doc.plan.id)}">${esc(doc.plan.name)}</a> · ${esc(money(doc.plan.total))}</li>` : "",
+      doc.plan?.id ? `<li>Taksit Kartı: <a href="#" data-open-plan="${esc(doc.plan.id)}">${esc(doc.plan.name)}</a> · ${esc(money(doc.plan.total))}</li>` : "",
       // S230 = A: Mevcut Borç kartının bu faturadan aldığı (henüz ödenmemiş) kısım — faturada açık görünmez, kartın taksitlerinden tahsil edilir.
       ...(doc.inPlans || []).map(item => `<li data-in-plan="${esc(item.planId)}">Taksit Kartında: <a href="#" data-open-plan="${esc(item.planId)}">${esc(item.name)}</a> · <b>${esc(money(item.amount))}</b></li>`),
     ]
@@ -3171,7 +3171,7 @@
   // Kartın "+ Tahsilat Ekle" / "+ Ödeme Yap" düğmesi (ve Tahsilat Takvimi / zilden payDoc) ancak kaydedilmiş, açığı olan, iade olmayan faturada ve yetkiyle.
   const canPayDoc = doc => doc.status === "issued" && doc.open > 0.004 && !isReturn(doc.kind) && HOF.can(sideOf(doc.kind) === "sale" ? "accounts.collect" : "accounts.manage");
   // S230 = A: Mevcut Borç kartının aldığı kısım formda önerilmez; kartın taksitlerinden tahsil edilir (sınır ve kapama değişmez).
-  const planNote = doc => (doc.inPlan > 0.004 ? ` Taksit kartındaki ${money(doc.inPlan)} kartın taksitlerinden tahsil edilir.` : "");
+  const planNote = doc => (doc.inPlan > 0.004 || doc.inCard ? ` Taksit kartındaki ${doc.inCard ? "kısım" : money(doc.inPlan)} kartın taksitlerinden tahsil edilir.` : "");
   // 2.5.5 G1 (S-255-17 = A): kutu faturanın açığıyla dolar; müşterinin borcu daha azsa (Alacak Yaz, açık alış) tek cümle söyler. Tutarlar sunucudan (payHint).
   const payHintNote = doc => {
     const hint = doc.payHint;
@@ -3185,6 +3185,7 @@
     const sale = sideOf(doc.kind) === "sale";
     const requestId = HOF.requestId();
     if (doc.plan && sale && HOF.plans?.open) {
+      if (doc.plansHidden) return HOF.toast("Bu fatura taksitli. Tahsilatı cari kartından girin; vadesi en önce gelen borcu kapatır.", { type: "info" });
       modal?.close();
       return HOF.plans.open(doc.plan.id);
     }

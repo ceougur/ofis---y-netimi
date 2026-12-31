@@ -7,6 +7,7 @@ import { foldName, nameConflict, resolveUserByName } from "../lib/names.mjs";
 import { parseAmount, roundMoney } from "../lib/money.mjs";
 import { bankForm } from "../lib/bank/module-ref.mjs";
 import { posMetaOf } from "../lib/bank/pos.mjs";
+import { ownCaseRows } from "../lib/case-page.mjs";
 import { canUser } from "../lib/permissions.mjs";
 import { rowTitle } from "./trash.mjs";
 import { systemClock } from "../lib/clock.mjs";
@@ -405,12 +406,15 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
           )
           .map(({ finRef, ...entry }) => ({ ...entry, ...(entry.kind === "in" && entry.method === "card" && cardAccountIds().has(finRef) ? { cardRefund: true } : {}), type: "account-entry", accountId: linkedAccount.id, accountRefNo: linkedAccount.refNo || "", accountName: linkedAccount.name }))
       : [];
+    // Başka sayfada aynı Dosya No'lu kişiye yazılan not, telefon ve haciz burada görünmez; kime ait olduğu bilinmeyen satır "unsure" ile gelir (S-258-21). Eski kayıt tahsilatının
+    // sayfası hiç yazılmamıştır: satır kalır, Toplam Tahsilat değişmez.
+    const own = rows => ownCaseRows(store, { key, page: sourceNameOf(), rows });
     const items = [
       // 2.3.0 İz 5.6: not / telefon / haciz satırları düzeltilip silinebilir; düzeltme izi (updatedAt, updatedByName) tahsilattaki gibi.
-      ...list(`SELECT n.id, n.note AS text, n.created_at AS createdAt, n.updated_at AS updatedAt, COALESCE(u.display_name, '') AS actorName, COALESCE(e.display_name, '') AS updatedByName FROM notes n LEFT JOIN users u ON u.id = n.created_by LEFT JOIN users e ON e.id = n.updated_by WHERE n.case_key = ?`, "note"),
-      ...list(`SELECT p.id, p.phone, p.label, p.created_at AS createdAt, p.updated_at AS updatedAt, COALESCE(u.display_name, '') AS actorName, COALESCE(e.display_name, '') AS updatedByName FROM phones p LEFT JOIN users u ON u.id = p.created_by LEFT JOIN users e ON e.id = p.updated_by WHERE p.case_key = ?`, "phone"),
-      ...list(`SELECT p.id, p.amount, p.date, p.note, p.method, p.fin_ref AS finRef, p.created_by AS actorId, p.created_at AS createdAt, p.updated_at AS updatedAt, COALESCE(u.display_name, '') AS actorName, COALESCE(e.display_name, '') AS updatedByName FROM payments p LEFT JOIN users u ON u.id = p.created_by LEFT JOIN users e ON e.id = p.updated_by WHERE p.case_key = ?${paymentTrace("p.")}`, "payment"),
-      ...list(`SELECT l.id, l.title, l.placed_at AS placedAt, l.expires_at AS expiresAt, l.status, l.created_at AS createdAt, l.updated_at AS updatedAt, COALESCE(u.display_name, '') AS actorName, COALESCE(e.display_name, '') AS updatedByName FROM liens l LEFT JOIN users u ON u.id = l.created_by LEFT JOIN users e ON e.id = l.updated_by WHERE l.case_key = ?`, "lien"),
+      ...own(list(`SELECT n.id, n.note AS text, n.created_at AS createdAt, n.updated_at AS updatedAt, COALESCE(u.display_name, '') AS actorName, COALESCE(e.display_name, '') AS updatedByName FROM notes n LEFT JOIN users u ON u.id = n.created_by LEFT JOIN users e ON e.id = n.updated_by WHERE n.case_key = ?`, "note")),
+      ...own(list(`SELECT p.id, p.phone, p.label, p.created_at AS createdAt, p.updated_at AS updatedAt, COALESCE(u.display_name, '') AS actorName, COALESCE(e.display_name, '') AS updatedByName FROM phones p LEFT JOIN users u ON u.id = p.created_by LEFT JOIN users e ON e.id = p.updated_by WHERE p.case_key = ?`, "phone")),
+      ...own(list(`SELECT p.id, p.amount, p.date, p.note, p.method, p.fin_ref AS finRef, p.created_by AS actorId, p.created_at AS createdAt, p.updated_at AS updatedAt, COALESCE(u.display_name, '') AS actorName, COALESCE(e.display_name, '') AS updatedByName FROM payments p LEFT JOIN users u ON u.id = p.created_by LEFT JOIN users e ON e.id = p.updated_by WHERE p.case_key = ?${paymentTrace("p.")}`, "payment")),
+      ...own(list(`SELECT l.id, l.title, l.placed_at AS placedAt, l.expires_at AS expiresAt, l.status, l.created_at AS createdAt, l.updated_at AS updatedAt, COALESCE(u.display_name, '') AS actorName, COALESCE(e.display_name, '') AS updatedByName FROM liens l LEFT JOIN users u ON u.id = l.created_by LEFT JOIN users e ON e.id = l.updated_by WHERE l.case_key = ?`, "lien")),
       // Dosya geçmişindeki görevler de görev yetkisine uyar (personel yalnızca kendi görevlerini görür). Başka sayfada aynı Dosya No'lu kişiye verilen görev burada görünmez.
       ...visibleTasks(user, list(`SELECT t.id, t.title, COALESCE(a.display_name, t.assignee) AS assignee, t.assignee_id AS assigneeId, t.due_date AS dueDate, t.priority, t.status, t.created_by AS actorId, t.created_at AS createdAt, COALESCE(u.display_name, '') AS actorName FROM tasks t LEFT JOIN users u ON u.id = t.created_by LEFT JOIN users a ON a.id = t.assignee_id WHERE t.case_key = ? AND t.case_source IN ('', ?)`, "task", sourceNameOf())),
       // Kayda bağlı taksit kartlarının tahsilat ve ödemeleri (v2.0.6): karttan girilen tahsilat kişinin geçmişinde de görünür.
@@ -432,7 +436,7 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
     if (!note) throw new HttpError(400, "Not metni gerekli.");
     const itemId = newId("note");
     store.run("INSERT INTO notes (id, case_key, note, created_by, created_at) VALUES (?, ?, ?, ?, ?)", itemId, key, note, user.id, now());
-    audit(user, "case.note.created", itemId, { caseKey: key });
+    audit(user, "case.note.created", itemId, { caseKey: key, caseSource: sourceNameOf() });
     changed(user, "activity", { caseKey: key });
     ok(res, { id: itemId });
   });
@@ -445,7 +449,7 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
     if (phone.length < 7 || phone.length > 20) throw new HttpError(400, "Geçerli bir telefon numarası gerekli.");
     const itemId = newId("phone");
     store.run("INSERT INTO phones (id, case_key, phone, label, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?)", itemId, key, phone, limited(body.label, 60, "Etiket") || "Telefon", user.id, now());
-    audit(user, "case.phone.created", itemId, { caseKey: key });
+    audit(user, "case.phone.created", itemId, { caseKey: key, caseSource: sourceNameOf() });
     changed(user, "activity", { caseKey: key });
     ok(res, { id: itemId });
   });
@@ -576,7 +580,7 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
     expires.setFullYear(expires.getFullYear() + 1);
     const itemId = newId("lien");
     store.run("INSERT INTO liens (id, case_key, title, placed_at, expires_at, status, created_by, created_at) VALUES (?, ?, ?, ?, ?, 'active', ?, ?)", itemId, key, limited(body.title, 200, "Haciz başlığı") || "Haciz", placed.toISOString(), expires.toISOString(), user.id, now());
-    audit(user, "case.lien.created", itemId, { caseKey: key, expiresAt: expires.toISOString() });
+    audit(user, "case.lien.created", itemId, { caseKey: key, caseSource: sourceNameOf(), expiresAt: expires.toISOString() });
     changed(user, "activity", { caseKey: key });
     ok(res, { id: itemId, expiresAt: expires.toISOString() });
   });

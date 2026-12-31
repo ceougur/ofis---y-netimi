@@ -171,6 +171,8 @@ export function registerCompanyRoutes(router, { store, auth, audit, companies, a
     const target = store.get("SELECT id, role, display_name AS name FROM users WHERE id = ? AND deleted_at IS NULL", limited(params.userId, 120, "Kullanıcı"));
     if (!target) throw new HttpError(404, "Kullanıcı bulunamadı.");
     if (target.role === "admin") throw new HttpError(409, "Yönetici bütün şirketleri görür; yetkisi daraltılamaz.");
+    // S-258-20: boş liste kişiyi hiçbir şirkete sokmaz; listesiz (bozuk) istek boş liste sayılmaz.
+    if (!Array.isArray(body.companies)) throw new HttpError(400, "Şirket listesi okunamadı; sayfayı yenileyip yeniden deneyin.");
     const ids = companies.setAccess(admin, target.id, body.companies);
     audit(admin, "company.access", target.id, { user: target.name, companies: ids });
     // 2.4.4 (iş listesi 29 ek): kişinin açık pencereleri şirket menüsünü yeniler (ortak olay; bütün şirket kanallarına iletilir), erişimi

@@ -3703,6 +3703,15 @@ html.hof-no-haciz .filter-strip { display: none !important; }
   background: var(--do-surface-soft);
   outline: none;
 }
+.hof-company-report {
+  align-items: center;
+}
+.hof-company-report > span {
+  margin-right: auto;
+  padding: 0 2px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
 .hof-session-note {
   margin: 4px 8px 2px;
   color: var(--do-faint);

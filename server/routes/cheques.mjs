@@ -17,7 +17,7 @@ import { findHeaderRow, inferRolesByValues, sanitizeCell, validateRows } from ".
 import { matrixText, parseAmount, roundMoney } from "../lib/money.mjs";
 import { bankForm } from "../lib/bank/module-ref.mjs";
 import { BANK_ACTIONS, collectionsFingerprint, createChequeCollections } from "../lib/bank/collections.mjs";
-import { canUser } from "../lib/permissions.mjs";
+import { canUser, seesPlans } from "../lib/permissions.mjs";
 import { dayText, isoDay, parseDay } from "../lib/plans.mjs";
 import { createReportHeader } from "../lib/report-header.mjs";
 import { tablePdf, tl } from "../lib/report-pdf.mjs";
@@ -152,8 +152,10 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
       return [];
     }
   };
+  // planId kalır: kartı görmeyen de evrakı düzeltir, bağ kopmaz.
+  const forViewer = (row, user) => (seesPlans(user) ? row : { ...row, planName: "" });
   function detail(id, user) {
-    const cheque = shapeRow(chequeRow(id));
+    const cheque = shapeRow(forViewer(chequeRow(id), user));
     const history = eventsOf(cheque.id);
     const manage = canUser(user, "cheques.manage");
     // Tahsildeki evrak ciro edilmez (plan §3.14); Tahsil Edildi ve Karşılıksız kalır. Bankaya Tahsile Ver / Bankadan Geri Al ayrı listede
@@ -245,7 +247,8 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
     const needle = String(q || "").toLocaleLowerCase("tr-TR").trim();
     const out = [];
     const deposited = { count: 0, amount: 0 };
-    for (const raw of rows) {
+    for (const stored of rows) {
+      const raw = forViewer(stored, user);
       const own = raw.direction === "in" && raw.status === "portfolio" ? pending.get(raw.id) || null : null;
       if (own) {
         deposited.count += 1;
@@ -898,7 +901,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
     const query = listQuery(url.searchParams);
     const data = list(user, query);
     const money = value => new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value || 0);
-    const columns = ["Vade", "Yön", "Tür", "Seri No", "Banka / Şube", "Keşideci / Lehtar", "Cari", "Taksit Kartı", "Ciro Edilen", "Alış / Veriliş", "Durum", "Durum Tarihi", "Tutar", "Açıklama"];
+    const columns = ["Vade", "Yön", "Tür", "Seri No", "Banka / Şube", "Keşideci / Lehtar", "Cari", ...(seesPlans(user) ? ["Taksit Kartı"] : []), "Ciro Edilen", "Alış / Veriliş", "Durum", "Durum Tarihi", "Tutar", "Açıklama"];
     const rows = data.cheques.map(row => ({ Vade: dayText(row.dueDate), Yön: row.directionLabel, Tür: row.instrumentLabel, "Seri No": row.serialNo, "Banka / Şube": row.bank, "Keşideci / Lehtar": row.drawer, Cari: row.accountName, "Taksit Kartı": row.planName, "Ciro Edilen": row.endorseAccountName, "Alış / Veriliş": dayText(row.issueDate), Durum: row.statusLabel, "Durum Tarihi": dayText(row.statusDate), Tutar: money(row.amount), Açıklama: row.note }));
     const buffer = buildXlsx([{ name: "Çek-Senet", columns, rows }], { now: clock(), title: "Çek / Senet Portföyü" });
     audit(user, "cheque.exported", "xlsx", { count: rows.length });

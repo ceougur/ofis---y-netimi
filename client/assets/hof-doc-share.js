@@ -475,7 +475,7 @@
       if (dugme) kime.value = dugme.dataset.sharePhone;
     });
     HOF.api(`/api/workspace/cases/${encodeURIComponent(selected.key)}/activity`).then(
-      sonuc => !kapandi && numaralariYaz([...alanKaynaklari, ...sonuc.items.filter(item => item.type === "phone").map(item => ({ yazi: item.phone, ad: item.label || "" }))]),
+      sonuc => !kapandi && numaralariYaz([...alanKaynaklari, ...sonuc.items.filter(item => item.type === "phone").map(item => ({ yazi: item.phone, ad: [item.label, item.unsure ? "kime ait olduğu belli değil" : ""].filter(Boolean).join(" · ") }))]),
       () => null, // eklenen telefonlar okunamadı: kartın alanlarındakiler yeter
     );
 

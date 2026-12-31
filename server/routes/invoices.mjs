@@ -43,7 +43,7 @@ import { METHODS, METHODS_IN, METHODS_OUT, methodLabel, methodInput } from "../l
 import { bankForm, negativeConfirmed } from "../lib/bank/module-ref.mjs";
 import { posMetaOf } from "../lib/bank/pos.mjs";
 import { doubtfulState, ledgerBalanceMinor, writeOffBalanceGuard } from "../lib/bank/doubtful.mjs";
-import { canUser } from "../lib/permissions.mjs";
+import { canUser, seesPlans } from "../lib/permissions.mjs";
 import { assertRowVersion } from "../lib/row-version.mjs";
 import { createSecretBox } from "../lib/secret-box.mjs";
 import { addMonths, dayText, isoDay, unplannedCut } from "../lib/plans.mjs";
@@ -1420,7 +1420,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
           : existing.kind === "purchase" && !(doc.account?.id && doc.account.id !== existing.accountId)
             ? writeOffBalanceGuard(store, existing.accountId, { action: "edit", kind: "purchase" })
             : null;
-      const discounts = decrease > 0.005 ? plans()?.discountGuard?.(existing.accountId) : null;
+      const discounts = decrease > 0.005 ? plans()?.discountGuard?.(existing.accountId, user) : null;
       // BULGU-2 (§19.6): faturanın KENDİ kartı açık, tahsilatsız ve yeni ödeme planı kayıtlıyla aynıysa kart kaldırılıp yeniden kurulmaz (writeIssued karar verir).
       const keepPlan = ownPlanToKeep(existing);
       const oldCard = existing.planId ? store.get("SELECT ref_no AS refNo, name, note, phone, group_id AS groupId, subgroup_id AS subgroupId, case_key AS caseKey, case_source AS caseSource, case_title AS caseTitle FROM plans WHERE id = ? AND invoice_id = ? AND deleted_at IS NULL", existing.planId, existing.id) : null;
@@ -1602,7 +1602,25 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const chosen = parseJson(row.paymentJson, {}).endorse;
     return Array.isArray(chosen) && chosen.length && cheques()?.invoiceCheques ? cheques().invoiceCheques.portfolio().filter(item => chosen.includes(item.id)) : [];
   };
-  function detail(id, user, { excludeReturnId = "", payHint = false } = {}) {
+  // Taksit Kartlarını Görme yetkisi olmayana kartın adı, tutarı, taksit vadeleri ve iadenin karttan kestiği taksitler gitmez; belgenin kendi Kalan'ı ve durumu kalır. Ödeme planı yalnız Düzenle'de
+  // geri gönderebilene gider (yoksa form kendi varsayılanıyla kartı yeniden böler). handSet: elle verilen vade yerine belge günü; tarih ileri alınınca uyarı yine çıkar.
+  const PAY_FIELDS = ["cash", "cheques", "endorse", "endorseTotal", "mode", "rest", "dueDate"];
+  // Faturanın Mevcut Borç kartındaki payı kartın tutarıdır; yanıtta yalnız kartta olduğu kalır.
+  const withoutShare = ({ ownOpen, ownPayState, inPlan, ...row }) => (inPlan > 0.005 ? { ...row, inCard: true } : row);
+  function withoutCard(view, user) {
+    const fields = canUser(user, "invoices.manage") && canUser(user, "plans.manage") ? [...PAY_FIELDS, "installments"] : PAY_FIELDS;
+    return {
+      ...withoutShare(view),
+      plan: view.plan ? { status: view.plan.status, ...(view.plan.handSet ? { handSet: view.issueDate } : {}) } : null,
+      inPlans: [],
+      closers: view.closers.map(item => (String(item.id || "").startsWith("plan:") ? { ...item, note: "" } : item)),
+      ...(view.draftEndorse ? { draftEndorse: view.draftEndorse.map(cheque => ({ ...cheque, planName: "" })) } : {}),
+      payment: Object.fromEntries(Object.entries(view.payment).filter(([key]) => fields.includes(key))),
+      plansHidden: true,
+    };
+  }
+  const detail = (id, user, options) => (seesPlans(user) ? fullDetail(id, user, options) : withoutCard(fullDetail(id, user, options), user));
+  function fullDetail(id, user, { excludeReturnId = "", payHint = false } = {}) {
     const row = invoiceRow(id);
     const lines = linesOf(row.id);
     const returned = returnedQty(lines.map(line => line.id), excludeReturnId);
@@ -1694,7 +1712,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // TEK kural (localCancelKind; E7).
       canLocalCancel: manage && canUser(user, "invoices.settings") && activeReturns === 0 && !bankFee && !cancelClosed && localCancelKind(row),
       // K4: iptal penceresinde söylenir (şüpheli carinin "Normal Cariye İşlendi" tahsilatı iptalle şüpheliden düşmeye başlar).
-      cancelNotice: manage && row.status === "issued" ? [doubtfulRelinkText(doubtfulRelinks(row.id)), planCancelText(row.planId), coverCancelText(row, user)].filter(Boolean).join(" ") : "",
+      cancelNotice: manage && row.status === "issued" ? [doubtfulRelinkText(doubtfulRelinks(row.id)), planCancelText(row.planId, user), coverCancelText(row, user)].filter(Boolean).join(" ") : "",
       cancelBlock: row.status === "issued" && bankFee ? bankFeeText(bankFee) : cancelLimit?.late && !cancelRecheck ? cancelLateText(cancelLimit) : cancelLocked || (row.status === "issued" && activeReturns ? `Bu faturanın ${activeReturns} iade faturası var; önce iadeleri iptal edin.` : cancelClosed),
       // 31d E4: süre dolmuş ama önceki iptal isteğinin sonucu kaydedilmemiş — İptal Et önce EDM'ye sorar.
       cancelRecheck,
@@ -1897,7 +1915,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       totals.open = roundMoney(totals.open + (row.open || 0));
       if (row.payState === "overdue") totals.overdue = roundMoney(totals.overdue + (row.open || 0));
     }
-    const out = { invoices: withArchivedOriginals(invoices), totals, tabCounts: tabCounts(query.account), canManage: canUser(user, "invoices.manage") };
+    const out = { invoices: withArchivedOriginals(seesPlans(user) ? invoices : invoices.map(withoutShare)), totals, tabCounts: tabCounts(query.account), canManage: canUser(user, "invoices.manage") };
     // Gözden geçirme 2.4.3 (S2): "Tümünü Gönder" düğmesinin sayısı Gönderilecekler'in tamamı (sekme sayısı; cari süzgecinden bağımsız — sunucu
     // bütün bekleyenleri eski tarihliden başlayarak gönderir).
     if (query.tab === "pending") out.pendingTotal = query.account ? tabCounts("").pending : out.tabCounts.pending;
@@ -4335,7 +4353,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       }
       // 2.5.1 M2 tur 2 — S-DKM2-2 = A (iptal de iade de reddedilir; kural ve ileti lib/bank/doubtful.mjs writeOffBalanceGuard): Değersiz Alacak satırı olan caride iptal öncesi bakiye.
       const writeOffGuard = force?.copy === true ? null : writeOffBalanceGuard(store, invoice.accountId, { action: "cancel" });
-      const discounts = force?.copy === true ? null : plans()?.discountGuard?.(invoice.accountId);
+      const discounts = force?.copy === true ? null : plans()?.discountGuard?.(invoice.accountId, user);
       // 2.5.0 Ç5-A tur 2 — S160 = A: iptal (ve iptali çağıran silme, e-Belge iptali, Banka'dan Ters Kaydet) aşağıda bu faturaya bağlı tahsilatların bağını düşürür; bağlı
       // tahsilat (cari hareketi 'in' ya da Kapatılacak Fatura ile bağlanmış alınan evrak) kilitli dönemdeyse 409 — kilitli defter sessizce değişmez (yönetici kilidi açar).
       const lock = period?.lockedUntil() || "";
@@ -4792,8 +4810,9 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     ok(res, lastPrices({ itemId: text(url.searchParams.get("item")).slice(0, 120), name: text(url.searchParams.get("name")).slice(0, 200), accountId: text(url.searchParams.get("account")).slice(0, 120) }));
   });
   router.get("/api/workspace/invoices/portfolio", async ({ req, res }) => {
-    requireView(req);
-    ok(res, { cheques: cheques()?.invoiceCheques ? cheques().invoiceCheques.portfolio() : [] });
+    const user = requireView(req);
+    const list = cheques()?.invoiceCheques ? cheques().invoiceCheques.portfolio() : [];
+    ok(res, { cheques: seesPlans(user) ? list : list.map(cheque => ({ ...cheque, planName: "" })) });
   });
   // Ön hesap (kaydetmeden): ekranda görülen toplam deftere yazılanla aynı motordan.
   router.post("/api/workspace/invoices/calc", async ({ req, res }) => {
@@ -5326,12 +5345,12 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     return born <= latest;
   }
   // 2.5.0 Ç7b tur 3 — S15 = A: İptal Et penceresi taksit kartının ne olacağını söyler (tahsilatlı kart kapanır, tahsilat carinin avansı olur).
-  function planCancelText(planId) {
+  function planCancelText(planId, user) {
     if (!planId) return "";
     const plan = store.get("SELECT status, (SELECT COALESCE(SUM(CASE WHEN e.kind = 'in' THEN e.amount ELSE -e.amount END), 0) FROM plan_entries e WHERE e.plan_id = p.id) AS paid, (SELECT COUNT(*) FROM plan_entries e WHERE e.plan_id = p.id) AS n FROM plans p WHERE p.id = ? AND p.deleted_at IS NULL", planId);
     if (!plan || !plan.n || plan.status === "closed") return "";
     const paid = roundMoney(Number(plan.paid) || 0);
-    return paid > 0.005 ? `Taksit kartına alınan ${tl(paid)} tahsilat iptalden sonra carinin avansı olur (sonraki borcu kapatır); kart kapanır.` : "Taksit kartında tahsilat hareketi var; iptalde kart kapanır.";
+    return paid > 0.005 ? `Taksit kartına alınan ${seesPlans(user) ? `${tl(paid)} ` : ""}tahsilat iptalden sonra carinin avansı olur (sonraki borcu kapatır); kart kapanır.` : "Taksit kartında tahsilat hareketi var; iptalde kart kapanır.";
   }
   // 2.5.0 Ç7b tur 3 — S206 / S210 / S211 = A: faturayı içine almış Mevcut Borç kartı iptalde kapanır; pencere bunu söyler (iptalin okuduğu kart / bağ defterinden — coverState).
   // Carinin açık Mevcut Borç kartı yoksa okunmaz (ders 47).
@@ -5344,7 +5363,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
         if (!plan) return "";
         const paid = roundMoney(Math.max(0, Number(plan.paid) || 0));
         const other = roundMoney((Number(plan.total) || 0) - (Number(share) || 0)) > 0.005;
-        return `Bu faturayı içine alan “${plan.name}” taksit kartı iptalde kapanır${paid > 0.005 ? `; karta alınan ${tl(paid)} tahsilat carinin avansı olur` : ""}${other ? "; karttaki öbür borç kendi vadesiyle carinin borcunda kalır" : ""}.`;
+        const seen = seesPlans(user);
+        return `Bu faturayı içine alan ${seen ? `“${plan.name}” ` : ""}taksit kartı iptalde kapanır${paid > 0.005 ? `; karta alınan ${seen ? `${tl(paid)} ` : ""}tahsilat carinin avansı olur` : ""}${other ? "; karttaki öbür borç kendi vadesiyle carinin borcunda kalır" : ""}.`;
       })
       .filter(Boolean)
       .join(" ");
@@ -5680,10 +5700,11 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // ---------- Belge çıktıları ----------
   const pdfFor = (ids, user) => {
     const s = settings();
+    // Belge müşterinindir: basan kişinin yetkisine göre değişmez (fullDetail).
     // e-Belge (kayıtlı, satıcısı biz) PDF'inde de aynı karekod: belgenin XML'inden (karekod.mjs).
     // Bitiş turu (eleştirmen E4, yargıç Y7): karekod yalnız entegratöre ulaşmış belgede (Gönderilecekler'deki numarasız ya da hiç gönderilmemiş
     // belgenin PDF'i resmî görünmesin). E8: karekod şablonsuz XML'den (logo/kaşe gömülü şablon kurulmaz; toplu PDF'te yük).
-    const docs = ids.map(id => detail(id, user)).map(doc => (edocEnabled && doc.status === "issued" && doc.profile !== "KAGIT" && ownsDocument(doc) && E_VIEWABLE.has(doc.eStatus) ? { ...doc, karekodText: karekodOf(buildUbl(doc, { variant: "tr" }))?.text || "" } : doc));
+    const docs = ids.map(id => fullDetail(id, user)).map(doc => (edocEnabled && doc.status === "issued" && doc.profile !== "KAGIT" && ownsDocument(doc) && E_VIEWABLE.has(doc.eStatus) ? { ...doc, karekodText: karekodOf(buildUbl(doc, { variant: "tr" }))?.text || "" } : doc));
     return invoicePdf(docs, { footer: s.defaults.footer, officeName: store.setting("office.name", "") || "", logo: s.seller.logo, signatureArea: s.defaults.signatureArea === true, stamp: s.eView.stamp !== false ? s.seller.stamp : "", stampEfatura: s.eView.stampEfatura === true });
   };
   const safeName = value => String(value || "Fatura").replace(/[^\p{L}\p{N} _.-]+/gu, "-").slice(0, 80);

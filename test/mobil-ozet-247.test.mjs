@@ -201,7 +201,7 @@ describe("M3 program: özet kullanıcıya göre süzülür (K23), şifreli, ciha
     let s = await ctx.read(staffPhone);
     assert.ok(s.veri.sirketler[codes["002"]], "erişim verilince güvenlik yüklemesiyle hemen görünmeli");
     assert.equal(ctx.sync.status().son.neden, "guvenlik");
-    assert.equal((await ctx.admin.put(`/api/companies/access/${ids.saha}`, { companies: [] })).status, 200);
+    assert.equal((await ctx.admin.put(`/api/companies/access/${ids.saha}`, { companies: [codes["001"]] })).status, 200);
     await ctx.sync.idle();
     s = await ctx.read(staffPhone);
     assert.deepEqual(Object.keys(s.veri.sirketler), [codes["001"]], "erişim kalkınca 002 hemen özetten çıkmalı");

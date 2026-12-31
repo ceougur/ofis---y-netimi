@@ -13,7 +13,7 @@ import { HttpError, limited, ok, parseJson, readJson, sendBuffer, text } from ".
 import { matrixText, parseAmount, roundMoney } from "../lib/money.mjs";
 import { bankForm } from "../lib/bank/module-ref.mjs";
 import { posMetaOf } from "../lib/bank/pos.mjs";
-import { canUser } from "../lib/permissions.mjs";
+import { canUser, seesPlans } from "../lib/permissions.mjs";
 import { dayText, isoDay, unplannedCut } from "../lib/plans.mjs";
 import { methodInput, methodLabel } from "../lib/pay-method.mjs";
 import { createReportHeader } from "../lib/report-header.mjs";
@@ -594,7 +594,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
     if (input.pay === "cash") changed(user, { kind: "cash" });
     publishAccounts(user, touched);
     if (trimmed.length) changed(user, { kind: "plans" });
-    ok(res, { ...detail(item.id, user), moveId: id, trimmedPlans: trimmed });
+    ok(res, { ...detail(item.id, user), moveId: id, trimmedPlans: seesPlans(user) ? trimmed : trimmed.map(plan => ({ id: plan.id })) });
   });
   const moveOf = (itemId, moveId) => {
     const move = store.get("SELECT id, kind, qty, unit_price AS unitPrice, amount, date, note, pay, reason, method, account_id AS accountId, invoice_id AS invoiceId, event_id AS eventId, fin_ref AS finRef, is_opening AS isOpening, created_by AS createdBy, created_at AS createdAt FROM stock_moves WHERE item_id = ? AND id = ?", itemId, limited(moveId, 120, "Hareket"));

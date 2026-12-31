@@ -469,13 +469,17 @@
   // =====================================================================================================
   let baseOnce = null;
   let archiveListOnce = null;
-  const devirBase = () => (baseOnce ||= HOF.api("/api/workspace/ledger/lock").then(data => String(data?.devirBase || ""), () => ""));
+  // Dönem kilidi Finans Raporları yetkisi ister; yetkisi olmayan (Avukat) devrin son gününü arşiv bilgisinden okur (S-258-20).
+  const devirBase = () => (baseOnce ||= yetkiliMi("overview.view") ? HOF.api("/api/workspace/ledger/lock").then(data => String(data?.devirBase || ""), () => "") : arsivTabani());
   const arsivListesi = () => (archiveListOnce ||= yetkiliMi("system.manage") ? HOF.api("/api/admin/devir/archives").then(data => data?.archives || [], () => []) : Promise.resolve([]));
-  // 2.5.2 D5 TUR 2: arşiv bilgisi (kesim, yenilenme anı, şirket adı) her kullanıcıya salt okunur uçtan (arsiv-bilgi); devirsiz dosyada hiç istenmez.
+  // 2.5.2 D5 TUR 2: arşiv bilgisi (kesim, yenilenme anı, şirket adı) her kullanıcıya salt okunur uçtan (arsiv-bilgi); dönem kilidini okuyabilen kişide devirsiz dosyada hiç istenmez.
   let bilgiOnce = null;
   const arsivBilgi = () => (bilgiOnce ||= HOF.api("/api/admin/devir/arsiv-bilgi").then(data => data?.archives || [], () => []));
+  const sirketim = () => HOF.companyId || HOF.user?.company?.id || "";
+  const arsivTabani = () => arsivBilgi().then(list => list.filter(item => item.companyId === sirketim()).map(item => String(item.cutoff || "")).sort().at(-1) || "");
   HOF.on?.("live:resync", () => {
     baseOnce = null;
+    bilgiOnce = null;
   });
 
   /** 'Bu dönem arşivde' notu: anchor'ın hemen önüne TEK not (varsa yerinde güncellenir). Devirsiz dosyada ve arşiv kipinde hiçbir şey eklemez. */

@@ -271,7 +271,8 @@ export function createBankAccounts({ store, bank, period, money, ledger, now = s
     if (!boundary) return [];
     return store.all(`SELECT id FROM fin_events WHERE bank_ref = ?1 AND date >= ?2 AND ${POSTED} UNION SELECT id FROM fin_events WHERE counter_ref = ?1 AND counter_ref <> '' AND date >= ?2 AND ${POSTED}`, id, boundary.date).map(item => item.id);
   }
-  function recent(row, limit = 20) {
+  // cards: false → Taksit Kartlarını Görme yetkisi yok, kartın adı yazılmaz.
+  function recent(row, { limit = 20, cards = true } = {}) {
     const count = Math.max(1, limit);
     const events = recentEvents(row.id, count);
     const list = events.length ? money.lines({ ref: row.id, events }) : [];
@@ -281,7 +282,7 @@ export function createBankAccounts({ store, bank, period, money, ledger, now = s
     const items = shown.map(line => {
       const shaped = money.shape(line);
       const label = RECENT_LABELS[shaped.source]?.[line.kind === "in" ? 0 : 1] || "";
-      const party = shaped.accountName || shaped.planName || shaped.caseTitle || "";
+      const party = shaped.accountName || (cards && shaped.planName) || shaped.caseTitle || "";
       const description = label ? [party, label, shaped.description].filter(Boolean).join(" · ") : shaped.description || "";
       return { id: line.id, source: shaped.source, date: line.date, signedMinor: (line.kind === "in" ? 1 : -1) * Number(line.cents), description, eventId: line.event_id || "", eventNo: numbers.get(line.event_id) || "", internal: Boolean(Number(line.internal)) };
     });
@@ -955,7 +956,7 @@ export function createBankAccounts({ store, bank, period, money, ledger, now = s
     const first = lines.map(line => line.date).sort()[0];
     return new HttpError(409, lines.length > 1 ? `Seçilen hareketlerden ${lines.length} tanesinin tarihi gelmedi (ilk ${dayText(first)}); tarihi gelen gün hesaba atanabilir.` : `Bu hareketin tarihi gelmedi (${dayText(first)}); o gün hesaba atanabilir.`, { code: "bank-legacy-future", date: first, ...(id ? { id } : {}) });
   };
-  function legacy({ way = "", limit = 1000 } = {}) {
+  function legacy({ way = "", limit = 1000, cards = true } = {}) {
     if (way && !["bank", "card"].includes(way)) throw new HttpError(400, "Yol Banka (bank) ya da POS / Kart (card) olmalı.", { code: "bank-legacy-way" });
     const max = Math.max(1, Math.min(10000, Number(limit) || 1000));
     const locked = lock();
@@ -982,7 +983,7 @@ export function createBankAccounts({ store, bank, period, money, ledger, now = s
         method: line.method,
         way: line.way,
         partyId: line.party_id || "",
-        partyName: extra.accountName || extra.planName || extra.caseTitle || "",
+        partyName: extra.accountName || (cards && extra.planName) || extra.caseTitle || "",
         description: extra.description || extra.note || "",
         eventId: line.event_id || "",
         eventNo: numbers.get(line.event_id) || "",

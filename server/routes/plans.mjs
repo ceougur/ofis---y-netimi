@@ -13,7 +13,7 @@ import { toMinor } from "../lib/minor.mjs";
 import { bankForm } from "../lib/bank/module-ref.mjs";
 import { posMetaOf } from "../lib/bank/pos.mjs";
 import { ledgerBalanceMinor, writeOffBalanceGuard } from "../lib/bank/doubtful.mjs";
-import { canUser } from "../lib/permissions.mjs";
+import { canUser, seesPlans } from "../lib/permissions.mjs";
 import { allocate, dayText, daysUntil, distribute, isoDay, mapHeaders, parseDay } from "../lib/plans.mjs";
 import { createAccountLines } from "../lib/account-lines.mjs";
 import { oldRulePinnedPlans } from "../lib/ledger-opening.mjs";
@@ -752,7 +752,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
    * yazımdan sonra check(): kart silinmiş, başka cariye geçmiş, faturası iptal edilmiş ya da tutarı indirimin altına inmişse 409. debt: kart kalksa da caride kalan borcu (düzenlenen fatura).
    * Mevcut Borç kartında borç kartın dışındadır: ancak borcu azalan kartla birlikte cari eksiye düşerse. Mal iadesi denetlenmez: iade belgesinin tutarını kullanıcı yazar.
    */
-  function discountGuard(accountId) {
+  function discountGuard(accountId, user) {
     const cards = !accountId ? [] : store.all(
       `SELECT p.id, p.name, p.total, p.status, p.invoice_id AS invoiceId, p.covers_balance AS covers, SUM(e.amount) AS discount
          FROM plans p CROSS JOIN audit_events a ON a.entity_id = p.id AND a.type IN ${DISCOUNT_LINKS}
@@ -771,7 +771,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     return {
       check(what, { debt } = {}) {
         const card = cards.find(row => lost(row, debt));
-        if (card) throw new HttpError(409, `${what}: “${card.name}” taksit kartına ${tl(card.discount)} indirim yazılmış; bu işlemden sonra indirim müşterinin alacağı olarak kalırdı. Önce cari kartındaki “Taksit indirimi” satırını silin, sonra yeniden deneyin.`, { code: "plan-discount-left", planId: card.id });
+        if (card) throw new HttpError(409, `${what}: ${seesPlans(user) ? `“${card.name}” taksit kartına ${tl(card.discount)}` : "müşterinin taksit kartına"} indirim yazılmış; bu işlemden sonra indirim müşterinin alacağı olarak kalırdı. Önce cari kartındaki “Taksit indirimi” satırını silin, sonra yeniden deneyin.`, { code: "plan-discount-left", planId: card.id });
       },
     };
   }
@@ -811,7 +811,9 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // tek carinin kuyruğuna indirince bütün carilerin izinin taranması (100 bin satırda ~1 sn) yazımdan sonraki İLK liste / zil okumasına kaymıştı (zil 1,9–2,1 → 3,1–3,3 sn).
   // Tarama yeniden yazım yanıtında (çalışma dalındaki yeri); carinin kuyruğu yine BİR kez kurulur (obligationsOf'un sonucu artımlı yenilemede kullanılır — invoices.mjs).
   // İz taramasını yazımdan da okumadan da kaldırmak "kirli küme" tasarımıdır (önbelleğin yapısal işi; tasarım notu §13.3 — bu turda yapılmadı).
+  // Kartları görmeyenin yazdığı karşılık yalnız kartın kimliğidir.
   const writeView = (id, user) => {
+    if (!seesPlans(user)) return { id };
     const view = detailView(id, user);
     queueOf();
     return view;
@@ -1487,13 +1489,15 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     if (first) throw new HttpError(409, `Bu kartın ${dayText(lock)} ve öncesinde (kapatılmış dönem) tahsilatı var (${dayText(first)}); carisi değiştirilemez. Kapanmış dönemin cari bakiyeleri değişirdi. Gerekirse yönetici dönem kilidini açmalı.`, { code: "period-locked", lockedUntil: lock });
   }
   // Müşteriyle yeniden anlaşma: kapatılmış kartın borcu yeni kartla değil, o kart yeniden açılıp bölünerek taksitlendirilir.
-  const closedWay = ({ kept }) =>
-    kept ? ` Kapattığınız “${kept.name}” kartında ${tl(kept.remaining)} duruyor; yeniden taksitlendirmek için o kartı Yeniden Aç ile açıp Otomatik Dağıt ile bölün.` : "";
+  const closedWay = ({ kept }, user) =>
+    !kept ? ""
+      : seesPlans(user) ? ` Kapattığınız “${kept.name}” kartında ${tl(kept.remaining)} duruyor; yeniden taksitlendirmek için o kartı Yeniden Aç ile açıp Otomatik Dağıt ile bölün.`
+      : " Kapatılmış bir taksit kartında kalan borç duruyor; yeniden taksitlendirmeyi kartları görebilen biri yapmalı.";
   function assertCoverable(accountId, total, user, exceptPlanId = "") {
     if (!accountId) throw new HttpError(400, "Mevcut borcu taksitlendirmek için cari seçin.");
     const coverage = coverageOf(accountId, user, exceptPlanId);
     const { free } = coverage;
-    const way = closedWay(coverage);
+    const way = closedWay(coverage, user);
     if (!(free > 0)) throw new HttpError(400, `Bu carinin taksitlendirilecek borcu yok (bakiye sıfır ya da borcun tamamı zaten bir taksit kartında). Yeni satış ya da hizmet için "Yeni borç" seçin.${way}`);
     if (total > free + 0.005) throw new HttpError(400, `Carinin taksitlendirilebilecek borcu ${tl(free)}; toplam bundan büyük olamaz. Fazlası yeni borçsa ayrı kart açın ya da "Yeni borç" seçin.${way}`, { code: "cover-exceeds", free });
   }
@@ -1541,7 +1545,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   router.get("/api/workspace/plans/taksitlendirilebilir", async ({ req, res, url }) => {
     const user = auth.requirePermission(req, "plans.manage");
     const coverage = coverageOf(text(url.searchParams.get("account")), user);
-    ok(res, { free: coverage.free, way: closedWay(coverage).trim() });
+    ok(res, { free: coverage.free, way: closedWay(coverage, user).trim() });
   });
 
   router.get("/api/workspace/plans/:id", async ({ req, res, params }) => {
@@ -1613,7 +1617,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       }
       // 2.5.1 M2 tur 4 — S-DKM2T3-1 = A (aynı sınıf: kartın tutarının düşürülmesi / başka cariye taşınması Borç Yaz'ın tutar düşürmesiyle aynı sayıları verir): eski cari eksiye düşerse ret.
       const writeOffGuard = moneyChange && previous.accountId ? writeOffBalanceGuard(store, previous.accountId, { action: "plan-edit" }) : null;
-      const discounts = moneyChange ? discountGuard(previous.accountId) : null;
+      const discounts = moneyChange ? discountGuard(previous.accountId, user) : null;
       store.run(
         `UPDATE plans SET ${FREEZE_CLOSE}, account_id = ?, ref_no = ?, registered_on = ?, case_key = ?, case_source = ?, case_title = ?, group_id = ?, subgroup_id = ?, name = ?, note = ?, phone = ?, total = ?, status = ?, updated_by = ?, updated_at = ? WHERE id = ?`,
         accountId, input.refNo, input.registeredOn, input.caseKey, input.caseSource, input.caseTitle, input.groupId, input.subgroupId, input.name, input.note, input.phone, input.total, status, user.id, now(), previous.id,
@@ -1665,7 +1669,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       // 2.5.1 M2 tur 4 — S-DKM2T3-1 = A ("taksit kartı silme de aynı sınıf — ölçülür, aynı kuralla ele alınır"; ölçüm: kart silinince Borç Yaz silmesiyle aynı sayılar): Değersiz Alacak satırı olan
       // caride kartın silinmesi cariyi eksiye götürüyorsa fatura iptaliyle aynı ret (lib/bank/doubtful.mjs writeOffBalanceGuard).
       const writeOffGuard = plan.accountId ? writeOffBalanceGuard(store, plan.accountId, { action: "plan-delete" }) : null;
-      const discounts = discountGuard(plan.accountId);
+      const discounts = discountGuard(plan.accountId, user);
       // Yumuşak silme: taksitler ve hareketler yerinde durur; yönetim panelinden geri yüklenir. Kasa'dan düşer.
       store.run("UPDATE plans SET deleted_by = ?, deleted_at = ? WHERE id = ?", user.id, now(), plan.id);
       writeOffGuard?.check();
@@ -1699,7 +1703,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
         // KARARIYLA ÖNERİ UYGULANDI, 20:26 yetkisi; AYNEN: "taksit kartı silme de aynı sınıf — ölçülür, aynı kuralla ele alınır") — Otomatik Dağıt kartın toplamını değiştiriyorsa kart
         // düzenlemesiyle AYNI denetim: yazımdan ÖNCE kurulur, kart ve taksitler yazıldıktan SONRA denetlenir; ret işlemin içinde (store.tx) — hiçbir şey yazılmaz. Dönem kilidi önce (yukarıda).
         writeOffGuard = plan.accountId ? writeOffBalanceGuard(store, plan.accountId, { action: "plan-distribute" }) : null;
-        discounts = discountGuard(plan.accountId);
+        discounts = discountGuard(plan.accountId, user);
         store.run(`UPDATE plans SET ${FREEZE_CLOSE}, total = ?, updated_by = ?, updated_at = ? WHERE id = ?`, total, user.id, now(), plan.id);
       }
       const items = distributionInput(body, total, plan.registeredOn);
@@ -1742,7 +1746,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
         if (amount > left + 0.005) throw new HttpError(400, `İndirim kartın kalanından (${tl(left)}) büyük olamaz.`, { code: "discount-over", field: "amount", remaining: left });
         const open = itemsOf(live.id).map(item => ({ id: item.id, left: Math.round((rows.get(item.id)?.remaining || 0) * 100) }));
         const items = spreadDiscount(open, Math.round(amount * 100), spread);
-        const entry = accounts().discountEntry(user, account, { amount, note: `Taksit indirimi: ${live.name}`, planId: live.id, writeOffOk: body.writeOffOk === true });
+        const entry = accounts().discountEntry(user, account, { amount, planName: live.name, planId: live.id, writeOffOk: body.writeOffOk === true });
         audit(user, "account.discount.spread", entry.id, { accountId: account.id, planId: live.id, spread, items });
         audit(user, "plan.discounted", live.id, { name: live.name, amount, spread, accountId: account.id, entryId: entry.id });
         return entry;
@@ -1862,8 +1866,9 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // iade, iadeden sonra tahsilatın silinmesi ya da küçültülmesi kartı "eksi ödenmiş" bırakıyor, kalan toplamdan büyük
   // görünüyordu (iadede kart kırpması toplamı eksiye düşürüyordu).
   const netPaid = (planId, exceptId = "") => roundMoney(store.all("SELECT id, kind, amount, created_at AS createdAt FROM plan_entries WHERE plan_id = ?", planId).filter(e => e.id !== exceptId && writtenBy(store, e.createdAt)).reduce((sum, e) => sum + (e.kind === "in" ? Number(e.amount) || 0 : -(Number(e.amount) || 0)), 0) - bouncedOf(planId));
-  const assertNetPaid = (planId, change, exceptId = "") => {
+  const assertNetPaid = (planId, change, exceptId = "", user = null) => {
     const after = roundMoney(netPaid(planId, exceptId) + change);
+    if (after < -0.005 && user && !seesPlans(user)) throw new HttpError(400, "İade ya da düzeltme sonrası kartta tahsil edilen tutar eksiye düşer. İade tahsil edilenden fazla olamaz.", { code: "refund-exceeds" });
     if (after < -0.005) throw new HttpError(400, `Bu kartta tahsil edilen net tutar ${tl(roundMoney(after - change))}; iade ya da düzeltme sonrası ${tl(after)} olur. İade tahsil edilenden fazla olamaz.`, { code: "refund-exceeds" });
   };
   // 2.3.0 İz 3.1 — K8 hedef kuralı (plan §3.10/3, Özet K8): yeni tahsilat (create), Silinenler'den geri yükleme (restore) ve tutarı BÜYÜYEN
@@ -1925,6 +1930,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       const manage = canUser(user, "plans.manage");
       const excess = roundMoney(Math.max(0, amount - left));
       const what = K8_WHAT[op] || K8_WHAT.create;
+      if (!seesPlans(user) && !(overpay && manage)) throw new HttpError(overpay ? 403 : 409, `Tutar taksit kartının kalanını aşıyor; ${what}. Parayı cari kartından tahsilat olarak yazın.`, { code: overpay ? "plan-overpay-permission" : rule, planId, amount });
       if (overpay) {
         if (!manage) throw new HttpError(403, `Kartın kalanını aşan tahsilatı (avans) yalnızca yönetici, uzman ve muhasebe yazabilir; yöneticinize başvurun. Kalan ${tl(left)}, girilen ${tl(amount)}.`, { code: "plan-overpay-permission", permission: "plans.manage", planId, remaining: left, amount, excess });
         // 2.5.3 P1c — KS42-2 = A / KS43-2 = A: sınıftaki kartta bölünme yazıldığı anda — karta bağlanan görünen Kalan (çağıran hareketle birlikte iade belgesine yazar: invoices.keepSplit).
@@ -1993,7 +1999,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
           split = assertRoom(user, plan.id, input.amount, { itemId: input.itemId, overpay: body.overpay === true, op: "create" });
           return;
         }
-        assertNetPaid(plan.id, -input.amount);
+        assertNetPaid(plan.id, -input.amount, "", user);
         cash?.guardOut?.(input.amount, input.date, body.cashForce === true, input.method);
       },
       write: () => {
@@ -2050,7 +2056,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
         period?.assertOpen(previous.date, "Bu taksit hareketi");
         assertCloseOpen(plan.id, "Kartın tahsilatı ve iadesi değiştirilemez.");
         const input = entryInput({ ...previous, ...body, kind: previous.kind }, plan.id);
-        assertNetPaid(plan.id, previous.kind === "in" ? input.amount : -input.amount, previous.id);
+        assertNetPaid(plan.id, previous.kind === "in" ? input.amount : -input.amount, previous.id, user);
         cash?.guardChange?.(previous, input, body.cashForce === true);
         // Açılış (devir) satırı para satırı değildir: hesaba bağlanmaz.
         const moved = (previous.method || "cash") !== input.method || Math.abs(Number(previous.amount) - input.amount) > 0.004 || previous.date !== input.date;
@@ -2093,7 +2099,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     assertNotDevirRow({ devirRun: devirRunOf(store, "plan_entries", previous.id) }, { what: "Bu taksit hareketi", date: previous.date });
     period?.assertOpen(previous.date, "Bu taksit hareketi");
     assertCloseOpen(plan.id, "Kartın tahsilatı ve iadesi değiştirilemez.");
-    if (previous.kind === "in") assertNetPaid(plan.id, 0, previous.id);
+    if (previous.kind === "in") assertNetPaid(plan.id, 0, previous.id, user);
     if (!previous.opening && !previous.chequeId) cash?.guardChange?.(previous, null, url.searchParams.get("cashForce") === "1", previous.kind === "in" ? "Bu taksit tahsilatı silinince" : "Bu taksit iadesi silinince");
     const k7 = banking.negative([previous.finRef], previous.date, banking.forced(null, url));
     const result = bank.post({
@@ -2703,13 +2709,13 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const ids = [];
     for (const plan of store.all("SELECT id, name FROM plans WHERE invoice_id = ? AND deleted_at IS NULL", invoiceId)) {
       const paid = store.get("SELECT COUNT(*) AS n FROM plan_entries WHERE plan_id = ?", plan.id).n;
-      if (paid && paidRule !== "close") throw new HttpError(409, `Faturanın taksit kartında (“${plan.name}”) ${paid} tahsilat var; fatura bu yoldan kaldırılamaz. Faturayı İptal Et ile iptal edin (kartın tahsilatları carinin avansı olur) ya da borcu düşürmek için iade faturası kesin.`, { code: "plan-has-payments", planId: plan.id });
+      if (paid && paidRule !== "close") throw new HttpError(409, `Faturanın taksit kartında ${seesPlans(user) ? `(“${plan.name}”) ` : ""}${paid} tahsilat var; fatura bu yoldan kaldırılamaz. Faturayı İptal Et ile iptal edin (kartın tahsilatları carinin avansı olur) ya da borcu düşürmek için iade faturası kesin.`, { code: "plan-has-payments", planId: plan.id });
       const linked = cheques()?.countForPlan ? cheques().countForPlan(plan.id) : 0;
       if (linked) throw new HttpError(409, `Faturanın taksit kartına sayılmış ${linked} çek/senet var; önce evrakı karttan ayırın.`, { code: "plan-has-cheques", planId: plan.id });
       if (paid) {
         // Kartı Kapat'la önceden kapatılmış kart (kalanı düşülmüş — "Kart kapatıldı · kalan düşüldü"): iptal kalanı ikinci kez düşerdi (bakiye −tutar) → bugünkü gibi 409
         // S217 = A (D 20.11 04:15 (5)): ileti "Önce kartı Yeniden Aç ile açın." (Yeniden Aç → İptal Et görünür yolu; Borçta Kalsın tur 3b'de yeniden sınanır).
-        if (store.get("SELECT status FROM plans WHERE id = ?", plan.id)?.status === "closed") throw new HttpError(409, `Faturanın taksit kartı (“${plan.name}”) kapatılmış ve ${paid} tahsilatı var; fatura iptal edilemez. Önce kartı Yeniden Aç ile açın.`, { code: "plan-has-payments", planId: plan.id });
+        if (store.get("SELECT status FROM plans WHERE id = ?", plan.id)?.status === "closed") throw new HttpError(409, `Faturanın taksit kartı ${seesPlans(user) ? `(“${plan.name}”) ` : ""}kapatılmış ve ${paid} tahsilatı var; fatura iptal edilemez. Önce kartı Yeniden Aç ile açın.`, { code: "plan-has-payments", planId: plan.id });
         closeForInvoice(user, plan.id, { reason: "invoice-cancelled", invoiceId });
         ids.push(plan.id);
         continue;

@@ -37,7 +37,7 @@
       .replaceAll("{Bakiye}", money(Math.abs(person.balance)))
       .replaceAll("{Borç Durumu}", side(person.balance))
       .replaceAll("{Sıradaki Taksit Satırı}", person.next ? ` Sıradaki taksit: ${day(person.next.dueDate)} · ${money(person.next.amount)}.` : "")
-      .replaceAll("{Sıradaki Taksit}", person.next ? `${day(person.next.dueDate)} · ${money(person.next.amount)}` : "yok")
+      .replaceAll("{Sıradaki Taksit}", person.next ? `${day(person.next.dueDate)} · ${money(person.next.amount)}` : person.next === null ? "yok" : "")
       .replaceAll("{Kapanış}", person.balance > 0.005 ? " Ödemeniz için teşekkür ederiz." : " Bilginize sunarız.")
       // Gecikme cümlesi yoksa "Sayın X, güncel …" aynı cümledir (2.5.5 F7); varsa "Güncel …" yeni cümle.
       .replaceAll(",{Vadesi Geçen Cümlesi} Güncel", person.overdue?.count ? ",{Vadesi Geçen Cümlesi} Güncel" : ", güncel")
@@ -143,7 +143,7 @@
               ? `<label class="hof-field"><span>Ekstre Dönemi</span><select data-preset>${[["thisMonth", "Bu Ay"], ["lastMonth", "Geçen Ay"], ["last3", "Son 3 Ay"], ["all", "Tüm Hareketler"]].map(([id, label]) => `<option value="${id}" ${id === state.preset ? "selected" : ""}>${label}</option>`).join("")}</select></label>`
               : `<label class="hof-field"><span>Hazır Şablon</span><select data-template>${TEMPLATES.map(item => `<option value="${item.id}" ${item.id === state.templateId ? "selected" : ""}>${item.label}</option>`).join("")}</select></label>
                  <label class="hof-field"><span>Mesaj</span><textarea data-body rows="6" maxlength="3000">${esc(state.template)}</textarea><small>Değişken eklemek için tıklayın; her kişide kendi bilgisiyle dolar.</small></label>
-                 <div class="hof-wa-vars">${VARIABLES.map(item => `<button type="button" class="hof-chip" data-var="${esc(item)}">${esc(item)}</button>`).join("")}</div>`}
+                 <div class="hof-wa-vars">${VARIABLES.filter(item => !state.data.plansHidden || item !== "{Sıradaki Taksit}").map(item => `<button type="button" class="hof-chip" data-var="${esc(item)}">${esc(item)}</button>`).join("")}</div>`}
             <label class="hof-check"><input type="checkbox" data-debtors ${state.onlyDebtors ? "checked" : ""}><span>Yalnız Borçlu Carilere Gönder</span></label>
             <div class="hof-wa-list"><table class="hof-table"><thead><tr><th class="hof-acc-check"><input type="checkbox" data-pick-all aria-label="Hepsini seç" ${picked.length === eligible().length && picked.length ? "checked" : ""}></th><th>Cari</th><th class="num">Bakiye</th></tr></thead><tbody>${list.map(row).join("")}</tbody></table></div>
           </div>
@@ -378,7 +378,7 @@
       title: "WhatsApp",
       eyebrow: account.name,
       body: `<div class="hof-acc-choices">
-          <button type="button" class="hof-acc-choice" data-kind="statement"><b>Ekstre Gönder</b><small>Hareketler, güncel bakiye ve sıradaki taksit hazır mesaj olarak</small></button>
+          <button type="button" class="hof-acc-choice" data-kind="statement"><b>Ekstre Gönder</b><small>${HOF.can("plans.view") ? "Hareketler, güncel bakiye ve sıradaki taksit hazır mesaj olarak" : "Hareketler ve güncel bakiye hazır mesaj olarak"}</small></button>
           <button type="button" class="hof-acc-choice" data-kind="message"><b>Mesaj Gönder</b><small>Hazır şablon ya da kendi mesajınız ({Ad}, {Bakiye} ile)</small></button>
           <button type="button" class="hof-acc-choice is-plain" data-kind="chat"><b>Sohbeti Aç</b><small>Boş sohbet</small></button>
         </div><div class="hof-wa-history" data-history></div><div class="hof-actions">${
