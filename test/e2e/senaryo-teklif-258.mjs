@@ -51,10 +51,12 @@ const tarihYaz = async (selector, iso) => {
   await page.keyboard.press("Tab");
   esit(await page.inputValue(`${T} ${selector}`), iso, `tarih kutusu ${selector}`);
 };
-const toplam = () => o.metin(`${T} [data-totals] .is-total dd, ${T} .hof-inv-totals .is-total dd`);
+// Tek turda okunur: önce düğümü bulup sonra metnini soran okuma, arada toplam yenilenirse kopmuş düğümü okur (boş).
+const toplam = () => page.evaluate(sel => (document.querySelector(sel)?.textContent || "").replace(/\s+/g, " ").trim(), `${T} .hof-inv-totals .is-total dd`);
 const toplamBekle = async metin => {
   await page.waitForFunction(([sel, text]) => (document.querySelector(sel)?.textContent || "").replace(/\s+/g, " ").includes(text), [`${T} .hof-inv-totals .is-total dd`, metin], { timeout: 8000 }).catch(() => null);
-  ok((await toplam()).includes(metin), `Genel Toplam ${await toplam()} (beklenen ${metin})`);
+  const cikan = await toplam();
+  ok(cikan.includes(metin), `Genel Toplam ${cikan} (beklenen ${metin})`);
 };
 const bildirimSil = () => page.evaluate(() => document.querySelectorAll(".hof-toast").forEach(node => node.remove()));
 const bildirim = async desen => {
