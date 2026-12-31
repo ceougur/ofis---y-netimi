@@ -306,21 +306,29 @@
     });
   }
   // 2.5.8 (1-k1.92): düğmeler yalnız listedeki seçili belgeyi görür. Aynı süzgeç yenilenince seçili satır gelen sayfanın dışında kaldıysa listenin devamı da istenir.
-  // Orada da yoksa belge artık bu listede değildir (silindi, başka sekmeye geçti): dönen kimlikler seçimden düşer. Süzgeçle gizlenmiş seçim aranmaz, düşmez.
+  // Listenin sonuna gelindi, orada da yoksa belge artık bu listede değildir (silindi, başka sekmeye geçti): gone seçimden düşer. Sona gelinmediyse ya da iki sayfa arasında liste kısalıp
+  // sınırdaki satır atlanmış olabilirse düşmez. cut: devamı alınamadı; ids sonraki yenilemede aranır. Süzgeçle gizlenmiş seçim aranmaz, düşmez.
   async function missingSelected(data, shown, options) {
     const known = new Set([...shown.map(doc => doc.id), ...(view.bulkLeft?.key === view.listKey ? view.bulkLeft.ids : [])]);
     const have = new Set(data.invoices.map(doc => doc.id));
     const missing = () => [...view.selected].filter(id => known.has(id) && !have.has(id));
     const end = shown.length + 200;
+    let shrunk = false;
     while (data.hasMore && data.invoices.length < end && missing().length) {
-      const next = await HOF.api(`/api/workspace/invoices?${listParams({ offset: data.invoices.length, limit: Math.min(5000, end - data.invoices.length) })}`, options);
+      let next;
+      try {
+        next = await HOF.api(`/api/workspace/invoices?${listParams({ offset: data.invoices.length, limit: Math.min(5000, end - data.invoices.length) })}`, options);
+      } catch (error) {
+        return { cut: error, ids: missing() };
+      }
+      shrunk = shrunk || next.total < data.total;
       const added = next.invoices.filter(doc => !have.has(doc.id));
       for (const doc of added) have.add(doc.id);
       data.invoices.push(...added);
       Object.assign(data, { total: next.total, hasMore: next.hasMore });
       if (!added.length) break;
     }
-    return missing();
+    return { gone: data.hasMore || shrunk ? [] : missing() };
   }
   async function loadListOnce(more = false, { quiet = false } = {}) {
     // Sıra kuralları HOF.listGate'te (v2.0.22); arka plan yenilemesi en çok 2 bağlantılık arka plan kuyruğundan gider.
@@ -337,18 +345,20 @@
       const limit = quiet && view.list ? Math.min(5000, Math.max(200, view.list.invoices.length)) : 200;
       const options = quiet ? { background: true } : {};
       const data = await HOF.api(`/api/workspace/invoices?${listParams({ offset, limit })}`, options);
-      const gone = shown && view.selected.size && load.current() ? await missingSelected(data, shown, options) : [];
+      const { gone = [], cut = null, ids = [] } = shown && view.selected.size && load.current() ? await missingSelected(data, shown, options) : {};
       if (!load.current()) return load.retry();
       load.applied();
       for (const id of gone) view.selected.delete(id);
       // Yanıtı kaybolan parçada işlenmiş olduğu yeni listede görülen belge seçimden düşer (bulkOutcome).
       if (view.bulkLeft?.status) for (const doc of data.invoices) if (view.bulkLeft.lost.has(doc.id) && doc.status !== view.bulkLeft.status) view.selected.delete(doc.id);
-      if (!more) view.bulkLeft = null;
+      if (!more) view.bulkLeft = cut ? { lost: new Set(), ...view.bulkLeft, key, ids: new Set(ids) } : null;
       view.listKey = key;
       view.listError = "";
       // Devreden açık faturaların toplamı yalnız ilk sayfanın yanıtındadır.
       view.list = more && view.list ? { ...data, carried: view.list.carried, invoices: [...view.list.invoices, ...data.invoices] } : data;
       if (view.mode === "list") renderList({ background: quiet });
+      if (cut && quiet) throw cut;
+      if (cut) HOF.toastError(cut);
     } catch (error) {
       if (quiet) throw error;
       if (!load.current()) return;
@@ -3349,6 +3359,7 @@
   // kesilir ve sonuç belge belge bildirilir. e-Belge gönderimi entegratör ayarına (otomatik gönderim) göre yapılır.
   async function bulkIssue() {
     const docs = selectedBy("draft");
+    const key = view.listKey;
     if (!docs.length) return;
     const total = docs.reduce((sum, doc) => sum + (Number(doc.tryPayable) || 0), 0);
     const go = await HOF.confirm({
@@ -3359,7 +3370,7 @@
     if (!go) return;
     try {
       const result = await bulkSend("/api/workspace/invoices/bulk-issue", bulkBody(docs, "issue"));
-      bulkOutcome(result, "kaydedildi", "kaydedilemedi", "draft");
+      bulkOutcome(result, "kaydedildi", "kaydedilemedi", "draft", key);
       // Dar kontrol 2.4.3: entegratör girişi reddedildi / EDM'ye ulaşılamadı — belgeler numarasız Gönderilecekler'de (tek ileti).
       if (result.notice) HOF.toast(result.notice, { type: "error", timeout: 12000 });
     } catch (error) {
@@ -3425,7 +3436,7 @@
     const docs = (view.list?.invoices || []).filter(doc => view.selected.has(doc.id));
     if (docs.length) askBulkDelete(docs);
   }
-  function askBulkDelete(docs, note = "") {
+  function askBulkDelete(docs, note = "", key = view.listKey) {
     const total = docs.reduce((sum, doc) => sum + (isReturn(doc.kind) ? -1 : 1) * (Number(doc.tryPayable) || 0), 0);
     const counts = { draft: docs.filter(doc => doc.status === "draft").length, issued: docs.filter(doc => doc.status === "issued").length, cancelled: docs.filter(doc => doc.status === "cancelled").length };
     const posCount = docs.filter(doc => doc.status === "issued" && doc.posCash).length;
@@ -3460,11 +3471,11 @@
           if (error?.data?.code !== "bulk-count-required") throw error;
           // Hiçbir belge silinmedi: seçili taslak bu arada kaydedilmiş. Pencere güncel listeyle yeniden açılır ve adet sorar.
           modal.close(true);
-          askBulkDelete(bulkRefresh(docs, error.data.documents), "Pencere açıkken seçili bir belge kaydedildi; hiçbir belge silinmedi.");
+          askBulkDelete(bulkRefresh(docs, error.data.documents), "Pencere açıkken seçili bir belge kaydedildi; hiçbir belge silinmedi.", key);
           loadList();
           return true;
         }
-        bulkOutcome(result, "silindi (Silinenler'den geri alınabilir)", "silinemedi");
+        bulkOutcome(result, "silindi (Silinenler'den geri alınabilir)", "silinemedi", "", key);
         HOF.emit("invoices-changed", {});
         HOF.emit("accounts-changed");
         HOF.emit("cash-changed");
@@ -3474,6 +3485,7 @@
   }
   async function bulkCancel() {
     const docs = selectedBy("issued");
+    const key = view.listKey;
     if (!docs.length) return;
     const posCount = docs.filter(doc => doc.posCash).length;
     HOF.formModal({
@@ -3484,7 +3496,7 @@
       submitLabel: "Seçilenleri İptal Et",
       onSubmit: async data => {
         const result = await bulkWithNegative("/api/workspace/invoices/bulk-cancel", { ...bulkBody(docs, "cancel"), reason: data.reason, ...(posCount ? { posOutcome: posOutcomeOf(data) } : {}) }, "cancel");
-        bulkOutcome(result, "iptal edildi", "iptal edilemedi", "issued");
+        bulkOutcome(result, "iptal edildi", "iptal edilemedi", "issued", key);
         // K4: iptal edilen belgeye bağlı şüpheli cari tahsilatı artık şüpheliden düşüyor; belge numarasıyla söylenir.
         for (const item of (result.results || []).filter(item => item.ok && item.notices?.length)) HOF.toast(`${item.displayNo || item.number}: ${item.notices.join(" ")}`, { type: "info", timeout: 12000 });
         HOF.emit("invoices-changed", {});
@@ -3542,8 +3554,8 @@
     }
     return bulkSend(url, { ...body, ids: risky.map(item => item.id), negativeOk: true }, result);
   }
-  /** status: işlenmemiş belgenin durumu (silmede boş; silinen belge listede bulunmaz). */
-  function bulkOutcome(result, doneWord, failWord, status = "") {
+  /** status: işlenmemiş belgenin durumu (silmede boş; silinen belge listede bulunmaz). key: belgelerin seçildiği liste (işlem sürerken süzgeç değişmiş olabilir). */
+  function bulkOutcome(result, doneWord, failWord, status = "", key = view.listKey) {
     const rest = result.stopped?.ids || [];
     const lost = result.stopped?.lost || [];
     const left = new Set([...lost, ...rest]);
@@ -3551,7 +3563,7 @@
     const failed = (result.results || []).filter(item => !item.ok && !left.has(item.id));
     // Başarısızlar ve yarıda kalanlar seçili kalır (kullanıcı tek tek bakar); başarılılar seçimden düşer. Sonucu alınamayanın işlenip işlenmediğini yenilenen liste söyler (loadListOnce).
     view.selected = new Set([...failed.map(item => item.id), ...left]);
-    view.bulkLeft = { key: view.listKey, ids: new Set(view.selected), lost: new Set(lost), status };
+    view.bulkLeft = { key, ids: new Set(view.selected), lost: new Set(lost), status };
     const count = ids => ids.length.toLocaleString("tr-TR");
     const detail = failed.slice(0, 3).map(item => `${item.number || item.displayNo || item.accountName || item.id}: ${item.message}`).join(" · ");
     const kept = lost.length ? `${count(lost)} belgenin sonucu alınamadı${rest.length ? `, ${count(rest)} belge hiç gönderilmedi` : ""}, işlenmeyenler seçili bırakıldı` : `kalan ${count(rest)} belge seçili bırakıldı`;

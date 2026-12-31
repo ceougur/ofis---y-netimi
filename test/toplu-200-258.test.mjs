@@ -37,7 +37,8 @@ describe("2.5.8 — toplu işlemde 200'den çok belge", () => {
   const eskidenYeniye = rows => [...rows].sort((a, b) => `${a.gun} ${a.saat} ${a.yazim}`.localeCompare(`${b.gun} ${b.saat} ${b.yazim}`));
   const koptu = () => Object.assign(new Error("Sunucuya ulaşılamadı. Ağ bağlantısını kontrol edin."), { status: 0 });
   /** Ekran: listedeki ids seçili; listeyi ekranın kendi loadList'i yükler, Daha Fazla Göster'e sonuna kadar basılır. araya(n, url, body): n'inci
-   *  toplu istekten önce çalışır; hata atarsa istek gitmez. sonra(n, yanıt): istek işlendikten sonra; hata atarsa yanıt kaybolur. kayit.agYok: liste de alınamaz. */
+   *  toplu istekten önce çalışır; hata atarsa istek gitmez. sonra(n, yanıt): istek işlendikten sonra; hata atarsa yanıt kaybolur. kayit.agYok: liste de alınamaz.
+   *  kayit.sayfa(istek): liste isteğinden önce çalışır; hata atarsa o sayfa alınamaz. */
   async function ekran(ids, { araya = null, sonra = null, onayla = true, tab = "all" } = {}) {
     const src = readFileSync(new URL("../client/assets/hof-invoices.js", import.meta.url), "utf8");
     const core = readFileSync(new URL("../client/assets/hof-core.js", import.meta.url), "utf8");
@@ -48,7 +49,7 @@ describe("2.5.8 — toplu işlemde 200'den çok belge", () => {
       return src.slice(at, end);
     };
     const kod = [parca("  const listParams = (extra = {}) =>", "  const statusPill = doc =>"), parca("  const selectedBy = status =>", "  const emptyText = () =>"), parca("  async function bulkIssue() {", "  // Gözden geçirme 2.4.3 (S2): Gönderilecekler'in tamamı")].join("\n");
-    const kayit = { istek: [], liste: [], ileti: [], soru: 0, pencere: null, yuk: null, agYok: false };
+    const kayit = { istek: [], liste: [], ileti: [], soru: 0, pencere: null, yuk: null, agYok: false, sayfa: null };
     const view = { mode: "list", tab, q: "", from: "", to: "", pay: "", profile: "", account: null, list: null, selected: new Set() };
     const meta = (await must("meta", admin.get(`${W}/invoices/meta`)));
     const isReturn = kind => Boolean(meta.kinds?.[kind]?.return);
@@ -62,7 +63,9 @@ describe("2.5.8 — toplu işlemde 200'den çok belge", () => {
       api: async (url, { method = "GET", body } = {}) => {
         if (method === "GET") {
           if (kayit.agYok) throw koptu();
-          kayit.liste.push(Object.fromEntries(new URL(url, "http://x").searchParams));
+          const istek = Object.fromEntries(new URL(url, "http://x").searchParams);
+          await kayit.sayfa?.(istek);
+          kayit.liste.push(istek);
           return must("liste", admin.get(url));
         }
         const sira = kayit.istek.length;
@@ -368,5 +371,141 @@ describe("2.5.8 — toplu işlemde 200'den çok belge", () => {
     e.kayit.agYok = true;
     await e.loadList();
     assert.deepEqual([e.view.selected.size, e.view.list, e.view.listError], [0, null, "Sunucuya ulaşılamadı. Ağ bağlantısını kontrol edin."]);
+  });
+
+  it("işlem sürerken ya da pencere açıkken süzgeç değişirse seçili bırakıldı denen belgeler seçimde kalır (kaydet, iptal, sil)", async () => {
+    await yeniOfis();
+    const ids = await taslaklar(205, 9000);
+    const cumle = is => `200 belge ${is}; işlem yarıda kaldı, 5 belgenin sonucu alınamadı, işlenmeyenler seçili bırakıldı: Sunucuya ulaşılamadı. Ağ bağlantısını kontrol edin.`;
+    const suz = async (e, q) => {
+      e.view.q = q;
+      await e.loadList();
+    };
+    const bak = async (e, is) => {
+      assert.deepEqual([e.kayit.ileti, await e.ekranda()], [[cumle(is)], [5, 0, 0, 0]]);
+      await suz(e, "");
+      await e.loadList(true);
+    };
+    const kaydet = await ekran(ids, {
+      araya: async sira => {
+        if (sira !== 1) return;
+        await suz(kaydet, "bulunmayan");
+        throw koptu();
+      },
+    });
+    await kaydet.bulkIssue();
+    await bak(kaydet, "kaydedildi");
+    assert.deepEqual(await kaydet.ekranda(), [5, 5, 5, 0]);
+    await (await ekran(ids)).bulkIssue();
+    // Arama kutusuna yazılanın listesi pencere açıldıktan sonra gelir.
+    const kes = async sira => {
+      if (sira === 1) throw koptu();
+    };
+    const iptal = await ekran(ids, { araya: kes });
+    await iptal.bulkCancel();
+    await suz(iptal, "bulunmayan");
+    await iptal.gonder({ reason: "" });
+    await bak(iptal, "iptal edildi");
+    assert.deepEqual(await iptal.ekranda(), [5, 5, 0, 5]);
+    const taslak = await taslaklar(205, 9500);
+    const sil = await ekran(taslak, { araya: kes });
+    await sil.bulkDelete();
+    await suz(sil, "bulunmayan");
+    await sil.gonder({ reason: "" });
+    await bak(sil, "silindi (Silinenler'den geri alınabilir)");
+    assert.equal((await sil.ekranda())[0], 5);
+  });
+
+  it("listenin devamı alınamazsa gelen ilk sayfa yazılır, seçim durur; bağlantı gelince kalanlar yine listede", async () => {
+    await yeniOfis();
+    const ids = await taslaklar(205, 10000);
+    await (await ekran(ids)).bulkIssue();
+    const iptal = await ekran(ids, {
+      araya: async sira => {
+        if (sira === 1) throw koptu();
+      },
+    });
+    iptal.kayit.sayfa = async ({ offset }) => {
+      if (Number(offset)) throw koptu();
+    };
+    await iptal.bulkCancel();
+    await iptal.gonder({ reason: "" });
+    assert.deepEqual(await iptal.ekranda(), [5, 0, 0, 0]);
+    assert.deepEqual([iptal.view.list.invoices.length, iptal.view.list.invoices.filter(doc => doc.status === "cancelled").length], [200, 200], "iptal edilenler ekranda iptal görünür");
+    assert.equal(iptal.kayit.ileti.at(-1), "HATA Sunucuya ulaşılamadı. Ağ bağlantısını kontrol edin.");
+    // Arka plan yenilemesi hatayı yenileyiciye iletir (yeniden denesin).
+    await assert.rejects(iptal.loadList(false, { quiet: true }), /Sunucuya ulaşılamadı/);
+    iptal.kayit.sayfa = null;
+    await iptal.loadList(false, { quiet: true });
+    assert.deepEqual(await iptal.ekranda(), [5, 5, 0, 5]);
+  });
+
+  it("seçili belge aramanın sınırının ötesine kayarsa ya da sayfalar arasında liste kısalırsa seçimden düşmez; eskimiş yanıt da düşürmez", async () => {
+    await yeniOfis();
+    const ids = await taslaklar(205, 11000);
+    const sirali = eskidenYeniye(satirlar(ids)).map(row => row.id).reverse(); // ekrandaki sıra
+    const yeni = async adet => {
+      for (let i = 0; i < adet; i += 1) await must("yeni", admin.post(`${W}/invoices`, { kind: "sale", status: "draft", accountId: cari, issueDate: gunOnce(0), lines: [{ name: "Halı", qty: 1, unitPrice: 10, vatRate: 20 }] }));
+    };
+    // Sayfalar arasında üstteki bir belge silinir: 201. sıradaki seçili belge iki sayfanın arasına düşer.
+    const kisa = await ekran([sirali[200]]);
+    kisa.kayit.sayfa = async ({ offset }) => {
+      if (!Number(offset)) return;
+      kisa.kayit.sayfa = null;
+      await must("başkası siler", admin.del(`${W}/invoices/${sirali[5]}`));
+    };
+    await kisa.loadList();
+    assert.deepEqual((await kisa.ekranda()).slice(0, 2), [1, 0]);
+    await kisa.loadList(false, { quiet: true });
+    assert.deepEqual((await kisa.ekranda()).slice(0, 2), [1, 1]);
+
+    // Eskimiş yanıt: seçili belge süzgecin dışına taşındı, devamı beklenirken süzgeç kaldırıldı; belge yeni listede var.
+    const eski = await ekran([]);
+    eski.view.from = gunOnce(70);
+    await eski.loadList();
+    await eski.loadList(true);
+    const tasinan = sirali[0];
+    eski.view.selected.add(tasinan);
+    await must("başkası tarihini değiştirir", admin.put(`${W}/invoices/${tasinan}`, { kind: "sale", status: "draft", accountId: cari, issueDate: gunOnce(80), lines: [{ name: "Halı", qty: 1, unitPrice: 10, vatRate: 20 }] }));
+    eski.kayit.liste.length = 0;
+    eski.kayit.sayfa = async ({ offset }) => {
+      if (!Number(offset)) return;
+      eski.kayit.sayfa = null;
+      eski.view.from = "";
+      await eski.loadList();
+    };
+    await eski.loadList();
+    assert.deepEqual(eski.kayit.liste.map(istek => [istek.from || "", istek.offset]), [[gunOnce(70), "0"], ["", "0"], [gunOnce(70), "200"]]);
+    assert.deepEqual([...eski.view.selected], [tasinan]);
+
+    // Araya 200'den çok yeni belge girer.
+    const uzak = await ekran([]);
+    uzak.view.selected.add(uzak.view.list.invoices[199].id);
+    await uzak.loadList();
+    assert.equal(uzak.view.list.invoices.length, 200);
+    await yeni(201);
+    uzak.kayit.liste.length = 0;
+    await uzak.loadList(false, { quiet: true });
+    assert.deepEqual([(await uzak.ekranda()).slice(0, 2), uzak.kayit.liste.length], [[1, 0], 2]);
+    await uzak.loadList(true);
+    assert.deepEqual((await uzak.ekranda()).slice(0, 2), [1, 1], "Daha Fazla Göster ile listede seçili");
+  });
+
+  it("yarıda kalan kaydetmeden sonra yeniden işaretlenen belge sonraki yenilemede seçimden düşmez", async () => {
+    await yeniOfis();
+    const ids = await taslaklar(202, 12000);
+    const e = await ekran(ids, {
+      araya: async sira => {
+        if (sira === 1) throw koptu();
+      },
+    });
+    await e.bulkIssue();
+    assert.deepEqual(await e.ekranda(), [2, 2, 2, 0]);
+    const [ilk] = e.view.selected;
+    await must("başka oturum kaydeder", admin.post(`${W}/invoices/${ilk}/issue`, {}));
+    e.view.selected.clear();
+    e.view.selected.add(ilk); // bu kez iptal edilmek için
+    await e.loadList(false, { quiet: true });
+    assert.deepEqual(await e.ekranda(), [1, 1, 0, 1]);
   });
 });
