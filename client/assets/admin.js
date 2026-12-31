@@ -806,6 +806,14 @@
         // Yargıç K2 (plan §3.8, §3.9 K7): banka hesabını eksiye düşüren geri yükleme Uyar'daki hesapta sorulur ("Yine de Geri Yükle" →
         // negativeOk). Engelle (cash-blocked), pasif hesap ve yetki engeli sorulmaz; nedeni bildirilir. Hakem K5: banka hesabının reddi
         // cash-negative + accountId (plan §7).
+        // 2.5.8: siparişte kalandan fazlasını yazan fatura / taslak geri yüklenirken de sorulur.
+        if (error?.data?.code === "order-exceeds") {
+          const more = await HOF.confirm({ title: "Siparişten Fazla", message: `${error.message} Yine de geri yüklensin mi?`, confirmLabel: "Yine de Geri Yükle", cancelLabel: "Vazgeç", danger: true });
+          if (!more) throw new HOF.ApiError("Geri yüklenmedi: siparişte kalandan fazlasını yazıyor.", 409, { code: "bank-negative-cancelled" });
+          result = await send({ orderForce: true });
+          HOF.toast(result.message || "Geri yüklendi.", { type: "success" });
+          return loadTrash();
+        }
         if (error?.data?.code !== "cash-negative" || !error.data.accountId) throw error;
         const go = await HOF.confirm({ title: "Eksi Bakiye", message: String(error.message || "").replace(/Yine de kaydedilsin mi\?\s*$/, "Yine de geri yüklensin mi?"), confirmLabel: "Yine de Geri Yükle", cancelLabel: "Vazgeç", danger: true });
         if (!go) throw new HOF.ApiError("Geri yüklenmedi: işlem banka hesabının bakiyesini eksiye düşürüyor.", 409, { code: "bank-negative-cancelled" });

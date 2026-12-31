@@ -1061,7 +1061,7 @@
       return post(doc, "close", cancels(doc) ? `${number} iptal edildi.` : `${number} kapatıldı.`);
     }
     if (act === "open") return post(doc, "open", `${number} yeniden açıldı.`);
-    if (act === "collect") return HOF.accounts?.collect(doc.accountId, { note: `${number} siparişi için kapora` });
+    if (act === "collect") return HOF.accounts?.collect(doc.accountId, { note: `${number} siparişi için kapora`, deposit: true });
     if (act === "invoice") return toInvoice(doc.id);
     if (act === "whatsapp") return shareWhatsapp(doc, target.dataset.wa);
     if (act === "email") return shareEmail(doc);

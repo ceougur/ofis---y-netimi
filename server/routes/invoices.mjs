@@ -4761,12 +4761,13 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     ok(res, { cheques: cheques()?.invoiceCheques ? cheques().invoiceCheques.portfolio() : [] });
   });
   /**
-   * 2.5.8 Taksitli satış formunun avans bilgisi (yalnız ödeme taksitliyken; kayıtla aynı işlev — ekranda ikinci hesap yok): usable: bu faturaya düşecek avans, checked: kutunun durumu, amount: düşülen,
+   * 2.5.8 Satış formunun avans bilgisi (taksitli satışta ve siparişten gelen faturada; kayıtla aynı işlev — ekranda ikinci hesap yok; taksitsizde yalnız usable ve note): usable: bu faturaya düşecek avans, checked: kutunun durumu, amount: düşülen,
    * split: taksitlere bölünecek. note (S-258-56): siparişten gelende sipariş gününden bu yana, siparişsizde son gün alınan paranın başka borçlara sayılan kısmı. Bilgi yoksa null.
    */
   function advanceView(user, body, doc, editedId) {
     const p = body.payment && typeof body.payment === "object" ? body.payment : {};
-    if (doc.kind !== "sale" || p.rest !== "installments" || !doc.account.id || !canUser(user, "plans.manage")) return null;
+    const planned = p.rest === "installments" && canUser(user, "plans.manage");
+    if (doc.kind !== "sale" || !doc.account.id || !(planned || (doc.order && body.payment))) return null;
     const sum = list => (Array.isArray(list) ? list : []).reduce((total, item) => total + (Number(typeof item?.amount === "number" ? item.amount : parseAmount(item?.amount)) || 0), 0);
     const rest = roundMoney(c2(doc.money.payable) - sum(p.cash) - sum(p.cheques));
     if (!(rest > 0.005)) return null;
@@ -4784,7 +4785,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const money = since ? found.received.filter(line => line.date >= since) : [];
     const received = money.reduce((total, line) => total + line.minor, 0);
     const elsewhere = received - money.reduce((total, line) => total + line.here, 0);
-    return { usable, checked: Boolean(own?.wanted), amount, split: roundMoney(rest - amount), ...(elsewhere > 0 ? { note: { received: received / 100, elsewhere: elsewhere / 100, date: last, order: Boolean(doc.order) } } : {}) };
+    return { usable, ...(planned ? { checked: Boolean(own?.wanted), amount, split: roundMoney(rest - amount) } : {}), ...(elsewhere > 0 ? { note: { received: received / 100, elsewhere: elsewhere / 100, date: last, order: Boolean(doc.order) } } : {}) };
   }
   // Ön hesap her değişiklikte koşar: aynı veri durumunda aynı ölçüm yinelenmez.
   let advanceMemo = { key: "", value: null };

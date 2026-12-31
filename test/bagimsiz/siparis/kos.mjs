@@ -146,7 +146,12 @@ async function surucu(ilkGun) {
         ...(o.cari && !o.yeniCari ? { accountId: cariNo(o.cari) } : {}),
         ...(o.onay ? { expiredOk: true } : {}),
       };
-      const sonuc = await iste("post", `${T}/${teklif.id}/accept`, body);
+      const kabul = ek => iste("post", `${T}/${teklif.id}/accept`, { ...body, ...ek });
+      // Adı benzeyen cari sorulursa olayın dediği yapılır: yeni cari açılır.
+      const sonuc = await kabul({}).catch(error => {
+        if (error.code !== "account-candidates" || !o.yeniCari) throw error;
+        return kabul({ newAccount: true, seen: (error.body.candidates || error.body.details?.candidates || []).map(aday => aday.id) });
+      });
       const siparis = sonuc.order;
       ac.siparis.set(o.siparis, { id: siparis.id, accountId: siparis.accountId, girdi: teklif.girdi, satir: new Map(siparis.lines.map(line => [teklif.ad.get(line.sourceLineId), line.id])), ad: new Map(siparis.lines.map(line => [line.id, teklif.ad.get(line.sourceLineId)])) });
       if (o.yeniCari) ac.cari.set(o.cari, sonuc.account.id);
@@ -207,7 +212,15 @@ async function surucu(ilkGun) {
     iade: async o => {
       const kayit = al(ac.fatura, o.fatura);
       const asil = await iste("get", `${W}/invoices/${kayit.id}`);
-      const lines = o.satirlar.map(s => ({ originLineId: asil.lines[kayit.girdi.lines.findIndex(line => line.ad === s.satir)].id, qty: Number(s.miktar) }));
+      // Aynı sipariş satırı faturada iki kalemse iade miktarı kalemlere sırayla dağıtılır.
+      const lines = o.satirlar.flatMap(s => {
+        let kalan = Number(s.miktar);
+        return kayit.girdi.lines.flatMap((line, i) => {
+          const qty = line.ad === s.satir ? Math.round(Math.min(kalan, Number(line.qty)) * 1000) / 1000 : 0;
+          kalan -= qty;
+          return qty > 0 ? [{ originLineId: asil.lines[i].id, qty }] : [];
+        });
+      });
       const iade = await iste("post", `${W}/invoices`, { kind: "sale_return", profile: "KAGIT", originalId: kayit.id, issueDate: o.tarih, status: "issued", lines, payment: { cash: [] }, force: true, cashForce: true, stockForce: true });
       ac.fatura.set(o.ad, { id: iade.id, girdi: { lines } });
     },
