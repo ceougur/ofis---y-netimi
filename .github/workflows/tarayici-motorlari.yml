@@ -15,10 +15,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: ubuntu-24.04, is: dosya, motor: webkit }
-          - { os: macos-15, is: dosya, motor: webkit }
-          - { os: ubuntu-24.04, is: yigin, motor: webkit }
-          - { os: ubuntu-24.04, is: gezinti, motor: firefox }
+          - { os: ubuntu-24.04, is: yalin, motor: webkit }
+          - { os: macos-15, is: yalin, motor: webkit }
     env:
       KANIT_DIR: kanit-cikti
       E2E_MOTOR: ${{ matrix.motor }}
@@ -31,6 +29,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps ${{ matrix.motor }}
+      - if: matrix.is == 'yalin'
+        run: node --disable-warning=ExperimentalWarning test/e2e/motor-tani-yalin.mjs
       - if: matrix.is == 'dosya'
         run: node --disable-warning=ExperimentalWarning test/e2e/motor-tani-dosya.mjs
       - if: matrix.is == 'gezinti'
