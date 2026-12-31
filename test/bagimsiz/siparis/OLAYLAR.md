@@ -11,7 +11,7 @@ python3 -I test/bagimsiz/siparis/oz-test.py                                     
 
 ## 1. Senaryo dosyası
 `{"ad": "...", "aciklama": "...", "kural": [...], "olaylar": [ ... ]}`. Koşucu yalnız `olaylar`'ı sırayla uygular. Elle senaryolarda olayın içindeki `bekle` elle hesaplanmış beklenendir (yalnız yazılı
-alanlar); koşucu onu olaya katmaz, isterse ayrıca karşılaştırır. Rastgele dosyada `tohum`, `islem`, `alinmayanOlay` (modelin susacağı için diziye alınmamış deneme sayısı) da vardır.
+alanlar); koşucu onu olaya katmaz, isterse ayrıca karşılaştırır. Rastgele dosyada `tohum`, `islem`, `alinmayanOlay` ve `alinmayanNeden` (modelin susacağı için diziye alınmamış denemelerin sayısı ve nedeni) da vardır.
 
 Ortak biçim:
 - `olay`: olayın adı. `bugun`: işlemin yapıldığı gün (`"2026-10-05"`); programın saati o güne kurulur, dizide geriye gitmez. `tarih`: belgenin / kaydın tarihi; `bugun`'den ileri olmaz.
@@ -32,7 +32,7 @@ Ortak biçim:
 | `teklif_yaz` | `ad, cari` (`null` = yalnız yazılmış alıcı bilgisi, kart açılmaz)`, tarih, gecerlilik` (`null` = süresiz)`, satirlar` | Yeni teklif |
 | `teklif_duzenle` | `teklif, tarih?, gecerlilik?, cari?, satirlar?` | Verilen alan değişir; `satirlar` tam yeni listedir |
 | `teklif_sil`, `teklif_geri_yukle`, `teklif_reddet`, `ret_geri_al` | `teklif` | |
-| `teklif_kabul` | `teklif, siparis` (doğacak siparişin adı)`, tarih, miktarlar?, cari?, yeniCari?, onay?` | `miktarlar`: `{satır: miktar}`, yazılmayan satır teklifteki gibi. `cari` yalnız teklifin carisi yoksa; `yeniCari: true` = kabulde açılır, yoksa var olan seçilir |
+| `teklif_kabul` | `teklif, siparis` (doğacak siparişin adı)`, tarih, miktarlar?, cari?, yeniCari?, onay?` (geçerlilik `bugun`'e göre sorulur) | `miktarlar`: `{satır: miktar}`, yazılmayan satır teklifteki gibi. `cari` yalnız teklifin carisi yoksa; `yeniCari: true` = kabulde açılır, yoksa var olan seçilir |
 | `siparis_yaz` | `ad, cari, tarih, satirlar` | Teklifsiz sipariş. `cari` `null` ya da açılmamış bir ad olabilir (red beklenir) |
 | `siparis_duzenle` | `siparis, tarih?, cari?, paraBirimi?, satirlar?` | `satirlar` tam yeni listedir; listede olmayan satır silinmiştir, yeni satır adı eklenmiştir |
 | `siparis_sil`, `siparis_geri_yukle`, `kalani_kapat`, `yeniden_ac` | `siparis` | |
@@ -43,22 +43,25 @@ Ortak biçim:
 | `fatura_geri_yukle` | `fatura, onay?` | |
 | `fatura_kopyala` | `fatura` (kaynak)`, ad` (yeni)`, tarih, yol?` (`kopya` / `tekrar`; yoksa `kopya`)`, tur?, taksit?, onceAvansiDus?, onay?` | Satırlar ve toplam kaynağınkidir. Peşin ve taksit planı KOPYALANMAZ: olayda yazılı değilse yoktur; koşucu ekranda dolu gelirse temizler |
 | `iade` | `ad, fatura, tarih, satirlar` | Faturadan satış iadesi; satırlar siparişin satır adıyla |
-| `iade_iptal` | `iade` | |
+| `iade_iptal` | `iade` | İade ve iptali yalnız devredilmemiş yılın faturasında üretilir |
 | `tahsilat` | `ad, cari, tarih, tutar` | Karta ya da faturaya BAĞLANMADAN nakit tahsilat (kapora da budur) |
 | `tahsilat_degistir`, `tahsilat_sil` | `tahsilat, tutar?, tarih?` | |
 | `borc` | `ad, cari, tarih, tutar, vade?` | Taksitsiz borç; `vade` yoksa kendi günü |
 | `borc_degistir`, `borc_sil` | `borc, tutar?, tarih?, vade?` | |
 | `taksit_karti` | `ad, cari, tarih, tutar, taksit` | Süren taksit kartı. Kart kendi borcunu TAŞIR: cari borcu `tutar` kadar artar (ayrıca `borc` olayı yazılmaz) |
 | `yil_sonu_devri` | `kesim` | `kesim` gününe kadar devir; sonraki olaylar yeni yılın dosyasındadır |
-| `yenileme_baslat`, `yenileme_bitir` | – | Devri yenileme çalışması. Aradaki `fatura_iptal` geçen yılın faturasıdır ve çalışma dosyasında yapılır |
+| `yenileme_baslat`, `yenileme_bitir` | – | Devri yenileme çalışması. Aradaki `fatura_iptal`, `fatura_sil`, `fatura_geri_yukle`, `fatura_duzenle` (yalnız satırlar + toplam, bağlı miktar artmaz), siparişsiz `fatura_yaz`, `tahsilat…` ve `borc…` geçen yılındır (tarihi kesimden sonra olamaz) ve çalışma dosyasında yapılır. Teklif / sipariş olayları, siparişten fatura / taslak ve `taslagi_kaydet` red denemesidir |
 
 Satır biçimi
 - Teklif / sipariş: `{"satir": "1", "urun": "A", "miktar": "100", "birimFiyat": "120", "birim"?: "Adet"}`. `urun: null` serbest satırdır. Kabulde sipariş satırı teklif satırının adını alır.
 - Fatura: `{"satir": "1", "miktar": "60"}` siparişin 1. satırından; ürün, birim ve fiyat yazılı değilse siparişinkidir. `urun` ya da `birim` yazılı ve siparişinkinden başkaysa o satırın ürünü / birimi
   DEĞİŞTİRİLMİŞTİR (bağ kopar). `{"satir": null, "urun": ..., "miktar": ..., "birimFiyat": ...}` siparişe bağlı olmayan satırdır. Satırda `"siparis": "S2"` başka siparişin satırını katma denemesidir (red beklenir; program
   buna hiç yol vermiyorsa koşucu olayı "yol yok = red" sayar ve bunu ayrıca sayar).
-- `taksit`: `{"adet": 5, "ilkVade": "2026-11-10", "aralik": 1}`; aralık ay. Vade günü en çok 28'dir.
+- `taksit`: `{"adet": 5, "ilkVade": "2026-11-10", "aralik": 1}`; aralık ay. İlk vade ayın 29–31'i olabilir (N16).
 - `onceAvansiDus`: "Önce Avansı Düş". Yazılı değilse koşucu ekranın getirdiği hâle DOKUNMAZ (siparişten kesilende işaretli, siparişsizde işaretsiz gelmesi beklenir). Taksitsiz faturada anlamı yoktur.
+  Taksitsiz fatura sonradan taksitlenirken de böyledir (N17). `taksit: null` ile taksitsize dönen faturada `vade` olayda yazılıdır (`null` = kendi günü).
+- Düzenlenen faturaya yeni bağlı satır eklenmez, kopmuş satır yeniden bağlanmaz (N8); silinmiş sipariş satırının adı yeniden kullanılmaz. Bu olaylar dizide hiç yoktur.
+- Devirsiz ikiz (`--devirsiz`): yıl sonu ve yenileme olayları ile yalnız `kapanmis_yil` / `yenileme` yüzünden reddedilen işlemler çıkarılmıştır.
 
 Örnekler
 ```json
@@ -71,7 +74,9 @@ Satır biçimi
 ## 3. Beklenen çıktı (olay başına bir kayıt)
 `{"sira": 7, "olay": "...", "sonuc": "kabul|red|sus", "nedenler": [...], "durum": {...}}`
 
-`red`: program işlemi yapmamış olmalı, hiçbir sayı değişmez. `nedenler` aynı anda geçerli bütün nedenlerdir; programın gösterdiği tek neden bunlardan biriyse yeterlidir. Sınıflar:
+`red`: program işlemi yapmamış olmalı, hiçbir sayı değişmez. `nedenler` aynı anda geçerli BÜTÜN nedenlerdir (N23; sırası anlamsızdır); programın gösterdiği tek neden bunlardan
+biriyse yeterlidir. Her neden, öbürleri hiç yokmuş gibi ayrı sorulur: istek uygulansaydı bu kural çiğnenir miydi? Tek ayrılık: iptal edilmiş faturayı düzenlemede yalnız `iptal_edilmis` (ve varsa `kapanmis_yil`)
+yazılır, yeni değerler denetlenmez. Sınıflar:
 
 | Neden | Anlamı |
 |---|---|
@@ -81,11 +86,19 @@ Satır biçimi
 | `cari_zorunlu` · `cari_yok` | Teklifsiz siparişte cari seçilmemiş · öyle bir cari yok |
 | `siparis_kapali` · `siparis_silinmis` · `durum_uygun_degil` | Kapatılmış siparişe yazma · siparişi silinmiş · bu durumda kapatılamaz / açılamaz |
 | `faturalananin_altinda` · `faturali_satir_silinemez` · `cari_degistirilemez` · `para_birimi_degistirilemez` | Sipariş (ya da bağlı fatura) düzenleme sınırları |
+| `faturali_satir_urunu` | Yaşayan faturada / taslakta geçen sipariş satırının ürünü ya da birimi değiştiriliyor (N5) |
+| `gecerlilik_once` | Geçerlilik günü teklif tarihinden önce (N3) |
+| `kapanmis_yil` · `kesim_oncesi_taslak` | Devredilmiş yılın faturası, tahsilatı, borcu · kesimden eski taslak varken devir (N9) |
+| `iptal_edilmis` · `taslak_iptal` · `iade_var` | İptal edilmiş faturayı düzenleme / silme / tekrarlatma · taslağı iptal · yaşayan iadesi olan fatura (N11) |
+| `numara_tarih_sirasi` | Fatura tarihi numara sırasını bozuyor ya da başka yıla alınıyor (N12) |
+| `vade_once` | İlk vade ya da vade belge gününden önce (N13) |
+| `odeme_sayilmis` | Kendi peşini dışında para sayılmış taksitsiz fatura taksitlenmek isteniyor (N17) |
 | `yasayan_fatura` · `baska_siparis_yasiyor` | Sipariş silinemez · eski sipariş geri yüklenemez |
 | `karisik_siparis` · `zaten_iptal` · `yenileme` | İki siparişin satırı tek faturada · ikinci iptal · yenileme çalışması sürüyor |
 
 `sus`: girdi bu durumu söylemiyor (KARARLAR.md SORU listesi). Program ne yaparsa yapsın karşılaştırılmaz; dokunulan belge ve komşuları o andan sonra `{"sus": neden}` olur, değeri `null` olan alan karşılaştırılmaz.
 Koşucu `sus` ve `null` SAYISINI yazar. Üretici böyle olay üretmez; yalnız `e30` senaryosunda vardır.
+`null` kalan yerler: iade girilmiş carinin parası (kapsam dışı) ve siparişi silinmişken reddedilip reddi geri alınmış teklifin `durum`'u (SORU 3).
 
 `durum`
 ```json
