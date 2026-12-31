@@ -132,7 +132,7 @@ export const writtenByDevir = row => row.createdAt === `${devirDayOf(row.id)}T00
  * Seçilen belgenin devir kalemini 0,00 TL ile yazar (tamamı şüpheliye alınmış faturanın kalemi gibi — S-MSUX-1 = A; tutarı devrin toplam satırındadır, bakiye ve defter değişmez). Bağı / mahsubu yazan
  * işlemin içinde çağrılır; satır varsa ya da belge devir kalemi değilse bir şey yapmaz. Kilitli döneme satır girmez: gün, Dönem Kilidi'nin ertesi günüdür.
  */
-export function openReopened(store, accountId, id, { userId, at, lock = "" }) {
+export function openReopened(store, bank, accountId, id, { userId, at, lock = "" }) {
   if (!/^devir-\d{4}-kalem-(?:inv|line):/.test(String(id || "")) || store.get("SELECT 1 AS found FROM account_entries WHERE id = ?", id)) return;
   const row = historyRows(store, [{ id, accountId }]).get(id);
   if (!row) return;
@@ -143,6 +143,7 @@ export function openReopened(store, accountId, id, { userId, at, lock = "" }) {
      SELECT ?, ?, ?, 0, ?, ?, '', '', ?, ?, 0, ?, ?, run_id, '' FROM devir_history WHERE account_id = ? ORDER BY year DESC LIMIT 1`,
     id, accountId, row.kind, free, row.note, row.dueDate, row.expectedDate, userId, at, accountId,
   );
+  bank.assertWrittenNonMoney("account_entries", id);
 }
 /**
  * Devir fatura kalemleri, invoices().openItems satır biçiminde ({ id, number, kind, side, accountId, accountName, phone, dueDate, issueDate, payable, open, state, days, devirKalemi }).

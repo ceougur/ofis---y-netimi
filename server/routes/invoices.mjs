@@ -5424,7 +5424,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     if (date < row.issueDate || (counterType === "invoice" && date < counter.issueDate) || (counterType === "entry" && date < counter.date)) throw new HttpError(409, "Mahsup tarihi iki belgenin tarihinden önce olamaz.", { code: "offset-date-before" });
     const id = newId("offset");
     store.tx(() => {
-      if (counterType === "entry") openReopened(store, row.accountId, counterId, { userId: user.id, at: now(), lock: period?.lockedUntil?.() || "" });
+      if (counterType === "entry") openReopened(store, bank, row.accountId, counterId, { userId: user.id, at: now(), lock: period?.lockedUntil?.() || "" });
       store.run("INSERT INTO invoice_offsets (id, account_id, invoice_id, counter_type, counter_id, amount, date, note, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", id, row.accountId, row.id, counterType, counterId, amount, date, note, user.id, now());
       audit(user, "invoice.offset", row.id, { number: row.number, counterType, counterId, amount, date, note });
     });

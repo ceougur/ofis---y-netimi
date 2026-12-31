@@ -3,8 +3,9 @@
 // Sekiz çift ile denenir: eski kodda her çift yazı tura (2⁻⁸ ≈ %0,4 yeşil kalma olasılığı), yeni kodda hepsi ilk açılan kayıttan düşer.
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
-import { boot, must } from "./banka-210-ortak.mjs";
+import { apiOf, boot, must } from "./banka-210-ortak.mjs";
 import { bootBank } from "./banka-210-hesap-ortak.mjs";
+import { createUser } from "./helpers.mjs";
 import { collect, customer, debt, listOf, take } from "./banka-230-supheli-ortak.mjs";
 import { islemler, saat } from "./fixtures/para-254-ortak.mjs";
 import { at } from "./fixtures/devir-d4b2-ortak.mjs";
@@ -91,6 +92,28 @@ describe("Şüpheliye almadan önce girilmiş aynı günkü tahsilat (ET-19)", (
     await p.ok("sil", p.api.del(p.w(`accounts/${C}/doubtful/${record.id}`)));
     await p.supheli(C, 350, GUN);
     assert.deepEqual(await oku(C), [350, 0, [350]], "ikinci ödeme de artık önce girilmiştir");
+  });
+
+  it("aynı gün hesaba gelen havale varken banka yetkisi olmayan cari sorumlusu da şüpheliye alır ve siler (2.5.7'deki gibi); işareti elle değiştirmek yine banka yetkisi ister", async () => {
+    const { api, server } = side;
+    const yol = x => `/api/workspace/${x}`;
+    const hesap = await p.ok("hesap", api.post(yol("bank/accounts"), { bankName: "Deneme Bankası", name: "Vadesiz", kind: "demand", opening: { date: "2026-10-01", amount: "0" } }));
+    const rol = await p.ok("rol", api.post("/api/admin/roles", { name: "Cari Sorumlusu", permissions: ["accounts.view", "accounts.collect", "accounts.manage", "accounts.doubtful"] }));
+    const sorumlu = apiOf(await createUser(server, api.client, { username: "cari-sorumlusu", role: rol.id }));
+    const C = (await p.ok("cari", api.post(yol("accounts"), { name: "Havale Gelen", type: "customer", registeredOn: "2026-11-01" }))).id;
+    await p.ok("borç", api.post(yol(`accounts/${C}/entries`), { kind: "debt", amount: "500", date: "2026-11-01", dueDate: "2026-11-05", note: "iş" }));
+    const { entryId } = await p.ok("havale", api.post(yol(`accounts/${C}/entries`), { kind: "in", amount: "100", date: GUN, method: "bank", finRef: hesap.id, note: "havale" }));
+    const satir = () => ({ ...side.store.get("SELECT amount, date, method, fin_ref AS hesap, doubtful_skip AS isaret FROM account_entries WHERE id = ?", entryId) });
+    const once = satir();
+    assert.deepEqual([once.hesap, once.isaret], [hesap.id, 0]);
+    const { record } = await p.ok("sorumlu şüpheliye alır", sorumlu.post(yol(`accounts/${C}/doubtful`), { amount: "400", date: GUN, reason: "lawsuit", note: "" }));
+    assert.equal(record.remainingMinor, 40000);
+    assert.deepEqual(satir(), { ...once, isaret: 1 }, "yalnız işaret değişir; tutar, gün, yol ve hesap aynı");
+    await p.ok("sorumlu siler", sorumlu.del(yol(`accounts/${C}/doubtful/${record.id}`)));
+    assert.deepEqual(satir(), once, "hiç yapılmamış gibi");
+    const elle = await sorumlu.put(yol(`accounts/${C}/entries/${entryId}`), { kind: "in", amount: "100", date: GUN, method: "bank", finRef: hesap.id, note: "havale", doubtfulSkip: true });
+    assert.deepEqual([elle.status, elle.code], [403, "bank-permission"], "elle işaret: kural değişmedi");
+    assert.deepEqual(satir(), once);
   });
 
   it("yanlış alınan kayıt silinince ve geri yüklenince hiç yapılmamış gibi: işaret kayıtla gider, gelir", async () => {

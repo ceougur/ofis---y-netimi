@@ -1402,7 +1402,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     return invoice.id;
   };
   // 2.5.8 (A24): bağ, satırı yazılmamış eski faturaya kuruluyorsa kalemi bağı yazan işlemin içinde yazılır (invoiceLink yalnız doğrular; istek reddedilirse satır da kalmaz).
-  const openLinked = (user, accountId, invoiceId) => openReopened(store, accountId, invoiceId, { userId: user.id, at: now(), lock: period?.lockedUntil?.() || "" });
+  const openLinked = (user, accountId, invoiceId) => openReopened(store, bank, accountId, invoiceId, { userId: user.id, at: now(), lock: period?.lockedUntil?.() || "" });
   // 2.4.6 madde 9 (DB1; v2.1.0 R1 düzeni — iade belgesinin kendi geri ödemesi): cari kartından girilen Ödeme / Tahsilat'ın geri ödediği iade (formda
   // "Kapatılacak Fatura" seçeneği — K-d; saklandığı yer account_entries.refund_of, invoice_id boş kalır: şüpheli alacak kuralı ve yevmiye değişmez).
   // Ödeme → müşteriye geri ödenen satıştan iade (iade faturası ya da faturasız stok Satış İadesi, açık hesap); Tahsilat → tedarikçinin geri ödediği alıştan
