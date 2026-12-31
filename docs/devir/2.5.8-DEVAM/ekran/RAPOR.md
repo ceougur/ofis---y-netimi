@@ -28,14 +28,14 @@ T1-23: ülkesi boş cari Düzenle'de "Türkiye" görünmez; yeni caride Türkiye
 Plandan ayrılanlar: (1) K4 soru değil yazı (onaylanan şık). (2) K3 iptalde ters kayıt iptal gününün ayına yazıldığı için pencere "Ekim mahsubu yapılmış; iptalin KDV'si Kasım 2026 ayına yazılır, yapılmış mahsup değişmez" der; "o ayın KDV'si değişir" cümlesi yalnız iptal günü mahsuplu aydaysa çıkar. (3) b6 Düzelt'te kayıtlı hesabı değiştirmesin diye yalnız yeni işlemde ve el değmemiş kutuda. (4) b7 yalnız "boş bırakılamaz" yazısını siler; sunucunun nedeni durur.
 
 ## 4. Beklentisi değişen testler
-S-258-16: `senaryo-dokunmadan-fatura` ciro adımı (kalan 949,75), `senaryo-dokunmadan-para` kapalı kart satırı, `inceleme-226-2` cümlesi. S-258-42: `senaryo-dokunmadan-para` ülke satırı. **Görev metninde sayılmayan bir tane:** `senaryo-dokunmadan-fatura` "carinin adresi değişti" adımı. Vergi no'suz müşteride belge ilk kayıtta karttaki adresi alır; S-258-48'in tablosu ("Kartın adı ve adresi") bunu söylüyor, eski beklenti onunla çelişiyordu.
+S-258-16: `senaryo-dokunmadan-fatura` ciro adımı (kalan 949,75), `senaryo-dokunmadan-para` kapalı kart satırı, `inceleme-226-2` cümlesi. S-258-42: `senaryo-dokunmadan-para` ülke satırı. **Görev metninde sayılmayan iki tane:** (1) `senaryo-kucuk-255` F5-10d: başka kayıt açıkken pencerenin başlığı artık "Kaydın Notu Değişti" (S-258-16, b9'un yazısı). (2) `senaryo-dokunmadan-fatura` "carinin adresi değişti" adımı. Vergi no'suz müşteride belge ilk kayıtta karttaki adresi alır; S-258-48'in tablosu ("Kartın adı ve adresi") bunu söylüyor, eski beklenti onunla çelişiyordu.
 
 ## 5. Kırmızılar ve mutasyon
 Taban kopyasında, nedenleri okundu: duzeltilen-ad 4/5 düştü · cek-no 3/4 · kdv-mahsup-uyari 4/5 · gider-fatura-uyari 2/4 · kucuk-yazilar 8/9 (b4'ün sunucusu eskiden de doğruydu; ekranda kırmızı) · senaryo-kucuk-258: adım 1'de 8, adım 2–8'de her kalemde kırmızı.
 Elle mutasyon 10 / 10 yakalandı (K2, b2, b3 ×2, K3 ×2, ET-11 ×2, ET-61 ×2). Rastgele dizi koşulmadı (para çekirdeğine dokunulmadı).
 
 ## 6. Denenen / denenmeyen / bilinen sınırlar
-DENENEN: 67 test dosyası, 1.045 / 1.045 (TZ=UTC, atlanan 0): beş yeni dosya, komşular, kaynak tarayıcılar, şema kapısı komşuları, bütün `test/*-258`. senaryo-kucuk-258 ci.yml satırıyla GEÇTİ 101 / 101; senaryo-dokunmadan-para 1.312 / 0; E2E-KOMSU. Değişen pencerelerin 1366×768 ve 390×844 görüntülerine bakıldı.
+DENENEN: 67 test dosyası, 1.045 / 1.045 (TZ=UTC, atlanan 0): beş yeni dosya, komşular, kaynak tarayıcılar, şema kapısı komşuları, bütün `test/*-258`. senaryo-kucuk-258 ci.yml satırıyla GEÇTİ 101 / 101; senaryo-dokunmadan-para 1.312 / 0; senaryo-dokunmadan-fatura tamamı 574 / 1 (kalan tek adım yukarıdaki adres beklentisi; düzeltilince o adım ayrıca 20 / 0, tamamı yeniden koşulmadı); senaryo-211 61 / 61, gunluk-255 112 / 0, banka-210b 90 / 0, fatura-iptal-255 27 / 0; senaryo-kucuk-255 tamamı 191 geçti, 1 kaldı (yukarıdaki F5-10d; düzeltilince F5 bölümü 81 / 0). TZ=Europe/Istanbul: 9 dosya, 109 / 109. Değişen pencerelerin 1366×768 ve 390×844 görüntülerine bakıldı.
 DENENMEYEN: tam `npm test`, bütün e2e, Windows, 100 binlik ölçüm (yasak / ana oturumda); özel rolle (fatura yetkisi var, banka yetkisi yok) uyarı yolu — varsayılan personel çek ve fatura uçlarında zaten 403 alır; a12 ve b13 ekranda (API'den sınandı); gelen e-Fatura formunda ET-11 yazısı ekranda.
 BİLİNEN SINIRLAR:
 - Aynı sekmede aynı numara iki satırdaysa ve görevde (kişi adı saklı değil) numara aynı sekmede başka kişiye geçtiyse Kayda Git ayıramaz.
@@ -46,7 +46,7 @@ BİLİNEN SINIRLAR:
 
 ## 7. Yeni bulgular (düzeltilmedi)
 **B1 — KDV Mahsup Fişi penceresinde ay kutusu alttaki cümleye değiyor** (`client/assets/hof-tax.js`; RAPOR ajanı gördü, bu pakette bakılmadı). Sayılar doğru. Uç durum değil. A (ÖNERİ): GÖRÜNÜM paketinde boşluk verilsin. B: Sonraki sürüme kalsın. C: Böyle kalsın.
-**B2 — Telefon genişliğinde (390) fatura formunda belge numarası sağdan kesiliyor** (senaryo görüntüsü 2-kdv-mahsup-390; bu paketten önce de böyle, forma dokunulmadı). Bilgisayarda düzgün. Uç durum (dar pencere). A (ÖNERİ): GÖRÜNÜM paketinde numara alta insin. B: Sonraki sürüme. C: Uç durum, böyle kalsın.
+**B2 — Telefon genişliğinde (390) fatura formunda belge numarası sağdan kesiliyor** (senaryo görüntüsünde görüldü; bu paket form başlığına ve onun biçimine dokunmadı, `git diff` ile bakıldı). Bilgisayarda düzgün. Uç durum (dar pencere). A (ÖNERİ): GÖRÜNÜM paketinde numara alta insin. B: Sonraki sürüme. C: Uç durum, böyle kalsın.
 
 ## 8. Kılavuz ve sürüm notu sözleri
 Kılavuz: "Kayda Git, kişinin kendi kaydını açar; kişi tabloda yoksa program sorar." · "Müşterinin adını kartta düzelttiyseniz faturayı Düzenle ile yeniden kaydedin; belge yeni adı ve adresi alır." · "KDV mahsubu yapılmış ayın faturasını değiştirirseniz program uyarır; mahsubu geri alıp yeniden yapın."
