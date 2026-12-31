@@ -8,7 +8,7 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
-import { DEVIR_TABLE_CLASSES, POS_CARRY_SALES_SQL } from "./plan-reader.mjs";
+import { DEVIR_TABLE_CLASSES, POS_CARRY_SALES_SQL, doubtfulAt } from "./plan-reader.mjs";
 import { removeDevirVouchers } from "../ledger-vouchers.mjs";
 import { nextDayOf, writeOpenings } from "./apply.mjs";
 import { ARCHIVE_ROOT, archiveDirOf, archiveFileOf, readArchiveFacts, readDevirYears } from "./archives.mjs";
@@ -323,6 +323,7 @@ export function renewConflicts({ bonds, oldItems, newItems, unchangedItems = old
 /**
  * 2.5.8 (S-258-13 = A, S-YEN-1 = A): yeni yılda bağlanan geçen yıl belgesinin KENDİ tutarı — Kapatılacak Fatura'nın ve Mahsup Et'in sınırı: faturada kendi açığı, elle Borç / Alacak Yaz'da mahsupları
  * düşülmüş tam tutarı. 31.12'de karşı belgeye netleşmiş kısım yeni yılda serbesttir: devrin yazdığı NET kalemle ölçülse bağa yeten belge Bitir'i durdurur, bağın altına inen belge geçerdi.
+ * Ölçü planınki gibi 31.12'dedir: iki dosyada da duran Ocak kayıtları (devirden önce yazılmış tahsilat, iade, mahsup, şüpheli) sayılmaz — sayılsa bağın kendisi belgeden iki kez düşerdi.
  * store: geçen yılın dosyası (taban ya da düzeltilmiş); wanted: Map(kalem → cari). Dönüş: Map(kalem → { cari, minor, belgeNo }); iptal edilmiş, silinmiş, taksitlendirilmiş belge ile öbür
  * kalem türleri listede yoktur.
  */
@@ -336,8 +337,16 @@ function ownAmounts(store, K, wanted) {
       return known.get(cari);
     };
   };
-  const queueOf = memo(cari => buildObligations(input.accountInput(cari, K)));
-  const usedOf = memo(cari => entryOffsets(store, cari));
+  const doubtful = doubtfulAt(store, K).byParty;
+  const queueOf = memo(cari => {
+    const lines = (input.ledgerLines({ ids: [cari] }).get(cari) || []).filter(line => line.date <= K);
+    const written = new Set(lines.filter(line => line.origin === "invoice").map(line => line.sourceId));
+    const settled = input.accountSettleInput(cari, lines, nextDayOf(K));
+    settled.invoices = settled.invoices.filter(invoice => written.has(invoice.id));
+    settled.offsets = settled.offsets.filter(offset => offset.date <= K);
+    return buildObligations(input.withExtras(settled, input.obligationExtras(cari, doubtful), cari));
+  });
+  const usedOf = memo(cari => entryOffsets(store, cari, K));
   const manual = (cari, id, amount) => ({ cari, minor: minorOf(amount) - minorOf(usedOf(cari).get(id)), belgeNo: "" });
   // Bu dosyadan da önceki yılın belgesi (ikinci devir): kendi satırı yoktur, devrin geçmişindedir.
   const older = memo(cari => new Map([

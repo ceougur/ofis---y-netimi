@@ -241,7 +241,7 @@ function tableCounts(store, K) {
 }
 
 /** Şüpheli kayıtların K'deki durumu: yükleyiciler aynen, ≤K kayıt / karşılık / alacak satırlarıyla ayırıcı (lib/doubtful-gl.mjs allocateDoubtful) — K sonrası tahsilat 128'i düşürmesin. */
-function doubtfulAt(store, K) {
+export function doubtfulAt(store, K) {
   const rows = doubtfulRows(store);
   if (!rows.records.length) return { list: [], byParty: new Map(), rows, parties: new Set() };
   const records = rows.records

@@ -125,14 +125,15 @@ export function pastManualEntries(store, accountId, kind) {
   return history.lines.filter(line => line.origin === "account" && line.kind === kind)
     .map(line => ({ id: `devir-${history.year}-kalem-line:${line.id}`, kind, amount: (cents(line.debit || line.credit) - (used.get(line.id) || 0)) / 100, date: line.date }));
 }
-/** Carinin satır mahsupları, belgenin asıl kimliğiyle (devir kaleminde eski satırınki; Devri Yenile'nin boşalttığı bağda arşiv başvurusunki): Map(kimlik → TL). */
-export function entryOffsets(store, accountId) {
+/** Carinin (until verildiyse o güne kadarki) satır mahsupları, belgenin asıl kimliğiyle (devir kaleminde eski satırınki; Devri Yenile'nin boşalttığı bağda arşiv başvurusunki): Map(kimlik → TL). */
+export function entryOffsets(store, accountId, until = "") {
   const refs = Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'archive_refs'"));
   const out = new Map();
   for (const { id, total } of store.all(
     `SELECT ${refs ? "COALESCE(NULLIF(o.counter_id, ''), (SELECT r.archive_id FROM archive_refs r WHERE r.src_table = 'invoice_offsets' AND r.src_id = o.id AND r.field = 'counter_id'), '')" : "o.counter_id"} AS id, SUM(o.amount) AS total
-     FROM invoice_offsets o WHERE o.counter_type = 'entry' AND o.account_id = ? GROUP BY 1`,
+     FROM invoice_offsets o WHERE o.counter_type = 'entry' AND o.account_id = ? AND o.date <= ? GROUP BY 1`,
     accountId,
+    until || "9999-12-31",
   )) out.set(sourceOf(id), (cents(out.get(sourceOf(id))) + cents(total)) / 100);
   return out;
 }

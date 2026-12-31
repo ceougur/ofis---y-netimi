@@ -17,7 +17,7 @@ import { bootVersion, tagsAvailable } from "./guvenilirlik/surumler.mjs";
 import { removeTestDir } from "./helpers.mjs";
 import { bitir, yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
 import { at } from "./fixtures/devir-d4b2-ortak.mjs";
-import { alis, borcYaz, cek, devret, elle, fatura, faturaya, g, karsiliksiz, kos, odeme, sorgu, tahsilat, taksitliFatura } from "./fixtures/ikiz-255-ortak.mjs";
+import { alis, borcYaz, cek, devret, elle, fatura, faturaya, g, karsiliksiz, kos, odeme, once, sorgu, tahsilat, taksitliFatura } from "./fixtures/ikiz-255-ortak.mjs";
 import { islemler, saat } from "./fixtures/para-254-ortak.mjs";
 import { rastgeleIkiz } from "./fixtures/devir-rastgele-bag-258.mjs";
 
@@ -207,6 +207,9 @@ describe("2.5.8 — yeni yılda seçilmiş geçen yıl belgesi Devri Yenile otur
     "netleşmemiş alışa dokunulmaz, unutulan 400'lük satış eklenir": { adim: [alis("10.12", 400, "20.12"), fatura("09.01", 900, "20.04"), mahsup("11.01", 1, 400)], is: [unutulan(400)], bakiye: 900, acik: ["satış 400", "satış 500"] },
     "300 tahsilat bağlı netleşmiş satış 350 olur": { adim: [...ikili, bagla("11.01", 0, 300)], is: [duzenle(0, "05.12", 350)], bakiye: -350, acik: ["alış 400", "satış 50"] },
     "300 tahsilat bağlı netleşmiş satış 250 olur": { adim: [...ikili, bagla("11.01", 0, 300)], is: [duzenle(0, "05.12", 250)], neden: durur("11\\.01\\.2027 tarihli tahsilat 300,00 TL", "250,00 TL \\(önceki 400,00 TL\\)") },
+    // Ocak kaydı devirden önce yazılmışsa düzeltilen dosyada da durur: belgenin 31.12 tutarından düşülürse Bitir haksız durur (900 − 600 = 300 < 600; 500 − 300 = 200 < 300).
+    "devirden önce yazılmış 600 tahsilat bağlı satış 900 olur, unutulan 500'lük alış eklenir": { adim: [fatura("05.12", 1000, "20.12"), once(elle("03.01", async (p, o) => p.kayit(o.C, "in", 600, "2027-01-03", { invoiceId: o.f[0].id })))], is: [duzenle(0, "05.12", 900), unutulan(500, { kind: "purchase" })], bakiye: -200, acik: ["alış 500", "satış 300"] },
+    "devirden önce yazılmış 300 mahsup: Alacak Yaz 500'e iner, yeter": { adim: [fatura("05.12", 600, "20.12"), alacakYaz("10.12", 600), once(fatura("03.01", 900, "20.04")), once(mahsup("04.01", 1, 300))], is: [yaz(500)], bakiye: 1000, acik: ["satış 600", "satış 600"] },
     "çek bağlı netleşmiş satış iptal edilir": { adim: [...ikili, elle("11.01", async (p, o) => cek("11.01", 400, "01.04", { invoiceId: (await p.secici(o.C))[0].id })[1](p, o))], is: [iptal(0)], neden: /11\.01\.2027 tarihli [^"]*çek[^"]*: bağlı olduğu devir kalemi düzeltmeden sonra kalmıyor/ },
   };
   for (const [ad, h] of Object.entries(OTURUM)) it(ad, { timeout: 200_000 }, async () => {
