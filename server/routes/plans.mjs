@@ -438,7 +438,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const extra = tyk?.coverage?.get(plan.id)?.extra || {};
     const collected = collectedOf(map);
     const [returnedRaw, noteRaw, buyRaw] = ["returned", "nettedNote", "nettedBuy"].map(field => sumOf(map, field) + (extra[field] || 0));
-    const unplannedPaid = plan.coversBalance ? Math.max(0, Math.min(totals.extra || 0, totals.unplanned || 0), extra.collected || 0) : 0;
+    const unplannedPaid = tyk?.coverage?.has(plan.id) ? Math.max(0, Math.min(totals.extra || 0, totals.unplanned || 0), extra.collected || 0) : 0;
     // Kartın KENDİ fazla tahsilatı (kart toplamını aşan; K8 "Fazlasını Avans Yaz" — plan §3.10/3) bugünkü gibi Tahsil Edilen'de görünür ("fazla ₺…" notuyla; karar yok).
     const ownOver = roundMoney((totals.ownPaid ?? totals.paid ?? 0) - total);
     const over = ownOver > 0 ? Math.max(0, roundMoney(ownOver - bouncedOf(plan.id))) : 0;
