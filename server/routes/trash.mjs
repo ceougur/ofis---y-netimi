@@ -220,6 +220,7 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
           money ? `${new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY" }).format(item.amount || 0)} · ${String(item.date || "").split("-").reverse().join(".")}` : "",
           item.kind === "cash" || item.kind === "plan-entry" ? (item.entry_kind === "in" ? "Tahsilat" : "Ödeme") : item.kind === "account-entry" ? { debt: "Borç", credit: "Alacak", in: "Tahsilat", out: "Ödeme" }[item.entry_kind] || "" : "",
           item.detail,
+          money && item.receipt_no ? `Makbuz ${item.receipt_no}` : "",
           where(item.dataset_key),
         ]
           .filter(Boolean)

@@ -1479,7 +1479,7 @@ export function registerDevirRoutes(router, { auth, companies, backups, maintena
     let returns = [];
     try {
       db.exec(`ATTACH DATABASE '${livePath.replaceAll("'", "''")}' AS canli`);
-      returns = db.prepare(`SELECT t.id, t.number AS no, t.issue_date AS tarih, COALESCE(a.name, '') AS cari FROM main.invoices t LEFT JOIN canli.invoices c ON c.id = t.id LEFT JOIN main.accounts a ON a.id = t.account_id
+      returns = db.prepare(`SELECT t.id, t.number AS no, t.issue_date AS tarih, COALESCE(a.name, '') AS cari, c.id IS NULL AS silinmis FROM main.invoices t LEFT JOIN canli.invoices c ON c.id = t.id LEFT JOIN main.accounts a ON a.id = t.account_id
         WHERE (c.id IS NULL OR c.status = 'cancelled') AND t.kind IN ('sale_return', 'purchase_return') AND t.status = 'issued' AND t.issue_date > ? ORDER BY t.issue_date DESC, t.rowid DESC`).all(job.kesim);
     } finally {
       db.close();

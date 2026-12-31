@@ -8,6 +8,7 @@
 //   Devri Yenile.
 import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
+import { devirYenileIletisi } from "../server/lib/devir/iletiler.mjs";
 import { bitir, yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
 import { at } from "./fixtures/devir-d4b2-ortak.mjs";
 import { devret, elle, iade, kos, once, parcaliFatura, taksitliFatura } from "./fixtures/ikiz-255-ortak.mjs";
@@ -160,5 +161,12 @@ describe("ET-27 — yeni yılda silinen iade Devri Yenile'de iptal sayılır", (
       assert.deepEqual(await borclar(p), { IPTAL: 0, SIL: 0, SILGERI: 0, SONRAGERI: 0, DURAN: 400 });
       await p.mutabakat("son");
     } });
+  });
+  // Kopyada iptal reddedilirse oturum açılmaz; neden, kullanıcının yaptığı işi söyler: silinen iade için "iptal ettiğiniz" yazmaz.
+  it("oturum açılmazsa neden, iadenin silindiğini ya da iptal edildiğini doğru söyler", () => {
+    const ayrinti = { no: "IAD2027000000001", tarih: "2027-01-04", cari: "Ayşe Yılmaz", neden: "Dönem kilitli." };
+    const metin = silinmis => { const { baslik, neOldu, neden } = devirYenileIletisi("iade-iptali", { ...ayrinti, silinmis }); return [baslik, neOldu, neden]; };
+    assert.deepEqual(metin(1), ["Yeni Yılda Silinen İade", "Yeni yılda sildiğiniz IAD2027000000001 numaralı 04.01.2027 tarihli iade faturası (cari “Ayşe Yılmaz”) geçen yılın kopyasında iptal edilemedi, düzeltme oturumu açılmadı.", "Kopyada iptal edilmeden açılan oturum yeni yıldaki silme işlemiyle çelişirdi. Programın yanıtı: Dönem kilitli."]);
+    assert.deepEqual(metin(0), ["Yeni Yılda İptal Edilen İade", "Yeni yılda iptal ettiğiniz IAD2027000000001 numaralı 04.01.2027 tarihli iade faturası (cari “Ayşe Yılmaz”) geçen yılın kopyasında iptal edilemedi, düzeltme oturumu açılmadı.", "Kopyada iptal edilmeden açılan oturum yeni yıldaki iptalle çelişirdi. Programın yanıtı: Dönem kilitli."]);
   });
 });

@@ -196,6 +196,14 @@ describe("2.5.8 15/4 — her tür kendi süzgecinde", () => {
     assert.equal((await hepsi(admin, { q: "ışıl", type: "stock" })).total, 0);
   });
 
+  // Müşteri elindeki makbuzla gelir: silinen tahsilat numarasıyla bulunur (cari kartından alınan 1, taksit kartından alınan 2 numaralı makbuz).
+  it("silinen tahsilatın makbuz numarası satırda yazar, numarayla bulunur; makbuzu olmayan satırda yazmaz", async () => {
+    const tl = value => new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY" }).format(value);
+    const makbuzlu = (await hepsi(admin, { q: "makbuz" })).rows.map(row => [row.title, row.detail]).sort();
+    assert.deepEqual(makbuzlu, [["Duran Kart", `${tl(122)} · 22.12.2026 · Tahsilat · Taksit Tahsilatı · Makbuz 2`], ["Işıl Çiçekçilik", `${tl(1250.5)} · 21.12.2026 · Tahsilat · Tahsilat · Makbuz 1`]]);
+    assert.deepEqual(await adlar(admin, { q: "makbuz 2 122" }), ["Duran Kart"]);
+  });
+
   it("yetki: listeyi göremeyen sayfayı, toplamı ve kişileri de göremez; görebilen süzgeçten ve aramadan fazlasını öğrenmez", async () => {
     const personel = await createUser(server, admin, { username: "personel1", name: "Personel Bir", role: "personel" });
     for (const query of ["", "?page=1", "?q=a", "?type=invoice", "?user=x", "?from=2026-01-01", "?to=2026-12-31"]) {
