@@ -2,18 +2,21 @@
 
 Önce `ORTAK.md` (aynı klasör) okunur ve uygulanır.
 
-- YENİ ağaç: `/tmp/claude-0/s/464153500745/scratchpad/kabul258/dar4/yeni` (içinde sürümün öbür paketleri de var; onlar bu incelemenin konusu değildir. Bir hata yalnız öbür paketle birlikteyken çıkıyorsa yine bulgudur.)
+- YENİ ağaç: `/tmp/claude-0/s/464153500745/scratchpad/kabul258/y8` (içinde sürümün öbür paketleri de var; onlar bu incelemenin konusu değildir. Bir hata yalnız öbür paketle birlikteyken çıkıyorsa yine bulgudur.)
 - ESKİ ağaç: `/tmp/claude-0/s/464153500745/scratchpad/kabul258/teklif-sunucu/eski` (müşterideki 2.5.7)
 
 ## FARK (bu paketin bütün kodu; test dosyalarını da aynı aralıkta `-- test` ile okuyun)
-- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar4/yeni show --format=%h ab85f0a1d -- server client bulut`
-- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar4/yeni show --format=%h 4c5605ef2 -- server client bulut`
-- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar4/yeni show --format=%h 9c7342edb -- server client bulut`
-- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar4/yeni show --format=%h 73f025ee7 -- server client bulut`
-- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar4/yeni diff b8af4acbc 91709db56 -- server client bulut`
+- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/y8 show --format=%h ab85f0a1d -- server client bulut`
+- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/y8 show --format=%h 4c5605ef2 -- server client bulut`
+- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/y8 show --format=%h 9c7342edb -- server client bulut`
+- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/y8 show --format=%h 73f025ee7 -- server client bulut`
+- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/y8 diff b8af4acbc 44427feb4 -- server client bulut`
+- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/y8 show --format=%h f0dc94f72 -- server client bulut`
+- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/y8 show --format=%h e2bbf7097 -- server client bulut`
+- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/y8 show --format=%h 5a41edb2b -- server client bulut`
 
 ## BU PAKETTEKİ SATIRLAR
-- 7'nin tamamı · 9 (Mahsup Et) · 62, 64, 66 ve 68'in bu farkta bulunan satırları
+- 7'nin tamamı · 9 (Mahsup Et) · 62, 64, 66 ve 68'in bu farkta bulunan satırları · 59'un tutarı düzeltilen ödeme satırı
 
 ## BAKILACAK YERLER (yön verir, sınırlamaz)
 - ölçü 1: açık kartların Kalan toplamı = borç; ölçü 2: Alınan'ların toplamı alınan parayı aşmaz; ölçü 3: geri alınan işlem hiç yapılmamış gibi (ikiz); ölçü 4: devirli = devirsiz · indirim: yaz, sil, geri yükle, düzelt; bölünmüş / kısmen bölünmüş kart; indirim + iade, iade + indirim; faturayı düzelt, iptal et, sil; kartı sil, başka cariye bağla · Mahsup Et: ikizi Alacak Yaz ve tahsilat; geri alma; iki mahsup; kısmî kart; iadeli, indirimli, avanslı kart; devirden sonra · tek borcu iki karta bölen müşteri; karttan fazla para (Fazlasını Avans Yaz)
@@ -61,6 +64,16 @@ Müşterinin 900 TL borcunu 3 taksite böldünüz, 300 TL'yi carisinden tahsil e
 
 - A (ÖNERİ): Kart yine geri gelsin, 200 TL taksitlerden düşsün (kalan 400). Hiç silinmemiş gibi.
 - B: Silindikten sonra para alındıysa geri gelmesin; kalan borca yeni kart açılsın.
+- C: Uç durum, böyle kalsın.
+
+**KULLANICININ YANITI: A**
+
+### S-258-59 · Sabah faturaya ödeme, öğleden sonra şüpheli alacak
+UÇ DURUM. 27.11.2026'da aynı hâle "böyle kalsın" demiştiniz (SK-55 = C); S-258-11 ile fatura seçilmeyen hâli değişince ikisi ayrıldı.
+S-258-11'de "önce ödediyse şüpheliden düşmesin" dediniz. O kural, ödemeyi yazarken fatura SEÇMEDİYSENİZ çalışıyor. Seçtiyseniz (500 borç, sabah 100 o faturaya, öğleden sonra kalan 400 şüpheliye) bugün yine 100 düşüyor: Şüpheli 300, Gecikmiş 100. Sabahki ödemenin bir kısmı daha eski bir şüpheli kaydı kapattıysa artan kısmında da aynısı oluyor.
+
+- A (ÖNERİ): Aynı kurala uysun: Şüpheli 400, Gecikmiş 0.
+- B: Şüpheliye alırken program "bugünkü 100 bu tutardan düşecek" diye yazsın.
 - C: Uç durum, böyle kalsın.
 
 **KULLANICININ YANITI: A**
@@ -124,4 +137,7 @@ Uç durum değil. Mehmet Bey'in 710 borcu üç takside bölünmüş: 3 Kasım 23
 - Fatura düzenlenince indirim yeni taksitlere kendi türüyle (eşit / son taksitten) yeniden bölünür. Kartın bölünmemiş kısmına düşen indirim de İndirim'dir; karttan alınabilecek en çok tutar indirimli kalandır.
 - İade ya da borç silme yalnız KENDİ işinin açık borcundan düşer; o işte karşılığı kalmayan ödenmiş para müşterinin öbür açık borçlarına geçer. Bölünmemiş kısım, borcun kendi vadesinde duran bir taksit gibidir.
 - Mahsup Et'te seçilen satışın kartında tutar ilk açık taksitten başlayarak düşer; borç ve kartın Kalan'ı değişmez. Mahsuptan önce yazılmış kapanışlar yerinde kalır.
-- SORULDU, bulgu değildir: 75, 76, 77, 78, 79 (beşinci grup) · 81 (eski faturası açık müşterinin yeni kartı) · 85'in 6. satırı · 86'nın dört satırı.
+- Kısmen bölünmüş kartta Mahsup Et'in bölünmemiş kısma düşen payı da kartın Kalan'ından düşer, "Alış" diye yazar (S-255-9 = A: alışla kapanan pay kartın Kalan'ından düşer). Yalnız gösterimdir; kapama sırası ve gecikmiş değişmez.
+- "Taksit indirimi" satırı başka faturaya mahsup edilemez; kartları görmeyen kişiye Mahsup Et penceresi kart adını yazmaz.
+- Tutarı ya da günü düzeltilen ödemede, düzeltme aynı gün kuralını bozmaz; faturaya ya da karta bağlı ödemede de.
+- SORULDU, bulgu değildir: 75, 76, 77, 78, 79 · 81 (eski faturası açık müşterinin yeni kartı) · 85'in 6. satırı · 86'nın dört satırı · taksitleri yazılmamış işin faturası iptal edilince öbür kartın kapanması · Mahsup Et'li karta iade yazılınca mahsubun "Tahsil Edilen" görünmesi · faturanın yalnız bir kısmı karttayken ya da faturanın iki kartı varken Mahsup Et'in hangi kısımdan düştüğü.

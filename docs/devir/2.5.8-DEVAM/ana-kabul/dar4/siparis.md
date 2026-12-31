@@ -2,17 +2,23 @@
 
 Önce `ORTAK.md` (aynı klasör) okunur ve uygulanır.
 
-- YENİ ağaç: `/tmp/claude-0/s/464153500745/scratchpad/kabul258/dar4/yeni` (içinde sürümün öbür paketleri de var; onlar bu incelemenin konusu değildir. Bir hata yalnız öbür paketle birlikteyken çıkıyorsa yine bulgudur.)
+- YENİ ağaç: `/tmp/claude-0/s/464153500745/scratchpad/kabul258/y8` (içinde sürümün öbür paketleri de var; onlar bu incelemenin konusu değildir. Bir hata yalnız öbür paketle birlikteyken çıkıyorsa yine bulgudur.)
 - ESKİ ağaç: `/tmp/claude-0/s/464153500745/scratchpad/kabul258/teklif-sunucu/eski` (müşterideki 2.5.7)
 
 ## FARK (bu paketin bütün kodu; test dosyalarını da aynı aralıkta `-- test` ile okuyun)
-- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/dar4/yeni diff 14c952281 2dca2928c -- server client bulut`
+- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/y8 diff 14c952281 66d33a28d -- server client bulut`
+- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/y8 show --format=%h d891964e9 -- server client bulut`
+- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/y8 show --format=%h 1fb1ef124 -- server client bulut`
+- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/y8 show --format=%h 10561ecfe -- server client bulut`
+- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/y8 show --format=%h c621baef8 -- server client bulut`
+- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/y8 show --format=%h fcf578d27 -- server client bulut`
+- `git -C /tmp/claude-0/s/464153500745/scratchpad/kabul258/y8 show --format=%h d5b3c3cc1 -- server client bulut`
 
 ## BU PAKETTEKİ SATIRLAR
-- siparişten fatura, siparişte kalan, kapora, taksitlere bölme, iptal / silme / geri yükleme, Siparişi İptal Et düğmesi, E-Posta düğmesi
+- siparişten fatura, siparişte kalan, kapora, taksitlere bölme, iptal / silme / geri yükleme, Siparişi İptal Et düğmesi, E-Posta düğmesi · ayrıca küçük farklar: 10561ecfe (57'nin 1., 67'nin 2. satırı: açılan belgede ürün değişince yeni ürün bağlanır), c621baef8 (25: günü düzeltilen alış), fcf578d27 (21: not geçmişi), 1fb1ef124 (taksit alanları insan hızında), d5b3c3cc1 (iki yazı)
 
 ## BAKILACAK YERLER (yön verir, sınırlamaz)
-- kalan: parça parça, Düzenle, iptal, sil, geri yükle, iade, iki kişi aynı anda, taslaklar, yıl sonundan sonra (arşiv), Devri Yenile · kapora: eski borçlu, taksitli, gecikmiş müşteri; fatura gününden önce / aynı gün / sonra alınan para; peşin + kapora; kaporanın silinmesi, düzeltilmesi; fatura tutarı artar / azalır; iade, indirim, Mahsup Et ile birlikte; kartların Kalan toplamı = borç; Gecikmiş doğru mu · siparişi OLMAYAN faturada hiçbir şey değişmemiş mi (kart, yanıt, PDF) · dövizli, KDV dahil, iskontolu sipariş · Kopyala ve Tekrarla bağı taşımamalı · düğmenin adı ile durumun adı, cari ve ürün silme engelinin söylediği yol · e-posta: konu, adres, uzun metin, adresi olmayan cari
+- İNSAN HIZINDA YAZIM (tuş arası 300–800 ms) ve yavaş yanıt: formun her alanında odak ve rakamlar kalıyor mu · kalan: parça parça, Düzenle, iptal, sil, geri yükle, iade, iki kişi aynı anda, taslaklar, yıl sonundan sonra (arşiv), Devri Yenile · kapora: eski borçlu, taksitli, gecikmiş müşteri; fatura gününden önce / aynı gün / sonra alınan para; peşin + kapora; kaporanın silinmesi, düzeltilmesi; fatura tutarı artar / azalır; iade, indirim, Mahsup Et ile birlikte; kartların Kalan toplamı = borç; Gecikmiş doğru mu · siparişi OLMAYAN faturada hiçbir şey değişmemiş mi (kart, yanıt, PDF) · dövizli, KDV dahil, iskontolu sipariş · Kopyala ve Tekrarla bağı taşımamalı · düğmenin adı ile durumun adı, cari ve ürün silme engelinin söylediği yol · e-posta: konu, adres, uzun metin, adresi olmayan cari
 
 ## KULLANICIYA GÖSTERİLMİŞ KURALLAR (AYNEN)
 
@@ -101,9 +107,74 @@ Uç durum değil. Gmail'i tarayıcıdan kullanan ofiste düğme bugün Windows'u
 
 **KULLANICININ YANITI: A**
 
+### S-258-21 · Aynı dosya numarası iki kişide
+2026/12 numarası bir sayfada Nil Hanım'ın, başka sayfada Mehmet Bey'in. Bugün Mehmet Bey'in kartında Nil Hanım'ın görüşme notu, telefonu ve haczi de görünüyor.
+
+- A (ÖNERİ): Yeni yazılanlar yalnız kendi kişisinde görünsün. Eskilerin sahibi bilinmiyor; ikisinde de kalsın, yanında "kime ait olduğu belli değil" yazsın.
+- B: Ayrılmasın; kartın üstünde uyarı çıksın.
+- C: Uç durum, böyle kalsın.
+
+**KULLANICININ YANITI: A**
+
+### S-258-25 · Eski alış faturası düzeltilince kart fiyatı
+Aynı halıyı 5 ve 8 Aralık'ta 100 TL'den aldınız. Sonra 5 Aralık faturasını düzeltip 130 yaptınız. Ürün kartında Alış Fiyatı 130 oluyor, oysa en son 100'den aldınız.
+
+- A (ÖNERİ): 100 kalsın: en son alış fiyatı. Fiyatlar farklıyken program zaten böyle yapıyor.
+- B: Program sorsun: "Kartın alış fiyatı da değişsin mi?"
+- C: Böyle kalsın: 130, en son düzelttiğiniz fiyat.
+
+**KULLANICININ YANITI: A**
+
+### S-258-57 · Topluca düzeltilecekler
+Bunlar açık yanlışlar; çoğu eski sürümlerde de var. Hepsini gerçek programda denedim.
+
+| Ne zaman | Bugün | Düzelince | Uç durum mu? | Bulgu |
+|---|---|---|---|---|
+| Faturada ürün adını hızlı yazdınız ("Kıskaç") ve hemen Enter'a bastınız | Satıra başka ürün geliyor (50 TL'lik Kıskaç yerine 9.000 TL'lik Kısa Dolap) | Yazdığınız ürün gelir | Uç durum değil | 7 |
+| Ağ yavaşken barkod okuttunuz, hemen 125 adet yazdınız | Miktar 251 oluyor | 125 | Uç durum (yalnız ağ yavaşken) | 7 |
+| Vadeye 31.11.2026 yazdınız (Kasım 30 çeker) | Program uyarmıyor; müşteri ertesi gün Gecikmiş Borç'ta görünüyor | "Geçerli bir tarih değil" der, kaydetmez | Uç durum değil | 8 |
+| Yıl devredildi; müşterinin 3.000'i şüphelide, 550'si normal borç | Kartında 550'lik borcun altında "Kalan 2.850" yazıyor | "Kalan 550"; şüpheli satırın altında kendi kalanı | Uç durum değil (devir yapan ofiste) | 13 |
+| Yurt dışı numarayı "+33 6 12 34 56 78 dahili 12" diye kaydettiniz | WhatsApp iletisi başka numaraya gidiyor | Sondaki not atılır | Uç durum | 5 |
+| Yazdığınız dolu faturadan Ctrl+K ile başka işe geçtiniz | Yazdıklarınız sorulmadan siliniyor | Önce sorar | Uç durum değil | 9 |
+| 500 fatura seçip Seçilenleri PDF / Excel'e bastınız (430'a kadar açılıyor) | Açılmıyor | Açılır | Uç durum | 12 |
+| Kısa ekranda Yeni Fatura'da ürün yazdınız | Öneri listesi kutudan kopuk, ekranın tepesinde | Kutunun hemen üstünde | Uç durum değil (küçük dizüstünde) | 2 |
+| Silinen şüpheli kaydın Değişiklik Geçmişi satırı | "Neden: lawsuit" | "Neden: Dava" | Uç durum | 14 |
+| Bozulan WhatsApp gönderim kaydı kenara alındı | İçindeki eski telefonlar bilgisayarda kalıyor | Bir yıl sonra kendiliğinden silinir | Uç durum | 3 |
+| Aynı durumda çıkan uyarı | "Bugün gönderilenler ikinci kez gidebilir" diyor, oysa bu ay gönderilen ekstre de gidebilir | "Bu ay" der | Uç durum | 4 |
+| Yıl devredildi; Aralık'ta satıcıya 200 TL'lik mal iade etmiştiniz. Ocak'taki alış faturasında Mahsup Et'e bastınız | Listede "Borç Yaz · 200" diye ne olduğu belli olmayan bir satır çıkıyor | Çıkmaz (devredilmemiş dosyada da çıkmıyor; iade zaten bakiyeden düşülmüş) | Uç durum | 16 |
+| Ocak satışınızı geçen yılın A-12 numaralı alış faturasıyla mahsup ettiniz | Fatura kartında "Mahsup · Alacak Yaz 01.01.2027 (Devir: A-12…)" yazıyor | "Mahsup · Alış A-12" yazar | Uç durum | 17 |
+
+- A (ÖNERİ): Hepsi düzelsin.
+- B: Yalnız uç durum olmayan beşi (yanlış ürün, tarih, kalan, silinen fatura yazısı, öneri listesi) düzelsin; uç durumlar böyle kalsın.
+- C: Böyle kalsın.
+
+**KULLANICININ YANITI: A**
+
+### S-258-67 · Topluca düzeltilecekler
+Hepsi 2.5.7'de de var.
+
+| No | Ne zaman | Bugün | Düzelince | Uç durum mu? | Bulgu |
+|---|---|---|---|---|---|
+| 1 | Faturada ilk kalemin miktarına 5 yazıp hemen ×'e bastınız | Kalem siliniyor ama 5 alttaki kalemin kutusunda görünüyor; hesap ve kayıt 1'den | Alttaki kalem kendi miktarını gösterir | Uç durum değil | 19 |
+| 2 | Yanlışlıkla Halı'yı (2.000) seçtiniz, aynı satırda Boya'ya (100) çevirdiniz | Fiyat 2.000 kalıyor | Boya'nın fiyatı gelir; elle yazdığınız fiyat kalır (teklif formu böyle) | Uç durum değil | 31 |
+| 3 | Kaleme 2 adet × 500 yazdınız, adını yazmayı unuttunuz | Kalem faturaya girmiyor, program bir şey demiyor; fatura 1.200 eksik | "2. kalemin adı boş" der, kaydetmez | Uç durum değil | 32 |
+| 4 | Telefonda internet yavaşken Tahsilat Gir'de 250 yazıp hemen Kaydet'e bastınız | Pencere kapanıyor, tahsilat YAZILMIYOR, program bir şey demiyor | Kaydediyor | Uç durum | 33 |
+| 5 | Bilgisayar telefona özet yollarken (birkaç saniye) 400 tahsilat girdiniz, sonra kapattınız | Telefonda borç 900 | 500 | Uç durum | 34 |
+| 6 | Devri Yenile Ocak'ın devreden KDV'sini değiştirdi; Ocak KDV mahsubunu yenilemeden ertesi yılı devrettiniz | 2028: Devreden KDV −320, Ödenecek 1.880 | Devir durur, nedenini yazar; mahsup yenilenince 0 ve 2.200 | Uç durum | 22 |
+| 7 | İki şirketli ofis: telefonda ikinci şirketin listesindeyken bilgisayar kapandı, son özette yalnız birinci şirket var | Cariye dokununca "Kayıt açılıyor…" yazısında kalıyor | Birinci şirketin listesi açılır | Uç durum | 23 |
+
+- A (ÖNERİ): Yedisi de düzelsin.
+- B: Yalnız ilk beşi (yanlış tutar ve kaybolan tahsilat) düzelsin.
+- C: Böyle kalsın.
+
+**KULLANICININ YANITI: A**
+
 ## BAŞ MİMAR YORUMLARI (değerlendirin: karar metnine uyuyor mu?)
 - Faturalanmış ya da taslakta geçen sipariş satırının ürünü ve birimi değiştirilemez, satır silinemez; "faturalananın altına inemez" yalnız miktarı azaltılan satıra bakar. Siparişte karşılığı kalmayan satır, geri yüklenen faturada siparişe bağsız döner.
 - Kapatılmış siparişin duran taslağı düzenlenmez, faturaya çevrilmez; silinebilir. Silinmiş taslak geri yüklenirken fazla sorusu taslak kuralıyla gelir.
 - Düşen kısım, vadesi aynı güne denk gelse de, kendi faturasının ilk taksitinden önce gelir. Hiçbir şeyi değişmeden (yalnız tarihi değişen dahil) kaydedilen ya da silinip geri yüklenen faturada kart ve düşen avans aynen kalır.
 - Bütün satırları siparişten kopmuş fatura sıradan faturadır: sonradan taksitlenirse kutu işaretsiz gelir. Siparişin carisi değişmişse geri yüklenen fatura siparişe bağsız döner.
-- "… günü alınan … eski borçlara sayıldı" yazısının siparişsiz satışta ne kadar sık çıktığı SORULACAK; bulgu değildir.
+- "… günü alınan … eski borçlara sayıldı" yazısı siparişsiz taksitli satışta da çıkar; bilgidir (S-258-56 = A), sıklığı bulgu değildir.
+- Ödeme bölümünün alanları (Taksit Sayısı, İlk Vade, Aralık, Vade Tarihi) hesap dönünce yeniden çizilmez; yalnız Kalan ve avans yazısı yerinde yenilenir.
+- Taslakta, Düzenle'de, Kopyala'da ve teklifte ürün değişince yeni ürün bağlanır. Fiyat bugün de eski ürünün kart fiyatıysa kendiliğinden gelmiş sayılır, yeni ürününki gelir; değilse elle yazılmıştır, kalır.
+- SORULDU, bulgu değildir: 80 (dar pencere) · 83 (KDV'si boş ürün).

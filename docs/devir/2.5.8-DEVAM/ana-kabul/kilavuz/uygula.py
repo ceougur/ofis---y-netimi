@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""uygula.py <depo kökü>: 2.5.8'in kılavuz değişikliklerini docs/kilavuz/DestekOfis-Kullanim-Kilavuzu.html'e uygular (son adayda, bir kez).
+Her eski söz dosyada TAM BİR KEZ bulunmalı; bulunmazsa hiçbir şey yazılmaz. Sonra: pdf-uret.mjs, pdf-denetle.mjs, metin-denetle.mjs, test/kilavuz*.
+metin-denetle.mjs'in NOT_LABEL listesine girecek madde başları: Pazarlıkla indirim, Eski sürümden kalan kartlar, Teklif verin, Gönderin, Müşteri kabul edince, Faturaya çevirin, Teklifsiz sipariş, Kalan mal gitmeyecekse, Stokta ne kaldı?
+BEKLEYEN (yanıta / pakete bağlı): Silinenler'in "İptal Edildi olarak döner" cümlesi (S-258-31), yıl sonu devrinde teklif, S-258-75…88'in yanıtları, sol menülü ekran görüntüleri."""
+import sys
+from pathlib import Path
+
+DEGIS = [
+    # Sürüm
+    ('Sürüm 2.5.7 · Yalnızca bilmeniz gerekenler', 'Sürüm 2.5.8 · Yalnızca bilmeniz gerekenler'),
+    ('DestekOfis 2.5.7 · Kısa Kullanım Kılavuzu', 'DestekOfis 2.5.8 · Kısa Kullanım Kılavuzu'),
+    # 3. Ana Ekran
+    ('yeni cari, fatura, çek / senet, taksit kartı, ürün, banka hesabı, kayıt ya da görev', 'yeni cari, fatura, teklif, çek / senet, taksit kartı, ürün, banka hesabı, kayıt ya da görev'),
+    # 6. Uyarılar
+    ('<b>Cariyi Aç</b>: kalemin kaynağını açar.</li>', '<b>Cariyi Aç</b>: kalemin kaynağını açar. Kişi tabloda bulunamazsa program o numaradaki kişinin adını gösterip sorar; doğru kişiyse <b>Yine de Aç</b>.</li>'),
+    # 9. Cari
+    ('faturasız indirimde <b>Alacak Yaz</b> → <b>Neden</b>: <i>İndirim / İskonto</i>.', 'taksit kartı varsa karttaki <b>İndirim</b> (10. bölüm); faturasız indirimde taksit kartı yoksa <b>Alacak Yaz</b> → <b>Neden</b>: <i>İndirim / İskonto</i>.'),
+    ('formda <b>Normal Cari Hesaba İşle</b>\'yi işaretleyin.</li>', 'formda <b>Normal Cari Hesaba İşle</b>\'yi işaretleyin. Şüpheliye almadan önce aynı gün girdiğiniz tahsilat düşmez; eski bir kayıtta düşmüşse o ödemeyi <b>Düzenle</b> ile açıp kutuyu işaretleyin.</li>'),
+    # 10. Taksitler
+    ('Taksitleri sonra <b>Otomatik Dağıt</b> ya da <b>+ Taksit</b> ile de kurabilirsiniz.</li>', 'Taksitleri sonra <b>Otomatik Dağıt</b> ya da <b>+ Taksit</b> ile de kurabilirsiniz. Yeni borçta <b>Borç Tarihi</b> borcun yazılacağı gündür; boş bırakırsanız bugün.</li>'),
+    ('  <li><b>Taksit numarası:</b> vade sırasına göredir;', '  <li><b>Pazarlıkla indirim:</b> kartta <b>İndirim</b> → tutarı yazın → <b>Kalan Taksitlere Eşit Böl</b> ya da <b>Son Taksitten Düş</b>. Toplam Tutar değişmez; <b>Kalan</b> ve müşterinin borcu düşer, ayrıca Alacak Yaz girmeyin. Vazgeçerseniz cari kartındaki <i>Taksit indirimi</i> satırını silin; kartı silmek ya da faturayı iptal etmek için de önce bu satırı silin.</li>\n  <li><b>Taksit numarası:</b> vade sırasına göredir;'),
+    ('ilk vadeyi ya da aralığı da değiştirirseniz taksitler yeniden bölünür.</li>', 'ilk vadeyi ya da aralığı da değiştirirseniz taksitler yeniden bölünür; program kaydetmeden önce bunu söyler.</li>\n  <li><b>Eski sürümden kalan kartlar:</b> <b>Raporlar → Tüm Raporlar → Kontrol Edilecek Taksit Kartları</b>, eski sürümün iadeden sonra küçülttüğü kartları listeler. Kartı açıp taksitlerin tutar ve vadesini <b>✎</b> ile düzeltin; düzenlenen kart listeden düşer.</li>'),
+    # 11. Stok
+    ('elle ya da Excel\'den yazdığınız fiyat kalır.</li>', 'elle ya da Excel\'den yazdığınız fiyat kalır. Güncellemeden sonra <b>Alış Fiyatı Yanlış Kalmış Ürünler</b> penceresi çıkarsa ürünleri işaretleyip <b>Seçilenleri Düzelt</b>\'e basın; pencereyi kapatırsanız sonraki girişte yine sorulur.</li>'),
+    # 13. Fatura
+    ('son hâlini görüp düzeltmenizi yazın.</li>', 'son hâlini görüp düzeltmenizi yazın. Müşterinin adını ya da adresini cari kartında düzelttiyseniz faturayı <b>Düzenle</b> ile yeniden kaydedin; belge yeni bilgiyi alır.</li>'),
+    ('<h3>e-Fatura, e-Arşiv ve e-SMM</h3>', '''<h3>Teklif ve Sipariş</h3>
+<p>Sol menüde <b>Teklif</b>: teklifleriniz ve siparişleriniz buradadır; Fatura penceresinin üstündeki <b>Teklifler</b> ve <b>Siparişler</b> de aynı yeri açar. Teklif ve sipariş borç yazmaz, stok düşmez; bunlar fatura kaydedilince olur.</p>
+<ol class="steps">
+  <li><b>Teklif verin:</b> <b>+ Yeni Teklif</b> → alıcıyı yazın ya da <b>Cariden Seç</b>; elle yazdığınız firma için cari açılmaz. Ürünü adıyla ya da barkoduyla seçin; stokta olmayan işi (özel ölçü, montaj) doğrudan yazın, ölçüyü satırın sonundaki <b>⋯</b> ile ekleyin.</li>
+  <li><b>Gönderin:</b> <b>PDF</b>, <b>Excel</b>, <b>Yazdır</b>, <b>WhatsApp</b> ya da <b>E-Posta</b>. WhatsApp ve E-Posta'da PDF iner, hazır metinli pencere açılır; dosyayı siz eklersiniz. Yeni teklif 15 gün geçerlidir; süreyi <b>Teklif Ayarları</b>'ndan değiştirin.</li>
+  <li><b>Müşteri kabul edince:</b> <b>Kabul Edildi</b> → azını istediyse miktarı düşürün, 0 yazılan kalem siparişe girmez. Elle yazılmış firmayı program carilerde arar: listeden seçin ya da <b>Yeni Cari Aç</b>'ı işaretleyin. İstemezse <b>Reddedildi</b>; vazgeçerse <b>Reddi Geri Al</b>.</li>
+  <li><b>Faturaya çevirin:</b> siparişte <b>Faturaya Dönüştür</b>; form siparişte kalan miktarla dolu açılır. 10 dolabın 5'ini teslim ettiyseniz miktara 5 yazıp kaydedin: sipariş <i>Kısmen Faturalandı</i> olur, kalan 5'i sonra faturalarsınız.</li>
+</ol>
+<ul>
+  <li><b>Teklifsiz sipariş:</b> <b>Siparişler</b> → <b>+ Yeni Sipariş</b>.</li>
+  <li><b>Kapora:</b> siparişte <b>+ Tahsilat</b> ile alın; fatura kesilince kendiliğinden düşer, faturada yeniden yazmayın. Müşterinin eski borcu varsa para önce ona sayılır.</li>
+  <li><b>Önce Avansı Düş:</b> taksitli faturada işaretliyse kapora düşülür, kalan eşit bölünür (30.000 TL'lik satış, 5.000 TL kapora, 5 taksit: her taksit 5.000 TL).</li>
+  <li><b>Kalan mal gitmeyecekse</b> siparişte <b>Kalanı Kapat</b>; geri almak için <b>Yeniden Aç</b>. Fatura iptal edilir ya da silinirse miktar siparişe geri döner; iade siparişi yeniden açmaz.</li>
+  <li><b>Stokta ne kaldı?</b> Açık siparişi olan ürünün yanında <i>Elde 10 · Siparişte 8 · Kalır 2</i> yazar; yalnız bilgidir, satışı durdurmaz.</li>
+</ul>
+
+<h3>e-Fatura, e-Arşiv ve e-SMM</h3>'''),
+    ('notundaki ilk aydan başlayarak geri alın ve sırayla yeniden mahsup edin.</li>', 'notundaki ilk aydan başlayarak geri alın ve sırayla yeniden mahsup edin. Mahsubu yapılmış ayın faturasını değiştirirken program da uyarır.</li>'),
+    # 15. Raporlar
+    ('<i>Gider Raporu (Türüne Göre)</i>; gider faturaları ve <b>Gider Ödemesi</b>\'ni gösterir. Faturasız öbür giderler (Kasa çıkışı, banka masrafı, Banka\'daki <i>Diğer Gider</i>, <b>Alacak Yaz</b>) yalnız <i>Gelir Tablosu</i>\'ndadır.</li>', '<i>Gider Raporu (Türüne Göre)</i>; gider faturalarını, <b>Gider Ödemesi</b>\'ni ve faturasız giderleri (Kasa çıkışı, banka masrafı, <i>Diğer Gider</i>, <b>Alacak Yaz</b>) birlikte gösterir.</li>'),
+    ('<li><b>Taksitler:</b> <i>Taksit Kartları</i>; gecikenler', '<li><b>Taksitler:</b> <i>Taksit Kartları</i> (iade, alış ya da Alacak Yaz ile kapanan tutar kendi sütununda); gecikenler'),
+    # 17. Yönetici İçin
+    ('<b>Yönetim → Silinenler</b>\'dedir; <b>Geri Yükle</b> eski yerine getirir.', '<b>Yönetim → Silinenler</b>\'dedir; numara, ad, tutar ya da tarihle arayın, türe, kişiye ve güne göre süzün. <b>Geri Yükle</b> eski yerine getirir.'),
+    ('<li>Bağlantının süresi dolarsa <b>Yeniden Bağla</b>, sonra duraklayan gönderimi <b>Devam Et</b> ile sürdürün.</li>', '<li><b>WhatsApp\'ı Bağla</b> ile kurulan bağlantı kendiliğinden yenilenir; yenilenemezse <b>Yönetim → WhatsApp</b> nedenini yazar. Bağlantının süresi dolarsa <b>Yeniden Bağla</b>, sonra duraklayan gönderimi <b>Devam Et</b> ile sürdürün.</li>\n  <li><i>Gönderim Kapalı</i> yazıyorsa <b>Bozuk Kaydı Kenara Al</b>\'a basın; yarım kalan kişilere yeniden gönderin.</li>'),
+    # 18. Telefondan Kullanım
+    ('<b>Müşteri Raporları</b>. Yalnız yetkiniz olan bilgiler görünür.</li>', '<b>Müşteri Raporları</b>. Yalnız yetkiniz olan bilgiler görünür. Liste aşağı kaydırdıkça sürer; arama bütün listede yapılır.</li>'),
+    ('<b>Son Özeti Göster</b>\'e basın; son bilgiler salt okunur görünür.</li>', '<b>Son Özeti Göster</b>\'e basın; bütün cariler bakiyesiyle, bütün ürünler miktarıyla salt okunur görünür. Hareketler ilk 50 caride ve 30 üründe durur.</li>'),
+    # 19. Bir Sorun mu Var?
+    ('    <tr><td>Fatura silinmiyor</td>', '    <tr><td>Notun yanında “kime ait olduğu belli değil” yazıyor</td><td>Eski sürümde yazılmış not; aynı numara iki kişide olduğu için ikisinde de görünür. Kimin olduğunu biliyorsanız o kişinin kartına yeniden yazın, eskisini silin.</td></tr>\n    <tr><td>Fatura silinmiyor</td>'),
+]
+
+
+def main():
+    yol = Path(sys.argv[1]) / 'docs/kilavuz/DestekOfis-Kullanim-Kilavuzu.html'
+    metin = yol.read_text(encoding='utf8')
+    eksik = [(metin.count(eski), eski[:90]) for eski, _ in DEGIS if metin.count(eski) != 1]
+    if eksik:
+        for adet, eski in eksik:
+            print(f'{adet} kez: {eski}')
+        raise SystemExit('Yazılmadı.')
+    for eski, yeni in DEGIS:
+        metin = metin.replace(eski, yeni)
+    yol.write_text(metin, encoding='utf8')
+    print(f'{len(DEGIS)} değişiklik yazıldı.')
+
+
+if __name__ == '__main__':
+    main()

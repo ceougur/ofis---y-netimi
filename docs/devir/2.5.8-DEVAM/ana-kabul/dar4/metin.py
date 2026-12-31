@@ -7,8 +7,8 @@ from pathlib import Path
 KOK = Path(__file__).resolve().parents[5]
 BELGE = "\n".join((KOK / f"docs/devir/2.5.8-SORULAR{ek}.md").read_text(encoding="utf8") for ek in ("", "-2", "-3", "-4", "-5", "-6"))
 YENI, ESKI = sys.argv[1:3]
-KART_C = "b8af4acbc..91709db56"  # paketin son commit'i (bitince güncellenir)
-TEKLIF_FATURA = "14c952281..2dca2928c"  # aynı
+KART_C = "b8af4acbc..44427feb4"
+TEKLIF_FATURA = "14c952281..66d33a28d"
 PLAN = (KOK / "docs/devir/2.5.8-TEKLIF-PLANI.md").read_text(encoding="utf8")
 
 SATIR = {
@@ -21,14 +21,17 @@ SATIR = {
 PAKETLER = {
     "kart": dict(
         baslik="Taksitli müşteri, ikinci düzeltme: kartın kalanı, iade, pazarlık indirimi, Mahsup Et",
-        fark=["ab85f0a1d", "4c5605ef2", "9c7342edb", "73f025ee7", KART_C],
-        sorular=[7, 9, 10, 12, 62, 64, 66, 68], isler="7'nin tamamı · 9 (Mahsup Et) · 62, 64, 66 ve 68'in bu farkta bulunan satırları",
+        fark=["ab85f0a1d", "4c5605ef2", "9c7342edb", "73f025ee7", KART_C, "f0dc94f72", "e2bbf7097", "5a41edb2b"],
+        sorular=[7, 9, 10, 12, 59, 62, 64, 66, 68], isler="7'nin tamamı · 9 (Mahsup Et) · 62, 64, 66 ve 68'in bu farkta bulunan satırları · 59'un tutarı düzeltilen ödeme satırı",
         yorum=[
             "İndirimi duran kart silinemez; taksitli faturası iptal edilemez, silinemez ya da indirimin altına düzeltilemez; kart başka cariye bağlanamaz. Önce \"Taksit indirimi\" satırı silinir (Değersiz Alacak'taki onaylı kuralla aynı). Mal iadesinde ret yoktur.",
             "Fatura düzenlenince indirim yeni taksitlere kendi türüyle (eşit / son taksitten) yeniden bölünür. Kartın bölünmemiş kısmına düşen indirim de İndirim'dir; karttan alınabilecek en çok tutar indirimli kalandır.",
             "İade ya da borç silme yalnız KENDİ işinin açık borcundan düşer; o işte karşılığı kalmayan ödenmiş para müşterinin öbür açık borçlarına geçer. Bölünmemiş kısım, borcun kendi vadesinde duran bir taksit gibidir.",
             "Mahsup Et'te seçilen satışın kartında tutar ilk açık taksitten başlayarak düşer; borç ve kartın Kalan'ı değişmez. Mahsuptan önce yazılmış kapanışlar yerinde kalır.",
-            "SORULDU, bulgu değildir: 75, 76, 77, 78, 79 (beşinci grup) · 81 (eski faturası açık müşterinin yeni kartı) · 85'in 6. satırı · 86'nın dört satırı.",
+            "Kısmen bölünmüş kartta Mahsup Et'in bölünmemiş kısma düşen payı da kartın Kalan'ından düşer, \"Alış\" diye yazar (S-255-9 = A: alışla kapanan pay kartın Kalan'ından düşer). Yalnız gösterimdir; kapama sırası ve gecikmiş değişmez.",
+            "\"Taksit indirimi\" satırı başka faturaya mahsup edilemez; kartları görmeyen kişiye Mahsup Et penceresi kart adını yazmaz.",
+            "Tutarı ya da günü düzeltilen ödemede, düzeltme aynı gün kuralını bozmaz; faturaya ya da karta bağlı ödemede de.",
+            "SORULDU, bulgu değildir: 75, 76, 77, 78, 79 · 81 (eski faturası açık müşterinin yeni kartı) · 85'in 6. satırı · 86'nın dört satırı · taksitleri yazılmamış işin faturası iptal edilince öbür kartın kapanması · Mahsup Et'li karta iade yazılınca mahsubun \"Tahsil Edilen\" görünmesi · faturanın yalnız bir kısmı karttayken ya da faturanın iki kartı varken Mahsup Et'in hangi kısımdan düştüğü.",
         ],
         bak="ölçü 1: açık kartların Kalan toplamı = borç; ölçü 2: Alınan'ların toplamı alınan parayı aşmaz; ölçü 3: geri alınan işlem hiç yapılmamış gibi (ikiz); ölçü 4: devirli = devirsiz · indirim: yaz, sil, geri yükle, düzelt; bölünmüş / kısmen bölünmüş kart; indirim + iade, iade + indirim; faturayı düzelt, iptal et, sil; kartı sil, başka cariye bağla · Mahsup Et: ikizi Alacak Yaz ve tahsilat; geri alma; iki mahsup; kısmî kart; iadeli, indirimli, avanslı kart; devirden sonra · tek borcu iki karta bölen müşteri; karttan fazla para (Fazlasını Avans Yaz)"),
     "stok-kdv": dict(
@@ -58,17 +61,20 @@ PAKETLER = {
         bak="insan hızında yazım, Tab, Enter, fare, barkod, yavaş ve sırası karışan yanıt; miktarın üstüne yazma; satır sil + ekle · ciro: taslak, Düzenle, cari değişimi, başka faturada kullanılmış çek, silinen çek, iki kişi aynı anda · Kayda Git'i çağıran HER yer: adı değişmiş, taşınmış, silinmiş kişi · iptal ve silme pencerelerinin söylediği ay ve tutar gerçekle aynı mı · telefon özeti: kapanışta tahsilat, iki şirket, internet yok, yükleme sürerken ikinci kayıt"),
     "siparis": dict(
         baslik="Siparişten fatura, kapora ve \"Önce Avansı Düş\"",
-        fark=[TEKLIF_FATURA],
-        sorular=[44, 45, 54, 55, 56, 72, 74], isler="siparişten fatura, siparişte kalan, kapora, taksitlere bölme, iptal / silme / geri yükleme, Siparişi İptal Et düğmesi, E-Posta düğmesi",
+        fark=[TEKLIF_FATURA, "d891964e9", "1fb1ef124", "10561ecfe", "c621baef8", "fcf578d27", "d5b3c3cc1"],
+        sorular=[44, 45, 54, 55, 56, 72, 74, 21, 25, 57, 67], isler="siparişten fatura, siparişte kalan, kapora, taksitlere bölme, iptal / silme / geri yükleme, Siparişi İptal Et düğmesi, E-Posta düğmesi · ayrıca küçük farklar: 10561ecfe (57'nin 1., 67'nin 2. satırı: açılan belgede ürün değişince yeni ürün bağlanır), c621baef8 (25: günü düzeltilen alış), fcf578d27 (21: not geçmişi), 1fb1ef124 (taksit alanları insan hızında), d5b3c3cc1 (iki yazı)",
         kurallar=["3", "3b", "4", "4b", "5", "6", "7", "8", "9", "10", "11", "14", "15", "16"],
         yorum=[
             "Faturalanmış ya da taslakta geçen sipariş satırının ürünü ve birimi değiştirilemez, satır silinemez; \"faturalananın altına inemez\" yalnız miktarı azaltılan satıra bakar. Siparişte karşılığı kalmayan satır, geri yüklenen faturada siparişe bağsız döner.",
             "Kapatılmış siparişin duran taslağı düzenlenmez, faturaya çevrilmez; silinebilir. Silinmiş taslak geri yüklenirken fazla sorusu taslak kuralıyla gelir.",
             "Düşen kısım, vadesi aynı güne denk gelse de, kendi faturasının ilk taksitinden önce gelir. Hiçbir şeyi değişmeden (yalnız tarihi değişen dahil) kaydedilen ya da silinip geri yüklenen faturada kart ve düşen avans aynen kalır.",
             "Bütün satırları siparişten kopmuş fatura sıradan faturadır: sonradan taksitlenirse kutu işaretsiz gelir. Siparişin carisi değişmişse geri yüklenen fatura siparişe bağsız döner.",
-            "\"… günü alınan … eski borçlara sayıldı\" yazısının siparişsiz satışta ne kadar sık çıktığı SORULACAK; bulgu değildir.",
+            "\"… günü alınan … eski borçlara sayıldı\" yazısı siparişsiz taksitli satışta da çıkar; bilgidir (S-258-56 = A), sıklığı bulgu değildir.",
+            "Ödeme bölümünün alanları (Taksit Sayısı, İlk Vade, Aralık, Vade Tarihi) hesap dönünce yeniden çizilmez; yalnız Kalan ve avans yazısı yerinde yenilenir.",
+            "Taslakta, Düzenle'de, Kopyala'da ve teklifte ürün değişince yeni ürün bağlanır. Fiyat bugün de eski ürünün kart fiyatıysa kendiliğinden gelmiş sayılır, yeni ürününki gelir; değilse elle yazılmıştır, kalır.",
+            "SORULDU, bulgu değildir: 80 (dar pencere) · 83 (KDV'si boş ürün).",
         ],
-        bak="kalan: parça parça, Düzenle, iptal, sil, geri yükle, iade, iki kişi aynı anda, taslaklar, yıl sonundan sonra (arşiv), Devri Yenile · kapora: eski borçlu, taksitli, gecikmiş müşteri; fatura gününden önce / aynı gün / sonra alınan para; peşin + kapora; kaporanın silinmesi, düzeltilmesi; fatura tutarı artar / azalır; iade, indirim, Mahsup Et ile birlikte; kartların Kalan toplamı = borç; Gecikmiş doğru mu · siparişi OLMAYAN faturada hiçbir şey değişmemiş mi (kart, yanıt, PDF) · dövizli, KDV dahil, iskontolu sipariş · Kopyala ve Tekrarla bağı taşımamalı · düğmenin adı ile durumun adı, cari ve ürün silme engelinin söylediği yol · e-posta: konu, adres, uzun metin, adresi olmayan cari"),
+        bak="İNSAN HIZINDA YAZIM (tuş arası 300–800 ms) ve yavaş yanıt: formun her alanında odak ve rakamlar kalıyor mu · kalan: parça parça, Düzenle, iptal, sil, geri yükle, iade, iki kişi aynı anda, taslaklar, yıl sonundan sonra (arşiv), Devri Yenile · kapora: eski borçlu, taksitli, gecikmiş müşteri; fatura gününden önce / aynı gün / sonra alınan para; peşin + kapora; kaporanın silinmesi, düzeltilmesi; fatura tutarı artar / azalır; iade, indirim, Mahsup Et ile birlikte; kartların Kalan toplamı = borç; Gecikmiş doğru mu · siparişi OLMAYAN faturada hiçbir şey değişmemiş mi (kart, yanıt, PDF) · dövizli, KDV dahil, iskontolu sipariş · Kopyala ve Tekrarla bağı taşımamalı · düğmenin adı ile durumun adı, cari ve ürün silme engelinin söylediği yol · e-posta: konu, adres, uzun metin, adresi olmayan cari"),
     "yetki": dict(
         baslik="Taksit Kartlarını Görme yetkisi, boş şirket kutusu, iki sayfada aynı Dosya No",
         fark=["6dbd8391f..e429f81cf"],
