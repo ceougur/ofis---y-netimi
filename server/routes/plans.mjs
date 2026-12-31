@@ -2501,7 +2501,8 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // Taksitlere bölünmemiş kısım da (whole) o borçlardadır: karttan sonra yazılan başka borç onu gizlemez.
   // Borcun karttaki payı: taksitlerdeki (planned) ve taksitlere bölünmemiş kısımdaki (loose).
   const shareOf = (row, key) => ({ planned: row?.takes?.[key] || 0, loose: row?.wholeOn?.[key] || 0 });
-  const taken = row => roundMoney(Object.values(row?.takes || {}).reduce((sum, value) => sum + value, 0) + (row?.whole || 0) + Math.min(row?.spare || 0, row?.stockCut || 0));
+  // Önce açılmış kartın bölünmemiş kısmına ayrılmış borç o kartındır (borrowed): bu kartın içine aldığı borç sayılmaz, silinen borcun yerine geçmez.
+  const taken = row => roundMoney(Object.values(row?.takes || {}).reduce((sum, value) => sum + value, 0) - (row?.borrowed || 0) + (row?.whole || 0) + Math.min(row?.spare || 0, row?.stockCut || 0));
   function debtCovers(accountId, entryId, user) {
     if (!hasShrinkableCover(accountId)) return null;
     const out = new Map();
