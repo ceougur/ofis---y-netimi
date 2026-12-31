@@ -4,6 +4,7 @@
 // dökümü yanlış borçtan okuyan "bütünüyle iade" hücresinde, karttan alınan parayı öbür karta yazan "B kartından" hücrelerinde düşer.
 import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
+import { settleLedger } from "../server/lib/invoice-settle.mjs";
 import { DEVIR_GUNU, MAYIS, OCAK, SUBAT, alis, elle, g, iade, kartiKapat, karttan, kos, parcaliFatura, supheli, tahsilat } from "./fixtures/ikiz-255-ortak.mjs";
 
 const iptal = (gun, sira) => elle(gun, (p, o) => p.iptal(o.f[sira].id));
@@ -60,6 +61,10 @@ const H = {
   "iki fatura, 700, ikincisi iptal": { mayis: 0, adim: ABf([tahsilat("10.11", 700), iptal("11.11", 1)]), bekle: [0, 0, -100, [600, 600, 0, [0]], [null, null, 0, null]] },
   "üç kart kısmen, 1.000": { mayis: 100, adim: AB([borc("05.11", 400, "01.07"), elleKart("06.11", 400, [["01.02", 200]]), tahsilat("10.11", 1000)]), bekle: [0, 0, 600, [600, 500, 100, [0]], [600, 300, 300, [0]], [400, 200, 200, [0]]] },
   "paylar farklı (200 / 450), 800": { mayis: 250, adim: [...ayir([["01.12", 200]], [["01.01", 450]]), tahsilat("10.11", 800)], bekle: [0, 0, 400, [600, 350, 250, [0]], [600, 450, 150, [0]]] },
+  // Birinci kartın bölünmemiş 300'ü, 300'lük ikinci kartla aynı tutardadır: ikinci kart onu değil kendi borcunu taşır (kuyruk; faturalı olanda kapama defteri).
+  "ikinci kart birincinin bölünmemiş kısmı kadar (300), 500": { mayis: 400, adim: [borc("01.11", 600, "01.05"), elleKart("02.11", 600, [["01.12", 300]]), borc("03.11", 500, "01.06"), elleKart("04.11", 300, [["01.01", 300]]), tahsilat("10.11", 500)], bekle: [100, 100, 600, [600, 300, 300, [0]], [300, 200, 100, [100]]] },
+  "aynısı, ikinci borç fatura; 400 iade": { mayis: null, adim: [borc("01.11", 600, "01.05"), elleKart("02.11", 600, [["01.12", 300]]), parcaliFatura("03.11", 500, "01.06"), elleKart("04.11", 300, [["01.01", 300]]), iade("10.11", 0, 400)], bekle: [400, 400, 700, [600, 0, 600, [300]], [100, 0, 100, [100]]] },
+  "Borç Yaz ve fatura, iki kart kısmen, faturadan 200 iade": { mayis: null, adim: [borc("01.11", 600, "01.05"), elleKart("02.11", 600, [["01.12", 300]]), parcaliFatura("03.11", 600, "01.06"), elleKart("04.11", 600, [["01.01", 300]]), iade("10.11", 0, 200)], bekle: [null, null, 1000, [600, 0, 600, [300]], [400, 0, 400, null]] },
   "birinci fatura bütünüyle iade, ikinci kart kısmen, 200": { mayis: 0, adim: [parcaliFatura("01.11", 550, "01.05"), elleKart("02.11", 550, [["20.12", 550]]), borc("03.11", 330, "01.06"), elleKart("04.11", 330, [["01.12", 90]]), iade("10.11", 0, 550), tahsilat("20.11", 200)], bekle: [0, 0, 130, [0, 0, 0, null], [330, 200, 130, [0]]] },
   // 1-İ: stoktan iade ikinci kartı bitirir; artan 200 birinci karttan bir kez düşer (sondan küçülür: 300 + 100).
   "iki kart TAM, stoktan iade 800": { mayis: 400, adim: [...ayir(...TAM), stokIade("10.11", 800)], bekle: [300, 400, 400, [400, 0, 400, [300, 100]], [0, 0, 0, null]] },
@@ -104,4 +109,30 @@ describe("2.5.8 — iki kartı da kısmen bölünmüş müşteri (devirli = devi
     // null = o alan bu satırda denetlenmez (iptal edilmiş kartın Toplam'ı gibi)
     assert.deepEqual(r[devirli].ek[ad].map((kart, i) => kart.map((deger, j) => (kartlar[i][j] === null ? null : deger))), kartlar);
   });
+});
+
+// Kapama defteri (iade, iptal ve Düzenle'nin okuduğu kart payları) borcu kuyrukla aynı karta bağlar: kart önce kendi borcunu taşır, başka kartın bölünmemiş kısmını değil. Satırlar ve beklenenler ELLE.
+describe("2.5.8 — kapama defterinde kısmen bölünmüş kartların payları", () => {
+  const paylar = (...satirlar) => {
+    let n = 0;
+    const [lines, invoices, dueDates] = [[], [], new Map()];
+    for (const [tur, id, tutar, ek, satis = ""] of satirlar) {
+      const ortak = { id, date: `2026-11-0${(n += 1)}`, at: `2026-11-0${n}T09:00:00.000Z`, debit: tutar, credit: 0 };
+      if (tur === "kart") lines.push({ ...ortak, origin: "plan", planId: id, kind: "plan", covers: true, coverTotal: ek, coverGross: tutar, coverSale: satis, debit: 0 });
+      else if (tur === "stoktan satış") lines.push({ ...ortak, origin: "stock", sourceId: id, kind: "debt" });
+      else if (tur === "fatura") {
+        invoices.push({ id, kind: "sale", status: "issued", payable: tutar, dueDate: ek });
+        lines.push({ ...ortak, origin: "invoice", sourceId: id, kind: "sale" });
+      } else {
+        dueDates.set(id, ek);
+        lines.push({ ...ortak, origin: "account", kind: "debt" });
+      }
+    }
+    const { invoices: faturalar, entries } = settleLedger({ lines, invoices, links: new Map(), dueDates, today: "2026-11-20" });
+    return Object.fromEntries([...invoices.map(({ id }) => [id, faturalar.get(id).coveredBy]), ...[...dueDates.keys()].map(id => [id, entries.get(id).covered])]);
+  };
+  it("iki fatura, iki kart kısmen: her kart kendi faturasında", () => assert.deepEqual(paylar(["fatura", "A", 600, "2027-05-01"], ["kart", "KA", 600, 300], ["fatura", "B", 600, "2027-06-01"], ["kart", "KB", 600, 300]), { A: { KA: 300 }, B: { KB: 300 } }));
+  it("birinci kartın bölünmemiş 300'ü ikinci kartın tutarıyla aynı: ikinci kart faturayı taşır", () => assert.deepEqual(paylar(["borç", "A", 600, "2027-05-01"], ["kart", "KA", 600, 300], ["fatura", "B", 500, "2027-06-01"], ["kart", "KB", 300, 300]), { B: { KB: 300 }, A: 300 }));
+  it("kartsız borç kartın bölünmüş kısmıyla aynı tutarda: ölçü kartın tutarıdır (S110 = A)", () => assert.deepEqual(paylar(["borç", "C", 300, "2027-04-01"], ["borç", "D", 600, "2027-06-01"], ["kart", "KD", 600, 300]), { C: 0, D: 300 }));
+  it("satıştan büyütülmüş kart: bölünmemiş 300'ün satışa sığmayan 200'ü A'da durur, ikinci kart A'yı almaz", () => assert.deepEqual(paylar(["stoktan satış", "S", 400], ["borç", "A", 200, "2027-05-01"], ["borç", "C", 100, "2027-08-01"], ["kart", "KS", 600, 300, "S"], ["fatura", "B", 500, "2027-06-01"], ["kart", "KB", 300, 300]), { B: { KB: 200 }, A: 0, C: 100 }));
 });
