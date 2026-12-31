@@ -637,7 +637,19 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
   const brokenItems = new Set(broken.map(row => invoiceItemKey(`devir-${K.slice(0, 4)}-kalem-inv:${row.fatura}`)));
   // Kaleme yalnız o iade bağlıysa neden iadenin kendi iletisindedir (iki ileti aynı şeyi söylemez).
   const onlyReturns = row => row.satirlar.every(item => item.tablo === "invoices") && brokenItems.has(invoiceItemKey(row.kalem));
-  const conflicts = renewConflicts({ bonds, oldItems, newItems: newPlanItems, unchangedItems: oldPlanItems })
+  // 2.5.8 ET-47: geçen yılın Alacak / Borç Yaz'ı mahsuba TAM tutarıyla girer; satırı mahsupta 0,00 TL ile açılmışsa bağın karşılığı planın kaleminde değil kaydın kendisindedir (oturumda silindi / küçüldü mü).
+  const [oldFull, newFull, unchangedFull] = [new Map(oldItems), new Map(newPlanItems), new Map(oldPlanItems)];
+  for (const kalem of openedItems) {
+    const id = /^devir-\d{4}-kalem-line:(.+)$/.exec(kalem)?.[1];
+    const entryIn = schema => (id ? store.get(`SELECT account_id AS cari, amount FROM ${schema}.account_entries WHERE id = ? AND source = '' AND kind IN ('debt', 'credit')`, id) : null);
+    const before = entryIn("b");
+    if (!before) continue;
+    const after = entryIn("s");
+    for (const map of [oldFull, unchangedFull]) map.set(kalem, { cari: before.cari, minor: Math.abs(minorOf(before.amount)) });
+    if (after) newFull.set(kalem, { cari: after.cari, minor: Math.abs(minorOf(after.amount)) });
+    else newFull.delete(kalem);
+  }
+  const conflicts = renewConflicts({ bonds, oldItems: oldFull, newItems: newFull, unchangedItems: unchangedFull })
     .filter(row => !onlyReturns(row))
     .map(row => {
       const item = newPlanItems.get(row.kalem) || oldPlanItems.get(row.kalem) || {};

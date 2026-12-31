@@ -11,7 +11,8 @@ import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
 import { bitir, yenileBaslat } from "./fixtures/d4c2-yenile-ortak.mjs";
 import { at } from "./fixtures/devir-d4b2-ortak.mjs";
-import { alis, borcYaz, cek, devret, elle, fatura, faturaya, g, karsiliksiz, kos, odeme, sorgu, tahsilat, taksitliFatura } from "./fixtures/ikiz-255-ortak.mjs";
+import { alis, borcYaz, cek, elle, fatura, faturaya, g, karsiliksiz, kos, odeme, sorgu, tahsilat, taksitliFatura } from "./fixtures/ikiz-255-ortak.mjs";
+import { islemler } from "./fixtures/para-254-ortak.mjs";
 import { rastgeleIkiz } from "./fixtures/devir-rastgele-bag-258.mjs";
 
 const alacakYaz = (gun, tutar) => elle(gun, async (p, o) => { o.e = (await p.kayit(o.C, "credit", tutar, g(gun))).entryId; });
@@ -150,6 +151,34 @@ describe("2.5.8 — kalem seçildiği işlemde yazılır", () => {
       assert.equal(son.state, "done", JSON.stringify(son.nedenler || son).slice(0, 900));
       assert.deepEqual(await Promise.all(Object.values(O).map(o => acikListe(p, o.C))), once, "Devri Yenile sayıları değiştirmez");
       await p.mutabakat("Devri Yenile");
+    } });
+  });
+});
+
+describe("2.5.8 — mahsuba giren geçen yıl kaydı Devri Yenile oturumunda değişir (S-YEN-1 = A)", () => {
+  const ALACAK = [fatura("05.12", 600, "20.12"), alacakYaz("10.12", 600), fatura("09.01", 900, "20.04"), mahsup("11.01", 1, 600)];
+  const OTURUM = {
+    "Alacak Yaz silinir": { adim: ALACAK, is: (q, o) => q.api.del(q.w(`accounts/${o.C}/entries/${o.e}`)), neden: /11\.01\.2027 tarihli mahsup 600,00 TL: bağlı olduğu devir kalemi düzeltmeden sonra kalmıyor \(önceki tutar 600,00 TL\)/ },
+    "Alacak Yaz 300'e iner": { adim: ALACAK, is: (q, o) => q.api.put(q.w(`accounts/${o.C}/entries/${o.e}`), { kind: "credit", amount: "300", date: "2026-12-10", note: "x" }), neden: /11\.01\.2027 tarihli mahsup 600,00 TL, düzeltilen kalem 300,00 TL \(önceki 600,00 TL\)/ },
+    "Alacak Yaz 700'e çıkar": { adim: ALACAK, is: (q, o) => q.api.put(q.w(`accounts/${o.C}/entries/${o.e}`), { kind: "credit", amount: "700", date: "2026-12-10", note: "x" }), bakiye: 800, acik: ["satış 300", "satış 600"] },
+    "seçilmiş alış faturası iptal edilir": { adim: [...ikili, fatura("09.01", 900, "20.04"), mahsup("11.01", 2, 400)], is: (q, o) => q.api.post(q.w(`invoices/${o.f[1].id}/cancel`), { reason: "x", force: true, cashForce: true, stockForce: true }), bakiye: 1300, acik: ["satış 400", "satış 900"] },
+  };
+  for (const [ad, h] of Object.entries(OTURUM)) it(ad, { timeout: 200_000 }, async () => {
+    await kos({ devirli: true, hucreler: { X: { adim: h.adim } }, okumalar: ["2027-01-20"], raporlu: false, sonra: async ({ p, O, side, company }) => {
+      const o = O.X;
+      const once = [(await p.oku(o.C)).bakiye / 100, await acikListe(p, o.C)];
+      const job = await yenileBaslat(side.api, company);
+      const adres = url => `${at(url, company)}&hofArchive=2026&yenile=${job.id}`;
+      const q = islemler(side.api, company, adres);
+      const kilit = gun => q.ok("oturum kilidi", side.api.put(adres("/api/admin/period-lock"), { lockedUntil: gun, force: true }));
+      await kilit("2026-11-30");
+      await q.ok("oturumdaki düzeltme", h.is(q, o));
+      await kilit("2026-12-31");
+      const son = await bitir(side.api, job);
+      if (h.neden) assert.match(JSON.stringify(son.nedenler || son).replaceAll("\\u00a0", " "), h.neden);
+      else assert.equal(son.state, "done", JSON.stringify(son.nedenler || son).slice(0, 900));
+      assert.deepEqual([(await p.oku(o.C)).bakiye / 100, await acikListe(p, o.C)], h.neden ? once : [h.bakiye, h.acik]);
+      await p.mutabakat("oturumdan sonra");
     } });
   });
 });
