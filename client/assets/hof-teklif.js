@@ -929,9 +929,9 @@
   // S-258-72: hiç faturası olmayan siparişte düğme "Siparişi İptal Et"; adı sunucu verir (durum adının kuralı), işleyiş aynıdır.
   const cancels = doc => doc.closeLabel === "Siparişi İptal Et";
   const pdfUrl = doc => `${API}/${encodeURIComponent(doc.id)}/belge.pdf`;
-  // Faturaya dönüştürme fatura ekranının işidir (HOF.invoices.fromOrder); yoksa düğme pasif kalır ve nedeni yazar.
-  const fromOrder = () => HOF.invoices?.fromOrder;
-  const invoiceWhy = doc => (canDo(doc, "invoice") ? (fromOrder() ? "" : "Faturaya Dönüştür: bu sürümde henüz açılmadı.") : doc.blocks?.invoice || "");
+  // Faturaya dönüştürme fatura ekranının işidir (HOF.invoices.fromOrder); yetkisi olmayanda düğme pasif kalır ve nedeni yazar.
+  const NO_INVOICE = "fatura kaydetme yetkiniz yok; yöneticinizden isteyin.";
+  const invoiceWhy = doc => (canDo(doc, "invoice") ? "" : doc.blocks?.invoice || (canManage() && !HOF.can("invoices.manage") ? `Faturaya Dönüştür: ${NO_INVOICE}` : ""));
   function renderCard() {
     const root = body();
     const doc = view.doc;
@@ -1067,7 +1067,6 @@
     if (act === "email") return shareEmail(doc);
   }
   function toInvoice(id) {
-    if (!fromOrder()) return;
     modal?.close();
     return HOF.invoices.fromOrder(id);
   }
@@ -1107,7 +1106,7 @@
   function acceptForm(doc) {
     const linked = Boolean(doc.accountId && !doc.accountDeleted);
     const state = { requestId: HOF.requestId(), candidates: [], canCreate: true, asked: "", choice: "", expiredOk: false, busy: false, account: null };
-    const why = fromOrder() ? "" : "Kaydet ve Hemen Faturala: faturaya dönüştürme bu sürümde henüz açılmadı.";
+    const why = HOF.can("invoices.manage") ? "" : `Kaydet ve Hemen Faturala: ${NO_INVOICE}`;
     const box = HOF.modal({
       title: "Teklif Kabul Edildi",
       eyebrow: doc.number,

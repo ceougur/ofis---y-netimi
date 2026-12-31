@@ -269,7 +269,7 @@ try {
     await kaydet();
     const kart = await belge((await sonBelge("order")).id);
     esit([kart.state, kart.accountId, kart.source, kart.totals.payable, kart.lines[0].itemId], ["open", ayse, null, 900.6, ""], "sipariş Açık, bağlı teklifi yok");
-    ok(await page.isDisabled(`${T} [data-act="invoice"]`) || Boolean(await page.evaluate(() => window.HOF.invoices.fromOrder)), "Faturaya Dönüştür: işlev gelene kadar kapalı");
+    ok(!(await page.isDisabled(`${T} [data-act="invoice"]`)), "Faturaya Dönüştür açık (adımları senaryo-siparis-fatura-258'de)");
   });
 
   await adim("5. Aynı adlı iki kişi", async () => {

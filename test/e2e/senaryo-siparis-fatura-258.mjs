@@ -3,9 +3,10 @@
 //   1. Kabul penceresinden fatura formu siparişin kalanıyla dolu açılır; Vazgeç hiçbir şey yazmaz. 2. + Tahsilat: borcu olmayan müşteride uyarı yok. 3. Yarısı: 10 → 5, avans cümlesi, sipariş kartı canlı yenilenir.
 //   4. Kalanı 5 taksit: "Önce Avansı Düş" işaretli gelir; kaldırılınca taksitler büyür; kaydedilen kart ekrandaki tutardır. 5. Dokunmadan kaydet: siparişe bağlı fatura ve taslak. 6. İade siparişi yeniden açmaz.
 //   7. İptal edilen faturanın kopyası siparişten düşer. 8. Kalandan fazla: satırda yazar, sorulur, Vazgeç yazmaz, Yine de Kaydet geçirir. 9. Ürünü değişen satır siparişten koptuğunu yazar.
-//   10. Eski borcu ve taksidi olan müşteri: kapora alırken ve faturada yazılar (S-258-56). 11. Dövizli: kur boş, siparişteki kur yanında. 12. 390 × 844. 13. Avans bütün faturayı karşılıyorsa kart açılmaz.
+//   10. Eski borcu ve taksidi olan müşteri: kapora alırken ve faturada yazılar (S-258-56). 11. Dövizli: kur boş, siparişteki kur yanında. 12. 390 × 844. 13. Avans bütün faturayı karşılıyorsa kart açılmaz. 14. Fatura yetkisi olmayan ve banka yetkisi olmayan kişi.
 // DERS 59 (beklenen ↔ yanlış kod): 4 taksit 2.000 ↔ avansı ilk taksitten düşen 3.000, kaporanın bütününü düşen 0 · 3 Kalan 5 ↔ taslağı sayan · 8 "kalan 5, siz 6" ↔ yalnız toplam miktara bakan.
 // Çalıştırma: npm run test:senaryo-siparis-fatura-258
+import { createUser, installPageClock } from "../helpers.mjs";
 import { MODAL, UST, W, ortam } from "./gider-255-ortak.mjs";
 import { fark, farkSatirlari, oku } from "./dokunmadan-ortak.mjs";
 
@@ -332,6 +333,48 @@ try {
     await kartaDus();
     const f = await sonFatura();
     esit([f.planId || "", f.open, await o.bakiye(cari)], ["", 0, 0], "kart yok, borç 0");
+  });
+
+  await adim("14. Yetkisi olmayan kişi", async () => {
+    const roller = {
+      // Teklif yazar, fatura yazamaz: düğmeler kapalı, nedeni yazılı.
+      faturasiz: ["invoices.view", "accounts.view", "offers.view", "offers.manage"],
+      // Banka yetkisi olmayan satışçı: siparişten taksitli fatura keser, kapora düşer.
+      bankasiz: ["invoices.view", "invoices.manage", "accounts.view", "plans.view", "plans.manage", "stock.view", "stock.manage", "offers.view", "offers.manage"],
+    };
+    for (const [ad, permissions] of Object.entries(roller)) {
+      const rol = await must("rol", api.post("/api/admin/roles", { name: `Rol ${ad}`, permissions }));
+      await createUser(o.server, api.client, { username: ad, role: rol.key || rol.id, password: "Personel-2026!" });
+    }
+    const cari = await o.cari("Yetki Müşterisi", "customer");
+    await o.hareket(cari, { kind: "in", amount: 5000, date: "2026-11-03", method: "cash" });
+    const s = await siparisAc(cari);
+    const teklif = await must("teklif", api.post(`${W}/offers`, { kind: "offer", issueDate: "2026-11-05", accountId: cari, lines: satirlar() }));
+    const context = await o.browser.newContext({ viewport: { width: 1366, height: 768 } });
+    const sayfa = await context.newPage();
+    sayfa.on("pageerror", error => o.hatalar.push(error.message));
+    await installPageClock(sayfa, o.clock);
+    await sayfa.goto(`${o.server.base}/`);
+    await sayfa.fill("#hof-auth input[name=username]", "faturasiz");
+    await sayfa.fill("#hof-auth input[name=password]", "Personel-2026!");
+    await Promise.all([sayfa.waitForEvent("load"), sayfa.click('#hof-auth button[type="submit"]')]);
+    await sayfa.waitForFunction(() => Boolean(window.HOF?.user && window.HOF?.offers), null, { timeout: 30000 });
+    await sayfa.waitForTimeout(800);
+    await sayfa.evaluate(id => void window.HOF.offers.open({ id }), s.id);
+    await sayfa.waitForSelector(`${T} [data-act="invoice"]`);
+    ok(await sayfa.isDisabled(`${T} [data-act="invoice"]`), "Faturaya Dönüştür kapalı");
+    const neden = duz(await sayfa.textContent(T));
+    ok(neden.includes("Faturaya Dönüştür: fatura kaydetme yetkiniz yok; yöneticinizden isteyin."), "nedeni yazar");
+    await shot("14-yetkisiz", sayfa);
+    await sayfa.evaluate(id => void window.HOF.offers.open({ id }), teklif.id);
+    await sayfa.click(`${T} [data-act="accept"]`);
+    await sayfa.waitForSelector(`${UST} .hof-offer-accept [data-invoice]`);
+    ok(await sayfa.isDisabled(`${UST} .hof-offer-accept [data-invoice]`) && duz(await sayfa.textContent(UST)).includes("Kaydet ve Hemen Faturala: fatura kaydetme yetkiniz yok"), "kabul penceresinde de kapalı ve nedeni yazılı");
+    await context.close();
+    const satisci = o.server.client();
+    await must("giriş", satisci.login("bankasiz", "Personel-2026!"));
+    const f = await must("bankasız fatura", satisci.post(`${W}/invoices`, { kind: "sale", scenario: "goods_sale", profile: "KAGIT", accountId: cari, issueDate: "2026-11-05", status: "issued", lines: satirlar({ orderLineId: s.lines[0].id }), payment: { cash: [], cheques: [], endorse: [], rest: "installments", installments: { count: 5, firstDue: "2026-12-05", everyMonths: 1 } } }));
+    esit([await taksitler(f), await kalan(s.id)], [[5000, 5000, 5000, 5000, 5000], [0]], "banka yetkisi olmayan satışçının faturası: 5 × 5.000");
   });
 
   const denge = await must("Mutabakat Testi", api.get(`${W}/ledger/integrity`));
