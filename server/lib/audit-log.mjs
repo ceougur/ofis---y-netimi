@@ -4,6 +4,7 @@ import { AUDIT_GROUPS, AUDIT_LABELS, CLOSED_PLAN_SQL, DELETIONS_FILTER, DELETION
 import { bookTypeLabel } from "./book-type.mjs";
 import { parseJson } from "./http.mjs";
 import { DIRECTIONS, INSTRUMENTS } from "./cheques.mjs";
+import { DOUBTFUL_REASONS } from "./doubtful-gl.mjs";
 import { INVOICE_KINDS } from "./invoice-math.mjs";
 import { canUser } from "./permissions.mjs";
 
@@ -52,6 +53,13 @@ export function amountOf(term) {
   const raw = term.replace(/(₺|tl)$/i, "").replace(/^₺/, "");
   if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(raw) || /^\d+(,\d{1,2})?$/.test(raw)) return Number(raw.replace(/\./g, "").replace(",", "."));
   return /^\d+\.\d{1,2}$/.test(raw) ? Number(raw) : null;
+}
+// 2.5.8 S-258-57: silinen kaydın yanında kullanıcının yazdığı neden olduğu gibi, kaydın iç kodu Türkçe adıyla yazar. Stok hareketindeki kod silme nedeni değil, hareketin türüdür.
+const STOCK_RETURNS = { return: "Satıştan İade", preturn: "Alıştan İade" };
+function reasonText(type, reason) {
+  if (type === "stock.move.deleted") return STOCK_RETURNS[reason] || "";
+  if (type === "doubtful.deleted") return `Neden: ${DOUBTFUL_REASONS[reason] || reason}`;
+  return `Neden: ${type === "plan.deleted" && reason === "invoice-cancelled" ? "Fatura iptal edildi" : reason}`;
 }
 /** "26.12.2026" · "26.12" değil · "2026-12-26" → "2026-12-26"; gün değilse "". */
 export function dayOf(term) {
@@ -391,7 +399,7 @@ export function createAuditLog({ store, roleName = key => key, can = () => true,
     if (type.startsWith("system.backup") && !String(event.entityId).startsWith("backup")) parts.push(String(event.entityId || ""));
     if (type === "accounting.book_type.updated") parts.push(`${bookTypeLabel(payload.from)} → ${bookTypeLabel(payload.to)}`);
     if (/^ledger\.period\./.test(type)) parts.push(payload.lockedUntil ? `${dayText(payload.lockedUntil)} ve öncesi` : payload.previous ? `önceki kilit ${dayText(payload.previous)}` : "");
-    if (money && payload.reason && typeof payload.reason === "string" && isDeletion(type, payload)) parts.push(`Neden: ${payload.reason}`);
+    if (money && payload.reason && typeof payload.reason === "string" && isDeletion(type, payload)) parts.push(reasonText(type, payload.reason));
     if (payload.ip) parts.push(payload.ip === "uzak" ? "uzaktan bağlanan cihaz" : `IP ${payload.ip}`);
     if (type.startsWith("staff.") && Array.isArray(payload.fields) && payload.fields.length) parts.push(`Alanlar: ${payload.fields.join(", ")}`);
     return [...new Set(parts.map(part => String(part ?? "").trim()).filter(Boolean))].join(" · ");
