@@ -467,6 +467,14 @@ export function createMobileSync({ store, license, mobileRemote, dispatch, clock
       await hazirla();
       return { ...(await istemci.waAl(ofis, oturum)), ofis: ofis.id };
     },
+    // 2.5.8: WhatsApp belirtecini yenile (lib/whatsapp/embedded.mjs exchangeToken). Günde bir denenir → artan hata beklemesine takılmaz (waOturumAc ile aynı).
+    waYenile: async (anahtar, belirtec) => {
+      if (!enabled) return { ok: false, code: "kapi-kapali", error: "Kapıcı adresi tanımlı değil." };
+      await hazirla();
+      const kayit = await kayitGonder({ hataBeklemesiz: true });
+      if (!kayit.ok && kayit.code !== "kapi-lisans") return kayit;
+      return { ...(await istemci.waYenile(ofis, anahtar, belirtec)), ofis: ofis.id };
+    },
     idle: () => kuyruk,
     tick: turAt,
     veriZamani,

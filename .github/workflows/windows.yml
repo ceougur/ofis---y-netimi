@@ -12,12 +12,12 @@ jobs:
     name: Kurulum dosyasını derle
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v6
         with:
           go-version: "1.24"
       - name: Wine, windres ve osslsigncode
@@ -27,7 +27,7 @@ jobs:
           sudo apt-get install -y -qq --no-install-recommends wine32:i386 binutils-mingw-w64-x86-64 osslsigncode
       - run: npm ci
       - run: node tools/build-windows.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: destekofis-kurulum
           path: dist/DestekOfis-Kurulum-*
@@ -43,11 +43,11 @@ jobs:
     steps:
       # Otomatik güncelleme sınaması (test/guncelleme-gercek/windows-kurulum.mjs) depodaki uygulamadan sınama paketi üretir.
       # checkout indirilen kurulum dosyasını silmesin diye önce gelir.
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: destekofis-kurulum
           path: dist

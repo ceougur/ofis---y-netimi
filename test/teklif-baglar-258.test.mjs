@@ -85,6 +85,42 @@ describe("silme engelleri", () => {
     assert.deepEqual([doc.accountDeleted, doc.party.name], [true, "Engel Ltd"]);
     hata(await k.admin.post(`${T}/${s.id}/open`, {}), 409, "offer-state", /Önce Silinenler'den cariyi geri yükleyin/);
   });
+  it("cari: süresi dolmuş teklif engel değildir; son günündeki ve süresiz teklif engeldir", async () => {
+    // Bugün 10.01.2027.
+    for (const [validUntil, engel] of [["2027-01-09", false], ["2027-01-10", true], ["", true]]) {
+      const cari = await k.cari(`Süre ${validUntil || "yok"} Ltd`);
+      const t = await k.teklif({ accountId: cari.id, issueDate: "2027-01-02", validUntil });
+      const yanit = await k.admin.del(`${W}/accounts/${cari.id}`);
+      if (engel) assert.deepEqual(hata(yanit, 409, "offer-linked", /açık teklifi var .*Reddedildi olarak işaretleyin/).offers, [t.number], validUntil);
+      else bekle(yanit);
+    }
+    // Dolmuş teklifin yanında açık sipariş varsa yalnız sipariş söylenir.
+    const cari = await k.cari("Süre ve Sipariş Ltd");
+    await k.teklif({ accountId: cari.id, issueDate: "2027-01-02", validUntil: "2027-01-09" });
+    const s = await k.siparis(cari.id);
+    assert.deepEqual(hata(await k.admin.del(`${W}/accounts/${cari.id}`), 409, "offer-linked", /açık siparişi var/).offers, [s.number]);
+  });
+  it("silinmiş carinin teklifi: alıcıya dokunmayan kayıt bağı ve bilgileri değiştirmez; cari geri yüklenince teklif yine onundur", async () => {
+    const cari = await k.cari("Silinen Ltd", { address: "Uzun Sok. 5", city: "İzmir", district: "Konak", postalCode: "35000", country: "Türkiye", taxOffice: "Konak", phone: "0532 123 45 67" });
+    const t = await k.teklif({ accountId: cari.id, party: { contact: "Muhasebe" }, issueDate: "2027-01-02", validUntil: "2027-01-20" });
+    const red = bekle(await k.admin.post(`${T}/${t.id}/reject`, { updatedAt: t.updatedAt }));
+    bekle(await k.admin.del(`${W}/accounts/${cari.id}`));
+    bekle(await k.admin.post(`${T}/${t.id}/reopen`, { updatedAt: red.updatedAt }));
+    const satirlar = () => JSON.stringify([k.store.get("SELECT * FROM trade_docs WHERE id = ?", t.id), k.store.all("SELECT * FROM trade_doc_lines WHERE doc_id = ? ORDER BY seq", t.id)]);
+    const once = satirlar();
+    const doc = bekle(await k.admin.get(`${T}/${t.id}`));
+    assert.deepEqual([doc.accountDeleted, doc.accountId, doc.party.postalCode], [true, cari.id, "35000"]);
+    bekle(await k.admin.put(`${T}/${t.id}`, { updatedAt: doc.updatedAt, note: doc.note }));
+    bekle(await k.admin.put(`${T}/${t.id}`, { updatedAt: doc.updatedAt, party: { contact: "Muhasebe" } }));
+    assert.equal(satirlar(), once);
+    const yeni = bekle(await k.admin.put(`${T}/${t.id}`, { updatedAt: doc.updatedAt, party: { contact: "Satın Alma" }, note: "aradı" }));
+    assert.deepEqual([yeni.accountId, yeni.party, yeni.note], [cari.id, { ...doc.party, contact: "Satın Alma" }, "aradı"]);
+    // Silinmiş cari bilerek seçilemez; elle yazılan alıcıda bağ kalkar.
+    hata(await k.admin.put(`${T}/${t.id}`, { updatedAt: yeni.updatedAt, accountId: cari.id }), 400, "offer-invalid", /Seçilen cari bulunamadı/);
+    const oge = (await copte()).find(item => item.kind === "account" && item.id.endsWith(cari.id));
+    bekle(await geriYukle(oge.id));
+    assert.deepEqual([bekle(await k.admin.get(`${T}/${t.id}`)).accountDeleted, bekle(await k.admin.get(`${T}?account=${cari.id}`)).items.map(row => row.id)], [false, [t.id]]);
+  });
   it("ürün: açık siparişte kalanı varken silinmez; yalnız teklifte ya da tamamı faturalanınca silinir", async () => {
     const cari = await k.cari("Ürün Engel Ltd");
     const urun = await k.urun("Engelli Ürün");
