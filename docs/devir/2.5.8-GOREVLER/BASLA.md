@@ -31,6 +31,8 @@ Başlattıktan sonra ajanların kaydından model ve efor bir kez okunur.
 | teklif-sunucu | T1-teklif-sunucu.md | S-258-6 yanıtlı ve "Geri kalanını böyle yapacağım" tablosuna itiraz yok ya da işlendi |
 | teklif-ekran | T1-teklif-ekran.md | sunucunun SÖZLEŞME commit'i uzakta; S-258-47 yanıtlı |
 
+Teklif planını bağımsız göz daha okumadı: teklif-sunucu'dan ÖNCE, ilk dalgayla aynı anda yeni bir `destek-ajan` (efor `high`, yalnız okur) TEKLIF-PLANI ile iki T1 metnini çürütmeye çalışır: hangi günlük işte yanlış sayı çıkar; hangi mevcut yol (fatura düzenleme ve silme, Mahsup Et, stok, e-Belge, yıl sonu devri, yedek, yetki, telefon) plana girmemiş? Koddan gösterdiği eksik plana işlenir, kural isteyen kullanıcıya sorulur; teklif-sunucu ondan sonra başlar.
+
 Makine 4 çekirdek: ilk dalganın altı ajanı çalışırken yük 6'yı aşarsa teklif-sunucu ilk paket bitince başlatılır. Fatura bağı, devir ve kâhin ajanlarının görev metni sunucu paketi birleşince yazılır (2.5.8-TEKLIF-PLANI.md bölüm 6).
 
 ## 3. Aynı anda ana oturum
