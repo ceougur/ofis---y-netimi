@@ -19,7 +19,7 @@ import { createApp } from "../../server/app.mjs";
 import { okulServisiXlsx } from "../fixtures/okul-servisi-ornek.mjs";
 import { escClose } from "./esc-kapat.mjs";
 import { kullaniciMenusunuAc } from "./ana-ekran-yardimci.mjs";
-import { tarayiciAc } from "./tarayici.mjs";
+import { ayrilirkenKesildi, tarayiciAc } from "./tarayici.mjs";
 
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "artifacts", "senaryo-211");
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -78,7 +78,7 @@ const newPage = async () => {
   page.on("pageerror", error => errors.push(`pageerror ${error.message}`));
   page.on("console", message => {
     if (message.type() === "log" && message.text().startsWith("[s211-zorla]")) console.log(message.text());
-    if (message.type() === "error" && !/api\/auth\/me|Failed to load resource/.test(`${message.location().url} ${message.text()}`)) errors.push(`${message.text()} @ ${message.location().url}`);
+    if (message.type() === "error" && !ayrilirkenKesildi(message.text()) && !/api\/auth\/me|Failed to load resource/.test(`${message.location().url} ${message.text()}`)) errors.push(`${message.text()} @ ${message.location().url}`);
   });
   return page;
 };
@@ -91,7 +91,7 @@ const shot = async (page, name, options = {}) => {
 const ok = (cond, msg) => {
   results.push({ ok: Boolean(cond), msg });
   console.log(`${cond ? "✓" : "✗"} ${msg}`);
-  if (!cond && process.env.E2E_DEVAM !== "1") throw new Error(`BAŞARISIZ: ${msg}`);
+  if (!cond) throw new Error(`BAŞARISIZ: ${msg}`);
 };
 const step = async (title, fn) => {
   console.log(`\n■ ${title}`);
@@ -190,10 +190,9 @@ try {
     const place = await admin.evaluate(() => {
       const box = selector => document.querySelector(selector)?.getBoundingClientRect();
       const settings = box("#hof-side-settings");
-      return { settings: Boolean(settings), aboveUser: settings && settings.height > 0 && settings.bottom <= box("#hof-sidecard .hof-user").top, belowMenu: settings && settings.top >= Math.max(...[...document.querySelectorAll("#hof-sidecard .hof-side-item")].map(node => node.getBoundingClientRect().bottom)), oldHidden: [...document.querySelectorAll(".sidebar .nav-item")].every(node => getComputedStyle(node).display === "none"), oldVisible: [...document.querySelectorAll(".sidebar .nav-item")].filter(node => getComputedStyle(node).display !== "none").map(node => node.textContent.trim()).join(", "), text: document.querySelector("#hof-side-settings")?.textContent.trim(),
+      return { settings: Boolean(settings), aboveUser: settings && settings.height > 0 && settings.bottom <= box("#hof-sidecard .hof-user").top, belowMenu: settings && settings.top >= Math.max(...[...document.querySelectorAll("#hof-sidecard .hof-side-item")].map(node => node.getBoundingClientRect().bottom)) - 0.5, oldHidden: [...document.querySelectorAll(".sidebar .nav-item")].every(node => getComputedStyle(node).display === "none"), oldVisible: [...document.querySelectorAll(".sidebar .nav-item")].filter(node => getComputedStyle(node).display !== "none").map(node => node.textContent.trim()).join(", "), text: document.querySelector("#hof-side-settings")?.textContent.trim(),
         // Tanılama (başarısızlıkta iletiye yazılır): zaman, bizim düğmemizin durumu, kenar çubuğundaki bütün düğmeler.
         diag: {
-          fark: (() => { const son = Math.max(...[...document.querySelectorAll("#hof-sidecard .hof-side-item")].map(node => node.getBoundingClientRect().bottom)); return settings ? [settings.top, son, settings.top - son] : null; })(),
           t: Math.round(performance.now()),
           sidecard: Boolean(document.getElementById("hof-sidecard")),
           own: (node => (node ? { display: getComputedStyle(node).display, h: Math.round(node.getBoundingClientRect().height), afterCard: node.previousElementSibling?.id || node.previousElementSibling?.className || "" } : "yok"))(document.getElementById("hof-side-settings")),

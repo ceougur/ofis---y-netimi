@@ -1,4 +1,4 @@
-# 2.5.8 Z-4 DENEMESİ: ekran gezintisi Firefox ve WebKit (Safari'nin motoru) ile. Yalnız claude/ajan-258-motor dalında koşar; kapıya girmez. Tutarsa Uzun Doğrulama'ya kalıcı iş olur.
+# 2.5.8 Z-4 DENEMESİ: ekran gezintisi Firefox'ta (Linux) ve WebKit'in Mac derlemesinde (Safari'ye en yakın olan). Yalnız claude/ajan-258-motor dalında koşar; kapıya girmez.
 name: Tarayıcı Motorları (deneme)
 on:
   push:
@@ -7,18 +7,20 @@ permissions:
   contents: read
 jobs:
   motor:
-    name: Ekran gezintisi (${{ matrix.motor }}, ${{ matrix.parca }})
+    name: Ekran gezintisi (${{ matrix.motor }}, ${{ matrix.os }})
     if: ${{ !github.event.repository.private }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        motor: [webkit]
-        parca: ["temel,cop,tikla", "govde,bicem,blank", "adres,tekcop"]
+        include:
+          - { os: macos-15, motor: webkit }
+          - { os: ubuntu-24.04, motor: firefox }
     env:
       KANIT_DIR: kanit-cikti
       E2E_MOTOR: ${{ matrix.motor }}
+      HUKUK_LICENSE_URL: "http://127.0.0.1:9"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,6 +29,14 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps ${{ matrix.motor }}
-      - name: Tanı
-        run: node --disable-warning=ExperimentalWarning test/e2e/motor-tani-kapanis.mjs 2>&1 | cut -c1-600
-        env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9", DENEYLER: "${{ matrix.parca }}", DEBUG: "${{ contains(matrix.parca, 'cop') && 'pw:browser' || '' }}" }
+      - if: matrix.motor == 'webkit'
+        run: node --disable-warning=ExperimentalWarning test/e2e/motor-tani-kapanis.mjs
+        env: { DENEYLER: "temel,tikla" }
+      - if: ${{ !cancelled() }}
+        run: node tools/kanit.mjs kos motor-${{ matrix.motor }}-211 npm run test:senaryo-211
+      - if: ${{ !cancelled() && matrix.motor == 'webkit' }}
+        run: node tools/kanit.mjs kos motor-webkit-mobil npm run test:senaryo-mobil-247
+      # Ekran görüntüleri küçük tek sayfalara dizilip günlüğe yazılır (ek dosya indirme bu oturumda kapalı); okuyan taraf çözüp BAKAR.
+      - if: ${{ !cancelled() }}
+        run: |
+          python3 -m venv resim-ortam && ./resim-ortam/bin/pip -q install pillow && ./resim-ortam/bin/python .github/resim-dizi.py || true

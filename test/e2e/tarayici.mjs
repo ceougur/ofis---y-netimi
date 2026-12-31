@@ -13,3 +13,6 @@ export async function tarayiciAc(secenek = {}) {
   console.log(`Tarayıcı motoru: ${acilan} ${browser.version()}`);
   return browser;
 }
+
+/** Firefox, sayfadan ayrılırken açık olan canlı bağlantıyı (/api/events) kesince bunu kendi günlüğüne "hata" diye yazar; program hatası değildir, kullanıcı görmez. Yalnız Firefox'ta ve yalnız bu ileti. */
+export const ayrilirkenKesildi = metin => motorAdi === "firefox" && /The connection to https?:\/\/\S+\/api\/events\S* was interrupted while the page was loading/.test(metin);
