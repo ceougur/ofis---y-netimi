@@ -302,7 +302,7 @@ describe("2.5.1 M2 tur 5 — ORTA-A: Otomatik Dağıt kartın toplamını düş�
       server.close();
     }
   });
-  it("dönem kilidi Kayıt Tarihi'ni kapsıyorsa kilit iletisi Değersiz iletisinden ÖNCE gelir", async () => {
+  it("dönem kilidi Borç Tarihi'ni kapsıyorsa kilit iletisi Değersiz iletisinden ÖNCE gelir", async () => {
     const { server, api } = await boot();
     try {
       const b = await base(api, "M2T5 Dağıt Kilit", { debtCard: true });
@@ -310,7 +310,7 @@ describe("2.5.1 M2 tur 5 — ORTA-A: Otomatik Dağıt kartın toplamını düş�
       const r = await api.post(`${PLANS}/${b.debt}/distribute`, { total: "100", count: 1, firstDue: "2026-11-01" });
       assert.equal(r.status, 409, r.error);
       assert.notEqual(r.code, "doubtful-writeoff-balance", r.error);
-      assert.match(r.error, /Kayıt Tarihi/, r.error);
+      assert.match(r.error, /Borç Tarihi/, r.error); // S-258-8 = A: yeni borç kartında kutunun adı
     } finally {
       server.close();
     }

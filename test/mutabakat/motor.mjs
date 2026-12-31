@@ -651,7 +651,11 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
       // kartlı caride iki görünümde farklı dağıldığı için düzeltmeden ÖNCEKİ kodda da uyarı veriyor — ayrı bulgu, teslim raporunda; o yüzden burada kullanılmadı.)
       {
         const closedMinor = (inv.closers || []).reduce((sum, c) => sum + centsOf(c.amount), 0);
-        if (centsOf(inv.open) + closedMinor < centsOf(inv.tryPayable) - 1) problems.push(`Taksitli fatura ${inv.number}: açık ${inv.open} + kapatanlar ${tl(closedMinor)} < ödenecek ${inv.tryPayable} (alt sınır: kapanan her kuruşun kapatanı olmalı) · kapatanlar ${(inv.closers || []).map(c => `${c.date}:${c.amount}:${c.label}`).join(" | ")}`);
+        // 2.5.8 (S-258-14 = A): Alacak Yaz taksitli faturanın gösterilen açığından da düşer; payı Kapatanlar'da değil ayrı alandadır (noted) ve müşteriye yazılmış alacağı aşamaz.
+        const notedMinor = centsOf(inv.noted || 0);
+        const credits = M.entries.reduce((sum, e) => (e.accountId === inv.accountId && e.kind === "credit" ? sum + e.amount : sum), 0);
+        if (notedMinor > credits + 1) problems.push(`Taksitli fatura ${inv.number}: Alacak Yaz'la kapanan ${inv.noted} > müşteriye yazılmış alacak ${tl(credits)}`);
+        if (centsOf(inv.open) + closedMinor + notedMinor < centsOf(inv.tryPayable) - 1) problems.push(`Taksitli fatura ${inv.number}: açık ${inv.open} + kapatanlar ${tl(closedMinor)} + Alacak Yaz ${tl(notedMinor)} < ödenecek ${inv.tryPayable} (alt sınır: kapanan her kuruşun kapatanı olmalı) · kapatanlar ${(inv.closers || []).map(c => `${c.date}:${c.amount}:${c.label}`).join(" | ")}`);
       }
       if (Math.abs(want - left) > 1) problems.push(`Taksitli fatura ${inv.number}: açık ${inv.open} (geri ödenen ${tl(refunds)}) ≠ kartın kalanı ${tl(left)} · kapatanlar ${(inv.closers || []).map(c => `${c.date}:${c.amount}:${c.label}`).join(" | ")}`);
     }
