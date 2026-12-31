@@ -136,12 +136,14 @@ export async function telefonAc(base, { username = "admin", password }) {
 
   const istekler = [];
   const cerez = new Map();
-  const ag = { kural: null, sonra: null, ozet: null }; // ozet: ofis kapalı, kapıcıda bu zarf var · kural(adres): istek gitmeden (hata fırlatırsa bağlantı kopar) · sonra(adres): sunucu yanıtladı, telefona geç ulaşır
+  const ag = { kural: null, sonra: null, yanit: null, ozet: null }; // yanit(adres): [durum, gövde] sunucuya gitmeden verilir (kapıcının yanıtı, sunucu hatası) · ozet: ofis kapalı, kapıcıda bu zarf var · kural(adres): istek gitmeden (hata fırlatırsa bağlantı kopar) · sonra(adres): sunucu yanıtladı, telefona geç ulaşır
   const sahteFetch = async (yol, secenek = {}) => {
     if (yol === "/kapi/ozet") return new Response(ag.ozet);
     istekler.push(yol.replace(/[?&]company=[^&]*/, ""));
     if (ag.ozet) throw new TypeError("fetch failed");
     await ag.kural?.(yol);
+    const hazir = ag.yanit?.(yol);
+    if (hazir) return { status: hazir[0], ok: hazir[0] < 400, headers: new Headers(), json: async () => hazir[1] };
     const yanit = await gercekFetch(base + yol, { method: secenek.method, body: secenek.body, headers: { ...secenek.headers, cookie: [...cerez].map(([ad, deger]) => `${ad}=${deger}`).join("; ") } });
     for (const satir of yanit.headers.getSetCookie()) { const [, ad, deger] = /^([^=]+)=([^;]*)/.exec(satir); cerez.set(ad, deger); }
     const govde = await yanit.text();

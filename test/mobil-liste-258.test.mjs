@@ -452,7 +452,9 @@ describe("2.5.8 — telefonda cari ve stok listesinin tamamı", () => {
 // NASIL BOZULUR → HANGİ YANLIŞ KOD GEÇERDİ?
 //   listeyi saklayıp bakiyeyi yenilemeyen → tahsilat adımı · yalnız görünen satırı yazan (aramasız listeyi unutan) → arama silinince eski bakiye
 //   bakiyeyi yalnız kart açılınca yazan → yanıtı kopan / listeye dönüldükten sonra gelen kayıt · yeri kart içindeki ↻'de ezen → ↻ sonrası dönüş
-//   saklanan listeyi başka şirkette / oturumda gösteren → şirket ve oturum adımı · canlı satırları son özetinkilerle karıştıran → çevrimdışı adımı
+//   saklanan listeyi başka şirkette / oturumda gösteren → şirket ve oturum adımı · canlı satırları son özetinkilerle karıştıran → çevrimdışı ve kaydırırken kapanan ofis adımları
+//   işareti yalnız kart yanıtında kaldıran → kart ucu hatalıyken ↻ / arama / devam · her kaydırmada yeniden isteyen → "aynı anda bir kez" · yolda sayfa varken eski bakiyeyi bırakan → "—"
+//   retten sonra satırı unutan → Yeniden Gönder adımı · her 404'ü silinmiş sayan → kapıcının 404'ü
 describe("2.5.8 — karttan Listeye Dön: kaldığı yer, arama ve güncel bakiye", () => {
   let side;
   let api;
@@ -478,7 +480,10 @@ describe("2.5.8 — karttan Listeye Dön: kaldığı yer, arama ve güncel bakiy
     ikinci = (await must("ikinci şirket", api.post("/api/companies", { name: "Mobil İkinci Şirket" }))).company.id;
     tel = await telefonAc(side.server.base, { password: ADMIN_PASSWORD });
   });
-  afterEach(() => { tel.ag.kural = tel.ag.sonra = null; });
+  afterEach(() => {
+    tel.ag.kural = tel.ag.sonra = tel.ag.yanit = null;
+    tel.$("toasts").innerHTML = ""; // ileti 5 sn sonra kendiliğinden silinir; kayitlar() sonraki testte eksilmesin
+  });
   after(() => side.server.close());
 
   it("120. cariden dönüş: yüklü 150 satır, yer ve odak durur, liste yeniden istenmez; devamı kaydırınca gelir", async () => {
@@ -698,6 +703,197 @@ describe("2.5.8 — karttan Listeye Dön: kaldığı yer, arama ve güncel bakiy
     birak.arama();
     await bekle("arama bitti", () => tel.sayi() === "1 kayıt");
     await bekle("yeni bakiye", () => tel.satirlar()[0].tutar === tl(hedef.balance - 4));
+  });
+
+  /** Satırların kaydı işlenir, hem yanıtı hem kartın yeniden okunması kopar: listeye dönülür, satırlar "—". */
+  const isaretli = async (satirlar, tutar = "1") => {
+    for (const o of satirlar) {
+      await tahsilat(o.id, tutar, { sonra: yol => { if (yol.includes("/tahsilat")) throw Error("koptu"); } });
+      await bekle("belirsiz işlem", () => tel.belge.querySelector(".yz-message.warn"));
+      tel.dokun('[data-yz="close"]');
+      tel.ag.sonra = null;
+      tel.ag.kural = () => { throw Error("koptu"); };
+      await tel.don();
+      await uyu(30);
+      tel.ag.kural = null;
+    }
+    while (tel.belge.querySelector("[data-yz-drop]")) tel.dokun("[data-yz-drop]");
+    assert.deepEqual(satirlar.map(o => tutarOf(o.id)), satirlar.map(() => "—"), "ön koşul");
+  };
+  const tutarOf = id => tel.satirlar().find(o => o.id === id)?.tutar;
+  const sunucuHatasi = [500, { ok: false, error: "Sunucu hatası" }];
+
+  it("kart ucu hata verse de listeyi yeniden okuyan istek (↻, arama, devam sayfası) satırın yeni bakiyesini gösterir", async () => {
+    await tel.git("accounts");
+    await tel.devam();
+    let a = (await cariler())[40];
+    const b = (await cariler())[60];
+    await isaretli([a, b]);
+    tel.ag.yanit = yol => (yol.includes(a.id) || yol.includes(b.id) ? sunucuHatasi : null);
+    await tel.yenile();
+    assert.equal(tutarOf(a.id), tl(a.balance - 1), "↻");
+    await tel.devam();
+    assert.equal(tutarOf(b.id), tl(b.balance - 1), "devam sayfası");
+    ayni((await cariler()).slice(0, 100), "bütün satırlar");
+    tel.ag.yanit = null;
+
+    a = (await cariler())[4];
+    await isaretli([a]);
+    tel.ag.yanit = yol => (yol.includes(a.id) ? sunucuHatasi : null);
+    await tel.ara("örnek cari 0");
+    assert.equal(tutarOf(a.id), tl(a.balance - 1), "arama");
+    tel.yaz("");
+    ayni((await cariler()).slice(0, 50), "arama silinince aramasız satırda da");
+    await tel.ara("");
+  });
+
+  it("işaretli satır aynı anda bir kez istenir: yanıtı beklenirken kaydırma ve arama yeni kart isteği açmaz; askıda kalan istek dönüşü kilitlemez", async () => {
+    await tel.git("accounts");
+    const satirlar = (await cariler()).slice(20, 23);
+    await isaretli(satirlar);
+    const kartlar = () => satirlar.reduce((n, o) => n + kartIstegi(o.id), 0);
+    const askida = [];
+    tel.ag.kural = yol => (satirlar.some(o => yol.includes(o.id)) ? new Promise(tamam => askida.push(tamam)) : undefined);
+    const once = kartlar();
+    for (let i = 0; i < 2; i += 1) await tel.devam();
+    assert.equal(kartlar() - once, 3, "iki sayfa kaydırma: satır başına bir istek");
+    await tel.ara("örnek cari 17");
+    assert.equal(kartlar() - once, 3, "arama");
+    // Yanıt başka liste ekrandayken geldi: o listeye yazılmaz, satır yeniden istenir.
+    tel.ag.kural = null;
+    for (const birak of askida.splice(0)) birak();
+    await bekle("yeniden istendi", () => kartlar() - once === 6);
+    await uyu(30);
+    tel.yaz("");
+    ayni((await cariler()).slice(0, 50), "aramasız satırlar");
+    await tel.ara("");
+
+    await isaretli(satirlar.slice(0, 1));
+    tel.ag.kural = yol => (yol.includes(satirlar[0].id) ? new Promise(() => {}) : undefined);
+    await tel.devam();
+    tel.ag.kural = null;
+    await tel.kart(tel.satirlar()[0].id);
+    await tel.don();
+    await bekle("askıdaki istek beklenmez", () => tutarOf(satirlar[0].id) === tl(satirlar[0].balance - 2));
+  });
+
+  it("satırın kartı ya da liste yeniden okunurken Yeniden Gönder kaydı işler: kayıttan önce okunmuş yanıt son bakiye sayılmaz, satır kendiliğinden yeniden okunur", async () => {
+    for (const [ne, yolda] of [["kart", id => `/accounts/${id}?`], ["liste", () => "q="]]) {
+      await tel.git("accounts");
+      const hedef = (await cariler())[16];
+      await tahsilat(hedef.id, "5", { kural: () => { throw Error("koptu"); } });
+      await bekle("belirsiz işlem", () => tel.belge.querySelector("[data-yz-resend]"));
+      tel.dokun('[data-yz="close"]');
+      await tel.don();
+      await uyu(30);
+      tel.ag.kural = null;
+      let birak;
+      tel.ag.yanit = yol => (ne === "liste" && yol.includes(hedef.id) && !yol.includes("/tahsilat") ? sunucuHatasi : null);
+      tel.ag.sonra = yol => (yol.includes(yolda(hedef.id)) && !birak ? new Promise(tamam => { birak = tamam; }) : undefined);
+      if (ne === "kart") await tel.devam();
+      else tel.yaz(hedef.name);
+      await bekle("yanıt yolda", () => birak);
+      const once = kayitlar();
+      tel.dokun("[data-yz-resend]");
+      await bekle("kayıt işlendi", () => kayitlar() > once);
+      await uyu(30);
+      assert.deepEqual([ne, tutarOf(hedef.id)], [ne, "—"]);
+      tel.ag.yanit = null;
+      birak();
+      await bekle(`${ne}: yeni bakiye`, () => tutarOf(hedef.id) === tl(hedef.balance - 5));
+      tel.$("toasts").innerHTML = "";
+    }
+    await tel.ara("");
+  });
+
+  it("devam sayfası yoldayken kaydın yanıtı gelir: satırda eski bakiye değil '—', sayfa gelince yeni bakiye", async () => {
+    await tel.git("accounts");
+    const hedef = (await cariler())[12];
+    const birak = {};
+    await tahsilat(hedef.id, "100", { kural: yol => (yol.includes("/tahsilat") ? new Promise(tamam => { birak.kayit = tamam; }) : yol.includes("offset=") ? new Promise(tamam => { birak.sayfa = tamam; }) : undefined) });
+    await bekle("kayıt yolda", () => birak.kayit);
+    tel.dokun('[data-yz="close"]');
+    await tel.don();
+    await bekle("satır okundu", () => tutarOf(hedef.id) === tl(hedef.balance));
+    tel.dibeIn();
+    await bekle("sayfa yolda", () => birak.sayfa);
+    const once = kayitlar();
+    birak.kayit();
+    await bekle("kaydın yanıtı", () => kayitlar() > once);
+    assert.equal(tutarOf(hedef.id), "—");
+    birak.sayfa();
+    await bekle("yeni bakiye", () => tutarOf(hedef.id) === tl(hedef.balance - 100));
+    ayni((await cariler()).slice(0, 100), "sayfa gelince");
+  });
+
+  it("Yeniden Gönder reddedilir ya da soru sorarsa satır yeniden okunur, '—' kalmaz", async () => {
+    for (const [ne, code] of [["ret", "period-locked"], ["soru", "bank-similar"]]) {
+      await tel.git("accounts");
+      const hedef = (await cariler())[14];
+      await tahsilat(hedef.id, "5", { kural: () => { throw Error("koptu"); } });
+      await bekle("belirsiz işlem", () => tel.belge.querySelector("[data-yz-resend]"));
+      tel.dokun('[data-yz="close"]');
+      await tel.don();
+      await uyu(30);
+      assert.deepEqual([ne, tutarOf(hedef.id)], [ne, "—"]);
+      tel.ag.kural = null;
+      tel.ag.yanit = yol => (yol.includes("/tahsilat") ? [409, { ok: false, code, error: "Kaydedilmedi." }] : null);
+      tel.dokun("[data-yz-resend]");
+      await bekle(`${ne}: satır`, () => tutarOf(hedef.id) === tl(hedef.balance));
+      assert.equal(tel.belge.querySelector("[data-yz-resend]"), null, "bekleyenlerden çıkar");
+      tel.ag.yanit = null;
+    }
+  });
+
+  it("kapıcının 404'ü (ofis kayıtlı değil) kaydı silinmiş saydırmaz: satır, sayı ve işaret durur", async () => {
+    await tel.git("accounts");
+    const [a, b] = (await cariler()).slice(2);
+    await isaretli([b]);
+    tel.ag.yanit = yol => (/\/accounts\/[^?]/.test(yol) ? [404, { ok: false, code: "kapi-ofis-yok", error: "Bu ofis kapıcıda kayıtlı değil." }] : null);
+    await tel.kart(a.id);
+    await tel.don();
+    await uyu(30);
+    assert.deepEqual([tel.satirlar().length, tel.sayi(), tutarOf(a.id), tutarOf(b.id)], [50, "50 / 180 kayıt", tl(a.balance), "—"]);
+    tel.ag.yanit = null;
+    await tel.yenile();
+    ayni((await cariler()).slice(0, 50), "ofis yanıt verince");
+  });
+
+  it("kaydırırken ofis kapanır: yüklü satırlar da son özetten okunur (iki zamanın bakiyesi bir listede durmaz), yer ve odak durur, kaydırma özetten sürer", async () => {
+    const oturum = await must("oturum", api.get("/api/mobil/session"));
+    const ana = tel.$("company").value;
+    const ince = (await cariler()).map(o => ({ id: o.id, name: o.name, refNo: o.refNo, balance: o.balance - 0.25 }));
+    const veri = { uretim: "2026-12-31T06:00:00.000Z", oturum: { ...oturum, company: ana }, sirketler: { [ana]: { "/accounts": { accounts: ince, total: ince.length, hasMore: false } } } };
+    const kapandi = () => bekle("özete geçildi", () => !tel.$("offline-banner").classList.contains("hidden") && !tel.belge.querySelector('[data-action="more"]')?.disabled);
+    for (const [ne, bas, odak] of [
+      ["satır odakta", () => { tel.belge.querySelectorAll(".list-item")[30].focus(); tel.dibeIn(); }, 30],
+      ["düğmeyle", () => tel.dokun('[data-action="more"]'), 50],
+    ]) {
+      await tel.git("accounts");
+      tel.pencere.scrollY = 2500;
+      await tel.ofisKapanir(veri);
+      bas();
+      await kapandi();
+      ayni(ince.slice(0, 100), ne);
+      assert.deepEqual([tel.pencere.scrollY, tel.sayi(), tel.belge.activeElement.dataset.detail], [2500, "100 / 180 kayıt", `accounts:${ince[odak].id}`], ne);
+      await tel.devam();
+      ayni(ince.slice(0, 150), `${ne}: devamı`);
+      await tel.ofisAcilir();
+    }
+    // Arama sürerken kapanır: arama silinince saklı canlı satırlar özetin satırlarına karışmaz.
+    await tel.git("accounts");
+    const canli = new Set((await cariler()).map(o => tl(o.balance)));
+    for (const [ne, bas] of [["arama", () => tel.ara("örnek cari 17")], ["aramanın devamı", async () => { tel.dibeIn(); await kapandi(); }]]) {
+      if (ne === "aramanın devamı") await tel.ara("örnek cari 0");
+      await tel.ofisKapanir(veri);
+      await bas();
+      tel.yaz("");
+      assert.deepEqual([ne, tel.satirlar().filter(o => canli.has(o.tutar))], [ne, []]);
+      await tel.ara("");
+      ayni(ince.slice(0, 50), "aramasız liste özetten");
+      await tel.ofisAcilir();
+      await tel.git("accounts");
+    }
   });
 
   it("sayfa değişince işaret kalmaz (liste zaten baştan okunur); tazelenirken silinen carinin satırı çıkar", async () => {

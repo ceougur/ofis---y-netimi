@@ -269,10 +269,9 @@ async function transmit(record) {
 }
 function handle(result, record, ui) {
   const { safe, toast } = ctx;
-  if (result.kind === "ok" || result.kind === "uncertain") {
-    touch(record);
-    ctx.refreshRows?.();
-  }
+  if (result.kind === "ok" || result.kind === "uncertain") touch(record);
+  // Ret ve soruda da: kayıt yazılmadı ama gönderirken konan işaret duruyor.
+  if (result.kind !== "session") ctx.refreshRows?.();
   if (result.kind === "ok") {
     const d = result.data || {};
     ui.close?.();

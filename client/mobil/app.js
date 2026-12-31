@@ -8,7 +8,7 @@ import * as ozet from './ozet.js'; // 2.4.7 M3: sunucu kapalıyken şifreli son 
 import * as karekod from './karekod.js'; // 2.4.8 M4: iPhone'da eşleme simgenin içinde (Karekodu Okut); iOS tarayıcı sekmesi yalnız yönlendirir
 const $=id=>document.getElementById(id);
 const API='/api/mobil';
-const state={user:null,companies:[],company:'',page:'home',selected:null,list:null,reportCatalog:[],reportSelected:null,reportQuery:null,reportResult:null,reportAccounts:[],reportChosenAccount:null,requestGeneration:0,searchTimer:0,touched:new Map()};
+const state={user:null,companies:[],company:'',page:'home',selected:null,list:null,reportCatalog:[],reportSelected:null,reportQuery:null,reportResult:null,reportAccounts:[],reportChosenAccount:null,requestGeneration:0,searchTimer:0,touched:new Map(),reading:new Map()};
 const money=n=>typeof n==='number'&&Number.isFinite(n)?new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY'}).format(n):'—';
 const qty=n=>typeof n==='number'&&Number.isFinite(n)?new Intl.NumberFormat('tr-TR',{maximumFractionDigits:3}).format(n):'—';
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -50,7 +50,7 @@ async function load(){
  const stillCurrent=()=>generation===state.requestGeneration&&company===state.company&&page===state.page&&!!state.user;
  $('content').innerHTML='<div class="center muted" style="padding:85px"><span class="spinning">◌</span>&nbsp; Bilgiler yükleniyor…</div>';
  try{
-  if(LISTS[page]){const q=state.list?.q||'',d=await api(listPath(page,q.trim(),0,PAGE_ROWS));if(!stillCurrent())return;state.list=firstPage(page,q,d,state.list?.base);renderList();refreshRows()}
+  if(LISTS[page]){const q=state.list?.q||'',marks=new Map(state.touched),d=await api(listPath(page,q.trim(),0,PAGE_ROWS));if(!stillCurrent())return;state.list=firstPage(page,q,d,state.list);settleRows(marks,state.list.rows);renderList();refreshRows()}
   else if(page==='reports'){const d=await api(path('/reports'));if(!stillCurrent())return;state.reportCatalog=Array.isArray(d?.reports)?d.reports:[];renderReportCatalog()}
   else if(page==='money'){const [c,b,ba]=await Promise.allSettled([api(path('/cash')),api(path('/bank')),api(path('/bank/accounts'))]);if(stillCurrent())renderMoney(c,b,ba)}
   else{const parts=await Promise.allSettled([api(path('/cash')),api(path('/bank')),api(path('/accounts?limit=20')),api(path('/stock?limit=20'))]);if(stillCurrent())renderHome(parts)}
@@ -81,7 +81,8 @@ const LISTS={
  accounts:{url:'/accounts',key:'accounts',count:'kayıt',more:'cari',search:['name','refNo','code'],desc:'Müşteri ve tedarikçi hesaplarını inceleyin.',hint:'Cari adı veya numarası',label:'Cari ara',empty:'Kayıt bulunamadı.'},
  stock:{url:'/stock',key:'items',count:'ürün',more:'ürün',search:['name','code','category'],desc:'Ürün, miktar ve hareket bilgilerini inceleyin.',hint:'Ürün adı veya stok kodu',label:'Stok ara',empty:'Ürün bulunamadı.'}};
 const listPath=(page,q,offset,limit)=>path(`${LISTS[page].url}?limit=${limit}${offset?'&offset='+offset:''}${q?'&q='+encodeURIComponent(q):''}`);
-function firstPage(page,q,d,base){const items=listOf(d,LISTS[page].key),answered=q.trim();return {page,company:state.company,q,answered,rows:items,base:answered?base||[]:items,total:d?.total??items.length,hasMore:d?.hasMore===true,searching:false,failed:false,busy:false,offline:ozet.aktif(),top:0}}
+// from: önceki liste. Aramasız satırları ofis o arada kapandıysa kalmaz (canlı bakiye son özetinkiyle karışmasın).
+function firstPage(page,q,d,from){const items=listOf(d,LISTS[page].key),answered=q.trim();return {page,company:state.company,q,answered,rows:items,base:!answered?items:from?.offline===ozet.aktif()?from.base:[],total:d?.total??items.length,hasMore:d?.hasMore===true,searching:false,failed:false,busy:false,offline:ozet.aktif(),top:0}}
 // Sunucunun yanıtı yeniden süzülmez (telefon, adres, grupla da bulur); yalnız yanıt gelene dek ekrandaki satırlar adla süzülür.
 function shownRows(l){if(!l.searching&&!l.failed)return l.rows;const q=l.q.trim();return (q.includes(l.answered)?l.rows:l.base).filter(o=>matches(o,q,...LISTS[l.page].search)).slice(0,PAGE_ROWS)}
 function countText(l){if(l.searching)return 'Aranıyor…';if(l.failed)return '';const n=l.rows.length;return `${n<l.total?`${qty(n)} / ${qty(l.total)}`:qty(n)} ${LISTS[l.page].count}`}
@@ -102,15 +103,17 @@ async function loadMore(){
  const l=state.list;if(!l||state.selected||l.searching)return;
  if(l.failed)return searchList(); // yanıtı gelmeyen bir devam isteği (busy) Yeniden Dene'yi kilitlemez
  if(l.busy||!l.hasMore)return;
- l.busy=true;
+ l.busy=true;const marks=new Map(state.touched);
  const current=listGuard(l),old=l.rows;
  const button=document.querySelector('[data-action="more"]'),focused=!!button&&document.activeElement===button,had=old.length;
  if(button)button.disabled=true;
  try{
-  let all=old,again=0,last;
+  let all=old,again=0,offline=l.offline,last;
   for(;;){
    const from=Math.max(0,all.length-OVERLAP);
    last=await api(listPath(l.page,l.answered,from,again?PAGE_MAX:PAGE_ROWS+OVERLAP));if(!current())return;
+   // Ofis bu istekte kapandı: yüklü satırlar da son özetten okunur (iki zamanın bakiyesi bir listede durmaz).
+   if(ozet.aktif()&&!offline){offline=true;all=[];again||=1;continue}
    const part=listOf(last,LISTS[l.page].key),fresh=part.slice(all.length-from),known=new Set(all.map(o=>o.id));
    if(all.slice(from).some((o,i)=>o.id!==part[i]?.id)||fresh.some(o=>known.has(o.id))){
     if(++again>3)throw Error('Kayıtlar şu anda değişiyor, listenin devamı okunamadı. Biraz sonra yeniden deneyin.');
@@ -119,7 +122,9 @@ async function loadMore(){
    all=[...all,...fresh];
    if(!last.hasMore||!fresh.length||all.length>=had+PAGE_ROWS)break;
   }
-  l.rows=all;l.total=last.total??all.length;l.hasMore=last.hasMore===true;if(!l.answered)l.base=all;
+  l.rows=all;l.total=last.total??all.length;l.hasMore=last.hasMore===true;if(!l.answered)l.base=all;else if(offline!==l.offline)l.base=[];
+  l.offline=offline;
+  settleRows(marks,again?all:all.slice(had));
   const box=document.querySelector('.list-items');
   if(again)redrawRows(l,old);else{button?.remove();box.insertAdjacentHTML('beforeend',rows(all.slice(had),l.page)+moreButton(l))}
   document.querySelector('[data-count]').textContent=countText(l);
@@ -137,7 +142,7 @@ async function searchList(){
  state.requestGeneration++;const current=listGuard(l);
  if(l.failed){l.failed=false;l.searching=true;renderList()}
  const draw=()=>{const input=$('list-search'),caret=input&&document.activeElement===input?input.selectionStart:null;renderList();if(caret!==null)keepFocus(caret)};
- try{const d=await api(listPath(l.page,l.q.trim(),0,PAGE_ROWS));if(!current())return;state.list=firstPage(l.page,l.q,d,l.base);draw();refreshRows()}
+ try{const marks=new Map(state.touched),d=await api(listPath(l.page,l.q.trim(),0,PAGE_ROWS));if(!current())return;state.list=firstPage(l.page,l.q,d,l);settleRows(marks,state.list.rows);draw();refreshRows()}
  catch(e){if(!current()||e instanceof SessionEnded)return;l.searching=false;l.failed=true;draw();toast(e.message,true)}
 }
 // 2.5.8 iş 18/3 (S-258-17 = A): karttan dönüş listeyi baştan açmaz — yüklü satırlar, arama ve yer (list.top) durur; ↻ ve alt menü baştan okur.
@@ -147,27 +152,36 @@ const cardValue=(kind,d)=>{const o=d?.account||d?.item||d;return kind==='account
 // mark: isteğin gönderildiği andaki işaret. Yanıt yoldayken yeni kayıt girildiyse işaret değişmiştir, o yanıt kaldırmaz.
 const ROW_FIELDS=['name','refNo','typeLabel','code','category','unit'];
 function writeRow(kind,id,d,mark){const l=state.list,card=d?.account||d?.item||d;if(l?.page===kind)for(const o of [...l.rows,...l.base])if(o.id===id){Object.assign(o,cardValue(kind,d));for(const k of ROW_FIELDS)if(k in o&&k in card)o[k]=card[k]}if(state.touched.get(id)===mark)state.touched.delete(id)}
+// marks: liste isteği gönderilirken duran işaretler. O istekle gelen satır (fresh) işaretten sonra okunmuştur: işareti kalkar, aramasız satırlardaki eşi de yazılır.
+function settleRows(marks,fresh){for(const o of fresh)if(marks.has(o.id)&&state.touched.get(o.id)===marks.get(o.id)){state.touched.delete(o.id);for(const b of state.list.base)if(b.id===o.id)Object.assign(b,o)}}
+// Programın "bulunamadı" yanıtında kod yoktur; kapıcının (kapi-…) ve adres denetiminin 404'ü kaydın silindiğini göstermez.
+const missing=e=>e.status===404&&!e.code;
 // Kaydı silinmiş satır listeden çıkar; odak için en yakın satır (near) hatırlanır.
 function dropRow(kind,id){state.touched.delete(id);const l=state.list;if(l?.page!==kind)return;const left=l.rows.filter(o=>o.id!==id);if(left.length<l.rows.length){l.near=nearestId(id,l.rows,left);l.rows=left;l.total-=1}l.base=l.base.filter(o=>o.id!==id)}
 // Kart yeniden okunmadan listeye dönüldüyse (kaydın yanıtı kopmuş, liste ya da başka kart açıkken gelmiş) yalnız o satırlar sunucudan tazelenir.
 // Tazelenemeyen satır işaretini korur; sonraki başarılı liste isteğinde ve dönüşte yeniden denenir. Liste isteği yoldayken beklenir: eski sayfa üstüne yazmasın.
+// Bir satır aynı anda bir kez istenir (state.reading); o sırada liste ya da işaret değiştiyse yanıttan sonra yeniden istenir. Askıda kalan istek karttan dönüşte beklenmez.
 function refreshRows(){for(const id of [...state.touched.keys()])refreshRow(id)}
 async function refreshRow(id){
  const l=state.list,mark=state.touched.get(id);
- if(state.selected||!l||l.offline||l.searching||l.busy||![...l.rows,...l.base].some(o=>o.id===id))return;
- const draw=()=>{const row=rowOf(l.page,id),o=l.rows.find(x=>x.id===id);if(row&&o)row.innerHTML=rowBody(o,l.page)};
+ if(!mark||state.selected||!l||l.offline)return;
+ const item=()=>[...l.rows,...l.base].find(o=>o.id===id),draw=()=>{const row=rowOf(l.page,id),o=item();if(row&&o)row.innerHTML=rowBody(o,l.page)};
  draw();
+ if(l.searching||l.busy||!item()||state.reading.has(id))return;
+ state.reading.set(id,mark);
  let d,gone=false;
- try{d=await api(cardOf(l.page,id))}catch(e){if(e instanceof SessionEnded)return;gone=e.status===404}
- if(state.list!==l)return;
+ try{d=await api(cardOf(l.page,id))}catch(e){if(e instanceof SessionEnded)return;gone=missing(e)}
+ finally{if(state.reading.get(id)===mark)state.reading.delete(id)}
+ if(state.list!==l)return refreshRow(id);
  if(ozet.aktif()){if(!state.selected){const input=$('list-search');l.top=window.scrollY;showList(id,input&&document.activeElement===input?input.selectionStart:null)}return}
  if(d){writeRow(l.page,id,d,mark);draw()}
  else if(gone&&!l.busy){const old=l.rows;dropRow(l.page,id);if(!state.selected){redrawRows(l,old);watchMore()}}
+ if(state.touched.get(id)!==mark)refreshRow(id);
 }
 // caret: arama kutusunda yazılıyorsa imlecin yeri (odak kutuda kalır).
 async function showList(id,caret=null){
  let l=state.list;if(l?.page!==state.page||l.company!==state.company)return setPage(state.page);
- state.selected=null;const generation=++state.requestGeneration,top=l.top;
+ state.selected=null;state.reading.clear();const generation=++state.requestGeneration,top=l.top;
  // Liste canlı okunmuş, ofis kart açıkken kapanmışsa aynı uzunlukta son özetten okunur: iki zamanın bakiyesi bir listede durmaz.
  if(ozet.aktif()&&!l.offline){try{const d=await api(listPath(l.page,l.q.trim(),0,Math.max(PAGE_ROWS,l.rows.length)));if(generation!==state.requestGeneration)return;l=firstPage(l.page,l.q,d)}catch(e){if(generation===state.requestGeneration)err(e);return}}
  state.list={...l,busy:false};renderList();window.scrollTo(0,top);
@@ -180,7 +194,7 @@ function renderMoney(c,b,bankAccounts){const cash=c.status==='fulfilled'?c.value
 const dayTr=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(v||''));return m?`${m[3]}.${m[2]}.${m[1]}`:String(v||'')};
 function accountEvent(e){const ledger='debit'in e||'credit'in e;const label=(ledger?[e.label,e.note].filter(Boolean).join(' · '):field(e,'note','label','kindLabel'))||'Hareket';const debit=Number(e.debit)||0,credit=Number(e.credit)||0;const tutar=ledger?`<span class="small-label">${credit&&!debit?'Alacak':'Borç'}</span> ${money(credit&&!debit?credit:debit)}`:money(field(e,'amount','total'));return `<div class="entry-row"><div><strong>${safe(label)}</strong><small>${safe(dayTr(field(e,'date','createdAt')))}</small></div><strong>${tutar}</strong></div>`}
 function stockEvent(e,unit){const label=field(e,'note','accountName','invoiceNumber')||(e.kind==='in'?'Giriş':'Çıkış');return `<div class="entry-row"><div><strong>${safe(label)}</strong><small>${safe(field(e,'date','createdAt')||'')}</small></div><strong class="${e.kind==='in'?'in':'out'}">${e.kind==='in'?'+':'−'}${qty(field(e,'qty'))} ${safe(unit||'')}</strong></div>`}
-async function detail(kind,id){clearTimeout(state.searchTimer);if(!state.selected&&state.list)state.list.top=window.scrollY;const generation=++state.requestGeneration,company=state.company;state.selected={kind,id};const mark=state.touched.get(id);$('content').innerHTML='<div class="center muted" style="padding:75px">Kayıt açılıyor…</div>';try{const d=await api(cardOf(kind,id));if(generation!==state.requestGeneration||company!==state.company||state.selected?.id!==id)return;writeRow(kind,id,d,mark);const obj=d?.account||d?.item||d;const label=field(obj,'name','title','code')||'Kayıt';const events=kind==='accounts'&&Array.isArray(d?.ledger)?d.ledger:listOf(d,kind==='accounts'?'entries':'moves');const recent=events.slice(-30).reverse();const value=cardValue(kind,d),balance=kind==='accounts'?money(value.balance):`${qty(value.qty)} ${safe(field(obj,'unit')||'')}`;$('content').innerHTML=BACK+heading(label,kind==='accounts'?'Cari hesap detayları':'Stok kartı detayları')+`<div class="split-detail"><div class="card"><h2>${safe(label)}</h2><div class="small-label">${kind==='accounts'?'Cari Bakiye':'Mevcut Miktar'}</div><div class="big-balance" data-detail-balance>${balance}</div>${kind==='accounts'?`<div class="detail-actions"><button class="btn" data-account-statement="${safe(id)}">Cari Ekstre PDF</button></div>`:''}</div><div class="card"><h2>Son Hareketler</h2>${recent.length?recent.map(e=>kind==='accounts'?accountEvent(e):stockEvent(e,field(obj,'unit'))).join(''):'<div class="empty">Gösterilecek hareket yok.</div>'}</div></div>`;fitAmounts();const yz=yazma||await yazmaYukle();if(generation===state.requestGeneration&&company===state.company&&state.selected?.id===id)yz?.decorateDetail(kind,id,d)}catch(e){if(generation===state.requestGeneration&&company===state.company){if(e.status===404)dropRow(kind,id);err(e,BACK)}}}
+async function detail(kind,id){clearTimeout(state.searchTimer);if(!state.selected&&state.list)state.list.top=window.scrollY;const generation=++state.requestGeneration,company=state.company;state.selected={kind,id};const mark=state.touched.get(id);$('content').innerHTML='<div class="center muted" style="padding:75px">Kayıt açılıyor…</div>';try{const d=await api(cardOf(kind,id));if(generation!==state.requestGeneration||company!==state.company||state.selected?.id!==id)return;writeRow(kind,id,d,mark);const obj=d?.account||d?.item||d;const label=field(obj,'name','title','code')||'Kayıt';const events=kind==='accounts'&&Array.isArray(d?.ledger)?d.ledger:listOf(d,kind==='accounts'?'entries':'moves');const recent=events.slice(-30).reverse();const value=cardValue(kind,d),balance=kind==='accounts'?money(value.balance):`${qty(value.qty)} ${safe(field(obj,'unit')||'')}`;$('content').innerHTML=BACK+heading(label,kind==='accounts'?'Cari hesap detayları':'Stok kartı detayları')+`<div class="split-detail"><div class="card"><h2>${safe(label)}</h2><div class="small-label">${kind==='accounts'?'Cari Bakiye':'Mevcut Miktar'}</div><div class="big-balance" data-detail-balance>${balance}</div>${kind==='accounts'?`<div class="detail-actions"><button class="btn" data-account-statement="${safe(id)}">Cari Ekstre PDF</button></div>`:''}</div><div class="card"><h2>Son Hareketler</h2>${recent.length?recent.map(e=>kind==='accounts'?accountEvent(e):stockEvent(e,field(obj,'unit'))).join(''):'<div class="empty">Gösterilecek hareket yok.</div>'}</div></div>`;fitAmounts();const yz=yazma||await yazmaYukle();if(generation===state.requestGeneration&&company===state.company&&state.selected?.id===id)yz?.decorateDetail(kind,id,d)}catch(e){if(generation===state.requestGeneration&&company===state.company){if(missing(e))dropRow(kind,id);err(e,BACK)}}}
 
 // Salt okunur rapor ekranları: programın Raporlar penceresinin (report-center) aynı hesabı; telefonda yalnız izinli rapor listesi.
 const reportPeriods=[['thisYear','Bu Yıl'],['thisMonth','Bu Ay'],['lastMonth','Geçen Ay'],['last30','Son 30 Gün'],['all','Tüm Zamanlar'],['custom','Tarih Aralığı']];
