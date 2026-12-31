@@ -1,0 +1,21 @@
+--- kopyat/server/lib/obligation-queue.mjs	2026-12-31 04:00:34.825178657 +0000
++++ kopyak/server/lib/obligation-queue.mjs	2026-12-31 04:00:34.828036011 +0000
+@@ -1768,6 +1768,18 @@
+   const arrive = item => {
+     const lists = againstOf(item);
+     const all = lists.length === 1 ? lists[0] : [...lists[0], ...lists[1].filter(other => freeMoney(other))];
++    // DENEME (soru K, A şıkkı): Mevcut Borç kartından alınan, taksitleri aşan para önce o kartın bölünmemiş kısmının durduğu borcu kapatır.
++    if (String(item.key || "").startsWith("card-excess:")) {
++      const card = cards.get(item.key.slice(12));
++      for (const [key, share] of card?.kind === "cover" ? card.wholeFrom || [] : []) {
++        const debt = itemByKey.get(key);
++        const take = debt && !(mode === "side" && debt.linkedOnly) ? Math.min(item.left, debt.left, share) : 0;
++        if (!(take > 0)) continue;
++        close(debt, item, take, "auto", item.born > debt.born ? item.born : debt.born);
++        debt.wholeHeld = Math.max(0, (debt.wholeHeld || 0) - take);
++      }
++      if (!(item.left > 0)) return;
++    }
+     const money = moneyLast(item) ? all.filter(other => other.kind === "payment") : [];
+     meet(item, lists, money.length ? all.filter(other => other.kind !== "payment") : all);
+     if (mode === "net" && item.left > 0 && !item.line?.measure && freePayment(item) && nettings.length) unnet(item);

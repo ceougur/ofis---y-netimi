@@ -1,0 +1,21 @@
+bağ kaldır 
+   önce bakiye 4000 şüpheli 4000 gecikmiş 0 hatırlatma 0 120 0 128 4000
+    200  
+   sonra bakiye 4000 şüpheli 0 gecikmiş 4000 hatırlatma 4000 120 4000 128 0
+   mutabakat ok
+kilit kaldır 
+   önce bakiye 4000 şüpheli 4000 gecikmiş 0 hatırlatma 0 120 0 128 4000
+    200  
+   sonra bakiye 4000 şüpheli 0 gecikmiş 4000 hatırlatma 4000 120 4000 128 0
+   mutabakat ok
+şüpheliden çıkar 
+   önce bakiye 4000 şüpheli 4000 gecikmiş 0 hatırlatma 0 120 0 128 4000
+    200  
+   sonra bakiye 4000 şüpheli 0 gecikmiş 4000 hatırlatma 4000 120 4000 128 0
+   mutabakat ok
+kaydı sil 
+   önce bakiye 4000 şüpheli 4000 gecikmiş 0 hatırlatma 0 120 0 128 4000
+    409 period-locked Şüpheli alacak kaydı 10.12.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 01.01.2027 ya da sonraki
+   sonra bakiye 4000 şüpheli 4000 gecikmiş 0 hatırlatma 0 120 0 128 4000
+   mutabakat ok
+çıkış 0

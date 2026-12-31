@@ -1,0 +1,114 @@
+TOPLAM doğru 36 / 45
+31c31
+< YANLIŞ 28 iki kart TAM, stoktan iade 800 (ikinci kart bütünüyle biter) | 400 | 100 | 400/0/200/0/0/200 | 0/0/0/0/0/0 [12-01:300→100 02-01:100→100] [] <<< kart 1 beklenen 400/0/0/0/0/400
+---
+> YANLIŞ 28 iki kart TAM, stoktan iade 800 (ikinci kart bütünüyle biter) | 400 | 300 | 400/0/0/0/0/400 | 0/0/0/0/0/0 [12-01:300→300 02-01:100→100] [] <<< Gecikmiş beklenen 100
+kart-iki-kismen-258.test.mjs çıkış 0  tests 18  pass 18  fail 0  cancelled 0  skipped 0 
+yF tohum 2: ölçülen 47 (atlanan 3) | Kalan toplamı ≠ bakiye 0 (ikizde 0) | Gecikmiş ≠ ikiz 0 | kart sayıları ≠ ikiz 1
+kalan düzelen 3 BOZULAN 0 []
+gec düzelen 10 BOZULAN 0 []
+kart düzelen 8 BOZULAN 0 []
+tam bölünmüş ikizde değişen 1 ['49']
+yF tohum 11: ölçülen 50 (atlanan 0) | Kalan toplamı ≠ bakiye 0 (ikizde 0) | Gecikmiş ≠ ikiz 0 | kart sayıları ≠ ikiz 2
+kalan düzelen 2 BOZULAN 0 []
+gec düzelen 9 BOZULAN 0 []
+kart düzelen 2 BOZULAN 0 []
+tam bölünmüş ikizde değişen 0 []
+yF tohum 12: ölçülen 48 (atlanan 2) | Kalan toplamı ≠ bakiye 0 (ikizde 0) | Gecikmiş ≠ ikiz 0 | kart sayıları ≠ ikiz 0
+kalan düzelen 0 BOZULAN 0 []
+gec düzelen 6 BOZULAN 0 []
+kart düzelen 3 BOZULAN 0 []
+tam bölünmüş ikizde değişen 0 []
+yF tohum 13: ölçülen 46 (atlanan 4) | Kalan toplamı ≠ bakiye 0 (ikizde 0) | Gecikmiş ≠ ikiz 0 | kart sayıları ≠ ikiz 1
+kalan düzelen 3 BOZULAN 0 []
+gec düzelen 9 BOZULAN 0 []
+kart düzelen 7 BOZULAN 0 []
+tam bölünmüş ikizde değişen 3 ['9', '15', '49']
+yF tohum 14: ölçülen 50 (atlanan 0) | Kalan toplamı ≠ bakiye 0 (ikizde 0) | Gecikmiş ≠ ikiz 0 | kart sayıları ≠ ikiz 1
+kalan düzelen 5 BOZULAN 0 []
+gec düzelen 14 BOZULAN 0 []
+kart düzelen 9 BOZULAN 0 []
+tam bölünmüş ikizde değişen 5 ['0', '11', '18', '27', '32']
+yF tohum 15: ölçülen 48 (atlanan 2) | Kalan toplamı ≠ bakiye 0 (ikizde 0) | Gecikmiş ≠ ikiz 1 | kart sayıları ≠ ikiz 0
+kalan düzelen 5 BOZULAN 0 []
+gec düzelen 10 BOZULAN 0 []
+kart düzelen 9 BOZULAN 0 []
+tam bölünmüş ikizde değişen 1 ['43']
+yF tohum 101: ölçülen 59 (atlanan 1) | Kalan toplamı ≠ bakiye 1 (ikizde 1) | Gecikmiş ≠ ikiz 1 | kart sayıları ≠ ikiz 3
+kalan düzelen 0 BOZULAN 0 []
+gec düzelen 6 BOZULAN 0 []
+kart düzelen 2 BOZULAN 0 []
+tam bölünmüş ikizde değişen 1 ['5']
+yF tohum 102: ölçülen 58 (atlanan 2) | Kalan toplamı ≠ bakiye 0 (ikizde 0) | Gecikmiş ≠ ikiz 0 | kart sayıları ≠ ikiz 2
+kalan düzelen 3 BOZULAN 0 []
+gec düzelen 6 BOZULAN 0 []
+kart düzelen 4 BOZULAN 0 []
+tam bölünmüş ikizde değişen 1 ['40']
+yF tohum 103: ölçülen 59 (atlanan 1) | Kalan toplamı ≠ bakiye 1 (ikizde 1) | Gecikmiş ≠ ikiz 0 | kart sayıları ≠ ikiz 3
+kalan düzelen 4 BOZULAN 0 []
+gec düzelen 8 BOZULAN 0 []
+kart düzelen 6 BOZULAN 0 []
+tam bölünmüş ikizde değişen 1 ['59']
+SON4A
+grep: /tmp/claude-0/s/464153500745/scratchpad/plan258/isler/kart-sayi/tmp/son.tap: binary file matches
+birlesik-d-eiv-pos-bag-252.test.mjs çıkış 0 
+c7b-kitap-turetme-250.test.mjs çıkış 0  tests 7  pass 7  fail 0  cancelled 0  skipped 0 
+c7b-tur3-eski-surum-250.test.mjs çıkış 0  tests 0  pass 0  fail 0  cancelled 0  skipped 0 
+c7b-tur3-hiz-250.test.mjs çıkış 0  tests 3  pass 3  fail 0  cancelled 0  skipped 0 
+c7b-tur3-kart-250.test.mjs çıkış 1  tests 9  pass 8  fail 1  cancelled 0  skipped 0 
+    not ok 2 - (4) faturasız stok iadesi: satış kartı kuyrukta AÇIK kalan en önce gelen taksitten küçülür (iadenin kapattığı taksit kesilmez; S140 = A / S151 = B)
+not ok 1 - Ç7b tur 3 — kart küçülmesi (karar (4)), S15, S206 / S210 / S211, S217
+grep: /tmp/claude-0/s/464153500745/scratchpad/plan258/isler/kart-sayi/tmp/son.tap: binary file matches
+c7bfix-kart-kapat-kuyruk-250.test.mjs çıkış 0 
+grep: /tmp/claude-0/s/464153500745/scratchpad/plan258/isler/kart-sayi/tmp/son.tap: binary file matches
+d1b-ocak-iadesi-devir-254.test.mjs çıkış 0 
+grep: /tmp/claude-0/s/464153500745/scratchpad/plan258/isler/kart-sayi/tmp/son.tap: binary file matches
+d2-yenile-durak-254.test.mjs çıkış 0 
+d2-yenile-iadeli-fatura-254.test.mjs çıkış 0  tests 12  pass 12  fail 0  cancelled 0  skipped 0 
+grep: /tmp/claude-0/s/464153500745/scratchpad/plan258/isler/kart-sayi/tmp/son.tap: binary file matches
+d4-tahsilat-formu-254.test.mjs çıkış 0 
+grep: /tmp/claude-0/s/464153500745/scratchpad/plan258/isler/kart-sayi/tmp/son.tap: binary file matches
+d5-iade-son-taksit-254.test.mjs çıkış 0 
+grep: /tmp/claude-0/s/464153500745/scratchpad/plan258/isler/kart-sayi/tmp/son.tap: binary file matches
+devir-cek-taksit-255.test.mjs çıkış 0 
+devir-d3-esdeger.test.mjs çıkış 0  tests 6  pass 6  fail 0  cancelled 0  skipped 0 
+devir-d3-plan.test.mjs çıkış 0  tests 21  pass 21  fail 0  cancelled 0  skipped 0 
+devir-d3-supheli.test.mjs çıkış 0  tests 5  pass 5  fail 0  cancelled 0  skipped 0 
+devir-d4a14-iade-kart.test.mjs çıkış 0  tests 2  pass 2  fail 0  cancelled 0  skipped 0 
+devir-d4a3-kuyruk.test.mjs çıkış 0  tests 7  pass 7  fail 0  cancelled 0  skipped 0 
+devir-eski-yol-mutant-255.test.mjs çıkış 0  tests 7  pass 7  fail 0  cancelled 0  skipped 0 
+devir-gecmis-255.test.mjs çıkış 0  tests 64  pass 64  fail 0  cancelled 0  skipped 0 
+devir-goz-255.test.mjs çıkış 0  tests 15  pass 15  fail 0  cancelled 0  skipped 0 
+devir-kta-is9-mahsup.test.mjs çıkış 0  tests 9  pass 9  fail 0  cancelled 0  skipped 0 
+devir-yenile-cumle-255.test.mjs çıkış 0  tests 9  pass 9  fail 0  cancelled 0  skipped 0 
+dkfix-s234-kapali-kart-250.test.mjs çıkış 1  tests 10  pass 9  fail 1  cancelled 0  skipped 0 
+not ok 1 - test/dkfix-s234-kapali-kart-250.test.mjs
+g1-kart-notlari-253.test.mjs çıkış 0  tests 6  pass 6  fail 0  cancelled 0  skipped 0 
+grep: /tmp/claude-0/s/464153500745/scratchpad/plan258/isler/kart-sayi/tmp/son.tap: binary file matches
+g1-tahsilat-siniri-253.test.mjs çıkış 0 
+gunluk-255.test.mjs çıkış 0  tests 9  pass 9  fail 0  cancelled 0  skipped 0  tests 31  pass 31  fail 0  cancelled 0  skipped 0 
+iade-210-onarim.test.mjs çıkış 0  tests 5  pass 5  fail 0  cancelled 0  skipped 0 
+iade-210.test.mjs çıkış 0  tests 14  pass 14  fail 0  cancelled 0  skipped 0 
+iade-224.test.mjs çıkış 0  tests 14  pass 14  fail 0  cancelled 0  skipped 0 
+iade-geri-odeme-246.test.mjs çıkış 0  tests 43  pass 43  fail 0  cancelled 0  skipped 0 
+iade-kapama-k1.test.mjs çıkış 0  tests 18  pass 18  fail 0  cancelled 0  skipped 0 
+iade-kesinti-tarama-249.test.mjs çıkış 0  tests 4  pass 4  fail 0  cancelled 0  skipped 0 
+grep: /tmp/claude-0/s/464153500745/scratchpad/plan258/isler/kart-sayi/tmp/son.tap: binary file matches
+iki-kart-devir-254.test.mjs çıkış 0 
+izt-izleyen-tur-250.test.mjs çıkış 0  tests 16  pass 16  fail 0  cancelled 0  skipped 0 
+izt2-izleyen-tur-250.test.mjs çıkış 0  tests 17  pass 17  fail 0  cancelled 0  skipped 0 
+izt3-stok-iade-canli-250.test.mjs çıkış 0  tests 5  pass 5  fail 0  cancelled 0  skipped 0 
+izt4-s255-bagli-odeme-250.test.mjs çıkış 0  tests 17  pass 17  fail 0  cancelled 0  skipped 0 
+kapali-kart-payi-255.test.mjs çıkış 0  tests 36  pass 36  fail 0  cancelled 0  skipped 0 
+kapama-ks7-245.test.mjs çıkış 0  tests 8  pass 8  fail 0  cancelled 0  skipped 0 
+kapama-rastgele-223.test.mjs çıkış 0  tests 3  pass 3  fail 0  cancelled 0  skipped 0 
+kart-avans-sirasi-255.test.mjs çıkış 0  tests 17  pass 17  fail 0  cancelled 0  skipped 0 
+kart-bolunmemis-257.test.mjs çıkış 0  tests 48  pass 48  fail 0  cancelled 0  skipped 0 
+kart-borc-gorunum-257.test.mjs çıkış 0  tests 26  pass 26  fail 0  cancelled 0  skipped 0 
+kart-borc-iade-257.test.mjs çıkış 0  tests 54  pass 54  fail 0  cancelled 0  skipped 0 
+grep: /tmp/claude-0/s/464153500745/scratchpad/plan258/isler/kart-sayi/tmp/son.tap: binary file matches
+kart-kalan-sinir-255.test.mjs çıkış 0 
+kart-kismen-bolunmus-257.test.mjs çıkış 0  tests 16  pass 16  fail 0  cancelled 0  skipped 0 
+kart-kucultme-257.test.mjs çıkış 0  tests 66  pass 66  fail 0  cancelled 0  skipped 0 
+kf-guncel-kilit-253.test.mjs çıkış 0  tests 2  pass 2  fail 0  cancelled 0  skipped 0 
+kilit-s-kd3-1-251.test.mjs çıkış 0  tests 3  pass 3  fail 0  cancelled 0  skipped 0 

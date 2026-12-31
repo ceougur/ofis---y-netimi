@@ -1,0 +1,5 @@
+yük 4.15
+TAP version 13
+İKİZ | banka artışı 13650 | 653 350 | satırlar 333,34 TL / 16,66 TL / 0,00 TL / 350,00 TL /  | TOPLAM ["TOPLAM","","","","","333,34 TL","16,66 TL","0,00 TL","350,00 TL","",""]
+sil + geri yükle (Kasım'da) | banka artışı 13650 | 653 350 | satırlar 350,00 TL / 0,00 TL / 0,00 TL / 350,00 TL /  ;; -350,00 TL / 0,00 TL / 0,00 TL / -350,00 TL /  ;; 95,24 TL / 4,76 TL / 0,00 TL / 100,00 TL /  ;; 238,10 TL / 11,90 TL / 0,00 TL / 250,00 TL /  | TOPLAM ["TOPLAM","","","","","333,34 TL","16,66 TL","0,00 TL","350,00 TL","",""]
+çıkış 0

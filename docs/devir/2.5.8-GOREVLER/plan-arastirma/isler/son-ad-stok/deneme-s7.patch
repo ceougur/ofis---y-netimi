@@ -1,0 +1,33 @@
+--- a/server/lib/einvoice/kullanim-defteri.mjs
++++ b/server/lib/einvoice/kullanim-defteri.mjs
+@@ -13,7 +13,7 @@
+ //   defteri geri kazandırır. Eski (2.4.6 ve öncesi) yedekte iz tablosu yoktur: geri yükleme olağan sürer, defter değişmez.
+ //   Hata yönü: çift sayım asla; kayıp yalnız "iz yazıldı, deftere eklenemedi, ardından eklenmeden önce şirket bu andan ESKİ bir yedekten geri yüklendi"
+ //   penceresinde mümkün (eksik sayım: hak ediş fazla gösterilmez).
+-import { mkdirSync } from "node:fs";
++import { existsSync, mkdirSync, renameSync } from "node:fs";
+ import path from "node:path";
+ import { openDatabase } from "../db.mjs";
+ 
+@@ -33,7 +33,20 @@
+ /**
+  * @param {{ dir: string, log?: object, fault?: (row) => boolean }} options fault: testlerde kesinti (true → ekleme düşer)
+  */
+-export function openUsageLedger({ dir, log = console, fault = null }) {
++export function openUsageLedger(options) {
++  try {
++    return openLedgerFile(options);
++  } catch (error) {
++    // Yalnız dosya bozuksa (SQLITE_CORRUPT 11, SQLITE_NOTADB 26): dosya kenara alınır, defter boş açılır; satırlar açılışta şirketlerin kendi izinden yeniden gelir.
++    if (![11, 26].includes(Number(error?.errcode) & 0xff)) throw error;
++    const file = path.join(options.dir, USAGE_LEDGER_FILE);
++    const aside = `${file}.bozuk-${new Date().toISOString().replace(/[:.]/g, "-")}`;
++    for (const tail of ["", "-wal", "-shm"]) if (existsSync(file + tail)) renameSync(file + tail, aside + tail);
++    options.log?.warn?.(`e-Belge kullanım kaydı bozuktu; ${path.basename(aside)} adıyla saklandı, kayıt şirket verilerinden yeniden kuruldu.`);
++    return openLedgerFile(options);
++  }
++}
++function openLedgerFile({ dir, log = console, fault = null }) {
+   mkdirSync(dir, { recursive: true });
+   const db = openDatabase(path.join(dir, USAGE_LEDGER_FILE));
+   // 2.4.9 B1-b (BAŞ MİMAR KARARI; docs/2.4.9-tasarim/B1-createApp-baglanti.md §10/2): kurulum (şema, hazır sorgu) düşerse (uyumsuz şema, bozuk dosya)

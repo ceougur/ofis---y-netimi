@@ -1,0 +1,23 @@
+(node:31842) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+BAŞLANGIÇ (bütün diziler)
+   bakiye -100 | Açık Faturalar: S1 (Alacak (Satış)) 100,00 TL ; A1 (Borç (Alış)) 200,00 TL | Açık Alacak 100,00 TL, Açık Borç 200,00 TL | Fatura listesi: Aİade 0 İade ; Sİade 0 İade ; A1 200 Vadesi Geçti ; S1 100 Vadesi Geçti
+A: satış 1000 alındı, iade 300; alış 800 ödendi, alış iadesi 200; Ödeme 100, Tahsilat 50
+   bakiye -50 | Açık Faturalar: S1 (Alacak (Satış)) 150,00 TL ; A1 (Borç (Alış)) 200,00 TL | Açık Alacak 150,00 TL, Açık Borç 200,00 TL | Fatura listesi: Aİade 0 İade ; Sİade 0 İade ; A1 200 Vadesi Geçti ; S1 150 Vadesi Geçti
+B: aynı; Tahsilat 200, Ödeme 300 (hepsi kapanır)
+   bakiye 0 | Açık Faturalar: boş | Açık Alacak 0,00 TL, Açık Borç 0,00 TL | Fatura listesi: Aİade 0 İade ; Sİade 0 İade ; A1 0 Ödendi ; S1 0 Ödendi
+C: aynı; Ödeme 400 (iade 300 + 100 artık)
+   bakiye 300 | Açık Faturalar: S1 (Alacak (Satış)) 200,00 TL | Açık Alacak 200,00 TL, Açık Borç 0,00 TL | Fatura listesi: Aİade 0 İade ; Sİade 0 İade ; A1 0 Ödendi ; S1 200 Vadesi Geçti
+D: aynı; Tahsilat 500
+   bakiye -600 | Açık Faturalar: A1 (Borç (Alış)) 200,00 TL | Açık Alacak 0,00 TL, Açık Borç 200,00 TL | Fatura listesi: Aİade 0 İade ; Sİade 0 İade ; A1 200 Vadesi Geçti ; S1 0 Ödendi
+E: aynı + yeni alış 250; Ödeme 300
+   bakiye -50 | Açık Faturalar: S1 (Alacak (Satış)) 150,00 TL ; A2 (Borç (Alış)) 200,00 TL | Açık Alacak 150,00 TL, Açık Borç 200,00 TL | Fatura listesi: A2 200 Vadesi Geçti ; Aİade 0 İade ; Sİade 0 İade ; A1 0 Ödendi ; S1 150 Vadesi Geçti
+F: aynı + yeni satış 250; Tahsilat 200
+   bakiye -50 | Açık Faturalar: A1 (Borç (Alış)) 200,00 TL ; S2 (Alacak (Satış)) 150,00 TL | Açık Alacak 150,00 TL, Açık Borç 200,00 TL | Fatura listesi: S2 150 Vadesi Geçti ; Aİade 0 İade ; Sİade 0 İade ; A1 200 Vadesi Geçti ; S1 0 Ödendi
+G: aynı + yeni alış 250 + yeni satış 400; Tahsilat 300, Ödeme 350
+   bakiye 100 | Açık Faturalar: A2 (Borç (Alış)) 200,00 TL ; S2 (Alacak (Satış)) 300,00 TL | Açık Alacak 300,00 TL, Açık Borç 200,00 TL | Fatura listesi: S2 300 Vadesi Geçti ; A2 200 Vadesi Geçti ; Aİade 0 İade ; Sİade 0 İade ; A1 0 Ödendi ; S1 0 Ödendi
+H: Ödeme 350, Tahsilat 300 (iki yönde fazla)
+   bakiye -50 | Açık Faturalar: boş | Açık Alacak 0,00 TL, Açık Borç 0,00 TL | Fatura listesi: Aİade 0 İade ; Sİade 0 İade ; A1 0 Ödendi ; S1 0 Ödendi
+I: yeni satış 400 + Ödeme 350, Tahsilat 300
+   bakiye 350 | Açık Faturalar: S2 (Alacak (Satış)) 300,00 TL | Açık Alacak 300,00 TL, Açık Borç 0,00 TL | Fatura listesi: S2 300 Vadesi Geçti ; Aİade 0 İade ; Sİade 0 İade ; A1 0 Ödendi ; S1 0 Ödendi
+Mutabakat true

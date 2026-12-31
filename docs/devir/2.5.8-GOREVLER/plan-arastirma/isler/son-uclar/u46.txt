@@ -1,0 +1,22 @@
+===== U4 s160y (350,40 · 1.245,40 · iade 175,20 · 175,20 · 408 · bağlı 128)
+kilit yok                          bağ 200 | bakiye 1525.4 Gecikmiş 408 | Açık Faturalar [["22.03.2026",408]] | VT ["2026-03-22 in 408 Satış faturası FIS2026000000002","2027-02-19 in 1117.4 Tahsil Edilecek Borç"]
+yalnız 31.03                       bağ 200 | bakiye 1525.4 Gecikmiş 280 | Açık Faturalar [["22.03.2026",280]] | VT ["2026-03-22 in 280 Satış faturası FIS2026000000002 (kalan)","2027-02-19 in 1245.4 Tahsil Edilecek Borç"]
+31.03 → 31.12 (ileri)              bağ 200 | bakiye 1525.4 Gecikmiş 280 | Açık Faturalar [["22.03.2026",280]] | VT ["2026-03-22 in 280 Satış faturası FIS2026000000002 (kalan)","2027-02-19 in 1245.4 Tahsil Edilecek Borç"]
+31.03 → 30.06 → 31.12              bağ 200 | bakiye 1525.4 Gecikmiş 280 | Açık Faturalar [["22.03.2026",280]] | VT ["2026-03-22 in 280 Satış faturası FIS2026000000002 (kalan)","2027-02-19 in 1245.4 Tahsil Edilecek Borç"]
+31.03 → 31.12 → 30.06 (geri)       bağ 200 | bakiye 1525.4 Gecikmiş 408 | Açık Faturalar [["22.03.2026",408]] | VT ["2026-03-22 in 408 Satış faturası FIS2026000000002","2027-02-19 in 1117.4 Tahsil Edilecek Borç"]
+31.03 → 31.12 → 30.06 → 31.12      bağ 200 | bakiye 1525.4 Gecikmiş 280 | Açık Faturalar [["22.03.2026",280]] | VT ["2026-03-22 in 280 Satış faturası FIS2026000000002 (kalan)","2027-02-19 in 1245.4 Tahsil Edilecek Borç"]
+yalnız 31.12                       bağ 200 | bakiye 1525.4 Gecikmiş 408 | Açık Faturalar [["22.03.2026",408]] | VT ["2026-03-22 in 408 Satış faturası FIS2026000000002","2027-02-19 in 1117.4 Tahsil Edilecek Borç"]
+31.12 → 30.06 → 31.12              bağ 200 | bakiye 1525.4 Gecikmiş 408 | Açık Faturalar [["22.03.2026",408]] | VT ["2026-03-22 in 408 Satış faturası FIS2026000000002","2027-02-19 in 1117.4 Tahsil Edilecek Borç"]
+31.03 → 31.12 → kaldır → 31.12     bağ 200 | bakiye 1525.4 Gecikmiş 408 | Açık Faturalar [["22.03.2026",408]] | VT ["2026-03-22 in 408 Satış faturası FIS2026000000002","2027-02-19 in 1117.4 Tahsil Edilecek Borç"]
+===== U6-a ET-18 tedarikçi
+mahsup 200 ""
+kilitsiz                   bakiye -2200 liste -2200 Gecikmiş alacak/borç undefined 0 ekstre sonu -2200 320 -2200 120 0 VT ["2026-06-30 out 200 Ödenecek Borç","2026-07-05 out 1000 Alış faturası AC86F1353634A-2026-07-05 (kalan)","2026-09-08 out 1000 Alış faturası AC86F1353634A-2026-09-08"]
+kilit 30.06                bakiye -2200 liste -2200 Gecikmiş alacak/borç undefined 0 ekstre sonu -2200 320 -2200 120 0 VT ["2026-07-05 out 1000 Alış faturası AC86F1353634A-2026-07-05 (kalan)","2026-09-08 out 1000 Alış faturası AC86F1353634A-2026-09-08"]
+kilit 31.10                bakiye -2200 liste -2200 Gecikmiş alacak/borç undefined 0 ekstre sonu -2200 320 -2200 120 0 VT ["2026-06-30 out 200 Ödenecek Borç","2026-07-05 out 1000 Alış faturası AC86F1353634A-2026-07-05 (kalan)","2026-09-08 out 1000 Alış faturası AC86F1353634A-2026-09-08"]
+2.200 ödenince             bakiye 0 liste 0 Gecikmiş alacak/borç undefined 0 ekstre sonu 0 320 0 120 0 VT []
+===== U6-b ET-21 KDV dahil üç iade
+fatura {"net":287.38,"kdv":57.47,"odenecek":344.85}
+iade {"net":95.79,"kdv":19.16,"odenecek":114.95}
+iade {"net":95.79,"kdv":19.16,"odenecek":114.95}
+iade {"net":95.79,"kdv":19.16,"odenecek":114.95}
+bakiye 0 120 0 391 kuruş -5747 600 -28738 610 28737

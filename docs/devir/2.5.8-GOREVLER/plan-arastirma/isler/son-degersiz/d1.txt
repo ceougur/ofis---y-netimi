@@ -1,0 +1,97 @@
+[ilk] 1 yalnız görünüm
+   fatura A: Kalan 1200 overdue · B: Kalan 1100 overdue
+   Açık Faturalar: FIS2026000000001 1.200,00 TL kalan 1.200,00 TL | FIS2026000000002 1.100,00 TL kalan 1.100,00 TL
+   Kapatılacak: FIS2026000000002 1100 | FIS2026000000001 1200
+   bakiye 2300 gecikmiş 0 şüpheli 2300 hatırlatma 0 · WA gecikmiş 0 bakiye 2300
+   kayıtlar 1200:kalan 1200 değersiz 0 open | 1100:kalan 1100 değersiz 0 open
+1 yalnız görünüm satırın payı [[110000,10000,"[{\"fatura\":\"invoice-096f4f30-bfed-4051-899f-bfaf7b23e5b7\",\"tutar\":110000,\"pay\":10000}]"]] A a5375d B 23e5b7
+2 tahsilat A'ya bağlı satırın payı [[110000,10000,"[{\"fatura\":\"invoice-70f329c8-4390-4c2c-a142-79abcbee06ab\",\"tutar\":110000,\"pay\":10000}]"]] A 0c8618 B ee06ab
+3 tahsilat faturasız satırın payı [[110000,10000,"[{\"fatura\":\"invoice-8708e4f1-6379-4463-82f5-b8bb80aacab7\",\"tutar\":110000,\"pay\":10000}]"]] A 67234c B aacab7
+4 kutusuz satırın payı [[110000,0,""]] A cd8677 B d96187
+5 ikiz: ilk A değersiz satırın payı [[120000,20000,"[{\"fatura\":\"invoice-ffd43590-8ff3-4757-8673-a1b51802af64\",\"tutar\":120000,\"pay\":20000}]"]] A 02af64 B 2155f1
+6 iki fatura tek kayıt satırın payı [[110000,18333,"[{\"fatura\":\"invoice-013cfcf5-9a38-4c28-b329-2d7ae11b9c61\",\"tutar\":110000,\"pay\":18333}]"]] A 1b9c61 B a68360
+7 B kayıtlı, A normal satırın payı [[110000,18333,"[{\"fatura\":\"invoice-61eb29d5-810d-42d1-a531-24b7d3b760a0\",\"tutar\":110000,\"pay\":18333}]"]] A b760a0 B 575316
+8 yeni fatura + bağsız satırın payı [[110000,10000,"[{\"fatura\":\"invoice-13658d7c-116c-4bc9-92c1-31892dd29436\",\"tutar\":110000,\"pay\":10000}]"]] A 3342ff B d29436
+[değersizden sonra] 1 yalnız görünüm
+   fatura A: Kalan 100 overdue · B: Kalan 1100 overdue
+   Açık Faturalar: FIS2026000000001 1.200,00 TL kalan 100,00 TL | FIS2026000000002 1.100,00 TL kalan 1.100,00 TL
+   Kapatılacak: FIS2026000000002 1100 | FIS2026000000001 100
+   bakiye 1200 gecikmiş 0 şüpheli 1200 hatırlatma 0 · WA gecikmiş 0 bakiye 1200
+   kayıtlar 1200:kalan 1200 değersiz 0 open | 1100:kalan 0 değersiz 1100 open
+[değersizden sonra] 2 tahsilat A'ya bağlı
+   fatura A: Kalan 100 overdue · B: Kalan 1100 overdue
+   Açık Faturalar: FIS2026000000003 1.200,00 TL kalan 100,00 TL | FIS2026000000004 1.100,00 TL kalan 1.100,00 TL
+   Kapatılacak: FIS2026000000004 1100 | FIS2026000000003 100
+   bakiye 1200 gecikmiş 0 şüpheli 1200 hatırlatma 0 · WA gecikmiş 0 bakiye 1200
+   kayıtlar 1200:kalan 1200 değersiz 0 open | 1100:kalan 0 değersiz 1100 open
+[değersizden sonra] 3 tahsilat faturasız
+   fatura A: Kalan 100 overdue · B: Kalan 1100 overdue
+   Açık Faturalar: FIS2026000000005 1.200,00 TL kalan 100,00 TL | FIS2026000000006 1.100,00 TL kalan 1.100,00 TL
+   Kapatılacak: FIS2026000000006 1100 | FIS2026000000005 100
+   bakiye 1200 gecikmiş 0 şüpheli 1200 hatırlatma 0 · WA gecikmiş 0 bakiye 1200
+   kayıtlar 1200:kalan 1200 değersiz 0 open | 1100:kalan 0 değersiz 1100 open
+[değersizden sonra] 4 kutusuz
+   fatura A: Kalan 100 overdue · B: Kalan 1100 overdue
+   Açık Faturalar: FIS2026000000007 1.200,00 TL kalan 100,00 TL | FIS2026000000008 1.100,00 TL kalan 1.100,00 TL
+   Kapatılacak: FIS2026000000008 1100 | FIS2026000000007 100
+   bakiye 1200 gecikmiş 0 şüpheli 1200 hatırlatma 0 · WA gecikmiş 0 bakiye 1200
+   kayıtlar 1200:kalan 1200 değersiz 0 open | 1100:kalan 0 değersiz 1100 open
+[değersizden sonra] 5 ikiz: ilk A değersiz
+   fatura A: Kalan 0 paid · B: Kalan 1100 overdue
+   Açık Faturalar: FIS2026000000010 1.100,00 TL kalan 1.100,00 TL
+   Kapatılacak: FIS2026000000010 1100
+   bakiye 1100 gecikmiş 0 şüpheli 1100 hatırlatma 0 · WA gecikmiş 0 bakiye 1100
+   kayıtlar 1200:kalan 0 değersiz 1200 open | 1100:kalan 1100 değersiz 0 open
+[değersizden sonra] 6 iki fatura tek kayıt
+   fatura A: Kalan 100 overdue · B: Kalan 1100 overdue
+   Açık Faturalar: FIS2026000000011 1.200,00 TL kalan 100,00 TL | FIS2026000000012 1.100,00 TL kalan 1.100,00 TL
+   Kapatılacak: FIS2026000000012 1100 | FIS2026000000011 100
+   bakiye 1200 gecikmiş 0 şüpheli 1200 hatırlatma 0 · WA gecikmiş 0 bakiye 1200
+   kayıtlar 2300:kalan 1200 değersiz 1100 open
+[değersizden sonra] 7 B kayıtlı, A normal
+   fatura A: Kalan 100 overdue · B: Kalan 1100 overdue
+   Açık Faturalar: FIS2026000000013 1.200,00 TL kalan 100,00 TL | FIS2026000000014 1.100,00 TL kalan 1.100,00 TL
+   Kapatılacak: FIS2026000000014 1100 | FIS2026000000013 100
+   bakiye 1200 gecikmiş 1200 şüpheli 0 hatırlatma 1200 · WA gecikmiş 1200 bakiye 1200
+   kayıtlar 1100:kalan 0 değersiz 1100 open
+[değersizden sonra] 8 yeni fatura + bağsız
+   fatura A: Kalan 100 overdue · B: Kalan 1100 overdue
+   Açık Faturalar: FIS2026000000015 1.200,00 TL kalan 100,00 TL | FIS2026000000016 1.100,00 TL kalan 1.100,00 TL | FIS2026000000017 500,00 TL kalan 500,00 TL
+   Kapatılacak: FIS2026000000017 500 | FIS2026000000016 1100 | FIS2026000000015 100
+   bakiye 1700 gecikmiş 0 şüpheli 1200 hatırlatma 0 · WA gecikmiş 0 bakiye 1700
+   kayıtlar 1200:kalan 1200 değersiz 0 open | 1100:kalan 0 değersiz 1100 open
+EKSTRE 2026-11-10 Satış Faturası FIS2026000000001 B1200 A0 bak 1200
+   2026-11-10 Satış Faturası FIS2026000000002 B1100 A0 bak 2300
+   2026-12-10 Değersiz alacak B0 A1100 bak 1200
+satırın kapattığı {"id":"aentry-2d39384b-6b22-4bb7-b3c7-f89cb0783772","origin":"doubtful","kind":"credit","date":"2026-12-10","at":"2026-12-10T09:01:00.000Z","label":"Değersiz Alacak","sourceId":"dbt-4205f618-e71f-4a56-a303-247b938c6fa6","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"","note":"Değersiz alacak","receiptNo":null,"debit":0,"credit":1100,"balance":1200}
+fatura a [{"id":"aentry-2d39384b-6b22-4bb7-b3c7-f89cb0783772","date":"2026-12-10","label":"Değersiz Alacak","note":"Değersiz alacak","method":"","amount":1100,"mode":"auto","modeLabel":"Otomatik (vadesi en önce gelen)","methodLabel":""}]
+fatura b []
+TAHSİLAT A'ya bağlı 1200 200  
+TAHSİLAT faturasız 1200 200  
+TAHSİLAT kutusuz, A'ya 1200 200  
+TAHSİLAT yeni fatura, A'ya 1200 200  
+[tahsilattan sonra] 2 tahsilat A'ya bağlı
+   fatura A: Kalan 0 paid · B: Kalan 0 paid
+   Açık Faturalar: 
+   Kapatılacak: 
+   bakiye 0 gecikmiş 0 şüpheli 0 hatırlatma 0 · WA gecikmiş 0 bakiye 0
+   kayıtlar 1200:kalan 0 değersiz 0 open | 1100:kalan 0 değersiz 1100 open
+[tahsilattan sonra] 3 tahsilat faturasız
+   fatura A: Kalan 0 paid · B: Kalan 0 paid
+   Açık Faturalar: 
+   Kapatılacak: 
+   bakiye 0 gecikmiş 0 şüpheli 0 hatırlatma 0 · WA gecikmiş 0 bakiye 0
+   kayıtlar 1200:kalan 0 değersiz 0 open | 1100:kalan 0 değersiz 1100 open
+[tahsilattan sonra] 4 kutusuz
+   fatura A: Kalan 0 paid · B: Kalan 0 paid
+   Açık Faturalar: 
+   Kapatılacak: 
+   bakiye 0 gecikmiş 0 şüpheli 0 hatırlatma 0 · WA gecikmiş 0 bakiye 0
+   kayıtlar 1200:kalan 0 değersiz 0 open | 1100:kalan 0 değersiz 1100 open
+[tahsilattan sonra] 8 yeni fatura + bağsız
+   fatura A: Kalan 0 paid · B: Kalan 0 paid
+   Açık Faturalar: FIS2026000000017 500,00 TL kalan 500,00 TL
+   Kapatılacak: FIS2026000000017 500
+   bakiye 500 gecikmiş 500 şüpheli 0 hatırlatma 500 · WA gecikmiş 500 bakiye 500
+   kayıtlar 1200:kalan 0 değersiz 0 open | 1100:kalan 0 değersiz 1100 open
+mutabakat ok

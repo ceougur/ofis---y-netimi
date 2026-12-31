@@ -1,0 +1,39 @@
+(node:2422) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+mahsup 2025-12: 200 hesaplanan 1000 indirilecek 290 taşınan 0 ödenecek 710 devreden 0
+  2025 alışı 60 azaldı:
+      2025-12 DEĞİŞTİ (bugünkü indirilecek 230; fişte 290) taşınan 0 satırlar ["391","Hesaplanan KDV",100000,0] ["191","İndirilecek KDV",0,29000] ["360","Ödenecek Vergi ve Fonlar",0,71000]
+mahsup 2026-10: 200 hesaplanan 1000 indirilecek 290 taşınan 0 ödenecek 710 devreden 0
+  2026-10 alışı 80 azaldı:
+      2025-12 DEĞİŞTİ (bugünkü indirilecek 230; fişte 290) taşınan 0 satırlar ["391","Hesaplanan KDV",100000,0] ["191","İndirilecek KDV",0,29000] ["360","Ödenecek Vergi ve Fonlar",0,71000]
+      2026-10 taşınan 0 satırlar ["391","Hesaplanan KDV",100000,0] ["191","İndirilecek KDV",0,29000] ["360","Ödenecek Vergi ve Fonlar",0,71000]
+mahsup 2026-12: 200 hesaplanan 1000 indirilecek 60 taşınan 0 ödenecek 940 devreden 0
+  Aralık mahsubundan sonra:
+      2025-12 taşınan 0 satırlar ["391","Hesaplanan KDV",100000,0] ["191","İndirilecek KDV",0,29000] ["360","Ödenecek Vergi ve Fonlar",0,71000]
+      2026-10 taşınan 0 satırlar ["391","Hesaplanan KDV",100000,0] ["191","İndirilecek KDV",0,29000] ["360","Ödenecek Vergi ve Fonlar",0,71000]
+      2026-12 taşınan 0 satırlar ["391","Hesaplanan KDV",100000,0] ["191","İndirilecek KDV",0,12000] ["191","İndirilecek KDV (Aralık 2025)",6000,0,"2025-12"] ["360","Ödenecek Vergi ve Fonlar",0,94000]
+  Aralık'tan sonra: mizan 191=0 360=-2360 391=0
+sonradan 2026-10 alışı 10 azaldı: 200 
+  sonradan değişince:
+      2025-12 taşınan 0 satırlar ["391","Hesaplanan KDV",100000,0] ["191","İndirilecek KDV",0,29000] ["360","Ödenecek Vergi ve Fonlar",0,71000]
+      2026-10 taşınan 0 satırlar ["391","Hesaplanan KDV",100000,0] ["191","İndirilecek KDV",0,29000] ["360","Ödenecek Vergi ve Fonlar",0,71000]
+      2026-12 DEĞİŞTİ (bugünkü indirilecek 50; fişte 60) taşınan 0 satırlar ["391","Hesaplanan KDV",100000,0] ["191","İndirilecek KDV",0,12000] ["191","İndirilecek KDV (Aralık 2025)",6000,0,"2025-12"] ["360","Ödenecek Vergi ve Fonlar",0,94000]
+  sonradan: mizan 191=-10 360=-2360 391=0
+mahsup 2027-01: 200 hesaplanan 1000 indirilecek 200 taşınan 0 ödenecek 800 devreden 0
+  Ocak 2027 mahsubundan sonra:
+      2025-12 taşınan 0 satırlar ["391","Hesaplanan KDV",100000,0] ["191","İndirilecek KDV",0,29000] ["360","Ödenecek Vergi ve Fonlar",0,71000]
+      2026-10 taşınan 0 satırlar ["391","Hesaplanan KDV",100000,0] ["191","İndirilecek KDV",0,29000] ["360","Ödenecek Vergi ve Fonlar",0,71000]
+      2026-12 DEĞİŞTİ (bugünkü indirilecek 50; fişte 60) taşınan 0 satırlar ["391","Hesaplanan KDV",100000,0] ["191","İndirilecek KDV",0,12000] ["191","İndirilecek KDV (Aralık 2025)",6000,0,"2025-12"] ["360","Ödenecek Vergi ve Fonlar",0,94000]
+      2027-01 taşınan 0 satırlar ["391","Hesaplanan KDV",100000,0] ["191","İndirilecek KDV",0,20000] ["360","Ödenecek Vergi ve Fonlar",0,80000]
+2027-01 Geri Al 200 
+2026-12 Geri Al 200 
+mahsup 2026-12: 200 hesaplanan 1000 indirilecek 50 taşınan 0 ödenecek 950 devreden 0
+mahsup 2027-01: 200 hesaplanan 1000 indirilecek 200 taşınan 0 ödenecek 800 devreden 0
+  yeniden yapılınca:
+      2025-12 taşınan 0 satırlar ["391","Hesaplanan KDV",100000,0] ["191","İndirilecek KDV",0,29000] ["360","Ödenecek Vergi ve Fonlar",0,71000]
+      2026-10 taşınan 0 satırlar ["391","Hesaplanan KDV",100000,0] ["191","İndirilecek KDV",0,29000] ["360","Ödenecek Vergi ve Fonlar",0,71000]
+      2026-12 taşınan 0 satırlar ["391","Hesaplanan KDV",100000,0] ["191","İndirilecek KDV",0,11000] ["191","İndirilecek KDV (Aralık 2025)",6000,0,"2025-12"] ["360","Ödenecek Vergi ve Fonlar",0,95000]
+      2027-01 taşınan 0 satırlar ["391","Hesaplanan KDV",100000,0] ["191","İndirilecek KDV",0,20000] ["360","Ödenecek Vergi ve Fonlar",0,80000]
+  yeniden yapılınca: mizan 191=0 360=-3170 391=0
+Mutabakat true
+{"id":"vat-437e120d-b06c-4600-b833-f8df17516a15","month":"2026-12","date":"2026-12-31","outMinor":100000,"inMinor":5000,"carryInMinor":0,"carryOutMinor":0,"payableMinor":95000,"status":"active","createdAt":"2027-02-06T10:00:00.003Z","reversedAt":null,"label":"Aralık 2026","lines":[{"account":"391","name":"Hesaplanan KDV","debitMinor":100000,"creditMinor":0},{"account":"191","name":"İndirilecek KDV","debitMinor":0,"creditMinor":11000},{"account":"191","name":"İndirilecek KDV (Aralık 2025)","debitMinor":6000,"creditMinor":0,"period":"2025-12"},{"account":"360","name":"Ödenecek Vergi ve Fonlar","debitMinor":0,"creditMinor":95000}],"stale":false}

@@ -1,0 +1,8 @@
+tek borç                   başta                  bakiye 600 | kart Toplam 600 Kalan 600 active
+tek borç                   iade 400               bakiye 200 | kart Toplam 200 Kalan 200 active
+tek borç                   borç silinir (200)     bakiye -400 | kart Toplam 0 Kalan 0 closed
+tek borç                   iade silinir (200)     bakiye 0 | kart Toplam 400 Kalan 400 closed
+yanında 300 kartsız borç   başta                  bakiye 900 | kart Toplam 600 Kalan 600 active
+yanında 300 kartsız borç   iade 400               bakiye 500 | kart Toplam 500 Kalan 200 active
+yanında 300 kartsız borç   borç silinir (200)     bakiye -100 | kart Toplam 0 Kalan 0 closed
+yanında 300 kartsız borç   iade silinir (200)     bakiye 300 | kart Toplam 100 Kalan 100 closed

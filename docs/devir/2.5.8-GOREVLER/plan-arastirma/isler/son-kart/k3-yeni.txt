@@ -1,0 +1,48 @@
+(node:30328) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+devirli MB Kartı Kapat 200 
+   kapandı: cari 8000 gecikmiş 0 hatırlatma 0 | Kart[closed/closed] T12000 tahsil 4000 kalan 8000 {11-20 2000:0 12-20 2000:0 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000}
+devirli YB Kartı Kapat 200 
+   kapandı: cari 8000 gecikmiş 0 hatırlatma 0 | Kart[closed/closed] T12000 tahsil 4000 kalan 8000 {11-20 2000:0 12-20 2000:0 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000}
+devirli FT Kartı Kapat 200 
+   kapandı: cari 8000 gecikmiş 0 hatırlatma 0 | FT[closed/closed] T12000 tahsil 4000 kalan 8000 {11-20 2000:0 12-20 2000:0 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000}
+ikiz MB Kartı Kapat 200 
+   kapandı: cari 8000 gecikmiş 0 hatırlatma 0 | Kart[closed/closed] T12000 tahsil 4000 kalan 8000 {11-20 2000:0 12-20 2000:0 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000}
+ikiz YB Kartı Kapat 200 
+   kapandı: cari 8000 gecikmiş 0 hatırlatma 0 | Kart[closed/closed] T12000 tahsil 4000 kalan 8000 {11-20 2000:0 12-20 2000:0 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000}
+ikiz FT Kartı Kapat 200 
+   kapandı: cari 8000 gecikmiş 0 hatırlatma 0 | FT[closed/closed] T12000 tahsil 4000 kalan 8000 {11-20 2000:0 12-20 2000:0 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000}
+(node:30328) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+== devirli MB Ocak
+   başta: cari 8000 gecikmiş 8000 hatırlatma 8000 | Kart[closed/closed] T12000 tahsil 4000 kalan 8000 {11-20 2000:0 12-20 2000:0 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000}
+   Yeniden Aç 200 
+   Otomatik Dağıt 200 
+   yeniden bölündü: cari 8000 gecikmiş 0 hatırlatma 0 | Kart[active/active] T12000 tahsil 4000 kalan 8000 {02-20 3000:0 03-20 3000:2000 04-20 3000:3000 05-20 3000:3000}
+== devirli YB Ocak
+   başta: cari 8000 gecikmiş 8000 hatırlatma 8000 | Kart[closed/closed] T12000 tahsil 4000 kalan 8000 {11-20 2000:0 12-20 2000:0 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000}
+   Yeniden Aç 200 
+   Otomatik Dağıt 200 
+   yeniden bölündü: cari 8000 gecikmiş 0 hatırlatma 0 | Kart[active/active] T12000 tahsil 4000 kalan 8000 {02-20 3000:0 03-20 3000:2000 04-20 3000:3000 05-20 3000:3000}
+== devirli FT Ocak
+   başta: cari 8000 gecikmiş 8000 hatırlatma 8000 | FT[closed/closed] T12000 tahsil 4000 kalan 8000 {11-20 2000:0 12-20 2000:0 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000}
+   Yeniden Aç 200 
+   Otomatik Dağıt 200 
+   yeniden bölündü: cari 8000 gecikmiş 0 hatırlatma 0 | FT[active/active] T12000 tahsil 4000 kalan 8000 {02-20 3000:0 03-20 3000:2000 04-20 3000:3000 05-20 3000:3000}
+== ikiz MB Ocak
+   başta: cari 8000 gecikmiş 8000 hatırlatma 8000 | Kart[closed/closed] T12000 tahsil 4000 kalan 8000 {11-20 2000:0 12-20 2000:0 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000}
+   Yeniden Aç 200 
+   Otomatik Dağıt 200 
+   yeniden bölündü: cari 8000 gecikmiş 0 hatırlatma 0 | Kart[active/active] T12000 tahsil 4000 kalan 8000 {02-20 3000:0 03-20 3000:2000 04-20 3000:3000 05-20 3000:3000}
+== ikiz YB Ocak
+   başta: cari 8000 gecikmiş 8000 hatırlatma 8000 | Kart[closed/closed] T12000 tahsil 4000 kalan 8000 {11-20 2000:0 12-20 2000:0 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000}
+   Yeniden Aç 200 
+   Otomatik Dağıt 200 
+   yeniden bölündü: cari 8000 gecikmiş 0 hatırlatma 0 | Kart[active/active] T12000 tahsil 4000 kalan 8000 {02-20 3000:0 03-20 3000:2000 04-20 3000:3000 05-20 3000:3000}
+== ikiz FT Ocak
+   başta: cari 8000 gecikmiş 8000 hatırlatma 8000 | FT[closed/closed] T12000 tahsil 4000 kalan 8000 {11-20 2000:0 12-20 2000:0 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000}
+   Yeniden Aç 200 
+   Otomatik Dağıt 200 
+   yeniden bölündü: cari 8000 gecikmiş 0 hatırlatma 0 | FT[active/active] T12000 tahsil 4000 kalan 8000 {02-20 3000:0 03-20 3000:2000 04-20 3000:3000 05-20 3000:3000}
+devirli Mutabakat true
+ikiz Mutabakat true

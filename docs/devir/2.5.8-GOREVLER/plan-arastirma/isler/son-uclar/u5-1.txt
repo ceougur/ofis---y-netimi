@@ -1,0 +1,4 @@
+13 {"t1":700,"t2":200,"n1":3,"n2":1,"alis":260,"yer":2,"od1":20,"od2":0,"sira":1,"kism":true,"v1":0,"v2":0,"i1":65,"i2":42} 
+   önce {"b":620,"g":190,"k":["700/öd20/kal420/active","200/öd0/kal200/active"]} 
+   sonra {"b":620,"g":200,"k":["690/öd20/kal410/active","200/öd0/kal200/active"]} <<< AYRI
+TOPLAM tohum 1 {"kurulum":10,"olculen":15,"gecikmiş+kart":1}

@@ -1,0 +1,55 @@
+--- server/routes/accounts.mjs	2026-12-28 18:25:32.231411309 +0000
++++ /tmp/claude-0/s/464153500745/scratchpad/plan258/isler/son-devir/kopya/server/routes/accounts.mjs	2026-12-31 04:06:26.235593035 +0000
+@@ -2664,7 +2664,7 @@
+   // Ç5-B tur 2b-2 (S96 = A + S93, KULLANICI KARARI 10.11 13:20 AYNEN: "verilen, karşılığı gelmemiş avans takvim / zil / Vade Takip / nakit akışında AYRI KALEM ('Tahsil
+   // Edilecek Borç', ödeme gününde vadeli)"): çek / senetle (tedarikçiye verilen / ciro edilen evrak — cari satırı source 'cheque') ve banka kaynaklı (POS komisyon tahsili
+   // — source 'bank', origin 'pos-fee') verilen avans da kalemdir; gecikmiş toplamı her ekranda aynı (EK-1 §1 (iii)). Kalemin hareketi carinin defterinde (Kayda Git).
+-  const RECEIVABLE_ITEM_ORIGINS = new Set(["account", "stock", "invoice", "cheque", "pos-fee"]);
++  const RECEIVABLE_ITEM_ORIGINS = new Set(["account", "stock", "invoice", "cheque", "pos-fee", "offset"]);
+   const dueItemOf = item => item.lineId && ((DUE_ITEM_KINDS.has(item.kind) && item.due) || (item.side === "receivable" && item.kind !== "invoice" && RECEIVABLE_ITEM_ORIGINS.has(item.origin)));
+   function openDueItems(day = today()) {
+     const all = invoiceModule()?.allObligations ? invoiceModule().allObligations() : null;
+@@ -2684,6 +2684,10 @@
+       const owner = store.get("SELECT name, phone, ref_no AS refNo, type FROM accounts WHERE id = ? AND deleted_at IS NULL", row.accountId);
+       if (owner) rowsById.set(id, { ...row, ...owner, source: "" });
+     }
++    // Mahsup Et'in kilitli yılda kalan kısmı (S-KS35-6 = A) mahsup günlü ödemedir; cari satırı yoktur, mahsup kaydından gösterilir.
++    const cuts = wanted.filter(item => item.origin === "offset");
++    if (cuts.length) for (const row of store.all(`SELECT 'offset-cut:' || o.id AS id, o.account_id AS accountId, 'out' AS kind, o.amount, o.date, CASE WHEN o.note <> '' THEN o.note ELSE 'Mahsup Et' END AS note, '' AS source, '' AS dueDate, '' AS expectedDate, a.name, a.phone, a.ref_no AS refNo, a.type
++      FROM json_each(?) j JOIN invoice_offsets o ON o.id = substr(j.value, 12) JOIN accounts a ON a.id = o.account_id AND a.deleted_at IS NULL`, JSON.stringify(cuts.map(item => item.lineId)))) rowsById.set(row.id, { ...row, amount: cuts.find(item => item.lineId === row.id).amount });
+     // 2.5.5 (S-PG-6; go-sozlesme.md §7): Tedarikçi / Diğer carisine verilen, karşılığı girilmemiş ödeme kendi adıyla (avans: true) — tutar, gün, durum, yön, kimlik AYNEN. POS İadesi değil.
+     const posRefunds = expenses.posRefundIds(wanted.filter(item => item.origin === "account" && isAdvanceItem(item, { type: rowsById.get(item.lineId)?.type })).map(item => item.lineId));
+     const out = [];
+--- server/lib/receivable-aging.mjs	2026-12-25 11:27:48.316590962 +0000
++++ /tmp/claude-0/s/464153500745/scratchpad/plan258/isler/son-devir/kopya/server/lib/receivable-aging.mjs	2026-12-31 04:06:26.236103884 +0000
+@@ -58,6 +58,16 @@
+   return out;
+ }
+ 
++/** Mahsup Et'in kilitli yılda kalan açık kısmı (S-KS35-6 = A): mahsup gününün faturasız hareketi. Yalnız mahsubu ve faturasız kalanı olan caride okunur. */
++function offsetCutsOf(store, day, skip) {
++  if (!store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'invoice_offsets'")) return () => [];
++  const owners = new Set(store.all("SELECT DISTINCT account_id AS id FROM invoice_offsets").map(row => row.id));
++  let input = null;
++  return accountId => (!owners.has(accountId) ? [] : buildObligations((input ||= createObligationInput({ store })).accountInput(accountId, day)).items
++    .filter(item => item.origin === "offset" && item.side === "receivable" && item.remaining > 0.005 && !skip?.has(item.lineId))
++    .map(item => ({ id: item.lineId, accountId, date: item.date, amount: item.remaining })));
++}
++
+ /**
+  * accounts: [{ id, name, balance }] (silinmemiş cariler; balance cari kartı bakiyesi, borç artı). items: [{ accountId, date, amount, … }] carinin
+  * kalemleri (açık taksit, açık satış faturası; tutar TL). Dönüş: { items: düşülmüş kalemler (tutarı 0'a inen çıkar), unbilled: [{ accountId, name, date,
+@@ -84,9 +94,11 @@
+   // Geçmiş yalnız faturasız kalanı olan caride okunur (movesOf). Açık iade belgesi kalemi ve fatura kalemi bugünkü yoldan.
+   const withHistory = historyAccounts(store);
+   const skipped = withHistory.size && skip ? new Set([...skip].map(sourceOf)) : null;
++  const cutsOf = offsetCutsOf(store, day, skip);
+   const movesOf = accountId => {
+-    const own = moves.get(accountId) || [];
+-    return withHistory.has(accountId) ? [...own, ...(historyMovements(store, accountId) || []).filter(row => !skipped?.has(row.id))].sort((a, b) => (a.date > b.date ? -1 : a.date < b.date ? 1 : 0)) : own;
++    const own = [...(moves.get(accountId) || []), ...cutsOf(accountId)];
++    const all = withHistory.has(accountId) ? [...own, ...(historyMovements(store, accountId) || []).filter(row => !skipped?.has(row.id))] : own;
++    return all.sort((a, b) => (a.date > b.date ? -1 : a.date < b.date ? 1 : 0));
+   };
+   const hasEntries = Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'account_entries'"));
+   if (hasEntries) {

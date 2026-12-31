@@ -1,0 +1,60 @@
+=== v2.5.6 yenile2
+v2.5.6 ile devredildi (2.5.7'den önce) 
+  A: kart 1000 miktar 20 değer 20000 açılış [["in",20,1000,20000]]
+  B: kart 1000 miktar 20 değer 20000 açılış [["in",20,1000,20000]]
+  Mizan 153 44410 770 undefined 519 0 · Bilanço Aktif {"aktifMinor":4441000,"pasifMinor":4441000,"farkMinor":0} Kesin Değil ["Satışların Maliyeti Tahminidir","Bilgi Amaçlı"]
+2.5.7 ile açıldı 
+  A: kart 1000 miktar 20 değer 20000 açılış [["in",20,1000,20000]]
+  B: kart 1000 miktar 20 değer 20000 açılış [["in",20,1000,20000]]
+  Mizan 153 44410 770 undefined 519 0 · Bilanço Aktif {"aktifMinor":4441000,"pasifMinor":4441000,"farkMinor":0} Kesin Değil ["Satışların Maliyeti Tahminidir","Bilgi Amaçlı"]
+DEVRİ YENİLE 1 (hiçbir şeye dokunmadan) done 
+Yenile 1'den sonra 
+  A: kart 1000 miktar 20 değer 20000 açılış [["in",20,100,2000]]
+  B: kart 1000 miktar 20 değer 20000 açılış [["in",20,1000,20000]]
+  Mizan 153 26410 770 undefined 519 0 · Bilanço Aktif {"aktifMinor":2641000,"pasifMinor":2641000,"farkMinor":0} Kesin Değil ["Satışların Maliyeti Tahminidir","Bilgi Amaçlı"]
+DEVRİ YENİLE 2 (oturumda B kartına 100 yazıldı) done 
+Yenile 2'den sonra 
+  A: kart 1000 miktar 20 değer 20000 açılış [["in",20,100,2000]]
+  B: kart 100 miktar 20 değer 2000 açılış [["in",20,1000,20000]]
+  Mizan 153 26410 770 undefined 519 0 · Bilanço Aktif {"aktifMinor":2641000,"pasifMinor":2641000,"farkMinor":0} Kesin Değil ["Satışların Maliyeti Tahminidir","Bilgi Amaçlı"]
+=== v2.5.6 devirsiz2
+v2.5.6 devirden önce 
+  A: kart 1000 miktar 20 değer 20000 açılış []
+  B: kart 1000 miktar 20 değer 20000 açılış []
+  Mizan 153 210 770 undefined 519 undefined · Bilanço Aktif {"aktifMinor":4441000,"pasifMinor":4441000,"farkMinor":0} Kesin Değil ["Satışların Maliyeti Tahminidir","Kapanmamış Önceki Yıl","Bilgi Amaçlı"]
+2.5.7 ile açıldı 
+  A: kart 1000 miktar 20 değer 20000 açılış []
+  B: kart 1000 miktar 20 değer 20000 açılış []
+  Mizan 153 210 770 undefined 519 undefined · Bilanço Aktif {"aktifMinor":4441000,"pasifMinor":4441000,"farkMinor":0} Kesin Değil ["Satışların Maliyeti Tahminidir","Kapanmamış Önceki Yıl","Bilgi Amaçlı"]
+2.5.7'de kartlar elle 100 yapılıp devredildi 
+  A: kart 100 miktar 20 değer 2000 açılış [["in",20,100,2000]]
+  B: kart 100 miktar 20 değer 2000 açılış [["in",20,1000,20000]]
+  Mizan 153 26410 770 undefined 519 0 · Bilanço Aktif {"aktifMinor":2641000,"pasifMinor":2641000,"farkMinor":0} Kesin Değil ["Satışların Maliyeti Tahminidir","Bilgi Amaçlı"]
+=== v2.5.6 yenile3
+  B: kart 1000 miktar 20 değer 20000 açılış [["in",20,1000,20000]]
+DEVRİ YENİLE (oturumda B'nin Aralık girişi silinip aynısı yeniden girildi) done 
+sonra 
+  A: kart 1000 miktar 20 değer 20000 açılış [["in",20,100,2000]]
+  B: kart 100 miktar 20 değer 2000 açılış [["in",20,1000,20000]]
+=== v2.5.6 devirsiz3
+  A: kart 1000 miktar 20 değer 20000 açılış []
+  B: kart 1000 miktar 20 değer 20000 açılış []
+2.5.7'de B girişi silinip yeniden girildi, devredildi 
+  A: kart 1000 miktar 20 değer 20000 açılış [["in",20,100,2000]]
+  B: kart 100 miktar 20 değer 2000 açılış [["in",20,1000,20000]]
+=== v2.5.6 yenile4
+DEVRİ YENİLE (oturumda B elle 100, kilit 31.12 yeniden) done 
+sonra 
+  A: kart 1000 miktar 20 değer 20000 açılış [["in",20,100,2000]]
+  B: kart 100 miktar 20 değer 2000 açılış [["in",20,100,2000]]
+=== v2.5.6 yenile5
+DEVRİ YENİLE (oturumda B'ye 31.12 tarihli 1 adet 100'lük alış) done
+sonra 
+  A: kart 1000 miktar 20 değer 20000 açılış [["in",20,100,2000]]
+  B: kart 100 miktar 21 değer 2100 açılış [["in",21,100,2100]]
+=== v2.5.6 devirsiz4
+  B: kart 1000 miktar 20 değer 20000 açılış []
+2.5.7'de B elle 100, Dönem Kilidi 31.12, devredildi 
+  A: kart 1000 miktar 20 değer 20000 açılış [["in",20,100,2000]]
+  B: kart 100 miktar 20 değer 2000 açılış [["in",20,100,2000]]
+ARŞİVDEN ALGILAMA [["A",100]]

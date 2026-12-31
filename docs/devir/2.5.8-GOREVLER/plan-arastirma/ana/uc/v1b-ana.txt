@@ -1,0 +1,41 @@
+===== yasayan
+  oturum başı I borç 1500 gecikmiş 50000/0 kart(toplam/ödenen/iade/kalan) yok açık faturalar ["1: 500","4: 1000"] 
+  oturum başı T borç 900 gecikmiş 30000/0 kart(toplam/ödenen/iade/kalan) 90000/0/0/90000 açık faturalar [] 
+  oturum başı P borç 1000 gecikmiş 0/0 kart(toplam/ödenen/iade/kalan) yok açık faturalar ["3: 1000"] stok 10
+İade FIS2026000000004 300 200 
+İade FIS2026000000002 300 200 
+İade FIS2026000000003 300 200 
+  iadeden sonra I borç 1200 gecikmiş 50000/0 kart(toplam/ödenen/iade/kalan) yok açık faturalar ["1: 500","4: 700"] 
+  iadeden sonra T borç 600 gecikmiş 0/0 kart(toplam/ödenen/iade/kalan) 60000/0/0/60000 açık faturalar [] 
+  iadeden sonra P borç 700 gecikmiş 0/0 kart(toplam/ödenen/iade/kalan) yok açık faturalar ["3: 700"] stok 13
+P asıl faturayı iptal 409 Bu faturanın 1 iade faturası var; önce iade faturalarını iptal edin.
+  iptalden sonra I borç 1200 gecikmiş 50000/0 kart(toplam/ödenen/iade/kalan) yok açık faturalar ["1: 500","4: 700"] 
+  iptalden sonra T borç 600 gecikmiş 0/0 kart(toplam/ödenen/iade/kalan) 60000/0/0/60000 açık faturalar [] 
+  iptalden sonra P borç 700 gecikmiş 0/0 kart(toplam/ödenen/iade/kalan) yok açık faturalar ["3: 700"] stok 13
+  Mutabakat true
+Bitir done 
+  yeni yıl I borç 1200 gecikmiş 50000/0 kart(toplam/ödenen/iade/kalan) yok açık faturalar ["1: 500","4: 700"] 
+  yeni yıl T borç 600 gecikmiş 0/0 kart(toplam/ödenen/iade/kalan) 60000/0/0/60000 açık faturalar [] 
+  yeni yıl P borç 700 gecikmiş 0/0 kart(toplam/ödenen/iade/kalan) yok açık faturalar ["3: 700"] stok 13
+  Mutabakat true
+===== arsiv
+  oturum başı I borç 1500 gecikmiş 50000/0 kart(toplam/ödenen/iade/kalan) yok açık faturalar ["1: 500","4: 1000"] 
+  oturum başı T borç 900 gecikmiş 30000/0 kart(toplam/ödenen/iade/kalan) 90000/0/0/90000 açık faturalar [] 
+  oturum başı P borç 1000 gecikmiş 0/0 kart(toplam/ödenen/iade/kalan) yok açık faturalar ["3: 1000"] stok 10
+İade FIS2026000000004 300 200 
+İade FIS2026000000002 300 200 
+İade FIS2026000000003 300 200 
+  iadeden sonra I borç 1200 gecikmiş 20000/0 kart(toplam/ödenen/iade/kalan) yok açık faturalar ["1: 200","4: 1000"] 
+  iadeden sonra T borç 600 gecikmiş 0/0 kart(toplam/ödenen/iade/kalan) 90000/30000/0/60000 açık faturalar [] 
+  iadeden sonra P borç 700 gecikmiş 0/0 kart(toplam/ödenen/iade/kalan) yok açık faturalar ["3: 700"] stok 13
+P asıl faturayı iptal 200 
+  iptalden sonra I borç 1200 gecikmiş 20000/0 kart(toplam/ödenen/iade/kalan) yok açık faturalar ["1: 200","4: 1000"] 
+  iptalden sonra T borç 600 gecikmiş 0/0 kart(toplam/ödenen/iade/kalan) 90000/30000/0/60000 açık faturalar [] 
+  iptalden sonra P borç -300 gecikmiş 0/0 kart(toplam/ödenen/iade/kalan) yok açık faturalar [] stok 23
+  Mutabakat true
+Bitir done 
+  yeni yıl I borç 1200 gecikmiş 20000/0 kart(toplam/ödenen/iade/kalan) yok açık faturalar ["1: 200","4: 1000"] 
+  yeni yıl T borç 600 gecikmiş 0/0 kart(toplam/ödenen/iade/kalan) 90000/30000/0/60000 açık faturalar [] 
+  yeni yıl P borç -300 gecikmiş 0/0 kart(toplam/ödenen/iade/kalan) yok açık faturalar [] stok 23
+  Mutabakat true
+çıkış 0

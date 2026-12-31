@@ -1,0 +1,12 @@
+gorev-iki-sekme → açılan satır: 2026/40Lale UzAçık | sekme Bizim İşler
+cari-CanAk-iki-sekme → açılan satır: 2026/40Lale UzAçık | sekme Bizim İşler
+cari-iki-sekme → açılan satır: 2026/40Lale UzAçık | sekme Bizim İşler
+--- Lale'nin satırı dosyadan çıktı, tablo yeniden yüklendi (Yerine Koy)
+gorev-satir-cikti → açılan satır: 2026/40Can AkAçık | sekme Karşı Taraf
+cari-satir-cikti → açılan satır: 2026/40Can AkAçık | sekme Karşı Taraf
+ülke önce {"country":"","phone":"+49 151 1112233","city":"Berlin","updated_at":"2026-12-31T04:19:16.525Z"}
+Ülke kutusu: "Türkiye"
+dokunmadan kaydet sonra {"country":"Türkiye","phone":"+49 151 1112233","city":"Berlin","updated_at":"2026-12-31T04:19:35.828Z"}
+fatura penceresi düğmeleri: × | + Yeni Fatura | Fatura Ayarları | Satış Faturaları | Alınan | İadeler | Taslaklar | İptal Edilenler | Tümü | Bu Ay | Geçen Ay | Bu Yıl | Tüm Zamanlar
+fatura formu alanları: Müşteri (Cari) * | Tarih * | Saat | Belge Türü | Para BirimiTRY · Türk LirasıUSD · ABD Do | Para Birimi | Kur (1 TRY = ? TL) * | Sipariş No | Sipariş Tarihi | İrsaliye No | İrsaliye Tarihi | Kâğıt Fatura NoElle kesilen matbu fatura | Kâğıt Fatura No | Fiyatlar KDV Dahil | Genel İskonto % | Tüm Kalemlere KDVSeçin%0%1%10%20 | Açıklama | KDV TevkifatıYok601 · Yapım İşleri ile B | Not (Belgenin Altına Basılır)
+çıkış 0

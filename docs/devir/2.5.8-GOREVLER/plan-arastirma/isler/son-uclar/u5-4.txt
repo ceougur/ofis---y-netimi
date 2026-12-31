@@ -1,0 +1,43 @@
+## 1 ofis---y-netimi
+13 {"t1":700,"t2":200,"n1":3,"n2":1,"alis":260,"yer":2,"od1":20,"od2":0,"sira":1,"kism":true,"v1":0,"v2":0,"i1":65,"i2":42} 
+   önce {"b":620,"g":190,"k":["700/öd20/kal420/active","200/öd0/kal200/active"]} 
+   sonra {"b":620,"g":200,"k":["690/öd20/kal410/active","200/öd0/kal200/active"]} <<< AYRI
+TOPLAM tohum 1 {"kurulum":13,"olculen":17,"gecikmiş+kart":1}
+## 1 kopyaA
+TOPLAM tohum 1 {"kurulum":13,"olculen":17}
+## 2 ofis---y-netimi
+1 {"t1":800,"t2":300,"n1":1,"n2":1,"alis":320,"yer":1,"od1":330,"od2":110,"sira":0,"kism":false,"v1":193,"v2":0,"i1":52,"i2":11} 
+   önce {"b":340,"g":0,"k":["800/öd330/kal150/active","300/öd110/kal190/active"]} 
+   sonra {"b":340,"g":190,"k":["800/öd330/kal150/active","110/öd110/kal0/active"]} <<< AYRI
+10 {"t1":700,"t2":200,"n1":3,"n2":3,"alis":20,"yer":2,"od1":260,"od2":290,"sira":0,"kism":true,"v1":0,"v2":165,"i1":69,"i2":32} 
+   önce {"b":420,"g":130,"k":["700/öd360/kal320/active","200/öd200/kal0/active"]} 
+   sonra {"b":420,"g":220,"k":["600/öd360/kal220/active","200/öd200/kal0/active"]} <<< AYRI
+TOPLAM tohum 2 {"kurulum":11,"olculen":19,"gecikmiş+kart":2}
+## 2 kopyaA
+1 {"t1":800,"t2":300,"n1":1,"n2":1,"alis":320,"yer":1,"od1":330,"od2":110,"sira":0,"kism":false,"v1":193,"v2":0,"i1":52,"i2":11} 
+   önce {"b":340,"g":0,"k":["800/öd330/kal150/active","300/öd110/kal190/active"]} 
+   sonra {"b":340,"g":190,"k":["800/öd330/kal150/active","110/öd110/kal0/active"]} <<< AYRI
+10 {"t1":700,"t2":200,"n1":3,"n2":3,"alis":20,"yer":2,"od1":260,"od2":290,"sira":0,"kism":true,"v1":0,"v2":165,"i1":69,"i2":32} 
+   önce {"b":420,"g":330,"k":["700/öd260/kal420/active","200/öd200/kal0/active"]} 
+   sonra {"b":420,"g":420,"k":["600/öd260/kal340/active","200/öd200/kal0/active"]} <<< AYRI
+TOPLAM tohum 2 {"kurulum":11,"olculen":19,"gecikmiş+kart":2}
+## 3 ofis---y-netimi
+24 {"t1":700,"t2":200,"n1":3,"n2":1,"alis":90,"yer":2,"od1":40,"od2":380,"sira":0,"kism":true,"v1":200,"v2":0,"i1":18,"i2":33} 
+   önce {"b":570,"g":0,"k":["700/öd130/kal570/active","200/öd200/kal0/active"]} 
+   sonra {"b":570,"g":0,"k":["600/öd130/kal470/active","200/öd200/kal0/active"]} <<< AYRI
+26 {"t1":300,"t2":300,"n1":1,"n2":3,"alis":210,"yer":2,"od1":0,"od2":50,"sira":1,"kism":true,"v1":194,"v2":0,"i1":52,"i2":20} 
+   önce {"b":340,"g":90,"k":["300/öd0/kal300/active","300/öd50/kal250/active"]} 
+   sonra {"b":340,"g":0,"k":["190/öd0/kal180/active","300/öd50/kal160/active"]} <<< AYRI
+TOPLAM tohum 3 {"kurulum":11,"olculen":19,"kart":1,"gecikmiş+kart":1}
+## 3 kopyaA
+24 {"t1":700,"t2":200,"n1":3,"n2":1,"alis":90,"yer":2,"od1":40,"od2":380,"sira":0,"kism":true,"v1":200,"v2":0,"i1":18,"i2":33} 
+   önce {"b":570,"g":0,"k":["700/öd130/kal570/active","200/öd200/kal0/active"]} 
+   sonra {"b":570,"g":0,"k":["600/öd130/kal470/active","200/öd200/kal0/active"]} <<< AYRI
+TOPLAM tohum 3 {"kurulum":11,"olculen":19,"kart":1}
+## 4 ofis---y-netimi
+14 {"t1":600,"t2":700,"n1":3,"n2":3,"alis":320,"yer":2,"od1":320,"od2":200,"sira":0,"kism":true,"v1":0,"v2":0,"i1":40,"i2":76} 
+   önce {"b":460,"g":310,"k":["600/öd320/kal0/active","700/öd200/kal480/active"]} 
+   sonra {"b":460,"g":330,"k":["600/öd320/kal0/active","680/öd200/kal460/active"]} <<< AYRI
+TOPLAM tohum 4 {"kurulum":17,"olculen":13,"gecikmiş+kart":1}
+## 4 kopyaA
+TOPLAM tohum 4 {"kurulum":17,"olculen":13}

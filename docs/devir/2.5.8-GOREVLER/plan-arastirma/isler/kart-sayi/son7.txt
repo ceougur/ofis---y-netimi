@@ -1,0 +1,58 @@
+== iki-kismen-kart
+1000                       bakiye 200 | tahsil/kalan A 600/0 B 400/200 
+asıl 700                   bakiye 500 | tahsil/kalan A 400/200 B 300/300 
+300+400                    bakiye 500 | tahsil/kalan A 400/200 B 300/300 
+1200 tamamı                bakiye 0 | tahsil/kalan A 600/0 B 600/0 
+vadesiz borçlar 700        bakiye 500 | tahsil/kalan A 400/200 B 300/300 
+ikisi tam bölünmüş 700     bakiye 500 | tahsil/kalan A 400/200 B 300/300 
+yalnız B kısmen 700        bakiye 500 | tahsil/kalan A 400/200 B 300/300 
+yalnız A kısmen 700        bakiye 500 | tahsil/kalan A 300/300 B 400/200 
+hiç bölünmemiş 700         bakiye 500 | tahsil/kalan A 600/0 B 100/500 
+== eski devirli dosya
+700 Aralık'ta            bakiye 500 12.05 Gecikmiş 200 | kartlar 600/400/200 | 600/300/300
+1200 Aralık'ta           bakiye 0 12.05 Gecikmiş 0 | kartlar 600/600/0 | 600/600/0
+300 Aralık + 400 Ocak    bakiye 500 12.05 Gecikmiş 200 | kartlar 600/400/200 | 600/300/300
+fatura, 700              bakiye 500 12.05 Gecikmiş 200 | kartlar 600/400/200 | 600/300/300
+para yok                 bakiye 1200 12.05 Gecikmiş 900 | kartlar 600/0/600 | 600/0/600
+Mutabakat Testi true
+kkopyab tohum 301: ölçülen 49 (atlanan 1) | Kalan toplamı ≠ bakiye 35 (ikizde 34) | Gecikmiş ≠ ikiz 12 | kart sayıları ≠ ikiz 14
+kkopyat tohum 301: ölçülen 49 (atlanan 1) | Kalan toplamı ≠ bakiye 35 (ikizde 34) | Gecikmiş ≠ ikiz 3 | kart sayıları ≠ ikiz 6
+kalan düzelen 0 BOZULAN 0 []
+gec düzelen 9 BOZULAN 0 []
+kart düzelen 8 BOZULAN 0 []
+tam bölünmüş ikizde değişen 2 ['1', '23']
+kkopyab tohum 302: ölçülen 48 (atlanan 2) | Kalan toplamı ≠ bakiye 36 (ikizde 35) | Gecikmiş ≠ ikiz 11 | kart sayıları ≠ ikiz 8
+kkopyat tohum 302: ölçülen 48 (atlanan 2) | Kalan toplamı ≠ bakiye 35 (ikizde 35) | Gecikmiş ≠ ikiz 0 | kart sayıları ≠ ikiz 3
+kalan düzelen 1 BOZULAN 0 []
+gec düzelen 11 BOZULAN 0 []
+kart düzelen 5 BOZULAN 0 []
+tam bölünmüş ikizde değişen 0 []
+kopyak TOPLAM doğru 44 / 45
+YANLIŞ 21 tek borç 1200, iki kart KISMEN, 700 | 500 | 0 | 600/300/0/0/0/300 | 600/400/0/0/0/200 [12-01:300→0] [01-01:300→0] <<< kart 1 beklenen 600/400/0/0/0/200 · kart 2 beklenen 600/300/0/0/0
+kopyab tohum 201: ölçülen 48 (atlanan 2) | Kalan toplamı ≠ bakiye 11 (ikizde 1) | Gecikmiş ≠ ikiz 13 | kart sayıları ≠ ikiz 19
+kopyat tohum 201: ölçülen 48 (atlanan 2) | Kalan toplamı ≠ bakiye 7 (ikizde 0) | Gecikmiş ≠ ikiz 4 | kart sayıları ≠ ikiz 11
+kopyak tohum 201: ölçülen 48 (atlanan 2) | Kalan toplamı ≠ bakiye 1 (ikizde 0) | Gecikmiş ≠ ikiz 0 | kart sayıları ≠ ikiz 4
+bugün → düzeltme
+kalan düzelen 5 BOZULAN 1 ['47']
+gec düzelen 9 BOZULAN 0 []
+kart düzelen 8 BOZULAN 0 []
+tam bölünmüş ikizde değişen 3 ['28', '46', '48']
+bugün → düzeltme + A
+kalan düzelen 10 BOZULAN 0 []
+gec düzelen 13 BOZULAN 0 []
+kart düzelen 15 BOZULAN 0 []
+tam bölünmüş ikizde değişen 3 ['28', '46', '48']
+kopyab tohum 202: ölçülen 48 (atlanan 2) | Kalan toplamı ≠ bakiye 9 (ikizde 3) | Gecikmiş ≠ ikiz 11 | kart sayıları ≠ ikiz 16
+kopyat tohum 202: ölçülen 48 (atlanan 2) | Kalan toplamı ≠ bakiye 7 (ikizde 0) | Gecikmiş ≠ ikiz 4 | kart sayıları ≠ ikiz 11
+kopyak tohum 202: ölçülen 48 (atlanan 2) | Kalan toplamı ≠ bakiye 1 (ikizde 0) | Gecikmiş ≠ ikiz 0 | kart sayıları ≠ ikiz 4
+bugün → düzeltme
+kalan düzelen 2 BOZULAN 0 []
+gec düzelen 7 BOZULAN 0 []
+kart düzelen 6 BOZULAN 1 ['24']
+tam bölünmüş ikizde değişen 3 ['2', '14', '44']
+bugün → düzeltme + A
+kalan düzelen 8 BOZULAN 0 []
+gec düzelen 11 BOZULAN 0 []
+kart düzelen 13 BOZULAN 1 ['24']
+tam bölünmüş ikizde değişen 3 ['2', '14', '44']
+SON7

@@ -1,0 +1,35 @@
+(node:28730) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Alacak Yaz 200 {"id":"account-04a39655-bf46-46af-9c3f-68bb0338d0a7","refNo":"1","type":"customer","name":"TAKSITLI","phone":"","email":"","address":"","registeredOn":"2026-11-05","groupId":null,"subgroupId":null,"no
+
+[TAKSITLI] 1. taksit ödendi + 1.200 indirim
+  KART Toplam 12000 Tahsil 2000 AlacakYaz 1200 Kalan 8800 (active) | CARİ 8800 gecikmiş 0
+  FATURA kart {"status":"issued","statusLabel":"Kaydedildi","eStatus":"none","eStatusLabel":"Gönderilmedi","payState":"installment","payStateLabel":"Taksitte","paid":2000,"open":10000}
+  LİSTE satırı {"status":"issued","statusLabel":"Kaydedildi","eStatus":"none","eStatusLabel":"Gönderilmedi","payState":"installment","payStateLabel":"Taksitte","paid":2000,"open":10000} | liste özeti {"count":1,"issued":1,"sale":12000,"purchase":0,"net":12000,"vat":0,"payable":12000,"open":10000,"overdue":0} | "Açık" süzgecinde VAR
+  AÇIK FATURALAR raporu: [] [["Açık Alacak","0,00 TL"],["Açık Borç","0,00 TL"]]
+  YAŞLANDIRMA: [["TAKSITLI","","8.800,00 TL","0,00 TL","0,00 TL","0,00 TL","0,00 TL","","","0,00 TL","8.800,00 TL"]]
+  VADE TAKİP: — | HATIRLATMA 0 bakiye 8800
+faturaya bağlı Alacak Yaz 400 {"ok":false,"error":"Fatura bağı yalnız tahsilat ve ödemede seçilir."}
+Tahsilat + Kapatılacak Fatura 409 {"ok":false,"error":"Bu fatura taksitli; kendi taksit kartıyla kapanır. Tahsilatı taksite yazın: cari kartında + Tahsilat → Taksite Yaz."}
+8.800 200 
+
+[TAKSITLI] kalan 8.800 de alındı (borç bitti)
+  KART Toplam 12000 Tahsil 10800 AlacakYaz 1200 Kalan 0 (done) | CARİ 0 gecikmiş 0
+  FATURA kart {"status":"issued","statusLabel":"Kaydedildi","eStatus":"none","eStatusLabel":"Gönderilmedi","payState":"overdue","payStateLabel":"Vadesi Geçti","paid":10800,"open":1200}
+  LİSTE satırı {"status":"issued","statusLabel":"Kaydedildi","eStatus":"none","eStatusLabel":"Gönderilmedi","payState":"overdue","payStateLabel":"Vadesi Geçti","paid":10800,"open":1200} | liste özeti {"count":1,"issued":1,"sale":12000,"purchase":0,"net":12000,"vat":0,"payable":12000,"open":1200,"overdue":1200} | "Açık" süzgecinde VAR
+  AÇIK FATURALAR raporu: [] [["Açık Alacak","0,00 TL"],["Açık Borç","0,00 TL"]]
+  YAŞLANDIRMA: []
+  VADE TAKİP: — | HATIRLATMA 0 bakiye 0
+mahsup adayları 409 {"ok":false,"error":"Taksitli fatura mahsup edilmez; kendi taksit kartıyla kapanır (tahsilat ya da iade taksit kartından girilir).","code":"offset-planned"}
+{"id":"aentry-357143d4-9c61-48e0-824b-b0fc6e79937b","origin":"account","kind":"credit","date":"2026-12-08","at":"2026-12-08T10:00:00.037Z","label":"Alacak","sourceId":"","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"","note":"pazarlık indirimi","receiptNo":null,"debit":0,"cred
+Mahsup Et 409 Taksitli fatura mahsup edilmez; kendi taksit kartıyla kapanır (tahsilat ya da iade taksit kartından girilir).
+Kartı Kapat 404 Endpoint bulunamadı.
+
+[TAKSITLI] Kartı Kapat denendi
+  KART Toplam 12000 Tahsil 10800 AlacakYaz 1200 Kalan 0 (done) | CARİ 0 gecikmiş 0
+  FATURA kart {"status":"issued","statusLabel":"Kaydedildi","eStatus":"none","eStatusLabel":"Gönderilmedi","payState":"overdue","payStateLabel":"Vadesi Geçti","paid":10800,"open":1200}
+  LİSTE satırı {"status":"issued","statusLabel":"Kaydedildi","eStatus":"none","eStatusLabel":"Gönderilmedi","payState":"overdue","payStateLabel":"Vadesi Geçti","paid":10800,"open":1200} | liste özeti {"count":1,"issued":1,"sale":12000,"purchase":0,"net":12000,"vat":0,"payable":12000,"open":1200,"overdue":1200} | "Açık" süzgecinde VAR
+  AÇIK FATURALAR raporu: [] [["Açık Alacak","0,00 TL"],["Açık Borç","0,00 TL"]]
+  YAŞLANDIRMA: []
+  VADE TAKİP: — | HATIRLATMA 0 bakiye 0
+Mutabakat true

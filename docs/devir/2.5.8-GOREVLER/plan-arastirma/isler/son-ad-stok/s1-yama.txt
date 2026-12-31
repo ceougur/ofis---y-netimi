@@ -1,0 +1,30 @@
+yük 4.38
+=== e-Belge açık ===
+A kâğıt, vergi no'suz fatura 400 {"ok":false,"error":"Cari (alıcı): e-Arşiv için VKN ya da TCKN zorunludur (kimliği bilinmeyen nihai tüketicide 11111111111).","code":"einvoice-party","field":"party","problems":["Cari (alıcı): e-Arşiv için VKN ya da TCKN zorunludur (kimliği bilinmeyen nihai tüketicide 11111111111)."]}
+B 11111111111 e-Arşiv, Kes Sonra Gönder 
+  cari düzeldi, fatura dokunulmadı: {"no":"","tur":"EARSIVFATURA","eDurum":"waiting","partyAdi":"Yanlış Ahmed Yılmaz","partyAdres":"Eski Sokak 1","listeAdi":"Yanlış Ahmed Yılmaz","kalan":600,"pdf":"Yanlış Ahmed Yılmaz","ubl":"11111111111 Eski Sokak 1 Çankaya Ankara Türkiye - Yanlış Ahmed Yılmaz"}
+  Düzenle › 200  {"no":"","tur":"EARSIVFATURA","eDurum":"waiting","partyAdi":"Doğru Ahmet Yılmaz","partyAdres":"Yeni Sokak 2","listeAdi":"Doğru Ahmet Yılmaz","kalan":600,"pdf":"Doğru Ahmet Yılmaz","ubl":"11111111111 Yeni Sokak 2 Çankaya Ankara Türkiye - Doğru Ahmet Yılmaz"}
+  Gönder 200 {"id":"invoice-4b232b36-17e9-4317-9d0a-09d9895f92f6","kind":"sale","kindLabel":"Satış Faturası","scenario":"service_sale 
+  EDM'ye giden alıcı: 11111111111 Yeni Sokak 2 Çankaya Ankara Türkiye - Doğru Ahmet Yılmaz sender,receiver,id,uuid,earchive,order,xml
+C vergi no'lu ikiz, e-Arşiv, Kes Sonra Gönder 
+  cari düzeldi, fatura dokunulmadı: {"no":"","tur":"EARSIVFATURA","eDurum":"waiting","partyAdi":"Yanlış Ahmed Yılmaz","partyAdres":"Eski Sokak 1","listeAdi":"Yanlış Ahmed Yılmaz","kalan":600,"pdf":"Yanlış Ahmed Yılmaz","ubl":"10000000146 Eski Sokak 1 Çankaya Ankara Türkiye - Yanlış Ahmed Yılmaz"}
+  Düzenle › 200  {"no":"","tur":"EARSIVFATURA","eDurum":"waiting","partyAdi":"Doğru Ahmet Yılmaz","partyAdres":"Yeni Sokak 2","listeAdi":"Doğru Ahmet Yılmaz","kalan":600,"pdf":"Doğru Ahmet Yılmaz","ubl":"10000000146 Yeni Sokak 2 Çankaya Ankara Türkiye - Doğru Ahmet Yılmaz"}
+  Gönder 200 {"id":"invoice-c1501dd7-0046-41c0-9043-e73cb1f9fbb8","kind":"sale","kindLabel":"Satış Faturası","scenario":"service_sale 
+  EDM'ye giden alıcı: 10000000146 Yeni Sokak 2 Çankaya Ankara Türkiye - Doğru Ahmet Yılmaz sender,receiver,id,uuid,earchive,order,xml
+D vergi no'suz TASLAK 
+  cari düzeldi, fatura dokunulmadı: {"no":"","tur":"EARSIVFATURA","eDurum":"none","partyAdi":"Yanlış Ahmed Yılmaz","partyAdres":"Eski Sokak 1","listeAdi":"Yanlış Ahmed Yılmaz","kalan":0,"pdf":"Yanlış Ahmed Yılmaz","ubl":"(409 {\"ok\":false,\"error\":\"Yalnız kaydedilmiş faturanın e-Belgesi (UBL-TR XML) üretilir.\"})"}
+  Düzenle › 400 {"ok":false,"error":"Cari (alıcı): e-Arşiv için VKN ya da TCKN zorunludur (kimliği bilinmeyen nihai tüketicide 11111111111).","code":"einvoice-party","field":"party","problems":["Cari (alıcı): e-Arşiv için VKN ya da TCKN zorunludur (kimliği bilinmeye {"no":"","tur":"EARSIVFATURA","eDurum":"none","partyAdi":"Yanlış Ahmed Yılmaz","partyAdres":"Eski Sokak 1","listeAdi":"Yanlış Ahmed Yılmaz","kalan":0,"pdf":"Yanlış Ahmed Yılmaz","ubl":"(409 {\"ok\":false,\"error\":\"Yalnız kaydedilmiş faturanın e-Belgesi (UBL-TR XML) üretilir.\"})"}
+E nihai tüketici + belgeye özel ad 
+  satış: {"no":"TEA2026000000003","tur":"EARSIVFATURA","eDurum":"none","partyAdi":"Özel Alıcı Can Kaya","partyAdres":"Özel Sokak 5","listeAdi":"Özel Alıcı Can Kaya","kalan":0,"pdf":"Özel Alıcı Can Kaya | Özel Sokak 5 Çankaya / Ankara","ubl":"11111111111 Özel Alıcı Can Kaya Özel Sokak 5 Çankaya Ankara Türkiye - Nihai Tüketici"} 
+  iade 200 {"no":"IAD2026000000001","tur":"KAGIT","eDurum":"none","partyAdi":"Özel Alıcı Can Kaya","partyAdres":"Özel Sokak 5","listeAdi":"Özel Alıcı Can Kaya","kalan":0,"pdf":"Özel Alıcı Can Kaya İADE FİŞİ | Özel Sokak 5 Çankaya / Ankara","ubl":"1234567890 Deneme Ofis Ltd. Atatürk Blv. 1 Çankaya Ankara Türkiye Çankaya bilgi@deneme.com.tr"}
+file:///tmp/claude-0/s/464153500745/scratchpad/plan258/isler/son-ad-stok/ortak.mjs:18
+  const ok = async (ad, p) => { const r = await p; if (r.status !== 200) throw new Error(`${ad}: ${r.status} ${JSON.stringify(r.data).slice(0, 400)}`); return r.data; };
+                                                                               ^
+
+Error: satış: 400 {"ok":false,"error":"Cari (alıcı): e-Arşiv için VKN ya da TCKN zorunludur (kimliği bilinmeyen nihai tüketicide 11111111111).","code":"einvoice-party","field":"party","problems":["Cari (alıcı): e-Arşiv için VKN ya da TCKN zorunludur (kimliği bilinmeyen nihai tüketicide 11111111111)."]}
+    at ok (file:///tmp/claude-0/s/464153500745/scratchpad/plan258/isler/son-ad-stok/ortak.mjs:18:80)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///tmp/claude-0/s/464153500745/scratchpad/plan258/isler/son-ad-stok/s1.mjs:31:15
+
+Node.js v22.23.5
+çıkış 1

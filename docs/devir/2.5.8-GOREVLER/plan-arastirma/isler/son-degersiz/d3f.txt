@@ -1,0 +1,20 @@
+v2.5.5 değersiz 232.34 kilit 2026-12-23 → 2027-01-18 → 2026-12-31 450 → 409 Normal cari hesaba işlenecek kısım (400,00 TL; 450,00 TL tahsilatın 50,00 TL'si faturanın şüpheli alacaktaki payından düşüyor) carinin şüpheli dışı borç bakiyesini (317,66 TL) aşıyor; fazlası şüpheli alacaktan düşmek zorunda. Tutarı 367,66 TL'ye indirin ya da Kapatılacak Fatura bağını kaldırın. 367.66 → 200
+    önce bakiye 0 şüpheli 0 [100:0:open 282.34:0:open] mut ok
+    sonra bakiye 0 şüpheli 0 [100:0:open 282.34:0:open] MUT KIRMIZI doubtful:records ["Değersiz Alacak satırı ·: kaydın kalanını 50,00 TL aşıyor (değersiz satırından önceye düşen tahsilat kalanı küçülttü); tahsilatı değersiz satırından sonraki tarihe yazın ya da önce değersiz satırını silin","Değersiz Alacak satırı 07.01.2027 232,34 TL: yazıldığı andaki sınırı (182,34 TL) aşıyor — kaydın kalanın
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: debt 2027-02-04: 409 {"ok":false,"error":"İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)). Hiçbir değişiklik yazılmadı; yöneticinize bildirin.","code":"ledger-integrity","failures":[{"code":"doubtful:records","name":"Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)","ok":false,"count":2,"sample":["Değersiz Alacak satırı aentry-ee6af60f-744d-4845-a291-281a1aca5771: kaydın kalanını 50,00 TL aşıyor (değersiz s 
+    at ok (file:///home/user/ofis---y-netimi/test/fixtures/fatura-255-ortak.mjs:32:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///tmp/claude-0/s/464153500745/scratchpad/plan258/isler/son-degersiz/d3f.mjs:12:189 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

@@ -1,0 +1,19 @@
+--- tmp/oq-once.mjs	2026-12-31 04:13:00.835615523 +0000
++++ kopya/server/lib/obligation-queue.mjs	2026-12-31 04:22:20.916565099 +0000
+@@ -610,11 +610,16 @@
+     const otherSide = sideName === "r" ? "p" : "r";
+     const notes = second.items.filter(item => isNote(item) && item.side === otherSide).map(item => ({ key: noteKeyOf(item), item, cap: item.closures.filter(c => c.reverse && c.payer?.due && !c.payer.ownCard && c.payer.kind !== "pseudo").reduce((sum, c) => sum + c.amount, 0) })).filter(note => note.cap > 0).sort((a, b) => eventOrder(a.item, b.item));
+     if (!notes.length) continue;
++    // Deneme (2.5.8 K5): bu yönün KENDİ iadesi borcunu kapattığı için boşta kalan para karşı yönün iadesinin geri ödemesi değildir (müşterinin iade alacağıdır); yalnız onu aşan artan sayılır.
++    let kendi = second.items.filter(item => isNote(item) && item.side === sideName).reduce((sum, item) => sum + item.closures.filter(c => c.reverse && c.payer?.due && c.payer.kind !== "pseudo").reduce((part, c) => part + c.amount, 0), 0);
+     // 2.5.5: ölçüm satırı (line.measure — arrive) iadeyi yalnız karşı tarafın o güne kadar alınmış ve boşta kalmış parası kadar geri öder: iadeden SONRA alınan para o satışın değildir. Fazlası
+     // iadenin kapattığı borcu yeniden açardı, o borç "açık" değildir.
+     const idle = second.items.filter(item => isMoney(item) && item.side === otherSide && item.left > 0).sort(eventOrder).map(({ date, left }) => ({ date, left }));
+     for (const money of second.items.filter(item => isMoney(item) && item.side === sideName && item.left > 0).sort(eventOrder)) {
+       let rest = money.left;
++      const ayri = Math.min(rest, kendi);
++      kendi -= ayri;
++      rest -= ayri;
+       for (const note of notes) {
+         if (!(rest > 0)) break;
+         const own = money.line?.measure ? idle.reduce((sum, row) => sum + (row.date <= note.item.date ? row.left : 0), 0) : Infinity;

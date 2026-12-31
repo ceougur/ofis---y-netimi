@@ -1,0 +1,11 @@
+devredilmemiş A: borç 600 kart(toplam/ödenen/iade/kalan) 60000/0/0/60000
+devirli A: borç 600 kart(toplam/ödenen/iade/kalan) 40000/0/0/40000
+Yenile 1 done uyarı: yenile:kart-yeni-yilda-kaldi — “Cari A” (Cari A): taksitlerini yeni yılda değiştirdiğiniz için Devri Yenile karta dokunmadı. // Ne yapmalı: ["Kartın toplamı faturanın tutarından azsa fark cari hesabında açık borç olarak durur; onu da taksitlendirmek isterseniz cari kartında + Taksit Planı → Carinin Mevcut Borcu ile yeni kart açın."]
+   A: borç 600 kart(toplam/ödenen/iade/kalan) 40000/0/0/40000
+Yenile 2 done uyarı: YOK
+   A: borç 600 kart(toplam/ödenen/iade/kalan) 40000/0/0/40000
+Yenile 3 done uyarı: YOK
+   A: borç 600 kart(toplam/ödenen/iade/kalan) 40000/0/0/40000
+ÇARE: Eksik kısım kartı 200 borç 600 kart(toplam/ödenen/iade/kalan) 40000/0/0/40000 20000/0/0/20000
+T2-19 iadesi İPTAL edilmiş faturayı oturumda iptal 200 
+T1-58 oturum [{"baslik":"Yeni Yıldaki Bağlı Kayıt Çakışıyor","neOldu":"Düzeltme, yeni yılda ona bağlı kayıt bulunan 1 devir kalemini bağlı tutarın altına indiriyor ya da kaldırıyor: Cari IAD, FIS2026000000002 numaralı belge — 08.01.2027 tarihli iade faturası: bağlı olduğu devir kalemi düzeltmeden sonra kalmıyor (önceki tutar 500,00 TL).","neden":"Yeni yıldaki tahsilat / ödeme / mahsup bu kalemi kapatıyor; kalem küçülürse bu kayıtlar açıkta kalır ya da fazla kapatır.","neYapmali":["Yıl Sonu Devri'nde Düzeltme Oturumuna Dön ile oturuma girin; Aralık düzeltmesini bağlı tutarı karşılayacak biçimde yapın.","Düzeltme oturumunda Bitir'e yeniden basın.","Yeni yıldaki bağlı kaydı değiştirmeniz gerekiyorsa oturumu Vazgeç ile kapatın, yeni yılda bu kalemlere bağlı kayıtları düzeltin ve Devri Yenile'yi yeniden başlatın."],"nereye":{"ekran":"Cari","hedef":"accounts"}}]

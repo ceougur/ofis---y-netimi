@@ -1,0 +1,66 @@
+devirli MB Kartı Kapat 200 
+   kapandı: cari 8000 gecikmiş 0 hatırlatma 0 | Kart[closed/closed] T12000 tahsil 4000 kalan 8000 {11-20 2000:0 12-20 2000:0 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000}
+devirli YB Kartı Kapat 200 
+   kapandı: cari 8000 gecikmiş 0 hatırlatma 0 | Kart[closed/closed] T12000 tahsil 4000 kalan 8000 {11-20 2000:0 12-20 2000:0 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000}
+devirli FT Kartı Kapat 200 
+   kapandı: cari 8000 gecikmiş 0 hatırlatma 0 | FT[closed/closed] T12000 tahsil 4000 kalan 8000 {11-20 2000:0 12-20 2000:0 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000}
+ikiz MB Kartı Kapat 200 
+   kapandı: cari 8000 gecikmiş 0 hatırlatma 0 | Kart[closed/closed] T12000 tahsil 4000 kalan 8000 {11-20 2000:0 12-20 2000:0 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000}
+ikiz YB Kartı Kapat 200 
+   kapandı: cari 8000 gecikmiş 0 hatırlatma 0 | Kart[closed/closed] T12000 tahsil 4000 kalan 8000 {11-20 2000:0 12-20 2000:0 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000}
+ikiz FT Kartı Kapat 200 
+   kapandı: cari 8000 gecikmiş 0 hatırlatma 0 | FT[closed/closed] T12000 tahsil 4000 kalan 8000 {11-20 2000:0 12-20 2000:0 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000}
+== devirli MB Ocak
+   başta: cari 8000 gecikmiş 8000 hatırlatma 8000 | Kart[closed/closed] T12000 tahsil 4000 kalan 8000 {11-20 2000:0 12-20 2000:0 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000}
+   Yeniden Aç 409 Bu kart 20.12.2026 tarihli; bu şirketin 2026 yılı 31.12.2026 tarihinde yıl sonu devriyle arşive ayrıldı. 31.12.2026 ve öncesinin kayıtları arşivdedir ve değiştirilemez; yeni yılın açılış bakiyeleri bu kayıtlardan hesaplandı (dönem kilidi açılsa da bu kural sürer). Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 01.01.2027 ya da sonraki bir gün seçin. (2) 2026 yılına ait geç gelen bir belge girilecekse yönetici Yıl Sonu Devri'nden Devri Yenile ile devri yeniden yapmalı. (3) Devrin kendisinde yapısal bir hata varsa yönetici Yıl Sonu Devri'nden Devri Geri Al'ı kullanmalı. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.
+   + Taksit Planı Carinin Mevcut Borcu 8.000: 400 Bu carinin taksitlendirilecek borcu yok (bakiye sıfır ya da borcun tamamı zaten bir taksit kartında). Yeni satış ya da hizmet için "Yeni borç" seçin. 2026 yılında kapattığınız “Kart” kartında 8.000,00 TL duruyor; o kart yeni yılda açılmaz. Yeniden taksitlendirmek için yönetici Yıl Sonu Devri'nden Devri Yenile ile 2026 yılını açmalı, kartta Yeniden Aç ve Otomatik Dağıt yapıp Bitir'e basmalı.
+   + Taksit Planı Yeni Borç 8.000: 200 
+   yeni kart: cari 16000 gecikmiş 8000 hatırlatma 8000 | Yeni-YeniBorc[active/active] T8000 tahsil 0 kalan 8000 {02-20 2000:2000 03-20 2000:2000 04-20 2000:2000 05-20 2000:2000} || Kart[closed/closed] T12000 tahsil 4000 kalan 8000 {11-20 2000:0 12-20 2000:0 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000}
+   (yeni kart silindi) 200 
+   cariden + Tahsilat 2.000 200
+   2.000 alındı: cari 6000 gecikmiş 6000 hatırlatma 6000 | Kart[closed/closed] T12000 tahsil 6000 kalan 6000 {11-20 2000:0 12-20 2000:0 12-20 2000:0 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000}
+   Alacak Yaz 6.000 200 
+   Yeni Borç 6.000 200 
+   Alacak Yaz + Yeni Borç kartı: cari 6000 gecikmiş 0 hatırlatma 0 | Yeni2[active/active] T6000 tahsil 0 kalan 6000 {02-20 1500:1500 03-20 1500:1500 04-20 1500:1500 05-20 1500:1500} || Kart[closed/closed] T12000 tahsil 6000 kalan 0 {11-20 2000:0 12-20 2000:0 12-20 2000:0 12-20 2000:0 12-20 2000:0 12-20 2000:0}
+== devirli YB Ocak
+   başta: cari 8000 gecikmiş 8000 hatırlatma 8000 | Kart[closed/closed] T12000 tahsil 4000 kalan 8000 {11-20 2000:0 12-20 2000:0 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000}
+   Yeniden Aç 409 Bu kart 20.12.2026 tarihli; bu şirketin 2026 yılı 31.12.2026 tarihinde yıl sonu devriyle arşive ayrıldı. 31.12.2026 ve öncesinin kayıtları arşivdedir ve değiştirilemez; yeni yılın açılış bakiyeleri bu kayıtlardan hesaplandı (dönem kilidi açılsa da bu kural sürer). Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 01.01.2027 ya da sonraki bir gün seçin. (2) 2026 yılına ait geç gelen bir belge girilecekse yönetici Yıl Sonu Devri'nden Devri Yenile ile devri yeniden yapmalı. (3) Devrin kendisinde yapısal bir hata varsa yönetici Yıl Sonu Devri'nden Devri Geri Al'ı kullanmalı. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.
+   + Taksit Planı Carinin Mevcut Borcu 8.000: 400 Bu carinin taksitlendirilecek borcu yok (bakiye sıfır ya da borcun tamamı zaten bir taksit kartında). Yeni satış ya da hizmet için "Yeni borç" seçin. 2026 yılında kapattığınız “Kart” kartında 8.000,00 TL duruyor; o kart yeni yılda açılmaz. Yeniden taksitlendirmek için yönetici Yıl Sonu Devri'nden Devri Yenile ile 2026 yılını açmalı, kartta Yeniden Aç ve Otomatik Dağıt yapıp Bitir'e basmalı.
+   + Taksit Planı Yeni Borç 8.000: 200 
+   yeni kart: cari 16000 gecikmiş 8000 hatırlatma 8000 | Yeni-YeniBorc[active/active] T8000 tahsil 0 kalan 8000 {02-20 2000:2000 03-20 2000:2000 04-20 2000:2000 05-20 2000:2000} || Kart[closed/closed] T12000 tahsil 4000 kalan 8000 {11-20 2000:0 12-20 2000:0 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000}
+   (yeni kart silindi) 200 
+   cariden + Tahsilat 2.000 200
+   2.000 alındı: cari 6000 gecikmiş 6000 hatırlatma 6000 | Kart[closed/closed] T12000 tahsil 6000 kalan 6000 {11-20 2000:0 12-20 2000:0 12-20 2000:0 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000}
+   Alacak Yaz 6.000 200 
+   Yeni Borç 6.000 200 
+   Alacak Yaz + Yeni Borç kartı: cari 6000 gecikmiş 0 hatırlatma 0 | Yeni2[active/active] T6000 tahsil 0 kalan 6000 {02-20 1500:1500 03-20 1500:1500 04-20 1500:1500 05-20 1500:1500} || Kart[closed/closed] T12000 tahsil 6000 kalan 0 {11-20 2000:0 12-20 2000:0 12-20 2000:0 12-20 2000:0 12-20 2000:0 12-20 2000:0}
+== devirli FT Ocak
+   başta: cari 8000 gecikmiş 8000 hatırlatma 8000 | FT[closed/closed] T12000 tahsil 4000 kalan 8000 {11-20 2000:0 12-20 2000:0 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000}
+   Yeniden Aç 409 Bu kart 20.12.2026 tarihli; bu şirketin 2026 yılı 31.12.2026 tarihinde yıl sonu devriyle arşive ayrıldı. 31.12.2026 ve öncesinin kayıtları arşivdedir ve değiştirilemez; yeni yılın açılış bakiyeleri bu kayıtlardan hesaplandı (dönem kilidi açılsa da bu kural sürer). Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 01.01.2027 ya da sonraki bir gün seçin. (2) 2026 yılına ait geç gelen bir belge girilecekse yönetici Yıl Sonu Devri'nden Devri Yenile ile devri yeniden yapmalı. (3) Devrin kendisinde yapısal bir hata varsa yönetici Yıl Sonu Devri'nden Devri Geri Al'ı kullanmalı. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.
+   + Taksit Planı Carinin Mevcut Borcu 8.000: 400 Bu carinin taksitlendirilecek borcu yok (bakiye sıfır ya da borcun tamamı zaten bir taksit kartında). Yeni satış ya da hizmet için "Yeni borç" seçin. 2026 yılında kapattığınız “FT” kartında 8.000,00 TL duruyor; o kart yeni yılda açılmaz. Yeniden taksitlendirmek için yönetici Yıl Sonu Devri'nden Devri Yenile ile 2026 yılını açmalı, kartta Yeniden Aç ve Otomatik Dağıt yapıp Bitir'e basmalı.
+   + Taksit Planı Yeni Borç 8.000: 200 
+   yeni kart: cari 16000 gecikmiş 8000 hatırlatma 8000 | Yeni-YeniBorc[active/active] T8000 tahsil 0 kalan 8000 {02-20 2000:2000 03-20 2000:2000 04-20 2000:2000 05-20 2000:2000} || FT[closed/closed] T12000 tahsil 4000 kalan 8000 {11-20 2000:0 12-20 2000:0 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000}
+   (yeni kart silindi) 200 
+   cariden + Tahsilat 2.000 200
+   2.000 alındı: cari 6000 gecikmiş 6000 hatırlatma 6000 | FT[closed/closed] T12000 tahsil 6000 kalan 6000 {11-20 2000:0 12-20 2000:0 12-20 2000:0 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000}
+   Alacak Yaz 6.000 200 
+   Yeni Borç 6.000 200 
+   Alacak Yaz + Yeni Borç kartı: cari 6000 gecikmiş 0 hatırlatma 0 | Yeni2[active/active] T6000 tahsil 0 kalan 6000 {02-20 1500:1500 03-20 1500:1500 04-20 1500:1500 05-20 1500:1500} || FT[closed/closed] T12000 tahsil 6000 kalan 0 {11-20 2000:0 12-20 2000:0 12-20 2000:0 12-20 2000:0 12-20 2000:0 12-20 2000:0}
+== ikiz MB Ocak
+   başta: cari 8000 gecikmiş 8000 hatırlatma 8000 | Kart[closed/closed] T12000 tahsil 4000 kalan 8000 {11-20 2000:0 12-20 2000:0 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000}
+   Yeniden Aç 200 
+   Otomatik Dağıt 200 
+   yeniden bölündü: cari 8000 gecikmiş 0 hatırlatma 0 | Kart[active/active] T12000 tahsil 4000 kalan 8000 {02-20 3000:0 03-20 3000:2000 04-20 3000:3000 05-20 3000:3000}
+== ikiz YB Ocak
+   başta: cari 8000 gecikmiş 8000 hatırlatma 8000 | Kart[closed/closed] T12000 tahsil 4000 kalan 8000 {11-20 2000:0 12-20 2000:0 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000}
+   Yeniden Aç 200 
+   Otomatik Dağıt 200 
+   yeniden bölündü: cari 8000 gecikmiş 0 hatırlatma 0 | Kart[active/active] T12000 tahsil 4000 kalan 8000 {02-20 3000:0 03-20 3000:2000 04-20 3000:3000 05-20 3000:3000}
+== ikiz FT Ocak
+   başta: cari 8000 gecikmiş 8000 hatırlatma 8000 | FT[closed/closed] T12000 tahsil 4000 kalan 8000 {11-20 2000:0 12-20 2000:0 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000 12-20 2000:2000}
+   Yeniden Aç 200 
+   Otomatik Dağıt 200 
+   yeniden bölündü: cari 8000 gecikmiş 0 hatırlatma 0 | FT[active/active] T12000 tahsil 4000 kalan 8000 {02-20 3000:0 03-20 3000:2000 04-20 3000:3000 05-20 3000:3000}
+devirli Mutabakat true
+ikiz Mutabakat true
+çıkış 0

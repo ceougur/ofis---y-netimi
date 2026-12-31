@@ -1,0 +1,54 @@
+=== arsiv
+(Use `node --trace-warnings ...` to show where the warning was created)
+devirden sonra canlı {"borc":1000,"gecikmis":0,"stok":["id","kind","code","name","unit","category","minQty","unitPrice","salePrice","vatRate","note","createdBy","createdAt","updatedAt","actorName","fields","qtyIn","qtyOut","qty","value","state","negative","low","moves","inAmount","outAmount","canManage","canMove"],"fatura":404} liste [{"id":"arsiv:2026:inv","no":"FIS2026000000001","grup":"2026 (Devredilmiş Yıl)","kalanAdet":[10]}]
+(Use `node --trace-warnings ...` to show where the warning was created)
+(Use `node --trace-warnings ...` to show where the warning was created)
+OTURUM başta {"borc":1000,"gecikmis":0,"stok":["id","kind","code","name","unit","category","minQty","unitPrice","salePrice","vatRate","note","createdBy","createdAt","updatedAt","actorName","fields","qtyIn","qtyOut","qty","value","state","negative","low","moves","inAmount","outAmount","canManage","canMove"],"fatura":{"kalan":1000,"iadeEdilebilir":[10],"iadeler":[]}}
+  iade listesi [{"id":"invoice-1a7b16","no":"FIS2026000000001","grup":"","kalanAdet":[10]},{"id":"arsiv:2026:inv","no":"FIS2026000000001","grup":"2026 (Devredilmiş Yıl)","kalanAdet":[10]}]
+  fatura listesi [["invoice-1a7b160f-ee58-4f","FIS2026000000001",1000]]
+İADE arsiv satırından 3 adet → 200 IAD2026000000001
+  sonra {"borc":700,"gecikmis":0,"stok":["id","kind","code","name","unit","category","minQty","unitPrice","salePrice","vatRate","note","createdBy","createdAt","updatedAt","actorName","fields","qtyIn","qtyOut","qty","value","state","negative","low","moves","inAmount","outAmount","canManage","canMove"],"fatura":{"kalan":700,"iadeEdilebilir":[7],"iadeler":[]}}
+  liste [{"id":"invoice-1a7b16","no":"FIS2026000000001","grup":"","kalanAdet":[7]},{"id":"arsiv:2026:inv","no":"FIS2026000000001","grup":"2026 (Devredilmiş Yıl)","kalanAdet":[7]}]
+  iade belgesi bağ: {"originalId":"arsiv:2026:invoice-1a7b160f-ee58-4f63-9886-8f87806aadf9","origNo":"FIS2026000000001"}
+İADE arsiv satırından 8 adet → 400 1. kalem (Masa Cari F): en çok 7 Adet iade edilebilir (faturada 10, önce iade edilen 3).
+İADE yasayan satırından 8 adet → 400 1. kalem (Masa Cari F): en çok 7 Adet iade edilebilir (faturada 10, önce iade edilen 3).
+İADE yasayan satırından 7 adet → 200 IAD2026000000002
+  sonra {"borc":0,"gecikmis":0,"stok":["id","kind","code","name","unit","category","minQty","unitPrice","salePrice","vatRate","note","createdBy","createdAt","updatedAt","actorName","fields","qtyIn","qtyOut","qty","value","state","negative","low","moves","inAmount","outAmount","canManage","canMove"],"fatura":{"kalan":0,"iadeEdilebilir":[0],"iadeler":["IAD2026000000002"]}}
+  liste []
+İADE arsiv satırından 1 adet → 400 1. kalem (Masa Cari F): en çok 0 Adet iade edilebilir (faturada 10, önce iade edilen 10).
+İADE yasayan satırından 1 adet → 400 1. kalem (Masa Cari F): en çok 0 Adet iade edilebilir (faturada 10, önce iade edilen 10).
+  iadeler dururken asıl faturayı iptal 409 Bu faturanın 1 iade faturası var; önce iade faturalarını iptal edin.
+  oturumda Mutabakat 200 true []
+(Use `node --trace-warnings ...` to show where the warning was created)
+(Use `node --trace-warnings ...` to show where the warning was created)
+(Use `node --trace-warnings ...` to show where the warning was created)
+Bitir done 
+Yenile'den sonra canlı {"borc":0,"gecikmis":0,"stok":["id","kind","code","name","unit","category","minQty","unitPrice","salePrice","vatRate","note","createdBy","createdAt","updatedAt","actorName","fields","qtyIn","qtyOut","qty","value","state","negative","low","moves","inAmount","outAmount","canManage","canMove"],"fatura":404} []
+Mutabakat true
+=== yasayan
+(Use `node --trace-warnings ...` to show where the warning was created)
+(Use `node --trace-warnings ...` to show where the warning was created)
+devirden sonra canlı {"borc":1000,"gecikmis":0,"stok":["id","kind","code","name","unit","category","minQty","unitPrice","salePrice","vatRate","note","createdBy","createdAt","updatedAt","actorName","fields","qtyIn","qtyOut","qty","value","state","negative","low","moves","inAmount","outAmount","canManage","canMove"],"fatura":404} liste [{"id":"arsiv:2026:inv","no":"FIS2026000000001","grup":"2026 (Devredilmiş Yıl)","kalanAdet":[10]}]
+(Use `node --trace-warnings ...` to show where the warning was created)
+OTURUM başta {"borc":1000,"gecikmis":0,"stok":["id","kind","code","name","unit","category","minQty","unitPrice","salePrice","vatRate","note","createdBy","createdAt","updatedAt","actorName","fields","qtyIn","qtyOut","qty","value","state","negative","low","moves","inAmount","outAmount","canManage","canMove"],"fatura":{"kalan":1000,"iadeEdilebilir":[10],"iadeler":[]}}
+  iade listesi [{"id":"invoice-c31414","no":"FIS2026000000001","grup":"","kalanAdet":[10]},{"id":"arsiv:2026:inv","no":"FIS2026000000001","grup":"2026 (Devredilmiş Yıl)","kalanAdet":[10]}]
+  fatura listesi [["invoice-c3141495-b2e5-4e","FIS2026000000001",1000]]
+İADE yasayan satırından 3 adet → 200 IAD2026000000001
+  sonra {"borc":700,"gecikmis":0,"stok":["id","kind","code","name","unit","category","minQty","unitPrice","salePrice","vatRate","note","createdBy","createdAt","updatedAt","actorName","fields","qtyIn","qtyOut","qty","value","state","negative","low","moves","inAmount","outAmount","canManage","canMove"],"fatura":{"kalan":700,"iadeEdilebilir":[7],"iadeler":["IAD2026000000001"]}}
+  liste [{"id":"invoice-c31414","no":"FIS2026000000001","grup":"","kalanAdet":[7]},{"id":"arsiv:2026:inv","no":"FIS2026000000001","grup":"2026 (Devredilmiş Yıl)","kalanAdet":[7]}]
+  iade belgesi bağ: {"originalId":"invoice-c3141495-b2e5-4e2b-8162-7c3edc14cb12","origNo":"FIS2026000000001"}
+İADE yasayan satırından 8 adet → 400 1. kalem (Masa Cari F): en çok 7 Adet iade edilebilir (faturada 10, önce iade edilen 3).
+İADE arsiv satırından 8 adet → 400 1. kalem (Masa Cari F): en çok 7 Adet iade edilebilir (faturada 10, önce iade edilen 3).
+İADE arsiv satırından 7 adet → 200 IAD2026000000002
+  sonra {"borc":0,"gecikmis":0,"stok":["id","kind","code","name","unit","category","minQty","unitPrice","salePrice","vatRate","note","createdBy","createdAt","updatedAt","actorName","fields","qtyIn","qtyOut","qty","value","state","negative","low","moves","inAmount","outAmount","canManage","canMove"],"fatura":{"kalan":0,"iadeEdilebilir":[0],"iadeler":["IAD2026000000001"]}}
+  liste []
+İADE yasayan satırından 1 adet → 400 1. kalem (Masa Cari F): en çok 0 Adet iade edilebilir (faturada 10, önce iade edilen 10).
+İADE arsiv satırından 1 adet → 400 1. kalem (Masa Cari F): en çok 0 Adet iade edilebilir (faturada 10, önce iade edilen 10).
+  iadeler dururken asıl faturayı iptal 409 Bu faturanın 1 iade faturası var; önce iade faturalarını iptal edin.
+  oturumda Mutabakat 200 true []
+(Use `node --trace-warnings ...` to show where the warning was created)
+(Use `node --trace-warnings ...` to show where the warning was created)
+(Use `node --trace-warnings ...` to show where the warning was created)
+Bitir done 
+Yenile'den sonra canlı {"borc":0,"gecikmis":0,"stok":["id","kind","code","name","unit","category","minQty","unitPrice","salePrice","vatRate","note","createdBy","createdAt","updatedAt","actorName","fields","qtyIn","qtyOut","qty","value","state","negative","low","moves","inAmount","outAmount","canManage","canMove"],"fatura":404} []
+Mutabakat true

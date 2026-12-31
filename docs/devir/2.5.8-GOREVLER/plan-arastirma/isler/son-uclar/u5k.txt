@@ -1,0 +1,48 @@
+  silindi 1 {"b":-400,"g":0,"k":["300/öd300/kal0/closed","100/öd100/kal0/closed"]}
+  silindi 2 {"b":-700,"g":0,"k":["300/öd300/kal0/closed","100/öd100/kal0/closed"]}
+  geri 1 {"b":100,"g":0,"k":["800/öd400/kal100/active","100/öd100/kal0/active"]}
+  geri 2 {"b":400,"g":200,"k":["800/öd300/kal200/active","100/öd100/kal0/active"]}
+0 {"t1":800,"t2":300,"n1":1,"n2":1,"alis":300,"yer":1,"od1":300,"od2":100,"sira":0,"kism":false,"v1":0,"v2":0,"i1":52,"i2":11} 
+   önce {"b":400,"g":0,"k":["800/öd300/kal200/active","300/öd100/kal200/active"]} 
+   sonra {"b":400,"g":200,"k":["800/öd300/kal200/active","100/öd100/kal0/active"]} <<< AYRI
+  silindi 1 {"b":-400,"g":0,"k":["300/öd300/kal0/closed","100/öd100/kal0/closed"]}
+  silindi 2 {"b":-700,"g":0,"k":["300/öd300/kal0/closed","100/öd100/kal0/closed"]}
+  geri 1 {"b":100,"g":0,"k":["800/öd400/kal100/active","100/öd100/kal0/active"]}
+  geri 2 {"b":400,"g":200,"k":["800/öd300/kal200/active","100/öd100/kal0/active"]}
+   ÇARE ters sırayla sil + geri yükle {"b":400,"g":200,"k":["800/öd300/kal200/active","100/öd100/kal0/active"]}
+1 {"t1":800,"t2":300,"n1":1,"n2":1,"alis":300,"yer":1,"od1":300,"od2":100,"sira":0,"kism":false,"v1":190,"v2":0,"i1":52,"i2":11,"care":1} 
+   önce {"b":400,"g":0,"k":["800/öd300/kal200/active","300/öd100/kal200/active"]} 
+   sonra {"b":400,"g":200,"k":["800/öd300/kal200/active","100/öd100/kal0/active"]} <<< AYRI
+  silindi 1 {"b":-400,"g":0,"k":["300/öd300/kal0/closed","100/öd100/kal0/closed"]}
+  silindi 2 {"b":-700,"g":0,"k":["300/öd300/kal0/closed","100/öd100/kal0/closed"]}
+  geri 2 {"b":-400,"g":0,"k":["300/öd300/kal0/closed","100/öd100/kal0/closed"]}
+  geri 1 {"b":400,"g":0,"k":["800/öd300/kal200/active","300/öd100/kal200/active"]}
+2 {"t1":800,"t2":300,"n1":1,"n2":1,"alis":300,"yer":1,"od1":300,"od2":100,"sira":2,"kism":false,"v1":190,"v2":0,"i1":52,"i2":11} 
+   önce {"b":400,"g":0,"k":["800/öd300/kal200/active","300/öd100/kal200/active"]} 
+   sonra {"b":400,"g":0,"k":["800/öd300/kal200/active","300/öd100/kal200/active"]} aynı
+  silindi 1 {"b":-400,"g":0,"k":["300/öd300/kal0/closed","100/öd100/kal0/closed"]}
+  geri 1 {"b":400,"g":0,"k":["800/öd300/kal200/active","300/öd100/kal200/active"]}
+3 {"t1":800,"t2":300,"n1":1,"n2":1,"alis":300,"yer":1,"od1":300,"od2":100,"sira":0,"kism":false,"v1":190,"v2":0,"i1":52,"i2":11,"yalniz":1} 
+   önce {"b":400,"g":0,"k":["800/öd300/kal200/active","300/öd100/kal200/active"]} 
+   sonra {"b":400,"g":0,"k":["800/öd300/kal200/active","300/öd100/kal200/active"]} aynı
+  silindi 2 {"b":100,"g":0,"k":["800/öd400/kal100/active","100/öd100/kal0/closed"]}
+  geri 2 {"b":400,"g":0,"k":["800/öd300/kal200/active","300/öd100/kal200/active"]}
+4 {"t1":800,"t2":300,"n1":1,"n2":1,"alis":300,"yer":1,"od1":300,"od2":100,"sira":1,"kism":false,"v1":190,"v2":0,"i1":52,"i2":11,"yalniz":1} 
+   önce {"b":400,"g":0,"k":["800/öd300/kal200/active","300/öd100/kal200/active"]} 
+   sonra {"b":400,"g":0,"k":["800/öd300/kal200/active","300/öd100/kal200/active"]} aynı
+  silindi 1 {"b":-100,"g":0,"k":["300/öd300/kal0/closed","300/öd300/kal0/active"]}
+  silindi 2 {"b":-400,"g":0,"k":["300/öd300/kal0/closed","100/öd100/kal0/closed"]}
+  geri 1 {"b":400,"g":0,"k":["800/öd400/kal400/active","100/öd100/kal0/closed"]}
+  geri 2 {"b":700,"g":0,"k":["800/öd300/kal500/active","300/öd100/kal200/active"]}
+5 {"t1":800,"t2":300,"n1":1,"n2":1,"alis":0.0001,"yer":3,"od1":300,"od2":100,"sira":0,"kism":false,"v1":190,"v2":0,"i1":52,"i2":11} 
+   önce {"b":700,"g":0,"k":["800/öd300/kal500/active","300/öd100/kal200/active"]} 
+   sonra {"b":700,"g":0,"k":["800/öd300/kal500/active","300/öd100/kal200/active"]} aynı
+  silindi 2 {"b":50,"g":0,"k":["150/öd0/kal50/active","150/öd50/kal0/active"]}
+  silindi 1 {"b":-250,"g":0,"k":["0/öd0/kal0/closed","50/öd50/kal0/closed"]}
+  geri 2 {"b":50,"g":50,"k":["50/öd0/kal50/closed","200/öd50/kal50/closed"]}
+  geri 1 {"b":350,"g":0,"k":["200/öd0/kal200/active","300/öd50/kal150/active"]}
+   ÇARE ters sırayla sil + geri yükle {"b":350,"g":0,"k":["200/öd0/kal200/active","300/öd50/kal150/active"]}
+6 {"t1":300,"t2":300,"n1":1,"n2":1,"alis":200,"yer":2,"od1":0,"od2":50,"sira":1,"kism":true,"v1":190,"v2":0,"i1":52,"i2":20,"care":1} 
+   önce {"b":350,"g":100,"k":["300/öd0/kal300/active","300/öd50/kal250/active"]} 
+   sonra {"b":350,"g":0,"k":["200/öd0/kal200/active","300/öd50/kal150/active"]} <<< AYRI
+TOPLAM tohum 0 {"olculen":7,"gecikmiş+kart":3}

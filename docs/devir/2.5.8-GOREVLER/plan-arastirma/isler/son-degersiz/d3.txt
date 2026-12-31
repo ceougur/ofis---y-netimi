@@ -1,0 +1,98 @@
+== v2.5.5 → guncel B1
+   14.01 faturaya 800: 200  
+   faturasız 300: 200  
+   Değersiz 200 (2027-01-21): 409 doubtful-closed Bu şüpheli alacak kaydına 21.01.2027 tarihiyle değersiz alacak yazılamaz; yazılabilecek tutar kalmadı (tamamı tahsil edilmiş). 01.01.2027 tarihiyle en çok 200,00 TL yazılabilir.
+   bakiye 1000 şüpheli 0 120 1000 128 0 659 0 [500/kalan 0/değ 0/open] mutabakat ok
+   2.5.7'de açıldı: bakiye 1000 şüpheli 0 120 1000 128 0 659 0 [500/kalan 0/değ 0/open] mutabakat ok
+   büyüten? faturasız 50 (2027-01-20): 200  
+     bakiye 950 şüpheli 0 120 950 128 0 659 0 [500/kalan 0/değ 0/open] mutabakat ok
+   büyüten? faturasız 100 (2027-01-21): 200  
+     bakiye 850 şüpheli 0 120 850 128 0 659 0 [500/kalan 0/değ 0/open] mutabakat ok
+   büyüten? faturasız 100 (2027-01-26): 200  
+     bakiye 750 şüpheli 0 120 750 128 0 659 0 [500/kalan 0/değ 0/open] mutabakat ok
+== v2.5.5 → guncel Y2
+   14.01 faturaya 800: 200  
+   Değersiz 100 (2027-01-16): 200  
+   Değersiz 100 (2027-01-22): 200  
+   ilk Değersiz sil: 200  
+   bakiye 200 şüpheli 200 120 0 128 200 659 100 [500/kalan 200/değ 100/open] mutabakat ok
+   2.5.7'de açıldı: bakiye 200 şüpheli 200 120 0 128 200 659 100 [500/kalan 200/değ 100/open] mutabakat ok
+   büyüten? faturasız 50 (2027-01-20): 200  
+     bakiye 150 şüpheli 150 120 0 128 150 659 100 [500/kalan 150/değ 100/open] mutabakat ok
+   büyüten? faturasız 100 (2027-01-21): 200  
+     bakiye 50 şüpheli 50 120 0 128 50 659 100 [500/kalan 50/değ 100/open] mutabakat ok
+   büyüten? faturasız 100 (2027-01-26): 200  
+     bakiye -50 şüpheli 0 120 -50 128 0 659 100 [500/kalan 0/değ 100/open] mutabakat ok
+== v2.5.6 → guncel B1
+   14.01 faturaya 800: 200  
+   faturasız 300: 200  
+   Değersiz 200 (2027-01-21): 409 doubtful-closed Bu şüpheli alacak kaydına 21.01.2027 tarihiyle değersiz alacak yazılamaz; yazılabilecek tutar kalmadı (tamamı tahsil edilmiş). 01.01.2027 tarihiyle en çok 200,00 TL yazılabilir.
+   bakiye 1000 şüpheli 0 120 1000 128 0 659 0 [500/kalan 0/değ 0/open] mutabakat ok
+   2.5.7'de açıldı: bakiye 1000 şüpheli 0 120 1000 128 0 659 0 [500/kalan 0/değ 0/open] mutabakat ok
+   büyüten? faturasız 50 (2027-01-20): 200  
+     bakiye 950 şüpheli 0 120 950 128 0 659 0 [500/kalan 0/değ 0/open] mutabakat ok
+   büyüten? faturasız 100 (2027-01-21): 200  
+     bakiye 850 şüpheli 0 120 850 128 0 659 0 [500/kalan 0/değ 0/open] mutabakat ok
+   büyüten? faturasız 100 (2027-01-26): 200  
+     bakiye 750 şüpheli 0 120 750 128 0 659 0 [500/kalan 0/değ 0/open] mutabakat ok
+== v2.5.6 → guncel Y2
+   14.01 faturaya 800: 200  
+   Değersiz 100 (2027-01-16): 200  
+   Değersiz 100 (2027-01-22): 200  
+   ilk Değersiz sil: 200  
+   bakiye 200 şüpheli 200 120 0 128 200 659 100 [500/kalan 200/değ 100/open] mutabakat ok
+   2.5.7'de açıldı: bakiye 200 şüpheli 200 120 0 128 200 659 100 [500/kalan 200/değ 100/open] mutabakat ok
+   büyüten? faturasız 50 (2027-01-20): 200  
+     bakiye 150 şüpheli 150 120 0 128 150 659 100 [500/kalan 150/değ 100/open] mutabakat ok
+   büyüten? faturasız 100 (2027-01-21): 200  
+     bakiye 50 şüpheli 50 120 0 128 50 659 100 [500/kalan 50/değ 100/open] mutabakat ok
+   büyüten? faturasız 100 (2027-01-26): 200  
+     bakiye -50 şüpheli 0 120 -50 128 0 659 100 [500/kalan 0/değ 100/open] mutabakat ok
+== guncel → guncel B1
+   14.01 faturaya 800: 200  
+   faturasız 300: 200  
+   Değersiz 200 (2027-01-21): 409 doubtful-closed Bu şüpheli alacak kaydına 21.01.2027 tarihiyle değersiz alacak yazılamaz; yazılabilecek tutar kalmadı (tamamı tahsil edilmiş). 01.01.2027 tarihiyle en çok 200,00 TL yazılabilir.
+   bakiye 1000 şüpheli 0 120 1000 128 0 659 0 [500/kalan 0/değ 0/open] mutabakat ok
+   büyüten? faturasız 50 (2027-01-20): 200  
+     bakiye 950 şüpheli 0 120 950 128 0 659 0 [500/kalan 0/değ 0/open] mutabakat ok
+   büyüten? faturasız 100 (2027-01-21): 200  
+     bakiye 850 şüpheli 0 120 850 128 0 659 0 [500/kalan 0/değ 0/open] mutabakat ok
+   büyüten? faturasız 100 (2027-01-26): 200  
+     bakiye 750 şüpheli 0 120 750 128 0 659 0 [500/kalan 0/değ 0/open] mutabakat ok
+== guncel → guncel Y2
+   14.01 faturaya 800: 200  
+   Değersiz 100 (2027-01-16): 200  
+   Değersiz 100 (2027-01-22): 200  
+   ilk Değersiz sil: 200  
+   bakiye 200 şüpheli 200 120 0 128 200 659 100 [500/kalan 200/değ 100/open] mutabakat ok
+   büyüten? faturasız 50 (2027-01-20): 200  
+     bakiye 150 şüpheli 150 120 0 128 150 659 100 [500/kalan 150/değ 100/open] mutabakat ok
+   büyüten? faturasız 100 (2027-01-21): 200  
+     bakiye 50 şüpheli 50 120 0 128 50 659 100 [500/kalan 50/değ 100/open] mutabakat ok
+   büyüten? faturasız 100 (2027-01-26): 200  
+     bakiye -50 şüpheli 0 120 -50 128 0 659 100 [500/kalan 0/değ 100/open] mutabakat ok
+== v2.5.4 → guncel B1
+   14.01 faturaya 800: 200  
+   faturasız 300: 200  
+   Değersiz 200 (2027-01-21): 200  
+   bakiye 800 şüpheli 0 120 800 128 0 659 200 [500/kalan 0/değ 200/open] mutabakat ok
+   2.5.7'de açıldı: bakiye 800 şüpheli 0 120 800 128 0 659 200 [500/kalan 0/değ 200/open] mutabakat doubtful:records 1 Davalık: 21.01.2027 tarihli 200,00 TL Değersiz Alacak satırı, o gün kayıtta kalan şüpheli tutarı (0,00 TL) aşıyor. Ne yapmalı: önce bu satırı silin (cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi). Bir faturaya kalanından fazla tahsilat yazılmışsa ikiye bölün: faturanın kalanı kadarını faturaya, artanını fatura seçmeden girin. Şüpheli tutar kalırsa Değersiz Alacak'ı yeniden yaz
+   büyüten? faturasız 50 (2027-01-20): 200  
+     bakiye 750 şüpheli 0 120 750 128 0 659 200 [500/kalan 0/değ 200/open] mutabakat doubtful:records 1 Davalık: 21.01.2027 tarihli 200,00 TL Değersiz Alacak satırı, o gün kayıtta kalan şüpheli tutarı (0,00 TL) aşıyor. Ne yapmalı: önce bu satırı silin (cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi). Bir faturaya kalanından fazla tahsilat yazılmışsa ikiye bölün: faturanın kalanı kadarını faturaya, artanını fatura seçmeden girin. Şüpheli tutar kalırsa Değersiz Alacak'ı yeniden yaz
+   büyüten? faturasız 100 (2027-01-21): 200  
+     bakiye 650 şüpheli 0 120 650 128 0 659 200 [500/kalan 0/değ 200/open] mutabakat doubtful:records 1 Davalık: 21.01.2027 tarihli 200,00 TL Değersiz Alacak satırı, o gün kayıtta kalan şüpheli tutarı (0,00 TL) aşıyor. Ne yapmalı: önce bu satırı silin (cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi). Bir faturaya kalanından fazla tahsilat yazılmışsa ikiye bölün: faturanın kalanı kadarını faturaya, artanını fatura seçmeden girin. Şüpheli tutar kalırsa Değersiz Alacak'ı yeniden yaz
+   büyüten? faturasız 100 (2027-01-26): 200  
+     bakiye 550 şüpheli 0 120 550 128 0 659 200 [500/kalan 0/değ 200/open] mutabakat doubtful:records 1 Davalık: 21.01.2027 tarihli 200,00 TL Değersiz Alacak satırı, o gün kayıtta kalan şüpheli tutarı (0,00 TL) aşıyor. Ne yapmalı: önce bu satırı silin (cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi). Bir faturaya kalanından fazla tahsilat yazılmışsa ikiye bölün: faturanın kalanı kadarını faturaya, artanını fatura seçmeden girin. Şüpheli tutar kalırsa Değersiz Alacak'ı yeniden yaz
+== v2.5.4 → guncel Y2
+   14.01 faturaya 800: 200  
+   Değersiz 100 (2027-01-16): 200  
+   Değersiz 100 (2027-01-22): 409 ledger-integrity Bu kayıt carinin borcunu açık şüpheli tutarın altına düşürür (borç 100,00 TL, açık şüpheli 300,00 TL); kaydı şüpheliye alma tarihinden sonraya girin ya da önce şüpheli kaydını düzeltin.
+   ilk Değersiz sil: 409 ledger-integrity Bu kayıt carinin borcunu açık şüpheli tutarın altına düşürür (borç 300,00 TL, açık şüpheli 500,00 TL); kaydı şüpheliye alma tarihinden sonraya girin ya da önce şüpheli kaydını düzeltin.
+   bakiye 200 şüpheli 200 120 -200 128 400 659 100 [500/kalan 400/değ 100/open] mutabakat doubtful:balance 1 ["Davalık: 120 = -200.00 (açık şüpheli 400.00; geriye tarihli tahsilat/alacak kaydın tarihinden önce)"]
+   2.5.7'de açıldı: bakiye 200 şüpheli 200 120 0 128 200 659 100 [500/kalan 200/değ 100/open] mutabakat ok
+   büyüten? faturasız 50 (2027-01-20): 200  
+     bakiye 150 şüpheli 150 120 0 128 150 659 100 [500/kalan 150/değ 100/open] mutabakat ok
+   büyüten? faturasız 100 (2027-01-21): 200  
+     bakiye 50 şüpheli 50 120 0 128 50 659 100 [500/kalan 50/değ 100/open] mutabakat ok
+   büyüten? faturasız 100 (2027-01-26): 200  
+     bakiye -50 şüpheli 0 120 -50 128 0 659 100 [500/kalan 0/değ 100/open] mutabakat ok

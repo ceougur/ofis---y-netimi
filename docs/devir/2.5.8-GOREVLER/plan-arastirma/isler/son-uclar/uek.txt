@@ -1,0 +1,7 @@
+iptalden önce | 31.10 mizan 100=3600 600=-3000 391=-600 | Satış Faturaları Ekim 2 ["TOPLAM","","","","","","","3.000,00 TL","600,00 TL","0,00 TL","0,00 TL","3.600,00 TL","3.600,00 TL","0,00 TL",""] | Gelir Tablosu Ekim 3.000,00 TL Kasım undefined yıl 3.000,00 TL | Ekim sonu kasa ["Dönem Sonu Kasa","3.600,00 TL"] | aylık kasa [["Ekim 2026","2","0,00 TL","3.600,00 TL","0,00 TL","3.600,00 TL","3.600,00 TL"],["Kasım 2026","0","3.600,00 TL","0,00 TL","0,00 TL","0,00 TL","3.600,00 TL"]] | cari satış Ekim [["Ahmet Yılmaz","2","3.000,00 TL","0,00 TL","3.000,00 TL","0,00 TL","0,00 TL","0,00 TL"]]
+    KDV Ekim ["Ekim 2026 · Satış · 600"]
+03.11'de iptal | 31.10 mizan 100=2400 120=1200 600=-3000 391=-600 | Satış Faturaları Ekim 1 ["TOPLAM","","","","","","","2.000,00 TL","400,00 TL","0,00 TL","0,00 TL","2.400,00 TL","2.400,00 TL","0,00 TL",""] | Gelir Tablosu Ekim 3.000,00 TL Kasım -1.000,00 TL yıl 2.000,00 TL | Ekim sonu kasa ["Dönem Sonu Kasa","2.400,00 TL"] | aylık kasa [["Ekim 2026","1","0,00 TL","2.400,00 TL","0,00 TL","2.400,00 TL","2.400,00 TL"],["Kasım 2026","0","2.400,00 TL","0,00 TL","0,00 TL","0,00 TL","2.400,00 TL"]] | cari satış Ekim [["Ahmet Yılmaz","1","2.000,00 TL","0,00 TL","2.000,00 TL","0,00 TL","0,00 TL","0,00 TL"]]
+    KDV Ekim ["Ekim 2026 · Satış · 600"]
+U3 Aralık da mahsup 120=15600 600=-13000 391=1000 360=-3600
+  yalnız Kasım'ı geri al 409 Önce sonraki ayın (Aralık 2026) mahsubunu geri alın; devreden KDV o mahsupta kullanıldı.
+  ÇARE ikisi geri + yeniden 120=15600 600=-13000 360=-2600

@@ -1,0 +1,45 @@
+artis Yenile'den önce 191 0 190 0 391 0 360 -1880
+   Bilanço anahtarları date,year,bookType,bilgiAmacli,entryCount,aktif,pasif,hesaplanmis,toplamlar,fark,accounts,smm,kesinDegil,footnotes,warnings 
+   Kesin Değil: [{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}]
+   KDV Özeti id,group,title,subtitle,headers,types,rows,total,footer,footers,summary,tabs,query [["Ocak 2027","Satış","%20","1","15.000,00 TL","3.000,00 TL","0,00 TL"]] 
+   özet [["Hesaplanan KDV (391) (İadeler Düşülmüş)","3.000,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","0,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","1.120,00 TL"],["Ödenecek KDV","1.880,00 TL"],["Sonraki Döneme Devreden KDV","0,00 TL"],["KDV Mahsup Fişi","Ocak 2027"]] 
+   not ""
+artis Bitir done 
+artis Yenile'den sonra 191 0 190 320 391 0 360 -1880
+   Bilanço anahtarları date,year,bookType,bilgiAmacli,entryCount,aktif,pasif,hesaplanmis,toplamlar,fark,accounts,smm,kesinDegil,footnotes,warnings 
+   Kesin Değil: [{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}]
+   KDV Özeti id,group,title,subtitle,headers,types,rows,total,footer,footers,summary,tabs,query [["Ocak 2027","Satış","%20","1","15.000,00 TL","3.000,00 TL","0,00 TL"]] 
+   özet [["Hesaplanan KDV (391) (İadeler Düşülmüş)","3.000,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","0,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","1.440,00 TL"],["Ödenecek KDV","1.560,00 TL"],["Sonraki Döneme Devreden KDV","0,00 TL"],["KDV Mahsup Fişi","Ocak 2027"],["Zincirle Uyuşmayan Mahsup Fişi","Ocak 2027 fişi 1.120,00 TL devredenle kesilmiş, sırayla mahsupta 1.440,00 TL olmalıydı (raporda sırayla mahsup sayıları; bu ayın ve sonraki mahsupları geri alıp ayları sırayla mahsup edin)"]] 
+   not ""
+   vat-offset kimlikleri []
+   mahsup listesi satırı {"id":"vat-82d43ff9-a1d6-4070-8e18-0b10b74e1d91","month":"2027-01","date":"2027-01-31","outMinor":300000,"inMinor":0,"carryInMinor":112000,"carryOutMinor":0,"payableMinor":188000,"status":"active","createdAt":"2027-02-03T10:00:00.006Z","reversedAt":null,"label":"Ocak 2027","lines":[{"account":"391","name":"Hesaplanan KDV","debitMinor":300000,"creditMinor":0},{"account":"190","name":"Devreden KDV","debitMinor":0,"creditMinor":112000},{"account":"360","name":"Ödenecek Vergi ve Fonlar","debitMinor"
+   ÇARE geri al 200
+artis çareden sonra 191 0 190 0 391 0 360 -1560
+   Bilanço anahtarları date,year,bookType,bilgiAmacli,entryCount,aktif,pasif,hesaplanmis,toplamlar,fark,accounts,smm,kesinDegil,footnotes,warnings 
+   Kesin Değil: [{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}]
+   KDV Özeti id,group,title,subtitle,headers,types,rows,total,footer,footers,summary,tabs,query [["Ocak 2027","Satış","%20","1","15.000,00 TL","3.000,00 TL","0,00 TL"]] 
+   özet [["Hesaplanan KDV (391) (İadeler Düşülmüş)","3.000,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","0,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","1.440,00 TL"],["Ödenecek KDV","1.560,00 TL"],["Sonraki Döneme Devreden KDV","0,00 TL"],["KDV Mahsup Fişi","Ocak 2027"]] 
+   not ""
+azalis Yenile'den önce 191 0 190 0 391 0 360 -1880
+   Bilanço anahtarları date,year,bookType,bilgiAmacli,entryCount,aktif,pasif,hesaplanmis,toplamlar,fark,accounts,smm,kesinDegil,footnotes,warnings 
+   Kesin Değil: [{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}]
+   KDV Özeti id,group,title,subtitle,headers,types,rows,total,footer,footers,summary,tabs,query [["Ocak 2027","Satış","%20","1","15.000,00 TL","3.000,00 TL","0,00 TL"]] 
+   özet [["Hesaplanan KDV (391) (İadeler Düşülmüş)","3.000,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","0,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","1.120,00 TL"],["Ödenecek KDV","1.880,00 TL"],["Sonraki Döneme Devreden KDV","0,00 TL"],["KDV Mahsup Fişi","Ocak 2027"]] 
+   not ""
+azalis Bitir done 
+azalis Yenile'den sonra 191 0 190 -320 391 0 360 -1880
+   Bilanço anahtarları date,year,bookType,bilgiAmacli,entryCount,aktif,pasif,hesaplanmis,toplamlar,fark,accounts,smm,kesinDegil,footnotes,warnings 
+   Kesin Değil: [{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}]
+   KDV Özeti id,group,title,subtitle,headers,types,rows,total,footer,footers,summary,tabs,query [["Ocak 2027","Satış","%20","1","15.000,00 TL","3.000,00 TL","0,00 TL"]] 
+   özet [["Hesaplanan KDV (391) (İadeler Düşülmüş)","3.000,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","0,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","800,00 TL"],["Ödenecek KDV","2.200,00 TL"],["Sonraki Döneme Devreden KDV","0,00 TL"],["KDV Mahsup Fişi","Ocak 2027"],["Zincirle Uyuşmayan Mahsup Fişi","Ocak 2027 fişi 1.120,00 TL devredenle kesilmiş, sırayla mahsupta 800,00 TL olmalıydı (raporda sırayla mahsup sayıları; bu ayın ve sonraki mahsupları geri alıp ayları sırayla mahsup edin)"]] 
+   not ""
+   vat-offset kimlikleri []
+   mahsup listesi satırı {"id":"vat-708b5b80-5843-46be-8ddf-b468c2e5bd2e","month":"2027-01","date":"2027-01-31","outMinor":300000,"inMinor":0,"carryInMinor":112000,"carryOutMinor":0,"payableMinor":188000,"status":"active","createdAt":"2027-02-03T10:00:00.003Z","reversedAt":null,"label":"Ocak 2027","lines":[{"account":"391","name":"Hesaplanan KDV","debitMinor":300000,"creditMinor":0},{"account":"190","name":"Devreden KDV","debitMinor":0,"creditMinor":112000},{"account":"360","name":"Ödenecek Vergi ve Fonlar","debitMinor"
+   ÇARE geri al 200
+azalis çareden sonra 191 0 190 0 391 0 360 -2200
+   Bilanço anahtarları date,year,bookType,bilgiAmacli,entryCount,aktif,pasif,hesaplanmis,toplamlar,fark,accounts,smm,kesinDegil,footnotes,warnings 
+   Kesin Değil: [{"kod":"bilgi-amacli","baslik":"Bilgi Amaçlı","aciklama":"Defter Türü Bilanço Esası değil; tablo resmî biçim yerine bilgi amaçlıdır."}]
+   KDV Özeti id,group,title,subtitle,headers,types,rows,total,footer,footers,summary,tabs,query [["Ocak 2027","Satış","%20","1","15.000,00 TL","3.000,00 TL","0,00 TL"]] 
+   özet [["Hesaplanan KDV (391) (İadeler Düşülmüş)","3.000,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","0,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","800,00 TL"],["Ödenecek KDV","2.200,00 TL"],["Sonraki Döneme Devreden KDV","0,00 TL"],["KDV Mahsup Fişi","Ocak 2027"]] 
+   not ""
+çıkış 0

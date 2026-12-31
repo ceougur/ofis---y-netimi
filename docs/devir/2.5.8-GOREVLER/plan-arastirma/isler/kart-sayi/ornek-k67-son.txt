@@ -1,0 +1,21 @@
+
+### 67
+## 67
+  2026-09-09 borc  330  → bakiye 330 gecikmiş 0
+  2026-09-14 borc  830  → bakiye 1160 gecikmiş 0
+  2026-09-17 in  420  → bakiye 740 gecikmiş 0
+  2026-09-20 bkart  0  → bakiye 740 gecikmiş 0
+        44000/0/0/0/0/44000/0 active [2026-10-30:80→80]
+  2026-09-28 alacak  160  → bakiye 580 gecikmiş 0
+        44000/0/0/8000/0/36000/0 active [2026-10-30:80→0]
+  2026-10-06 borcsil    → bakiye 250 gecikmiş 0
+        44000/3000/0/16000/0/25000/0 active [2026-10-30:80→0]
+  2026-10-08 fatura  800  → bakiye 1050 gecikmiş 0
+        44000/3000/0/16000/0/25000/0 active [2026-10-30:80→0]
+  2026-10-14 borcsil    → bakiye 220 gecikmiş 220
+        3000/0/0/0/0/3000/0 active []
+  2026-10-26 in  20  → bakiye 200 gecikmiş 200
+        3000/0/0/0/0/3000/0 active []
+  2026-10-28 alacak  580  → bakiye -380 gecikmiş 0  !! kartların Kalan'ı 30 > bakiye -380
+        3000/0/0/0/0/3000/0 active []
+{}

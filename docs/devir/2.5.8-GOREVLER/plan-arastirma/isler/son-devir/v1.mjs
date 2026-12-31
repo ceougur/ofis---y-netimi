@@ -1,0 +1,33 @@
+// V1: Devri Yenile oturumunda aynı fatura iki satır; İKİNCİ (arsiv:2026) satırdan yapılan ilk iade. node v1.mjs <ağaç> <mod: yasayan|arsiv>
+process.env.HUKUK_LICENSE_URL="http://127.0.0.1:9";
+const [agac,mod]=process.argv.slice(2);const R=agac+"/test/fixtures/";
+const X=await import(R+"ikiz-255-ortak.mjs");const {elle,kos,g,sorgu}=X;
+const {yenileBaslat,bitir}=await import(R+"d4c2-yenile-ortak.mjs");const {islemler,kurus}=await import(R+"para-254-ortak.mjs");const {at}=await import(R+"devir-d4b2-ortak.mjs");
+const {existsSync,readdirSync}=await import("node:fs");const j=x=>JSON.stringify(x);
+const bos={cash:[],cheques:[],endorse:[],rest:"open"};
+const mal=(gun,adet)=>elle(gun,async(p,o)=>{o.u=(await p.ok("ürün",p.api.post(p.w("stock"),{name:"Masa "+o.ad,unit:"Adet",minQty:"",unitPrice:"60",openingQty:"20",openingCash:false,openingDate:"2026-11-01"}))).id;
+ const f=await p.ok("fatura",p.api.post(p.w("invoices"),{kind:"sale",accountId:o.C,issueDate:g(gun),lines:[{itemId:o.u,name:"Masa "+o.ad,qty:adet,unit:"Adet",unitPrice:100,discountRate:0,vatRate:0}],payment:{...bos,dueDate:"2027-01-20"},force:true,cashForce:true}));
+ const d=await p.ok("oku",p.api.get(p.w("invoices/"+f.id)));o.f.push({id:f.id,line:d.lines[0].id,no:d.number});});
+const durum=async(api,w,O)=>{const f=O.f[0];const c=await api.get(w("accounts/"+O.C));const s=await api.get(w("stock/"+O.u));const d=await api.get(w("invoices/"+f.id));
+ return {borc:c.data.totals.balance,gecikmis:c.data.totals.overdueDebt,stok:s.data.item?.quantity??s.data.item?.qty??s.data.quantity??Object.keys(s.data),fatura:d.status===200?{kalan:d.data.payment?.open??d.data.open??d.data.payState?.open,iadeEdilebilir:d.data.returnable?.map(x=>x.left),iadeler:(d.data.returns||[]).map(x=>x.number)}:d.status};};
+const listele=async(api,w,O)=>{const r=await api.get(w(`invoices/returnable?side=sale&account=${O.C}&q=`));return (r.data.invoices||[]).map(x=>({id:x.id.slice(0,14),no:x.number,grup:x.group||"",kalanAdet:x.lines.map(l=>l.left)}));};
+await kos({devirli:true,hucreler:{F:{adim:[mal("01.12",10)]}},okumalar:["2027-01-20"],raporlu:false,mutabakat:false,sonra:async({p,O,side,company,dosya})=>{const o=O.F;
+ console.log("devirden sonra canlı",j(await durum(side.api,p.w,o)),"liste",j(await listele(side.api,p.w,o)));
+ const job=await yenileBaslat(side.api,company);const os=u=>`${at(u,company)}&hofArchive=2026&yenile=${job.id}`;const q=islemler(side.api,company,os);
+ await q.ok("kilit",side.api.put(os("/api/admin/period-lock"),{lockedUntil:"2026-11-30",force:true}));
+ console.log("OTURUM başta",j(await durum(side.api,q.w,o)));console.log("  iade listesi",j(await listele(side.api,q.w,o)));
+ const fl=await side.api.get(q.w(`invoices?tab=all&account=${o.C}&limit=50`));console.log("  fatura listesi",j([...(fl.data.invoices||[]),...(fl.data.devirKalemleri||[])].map(x=>[x.id.slice(0,24),x.number,x.remaining??x.open])));
+ const iade=async(hangi,adet)=>{const r=await side.api.post(q.w("invoices"),{kind:"sale_return",accountId:o.C,originalId:hangi==="arsiv"?`arsiv:2026:${o.f[0].id}`:o.f[0].id,issueDate:"2026-12-20",lines:[{originLineId:o.f[0].line,itemId:o.u,name:"Masa",unit:"Adet",qty:adet,unitPrice:100,discountRate:0,vatRate:0}],payment:bos,force:true,cashForce:true});console.log(`İADE ${hangi} satırından ${adet} adet →`,r.status,r.error||r.data.error||r.data.number);return r.data.id;};
+ const sira=mod==="arsiv"?["arsiv","yasayan"]:["yasayan","arsiv"];
+ const i1=await iade(sira[0],3);console.log("  sonra",j(await durum(side.api,q.w,o)));console.log("  liste",j(await listele(side.api,q.w,o)));
+ {const {readFileSync}=await import("node:fs");const {execSync}=await import("node:child_process");}
+ const d1=(await side.api.get(q.w("invoices/"+i1))).data;console.log("  iade belgesi bağ:",j({originalId:d1.originalId,orig:d1.original&&{id:d1.original.id,no:d1.original.number,arsiv:d1.original.archived??d1.original.archiveYear},origNo:d1.originalNumber}));
+ await iade(sira[0],8);await iade(sira[1],8);await iade(sira[1],7);console.log("  sonra",j(await durum(side.api,q.w,o)));console.log("  liste",j(await listele(side.api,q.w,o)));await iade(sira[0],1);await iade(sira[1],1);
+ const ip=await side.api.post(q.w(`invoices/${o.f[0].id}/cancel`),{reason:"x",force:true,cashForce:true,stockForce:true});console.log("  iadeler dururken asıl faturayı iptal",ip.status,ip.error||ip.data.error||"");
+ const mt=await side.api.get(q.w("ledger/integrity"));console.log("  oturumda Mutabakat",mt.status,mt.data?.ok,j((mt.data?.checks||[]).filter(x=>x.ok===false)).slice(0,400));
+ await q.ok("kilit",side.api.put(os("/api/admin/period-lock"),{lockedUntil:"2026-12-31",force:true}));
+ const b=await bitir(side.api,job);console.log("Bitir",b.state,(b.nedenler||[]).filter(x=>!x.ozet).map(x=>x.kod+": "+x.neOldu).join("|").slice(0,900));
+ console.log("Yenile'den sonra canlı",j(await durum(side.api,p.w,o)),j(await listele(side.api,p.w,o)));
+ const e=await side.api.get(p.w("ledger/integrity"));console.log("Mutabakat",e.data.ok);
+}});
+process.exit(0);

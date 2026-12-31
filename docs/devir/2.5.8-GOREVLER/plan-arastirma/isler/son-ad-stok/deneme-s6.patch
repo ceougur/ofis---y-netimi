@@ -1,0 +1,35 @@
+--- a/server/lib/stock-price.mjs
++++ b/server/lib/stock-price.mjs
+@@ -295,6 +295,7 @@
+     if (last?.kind !== "document") continue;
+     // Aralık girişi, ama kartı Ocak'ta yazdı (silinmiş ya da iadeye çevrilmişken geri geldi, fiyatı sonradan yazıldı): yeni yılın her alışından önce sayılır.
+     if (localDayOf(last.at) > K) out.late[itemId] = { at: last.at, price: last.price };
++    else if (restoredAfter(store, K).some(move => move.id === last.id)) out.late[itemId] = { at: since, price: last.price };
+     else if (context.history && store.get("SELECT 1 AS found FROM stock_price_history WHERE item_id = ? AND changed_at >= ? AND ABS(new_price - ?) < 0.00005", itemId, since, last.price)) out.late[itemId] = { at: since, price: last.price };
+   }
+   return out;
+@@ -330,6 +331,12 @@
+   )) out.set(row.itemId, Number(row.oldPrice) || 0);
+   return out;
+ }
++// K gününden sonra geri yüklenmiş, K'ye kadar yazılmış girişler.
++const restoredAfter = (store, K) => all(
++  store,
++  `SELECT DISTINCT m.id, m.item_id AS itemId, m.created_at AS at, m.unit_price AS price FROM audit_events e JOIN stock_moves m ON m.id = e.entity_id
++    WHERE e.type = 'stock.move.restored' AND e.created_at >= ? AND m.kind = 'in' AND m.reason = '' AND m.unit_price > 0`, dayAfterOf(K),
++).filter(move => localDayOf(move.at) <= K);
+ /** O günkü fiyatı düşmüş bir belgeden gelen ürünler: Map(ürün → duran belgelere göre o günün fiyatı). */
+ export function correctedPricesAt(store, K, prices = historyPricesAt(store, K)) {
+   const out = new Map();
+@@ -344,6 +351,11 @@
+     const written = writtenPrice(store, itemId, context, { until: K, fallen: rows });
+     if (written && !samePrice(written.price, price)) out.set(itemId, written.price);
+   }
++  // Kesim gününden sonra Silinenler'den dönen giriş hiç silinmemiş sayılır: K'ye kadar karta son yazan oysa o günün fiyatı onundur.
++  for (const move of restoredAfter(store, K)) {
++    const written = writtenPrice(store, move.itemId, contextOf(store), { until: K, fallen: fallen.get(move.itemId) || [] });
++    if (written?.id === move.id) out.set(move.itemId, written.price);
++  }
+   if (saved.K === K) for (const [itemId, price] of Object.entries(saved.prices)) out.set(itemId, price);
+   return out;
+ }

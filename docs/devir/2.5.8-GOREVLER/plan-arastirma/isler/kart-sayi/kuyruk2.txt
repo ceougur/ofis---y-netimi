@@ -1,0 +1,69 @@
+v256 TOPLAM doğru 3 / 37
+kopya TOPLAM doğru 33 / 37
+kopyat TOPLAM doğru 21 / 37
+kopyak TOPLAM doğru 35 / 37
+kart-iki-kismen-258.test.mjs çıkış 0  tests 18  pass 18  fail 0  cancelled 0  skipped 0 
+y5 tohum 2: ölçülen 47 (atlanan 3) | Kalan toplamı ≠ bakiye 2 (ikizde 0) | Gecikmiş ≠ ikiz 1 | kart sayıları ≠ ikiz 4
+kalan düzelen 1 BOZULAN 0 []
+gec düzelen 9 BOZULAN 0 []
+kart düzelen 5 BOZULAN 0 []
+y5 tohum 12: ölçülen 48 (atlanan 2) | Kalan toplamı ≠ bakiye 0 (ikizde 0) | Gecikmiş ≠ ikiz 1 | kart sayıları ≠ ikiz 1
+kalan düzelen 0 BOZULAN 0 []
+gec düzelen 6 BOZULAN 1 ['22']
+kart düzelen 3 BOZULAN 1 ['22']
+--22 GEC KART bak 610
+  gec 290,460,460,610 ikiz 260,460,460,610
+  K 490/0/0/0/30/460 30/0/0/0/30/0 360/40/0/0/170/150
+  T 490/0/0/0/60/430 30/0/0/0/0/30 360/40/0/0/170/150
+  2:fatura 490 v165 · 3:kart 490 v165 [48:170 94:170] · 4:fatura 240 v108 · 5:kart 240 v108 [11:80 16:80] · 6:borc 360 v68 · 7:kart 360 v68 [11:100 31:110] · 12:stoksil 140 r4 · 18:in 40 r5 · 20:alis 230 r9 · 30:iade 230 r1×0.9
+bugun tohum 13: ölçülen 46 (atlanan 4) | Kalan toplamı ≠ bakiye 3 (ikizde 2) | Gecikmiş ≠ ikiz 9 | kart sayıları ≠ ikiz 8
+y5 tohum 13: ölçülen 46 (atlanan 4) | Kalan toplamı ≠ bakiye 2 (ikizde 2) | Gecikmiş ≠ ikiz 2 | kart sayıları ≠ ikiz 3
+kalan düzelen 2 BOZULAN 1 ['15']
+gec düzelen 7 BOZULAN 0 []
+kart düzelen 5 BOZULAN 0 []
+--15 KALAN KART bak 290
+  gec 0,20,20,290 ikiz 0,20,20,290
+  K 280/200/60/0/0/20 220/10/210/0/0/0 70/70/0/0/0/0
+  T 280/200/60/0/0/20 220/10/50/0/0/160 70/70/0/0/0/0
+  2:fatura 280 v156 · 3:kart 280 v156 [31:140 84:140] · 4:in 200 · 5:borc 330 v170 · 6:kart 330 v170 [33:30 57:30] · 7:fatura 380 v150 · 8:kart 380 v150 [16:70 64:80] · 11:in 80 r9 · 20:stokiade 420 r5
+--37 KART bak -200
+  gec 0,0,0,0 ikiz 0,0,0,0
+  K 290/0/0/280/10/0 30/0/30/0/0/0
+  T 290/0/0/280/10/0 0/0/0/0/0/0
+  2:fatura 320 v93 · 3:kart 320 v93 [54:60] · 4:borc 550 v83 · 5:kart 550 v83 [45:220] · 14:alis 10 r5 · 20:iade 220 r3×0.1 · 31:insil 270 r9 · 43:borcsil 320 r1 · 50:alacak 480 r3
+--38 GEC KART bak 460
+  gec 0,0,220,460 ikiz 0,0,190,460
+  K 420/200/0/0/0/220 240/0/0/0/0/240
+  T 420/200/30/0/0/190 270/0/0/0/0/270
+  2:fatura 420 v141 · 3:kart 420 v141 [] · 4:fatura 320 v160 · 5:kart 320 v160 [] · 8:stokiade 50 r1 · 16:insil 230 r3 · 27:insil 500 r1 · 28:iade 310 r7×0.1 · 34:in 200 r7
+bugun tohum 14: ölçülen 49 (atlanan 1) | Kalan toplamı ≠ bakiye 5 (ikizde 4) | Gecikmiş ≠ ikiz 14 | kart sayıları ≠ ikiz 10
+y5 tohum 14: ölçülen 50 (atlanan 0) | Kalan toplamı ≠ bakiye 4 (ikizde 4) | Gecikmiş ≠ ikiz 0 | kart sayıları ≠ ikiz 1
+kalan düzelen 1 BOZULAN 0 []
+gec düzelen 14 BOZULAN 0 []
+kart düzelen 9 BOZULAN 0 []
+--0 KALAN  bak 320
+  gec 0,110,320,320 ikiz 0,110,320,320
+  K 320/0/260/0/0/60 130/0/80/0/0/50
+  T 320/0/260/0/0/60 130/0/80/0/0/50
+  2:borc 530 v83 · 3:kart 530 v83 [53:260 108:270] · 4:borc 260 v119 · 5:kart 260 v119 [43:60 98:70] · 11:in 450 r6 · 12:in 160 r9 · 18:insil 330 r3 · 29:stokiade 470 r8 · 35:insil 50 r0
+--18 KALAN  bak 130
+  gec 30,30,130,130 ikiz 30,30,130,130
+  K 130/0/100/0/0/30 0/0/0/0/0/0
+  T 130/0/100/0/0/30 0/0/0/0/0/0
+  2:borc 230 v66 · 3:kart 230 v66 [55:180] · 4:fatura 210 v118 · 5:kart 210 v118 [43:210] · 6:stokiade 310 r8
+--27 KALAN  bak 460
+  gec 150,420,420,460 ikiz 150,420,420,460
+  K 310/0/120/0/0/190 150/0/0/0/0/150 0/0/0/0/0/0
+  T 310/0/120/0/0/190 150/0/0/0/0/150 0/0/0/0/0/0
+  2:borc 310 v190 · 3:kart 310 v190 [20:130 63:140] · 4:in 260 · 5:borc 490 v85 · 6:kart 490 v85 [] · 7:borc 120 v101 · 8:kart 120 v101 [45:120] · 18:insil 350 r8 · 30:stokiade 460 r3
+bugun tohum 15: ölçülen 48 (atlanan 2) | Kalan toplamı ≠ bakiye 5 (ikizde 0) | Gecikmiş ≠ ikiz 11 | kart sayıları ≠ ikiz 9
+y5 tohum 15: ölçülen 48 (atlanan 2) | Kalan toplamı ≠ bakiye 0 (ikizde 0) | Gecikmiş ≠ ikiz 1 | kart sayıları ≠ ikiz 0
+kalan düzelen 5 BOZULAN 0 []
+gec düzelen 10 BOZULAN 0 []
+kart düzelen 9 BOZULAN 0 []
+--37 GEC  bak 130
+  gec 130,130,130,130 ikiz 0,0,130,130
+  K 0/0/0/0/0/0 500/370/0/0/0/130
+  T 0/0/0/0/0/0 500/370/0/0/0/130
+  2:borc 560 v71 · 3:kart 560 v71 [] · 4:in 280 · 5:borc 500 v141 · 6:kart 500 v141 [39:170 62:180] · 14:in 90 r8 · 26:borcsil 240 r4
+BITTI

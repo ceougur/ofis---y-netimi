@@ -1,0 +1,32 @@
+a) tek kayıt, Değersiz yok: 6000 için pay 1000 | elle 1.000
+a) iki kayıt, Değersiz yok: 6000 için pay 583.33 | elle 1.000
+a) iki kayıt, B değersiz (kutulu): 6000 için pay 0 (Değersiz Alacak yazıldıktan sonra bir şüpheli alacak listeden çıkarıldığı için kalanın hangi faturadan geldiği ayrılamıyor; KDV payı yok.) | elle 1.000
+a) iki kayıt, A değersiz, B silinir: 5500 için pay 500 | elle 500
+a) tek oran, B değersiz: 6000 için pay 0 (Değersiz Alacak yazıldıktan sonra bir şüpheli alacak listeden çıkarıldığı için kalanın hangi faturadan geldiği ayrılamıyor; KDV payı yok.) | elle 1.000
+a) arada Borç Yaz: 6000 için pay 810.6 | elle A'dan 1.000; sıra 3.000 borcu öne alır (3.000 + A'nın 3.000'i): 500
+a) çare (B'nin Değersiz satırı silindi): A 6000 için pay 583.33
+   A yazıldı 200  B 5500 için pay 916.67 satır payları [58333]
+   B yazıldı 200  [91667]
+devir done ""
+b) devirli R1 B değersiz, A yeni yılda çıkar + al: 6000 için pay 0 (Değersiz Alacak yazıldıktan sonra bir şüpheli alacak listeden çıkarıldığı için kalanın hangi faturadan geldiği ayrılamıyor; KDV payı yok.) | elle 1.000
+b) devirli R1b kutulu: 6000 için pay 0 (Değersiz Alacak yazıldıktan sonra bir şüpheli alacak listeden çıkarıldığı için kalanın hangi faturadan geldiği ayrılamıyor; KDV payı yok.) | elle 1.000
+b) devirli R1c Değersiz yok: 6000 için pay 583.33 | elle 1.000
+b) devirli R1d A değersiz 1.000, B çıkar + al: 5500 için pay 500 | elle 500
+c) devirli K1: fatura 120.01 KDV 20 · paylar 6.67 + 6.66 + 6.67 = 20
+c) devirli K2: fatura 400 KDV 66.67 · paylar 22.22 + 22.23 + 22.22 = 66.67
+c) devirli K3: fatura 1358.03 KDV 123.46 · paylar 41.15 + 41.16 + 41.15 = 123.46
+c) devirli K4: fatura 78.55 KDV 0.78 · paylar 0.26 + 0.26 + 0.26 = 0.78
+c) devirli K5: fatura 1200 KDV 200 · paylar 66.67 + 66.66 + 66.67 = 200
+b) ikiz R1 B değersiz, A yeni yılda çıkar + al: 6000 için pay 0 (Değersiz Alacak yazıldıktan sonra bir şüpheli alacak listeden çıkarıldığı için kalanın hangi faturadan geldiği ayrılamıyor; KDV payı yok.) | elle 1.000
+b) ikiz R1b kutulu: 6000 için pay 0 (Değersiz Alacak yazıldıktan sonra bir şüpheli alacak listeden çıkarıldığı için kalanın hangi faturadan geldiği ayrılamıyor; KDV payı yok.) | elle 1.000
+b) ikiz R1c Değersiz yok: 6000 için pay 583.33 | elle 1.000
+b) ikiz R1d A değersiz 1.000, B çıkar + al: 5500 için pay 500 | elle 500
+c) ikiz K1: fatura 120.01 KDV 20 · paylar 6.67 + 6.66 + 6.67 = 20
+c) ikiz K2: fatura 400 KDV 66.67 · paylar 22.22 + 22.23 + 22.22 = 66.67
+c) ikiz K3: fatura 1358.03 KDV 123.46 · paylar 41.15 + 41.16 + 41.15 = 123.46
+c) ikiz K4: fatura 78.55 KDV 0.78 · paylar 0.26 + 0.26 + 0.26 = 0.78
+c) ikiz K5: fatura 1200 KDV 200 · paylar 66.67 + 66.66 + 66.67 = 200
+d) başkası aynı kayda kutulu 2.000 yazdı: onay yazısı 1000 · o an doğru 848.49 · kayıt 200  yanıt payı 848.49 · saklanan 848.49 · 191 1181.82
+d) başkası A'ya 1.000 tahsilat girdi: onay yazısı 1000 · o an doğru 924.24 · kayıt 200  yanıt payı 924.24 · saklanan 924.24 · 191 2106.06
+d) başkası vadesi erken 3.000 borç girdi: onay yazısı 1000 · o an doğru 500 · kayıt 200  yanıt payı 500 · saklanan 500 · 191 2606.06
+d) kimse yazmadı: onay yazısı 1000 · o an doğru 1000 · kayıt 200  yanıt payı 1000 · saklanan 1000 · 191 3606.06

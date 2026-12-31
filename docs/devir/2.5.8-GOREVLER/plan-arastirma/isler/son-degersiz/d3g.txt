@@ -1,0 +1,25 @@
+v2.5.6 tahsilat 200 iade 200 değersiz 232.34 200 
+    bakiye 0 şüpheli 0 [100:0 282.34:0] KIRMIZI doubtful:records: Davalık Müşteri: 07.01.2027 tarihli 232,34 TL Değersiz Alacak satırı, o gün kayıtta kalan şüpheli tutarı (182,34 TL) aşıyor. Ne yapmalı: önce bu satırı silin (cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi). Bir faturaya kalanından fazla tahsilat yazılmışsa ikiye bölün: faturanın kalanı kadarını faturaya, artanını fatura seçmeden girin. Şü
+   aynı müşteriye 1.000 borç: 409 ledger-integrity İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)). Hiçbir değişiklik yazılmadı; yöneticinize bildirin.
+   başka müşteriye 500 borç: 200  
+   başka müşteriden 100 tahsilat: 200  
+   yeniden açılınca aynı müşteriye 1.000 borç: 200  
+   büyüten: geriye tarihli 100 (06.01): 200  
+    bakiye 900 şüpheli 0 [100:0 282.34:0] KIRMIZI doubtful:records: Davalık Müşteri: 07.01.2027 tarihli 232,34 TL Değersiz Alacak satırı, o gün kayıtta kalan şüpheli tutarı (82,34 TL) aşıyor. Ne yapmalı: önce bu satırı silin (cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi). Bir faturaya kalanından fazla tahsilat yazılmışsa ikiye bölün: faturanın kalanı kadarını faturaya, artanını fatura seçmeden girin. Şüp
+   çare: Değersiz satırı silinir: 200  
+    bakiye 1132.34 şüpheli 82.34 [100:0 282.34:82.34] KIRMIZI ledger:rule-diff: Kilitli dönemin raporları donmuş defterden okunur, değişmez; bu fark düzeltme fişiyle kapanmaz. Ne yapmalı: Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün'e 30.11.2026 yazıp Kilitle'ye basın, sonra yeniden 31.12.2026 yazıp Kilitle'ye basın.
+    kilit 23.12'ye alınıp yeniden 31.12 bakiye 1132.34 şüpheli 132.34 [100:0 282.34:132.34] mut ok
+guncel tahsilat 200 iade 200 değersiz 232.34 200 
+    bakiye 0 şüpheli 0 [100:0 282.34:0] KIRMIZI doubtful:records: Davalık Müşteri: 07.01.2027 tarihli 232,34 TL Değersiz Alacak satırı, o gün kayıtta kalan şüpheli tutarı (182,34 TL) aşıyor. Ne yapmalı: önce bu satırı silin (cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi). Bir faturaya kalanından fazla tahsilat yazılmışsa ikiye bölün: faturanın kalanı kadarını faturaya, artanını fatura seçmeden girin. Şü
+   aynı müşteriye 1.000 borç: 409 ledger-integrity İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)). Hiçbir değişiklik yazılmadı; yöneticinize bildirin.
+   başka müşteriye 500 borç: 500 gate-equivalence Kapı eşdeğerlik ihlali: dokunulan varlıklar yolu temiz dedi, tam kapı reddetti (doubtful:records).
+   başka müşteriden 100 tahsilat: 500 gate-equivalence Kapı eşdeğerlik ihlali: dokunulan varlıklar yolu temiz dedi, tam kapı reddetti (doubtful:records).
+   yeniden açılınca aynı müşteriye 1.000 borç: 200  
+   büyüten: geriye tarihli 100 (06.01): 200  
+    bakiye 900 şüpheli 0 [100:0 282.34:0] KIRMIZI doubtful:records: Davalık Müşteri: 07.01.2027 tarihli 232,34 TL Değersiz Alacak satırı, o gün kayıtta kalan şüpheli tutarı (82,34 TL) aşıyor. Ne yapmalı: önce bu satırı silin (cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi). Bir faturaya kalanından fazla tahsilat yazılmışsa ikiye bölün: faturanın kalanı kadarını faturaya, artanını fatura seçmeden girin. Şüp
+   çare: Değersiz satırı silinir: 200  
+    bakiye 1132.34 şüpheli 82.34 [100:0 282.34:82.34] KIRMIZI ledger:rule-diff: Kilitli dönemin raporları donmuş defterden okunur, değişmez; bu fark düzeltme fişiyle kapanmaz. Ne yapmalı: Yönetim › Sistem › Dönem Kilidi'nde Son Kapalı Gün'e 30.11.2026 yazıp Kilitle'ye basın, sonra yeniden 31.12.2026 yazıp Kilitle'ye basın.
+    kilit 23.12'ye alınıp yeniden 31.12 bakiye 1132.34 şüpheli 132.34 [100:0 282.34:132.34] mut ok
+Ocak iadesi YOK tahsilat 200 iade yok değersiz 282.34 200 
+    bakiye 0 şüpheli 0 [100:0 282.34:0] KIRMIZI doubtful:records: Davalık Müşteri: 07.01.2027 tarihli 282,34 TL Değersiz Alacak satırı, o gün kayıtta kalan şüpheli tutarı (232,34 TL) aşıyor. Ne yapmalı: önce bu satırı silin (cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi). Bir faturaya kalanından fazla tahsilat yazılmışsa ikiye bölün: faturanın kalanı kadarını faturaya, artanını fatura seçmeden girin. Şü
+   aynı müşteriye 1.000 borç: 409 ledger-integrity İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)). Hiçbir değişiklik yazılmadı; yöneticinize bildirin.

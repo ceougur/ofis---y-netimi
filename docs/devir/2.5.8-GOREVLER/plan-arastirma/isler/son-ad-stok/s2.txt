@@ -1,0 +1,7 @@
+yük 4.38
+ülke kayıtta "" → e-Belge gövdesi: 11111111111 Musterstr. 1 Mitte Berlin Türkiye - +49 151 11122233 Hans Müller
+ülke kayıtta "Türkiye" → e-Belge gövdesi: 11111111111 Musterstr. 1 Mitte Berlin Türkiye - +49 151 11122233 Hans Müller
+ülke kayıtta "Almanya" → e-Belge gövdesi: 11111111111 Musterstr. 1 Mitte Berlin Almanya - +49 151 11122233 Hans Müller
+WhatsApp: +49 151 11122233 → [{"wa":"4915111122233","valid":true,"reason":""},{"e164":"+4915111122233","valid":true,"reason":""}] (ülke alanı işleve verilmiyor)
+WhatsApp kodunda ülke alanı okunuyor mu: hiçbir dosyada yok
+çıkış 0

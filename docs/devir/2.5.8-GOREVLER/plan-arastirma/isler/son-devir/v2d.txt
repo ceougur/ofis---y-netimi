@@ -1,0 +1,10 @@
+L iadeyi sil 200 
+K yeni yılda borç 500 · oturumda borç 500 · asıl fatura iptal: 200 
+  oturumda belgeler [["IAD2027000000001","sale_return","2027-01-03","cancelled"],["FIS2026000000001","sale","2026-12-01","cancelled"]]
+  iletinin dediği: oturumda iadeyi iptal 409 Bu fatura zaten iptal edilmiş. · sonra asıl: 409 Bu fatura zaten iptal edilmiş.
+L yeni yılda borç 500 · oturumda borç 400 · asıl fatura iptal: 409 Bu faturanın 1 iade faturası var; önce iade faturalarını iptal edin.
+  oturumda belgeler [["IAD2027000000002","sale_return","2027-01-03","issued"],["FIS2026000000002","sale","2026-12-01","issued"]]
+  iletinin dediği: oturumda iadeyi iptal 200  · sonra asıl: 200 
+Bitir oturum Düzeltme oturumunda 31.12.2026 tarihinden sonra tarihli 1 kayıt eklendi, değiştirildi ya da silindi: “Cari L” carisinin 03.01.2027 tarihli 100,00 TL satıştan iadesi (no IAD2027000000002).
+K yeni yıl borç 500
+L yeni yıl borç 500

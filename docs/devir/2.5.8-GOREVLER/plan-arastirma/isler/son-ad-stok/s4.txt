@@ -1,0 +1,11 @@
+yük 3.71
+kolonlar dataset_key,row_id,case_key,tab,position,values_json,row_hash,origin,created_at,updated_at,missing_since
+1. başta: Lale görevi → {"session":"dataset://ofis","tab":"Bizim İşler"}
+2. tablo yenilendi, Lale'nin satırı dosyadan çıkmış → {"session":"dataset://ofis","tab":"Karşı Taraf"} | o anahtardaki kayıtlar: [{"tab":"Karşı Taraf","case_key":"2026/40"}] sayfalar [["dataset://ofis","Dosyalar.xlsx"]]
+3. eski tablo geri yüklendi → {"session":"dataset://ofis","tab":"Bizim İşler"}
+4. ikinci sayfa (Rehber) silindi 200 {"session":"dataset://oturum-b8af9755352f","deleted":true}
+5. Rehber yeniden yüklendi: görev → {"session":"dataset://oturum-b8af9755352f","deleted":true} [["dataset://ofis","Dosyalar.xlsx"],["dataset://oturum-b0fdef1e9f4c","Rehber"]]
+6. ilk sayfanın tablosu kaldırılır 404 {"ok":false,"error":"Endpoint bulunamadı."}
+7. ilk sayfa silinir 400 {"ok":false,"error":"İlk sayfa silinemez; verisini Ayarlar → Veri → Veriyi kaldır ile boşaltabilirsiniz."}
+cari bağı ["2026/40","dataset://ofis","2026/40 · Lale Uz",null]
+çıkış 0

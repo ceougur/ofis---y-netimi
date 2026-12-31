@@ -1,0 +1,4 @@
+yük 3.61
+sürüm bilgisi gönderilince (ekrandaki gibi) | e-durum draft | çek düzelt 200  | fatura Düzenle 409 {"ok":false,"error":"Bu fatura siz bakarken değişti. Kartı yenileyip yeniden deneyin.","code":"invoice-stale","updatedAt":"2026-12-31T04:05:32.644Z"} | ilk vade 2027-01-30 istenen 2027-03-01 son: [{"vade":"2027-03-01","status":"portfolio","silindi":null}]
+sürüm bilgisi gönderilmezse | e-durum draft | çek düzelt 200  | fatura Düzenle 200 {"id":"invoice-c7b4c089-5b7a-44a2-8194-840ec4d643f2","kind":"sale","kindLabel":"Satış Faturası","scenario":"service_sale","scenarioLabel":"Hizmet Satışı","statu | ilk vade 2027-01-30 istenen 2027-03-01 son: [{"vade":"2027-03-01","status":"portfolio","silindi":"2026-12-31T04:05:32.756Z"},{"vade":"2027-01-30","status":"portfolio","silindi":null}]
+çıkış 0

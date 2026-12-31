@@ -1,0 +1,32 @@
+==  15 K
+   kalem a-ec3d004ee822 invoice + 28000 kalan 0 tut 0 vade 2027-02-04 
+   kalem 5-124fc10c5ba9 installment + 14000 kalan 0 tut 0 vade 2026-10-02 14000<Tahsilat7165b606
+   kalem f-fb341c17d29e installment + 14000 kalan 2000 tut 0 vade 2026-11-24 6000<Tahsilat7165b606 6000<Alacakda8816ec
+   kalem b-c21a7165b606 payment - 20000 kalan 0 tut 0 vade 2026-09-05 
+   kalem e-d7e99d579dd1 entry + 33000 kalan 0 tut 16000 vade 2027-02-18 20000<Alacakda8816ec
+   kalem 5-55fcb5258d67 installment + 3000 kalan 0 tut 0 vade 2026-10-04 1000<Tahsilat8574d1cf 2000<Alacakda8816ec
+   kalem b-f115f3486533 installment + 3000 kalan 0 tut 0 vade 2026-10-28 3000<Alacakda8816ec
+   kalem 2-dc8b6ecec4f3 invoice + 38000 kalan 27000 tut 0 vade 2027-01-29 11000<Alacakda8816ec
+   kalem f-a2c66d329fdd installment + 7000 kalan 0 tut 0 vade 2026-09-17 7000<Tahsilat8574d1cf
+   kalem a-27358574d1cf payment - 8000 kalan 0 tut 0 vade 2026-09-12 
+   kalem 0-c390da8816ec stock - 42000 kalan 0 tut 0 vade 2026-09-21 
+   kart 56ec023e gross 28000 total 28000 s2 aldı 004ee822:28000 tutar  adv 0 trim 0
+   kart 66e940ba gross 22000 total 6000 S120 aldı 9d579dd1:6000 tutar 9d579dd1:16000 adv 0 trim 0
+   kart e2790820 gross 7000 total 7000 S120 aldı 9d579dd1:7000 tutar  adv 0 trim 0
+==  15 T
+   kalem b-77ce21dd2061 invoice + 28000 kalan 0 tut 0 vade 2027-02-04 
+   kalem c-52c5222de548 installment + 14000 kalan 0 tut 0 vade 2026-10-02 14000<Tahsilate00312d7
+   kalem d-e52d6b007807 installment + 14000 kalan 2000 tut 0 vade 2026-11-24 6000<Tahsilate00312d7 6000<Alacak8160e1fb
+   kalem c-4d2be00312d7 payment - 20000 kalan 0 tut 0 vade 2026-09-05 
+   kalem 1-0571da442941 entry + 33000 kalan 0 tut 0 vade 2027-02-18 4000<Alacak8160e1fb
+   kalem 4-2cefef5e183f installment + 3000 kalan 0 tut 0 vade 2026-10-04 1000<Tahsilatfbf20b6c 2000<Alacak8160e1fb
+   kalem 1-9e55a306a3e0 installment + 3000 kalan 0 tut 0 vade 2026-10-28 3000<Alacak8160e1fb
+   kalem 3-705c3495a23d installment + 16000 kalan 16000 tut 0 vade 2027-02-18 
+   kalem d-569ed7a8dc4a invoice + 38000 kalan 11000 tut 0 vade 2027-01-29 27000<Alacak8160e1fb
+   kalem 4-b5383cc6b1a9 installment + 7000 kalan 0 tut 0 vade 2026-09-17 7000<Tahsilatfbf20b6c
+   kalem 5-97edfbf20b6c payment - 8000 kalan 0 tut 0 vade 2026-09-12 
+   kalem a-f0ed8160e1fb stock - 42000 kalan 0 tut 0 vade 2026-09-21 
+   kart fbf3420a gross 28000 total 28000 s2 aldı 21dd2061:28000 tutar  adv 0 trim 0
+   kart 660b839c gross 22000 total 22000 S120 aldı da442941:22000 tutar  adv 0 trim 0
+   kart 05f24f21 gross 7000 total 7000 S120 aldı da442941:7000 tutar  adv 0 trim 0
+tohum 13: ölçülen 1 (atlanan 0) | Kalan toplamı ≠ bakiye 1 (ikizde 1) | Gecikmiş ≠ ikiz 0 | kart sayıları ≠ ikiz 1

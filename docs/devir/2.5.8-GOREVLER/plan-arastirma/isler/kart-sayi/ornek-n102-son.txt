@@ -1,0 +1,35 @@
+
+### N-2 kısmen bölünmüş kart, faturası iptal
+
+### N-3 bölünmemiş kapanmış kart, iade
+## N-3 bölünmemiş kapanmış kart, iade
+  2026-09-04 fatura  430  → bakiye 430 gecikmiş 0
+  2026-09-12 bkart    → bakiye 430 gecikmiş 0
+        34000/0/0/0/0/34000/0 active []
+  2026-09-16 in  540  → bakiye -110 gecikmiş 0
+        34000/34000/0/0/0/0/0 done []
+  2026-10-09 borc  440  → bakiye 330 gecikmiş 0
+        34000/34000/0/0/0/0/0 done []
+  2026-10-10 oku    → bakiye 330 gecikmiş 0
+        34000/34000/0/0/0/0/0 done []
+  2026-10-22 iade    → bakiye 30 gecikmiş 0
+        4000/4000/0/0/0/0/0 done []
+  2026-10-23 oku    → bakiye 30 gecikmiş 0
+        4000/4000/0/0/0/0/0 done []
+## N-2 kısmen bölünmüş kart, faturası iptal
+  2026-09-13 fatura  740  → bakiye 740 gecikmiş 0
+  2026-09-16 bkart    → bakiye 740 gecikmiş 230
+        74000/0/0/0/0/74000/0 active [2026-10-25:510→510]
+  2026-09-20 karttan  570  → bakiye 170 gecikmiş 170
+        74000/57000/0/0/0/17000/0 active [2026-10-25:510→0]
+  2026-09-23 borc  890  → bakiye 1060 gecikmiş 170
+        74000/57000/0/0/0/17000/0 active [2026-10-25:510→0]
+  2026-10-01 faturaiptal    → bakiye 320 gecikmiş 0
+        57000/57000/0/0/0/0/0 closed [2026-10-01:340→0]
+  2026-10-02 oku    → bakiye 320 gecikmiş 0
+        57000/57000/0/0/0/0/0 closed [2026-10-01:340→0]
+  2026-10-04 in  250  → bakiye 70 gecikmiş 0
+        57000/57000/0/0/0/0/0 closed [2026-10-01:340→0]
+  2026-10-05 oku    → bakiye 70 gecikmiş 0
+        57000/57000/0/0/0/0/0 closed [2026-10-01:340→0]
+{}

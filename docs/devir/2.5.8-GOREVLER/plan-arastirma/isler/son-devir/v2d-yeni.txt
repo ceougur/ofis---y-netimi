@@ -1,0 +1,10 @@
+L iadeyi sil 200 
+K yeni yılda borç 500 · oturumda borç 500 · asıl fatura iptal: 200 
+  oturumda belgeler [["IAD2027000000001","sale_return","2027-01-03","cancelled"],["FIS2026000000001","sale","2026-12-01","cancelled"]]
+  iletinin dediği: oturumda iadeyi iptal 409 Bu fatura zaten iptal edilmiş. · sonra asıl: 409 Bu fatura zaten iptal edilmiş.
+L yeni yılda borç 500 · oturumda borç 500 · asıl fatura iptal: 200 
+  oturumda belgeler [["IAD2027000000002","sale_return","2027-01-03","cancelled"],["FIS2026000000002","sale","2026-12-01","cancelled"]]
+  iletinin dediği: oturumda iadeyi iptal 409 Bu fatura zaten iptal edilmiş. · sonra asıl: 409 Bu fatura zaten iptal edilmiş.
+Bitir done 
+K yeni yıl borç 0
+L yeni yıl borç 0

@@ -1,0 +1,19 @@
+--- tmp/oq-once.mjs	2026-12-31 04:13:00.835615523 +0000
++++ kopya/server/lib/obligation-queue.mjs	2026-12-31 04:13:00.849518921 +0000
+@@ -604,9 +604,14 @@
+   const openNotes = first.items.filter(item => isNote(item) && item.left > 0);
+   const hasMoney = sideName => first.items.some(item => isMoney(item) && item.side === sideName);
+   const pseudo = openNotes.filter(note => hasMoney(note.side === "r" ? "p" : "r")).map(note => ({ noteKey: noteKeyOf(note), side: note.side === "r" ? "p" : "r", amount: note.left, date: note.date, at: note.at, rank: note.rank }));
+-  const second = pseudo.length ? queueOnce(input, "side", null, { pseudo, pairMoney: false }) : first;
++  let second = pseudo.length ? queueOnce(input, "side", null, { pseudo, pairMoney: false }) : first;
+   for (const item of second.items) if (item.kind === "pseudo") for (const c of item.closures) if (!c.reverse && c.payer?.lineId) give(c.payer.lineId, item.noteKey, c.amount);
+-  for (const sideName of ["r", "p"]) {
++  // Deneme (2.5.8 K5): iki yönde de artan para varsa önce artanı çok olan yön iadeyi geri öder; öbür yönün artanı ondan sonra YENİDEN ölçülür (aynı artan iki kez geri ödeme sayılmaz).
++  const spare = sideName => second.items.filter(item => isMoney(item) && item.side === sideName && item.left > 0).reduce((sum, item) => sum + item.left, 0);
++  const order = spare("p") > spare("r") && spare("r") > 0 ? ["p", "r"] : ["r", "p"];
++  const both = spare("p") > 0 && spare("r") > 0;
++  for (const sideName of order) {
++    if (both && sideName === order[1] && out.size) second = queueOnce(input, "side", null, { pieces: out, pairMoney: false });
+     const otherSide = sideName === "r" ? "p" : "r";
+     const notes = second.items.filter(item => isNote(item) && item.side === otherSide).map(item => ({ key: noteKeyOf(item), item, cap: item.closures.filter(c => c.reverse && c.payer?.due && !c.payer.ownCard && c.payer.kind !== "pseudo").reduce((sum, c) => sum + c.amount, 0) })).filter(note => note.cap > 0).sort((a, b) => eventOrder(a.item, b.item));
+     if (!notes.length) continue;

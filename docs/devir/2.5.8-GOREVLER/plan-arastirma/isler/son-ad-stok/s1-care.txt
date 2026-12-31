@@ -1,0 +1,8 @@
+yük 4.91
+aynı caride Düzenle: 200 Yanlış Ahmed Yılmaz
+başka cariye: 200 Başka Kişi
+geri: 200 Doğru Ahmet Yılmaz
+bakiye Ahmet 600 Başka 0
+gönder 200 11111111111 Sokak 1 Çankaya Ankara Türkiye - Doğru Ahmet Yılmaz
+gönderilmiş e-Arşiv'de Düzenle: 409 {"ok":false,"error":"Bu belge e-Belge olarak gönderildi; düzenlenmez. İptal ya da iade faturasıyla düzeltin.","code":"invoice-locked"}
+çıkış 0

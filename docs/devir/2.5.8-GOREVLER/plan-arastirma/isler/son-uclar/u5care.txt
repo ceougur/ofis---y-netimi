@@ -1,0 +1,10 @@
+  silindi 1 {"b":-400,"g":0,"k":["300/öd300/kal0/closed","100/öd100/kal0/closed"]}
+  silindi 2 {"b":-700,"g":0,"k":["300/öd300/kal0/closed","100/öd100/kal0/closed"]}
+  geri 1 {"b":100,"g":0,"k":["800/öd400/kal100/active","100/öd100/kal0/active"]}
+  geri 2 {"b":400,"g":200,"k":["800/öd300/kal200/active","100/öd100/kal0/active"]}
+   ÇARE 1 kartın toplamını 300 yap 409 "Bu kart carinin açıldığı günkü borcunu taksitlendirir; tutarı büyütülemez (küçültülebilir). Sonradan doğan borç için cari kartında + Taksit Planı → Carinin Mevcut Borcu ile yeni kart açın." {"b":400,"g":200,"k":["800/öd300/kal200/active","100/öd100/kal0/active"]}
+   taksitler [["2026-01-24",100,0]]
+0 {"t1":800,"t2":300,"n1":1,"n2":1,"alis":300,"yer":1,"od1":300,"od2":100,"sira":0,"kism":false,"v1":0,"v2":0,"i1":52,"i2":11,"care":1} 
+   önce {"b":400,"g":0,"k":["800/öd300/kal200/active","300/öd100/kal200/active"]} 
+   sonra {"b":400,"g":200,"k":["800/öd300/kal200/active","100/öd100/kal0/active"]} <<< AYRI
+TOPLAM tohum 0 {"olculen":1,"gecikmiş+kart":1}

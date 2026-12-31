@@ -1,0 +1,29 @@
+--- /home/user/ofis---y-netimi/server/lib/financial-vat-facts.mjs	2026-12-25 11:27:48.307049955 +0000
++++ kopya/server/lib/financial-vat-facts.mjs	2026-12-31 04:08:11.832677424 +0000
+@@ -5,6 +5,7 @@
+ import { kdvMahsupSonrasiAylar } from "./devir/preflight.mjs";
+ import { monthText, tlText } from "./devir/iletiler.mjs";
+ 
++const monthEndOf = month => new Date(Date.UTC(Number(month.slice(0, 4)), Number(month.slice(5, 7)), 0)).toISOString().slice(0, 10);
+ const dayBefore = day => {
+   const date = new Date(`${day}T00:00:00Z`);
+   date.setUTCDate(date.getUTCDate() - 1);
+@@ -31,6 +32,18 @@
+     if (row.indirilecekMinor > row.eskiIndirilecekMinor) parts.push(`İndirilecek KDV ${tlText(row.eskiIndirilecekMinor)} iken ${tlText(row.indirilecekMinor)}`);
+     if (parts.length) changed.push(`${monthText(row.ay)}: ${parts.join(" ve ")}`);
+   }
++  // Mahsubun devredeni ile defterin o aydaki devredeni (190) ayrıldıysa (Devri Yenile Aralık'ı değiştirdi) mahsup eskidir.
++  const offsetIds = new Map(store.all("SELECT id, month FROM vat_offsets WHERE status = 'active'").map(row => [`vat-offset:${row.id}`, row.month]));
++  for (const row of store.all("SELECT month, carry_in_minor AS carryInMinor FROM vat_offsets WHERE status = 'active' ORDER BY month")) {
++    const end = monthEndOf(row.month);
++    if (end > K) continue;
++    let carried = 0;
++    for (const entry of live) {
++      if (entry.date > end || (offsetIds.get(entry.id) || "") >= row.month) continue;
++      for (const line of entry.lines || []) if (line.account === "190") carried += (Number(line.debit) || 0) - (Number(line.credit) || 0);
++    }
++    if (carried !== Number(row.carryInMinor)) changed.push(`${monthText(row.month)}: Devreden KDV ${tlText(Number(row.carryInMinor))} iken ${tlText(carried)}`);
++  }
+   return {
+     priorMonths: missing.filter(row => row.ay.slice(0, 4) < year).map(row => monthText(row.ay)),
+     ownMonths: missing.filter(row => row.ay.slice(0, 4) === year).map(row => monthText(row.ay)),

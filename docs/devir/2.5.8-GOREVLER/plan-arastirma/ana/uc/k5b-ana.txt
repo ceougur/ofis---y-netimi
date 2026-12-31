@@ -1,0 +1,62 @@
+bağsız
+   ödemelerden sonra: bakiye 0 gecikmiş 0 hatırlatma 0 takvim [] | RAPOR boş | LİSTE ALIŞ800 0 Ödendi ; SATIŞ1000 0 Ödendi
+bağlı
+   ödemelerden sonra: bakiye 0 gecikmiş 0 hatırlatma 0 takvim [] | RAPOR boş | LİSTE ALIŞ800 0 Ödendi ; SATIŞ1000 0 Ödendi
+peşin
+   ödemelerden sonra: bakiye 0 gecikmiş 0 hatırlatma 0 takvim [] | RAPOR boş | LİSTE ALIŞ800 0 Ödendi ; SATIŞ1000 0 Ödendi
+tekYönSatış
+   ödemelerden sonra: bakiye 0 gecikmiş 0 hatırlatma 0 takvim [] | RAPOR boş | LİSTE SATIŞ1000 0 Ödendi
+tekYönAlış
+   ödemelerden sonra: bakiye 0 gecikmiş 0 hatırlatma 0 takvim [] | RAPOR boş | LİSTE ALIŞ800 0 Ödendi ; SATIŞ1000 0 Ödendi
+kapalıDeğil
+   ödemelerden sonra: bakiye 100 gecikmiş 100 hatırlatma 100 takvim [Tahsil Edilecek Fatura FIS2026000000006 100] | RAPOR SATIŞ1000 Alacak 400,00 TL ; ALIŞ800 Borç 300,00 TL | LİSTE ALIŞ800 300 Vadesi Geçti ; SATIŞ1000 400 Vadesi Geçti
+bağsız
+   satış iadesi 300: bakiye -300 gecikmiş 0 hatırlatma 0 takvim [] | RAPOR boş | LİSTE SATIŞ İADESİ300 0 İade ; ALIŞ800 0 Ödendi ; SATIŞ1000 0 Ödendi
+bağlı
+   satış iadesi 300: bakiye -300 gecikmiş 0 hatırlatma 0 takvim [] | RAPOR SATIŞ İADESİ300 Borç 300,00 TL | LİSTE SATIŞ İADESİ300 300 İade ; ALIŞ800 0 Ödendi ; SATIŞ1000 0 Ödendi
+peşin
+   satış iadesi 300: bakiye -300 gecikmiş 0 hatırlatma 0 takvim [] | RAPOR SATIŞ İADESİ300 Borç 300,00 TL | LİSTE SATIŞ İADESİ300 300 İade ; ALIŞ800 0 Ödendi ; SATIŞ1000 0 Ödendi
+tekYönSatış
+   satış iadesi 300: bakiye -300 gecikmiş 0 hatırlatma 0 takvim [] | RAPOR boş | LİSTE SATIŞ İADESİ300 0 İade ; SATIŞ1000 0 Ödendi
+tekYönAlış
+   satış iadesi 300: bakiye 0 gecikmiş 0 hatırlatma 0 takvim [] | RAPOR boş | LİSTE ALIŞ800 0 Ödendi ; SATIŞ1000 0 Ödendi
+kapalıDeğil
+   satış iadesi 300: bakiye -200 gecikmiş 0 hatırlatma 0 takvim [Ödenecek Fatura AF8305A4B2BB6-2026-11-03 200] | RAPOR SATIŞ1000 Alacak 100,00 TL ; ALIŞ800 Borç 300,00 TL | LİSTE SATIŞ İADESİ300 0 İade ; ALIŞ800 300 Vadesi Geçti ; SATIŞ1000 100 Vadesi Geçti
+bağsız
+   alış iadesi 200: bakiye -100 gecikmiş 0 hatırlatma 0 takvim [Ödenecek Fatura AF4006497773D-2026-11-03 100] | RAPOR SATIŞ1000 Alacak 100,00 TL ; ALIŞ800 Borç 200,00 TL | LİSTE ALIŞ İADESİ200 0 İade ; SATIŞ İADESİ300 0 İade ; ALIŞ800 200 Vadesi Geçti ; SATIŞ1000 100 Vadesi Geçti
+bağlı
+   alış iadesi 200: bakiye -100 gecikmiş 0 hatırlatma 0 takvim [] | RAPOR SATIŞ İADESİ300 Borç 300,00 TL ; ALIŞ İADESİ200 Alacak 200,00 TL | LİSTE ALIŞ İADESİ200 200 İade ; SATIŞ İADESİ300 300 İade ; ALIŞ800 0 Ödendi ; SATIŞ1000 0 Ödendi
+peşin
+   alış iadesi 200: bakiye -100 gecikmiş 0 hatırlatma 0 takvim [] | RAPOR SATIŞ İADESİ300 Borç 300,00 TL ; ALIŞ İADESİ200 Alacak 200,00 TL | LİSTE ALIŞ İADESİ200 200 İade ; SATIŞ İADESİ300 300 İade ; ALIŞ800 0 Ödendi ; SATIŞ1000 0 Ödendi
+tekYönSatış
+   alış iadesi 200: bakiye -300 gecikmiş 0 hatırlatma 0 takvim [] | RAPOR boş | LİSTE SATIŞ İADESİ300 0 İade ; SATIŞ1000 0 Ödendi
+tekYönAlış
+   alış iadesi 200: bakiye 200 gecikmiş 200 hatırlatma 200 takvim [Tahsil Edilecek Borç 200] | RAPOR boş | LİSTE ALIŞ İADESİ200 0 İade ; ALIŞ800 0 Ödendi ; SATIŞ1000 0 Ödendi
+kapalıDeğil
+   alış iadesi 200: bakiye 0 gecikmiş 0 hatırlatma 0 takvim [] | RAPOR SATIŞ1000 Alacak 100,00 TL ; ALIŞ800 Borç 100,00 TL | LİSTE ALIŞ İADESİ200 0 İade ; SATIŞ İADESİ300 0 İade ; ALIŞ800 100 Vadesi Geçti ; SATIŞ1000 100 Vadesi Geçti
+bağsız
+   Ödeme 100 (iade bedelinden): bakiye 0 gecikmiş 0 hatırlatma 0 takvim [] | RAPOR SATIŞ1000 Alacak 200,00 TL ; ALIŞ800 Borç 200,00 TL | LİSTE ALIŞ İADESİ200 0 İade ; SATIŞ İADESİ300 0 İade ; ALIŞ800 200 Vadesi Geçti ; SATIŞ1000 200 Vadesi Geçti
+bağlı
+   Ödeme 100 (iade bedelinden): bakiye 0 gecikmiş 0 hatırlatma 0 takvim [] | RAPOR SATIŞ İADESİ300 Borç 200,00 TL ; ALIŞ İADESİ200 Alacak 200,00 TL | LİSTE ALIŞ İADESİ200 200 İade ; SATIŞ İADESİ300 200 İade ; ALIŞ800 0 Ödendi ; SATIŞ1000 0 Ödendi
+peşin
+   Ödeme 100 (iade bedelinden): bakiye 0 gecikmiş 0 hatırlatma 0 takvim [] | RAPOR SATIŞ İADESİ300 Borç 200,00 TL ; ALIŞ İADESİ200 Alacak 200,00 TL | LİSTE ALIŞ İADESİ200 200 İade ; SATIŞ İADESİ300 200 İade ; ALIŞ800 0 Ödendi ; SATIŞ1000 0 Ödendi
+tekYönSatış
+   Ödeme 100 (iade bedelinden): bakiye -200 gecikmiş 0 hatırlatma 0 takvim [] | RAPOR boş | LİSTE SATIŞ İADESİ300 0 İade ; SATIŞ1000 0 Ödendi
+tekYönAlış
+   Ödeme 100 (iade bedelinden): bakiye 300 gecikmiş 200 hatırlatma 200 takvim [Tahsil Edilecek Borç 200, Tahsil Edilecek Borç 100] | RAPOR boş | LİSTE ALIŞ İADESİ200 0 İade ; ALIŞ800 0 Ödendi ; SATIŞ1000 0 Ödendi
+kapalıDeğil
+   Ödeme 100 (iade bedelinden): bakiye 100 gecikmiş 100 hatırlatma 100 takvim [Tahsil Edilecek Fatura FIS2026000000006 100] | RAPOR SATIŞ1000 Alacak 100,00 TL | LİSTE ALIŞ İADESİ200 0 İade ; SATIŞ İADESİ300 0 İade ; ALIŞ800 0 Ödendi ; SATIŞ1000 100 Vadesi Geçti
+bağsız
+   Tahsilat 50: bakiye -50 gecikmiş 0 hatırlatma 0 takvim [Ödenecek Fatura AF4006497773D-2026-11-03 50] | RAPOR SATIŞ1000 Alacak 150,00 TL ; ALIŞ800 Borç 200,00 TL | LİSTE ALIŞ İADESİ200 0 İade ; SATIŞ İADESİ300 0 İade ; ALIŞ800 200 Vadesi Geçti ; SATIŞ1000 150 Vadesi Geçti
+bağlı
+   Tahsilat 50: bakiye -50 gecikmiş 0 hatırlatma 0 takvim [] | RAPOR SATIŞ İADESİ300 Borç 200,00 TL ; ALIŞ İADESİ200 Alacak 150,00 TL | LİSTE ALIŞ İADESİ200 150 İade ; SATIŞ İADESİ300 200 İade ; ALIŞ800 0 Ödendi ; SATIŞ1000 0 Ödendi
+peşin
+   Tahsilat 50: bakiye -50 gecikmiş 0 hatırlatma 0 takvim [] | RAPOR SATIŞ İADESİ300 Borç 200,00 TL ; ALIŞ İADESİ200 Alacak 150,00 TL | LİSTE ALIŞ İADESİ200 150 İade ; SATIŞ İADESİ300 200 İade ; ALIŞ800 0 Ödendi ; SATIŞ1000 0 Ödendi
+tekYönSatış
+   Tahsilat 50: bakiye -250 gecikmiş 0 hatırlatma 0 takvim [] | RAPOR boş | LİSTE SATIŞ İADESİ300 0 İade ; SATIŞ1000 0 Ödendi
+tekYönAlış
+   Tahsilat 50: bakiye 250 gecikmiş 250 hatırlatma 250 takvim [Tahsil Edilecek Borç 150, Tahsil Edilecek Borç 100] | RAPOR boş | LİSTE ALIŞ İADESİ200 0 İade ; ALIŞ800 0 Ödendi ; SATIŞ1000 0 Ödendi
+kapalıDeğil
+   Tahsilat 50: bakiye 50 gecikmiş 50 hatırlatma 50 takvim [Tahsil Edilecek Fatura FIS2026000000006 50] | RAPOR SATIŞ1000 Alacak 50,00 TL | LİSTE ALIŞ İADESİ200 0 İade ; SATIŞ İADESİ300 0 İade ; ALIŞ800 0 Ödendi ; SATIŞ1000 50 Vadesi Geçti
+Mutabakat true
+çıkış 0

@@ -1,0 +1,20 @@
+birlesik-d-eiv-pos-bag-252.test.mjs çıkış 0  tests 13  pass 13  fail 0  cancelled 0  skipped 0 
+c7b-kitap-turetme-250.test.mjs çıkış 0  tests 7  pass 7  fail 0  cancelled 0  skipped 0 
+c7b-tur3-eski-surum-250.test.mjs çıkış 0  tests 0  pass 0  fail 0  cancelled 0  skipped 0 
+c7b-tur3-hiz-250.test.mjs çıkış 0  tests 3  pass 3  fail 0  cancelled 0  skipped 0 
+c7b-tur3-kart-250.test.mjs çıkış 0  tests 9  pass 9  fail 0  cancelled 0  skipped 0 
+c7bfix-kart-kapat-kuyruk-250.test.mjs çıkış 0  tests 10  pass 10  fail 0  cancelled 0  skipped 0 
+d1b-ocak-iadesi-devir-254.test.mjs çıkış 0  tests 19  pass 19  fail 0  cancelled 0  skipped 0 
+d2-yenile-durak-254.test.mjs çıkış 0  tests 23  pass 23  fail 0  cancelled 0  skipped 0 
+d2-yenile-iadeli-fatura-254.test.mjs çıkış 0  tests 12  pass 12  fail 0  cancelled 0  skipped 0 
+d4-tahsilat-formu-254.test.mjs çıkış 0  tests 17  pass 17  fail 0  cancelled 0  skipped 0 
+d5-iade-son-taksit-254.test.mjs çıkış 0  tests 8  pass 8  fail 0  cancelled 0  skipped 0 
+devir-cek-taksit-255.test.mjs çıkış 0  tests 18  pass 18  fail 0  cancelled 0  skipped 0 
+devir-d3-esdeger.test.mjs çıkış 0  tests 6  pass 6  fail 0  cancelled 0  skipped 0 
+devir-d3-plan.test.mjs çıkış 0  tests 21  pass 21  fail 0  cancelled 0  skipped 0 
+devir-d3-supheli.test.mjs çıkış 0  tests 5  pass 5  fail 0  cancelled 0  skipped 0 
+devir-d4a14-iade-kart.test.mjs çıkış 0  tests 2  pass 2  fail 0  cancelled 0  skipped 0 
+devir-d4a3-kuyruk.test.mjs çıkış 0  tests 7  pass 7  fail 0  cancelled 0  skipped 0 
+devir-eski-yol-mutant-255.test.mjs çıkış 0  tests 7  pass 7  fail 0  cancelled 0  skipped 0 
+devir-gecmis-255.test.mjs çıkış 1  tests 41  pass 40  fail 1  cancelled 0  skipped 0 
+not ok 1 - test/devir-gecmis-255.test.mjs

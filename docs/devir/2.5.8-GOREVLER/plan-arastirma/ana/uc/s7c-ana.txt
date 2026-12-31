@@ -1,0 +1,8 @@
+satış TEA2026000000001 sent 10 adet
+dosya var true
+dosya baştan sona bozuk → PROGRAM AÇILMADI: ERR_SQLITE_ERROR file is not a database
+dosyanın ortası bozuk → PROGRAM AÇILMADI: ERR_SQLITE_ERROR database disk image is malformed
+dosya boş (0 bayt) → PROGRAM AÇILDI, cari listesi 200 | şirketteki iz 3 deftere aktarılan 3 | kenara alınan 0
+dosya silinmiş → PROGRAM AÇILDI, cari listesi 200 | şirketteki iz 3 deftere aktarılan 3 | kenara alınan 0
+çare: bozuk dosya elle silinir → PROGRAM AÇILDI, cari listesi 200 | şirketteki iz 3 deftere aktarılan 3 | kenara alınan 0
+çıkış 0

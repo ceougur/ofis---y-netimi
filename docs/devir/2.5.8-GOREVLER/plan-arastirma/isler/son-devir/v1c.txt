@@ -1,0 +1,20 @@
+=== /home/user/ofis---y-netimi
+düzeltilen (1.000→500) D borç 500
+  iade listesi [["invoice-984c","FIS2026000000001","",500,[50]],["arsiv:2026:i","FIS2026000000001","2026 (Devredilmiş Yıl)",1000,[100]]]
+  2026 satırından 800'lük iade 200  borç -300
+iptal edilen C borç 0
+  iade listesi [["arsiv:2026:i","FIS2026000000002","2026 (Devredilmiş Yıl)",1000,[100]]]
+  2026 satırından 800'lük iade 200  borç -800
+Bitir done 
+yeni yıl D {"bakiye":-30000,"gecikmis":"0/0","supheli":0,"kart":"yok"}
+yeni yıl C {"bakiye":-80000,"gecikmis":"0/0","supheli":0,"kart":"yok"}
+=== /tmp/claude-0/s/464153500745/scratchpad/plan258/isler/son-devir/kopya
+düzeltilen (1.000→500) D borç 500
+  iade listesi [["invoice-a371","FIS2026000000001","",500,[50]]]
+  2026 satırından 800'lük iade 400 1. kalem asıl faturada yok; iade kalemleri asıl faturadan seçilir. borç 500
+iptal edilen C borç 0
+  iade listesi []
+  2026 satırından 800'lük iade 400 İptal edilmiş ya da taslak faturanın iadesi olmaz. borç 0
+Bitir done 
+yeni yıl D {"bakiye":50000,"gecikmis":"0/0","supheli":0,"kart":"yok"}
+yeni yıl C {"bakiye":0,"gecikmis":"0/0","supheli":0,"kart":"yok"}

@@ -1,0 +1,35 @@
+--- a/server/lib/obligation-input.mjs	2026-12-28 18:25:32.226831540 +0000
++++ b/server/lib/obligation-input.mjs	2026-12-31 04:14:40.430905263 +0000
+@@ -89,6 +89,11 @@
+       }
+     }
+   }
++  // DENEME D1: Değersiz satırı düştüğü (tek) faturaya bağlı sayılır.
++  const writeOffLink = (detail, planned) => {
++    const rows = parseJson(detail, []);
++    return Array.isArray(rows) && rows.length === 1 && rows[0]?.fatura && !planned.has(rows[0].fatura) ? rows[0].fatura : "";
++  };
+   const groupBy = (rows, field) => {
+     const map = new Map();
+     for (const row of rows) {
+@@ -115,6 +120,12 @@
+       if (!baseLinks.has(entry.accountId)) baseLinks.set(entry.accountId, new Map());
+       baseLinks.get(entry.accountId).set(entry.id, entry.invoiceId);
+     }
++    for (const entry of store.all("SELECT id, account_id AS accountId, vat_detail AS detail FROM account_entries WHERE source = 'doubtful' AND vat_detail <> ''")) {
++      const link = writeOffLink(entry.detail, planned);
++      if (!link) continue;
++      if (!baseLinks.has(entry.accountId)) baseLinks.set(entry.accountId, new Map());
++      baseLinks.get(entry.accountId).set(entry.id, link);
++    }
+     // Çek olayı, cari başına yolda olduğu gibi evrakın carisine, ciro edilen cariye ve olayın carisine sayılır.
+     const eventsOf = new Map();
+     for (const event of store.all("SELECT ev.cheque_id AS chequeId, ev.kind, ev.invoice_id AS invoiceId, ev.effects_json AS effects, c.invoice_id AS own, c.account_id AS a1, c.endorse_account_id AS a2, ev.account_id AS a3 FROM cheque_events ev JOIN cheques c ON c.id = ev.cheque_id ORDER BY ev.rowid")) {
+@@ -403,6 +414,7 @@
+     // v2.0.23: taksitli faturaya kurulmuş bağ (eski veri) yok sayılır (toplu yolla aynı kural).
+     const planned = new Set(all.filter(item => item.planId).map(item => item.id));
+     for (const entry of store.all("SELECT id, invoice_id AS invoiceId FROM account_entries WHERE account_id = ? AND source IN ('', 'bank') AND invoice_id <> ''", accountId)) if (!planned.has(entry.invoiceId)) links.set(entry.id, entry.invoiceId);
++    for (const entry of store.all("SELECT id, vat_detail AS detail FROM account_entries WHERE account_id = ? AND +source = 'doubtful' AND vat_detail <> ''", accountId)) { const link = writeOffLink(entry.detail, planned); if (link) links.set(entry.id, link); }
+     // Çek/senet satırlarının olay türü (karşılıksız → yükümlülük yeniden açılır) ve faturaya bağı.
+     const chequeEvents = new Map();
+     const reversals = new Map();

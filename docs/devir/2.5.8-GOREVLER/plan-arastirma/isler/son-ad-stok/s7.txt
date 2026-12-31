@@ -1,0 +1,15 @@
+yük 3.55
+satış TEA2026000000001 sent 10 adet
+aynı anda iki iade (Kes ve Gönder): 200 400 {"ok":false,"error":"1. kalem (Halı): en çok 0 Adet iade edilebilir (faturada 10, önce iade edilen 10).","code":"return-exceeds","field":"qty"} | satış 10, kesilmiş iade 1 belge 10 adet
+  iki taslak iade aynı anda kesilir (Kes ve Gönder): 200 200 → 200 400 {"ok":false,"error":"1. kalem (Halı): en çok 0 Adet iade edilebilir (faturada 10, önce iade edilen 10).","code":"return-exceeds","field":"qty"} | kesilmiş iade 1 belge 10 adet
+aynı anda iki iade (Kes, Sonra Gönder): 200 400 {"ok":false,"error":"1. kalem (Halı): en çok 0 Adet iade edilebilir (faturada 10, önce iade edilen 10).","code":"return-exceeds","field":"qty"} | satış 10, kesilmiş iade 1 belge 10 adet
+  iki taslak iade aynı anda kesilir (Kes, Sonra Gönder): 200 200 → 200 400 {"ok":false,"error":"1. kalem (Halı): en çok 0 Adet iade edilebilir (faturada 10, önce iade edilen 10).","code":"return-exceeds","field":"qty"} | kesilmiş iade 1 belge 10 adet
+aynı anda iki iade (düz Kaydet): 200 400 {"ok":false,"error":"1. kalem (Halı): en çok 0 Adet iade edilebilir (faturada 10, önce iade edilen 10).","code":"return-exceeds","field":"qty"} | satış 10, kesilmiş iade 1 belge 10 adet
+  iki taslak iade aynı anda kesilir (düz Kaydet): 200 200 → 200 400 {"ok":false,"error":"1. kalem (Halı): en çok 0 Adet iade edilebilir (faturada 10, önce iade edilen 10).","code":"return-exceeds","field":"qty"} | kesilmiş iade 1 belge 10 adet
+4 + 4 iade aynı anda 6'ya çıkarılır: 200 400 {"ok":false,"error":"1. kalem (Halı): en çok 4 Adet iade edilebilir (faturada 10, önce iade edilen 6).","code":"return-exceeds","field":"qty"} | kesilmiş iade 2 belge 10 adet
+dosya var true
+dosya baştan sona bozuk → PROGRAM AÇILMADI: ERR_SQLITE_ERROR file is not a database
+dosya boş (0 bayt) → PROGRAM AÇILDI, cari listesi 200 | şirketteki iz 8 deftere aktarılan 8
+dosya silinmiş → PROGRAM AÇILDI, cari listesi 200 | şirketteki iz 8 deftere aktarılan 8
+çare: bozuk dosya elle silinir → PROGRAM AÇILDI, cari listesi 200 | şirketteki iz 8 deftere aktarılan 8
+çıkış 0

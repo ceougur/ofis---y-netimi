@@ -1,0 +1,6 @@
+çaresiz A 583.33 B 916.67
+   yazılan [ 58333 ] [ 91667 ]
+ikisi silinip sırayla A 1000 B 500
+   yazılan [ 100000 ] [ 50000 ]
+aynı eski günle yeniden A 583.33 B 916.67
+   yazılan [ 58333 ] [ 91667 ]

@@ -1,0 +1,25 @@
+--- /home/user/ofis---y-netimi/server/routes/invoices.mjs	2026-12-28 18:25:32.240473853 +0000
++++ kopya/server/routes/invoices.mjs	2026-12-31 04:05:15.188143092 +0000
+@@ -684,9 +684,13 @@
+   //     no, tarih, eski hedef; devrin çalışma kimliğiyle: Devri Yenile / Geri Al aynı satırı tanır);
+   //   - defter, KDV (iade ayı) ve stok (yeni yıl) normal fatura kuralıyla — DEĞİŞMEZ; asıl faturanın kartı / kapsayan kartları devirli dosyada K'de donmuştur (retarget çalışmaz — devirsiz
+   //     K kilitli eşinde de S-KS35-2 = A / S-KLDK-2 = A kartı küçültmez).
+-  const archiveEntries = () => archiveYearsOf(companies, companyId);
+   // 2.5.5: geçen yılların iadeleri devredilmiş yılların arşivlerinden sayılır.
+   const laterArchives = () => closedArchives(companies, companyId, period?.devirBase?.() || "");
++  // Devri Yenile oturumunda düzeltilen yılın kendisi dosyada açıktır; faturası arşiv satırıyla ikinci kez sunulmaz, arşiv kimliğiyle iade edilmez.
++  const archiveEntries = () => {
++    const closed = new Set(laterArchives().map(entry => entry.year));
++    return archiveYearsOf(companies, companyId).filter(entry => closed.has(entry.year));
++  };
+   const archiveRefsReady = () => Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'archive_refs'"));
+   const ARCHIVE_RETURN_HELP = "İade, asıl faturası seçilmeden kaydedilmez. Ne yapmalı: Fatura → Satıştan İade (ya da Alıştan İade) penceresinde üstteki arama kutusundan faturayı yeniden seçin; geçen yılın faturaları listede ayrı grupta ('<yıl> (Devredilmiş Yıl)') durur.";
+   const returnOriginalMissing = (id, year = "") =>
+@@ -740,6 +744,7 @@
+    */
+   function returnOriginalOf(originalId, existing = null) {
+     const token = parseArchiveInvoiceId(originalId);
++    if (token && !existing && store.get("SELECT 1 AS found FROM invoices WHERE id = ?", token.id)) return invoiceRow(token.id);
+     if (token) {
+       const found = archivedOriginal(token.year, token.id);
+       if (!found) throw returnOriginalMissing(token.id, token.year);

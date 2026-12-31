@@ -1,0 +1,27 @@
+tohum 811 bitti (130 adım, kırık )
+FARK İKİZ[kilitli]
+  t812 #101 2027-01-01 kilit=2026-12-23 cari3 {"ad":"bağlıTahsilat","tt":450,"g":"2026-12-24","j":0,"ek":{}} E=409/doubtful-normal-exceeds Y=409/doubtful-normal-exceeds
+  cari3
+  Y {"bakiye":28234,"kuyruk":28234,"kayit":"open:10000:0|open:28234:28234","f":"issued:0","h120":0,"h128":28234}
+  K {"bakiye":28234,"kuyruk":23234,"kayit":"open:10000:0|open:28234:23234","f":"issued:0","h120":5000,"h128":23234}
+FARK MUTABAKAT-İKİSİ[kilitli]
+  t812 #127 2027-02-04 kilit=2026-12-31 cari5 {"ad":"kilit","g":"2026-12-31","kilit":true} E=200/ Y=200/
+  doubtful:records:,ledger:rule-diff:50
+FARK CÜMLE[kilitli]
+  t812 #129 2027-02-12 kilit=2026-12-31 cari0 {"ad":"şüpheli","tt":650,"g":"2027-01-18","v":"400"} E=409/ledger-integrity Y=409/ledger-integrity
+  E: İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (Şüpheli Alacak Kayıtları (kayıt = başlık = karşılık = değersiz satırı)). Hiçbir değişiklik yazılmadı; yöneticinize bildirin.
+  Y: Bu kayıt, 07.01.2027 tarihinde şüpheliden çıkarılan 232,34 TL tutarını değiştirir (bu kayıtla 182,34 TL kalırdı). Ne yapmalı: yeni bir kayıt giriyorsanız 07.01.2027 ya da sonraki bir tarihle girin. Kayıt gerçekten daha önceyse ya da var olan bir kaydı düzeltiyor veya siliyorsanız: önce cari kartı → Şüpheli Alacak'ta o şüpheli kaydını silin, sonra bu işlemi yeniden yapın; gerekiyorsa alacağı yeniden şüpheliye alın. Hiçbir değişiklik yazılmadı.
+tohum 812 bitti (135 adım, kırık k3,m)
+tohum 813 bitti (131 adım, kırık )
+tohum 814 bitti (130 adım, kırık )
+FARK İKİZ[kilitli]
+  t815 #111 2027-02-21 kilit=2027-01-04 cari0 {"ad":"bağlıTahsilat","tt":850,"g":"2027-02-07","j":1,"ek":{}} E=200/ Y=200/
+  cari0
+  Y {"bakiye":224078,"kuyruk":50000,"kayit":"released:148000:0|open:60000:50000","f":"issued:42500|issued:0|issued:56578|issued:70000|issued:55000","h120":174078,"h128":50000}
+  K {"bakiye":224078,"kuyruk":10000,"kayit":"released:148000:0|open:60000:10000","f":"issued:29078|issued:0|issued:60000|issued:70000|issued:55000","h120":214078,"h128":10000}
+tohum 815 bitti (131 adım, kırık k0)
+tohum 816 bitti (132 adım, kırık )
+tohum 817 bitti (130 adım, kırık )
+tohum 818 bitti (131 adım, kırık )
+SINIFLAR {"İKİZ[kilitli]":2,"MUTABAKAT-İKİSİ[kilitli]":1,"CÜMLE[kilitli]":1}
+İSTATİSTİK {"fatura:ok":160,"taksitliFatura:ok":20,"geriYükle:404":59,"iade:ok":96,"tahsilat:ok":55,"kayıtDüzelt:ok":19,"borç:ok":68,"şüpheli:doubtful-before-debt":3,"bağlıTahsilat:ok":107,"çek:ok":27,"çekreturn:409":1,"şüpheli:ok":54,"kilit:ok":45,"faturaDüzenle:invoice-locked":17,"iptal:period-locked":9,"çek:period-locked":4,"bağlıTahsilat:period-locked":10,"şüpheliÇöz:ok":9,"tahsilat:period-locked":8,"iade:return-exceeds":46,"borç:period-locked":11,"şüpheli:amount-range":15,"kayıtSil:ok":10,"iadeİptal:ok":4,"şüpheliSil:period-locked":3,"şüpheli:period-locked":13,"şüpheli:doubtful-exceeds-balance":24,"geriYükle:period-locked":10,"değersiz:doubtful-closed":8,"kayıtDüzelt:period-locked":20,"bağlıTahsilat:409":12,"faturaDüzenle:ok":8,"iptal:invoice-has-returns":3,"kayıtSil:period-locked":11,"bağlıTahsilat:doubtful-normal-exceeds":13,"öneri denendi":10,"değersiz:ok":11,"şüpheliÇöz:doubtful-closed":5,"iptal:ok":4,"şüpheli:ledger-integrity":1,"iade:period-locked":2,"şüpheliSil:ok":1,"geriYükle:ok":4,"iptal:doubtful-writeoff-balance":1,"iadeİptal:period-locked":3,"tahsilat:doubtful-normal-exceeds":4,"iade:chronology":2,"çekcollect:ok":2,"iade:doubtful-writeoff-balance":1,"iade:return-before-original":5,"çekbounce:ok":1,"kayıtDüzelt:cash-negative":1,"çek:cheque-invoice":2,"iade:invoice-invalid":2,"faturaDüzenle:invoice-not-issued":1,"iptal:invoice-cancelled":2,"çek:ledger-integrity":2,"şüpheliSil:doubtful-has-writeoffs":1}

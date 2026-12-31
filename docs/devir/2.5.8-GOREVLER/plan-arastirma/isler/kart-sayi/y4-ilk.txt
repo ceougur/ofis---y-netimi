@@ -1,0 +1,22 @@
+YANLIŞ 14 iki kart KISMEN, B kartından 500 | 700 | 100 | 600/200/0/0/0/400 | 600/500/0/0/0/100 <<< Gecikmiş beklenen 300 · kart 1 beklenen 600/0/0/0/0/600 · 15.05 Gecikmiş 400, beklenen 600
+YANLIŞ 17 iki kart KISMEN (fatura), 700, B'den 200 iade | 300 | 0 | 600/400/0/0/0/200 | 400/300/0/0/0/100 <<< kart 1 beklenen 600/600/0/0/0/0 · kart 2 beklenen 400/100/0/0/0/300 · 15.05 Gecikmiş 200, beklenen 0
+YANLIŞ 27 A TAM, B KISMEN, B kartından 500 | 700 | 100 | 600/200/0/0/0/400 | 600/500/0/0/0/100 <<< Gecikmiş beklenen 300 · kart 1 beklenen 600/0/0/0/0/600 · 15.05 Gecikmiş 400, beklenen 600
+YANLIŞ 21 tek borç 1200, iki kart KISMEN, 700 | 500 | 0 | 600/300/0/0/0/300 | 600/400/0/0/0/200 <<< kart 1 beklenen 600/400/0/0/0/200 · kart 2 beklenen 600/300/0/0/0/300
+TOPLAM doğru 33 / 37
+650                        bakiye 550 | tahsil/kalan A 350/250 B 300/300 
+1000                       bakiye 200 | tahsil/kalan A 600/0 B 400/200 
+asıl 700                   bakiye 500 | tahsil/kalan A 400/200 B 300/300 
+300+400                    bakiye 500 | tahsil/kalan A 400/200 B 300/300 
+1200 tamamı                bakiye 0 | tahsil/kalan A 600/0 B 600/0 
+vadesiz borçlar 700        bakiye 500 | tahsil/kalan A 400/200 B 300/300 
+ikisi tam bölünmüş 700     bakiye 500 | tahsil/kalan A 400/200 B 300/300 
+yalnız B kısmen 700        bakiye 500 | tahsil/kalan A 400/200 B 300/300 
+yalnız A kısmen 700        bakiye 500 | tahsil/kalan A 300/300 B 400/200 
+hiç bölünmemiş 700         bakiye 500 | tahsil/kalan A 600/0 B 100/500 
+kart-kismen-bolunmus-257.test.mjs çıkış 0  tests 16  pass 16  fail 0  cancelled 0  skipped 0 
+kart-bolunmemis-257.test.mjs çıkış 0  tests 48  pass 48  fail 0  cancelled 0  skipped 0 
+kart-borc-iade-257.test.mjs çıkış 0  tests 54  pass 54  fail 0  cancelled 0  skipped 0 
+kart-kucultme-257.test.mjs çıkış 0  tests 66  pass 66  fail 0  cancelled 0  skipped 0 
+kart-borc-gorunum-257.test.mjs çıkış 0  tests 26  pass 26  fail 0  cancelled 0  skipped 0 
+kart-kalan-sinir-255.test.mjs çıkış 0  tests 34  pass 34  fail 0  cancelled 0  skipped 0 
+izt3-stok-iade-canli-250.test.mjs çıkış 0  tests 5  pass 5  fail 0  cancelled 0  skipped 0 

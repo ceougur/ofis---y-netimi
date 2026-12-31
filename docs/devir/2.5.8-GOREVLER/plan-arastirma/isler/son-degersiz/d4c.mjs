@@ -1,0 +1,10 @@
+// D4 çare: kilitten sonra görünen 4.000 şüpheli; tahsilatın fatura bağı kaldırılır / kilit kaldırılır / Şüpheliden Çıkar.
+const agac = process.argv[2]; const { dosyaAc } = await import(`${agac}/test/fixtures/fatura-255-ortak.mjs`); const { removeTestDir } = await import(`${agac}/test/helpers.mjs`);
+for (const care of ["bağ kaldır", "kilit kaldır", "şüpheliden çıkar", "kaydı sil"]) {
+  const D = await dosyaAc("2026-11-05"); D.tik(); const C = await D.cari("Ahmet Bey"); const f = await D.fatura(C, "2026-11-05", { net: 5000 }); D.gun("2026-11-10"); await D.fatura(C, "2026-11-10", { kind: "purchase", net: 8000 }); D.gun("2026-11-20"); await D.fatura(C, "2026-11-20", { net: 12000, vade: "2027-02-10" });
+  D.gun("2026-12-10"); const did = (await D.supheli(C, 5000, "2026-12-10")).record.id; D.gun("2027-01-02"); const e = await D.kayit(C, "in", 5000, "2027-01-02", { invoiceId: f }); D.gun("2027-01-05"); await D.kilit("2026-12-31"); D.gun("2027-02-20");
+  const oku = async () => { const t = (await D.oku(`accounts/${C}`)).totals; const m = await D.mizan(); return `bakiye ${t.balance} şüpheli ${t.doubtfulQueue} gecikmiş ${t.overdueDebt} hatırlatma ${t.reminderDebt} 120 ${m["120"] || 0} 128 ${m["128"] || 0}`; }; console.log(care, "\n   önce", await oku());
+  let r; if (care === "bağ kaldır") r = await D.dene(`accounts/${C}/entries/${e.entryId ?? e.id}`, { kind: "in", amount: "5000", date: "2027-01-02", note: "in 5000", method: "cash", invoiceId: "", cashForce: true, similarOk: true }, "put"); else if (care === "kilit kaldır") r = { status: await D.kilit("").then(() => 200) }; else if (care === "kaydı sil") r = await D.dene(`accounts/${C}/doubtful/${did}`, undefined, "del"); else r = await D.dene(`accounts/${C}/doubtful/${did}/release`, { date: "2027-02-20" });
+  console.log("   ", r.status, r.code || "", (r.error || "").slice(0, 300)); console.log("   sonra", await oku()); let ok = "ok"; try { await D.mutabakat(""); } catch (x) { ok = x.message.slice(0, 200); } console.log("   mutabakat", ok); await D.close(); removeTestDir(D.yer.root);
+}
+process.exit(0);

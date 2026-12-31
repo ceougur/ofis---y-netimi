@@ -1,0 +1,12 @@
+200 200
+BOZUK değersiz 200  2.5.4: bakiye 900 şüpheli 100 kayıt kalan 100 değ 200 · Mutabakat ok
+   2.5.7: bakiye 900 şüpheli 0 kayıt kalan 0 değ 200 · Mutabakat Davalık: 21.01.2027 tarihli 200,00 TL Değersiz Alacak satırı, o gün kayıtta kalan şüpheli tutarı (100,00 TL) aşıyor. Ne yapmalı: ö
+   geriye tarihli 100 → 200   
+      bakiye 800 şüpheli 0 kayıt kalan 0 değ 200 · Mutabakat Davalık: 21.01.2027 tarihli 200,00 TL Değersiz Alacak satırı, o gün kayıtta kalan şüpheli tutarı (0,00 TL) aşıyor. Ne yapmalı: önc
+   çare: satır silindi 200  bakiye 1000 şüpheli 0 kayıt kalan 0 değ 0 · Mutabakat ok
+200 200
+SAĞLAM İKİZ değersiz 200  2.5.4: bakiye 1000 şüpheli 0 kayıt kalan 0 değ 100 · Mutabakat ok
+   2.5.7: bakiye 1000 şüpheli 0 kayıt kalan 0 değ 100 · Mutabakat ok
+   geriye tarihli 100 → 409 ledger-integrity Bu kayıtla carinin 21.01.2027 tarihli 100,00 TL Değersiz Alacak satırı şüpheli kaydın kalanını aşar: Değersiz Alacak, kayda düşen tahsilatlar çıkınca kalanı (en çok 0,00 TL) aşamaz. Ne yapmalı: önce Değersiz Alacak satırını silin (cari kartı → Şüpheli Alacak → 
+      bakiye 1000 şüpheli 0 kayıt kalan 0 değ 100 · Mutabakat ok
+   çare: satır silindi 200  bakiye 1100 şüpheli 100 kayıt kalan 100 değ 0 · Mutabakat ok

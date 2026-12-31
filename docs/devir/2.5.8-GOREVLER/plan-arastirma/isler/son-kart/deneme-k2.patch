@@ -1,0 +1,33 @@
+diff --git a/home/user/ofis---y-netimi/server/routes/invoices.mjs b/kopya/server/routes/invoices.mjs
+index 0879ae5..71f52f6 100644
+--- a/home/user/ofis---y-netimi/server/routes/invoices.mjs
++++ b/kopya/server/routes/invoices.mjs
+@@ -987,6 +987,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
+   // tutar bunu okur. DEĞİŞMEYEN: faturanın kendi açığı (ownOpen) — kapama, Mahsup sınırı (offsetCandidates.open), yazma yolları (coverState, ownTarget) ve birleşik
+   // listeler (net: TYK net kalanı; karar (5) netleşmesi ve şüpheli kuyruğu YALNIZ orada). Taksitli fatura (kendi kartı) ve iade belgesi kendi kuralında kalır.
+   function shownState(row, state) {
++    if (row.planId && state?.cardNoted > 0.005 && state.open > 0.005) {
++      const left = roundMoney(Math.max(0, state.open - state.cardNoted));
++      return left <= 0.005 ? { ...state, open: 0, state: "paid", label: PAY_STATES.paid } : { ...state, open: left };
++    }
+     const covered = Number(state?.covered) || 0;
+     if (!state || row.planId || INVOICE_KINDS[row.kind]?.return || !(covered > 0.005)) return state;
+     const open = roundMoney(Math.max(0, (Number(state.open) || 0) - covered));
+diff --git a/home/user/ofis---y-netimi/server/lib/obligation-queue.mjs b/kopya/server/lib/obligation-queue.mjs
+index 155bb75..62f3481 100644
+--- a/home/user/ofis---y-netimi/server/lib/obligation-queue.mjs
++++ b/kopya/server/lib/obligation-queue.mjs
+@@ -2424,6 +2424,13 @@ function assemble(input, side, net) {
+   }
+   // 2.5.3 P1c — KS43-1 = A / KS44-1 = A: yazıldığı anda bölünmüş 'Fazlasını Avans Yaz'lı tahsilatı olan kartlar (queueOnce card.splitOut) — kartın 'Tahsil Edilen'i karttan alınan paranın
+   // TAMAMI, Kalan tek kuyruktan (routes/plans.mjs withQueue / shownTotalsOf). Alan YALNIZ böyle kart varsa çıktıya girer — kayıt yoksa kuyruğun çıktısı AYNEN (alan eklenmez).
++  // Deneme (2.5.8 K2): taksitli faturanın kartını kapatan Alacak Yaz payı (kartın gösterilen Kalan'ından düşen tutar) fatura satırında ayrı alan.
++  for (const invoice of invoices) {
++    const row = invoice.planId ? out.get(invoice.id) : null;
++    if (!row) continue;
++    const noted = [...(installments.get(invoice.planId) || new Map()).values()].reduce((sum, item) => sum + cents(item.nettedNote || 0), 0);
++    if (noted > 0) row.cardNoted = tl(noted);
++  }
+   const avansSplit = new Set([...net.cards.values()].filter(card => card.splitOut > 0).map(card => card.planId));
+   const result = { invoices: out, entries, items: viewItems, invoiceNet, installments, ...(avansSplit.size ? { avansSplit } : {}), doubtful: { amount: tl(doubtful.amount), items: doubtful.items }, overdue, coverage, prepaidPasses: { count: Math.max(side.prepaidPasses || 0, net.prepaidPasses || 0), stable: side.prepaidStable !== false && net.prepaidStable !== false } };
+   // 2.5.2 KTA-IADE (a) — S-KTAH-1 = A (KULLANICI 10.12.2026 03:46 UTC, AYNEN: "soruların için önerilerini uygula" — "devirli = devirsiz: karşı yönlü iki belge birbirini yalnız Mahsup Et ile

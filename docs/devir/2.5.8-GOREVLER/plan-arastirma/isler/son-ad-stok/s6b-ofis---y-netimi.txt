@@ -1,0 +1,5 @@
+yük 5.43
+a kilitten sonra geri yükleme → {"geriYukle":"geri yükle: 409 {\"ok\":false,\"error\":\"Bu stok hareketi 10.12.2026 tarihli; 31.12.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız ","kart":100,"ayniMi":true,"k":{"invoices.relockBond":"{\"v\":1,\"chain\":[\"2026-12-31\"]}","ledger.lockedUntil":"2026-12-31"}}
+b geri yükle, sonra kilit → {"k":{"invoices.relockBond":"{\"v\":1,\"chain\":[\"2026-12-31\"]}","ledger.lockedUntil":"2026-12-31"}}
+d silinen 150, Aralık'ta elle 120, Ocak'ta geri → {"kart":120}
+çıkış 0

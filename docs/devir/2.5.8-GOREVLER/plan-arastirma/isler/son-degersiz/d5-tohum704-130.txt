@@ -1,0 +1,8 @@
+FARK İKİZ[kilitli]
+  t704 #75 2026-11-26 kilit=2026-10-10 cari2 {"ad":"bağlıTahsilat","tt":1000,"g":"2026-11-26","j":1,"ek":{}} E=409/doubtful-normal-exceeds Y=409/doubtful-normal-exceeds
+  cari2
+  Y {"bakiye":30230,"kuyruk":30230,"kayit":"open:35230:30230","f":"issued:0|issued:0|issued:0|issued:30230","h120":0,"h128":30230}
+  K {"bakiye":30230,"kuyruk":0,"kayit":"open:35230:0","f":"issued:0|issued:0|issued:0|issued:30230","h120":30230,"h128":0}
+tohum 704 bitti (135 adım, kırık k2)
+SINIFLAR {"İKİZ[kilitli]":1}
+İSTATİSTİK {"fatura:ok":23,"taksitliFatura:ok":3,"çek:ok":1,"borç:ok":7,"iade:ok":10,"bağlıTahsilat:ok":8,"faturaDüzenle:ok":2,"tahsilat:ok":7,"iptal:ok":3,"bağlıTahsilat:409":6,"geriYükle:404":6,"iade:return-exceeds":3,"faturaDüzenle:invoice-locked":3,"kilit:ok":7,"çekcollect:ok":1,"çekreturn:409":1,"şüpheli:ok":6,"tahsilat:period-locked":2,"bağlıTahsilat:doubtful-normal-exceeds":5,"öneri denendi":5,"değersiz:ok":2,"iade:invoice-invalid":4,"şüpheli:period-locked":1,"kayıtDüzelt:doubtful-normal-exceeds":1,"şüpheli:doubtful-exceeds-balance":4,"bağlıTahsilat:ledger-integrity":1,"şüpheliÇöz:ok":1,"kayıtSil:period-locked":2,"iptal:period-locked":2,"iptal:invoice-cancelled":1,"değersiz:doubtful-closed":2,"şüpheliSil:period-locked":2,"faturaDüzenle:invoice-not-issued":1,"kayıtSil:ok":1,"şüpheliSil:doubtful-has-writeoffs":1}

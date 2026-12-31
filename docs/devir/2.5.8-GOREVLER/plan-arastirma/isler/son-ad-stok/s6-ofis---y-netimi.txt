@@ -1,0 +1,9 @@
+yük 4.22
+2k ocak elle düzelt + kilit → {"kart":180,"acilis":"20 × 180 = 3600"}
+8 ocak alışı + geç aralık alışı → {"devirde":140,"ocak_iptal":140,"yenile":"done","sonra":180,"beklenen":100,"acilis":"20 × 100 = 2000"}
+8b ocak iptal yok → {"yenile":"done","kart":180,"beklenen":180,"acilis":"20 × 100 = 2000"}
+10a aralıkta silinen ocakta geri → {"kart":150,"acilis":"21 × 100 = 2100"}
+10a ikiz (silinmemiş) → {"kart":150,"acilis":"21 × 150 = 3150"}
+10a kilitsiz → {"kart":150,"acilis":"21 × 100 = 2100"}
+10b → {"kart":100,"beklenen":150}
+çıkış 0

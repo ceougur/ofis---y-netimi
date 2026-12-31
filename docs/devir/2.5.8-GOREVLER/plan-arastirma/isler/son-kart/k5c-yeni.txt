@@ -1,0 +1,17 @@
+(node:3107) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+m1 [10,8,3,2,1000,800]: bakiye -100 | purchase_return 200 açık 0 İade ; sale_return 300 açık 0 İade ; purchase 800 açık 0 Ödendi ; sale 1000 açık 0 Ödendi | özet açık 0 gecikmiş 0
+m2 [8,10,2,3,800,1000]: bakiye 100 | purchase_return 300 açık 0 İade ; sale_return 200 açık 0 İade ; purchase 1000 açık 0 Ödendi ; sale 800 açık 0 Ödendi | özet açık 0 gecikmiş 0
+m3 [10,8,2,2,1000,800]: bakiye 0 | purchase_return 200 açık 0 İade ; sale_return 200 açık 0 İade ; purchase 800 açık 0 Ödendi ; sale 1000 açık 0 Ödendi | özet açık 0 gecikmiş 0
+m4 [10,8,3,2,900,800]: bakiye 0 | purchase_return 200 açık 0 İade ; sale_return 300 açık 0 İade ; purchase 800 açık 0 Ödendi ; sale 1000 açık 0 Ödendi | özet açık 0 gecikmiş 0
+m5 [8,10,2,3,800,700]: bakiye -200 | purchase_return 300 açık 0 İade ; sale_return 200 açık 0 İade ; purchase 1000 açık 200 Vadesi Geçti ; sale 800 açık 0 Ödendi | özet açık 200 gecikmiş 200
+m6 [10,8,3,2,1200,800]: bakiye -300 | purchase_return 200 açık 0 İade ; sale_return 300 açık 0 İade ; purchase 800 açık 0 Ödendi ; sale 1000 açık 0 Ödendi | özet açık 0 gecikmiş 0
+m7 [10,8,1,5,1000,800]: bakiye 400 | purchase_return 500 açık 0 İade ; sale_return 100 açık 0 İade ; purchase 800 açık 0 Ödendi ; sale 1000 açık 0 Ödendi | özet açık 0 gecikmiş 0
+   Düzelt → Kapatılacak Fatura in 200 
+   Düzelt → Kapatılacak Fatura out 200 
+m1 çare: Kapatılacak Fatura seçildi: bakiye -100 | purchase_return 200 açık 200 İade ; sale_return 300 açık 300 İade ; purchase 800 açık 0 Ödendi ; sale 1000 açık 0 Ödendi | özet açık 500 gecikmiş 0
+0,1 adet iade 200 
+kart 10800 2000 8800 0·800·2000·2000·2000·2000
+tekkalem iade sonrası: bakiye 8800 | sale_return 1200 açık 0 İade ; sale 12000 açık 8800 Taksitte | özet açık 8800 gecikmiş 0
+tekkalem +8.800: bakiye 0 | sale_return 1200 açık 0 İade ; sale 12000 açık 0 Ödendi | özet açık 0 gecikmiş 0
+Mutabakat true

@@ -1,0 +1,10 @@
+   yanlış iadeden sonra (oturum) I borç 1200 gecikmiş 20000/0 açık 1: 200, 3: 1000
+   yanlış iadeden sonra (oturum) J borç 1200 gecikmiş 20000/0 açık 2: 200, 4: 1000
+   (a) I iptal + ilk satırdan I borç 1200 gecikmiş 50000/0 açık 1: 500, 3: 700
+   (a) I iptal + ilk satırdan J borç 1200 gecikmiş 20000/0 açık 2: 200, 4: 1000
+Bitir done
+   yeni yıl I borç 1200 gecikmiş 50000/0 açık 1: 500, 3: 700
+   yeni yıl J borç 1200 gecikmiş 20000/0 açık 2: 200, 4: 1000
+2. Yenile Bitir done
+   (b) 2. Yenile'den sonra I borç 1200 gecikmiş 50000/0 açık 1: 500, 3: 700
+   (b) 2. Yenile'den sonra J borç 1200 gecikmiş 50000/0 açık 2: 500, 4: 700

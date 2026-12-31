@@ -1,0 +1,35 @@
+devir tamam
+===== DEVREDİLMEMİŞ başlangıç bakiye 0 gecikmiş 0 | 102=4900 108=0 120=0 653=100 610=0 | POS bekleyen 0
+asıl satış listesi 200 [["2026-10-10",100000,null],["2026-10-10",100000,null],["2026-10-10",100000,null],["2026-10-10",100000,null],["2026-10-10",100000,null]]
+A Otomatik 300: 200 
+A Otomatik 1500: 400 Asıl POS işlemini seçin (POS İadesi hangi kart tahsilatının iadesi?) ya da eski satışın iadesiyse "Kaynaksız (Eski Satış)" işaretleyin.
+  A bakiye 300 gecikmiş 300 | 102=4900 108=-294 120=300 653=94 610=0 | POS bekleyen -294
+B Kaynaksız 1500 (satış 1000): 200 
+  B bakiye 1500 gecikmiş 0 | 102=4900 108=-1794 120=1800 653=94 610=0 | POS bekleyen -1794
+C Kaynaksız 1000 iki kez: 200  / 409 Aynı iş gününde aynı hesapta aynı tutarda benzer bir işlem kayıtlı (BNK-2027-000003, 10.01.2027, Ofis yöneticisi). Gerçekten ikinci bir işlemse "Yine de Kaydet" ile kaydedin. / similarOk 200 
+  C bakiye 2000 gecikmiş 0 | 102=4900 108=-3794 120=3800 653=94 610=0 | POS bekleyen -3794
+D nakit 1500: 200 
+  D bakiye 1500 gecikmiş 0 | 102=4900 108=-3794 120=5300 653=94 610=0 | POS bekleyen -3794
+E iade faturası 200, POS otomatik 200 200 "" | bakiye 0 gecikmiş 0 | 102=4900 108=-3990 120=5300 653=90 610=200 | POS bekleyen -3990
+E iade faturası 200, Kaynaksız 200 200 "" | bakiye 0 gecikmiş 0 | 102=4900 108=-4190 120=5300 653=90 610=400 | POS bekleyen -4190
+E iade faturası 200, Kaynaksız 500 400 "Ödemeler (500,00 TL) faturanın ödenecek tutarını (200,00 TL) aşıyor." | bakiye 0 gecikmiş 0 | 102=4900 108=-4190 120=5300 653=90 610=400 | POS bekleyen -4190
+aktarımdan sonra bakiye 1500 gecikmiş 1500 | 102=710 108=0 120=5300 653=90 610=400 | POS bekleyen 0
+Mutabakat true []
+POS hareketleri [["01.01.2027","","Devir","Dönem başı banka ve pos","","","4.900,00 TL",""],["10.01.2027","Kredi Kartı","Cari","Kart A · POS İadesi","","300,00 TL","4.600,00 TL","Ofis yöneticisi"],["10.01.2027","Kredi Kartı","Cari","Kart B · POS İadesi","","1.500,00 TL","3.100,00 TL","Ofis yöneticisi"],["10.01.2027","Kredi Kartı","Cari","Kart C · POS İadesi","","1.000,00 TL","2.100,00 TL","Ofis yöneticisi"],["10.01.2027","Kredi Kartı","Cari","Kart C · POS İadesi","","1.000,00 TL","1.100,00 TL","Ofis yöneticisi"],["10.01.2027","Kredi Kartı","Fatura","Satıştan İade IAD2027000000001 · ödeme · Kart E","","200,00 TL","900,00 TL","Ofis yöneticisi"],["10.01.2027","Kredi Kartı","Fatura","Satıştan İade IAD2027000000002 · ödeme · Kart E","","200,00 TL","700,00 TL","Ofis yöneticisi"],["12.01.2027","POS","Banka Fişi","POS Gün Sonu · Ziraat POS (Transfer Giriş: 4.190,00 TL)","10,00 TL","","4.900,00 TL",""],["12.01.2
+===== DEVİRLİ başlangıç bakiye 0 gecikmiş 0 | 102=4900 108=0 120=0 653=0 610=0 | POS bekleyen 0
+asıl satış listesi 200 []
+A Otomatik 300: 400 Asıl POS işlemini seçin (POS İadesi hangi kart tahsilatının iadesi?) ya da eski satışın iadesiyse "Kaynaksız (Eski Satış)" işaretleyin.
+A Otomatik 1500: 400 Asıl POS işlemini seçin (POS İadesi hangi kart tahsilatının iadesi?) ya da eski satışın iadesiyse "Kaynaksız (Eski Satış)" işaretleyin.
+  A bakiye 0 gecikmiş 0 | 102=4900 108=0 120=0 653=0 610=0 | POS bekleyen 0
+B Kaynaksız 1500 (satış 1000): 200 
+  B bakiye 1500 gecikmiş 0 | 102=4900 108=-1500 120=1500 653=0 610=0 | POS bekleyen -1500
+C Kaynaksız 1000 iki kez: 200  / 409 Aynı iş gününde aynı hesapta aynı tutarda benzer bir işlem kayıtlı (BNK-2027-000003, 10.01.2027, Ofis yöneticisi). Gerçekten ikinci bir işlemse "Yine de Kaydet" ile kaydedin. / similarOk 200 
+  C bakiye 2000 gecikmiş 0 | 102=4900 108=-3500 120=3500 653=0 610=0 | POS bekleyen -3500
+D nakit 1500: 200 
+  D bakiye 1500 gecikmiş 0 | 102=4900 108=-3500 120=5000 653=0 610=0 | POS bekleyen -3500
+E iade faturası 200, POS otomatik 200 400 "Asıl POS işlemini seçin (POS İadesi hangi kart tahsilatının iadesi?) ya da eski satışın iadesiyse \"Kaynaksız (Eski Satış)\" işaretleyin." | bakiye 0 gecikmiş 0 | 102=4900 108=-3500 120=5000 653=0 610=0 | POS bekleyen -3500
+E iade faturası 200, Kaynaksız 200 200 "" | bakiye 0 gecikmiş 0 | 102=4900 108=-3700 120=5000 653=0 610=200 | POS bekleyen -3700
+E iade faturası 200, Kaynaksız 500 400 "Ödemeler (500,00 TL) faturanın ödenecek tutarını (200,00 TL) aşıyor." | bakiye 0 gecikmiş 0 | 102=4900 108=-3700 120=5000 653=0 610=200 | POS bekleyen -3700
+aktarımdan sonra bakiye 1500 gecikmiş 1500 | 102=1200 108=0 120=5000 653=0 610=200 | POS bekleyen 0
+Mutabakat true []
+POS hareketleri [["01.01.2027","","Devir","Dönem başı banka ve pos","","","0,00 TL",""],["01.01.2027","Havale / EFT","Banka Fişi","Açılış Bakiyesi · Ziraat Vadesiz (Açılış ve Devir Düzeltmesi: +4.900,00 TL)","","","4.900,00 TL","Ofis yöneticisi"],["10.01.2027","Kredi Kartı","Cari","Kart B · POS İadesi","","1.500,00 TL","3.400,00 TL","Ofis yöneticisi"],["10.01.2027","Kredi Kartı","Cari","Kart C · POS İadesi","","1.000,00 TL","2.400,00 TL","Ofis yöneticisi"],["10.01.2027","Kredi Kartı","Cari","Kart C · POS İadesi","","1.000,00 TL","1.400,00 TL","Ofis yöneticisi"],["10.01.2027","Kredi Kartı","Fatura","Satıştan İade IAD2027000000001 · ödeme · Kart E","","200,00 TL","1.200,00 TL","Ofis yöneticisi"],["12.01.2027","POS","Banka Fişi","POS Gün Sonu · Ziraat POS (Transfer Giriş: 3.700,00 TL)","","","4.900,00 TL",""],["12.01.2027","Havale / EFT","Banka Fişi","POS Gün Sonu · Ziraat POS (Transfer Çıkış: 3.700,00 TL)

@@ -1,0 +1,3 @@
+tohum 704 bitti (73 adım, kırık )
+SINIFLAR {}
+İSTATİSTİK {"fatura:ok":15,"taksitliFatura:ok":1,"çek:ok":1,"borç:ok":4,"iade:ok":3,"bağlıTahsilat:ok":5,"faturaDüzenle:ok":2,"tahsilat:ok":4,"iptal:ok":3,"bağlıTahsilat:409":3,"geriYükle:404":3,"iade:return-exceeds":2,"faturaDüzenle:invoice-locked":2,"kilit:ok":5,"çekcollect:ok":1,"çekreturn:409":1,"şüpheli:ok":3,"tahsilat:period-locked":1,"bağlıTahsilat:doubtful-normal-exceeds":3,"öneri denendi":3,"değersiz:ok":1,"iade:invoice-invalid":3,"şüpheli:amount-range":1,"kayıtDüzelt:ok":1,"şüpheli:doubtful-exceeds-balance":1,"şüpheliÇöz:ok":1}

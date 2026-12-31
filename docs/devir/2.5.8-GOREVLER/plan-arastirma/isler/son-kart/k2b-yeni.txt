@@ -1,0 +1,19 @@
+(node:29414) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+200 
+bağsızTahsilat cariden + Tahsilat 12.000 (kart seçmeden): kart T12000 tahsil 12000 iade 0 alacak 0 alış 0 KALAN 0 | cari 0 | FATURA liste 0 Ödendi, pencere 0 Ödendi | liste özeti açık 0 gecikmiş 0
+alış 200 
+alış 1.200 alış + 10.800 tahsilat: kart T12000 tahsil 10800 iade 0 alacak 0 alış 1200 KALAN 0 | cari 0 | FATURA liste 1200 Taksitte, pencere 1200 Taksitte | liste özeti açık 2400 gecikmiş 0  <<BORÇ YOK, FATURA AÇIK
+indirimsonraİade indirim 1.200 + 10.800: kart T12000 tahsil 10800 iade 0 alacak 1200 alış 0 KALAN 0 | cari 0 | FATURA liste 0 Ödendi, pencere 0 Ödendi | liste özeti açık 0 gecikmiş 0
+alacakYazTam tamamı Alacak Yaz: kart T12000 tahsil 0 iade 0 alacak 12000 alış 0 KALAN 0 | cari 0 | FATURA liste 0 Ödendi, pencere 0 Ödendi | liste özeti açık 0 gecikmiş 0
+Alacak Yaz sil 200 
+indirimsonraİade Alacak Yaz silindi: kart T12000 tahsil 10800 iade 0 alacak 0 alış 0 KALAN 1200 | cari 1200 | FATURA liste 1200 Taksitte, pencere 1200 Taksitte | liste özeti açık 1200 gecikmiş 0
+indirimsonraİade 4 adet iade faturası: kart T10800 tahsil 10800 iade 0 alacak 0 alış 0 KALAN 0 | cari 0 | FATURA liste 0 Ödendi, pencere 0 Ödendi | liste özeti açık 0 gecikmiş 0
+1 adet × 1.200 iade 200 
+tekKalemİade fiyat farkı iadesi: kart T2000 tahsil 2000 iade 0 alacak 0 alış 0 KALAN 0 | cari -2000 | FATURA liste 0 Ödendi, pencere 0 Ödendi | liste özeti açık 0 gecikmiş 0
+409
+tekKalemİade +8.800: kart T2000 tahsil 2000 iade 0 alacak 0 alış 0 KALAN 0 | cari -2000 | FATURA liste 0 Ödendi, pencere 0 Ödendi | liste özeti açık 0 gecikmiş 0
+vadeli taksitsiz fatura: indirim + 10.800:  | cari 0 | FATURA liste 1200 Vadesi Geçti, pencere 1200 Vadesi Geçti | liste özeti açık 1200 gecikmiş 1200  <<BORÇ YOK, FATURA AÇIK
+Mahsup Et 200 
+vadeli Mahsup Et sonrası:  | cari 0 | FATURA liste 0 Ödendi, pencere 0 Ödendi | liste özeti açık 0 gecikmiş 0
+Mutabakat true

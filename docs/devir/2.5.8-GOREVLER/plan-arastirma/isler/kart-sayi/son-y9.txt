@@ -1,0 +1,76 @@
+kopya TOPLAM doğru 36 / 45
+kopyak TOPLAM doğru 43 / 45
+kart-iki-kismen-258.test.mjs çıkış 0  tests 18  pass 18  fail 0  cancelled 0  skipped 0 
+yazıldı
+== kopyab
+700 Aralık'ta            bakiye 500 12.05 Gecikmiş 0 | kartlar 600/300/300 | 600/300/300
+1200 Aralık'ta           bakiye 0 12.05 Gecikmiş 0 | kartlar 600/300/300 | 600/300/300
+300 Aralık + 400 Ocak    bakiye 500 12.05 Gecikmiş 0 | kartlar 600/300/300 | 600/300/300
+fatura, 700              bakiye 500 12.05 Gecikmiş 0 | kartlar 600/400/200 | 600/300/300
+para yok                 bakiye 1200 12.05 Gecikmiş 600 | kartlar 600/0/600 | 600/0/600
+Mutabakat Testi true
+== kopya
+700 Aralık'ta            bakiye 500 12.05 Gecikmiş 200 | kartlar 600/400/200 | 600/300/300
+1200 Aralık'ta           bakiye 0 12.05 Gecikmiş 0 | kartlar 600/600/0 | 600/600/0
+300 Aralık + 400 Ocak    bakiye 500 12.05 Gecikmiş 200 | kartlar 600/400/200 | 600/300/300
+fatura, 700              bakiye 500 12.05 Gecikmiş 200 | kartlar 600/400/200 | 600/300/300
+para yok                 bakiye 1200 12.05 Gecikmiş 900 | kartlar 600/0/600 | 600/0/600
+Mutabakat Testi true
+ADIM1
+y9 tohum 2: ölçülen 47 (atlanan 3) | Kalan toplamı ≠ bakiye 0 (ikizde 0) | Gecikmiş ≠ ikiz 0 | kart sayıları ≠ ikiz 2
+kalan düzelen 3 BOZULAN 0 []
+gec düzelen 10 BOZULAN 0 []
+kart düzelen 7 BOZULAN 0 []
+tam bölünmüş ikizde değişen 0 []
+y9 tohum 11: ölçülen 50 (atlanan 0) | Kalan toplamı ≠ bakiye 0 (ikizde 0) | Gecikmiş ≠ ikiz 0 | kart sayıları ≠ ikiz 2
+kalan düzelen 2 BOZULAN 0 []
+gec düzelen 9 BOZULAN 0 []
+kart düzelen 2 BOZULAN 0 []
+tam bölünmüş ikizde değişen 0 []
+y9 tohum 12: ölçülen 48 (atlanan 2) | Kalan toplamı ≠ bakiye 0 (ikizde 0) | Gecikmiş ≠ ikiz 0 | kart sayıları ≠ ikiz 0
+kalan düzelen 0 BOZULAN 0 []
+gec düzelen 6 BOZULAN 0 []
+kart düzelen 3 BOZULAN 0 []
+tam bölünmüş ikizde değişen 0 []
+y9 tohum 13: ölçülen 46 (atlanan 4) | Kalan toplamı ≠ bakiye 0 (ikizde 2) | Gecikmiş ≠ ikiz 2 | kart sayıları ≠ ikiz 4
+kalan düzelen 3 BOZULAN 0 []
+gec düzelen 7 BOZULAN 0 []
+kart düzelen 4 BOZULAN 0 []
+tam bölünmüş ikizde değişen 0 []
+y9 tohum 14: ölçülen 50 (atlanan 0) | Kalan toplamı ≠ bakiye 0 (ikizde 4) | Gecikmiş ≠ ikiz 4 | kart sayıları ≠ ikiz 6
+kalan düzelen 5 BOZULAN 0 []
+gec düzelen 10 BOZULAN 0 []
+kart düzelen 5 BOZULAN 1 ['11']
+tam bölünmüş ikizde değişen 0 []
+y9 tohum 15: ölçülen 48 (atlanan 2) | Kalan toplamı ≠ bakiye 0 (ikizde 0) | Gecikmiş ≠ ikiz 1 | kart sayıları ≠ ikiz 1
+kalan düzelen 5 BOZULAN 0 []
+gec düzelen 10 BOZULAN 0 []
+kart düzelen 9 BOZULAN 1 ['43']
+tam bölünmüş ikizde değişen 0 []
+ADIM2
+y9 tohum 101: ölçülen 59 (atlanan 1) | Kalan toplamı ≠ bakiye 1 (ikizde 1) | Gecikmiş ≠ ikiz 1 | kart sayıları ≠ ikiz 3
+kalan düzelen 0 BOZULAN 0 []
+gec düzelen 6 BOZULAN 0 []
+kart düzelen 2 BOZULAN 0 []
+tam bölünmüş ikizde değişen 0 []
+bugun tohum 102: ölçülen 58 (atlanan 2) | Kalan toplamı ≠ bakiye 3 (ikizde 1) | Gecikmiş ≠ ikiz 6 | kart sayıları ≠ ikiz 6
+y9 tohum 102: ölçülen 58 (atlanan 2) | Kalan toplamı ≠ bakiye 0 (ikizde 1) | Gecikmiş ≠ ikiz 1 | kart sayıları ≠ ikiz 3
+kalan düzelen 3 BOZULAN 0 []
+gec düzelen 5 BOZULAN 0 []
+kart düzelen 3 BOZULAN 0 []
+tam bölünmüş ikizde değişen 0 []
+bugun tohum 103: ölçülen 59 (atlanan 1) | Kalan toplamı ≠ bakiye 5 (ikizde 2) | Gecikmiş ≠ ikiz 8 | kart sayıları ≠ ikiz 9
+y9 tohum 103: ölçülen 59 (atlanan 1) | Kalan toplamı ≠ bakiye 1 (ikizde 2) | Gecikmiş ≠ ikiz 1 | kart sayıları ≠ ikiz 3
+kalan düzelen 4 BOZULAN 0 []
+gec düzelen 8 BOZULAN 1 ['59']
+kart düzelen 6 BOZULAN 0 []
+tam bölünmüş ikizde değişen 0 []
+ADIM3
+kart-kismen-bolunmus-257.test.mjs çıkış 0  tests 16  pass 16  fail 0  cancelled 0  skipped 0 
+kart-kucultme-257.test.mjs çıkış 0  tests 66  pass 66  fail 0  cancelled 0  skipped 0 
+birlesik-d-eiv-pos-bag-252.test.mjs çıkış 0  tests 13  pass 13  fail 0  cancelled 0  skipped 0 
+c7b-kitap-turetme-250.test.mjs çıkış 0  tests 7  pass 7  fail 0  cancelled 0  skipped 0 
+c7b-tur3-eski-surum-250.test.mjs çıkış 0  tests 0  pass 0  fail 0  cancelled 0  skipped 0 
+c7b-tur3-hiz-250.test.mjs çıkış 0  tests 3  pass 3  fail 0  cancelled 0  skipped 0 
+c7b-tur3-kart-250.test.mjs çıkış 1  tests 6  pass 5  fail 1  cancelled 0  skipped 0 
+not ok 1 - test/c7b-tur3-kart-250.test.mjs

@@ -1,0 +1,22 @@
+#### kilitli
+ADAY MÜŞTERİ alış 12.000 · satış 1.200 · satış 12.000 {"open":12000,"suggest":12000,"inv":[[12000,null,null]],"ent":[]}
+ADAY TEDARİKÇİ satış 12.000 · alış 1.200 · alış 12.000 {"open":12000,"suggest":12000,"inv":[[12000,null,null]],"ent":[]}
+önce           MÜŞTERİ alış 12.000 · satış 1.200 · satış 12.000 - | bakiye 1200 Gecikmiş 0 VT 1200  [["2026-07-05",1200]] AF [["Borç (Alış)","12.000,00 TL"],["Alacak (Satış)","1.200,00 TL"],["Alacak (Satış)","12.000,00 TL"]] liste gecikmiş 0 
+önce           TEDARİKÇİ satış 12.000 · alış 1.200 · alış 12.000 - | bakiye -1200 Gecikmiş 0 VT -1200  [["2026-07-05",1200]] AF [["Alacak (Satış)","12.000,00 TL"],["Borç (Alış)","1.200,00 TL"],["Borç (Alış)","12.000,00 TL"]] liste gecikmiş 0 
+mahsup         MÜŞTERİ alış 12.000 · satış 1.200 · satış 12.000 12000:200  | bakiye 1200 Gecikmiş 0 VT 0 <<< FARK [] AF [["Alacak (Satış)","1.200,00 TL"]] liste gecikmiş 0 
+mahsup         TEDARİKÇİ satış 12.000 · alış 1.200 · alış 12.000 12000:200  | bakiye -1200 Gecikmiş 0 VT 0 <<< FARK [] AF [["Borç (Alış)","1.200,00 TL"]] liste gecikmiş 0 
+20.07          MÜŞTERİ alış 12.000 · satış 1.200 · satış 12.000 12000:200  | bakiye 1200 Gecikmiş 1200 VT 0 <<< FARK [] AF [["Alacak (Satış)","1.200,00 TL"]] liste gecikmiş 1200 
+20.07          TEDARİKÇİ satış 12.000 · alış 1.200 · alış 12.000 12000:200  | bakiye -1200 Gecikmiş 0 VT 0 <<< FARK [] AF [["Borç (Alış)","1.200,00 TL"]] liste gecikmiş 0 
+kilit 31.07    MÜŞTERİ alış 12.000 · satış 1.200 · satış 12.000 12000:200  | bakiye 1200 Gecikmiş 1200 VT 0 <<< FARK [] AF [["Alacak (Satış)","1.200,00 TL"]] liste gecikmiş 1200 
+kilit 31.07    TEDARİKÇİ satış 12.000 · alış 1.200 · alış 12.000 12000:200  | bakiye -1200 Gecikmiş 0 VT 0 <<< FARK [] AF [["Borç (Alış)","1.200,00 TL"]] liste gecikmiş 0 
+ÇARE 10.800    MÜŞTERİ alış 12.000 · satış 1.200 · satış 12.000 kaldır 409 "Bu mahsup 06.07.2026 tarihli; 31.07.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin k, 10.800 409 | bakiye 1200 Gecikmiş 1200 VT 0 <<< FARK [] AF [["Alacak (Satış)","1.200,00 TL"]] liste gecikmiş 1200 
+ÇARE 10.800    TEDARİKÇİ satış 12.000 · alış 1.200 · alış 12.000 kaldır 409 "Bu mahsup 06.07.2026 tarihli; 31.07.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin k, 10.800 409 | bakiye -1200 Gecikmiş 0 VT 0 <<< FARK [] AF [["Borç (Alış)","1.200,00 TL"]] liste gecikmiş 0 
+#### kilitsiz
+ADAY MÜŞTERİ alış 12.000 · satış 1.200 · satış 12.000 {"open":12000,"suggest":12000,"inv":[[12000,null,null]],"ent":[]}
+ADAY TEDARİKÇİ satış 12.000 · alış 1.200 · alış 12.000 {"open":12000,"suggest":12000,"inv":[[12000,null,null]],"ent":[]}
+önce           MÜŞTERİ alış 12.000 · satış 1.200 · satış 12.000 - | bakiye 1200 Gecikmiş 0 VT 1200  [["2026-07-05",1200]] AF [["Borç (Alış)","12.000,00 TL"],["Alacak (Satış)","1.200,00 TL"],["Alacak (Satış)","12.000,00 TL"]] liste gecikmiş 0 
+önce           TEDARİKÇİ satış 12.000 · alış 1.200 · alış 12.000 - | bakiye -1200 Gecikmiş 0 VT -1200  [["2026-07-05",1200]] AF [["Alacak (Satış)","12.000,00 TL"],["Borç (Alış)","1.200,00 TL"],["Borç (Alış)","12.000,00 TL"]] liste gecikmiş 0 
+mahsup         MÜŞTERİ alış 12.000 · satış 1.200 · satış 12.000 12000:200  | bakiye 1200 Gecikmiş 1200 VT 1200  [["2026-06-30",1200]] AF [["Alacak (Satış)","1.200,00 TL"]] liste gecikmiş 1200 
+mahsup         TEDARİKÇİ satış 12.000 · alış 1.200 · alış 12.000 12000:200  | bakiye -1200 Gecikmiş 0 VT -1200  [["2026-06-30",1200]] AF [["Borç (Alış)","1.200,00 TL"]] liste gecikmiş 0 
+20.07          MÜŞTERİ alış 12.000 · satış 1.200 · satış 12.000 12000:200  | bakiye 1200 Gecikmiş 1200 VT 1200  [["2026-06-30",1200]] AF [["Alacak (Satış)","1.200,00 TL"]] liste gecikmiş 1200 
+20.07          TEDARİKÇİ satış 12.000 · alış 1.200 · alış 12.000 12000:200  | bakiye -1200 Gecikmiş 0 VT -1200  [["2026-06-30",1200]] AF [["Borç (Alış)","1.200,00 TL"]] liste gecikmiş 0 

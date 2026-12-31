@@ -1,0 +1,12 @@
+(node:30464) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30464) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+aç 200
+aç 200
+yeniden bölündü + 1.000 MB: cari 7000 gecikmiş 0 active T12000 tahsil 5000 kalan 7000 {27-02-20 3000:0 27-03-20 3000:1000 27-04-20 3000:3000 27-05-20 3000:3000}
+yeniden bölündü + 1.000 YB: cari 7000 gecikmiş 0 active T12000 tahsil 5000 kalan 7000 {27-02-20 3000:0 27-03-20 3000:1000 27-04-20 3000:3000 27-05-20 3000:3000}
+Devri Yenile done ""
+Devri Yenile sonrası MB: cari 7000 gecikmiş 0 active T12000 tahsil 5000 kalan 7000 {27-02-20 3000:0 27-03-20 3000:1000 27-04-20 3000:3000 27-05-20 3000:3000}
+Devri Yenile sonrası YB: cari 7000 gecikmiş 0 active T12000 tahsil 5000 kalan 7000 {27-02-20 3000:0 27-03-20 3000:1000 27-04-20 3000:3000 27-05-20 3000:3000}
+Mutabakat true

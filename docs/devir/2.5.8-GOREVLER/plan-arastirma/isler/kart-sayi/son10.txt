@@ -1,0 +1,34 @@
+soru değişen satır 0
+k22b değişen satır 0
+k23 değişen satır 0
+k2463 değişen satır 0
+k31 değişen satır 5
+k67 değişen satır 0
+k7n değişen satır 0
+k92 değişen satır 0
+n102 değişen satır 0
+        65000/52000/7000/0/0/6000/0 active [2026-11-13:60→60]
+        33000/19000/0/0/0/14000/0 active []
+{}
+{"agac":"kopyat","tohum":"24","dizi":60,"sorunlu":0,"sonAdim":{},"redler":{"karttan:409:plan-overpay":5}}
+{"agac":"kopyat","tohum":"31","dizi":60,"sorunlu":0,"sonAdim":{},"redler":{"karttan:409:plan-overpay":11}}
+{"agac":"kopyat","tohum":"33","dizi":60,"sorunlu":0,"sonAdim":{},"redler":{"karttan:409:plan-overpay":2}}
+{"agac":"kopyat","tohum":"41","dizi":60,"sorunlu":0,"sonAdim":{},"redler":{"karttan:409:plan-overpay":5,"iade:400:return-exceeds":3}}
+700 Aralık'ta            bakiye 500 12.05 Gecikmiş 200 | kartlar 600/400/200 | 600/300/300
+1200 Aralık'ta           bakiye 0 12.05 Gecikmiş 0 | kartlar 600/600/0 | 600/600/0
+300 Aralık + 400 Ocak    bakiye 500 12.05 Gecikmiş 200 | kartlar 600/400/200 | 600/300/300
+fatura, 700              bakiye 500 12.05 Gecikmiş 200 | kartlar 600/400/200 | 600/300/300
+para yok                 bakiye 1200 12.05 Gecikmiş 900 | kartlar 600/0/600 | 600/0/600
+Mutabakat Testi true
+0
+yanında 300 kartsız borç   başta                  bakiye 900 | kart Toplam 600 Kalan 600 active
+yanında 300 kartsız borç   iade 400               bakiye 500 | kart Toplam 500 Kalan 200 active
+yanında 300 kartsız borç   borç silinir (200)     bakiye -100 | kart Toplam 0 Kalan 0 closed
+yanında 300 kartsız borç   iade silinir (200)     bakiye 300 | kart Toplam 100 Kalan 100 closed
+  ✓ cek-sil-geri: 11 dizi, aynı 11, farklı 0, karar istisnası 0, reddedilen 0
+Toplam: 200 dizi, aynı 200, farklı 0; karşılaştırılmayan 0 (S206 / S210 / S211 = A 0, bunların 0 tanesinde öbür kart da kaydı; reddedilen geri alma 0)
+ikiz: 200 geçti, 0 kaldı
+  İade yolları (kabul edilen): {"stok-alis-iade/account":11,"stok-nakit-iade":13,"fatura-taksit-nakit-iade":8,"fatura-pesin-taksit":8,"stok-alis-iade/cash":11}
+  Mutabakat kapısı süresi: ortanca 36 ms, en çok 93 ms
+  ✓ Her işlemden sonra Kasa, cariler, stok, taksit kartları, faturalar, çek/senet ve ana defter kuruşu kuruşuna tutarlı.
+SON10

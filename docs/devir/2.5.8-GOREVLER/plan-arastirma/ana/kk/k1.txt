@@ -1,0 +1,45 @@
+FT 1. ödeme: Toplam 12000 Tahsil 2000 Kalan 10000 cari 10000 gecikmiş 0 fatura kalan 10000 ödendi 2000 | 2026-12-20 2000:0 2027-01-20 2000:2000 2027-02-20 2000:2000 2027-03-20 2000:2000 2027-04-20 2000:2000 2027-05-20 2000:2000
+FT 5 sil: Toplam 12000 Tahsil 2000 Kalan 10000 cari 10000 gecikmiş 8000 fatura kalan 10000 ödendi 2000 | 2026-12-20 2000:2000
+FT 2. ödeme: Toplam 12000 Tahsil 6000 Kalan 6000 cari 8000 gecikmiş 6000 fatura kalan 8000 ödendi 4000 | 2026-12-20 2000:2000  <<FARK
+{"id":"plan-d8d25714-cef3-43f8-9b28-ebc565e196a9","accountId":"account-d05768a7-55e1-4a1a-878d-ee814c19a21f","refNo":"1","registeredOn":"2026-11-05","caseKey":"","caseSource":"","caseTitle":"","groupId":null,"subgroupId":null,"name":"FT1","note":"Satış Faturası FIS2026000000001","phone":"","total":12000,"status":"active","coversBalance":1,"closedAt":null,"closeRule":"","invoiceId":"invoice-96e38bcb-7bcd-4e7c-9946-c8f1b629ea8c","invoiceNumber":"FIS2026000000001","createdBy":"user-d2bc84e4-fc58-4d76-a174-eef2149c6a69","createdAt":"2026-12-08T10:00:00.063Z","updatedAt":"2026-12-08T10:00:00.063Z","actorName":"Ofis yöneticisi","groupName":"","subgroupName":"","accountName":"FT1","accountRef":"1","items":[{"id":"item-35a39c79-3002-4a5e-8c6d-1d9c47b418ac","seq":1,"dueDate":"2026-12-20","amount":2000,"note":"","updatedAt":"2026-12-08T10:00:00.064Z","paid":0,"remaining":2000,"ownPaid":2000,"ownRemaining":0,"partial":false,"days":12,"state":"open","returned":0,"nettedNote":0,"nettedBuy":0,"held":0,"accountPaid":0,"no":1}],"totals":{"total":12000,"planned":2000,"unplanned":10000,"paidIn":4000,"paidOut":0,"paid":6000,"remaining":6000,"ownPaid":4000,"ownRemaining":8000,"extra":2000,"overdue":6000,"overdueCount":0,"returned":0,"nettedNote":0,"nettedBuy":0,"queueRemaining":8000,"accountPaid":0,"overdueRest":6000,"overdueExtras":[{"key":"rest","label":"Taksitlendirilmemiş Kalan","amount":6000}],"ownOverdue":0},"next":{"id":"item-35a39c79-3002-4a5e-8c6d-1d9c47b418ac","seq":1,"dueDate":"2026-12-20","remaining":2000,"days":12,"state":"open","no":1},"state":"overdue","deleteBlock":"","entries":[{"id":"entry-36ae1841-cfd5-4f30-b14d-3a9062307e77","itemId":null,"kind":"in","amount":2000,"date":"2026-12-08","note":"","method":"cash","receiptNo":1,"chequeId":"","opening":false,"finRef":"","createdBy":"user-d2bc84e4-fc58-4d76-a174-eef2149c6a69","createdAt":"2026-12-08T10:00:00.010Z","updatedAt":null,"actorName":"Ofis yöneticisi","editable":true},{"id":"entry-e7e213d9-ecb9-443f-9177-d48b85db8aec","itemId":null,"kind":"in","amount":2000,"date":"2026-12-08","note":"","method":"cash","receiptNo":2,"chequeId":"","opening":false,"finRef":"","createdBy":"user-d2bc84e4-fc58-4d76-a174-eef2149c6a69","createdAt":"2026-12-08T10:00:00.229Z","updatedAt":null,"actorName":"Ofis yöneticisi","editable":true}],"canManage":true,"canCollect":true,"ownNext":null}
+FT ödemesiz 5 sil: Toplam 12000 Tahsil 0 Kalan 12000 cari 12000 gecikmiş 10000 fatura kalan 12000 ödendi 0 | 2026-12-20 2000:2000
+FT +2000: Toplam 12000 Tahsil 2000 Kalan 10000 cari 10000 gecikmiş 8000 fatura kalan 10000 ödendi 2000 | 2026-12-20 2000:2000
+FT +1000: Toplam 12000 Tahsil 4000 Kalan 8000 cari 9000 gecikmiş 7000 fatura kalan 9000 ödendi 3000 | 2026-12-20 2000:2000  <<FARK
+FT +3000: Toplam 12000 Tahsil 10000 Kalan 2000 cari 6000 gecikmiş 4000 fatura kalan 6000 ödendi 6000 | 2026-12-20 2000:2000  <<FARK
+FT 4000 ödendi 4 sil: Toplam 12000 Tahsil 4000 Kalan 8000 cari 8000 gecikmiş 4000 fatura kalan 8000 ödendi 4000 | 2026-12-20 2000:2000 2027-01-20 2000:2000
+FT +1000: Toplam 12000 Tahsil 6000 Kalan 6000 cari 7000 gecikmiş 3000 fatura kalan 7000 ödendi 5000 | 2026-12-20 2000:2000 2027-01-20 2000:2000  <<FARK
+FT 4 sil +2000+2000: Toplam 12000 Tahsil 4000 Kalan 8000 cari 8000 gecikmiş 4000 fatura kalan 8000 ödendi 4000 | 2026-12-20 2000:2000 2027-01-20 2000:2000
+FT +2000: Toplam 12000 Tahsil 8000 Kalan 4000 cari 6000 gecikmiş 2000 fatura kalan 6000 ödendi 6000 | 2026-12-20 2000:2000 2027-01-20 2000:2000  <<FARK
+FT 2 taksit 1 sil +6000: Toplam 12000 Tahsil 6000 Kalan 6000 cari 6000 gecikmiş 0 fatura kalan 6000 ödendi 6000 | 2026-12-20 6000:6000
+FT +1000: Toplam 12000 Tahsil 8000 Kalan 4000 cari 5000 gecikmiş 0 fatura kalan 5000 ödendi 7000 | 2026-12-20 6000:5000  <<FARK
+FT 6 sil: Toplam 12000 Tahsil 0 Kalan 12000 cari 12000 gecikmiş 12000 fatura kalan 12000 ödendi 0 | 
+YB 1. ödeme: Toplam 12000 Tahsil 2000 Kalan 10000 cari 10000 gecikmiş 0 | 2026-12-20 2000:0 2027-01-20 2000:2000 2027-02-20 2000:2000 2027-03-20 2000:2000 2027-04-20 2000:2000 2027-05-20 2000:2000
+YB 5 sil: Toplam 12000 Tahsil 2000 Kalan 10000 cari 10000 gecikmiş 8000 | 2026-12-20 2000:2000
+YB 2. ödeme: Toplam 12000 Tahsil 4000 Kalan 8000 cari 8000 gecikmiş 6000 | 2026-12-20 2000:2000
+YB ödemesiz 5 sil: Toplam 12000 Tahsil 0 Kalan 12000 cari 12000 gecikmiş 10000 | 2026-12-20 2000:2000
+YB +2000: Toplam 12000 Tahsil 2000 Kalan 10000 cari 10000 gecikmiş 8000 | 2026-12-20 2000:2000
+YB +1000: Toplam 12000 Tahsil 3000 Kalan 9000 cari 9000 gecikmiş 7000 | 2026-12-20 2000:2000
+YB +3000: Toplam 12000 Tahsil 6000 Kalan 6000 cari 6000 gecikmiş 4000 | 2026-12-20 2000:2000
+YB 4000 ödendi 4 sil: Toplam 12000 Tahsil 4000 Kalan 8000 cari 8000 gecikmiş 4000 | 2026-12-20 2000:2000 2027-01-20 2000:2000
+YB +1000: Toplam 12000 Tahsil 5000 Kalan 7000 cari 7000 gecikmiş 3000 | 2026-12-20 2000:2000 2027-01-20 2000:2000
+YB 4 sil +2000+2000: Toplam 12000 Tahsil 4000 Kalan 8000 cari 8000 gecikmiş 4000 | 2026-12-20 2000:2000 2027-01-20 2000:2000
+YB +2000: Toplam 12000 Tahsil 6000 Kalan 6000 cari 6000 gecikmiş 2000 | 2026-12-20 2000:2000 2027-01-20 2000:2000
+YB 2 taksit 1 sil +6000: Toplam 12000 Tahsil 6000 Kalan 6000 cari 6000 gecikmiş 0 | 2026-12-20 6000:6000
+YB +1000: Toplam 12000 Tahsil 7000 Kalan 5000 cari 5000 gecikmiş 0 | 2026-12-20 6000:5000
+YB 6 sil: Toplam 12000 Tahsil 0 Kalan 12000 cari 12000 gecikmiş 12000 | 
+MB 1. ödeme: Toplam 12000 Tahsil 2000 Kalan 10000 cari 10000 gecikmiş 0 | 2026-12-20 2000:0 2027-01-20 2000:2000 2027-02-20 2000:2000 2027-03-20 2000:2000 2027-04-20 2000:2000 2027-05-20 2000:2000
+MB 5 sil: Toplam 12000 Tahsil 2000 Kalan 10000 cari 10000 gecikmiş 10000 | 2026-12-20 2000:0
+MB 2. ödeme: Toplam 12000 Tahsil 4000 Kalan 8000 cari 8000 gecikmiş 8000 | 2026-12-20 2000:0
+MB ödemesiz 5 sil: Toplam 12000 Tahsil 0 Kalan 12000 cari 12000 gecikmiş 10000 | 2026-12-20 2000:2000
+MB +2000: Toplam 12000 Tahsil 2000 Kalan 10000 cari 10000 gecikmiş 10000 | 2026-12-20 2000:0
+MB +1000: Toplam 12000 Tahsil 3000 Kalan 9000 cari 9000 gecikmiş 9000 | 2026-12-20 2000:0
+MB +3000: Toplam 12000 Tahsil 6000 Kalan 6000 cari 6000 gecikmiş 6000 | 2026-12-20 2000:0
+MB 4000 ödendi 4 sil: Toplam 12000 Tahsil 4000 Kalan 8000 cari 8000 gecikmiş 8000 | 2026-12-20 2000:0 2027-01-20 2000:0
+MB +1000: Toplam 12000 Tahsil 5000 Kalan 7000 cari 7000 gecikmiş 7000 | 2026-12-20 2000:0 2027-01-20 2000:0
+MB 4 sil +2000+2000: Toplam 12000 Tahsil 4000 Kalan 8000 cari 8000 gecikmiş 8000 | 2026-12-20 2000:0 2027-01-20 2000:0
+MB +2000: Toplam 12000 Tahsil 6000 Kalan 6000 cari 6000 gecikmiş 6000 | 2026-12-20 2000:0 2027-01-20 2000:0
+MB 2 taksit 1 sil +6000: Toplam 12000 Tahsil 6000 Kalan 6000 cari 6000 gecikmiş 6000 | 2026-12-20 6000:0
+MB +1000: Toplam 12000 Tahsil 7000 Kalan 5000 cari 5000 gecikmiş 5000 | 2026-12-20 6000:0
+MB 6 sil: Toplam 12000 Tahsil 0 Kalan 12000 cari 12000 gecikmiş 12000 | 
+Mutabakat true
+çıkış 0

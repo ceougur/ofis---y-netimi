@@ -1,0 +1,56 @@
+(node:2756) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+k1 şüpheli 200 
+k2 şüpheli 200 
+k3 şüpheli 200 
+k4 şüpheli 200 
+k5 şüpheli 200 
+k6 şüpheli 200 
+k7 şüpheli 200 
+k8 şüpheli 200 
+kontrol (kart borçla aynı gün) şüpheli 200 
+== devirden önce
+ k1: bakiye 1400 gecikmiş 0 şüpheli kuyruk 500 hatırlatma 0 takvim[] kart tahsil 0 kalan 900 {300:300 300:300 300:300}  (devirli aynı)
+ k2: bakiye 900 gecikmiş 0 şüpheli kuyruk 400 hatırlatma 0 takvim[] kart tahsil 0 kalan 900 {300:300(şüpheli 300) 300:300(şüpheli 100) 300:300}  (devirli aynı)
+ k3: bakiye 1200 gecikmiş 0 şüpheli kuyruk 300 hatırlatma 0 takvim[] kart tahsil 0 kalan 900 {300:300 300:300 300:300}  (devirli aynı)
+ k4: bakiye 1400 gecikmiş 0 şüpheli kuyruk 300 hatırlatma 0 takvim[] kart tahsil 0 kalan 1400 {466.66:466.66(şüpheli 300) 466.66:466.66 466.68:466.68}  (devirli aynı)
+ k5: bakiye 1300 gecikmiş 0 şüpheli kuyruk 500 hatırlatma 0 takvim[] kart tahsil 0 kalan 900 {300:300(şüpheli 100) 300:300 300:300}  (devirli aynı)
+ k6: bakiye 1500 gecikmiş 0 şüpheli kuyruk 500 hatırlatma 0 takvim[] kart tahsil 0 kalan 900 {300:300 300:300 300:300} kart tahsil 0 kalan 600 {200:200(şüpheli 200) 200:200(şüpheli 200) 200:200(şüpheli 100)}  (devirli aynı)
+ k7: bakiye 1500 gecikmiş 0 şüpheli kuyruk 500 hatırlatma 0 takvim[] kart tahsil 0 kalan 900 {300:300 300:300 300:300}  (devirli aynı)
+ k8: bakiye 1500 gecikmiş 0 şüpheli kuyruk 700 hatırlatma 0 takvim[] kart tahsil 0 kalan 900 {300:300(şüpheli 100) 300:300 300:300}  (devirli aynı)
+ kontrol (kart borçla aynı gün): bakiye 1400 gecikmiş 0 şüpheli kuyruk 500 hatırlatma 0 takvim[] kart tahsil 0 kalan 900 {300:300 300:300 300:300}  (devirli aynı)
+(node:2756) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+== devirden sonra
+ k1: bakiye 1400 gecikmiş 0 şüpheli kuyruk 500 hatırlatma 0 takvim[] kart tahsil 0 kalan 900 {300:300 300:300 300:300}  (devirli aynı)
+ k2: bakiye 900 gecikmiş 0 şüpheli kuyruk 400 hatırlatma 0 takvim[] kart tahsil 0 kalan 900 {300:300(şüpheli 300) 300:300(şüpheli 100) 300:300}  (devirli aynı)
+ k3: bakiye 1200 gecikmiş 0 şüpheli kuyruk 300 hatırlatma 0 takvim[] kart tahsil 0 kalan 900 {300:300 300:300 300:300}  (devirli aynı)
+ k4: bakiye 1400 gecikmiş 0 şüpheli kuyruk 300 hatırlatma 0 takvim[] kart tahsil 0 kalan 1400 {466.66:466.66(şüpheli 300) 466.66:466.66 466.68:466.68}  (devirli aynı)
+ k5: bakiye 1300 gecikmiş 0 şüpheli kuyruk 500 hatırlatma 0 takvim[] kart tahsil 0 kalan 900 {300:300(şüpheli 100) 300:300 300:300}  (devirli aynı)
+ k6: bakiye 1500 gecikmiş 0 şüpheli kuyruk 500 hatırlatma 0 takvim[] kart tahsil 0 kalan 900 {300:300 300:300 300:300} kart tahsil 0 kalan 600 {200:200(şüpheli 200) 200:200(şüpheli 200) 200:200(şüpheli 100)}  (devirli aynı)
+ k7: bakiye 1500 gecikmiş 0 şüpheli kuyruk 500 hatırlatma 0 takvim[] kart tahsil 0 kalan 900 {300:300 300:300 300:300}  (devirli aynı)
+ k8: bakiye 1500 gecikmiş 0 şüpheli kuyruk 700 hatırlatma 0 takvim[] kart tahsil 0 kalan 900 {300:300(şüpheli 100) 300:300 300:300}  (devirli aynı)
+ kontrol (kart borçla aynı gün): bakiye 1400 gecikmiş 0 şüpheli kuyruk 500 hatırlatma 0 takvim[] kart tahsil 0 kalan 900 {300:300 300:300 300:300}  (devirli aynı)
+== cariden 200 tahsilat
+ k1: bakiye 1200 gecikmiş 0 şüpheli kuyruk 300 hatırlatma 0 takvim[] kart tahsil 0 kalan 900 {300:300 300:300 300:300}  (devirli aynı)
+ k2: bakiye 700 gecikmiş 0 şüpheli kuyruk 200 hatırlatma 0 takvim[] kart tahsil 200 kalan 700 {300:100(şüpheli 100) 300:300(şüpheli 100) 300:300}  (devirli aynı)
+ k3: bakiye 1000 gecikmiş 0 şüpheli kuyruk 100 hatırlatma 0 takvim[] kart tahsil 0 kalan 900 {300:300 300:300 300:300}  (devirli aynı)
+ k4: bakiye 1200 gecikmiş 0 şüpheli kuyruk 100 hatırlatma 0 takvim[] kart tahsil 200 kalan 1200 {466.66:266.66(şüpheli 100) 466.66:466.66 466.68:466.68}  (devirli aynı)
+ k5: bakiye 1100 gecikmiş 0 şüpheli kuyruk 300 hatırlatma 0 takvim[] kart tahsil 0 kalan 900 {300:300(şüpheli 100) 300:300 300:300}  (devirli aynı)
+ k6: bakiye 1300 gecikmiş 0 şüpheli kuyruk 300 hatırlatma 0 takvim[] kart tahsil 0 kalan 900 {300:300 300:300 300:300} kart tahsil 200 kalan 400 {200:0 200:200(şüpheli 200) 200:200(şüpheli 100)}  (devirli aynı)
+ k7: bakiye 1300 gecikmiş 0 şüpheli kuyruk 300 hatırlatma 0 takvim[] kart tahsil 200 kalan 700 {300:100 300:300 300:300}  (devirli aynı)
+ k8: bakiye 1300 gecikmiş 0 şüpheli kuyruk 500 hatırlatma 0 takvim[] kart tahsil 200 kalan 700 {300:100 300:300 300:300}  (devirli aynı)
+ kontrol (kart borçla aynı gün): bakiye 1200 gecikmiş 0 şüpheli kuyruk 300 hatırlatma 0 takvim[] kart tahsil 0 kalan 900 {300:300 300:300 300:300}  (devirli aynı)
+== karttan 300 tahsilat, 1. taksit gecikmiş
+ k1: bakiye 900 gecikmiş 300 şüpheli kuyruk 0 hatırlatma 300 takvim[300] kart tahsil 300 kalan 600 {300:0 300:300 300:300}  (devirli aynı)
+ k2: bakiye 400 gecikmiş 0 şüpheli kuyruk 0 hatırlatma 0 takvim[] kart tahsil 500 kalan 400 {300:0 300:100 300:300}  (devirli aynı)
+ k3: bakiye 700 gecikmiş 100 şüpheli kuyruk 0 hatırlatma 100 takvim[100] kart tahsil 300 kalan 600 {300:0 300:300 300:300}  (devirli aynı)
+ k4: bakiye 900 gecikmiş 0 şüpheli kuyruk 0 hatırlatma 0 takvim[] kart tahsil 500 kalan 900 {466.66:0 466.66:433.32 466.68:466.68}  (devirli aynı)
+ k5: bakiye 800 gecikmiş 200 şüpheli kuyruk 0 hatırlatma 200 takvim[200] kart tahsil 300 kalan 600 {300:0 300:300 300:300}  (devirli aynı)
+ k6: bakiye 1000 gecikmiş 0 şüpheli kuyruk 0 hatırlatma 0 takvim[] kart tahsil 300 kalan 600 {300:0 300:300 300:300} kart tahsil 200 kalan 400 {200:0 200:200 200:200}  (devirli aynı)
+ k7: bakiye 1000 gecikmiş 0 şüpheli kuyruk 0 hatırlatma 0 takvim[] kart tahsil 500 kalan 400 {300:0 300:100 300:300}  (devirli aynı)
+ k8: bakiye 1000 gecikmiş 200 şüpheli kuyruk 200 hatırlatma 200 takvim[200] kart tahsil 300 kalan 600 {300:0 300:300 300:300}  (devirli aynı)
+ kontrol (kart borçla aynı gün): bakiye 900 gecikmiş 300 şüpheli kuyruk 0 hatırlatma 300 takvim[300] kart tahsil 300 kalan 600 {300:0 300:300 300:300}  (devirli aynı)
+devirli Mutabakat true
+ikiz Mutabakat true
+FARK 0

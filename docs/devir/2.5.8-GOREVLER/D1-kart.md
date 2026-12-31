@@ -12,6 +12,7 @@ Planlar: `docs/devir/2.5.8-GOREVLER/plan-arastirma/isler/kart-sayi/plan.md` (1 v
 2. **1-İ ve 1-K** (1-İ → S-258-14, 1-K → S-258-10; 1 ile AYNI turda): stoktan iade bir kartı bitirince artanın iki kez düşmesi · karttan alınan paranın iki kartta birden sayılması. 1-İ'ye hayır denirse 1. işin yaması 1-İ parçası olmadan yazılır (yeri: aynı planın "1-İ" bölümü).
    DİKKAT (rastgele denetim, tohum 201): 1'in düzeltmesi 1-K'nin A'sı OLMADAN, karttan tahsilatlı bir müşteride (201/47) bugün tutan Kalan toplamını bozuyor; A ile bozulan 0. 1-K'ye A denmezse o müşteri önce açıklanır, bozulan 0 olmadan birleşmez (ders 64).
    2. iş ÇIKTI (2.5.7'de düzelmiş): yalnız M1–M7 hücreleri yeni teste girer.
+   Son denemenin iki notu (aynı planın "yeni bulgular" ve "yapılamayan" bölümleri): (a) kapama defteri (`server/lib/invoice-settle.mjs`) bölünmemiş payı yalnız seçilen borçlardan, kuyruk ise bütün adaylardan ayırıyor; ikisi aynı kurala bağlanır. (b) Kart açılmadan ÖNCE alınmış parada iki tohum (15/37, 101/14) Gecikmiş'te tam bölünmüş ikizinden ayrılıyor, bugün de öyle: nedeni bulunur, düzeltilmez, raporda soruyla yazılır.
 3. **13/2-p3.184**: kart açıldığı gün indirim yazılmışsa borç silinince kart da küçülür (`server/routes/plans.mjs` debtCovers).
 4. **10**: faturada plan değişince elle verilen vade ve notun silineceğini pencere söyler (davranış değişmez).
 

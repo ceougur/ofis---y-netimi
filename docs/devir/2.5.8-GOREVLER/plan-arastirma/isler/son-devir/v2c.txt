@@ -1,0 +1,18 @@
+v2.5.5 M2 kalem 1
+v2.5.5 ## IPT iptal iptal 200  → Bitir oturum Düzeltme, yeni yılda ona bağlı kayıt bulunan 1 devir kalemini bağlı tutarın altına indiriyor ya da kaldırıyor: Cari IPT, FIS2026000000003 numaralı belge — 10.01.2027 tarihli tahsilat 200,00 TL: bağlı olduğu devir kalemi düzeltmeden sonra kalmıyor (önceki tutar 500,00 TL).
+v2.5.5 ## TAS başka cariye taşı 200  → Bitir oturum Düzeltme, yeni yılda ona bağlı kayıt bulunan 1 devir kalemini bağlı tutarın altına indiriyor ya da kaldırıyor: Cari BOS, FIS2026000000005 numaralı belge — 10.01.2027 tarihli tahsilat 150,00 TL: bağlı olduğu devir kalemi düzeltmede başka bir cariye geçiyor.
+v2.5.5 ## M2 iptal iptal 200  → Bitir done 
+v2.5.5 ## M2 başka cariye taşı 409 Yalnız kaydedilmiş belge bu yolla düzenlenir; taslak için Düzenle ve Kaydet. → Bitir done 
+v2.5.5 ## SIL: devirden önce silinmiş iadeli fatura iptali 200  → Bitir done 
+v2.5.6 M2 kalem 1
+v2.5.6 ## IPT iptal iptal 200  → Bitir oturum Düzeltme, yeni yılda ona bağlı kayıt bulunan 1 devir kalemini bağlı tutarın altına indiriyor ya da kaldırıyor: Cari IPT, FIS2026000000003 numaralı belge — 10.01.2027 tarihli tahsilat 200,00 TL: bağlı olduğu devir kalemi düzeltmeden sonra kalmıyor (önceki tutar 500,00 TL).
+v2.5.6 ## TAS başka cariye taşı 200  → Bitir oturum Düzeltme, yeni yılda ona bağlı kayıt bulunan 1 devir kalemini bağlı tutarın altına indiriyor ya da kaldırıyor: Cari BOS, FIS2026000000005 numaralı belge — 10.01.2027 tarihli tahsilat 150,00 TL: bağlı olduğu devir kalemi düzeltmede başka bir cariye geçiyor.
+v2.5.6 ## M2 iptal iptal 200  → Bitir done 
+v2.5.6 ## M2 başka cariye taşı 409 Yalnız kaydedilmiş belge bu yolla düzenlenir; taslak için Düzenle ve Kaydet. → Bitir done 
+v2.5.6 ## SIL: devirden önce silinmiş iadeli fatura iptali 200  → Bitir done 
+v2.5.7 M2 kalem 1
+v2.5.7 ## IPT iptal iptal 200  → Bitir oturum Düzeltme, yeni yılda ona bağlı kayıt bulunan 1 devir kalemini bağlı tutarın altına indiriyor ya da kaldırıyor: Cari IPT, FIS2026000000003 numaralı belge — 10.01.2027 tarihli tahsilat 200,00 TL: bağlı olduğu devir kalemi düzeltmeden sonra kalmıyor (önceki tutar 500,00 TL).
+v2.5.7 ## TAS başka cariye taşı 200  → Bitir oturum Düzeltme, yeni yılda ona bağlı kayıt bulunan 1 devir kalemini bağlı tutarın altına indiriyor ya da kaldırıyor: Cari BOS, FIS2026000000005 numaralı belge — 10.01.2027 tarihli tahsilat 150,00 TL: bağlı olduğu devir kalemi düzeltmede başka bir cariye geçiyor.
+v2.5.7 ## M2 iptal iptal 200  → Bitir done 
+v2.5.7 ## M2 başka cariye taşı 409 Yalnız kaydedilmiş belge bu yolla düzenlenir; taslak için Düzenle ve Kaydet. → Bitir done 
+v2.5.7 ## SIL: devirden önce silinmiş iadeli fatura iptali 200  → Bitir done 

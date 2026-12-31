@@ -1,0 +1,30 @@
+===== iptal aynı gün | yanıt 200  | 30.11 120=3600 600=-3000 391=1000 360=-1600
+  Kasım özet [["Hesaplanan KDV (391) (İadeler Düşülmüş)","600,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","0,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","0,00 TL"],["Ödenecek KDV","600,00 TL"],["Sonraki Döneme Devreden KDV","0,00 TL"],["KDV Mahsup Fişi","Kasım 2026"],["Mahsuptan Sonra Değişen Ay","Kasım 2026 (mahsup fişi güncel değil — mahsubu geri alıp yeniden mahsup edin)"]]
+  Kas–Ara özet [["Hesaplanan KDV (391) (İadeler Düşülmüş)","2.600,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","0,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","0,00 TL"],["Ödenecek KDV","2.600,00 TL"],["Sonraki Döneme Devreden KDV","0,00 TL"],["KDV Mahsup Fişi","Kasım 2026"],["Mahsuptan Sonra Değişen Ay","Kasım 2026 (mahsup fişi güncel değil — mahsubu geri alıp yeniden mahsup edin)"]]
+  Aralık ön izleme {"h":200000,"i":0,"od":200000,"uyari":[],"engel":[]} | Kasım fişi stale true
+  Aralık mahsubundan sonra 31.12 120=15600 600=-13000 391=1000 360=-3600
+  Mutabakat true
+===== iptal 1 gün önce mahsuptan önce | yanıt  | 30.11 120=3600 600=-3000 360=-600
+  Kasım özet [["Hesaplanan KDV (391) (İadeler Düşülmüş)","600,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","0,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","0,00 TL"],["Ödenecek KDV","600,00 TL"],["Sonraki Döneme Devreden KDV","0,00 TL"],["KDV Mahsup Fişi","Kasım 2026"]]
+  Kas–Ara özet [["Hesaplanan KDV (391) (İadeler Düşülmüş)","2.600,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","0,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","0,00 TL"],["Ödenecek KDV","2.600,00 TL"],["Sonraki Döneme Devreden KDV","0,00 TL"],["KDV Mahsup Fişi","Kasım 2026"]]
+  Aralık ön izleme {"h":200000,"i":0,"od":200000,"uyari":[],"engel":[]} | Kasım fişi stale false
+  Aralık mahsubundan sonra 31.12 120=15600 600=-13000 360=-2600
+  Mutabakat true
+===== iade faturası aynı gün | yanıt 200  | 30.11 120=3600 600=-8000 610=5000 191=1000 360=-1600
+  Kasım özet [["Hesaplanan KDV (391) (İadeler Düşülmüş)","600,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","0,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","0,00 TL"],["Ödenecek KDV","600,00 TL"],["Sonraki Döneme Devreden KDV","0,00 TL"],["KDV Mahsup Fişi","Kasım 2026"],["Mahsuptan Sonra Değişen Ay","Kasım 2026 (mahsup fişi güncel değil — mahsubu geri alıp yeniden mahsup edin)"]]
+  Kas–Ara özet [["Hesaplanan KDV (391) (İadeler Düşülmüş)","2.600,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","0,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","0,00 TL"],["Ödenecek KDV","2.600,00 TL"],["Sonraki Döneme Devreden KDV","0,00 TL"],["KDV Mahsup Fişi","Kasım 2026"],["Mahsuptan Sonra Değişen Ay","Kasım 2026 (mahsup fişi güncel değil — mahsubu geri alıp yeniden mahsup edin)"]]
+  Aralık ön izleme {"h":200000,"i":0,"od":200000,"uyari":[],"engel":[]} | Kasım fişi stale true
+  Aralık mahsubundan sonra 31.12 120=15600 600=-18000 610=5000 191=1000 360=-3600
+  Mutabakat true
+===== yeni satış aynı gün | yanıt 200  | 30.11 120=10800 600=-9000 391=-200 360=-1600
+  Kasım özet [["Hesaplanan KDV (391) (İadeler Düşülmüş)","1.800,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","0,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","0,00 TL"],["Ödenecek KDV","1.800,00 TL"],["Sonraki Döneme Devreden KDV","0,00 TL"],["KDV Mahsup Fişi","Kasım 2026"],["Mahsuptan Sonra Değişen Ay","Kasım 2026 (mahsup fişi güncel değil — mahsubu geri alıp yeniden mahsup edin)"]]
+  Kas–Ara özet [["Hesaplanan KDV (391) (İadeler Düşülmüş)","3.800,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","0,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","0,00 TL"],["Ödenecek KDV","3.800,00 TL"],["Sonraki Döneme Devreden KDV","0,00 TL"],["KDV Mahsup Fişi","Kasım 2026"],["Mahsuptan Sonra Değişen Ay","Kasım 2026 (mahsup fişi güncel değil — mahsubu geri alıp yeniden mahsup edin)"]]
+  Aralık ön izleme {"h":200000,"i":0,"od":200000,"uyari":[],"engel":[]} | Kasım fişi stale true
+  Aralık mahsubundan sonra 31.12 120=22800 600=-19000 391=-200 360=-3600
+  Mutabakat true
+===== sonradan geri tarihli satış | yanıt 200  | 30.11 120=10800 600=-9000 391=-200 360=-1600
+  Kasım özet [["Hesaplanan KDV (391) (İadeler Düşülmüş)","1.800,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","0,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","0,00 TL"],["Ödenecek KDV","1.800,00 TL"],["Sonraki Döneme Devreden KDV","0,00 TL"],["KDV Mahsup Fişi","Kasım 2026"],["Mahsuptan Sonra Değişen Ay","Kasım 2026 (mahsup fişi güncel değil — mahsubu geri alıp yeniden mahsup edin)"]]
+  Kas–Ara özet [["Hesaplanan KDV (391) (İadeler Düşülmüş)","3.800,00 TL"],["İndirilecek KDV (191) (İadeler Düşülmüş)","0,00 TL"],["Alıcı Olarak Kesilen Tevkifat (2 No.lu)","0,00 TL"],["Önceki Dönemden Devreden KDV","0,00 TL"],["Ödenecek KDV","3.800,00 TL"],["Sonraki Döneme Devreden KDV","0,00 TL"],["KDV Mahsup Fişi","Kasım 2026"],["Mahsuptan Sonra Değişen Ay","Kasım 2026 (mahsup fişi güncel değil — mahsubu geri alıp yeniden mahsup edin)"]]
+  Aralık ön izleme {"h":200000,"i":0,"od":200000,"uyari":[],"engel":[]} | Kasım fişi stale true
+  Aralık mahsubundan sonra 31.12 120=22800 600=-19000 391=-200 360=-3600
+  Mutabakat true

@@ -1,0 +1,13 @@
+(node:30282) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30282) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ÖNCE YENI: bakiye 700 · gecikmiş 700 · Kart closed 900: tahsil 200 kalan 700 [12-09 100, 12-09 300, 12-09 300]
+ÖNCE MEVCUT: bakiye 700 · gecikmiş 700 · Kart closed 900: tahsil 200 kalan 700 [12-09 100, 12-09 300, 12-09 300]
+YENI Yeniden Aç 200 
+YENI Otomatik Dağıt 200 
+MEVCUT Yeniden Aç 200 
+MEVCUT Otomatik Dağıt 200 
+Devri Yenile done ""
+SONRA YENI: bakiye 700 · gecikmiş 0 · Kart active 900: tahsil 200 kalan 700 [02-01 0, 03-01 160, 04-01 180, 05-01 180, 06-01 180]
+SONRA MEVCUT: bakiye 700 · gecikmiş 0 · Kart active 900: tahsil 200 kalan 700 [02-01 0, 03-01 160, 04-01 180, 05-01 180, 06-01 180]

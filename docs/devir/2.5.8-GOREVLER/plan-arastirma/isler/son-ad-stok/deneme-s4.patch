@@ -1,0 +1,89 @@
+--- a/client/assets/hof-insight.js
++++ b/client/assets/hof-insight.js
+@@ -509,8 +509,20 @@
+     return check();
+   }
+   // tab: kaydın bulunduğu sekme biliniyorsa (listelerden gelirken); aynı kimlik farklı sekmelerde geçebilir.
+-  HOF.revealRecord = async (target, { keepSearch = false, tab = "" } = {}) => {
++  HOF.revealRecord = async (target, { keepSearch = false, tab = "", title = "", from = "" } = {}) => {
+     const key = resolveKey(target);
++    // Bağın yazıldığı kişi (title): aynı numara birden çok sekmedeyse onun satırı; numarada artık başkası varsa açmadan sorulur. from: görevin verildiği, kaydın artık durmadığı sekme.
++    const rows = (HOF.data?.rows || []).filter(item => item.__hofKey === key && (!tab || String(item.__sheet || "").trim() === tab));
++    const labelOf = item => HOF.plans?.recordLabel?.(item) || key;
++    const fold = text => String(text || "").replace(/\s+/g, " ").trim().toLocaleLowerCase("tr-TR");
++    const own = title ? rows.find(item => { const [a, b] = [fold(labelOf(item)), fold(title)]; return a === b || a.includes(b) || b.includes(a); }) : null;
++    if (own) tab = String(own.__sheet || "").trim();
++    else if (rows.length && (title || from)) {
++      const other = rows[0];
++      const go = await HOF.confirm({ title: "Kayıt Başka Kişinin Olabilir", message: `${from ? `Bu görev “${from}” sekmesindeki ${key} kaydına verilmişti; o sekmede artık yok.` : `Bu kart “${title}” kaydına bağlanmıştı; tabloda bu adla yok.`} Aynı numara şimdi “${String(other.__sheet || "").trim() || "Tablo"}” sekmesinde “${labelOf(other)}” olarak duruyor. Açılsın mı?`, confirmLabel: "Yine de Aç", cancelLabel: "Vazgeç" });
++      if (!go) return false;
++      tab = String(other.__sheet || "").trim();
++    }
+     const wanted = tab || (HOF.tabOfKey ? HOF.tabOfKey(key) : null);
+     let row = null;
+     const settle = () => waitFor(() => Boolean(rowFor(key)) || inWindow(key));
+--- a/client/assets/hof-accounts.js
++++ b/client/assets/hof-accounts.js
+@@ -849,7 +849,7 @@
+       { name: "district", label: "İlçe", maxlength: 80, value: a.district || "" },
+       { name: "city", label: "İl", maxlength: 80, value: a.city || "" },
+       { name: "postalCode", label: "Posta Kodu", maxlength: 10, value: a.postalCode || "" },
+-      { name: "country", label: "Ülke", maxlength: 80, value: a.country || "Türkiye" },
++      { name: "country", label: "Ülke", maxlength: 80, value: a.id ? a.country || "" : a.country || "Türkiye" },
+       { name: "mersisNo", label: "MERSİS No", maxlength: 16, inputmode: "numeric", value: a.mersisNo || "" },
+       { name: "tradeRegistry", label: "Ticaret Sicil No", maxlength: 40, value: a.tradeRegistry || "" },
+       { name: "website", label: "Web Sitesi", maxlength: 200, value: a.website || "" },
+@@ -2450,7 +2450,7 @@
+     if (act === "reveal") {
+       event.preventDefault();
+       modal.close();
+-      return HOF.revealRecord?.(account.caseKey);
++      return HOF.revealRecord?.(account.caseKey, { title: account.caseTitle || "" });
+     }
+     if (act === "edit") return editAccount(account);
+     if (act === "doubtfulTake" || button.dataset.dbtAct || button.dataset.dbtProvDel || button.dataset.dbtWoDel) return onDoubtfulClick(button, account);
+--- a/client/assets/hof-plans.js
++++ b/client/assets/hof-plans.js
+@@ -1502,7 +1502,7 @@
+       if (!plan?.caseKey) return;
+       if (foreignCase(plan)) return HOF.toast("Bu kart başka bir sayfadaki kayda bağlı; o sayfaya geçince açılır.", { type: "info" });
+       modal.close();
+-      return HOF.revealRecord?.(plan.caseKey);
++      return HOF.revealRecord?.(plan.caseKey, { title: plan.caseTitle || "" });
+     }
+     if (act === "account") {
+       event.preventDefault();
+--- a/client/assets/hof-workspace.js
++++ b/client/assets/hof-workspace.js
+@@ -865,7 +865,7 @@
+     const row = foreign ? null : place?.tab ? (HOF.data?.rows || []).find(item => item.__hofKey === task.caseKey && String(item.__sheet || "") === place.tab) : records.get(task.caseKey);
+     const name = own ? (row && HOF.plans?.recordLabel?.(row)) || "" : task.caseKey;
+     const opens = place ? !place.deleted && !place.missing && (foreign ? HOF.sessions.pages().some(page => page.key === place.session) : Boolean(row)) : Boolean(row) && (own || singlePage);
+-    const go = opens ? ` <button type="button" class="hof-link-button" data-go="${esc(task.caseKey)}"${place ? ` data-go-page="${esc(place.session)}" data-go-tab="${esc(place.tab || "")}"` : ""}>Kayda Git</button>` : "";
++    const go = opens ? ` <button type="button" class="hof-link-button" data-go="${esc(task.caseKey)}"${place ? ` data-go-page="${esc(place.session)}" data-go-tab="${esc(place.tab || "")}" data-go-from="${esc(place.from || "")}"` : ""}>Kayda Git</button>` : "";
+     return ` · ${esc(HOF.vocab.record)}${name ? ` ${esc(name)}` : ""}${place?.deleted ? " · sayfası silinmiş" : go}`;
+   };
+   /** Anahtar → açık tablodaki satırı; anahtar birden çok satırdaysa (çok sekmeli Excel) null. */
+@@ -918,9 +918,9 @@
+         render();
+       } else if (target.dataset.go) {
+         modal.close();
+-        const { go, goPage, goTab } = target.dataset;
++        const { go, goPage, goTab, goFrom } = target.dataset;
+         if (goPage && goPage !== HOF.datasetKey) HOF.sessions?.select?.(goPage, { reveal: { caseKey: go, tab: goTab, gone: "Görevin sayfası silinmiş." } });
+-        else HOF.revealRecord?.(go, { tab: goTab || "" });
++        else HOF.revealRecord?.(go, { tab: goTab || "", from: goFrom || "" });
+       } else if (target.dataset.complete) {
+         target.disabled = true;
+         try {
+--- a/server/lib/dataset.mjs
++++ b/server/lib/dataset.mjs
+@@ -699,7 +699,7 @@
+       const here = found.filter(name => name === tab);
+       if (found.length > 1 && here.length !== 1) return { missing: true };
+       const place = here.length || !found.length ? tab : found[0];
+-      return isHiddenTab(place, hidden) ? { missing: true } : { tab: displayTab(place, alias) };
++      return isHiddenTab(place, hidden) ? { missing: true } : { tab: displayTab(place, alias), ...(tab && place !== tab ? { from: displayTab(tab, alias) } : {}) };
+     });
+   }
+   // Verinin (gizliler dahil) sekme adları: asıl ve görünen hâlleriyle (ad çakışması denetimi için).

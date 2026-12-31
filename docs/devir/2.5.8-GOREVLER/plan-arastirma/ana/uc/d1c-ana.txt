@@ -1,0 +1,11 @@
+v2.5.4  | A 100 B 1100 bakiye 1200 gecikmiş 100 hatırlatma -
+v2.5.5  | A 100 B 1100 bakiye 1200 gecikmiş 100 hatırlatma 100
+guncel  | A 100 B 1100 bakiye 1200 gecikmiş 100 hatırlatma 100
+guncel B'nin vadesi öne | A 100 B 1100 bakiye 1200 gecikmiş 100 hatırlatma 100
+     200  → A 100 B 1100 bakiye 1200 gecikmiş 1200 hatırlatma 1200
+guncel tahsilat A seçilerek | A 100 B 1100 bakiye 1200 gecikmiş 100 hatırlatma 100
+     200  → A 0 B 0 bakiye 0 gecikmiş 0 hatırlatma 0
+guncel tahsilat faturasız 1.200 | A 100 B 1100 bakiye 1200 gecikmiş 100 hatırlatma 100
+     200  → A 0 B 0 bakiye 0 gecikmiş 0 hatırlatma 0
+guncel yalnız A değersiz değil, B değersiz SONRA A çıkar yerine A normal | A 100 B 1100 bakiye 1200 gecikmiş 100 hatırlatma 100
+çıkış 0

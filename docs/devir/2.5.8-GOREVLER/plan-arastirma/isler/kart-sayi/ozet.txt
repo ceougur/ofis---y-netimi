@@ -1,0 +1,4 @@
+ana ölçülen 464 atlanan 16 bugün kalan/gec sorunlu 27 80 {'kalan': [25, 0, []], 'gec': [78, 0, []], 'kart': [50, 0, []]} tam değişen 13 alacaklı 5 | kalan ['15/37', '101/14', '101/31', '103/25']
+karttan ölçülen 96 atlanan 4 bugün kalan/gec sorunlu 20 24 {'kalan': [7, 1, ['201/47']], 'gec': [16, 0, []], 'kart': [14, 0, []]} tam değişen 6 alacaklı 2 | kalan 14
+karttan+A ölçülen 96 atlanan 4 bugün kalan/gec sorunlu 20 24 {'kalan': [18, 0, []], 'gec': [24, 0, []], 'kart': [28, 0, []]} tam değişen 6 alacaklı 2 | kalan ['201/23', '202/31']
+kartsız ölçülen 97 atlanan 3 bugün kalan/gec sorunlu 71 23 {'kalan': [1, 0, []], 'gec': [20, 0, []], 'kart': [13, 0, []]} tam değişen 2 alacaklı 0 | kalan 71

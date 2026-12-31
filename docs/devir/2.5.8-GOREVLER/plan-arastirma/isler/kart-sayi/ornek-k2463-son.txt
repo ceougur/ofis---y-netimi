@@ -1,0 +1,28 @@
+
+### asil
+
+### 750 vadeli 01.11
+
+### 750 silinir
+## asil
+  2026-09-07 borc  650  → bakiye 650 gecikmiş 0
+  2026-09-15 borc  750  → bakiye 1400 gecikmiş 0
+  2026-09-17 bkart  300  → bakiye 1400 gecikmiş 0
+        140000/0/0/0/0/140000/0 active [2026-11-05:840→840]
+  2026-09-23 borcsil    → bakiye 750 gecikmiş 0
+        75000/0/0/0/0/75000/0 active [2026-11-05:750→750]
+## 750 vadeli 01.11
+  2026-09-07 borc  650  → bakiye 650 gecikmiş 0
+  2026-09-15 borc  750  → bakiye 1400 gecikmiş 0
+  2026-09-17 bkart  300  → bakiye 1400 gecikmiş 0
+        140000/0/0/0/0/140000/0 active [2026-11-05:840→840]
+  2026-09-23 borcsil    → bakiye 750 gecikmiş 0
+        75000/0/0/0/0/75000/0 active [2026-11-05:750→750]
+## 750 silinir
+  2026-09-07 borc  650  → bakiye 650 gecikmiş 0
+  2026-09-15 borc  750  → bakiye 1400 gecikmiş 0
+  2026-09-17 bkart  300  → bakiye 1400 gecikmiş 0
+        140000/0/0/0/0/140000/0 active [2026-11-05:840→840]
+  2026-09-23 borcsil    → bakiye 650 gecikmiş 0
+        65000/0/0/0/0/65000/0 active [2026-11-05:90→90]
+{}

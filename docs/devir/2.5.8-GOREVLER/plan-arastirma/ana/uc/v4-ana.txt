@@ -1,0 +1,106 @@
+kilitsiz 2027-01-13 
+   kart bakiye 1000 gecikmiş 40000/0 · Cari Listesi gecikmiş 400 · WhatsApp hatırlatma tutarı 400 
+   Vade Takip in 2026-12-20 400 overdue Satış faturası FIS2026000000001 | in 2027-02-20 600 upcoming Satış faturası FIS2027000000001 (kalan) 
+   Zil/Takvim invoice 2026-12-20 400 overdue Tahsil Edilecek Fatura FIS2026000000001 
+   Yaşlandırma [["24","600,00 TL","400,00 TL","0,00 TL","0,00 TL","0,00 TL","","","400,00 TL","1.000,00 TL"]] 
+   Nakit Akışı 2026-12-20 Satış faturası FIS2026000000001 400 | 2027-02-20 Satış faturası FIS2027000000001 (kalan) 600 
+   Ana sayfa {} "overdue":400 "overdueCount":1 "overdueSale":400 "overduePurchase":0
+kilitsiz 2027-01-25 
+   kart bakiye 1000 gecikmiş 40000/0 · Cari Listesi gecikmiş 400 · WhatsApp hatırlatma tutarı 400 
+   Vade Takip in 2026-12-20 400 overdue Satış faturası FIS2026000000001 | in 2027-02-20 600 upcoming Satış faturası FIS2027000000001 (kalan) 
+   Zil/Takvim invoice 2026-12-20 400 overdue Tahsil Edilecek Fatura FIS2026000000001 
+   Yaşlandırma [["36","600,00 TL","0,00 TL","400,00 TL","0,00 TL","0,00 TL","","","400,00 TL","1.000,00 TL"]] 
+   Nakit Akışı 2026-12-20 Satış faturası FIS2026000000001 400 | 2027-02-20 Satış faturası FIS2027000000001 (kalan) 600 
+   Ana sayfa {} "overdue":400 "overdueCount":1 "overdueSale":400 "overduePurchase":0
+kilitsiz 2027-03-01 
+   kart bakiye 1000 gecikmiş 100000/0 · Cari Listesi gecikmiş 1000 · WhatsApp hatırlatma tutarı 1000 
+   Vade Takip in 2026-12-20 400 overdue Satış faturası FIS2026000000001 | in 2027-02-20 600 overdue Satış faturası FIS2027000000001 (kalan) 
+   Zil/Takvim invoice 2026-12-20 400 overdue Tahsil Edilecek Fatura FIS2026000000001 | invoice 2027-02-20 600 overdue Tahsil Edilecek Fatura FIS2027000000001 
+   Yaşlandırma [["71","0,00 TL","600,00 TL","0,00 TL","400,00 TL","0,00 TL","","","1.000,00 TL","1.000,00 TL"]] 
+   Nakit Akışı 2026-12-20 Satış faturası FIS2026000000001 400 | 2027-02-20 Satış faturası FIS2027000000001 (kalan) 600 
+   Ana sayfa {} "overdue":1000 "overdueCount":2 "overdueSale":1000 "overduePurchase":0
+kilitli 2027-01-13 
+   kart bakiye 1000 gecikmiş 40000/0 · Cari Listesi gecikmiş 400 · WhatsApp hatırlatma tutarı 400 
+   Vade Takip in 2027-02-20 600 upcoming Satış faturası FIS2027000000001 (kalan) 
+   Zil/Takvim yok 
+   Yaşlandırma [["","1.000,00 TL","0,00 TL","0,00 TL","0,00 TL","0,00 TL","400,00 TL","","0,00 TL","1.000,00 TL"]] 
+   Nakit Akışı 2027-02-20 Faturasız Cari Alacağı 400 | 2027-02-20 Satış faturası FIS2027000000001 (kalan) 600 
+   Ana sayfa {} "overdue":400 "overdueCount":1 "overdueSale":400 "overduePurchase":0
+kilitli 2027-01-25 
+   kart bakiye 1000 gecikmiş 40000/0 · Cari Listesi gecikmiş 400 · WhatsApp hatırlatma tutarı 400 
+   Vade Takip in 2027-02-20 600 upcoming Satış faturası FIS2027000000001 (kalan) 
+   Zil/Takvim yok 
+   Yaşlandırma [["","1.000,00 TL","0,00 TL","0,00 TL","0,00 TL","0,00 TL","400,00 TL","","0,00 TL","1.000,00 TL"]] 
+   Nakit Akışı 2027-02-20 Faturasız Cari Alacağı 400 | 2027-02-20 Satış faturası FIS2027000000001 (kalan) 600 
+   Ana sayfa {} "overdue":400 "overdueCount":1 "overdueSale":400 "overduePurchase":0
+kilitli 2027-03-01 
+   kart bakiye 1000 gecikmiş 100000/0 · Cari Listesi gecikmiş 1000 · WhatsApp hatırlatma tutarı 1000 
+   Vade Takip in 2027-02-20 600 overdue Satış faturası FIS2027000000001 (kalan) 
+   Zil/Takvim invoice 2027-02-20 600 overdue Tahsil Edilecek Fatura FIS2027000000001 
+   Yaşlandırma [["9","0,00 TL","1.000,00 TL","0,00 TL","0,00 TL","0,00 TL","400,00 TL","","1.000,00 TL","1.000,00 TL"]] 
+   Nakit Akışı 2027-02-20 Faturasız Cari Alacağı 400 | 2027-02-20 Satış faturası FIS2027000000001 (kalan) 600 
+   Ana sayfa {} "overdue":1000 "overdueCount":2 "overdueSale":1000 "overduePurchase":0
+sonradan-devir 2027-01-13 
+   kart bakiye 1000 gecikmiş 40000/0 · Cari Listesi gecikmiş 400 · WhatsApp hatırlatma tutarı 400 
+   Vade Takip in 2027-02-20 600 upcoming Satış faturası FIS2027000000001 (kalan) 
+   Zil/Takvim yok 
+   Yaşlandırma [["","1.000,00 TL","0,00 TL","0,00 TL","0,00 TL","0,00 TL","400,00 TL","","0,00 TL","1.000,00 TL"]] 
+   Nakit Akışı 2027-02-20 Faturasız Cari Alacağı 400 | 2027-02-20 Satış faturası FIS2027000000001 (kalan) 600 
+   Ana sayfa {} "overdue":400 "overdueCount":1 "overdueSale":400 "overduePurchase":0
+sonradan-devir 2027-01-25 
+   kart bakiye 1000 gecikmiş 40000/0 · Cari Listesi gecikmiş 400 · WhatsApp hatırlatma tutarı 400 
+   Vade Takip in 2027-02-20 600 upcoming Satış faturası FIS2027000000001 (kalan) 
+   Zil/Takvim yok 
+   Yaşlandırma [["","1.000,00 TL","0,00 TL","0,00 TL","0,00 TL","0,00 TL","400,00 TL","","0,00 TL","1.000,00 TL"]] 
+   Nakit Akışı 2027-02-20 Faturasız Cari Alacağı 400 | 2027-02-20 Satış faturası FIS2027000000001 (kalan) 600 
+   Ana sayfa {} "overdue":400 "overdueCount":1 "overdueSale":400 "overduePurchase":0
+sonradan-devir 2027-03-01 
+   kart bakiye 1000 gecikmiş 100000/0 · Cari Listesi gecikmiş 1000 · WhatsApp hatırlatma tutarı 1000 
+   Vade Takip in 2027-02-20 600 overdue Satış faturası FIS2027000000001 (kalan) 
+   Zil/Takvim invoice 2027-02-20 600 overdue Tahsil Edilecek Fatura FIS2027000000001 
+   Yaşlandırma [["9","0,00 TL","1.000,00 TL","0,00 TL","0,00 TL","0,00 TL","400,00 TL","","1.000,00 TL","1.000,00 TL"]] 
+   Nakit Akışı 2027-02-20 Faturasız Cari Alacağı 400 | 2027-02-20 Satış faturası FIS2027000000001 (kalan) 600 
+   Ana sayfa {} "overdue":1000 "overdueCount":2 "overdueSale":1000 "overduePurchase":0
+kilitli-satış 2027-01-13 
+   kart bakiye -1000 gecikmiş 0/0 · Cari Listesi gecikmiş 0 · WhatsApp hatırlatma tutarı 0 
+   Vade Takip out 2027-02-20 600 upcoming Alış faturası AC7D330212BBA-2027-01-10 (kalan) 
+   Zil/Takvim yok 
+   Yaşlandırma [] 
+   Nakit Akışı 2027-02-20 Alış faturası AC7D330212BBA-2027-01-10 (kalan) 600 
+   Ana sayfa {} "overdue":0 "overdueCount":0 "overdueSale":0 "overduePurchase":400
+kilitli-satış 2027-01-25 
+   kart bakiye -1000 gecikmiş 0/0 · Cari Listesi gecikmiş 0 · WhatsApp hatırlatma tutarı 0 
+   Vade Takip out 2027-02-20 600 upcoming Alış faturası AC7D330212BBA-2027-01-10 (kalan) 
+   Zil/Takvim yok 
+   Yaşlandırma [] 
+   Nakit Akışı 2027-02-20 Alış faturası AC7D330212BBA-2027-01-10 (kalan) 600 
+   Ana sayfa {} "overdue":0 "overdueCount":0 "overdueSale":0 "overduePurchase":400
+kilitli-satış 2027-03-01 
+   kart bakiye -1000 gecikmiş 0/0 · Cari Listesi gecikmiş 0 · WhatsApp hatırlatma tutarı 0 
+   Vade Takip out 2027-02-20 600 overdue Alış faturası AC7D330212BBA-2027-01-10 (kalan) 
+   Zil/Takvim invoice 2027-02-20 600 overdue Ödenecek Fatura AC7D330212BBA-2027-01-10 
+   Yaşlandırma [] 
+   Nakit Akışı 2027-02-20 Alış faturası AC7D330212BBA-2027-01-10 (kalan) 600 
+   Ana sayfa {} "overdue":0 "overdueCount":0 "overdueSale":0 "overduePurchase":1000
+ikiz-ödeme 2027-01-13 
+   kart bakiye 1000 gecikmiş 40000/0 · Cari Listesi gecikmiş 400 · WhatsApp hatırlatma tutarı 400 
+   Vade Takip in 2026-12-20 400 overdue Satış faturası FIS2026000000001 | in 2027-02-20 600 upcoming Satış faturası FIS2027000000001 
+   Zil/Takvim invoice 2026-12-20 400 overdue Tahsil Edilecek Fatura FIS2026000000001 
+   Yaşlandırma [["24","600,00 TL","400,00 TL","0,00 TL","0,00 TL","0,00 TL","","","400,00 TL","1.000,00 TL"]] 
+   Nakit Akışı 2026-12-20 Satış faturası FIS2026000000001 400 | 2027-02-20 Satış faturası FIS2027000000001 600 
+   Ana sayfa {} "overdue":400 "overdueCount":1 "overdueSale":400 "overduePurchase":0
+ikiz-ödeme 2027-01-25 
+   kart bakiye 1000 gecikmiş 40000/0 · Cari Listesi gecikmiş 400 · WhatsApp hatırlatma tutarı 400 
+   Vade Takip in 2026-12-20 400 overdue Satış faturası FIS2026000000001 | in 2027-02-20 600 upcoming Satış faturası FIS2027000000001 
+   Zil/Takvim invoice 2026-12-20 400 overdue Tahsil Edilecek Fatura FIS2026000000001 
+   Yaşlandırma [["36","600,00 TL","0,00 TL","400,00 TL","0,00 TL","0,00 TL","","","400,00 TL","1.000,00 TL"]] 
+   Nakit Akışı 2026-12-20 Satış faturası FIS2026000000001 400 | 2027-02-20 Satış faturası FIS2027000000001 600 
+   Ana sayfa {} "overdue":400 "overdueCount":1 "overdueSale":400 "overduePurchase":0
+ikiz-ödeme 2027-03-01 
+   kart bakiye 1000 gecikmiş 100000/0 · Cari Listesi gecikmiş 1000 · WhatsApp hatırlatma tutarı 1000 
+   Vade Takip in 2026-12-20 400 overdue Satış faturası FIS2026000000001 | in 2027-02-20 600 overdue Satış faturası FIS2027000000001 
+   Zil/Takvim invoice 2026-12-20 400 overdue Tahsil Edilecek Fatura FIS2026000000001 | invoice 2027-02-20 600 overdue Tahsil Edilecek Fatura FIS2027000000001 
+   Yaşlandırma [["71","0,00 TL","600,00 TL","0,00 TL","400,00 TL","0,00 TL","","","1.000,00 TL","1.000,00 TL"]] 
+   Nakit Akışı 2026-12-20 Satış faturası FIS2026000000001 400 | 2027-02-20 Satış faturası FIS2027000000001 600 
+   Ana sayfa {} "overdue":1000 "overdueCount":2 "overdueSale":1000 "overduePurchase":0
+çıkış 0

@@ -1,0 +1,27 @@
+kopya TOPLAM doğru 34 / 37
+kopyak TOPLAM doğru 36 / 37
+y7 tohum 2: ölçülen 47 (atlanan 3) | Kalan toplamı ≠ bakiye 0 (ikizde 0) | Gecikmiş ≠ ikiz 0 | kart sayıları ≠ ikiz 1
+kalan düzelen 3 BOZULAN 0 []
+gec düzelen 10 BOZULAN 0 []
+kart düzelen 8 BOZULAN 0 []
+y7 tohum 11: ölçülen 50 (atlanan 0) | Kalan toplamı ≠ bakiye 0 (ikizde 0) | Gecikmiş ≠ ikiz 0 | kart sayıları ≠ ikiz 2
+kalan düzelen 2 BOZULAN 0 []
+gec düzelen 9 BOZULAN 0 []
+kart düzelen 2 BOZULAN 0 []
+y7 tohum 12: ölçülen 48 (atlanan 2) | Kalan toplamı ≠ bakiye 0 (ikizde 0) | Gecikmiş ≠ ikiz 0 | kart sayıları ≠ ikiz 0
+kalan düzelen 0 BOZULAN 0 []
+gec düzelen 6 BOZULAN 0 []
+kart düzelen 3 BOZULAN 0 []
+y7 tohum 13: ölçülen 46 (atlanan 4) | Kalan toplamı ≠ bakiye 0 (ikizde 0) | Gecikmiş ≠ ikiz 0 | kart sayıları ≠ ikiz 1
+kalan düzelen 3 BOZULAN 0 []
+gec düzelen 9 BOZULAN 0 []
+kart düzelen 7 BOZULAN 0 []
+y7 tohum 14: ölçülen 50 (atlanan 0) | Kalan toplamı ≠ bakiye 0 (ikizde 0) | Gecikmiş ≠ ikiz 0 | kart sayıları ≠ ikiz 1
+kalan düzelen 5 BOZULAN 0 []
+gec düzelen 14 BOZULAN 0 []
+kart düzelen 9 BOZULAN 0 []
+y7 tohum 15: ölçülen 48 (atlanan 2) | Kalan toplamı ≠ bakiye 0 (ikizde 0) | Gecikmiş ≠ ikiz 1 | kart sayıları ≠ ikiz 0
+kalan düzelen 5 BOZULAN 0 []
+gec düzelen 10 BOZULAN 0 []
+kart düzelen 9 BOZULAN 0 []
+BITTI4

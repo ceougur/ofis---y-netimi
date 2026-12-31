@@ -1,0 +1,19 @@
+v2.5.6 devirden önce 
+  A: kart 1000 miktar 20 değer 20000 açılış []
+  B: kart 1000 miktar 20 değer 20000 açılış []
+  C: kart 110 miktar 21 değer 2310 açılış []
+  T: kart 100 miktar 21 değer 2100 açılış []
+  Mizan 153 210 770 undefined 519 undefined · Bilanço Aktif {"aktifMinor":4441000,"pasifMinor":4441000,"farkMinor":0} Kesin Değil ["Satışların Maliyeti Tahminidir","Kapanmamış Önceki Yıl","Bilgi Amaçlı"]
+2.5.7 ile açıldı 
+  A: kart 1000 miktar 20 değer 20000 açılış []
+  B: kart 1000 miktar 20 değer 20000 açılış []
+  C: kart 110 miktar 21 değer 2310 açılış []
+  T: kart 100 miktar 21 değer 2100 açılış []
+  Mizan 153 210 770 undefined 519 undefined · Bilanço Aktif {"aktifMinor":4441000,"pasifMinor":4441000,"farkMinor":0} Kesin Değil ["Satışların Maliyeti Tahminidir","Kapanmamış Önceki Yıl","Bilgi Amaçlı"]
+2.5.7 ile devredildi 
+  A: kart 1000 miktar 20 değer 20000 açılış [["in",20,100,2000]]
+  B: kart 1000 miktar 20 değer 20000 açılış [["in",20,1000,20000]]
+  C: kart 110 miktar 21 değer 2310 açılış [["in",21,110,2310]]
+  T: kart 100 miktar 21 değer 2100 açılış [["in",21,100,2100]]
+  Mizan 153 26410 770 undefined 519 0 · Bilanço Aktif {"aktifMinor":2641000,"pasifMinor":2641000,"farkMinor":0} Kesin Değil ["Satışların Maliyeti Tahminidir","Bilgi Amaçlı"]
+çıkış 0

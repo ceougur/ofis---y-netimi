@@ -1,0 +1,11 @@
+bugun tohum 11: ölçülen 50 (atlanan 0) | Kalan toplamı ≠ bakiye 2 (ikizde 0) | Gecikmiş ≠ ikiz 9 | kart sayıları ≠ ikiz 4
+y4 tohum 11: ölçülen 50 (atlanan 0) | Kalan toplamı ≠ bakiye 1 (ikizde 0) | Gecikmiş ≠ ikiz 1 | kart sayıları ≠ ikiz 3
+kalan düzelen 1 BOZULAN 0 []
+gec düzelen 8 BOZULAN 0 []
+kart düzelen 1 BOZULAN 0 []
+bugun tohum 12: ölçülen 48 (atlanan 2) | Kalan toplamı ≠ bakiye 0 (ikizde 0) | Gecikmiş ≠ ikiz 6 | kart sayıları ≠ ikiz 3
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/464153500745/scratchpad/plan258/isler/kart-sayi/bak.py", line 2, in <module>
+    a=json.load(open(sys.argv[1])); b=json.load(open(sys.argv[2])) if len(sys.argv)>2 and sys.argv[2]!="-" else None
+                                                ~~~~^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'fi-y4-12.json'

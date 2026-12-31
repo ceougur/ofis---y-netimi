@@ -14,16 +14,24 @@ Agent aracı · tür `destek-ajan` · efor `high` · `isolation: worktree` · ar
 |---|---|---|
 | whatsapp | D1-whatsapp.md | yok (20, ET-39, ET-51 yanıtlıysa) |
 | mobil | D1-mobil.md | yok (18/3, 18/2 yanıtlıysa) |
-| devir | D1-devir.md | yok (ET-58, ET-47, ET-57 yanıtlıysa) |
+| devir | D1-devir.md | yok (ET-58, ET-27, ET-47, ET-57 yanıtlıysa) |
 | devir-sayi | D1-devir-sayi.md | S-258-11 ya da S-258-13 onaylı; ikisi de değilse başlatılmaz |
 | kart | D1-kart.md, yalnız PARÇA A | yok (ET-60, 1-İ, 1-K yanıtlıysa) |
-| stok-banka | D1-stok-banka.md | yok (3-p2.6, 3-p2.10 yanıtlıysa) |
+| stok-banka | D1-stok-banka.md | yok (ET-64, 3-p2.6, 3-p2.10 yanıtlıysa) |
 
 Ajanın metni (aynen; `<…>` doldurulur):
 
 > Adınız `<ad>`. Göreviniz `docs/devir/2.5.8-GOREVLER/<dosya>`; önce aynı klasördeki `ORTAK-KOD.md` okunur ve bağlayıcıdır. Taban commit `<sha>`; dalınız `ajan-258-<ad>`, yedek dalınız `claude/ajan-258-<ad>`. "YANITLAR" bölümünde onayı yazılı olmayan parçaya dokunmayın. Her commit'ten sonra yedek dalınıza gönderin. Kendi arka plan işiniz sürerken rapor verip bitirmeyin. Son iletiniz en çok 15 satır: sonuç, sayılar, son commit, açık kalan.
 
 Başlattıktan sonra ajanların kaydından model ve efor bir kez okunur.
+
+## 2b. Teklif ajanları (Adım 2; kendi dallarında, ilk dalgayla aynı gün)
+| Ad | Görev metni | Şart |
+|---|---|---|
+| teklif-sunucu | T1-teklif-sunucu.md | S-258-6 yanıtlı ve "Geri kalanını böyle yapacağım" tablosuna itiraz yok ya da işlendi |
+| teklif-ekran | T1-teklif-ekran.md | sunucunun SÖZLEŞME commit'i uzakta; S-258-47 yanıtlı |
+
+Makine 4 çekirdek: ilk dalganın altı ajanı çalışırken yük 6'yı aşarsa teklif-sunucu ilk paket bitince başlatılır. Fatura bağı, devir ve kâhin ajanlarının görev metni sunucu paketi birleşince yazılır (2.5.8-TEKLIF-PLANI.md bölüm 6).
 
 ## 3. Aynı anda ana oturum
 D0-test-duzeni.md (TD-1, Z-3 düzeltmesi, ardından GitHub eylem sürümleri): commit → CI okunur.
