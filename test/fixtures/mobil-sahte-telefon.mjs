@@ -2,6 +2,7 @@
 // uygulamanın kullandığı kadar DOM vardır. GÖREMEDİĞİ: yerleşim, kaydırma, görünüm ve IntersectionObserver'ın kendiliğinden tetiklenmesi (dibe yaklaşmayı test
 // `dibeIn()` ile söyler); onlar test/e2e/senaryo-mobil-liste-258.mjs'te. Tek süreçte aynı anda TEK telefon açık olur (uygulama genel `document`'i okur).
 import { readFileSync } from "node:fs";
+import { ozetPaketle } from "../../server/lib/mobile-ozet.mjs";
 
 const BOS = new Set(["meta", "link", "input", "img", "br", "hr"]);
 const VARLIK = { amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'", nbsp: "\u00a0" };
@@ -106,6 +107,17 @@ export async function bekle(ne, kosul, ms = 15000) {
 }
 
 const gercekFetch = globalThis.fetch;
+const EC = (ad, isler) => crypto.subtle.generateKey({ name: ad, namedCurve: "P-256" }, true, isler);
+const acik = async cift => { const { kty, crv, x, y } = await crypto.subtle.exportKey("jwk", cift.publicKey); return { kty, crv, x, y }; };
+/** Telefonun anahtar deposu (uygulamanın kullandığı kadar IndexedDB). */
+const anahtarDeposu = kutu => ({
+  open() {
+    const nesneler = { get: ad => ({ result: kutu.get(ad) }), put: (deger, ad) => { kutu.set(ad, deger); return { result: ad }; } };
+    const istek = { result: { createObjectStore() {}, close() {}, transaction() { const tx = { objectStore: () => nesneler }; setTimeout(() => tx.oncomplete()); return tx; } } };
+    setTimeout(() => istek.onsuccess());
+    return istek;
+  },
+});
 let sira = 0;
 /** Telefonu açar ve girer. base: sunucunun adresi. Dönüş: ekranı okuyan ve dokunan yardımcılar; istek listesi; `ag` (isteği bekletme / koparma). */
 export async function telefonAc(base, { username = "admin", password }) {
@@ -121,9 +133,11 @@ export async function telefonAc(base, { username = "admin", password }) {
 
   const istekler = [];
   const cerez = new Map();
-  const ag = { kural: null, sonra: null }; // kural(adres): istek gitmeden (hata fırlatırsa bağlantı kopar) · sonra(adres): sunucu yanıtladı, telefona geç ulaşır
+  const ag = { kural: null, sonra: null, ozet: null }; // ozet: ofis kapalı, kapıcıda bu zarf var · kural(adres): istek gitmeden (hata fırlatırsa bağlantı kopar) · sonra(adres): sunucu yanıtladı, telefona geç ulaşır
   const sahteFetch = async (yol, secenek = {}) => {
+    if (yol === "/kapi/ozet") return new Response(ag.ozet);
     istekler.push(yol.replace(/[?&]company=[^&]*/, ""));
+    if (ag.ozet) throw new TypeError("fetch failed");
     await ag.kural?.(yol);
     const yanit = await gercekFetch(base + yol, { method: secenek.method, body: secenek.body, headers: { ...secenek.headers, cookie: [...cerez].map(([ad, deger]) => `${ad}=${deger}`).join("; ") } });
     for (const satir of yanit.headers.getSetCookie()) { const [, ad, deger] = /^([^=]+)=([^;]*)/.exec(satir); cerez.set(ad, deger); }
@@ -138,7 +152,7 @@ export async function telefonAc(base, { username = "admin", password }) {
     disconnect() { gozcu.hedef = null; }
   }
   const konum = { pathname: "/mobil/", search: "", hash: "", href: `${base}/mobil/`, origin: base };
-  const pencere = { addEventListener() {}, isSecureContext: false, location: konum, matchMedia: () => ({ matches: false }) };
+  const pencere = { crypto, addEventListener() {}, isSecureContext: false, location: konum, matchMedia: () => ({ matches: false }) };
   for (const [ad, deger] of Object.entries({ document: belge, window: pencere, location: konum, history: { replaceState() {} }, navigator: { userAgent: "", maxTouchPoints: 0 }, screen: { width: 390, height: 844 }, getComputedStyle: () => ({ fontSize: "16px" }), IntersectionObserver })) {
     Object.defineProperty(globalThis, ad, { value: deger, configurable: true, writable: true });
   }
@@ -149,7 +163,7 @@ export async function telefonAc(base, { username = "admin", password }) {
   const $ = id => belge.getElementById(id);
   await bekle("giriş ekranı", () => !$("login").classList.contains("hidden"));
   const tel = {
-    belge, istekler, ag, $,
+    belge, istekler, ag, $, cerez,
     satirlar: () => belge.querySelectorAll(".list-item").map(o => ({ id: o.dataset.detail.split(":")[1], ad: o.querySelector("strong").textContent, tutar: o.querySelector(".list-amount").cocuk[0] })),
     adlar: () => tel.satirlar().map(o => o.ad),
     sayi: () => belge.querySelector("[data-count]")?.textContent ?? null,
@@ -192,10 +206,21 @@ export async function telefonAc(base, { username = "admin", password }) {
     async ara(metin) { tel.yaz(metin); await bekle(`"${metin}" araması bitti`, () => tel.sayi() !== "Aranıyor…"); },
     async sirket(id) { $("company").value = id; $("company").olay("change"); await bekle("Genel Bakış", () => belge.querySelector(".summary-grid")); },
   };
-  $("username").value = username;
-  $("password").value = password;
-  $("login-form").olay("submit");
-  await bekle("Genel Bakış", () => belge.querySelector(".summary-grid"));
+  tel.gir = async () => {
+    $("username").value = username;
+    $("password").value = password;
+    $("login-form").olay("submit");
+    await bekle("Genel Bakış", () => belge.querySelector(".summary-grid"));
+  };
+  /** Ofis bilgisayarı kapanır: programın uçlarına ulaşılmaz, kapıcı `veri`yi verir (programın gerçek zarfı; telefon kendi koduyla ister, imzasını denetler, açar). */
+  tel.ofisKapanir = async veri => {
+    const [imza, sifre, ofis] = await Promise.all([EC("ECDSA", ["sign", "verify"]), EC("ECDH", ["deriveBits"]), EC("ECDSA", ["sign", "verify"])]);
+    pencere.indexedDB = globalThis.indexedDB = anahtarDeposu(new Map([["cihaz", "cihaz1"], ["ofis", { kimlik: "ofis1", anahtar: await acik(ofis) }], ["anahtar", imza], ["sifre", sifre], ["sira", 0]]));
+    pencere.isSecureContext = true;
+    ag.ozet = await ozetPaketle({ ofis: "ofis1", sira: 1, uretim: veri.uretim, imzaAnahtari: ofis.privateKey, kullanicilar: [{ anahtar: "u1", veri, cihazlar: [{ id: "cihaz1", sifre: await acik(sifre) }] }] });
+  };
+  tel.ofisAcilir = async () => { ag.ozet = null; await tel.yenile(); await bekle("Genel Bakış", () => belge.querySelector(".summary-grid")); };
+  await tel.gir();
   istekler.length = 0;
   return tel;
 }

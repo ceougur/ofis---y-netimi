@@ -4,9 +4,11 @@
 // NASIL BOZULUR → HANGİ YANLIŞ KOD GEÇERDİ? (ders 59)
 //   yalnız cariyi düzelten → stok adımı · örtüşmesiz offset → yüklenen kısımdan silme bir cariyi atlar · yineleneni ayıklayan ama atlananı görmeyen → aynı adım
 //   yalnız satır sayısına bakan → araya giren carinin yeri (sıra) · yalnız son satırlara bakan → yer değiştiren cari iki kez görünür · geç yanıtı yazan → bekletilen yanıt adımları
+//   devam isteği askıdayken Yeniden Dene'yi yutan → askı adımı · şirket istek sırasında değişince eski satırları bırakan → özette olmayan şirket adımları
+//   baştan okurken odağı düşüren ya da başa atan → odak adımı · her değişiklikte sınırsız baştan okuyan → sürekli değişen ofis · metni kaçışsız yazan → HTML adımı
 //   gelen aramayı yeniden süzen → telefonla bulunan cari "0 kayıt" · aramanın devamını aramasız isteyen → "örnek cari 1" devamı · hatada kilitlenen → düğme / Yeniden Dene adımları
 import assert from "node:assert/strict";
-import { after, before, describe, it } from "node:test";
+import { after, afterEach, before, describe, it } from "node:test";
 import { boot, must } from "./banka-210-ortak.mjs";
 import { ADMIN_PASSWORD } from "./helpers.mjs";
 import { bekle, telefonAc } from "./fixtures/mobil-sahte-telefon.mjs";
@@ -39,6 +41,10 @@ describe("2.5.8 — telefonda cari ve stok listesinin tamamı", () => {
     for (let i = 1; i <= 60; i += 1) await must("ürün", api.post(`${W}/stock`, { name: `Örnek Ürün ${no(i)}`, unit: "Adet", unitPrice: "5", openingQty: String(i), openingPay: "none", ...(i === 57 ? { minQty: "100" } : {}) }));
     ikinci = (await must("ikinci şirket", api.post("/api/companies", { name: "Mobil İkinci Şirket" }))).company.id;
     tel = await telefonAc(side.server.base, { password: ADMIN_PASSWORD });
+  });
+  afterEach(() => {
+    tel.ag.kural = tel.ag.sonra = null;
+    tel.$("toasts").innerHTML = "";
   });
   after(() => side.server.close());
 
@@ -162,6 +168,93 @@ describe("2.5.8 — telefonda cari ve stok listesinin tamamı", () => {
     tel.ag.sonra = null;
     await uyu(50);
     assert.deepEqual([tel.adlar(), tel.sayi(), tel.$("list-search").value], [["Örnek Cari 199"], "1 kayıt", "örnek cari 199"]);
+    // İlk aramanın yanıtı, yazmaya devam edilirken (ikinci arama daha istenmeden) gelir: "ali"nin sonucu "ali v"ninmiş gibi görünmez.
+    const bekleyen = [];
+    tel.ag.sonra = yol => (yol.includes("q=") ? new Promise(tamam => { bekleyen.push(tamam); }) : undefined);
+    tel.yaz("örnek cari 19");
+    await bekle("ilk aramanın yanıtı yolda", () => bekleyen.length === 1);
+    tel.yaz("örnek cari 197");
+    bekleyen[0]();
+    await uyu(50);
+    assert.deepEqual([tel.sayi(), tel.adlar().filter(ad => ad !== "Örnek Cari 197")], ["Aranıyor…", []]);
+    await bekle("ikinci aramanın yanıtı yolda", () => bekleyen.length === 2);
+    bekleyen[1]();
+    await bekle("ikinci arama bitti", () => tel.sayi() === "1 kayıt");
+    assert.deepEqual(tel.adlar(), ["Örnek Cari 197"]);
+  });
+
+  it("aranan metin ve cari adı HTML olarak yorumlanmaz; kutu yazılanı aynen tutar", async () => {
+    const ad = '<b class="kacak">Tırnaklı</b> "A.Ş." & Ortakları';
+    const cari = await cariAc(ad, "1");
+    await tel.git("accounts");
+    assert.equal(tel.adlar()[0], ad);
+    await tel.ara('"><b class="kacak"');
+    assert.deepEqual([tel.$("list-search").value, tel.sayi()], ['"><b class="kacak"', "0 kayıt"]);
+    await tel.ara('<b class="kacak">');
+    assert.deepEqual([tel.$("list-search").value, tel.adlar()], ['<b class="kacak">', [ad]]);
+    assert.equal(tel.belge.querySelector("#content .kacak"), null);
+    await cariCikar({ id: cari.id || cari.account.id });
+  });
+
+  it("dibi gözleyemeyen eski telefonda (IntersectionObserver yok) liste açılır, devamı düğmeyle gelir", async () => {
+    const gozcu = globalThis.IntersectionObserver;
+    globalThis.IntersectionObserver = undefined;
+    try {
+      await tel.git("accounts");
+      assert.equal(tel.satirlar().length, 50);
+      assert.equal(tel.dokun('[data-action="more"]'), true);
+      await bekle("devam", () => tel.satirlar().length > 50);
+      ayni((await cariler()).slice(0, 100), "iki sayfa");
+    } finally {
+      globalThis.IntersectionObserver = gozcu;
+    }
+  });
+
+  it("baştan okumada odak satırında kalır; satır listeden çıktıysa en yakınındakine geçer (listenin başına düşmez)", async () => {
+    await cariYukle(Array.from({ length: 400 }, (_, i) => [String(20000 + i), `Uzun Liste ${no(i + 1)}`, "1"]));
+    await tel.git("accounts");
+    await tel.devam();
+    const satir = i => tel.belge.querySelectorAll(".list-item")[i];
+    const odak = () => tel.belge.activeElement.dataset?.detail?.split(":")[1];
+    const devam = async () => { const once = tel.liste().length; await tel.devam(); assert.ok(tel.liste().length - once > 1, "ön koşul: baştan okundu"); };
+    const kalan = tel.satirlar()[60].id;
+    satir(60).focus();
+    let araya = await cariAc("Odak Bir", "11");
+    await devam();
+    assert.equal(odak(), kalan, "aynı satır");
+    // Odaktaki satır komşularıyla birlikte listeden çıkar: en yakın kalan bir kez iki altındaki, bir kez üstündeki.
+    for (const [cikan, yakin] of [[[0, -1, -2, 1], 2], [[0, 1], -1]]) {
+      const once = tel.satirlar();
+      const at = once.findIndex(o => o.id === odak());
+      const hepsi = await cariler();
+      for (const i of cikan) await cariCikar(hepsi.find(o => o.id === once[at + i].id));
+      await devam();
+      assert.equal(odak(), once[at + yakin].id, `en yakın satır (${yakin})`);
+    }
+    // Odak arama kutusundaysa orada kalır.
+    tel.$("list-search").focus();
+    araya = [araya, await cariAc("Odak İki", "12")];
+    await tel.devam();
+    assert.equal(tel.belge.activeElement.id, "list-search");
+    for (const o of araya) await cariCikar({ id: o.id || o.account.id });
+  });
+
+  it("ofiste liste her istekte değişiyorsa telefon sonsuza dek okumaz: ileti verir, satırlar ve düğme durur; durulunca sürer", async () => {
+    await tel.git("accounts");
+    while (tel.satirlar().length < 150) await tel.devam(); // yüklenen kısım tek istekle okunamaz (en çok 100 satır)
+    const once = tel.liste().length;
+    const iletiler = () => tel.ileti().filter(m => m === "Kayıtlar şu anda değişiyor, listenin devamı okunamadı. Biraz sonra yeniden deneyin.").length;
+    const acilan = [];
+    tel.ag.kural = async () => { if (acilan.length < 40) acilan.push(await cariAc(`Sürekli ${no(acilan.length)}`, String(101 + 2 * acilan.length))); };
+    tel.dibeIn();
+    await bekle("ileti", () => iletiler() === 1);
+    tel.ag.kural = null;
+    assert.equal(tel.liste().length - once, 7, "bir devam isteği, üç kez baştan okuma");
+    assert.deepEqual([tel.satirlar().length, tel.belge.querySelector('[data-action="more"]').disabled], [150, false]);
+    tel.dokun('[data-action="more"]');
+    await bekle("devam", () => tel.satirlar().length > 150);
+    ayni((await cariler()).slice(0, tel.satirlar().length), "durulunca");
+    for (const o of acilan) await cariCikar({ id: o.id || o.account.id });
   });
 
   it("sayfa gelirken arama yazılır, sayfa / şirket değişir, kart açılır: geç gelen satırlar yazılmaz, yeni ekran çalışır", async () => {
@@ -255,6 +348,48 @@ describe("2.5.8 — telefonda cari ve stok listesinin tamamı", () => {
     assert.deepEqual([tel.adlar(), tel.sayi(), tel.dugme()], [["Aranan Kişi"], "1 kayıt", ""]);
   });
 
+  it("devam isteği askıdayken arama koparsa Yeniden Dene hemen çalışır; askıdaki istek sonradan gelse de düşse de sonuç bozulmaz", async () => {
+    for (const son of ["gelir", "düşer"]) {
+      await tel.git("accounts");
+      tel.$("toasts").innerHTML = "";
+      let bitir;
+      tel.ag.sonra = yol => (yol.includes("offset=") ? new Promise((tamam, dus) => { bitir = son === "gelir" ? tamam : () => dus(Error("koptu")); }) : undefined);
+      tel.dibeIn();
+      await bekle("devam isteği yolda", () => bitir);
+      tel.ag.kural = yol => { if (yol.includes("q=")) throw Error("koptu"); };
+      tel.yaz("0532 111");
+      await bekle("arama koptu", () => tel.dugme() === "Yeniden Dene");
+      tel.ag.kural = null;
+      const istek = tel.liste().length;
+      tel.dokun('[data-action="more"]');
+      assert.deepEqual([son, tel.liste().length - istek], [son, 1], "basış yutulmaz");
+      await bekle("arama sonucu", () => tel.sayi() === "1 kayıt");
+      bitir();
+      await uyu(50);
+      assert.deepEqual([tel.adlar(), tel.sayi(), tel.dugme(), tel.ileti().length], [["Aranan Kişi"], "1 kayıt", "", 1], `askıdaki istek ${son}`);
+    }
+  });
+
+  it("çıkınca ve sayfa gelirken oturum düşünce: giriş ekranı, içerik boş, bekleyen arama istenmez, fazladan ileti yok", async () => {
+    const giriste = () => bekle("giriş ekranı", () => !tel.$("login").classList.contains("hidden"));
+    await tel.git("accounts");
+    tel.yaz("örnek");
+    tel.dokun('[data-action="logout"]');
+    await giriste();
+    const once = tel.liste().length;
+    await uyu(450);
+    assert.deepEqual([tel.liste().length - once, tel.icerik()], [0, ""], "çıkınca bekleyen arama istenmez");
+    await tel.gir();
+    await tel.git("accounts");
+    ayni((await cariler()).slice(0, 50), "yeniden girince");
+    tel.cerez.clear();
+    tel.dibeIn();
+    await giriste();
+    await uyu(50);
+    assert.deepEqual([tel.icerik(), tel.ileti()], ["", []]);
+    await tel.gir();
+  });
+
   it("tam 0, 50, 51 ve 100 cari: gereksiz istek ve düğme yok, eksik satır yok", async () => {
     let acilan = 0;
     for (const adet of [0, 50, 51, 100]) {
@@ -270,16 +405,45 @@ describe("2.5.8 — telefonda cari ve stok listesinin tamamı", () => {
     }
   });
 
-  it("kaydırırken ofis bilgisayarı kapanır: son özetin satırlarıyla sürer; özette olmayan kalan 'N / toplam' diye görünür", async () => {
+  // Telefonun gerçek yolu: istek düşer → son özet kapıcıdan alınır, imzası denetlenir, açılır → liste özetten sürer.
+  const sonOzet = async (company, sirketler) => {
+    const oturum = await must("telefonun oturumu", api.get("/api/mobil/session"));
+    return { uretim: "2026-12-31T06:00:00.000Z", oturum: { ...oturum, companies: oturum.companies.filter(c => c.id in sirketler), company }, sirketler };
+  };
+
+  it("kaydırırken ofis bilgisayarı kapanır: son özetin satırlarıyla sürer; özette olmayan kalan 'N / toplam' diye görünür; ofis açılınca liste canlı", async () => {
     await tel.sirket(ikinci);
     await tel.git("accounts");
     const hepsi = await cariler("", ikinci);
-    const ozet = await import("../client/mobil/ozet.js");
-    const oturum = (await must("oturum", api.get("/api/auth/me")));
-    ozet.enter({ uretim: "2026-12-31T06:00:00.000Z", oturum: { user: oturum.user, companies: oturum.companies, company: ikinci }, sirketler: { [ikinci]: { "/accounts": { accounts: hepsi.slice(0, 80), total: 100, offset: 0, limit: 80, hasMore: true } } } });
+    await tel.ofisKapanir(await sonOzet(ikinci, { [ikinci]: { "/accounts": { accounts: hepsi.slice(0, 80), total: 100, offset: 0, limit: 80, hasMore: true } } }));
     await tel.devam();
     ayni(hepsi.slice(0, 80), "özetteki satırlar");
     assert.deepEqual([tel.sayi(), tel.dugme(), tel.dibeIn()], ["80 / 100 kayıt", "", false], "özet bitince düğme de istek de yok");
-    ozet.leave();
+    assert.deepEqual([tel.$("offline-banner").classList.contains("hidden"), tel.$("company").value, tel.$("side-username").textContent !== "Kullanıcı"], [false, ikinci, true]);
+    await tel.git("accounts");
+    ayni(hepsi.slice(0, 50), "sayfa özetten yeniden açılır");
+    await tel.ofisAcilir();
+    await tel.git("accounts");
+    ayni((await cariler("", ikinci)).slice(0, 50), "ofis açılınca canlı liste");
+  });
+
+  it("kaydırırken ya da ararken ofis kapanır ve seçili şirket son özette yoktur: eski şirketin satırları kalmaz, özetteki şirketin listesi baştan gelir", async () => {
+    const ana = tel.$("company").querySelector("option").getAttribute("value");
+    const ozette = (await cariler("", ana)).slice(0, 70);
+    const veri = await sonOzet(ana, { [ana]: { "/accounts": { accounts: ozette, total: 70, offset: 0, limit: 70, hasMore: false } } });
+    for (const [ne, yap] of [["kaydırma", () => tel.dibeIn()], ["arama", () => tel.yaz("sınır cari 1")]]) {
+      await tel.sirket(ikinci);
+      await tel.git("accounts");
+      assert.match(tel.adlar()[0], /^Sınır Cari/, "ön koşul: ikinci şirketin listesi");
+      await tel.ofisKapanir(veri);
+      yap();
+      await bekle(`${ne}: şirket değişti`, () => tel.$("company").value === ana);
+      await bekle(`${ne}: özetteki şirketin listesi`, () => tel.adlar()[0] === ozette[0].name);
+      ayni(ozette.slice(0, 50), ne);
+      assert.deepEqual([tel.sayi(), tel.$("list-search").value], ["50 / 70 kayıt", ""]);
+      await tel.devam();
+      ayni(ozette, `${ne}: devamı`);
+      await tel.ofisAcilir();
+    }
   });
 });

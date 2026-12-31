@@ -77,7 +77,7 @@ const LISTS={
  accounts:{url:'/accounts',key:'accounts',count:'kayıt',more:'cari',search:['name','refNo','code'],desc:'Müşteri ve tedarikçi hesaplarını inceleyin.',hint:'Cari adı veya numarası',label:'Cari ara',empty:'Kayıt bulunamadı.'},
  stock:{url:'/stock',key:'items',count:'ürün',more:'ürün',search:['name','code','category'],desc:'Ürün, miktar ve hareket bilgilerini inceleyin.',hint:'Ürün adı veya stok kodu',label:'Stok ara',empty:'Ürün bulunamadı.'}};
 const listPath=(page,q,offset,limit)=>path(`${LISTS[page].url}?limit=${limit}${offset?'&offset='+offset:''}${q?'&q='+encodeURIComponent(q):''}`);
-function firstPage(page,q,d,base){const items=listOf(d,LISTS[page].key),answered=q.trim();return {page,q,answered,rows:items,base:answered?base||[]:items,total:d?.total??items.length,hasMore:d?.hasMore===true,searching:false,failed:false,busy:false}}
+function firstPage(page,q,d,base){const items=listOf(d,LISTS[page].key),answered=q.trim();return {page,company:state.company,q,answered,rows:items,base:answered?base||[]:items,total:d?.total??items.length,hasMore:d?.hasMore===true,searching:false,failed:false,busy:false}}
 // Sunucunun yanıtı yeniden süzülmez (telefon, adres, grupla da bulur); yalnız yanıt gelene dek ekrandaki satırlar adla süzülür.
 function shownRows(l){if(!l.searching&&!l.failed)return l.rows;const q=l.q.trim();return (q.includes(l.answered)?l.rows:l.base).filter(o=>matches(o,q,...LISTS[l.page].search)).slice(0,PAGE_ROWS)}
 function countText(l){if(l.searching)return 'Aranıyor…';if(l.failed)return '';const n=l.rows.length;return `${n<l.total?`${qty(n)} / ${qty(l.total)}`:qty(n)} ${LISTS[l.page].count}`}
@@ -87,16 +87,21 @@ function renderList(){const l=state.list,c=LISTS[l.page];$('content').innerHTML=
 // Dibe yaklaşınca devamı kendiliğinden istenir; hatadan sonra yalnız düğmeyle ya da yeniden dibe inince (kendi kendine yineleme yok).
 let moreWatcher=null;
 function watchMore(){moreWatcher?.disconnect();const button=document.querySelector('[data-action="more"]');if(!button||state.list.failed||typeof IntersectionObserver!=='function')return;moreWatcher=new IntersectionObserver(seen=>{if(seen.some(x=>x.isIntersecting))loadMore()},{rootMargin:'400px'});moreWatcher.observe(button)}
+// Yanıt geldiğinde aynı liste mi ekranda. Ofis istek sırasında kapandıysa ve seçili şirket son özette yoksa şirket değişmiştir: eski şirketin satırları kalmaz, baştan okunur.
+function listGuard(l){const generation=state.requestGeneration;return ()=>{if(state.list!==l||generation!==state.requestGeneration)return false;if(l.company===state.company)return true;setPage(state.page);return false}}
+const rowOf=(kind,id)=>document.querySelector(`[data-detail="${kind}:${id}"]`);
+// Satırın kendisi, listeden çıktıysa eski listede ona en yakın olan.
+function nearestId(id,old,now){const left=new Set(now.map(o=>o.id)),at=old.findIndex(o=>o.id===id);for(let i=0;i<old.length;i++)for(const o of [old[at+i],old[at-i]])if(left.has(o?.id))return o.id}
 async function loadMore(){
- const l=state.list;if(!l||state.selected||l.busy||l.searching)return;
- if(l.failed)return searchList();
- if(!l.hasMore)return;
+ const l=state.list;if(!l||state.selected||l.searching)return;
+ if(l.failed)return searchList(); // yanıtı gelmeyen bir devam isteği (busy) Yeniden Dene'yi kilitlemez
+ if(l.busy||!l.hasMore)return;
  l.busy=true;
- const generation=state.requestGeneration,company=state.company,current=()=>state.list===l&&generation===state.requestGeneration&&company===state.company;
- const button=document.querySelector('[data-action="more"]'),focused=!!button&&document.activeElement===button,had=l.rows.length;
+ const current=listGuard(l),old=l.rows;
+ const button=document.querySelector('[data-action="more"]'),focused=!!button&&document.activeElement===button,had=old.length;
  if(button)button.disabled=true;
  try{
-  let all=l.rows,again=0,last;
+  let all=old,again=0,last;
   for(;;){
    const from=Math.max(0,all.length-OVERLAP);
    last=await api(listPath(l.page,l.answered,from,again?PAGE_MAX:PAGE_ROWS+OVERLAP));if(!current())return;
@@ -110,7 +115,7 @@ async function loadMore(){
   }
   l.rows=all;l.total=last.total??all.length;l.hasMore=last.hasMore===true;if(!l.answered)l.base=all;
   const box=document.querySelector('.list-items');
-  if(again)box.innerHTML=listBody(l);else{button?.remove();box.insertAdjacentHTML('beforeend',rows(all.slice(had),l.page)+moreButton(l))}
+  if(again){const row=document.activeElement?.dataset.detail;box.innerHTML=listBody(l);if(row)rowOf(l.page,nearestId(row.split(':')[1],old,all))?.focus({preventScroll:true})}else{button?.remove();box.insertAdjacentHTML('beforeend',rows(all.slice(had),l.page)+moreButton(l))}
   document.querySelector('[data-count]').textContent=countText(l);
   if(focused)box.querySelectorAll('.list-item')[Math.min(had,all.length-1)]?.focus({preventScroll:true});
   l.busy=false;watchMore();
@@ -122,7 +127,7 @@ function keepFocus(sel){const input=$('list-search');if(input){input.focus();inp
 function listSearch(value,sel){const l=state.list;if(!l)return;state.requestGeneration++;l.q=value;l.searching=true;l.failed=false;renderList();keepFocus(sel);clearTimeout(state.searchTimer);state.searchTimer=setTimeout(searchList,350)}
 async function searchList(){
  const l=state.list;if(!l)return;
- const generation=++state.requestGeneration,company=state.company,current=()=>state.list===l&&generation===state.requestGeneration&&company===state.company;
+ state.requestGeneration++;const current=listGuard(l);
  if(l.failed){l.failed=false;l.searching=true;renderList()}
  const draw=()=>{const input=$('list-search'),caret=input&&document.activeElement===input?input.selectionStart:null;renderList();if(caret!==null)keepFocus(caret)};
  try{const d=await api(listPath(l.page,l.q.trim(),0,PAGE_ROWS));if(!current())return;state.list=firstPage(l.page,l.q,d,l.base);draw()}
