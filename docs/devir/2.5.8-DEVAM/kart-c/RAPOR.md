@@ -31,7 +31,7 @@ KÂHİN: `kahin-cari` taban ile satır satır aynı (499 ✗, hepsi tabanda da v
 - Mahsup ↔ aynı tutarda Alacak Yaz (12 işlem, iade, silme; 8 tohum, 478 müşteri): Gecikmiş düzelen 82, BOZULAN 0; taksit kalanı düzelen 118, bozulan 1 (tohum 10 / 31: müşteri alacaklı, kart 0; listede kalanı 0 bir taksit fazladan durur).
 - Rastgele ikiz (`fuzz-ikiz.mjs` + mahsup, mahsup kaldırma; 19 tohum, 700 müşteri): Kalan düzelen 25, Gecikmiş 4, kart 25; BOZULAN 0 / 1 / 0. Bozulan görünen 803 / 8'de programın sayısı 110'dan 0 / 20 / 20 / 110'a yaklaştı, karşılaştırılan tam bölünmüş ikizi 0 / 0 / 0 / 110'a düzeldi.
 - `ikiz/kos.mjs` tohum 3 × 40 ve `kart-sil-geri`: 40 + 40, farklı 0.
-- Komşular (UTC): 130 dosya, 2.233 test; 5 kırmızı: biri §4, dördü tabanda da kırmızı (§7 e). SONKOMSU
+- Komşular (UTC): 130 dosya, 2.233 test; 5 kırmızı: biri §4, dördü tabanda da kırmızı (§7 e). 130 dosya ve `kahin-cari` / `kahin-defter` / `ikiz`, son küçük değişiklikten (21d8c8426: mahsup ve paranın yazılış sırası) öncedir; ondan sonra para komşularından 35 dosya, 1.070 test UTC ve Europe/Istanbul'da koştu: kırmızı yalnız tabandaki iki hücre.
 
 ## 6. DENENEN / DENENMEYEN / BİLİNEN SINIRLAR
 DENENEN: avans, şüpheli, Borçta Kalsın, iki kart, borcu belli olmayan kartlar, iki mahsup ve biri kaldırılır, mahsuptan önce / sonra iade, çek ve karşılıksızı, taksit iadesi, dağıt, vade değiştir, kart silinip geri yüklenir, ikinci satış; hepsi devirli ve devirsiz. Vade Takip, Zil, Yaşlandırma, Taksit Kartları, Taksit Vadeleri ve Geciken Taksitler raporları dört yolda aynı.
