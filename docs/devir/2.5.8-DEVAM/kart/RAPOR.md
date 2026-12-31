@@ -1,10 +1,10 @@
-# 2.5.8 / KART — PARÇA A raporu (TASLAK: komşu testler ve son rastgele dizi sürüyor)
+# 2.5.8 / KART — PARÇA A raporu
 
 Taban 5e0fc9d3e · dal ajan-258-kart · yedek claude/ajan-258-kart
 
 ## 1. SONUÇ
 Parça A'nın beş işi yazıldı. ET-60: faturanın kartında taksitlerin toplamını aşan para bir kez sayılıyor. 1 + 1-İ + 1-K: iki kartı kısmen bölünmüş müşteride para, iade ve karttan tahsilat kartın kendi borcundan düşüyor; bütün borç kartlardaysa kartların Kalan toplamı bakiye.
-13/2-p3.184: kart açıldığı gün indirim ya da alış yazılmışsa da borç silinince kart küçülüyor. 10: faturada plan değişince pencere, elle verilenlerin silineceğini söylüyor. Göç yok.
+13/2-p3.184: kart açıldığı gün indirim ya da alış yazılmışsa da borç silinince kart küçülüyor. 10: faturada plan değişince pencere, elle verilenlerin silineceğini söylüyor. Göç yok. Son kod commit'i 2450259; ondan sonrakiler yalnız kanıt ve bu rapor.
 
 ## 2. Kabul tablosu
 | Örnek | Eski | Yeni | Beklenen |
@@ -36,7 +36,7 @@ Yok (koşulanlarda).
 ## 5. Kırmızı, mutasyon, rastgele dizi
 Eski kodda kırmızı (yeni kodda hepsi yeşil, UTC ve Europe/Istanbul):
 - kart-fatura-fazla: 16 / 24; "Tahsil 6.000, Kalan 6.000; beklenen 4.000, 8.000". Yeşil kalan 8'i önceden de doğru olan hâller (Mevcut Borç, cariden alınan, tamamı alınan, taksit silinmeden kapatılan).
-- kart-iki-kismen: @@KIRMIZI@@; "300 + 300, beklenen 0 + 200". Yeşil kalanlar M1–M5, M7 ve önceden doğru iade / iptal hücreleri.
+- kart-iki-kismen: 74 / 92; "300 + 300, beklenen 0 + 200". Yeşil kalanlar M1–M5, M7 ve önceden doğru üç iade / iptal hücresi (geri dönüşü tutarlar).
 - kart-ayni-gun-indirim: 16 / 24; "Toplam 1.200, beklenen 1.000". plan-degisince-uyari: 1 / 11 (işaret yok); öbür 10'u davranışın DEĞİŞMEDİĞİNİ tutar.
 
 Elle mutasyon 25, hepsi yakalandı: ET-60 3 · kuyruk 11 (biri, "iadenin kapattığı borç düşülmez", `c7b-tur3-kart-250`'de) · kapama defteri 5 (ekran sayılarında görünmedikleri için 4 birim denetimi eklendi) · plans.mjs 3 · fatura işareti 3.
@@ -55,10 +55,10 @@ Rastgele dizi (eski ↔ yeni; ikizi tam bölünmüş kart). Düzelen / BOZULAN:
 Toplam 1.420 müşteri, BOZULAN 0. Son kümede eskide doğru olan 2 alacaklı müşterinin (Kalan 0) yalnız kart Toplam'ı değişti; 2 müşteride (1/46, 3/22) Kalan hâlâ bakiyeden büyük, eskide de öyleydi (art arda silme + borçtan büyük indirim, S-257-6 sınıfı).
 
 ## 6. DENENEN / DENENMEYEN / BİLİNEN SINIRLAR
-DENENEN: devirli = devirsiz her hücrede · avanslı, şüpheli kayıtlı, Borçta Kalsın ile kapatılmış, iki ve üç kart, Ocak'ta tahsilat · komşu 179 dosya, 2.635 test: 2.634 geçti; kalan 1 (`kucuk-257`) kendi değişikliğimdendi, düzeltildi, @@IS9@@
-@@IS8@@
-Ekran: `senaryo-dkfix-250` kanit.mjs ile GEÇTİ 36 / 36; onay penceresi 1366 × 768 ve 390 × 844'te görüldü, taşma yok.
-DENENMEYEN: tam npm test, 5.000+ mutabakat, büyük veride hız, iki kişi aynı anda, kart penceresinin ekran görüntüsü (sayılar API'den okundu), form açıkken başkasının vade değiştirmesi, dövizli faturada yeni cümle, 2.5.5 / 2.5.6 ile devredilmiş dosya.
+DENENEN: devirli = devirsiz her hücrede · avanslı, şüpheli kayıtlı, Borçta Kalsın ile kapatılmış, iki ve üç kart, Ocak'ta tahsilat · komşu 179 dosya, 2.635 test: 2.634 geçti; kalan 1 (`kucuk-257`) kendi değişikliğimdendi, düzeltildi, yeniden 5 / 5; hof-invoices.js'i okuyan 15 dosya da yeşil.
+`test:ikiz` tohum 3, 40 dizi: 40 aynı · `test:mutabakat` 1.000 işlem, tohum 4: tutarlı · kâhin cari (mutasyonsuz) 43.055 denetim, 0 fark, 412 bilinen sınır · kâhin defter 187 denetim, 0 fark · 2.5.7 koduyla devredilmiş dosya yeni kodla Devri Yenile'siz doğru okunuyor.
+Ekran: `senaryo-dkfix-250` kanit.mjs ile GEÇTİ 36 / 36; onay penceresi 1366 × 768 ve 390 × 844'te görüldü, taşma yok. `senaryo-dokunmadan-fatura` 535 / 535, `senaryo-gunluk-255` 112 / 112.
+DENENMEYEN: komşu dosyalar yalnız UTC'de koşuldu; rastgele diziler, sonradan eklenen `room > 0` koşulundan (sonucu değiştirmeyen kısayol) önceki kodda koştu; tam npm test, 5.000+ mutabakat, büyük veride hız, iki kişi aynı anda, kart penceresinin ekran görüntüsü (sayılar API'den okundu), form açıkken başkasının vade değiştirmesi, dövizli faturada yeni cümle, 2.5.5 / 2.5.6 ile devredilmiş dosya.
 BİLİNEN SINIR: tek borcu iki karta kısmen bölen müşteride hangi kartın önce düştüğüne kural yok (tablo 21; toplam doğru).
 
 ## 7. Yeni bulgular
