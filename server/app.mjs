@@ -101,6 +101,7 @@ import { mobileSyncFromConfig } from "./lib/mobile-sync.mjs";
 import { registerMobileAdminRoutes } from "./routes/mobile-admin.mjs";
 import { registerMobileTunnelRoutes } from "./routes/mobile-tunnel.mjs";
 import { attachTunnel } from "./lib/tunnel/attach.mjs";
+import { renewalDue } from "./lib/whatsapp/connection.mjs";
 import { createWhatsappHub } from "./lib/whatsapp/hub.mjs";
 import { createWhatsappHook, isHookRequest } from "./lib/whatsapp/hook.mjs";
 import { createWriteLock } from "./lib/write-lock.mjs";
@@ -1409,6 +1410,24 @@ function buildApp(overrides, opening) {
     }
   }
 
+  // 2.5.8: bu süreçte açılmamış şirketin WhatsApp belirteci bitişe 30 gün kala yenilensin diye şirket açılır (posDueCompanies kalıbı; yenilemeyi kendi kuyruğunun bakım turu
+  // yapar). Açılışta ve günde bir. Salt okunur lisansta ve kapıcı adresi yokken yenileme yapılamaz → açılmaz.
+  let waRenewTimer = null;
+  function renewWhatsappCompanies() {
+    if (hub || closed || !license.writable() || !context.mobileSync?.enabled?.()) return;
+    for (const company of companies.list()) {
+      if (!company || company.id === companyId || children.has(company.id) || company.deletedAt || company.deleted_at || maintenance?.has(company.id)) continue;
+      try {
+        const value = withCompanyDb(company, temp => temp.prepare("SELECT value FROM settings WHERE key = 'whatsapp.meta'").get()?.value ?? "");
+        if (!renewalDue(value, new Date(config.now()).getTime())) continue;
+        appFor(company);
+        log.info?.(`WhatsApp bağlantısı yenilenecek şirket açıldı: ${company.code} · ${company.name}`);
+      } catch (error) {
+        log.warn?.(`WhatsApp bağlantı süresi denetimi: ${company.code} okunamadı (${error.message})`);
+      }
+    }
+  }
+
   // Otomatik yedek (v2.0.20): ortak katmanda tek zamanlayıcı BÜTÜN şirketleri yedekler — bu açılışta hiç açılmamış şirket
   // de (veri tabanı kısa süreliğine salt okunur açılır); her şirket kendi klasörüne.
   const stopBackups = config.scheduleBackups && !hub
@@ -1676,6 +1695,7 @@ function buildApp(overrides, opening) {
     },
     mobileRemote: context.mobileRemote,
     mobileSync: context.mobileSync, // 2.4.7 M3
+    renewWhatsappCompanies, // 2.5.8: günlük tarama (testler elle çağırır)
     whatsapp, // 2.4.8 W2: defter, işçi, bağlantı kaydı (testler ve araçlar)
     // Uzaktan erişim dinleyicisi (2.4.7 M2): yalnız yerel döngü adresinde (tünel istemcisi aynı bilgisayardan bağlanır); ofis ağına açılmaz.
     listenRemote(port = 0, host = "127.0.0.1") {
@@ -1699,6 +1719,9 @@ function buildApp(overrides, opening) {
           if (!hub) {
             whatsapp.scheduler.start();
             setImmediate(openWhatsappCompanies);
+            setImmediate(renewWhatsappCompanies);
+            waRenewTimer ||= setInterval(renewWhatsappCompanies, 24 * 3_600_000);
+            waRenewTimer.unref?.();
           }
           if (!hub && overrides.posQueue !== false) {
             posQueue.start();
@@ -1722,6 +1745,7 @@ function buildApp(overrides, opening) {
       if (!hub) await whatsapp.scheduler.stop();
       posQueue.stop();
       clearInterval(posHubTimer);
+      clearInterval(waRenewTimer);
       stopBackups();
       clearInterval(sessionTimer);
       clearInterval(context.integrity?.scanTimer);

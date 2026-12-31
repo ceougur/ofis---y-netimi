@@ -84,11 +84,16 @@
     return data.lastTest.ok ? { tone: "ok", label: "Bağlı" } : { tone: "error", label: "Sınama Başarısız" };
   }
   // 2.5.0 W-1(a): Bağlantı Süresi satırı (Yol 2: Meta'nın verdiği süre ya da bağlanma + 60 gün; Yol 1: süresiz sayılır).
-  const tokenText = token => {
+  // 2.5.8: "WhatsApp'ı Bağla" ile bağlı ofiste (renew) program süreyi kendisi uzatır; son deneme düştüyse kısa nedeni ve ne zaman yeniden deneneceği.
+  const tokenText = (token, renew) => {
     if (!token) return "";
     if (token.state === "expired") return token.expiredBy === "meta" ? `Süresi Doldu · Meta erişim belirtecini kabul etmiyor${token.expiredAt ? ` (${when(token.expiredAt)})` : ""}` : `Süresi Doldu · ${when(token.expiresAt)}`;
     if (!token.expiresAt) return "Süresiz sayılır · Meta belirteci reddederse bağlantı Süresi Doldu olur";
-    return `${when(token.expiresAt)} tarihine kadar · ${token.daysLeft > 1 ? `${token.daysLeft} gün kaldı` : "1 günden az kaldı"}`;
+    const until = `${when(token.expiresAt)} tarihine kadar`;
+    const left = token.daysLeft > 1 ? `${token.daysLeft} gün kaldı` : "1 günden az kaldı";
+    if (!renew) return `${until} · ${left}`;
+    if (renew.error) return `${until} · ${left} · kendiliğinden yenilenemedi: ${renew.error}; ${renew.daily ? "her gün" : "son 30 günde her gün"} yeniden denenir`;
+    return `${until} · ${token.state === "ok" ? "" : `${left} · `}kendiliğinden yenilenir`;
   };
   const tokenNotice = token => (token && token.state !== "ok" && token.message ? `<p class="adm-wa-token${token.state === "expired" ? " is-expired" : ""}" data-wa-token-why>${esc(token.message)}</p>` : "");
 
@@ -131,7 +136,7 @@
         ${fact("WhatsApp Business Hesap Kimliği", data.wabaId, "wabaId")}
         ${fact("Uygulama Kimliği", data.appId, "appId")}
         ${fact("Erişim Belirteci", data.tokenUsable ? "Kayıtlı (şifreli; ekranda gösterilmez)" : "Kayıtlı ama bu bilgisayarda açılamıyor — yeniden girin", "token")}
-        ${fact("Bağlantı Süresi", tokenText(token), "tokenExpiry")}
+        ${fact("Bağlantı Süresi", tokenText(token, data.autoRenew), "tokenExpiry")}
         ${fact("Numara", phone?.display, "display")}
         ${fact("Görünen Ad", phone?.verifiedName, "verifiedName")}
         ${fact("Kalite", phone?.qualityLabel, "quality")}
@@ -142,7 +147,7 @@
         ${fact("Son Deneme", lastSelf, "lastSelfTest")}
         ${fact("Kaydeden", [data.savedByName, when(data.savedAt)].filter(Boolean).join(" · "), "saved")}
         ${data.embedded ? fact("Numara Kullanımı", data.embedded.coex ? "WhatsApp Business uygulamasıyla birlikte" : "Yalnız WhatsApp Business API", "coex") : ""}
-        ${data.embedded?.steps?.length ? fact("Meta Adımları", data.embedded.steps.map(step => `${STEP_LABEL[step.name] || step.name}: ${step.ok ? "tamam" : `tamamlanamadı — ${step.message}`}`).join(" · "), "steps") : ""}
+        ${data.embedded?.steps?.length ? fact("Meta Adımları", data.embedded.steps.map(step => `${STEP_LABEL[step.name] || step.name}: ${step.earlier ? "ilk bağlanışta yapıldı, yeniden gerekmiyor" : step.ok ? "tamam" : `tamamlanamadı — ${step.message}`}`).join(" · "), "steps") : ""}
       </dl>
       <div class="adm-inline adm-wa-actions">
         ${reconnect}

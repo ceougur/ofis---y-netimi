@@ -2327,6 +2327,9 @@ export function createWaQueue({ store, companyId, ledger, connection, accounts, 
       } catch (error) {
         log.warn?.(`WhatsApp durum bildirimi adresi kaydedilemedi: ${error.message}`);
       }
+      // 2.5.8: "WhatsApp'ı Bağla" belirteci bitişe 30 gün kala yenilenir (günde en çok bir deneme; gelmediyse yalnız ayar satırı okunur). Hata fırlatmaz.
+      const renewal = await connection.renewIfDue?.();
+      if (renewal && !renewal.skipped) out.renewal = renewal;
     }
     return out;
   }
