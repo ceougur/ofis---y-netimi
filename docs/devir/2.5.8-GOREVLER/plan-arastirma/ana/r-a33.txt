@@ -1,0 +1,26 @@
+(node:24294) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24294) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24294) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+iade 200
+iade 200
+devir done ""
+devirli supheli-alacaklar ["Cari No","Cari","Neden","Tarih","Tutar","Karşılık","Tahsil Edilen","Değersiz","Kalan","Durum"] [["1","A5","Diğer","10.09.2026","3.000,00 TL","0,00 TL","1.200,00 TL","0,00 TL","1.800,00 TL","Şüpheli Alacakta"]] ["TOPLAM","","","","3.000,00 TL","0,00 TL","1.200,00 TL","0,00 TL","1.800,00 TL",""]
+devirli BD ["Tarih","İşlem","Açıklama","Hesap","Cari","Borç","Alacak","Bakiye","Yön"] [["01.01.2027","Devreden","","","","","","0,00 TL",""],["28.01.2027","Cari tahsilat","in 700","100","","700,00 TL","","700,00 TL","Borç"]]
+devirli A5 kart totals {"debit":6100,"credit":3750,"balance":2350,"collected":700,"planTotal":0,"planRemaining":0,"overdue":0,"overdueCount":0,"overdueInstallments":0,"overdueDebt":550,"overdueDebtCount":1,"overdueSince":"2026-08-01","doubtfulQueue":1800,"promiseUntil":"","promiseActive":false,"reminderDebt":550,"reminderDebtCount":1,"reminderSince":"2026-08-01"}
+devirli dbt {"count":1,"openCount":1,"openMinor":180000,"provisionMinor":0,"collectedMinor":120000,"writtenOffMinor":0,"releasedMinor":0}
+devirli A33 bakiye 600
+devirli kart {"total":900,"coversBalance":1,"collectLeft":900,"planned":900,"unplanned":0,"paidIn":0,"paidOut":0,"paid":0,"remaining":600,"ownPaid":0,"ownRemaining":900,"extra":0,"overdue":300,"overdueCount":1,"returned":300,"nettedNote":0,"nettedBuy":0,"queueRemaining":600,"accountPaid":0,"overdueRest":0,"ownOverdue":600}
+devirli karttan 900 200   bakiye -300
+devirli gider []
+ikiz supheli-alacaklar ["Cari No","Cari","Neden","Tarih","Tutar","Karşılık","Tahsil Edilen","Değersiz","Kalan","Durum"] [["1","A5","Diğer","10.09.2026","3.000,00 TL","0,00 TL","700,00 TL","500,00 TL","1.800,00 TL","Şüpheli Alacakta"]] ["TOPLAM","","","","3.000,00 TL","0,00 TL","700,00 TL","500,00 TL","1.800,00 TL",""]
+ikiz BD ["Tarih","İşlem","Açıklama","Hesap","Cari","Borç","Alacak","Bakiye","Yön"] [["01.01.2027","Devreden","","","","","","0,00 TL",""],["28.01.2027","Cari tahsilat","in 700","100","","700,00 TL","","700,00 TL","Borç"]]
+ikiz A5 kart totals {"debit":3600,"credit":1250,"balance":2350,"collected":700,"planTotal":0,"planRemaining":0,"overdue":0,"overdueCount":0,"overdueInstallments":0,"overdueDebt":550,"overdueDebtCount":1,"overdueSince":"2026-08-01","doubtfulQueue":1800,"promiseUntil":"","promiseActive":false,"reminderDebt":550,"reminderDebtCount":1,"reminderSince":"2026-08-01"}
+ikiz dbt {"count":1,"openCount":1,"openMinor":180000,"provisionMinor":0,"collectedMinor":70000,"writtenOffMinor":50000,"releasedMinor":0}
+ikiz A33 bakiye 600
+ikiz kart {"total":900,"coversBalance":1,"collectLeft":600,"planned":900,"unplanned":0,"paidIn":0,"paidOut":0,"paid":0,"remaining":600,"ownPaid":0,"ownRemaining":600,"extra":0,"overdue":300,"overdueCount":1,"returned":300,"nettedNote":0,"nettedBuy":0,"queueRemaining":600,"accountPaid":0,"overdueRest":0,"ownOverdue":600}
+ikiz karttan 900 409 plan-overpay Tutar kartın kalanını aşıyor: kartın kendi tahsilatlarına göre kalan 600,00 TL, girilen 900,00 TL, fazlası 300,00 TL; yeni tahsilat yazılmaz. Kalan kadar yazın; fazlasını sonraki karta ya da cari tahsilatına (avans) yazı bakiye 600
+ikiz karttan 600 200   bakiye 0
+ikiz gider []

@@ -1,0 +1,35 @@
+(node:23021) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+devirli stok önce kart 100 [["in",10,100,0,"none",null]] cari 0 153 1000 500 undefined 320 1500 mut ok
+devirli açık hesap 200 
+devirli stok açık hesap kart 100 [["in",10,100,1000,"account",null]] cari -1000 153 1000 500 undefined 320 500 mut ok
+devirli geri 200 
+devirli stok geri kart 100 [["in",10,100,0,"none",null]] cari 0 153 1000 500 undefined 320 1500 mut ok
+ikiz stok önce kart 100 [["in",10,100,0,"none",null]] cari 0 153 1000 500 undefined 320 1500 mut ok
+ikiz açık hesap 200 
+ikiz stok açık hesap kart 100 [["in",10,100,1000,"account",null]] cari -1000 153 1000 500 undefined 320 500 mut ok
+ikiz geri 200 
+ikiz stok geri kart 100 [["in",10,100,0,"none",null]] cari 0 153 1000 500 undefined 320 1500 mut ok
+HATA devirli kart: 400 {"ok":false,"error":"Kayıt tarihi ileri bir tarih olamaz.","code":"date-future"} 
+HATA ikiz kart: 400 {"ok":false,"error":"Kayıt tarihi ileri bir tarih olamaz.","code":"date-future"} 
+devirli 30.12 Fatura kutusu ["sale",1400,3,"purchase",650,1] alacak {"total":2900,"accounts":2900,"cheques":0,"chequeCount":0,"overdue":2100,"overdueCount":3,"chequesDue":0,"doubtful":0,"doubtfulCount":0}
+ikiz 30.12 Fatura kutusu ["sale",1400,3,"purchase",650,1] alacak {"total":2900,"accounts":2900,"cheques":0,"chequeCount":0,"overdue":2100,"overdueCount":3,"chequesDue":0,"doubtful":0,"doubtfulCount":0}
+devir done ""
+devirli 05.01 Fatura kutusu ["sale",0,0,"purchase",0,0] alacak {"total":2900,"accounts":2900,"cheques":0,"chequeCount":0,"overdue":2100,"overdueCount":3,"chequesDue":0,"doubtful":0,"doubtfulCount":0}
+ikiz 05.01 Fatura kutusu ["sale",1400,3,"purchase",650,1] alacak {"total":2900,"accounts":2900,"cheques":0,"chequeCount":0,"overdue":2100,"overdueCount":3,"chequesDue":0,"doubtful":0,"doubtfulCount":0}
+devirli stok 05.01 kart 100 [["in",10,100,1000,"none",null]] cari 0 153 1000 500 undefined 320 850 mut ok
+ikiz stok 05.01 kart 100 [["in",10,100,0,"none",null]] cari 0 153 1000 500 undefined 320 850 mut ok
+devirli iptalden önce I bakiye 500 gecikmiş 0 kart [["active",800,300,500,0]]
+devirli iptalden önce J bakiye 550 gecikmiş 0 kart [["active",500,100,400,0]]
+ikiz iptalden önce I bakiye 500 gecikmiş 0 kart [["active",800,300,500,0]]
+ikiz iptalden önce J bakiye 550 gecikmiş 0 kart [["active",500,100,400,0]]
+devirli iptalden sonra I bakiye 0 gecikmiş 0 kart []
+devirli iptalden sonra J bakiye 50 gecikmiş 50 kart []
+ikiz iptalden sonra I bakiye 0 gecikmiş 0 kart []
+ikiz iptalden sonra J bakiye 50 gecikmiş 50 kart []
+devirli alacak-yaslandirma ["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"] [["CiroMusteri","16","0,00 TL","1.500,00 TL","0,00 TL","0,00 TL","0,00 TL","1.500,00 TL","","1.500,00 TL","1.500,00 TL"]]
+devirli acik-faturalar ["Vade","Fatura No","Taraf","Cari","Fatura Tarihi","Fatura Tutarı","Kalan","Gecikme","Dilim"] []
+devirli C bakiye 1500 gecikmiş 1500 2027-01-12
+ikiz alacak-yaslandirma ["Cari / Kişi","Vade Gecikme (Gün)","Vadesi Gelmemiş","1–30 Gün","31–60 Gün","61–90 Gün","90+ Gün","Faturasız Alacak (dilimlere dahil)","Şüpheli Alacak (dilimlere dahil)","Toplam Gecikmiş","Toplam"] [["CiroMusteri","161","0,00 TL","0,00 TL","0,00 TL","0,00 TL","1.500,00 TL","","","1.500,00 TL","1.500,00 TL"]]
+ikiz acik-faturalar ["Vade","Fatura No","Taraf","Cari","Fatura Tarihi","Fatura Tutarı","Kalan","Gecikme","Dilim"] [["20.08.2026","FIS2026000000001","Alacak (Satış)","CiroMusteri","01.08.2026","1.500,00 TL","1.500,00 TL","161 gün","90+ Gün"]]
+ikiz C bakiye 1500 gecikmiş 1500 2026-08-20

@@ -1,0 +1,10 @@
+## S09
+  ödendi, açık fatura: 0
+  tamamı iade, bakiye -12.000 açık fatura: []
+  para geri ödendi, bakiye 0 gecikmiş 0 açık fatura: []
+## S13
+  120+180+490, kart 790, aynı gün Alacak Yaz 200, 120 silindi (200 ): bakiye 470 kart Kalan 590
+  5 Aralık: gecikmiş 395 kartta geciken 395
+## S17
+  900 taksitli satış (3×300) + 300 alış mahsupsuz: 5 Ocak bakiye 600 gecikmiş 300 kart Kalan 600
+  900 taksitli satış (3×300) + 300 alış Mahsup Et 200: 5 Ocak bakiye 600 gecikmiş 600 kart Kalan 600

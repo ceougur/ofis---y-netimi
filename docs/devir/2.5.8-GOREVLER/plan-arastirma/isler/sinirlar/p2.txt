@@ -1,0 +1,102 @@
+== 3-taksitli-iade
+  2027-06-10 bakiye   200
+  2027-06-10 gecikmis 20000/0
+  2027-06-10 supheli  0
+  2027-06-10 kart     60000/20000/20000/20000
+  2027-06-10 acik     
+  2027-06-10 secici   
+  2028-01-20 bakiye   200
+  2028-01-20 gecikmis 20000/0
+  2028-01-20 supheli  0
+  2028-01-20 kart     60000/20000/20000/20000
+  2028-01-20 acik     
+  2028-01-20 secici   
+== 5c
+  2027-12-20 bakiye   400
+  2027-12-20 gecikmis 40000/0
+  2027-12-20 supheli  0
+  2027-12-20 kart     90000/50000/0/40000
+  2027-12-20 acik     
+  2027-12-20 secici   
+  2028-01-04 bakiye   1000
+  2028-01-04 gecikmis 40000/0
+  2028-01-04 supheli  0
+  2028-01-04 kart     90000/50000/0/40000
+  2028-01-04 acik     S 600
+  2028-01-04 secici   600
+  2028-01-20 bakiye   950   <<< devirli 1000
+  2028-01-20 gecikmis 95000/0   <<< devirli 100000/0
+  2028-01-20 supheli  0
+  2028-01-20 kart     90000/55000/0/35000   <<< devirli 90000/50000/0/40000
+  2028-01-20 acik     S 600
+  2028-01-20 secici   600
+  2028-01-20 yas      264|0,00 TL|600,00 TL|0,00 TL|0,00 TL|950,00 TL|||1.550,00 TL|1.550,00 TL   <<< devirli 264|0,00 TL|600,00 TL|0,00 TL|0,00 TL|1.000,00 TL|||1.600,00 TL|1.600,00 TL
+  RED devirli: 2028-01-06 iade 50: iade 2028-01-06: 404 {"ok":false,"error":"İade edilecek fatura bulunamadı (2027 arşivinde de yok): kimlik invoice-9144b8fb-6da9-479d-846f-17db86142bd4. Silinmiş ya da başka şirketin faturası olabilir. İade, asıl faturası seçilmeden kaydedilmez. Ne yapmalı: Fatura → Satıştan İade (ya da Alıştan İade) penceresinde üstteki arama kutusundan faturayı yeniden seçin; geçen yılın faturaları listede ayrı grupta ('<yıl> (Devred
+== 5c-avanssiz
+  2028-01-20 bakiye   850   <<< devirli 900
+  2028-01-20 gecikmis 85000/0   <<< devirli 90000/0
+  2028-01-20 supheli  0
+  2028-01-20 kart     90000/60000/0/30000
+  2028-01-20 acik     S 550   <<< devirli S 600
+  2028-01-20 secici   550   <<< devirli 600
+  2028-01-20 yas      233|0,00 TL|550,00 TL|0,00 TL|0,00 TL|900,00 TL|||1.450,00 TL|1.450,00 TL   <<< devirli 233|0,00 TL|600,00 TL|0,00 TL|0,00 TL|900,00 TL|||1.500,00 TL|1.500,00 TL
+  RED devirli: 2028-01-06 iade 50: iade 2028-01-06: 404 {"ok":false,"error":"İade edilecek fatura bulunamadı (2027 arşivinde de yok): kimlik invoice-3ba89dc9-865a-4ddf-900e-a3376133b0f4. Silinmiş ya da başka şirketin faturası olabilir. İade, asıl faturası seçilmeden kaydedilmez. Ne yapmalı: Fatura → Satıştan İade (ya da Alıştan İade) penceresinde üstteki arama kutusundan faturayı yeniden seçin; geçen yılın faturaları listede ayrı grupta ('<yıl> (Devred
+== 5c-cekyerinepara
+  2028-01-20 bakiye   950   <<< devirli 1000
+  2028-01-20 gecikmis 95000/0   <<< devirli 100000/0
+  2028-01-20 supheli  0
+  2028-01-20 kart     90000/55000/0/35000   <<< devirli 90000/50000/0/40000
+  2028-01-20 acik     S 600
+  2028-01-20 secici   600
+  2028-01-20 yas      264|0,00 TL|600,00 TL|0,00 TL|0,00 TL|350,00 TL|||950,00 TL|950,00 TL   <<< devirli 264|0,00 TL|600,00 TL|0,00 TL|0,00 TL|400,00 TL|||1.000,00 TL|1.000,00 TL
+  RED devirli: 2028-01-06 iade 50: iade 2028-01-06: 404 {"ok":false,"error":"İade edilecek fatura bulunamadı (2027 arşivinde de yok): kimlik invoice-1648e0c4-5513-44f2-bdce-205309c7d7ad. Silinmiş ya da başka şirketin faturası olabilir. İade, asıl faturası seçilmeden kaydedilmez. Ne yapmalı: Fatura → Satıştan İade (ya da Alıştan İade) penceresinde üstteki arama kutusundan faturayı yeniden seçin; geçen yılın faturaları listede ayrı grupta ('<yıl> (Devred
+== 10-degersiz
+  2028-01-20 bakiye   100   <<< devirli 0
+  2028-01-20 gecikmis 10000/0   <<< devirli 0/0
+  2028-01-20 supheli  0
+  2028-01-20 kart     yok
+  2028-01-20 acik     S 100   <<< devirli 
+  2028-01-20 secici   100   <<< devirli 
+  2028-01-20 yas      426|0,00 TL|0,00 TL|0,00 TL|0,00 TL|100,00 TL|||100,00 TL|100,00 TL   <<< devirli 
+  RED devirsiz: 2027-06-10 degersiz 100: değersiz: 409 {"ok":false,"error":"Bu şüpheli alacak kaydına 10.06.2027 tarihiyle değersiz alacak yazılamaz; yazılabilecek tutar kalmadı (değersiz yazılarak kapanmış).","code":"doubtful-closed","recordId":"dbt-a5536335-7557-46bb-b28d-460817e5e0dd","limitMinor":0,"date":"2027-06-10"} || 2028-01-10 iade 200: iade 2028-01-10: 409 {"ok":false,"error":"İade faturası kaydedilemez: bu caride 10.12.2026 tarihli 100,00 TL Değersiz Alacak satırı var; iadeden sonra cari 100,00 TL alacaklı (eksi bakiye) olurdu. Değersiz Alacak yazımı cariyi alacaklıya düşüremez — bu iadeyle o kayda Değersiz Alacak yazılamazdı. Ne yapmalı: önce Değersiz Alacak satırını silin (cari kartı → Şüpheli Alacak → kaydın Değersiz satırındaki × düğmesi), sonr
+  RED devirli: 2028-01-10 iade 200: iade 2028-01-10: 409 {"ok":false,"error":"İade faturası kaydedilemez: bu carinin 10.06.2027 tarihli 100,00 TL Değersiz Alacak satırı (carinin 2 Değersiz Alacak satırı, toplam 200,00 TL) devredilmiş yılda (2027 arşivinde); iadeden sonra cari 200,00 TL alacaklı (eksi bakiye) olurdu. Değersiz Alacak satırı olan caride iade cariyi alacaklıya götüremez. Ne yapmalı: yönetici Yönetim › Yıl Sonu Devri'nde Devri Yenile ile 202
+== 11-yas
+  2027-06-10 bakiye   400
+  2027-06-10 gecikmis 40000/0
+  2027-06-10 supheli  0
+  2027-06-10 kart     yok
+  2027-06-10 acik     S 200 + S 200
+  2027-06-10 secici   200,200
+  2028-01-20 bakiye   400
+  2028-01-20 gecikmis 40000/0
+  2028-01-20 supheli  0
+  2028-01-20 kart     yok
+  2028-01-20 acik     S 200 + S 200
+  2028-01-20 secici   200,200
+== 11-yas2
+  2027-06-10 bakiye   200
+  2027-06-10 gecikmis 20000/0
+  2027-06-10 supheli  0
+  2027-06-10 kart     yok
+  2027-06-10 acik     A 200 + S 200 + S 200
+  2027-06-10 secici   200,200
+  2028-01-20 bakiye   200
+  2028-01-20 gecikmis 20000/0
+  2028-01-20 supheli  0
+  2028-01-20 kart     yok
+  2028-01-20 acik     A 200 + S 200 + S 200
+  2028-01-20 secici   200,200   <<< devirli 200
+== 11-yas3
+  2027-06-10 bakiye   150
+  2027-06-10 gecikmis 15000/0
+  2027-06-10 supheli  0
+  2027-06-10 kart     yok
+  2027-06-10 acik     
+  2027-06-10 secici   
+  2028-01-20 bakiye   150
+  2028-01-20 gecikmis 15000/0
+  2028-01-20 supheli  0
+  2028-01-20 kart     yok
+  2028-01-20 acik     
+  2028-01-20 secici   
+mutabakat ok | ok

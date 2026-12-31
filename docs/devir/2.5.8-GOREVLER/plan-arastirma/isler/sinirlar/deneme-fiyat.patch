@@ -1,0 +1,51 @@
+--- a/server/lib/stock-price.mjs
++++ b/server/lib/stock-price.mjs
+@@ -109,7 +109,7 @@
+   for (const event of events) {
+     const last = out.at(-1);
+     const card = last ? last.changes?.find(change => change.at >= event.at)?.from ?? last.price : base;
+-    if (!event.edit || samePrice(card, event.edit.from)) out.push(event);
++    if (!event.edit || ((!last || last.kind !== "document" || last.late || last.id === event.id) && samePrice(card, event.edit.from))) out.push(event);
+   }
+   return out;
+ }
+@@ -269,6 +269,11 @@
+   const card = store.get("SELECT unit_price AS price FROM stock_items WHERE id = ?", itemId)?.price;
+   if (!samePrice(written.price, card)) setCard(store, itemId, written.price, now);
+ }
++/** Kartın fiyatını en son bu belge mi yazdı (yazan bilinmiyorsa evet: eski sürüm verisinde bugünkü davranış). */
++export function wroteCardPrice(store, itemId, invoiceId) {
++  const last = newYearPrices(store, itemId).at(-1);
++  return !last || last.kind !== "document" || last.late === true || last.id === invoiceId;
++}
+ /** Devirden (kesim gününden) sonra karta yazılanlar, sırayla: [{ kind: "document" | "manual", price, trace, late }] (trace: elle ve Excel'de izin kimliği; late: devirle budanan belge). */
+ export const newYearPrices = (store, itemId) => timelineOf(store, itemId, contextOf(store)).events;
+ /**
+--- a/server/routes/invoices.mjs
++++ b/server/routes/invoices.mjs
+@@ -58,7 +58,7 @@
+ import { RESTORE_NOTICE_KEY } from "../lib/company-backups.mjs";
+ import { attachDevirSide } from "../lib/devir/open-items.mjs";
+ import { archiveInvoiceToken, archiveReturnCandidates, archiveYearsOf, closedArchives, parseArchiveInvoiceId, parseKalemInvoiceId, readArchiveInvoice, writeReturnArchiveRef } from "../lib/devir/archive-invoices.mjs";
+-import { samePrice } from "../lib/stock-price.mjs";
++import { samePrice, wroteCardPrice } from "../lib/stock-price.mjs";
+ 
+ const DATE = /^\d{4}-\d{2}-\d{2}$/;
+ const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
+@@ -1334,6 +1334,7 @@
+     const force = forceOf(body);
+     const before = linesOf(existing.id);
+     const beforePrices = stock()?.invoiceStock?.pricesOf(existing.id) || [];
++    existing.oldPrices = new Set(beforePrices.filter(row => !wroteCardPrice(store, row.itemId, existing.id)).map(row => row.itemId));
+     const oldCash = store.all("SELECT kind, amount, method, date, event_id AS eventId, fin_ref AS finRef, created_by AS createdBy FROM account_entries WHERE source = 'invoice' AND source_id = ? AND kind IN ('in', 'out') ORDER BY rowid", existing.id);
+     // Aşama 7 (plan §3.8): eski peşin satırların satır anahtarı (lineKey) payment_json'daki sırayla (satırlar o sırayla yazıldı); anahtarsız eski
+     // faturada i0, i1… (ekran da öyle gönderir). Hesap (fin_ref) satırın kendisinden: Banka'dan "Bu Hesaba Ata" sonradan bağlamış olabilir.
+@@ -3860,7 +3861,7 @@
+             reason: stockReason(doc.kind),
+             invoiceId,
+             force: force.stock === true,
+-            unitCost: doc.kind !== "purchase" || index !== lastLineOf.get(input.itemId) ? 0 : edit ? editedCardPrice(input.itemId, linePrices[index], recorded.get(input.itemId)) : linePrices[index],
++            unitCost: doc.kind !== "purchase" || index !== lastLineOf.get(input.itemId) ? 0 : edit ? (edit.oldPrices?.has(input.itemId) ? 0 : editedCardPrice(input.itemId, linePrices[index], recorded.get(input.itemId))) : linePrices[index],
+             first: firstMove && { ...firstMove, by: keepers?.goods({ itemId: input.itemId, kind: stockKind(doc.kind), qty: line.qty })?.createdBy || user.id },
+           });
+           touched.items.add(input.itemId);

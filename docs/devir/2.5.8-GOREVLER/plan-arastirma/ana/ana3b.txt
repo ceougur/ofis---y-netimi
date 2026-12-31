@@ -1,0 +1,2 @@
+## S49
+  205 fatura × 10 = 2.050; toplu iptal 200: sonuç 200 belge, ileti ""; bakiye 50

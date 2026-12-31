@@ -1,0 +1,42 @@
+(node:23068) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:23068) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"id":"aentry-e4d13943-1892-4d2a-b3e3-41d979a2ef5e","origin":"account","kind":"out","date":"2026-10-10","at":"2026-10-10T10:00:00.099Z","label":"Ödeme","sourceId":"","invoiceId":"","doubtfulSkip":false,"doubtfulNormal":false,"method":"cash","note":"out 8000","receiptNo":null,"debit":8000,"credit":0,"balance":-8000}
+(node:23068) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+===== false borc-alacak
+cekdonen {"bak":600,"gec":600,"debit":800,"credit":200,"sup":[],"kart":[[600,0,0,600,600]],"af":[]} ocakGec 400
+aynigun {"bak":400,"gec":100,"debit":500,"credit":100,"sup":[{"status":"open","statusLabel":"Şüpheli Alacakta","amountMinor":40000,"amount":400,"collectedMinor":10000,"writtenOffMinor":0,"remainingMinor":30000}],"kart":[],"af":[]} ocakGec 100
+tamiade {"bak":-12000,"gec":0,"debit":12000,"credit":24000,"sup":[],"kart":[],"af":["02.11.2026|A97BBD3B5854C-2026-11-02|Borç (Alış)|Cari tamiade|02.11.2026|12.000,00 TL|12.000,00 TL|110 gün|90+ Gün"]} ocakGec 0
+tamiadesatis {"bak":1200,"gec":1200,"debit":2400,"credit":1200,"sup":[],"kart":[],"af":["02.11.2026|FIS2026000000006|Alacak (Satış)|Cari tamiadesatis|02.11.2026|1.200,00 TL|1.200,00 TL|110 gün|90+ Gün"]} ocakGec 1200
+gecendegersiz {"bak":500,"gec":0,"debit":1000,"credit":500,"sup":[{"status":"open","statusLabel":"Şüpheli Alacakta","amountMinor":100000,"amount":1000,"collectedMinor":0,"writtenOffMinor":50000,"remainingMinor":50000}],"kart":[],"af":[]} ocakGec 0
+sup_toplam {"bak":5300,"gec":2000,"debit":6000,"credit":700,"sup":[{"status":"open","statusLabel":"Şüpheli Alacakta","amountMinor":330000,"amount":3300,"collectedMinor":0,"writtenOffMinor":0,"remainingMinor":330000}],"kart":[],"af":[]} ocakGec 2000
+sontaksit {"bak":1200,"gec":1200,"debit":1500,"credit":300,"sup":[],"kart":[[600,300,0,300,300]],"af":["01.11.2026|FIS2026000000004|Alacak (Satış)|Cari sontaksit|01.11.2026|900,00 TL|900,00 TL|111 gün|90+ Gün"]} ocakGec 1200
+h34 {"bak":400,"gec":400,"debit":600,"credit":200,"sup":[],"kart":[[600,0,200,400,400]],"af":[]} ocakGec 200
+b3 {"bak":-10000,"gec":3000,"debit":24000,"credit":34000,"sup":[],"kart":[],"af":["03.09.2026|AD624692B39F3-2026-09-03|Borç (Alış)|Cari b3|03.09.2026|10.000,00 TL|7.000,00 TL|170 gün|90+ Gün"]} ocakGec 3000
+gsira {"bak":-10000,"gec":0,"debit":12000,"credit":22000,"sup":[],"kart":[],"af":[]} ocakGec 0
+gters {"bak":-6000,"gec":0,"debit":12000,"credit":18000,"sup":[],"kart":[],"af":[]} ocakGec 0
+KDV {"bak":1200,"gec":0,"debit":1200,"credit":0,"sup":[{"status":"open","statusLabel":"Şüpheli Alacakta","amountMinor":120000,"amount":1200,"collectedMinor":0,"writtenOffMinor":0,"remainingMinor":120000}],"kart":[[1200,0,0,1200,1200]],"af":[],"wo":{"vatShareMinor":0,"vatShareWhy":"Bu borç sonradan taksitlendirildiği için faturasıyla eşleştirilemiyor; KDV payı yok.","vatShareNote":""}} ocakGec 0
+rapor {"h":["Cari No","Cari","Neden","Tarih","Tutar","Karşılık","Tahsil Edilen","Değersiz","Kalan","Durum"],"r":[["2","Cari aynigun","Diğer","05.11.2026","400,00 TL","0,00 TL","100,00 TL","0,00 TL","300,00 TL","Şüpheli Alacakta"],["5","Cari gecendegersiz","Diğer","05.11.2026","1.000,00 TL","0,00 TL","0,00 TL","500,00 TL","500,00 TL","Şüpheli Alacakta"],["6","Cari sup_toplam","Diğer","05.11.2026","3.300,00 TL","0,00 TL","0,00 TL","0,00 TL","3.300,00 TL","Şüpheli Alacakta"],["12","Cari KDV","Diğer","10.12.2026","1.200,00 TL","0,00 TL","0,00 TL","0,00 TL","1.200,00 TL","Şüpheli Alacakta"]]} 
+(node:23068) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+===== true borc-alacak
+cekdonen {"bak":600,"gec":600,"debit":800,"credit":200,"sup":[],"kart":[[600,0,0,600,600]],"af":[]} ocakGec 400
+aynigun {"bak":400,"gec":100,"debit":800,"credit":400,"sup":[{"status":"open","statusLabel":"Şüpheli Alacakta","amountMinor":40000,"amount":400,"collectedMinor":10000,"writtenOffMinor":0,"remainingMinor":30000}],"kart":[],"af":[]} ocakGec 100
+tamiade {"bak":-12000,"gec":0,"debit":12000,"credit":24000,"sup":[],"kart":[],"af":["02.11.2026|AB92EFDFAB75A-2026-11-02|Borç (Alış)|Cari tamiade|02.11.2026|12.000,00 TL|12.000,00 TL|110 gün|90+ Gün"]} ocakGec 0
+tamiadesatis {"bak":1200,"gec":1200,"debit":2400,"credit":1200,"sup":[],"kart":[],"af":["02.11.2026|FIS2026000000005|Alacak (Satış)|Cari tamiadesatis|02.11.2026|1.200,00 TL|1.200,00 TL|110 gün|90+ Gün"]} ocakGec 1200
+gecendegersiz {"bak":500,"gec":0,"debit":500,"credit":0,"sup":[{"status":"open","statusLabel":"Şüpheli Alacakta","amountMinor":100000,"amount":1000,"collectedMinor":50000,"writtenOffMinor":0,"remainingMinor":50000}],"kart":[],"af":[]} ocakGec 0
+sup_toplam {"bak":5300,"gec":2000,"debit":9300,"credit":4000,"sup":[{"status":"open","statusLabel":"Şüpheli Alacakta","amountMinor":330000,"amount":3300,"collectedMinor":0,"writtenOffMinor":0,"remainingMinor":330000}],"kart":[],"af":[]} ocakGec 2000
+sontaksit {"bak":1200,"gec":1200,"debit":1500,"credit":300,"sup":[],"kart":[[600,300,0,300,300]],"af":["01.11.2026|FIS2026000000004|Alacak (Satış)|Cari sontaksit|01.11.2026|900,00 TL|900,00 TL|111 gün|90+ Gün"]} ocakGec 1200
+h34 {"bak":400,"gec":400,"debit":600,"credit":200,"sup":[],"kart":[[600,0,200,400,400]],"af":[]} ocakGec 200
+b3 {"bak":-10000,"gec":3000,"debit":24000,"credit":34000,"sup":[],"kart":[],"af":["03.09.2026|A1E00F021EF3D-2026-09-03|Borç (Alış)|Cari b3|03.09.2026|10.000,00 TL|7.000,00 TL|170 gün|90+ Gün"]} ocakGec 3000
+gsira {"bak":-10000,"gec":0,"debit":12000,"credit":22000,"sup":[],"kart":[],"af":[]} ocakGec 0
+gters {"bak":-6000,"gec":0,"debit":12000,"credit":18000,"sup":[],"kart":[],"af":[]} ocakGec 0
+rapor {"h":["Cari No","Cari","Neden","Tarih","Tutar","Karşılık","Tahsil Edilen","Değersiz","Kalan","Durum"],"r":[["2","Cari aynigun","Diğer","05.11.2026","400,00 TL","0,00 TL","100,00 TL","0,00 TL","300,00 TL","Şüpheli Alacakta"],["5","Cari gecendegersiz","Diğer","05.11.2026","1.000,00 TL","0,00 TL","500,00 TL","0,00 TL","500,00 TL","Şüpheli Alacakta"],["6","Cari sup_toplam","Diğer","05.11.2026","3.300,00 TL","0,00 TL","0,00 TL","0,00 TL","3.300,00 TL","Şüpheli Alacakta"]]} 
+(node:23068) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+HATA true /home/user/ofis---y-netimi ön izleme: 400 {"ok":false,"error":"Cari Bakiye Tipi geçerli bir seçenek değil. Carilerin açılış satırları bu seçime göre hesaplanır. Yapılacaklar: (1) Borç ve Alacakları Aktar ya da Sadece Bakiyeyi Aktar'ı seçin. (2) Yıl Sonu Devri'ne dönüp Ön Denetim adımında Yeniden Denetle'ye basın. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.","code":"DEVIR_SECENEK","ileti":{"kod":"DEVIR_SECENEK","seviye":"durdurur","baslik":"Cari Bakiye Tipi Seçilmedi","neOldu":"Cari Bakiye Tipi geçerli bir seçenek değil.","neden":"Carilerin açılış satırları bu seçime göre hesaplanır.","neYapmali":["Borç ve Alacaklar
+
+400 !== 200
+

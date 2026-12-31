@@ -1,0 +1,34 @@
+# 2.5.8 kod ajanları — ortak yönerge
+
+Ana oturum yazdı (31.12.2026). Kullanıcı "başla" dedikten sonra geçerlidir. Bağlamınızdaki CLAUDE.md aynen geçerli; burada yalnız bu sürüme özgü olan yazılı.
+Okunacaklar, sırayla: görev metniniz → görevinizde adı geçen plan bölümü (`docs/devir/2.5.8-GOREVLER/plan-arastirma/isler/<ad>/plan.md`, yalnız kendi işinizin başlığı) → `docs/BAGIMSIZ-DOGRULAMA-PRENSIBI.md` §5.
+
+## Çalışma yeri
+- Kendi worktree'niz ve dalınız: `ajan-258-<ad>`; taban commit görev metninde. Her commit'ten sonra ve iş bitince YALNIZ `git push origin HEAD:refs/heads/claude/ajan-258-<ad>` (ağ hatasında artan beklemeyle 4 kez; zorla gönderme yok). Çalışma dalına, master'a, etiketlere gönderme yok.
+- `node_modules` ana depodan bağlanır (`ln -s /home/user/ofis---y-netimi/node_modules node_modules`); `npm ci` / `npm install` YOK, yeni paket YOK.
+- Not, betik ve ara çıktı kendi klasörünüzde: `/tmp/claude-0/s/464153500745/scratchpad/kod258/<ad>/`. Eski sürüm kopyası gerekiyorsa orada `git archive <etiket> client server test tools package.json | tar -x`; iş bitince yalnız kendi tam yolunuzla silinir.
+- Commit yalnız kendi yollarınızla (`git add <yol>`). Commit iletisi Türkçe; sonunda iki satır, aynen: `Co-Authored-By: Claude <noreply@anthropic.com>` ve `Claude-Session: https://claude.ai/code/session_01EhegDvmPQ9hx2ibfitm6og`. Model adı koda, commit'e, rapora yazılmaz.
+
+## Kapsam
+- Yalnız görevinizdeki iş yazılır. Planın "ÇÖZÜM"ünden ayrılmanız gerekirse en basit yolu seçin, nedenini rapora yazın. Söylenenden geniş iş yok.
+- YENİ BULGU düzeltilmez: örneği (gerçek programda koşulmuş sayıyla), nedeni ve üç şıklı kısa soruyla rapora yazılır; kararı kullanıcı verir. Kendi değişikliğinizin getirdiği gerileme bulgu değildir, düzeltilir.
+- Bekleyen soru varsa (görev metninde "BEKLER" yazan parça) o parçaya dokunulmaz.
+- Kapalı konular: 1.4 Gider Ödemesi · S-257-6a / 6b · S-257-9 · çok kişili ofiste hız · davalık müşteri 1.2 / 1.3.
+- DOKUNULMAZ: CLAUDE.md, `docs/devir/*IS-LISTESI*`, `docs/devir/2.5.8-PLAN.md`, kılavuz HTML / PDF, sürüm numarası, CHANGELOG, imza / lisans / güncelleyici, `test/bagimsiz/**` (koşulur; değişmesi gereken beklenti raporda yazılır). `.github/workflows` ve `package.json`'da yalnız yeni testin / ekran senaryosunun satırı.
+- GÖÇ: sürümde TEK göç, numarası 71 (son göç 70). Yalnız ekleyici ve eşgüçlü; hiçbir eski satır doldurulmaz, eski satır bugünkü sayıyı verir. Yeni tablo / kolon `plan-reader.mjs` sınıflarına, `sema-kapisi-bs7` ve geri yükleme testlerine işlenir; `devir-yenile-surum-255` yeşil kalır. Görevinizde yazmıyorsa göç açılmaz.
+
+## Yazım ve ekran
+- Ürettiğiniz her ad (düğme, başlık, kolon, seçenek) her sözcüğü büyük harfle; cümleler cümle düzeninde. Hata ve soru cümlesi: ne oldu, neden, ne yapmalı; iç kod ve İngilizce yok.
+- Ekrana dokunan işte ekran görüntüsü alınır ve BAKILIR (1366 × 768 ve 390 × 844); yeni düğme / kutu komşusuyla aynı görünür (ders 57).
+
+## Test ve kanıt
+- "Nasıl bozulur?" listesi önce; testler ondan. Her yeni test eski kodda (taban commit'in ayrı kopyası) BEKLENEN NEDENLE kırmızı, yeni kodda yeşil; "hangi yanlış kod bu testi geçerdi?" sorusu yanıtlanır. Para çekirdeğinde ayrıca elle mutasyon (en az üç) ve tohumlu rastgele dizi: düzelen ve BOZULAN sayısı yazılır, bozulan 0 değilse iş bitmemiştir (ders 64).
+- Komşu testler planda yazılı; bir de değişen işlevin adı `test/` içinde aranır. Hepsi tek tek dosya olarak koşulur: `HUKUK_LICENSE_URL=http://127.0.0.1:9 TMPDIR=<kendi klasörünüz> TZ=UTC node --test <dosya>`; para işlerinde bir de `TZ=Europe/Istanbul`.
+- Ekran senaryosu: `PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194`. Yeni senaryo ci.yml'deki satırıyla (`node tools/kanit.mjs kos …`) yerelde koşulur, "GEÇTİ" görülür (ders 66); yanında ci-kapi-listesi, kanit-araci, lisans-servisi-izolasyonu, platform-tasinabilirlik, yazim-duzeni (ders 58).
+- KOŞMAYIN: tam `npm test`, bütün e2e yığını, mutasyon koşucusu, 5.000+ mutabakat, 100 binlik ölçüm. Bunları ana oturum koşar.
+- YÜK: makine 4 çekirdek, başka ajanlar da çalışıyor. Aynı anda TEK node süreci; bir dakikayı aşan koşu `bash /root/destek-ortam/yuk-kilit.sh <komut>` ile. Koşudan önce `cut -d' ' -f1 /proc/loadavg`: 6'nın üstündeyse 60 saniye bekleyip yeniden bakın (en çok 10 kez). `pkill` / `killall`, joker silme, `git stash`, GIT_DIR / GIT_WORK_TREE yok.
+
+## Rapor: `docs/devir/2.5.8-DEVAM/<ad>/RAPOR.md` (kendi dalınızda, commit edilir; en çok ~8.000 karakter)
+1. SONUÇ: ne yapıldı, tek paragraf; taban ve son commit. 2. Kabul tablosu: örnek · eski sayı · yeni sayı · beklenen. 3. Değişen dosyalar ve neden. 4. Beklentisi değişen test: ad, eski, yeni, KARAR NUMARASI (numarası olmayan beklenti değişmez).
+5. Eski kodda kırmızı görülen testler ve iletisi; mutasyonlar; rastgele dizi sayıları. 6. DENENEN / DENENMEYEN / BİLİNEN SINIRLAR. 7. Yeni bulgular (soruyla). 8. Kılavuz ve sürüm notu için, ekranda değişen her söz.
+Raporu taslak olarak baştan açın, her bölümü bitince commit + gönderin. Kendi arka plan işiniz sürerken rapor verip bitirmeyin. Son iletiniz 15 satırı geçmesin: sonuç, sayılar, son commit, açık kalan.

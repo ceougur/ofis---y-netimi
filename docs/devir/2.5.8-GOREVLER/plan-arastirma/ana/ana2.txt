@@ -1,0 +1,3 @@
+6) 1.200 fatura (KDV 200) değersiz + 5.000 başka borç: bakiye 5.000, 391 borç 0 alacak 200 kalan -200 | 600 iade: 200  → bakiye 4.400, 391 borç 0 alacak 200 kalan -200
+13/6) 6.000 (KDV 1.000) + 5.500 (KDV 500) dava; eski tarihli 5.000 sonradan; 11.500 değersizin KDV payı 1.045,45
+11) yetki kaldırma 200; Taksit Takibi 403; cari kartı 200: plans alanı [{"id":"plan-03504edf-cbdd-45d2-9f86-6e99e002e0d3","name":"Araba Taksidi","refNo":"1","status":"active","state":"active","totals":{"total":7777,"planned":7777,"unplanned":0,"paidIn":0,"paidOut":0,"paid":0,"remaining":7777,"ownPaid":0,"ownRemaining":7777,"extra; ekstre satırı ["Araba Taksidi · 7 taksit 7777"]; listede kart adı geçiyor mu false

@@ -1,0 +1,36 @@
+kilitsiz  alış 8.000 (fatura tam kapalı)   2027-01-04 bakiye 4000 şüpheli 0 gecikmiş 0/0
+kilitsiz  alış 8.000 (fatura tam kapalı)   2027-01-20 bakiye 4000 şüpheli 0 gecikmiş 0/0
+kilitsiz  alış 8.000 (fatura tam kapalı)   2027-02-20 bakiye 4000 şüpheli 0 gecikmiş 400000/0
+    120 4000 · 128 0 mutabakat ok 
+kilitsiz  alış 3.000 (açığı 2.000)         2027-01-04 bakiye 9000 şüpheli 0 gecikmiş 0/0
+kilitsiz  alış 3.000 (açığı 2.000)         2027-01-20 bakiye 9000 şüpheli 0 gecikmiş 0/0
+kilitsiz  alış 3.000 (açığı 2.000)         2027-02-20 bakiye 9000 şüpheli 0 gecikmiş 900000/0
+    120 9000 · 128 0 mutabakat ok 
+kilitsiz  alış yok                         2027-01-04 bakiye 12000 şüpheli 0 gecikmiş 0/0
+kilitsiz  alış yok                         2027-01-20 bakiye 12000 şüpheli 0 gecikmiş 0/0
+kilitsiz  alış yok                         2027-02-20 bakiye 12000 şüpheli 0 gecikmiş 1200000/0
+    120 12000 · 128 0 mutabakat ok 
+kilitli   alış 8.000 (fatura tam kapalı)   2027-01-04 bakiye 4000 şüpheli 0 gecikmiş 0/0
+kilitli   alış 8.000 (fatura tam kapalı)   2027-01-20 bakiye 4000 şüpheli 4000 gecikmiş 0/0
+kilitli   alış 8.000 (fatura tam kapalı)   2027-02-20 bakiye 4000 şüpheli 4000 gecikmiş 0/0
+    120 0 · 128 4000 mutabakat ok 
+kilitli   alış 3.000 (açığı 2.000)         2027-01-04 bakiye 9000 şüpheli 0 gecikmiş 0/0
+kilitli   alış 3.000 (açığı 2.000)         2027-01-20 bakiye 9000 şüpheli 3000 gecikmiş 0/0
+kilitli   alış 3.000 (açığı 2.000)         2027-02-20 bakiye 9000 şüpheli 3000 gecikmiş 600000/0
+    120 6000 · 128 3000 mutabakat ok 
+kilitli   alış yok                         2027-01-04 bakiye 12000 şüpheli 0 gecikmiş 0/0
+kilitli   alış yok                         2027-01-20 bakiye 12000 şüpheli 0 gecikmiş 0/0
+kilitli   alış yok                         2027-02-20 bakiye 12000 şüpheli 0 gecikmiş 1200000/0
+    120 12000 · 128 0 mutabakat ok 
+devirli   alış 8.000 (fatura tam kapalı)   2027-01-04 bakiye 4000 şüpheli 0 gecikmiş 0/0
+devirli   alış 8.000 (fatura tam kapalı)   2027-01-20 bakiye 4000 şüpheli 0 gecikmiş 0/0
+devirli   alış 8.000 (fatura tam kapalı)   2027-02-20 bakiye 4000 şüpheli 0 gecikmiş 400000/0
+    120 4000 · 128 0 mutabakat ok 
+devirli   alış 3.000 (açığı 2.000)         2027-01-04 bakiye 9000 şüpheli 0 gecikmiş 0/0
+devirli   alış 3.000 (açığı 2.000)         2027-01-20 bakiye 9000 şüpheli 0 gecikmiş 0/0
+devirli   alış 3.000 (açığı 2.000)         2027-02-20 bakiye 9000 şüpheli 0 gecikmiş 900000/0
+    120 9000 · 128 0 mutabakat ok 
+devirli   alış yok                         2027-01-04 bakiye 12000 şüpheli 0 gecikmiş 0/0
+devirli   alış yok                         2027-01-20 bakiye 12000 şüpheli 0 gecikmiş 0/0
+devirli   alış yok                         2027-02-20 bakiye 12000 şüpheli 0 gecikmiş 1200000/0
+    120 12000 · 128 0 mutabakat ok 

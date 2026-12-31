@@ -1,0 +1,45 @@
+== 7
+  2027-01-20 bakiye   -950
+  2027-01-20 gecikmis 0/0
+  2027-01-20 supheli  0
+  2027-01-20 kart     yok
+  2027-01-20 acik     A 300 + A 600   <<< devirli A 350 + A 600
+  2027-01-20 secici   
+== 7-nakit
+  2027-01-20 bakiye   -350
+  2027-01-20 gecikmis 0/0
+  2027-01-20 supheli  0
+  2027-01-20 kart     yok
+  2027-01-20 acik     A 300   <<< devirli A 350
+  2027-01-20 secici   
+== 5c-tekyil
+  2027-01-20 bakiye   950
+  2027-01-20 gecikmis 65000/0
+  2027-01-20 supheli  0
+  2027-01-20 kart     90000/55000/0/35000   <<< devirli 90000/50000/0/40000
+  2027-01-20 acik     S 600   <<< devirli S 550
+  2027-01-20 secici   600   <<< devirli 550
+== 5c-faturali
+  2027-01-20 bakiye   950
+  2027-01-20 gecikmis 95000/0
+  2027-01-20 supheli  0
+  2027-01-20 kart     yok
+  2027-01-20 acik     S 350 + S 600   <<< devirli S 400 + S 550
+  2027-01-20 secici   600,350   <<< devirli 550,400
+  2027-01-20 yas      50|0,00 TL|600,00 TL|350,00 TL|0,00 TL|0,00 TL|||950,00 TL|950,00 TL   <<< devirli 50|0,00 TL|550,00 TL|400,00 TL|0,00 TL|0,00 TL|||950,00 TL|950,00 TL
+== 5c-borcyazli
+  2027-01-20 bakiye   950
+  2027-01-20 gecikmis 95000/0
+  2027-01-20 supheli  0
+  2027-01-20 kart     yok
+  2027-01-20 acik     S 400 + S 550
+  2027-01-20 secici   550,400
+== 5c-iade-parasi
+  2027-01-20 bakiye   950
+  2027-01-20 gecikmis 95000/0
+  2027-01-20 supheli  0
+  2027-01-20 kart     yok
+  2027-01-20 acik     S 350 + S 600   <<< devirli S 400 + S 550
+  2027-01-20 secici   600,350   <<< devirli 550,400
+  2027-01-20 yas      50|0,00 TL|600,00 TL|350,00 TL|0,00 TL|0,00 TL|||950,00 TL|950,00 TL   <<< devirli 50|0,00 TL|550,00 TL|400,00 TL|0,00 TL|0,00 TL|||950,00 TL|950,00 TL
+mutabakat ok | ok

@@ -1,0 +1,41 @@
+== C aynı gün AY, 120 silindi 
+  2026-11-06 bakiye 590 gecikmiş 0/0 kart(toplam/tahsil/iade/kalan) 79000/0/0/59000
+  2026-11-09 bakiye 470 gecikmiş 0/0 kart(toplam/tahsil/iade/kalan) 79000/0/0/59000
+  2027-01-06 bakiye 470 gecikmiş 39500/0 kart(toplam/tahsil/iade/kalan) 79000/0/0/59000
+  taksitler 0→19750 0→19750 12250→7500 19750→0
+== C ertesi gün AY 
+  2026-11-06 bakiye 590 gecikmiş 0/0 kart(toplam/tahsil/iade/kalan) 79000/0/0/59000
+  2026-11-09 bakiye 470 gecikmiş 0/0 kart(toplam/tahsil/iade/kalan) 67000/0/0/47000
+  2027-01-06 bakiye 470 gecikmiş 7500/0 kart(toplam/tahsil/iade/kalan) 67000/0/0/47000
+  taksitler 7750→0 12250→7500 0→19750 0→19750
+== C 120 hiç yok 
+  2026-11-06 bakiye 470 gecikmiş 0/0 kart(toplam/tahsil/iade/kalan) 67000/0/0/47000
+  2026-11-09 bakiye 470 gecikmiş 0/0 kart(toplam/tahsil/iade/kalan) 67000/0/0/47000
+  2027-01-06 bakiye 470 gecikmiş 33500/0 kart(toplam/tahsil/iade/kalan) 67000/0/0/47000
+  taksitler 0→16750 0→16750 3250→13500 16750→0
+== C aynı gün AY, 490 silindi 
+  2026-11-09 bakiye 100 gecikmiş 0/0 kart(toplam/tahsil/iade/kalan) 30000/0/0/10000
+  taksitler 250→10000 19750→0
+== C aynı gün tahsilat, 120 silindi 
+  2026-11-09 bakiye 470 gecikmiş 0/0 kart(toplam/tahsil/iade/kalan) 67000/20000/0/47000
+  taksitler 7750→0 12250→7500 0→19750 0→19750
+== C AY 100 (borçtan küçük) 
+  2026-11-09 bakiye 570 gecikmiş 0/0 kart(toplam/tahsil/iade/kalan) 67000/0/0/57000
+  taksitler 0→7750 0→19750 0→19750 10000→9750
+== F sil + tahsilat 100 + geri 
+  2026-11-11 bakiye 400 gecikmiş 0/0 kart(toplam/tahsil/iade/kalan) 60000/20000/0/40000
+  2027-01-06 bakiye 400 gecikmiş 10000/0 kart(toplam/tahsil/iade/kalan) 60000/20000/0/40000
+  taksitler 15000→0 5000→10000 0→15000 0→15000
+== F ikiz (hiç silinmemiş) 
+  2026-11-11 bakiye 400 gecikmiş 0/0 kart(toplam/tahsil/iade/kalan) 60000/20000/0/40000
+  2027-01-06 bakiye 400 gecikmiş 10000/0 kart(toplam/tahsil/iade/kalan) 60000/20000/0/40000
+  taksitler 15000→0 5000→10000 0→15000 0→15000
+== F iki kart: sil + 200 + geri 
+  2026-11-11 bakiye 500 gecikmiş 0/0 kart(toplam/tahsil/iade/kalan) 30000/10000/0/20000 40000/10000/0/30000
+  2027-01-06 bakiye 500 gecikmiş 10000/0 kart(toplam/tahsil/iade/kalan) 30000/10000/0/20000 40000/10000/0/30000
+  taksitler 10000→0 0→10000 0→10000 || 10000→0 0→10000 0→10000 0→10000
+== F iki kart ikiz 
+  2026-11-11 bakiye 500 gecikmiş 0/0 kart(toplam/tahsil/iade/kalan) 30000/10000/0/20000 40000/10000/0/30000
+  2027-01-06 bakiye 500 gecikmiş 10000/0 kart(toplam/tahsil/iade/kalan) 30000/10000/0/20000 40000/10000/0/30000
+  taksitler 10000→0 0→10000 0→10000 || 10000→0 0→10000 0→10000 0→10000
+ok

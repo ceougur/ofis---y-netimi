@@ -1,0 +1,4 @@
+masraf 100 BSMV Hariç | zil out 100 | Vade Takip out 100 | gerçekleştir 200 | banka A -105.00 B 0.00
+masraf 100 BSMV Dahil | zil out 100 | Vade Takip out 100 | gerçekleştir 200 | banka A -100.00 B 0.00
+faiz geliri 1.000, stopaj %15 | zil in 1000 | Vade Takip in 1000 | gerçekleştir 200 | banka A 850.00 B 0.00
+transfer 1.000, ücret 5 + BSMV | zil iç 1000 | Vade Takip iç 1000 | gerçekleştir 200 | banka A -1005.25 B 1000.00

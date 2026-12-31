@@ -1,0 +1,178 @@
+(node:23020) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:23020) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+ "ops": [
+  "api",
+  "company",
+  "ok",
+  "w",
+  "cari",
+  "fatura",
+  "vadeDegistir",
+  "iade",
+  "kayit",
+  "supheli",
+  "degersiz",
+  "iptal",
+  "kilit",
+  "kart",
+  "borcKarti",
+  "taksitler",
+  "karttan",
+  "mahsup",
+  "oku",
+  "hareketler",
+  "rapor",
+  "acikFaturalar",
+  "secici",
+  "hesap",
+  "mutabakat"
+ ],
+ "devirsiz": {
+  "iptal": [
+   "200 \"\"",
+   "200 \"\""
+  ],
+  "2027-01-12": [
+   {
+    "b": 90000,
+    "g": "0/0",
+    "k": "90000/0/0/90000"
+   },
+   {
+    "b": 90000,
+    "g": "0/0",
+    "k": "yok"
+   }
+  ],
+  "2027-02-05": [
+   {
+    "b": 90000,
+    "g": "30000/0",
+    "k": "90000/0/0/90000"
+   },
+   {
+    "b": 90000,
+    "g": "90000/0",
+    "k": "yok"
+   }
+  ],
+  "2027-03-05": [
+   {
+    "b": 90000,
+    "g": "60000/0",
+    "k": "90000/0/0/90000"
+   },
+   {
+    "b": 90000,
+    "g": "90000/0",
+    "k": "yok"
+   }
+  ],
+  "2027-05-05": [
+   {
+    "b": 90000,
+    "g": "90000/0",
+    "k": "90000/0/0/90000"
+   },
+   {
+    "b": 90000,
+    "g": "90000/0",
+    "k": "yok"
+   }
+  ],
+  "acik": [
+   [
+    "20.01.2027",
+    "FIS2026000000002",
+    "Alacak (Satış)",
+    "Cari A",
+    "01.12.2026",
+    "900,00 TL",
+    "900,00 TL",
+    "105 gün",
+    "90+ Gün"
+   ]
+  ]
+ },
+ "devirli": {
+  "iptal": [
+   "200 \"\"",
+   "200 \"\""
+  ],
+  "2027-01-12": [
+   {
+    "b": 90000,
+    "g": "0/0",
+    "k": "60000/0/0/60000"
+   },
+   {
+    "b": 90000,
+    "g": "0/0",
+    "k": "yok"
+   }
+  ],
+  "2027-02-05": [
+   {
+    "b": 90000,
+    "g": "0/0",
+    "k": "60000/0/0/60000"
+   },
+   {
+    "b": 90000,
+    "g": "90000/0",
+    "k": "yok"
+   }
+  ],
+  "2027-03-05": [
+   {
+    "b": 90000,
+    "g": "30000/0",
+    "k": "60000/0/0/60000"
+   },
+   {
+    "b": 90000,
+    "g": "90000/0",
+    "k": "yok"
+   }
+  ],
+  "2027-05-05": [
+   {
+    "b": 90000,
+    "g": "90000/0",
+    "k": "60000/0/0/60000"
+   },
+   {
+    "b": 90000,
+    "g": "90000/0",
+    "k": "yok"
+   }
+  ],
+  "acik": [
+   [
+    "20.01.2027",
+    "FIS2026000000002",
+    "Alacak (Satış)",
+    "Cari A",
+    "01.12.2026",
+    "900,00 TL",
+    "900,00 TL",
+    "105 gün",
+    "90+ Gün"
+   ],
+   [
+    "01.04.2027",
+    "FIS2026000000001",
+    "Alacak (Satış)",
+    "Cari K",
+    "01.12.2026",
+    "900,00 TL",
+    "300,00 TL",
+    "34 gün",
+    "31–60 Gün"
+   ]
+  ]
+ }
+}

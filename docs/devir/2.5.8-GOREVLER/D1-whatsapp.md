@@ -1,0 +1,25 @@
+# 2.5.8 / WHATSAPP — bağlantı kendiliğinden yenilensin (16/1) ve eşitleme yazısı (16/2)
+
+Ad: `whatsapp` · Dal: `ajan-258-whatsapp` · Taban: ana oturumun verdiği commit (ürün kodu v2.5.7). Önce `docs/devir/2.5.8-GOREVLER/ORTAK-KOD.md` okunur.
+Bu iş ayrı dalda ve TEK BAŞINA yayımlanabilir kalır: başka 2.5.8 paketinin koduna bağlanmaz. Son gün 16.02.2027; iç hedef Ocak ortası.
+
+## Ne yapılacak
+Ayrıntı ve gerekçe: `docs/devir/2.5.8-GOREVLER/plan-arastirma/isler/whatsapp/plan.md` "16/1" ve "16/2" (tamamı okunur).
+1. KAPICI (`bulut/kapi/wa-bagla.mjs`): imzalı uç `POST /v1/ofis/<ofis>/wa/yenile`. `ofisIstegi` + geçerli lisans + `hizDenetle`; Meta'ya `fb_exchange_token`, sonra `debug_token` (geçerli mi, iki WhatsApp izni var mı). Yanıt `waSifrele` ile şifreli + `expires_in`. Kovaya ve günlüğe hiçbir şey yazılmaz. Bağlama yanıtına da `expires_in` eklenir.
+2. PROGRAM (`server/lib/whatsapp/connection.mjs`): `renewIfDue()`. Koşul: "WhatsApp'ı Bağla" ile bağlı, lisans yazılabilir, süre dolmamış, bitişe ≤ 30 gün, son denemeden ≥ 24 saat. Yeni anahtarla bir okuma tutarsa TEK yazımda anahtar + bitiş değişir; arada kayıt değiştiyse yazılmaz; tutmazsa eskisi aynen kalır, ertesi gün yeniden denenir.
+3. ZAMANLAMA (`queue.mjs` bakım turu + günde bir tarama): az açılan ikinci şirket (002) de yenilenir.
+4. "Bağlantıyı Sına" 30 günü beklemeden yenilemeyi dener (anahtar ≥ 24 saatlikse); yenileme düşse de sınama sonucu değişmez.
+5. EKRAN (`client/assets/hof-whatsapp-ayar.js`): Bağlantı Süresi "… tarihine kadar · kendiliğinden yenilenir"; deneme düştüyse kısa neden + "her gün yeniden denenir". Son 7 gün uyarısı, Süresi Doldu ve Yeniden Bağla aynen. Başarıda bildirim yok, işlem geçmişine tek satır.
+6. 16/2: aynı numara yeniden bağlanınca Meta 135000 derse ve ilk bağlanışta eşitleme tutmuşsa "ilk bağlanışta yapıldı, yeniden gerekmiyor"; ilk bağlanışta tutmadıysa ya da başka hata koduysa bugünkü uyarı.
+
+## Bağlayıcı kararlar (AYNEN)
+- WhatsApp yenilemesi 16.02.2027'den ÖNCE yayında; canlı kapıcıya yükleme ayrıca kullanıcı onayı ister — ajan canlı hiçbir servise istek göndermez, dağıtım yapmaz.
+- BAŞ MİMAR YORUMU (dar kontrolde değerlendirilecek): eski anahtar kapıcıya yalnız HTTPS içinde gider; bugün Meta'ya da öyle gidiyor.
+- "KİME KAÇ KEZ" ilkesi değişmez; bu iş ileti göndermez. Uçsuz (eski) kapıcı "uç yok" sayılır: 200 + HTML başarı değildir.
+
+## BEKLER
+20 (Meta arızasında seyrek sorma): kullanıcı yanıtı gelmeden yazılmaz.
+
+## Bitti ölçüsü
+`test/whatsapp-yenileme-258.test.mjs` ve `test/kapi-wa-yenile-258.test.mjs` planda sayılan bütün hücrelerle; whatsapp-w7-bagla-248'e dört hücre. Sahte Meta dolmuş anahtarı ve başka uygulamanınkini reddeder (ders 61). Planın "Komşular" listesi yeşil. Ekran görüntüsü: Bağlantı Süresi'nin üç hâli (yenilenir, deneme düştü, son 7 gün).
+Raporda ayrıca: canlıya yükleme adımları (sıra: önce kapıcı, sonra yayın), geri alma yolu, ilk gerçek sınamanın adımları (planın "İLK GERÇEK SINAMA" bölümünden, tarihleriyle).

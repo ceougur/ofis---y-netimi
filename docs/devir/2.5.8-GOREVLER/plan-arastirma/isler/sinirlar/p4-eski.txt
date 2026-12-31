@@ -1,0 +1,120 @@
+== 1 sınırdaki örnek
+  2027-01-20 bakiye   200
+  2027-01-20 gecikmis 0/0
+  2027-01-20 supheli  50   <<< devirli 0
+  2027-01-20 kart     yok
+  2027-01-20 acik     A 400 + S 600
+  2027-01-20 secici   600
+  2027-01-20 yas      |200,00 TL|0,00 TL|0,00 TL|0,00 TL|0,00 TL||50,00 TL|0,00 TL|200,00 TL   <<< devirli |200,00 TL|0,00 TL|0,00 TL|0,00 TL|0,00 TL|||0,00 TL|200,00 TL
+  2027-02-20 bakiye   200
+  2027-02-20 gecikmis 15000/0   <<< devirli 20000/0
+  2027-02-20 supheli  50   <<< devirli 0
+  2027-02-20 kart     yok
+  2027-02-20 acik     A 400 + S 600
+  2027-02-20 secici   600
+  2027-02-20 yas      10|0,00 TL|200,00 TL|0,00 TL|0,00 TL|0,00 TL||50,00 TL|200,00 TL|200,00 TL   <<< devirli 10|0,00 TL|200,00 TL|0,00 TL|0,00 TL|0,00 TL|||200,00 TL|200,00 TL
+== 1 şüpheli 150
+  2027-01-20 bakiye   200
+  2027-01-20 gecikmis 0/0
+  2027-01-20 supheli  150   <<< devirli 100
+  2027-01-20 kart     yok
+  2027-01-20 acik     A 400 + S 600
+  2027-01-20 secici   600
+  2027-01-20 yas      |200,00 TL|0,00 TL|0,00 TL|0,00 TL|0,00 TL||150,00 TL|0,00 TL|200,00 TL   <<< devirli |200,00 TL|0,00 TL|0,00 TL|0,00 TL|0,00 TL||100,00 TL|0,00 TL|200,00 TL
+  2027-02-20 bakiye   200
+  2027-02-20 gecikmis 5000/0   <<< devirli 10000/0
+  2027-02-20 supheli  150   <<< devirli 100
+  2027-02-20 kart     yok
+  2027-02-20 acik     A 400 + S 600
+  2027-02-20 secici   600
+  2027-02-20 yas      10|0,00 TL|200,00 TL|0,00 TL|0,00 TL|0,00 TL||150,00 TL|200,00 TL|200,00 TL   <<< devirli 10|0,00 TL|200,00 TL|0,00 TL|0,00 TL|0,00 TL||100,00 TL|200,00 TL|200,00 TL
+== 1 yarım bağlı 30
+  2027-01-20 bakiye   220
+  2027-01-20 gecikmis 0/0
+  2027-01-20 supheli  50   <<< devirli 20
+  2027-01-20 kart     yok
+  2027-01-20 acik     A 400 + S 20 + S 600
+  2027-01-20 secici   600,20   <<< devirli 600
+  2027-01-20 yas      |220,00 TL|0,00 TL|0,00 TL|0,00 TL|0,00 TL||50,00 TL|0,00 TL|220,00 TL   <<< devirli |220,00 TL|0,00 TL|0,00 TL|0,00 TL|0,00 TL||20,00 TL|0,00 TL|220,00 TL
+  2027-02-20 bakiye   220
+  2027-02-20 gecikmis 17000/0   <<< devirli 20000/0
+  2027-02-20 supheli  50   <<< devirli 20
+  2027-02-20 kart     yok
+  2027-02-20 acik     A 400 + S 20 + S 600
+  2027-02-20 secici   600,20   <<< devirli 600
+  2027-02-20 yas      10|0,00 TL|220,00 TL|0,00 TL|0,00 TL|0,00 TL||50,00 TL|220,00 TL|220,00 TL   <<< devirli 10|0,00 TL|220,00 TL|0,00 TL|0,00 TL|0,00 TL||20,00 TL|220,00 TL|220,00 TL
+== 1 iki bağlı 20+30
+  2027-01-20 bakiye   200
+  2027-01-20 gecikmis 0/0
+  2027-01-20 supheli  50   <<< devirli 0
+  2027-01-20 kart     yok
+  2027-01-20 acik     A 400 + S 600
+  2027-01-20 secici   600
+  2027-01-20 yas      |200,00 TL|0,00 TL|0,00 TL|0,00 TL|0,00 TL||50,00 TL|0,00 TL|200,00 TL   <<< devirli |200,00 TL|0,00 TL|0,00 TL|0,00 TL|0,00 TL|||0,00 TL|200,00 TL
+  2027-02-20 bakiye   200
+  2027-02-20 gecikmis 15000/0   <<< devirli 20000/0
+  2027-02-20 supheli  50   <<< devirli 0
+  2027-02-20 kart     yok
+  2027-02-20 acik     A 400 + S 600
+  2027-02-20 secici   600
+  2027-02-20 yas      10|0,00 TL|200,00 TL|0,00 TL|0,00 TL|0,00 TL||50,00 TL|200,00 TL|200,00 TL   <<< devirli 10|0,00 TL|200,00 TL|0,00 TL|0,00 TL|0,00 TL|||200,00 TL|200,00 TL
+== 1 sonra bağsız 100
+  2027-01-20 bakiye   100
+  2027-01-20 gecikmis 0/0
+  2027-01-20 supheli  0
+  2027-01-20 kart     yok
+  2027-01-20 acik     A 400 + S 500
+  2027-01-20 secici   500
+  2027-02-20 bakiye   100
+  2027-02-20 gecikmis 10000/0
+  2027-02-20 supheli  0
+  2027-02-20 kart     yok
+  2027-02-20 acik     A 400 + S 500
+  2027-02-20 secici   500
+== 1 günlük örnek
+  2027-01-20 bakiye   4000
+  2027-01-20 gecikmis 0/0
+  2027-01-20 supheli  4000   <<< devirli 0
+  2027-01-20 kart     yok
+  2027-01-20 acik     A 8.000 + S 12.000
+  2027-01-20 secici   12000
+  2027-01-20 yas      |4.000,00 TL|0,00 TL|0,00 TL|0,00 TL|0,00 TL||4.000,00 TL|0,00 TL|4.000,00 TL   <<< devirli |4.000,00 TL|0,00 TL|0,00 TL|0,00 TL|0,00 TL|||0,00 TL|4.000,00 TL
+  2027-02-20 bakiye   4000
+  2027-02-20 gecikmis 0/0   <<< devirli 400000/0
+  2027-02-20 supheli  4000   <<< devirli 0
+  2027-02-20 kart     yok
+  2027-02-20 acik     A 8.000 + S 12.000
+  2027-02-20 secici   12000
+  2027-02-20 yas      10|0,00 TL|4.000,00 TL|0,00 TL|0,00 TL|0,00 TL||4.000,00 TL|4.000,00 TL|4.000,00 TL   <<< devirli 10|0,00 TL|4.000,00 TL|0,00 TL|0,00 TL|0,00 TL|||4.000,00 TL|4.000,00 TL
+== 1 alış yerine tahsilatla kapalı
+  2027-01-20 bakiye   600
+  2027-01-20 gecikmis 0/0
+  2027-01-20 supheli  50
+  2027-01-20 kart     yok
+  2027-01-20 acik     S 600
+  2027-01-20 secici   600
+  2027-02-20 bakiye   600
+  2027-02-20 gecikmis 55000/0
+  2027-02-20 supheli  50
+  2027-02-20 kart     yok
+  2027-02-20 acik     S 600
+  2027-02-20 secici   600
+  RED devirsiz: 2027-01-02 bagli 50: listede yok: FIS2026000000007
+  RED devirli: 2027-01-02 bagli 50: listede yok: FIS2026000000007
+== 1 alacak yaz ile kapalı
+  2027-01-20 bakiye   200
+  2027-01-20 gecikmis 0/0
+  2027-01-20 supheli  50   <<< devirli 0
+  2027-01-20 kart     yok
+  2027-01-20 acik     S 600
+  2027-01-20 secici   600
+  2027-01-20 yas      |200,00 TL|0,00 TL|0,00 TL|0,00 TL|0,00 TL||50,00 TL|0,00 TL|200,00 TL   <<< devirli |200,00 TL|0,00 TL|0,00 TL|0,00 TL|0,00 TL|||0,00 TL|200,00 TL
+  2027-02-20 bakiye   200
+  2027-02-20 gecikmis 15000/0   <<< devirli 20000/0
+  2027-02-20 supheli  50   <<< devirli 0
+  2027-02-20 kart     yok
+  2027-02-20 acik     S 600
+  2027-02-20 secici   600
+  2027-02-20 yas      10|0,00 TL|200,00 TL|0,00 TL|0,00 TL|0,00 TL||50,00 TL|200,00 TL|200,00 TL   <<< devirli 10|0,00 TL|200,00 TL|0,00 TL|0,00 TL|0,00 TL|||200,00 TL|200,00 TL
+mutabakat ok | ok
+mizan devirsiz {"120":1320,"128":4400} devirli {"120":5550,"128":170}

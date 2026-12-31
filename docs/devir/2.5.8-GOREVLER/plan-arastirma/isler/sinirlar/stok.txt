@@ -1,0 +1,15 @@
+1 elleayni → {"once":130,"iptalden_sonra":100}
+1b elle farklı (135) → {"iptalden_sonra":135}
+2 ocak elle düzelt → {"kart":180,"acilis":"20 × 100 = 2000"}
+2k ocak elle düzelt + kilit → {"kart":180,"acilis":"20 × 180 = 3600"}
+6d eşit fiyatlı üç alış, ortadaki 130, son iptal → {"kart":130}
+6 eşit fiyatlı iki alış, eskisi 130 → {"kart":130,"beklenen_son_alis":100,"acilis":"10 × 115 = 1150"}
+6x farklı fiyatlı iki alış, eskisi 130 → {"kart":101}
+6b eşit fiyatlı iki giriş, eskisi 130 → {"kart":100}
+8 ocak alışı + geç aralık alışı → {"devirde":140,"ocak_iptal":140,"yenile":"done","sonra":180,"beklenen":100,"acilis":"20 × 100 = 2000"}
+8b ocak iptal yok → {"yenile":"done","kart":180,"beklenen":180,"acilis":"20 × 100 = 2000"}
+9 rastlantı → {"kart":150,"beklenen":130}
+10a aralıkta silinen ocakta geri → {"kart":150,"acilis":"21 × 100 = 2100"}
+10a ikiz (silinmemiş) → {"kart":150,"acilis":"21 × 150 = 3150"}
+10a kilitsiz → {"kart":150,"acilis":"21 × 100 = 2100"}
+10b → {"kart":100,"beklenen":150}

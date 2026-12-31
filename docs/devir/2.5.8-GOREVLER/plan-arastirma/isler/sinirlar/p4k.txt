@@ -1,0 +1,19 @@
+IZ bag 1 [["inv:invoice-984843b9-3299-4823-b035-db9d6b441cbf",250,"receivable"]]
+IZ bag 1 [["inv:invoice-984843b9-3299-4823-b035-db9d6b441cbf",250,"receivable"]]
+== 1 sınırdaki örnek
+  2027-01-20 bakiye   200
+  2027-01-20 gecikmis 0/0
+  2027-01-20 supheli  50   <<< devirli 0
+  2027-01-20 kart     yok
+  2027-01-20 acik     A 400 + S 600
+  2027-01-20 secici   600
+  2027-01-20 yas      |200,00 TL|0,00 TL|0,00 TL|0,00 TL|0,00 TL||50,00 TL|0,00 TL|200,00 TL   <<< devirli |200,00 TL|0,00 TL|0,00 TL|0,00 TL|0,00 TL|||0,00 TL|200,00 TL
+  2027-02-20 bakiye   200
+  2027-02-20 gecikmis 15000/0   <<< devirli 20000/0
+  2027-02-20 supheli  50   <<< devirli 0
+  2027-02-20 kart     yok
+  2027-02-20 acik     A 400 + S 600
+  2027-02-20 secici   600
+  2027-02-20 yas      10|0,00 TL|200,00 TL|0,00 TL|0,00 TL|0,00 TL||50,00 TL|200,00 TL|200,00 TL   <<< devirli 10|0,00 TL|200,00 TL|0,00 TL|0,00 TL|0,00 TL|||200,00 TL|200,00 TL
+mutabakat ok | ok
+mizan devirsiz {"120":150,"128":50} devirli {"120":200,"128":0}

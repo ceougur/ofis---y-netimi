@@ -1,0 +1,2 @@
+## stokGeri
+  satış 1.000 (bakiye 1.000) → ikisi silindi → satış geri: 200 Stok hareketi geri eklendi (carisi silindiği için yalnız miktar olarak). → cari geri: 200 → bakiye 0

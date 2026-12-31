@@ -1,0 +1,12 @@
+2.5.6    tek kart 600, 350 kart seçmeden, Alacak Yaz 100      bakiye 150 gecikmiş 0/0 kart 60000/35000/0/15000 taksitler 10000→0 10000→0 10000→0 10000→0 5000→5000 0→10000
+2.5.6    tek kart 600, 350 kart seçmeden, faturalı 300 iptal  bakiye 250 gecikmiş 20000/0 kart 25000/0/0/25000 taksitler 0→10000 0→10000 0→5000
+2.5.6    fatura 600 kartı, 350 kart seçmeden, 100 iade        bakiye 150 gecikmiş 10000/0 kart 15000/0/0/15000 taksitler 0→10000 0→5000
+2.5.7    tek kart 600, 350 kart seçmeden, Alacak Yaz 100      bakiye 150 gecikmiş 0/0 kart 60000/35000/0/15000 taksitler 10000→0 10000→0 10000→0 10000→0 5000→5000 0→10000
+2.5.7    tek kart 600, 350 kart seçmeden, faturalı 300 iptal  bakiye 250 gecikmiş 20000/0 kart 25000/0/0/25000 taksitler 0→10000 0→10000 0→5000
+2.5.7    fatura 600 kartı, 350 kart seçmeden, 100 iade        bakiye 150 gecikmiş 10000/0 kart 15000/0/0/15000 taksitler 0→10000 0→5000
+Otomatik Dağıt tek kart 600, 350 kart seçmeden, Alacak Yaz 100 200  150 60000
+Otomatik Dağıt tek kart 600, 350 kart seçmeden, faturalı 300 iptal 200  250 25000
+Otomatik Dağıt fatura 600 kartı, 350 kart seçmeden, 100 iade 200  150 15000
+dağıtınca tek kart 600, 350 kart seçmeden, Alacak Yaz 100      bakiye 150 gecikmiş 0/0 kart 60000/35000/0/15000 taksitler 10000→0 10000→0 10000→0 10000→0 5000→5000 0→10000
+dağıtınca tek kart 600, 350 kart seçmeden, faturalı 300 iptal  bakiye 250 gecikmiş 8332/0 kart 25000/0/0/25000 taksitler 0→4166 0→4166 0→4166 0→4166 0→4166 0→4170
+dağıtınca fatura 600 kartı, 350 kart seçmeden, 100 iade        bakiye 150 gecikmiş 5000/0 kart 15000/0/0/15000 taksitler 0→2500 0→2500 0→2500 0→2500 0→2500 0→2500

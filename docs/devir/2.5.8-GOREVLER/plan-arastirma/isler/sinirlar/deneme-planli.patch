@@ -1,0 +1,31 @@
+--- a/server/lib/bank/vouchers.mjs
++++ b/server/lib/bank/vouchers.mjs
+@@ -800,7 +800,18 @@
+   const planExtraOf = row => {
+     const [field, name] = PLAN_EXTRA[row.kind] || [];
+     try {
+-      return { name, minor: field ? optionalAmount(payloadOf(row)[field], name) : 0 };
++      const body = payloadOf(row);
++      const amountMinor = Number(row.amountMinor);
++      if (row.kind === "fee") {
++        const { tax, vat, ratePpm } = feeOf(body, settings());
++        const hidden = { bsmv_excl: "BSMV", vat_excl: "KDV" }[tax];
++        return { name: hidden, minor: hidden ? feeSplit({ amountMinor, tax: "bsmv_excl", ratePpm }).total - amountMinor : 0 };
++      }
++      if (row.kind === "interest_in") {
++        const stoppage = given(body.stoppageAmount) ? amountOf(body.stoppageAmount, "Stopaj Tutarı", { allowZero: true }) : mulPpm(amountMinor, parsePpm(given(body.stoppageRate) ? body.stoppageRate : "0", { label: "Stopaj Oranı" }));
++        return { name: "Stopaj", minor: -stoppage };
++      }
++      return { name, minor: field ? optionalAmount(body[field], name) : 0 };
+     } catch {
+       return { name, minor: 0 };
+     }
+@@ -820,7 +831,7 @@
+       const extra = planExtraOf(row);
+       const amount = (Number(row.amountMinor) + extra.minor) / 100;
+       // 2.4.6 (2.4.5 gezinti B7): pil / zil / Vade Takip etiketi bir ad — yazım düzeni (her sözcük büyük): "Planlı Diğer Gider".
+-      const name = `Planlı ${typeLabel(row.kind)}${extra.minor ? ` (${extra.name} ${amountText(extra.minor / 100)} Dahil)` : ""}`;
++      const name = `Planlı ${typeLabel(row.kind)}${extra.minor ? ` (${extra.name} ${amountText(Math.abs(extra.minor) / 100)} ${extra.minor < 0 ? "Düşülmüş" : "Dahil"})` : ""}`;
+       return {
+         date: row.date,
+         direction: transfer ? "" : PLAN_OUT.has(row.kind) ? "out" : "in",

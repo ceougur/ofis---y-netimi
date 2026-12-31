@@ -1,0 +1,200 @@
+(node:29507) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29507) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+DEVİRSİZ {
+ "out": {
+  "1-supheli": {
+   "2027-01-20": {
+    "bakiye": 200,
+    "gecikmis": "0/0",
+    "supheli": 50,
+    "kart": "yok",
+    "acik": "A 400 + S 600",
+    "secici": "600",
+    "yas": "|200,00 TL|0,00 TL|0,00 TL|0,00 TL|0,00 TL||50,00 TL|0,00 TL|200,00 TL"
+   },
+   "2027-02-20": {
+    "bakiye": 200,
+    "gecikmis": "15000/0",
+    "supheli": 50,
+    "kart": "yok",
+    "acik": "A 400 + S 600",
+    "secici": "600",
+    "yas": "10|0,00 TL|200,00 TL|0,00 TL|0,00 TL|0,00 TL||50,00 TL|200,00 TL|200,00 TL"
+   }
+  },
+  "1b-devirden-sonra-bagli": {
+   "2027-01-20": {
+    "bakiye": 200,
+    "gecikmis": "0/0",
+    "supheli": 50,
+    "kart": "yok",
+    "acik": "A 400 + S 600",
+    "secici": "600",
+    "yas": "|200,00 TL|0,00 TL|0,00 TL|0,00 TL|0,00 TL||50,00 TL|0,00 TL|200,00 TL"
+   },
+   "2027-02-20": {
+    "bakiye": 200,
+    "gecikmis": "15000/0",
+    "supheli": 50,
+    "kart": "yok",
+    "acik": "A 400 + S 600",
+    "secici": "600",
+    "yas": "10|0,00 TL|200,00 TL|0,00 TL|0,00 TL|0,00 TL||50,00 TL|200,00 TL|200,00 TL"
+   }
+  },
+  "1c-bagsiz": {
+   "2027-01-20": {
+    "bakiye": 200,
+    "gecikmis": "0/0",
+    "supheli": 0,
+    "kart": "yok",
+    "acik": "A 400 + S 600",
+    "secici": "600",
+    "yas": "|200,00 TL|0,00 TL|0,00 TL|0,00 TL|0,00 TL|||0,00 TL|200,00 TL"
+   },
+   "2027-02-20": {
+    "bakiye": 200,
+    "gecikmis": "20000/0",
+    "supheli": 0,
+    "kart": "yok",
+    "acik": "A 400 + S 600",
+    "secici": "600",
+    "yas": "10|0,00 TL|200,00 TL|0,00 TL|0,00 TL|0,00 TL|||200,00 TL|200,00 TL"
+   }
+  },
+  "6-supheli-red": {
+   "2027-01-20": {
+    "bakiye": -100,
+    "gecikmis": "0/0",
+    "supheli": 0,
+    "kart": "yok",
+    "acik": "A 100",
+    "secici": "",
+    "yas": ""
+   }
+  },
+  "7-net0": {
+   "2027-02-20": {
+    "bakiye": -950,
+    "gecikmis": "0/0",
+    "supheli": 0,
+    "kart": "yok",
+    "acik": "A 300 + A 600",
+    "secici": "",
+    "yas": "|50,00 TL|0,00 TL|0,00 TL|0,00 TL|0,00 TL|||0,00 TL|50,00 TL"
+   }
+  }
+ },
+ "red": {
+  "1-supheli": [],
+  "1b-devirden-sonra-bagli": [],
+  "1c-bagsiz": [],
+  "6-supheli-red": [
+   "2027-01-12 supheli 300: şüpheli: 400 {\"ok\":false,\"error\":\"Şüpheliye alınacak tutar (300,00 TL) carinin borç bakiyesini aşıyor: bakiye -100,00 TL → en çok 0,00 TL.\",\"code\":\"doubtful-exceeds-balance\",\"field\":\"amount\",\"balanceMinor\":-10000,\"openMinor\":0}"
+  ],
+  "7-net0": []
+ },
+ "mut": "ok",
+ "ek": null
+}
+DEVİRLİ {
+ "out": {
+  "1-supheli": {
+   "2027-01-20": {
+    "bakiye": 200,
+    "gecikmis": "0/0",
+    "supheli": 0,
+    "kart": "yok",
+    "acik": "A 400 + S 600",
+    "secici": "600",
+    "yas": "|200,00 TL|0,00 TL|0,00 TL|0,00 TL|0,00 TL|||0,00 TL|200,00 TL"
+   },
+   "2027-02-20": {
+    "bakiye": 200,
+    "gecikmis": "20000/0",
+    "supheli": 0,
+    "kart": "yok",
+    "acik": "A 400 + S 600",
+    "secici": "600",
+    "yas": "10|0,00 TL|200,00 TL|0,00 TL|0,00 TL|0,00 TL|||200,00 TL|200,00 TL"
+   }
+  },
+  "1b-devirden-sonra-bagli": {
+   "2027-01-20": {
+    "bakiye": 250,
+    "gecikmis": "0/0",
+    "supheli": 50,
+    "kart": "yok",
+    "acik": "A 400 + S 50 + S 600",
+    "secici": "600",
+    "yas": "|250,00 TL|0,00 TL|0,00 TL|0,00 TL|0,00 TL||50,00 TL|0,00 TL|250,00 TL"
+   },
+   "2027-02-20": {
+    "bakiye": 250,
+    "gecikmis": "20000/0",
+    "supheli": 50,
+    "kart": "yok",
+    "acik": "A 400 + S 50 + S 600",
+    "secici": "600",
+    "yas": "10|0,00 TL|250,00 TL|0,00 TL|0,00 TL|0,00 TL||50,00 TL|250,00 TL|250,00 TL"
+   }
+  },
+  "1c-bagsiz": {
+   "2027-01-20": {
+    "bakiye": 200,
+    "gecikmis": "0/0",
+    "supheli": 0,
+    "kart": "yok",
+    "acik": "A 400 + S 600",
+    "secici": "600",
+    "yas": "|200,00 TL|0,00 TL|0,00 TL|0,00 TL|0,00 TL|||0,00 TL|200,00 TL"
+   },
+   "2027-02-20": {
+    "bakiye": 200,
+    "gecikmis": "20000/0",
+    "supheli": 0,
+    "kart": "yok",
+    "acik": "A 400 + S 600",
+    "secici": "600",
+    "yas": "10|0,00 TL|200,00 TL|0,00 TL|0,00 TL|0,00 TL|||200,00 TL|200,00 TL"
+   }
+  },
+  "6-supheli-red": {
+   "2027-01-20": {
+    "bakiye": -100,
+    "gecikmis": "0/0",
+    "supheli": 0,
+    "kart": "yok",
+    "acik": "A 100",
+    "secici": "",
+    "yas": ""
+   }
+  },
+  "7-net0": {
+   "2027-02-20": {
+    "bakiye": -950,
+    "gecikmis": "0/0",
+    "supheli": 0,
+    "kart": "yok",
+    "acik": "A 350 + A 600",
+    "secici": "",
+    "yas": "|50,00 TL|0,00 TL|0,00 TL|0,00 TL|0,00 TL|||0,00 TL|50,00 TL"
+   }
+  }
+ },
+ "red": {
+  "1-supheli": [],
+  "1b-devirden-sonra-bagli": [
+   "2027-01-08 bagli 50: listede yok: FIS2026000000002"
+  ],
+  "1c-bagsiz": [],
+  "6-supheli-red": [
+   "2027-01-12 supheli 300: şüpheli: 400 {\"ok\":false,\"error\":\"Carinin borç hareketi yok; şüpheliye alınacak alacak bulunmuyor.\",\"code\":\"doubtful-before-debt\",\"field\":\"date\",\"firstDebit\":\"\"}"
+  ],
+  "7-net0": []
+ },
+ "mut": "ok",
+ "ek": null
+}

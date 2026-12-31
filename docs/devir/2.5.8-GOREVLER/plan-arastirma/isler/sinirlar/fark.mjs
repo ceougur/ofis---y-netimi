@@ -1,0 +1,2 @@
+// iki koşunun okumalarını yan yana, yalnız ayrılanları işaretleyerek yazar
+export const yaz = (a, b) => { for (const no in a.out) { console.log(`== ${no}`); for (const g in a.out[no]) for (const k in a.out[no][g]) { const x = a.out[no][g][k], y = b.out[no][g][k]; if (k !== "yas" || x !== y) console.log(`  ${g} ${k.padEnd(8)} ${x}${x === y ? "" : `   <<< devirli ${y}`}`); } for (const [ad, r] of [["devirsiz", a], ["devirli", b]]) if (r.red[no].length) console.log(`  RED ${ad}: ${r.red[no].join(" || ")}`); } console.log("mutabakat", a.mut, "|", b.mut); };

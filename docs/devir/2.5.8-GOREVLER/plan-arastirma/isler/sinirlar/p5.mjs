@@ -1,0 +1,22 @@
+// 4-p1 sınır 10: Değersiz Alacak iki ayrı yılda; iki devirden sonra iade → iletinin dediği yol adım adım yürütülür
+process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
+const agac = process.argv[2];
+const { hazir } = await import("./ikiz.mjs"); const h = await hazir(agac);
+const { at } = await import(`${agac}/test/fixtures/devir-d4b2-ortak.mjs`);
+const s = h.saat("2026-11-01"); const side = await h.boot({ log: h.createLogger("silent"), now: s.now });
+const co = (await side.api.post("/api/companies", { name: "Deneme" })).data.company.id; const p = h.islemler(side.api, co);
+const C = await p.cari("Örnek Cari"); const f = await p.fatura(C, "2026-11-01", 5, { rest: "open" }, { fiyat: 100, vade: "2026-11-20" });
+const degersizYaz = async (t, g) => { await p.supheli(C, t, g); const { records } = await p.ok("ş", side.api.get(p.w(`accounts/${C}/doubtful`))); await p.ok("değersiz", side.api.post(p.w(`accounts/${C}/doubtful/${records.find(r => r.status === "open").id}/write-off`), { amount: String(t), date: g })); };
+s.gun("2026-12-10"); await degersizYaz(100, "2026-12-10");
+s.gun("2027-01-05"); await h.O5.devret(side.api, co, "2026-12-31"); f.arsiv = `arsiv:2026:${f.id}`;
+s.gun("2027-06-10"); await degersizYaz(100, "2027-06-10"); s.gun("2027-07-01"); await p.kayit(C, "in", 300, "2027-07-01");
+s.gun("2028-01-05"); await h.O5.devret(side.api, co, "2027-12-31"); s.gun("2028-01-10");
+const iade = async ad => { const r = await side.api.post(p.w("invoices"), { kind: "sale_return", accountId: C, originalId: f.arsiv, issueDate: "2028-01-10", lines: [{ originLineId: f.line, name: "Hizmet", qty: 2, unitPrice: 100, discountRate: 0, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true, cashForce: true }); console.log(`${ad}: ${r.status}\n   ${r.error || r.data?.error || ""}`); return r.status; };
+console.log("bakiye", (await p.oku(C)).bakiye / 100); await iade("iade 200");
+const job = await h.yenileBaslat(side.api, co); const ou = u => `${at(`/api/workspace/${u}`, co)}&hofArchive=2027&yenile=${job.id}`;
+const liste = await side.api.get(ou(`accounts/${C}/doubtful`)); const kayit = liste.data.records.find(r => (r.writeOffs || r.entries || []).length) || liste.data.records[0];
+console.log("kayıtlar", JSON.stringify(liste.data.records).slice(0, 700));
+const wo = (kayit.writeOffs || kayit.entries || [])[0]; const del = await side.api.del(ou(`accounts/${C}/doubtful/${kayit.id}/write-offs/${wo?.entryId || wo?.id}`)); console.log("satırı sil", del.status, del.error || "");
+const son = await h.bitir(side.api, job); console.log("yenile", son.state, JSON.stringify(son.nedenler || "").slice(0, 900));
+console.log("bakiye", (await p.oku(C)).bakiye / 100); await iade("iade 200 (yenilemeden sonra)");
+await side.server.close(); process.exit(0);

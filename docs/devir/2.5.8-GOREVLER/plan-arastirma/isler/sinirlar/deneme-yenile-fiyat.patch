@@ -1,0 +1,14 @@
+--- a/server/lib/devir/renew.mjs
++++ b/server/lib/devir/renew.mjs
+@@ -334,7 +334,10 @@
+   if (prices.some(row => row.trace && !store.get("SELECT 1 AS found FROM b.audit_events WHERE id = ?", row.trace))) return null;
+   const last = prices.at(-1);
+   if (last?.kind === "document") return last.price;
+-  return sameRow(store, "stock_items", id, cols) ? null : priceIn(store, "s", id);
++  if (sameRow(store, "stock_items", id, cols)) return null;
++  // Oturumda fiyat değişmediyse kaynağın kartı okunmaz: kesim gününden sonra girilip yeni yılda iptal edilmiş alışın fiyatını taşıyabilir.
++  const { session = {} } = JSON.parse(store.get("SELECT value FROM n.settings WHERE key = ?", DEVIR_PRICES_KEY)?.value || "{}");
++  return session[id] ?? priceIn(store, "main", id);
+ }
+ const priceIn = (store, schema, id) => Number(store.get(`SELECT unit_price AS price FROM ${schema}.stock_items WHERE id = ?`, id)?.price) || 0;
+ // Yeni yılın yanlış alışı sonradan iptal edilirse kart kesim gününün DÜZELTİLMİŞ fiyatına döner (stock-price.mjs). O fiyat oturumun KARTINDAN okunmaz: kaynak devir öncesidir, kart Ocak alışını da

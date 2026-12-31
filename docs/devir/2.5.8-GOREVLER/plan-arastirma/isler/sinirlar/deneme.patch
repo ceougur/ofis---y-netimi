@@ -1,0 +1,36 @@
+--- a/server/lib/devir/history.mjs
++++ b/server/lib/devir/history.mjs
+@@ -281,19 +281,19 @@
+   // Cari satırları: devir kalemine bağ (toplamı kalemi aşıyorsa), geri ödenen iade / faturaya geri ödeme, ters yönde bağsız para.
+   for (const row of store.all(`SELECT e.account_id AS id, SUM(e.amount) AS amount, MAX(t.amount) AS room, MAX(e.kind = 'out' AND t.kind = 'debt' OR e.kind = 'in' AND t.kind = 'credit') AS back
+       FROM account_entries e JOIN account_entries t ON t.id = e.invoice_id WHERE e.invoice_id LIKE 'devir-%'${own("e.account_id")} GROUP BY e.account_id, e.invoice_id`, ...args)) if (row.back || cents(row.amount) > cents(row.room)) need(row.id);
+-  for (const row of store.all(`SELECT id, account_id AS accountId, kind, source, refund_of AS refundOf, invoice_id AS invoiceId FROM account_entries WHERE date > ? AND devir_run = '' AND kind IN ('in', 'out', 'credit', 'debt')${own("account_id")}`, cutoff, ...args)) {
++  for (const row of store.all(`SELECT id, account_id AS accountId, kind, source, refund_of AS refundOf, invoice_id AS invoiceId, CASE WHEN source = 'stock' THEN (SELECT m.reason FROM stock_moves m WHERE m.id = source_id) ELSE '' END AS reason FROM account_entries WHERE date > ? AND devir_run = '' AND kind IN ('in', 'out', 'credit', 'debt')${own("account_id")}`, cutoff, ...args)) {
+     const head = heads.get(row.accountId);
+     if (!head) continue;
+     // İadesi ya da avansı olan caride yeni yılın belgesi, çeki, Alacak Yaz / Borç Yaz'ı: devirsiz dosyada eski kalemi kapatır (ya da artan paradan kapanır), devrin toplam satırını değil.
+     if (row.kind === "credit" || row.kind === "debt") {
+-      if (head.summary.r || hasAdvance(row.accountId)) need(row.accountId);
++      if (head.summary.r || hasAdvance(row.accountId) || row.reason === "return" || row.reason === "preturn") need(row.accountId);
+       continue;
+     }
+     if (row.refundOf || out.refs.has(`account_entries|${row.id}|invoice_id`) || out.refs.has(`account_entries|${row.id}|refund_of`)) need(row.accountId);
+     else if (row.source !== "invoice" && !row.invoiceId && ((row.kind === "out" && (head.summary.r & 1 || hasAdvance(row.accountId))) || (row.kind === "in" && head.summary.r & 2))) need(row.accountId);
+   }
+   // Eski yıl belgesine iade (iptal edilmişi de) ve Mahsup Et.
+-  for (const row of store.all(`SELECT id, account_id AS accountId, original_id AS originalId FROM invoices WHERE kind IN ('sale_return', 'purchase_return')${own("account_id")}`, ...args)) if (isDevirId(row.originalId) || out.refs.has(`invoices|${row.id}|original_id`)) need(row.accountId);
++  for (const row of store.all(`SELECT DISTINCT account_id AS accountId FROM invoices WHERE kind IN ('sale_return', 'purchase_return')${own("account_id")}`, ...args)) need(row.accountId);
+   for (const row of store.all(`SELECT id, account_id AS accountId, invoice_id AS a, counter_id AS b FROM invoice_offsets WHERE 1 = 1${own("account_id")}`, ...args)) if (isDevirId(row.a) || isDevirId(row.b) || !row.a || !row.b) need(row.accountId);
+   // Eski yıl çekinin cariye satır yazan sonraki olayı (karşılıksız, geri alma); evrakın bağı kapanmış belgeye yöneliyorsa da.
+   for (const row of store.all(`SELECT DISTINCT e.account_id AS id FROM cheque_events x JOIN cheque_events d ON d.cheque_id = x.cheque_id AND d.kind = 'devir' JOIN account_entries e ON e.source = 'cheque' AND e.source_id = x.cheque_id WHERE x.kind NOT IN ('devir', 'endorse')${own("e.account_id")}`, ...args)) need(row.id);
+--- a/server/routes/plans.mjs
++++ b/server/routes/plans.mjs
+@@ -2502,7 +2502,7 @@
+     if (!hasShrinkableCover(accountId)) return null;
+     const out = new Map();
+     for (const [planId, row] of coverageNow(accountId, user) || []) if (row.takes?.[`line:${entryId}`] > 0.005 || row.debts?.includes(`line:${entryId}`) || row.opened?.includes(`line:${entryId}`)) out.set(planId, { was: taken(row), share: shareOf(row, `line:${entryId}`) });
+-    return out.size ? out : null;
++    return out;
+   }
+   // Faturayı içine almış Mevcut Borç kartları (fatura iptali, S206 = A): shares = taksitlerin faturadaki payı (kart / bağ defteri). Taksitleri faturadan artık pay taşımayan ama bölünmemiş kısmı hâlâ
+   // faturada duran kart da: [kart kimliği, pay].
