@@ -6538,6 +6538,8 @@ class Model:
         baska = sum(x for ad, x in t["kuyruk"].items() if x > 0 and ad != asil and t["kalemler"][ad]["tur"] == "n" and t["kalemler"][ad].get("kart") != no) if no else \
             sum(x for ad, x in t["kuyruk"].items() if x > 0 and ad != asil and t["kalemler"][ad]["tur"] == "n")
         if baska <= 0:
+            if p and p["fazla"] > 0 and any(kt["aktif"] and n != no and kt["toplam"] > 0 for n, kt in self.kartlar.items()):
+                p = dict(p, sus55=True)  # öbür işlerin hepsi kapanmış: para avanstır; kartın Tutar / Alınan'ından çıkar mı kararda yok → o ikisi yazılmaz
             return p
         if p is None:
             acik, D = t["kuyruk"].get(asil, 0), self.faturalar[asil]["tutar"]
@@ -6603,6 +6605,8 @@ class Model:
         """§67 Y55-12: kartın gününde karttan ÖNCE yazılmış indirim (Alacak Yaz) varken carinin elle borcu silinmişse kartın Tutar'ı kararda yazmıyor."""
         if not self.k250 or not kt.get("api") or not kt["mevcut"]:
             return None
+        if any(i["tur"] == "iade" and i["durum"] == "kesildi" and isinstance(i.get("s234"), dict) and i["s234"].get("sus55") and self.kartlar.get(i["s234"]["no"]) is kt for i in self.faturalar.values()):
+            return "iade işin açık borcunu aştı ve müşterinin öbür işleri kapalı — karta sayılmış para kartta mı kalır, avansa mı geçer kararda yok (§67 Y55-7)"
         hs = [h for h in self.hareketler.values() if h["cari"] == kt["cari"]]
         if any(h["tur"] == "borc" and not h["aktif"] for h in hs) and any(h["tur"] == "alacak" and h["aktif"] and h["tarih"] == kt.get("tarih") and h["seq"] < kt.get("seq", 0) for h in hs):
             return "indirim karttan önce yazılmış ve borç silinmiş; karar yalnız Kalan'ı söylüyor (§67 Y55-12)"
