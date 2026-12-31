@@ -1,6 +1,6 @@
 // 2.5.8 ET-30 (S-258-21 = A) — Aynı Dosya No ofisin iki sayfasında iki ayrı kişinin olabilir: yeni yazılan not, telefon ve haciz yalnız yazıldığı sayfadaki kişinin geçmişinde
 // görünür. Eski satırın sayfası yazılmamıştır: iki kişide de kalır, yanında "kime ait olduğu belli değil". 2.5.7'nin görev çözümüyle (gorev-sayfasi-257) aynı kural; göç yok.
-// Nasıl bozulur?: satır yazılırken sayfa saklanmaz · sayfa adı ya da tablosu değişince kendi satırı "başkasının" olur · sayfa silinince satır hiçbir kartta görünmez ·
+// Nasıl bozulur?: satır yazılırken sayfa saklanmaz · sayfa adı ya da tablosu değişince kendi satırı "başkasının" olur · sayfa ya da kayıt silinince satır hiçbir kartta görünmez ·
 // silinip geri yüklenen satır sayfasını unutur · bir sayfada numara değişince öbür kişinin satırı da gider · devirde denetim kaydı taşınmaz · tek sayfalı ofiste yazı çıkar.
 // Hangi yanlış kod geçerdi?: yalnız "Mehmet'in kartında Nil'in notu yok" diyen sınama, eski satırı da gizleyen (bilgi kaybettiren) kodu geçirirdi; her adımda iki kartın
 // TAM listesi ve işareti birlikte sınanır.
@@ -132,6 +132,33 @@ describe("ET-30: aynı Dosya No iki sayfada", { concurrency: false }, () => {
       const yeni = await d.sayfa("Rehber");
       assert.notEqual(yeni, rehber);
       assert.deepEqual([await d.gecmis(ilk), await d.gecmis(yeni)], [hepsi(NIL, soru(MEHMET), soru(ESKI)), hepsi(soru(MEHMET), soru(ESKI))], "yeniden yüklenen sayfa yeni sayfadır");
+    } finally { await kapat(); }
+  });
+
+  it("Kayıt Sil: silinen kişinin satırları kaybolmaz, öbür kişide 'belli değil'; eski satır işaretsiz (tek canlı kişi); geri alınınca yine ayrılır", async () => {
+    try {
+      const sil = (yol, page) => must(yol, api.post(ek(`${W}/${yol}`, `hofPage=${encodeURIComponent(page)}`), { caseKey: NO }));
+      await sil("deleted", ilk);
+      assert.deepEqual(await d.gecmis(rehber), hepsi(MEHMET, soru(NIL), ESKI), "Nil Er silindi");
+      await sil("deleted/restore", ilk);
+      assert.deepEqual([await d.gecmis(ilk), await d.gecmis(rehber)], [hepsi(NIL, soru(ESKI)), hepsi(MEHMET, soru(ESKI))]);
+      // Programda eklenmiş kayıt da öyle; başka numaranın silinmesi etkilemez.
+      await must("yeni kayıt", api.post(ek(`${W}/cases`, `hofPage=${encodeURIComponent(rehber)}`), { caseKey: "2026/40", client: "Derya Dal" }));
+      await d.yaz(rehber, "Derya", "05321234567", { no: "2026/40" });
+      assert.deepEqual(await d.gecmis(ilk, "2026/40"), []);
+      await must("sil", api.post(ek(`${W}/deleted`, `hofPage=${encodeURIComponent(rehber)}`), { caseKey: "2026/40" }));
+      assert.deepEqual([await d.gecmis(ilk, "2026/40"), await d.gecmis(ilk)], [soru(["05321234567", "Derya haczi", "Derya notu"]), hepsi(NIL, soru(ESKI))]);
+    } finally { await kapat(); }
+  });
+
+  it("numaranın sayfaları tabloyu taramadan bulunur (her kart açılışında okunur)", async () => {
+    try {
+      const okunan = [];
+      const { ownCaseRows } = await import("../server/lib/case-page.mjs");
+      ownCaseRows({ all: (sql, ...args) => { okunan.push(sql); return side.db.prepare(sql).all(...args); } }, { key: NO, page: ilk, rows: [{ id: nil.note }] });
+      const adimlar = okunan.flatMap(sql => side.db.prepare(`EXPLAIN QUERY PLAN ${sql}`).all(...(sql.includes("?1") ? [NO] : ["[]"])).map(row => row.detail));
+      assert.deepEqual(adimlar.filter(adim => /^SCAN (dataset_rows|records|r|d|a|deleted_records|audit_events)\b(?!.*INDEX)/.test(adim)), [], adimlar.join("\n"));
+      assert.ok(adimlar.some(adim => /SEARCH r (?:EXISTS )?USING .*INDEX .*\(dataset_key=\? AND case_key=\?\)/.test(adim)), adimlar.join("\n"));
     } finally { await kapat(); }
   });
 
