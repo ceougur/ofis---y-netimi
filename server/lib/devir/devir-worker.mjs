@@ -52,7 +52,7 @@ export function degismezAdlariEkle(rows, store) {
 
 /**
  * 2.5.8 ET-55 (S-258-41 = B): 128 Şüpheli Ticari Alacaklar'ı tutmayan carinin, devirle bağı boşalan (faturası yeni yıla kalem olarak geçmeyen) Kapatılacak Fatura'lı yeni yıl tahsilatları ve çekleri —
- * iletinin çaresi: [{ cari, tur ("in" | "cheque" | "note"), no, tutarMinor, tarih, faturaNo }]. Canlı dosyada bugün tamamı şüpheliden düşen satırın bağı farkı doğuramaz, yazılmaz. Salt okunur.
+ * iletinin çaresi: [{ cari, tur ("in" | "cheque" | "note"), no, tutarMinor, tarih, faturaNo, engel }]. engel: evrakın bağı bu hâliyle değişmez — "banka" tahsilde, "islem" tahsil / ciro edilmiş. Canlı dosyada bugün tamamı şüpheliden düşen satırın bağı farkı doğuramaz, yazılmaz. Salt okunur.
  */
 export function bagliParalar(bozuk, plan, store) {
   const cariler = new Set(bozuk.flatMap(row => row.ayrinti?.farklar || []).map(diff => String(diff.anahtar || "").split("|")).filter(([hesap, , cari]) => hesap === "128" && cari).map(([, , cari]) => cari));
@@ -63,11 +63,11 @@ export function bagliParalar(bozuk, plan, store) {
     if (bag.yeniHedef || bag.alan !== "invoice_id" || !["account_entries", "cheque_events"].includes(bag.tablo)) continue;
     const row = bag.tablo === "account_entries"
       ? store.get("SELECT e.id, e.account_id AS cari, a.name AS ad, 'in' AS tur, e.receipt_no AS no, e.amount AS tutar, e.date AS tarih FROM account_entries e JOIN accounts a ON a.id = e.account_id WHERE e.id = ? AND e.kind = 'in' AND e.source = '' AND e.doubtful_skip = 0", bag.satir)
-      : store.get("SELECT e.id, c.account_id AS cari, a.name AS ad, c.instrument AS tur, c.serial_no AS no, c.amount AS tutar, v.date AS tarih FROM cheque_events v JOIN cheques c ON c.id = v.cheque_id AND c.direction = 'in' AND c.deleted_at IS NULL JOIN accounts a ON a.id = c.account_id JOIN account_entries e ON e.source = 'cheque' AND e.kind = 'credit' AND e.account_id = c.account_id AND e.source_id = c.id WHERE v.id = ? AND v.kind = 'receive'", bag.satir);
+      : store.get("SELECT e.id, c.account_id AS cari, a.name AS ad, c.instrument AS tur, c.serial_no AS no, c.amount AS tutar, v.date AS tarih, CASE WHEN EXISTS (SELECT 1 FROM cheque_collections k WHERE k.cheque_id = c.id AND k.status = 'pending') THEN 'banka' WHEN (SELECT COUNT(*) FROM cheque_events x WHERE x.cheque_id = c.id) > 1 THEN 'islem' ELSE '' END AS engel FROM cheque_events v JOIN cheques c ON c.id = v.cheque_id AND c.direction = 'in' AND c.deleted_at IS NULL JOIN accounts a ON a.id = c.account_id JOIN account_entries e ON e.source = 'cheque' AND e.kind = 'credit' AND e.account_id = c.account_id AND e.source_id = c.id WHERE v.id = ? AND v.kind = 'receive'", bag.satir);
     if (!row || !cariler.has(row.cari)) continue;
     const tutarMinor = Math.round(Number(row.tutar) * 100);
     const dusen = (allocations.get(`account:${row.id}`)?.records || []).reduce((sum, item) => sum + item.minor, 0);
-    if (dusen < tutarMinor) out.push({ cari: row.ad, tur: row.tur, no: String(row.no || ""), tutarMinor, tarih: row.tarih, faturaNo: bag.arsiv?.no || "" });
+    if (dusen < tutarMinor) out.push({ cari: row.ad, tur: row.tur, no: String(row.no || ""), tutarMinor, tarih: row.tarih, faturaNo: bag.arsiv?.no || "", engel: row.engel || "" });
   }
   return out.sort((a, b) => a.cari.localeCompare(b.cari, "tr") || (a.tarih < b.tarih ? -1 : a.tarih > b.tarih ? 1 : 0));
 }

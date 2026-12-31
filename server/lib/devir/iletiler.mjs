@@ -327,6 +327,12 @@ const DEVIR_UYGULAMA_NEDENLERI = Object.freeze({
       const ilk = bagliPara.slice(0, 5);
       const tek = bagliPara.length === 1;
       const kayit = row => `“${row.cari}” carisinin ${dayText(row.tarih)} tarihli ${tlText(row.tutarMinor)} tutarındaki ${{ cheque: "çeki", note: "senedi" }[row.tur] || "tahsilatı"}${row.no ? ` (${row.tur === "in" ? "Makbuz" : "Evrak No"} ${row.no}${row.faturaNo ? `, Fatura ${row.faturaNo}` : ""})` : row.faturaNo ? ` (Fatura ${row.faturaNo})` : ""}`;
+      // Bağı bu hâliyle değişmeyen evrak (Çek / Senet formu ve sunucu reddeder): çare önce geri almadır.
+      const engelli = (tur, yaz) => {
+        const evrak = bagliPara.filter(row => row.engel === tur);
+        const nolar = evrak.map(row => row.no).filter(Boolean).slice(0, 5);
+        return evrak.length ? [yaz(nolar.length ? ` (Evrak No ${nolar.join(", ")}${evrak.length > nolar.length ? " …" : ""})` : "")] : [];
+      };
       const liste = listText([...ilk.map(kayit), ...(bagliPara.length > ilk.length ? [`${countText(bagliPara.length - ilk.length)} kayıt daha`] : [])]);
       return {
         baslik: "Devir Denetimi Tutmadı",
@@ -334,6 +340,8 @@ const DEVIR_UYGULAMA_NEDENLERI = Object.freeze({
         neden: `${base}. Şüpheli alacağı olan caride ${liste} geçen yılın bir faturasına bağlı. Fatura taksit kartına alındığı ya da kapandığı için ${tek ? "bu para" : "bu paralar"} bugün şüpheli alacaktan düşmüyor; devirden sonra fatura arşivde kalır ve ${tek ? "para" : "paralar"} şüpheli alacaktan düşerdi`,
         neYapmali: [
           `${tek ? "Bu kaydı" : "Bu kayıtları sırayla"} Düzenle ile açın (tahsilat cari kartında, çek ve senet Çek / Senet penceresinde), Kapatılacak Fatura'yı “Otomatik” yapıp kaydedin; ${tek ? "para" : "paralar"} o zaman carinin şüpheli alacağından düşer`,
+          ...engelli("islem", nolar => `Tahsil ya da ciro edilmiş evrakta${nolar} bu kutu açılmaz: önce evrakın kartında son işlemi geri alın, Kapatılacak Fatura'yı “Otomatik” yapın, sonra işlemi aynı günle yeniden girin`),
+          ...engelli("banka", nolar => `Bankaya tahsile verilmiş evrakta${nolar} bu kutu açılmaz: önce “Bankadan Geri Al”a basın, Kapatılacak Fatura'yı “Otomatik” yapın, sonra evrakı yeniden bankaya verin`),
           "Ön Denetim adımında Yeniden Denetle'ye basıp devri yeniden deneyin",
           ...obur,
           "Yine durursa Devir Raporu'nu (PDF) indirip destek ekibine iletin",
