@@ -50,7 +50,7 @@ Süresi dolma okurken hesaplanır: `validUntil` bugünden önceyse. Son gün ge�
 ### Okuma
 | Uç | Yanıt |
 |---|---|
-| `GET /meta` | `{ today, defaults: { validDays, vatRate, pricesIncludeVat }, currencies: [{ id, label, symbol }], vatRates, states: { offer: [{ id, label }], order: [...] }, canManage, canCreateAccount, canViewInvoices }` |
+| `GET /meta` | `{ today, defaults: { validDays, vatRate, pricesIncludeVat }, currencies: [{ id, label, symbol }], vatRates, units: [ad], states: { offer: [{ id, label }], order: [...] }, canManage, canCreateAccount, canViewInvoices }` |
 | `GET /?kind=offer` | liste. Süzgeçler: `state` (bölüm 2), `from`, `to` (belge tarihi), `q` (numara, alıcı, yetkili, telefon, vergi no, not, ürün adı / kodu), `account`, `item`, `sort` = `date` (hazır) · `number` · `party` · `amount` · `valid`, `offset`, `limit` (hazır 200, en çok 5000) |
 | `GET /items?q=` | ürün önerisi (en çok 25): `{ items: [{ id, kind, code, name, unit, unitPrice, salePrice, vatRate, exact, available, ordered }] }`. Fatura yetkisi gerekmez |
 | `GET /:id` | belge nesnesi |
@@ -96,7 +96,7 @@ Gövde: `{ requestId, updatedAt, orderDate, deliveryDate, lines: [{ id, qty }], 
 - `lines`: miktarı düşürülen satırlar; yazılmayan satır tam miktarla geçer, `qty: 0` satırı siparişe almaz. Artırılamaz. Teklifin aslı değişmez.
 - Teklif cariye bağlıysa doğrudan sipariş açılır (`accountId` ve `newAccount` yok sayılır).
 - Cari yoksa: aday varsa 409 `account-candidates`; kullanıcı birini seçer (`accountId`) ya da `newAccount: true` + `seen: [gösterilen adayların kimlikleri]`. Aday yoksa yeni cari teklifteki bilgilerle kendiliğinden açılır. Arada yeni aday doğduysa (öbür kişi aynı müşteriyi açtı) `seen`'de olmadığı için aynı 409 güncel listeyle yeniden gelir.
-- Aday: `{ id, name, refNo, phone, taxNo, type, typeLabel, status, balance, reasons }`; `reasons`: `"taxNo"`, `"phone"`, `"name"`. Sıra: vergi no → telefon → ad. 11111111111 vergi no eşleşmesine girmez.
+- Aday: `{ id, name, refNo, phone, taxNo, type, typeLabel, status, reasons }` (en çok 20; bakiye yazılmaz: teklifi yazanın cari bakiyesini görme yetkisi olmayabilir); `reasons`: `"taxNo"`, `"phone"`, `"name"`. Sıra: vergi no → telefon → ad. 11111111111 vergi no eşleşmesine girmez.
 - Cari, sipariş ve teklifin durumu tek işlemde yazılır; biri olmazsa hiçbiri olmaz.
 
 "Kaydet ve Hemen Faturala": yanıttaki `order` ile fatura formu açılır (siparişin satır kimlikleri `order.lines[].id`).
@@ -132,3 +132,4 @@ Gövde: `{ requestId, updatedAt, orderDate, deliveryDate, lines: [{ id, qty }], 
 
 ## DEĞİŞİKLİK
 - 31.12.2026: ilk hâli.
+- 31.12.2026 (uçlar yazıldı): `GET /meta`'ya `units` eklendi (birim listesi, stoktakiyle aynı). Aday nesnesinden `balance` çıkarıldı.
