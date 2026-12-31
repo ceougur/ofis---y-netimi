@@ -56,7 +56,7 @@ import { createZip } from "../lib/zip.mjs";
 import { keptOf, mergeFloor } from "../lib/number-floor.mjs";
 import { systemClock } from "../lib/clock.mjs";
 import { RESTORE_NOTICE_KEY } from "../lib/company-backups.mjs";
-import { attachDevirSide, kalemBelgesi, openReopened, pastManualEntries, reopenedOf } from "../lib/devir/open-items.mjs";
+import { archivedFaces, attachDevirSide, carriedInvoices, kalemBelgesi, openReopened, pastManualEntries, reopenedOf } from "../lib/devir/open-items.mjs";
 import { archiveInvoiceToken, archiveReturnCandidates, archiveYearsOf, closedArchives, parseArchiveInvoiceId, parseKalemInvoiceId, readArchiveInvoice, writeReturnArchiveRef } from "../lib/devir/archive-invoices.mjs";
 import { samePrice } from "../lib/stock-price.mjs";
 
@@ -1871,7 +1871,38 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     // bütün bekleyenleri eski tarihliden başlayarak gönderir).
     if (query.tab === "pending") out.pendingTotal = query.account ? tabCounts("").pending : out.tabCounts.pending;
     if (page) out.total = shaped.length;
+    // Daha Fazla Göster'in sayfalarında yeniden hesaplanmaz (ekran ilk sayfanınkini saklar).
+    const carried = page?.offset ? null : carriedOf(query);
+    if (carried) out.carried = carried;
     return out;
+  }
+  /**
+   * 2.5.8 (ET-02; S-258-13 = A): geçen yıldan devreden açık faturalar, listenin süzgeçleriyle: { count, open, overdue, planned: taksitli olanların sayısı } ya da null. Açık Bakiye ve Vadesi Geçmiş'e
+   * eklenir; satırlar, Toplam (KDV Dahil) ve KDV yalnız bu yılın belgeleridir. side'ı yalnız Kapatılacak Fatura seçicisi gönderir, o devreden faturayı kendi alanından okur (devirKalemleri).
+   */
+  function carriedOf(query) {
+    const tab = TABS[query.tab] || TABS.all;
+    if (legacyClosing || !period?.devirBase?.() || query.side || query.item || query.ids?.length || !["", "issued"].includes(query.status) || !["", "issued"].includes(tab.status) || tab.unsent || query.pay === "paid") return null;
+    const one = query.account ? obligationsOf(query.account, () => ledgerFor(query.account)) : null;
+    const readOne = id => (query.account ? one : allObligations()?.get(id));
+    let rows = carriedInvoices(store, today(), { entryStates: () => (query.account ? devirSideOf(one) : allEntryStates()), obligationsOf: readOne, sideOf: devirSideOf, accountId: query.account });
+    rows = rows.filter(row => (!tab.kinds || tab.kinds.includes(row.kind)) && (!query.kind || row.kind === query.kind) && (!query.from || row.issueDate >= query.from) && (!query.to || row.issueDate <= query.to));
+    const needle = String(query.q || "").toLocaleLowerCase("tr-TR").trim();
+    // Belge arşivdedir: aranan söz, belge türü ve kısmi ödeme (asıl tutar) oradan okunur.
+    if (rows.length && (needle || query.profile || ["partial", "unpaid"].includes(query.pay))) {
+      const faces = archivedFaces(rows, archiveYearsOf(companies, companyId), needle);
+      rows = rows.filter(row => {
+        const face = faces.get(row);
+        if (needle && !face?.hit && !`${row.number} ${row.accountName} ${face?.text || ""}`.toLocaleLowerCase("tr-TR").includes(needle)) return false;
+        if (query.profile && face?.profile !== query.profile) return false;
+        if (face && ["open", "partial"].includes(row.state)) row.state = face.payable - row.open - row.covered > 0.005 ? "partial" : "open";
+        return true;
+      });
+    }
+    if (query.pay) rows = rows.filter(row => (query.pay === "open" ? row.state !== "return" : row.state === (query.pay === "unpaid" ? "open" : query.pay)));
+    if (!rows.length) return null;
+    const sum = list => roundMoney(list.reduce((total, row) => total + row.open, 0));
+    return { count: rows.length, open: sum(rows), overdue: sum(rows.filter(row => row.state === "overdue")), planned: rows.filter(row => row.planned).length };
   }
   // Sekme sayıları (cari kartından açıldıysa o carininkiler).
   function tabCounts(accountId = "") {
@@ -6675,9 +6706,11 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     for (const row of data.invoices.slice(0, 5000)) {
       for (const line of linesOf(row.id)) lineRows.push({ "Fatura No": row.displayNo, Tarih: dayText(row.issueDate), Cari: row.accountName, Kod: line.code, Kalem: line.name, Miktar: String(line.qty).replace(".", ","), Birim: line.unit, "Birim Fiyat": price(line.unitPrice), "İskonto %": line.discountRate, Matrah: money(line.net), "KDV %": line.vatRate, KDV: money(line.vat), Tevkifat: money(line.withheld), Toplam: money(line.payable) });
     }
+    const summary = data.carried ? [["Açık (Listedeki Faturalar)", data.totals.open], ["Geçen Yıldan Devreden Açık", data.carried.open], ["Açık Bakiye", data.totals.open + data.carried.open]] : [];
     const buffer = buildXlsx([
       { name: "Faturalar", columns, rows },
       { name: "Kalemler", columns: ["Fatura No", "Tarih", "Cari", "Stok Kodu", "Kalem", "Miktar", "Birim", "Birim Fiyat", "İskonto %", "Matrah", "KDV %", "KDV", "Tevkifat", "Toplam"], rows: lineRows },
+      ...(summary.length ? [{ name: "Özet", columns: ["Özet", "Tutar (TL)"], rows: summary.map(([Özet, value]) => ({ Özet, "Tutar (TL)": money(value) })) }] : []),
     ], { now: clock(), title: "Faturalar" });
     audit(user, "invoice.exported", "xlsx", { count: rows.length });
     sendBuffer(res, buffer, { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", name: "Faturalar.xlsx", inline: false });
@@ -6693,7 +6726,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       headers: ["Tarih", "Fatura No", "Tür", "Cari", "Durum", "Matrah", "KDV", "Ödenecek", "Kalan"],
       types: ["", "", "", "", "", "money", "money", "money", "money"],
       rows: data.invoices.slice(0, 20_000).map(row => [dayText(row.issueDate), row.displayNo, row.kindLabel, row.accountName, row.payStateLabel || row.statusLabel, tl(row.tryNet), tl(row.tryVat), tl(row.tryPayable), tl(row.open)]),
-      summary: [["Satış", tl(data.totals.sale)], ["Alış", tl(data.totals.purchase)], ["KDV", tl(data.totals.vat)], ["Açık", tl(data.totals.open)]],
+      summary: [["Satış", tl(data.totals.sale)], ["Alış", tl(data.totals.purchase)], ["KDV", tl(data.totals.vat)], ["Açık", tl(data.totals.open)], ...(data.carried ? [["Geçen Yıldan Devreden Açık", tl(data.carried.open)]] : [])],
       ...reportHeader.pdf(),
       userName: user.display_name || user.username || "",
     });
