@@ -79,6 +79,7 @@
     "test:kahin-mobil-yazma": "node --disable-warning=ExperimentalWarning test/bagimsiz/mobil-yazma/program-surucu.mjs",
     "test:senaryo-mobil-tunel-247": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-mobil-tunel-247.mjs",
     "test:senaryo-mobil-iphone-248": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-mobil-iphone-248.mjs",
+    "test:senaryo-mobil-liste-258": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-mobil-liste-258.mjs",
     "test:senaryo-defter-turu-250": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-defter-turu-250.mjs",
     "test:senaryo-duzeltme-kilidi-250": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-duzeltme-kilidi-250.mjs",
     "test:senaryo-duzeltme-kilidi-tur3-250": "node --disable-warning=ExperimentalWarning test/e2e/senaryo-duzeltme-kilidi-tur3-250.mjs",
