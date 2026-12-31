@@ -1509,7 +1509,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       }
       payer.left += splitOut;
       card.paidByCard = net - payer.left;
-      if (payer.left > 0) add({ key: `card-excess:${card.planId}`, kind: "payment", lineId: `plan-excess:${card.planId}`, line: { ...last, id: `plan-excess:${card.planId}`, label: "Taksit kartından artan ödeme" }, sign: -1, side: "r", due: false, role: { recvDue: false, recvPay: true, payDue: false, payPay: false }, amount: payer.left, date: last.date, vade: last.date, at: String(last.at || ""), rank: rank.get(last.id) ?? 0, cls: 2, born: last.date });
+      if (payer.left > 0) add({ key: `card-excess:${card.planId}`, kind: "payment", recorded: String(last.at || ""), lineId: `plan-excess:${card.planId}`, line: { ...last, id: `plan-excess:${card.planId}`, label: "Taksit kartından artan ödeme" }, sign: -1, side: "r", due: false, role: { recvDue: false, recvPay: true, payDue: false, payPay: false }, amount: payer.left, date: last.date, vade: last.date, at: String(last.at || ""), rank: rank.get(last.id) ?? 0, cls: 2, born: last.date });
     } else if (net < 0) {
       // Ç5-B tur 2a (O-3; S1 "vadesiz kalemin vadesi işlem günü"): Taksit İadesi kaleminin günü son İADENİN günüdür (önceden son tahsilatın günüydü — kalem iadeden önce
       // gecikmiş görünebiliyordu).
@@ -1638,10 +1638,10 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
         if (target && pool.includes(target)) consume(target, entry.take);
       }
     } else {
-      // 2.5.8: önce açılmış kartın bölünmemiş kısmının durduğu borç o kartındır; bu kart önce ondan artanı alır.
-      for (const limitOf of [target => target.left - (target.wholeHeld || 0), () => Infinity]) for (const target of chosen) {
+      // 2.5.8: önce açılmış kartın bölünmemiş kısmının durduğu borç o kartındır; bu kart yalnız ondan artanı alır. Kendi borcu silinen kartın parası böylece bağsız kalır, öbür karta sayılır.
+      for (const target of chosen) {
         if (!(rest > 0)) break;
-        consume(target, limitOf(target));
+        consume(target, target.left - (target.wholeHeld || 0));
       }
     }
     // S101 = A (+ karar (e) 11.11 03:15 "kısmen avansla kapanmış borçta kartın o kadarı ödenmiş sayılır"): tüketilemeyen kısım kartın taşıdığı borcun bağsız PARAYLA
@@ -1705,7 +1705,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     if (!(freed > 0)) return;
     const last = card.payments.filter(p => p.amount > 0).at(-1)?.line || card.payments.at(-1)?.line;
     if (!last) return;
-    const item = add({ key: `card-settle:${card.planId}`, kind: "payment", lineId: `plan-settle:${card.planId}`, line: { ...last, id: `plan-settle:${card.planId}`, label: "Taksit kartından artan ödeme" }, sign: -1, side: "r", due: false, role: { recvDue: false, recvPay: true, payDue: false, payPay: false }, amount: freed, date: last.date, vade: last.date, at: String(last.at || ""), rank: rank.get(last.id) ?? 0, cls: 2, born: last.date });
+    const item = add({ key: `card-settle:${card.planId}`, kind: "payment", recorded: String(last.at || ""), lineId: `plan-settle:${card.planId}`, line: { ...last, id: `plan-settle:${card.planId}`, label: "Taksit kartından artan ödeme" }, sign: -1, side: "r", due: false, role: { recvDue: false, recvPay: true, payDue: false, payPay: false }, amount: freed, date: last.date, vade: last.date, at: String(last.at || ""), rank: rank.get(last.id) ?? 0, cls: 2, born: last.date });
     schedule(item);
   };
   // Ç5-B tur 2b-2 — NET görünümde (G1) karşı yönlü kalemler (iş listesi D 10.11 13:20 / 18:28; kâhin KARARLAR Y5-1, Y6-1, Y6-9 okumalarıyla aynı):

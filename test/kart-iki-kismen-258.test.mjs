@@ -88,6 +88,16 @@ const H = {
   "ikinci kartından 500, 300'ü şüpheli": { mayis: null, adim: AB([karttan("10.11", 1, 500), supheli("11.11", 300)]), bekle: [null, null, 700, [600, 0, 600, [300]], [600, 500, 100, [0]]] },
   "ikinci kartından 600 (tamamı)": { mayis: 600, adim: AB([karttan("10.11", 1, 600)]), bekle: [300, 300, 600, [600, 0, 600, [300]], [600, 600, 0, [0]]] },
   "tek borç 1.200, iki kart kısmen, ikinci kartından 800 (Fazlasını Avans Yaz)": { mayis: 400, adim: [borc("01.11", 1200, "01.05"), elleKart("02.11", 600, [["01.12", 300]]), elleKart("04.11", 600, [["01.01", 300]]), karttanAvans("10.11", 1, 800)], bekle: [100, 100, 400, [600, 200, 400, [100]], [600, 800, 0, [0]]] },
+  // Kart seçmeden alınan paranın ardından (ya da ondan önce) bir kartın içinden, görünen Kalan'ını aşan para: artanı öbür kartın borcunu kapatır ve onun Alınan'ına yazılır.
+  "iki fatura, 600, sonra birinci kartından 600 (borç biter)": { mayis: 0, adim: ABf([tahsilat("10.11", 600), karttan("11.11", 0, 600)]), bekle: [0, 0, 0, [600, 600, 0, [0]], [600, 600, 0, [0]]] },
+  "iki fatura, birinci kartından 600, ertesi gün geriye tarihli 500": { mayis: 0, adim: ABf([karttan("11.11", 0, 600), elle("12.11", (p, o) => p.kayit(o.C, "in", 500, g("10.11")))]), bekle: [0, 0, 100, [600, 600, 0, [0]], [600, 500, 100, [0]]] },
+  "stoktan iade 200, 400, sonra birinci kartından 600 (borç biter)": { mayis: 0, adim: AB([stokIade("10.11", 200), tahsilat("11.11", 400), karttan("12.11", 0, 600)]), bekle: [0, 0, 0, [600, 600, 0, [0]], [400, 400, 0, [0]]] },
+  "kartlar 320 ve 760, iki stoktan iade, birinci kartından 280": { mayis: 0, adim: [borc("01.11", 320, "01.05"), elleKart("02.11", 320, [["01.12", 100]]), borc("03.11", 760, "01.06"), elleKart("04.11", 760, [["01.01", 140]]), stokIade("05.11", 240), tahsilat("06.11", 200), karttan("07.11", 0, 280), stokIade("08.11", 260)], bekle: [0, 0, 100, [320, 320, 0, [0]], [260, 160, 100, [0]]] },
+  // Kartından para alınmış borç silinince para öbür karta geçer; o kart ve taksiti kesilmez.
+  "ikinci kartından 400, ikinci borç silinir": { mayis: 200, adim: AB([karttan("10.11", 1, 400), borcSil("11.11", 1)]), bekle: [0, 0, 200, [600, 400, 200, [0]], [null, null, 0, null]] },
+  "ikinci kart TAM, ondan 400, ikinci borç silinir": { mayis: 200, adim: [...ayir([["01.12", 300]], TAM[1]), karttan("10.11", 1, 400), borcSil("11.11", 1)], bekle: [0, 0, 200, [600, 400, 200, [0]], [null, null, 0, null]] },
+  "ikinci kartından 600, ikinci borç silinir (borç biter)": { mayis: 0, adim: AB([karttan("10.11", 1, 600), borcSil("11.11", 1)]), bekle: [0, 0, 0, [600, 600, 0, [0]], [null, null, 0, null]] },
+  "ikinci kartından 400, ikinci borç silinir, geri yüklenir": { mayis: 600, adim: AB([karttan("10.11", 1, 400), borcSil("11.11", 1), borcGeri("12.11", 1)]), bekle: [300, 300, 800, [600, 0, 600, [300]], [600, 400, 200, [0]]] },
   "ikinci kartından Ocak'ta 500": { mayis: 600, adim: AB([karttan("10.01", 1, 500)]), bekle: [300, 300, 700, [600, 0, 600, [300]], [600, 500, 100, [0]]] },
   // İş 2 (2.5.7'de düzelmiş): iade silinir, düzeltilir, iptal edilir — bölünmemiş kısımdan kesilen pay taksit yazılmaz.
   "M1 stoktan iade 700, silinir": { mayis: 900, adim: BIR(stokIade("10.11", 700), stokSil("11.11")), bekle: [300, 300, 900, [900, 0, 900, [300]]] },
