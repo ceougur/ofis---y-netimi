@@ -58,13 +58,14 @@ async function yurut({ ay: [E, Y, S], kilit = "", devir = "" }) {
       const adaylar = await p.ok("adaylar", p.api.get(p.w(`invoices/${o.yeni.id}/offsets`)));
       const eski = o.eski[h.mahsup[0]];
       const aday = [...adaylar.invoices.map(row => ["invoice", row.id]), ...adaylar.entries.map(row => ["entry", row.id])].find(([, id]) => id.includes(eski.id));
-      o.mahsup = (await p.mahsup(o.yeni.id, aday[0], aday[1], h.mahsup[1], `${Y}-10`)).offsetId;
+      if (!aday) o.hata = "Mahsup Et'te karşı belge yok";
+      else await p.mahsup(o.yeni.id, aday[0], aday[1], h.mahsup[1], `${Y}-10`);
     });
     if (devir === "12") { s.gun(`${Y}-12`); await devret(side.api, company); }
     s.gun(`${Y}-15`);
     await herkes(async (o, h) => {
       if (h.tahsilat) await p.kayit(o.C, "in", h.tahsilat, `${Y}-15`);
-      if (h.kaldir) await p.ok("kaldır", p.api.del(p.w(`invoices/${o.yeni.id}/offsets/${(await p.ok("mahsuplar", p.api.get(p.w(`invoices/${o.yeni.id}/offsets`)))).offsets[0].id}`)));
+      if (h.kaldir && !o.hata) await p.ok("kaldır", p.api.del(p.w(`invoices/${o.yeni.id}/offsets/${(await p.ok("mahsuplar", p.api.get(p.w(`invoices/${o.yeni.id}/offsets`)))).offsets[0].id}`)));
     });
     s.gun(`${Y}-25`);
     const vade = (await p.ok("Vade Takip", p.api.get(p.w("overview/vade-takip?from=2025-01-01&to=2028-12-31")))).rows;
@@ -81,7 +82,8 @@ async function yurut({ ay: [E, Y, S], kilit = "", devir = "" }) {
       const satir = yas.rows.find(row => row[0] === o.ad);
       const hucre = ad => (satir ? hucreKurus(satir[sutun(ad)]) / 100 : 0);
       sonuc[no] = {
-        bakiye: totals.balance, gecikmis: totals.overdueDebt, liste: liste.find(row => row.id === o.C).overdueDebt,
+        hata: o.hata || "",
+        bakiye: totals.balance, gecikmis: totals.overdueDebt, liste: liste.find(row => row.id === o.C).overdue,
         vade: benim(vade).map(sade).sort(), etiket: benim(vade).filter(row => row.date === `${Y}-10`).map(row => [row.label, Boolean(row.avans)]),
         zil: benim(zilSatir).map(sade).sort(), nakit: benim([...nakit.overdue, ...nakit.rows]).map(sade).sort(),
         yas: { gecikmis: hucre("Toplam Gecikmiş"), gelmemis: hucre("Vadesi Gelmemiş"), otuz: hucre("1–30 Gün"), toplam: hucre("Toplam") },
@@ -101,6 +103,7 @@ describe("2.5.8 — Mahsup Et'in kilide sığmayan kısmı her ekranda aynı", (
     it(`${ad} — ${no}`, () => {
       const { sonuc, bugun, Y, S } = okuma[ad];
       const r = sonuc[no];
+      assert.equal(r.hata, "");
       const kilitli = Boolean(ayar.kilit || ayar.devir);
       const gecmis = (rows, yon) => topla(rows.filter(row => row[0] < bugun && row[1] === yon).map(row => row[2]));
       assert.deepEqual([r.bakiye, r.gecikmis, r.liste], [h.bakiye, h.gecikmis, h.gecikmis], "bakiye, kartın ve listenin gecikmişi");
