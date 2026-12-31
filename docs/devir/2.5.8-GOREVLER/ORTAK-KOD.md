@@ -5,6 +5,7 @@ Okunacaklar, sırayla: görev metniniz → görevinizde adı geçen plan bölüm
 
 ## Çalışma yeri
 - Kendi worktree'niz ve dalınız: `ajan-258-<ad>`; taban commit görev metninde. Her commit'ten sonra ve iş bitince YALNIZ `git push origin HEAD:refs/heads/claude/ajan-258-<ad>` (ağ hatasında artan beklemeyle 4 kez; zorla gönderme yok). Çalışma dalına, master'a, etiketlere gönderme yok.
+- Yarım iş uzun durmaz: anlamlı her adımda, en geç yarım saatte bir commit + gönder (yarımsa iletisi "ara:" ile başlar). Ana oturum ayrıca 10 dakikada bir ağacınızdaki commit edilmemiş işi `claude/ajan-258-<ad>-anlik` dalına yedekler; ağacınıza dokunmaz. Bu yüzden ağacınıza yalnız depoya girebilecek dosya yazın; ara çıktı kendi not klasörünüze.
 - `node_modules` ana depodan bağlanır (`ln -s /home/user/ofis---y-netimi/node_modules node_modules`); `npm ci` / `npm install` YOK, yeni paket YOK.
 - Not, betik ve ara çıktı kendi klasörünüzde: `/tmp/claude-0/s/464153500745/scratchpad/kod258/<ad>/`. Eski sürüm kopyası gerekiyorsa orada `git archive <etiket> client server bulut test tools package.json | tar -x`; iş bitince yalnız kendi tam yolunuzla silinir.
 - Commit yalnız kendi yollarınızla (`git add <yol>`). Commit iletisi Türkçe; sonunda iki satır, aynen: `Co-Authored-By: Claude <noreply@anthropic.com>` ve `Claude-Session: https://claude.ai/code/session_01EhegDvmPQ9hx2ibfitm6og`. Model adı koda, commit'e, rapora yazılmaz.

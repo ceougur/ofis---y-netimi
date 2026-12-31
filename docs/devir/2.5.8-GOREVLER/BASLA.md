@@ -24,6 +24,7 @@ Ajanın metni (aynen; `<…>` doldurulur):
 > Adınız `<ad>`. Göreviniz `docs/devir/2.5.8-GOREVLER/<dosya>`; önce aynı klasördeki `ORTAK-KOD.md` okunur ve bağlayıcıdır. Taban commit `<sha>`; dalınız `ajan-258-<ad>`, yedek dalınız `claude/ajan-258-<ad>`. "YANITLAR" bölümünde onayı yazılı olmayan parçaya dokunmayın. Her commit'ten sonra yedek dalınıza gönderin. Kendi arka plan işiniz sürerken rapor verip bitirmeyin. Son iletiniz en çok 15 satır: sonuç, sayılar, son commit, açık kalan.
 
 Başlattıktan sonra ajanların kaydından model ve efor bir kez okunur.
+ANLIK YEDEK hemen başlatılır (arka planda, 2 saat sınırıyla; bitince ajan çalışıyorsa yeniden): `bash docs/devir/2.5.2-DEVAM/ortam/anlik-yedek.sh 10 11 ajan-258-`. Çıktısında "GÖNDERİLEMEDİ" varsa bakılır.
 
 ## 2b. Teklif ajanları (aynı anda, 10.00)
 | Ad | Görev metni | Şart |

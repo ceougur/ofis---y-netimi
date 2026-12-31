@@ -341,7 +341,7 @@ Liste bir yasaktır, öneri değil. Olaylar, kaynaklar ve tam metinler `docs/GEC
   KOPMA KURTARMA (kullanıcı 05.12.2026; kapsayıcı diskiyle birlikte değişebilir): (1) kopmadan sonra ilk iş `bash docs/devir/2.5.2-DEVAM/ortam/ortam-kur.sh` (geçmiş, dallar, etiketler,
   paketler, tarayıcı, yük sarıcısı, kilitler → /root/destek-ortam); 100 binlik ölçüm verisi `docs/devir/2.5.2-DEVAM/ortam/veri-100k.sh`; (2) her yeni sınama etiketi AYNI ANDA
   `docs/devir/2.5.2-DEVAM/ortam/etiket-defteri.txt`'e yazılıp gönderilir; (3) ana oturumun ölçüm / yürüyüş / koşu betiği KOŞMADAN ÖNCE ana yedek dalına gönderilir (kabul betiklerinin
-  son hâli docs/devir/sonraki-surum/not-defteri/ana-kabul-betik/); (4) imza anahtarı yalnız paket anında yüklenir. Agent aracından ÖNCE `cd /home/user/ofis---y-netimi`. Silme yalnız TAM
+  son hâli docs/devir/sonraki-surum/not-defteri/ana-kabul-betik/); (4) imza anahtarı yalnız paket anında yüklenir; (5) ajanlar çalışırken `bash docs/devir/2.5.2-DEVAM/ortam/anlik-yedek.sh 10 11 ajan-<sürüm>-` arka planda sürer, bitince yeniden başlatılır (kullanıcı 31.12.2026: "sürüm yapılırken iş kaybı yaşamayalım"). Agent aracından ÖNCE `cd /home/user/ofis---y-netimi`. Silme yalnız TAM
   yolla. Uzun satırlı belgelerde düzenli ifadeli grep TAKILABİLİR — python ile satır satır okunur.
   KİLİTLER VE ORTAM (ders 50, 52): ölçüm `flock -x /root/destek-ortam/olcum.lock`; yük koşuları `bash /root/destek-ortam/yuk-kilit.sh <komut>`; tam npm test
   `flock -n /root/destek-ortam/tam-npm-test.lock` — kilit doluyken süreli arka plan işi BEKLEMEZ. Tarayıcı PLAYWRIGHT_BROWSERS_PATH=/root/destek-ortam/pw-1194 (`playwright install`
