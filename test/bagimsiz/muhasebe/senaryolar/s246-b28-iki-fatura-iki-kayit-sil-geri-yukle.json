@@ -1,0 +1,768 @@
+{
+ "aciklama": "Bakım 28 örnek 4 – 6: iki faturada bağlı ödeme, aynı gün iki şüpheli kayıt, ödeme ve şüpheli kayıt silinip geri yüklenince ikiz, ertesi ay Değersiz sınırı.",
+ "ad": "s246-b28-iki-fatura-iki-kayit-sil-geri-yukle",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "a1/gecikmis": 0,
+   "a1/supheli": 40000,
+   "a2/gecikmis": 0,
+   "a2/supheli": 62000,
+   "a3/gecikmis": 0,
+   "a3/supheli": 90000,
+   "afa": [
+    {
+     "fatura": "F2",
+     "kalan": 22000,
+     "tarih": "2026-04-01",
+     "vade": "2026-04-10"
+    },
+    {
+     "fatura": "F3",
+     "kalan": 40000,
+     "tarih": "2026-04-01",
+     "vade": "2026-04-20"
+    }
+   ],
+   "afb": [
+    {
+     "fatura": "F2",
+     "kalan": 22000,
+     "tarih": "2026-04-01",
+     "vade": "2026-04-10"
+    },
+    {
+     "fatura": "F3",
+     "kalan": 50000,
+     "tarih": "2026-04-01",
+     "vade": "2026-04-20"
+    }
+   ],
+   "afc": [
+    {
+     "fatura": "F2",
+     "kalan": 22000,
+     "tarih": "2026-04-01",
+     "vade": "2026-04-10"
+    },
+    {
+     "fatura": "F3",
+     "kalan": 40000,
+     "tarih": "2026-04-01",
+     "vade": "2026-04-20"
+    }
+   ],
+   "afd": [
+    {
+     "fatura": "F2",
+     "kalan": 22000,
+     "tarih": "2026-04-01",
+     "vade": "2026-04-10"
+    },
+    {
+     "fatura": "F3",
+     "kalan": 40000,
+     "tarih": "2026-04-01",
+     "vade": "2026-04-20"
+    }
+   ],
+   "afe": [
+    {
+     "fatura": "F2",
+     "kalan": 22000,
+     "tarih": "2026-04-01",
+     "vade": "2026-04-10"
+    },
+    {
+     "fatura": "F3",
+     "kalan": 40000,
+     "tarih": "2026-04-01",
+     "vade": "2026-04-20"
+    }
+   ],
+   "aff": [
+    {
+     "fatura": "F2",
+     "kalan": 22000,
+     "tarih": "2026-04-01",
+     "vade": "2026-04-10"
+    },
+    {
+     "fatura": "F3",
+     "kalan": 50000,
+     "tarih": "2026-04-01",
+     "vade": "2026-04-20"
+    }
+   ],
+   "afh": [
+    {
+     "fatura": "F2",
+     "kalan": 22000,
+     "tarih": "2026-04-01",
+     "vade": "2026-04-10"
+    },
+    {
+     "fatura": "F3",
+     "kalan": 40000,
+     "tarih": "2026-04-01",
+     "vade": "2026-04-20"
+    }
+   ],
+   "afi": [
+    {
+     "fatura": "F2",
+     "kalan": 22000,
+     "tarih": "2026-04-01",
+     "vade": "2026-04-10"
+    },
+    {
+     "fatura": "F3",
+     "kalan": 40000,
+     "tarih": "2026-04-01",
+     "vade": "2026-04-20"
+    }
+   ],
+   "afj": [
+    {
+     "fatura": "F2",
+     "kalan": 22000,
+     "tarih": "2026-04-01",
+     "vade": "2026-04-10"
+    },
+    {
+     "fatura": "F3",
+     "kalan": 50000,
+     "tarih": "2026-04-01",
+     "vade": "2026-04-20"
+    }
+   ],
+   "afk": [
+    {
+     "fatura": "F2",
+     "kalan": 22000,
+     "tarih": "2026-04-01",
+     "vade": "2026-04-10"
+    },
+    {
+     "fatura": "F3",
+     "kalan": 40000,
+     "tarih": "2026-04-01",
+     "vade": "2026-04-20"
+    }
+   ],
+   "b1/gecikmis": 10000,
+   "b1/supheli": 40000,
+   "b2/gecikmis": 10000,
+   "b2/supheli": 62000,
+   "c1/gecikmis": 0,
+   "c1/supheli": 40000,
+   "c2/gecikmis": 0,
+   "c2/supheli": 62000,
+   "d1/gecikmis": 40000,
+   "d1/supheli": 0,
+   "d2/gecikmis": 62000,
+   "d2/supheli": 0,
+   "e1/gecikmis": 0,
+   "e1/supheli": 40000,
+   "e2/gecikmis": 0,
+   "e2/supheli": 62000,
+   "f1/gecikmis": 50000,
+   "f1/supheli": 0,
+   "f2/gecikmis": 72000,
+   "f2/supheli": 0,
+   "h1/gecikmis": 40000,
+   "h1/supheli": 0,
+   "h2/gecikmis": 62000,
+   "h2/supheli": 0,
+   "i1/gecikmis": 0,
+   "i1/supheli": 40000,
+   "i2/gecikmis": 0,
+   "i2/supheli": 62000,
+   "j1/gecikmis": 10000,
+   "j1/supheli": 40000,
+   "j2/gecikmis": 10000,
+   "j2/supheli": 62000,
+   "k1/gecikmis": 0,
+   "k1/supheli": 40000,
+   "k2/gecikmis": 0,
+   "k2/supheli": 62000,
+   "mz/satirlar/100/bakiye": 28000,
+   "mz/satirlar/120|C1/bakiye": 0,
+   "mz/satirlar/120|C2/bakiye": 0,
+   "mz/satirlar/120|C3/bakiye": 0,
+   "mz/satirlar/128|C1/bakiye": 40000,
+   "mz/satirlar/128|C2/bakiye": 0,
+   "mz/satirlar/128|C3/bakiye": 90000,
+   "mz/satirlar/659/bakiye": 62000,
+   "redler": [
+    "SUPHELI_FAZLA",
+    "DEGERSIZ_FAZLA",
+    "DEGERSIZ_FAZLA",
+    "DEGERSIZ_FAZLA",
+    "DEGERSIZ_FAZLA"
+   ],
+   "z2/gecikmis": 0,
+   "z2/supheli": 0
+  }
+ },
+ "kapsam": [
+  "S-258-59",
+  "K3",
+  "J-01",
+  "S14",
+  "S25",
+  "İ28-1",
+  "İ28-3",
+  "İ28-5",
+  "İ28-8",
+  "J-05",
+  "S213",
+  "örnek 4",
+  "örnek 5",
+  "örnek 6"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "K": 0,
+   "M": 50000,
+   "cari": "C1",
+   "id": "F1",
+   "tarih": "2026-04-01",
+   "tur": "satis_faturasi",
+   "vade": "2026-04-20"
+  },
+  {
+   "K": 0,
+   "M": 30000,
+   "cari": "C2",
+   "id": "F2",
+   "tarih": "2026-04-01",
+   "tur": "satis_faturasi",
+   "vade": "2026-04-10"
+  },
+  {
+   "K": 0,
+   "M": 50000,
+   "cari": "C2",
+   "id": "F3",
+   "tarih": "2026-04-01",
+   "tur": "satis_faturasi",
+   "vade": "2026-04-20"
+  },
+  {
+   "K": 0,
+   "M": 100000,
+   "cari": "C3",
+   "id": "F4",
+   "tarih": "2026-04-01",
+   "tur": "satis_faturasi",
+   "vade": "2026-04-20"
+  },
+  {
+   "cari": "C1",
+   "fatura": "F1",
+   "id": "P1",
+   "tarih": "2026-05-05",
+   "tur": "tahsilat",
+   "tutar": 10000,
+   "yol": "nakit"
+  },
+  {
+   "cari": "C1",
+   "id": "S1",
+   "tarih": "2026-05-05",
+   "tur": "supheliye_al",
+   "tutar": 40000
+  },
+  {
+   "cari": "C2",
+   "fatura": "F3",
+   "id": "P2",
+   "tarih": "2026-05-05",
+   "tur": "tahsilat",
+   "tutar": 10000,
+   "yol": "nakit"
+  },
+  {
+   "cari": "C2",
+   "id": "S2",
+   "tarih": "2026-05-05",
+   "tur": "supheliye_al",
+   "tutar": 70000
+  },
+  {
+   "cari": "C2",
+   "id": "N2",
+   "tarih": "2026-05-05",
+   "tur": "tahsilat",
+   "tutar": 8000,
+   "yol": "nakit"
+  },
+  {
+   "cari": "C3",
+   "id": "S3",
+   "tarih": "2026-05-05",
+   "tur": "supheliye_al",
+   "tutar": 20000
+  },
+  {
+   "cari": "C3",
+   "fatura": "F4",
+   "id": "P3",
+   "pos": "POS1",
+   "tarih": "2026-05-05",
+   "tur": "tahsilat",
+   "tutar": 10000,
+   "valor": "2026-05-06",
+   "yol": "pos"
+  },
+  {
+   "cari": "C3",
+   "id": "SX",
+   "tarih": "2026-05-05",
+   "tur": "supheliye_al",
+   "tutar": 80001
+  },
+  {
+   "cari": "C3",
+   "id": "S4",
+   "tarih": "2026-05-05",
+   "tur": "supheliye_al",
+   "tutar": 80000
+  },
+  {
+   "ad": "a1",
+   "cari": "C1",
+   "rapor": "gecikmis",
+   "tarih": "2026-05-06",
+   "tur": "rapor"
+  },
+  {
+   "ad": "a2",
+   "cari": "C2",
+   "rapor": "gecikmis",
+   "tarih": "2026-05-06",
+   "tur": "rapor"
+  },
+  {
+   "ad": "afa",
+   "cari": "C2",
+   "rapor": "acik_faturalar",
+   "tarih": "2026-05-06",
+   "tur": "rapor"
+  },
+  {
+   "ad": "a3",
+   "cari": "C3",
+   "rapor": "gecikmis",
+   "tarih": "2026-05-06",
+   "tur": "rapor"
+  },
+  {
+   "cari": "C3",
+   "kayit": "S3",
+   "tarih": "2026-05-05",
+   "tur": "degersiz_yaz",
+   "tutar": 10001
+  },
+  {
+   "cari": "C3",
+   "kayit": "S4",
+   "tarih": "2026-05-05",
+   "tur": "degersiz_yaz",
+   "tutar": 80001
+  },
+  {
+   "kaynak": "P1",
+   "tur": "sil"
+  },
+  {
+   "kaynak": "P2",
+   "tur": "sil"
+  },
+  {
+   "ad": "b1",
+   "cari": "C1",
+   "rapor": "gecikmis",
+   "tarih": "2026-05-06",
+   "tur": "rapor"
+  },
+  {
+   "ad": "b2",
+   "cari": "C2",
+   "rapor": "gecikmis",
+   "tarih": "2026-05-06",
+   "tur": "rapor"
+  },
+  {
+   "ad": "afb",
+   "cari": "C2",
+   "rapor": "acik_faturalar",
+   "tarih": "2026-05-06",
+   "tur": "rapor"
+  },
+  {
+   "kaynak": "P1",
+   "tur": "geri_yukle"
+  },
+  {
+   "kaynak": "P2",
+   "tur": "geri_yukle"
+  },
+  {
+   "ad": "c1",
+   "cari": "C1",
+   "rapor": "gecikmis",
+   "tarih": "2026-05-06",
+   "tur": "rapor"
+  },
+  {
+   "ad": "c2",
+   "cari": "C2",
+   "rapor": "gecikmis",
+   "tarih": "2026-05-06",
+   "tur": "rapor"
+  },
+  {
+   "ad": "afc",
+   "cari": "C2",
+   "rapor": "acik_faturalar",
+   "tarih": "2026-05-06",
+   "tur": "rapor"
+  },
+  {
+   "kaynak": "S1",
+   "tur": "sil"
+  },
+  {
+   "kaynak": "S2",
+   "tur": "sil"
+  },
+  {
+   "ad": "d1",
+   "cari": "C1",
+   "rapor": "gecikmis",
+   "tarih": "2026-05-06",
+   "tur": "rapor"
+  },
+  {
+   "ad": "d2",
+   "cari": "C2",
+   "rapor": "gecikmis",
+   "tarih": "2026-05-06",
+   "tur": "rapor"
+  },
+  {
+   "ad": "afd",
+   "cari": "C2",
+   "rapor": "acik_faturalar",
+   "tarih": "2026-05-06",
+   "tur": "rapor"
+  },
+  {
+   "kaynak": "S1",
+   "tur": "geri_yukle"
+  },
+  {
+   "kaynak": "S2",
+   "tur": "geri_yukle"
+  },
+  {
+   "ad": "e1",
+   "cari": "C1",
+   "rapor": "gecikmis",
+   "tarih": "2026-05-06",
+   "tur": "rapor"
+  },
+  {
+   "ad": "e2",
+   "cari": "C2",
+   "rapor": "gecikmis",
+   "tarih": "2026-05-06",
+   "tur": "rapor"
+  },
+  {
+   "ad": "afe",
+   "cari": "C2",
+   "rapor": "acik_faturalar",
+   "tarih": "2026-05-06",
+   "tur": "rapor"
+  },
+  {
+   "kaynak": "P1",
+   "tur": "sil"
+  },
+  {
+   "kaynak": "S1",
+   "tur": "sil"
+  },
+  {
+   "kaynak": "P2",
+   "tur": "sil"
+  },
+  {
+   "kaynak": "S2",
+   "tur": "sil"
+  },
+  {
+   "ad": "f1",
+   "cari": "C1",
+   "rapor": "gecikmis",
+   "tarih": "2026-05-06",
+   "tur": "rapor"
+  },
+  {
+   "ad": "f2",
+   "cari": "C2",
+   "rapor": "gecikmis",
+   "tarih": "2026-05-06",
+   "tur": "rapor"
+  },
+  {
+   "ad": "aff",
+   "cari": "C2",
+   "rapor": "acik_faturalar",
+   "tarih": "2026-05-06",
+   "tur": "rapor"
+  },
+  {
+   "kaynak": "P1",
+   "tur": "geri_yukle"
+  },
+  {
+   "kaynak": "P2",
+   "tur": "geri_yukle"
+  },
+  {
+   "ad": "h1",
+   "cari": "C1",
+   "rapor": "gecikmis",
+   "tarih": "2026-05-06",
+   "tur": "rapor"
+  },
+  {
+   "ad": "h2",
+   "cari": "C2",
+   "rapor": "gecikmis",
+   "tarih": "2026-05-06",
+   "tur": "rapor"
+  },
+  {
+   "ad": "afh",
+   "cari": "C2",
+   "rapor": "acik_faturalar",
+   "tarih": "2026-05-06",
+   "tur": "rapor"
+  },
+  {
+   "kaynak": "S1",
+   "tur": "geri_yukle"
+  },
+  {
+   "kaynak": "S2",
+   "tur": "geri_yukle"
+  },
+  {
+   "ad": "i1",
+   "cari": "C1",
+   "rapor": "gecikmis",
+   "tarih": "2026-05-06",
+   "tur": "rapor"
+  },
+  {
+   "ad": "i2",
+   "cari": "C2",
+   "rapor": "gecikmis",
+   "tarih": "2026-05-06",
+   "tur": "rapor"
+  },
+  {
+   "ad": "afi",
+   "cari": "C2",
+   "rapor": "acik_faturalar",
+   "tarih": "2026-05-06",
+   "tur": "rapor"
+  },
+  {
+   "kaynak": "S1",
+   "tur": "sil"
+  },
+  {
+   "kaynak": "P1",
+   "tur": "sil"
+  },
+  {
+   "kaynak": "S2",
+   "tur": "sil"
+  },
+  {
+   "kaynak": "P2",
+   "tur": "sil"
+  },
+  {
+   "kaynak": "S1",
+   "tur": "geri_yukle"
+  },
+  {
+   "kaynak": "S2",
+   "tur": "geri_yukle"
+  },
+  {
+   "ad": "j1",
+   "cari": "C1",
+   "rapor": "gecikmis",
+   "tarih": "2026-05-06",
+   "tur": "rapor"
+  },
+  {
+   "ad": "j2",
+   "cari": "C2",
+   "rapor": "gecikmis",
+   "tarih": "2026-05-06",
+   "tur": "rapor"
+  },
+  {
+   "ad": "afj",
+   "cari": "C2",
+   "rapor": "acik_faturalar",
+   "tarih": "2026-05-06",
+   "tur": "rapor"
+  },
+  {
+   "kaynak": "P1",
+   "tur": "geri_yukle"
+  },
+  {
+   "kaynak": "P2",
+   "tur": "geri_yukle"
+  },
+  {
+   "ad": "k1",
+   "cari": "C1",
+   "rapor": "gecikmis",
+   "tarih": "2026-05-06",
+   "tur": "rapor"
+  },
+  {
+   "ad": "k2",
+   "cari": "C2",
+   "rapor": "gecikmis",
+   "tarih": "2026-05-06",
+   "tur": "rapor"
+  },
+  {
+   "ad": "afk",
+   "cari": "C2",
+   "rapor": "acik_faturalar",
+   "tarih": "2026-05-06",
+   "tur": "rapor"
+  },
+  {
+   "cari": "C2",
+   "kayit": "S2",
+   "tarih": "2026-06-03",
+   "tur": "degersiz_yaz",
+   "tutar": 62001
+  },
+  {
+   "cari": "C2",
+   "id": "D2",
+   "kayit": "S2",
+   "tarih": "2026-06-03",
+   "tur": "degersiz_yaz",
+   "tutar": 62000
+  },
+  {
+   "cari": "C1",
+   "kayit": "S1",
+   "tarih": "2026-06-03",
+   "tur": "degersiz_yaz",
+   "tutar": 40001
+  },
+  {
+   "ad": "z2",
+   "cari": "C2",
+   "rapor": "gecikmis",
+   "tarih": "2026-06-04",
+   "tur": "rapor"
+  },
+  {
+   "ad": "mz",
+   "bas": "2026-01-01",
+   "rapor": "mizan",
+   "son": "2026-06-30",
+   "tur": "rapor"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

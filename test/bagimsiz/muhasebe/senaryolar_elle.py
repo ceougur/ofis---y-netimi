@@ -7846,8 +7846,8 @@ S("s248-b28-odeme-tutari-duzeltilir", _K28 + ["S-258-11", "İ28-7", "G-7"], [
 _KE28 = ["S-258-60", "S-258-13", "M12", "İ28-9"]
 
 
-def _tam28(t):
-    return {"Borç Toplamı": t, "Alacak Toplamı": t, "acik_kalemler": 0, "satirlar": _bt27(t, t)}
+def _tam28(t, gun="2027-01-01"):
+    return {"Borç Toplamı": t, "Alacak Toplamı": t, "acik_kalemler": 0, "satirlar": [dict(x, tarih=gun) for x in _bt27(t, t)]}
 
 
 S("s249-b28-devir-ekstresi-tamami-suphelide", _KE28 + ["örnek 1", "örnek 2", "örnek 3"], [
@@ -7867,7 +7867,7 @@ S("s249-b28-devir-ekstresi-tamami-suphelide", _KE28 + ["örnek 1", "örnek 2", "
     "mz/satirlar/128|C3/bakiye": 55000,
     "devir/acilis/ekstre_cariler": ["C1", "C2", "C3"], "devir/acilis/cariler": {"C2": {"bakiye": 10000, "acilis": 0}},
     # ikinci devir: C1'de 2027'de hareket yok → satır yok; C3 80000 açılış − 25000 → 25000 / 25000, açık şüpheli 55000
-    "devir2/acilis/ekstre_cariler": ["C2", "C3"], "devir2/acilis/ekstre/C3": _tam28(25000), "devir2/acilis/supheli/C3/tutar": 55000, "devir2/acilis/supheli/C1/tutar": 80000, "redler": [],
+    "devir2/acilis/ekstre_cariler": ["C2", "C3"], "devir2/acilis/ekstre/C3": _tam28(25000, "2028-01-01"), "devir2/acilis/supheli/C3/tutar": 55000, "devir2/acilis/supheli/C1/tutar": 80000, "redler": [],
 }}, aciklama="Bakım 28: borcunun tamamı şüphelide olan caride de devir ekstresinin iki toplam satırı yazılır (1.000 / 200; 1.500 / 700); ikinci devirde yılın kapanan tutarı.")
 # Ders 59: satırı yalnız 120 bakiyesi varken yazan kod C1 ve C3'ü listeden düşürür; Al'ı sayan kod C1'de 100000 / 100000; Değersiz'i saymayan kod C3'te 30000 / 30000 verir;
 # hareketsiz carisinde boş satır yazan kod devir2'de C1'i listeler.

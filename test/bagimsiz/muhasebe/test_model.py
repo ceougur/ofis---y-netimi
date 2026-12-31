@@ -2805,9 +2805,10 @@ class BakimB27(unittest.TestCase):
         # taksit kartı, çek, senet, Kredi Kartına İade, faturaya bağlı çek, Alacak Yaz (faturaya bağlı havale bakım 28'de çıktı — S-258-59 = A): aynı gün önce yazılsa da şüpheliden düşer → 100 / 300
         F = o("satis_faturasi", "2026-04-01", id="F", cari="C1", M=50000, K=0)
         kart = o("taksit_karti", "2026-04-02", id="TK", cari="C1", kaynak="mevcut_borc", toplam=50000, taksitler=[{"vade": "2026-04-20", "tutar": 50000}])
+        FK = [dict(F, M=40000), o("odeme", "2026-04-02", cari="C1", yol="kart", kart="KK1", tutar=10000)]     # Kredi Kartına İade ancak kartla ödeme varsa; borç yine 50000
         T = {"cari": "C1", "tutar": 10000}
         for bas, od in (([self.B, kart], o("tahsilat", "2026-05-05", yol="nakit", taksit_karti="TK", **T)), ([self.B], o("tahsilat", "2026-05-05", yol="cek", evrak="CK", **T)),
-                        ([self.B], o("tahsilat", "2026-05-05", yol="senet", evrak="SN", **T)), ([F], o("tahsilat", "2026-05-05", yol="cek", evrak="CK", fatura="F", **T)), ([F], o("tahsilat", "2026-05-05", yol="kart", kart="KK1", fatura="F", **T)),
+                        ([self.B], o("tahsilat", "2026-05-05", yol="senet", evrak="SN", **T)), ([F], o("tahsilat", "2026-05-05", yol="cek", evrak="CK", fatura="F", **T)), (FK, o("tahsilat", "2026-05-05", yol="kart", kart="KK1", fatura="F", **T)),
                         ([self.B], o("alacak_yaz", "2026-05-05", aciklama="İndirim", **T))):
             self.assertEqual(self.sayi(bas + [od, self.AL]), (10000, 30000, 10000, 30000), od)
 
@@ -2886,6 +2887,14 @@ class BakimB28(unittest.TestCase):
         r = [E._b27("B0", "C1", 30000, "2026-03-01"), E._al27("S0", "C1", 30000, "2026-04-01"), E._b27("B", "C1", 50000, "2026-05-01"), E._nk27("P", "2026-05-05", "C1", 40000), self.AL,
              E._nk27("P2", "2026-05-05", "C1", 6000)]
         self.assertEqual(self.sayi(r), (0, 34000, 0, 34000))
+
+    def test_artan_hangi_faturayi_kapatir(self):
+        # geçen ayın şüphelisi 300 (B0). FA 300 (vade 10.04), FB 500 (vade 30.06). 05.05: bağsız 400 (300'ü B0'dan, artan 100 vadesi ilk gelen FA'dan → FA 200), Al 400 = FA 200 + FB 200.
+        # Açık Faturalar (şüpheli kısım dahil): FA 200, FB 500; 06.05 gecikmiş 0 (normal FB 300, vadesi gelmedi), şüpheli 400. Al'ı önce işleyen kod FA 300, FB 400 verir
+        r = self.kos([E._b27("B0", "C1", 30000, "2026-03-01"), E._al27("S0", "C1", 30000, "2026-03-15"), dict(self.F, id="FA", M=30000, vade="2026-04-10"),
+                      dict(self.F, id="FB", vade="2026-06-30"), E._nk27("P", "2026-05-05", "C1", 40000), self.AL, E.R("af", "acik_faturalar", cari="C1", tarih="2026-05-06")] + self.Z)
+        self.assertEqual(self.sayi(None, r), (30000, 40000, 0, 40000))
+        self.assertEqual({x["fatura"]: x["kalan"] for x in r["raporlar"]["af"]}, {"FA": 20000, "FB": 50000})
 
 
 class Dosyalar(unittest.TestCase):

@@ -1,0 +1,550 @@
+{
+ "ad": "s246-b28-iki-fatura-iki-kayit-sil-geri-yukle",
+ "dallar": {
+  "A": {
+   "acilis_olabilir": [],
+   "degismezler": {
+    "canli": {
+     "aktif_pasif": [],
+     "buyuk_defter_mizan": [],
+     "gt_bilanco_kar": [],
+     "kasa_acilis_ilk": [],
+     "kdv_mahsup": [],
+     "madde_dengesi": [],
+     "mizan_dengesi": [],
+     "modul_defter": [],
+     "s127_tek_yazim": [],
+     "tahmini_aylik_toplam": [],
+     "tyk": []
+    }
+   },
+   "devirler": [],
+   "raporlar": {
+    "a1": {
+     "cari": "C1",
+     "detay": [],
+     "gecikmis": 0,
+     "supheli": 40000,
+     "tarih": "2026-05-06"
+    },
+    "a2": {
+     "cari": "C2",
+     "detay": [],
+     "gecikmis": 0,
+     "supheli": 62000,
+     "tarih": "2026-05-06"
+    },
+    "a3": {
+     "cari": "C3",
+     "detay": [],
+     "gecikmis": 0,
+     "supheli": 90000,
+     "tarih": "2026-05-06"
+    },
+    "afa": [
+     {
+      "fatura": "F2",
+      "kalan": 22000,
+      "tarih": "2026-04-01",
+      "vade": "2026-04-10"
+     },
+     {
+      "fatura": "F3",
+      "kalan": 40000,
+      "tarih": "2026-04-01",
+      "vade": "2026-04-20"
+     }
+    ],
+    "afb": [
+     {
+      "fatura": "F2",
+      "kalan": 22000,
+      "tarih": "2026-04-01",
+      "vade": "2026-04-10"
+     },
+     {
+      "fatura": "F3",
+      "kalan": 50000,
+      "tarih": "2026-04-01",
+      "vade": "2026-04-20"
+     }
+    ],
+    "afc": [
+     {
+      "fatura": "F2",
+      "kalan": 22000,
+      "tarih": "2026-04-01",
+      "vade": "2026-04-10"
+     },
+     {
+      "fatura": "F3",
+      "kalan": 40000,
+      "tarih": "2026-04-01",
+      "vade": "2026-04-20"
+     }
+    ],
+    "afd": [
+     {
+      "fatura": "F2",
+      "kalan": 22000,
+      "tarih": "2026-04-01",
+      "vade": "2026-04-10"
+     },
+     {
+      "fatura": "F3",
+      "kalan": 40000,
+      "tarih": "2026-04-01",
+      "vade": "2026-04-20"
+     }
+    ],
+    "afe": [
+     {
+      "fatura": "F2",
+      "kalan": 22000,
+      "tarih": "2026-04-01",
+      "vade": "2026-04-10"
+     },
+     {
+      "fatura": "F3",
+      "kalan": 40000,
+      "tarih": "2026-04-01",
+      "vade": "2026-04-20"
+     }
+    ],
+    "aff": [
+     {
+      "fatura": "F2",
+      "kalan": 22000,
+      "tarih": "2026-04-01",
+      "vade": "2026-04-10"
+     },
+     {
+      "fatura": "F3",
+      "kalan": 50000,
+      "tarih": "2026-04-01",
+      "vade": "2026-04-20"
+     }
+    ],
+    "afh": [
+     {
+      "fatura": "F2",
+      "kalan": 22000,
+      "tarih": "2026-04-01",
+      "vade": "2026-04-10"
+     },
+     {
+      "fatura": "F3",
+      "kalan": 40000,
+      "tarih": "2026-04-01",
+      "vade": "2026-04-20"
+     }
+    ],
+    "afi": [
+     {
+      "fatura": "F2",
+      "kalan": 22000,
+      "tarih": "2026-04-01",
+      "vade": "2026-04-10"
+     },
+     {
+      "fatura": "F3",
+      "kalan": 40000,
+      "tarih": "2026-04-01",
+      "vade": "2026-04-20"
+     }
+    ],
+    "afj": [
+     {
+      "fatura": "F2",
+      "kalan": 22000,
+      "tarih": "2026-04-01",
+      "vade": "2026-04-10"
+     },
+     {
+      "fatura": "F3",
+      "kalan": 50000,
+      "tarih": "2026-04-01",
+      "vade": "2026-04-20"
+     }
+    ],
+    "afk": [
+     {
+      "fatura": "F2",
+      "kalan": 22000,
+      "tarih": "2026-04-01",
+      "vade": "2026-04-10"
+     },
+     {
+      "fatura": "F3",
+      "kalan": 40000,
+      "tarih": "2026-04-01",
+      "vade": "2026-04-20"
+     }
+    ],
+    "b1": {
+     "cari": "C1",
+     "detay": [
+      {
+       "kalan": 10000,
+       "kalem": "fatura:F1",
+       "vade": "2026-04-20"
+      }
+     ],
+     "gecikmis": 10000,
+     "supheli": 40000,
+     "tarih": "2026-05-06"
+    },
+    "b2": {
+     "cari": "C2",
+     "detay": [
+      {
+       "kalan": 10000,
+       "kalem": "fatura:F3",
+       "vade": "2026-04-20"
+      }
+     ],
+     "gecikmis": 10000,
+     "supheli": 62000,
+     "tarih": "2026-05-06"
+    },
+    "c1": {
+     "cari": "C1",
+     "detay": [],
+     "gecikmis": 0,
+     "supheli": 40000,
+     "tarih": "2026-05-06"
+    },
+    "c2": {
+     "cari": "C2",
+     "detay": [],
+     "gecikmis": 0,
+     "supheli": 62000,
+     "tarih": "2026-05-06"
+    },
+    "d1": {
+     "cari": "C1",
+     "detay": [
+      {
+       "kalan": 40000,
+       "kalem": "fatura:F1",
+       "vade": "2026-04-20"
+      }
+     ],
+     "gecikmis": 40000,
+     "supheli": 0,
+     "tarih": "2026-05-06"
+    },
+    "d2": {
+     "cari": "C2",
+     "detay": [
+      {
+       "kalan": 22000,
+       "kalem": "fatura:F2",
+       "vade": "2026-04-10"
+      },
+      {
+       "kalan": 40000,
+       "kalem": "fatura:F3",
+       "vade": "2026-04-20"
+      }
+     ],
+     "gecikmis": 62000,
+     "supheli": 0,
+     "tarih": "2026-05-06"
+    },
+    "e1": {
+     "cari": "C1",
+     "detay": [],
+     "gecikmis": 0,
+     "supheli": 40000,
+     "tarih": "2026-05-06"
+    },
+    "e2": {
+     "cari": "C2",
+     "detay": [],
+     "gecikmis": 0,
+     "supheli": 62000,
+     "tarih": "2026-05-06"
+    },
+    "f1": {
+     "cari": "C1",
+     "detay": [
+      {
+       "kalan": 50000,
+       "kalem": "fatura:F1",
+       "vade": "2026-04-20"
+      }
+     ],
+     "gecikmis": 50000,
+     "supheli": 0,
+     "tarih": "2026-05-06"
+    },
+    "f2": {
+     "cari": "C2",
+     "detay": [
+      {
+       "kalan": 22000,
+       "kalem": "fatura:F2",
+       "vade": "2026-04-10"
+      },
+      {
+       "kalan": 50000,
+       "kalem": "fatura:F3",
+       "vade": "2026-04-20"
+      }
+     ],
+     "gecikmis": 72000,
+     "supheli": 0,
+     "tarih": "2026-05-06"
+    },
+    "h1": {
+     "cari": "C1",
+     "detay": [
+      {
+       "kalan": 40000,
+       "kalem": "fatura:F1",
+       "vade": "2026-04-20"
+      }
+     ],
+     "gecikmis": 40000,
+     "supheli": 0,
+     "tarih": "2026-05-06"
+    },
+    "h2": {
+     "cari": "C2",
+     "detay": [
+      {
+       "kalan": 22000,
+       "kalem": "fatura:F2",
+       "vade": "2026-04-10"
+      },
+      {
+       "kalan": 40000,
+       "kalem": "fatura:F3",
+       "vade": "2026-04-20"
+      }
+     ],
+     "gecikmis": 62000,
+     "supheli": 0,
+     "tarih": "2026-05-06"
+    },
+    "i1": {
+     "cari": "C1",
+     "detay": [],
+     "gecikmis": 0,
+     "supheli": 40000,
+     "tarih": "2026-05-06"
+    },
+    "i2": {
+     "cari": "C2",
+     "detay": [],
+     "gecikmis": 0,
+     "supheli": 62000,
+     "tarih": "2026-05-06"
+    },
+    "j1": {
+     "cari": "C1",
+     "detay": [
+      {
+       "kalan": 10000,
+       "kalem": "fatura:F1",
+       "vade": "2026-04-20"
+      }
+     ],
+     "gecikmis": 10000,
+     "supheli": 40000,
+     "tarih": "2026-05-06"
+    },
+    "j2": {
+     "cari": "C2",
+     "detay": [
+      {
+       "kalan": 10000,
+       "kalem": "fatura:F3",
+       "vade": "2026-04-20"
+      }
+     ],
+     "gecikmis": 10000,
+     "supheli": 62000,
+     "tarih": "2026-05-06"
+    },
+    "k1": {
+     "cari": "C1",
+     "detay": [],
+     "gecikmis": 0,
+     "supheli": 40000,
+     "tarih": "2026-05-06"
+    },
+    "k2": {
+     "cari": "C2",
+     "detay": [],
+     "gecikmis": 0,
+     "supheli": 62000,
+     "tarih": "2026-05-06"
+    },
+    "mz": {
+     "ana": {
+      "100": {
+       "alacak": 0,
+       "bakiye": 28000,
+       "borc": 28000,
+       "devir": 0
+      },
+      "102": {
+       "alacak": 0,
+       "bakiye": 10000,
+       "borc": 10000,
+       "devir": 0
+      },
+      "108": {
+       "alacak": 10000,
+       "bakiye": 0,
+       "borc": 10000,
+       "devir": 0
+      },
+      "120": {
+       "alacak": 230000,
+       "bakiye": 0,
+       "borc": 230000,
+       "devir": 0
+      },
+      "128": {
+       "alacak": 80000,
+       "bakiye": 130000,
+       "borc": 210000,
+       "devir": 0
+      },
+      "600": {
+       "alacak": 230000,
+       "bakiye": -230000,
+       "borc": 0,
+       "devir": 0
+      },
+      "659": {
+       "alacak": 0,
+       "bakiye": 62000,
+       "borc": 62000,
+       "devir": 0
+      }
+     },
+     "bas": "2026-01-01",
+     "satirlar": {
+      "100": {
+       "alacak": 0,
+       "bakiye": 28000,
+       "borc": 28000,
+       "devir": 0
+      },
+      "102.B1": {
+       "alacak": 0,
+       "bakiye": 10000,
+       "borc": 10000,
+       "devir": 0
+      },
+      "108.POS1": {
+       "alacak": 10000,
+       "bakiye": 0,
+       "borc": 10000,
+       "devir": 0
+      },
+      "120|C1": {
+       "alacak": 50000,
+       "bakiye": 0,
+       "borc": 50000,
+       "devir": 0
+      },
+      "120|C2": {
+       "alacak": 80000,
+       "bakiye": 0,
+       "borc": 80000,
+       "devir": 0
+      },
+      "120|C3": {
+       "alacak": 100000,
+       "bakiye": 0,
+       "borc": 100000,
+       "devir": 0
+      },
+      "128|C1": {
+       "alacak": 0,
+       "bakiye": 40000,
+       "borc": 40000,
+       "devir": 0
+      },
+      "128|C2": {
+       "alacak": 70000,
+       "bakiye": 0,
+       "borc": 70000,
+       "devir": 0
+      },
+      "128|C3": {
+       "alacak": 10000,
+       "bakiye": 90000,
+       "borc": 100000,
+       "devir": 0
+      },
+      "600": {
+       "alacak": 230000,
+       "bakiye": -230000,
+       "borc": 0,
+       "devir": 0
+      },
+      "659": {
+       "alacak": 0,
+       "bakiye": 62000,
+       "borc": 62000,
+       "devir": 0
+      }
+     },
+     "son": "2026-06-30",
+     "toplam": {
+      "alacak": 550000,
+      "bakiye": 0,
+      "borc": 550000,
+      "devir": 0
+     }
+    },
+    "z2": {
+     "cari": "C2",
+     "detay": [],
+     "gecikmis": 0,
+     "supheli": 0,
+     "tarih": "2026-06-04"
+    }
+   },
+   "redler": [
+    {
+     "kod": "SUPHELI_FAZLA",
+     "neden": "80001 > carinin borç bakiyesi 80000",
+     "olay": 12,
+     "tur": "supheliye_al"
+    },
+    {
+     "kod": "DEGERSIZ_FAZLA",
+     "neden": "10001 > şüpheli kalan 10000",
+     "olay": 18,
+     "tur": "degersiz_yaz"
+    },
+    {
+     "kod": "DEGERSIZ_FAZLA",
+     "neden": "80001 > şüpheli kalan 80000",
+     "olay": 19,
+     "tur": "degersiz_yaz"
+    },
+    {
+     "kod": "DEGERSIZ_FAZLA",
+     "neden": "62001 > şüpheli kalan 62000",
+     "olay": 71,
+     "tur": "degersiz_yaz"
+    },
+    {
+     "kod": "DEGERSIZ_FAZLA",
+     "neden": "40001 > şüpheli kalan 40000",
+     "olay": 73,
+     "tur": "degersiz_yaz"
+    }
+   ]
+  }
+ },
+ "dil": "muhasebe-kahin/1"
+}

@@ -1,0 +1,339 @@
+{
+ "aciklama": "Bakım 28: borcunun tamamı şüphelide olan caride de devir ekstresinin iki toplam satırı yazılır (1.000 / 200; 1.500 / 700); ikinci devirde yılın kapanan tutarı.",
+ "ad": "s249-b28-devir-ekstresi-tamami-suphelide",
+ "bankalar": {
+  "B1": {
+   "ad": "Ziraat Vadesiz"
+  },
+  "B2": {
+   "ad": "İş Bankası Ticari"
+  }
+ },
+ "cariler": {
+  "C1": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C2": {
+   "ad": "Ahmet Yılmaz",
+   "tur": "musteri"
+  },
+  "C3": {
+   "ad": "Kaya Market",
+   "tur": "musteri"
+  },
+  "D1": {
+   "ad": "Ali Veli",
+   "tur": "diger"
+  },
+  "T1": {
+   "ad": "Demir Ltd",
+   "tur": "tedarikci"
+  },
+  "T2": {
+   "ad": "Ofis Kira",
+   "tur": "tedarikci"
+  }
+ },
+ "dallar": [],
+ "defter_turu": "bilanco",
+ "dil": "muhasebe-kahin/1",
+ "elle": {
+  "A": {
+   "devir/acilis/cariler": {
+    "C2": {
+     "acilis": 0,
+     "bakiye": 10000
+    }
+   },
+   "devir/acilis/ekstre/C1": {
+    "Alacak Toplamı": 20000,
+    "Borç Toplamı": 20000,
+    "acik_kalemler": 0,
+    "satirlar": [
+     {
+      "aciklama": "Devir — Borç Toplamı",
+      "alacak": 0,
+      "bakiye": 20000,
+      "borc": 20000,
+      "tarih": "2027-01-01",
+      "vade": null
+     },
+     {
+      "aciklama": "Devir — Alacak Toplamı",
+      "alacak": 20000,
+      "bakiye": 0,
+      "borc": 0,
+      "tarih": "2027-01-01",
+      "vade": null
+     }
+    ]
+   },
+   "devir/acilis/ekstre/C2/satirlar": [
+    {
+     "aciklama": "Devir — Borç Toplamı",
+     "alacak": 0,
+     "bakiye": 20000,
+     "borc": 20000,
+     "tarih": "2027-01-01",
+     "vade": null
+    },
+    {
+     "aciklama": "Devir — Alacak Toplamı",
+     "alacak": 20000,
+     "bakiye": 0,
+     "borc": 0,
+     "tarih": "2027-01-01",
+     "vade": null
+    },
+    {
+     "aciklama": "Devir: F2 (2026-04-01)",
+     "alacak": 0,
+     "bakiye": 10000,
+     "borc": 10000,
+     "tarih": "2027-01-01",
+     "vade": "2026-04-20"
+    }
+   ],
+   "devir/acilis/ekstre/C3": {
+    "Alacak Toplamı": 70000,
+    "Borç Toplamı": 70000,
+    "acik_kalemler": 0,
+    "satirlar": [
+     {
+      "aciklama": "Devir — Borç Toplamı",
+      "alacak": 0,
+      "bakiye": 70000,
+      "borc": 70000,
+      "tarih": "2027-01-01",
+      "vade": null
+     },
+     {
+      "aciklama": "Devir — Alacak Toplamı",
+      "alacak": 70000,
+      "bakiye": 0,
+      "borc": 0,
+      "tarih": "2027-01-01",
+      "vade": null
+     }
+    ]
+   },
+   "devir/acilis/ekstre_cariler": [
+    "C1",
+    "C2",
+    "C3"
+   ],
+   "devir/acilis/supheli/C1/tutar": 80000,
+   "devir/acilis/supheli/C2/tutar": 70000,
+   "devir/acilis/supheli/C3/tutar": 80000,
+   "devir/yeni_acilis/120|C1": 0,
+   "devir/yeni_acilis/128|C1": 80000,
+   "devir2/acilis/ekstre/C3": {
+    "Alacak Toplamı": 25000,
+    "Borç Toplamı": 25000,
+    "acik_kalemler": 0,
+    "satirlar": [
+     {
+      "aciklama": "Devir — Borç Toplamı",
+      "alacak": 0,
+      "bakiye": 25000,
+      "borc": 25000,
+      "tarih": "2028-01-01",
+      "vade": null
+     },
+     {
+      "aciklama": "Devir — Alacak Toplamı",
+      "alacak": 25000,
+      "bakiye": 0,
+      "borc": 0,
+      "tarih": "2028-01-01",
+      "vade": null
+     }
+    ]
+   },
+   "devir2/acilis/ekstre_cariler": [
+    "C2",
+    "C3"
+   ],
+   "devir2/acilis/supheli/C1/tutar": 80000,
+   "devir2/acilis/supheli/C3/tutar": 55000,
+   "g3/gecikmis": 0,
+   "g3/supheli": 55000,
+   "mz/satirlar/128|C3/bakiye": 55000,
+   "redler": []
+  }
+ },
+ "kapsam": [
+  "S-258-60",
+  "S-258-13",
+  "M12",
+  "İ28-9",
+  "örnek 1",
+  "örnek 2",
+  "örnek 3"
+ ],
+ "kartlar": {
+  "KK1": {
+   "ad": "Şirket Kartı"
+  }
+ },
+ "krediler": {
+  "KR1": {
+   "ad": "Ticari Kredi",
+   "banka": "B1"
+  }
+ },
+ "olaylar": [
+  {
+   "K": 0,
+   "M": 100000,
+   "cari": "C1",
+   "id": "F1",
+   "tarih": "2026-04-01",
+   "tur": "satis_faturasi",
+   "vade": "2026-04-20"
+  },
+  {
+   "K": 0,
+   "M": 100000,
+   "cari": "C2",
+   "id": "F2",
+   "tarih": "2026-04-01",
+   "tur": "satis_faturasi",
+   "vade": "2026-04-20"
+  },
+  {
+   "K": 0,
+   "M": 100000,
+   "cari": "C3",
+   "id": "F3",
+   "tarih": "2026-04-01",
+   "tur": "satis_faturasi",
+   "vade": "2026-04-20"
+  },
+  {
+   "K": 0,
+   "M": 50000,
+   "cari": "C3",
+   "id": "F4",
+   "tarih": "2026-04-01",
+   "tur": "satis_faturasi",
+   "vade": "2026-04-20"
+  },
+  {
+   "cari": "C1",
+   "id": "P1",
+   "tarih": "2026-04-25",
+   "tur": "tahsilat",
+   "tutar": 20000,
+   "yol": "nakit"
+  },
+  {
+   "cari": "C1",
+   "id": "S1",
+   "tarih": "2026-05-05",
+   "tur": "supheliye_al",
+   "tutar": 80000
+  },
+  {
+   "cari": "C2",
+   "id": "P2",
+   "tarih": "2026-04-25",
+   "tur": "tahsilat",
+   "tutar": 20000,
+   "yol": "nakit"
+  },
+  {
+   "cari": "C2",
+   "id": "S2",
+   "tarih": "2026-05-05",
+   "tur": "supheliye_al",
+   "tutar": 70000
+  },
+  {
+   "cari": "C3",
+   "id": "P3",
+   "tarih": "2026-04-25",
+   "tur": "tahsilat",
+   "tutar": 30000,
+   "yol": "nakit"
+  },
+  {
+   "cari": "C3",
+   "id": "S3",
+   "tarih": "2026-05-05",
+   "tur": "supheliye_al",
+   "tutar": 70000
+  },
+  {
+   "cari": "C3",
+   "id": "S4",
+   "tarih": "2026-06-01",
+   "tur": "supheliye_al",
+   "tutar": 50000
+  },
+  {
+   "cari": "C3",
+   "kayit": "S3",
+   "tarih": "2026-07-01",
+   "tur": "degersiz_yaz",
+   "tutar": 40000
+  },
+  {
+   "K": "2026-12-31",
+   "ad": "devir",
+   "tur": "devir"
+  },
+  {
+   "cari": "C3",
+   "id": "P4",
+   "tarih": "2027-01-10",
+   "tur": "tahsilat",
+   "tutar": 25000,
+   "yol": "nakit"
+  },
+  {
+   "ad": "g3",
+   "cari": "C3",
+   "rapor": "gecikmis",
+   "tarih": "2027-01-11",
+   "tur": "rapor"
+  },
+  {
+   "ad": "mz",
+   "bas": "2027-01-01",
+   "rapor": "mizan",
+   "son": "2027-01-31",
+   "tur": "rapor"
+  },
+  {
+   "K": "2027-12-31",
+   "ad": "devir2",
+   "tur": "devir"
+  }
+ ],
+ "poslar": {
+  "POS1": {
+   "ad": "Ziraat POS",
+   "banka": "B1"
+  }
+ },
+ "urunler": {
+  "U1": {
+   "ad": "Kalem",
+   "alis_fiyati": 1000,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U2": {
+   "ad": "Defter",
+   "alis_fiyati": 2500,
+   "birim": "Adet",
+   "kdv_orani": 20
+  },
+  "U3": {
+   "ad": "Silgi",
+   "birim": "Adet"
+  }
+ }
+}

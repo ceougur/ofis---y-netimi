@@ -104,15 +104,9 @@
     },
     "g2": {
      "cari": "C2",
-     "detay": [
-      {
-       "kalan": 10000,
-       "kalem": "fatura:F3",
-       "vade": "2026-04-01"
-      }
-     ],
-     "gecikmis": 10000,
-     "supheli": 20000,
+     "detay": [],
+     "gecikmis": 0,
+     "supheli": 30000,
      "tarih": "2026-05-06"
     },
     "g3": {
@@ -143,14 +137,14 @@
        "devir": 0
       },
       "120": {
-       "alacak": 140000,
-       "bakiye": 30000,
+       "alacak": 150000,
+       "bakiye": 20000,
        "borc": 170000,
        "devir": 0
       },
       "128": {
-       "alacak": 15000,
-       "bakiye": 85000,
+       "alacak": 5000,
+       "bakiye": 95000,
        "borc": 100000,
        "devir": 0
       },
@@ -194,8 +188,8 @@
        "devir": 0
       },
       "120|C2": {
-       "alacak": 40000,
-       "bakiye": 10000,
+       "alacak": 50000,
+       "bakiye": 0,
        "borc": 50000,
        "devir": 0
       },
@@ -212,8 +206,8 @@
        "devir": 0
       },
       "128|C2": {
-       "alacak": 10000,
-       "bakiye": 20000,
+       "alacak": 0,
+       "bakiye": 30000,
        "borc": 30000,
        "devir": 0
       },
