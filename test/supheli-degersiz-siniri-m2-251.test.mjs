@@ -10,7 +10,7 @@
 //   BAŞ MİMAR (kâhin Y30-6): ekranın önerdiği tutar her zaman kabul edilir → öneri = sınır ile S155'in izin verdiğinin küçüğü.
 // BEKLENEN SAYILAR (ders 5): sınıf A1–A28 kâhinin elle tablosundan (test/bagimsiz/cari/senaryolar/d62-c5-m2-degersiz-siniri.json elleBeklenen — kodu görmeyen el, kâhin koşulmadan
 // yazıldı); m.9 / m.10 / m.11 karar girdisi §3'ten (m.10 sayıları girdide: 3.300 / 423,55 × 3 / −200 / 2.300) ve kurallardan elle (aşağıda her satırda). Programdan türetilmedi.
-// A19 (SK-55 = C): kâhin SUS; beklenen = DEĞİŞİKLİK ÖNCESİ programın (t251-m2-taban) ölçülen sonucu (bugünkü davranış korunur).
+// A19 (SK-55 = C): kâhin SUS; beklenen = değişiklik öncesi programın (t251-m2-taban) ölçülen sonucu + S-258-11 (bağsız 50 düşmez).
 // Sahte saat 15.10.2026 (kâhinin 'bugün'ü; ders 13), akan saat (yazım sırası created_at → rowid; ders 31).
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
@@ -43,6 +43,8 @@ const STEPS = {
   a9d1: EXCEEDS, a9d2: EXCEEDS, a9d3: OK,
   a10d1: CLOSED, a10d2: CLOSED,
   ...Object.fromEntries(["a11", "a12", "a13", "a14", "a15", "a16", "a17", "a18"].flatMap(p => [[`${p}d1`, OK], [`${p}d2`, CLOSED]])),
+  // 2.5.8 S-258-11 = A (kullanıcı): şüpheliye almadan ÖNCE yazılmış aynı günkü bağsız 50 şüpheliden düşmez → 2.950'den sonra kalan 50 de yazılır (önceden CLOSED; kâhin d62 eski kuralla).
+  a12d2: OK, a15d2: OK, a16d2: OK,
   a20d1: OK,
   a21d1: EXCEEDS, a21d2: OK, a21d3: CLOSED,
   a25d1: EXCEEDS, a25d2: OK,
@@ -60,15 +62,15 @@ const STEPS = {
   m11ad1: OK, m11ax: OK, m11ay: OK,
   m11bd1: OK, m11bx: OK, m11by: [409, "doubtful-writeoff-exceeds"], m11bd2: EXCEEDS, m11bd3: OK,
   m11cd1: OK, m11cn: OK,
-  // SK-55 = C: bugünkü davranış (t251-m2-taban ölçümü: 400 doubtful-writeoff-exceeds, sınır 73,55).
-  a19d1: EXCEEDS,
+  // SK-55 = C: bağlı 2.876,45'in payı yerinde ölçülür (sınır 73,55 idi). S-258-11 = A: önce yazılmış bağsız 50 artık düşmez → sınır 123,55; 100 kabul.
+  a19d1: OK,
 };
 const BALANCES = {
   A1: 423.55, A2: 423.55, A3: 423.55, A4: 400, A5: 0, A6: 3300, A7: 3300, A8: 3300, A9: 423.55, A10: 2423.55,
-  A11: 423.55, A12: 423.55, A13: 423.55, A14: 423.55, A15: 423.55, A16: 423.55, A17: 423.55, A18: 423.55,
+  A11: 423.55, A12: 373.55, A13: 423.55, A14: 423.55, A15: 373.55, A16: 373.55, A17: 423.55, A18: 423.55,
   A20: 1923.55, A21: 3300, A25: 3300, A26: 500, A27: 423.55, A28: 3300,
   M9: 1923.55, M10A: 3300, M10B: 423.55, M10C: 423.55, M10D: 423.55, M10E: -200, M10F: 2300, M11A: 423.55, M11B: 423.55, M11C: -576.45,
-  A19: 3373.55,
+  A19: 3273.55,
 };
 
 const bootM2 = async () => {

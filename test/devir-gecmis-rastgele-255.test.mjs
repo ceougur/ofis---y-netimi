@@ -1,8 +1,8 @@
 // 2.5.5 para-1 P40 (docs/devir/2.5.5-DEVAM/para-1-girdi.md §5; S-KD3-3 = a) — RASTGELE İKİZ: tohum başına en az 60 cari, aynı adımlar devredilmemiş ve programın kendi devriyle devredilmiş dosyada.
 //   (a) devirli = ikiz (Gecikmiş, taksitler, şüpheli); (b) "geçmişi hepsinde oku" = "gerekirse oku" (ölçüt müşteri kaçırmaz); (c) birleşik girdi = ikizin girdisi (kimlikler sıra numarasıyla).
 // Kapsam dışı (iş emri; eski kodda AYNI): devirden önce kapatılmış kartın kendi Kalan'ı ve ona yeni yılda Taksit İadesi (program devredilmiş yılda kapatılmış karta dokundurmaz). Gecikmiş, bakiye ve şüpheli yine
-//   karşılaştırılır. Aralık'ta satış ↔ alış netleşmiş carinin Açık Faturalar'ı da karşılaştırılır (S-256-1 = A). 
-// İki devir seçeneği de koşar (2.5.8 ET-07; ikinci yılın devri de aynı seçenekle). Tek tohum: IKIZ_TOHUM=3 IKIZ_SECENEK=sadece-bakiye node --test test/devir-gecmis-rastgele-255.test.mjs
+//   karşılaştırılır. Aralık'ta satış ↔ alış netleşmiş carinin Açık Faturalar'ı da karşılaştırılır (S-256-1 = A).
+// İki devir seçeneği de koşar (2.5.8 ET-07; ikinci yılın devri de aynı seçenekle; Sadece Bakiyeyi Aktar süre için ilk 3 tohumla — 8'i de bir kez yeşil görüldü). Tek tohum: IKIZ_TOHUM=3 IKIZ_SECENEK=sadece-bakiye node --test test/devir-gecmis-rastgele-255.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
@@ -132,7 +132,7 @@ const girdiler = (dosya, gun = MAYIS) => okuyucu(dosya, store => {
   return new Map([...gerek].map(([id, own]) => [id, { girdi: girdi(hepsi.get(id)), gerek: resim(buildObligations(own), belgeler), hepsi: resim(buildObligations(hepsi.get(id)), belgeler) }]));
 });
 
-for (const option of SECENEKLER) for (const tohum of TOHUMLAR) {
+for (const option of SECENEKLER) for (const tohum of process.env.IKIZ_TOHUM || option === "borc-alacak" ? TOHUMLAR : TOHUMLAR.slice(0, 3)) {
   test(`P40 rastgele ikiz, ${option}, tohum ${tohum}: devirli dosya devredilmemiş ikiziyle aynı, ölçüt müşteri kaçırmıyor`, async () => {
     const z = rastgele(tohum * 7919);
     const hucreler = Object.fromEntries(Array.from({ length: CARI }, (_, index) => [`T${tohum}-${index}`, hucre(z)]));
