@@ -43,18 +43,18 @@ jobs:
           - os: windows-latest
             tohum: 1
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
           fetch-tags: true
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - name: Mutabakat (kanıt kaydıyla)
         run: node tools/kanit.mjs kos mutabakat-${{ matrix.os }}-tohum${{ matrix.tohum }} --sure 330 -- npm run test:mutabakat -- --islem ${{ env.MUTABAKAT_ISLEM }} --tohum ${{ matrix.tohum }} --tohumlar 1
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: kanit-mutabakat-${{ matrix.os }}-${{ matrix.tohum }}
@@ -73,18 +73,18 @@ jobs:
       matrix:
         bolum: [1-5000, 5001-7000, 7001-8600, 8601-9100, 9101-9550, 9551-10000]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
           fetch-tags: true
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - name: Mutabakat uzun (kanıt kaydıyla)
         run: node tools/kanit.mjs kos mutabakat-uzun-10000-${{ matrix.bolum }} --sure 330 -- npm run test:mutabakat -- --islem 10000 --tohum 11 --tohumlar 1 --bolum ${{ matrix.bolum }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: kanit-mutabakat-uzun-${{ matrix.bolum }}
@@ -108,18 +108,18 @@ jobs:
             taban: bos
             tohum: 1
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
           fetch-tags: true
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - name: Güvenilirlik (kanıt kaydıyla)
         run: node tools/kanit.mjs kos guvenilirlik-${{ matrix.os }}-${{ matrix.taban }}-tohum${{ matrix.tohum }} --sure 330 -- npm run test:guvenilirlik -- --islem ${{ env.GUVENILIRLIK_ISLEM }} --tohum ${{ matrix.tohum }} --tohumlar 1 --taban ${{ matrix.taban }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: kanit-guvenilirlik-${{ matrix.os }}-${{ matrix.taban }}-${{ matrix.tohum }}
@@ -135,8 +135,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 345
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
@@ -145,7 +145,7 @@ jobs:
         run: python3 test/bagimsiz/ebelge/test_model.py && python3 test/bagimsiz/ebelge/mutasyon.py
       - name: Kâhin e-Belge (kanıt kaydıyla)
         run: node tools/kanit.mjs kos kahin-ebelge-tohum1-5-islem300 --sure 330 -- npm run test:kahin-ebelge -- --tohumlar 1-5 --islem 300 --kucult --butce 25 --cikti kanit-cikti/kahin-ebelge
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: kanit-kahin-ebelge
@@ -160,15 +160,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - name: Kâhin cari/evrak (kanıt kaydıyla)
         run: node tools/kanit.mjs kos kahin-cari-tohum1-30-islem120 --sure 120 -- npm run test:kahin-cari -- --tohum 1-30 --islem 120
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: kanit-kahin-cari
@@ -182,15 +182,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - name: Kâhin tutar (kanıt kaydıyla)
         run: node tools/kanit.mjs kos kahin-tutar-tohum1-20-adet200 -- node --disable-warning=ExperimentalWarning test/bagimsiz/tutar/kos.mjs --tohum 1-20 --adet 200
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: kanit-kahin-tutar
@@ -204,15 +204,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - name: İkiz (kanıt kaydıyla)
         run: node tools/kanit.mjs kos ikiz-tohum3-1000 --sure 50 -- npm run test:ikiz -- --tohum 3 --adet 1000
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: kanit-ikiz
@@ -225,11 +225,11 @@ jobs:
     runs-on: ubuntu-latest
     needs: [mutabakat, mutabakat_uzun, guvenilirlik, kahin_ebelge, kahin_cari, kahin_tutar, ikiz]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           pattern: kanit-*
           path: kanit

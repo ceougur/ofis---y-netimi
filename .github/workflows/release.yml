@@ -20,16 +20,16 @@ jobs:
     name: Testler (Birim)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           # Etiketler: eski sürümlerin GERÇEK koduyla veri üreten testler (npm test'teki göç testleri, senaryo-banka-210-temel adım 10 v2.0.23).
           fetch-depth: 0
           fetch-tags: true
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v6
         with:
           go-version: "1.24"
       - name: Etiket ile package.json sürümü aynı mı?
@@ -45,16 +45,16 @@ jobs:
     name: Testler (Ekran)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           # Etiketler: eski sürümlerin GERÇEK koduyla veri üreten testler (npm test'teki göç testleri, senaryo-banka-210-temel adım 10 v2.0.23).
           fetch-depth: 0
           fetch-tags: true
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v6
         with:
           go-version: "1.24"
       - name: Etiket ile package.json sürümü aynı mı?
@@ -251,11 +251,11 @@ jobs:
     needs: windows
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: destekofis-kurulum
           path: dist
