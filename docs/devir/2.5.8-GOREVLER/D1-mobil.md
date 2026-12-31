@@ -16,12 +16,12 @@ Ayrıntı: `docs/devir/2.5.8-GOREVLER/plan-arastirma/isler/mobil/plan.md` "18/1"
 Sunucu DEĞİŞMEZ (sayfalama yolu hazır).
 
 ## BEKLER
-18/3 (Listeye Dön kaldığı yere dönsün; S-258-17) ve 18/2 (ofis bilgisayarı kapalıyken 500 sınırı; S-258-18): kullanıcı yanıtı "YANITLAR"da yazılı değilse dokunulmaz. Yazılıysa sıra 18/1 → 18/3 → 18/2, her biri ayrı commit (plan: isler/mobil/plan.md); 18/2'den sonra mobil özet ölçümü yinelenir.
+18/3 (Listeye Dön kaldığı yere dönsün; S-258-17) ve 18/2 (ofis bilgisayarı kapalıyken 500 sınırı; S-258-18): kullanıcı yanıtı "YANITLAR"da yazılı değilse dokunulmaz. Yazılıysa sıra 18/1 → 18/3 → 18/2, her biri ayrı commit; 18/2 ancak WHATSAPP'ın 16. işi birleştikten sonra yazılır (ikisi de `server/lib/mobile-sync.mjs`) (plan: isler/mobil/plan.md); 18/2'den sonra mobil özet ölçümü yinelenir.
 
 ## YANITLAR (ana oturum doldurur)
 _(kullanıcı yanıtı bekleniyor)_
 
 ## Bitti ölçüsü
 Yeni `test/e2e/senaryo-mobil-liste-258.mjs` (planın "TESTLER"i: ekrandaki adlar = masaüstü API'sinin adları, sırayla; cari ve stok; arama; araya ekleme ve silme; geciktirilmiş yanıt; şirket değişimi; bağlantı kopması) + ci.yml ve package.json satırı; `test/mobil-ozet-247.test.mjs`'e çevrimdışı `hasMore` denetimi.
-Komşular: mobil-247, mobil-ozet-247, mobil-ozet-olcek-247, mobil-yazma-247; e2e senaryo-mobil-247, -ozet-247, -yazma-247, -eslesme-247, -tunel-247, -iphone-248. 60, 2.000 ve 10.000 carili dosyada ilk açılış ve kaydırma süresi yazılır (kaba ölçüm).
+Komşular: mobil-karekod-248, mobil-247, mobil-ozet-247, mobil-ozet-olcek-247, mobil-yazma-247; e2e senaryo-mobil-247, -ozet-247, -yazma-247, -eslesme-247, -tunel-247, -iphone-248. 60, 2.000 ve 10.000 carili dosyada ilk açılış ve kaydırma süresi yazılır (kaba ölçüm).
 Ekran görüntüsü (telefon boyu): liste ortası, dip, düğmeli hâl, arama sonucu.

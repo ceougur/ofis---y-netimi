@@ -3,7 +3,9 @@
 Ad: `kart` · Dal: `ajan-258-kart` · Taban: ana oturumun verdiği commit (ürün kodu v2.5.7). Önce `docs/devir/2.5.8-GOREVLER/ORTAK-KOD.md` okunur. PARA ÇEKİRDEĞİ. GÖÇ YOK.
 Bu iş ÜÇ PARÇADIR, her parça yeni ajanla (ders 46): A ilk dalgada, B ve C sırayla ondan sonra.
 
-## PARÇA A (ilk dalga; soru beklemez) — sıra SABİT, her adım ayrı commit
+## PARÇA A (ilk dalga) — sıra SABİT, her adım ayrı commit
+BEKLER: 2. adım, S-258-14 (1-İ) ve S-258-10 (1-K) yanıtı "YANITLAR"da yazılı değilse dokunulmaz. O hâlde 1. adım yazılır ama BİRLEŞMEZ (aşağıdaki DİKKAT), 3. ve 4. adım sürer.
+AYNI ANDA ÇALIŞAN KOMŞU: `server/routes/invoices.mjs` (DEVİR-BELGE, STOK-BANKA) ve `client/assets/hof-invoices.js` (STOK-BANKA). Siz yalnız 4. adımın yerlerine dokunursunuz (plan değişikliği: invoices.mjs touchedCardDelta çevresi; hof-invoices.js plan ve onay penceresi). `server/lib/obligation-queue.mjs` ve `server/routes/plans.mjs` yalnız sizindir.
 Planlar: `docs/devir/2.5.8-GOREVLER/plan-arastirma/isler/kart-sayi/plan.md` (1 ve 2) · `…/isler/sinirlar/plan.md` (13/2-p3.184) · `…/isler/kart-ekran/plan.md` (10).
 1. **1**: iki kartı da kısmen bölünmüş müşteride kartların Kalan'ı (toplam bakiyeyi aşmaz, 1.000 olması gereken 700 görünmez).
 2. **1-İ ve 1-K** (1-İ → S-258-14, 1-K → S-258-10; 1 ile AYNI turda): stoktan iade bir kartı bitirince artanın iki kez düşmesi · karttan alınan paranın iki kartta birden sayılması. 1-İ'ye hayır denirse `deneme-soru-I-B.patch` hâli.
@@ -19,6 +21,7 @@ Planlar: `…/isler/kart-ekran/plan.md` (9) · `…/isler/kart-ek/plan.md` (ET-1
 7. **ET-28** (S-258-14): çekte Taksite Say "Hayır" bağı kaldırır; aynı kökten iki 400 hatası (cari değiştirme, Kapatılacak Fatura seçme) da kapanır (`client/assets/hof-cheques.js`). Kalıcı ekran testi AKAN saatle.
 8. **ET-16** (S-258-8): Yeni Borç kartının tarihi bugün, adı "Borç Tarihi"; Mevcut Borç'ta carinin tarihi aynen. Tek kart, Toplu Taksitlendir ve Excel yolu birlikte. Beklentisi değişen: duzeltmeler-212, senaryo-212 (2.0.12).
 9. **21** (S-258-7; S-258-5'in biçimi): taksitte pazarlık indirimi. Borç sırasının girdisine dokunur.
+10. **ET-15** (S-258-30; plan `…/isler/sinirlar/plan.md` 13/2-p3.182): 2.5.6'nın fazla küçülttüğü kartların listesi; hiçbir rakam kendiliğinden değişmez.
 
 ## PARÇA C (B birleştikten sonra, ayrı tur) — **ET-17** (S-258-9): Mahsup Et ilk taksitten düşsün
 Para kuralı, kâhin bakımı ister. Önce elle beklenen tablo (dört yol × üç gün; eşit olmayan taksit, 250'lik alış), devredilmiş ve eski mahsuplu dosyadaki etkisi okunur; tutmazsa DÖNGÜ FRENİ.

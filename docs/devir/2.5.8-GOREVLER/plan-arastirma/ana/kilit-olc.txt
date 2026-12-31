@@ -1,0 +1,7 @@
+açılış 97.7 sn · yük 2.35 2.76 4.17
+para satırı 108553 cari 1484 fatura 35934
+kilit 2026-11-30 200 5.0 sn · en uzun bekleme 0.1 sn · yük 2.48 2.78 4.16 
+kilit 2026-12-31 200 5.0 sn · en uzun bekleme 0.1 sn · yük 2.52 2.79 4.16 
+kilit (kaldır) 200 0.1 sn · en uzun bekleme 0.0 sn · yük 2.52 2.79 4.16 
+kilit 2026-12-31 200 5.0 sn · en uzun bekleme 0.0 sn · yük 2.56 2.79 4.15 
+çıkış 0

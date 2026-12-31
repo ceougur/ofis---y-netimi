@@ -1,0 +1,17 @@
+// Size para vermiş kişiye Gider Ödemesi: kutuyu sonradan işaretleme sırası, borcun tarihini taşıma, aynı gün satış
+const R=process.argv[2];
+const { boot } = await import(`${R}/test/banka-210-ortak.mjs`); const { islemler, saat } = await import(`${R}/test/fixtures/para-254-ortak.mjs`);
+const s=saat("2026-09-01"); const side=await boot({now:s.now}); const co=(await side.api.post("/api/companies",{name:"Deneme"})).data.company.id; const p=islemler(side.api,co);
+const oku=async C=>{const t=(await p.ok("c",p.api.get(p.w(`accounts/${C}`)))).totals;return `bakiye ${t.balance} gecikmiş ${t.overdueDebt}`;};
+const alis=(C,gun,t)=>p.ok("alış",p.api.post(p.w("invoices"),{kind:"purchase",accountId:C,issueDate:gun,number:`N${gun}${t}${C.slice(-4)}`,lines:[{name:"Mal",qty:1,unitPrice:t,vatRate:0,goods:true}],payment:{cash:[],cheques:[],endorse:[],rest:"open"},force:true}));
+const satis=(C,gun,t)=>p.ok("satış",p.api.post(p.w("invoices"),{kind:"sale",accountId:C,issueDate:gun,lines:[{name:"Mal",qty:1,unitPrice:t,vatRate:0}],payment:{cash:[],cheques:[],endorse:[],rest:"open"},force:true}));
+const isaret=async(C,t,gun)=>{const l=(await p.ok("c",p.api.get(p.w(`accounts/${C}`)))).ledger.find(x=>Number(x.debit)===t&&x.date===gun);const r=await p.api.put(p.w(`accounts/${C}/entries/${l.entryId||l.id}`),{kind:"out",amount:String(t),date:gun,method:"cash",cashForce:true,expense:true,expenseCode:"rent"});if(r.status!==200)console.log("RET",r.status,JSON.stringify(r.data).slice(0,200));};
+async function sira(ad,ters){s.gun("2026-10-01");const C=await p.cari(ad,"supplier");await p.kayit(C,"in",10000,"2026-10-01");s.gun("2026-10-05");await alis(C,"2026-10-05",6000);s.gun("2026-10-10");await p.kayit(C,"out",8000,"2026-10-10");s.gun("2026-10-20");await p.kayit(C,"out",4000,"2026-10-20");s.gun("2026-10-25");
+ const L=[[8000,"2026-10-10"],[4000,"2026-10-20"]];for(const [t,g] of (ters?L.slice().reverse():L))await isaret(C,t,g);console.log(ad.padEnd(34),await oku(C));return C;}
+const D=process.argv[3];if(D==="1")await sira("eskiden yeniye işaretlendi",false);if(D==="2")await sira("yeniden eskiye işaretlendi",true);
+async function tasi(ad,tasinan){s.gun("2026-09-02");const C=await p.cari(ad,"supplier");await p.kayit(C,"in",50000,"2026-09-02");s.gun("2026-09-05");await p.kayit(C,"credit",8000,tasinan?"2026-09-05":"2026-09-05");s.gun("2026-09-26");await p.kayit(C,"out",20000,"2026-09-26",{expense:true,expenseCode:"rent"});s.gun("2026-09-28");
+ if(tasinan){const e=(await p.ok("c",p.api.get(p.w(`accounts/${C}`)))).ledger.find(l=>l.kind==="credit"&&Number(l.credit)===8000);await p.ok("taşı",p.api.put(p.w(`accounts/${C}/entries/${e.id}`),{amount:"8000",date:"2026-09-27",note:"x"}));}
+ s.gun("2026-10-26");await p.kayit(C,"out",20000,"2026-10-26",{expense:true,expenseCode:"rent"});console.log(ad.padEnd(34),await oku(C));}
+if(D==="3")await tasi("borcun tarihi değişmedi",false);if(D==="4")await tasi("borcun tarihi sonraya alındı",true);
+if(D==="5"){s.gun("2026-09-03");const C=await p.cari("aynı gün satış","supplier");await alis(C,"2026-09-03",10000);s.gun("2026-09-05");await p.kayit(C,"in",16000,"2026-09-05");s.gun("2026-09-11");await satis(C,"2026-09-11",7000);s.gun("2026-09-26");await p.kayit(C,"out",11000,"2026-09-26",{expense:true,expenseCode:"rent"});await satis(C,"2026-09-26",6000);s.gun("2026-12-20");console.log("aynı gün, ödemeden sonra satış".padEnd(34),await oku(C));}
+process.exit(0);

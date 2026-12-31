@@ -1,0 +1,30 @@
+açılış 20.7 sn · yük 2.11 2.60 4.00
+para satırı 108553 cari 1484 fatura 35934
+rapor sayısı 67 
+defter-mutabakati              Defter Mutabakatı                  200 14.93 11.63
+bilanco                        Bilanço                            200 6.05 0.00
+hesap-mizani                   Hesap Planı Mizanı                 200 3.33 2.94
+gelir-tablosu                  Gelir Tablosu                      200 3.25 0.00
+alacak-yaslandirma             Alacak Yaşlandırma                 200 2.67 2.87
+kdv-ozeti                      KDV Özeti (Beyanname Hazırlığı)    200 2.11 2.29
+grup-tahsilat-gecikme          Grup Bazında Tahsilat ve Gecikme   200 1.88 1.87
+cari-listesi                   Cari Listesi ve Bakiyeler          200 1.48 0.60
+acik-faturalar                 Açık Faturalar ve Yaşlandırma      200 1.47 1.48
+taksit-kartlari                Taksit Kartları                    200 1.41 1.43
+cari-hareketleri               Tüm Cari Hareketleri               200 1.38 1.23
+mizan                          Cari Mizanı                        200 1.28 1.63
+geciken-taksitler              Geciken Taksitler                  200 1.23 1.23
+taksit-vadeleri                Taksit Vade Listesi                200 1.20 1.19
+cari-tahsilat                  Cari Bazında Tahsilat              200 1.19 1.18
+fatura-satis                   Satış Faturaları                   200 1.17 1.16
+taksit-performans              Taksit Tahsilat Performansı        200 1.16 1.25
+banka-pos-hareketleri          Banka ve POS Hareketleri           200 1.16 0.90
+fatura-alis                    Alış Faturaları                    200 1.12 1.13
+fatura-iade                    İade Faturaları                    200 1.12 1.11
+kasa-aylik                     Aylık Kasa Özeti                   200 0.80 0.80
+kasa-hareketleri               Kasa Hareketleri                   200 0.79 0.77
+kasa-gunluk                    Günlük Kasa Özeti                  200 0.78 0.77
+kasa-kaynak                    Gelir / Gider Kaynağa Göre         200 0.78 0.77
+cari-ekstre                    Cari Ekstre                        400 0.01 0.01
+700 ms altında 43 · yük 2.73 2.66 3.87
+çıkış 0

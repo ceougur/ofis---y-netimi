@@ -10,6 +10,9 @@ Planlar: 7 → `docs/devir/2.5.8-GOREVLER/plan-arastirma/isler/devir-belge/plan.
 4. **13/1-k1.92 (= ET-49)**: 200'den çok belge seçilince hepsi işlensin (istemci 200'lük parçalar, sıra korunur; sunucu fazlasını 400 ile söyler). Ekranda 205 taslakla denenir: numaralar tarih sırasında, kalan 0, tek sonuç cümlesi.
 5. **BEKLER**: 13/3-p2.6 (aynı fiyatlı iki alışın eskisi düzeltilince kart fiyatı; S-258-25) ve 13/3-p2.10 (S-258-26, öneri: böyle kalsın). Yanıt "YANITLAR" bölümüne yazılınca, 2'den sonra.
 
+AYNI ANDA ÇALIŞAN KOMŞU: `server/routes/invoices.mjs` (DEVİR-BELGE, KART A) ve `client/assets/hof-invoices.js` (KART A). Siz yalnız toplu işlem yerlerine (bulkIds ve istemcideki toplu düğmeler) ve 5. iş onaylıysa alış fiyatı satırlarına dokunursunuz.
+Komşu testlerden adı planlarda geçmeyenler: numara-silinen-244, numara-silinen-tarih-244, numara-tekil-244, iptal-ters-kayit-255, ebelge-244-yerel-iptal, ertelenen-224, hata-kaydi-257 (toplu uçlar) · kapi-uyari-245, kalan-metin-246, e2e banka-210-planli-yaris (planlı işlem).
+
 ## YANITLAR (ana oturum doldurur)
 _(kullanıcı yanıtı bekleniyor)_
 

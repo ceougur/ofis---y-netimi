@@ -2,7 +2,7 @@
 
 Ad: `devir` · Dal: `ajan-258-devir` · Taban: ana oturumun verdiği commit (ürün kodu v2.5.7). Önce `docs/devir/2.5.8-GOREVLER/ORTAK-KOD.md` okunur.
 NEDEN İLK DALGADA: ofisler ilk gerçek yıl sonu devrini Ocak 2027'de yapıyor. PARA ÇEKİRDEĞİ (okuma koşulu ve belge bağı). GÖÇ YOK (ET-56: veri düzeni değişirse o açılıştaki devir uygulanmıyor).
-Aynı anda çalışan komşu: `D1-devir-sayi.md` (doubtful-gl, bank/doubtful, devir/plan.mjs, devir-worker, iletiler, update-orchestrator). O dosyalara DOKUNULMAZ. Ortak test dosyası yalnız test/devir-gecmis-255 (siz P23, o P26).
+Aynı anda çalışan komşular: `server/routes/invoices.mjs`'de KART A ve STOK-BANKA (siz yalnız bağ ve devir okuması: invoiceLink, open-items çağrıları, Mahsup Et listesi) · `server/lib/obligation-queue.mjs` yalnız KART'ındır, DOKUNULMAZ · `D1-devir-sayi.md` (doubtful-gl, bank/doubtful, devir/plan.mjs, devir-worker, iletiler, update-orchestrator). O dosyalara DOKUNULMAZ. Ortak test dosyası yalnız test/devir-gecmis-255 (siz P23, o P26).
 
 ## Sıra (SABİT; her adım ayrı commit)
 Planlar: `docs/devir/2.5.8-GOREVLER/plan-arastirma/isler/devir-belge/plan.md` (3 ve 4) · `…/isler/sinirlar/plan.md` (13/4-p1.7, 13/4-p1.11) · `…/isler/devir-toplam/plan.md` "ET-47". `deneme*.patch`'ler örnektir, olduğu gibi alınmaz.
@@ -11,8 +11,8 @@ Planlar: `docs/devir/2.5.8-GOREVLER/plan-arastirma/isler/devir-belge/plan.md` (3
 3. **3** (A24'ün kalanı): 31.12'de karşılıklı kapanmış belge Kapatılacak Fatura'da, çekte ve Mahsup Et'te seçilebilir; seçilince devir kalemi 0,00 TL ile AYNI işlemde yazılır (invoiceLink yalnız doğrular). Mutabakat'ın "devirli dosya" tanıması devrin tabanından da okur
    (planın TUZAK'ı). Beklentisi değişen tek satır: test/devir-gecmis-255.test.mjs:142 (P23; 2.5.5'in teknik sınırıydı, karar değil).
 4. **ET-47 (a, b)** (soru S-258-13): Mahsup Et listesinde geçen yılın belgesi numarasıyla; geçen yılın Alacak / Borç Yaz'ı mahsupları düşülmüş tam tutarıyla. (c) iki eski belgenin birbirine kapatılması YAPILMAZ.
-5. **ET-57** (soru S-258-13): Mahsup Et ile kapanan geçen yıl borcunun kesildiği tutar Vade Takip ve Alacak Yaşlandırma'da da görünsün. Neden: `server/routes/accounts.mjs` ~2670 RECEIVABLE_ITEM_ORIGINS "offset" kökenini tanımıyor; kalem `server/lib/obligation-queue.mjs:1180, 1210` (`offset-cut:`);
-   `server/lib/receivable-aging.mjs`'te aynı eksik. Yeniden üretim: `…/plan-arastirma/ana/is3l.mjs`, `avans-uc-ekran.mjs` (cari kartı 400, öbür ikisi 0; olağan ödemede üçü de 400).
+5. **ET-57** (soru S-258-13): Mahsup Et ile kapanan geçen yıl borcunun kesildiği tutar Vade Takip ve Alacak Yaşlandırma'da da görünsün. Neden iki yerde: `server/routes/accounts.mjs` ~2670 RECEIVABLE_ITEM_ORIGINS "offset" kökenini tanımıyor VE kalemin lineId'si `offset-cut:…` olduğu için `openDueItems` cari satırını bulamayıp kalemi atlıyor; satır mahsup kaydından kurulmalı. `obligation-queue.mjs`'ye DOKUNULMAZ (kalem orada `:1180, :1210`'da doğuyor).
+   Alacak Yaşlandırma'nın nedeni ve tam plan: `…/isler/son-devir/plan.md` V4. Yeniden üretim: `…/isler/devir-belge/is3l.mjs`, `…/ana/avans-uc-ekran.mjs` (cari kartı 400, öbür ikisi 0; olağan ödemede üçü de 400).
 6. **13/4-p1.11**: ikinci devirden sonra Yaşlandırma'nın gün sayısı. İlk deneme tutmazsa ikinci tur AÇILMAZ, raporda yazılır (en erken Ocak 2028).
 4 ve 5'e "YANITLAR"da onay yazılmadıkça dokunulmaz.
 
@@ -22,7 +22,7 @@ _(kullanıcı yanıtı bekleniyor)_
 ## Bitti ölçüsü
 - Devirli = devirsiz: aynı günlük iş iki dosyada yürür, fark 0 (her faturanın kalanı, Gecikmiş, kart Kalan'ı, Açık Faturalar satırları, Yaşlandırma, Vade Takip, bakiye ayrı ayrı okunur). Rastgele ikiz: `is34-tara.mjs` düzeninden iki tohum kalıcı teste girer; geliştirirken en az dört tohum.
 - Yeni testler: `test/devir-netlesmis-belge-258.test.mjs` (ET-47'nin AY, AY2, AY3, BY hücreleri ve ET-57 dahil), `test/devir-yeni-yil-iadesi-258.test.mjs`, `test/devir-ikinci-yil-257.test.mjs`'e T6 hücresi, `test/yaslandirma-ikinci-devir-258.test.mjs`.
-- Üç dosya türü: yeni devir · v2.5.5, v2.5.6 ve v2.5.7 koduyla devredilmiş dosya (Devri Yenile gerekir mi, yazılır) · ikinci devir. "Sadece Bakiyeyi Aktar" devri de.
-- Komşular planlardaki listeler + mutabakat ve güvenilirlik testleri (ders 60) + devir-yenile-surum-255, ikiz-geri-alma-257; e2e senaryo-d5t2-yenile, senaryo-d5t2-v251.
+- Üç dosya türü: yeni devir · v2.5.5, v2.5.6 ve v2.5.7 koduyla devredilmiş dosya (Devri Yenile gerekir mi, yazılır) · ikinci devir. "Sadece Bakiyeyi Aktar" hücresi yalnız v2.5.5–v2.5.7 koduyla devredilmiş dosyada yazılır; yeni devirde sonucu ET-07 (DEVİR-SAYI) değiştirir, teste bağlanmaz, ET-07 birleşince ana oturum yeniden koşar.
+- Komşular planlardaki listeler + mutabakat ve güvenilirlik testleri (ders 60) + devir-yenile-surum-255, ikiz-geri-alma-257 + adı planlarda geçmeyenler: projeksiyon-vade-246, ux18-cek-fatura-244, devir-ktaiade-c-iade-kalemi, p4b-devirli-raporlar-253, gider-alinan-para-255; e2e senaryo-d5t2-yenile, senaryo-d5t2-v251.
 - HIZ: geçmişten okunan cari sayısı artıyor; 100 binlik ölçümü ana oturum yapar, siz 2.000 carili dosyada Cari Listesi ve Açık Faturalar'ın önce / sonra süresini yazın.
 - DEVİR NEDEN DURDU kuralı: devri durduran her yeni neden açık Türkçe cümleyle yazılır (ne oldu, neden, ne yapmalı, nereye gidilecek).

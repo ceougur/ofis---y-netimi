@@ -6,7 +6,7 @@ Okunacaklar, sırayla: görev metniniz → görevinizde adı geçen plan bölüm
 ## Çalışma yeri
 - Kendi worktree'niz ve dalınız: `ajan-258-<ad>`; taban commit görev metninde. Her commit'ten sonra ve iş bitince YALNIZ `git push origin HEAD:refs/heads/claude/ajan-258-<ad>` (ağ hatasında artan beklemeyle 4 kez; zorla gönderme yok). Çalışma dalına, master'a, etiketlere gönderme yok.
 - `node_modules` ana depodan bağlanır (`ln -s /home/user/ofis---y-netimi/node_modules node_modules`); `npm ci` / `npm install` YOK, yeni paket YOK.
-- Not, betik ve ara çıktı kendi klasörünüzde: `/tmp/claude-0/s/464153500745/scratchpad/kod258/<ad>/`. Eski sürüm kopyası gerekiyorsa orada `git archive <etiket> client server test tools package.json | tar -x`; iş bitince yalnız kendi tam yolunuzla silinir.
+- Not, betik ve ara çıktı kendi klasörünüzde: `/tmp/claude-0/s/464153500745/scratchpad/kod258/<ad>/`. Eski sürüm kopyası gerekiyorsa orada `git archive <etiket> client server bulut test tools package.json | tar -x`; iş bitince yalnız kendi tam yolunuzla silinir.
 - Commit yalnız kendi yollarınızla (`git add <yol>`). Commit iletisi Türkçe; sonunda iki satır, aynen: `Co-Authored-By: Claude <noreply@anthropic.com>` ve `Claude-Session: https://claude.ai/code/session_01EhegDvmPQ9hx2ibfitm6og`. Model adı koda, commit'e, rapora yazılmaz.
 
 ## Kapsam
@@ -15,7 +15,7 @@ Okunacaklar, sırayla: görev metniniz → görevinizde adı geçen plan bölüm
 - Bekleyen soru varsa (görev metninde "BEKLER" yazan parça) o parçaya dokunulmaz.
 - Kapalı konular: 1.4 Gider Ödemesi · S-257-6a / 6b · S-257-9 · çok kişili ofiste hız · davalık müşteri 1.2 / 1.3.
 - DOKUNULMAZ: CLAUDE.md, `docs/devir/*IS-LISTESI*`, `docs/devir/2.5.8-PLAN.md`, kılavuz HTML / PDF, sürüm numarası, CHANGELOG, imza / lisans / güncelleyici, `test/bagimsiz/**` (koşulur; değişmesi gereken beklenti raporda yazılır). `.github/workflows` ve `package.json`'da yalnız yeni testin / ekran senaryosunun satırı.
-- GÖÇ: sürümde TEK göç, numarası 71 (son göç 70). Yalnız ekleyici ve eşgüçlü; hiçbir eski satır doldurulmaz, eski satır bugünkü sayıyı verir. Yeni tablo / kolon `plan-reader.mjs` sınıflarına, `sema-kapisi-bs7` ve geri yükleme testlerine işlenir; `devir-yenile-surum-255` yeşil kalır. Görevinizde yazmıyorsa göç açılmaz.
+- GÖÇ YOK (ET-56): 2.5.8'in ilk ve ikinci dalgasında veri tabanı düzeni DEĞİŞMEZ; yeni tablo / kolon / göç açılmaz. İşiniz göçsüz yapılamıyorsa durun, raporda yazın. (Göç 71 yalnız Adım 2'de, Teklif ve DEĞERSİZ paketlerinde açılır; kuralı o paketlerin görev metnindedir.)
 
 ## Yazım ve ekran
 - Ürettiğiniz her ad (düğme, başlık, kolon, seçenek) her sözcüğü büyük harfle; cümleler cümle düzeninde. Hata ve soru cümlesi: ne oldu, neden, ne yapmalı; iç kod ve İngilizce yok.

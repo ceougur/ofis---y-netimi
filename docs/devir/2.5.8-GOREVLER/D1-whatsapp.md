@@ -26,5 +26,5 @@ ET-51'de önce denenir: e-Belge kullanım kaydı (`server/app.mjs:280`) bozulurs
 _(kullanıcı yanıtı bekleniyor)_
 
 ## Bitti ölçüsü
-`test/whatsapp-yenileme-258.test.mjs` ve `test/kapi-wa-yenile-258.test.mjs` planda sayılan bütün hücrelerle; whatsapp-w7-bagla-248'e dört hücre. Sahte Meta dolmuş anahtarı ve başka uygulamanınkini reddeder (ders 61). Planın "Komşular" listesi yeşil. Ekran görüntüsü: Bağlantı Süresi'nin üç hâli (yenilenir, deneme düştü, son 7 gün).
+`test/whatsapp-yenileme-258.test.mjs` ve `test/kapi-wa-yenile-258.test.mjs` planda sayılan bütün hücrelerle; whatsapp-w7-bagla-248'e dört hücre. Sahte Meta dolmuş anahtarı ve başka uygulamanınkini reddeder (ders 61). Planın "Komşular" listesi yeşil; adı planda geçmeyenler: whatsapp-213, eh3-yurt-disi-numara-254, whatsapp-w3-saklama-250, whatsapp-u5-teslim-denemesi-gocu-248, whatsapp-tur1-bildirim-yolu-250, whatsapp-w5-sablon, whatsapp-w1a-goc-250, whatsapp-tur3-250, whatsapp-bs1-hata-kodu-250, whatsapp-g1-graph-surum-250. Ekran görüntüsü: Bağlantı Süresi'nin üç hâli (yenilenir, deneme düştü, son 7 gün).
 Raporda ayrıca: canlıya yükleme adımları (sıra: önce kapıcı, sonra yayın), geri alma yolu, ilk gerçek sınamanın adımları (planın "İLK GERÇEK SINAMA" bölümünden, tarihleriyle).
