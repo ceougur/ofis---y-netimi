@@ -37,6 +37,7 @@ export const LABEL_SLOTS = Object.freeze({
   // v2.1.0: Fatura ve Raporlar düğmeleri kalemle düzenleyicide görünüyordu ama kaydedilemiyordu ("Bu başlık değiştirilemez"); Banka yeni.
   "side.invoices": { max: 32, name: "Operasyon Merkezi: Fatura" },
   "side.bank": { max: 32, name: "Operasyon Merkezi: Banka" },
+  "side.offers": { max: 32, name: "Operasyon Merkezi: Teklif" },
   "side.analytics": { max: 32, name: "Operasyon Merkezi: Raporlar" },
   "side.liens": { max: 32, name: "Operasyon Merkezi: Haciz Uyarıları" },
   "side.reports": { max: 32, name: "Operasyon Merkezi: Personel Raporu" },
