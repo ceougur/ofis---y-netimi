@@ -2670,7 +2670,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
   // Edilecek Borç', ödeme gününde vadeli)"): çek / senetle (tedarikçiye verilen / ciro edilen evrak — cari satırı source 'cheque') ve banka kaynaklı (POS komisyon tahsili
   // — source 'bank', origin 'pos-fee') verilen avans da kalemdir; gecikmiş toplamı her ekranda aynı (EK-1 §1 (iii)). Kalemin hareketi carinin defterinde (Kayda Git).
   const RECEIVABLE_ITEM_ORIGINS = new Set(["account", "stock", "invoice", "cheque", "pos-fee"]);
-  const dueItemOf = item => item.lineId && ((DUE_ITEM_KINDS.has(item.kind) && item.due) || (item.side === "receivable" && item.kind !== "invoice" && RECEIVABLE_ITEM_ORIGINS.has(item.origin)));
+  // 2.5.8 ET-57 (S-258-14 = A; S-KS35-6 = A, S96 = A): Mahsup Et'in kilitli döneme sığmayan kısmı (origin 'offset') iki yönde de kalemdir — kilitsiz dosyada aynı borç faturanın kalanında görünür.
+  const dueItemOf = item => item.lineId && (item.origin === "offset" || (DUE_ITEM_KINDS.has(item.kind) && item.due) || (item.side === "receivable" && item.kind !== "invoice" && RECEIVABLE_ITEM_ORIGINS.has(item.origin)));
   function openDueItems(day = today()) {
     const all = invoiceModule()?.allObligations ? invoiceModule().allObligations() : null;
     if (!all) return [];
@@ -2689,6 +2690,11 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       const owner = store.get("SELECT name, phone, ref_no AS refNo, type FROM accounts WHERE id = ? AND deleted_at IS NULL", row.accountId);
       if (owner) rowsById.set(id, { ...row, ...owner, source: "" });
     }
+    // Mahsubun kesilen kısmının cari satırı yoktur: gün ve açıklama mahsup kaydından, tutar kalemden.
+    const cuts = new Map(wanted.filter(item => item.origin === "offset").map(item => [item.lineId, item]));
+    if (cuts.size) for (const row of store.all(`SELECT 'offset-cut:' || o.id AS id, o.account_id AS accountId, o.date, o.note, a.name, a.phone, a.ref_no AS refNo, a.type
+      FROM json_each(?) j JOIN invoice_offsets o ON o.id = substr(j.value, 12) JOIN accounts a ON a.id = o.account_id AND a.deleted_at IS NULL`, JSON.stringify([...cuts.keys()])))
+      rowsById.set(row.id, { ...row, amount: cuts.get(row.id).amount, note: row.note || "Mahsup Et", source: "", dueDate: "", expectedDate: "" });
     // 2.5.5 (S-PG-6; go-sozlesme.md §7): Tedarikçi / Diğer carisine verilen, karşılığı girilmemiş ödeme kendi adıyla (avans: true) — tutar, gün, durum, yön, kimlik AYNEN. POS İadesi değil.
     const posRefunds = expenses.posRefundIds(wanted.filter(item => item.origin === "account" && isAdvanceItem(item, { type: rowsById.get(item.lineId)?.type })).map(item => item.lineId));
     const out = [];

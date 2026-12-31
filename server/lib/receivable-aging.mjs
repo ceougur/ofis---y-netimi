@@ -59,6 +59,19 @@ function openPurchaseReturns(store, accounts, day) {
 }
 
 /**
+ * 2.5.8 ET-57 (S-258-14 = A): Mahsup Et'in kilitli döneme sığmayan AÇIK kısmı mahsup gününün faturasız hareketidir (kaynak: tek borç sırası, origin 'offset'; cari satırı yoktur). Yalnız mahsubu ve
+ * faturasız kalanı olan caride okunur. skip: kalanı çağıranda kendi kalemi olan kesimler.
+ */
+function offsetCutsOf(store, day, skip) {
+  if (!store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'invoice_offsets'")) return () => [];
+  const owners = new Set(store.all("SELECT DISTINCT account_id AS id FROM invoice_offsets").map(row => row.id));
+  let input = null;
+  return accountId => (owners.has(accountId) ? buildObligations((input ||= createObligationInput({ store })).accountInput(accountId, day)).items : [])
+    .filter(item => item.origin === "offset" && item.side === "receivable" && item.remaining > 0.005 && !skip?.has(item.lineId))
+    .map(item => ({ id: item.lineId, accountId, date: item.date, amount: item.remaining }));
+}
+
+/**
  * accounts: [{ id, name, balance }] (silinmemiş cariler; balance cari kartı bakiyesi, borç artı). items: [{ accountId, date, amount, … }] carinin
  * kalemleri (açık taksit, açık satış faturası; tutar TL). Dönüş: { items: düşülmüş kalemler (tutarı 0'a inen çıkar), unbilled: [{ accountId, name, date,
  * amount }] }. day: bugün (dağıtılacak hareket bulunamazsa faturasız kalemin tarihi). skip (2.4.6 madde 11; isteğe bağlı): kalanı kendi kalemi olan cari
@@ -84,8 +97,14 @@ export function reconcileReceivables(store, { accounts = [], items: given = [], 
   // Geçmiş yalnız faturasız kalanı olan caride okunur (movesOf). Açık iade belgesi kalemi ve fatura kalemi bugünkü yoldan.
   const withHistory = historyAccounts(store);
   const skipped = withHistory.size && skip ? new Set([...skip].map(sourceOf)) : null;
+  const cutsOf = offsetCutsOf(store, day, skip);
   const movesOf = accountId => {
-    const own = moves.get(accountId) || [];
+    const own = [...(moves.get(accountId) || [])];
+    // Kesim kendi gününün sırasına girer; devrin vadesiz özet satırları yine en sonda (aşağıdaki sorgunun sırası).
+    for (const cut of cutsOf(accountId)) {
+      const index = own.findIndex(row => row.date < cut.date || (row.devirRun && !row.dueDate));
+      own.splice(index < 0 ? own.length : index, 0, cut);
+    }
     return withHistory.has(accountId) ? [...own, ...(historyMovements(store, accountId) || []).filter(row => !skipped?.has(row.id))].sort((a, b) => (a.date > b.date ? -1 : a.date < b.date ? 1 : 0)) : own;
   };
   const hasEntries = Boolean(store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'account_entries'"));
