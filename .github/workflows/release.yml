@@ -151,6 +151,7 @@ jobs:
       - run: npm run test:senaryo-silinenler-258
       - run: npm run test:senaryo-fiyat-sorusu-258
       - run: npm run test:senaryo-devir-fatura-258
+      - run: npm run test:senaryo-toplu-200-258
       - run: npm run test:senaryo-ana-ekran-256
       - run: npm run test:senaryo-kutular-256
       - run: npm run test:senaryo-kilit-kural-farki-251

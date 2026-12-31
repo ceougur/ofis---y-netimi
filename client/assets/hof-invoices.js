@@ -3331,7 +3331,7 @@
     });
     if (!go) return;
     try {
-      const result = await HOF.api("/api/workspace/invoices/bulk-issue", { method: "POST", body: { ids: docs.map(doc => doc.id) } });
+      const result = await bulkSend("/api/workspace/invoices/bulk-issue", bulkBody(docs, "issue"));
       bulkOutcome(result, "kaydedildi", "kaydedilemedi");
       // Dar kontrol 2.4.3: entegratör girişi reddedildi / EDM'ye ulaşılamadı — belgeler numarasız Gönderilecekler'de (tek ileti).
       if (result.notice) HOF.toast(result.notice, { type: "error", timeout: 12000 });
@@ -3428,7 +3428,7 @@
         if (closed) throw new Error(closed);
         let result;
         try {
-          result = await bulkWithNegative("/api/workspace/invoices/bulk-delete", { ids: docs.map(doc => doc.id), reason: data.reason, force: true, typedCount: bulkNeedsCount(docs) ? docs.length : 0, ...(posCount ? { posOutcome: posOutcomeOf(data) } : {}) }, "delete");
+          result = await bulkWithNegative("/api/workspace/invoices/bulk-delete", { ...bulkBody(docs, "delete"), reason: data.reason, force: true, typedCount: bulkNeedsCount(docs) ? docs.length : 0, ...(posCount ? { posOutcome: posOutcomeOf(data) } : {}) }, "delete");
         } catch (error) {
           if (error?.data?.code !== "bulk-count-required") throw error;
           // Hiçbir belge silinmedi: seçili taslak bu arada kaydedilmiş. Pencere güncel listeyle yeniden açılır ve adet sorar.
@@ -3456,7 +3456,7 @@
       fields: [{ name: "reason", label: "İptal Nedeni", maxlength: 300, placeholder: "ör. Yanlış cariye kaydedildi", autofocus: true }, ...(posCount ? [posOutcomeField(posCount)] : [])],
       submitLabel: "Seçilenleri İptal Et",
       onSubmit: async data => {
-        const result = await bulkWithNegative("/api/workspace/invoices/bulk-cancel", { ids: docs.map(doc => doc.id), reason: data.reason, ...(posCount ? { posOutcome: posOutcomeOf(data) } : {}) }, "cancel");
+        const result = await bulkWithNegative("/api/workspace/invoices/bulk-cancel", { ...bulkBody(docs, "cancel"), reason: data.reason, ...(posCount ? { posOutcome: posOutcomeOf(data) } : {}) }, "cancel");
         bulkOutcome(result, "iptal edildi", "iptal edilemedi");
         // K4: iptal edilen belgeye bağlı şüpheli cari tahsilatı artık şüpheliden düşüyor; belge numarasıyla söylenir.
         for (const item of (result.results || []).filter(item => item.ok && item.notices?.length)) HOF.toast(`${item.displayNo || item.number}: ${item.notices.join(" ")}`, { type: "info", timeout: 12000 });
@@ -3465,10 +3465,42 @@
       },
     });
   }
+  // Sunucu bir istekte en çok 200 belge işler (bulkIds); fazlası parça parça gider. Sunucu yalnız parçanın içini sıralar: seçim parçalanmadan önce aynı sırayla dizilmezse sonraki
+  // parçanın eski tarihli taslağı öncekinin yenisinden sonra numara alır, iadesi sonraki parçada kalan fatura da silinmez.
+  const BULK_PART = 200;
+  const bulkStamp = doc => `${doc.issueDate || ""} ${doc.issueTime || ""} ${doc.createdAt || ""}`;
+  const BULK_ORDER = {
+    issue: (a, b) => bulkStamp(a).localeCompare(bulkStamp(b)),
+    cancel: (a, b) => `${b.issueDate || ""} ${b.createdAt || ""}`.localeCompare(`${a.issueDate || ""} ${a.createdAt || ""}`),
+    delete: (a, b) => Number(isReturn(b.kind)) - Number(isReturn(a.kind)) || bulkStamp(b).localeCompare(bulkStamp(a)),
+  };
+  // selected: seçimin tamamı (silme kaydı parçanın değil seçimin sayısını yazar).
+  const bulkBody = (docs, verb) => ({ ids: [...docs].sort(BULK_ORDER[verb]).map(doc => doc.id), ...(docs.length > BULK_PART ? { selected: docs.length } : {}) });
+  /** Parçaları sırayla gönderir, sonuçları birleştirir. Hiçbir belge işlenmeden gelen hata olduğu gibi çıkar; sonraki parçada gelirse stopped: { message, ids } (sonucu alınamayan belgeler). */
+  async function bulkSend(url, body, before = null) {
+    const results = new Map((before?.results || []).map(item => [item.id, item]));
+    let { batch = null, notice = "" } = before || {};
+    let stopped = null;
+    for (let at = 0; at < body.ids.length; at += BULK_PART) {
+      const ids = body.ids.slice(at, at + BULK_PART);
+      try {
+        const part = await HOF.api(url, { method: "POST", body: { ...body, ids, ...(body.typedCount ? { typedCount: ids.length } : {}), ...(batch ? { batch } : {}) } });
+        for (const item of part.results || []) results.set(item.id, item);
+        batch = part.batch || batch;
+        notice = notice || part.notice || "";
+      } catch (error) {
+        if (!before && !at) throw error;
+        stopped = { message: error?.message || String(error), ids: body.ids.slice(at) };
+        break;
+      }
+    }
+    return { results: [...results.values()], batch, notice, stopped };
+  }
   // Yargıç K3: toplu iptal/silmede Uyar'daki banka hesabını eksiye düşüren belgeler (409 cash-negative + accountId) için TEK soru; onaylanırsa yalnız o
   // belgeler negativeOk ile yeniden gönderilir. Engelle'deki (cash-blocked) belge sorulmaz, nedeniyle "yapılamadı" listelenir.
   async function bulkWithNegative(url, body, verb) {
-    const result = await HOF.api(url, { method: "POST", body });
+    const result = await bulkSend(url, body);
+    if (result.stopped) return result;
     // Hakem K5: banka hesabının reddi cash-negative + accountId (Kasa'nınki accountId'siz; toplu işlemde Kasa sorulmaz, "yapılamadı" listelenir).
     const risky = (result.results || []).filter(item => !item.ok && item.code === "cash-negative" && item.accountId);
     if (!risky.length) return result;
@@ -3478,17 +3510,18 @@
       HOF.toast(`${no}: ${risky.length.toLocaleString("tr-TR")} belge banka hesabını eksiye düşürecekti.`, { type: "info" });
       return result;
     }
-    const again = await HOF.api(url, { method: "POST", body: { ...body, ids: risky.map(item => item.id), negativeOk: true, ...(body.typedCount === undefined ? {} : { typedCount: body.typedCount ? risky.length : 0 }), ...(result.batch ? { batch: result.batch } : {}) } });
-    const byId = new Map((again.results || []).map(item => [item.id, item]));
-    return { ...result, results: (result.results || []).map(item => byId.get(item.id) || item) };
+    return bulkSend(url, { ...body, ids: risky.map(item => item.id), negativeOk: true }, result);
   }
   function bulkOutcome(result, doneWord, failWord) {
-    const failed = (result.results || []).filter(item => !item.ok);
-    const done = (result.results || []).length - failed.length;
-    // Başarısızlar seçili kalır (kullanıcı tek tek bakar); başarılılar seçimden düşer.
-    view.selected = new Set(failed.map(item => item.id));
+    const rest = result.stopped?.ids || [];
+    const done = (result.results || []).filter(item => item.ok).length;
+    const failed = (result.results || []).filter(item => !item.ok && !rest.includes(item.id));
+    // Başarısızlar ve yarıda kalanlar seçili kalır (kullanıcı tek tek bakar); başarılılar seçimden düşer.
+    view.selected = new Set([...failed.map(item => item.id), ...rest]);
     const detail = failed.slice(0, 3).map(item => `${item.number || item.displayNo || item.accountName || item.id}: ${item.message}`).join(" · ");
-    HOF.toast(`${done.toLocaleString("tr-TR")} belge ${doneWord}${failed.length ? `; ${failed.length.toLocaleString("tr-TR")} belge ${failWord}: ${detail}${failed.length > 3 ? " …" : ""}` : "."}`, { type: failed.length ? "error" : "success", timeout: failed.length ? 12000 : 5000 });
+    const cut = rest.length ? `; işlem yarıda kaldı, kalan ${rest.length.toLocaleString("tr-TR")} belge seçili bırakıldı: ${result.stopped.message}` : "";
+    const bad = failed.length || rest.length;
+    HOF.toast(`${done.toLocaleString("tr-TR")} belge ${doneWord}${failed.length ? `; ${failed.length.toLocaleString("tr-TR")} belge ${failWord}: ${detail}${failed.length > 3 ? " …" : ""}` : ""}${cut || (failed.length ? "" : ".")}`, { type: bad ? "error" : "success", timeout: bad ? 12000 : 5000 });
   }
   // Gözden geçirme 2.4.3 (S2): Gönderilecekler'in tamamı (sayfadaki ≤200 satır değil); sunucunun verdiği toplam, yoksa listedeki sayı.
   function pendingTotal(data) {

@@ -4869,8 +4869,15 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     ok(res, await issueDraft(user, params.id, body, null, { payHint: true }));
   });
   // Toplu işlemler (v2.0.15, QA A6): seçilen taslaklar tarih sırasıyla kesilir, seçilen belgeler iptal edilir. Her belge
-  // kendi işleminde (biri düşerse diğerleri etkilenmez); sonuç belge belge döner. En çok 200 belge.
-  const bulkIds = body => [...new Set((Array.isArray(body.ids) ? body.ids : []).map(value => text(value)).filter(Boolean))].slice(0, 200);
+  // kendi işleminde (biri düşerse diğerleri etkilenmez); sonuç belge belge döner. Bir istekte en çok 200 belge (ekran fazlasını parça parça gönderir); fazlası sessizce atılmaz.
+  const BULK_MAX = 200;
+  const bulkIds = body => {
+    const ids = [...new Set((Array.isArray(body.ids) ? body.ids : []).map(value => text(value)).filter(Boolean))];
+    if (ids.length > BULK_MAX) throw new HttpError(400, `Bir istekte en çok ${BULK_MAX} belge işlenir; ${ids.length.toLocaleString("tr-TR")} belge gönderildi. Hiçbir belgeye dokunulmadı. Ne yapmalı: ekranı yenileyip yeniden deneyin; olmazsa en çok ${BULK_MAX} belge seçin.`, { code: "bulk-too-many", field: "ids" });
+    return ids;
+  };
+  // Parçalı gönderimde seçimin tamamı (silme kaydındaki "N belge seçilmişti"); anlamsız büyük değer okunmaz.
+  const bulkSelected = (body, ids) => (Number.isInteger(body.selected) && body.selected > ids.length && body.selected <= 100_000 ? body.selected : ids.length);
   // POS İşlemi seçimi (plan §3.8 Fatura): "refunded" = Müşteriye İade Edildi (varsayılan), "entry-error" = Kayıt Hatası (POS işlemi hiç olmadı).
   const posOutcomeOf = body => (text(body?.posOutcome) === "entry-error" ? "entry-error" : "refunded");
   // Hakem K5: banka hesabının eksi bakiye reddi Kasa'nınkiyle aynı kodu (cash-negative) taşır; accountId istemcinin sorusunu ayırır.
@@ -4927,7 +4934,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     // taşımıyordu — "Kayıt Hatası" seçilse de İptal İadesi yapılıyordu.
     const options = { reason: text(body.reason), force: body.force === true, cashForce: body.cashForce === true, negativeOk: typeof body.negativeOk === "boolean" ? body.negativeOk : undefined, confirmExternal: body.confirmExternal === true, localOnly: body.localOnly === true, confirmLocal: body.confirmLocal === true, posOutcome: posOutcomeOf(body) };
     const results = [];
-    const actor = batchUser(user, ids.length, body.batch, { store, now: clock, types: ["invoice.cancelled"] });
+    const actor = batchUser(user, bulkSelected(body, ids), body.batch, { store, now: clock, types: ["invoice.cancelled"] });
     // Yeni tarihli belge önce iptal edilir (iade faturası asıl faturadan önce; aynı seçimde ikisi de varsa sıra tutar).
     const rows = ids.map(id => {
       try {
@@ -5142,7 +5149,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       throw new HttpError(409, "Seçilenler arasında kaydedilmiş belge var. Silmek için seçili belge sayısını yazın.", { code: "bulk-count-required", documents });
     }
     const results = [];
-    const actor = batchUser(user, ids.length, body.batch, { store, now: clock, types: ["invoice.deleted", "invoice.draft.deleted"] });
+    const actor = batchUser(user, bulkSelected(body, ids), body.batch, { store, now: clock, types: ["invoice.deleted", "invoice.draft.deleted"] });
     for (const row of rows) {
       if (row.missing) {
         results.push({ id: row.id, ...bulkError(row.missing) });
