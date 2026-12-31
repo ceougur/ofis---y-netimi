@@ -171,6 +171,11 @@ async function surucu(ilkGun) {
       ac.kart.set(o.ad, { id: kart.id ?? kart.plan.id });
     },
     fatura_yaz: async o => {
+      // Formda yalnız BAŞKA siparişin satırı kalırsa istekte formun siparişi görünmez; denenen iki siparişin karışması olduğu için formun kendi siparişinden bir satır eklenir (istek zaten reddedilir).
+      if (o.siparis && o.satirlar?.length && o.satirlar.every(satir => satir.siparis && satir.siparis !== o.siparis)) {
+        const kendi = [...al(ac.siparis, o.siparis).satir.keys()][0];
+        o = { ...o, satirlar: [{ satir: kendi, miktar: "0.001" }, ...o.satirlar] };
+      }
       // Siparişten açılıp bütün satırları koparılmış faturada kutu İŞARETSİZ gelir (karar N28: sıradan faturadır); model işaretli okur. Kutu burada elle işaretlenir, düşen tutar yine karşılaştırılır.
       if (o.siparis && o.taksit && !("onceAvansiDus" in o) && o.satirlar?.every(satir => satir.satir === null)) {
         kutuElle += 1;
