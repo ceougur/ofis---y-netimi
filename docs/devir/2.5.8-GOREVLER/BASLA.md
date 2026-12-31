@@ -29,6 +29,7 @@ Başlattıktan sonra ajanların kaydından model ve efor bir kez okunur.
 | Ad | Görev metni | Şart |
 |---|---|---|
 | teklif-sunucu | T1-teklif-sunucu.md | yok (yanıtlandı; "Geri kalanını böyle yapacağım" tablosuna itiraz gelmedi) |
+| teklif-okuma (yalnız okur) | T0-teklif-okuma.md | yok |
 | teklif-ekran | T1-teklif-ekran.md | sunucunun SÖZLEŞME commit'i uzakta; S-258-47 yanıtlı |
 
 Teklif planını bağımsız göz daha okumadı: aynı anda yeni bir `destek-ajan` (efor `high`, yalnız okur) TEKLIF-PLANI ile iki T1 metnini çürütmeye çalışır: hangi günlük işte yanlış sayı çıkar; hangi mevcut yol (fatura düzenleme ve silme, Mahsup Et, stok, e-Belge, yıl sonu devri, yedek, yetki, telefon) plana girmemiş? Koddan gösterdiği eksik plana işlenir; çalışan teklif-sunucu'ya ek kapsam gönderilmez (ders 46), eklenen iş sonraki teklif ajanınındır; kural isteyen kullanıcıya sorulur.
