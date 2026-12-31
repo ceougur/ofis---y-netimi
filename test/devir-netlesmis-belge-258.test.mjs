@@ -4,7 +4,7 @@
 // İkiz: aynı işler devredilmemiş, 31.12 KİLİTLİ dosyada (kilitsiz ikizde Mahsup Et'in Gecikmiş'i başkadır — S-K4B2-4 = A).
 // "Nasıl bozulur?": tutar eksik / fazla · çek, karşılıksız çek · silinip geri yüklenir · mahsup kaldırılır · aynı anda iki istek · istek reddedilir · ay kilitlenir · bağ devirden önce ve sonra aynı faturaya
 //   · Devri Yenile (iki kez) · bütün cariler netleşmiş · taksitli fatura seçilmez · iki mahsup üst üste · tohumlu rastgele ikiz (iki yıl).
-// ESKİ KODDA KIRMIZI: seçici boş; mahsupta Alacak Yaz 600 yerine 200; ad "Borç Yaz".
+// ESKİ KODDA KIRMIZI: seçici boş; mahsupta Alacak Yaz 600 yerine 200; ad "Borç Yaz" (makbuzda ilk biçim "Satış Faturası" yazıyordu).
 // DERS 59 — hangi yanlış kod bu testi geçerdi? Yalnız listeye ekleyen → bağ 404; kalemi 0 yerine tutarıyla yazan → bakiye; satırı işlem dışında yazan → reddedilen istekten sonra satır 0; satırı 01.01'e yazan →
 //   KILIT (Mutabakat kapanmış dönem); Alacak Yaz'ın mahsubunu düşmeyen → AY3'ün ikinci adayı 350; Mutabakat'ı yalnız devir satırından tanıyan → "bütün cariler netleşmiş".
 import assert from "node:assert/strict";
@@ -22,6 +22,11 @@ import { islemler, saat } from "./fixtures/para-254-ortak.mjs";
 import { rastgeleIkiz } from "./fixtures/devir-rastgele-bag-258.mjs";
 
 const alacakYaz = (gun, tutar) => elle(gun, async (p, o) => { o.e = (await p.kayit(o.C, "credit", tutar, g(gun))).entryId; });
+/** Serbest meslek makbuzu, açık. */
+const makbuz = (gun, tutar, vade) => elle(gun, async (p, o) => {
+  const { id } = await p.ok("makbuz", p.api.post(p.w("invoices"), { kind: "smm", scenario: "smm", accountId: o.C, issueDate: g(gun), stoppageRate: 0, lines: [{ name: "Danışmanlık", qty: 1, unitPrice: tutar, discountRate: 0, vatRate: 0 }], payment: { cash: [], cheques: [], endorse: [], rest: "open", dueDate: g(vade) }, force: true }));
+  o.f.push({ id, kind: "smm", fiyat: tutar, no: (await p.ok("makbuz oku", p.api.get(p.w(`invoices/${id}`)))).number });
+});
 const bagla = (gun, sira, tutar) => faturaya(gun, sira, tutar);
 const adaylar = async (p, f) => { const d = await p.ok("Mahsup Et", p.api.get(p.w(`invoices/${f.id}/offsets`))); return [...d.invoices.map(x => ({ ad: `${x.kindLabel} ${x.displayNo}`, gun: x.issueDate, kalan: x.shownOpen, tur: "invoice", id: x.id })), ...d.entries.map(x => ({ ad: x.label, gun: x.date, kalan: x.left, not: x.note, tur: "entry", id: x.id }))]; };
 /** Yeni yılın sira'ncı faturasını tek adayla mahsup et; aday (ad, gün, kalan) kaydedilir. */
@@ -50,6 +55,7 @@ const HUCRELER = {
   DUZELT: { ad: "bağsız tahsilat sonradan bağlanır", adim: [...ikili, tahsilat("11.01", 400), elle("12.01", async (p, o) => { const { entries } = await p.ok("cari", p.api.get(p.w(`accounts/${o.C}`))); const kayit = entries.find(row => row.kind === "in"); const hedef = (await p.secici(o.C))[0]; if (hedef) await p.ok("düzelt", p.api.put(p.w(`accounts/${o.C}/entries/${kayit.id}`), { kind: "in", amount: "150", date: "2027-01-11", note: kayit.note, method: "cash", invoiceId: hedef.id, cashForce: true, similarOk: true })); })], bakiye: -400, gecikmis: 0, acik: ["alış 400"] },
   KALDIR: { ad: "mahsup yapılır, kaldırılır", adim: [...ikili, fatura("09.01", 1000, "20.04"), mahsup("11.01", 2, 400), elle("12.01", async (p, o) => { const { offsets } = await p.ok("mahsuplar", p.api.get(p.w(`invoices/${o.f[2].id}/offsets`))); await p.ok("kaldır", p.api.del(p.w(`invoices/${o.f[2].id}/offsets/${offsets[0].id}`))); })], bakiye: 1000, gecikmis: 0, acik: ["alış 400", "satış 1000", "satış 400"] },
   ONCEBAG: { ad: "aynı faturaya devirden önce ve sonra tahsilat", adim: [...ikili, [g("03.01"), async (p, o) => p.kayit(o.C, "in", 100, "2027-01-03", { invoiceId: o.f[0].id, note: "ilk" }), { once: true }], bagla("11.01", 0, 200)], bakiye: -300, gecikmis: 0, acik: ["alış 400", "satış 100"] },
+  SMM: { ad: "makbuz 1.000, Alacak Yaz 1.000 netleşmiş; Ocak alışı 600 makbuzla mahsup", adim: [makbuz("05.12", 1000, "20.12"), alacakYaz("10.12", 1000), alis("09.01", 600, "20.04"), mahsup("11.01", 1, 600)], bakiye: -600, gecikmis: 0, acik: ["satış 400"] },
   AY: { ad: "satış 400, Alacak Yaz 600; Ocak satışı 900 Alacak Yaz'la mahsup", adim: [fatura("05.12", 400, "20.12"), alacakYaz("10.12", 600), fatura("09.01", 900, "20.04"), mahsup("11.01", 1, 600)], bakiye: 700, gecikmis: 400, acik: ["satış 300", "satış 400"], aday: [[["Alacak Yaz", 600]]] },
   AY2: { ad: "satış 600 Alacak Yaz'ın tamamını almış", adim: [fatura("05.12", 600, "20.12"), alacakYaz("10.12", 600), fatura("09.01", 900, "20.04"), mahsup("11.01", 1, 600)], bakiye: 900, gecikmis: 600, acik: ["satış 300", "satış 600"], aday: [[["Alacak Yaz", 600]]] },
   // Gecikmiş net sıradan (S-K4B2-4 = A): 300 tahsilat ilk mahsubun açtığı 250'yi ve yeni faturanın 50'sini kapatır, ikinci mahsup 350 açar.
@@ -119,10 +125,10 @@ describe("2.5.8 — geçen yılın netleşmiş belgesi yeni yılda seçilir (dev
     assert.deepEqual(sonuc.devirli.ek.ilkBag, [{ bag: "", basvuru: 1 }]);
   });
   it("Mahsup Et'te geçen yılın faturası devirsizdeki gibi: türü, numarası, belge günü", () => {
-    for (const no of ["C", "KALDIR"]) {
+    for (const [no, tur, sira, gun] of [["C", "Alış Faturası", 1, "2026-12-10"], ["KALDIR", "Alış Faturası", 1, "2026-12-10"], ["SMM", "Serbest Meslek Makbuzu", 0, "2026-12-05"]]) {
       assert.deepEqual(sonuc.devirli.ek.aday[no].map(liste => liste.map(([ad, gun, kalan]) => [ad.replace(/\S+$/, ""), gun, kalan])), sonuc.ikiz.ek.aday[no].map(liste => liste.map(([ad, gun, kalan]) => [ad.replace(/\S+$/, ""), gun, kalan])));
-      assert.equal(sonuc.devirli.ek.aday[no][0][0][0], `Alış Faturası ${sonuc.devirli.ek.no[no][1]}`);
-      assert.equal(sonuc.devirli.ek.aday[no][0][0][1], "2026-12-10");
+      assert.equal(sonuc.devirli.ek.aday[no][0][0][0], `${tur} ${sonuc.devirli.ek.no[no][sira]}`);
+      assert.equal(sonuc.devirli.ek.aday[no][0][0][1], gun);
     }
     assert.equal(sonuc.devirli.ek.aday.AY[0][0][1], "2026-12-10", "Alacak Yaz hareket günüyle");
   });
@@ -174,13 +180,34 @@ describe("2.5.8 — kalem seçildiği işlemde yazılır", () => {
   });
 });
 
-describe("2.5.8 — mahsuba giren geçen yıl kaydı Devri Yenile oturumunda değişir (S-YEN-1 = A)", () => {
+// S-YEN-1 = A: Devri Yenile, yeni yılda bağlı tutarın ALTINA inen (ya da kalkan) belgede durur. Ölçü belgenin kendi tutarıdır, 31.12'de netleşmemiş kısmı değil.
+// DERS 59 — hangi yanlış kod geçerdi? NET kalemle ölçen (2.5.7) → "yeter" hücrelerinin hepsi durur, "alış 100'e iner" geçer; yalnız mahsupta açılan satırı tam tutarla ölçen → kısmen netleşmiş Alacak Yaz;
+//   yalnız Alacak Yaz'ı ölçen → fatura hücreleri; eski mahsubu düşmeyen → "200'ü eski yılda mahsup edilmiş"; hiç durmayan → iptal ve silme.
+describe("2.5.8 — yeni yılda seçilmiş geçen yıl belgesi Devri Yenile oturumunda değişir (S-YEN-1 = A)", () => {
+  const yaz = tutar => (q, o) => q.ok("Alacak Yaz düzelt", q.api.put(q.w(`accounts/${o.C}/entries/${o.e}`), { kind: "credit", amount: String(tutar), date: "2026-12-10", note: "x" }));
+  const duzenle = (sira, gun, tutar) => (q, o) => q.vadeDegistir(o.C, { ...o.f[sira], fiyat: tutar }, g(gun), 1, { rest: "open" }, "2026-12-20");
+  const iptal = sira => (q, o) => q.iptal(o.f[sira].id);
+  const unutulan = (tutar, ek = {}) => (q, o) => q.fatura(o.C, "2026-12-15", 1, { rest: "open" }, { fiyat: tutar, vade: "2026-12-20", ...ek });
+  const durur = (bag, sonuc) => new RegExp(`${bag}(?:: bağlı olduğu devir kalemi düzeltmeden sonra kalmıyor \\(önceki tutar ${sonuc}|, düzeltilen kalem ${sonuc})`);
   const ALACAK = [fatura("05.12", 600, "20.12"), alacakYaz("10.12", 600), fatura("09.01", 900, "20.04"), mahsup("11.01", 1, 600)];
+  const KISMEN = [fatura("05.12", 400, "20.12"), alacakYaz("10.12", 500), fatura("09.01", 900, "20.04"), mahsup("11.01", 1, 300)];
+  const ALIS = [...ikili, fatura("09.01", 900, "20.04"), mahsup("11.01", 2, 400)];
+  const m = tutar => `11\\.01\\.2027 tarihli mahsup ${tutar},00 TL`;
   const OTURUM = {
-    "Alacak Yaz silinir": { adim: ALACAK, is: (q, o) => q.api.del(q.w(`accounts/${o.C}/entries/${o.e}`)), neden: /11\.01\.2027 tarihli mahsup 600,00 TL: bağlı olduğu devir kalemi düzeltmeden sonra kalmıyor \(önceki tutar 600,00 TL\)/ },
-    "Alacak Yaz 300'e iner": { adim: ALACAK, is: (q, o) => q.api.put(q.w(`accounts/${o.C}/entries/${o.e}`), { kind: "credit", amount: "300", date: "2026-12-10", note: "x" }), neden: /11\.01\.2027 tarihli mahsup 600,00 TL, düzeltilen kalem 300,00 TL \(önceki 600,00 TL\)/ },
-    "Alacak Yaz 700'e çıkar": { adim: ALACAK, is: (q, o) => q.api.put(q.w(`accounts/${o.C}/entries/${o.e}`), { kind: "credit", amount: "700", date: "2026-12-10", note: "x" }), bakiye: 800, acik: ["satış 300", "satış 600"] },
-    "seçilmiş alış faturası iptal edilir": { adim: [...ikili, fatura("09.01", 900, "20.04"), mahsup("11.01", 2, 400)], is: (q, o) => q.api.post(q.w(`invoices/${o.f[1].id}/cancel`), { reason: "x", force: true, cashForce: true, stockForce: true }), bakiye: 1300, acik: ["satış 400", "satış 900"] },
+    "Alacak Yaz silinir": { adim: ALACAK, is: [(q, o) => q.ok("sil", q.api.del(q.w(`accounts/${o.C}/entries/${o.e}`)))], neden: durur(m(600), "600,00 TL\\)") },
+    "Alacak Yaz 300'e iner": { adim: ALACAK, is: [yaz(300)], neden: durur(m(600), "300,00 TL \\(önceki 600,00 TL\\)") },
+    "Alacak Yaz 700'e çıkar": { adim: ALACAK, is: [yaz(700)], bakiye: 800, acik: ["satış 300", "satış 600"] },
+    "kısmen netleşmiş Alacak Yaz 400'e iner, 300 mahsuba yeter": { adim: KISMEN, is: [yaz(400)], bakiye: 900, acik: ["satış 400", "satış 600"] },
+    "Alacak Yaz'a dokunulmaz, eski satış 500 olur": { adim: KISMEN, is: [duzenle(0, "05.12", 500)], bakiye: 900, acik: ["satış 500", "satış 600"] },
+    "Alacak Yaz'a dokunulmaz, unutulan 100'lük satış eklenir": { adim: KISMEN, is: [unutulan(100)], bakiye: 900, acik: ["satış 100", "satış 400", "satış 600"] },
+    "Alacak Yaz 250'ye iner, eski satış iptal": { adim: KISMEN, is: [yaz(250), iptal(0)], neden: durur(m(300), "250,00 TL \\(önceki 500,00 TL\\)") },
+    "Alacak Yaz'ın 200'ü eski yılda mahsup edilmiş, 500'e iner": { adim: [fatura("05.12", 200, "20.12"), fatura("06.12", 400, "21.12"), alacakYaz("10.12", 600), mahsup("12.12", 0, 200), fatura("09.01", 900, "20.04"), mahsup("11.01", 2, 400)], is: [yaz(500)], neden: durur(m(400), "300,00 TL \\(önceki 400,00 TL\\)") },
+    "netleşmiş alış 100'e iner": { adim: ALIS, is: [duzenle(1, "10.12", 100)], neden: durur(m(400), "100,00 TL \\(önceki 400,00 TL\\)") },
+    "netleşmiş alış iptal edilir": { adim: ALIS, is: [iptal(1)], neden: durur(m(400), "400,00 TL\\)") },
+    "netleşmemiş alışa dokunulmaz, unutulan 400'lük satış eklenir": { adim: [alis("10.12", 400, "20.12"), fatura("09.01", 900, "20.04"), mahsup("11.01", 1, 400)], is: [unutulan(400)], bakiye: 900, acik: ["satış 400", "satış 500"] },
+    "300 tahsilat bağlı netleşmiş satış 350 olur": { adim: [...ikili, bagla("11.01", 0, 300)], is: [duzenle(0, "05.12", 350)], bakiye: -350, acik: ["alış 400", "satış 50"] },
+    "300 tahsilat bağlı netleşmiş satış 250 olur": { adim: [...ikili, bagla("11.01", 0, 300)], is: [duzenle(0, "05.12", 250)], neden: durur("11\\.01\\.2027 tarihli tahsilat 300,00 TL", "250,00 TL \\(önceki 400,00 TL\\)") },
+    "çek bağlı netleşmiş satış iptal edilir": { adim: [...ikili, elle("11.01", async (p, o) => cek("11.01", 400, "01.04", { invoiceId: (await p.secici(o.C))[0].id })[1](p, o))], is: [iptal(0)], neden: /11\.01\.2027 tarihli [^"]*çek[^"]*: bağlı olduğu devir kalemi düzeltmeden sonra kalmıyor/ },
   };
   for (const [ad, h] of Object.entries(OTURUM)) it(ad, { timeout: 200_000 }, async () => {
     await kos({ devirli: true, hucreler: { X: { adim: h.adim } }, okumalar: ["2027-01-20"], raporlu: false, sonra: async ({ p, O, side, company }) => {
@@ -191,13 +218,46 @@ describe("2.5.8 — mahsuba giren geçen yıl kaydı Devri Yenile oturumunda de�
       const q = islemler(side.api, company, adres);
       const kilit = gun => q.ok("oturum kilidi", side.api.put(adres("/api/admin/period-lock"), { lockedUntil: gun, force: true }));
       await kilit("2026-11-30");
-      await q.ok("oturumdaki düzeltme", h.is(q, o));
+      for (const is of h.is) await is(q, o);
       await kilit("2026-12-31");
       const son = await bitir(side.api, job);
-      if (h.neden) assert.match(JSON.stringify(son.nedenler || son).replaceAll("\\u00a0", " "), h.neden);
+      if (h.neden) assert.match(JSON.stringify(son.nedenler || son).replaceAll("\u00a0", " "), h.neden);
       else assert.equal(son.state, "done", JSON.stringify(son.nedenler || son).slice(0, 900));
       assert.deepEqual([(await p.oku(o.C)).bakiye / 100, await acikListe(p, o.C)], h.neden ? once : [h.bakiye, h.acik]);
       await p.mutabakat("oturumdan sonra");
+    } });
+  });
+  it("ikinci devir: 2026 belgesi 2028'de mahsup edilir; 2027 oturumunda başka belge eklenince Bitir biter, belgenin kendisi ödenince durur", { timeout: 300_000 }, async () => {
+    const NET = ["NET", "YAZ", "ODE"];
+    await kos({ devirli: true, hucreler: { NET: { adim: ikili }, YAZ: { adim: [fatura("05.12", 400, "20.12"), alacakYaz("10.12", 500)] }, ODE: { adim: ikili } }, okumalar: [], raporlu: false, sonra: async ({ p, O, side, company, s }) => {
+      s.gun("2028-01-05");
+      await devret(side.api, company, "2027-12-31");
+      s.gun("2028-01-11");
+      for (const ad of NET) {
+        const o = O[ad];
+        const f = await p.fatura(o.C, "2028-01-11", 1, { rest: "open" }, { fiyat: 900, vade: "2028-04-20" });
+        const [aday] = await adaylar(p, f);
+        await p.mahsup(f.id, aday.tur, aday.id, ad === "YAZ" ? 300 : 400, "2028-01-11");
+      }
+      const oturumda = async is => {
+        const job = await yenileBaslat(side.api, company);
+        const adres = url => `${at(url, company)}&hofArchive=2027&yenile=${job.id}`;
+        const q = islemler(side.api, company, adres);
+        const kilit = gun => q.ok("oturum kilidi", side.api.put(adres("/api/admin/period-lock"), { lockedUntil: gun, force: true }));
+        await kilit("2027-11-30");
+        await is(q);
+        await kilit("2027-12-31");
+        return bitir(side.api, job);
+      };
+      const son = await oturumda(async q => { for (const ad of ["NET", "YAZ"]) await q.fatura(O[ad].C, "2027-12-15", 1, { rest: "open" }, { fiyat: 100, vade: "2027-12-20" }); });
+      assert.equal(son.state, "done", JSON.stringify(son.nedenler || son).slice(0, 900));
+      const hal = async () => Object.fromEntries(await Promise.all(NET.map(async ad => [ad, [(await p.oku(O[ad].C)).bakiye / 100, await acikListe(p, O[ad].C)]])));
+      const beklenen = { NET: [1000, ["satış 100", "satış 400", "satış 500"]], YAZ: [900, ["satış 100", "satış 400", "satış 600"]], ODE: [900, ["satış 400", "satış 500"]] };
+      assert.deepEqual(await hal(), beklenen);
+      const duran = await oturumda(async q => q.kayit(O.ODE.C, "out", 400, "2027-12-20", { invoiceId: (await q.secici(O.ODE.C, "purchase"))[0].id }));
+      assert.match(JSON.stringify(duran.nedenler || duran).replaceAll("\u00a0", " "), /Cari ODE[^"]*11\.01\.2028 tarihli mahsup 400,00 TL: bağlı olduğu devir kalemi düzeltmeden sonra kalmıyor/);
+      assert.deepEqual(await hal(), beklenen);
+      await p.mutabakat("ikinci devirden sonra");
     } });
   });
 });

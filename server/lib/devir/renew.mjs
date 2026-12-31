@@ -14,10 +14,11 @@ import { nextDayOf, writeOpenings } from "./apply.mjs";
 import { ARCHIVE_ROOT, archiveDirOf, archiveFileOf, readArchiveFacts, readDevirYears } from "./archives.mjs";
 import { ARCHIVE_TRASH_DIR } from "./swap.mjs";
 import { invoiceItemKey, invoiceShareKey } from "./doubtful-piece.mjs";
-import { kalemKunyesi, writtenByDevir } from "./open-items.mjs";
+import { sourceOf } from "./history.mjs";
+import { entryOffsets, kalemKunyesi, pastManualEntries, writtenByDevir } from "./open-items.mjs";
 import { doubtfulState } from "../bank/doubtful.mjs";
 import { createObligationInput } from "../obligation-input.mjs";
-import { buildObligations } from "../obligation-queue.mjs";
+import { buildObligations, devirSideOf } from "../obligation-queue.mjs";
 import { DEVIR_PRICES_KEY, devirPricesOf, lastTraceAt, newYearPrices, refreshCardPrices, writeDevirPrices } from "../stock-price.mjs";
 
 export const RENEW_JOURNAL = "devri-yenile.json";
@@ -276,6 +277,26 @@ export function bondsOfNewYear(store) {
 }
 
 /**
+ * Kalemi olmayan (31.12'de kapanmış ya da netleşmiş) belgenin mahsubu, devirde ya da ilk Devri Yenile'de arşiv başvurusuna çevrilmiştir; mahsup yaşar, bağın ölçüsü aynıdır.
+ * Dönüş: bondsOfNewYear biçiminde yeni Map (kalem kimliği devrin vereceği kimlik; cari: mahsubun carisi).
+ */
+function withEmptiedOffsets(store, bonds, year) {
+  const out = new Map([...bonds].map(([kalem, bond]) => [kalem, { ...bond, satirlar: [...bond.satirlar] }]));
+  if (!has(store, "archive_refs") || !has(store, "invoice_offsets")) return out;
+  for (const row of store.all(
+    `SELECT DISTINCT o.id, o.account_id AS cari, o.amount AS tutar, o.date AS tarih, r.field AS alan, r.archive_id AS belge, CASE WHEN r.field = 'invoice_id' OR o.counter_type = 'invoice' THEN 'inv' ELSE 'line' END AS tur
+     FROM main.archive_refs r JOIN main.invoice_offsets o ON o.id = r.src_id WHERE r.src_table = 'invoice_offsets' AND r.archive_id <> ''
+       AND ((r.field = 'invoice_id' AND o.invoice_id = '') OR (r.field = 'counter_id' AND o.counter_id = ''))`,
+  )) {
+    const kalem = `devir-${year}-kalem-${row.tur}:${row.belge}`;
+    const bond = out.get(kalem) || { minor: 0, satirlar: [], bosalan: true };
+    const minor = Math.abs(minorOf(row.tutar));
+    out.set(kalem, { ...bond, cari: row.cari, minor: bond.minor + minor, satirlar: [...bond.satirlar, { tablo: "invoice_offsets", satir: row.id, alan: row.alan, tarih: row.tarih, minor, tur: "" }] });
+  }
+  return out;
+}
+
+/**
  * S-YEN-1 = A (M9): devir kalemine bağlı K sonrası kayıt varken kalem yeni planda yoksa, başka cariye geçtiyse ya da tutarı bağlı tutarın ALTINA (ve önceki tutarın altına) indiyse çakışma.
  * oldItems / newItems: Map(kalem → { cari, minor }). Dönüş: [{ kalem, neden, cari, eskiMinor, yeniMinor, bagliMinor, satirlar }].
  * 2.5.4 D1b tur 2 — unchangedItems: önceki planın BUGÜNKÜ kodla yeniden kurulmuş kalemleri (düzeltmesiz). Kalem orada da aynı ya da daha az (ya da hiç yok) ise onu düşüren kullanıcının düzeltmesi
@@ -297,6 +318,42 @@ export function renewConflicts({ bonds, oldItems, newItems, unchangedItems = old
     else if (bond.minor > after.minor && lowered) out.push({ ...base, neden: "tutar-dustu" });
   }
   return out.sort((a, b) => (a.kalem < b.kalem ? -1 : a.kalem > b.kalem ? 1 : 0));
+}
+
+/**
+ * 2.5.8 (S-258-13 = A, S-YEN-1 = A): yeni yılda bağlanan geçen yıl belgesinin KENDİ tutarı — Kapatılacak Fatura'nın ve Mahsup Et'in sınırı: faturada kendi açığı, elle Borç / Alacak Yaz'da mahsupları
+ * düşülmüş tam tutarı. 31.12'de karşı belgeye netleşmiş kısım yeni yılda serbesttir: devrin yazdığı NET kalemle ölçülse bağa yeten belge Bitir'i durdurur, bağın altına inen belge geçerdi.
+ * store: geçen yılın dosyası (taban ya da düzeltilmiş); wanted: Map(kalem → cari). Dönüş: Map(kalem → { cari, minor, belgeNo }); iptal edilmiş, silinmiş, taksitlendirilmiş belge ile öbür
+ * kalem türleri listede yoktur.
+ */
+function ownAmounts(store, K, wanted) {
+  const out = new Map();
+  const input = createObligationInput({ store });
+  const memo = read => {
+    const known = new Map();
+    return cari => {
+      if (!known.has(cari)) known.set(cari, read(cari));
+      return known.get(cari);
+    };
+  };
+  const queueOf = memo(cari => buildObligations(input.accountInput(cari, K)));
+  const usedOf = memo(cari => entryOffsets(store, cari));
+  const manual = (cari, id, amount) => ({ cari, minor: minorOf(amount) - minorOf(usedOf(cari).get(id)), belgeNo: "" });
+  // Bu dosyadan da önceki yılın belgesi (ikinci devir): kendi satırı yoktur, devrin geçmişindedir.
+  const older = memo(cari => new Map([
+    ...[...(devirSideOf(queueOf(cari)) || [])].filter(([id]) => invoiceItemKey(id)).map(([id, state]) => [sourceOf(id), { cari, minor: minorOf(state.remaining), belgeNo: "" }]),
+    ...["debt", "credit"].flatMap(kind => pastManualEntries(store, cari, kind)).map(row => [sourceOf(row.id), manual(cari, sourceOf(row.id), row.amount)]),
+  ]));
+  for (const [kalem, owner] of wanted) {
+    const id = sourceOf(kalem);
+    const doc = store.get("SELECT account_id AS cari, number AS no, status, plan_id AS kart FROM invoices WHERE id = ?", id);
+    const entry = doc ? null : store.get("SELECT account_id AS cari, amount FROM account_entries WHERE id = ? AND source = '' AND kind IN ('debt', 'credit')", id);
+    const own = doc
+      ? doc.status === "issued" && !doc.kart ? { cari: doc.cari, minor: minorOf(queueOf(doc.cari).invoices.get(id)?.open), belgeNo: doc.no || "" } : null
+      : entry ? manual(entry.cari, id, entry.amount) : older(owner).get(id);
+    if (own) out.set(kalem, own);
+  }
+  return out;
 }
 
 // 2.5.4 D1: şüpheliye alınmış faturada bağın kapatabileceği tutar, kalem + aynı faturanın şüpheli payıdır (tek borç sırası ikisini tek fatura sayar). Yalnız kaleme bakılsa, düzeltme payı
@@ -581,9 +638,9 @@ const bondKeyOf = ({ tablo, satir, alan }) => `${tablo}|${satir}|${alan}`;
 
 /**
  * Canlı yeni yılın KOPYASINDA Yenile (dış işlemin içinde; bağlantıya taban `b`, düzeltilmiş kaynak `s`, yeni planın yeni yıl çıktısı `n` ATTACH edilmiş).
- * services: devir-worker.mjs servicesFor(store, time, { bank: true }) — floorRows düzeltilmiş kaynaktan. Dönüş: { sonuc } ya da hata (devirNeden "yenile-*", ayrinti).
+ * services: devir-worker.mjs servicesFor(store, time, { bank: true }) — floorRows düzeltilmiş kaynaktan. kaynak: { once, sonra } — taban ve düzeltilmiş dosyanın kendi store'ları. Dönüş: { sonuc } ya da hata (devirNeden "yenile-*", ayrinti).
  */
-export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPlan, newPlan, user, at, firstAt = "", eskiKartlar = [] }) {
+export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPlan, newPlan, kaynak, user, at, firstAt = "", eskiKartlar = [] }) {
   const stop = (kod, ayrinti) => Object.assign(new Error(kod), { devirNeden: kod, ayrinti });
   const nedenler = []; // 1–3. adımların durma nedenleri BİRLİKTE gösterilir (DEVİR NEDEN DURDU)
   const next = nextDayOf(K);
@@ -637,23 +694,23 @@ export function renewNewYear(store, services, { K, diff, oldRunId, runId, oldPla
   const brokenItems = new Set(broken.map(row => invoiceItemKey(`devir-${K.slice(0, 4)}-kalem-inv:${row.fatura}`)));
   // Kaleme yalnız o iade bağlıysa neden iadenin kendi iletisindedir (iki ileti aynı şeyi söylemez).
   const onlyReturns = row => row.satirlar.every(item => item.tablo === "invoices") && brokenItems.has(invoiceItemKey(row.kalem));
-  // 2.5.8 ET-47: geçen yılın Alacak / Borç Yaz'ı mahsuba TAM tutarıyla girer; satırı mahsupta 0,00 TL ile açılmışsa bağın karşılığı planın kaleminde değil kaydın kendisindedir (oturumda silindi / küçüldü mü).
+  // Yeni planın kalemi bağa yetmiyorsa ya da yoksa ölçü belgenin kendi tutarıdır (ownAmounts); yetiyorsa çakışma olamaz, sıra kurulmaz.
   const [oldFull, newFull, unchangedFull] = [new Map(oldItems), new Map(newPlanItems), new Map(oldPlanItems)];
-  for (const kalem of openedItems) {
-    const id = /^devir-\d{4}-kalem-line:(.+)$/.exec(kalem)?.[1];
-    const entryIn = schema => (id ? store.get(`SELECT account_id AS cari, amount FROM ${schema}.account_entries WHERE id = ? AND source = '' AND kind IN ('debt', 'credit')`, id) : null);
-    const before = entryIn("b");
-    if (!before) continue;
-    const after = entryIn("s");
-    for (const map of [oldFull, unchangedFull]) map.set(kalem, { cari: before.cari, minor: Math.abs(minorOf(before.amount)) });
-    if (after) newFull.set(kalem, { cari: after.cari, minor: Math.abs(minorOf(after.amount)) });
+  const measured = withEmptiedOffsets(store, bonds, K.slice(0, 4));
+  const short = [...measured].filter(([kalem, bond]) => !(newPlanItems.get(kalem)?.minor >= bond.minor)).map(([kalem, bond]) => [kalem, bond.cari || store.get("SELECT account_id AS cari FROM main.account_entries WHERE id = ?", kalem)?.cari || ""]);
+  const [ownOnce, ownSonra] = short.length ? [kaynak.once, kaynak.sonra].map(source => ownAmounts(source, K, new Map(short))) : [new Map(), new Map()];
+  for (const [kalem, own] of ownOnce) {
+    oldFull.set(kalem, own);
+    unchangedFull.set(kalem, own);
+    if (ownSonra.get(kalem)?.minor > 0) newFull.set(kalem, ownSonra.get(kalem));
     else newFull.delete(kalem);
   }
-  const conflicts = renewConflicts({ bonds, oldItems: oldFull, newItems: newFull, unchangedItems: unchangedFull })
+  for (const [kalem, bond] of measured) if (bond.bosalan && !ownOnce.has(kalem)) measured.delete(kalem);
+  const conflicts = renewConflicts({ bonds: measured, oldItems: oldFull, newItems: newFull, unchangedItems: unchangedFull })
     .filter(row => !onlyReturns(row))
     .map(row => {
       const item = newPlanItems.get(row.kalem) || oldPlanItems.get(row.kalem) || {};
-      return { ...row, cariAd: item.ad || accountName(row.cari), belgeNo: item.belgeNo || "" };
+      return { ...row, cariAd: item.ad || accountName(row.cari), belgeNo: item.belgeNo || ownOnce.get(row.kalem)?.belgeNo || "" };
     });
   if (conflicts.length) nedenler.push({ kod: "yenile-cakisma", ayrinti: { cakisma: conflicts } });
   if (broken.length) nedenler.push({ kod: "yenile-iadeli-fatura", ayrinti: { faturalar: broken.slice(0, 5), adet: broken.length } });

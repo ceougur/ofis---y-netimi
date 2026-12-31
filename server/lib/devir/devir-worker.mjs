@@ -373,7 +373,7 @@ export function runRenewDry({ livePath, basePath, sessionPath, workDir, job, tim
     const at = new Date(time).toISOString();
     let yenile;
     try {
-      yenile = nyStore.tx(() => nyStore.raw("devir.renew.yeni-yil", () => renewNewYear(nyStore, ns, { K: job.K, diff, oldRunId, runId, oldPlan, newPlan, user, at, firstAt: job.devirAni, eskiKartlar })));
+      yenile = nyStore.tx(() => nyStore.raw("devir.renew.yeni-yil", () => renewNewYear(nyStore, ns, { K: job.K, diff, oldRunId, runId, oldPlan, newPlan, kaynak: { once: baseStore, sonra: sessionStore }, user, at, firstAt: job.devirAni, eskiKartlar })));
     } finally {
       for (const name of ["b", "s", "n"]) nyDb.exec(`DETACH DATABASE ${name}`);
     }
