@@ -1633,7 +1633,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       cancelledAt: row.cancelledAt,
       cancelReason: row.cancelReason,
       // 2.5.5 S-MMI-1 = A: iptal pencerelerinin son cümlesi; gün iptalin yazacağı günle aynı işlevden.
-      cancelEntryNotice: manage && row.status === "issued" ? `Ana Defter'de faturanın kaydı kalır; ${dayText(cancelDayOf(row))} tarihiyle ters kayıt yazılır.` : "",
+      cancelEntryNotice: manage && row.status === "issued" ? `Ana Defter'de faturanın kaydı kalır; ${dayText(cancelDayOf(row))} tarihiyle ters kayıt yazılır.${vatOffsetCancelText(row)}` : "",
       amountInWords: amountInWords(row.payableTotal, row.currency),
       byRate: vatBreakdown(lines),
       lines: lines.map(line => ({ ...line, goods: Boolean(line.goods), returned: returned.get(line.id) || 0, expenseLabel: EXPENSES[line.expenseCode]?.label || "" })),
@@ -4408,8 +4408,40 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // Uyarılar (engellemez): VUK md. 231 — fatura, malın teslimi / hizmetin yapılmasından itibaren 7 gün içinde düzenlenir.
   const DAY = 86_400_000;
   const daysBetween = (from, to) => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / DAY);
-  function docWarnings(doc) {
+  // 2.5.8 S-258-15 (ET-K3): KDV mahsubu yapılmış ayın KDV'si değişecekse söylenir, işlem durmaz. Mahsup kendiliğinden değişmez; azalan KDV ayı eskitmeyebilir (S4), cümle bu yüzden
+  // "görünüyorsa" der.
+  const vatOffsetText = (months, act, after) => {
+    const [those, of] = months.length > 1 ? ["o ayların", "yapılmış mahsup fişleri eski tutarla kalır"] : ["o ayın", "yapılmış mahsup fişi eski tutarla kalır"];
+    return `${monthNames(months)} KDV mahsubu yapılmış. ${act} ${those} KDV'si değişir, ${of}. ${after} Raporlar › KDV Özeti › KDV Mahsup Fişi Oluştur penceresine bakın; ay “Mahsuptan Sonra Değişti” görünüyorsa mahsubu geri alıp yeniden yapın.`;
+  };
+  /** Belgenin mahsuplu aydaki KDV'si; kaydedilmiş hâliyle aynıysa uyarı yok. */
+  function vatOffsetWarning(doc, edited) {
+    const share = (month, kind, vat, withheld) => (vatOffsetActive(month) && (vat > 0.004 || withheld > 0.004) ? { month, kind, vat, withheld } : null);
+    const after = share(vatMonthOf({ kind: doc.kind, vatPeriod: doc.vatPeriod || "", issueDate: doc.date }), doc.kind, c2(doc.money.vat), c2(doc.money.withheld));
+    const before = edited ? share(vatMonthOf(edited), edited.kind, roundMoney(edited.tryVat), roundMoney(edited.tryWithheld)) : null;
+    if (JSON.stringify(after) === JSON.stringify(before)) return [];
+    return [vatOffsetText([...new Set([before?.month, after?.month].filter(Boolean))].sort(), "Kaydederseniz", "Kayıttan sonra")];
+  }
+  /** İptal penceresinde: ters kayıt iptal gününün ayına yazılır (cancelDayOf); belgenin kendi ayının mahsubu ancak iptal aynı aydaysa eskir. */
+  function vatOffsetCancelText(row) {
+    if (!Number(row.tryVat) && !Number(row.tryWithheld)) return "";
+    const [month, own] = [cancelDayOf(row).slice(0, 7), vatMonthOf(row)];
+    if (vatOffsetActive(month)) return ` ${vatOffsetText([month], "İptal ederseniz", "İptalden sonra")}`;
+    return vatOffsetActive(own) ? ` ${periodLabel(own)} KDV mahsubu yapılmış; iptalin KDV'si ${periodLabel(month)} ayına yazılır, yapılmış mahsup değişmez.` : "";
+  }
+  /** 2.5.8 S-258-15 (ET-11): alış faturasının gideri aynı cariye Gider Ödemesi olarak zaten yazılmış olabilir — tutarı faturanın ödenecek, KDV'li ya da KDV'siz tutarına eşit, 45 gün içinde. */
+  function expenseTwinWarning(doc) {
+    if (!doc.account?.id || !doc.lines.some(line => !line.goods)) return [];
+    const amounts = [doc.money.payable, doc.money.net + doc.money.vat, doc.money.net].map(c2);
+    const twin = store
+      .all("SELECT p.date, SUM(e.amount) AS amount FROM account_entries e JOIN account_entries p ON p.id = e.source_id WHERE e.account_id = ? AND e.source = 'expense' GROUP BY p.id ORDER BY p.date DESC, p.rowid DESC", doc.account.id)
+      .find(row => Math.abs(daysBetween(row.date, doc.date)) <= 45 && amounts.includes(roundMoney(row.amount)));
+    return twin ? [`Bu cariye ${dayText(twin.date)} tarihinde ${tl(twin.amount)} Gider Ödemesi yazılmış. Bu fatura aynı giderinse gider iki kez yazılır: o ödemeyi düzeltip Gider Ödemesi kutusunun işaretini kaldırın.`] : [];
+  }
+  function docWarnings(doc, edited = null) {
     const out = [];
+    out.push(...vatOffsetWarning(doc, edited));
+    if (doc.kind === "purchase") out.push(...expenseTwinWarning(doc));
     if (!doc.meta.own) return out;
     if (aliasMissing(doc)) out.push(`Alıcının e-Fatura posta kutusu (PK) seçilmemiş; belge gönderilemez. ${ALIAS_HINT}`);
     if (doc.despatchDate && daysBetween(doc.despatchDate, doc.date) > 7) out.push(`İrsaliye (teslim) tarihinden ${daysBetween(doc.despatchDate, doc.date)} gün sonra kesiliyor; fatura teslimden itibaren 7 gün içinde düzenlenmeli (VUK 231).`);
@@ -4713,7 +4745,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // 31f U5: sorunlardan biri kimliği bilinmeyen alıcının (11111111111) tutar sınırı mı — form "gerçek alıcı gerekir" ipucunu YALNIZ o zaman yazar;
       // öbür eksiklerde (il, ad…) 11111111111'li caride de "Cariyi Düzenle" çıkar. Sınırın kendisi (ANONYMOUS_LIMIT) değişmez.
       partyLimit: buyerIssues.some(issue => issue.limit),
-      warnings: docWarnings(doc),
+      warnings: docWarnings(doc, edited ? invoiceRow(edited.id) : null),
       sellerProblems: doc.profile === "KAGIT" || !doc.meta.own ? [] : sellerProblems(doc.profile, doc.settings),
       dueDays: Number(doc.account.dueDays) || Number(doc.settings.defaults.dueDays) || 0,
       nextNumber: doc.meta.own ? nextNumber(seriesFor(doc.kind, doc.profile, doc.settings), Number(doc.date.slice(0, 4)), doc.settings).number : "",

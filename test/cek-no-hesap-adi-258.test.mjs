@@ -90,11 +90,9 @@ describe("2.5.8 ET-K2 — hesabın adı değişen çek", () => {
     await must("müşterinin 777'si", alinan("Akbank"));
     await must("öbür bankanın 777'si", alinan("Garanti"));
     // Hesapsız eski çek (2.2.0 öncesi): iki boş hesap aynı hesap değildir.
-    ctx.store.run("UPDATE cheques SET bank_account_id = '', bank = 'Yapı Kredi Meram', serial_no = 'E-1' WHERE serial_no = '778'");
+    const [yapi, halk] = [(await must("eski 1", ver("E-0"))).id, (await must("eski 2", ver("E-9"))).id];
+    ctx.store.run("UPDATE cheques SET bank_account_id = '', serial_no = 'E-1', bank = CASE id WHEN ? THEN 'Yapı Kredi Meram' ELSE 'Halkbank' END WHERE id IN (?, ?)", yapi, yapi, halk);
     await must("hesapsızın no'su", ver("E-1"));
-    ctx.store.run("UPDATE cheques SET bank_account_id = '', bank = 'Halkbank' WHERE serial_no = '881'");
-    const halk = ctx.store.get("SELECT id FROM cheques WHERE serial_no = '881'").id;
-    ctx.store.run("UPDATE cheques SET serial_no = '881', invoice_id = '' WHERE serial_no = 'E-1' AND bank_account_id = ''");
     await must("iki hesapsız çek, bankası ayrı", api.put(`${W}/cheques/${halk}`, { note: "eski" }));
   });
 });
