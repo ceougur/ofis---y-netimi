@@ -5,7 +5,7 @@ Siz DestekOfis'in para kurallarını programın kodunu GÖRMEDEN hesaplayan bağ
 | | CARİ | MUHASEBE |
 |---|---|---|
 | Klasör | `test/bagimsiz/cari/` | `test/bagimsiz/muhasebe/` |
-| Girdinin bölümleri | 1–5 ve 7 | 1 (son satırı) ve 6 |
+| Girdinin bölümleri | 1–5 ve 7 | 1 (son satırı), 6, 6b ve 6c |
 | Kural defteri | `KARARLAR.md` | `README.md` |
 | Yeni bölüm | `## 68. 2.5.8 — Cari kâhini bakımı 56 (taksitte pazarlık indirimi; Mahsup Et'in taksiti; silinen iadeden sonrakiler; Değersiz yazılan tutarın faturası)` | `## Kâhin bakımı 29 / K-D 17 (2.5.8)` |
 | Kısa ad, dal | `kb3c`, `claude/ajan-258-kb3c` | `kb3m`, `claude/ajan-258-kb3m` |
