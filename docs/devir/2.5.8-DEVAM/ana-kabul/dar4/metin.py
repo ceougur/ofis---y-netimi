@@ -7,6 +7,9 @@ from pathlib import Path
 KOK = Path(__file__).resolve().parents[5]
 BELGE = "\n".join((KOK / f"docs/devir/2.5.8-SORULAR{ek}.md").read_text(encoding="utf8") for ek in ("", "-2", "-3", "-4", "-5", "-6"))
 YENI, ESKI = sys.argv[1:3]
+KART_C = "b8af4acbc..91709db56"  # paketin son commit'i (bitince güncellenir)
+TEKLIF_FATURA = "14c952281..2dca2928c"  # aynı
+PLAN = (KOK / "docs/devir/2.5.8-TEKLIF-PLANI.md").read_text(encoding="utf8")
 
 SATIR = {
     13: ["ET-58", "ET-02", "ET-03", "ET-01", "ET-05", "ET-06", "ET-56", "ET-47", "ET-07", "ET-27"],
@@ -18,7 +21,7 @@ SATIR = {
 PAKETLER = {
     "kart": dict(
         baslik="Taksitli müşteri, ikinci düzeltme: kartın kalanı, iade, pazarlık indirimi, Mahsup Et",
-        fark=["ab85f0a1d", "4c5605ef2", "9c7342edb", "73f025ee7"],
+        fark=["ab85f0a1d", "4c5605ef2", "9c7342edb", "73f025ee7", KART_C],
         sorular=[7, 9, 10, 12, 62, 64, 66, 68], isler="7'nin tamamı · 9 (Mahsup Et) · 62, 64, 66 ve 68'in bu farkta bulunan satırları",
         yorum=[
             "İndirimi duran kart silinemez; taksitli faturası iptal edilemez, silinemez ya da indirimin altına düzeltilemez; kart başka cariye bağlanamaz. Önce \"Taksit indirimi\" satırı silinir (Değersiz Alacak'taki onaylı kuralla aynı). Mal iadesinde ret yoktur.",
@@ -53,6 +56,19 @@ PAKETLER = {
             "SORULDU, bulgu değildir: 80 · 83 (KDV'si boş ürün) · 84 (özel tireli numara) · 85'in 1–5. satırları.",
         ],
         bak="insan hızında yazım, Tab, Enter, fare, barkod, yavaş ve sırası karışan yanıt; miktarın üstüne yazma; satır sil + ekle · ciro: taslak, Düzenle, cari değişimi, başka faturada kullanılmış çek, silinen çek, iki kişi aynı anda · Kayda Git'i çağıran HER yer: adı değişmiş, taşınmış, silinmiş kişi · iptal ve silme pencerelerinin söylediği ay ve tutar gerçekle aynı mı · telefon özeti: kapanışta tahsilat, iki şirket, internet yok, yükleme sürerken ikinci kayıt"),
+    "siparis": dict(
+        baslik="Siparişten fatura, kapora ve \"Önce Avansı Düş\"",
+        fark=[TEKLIF_FATURA],
+        sorular=[44, 45, 54, 55, 56, 72, 74], isler="siparişten fatura, siparişte kalan, kapora, taksitlere bölme, iptal / silme / geri yükleme, Siparişi İptal Et düğmesi, E-Posta düğmesi",
+        kurallar=["3", "3b", "4", "4b", "5", "6", "7", "8", "9", "10", "11", "14", "15", "16"],
+        yorum=[
+            "Faturalanmış ya da taslakta geçen sipariş satırının ürünü ve birimi değiştirilemez, satır silinemez; \"faturalananın altına inemez\" yalnız miktarı azaltılan satıra bakar. Siparişte karşılığı kalmayan satır, geri yüklenen faturada siparişe bağsız döner.",
+            "Kapatılmış siparişin duran taslağı düzenlenmez, faturaya çevrilmez; silinebilir. Silinmiş taslak geri yüklenirken fazla sorusu taslak kuralıyla gelir.",
+            "Düşen kısım, vadesi aynı güne denk gelse de, kendi faturasının ilk taksitinden önce gelir. Hiçbir şeyi değişmeden (yalnız tarihi değişen dahil) kaydedilen ya da silinip geri yüklenen faturada kart ve düşen avans aynen kalır.",
+            "Bütün satırları siparişten kopmuş fatura sıradan faturadır: sonradan taksitlenirse kutu işaretsiz gelir. Siparişin carisi değişmişse geri yüklenen fatura siparişe bağsız döner.",
+            "\"… günü alınan … eski borçlara sayıldı\" yazısının siparişsiz satışta ne kadar sık çıktığı SORULACAK; bulgu değildir.",
+        ],
+        bak="kalan: parça parça, Düzenle, iptal, sil, geri yükle, iade, iki kişi aynı anda, taslaklar, yıl sonundan sonra (arşiv), Devri Yenile · kapora: eski borçlu, taksitli, gecikmiş müşteri; fatura gününden önce / aynı gün / sonra alınan para; peşin + kapora; kaporanın silinmesi, düzeltilmesi; fatura tutarı artar / azalır; iade, indirim, Mahsup Et ile birlikte; kartların Kalan toplamı = borç; Gecikmiş doğru mu · siparişi OLMAYAN faturada hiçbir şey değişmemiş mi (kart, yanıt, PDF) · dövizli, KDV dahil, iskontolu sipariş · Kopyala ve Tekrarla bağı taşımamalı · düğmenin adı ile durumun adı, cari ve ürün silme engelinin söylediği yol · e-posta: konu, adres, uzun metin, adresi olmayan cari"),
     "yetki": dict(
         baslik="Taksit Kartlarını Görme yetkisi, boş şirket kutusu, iki sayfada aynı Dosya No",
         fark=["6dbd8391f..e429f81cf"],
@@ -92,6 +108,9 @@ for paket, p in PAKETLER.items():
          f"- YENİ ağaç: `{YENI}` (içinde sürümün öbür paketleri de var; onlar bu incelemenin konusu değildir. Bir hata yalnız öbür paketle birlikteyken çıkıyorsa yine bulgudur.)",
          f"- ESKİ ağaç: `{ESKI}` (müşterideki 2.5.7)", "", "## FARK (bu paketin bütün kodu; test dosyalarını da aynı aralıkta `-- test` ile okuyun)", *fark, "",
          "## BU PAKETTEKİ SATIRLAR", "- " + p["isler"], "", "## BAKILACAK YERLER (yön verir, sınırlamaz)", "- " + p["bak"], ""]
+    if p.get("kurallar"):
+        satirlar = {s.split("|")[1].strip(): s for s in PLAN[PLAN.index("## 3. Kurallar"):PLAN.index("## 4. ")].split("\n") if s.startswith("| ")}
+        b += ["## KULLANICIYA GÖSTERİLMİŞ KURALLAR (AYNEN)", "", "| No | Kural | Dayanak |", "|---|---|---|", *[satirlar[no] for no in p["kurallar"]], "", PLAN[PLAN.index("1. **S-258-51 = A"):PLAN.index("2. **S-258-52 = A")].rstrip(), ""]
     if p.get("ek"):
         b += ["## KULLANICININ İSTEĞİ", *[f"- {s}" for s in p["ek"]], ""]
     b += ["## KULLANICININ YANITLADIĞI SORULAR (kullanıcının gördüğü hâliyle AYNEN)", ""]
