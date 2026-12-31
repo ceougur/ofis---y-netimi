@@ -203,7 +203,7 @@ function vatPeriodOf(kind, date, raw) {
   return value === first ? "" : value;
 }
 
-export function registerInvoiceRoutes(router, { store, bank, auth, audit, events, config = {}, period = null, cash = null, trash = null, accounts = () => null, stock = () => null, plans = () => null, cheques = () => null, bankModule = () => null, edocUsage = null, now: clock = systemClock, companies = null, companyId = "", errorLog = null }) {
+export function registerInvoiceRoutes(router, { store, bank, auth, audit, events, config = {}, period = null, cash = null, trash = null, accounts = () => null, stock = () => null, plans = () => null, cheques = () => null, bankModule = () => null, offers = () => null, edocUsage = null, now: clock = systemClock, companies = null, companyId = "", errorLog = null }) {
   // e-Belge bağlantısı kapalıyken (varsayılan; program sahibi açana kadar) her belge kâğıt/bilgi fişidir: e-Fatura,
   // e-Arşiv, XML ve entegratör uçları çalışmaz, ekranda görünmez.
   const edocEnabled = config.edocEnabled === true;
@@ -4538,9 +4538,9 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
 
   // Kalem için ürün/hizmet araması (fatura yetkisiyle; stok ekranı yetkisi gerekmez): ad, kod; mevcut miktar, son alış
   // (maliyet) ve satış fiyatı.
-  router.get("/api/workspace/invoices/items", async ({ req, res, url }) => {
-    requireView(req);
-    const needle = String(url.searchParams.get("q") || "").toLocaleLowerCase("tr-TR").trim().slice(0, 120);
+  // Ürün önerisi: fatura ve teklif formu (2.5.8, routes/offers.mjs) aynı aramayı kullanır.
+  function searchItems(q) {
+    const needle = String(q || "").toLocaleLowerCase("tr-TR").trim().slice(0, 120);
     const rows = store.all("SELECT id, kind, code, name, unit, unit_price AS unitPrice, sale_price AS salePrice, vat_rate AS vatRate FROM stock_items WHERE deleted_at IS NULL ORDER BY name COLLATE NOCASE");
     const hits = [];
     // v2.0.16: Stok Kodu (barkod) tam eşleşmesi en üstte ve "exact" işaretli; faturada Enter ya da barkod okuyucu onu seçer. Ardından tam adı yazılan ürünler: adında "vida" geçen 25 ürün
@@ -4553,7 +4553,13 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       hits.push({ ...row, kind: row.kind || "product", unit: unitLabel(row.unit), exact: row === exact, available: service || !stock()?.invoiceStock ? null : stock().invoiceStock.available(row.id) });
       if (hits.length >= 25) break;
     }
-    ok(res, { items: hits });
+    // 2.5.8 (S-258-46): yalnız açık siparişi olan üründe "Siparişte" (ordered); satışı durdurmaz, stok değişmez.
+    const ordered = hits.length ? offers()?.orderedQty(hits.map(item => item.id)).items : null;
+    return ordered?.size ? hits.map(item => (ordered.has(item.id) ? { ...item, ordered: ordered.get(item.id) } : item)) : hits;
+  }
+  router.get("/api/workspace/invoices/items", async ({ req, res, url }) => {
+    requireView(req);
+    ok(res, { items: searchItems(url.searchParams.get("q")) });
   });
   router.get("/api/workspace/invoices/returnable", async ({ req, res, url }) => {
     requireView(req);
@@ -6938,5 +6944,5 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     doc.paymentDraft = {};
     return writeDraft(user, doc);
   }
-  return { pendingCoverCuts, openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, doubtfulHoldingsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, settleLegacyHeld, ownCardHeld, heldInvoicesOf, coverKeptClass, coverKeptLeft, keepSplit, keptPlanIds, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
+  return { pendingCoverCuts, openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, doubtfulHoldingsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, searchItems, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, settleLegacyHeld, ownCardHeld, heldInvoicesOf, coverKeptClass, coverKeptLeft, keepSplit, keptPlanIds, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
 }

@@ -54,6 +54,9 @@ const partyLines = p => {
   ].filter(Boolean);
 };
 
+// 2.5.8 belge metinleri (invoice.texts; teklif ve sipariş, lib/offer-output.mjs): verilen belge aynı çizimle kendi başlığı, bilgileri, toplam adı ve cümleleriyle basılır. Verilmezse
+// (fatura, fiş, makbuz, proforma) çıktı bayt bayt aynıdır (test/teklif-cikti-258.test.mjs).
+//   { title, seller: { name, sub } (başlıktaki ad ve altındaki unvan), facts: [[ad, değer]] (ilki belge no), buyerExtra: ["Yetkili: …"], total: "Genel Toplam", notes: [cümle] }
 function drawInvoice(doc, invoice, { footer = "", logo = null, signatureArea = false, stamp = null, stampEfatura = false }) {
   const M = 36;
   const W = A4.width - M * 2;
@@ -62,6 +65,7 @@ function drawInvoice(doc, invoice, { footer = "", logo = null, signatureArea = f
   const line = "#d1d5db";
   const accent = invoice.status === "cancelled" ? "#b91c1c" : "#1f3a5f";
   const currency = invoice.currency || "TRY";
+  const texts = invoice.texts || null;
   // Satıcı ve alıcı: alış faturasında ve müşterinin kestiği iade faturasında satıcı karşı taraftır.
   const incoming = invoice.kind === "purchase" || invoice.kind === "sale_return";
   const seller = incoming ? invoice.party : invoice.seller;
@@ -108,8 +112,12 @@ function drawInvoice(doc, invoice, { footer = "", logo = null, signatureArea = f
       sellerX = M + width + 10;
     }
     const sellerW = W * 0.6 - (sellerX - M) - 8;
-    page.text(sellerX, 50, doc.fit(seller?.name || "", sellerW, "bold", 12), { font: "bold", size: 12, color: ink });
+    page.text(sellerX, 50, doc.fit(texts?.seller.name || seller?.name || "", sellerW, "bold", 12), { font: "bold", size: 12, color: ink });
     let top = 64;
+    for (const part of texts?.seller.sub ? doc.wrap(texts.seller.sub, sellerW, "regular", 9).slice(0, 2) : []) {
+      page.text(sellerX, top, part, { size: 9, color: ink });
+      top += 11;
+    }
     for (const text of partyLines(seller)) {
       for (const part of doc.wrap(text, sellerW, "regular", 8).slice(0, 2)) {
         page.text(sellerX, top, part, { size: 8, color: muted });
@@ -140,8 +148,8 @@ function drawInvoice(doc, invoice, { footer = "", logo = null, signatureArea = f
     }
     const titleW = qr ? boxW - qrSize - 6 : boxW;
     page.rect(boxX, 36, titleW, 24, { fill: accent, radius: 3 });
-    page.text(boxX, 52, titleOf(invoice), { font: "bold", size: qr ? 9 : 11, color: "#ffffff", align: "center", width: titleW });
-    const facts = [
+    page.text(boxX, 52, texts ? texts.title : titleOf(invoice), { font: "bold", size: qr ? 9 : 11, color: "#ffffff", align: "center", width: titleW });
+    const facts = texts ? texts.facts : [
       [numberLabel(invoice), invoice.displayNo || invoice.number || "Taslak"],
       invoice.paperNo ? [smm ? "Kâğıt Makbuz No" : "Kâğıt Fatura No", invoice.paperNo] : null,
       ["Tarih / Saat", `${dayText(invoice.issueDate)} ${invoice.issueTime || ""}`.trim()],
@@ -158,7 +166,7 @@ function drawInvoice(doc, invoice, { footer = "", logo = null, signatureArea = f
     let factTop = qr ? 36 + qrSize + 10 : 74;
     for (const [label, value] of facts) {
       page.text(boxX + 4, factTop, label, { size: 7.5, color: muted });
-      const strong = NUMBER_LABELS.has(label);
+      const strong = texts ? label === facts[0][0] : NUMBER_LABELS.has(label);
       page.text(boxX + 66, factTop, doc.fit(String(value), boxW - 70, strong ? "bold" : "regular", label === "ETTN" ? 6.5 : 8), { size: label === "ETTN" ? 6.5 : 8, font: strong ? "bold" : "regular", color: ink });
       factTop += 11;
     }
@@ -170,7 +178,7 @@ function drawInvoice(doc, invoice, { footer = "", logo = null, signatureArea = f
     top += 12;
     page.text(M, top, doc.fit(buyer?.name || "", W, "bold", 10.5), { font: "bold", size: 10.5, color: ink });
     top += 12;
-    for (const text of partyLines(buyer)) {
+    for (const text of [...(texts?.buyerExtra || []), ...partyLines(buyer)]) {
       for (const part of doc.wrap(text, W, "regular", 8).slice(0, 2)) {
         page.text(M, top, part, { size: 8, color: muted });
         top += 10;
@@ -225,13 +233,13 @@ function drawInvoice(doc, invoice, { footer = "", logo = null, signatureArea = f
     (invoice.discountNetTotal ?? invoice.discountTotal) > 0 ? ["Toplam İskonto", money(invoice.discountNetTotal ?? invoice.discountTotal, currency)] : null,
     ["Matrah (KDV Hariç)", money(invoice.netTotal, currency)],
     ...(invoice.byRate || []).map(item => [`KDV %${item.rate} (Matrah ${numberFormat.format(item.net)})`, money(item.vat, currency)]),
-    ["Vergiler Dahil Toplam", money(invoice.grossTotal, currency)],
+    texts ? null : ["Vergiler Dahil Toplam", money(invoice.grossTotal, currency)],
     withholding ? ["KDV Tevkifatı (Alıcı Öder)", `− ${money(invoice.withheldTotal, currency)}`] : null,
     invoice.stoppageTotal > 0 ? [`Gelir Vergisi Stopajı %${String(invoice.stoppageRate).replace(".", ",")}`, `− ${money(invoice.stoppageTotal, currency)}`] : null,
-    ["Ödenecek Tutar", money(invoice.payableTotal, currency)],
-    currency !== "TRY" ? ["TL Karşılığı", money(invoice.tryPayable, "TRY")] : null,
+    [texts ? texts.total : "Ödenecek Tutar", money(invoice.payableTotal, currency)],
+    currency !== "TRY" && !texts ? ["TL Karşılığı", money(invoice.tryPayable, "TRY")] : null,
   ].filter(Boolean);
-  const notes = [
+  const notes = texts ? texts.notes.filter(Boolean) : [
     invoice.amountInWords,
     invoice.note ? `Not: ${invoice.note}` : "",
     paymentText(invoice),
@@ -256,7 +264,7 @@ function drawInvoice(doc, invoice, { footer = "", logo = null, signatureArea = f
   const totalsW = W * 0.42;
   let ty = y;
   for (const [label, value] of rows) {
-    const strong = label === "Ödenecek Tutar" || label === RECEIPT_TOTAL;
+    const strong = label === "Ödenecek Tutar" || label === RECEIPT_TOTAL || label === texts?.total;
     if (strong) page.rect(totalsX, ty - 2, totalsW, 16, { fill: "#eef2f7" });
     page.text(totalsX + 4, ty + 10, label, { size: 8, font: strong ? "bold" : "regular", color: ink });
     page.text(totalsX, ty + 10, value, { size: strong ? 9.5 : 8.5, font: strong ? "bold" : "regular", color: ink, align: "right", width: totalsW - 4 });
@@ -264,6 +272,11 @@ function drawInvoice(doc, invoice, { footer = "", logo = null, signatureArea = f
   }
   let ny = y + 10;
   for (const part of noteLines) {
+    // Uzun koşul ve notlar sayfanın altından taşmaz (faturada çizim aynıdır).
+    if (texts && ny > bottom) {
+      header();
+      ny = y + 12;
+    }
     page.text(M, ny, part, { size: 8, color: part.startsWith("Yalnız") ? ink : muted, font: part.startsWith("Yalnız") ? "bold" : "regular" });
     ny += 10;
   }
@@ -359,7 +372,7 @@ const logoOf = (doc, value) => {
 /** docs: routes/invoices.mjs detail() çıktıları. logo: JPEG data URL ya da Buffer; signatureArea: kaşe / imza kutuları. */
 export function invoicePdf(docs, { footer = "", officeName = "", logo = "", signatureArea = false, stamp = "", stampEfatura = false } = {}) {
   const list = Array.isArray(docs) ? docs : [docs];
-  const doc = new PdfDocument({ fonts: loadFonts(), size: A4, title: list.length === 1 ? `${list[0].kindLabel} ${list[0].displayNo || ""}`.trim() : `Faturalar (${list.length})`, author: officeName || "DestekOfis", subject: "Fatura" });
+  const doc = new PdfDocument({ fonts: loadFonts(), size: A4, title: list.length === 1 ? `${list[0].kindLabel} ${list[0].displayNo || ""}`.trim() : `Faturalar (${list.length})`, author: officeName || "DestekOfis", subject: list[0]?.texts ? list[0].kindLabel : "Fatura" });
   const image = logoOf(doc, logo);
   const stampImage = logoOf(doc, stamp);
   for (const invoice of list) drawInvoice(doc, invoice, { footer, logo: image, signatureArea: signatureArea === true, stamp: stampImage, stampEfatura: stampEfatura === true });

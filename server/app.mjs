@@ -62,6 +62,7 @@ import { registerDocumentRoutes } from "./routes/documents.mjs";
 import { registerFreeRoutes } from "./routes/free.mjs";
 import { createFreeSheets } from "./lib/free-sheets.mjs";
 import { createTrash } from "./lib/trash.mjs";
+import { registerOfferRoutes } from "./routes/offers.mjs";
 import { registerTrashRoutes } from "./routes/trash.mjs";
 import { registerChatRoutes } from "./routes/chat.mjs";
 import { registerDatasetRoutes } from "./routes/dataset.mjs";
@@ -627,15 +628,17 @@ function buildApp(overrides, opening) {
   // "/api/workspace/plans/:id" kalıbından önce kaydedilir (yönlendirici ilk eşleşeni seçer).
   context.planTransfer = registerPlanTransfer(router, { ...context, plans: () => context.plans, accounts: () => context.accounts });
   context.plans = registerPlanRoutes(router, { ...context, accounts: () => context.accounts, cheques: () => context.cheques, invoices: () => context.invoices, bankModule: () => context.bankAccounts?.module });
-  context.accounts = registerAccountRoutes(router, { ...context, plans: () => context.plans, cheques: () => context.cheques, invoices: () => context.invoices, bankModule: () => context.bankAccounts?.module, doubtful: () => context.doubtful });
+  context.accounts = registerAccountRoutes(router, { ...context, offers: () => context.offers, plans: () => context.plans, cheques: () => context.cheques, invoices: () => context.invoices, bankModule: () => context.bankAccounts?.module, doubtful: () => context.doubtful });
   // Şüpheli Ticari Alacaklar (2.3.0 İz 1; plan §3.11b): cari kartının 128/129 işlemleri; cari servisine (bakiye, Değersiz Alacak satırı) istek anında ulaşır.
   context.doubtful = registerDoubtfulRoutes(router, { ...context, accounts: () => context.accounts, invoices: () => context.invoices, bankModule: () => context.bankAccounts?.module });
   context.openingReview = registerOpeningReviewRoutes(router, context); // 2.5.0 Ç5-A: KG-16 "Açılış Olabilir" uçları (routes/opening-review.mjs)
-  context.stock = registerStockRoutes(router, { ...context, accounts: () => context.accounts, plans: () => context.plans, bankModule: () => context.bankAccounts?.module });
+  context.stock = registerStockRoutes(router, { ...context, offers: () => context.offers, accounts: () => context.accounts, plans: () => context.plans, bankModule: () => context.bankAccounts?.module });
   // Çek / Senet (v2.0.7): cari ve taksit defterine bağlı; Kasa tahsil/ödeme olaylarını okur.
   context.cheques = registerChequeRoutes(router, { ...context, accounts: () => context.accounts, plans: () => context.plans, bankModule: () => context.bankAccounts?.module });
   // Fatura (v2.0.15): belge birincil kayıt; stok, cari, Kasa (peşin), çek/senet ve taksit (vadeli) aynı işlemde yazılır.
-  context.invoices = registerInvoiceRoutes(router, { ...context, accounts: () => context.accounts, stock: () => context.stock, plans: () => context.plans, cheques: () => context.cheques, bankModule: () => context.bankAccounts?.module });
+  context.invoices = registerInvoiceRoutes(router, { ...context, offers: () => context.offers, accounts: () => context.accounts, stock: () => context.stock, plans: () => context.plans, cheques: () => context.cheques, bankModule: () => context.bankAccounts?.module });
+  // 2.5.8 Teklif ve Sipariş: para, stok ve defter yazmaz; kabulde cari açar (routes/offers.mjs).
+  context.offers = registerOfferRoutes(router, { ...context, accounts: () => context.accounts, invoices: () => context.invoices });
   // Ana Defter (v2.0.13): alt defterlerden türetilen çift yönlü yevmiye, hesap planı mizanı ve mutabakat kapısı.
   // 2.5.0 Ç3: kilitli dönemin donmuş defteri (lib/ledger-snapshots.mjs). __testLedgerRule / __testFreezeHook / freezeBatchLines YALNIZ test oluşturucusundan (üretimde yok).
   context.ledger = registerLedgerRoutes(router, { ...context, cash: () => context.cash, accounts: () => context.accounts, integrity: () => context.integrity, pos: () => context.bankAccounts?.pos,
@@ -814,6 +817,9 @@ function buildApp(overrides, opening) {
     if (archiveGate) throw new HttpError(403, archiveGate.message, { code: ARCHIVE_READ_ONLY_CODE, archive: archiveGate });
     // 2.5.2 D4c TUR 2: düzeltme oturumunda yalnız düzeltme ekranlarının uçları yazar (e-Belge gönderimi yok).
     if (renewMode && (!RENEW_WRITE_ALLOWED.test(pathname) || RENEW_SEND_BLOCKED.test(pathname))) {
+      // 2.5.8 (teklif planı kural 14): neden ayrıca yazılır.
+      if (/^\/api\/workspace\/offers(\/|$)/.test(pathname))
+        throw new HttpError(403, `${archive.year} devir düzeltme oturumunda teklif ve sipariş yazılmaz: yeni yılın faturaları bu dosyada görünmediği için siparişin kalanı yanlış çıkardı. Oturumu bitirip teklif ve siparişi çalışma yılında düzenleyin.`, { code: "devir-renew-read-only" });
       throw new HttpError(403, `${archive.year} devir düzeltme oturumunda yalnız fatura, cari, kasa, stok, çek / senet, taksit, banka ve KDV mahsup kayıtları ile Dönem Kilidi değiştirilir; bu işlem oturumda yapılamaz.`, { code: "devir-renew-read-only" });
     }
   }
@@ -1492,7 +1498,7 @@ function buildApp(overrides, opening) {
   // korunur (sıfırlamadan sonra numara yeniden kullanılmaz).
   // 2.4.8 W2: WhatsApp Business API gönderimleri (wa_batches, wa_jobs) mesaj geçmişi gibi hareketle silinir; süren toplu gönderim makine defterinde de durdurulur
   // (sıfırlanan şirkette eski iş dirilmez; 24 saat sayacı ve aylık sayım defterde kalır).
-  const MOVEMENT_TABLES = ["cash_entries", "payments", "account_entries", "stock_moves", "invoice_offsets", "invoice_repeats", "invoice_lines", "invoices", "einvoice_inbox", "plan_entries", "plan_items", "plan_imports", "plans", "cheque_events", "cheques", "integrity_log", "message_sends", "wa_job_pdfs", "wa_jobs", "wa_batches", "trash", "audit_events", "error_log",
+  const MOVEMENT_TABLES = ["cash_entries", "payments", "account_entries", "stock_moves", "invoice_offsets", "invoice_repeats", "invoice_lines", "invoices", "trade_doc_lines", "trade_docs", "einvoice_inbox", "plan_entries", "plan_items", "plan_imports", "plans", "cheque_events", "cheques", "integrity_log", "message_sends", "wa_job_pdfs", "wa_jobs", "wa_batches", "trash", "audit_events", "error_log",
     "fin_events", "bank_lines", "pos_sales", "pos_items", "cheque_collections", "bank_statements", "bank_statement_lines", "bank_matches", "bank_plans", "bank_jobs", "request_keys",
     // 2.5.0 Ç3: "ledger_snapshots" (2.1.0'dan beri bu listedeydi) çıkarıldı — donmuş defter silme tetikleyicisi bu döngüyü düşürürdü; clearSnapshots siler (aşağıda).
     // 2.3.0 İz 1 (plan §3.11b/4 "Şirket Verisini Sıfırla listeleri"): şüpheli alacak kayıtları ve karşılıkları hareketle silinir.
