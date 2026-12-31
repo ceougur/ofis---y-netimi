@@ -130,6 +130,34 @@ describe("silme engelleri", () => {
     await k.fatura(cari.id, s.lines[0].id, 2);
     bekle(await k.admin.del(`${W}/stock/${urun.id}`));
   });
+  it("S-258-72: hiç faturası olmayan siparişte düğmenin adı Siparişi İptal Et, bir kısmı faturalanmışsa Kalanı Kapat; ret cümleleri de düğmenin adını söyler", async () => {
+    const cari = await k.cari("Düğme Adı Ltd");
+    const urun = await k.urun("Düğme Ürünü");
+    const s = await k.siparis(cari.id, { lines: [...satir({ itemId: urun.id, qty: 2 }), ...satir({ name: "Montaj" })] });
+    const oku = async () => bekle(await k.admin.get(`${T}/${s.id}`));
+    const urunRet = async () => hata(await k.admin.del(`${W}/stock/${urun.id}`), 409, "offer-linked").message;
+    assert.equal((await oku()).closeLabel, "Siparişi İptal Et");
+    for (const ileti of [await urunRet(), hata(await k.admin.del(`${W}/accounts/${cari.id}`), 409, "offer-linked").message]) assert.match(ileti, /Siparişi İptal Et'e basın/);
+    // Taslak faturalanan sayılmaz; başka satırın faturası siparişin bütününün adını değiştirir.
+    const taslak = await k.fatura(cari.id, s.lines[1].id, 3, { issue: false });
+    assert.equal((await oku()).closeLabel, "Siparişi İptal Et");
+    bekle(await k.admin.del(`${W}/invoices/${taslak.id}`));
+    const kesin = await k.fatura(cari.id, s.lines[1].id, 3);
+    assert.equal((await oku()).closeLabel, "Kalanı Kapat");
+    assert.match(await urunRet(), /Kalanı Kapat'a basın/);
+    assert.match(hata(await k.admin.del(`${T}/${s.id}`), 409, "order-invoiced").message, /Kalanı Kapat'a basın/);
+    // Kapatılınca durum adı düğmenin söylediğiyle aynı.
+    assert.equal(bekle(await k.admin.post(`${T}/${s.id}/close`, {})).stateLabel, "Kapatıldı");
+    bekle(await k.admin.post(`${T}/${s.id}/open`, {}));
+    bekle(await k.admin.post(`${W}/invoices/${kesin.id}/cancel`, { reason: "deneme" }));
+    assert.equal((await oku()).closeLabel, "Siparişi İptal Et");
+    assert.equal(bekle(await k.admin.post(`${T}/${s.id}/close`, {})).stateLabel, "İptal Edildi");
+    // İki sipariş, biri kısmen faturalı: iki ad birlikte yazılır.
+    await k.siparis(cari.id, { lines: satir({ itemId: urun.id, qty: 1 }) });
+    const yarim = await k.siparis(cari.id, { lines: satir({ itemId: urun.id, qty: 5 }) });
+    await k.fatura(cari.id, yarim.lines[0].id, 4);
+    assert.match(await urunRet(), /Siparişi İptal Et'e \(bir kısmı faturalanan siparişte Kalanı Kapat'a\) basın/);
+  });
   it("Excel'den taksit yüklemesini Geri Al: teklifi (silinmiş de olsa) olan cari kalır, boş cari kalıcı silinir", async () => {
     const matrix = [["Ad Soyad", "Toplam", "Taksit Sayısı", "İlk Vade"], ...["Yük Teklifli", "Yük Silik Teklifli", "Yük Boş"].map(ad => [ad, "900", "3", "01.03.2027"])];
     const { importId } = bekle(await k.admin.post(`${W}/plans/import`, { matrix, headerAt: 0, roles: { 0: "name", 1: "total", 2: "count", 3: "firstDue" }, fileName: "taksit.xlsx", linkRecords: false }));

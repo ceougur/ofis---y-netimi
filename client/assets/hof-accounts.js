@@ -1567,9 +1567,10 @@
     return pane;
   }
 
-  // preset (2.4.4 E8; yalnız yeni tahsilat): zil / Tahsilat Takvimi kaleminden { amount, note } — tutar ve açıklama hazır gelir.
+  // preset (2.4.4 E8; yalnız yeni tahsilat): zil / Tahsilat Takvimi kaleminden { amount, note } — tutar ve açıklama hazır gelir. warn: formun açıklamasının önüne yazılan cümle (sipariş kartından kapora).
   async function editEntry(account, { kind = "in", entry = null, preset = null } = {}) {
     const type = entry?.kind || kind;
+    const withWarn = text => (preset?.warn ? `${preset.warn} ${text}` : text);
     const invoiceOptions = type === "in" || type === "out" ? await openInvoiceOptions(account, type) : [];
     if (entry?.invoiceId && !invoiceOptions.some(option => option.value === entry.invoiceId)) invoiceOptions.unshift({ value: entry.invoiceId, label: "Bağlı Fatura (kapanmış)" });
     // 2.4.6 madde 9: düzeltmede bağlı iade listede yoksa (tamamı geri ödendi, iptal / silindi) adıyla eklenir; seçicinin değeri iade.
@@ -1592,7 +1593,7 @@
       title: entry ? ENTRY_EDIT_LABEL[type] : ENTRY_LABEL[type],
       // 2.4.3 (keşif A1/A21): aynı adlı cariler karışmasın — başlıkta Cari No ve telefon (kayıt kartından açılan tahsilat hangi cariye yazılacak).
       eyebrow: [account.refNo ? `No ${account.refNo}` : "", account.name, account.phone || ""].filter(Boolean).join(" · "),
-      intro: ENTRY_HELP[type],
+      intro: withWarn(ENTRY_HELP[type]),
       fields: [
         { name: "amount", label: "Tutar (₺)", required: true, inputmode: "decimal", value: entry ? office().amountText?.(entry.amount) || entry.amount : Number(preset?.amount) > 0 ? office().amountText?.(preset.amount) || String(preset.amount) : "", placeholder: "Örn. 1.250,00", autofocus: true },
         // v2.0.13: tahsilat/ödeme yolu (Nakit, Havale / EFT, Kredi Kartı, Çek / Senet). Çek/senet seçilirse evrak formuna geçilir.
@@ -1647,10 +1648,10 @@
           // Yol ya da hesap seçimi değişince (Hesapsız (Açılıştan Önce) dahil); dinleyici formda — seçici yeniden kurulsa da çalışır.
           dialog.querySelector("form")?.addEventListener("change", () => {
             syncCardRefund();
-            syncEntryHelp(dialog, type);
+            syncEntryHelp(dialog, type, withWarn);
           });
           syncCardRefund();
-          syncEntryHelp(dialog, type);
+          syncEntryHelp(dialog, type, withWarn);
           expense.wire(dialog);
           // 2.4.5 (kullanıcı kararı 24.10.2026 "sadece bilgi notu"): Kapatılacak Fatura seçilmemişken tahsilat / ödeme carinin en eski açık
           // borcundan başlayarak kapatır (S1); yalnız bilgi notu — kural ya da bağ değişmez. Fatura seçilince not gizlenir.
@@ -1675,7 +1676,7 @@
             expense.whenSynced(syncFifo); // kutu tutar yazılırken ve açık borç yanıtıyla da görünür / kaybolur
             syncFifo();
           }
-          Promise.resolve(picker).then(() => syncEntryHelp(dialog, type)).catch(() => null);
+          Promise.resolve(picker).then(() => syncEntryHelp(dialog, type, withWarn)).catch(() => null);
         }
       },
       onSubmit: async data => {
@@ -2064,7 +2065,15 @@
   // Tahsilat: carinin açık taksit kartı varsa önce sorulur — taksite mi (taksitten düşer), taksit dışı mı (carinin
   // hesabına). Böylece taksitli kişinin parası yanlışlıkla taksit dışı yazılıp taksit "ödenmemiş" görünmez.
   // preset (2.4.4 E8): zil / Tahsilat Takvimi'nden gelince { amount, note } taksit dışı tahsilat formuna gelir (taksite yazılırsa tutar kartın sıradaki taksitidir).
+  /** 2.5.8 (S-258-56 = A): sipariş kartından kapora alınırken müşterinin açık borcu varsa — para önce ona sayılır (para kuralı değişmez, yalnız yazı). */
+  function depositWarning(account) {
+    const debt = Number(account.totals?.balance) || 0;
+    if (!(debt > 0.005)) return "";
+    const plan = account.plans?.some(item => item.status === "active" && item.totals.remaining > 0.005);
+    return `Bu müşterinin ${tlText(debt)} açık borcu${plan ? " ve taksidi" : ""} var. Alacağınız para önce ${plan ? "onlara" : "ona"} sayılır, artanı avans olarak bekler.`;
+  }
   function collect(account, preset = null) {
+    if (preset?.deposit) preset = { ...preset, warn: depositWarning(account) };
     // 2.5.0 Ç5-B kapanış düzeltmesi (S129 = A): özetin Kalan'ı kart penceresiyle aynı (kuyruk); karta tahsilat yazılıp yazılamayacağı kartın KENDİ kalanına bağlı (S118 = B).
     // 2.5.3 G1 — madde 5 (B 262): karta yazılabilir kalan sunucunun tahsilat sınırıyla aynı hesaptan (plan.collectLeft — kilitli iadenin tuttuğu pay / Mevcut Borç kartının görünen
     // Kalan'ı); alan yoksa kartın kendi kalanı. Sınırı 0 olan kart seçicide önerilmez (sunucu 'Bu kart ödendi' diye reddediyordu).
@@ -2074,7 +2083,7 @@
       title: "Tahsilat",
       // 2.4.3 (keşif A1/A21): aynı adlı cariler karışmasın — Cari No ve telefon.
       eyebrow: [account.refNo ? `No ${account.refNo}` : "", account.name, account.phone || ""].filter(Boolean).join(" · "),
-      body: `<p class="hof-modal-text">Bu carinin açık taksit kartı var. Taksit ödemesiyse <b>taksite yazın</b>: tutar o taksitten düşer, Kasa’ya tek kayıt olarak girer.</p>
+      body: `${preset?.warn ? `<p class="hof-modal-text" data-deposit-warn>${esc(preset.warn)}</p>` : ""}<p class="hof-modal-text">Bu carinin açık taksit kartı var. Taksit ödemesiyse <b>taksite yazın</b>: tutar o taksitten düşer, Kasa’ya tek kayıt olarak girer.</p>
         <div class="hof-acc-choices">${open.map(plan => `<button type="button" class="hof-acc-choice" data-plan="${esc(plan.id)}"><b>Taksite Yaz · ${esc(plan.name)}</b><small>Kalan ${esc(money(plan.totals.remaining))}${plan.next ? ` · sıradaki ${esc(HOF.formatDate(plan.next.dueDate))}` : ""}${plan.totals.overdueCount ? ` · ${plan.totals.overdueCount} taksit gecikti` : ""}</small></button>`).join("")}
         <button type="button" class="hof-acc-choice is-plain" data-plain><b>Taksit Dışı Tahsilat</b><small>Carinin hesabına yazılır (ör. ek hizmet, borç yazılan tutar)</small></button></div>
         <div class="hof-actions"><button type="button" class="hof-button hof-button-ghost" data-close>Vazgeç</button></div>`,

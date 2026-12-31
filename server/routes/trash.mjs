@@ -558,7 +558,7 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
       message = stock.restoreMove(user, item, payload, { force: banking.forced(body), banking });
     } else if (item.kind === "invoice" && invoices?.restoreDeleted) {
       // v2.0.17: silinen fatura satırlarıyla geri gelir; kaydedilmiş belge "İptal Edildi" olarak (etkisiz) döner.
-      message = invoices.restoreDeleted(user, item, payload);
+      message = invoices.restoreDeleted(user, item, payload, { orderOk: body.orderForce === true });
     } else if (item.kind === "free-row" || item.kind === "free-column") {
       const sheet = store.get("SELECT deleted_at FROM free_sheets WHERE id = ?", payload.sheetId);
       if (!sheet) throw new HttpError(409, "Satırın sayfası artık yok; geri yüklenemez.");

@@ -10746,6 +10746,11 @@ input[type="search"]::-webkit-search-cancel-button {
 .hof-inv-rest > p { margin: 0 0 6px; }
 .hof-inv-rest .hof-rep-check { margin-right: 14px; }
 .hof-inv-rest small { color: var(--do-faint); }
+.hof-inv-advance { margin: 10px 0 0; padding: 9px 12px; border-radius: 10px; background: #eef1f6; color: #3f5270; }
+.hof-inv-advance p { margin: 0 0 6px; }
+.hof-inv-advance p:last-child { margin: 0; }
+.hof-inv-advance small { display: block; margin-top: 4px; color: inherit; }
+.hof-inv-order-line { display: block; }
 .hof-inv-rest.is-done { color: #2d6a4b; font-weight: 800; }
 .hof-inv-endorse { display: grid; gap: 6px; margin: 6px 0; padding: 8px; border: 1px dashed var(--do-border-strong); border-radius: 10px; }
 .hof-inv-paylist { margin: 0 0 8px; padding-left: 18px; color: var(--do-ink-soft); font: 550 13px/1.6 var(--do-font); }

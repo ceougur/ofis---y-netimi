@@ -958,10 +958,12 @@
     setMode("card");
     renderCard();
   }
+  // S-258-72: hiç faturası olmayan siparişte düğme "Siparişi İptal Et"; adı sunucu verir (durum adının kuralı), işleyiş aynıdır.
+  const cancels = doc => doc.closeLabel === "Siparişi İptal Et";
   const pdfUrl = doc => `${API}/${encodeURIComponent(doc.id)}/belge.pdf`;
-  // Faturaya dönüştürme fatura ekranının işidir (HOF.invoices.fromOrder); yoksa düğme pasif kalır ve nedeni yazar.
-  const fromOrder = () => HOF.invoices?.fromOrder;
-  const invoiceWhy = doc => (canDo(doc, "invoice") ? (fromOrder() ? "" : "Faturaya Dönüştür: bu sürümde henüz açılmadı.") : doc.blocks?.invoice || "");
+  // Faturaya dönüştürme fatura ekranının işidir (HOF.invoices.fromOrder); yetkisi olmayanda düğme pasif kalır ve nedeni yazar.
+  const NO_INVOICE = "fatura kaydetme yetkiniz yok; yöneticinizden isteyin.";
+  const invoiceWhy = doc => (canDo(doc, "invoice") ? "" : doc.blocks?.invoice || (canManage() && !HOF.can("invoices.manage") ? `Faturaya Dönüştür: ${NO_INVOICE}` : ""));
   function renderCard() {
     const root = body();
     const doc = view.doc;
@@ -987,7 +989,7 @@
       const why = invoiceWhy(doc);
       if (manage && ["open", "partial", "unknown"].includes(doc.state)) steps.push(button("invoice", "Faturaya Dönüştür", { ghost: false, off: Boolean(why) || !canDo(doc, "invoice"), tip: why }));
       if (manage && HOF.can("accounts.collect") && doc.accountId && !doc.accountDeleted) steps.push(button("collect", "+ Tahsilat", { tip: "Kapora ya da ödeme cariye yazılır" }));
-      if (canDo(doc, "close")) steps.push(button("close", "Kalanı Kapat", { tip: "Gitmeyecek miktar için sipariş kapatılır" }));
+      if (canDo(doc, "close")) steps.push(button("close", esc(doc.closeLabel), { tip: cancels(doc) ? "Sipariş iptal edilir; Yeniden Aç ile geri alınır" : "Gitmeyecek miktar için sipariş kapatılır" }));
       if (canDo(doc, "open")) steps.push(button("open", "Yeniden Aç"));
     }
     const edits = manage ? [button("edit", "Düzenle", { off: !canDo(doc, "edit"), tip: blocks.edit }), button("copy", "Kopyala", { tip: `Aynı kalemlerle yeni ${name.one.toLocaleLowerCase("tr-TR")}` }), button("delete", "Sil", { danger: true, off: !canDo(doc, "delete"), tip: blocks.delete })] : [];
@@ -1086,17 +1088,17 @@
     if (act === "reject") return post(doc, "reject", `${number} reddedildi olarak işaretlendi.`);
     if (act === "reopen") return post(doc, "reopen", `${number} için ret geri alındı.`);
     if (act === "close") {
-      if (!(await HOF.confirm({ title: "Kalanı Kapat", message: `${number} siparişinin faturalanmamış miktarı kapatılacak; Yeniden Aç ile geri alınır. Alınan kapora müşterinin alacağı olarak durur.`, confirmLabel: "Kalanı Kapat", safeFocus: true }))) return;
-      return post(doc, "close", `${number} kapatıldı.`);
+      const what = cancels(doc) ? `${number} siparişi iptal edilecek` : `${number} siparişinin faturalanmamış miktarı kapatılacak`;
+      if (!(await HOF.confirm({ title: doc.closeLabel, message: `${what}; Yeniden Aç ile geri alınır. Alınan kapora müşterinin alacağı olarak durur.`, confirmLabel: doc.closeLabel, safeFocus: true }))) return;
+      return post(doc, "close", cancels(doc) ? `${number} iptal edildi.` : `${number} kapatıldı.`);
     }
     if (act === "open") return post(doc, "open", `${number} yeniden açıldı.`);
-    if (act === "collect") return HOF.accounts?.collect(doc.accountId, { note: `${number} siparişi için kapora` });
+    if (act === "collect") return HOF.accounts?.collect(doc.accountId, { note: `${number} siparişi için kapora`, deposit: true });
     if (act === "invoice") return toInvoice(doc.id);
     if (act === "whatsapp") return shareWhatsapp(doc, target.dataset.wa);
     if (act === "email") return shareEmail(doc);
   }
   function toInvoice(id) {
-    if (!fromOrder()) return;
     modal?.close();
     return HOF.invoices.fromOrder(id);
   }
@@ -1128,9 +1130,7 @@
   function shareEmail(doc) {
     const mail = String(doc.party?.email || "").trim();
     if (!mail) return HOF.toast(doc.accountId ? "Alıcının e-posta adresi yok; cari kartına yazıp belgeyi Düzenle ile yeniden kaydedin." : "Alıcının e-posta adresi yok; Düzenle ile yazın.", { type: "error" });
-    downloadPdf(doc);
-    window.location.href = `mailto:${encodeURIComponent(mail)}?subject=${encodeURIComponent(`${names(doc.kind).one} ${doc.number}`)}&body=${encodeURIComponent(shareText(doc, "\n\n"))}`;
-    HOF.toast("PDF indirildi; açılan e-posta penceresine ekleyip gönderin.", { type: "info", timeout: 6000 });
+    return HOF.sendMail({ to: mail, subject: `${names(doc.kind).one} ${doc.number}`, body: shareText(doc, "\n\n"), download: () => downloadPdf(doc) });
   }
 
   // ---------- Kabul ----------
@@ -1138,7 +1138,7 @@
   function acceptForm(doc) {
     const linked = Boolean(doc.accountId && !doc.accountDeleted);
     const state = { requestId: HOF.requestId(), candidates: [], canCreate: true, asked: "", choice: "", expiredOk: false, busy: false, account: null };
-    const why = fromOrder() ? "" : "Kaydet ve Hemen Faturala: faturaya dönüştürme bu sürümde henüz açılmadı.";
+    const why = HOF.can("invoices.manage") ? "" : `Kaydet ve Hemen Faturala: ${NO_INVOICE}`;
     const box = HOF.modal({
       title: "Teklif Kabul Edildi",
       eyebrow: doc.number,
