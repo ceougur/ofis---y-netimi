@@ -42,7 +42,7 @@ Eski kod = taban kopyası; yalnız yeni testler konarak koşuldu. Yeni kod UTC v
 - Komşular (UTC): 60'tan çok test dosyası, bütün mutabakat ve güvenilirlik testleri yeşil. `ikiz/kos.mjs` tohum 3, 5, 7 × 40 ve `kart-sil-geri` kapsamı: 40 geçti, 0 kaldı.
 - Ekran: `senaryo-kart-258` 38 / 38 (kanit.mjs GEÇTİ), `senaryo-212` 24 / 24. Görüntüler 1366 ve 390'da bakıldı.
 - Kâhin: `kahin-defter` 187 denetim, 0 fark. `kahin-cari` 78 fark: 17'si önceden kırmızı olan d62; 45'i k50-02 / 03 / 04 (silinen kart borç azalınca dönmez kuralı, §63 Y51-6; S-258-12 ile değişti); 16'sı k51-05'te KAPANAN bilinen sınır (program artık kâhinin beklediğini veriyor). Başka fark yok.
-- Muhasebe sürücüsü: @@MUH@@
+- Muhasebe sürücüsü: UTC, rastgele-2…4 dışında 332 senaryo: sınıfsız fark yalnız önceden kırmızı olan s27, s50, s52, s204a, s232'de ve rastgele-1'de (2 fark; taban kopyası da aynı 2 farkı veriyor). Europe/Istanbul'da yarıda kesildi, sayılmadı.
 
 ## 6. DENENEN / DENENMEYEN / BİLİNEN SINIRLAR
 DENENEN: devirli = devirsiz, ikinci yıl devri, Devri Yenile, Devri Geri Al; kapalı kart, şüpheli, avans, iki kart; Alacak Yaz yetkisi olan / olmayan, banka yetkisi olmayan kullanıcı; aynı istek iki kez; 1366 ve 390 ekran.
