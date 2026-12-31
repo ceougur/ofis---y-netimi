@@ -66,7 +66,7 @@
   const numaraYazisi = no => (/^905\d{9}$/.test(no) ? `0${no.slice(2, 5)} ${no.slice(5, 8)} ${no.slice(8, 10)} ${no.slice(10)}` : /^5\d{9}$/.test(no) ? `+${no.slice(0, 2)} ${no.slice(2)}` : `+${no}`);
   // Bitmiş yurt dışı numaranın sonundaki "(2)", "-12" ya da " - 12" numaraya girmez (2.5.8; sunucudaki dropTail ile aynı kural).
   const EK = /(?:(\(\s*\d{1,3}\s*\))|[-–—]\s*\d{1,3})\D*$/;
-  const tamBoy = hane => (/^(?:3[26]|4[57]|65|354|372|96[01])/.test(hane) ? 10 : /^(?:4[39]|5[245]|62|86|225|234|358|880|964|977)/.test(hane) ? 12 : 11);
+  const tamBoy = hane => (/^(?:3[26]|4[57]|53|65|354|372|96[01])/.test(hane) ? 10 : /^(?:4[39]|5[245]|62|86|22[59]|234|358|856|880|964|977)/.test(hane) ? 12 : 11);
   function eksiz(metin) {
     for (let ek = EK.exec(metin); ek; ek = EK.exec(metin)) {
       const hane = metin.slice(0, ek.index).replace(/\D/g, "").replace(/^00/, "");

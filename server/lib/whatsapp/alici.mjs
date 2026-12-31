@@ -13,7 +13,7 @@ const TRUNK_ZERO = /^([^\d+]*(?:\+|00)[\s(]*(?!39(?!\d))[1-9]\d{0,2}\s*\)?\s*)\(
 // ("+7 912 345-67-89", "+49 30 123456-78"): tireden öncesi ülkesinin numara boyundaysa (wholeLength; ülke koduyla) ektir, kısaysa son öbektir ve aynen okunur.
 // Öbür iki okuyucuda (hof-workspace.js phoneAfterPlus, hof-doc-share.js numaraOku) aynı kural.
 const TAIL_NOTE = /(?:(\(\s*\d{1,3}\s*\))|[-–—]\s*\d{1,3})\D*$/;
-const wholeLength = digits => (/^(?:3[26]|4[57]|65|354|372|96[01])/.test(digits) ? 10 : /^(?:4[39]|5[245]|62|86|225|234|358|880|964|977)/.test(digits) ? 12 : 11);
+const wholeLength = digits => (/^(?:3[26]|4[57]|53|65|354|372|96[01])/.test(digits) ? 10 : /^(?:4[39]|5[245]|62|86|22[59]|234|358|856|880|964|977)/.test(digits) ? 12 : 11);
 function dropTail(text) {
   for (let tail = TAIL_NOTE.exec(text); tail; tail = TAIL_NOTE.exec(text)) {
     const digits = text.slice(0, tail.index).replace(/\D/g, "").replace(/^00/, "");

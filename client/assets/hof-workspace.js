@@ -39,7 +39,7 @@
     return /\d[^\S\r\n]+$/.test(before) ? spaced || /^\d(?!\d)/.test(after) : spaced && /\p{L}$/u.test(before);
   };
   // Yurt dışı numaranın ülke koduyla boyu: bu boya ulaşan numaradan sonraki "-12" ektir, kısa numarada son öbektir ("+7 912 345-67-89", "+49 30 123456-78").
-  const wholeLength = digits => (/^(?:3[26]|4[57]|65|354|372|96[01])/.test(digits) ? 10 : /^(?:4[39]|5[245]|62|86|225|234|358|880|964|977)/.test(digits) ? 12 : 11);
+  const wholeLength = digits => (/^(?:3[26]|4[57]|53|65|354|372|96[01])/.test(digits) ? 10 : /^(?:4[39]|5[245]|62|86|22[59]|234|358|856|880|964|977)/.test(digits) ? 12 : 11);
   // Metindeki "+" işaretinden sonraki numara: { end, number } ya da null.
   const phoneAfterPlus = (source, start) => {
     // "+49 (0) 1512…": ülke kodundan hemen sonraki "(0)" numaraya girmez (2.5.5; sunucudaki TRUNK_ZERO ile aynı kural); İtalya'da (39) girer. Aynı uzunlukta boşluk olur: `end` yazıdaki yeri gösterir.

@@ -7,6 +7,7 @@
 // görülmemiş aday varken newAccount yine 409 beklenir.
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
+import { phoneKeys } from "../server/lib/offer-input.mjs";
 import { createUser } from "./helpers.mjs";
 import { T, W, bekle, hata, kur } from "./fixtures/teklif-258.mjs";
 
@@ -45,7 +46,7 @@ describe("cari adayları", () => {
   });
   it("telefon kutusunda iki numara: carinin ya da teklifin herhangi bir numarası tutarsa cari önerilir, ikinci cari açılmaz", async () => {
     const kart = {};
-    for (const [ad, phone] of [["Cep ve Sabit", "0500 111 22 41 / 0216 111 22 44"], ["Sabit Önce", "0216 111 33 44 - 0500 111 22 42"], ["Notlu", "0500 111 22 43 (eşi)"], ["Yurt Dışı", "+49 1512 3456789 (2)"], ["Alan Kodu Ayrı", "(0216) - 111 55 02"], ["Bitişik", "0500/1112245"]]) kart[ad] = (await k.cari(ad, { phone })).id;
+    for (const [ad, phone] of [["Cep ve Sabit", "0500 111 22 41 / 0216 111 22 44"], ["Sabit Önce", "0216 111 33 44 - 0500 111 22 42"], ["Notlu", "0500 111 22 43 (eşi)"], ["Yurt Dışı", "+49 1512 3456789 (2)"], ["Alan Kodu Ayrı", "(0216) - 111 55 02"], ["Bitişik", "0500/1112245"], ["Dahili Notlu", "0216 111 66 07 dahili 245 / 0500 111 22 46"], ["Artısız", "4915123456780"]]) kart[ad] = (await k.cari(ad, { phone })).id;
     const oner = async phone => {
       const t = await k.teklif({ party: { name: `Yeni Firma ${phone}`, phone } });
       const r = await k.admin.post(`${T}/${t.id}/accept`, { updatedAt: t.updatedAt });
@@ -55,10 +56,32 @@ describe("cari adayları", () => {
       ["0500 111 22 41", "Cep ve Sabit"], ["+90 216 111 22 44", "Cep ve Sabit"], ["05001112242", "Sabit Önce"], ["0216 111 88 77 / 0500 111 22 43", "Notlu"], ["+49 1512 3456789", "Yurt Dışı"], ["0049 1512 3456789-12", "Yurt Dışı"], ["+49 1512 3456789 dahili 12", "Yurt Dışı"],
       // Aynı numaranın öbür yazılışları: alan kodundan sonra "/" ya da " - ", sondaki dahili / ek, "+90 0…", yalnız boşlukla ayrılmış iki numara.
       ["0500/111 22 41", "Cep ve Sabit"], ["0500 - 111 22 43", "Notlu"], ["0216/111 55 02", "Alan Kodu Ayrı"], ["0216 111 55 02 dahili 12", "Alan Kodu Ayrı"], ["0500 111 22 45 (2)", "Bitişik"], ["0500 111 22 45-12", "Bitişik"], ["+90 0500 111 22 45", "Bitişik"], ["0216 111 88 77 0500 111 22 45", "Bitişik"],
+      ["+500 111 22 41", "Cep ve Sabit"], ["0500 111 22 46", "Dahili Notlu"], ["444 0 532 - 0500 111 22 46", "Dahili Notlu"], ["+49 1512 3456780 - 0500 111 22 49", "Artısız"],
     ])
       assert.deepEqual(await oner(phone), [[ad, "phone"]], phone);
     // Hiçbir numarası tutmayan firmaya yeni cari açılır: son yedi hanesi aynı olan başka şehrin numarası, on hanesi Türk cebine benzeyen yurt dışı numara önerilmez; altı haneli yazı numara sayılmaz.
     for (const phone of ["0500 111 22 47", "0312 / 111 55 02", "0501 - 111 22 43", "+50 0111 2241", "111 222"]) assert.equal(await oner(phone), 200, phone);
+  });
+
+  // Dar kontrol 2 (31.12.2026): kutudaki başka sayı (444'lü numara, dahili) cebi bozmaz; 90'ı unutulmuş Türk cebi ve "+"sız yazılmış yurt dışı numara kendisiyle eşleşir.
+  // DERS 59 — HANGİ YANLIŞ KOD GEÇERDİ? Son yedi haneye bakan: başka alan kodu ve başka cep satırları; her on haneyi Türk numarası sayan: Küba ve Ukrayna satırları.
+  it("aynı numaranın iki yazılışı tutar, başka numara tutmaz", () => {
+    const [cep, cep2, sabit, yurtDisi] = ["0500 111 22 33", "0500 111 22 41", "0216 111 22 33", "+49 1512 3456789"];
+    const tutar = (a, b) => [...phoneKeys(a)].some(key => phoneKeys(b).has(key));
+    for (const [a, b] of [
+      ["+500 111 22 33", cep], ["00500 111 22 33", cep], ["+90 0500 111 22 33", cep], ["500 111 22 33-12", cep], ["(0500)1112233", cep],
+      [`444 0 532 / ${cep}`, cep], [`444 0 532 - ${cep}`, cep], [`444 0 532 ${cep}`, cep], [`444 0 532 / ${cep}`, "444 0 532"], ["444 0 532", "4440532"],
+      [`${sabit} dahili 245 / ${cep}`, cep], [`${sabit} dahili 245 / ${cep}`, sabit], [`${sabit} (245) ${cep}`, cep], [`${sabit}-245 / 500 111 22 33`, cep], [`${sabit}-34`, sabit],
+      ["0500 022 33 44", "+90 500 022 33 44"], [`5000223344 - ${cep}`, "0500 022 33 44"], [`${cep} ${cep2}`, cep2], ["500 111 22 33 500 111 22 41", cep2],
+      ["4915123456789", yurtDisi], ["49 1512 3456789", yurtDisi], [`${yurtDisi} - ${cep}`, yurtDisi], [`${yurtDisi} - ${cep}`, cep], [`${cep} - ${yurtDisi}`, yurtDisi], [`${cep} ${yurtDisi}`, yurtDisi], [`+49 1512 345678 - ${cep}`, cep],
+      ["380 50 123 45 67", "+380 50 123 45 67"],
+    ])
+      assert.deepEqual([tutar(a, b), tutar(b, a)], [true, true], `${a} = ${b}`);
+    for (const [a, b] of [
+      [cep, cep2], [sabit, "0212 111 22 33"], [`444 0 532 - ${cep}`, `444 0 533 / ${cep2}`], [`0216 111 88 77 dahili 245 / ${cep}`, `0216 111 88 66 dahili 245 / ${cep2}`], ["0216 444 0 532", "444 0 532"],
+      ["+53 5001 1122", "0535 001 11 22"], ["380 50 123 45 67", "380 50 123 45 68"], ["111 222", "111 222"],
+    ])
+      assert.equal(tutar(a, b), false, `${a} ≠ ${b}`);
   });
 
   it("11111111111 (kimliği bilinmeyen alıcı) eşleşmeye girmez", async () => {

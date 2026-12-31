@@ -22,16 +22,21 @@ export const PARTY_FIELDS = Object.freeze({
 });
 
 // Türk numarası: alan kodu (hangi ayraçla yazılırsa yazılsın: "0535/111…", "(0212) - 411…") + 7 hane. Sonrası ("dahili 12", "(2)", "-12") numaraya girmez.
-const TR_PHONE = /(?<!\d)(?:(?:\+|00)?90[\s().-]{0,3})?(?:\(?0\)?[\s().-]{0,2})?\(?([2-58]\d{2})[\s()./–—-]{0,4}(\d(?:[\s().–—-]{0,3}\d){6})(?!\d)/g;
-/** Kutudaki numaralar, "aynı telefon mu?" sorusu için: yazımı farklı aynı numara aynı anahtarı, başka numara başka anahtarı verir. Birden çok olabilir; yurt dışı numara "+" ile durur. */
+// Yedi hane, 0 ile yazılmış başka bir numaranın başı olamaz: "dahili 245 / 0500 111 22 33" ve "444 0 532 / 0500 …" alan kodu 245 ya da 532 olan numara değildir.
+const TR_PHONE = /(?<!\d)(?:(?:\+|00)?90[\s().-]{0,3})?(?:\(?0\)?[\s().-]{0,2})?\(?([2-58]\d{2})[\s()./–—-]{0,4}(?!0[2-58]\d{2}[\s().–—-]{0,4}\d{3}[\s().–—-]{0,3}\d{2}[\s().–—-]{0,3}\d{2}(?!\d))(\d(?:[\s().–—-]{0,3}\d){6})(?!\d)/g;
+/** Kutudaki numaralar, "aynı telefon mu?" sorusu için: yazımı farklı aynı numara aynı anahtarı, başka numara başka anahtarı verir. Birden çok olabilir. Türk numarası on hanedir; onunla
+ *  karışabilecek on haneli yurt dışı numara "+" ile durur, uzunu yalın yazılır ("+"sız yazılmışı da tutsun). */
 export function phoneKeys(value) {
   const keys = new Set();
-  const local = String(value || "").replace(/(^|[,;/|\r\n])([^\d+,;/|\r\n]*(?:\+|00)[\s(]*(?!90)[1-9][^,;/|\r\n]*)/g, (all, start, part) => {
+  const lines = String(value || "").replace(/\s[-–—]\s*(?=\(?[0+])/g, "\n");   // "… - 0500 …", "… - +49 …": yeni numara
+  const local = lines.replace(/(^|[,;/|\r\n])([^\d+,;/|\r\n]*(?:\+|00)[\s(]*(?!90)[1-9][^,;/|\r\n]*)/g, (all, start, part) => {
     const { wa, valid } = waNumber(part.replace(/(\d)\s*[^\d\s().–—-].*$/u, "$1"));
-    if (valid) keys.add(`+${wa}`);
+    if (valid) keys.add(/^90\d{10}$/.test(wa) ? wa.slice(2) : wa.length === 10 ? `+${wa}` : wa);   // 90'ı unutulmuş Türk cebi ("+500 111 22 33") yurt dışı değildir
     return valid ? start : all;
   });
-  const rest = local.replace(TR_PHONE, (_, area, number) => {
+  const rest = local.replace(TR_PHONE, (all, area, number, at) => {
+    // 0'sız ve 90'sız yazılmış on hanenin arkasında iki hane daha varsa Türk numarası değildir ("380 50 123 45 67").
+    if (/^\(?[2-58]/.test(all) && /^[ .]{1,2}\d{1,2}(?!\d)/.test(local.slice(at + all.length))) return all;
     keys.add(area + number.replace(/\D/g, ""));
     return "\n";
   });
