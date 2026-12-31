@@ -1705,12 +1705,15 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     card.guess = forcedCard ? forcedCard.guess : !byTotal.sure;
     if (card.guess) for (const target of candidates) target.guessed = true;
     card.advanceSet = advanceSet;
-    // S-258-9 = A: kartın açılırken içine aldığı borçlardan (bölünmemiş kısmıyla) bugün eksilen tutar; Mahsup Et'in karttan düştüğü pay en çok bu kadardır (borç → kuruş).
+    // S-258-9 = A: kartın açılırken içine aldığı borçlardan (bölünmemiş kısmıyla) bugün eksilen tutar (borç → kuruş); gone: kartın bugünkü tutarına yetmeyen kısım (iadenin küçülttüğü kadarı düşülmüş).
+    // Mahsup Et'in karttan düştüğü pay ikisini de aşmaz.
     const short = plan ? new Map(forcedCard.whole || []) : null;
     for (const entry of plan || []) short.set(entry.key, (short.get(entry.key) || 0) + entry.take);
+    let gone = capacity + Math.max(0, card.coverGross - card.coverTotal);
     for (const [key, amount] of short || []) {
-      const target = itemByKey.get(key);
-      short.set(key, target ? Math.max(0, amount - Math.max(0, target.left - (target.wholeHeld || 0))) : 0);
+      const have = Math.min(amount, Math.max(0, itemByKey.has(key) ? itemByKey.get(key).left - (itemByKey.get(key).wholeHeld || 0) : amount));
+      short.set(key, amount - have);
+      gone -= have;
     }
     if (plan) {
       for (const entry of plan) {
@@ -1761,7 +1764,7 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
         gone -= part;
       }
     }
-    card.measure = { preA, overhang, preDebt, short, wholeAt: forcedCard?.whole || null, set: advanceSet || items.filter(item => item.sign > 0 && DEBT_KINDS.has(item.kind) && !item.ownCard && eligible(item)) };
+    card.measure = { preA, overhang, preDebt, short, gone, wholeAt: forcedCard?.whole || null, set: advanceSet || items.filter(item => item.sign > 0 && DEBT_KINDS.has(item.kind) && !item.ownCard && eligible(item)) };
     card.consumed = cap - preA - preDebt - leftover;
     card.capacity = capacity; // lateCovers (Y-1): kırpmadan önceki taksit toplamı
     card.wanted = { advance: preA, trim: overhang + preDebt + leftover };
@@ -2042,10 +2045,10 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
   // önce yazılmış kapanışların payı yerinde kalır; taksitlere bölünmemiş kısım borcun kendi vadesiyle sıradadır (payı borçta zaten eksik: taksitten düşen kadarı oraya geri döner — extra).
   const offsetUsed = new Map();
   for (const card of measured) {
-    const { overhang, short, wholeAt, set } = card.measure;
+    const { overhang, short, gone, wholeAt, set } = card.measure;
     const { advance, trim } = card.wanted;
     const natural = Math.max(0, trim - overhang - (card.extra || 0));
-    let room = short ? Math.max(0, [...short.values()].reduce((sum, value) => sum + value, 0) - advance) : natural;
+    let room = short ? Math.max(0, gone - advance) : natural;
     if (!wholeAt) room = Math.min(room, natural);
     let paid = 0;
     let since = "\uffff"; // ilk Mahsup Et'in yazıldığı an
