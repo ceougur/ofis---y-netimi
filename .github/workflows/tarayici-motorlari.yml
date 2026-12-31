@@ -7,14 +7,15 @@ permissions:
   contents: read
 jobs:
   motor:
-    name: Ekran gezintisi (${{ matrix.motor }})
+    name: Ekran gezintisi (${{ matrix.motor }}, ${{ matrix.parca }})
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        motor: [firefox]
+        motor: [webkit]
+        parca: ["temel,cop,tikla", "govde,bicem,blank", "adres,tekcop"]
     env:
       KANIT_DIR: kanit-cikti
       E2E_MOTOR: ${{ matrix.motor }}
@@ -27,5 +28,5 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps ${{ matrix.motor }}
       - name: Tanı
-        run: node --disable-warning=ExperimentalWarning test/e2e/motor-tani-ff2.mjs
-        env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9" }
+        run: node --disable-warning=ExperimentalWarning test/e2e/motor-tani-kapanis.mjs 2>&1 | cut -c1-600
+        env: { HUKUK_LICENSE_URL: "http://127.0.0.1:9", DENEYLER: "${{ matrix.parca }}", DEBUG: "${{ contains(matrix.parca, 'cop') && 'pw:browser' || '' }}" }
