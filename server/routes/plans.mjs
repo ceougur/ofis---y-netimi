@@ -2551,8 +2551,9 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   }
   // Silinen Borç Yaz Silinenler'den dönünce: silmenin karttan kestiği taksitler kendi vade ve notuyla geri gelir, silmenin kapattığı kart yeniden açılır (stok iadesinin silinmesiyle aynı yol). Kart hiç
   // silinmemiş gibi olur; arada başka kart açılmışsa kartların görünen Kalan'ı carinin borcunu aşmasın diye fazlası bu karttan geri alınır (trimCovers — silmedeki ölçünün aynısı; öbür kartlar değişmez).
-  function regrowForDebt(user, accountId, cuts, note) {
-    const ids = [];
+  // S-258-14 = A (ET-14): recut — silme ile geri yükleme arasında yazılmış iadeler bütün kartlar büyüdükten SONRA kartı yeniden keser; geri almanın ölçüsü ondan sonra okunur.
+  function regrowForDebt(user, accountId, cuts, note, { recut = null, exceptId = "" } = {}) {
+    const grown = [];
     for (const [planId, row] of Object.entries(cuts && typeof cuts === "object" ? cuts : {})) {
       const plan = store.get("SELECT total, status, close_rule AS closeRule FROM plans WHERE id = ? AND deleted_at IS NULL AND account_id = ? AND covers_balance = 1", planId, accountId);
       const amount = plan ? roundMoney(Number(row?.cut) || 0) : 0;
@@ -2561,12 +2562,32 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
         store.run("UPDATE plans SET status = 'active', closed_at = NULL, updated_by = ?, updated_at = ? WHERE id = ?", user.id, now(), planId);
         audit(user, "plan.updated", planId, { previous: { status: "closed", total: plan.total }, status: "active", reason: "cover-debt-restored", note });
       }
-      if (!growForInvoice(user, planId, amount, roundMoney((Number(plan.total) || 0) + amount), note, { items: Array.isArray(row.items) ? row.items : null, unplanned: Number(row.rest) || 0 })) continue;
-      ids.push(planId);
-      const others = store.all("SELECT id FROM plans WHERE account_id = ? AND deleted_at IS NULL AND id <> ?", accountId, planId).map(other => other.id);
-      trimCovers(accountId, user, note, { keep: others, limit: amount });
+      if (growForInvoice(user, planId, amount, roundMoney((Number(plan.total) || 0) + amount), note, { items: Array.isArray(row.items) ? row.items : null, unplanned: Number(row.rest) || 0 })) grown.push({ id: planId, grow: amount });
     }
-    return ids;
+    const ids = recut?.() || [];
+    for (const plan of grown) carryToDeleted(accountId, trimCovers(accountId, user, note, { keep: otherCards(accountId, plan.id), limit: plan.grow }), exceptId);
+    return [...new Set([...grown.map(plan => plan.id), ...ids])];
+  }
+  const otherCards = (accountId, planId) => store.all("SELECT id FROM plans WHERE account_id = ? AND deleted_at IS NULL AND id <> ?", accountId, planId).map(row => row.id);
+  /** Carinin Silinenler'deki, kart küçültmüş en son Borç Yaz'ı. */
+  const deletedDebt = (accountId, exceptId = "") => store.get("SELECT id, payload_json AS json FROM trash WHERE restored_at IS NULL AND kind = 'account-entry' AND id <> ? AND json_valid(payload_json) AND json_extract(payload_json, '$.accountId') = ? AND json_extract(payload_json, '$.kind') = 'debt' AND json_type(payload_json, '$.cards') = 'object' ORDER BY deleted_at DESC, rowid DESC LIMIT 1", exceptId, accountId);
+  // S-258-37 = A: kart, borcu hâlâ Silinenler'de olduğu için büyüyemiyorsa büyüyemeyen pay o borcun kaydına yazılır; borç geri yüklenince karta döner (iki borç hangi sırayla dönerse dönsün).
+  function carryToDeleted(accountId, trimmed, exceptId = "") {
+    const debt = trimmed.length ? deletedDebt(accountId, exceptId) : null;
+    if (!debt) return;
+    const payload = JSON.parse(debt.json);
+    for (const plan of trimmed) {
+      const row = (payload.cards[plan.id] ||= { cut: 0, items: [], rest: 0 });
+      row.cut = roundMoney((Number(row.cut) || 0) + plan.cut);
+      row.items = [...(row.items || []), ...(plan.items || [])];
+      row.rest = roundMoney((Number(row.rest) || 0) + plan.cut - (plan.items || []).reduce((sum, item) => sum + (Number(item.take) || 0), 0));
+    }
+    store.run("UPDATE trash SET payload_json = ? WHERE id = ?", JSON.stringify(payload), debt.id);
+  }
+  /** İade silinince (iptal edilince, düzeltilince) büyüyen kart: taksitlendirdiği borç Silinenler'deyse büyümenin karşılıksız payı geri alınır (S-258-37 = A). grown: [{ id, grow }]. */
+  function settleGrown(user, accountId, grown, note) {
+    if (!grown?.length || !accountId || !deletedDebt(accountId)) return;
+    for (const plan of grown) carryToDeleted(accountId, trimCovers(accountId, user, note, { keep: otherCards(accountId, plan.id), limit: plan.grow }));
   }
   // Cari adı/telefonu değişince, adı/telefonu eski cariyle aynı olan kartlar da güncellenir (farklı adlı kart dokunulmaz).
   function followAccount(accountId, previous, next) {
@@ -2659,5 +2680,5 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // ikinci kez saymaz; aktarma "kartı var" der.
   const linkedCases = source => new Set(store.all("SELECT case_key AS k FROM plans WHERE deleted_at IS NULL AND case_key <> '' AND case_source = ?", source || "").map(row => row.k));
 
-  return { shownTotalsOf, queueSummaryOf, queueLedger: (plan, ledger, queue, day) => withQueue(plan, ledger, queue, day), queueAll: queueOf, uncoveredDebt, invoiceCovers, invoiceShares, assertRestorable, assertRestoredFits, assertCloseOpen, bouncedOf, assertRoom, collectRoom: planId => roomOf(planId)?.left ?? null, closeDayOf, trimCovers, shrinkPlan, shrinkListed, shrinkTail, heldOwnRemaining, cutTargets, settleCoverOnCancel, debtCovers, shrinkForDebt, regrowForDebt, hasOpenCover, hasShrinkableCover, leftOf, signedLeftOf, syncInvoiceCard, cashEntries, dueItems, openItems, fingerprint, ledgerPlansByAccount, list, detail, forCase, entriesForCase, summariesByAccount, forAccount, createForAccount, removeForInvoice, growForInvoice, followAccount, countForAccount, receiptSeq, nextRef, validDistribution: distributionInput, resolveGroups, groupTree, ensureGroup, groupFinder,createScheduled, scheduledStart, lockedStartReason, adoptPayment, adoptAccountEntry, linkedCases };
+  return { shownTotalsOf, queueSummaryOf, queueLedger: (plan, ledger, queue, day) => withQueue(plan, ledger, queue, day), queueAll: queueOf, uncoveredDebt, invoiceCovers, invoiceShares, assertRestorable, assertRestoredFits, assertCloseOpen, bouncedOf, assertRoom, collectRoom: planId => roomOf(planId)?.left ?? null, closeDayOf, trimCovers, shrinkPlan, shrinkListed, shrinkTail, heldOwnRemaining, cutTargets, settleCoverOnCancel, debtCovers, shrinkForDebt, regrowForDebt, settleGrown, hasOpenCover, hasShrinkableCover, leftOf, signedLeftOf, syncInvoiceCard, cashEntries, dueItems, openItems, fingerprint, ledgerPlansByAccount, list, detail, forCase, entriesForCase, summariesByAccount, forAccount, createForAccount, removeForInvoice, growForInvoice, followAccount, countForAccount, receiptSeq, nextRef, validDistribution: distributionInput, resolveGroups, groupTree, ensureGroup, groupFinder,createScheduled, scheduledStart, lockedStartReason, adoptPayment, adoptAccountEntry, linkedCases };
 }

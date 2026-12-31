@@ -64,7 +64,7 @@ const collator = new Intl.Collator("tr", { numeric: true, sensitivity: "base" })
 
 const MONEY_FORMAT = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-export function registerAccountRoutes(router, { store, bank, auth, audit, events, trash, config = {}, dataset = null, cash = null, period = null, plans = () => null, cheques = () => null, invoices = () => null, bankModule = () => null, doubtful = () => null, offers = () => null, now: clock = systemClock, companies = null, companyId = "" }) {
+export function registerAccountRoutes(router, { store, bank, auth, audit, events, trash, config = {}, dataset = null, cash = null, period = null, plans = () => null, stock = () => null, cheques = () => null, invoices = () => null, bankModule = () => null, doubtful = () => null, offers = () => null, now: clock = systemClock, companies = null, companyId = "" }) {
   const invoiceModule = () => (typeof invoices === "function" ? invoices() : invoices) || null;
   // İş saati (v2.1.0): context.now (config.now); sahte saatli testlerde de tek kaynak.
   const now = () => clock().toISOString();
@@ -2930,7 +2930,12 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
           if (review && columns.review) store.run(`UPDATE account_entries SET opening_review = ?${columns.gate ? ", opening_review_gate = ?" : ""} WHERE id = ?`, ...(columns.gate ? [review, review] : [review]), item.ref);
         }
         // 2.5.7 (A28): silmenin küçülttüğü kart borçla birlikte döner.
-        if (payload.kind === "debt" && payload.cards) cards = plans()?.regrowForDebt?.(user, account.id, payload.cards, "Borç Yaz geri yüklendi") || [];
+        if (payload.kind === "debt" && payload.cards && plans()?.regrowForDebt) {
+          // S-258-14 = A (ET-14): silme ile geri yükleme arasında yazılmış iadeler kartı, borç hiç silinmemiş gibi yeniden keser.
+          const since = item.deleted_at || "";
+          const regrow = recut => plans().regrowForDebt(user, account.id, payload.cards, "Borç Yaz geri yüklendi", { recut, exceptId: item.id });
+          cards = stock().recutReturns(user, account.id, since, stockCuts => invoiceModule().recutReturns(user, account.id, since, Object.keys(payload.cards), invoiceCuts => regrow(() => [...invoiceCuts(), ...stockCuts()])));
+        }
         trash.markRestored(item.id, user);
         audit(user, "account.entry.restored", item.ref, { accountId: account.id, kind: payload.kind, amount, date: payload.date, method, invoiceId, droppedInvoice: payload.invoiceId && !invoiceId ? payload.invoiceId : "", refundOf, droppedRefund: payload.refundOf && !refundOf ? payload.refundOf : "" });
       },
