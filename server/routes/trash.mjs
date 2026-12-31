@@ -13,6 +13,7 @@ import { bankForm } from "../lib/bank/module-ref.mjs";
 import { systemClock } from "../lib/clock.mjs";
 import { cashOpenings, firstCashMovement, hiddenExpected, hiddenKeyOf, isCashOpening, restoringCash } from "../lib/cash-opening.mjs";
 import { canUser } from "../lib/permissions.mjs";
+import { newestFirst, trashPage } from "../lib/trash-list.mjs";
 
 const KIND_LABELS = {
   row: "Tablo Kaydı",
@@ -110,12 +111,13 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
     return null;
   };
 
-  function list() {
+  /** Bütün silinenler, en yenisi üstte. actorId ve file ekrana gitmez (shown). */
+  function collect() {
     const names = sessionNames();
     const multi = names.size > 1;
     const where = key => (multi && names.get(key) ? `Sayfa: ${names.get(key)}` : "");
     const items = [];
-    for (const item of store.all("SELECT d.id, d.source_name AS datasetKey, d.case_key AS caseKey, d.deleted_at AS deletedAt, COALESCE(u.display_name, '') AS actorName FROM deleted_records d LEFT JOIN users u ON u.id = d.deleted_by")) {
+    for (const item of store.all("SELECT d.id, d.source_name AS datasetKey, d.case_key AS caseKey, d.deleted_at AS deletedAt, d.deleted_by AS actorId, COALESCE(u.display_name, '') AS actorName FROM deleted_records d LEFT JOIN users u ON u.id = d.deleted_by")) {
       const row = rowOf(item.datasetKey, item.caseKey);
       const name = row && dataset.recordNames ? dataset.recordNames([{ datasetKey: item.datasetKey, key: item.caseKey, tab: row.tab, values: row.values }])[0] : "";
       items.push({
@@ -124,22 +126,24 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
         title: name || (row && rowTitle(row.values)) || item.caseKey,
         detail: [row?.tab ? `Sekme: ${row.tab}` : "", where(item.datasetKey)].filter(Boolean).join(" · "),
         deletedAt: item.deletedAt,
+        actorId: item.actorId,
         actorName: item.actorName,
         restorable: Boolean(row),
         note: row ? "Eski yerinde yeniden görünür." : "Bu kayıt artık yüklenen tabloda yok (Excel yeniden yüklenmiş olabilir).",
       });
     }
-    for (const item of store.all("SELECT d.id, d.case_key AS caseKey, d.case_title AS caseTitle, d.name, d.sha256, d.deleted_at AS deletedAt, COALESCE(u.display_name, '') AS actorName FROM case_documents d LEFT JOIN users u ON u.id = d.deleted_by WHERE d.deleted_at IS NOT NULL")) {
-      const present = documents?.hasFile ? documents.hasFile(item) : true;
+    for (const item of store.all("SELECT d.id, d.case_key AS caseKey, d.case_title AS caseTitle, d.name, d.sha256, d.deleted_at AS deletedAt, d.deleted_by AS actorId, COALESCE(u.display_name, '') AS actorName FROM case_documents d LEFT JOIN users u ON u.id = d.deleted_by WHERE d.deleted_at IS NOT NULL")) {
       items.push({
         id: `document:${item.id}`,
         kind: "document",
         title: item.name,
         detail: `Kayıt: ${item.caseTitle || item.caseKey}`,
         deletedAt: item.deletedAt,
+        actorId: item.actorId,
         actorName: item.actorName,
-        restorable: present,
-        note: present ? "Kaydın belgelerine geri döner. Silinen belgeler 30 gün saklanır." : "Dosya artık yok.",
+        restorable: true,
+        note: "Kaydın belgelerine geri döner. Silinen belgeler 30 gün saklanır.",
+        file: item,
       });
     }
     for (const item of dataset.hiddenTabs ? dataset.hiddenTabs() : []) {
@@ -150,6 +154,7 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
         title: item.name || item.original,
         detail: [item.reason === "list" ? "Excel/Sheets'te gizli liste sayfası (açılır listeler buradan okunur)" : "", `${item.rows || 0} kayıt`, item.name && item.name !== item.original ? `Excel'deki adı: ${item.original}` : "", where(item.datasetKey)].filter(Boolean).join(" · "),
         deletedAt: item.at,
+        actorId: item.by,
         actorName: actor?.name || "",
         restorable: true,
         note: "Sekme ve kayıtları eski yerinde yeniden görünür. Veriler silinmemişti.",
@@ -164,6 +169,7 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
         title: item.column,
         detail: [item.tabName ? `Sekme: ${item.tabName}` : "", item.added ? "Programda eklenmiş sütun" : "", `${item.filled || 0} kayıtta bilgi vardı`, where(item.datasetKey)].filter(Boolean).join(" · "),
         deletedAt: item.at,
+        actorId: item.by,
         actorName: actor?.name || "",
         restorable: true,
         note: "Sütun ve hücreleri eski yerinde yeniden görünür. Veriler silinmemişti.",
@@ -176,19 +182,21 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
         title: item.name,
         detail: where(item.datasetKey),
         deletedAt: item.deletedAt,
+        actorId: item.deletedBy,
         actorName: item.actorName,
         restorable: true,
         note: "Sekmelerin sonuna geri gelir; adı başka bir sekmede kullanılıyorsa “(geri yüklendi)” eklenir.",
       });
     }
     // Silinen taksit kartları (v2.0.4): taksitleri ve hareketleri yerinde durur; geri yüklenince Kasa'ya döner.
-    for (const item of store.all("SELECT p.id, p.name, p.total, p.deleted_at AS deletedAt, COALESCE(u.display_name, '') AS actorName, COALESCE(g.name, '') AS groupName FROM plans p LEFT JOIN users u ON u.id = p.deleted_by LEFT JOIN plan_groups g ON g.id = p.group_id WHERE p.deleted_at IS NOT NULL AND p.invoice_id = ''")) {
+    for (const item of store.all("SELECT p.id, p.name, p.total, p.deleted_at AS deletedAt, p.deleted_by AS actorId, COALESCE(u.display_name, '') AS actorName, COALESCE(g.name, '') AS groupName FROM plans p LEFT JOIN users u ON u.id = p.deleted_by LEFT JOIN plan_groups g ON g.id = p.group_id WHERE p.deleted_at IS NOT NULL AND p.invoice_id = ''")) {
       items.push({
         id: `plan:${item.id}`,
         kind: "plan",
         title: item.name,
         detail: [item.groupName ? `Grup: ${item.groupName}` : "", `Toplam ${new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY" }).format(item.total || 0)}`].filter(Boolean).join(" · "),
         deletedAt: item.deletedAt,
+        actorId: item.actorId,
         actorName: item.actorName,
         restorable: true,
         note: "Taksitleri ve hareketleriyle Taksitler listesine geri döner; Kasa yeniden hesaplanır.",
@@ -201,7 +209,6 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
     // 2.5.8: silinen teklif ve siparişler (kalemleri yerinde durur).
     items.push(...(offers?.deletedList ? offers.deletedList() : []));
     for (const item of trash.open()) {
-      const payload = JSON.parse(item.payload_json || "{}");
       const money = item.kind === "payment" || item.kind === "cash" || item.kind === "plan-entry" || item.kind === "account-entry";
       items.push({
         id: `trash:${item.id}`,
@@ -210,26 +217,37 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
         ref: item.ref,
         title: item.title,
         detail: [
-          money ? `${new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY" }).format(payload.amount || 0)} · ${String(payload.date || "").split("-").reverse().join(".")}` : "",
-          item.kind === "cash" || item.kind === "plan-entry" ? (payload.kind === "in" ? "Tahsilat" : "Ödeme") : item.kind === "account-entry" ? { debt: "Borç", credit: "Alacak", in: "Tahsilat", out: "Ödeme" }[payload.kind] || "" : "",
+          money ? `${new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY" }).format(item.amount || 0)} · ${String(item.date || "").split("-").reverse().join(".")}` : "",
+          item.kind === "cash" || item.kind === "plan-entry" ? (item.entry_kind === "in" ? "Tahsilat" : "Ödeme") : item.kind === "account-entry" ? { debt: "Borç", credit: "Alacak", in: "Tahsilat", out: "Ödeme" }[item.entry_kind] || "" : "",
           item.detail,
           where(item.dataset_key),
         ]
           .filter(Boolean)
           .join(" · "),
         deletedAt: item.deleted_at,
+        actorId: item.deleted_by,
         actorName: item.actor_name,
         restorable: true,
-        note: item.kind === "invoice" ? (payload.wasStatus === "draft" ? "Taslak olarak Fatura listesine geri döner." : "Etkisiz, “İptal Edildi” olarak Fatura listesine geri döner (stok, cari, Kasa değişmez).") : item.kind === "free-row" || item.kind === "free-column" ? "Eski sırasına araya eklenir; o arada eklenenler kayar, üzerine yazılmaz." : item.kind === "stock-move" ? "Aynı miktar ve tarihle geri eklenir; mevcut stok yeniden hesaplanır." : HISTORY_KINDS[item.kind] ? "Kaydın işlem geçmişine aynı haliyle geri döner." : "Aynı tutar ve tarihle geri eklenir; Kasa yeniden hesaplanır.",
+        note: item.kind === "invoice" ? (item.was_status === "draft" ? "Taslak olarak Fatura listesine geri döner." : "Etkisiz, “İptal Edildi” olarak Fatura listesine geri döner (stok, cari, Kasa değişmez).") : item.kind === "free-row" || item.kind === "free-column" ? "Eski sırasına araya eklenir; o arada eklenenler kayar, üzerine yazılmaz." : item.kind === "stock-move" ? "Aynı miktar ve tarihle geri eklenir; mevcut stok yeniden hesaplanır." : HISTORY_KINDS[item.kind] ? "Kaydın işlem geçmişine aynı haliyle geri döner." : "Aynı tutar ve tarihle geri eklenir; Kasa yeniden hesaplanır.",
       });
     }
-    items.sort((a, b) => (a.deletedAt < b.deletedAt ? 1 : -1));
-    return items.map(item => ({ ...item, kindLabel: KIND_LABELS[item.kind] || item.kind }));
+    return newestFirst(items);
   }
+  /** Ekrandaki satır. Belgenin dosyası (bütünüyle okunarak) yalnız gösterilen satırda denetlenir. */
+  const shown = ({ actorId, file, ...item }) => ({
+    ...item,
+    ...(file && documents?.hasFile && !documents.hasFile(file) ? { restorable: false, note: "Dosya artık yok." } : {}),
+    kindLabel: KIND_LABELS[item.kind] || item.kind,
+  });
 
-  router.get("/api/admin/trash", async ({ req, res }) => {
+  // Süzgeç ya da sayfa istenirse sayfa ({ rows, total, page, pages, size, people }); istenmezse bütün satırlar (düz dizi).
+  router.get("/api/admin/trash", async ({ req, res, url }) => {
     auth.requirePermission(req, "records.delete");
-    ok(res, list());
+    const get = name => text(url.searchParams.get(name));
+    if (!["q", "type", "from", "to", "user", "page"].some(name => url.searchParams.has(name))) return ok(res, collect().map(shown));
+    const day = name => (/^\d{4}-\d{2}-\d{2}$/.test(get(name)) && !Number.isNaN(Date.parse(get(name))) ? get(name) : "");
+    const data = trashPage(collect(), { q: get("q"), type: get("type"), from: day("from"), to: day("to"), user: get("user"), tz: get("tz"), page: get("page") });
+    ok(res, { ...data, rows: data.rows.map(shown) });
   });
 
   router.post("/api/admin/trash/restore", async ({ req, res }) => {
