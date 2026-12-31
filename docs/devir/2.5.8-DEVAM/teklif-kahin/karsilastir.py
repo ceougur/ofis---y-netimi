@@ -141,6 +141,7 @@ def ana():
     p.add_argument("--islem", type=int, default=60)
     p.add_argument("--senaryolar", action="store_true")
     p.add_argument("--dosya")
+    p.add_argument("--ek", action="store_true", help="ek_diziler.json: üreticinin kurmadığı hâller")
     p.add_argument("--devirsiz", action="store_true")
     p.add_argument("--kucult", action="store_true")
     p.add_argument("--model")
@@ -150,6 +151,21 @@ def ana():
         o = json.load(open(a.dosya, encoding="utf-8"))["olaylar"]
         for f in karsilastir(o, a.model):
             print(f)
+        return 0
+    if a.ek:
+        for ad, o in json.load(open(os.path.join(BURASI, "ek_diziler.json"), encoding="utf-8")).items():
+            print("--", ad)
+            try:
+                x, y, f = birinci(o, a.model), list(ikinci_model.yurut(o)), karsilastir(o, a.model)
+            except Exception as h:
+                print("   ilk model durdu:", type(h).__name__, h)
+                continue
+            for q, w in zip(x, y):
+                if q["sonuc"] == "sus" or q["sonuc"] != "kabul" and q["olay"] == o[-1]["olay"]:
+                    print("  ", q["sira"], q["olay"], "ilk:", q["sonuc"], q["nedenler"], "· ikinci:", w["sonuc"], w["nedenler"])
+            print("   ilk   ", json.dumps(x[-1]["durum"].get("faturalar"), ensure_ascii=False), json.dumps(x[-1]["durum"].get("cariler"), ensure_ascii=False))
+            print("   ikinci", json.dumps(y[-1]["durum"].get("faturalar"), ensure_ascii=False), json.dumps(y[-1]["durum"].get("cariler"), ensure_ascii=False))
+            print("   fark", len(f), f[:3])
         return 0
     if a.senaryolar:
         for y in sorted(glob.glob(os.path.join(SIP, "senaryolar", "*.json"))):
@@ -166,7 +182,7 @@ def ana():
                         x["durum"] = None
                     for yol, i, j in elle(b, x["durum"], x["nedenler"]):
                         SAYAC["elle değer"] += 1
-                        if j is not None and i != j:
+                        if i is not None and j is not None and i != j:
                             SAYAC["ELLE FARK"] += 1
                             print("ELLE", os.path.basename(y), x["sira"], yol, "elle", i, "ikinci", j)
     else:
@@ -207,6 +223,11 @@ def elle(b, d, neden):
         yield ("sipariste", k), v, d["sipariste"].get(k, "0")
     for ad, alan in (("cari", "borc"), ("borc", "borc"), ("avans", "avans")):
         for k, v in b.get(ad, {}).items():
+            if v is None:  # elle beklenen de susuyor
+                continue
+            if isinstance(v, list):
+                yield (ad, k), [float(q) for q in v], [None if t["kalan"] is None else float(t["kalan"]) for t in d["digerBorclar"][k]["taksitler"]]
+                continue
             yer = d["cariler"][k][alan] if k in d["cariler"] else d["digerBorclar"][k]["kalan"]
             yield (ad, k), float(v), None if yer is None else float(yer)
     for k, v in b.get("fatura", {}).items():
