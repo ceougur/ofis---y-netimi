@@ -114,7 +114,8 @@ describe("2.5.7 P3 — Borç Yaz'ın kartı, iade edilmiş kart, formların sunu
       assert.deepEqual(r[devirli].ek.d5, [400, 400, 200, 0, 0, 0]);
       const { free, way } = r[devirli].ek.yol;
       assert.equal(free, 0, "kapatılmış kartın borcu yeni kartla taksitlendirilmez");
-      assert.match(way, devirli ? /^2026 yılında kapattığınız .* 700,00 TL duruyor;/ : /^Kapattığınız .* 700,00 TL duruyor; .*Yeniden Aç ile açıp Otomatik Dağıt ile bölün\.$/);
+      // 2.5.8 S-258-49 = A: devirden sonra da yol Yeniden Aç.
+      assert.match(way, /^Kapattığınız .* 700,00 TL duruyor; .*Yeniden Aç ile açıp Otomatik Dağıt ile bölün\.$/);
     });
     it(`A29: 700'lük kartın 110'u alış / Alacak Yaz ile kapalı; gösterilen Kalan 590, kartın kendi kalanı 700 — ${yan}`, () => {
       const oku = ad => { const { totals: t } = r[devirli].ek.kart[ad]; return [t.nettedBuy, t.nettedNote, t.remaining, t.ownRemaining].map(Number); };

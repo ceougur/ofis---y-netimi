@@ -878,14 +878,13 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   // v2.0.13: carinin taksitlendirilebilir borcu = bakiye − kartlara girmiş açık borç. Böylece aynı borç iki karta bölünemez; ikinci kez taksitlendirme istenirse ne kadarının serbest olduğu söylenir.
   // 2.5.5 (S-C5C-4 = A, SK-57 / SK-58 / SK-59 = A): kartlara girmiş borç = carinin BÜTÜN kartlarının (Mevcut Borç, Yeni Borç, taksitli fatura) GÖSTERİLEN Kalan'ı — tek borç sırasından. Kuyruk
   // kurulamazsa Mevcut Borç kartlarının kendi kalanı (önceki kural). Taksit İadesi kalemi kartın Kalan'ında yoktur: yeni borçtur, taksitlendirilebilir.
-  // tyk: carinin hazır kuyruğu (toplu kart bir kez okur). Dönüş: free (taksitlendirilebilecek borç), kept (Borçta Kalsın ile kapatılmış, yeniden açılabilen en büyük kalanlı kart: { name, remaining }),
-  // keptOld (devredilmiş yılda kapatılmış olanı: + year).
+  // tyk: carinin hazır kuyruğu (toplu kart bir kez okur). Dönüş: free (taksitlendirilebilecek borç), kept (Borçta Kalsın ile kapatılmış, yeniden açılabilen en büyük kalanlı kart: { name, remaining }).
   function coverageOf(accountId, user, exceptPlanId = "", tyk = undefined) {
     const account = accounts()?.detail ? accounts().detail(accountId, user, { withRemaining: false }) : null;
-    if (!account) return { free: 0, kept: null, keptOld: null };
+    if (!account) return { free: 0, kept: null };
     const queue = tyk === undefined ? queueByLedger(accountId, account.ledger) : tyk;
     let covered = 0;
-    let [kept, keptOld] = [null, null];
+    let kept = null;
     for (const plan of account.plans || []) {
       const row = store.get("SELECT covers_balance AS covers, status, close_rule AS closeRule FROM plans WHERE id = ?", plan.id);
       // 2.5.0 Ç7b tur 3b: Borçta Kalsın ile kapatılmış kart borcu taşımayı sürdürür (Tek Yükümlülük Kuyruğu'nda kalemleri kapanış ertesinden vadeli) — aynı borç yeni kartla ikinci kez
@@ -895,12 +894,9 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       const remaining = queue ? shownTotalsOf(plan, queue)?.remaining ?? own : own;
       covered = roundMoney(covered + remaining);
       if (row.status !== "closed") continue;
-      // Devredilmiş yılda kapatılmış kart yeni yılda açılamaz (closedInDevir); onun yolu Devri Yenile'dir.
-      const old = closedInDevir(plan.id);
-      if (!old && remaining > (kept?.remaining || 0.005)) kept = { name: plan.name, remaining };
-      if (old && remaining > (keptOld?.remaining || 0.005)) keptOld = { name: plan.name, remaining, year: old.base.slice(0, 4) };
+      if (remaining > (kept?.remaining || 0.005)) kept = { name: plan.name, remaining };
     }
-    return { free: roundMoney(Math.max(0, (Number(account.totals?.balance) || 0) - covered)), kept, keptOld };
+    return { free: roundMoney(Math.max(0, (Number(account.totals?.balance) || 0) - covered)), kept };
   }
   const uncoveredDebt = (accountId, user, exceptPlanId, tyk) => coverageOf(accountId, user, exceptPlanId, tyk).free;
   // 2.5.0 Ç7b tur 3 — karar (4) / 2B-S3 = A (docs/erp/C7B-FATURA-TASARIM.md §16.3): kart küçülmesi vadesi EN ÖNCE gelen taksitin AÇIK kısmından başlar; ödenmiş kısma
@@ -1266,9 +1262,8 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     if (first) throw new HttpError(409, `Bu kartın ${dayText(lock)} ve öncesinde (kapatılmış dönem) tahsilatı var (${dayText(first)}); carisi değiştirilemez. Kapanmış dönemin cari bakiyeleri değişirdi. Gerekirse yönetici dönem kilidini açmalı.`, { code: "period-locked", lockedUntil: lock });
   }
   // Müşteriyle yeniden anlaşma: kapatılmış kartın borcu yeni kartla değil, o kart yeniden açılıp bölünerek taksitlendirilir.
-  const closedWay = ({ kept, keptOld }) =>
-    kept ? ` Kapattığınız “${kept.name}” kartında ${tl(kept.remaining)} duruyor; yeniden taksitlendirmek için o kartı Yeniden Aç ile açıp Otomatik Dağıt ile bölün.`
-      : keptOld ? ` ${keptOld.year} yılında kapattığınız “${keptOld.name}” kartında ${tl(keptOld.remaining)} duruyor; o kart yeni yılda açılmaz. Yeniden taksitlendirmek için yönetici Yıl Sonu Devri'nden Devri Yenile ile ${keptOld.year} yılını açmalı, kartta Yeniden Aç ve Otomatik Dağıt yapıp Bitir'e basmalı.` : "";
+  const closedWay = ({ kept }) =>
+    kept ? ` Kapattığınız “${kept.name}” kartında ${tl(kept.remaining)} duruyor; yeniden taksitlendirmek için o kartı Yeniden Aç ile açıp Otomatik Dağıt ile bölün.` : "";
   function assertCoverable(accountId, total, user, exceptPlanId = "") {
     if (!accountId) throw new HttpError(400, "Mevcut borcu taksitlendirmek için cari seçin.");
     const coverage = coverageOf(accountId, user, exceptPlanId);
@@ -1367,7 +1362,8 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       // Kapanmış dönemde tahsilatı olan kartın carisi değişmez (Mevcut Borç kartında da). Kilit bugünse kart bugün kapatılamaz
       // (vazgeçilen kalan kilitli güne yazılırdı).
       const moneyChange = roundMoney(input.total) !== roundMoney(Number(previous.total) || 0) || accountId !== previous.accountId || input.registeredOn !== previous.registeredOn;
-      if (previous.status === "closed" && status !== "closed") assertCloseOpen(previous.id, "Kart yeniden açılamaz.");
+      // S-258-49 = A: kalanı borçta duran kart devirden sonra da yeniden açılır (borç yeni yılın açılışındadır, sayı değişmez); aynı istekte tutar, cari ve Kayıt Tarihi değişemez.
+      if (previous.status === "closed" && status !== "closed") { if (moneyChange || waivesRemaining(previous)) assertCloseOpen(previous.id, "Kart yeniden açılamaz."); }
       else if (previous.status === "closed" && moneyChange) assertCloseOpen(previous.id, "Kartın tutarı, carisi ve Kayıt Tarihi değiştirilemez.");
       if (previous.status !== "closed" && status === "closed") period?.assertOpen(today(), "Kartın kapatılma günü");
       // 2.5.0 Ç7b (YB-1; docs/erp/C7B-FATURA-TASARIM.md §2.4): Kartı Kapat onayı eskimiş "Kalan X" ile verilemez — istemci onayladığı kalanı gönderir (closeRemaining, TL); işlemin

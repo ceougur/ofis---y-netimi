@@ -561,11 +561,11 @@ describe("2.5.5 para-3 — devredilmiş dosyada aynı sayılar", { timeout: 600_
       assert.equal(r[taraf].ek.yeni[0], 400);
       assert.match(r[taraf].ek.yeni[1], /^Bu carinin taksitlendirilecek borcu yok/);
     });
+    // 2.5.8 S-258-49 = A: devirden sonra da yol Yeniden Aç (önceden Devri Yenile).
     it(`L30 ${taraf} dosyada geçen yıl kapatılmış kart: ret cümlesi çalışan yolu söyler`, () => {
       const [status, ileti] = r[taraf].ek.anlasma;
       assert.equal(status, 400);
-      if (taraf === "ikiz") assert.match(ileti, / Kapattığınız “[^”]+” kartında 700,00 TL duruyor; yeniden taksitlendirmek için o kartı Yeniden Aç ile açıp Otomatik Dağıt ile bölün\.$/);
-      else assert.match(ileti, / 2026 yılında kapattığınız “[^”]+” kartında 700,00 TL duruyor; o kart yeni yılda açılmaz\. Yeniden taksitlendirmek için yönetici Yıl Sonu Devri'nden Devri Yenile ile 2026 yılını açmalı, kartta Yeniden Aç ve Otomatik Dağıt yapıp Bitir'e basmalı\.$/);
+      assert.match(ileti, / Kapattığınız “[^”]+” kartında 700,00 TL duruyor; yeniden taksitlendirmek için o kartı Yeniden Aç ile açıp Otomatik Dağıt ile bölün\.$/);
     });
   }
 });
