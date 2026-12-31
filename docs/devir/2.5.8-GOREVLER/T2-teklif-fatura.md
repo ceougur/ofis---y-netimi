@@ -16,10 +16,12 @@ Okunacaklar: `docs/devir/2.5.8-TEKLIF-PLANI.md` kural 3–11, 15, 16 ve bölüm 
    | 5.000 | 6.000 | 30.000, 5 taksit | düşmez: 5 × 6.000 |
    | 30.000 | 0 | 30.000, 5 taksit | taksit yok; form nedenini yazar |
    Kart Kalan'ı = borç, Gecikmiş 0 (deneme: `plan-arastirma/ana/kapora.mjs`, `kapora2.mjs`). Fatura düzenlenince, iptal edilip yeniden kesilince ve avans araya giren başka borca gidince sayı yine tutar.
-   BEKLER: siparişsiz, doğrudan kesilen taksitli faturada da avans önce düşsün mü? Yanıt aşağıda yoksa yalnız SİPARİŞTEN gelen faturada uygulanır.
+   BEKLER (S-258-51): siparişsiz, doğrudan kesilen taksitli faturada da avans önce düşsün mü? Yanıt aşağıda yoksa yalnız SİPARİŞTEN gelen faturada uygulanır.
 6. **Geri alınan işler**: fatura iptal, silme, geri yükleme → kalan kendiliğinden doğru; iade kalanı AÇMAZ, iade iptali değiştirmez (kural 5). Reddedilmiş e-Fatura İptal Et'e kadar sayılır, sipariş kartı nedenini yazar.
 
 ## YANITLAR (ana oturum doldurdu)
+- S-258-44 = A (öneri) · Kaporalı taksitli satış: Kapora önce düşsün, kalan 25.000 taksitlensin: 5 × 5.000.
+- S-258-45 = A (öneri) · Eski borcu da olan müşterinin kaporası: Bugünkü gibi: para en eski borçtan başlasın. İsterseniz tahsilatı sonradan o faturaya bağlarsınız.
 
 ## Bitti ölçüsü
 - Yeni testler: `test/siparis-fatura-258.test.mjs` (parça parça, düzenle, sil, iptal, geri yükle, iade, taslak, döviz, KDV dahil, iskonto; üç parçanın kuruş toplamı), `test/siparis-fatura-yaris-258.test.mjs` (iki kişi, çift tıklama, kopan bağlantı), `test/kapora-taksit-258.test.mjs` (yukarıdaki tablo, iki kod).

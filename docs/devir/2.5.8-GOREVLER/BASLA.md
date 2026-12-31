@@ -46,6 +46,7 @@ Her birinin tabanı, şartındaki paketler çalışma dalına BİRLEŞMİŞ ve C
 | 2 | kart (B), sonra kart (C) | D1-kart.md | kart A; sonra kart B |
 | 2 | rapor · ekran · yetki | D2-rapor · D2-ekran · D2-yetki | kendi metinlerindeki taban |
 | 2 | kurtarma, YALNIZ 1. ADIM | D3-kurtarma.md | yok (Silinenler listesi; para değil) |
+| 2 | teklif-kahin (kodu görmez) | T2-teklif-kahin.md (kural metni yalnız T2-teklif-kahin-girdi.md) | teklif-okuma'nın bulguları girdiye işlenmiş |
 | 3 | teklif-fatura, ardından teklif-devir | T2-teklif-fatura.md · T2-teklif-devir.md | teklif-sunucu, kart B, devir, stok-banka |
 | 3 | kurtarma, kalanı | D3-kurtarma.md | kart C, devir-fatura, teklif-fatura |
 | 3 | degersiz | D3-degersiz.md | kart C, devir-sayi, devir-fatura, ekran, rapor |
