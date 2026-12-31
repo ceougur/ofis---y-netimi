@@ -736,6 +736,8 @@
       modifyNumber: modify?.number || "",
       // 2.5.0 S235 = B: faturanın KENDİ taksit kartı kapatılmışsa (Kartı Kapat) Düzenle onayı kartın yeniden açılacağını / kaldırılacağını söyler (davranış değişmez).
       modifyPlanClosed: Boolean(modify?.plan && modify.plan.status === "closed"),
+      // 2.5.8 (G24): açık kartın taksitlerine elle dokunulmuşsa en erken vade (sunucu: plan.handSet).
+      modifyHandSet: modify?.plan?.handSet || "",
       modifyPayable: modify?.tryPayable,
       // 2.7: Düzenle'de kaydedilmiş peşin satırların hesaplardaki etkisi (bakiyede zaten var).
       payOriginal: modify ? payOriginalOf(modify) : null,
@@ -745,7 +747,8 @@
     // 2.5.4 (BM-254-MS-UX): kaydedilmiş açık hesaplı belgenin vadesi belgenin kendisindedir, ödeme bölümünün kaydında yok — kutu boş geliyor, kaydedince vade sessizce fatura tarihine (ya da carinin vade gününe)
     // dönüyordu. Vadesi fatura tarihiyle aynıysa tarih ileri alınınca vade geride kalıp kaydı durdurmasın diye kutu tarihi izler.
     if (modify?.payment?.mode === "open" && modify.dueDate) Object.assign(form.pay, { dueDate: modify.dueDate, dueFollows: modify.dueDate === modify.issueDate });
-    form.modifyPlanBefore = form.modifyPlanClosed ? planKeyOf(form) : "";
+    form.modifyPlanBefore = form.modifyPlanClosed || form.modifyHandSet ? planKeyOf(form) : "";
+    form.modifyCardBefore = form.modifyHandSet ? cardKeyOf(form) : "";
     view.form = form;
     setMode("form");
     if (draft?.originalId) return attachOriginal(draft.originalId, { keepLines: true, excludeReturn: form.modifyId });
@@ -1940,13 +1943,24 @@
     installments: { count: form.pay.installments.count, firstDue: firstDueOf(form), everyMonths: form.pay.installments.everyMonths },
   });
   // Kapatılmış kartın kapalı kalma ölçüsü (S-256-4; sunucuda ownPlanToKeep): tarih, müşteri, peşin alınan ve ödeme planı; belgenin tutarı kaydederken ayrıca karşılaştırılır.
+  const cardKeyOf = form => {
+    const { rest, installments } = payBody(form);
+    return JSON.stringify([form.account?.id || "", rest, Number(installments.count) || 0, installments.firstDue, Number(installments.everyMonths) || 1]);
+  };
   const planKeyOf = form => {
-    const { cash, cheques, rest, installments } = payBody(form);
+    const { cash, cheques } = payBody(form);
     const paid = [...cash, ...cheques].reduce((sum, item) => sum + Math.round(amountNum(item.amount) * 100), 0);
-    return JSON.stringify([form.issueDate, form.account?.id || "", rest, Number(installments.count) || 0, installments.firstDue, Number(installments.everyMonths) || 1, paid]);
+    return JSON.stringify([form.issueDate, cardKeyOf(form), paid]);
   };
   // Tutar sunucudaki gibi TL karşılığıyla: dövizli faturada yalnız kur değişse de kart yeniden kurulur.
-  const closedPlanStays = (form, calc) => Boolean(form.modifyPlanClosed) && planKeyOf(form) === form.modifyPlanBefore && Math.abs(Number(calc.try.payable) - Number(form.modifyPayable)) < 0.005;
+  const planStays = (form, calc) => planKeyOf(form) === form.modifyPlanBefore && Math.abs(Number(calc.try.payable) - Number(form.modifyPayable)) < 0.005;
+  const closedPlanStays = (form, calc) => Boolean(form.modifyPlanClosed) && planStays(form, calc);
+  // 2.5.8 (G24; sunucuda touchedCardDelta): açık kart yeniden kurulursa elle verilenler silinir — müşteri, ödeme biçimi ya da taksit alanı değişti; ya da fatura tarihi en erken taksitin ilerisine alındı.
+  // Yalnız tutar, peşin ya da not değişince kart durur, cümle çıkmaz.
+  const handSetText = (form, calc) => {
+    if (!form.modifyHandSet || (cardKeyOf(form) === form.modifyCardBefore && (form.issueDate <= form.modifyHandSet || planStays(form, calc)))) return "";
+    return `${form.pay.rest === "installments" ? " Bu faturanın taksitleri yeni ödeme planına göre eşit bölünür" : " Bu faturanın taksit kartı kaldırılır"}; taksitlere elle verdiğiniz vade, tutar ve açıklamalar silinir.`;
+  };
   function scheduleCalc(delay = 300) {
     clearTimeout(calcTimer);
     calcPending = true;
@@ -2674,7 +2688,7 @@
           const closedPlanText = sameClosed ? " Bu faturanın kapatılmış taksit kartı kapalı kalır; taksitlerin vadeleri ve açıklamaları değişmez." : form.modifyPlanClosed ? (form.pay.rest === "installments" ? " Bu faturanın kapatılmış taksit kartı yeniden açılır; kalan borç yeni ödeme planına girer, taksitlere elle verdiğiniz vade ve açıklamalar silinir." : " Bu faturanın kapatılmış taksit kartı kaldırılır; kalan borç faturanın vadesiyle açık hesapta izlenir.") : "";
           const sure = await HOF.confirm({
             title: "Değişiklikler Kaydedilsin mi?",
-            message: `${form.modifyNumber} numaralı ${kindLabel(form.kind).toLocaleLowerCase("tr-TR")} yeni haliyle kaydedilecek: ${curMoney(c.totals.payable, c.currency)} (${who}). Eski stok, cari, Kasa, taksit ve çek/senet kayıtları geri alınır, yenileri yazılır; numara değişmez. Değişiklik işlem geçmişine yazılır.${closedPlanText}${stocklessText}`,
+            message: `${form.modifyNumber} numaralı ${kindLabel(form.kind).toLocaleLowerCase("tr-TR")} yeni haliyle kaydedilecek: ${curMoney(c.totals.payable, c.currency)} (${who}). Eski stok, cari, Kasa, taksit ve çek/senet kayıtları geri alınır, yenileri yazılır; numara değişmez. Değişiklik işlem geçmişine yazılır.${closedPlanText}${handSetText(form, c)}${stocklessText}`,
             confirmLabel: "Değişiklikleri Kaydet",
           });
           if (!sure) return;
