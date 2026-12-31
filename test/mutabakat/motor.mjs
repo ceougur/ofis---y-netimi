@@ -947,15 +947,18 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
   };
   // borcKarti: false → 2.5.7 öncesinin gerçek kodunu süren koşu (altın test): azalan borç kartı değiştirmez.
   const debtCovers = async e => (borcKarti && e.kind === "debt" && [...M.plans.values()].some(p => p.accountId === e.accountId && p.covers && !p.invoiceId && ["active", "closed"].includes(p.status)) ? cardView(e.accountId) : null);
-  // Cari kartı: kartların gösterilen sayıları + her kartın defterdeki satırından ÖNCEKİ bakiye (atOpen: kart açılırken var olan borç, alınmış para düşülmüş).
+  // Cari kartı: kartların gösterilen sayıları + her kartın defterdeki satırından ÖNCEKİ bakiye (atOpen: kart açılırken var olan borç, alınmış para düşülmüş), o güne kadar yazılmış borçların toplamı (debts)
+  // ve alınmış para (money: tahsilat, alınan evrak).
   async function cardView(accountId) {
     const { plans, ledger } = (await api("GET", `/api/workspace/accounts/${accountId}`)).data;
     const view = new Map(plans.map(row => [row.id, { total: centsOf(row.totals.total), paid: centsOf(row.totals.paid), left: centsOf(row.totals.remaining), items: row.itemCount, status: row.status }]));
-    let balance = 0;
+    let [balance, debts, money] = [0, 0, 0];
     ledger.forEach((line, at) => {
       const row = line.kind === "plan" && view.get(line.planId);
-      if (row) Object.assign(row, { at, atOpen: balance });
+      if (row) Object.assign(row, { at, atOpen: balance, debts, money });
       balance += centsOf(line.debit || 0) - centsOf(line.credit || 0);
+      if (line.kind === "debt") debts += centsOf(line.debit || 0);
+      if (line.kind === "in" || (line.kind === "credit" && line.origin === "cheque")) money += centsOf(line.credit || 0);
     });
     return Object.assign(view, { ledger });
   }
@@ -972,7 +975,10 @@ export async function runReconciliation({ client, seed = 1, operations = 500, ve
     for (const [id, p] of cards) {
       const [then, now] = [before.get(id), shown.get(id)];
       if (holds(e, p) !== "evet" || then?.atOpen === undefined || now?.atOpen === undefined || was.get(p) > then.atOpen) continue;
-      const most = Math.max(0, p.paid, then.paid, now.atOpen);
+      // S101 = A: azalan borcu kapatmış para, kartın yerine geçen öbür borca kayar ve kartın o kadarı ödenmiş sayılır (tohum 1 işlem 1609, 31.12.2026: 50.284'lük borç silindi, kart 3.796,29'un tamamı ödendi). Kayan
+      // para azalıştan, kart açılmadan alınmış paradan ve kartın Ödenen'inden; kart da açılırken yazılı olan borçların toplamından büyük olamaz.
+      const freed = Math.max(0, Math.min(decrease, now.money, now.paid));
+      const most = Math.max(0, p.paid, then.paid, now.atOpen, Math.min(now.debts, Math.max(0, now.atOpen) + freed));
       if (now.total > most) throw Object.assign(new Error(`borç azalınca kart küçülmedi: kart ${tl(now.total)}, en çok ${tl(most)} olabilirdi (açıldığı gündeki borç ya da kapanmış kısmı; ${id})`), { unexpected: true });
     }
     const exact = rows.every(row => row.now === row.model);
