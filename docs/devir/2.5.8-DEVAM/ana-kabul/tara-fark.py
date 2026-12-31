@@ -38,10 +38,11 @@ def yaprak(x, y, yol=''):
         yield yol, x, y
 
 KIMLIK = re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|\d{4}-\d\d-\d\dT[\d:.]+Z?|\bdevir-?[0-9a-f]{6,}\b'); atlanan = Counter()
+SAAT = {('zil', '.generatedAt'), ('ozet', '.at')}  # yanıtın üretildiği an; aynı kodun iki taramasında yalnız bunlar değişti (31.12.2026)
 tur = Counter(); alan = Counter(); ornek = {}
 for k in E:
     if k not in Y: tur[k.split(' ')[0] + ' KAYIP'] += 1; continue
-    f = list(yaprak(E[k], Y[k]))
+    f = [q for q in yaprak(E[k], Y[k]) if (k, q[0]) not in SAAT]
     if f:
         tur[k.split(' ')[0]] += 1
         for yol, x, y in f:
