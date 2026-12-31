@@ -1,7 +1,7 @@
 // 2.5.8 (ET-59; S-258-14 = A) — taksitli faturada Alacak Yaz (taksit indirimi dahil) kartın Kalan'ından düştüğü gibi faturanın gösterilen açığından da düşer: fatura açığı = kartın Kalan'ı, 0'da
 // "Ödendi". Ödenen tutar ve Kapatanlar değişmez, pay ayrı alandır (noted). Kartı olmayan faturada Alacak Yaz ödeme sayılmaz (Mahsup Et). Devredilmiş = devredilmemiş. Beklenenler ELLE.
 // DERS 59: kartın Kalan'ından düşen payı olduğu gibi çıkaran kod "eski borç" ve "vadeli fatura" hücrelerinde (fatura 1.000 açık kalır), alışı da düşen kod "alış" hücrelerinde, iki geçişin farkını
-// sınırsız düşen kod "10 + 20 ve alış" hücresinde, durumu faturanın kendi vadesinden okuyan kod "ilk taksit kadar" hücresinde düşer.
+// sınırsız düşen kod "10 + 20 ve alış" hücresinde, vadeyi iki geçişin taksit taksit küçüğünden okuyan kod "alış 300" hücrelerinde (vadesi geçmiş 0), durumu faturanın kendi vadesinden okuyan kod "ilk taksit kadar" hücresinde düşer.
 import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
 import { DEVIR_GUNU, MAYIS, OCAK, alis, borcKarti, borcYaz, elle, fatura, g, iade, karttan, kos, odeme, tahsilat, taksitliFatura } from "./fixtures/ikiz-255-ortak.mjs";
@@ -15,6 +15,7 @@ const alacakSil = gun => elle(gun, async (p, o) => {
 });
 const indirim = (gun, tutar, spread = "equal") => elle(gun, (p, o) => p.ok("indirim", p.api.post(p.w(`plans/${o.k[0]}/discount`), { amount: String(tutar), spread })));
 const T = taksitliFatura("05.11", 12000, 6, "20.12");
+const T3 = taksitliFatura("01.11", 900, 3, "10.12");
 const [TAKSITTE, GECTI, ODENDI] = ["Taksitte", "Vadesi Geçti", "Ödendi"];
 // gun: okuma günü (yoksa Mayıs) · bakiye · kart: kartların Kalan'ı · fatura: satış faturaları [açık, ödenen, Alacak Yaz ile kapanan, durum] · toplam: listenin [açık, vadesi geçmiş] tutarı · acik: "Açık" süzgecindeki belge
 const H = {
@@ -35,6 +36,10 @@ const H = {
   "iade 1.000 ve Alacak Yaz, kalan alındı": { adim: [T, iade("08.12", 0, 1000), alacak("09.12", 1200), karttan("10.04", 0, 9800)], bekle: { bakiye: 0, kart: [0], fatura: [[0, 10800, 1200, ODENDI]], toplam: [0, 0], acik: 0 } },
   "Alacak Yaz parası müşteriye ödendi": { adim: [T, alacak("09.12", 1200), odeme("10.12", 1200)], bekle: { bakiye: 12000, kart: [12000], fatura: [[12000, 0, 0, GECTI]], toplam: [12000, 12000], acik: 1 } },
   "fazla tahsilat ve Alacak Yaz": { adim: [T, tahsilat("08.12", 11500), alacak("09.12", 1200)], bekle: { bakiye: -700, kart: [0], fatura: [[0, 11500, 500, ODENDI]], toplam: [0, 0], acik: 0 } },
+  // Hem alıp hem satan müşteri: alış ilk taksiti kapatır, karttan alınan para sonrakilere geçer; faturanın açık 300'ü son taksittir, vadesi de geçmiştir.
+  "alış 300, karttan 600": { adim: [T3, alis("05.11", 300), karttan("10.12", 0, 300), karttan("10.01", 0, 300)], bekle: { bakiye: 0, kart: [0], fatura: [[300, 600, 0, GECTI]], toplam: [600, 600], acik: 2 } },
+  "alış 300, Alacak Yaz 100, karttan 500": { adim: [T3, alis("05.11", 300), alacak("06.11", 100), karttan("10.12", 0, 300), karttan("10.01", 0, 200)], bekle: { bakiye: 0, kart: [0], fatura: [[300, 500, 100, GECTI]], toplam: [600, 600], acik: 2 } },
+  "ilk taksiti Alacak Yaz, ikincisini para kapattı, Ocak": { gun: OCAK, adim: [T3, alacak("06.11", 300), karttan("10.12", 0, 300)], bekle: { bakiye: 300, kart: [300], fatura: [[300, 300, 300, TAKSITTE]], toplam: [300, 0], acik: 1 } },
   "önce Alacak Yaz, sonra fatura": { adim: [alacak("01.11", 1200), T], bekle: { bakiye: 10800, kart: [10800], fatura: [[10800, 0, 1200, GECTI]], toplam: [10800, 10800], acik: 1 } },
 };
 // Faturayı içine alan Mevcut Borç kartı: açık kartın taksitlerindedir (faturada 0); yalnız devredilmemiş dosyada, devirde fatura arşivde kalır.

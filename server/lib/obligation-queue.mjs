@@ -2193,13 +2193,22 @@ function assemble(input, side, net) {
     noteRoom -= noted;
     return noted;
   };
-  /** Kalemler (kartın taksitleri ya da faturanın peşin kısmı) → Alacak Yaz'ın kapattığı pay, kalan ve kalanda vadesi geçmiş olan var mı (kuruş). */
+  /**
+   * Kalemler (kartın taksitleri ya da faturanın peşin kısmı) → Alacak Yaz'ın kapattığı pay, kalan ve kalanda vadesi geçmiş olan var mı (kuruş). O pay önce kapattığı taksitten düşülür; o taksiti fatura
+   * durumunda para kapatmışsa (para bir sonrakine kayar) vadesi önce gelen açık taksitten.
+   */
   const notedOf = items => {
-    const rows = items.map(item => ({ item, rest: net.itemByKey.has(item.key) ? net.itemByKey.get(item.key).left + closedBy("alis", net.itemByKey.get(item.key)) : item.left }));
+    const inNet = item => net.itemByKey.get(item.key);
     const left = items.reduce((sum, item) => sum + item.left, 0);
-    const gap = left - rows.reduce((sum, { rest }) => sum + rest, 0);
-    const noted = takeNote(gap);
-    return { noted, open: left - noted, late: rows.some(({ item, rest }) => item.vade < today && (noted < gap ? item.left : Math.min(item.left, rest)) > 0) };
+    const noted = takeNote(left - items.reduce((sum, item) => sum + (inNet(item) ? inNet(item).left + closedBy("alis", inNet(item)) : item.left), 0));
+    const open = [...items].sort((x, y) => (x.vade < y.vade ? -1 : Number(x.vade > y.vade))).map(item => ({ item, left: item.left }));
+    let rest = noted;
+    for (const cap of [item => (inNet(item) ? closedBy("alacak", inNet(item)) : 0), () => Infinity]) for (const row of open) {
+      const take = Math.min(rest, row.left, cap(row.item));
+      row.left -= take;
+      rest -= take;
+    }
+    return { noted, open: left - noted, late: open.some(row => row.left > 0 && row.item.vade < today) };
   };
   // Kartın fatura açığı: faturası geçen yılda kalan kartta da aynı ölçü okunur (lib/devir/open-items.mjs carriedInvoices).
   const cardOpen = new Map();
