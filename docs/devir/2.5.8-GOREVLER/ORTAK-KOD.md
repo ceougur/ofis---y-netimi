@@ -15,6 +15,7 @@ Okunacaklar, sırayla: görev metniniz → görevinizde adı geçen plan bölüm
 - Hata sandığınız şeyi önce `docs/devir/2.5.8-SORULAR-2.md`'de arayın: oradaysa kullanıcıya sorulacak listededir, yeni bulgu değildir ve düzeltilmez; bir adımınız onun sayısını değiştirirse raporda yazılır.
 - Birleşmiş paketlerin raporları `docs/devir/2.5.8-DEVAM/{devir,devir-sayi,kart,kurtarma,teklif-sunucu,teklif-ekran,whatsapp}/RAPOR.md`: değiştirdiğiniz işlevin orada anlatılan kuralı bozulmaz. Hepsinin yeni testleri (`test/*-258.test.mjs`) komşunuzdur.
 - RASTGELE DİZİNİN KARIŞIMI değişen işlevi çağıran HER işlemi içerir (silme, stoktan iade, faturadan iade, iptal, geri yükleme, karttan ve çekle tahsilat). Taksit Kartı A'da ajanın karışımında bozulan 0'dı; ana oturum stoktan iade + borç silme ekleyince gerileme çıktı.
+- ÜÇ GİZLİ KOMŞU (ortak ağacın tam testinde çıktı): para tablosuna yazan her yeni SQL `test/banka-210-post-statik` + `test/bank-post-izinli.json`'a girer · yeni göç ya da yetki `test/banka-210-goc` · banka hesabına bağlı ödemeye dokunan yol, BANKA YETKİSİ OLMAYAN kullanıcıyla da denenir (`bank.move` yok, cari yetkileri var): 2.5.7'de yapabildiğini yapabilmelidir.
 - Kâhin bakımı 1 birleşene kadar iki adım zaten kırmızıdır, sizin işiniz değildir: kahin-cari'de d62 A12 / A15 / A16; muhasebe sürücüsünde s27, s50, s52, s204a, s232. Bunların DIŞINDA bir fark görürseniz sizindir.
 
 ## Kapsam
