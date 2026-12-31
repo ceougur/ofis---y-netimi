@@ -38,7 +38,7 @@ const ozet = items => items.map(item => [item.name, item.card, item.price, item.
 const karar = async (o, items, sec) => {
   const { status, data } = await o.api.post(adres(o), { items: items.map(({ id, name, card, price }) => ({ id, card, price, fix: sec.includes(name) })) });
   assert.equal(status, 200, JSON.stringify(data));
-  return [data.fixed, data.kept, data.skipped];
+  return [data.fixed, data.kept, data.skipped, ...(data.decided ? [`başkası ${data.decided}`] : [])];
 };
 const GUN = "2026-12-28";
 
@@ -51,12 +51,17 @@ describe("Eski sürümden kalan yanlış Alış Fiyatı", () => {
       await o.giris(u[ad], fiyat, "2026-12-05", { qty: 20 });
       return u[ad];
     };
-    for (const ad of ["İptal", "Silinen", "Giriş", "Arada 120", "Elle Düzeltilmiş", "Yeniden 1.000", "Hatasız", "Fiyatı Düzeltilen", "Çıkarılan Kalem", "Duran 1.000", "Sonra Değişen"]) await urun(ad);
+    for (const ad of ["İptal", "Silinen", "Giriş", "Arada 120", "Elle Düzeltilmiş", "Yeniden 1.000", "Hatasız", "Fiyatı Düzeltilen", "Çıkarılan Kalem", "Duran 1.000", "Sonra Değişen", "Ürünü Silinen", "Excel Arada"]) await urun(ad);
     await urun("Fiyatsız", "");
     await urun("Excel");
     o.gun(GUN);
     await o.iptal(await o.alis([[u.Excel, 1000]], GUN));
+    await o.iptal(await o.alis([[u["Excel Arada"], 1000]], GUN));
     await o.excel([["Excel", 1000]]);
+    // Yanlış alışın biri Excel'den önce, biri sonra: kartı Excel de onaylamış olabilir.
+    await o.iptal(await o.alis([[u["Excel Arada"], 1000]], GUN));
+    await o.iptal(await o.alis([[u["Ürünü Silinen"], 1000]], GUN));
+    assert.equal((await o.api.del(`/api/workspace/stock/${u["Ürünü Silinen"]}?force=1`)).status, 200);
     for (const ad of ["İptal", "Elle Düzeltilmiş", "Yeniden 1.000", "Fiyatsız", "Sonra Değişen"]) await o.iptal(await o.alis([[u[ad], 1000]], GUN));
     await o.sil(await o.alis([[u.Silinen, 1000]], GUN));
     await o.girisSil(u.Giriş, await o.giris(u.Giriş, 1000, GUN));
@@ -70,7 +75,7 @@ describe("Eski sürümden kalan yanlış Alış Fiyatı", () => {
     await o.kapat();
 
     o = await ac({ onceki: o, gun: "2026-12-29" });
-    const kartlar = async () => Object.fromEntries(await Promise.all(Object.keys(u).map(async ad => [ad, await o.kart(u[ad])])));
+    const kartlar = async () => Object.fromEntries(await Promise.all(Object.keys(u).filter(ad => ad !== "Ürünü Silinen").map(async ad => [ad, await o.kart(u[ad])])));
     const once = await kartlar();
     const bekle = [["Arada 120", 1000, 120, false], ["Fiyatsız", 1000, 0, false], ["Giriş", 1000, 100, false], ["İptal", 1000, 100, false], ["Silinen", 1000, 100, false], ["Sonra Değişen", 1000, 100, false]];
     const items = await liste(o);
@@ -82,7 +87,15 @@ describe("Eski sürümden kalan yanlış Alış Fiyatı", () => {
     // Ekran açıkken kart değişir: dokunulmaz.
     await o.elle(u["Sonra Değişen"], 140);
     assert.deepEqual(await karar(o, items.filter(row => row.name === "İptal").map(row => ({ ...row, price: 90 })), ["İptal"]), [0, 0, 1], "listede olmayan fiyat yazılmaz");
+    assert.deepEqual(await karar(o, items.filter(row => row.name === "İptal").map(row => ({ ...row, card: 999 })), ["İptal"]), [0, 0, 1], "ekranda görülenden başka fiyat taşıyan karta yazılmaz");
+    for (const govde of [[null], [1]]) assert.equal((await o.api.post(URL_, { items: govde })).status, 400);
+    const olaylar = [];
+    const birak = o.srv.app.events.tap((ad, veri) => ad === "workspace.changed" && olaylar.push(veri.itemId));
     assert.deepEqual(await karar(o, items, ["İptal", "Arada 120", "Sonra Değişen"]), [2, 3, 1]);
+    birak?.();
+    assert.deepEqual(olaylar.sort(), [u.İptal, u["Arada 120"]].sort(), "düzelen ürün öbür ekranlara yayımlanır");
+    // Aynı listeyi açık tutan ikinci yönetici: kartlar değişmedi, karar verildi. "Sonra Değişen"in kartı ise değişmiştir.
+    assert.deepEqual(await karar(o, items, items.map(row => row.name)), [0, 0, 1, "başkası 5"]);
     assert.deepEqual(await kartlar(), { ...once, İptal: 100, "Arada 120": 120, "Sonra Değişen": 140 });
     assert.deepEqual(await liste(o), [], "Böyle Kalsın denen kart yeniden sorulmaz");
     const iz = o.srv.app.db.prepare("SELECT payload_json AS p FROM audit_events WHERE type = 'stock.item.updated' AND entity_id = ? ORDER BY rowid DESC LIMIT 1").get(u.İptal);
@@ -102,16 +115,17 @@ describe("Eski sürümden kalan yanlış Alış Fiyatı", () => {
   it("devredilmiş dosya: belge arşivdedir; onaydan sonra Devri Yenile açılışı da düzeltir; arşivde, düzeltme oturumunda ve arşiv yokken sorulmaz", { skip }, async () => {
     let o = await ac({ surum: ETIKET, sirket: true, gun: "2026-12-05" });
     const u = {};
-    for (const ad of ["Aralık", "Ocak", "Hatasız", "Ocakta Alınan"]) {
+    for (const ad of ["Aralık", "Ocak", "Hatasız", "Ocakta Alınan", "İki Yanlış"]) {
       u[ad] = await o.urun(ad, 100);
       await o.giris(u[ad], 100, "2026-12-05", { qty: 20 });
     }
     o.gun(GUN);
     const yanlis = await o.alis([[u.Aralık, 1000]], GUN);
-    await o.iptal(await o.alis([[u["Ocakta Alınan"], 1000]], GUN));
+    for (const ad of ["Ocakta Alınan", "İki Yanlış"]) await o.iptal(await o.alis([[u[ad], 1000]], GUN));
     o.gun("2027-01-05");
     await o.iptal(yanlis);
     await o.devret();
+    await o.iptal(await o.alis([[u["İki Yanlış"], 900]], "2027-01-05"));
     await o.iptal(await o.alis([[u.Ocak, 1000]], "2027-01-05"));
     await o.alis([[u["Ocakta Alınan"], 180]], "2027-01-05");
     await o.kapat();
@@ -123,9 +137,10 @@ describe("Eski sürümden kalan yanlış Alış Fiyatı", () => {
     assert.deepEqual(await liste(o), [], "arşiv yokken doğru fiyat bilinmez");
     renameSync(`${arsiv}.yok`, arsiv);
     const items = await liste(o);
-    assert.deepEqual(ozet(items), [["Aralık", 1000, 100, true], ["Ocak", 1000, 100, false]]);
+    // İki Yanlış: biri arşivde (açılış ondan 1.000), kartta duran yeni yılda düşmüştür.
+    assert.deepEqual(ozet(items), [["Aralık", 1000, 100, true], ["İki Yanlış", 900, 100, false], ["Ocak", 1000, 100, false]]);
     assert.deepEqual(await liste(o, `${adres(o)}&hofArchive=2026`), [], "arşiv görünümünde sorulmaz");
-    assert.deepEqual(await karar(o, items, ["Aralık", "Ocak"]), [2, 0, 0]);
+    assert.deepEqual(await karar(o, items, ["Aralık", "Ocak", "İki Yanlış"]), [3, 0, 0]);
     const acilis = () => read(dosya, "SELECT ROUND(SUM(amount), 2) AS t FROM stock_moves WHERE devir_run <> '' AND item_id = ?", u.Aralık)[0].t;
     assert.deepEqual([await o.kart(u.Aralık), await o.kart(u.Ocak), await o.kart(u["Ocakta Alınan"]), acilis()], [100, 100, 180, 20000]);
     const is = await yenileBaslat(o.api, o.co);
@@ -153,9 +168,32 @@ describe("Eski sürümden kalan yanlış Alış Fiyatı", () => {
     assert.equal((await o.yenile(async () => {})).state, "done");
     await bak("düzeltmesiz Devri Yenile", 2000);
     const items = await liste(o);
-    // Karttakiyle aynı gelen fiyat izde yazmaz: 1.000'i Excel de onaylamış olabilir.
-    await o.excel([["Halı", 1000]]);
+    // Karttakiyle aynı gelen fiyat izde yazmaz: 1.000'i Excel de onaylamış olabilir. Düzeltme oturumunda yüklenen Excel'in izi yalnız arşivdedir.
+    if (devreden === ETIKET) assert.equal((await o.yenile(y => y.excel([["Halı", 1000]]))).state, "done");
+    else await o.excel([["Halı", 1000]]);
     assert.deepEqual([await liste(o), await karar(o, items, ["Halı"]), await o.kart(u)], [[], [0, 0, 1], 1000]);
+    await o.kapat();
+  });
+
+  // HANGİ YANLIŞ KOD GEÇERDİ? Geçmişi olmayan dosyada eski girişi atan kod Halı'da (100), her girişi karta yazmış sayan kod Depocu ürününde (500) kırmızı olur.
+  it("2.5.1'den doğrudan geçiş, dosyada henüz fiyat geçmişi yok: eski faturasız girişin fiyatı okunur, kartı düzeltemeyen kullanıcının girişi okunmaz", { skip: tagsAvailable(["v2.5.1"]) ? false : "v2.5.1 etiketi yok" }, async () => {
+    let o = await ac({ surum: "v2.5.1", gun: "2026-12-05" });
+    const [u, duran] = [{}, {}];
+    const depocu = await o.depocu();
+    for (const ad of ["Halı", "Depocu", "Sonra İptal"]) {
+      u[ad] = await o.urun(ad, 90);
+      await o.alis([[u[ad], 100, 10]], "2026-12-05");
+      if (ad === "Depocu") await o.giris(u[ad], 500, "2026-12-05", { qty: 10, kim: depocu });
+      else await o.giris(u[ad], 120, "2026-12-05", { qty: 10 });
+      duran[ad] = await o.alis([[u[ad], 1000]], "2026-12-05");
+      if (ad !== "Sonra İptal") await o.iptal(duran[ad]);
+    }
+    await o.kapat();
+    o = await ac({ onceki: o, gun: "2026-12-29" });
+    assert.deepEqual(ozet(await liste(o)), [["Depocu", 1000, 100, false], ["Halı", 1000, 120, false]]);
+    await o.iptal(duran["Sonra İptal"]);
+    assert.equal(await o.kart(u["Sonra İptal"]), 120, "aynı yanlış alış yeni sürümde iptal edilince");
+    assert.deepEqual(ozet(await liste(o)).filter(row => row[0] === "Halı"), [["Halı", 1000, 120, false]], "geçmiş başladıktan sonra da");
     await o.kapat();
   });
 
@@ -217,6 +255,14 @@ describe("Eski sürümden kalan yanlış Alış Fiyatı", () => {
     assert.deepEqual([pencere.kapandi, bildirim], [true, ["1 ürünün Alış Fiyatı düzeltildi. 1 ürünün fiyatı olduğu gibi kaldı."]]);
     assert.deepEqual([await o.kart(u.Halı), await o.kart(u["Kilim <b>"])], [100.5, 1000]);
     assert.deepEqual([(await ekran()).pencere, (await ekran()).istek], [null, 1], "ikinci girişte sorulmaz");
+    // İki yönetici aynı pencereyi açmışken biri karar verir: öbürüne kartın değiştiği söylenmez.
+    o.srv.app.db.prepare("DELETE FROM settings WHERE key = 'stock.priceKept'").run();
+    const [bir, iki] = [await ekran(), await ekran()];
+    await bir.pencere.bas("[data-price-keep]");
+    iki.pencere.secimler[0].checked = true;
+    await iki.pencere.bas("[data-price-fix]");
+    assert.deepEqual([bir.bildirim, iki.bildirim], [["1 ürünün fiyatı olduğu gibi kaldı."], ["1 ürün için başka biri bu arada karar vermiş; onlara dokunulmadı."]]);
+    assert.equal(await o.kart(u["Kilim <b>"]), 1000);
     await o.kapat();
   });
 });

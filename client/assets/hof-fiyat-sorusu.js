@@ -19,10 +19,11 @@
       <div class="hof-actions"><button type="button" class="hof-button hof-button-ghost" data-price-keep>Hiçbirini Değiştirme</button><button type="button" class="hof-button" data-price-fix disabled>Seçilenleri Düzelt</button></div>`;
   }
 
-  function doneText({ fixed, kept, skipped }) {
+  function doneText({ fixed, kept, decided, skipped }) {
     const parts = [];
     if (fixed) parts.push(`${fixed} ürünün Alış Fiyatı düzeltildi.`);
     if (kept) parts.push(`${kept} ürünün fiyatı olduğu gibi kaldı.`);
+    if (decided) parts.push(`${decided} ürün için başka biri bu arada karar vermiş; onlara dokunulmadı.`);
     if (skipped) parts.push(`${skipped} ürünün kartı bu arada değişmiş; onlara dokunulmadı.`);
     return parts.join(" ");
   }
@@ -53,7 +54,7 @@
       try {
         const result = await HOF.api(URL, { method: "POST", body: { items: items.map(({ id, card, price: right }) => ({ id, card, price: right, fix: chosen.has(id) })) } });
         modal.close();
-        HOF.toast(doneText(result), { type: result.skipped ? "info" : "success", timeout: 7000 });
+        HOF.toast(doneText(result), { type: result.skipped || result.decided ? "info" : "success", timeout: 7000 });
       } catch (error) {
         HOF.toastError(error);
       } finally {

@@ -207,18 +207,23 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
     auth.requirePermission(req, "system.manage");
     ok(res, { items: priceReview() });
   });
-  // Gövde: { items: [{ id, card, price, fix }] } — ekranda gösterilen iki fiyat ve karar. Arada kartı değişen ürüne dokunulmaz (skipped).
+  // Gövde: { items: [{ id, card, price, fix }] } — ekranda gösterilen iki fiyat ve karar. Arada kartı değişen (skipped) ya da başka yöneticinin karar verdiği (decided) ürüne dokunulmaz.
   router.post("/api/workspace/stock/price-review", async ({ req, res }) => {
     const user = auth.requirePermission(req, "system.manage");
     const { items } = (await readJson(req)) || {};
-    if (!Array.isArray(items) || !items.length) throw new HttpError(400, "Kararı kaydedilecek ürün yok. Pencereyi kapatıp yeniden açın.");
+    if (!Array.isArray(items) || !items.length || items.some(item => !item || typeof item !== "object")) throw new HttpError(400, "Kararı kaydedilecek ürün yok. Pencereyi kapatıp yeniden açın.");
     const result = store.tx(() => {
       const open = new Map(priceReview().map(item => [item.id, item]));
       const kept = keptPrices();
-      const out = { fixed: [], kept: 0, skipped: 0 };
+      const out = { fixed: [], kept: 0, decided: 0, skipped: 0 };
+      // Başka yönetici "Hiçbirini Değiştirme" demişse kart ve kayıtlı karar aynı fiyattadır; düzeltmişse kart önerilen fiyattadır.
+      const decided = (id, card, price) => {
+        const current = store.get("SELECT unit_price AS price FROM stock_items WHERE id = ? AND deleted_at IS NULL", id)?.price;
+        return current !== undefined && (samePrice(current, card) ? id in kept && samePrice(kept[id], card) : samePrice(current, price));
+      };
       for (const { id, card, price, fix } of items) {
         const item = open.get(text(id));
-        if (!item || !samePrice(item.card, card) || !samePrice(item.price, price)) out.skipped += 1;
+        if (!item || !samePrice(item.card, card) || !samePrice(item.price, price)) out[!item && decided(text(id), card, price) ? "decided" : "skipped"] += 1;
         else if (fix === true) {
           const previous = itemRow(item.id);
           updateItem(user, previous, itemInput({ ...previous, unitPrice: item.price }, previous));
@@ -232,7 +237,7 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
       return out;
     });
     for (const itemId of result.fixed) changed(user, { itemId });
-    ok(res, { fixed: result.fixed.length, kept: result.kept, skipped: result.skipped });
+    ok(res, { ...result, fixed: result.fixed.length });
   });
 
   // ---------- Ürün kartı ----------

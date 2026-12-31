@@ -9,6 +9,7 @@ import { devirBaseOf } from "./devir/kurallar.mjs";
 import { withArchiveDb } from "./devir/archive-invoices.mjs";
 import { DEVIR_YEARS_KEY, devirYearsOfSetting } from "./devir/archives.mjs";
 import { leanRows } from "./lean-rows.mjs";
+import { createAccess } from "./access.mjs";
 
 /**
  * Devirle budanan belgelerden artık okunamayan fiyatlar; devir ve Devri Yenile yazar: { K, prices, late }.
@@ -114,6 +115,8 @@ function writtenEdits(events, base) {
   return out;
 }
 
+const canWriteCard = (store, userId) => createAccess({ store }).can(store.get("SELECT * FROM users WHERE id = ?", userId), "stock.manage");
+
 /** Ürünün fiyat olayları (sırayla) ve tabanı. older: fiyat geçmişi tutulmadan önce yazılıp üstüne yazılmış belgeler (yalnız devredilmemiş dosyada). */
 function timelineOf(store, itemId, context) {
   const { cut } = context;
@@ -142,7 +145,7 @@ function timelineOf(store, itemId, context) {
   }
   // Faturasız girişler: karta yazmayan giriş (fiyatsız, ya da kartı düzeltme yetkisi olmayanın girişi) olay değildir. 2.5.7'den önce iz bunu söylemez: giriş anındaki kart fiyatına bakılır.
   for (const move of all(store, `SELECT id, unit_price AS price, created_at AS at, date AS day FROM stock_moves WHERE item_id = ? AND kind = 'in' AND reason = '' AND invoice_id = '' AND unit_price > 0${context.devirRun} ORDER BY rowid`, itemId)) {
-    const traces = store.all("SELECT type, created_at AS at, payload_json AS payload FROM audit_events WHERE entity_id = ? AND type IN ('stock.in', 'stock.return', 'stock.move.updated') ORDER BY rowid", move.id).map(row => ({ ...row, payload: parse(row.payload) }));
+    const traces = store.all("SELECT type, actor_id AS actor, created_at AS at, payload_json AS payload FROM audit_events WHERE entity_id = ? AND type IN ('stock.in', 'stock.return', 'stock.move.updated') ORDER BY rowid", move.id).map(row => ({ ...row, payload: parse(row.payload) }));
     const written = traces.find(row => row.type === "stock.in");
     const marks = traces.map(row => row.payload.cardPrice);
     const event = { kind: "document", id: move.id, at: written?.at || move.at, price: price4(move.price), day: move.day, sure: marks.includes(true), edited: traces.some(row => row.type === "stock.move.updated"),
@@ -152,7 +155,9 @@ function timelineOf(store, itemId, context) {
       const entered = Number(written.payload.unitPrice) || 0;
       if (marks.includes(false) || !(entered > 0)) continue;
       event.sure = samePrice(priceAt(written.at), entered);
-      if (!event.sure && !(written.at < (history[0]?.at || context.start))) continue;
+      // Dosyada hiç fiyat geçmişi yoksa (2.5.2'den önceki sürümden yeni geçilmiş) fiyatı kartta durmayan girişin üstüne geçmişten önce yazılmıştır; kartı düzeltme yetkisi olmayanın girişi karta geçmemiştir.
+      const start = history[0]?.at || context.start;
+      if (!event.sure && !(start ? written.at < start : canWriteCard(store, written.actor))) continue;
       event.overwritten = !event.sure;
     }
     events.push(event);
