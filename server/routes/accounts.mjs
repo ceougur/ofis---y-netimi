@@ -7,6 +7,7 @@
 import { assertNotDevirRow, devirRunOf } from "../lib/devir/kurallar.mjs";
 import { DEVIR_TARGETS, devirIletisi } from "../lib/devir/iletiler.mjs";
 import { archiveYearsOf, withArchiveDb } from "../lib/devir/archive-invoices.mjs";
+import { shareRemaining } from "../lib/devir/doubtful-piece.mjs";
 import { hasHistory, historyRows } from "../lib/devir/history.mjs";
 import { devirBondReason, openReopened, withOriginalPayables } from "../lib/devir/open-items.mjs";
 import { createHash, randomUUID } from "node:crypto";
@@ -128,10 +129,11 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
   }
   // 31.12'de kapalıyken yeni yılda yeniden açılan kalemin cari kartındaki satırı: devrin tamamı şüpheliye alınmış fatura kalemi gibi 0,00 TL (tutarı Borç / Alacak Toplamı'nın içindedir, bakiye
   // değişmez), altında Vade ve Kalan; yalnız ekranda (ekstrede yok — reopened). Devrin satırlarının sonuna girer; düzeltilemez (veri tabanında satırı yok — lib/devir/history.mjs historyRows; faturanınki seçilince yazılır).
-  function withReopened(accountId, entries, lines, tyk) {
+  // ownLeft: şüpheli payı ayrı satırda duran kalemin kendi satırına kalan (shareRemaining).
+  function withReopened(accountId, entries, lines, tyk, ownLeft) {
     if (!tyk || !hasHistory(store)) return lines;
     const known = new Set(entries.map(entry => entry.id));
-    const open = new Map(tyk.items.filter(item => !item.planId && item.lineId.startsWith("devir-") && !known.has(item.lineId) && item.remaining > EPS).map(item => [item.lineId, item.remaining]));
+    const open = new Map(tyk.items.filter(item => !item.planId && item.lineId.startsWith("devir-") && !known.has(item.lineId)).map(item => [item.lineId, ownLeft.get(item.lineId) ?? item.remaining]).filter(([, left]) => left > EPS));
     if (!open.size) return lines;
     const out = [...lines];
     const at = lines.findLastIndex(line => String(line.id).startsWith("devir-") || line.devirOpening);
@@ -142,6 +144,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     }
     return out;
   }
+
+  const openDoubtfulIds = accountId => new Set(store.all("SELECT id FROM doubtful_receivables WHERE account_id = ? AND status = 'open'", accountId).map(row => row.id));
 
   // ---------- Okuma ----------
   const ACCOUNT_SQL = `SELECT a.id, a.ref_no AS refNo, a.type, a.name, a.phone, a.email, a.address, a.registered_on AS registeredOn, a.group_id AS groupId, a.subgroup_id AS subgroupId,
@@ -298,6 +302,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     // Kalan haritası kartın "ekran eki"dir (entryStates; kuyruk bir kez kurulur, sonuç verilir): eki hata verirse cari kartı da hata verir (2.4.9 whatsapp-elle-alici §13 b).
     const remaining = tyk ? (invoiceModule().entryStates ? invoiceModule().entryStates(account.id, ledger.lines, tyk) : tyk.entries) : null;
     if (remaining) for (const entry of entries) if (isManualDue(entry)) entry.remaining = remaining.get(entry.id)?.remaining ?? roundMoney(Number(entry.amount) || 0);
+    const ownLeft = tyk && devirRows ? shareRemaining(entries, tyk.items, tyk.heldOf, openDoubtfulIds(account.id)) : new Map();
     // 2.5.3 G1 — madde 1 (BM-KALEM-KALAN, BAŞ MİMAR KARARI 10.12.2026 15:33 UTC; görünüm, para değil): ayrı 'POS İadesi' kaleminin (kuyrukta asıl tahsilattan DÜŞMEYEN POS iadesi satırı —
     // lib/obligation-queue.mjs withPosRefunds; ör. kilitli dönemdeki tahsilatın kilitten sonraki iadesi, S-KD3-1 = a) Kalan'ı — vadeli kayıtlarla AYNI alan (`remaining`, TL). Değer yeni formülle
     // hesaplanmaz: Tahsilat Takvimi / Vade Takip'in aynı kalem için gösterdiği kuyruk kalanından (yukarıda bir kez kurulan tyk'nin açık kalemleri; ikinci kuyruk yok — ders 47). Açık kalemlerde
@@ -357,7 +362,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         if (left !== null) plan.collectLeft = left;
       }
     }
-    const shownOf = lines => (shown && devirRows ? withReopened(account.id, entries, lines, tyk) : lines);
+    const shownOf = lines => (shown && devirRows ? withReopened(account.id, entries, lines, tyk, ownLeft) : lines);
     return {
       ...account,
       typeLabel: ACCOUNT_TYPES[account.type] || "",

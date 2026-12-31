@@ -184,7 +184,7 @@ export function createObligationInput({ store }) {
       const { records, state } = doubtfulState(store, parties ? { parties } : {});
       for (const record of records) {
         const s = state.get(record.id);
-        if (s && s.remaining > 0) groupInto(out, record.party, { date: record.date, remainingMinor: s.remaining });
+        if (s && s.remaining > 0) groupInto(out, record.party, { id: record.id, date: record.date, remainingMinor: s.remaining });
       }
     } catch {
       return out; // şüpheli tabloları yoksa (göç öncesi veri)

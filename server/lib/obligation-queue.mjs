@@ -2104,7 +2104,7 @@ function assemble(input, side, net) {
   // ---- Net kuyruk (G1) ----
   // M13: açık şüpheli kayıtların kalanı, kayıt gününe kadar doğmuş açık borç kalemlerinden S2 sırasıyla şüpheli kuyruğuna (yetmezse sonrakilerden) — holdDoubtful.
   const doubtful = { amount: 0, items: [] };
-  const { held, amount: heldAmount } = holdDoubtful(net, doubtfulRecords);
+  const { held, amount: heldAmount, byRecord } = holdDoubtful(net, doubtfulRecords);
   doubtful.amount = heldAmount;
   const viewItems = [];
   for (const item of net.items) {
@@ -2474,5 +2474,7 @@ function assemble(input, side, net) {
     (devirSide ||= new Map()).set(lineId, { side: item.sign > 0 ? "receivable" : "payable", remaining: tl(left + (cov?.left || 0)), covered: tl(cov?.left || 0), ...(advance ? { advance } : {}) });
   }
   if (devirSide) DEVIR_SIDE.set(result, devirSide);
+  // 2.5.8 S-258-57: açık şüpheli kayıtların bir borçta tuttuğu pay — cari kartındaki devir satırlarının Kalan'ı (devir/doubtful-piece.mjs shareRemaining); sayılmaz.
+  Object.defineProperty(result, "heldOf", { value: key => byRecord.get(key) || [], enumerable: false, configurable: true });
   return result;
 }
