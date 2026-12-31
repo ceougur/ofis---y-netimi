@@ -1,0 +1,34 @@
+# "Başla" denince — ana oturumun adımları
+
+Kullanıcı (30.12.2026, AYNEN): "Ben başla dediğimde ilk kod dalgası ile başlarız."
+
+## 1. Başlamadan (5 dakika)
+- `cd /home/user/ofis---y-netimi`; ağaç temiz, yerel = uzak; ortam denetimi (yük, bellek, disk ≥ 5 GB).
+- Yanıtlar iş listesine AYNEN, ilgili D1'in "YANITLAR" bölümüne kısa ve numarasıyla yazılmış, commit + gönderilmiş. Yanıtı olmayan soru "yanıt yok, dokunulmaz" diye yazılır.
+- TABAN = bu son commit (`git branch -r --contains <sha>` ile uzakta olduğu görülür). Ürün kodu v2.5.7 ile aynıdır: `git diff --stat v2.5.7 <sha> -- client server bulut tools package.json` boş çıkar.
+
+## 2. İlk dalga: altı ajan, aynı iletide
+Agent aracı · tür `destek-ajan` · efor `high` · `isolation: worktree` · arka planda.
+
+| Ad | Görev metni | Şart |
+|---|---|---|
+| whatsapp | D1-whatsapp.md | yok (20, ET-39, ET-51 yanıtlıysa) |
+| mobil | D1-mobil.md | yok (18/3, 18/2 yanıtlıysa) |
+| devir | D1-devir.md | yok (ET-47, ET-57 yanıtlıysa) |
+| devir-sayi | D1-devir-sayi.md | S-258-11 ya da S-258-13 onaylı; ikisi de değilse başlatılmaz |
+| kart | D1-kart.md, yalnız PARÇA A | yok (1-İ, 1-K yanıtlıysa) |
+| stok-banka | D1-stok-banka.md | yok (3-p2.6, 3-p2.10 yanıtlıysa) |
+
+Ajanın metni (aynen; `<…>` doldurulur):
+
+> Adınız `<ad>`. Göreviniz `docs/devir/2.5.8-GOREVLER/<dosya>`; önce aynı klasördeki `ORTAK-KOD.md` okunur ve bağlayıcıdır. Taban commit `<sha>`; dalınız `ajan-258-<ad>`, yedek dalınız `claude/ajan-258-<ad>`. "YANITLAR" bölümünde onayı yazılı olmayan parçaya dokunmayın. Her commit'ten sonra yedek dalınıza gönderin. Kendi arka plan işiniz sürerken rapor verip bitirmeyin. Son iletiniz en çok 15 satır: sonuç, sayılar, son commit, açık kalan.
+
+Başlattıktan sonra ajanların kaydından model ve efor bir kez okunur.
+
+## 3. Aynı anda ana oturum
+D0-test-duzeni.md (TD-1, Z-3 düzeltmesi, ardından GitHub eylem sürümleri): commit → CI okunur.
+
+## 4. Bir paket bitince (sırayla)
+Rapor okunur → fark okunur → yeni testler ve eski kod kırmızısı ana oturumda koşulur (iki saat dilimi) → komşu testler ve mutabakat → para paketinde bir tam `npm test` → değişen yolun 100 binlik ölçümü → ekran yürüyüşü, görüntüye bakılır → birleştir → gönder → CI okunur → dar kontrol (yeni ajan; raporu ve görev metnini görmez).
+Birleşme sırası, aynı dosyaya dokunanlar için: devir → devir-sayi → devir-fatura → kart A → kart B → kart C → rapor-ekran. Öbürleri bittiği sırayla.
+YENİ BULGU düzeltilmez: toplanır, tek iletide üç şıkla sorulur, beklenir.
