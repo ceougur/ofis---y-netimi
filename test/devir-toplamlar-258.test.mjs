@@ -105,15 +105,15 @@ const SUPHELI_HUCRELER = {
   TAMAM: { adim: [borcYaz("01.11", 1000), supheli("05.11", 1000), degersiz("10.11", 400), degersiz("15.01", 600)], supheli: ["1000: 0 / 1000 / 0 / 0 Değersiz Yazıldı"] },
   // 2.500 + 500 KDV; 3.000'in 1.000'i geçen yıl silindi: 600'ün payı 100.
   KDV: { adim: [kdvli("01.11", 2500, 20), supheli("05.11", 3000), degersiz("10.11", 1000), kdvMahsup], supheli: ["3000: 0 / 1000 / 0 / 2000 Şüpheli Alacakta"], pay: { 600: 100, 2000: 333.33 } },
-  // 1.200 KDV'li (200) ve 1.000 KDV'siz fatura, 700'ü şüpheliye: Değersiz 200'den sonra kalan 500; pay hesabı 200'ü bir kez ekler.
-  KDV3: { adim: [kdvli("01.11", 1000, 0), kdvli("02.11", 1000, 20), supheli("05.11", 1500), degersiz("10.11", 200)], supheli: ["1500: 0 / 200 / 0 / 1300 Şüpheli Alacakta"], pay: {} },
+  // İki kayıt: 900 KDV'siz 1.000'den; 800'ün 100'ü KDV'siz, 700'ü KDV'li (1.200) faturadan. Birincinin 100 Değersiz'i iki kez eklenirse ikincinin borcu kayar (100'ün payı 0 yerine 16,67).
+  KDV3: { adim: [kdvli("01.11", 1000, 0), kdvli("02.11", 1000, 20), supheli("05.11", 900), supheli("06.11", 800), degersiz("10.11", 100)], supheli: ["900: 0 / 100 / 0 / 800 Şüpheli Alacakta", "800: 0 / 0 / 0 / 800 Şüpheli Alacakta"], pay: { 100: 0, 600: 83.33 } },
   // 1.000 + 200 KDV'li ve 1.000 KDV'siz fatura; 300 tahsil (KDV'liden), 500 Değersiz (KDV'liden 500, kalan 400) → 600'ün 400'ü KDV'liden (66,67), 200'ü KDV'sizden.
   KDV2: { adim: [kdvli("01.11", 1000, 20), kdvli("02.11", 1000, 0), supheli("05.11", 2200), tahsilat("06.11", 300), degersiz("10.11", 500)], supheli: ["2200: 300 / 500 / 0 / 1400 Şüpheli Alacakta"], pay: { 600: 66.67, 100: 16.67 } },
 };
 const supheliOku = async (p, C) => {
   const { records, summary } = await p.ok("şüpheli kayıtlar", p.api.get(p.w(`accounts/${C}/doubtful`)));
   const out = { satirlar: records.filter(row => row.remainingMinor || row.collectedMinor || row.writtenOffMinor || row.releasedMinor).map(row => `${row.amountMinor / 100}: ${row.collectedMinor / 100} / ${row.writtenOffMinor / 100} / ${row.releasedMinor / 100} / ${row.remainingMinor / 100} ${row.statusLabel}`), ozet: [summary.collectedMinor / 100, summary.writtenOffMinor / 100, summary.openMinor / 100], pay: {} };
-  const acik = records.find(row => row.remainingMinor > 0);
+  const acik = records.findLast(row => row.remainingMinor > 0);
   for (const tutar of [100, 600, 2000]) if (acik) out.pay[tutar] = (await p.ok("KDV payı", p.api.get(p.w(`accounts/${C}/doubtful/${acik.id}/write-off?date=2027-02-20&amount=${tutar}`)))).vatShareMinor / 100;
   return out;
 };
@@ -131,7 +131,7 @@ describe("Geçen yılın Değersiz'i devirden sonra da Değersiz (ET-01)", () =>
         assert.deepEqual(r.cari[no].satirlar, h.supheli.slice(ad === "devirli" ? h.arsivde || 0 : 0), `${ad} ${no}`);
         for (const [tutar, pay] of Object.entries(h.pay || {})) assert.equal(r.cari[no].pay[tutar], pay, `${ad} ${no}: ${tutar} TL'nin KDV payı`);
       }
-      assert.deepEqual(r.rapor, [ad === "devirli" ? 2700 : 3700, 4400, 10600], `${ad}: raporun TOPLAM satırı`);
+      assert.deepEqual(r.rapor, [ad === "devirli" ? 2700 : 3700, 4300, 10900], `${ad}: raporun TOPLAM satırı`);
     }
     for (const [no, h] of Object.entries(SUPHELI_HUCRELER)) if (!h.arsivde) assert.deepEqual(devirli.cari[no], ikiz.cari[no], `${no}: devirli = ikiz`);
   });

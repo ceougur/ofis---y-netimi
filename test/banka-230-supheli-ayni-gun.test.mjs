@@ -108,6 +108,14 @@ describe("Şüpheliye almadan önce girilmiş aynı günkü tahsilat (ET-19)", (
     assert.deepEqual(await oku(C), [350, 100, [250]]);
   });
 
+  it("önceki günün ödemesi zaten düşmez: ona işaret konmaz", async () => {
+    const C = await cari("Önceki Gün");
+    await p.kayit(C, "in", 100, "2026-11-05");
+    await p.supheli(C, 400, GUN);
+    assert.deepEqual(await oku(C), [400, 0, [400]]);
+    assert.deepEqual(await normal(C), ["100:-"]);
+  });
+
   it("kapsam dışı bugünkü gibi: karttan taksit, alınan çek, faturaya bağlı tahsilat", async () => {
     const T = await p.cari("Taksit");
     const kart = await p.kart(T, "2026-11-01", 500, 5, "2026-11-02");
