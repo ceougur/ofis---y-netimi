@@ -404,9 +404,9 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
   const viewOf = (id, user) => (seesPlans(user) ? detail(id, user, { shown: true }) : withoutCards(detail(id, user, { shown: true })));
   // Bakiye, Gecikmiş Borç ve hareket satırlarının tutarı kalır: müşteriye borcu söylenir, ekstre tutar.
   const CARD_LINE_FIELDS = ["id", "origin", "kind", "opening", "cheque", "date", "collectedOn", "at", "label", "note", "receiptNo", "method", "debit", "credit", "balance"];
-  function withoutCards(view) {
+  function cardFreeLines(view) {
     const names = new Map(view.plans.map(plan => [plan.id, plan.name]));
-    const ledger = view.ledger.map(line => {
+    return view.ledger.map(line => {
       if (line.origin !== "plan") return line;
       const rest = Object.fromEntries(CARD_LINE_FIELDS.filter(key => key in line).map(key => [key, line[key]]));
       const name = names.get(line.planId) || "";
@@ -414,8 +414,10 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       else if (line.kind === "plan-close") rest.note = "kalan düşüldü";
       return rest;
     });
+  }
+  function withoutCards(view) {
     const { planTotal, planRemaining, overdueInstallments, overdue, overdueCount, ...totals } = view.totals;
-    return { ...view, plans: [], plansHidden: true, ledger, totals };
+    return { ...view, plans: [], plansHidden: true, ledger: cardFreeLines(view), totals };
   }
   const cardFree = ({ planCount, activePlans, planRemaining, planOwnRemaining, overdueInstallments, overdueInstallmentCount, planOverdueCount, next, ...row }) => row;
 
@@ -3017,5 +3019,5 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     audit(user, "account.created", id, { name: input.name, type: input.type, from: "offer", offerNo });
     return id;
   }
-  return { exists, accountRow, createFromPlan, createFromOffer, matchPerson, planDuplicate, personIndex, personIndexFor, matchName, stockEntry, invoiceEntry, posEntry, doubtfulEntry, taxIdentity, fingerprint, deletedList, restoreDeleted, restoreEntry, detail, waFacts, list, groupSummary, allLedgers, assertUnlocked, invoiceLink, openLinked, dueItems, openDueItems, dueFingerprint };
+  return { exists, accountRow, createFromPlan, createFromOffer, matchPerson, planDuplicate, personIndex, personIndexFor, matchName, stockEntry, invoiceEntry, posEntry, doubtfulEntry, taxIdentity, fingerprint, deletedList, restoreDeleted, restoreEntry, detail, waFacts, cardFreeLines, list, groupSummary, allLedgers, assertUnlocked, invoiceLink, openLinked, dueItems, openDueItems, dueFingerprint };
 }

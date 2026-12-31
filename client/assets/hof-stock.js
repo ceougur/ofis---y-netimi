@@ -482,7 +482,7 @@
         applyItem(result);
         if (data.pay === "cash") HOF.emit("cash-changed");
         if (data.installments || result.trimmedPlans?.length) HOF.emit("plans-changed");
-        HOF.toast(`${back || preturn ? "İade" : incoming ? "Giriş" : "Çıkış"} kaydedildi${data.installments ? `; ${data.installments.count} taksitlik kart açıldı` : ""}${result.trimmedPlans?.length ? `; taksit kartı iade kadar küçüldü (${result.trimmedPlans.map(plan => `${money(plan.from)} → ${money(plan.to)}`).join(", ")})` : ""}. Mevcut: ${qtyText(result.qty)} ${result.unit}${result.low ? " · kritik seviyede" : ""}.`, { type: result.low ? "error" : "success" });
+        HOF.toast(`${back || preturn ? "İade" : incoming ? "Giriş" : "Çıkış"} kaydedildi${data.installments ? `; ${data.installments.count} taksitlik kart açıldı` : ""}${result.trimmedPlans?.length ? `; taksit kartı iade kadar küçüldü${HOF.can("plans.view") ? ` (${result.trimmedPlans.map(plan => `${money(plan.from)} → ${money(plan.to)}`).join(", ")})` : ""}` : ""}. Mevcut: ${qtyText(result.qty)} ${result.unit}${result.low ? " · kritik seviyede" : ""}.`, { type: result.low ? "error" : "success" });
         refreshAlerts();
       },
     });

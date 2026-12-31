@@ -1577,10 +1577,12 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // Taksit Kartlarını Görme yetkisi olmayana kartın adı, tutarı, taksit vadeleri ve iadenin karttan kestiği taksitler gitmez; belgenin kendi Kalan'ı ve durumu kalır. Ödeme planı yalnız Düzenle'de
   // geri gönderebilene gider (yoksa form kendi varsayılanıyla kartı yeniden böler). handSet: elle verilen vade yerine belge günü; tarih ileri alınınca uyarı yine çıkar.
   const PAY_FIELDS = ["cash", "cheques", "endorse", "endorseTotal", "mode", "rest", "dueDate"];
+  // Faturanın Mevcut Borç kartındaki payı kartın tutarıdır; yanıtta yalnız kartta olduğu kalır.
+  const withoutShare = ({ ownOpen, ownPayState, inPlan, ...row }) => (inPlan > 0.005 ? { ...row, inCard: true } : row);
   function withoutCard(view, user) {
     const fields = canUser(user, "invoices.manage") && canUser(user, "plans.manage") ? [...PAY_FIELDS, "installments"] : PAY_FIELDS;
     return {
-      ...view,
+      ...withoutShare(view),
       plan: view.plan ? { status: view.plan.status, ...(view.plan.handSet ? { handSet: view.issueDate } : {}) } : null,
       inPlans: [],
       closers: view.closers.map(item => (String(item.id || "").startsWith("plan:") ? { ...item, note: "" } : item)),
@@ -1882,7 +1884,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       totals.open = roundMoney(totals.open + (row.open || 0));
       if (row.payState === "overdue") totals.overdue = roundMoney(totals.overdue + (row.open || 0));
     }
-    const out = { invoices: withArchivedOriginals(invoices), totals, tabCounts: tabCounts(query.account), canManage: canUser(user, "invoices.manage") };
+    const out = { invoices: withArchivedOriginals(seesPlans(user) ? invoices : invoices.map(withoutShare)), totals, tabCounts: tabCounts(query.account), canManage: canUser(user, "invoices.manage") };
     // Gözden geçirme 2.4.3 (S2): "Tümünü Gönder" düğmesinin sayısı Gönderilecekler'in tamamı (sekme sayısı; cari süzgecinden bağımsız — sunucu
     // bütün bekleyenleri eski tarihliden başlayarak gönderir).
     if (query.tab === "pending") out.pendingTotal = query.account ? tabCounts("").pending : out.tabCounts.pending;
@@ -5578,10 +5580,11 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // ---------- Belge çıktıları ----------
   const pdfFor = (ids, user) => {
     const s = settings();
+    // Belge müşterinindir: basan kişinin yetkisine göre değişmez (fullDetail).
     // e-Belge (kayıtlı, satıcısı biz) PDF'inde de aynı karekod: belgenin XML'inden (karekod.mjs).
     // Bitiş turu (eleştirmen E4, yargıç Y7): karekod yalnız entegratöre ulaşmış belgede (Gönderilecekler'deki numarasız ya da hiç gönderilmemiş
     // belgenin PDF'i resmî görünmesin). E8: karekod şablonsuz XML'den (logo/kaşe gömülü şablon kurulmaz; toplu PDF'te yük).
-    const docs = ids.map(id => detail(id, user)).map(doc => (edocEnabled && doc.status === "issued" && doc.profile !== "KAGIT" && ownsDocument(doc) && E_VIEWABLE.has(doc.eStatus) ? { ...doc, karekodText: karekodOf(buildUbl(doc, { variant: "tr" }))?.text || "" } : doc));
+    const docs = ids.map(id => fullDetail(id, user)).map(doc => (edocEnabled && doc.status === "issued" && doc.profile !== "KAGIT" && ownsDocument(doc) && E_VIEWABLE.has(doc.eStatus) ? { ...doc, karekodText: karekodOf(buildUbl(doc, { variant: "tr" }))?.text || "" } : doc));
     return invoicePdf(docs, { footer: s.defaults.footer, officeName: store.setting("office.name", "") || "", logo: s.seller.logo, signatureArea: s.defaults.signatureArea === true, stamp: s.eView.stamp !== false ? s.seller.stamp : "", stampEfatura: s.eView.stampEfatura === true });
   };
   const safeName = value => String(value || "Fatura").replace(/[^\p{L}\p{N} _.-]+/gu, "-").slice(0, 80);

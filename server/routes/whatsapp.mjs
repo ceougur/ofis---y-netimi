@@ -51,7 +51,7 @@ import { createReportHeader } from "../lib/report-header.mjs";
 import { waNumber, waPresetRange as presetRange } from "../lib/whatsapp/alici.mjs";
 import { WA_LEDGER_BROKEN } from "../lib/whatsapp/defter.mjs";
 import { registerWhatsappTemplateRoutes } from "./whatsapp-sablon.mjs";
-import { canUser } from "../lib/permissions.mjs";
+import { canUser, seesPlans } from "../lib/permissions.mjs";
 
 const MAX_TARGETS = 5000;
 const pad = value => String(value).padStart(2, "0");
@@ -126,6 +126,8 @@ export function registerWhatsappRoutes(router, { store, auth, audit, accounts = 
     const office = store.setting("office.name", "") || "";
     const sent = lastSends(ids);
     const recipients = [];
+    // Taksit Kartlarını Görme yetkisi olmayanın hazırladığı ileti, bastığı Cari Ekstre PDF'iyle aynıdır: kart adı ve sıradaki taksit yazmaz; satırlar, bakiye ve vadesi geçen kalır (S-258-19).
+    const cards = seesPlans(user);
     for (const id of ids) {
       let account;
       // 2.4.9 B2-1 (ders 47): kartın eleme çekirdeği (accounts.waFacts — detail ile aynı accountRow / plans().forAccount / entriesOf / accountLedger, aynı girdi;
@@ -142,7 +144,7 @@ export function registerWhatsappRoutes(router, { store, auth, audit, accounts = 
       // KARAR S-PC A (30.10.2026, 5 dk yetkisi): Otomatik Gönder'deki gibi pasif cari de elenir; neden adı kuyrukla aynı (lib/whatsapp/queue.mjs eligibility sırası).
       else if (account.status === "passive") Object.assign(phone, { valid: false, reason: "Pasif Cari" });
       const plans = (account.plans || []).filter(plan => plan.status === "active");
-      const next = plans.map(plan => plan.next).filter(Boolean).sort((a, b) => (a.dueDate < b.dueDate ? -1 : 1))[0] || null;
+      const next = !cards ? null : plans.map(plan => plan.next).filter(Boolean).sort((a, b) => (a.dueDate < b.dueDate ? -1 : 1))[0] || null;
       // 2.5.4 oh (ilke 3.5): gecikmiş = cari kartındaki Gecikmiş Borç (Ödeme Hatırlatma ile aynı kaynak); 2.5.5 (S-255-6, S-255-14): karşılığı girilmemiş ödeme hariç. Tedarikçiye "Vadesi geçen" yazılmaz (OH-3 = A).
       const overdue = account.type === "supplier" ? { count: 0, amount: 0 } : { count: account.totals.reminderDebtCount || 0, amount: roundMoney(account.totals.reminderDebt || 0) };
       // 2.5.3 P1b — BM-253-P345E-WA (ÖNERİYİ UYGULA, öneri A): devirli dosyada devrin taksit kartına yazdığı AÇILIŞ satırı (tutarı 0 — devrin net payı; para hareketi değil) {Son Ödeme}
@@ -161,15 +163,15 @@ export function registerWhatsappRoutes(router, { store, auth, audit, accounts = 
         optOut: Number(account.waOptOut) === 1,
         passive: account.status === "passive",
         balance: account.totals.balance,
-        next: next ? { dueDate: next.dueDate, amount: roundMoney(next.remaining ?? next.amount ?? 0) } : null,
+        ...(cards ? { next: next ? { dueDate: next.dueDate, amount: roundMoney(next.remaining ?? next.amount ?? 0) } : null } : {}),
         overdue,
         lastPayment: last ? { date: last.date, amount: last.credit } : null,
         lastSend: sent.get(account.id) || null,
-        statement: kind === "statement" ? statementText({ office, account, lines: account.ledger || [], range, next, overdue }) : "",
+        statement: kind === "statement" ? statementText({ office, account, lines: (cards ? account.ledger : service.cardFreeLines(account)) || [], range, next, overdue }) : "",
       });
     }
     audit(user, "whatsapp.prepared", "batch", { kind, count: recipients.length, valid: recipients.filter(item => item.valid).length });
-    ok(res, { kind, office, range, today: today(), recipients });
+    ok(res, { kind, office, range, today: today(), recipients, ...(cards ? {} : { plansHidden: true }) });
   });
 
   router.post("/api/workspace/whatsapp/log", async ({ req, res }) => {
@@ -188,7 +190,7 @@ export function registerWhatsappRoutes(router, { store, auth, audit, accounts = 
   });
 
   router.get("/api/workspace/whatsapp/history", async ({ req, res, url }) => {
-    auth.requirePermission(req, "accounts.view");
+    const user = auth.requirePermission(req, "accounts.view");
     const accountId = limited(url.searchParams.get("accountId"), 120, "Cari");
     const manual = store.all(
       `SELECT s.id, s.kind, s.status, s.body, s.created_at AS at, COALESCE(u.display_name, '') AS actorName FROM message_sends s LEFT JOIN users u ON u.id = s.created_by
@@ -197,7 +199,7 @@ export function registerWhatsappRoutes(router, { store, auth, audit, accounts = 
     );
     // 2.4.8 W2: cari kartı geçmişi iki yolu birleştirir (plan §6 W2): elle (wa.me, message_sends) + otomatik (WhatsApp Business API, wa_jobs; channel "api").
     const automatic = queue ? queue.historyOf(accountId) : [];
-    ok(res, [...manual.map(row => ({ ...row, channel: "manual" })), ...automatic].sort((a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0)).slice(0, 20));
+    ok(res, [...manual.map(row => ({ ...row, ...(seesPlans(user) ? {} : { body: "" }), channel: "manual" })), ...automatic].sort((a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0)).slice(0, 20));
   });
 
   // ---------- 2.4.8 W1: WhatsApp Business API bağlantısı ----------

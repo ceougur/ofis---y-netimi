@@ -356,8 +356,10 @@ export function registerBankRoutes(router, context) {
     sendBuffer(res, reportXlsx(data, fileCtx(user)), { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", name: `${reportFileBase(data.title, period.today())}.xlsx` });
   });
   router.get(`${BASE}/events/:ref`, async ({ req, res, params }) => {
-    auth.requirePermission(req, "bank.view");
-    ok(res, movements.card(params.ref));
+    const user = auth.requirePermission(req, "bank.view");
+    const card = movements.card(params.ref);
+    // Taksit kartından gelen hareketin geçmişi kartın adını ve notunu taşır.
+    ok(res, seesPlans(user) ? card : { ...card, history: card.history.map(row => (row.type.startsWith("plan.") ? { ...row, payload: {} } : row)) });
   });
   router.post(`${BASE}/events/:ref/reverse`, async ({ req, res, params }) => {
     const user = eventPermissions(req, params.ref, { cancel: true });
