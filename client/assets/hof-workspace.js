@@ -873,7 +873,7 @@
     const row = foreign ? null : place?.tab ? (HOF.data?.rows || []).find(item => item.__hofKey === task.caseKey && String(item.__sheet || "") === place.tab) : records.get(task.caseKey);
     const name = own ? (row && HOF.plans?.recordLabel?.(row)) || "" : task.caseKey;
     const opens = place ? !place.deleted && !place.missing && (foreign ? HOF.sessions.pages().some(page => page.key === place.session) : Boolean(row)) : Boolean(row) && (own || singlePage);
-    const go = opens ? ` <button type="button" class="hof-link-button" data-go="${esc(task.caseKey)}"${place ? ` data-go-page="${esc(place.session)}" data-go-tab="${esc(place.tab || "")}"` : ""}>Kayda Git</button>` : "";
+    const go = opens ? ` <button type="button" class="hof-link-button" data-go="${esc(task.caseKey)}"${place ? ` data-go-page="${esc(place.session)}" data-go-tab="${esc(place.tab || "")}" data-go-from="${esc(place.from || "")}"` : ""}>Kayda Git</button>` : "";
     return ` · ${esc(HOF.vocab.record)}${name ? ` ${esc(name)}` : ""}${place?.deleted ? " · sayfası silinmiş" : go}`;
   };
   /** Anahtar → açık tablodaki satırı; anahtar birden çok satırdaysa (çok sekmeli Excel) null. */
@@ -926,9 +926,9 @@
         render();
       } else if (target.dataset.go) {
         modal.close();
-        const { go, goPage, goTab } = target.dataset;
-        if (goPage && goPage !== HOF.datasetKey) HOF.sessions?.select?.(goPage, { reveal: { caseKey: go, tab: goTab, gone: "Görevin sayfası silinmiş." } });
-        else HOF.revealRecord?.(go, { tab: goTab || "" });
+        const { go, goPage, goTab, goFrom } = target.dataset;
+        if (goPage && goPage !== HOF.datasetKey) HOF.sessions?.select?.(goPage, { reveal: { caseKey: go, tab: goTab, from: goFrom, gone: "Görevin sayfası silinmiş." } });
+        else HOF.revealRecord?.(go, { tab: goTab || "", from: goFrom || "" });
       } else if (target.dataset.complete) {
         target.disabled = true;
         try {
