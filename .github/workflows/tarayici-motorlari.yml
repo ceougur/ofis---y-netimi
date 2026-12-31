@@ -1,4 +1,4 @@
-# 2.5.8 Z-4 DENEMESİ: ekran gezintisi Firefox'ta (Linux) ve WebKit'in Mac derlemesinde (Safari'ye en yakın olan). Yalnız claude/ajan-258-motor dalında koşar; kapıya girmez.
+# 2.5.8 Z-4 DENEMESİ: gerçek Safari (macOS), WebKit'in Mac derlemesinde çöküşün nedeni, Firefox'ta ara sıra bitmeyen açılış. Yalnız claude/ajan-258-motor dalında koşar; kapıya girmez.
 name: Tarayıcı Motorları (deneme)
 on:
   push:
@@ -7,19 +7,20 @@ permissions:
   contents: read
 jobs:
   motor:
-    name: Ekran gezintisi (${{ matrix.motor }}, ${{ matrix.os }})
+    name: ${{ matrix.is }} (${{ matrix.os }})
     if: ${{ !github.event.repository.private }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 40
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { os: macos-15, motor: webkit }
-          - { os: ubuntu-24.04, motor: firefox }
+          - { os: macos-15, is: safari }
+          - { os: macos-26, is: safari }
+          - { os: macos-15, is: webkit }
+          - { os: ubuntu-24.04, is: firefox }
     env:
-      KANIT_DIR: kanit-cikti
-      E2E_MOTOR: ${{ matrix.motor }}
+      E2E_MOTOR: ${{ matrix.is == 'safari' && 'chromium' || matrix.is }}
       HUKUK_LICENSE_URL: "http://127.0.0.1:9"
     steps:
       - uses: actions/checkout@v4
@@ -28,15 +29,18 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps ${{ matrix.motor }}
-      - if: matrix.motor == 'webkit'
-        run: node --disable-warning=ExperimentalWarning test/e2e/motor-tani-kapanis.mjs
-        env: { DENEYLER: "temel,tikla" }
-      - if: ${{ !cancelled() }}
-        run: node tools/kanit.mjs kos motor-${{ matrix.motor }}-211 npm run test:senaryo-211
-      - if: ${{ !cancelled() && matrix.motor == 'webkit' }}
-        run: node tools/kanit.mjs kos motor-webkit-mobil npm run test:senaryo-mobil-247
+      - if: matrix.is != 'safari'
+        run: npx playwright install --with-deps ${{ matrix.is }}
+      - if: matrix.is == 'safari'
+        run: |
+          sudo safaridriver --enable || true
+          node --disable-warning=ExperimentalWarning test/e2e/motor-safari.mjs
+      - if: matrix.is == 'webkit'
+        run: node --disable-warning=ExperimentalWarning test/e2e/motor-tani-mac.mjs
+      - if: matrix.is == 'firefox'
+        run: node --disable-warning=ExperimentalWarning test/e2e/motor-tani-coop.mjs
+        env: { ADET: "40" }
       # Ekran görüntüleri küçük tek sayfalara dizilip günlüğe yazılır (ek dosya indirme bu oturumda kapalı); okuyan taraf çözüp BAKAR.
-      - if: ${{ !cancelled() }}
+      - if: ${{ !cancelled() && matrix.is == 'safari' }}
         run: |
           python3 -m venv resim-ortam && ./resim-ortam/bin/pip -q install pillow && ./resim-ortam/bin/python .github/resim-dizi.py || true
