@@ -153,9 +153,6 @@
   padding-left: 18px;
   color: var(--do-ink-soft);
 }
-.adm-filter {
-  min-width: 220px;
-}
 .adm-detail {
   max-width: 460px;
   color: var(--do-muted);

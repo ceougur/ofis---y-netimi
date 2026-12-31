@@ -760,13 +760,14 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
   }
   // Silinenler (routes/trash.mjs).
   const deletedList = () =>
-    store.all(`SELECT d.id, d.kind, d.number, d.party_json AS partyJson, d.payable_total AS payable, d.currency, d.issue_date AS issueDate, d.deleted_at AS deletedAt, COALESCE(u.display_name, '') AS actorName
+    store.all(`SELECT d.id, d.kind, d.number, d.party_json AS partyJson, d.payable_total AS payable, d.currency, d.issue_date AS issueDate, d.deleted_at AS deletedAt, d.deleted_by AS actorId, COALESCE(u.display_name, '') AS actorName
       FROM trade_docs d LEFT JOIN users u ON u.id = d.deleted_by WHERE d.deleted_at IS NOT NULL`).map(row => ({
       id: `${row.kind}:${row.id}`,
       kind: row.kind,
       title: [row.number, parseJson(row.partyJson, {}).name].filter(Boolean).join(" · "),
       detail: `${new Intl.NumberFormat("tr-TR", { style: "currency", currency: row.currency }).format(row.payable || 0)} · ${dayText(row.issueDate)}`,
       deletedAt: row.deletedAt,
+      actorId: row.actorId,
       actorName: row.actorName,
       restorable: true,
       note: row.kind === "order" ? "Siparişler listesine kendi numarasıyla geri döner; para ve stok değişmez." : "Teklifler listesine kendi numarasıyla geri döner; para ve stok değişmez.",

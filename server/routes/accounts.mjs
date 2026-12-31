@@ -2786,12 +2786,13 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
   };
   // Silinenler (routes/trash.mjs): silinen cariler ve cari hareketleri.
   const deletedList = () =>
-    store.all("SELECT a.id, a.name, a.ref_no AS refNo, a.deleted_at AS deletedAt, COALESCE(u.display_name, '') AS actorName FROM accounts a LEFT JOIN users u ON u.id = a.deleted_by WHERE a.deleted_at IS NOT NULL").map(item => ({
+    store.all("SELECT a.id, a.name, a.ref_no AS refNo, a.deleted_at AS deletedAt, a.deleted_by AS actorId, COALESCE(u.display_name, '') AS actorName FROM accounts a LEFT JOIN users u ON u.id = a.deleted_by WHERE a.deleted_at IS NOT NULL").map(item => ({
       id: `account:${item.id}`,
       kind: "account",
       title: item.name,
       detail: item.refNo ? `Cari No ${item.refNo}` : "",
       deletedAt: item.deletedAt,
+      actorId: item.actorId,
       actorName: item.actorName,
       restorable: true,
       // 2.4.9 C1 TUR 1 (dar kontrol DÜŞÜK-3): hareketi olan cari silinmez. C1 TUR 2 (dar kontrol DÜŞÜK-2): eski sürümde (v2.4.7) hareketiyle silinmiş cari
