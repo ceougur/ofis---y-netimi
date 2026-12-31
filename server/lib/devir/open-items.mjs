@@ -177,23 +177,25 @@ export function openReopened(store, bank, accountId, id, { userId, at, lock = ""
  * Devir fatura kalemleri, invoices().openItems satır biçiminde ({ id, number, kind, side, accountId, accountName, phone, dueDate, issueDate, payable, open, state, days, devirKalemi }).
  * entryStates: () => Map(satır kimliği → { side, remaining, covered }) — yalnız kalem varsa çağrılır (tek borç sırası bir kez kurulur).
  * obligations: () => Map(cari → tek borç sırasının sonucu) — verilirse entryStates yerine kalemin NET kalanı (netStatesOf); withoutDoubtful: şüpheliye alınmış kısım hariç (openItems ile aynı ad).
- * Kalanı 0 olan kalem dönmez. Silinmiş carinin kalemi dönmez (fatura listesi gibi).
+ * Kalanı 0 olan kalem dönmez. Silinmiş carinin kalemi dönmez (fatura listesi gibi). accountId: yalnız o cari (entryStates o carinin devirSideOf durumu olabilir).
  */
-export function devirOpenInvoiceItems(store, day, { entryStates, obligations = null, withoutDoubtful = false, returns = false } = {}) {
+export function devirOpenInvoiceItems(store, day, { entryStates, obligations = null, withoutDoubtful = false, returns = false, accountId = "" } = {}) {
   const invoiceItems = hasDevirInvoiceItems(store);
   const returnItems = returns === true && hasDevirReturnItems(store);
   const history = hasHistory(store);
   if (!invoiceItems && !returnItems && !history) return [];
   const pick = "SELECT e.id, e.account_id AS accountId, e.kind, e.amount, e.note, e.due_date AS dueDate, e.date, a.name AS accountName, a.phone AS phone FROM account_entries e JOIN accounts a ON a.id = e.account_id AND a.deleted_at IS NULL";
-  const rows = invoiceItems ? store.all(`${pick} WHERE e.devir_run <> '' AND e.id LIKE ? ORDER BY e.due_date, e.id`, DEVIR_INVOICE_ITEM) : [];
-  if (returnItems) rows.push(...store.all(`${pick} WHERE e.devir_run <> '' AND e.id LIKE ? AND e.note LIKE 'Devir: % İade (%' ORDER BY e.due_date, e.id`, DEVIR_LINE_ITEM).filter(row => RETURN_NOTE.test(String(row.note || ""))));
+  const own = accountId ? " AND e.account_id = ?" : "";
+  const args = accountId ? [accountId] : [];
+  const rows = invoiceItems ? store.all(`${pick} WHERE e.devir_run <> '' AND e.id LIKE ?${own} ORDER BY e.due_date, e.id`, DEVIR_INVOICE_ITEM, ...args) : [];
+  if (returnItems) rows.push(...store.all(`${pick} WHERE e.devir_run <> '' AND e.id LIKE ? AND e.note LIKE 'Devir: % İade (%'${own} ORDER BY e.due_date, e.id`, DEVIR_LINE_ITEM, ...args).filter(row => RETURN_NOTE.test(String(row.note || ""))));
   if (!rows.length && !history) return [];
   const states = obligations ? netStatesOf(obligations(), withoutDoubtful) : typeof entryStates === "function" ? entryStates() : entryStates;
   // 2.5.2 KTA-IADE (a) — S-KTAH-1 = A (devirli = devirsiz; karşı yönlü iki belge birbirini yalnız Mahsup Et ile kapatır): Kalan tek borç sırasının FATURA DURUMU geçişinden (devirsiz faturanın
   // açığını veren geçiş — routes/invoices.mjs attachDevirSide); önceden NET geçişten (entries) okunuyordu: aynı carinin yeni yıldaki açık alış faturası devir satış kaleminin
   // Kalan'ını düşürüyordu (devirsiz 1.200 / devirli 600). Harita yoksa (eski çağıran) NET geçiş — bugünkü davranış.
   const sideStates = (states && DEVIR_SIDE.get(states)?.()) || null;
-  if (history) rows.push(...reopenedRows(store, sideStates || states, rows, returns === true));
+  if (history) rows.push(...reopenedRows(store, sideStates || states, rows, returns === true, accountId));
   const out = [];
   for (const row of rows) {
     const state = sideStates?.get ? sideStates.get(row.id) || null : states?.get ? states.get(row.id) : null;
@@ -329,4 +331,69 @@ export function withOriginalPayables(items, archives = []) {
     if (!(payableMinor >= openMinor)) return item;
     return { ...item, payable: payableMinor / 100, state: item.days < 0 ? "overdue" : openMinor < payableMinor ? "partial" : "open" };
   });
+}
+
+/**
+ * 2.5.8 (ET-02; S-258-13 = A): Faturalar listesinin sayacağı, geçen yıllardan devreden AÇIK belgeler — listede satırları yoktur (belge arşivde): devir kalemleri ve faturası arşivde kalan taksit kartları.
+ * obligationsOf(cari): tek borç sırasının sonucu; sideOf: devirSideOf; entryStates: devirOpenInvoiceItems'a verilen harita. accountId: yalnız o cari.
+ * Dönüş: [{ source: arşivdeki kimlik, line: iade belgesinin cari satırı mı, kind, planned, accountName, number, issueDate, open, covered, state }] — state Faturalar listesinin ödeme durumuyla aynı adlar.
+ */
+export function carriedInvoices(store, day, { entryStates, obligationsOf, sideOf, accountId = "" }) {
+  const out = devirOpenInvoiceItems(store, day, { entryStates, returns: true, accountId }).map(item => {
+    const [, , form, source] = KALEM_ID.exec(item.id);
+    const covered = Number(sideOf(obligationsOf(item.accountId))?.get(item.id)?.covered) || 0;
+    return { ...item, source, line: form === "line", planned: false, covered, state: item.isReturn ? "return" : item.state };
+  });
+  let cards = [];
+  try {
+    cards = store.all(
+      `SELECT p.id AS planId, p.account_id AS accountId, a.name AS accountName, r.doc_no AS number, r.doc_date AS issueDate, r.archive_id AS source FROM archive_refs r
+        JOIN plans p ON p.id = r.src_id AND p.deleted_at IS NULL JOIN accounts a ON a.id = p.account_id AND a.deleted_at IS NULL
+        WHERE r.src_table = 'plans' AND r.field = 'invoice_id' AND r.archive_id <> ''${accountId ? " AND p.account_id = ?" : ""}`,
+      ...(accountId ? [accountId] : []),
+    );
+  } catch {
+    // arşiv başvurusu tablosu yok (göç öncesi kopya)
+  }
+  for (const card of cards) {
+    // "back": karttan geri ödenen paranın borcu — faturanın değil, carinin borcudur (lib/obligation-queue.mjs taksit dökümü).
+    const items = [...(obligationsOf(card.accountId)?.installments?.get(card.planId) || [])].filter(([id]) => id !== "back").map(([, row]) => row);
+    const open = items.reduce((sum, row) => sum + cents(row.remaining), 0);
+    if (!(open > 0)) continue;
+    out.push({ ...card, kind: "sale", line: false, planned: true, open: open / 100, covered: 0, state: items.some(row => cents(row.remaining) > 0 && row.vade < day) ? "overdue" : "installment" });
+  }
+  return out;
+}
+const faceKey = (line, source) => `${line ? 1 : 0}|${source}`;
+/**
+ * Devreden belgelerin arşivdeki yüzü: { get(belge) → { payable, profile, text, hit } ya da null (belgenin arşivi açılamadı) }. needle: kalem adında / kodunda aranan (küçük harf). Belge her arşivde
+ * toplu aranır: ikinci devirde geçmişten okunan kalemin kimliği belgenin değil, son devrin yılını taşır.
+ */
+export function archivedFaces(items, archives, needle = "") {
+  const out = new Map();
+  const like = `%${needle}%`;
+  for (const { file } of archives) {
+    for (const line of [false, true]) {
+      const ids = items.filter(item => item.line === line && !out.has(faceKey(line, item.source))).map(item => item.source);
+      if (!ids.length) continue;
+      const rows = withArchiveDb(file, db =>
+        db.all(
+          `SELECT ${line ? "e.id" : "i.id"} AS id, i.try_payable AS payable, i.profile, i.party_json AS party, i.note, i.order_no AS orderNo, i.despatch_no AS despatchNo, i.paper_no AS paperNo, i.ettn, COALESCE(a.tax_no, '') AS taxNo,
+            EXISTS (SELECT 1 FROM invoice_lines l WHERE l.invoice_id = i.id AND (lower(l.name) LIKE ? OR lower(l.code) LIKE ?)) AS hit
+            FROM invoices i LEFT JOIN accounts a ON a.id = i.account_id ${line ? "JOIN account_entries e ON e.source = 'invoice' AND e.source_id = i.id " : ""}WHERE ${line ? "e.id" : "i.id"} IN (SELECT value FROM json_each(?))`,
+          like, like, JSON.stringify(ids),
+        ),
+      );
+      for (const row of rows || []) {
+        let party = "";
+        try {
+          party = JSON.parse(row.party || "{}").name || "";
+        } catch {
+          // alıcı bilgisi okunamadı
+        }
+        out.set(faceKey(line, row.id), { payable: Number(row.payable) || 0, profile: row.profile || "", text: [party, row.taxNo, row.note, row.orderNo, row.despatchNo, row.paperNo, row.ettn].join(" "), hit: row.hit === 1 });
+      }
+    }
+  }
+  return { get: item => out.get(faceKey(item.line, item.source)) || null };
 }

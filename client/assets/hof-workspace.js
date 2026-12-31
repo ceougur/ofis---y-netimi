@@ -1286,8 +1286,8 @@
       ]);
       // Banka rozeti (v2.1.0): Hesabı Belirsiz Yeni Hareketler ve vadesi gelen Planlı İşlemler sayısı.
       if (bank) setBadge("bank", bank.count);
-      // Fatura rozeti (v2.0.15): vadesi geçmiş, tahsil edilmemiş satış faturası sayısı.
-      if (invoices) setBadge("invoices", invoices.total);
+      // Fatura rozeti (v2.0.15): vadesi geçmiş, tahsil edilmemiş satış faturası sayısı (geçen yıldan devredenler dahil).
+      if (invoices) setBadge("invoices", invoices.total + (invoices.carried?.count || 0));
       // Çek / Senet rozeti: vadesi geçmiş ya da bugün vadesi gelen açık evrak sayısı (v2.0.7).
       if (cheques) setBadge("cheques", cheques.summary.in.overdue.count + cheques.summary.in.today.count + cheques.summary.out.overdue.count + cheques.summary.out.today.count);
       setBadge("tasks", tasks.length);

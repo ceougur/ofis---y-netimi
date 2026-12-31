@@ -33,7 +33,7 @@ import { CURRENCIES, DEFAULT_SERIES, EXEMPTIONS, EXPENSES, INVOICE_KINDS, Invoic
 import { PAY_STATES, settleInvoices } from "../lib/invoice-settle.mjs";
 import { CLOSER_MODES, bondLockOf, buildObligations, devirSideOf, doubtfulHoldings, lockChainOf } from "../lib/obligation-queue.mjs";
 import { cardShareKey, invoiceItemKey, invoiceShareKey } from "../lib/devir/doubtful-piece.mjs";
-import { hasHistory, isSummaryRow, readHistory, sourceOf } from "../lib/devir/history.mjs";
+import { hasHistory, isSummaryRow, pastCardHeld, pastCoverKept, pastHeldPlans, readHistory, sourceOf } from "../lib/devir/history.mjs";
 import { planInLabel, planItemNumbers } from "../lib/plan-item-no.mjs";
 import { createObligationInput, lockPrintOf } from "../lib/obligation-input.mjs";
 import { editCutsOf } from "../lib/cover-scope.mjs";
@@ -56,7 +56,7 @@ import { createZip } from "../lib/zip.mjs";
 import { keptOf, mergeFloor } from "../lib/number-floor.mjs";
 import { systemClock } from "../lib/clock.mjs";
 import { RESTORE_NOTICE_KEY } from "../lib/company-backups.mjs";
-import { attachDevirSide, entryOffsets, kalemBelgesi, openReopened, pastManualEntries, reopenedOf } from "../lib/devir/open-items.mjs";
+import { archivedFaces, attachDevirSide, carriedInvoices, entryOffsets, kalemBelgesi, openReopened, pastManualEntries, reopenedOf } from "../lib/devir/open-items.mjs";
 import { archiveInvoiceToken, archiveReturnCandidates, archiveYearsOf, closedArchives, parseArchiveInvoiceId, parseKalemInvoiceId, readArchiveInvoice, writeReturnArchiveRef } from "../lib/devir/archive-invoices.mjs";
 import { samePrice } from "../lib/stock-price.mjs";
 
@@ -1871,7 +1871,38 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     // bütün bekleyenleri eski tarihliden başlayarak gönderir).
     if (query.tab === "pending") out.pendingTotal = query.account ? tabCounts("").pending : out.tabCounts.pending;
     if (page) out.total = shaped.length;
+    // Daha Fazla Göster'in sayfalarında yeniden hesaplanmaz (ekran ilk sayfanınkini saklar).
+    const carried = page?.offset ? null : carriedOf(query);
+    if (carried) out.carried = carried;
     return out;
+  }
+  /**
+   * 2.5.8 (ET-02; S-258-13 = A): geçen yıldan devreden açık faturalar, listenin süzgeçleriyle: { count, open, overdue, planned: taksitli olanların sayısı } ya da null. Açık Bakiye ve Vadesi Geçmiş'e
+   * eklenir; satırlar, Toplam (KDV Dahil) ve KDV yalnız bu yılın belgeleridir. side'ı yalnız Kapatılacak Fatura seçicisi gönderir, o devreden faturayı kendi alanından okur (devirKalemleri).
+   */
+  function carriedOf(query) {
+    const tab = TABS[query.tab] || TABS.all;
+    if (legacyClosing || !period?.devirBase?.() || query.side || query.item || query.ids?.length || !["", "issued"].includes(query.status) || !["", "issued"].includes(tab.status) || tab.unsent || query.pay === "paid") return null;
+    const one = query.account ? obligationsOf(query.account, () => ledgerFor(query.account)) : null;
+    const readOne = id => (query.account ? one : allObligations()?.get(id));
+    let rows = carriedInvoices(store, today(), { entryStates: () => (query.account ? devirSideOf(one) : allEntryStates()), obligationsOf: readOne, sideOf: devirSideOf, accountId: query.account });
+    rows = rows.filter(row => (!tab.kinds || tab.kinds.includes(row.kind)) && (!query.kind || row.kind === query.kind) && (!query.from || row.issueDate >= query.from) && (!query.to || row.issueDate <= query.to));
+    const needle = String(query.q || "").toLocaleLowerCase("tr-TR").trim();
+    // Belge arşivdedir: aranan söz, belge türü ve kısmi ödeme (asıl tutar) oradan okunur.
+    if (rows.length && (needle || query.profile || ["partial", "unpaid"].includes(query.pay))) {
+      const faces = archivedFaces(rows, archiveYearsOf(companies, companyId), needle);
+      rows = rows.filter(row => {
+        const face = faces.get(row);
+        if (needle && !face?.hit && !`${row.number} ${row.accountName} ${face?.text || ""}`.toLocaleLowerCase("tr-TR").includes(needle)) return false;
+        if (query.profile && face?.profile !== query.profile) return false;
+        if (face && ["open", "partial"].includes(row.state)) row.state = face.payable - row.open - row.covered > 0.005 ? "partial" : "open";
+        return true;
+      });
+    }
+    if (query.pay) rows = rows.filter(row => (query.pay === "open" ? row.state !== "return" : row.state === (query.pay === "unpaid" ? "open" : query.pay)));
+    if (!rows.length) return null;
+    const sum = list => roundMoney(list.reduce((total, row) => total + row.open, 0));
+    return { count: rows.length, open: sum(rows), overdue: sum(rows.filter(row => row.state === "overdue")), planned: rows.filter(row => row.planned).length };
   }
   // Sekme sayıları (cari kartından açıldıysa o carininkiler).
   function tabCounts(accountId = "") {
@@ -2564,8 +2595,12 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // Yeniden hesapta kural: işaret true VE güncel kilit zinciri hâlâ kapsıyor (kilit kalkınca / geri alınınca kural düşer — KS35-1 = A, 4b-3 #12).
   const LOCK_AWARE = "lockAwareReturn";
   // İadenin taksit kartlarında yaptığı kesimin kaydı (payment_json alanları; 2.5.5 G7: iadenin yalnız açıklaması düzeltilince aynen taşınır).
-  const RETURN_CUT_FIELDS = [LOCK_AWARE, "coverCuts", "coverCutItems", "ownCutItems", "keptCovers", "keptCoverItems", "keptCut", "keptSplits", "heldCutItems"];
+  const RETURN_CUT_FIELDS = [LOCK_AWARE, "coverCuts", "coverCutItems", "ownCutItems", "ownCut", "keptCovers", "keptCoverItems", "keptCut", "keptSplits", "heldCutItems"];
   const returnCutsOf = json => Object.fromEntries(Object.entries(parseJson(json, {})).filter(([key]) => RETURN_CUT_FIELDS.includes(key)));
+  const hasCuts = (json, ...keys) => {
+    const payment = parseJson(json, {});
+    return keys.some(key => Object.keys(payment[key] || {}).length > 0);
+  };
   const lockMarkOf = json => {
     const value = parseJson(json, {})[LOCK_AWARE];
     return value === true || value === false ? value : null;
@@ -2678,9 +2713,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     if (!plan?.covers || plan.invoiceId || !plan.accountId) return "";
     // Asıl fatura arşivdeyse günü iadenin arşiv başvurusunda (devirli = devirsiz).
     const rows = store.all("SELECT r.id, r.issue_date AS date, r.payment_json AS j, r.original_id AS originalId, o.issue_date AS od FROM invoices r LEFT JOIN invoices o ON o.id = r.original_id WHERE r.account_id = ? AND r.kind = 'sale_return' AND r.status = 'issued' AND r.payment_json LIKE '%keptCovers%' ORDER BY r.rowid", plan.accountId);
-    if (!rows.length) return "";
+    const past = pastCoverKept(store, plan.accountId, planId);
+    if (!rows.length && !past.length) return "";
     const bond = bondLockNow();
-    const hit = rows.find(row => lockAwareOf(row.j) && keptPlansOf(parseJson(row.j, {})).includes(planId) && underLock(bond, String(row.od || archiveRefOfReturn(row.id, row.originalId)?.date || ""), String(row.date || "")));
+    const hit = rows.find(row => lockAwareOf(row.j) && keptPlansOf(parseJson(row.j, {})).includes(planId) && underLock(bond, String(row.od || archiveRefOfReturn(row.id, row.originalId)?.date || ""), String(row.date || ""))) || past.find(row => underLock(bond, row.originDay, row.date)); // 2.5.8 (ET-06): iade de arşivde
     return hit ? hit.id : "";
   }
   // Sınıftaki kartın GÖRÜNEN Kalan'ı (TL): tek kuyrukta kartın taksitlerinin kalanı (iadenin ve kart seçilmeden alınan paranın kapattığı düşülmüş). Sınıf dışında null (bugünkü sınır).
@@ -2772,6 +2808,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
         : store.all(`SELECT DISTINCT a.archive_id AS a FROM archive_refs a JOIN invoices r ON r.id = a.src_id WHERE a.src_table = 'invoices' AND a.field = 'original_id' AND a.archive_id <> ''
         AND r.kind = 'sale_return' AND r.status = 'issued' AND r.payment_json LIKE '%"${LOCK_AWARE}":true%'`)).map(row => row.a);
       if (archived.length) for (const row of store.all("SELECT DISTINCT src_id AS planId FROM archive_refs WHERE src_table = 'plans' AND field = 'invoice_id' AND archive_id IN (SELECT value FROM json_each(?))", JSON.stringify(archived))) out.add(row.planId);
+      for (const id of pastHeldPlans(store, scoped ? accountsJson : null)) out.add(id);
     } catch {
       // arşiv başvurusu tablosu yoksa (çok eski dosya) devirli kart yoktur
     }
@@ -2784,12 +2821,13 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   function archivedCardHeld(planId) {
     let ref = null;
     try {
-      ref = store.get("SELECT archive_id AS a FROM archive_refs WHERE src_table = 'plans' AND src_id = ? AND field = 'invoice_id' AND archive_id <> ''", planId);
+      ref = store.get("SELECT r.archive_id AS a, r.doc_date AS day, p.account_id AS accountId FROM archive_refs r JOIN plans p ON p.id = r.src_id WHERE r.src_table = 'plans' AND r.src_id = ? AND r.field = 'invoice_id' AND r.archive_id <> ''", planId);
       if (!ref) return null;
       const rows = store.all(`SELECT i.id, i.issue_date AS date, i.payable_total AS amount, i.payment_json AS j, r.doc_date AS originDay FROM archive_refs r JOIN invoices i ON i.id = r.src_id
         WHERE r.src_table = 'invoices' AND r.field = 'original_id' AND r.archive_id = ? AND i.kind = 'sale_return' AND i.status = 'issued' ORDER BY i.rowid`, ref.a);
       const bond = bondLockNow();
-      const returns = [];
+      // 2.5.8 (ET-06): iade de devredilmiş yıldaysa arşivdedir; kartta tuttuğu pay devrin geçmişinden okunur.
+      const returns = pastCardHeld(store, ref.accountId, planId).filter(ret => ret.originalId === ref.a && ret.amount > 0.005 && underLock(bond, String(ref.day || ""), ret.date));
       for (const ret of rows) {
         if (!lockAwareOf(ret.j) || !underLock(bond, String(ret.originDay || ""), ret.date)) continue;
         const amount = roundMoney(Math.max(0, (Number(ret.amount) || 0) - refundOf(ret.id)));
@@ -3294,6 +3332,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     // S-KLDK-2 = A / S-KS35-2 = A: kuralına giren iade kapsayan Mevcut Borç kartını da KESMEZ (bağsız tahsilat gibi); trimCovers (carinin borcundan büyük kart) AYNEN.
     const keptReturn = Boolean(returnId && lockAware && (pre.past || lockKeptReturns(pre.row.id, returnId).size));
     const ownLog = [];
+    const ownTotal = () => (pre.row.planId ? Number(store.get("SELECT total FROM plans WHERE id = ?", pre.row.planId)?.total) || 0 : 0);
+    const ownBefore = ownTotal();
     ownCard(user, pre.row, touched, note, { log: ownLog });
     const cuts = {};
     // S238 = A (§19.3): kesilen taksitler kart kart (iade iptali / düzenlemesi aynı taksitlere geri yazar).
@@ -3336,6 +3376,9 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const ownItems = ownLog.length && pre.row.planId ? { [pre.row.planId]: ownLog } : null;
     // 2.5.7 (1.7): kendi kartın kesim kaydı kırpmadan ÖNCE yazılır — kuyruk o kartın iadeden önceki büyüklüğünü bu kayıttan okur (lib/obligation-queue.mjs invoicesAt).
     if (returnId && ownItems) store.run("UPDATE invoices SET payment_json = json_set(payment_json, '$.ownCutItems', json(?)) WHERE id = ?", JSON.stringify(ownItems), returnId);
+    // 2.5.8 (ET-05): kesimin bir kısmı kartın taksitlere bölünmemiş kısmından düştüyse kesimin bütünü ayrıca yazılır — devirden sonra iade iptal edilince kart bununla geri büyür (undoReturnCuts).
+    const ownCut = roundMoney(ownBefore - ownTotal());
+    if (returnId && ownCut > ownLog.reduce((sum, item) => sum + item.take, 0) + 0.005) store.run("UPDATE invoices SET payment_json = json_set(payment_json, '$.ownCut', json(?)) WHERE id = ?", JSON.stringify({ [pre.row.planId]: ownCut }), returnId);
     // Kapsayan kartın az önceki kesintisi de önce yazılır: kuyruk kartın iadeden önceki büyüklüğünü bu kayıttan okur.
     if (returnId && Object.keys(cuts).length) store.run("UPDATE invoices SET payment_json = json_set(payment_json, '$.coverCuts', json(?)) WHERE id = ?", JSON.stringify(cuts), returnId);
     if (plans()?.trimCovers) {
@@ -3665,11 +3708,49 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // 2.5.0 İzleyen tur 2 — İş 4 (S238 = A; tasarım §19.3, §20.4): iade iptali ve iade Düzenle'si TEK yardımcıdan — iadenin küçülttüğü kapsayan Mevcut Borç kartları (coverCutItems) ve asıl
   // faturanın KENDİ kartı (ownCutItems) kayıtlı taksitlere geri büyür. Çağrı iadenin eski etkileri geri alındıktan SONRA (kendi kartın hedefi faturanın iadesiz açığıdır — ownTarget).
   // ownWithoutRecord: kendi kartın kesim kaydı yoksa (eski iade) iptalde bugünkü gibi son taksite büyür; Düzenle'de büyütülmez (yeni iadenin farkı retarget → ownCard ile — bugünkü yol).
+  const cutPlansOf = json => {
+    const { ownCutItems, ownCut } = parseJson(json, {});
+    return new Set([...Object.keys(ownCutItems || {}), ...Object.keys(ownCut || {})]);
+  };
+  /**
+   * Asıl faturası arşivdeki, devirden önce yazılmış iadenin karttan daha düşülmemiş kısmı karttan düşer ve iadenin kesim kaydına eklenir. Kartta tutulan (işaretli) iadeye dokunulmaz.
+   * itemised: false — öbür iadenin aldığı yer: yalnız tutar yazılır (o iade iptal edilirse kart, devredilmemiş dosyadaki gibi son taksitten büyür).
+   */
+  function cutArchivedCard(user, planId, returnId, touched, note, { itemised = true } = {}) {
+    const row = store.get("SELECT payable_total AS amount, payment_json AS j FROM invoices WHERE id = ?", returnId);
+    if (!row || lockAwareOf(row.j)) return;
+    const payment = parseJson(row.j, {});
+    const items = Array.isArray(payment.ownCutItems?.[planId]) ? payment.ownCutItems[planId] : [];
+    const sumOf = list => list.reduce((sum, item) => sum + (Number(item?.take) || 0), 0);
+    const before = Number(payment.ownCut?.[planId]) || sumOf(items);
+    const log = [];
+    const cut = plans()?.shrinkPlan?.(user, planId, roundMoney((Number(row.amount) || 0) - refundOf(returnId) - before), note, { log }) || 0;
+    if (!(cut > 0.005)) return;
+    touched.plans.add(planId);
+    const merged = itemised ? [...items, ...log] : items;
+    const total = roundMoney(before + cut);
+    const next = { ...payment, ...(merged.length ? { ownCutItems: { ...payment.ownCutItems, [planId]: merged } } : {}), ...(total > sumOf(merged) + 0.005 ? { ownCut: { ...payment.ownCut, [planId]: total } } : {}) };
+    store.run("UPDATE invoices SET payment_json = ? WHERE id = ?", JSON.stringify(next), returnId);
+  }
   function undoReturnCuts(user, returnRow, touched, note, { ownWithoutRecord = true } = {}) {
     restoreCuts(user, { id: returnRow.id }, touched, note);
     const original = store.get("SELECT id, plan_id AS planId, payment_json AS paymentJson FROM invoices WHERE id = ?", returnRow.originalId);
+    const { ownCutItems: ownItems, ownCut } = parseJson(store.get("SELECT payment_json AS j FROM invoices WHERE id = ?", returnRow.id)?.j, {});
+    // 2.5.8 (ET-05; devirli = devirsiz — S-KD3-3 = a): devirden ÖNCE yazılmış iadenin asıl faturası arşivdedir, hedef ondan okunamaz; kart iadenin kendi kaydındaki taksitlere geri büyür.
+    if (!original) {
+      for (const planId of cutPlansOf(JSON.stringify({ ownCutItems: ownItems, ownCut }))) {
+        const items = Array.isArray(ownItems?.[planId]) ? ownItems[planId] : [];
+        const cut = roundMoney(Number(ownCut?.[planId]) || items.reduce((sum, item) => sum + (Number(item?.take) || 0), 0));
+        const total = Number(store.get("SELECT total FROM plans WHERE id = ? AND deleted_at IS NULL", planId)?.total);
+        if (!(cut > 0.005) || !Number.isFinite(total) || !plans()?.growForInvoice?.(user, planId, cut, roundMoney(total + cut), note, { items })) continue;
+        touched.plans.add(planId);
+        // Aynı faturanın, kart dolu olduğu için yazıldığı gün karta sığmamış öbür iadesi açılan yeri alır (devredilmemiş dosyada hedef faturanın bütün iadelerinden okunur).
+        const others = store.all(`SELECT r.src_id AS id FROM archive_refs r JOIN archive_refs mine ON mine.archive_id = r.archive_id AND mine.src_table = 'invoices' AND mine.field = 'original_id' AND mine.src_id = ?
+          JOIN invoices i ON i.id = r.src_id AND i.kind = 'sale_return' AND i.status = 'issued' WHERE r.src_table = 'invoices' AND r.field = 'original_id' AND r.src_id <> ? ORDER BY i.rowid`, returnRow.id, returnRow.id);
+        for (const { id } of others) cutArchivedCard(user, planId, id, touched, note, { itemised: false });
+      }
+    }
     if (!original?.planId) return;
-    const ownItems = parseJson(store.get("SELECT payment_json AS j FROM invoices WHERE id = ?", returnRow.id)?.j, {}).ownCutItems;
     const restore = ownItems && Array.isArray(ownItems[original.planId]) ? ownItems[original.planId] : null;
     if (restore || ownWithoutRecord) ownCard(user, original, touched, note, { restore });
   }
@@ -3837,7 +3918,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // (S-KTA2-1 = B dalı), iade faturanın yeni yıla taşınan KENDİ kartını kapatmıyordu. Ölçü retarget ile AYNI (kopya yok): yeni iade → yazım anındaki kilit (underLock, asıl faturanın
       // günü = arşivdeki fatura); Düzenle → ESKİ belgenin işareti (S-K4B4-1 = A; yoksa yazılmaz).
       if (doc.kind === "sale_return" && doc.original?.archived) {
-        const mark = edit ? lockMarkOf(edit.paymentJson) : underLock(bondLockNow(), String(doc.original.issueDate || ""), doc.date);
+        // 2.5.8 (ET-05): devirden önce Mevcut Borç kartını kesmiş iadenin Düzenle'si kartı geri büyüttü (undoReturnCuts) — yeni iade kartta, devirden sonra yazılan iade gibi durur (yeniden kesilmez).
+        const mark = edit && !(!sameReturn && hasCuts(edit.paymentJson, "coverCuts")) ? lockMarkOf(edit.paymentJson) : underLock(bondLockNow(), String(doc.original.issueDate || ""), doc.date);
         if (mark !== null) {
           const payment = parseJson(store.get("SELECT payment_json AS j FROM invoices WHERE id = ?", invoiceId)?.j, {});
           if (payment[LOCK_AWARE] !== mark) store.run("UPDATE invoices SET payment_json = ? WHERE id = ?", JSON.stringify({ ...payment, [LOCK_AWARE]: mark }), invoiceId);
@@ -3953,6 +4035,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       if (doc.kind === "sale_return" && !sameReturn) retarget(user, before, touched, `İade ${number}`, invoiceId, { lockMark: edit ? lockMarkOf(edit.paymentJson) : "yeni" });
       // 2.5.3 P1 (devirli = devirsiz — BM-UD4586-DVR-1 = A): arşivdeki faturaya yazılan işaretli iadenin kesim kaydı (retarget arşivdeki faturada çalışmaz — kartı yeni yıla taşınan kopyadır).
       if (doc.kind === "sale_return" && doc.original?.archived && !sameReturn) captureArchivedHeld(invoiceId);
+      // 2.5.8 (ET-05): devirden önce faturanın kendi kartını kesmiş iadenin Düzenle'si kartı yeni tutarıyla yeniden keser.
+      if (edit && !sameReturn && doc.kind === "sale_return" && doc.original?.archived && hasCuts(edit.paymentJson, "ownCutItems", "ownCut")) for (const planId of cutPlansOf(edit.paymentJson)) cutArchivedCard(user, planId, invoiceId, touched, `İade ${number}`);
       // 2.2.0 (plan §4.3/4): POS komisyon faturası taslağı kaydedilince o ayın KDV'li kesinti ve iade satırları bu faturaya bağlanır (aynı işlem).
       if (id && !edit) bankModule?.()?.pos?.invoiceIssued?.(user, invoiceId);
       // cardPrice (2.5.7): belge ürün kartının fiyat geçmişi tutulurken yazıldı (lib/stock-price.mjs).
@@ -6660,9 +6744,11 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     for (const row of data.invoices.slice(0, 5000)) {
       for (const line of linesOf(row.id)) lineRows.push({ "Fatura No": row.displayNo, Tarih: dayText(row.issueDate), Cari: row.accountName, Kod: line.code, Kalem: line.name, Miktar: String(line.qty).replace(".", ","), Birim: line.unit, "Birim Fiyat": price(line.unitPrice), "İskonto %": line.discountRate, Matrah: money(line.net), "KDV %": line.vatRate, KDV: money(line.vat), Tevkifat: money(line.withheld), Toplam: money(line.payable) });
     }
+    const summary = data.carried ? [["Açık (Listedeki Faturalar)", data.totals.open], ["Geçen Yıldan Devreden Açık", data.carried.open], ["Açık Bakiye", data.totals.open + data.carried.open]] : [];
     const buffer = buildXlsx([
       { name: "Faturalar", columns, rows },
       { name: "Kalemler", columns: ["Fatura No", "Tarih", "Cari", "Stok Kodu", "Kalem", "Miktar", "Birim", "Birim Fiyat", "İskonto %", "Matrah", "KDV %", "KDV", "Tevkifat", "Toplam"], rows: lineRows },
+      ...(summary.length ? [{ name: "Özet", columns: ["Özet", "Tutar (TL)"], rows: summary.map(([label, value]) => ({ Özet: label, "Tutar (TL)": money(value) })) }] : []),
     ], { now: clock(), title: "Faturalar" });
     audit(user, "invoice.exported", "xlsx", { count: rows.length });
     sendBuffer(res, buffer, { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", name: "Faturalar.xlsx", inline: false });
@@ -6678,7 +6764,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       headers: ["Tarih", "Fatura No", "Tür", "Cari", "Durum", "Matrah", "KDV", "Ödenecek", "Kalan"],
       types: ["", "", "", "", "", "money", "money", "money", "money"],
       rows: data.invoices.slice(0, 20_000).map(row => [dayText(row.issueDate), row.displayNo, row.kindLabel, row.accountName, row.payStateLabel || row.statusLabel, tl(row.tryNet), tl(row.tryVat), tl(row.tryPayable), tl(row.open)]),
-      summary: [["Satış", tl(data.totals.sale)], ["Alış", tl(data.totals.purchase)], ["KDV", tl(data.totals.vat)], ["Açık", tl(data.totals.open)]],
+      summary: [["Satış", tl(data.totals.sale)], ["Alış", tl(data.totals.purchase)], ["KDV", tl(data.totals.vat)], ["Açık", tl(data.totals.open)], ...(data.carried ? [["Geçen Yıldan Devreden Açık", tl(data.carried.open)]] : [])],
       ...reportHeader.pdf(),
       userName: user.display_name || user.username || "",
     });
