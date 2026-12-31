@@ -1,0 +1,141 @@
+// 2.5.8 (S-257-8 = A; 1-İ S-258-14 = A; 1-K S-258-10 = A) — iki kartı da kısmen bölünmüş müşteri: para, Alacak Yaz, alış, iade ve borç silme kartların Kalan'ına ve Gecikmiş Borç'a işler; bütün borç
+// kartlardaysa kartların Kalan toplamı bakiyedir. Devredilmemiş dosya ile devredilmiş ikizi; beklenen sayılar ELLE.
+// DERS 59: yalnız gösterimi düzelten kod Mayıs Gecikmiş'inde, yalnız kapsam ölçüsünü düzelten kod iki faturalı hücrede, payları eşit sayan 200 / 450'de, iadeyi öbür karta da düşen "stoktan iade" hücrelerinde,
+// dökümü yanlış borçtan okuyan "bütünüyle iade" hücresinde, karttan alınan parayı öbür karta yazan "B kartından" hücrelerinde düşer.
+import assert from "node:assert/strict";
+import { before, describe, it } from "node:test";
+import { settleLedger } from "../server/lib/invoice-settle.mjs";
+import { DEVIR_GUNU, MAYIS, OCAK, SUBAT, alis, elle, g, iade, kartiKapat, karttan, kos, parcaliFatura, supheli, tahsilat } from "./fixtures/ikiz-255-ortak.mjs";
+
+const iptal = (gun, sira) => elle(gun, (p, o) => p.iptal(o.f[sira].id));
+const elleKart = (gun, toplam, taksitler, ek = {}) => elle(gun, async (p, o) => {
+  const id = (await p.ok("kart", p.api.post(p.w("plans"), { name: "Elle", registeredOn: g(gun), total: String(toplam), accountId: o.C, mode: "manual", coversBalance: true, ...ek }))).id;
+  o.k.push(id);
+  for (const [vade, tutar] of taksitler) await p.ok("taksit", p.api.post(p.w(`plans/${id}/items`), { dueDate: g(vade), amount: String(tutar) }));
+});
+const borc = (gun, tutar, vade) => elle(gun, async (p, o) => { (o.b ||= []).push({ id: (await p.kayit(o.C, "debt", tutar, g(gun), { dueDate: g(vade) })).entryId }); });
+const borcSil = (gun, sira) => elle(gun, (p, o) => p.ok("borç sil", p.api.del(p.w(`accounts/${o.C}/entries/${o.b[sira].id}`))));
+const stokGovde = (p, o, gun, tutar) => ({ kind: "in", reason: "return", qty: String(tutar / 20), unitPrice: "20", pay: "account", accountId: o.C, date: g(gun) });
+const stokIade = (gun, tutar) => elle(gun, async (p, o) => {
+  p.urun ||= (await p.ok("ürün", p.api.post(p.w("stock"), { name: "Defter", unit: "Adet", unitPrice: "20", openingQty: "1000", openingCash: false, openingDate: "2026-09-01" }))).id;
+  o.m = (await p.ok("stoktan iade", p.api.post(p.w(`stock/${p.urun}/moves`), stokGovde(p, o, gun, tutar)))).moveId;
+});
+const stokSil = gun => elle(gun, (p, o) => p.ok("iade sil", p.api.del(p.w(`stock/${p.urun}/moves/${o.m}?cashForce=1&force=1`))));
+const stokDuzelt = (gun, tutar) => elle(gun, (p, o) => p.ok("iade düzelt", p.api.put(p.w(`stock/${p.urun}/moves/${o.m}`), { ...stokGovde(p, o, gun, tutar), force: true, cashForce: true })));
+const stokGeri = gun => elle(gun, async (p, o) => {
+  const cop = url => p.w("x").replace("/api/workspace/x", `/api/admin/trash${url}`);
+  const satir = (await p.ok("Silinenler", p.api.get(cop("")))).find(row => row.ref === o.m || row.id.endsWith(`:${o.m}`));
+  await p.ok("geri yükle", p.api.post(cop("/restore"), { id: satir.id, force: true, cashForce: true }));
+});
+const tahsilatSil = gun => elle(gun, async (p, o) => {
+  const satir = (await p.ok("cari", p.api.get(p.w(`accounts/${o.C}`)))).ledger.find(row => row.kind === "in");
+  await p.ok("tahsilat sil", p.api.del(p.w(`accounts/${o.C}/entries/${satir.id}?cashForce=1`)));
+});
+const karttanAvans = (gun, sira, tutar) => elle(gun, (p, o) => p.ok("karttan, fazlası avans", p.api.post(p.w(`plans/${o.k[sira]}/entries`), { kind: "in", amount: String(tutar), method: "cash", date: g(gun), overpay: true, similarOk: true, cashForce: true })));
+const iadeIptal = gun => elle(gun, (p, o) => p.iptal(o.i[0].id ?? o.i[0]));
+
+const ayir = (a, b, yaz = borc) => [yaz("01.11", 600, "01.05"), elleKart("02.11", 600, a), yaz("03.11", 600, "01.06"), elleKart("04.11", 600, b)];
+const AB = son => [...ayir([["01.12", 300]], [["01.01", 300]]), ...son];
+const ABf = son => [...ayir([["01.12", 300]], [["01.01", 300]], parcaliFatura), ...son];
+const TAM = [[["01.12", 300], ["01.02", 300]], [["01.01", 300], ["01.03", 300]]];
+const BIR = (...son) => [borc("01.11", 900, "28.03"), elleKart("02.11", 900, [["01.12", 300]]), ...son];
+const alacakYaz = (gun, tutar) => elle(gun, (p, o) => p.kayit(o.C, "credit", tutar, g(gun)));
+// Beklenen: [20.01 Gecikmiş, 20.02 Gecikmiş, bakiye, ...kart [Toplam, Tahsil Edilen, Kalan, [taksitlerin kalanı]]] — ELLE.
+const H = {
+  "iki kart kısmen, 700": { mayis: 200, adim: AB([tahsilat("10.11", 700)]), bekle: [0, 0, 500, [600, 400, 200, [0]], [600, 300, 300, [0]]] },
+  "iki kart kısmen, 1.000": { mayis: 0, adim: AB([tahsilat("10.11", 1000)]), bekle: [0, 0, 200, [600, 600, 0, [0]], [600, 400, 200, [0]]] },
+  "iki kart kısmen, 1.200 (tamamı)": { mayis: 0, adim: AB([tahsilat("10.11", 1200)]), bekle: [0, 0, 0, [600, 600, 0, [0]], [600, 600, 0, [0]]] },
+  "iki kart kısmen, 300 + 400": { mayis: 200, adim: AB([tahsilat("10.11", 300), tahsilat("11.11", 400)]), bekle: [0, 0, 500, [600, 400, 200, [0]], [600, 300, 300, [0]]] },
+  "iki kart kısmen, Alacak Yaz 700": { mayis: 200, adim: AB([alacakYaz("10.11", 700)]), bekle: [0, 0, 500, [600, 0, 200, [0]], [600, 0, 300, [0]]] },
+  "iki fatura, iki kart kısmen, 700": { mayis: 200, adim: ABf([tahsilat("10.11", 700)]), bekle: [0, 0, 500, [600, 400, 200, [0]], [600, 300, 300, [0]]] },
+  "iki kart kısmen, 700, stoktan iade 200": { mayis: 200, adim: AB([tahsilat("10.11", 700), stokIade("11.11", 200)]), bekle: [0, 0, 300, [600, 400, 200, [0]], [400, 300, 100, [0]]] },
+  "iki kart kısmen, 400, ikinci borç silinir": { mayis: 200, adim: AB([tahsilat("10.11", 400), borcSil("11.11", 1)]), bekle: [0, 0, 200, [600, 400, 200, [0]], [null, null, 0, null]] },
+  "iki kart kısmen, Ocak'ta 700": { mayis: 200, adim: AB([tahsilat("10.01", 700)]), bekle: [0, 0, 500, [600, 400, 200, [0]], [600, 300, 300, [0]]] },
+  "iki kart kısmen, vadesiz borçlar, 700": { mayis: 500, adim: [...ayir([["01.12", 300]], [["01.01", 300]], (gun, tutar) => elle(gun, (p, o) => p.kayit(o.C, "debt", tutar, g(gun)))), tahsilat("10.11", 700)], bekle: [500, 500, 500, [600, 400, 200, [200]], [600, 300, 300, [300]]] },
+  "iki kart kısmen, 1.500 (fazla)": { mayis: 0, adim: AB([tahsilat("10.11", 1500)]), bekle: [0, 0, -300, [600, 600, 0, [0]], [600, 600, 0, [0]]] },
+  "önce 200 avans, kartlar 400 ve 600 kısmen, 500": { mayis: 200, adim: [tahsilat("30.10", 200), borc("01.11", 600, "01.05"), elleKart("02.11", 400, [["01.12", 300]]), borc("03.11", 600, "01.06"), elleKart("04.11", 600, [["01.01", 300]]), tahsilat("10.11", 500)], bekle: [100, 100, 500, [400, 300, 100, [0]], [600, 200, 400, [100]]] },
+  "iki kart kısmen, alış 300, 700": { mayis: 0, adim: AB([alis("10.11", 300), tahsilat("11.11", 700)]), bekle: [0, 0, 200, [600, 300, 0, [0]], [600, 400, 200, [0]]] },
+  "iki kart kısmen, 700 yazılıp silinir": { mayis: 900, adim: AB([tahsilat("10.11", 700), tahsilatSil("11.11")]), bekle: [600, 600, 1200, [600, 0, 600, [300]], [600, 0, 600, [300]]] },
+  "iki kart kısmen, 700, 100'ü şüpheli": { mayis: null, adim: AB([tahsilat("10.11", 700), supheli("11.11", 100)]), bekle: [0, 0, 500, [600, 400, 200, [0]], [600, 300, 300, [0]]] },
+  "iki kart kısmen, 700, ikincisi Borçta Kalsın": { mayis: 200, adim: AB([tahsilat("10.11", 700), kartiKapat("11.11", 1)]), bekle: [0, 0, 500, [600, 400, 200, [0]], [600, 300, 300, [0]]] },
+  "iki kart kısmen, 700, birincisi Borçta Kalsın": { mayis: 200, adim: AB([tahsilat("10.11", 700), kartiKapat("11.11", 0)]), bekle: [0, 0, 500, [600, 400, 200, [0]], [600, 300, 300, [0]]] },
+  "iki fatura, 700, ikincisi iptal": { mayis: 0, adim: ABf([tahsilat("10.11", 700), iptal("11.11", 1)]), bekle: [0, 0, -100, [600, 600, 0, [0]], [null, null, 0, null]] },
+  "üç kart kısmen, 1.000": { mayis: 100, adim: AB([borc("05.11", 400, "01.07"), elleKart("06.11", 400, [["01.02", 200]]), tahsilat("10.11", 1000)]), bekle: [0, 0, 600, [600, 500, 100, [0]], [600, 300, 300, [0]], [400, 200, 200, [0]]] },
+  "paylar farklı (200 / 450), 800": { mayis: 250, adim: [...ayir([["01.12", 200]], [["01.01", 450]]), tahsilat("10.11", 800)], bekle: [0, 0, 400, [600, 350, 250, [0]], [600, 450, 150, [0]]] },
+  // Birinci kartın bölünmemiş 300'ü, 300'lük ikinci kartla aynı tutardadır: ikinci kart onu değil kendi borcunu taşır (kuyruk; faturalı olanda kapama defteri).
+  "ikinci kart birincinin bölünmemiş kısmı kadar (300), 500": { mayis: 400, adim: [borc("01.11", 600, "01.05"), elleKart("02.11", 600, [["01.12", 300]]), borc("03.11", 500, "01.06"), elleKart("04.11", 300, [["01.01", 300]]), tahsilat("10.11", 500)], bekle: [100, 100, 600, [600, 300, 300, [0]], [300, 200, 100, [100]]] },
+  "aynısı, ikinci borç fatura; 400 iade": { mayis: null, adim: [borc("01.11", 600, "01.05"), elleKart("02.11", 600, [["01.12", 300]]), parcaliFatura("03.11", 500, "01.06"), elleKart("04.11", 300, [["01.01", 300]]), iade("10.11", 0, 400)], bekle: [400, 400, 700, [600, 0, 600, [300]], [100, 0, 100, [100]]] },
+  "Borç Yaz ve fatura, iki kart kısmen, faturadan 200 iade": { mayis: null, adim: [borc("01.11", 600, "01.05"), elleKart("02.11", 600, [["01.12", 300]]), parcaliFatura("03.11", 600, "01.06"), elleKart("04.11", 600, [["01.01", 300]]), iade("10.11", 0, 200)], bekle: [null, null, 1000, [600, 0, 600, [300]], [400, 0, 400, null]] },
+  "birinci fatura bütünüyle iade, ikinci kart kısmen, 200": { mayis: 0, adim: [parcaliFatura("01.11", 550, "01.05"), elleKart("02.11", 550, [["20.12", 550]]), borc("03.11", 330, "01.06"), elleKart("04.11", 330, [["01.12", 90]]), iade("10.11", 0, 550), tahsilat("20.11", 200)], bekle: [0, 0, 130, [0, 0, 0, null], [330, 200, 130, [0]]] },
+  // 1-İ: stoktan iade ikinci kartı bitirir; artan 200 birinci karttan bir kez düşer (sondan küçülür: 300 + 100).
+  "iki kart TAM, stoktan iade 800": { mayis: 400, adim: [...ayir(...TAM), stokIade("10.11", 800)], bekle: [300, 400, 400, [400, 0, 400, [300, 100]], [0, 0, 0, null]] },
+  "ikinci kart hiç bölünmemiş, stoktan iade 100": { mayis: 600, adim: [...ayir([["01.12", 300]], []), stokIade("10.11", 100)], bekle: [300, 300, 1100, [600, 0, 600, [300]], [500, 0, 500, []]] },
+  // 1-K: karttan alınan, taksitleri aşan para o kartta kalır.
+  "ikinci kartından 500": { mayis: 600, adim: AB([karttan("10.11", 1, 500)]), bekle: [300, 300, 700, [600, 0, 600, [300]], [600, 500, 100, [0]]] },
+  "ikinci kartından, açıldığı gün 500": { mayis: 600, adim: AB([karttan("04.11", 1, 500)]), bekle: [300, 300, 700, [600, 0, 600, [300]], [600, 500, 100, [0]]] },
+  "iki fatura, ikinci kartından 500": { mayis: 600, adim: ABf([karttan("10.11", 1, 500)]), bekle: [300, 300, 700, [600, 0, 600, [300]], [600, 500, 100, [0]]] },
+  "birinci kart TAM, ikinci kartından 500": { mayis: 600, adim: [...ayir(TAM[0], [["01.01", 300]]), karttan("10.11", 1, 500)], bekle: [300, 600, 700, [600, 0, 600, [300, 300]], [600, 500, 100, [0]]] },
+  "kartsız borç 500, karttan 500": { mayis: 500, adim: [borc("01.11", 500, "01.12"), borc("03.11", 600, "01.06"), elleKart("04.11", 600, [["01.01", 300]]), karttan("10.11", 0, 500)], bekle: [500, 500, 600, [600, 500, 100, [0]]] },
+  "ikinci kartından 500, sonra kart seçmeden 400": { mayis: 200, adim: AB([karttan("10.11", 1, 500), tahsilat("11.11", 400)]), bekle: [0, 0, 300, [600, 400, 200, [0]], [600, 500, 100, [0]]] },
+  "ikinci kartından 500, stoktan iade 100": { mayis: 600, adim: AB([karttan("10.11", 1, 500), stokIade("11.11", 100)]), bekle: [300, 300, 600, [600, 0, 600, [300]], [500, 500, 0, [0]]] },
+  "ikinci kartından 500, 300'ü şüpheli": { mayis: null, adim: AB([karttan("10.11", 1, 500), supheli("11.11", 300)]), bekle: [null, null, 700, [600, 0, 600, [300]], [600, 500, 100, [0]]] },
+  "ikinci kartından 600 (tamamı)": { mayis: 600, adim: AB([karttan("10.11", 1, 600)]), bekle: [300, 300, 600, [600, 0, 600, [300]], [600, 600, 0, [0]]] },
+  "tek borç 1.200, iki kart kısmen, ikinci kartından 800 (Fazlasını Avans Yaz)": { mayis: 400, adim: [borc("01.11", 1200, "01.05"), elleKart("02.11", 600, [["01.12", 300]]), elleKart("04.11", 600, [["01.01", 300]]), karttanAvans("10.11", 1, 800)], bekle: [100, 100, 400, [600, 200, 400, [100]], [600, 800, 0, [0]]] },
+  "ikinci kartından Ocak'ta 500": { mayis: 600, adim: AB([karttan("10.01", 1, 500)]), bekle: [300, 300, 700, [600, 0, 600, [300]], [600, 500, 100, [0]]] },
+  // İş 2 (2.5.7'de düzelmiş): iade silinir, düzeltilir, iptal edilir — bölünmemiş kısımdan kesilen pay taksit yazılmaz.
+  "M1 stoktan iade 700, silinir": { mayis: 900, adim: BIR(stokIade("10.11", 700), stokSil("11.11")), bekle: [300, 300, 900, [900, 0, 900, [300]]] },
+  "M2 taksitsiz kart 480, stoktan iade 200, silinir": { mayis: 480, adim: [borc("01.11", 480, "28.03"), elleKart("02.11", 480, []), stokIade("10.11", 200), stokSil("11.11")], bekle: [0, 0, 480, [480, 0, 480, []]] },
+  "M3 stoktan iade 700, 100'e düzeltilir": { mayis: 800, adim: BIR(stokIade("10.11", 700), stokDuzelt("11.11", 100)), bekle: [null, null, 800, [800, 0, 800, null]] },
+  "M4 iade faturası 700, iptal": { mayis: 900, adim: [parcaliFatura("01.11", 900, "28.03"), elleKart("02.11", 900, [["01.12", 300]]), iade("10.11", 0, 700), iadeIptal("11.11")], bekle: [300, 300, 900, [900, 0, 900, [300]]] },
+  "M5 stoktan iade 700, araya 100 tahsilat, silinir": { mayis: 800, adim: BIR(stokIade("10.11", 700), tahsilat("11.11", 100), stokSil("12.11")), bekle: [200, 200, 800, [900, 100, 800, [200]]] },
+  "M6 iki kart kısmen, stoktan iade 700, silinir": { mayis: 900, adim: AB([stokIade("10.11", 700), stokSil("11.11")]), bekle: [600, 600, 1200, [600, 0, 600, [300]], [600, 0, 600, [300]]] },
+  "M7 stoktan iade 700, silinir, geri yüklenir, silinir": { mayis: 900, adim: BIR(stokIade("10.11", 700), stokSil("11.11"), stokGeri("12.11"), stokSil("13.11")), bekle: [300, 300, 900, [900, 0, 900, [300]]] },
+};
+
+describe("2.5.8 — iki kartı da kısmen bölünmüş müşteri (devirli = devirsiz)", { timeout: 300_000 }, () => {
+  const r = {};
+  before(async () => {
+    const sonra = async ({ p, O }) => {
+      const out = {};
+      for (const [ad, o] of Object.entries(O)) out[ad] = await Promise.all(o.k.map(async id => {
+        const { totals: t, items } = await p.ok("kart", p.api.get(p.w(`plans/${id}`)));
+        return [Number(t.total), Number(t.paid), Number(t.remaining), items.map(item => Number(item.remaining))];
+      }));
+      return out;
+    };
+    for (const devirli of [false, true]) r[devirli] = await kos({ devirli, hucreler: H, okumalar: [OCAK, SUBAT, MAYIS], raporlu: false, sonra });
+  });
+  for (const devirli of [false, true]) for (const [ad, { mayis, bekle: [ocak, subat, bakiye, ...kartlar] }] of Object.entries(H)) it(`${ad} — ${devirli ? `${DEVIR_GUNU} günü devredilmiş` : "devredilmemiş"}`, () => {
+    const { [OCAK]: o, [SUBAT]: s, [MAYIS]: m } = r[devirli];
+    const olculen = (deger, beklenen) => (beklenen === null ? null : deger / 100);
+    assert.deepEqual([olculen(o[ad].gecikmis, ocak), olculen(s[ad].gecikmis, subat), olculen(m[ad].gecikmis, mayis), m[ad].bakiye / 100], [ocak, subat, mayis, bakiye], "20.01, 20.02, 12.05 Gecikmiş Borç, bakiye");
+    // null = o alan bu satırda denetlenmez (iptal edilmiş kartın Toplam'ı gibi)
+    assert.deepEqual(r[devirli].ek[ad].map((kart, i) => kart.map((deger, j) => (kartlar[i][j] === null ? null : deger))), kartlar);
+  });
+});
+
+// Kapama defteri (iade, iptal ve Düzenle'nin okuduğu kart payları) borcu kuyrukla aynı karta bağlar: kart önce kendi borcunu taşır, başka kartın bölünmemiş kısmını değil. Satırlar ve beklenenler ELLE.
+describe("2.5.8 — kapama defterinde kısmen bölünmüş kartların payları", () => {
+  const paylar = (...satirlar) => {
+    let n = 0;
+    const [lines, invoices, dueDates] = [[], [], new Map()];
+    for (const [tur, id, tutar, ek, satis = ""] of satirlar) {
+      const ortak = { id, date: `2026-11-0${(n += 1)}`, at: `2026-11-0${n}T09:00:00.000Z`, debit: tutar, credit: 0 };
+      if (tur === "kart") lines.push({ ...ortak, origin: "plan", planId: id, kind: "plan", covers: true, coverTotal: ek, coverGross: tutar, coverSale: satis, debit: 0 });
+      else if (tur === "stoktan satış") lines.push({ ...ortak, origin: "stock", sourceId: id, kind: "debt" });
+      else if (tur === "fatura") {
+        invoices.push({ id, kind: "sale", status: "issued", payable: tutar, dueDate: ek });
+        lines.push({ ...ortak, origin: "invoice", sourceId: id, kind: "sale" });
+      } else {
+        dueDates.set(id, ek);
+        lines.push({ ...ortak, origin: "account", kind: "debt" });
+      }
+    }
+    const { invoices: faturalar, entries } = settleLedger({ lines, invoices, links: new Map(), dueDates, today: "2026-11-20" });
+    return Object.fromEntries([...invoices.map(({ id }) => [id, faturalar.get(id).coveredBy]), ...[...dueDates.keys()].map(id => [id, entries.get(id).covered])]);
+  };
+  it("iki fatura, iki kart kısmen: her kart kendi faturasında", () => assert.deepEqual(paylar(["fatura", "A", 600, "2027-05-01"], ["kart", "KA", 600, 300], ["fatura", "B", 600, "2027-06-01"], ["kart", "KB", 600, 300]), { A: { KA: 300 }, B: { KB: 300 } }));
+  it("birinci kartın bölünmemiş 300'ü ikinci kartın tutarıyla aynı: ikinci kart faturayı taşır", () => assert.deepEqual(paylar(["borç", "A", 600, "2027-05-01"], ["kart", "KA", 600, 300], ["fatura", "B", 500, "2027-06-01"], ["kart", "KB", 300, 300]), { B: { KB: 300 }, A: 300 }));
+  it("kartsız borç kartın bölünmüş kısmıyla aynı tutarda: ölçü kartın tutarıdır (S110 = A)", () => assert.deepEqual(paylar(["borç", "C", 300, "2027-04-01"], ["borç", "D", 600, "2027-06-01"], ["kart", "KD", 600, 300]), { C: 0, D: 300 }));
+  it("satıştan büyütülmüş kart: bölünmemiş 300'ün satışa sığmayan 200'ü A'da durur, ikinci kart A'yı almaz", () => assert.deepEqual(paylar(["stoktan satış", "S", 400], ["borç", "A", 200, "2027-05-01"], ["borç", "C", 100, "2027-08-01"], ["kart", "KS", 600, 300, "S"], ["fatura", "B", 500, "2027-06-01"], ["kart", "KB", 300, 300]), { B: { KB: 200 }, A: 0, C: 100 }));
+});
