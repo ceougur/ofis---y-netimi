@@ -1,6 +1,6 @@
 # devir-fatura — ET-05, ET-06, ET-02 (S-258-13 = A)
 
-SÜREN KOŞU: kâhin adımları (kahin-cari, kahin-defter), yeni testlerin eski koddaki son sayımı.
+SÜREN KOŞU: yok.
 
 ## 1. Sonuç
 Üçü de yazıldı; göç yok, Devri Yenile hiçbirinde gerekmez (v2.5.5, 2.5.6, 2.5.7 koduyla devredilmiş dosya güncellemeyle hemen düzelir). Taban `d9b022c66`, dal `claude/ajan-258-devir-fatura`.
@@ -27,6 +27,8 @@ Yok.
 
 ## 5. Kanıt
 - Yeni kodda (UTC): d1b 45/45, kilitli-iade 55/55, devir-toplamlar 11/11.
+- Eski kodda (yalnız bu işin bölümleri): d1b 23'te 19 kırmızı, kilitli-iade 52'de 39, devir-toplamlar 6'da 3 (3 eski sürüm testi o kopyada etiket olmadığı için atlandı). Neden iletide okundu: devirli sayı elle beklenenden ayrı. Yeşil kalanlar eski kodda da doğru olan hücreler.
+- Kâhin: kahin-defter 187 denetim, 0 fark. kahin-cari çıkış 1: 43.038/43.055; 17 farkın hepsi d62 senaryosunun A12, A15, A16 carilerinde (Değersiz reddi, 37.355 ↔ 42.355 kuruş) — görevde yazılı bilinen kırmızı; bu iş o yola dokunmuyor.
 - Mutasyon: ET-05 9/10, ET-06 9/9, ET-02 11/12. Yaşayan ikisi eşdeğer: değişmeyen iadede kesilecek tutar zaten 0 (05-8); kartta net tahsilat eksiye düşürülemiyor, program reddediyor (02-10).
 - Rastgele ikiz: 10 tohum × 20 cari, iptal, düzeltme, stoktan ve faturadan iade, silme, geri yükleme, karttan, avanslı ve çekle tahsilat. Kart / cari: 3.652 okuma, eskide 581 ayrı, yenide 22 (düzelen 559, BOZULAN 0). Faturalar'ın açığı: 1.200 okuma, eskide 413 ayrı, yenide 6 (düzelen 407, BOZULAN 0). Kalan 28'in hepsi Mevcut Borç kartlı iki cariden (3-16, 9-19), 6. bölümde.
 - ET-02 süzgeç matrisi: sekme × ödeme durumu, cari, tarih, arama, belge türü; Ocak, Mart + Devri Yenile, ikinci devir: devirli = ikiz.
