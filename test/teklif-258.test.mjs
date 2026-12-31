@@ -8,6 +8,7 @@
 // "Kısmen Faturalandı". Süreyi "≥" ile karşılaştıran: son günde Bekliyor, ertesi gün Süresi Doldu ayrı sınanır.
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
+import { createOrderRemaining } from "../server/lib/order-remaining.mjs";
 import { T, W, bekle, hata, kur, ozet } from "./fixtures/teklif-258.mjs";
 
 let k;
@@ -226,6 +227,96 @@ describe("teklifsiz sipariş ve kalan", () => {
     assert.deepEqual([yeni.kind, yeni.source, yeni.lines[0].sourceLineId, yeni.lines[0].remaining, yeni.totals.payable], ["order", null, "", 10, 18000]);
     assert.equal(k.store.get("SELECT COUNT(*) AS n FROM trade_docs").n, once + 1);
   });
+});
+
+describe("kalan: fatura tarafının okuyacağı işlev ve rastgele diziler", () => {
+  it("düzenlenen faturanın kendi miktarı sayılmaz; aynı kalemi iki satırda taşıyan fatura toplanır; iade kalanı açmaz; olmayan satır haritada yok", async () => {
+    const cari = await k.cari("İşlev Ltd");
+    const s = await k.siparis(cari.id);
+    const line = s.lines[0].id;
+    const bir = await k.fatura(cari.id, line, 4);
+    await k.fatura(cari.id, line, 0.5, { lines: [{ name: "Kapı", qty: 0.125, unitPrice: 1, vatRate: 20 }, { name: "Kapı", qty: 0.375, unitPrice: 1, vatRate: 20 }] });
+    bekle(await k.admin.post(`${W}/invoices`, { kind: "sale_return", profile: "KAGIT", accountId: cari.id, issueDate: "2027-01-10", status: "issued", originalId: bir.id, lines: [{ name: "Kapı", qty: 1, unit: "Adet", unitPrice: 1500, vatRate: 20 }] }));
+    const { orderRemaining } = createOrderRemaining({ store: k.store });
+    const al = (...args) => orderRemaining([line, "yok"], ...args).lines;
+    assert.deepEqual([...al().values()], [{ orderId: s.id, qty: 10, invoiced: 4.5, draft: 0, remaining: 5.5, over: 0 }]);
+    assert.equal(al({ exceptInvoiceId: bir.id }).get(line).remaining, 9.5);
+    assert.equal(al().has("yok"), false);
+    bekle(await k.admin.del(`${T}/${(await k.siparis(cari.id)).id}`));
+  });
+  for (const tohum of [258, 2027])
+    it(`rastgele dizi, tohum ${tohum}: 160 işlemde kalan, durum ve Siparişte bağımsız sayımla aynı; Mutabakat Testi geçer`, async () => {
+      const own = await kur();
+      let x = tohum;
+      const rast = n => (x = (x * 48271) % 2147483647) % n;
+      try {
+        const cari = await own.cari("Dizi Ltd");
+        const urun = await own.urun("Dizi Ürünü");
+        // Bağımsız sayım: sipariş → miktar, kapalı mı, faturaları. Beklenen her adımda baştan toplanır (birler ondalıksız).
+        const model = [];
+        let red = 0;
+        for (let i = 0; i < 160; i += 1) {
+          const m = model.length ? model[rast(model.length)] : null;
+          const kesin = own2 => own2.f.filter(row => row.d === "issued").reduce((sum, row) => sum + row.q, 0);
+          const is = m ? rast(8) : 0;
+          const url = m && `${T}/${m.id}`;
+          let beklenen = true;
+          let yanit = null;
+          if (is === 0) {
+            const q = 1 + rast(20);
+            const s = await own.siparis(cari.id, { lines: [{ itemId: urun.id, name: "Kapı", qty: q, unitPrice: 10, vatRate: 20 }] });
+            model.push({ id: s.id, line: s.lines[0].id, q, kapali: false, f: [] });
+          } else if (is <= 2) {
+            const q = 1 + rast(9);
+            const issue = is === 1;
+            const made = await own.fatura(cari.id, m.line, q, { issue });
+            m.f.push({ id: made.id, q, d: issue ? "issued" : "draft" });
+          } else if (is === 3) {
+            const f = m.f.find(row => row.d === "issued");
+            if (f) {
+              bekle(await own.admin.post(`${W}/invoices/${f.id}/cancel`, {}));
+              f.d = "cancelled";
+            }
+          } else if (is === 4) {
+            const f = m.f.find(row => row.d === "draft");
+            if (f) {
+              bekle(await own.admin.del(`${W}/invoices/${f.id}`));
+              m.f.splice(m.f.indexOf(f), 1);
+            }
+          } else if (is === 5) {
+            beklenen = !m.kapali && kesin(m) < m.q;
+            yanit = await own.admin.post(`${url}/close`, {});
+            if (beklenen) m.kapali = true;
+          } else if (is === 6) {
+            beklenen = m.kapali;
+            yanit = await own.admin.post(`${url}/open`, {});
+            if (beklenen) m.kapali = false;
+          } else {
+            const q = 1 + rast(20);
+            beklenen = !m.kapali && q >= kesin(m);
+            yanit = await own.admin.put(url, { lines: [{ id: m.line, itemId: urun.id, name: "Kapı", qty: q, unitPrice: 10, vatRate: 20 }] });
+            if (beklenen) m.q = q;
+          }
+          if (yanit) assert.equal(yanit.status, beklenen ? 200 : 409, `adım ${i}, iş ${is}: ${JSON.stringify(yanit.data).slice(0, 300)}`);
+          if (yanit && !beklenen) red += 1;
+          if (i % 8 && i !== 159) continue;
+          let sipariste = 0;
+          for (const o of model) {
+            const n = kesin(o);
+            const kalan = Math.max(0, o.q - n);
+            const durum = o.kapali ? (n ? "closed" : "cancelled") : n >= o.q ? "done" : n ? "partial" : "open";
+            if (!o.kapali) sipariste += kalan;
+            const doc = bekle(await own.admin.get(`${T}/${o.id}`));
+            assert.deepEqual([doc.lines[0].id, doc.lines[0].qty, doc.lines[0].invoiced, doc.lines[0].remaining, doc.lines[0].over, doc.state], [o.line, o.q, n, kalan, Math.max(0, n - o.q), durum], `adım ${i}`);
+          }
+          assert.equal(bekle(await own.admin.get(`${W}/stock`)).items[0].ordered, sipariste || undefined, `adım ${i}`);
+        }
+        assert.ok(red >= 3 && model.length >= 5, `dizi ret de üretmeli: ${red} ret, ${model.length} sipariş`);
+        assert.equal(bekle(await own.admin.get(`${W}/ledger/integrity`)).ok, true);
+      } finally {
+        await own.server.close();
+      }
+    });
 });
 
 describe("liste", () => {

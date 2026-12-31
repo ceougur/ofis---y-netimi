@@ -288,7 +288,7 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
     const columns = Object.entries({ status, ...extra });
     store.run(`UPDATE trade_docs SET ${columns.map(([column]) => `${column} = ?`).join(", ")}, updated_by = ?, updated_at = ? WHERE id = ?`, ...columns.map(([, value]) => value), user.id, stampAfter(row.updatedAt), row.id);
   };
-  const trace = doc => ({ number: doc.number, name: doc.party?.name ?? parseJson(doc.partyJson, {}).name ?? "", payable: doc.totals?.payable ?? doc.payableTotal, currency: doc.currency, issueDate: doc.issueDate });
+  const docInfo = doc => ({ number: doc.number, name: doc.party?.name ?? parseJson(doc.partyJson, {}).name ?? "", payable: doc.totals?.payable ?? doc.payableTotal, currency: doc.currency, issueDate: doc.issueDate });
 
   /** Faturalanmış (ya da taslakta duran) siparişin düzenlenmesinin sınırları (kural 15). */
   function assertOrderEdit(row, doc) {
@@ -385,8 +385,8 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
     const doc = { kind: "order", ...head, accountId: account.id, party: partyFromAccount(accountRow, party, party.contact || ""), lines: computed, totals: totalsOf(computed, head.pricesIncludeVat) };
     const order = insertDoc(user, doc, { sourceId: row.id });
     setStatus(user, row, "accepted");
-    audit(user, "offer.accepted", row.id, { ...trace(row), orderId: order.id, orderNumber: order.number, accountId: account.id, accountCreated: account.created });
-    audit(user, "order.created", order.id, { ...trace({ ...doc, number: order.number }), from: row.number });
+    audit(user, "offer.accepted", row.id, { ...docInfo(row), orderId: order.id, orderNumber: order.number, accountId: account.id, accountCreated: account.created });
+    audit(user, "order.created", order.id, { ...docInfo({ ...doc, number: order.number }), from: row.number });
     return { offerId: row.id, orderId: order.id, account: { id: account.id, name: accountRow.name, created: account.created }, notices };
   }
 
@@ -604,7 +604,7 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
       const doc = docInput(body, body.kind);
       const written = insertDoc(user, doc);
       requests.remember(request.key, request.hash, written.id);
-      audit(user, body.kind === "order" ? "order.created" : "offer.created", written.id, trace({ ...doc, number: written.number }));
+      audit(user, body.kind === "order" ? "order.created" : "offer.created", written.id, docInfo({ ...doc, number: written.number }));
       return written.id;
     });
     changed(user, id);
@@ -636,7 +636,7 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
       if (!differs(row, doc)) return false;
       staleAt(body, row);
       updateDoc(user, row, doc);
-      audit(user, row.kind === "order" ? "order.updated" : "offer.updated", row.id, { ...trace({ ...doc, number: row.number }), previousPayable: row.payableTotal });
+      audit(user, row.kind === "order" ? "order.updated" : "offer.updated", row.id, { ...docInfo({ ...doc, number: row.number }), previousPayable: row.payableTotal });
       return true;
     });
     if (wrote) changed(user, params.id);
@@ -660,7 +660,7 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
         offer = row.sourceId ? store.get("SELECT id, number FROM trade_docs WHERE id = ? AND deleted_at IS NULL", row.sourceId) || null : null;
       }
       store.run("UPDATE trade_docs SET deleted_by = ?, deleted_at = ? WHERE id = ?", user.id, now(), row.id);
-      audit(user, row.kind === "order" ? "order.deleted" : "offer.deleted", row.id, trace(row));
+      audit(user, row.kind === "order" ? "order.deleted" : "offer.deleted", row.id, docInfo(row));
       return { id: row.id, deleted: true, offer };
     });
     changed(user, done.id);
@@ -702,13 +702,13 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
     assertOfferOpen(row);
     staleAt(body, row);
     setStatus(user, row, "rejected");
-    audit(user, "offer.rejected", row.id, trace(row));
+    audit(user, "offer.rejected", row.id, docInfo(row));
   });
   transition("reopen", "offer", (user, row, body) => {
     if (row.status !== "rejected") throw wrongState(`${row.number} reddedilmiş değil; geri alınacak ret yok.`);
     staleAt(body, row);
     setStatus(user, row, "open");
-    audit(user, "offer.reopened", row.id, trace(row));
+    audit(user, "offer.reopened", row.id, docInfo(row));
   });
   transition("close", "order", (user, row, body) => {
     if (row.status === "closed") throw wrongState(`${row.number} zaten kapatılmış.`);
@@ -717,14 +717,14 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
     if (left.unreadable) throw unknownRemaining(left.unreadable);
     if ([...left.lines.values()].every(line => line.remaining <= 0)) throw wrongState(`${row.number} siparişinin tamamı faturalandı; kapatılacak kalan yok.`);
     setStatus(user, row, "closed", { closed_at: now(), closed_by: user.id });
-    audit(user, "order.closed", row.id, trace(row));
+    audit(user, "order.closed", row.id, docInfo(row));
   });
   transition("open", "order", (user, row, body) => {
     if (row.status !== "closed") throw wrongState(`${row.number} kapatılmış değil.`);
     staleAt(body, row);
     if (!accounts().exists(row.accountId)) throw wrongState(`${row.number} siparişinin carisi silinmiş. Önce Silinenler'den cariyi geri yükleyin.`);
     setStatus(user, row, "open", { closed_at: "", closed_by: "" });
-    audit(user, "order.opened", row.id, trace(row));
+    audit(user, "order.opened", row.id, docInfo(row));
   });
 
   // ---------- Öbür modüller ----------
@@ -769,7 +769,7 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
       if (other) throw new HttpError(409, `${row.number} geri yüklenmedi: ${offer ? `${offer.number} teklifi` : "aynı teklif"} yeniden kabul edilmiş, ${other.number} siparişi açık. İkisi birden gerekiyorsa ${other.number} üzerinden Kopyala ile yeni sipariş açın.`);
       store.run("UPDATE trade_docs SET deleted_by = NULL, deleted_at = NULL, updated_by = ?, updated_at = ? WHERE id = ?", user.id, stampAfter(row.updatedAt), row.id);
       if (offer && offer.status !== "accepted") setStatus(user, offer, "accepted");
-      audit(user, kind === "order" ? "order.restored" : "offer.restored", row.id, trace(row));
+      audit(user, kind === "order" ? "order.restored" : "offer.restored", row.id, docInfo(row));
       return `${row.number} geri geldi.${offer && offer.status !== "accepted" ? ` ${offer.number} teklifi yeniden Kabul Edildi oldu.` : ""}`;
     });
     changed(user, id);
