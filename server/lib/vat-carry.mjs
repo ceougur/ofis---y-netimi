@@ -245,17 +245,23 @@ export function vatOffsetCarries(offsets, entries) {
   }
   return [...offsets].sort((a, b) => (a.month < b.month ? -1 : a.month > b.month ? 1 : 0)).map(row => {
     const balance = moves.reduce((sum, [date, minor]) => (date < `${row.month}-01` ? sum + minor : sum), 0);
-    return { month: row.month, before: Number(row.carryInMinor) || 0, balance, now: Math.max(0, balance) };
+    return { month: row.month, before: Number(row.carryInMinor) || 0, balance, now: Math.max(0, balance), net: (Number(row.outMinor) || 0) - (Number(row.inMinor) || 0) };
   });
 }
 /**
- * 2.5.8 S-258-67 (6): devredeni değişmiş, farkı yılın SON mahsubuna kadar hiçbir mahsupta kullanılmamış fiş — yeniden yapılacak ilk mahsup; yoksa undefined. Fark sonraki bir mahsubun
- * devredenine girdiyse (o ay 190'ı olduğu gibi kullandıysa) yeni yıla yanlış sayı geçmez.
+ * 2.5.8 S-258-67 (6): devredeni değişmiş, yeniden yapılacak ilk mahsup; yoksa undefined. Mahsuplar sırayla bugünkü devredenle yeniden yürütülür (net: hesaplanan − indirilecek KDV); 190 yeniden bugünkü
+ * bakiyesine gelirse farkın tamamını sonraki mahsup kullanmıştır — yeni yıla yanlış sayı geçmez. Gelmezse (sonraki ay farkın bir kısmını kullandı ya da yeniden devretti) ödenecek ve devreden KDV yanlıştır.
  */
 export function vatPendingCarry(rows) {
-  let start = rows.length;
-  while (start > 0 && rows[start - 1].balance !== rows[start - 1].before) start -= 1;
-  return rows.slice(start).find(row => row.now !== row.before);
+  let first;
+  let shift = 0; // yeniden yürütülen 190 − bugünkü 190
+  for (const row of rows) {
+    const carry = Math.max(0, row.balance + shift);
+    if (carry !== row.before) first ||= row;
+    shift += Math.max(0, carry - row.net) - carry - (Math.max(0, row.before - row.net) - row.before);
+    if (!shift) first = undefined;
+  }
+  return first;
 }
 export function dayBefore(day) {
   const date = new Date(`${day}T00:00:00Z`);
