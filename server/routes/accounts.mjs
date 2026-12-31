@@ -338,7 +338,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     const views = planViewsOf(planList, tyk);
     // Yalnız satırın gösterdiği alanlar (Tahsil Edilen / Kalan / iade / geciken taksit sayısı) kuyruktan; kuyruğun iç alanları (queueRemaining, accountPaid, ownOverdue,
     // overdueRest / overdueExtras) özete SIZMAZ — gecikmiş tutar ve own* kartın kendi hesabında kalır (WhatsApp eleme çekirdeği ile aynı alanlar; whatsapp-onizleme-olcek-248).
-    const shownTotalsOfView = ({ paid, remaining, returned, nettedNote, nettedBuy, overdueCount }) => ({ paid, remaining, returned, nettedNote, nettedBuy, overdueCount });
+    const shownTotalsOfView = ({ paid, remaining, returned, nettedNote, nettedBuy, overdueCount, discount }) => ({ paid, remaining, returned, nettedNote, nettedBuy, overdueCount, ...(discount ? { discount } : {}) });
     const summaries = planList.map(plan => {
       const view = views?.get(plan.id) || null;
       if (!view) return planSummaryOf(plan);
@@ -352,7 +352,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       const invoiceOf = new Map(planList.map(plan => [plan.id, plan.invoiceId || ""]));
       const keptPlans = summaries.some(plan => plan.status === "active" && invoiceOf.get(plan.id)) && invoiceModule()?.keptPlanIds ? invoiceModule().keptPlanIds(JSON.stringify([account.id])) : null;
       for (const plan of summaries) {
-        if (plan.status !== "active" || !((plan.coversBalance && !invoiceOf.get(plan.id)) || keptPlans?.has(plan.id) || (devirRows && plans().bouncedOf?.(plan.id) > 0))) continue;
+        if (plan.status !== "active" || !((plan.coversBalance && !invoiceOf.get(plan.id)) || keptPlans?.has(plan.id) || (devirRows && plans().bouncedOf?.(plan.id) > 0) || plan.totals.discount > 0)) continue;
         const left = plans().collectRoom(plan.id);
         if (left !== null) plan.collectLeft = left;
       }
@@ -1775,6 +1775,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         writeOffGuard?.check();
         // Başka cariye taşınan ya da Alacak'a çevrilen borç bu caride kalmaz: silinmiş gibi, borcu biten kart kapanır.
         if (covers) step.cards = plans().shrinkForDebt(user, account.id, covers, decrease, "Borç Yaz düzeltildi", { removed: cariChange || input.kind !== "debt" }).ids;
+        if (previous.kind === "credit") plans()?.respreadDiscount?.(user, account.id, previous.id);
         audit(user, "account.entry.updated", previous.id, { accountId: cariChange ? targetId : account.id, ...(cariChange ? { previousAccountId: account.id } : {}), previous, ...input, finRef });
         return { id: previous.id };
       },
@@ -1823,6 +1824,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         const covers = previous.kind === "debt" ? plans()?.debtCovers?.(account.id, previous.id, user) : null;
         store.run("DELETE FROM account_entries WHERE id = ?", previous.id);
         writeOffGuard?.check();
+        if (previous.kind === "credit") plans()?.respreadDiscount?.(user, account.id, previous.id);
         const shrunk = covers ? plans().shrinkForDebt(user, account.id, covers, previous.amount, "Borç Yaz silindi", { removed: true }) : null;
         cards = shrunk?.ids || [];
         trash?.add({ kind: "account-entry", ref: previous.id, title: account.name, detail: previous.note || (Number(previous.expenseOpen) >= 0 ? "Gider Ödemesi" : KIND_TEXT[previous.kind]), payload: { ...previous, ...review, ...(pair ? { expense: pair } : {}), ...(cards.length ? { cards: shrunk.cuts } : {}), accountId: account.id, accountName: account.name }, user });
@@ -2929,6 +2931,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
           const columns = hasReviewColumns();
           if (review && columns.review) store.run(`UPDATE account_entries SET opening_review = ?${columns.gate ? ", opening_review_gate = ?" : ""} WHERE id = ?`, ...(columns.gate ? [review, review] : [review]), item.ref);
         }
+        if (payload.kind === "credit") plans()?.respreadDiscount?.(user, account.id, item.ref);
         // 2.5.7 (A28): silmenin küçülttüğü kart borçla birlikte döner.
         if (payload.kind === "debt" && payload.cards && plans()?.regrowForDebt) {
           // S-258-14 = A (ET-14): silme ile geri yükleme arasında yazılmış iadeler kartı, borç hiç silinmemiş gibi yeniden keser.
@@ -2962,5 +2965,13 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
     audit(user, "account.created", id, { name: input.name, type: input.type, from: "offer", offerNo });
     return id;
   }
-  return { exists, accountRow, createFromPlan, createFromOffer, matchPerson, planDuplicate, personIndex, personIndexFor, matchName, stockEntry, invoiceEntry, posEntry, doubtfulEntry, taxIdentity, fingerprint, deletedList, restoreDeleted, restoreEntry, detail, waFacts, list, groupSummary, allLedgers, assertUnlocked, invoiceLink, openLinked, dueItems, openDueItems, dueFingerprint };
+  /** S-258-7 = A: taksit kartında yapılan indirimin cari satırı (Alacak Yaz; müşteride Neden İndirim). Çağıranın işleminde yazılır; payları routes/plans.mjs saklar. */
+  const discountEntry = (user, account, { amount, note, planId, writeOffOk = false }) => {
+    const reason = account.type === "customer" ? "discount" : "";
+    const entry = addEntry(user, account.id, { kind: "credit", amount, date: today(), note, ...(reason ? { glReason: reason } : {}) });
+    assertCreditOverWriteOff(account.id, { writeOffOk });
+    audit(user, "account.entry.credit", entry.id, { accountId: account.id, accountName: account.name, kind: "credit", amount, date: today(), note, planId, ...(reason ? { reason } : {}) });
+    return entry;
+  };
+  return { discountEntry, exists, accountRow, createFromPlan, createFromOffer, matchPerson, planDuplicate, personIndex, personIndexFor, matchName, stockEntry, invoiceEntry, posEntry, doubtfulEntry, taxIdentity, fingerprint, deletedList, restoreDeleted, restoreEntry, detail, waFacts, list, groupSummary, allLedgers, assertUnlocked, invoiceLink, openLinked, dueItems, openDueItems, dueFingerprint };
 }

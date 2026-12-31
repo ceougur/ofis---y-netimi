@@ -1531,7 +1531,9 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
   if (pseudo) for (const row of pseudo) add({ key: `pseudo:${row.noteKey}`, kind: "pseudo", noteKey: row.noteKey, lineId: "", line: null, sign: row.side === "r" ? 1 : -1, side: row.side, due: true, role: {}, amount: row.amount, date: row.date, vade: row.date, at: row.at, rank: row.rank, cls: 0, born: row.date });
   // 2: bağsız dağılım — olay sırasıyla (karar (1)); kart açılışı (Mevcut Borç) o anda açık borçları S2 sırasıyla tüketir (M1e, K8-3).
   const events = [];
-  for (const item of items) if (item.left > 0 && !(mode === "side" && item.linkedOnly)) events.push({ type: "item", item, date: item.born, cls: item.cls, at: item.at, rank: item.rank, sub: item.sub });
+  // S-258-7 = A: taksit indirimi aynı gün açılmış kartının açılışından SONRA gelir (kartın taksitlerinden düşer), aynı gün ondan önce alınmış paradan da sonra.
+  const discountOf = item => (mode === "net" && item.line?.origin === "account" ? input.discounts?.get(String(item.line.id)) : null) || null;
+  for (const item of items) if (item.left > 0 && !(mode === "side" && item.linkedOnly)) events.push({ type: "item", item, date: item.born, at: item.at, sub: item.sub, ...(discountOf(item) ? { cls: 2, rank: Number.MAX_SAFE_INTEGER } : { cls: item.cls, rank: item.rank }) });
   // Kart açılışı gün içinde ÖDEME sınıfında, kayıt anıyla sıralanır (taksitleri hemen ardından, alt sıra 1…): aynı gün karttan ÖNCE yazılmış ödeme kartın tükettiği
   // borcu önce kapatır, sonra yazılan ödeme kartın taksitlerine düşer (v2.0.23 "kartın açıldığı ana kadar kaydedilmiş satırlar"; bulgu-223 3. tur).
   for (const card of cards.values()) if (card.kind === "cover") events.push({ type: "cover", card, date: card.date, cls: 2, at: card.at, rank: card.rank, sub: 0 });
@@ -1808,8 +1810,21 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
     }
     stockCutLeft.set(key, left);
   };
+  // S-258-7 = A: indirim önce yazıldığı taksitlerden, artanı (taksit sonradan ödenmiş, silinmiş ya da yeniden dağıtılmışsa) aynı kartın sıradaki taksitinden düşer. Netleşme listesine yazılmaz:
+  // sonradan gelen fazla para indirimi yerinden oynatmaz (unnet).
+  const closeDiscount = (item, against, { planId, items: shares }) => {
+    const own = against.filter(other => (other.kind === "installment" || other.kind === "plan-rest") && other.planId === planId).sort(s2);
+    for (const limit of [other => cents(shares[other.itemId] || 0), () => Infinity]) {
+      for (const other of own) {
+        const take = Math.min(item.left, other.left, limit(other));
+        if (take > 0) close(other, item, take, "auto", item.born > other.born ? item.born : other.born);
+      }
+    }
+  };
   function meet(item, lists, against) {
     if (against.length) {
+      const discount = discountOf(item);
+      if (discount) closeDiscount(item, against, discount);
       if (mode === "net" && item.due && item.sign < 0) against.sort((a, b) => (isPurchaseReturn(a) === isPurchaseReturn(b) ? s2(a, b) : isPurchaseReturn(a) ? -1 : 1));
       else against.sort(s2);
       for (const other of against) {
@@ -2377,7 +2392,10 @@ function assemble(input, side, net) {
         (byNote ||= {})[id] = (byNote[id] || 0) + c.amount;
       }
       if (byNote) for (const id of Object.keys(byNote)) byNote[id] = tl(byNote[id]);
-      map.set(inst.itemId || "rest", { remaining: tl(inst.left), doubtful: tl(held.get(inst.key) || 0), paid: tl(inst.amount - inst.left), collected: tl(collected), returned: tl(returned), byAccount: tl(byAccount), amount: tl(inst.amount), vade: inst.vade, seq: inst.seq || 0, ...(byNote ? { byNote } : {}), ...(nettedNote > 0 ? { nettedNote: tl(nettedNote) } : {}), ...(nettedBuy > 0 ? { nettedBuy: tl(nettedBuy) } : {}) });
+      // S-258-7 = A: taksitten düşen indirimler (cari satırı → TL); nettedNote'un içindedir, ekranda kendi adıyla (İndirim).
+      let discounts = null;
+      for (const c of input.discounts ? inst.closures : []) if (!c.reverse && input.discounts.has(String(c.payer?.line?.id))) (discounts ||= {})[c.payer.line.id] = roundMoney((discounts[c.payer.line.id] || 0) + tl(c.amount));
+      map.set(inst.itemId || "rest", { remaining: tl(inst.left), doubtful: tl(held.get(inst.key) || 0), paid: tl(inst.amount - inst.left), collected: tl(collected), returned: tl(returned), byAccount: tl(byAccount), amount: tl(inst.amount), vade: inst.vade, seq: inst.seq || 0, ...(byNote ? { byNote } : {}), ...(discounts ? { discounts } : {}), ...(nettedNote > 0 ? { nettedNote: tl(nettedNote) } : {}), ...(nettedBuy > 0 ? { nettedBuy: tl(nettedBuy) } : {}) });
     }
     // Sınıftaki kartın (iade kilitli yılın satışına yazılmış; kart küçülmez) yalnız bölünmemiş kısmı burada okunur: taksitlerinin payı yukarıda, kapatan para aşağıda ayrılır.
     const extra = card.kind === "cover" && (!inCover(card) || unplannedOf(card) > 0) ? coverShares(card, map, cutRows, inCover(card) ? null : input.stockCuts) : null;
