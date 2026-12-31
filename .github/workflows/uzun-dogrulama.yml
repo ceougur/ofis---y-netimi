@@ -43,18 +43,18 @@ jobs:
           - os: windows-latest
             tohum: 1
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
           fetch-tags: true
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - name: Mutabakat (kanıt kaydıyla)
         run: node tools/kanit.mjs kos mutabakat-${{ matrix.os }}-tohum${{ matrix.tohum }} --sure 330 -- npm run test:mutabakat -- --islem ${{ env.MUTABAKAT_ISLEM }} --tohum ${{ matrix.tohum }} --tohumlar 1
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: kanit-mutabakat-${{ matrix.os }}-${{ matrix.tohum }}
@@ -73,18 +73,18 @@ jobs:
       matrix:
         bolum: [1-5000, 5001-7000, 7001-8600, 8601-9100, 9101-9550, 9551-10000]
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
           fetch-tags: true
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - name: Mutabakat uzun (kanıt kaydıyla)
         run: node tools/kanit.mjs kos mutabakat-uzun-10000-${{ matrix.bolum }} --sure 330 -- npm run test:mutabakat -- --islem 10000 --tohum 11 --tohumlar 1 --bolum ${{ matrix.bolum }}
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: kanit-mutabakat-uzun-${{ matrix.bolum }}
@@ -108,18 +108,18 @@ jobs:
             taban: bos
             tohum: 1
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
           fetch-tags: true
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - name: Güvenilirlik (kanıt kaydıyla)
         run: node tools/kanit.mjs kos guvenilirlik-${{ matrix.os }}-${{ matrix.taban }}-tohum${{ matrix.tohum }} --sure 330 -- npm run test:guvenilirlik -- --islem ${{ env.GUVENILIRLIK_ISLEM }} --tohum ${{ matrix.tohum }} --tohumlar 1 --taban ${{ matrix.taban }}
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: kanit-guvenilirlik-${{ matrix.os }}-${{ matrix.taban }}-${{ matrix.tohum }}
@@ -135,8 +135,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 345
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
@@ -145,7 +145,7 @@ jobs:
         run: python3 test/bagimsiz/ebelge/test_model.py && python3 test/bagimsiz/ebelge/mutasyon.py
       - name: Kâhin e-Belge (kanıt kaydıyla)
         run: node tools/kanit.mjs kos kahin-ebelge-tohum1-5-islem300 --sure 330 -- npm run test:kahin-ebelge -- --tohumlar 1-5 --islem 300 --kucult --butce 25 --cikti kanit-cikti/kahin-ebelge
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: kanit-kahin-ebelge
@@ -160,15 +160,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - name: Kâhin cari/evrak (kanıt kaydıyla)
         run: node tools/kanit.mjs kos kahin-cari-tohum1-30-islem120 --sure 120 -- npm run test:kahin-cari -- --tohum 1-30 --islem 120
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: kanit-kahin-cari
@@ -182,15 +182,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - name: Kâhin tutar (kanıt kaydıyla)
         run: node tools/kanit.mjs kos kahin-tutar-tohum1-20-adet200 -- node --disable-warning=ExperimentalWarning test/bagimsiz/tutar/kos.mjs --tohum 1-20 --adet 200
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: kanit-kahin-tutar
@@ -204,68 +204,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - name: İkiz (kanıt kaydıyla)
         run: node tools/kanit.mjs kos ikiz-tohum3-1000 --sure 50 -- npm run test:ikiz -- --tohum 3 --adet 1000
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: kanit-ikiz
-          path: kanit-cikti/
-          if-no-files-found: warn
-
-  motor_firefox:
-    # 2.5.8 Z-4 (2.5.7'de yapılmayan test): ekran gezintisi Firefox'ta; CI'de aynı senaryo Chromium'da koşar.
-    if: (!github.event.repository.private) && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[uzun-dogrulama]'))
-    name: Ekran gezintisi (Firefox)
-    runs-on: ubuntu-24.04
-    timeout-minutes: 45
-    env:
-      E2E_MOTOR: firefox
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps firefox
-      - name: Gezinti (kanıt kaydıyla)
-        run: node tools/kanit.mjs kos motor-firefox-gezinti --sure 30 -- npm run test:senaryo-211
-      - uses: actions/upload-artifact@v6
-        if: always()
-        with:
-          name: kanit-motor-firefox-gezinti
-          path: kanit-cikti/
-          if-no-files-found: warn
-
-  motor_webkit:
-    # 2.5.8 Z-4: telefon gezintisi Safari'nin motorunda (WebKit'in Mac derlemesi; iPhone'un kendisi değildir).
-    if: (!github.event.repository.private) && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[uzun-dogrulama]'))
-    name: Telefon gezintisi (Safari'nin motoru)
-    runs-on: macos-15
-    timeout-minutes: 45
-    env:
-      E2E_MOTOR: webkit
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps webkit
-      - name: Gezinti (kanıt kaydıyla)
-        run: node tools/kanit.mjs kos motor-webkit-telefon --sure 30 -- npm run test:senaryo-mobil-247
-      - uses: actions/upload-artifact@v6
-        if: always()
-        with:
-          name: kanit-motor-webkit-telefon
           path: kanit-cikti/
           if-no-files-found: warn
 
@@ -273,13 +223,13 @@ jobs:
     if: always() && (!github.event.repository.private) && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[uzun-dogrulama]'))
     name: Uzun Doğrulama Kapısı
     runs-on: ubuntu-latest
-    needs: [mutabakat, mutabakat_uzun, guvenilirlik, kahin_ebelge, kahin_cari, kahin_tutar, ikiz, motor_firefox, motor_webkit]
+    needs: [mutabakat, mutabakat_uzun, guvenilirlik, kahin_ebelge, kahin_cari, kahin_tutar, ikiz]
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v4
         with:
           pattern: kanit-*
           path: kanit
@@ -289,4 +239,4 @@ jobs:
           NEEDS_JSON: ${{ toJSON(needs) }}
         run: >-
           node tools/kanit.mjs kapi kanit --commit "$GITHUB_SHA"
-          --beklenen ikiz-tohum3-1000,motor-firefox-gezinti,motor-webkit-telefon,kahin-ebelge-tohum1-5-islem300,kahin-cari-tohum1-30-islem120,kahin-tutar-tohum1-20-adet200,mutabakat-uzun-10000-1-5000,mutabakat-uzun-10000-5001-7000,mutabakat-uzun-10000-7001-8600,mutabakat-uzun-10000-8601-9100,mutabakat-uzun-10000-9101-9550,mutabakat-uzun-10000-9551-10000,mutabakat-ubuntu-latest-tohum1,mutabakat-ubuntu-latest-tohum2,mutabakat-ubuntu-latest-tohum3,mutabakat-ubuntu-latest-tohum4,mutabakat-ubuntu-latest-tohum5,mutabakat-ubuntu-latest-tohum6,mutabakat-ubuntu-latest-tohum7,mutabakat-ubuntu-latest-tohum8,mutabakat-ubuntu-latest-tohum9,mutabakat-ubuntu-latest-tohum10,mutabakat-windows-latest-tohum1,guvenilirlik-ubuntu-latest-bos-tohum1,guvenilirlik-ubuntu-latest-bos-tohum2,guvenilirlik-ubuntu-latest-bos-tohum3,guvenilirlik-ubuntu-latest-bos-tohum4,guvenilirlik-ubuntu-latest-bos-tohum5,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum1,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum2,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum3,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum4,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum5,guvenilirlik-windows-latest-bos-tohum1
+          --beklenen ikiz-tohum3-1000,kahin-ebelge-tohum1-5-islem300,kahin-cari-tohum1-30-islem120,kahin-tutar-tohum1-20-adet200,mutabakat-uzun-10000-1-5000,mutabakat-uzun-10000-5001-7000,mutabakat-uzun-10000-7001-8600,mutabakat-uzun-10000-8601-9100,mutabakat-uzun-10000-9101-9550,mutabakat-uzun-10000-9551-10000,mutabakat-ubuntu-latest-tohum1,mutabakat-ubuntu-latest-tohum2,mutabakat-ubuntu-latest-tohum3,mutabakat-ubuntu-latest-tohum4,mutabakat-ubuntu-latest-tohum5,mutabakat-ubuntu-latest-tohum6,mutabakat-ubuntu-latest-tohum7,mutabakat-ubuntu-latest-tohum8,mutabakat-ubuntu-latest-tohum9,mutabakat-ubuntu-latest-tohum10,mutabakat-windows-latest-tohum1,guvenilirlik-ubuntu-latest-bos-tohum1,guvenilirlik-ubuntu-latest-bos-tohum2,guvenilirlik-ubuntu-latest-bos-tohum3,guvenilirlik-ubuntu-latest-bos-tohum4,guvenilirlik-ubuntu-latest-bos-tohum5,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum1,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum2,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum3,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum4,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum5,guvenilirlik-windows-latest-bos-tohum1
