@@ -38,7 +38,7 @@ Eski kod = taban kopyası; yalnız yeni testler konarak koşuldu. Yeni kod UTC v
 - Elle mutasyon 25: 23 yakalandı (ikisi sonradan eklenen hücreyle). Yaşayan 2: "kalanı 0 olan kart da reddedilsin" (5) ve "geri büyüyen pay öbür silinmiş borca taşınmasın" (6). İkincisini kalıcı test görmüyor, rastgele dizi görüyor (borc, tohum 1, #35). SONRAKİ SÜRÜME: iki hücre.
 - Rastgele ikiz (işlem geri alındı ↔ hiç yapılmadı; 5. adım sonu ↔ son hâl): borç silme 192 ikiz, Gecikmiş düzelen 15, kart düzelen 21, BOZULAN 0 · borç + stok iadesi 151 ikiz, Gecikmiş 3, kart 10, **BOZULAN 1** (tohum 4 #35; bölüm 7'deki eski hata: borç silme çifti olmadan eski kodda da aynı 280) · hepsi 115 ikiz, 5 ve 8, BOZULAN 0 · kalıcı testin üreticisi 10 tohum, 243 ikiz, BOZULAN 0 · ana oturumun fuzz-ikiz'i 504, 511, 513, 514, 515: BOZULAN 0.
 - Bu koşu kendi gerilememi buldu ve düzelttim (a8e191648): borç geri yüklenince ilgisiz karttaki eski iade, arada para alınmışsa başka taksite kayıyordu.
-- İndirimli rastgele ikiz (tohum 3 ve 4, 99 ikiz): Kalan borcu hiç aşmadı, borç hep aynı. 15 fark: 11'i aynı dizi Alacak Yaz ile de veriyor; 4'ü bölüm 7 (b).
+- İndirimli rastgele ikiz (tohum 3 ve 4, 99 ikiz): Kalan borcu hiç aşmadı, borç hep aynı. 15 fark: 11'i aynı dizi Alacak Yaz ile de veriyor; 4'ü indirime özgü (bölüm 7 b).
 - Komşular (UTC): 60'tan çok test dosyası, bütün mutabakat ve güvenilirlik testleri yeşil. `ikiz/kos.mjs` tohum 3, 5, 7 × 40 ve `kart-sil-geri` kapsamı: 40 geçti, 0 kaldı.
 - Ekran: `senaryo-kart-258` 38 / 38 (kanit.mjs GEÇTİ), `senaryo-212` 24 / 24. Görüntüler 1366 ve 390'da bakıldı.
 - Kâhin: `kahin-defter` 187 denetim, 0 fark. `kahin-cari` 78 fark: 17'si önceden kırmızı olan d62; 45'i k50-02 / 03 / 04 (silinen kart borç azalınca dönmez kuralı, §63 Y51-6; S-258-12 ile değişti); 16'sı k51-05'te KAPANAN bilinen sınır (program artık kâhinin beklediğini veriyor). Başka fark yok.
@@ -55,8 +55,8 @@ BİLİNEN SINIRLAR:
 
 ## 7. YENİ BULGULAR (düzeltilmedi)
 **(a) Yanlış yazılıp silinen iade, arada başka iade varsa taksitin gününü kaydırır (eski sürümde de var).** Müşterinin borcu 710; kart 03.11'de 230, 01.12'de 230, 07.01'de 250. 9 Eylül'de yanlışlıkla 160 iade yazılır, 11 Eylül'de gerçek 180 iade yazılır, sonra yanlış 160 silinir, 60 tahsilat girilir. 10 Aralık'ta **Gecikmiş 280**; 160 hiç yazılmasaydı **220**. Borç ikisinde de 470. Neden: silinen iadenin tutarı kendi kestiği taksite döner, sonraki iadenin kesim yeri yeniden hesaplanmaz.
-Uç durum değil: A) Silinince sonraki iadeler yeniden kesilsin, 220 olsun (**öneri**; 6. adımdaki yöntem) · B) Uç durum, böyle kalsın · C) Silerken program "sonraki iadeleri kontrol edin" diye uyarsın.
-**(b) Taksitlere eşit bölünen indirim, yazıldığı günkü açık taksitlere göre bölünür.** İndirim yazılırken borcu yanlışlıkla silinmiş olan ve sonra geri yüklenen müşteride 09.25 taksiti 105 kalır; borç hiç silinmeseydi 106,67 (Gecikmiş 420 ↔ 423,34). Kartın Kalan'ı (440) ve borç aynı.
+Uç durum değil: A) Silinince sonraki iadeler yeniden kesilsin, 220 olsun (**öneri**; 6. adımdaki yöntem) · B) Böyle kalsın · C) Silerken program "sonraki iadeleri kontrol edin" diye uyarsın.
+**(b) Taksitlere eşit bölünen indirim, yazıldığı günkü açık taksitlere göre bölünür.** İndirim yazılırken borcu yanlışlıkla silinmiş olan ve sonra geri yüklenen müşteride 09.25 taksiti 105 kalır; borç hiç silinmeseydi 106,67 (Gecikmiş 420 ↔ 423,34). Kartın Kalan'ı (440) ve borç aynı. Benzeri: 220'lik karta 30 indirim, ardından 100 iade yazılıp indirim silinince kalan 120'nin son 20'si 21.12 taksitinde durur; indirim hiç yazılmasaydı 02.01'de olurdu (iadenin kesim yeri, (a) ile aynı neden).
 Uç durum: A) Uç durum, böyle kalsın; pencerede gördüğü bölüşüm durur (**öneri**) · B) Borç geri yüklenince indirim yeniden bölünsün · C) Otomatik Dağıt ile elle bölünsün, kılavuza yazılsın.
 S-258-62 ailesi (iki kart; borç silme öbür kartı küçültür) duruyor, sayısı değişmedi (rastgele dizide 9 #5, 18 #9, 20 #4: eskisi gibi).
 
