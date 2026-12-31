@@ -804,7 +804,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       title: `${title} Listesi`,
       subtitle,
       // v2.0.6: kayıt tarihi ve bilgi notu da basılır (yatay sayfada notun yeri var; uzun not satır içinde sarılır).
-      headers: ["No", "Ad Soyad", "Grup", "Telefon", "Kayıt", "Toplam", "Ödenen", "Kalan", "Sıradaki Vade", "Durum", "Bilgi Notu"],
+      headers: ["No", "Ad Soyad", "Grup", "Telefon", "Kayıt / Borç Tarihi", "Toplam", "Ödenen", "Kalan", "Sıradaki Vade", "Durum", "Bilgi Notu"],
       types: ["text", "text", "text", "text", "text", "money", "money", "money", "text", "text", "text"],
       rows: data.plans.map(plan => [
         plan.refNo,
@@ -838,9 +838,12 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     const refNo = limited(body.refNo, 30, "Sıra No");
     // Kayıt tarihi: kişinin kaydedildiği gün (v2.0.6). v2.0.12: boş bırakılırsa carinin kayıt tarihi, cari yoksa bugün.
     const ownerDay = String(body.accountId || "").trim() ? store.get("SELECT registered_on AS day FROM accounts WHERE id = ? AND deleted_at IS NULL", String(body.accountId).trim().slice(0, 120))?.day || "" : "";
-    const registeredOn = dateOf(body.registeredOn, "Kayıt tarihi", ownerDay || today());
+    // S-258-8 = A: Yeni Borç kartının tarihi borcun (satışın) günüdür — boşsa bugün; carinin kayıt tarihi yalnız mevcut borcu taksitlendiren kartta.
+    const covers = previous ? Boolean(previous.coversBalance) : body.coversBalance === true || body.coversBalance === "1" || body.coversBalance === "true";
+    const dayName = covers ? "Kayıt Tarihi" : "Borç Tarihi";
+    const registeredOn = dateOf(body.registeredOn, dayName, (previous || covers ? ownerDay : "") || debtDay(body.firstDue));
     // v2.0.13: kart ileri tarihle açılamaz (Kayıt Tarihi kartın işlem tarihidir; vadeler bundan önce olamaz).
-    if (registeredOn > today()) throw new HttpError(400, "Kayıt tarihi ileri bir tarih olamaz.", { code: "date-future" });
+    if (registeredOn > today()) throw new HttpError(400, `${dayName} ileri bir tarih olamaz.`, { code: "date-future" });
     // Tablodaki kayıt (v2.0.6): kart, açık veri oturumundaki bir kayda bağlanır; boş kimlik bağı kaldırır.
     const caseKey = limited(body.caseKey, 200, "Kayıt");
     const caseSource = caseKey ? limited(body.caseSource, 200, "Veri oturumu") || currentSource() : "";
@@ -1221,7 +1224,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     // (silmedeki kuralın aynısı). Kartla birlikte geri gelecek silinmiş cari de kapanmış dönemde hareketliyse durur.
     const head = store.get("SELECT registered_on AS registeredOn, covers_balance AS covers, account_id AS accountId FROM plans WHERE id = ?", planId);
     if (head) {
-      if (!head.covers) period?.assertOpen(head.registeredOn, "Bu kartın Kayıt Tarihi");
+      if (!head.covers) period?.assertOpen(head.registeredOn, "Bu kartın Borç Tarihi");
       const firstEntry = store.get("SELECT MIN(date) AS day FROM plan_entries WHERE plan_id = ?", planId)?.day;
       if (firstEntry) period?.assertOpen(firstEntry, "Bu kartın ilk tahsilatı");
       assertCloseOpen(planId, "Kart geri yüklenemez.");
@@ -1305,7 +1308,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       const covers = body.coversBalance === true || body.coversBalance === "1" || body.coversBalance === "true";
       if (covers) assertCoverable(accountId, input.total, user);
       // Yeni borç kartı cariye Kayıt Tarihi'nde borç yazar: kapanmış döneme yazılamaz.
-      else period?.assertOpen(input.registeredOn, "Kartın Kayıt Tarihi");
+      else period?.assertOpen(input.registeredOn, "Kartın Borç Tarihi");
       const stamp = now();
       store.run(
         "INSERT INTO plans (id, account_id, ref_no, registered_on, case_key, case_source, case_title, group_id, subgroup_id, name, note, phone, total, status, covers_balance, created_by, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'active', ?, ?, ?, ?)",
@@ -1363,8 +1366,8 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
       }
       // Kapanmış dönem: yeni borç kartının tutarı, carisi ya da Kayıt Tarihi değişemez (o dönemin cari bakiyesi değişir).
       if (!previous.coversBalance && (roundMoney(input.total) !== roundMoney(Number(previous.total) || 0) || (input.accountId && input.accountId !== previous.accountId) || input.registeredOn !== previous.registeredOn)) {
-        period?.assertOpen(previous.registeredOn, "Bu kartın Kayıt Tarihi");
-        period?.assertOpen(input.registeredOn, "Kartın yeni Kayıt Tarihi");
+        period?.assertOpen(previous.registeredOn, "Bu kartın Borç Tarihi");
+        period?.assertOpen(input.registeredOn, "Kartın yeni Borç Tarihi");
       }
       // Cari boşaltılamaz: eski kartta (göç öncesinden kalma, cari yoksa) ilk düzenlemede cari açılır.
       const accountId = input.accountId || previous.accountId || accounts()?.createFromPlan(user, input) || "";
@@ -1429,7 +1432,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     if (plan.invoiceId) throw new HttpError(409, `Bu kart ${plan.invoiceNumber || "bir fatura"} ile açıldı (vadeli satışın taksitleri). Kaldırmak için faturayı iptal edin ya da iade faturası kesin.`, { code: "invoice-linked", invoiceId: plan.invoiceId });
     const linked = cheques()?.countForPlan ? cheques().countForPlan(plan.id) : 0;
     // Silinen kart cari bakiyesinden ve Kasa'dan düşer: kapanmış dönemdeki borcu ya da tahsilatı varsa silinemez.
-    if (!plan.coversBalance) period?.assertOpen(plan.registeredOn, "Bu kartın Kayıt Tarihi");
+    if (!plan.coversBalance) period?.assertOpen(plan.registeredOn, "Bu kartın Borç Tarihi");
     const firstEntry = store.get("SELECT MIN(date) AS day FROM plan_entries WHERE plan_id = ?", plan.id)?.day;
     if (firstEntry) period?.assertOpen(firstEntry, "Bu kartın ilk tahsilatı");
     assertCloseOpen(plan.id, "Kart silinemez.");
@@ -1471,7 +1474,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
         // v2.0.23 (2. gözden geçirme): Otomatik Dağıt da kartın toplamını değiştirir; Düzenle'deki denetimler burada da geçerli
         // (faturanın kartı faturayla ayrışıyor, Mevcut Borç kartı carinin borcunu aşıyor, kilitli dönemin bakiyesi değişiyordu).
         if (plan.invoiceId) throw new HttpError(409, `Bu kart ${plan.invoiceNumber || "bir fatura"} ile açıldı; tutarı faturadan gelir. Taksit sayısı ve vadeleri buradan değişir; tutar için faturada Düzenle'yi ya da iade faturasını kullanın.`, { code: "invoice-linked", invoiceId: plan.invoiceId });
-        if (!plan.coversBalance) period?.assertOpen(plan.registeredOn, "Bu kartın Kayıt Tarihi");
+        if (!plan.coversBalance) period?.assertOpen(plan.registeredOn, "Bu kartın Borç Tarihi");
         else if (total > roundMoney(Number(plan.total) || 0) + 0.005) throw new HttpError(409, GROW_COVER, { code: "cover-grow" });
         assertCloseOpen(plan.id, "Kartın tutarı değiştirilemez.");
         assertNotDevirRow({ devirRun: devirCardRun(plan.id) }, { what: "Bu taksit kartının tutarı", action: "değiştirilemez" });
@@ -2099,8 +2102,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
             // Cari (v2.0.6): aynı ad ve telefonla (ya da telefonsuz aynı ad ve grupla) tek bir cari varsa ona bağlanır; yoksa açılır.
             const result = {};
             const id = accounts()?.createFromPlan(user, who, result, people) || "";
-            const ownerDay = !excelDay && id && !result.created ? store.get("SELECT registered_on AS day FROM accounts WHERE id = ?", id)?.day || "" : "";
-            const day = scheduledStart(ownerDay || registeredOn, items);
+            const day = scheduledStart(registeredOn, items); // S-258-8 = A: Excel'de tarih yoksa borcun günü yükleme günüdür (ilk vade daha eskiyse o)
             const reason = lockedStartReason(day);
             if (reason) throw new SkippedRow(reason);
             return { person: who, outcome: result, accountId: id, start: day };
@@ -2369,9 +2371,9 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   function createForAccount(user, account, { total, count = 0, firstDue = "", everyMonths = 1, name = "", note = "", refNo = "", coversBalance = false, registeredOn: fixedOn = "", invoiceId = "", saleMoveId = "" }) {
     const id = newId("plan");
     const amount = roundMoney(Number(total) || 0);
-    const registeredOn = fixedOn || (account.registeredOn && account.registeredOn <= today() ? account.registeredOn : today());
+    const registeredOn = fixedOn || (!coversBalance ? debtDay(count > 0 ? firstDue : "") : account.registeredOn && account.registeredOn <= today() ? account.registeredOn : today());
     if (count > 0 && period) period.dueDate(firstDue, { from: registeredOn, label: "İlk Vade" });
-    if (!coversBalance) period?.assertOpen(registeredOn, "Kartın Kayıt Tarihi");
+    if (!coversBalance) period?.assertOpen(registeredOn, "Kartın Borç Tarihi");
     const stamp = now();
     store.run(
       "INSERT INTO plans (id, account_id, ref_no, registered_on, case_key, case_source, case_title, group_id, subgroup_id, name, note, phone, total, status, covers_balance, created_by, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'active', ?, ?, ?, ?)",
@@ -2616,6 +2618,8 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   }
   // v2.0.26 (gözden geçirme G6): aktarılan kart cariye Kayıt Tarihi'nde borç yazar; o gün kapanmış dönemdeyse kişi aktarılmaz,
   // nedeni aktarım raporuna yazılır (önceden bütün aktarım kapıda nedensiz 409 ile duruyordu).
+  // S-258-8 = A: tarihi yazılmamış Yeni Borç bugüne yazılır; ilk vade geçmişteyse o güne (vade borçtan önce olamaz).
+  const debtDay = firstDue => scheduledStart(today(), /^\d{4}-\d{2}-\d{2}$/.test(text(firstDue)) ? [{ dueDate: text(firstDue) }] : []);
   function lockedStartReason(start) {
     // 2.5.2 D4a tur 2 (BM-DKDV (3); eksik yol — Excel / Sheets taksit yüklemesi, Tablodan Aktar): devredilmiş yıla (≤ devir tabanı) Kayıt Tarihi düşen kart açılmaz.
     const base = period?.devirBase?.() || "";

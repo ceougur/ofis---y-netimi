@@ -2782,7 +2782,7 @@ export function registerReportCenter(router, { store, auth, audit, dataset, tax 
         const stateText = { active: "Açık", done: "Bitti", overdue: "Gecikmiş", closed: "Kapatıldı" };
         return {
           subtitle: { active: "Açık kartlar", closed: "Kapatılan kartlar", all: "Tüm kartlar" }[status],
-          headers: ["No", "Ad", "Cari", "Grup", "Kayıt", "Toplam", "Ödenen", "Kalan", "Geciken", "Sıradaki Vade", "Durum"],
+          headers: ["No", "Ad", "Cari", "Grup", "Kayıt / Borç Tarihi", "Toplam", "Ödenen", "Kalan", "Geciken", "Sıradaki Vade", "Durum"],
           types: ["", "", "", "", "", "money", "money", "money", "money", "", ""],
           rows: data.plans.map(plan => [plan.refNo, plan.name, plan.accountName, [plan.groupName, plan.subgroupName].filter(Boolean).join(" › "), dayText(plan.registeredOn), money(plan.totals.total), money(plan.totals.paid), money(plan.totals.remaining), plan.totals.overdue ? money(plan.totals.overdue) : "", plan.next ? `${dayText(plan.next.dueDate)} · ${tl(plan.next.remaining)}` : "", (plan.returnedAll && plan.state === "done" ? "İade Edildi" : stateText[plan.state]) || plan.state]),
           summary: [["Kart", String(data.totals.count)], ["Toplam", money(data.totals.total)], ["Ödenen", money(data.totals.paid)], ["Kalan", money(data.totals.remaining)], ["Geciken", money(data.totals.overdue)]],

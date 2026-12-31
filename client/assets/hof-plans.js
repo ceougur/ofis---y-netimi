@@ -434,7 +434,7 @@
     const row = plan => {
       const [label, tone] = planState(plan);
       const next = plan.next ? `${HOF.formatDate(plan.next.dueDate)}<small>${esc(plan.next.no)}. taksit · ${esc(dayLabel(plan.next.days))}</small>` : plan.itemCount || plan.returnedAll ? "<small>—</small>" : '<small class="is-warn">Taksit girilmemiş</small>';
-      return `<tr data-plan="${esc(plan.id)}" class="is-${esc(plan.state)}" tabindex="0"><td class="hof-plan-no">${esc(plan.refNo || "")}</td><td><b>${esc(plan.name)}</b><small>${esc(whereText(plan) || "Grupsuz")}${plan.phone ? ` · ${esc(plan.phone)}` : ""}${plan.registeredOn ? ` · kayıt ${esc(HOF.formatDate(plan.registeredOn))}` : ""}</small>${plan.note ? `<small class="hof-plan-row-note" title="${esc(plan.note)}">${esc(plan.note)}</small>` : ""}</td><td class="num">${esc(money(plan.totals.total))}</td><td class="num hof-cash-in">${esc(money(plan.totals.paid))}${progress(plan.totals)}</td><td class="num${plan.totals.remaining > 0 ? " hof-cash-out" : ""}">${esc(money(plan.totals.remaining))}</td><td>${next}</td><td>${badge(label, tone)}${plan.totals.overdueCount || plan.totals.overdueRest ? `<small>${plan.totals.overdueCount ? `${plan.totals.overdueCount} taksit` : "taksitlendirilmemiş kalan"} · ${esc(money(plan.totals.overdue))}</small>` : ""}</td></tr>`;
+      return `<tr data-plan="${esc(plan.id)}" class="is-${esc(plan.state)}" tabindex="0"><td class="hof-plan-no">${esc(plan.refNo || "")}</td><td><b>${esc(plan.name)}</b><small>${esc(whereText(plan) || "Grupsuz")}${plan.phone ? ` · ${esc(plan.phone)}` : ""}${plan.registeredOn ? ` · ${plan.coversBalance ? "kayıt" : "borç"} ${esc(HOF.formatDate(plan.registeredOn))}` : ""}</small>${plan.note ? `<small class="hof-plan-row-note" title="${esc(plan.note)}">${esc(plan.note)}</small>` : ""}</td><td class="num">${esc(money(plan.totals.total))}</td><td class="num hof-cash-in">${esc(money(plan.totals.paid))}${progress(plan.totals)}</td><td class="num${plan.totals.remaining > 0 ? " hof-cash-out" : ""}">${esc(money(plan.totals.remaining))}</td><td>${next}</td><td>${badge(label, tone)}${plan.totals.overdueCount || plan.totals.overdueRest ? `<small>${plan.totals.overdueCount ? `${plan.totals.overdueCount} taksit` : "taksitlendirilmemiş kalan"} · ${esc(money(plan.totals.overdue))}</small>` : ""}</td></tr>`;
     };
     HOF.swap(root, `<div class="hof-cash-bar"><div class="hof-tabs" role="group" aria-label="Durum">${STATUS_TABS.map(item => `<button type="button" data-status="${item.id}" aria-pressed="${String(item.id === view.status)}">${item.label}</button>`).join("")}</div>
       <div class="hof-cash-add">${manage ? `<button type="button" class="hof-button hof-button-small" data-act="new">+ Yeni Kart</button>${canBulk() ? '<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="bulk" title="Carileri seçip her birine aynı planla taksit kartı açın">+ Toplu Taksitlendir</button>' : ""}<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="import" title="Excel dosyasından ya da Google Sheets’ten kartları ve grupları tek seferde oluştur">Excel / Sheets’ten Yükle</button><button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="imports" title="Excel / Sheets’ten yüklenen ve önceki sürümlerde tablodan aktarılan kartlar; yanlışsa buradan geri alınır">Son Aktarımlar</button><button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="groups">Gruplar</button>` : ""}</div></div>
@@ -519,7 +519,7 @@
           <div><dt>Alt Grup</dt><dd>${esc(plan.subgroupName || "—")}</dd></div>
           <div><dt>Telefon</dt><dd>${plan.phone ? `${phone ? `<a href="tel:+${esc(phone)}">${esc(plan.phone)}</a>` : esc(plan.phone)}` : "—"}</dd></div>
           <div><dt>Taksit Planı</dt><dd>${esc(span)}</dd></div>
-          <div><dt>Kayıt Tarihi</dt><dd>${esc(plan.registeredOn ? HOF.formatDate(plan.registeredOn) : "—")}</dd></div>
+          <div><dt>${plan.coversBalance ? "Kayıt Tarihi" : "Borç Tarihi"}</dt><dd>${esc(plan.registeredOn ? HOF.formatDate(plan.registeredOn) : "—")}</dd></div>
           ${plan.invoiceId && HOF.can("invoices.view") ? `<div><dt>Fatura</dt><dd><a href="#" data-open-invoice="${esc(plan.invoiceId)}" title="Kart bu faturanın taksitlendirilen kalanıdır">${esc(plan.invoiceNumber || "Faturayı Aç")}</a></dd></div>` : ""}
           <div><dt>Tablodaki Kayıt</dt><dd>${plan.caseKey ? (foreignCase(plan) ? `${esc(plan.caseTitle || plan.caseKey)} <small class="hof-muted">· başka sayfada</small>` : orphanCase(plan) ? `${esc(plan.caseTitle || plan.caseKey)} <small class="hof-muted" title="Kayıt açık tabloda bulunamadı; silinmiş ya da yeni dosyada kimliği değişmiş olabilir.">· tabloda bulunamadı${manage ? " · Düzenle ile yeniden bağlayın" : ""}</small>` : `<a href="#" data-act="reveal" title="Kaydı tabloda aç">${esc(plan.caseTitle || plan.caseKey)} <small>· Kayda Git</small></a>`) : `<span class="hof-muted">Bağlı değil${manage ? " · Düzenle ile bağlayın" : ""}</span>`}</dd></div>
           <div><dt>Kartı Açan</dt><dd>${esc(plan.actorName || "—")} · ${esc(HOF.formatDate(plan.createdAt))}</dd></div>
@@ -593,7 +593,23 @@
     // Borcun kaynağı alanı yalnız borcu olan cari seçiliyken görünür; mevcut borç seçilince tutar borçla dolar.
     let lastAccount = null;
     let autoTotal = Number(preset?.balance) > 0.005 ? amountText(preset.balance) : ""; // kutuyu programın doldurduğu tutar: kullanıcı değiştirdiyse dokunulmaz
+    // S-258-8 = A: Mevcut Borç kartının tarihi carinin kayıt tarihi (kişi bir kez kaydolur); Yeni Borç kartınınki borcun günü — bugün, ilk vade geçmişteyse o gün. Kullanıcının yazdığı tarihe dokunulmaz.
+    const syncDay = () => {
+      const form = document.querySelector(".hof-modal-backdrop.is-visible:last-of-type form") || document;
+      const day = form.querySelector('input[name="registeredOn"]');
+      if (plan || !day) return;
+      const covers = form.querySelector('select[name="source"]')?.value === "balance";
+      const first = form.querySelector('input[name="firstDue"]')?.value || "";
+      if (!day.dataset.touched) day.value = covers ? lastAccount?.registeredOn || preset?.registeredOn || todayIso() : first >= "2000" && first < todayIso() ? first : todayIso();
+      const field = day.closest(".hof-field");
+      field.querySelector("span").firstChild.textContent = covers ? "Kayıt Tarihi " : "Borç Tarihi ";
+      field.querySelector("small").textContent = covers ? "Kişinin kayıt tarihi (cari kartındakiyle aynı)." : "Borç carinin hesabına bu tarihte yazılır.";
+    };
     const syncSource = (account, byUser = false) => {
+      applySource(account, byUser);
+      syncDay();
+    };
+    const applySource = (account, byUser) => {
       lastAccount = account;
       const form = document.querySelector(".hof-modal-backdrop.is-visible:last-of-type form") || document;
       const select = form.querySelector('select[name="source"]');
@@ -640,7 +656,7 @@
       fields: [
         { name: "name", label: "Ad Soyad / Kurum", required: true, maxlength: 160, value: plan?.name || preset?.name || "", autofocus: !preset },
         { name: "refNo", label: "Sıra No", maxlength: 30, value: plan?.refNo || "", placeholder: plan ? "" : "Boş bırakılırsa sıradaki numara", help: plan ? "" : "Listede ilk kolon ve varsayılan sıralama." },
-        { name: "registeredOn", label: "Kayıt Tarihi", type: "date", required: true, max: "today", value: plan?.registeredOn || preset?.registeredOn || todayIso(), help: plan ? "Kişinin kayıt tarihi (cari kartındakiyle aynı)." : "Kişinin kayıt tarihi: cari seçilince carinin tarihi gelir; carisi yoksa bugün." },
+        { name: "registeredOn", label: plan?.coversBalance ? "Kayıt Tarihi" : "Borç Tarihi", type: "date", required: true, max: "today", value: plan?.registeredOn || preset?.registeredOn || todayIso(), help: plan?.coversBalance ? "Kişinin kayıt tarihi (cari kartındakiyle aynı)." : "Borç carinin hesabına bu tarihte yazılır." },
         { name: "phone", label: "Telefon", type: "tel", inputmode: "tel", maxlength: 60, value: plan?.phone || preset?.phone || "", placeholder: "05xx xxx xx xx" },
         // v2.0.13: carinin borcu varsa kart ya o borcu taksitlendirir (ikinci kez borç yazmaz) ya da yeni borç açar.
         // Markette "veresiye sat → taksitlendir" akışı artık alacağı ikiye katlamaz.
@@ -678,9 +694,6 @@
             const phone = form.querySelector('input[name="phone"]');
             if (account && !name.value.trim()) name.value = account.name;
             if (account && !phone.value.trim()) phone.value = account.phone || "";
-            // v2.0.12: kişi bir kez kaydolur — kartın Kayıt Tarihi carinin tarihidir (kullanıcı elle değiştirmediyse).
-            const day = form.querySelector('input[name="registeredOn"]');
-            if (day && !day.dataset.touched) day.value = (account && account.registeredOn) || preset?.registeredOn || todayIso();
             // Cari bir gruptaysa ve formda grup seçilmediyse kart carinin grubuna açılır.
             const group = form.querySelector('select[name="groupId"]');
             if (account?.groupId && group && !group.value && [...group.options].some(option => option.value === account.groupId)) {
@@ -740,6 +753,7 @@
         wireGroupFields(dialog, groups);
         syncSource(owner.id ? { id: owner.id, balance: preset?.balance } : null);
         dialog.querySelector('select[name="source"]')?.addEventListener("change", () => syncSource(lastAccount, true));
+        dialog.querySelector('input[name="firstDue"]')?.addEventListener("change", syncDay);
         const items = dialog.querySelector('select[name="items"]');
         if (items) {
           const count = dialog.querySelector('input[name="count"]').closest(".hof-field");
