@@ -154,7 +154,7 @@ try {
     const stil = async panel => {
       await o.page.click(`.adm-tabs [data-tab="${panel}"]`);
       await o.page.waitForTimeout(400);
-      return o.page.$$eval(`[data-panel="${panel}"] .adm-audit-filters input, [data-panel="${panel}"] .adm-audit-filters select`, nodes =>
+      return o.page.$$eval(`.adm-${panel}-filters input, .adm-${panel}-filters select`, nodes =>
         nodes.map(node => {
           const s = getComputedStyle(node);
           return [node.type, Math.round(node.getBoundingClientRect().height), s.fontFamily, s.fontSize, s.border, s.borderRadius, s.backgroundColor].join("|");

@@ -158,21 +158,25 @@
   color: var(--do-muted);
   word-break: break-word;
 }
-/* Değişiklik Geçmişi (2.5.7 K1) */
+/* Değişiklik Geçmişi (2.5.7 K1) ve Silinenler (2.5.8): aynı süzgeç satırı */
+.adm-trash-filters,
 .adm-audit-filters {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   gap: 12px;
 }
+.adm-trash-filters .hof-field,
 .adm-audit-filters .hof-field {
   flex: 1 1 150px;
 }
 /* 300 px: dar pencerede (820 px) büyüteç simgesinin yanında ipucu yazısı kesilmeden sığar. */
+.adm-trash-filters .adm-audit-search,
 .adm-audit-filters .adm-audit-search {
   flex: 2 1 300px;
 }
 /* DERS 57: takvim simgesi kutuyu 46 px'e uzatır; komşu kutular 44 px (#adm-period-date'teki gibi). */
+.adm-trash-filters input[type="date"],
 .adm-audit-filters input[type="date"] {
   height: 44px;
 }
