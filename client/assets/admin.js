@@ -744,30 +744,54 @@
   });
 
   // ---------- Silinenler (v2.0.2) ----------
-  // 2.3.0 İz 5.6: işlem geçmişinden silinen not / telefon / haciz ayrı süzgeçte.
-  const TRASH_GROUPS = { row: ["row", "tab", "column"], document: ["document"], free: ["free-sheet", "free-row", "free-column"], money: ["payment", "cash", "plan", "plan-entry"], invoice: ["invoice"], history: ["note", "phone", "lien"] };
-  let trashItems = [];
-  function renderTrash() {
-    const body = $("#adm-trash");
-    const group = TRASH_GROUPS[$("#adm-trash-kind").value];
-    const items = group ? trashItems.filter(item => group.includes(item.kind)) : trashItems;
-    body.innerHTML = items.length
-      ? items
-          .map(
-            item => `<tr data-id="${esc(item.id)}"><td>${esc(HOF.formatDateTime(item.deletedAt))}</td><td>${esc(item.actorName || "—")}</td><td><span class="adm-kind">${esc(item.kindLabel)}</span></td><td class="adm-detail"><b>${esc(item.title || "—")}</b>${item.detail ? `<small>${esc(item.detail)}</small>` : ""}<small class="adm-trash-note${item.restorable ? "" : " is-blocked"}">${esc(item.note || "")}</small></td><td class="adm-right">${item.restorable ? '<button type="button" class="hof-button hof-button-small" data-restore>Geri Yükle</button>' : ""}</td></tr>`,
-          )
-          .join("")
-      : `<tr><td colspan="5">${trashItems.length ? "Bu türde silinen yok." : "Silinen bir şey yok."}</td></tr>`;
+  // 2.5.8 (15/4): arama, süzgeç ve sayfalama sunucudadır (server/lib/trash-list.mjs); adres ve sayfa düğmeleri Değişiklik Geçmişi'ninkidir (hof-gecmis.js).
+  let trashPage = 1;
+  let trashTurn = 0; // geç gelen eski yanıt yeni süzgecin üstüne yazılmaz
+  const trashFilter = () => ({ q: $("#adm-trash-q").value.trim(), type: $("#adm-trash-kind").value, user: $("#adm-trash-user").value, from: $("#adm-trash-from").value, to: $("#adm-trash-to").value });
+  const trashRow = item =>
+    `<tr data-id="${esc(item.id)}"><td>${esc(HOF.formatDateTime(item.deletedAt))}</td><td>${esc(item.actorName || "—")}</td><td><span class="adm-kind">${esc(item.kindLabel)}</span></td><td class="adm-detail"><b>${esc(item.title || "—")}</b>${item.detail ? `<small>${esc(item.detail)}</small>` : ""}<small class="adm-trash-note${item.restorable ? "" : " is-blocked"}">${esc(item.note || "")}</small></td><td class="adm-right">${item.restorable ? '<button type="button" class="hof-button hof-button-small" data-restore>Geri Yükle</button>' : ""}</td></tr>`;
+  function renderTrash(data, filter) {
+    const filtered = Object.values(filter).some(Boolean);
+    $("#adm-trash").innerHTML = data.rows.length ? data.rows.map(trashRow).join("") : `<tr><td colspan="5">${filtered ? "Bu süzgece uyan silinen yok." : "Silinen bir şey yok."}</td></tr>`;
+    $("#adm-trash-pager").innerHTML = HOF.gecmis.pagerHtml(data);
+    // Seçili kişinin son silineni geri yüklendiyse kişi listeden düşer: süzgeç sessizce "Herkes"e dönmesin, seçim ekranda kalsın.
+    const select = $("#adm-trash-user");
+    const chosen = select.selectedOptions[0];
+    const people = chosen?.value && !data.people.some(item => item.id === chosen.value) ? [...data.people, { id: chosen.value, name: chosen.textContent }] : data.people;
+    select.innerHTML = `<option value="">Herkes</option>${people.map(item => `<option value="${esc(item.id)}">${esc(item.name)}</option>`).join("")}`;
+    select.value = filter.user;
   }
   async function loadTrash() {
+    const mine = (trashTurn += 1);
+    const filter = trashFilter();
     try {
-      trashItems = await HOF.api("/api/admin/trash");
-      renderTrash();
+      // tz: "Başlangıç / Bitiş" ve aranan gün, satırda yazan silinme günüyle aynı saat diliminde.
+      const data = await HOF.api(`/api/admin/trash?${HOF.gecmis.queryOf(filter, { page: trashPage, tz: Intl.DateTimeFormat().resolvedOptions().timeZone })}`);
+      if (mine !== trashTurn) return;
+      trashPage = data.page;
+      renderTrash(data, filter);
     } catch (error) {
+      if (mine !== trashTurn) return;
       $("#adm-trash").innerHTML = `<tr><td colspan="5">${esc(error.message)}</td></tr>`;
+      $("#adm-trash-pager").innerHTML = "";
     }
   }
-  $("#adm-trash-kind").addEventListener("change", renderTrash);
+  const searchTrash = () => {
+    trashPage = 1;
+    loadTrash();
+  };
+  for (const id of ["kind", "user", "from", "to"]) $(`#adm-trash-${id}`).addEventListener("change", searchTrash);
+  let trashTyping = null;
+  $("#adm-trash-q").addEventListener("input", () => {
+    clearTimeout(trashTyping);
+    trashTyping = setTimeout(searchTrash, 350);
+  });
+  $("#adm-trash-pager").addEventListener("click", event => {
+    const button = event.target.closest("[data-page]");
+    if (!button) return;
+    trashPage = Number(button.dataset.page);
+    loadTrash();
+  });
   $("#adm-trash").addEventListener("click", async event => {
     const button = event.target.closest("[data-restore]");
     if (!button) return;
