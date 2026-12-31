@@ -1,0 +1,17 @@
+// Öbür mobil listeler + "Listeye Dön": node ek-listeler.mjs <ağaç>
+const [agac] = process.argv.slice(2);
+const { boot } = await import(`${agac}/test/banka-210-ortak.mjs`); const { ADMIN_PASSWORD } = await import(`${agac}/test/helpers.mjs`);
+const { createRequire } = await import("node:module"); const { chromium } = createRequire("/home/user/ofis---y-netimi/test/e2e/x.mjs")("playwright");
+const side = await boot({}); const ok = async p => { const r = await p; if (r.status !== 200) throw Error(JSON.stringify(r).slice(0, 300)); return r.data; };
+let ilk; for (let i = 1; i <= 30; i++) { const a = await ok(side.api.post("/api/workspace/accounts", { name: `Örnek Cari ${i}`, type: "customer" })); ilk ??= a.id; }
+for (let i = 1; i <= 35; i++) await ok(side.api.post(`/api/workspace/accounts/${ilk}/entries`, { kind: "debt", amount: String(i), note: `Hareket ${i}` }));
+const u = await ok(side.api.post("/api/workspace/stock", { name: "Ürün", unit: "Adet", unitPrice: "5", openingQty: "100", openingPay: "none" })); for (let i = 1; i <= 35; i++) await ok(side.api.post(`/api/workspace/stock/${u.id}/moves`, { kind: "out", qty: "1", note: `Çıkış ${i}` }));
+console.log("sunucu: cari kartı", (await ok(side.api.get(`/api/mobil/accounts/${ilk}`))).ledger.length, "hareket; stok kartı", (await ok(side.api.get(`/api/mobil/stock/${u.id}`))).moves.length, "hareket; rapor cari araması 'Örnek'", (await ok(side.api.get(`/api/mobil/accounts/search?q=${encodeURIComponent("Örnek")}`))).length, "/ 30");
+const b = await chromium.launch(); const c = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }); const page = await c.newPage();
+await page.goto(`${side.server.base}/mobil/`); await page.fill("#username", "admin"); await page.fill("#password", ADMIN_PASSWORD); await page.click("#login-submit"); await page.waitForSelector(".summary-grid");
+await page.click('.bottom-nav [data-nav="accounts"]'); await page.waitForSelector(".list-item"); await page.fill("#list-search", "Cari 2"); await page.waitForTimeout(700); await page.evaluate(() => [...document.querySelectorAll(".list-item")].at(-1).scrollIntoView());
+console.log("arama 'Cari 2':", await page.locator(".list-item").count(), "satır, kaydırma", await page.evaluate(() => Math.round(scrollY))); await page.locator(".list-item").last().click(); await page.waitForSelector("[data-action=back]"); await page.click("[data-action=back]"); await page.waitForSelector(".list-item"); await page.waitForTimeout(400);
+console.log("Listeye Dön sonrası: arama kutusu", JSON.stringify(await page.inputValue("#list-search")), "satır", await page.locator(".list-item").count(), "kaydırma", await page.evaluate(() => Math.round(scrollY)));
+await page.click(`[data-detail="accounts:${ilk}"]`); await page.waitForSelector(".entry-row"); console.log("cari kartında görünen", await page.locator(".entry-row").count(), "| yazı:", /30|hepsi|devam/i.test((await page.textContent("#content")).replace(/Hareket \d+|₺[\d.,]+|\d\d\.\d\d\.\d{4}/g, "")) );
+await page.click('.bottom-nav [data-nav="stock"]'); await page.waitForSelector(".list-item"); await page.click(".list-item"); await page.waitForSelector(".entry-row"); console.log("stok kartında görünen", await page.locator(".entry-row").count(), "| PDF düğmesi", await page.locator("[data-account-statement]").count());
+await b.close(); await side.server.close(); process.exit(0);

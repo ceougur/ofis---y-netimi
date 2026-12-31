@@ -1,0 +1,43 @@
+(node:30967) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+## 2 ileti yok (WhatsApp'ı Bağla): TOPLAM 24 çağrı / 24 saat (2880 işçi turu)
+   23 × GET <WABA>/subscribed_apps [200] ← Object.ensureHook (connection.mjs:772) ← Object.maintain (queue.mjs:2325)
+   1 × POST <WABA>/subscribed_apps [200] ← registerHook (connection.mjs:727) ← register (connection.mjs:758) ← Object.ensureHook (connection.mjs:766) ← Object.maintain (queue.mjs:2325)
+
+## 4 teslim bekliyor: TOPLAM 32 çağrı / 24 saat (2883 işçi turu) — 3 ileti kabul edildi, teslim bildirimi gelmedi (Meta'daki ileti: 3)
+   23 × GET <WABA>/subscribed_apps [200] ← Object.ensureHook (connection.mjs:772) ← Object.maintain (queue.mjs:2325)
+   3 × POST <NUMARA>/media [200] ← prepare (queue.mjs:1925) ← runJob (queue.mjs:1736) ← Object.step (queue.mjs:1615)
+   3 × POST <NUMARA>/messages [200] ← runJob (queue.mjs:1825) ← Object.step (queue.mjs:1615)
+   1 × GET <WABA>/message_templates [200] ← readTemplate (queue.mjs:399) ← checkTemplate (queue.mjs:391) ← Object.createBatch (queue.mjs:853)
+   1 × GET <NUMARA>?sınır [200] ← dailyLimit (queue.mjs:427) ← Object.createBatch (queue.mjs:854)
+   1 × POST <WABA>/subscribed_apps [200] ← registerHook (connection.mjs:727) ← register (connection.mjs:758) ← Object.ensureHook (connection.mjs:766) ← Object.maintain (queue.mjs:2325)
+
+## 4b teslim edildi: TOPLAM 35 çağrı / 24 saat (2883 işçi turu) — bildirim geldi: true; durumlar [{"state":"delivered","n":3}]
+   23 × GET <WABA>/subscribed_apps [200] ← Object.ensureHook (connection.mjs:772) ← Object.maintain (queue.mjs:2325)
+   3 × POST <NUMARA>/media [200] ← prepare (queue.mjs:1925) ← runJob (queue.mjs:1736) ← Object.step (queue.mjs:1615)
+   3 × POST <NUMARA>/messages [200] ← runJob (queue.mjs:1825) ← Object.step (queue.mjs:1615)
+   3 × DELETE <MEDYA/ŞABLON> [200] ← Object.maintain (queue.mjs:2284)
+   1 × GET <WABA>/message_templates [200] ← readTemplate (queue.mjs:399) ← checkTemplate (queue.mjs:391) ← Object.createBatch (queue.mjs:853)
+   1 × GET <NUMARA>?sınır [200] ← dailyLimit (queue.mjs:427) ← Object.createBatch (queue.mjs:854)
+   1 × POST <WABA>/subscribed_apps [200] ← registerHook (connection.mjs:727) ← register (connection.mjs:758) ← Object.ensureHook (connection.mjs:766) ← Object.maintain (queue.mjs:2325)
+
+## 5 bekleyen ileti (günlük sınır 1, 5 kişi): TOPLAM 174 çağrı / 24 saat (2881 işçi turu) — durumlar [{"state":"accepted","n":1},{"state":"limited","n":4}]
+   143 × GET <WABA>/message_templates [200] ← readTemplate (queue.mjs:399) ← checkTemplate (queue.mjs:391) ← watch (queue.mjs:1568) ← Object.step (queue.mjs:1608)
+   23 × GET <WABA>/subscribed_apps [200] ← Object.ensureHook (connection.mjs:772) ← Object.maintain (queue.mjs:2325)
+   3 × GET <NUMARA>?sınır [200] ← dailyLimit (queue.mjs:427) ← watch (queue.mjs:1586) ← Object.step (queue.mjs:1608)
+   1 × GET <WABA>/message_templates [200] ← readTemplate (queue.mjs:399) ← checkTemplate (queue.mjs:391) ← Object.createBatch (queue.mjs:853)
+   1 × GET <NUMARA>?sınır [200] ← dailyLimit (queue.mjs:427) ← Object.createBatch (queue.mjs:854)
+   1 × POST <WABA>/subscribed_apps [200] ← registerHook (connection.mjs:727) ← register (connection.mjs:758) ← Object.ensureHook (connection.mjs:766) ← Object.maintain (queue.mjs:2325)
+   1 × POST <NUMARA>/media [200] ← prepare (queue.mjs:1925) ← runJob (queue.mjs:1736) ← Object.step (queue.mjs:1615)
+   1 × POST <NUMARA>/messages [200] ← runJob (queue.mjs:1825) ← Object.step (queue.mjs:1615)
+
+## 6 bekleyen ileti + Meta şablon okumasını reddediyor (22 saat): TOPLAM 1336 çağrı / 24 saat (2641 işçi turu) — durumlar [{"state":"accepted","n":1},{"state":"limited","n":4}]
+   1311 × GET <WABA>/message_templates [400] ← readTemplate (queue.mjs:399) ← checkTemplate (queue.mjs:391) ← watch (queue.mjs:1568) ← Object.step (queue.mjs:1608)
+   22 × GET <WABA>/subscribed_apps [200] ← Object.ensureHook (connection.mjs:772) ← Object.maintain (queue.mjs:2325)
+   3 × GET <NUMARA>?sınır [200] ← dailyLimit (queue.mjs:427) ← watch (queue.mjs:1586) ← Object.step (queue.mjs:1608)
+
+## 6b bekleyen ileti + Meta bütün okumaları reddediyor (22 saat): TOPLAM 2294 çağrı / 24 saat (2641 işçi turu)
+   1311 × GET <WABA>/message_templates [400] ← readTemplate (queue.mjs:399) ← checkTemplate (queue.mjs:391) ← watch (queue.mjs:1568) ← Object.step (queue.mjs:1608)
+   961 × GET <NUMARA>?sınır [400] ← dailyLimit (queue.mjs:427) ← watch (queue.mjs:1586) ← Object.step (queue.mjs:1608)
+   22 × GET <WABA>/subscribed_apps [400] ← Object.ensureHook (connection.mjs:772) ← Object.maintain (queue.mjs:2325)

@@ -1,0 +1,9 @@
+MB kilit 30.11 iken indirim: 200
+YB kilit 30.11 iken indirim: 200
+FT kilit 30.11 iken indirim: 200
+Gelir Tablosu Kasım: 600=24000 602=12000 | Aralık: 611=3600
+MB 25.01 hatırlatma 1760 bakiye 8800 | takvim 2027-01-20 1760
+YB 25.01 hatırlatma 1760 bakiye 8800 | takvim 2027-01-20 1760
+FT 25.01 hatırlatma 1760 bakiye 8800 | takvim 2027-01-20 1760
+fatura: {"payState":"overdue","payStateLabel":"Vadesi Geçti","paid":2000,"open":10000}
+liste: {"payState":"overdue","payStateLabel":"Vadesi Geçti","paid":2000,"open":10000}

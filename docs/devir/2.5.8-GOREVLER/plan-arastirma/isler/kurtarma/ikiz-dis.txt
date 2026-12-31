@@ -1,0 +1,99 @@
+(node:3461) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+ "dizi": 8,
+ "ayni": 0,
+ "fark": 8,
+ "istisna": 0,
+ "istisnaOteki": 0,
+ "ret": 0,
+ "retler": {},
+ "yol": {
+  "fatura-sil-geri": {
+   "dizi": 2,
+   "ayni": 0,
+   "fark": 2,
+   "istisna": 0,
+   "ret": 0
+  },
+  "pesin-taksitli-sil-geri": {
+   "dizi": 2,
+   "ayni": 0,
+   "fark": 2,
+   "istisna": 0,
+   "ret": 0
+  },
+  "alis-sil-geri": {
+   "dizi": 2,
+   "ayni": 0,
+   "fark": 2,
+   "istisna": 0,
+   "ret": 0
+  },
+  "iade-sil-geri": {
+   "dizi": 2,
+   "ayni": 0,
+   "fark": 2,
+   "istisna": 0,
+   "ret": 0
+  }
+ }
+}
+dizi 1 (fatura-sil-geri): bakiye, Gecikmiş Borç, stok Ürün, defter 120, defter 600
+  kart 560.00 -77 (1 tk -64)
+  fatura 437.40 -20
+  satis 1170.00 -69
+  credit 1450.77 -67
+  satis 1110.00 -67
+  HEDEF fatura-siler 224.70 -61 fatura 1
+  GERİ AL (geri-yukle)
+  A {"bakiye":138923,"gecikmis":138923,"kart":["56000/0/27923/active"]}
+  B {"bakiye":182663,"gecikmis":182663,"kart":["56000/0/27923/active"]} {"stok Ürün":43740,"defter 120":-43740,"defter 600":43740}
+dizi 2 (pesin-taksitli-sil-geri): bakiye, Gecikmiş Borç, kart, kasa cash, stok Ürün, defter 100, defter 120, defter 600
+  kart 211.10 -80 (3 tk -63)
+  credit 74.11 -75
+  pesin-taksitli 536.80 -20 (322.08 peşin, 3 tk -3)
+  HEDEF pesin-taksitli-siler 1224.70 -70 fatura 1
+  GERİ AL (geri-yukle)
+  A {"bakiye":13699,"gecikmis":13699,"kart":["21110/0/13699/active","yok"]}
+  B {"bakiye":35171,"gecikmis":20856,"kart":["21110/0/13699/active","21472/0/21472/active"]} {"kasa cash":-32208,"stok Ürün":53680,"defter 100":-32208,"defter 120":-21472,"defter 600":53680}
+dizi 3 (alis-sil-geri): bakiye, Gecikmiş Borç, stok Ürün, defter 120, defter 153
+  kart 371.40 -76 (1 tk -71)
+  credit 233.69 -74
+  cek (senet) 972.60 -73
+  fatura 1110.00 -20
+  alis 1260.00 -20
+  HEDEF alis-siler 464.40 -69 fatura 1
+  GERİ AL (geri-yukle)
+  A {"bakiye":27511,"gecikmis":27511,"kart":["37140/37140/0/active"]}
+  B {"bakiye":-98489,"gecikmis":0,"kart":["37140/37140/0/active"]} {"stok Ürün":-126000,"defter 120":126000,"defter 153":-126000}
+dizi 4 (iade-sil-geri): bakiye, stok Ürün, defter 120, defter 610
+  kart 850.00 -80 (3 tk -53)
+  taksit 380.48 -78 kart 1
+  credit 694.19 -78
+  fatura 70.00 -20
+  iade 63.00 -10 fatura 1
+  HEDEF iade-siler 524.40 -72 fatura 1
+  GERİ AL (geri-yukle)
+  A {"bakiye":-15467,"gecikmis":0,"kart":["85000/38048/0/active"]}
+  B {"bakiye":-21767,"gecikmis":0,"kart":["85000/38048/0/active"]} {"stok Ürün":-6300,"defter 120":6300,"defter 610":-6300}
+dizi 5 (fatura-sil-geri): bakiye, stok Ürün, defter 120, defter 600
+  kart 223.90 -74 (4 tk -74)
+  taksit 280.17 -69 kart 1
+  alis 800.00 -20
+  satis 798.60 -59
+  fatura 1032.70 -20
+  HEDEF fatura-siler 415.70 -51 fatura 1
+  GERİ AL (geri-yukle)
+  in 1269.99 -47
+  A {"bakiye":-132766,"gecikmis":0,"kart":["22390/28017/0/active"]}
+  B {"bakiye":-29496,"gecikmis":0,"kart":["22390/28017/0/active"]} {"stok Ürün":103270,"defter 120":-103270,"defter 600":103270}
+dizi 6 (pesin-taksitli-sil-geri): bakiye, kart, kasa cash, stok Ürün, defter 100, defter 120, defter 600
+  kart 1080.00 -80 (4 tk -60)
+  satis 220.00 -75
+  pesin-taksitli 1366.80 -20 (410.04 peşin, 6 tk 0)
+  HEDEF pesin-taksitli-siler 534.50 -67 fatura 1
+  GERİ AL (geri-yukle)
+  fatura 87.80 -20
+  A {"bakiye":138780,"gecikmis":84780,"kart":["108000/0/108000/active","yok"]}
+  B {"bakiye":234456,"gecikmis":84780,"kart":["108000/0/108000/active","95676/0/95676/active"]} {"kasa cash":-41004,"stok Ürün":136680,"defter 100":-41004,"defter 120":-95676,"defter 600":136680}

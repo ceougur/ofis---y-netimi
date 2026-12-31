@@ -1,0 +1,49 @@
+--- plans.asil.mjs	2026-12-31 02:23:34.147464071 +0000
++++ kopya/server/routes/plans.mjs	2026-12-31 02:25:04.216838013 +0000
+@@ -1220,12 +1220,23 @@
+       assertCloseOpen(planId, "Kart geri yüklenemez.");
+       if (head.accountId && store.get("SELECT 1 AS found FROM accounts WHERE id = ? AND deleted_at IS NOT NULL", head.accountId)) accounts()?.assertUnlocked?.(head.accountId, "kartla birlikte geri yüklenemez");
+     }
+-    const plan = store.get("SELECT id, account_id AS accountId, total, status, covers_balance AS covers, invoice_id AS invoiceId FROM plans WHERE id = ?", planId);
+-    if (!plan || !plan.covers || plan.invoiceId || plan.status === "closed" || !plan.accountId || !accounts()?.exists?.(plan.accountId)) return;
+-    const left = roundMoney(Math.max(0, (Number(plan.total) || 0) - netPaid(plan.id)));
+-    // Kart silinmişken tahsilatları bakiyede yok: geri gelince bakiye net tahsilat kadar düşer (3. gözden geçirme).
+-    const free = roundMoney(uncoveredDebt(plan.accountId, user, plan.id) - netPaid(plan.id));
+-    if (left > free + 0.005) throw new HttpError(409, `Bu kart carinin o günkü borcunu taksitlendiriyordu; borç bu arada azaldı (taksitlendirilebilecek borç ${tl(free)}, kartın kalanı ${tl(left)}). Kart geri yüklenmez; kalan borç için cari kartında + Taksit Planı → Carinin Mevcut Borcu ile yeni kart açın.`, { code: "cover-exceeds", free });
++  }
++  // Geri yüklenen Mevcut Borç kartı: kartların görünen Kalan'ı carinin borcunu aşıyorsa (borç silinmiş / azaltılmış ya da başka karta alınmış) geri yüklenmez. İşlemin içinde, kart yazıldıktan sonra.
++  function assertRestoredFits(planId, user) {
++    const plan = store.get("SELECT account_id AS accountId, status, covers_balance AS covers, invoice_id AS invoiceId FROM plans WHERE id = ?", planId);
++    if (!plan?.covers || plan.invoiceId || plan.status === "closed" || !plan.accountId) return;
++    const account = accounts()?.detail?.(plan.accountId, user, { withRemaining: false });
++    if (!account) return;
++    const queue = queueByLedger(plan.accountId, account.ledger);
++    let covered = 0;
++    for (const row of account.plans || []) {
++      const card = store.get("SELECT covers_balance AS covers, status, close_rule AS closeRule FROM plans WHERE id = ?", row.id);
++      if (!card || waivesRemaining(card)) continue;
++      const own = card.covers ? Math.max(0, (Number(row.totals?.total) || 0) - (Number(row.totals?.paid) || 0)) : 0;
++      covered = roundMoney(covered + (queue ? shownTotalsOf(row, queue)?.remaining ?? own : own));
++    }
++    const debt = Math.max(0, Number(account.totals?.balance) || 0);
++    if (covered > debt + 0.005) throw new HttpError(409, `DENEME: kartların kalanı ${tl(covered)}, carinin borcu ${tl(debt)}`, { code: "cover-exceeds" });
+   }
+   // v2.0.26 (gözden geçirme G1): kapatılan kartın vazgeçilen kalanı ana defterde kapatıldığı gün 689'a yazılır (routes/ledger.mjs:
+   // closed_at, 2.0.13 öncesi kapatılmışta son güncelleme günü; Kayıt Tarihi'nden önce değil). O gün kapanmış dönemdeyse kart yeniden
+@@ -2654,5 +2665,5 @@
+   // ikinci kez saymaz; aktarma "kartı var" der.
+   const linkedCases = source => new Set(store.all("SELECT case_key AS k FROM plans WHERE deleted_at IS NULL AND case_key <> '' AND case_source = ?", source || "").map(row => row.k));
+ 
+-  return { shownTotalsOf, queueSummaryOf, queueLedger: (plan, ledger, queue, day) => withQueue(plan, ledger, queue, day), queueAll: queueOf, uncoveredDebt, invoiceCovers, invoiceShares, assertRestorable, assertCloseOpen, bouncedOf, assertRoom, collectRoom: planId => roomOf(planId)?.left ?? null, closeDayOf, trimCovers, shrinkPlan, shrinkListed, shrinkTail, heldOwnRemaining, cutTargets, settleCoverOnCancel, debtCovers, shrinkForDebt, regrowForDebt, hasOpenCover, hasShrinkableCover, leftOf, signedLeftOf, syncInvoiceCard, cashEntries, dueItems, openItems, fingerprint, ledgerPlansByAccount, list, detail, forCase, entriesForCase, summariesByAccount, forAccount, createForAccount, removeForInvoice, growForInvoice, followAccount, countForAccount, receiptSeq, nextRef, validDistribution: distributionInput, resolveGroups, groupTree, ensureGroup, groupFinder,createScheduled, scheduledStart, lockedStartReason, adoptPayment, adoptAccountEntry, linkedCases };
++  return { shownTotalsOf, queueSummaryOf, queueLedger: (plan, ledger, queue, day) => withQueue(plan, ledger, queue, day), queueAll: queueOf, uncoveredDebt, invoiceCovers, invoiceShares, assertRestorable, assertRestoredFits, assertCloseOpen, bouncedOf, assertRoom, collectRoom: planId => roomOf(planId)?.left ?? null, closeDayOf, trimCovers, shrinkPlan, shrinkListed, shrinkTail, heldOwnRemaining, cutTargets, settleCoverOnCancel, debtCovers, shrinkForDebt, regrowForDebt, hasOpenCover, hasShrinkableCover, leftOf, signedLeftOf, syncInvoiceCard, cashEntries, dueItems, openItems, fingerprint, ledgerPlansByAccount, list, detail, forCase, entriesForCase, summariesByAccount, forAccount, createForAccount, removeForInvoice, growForInvoice, followAccount, countForAccount, receiptSeq, nextRef, validDistribution: distributionInput, resolveGroups, groupTree, ensureGroup, groupFinder,createScheduled, scheduledStart, lockedStartReason, adoptPayment, adoptAccountEntry, linkedCases };
+ }
+--- trash.asil.mjs	2026-12-31 02:25:04.172871193 +0000
++++ kopya/server/routes/trash.mjs	2026-12-31 02:25:04.222309975 +0000
+@@ -325,6 +325,7 @@
+           store.run(`UPDATE plans SET ${FREEZE_CLOSE}, deleted_at = NULL, deleted_by = NULL, updated_by = ?, updated_at = ? WHERE id = ?`, user.id, now(), plan.id);
+           // Kartın carisi (v2.0.6) sonradan silindiyse o da geri gelir; kart sahipsiz kalmaz.
+           store.run("UPDATE accounts SET deleted_at = NULL, deleted_by = NULL, updated_by = ?, updated_at = ? WHERE deleted_at IS NOT NULL AND id = (SELECT account_id FROM plans WHERE id = ?)", user.id, now(), plan.id);
++          plans?.assertRestoredFits?.(plan.id, user);
+           audit(user, "plan.restored", plan.id, { name: plan.name });
+         },
+         guard: k7.guard,

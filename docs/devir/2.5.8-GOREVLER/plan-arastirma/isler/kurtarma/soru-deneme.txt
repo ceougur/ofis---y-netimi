@@ -1,0 +1,19 @@
+(node:14855) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+## birlikte silinen 3 alış, biri yeniden girilmiş
+   önce -8000
+   silinince 0
+   geri: 200 Alış Faturası YT-101 geri geldi (bütün etkileriyle).
+   geri: 500 Sunucu işlemi tamamlayamadı.
+   geri: 200 Alış Faturası YT-103 geri geldi (bütün etkileriyle).
+   sonra -8000
+## iade geri geliyor, aslı Silinenler'de
+   iade geri yükle: 200 Satıştan İade Faturası IAD2026000000001 geri geldi (bütün etkileriyle).
+   bakiye -30000
+   aslı geri yükle: 200 Satış Faturası FIS2026000000001 geri geldi (bütün etkileriyle).
+   bakiye 60000
+## cariye stok satışı, sonra cari silinmiş
+   önce 100000
+   hareket geri: 200 Stok hareketi geri eklendi (carisi silindiği için yalnız miktar olarak).
+   cari geri: 200 “Ali” carisi geri geldi.
+   sonra bakiye 0 stok 6 Silinenler'de kalan 0

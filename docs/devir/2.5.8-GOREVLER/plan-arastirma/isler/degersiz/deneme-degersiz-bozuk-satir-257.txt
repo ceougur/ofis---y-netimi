@@ -1,0 +1,49 @@
+TAP version 13
+# (node:14411) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.7 1.9 — bozuk Değersiz satırları tek tek silinir
+    # Subtest: bir cari, iki şüpheli kaydın birer bozuk satırı: ikisi de silinir, uyarı biter
+    ok 1 - bir cari, iki şüpheli kaydın birer bozuk satırı: ikisi de silinir, uyarı biter
+      ---
+      duration_ms: 599.508821
+      type: 'test'
+      ...
+    # Subtest: bir şüpheli kaydın iki bozuk satırı: ikisi de silinir
+    ok 2 - bir şüpheli kaydın iki bozuk satırı: ikisi de silinir
+      ---
+      duration_ms: 392.523518
+      type: 'test'
+      ...
+    # Subtest: iki caride birer bozuk satır: ikisi de silinir
+    ok 3 - iki caride birer bozuk satır: ikisi de silinir
+      ---
+      duration_ms: 551.309951
+      type: 'test'
+      ...
+    # Subtest: bozuk satır dururken YENİ bozuk satır oluşturacak kayıt yine reddedilir (aynı caride ve başka caride)
+    ok 4 - bozuk satır dururken YENİ bozuk satır oluşturacak kayıt yine reddedilir (aynı caride ve başka caride)
+      ---
+      duration_ms: 537.844937
+      type: 'test'
+      ...
+    # Subtest: G14: adı '(S12)' ile biten cari uyarıda tam adıyla yazılır, karar numarası yazılmaz
+    ok 5 - G14: adı '(S12)' ile biten cari uyarıda tam adıyla yazılır, karar numarası yazılmaz
+      ---
+      duration_ms: 124.085187
+      type: 'test'
+      ...
+    1..5
+ok 1 - 2.5.7 1.9 — bozuk Değersiz satırları tek tek silinir
+  ---
+  duration_ms: 2924.392582
+  type: 'suite'
+  ...
+1..1
+# tests 5
+# suites 1
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3608.226614

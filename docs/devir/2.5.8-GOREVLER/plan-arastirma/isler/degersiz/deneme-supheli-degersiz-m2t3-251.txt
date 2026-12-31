@@ -1,0 +1,140 @@
+TAP version 13
+# (node:12568) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.1 M2 tur 3 — S-M2T2-1 = A: Değersiz satırı olan caride eksiye götüren iptal / iade her durumda ret
+    # Subtest: avanslı caride tam iade → 409 'İade faturası kaydedilemez' (Değersiz olmasaydı da 2.476,45 alacaklı); iade yazılmaz, bakiye −2.576,45
+    ok 1 - avanslı caride tam iade → 409 'İade faturası kaydedilemez' (Değersiz olmasaydı da 2.476,45 alacaklı); iade yazılmaz, bakiye −2.576,45
+      ---
+      duration_ms: 1250.75512
+      type: 'test'
+      ...
+    # Subtest: iletideki 'ne yapmalı' işe yarar: Değersiz satırı silinince aynı iptal kabul, bakiye −2.476,45, Mutabakat tamam
+    ok 2 - iletideki 'ne yapmalı' işe yarar: Değersiz satırı silinince aynı iptal kabul, bakiye −2.476,45, Mutabakat tamam
+      ---
+      duration_ms: 1238.775436
+      type: 'test'
+      ...
+    # Subtest: iki Değersiz satırı (1.000 + 2.000 @17.09): avanslı iptal 409, ileti son satırı ve toplamı anlatır
+    ok 3 - iki Değersiz satırı (1.000 + 2.000 @17.09): avanslı iptal 409, ileti son satırı ve toplamı anlatır
+      ---
+      duration_ms: 1021.581149
+      type: 'test'
+      ...
+    # Subtest: Değersiz satırı OLMAYAN avanslı caride iptal kabul (denetim okumaz), bakiye −2.476,45
+    ok 4 - Değersiz satırı OLMAYAN avanslı caride iptal kabul (denetim okumaz), bakiye −2.476,45
+      ---
+      duration_ms: 946.322428
+      type: 'test'
+      ...
+    # Subtest: bakiyeyi DÜŞÜRMEYEN işlem eksi caride de kabul: iadenin Düzenle'si iadeyi küçültünce (eksi bakiye azalır)
+    not ok 5 - bakiyeyi DÜŞÜRMEYEN işlem eksi caride de kabul: iadenin Düzenle'si iadeyi küçültünce (eksi bakiye azalır)
+      ---
+      duration_ms: 848.653592
+      type: 'test'
+      location: '/tmp/claude-0/s/464153500745/scratchpad/plan258/isler/degersiz/kopya/test/supheli-degersiz-m2t3-251.test.mjs:117:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        kısmi iade: 409 {"ok":false,"error":"İade faturası kaydedilemez: bu faturanın 23,55 TL'si değersiz yazılmış; işlemden sonra faturadan 0,00 TL kalırdı. Önce Değersiz Alacak satırını silin, bu işlemi yapın, kalan tutar için Değersiz Alacak'ı yeniden yazın. Hiçbir şey kaydedilmedi.","code":"doubtful-writeoff-invoice","writeOffMinor":2355,"limitMinor":0}
+        
+        409 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 409
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///tmp/claude-0/s/464153500745/scratchpad/plan258/isler/degersiz/kopya/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///tmp/claude-0/s/464153500745/scratchpad/plan258/isler/degersiz/kopya/test/supheli-degersiz-m2t3-251.test.mjs:125:20)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# (node:12568) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:12568) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+    # Subtest: kilitli dönemde dönem kilidi iletisi önce gelir (Değersiz denetimi değil)
+    ok 6 - kilitli dönemde dönem kilidi iletisi önce gelir (Değersiz denetimi değil)
+      ---
+      duration_ms: 1568.042468
+      type: 'test'
+      ...
+    1..6
+not ok 1 - 2.5.1 M2 tur 3 — S-M2T2-1 = A: Değersiz satırı olan caride eksiye götüren iptal / iade her durumda ret
+  ---
+  duration_ms: 6875.342799
+  type: 'suite'
+  location: '/tmp/claude-0/s/464153500745/scratchpad/plan258/isler/degersiz/kopya/test/supheli-degersiz-m2t3-251.test.mjs:53:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 2.5.1 M2 tur 3 — S-M2T2-2 = A: Değersiz'den sonra fatura TUTARININ Düzenle ile düşürülmesi iade gibi reddedilir
+    # Subtest: 2.900 → 100 → 409 'Fatura düzenlenemez' (düzenlemeden sonra 2.376,45 alacaklı); fatura 2.900 kalır, bakiye 423,55
+    ok 1 - 2.900 → 100 → 409 'Fatura düzenlenemez' (düzenlemeden sonra 2.376,45 alacaklı); fatura 2.900 kalır, bakiye 423,55
+      ---
+      duration_ms: 831.948075
+      type: 'test'
+      ...
+    # Subtest: avanslı caride 2.900 → 2.800 → 409 (eksiyi büyütür); bakiye −2.576,45
+    ok 2 - avanslı caride 2.900 → 2.800 → 409 (eksiyi büyütür); bakiye −2.576,45
+      ---
+      duration_ms: 799.806661
+      type: 'test'
+      ...
+    # Subtest: tutar artışı (2.900 → 3.000) ve eksiye düşürmeyen azalış (ek borçlu caride 2.900 → 2.000) kabul; Mutabakat tamam
+    not ok 3 - tutar artışı (2.900 → 3.000) ve eksiye düşürmeyen azalış (ek borçlu caride 2.900 → 2.000) kabul; Mutabakat tamam
+      ---
+      duration_ms: 1143.770423
+      type: 'test'
+      location: '/tmp/claude-0/s/464153500745/scratchpad/plan258/isler/degersiz/kopya/test/supheli-degersiz-m2t3-251.test.mjs:194:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        azalış: 409 {"ok":false,"error":"Fatura düzenlenemez: bu faturanın 23,55 TL'si değersiz yazılmış; işlemden sonra faturadan 0,00 TL kalırdı. Önce Değersiz Alacak satırını silin, bu işlemi yapın, kalan tutar için Değersiz Alacak'ı yeniden yazın. Hiçbir şey kaydedilmedi.","code":"doubtful-writeoff-invoice","writeOffMinor":2355,"limitMinor":0}
+        
+        409 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 409
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///tmp/claude-0/s/464153500745/scratchpad/plan258/isler/degersiz/kopya/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///tmp/claude-0/s/464153500745/scratchpad/plan258/isler/degersiz/kopya/test/supheli-degersiz-m2t3-251.test.mjs:203:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Düzenle'de cari değişirse (borç bu cariden çıkar) eski cari denetlenir: 409, eski carinin bakiyesi 223,55 kalır
+    ok 4 - Düzenle'de cari değişirse (borç bu cariden çıkar) eski cari denetlenir: 409, eski carinin bakiyesi 223,55 kalır
+      ---
+      duration_ms: 870.896338
+      type: 'test'
+      ...
+    # Subtest: tutarı DEĞİŞMEYEN Düzenle'de peşin tahsilat eklenmesi denetlenmez (tahsilattır; tutar düşürmesi değil) — cari eksiye gitse de kabul
+    ok 5 - tutarı DEĞİŞMEYEN Düzenle'de peşin tahsilat eklenmesi denetlenmez (tahsilattır; tutar düşürmesi değil) — cari eksiye gitse de kabul
+      ---
+      duration_ms: 840.861284
+      type: 'test'
+      ...
+    1..5
+not ok 2 - 2.5.1 M2 tur 3 — S-M2T2-2 = A: Değersiz'den sonra fatura TUTARININ Düzenle ile düşürülmesi iade gibi reddedilir
+  ---
+  duration_ms: 4487.932176
+  type: 'suite'
+  location: '/tmp/claude-0/s/464153500745/scratchpad/plan258/isler/degersiz/kopya/test/supheli-degersiz-m2t3-251.test.mjs:154:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..2
+# tests 11
+# suites 2
+# pass 9
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12072.819713

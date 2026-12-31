@@ -1,0 +1,75 @@
+== 05.11 aynı gün indirim
+   MB           toplam 12000 tahsil 0 AY 0 KALAN 12000 cari 12000 geciken 0 | 2000·2000·2000·2000·2000·2000
+   MB geç vade  toplam 12000 tahsil 0 AY 0 KALAN 12000 cari 12000 geciken 0 | 2000·2000·2000·2000·2000·2000
+   YB           toplam 12000 tahsil 0 AY 0 KALAN 12000 cari 12000 geciken 0 | 2000·2000·2000·2000·2000·2000
+   FT           toplam 12000 tahsil 0 AY 0 KALAN 12000 cari 12000 geciken 0 | 2000·2000·2000·2000·2000·2000
+   aynı gün MB  toplam 12000 tahsil 0 AY 1200 KALAN 10800 cari 10800 geciken 0 | 1800·1800·1800·1800·1800·1800
+   yıl içi MB   toplam 12000 tahsil 0 AY 0 KALAN 12000 cari 12000 geciken 0 | 2000·2000·2000·2000·2000·2000
+   yıl içi FT   toplam 12000 tahsil 0 AY 0 KALAN 12000 cari 12000 geciken 0 | 2000·2000·2000·2000·2000·2000
+== 08.12 2.000 tahsilat
+   MB           toplam 12000 tahsil 2000 AY 0 KALAN 10000 cari 10000 geciken 0 | 0·2000·2000·2000·2000·2000
+   MB geç vade  toplam 12000 tahsil 2000 AY 0 KALAN 10000 cari 10000 geciken 0 | 0·2000·2000·2000·2000·2000
+   YB           toplam 12000 tahsil 2000 AY 0 KALAN 10000 cari 10000 geciken 0 | 0·2000·2000·2000·2000·2000
+   FT           toplam 12000 tahsil 2000 AY 0 KALAN 10000 cari 10000 geciken 0 | 0·2000·2000·2000·2000·2000
+   aynı gün MB  toplam 12000 tahsil 2000 AY 1200 KALAN 8800 cari 8800 geciken 0 | 0·1600·1800·1800·1800·1800
+   yıl içi MB   toplam 12000 tahsil 2000 AY 0 KALAN 10000 cari 10000 geciken 0 | 0·2000·2000·2000·2000·2000
+   yıl içi FT   toplam 12000 tahsil 2000 AY 0 KALAN 10000 cari 10000 geciken 0 | 0·2000·2000·2000·2000·2000
+== 10.12 'yıl içi' kartlara 1.200 indirim
+   MB           toplam 12000 tahsil 2000 AY 0 KALAN 10000 cari 10000 geciken 0 | 0·2000·2000·2000·2000·2000
+   MB geç vade  toplam 12000 tahsil 2000 AY 0 KALAN 10000 cari 10000 geciken 0 | 0·2000·2000·2000·2000·2000
+   YB           toplam 12000 tahsil 2000 AY 0 KALAN 10000 cari 10000 geciken 0 | 0·2000·2000·2000·2000·2000
+   FT           toplam 12000 tahsil 2000 AY 0 KALAN 10000 cari 10000 geciken 0 | 0·2000·2000·2000·2000·2000
+   aynı gün MB  toplam 12000 tahsil 2000 AY 1200 KALAN 8800 cari 8800 geciken 0 | 0·1600·1800·1800·1800·1800
+   yıl içi MB   toplam 12000 tahsil 2000 AY 1200 KALAN 8800 cari 8800 geciken 0 | 0·1760·1760·1760·1760·1760
+   yıl içi FT   toplam 12000 tahsil 2000 AY 1200 KALAN 8800 cari 8800 geciken 0 | 0·1760·1760·1760·1760·1760
+== 05.01 devirden sonra
+   MB           toplam 12000 tahsil 2000 AY 0 KALAN 10000 cari 10000 geciken 0 | 0·2000·2000·2000·2000·2000
+   MB geç vade  toplam 12000 tahsil 2000 AY 0 KALAN 10000 cari 10000 geciken 0 | 0·2000·2000·2000·2000·2000
+   YB           toplam 12000 tahsil 2000 AY 0 KALAN 10000 cari 10000 geciken 0 | 0·2000·2000·2000·2000·2000
+   FT           toplam 12000 tahsil 2000 AY 0 KALAN 10000 cari 10000 geciken 0 | 0·2000·2000·2000·2000·2000
+   aynı gün MB  toplam 12000 tahsil 2000 AY 1200 KALAN 8800 cari 8800 geciken 0 | 0·1600·1800·1800·1800·1800
+   yıl içi MB   toplam 12000 tahsil 2000 AY 1200 KALAN 8800 cari 8800 geciken 0 | 0·1760·1760·1760·1760·1760
+   yıl içi FT   toplam 12000 tahsil 2000 AY 1200 KALAN 8800 cari 8800 geciken 0 | 0·1760·1760·1760·1760·1760
+== 10.01 öbür kartlara 1.200 indirim
+   MB           toplam 12000 tahsil 2000 AY 1200 KALAN 8800 cari 8800 geciken 0 | 0·1760·1760·1760·1760·1760
+   MB geç vade  toplam 12000 tahsil 2000 AY 1200 KALAN 8800 cari 8800 geciken 0 | 0·1760·1760·1760·1760·1760
+   YB           toplam 12000 tahsil 2000 AY 1200 KALAN 8800 cari 8800 geciken 0 | 0·1760·1760·1760·1760·1760
+   FT           toplam 12000 tahsil 2000 AY 1200 KALAN 8800 cari 8800 geciken 0 | 0·1760·1760·1760·1760·1760
+   aynı gün MB  toplam 12000 tahsil 2000 AY 1200 KALAN 8800 cari 8800 geciken 0 | 0·1600·1800·1800·1800·1800
+   yıl içi MB   toplam 12000 tahsil 2000 AY 1200 KALAN 8800 cari 8800 geciken 0 | 0·1760·1760·1760·1760·1760
+   yıl içi FT   toplam 12000 tahsil 2000 AY 1200 KALAN 8800 cari 8800 geciken 0 | 0·1760·1760·1760·1760·1760
+== 25.01 karttan 1.000
+   MB           toplam 12000 tahsil 3000 AY 1200 KALAN 7800 cari 7800 geciken 760 | 0·760·1760·1760·1760·1760
+   MB geç vade  toplam 12000 tahsil 3000 AY 1200 KALAN 7800 cari 7800 geciken 760 | 0·760·1760·1760·1760·1760
+   YB           toplam 12000 tahsil 3000 AY 1200 KALAN 7800 cari 7800 geciken 760 | 0·760·1760·1760·1760·1760
+   FT           toplam 12000 tahsil 3000 AY 1200 KALAN 7800 cari 7800 geciken 760 | 0·760·1760·1760·1760·1760
+   aynı gün MB  toplam 12000 tahsil 3000 AY 1200 KALAN 7800 cari 7800 geciken 600 | 0·600·1800·1800·1800·1800
+   yıl içi MB   toplam 12000 tahsil 3000 AY 1200 KALAN 7800 cari 7800 geciken 760 | 0·760·1760·1760·1760·1760
+   yıl içi FT   toplam 12000 tahsil 3000 AY 1200 KALAN 7800 cari 7800 geciken 760 | 0·760·1760·1760·1760·1760
+== 01.02 kart seçilmeden 2.000
+   MB           toplam 12000 tahsil 5000 AY 1200 KALAN 5800 cari 5800 geciken 0 | 0·0·520·1760·1760·1760
+   MB geç vade  toplam 12000 tahsil 5000 AY 1200 KALAN 5800 cari 5800 geciken 0 | 0·0·520·1760·1760·1760
+   YB           toplam 12000 tahsil 5000 AY 1200 KALAN 5800 cari 5800 geciken 0 | 0·0·520·1760·1760·1760
+   FT           toplam 12000 tahsil 5000 AY 1200 KALAN 5800 cari 5800 geciken 0 | 0·0·520·1760·1760·1760
+   aynı gün MB  toplam 12000 tahsil 5000 AY 1200 KALAN 5800 cari 5800 geciken 0 | 0·0·400·1800·1800·1800
+   yıl içi MB   toplam 12000 tahsil 5000 AY 1200 KALAN 5800 cari 5800 geciken 0 | 0·0·520·1760·1760·1760
+   yıl içi FT   toplam 12000 tahsil 5000 AY 1200 KALAN 5800 cari 5800 geciken 0 | 0·0·520·1760·1760·1760
+== 05.02 ikinci indirim 500 son taksitten
+   MB           toplam 12000 tahsil 5000 AY 1700 KALAN 5300 cari 5300 geciken 0 | 0·0·520·1760·1760·1260
+   MB geç vade  toplam 12000 tahsil 5000 AY 1700 KALAN 5300 cari 5300 geciken 0 | 0·0·520·1760·1760·1260
+   YB           toplam 12000 tahsil 5000 AY 1700 KALAN 5300 cari 5300 geciken 0 | 0·0·520·1760·1760·1260
+   FT           toplam 12000 tahsil 5000 AY 1700 KALAN 5300 cari 5300 geciken 0 | 0·0·520·1760·1760·1260
+   aynı gün MB  toplam 12000 tahsil 5000 AY 1700 KALAN 5300 cari 5300 geciken 0 | 0·0·400·1800·1800·1300
+   yıl içi MB   toplam 12000 tahsil 5000 AY 1700 KALAN 5300 cari 5300 geciken 0 | 0·0·520·1760·1760·1260
+   yıl içi FT   toplam 12000 tahsil 5000 AY 1700 KALAN 5300 cari 5300 geciken 0 | 0·0·520·1760·1760·1260
+== 06.02 fazla ödeme: kart seçilmeden 6.000
+   MB           toplam 12000 tahsil 11000 AY 1000 KALAN 0 cari -700 geciken 0 | 0·0·0·0·0·0
+   MB geç vade  toplam 12000 tahsil 11000 AY 1000 KALAN 0 cari -700 geciken 0 | 0·0·0·0·0·0
+   YB           toplam 12000 tahsil 11000 AY 1000 KALAN 0 cari -700 geciken 0 | 0·0·0·0·0·0
+   FT           toplam 12000 tahsil 11000 AY 1000 KALAN 0 cari -700 geciken 0 | 0·0·0·0·0·0
+   aynı gün MB  toplam 12000 tahsil 11000 AY 1000 KALAN 0 cari -700 geciken 0 | 0·0·0·0·0·0
+   yıl içi MB   toplam 12000 tahsil 11000 AY 1000 KALAN 0 cari -700 geciken 0 | 0·0·0·0·0·0
+   yıl içi FT   toplam 12000 tahsil 11000 AY 1000 KALAN 0 cari -700 geciken 0 | 0·0·0·0·0·0
+devirli Mutabakat true
+ikiz Mutabakat true
+devirli ≠ ikiz: 0

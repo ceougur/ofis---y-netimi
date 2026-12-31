@@ -1,0 +1,41 @@
+# hiçbir şey
+   önce : 1 active [12.01: 300 | 25.02: 300 «söz verdi» | 12.03: 300] planAlani=id,name,total,status,refNo
+   Düzenle 200 
+   sonra: 1 active [12.01: 300 | 25.02: 300 «söz verdi» | 12.03: 300] planAlani=id,name,total,status,refNo
+# yalnız not
+   önce : 2 active [12.01: 300 | 25.02: 300 «söz verdi» | 12.03: 300] planAlani=id,name,total,status,refNo
+   Düzenle 200 
+   sonra: 2 active [12.01: 300 | 25.02: 300 «söz verdi» | 12.03: 300] planAlani=id,name,total,status,refNo
+# tutar 900→960
+   önce : 3 active [12.01: 300 | 25.02: 300 «söz verdi» | 12.03: 300] planAlani=id,name,total,status,refNo
+   Düzenle 200 
+   sonra: 3 active [12.01: 300 | 25.02: 300 «söz verdi» | 12.03: 360] planAlani=id,name,total,status,refNo
+# fatura tarihi 05→07
+   önce : 4 active [12.01: 300 | 25.02: 300 «söz verdi» | 12.03: 300] planAlani=id,name,total,status,refNo
+   Düzenle 400 İleri tarihli fatura kaydedilemez (07.12.2026). Taslak olarak kaydedin; günü gelince kaydedin.
+   sonra: 4 active [12.01: 300 | 25.02: 300 «söz verdi» | 12.03: 300] planAlani=id,name,total,status,refNo
+# taksit sayısı 3→4
+   önce : 5 active [12.01: 300 | 25.02: 300 «söz verdi» | 12.03: 300] planAlani=id,name,total,status,refNo
+   Düzenle 200 
+   sonra: 5 active [12.01: 225 | 12.02: 225 | 12.03: 225 | 12.04: 225] planAlani=id,name,total,status,refNo
+# ilk vade 12.01→20.01
+   önce : 6 active [12.01: 300 | 25.02: 300 «söz verdi» | 12.03: 300] planAlani=id,name,total,status,refNo
+   Düzenle 200 
+   sonra: 6 active [20.01: 300 | 20.02: 300 | 20.03: 300] planAlani=id,name,total,status,refNo
+# ay aralığı 1→2
+   önce : 7 active [12.01: 300 | 25.02: 300 «söz verdi» | 12.03: 300] planAlani=id,name,total,status,refNo
+   Düzenle 200 
+   sonra: 7 active [12.01: 300 | 12.03: 300 | 12.05: 300] planAlani=id,name,total,status,refNo
+# peşin 100 alındı (kalan 800)
+   önce : 8 active [12.01: 300 | 25.02: 300 «söz verdi» | 12.03: 300] planAlani=id,name,total,status,refNo
+   Düzenle 200 
+   sonra: 8 active [12.01: 300 | 25.02: 300 «söz verdi» | 12.03: 200] planAlani=id,name,total,status,refNo
+# Açık Hesap'a dönüldü
+   önce : 9 active [12.01: 300 | 25.02: 300 «söz verdi» | 12.03: 300] planAlani=id,name,total,status,refNo
+   Düzenle 200 
+   sonra: kart yok
+# müşteri değişti
+   önce : 9 active [12.01: 300 | 25.02: 300 «söz verdi» | 12.03: 300] planAlani=id,name,total,status,refNo
+   Düzenle 200 
+   sonra: 9 active [12.01: 300 | 12.02: 300 | 12.03: 300] planAlani=id,name,total,status,refNo
+mutabakat ok

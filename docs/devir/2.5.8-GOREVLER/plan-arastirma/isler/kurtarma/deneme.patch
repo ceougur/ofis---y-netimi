@@ -1,0 +1,174 @@
+--- a/server/routes/invoices.mjs	2026-12-31 02:25:05.399679764 +0000
++++ b/server/routes/invoices.mjs	2026-12-31 02:38:04.207240302 +0000
+@@ -4889,6 +4889,60 @@
+     return "";
+   }
+   const partyNameOf = row => parseJson(row.partyJson, {}).name || row.accountName || "";
++  // DENEME (2.5.8 plan, S-257-3 A): silmenin değiştirdiği satırların önceki hâli Silinenler yüküne yazılır; geri yükleme onları yerine koyar.
++  const EFFECT_SKIP = new Set(["updated_at", "updated_by"]);
++  function effectState(invoice) {
++    const accs = [...new Set([invoice.accountId, ...store.all("SELECT c.account_id AS a, c.endorse_account_id AS b FROM cheques c WHERE c.invoice_id = ?1 OR c.id IN (SELECT cheque_id FROM cheque_events WHERE invoice_id = ?1)", invoice.id).flatMap(row => [row.a, row.b])].filter(Boolean))];
++    const A = JSON.stringify(accs);
++    const inA = "(SELECT value FROM json_each(?1))";
++    const own = "(SELECT id FROM cheques WHERE account_id IN (SELECT value FROM json_each(?1)) OR endorse_account_id IN (SELECT value FROM json_each(?1)) OR id IN (SELECT cheque_id FROM cheque_events WHERE invoice_id = ?2))";
++    const sets = {
++      invoices: ["SELECT * FROM invoices WHERE id = ?2 OR account_id IN " + inA, A, invoice.id],
++      stock_items: ["SELECT id, unit_price FROM stock_items WHERE id IN (SELECT item_id FROM invoice_lines WHERE invoice_id = ?1)", invoice.id],
++      stock_moves: ["SELECT * FROM stock_moves WHERE invoice_id = ?1 ORDER BY rowid", invoice.id],
++      cheques: ["SELECT * FROM cheques WHERE id IN " + own, A, invoice.id],
++      cheque_events: ["SELECT * FROM cheque_events WHERE cheque_id IN " + own + " ORDER BY rowid", A, invoice.id],
++      account_entries: ["SELECT * FROM account_entries WHERE account_id IN " + inA + " ORDER BY rowid", A],
++      plans: ["SELECT * FROM plans WHERE account_id IN " + inA, A],
++      plan_items: ["SELECT * FROM plan_items WHERE plan_id IN (SELECT id FROM plans WHERE account_id IN " + inA + ") ORDER BY rowid", A],
++      invoice_offsets: ["SELECT * FROM invoice_offsets WHERE invoice_id = ?1 OR counter_id = ?1", invoice.id],
++    };
++    return Object.fromEntries(Object.entries(sets).map(([table, [sql, ...args]]) => [table, new Map(store.all(sql, ...args).map(row => [row.id, { ...row }]))]));
++  }
++  // Sonrası AYNI kimliklerle okunur: silme, evrakın faturayla bağını kaldırınca (ciro) evrak kapsamdan düşmesin.
++  function effectDiff(before) {
++    const out = [];
++    for (const [table, rows] of Object.entries(before)) {
++     const after = new Map(store.all(`SELECT * FROM ${table} WHERE id IN (SELECT value FROM json_each(?))`, JSON.stringify([...rows.keys()])).map(row => [row.id, row]));
++     for (const [id, row] of rows) {
++      const next = after.get(id) || null;
++      if (!next) out.push({ table, id, before: row });
++      else {
++        const keys = Object.keys(row).filter(key => !EFFECT_SKIP.has(key) && row[key] !== next[key]);
++        if (keys.length) out.push({ table, id, set: Object.fromEntries(keys.map(key => [key, [row[key], next[key]]])) });
++      }
++     }
++    }
++    return out;
++  }
++  const EFFECT_ORDER = ["invoices", "invoice_offsets", "stock_items", "stock_moves", "cheques", "cheque_events", "account_entries", "plans", "plan_items"];
++  function applyEffectRows(effects) {
++    const problems = [];
++    for (const table of EFFECT_ORDER) for (const item of effects.filter(row => row.table === table)) {
++      const live = store.get(`SELECT * FROM ${table} WHERE id = ?`, item.id);
++      if (item.before) {
++        if (live) { problems.push(`${table} yeniden var`); continue; }
++        const row = { ...item.before };
++        if (Object.hasOwn(row, "event_id") && row.event_id) row.event_id = bank.eventFor(table, row);
++        store.run(`INSERT INTO ${table} (${Object.keys(row).join(", ")}) VALUES (${Object.keys(row).map(() => "?").join(", ")})`, ...Object.values(row));
++      } else {
++        const keys = Object.keys(item.set);
++        if (!live || keys.some(key => live[key] !== item.set[key][1])) { problems.push(`${table} ${item.id} bu arada değişti (${keys.join(",")})`); continue; }
++        store.run(`UPDATE ${table} SET ${keys.map(key => `${key} = ?`).join(", ")} WHERE id = ?`, ...keys.map(key => item.set[key][0]), item.id);
++      }
++    }
++    return problems;
++  }
+   function deleteInvoice(user, id, { reason = "", force = {}, posOutcome = "refunded" } = {}) {
+     const row = bank.post({ user, module: "invoice", op: "delete", prev: { invoiceId: id }, posOutcome: posOutcome === "entry-error" ? "entry-error" : "refunded", write: () => {
+       let invoice = invoiceRow(id);
+@@ -4896,7 +4950,9 @@
+       const activeReturns = store.get("SELECT COUNT(*) AS n FROM invoices WHERE original_id = ? AND status = 'issued'", invoice.id).n;
+       const block = deleteBlock(invoice, activeReturns);
+       if (block) throw new HttpError(409, block, { code: "invoice-locked" });
++      let effectsBefore = null;
+       if (invoice.status === "issued") {
++        effectsBefore = effectState(invoice);
+         // Etkiler iptaldeki gibi geri alınır (çeki işlem görmüş, taksitinden tahsilat alınmış belge burada 409 verir).
+         cancel(user, invoice.id, { reason: reason || "Silindi", force, posOutcome, paidCard: "reject", silent: true });
+         invoice = invoiceRow(id);
+@@ -4912,7 +4968,7 @@
+         ref: invoice.id,
+         title: `${INVOICE_KINDS[invoice.kind]?.label || "Fatura"} ${displayNo(invoice) || ""}`.trim(),
+         detail: [parseJson(invoice.partyJson, {}).name || invoice.accountName, tl(invoice.tryPayable), dayText(invoice.issueDate)].filter(Boolean).join(" · "),
+-        payload: { invoice: raw, lines, wasStatus: invoice.status, reason: limited(reason, 300, "Silme nedeni") },
++        payload: { invoice: raw, lines, ...(effectsBefore ? { effects: effectDiff(effectsBefore) } : {}), wasStatus: invoice.status, reason: limited(reason, 300, "Silme nedeni") },
+         user,
+       });
+       store.run("DELETE FROM invoice_lines WHERE invoice_id = ?", invoice.id);
+@@ -4972,7 +5028,9 @@
+     if (!raw?.id) throw new HttpError(409, "Belgenin bilgisi eksik; geri yüklenemez.");
+     if (store.get("SELECT 1 AS found FROM invoices WHERE id = ?", raw.id)) throw new HttpError(409, "Bu belge zaten geri yüklenmiş.");
+     if (raw.account_id && accounts()?.exists && !accounts().exists(raw.account_id)) throw new HttpError(409, "Belgenin carisi silinmiş. Önce cariyi geri yükleyin.");
++    const full = Array.isArray(payload.effects);
+     const row = { ...raw };
++    if (full) for (const [key, [was]] of Object.entries(payload.effects.find(item => item.table === "invoices" && item.id === raw.id)?.set || {})) row[key] = was;
+     const label = INVOICE_KINDS[row.kind]?.label || "Belge";
+     const holder = numberHolder(row);
+     if (holder) {
+@@ -4989,7 +5047,7 @@
+     // kilit yöneticinin dönem kararıdır (kilitli dönemde sıra sorusu anlamsız: kilit açılınca yeniden denetlenir). Sıra: numara → kilit → sıra-tarih.
+     const order = row.status === "draft" ? null : restoreOrderProblem(row);
+     if (order) throw new HttpError(409, order.text, { code: "invoice-restore-chronology", number: row.number, otherNumber: order.other.number });
+-    if (row.status === "issued") {
++    if (row.status === "issued" && !full) {
+       row.status = "cancelled";
+       row.cancelled_by = user.id;
+       row.cancelled_at = now();
+@@ -4998,14 +5056,19 @@
+     if (row.ettn && store.get("SELECT 1 AS found FROM invoices WHERE ettn = ?", row.ettn)) row.ettn = randomUUID();
+     row.updated_by = user.id;
+     row.updated_at = now();
+-    store.tx(() => {
++    bank.post({ user, module: "invoice", op: "restore", prev: { invoiceId: row.id }, write: () => {
+       store.run(`INSERT INTO invoices (${Object.keys(row).join(", ")}) VALUES (${Object.keys(row).map(() => "?").join(", ")})`, ...Object.values(row));
+       for (const line of payload.lines || []) store.run(`INSERT INTO invoice_lines (${Object.keys(line).join(", ")}) VALUES (${Object.keys(line).map(() => "?").join(", ")})`, ...Object.values(line));
++      if (full) {
++        const problems = applyEffectRows(payload.effects.filter(effect => !(effect.table === "invoices" && effect.id === row.id)));
++        if (problems.length) throw new HttpError(409, `DENEME: ${problems.join("; ")}`);
++      }
+       trash?.markRestored(item.id, user);
+       audit(user, "invoice.restored", row.id, { number: row.number, kind: row.kind, status: row.status });
+-    });
++      return { id: row.id };
++    } });
+     publish(user, { kind: "invoices", invoiceId: row.id, accountId: row.account_id });
+-    return `${label} ${row.number || ""} geri geldi (${row.status === "draft" ? "taslak" : "iptal edilmiş, etkisiz"}).`;
++    return `${label} ${row.number || ""} geri geldi (${row.status === "draft" ? "taslak" : row.status === "issued" ? "bütün etkileriyle" : "iptal edilmiş, etkisiz"}).`;
+   }
+   router.delete("/api/workspace/invoices/:id", async ({ req, res, params, url }) => {
+     const user = requireManage(req);
+--- a/test/fixtures/ikiz-257.mjs	2026-12-31 02:25:05.404261319 +0000
++++ b/test/fixtures/ikiz-257.mjs	2026-12-31 02:25:05.464019435 +0000
+@@ -43,6 +43,10 @@
+   "cek-tahsil-geri": { hazir: "cek", hedef: "cek-tahsil", geri: "cek-geri" },
+   "cek-karsiliksiz-geri": { hazir: "cek", hedef: "cek-karsiliksiz", geri: "cek-geri" },
+   "kart-sil-geri": { hazir: "kart", hedef: "kart-sil", geri: "geri-yukle", acik: "409 cover-exceeds: kart seçmeden para alınmışsa ya da Alacak Yaz varsa silinen kart geri yüklenmez" },
++  "fatura-sil-geri": { hazir: "fatura", hedef: "fatura-siler", geri: "geri-yukle", tur: "fatura" },
++  "pesin-taksitli-sil-geri": { hazir: "pesin-taksitli", hedef: "pesin-taksitli-siler", geri: "geri-yukle", tur: "pesin-taksitli" },
++  "alis-sil-geri": { hazir: "alis", hedef: "alis-siler", geri: "geri-yukle", tur: "alis" },
++  "iade-sil-geri": { hazir: "iade", hedef: "iade-siler", geri: "geri-yukle", tur: "iade" },
+   "tahsilat-sil-geri": { hazir: "in", hedef: "in-sil", geri: "geri-yukle" },
+   "cek-sil-geri": { hazir: "cek", hedef: "cek-sil", geri: "geri-yukle" },
+ };
+@@ -79,6 +83,7 @@
+       if (a === "nakit-iade") x.nakit = R.chance(0.6) ? x.t : Math.max(1, Math.floor((x.t * R.int(2, 8)) / 10));
+     }
+     if (a.startsWith("cek-")) x.c = R.int(0, say("cek") - 1);
++    if (a.endsWith("-siler")) x.f = R.int(0, say(a.slice(0, -6)) - 1);
+     if (a === "in-sil") x.h = R.int(0, say("in") - 1);
+     adim.push(x);
+     return x;
+@@ -95,6 +100,7 @@
+     return ekle(R.chance(0.4) ? "in" : R.chance(0.85) ? "credit" : "debt");
+   };
+   for (let i = R.int(2, 5); i > 0; i--) rastgele();
++  if (hazir === "iade" && !say("fatura")) ekle("fatura");
+   if (hazir && !say(hazir)) ekle(hazir);
+   const x = ekle(tur);
+   const hedef = adim.indexOf(x);
+@@ -162,7 +168,7 @@
+     fatura: (o, x, gun) => belge(o, x, gun, { kind: "sale" }),
+     "pesin-taksitli": (o, x, gun) => belge(o, x, gun, { kind: "sale", payment: { cash: [{ amount: x.pesin / 100, method: "cash" }], rest: "installments", installments: { count: x.n, firstDue: gun(x.ilk), everyMonths: 1 } } }),
+     alis: (o, x, gun) => belge(o, x, gun, { kind: "purchase", number: `A${o.C.slice(-10)}-${o.belge.length}` }),
+-    iade: (o, x, gun) => iade(o, x, gun, "sale_return"),
++    iade: async (o, x, gun) => { const id = await iade(o, x, gun, "sale_return"); (o.iadeler ||= []).push(id); return id; },
+     "nakit-iade": (o, x, gun) => iade(o, x, gun, "sale_return", [{ amount: x.nakit / 100, method: "cash" }]),
+     "alis-iade": (o, x, gun) => iade(o, x, gun, "purchase_return"),
+     taksit: async (o, x, gun) => ({ plan: o.kart[x.p], id: (await ok("taksit", api.post(w(`plans/${o.kart[x.p]}/entries`), { kind: "in", amount: tl(x.t), method: "cash", date: gun(x.k), overpay: true, similarOk: true }))).entryId }),
+@@ -177,6 +183,11 @@
+     "cek-sil": async (o, x) => (await ok("çek sil", api.del(w(`cheques/${o.cek[x.c]}?cashForce=1`))), silinen(o.cek[x.c])),
+     "in-sil": async (o, x) => (await ok("tahsilat sil", api.del(w(`accounts/${o.C}/entries/${o.tahsilat[x.h]}?cashForce=1`))), silinen(o.tahsilat[x.h])),
+   };
++  for (const tur of ["fatura", "pesin-taksitli", "alis", "iade"]) adimlar[`${tur}-siler`] = async (o, x) => {
++    const id = tur === "iade" ? o.iadeler[x.f] : o.belge.filter(b => b.a === tur)[x.f].id;
++    await ok(`${tur} sil`, api.del(w(`invoices/${id}?cashForce=1&force=1`)));
++    return silinen(id);
++  };
+   for (const kind of ["in", "credit", "debt"]) adimlar[kind] = async (o, x, gun) => {
+     const { entryId } = await ok(kind, api.post(w(`accounts/${o.C}/entries`), { kind, amount: tl(x.t), method: "cash", date: gun(x.k), cashForce: true, similarOk: true }));
+     if (kind === "in") o.tahsilat.push(entryId);

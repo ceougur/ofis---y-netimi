@@ -1,0 +1,5 @@
+sunucu: cari kartı 35 hareket; stok kartı 36 hareket; rapor cari araması 'Örnek' 20 / 30
+arama 'Cari 2': 11 satır, kaydırma 278
+Listeye Dön sonrası: arama kutusu "" satır 30 kaydırma 0
+cari kartında görünen 30 | yazı: false
+stok kartında görünen 30 | PDF düğmesi 0

@@ -1,0 +1,86 @@
+TAP version 13
+# (node:4358) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Değersiz tutarın düştüğü borçlar
+    # Subtest: sırayla, borcun ortasında bölünerek; hiçbir borca düşmeyen kısım dışarıda
+    ok 1 - sırayla, borcun ortasında bölünerek; hiçbir borca düşmeyen kısım dışarıda
+      ---
+      duration_ms: 5.444522
+      type: 'test'
+      ...
+    # Subtest: yazılmış satır kendi faturasından düşer: ilk satır silinince yerine yine A gelir
+    ok 2 - yazılmış satır kendi faturasından düşer: ilk satır silinince yerine yine A gelir
+      ---
+      duration_ms: 0.489859
+      type: 'test'
+      ...
+    # Subtest: satırın faturasız kısmı faturasız borçtan, kutusu işaretsiz satır sırayla düşer
+    ok 3 - satırın faturasız kısmı faturasız borçtan, kutusu işaretsiz satır sırayla düşer
+      ---
+      duration_ms: 0.458344
+      type: 'test'
+      ...
+    # Subtest: faturası sonradan tahsil edilmiş satırın tutarı sıradaki borçtan düşer (kalan toplam değişmez)
+    ok 4 - faturası sonradan tahsil edilmiş satırın tutarı sıradaki borçtan düşer (kalan toplam değişmez)
+      ---
+      duration_ms: 4.71895
+      type: 'test'
+      ...
+    1..4
+ok 1 - Değersiz tutarın düştüğü borçlar
+  ---
+  duration_ms: 18.99608
+  type: 'suite'
+  ...
+# Subtest: Faturanın payı
+    # Subtest: birikimli yuvarlama: 36,67 + 36,67 + 36,66 → 3,33 + 3,34 + 3,33 = 10,00
+    ok 1 - birikimli yuvarlama: 36,67 + 36,67 + 36,66 → 3,33 + 3,34 + 3,33 = 10,00
+      ---
+      duration_ms: 0.606887
+      type: 'test'
+      ...
+    # Subtest: kısmen tahsil edilmiş fatura: 12.000'in 6.000'i → 1.000 (kalan KDV'nin tamamı değil)
+    ok 2 - kısmen tahsil edilmiş fatura: 12.000'in 6.000'i → 1.000 (kalan KDV'nin tamamı değil)
+      ---
+      duration_ms: 0.204033
+      type: 'test'
+      ...
+    # Subtest: yarım kuruş yukarı; bir kuruşun altı 0
+    ok 3 - yarım kuruş yukarı; bir kuruşun altı 0
+      ---
+      duration_ms: 2.87078
+      type: 'test'
+      ...
+    # Subtest: KDV'siz, toplamı sıfır ya da payı tükenmiş faturada 0 (eksiye inmez)
+    ok 4 - KDV'siz, toplamı sıfır ya da payı tükenmiş faturada 0 (eksiye inmez)
+      ---
+      duration_ms: 0.394059
+      type: 'test'
+      ...
+    # Subtest: çok büyük tutarda kuruşu kuruşuna (kayan nokta yok)
+    ok 5 - çok büyük tutarda kuruşu kuruşuna (kayan nokta yok)
+      ---
+      duration_ms: 0.436789
+      type: 'test'
+      ...
+    # Subtest: saklı dökümler fatura başına toplanır; dökümsüz satır sayılmaz
+    ok 6 - saklı dökümler fatura başına toplanır; dökümsüz satır sayılmaz
+      ---
+      duration_ms: 0.526226
+      type: 'test'
+      ...
+    1..6
+ok 2 - Faturanın payı
+  ---
+  duration_ms: 5.582735
+  type: 'suite'
+  ...
+1..2
+# tests 10
+# suites 2
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 295.793769

@@ -1,0 +1,10 @@
+devir done
+2027 payları [ 50000 ] (2026'da 500; faturanın KDV'si 1.000)
+arşiv yerinde RET geri yükle: 409 {"ok":false,"error":"Değersiz Alacak satırı geri yüklenemez: KDV payı, silindikten sonra yazılan Değersiz Alacak satırında alındı. Bu tutar için Değersiz Alacak'ı y
+arşiv yok KABUL; 2027 payları [ 50000, 50000 ]
+mutabakat true
+devir done
+2027 payları [ 50000 ] (2026'da 500; faturanın KDV'si 1.000)
+arşiv yerinde RET geri yükle: 409 {"ok":false,"error":"Değersiz Alacak satırı geri yüklenemez: KDV payı, silindikten sonra yazılan Değersiz Alacak satırında alındı. Bu tutar için Değersiz Alacak'ı y
+arşiv yok KABUL; 2027 payları [ 50000, 50000 ]
+mutabakat true

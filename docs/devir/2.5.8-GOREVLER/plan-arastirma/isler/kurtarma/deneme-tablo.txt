@@ -1,0 +1,31 @@
+(node:15485) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+## FATURA açık hesap
+   silme sırasında değişen: 6 sayı · Silinenler: "Satış Faturası FIS2026000000001" — Etkisiz, “İptal Edildi” olarak Fatura listesine geri döner (stok, cari, Kasa değişmez).
+   Geri Yükle: 200 Satış Faturası FIS2026000000001 geri geldi (bütün etkileriyle).
+   AYNI
+## FATURA peşin + stok
+   silme sırasında değişen: 9 sayı · Silinenler: "Satış Faturası FIS2026000000001" — Etkisiz, “İptal Edildi” olarak Fatura listesine geri döner (stok, cari, Kasa değişmez).
+   Geri Yükle: 200 Satış Faturası FIS2026000000001 geri geldi (bütün etkileriyle).
+   AYNI
+## FATURA taksitli
+   silme sırasında değişen: 7 sayı · Silinenler: "Satış Faturası FIS2026000000001" — Etkisiz, “İptal Edildi” olarak Fatura listesine geri döner (stok, cari, Kasa değişmez).
+   Geri Yükle: 200 Satış Faturası FIS2026000000001 geri geldi (bütün etkileriyle).
+   AYNI
+## FATURA çekli
+   silme sırasında değişen: 8 sayı · Silinenler: "Satış Faturası FIS2026000000001" — Etkisiz, “İptal Edildi” olarak Fatura listesine geri döner (stok, cari, Kasa değişmez).
+   Geri Yükle: 200 Satış Faturası FIS2026000000001 geri geldi (bütün etkileriyle).
+   AYNI
+## FATURA alış (ürün fiyatı)
+   silme sırasında değişen: 9 sayı · Silinenler: "Alış Faturası AL-1" — Etkisiz, “İptal Edildi” olarak Fatura listesine geri döner (stok, cari, Kasa değişmez).
+   Geri Yükle: 200 Alış Faturası AL-1 geri geldi (bütün etkileriyle).
+   AYNI
+## FATURA bağlı tahsilatlı
+   silme sırasında değişen: 8 sayı · Silinenler: "Satış Faturası FIS2026000000002" — Etkisiz, “İptal Edildi” olarak Fatura listesine geri döner (stok, cari, Kasa değişmez).
+   Geri Yükle: 200 Satış Faturası FIS2026000000002 geri geldi (bütün etkileriyle).
+   AYNI
+## FATURA satıştan iade
+   silme sırasında değişen: 7 sayı · Silinenler: "Satıştan İade Faturası IAD2026000000001" — Etkisiz, “İptal Edildi” olarak Fatura listesine geri döner (stok, cari, Kasa değişmez).
+   Geri Yükle: 200 Satıştan İade Faturası IAD2026000000001 geri geldi (bütün etkileriyle).
+   AYNI
+TOPLAM 7 tür, silmeden önceki hâliyle aynı 7

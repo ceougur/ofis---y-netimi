@@ -1,0 +1,211 @@
+TAP version 13
+# (node:12048) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Değersiz Alacak'ta KDV payı
+    # Subtest: 1: kutuya dokunmadan kayıt — defter 2.5.4'teki gibi, pay yok
+    ok 1 - 1: kutuya dokunmadan kayıt — defter 2.5.4'teki gibi, pay yok
+      ---
+      duration_ms: 1243.171124
+      type: 'test'
+      ...
+    # Subtest: 2: kutu işaretli — 129 6.000, 191 1.680, 659 2.400 / 128 10.080; KDV Özeti ve mahsup önizlemesi
+    ok 2 - 2: kutu işaretli — 129 6.000, 191 1.680, 659 2.400 / 128 10.080; KDV Özeti ve mahsup önizlemesi
+      ---
+      duration_ms: 777.363653
+      type: 'test'
+      ...
+    # Subtest: 2: KDV Özeti'nin satırı — ayın belgelerinden sonra, kendi alt toplamıyla; aralık dışı gün girmez
+    ok 3 - 2: KDV Özeti'nin satırı — ayın belgelerinden sonra, kendi alt toplamıyla; aralık dışı gün girmez
+      ---
+      duration_ms: 797.450888
+      type: 'test'
+      ...
+    # Subtest: 2: karşılıksız — 191 1.680, 659 8.400
+    ok 4 - 2: karşılıksız — 191 1.680, 659 8.400
+      ---
+      duration_ms: 645.82342
+      type: 'test'
+      ...
+    # Subtest: 3: karşılık KDV'yi de kapsıyorsa payı 644'e gelir; 659 satırı yok, eksi borç yok
+    ok 5 - 3: karşılık KDV'yi de kapsıyorsa payı 644'e gelir; 659 satırı yok, eksi borç yok
+      ---
+      duration_ms: 2222.860501
+      type: 'test'
+      ...
+    # Subtest: 4: iki parça — 4.032 ve 6.048
+    ok 6 - 4: iki parça — 4.032 ve 6.048
+      ---
+      duration_ms: 865.896334
+      type: 'test'
+      ...
+    # Subtest: 5: 6.000'i tahsil edilmiş 12.000'lik fatura — pay 1.000
+    ok 7 - 5: 6.000'i tahsil edilmiş 12.000'lik fatura — pay 1.000
+      ---
+      duration_ms: 838.465101
+      type: 'test'
+      ...
+    # Subtest: 6: iki oranlı belge, %20'lik kalemi iade — kalan 5.500'de pay 500
+    ok 8 - 6: iki oranlı belge, %20'lik kalemi iade — kalan 5.500'de pay 500
+      ---
+      duration_ms: 828.832861
+      type: 'test'
+      ...
+    # Subtest: 7: Borç Yaz 2.000 (vadesi önce) + fatura — 5.000'in 3.000'i faturadan: pay 500
+    ok 9 - 7: Borç Yaz 2.000 (vadesi önce) + fatura — 5.000'in 3.000'i faturadan: pay 500
+      ---
+      duration_ms: 767.709658
+      type: 'test'
+      ...
+    # Subtest: 8: iki fatura, eskiden yeniye — 1.181,82 ve 318,18
+    ok 10 - 8: iki fatura, eskiden yeniye — 1.181,82 ve 318,18
+      ---
+      duration_ms: 778.54658
+      type: 'test'
+      ...
+    # Subtest: 9: iki şüpheli kayıt — yalnız ikincisine yazılan 5.500'ün payı 500
+    ok 11 - 9: iki şüpheli kayıt — yalnız ikincisine yazılan 5.500'ün payı 500
+      ---
+      duration_ms: 871.138915
+      type: 'test'
+      ...
+    # Subtest: 10: üç parça, birikimli yuvarlama — 3,33 + 3,34 + 3,33 = 10,00; işaretsiz parça birikime girmez
+    ok 12 - 10: üç parça, birikimli yuvarlama — 3,33 + 3,34 + 3,33 = 10,00; işaretsiz parça birikime girmez
+      ---
+      duration_ms: 880.039403
+      type: 'test'
+      ...
+    # Subtest: 11: tevkifatlı satış — pay yalnız beyan edilen KDV'den: 200
+    ok 13 - 11: tevkifatlı satış — pay yalnız beyan edilen KDV'den: 200
+      ---
+      duration_ms: 740.608711
+      type: 'test'
+      ...
+    # Subtest: 12: sil → Silinenler'den geri yükle — pay ve dökümü aynen döner
+    ok 14 - 12: sil → Silinenler'den geri yükle — pay ve dökümü aynen döner
+      ---
+      duration_ms: 1208.845539
+      type: 'test'
+      ...
+    # Subtest: 12b: silinen satırın payı sonradan başka satırda alındıysa geri yüklenmez; faturaya sığıyorsa döner
+    ok 15 - 12b: silinen satırın payı sonradan başka satırda alındıysa geri yüklenmez; faturaya sığıyorsa döner
+      ---
+      duration_ms: 1914.972391
+      type: 'test'
+      ...
+    # Subtest: 13: faturasız alacak — işaretli istek 400, hiçbir şey yazılmaz; kutusuz yazılır
+    ok 16 - 13: faturasız alacak — işaretli istek 400, hiçbir şey yazılmaz; kutusuz yazılır
+      ---
+      duration_ms: 959.939261
+      type: 'test'
+      ...
+    # Subtest: 13: KDV'siz fatura ve payı kuruşun altında kalan tutar kendi nedenini söyler
+    ok 17 - 13: KDV'siz fatura ve payı kuruşun altında kalan tutar kendi nedenini söyler
+      ---
+      duration_ms: 919.025861
+      type: 'test'
+      ...
+    # Subtest: 16: üç taksitli satış — pay faturanın kendi kartından bulunur: 1.000
+    ok 18 - 16: üç taksitli satış — pay faturanın kendi kartından bulunur: 1.000
+      ---
+      duration_ms: 775.548434
+      type: 'test'
+      ...
+    # Subtest: 17: Defter Türü Serbest Meslek — işaretli istek 400
+    ok 19 - 17: Defter Türü Serbest Meslek — işaretli istek 400
+      ---
+      duration_ms: 945.370626
+      type: 'test'
+      ...
+    # Subtest: 17b: Defter Türü seçilmemiş, alacak Serbest Meslek Makbuzu'ndan — 400
+    ok 20 - 17b: Defter Türü seçilmemiş, alacak Serbest Meslek Makbuzu'ndan — 400
+      ---
+      duration_ms: 858.732373
+      type: 'test'
+      ...
+    # Subtest: form okuması: tutarın payı, kapalı kutunun nedeni ve faturasız kısmın notu (7, 13, 17)
+    ok 21 - form okuması: tutarın payı, kapalı kutunun nedeni ve faturasız kısmın notu (7, 13, 17)
+      ---
+      duration_ms: 1185.330181
+      type: 'test'
+      ...
+    # Subtest: 18: ayın mahsubundan sonra satır silinir — azalış sonraki mahsupta düşülür (değişmez kural)
+    ok 22 - 18: ayın mahsubundan sonra satır silinir — azalış sonraki mahsupta düşülür (değişmez kural)
+      ---
+      duration_ms: 878.700478
+      type: 'test'
+      ...
+    # Subtest: 19: 2.5.4'ün GERÇEK koduyla yazılmış değersiz satırı — hiçbir sayı değişmez
+    ok 23 - 19: 2.5.4'ün GERÇEK koduyla yazılmış değersiz satırı — hiçbir sayı değişmez # SKIP v2.5.4 etiketi yok
+      ---
+      duration_ms: 0.121267
+      type: 'test'
+      ...
+    # Subtest: 21: iki fatura, tek kayıt — ilk satır silinip yeniden yazılınca pay aynı (3.360), her faturanınki kendi KDV'si
+    ok 24 - 21: iki fatura, tek kayıt — ilk satır silinip yeniden yazılınca pay aynı (3.360), her faturanınki kendi KDV'si
+      ---
+      duration_ms: 905.192908
+      type: 'test'
+      ...
+    # Subtest: 22: iki fatura (%20 ve %10), iki kayıt — hangisi önce yazılırsa yazılsın 1.000 ve 500
+    ok 25 - 22: iki fatura (%20 ve %10), iki kayıt — hangisi önce yazılırsa yazılsın 1.000 ve 500
+      ---
+      duration_ms: 1757.7613
+      type: 'test'
+      ...
+    # Subtest: 23: ilk satır kutusuz, ikincisi kutulu; ilki silinip kutulu yazılınca kendi faturasının payı (1.000)
+    ok 26 - 23: ilk satır kutusuz, ikincisi kutulu; ilki silinip kutulu yazılınca kendi faturasının payı (1.000)
+      ---
+      duration_ms: 897.144068
+      type: 'test'
+      ...
+    # Subtest: 24: eski borç faturadan ÖNCE şüpheliye alınmış — o kaydın payı yok, faturanın kaydında payın tamamı (1.680)
+    ok 27 - 24: eski borç faturadan ÖNCE şüpheliye alınmış — o kaydın payı yok, faturanın kaydında payın tamamı (1.680)
+      ---
+      duration_ms: 904.143397
+      type: 'test'
+      ...
+    # Subtest: 25: iki ayrı kayıt, farklı KDV oranı, ilk faturanın vadesi sonra — ikinci kaydın payı kendi faturasından (500)
+    ok 28 - 25: iki ayrı kayıt, farklı KDV oranı, ilk faturanın vadesi sonra — ikinci kaydın payı kendi faturasından (500)
+      ---
+      duration_ms: 890.414414
+      type: 'test'
+      ...
+    # Subtest: 26: üç fatura; ilki değersiz yazıldıktan sonra gelen faturasız para sıradakini kapatır — pay üçüncüden (1.000)
+    ok 29 - 26: üç fatura; ilki değersiz yazıldıktan sonra gelen faturasız para sıradakini kapatır — pay üçüncüden (1.000)
+      ---
+      duration_ms: 815.892525
+      type: 'test'
+      ...
+    # Subtest: 27: payı önceki satırda alınmış tutarda kapalı kutunun nedeni
+    ok 30 - 27: payı önceki satırda alınmış tutarda kapalı kutunun nedeni
+      ---
+      duration_ms: 677.659524
+      type: 'test'
+      ...
+    # Subtest: 28: sonradan taksitlendirilmiş borçta kapalı kutunun nedeni
+    ok 31 - 28: sonradan taksitlendirilmiş borçta kapalı kutunun nedeni
+      ---
+      duration_ms: 698.901591
+      type: 'test'
+      ...
+    # Subtest: 20: aynı adlı iki cari — pay yalnız yazılanın
+    ok 32 - 20: aynı adlı iki cari — pay yalnız yazılanın
+      ---
+      duration_ms: 672.109478
+      type: 'test'
+      ...
+    1..32
+ok 1 - Değersiz Alacak'ta KDV payı
+  ---
+  duration_ms: 30126.704058
+  type: 'suite'
+  ...
+1..1
+# tests 32
+# suites 1
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 33291.392352

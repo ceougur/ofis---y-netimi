@@ -1,0 +1,20 @@
+yüklenen 230
+açılış                             {"sayi":"50 / 230 kayıt","satir":50,"tekil":50,"son":"Örnek Cari 050","dugme":"Daha Fazla Göster · 180 cari daha"}
+1. kaydırma                        {"sayi":"100 / 230 kayıt","satir":100,"tekil":100,"son":"Örnek Cari 100","dugme":"Daha Fazla Göster · 130 cari daha"}
+araya ekleme sonrası               {"sayi":"200 / 231 kayıt","satir":200,"tekil":200,"son":"Örnek Cari 199","dugme":"Daha Fazla Göster · 31 cari daha"}
+silme sonrası dip                  {"sayi":"228 kayıt","satir":228,"tekil":228,"son":"Örnek Cari 230","dugme":""}
+sunucuda olup ekranda olmayan      []
+ekranda fazladan (silinen)         []
+hızlı kaydırma                     {"sayi":"228 kayıt","satir":228,"tekil":228,"son":"Örnek Cari 230","dugme":""}
+istekler                           /accounts?limit=60&offset=40 /accounts?limit=60&offset=90 /accounts?limit=60&offset=140 /accounts?limit=60&offset=190
+yinelenen istek                    0
+sıra sunucuyla aynı                true
+telefonla arama                    {"sayi":"50 / 227 kayıt","satir":50,"tekil":50,"son":"Örnek Cari 053","dugme":"Daha Fazla Göster · 177 cari daha"}
+aramada dip                        {"sayi":"227 kayıt","satir":227,"tekil":227,"son":"Örnek Cari 230","dugme":""}
+tek sonuç                          {"sayi":"1 kayıt","satir":1,"tekil":1,"son":"Örnek Cari 230","dugme":""}
+arama silindi                      {"sayi":"50 / 228 kayıt","satir":50,"tekil":50,"son":"Örnek Cari 052","dugme":"Daha Fazla Göster · 178 cari daha"}
+hata                               {"sayi":"50 / 228 kayıt","satir":50,"tekil":50,"son":"Örnek Cari 052","dugme":"Daha Fazla Göster · 178 cari daha"}
+ileti                              Ofis sunucusuyla bağlantı kurulamadı. Sunucunun açık olduğunu denetleyin.
+düğmeyle yeniden                   {"sayi":"100 / 228 kayıt","satir":100,"tekil":100,"son":"Örnek Cari 102","dugme":"Daha Fazla Göster · 128 cari daha"}
+stok açılış                        {"sayi":"50 / 60 ürün","satir":50,"tekil":50,"son":"Örnek Ürün 050","dugme":"Daha Fazla Göster · 10 ürün daha"}
+stok dip                           {"sayi":"60 ürün","satir":60,"tekil":60,"son":"Örnek Ürün 060","dugme":""}

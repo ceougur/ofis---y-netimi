@@ -1,0 +1,112 @@
+diff -ruN a/client/mobil/app.js b/client/mobil/app.js
+--- a/client/mobil/app.js	2026-12-31 02:28:36.784166655 +0000
++++ b/client/mobil/app.js	2026-12-31 02:28:36.790655384 +0000
+@@ -8,7 +8,7 @@
+ import * as karekod from './karekod.js'; // 2.4.8 M4: iPhone'da eşleme simgenin içinde (Karekodu Okut); iOS tarayıcı sekmesi yalnız yönlendirir
+ const $=id=>document.getElementById(id);
+ const API='/api/mobil';
+-const state={user:null,companies:[],company:'',page:'home',selected:null,list:[],listTotal:0,stock:[],stockTotal:0,listQuery:'',reportCatalog:[],reportSelected:null,reportQuery:null,reportResult:null,reportAccounts:[],reportChosenAccount:null,requestGeneration:0,searchTimer:0};
++const state={user:null,companies:[],company:'',page:'home',selected:null,list:[],listTotal:0,stock:[],stockTotal:0,listQuery:'',reportCatalog:[],reportSelected:null,reportQuery:null,reportResult:null,reportAccounts:[],reportChosenAccount:null,requestGeneration:0,searchTimer:0,hasMore:false,moreBusy:false,searching:false};
+ const money=n=>typeof n==='number'&&Number.isFinite(n)?new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY'}).format(n):'—';
+ const qty=n=>typeof n==='number'&&Number.isFinite(n)?new Intl.NumberFormat('tr-TR',{maximumFractionDigits:3}).format(n):'—';
+ const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+@@ -41,6 +41,32 @@
+ const TITLES={home:'Genel Bakış',accounts:'Cari Hesaplar',money:'Kasa ve Banka',stock:'Stok Yönetimi',reports:'Müşteri Raporları'};
+ function setPage(p){state.page=p;state.selected=null;state.listQuery='';clearTimeout(state.searchTimer);if(p==='reports'){state.reportSelected=null;state.reportQuery=null;state.reportResult=null;state.reportChosenAccount=null;state.reportAccounts=[];}document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===p));$('crumb').textContent=TITLES[p]||p;load()}
+ function listOf(obj,k){return Array.isArray(obj)?obj:Array.isArray(obj?.[k])?obj[k]:Array.isArray(obj?.items)?obj.items:[]}
++// 2.5.8 iş 18: cari ve stok listesi TEK parça. Sayfa sunucudan sırayla gelir (limit / offset); yeni sayfa öncekinin son OVERLAP satırıyla örtüşür: araya cari
++// girse ya da silinse satır yinelenmez / atlanmaz; örtüşme bulunamazsa liste baştan yüklenir. Arama her zaman sunucuda (masaüstüyle aynı kural).
++const PAGE_ROWS=50,OVERLAP=10;
++const LISTS={accounts:{yol:'/accounts',anahtar:'accounts',liste:'list',toplam:'listTotal',birim:'cari',sayi:'kayıt',render:q=>renderAccounts(q)},stock:{yol:'/stock',anahtar:'items',liste:'stock',toplam:'stockTotal',birim:'ürün',sayi:'ürün',render:q=>renderStock(q)}};
++function takeFirst(page,d){const l=LISTS[page];state[l.liste]=listOf(d,l.anahtar);state[l.toplam]=d?.total??state[l.liste].length;state.hasMore=d?.hasMore===true;state.searching=false}
++function renderList(page){LISTS[page].render();watchMore()}
++const countText=(page,items)=>{const l=LISTS[page],t=state.searching?items.length:Math.max(state[l.toplam],items.length);return items.length<t?`${qty(items.length)} / ${qty(t)} ${l.sayi}`:`${qty(items.length)} ${l.sayi}`};
++const moreButton=page=>{const l=LISTS[page];return state.hasMore&&!state.searching?`<button class="btn list-more" data-action="more">Daha Fazla Göster · ${qty(state[l.toplam]-state[l.liste].length)} ${l.birim} daha</button>`:''};
++const moreButton2=(page,d)=>{state[LISTS[page].toplam]=d.total??state[LISTS[page].liste].length;state.hasMore=d.hasMore===true;return moreButton(page)};
++let moreWatcher=null;
++function watchMore(){moreWatcher?.disconnect();const b=document.querySelector('[data-action="more"]');if(!b||typeof IntersectionObserver!=='function')return;moreWatcher=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting))loadMore()},{rootMargin:'400px'});moreWatcher.observe(b)}
++async function loadMore(){
++ const page=state.page,l=LISTS[page];if(!l||state.moreBusy||!state.hasMore||state.searching||state.selected)return;
++ state.moreBusy=true;const generation=state.requestGeneration,company=state.company,q=state.listQuery.trim(),qs=q?'&q='+encodeURIComponent(q):'';
++ const current=()=>generation===state.requestGeneration&&company===state.company&&page===state.page&&!state.selected&&q===state.listQuery.trim()&&!state.searching;
++ let failed=false;
++ try{
++  const old=state[l.liste],offset=Math.max(0,old.length-OVERLAP);const d=await api(path(`${l.yol}?limit=${PAGE_ROWS+OVERLAP}&offset=${offset}${qs}`));if(!current())return;
++  const rowsNew=listOf(d,l.anahtar),box=document.querySelector('.list-items');
++  if(old.slice(offset).every((o,i)=>o.id===rowsNew[i]?.id)){state[l.liste]=[...old,...rowsNew.slice(old.length-offset)];document.querySelector('[data-action="more"]')?.remove();box.insertAdjacentHTML('beforeend',rows(rowsNew.slice(old.length-offset),page)+moreButton2(page,d))}
++  else{let all=[],last=null;while(all.length<old.length+PAGE_ROWS){last=await api(path(`${l.yol}?limit=100&offset=${all.length}${qs}`));if(!current())return;const part=listOf(last,l.anahtar);all=[...all,...part];if(!last.hasMore||!part.length)break}
++   state[l.liste]=[...new Map(all.map(o=>[o.id,o])).values()];box.innerHTML=rows(state[l.liste],page)+moreButton2(page,last)}
++  document.querySelector('[data-count]').textContent=countText(page,state[l.liste]);
++ }catch(e){failed=true;if(!(e instanceof SessionEnded)&&current())toast(e.message,true)}
++ finally{state.moreBusy=false;if(!failed)watchMore()}
++}
+ async function load(){
+  if(!state.user)return;
+  // 2.5.5 E12: yetkili olduğu şirket kalmamış hesap (şirketsiz istek sunucuda 403 company-none); ↻ oturumu yeniden okur, yetki verilince açılır.
+@@ -49,8 +75,7 @@
+  const stillCurrent=()=>generation===state.requestGeneration&&company===state.company&&page===state.page&&!!state.user;
+  $('content').innerHTML='<div class="center muted" style="padding:85px"><span class="spinning">◌</span>&nbsp; Bilgiler yükleniyor…</div>';
+  try{
+-  if(page==='accounts'){const d=await api(path('/accounts?limit=50'));if(!stillCurrent())return;state.list=listOf(d,'accounts');state.listTotal=d?.total??state.list.length;renderAccounts()}
+-  else if(page==='stock'){const d=await api(path('/stock?limit=50'));if(!stillCurrent())return;state.stock=listOf(d,'items');state.stockTotal=d?.total??state.stock.length;renderStock()}
++  if(LISTS[page]){const d=await api(path(`${LISTS[page].yol}?limit=${PAGE_ROWS}`));if(!stillCurrent())return;takeFirst(page,d);renderList(page)}
+   else if(page==='reports'){const d=await api(path('/reports'));if(!stillCurrent())return;state.reportCatalog=Array.isArray(d?.reports)?d.reports:[];renderReportCatalog()}
+   else if(page==='money'){const [c,b,ba]=await Promise.allSettled([api(path('/cash')),api(path('/bank')),api(path('/bank/accounts'))]);if(stillCurrent())renderMoney(c,b,ba)}
+   else{const parts=await Promise.allSettled([api(path('/cash')),api(path('/bank')),api(path('/accounts?limit=20')),api(path('/stock?limit=20'))]);if(stillCurrent())renderHome(parts)}
+@@ -69,11 +94,11 @@
+ function renderHome(parts){const [c,b,a,s]=parts.map(x=>x.status==='fulfilled'?x.value:null);const ac=listOf(a,'accounts'),st=listOf(s,'items');const why=i=>parts[i].reason?.status===403?'Yetki Yok':'—';$('content').innerHTML=heading('Genel Bakış','Ofis sunucunuzdaki güncel bilgiler.')+`<div class="summary-grid">${stat('Nakit Kasa',c?money(cashBalance(c)):why(0),'₺','cash')}${stat('Banka',b?money(bankBalance(b)):why(1),'▤','bank')}${stat('Cari Kayıtları',a?(a.total??ac.length):why(2),'◎','accounts')}${stat('Stok Ürünleri',s?(s.total??st.length):why(3),'◫','stock')}</div><div class="content-row"><div class="card"><h2>Hızlı Erişim</h2><div class="actions-grid">${[['accounts','◎','Cari Hesaplar'],['money','▤','Kasa ve Banka'],['stock','◫','Stok Yönetimi'],['reports','▤','Müşteri Raporları']].map(([p,i,n])=>`<button class="action-tile" data-nav="${p}"><span>${i}</span><div><strong>${n}</strong><small>Detayları Görüntüle</small></div></button>`).join('')}</div></div><div class="card"><h2>Mobil Görünüm</h2><div class="notice" data-home-note>${homeNote()}</div><div class="notice">Bilgiler ofisinizdeki sunucudan okunur. Sunucu kapalıyken yalnız bu cihazda açılabilen şifreli son özet görünür.</div></div></div>`;fitAmounts()}
+ function rows(items,kind){return items.map(o=>{const id=field(o,'id'),name=field(o,'name','title','code')||'İsimsiz';const detail=kind==='accounts'?field(o,'refNo','typeLabel'):[field(o,'code'),field(o,'category')].filter(Boolean).join(' · ');const amount=kind==='accounts'?money(field(o,'balance')):`${qty(field(o,'qty'))} ${safe(field(o,'unit')||'')}`;return `<button class="list-item" data-detail="${safe(kind)}:${safe(id)}"><span class="list-avatar">${safe(String(name).slice(0,1).toLocaleUpperCase('tr-TR'))}</span><span class="list-copy"><strong>${safe(name)}</strong><small>${safe(detail||'')}</small></span><span class="list-amount">${amount}<small>${kind==='accounts'?'Bakiye':'Miktar'}</small></span><span class="right-chev">›</span></button>`}).join('')}
+ const matches=(o,q,...names)=>!q||names.some(n=>String(o?.[n]??'').toLocaleLowerCase('tr-TR').includes(q.toLocaleLowerCase('tr-TR')));
+-function renderAccounts(q=state.listQuery){const items=state.list.filter(o=>matches(o,q,'name','refNo','code'));$('content').innerHTML=heading('Cari Hesaplar','Müşteri ve tedarikçi hesaplarını inceleyin.')+`<div class="card list-card"><div class="list-bar"><input id="list-search" class="search-input" placeholder="Cari adı veya numarası" value="${safe(q)}" aria-label="Cari ara"/><span class="muted" data-count>${items.length} kayıt</span></div><div class="list-items">${items.length?rows(items,'accounts'):blank('Kayıt bulunamadı.')}</div></div>`}
+-function renderStock(q=state.listQuery){const items=state.stock.filter(o=>matches(o,q,'name','code','category'));$('content').innerHTML=heading('Stok Yönetimi','Ürün, miktar ve hareket bilgilerini inceleyin.')+`<div class="card list-card"><div class="list-bar"><input id="list-search" class="search-input" placeholder="Ürün adı veya stok kodu" value="${safe(q)}" aria-label="Stok ara"/><span class="muted" data-count>${items.length} ürün</span></div><div class="list-items">${items.length?rows(items,'stock'):blank('Ürün bulunamadı.')}</div></div>`}
++function renderAccounts(q=state.listQuery){const items=state.searching?state.list.filter(o=>matches(o,q,'name','refNo','code')):state.list;$('content').innerHTML=heading('Cari Hesaplar','Müşteri ve tedarikçi hesaplarını inceleyin.')+`<div class="card list-card"><div class="list-bar"><input id="list-search" class="search-input" placeholder="Cari adı veya numarası" value="${safe(q)}" aria-label="Cari ara"/><span class="muted" data-count>${countText('accounts',items)}</span></div><div class="list-items">${items.length?rows(items,'accounts')+moreButton('accounts'):blank('Kayıt bulunamadı.')}</div></div>`}
++function renderStock(q=state.listQuery){const items=state.searching?state.stock.filter(o=>matches(o,q,'name','code','category')):state.stock;$('content').innerHTML=heading('Stok Yönetimi','Ürün, miktar ve hareket bilgilerini inceleyin.')+`<div class="card list-card"><div class="list-bar"><input id="list-search" class="search-input" placeholder="Ürün adı veya stok kodu" value="${safe(q)}" aria-label="Stok ara"/><span class="muted" data-count>${countText('stock',items)}</span></div><div class="list-items">${items.length?rows(items,'stock')+moreButton('stock'):blank('Ürün bulunamadı.')}</div></div>`}
+ // Liste araması: ekrandaki ilk 50 kayıtta hemen süzer; liste kırpılmışsa (toplam > 50) sunucuda da arar (v0.3 yalnız ilk 50'de arıyordu).
+ function keepFocus(sel){const input=$('list-search');if(input){input.focus();input.setSelectionRange(sel,sel)}}
+-function listSearch(value,sel){state.listQuery=value;const page=state.page;page==='accounts'?renderAccounts(value):renderStock(value);keepFocus(sel);clearTimeout(state.searchTimer);const total=page==='accounts'?state.listTotal:state.stockTotal,shown=page==='accounts'?state.list.length:state.stock.length;if(total<=shown)return;state.searchTimer=setTimeout(async()=>{const generation=++state.requestGeneration,company=state.company;try{const q=state.listQuery.trim();const d=await api(path(`/${page==='accounts'?'accounts':'stock'}?limit=50${q?'&q='+encodeURIComponent(q):''}`));if(generation!==state.requestGeneration||company!==state.company||page!==state.page||state.selected)return;const input=$('list-search');const caret=input?input.selectionStart:state.listQuery.length;if(page==='accounts')state.list=listOf(d,'accounts');else state.stock=listOf(d,'items');page==='accounts'?renderAccounts():renderStock();keepFocus(caret)}catch(e){toast(e.message,true)}},350)}
++function listSearch(value,sel){state.listQuery=value;const page=state.page,l=LISTS[page];if(!l)return;state.searching=true;l.render(value);keepFocus(sel);clearTimeout(state.searchTimer);state.searchTimer=setTimeout(async()=>{const generation=++state.requestGeneration,company=state.company;try{const q=state.listQuery.trim();const d=await api(path(`${l.yol}?limit=${PAGE_ROWS}${q?'&q='+encodeURIComponent(q):''}`));if(generation!==state.requestGeneration||company!==state.company||page!==state.page||state.selected)return;const input=$('list-search');const caret=input?input.selectionStart:state.listQuery.length;takeFirst(page,d);renderList(page);keepFocus(caret)}catch(e){toast(e.message,true)}},350)}
+ function renderMoney(c,b,bankAccounts){const cash=c.status==='fulfilled'?c.value:null,bank=b.status==='fulfilled'?b.value:null;const banks=bankAccounts?.status==='fulfilled'?listOf(bankAccounts.value,'accounts'):[];$('content').innerHTML=heading('Kasa ve Banka','Bakiyeler ve hesapların salt okunur görünümü.')+`<div class="money-cols"><div class="card" data-money="cash"><h2>Nakit Kasa</h2><div class="big-balance">${money(cashBalance(cash))}</div>${cash?'<div class="notice">Kasa bilgisi ofis sunucusundan alındı.</div>':`<div class="error-box">${safe(c.reason?.message||'Kasa bilgisi alınamadı.')}</div>`}</div><div class="card" data-money="bank"><h2>Banka</h2><div class="big-balance">${money(bankBalance(bank))}</div>${bank?banks.map(o=>`<div class="stat-line" data-bank-account="${safe(o.id)}"><span>${safe(field(o,'name','accountName')||'Banka Hesabı')}</span><strong>${money(typeof o?.balanceMinor==='number'?o.balanceMinor/100:field(o,'balance','currentBalance'))}</strong></div>`).join(''):`<div class="error-box">${safe(b.reason?.message||'Banka bilgisi alınamadı.')}</div>`}</div></div>`;fitAmounts()}
+ // 2.4.7 gezinti B2: cari hareketleri masaüstü ekstresiyle AYNI kaynaktan (yanıtın ledger satırları: elle hareket + taksit tahsilatı + fatura + çek; Borç / Alacak);
+ // ledger yoksa (eski yanıt) entries. Tarih gg.aa.yyyy.
+@@ -259,7 +284,7 @@
+ 
+ $('login-form').addEventListener('submit',async e=>{e.preventDefault();const button=$('login-submit');button.disabled=true;$('login-error').classList.add('hidden');try{const proof=await loginProof();await api('/session/login',{username:$('username').value,password:$('password').value,...(proof||{})});$('password').value='';await startSession()}catch(err){$('login-error').textContent=err.message;$('login-error').classList.remove('hidden');if(err.unreachable)ozet.offer().then(has=>{if(has)$('login-error').textContent=`${err.message} ${ozet.OFFLINE_HINT}`})}finally{button.disabled=false}});
+ $('company').addEventListener('change',e=>{state.company=e.target.value;state.reportSelected=null;state.reportQuery=null;state.reportResult=null;state.reportChosenAccount=null;state.reportCatalog=[];setPage('home')});
+-document.addEventListener('click',async e=>{const reportPick=e.target.closest('[data-report-pick]');if(reportPick){selectReport(reportPick.dataset.reportPick);return}const reportBack=e.target.closest('[data-report-back]');if(reportBack){renderReportCatalog();return}const reportSearch=e.target.closest('[data-report-search]');if(reportSearch){searchReportAccounts();return}const reportDownload=e.target.closest('[data-report-download]');if(reportDownload){downloadReport(reportDownload.dataset.reportDownload);return}const reportStatement=e.target.closest('[data-account-statement]');if(reportStatement){downloadAccountStatement(reportStatement.dataset.accountStatement);return}const nav=e.target.closest('[data-nav]');if(nav){setPage(nav.dataset.nav);return}const row=e.target.closest('[data-detail]');if(row){const [kind,id]=row.dataset.detail.split(':');if(id)detail(kind,id);return}const act=e.target.closest('[data-action]')?.dataset.action;if(!act)return;if(act==='refresh'){if(ozet.aktif())return ozet.refresh(startSession);if(!state.companies.length)return startSession().catch(err);state.selected?detail(state.selected.kind,state.selected.id):load()}if(act==='back')setPage(state.page);if(act==='logout'){if(!ozet.aktif()){try{await api('/session/logout',{})}catch{}}loggedOut()}});
++document.addEventListener('click',async e=>{const reportPick=e.target.closest('[data-report-pick]');if(reportPick){selectReport(reportPick.dataset.reportPick);return}const reportBack=e.target.closest('[data-report-back]');if(reportBack){renderReportCatalog();return}const reportSearch=e.target.closest('[data-report-search]');if(reportSearch){searchReportAccounts();return}const reportDownload=e.target.closest('[data-report-download]');if(reportDownload){downloadReport(reportDownload.dataset.reportDownload);return}const reportStatement=e.target.closest('[data-account-statement]');if(reportStatement){downloadAccountStatement(reportStatement.dataset.accountStatement);return}const nav=e.target.closest('[data-nav]');if(nav){setPage(nav.dataset.nav);return}const row=e.target.closest('[data-detail]');if(row){const [kind,id]=row.dataset.detail.split(':');if(id)detail(kind,id);return}const act=e.target.closest('[data-action]')?.dataset.action;if(!act)return;if(act==='refresh'){if(ozet.aktif())return ozet.refresh(startSession);if(!state.companies.length)return startSession().catch(err);state.selected?detail(state.selected.kind,state.selected.id):load()}if(act==='more')loadMore();if(act==='back')setPage(state.page);if(act==='logout'){if(!ozet.aktif()){try{await api('/session/logout',{})}catch{}}loggedOut()}});
+ $('content').addEventListener('input',e=>{if(e.target.id==='list-search')listSearch(e.target.value,e.target.selectionStart)});
+ $('content').addEventListener('submit',e=>{if(e.target.id==='report-filter-form'){e.preventDefault();submitReportFilters(e.target)}});
+ // Karekoddan açılış: #eslesme=<kod> (kod sunucuya adres satırıyla gitmez); adres çubuğundan hemen silinir.
+diff -ruN a/client/mobil/ozet.js b/client/mobil/ozet.js
+--- a/client/mobil/ozet.js	2026-12-31 02:28:36.784372040 +0000
++++ b/client/mobil/ozet.js	2026-12-31 02:28:36.790848056 +0000
+@@ -178,7 +178,7 @@
+     const all = (Array.isArray(all0[key]) ? all0[key] : []).filter(o => !q || ["name", "refNo", "code", "category"].some(n => String(o?.[n] ?? "").toLocaleLowerCase("tr-TR").includes(q)));
+     const offset = Math.max(0, Number(u.searchParams.get("offset")) || 0);
+     const limit = Math.max(1, Number(u.searchParams.get("limit")) || 50);
+-    return { ...all0, [key]: all.slice(offset, offset + limit), total: q ? all.length : all0.total ?? all.length };
++    return { ...all0, [key]: all.slice(offset, offset + limit), total: q ? all.length : all0.total ?? all.length, offset, limit, hasMore: offset + limit < all.length };
+   }
+   if (/^\/(accounts|stock)\/[^/]+$/.test(p)) {
+     const x = c[decodeURIComponent(p)];
+diff -ruN a/client/mobil/styles.css b/client/mobil/styles.css
+--- a/client/mobil/styles.css	2026-12-31 02:28:36.784394560 +0000
++++ b/client/mobil/styles.css	2026-12-31 02:28:36.790872395 +0000
+@@ -23,3 +23,5 @@
+ #scan-open{margin-top:18px}.scan-frame{position:relative;width:100%;aspect-ratio:1/1;max-height:60vh;border-radius:14px;overflow:hidden;background:#102a36;margin:14px 0}
+ .scan-frame video{width:100%;height:100%;object-fit:cover;display:block}.scan-frame::after{content:"";position:absolute;inset:16%;border:3px solid rgba(255,255,255,.85);border-radius:12px;pointer-events:none}
+ .guide-steps{margin:16px 0 0;padding-left:22px;display:grid;gap:12px;font-size:15px;line-height:1.5;color:var(--ink)}.guide-steps b{font-weight:800}
++
++.list-more{display:block;width:100%;margin:14px 0 4px}
+diff -ruN a/client/mobil/sw.js b/client/mobil/sw.js
+--- a/client/mobil/sw.js	2026-12-31 02:28:36.784420892 +0000
++++ b/client/mobil/sw.js	2026-12-31 02:28:36.790897942 +0000
+@@ -2,7 +2,7 @@
+ // sıraya alınmaz. Kapsam /mobil/ (dosyanın kendi klasörü); masaüstü programın sayfalarına karışmaz.
+ // 2.4.7 M3: ofis sunucusu kapalıyken kapıcı sayfa dosyası yerine 503 verir (ağ hatası değil) → başarısız yanıtta da önbellekteki kabuk açılır; sayfa
+ // kapıcıdan şifreli son özeti alır (/kapi/ozet; önbelleğe ALINMAZ).
+-const CACHE = "destekofis-mobil-kabuk-v6"; // 2.4.8 L1: kabukta mobil hak uyarısı (license-banner)
++const CACHE = "destekofis-mobil-kabuk-v7"; // 2.4.8 L1: kabukta mobil hak uyarısı (license-banner)
+ const BASE = new URL("./", self.location).pathname;
+ // 2.4.7 gezinti B1: kayıt girişi modülleri (yazma*) de kabuğun parçası — sunucu kapalıyken açılan sayfa, sunucu dönünce düğmeleri gösterir.
+ // 2.4.8 M4: karekod.js app.js'in DURAĞAN içe aktarması → kabukta olmalı (yoksa sunucu kapalıyken sayfa hiç açılmaz). Karekod çözücü (vendor/jsqr-1.4.0.js,

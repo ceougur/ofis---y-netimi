@@ -1,0 +1,26 @@
+(node:13824) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+## POS peşin (bankaya geçmemiş)
+   [["Ana",500000]]["active:500000","active:90000"]["active"]
+   1. geri yükle: 409 [ledger-integrity] İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (POS ile Tahsilat Satırı). Hiçbir değişiklik yazılmadı; yöneticinize bildirin.
+   FARKLI (7):
+      Ali ekstre: 2026-11-20 Satış Faturası FIS2026000000001 90000/0 ; 2026-11-20 Satış Faturası FIS2026000000001 · peşin tahsilat 0/90000 ⇒ 
+      kasa card: 90000 ⇒ —
+      defter 108: 90000/2250 ⇒ 0/2250
+      defter 120: 90000/90000 ⇒ —
+      defter 600: 0/90000 ⇒ —
+      fatura FIS2026000000001: issued paid kalan 0 ⇒ —
+      banka: [["Ana",500000]]["active:500000","active:90000"]["active"] ⇒ [["Ana",500000]]["active:500000","cancelled:90000","active:0"]["cancelled","active"]
+   sil: RED fatura sil: 404 {"ok":false,"error":"Fatura bulunamadı."}
+## POS peşin (bankaya geçmiş)
+   [["Ana",587750]]["active:500000","active:90000","active:87750"]["active"]
+   1. geri yükle: 409 [ledger-integrity] İşlem geri alındı: kayıt defterler arasında sapma oluşturacaktı (POS ile Tahsilat Satırı). Hiçbir değişiklik yazılmadı; yöneticinize bildirin.
+   FARKLI (7):
+      Ali ekstre: 2026-11-10 Satış Faturası FIS2026000000001 90000/0 ; 2026-11-10 Satış Faturası FIS2026000000001 · peşin tahsilat 0/90000 ⇒ 
+      kasa card: 0 ⇒ -90000
+      defter 108: 90000/90000 ⇒ 0/90000
+      defter 120: 90000/90000 ⇒ —
+      defter 600: 0/90000 ⇒ —
+      fatura FIS2026000000001: issued paid kalan 0 ⇒ —
+      banka: [["Ana",587750]]["active:500000","active:90000","active:87750"]["active"] ⇒ [["Ana",587750]]["active:500000","cancelled:90000","active:87750","active:0"]["cancelled","active"]
+   sil: RED fatura sil: 404 {"ok":false,"error":"Fatura bulunamadı."}

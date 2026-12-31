@@ -1,0 +1,414 @@
+(node:7513) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+kayıt 200 {"id":"record-d00848bd-9601-4d2d-a04f-3bfc2fd885dc","sourceName":"dataset://ofis","caseKey":"2026/9","values":{"Müvekkil":"Hasan Çınar","Dosya No":"2026/9"},"sheet":"","createdAt":"2026-11-01T10:00:00
+(node:7513) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+/api/workspace/accounts  muh:SIZIYOR avk:SIZIYOR per:SIZIYOR
+      accounts[].credit: 1111\b⟵1111
+/api/workspace/accounts?q=GİZLİKART  muh:temiz avk:temiz per:temiz
+/api/workspace/accounts/search?q=Hasan  muh:temiz avk:temiz per:temiz
+/api/workspace/accounts/search?q=GİZLİKART  muh:temiz avk:temiz per:temiz
+/api/workspace/accounts/<C>  muh:SIZIYOR avk:SIZIYOR per:SIZIYOR
+      ledger[].debit: 7777\b⟵7777
+      ledger[].note: GİZLİTAHSİLAT⟵GİZLİTAHSİLAT
+      ledger[].credit: 1111\b⟵1111
+      totals.credit: 1111\b⟵1111
+      totals.collected: 1111\b⟵1111
+/api/workspace/accounts/<C2>  muh:temiz avk:temiz per:temiz
+/api/workspace/accounts/<C>/open-payable  muh:400 avk:400 per:403
+/api/workspace/accounts/expense-candidates  muh:temiz avk:temiz per:403
+/api/workspace/accounts/group-summary  muh:temiz avk:temiz per:temiz
+/api/workspace/accounts/<C>/ekstre.pdf  muh:SIZIYOR avk:SIZIYOR per:SIZIYOR
+      satir[]: 1111\b⟵1.111,00 TL ; 7777\b⟵7.777,00 TL ; GİZLİTAHSİLAT⟵GİZLİTAHSİLAT
+/api/workspace/accounts/export.xlsx  muh:SIZIYOR avk:SIZIYOR per:SIZIYOR
+      Cari[][]: 1111\b⟵1111
+/api/workspace/accounts/liste.pdf  muh:SIZIYOR avk:SIZIYOR per:SIZIYOR
+      satir[]: 1111\b⟵1.111,00 TL
+/api/workspace/accounts/group-summary.pdf  muh:temiz avk:temiz per:temiz
+/api/workspace/accounts/group-summary.xlsx  muh:temiz avk:temiz per:temiz
+/api/workspace/plans  muh:403 avk:403 per:403
+/api/workspace/plans/<kart>  muh:403 avk:403 per:403
+/api/workspace/plans/groups  muh:403 avk:403 per:403
+/api/workspace/plans/imports  muh:403 avk:403 per:403
+/api/workspace/plans/taksitlendirilebilir  muh:403 avk:403 per:403
+/api/workspace/plans/<kart>/ekstre.pdf  muh:403 avk:403 per:403
+/api/workspace/state  muh:temiz avk:SIZIYOR per:temiz
+      events[].payload.name: SİLİNMİŞKART⟵SİLİNMİŞKART ; ÖRTÜLÜKART⟵ÖRTÜLÜKART ; SAKLIKART⟵SAKLIKART
+      events[].payload.total: 8181\b⟵8181 ; 7777\b⟵7777
+      events[].payload.planName: GİZLİKART⟵GİZLİKART
+      events[].payload.amount: 1111\b⟵1111 ; 2319\b⟵2319 ; 2121\b⟵2121
+      events[].payload.note: GİZLİTAHSİLAT⟵GİZLİTAHSİLAT ; GİZLİNOT⟵GİZLİNOT
+/api/workspace/dues  muh:temiz avk:temiz per:temiz
+/api/workspace/tasks  muh:temiz avk:temiz per:temiz
+/api/workspace/records  muh:temiz avk:temiz per:temiz
+/api/workspace/reports  muh:403 avk:SIZIYOR per:403
+      report[].collections: 1111\b⟵1111
+      totals.payments: 1111\b⟵1111
+/api/workspace/getting-started  muh:temiz avk:temiz per:temiz
+/api/workspace/alerts/dismissed  muh:temiz avk:temiz per:temiz
+/api/workspace/insight  muh:temiz avk:temiz per:temiz
+/api/workspace/messages  muh:temiz avk:temiz per:temiz
+/api/workspace/opening-review  muh:temiz avk:temiz per:403
+/api/workspace/deleted  muh:temiz avk:temiz per:temiz
+/api/workspace/doubtful?account=<C>  muh:temiz avk:403 per:403
+/api/workspace/accounts/<C>/doubtful  muh:temiz avk:temiz per:temiz
+/api/workspace/overview  muh:403 avk:403 per:403
+/api/workspace/overview/mizan  muh:SIZIYOR avk:403 per:403
+      rows[].credit: 1111\b⟵1111
+      totals.credit: 1111\b⟵1111
+/api/workspace/overview/ekstre?account=<C>  muh:SIZIYOR avk:403 per:403
+      lines[].note: GİZLİKART⟵GİZLİKART · 2 taksit ; SAKLIKART⟵SAKLIKART · 2 taksit · 4.440,00 TL borç taksitlendirildi ; GİZLİTAHSİLAT⟵GİZLİTAHSİLAT
+      lines[].debit: 7777\b⟵7777
+      lines[].credit: 1111\b⟵1111
+      credit: 1111\b⟵1111
+/api/workspace/overview/ekstre.pdf?account=<C>  muh:SIZIYOR avk:403 per:403
+      satir[]: 1111\b⟵1.111,00 TL ; GİZLİKART⟵GİZLİKART · 2 taksit ; 7777\b⟵7.777,00 TL
+/api/workspace/overview/ekstre.xlsx?account=<C>  muh:SIZIYOR avk:403 per:403
+      Ekstre[][]: GİZLİKART⟵GİZLİKART · 2 taksit ; 7777\b⟵7777 ; SAKLIKART⟵SAKLIKART · 2 taksit · 4.440,00 TL borç taksitlendirildi
+/api/workspace/overview/nakit-akisi  muh:SIZIYOR avk:403 per:403
+      cashToday: 1111\b⟵1111
+      opening: 1111\b⟵1111
+      rows[].amount: 3030\b⟵3030
+      rows[].party: ÖRTÜLÜKART⟵ÖRTÜLÜKART
+      rows[].fullAmount: 3030\b⟵3030
+      days[].in: 3030\b⟵3030
+      totals.in: 3030\b⟵3030
+      totals.net: 3030\b⟵3030
+      lowest.balance: 1111\b⟵1111
+      overdue[].amount: 2222\b⟵2222 ; 2121\b⟵2121
+      overdue[].party: GİZLİKART⟵GİZLİKART ; SAKLIKART⟵SAKLIKART
+      overdue[].fullAmount: 3333\b⟵3333 ; 2121\b⟵2121
+      bySource.plan:in: 3030\b⟵3030
+      start.total: 1111\b⟵1111
+/api/workspace/overview/vade-takip?preset=open  muh:SIZIYOR avk:temiz per:403
+      rows[].amount: 2222\b⟵2222 ; 2121\b⟵2121 ; 3030\b⟵3030
+      rows[].party: GİZLİKART⟵GİZLİKART ; SAKLIKART⟵SAKLIKART ; ÖRTÜLÜKART⟵ÖRTÜLÜKART
+      rows[].fullAmount: 3333\b⟵3333 ; 2121\b⟵2121 ; 3030\b⟵3030
+/api/workspace/cash  muh:SIZIYOR avk:SIZIYOR per:403
+      entries[].amount: 1111\b⟵1111
+      entries[].description: GİZLİTAHSİLAT⟵GİZLİTAHSİLAT
+      entries[].planName: GİZLİKART⟵GİZLİKART
+      entries[].balance: 1111\b⟵1111
+      period.in: 1111\b⟵1111
+      period.net: 1111\b⟵1111
+      totals.in: 1111\b⟵1111
+      totals.balance: 1111\b⟵1111
+      byMethod.cash: 1111\b⟵1111
+/api/workspace/cash.pdf  muh:SIZIYOR avk:SIZIYOR per:403
+      satir[]: 1111\b⟵1.111,00 TL ; GİZLİKART⟵Taksit Tahsilatı · GİZLİKART · GİZLİTAHSİLAT ; GİZLİTAHSİLAT⟵Taksit Tahsilatı · GİZLİKART · GİZLİTAHSİLAT
+/api/workspace/bank/summary  muh:temiz avk:temiz per:403
+/api/workspace/bank/movements  muh:temiz avk:temiz per:403
+/api/workspace/bank/legacy  muh:temiz avk:temiz per:403
+/api/workspace/invoices  muh:temiz avk:temiz per:403
+/api/workspace/invoices/<fat>  muh:SIZIYOR avk:SIZIYOR per:403
+      plan.name: ÖRTÜLÜKART⟵ÖRTÜLÜKART
+/api/workspace/invoices/<fat>/offsets  muh:409 avk:409 per:403
+/api/workspace/invoices/<fat>/fatura.pdf  muh:temiz avk:temiz per:403
+/api/workspace/invoices/liste.pdf  muh:temiz avk:temiz per:403
+/api/workspace/invoices/export.xlsx  muh:temiz avk:temiz per:403
+/api/workspace/ledger  muh:SIZIYOR avk:403 per:403
+      trial.accounts[].debit: 1111\b⟵1111
+      trial.accounts[].balance: 1111\b⟵1111
+      trial.accounts[].credit: 1111\b⟵1111
+      reconciliation.checks[].ledger: 1111\b⟵1111
+      reconciliation.checks[].subledger: 1111\b⟵1111
+/api/workspace/ledger/integrity  muh:SIZIYOR avk:403 per:403
+      checks[].ledger: 1111\b⟵1111
+      checks[].subledger: 1111\b⟵1111
+/api/admin/trash  muh:403 avk:SIZIYOR per:403
+      [].title: SİLİNMİŞKART⟵SİLİNMİŞKART
+      [].detail: 8181\b⟵Toplam ₺8.181,00
+/api/admin/audit  muh:403 avk:SIZIYOR per:403
+      [].payload.name: SİLİNMİŞKART⟵SİLİNMİŞKART ; ÖRTÜLÜKART⟵ÖRTÜLÜKART ; SAKLIKART⟵SAKLIKART
+      [].payload.total: 8181\b⟵8181 ; 7777\b⟵7777
+      [].payload.planName: GİZLİKART⟵GİZLİKART
+      [].payload.amount: 1111\b⟵1111 ; 2319\b⟵2319 ; 2121\b⟵2121
+      [].payload.note: GİZLİTAHSİLAT⟵GİZLİTAHSİLAT ; GİZLİNOT⟵GİZLİNOT
+/api/admin/audit?q=GİZLİKART  muh:403 avk:SIZIYOR per:403
+      [].payload.name: SİLİNMİŞKART⟵SİLİNMİŞKART ; ÖRTÜLÜKART⟵ÖRTÜLÜKART ; SAKLIKART⟵SAKLIKART
+      [].payload.total: 8181\b⟵8181 ; 7777\b⟵7777
+      [].payload.planName: GİZLİKART⟵GİZLİKART
+      [].payload.amount: 1111\b⟵1111 ; 2319\b⟵2319 ; 2121\b⟵2121
+      [].payload.note: GİZLİTAHSİLAT⟵GİZLİTAHSİLAT ; GİZLİNOT⟵GİZLİNOT
+/api/admin/audit/export.xlsx  muh:403 avk:SIZIYOR per:403
+      Değişiklik Geçmişi[][]: SİLİNMİŞKART⟵SİLİNMİŞKART · ₺8.181,00 · IP 127.0.0.1 ; 8181\b⟵SİLİNMİŞKART · ₺8.181,00 · IP 127.0.0.1 ; SİLİNMİŞKART⟵SİLİNMİŞKART · ₺8.181,00
+/api/admin/audit/where?q=G%C4%B0ZL%C4%B0KART  muh:403 avk:temiz per:403
+/api/workspace/cheques  muh:temiz avk:temiz per:403
+/api/workspace/stock  muh:temiz avk:temiz per:temiz
+/api/workspace/whatsapp/connection  muh:403 avk:403 per:403
+/api/workspace/whatsapp/history  muh:temiz avk:temiz per:temiz
+/api/mobil/accounts  muh:SIZIYOR avk:SIZIYOR per:SIZIYOR
+      accounts[].credit: 1111\b⟵1111
+/api/mobil/accounts/search?q=Hasan  muh:temiz avk:temiz per:temiz
+/api/mobil/accounts/<C>  muh:SIZIYOR avk:SIZIYOR per:SIZIYOR
+      ledger[].debit: 7777\b⟵7777
+      ledger[].note: GİZLİTAHSİLAT⟵GİZLİTAHSİLAT
+      ledger[].credit: 1111\b⟵1111
+      totals.credit: 1111\b⟵1111
+      totals.collected: 1111\b⟵1111
+/api/mobil/accounts/<C>/statement.pdf  muh:SIZIYOR avk:SIZIYOR per:SIZIYOR
+      satir[]: 1111\b⟵1.111,00 TL ; 7777\b⟵7.777,00 TL ; GİZLİTAHSİLAT⟵GİZLİTAHSİLAT
+/api/mobil/plans  muh:403 avk:403 per:403
+/api/mobil/overview  muh:403 avk:403 per:403
+/api/mobil/cash  muh:SIZIYOR avk:SIZIYOR per:403
+      period.in: 1111\b⟵1111
+      period.net: 1111\b⟵1111
+      totals.in: 1111\b⟵1111
+      totals.balance: 1111\b⟵1111
+      byMethod.cash: 1111\b⟵1111
+/api/workspace/report-center/mizan?preset=all&account=<C>  muh:SIZIYOR avk:403 per:403
+      rows[][]: 1111\b⟵1.111,00 TL
+      footer[]: 1111\b⟵1.111,00 TL
+      footers[][]: 1111\b⟵1.111,00 TL
+      summary[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/mizan?preset=this-year  muh:400 avk:403 per:403
+/api/workspace/report-center/cari-listesi?preset=all&account=<C>  muh:SIZIYOR avk:403 per:403
+      rows[][]: 1111\b⟵1.111,00 TL
+      footer[]: 1111\b⟵1.111,00 TL
+      footers[][]: 1111\b⟵1.111,00 TL
+      summary[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/cari-listesi?preset=this-year  muh:SIZIYOR avk:403 per:403
+      rows[][]: 1111\b⟵1.111,00 TL
+      footer[]: 1111\b⟵1.111,00 TL
+      footers[][]: 1111\b⟵1.111,00 TL
+      summary[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/cari-ekstre?preset=all&account=<C>  muh:SIZIYOR avk:403 per:403
+      rows[][]: GİZLİKART⟵GİZLİKART · 2 taksit ; 7777\b⟵7.777,00 TL ; SAKLIKART⟵SAKLIKART · 2 taksit · 4.440,00 TL borç taksitlendirildi
+      footer[]: 1111\b⟵1.111,00 TL
+      footers[][]: 1111\b⟵1.111,00 TL
+      summary[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/cari-ekstre?preset=this-year  muh:400 avk:403 per:403
+/api/workspace/report-center/cari-hareketleri?preset=all&account=<C>  muh:SIZIYOR avk:403 per:403
+      rows[][]: GİZLİKART⟵GİZLİKART · 2 taksit ; 7777\b⟵7.777,00 TL ; SAKLIKART⟵SAKLIKART · 2 taksit · 4.440,00 TL borç taksitlendirildi
+      footer[]: 1111\b⟵1.111,00 TL
+      footers[][]: 1111\b⟵1.111,00 TL
+      summary[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/cari-hareketleri?preset=this-year  muh:SIZIYOR avk:403 per:403
+      rows[][]: GİZLİKART⟵GİZLİKART · 2 taksit ; 7777\b⟵7.777,00 TL ; SAKLIKART⟵SAKLIKART · 2 taksit · 4.440,00 TL borç taksitlendirildi
+      footer[]: 1111\b⟵1.111,00 TL
+      footers[][]: 1111\b⟵1.111,00 TL
+      summary[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/cari-tahsilat?preset=all&account=<C>  muh:SIZIYOR avk:403 per:403
+      rows[][]: 1111\b⟵1.111,00 TL
+      footer[]: 1111\b⟵1.111,00 TL
+      footers[][]: 1111\b⟵1.111,00 TL
+      summary[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/cari-tahsilat?preset=this-year  muh:SIZIYOR avk:403 per:403
+      rows[][]: 1111\b⟵1.111,00 TL
+      footer[]: 1111\b⟵1.111,00 TL
+      footers[][]: 1111\b⟵1.111,00 TL
+      summary[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/grup-tahsilat-gecikme?preset=all&account=<C>  muh:SIZIYOR avk:403 per:403
+      rows[][]: 1111\b⟵1.111,00 TL
+      footer[]: 1111\b⟵1.111,00 TL
+      footers[][]: 1111\b⟵1.111,00 TL
+      summary[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/grup-tahsilat-gecikme?preset=this-year  muh:400 avk:403 per:403
+/api/workspace/report-center/alacak-yaslandirma?preset=all&account=<C>  muh:temiz avk:403 per:403
+/api/workspace/report-center/alacak-yaslandirma?preset=this-year  muh:temiz avk:403 per:403
+/api/workspace/report-center/supheli-alacaklar?preset=all&account=<C>  muh:temiz avk:403 per:403
+/api/workspace/report-center/supheli-alacaklar?preset=this-year  muh:temiz avk:403 per:403
+/api/workspace/report-center/kasa-hareketleri?preset=all&account=<C>  muh:SIZIYOR avk:403 per:403
+      rows[][]: GİZLİKART⟵GİZLİKART · GİZLİTAHSİLAT ; GİZLİTAHSİLAT⟵GİZLİKART · GİZLİTAHSİLAT ; 1111\b⟵1.111,00 TL
+      footer[]: 1111\b⟵1.111,00 TL
+      footers[][]: 1111\b⟵1.111,00 TL
+      summary[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/kasa-hareketleri?preset=this-year  muh:SIZIYOR avk:403 per:403
+      rows[][]: GİZLİKART⟵GİZLİKART · GİZLİTAHSİLAT ; GİZLİTAHSİLAT⟵GİZLİKART · GİZLİTAHSİLAT ; 1111\b⟵1.111,00 TL
+      footer[]: 1111\b⟵1.111,00 TL
+      footers[][]: 1111\b⟵1.111,00 TL
+      summary[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/kasa-gunluk?preset=all&account=<C>  muh:SIZIYOR avk:403 per:403
+      rows[][]: 1111\b⟵1.111,00 TL
+      footer[]: 1111\b⟵1.111,00 TL
+      footers[][]: 1111\b⟵1.111,00 TL
+      summary[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/kasa-gunluk?preset=this-year  muh:SIZIYOR avk:403 per:403
+      rows[][]: 1111\b⟵1.111,00 TL
+      footer[]: 1111\b⟵1.111,00 TL
+      footers[][]: 1111\b⟵1.111,00 TL
+      summary[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/kasa-kaynak?preset=all&account=<C>  muh:SIZIYOR avk:403 per:403
+      rows[][]: 1111\b⟵1.111,00 TL
+      footer[]: 1111\b⟵1.111,00 TL
+      footers[][]: 1111\b⟵1.111,00 TL
+      summary[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/kasa-kaynak?preset=this-year  muh:SIZIYOR avk:403 per:403
+      rows[][]: 1111\b⟵1.111,00 TL
+      footer[]: 1111\b⟵1.111,00 TL
+      footers[][]: 1111\b⟵1.111,00 TL
+      summary[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/kasa-aylik?preset=all&account=<C>  muh:SIZIYOR avk:403 per:403
+      rows[][]: 1111\b⟵1.111,00 TL
+      footer[]: 1111\b⟵1.111,00 TL
+      footers[][]: 1111\b⟵1.111,00 TL
+      summary[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/kasa-aylik?preset=this-year  muh:SIZIYOR avk:403 per:403
+      rows[][]: 1111\b⟵1.111,00 TL
+      footer[]: 1111\b⟵1.111,00 TL
+      footers[][]: 1111\b⟵1.111,00 TL
+      summary[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/stok-durumu?preset=all&account=<C>  muh:temiz avk:403 per:403
+/api/workspace/report-center/stok-durumu?preset=this-year  muh:temiz avk:403 per:403
+/api/workspace/report-center/stok-hareketleri?preset=all&account=<C>  muh:temiz avk:403 per:403
+/api/workspace/report-center/stok-hareketleri?preset=this-year  muh:temiz avk:403 per:403
+/api/workspace/report-center/stok-ozet?preset=all&account=<C>  muh:temiz avk:403 per:403
+/api/workspace/report-center/stok-ozet?preset=this-year  muh:temiz avk:403 per:403
+/api/workspace/report-center/stok-kategori?preset=all&account=<C>  muh:temiz avk:403 per:403
+/api/workspace/report-center/stok-kategori?preset=this-year  muh:temiz avk:403 per:403
+/api/workspace/report-center/fatura-satis?preset=all&account=<C>  muh:temiz avk:403 per:403
+/api/workspace/report-center/fatura-satis?preset=this-year  muh:temiz avk:403 per:403
+/api/workspace/report-center/fatura-alis?preset=all&account=<C>  muh:temiz avk:403 per:403
+/api/workspace/report-center/fatura-alis?preset=this-year  muh:temiz avk:403 per:403
+/api/workspace/report-center/fatura-iade?preset=all&account=<C>  muh:temiz avk:403 per:403
+/api/workspace/report-center/fatura-iade?preset=this-year  muh:temiz avk:403 per:403
+/api/workspace/report-center/kdv-ozeti?preset=all&account=<C>  muh:temiz avk:403 per:403
+/api/workspace/report-center/kdv-ozeti?preset=this-year  muh:temiz avk:403 per:403
+/api/workspace/report-center/ba-bs?preset=all&account=<C>  muh:temiz avk:403 per:403
+/api/workspace/report-center/ba-bs?preset=this-year  muh:temiz avk:403 per:403
+/api/workspace/report-center/urun-satis-karlilik?preset=all&account=<C>  muh:temiz avk:403 per:403
+/api/workspace/report-center/urun-satis-karlilik?preset=this-year  muh:temiz avk:403 per:403
+/api/workspace/report-center/cari-satis-alis?preset=all&account=<C>  muh:temiz avk:403 per:403
+/api/workspace/report-center/cari-satis-alis?preset=this-year  muh:temiz avk:403 per:403
+/api/workspace/report-center/gider-raporu?preset=all&account=<C>  muh:temiz avk:403 per:403
+/api/workspace/report-center/gider-raporu?preset=this-year  muh:temiz avk:403 per:403
+/api/workspace/report-center/stopaj-tevkifat?preset=all&account=<C>  muh:temiz avk:403 per:403
+/api/workspace/report-center/stopaj-tevkifat?preset=this-year  muh:temiz avk:403 per:403
+/api/workspace/report-center/acik-faturalar?preset=all&account=<C>  muh:temiz avk:403 per:403
+/api/workspace/report-center/acik-faturalar?preset=this-year  muh:temiz avk:403 per:403
+/api/workspace/report-center/cek-portfoy?preset=all&account=<C>  muh:temiz avk:403 per:403
+/api/workspace/report-center/cek-portfoy?preset=this-year  muh:temiz avk:403 per:403
+/api/workspace/report-center/cek-hareketleri?preset=all&account=<C>  muh:temiz avk:403 per:403
+/api/workspace/report-center/cek-hareketleri?preset=this-year  muh:temiz avk:403 per:403
+/api/workspace/report-center/cek-vade-dagilimi?preset=all&account=<C>  muh:temiz avk:403 per:403
+/api/workspace/report-center/cek-vade-dagilimi?preset=this-year  muh:temiz avk:403 per:403
+/api/workspace/report-center/taksit-kartlari?preset=all&account=<C>  muh:SIZIYOR avk:403 per:403
+      rows[][]: GİZLİKART⟵GİZLİKART ; 7777\b⟵7.777,00 TL ; 1111\b⟵1.111,00 TL
+      footer[]: 1111\b⟵1.111,00 TL
+      footers[][]: 1111\b⟵1.111,00 TL
+      summary[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/taksit-kartlari?preset=this-year  muh:SIZIYOR avk:403 per:403
+      rows[][]: GİZLİKART⟵GİZLİKART ; 7777\b⟵7.777,00 TL ; 1111\b⟵1.111,00 TL
+      footer[]: 1111\b⟵1.111,00 TL
+      footers[][]: 1111\b⟵1.111,00 TL
+      summary[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/taksit-vadeleri?preset=all&account=<C>  muh:SIZIYOR avk:403 per:403
+      rows[][]: GİZLİKART⟵GİZLİKART ; 3333\b⟵3.333,00 TL ; 1111\b⟵1.111,00 TL
+      footer[]: 1111\b⟵1.111,00 TL
+      footers[][]: 1111\b⟵1.111,00 TL
+      summary[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/taksit-vadeleri?preset=this-year  muh:SIZIYOR avk:403 per:403
+      rows[][]: GİZLİKART⟵GİZLİKART ; 3333\b⟵3.333,00 TL ; 1111\b⟵1.111,00 TL
+      footer[]: 1111\b⟵1.111,00 TL
+      footers[][]: 1111\b⟵1.111,00 TL
+      summary[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/geciken-taksitler?preset=all&account=<C>  muh:SIZIYOR avk:403 per:403
+      rows[][]: GİZLİKART⟵GİZLİKART ; 3333\b⟵3.333,00 TL ; 1111\b⟵1.111,00 TL
+      footer[]: 1111\b⟵1.111,00 TL
+      footers[][]: 1111\b⟵1.111,00 TL
+      summary[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/geciken-taksitler?preset=this-year  muh:SIZIYOR avk:403 per:403
+      rows[][]: GİZLİKART⟵GİZLİKART ; 3333\b⟵3.333,00 TL ; 1111\b⟵1.111,00 TL
+      footer[]: 1111\b⟵1.111,00 TL
+      footers[][]: 1111\b⟵1.111,00 TL
+      summary[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/taksit-performans?preset=all&account=<C>  muh:SIZIYOR avk:403 per:403
+      rows[][]: 1111\b⟵1.111,00 TL
+      footer[]: 1111\b⟵1.111,00 TL
+      footers[][]: 1111\b⟵1.111,00 TL
+      summary[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/taksit-performans?preset=this-year  muh:SIZIYOR avk:403 per:403
+      rows[][]: 1111\b⟵1.111,00 TL
+      footer[]: 1111\b⟵1.111,00 TL
+      footers[][]: 1111\b⟵1.111,00 TL
+      summary[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/taksit-tahsilatlari?preset=all&account=<C>  muh:SIZIYOR avk:403 per:403
+      rows[][]: GİZLİKART⟵GİZLİKART ; 1111\b⟵1.111,00 TL ; GİZLİTAHSİLAT⟵GİZLİTAHSİLAT
+      footer[]: 1111\b⟵1.111,00 TL
+      footers[][]: 1111\b⟵1.111,00 TL
+      summary[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/taksit-tahsilatlari?preset=this-year  muh:SIZIYOR avk:403 per:403
+      rows[][]: GİZLİKART⟵GİZLİKART ; 1111\b⟵1.111,00 TL ; GİZLİTAHSİLAT⟵GİZLİTAHSİLAT
+      footer[]: 1111\b⟵1.111,00 TL
+      footers[][]: 1111\b⟵1.111,00 TL
+      summary[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/banka-bakiye?preset=all&account=<C>  muh:temiz avk:temiz per:403
+/api/workspace/report-center/banka-bakiye?preset=this-year  muh:temiz avk:temiz per:403
+/api/workspace/report-center/banka-hareket?preset=all&account=<C>  muh:temiz avk:temiz per:403
+/api/workspace/report-center/banka-hareket?preset=this-year  muh:temiz avk:temiz per:403
+/api/workspace/report-center/banka-masraf?preset=all&account=<C>  muh:temiz avk:temiz per:403
+/api/workspace/report-center/banka-masraf?preset=this-year  muh:temiz avk:temiz per:403
+/api/workspace/report-center/alt-hesap-mizani?preset=all&account=<C>  muh:temiz avk:temiz per:403
+/api/workspace/report-center/alt-hesap-mizani?preset=this-year  muh:temiz avk:temiz per:403
+/api/workspace/report-center/tahsildeki-cekler?preset=all&account=<C>  muh:temiz avk:temiz per:403
+/api/workspace/report-center/tahsildeki-cekler?preset=this-year  muh:temiz avk:temiz per:403
+/api/workspace/report-center/pos-odeme-takvimi?preset=all&account=<C>  muh:temiz avk:temiz per:403
+/api/workspace/report-center/pos-odeme-takvimi?preset=this-year  muh:temiz avk:temiz per:403
+/api/workspace/report-center/faturasi-beklenen-komisyonlar?preset=all&account=<C>  muh:temiz avk:temiz per:403
+/api/workspace/report-center/faturasi-beklenen-komisyonlar?preset=this-year  muh:temiz avk:temiz per:403
+/api/workspace/report-center/pos-satis?preset=all&account=<C>  muh:temiz avk:temiz per:403
+/api/workspace/report-center/pos-satis?preset=this-year  muh:temiz avk:temiz per:403
+/api/workspace/report-center/pos-komisyon?preset=all&account=<C>  muh:temiz avk:temiz per:403
+/api/workspace/report-center/pos-komisyon?preset=this-year  muh:temiz avk:temiz per:403
+/api/workspace/report-center/banka-gunluk?preset=all&account=<C>  muh:temiz avk:temiz per:403
+/api/workspace/report-center/banka-gunluk?preset=this-year  muh:temiz avk:temiz per:403
+/api/workspace/report-center/banka-aylik?preset=all&account=<C>  muh:temiz avk:temiz per:403
+/api/workspace/report-center/banka-aylik?preset=this-year  muh:temiz avk:temiz per:403
+/api/workspace/report-center/banka-bazinda-bakiye?preset=all&account=<C>  muh:temiz avk:temiz per:403
+/api/workspace/report-center/banka-bazinda-bakiye?preset=this-year  muh:temiz avk:temiz per:403
+/api/workspace/report-center/para-birimi-bazinda-bakiye?preset=all&account=<C>  muh:temiz avk:temiz per:403
+/api/workspace/report-center/para-birimi-bazinda-bakiye?preset=this-year  muh:temiz avk:temiz per:403
+/api/workspace/report-center/bankalar-arasi-transfer?preset=all&account=<C>  muh:temiz avk:temiz per:403
+/api/workspace/report-center/bankalar-arasi-transfer?preset=this-year  muh:temiz avk:temiz per:403
+/api/workspace/report-center/kasa-banka-transfer?preset=all&account=<C>  muh:temiz avk:temiz per:403
+/api/workspace/report-center/kasa-banka-transfer?preset=this-year  muh:temiz avk:temiz per:403
+/api/workspace/report-center/cari-banka-hareketleri?preset=all&account=<C>  muh:temiz avk:temiz per:403
+/api/workspace/report-center/cari-banka-hareketleri?preset=this-year  muh:temiz avk:temiz per:403
+/api/workspace/report-center/fatura-banka-hareketleri?preset=all&account=<C>  muh:temiz avk:temiz per:403
+/api/workspace/report-center/fatura-banka-hareketleri?preset=this-year  muh:temiz avk:temiz per:403
+/api/workspace/report-center/taksit-banka-hareketleri?preset=all&account=<C>  muh:temiz avk:temiz per:403
+/api/workspace/report-center/taksit-banka-hareketleri?preset=this-year  muh:temiz avk:temiz per:403
+/api/workspace/report-center/banka-pos-hareketleri?preset=all&account=<C>  muh:temiz avk:403 per:403
+/api/workspace/report-center/banka-pos-hareketleri?preset=this-year  muh:temiz avk:403 per:403
+/api/workspace/report-center/banka-nakit-akis?preset=all&account=<C>  muh:temiz avk:temiz per:403
+/api/workspace/report-center/banka-nakit-akis?preset=this-year  muh:temiz avk:temiz per:403
+/api/workspace/report-center/gelir-tablosu?preset=all&account=<C>  muh:400 avk:403 per:403
+/api/workspace/report-center/gelir-tablosu?preset=this-year  muh:400 avk:403 per:403
+/api/workspace/report-center/bilanco?preset=all&account=<C>  muh:SIZIYOR avk:403 per:403
+      rows[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/bilanco?preset=this-year  muh:SIZIYOR avk:403 per:403
+      rows[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/hesap-mizani?preset=all&account=<C>  muh:SIZIYOR avk:403 per:403
+      rows[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/hesap-mizani?preset=this-year  muh:SIZIYOR avk:403 per:403
+      rows[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/yevmiye?preset=all&account=<C>  muh:SIZIYOR avk:403 per:403
+      rows[][]: 7777\b⟵7.777,00 TL ; GİZLİTAHSİLAT⟵GİZLİTAHSİLAT ; 1111\b⟵1.111,00 TL
+/api/workspace/report-center/yevmiye?preset=this-year  muh:SIZIYOR avk:403 per:403
+      rows[][]: 7777\b⟵7.777,00 TL ; GİZLİTAHSİLAT⟵GİZLİTAHSİLAT ; 1111\b⟵1.111,00 TL
+/api/workspace/report-center/buyuk-defter?preset=all&account=<C>  muh:400 avk:403 per:403
+/api/workspace/report-center/buyuk-defter?preset=this-year  muh:SIZIYOR avk:403 per:403
+      rows[][]: GİZLİTAHSİLAT⟵GİZLİTAHSİLAT ; 1111\b⟵1.111,00 TL
+      footers[][]: 1111\b⟵1.111,00 TL
+      summary[][]: 1111\b⟵1.111,00 TL ; 1111\b⟵1.111,00 TL B
+/api/workspace/report-center/defter-mutabakati?preset=all&account=<C>  muh:SIZIYOR avk:403 per:403
+      rows[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/defter-mutabakati?preset=this-year  muh:SIZIYOR avk:403 per:403
+      rows[][]: 1111\b⟵1.111,00 TL
+/api/workspace/report-center/mutabakat-gunlugu?preset=all&account=<C>  muh:temiz avk:403 per:403
+/api/workspace/report-center/mutabakat-gunlugu?preset=this-year  muh:temiz avk:403 per:403
+/api/workspace/report-center/kayit-tahsilatlari?preset=all&account=<C>  muh:temiz avk:403 per:403
+/api/workspace/report-center/kayit-tahsilatlari?preset=this-year  muh:temiz avk:403 per:403
+/api/workspace/report-center/notlar?preset=all&account=<C>  muh:temiz avk:403 per:403
+/api/workspace/report-center/notlar?preset=this-year  muh:temiz avk:403 per:403
+/api/workspace/report-center/gorevler?preset=all&account=<C>  muh:temiz avk:403 per:403
+/api/workspace/report-center/gorevler?preset=this-year  muh:temiz avk:403 per:403
+/api/workspace/report-center/belgeler?preset=all&account=<C>  muh:temiz avk:403 per:403
+/api/workspace/report-center/belgeler?preset=this-year  muh:temiz avk:403 per:403
+/api/workspace/report-center/tablo-verisi?preset=all&account=<C>  muh:temiz avk:403 per:403
+/api/workspace/report-center/tablo-verisi?preset=this-year  muh:temiz avk:403 per:403
+/api/workspace/report-center/islem-gecmisi?preset=all&account=<C>  muh:403 avk:SIZIYOR per:403
+      rows[][]: SİLİNMİŞKART⟵SİLİNMİŞKART · ₺8.181,00 · IP 127.0.0.1 ; 8181\b⟵SİLİNMİŞKART · ₺8.181,00 · IP 127.0.0.1 ; SİLİNMİŞKART⟵SİLİNMİŞKART · ₺8.181,00
+/api/workspace/report-center/islem-gecmisi?preset=this-year  muh:403 avk:SIZIYOR per:403
+      rows[][]: SİLİNMİŞKART⟵SİLİNMİŞKART · ₺8.181,00 · IP 127.0.0.1 ; 8181\b⟵SİLİNMİŞKART · ₺8.181,00 · IP 127.0.0.1 ; SİLİNMİŞKART⟵SİLİNMİŞKART · ₺8.181,00
+istek 609

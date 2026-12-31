@@ -1,0 +1,40 @@
+(node:32746) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+## 7 teslim bekliyor + şablon süresi 1 saat + Meta şablon okumasını reddediyor: TOPLAM 1345 çağrı / 24 saat (2880 işçi turu)
+   1321 × GET <WABA>/message_templates [400] ← readTemplate (queue.mjs:399) ← Object.maintain (queue.mjs:2222)
+   24 × GET <WABA>/subscribed_apps [200] ← Object.ensureHook (connection.mjs:772) ← Object.maintain (queue.mjs:2325)
+
+## 7b teslim bekliyor + şablon süresi 1 saat, okuma olağan: TOPLAM 28 çağrı / 24 saat (2880 işçi turu) — durumlar [{"state":"expired","n":3}]
+   24 × GET <WABA>/subscribed_apps [200] ← Object.ensureHook (connection.mjs:772) ← Object.maintain (queue.mjs:2325)
+   3 × DELETE <MEDYA/ŞABLON> [200] ← Object.maintain (queue.mjs:2284)
+   1 × GET <WABA>/message_templates [200] ← readTemplate (queue.mjs:399) ← Object.maintain (queue.mjs:2222)
+
+## 8 Meta adres kaydını reddediyor: TOPLAM 24 çağrı / 24 saat (2880 işçi turu)
+   23 × POST <WABA>/subscribed_apps [400] ← registerHook (connection.mjs:727) ← register (connection.mjs:758) ← Object.ensureHook (connection.mjs:767) ← Object.maintain (queue.mjs:2325)
+   1 × POST <WABA>/subscribed_apps [400] ← registerHook (connection.mjs:727) ← register (connection.mjs:758) ← Object.ensureHook (connection.mjs:766) ← Object.maintain (queue.mjs:2325)
+
+## 9 yeniden açılış: 10 dk kapalı kaldıktan sonra ilk 5 dk: 1 · 10 dk kapalı kaldıktan sonra ilk 5 dk: 1 · 2 sa kapalı kaldıktan sonra ilk 5 dk: 1 · 2 sa kapalı kaldıktan sonra ilk 5 dk: 1
+
+## 10 iki şirket, aynı numara, ileti yok: TOPLAM 47 çağrı / 24 saat (2880 işçi turu) — işçideki kuyruk 2
+   46 × GET <WABA>/subscribed_apps [200] ← Object.ensureHook (connection.mjs:772) ← Object.maintain (queue.mjs:2325)
+   1 × POST <WABA>/subscribed_apps [200] ← registerHook (connection.mjs:727) ← register (connection.mjs:758) ← Object.ensureHook (connection.mjs:766) ← Object.maintain (queue.mjs:2325)
+
+## 10b iki şirket, ikisinde de bekleyen ileti: TOPLAM 345 çağrı / 24 saat (2882 işçi turu) — kuyruk 2
+   286 × GET <WABA>/message_templates [200] ← readTemplate (queue.mjs:399) ← checkTemplate (queue.mjs:391) ← watch (queue.mjs:1568) ← Object.step (queue.mjs:1608)
+   46 × GET <WABA>/subscribed_apps [200] ← Object.ensureHook (connection.mjs:772) ← Object.maintain (queue.mjs:2325)
+   6 × GET <NUMARA>?sınır [200] ← dailyLimit (queue.mjs:427) ← watch (queue.mjs:1586) ← Object.step (queue.mjs:1608)
+   2 × GET <WABA>/message_templates [200] ← readTemplate (queue.mjs:399) ← checkTemplate (queue.mjs:391) ← Object.createBatch (queue.mjs:853)
+   2 × GET <NUMARA>?sınır [200] ← dailyLimit (queue.mjs:427) ← Object.createBatch (queue.mjs:854)
+   1 × POST <WABA>/subscribed_apps [200] ← registerHook (connection.mjs:727) ← register (connection.mjs:758) ← Object.ensureHook (connection.mjs:766) ← Object.maintain (queue.mjs:2325)
+   1 × POST <NUMARA>/media [200] ← prepare (queue.mjs:1925) ← runJob (queue.mjs:1736) ← Object.step (queue.mjs:1615)
+   1 × POST <NUMARA>/messages [200] ← runJob (queue.mjs:1825) ← Object.step (queue.mjs:1615)
+/api/workspace/whatsapp/connection 200
+/api/workspace/whatsapp/ack 200
+/api/workspace/whatsapp/batches 200
+/api/workspace/whatsapp/stats 200
+/api/workspace/whatsapp/sending-settings 200
+/api/workspace/whatsapp/sending-status 200
+/api/workspace/whatsapp/templates 200
+/api/workspace/whatsapp/app-webhook 200
+## 11 ekranların okuma uçları: 0 Meta çağrısı

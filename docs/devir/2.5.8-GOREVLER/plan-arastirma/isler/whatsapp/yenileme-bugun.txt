@@ -1,0 +1,12 @@
+(node:1665) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+0. gün: durum=ok kalan=60 bitiş=2027-02-16T09:00:00.000Z bildirim=false önizleme=200  | 
+30. gün: durum=ok kalan=30 bitiş=2027-02-16T09:00:00.000Z bildirim=false önizleme=200  | 
+52. gün: durum=ok kalan=8 bitiş=2027-02-16T09:00:00.000Z bildirim=false önizleme=200  | 
+53. gün: durum=expiring kalan=7 bitiş=2027-02-16T09:00:00.000Z bildirim=true önizleme=200  | WhatsApp bağlantınızın süresi doluyor — yeniden bağlayın. Bağlantı 16.02.2027 tarihinde sona erer (7 gün kaldı).
+59. gün: durum=expiring kalan=1 bitiş=2027-02-16T09:00:00.000Z bildirim=true önizleme=200  | WhatsApp bağlantınızın süresi doluyor — yeniden bağlayın. Bağlantı 16.02.2027 tarihinde sona erer (1 günden az kaldı).
+60. gün: durum=expired kalan=0 bitiş=2027-02-16T09:00:00.000Z bildirim=true önizleme=409 whatsapp-token-expired | WhatsApp bağlantınızın süresi doldu (16.02.2027). Yeni gönderim başlatılamaz; Yönetim → WhatsApp'ta Yeniden Bağla ile yeniden bağlayın.
+61. gün: durum=expired kalan=0 bitiş=2027-02-16T09:00:00.000Z bildirim=true önizleme=409 whatsapp-token-expired | WhatsApp bağlantınızın süresi doldu (16.02.2027). Yeni gönderim başlatılamaz; Yönetim → WhatsApp'ta Yeniden Bağla ile yeniden bağlayın.
+oauth / yenileme isteği: 0
+ilk bağlanış: smb_app_state_sync:tamam · history:tamam
+yeniden bağlanış: smb_app_state_sync:tamamlanamadı — İstek değerlerinde bilinmeyen bir sorun var. (Meta hata kodu 135000: Synchronization Request made outside of allowed time window) · history:tamamlanamadı — İstek değerlerinde bilinmeyen bir sorun var. (Meta hata kodu 135000: Synchronization Request made outside of allowed time window)

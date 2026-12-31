@@ -1,0 +1,10 @@
+(node:17823) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+tam ödenmiş: bakiye 0, geri 200 Satış Faturası FIS2026000000001 geri geldi (bütün etkileriyle). → AYNI
+eksik ödenmiş: bakiye 500, geri 200 Satış Faturası FIS2026000000001 geri geldi (bütün etkileriyle). → AYNI
+FAZLA ödenmiş (avans): bakiye -400, geri 200 Satış Faturası FIS2026000000001 geri geldi (bütün etkileriyle). → AYNI
+davalık: 500'ü şüphelide: bakiye 1600, geri 200 Satış Faturası FIS2026000000001 geri geldi (bütün etkileriyle). → AYNI
+davalık: 300'ü değersiz yazılmış: bakiye 1300, geri 200 Satış Faturası FIS2026000000001 geri geldi (bütün etkileriyle). → AYNI
+tevkifatlı: bakiye 1020, geri 200 Satış Faturası FIS2026000000001 geri geldi (bütün etkileriyle). → AYNI
+dövizli: bakiye 4800, geri 200 Satış Faturası FIS2026000000001 geri geldi (bütün etkileriyle). → AYNI
+serbest meslek makbuzu: bakiye 1000, geri 200 Serbest Meslek Makbuzu SMM2026000000001 geri geldi (bütün etkileriyle). → AYNI

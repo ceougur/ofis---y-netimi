@@ -1,0 +1,41 @@
+(node:13223) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+ "dizi": 40,
+ "ayni": 40,
+ "fark": 0,
+ "istisna": 0,
+ "istisnaOteki": 0,
+ "ret": 0,
+ "retler": {},
+ "yol": {
+  "fatura-sil-geri": {
+   "dizi": 10,
+   "ayni": 10,
+   "fark": 0,
+   "istisna": 0,
+   "ret": 0
+  },
+  "pesin-taksitli-sil-geri": {
+   "dizi": 10,
+   "ayni": 10,
+   "fark": 0,
+   "istisna": 0,
+   "ret": 0
+  },
+  "alis-sil-geri": {
+   "dizi": 10,
+   "ayni": 10,
+   "fark": 0,
+   "istisna": 0,
+   "ret": 0
+  },
+  "iade-sil-geri": {
+   "dizi": 10,
+   "ayni": 10,
+   "fark": 0,
+   "istisna": 0,
+   "ret": 0
+  }
+ }
+}

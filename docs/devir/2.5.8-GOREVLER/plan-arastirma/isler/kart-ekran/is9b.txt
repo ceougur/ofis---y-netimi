@@ -1,0 +1,46 @@
+=== /home/user/ofis---y-netimi
+(Use `node --trace-warnings ...` to show where the warning was created)
+# 900 önce, sil, ödeme silinir, yeni kart 900, geri
+   önce : bakiye 0 gecikmiş 0 | kart 900/900/0 [12-01:300→0 01-01:300→0 02-01:300→0] active
+   sil 200 · ödeme silme 200  · arada bakiye 900 gecikmiş 0 | kart yok (404) · geri yükle 409 arada azaldı (taksitlendirilebilecek borç 0,00 TL, kartın kalanı 900,00 TL). Kart geri yüklenmez; kalan borç için cari kartında + 
+   sonra: bakiye 900 gecikmiş 0 | kart yok (404)
+# 300 önce, sil, ödeme silinir, yeni kart 300, geri
+   önce : bakiye 600 gecikmiş 0 | kart 900/300/600 [12-01:300→0 01-01:300→300 02-01:300→300] active
+   sil 200 · ödeme silme 200  · arada bakiye 900 gecikmiş 600 | kart yok (404) · geri yükle 409 arada azaldı (taksitlendirilebilecek borç 600,00 TL, kartın kalanı 900,00 TL). Kart geri yüklenmez; kalan borç için cari kartında 
+   sonra: bakiye 900 gecikmiş 600 | kart yok (404)
+# 300 önce, sil, ödeme silinir, geri
+   önce : bakiye 600 gecikmiş 0 | kart 900/300/600 [12-01:300→0 01-01:300→300 02-01:300→300] active
+   sil 200 · ödeme silme 200  · geri yükle 200 “Kart” taksit kartı geri geldi.
+   sonra: bakiye 900 gecikmiş 0 | kart 900/0/900 [12-01:300→300 01-01:300→300 02-01:300→300] active
+# iki borç iki kart, 300 önce, A sil geri
+   önce : bakiye 1200 gecikmiş 0 | kart 900/300/600 [12-01:300→0 01-01:300→300 02-01:300→300] active | kartlar 900/600 600/600
+   sil 200 · geri yükle 409 arada azaldı (taksitlendirilebilecek borç 600,00 TL, kartın kalanı 900,00 TL). Kart geri yüklenmez; kalan borç için cari kartında 
+   sonra: bakiye 1200 gecikmiş 0 | kart yok (404)
+# 300 önce, sil, borç 400'e düzeltilir, geri
+   önce : bakiye 600 gecikmiş 0 | kart 900/300/600 [12-01:300→0 01-01:300→300 02-01:300→300] active
+   sil 200 · borç düzelt 200  · geri yükle 409 arada azaldı (taksitlendirilebilecek borç 100,00 TL, kartın kalanı 900,00 TL). Kart geri yüklenmez; kalan borç için cari kartında 
+   sonra: bakiye 100 gecikmiş 100 | kart yok (404)
+Mutabakat true []
+=== /tmp/claude-0/s/464153500745/scratchpad/plan258/isler/kart-ekran/kopya
+(Use `node --trace-warnings ...` to show where the warning was created)
+# 900 önce, sil, ödeme silinir, yeni kart 900, geri
+   önce : bakiye 0 gecikmiş 0 | kart 900/900/0 [12-01:300→0 01-01:300→0 02-01:300→0] active
+   sil 200 · ödeme silme 200  · arada bakiye 900 gecikmiş 0 | kart yok (404) · geri yükle 200 “Kart” taksit kartı geri geldi.
+   sonra: bakiye 900 gecikmiş 0 | kart 900/0/900 [12-01:300→300 01-01:300→300 02-01:300→300] active | kartlar 900/900 900/900
+# 300 önce, sil, ödeme silinir, yeni kart 300, geri
+   önce : bakiye 600 gecikmiş 0 | kart 900/300/600 [12-01:300→0 01-01:300→300 02-01:300→300] active
+   sil 200 · ödeme silme 200  · arada bakiye 900 gecikmiş 600 | kart yok (404) · geri yükle 200 “Kart” taksit kartı geri geldi.
+   sonra: bakiye 900 gecikmiş 0 | kart 900/0/900 [12-01:300→300 01-01:300→300 02-01:300→300] active | kartlar 900/900 300/300
+# 300 önce, sil, ödeme silinir, geri
+   önce : bakiye 600 gecikmiş 0 | kart 900/300/600 [12-01:300→0 01-01:300→300 02-01:300→300] active
+   sil 200 · ödeme silme 200  · geri yükle 200 “Kart” taksit kartı geri geldi.
+   sonra: bakiye 900 gecikmiş 0 | kart 900/0/900 [12-01:300→300 01-01:300→300 02-01:300→300] active
+# iki borç iki kart, 300 önce, A sil geri
+   önce : bakiye 1200 gecikmiş 0 | kart 900/300/600 [12-01:300→0 01-01:300→300 02-01:300→300] active | kartlar 900/600 600/600
+   sil 200 · geri yükle 200 “Kart” taksit kartı geri geldi.
+   sonra: bakiye 1200 gecikmiş 0 | kart 900/300/600 [12-01:300→0 01-01:300→300 02-01:300→300] active | kartlar 900/600 600/600
+# 300 önce, sil, borç 400'e düzeltilir, geri
+   önce : bakiye 600 gecikmiş 0 | kart 900/300/600 [12-01:300→0 01-01:300→300 02-01:300→300] active
+   sil 200 · borç düzelt 200  · geri yükle 409 arada azaldı (taksitlendirilebilecek borç 100,00 TL, kartın kalanı 600,00 TL). Kart geri yüklenmez; kalan borç için cari kartında 
+   sonra: bakiye 100 gecikmiş 100 | kart yok (404)
+Mutabakat true []

@@ -1,0 +1,90 @@
+(node:32766) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+## taksit grubu
+   silme sırasında değişen: 0 sayı · Silinenler: SATIR YOK
+   Geri Yükle: YOK Silinenler'de satır yok
+   AYNI
+## FATURA açık hesap
+   silme sırasında değişen: 6 sayı · Silinenler: "Satış Faturası FIS2026000000001" — Etkisiz, “İptal Edildi” olarak Fatura listesine geri döner (stok, cari, Kasa değişmez).
+   Geri Yükle: 200 Satış Faturası FIS2026000000001 geri geldi (iptal edilmiş, etkisiz).
+   FARKLI (6):
+      Ali bakiye: 90000 ⇒ 0
+      Ali gecikmiş: 90000 ⇒ 0
+      Ali ekstre: 2026-10-01 Satış Faturası FIS2026000000001 90000/0 ⇒ 
+      defter 120: 90000/0 ⇒ —
+      defter 600: 0/90000 ⇒ —
+      fatura FIS2026000000001: issued overdue kalan 90000 ⇒ cancelled cancelled kalan 0
+## FATURA peşin + stok
+   silme sırasında değişen: 9 sayı · Silinenler: "Satış Faturası FIS2026000000001" — Etkisiz, “İptal Edildi” olarak Fatura listesine geri döner (stok, cari, Kasa değişmez).
+   Geri Yükle: 200 Satış Faturası FIS2026000000001 geri geldi (iptal edilmiş, etkisiz).
+   FARKLI (9):
+      Ali ekstre: 2026-10-01 Satış Faturası FIS2026000000001 48000/0 ; 2026-10-01 Satış Faturası FIS2026000000001 · peşin tahsilat 0/48000 ⇒ 
+      kasa cash: 48000 ⇒ —
+      stok Vida: 6 ⇒ 10
+      değer Vida: 3000 ⇒ 5000
+      defter 100: 48000/0 ⇒ —
+      defter 120: 48000/48000 ⇒ —
+      defter 391: 0/8000 ⇒ —
+      defter 600: 0/40000 ⇒ —
+      fatura FIS2026000000001: issued paid kalan 0 ⇒ cancelled cancelled kalan 0
+## FATURA taksitli
+   silme sırasında değişen: 7 sayı · Silinenler: "Satış Faturası FIS2026000000001" — Etkisiz, “İptal Edildi” olarak Fatura listesine geri döner (stok, cari, Kasa değişmez).
+   Geri Yükle: 200 Satış Faturası FIS2026000000001 geri geldi (iptal edilmiş, etkisiz).
+   FARKLI (7):
+      Ali bakiye: 90000 ⇒ 0
+      Ali gecikmiş: 60000 ⇒ 0
+      Ali ekstre: 2026-10-01 Satış Faturası FIS2026000000001 90000/0 ; 2026-10-01 Ali · 3 taksit · 900,00 TL borç taksitlendirildi 0/0 ⇒ 
+      Ali kart1: 90000/0/90000 active [2026-10-15:30000→30000 2026-11-15:30000→30000 2026-12-15:30000→30000] ⇒ —
+      defter 120: 90000/0 ⇒ —
+      defter 600: 0/90000 ⇒ —
+      fatura FIS2026000000001: issued overdue kalan 90000 ⇒ cancelled cancelled kalan 0
+## FATURA çekli
+   silme sırasında değişen: 8 sayı · Silinenler: "Satış Faturası FIS2026000000001" — Etkisiz, “İptal Edildi” olarak Fatura listesine geri döner (stok, cari, Kasa değişmez).
+   Geri Yükle: 200 Satış Faturası FIS2026000000001 geri geldi (iptal edilmiş, etkisiz).
+   FARKLI (8):
+      Ali bakiye: 50000 ⇒ 0
+      Ali gecikmiş: 50000 ⇒ 0
+      Ali ekstre: 2026-10-01 Satış Faturası FIS2026000000001 90000/0 ; 2026-10-01 Çek alındı · No F1 · Ziraat · vade 01.12.2026 · FIS2026000000001 0/40000 ⇒ 
+      defter 101: 40000/0 ⇒ —
+      defter 120: 90000/40000 ⇒ —
+      defter 600: 0/90000 ⇒ —
+      fatura FIS2026000000001: issued overdue kalan 50000 ⇒ cancelled cancelled kalan 0
+      çekler: F1 portfolio 40000 ⇒ 
+## FATURA alış (ürün fiyatı)
+   silme sırasında değişen: 9 sayı · Silinenler: "Alış Faturası AL-1" — Etkisiz, “İptal Edildi” olarak Fatura listesine geri döner (stok, cari, Kasa değişmez).
+   Geri Yükle: 200 Alış Faturası AL-1 geri geldi (iptal edilmiş, etkisiz).
+   FARKLI (9):
+      Tedarikçi bakiye: -9600 ⇒ 0
+      Tedarikçi ekstre: 2026-10-01 Alış Faturası AL-1 0/9600 ⇒ 
+      stok Vida: 20 ⇒ 10
+      fiyat Vida: 8 ⇒ 5
+      değer Vida: 16000 ⇒ 5000
+      defter 153: 8000/0 ⇒ —
+      defter 191: 1600/0 ⇒ —
+      defter 320: 0/9600 ⇒ —
+      fatura AL-1: issued overdue kalan 9600 ⇒ cancelled cancelled kalan 0
+## FATURA bağlı tahsilatlı
+   silme sırasında değişen: 8 sayı · Silinenler: "Satış Faturası FIS2026000000002" — Etkisiz, “İptal Edildi” olarak Fatura listesine geri döner (stok, cari, Kasa değişmez).
+   Geri Yükle: 200 Satış Faturası FIS2026000000002 geri geldi (iptal edilmiş, etkisiz).
+   FARKLI (8):
+      Ali bakiye: 90000 ⇒ 20000
+      Ali gecikmiş: 90000 ⇒ 20000
+      Ali ekstre: 2026-10-01 Satış Faturası FIS2026000000001 50000/0 ; 2026-10-02 Satış Faturası FIS2026000000002 70000/0 ; 2026-10-10 in 300 0/30000 ⇒ 2026-10-01 Satış Faturası FIS2026000000001 50000/0 ; 2026-10-10 in 300 0/30000
+      Ali bağ: in 300→fatura ⇒ 
+      defter 120: 120000/30000 ⇒ 50000/30000
+      defter 600: 0/120000 ⇒ 0/50000
+      fatura FIS2026000000002: issued overdue kalan 40000 ⇒ cancelled cancelled kalan 0
+      fatura FIS2026000000001: issued overdue kalan 50000 ⇒ issued overdue kalan 20000
+## FATURA satıştan iade
+   silme sırasında değişen: 7 sayı · Silinenler: "Satıştan İade Faturası IAD2026000000001" — Etkisiz, “İptal Edildi” olarak Fatura listesine geri döner (stok, cari, Kasa değişmez).
+   Geri Yükle: 200 Satıştan İade Faturası IAD2026000000001 geri geldi (iptal edilmiş, etkisiz).
+   FARKLI (7):
+      Ali bakiye: 60000 ⇒ 90000
+      Ali gecikmiş: 60000 ⇒ 90000
+      Ali ekstre: 2026-10-01 Satış Faturası FIS2026000000001 90000/0 ; 2026-10-05 Satıştan İade Faturası IAD2026000000001 0/30000 ⇒ 2026-10-01 Satış Faturası FIS2026000000001 90000/0
+      defter 120: 90000/30000 ⇒ 90000/0
+      defter 610: 30000/0 ⇒ —
+      fatura IAD2026000000001: issued return kalan 0 ⇒ cancelled cancelled kalan 0
+      fatura FIS2026000000001: issued overdue kalan 60000 ⇒ issued overdue kalan 90000
+TOPLAM 8 tür, silmeden önceki hâliyle aynı 1
+cikis 0

@@ -1,0 +1,18 @@
+(node:522) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+iptal | 200  | bakiye 3800 | döküm [[120000,20000,"[{\"fatura\":\"invoice-4aa0cf1c-b320-4382-bc10-ce83f936136c\",\"tutar\":120000,\"pay\":20000}]"]] | Ekim KDV: Ekim 2026 · İptal Edilen Satış Faturası · -200
+düzenle 1200→600 | 200  | bakiye 4400 | döküm [[120000,20000,"[{\"fatura\":\"invoice-26b98253-6771-48da-9ee0-abfb8f843acc\",\"tutar\":120000,\"pay\":20000}]"]] | Ekim KDV: Ekim 2026 · İptal Edilen Satış Faturası · -200
+başka faturaya iade | 200  | bakiye 5600 | döküm [[120000,20000,"[{\"fatura\":\"invoice-4f145362-e951-44b4-a655-a0cd3f83f0d8\",\"tutar\":120000,\"pay\":20000}]"]] | Ekim KDV: Ekim 2026 · Satıştan İade · 100 ; Ekim 2026 · İptal Edilen Satış Faturası · -200
+600 tahsil + 600 değersiz, iade 600 | 200  | bakiye 4400 | döküm [[60000,10000,"[{\"fatura\":\"invoice-60c21100-adfd-4922-883b-820a012959ba\",\"tutar\":60000,\"pay\":10000}]"]] | Ekim KDV: Ekim 2026 · Satıştan İade · 200 ; Ekim 2026 · İptal Edilen Satış Faturası · -200
+600 tahsil + 600 değersiz, iade 900 | 200  | bakiye 4100 | döküm [[60000,10000,"[{\"fatura\":\"invoice-04799df3-613e-42b2-845b-8ac1b5f92ad2\",\"tutar\":60000,\"pay\":10000}]"]] | Ekim KDV: Ekim 2026 · Satıştan İade · 350 ; Ekim 2026 · İptal Edilen Satış Faturası · -200
+hiç değersiz yok (davalık), iade 600 | 200  | bakiye 5600 | döküm "" | Ekim KDV: Ekim 2026 · Satıştan İade · 450 ; Ekim 2026 · İptal Edilen Satış Faturası · -200
+iki oranlı 11500, değersiz 5000, iade %20 mal 6000 | 200  | bakiye 5500 | döküm [[500000,65217,"[{\"fatura\":\"invoice-cb7bb826-3d28-436f-875c-fad581843a89\",\"tutar\":500000,\"pay\":65217}]"]] | Ekim KDV: Ekim 2026 · Satıştan İade · 1450 ; Ekim 2026 · İptal Edilen Satış Faturası · -200
+taksitli, iade 600 | 200  | bakiye 4400 | döküm [[120000,20000,"[{\"fatura\":\"invoice-de44a12f-6a10-4307-9689-6369d24987be\",\"tutar\":120000,\"pay\":20000}]"]] | Ekim KDV: Ekim 2026 · Satıştan İade · 1550 ; Ekim 2026 · İptal Edilen Satış Faturası · -200
+sil-iade-yeniden yaz | 200  | bakiye 5600 | döküm [[120000,20000,"[{\"fatura\":\"invoice-91134db1-d051-4c87-a182-cac2c8658d66\",\"tutar\":120000,\"pay\":20000}]"]] | Ekim KDV: Ekim 2026 · Satıştan İade · 1650 ; Ekim 2026 · İptal Edilen Satış Faturası · -200
+   form önerisi 60000 60000 pay 10000 
+   600 yeniden: 200  pay [[60000,10000,"[{\"fatura\":\"invoice-91134db1-d051-4c87-a182-cac2c8658d66\",\"tutar\":60000,\"pay\":10000}]"]] bakiye 5000
+(node:522) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+kilitli ayda satır silme: 409 period-locked Değersiz Alacak satırı 01.09.2026 tarihli; 30.09.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 01.10.2026 ya da sonraki bir gün seçin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 31.08.2026 yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden 30.09.2026 gününe almalı. Gidilecek yer: Yönetim › Sistem › Dönem Kilidi. Verileriniz değişmedi.
+kilitli ay, iade 600 | 200  | bakiye 4400 | döküm [[120000,20000,"[{\"fatura\":\"invoice-980cd262-c25f-4884-bf33-e3501e80a3c2\",\"tutar\":120000,\"pay\":20000}]"]] | Ekim KDV: Ekim 2026 · Satıştan İade · 1750 ; Ekim 2026 · İptal Edilen Satış Faturası · -200
+mutabakat ok

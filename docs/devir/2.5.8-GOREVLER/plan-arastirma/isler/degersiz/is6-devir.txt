@@ -1,0 +1,16 @@
+== /home/user/ofis---y-netimi
+devir done
+devirli kutulu 200  bakiye 4400 
+devirli kutusuz 200  bakiye 4400 
+devirsiz kutulu 200  bakiye 4400 
+devirsiz kutusuz 200  bakiye 4400 
+devirli Şubat KDV: Şubat 2027 · Satıştan İade · 200
+devirsiz Şubat KDV: Şubat 2027 · Satıştan İade · 200
+== /tmp/claude-0/s/464153500745/scratchpad/plan258/isler/degersiz/kopya
+devir done
+devirli kutulu 409 doubtful-writeoff-invoice bakiye 5000 İade faturası kaydedilemez: bu faturanın 1.200,00 TL'si değersiz yazılmış; işlemden sonra faturadan 600,00 TL kalırdı. Önce Değersiz Alacak satırını silin, bu i
+devirli kutusuz 409 doubtful-writeoff-invoice bakiye 5000 İade faturası kaydedilemez: bu faturanın 1.200,00 TL'si değersiz yazılmış; işlemden sonra faturadan 600,00 TL kalırdı. Önce Değersiz Alacak satırını silin, bu i
+devirsiz kutulu 409 doubtful-writeoff-invoice bakiye 5000 İade faturası kaydedilemez: bu faturanın 1.200,00 TL'si değersiz yazılmış; işlemden sonra faturadan 600,00 TL kalırdı. Önce Değersiz Alacak satırını silin, bu i
+devirsiz kutusuz 409 doubtful-writeoff-invoice bakiye 5000 İade faturası kaydedilemez: bu faturanın 1.200,00 TL'si değersiz yazılmış; işlemden sonra faturadan 600,00 TL kalırdı. Önce Değersiz Alacak satırını silin, bu i
+devirli Şubat KDV: 
+devirsiz Şubat KDV: 

@@ -1,0 +1,64 @@
+== 9 hepsi aynı gün
+   aynı gün: kart 10800 tahsil 2000 AY 0 KALAN 8800 | cari 8800 (kart dışı 0) geciken 0 hatırlatma 0 | taksit kalan 0·1760·1760·1760·1760·1760
+== 9b aynı gün, yalnız Alacak Yaz
+   aynı gün: kart 12000 tahsil 2000 AY 1200 KALAN 8800 | cari 8800 (kart dışı 0) geciken 0 hatırlatma 0 | taksit kalan 0·2000·2000·2000·2000·800
+== 1 vadesiz borç, A
+   önce: kart 12000 tahsil 2000 AY 0 KALAN 10000 | cari 10000 (kart dışı 0) geciken 0 hatırlatma 0 | taksit kalan 0·2000·2000·2000·2000·2000
+   SONRA: kart 10800 tahsil 2000 AY 0 KALAN 8800 | cari 8800 (kart dışı 0) geciken 0 hatırlatma 0 | taksit kalan 0·1760·1760·1760·1760·1760
+   +1.760 tahsilat: kart 10800 tahsil 3760 AY 0 KALAN 7040 | cari 7040 (kart dışı 0) geciken 0 hatırlatma 0 | taksit kalan 0·0·1760·1760·1760·1760
+== 2 vadesiz borç, önce Alacak Yaz sonra kart
+   önce: kart 12000 tahsil 2000 AY 0 KALAN 10000 | cari 10000 (kart dışı 0) geciken 0 hatırlatma 0 | taksit kalan 0·2000·2000·2000·2000·2000
+   SONRA: kart 10800 tahsil 2000 AY 0 KALAN 8800 | cari 8800 (kart dışı 0) geciken 0 hatırlatma 0 | taksit kalan 0·1760·1760·1760·1760·1760
+   +1.760 tahsilat: kart 10800 tahsil 3760 AY 0 KALAN 7040 | cari 7040 (kart dışı 0) geciken 0 hatırlatma 0 | taksit kalan 0·0·1760·1760·1760·1760
+== 3 borcun vadesi son taksitten SONRA
+   önce: kart 12000 tahsil 2000 AY 0 KALAN 10000 | cari 10000 (kart dışı 0) geciken 0 hatırlatma 0 | taksit kalan 0·2000·2000·2000·2000·2000
+   SONRA: kart 10800 tahsil 2000 AY 1200 KALAN 7600 | cari 8800 (kart dışı 1200) geciken 0 hatırlatma 0 | taksit kalan 0·560·1760·1760·1760·1760
+   +1.760 tahsilat: kart 10800 tahsil 3760 AY 1200 KALAN 5840 | cari 7040 (kart dışı 1200) geciken 0 hatırlatma 0 | taksit kalan 0·0·560·1760·1760·1760
+== 4 kapsanan borç açık fatura
+   önce: kart 12000 tahsil 2000 AY 0 KALAN 10000 | cari 10000 (kart dışı 0) geciken 0 hatırlatma 0 | taksit kalan 0·2000·2000·2000·2000·2000
+   SONRA: kart 10800 tahsil 2000 AY 0 KALAN 8800 | cari 8800 (kart dışı 0) geciken 0 hatırlatma 0 | taksit kalan 0·1760·1760·1760·1760·1760
+   +1.760 tahsilat: kart 10800 tahsil 3760 AY 0 KALAN 7040 | cari 7040 (kart dışı 0) geciken 0 hatırlatma 0 | taksit kalan 0·0·1760·1760·1760·1760
+== 5 fatura, vadesi son taksitten sonra
+   önce: kart 12000 tahsil 2000 AY 0 KALAN 10000 | cari 10000 (kart dışı 0) geciken 0 hatırlatma 0 | taksit kalan 0·2000·2000·2000·2000·2000
+   SONRA: kart 10800 tahsil 2000 AY 1200 KALAN 7600 | cari 8800 (kart dışı 1200) geciken 0 hatırlatma 0 | taksit kalan 0·560·1760·1760·1760·1760
+   +1.760 tahsilat: kart 10800 tahsil 3760 AY 1200 KALAN 5840 | cari 7040 (kart dışı 1200) geciken 0 hatırlatma 0 | taksit kalan 0·0·560·1760·1760·1760
+== 6 iki borç 8.000+7.000, kart 12.000
+   önce: kart 12000 tahsil 2000 AY 0 KALAN 10000 | cari 13000 (kart dışı 3000) geciken 3000 hatırlatma 3000 | taksit kalan 0·2000·2000·2000·2000·2000
+   SONRA: kart 10800 tahsil 2000 AY 0 KALAN 8800 | cari 11800 (kart dışı 3000) geciken 3000 hatırlatma 3000 | taksit kalan 0·1760·1760·1760·1760·1760
+   +1.760 tahsilat: kart 10800 tahsil 3760 AY 0 KALAN 7040 | cari 10040 (kart dışı 3000) geciken 3000 hatırlatma 3000 | taksit kalan 0·0·1760·1760·1760·1760
+== 7 karttan sonra yeni 3.000 borç (vade 2027-06-30)
+   önce: kart 12000 tahsil 2000 AY 0 KALAN 10000 | cari 13000 (kart dışı 3000) geciken 0 hatırlatma 0 | taksit kalan 0·2000·2000·2000·2000·2000
+   SONRA: kart 10800 tahsil 2000 AY 0 KALAN 8800 | cari 11800 (kart dışı 3000) geciken 0 hatırlatma 0 | taksit kalan 0·1760·1760·1760·1760·1760
+   +1.760 tahsilat: kart 10800 tahsil 3760 AY 0 KALAN 7040 | cari 10040 (kart dışı 3000) geciken 0 hatırlatma 0 | taksit kalan 0·0·1760·1760·1760·1760
+== 8 karttan sonra yeni 3.000 borç, vadesi geçmiş
+   önce: kart 12000 tahsil 2000 AY 0 KALAN 10000 | cari 13000 (kart dışı 3000) geciken 3000 hatırlatma 3000 | taksit kalan 0·2000·2000·2000·2000·2000
+   SONRA: kart 10800 tahsil 2000 AY 0 KALAN 8800 | cari 11800 (kart dışı 3000) geciken 3000 hatırlatma 3000 | taksit kalan 0·1760·1760·1760·1760·1760
+   +1.760 tahsilat: kart 10800 tahsil 3760 AY 0 KALAN 7040 | cari 10040 (kart dışı 3000) geciken 3000 hatırlatma 3000 | taksit kalan 0·0·1760·1760·1760·1760
+== 10 A sonra ekrandan bir de Alacak Yaz (iki kez)
+   önce: kart 12000 tahsil 2000 AY 0 KALAN 10000 | cari 10000 (kart dışı 0) geciken 0 hatırlatma 0 | taksit kalan 0·2000·2000·2000·2000·2000
+   SONRA: kart 10800 tahsil 2000 AY 1200 KALAN 7600 | cari 7600 (kart dışı 0) geciken 0 hatırlatma 0 | taksit kalan 0·560·1760·1760·1760·1760
+   +1.760 tahsilat: kart 10800 tahsil 3760 AY 1200 KALAN 5840 | cari 5840 (kart dışı 0) geciken 0 hatırlatma 0 | taksit kalan 0·0·560·1760·1760·1760
+== 11 A sonra indirim satırı silinir
+   önce: kart 12000 tahsil 2000 AY 0 KALAN 10000 | cari 10000 (kart dışı 0) geciken 0 hatırlatma 0 | taksit kalan 0·2000·2000·2000·2000·2000
+   A: kart 10800 tahsil 2000 AY 0 KALAN 8800 | cari 8800 (kart dışı 0) geciken 0 hatırlatma 0 | taksit kalan 0·1760·1760·1760·1760·1760
+   SONRA: kart 10800 tahsil 2000 AY 0 KALAN 8800 | cari 10000 (kart dışı 1200) geciken 1200 hatırlatma 1200 | taksit kalan 0·1760·1760·1760·1760·1760
+   +1.760 tahsilat: kart 10800 tahsil 3760 AY 0 KALAN 7040 | cari 8240 (kart dışı 1200) geciken 1200 hatırlatma 1200 | taksit kalan 0·0·1760·1760·1760·1760
+== 12 kalanın tamamı 10.000
+   önce: kart 12000 tahsil 2000 AY 0 KALAN 10000 | cari 10000 (kart dışı 0) geciken 0 hatırlatma 0 | taksit kalan 0·2000·2000·2000·2000·2000
+   SONRA: kart 2000 tahsil 2000 AY 0 KALAN 0 | cari 0 (kart dışı 0) geciken 0 hatırlatma 0 | taksit kalan 0
+   RED tahsilat 409 {"ok":false,"error":"Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.","code":"plan-paid","planId":"plan-0ca8c2e7-89a0-4411-a25c-855962c39226","re
+   +1.760 tahsilat: kart 2000 tahsil 2000 AY 0 KALAN 0 | cari 0 (kart dışı 0) geciken 0 hatırlatma 0 | taksit kalan 0
+== 13 yalnız Alacak Yaz 10.000
+   önce: kart 12000 tahsil 2000 AY 0 KALAN 10000 | cari 10000 (kart dışı 0) geciken 0 hatırlatma 0 | taksit kalan 0·2000·2000·2000·2000·2000
+   SONRA: kart 12000 tahsil 2000 AY 10000 KALAN 0 | cari 0 (kart dışı 0) geciken 0 hatırlatma 0 | taksit kalan 0·0·0·0·0·0
+   +1.760 tahsilat: kart 12000 tahsil 3760 AY 8240 KALAN 0 | cari -1760 (kart dışı -1760) geciken 0 hatırlatma 0 | taksit kalan 0·0·0·0·0·0
+== 14 Toplam ödenenin altına (1.000)
+   önce: kart 12000 tahsil 2000 AY 0 KALAN 10000 | cari 10000 (kart dışı 0) geciken 0 hatırlatma 0 | taksit kalan 0·2000·2000·2000·2000·2000
+   SONRA: kart 1000 tahsil 2000 AY 0 KALAN 0 | cari 10000 (kart dışı 10000) geciken 10000 hatırlatma 10000 | taksit kalan 0·0·0·0·0·0
+   RED tahsilat 409 {"ok":false,"error":"Bu kart ödendi (kalan 0,00 TL); yeni tahsilat yazılmaz. Fazla alınan parayı sonraki karta ya da cari tahsilatına (avans) yazın. Gerçekten bu karta avans yazılacaksa \"Fazlasını Avans Yaz\" ile kaydedin.","code":"plan-paid","planId":"plan-a41a57c4-1950-40d0-a6f2-3ffab4962735","re
+   +1.760 tahsilat: kart 1000 tahsil 2000 AY 0 KALAN 0 | cari 10000 (kart dışı 10000) geciken 10000 hatırlatma 10000 | taksit kalan 0·0·0·0·0·0
+== 15 kart seçilmeden 2.000 tahsilat, sonra A
+   önce: kart 12000 tahsil 2000 AY 0 KALAN 10000 | cari 10000 (kart dışı 0) geciken 0 hatırlatma 0 | taksit kalan 0·2000·2000·2000·2000·2000
+   SONRA: kart 10800 tahsil 800 AY 1200 KALAN 8800 | cari 8800 (kart dışı 0) geciken 0 hatırlatma 0 | taksit kalan 0·1600·1800·1800·1800·1800
+   +1.760 tahsilat: kart 10800 tahsil 2560 AY 1200 KALAN 7040 | cari 7040 (kart dışı 0) geciken 0 hatırlatma 0 | taksit kalan 0·0·1640·1800·1800·1800
+Mutabakat Testi ok: true

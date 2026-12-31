@@ -1,0 +1,14 @@
+(node:29316) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Genel Bakış cari 60 stok 60
+cari açılış {"sayi":"50 kayıt","satir":50,"son":"Örnek Cari 50"}
+cari alta kaydırınca {"sayi":"50 kayıt","satir":50,"son":"Örnek Cari 50"}
+arama 'Cari 60' {"sayi":"1 kayıt","satir":1,"son":"Örnek Cari 60"}
+arama telefon '0500 111' {"sayi":"0 kayıt","satir":0,"son":""}
+arama 'örnek' {"sayi":"50 kayıt","satir":50,"son":"Örnek Cari 50"}
+arama silindi {"sayi":"50 kayıt","satir":50,"son":"Örnek Cari 50"}
+stok açılış {"sayi":"50 ürün","satir":50,"son":"Örnek Ürün 50"}
+stok alta kaydırınca {"sayi":"50 ürün","satir":50,"son":"Örnek Ürün 50"}
+sunucu offset=50: 10 satır, ilk Örnek Cari 51 total 60 hasMore false
+sunucu q=0500 111: 1
+istekler /accounts?limit=20  /stock?limit=20  /accounts?limit=50  /accounts?limit=50&q=Cari%2060  /accounts?limit=50&q=0500%20111  /accounts?limit=50&q=%C3%B6rnek  /accounts?limit=50  /stock?limit=50

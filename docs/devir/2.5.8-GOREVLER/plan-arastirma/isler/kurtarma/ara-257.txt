@@ -1,0 +1,69 @@
+(node:3123) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+## ÖRNEK S-257-3 (12.000: 2.000 peşin + 5 taksit, 10 adet mal; iki gün sonra başka satış)
+   ÖNCE   Ali bakiye=1000000 | Ali gecikmiş=200000 | Ali kart1=1000000/0/1000000 active [2026-11-01:200000→200000 2026-12-01:200000→200000 2027-01-01:200000→200000 2027-02-01:200000→200000 2027-03-01:200000→200000] | Veli bakiye=50000 | Veli gecikmiş=50000 | kasa cash=200000 | stok Masa=20 | defter 100=200000/0 | defter 120=1250000/200000 | defter 600=0/1250000 | fatura FIS2026000000002=issued overdue kalan 50000 | fatura FIS2026000000001=issued overdue kalan 1000000 | mutabakat=temiz
+   sil: cancelled 
+   SİLİK  Ali bakiye=0 | Ali gecikmiş=0 | Veli bakiye=50000 | Veli gecikmiş=50000 | stok Masa=30 | defter 120=50000/0 | defter 600=0/50000 | fatura FIS2026000000002=issued overdue kalan 50000 | mutabakat=temiz
+   geri yükle: 200 Satış Faturası FIS2026000000001 geri geldi (iptal edilmiş, etkisiz).
+   FARKLI (11):
+      Ali bakiye: 1000000 ⇒ 0
+      Ali gecikmiş: 200000 ⇒ 0
+      Ali ekstre: 2026-10-01 Satış Faturası FIS2026000000001 1200000/0 ; 2026-10-01 Satış Faturası FIS2026000000001 · peşin tahsilat 0/200000 ; 2026-10-01 Ali · 5 taksit · 10.000,00 TL borç taksitlendirildi 0/0 ⇒ 
+      Ali kart1: 1000000/0/1000000 active [2026-11-01:200000→200000 2026-12-01:200000→200000 2027-01-01:200000→200000 2027-02-01:200000→200000 2027-03-01:200000→200000] ⇒ —
+      kasa cash: 200000 ⇒ —
+      stok Masa: 20 ⇒ 30
+      değer Masa: 1400000 ⇒ 2100000
+      defter 100: 200000/0 ⇒ —
+      defter 120: 1250000/200000 ⇒ 50000/0
+      defter 600: 0/1250000 ⇒ 0/50000
+      fatura FIS2026000000001: issued overdue kalan 1000000 ⇒ cancelled cancelled kalan 0
+   elle yeniden, 01.10 tarihiyle: 400 [chronology] FIS serisinde son belge FIS2026000000002 03.10.2026 tarihli; yeni belge daha eski tarihli kaydedilemez (numara ve tarih sırası uyuşmalı). Belge tarihini 03.10.2026 ya da sonrası yapın.
+## Mevcut Borç kartının içindeki fatura
+   geri yükle: 200 Satış Faturası FIS2026000000001 geri geldi (iptal edilmiş, etkisiz).
+   FARKLI (7):
+      Ali bakiye: 60000 ⇒ -30000
+      Ali gecikmiş: 30000 ⇒ 0
+      Ali ekstre: 2026-10-01 Satış Faturası FIS2026000000001 90000/0 ; 2026-10-02 Kart · 3 taksit · 900,00 TL borç taksitlendirildi 0/0 ; 2026-10-20 in 300 0/30000 ⇒ 2026-10-02 Kart · 0,00 TL borç taksitlendirildi 0/0 ; 2026-10-20 in 300 0/30000
+      Ali kart1: 90000/30000/60000 active [2026-10-15:30000→0 2026-11-15:30000→30000 2026-12-15:30000→30000] ⇒ 0/0/0 closed []
+      defter 120: 90000/30000 ⇒ 0/30000
+      defter 600: 0/90000 ⇒ —
+      fatura FIS2026000000001: issued installment kalan 0 ⇒ cancelled cancelled kalan 0
+## birlikte silinen 4 fatura (aynı müşteri, içinde kart), ters sırayla geri
+   Satış Faturası FIS2026000000001: 200 Satış Faturası FIS2026000000001 geri geldi (iptal edilmiş, etkisiz).
+   Satış Faturası FIS2026000000002: 200 Satış Faturası FIS2026000000002 geri geldi (iptal edilmiş, etkisiz).
+   Satış Faturası FIS2026000000003: 200 Satış Faturası FIS2026000000003 geri geldi (iptal edilmiş, etkisiz).
+   Satış Faturası FIS2026000000004: 200 Satış Faturası FIS2026000000004 geri geldi (iptal edilmiş, etkisiz).
+   FARKLI (10):
+      Ali bakiye: 85000 ⇒ -15000
+      Ali gecikmiş: 35000 ⇒ 0
+      Ali ekstre: 2026-10-01 Satış Faturası FIS2026000000001 10000/0 ; 2026-10-01 Satış Faturası FIS2026000000002 20000/0 ; 2026-10-01 Satış Faturası FIS2026000000003 30000/0 ; 2026-10-01 Satış Faturası FIS2026000000004 40000/0 ; 2026-10-02 Kart · 4 taksit · 1.000,00 TL borç taksitlendirildi 0/0 ; 2026-10-20 in 150 0/15000 ⇒ 2026-10-0
+      Ali kart1: 100000/15000/85000 active [2026-10-15:25000→10000 2026-11-15:25000→25000 2026-12-15:25000→25000 2027-01-15:25000→25000] ⇒ 0/0/0 closed []
+      defter 120: 100000/15000 ⇒ 0/15000
+      defter 600: 0/100000 ⇒ —
+      fatura FIS2026000000004: issued installment kalan 0 ⇒ cancelled cancelled kalan 0
+      fatura FIS2026000000003: issued installment kalan 0 ⇒ cancelled cancelled kalan 0
+      fatura FIS2026000000002: issued installment kalan 0 ⇒ cancelled cancelled kalan 0
+      fatura FIS2026000000001: issued paid kalan 0 ⇒ cancelled cancelled kalan 0
+## bağlı tahsilat bu arada silinmiş
+   geri yükle: 200 Satış Faturası FIS2026000000001 geri geldi (iptal edilmiş, etkisiz).
+## arada yeni borç ve tahsilat
+   ikiz: 600 / gecikmiş 600
+   geri yükle: 200 Satış Faturası FIS2026000000002 geri geldi (iptal edilmiş, etkisiz).
+   silinip dönen: -300 / gecikmiş 0
+## KDV mahsubu bu arada yapılmış
+   mahsup: 200 
+   geri yükle: 200 Satış Faturası FIS2026000000002 geri geldi (iptal edilmiş, etkisiz).
+   defter 360,0/20000 | defter 391,20000/20000 | mutabakat,temiz
+## stok bu arada satılmış
+   geri yükle: 200 Satış Faturası FIS2026000000001 geri geldi (iptal edilmiş, etkisiz).
+   stok 3
+## alış peşin ödemesi Kasa'yı eksiye düşürür
+   geri yükle: 200 Alış Faturası A1 geri geldi (iptal edilmiş, etkisiz).
+   Kasa 20000
+## AL-1 yeniden girilmiş
+   geri yükle: 200 Alış Faturası AL-1 geri geldi (iptal edilmiş, etkisiz).
+   Ted bakiye -90000
+## ürünü silinmiş
+   geri yükle: 200 Satış Faturası FIS2026000000001 geri geldi (iptal edilmiş, etkisiz).
+   temiz
+cikis 0

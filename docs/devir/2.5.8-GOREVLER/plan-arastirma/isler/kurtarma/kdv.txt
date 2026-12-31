@@ -1,0 +1,4 @@
+(Use `node --trace-warnings ...` to show where the warning was created)
+mahsup 200 
+mahsuplu aya yeni fatura 200 
+20000/30000 0/20000 temiz

@@ -1,0 +1,61 @@
+(node:31917) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+## KİLİT
+(node:31917) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+   fatura geri yükle: 409 [period-locked] Bu satış faturası 10.09.2026 tarihli; 30.09.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 01.10.2026 ya da sonraki bir gün seçin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 09.09.2026 yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden 30.09.2026 gününe almalı. Gidilecek yer: Yönetim › Sistem › Dönem Kilidi. Verileriniz değişmedi.
+   cari hareketi geri yükle: 409 [period-locked] Bu cari hareketi 11.09.2026 tarihli; 30.09.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 01.10.2026 ya da sonraki bir gün seçin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 10.09.2026 yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden 30.09.2026 gününe almalı. Gidilecek yer: Yönetim › Sistem › Dönem Kilidi. Verileriniz değişmedi.
+   taksit kartı geri yükle: 409 [period-locked] Bu kartın Kayıt Tarihi 12.09.2026 tarihli; 30.09.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 01.10.2026 ya da sonraki bir gün seçin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 11.09.2026 yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden 30.09.2026 gününe almalı. Gidilecek yer: Yönetim › Sistem › Dönem Kilidi. Verileriniz değişmedi.
+   taksit tahsilatı geri yükle: 409 [period-locked] Bu taksit hareketi 15.09.2026 tarihli; 30.09.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 01.10.2026 ya da sonraki bir gün seçin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 14.09.2026 yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden 30.09.2026 gününe almalı. Gidilecek yer: Yönetim › Sistem › Dönem Kilidi. Verileriniz değişmedi.
+   stok hareketi geri yükle: 409 [period-locked] Bu stok hareketi 13.09.2026 tarihli; 30.09.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 01.10.2026 ya da sonraki bir gün seçin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 12.09.2026 yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden 30.09.2026 gününe almalı. Gidilecek yer: Yönetim › Sistem › Dönem Kilidi. Verileriniz değişmedi.
+   Kasa geri yükle: 409 [period-locked] Bu kasa hareketi 14.09.2026 tarihli; 30.09.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 01.10.2026 ya da sonraki bir gün seçin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 13.09.2026 yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden 30.09.2026 gününe almalı. Gidilecek yer: Yönetim › Sistem › Dönem Kilidi. Verileriniz değişmedi.
+   çek geri yükle: 409 [period-locked] Bu çek/senet 15.09.2026 tarihli; 30.09.2026 ve öncesi kapatılmış (kilitli) dönemdir. Kilitli dönemin kayıtları eklenemez, değiştirilemez, silinemez; o dönemin defteri ve raporları kilitlendiği hâliyle kalmalıdır. Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 01.10.2026 ya da sonraki bir gün seçin. (2) Kilitli dönemde değişiklik gerekiyorsa yönetici dönem kilidini açmalı: Dönem Kilidi'nde Son Kapalı Gün (Dahil) alanına 14.09.2026 yazıp Kilitle'yi seçmeli; değişiklikten sonra kilidi yeniden 30.09.2026 gününe almalı. Gidilecek yer: Yönetim › Sistem › Dönem Kilidi. Verileriniz değişmedi.
+## CARİSİ DE SİLİNMİŞ
+   fatura geri yükle: 409 Belgenin carisi silinmiş. Önce cariyi geri yükleyin.
+   cari hareketi geri yükle: 409 “Cari cari hareketi” carisi silinmiş. Önce cariyi geri yükleyin.
+   çek geri yükle: 409 Evrakın carisi silinmiş. Önce cariyi geri yükleyin.
+   Yeni Borç kartı geri yükle: 200 “Kart” taksit kartı geri geldi.
+   stok satışı geri yükle: 200 Stok hareketi geri eklendi (carisi silindiği için yalnız miktar olarak).
+## NUMARA
+   alış AL-1 silindi, AL-1 yeniden girildi, geri yükle: 200 Alış Faturası AL-1 geri geldi (iptal edilmiş, etkisiz).
+   listede AL-1 sayısı: 2
+   silinen FIS2026000000001 sonraki FIS2026000000002
+   satış, numarası başkasında: 409 [invoice-number-taken] Satış Faturası FIS2026000000001 geri yüklenmez: bu numara belge silindikten sonra başka bir belgeye verildi (şimdi FIS2026000000002 numaralı, 03.10.2026 tarihli, Ali). Aynı numara iki belgede olamaz; belge Silinenler'de kalır.
+   geri yükle, arkasında yeni tarihli belge var: 200 Satış Faturası FIS2026000000003 geri geldi (iptal edilmiş, etkisiz).
+   ELLE yeniden giriş kendi tarihiyle (12.10; sonra 15.10 tarihli belge var): 400 [chronology] FIS serisinde son belge FIS2026000000006 15.10.2026 tarihli; yeni belge daha eski tarihli kaydedilemez (numara ve tarih sırası uyuşmalı). Belge tarihini 15.10.2026 ya da sonrası yapın.
+   silindikten sonra daha eski tarihli belge kesilmiş: 409 [invoice-restore-chronology] Satış Faturası FIS2026000000007 (20.10.2026) geri yüklenmez: geri yüklenirse numara ve tarih sırası bozulur — FIS2026000000008 18.10.2026 tarihli (sonraki numara, daha eski tarih). Belge Silinenler'de kalır.
+## ÇEK NO YENİDEN GİRİLMİŞ, ÜRÜN SİLİNMİŞ, HESAP SİLİNMİŞ
+   çek geri yükle, aynı no yeniden girilmiş: 409 Çek No K1 bu arada yeniden girilmiş; ikisi aynı anda duramaz.
+   ürün sil: 200 {"id":"stock-712d98cb-679b-45f6-8aa9-23930402145b"}
+   stok hareketi geri yükle, ürünü silinmiş: 409 “Vida” ürünü silinmiş. Önce ürünü geri yükleyin.
+   fatura geri yükle, ürünü silinmiş: 200 Satış Faturası FIS2026000000001 geri geldi (iptal edilmiş, etkisiz).
+   ürün geri yükle, aynı adla yenisi açılmış: 409 “Vida” adıyla başka bir ürün açılmış; önce onun adını değiştirin.
+   HATA in: 409 {"ok":false,"error":"İşlem tarihi (08.10.2026) Örnek · Ana hesabının açılışından (20.11.2026) önce; o tarihteki para açılış bakiyesinin içindedir. Tarihi düzeltin, başka hesap seçin ya da hareket bu hesabın açılışından önceyse Banka Hesabı alanında \"Hesapsız (Açılıştan Önce)\" seçin (satır Hesabı Atanmamış Eski Hareketler'de kalır).","code":"bank-before-opening","field":"bankAccountId","accountId":"bacc-ae55b884-e287-4855-9ea8-fb7d750db471"}
+## BAĞLI KAYITLAR
+   önce tahsilat geri yükle (faturası silinmiş): 200 Cari hareketi geri eklendi. Bağlı olduğu fatura silindiği için faturaya bağlanmadı; otomatik kapamaya girer.
+   sonra fatura: 200 Satış Faturası FIS2026000000001 geri geldi (iptal edilmiş, etkisiz).
+   fark:
+      Ali bakiye: 90000 ⇒ 20000
+      Ali gecikmiş: 90000 ⇒ 20000
+      Ali ekstre: 2026-10-02 Satış Faturası FIS2026000000001 70000/0 ; 2026-10-03 Satış Faturası FIS2026000000002 50000/0 ; 2026-10-10 in 300 0/30000 ⇒ 2026-10-03 Satış Faturası FIS2026000000002 50000/0 ; 2026-10-10 in 300 0/30000
+      Ali bağ: in 300→fatura ⇒ 
+      defter 120: 120000/30000 ⇒ 50000/30000
+      defter 600: 0/120000 ⇒ 0/50000
+      fatura FIS2026000000002: issued overdue kalan 50000 ⇒ issued overdue kalan 20000
+      fatura FIS2026000000001: issued overdue kalan 40000 ⇒ cancelled cancelled kalan 0
+   taksit tahsilatı, kartı silinmiş: 409 “Kart” kartı silinmiş. Önce kartı geri yükleyin.
+## İKİ KİŞİ AYNI ANDA
+   tahsilat istek 1: 200 Cari hareketi geri eklendi; bakiye ve Kasa yeniden hesaplandı.
+   tahsilat istek 2: 404 Bu öğe zaten geri yüklenmiş.
+   fatura istek 1: 200 Satış Faturası FIS2026000000001 geri geldi (iptal edilmiş, etkisiz).
+   fatura istek 2: 404 Bu öğe zaten geri yüklenmiş.
+   satır sayısı: 1 1
+## 12 FATURA BİRLİKTE + 1.000 SINIRI
+   silinen 12, Silinenler'de satır 12, birlikte silindi bilgisi satırda: yok, işlem geçmişinde grup 1
+   sonra 1.000 not silindi → listede satır 1000, faturalardan görünen 0, veri dosyasında duran fatura 12
+## PERSONEL, POS, MAHSUP
+   personel sil: 200 {"id":"staff-b66d9988-b0e0-447e-be14-77ac12867855","deleted":true}
+   Silinenler'de personel: yok · tabloda 0
+   mahsup kaldır: 200 {"id":"invoice-50f09be3-9c6c-4798-80c3-9cd3c3f63cf0","kind":"sale","kindLabel":"Satış Faturası","scenario":"service_sale","scenarioLabel":"Hizmet Satışı","status":"issued","statusLabel":"Kaydedildi","number":"FIS2026000000001","displayNo":"FIS2026000000001","internalNumber":false,"ettn":"e2c4f9e3-dc
+   Silinenler'de mahsup: yok
+cikis 0

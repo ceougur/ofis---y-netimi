@@ -1,0 +1,38 @@
+(node:13012) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+## havale peşin
+   [["Ana",540000]]["active:500000","active:40000"][]
+   1. geri yükle: 200 Satış Faturası FIS2026000000001 geri geldi (bütün etkileriyle).
+   AYNI
+   2. geri yükle: 200 Satış Faturası FIS2026000000001 geri geldi (bütün etkileriyle).
+   AYNI
+## POS peşin (bankaya geçmemiş)
+   [["Ana",500000]]["active:500000","active:90000"][]
+   1. geri yükle: 200 Satış Faturası FIS2026000000001 geri geldi (bütün etkileriyle).
+   AYNI
+   2. geri yükle: 200 Satış Faturası FIS2026000000001 geri geldi (bütün etkileriyle).
+   AYNI
+## POS peşin (bankaya geçmiş)
+   [["Ana",500000]]["active:500000","active:90000"][]
+   1. geri yükle: 200 Satış Faturası FIS2026000000001 geri geldi (bütün etkileriyle).
+   AYNI
+   2. geri yükle: 200 Satış Faturası FIS2026000000001 geri geldi (bütün etkileriyle).
+   AYNI
+## alış, müşteri çeki ciro
+   [["Ana",500000]]["active:500000"][]
+   1. geri yükle: 200 Alış Faturası A1 geri geldi (bütün etkileriyle).
+   AYNI
+   2. geri yükle: 200 Alış Faturası A1 geri geldi (bütün etkileriyle).
+   AYNI
+## Mahsup Et'li
+   [["Ana",500000]]["active:500000"][]
+   1. geri yükle: 200 Satış Faturası FIS2026000000001 geri geldi (bütün etkileriyle).
+   AYNI
+   2. geri yükle: 200 Satış Faturası FIS2026000000001 geri geldi (bütün etkileriyle).
+   AYNI
+## bağlı çek tahsilatı
+   [["Ana",500000]]["active:500000"][]
+   1. geri yükle: 200 Satış Faturası FIS2026000000002 geri geldi (bütün etkileriyle).
+   AYNI
+   2. geri yükle: 200 Satış Faturası FIS2026000000002 geri geldi (bütün etkileriyle).
+   AYNI

@@ -1,0 +1,305 @@
+diff --git a/server/lib/bank/doubtful-vat.mjs b/server/lib/bank/doubtful-vat.mjs
+index 5dd1813a..737bb5fb 100644
+--- a/server/lib/bank/doubtful-vat.mjs
++++ b/server/lib/bank/doubtful-vat.mjs
+@@ -18,6 +18,7 @@ import { archiveYearsOf, closedArchives, withArchiveDb } from "../devir/archive-
+ import { UNKNOWN_ITEM, doubtfulPieceOf } from "../devir/doubtful-piece.mjs";
+ import { hasHistory, readHistory } from "../devir/history.mjs";
+ import { DEVIR_YEARS_KEY, devirBaseOf } from "../devir/kurallar.mjs";
++import { HttpError } from "../http.mjs";
+ import { minorText, toMinor } from "../minor.mjs";
+ 
+ const lastPart = value => String(value || "").split(":").at(-1);
+@@ -53,6 +54,10 @@ export function writeOffPieces({ pieces = [], written = [], minor }) {
+   let loose = 0;
+   for (const row of written) {
+     const billed = row.detail.reduce((sum, { tutar }) => sum + tutar, 0);
++    if (row.debts?.length) {
++      for (const debt of row.debts) loose += drop(debt.minor, piece => piece.key === debt.key || Boolean(debt.invoice && piece.invoice === debt.invoice)).rest;
++      continue;
++    }
+     for (const { fatura, tutar } of row.detail) loose += drop(tutar, piece => piece.invoice === fatura).rest;
+     loose += row.detail.length ? drop(row.minor - billed, piece => !piece.invoice).rest : row.minor;
+   }
+@@ -174,8 +179,9 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
+   // Dosyadaki (canlı ya da arşiv) Değersiz satırları ve şüpheli kayıtlar; kayıtlar kapama sırasıyla.
+   function rowsOf(party, db = store) {
+     const detail = db.get("SELECT 1 AS found FROM pragma_table_info('account_entries') WHERE name = 'vat_detail'") ? "vat_detail" : "''";
+-    return db.all(`SELECT id, source_id AS recordId, created_at AS at, CAST(ROUND(amount * 100) AS INTEGER) AS minor, ${detail} AS detail FROM account_entries WHERE account_id = ? AND source = 'doubtful' ORDER BY rowid`, party)
+-      .map(row => ({ ...row, detail: detailOf(row.detail) }));
++    const debts = db.get("SELECT 1 AS found FROM pragma_table_info('account_entries') WHERE name = 'debt_detail'") ? "debt_detail" : "''";
++    return db.all(`SELECT id, source_id AS recordId, created_at AS at, CAST(ROUND(amount * 100) AS INTEGER) AS minor, ${detail} AS detail, ${debts} AS debts FROM account_entries WHERE account_id = ? AND source = 'doubtful' ORDER BY rowid`, party)
++      .map(row => ({ ...row, detail: detailOf(row.detail), debts: detailOf(row.debts) }));
+   }
+   // left: listeden çıktığı an (çıkarılıp sonra silinen kayıtta çıkarma anı; updated_at silinme anına kayar).
+   const recordsIn = (party, db = store) => db.all(
+@@ -279,14 +285,22 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
+    * hesaplanmayan kısım. Satır YAZILMADAN önceki duruma göre çağrılır. records: carinin şüpheli kayıtları [{ id, date, remainingMinor: kalan + yazılmış Değersiz }], kayıt sırasıyla.
+    */
+   function writeOffVatShare({ party, records, recordId, minor }) {
+-    const closed = why => ({ minor: 0, detail: [], why: VAT_SHARE_WHY[why], note: "" });
++    const closed0 = why => ({ minor: 0, detail: [], why: VAT_SHARE_WHY[why], note: "" });
+     const book = bookTypeOf(store);
+-    if (book === "professional") return closed("professional");
+-    if (!(minor > 0)) return closed("noAmount");
++    if (book === "professional") return closed0("professional");
++    if (!(minor > 0)) return closed0("noAmount");
+     const carried = carriedRecord(recordId);
+     const past = pastOf(party, carried);
+-    const all = withPast(records, past);
+-    const holdings = holdingsOf(party, all);
++    const withW = withPast(records, past);
++    const rows = [...past.rows, ...rowsOf(party)];
++    // Tamamı değersiz yazılmış ve bütün satırlarının borcu saklı olan öbür kayıtlar: borçları yerinde durur, sırayı kaydırmaz.
++    const writtenOf = id => rows.filter(row => row.recordId === id);
++    const fixed = new Set(withW.filter(row => row.id !== recordId && row.remainingMinor > 0 && writtenOf(row.id).every(line => line.debts.length) && writtenOf(row.id).reduce((sum, line) => sum + line.minor, 0) >= row.remainingMinor).map(row => row.id));
++    // Başka açık kayıt varken hangi borcun kime kaldığı yine sıradan çıkar: susma kuralı olduğu gibi.
++    if (withW.some(row => row.id !== recordId && !fixed.has(row.id) && row.remainingMinor > 0)) fixed.clear();
++    const pins = rows.filter(row => fixed.has(row.recordId)).flatMap(row => row.debts);
++    const all = withW.map(row => (fixed.has(row.id) ? { ...row, remainingMinor: 0 } : row));
++    const holdings = holdingsOf(party, all, pins);
+     const debts = holdings.get(recordId) || [];
+     const { refs, facts, missing } = sourcesOf(party, debts);
+     // Payı hesaplanmayan borcun nedeni; faturalıysa boş.
+@@ -298,16 +312,17 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
+       return ref.unknown ? "unknown" : ref.covers ? "card" : "none";
+     };
+     const apart = refs.map(apartOf);
+-    if (carried && carriedUnclear(party, past.unknown, debts, refs, facts)) return closed("devir");
+-    const rows = [...past.rows, ...rowsOf(party)];
+-    const shifted = shiftedBy(party, past, [...past.lost, ...rows], recordId, holdings);
++    if (carried && carriedUnclear(party, past.unknown, debts, refs, facts)) return closed0("devir");
++    const shifted = shiftedBy(party, past, [...past.lost, ...rows.filter(row => !fixed.has(row.recordId))], recordId, holdings);
+     const shift = shifted.length ? shiftEffect(party, all, shifted) : "";
+-    if (shift === "rate") return closed(shifted[0].why);
++    if (shift === "rate") return closed0(shifted[0].why);
+     const { taken, outsideMinor } = writeOffPieces({
+-      pieces: debts.map((debt, index) => ({ invoice: ["", "archive"].includes(apart[index]) ? refs[index].invoice || refs[index].plan : "", minor: debt.minor })),
++      pieces: debts.map((debt, index) => ({ invoice: ["", "archive"].includes(apart[index]) ? refs[index].invoice || refs[index].plan : "", key: debt.key, minor: debt.minor })),
+       written: rows.filter(row => row.recordId === recordId),
+       minor,
+     });
++    const debts2 = taken.map(({ index, minor: part }) => ({ key: debts[index].key, invoice: refs[index].invoice || "", minor: part }));
++    const closed = why => ({ ...closed0(why), debts: debts2 });
+     if (taken.some(({ index }) => apart[index] === "archive")) return closed("archive");
+     const other = { none: outsideMinor, unknown: 0, smm: 0, card: 0 };
+     const byInvoice = new Map();
+@@ -325,7 +340,30 @@ export function createDoubtfulVat({ store, companies = null, companyId = "", hol
+     if (shift === "taken" && Math.abs(total - detail.reduce((sum, row) => sum + shareOf(row.fatura, row.tutar), 0)) > detail.length) return closed(shifted[0].why);
+     if (!total) return closed(detail.every(row => !(facts.get(row.fatura).vatMinor > 0)) ? "noVat" : detail.some(row => shareOf(row.fatura, row.tutar) > 0) ? "done" : "tiny");
+     const note = Object.entries(other).filter(([, value]) => value > 0).map(([why, value]) => `Tutarın ${minorText(value)}'si ${NOTE_REASON[why]} için o kısma KDV payı hesaplanmadı.`).join(" ");
+-    return { minor: total, detail, why: "", note };
++    return { minor: total, detail, why: "", note, debts: debts2 };
++  }
++  /** Faturanın iadeler düşülmüş tutarı ve ondan değersiz yazılan (canlı + geçen yıllar), kuruş. */
++  function writtenOf(party, invoiceId) {
++    const invoice = lastPart(invoiceId);
++    const rows = [...pastOf(party, true).rows, ...rowsOf(party)];
++    const written = rows.reduce((sum, row) => sum + (row.debts.length ? row.debts.filter(debt => debt.invoice === invoice).reduce((n, debt) => n + debt.minor, 0) : row.detail.filter(part => part.fatura === invoice).reduce((n, part) => n + part.tutar, 0)), 0);
++    if (!written) return { written, total: 0, left: 0 };
++    // Faturanın Değersiz yazılmamış sayılan açığı (tahsilat ve iade düşülmüş): bütün açık borçları tek kayda tutturup faturanınkiler toplanır.
++    const debts = [...holdingsOf(party, [{ id: "", date: "9999-12-31", remainingMinor: Number.MAX_SAFE_INTEGER }]).values()].flat();
++    const { refs } = sourcesOf(party, debts);
++    const left = debts.reduce((sum, debt, index) => (refs[index].invoice === invoice ? sum + debt.minor : sum), 0);
++    return { written, left, total: written ? sourcesOf(party, [{ invoiceId: invoice }]).facts.get(invoice)?.totalMinor || 0 : 0 };
++  }
++  /** Kural: faturanın iadelerden sonra kalan tutarı, ondan değersiz yazılan tutarın altına düşürülemez (işlem küçültüyorsa). */
++  function invoiceGuard(party, invoiceId, what) {
++    const before = writtenOf(party, invoiceId);
++    if (!before.written) return null;
++    return { check() {
++      const after = writtenOf(party, invoiceId);
++      const room = after.left < before.left ? Math.min(after.total, after.left) : after.total;
++      if (after.total >= before.total || after.written <= room) return;
++      throw new HttpError(409, `${what}: bu faturanın ${minorText(after.written)}'si değersiz yazılmış; işlemden sonra faturadan ${minorText(room)} kalırdı. Önce Değersiz Alacak satırını silin, bu işlemi yapın, kalan tutar için Değersiz Alacak'ı yeniden yazın. Hiçbir şey kaydedilmedi.`, { code: "doubtful-writeoff-invoice", writeOffMinor: after.written, limitMinor: room });
++    } };
+   }
+-  return { writeOffVatShare, shareStillFree };
++  return { writeOffVatShare, shareStillFree, invoiceGuard };
+ }
+diff --git a/server/lib/bank/doubtful.mjs b/server/lib/bank/doubtful.mjs
+index cfd2c065..303467f4 100644
+--- a/server/lib/bank/doubtful.mjs
++++ b/server/lib/bank/doubtful.mjs
+@@ -1414,12 +1414,13 @@ export function createDoubtful({ store, bank, period, now, accounts, trash = nul
+     assertWriteOffLimit(record, date, minor);
+     const note = limited(body.note ?? "", 300, "Açıklama");
+     // 2.5.5 (S-MMI-5 = A): "KDV Payını İndirilecek KDV'ye Al" kutusu — pay satır yazılmadan önceki duruma göre faturadan; pay yoksa hiçbir şey yazılmaz, neden söylenir.
+-    const vat = body.vatShare === true ? vatShareOf(record, minor) : null;
++    const share = vatShareOf(record, minor);
++    const vat = body.vatShare === true ? share : null;
+     if (vat && !(vat.minor > 0)) throw new HttpError(400, vat.why, { code: "doubtful-vat-share", field: "vatShare" });
+     const writer = accounts()?.doubtfulEntry;
+     if (!writer) throw new HttpError(503, "Cari servisi hazır değil.");
+     const before = writeOffOutside(record);
+-    const entry = writer.add(user, record.party, { amount: fromMinor(minor), date, note: note ? `Değersiz alacak · ${note}` : "Değersiz alacak", recordId: record.id, ...(vat ? { vatMinor: vat.minor, vatDetail: JSON.stringify(vat.detail) } : {}) });
++    const entry = writer.add(user, record.party, { amount: fromMinor(minor), date, note: note ? `Değersiz alacak · ${note}` : "Değersiz alacak", recordId: record.id, ...(vat ? { vatMinor: vat.minor, vatDetail: JSON.stringify(vat.detail) } : {}), debtDetail: share.debts?.length ? JSON.stringify(share.debts) : "" });
+     assertWriteOffFits(record, entry.id, minor, before, why => new HttpError(400, `Değersiz alacak yazılamadı: ${why}. Hiçbir şey kaydedilmedi.`, { code: "doubtful-writeoff-exceeds", field: "amount" }));
+     const event = openEvent(ctx, { type: "doubtful_writeoff", date, srcTable: "account_entries", srcId: entry.id, partyId: record.party, minor, chequeId: record.chequeId, description: describe(record, `Değersiz alacak yazıldı${note ? ` · ${note}` : ""}`), user });
+     const after = stateOf(record);
+diff --git a/server/lib/migrations.mjs b/server/lib/migrations.mjs
+index 3b127f6c..183e6aba 100644
+--- a/server/lib/migrations.mjs
++++ b/server/lib/migrations.mjs
+@@ -2062,6 +2062,15 @@ export const MIGRATIONS = [
+       });
+     },
+   },
++  {
++    version: 71,
++    name: "v2.5.8 Değersiz Alacak satırının düştüğü borçlar (account_entries.debt_detail; yalnız ekleyici)",
++    up(store) {
++      store.raw("migration.v71", () => {
++        if (store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'account_entries'")) addColumn(store, "account_entries", "debt_detail", "TEXT NOT NULL DEFAULT ''");
++      });
++    },
++  },
+ ];
+ /** Excel / Sheets "Açılış portföyü" evrakının ilk olay notu (routes/cheques.mjs OPENING_PORTFOLIO_NOTE ile AYNI metin; göç 49). */
+ const OPENING_PORTFOLIO_NOTE = "Açılış portföyü (Excel/Sheets)";
+diff --git a/server/lib/obligation-queue.mjs b/server/lib/obligation-queue.mjs
+index 155bb75d..bdba6d17 100644
+--- a/server/lib/obligation-queue.mjs
++++ b/server/lib/obligation-queue.mjs
+@@ -1856,8 +1856,13 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
+ // Dönüş: held (kalem anahtarı → kuruş), amount (Σ), byRecord (kalem anahtarı → [{ recordId, minor }] — 2.5.0 Ç5-A tur 3c, K-1 (b); kayıt kimliği girdide `id` varsa).
+ // 2.5.4 (S-254-IKI-SUPHELI = A): devreden kalem kayda KENDİ belge günüyle girer (`holdDay`; yalnız carinin bütün günleri kesinse — withDevir), devrin günüyle değil. Yoksa iki şüpheli kaydı olan caride
+ // ilk kayıt, kendisinden sonra kesilmiş ve vadesi önce gelen faturayı da tutuyordu: Gecikmiş 1.500 yerine 0. Devirsiz dosyada `holdDay` yoktur, davranış aynıdır.
+-function holdDoubtful(net, doubtfulRecords = []) {
++function holdDoubtful(net, doubtfulRecords = [], pins = []) {
+   const held = new Map();
++  // Yazılmış Değersiz satırının sakladığı borç yerinde durur: başka kayıt onu tutamaz.
++  for (const pin of pins) {
++    const item = net.items.find(row => row.sign > 0 && row.left > (held.get(row.key) || 0) && ((pin.invoice && pin.invoice === lastOf(row.invoiceId || (String(row.key).startsWith("inv:") ? row.key : ""))) || pin.key === row.key));
++    if (item) held.set(item.key, Math.min(item.left, (held.get(item.key) || 0) + pin.minor));
++  }
+   const byRecord = new Map();
+   let amount = 0;
+   const openDebit = net.items.filter(item => item.sign > 0 && item.left > 0).sort(s2);
+@@ -1888,10 +1893,11 @@ function holdDoubtful(net, doubtfulRecords = []) {
+  * 2.5.5 (S-MMI-5 = A): carinin şüpheli kayıtlarının tuttuğu borçlar, kayıt kayıt — holdDoubtful'un dökümü (net görünüm; buildObligations ile aynı ön geçişler). Değersiz Alacak'ın KDV payı
+  * okur (lib/bank/doubtful-vat.mjs). Dönüş: Map(kayıt kimliği → [{ key, lineId, invoiceId, planId, at: yazıldığı an, minor }]), borçlar kapama sırasıyla (S2).
+  */
+-export function doubtfulHoldings(given) {
++const lastOf = value => String(value || "").split(":").at(-1);
++export function doubtfulHoldings(given, pins = []) {
+   const input = withDevir(withPosRefunds(withEditCuts(given)));
+   const net = runQueue(input, "net", implicitRefunds(input));
+-  const { byRecord } = holdDoubtful(net, input.doubtfulRecords || []);
++  const { byRecord } = holdDoubtful(net, input.doubtfulRecords || [], pins);
+   const out = new Map();
+   for (const { key, lineId = "", invoiceId = "", planId = "", at = "" } of net.items.filter(item => byRecord.has(item.key)).sort(s2)) {
+     for (const { recordId, minor } of byRecord.get(key)) {
+diff --git a/server/routes/accounts.mjs b/server/routes/accounts.mjs
+index 9c604cdd..1be03ded 100644
+--- a/server/routes/accounts.mjs
++++ b/server/routes/accounts.mjs
+@@ -2570,9 +2570,9 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
+   // (lib/doubtful-gl.mjs). Satır cari kartından düzeltilmez/silinmez (requireEntryRight); kaydın kendi silmesi (reinsert ile geri yükleme).
+   const doubtfulEntry = {
+     // vatMinor / vatDetail (2.5.5, S-MMI-5): satırın KDV payı (kuruş) ve fatura dökümü (JSON); yazıldıktan sonra değişmez.
+-    add(user, accountId, { amount, date, note, recordId, vatMinor = 0, vatDetail = "" }) {
++    add(user, accountId, { amount, date, note, recordId, vatMinor = 0, vatDetail = "", debtDetail = "" }) {
+       const id = addEntry(user, accountId, { kind: "credit", amount: amountOf(amount), date, note: limited(note, 300, "Açıklama"), source: "doubtful", sourceId: recordId }).id;
+-      if (vatMinor > 0) store.run("UPDATE account_entries SET vat_minor = ?, vat_detail = ? WHERE id = ?", vatMinor, vatDetail, id);
++      if (vatMinor > 0 || debtDetail) store.run("UPDATE account_entries SET vat_minor = ?, vat_detail = ?, debt_detail = ? WHERE id = ?", vatMinor, vatDetail, debtDetail, id);
+       bank.assertWrittenNonMoney("account_entries", id);
+       return { id };
+     },
+@@ -2582,8 +2582,8 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
+     // Silinenler'den geri yükleme: aynı kimlik, tarih ve tutarla (Değersiz Alacak satırı).
+     reinsert(user, row) {
+       store.run(
+-        "INSERT INTO account_entries (id, account_id, kind, amount, date, note, receipt_no, source, source_id, method, invoice_id, fin_ref, event_id, created_by, created_at, vat_minor, vat_detail) VALUES (?, ?, 'credit', ?, ?, ?, NULL, 'doubtful', ?, 'cash', '', '', '', ?, ?, ?, ?)",
+-        row.id, row.account_id, amountOf(row.amount), row.date, String(row.note || ""), row.source_id, row.created_by || user.id, row.created_at || now(), row.vat_minor || 0, row.vat_detail || "",
++        "INSERT INTO account_entries (id, account_id, kind, amount, date, note, receipt_no, source, source_id, method, invoice_id, fin_ref, event_id, created_by, created_at, vat_minor, vat_detail, debt_detail) VALUES (?, ?, 'credit', ?, ?, ?, NULL, 'doubtful', ?, 'cash', '', '', '', ?, ?, ?, ?, ?)",
++        row.id, row.account_id, amountOf(row.amount), row.date, String(row.note || ""), row.source_id, row.created_by || user.id, row.created_at || now(), row.vat_minor || 0, row.vat_detail || "", row.debt_detail || "",
+       );
+       bank.assertWrittenNonMoney("account_entries", row.id);
+       return { id: row.id };
+diff --git a/server/routes/doubtful.mjs b/server/routes/doubtful.mjs
+index 6d5b8977..e5e19c11 100644
+--- a/server/routes/doubtful.mjs
++++ b/server/routes/doubtful.mjs
+@@ -19,7 +19,7 @@ import { canUser } from "../lib/permissions.mjs";
+ import { isIsoDate } from "../lib/period.mjs";
+ 
+ export function registerDoubtfulRoutes(router, { store, bank, auth, audit, events, period, now, trash, accounts = () => null, invoices = () => null, bankModule = () => null, companies = null, companyId = "" }) {
+-  const vatShare = createDoubtfulVat({ store, companies, companyId, holdingsOf: (accountId, records) => invoices()?.doubtfulHoldingsOf?.(accountId, records) || new Map() });
++  const vatShare = createDoubtfulVat({ store, companies, companyId, holdingsOf: (accountId, records, pins) => invoices()?.doubtfulHoldingsOf?.(accountId, records, pins) || new Map() });
+   const doubtful = createDoubtful({ store, bank, period, now, accounts, trash, vatShare });
+   const banking = bankForm(bankModule);
+   const ACC = "/api/workspace/accounts/:id/doubtful";
+diff --git a/server/routes/invoices.mjs b/server/routes/invoices.mjs
+index 0879ae55..0c16e370 100644
+--- a/server/routes/invoices.mjs
++++ b/server/routes/invoices.mjs
+@@ -42,6 +42,7 @@ import { METHODS, METHODS_IN, METHODS_OUT, methodLabel, methodInput } from "../l
+ import { bankForm, negativeConfirmed } from "../lib/bank/module-ref.mjs";
+ import { posMetaOf } from "../lib/bank/pos.mjs";
+ import { doubtfulState, ledgerBalanceMinor, writeOffBalanceGuard } from "../lib/bank/doubtful.mjs";
++import { createDoubtfulVat } from "../lib/bank/doubtful-vat.mjs";
+ import { canUser } from "../lib/permissions.mjs";
+ import { assertRowVersion } from "../lib/row-version.mjs";
+ import { createSecretBox } from "../lib/secret-box.mjs";
+@@ -1066,9 +1067,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
+    * düştüğü kendi dökümündedir). records: [{ id, date, remainingMinor: kalan + yazılmış Değersiz }]. Dönüş: Map(kayıt → borçlar) — lib/obligation-queue.mjs doubtfulHoldings.
+    * Satırlar geçmişle birleşimden (withExtras) SONRA süzülür: devredilmiş yılın Değersiz satırı da yazılmamış sayılır.
+    */
+-  function doubtfulHoldingsOf(accountId, records) {
++  const writeOffShare = createDoubtfulVat({ store, companies, companyId, holdingsOf: (accountId, records, pins) => doubtfulHoldingsOf(accountId, records, pins) });
++  function doubtfulHoldingsOf(accountId, records, pins = []) {
+     const input = withExtras(accountSettleInput(accountId, ledgerFor(accountId), today()), obligationExtras(accountId, new Map([[accountId, records]])), accountId);
+-    return doubtfulHoldings({ ...input, lines: input.lines.filter(line => line.origin !== "doubtful") });
++    return doubtfulHoldings({ ...input, lines: input.lines.filter(line => line.origin !== "doubtful") }, pins);
+   }
+   // 2.4.5 madde 6 → 2.5.0 Ç5-B: carinin elle Borç / Alacak, açılış, stok ve karşılıksız satırlarının Kalan'ı — TYK'nın NET görünümünden (G1; karar (5)).
+   // Dönüş: defter satırı kimliği → { side, remaining, covered } (TL).
+@@ -1382,6 +1384,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
+       // 2.5.1 M2 tur 3 — S-M2T2-2 = A ("iade gibi reddedilsin (S241 = A ile tutarlı)"): borç yönlü belgenin (satış faturası, SMM, alıştan iade) Düzenle'si TUTARI düşürüyorsa ya da cari değişiyorsa
+       // (borç bu cariden çıkar) aynı denetim — eski cari için. Tutarı düşmeyen Düzenle denetlenmez: aynı Düzenle'de eklenen peşin tahsilat bir tahsilattır (sıradan tahsilat da reddedilmez).
+       // Kural ve ileti lib/bank/doubtful.mjs writeOffBalanceGuard. Hiçbir şey yazılmadan ÖNCE çağrılır (öncesi Düzenle'den önceki bakiye).
++      const invoiceGuard = existing.kind === "sale" || existing.kind === "sale_return" ? writeOffShare.invoiceGuard(existing.accountId, existing.kind === "sale" ? existing.id : existing.originalId, "Fatura düzenlenemez") : null;
+       const writeOffGuard = existing.kind === "sale_return"
+         ? writeOffBalanceGuard(store, existing.accountId, { action: "return" })
+         : INVOICE_KINDS[existing.kind]?.party === "debt" && decrease > 0.005
+@@ -1463,6 +1466,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
+       });
+       if (fallen.length) stock().invoiceStock.refreshPrices(fallen, { traced: true });
+       writeOffGuard?.check();
++      invoiceGuard?.check();
+       return written;
+     } });
+     k7.prime(result);
+@@ -3708,6 +3712,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
+       period?.assertOpen(doc.date, "Fatura");
+       // 2.5.1 M2 tur 2 — S-DKM2-2 = A: yeni satıştan iade cariyi Değersiz Alacak yüzünden eksiye düşürüyorsa 409 (Düzenle'de denetim editInvoice'ta — öncesi Düzenle'den önceki bakiye).
+       const writeOffGuard = !edit && doc.kind === "sale_return" ? writeOffBalanceGuard(store, doc.account.id, { action: "return" }) : null;
++      const invoiceGuard = !edit && doc.kind === "sale_return" && doc.original?.id ? writeOffShare.invoiceGuard(doc.account.id, doc.original.id, "İade faturası kaydedilemez") : null;
+       // v2.0.24: iadeden önce asıl faturanın açığı ve onu kapsayan kartlar (düzenlemede eski iade geri alınmadan önce).
+       const before = pre !== undefined ? pre : doc.kind === "sale_return" ? originalStateOf(doc.original, doc.account.id) : null;
+       ensureNewItems(user, doc, invoiceId, touched);
+@@ -3945,6 +3950,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
+       // cardPrice (2.5.7): belge ürün kartının fiyat geçmişi tutulurken yazıldı (lib/stock-price.mjs).
+       if (!edit) audit(user, id ? "invoice.issued" : "invoice.created", invoiceId, { kind: doc.kind, number, accountId: doc.account.id, payable: c2(money.payable), currency: doc.currency, date: doc.date, originalId: doc.original?.id || "", payment: { cash: payment.cash.length, cheques: payment.cheques.length, endorse: payment.endorse.length, mode: payment.mode }, ...(doc.kind === "purchase" ? { cardPrice: true } : {}) });
+       writeOffGuard?.check();
++      invoiceGuard?.check();
+       return { id: invoiceId, number, ...(orderHeld ? { orderHeld } : {}) };
+     } });
+     k7?.prime(result);
+@@ -4161,6 +4167,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
+       }
+       // 2.5.1 M2 tur 2 — S-DKM2-2 = A (iptal de iade de reddedilir; kural ve ileti lib/bank/doubtful.mjs writeOffBalanceGuard): Değersiz Alacak satırı olan caride iptal öncesi bakiye.
+       const writeOffGuard = force?.copy === true ? null : writeOffBalanceGuard(store, invoice.accountId, { action: "cancel" });
++      const invoiceGuard = force?.copy !== true && invoice.kind === "sale" ? writeOffShare.invoiceGuard(invoice.accountId, invoice.id, "Fatura iptal edilemez") : null;
+       // 2.5.0 Ç5-A tur 2 — S160 = A: iptal (ve iptali çağıran silme, e-Belge iptali, Banka'dan Ters Kaydet) aşağıda bu faturaya bağlı tahsilatların bağını düşürür; bağlı
+       // tahsilat (cari hareketi 'in' ya da Kapatılacak Fatura ile bağlanmış alınan evrak) kilitli dönemdeyse 409 — kilitli defter sessizce değişmez (yönetici kilidi açar).
+       const lock = period?.lockedUntil() || "";
+@@ -4214,6 +4221,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
+       audit(user, "invoice.cancelled", invoice.id, { number: invoice.number, kind: invoice.kind, accountId: invoice.accountId, accountName: partyNameOf(invoice), payable: invoice.tryPayable, date: invoice.issueDate, reason, ...(silent ? { withDelete: true } : {}), ...(relinked.length ? { doubtfulRelinked: relinked.map(entry => ({ id: entry.id, date: entry.date, amount: entry.amount })) } : {}), ...(unbonded.length ? { chequesUnbonded: unbonded.map(row => row.chequeId) } : {}) });
+       // 2.5.1 M2 tur 2 — S-DKM2-2 = A: iptal cariyi Değersiz Alacak yüzünden eksiye düşürüyorsa 409 (önizlemede de — e-Arşiv iptali entegratöre gitmeden önce).
+       writeOffGuard?.check();
++      invoiceGuard?.check();
+       if (dryRun) throw DRY_RUN;
+       return invoice;
+       } });

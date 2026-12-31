@@ -1,0 +1,9 @@
+# elle vade 25.02, fatura tarihi 05→08
+   önce : 1 active [12.01: 300 | 25.02: 300 «söz verdi» | 12.03: 300] planAlani=id,name,total,status,refNo
+   Düzenle 400 Sonraki belge FIS2026000000002 05.12.2026 tarihli; bu belge ondan yeni tarihli olamaz (numara ve tarih sırası).
+   sonra: 1 active [12.01: 300 | 25.02: 300 «söz verdi» | 12.03: 300] planAlani=id,name,total,status,refNo
+# elle öne alınan ilk vade 06.12, fatura tarihi 05→08
+   önce : 2 active [06.12: 300 «söz verdi» | 12.02: 300 | 12.03: 300] planAlani=id,name,total,status,refNo
+   Düzenle 200 
+   sonra: 2 active [12.01: 300 | 12.02: 300 | 12.03: 300] planAlani=id,name,total,status,refNo
+mutabakat ok

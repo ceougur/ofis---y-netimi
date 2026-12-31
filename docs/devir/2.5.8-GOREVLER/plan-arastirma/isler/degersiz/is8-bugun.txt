@@ -1,0 +1,12 @@
+(node:1789) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+1a çıkarılıp yeniden alınan: 6000 için pay 0 (en çok 6000) Değersiz Alacak yazıldıktan sonra bir şüpheli alacak listeden çıkarıldığı için kalanın hangi faturadan geldiği ayrılamıyor; KDV payı yok. | elle: 1.000
+1b silinip yeniden alınan: 6000 için pay 0 (en çok 6000) Değersiz Alacak yazıldıktan sonra bir şüpheli alacak listeden çıkarıldığı için kalanın hangi faturadan geldiği ayrılamıyor; KDV payı yok. | elle: 1.000
+1c geriye tarihli kayıt: 5500 için pay 0 (en çok 5500) Değersiz Alacak yazıldıktan sonra daha eski tarihli bir şüpheli alacak ya da borç eklendiği için kalanın hangi faturadan geldiği ayrılamıyor; KDV payı yok. | elle: 500
+1d geriye tarihli borç: 5500 için pay 0 (en çok 5500) Değersiz Alacak yazıldıktan sonra daha eski tarihli bir şüpheli alacak ya da borç eklendiği için kalanın hangi faturadan geldiği ayrılamıyor; KDV payı yok. | elle: kaydın kendi borcu 500 · bugünkü sıra 45,45
+1e çıkarma, kalan kısmî: 3500 için pay 0 (en çok 3500) Değersiz Alacak yazıldıktan sonra bir şüpheli alacak listeden çıkarıldığı için kalanın hangi faturadan geldiği ayrılamıyor; KDV payı yok. | elle: kaydın kendi borcu 318,18 · bugünkü sıra 583,33
+1f bekçi: iki kayıt, ilkine değersiz: 5500 için pay 500 (en çok 5500)  | elle: 500
+5 kutulu, kutusuz, ilki silinir: 8500 için pay 1000 (en çok 8500)  | elle: 1.227,27
+5b ikisi de kutulu, ilki silinir: 8500 için pay 1227.27 (en çok 8500)  | elle: 1.227,27
+6 kayıttan sonra vadesi erken borç, değersiz yok: 11500 için pay 1045.45 (en çok 11500)  | elle: kaydın kendi borcu 1.500 · bugünkü sıra 1.045,45
+mutabakat ok

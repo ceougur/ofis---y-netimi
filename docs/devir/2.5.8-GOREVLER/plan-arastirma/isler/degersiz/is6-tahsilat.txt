@@ -1,0 +1,18 @@
+== /home/user/ofis---y-netimi
+600 ödendi + 600 değersiz, başka borç 0, iade 600: 409 doubtful-writeoff-balance bakiye 0 inen KDV 100 (iade 0 + pay 100)
+   İKİZ: 200  bakiye 0 inen KDV 100 (iade 100 + pay 0)
+600 ödendi + 600 değersiz, başka borç 5000, iade 600: 200  bakiye 4400 inen KDV 200 (iade 100 + pay 100)
+   İKİZ: 200  bakiye 5000 inen KDV 100 (iade 100 + pay 0)
+600 ödendi + 600 değersiz, başka borç 5000, iade 300: 200  bakiye 4700 inen KDV 150 (iade 50 + pay 100)
+   İKİZ: 200  bakiye 5000 inen KDV 100 (iade 50 + pay 50)
+tam değersiz, sonra bağsız tahsilat 2000, başka borç 5000, iade 600: 200  bakiye 2400 inen KDV 300 (iade 100 + pay 200)
+   İKİZ: 200  bakiye 3000 inen KDV 200 (iade 100 + pay 100)
+== /tmp/claude-0/s/464153500745/scratchpad/plan258/isler/degersiz/kopya
+600 ödendi + 600 değersiz, başka borç 0, iade 600: 409 doubtful-writeoff-balance bakiye 0 inen KDV 100 (iade 0 + pay 100)
+   İKİZ: 200  bakiye 0 inen KDV 100 (iade 100 + pay 0)
+600 ödendi + 600 değersiz, başka borç 5000, iade 600: 409 doubtful-writeoff-invoice bakiye 5000 inen KDV 100 (iade 0 + pay 100)
+   İKİZ: 200  bakiye 5000 inen KDV 100 (iade 100 + pay 0)
+600 ödendi + 600 değersiz, başka borç 5000, iade 300: 409 doubtful-writeoff-invoice bakiye 5000 inen KDV 100 (iade 0 + pay 100)
+   İKİZ: 200  bakiye 5000 inen KDV 100 (iade 50 + pay 50)
+tam değersiz, sonra bağsız tahsilat 2000, başka borç 5000, iade 600: 409 doubtful-writeoff-invoice bakiye 3000 inen KDV 200 (iade 0 + pay 200)
+   İKİZ: 200  bakiye 3000 inen KDV 200 (iade 100 + pay 100)

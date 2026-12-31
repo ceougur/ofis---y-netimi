@@ -1,0 +1,42 @@
+== 1 vadesiz borç
+   SONRA: kart 10800 tahsil 2000 AY 0 KALAN 8800 | cari 8800 (kart dışı 0) geciken 0 | taksit kalan 0·1760·1760·1760·1760·1760  UYDU
+== 3 borcun vadesi son taksitten sonra
+   SONRA: kart 10800 tahsil 2000 AY 0 KALAN 8800 | cari 8800 (kart dışı 0) geciken 0 | taksit kalan 0·1760·1760·1760·1760·1760  UYDU
+== 5 fatura, vadesi son taksitten sonra
+   SONRA: kart 10800 tahsil 2000 AY 0 KALAN 8800 | cari 8800 (kart dışı 0) geciken 0 | taksit kalan 0·1760·1760·1760·1760·1760  UYDU
+== 5b fatura vadesi ikinci taksitle üçüncü arası
+   SONRA: kart 10800 tahsil 2000 AY 0 KALAN 8800 | cari 8800 (kart dışı 0) geciken 0 | taksit kalan 0·1760·1760·1760·1760·1760  UYDU
+== 6 iki borç, kart 12.000
+   SONRA: kart 10800 tahsil 2000 AY 0 KALAN 8800 | cari 11800 (kart dışı 3000) geciken 3000 | taksit kalan 0·1760·1760·1760·1760·1760  UYDU
+== 7 sonradan 3.000 (vade 2027-06-30)
+   SONRA: kart 10800 tahsil 2000 AY 0 KALAN 8800 | cari 11800 (kart dışı 3000) geciken 0 | taksit kalan 0·1760·1760·1760·1760·1760  UYDU
+== 15 kart seçilmeden 2.000
+   SONRA: kart 10800 tahsil 800 AY 1200 KALAN 8800 | cari 8800 (kart dışı 0) geciken 0 | taksit kalan 0·1760·1760·1760·1760·1760  UYDU
+== 16 son taksitten
+   SONRA: kart 10800 tahsil 2000 AY 0 KALAN 8800 | cari 8800 (kart dışı 0) geciken 0 | taksit kalan 0·2000·2000·2000·2000·800  UYDU
+== 17 son taksitten 2.500
+   SONRA: kart 9500 tahsil 2000 AY 0 KALAN 7500 | cari 7500 (kart dışı 0) geciken 0 | taksit kalan 0·2000·2000·2000·1500  UYDU
+== 18 yalnız kartı küçült
+   SONRA: kart 10800 tahsil 2000 AY 0 KALAN 8800 | cari 10000 (kart dışı 1200) geciken 1200 | taksit kalan 0·1760·1760·1760·1760·1760  UYDU
+== 19 A, sonra indirim silinir
+   SONRA: kart 12000 tahsil 2000 AY 0 KALAN 10000 | cari 10000 (kart dışı 0) geciken 0 | taksit kalan 0·2000·2000·2000·2000·2000  UYDU
+== 20 iki indirim 1.200 + 300
+   SONRA: kart 10500 tahsil 2000 AY 0 KALAN 8500 | cari 8500 (kart dışı 0) geciken 0 | taksit kalan 0·1700·1700·1700·1700·1700  UYDU
+== 21 kalanın tamamı
+   SONRA: kart 2000 tahsil 2000 AY 0 KALAN 0 | cari 0 (kart dışı 0) geciken 0 | taksit kalan 0  UYDU
+== 22 kalandan fazla (RED beklenir)
+   RED A 400 {"ok":false,"error":"İndirim kartın kalanından büyük olamaz.","code":"discount-over"}
+   SONRA: kart 12000 tahsil 2000 AY 0 KALAN 10000 | cari 10000 (kart dışı 0) geciken 0 | taksit kalan 0·2000·2000·2000·2000·2000  UYDU
+== 23 Yeni Borç kartı
+   SONRA: kart 10800 tahsil 2000 AY 0 KALAN 8800 | cari 8800 (kart dışı 0) geciken 0 | taksit kalan 0·1760·1760·1760·1760·1760  UYDU
+== 24 önce elle Alacak Yaz 1.200, sonra kart küçült (indirim değil)
+   Alacak Yaz: kart 12000 tahsil 2000 AY 1200 KALAN 8800 | cari 8800 (kart dışı 0) geciken 0 | taksit kalan 0·800·2000·2000·2000·2000
+   SONRA: kart 10800 tahsil 2000 AY 1200 KALAN 7600 | cari 8800 (kart dışı 1200) geciken 0 | taksit kalan 0·560·1760·1760·1760·1760
+== 25 kuruş: 1.000,01
+   SONRA: kart 10999.99 tahsil 2000 AY 0 KALAN 8999.99 | cari 8999.99 (kart dışı 0) geciken 0 | taksit kalan 0·1800·1800·1800·1800·1799.99  UYDU
+== 25.01.2027: 1.760 tahsilat + okuma
+   1 vadesiz borç: kart 10800 tahsil 3760 AY 0 KALAN 7040 | cari 7040 (kart dışı 0) geciken 0 | taksit kalan 0·0·1760·1760·1760·1760
+   3 borcun vadesi son taksitten sonra: kart 10800 tahsil 3760 AY 0 KALAN 7040 | cari 7040 (kart dışı 0) geciken 0 | taksit kalan 0·0·1760·1760·1760·1760
+   5 fatura, vadesi son taksitten sonra: kart 10800 tahsil 3760 AY 0 KALAN 7040 | cari 7040 (kart dışı 0) geciken 0 | taksit kalan 0·0·1760·1760·1760·1760
+Gelir Tablosu satırları: undefined
+Mutabakat Testi ok: true [] | beklenenden sapan: 0

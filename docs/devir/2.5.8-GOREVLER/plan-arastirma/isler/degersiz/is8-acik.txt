@@ -1,0 +1,3 @@
+önce açık A,B [ 1200, 1100 ]
+B'nin kaydı (1.100) değersiz; pay [ 10000 ] döküm B mi true | açık A,B [ 100, 1100 ] bakiye 1200
+Ocak'ta kalan kayıt için pay 20000

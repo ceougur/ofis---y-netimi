@@ -1,0 +1,63 @@
+(node:510) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+# 300 kart seçmeden, sil, geri
+   önce : bakiye 600 gecikmiş 0 | kart 900/300/600 [12-01:300→0 01-01:300→300 02-01:300→300] active
+   sil 200 · geri yükle 200 “Kart” taksit kartı geri geldi.
+   sonra: bakiye 600 gecikmiş 0 | kart 900/300/600 [12-01:300→0 01-01:300→300 02-01:300→300] active
+# Alacak Yaz 300, sil, geri
+   önce : bakiye 600 gecikmiş 0 | kart 900/0/600 [12-01:300→0 01-01:300→300 02-01:300→300] active
+   sil 200 · geri yükle 200 “Kart” taksit kartı geri geldi.
+   sonra: bakiye 600 gecikmiş 0 | kart 900/0/600 [12-01:300→0 01-01:300→300 02-01:300→300] active
+# 300 karttan, sil, geri
+   önce : bakiye 600 gecikmiş 0 | kart 900/300/600 [12-01:300→0 01-01:300→300 02-01:300→300] active
+   sil 200 · geri yükle 200 “Kart” taksit kartı geri geldi.
+   sonra: bakiye 600 gecikmiş 0 | kart 900/300/600 [12-01:300→0 01-01:300→300 02-01:300→300] active
+# ödeme yok, sil, geri
+   önce : bakiye 900 gecikmiş 0 | kart 900/0/900 [12-01:300→300 01-01:300→300 02-01:300→300] active
+   sil 200 · geri yükle 200 “Kart” taksit kartı geri geldi.
+   sonra: bakiye 900 gecikmiş 0 | kart 900/0/900 [12-01:300→300 01-01:300→300 02-01:300→300] active
+# karttan 200 + cariden 300, sil, geri
+   önce : bakiye 400 gecikmiş 0 | kart 900/500/400 [12-01:300→0 01-01:300→100 02-01:300→300] active
+   sil 200 · geri yükle 200 “Kart” taksit kartı geri geldi.
+   sonra: bakiye 400 gecikmiş 0 | kart 900/500/400 [12-01:300→0 01-01:300→100 02-01:300→300] active
+# tamamı 900 cariden, sil, geri
+   önce : bakiye 0 gecikmiş 0 | kart 900/900/0 [12-01:300→0 01-01:300→0 02-01:300→0] active
+   sil 200 · geri yükle 200 “Kart” taksit kartı geri geldi.
+   sonra: bakiye 0 gecikmiş 0 | kart 900/900/0 [12-01:300→0 01-01:300→0 02-01:300→0] active
+# fazla 1000 cariden, sil, geri
+   önce : bakiye -100 gecikmiş 0 | kart 900/900/0 [12-01:300→0 01-01:300→0 02-01:300→0] active
+   sil 200 · geri yükle 200 “Kart” taksit kartı geri geldi.
+   sonra: bakiye -100 gecikmiş 0 | kart 900/900/0 [12-01:300→0 01-01:300→0 02-01:300→0] active
+# sil, SONRA 300 cariden, geri
+   önce : bakiye 900 gecikmiş 0 | kart 900/0/900 [12-01:300→300 01-01:300→300 02-01:300→300] active
+   sil 200 · arada bakiye 600 gecikmiş 600 | kart yok (404) · geri yükle 409 arada azaldı (taksitlendirilebilecek borç 600,00 TL, kartın kalanı 900,00 TL). Kart geri yüklenmez; kalan borç için cari kartında 
+   sonra: bakiye 600 gecikmiş 600 | kart yok (404)
+# 300 önce, sil, 200 sonra, geri
+   önce : bakiye 600 gecikmiş 0 | kart 900/300/600 [12-01:300→0 01-01:300→300 02-01:300→300] active
+   sil 200 · arada bakiye 400 gecikmiş 400 | kart yok (404) · geri yükle 409 arada azaldı (taksitlendirilebilecek borç 400,00 TL, kartın kalanı 600,00 TL). Kart geri yüklenmez; kalan borç için cari kartında 
+   sonra: bakiye 400 gecikmiş 400 | kart yok (404)
+# sil, SONRA 900 cariden, geri
+   önce : bakiye 900 gecikmiş 0 | kart 900/0/900 [12-01:300→300 01-01:300→300 02-01:300→300] active
+   sil 200 · arada bakiye 0 gecikmiş 0 | kart yok (404) · geri yükle 409 arada azaldı (taksitlendirilebilecek borç 0,00 TL, kartın kalanı 900,00 TL). Kart geri yüklenmez; kalan borç için cari kartında + 
+   sonra: bakiye 0 gecikmiş 0 | kart yok (404)
+# 300 önce, sil, yeni kart 600, geri
+   önce : bakiye 600 gecikmiş 0 | kart 900/300/600 [12-01:300→0 01-01:300→300 02-01:300→300] active
+   sil 200 · arada bakiye 600 gecikmiş 0 | kart yok (404) · geri yükle 409 arada azaldı (taksitlendirilebilecek borç 0,00 TL, kartın kalanı 600,00 TL). Kart geri yüklenmez; kalan borç için cari kartında + 
+   sonra: bakiye 600 gecikmiş 0 | kart yok (404)
+# 300 önce, sil, yeni kart 200, geri
+   önce : bakiye 600 gecikmiş 0 | kart 900/300/600 [12-01:300→0 01-01:300→300 02-01:300→300] active
+   sil 200 · arada bakiye 600 gecikmiş 400 | kart yok (404) · geri yükle 409 arada azaldı (taksitlendirilebilecek borç 400,00 TL, kartın kalanı 600,00 TL). Kart geri yüklenmez; kalan borç için cari kartında 
+   sonra: bakiye 600 gecikmiş 400 | kart yok (404)
+# 300 önce, sil, yeni borç 500, geri
+   önce : bakiye 600 gecikmiş 0 | kart 900/300/600 [12-01:300→0 01-01:300→300 02-01:300→300] active
+   sil 200 · arada bakiye 1100 gecikmiş 600 | kart yok (404) · geri yükle 200 “Kart” taksit kartı geri geldi.
+   sonra: bakiye 1100 gecikmiş 0 | kart 900/300/600 [12-01:300→0 01-01:300→300 02-01:300→300] active
+# 300 önce, sil, borç silinir, geri
+   önce : bakiye 600 gecikmiş 0 | kart 900/300/600 [12-01:300→0 01-01:300→300 02-01:300→300] active
+   sil 200 · borç silme 404 Hareket bulunamadı. Başka biri silmiş olabilir. · arada bakiye 600 gecikmiş 600 | kart yok (404) · geri yükle 200 “Kart” taksit kartı geri geldi.
+   sonra: bakiye 600 gecikmiş 0 | kart 900/300/600 [12-01:300→0 01-01:300→300 02-01:300→300] active
+# stoksuz çift borç 600+300, 300 önce
+   önce : bakiye 600 gecikmiş 0 | kart 900/300/600 [12-01:300→0 01-01:300→300 02-01:300→300] active
+   sil 200 · geri yükle 200 “Kart” taksit kartı geri geldi.
+   sonra: bakiye 600 gecikmiş 0 | kart 900/300/600 [12-01:300→0 01-01:300→300 02-01:300→300] active
+Mutabakat true []

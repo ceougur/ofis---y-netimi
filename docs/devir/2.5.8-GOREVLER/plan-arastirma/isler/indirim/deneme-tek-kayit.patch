@@ -1,0 +1,99 @@
+--- kopya/server/routes/plans.mjs	2026-12-31 02:25:00.505053118 +0000
++++ kopya2/server/routes/plans.mjs	2026-12-31 02:32:32.080452427 +0000
+@@ -1339,6 +1339,21 @@
+       // Kart yazım işleminin İÇİNDE yeniden okunur (birleşik tur 1 deseni): gövde beklenirken kart değiştiyse denetimler ve gövdede olmayan alanlar GÜNCEL karttan;
+       // silindiyse 404.
+       const previous = planRow(opened.id);
++      if (body.yay) {
++        const view = withQueue(previous, detail(previous.id, user), queueBuild(previous.accountId));
++        const open = view.items.filter(item => Number(item.remaining) > 0.005).map(item => ({ id: item.id, left: Math.round(item.remaining * 100), take: 0 }));
++        let rest = Math.round(Number(body.yay) * 100); const amount = rest / 100;
++        if (rest > open.reduce((sum, row) => sum + row.left, 0)) throw new HttpError(400, "İndirim kartın kalanından büyük olamaz.", { code: "discount-over" });
++        if (body.spread === "last") for (const row of [...open].reverse()) { row.take = Math.min(rest, row.left); rest -= row.take; }
++        else while (rest > 0) {
++          const live = open.filter(row => row.left > row.take); const share = Math.floor(rest / live.length);
++          if (!share) { live.at(-1).take += rest; rest = 0; break; }
++          for (const row of live) { const take = Math.min(share, row.left - row.take); row.take += take; rest -= take; }
++        }
++        accounts().discountSpread(user, previous.accountId, { amount, note: `Taksit indirimi: ${previous.name}`, planId: previous.id, items: Object.fromEntries(open.filter(row => row.take).map(row => [row.id, row.take])) });
++        wrote = true;
++        return detail(previous.id, user);
++      }
+       const input = planInput({ ...previous, ...body }, user, previous);
+       const status = body.status === undefined ? previous.status : body.status === "closed" ? "closed" : "active";
+       // 2.5.0 BİRLEŞİK TUR 4 (tur 3 dar kontrolü ORTA-1; Kasa açılışındaki desen): "değişiklik yok" kısa yolu işlemin İÇİNDE, GÜNCEL kartla ve sürüm denetiminden
+--- kopya/server/routes/accounts.mjs	2026-12-31 02:25:00.506381328 +0000
++++ kopya2/server/routes/accounts.mjs	2026-12-31 02:32:32.079509458 +0000
+@@ -2938,11 +2938,17 @@
+   }
+ 
+   // S-258-5 = A (deneme): kartta yapılan indirimin cari satırı (Alacak Yaz, Neden: İndirim / İskonto). Çağıran işlemin içinde.
++  const discountSpread = (user, accountId, { amount, note, planId, items }) => {
++    const entry = addEntry(user, accountId, { kind: "credit", amount, date: today(), note, glReason: "discount" });
++    audit(user, "account.entry.credit", entry.id, { accountId, kind: "credit", amount, date: today(), note, reason: "discount" });
++    audit(user, "account.discount.spread", entry.id, { accountId, planId, items });
++    return entry.id;
++  };
+   const discountEntry = (user, accountId, { amount, note, cuts, items }) => {
+     const entry = addEntry(user, accountId, { kind: "credit", amount, date: today(), note, glReason: "discount" });
+     audit(user, "account.entry.credit", entry.id, { accountId, kind: "credit", amount, date: today(), note, reason: "discount" });
+     audit(user, "account.discount.cuts", entry.id, { accountId, cuts, items });
+     return entry.id;
+   };
+-  return { discountEntry, exists, accountRow, createFromPlan, matchPerson, planDuplicate, personIndex, personIndexFor, matchName, stockEntry, invoiceEntry, posEntry, doubtfulEntry, taxIdentity, fingerprint, deletedList, restoreDeleted, restoreEntry, detail, waFacts, list, groupSummary, allLedgers, assertUnlocked, invoiceLink, dueItems, openDueItems, dueFingerprint };
++  return { discountSpread, discountEntry, exists, accountRow, createFromPlan, matchPerson, planDuplicate, personIndex, personIndexFor, matchName, stockEntry, invoiceEntry, posEntry, doubtfulEntry, taxIdentity, fingerprint, deletedList, restoreDeleted, restoreEntry, detail, waFacts, list, groupSummary, allLedgers, assertUnlocked, invoiceLink, dueItems, openDueItems, dueFingerprint };
+ }
+--- kopya/server/lib/obligation-input.mjs	2026-12-31 02:24:34.452506290 +0000
++++ kopya2/server/lib/obligation-input.mjs	2026-12-31 02:32:32.080767151 +0000
+@@ -368,7 +368,14 @@
+     });
+   };
+   // 2.5.5 (S-KD3-3 = a): geçmişi gereken caride girdi hiç devredilmemiş dosyanınkidir (mergeHistory); öbürlerinde kartların K'deki taksit kapanışları eklenir (withDevir okur), geçmişi olmayan dosyada AYNEN.
+-  const withExtras = (input, extras, accountId) => withStockCuts(baseExtras(input, extras, accountId));
++  const withExtras = (input, extras, accountId) => withSpread(withStockCuts(baseExtras(input, extras, accountId)));
++  function withSpread(input) {
++    const credits = (input.lines || []).filter(line => line.origin === "account" && line.kind === "credit").map(line => String(line.id));
++    if (!credits.length || !input.lines.some(line => line.origin === "plan")) return input;
++    const spread = new Map();
++    for (const row of store.all("SELECT a.entity_id AS id, a.payload_json AS payload FROM json_each(?) j CROSS JOIN audit_events a ON a.entity_id = j.value WHERE a.type = 'account.discount.spread' ORDER BY a.rowid", JSON.stringify(credits))) spread.set(row.id, parseJson(row.payload, {})?.items || {});
++    return spread.size ? { ...input, spread } : input;
++  }
+   // 2.5.7 (S-256-10 = A): stoktan iadenin (açık hesaba) Mevcut Borç kartından düştüğü tutar — iadenin izinden (routes/stock.mjs trimReturn 'stock.return.cuts'; son kayıt geçerli). Kuyruk kartın
+   // gösterilen paylarını bununla adlandırır (lib/obligation-queue.mjs coverShares): iade kartı küçülttüyse aynı tutar ayrıca İade ile Kapanan'da sayılmaz. Yalnız kartı ve stok iadesi olan caride okunur.
+   function withStockCuts(input) {
+--- kopya/server/lib/obligation-queue.mjs	2026-12-31 02:24:34.454395757 +0000
++++ kopya2/server/lib/obligation-queue.mjs	2026-12-31 02:33:19.493672733 +0000
+@@ -1531,7 +1531,7 @@
+   if (pseudo) for (const row of pseudo) add({ key: `pseudo:${row.noteKey}`, kind: "pseudo", noteKey: row.noteKey, lineId: "", line: null, sign: row.side === "r" ? 1 : -1, side: row.side, due: true, role: {}, amount: row.amount, date: row.date, vade: row.date, at: row.at, rank: row.rank, cls: 0, born: row.date });
+   // 2: bağsız dağılım — olay sırasıyla (karar (1)); kart açılışı (Mevcut Borç) o anda açık borçları S2 sırasıyla tüketir (M1e, K8-3).
+   const events = [];
+-  for (const item of items) if (item.left > 0 && !(mode === "side" && item.linkedOnly)) events.push({ type: "item", item, date: item.born, cls: item.cls, at: item.at, rank: item.rank, sub: item.sub });
++  for (const item of items) if (item.left > 0 && !(mode === "side" && item.linkedOnly)) events.push({ type: "item", item, date: item.born, cls: mode === "net" && item.line?.origin === "account" && input.spread?.has(item.line.id) ? 2 : item.cls, at: item.at, rank: item.rank, sub: item.sub });
+   // Kart açılışı gün içinde ÖDEME sınıfında, kayıt anıyla sıralanır (taksitleri hemen ardından, alt sıra 1…): aynı gün karttan ÖNCE yazılmış ödeme kartın tükettiği
+   // borcu önce kapatır, sonra yazılan ödeme kartın taksitlerine düşer (v2.0.23 "kartın açıldığı ana kadar kaydedilmiş satırlar"; bulgu-223 3. tur).
+   for (const card of cards.values()) if (card.kind === "cover") events.push({ type: "cover", card, date: card.date, cls: 2, at: card.at, rank: card.rank, sub: 0 });
+@@ -1796,6 +1796,14 @@
+   };
+   function meet(item, lists, against) {
+     if (against.length) {
++      const spread = mode === "net" && item.line?.origin === "account" ? input.spread?.get(item.line.id) : null;
++      if (spread) for (const other of against) {
++        const take = other.kind === "installment" ? Math.min(item.left, other.left, spread[other.itemId] || 0) : 0;
++        if (!(take > 0)) continue;
++        const date = item.born > other.born ? item.born : other.born;
++        close(other, item, take, "auto", date);
++        nettings.push({ debit: other, credit: item, amount: take, date, seq: nettings.length, forward: other.closures.at(-1), reverse: item.closures.at(-1) });
++      }
+       if (mode === "net" && item.due && item.sign < 0) against.sort((a, b) => (isPurchaseReturn(a) === isPurchaseReturn(b) ? s2(a, b) : isPurchaseReturn(a) ? -1 : 1));
+       else against.sort(s2);
+       for (const other of against) {
+--- kopya/server/lib/audit-catalog.mjs	2026-12-31 02:25:00.506839152 +0000
++++ kopya2/server/lib/audit-catalog.mjs	2026-12-31 02:32:32.081786853 +0000
+@@ -301,6 +301,7 @@
+   "stock.out": "Stok çıkışı yaptı",
+   "stock.return": "Stoktan satışın iadesini aldı",
+   "stock.preturn": "Stoktan alışın iadesini yaptı",
++  "account.discount.spread": "İndirim taksitlere dağıtıldı",
+   "account.discount.cuts": "İndirim taksit kartından düşüldü",
+   "stock.return.cuts": "Stok iadesi taksit kartından düşüldü",
+   "stock.move.updated": "Stok hareketini düzeltti",

@@ -1,0 +1,11 @@
+FT son 1 taksit silindi, toplam 4.000 alındı: Tahsil 4000 KALAN 8000 cari 8000
+YB son 1 taksit silindi, toplam 4.000 alındı: Tahsil 4000 KALAN 8000 cari 8000
+FT son 2 taksit silindi, toplam 4.000 alındı: Tahsil 4000 KALAN 8000 cari 8000
+YB son 2 taksit silindi, toplam 4.000 alındı: Tahsil 4000 KALAN 8000 cari 8000
+FT son 3 taksit silindi, toplam 4.000 alındı: Tahsil 4000 KALAN 8000 cari 8000
+YB son 3 taksit silindi, toplam 4.000 alındı: Tahsil 4000 KALAN 8000 cari 8000
+FT son 4 taksit silindi, toplam 4.000 alındı: Tahsil 4000 KALAN 8000 cari 8000
+YB son 4 taksit silindi, toplam 4.000 alındı: Tahsil 4000 KALAN 8000 cari 8000
+FT son 5 taksit silindi, toplam 4.000 alındı: Tahsil 6000 KALAN 6000 cari 8000  <<FARK
+YB son 5 taksit silindi, toplam 4.000 alındı: Tahsil 4000 KALAN 8000 cari 8000
+Mutabakat true

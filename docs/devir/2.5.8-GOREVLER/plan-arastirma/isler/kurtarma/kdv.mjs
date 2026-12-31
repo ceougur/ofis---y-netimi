@@ -1,0 +1,3 @@
+import { ac, S, W } from "./ortak.mjs";
+const P = await ac(); const C = await P.cari("Ali"); await P.fatura(C, "2026-10-01", [S("Hizmet", 1, 1000, { vatRate: 20 })]); const m = await P.api.post(`${W}tax/vat-offset`, { month: "2026-10" }); console.log("mahsup", m.status, m.error ?? "");
+const r = await P.api.post(`${W}invoices`, { kind: "sale", accountId: C, issueDate: "2026-10-05", lines: [S("Hizmet", 1, 500, { vatRate: 20 })], payment: { cash: [], cheques: [], endorse: [], rest: "open" }, force: true }); console.log("mahsuplu aya yeni fatura", r.status, r.error ?? ""); const o = await P.oku(); console.log(o["defter 391"], o["defter 360"], o.mutabakat); process.exit(0);

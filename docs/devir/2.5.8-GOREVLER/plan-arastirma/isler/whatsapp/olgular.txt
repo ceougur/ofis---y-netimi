@@ -1,0 +1,6 @@
+(node:2162) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(1) bugünkü kapıcı, yeni yol: 200 <!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DestekOfis Mobil</title><body style="font-family:system-ui,sans-serif;pad
+002 bağlantısı: 200 işçideki şirket: 2
+(2) program yeniden açıldı; işçideki şirket: 1 · ortak kayıtta bağlı şirket: 2
+    002 ekrandan açılınca: 2

@@ -1,0 +1,22 @@
+(node:14337) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+## POS peşin (bankaya geçmemiş)
+   [["Ana",500000]]["active:500000","active:90000"]["active"]
+   1. geri yükle: 200 Satış Faturası FIS2026000000001 geri geldi (bütün etkileriyle).
+   AYNI
+   2. geri yükle: 200 Satış Faturası FIS2026000000001 geri geldi (bütün etkileriyle).
+   AYNI
+## POS peşin (bankaya geçmiş)
+   [["Ana",587750]]["active:500000","active:90000","active:87750"]["active"]
+   1. geri yükle: 200 Satış Faturası FIS2026000000001 geri geldi (bütün etkileriyle).
+   FARKLI (4):
+      defter 102: 587750/0 ⇒ 675500/87750
+      defter 108: 90000/90000 ⇒ 180000/180000
+      defter 653: 2250/0 ⇒ 4500/2250
+      banka: [["Ana",587750]]["active:500000","active:90000","active:87750"]["active"] ⇒ [["Ana",587750]]["active:500000","active:90000","reversed:87750","active:87750","active:87750"]["active"]
+   2. geri yükle: 200 Satış Faturası FIS2026000000001 geri geldi (bütün etkileriyle).
+   FARKLI (4):
+      defter 102: 587750/0 ⇒ 763250/175500
+      defter 108: 90000/90000 ⇒ 270000/270000
+      defter 653: 2250/0 ⇒ 6750/4500
+      banka: [["Ana",587750]]["active:500000","active:90000","active:87750"]["active"] ⇒ [["Ana",587750]]["active:500000","active:90000","reversed:87750","active:87750","reversed:87750","active:87750","active:87750"]["active"]

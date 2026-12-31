@@ -1,0 +1,136 @@
+--- /home/user/ofis---y-netimi/server/routes/plans.mjs	2026-12-28 18:25:32.244306095 +0000
++++ kopya/server/routes/plans.mjs	2026-12-31 02:25:00.505053118 +0000
+@@ -1388,6 +1388,7 @@
+         assertCoverable(accountId, roundMoney(input.total - paid), user, previous.id);
+       }
+       // 2.5.1 M2 tur 4 — S-DKM2T3-1 = A (aynı sınıf: kartın tutarının düşürülmesi / başka cariye taşınması Borç Yaz'ın tutar düşürmesiyle aynı sayıları verir): eski cari eksiye düşerse ret.
++      const shownBefore = body.spread ? withQueue(previous, detail(previous.id, user), previous.accountId ? queueBuild(previous.accountId) : null) : null;
+       const writeOffGuard = moneyChange && previous.accountId ? writeOffBalanceGuard(store, previous.accountId, { action: "plan-edit" }) : null;
+       store.run(
+         `UPDATE plans SET ${FREEZE_CLOSE}, account_id = ?, ref_no = ?, registered_on = ?, case_key = ?, case_source = ?, case_title = ?, group_id = ?, subgroup_id = ?, name = ?, note = ?, phone = ?, total = ?, status = ?, updated_by = ?, updated_at = ? WHERE id = ?`,
+@@ -1403,6 +1404,30 @@
+         const eventIds = store.all("SELECT DISTINCT event_id AS id FROM plan_entries WHERE plan_id = ? AND event_id <> ''", previous.id).map(row => row.id);
+         if (eventIds.length) bank.post({ user, module: "plans", op: "assign", prev: { accountId: previous.accountId }, write: ctx => ctx.affected(eventIds) });
+       }
++      // S-258-5 = A (deneme): düşen tutarın taksitlere dağılımı ve Mevcut Borç kartında cariye indirim.
++      const lowered = roundMoney((Number(previous.total) || 0) - input.total);
++      if (lowered > 0.005 && ["equal", "last"].includes(body.spread)) {
++        const open = shownBefore.items.filter(item => Number(item.remaining) > 0.005).map(item => ({ item, left: Math.round(item.remaining * 100), take: 0 }));
++        let rest = Math.round(lowered * 100);
++        if (rest > open.reduce((sum, row) => sum + row.left, 0)) throw new HttpError(400, "İndirim kartın kalanından büyük olamaz.", { code: "discount-over" });
++        if (body.spread === "equal") while (rest > 0) {
++          const live = open.filter(row => row.left > row.take);
++          const share = Math.floor(rest / live.length);
++          if (!share) { const row = live.at(-1); row.take += rest; rest = 0; break; }
++          for (const row of live) { const take = Math.min(share, row.left - row.take); row.take += take; rest -= take; }
++        }
++        else for (const row of [...open].reverse()) { const take = Math.min(rest, row.left); row.take = take; rest -= take; }
++        const log = [];
++        for (const { item, take } of open) {
++          if (!take) continue;
++          const own = store.get("SELECT seq, due_date AS dueDate, amount, note FROM plan_items WHERE id = ?", item.id);
++          const amount = roundMoney(own.amount - take / 100);
++          log.push({ id: item.id, seq: own.seq, dueDate: own.dueDate, note: own.note || "", take: take / 100 });
++          if (amount <= 0.005 && !store.get("SELECT 1 AS f FROM plan_entries WHERE item_id = ?", item.id)) store.run("DELETE FROM plan_items WHERE id = ?", item.id);
++          else store.run("UPDATE plan_items SET amount = ?, updated_at = ? WHERE id = ?", amount, now(), item.id);
++        }
++        if (previous.coversBalance && !previous.invoiceId && body.discount === true) accounts().discountEntry(user, accountId, { amount: lowered, note: `Taksit indirimi: ${previous.name}`, cuts: { [previous.id]: lowered }, items: { [previous.id]: log } });
++      }
+       writeOffGuard?.check();
+       audit(user, "plan.updated", previous.id, { previous: { name: previous.name, total: previous.total, status: previous.status, accountId: previous.accountId }, ...input, accountId, status });
+       return detail(previous.id, user);
+--- /home/user/ofis---y-netimi/server/routes/accounts.mjs	2026-12-28 18:25:32.231411309 +0000
++++ kopya/server/routes/accounts.mjs	2026-12-31 02:25:00.506381328 +0000
+@@ -1816,6 +1816,8 @@
+         const covers = previous.kind === "debt" ? plans()?.debtCovers?.(account.id, previous.id, user) : null;
+         store.run("DELETE FROM account_entries WHERE id = ?", previous.id);
+         writeOffGuard?.check();
++        const disc = JSON.parse(store.get("SELECT payload_json AS j FROM audit_events WHERE type = 'account.discount.cuts' AND entity_id = ? ORDER BY rowid DESC LIMIT 1", previous.id)?.j || "{}");
++        for (const [planId, cut] of Object.entries(disc.cuts || {})) plans().growForInvoice(user, planId, cut, roundMoney((Number(store.get("SELECT total FROM plans WHERE id = ?", planId)?.total) || 0) + cut), "İndirim geri alındı", { items: disc.items?.[planId] || null });
+         const shrunk = covers ? plans().shrinkForDebt(user, account.id, covers, previous.amount, "Borç Yaz silindi", { removed: true }) : null;
+         cards = shrunk?.ids || [];
+         trash?.add({ kind: "account-entry", ref: previous.id, title: account.name, detail: previous.note || (Number(previous.expenseOpen) >= 0 ? "Gider Ödemesi" : KIND_TEXT[previous.kind]), payload: { ...previous, ...review, ...(pair ? { expense: pair } : {}), ...(cards.length ? { cards: shrunk.cuts } : {}), accountId: account.id, accountName: account.name }, user });
+@@ -2935,5 +2937,12 @@
+     return `Cari hareketi geri eklendi; bakiye ve Kasa yeniden hesaplandı.${kept.dropped ? ` ${bank.droppedText(kept.dropped)}` : ""}`;
+   }
+ 
+-  return { exists, accountRow, createFromPlan, matchPerson, planDuplicate, personIndex, personIndexFor, matchName, stockEntry, invoiceEntry, posEntry, doubtfulEntry, taxIdentity, fingerprint, deletedList, restoreDeleted, restoreEntry, detail, waFacts, list, groupSummary, allLedgers, assertUnlocked, invoiceLink, dueItems, openDueItems, dueFingerprint };
++  // S-258-5 = A (deneme): kartta yapılan indirimin cari satırı (Alacak Yaz, Neden: İndirim / İskonto). Çağıran işlemin içinde.
++  const discountEntry = (user, accountId, { amount, note, cuts, items }) => {
++    const entry = addEntry(user, accountId, { kind: "credit", amount, date: today(), note, glReason: "discount" });
++    audit(user, "account.entry.credit", entry.id, { accountId, kind: "credit", amount, date: today(), note, reason: "discount" });
++    audit(user, "account.discount.cuts", entry.id, { accountId, cuts, items });
++    return entry.id;
++  };
++  return { discountEntry, exists, accountRow, createFromPlan, matchPerson, planDuplicate, personIndex, personIndexFor, matchName, stockEntry, invoiceEntry, posEntry, doubtfulEntry, taxIdentity, fingerprint, deletedList, restoreDeleted, restoreEntry, detail, waFacts, list, groupSummary, allLedgers, assertUnlocked, invoiceLink, dueItems, openDueItems, dueFingerprint };
+ }
+--- /home/user/ofis---y-netimi/server/lib/obligation-input.mjs	2026-12-28 18:25:32.226831540 +0000
++++ kopya/server/lib/obligation-input.mjs	2026-12-31 02:24:34.452506290 +0000
+@@ -374,8 +374,11 @@
+   function withStockCuts(input) {
+     if (!input.lines?.some(line => line.origin === "plan" && line.covers)) return input;
+     const moves = input.lines.filter(line => line.origin === "stock" && line.stockReason === "return" && line.sourceId).map(line => String(line.sourceId));
+-    if (!moves.length) return input;
++    // S-258-5 = A: Mevcut Borç kartında yapılan indirimin (Alacak Yaz) karttan düştüğü tutar — aynı kural.
++    const credits = input.lines.filter(line => line.origin === "account" && line.kind === "credit").map(line => String(line.id));
++    if (!moves.length && !credits.length) return input;
+     const cuts = new Map();
++    if (credits.length) for (const row of store.all("SELECT a.entity_id AS id, a.payload_json AS payload FROM json_each(?) j CROSS JOIN audit_events a ON a.entity_id = j.value WHERE a.type = 'account.discount.cuts' ORDER BY a.rowid", JSON.stringify(credits))) cuts.set(row.id, parseJson(row.payload, {})?.cuts || {});
+     for (const row of store.all("SELECT a.entity_id AS id, a.payload_json AS payload FROM json_each(?) j CROSS JOIN audit_events a ON a.entity_id = j.value WHERE a.type = 'stock.return.cuts' ORDER BY a.rowid", JSON.stringify(moves))) cuts.set(row.id, parseJson(row.payload, {})?.cuts || {});
+     return cuts.size ? { ...input, stockCuts: cuts } : input;
+   }
+--- /home/user/ofis---y-netimi/server/lib/obligation-queue.mjs	2026-12-28 18:25:32.226831540 +0000
++++ kopya/server/lib/obligation-queue.mjs	2026-12-31 02:24:34.454395757 +0000
+@@ -1775,18 +1775,21 @@
+   };
+   // 2.5.7 (S-256-10 = A, S151 = B): stoktan iade kartı küçülttüyse (stockCuts) o pay kartın bıraktığı borcu kapatır, kartın kalan taksitini ödemez. Borcun vadesi taksitten sonraysa vade sırası taksiti
+   // kapatıyor, kart "Tamamlandı" görünürken borç kendi vadesiyle açık kalıyordu. Borç taksitten önce sıradaysa (vadesiz) sıra zaten borçtadır.
++  const cutIdOf = line => (line?.origin === "stock" ? line.sourceId : line?.origin === "account" && line.kind === "credit" ? line.id : "");
+   const stockCutLeft = new Map(); // `iade|kart` → kalan pay (kuruş)
+   const toShrunkDebt = (item, planId) => {
+-    const cut = item.line?.origin === "stock" ? input.stockCuts?.get(item.line.sourceId)?.[planId] : 0;
++    const cut = input.stockCuts?.get(cutIdOf(item.line))?.[planId];
+     if (!(cut > 0)) return;
+-    const key = `${item.line.sourceId}|${planId}`;
++    const key = `${cutIdOf(item.line)}|${planId}`;
+     let left = stockCutLeft.get(key) ?? cents(cut);
+     const card = cards.get(planId);
+     const own = [...new Set([...(card?.consumedFrom || []).map(row => row.target), ...[...(card?.measure?.set || []), ...(card?.openedOver || [])].sort(s2)])];
+     for (const debt of own) {
+       const take = Math.min(item.left, left, debt.left);
+       if (!(take > 0) || (mode === "side" && debt.linkedOnly)) continue;
+-      close(debt, item, take, item.lockFreed ? "locked" : "auto", item.born > debt.born ? item.born : debt.born);
++      const date = item.born > debt.born ? item.born : debt.born;
++      close(debt, item, take, item.lockFreed ? "locked" : "auto", date);
++      if (mode === "net" && item.due && debt.due) nettings.push({ debit: debt, credit: item, amount: take, date, seq: nettings.length, forward: debt.closures.at(-1), reverse: item.closures.at(-1) });
+       left -= take;
+     }
+     stockCutLeft.set(key, left);
+@@ -1801,7 +1804,7 @@
+         // Açık iade kalemini (implicitRefunds) yalnız bağsız para kapatır.
+         if ((item.kind === "pseudo" && !(other.kind === "payment" && (other.line?.origin === "account" || other.line?.origin === "cheque"))) || (other.kind === "pseudo" && !(item.kind === "payment" && (item.line?.origin === "account" || item.line?.origin === "cheque")))) continue;
+         // Sıradaki taksit başka kartın olsa da: iade kendi küçülttüğü kartın borcunu kapatır, aynı pay öbür kartta ikinci kez düşmez.
+-        if (other.kind === "installment" && item.line?.origin === "stock") for (const planId of Object.keys(input.stockCuts?.get(item.line.sourceId) || {})) toShrunkDebt(item, planId);
++        if (other.kind === "installment" && cutIdOf(item.line)) for (const planId of Object.keys(input.stockCuts?.get(cutIdOf(item.line)) || {})) toShrunkDebt(item, planId);
+         const take = Math.min(item.left, other.left);
+         if (!(take > 0)) continue;
+         // Kapanan: fatura durumunda yükümlülük, net görünümde borç (+) kalemi; kapatan öbürü.
+@@ -2238,7 +2241,7 @@
+         early -= left;
+       }
+       // Kartı küçültmüş iadenin o payı kartın tutarında zaten yoktur.
+-      const id = c.payer.line?.sourceId;
++      const id = c.payer.line?.origin === "account" ? c.payer.line.id : c.payer.line?.sourceId;
+       const took = Math.min(left, shrunk.get(id) || 0);
+       if (took > 0) shrunk.set(id, shrunk.get(id) - took);
+       if (left > took) free.push({ c, later: after, type: c.payer.kind === "note" && c.payer.line?.origin === "invoice" ? "iade" : closureTypeOf(c.payer), left: left - took });
+--- /home/user/ofis---y-netimi/server/lib/audit-catalog.mjs	2026-12-28 18:25:32.208763796 +0000
++++ kopya/server/lib/audit-catalog.mjs	2026-12-31 02:25:00.506839152 +0000
+@@ -301,6 +301,7 @@
+   "stock.out": "Stok çıkışı yaptı",
+   "stock.return": "Stoktan satışın iadesini aldı",
+   "stock.preturn": "Stoktan alışın iadesini yaptı",
++  "account.discount.cuts": "İndirim taksit kartından düşüldü",
+   "stock.return.cuts": "Stok iadesi taksit kartından düşüldü",
+   "stock.move.updated": "Stok hareketini düzeltti",
+   "stock.move.deleted": "Stok hareketini sildi",

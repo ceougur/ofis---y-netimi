@@ -1,0 +1,3 @@
+(Use `node --trace-warnings ...` to show where the warning was created)
+ikiz:          8 → 9 → B silinince 8 · satış maliyeti 8
+silinip dönen: 8 → 5 → 200 → 8 → 9 → B silinince 8 · satış maliyeti 8

@@ -1,0 +1,85 @@
+(node:28406) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+## cari (hareketsiz)
+   silme sırasında değişen: 0 sayı · Silinenler: "Boş Cari" — Cari listesine geri döner; varsa hareketleri de geri gelir ve Kasa yeniden hesaplanır.
+   Geri Yükle: 200 “Boş Cari” carisi geri geldi.
+   AYNI
+## tahsilat (nakit, bağsız)
+   silme sırasında değişen: 6 sayı · Silinenler: "Ali" — Aynı tutar ve tarihle geri eklenir; Kasa yeniden hesaplanır.
+   Geri Yükle: 200 Cari hareketi geri eklendi; bakiye ve Kasa yeniden hesaplandı.
+   AYNI
+## tahsilat (Kapatılacak Fatura bağlı)
+   silme sırasında değişen: 8 sayı · Silinenler: "Ali" — Aynı tutar ve tarihle geri eklenir; Kasa yeniden hesaplanır.
+   Geri Yükle: 200 Cari hareketi geri eklendi; bakiye ve Kasa yeniden hesaplandı.
+   AYNI
+## ödeme
+   silme sırasında değişen: 5 sayı · Silinenler: "Tedarikçi" — Aynı tutar ve tarihle geri eklenir; Kasa yeniden hesaplanır.
+   Geri Yükle: 200 Cari hareketi geri eklendi; bakiye ve Kasa yeniden hesaplandı.
+   AYNI
+## Borç Yaz (içinde kart)
+   silme sırasında değişen: 6 sayı · Silinenler: "Ali" — Aynı tutar ve tarihle geri eklenir; Kasa yeniden hesaplanır.
+   Geri Yükle: 200 Cari hareketi geri eklendi; bakiye ve Kasa yeniden hesaplandı.
+   AYNI
+## Alacak Yaz
+   silme sırasında değişen: 5 sayı · Silinenler: "Ali" — Aynı tutar ve tarihle geri eklenir; Kasa yeniden hesaplanır.
+   Geri Yükle: 200 Cari hareketi geri eklendi; bakiye ve Kasa yeniden hesaplandı.
+   AYNI
+## Yeni Borç kartı (tahsilatlı)
+   silme sırasında değişen: 8 sayı · Silinenler: "Kart" — Taksitleri ve hareketleriyle Taksitler listesine geri döner; Kasa yeniden hesaplanır.
+   Geri Yükle: 200 “Kart” taksit kartı geri geldi.
+   AYNI
+## Mevcut Borç kartı (tahsilatsız)
+   silme sırasında değişen: 4 sayı · Silinenler: "Kart" — Taksitleri ve hareketleriyle Taksitler listesine geri döner; Kasa yeniden hesaplanır.
+   Geri Yükle: 200 “Kart” taksit kartı geri geldi.
+   AYNI
+## Mevcut Borç kartı (cariden 300 alınmış; A35)
+   silme sırasında değişen: 4 sayı · Silinenler: "Kart" — Taksitleri ve hareketleriyle Taksitler listesine geri döner; Kasa yeniden hesaplanır.
+   Geri Yükle: 409 Bu kart carinin o günkü borcunu taksitlendiriyordu; borç bu arada azaldı (taksitlendirilebilecek borç 600,00 TL, kartın kalanı 900,00 TL). Kart geri yüklenmez; kalan borç için cari kartında + Taksit Planı → Carinin Mevcut Borcu ile yeni kart açın.
+   FARKLI (4):
+      Ali gecikmiş: 30000 ⇒ 60000
+      Ali ekstre: 2026-10-01 Satış Faturası FIS2026000000001 90000/0 ; 2026-10-02 Kart · 3 taksit · 900,00 TL borç taksitlendirildi 0/0 ; 2026-10-20 in 300 0/30000 ⇒ 2026-10-01 Satış Faturası FIS2026000000001 90000/0 ; 2026-10-20 in 300 0/30000
+      Ali kart1: 90000/30000/60000 active [2026-10-15:30000→0 2026-11-15:30000→30000 2026-12-15:30000→30000] ⇒ —
+      fatura FIS2026000000001: issued installment kalan 0 ⇒ issued overdue kalan 60000
+## taksit tahsilatı
+   silme sırasında değişen: 7 sayı · Silinenler: "Kart" — Aynı tutar ve tarihle geri eklenir; Kasa yeniden hesaplanır.
+   Geri Yükle: 200 Taksit hareketi geri eklendi; kart ve Kasa yeniden hesaplandı.
+   AYNI
+## tek taksit
+   silme sırasında değişen: 3 sayı · Silinenler: SATIR YOK
+   Geri Yükle: YOK Silinenler'de satır yok
+   FARKLI (3):
+      Ali gecikmiş: 60000 ⇒ 90000
+      Ali ekstre: 2026-10-01 Kart · 3 taksit 90000/0 ⇒ 2026-10-01 Kart · 2 taksit 90000/0
+      Ali kart1: 90000/0/90000 active [2026-10-15:30000→30000 2026-11-15:30000→30000 2026-12-15:30000→30000] ⇒ 90000/0/90000 active [2026-10-15:30000→30000 2026-11-15:30000→30000]
+## taksit grubu
+   silme sırasında değişen: 0 sayı · Silinenler: SATIR YOK
+   Geri Yükle: YOK Silinenler'de satır yok
+   AYNI
+## Kasa hareketi
+   silme sırasında değişen: 3 sayı · Silinenler: "kasa 500" — Aynı tutar ve tarihle geri eklenir; Kasa yeniden hesaplanır.
+   Geri Yükle: 200 Kasa hareketi geri eklendi.
+   AYNI
+## çek (bağsız)
+   silme sırasında değişen: 6 sayı · Silinenler: "Alınan çek No C1 · Ali" — Portföye geri döner; cari/taksit hareketi yeniden yazılır.
+   Geri Yükle: 200 Çek No C1 geri geldi.
+   AYNI
+## stok ürünü (hareketli)
+   silme sırasında değişen: 3 sayı · Silinenler: "Vida" — Hareketleriyle Stok listesine geri döner.
+   Geri Yükle: 200 “Vida” ürünü geri geldi.
+   AYNI
+## stok girişi
+   silme sırasında değişen: 3 sayı · Silinenler: "Vida" — Aynı miktar ve tarihle geri eklenir; mevcut stok yeniden hesaplanır.
+   Geri Yükle: 200 Stok hareketi geri eklendi.
+   AYNI
+## stok satışı (cariye)
+   silme sırasında değişen: 7 sayı · Silinenler: "Vida" — Aynı miktar ve tarihle geri eklenir; mevcut stok yeniden hesaplanır.
+   Geri Yükle: 200 Stok hareketi geri eklendi.
+   AYNI
+## şüpheli alacak
+   silme sırasında değişen: 4 sayı · Silinenler: "Ali" — Aynı tutar ve tarihle geri eklenir; Kasa yeniden hesaplanır.
+   Geri Yükle: 200 “Ali” şüpheli alacak kaydı (500,00 TL) geri geldi.
+   AYNI
+## taslak fatura
+   silme sırasında değişen: 1 sayı · Silinenler: "Satış Faturası Taslak" — Taslak olarak Fatura listesine geri döner.
+   Geri Yükle: 200 Satış Faturası  geri geldi (taslak).
+   AYNI

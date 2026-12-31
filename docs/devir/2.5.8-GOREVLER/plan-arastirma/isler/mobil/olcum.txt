@@ -1,0 +1,15 @@
+(node:770) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+N=60 (veri 0 sn) CANLI ilk 50: 50/60 3 ms 36 KB | son 50: 3 ms | arama: 50/60 3 ms
+   ÖZET ok=true 124 ms zarf 15 KB ham 173 KB | liste 60/60 hasMore false | ayrıntı 50 kırpıldı false
+   DENEME ince satırla 60 cari: ham 138 KB gzip 10 KB (zarf ~13 KB) | tam satırla: ham 173 KB gzip 11 KB (kırpma eşiği 3072 KB ham) | satır 733 -> 141 bayt | bütün liste 3 ms
+N=500 (veri 0 sn) CANLI ilk 50: 50/500 10 ms 36 KB | son 50: 8 ms | arama: 50/500 10 ms
+   ÖZET ok=true 137 ms zarf 42 KB ham 488 KB | liste 500/500 hasMore false | ayrıntı 50 kırpıldı false
+   DENEME ince satırla 500 cari: ham 199 KB gzip 26 KB (zarf ~34 KB) | tam satırla: ham 488 KB gzip 31 KB (kırpma eşiği 3072 KB ham) | satır 734 -> 142 bayt | bütün liste 12 ms
+N=2000 (veri 0 sn) CANLI ilk 50: 50/2000 28 ms 36 KB | son 50: 26 ms | arama: 50/1001 35 ms
+   ÖZET ok=true 198 ms zarf 42 KB ham 488 KB | liste 500/2000 hasMore true | ayrıntı 50 kırpıldı false
+   DENEME ince satırla 2000 cari: ham 408 KB gzip 77 KB (zarf ~103 KB) | tam satırla: ham 1565 KB gzip 97 KB (kırpma eşiği 3072 KB ham) | satır 735 -> 142 bayt | bütün liste 44 ms
+N=10000 (veri 2 sn) CANLI ilk 50: 50/10000 226 ms 36 KB | son 50: 193 ms | arama: 50/1009 264 ms
+   ÖZET ok=true 716 ms zarf 42 KB ham 488 KB | liste 500/10000 hasMore true | ayrıntı 50 kırpıldı false
+   DENEME ince satırla 10000 cari: ham 1525 KB gzip 350 KB (zarf ~468 KB) | tam satırla: ham 7311 KB gzip 448 KB (kırpma eşiği 3072 KB ham) | satır 735 -> 143 bayt | bütün liste 558 ms
+cik 0

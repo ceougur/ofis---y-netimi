@@ -1,0 +1,41 @@
+(node:3180) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+## ÖRNEK S-257-3 (12.000: 2.000 peşin + 5 taksit, 10 adet mal; iki gün sonra başka satış)
+   ÖNCE   Ali bakiye=1000000 | Ali gecikmiş=200000 | Ali kart1=1000000/0/1000000 active [2026-11-01:200000→200000 2026-12-01:200000→200000 2027-01-01:200000→200000 2027-02-01:200000→200000 2027-03-01:200000→200000] | Veli bakiye=50000 | Veli gecikmiş=50000 | kasa cash=200000 | stok Masa=20 | defter 100=200000/0 | defter 120=1250000/200000 | defter 600=0/1250000 | fatura FIS2026000000002=issued overdue kalan 50000 | fatura FIS2026000000001=issued overdue kalan 1000000 | mutabakat=temiz
+   sil: cancelled 
+   SİLİK  Ali bakiye=0 | Ali gecikmiş=0 | Veli bakiye=50000 | Veli gecikmiş=50000 | stok Masa=30 | defter 120=50000/0 | defter 600=0/50000 | fatura FIS2026000000002=issued overdue kalan 50000 | mutabakat=temiz
+   geri yükle: 200 Satış Faturası FIS2026000000001 geri geldi (bütün etkileriyle).
+   AYNI
+   elle yeniden, 01.10 tarihiyle: 400 [chronology] FIS serisinde son belge FIS2026000000002 03.10.2026 tarihli; yeni belge daha eski tarihli kaydedilemez (numara ve tarih sırası uyuşmalı). Belge tarihini 03.10.2026 ya da sonrası yapın.
+## Mevcut Borç kartının içindeki fatura
+   geri yükle: 200 Satış Faturası FIS2026000000001 geri geldi (bütün etkileriyle).
+   AYNI
+## birlikte silinen 4 fatura (aynı müşteri, içinde kart), ters sırayla geri
+   Satış Faturası FIS2026000000001: 200 Satış Faturası FIS2026000000001 geri geldi (bütün etkileriyle).
+   Satış Faturası FIS2026000000002: 200 Satış Faturası FIS2026000000002 geri geldi (bütün etkileriyle).
+   Satış Faturası FIS2026000000003: 200 Satış Faturası FIS2026000000003 geri geldi (bütün etkileriyle).
+   Satış Faturası FIS2026000000004: 200 Satış Faturası FIS2026000000004 geri geldi (bütün etkileriyle).
+   AYNI
+## bağlı tahsilat bu arada silinmiş
+   geri yükle: 409 DENEME: account_entries aentry-b0eb4109-63f7-4199-a0f9-254f5726ee07 bu arada değişti (invoice_id)
+## arada yeni borç ve tahsilat
+   ikiz: 600 / gecikmiş 600
+   geri yükle: 200 Satış Faturası FIS2026000000002 geri geldi (bütün etkileriyle).
+   silinip dönen: 600 / gecikmiş 600
+## KDV mahsubu bu arada yapılmış
+   mahsup: 200 
+   geri yükle: 200 Satış Faturası FIS2026000000002 geri geldi (bütün etkileriyle).
+   defter 360,0/20000 | defter 391,20000/30000 | mutabakat,temiz
+## stok bu arada satılmış
+   geri yükle: 200 Satış Faturası FIS2026000000001 geri geldi (bütün etkileriyle).
+   stok -5
+## alış peşin ödemesi Kasa'yı eksiye düşürür
+   geri yükle: 200 Alış Faturası A1 geri geldi (bütün etkileriyle).
+   Kasa -70000
+## AL-1 yeniden girilmiş
+   geri yükle: 500 Sunucu işlemi tamamlayamadı.
+   Ted bakiye -90000
+## ürünü silinmiş
+   geri yükle: 200 Satış Faturası FIS2026000000001 geri geldi (bütün etkileriyle).
+   temiz
+cikis 0

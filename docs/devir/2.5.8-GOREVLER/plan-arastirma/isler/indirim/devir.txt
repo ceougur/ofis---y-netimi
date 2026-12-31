@@ -1,0 +1,23 @@
+devirli MB devirden sonra: toplam 12000 KALAN 10000 cari 10000 geciken 0 | 0·2000·2000·2000·2000·2000
+devirli MBgeç devirden sonra: toplam 12000 KALAN 10000 cari 10000 geciken 0 | 0·2000·2000·2000·2000·2000
+devirli YB devirden sonra: toplam 12000 KALAN 10000 cari 10000 geciken 0 | 0·2000·2000·2000·2000·2000
+ikiz MB devirden sonra: toplam 12000 KALAN 10000 cari 10000 geciken 0 | 0·2000·2000·2000·2000·2000
+ikiz MBgeç devirden sonra: toplam 12000 KALAN 10000 cari 10000 geciken 0 | 0·2000·2000·2000·2000·2000
+ikiz YB devirden sonra: toplam 12000 KALAN 10000 cari 10000 geciken 0 | 0·2000·2000·2000·2000·2000
+devirli MB Toplam 10.800: 409 Bu taksit kartının tutarı ve Kayıt Tarihi devir açılış satırıdır; değiştirilemez. Devir açılış satırları yıl sonu devrinin arşivdeki kayıtlardan hesapladığı bakiyelerdir; elle değiştirilirse yeni yılın açılışı arşivle tutmaz. Yapılacaklar: (1) Açılış tutarı yanlışsa eski yılın kaydını düzeltmek için yönetici Yıl Sonu Devri'nden Devri Yenile'yi kullanmalı. (2) Yeni yılda bir fark kapatılacaksa ayrı bir düzeltme hareketi girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.
+   Alacak Yaz 1.200: 200 toplam 12000 KALAN 8800 cari 8800 geciken 0 | 0·800·2000·2000·2000·2000
+devirli MBgeç Toplam 10.800: 409 Bu taksit kartının tutarı ve Kayıt Tarihi devir açılış satırıdır; değiştirilemez. Devir açılış satırları yıl sonu devrinin arşivdeki kayıtlardan hesapladığı bakiyelerdir; elle değiştirilirse yeni yılın açılışı arşivle tutmaz. Yapılacaklar: (1) Açılış tutarı yanlışsa eski yılın kaydını düzeltmek için yönetici Yıl Sonu Devri'nden Devri Yenile'yi kullanmalı. (2) Yeni yılda bir fark kapatılacaksa ayrı bir düzeltme hareketi girin. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.
+   Alacak Yaz 1.200: 200 toplam 12000 KALAN 8800 cari 8800 geciken 0 | 0·800·2000·2000·2000·2000
+devirli YB Toplam 10.800: 409 Bu kartın Kayıt Tarihi 05.11.2026 tarihli; bu şirketin 2026 yılı 31.12.2026 tarihinde yıl sonu devriyle arşive ayrıldı. 31.12.2026 ve öncesinin kayıtları arşivdedir ve değiştirilemez; yeni yılın açılış bakiyeleri bu kayıtlardan hesaplandı (dönem kilidi açılsa da bu kural sürer). Yapılacaklar: (1) Yeni bir kayıt giriyorsanız tarihini 01.01.2027 ya da sonraki bir gün seçin. (2) 2026 yılına ait geç gelen bir belge girilecekse yönetici Yıl Sonu Devri'nden Devri Yenile ile devri yeniden yapmalı. (3) Devrin kendisinde yapısal bir hata varsa yönetici Yıl Sonu Devri'nden Devri Geri Al'ı kullanmalı. Gidilecek yer: Yönetim › Yıl Sonu Devri. Verileriniz değişmedi.
+   Alacak Yaz 1.200: 200 toplam 12000 KALAN 8800 cari 8800 geciken 0 | 0·800·2000·2000·2000·2000
+ikiz MB Toplam 10.800: 200 toplam 10800 KALAN 8800 cari 10000 geciken 1200 | 0·2000·2000·2000·2000·800
+ikiz MBgeç Toplam 10.800: 200 toplam 10800 KALAN 8800 cari 10000 geciken 0 | 0·2000·2000·2000·2000·800
+ikiz YB Toplam 10.800: 200 toplam 10800 KALAN 8800 cari 8800 geciken 0 | 0·2000·2000·2000·2000·800
+devirli MB 25.01 +1.000 (200): toplam 12000 KALAN 7800 cari 7800 geciken 0 | 0·0·1800·2000·2000·2000
+devirli MBgeç 25.01 +1.000 (200): toplam 12000 KALAN 7800 cari 7800 geciken 0 | 0·0·1800·2000·2000·2000
+devirli YB 25.01 +1.000 (200): toplam 12000 KALAN 7800 cari 7800 geciken 0 | 0·0·1800·2000·2000·2000
+devirli Mutabakat true
+ikiz MB 25.01 +1.000 (200): toplam 10800 KALAN 7800 cari 9000 geciken 2200 | 0·1000·2000·2000·2000·800
+ikiz MBgeç 25.01 +1.000 (200): toplam 10800 KALAN 7800 cari 9000 geciken 1000 | 0·1000·2000·2000·2000·800
+ikiz YB 25.01 +1.000 (200): toplam 10800 KALAN 7800 cari 7800 geciken 1000 | 0·1000·2000·2000·2000·800
+ikiz Mutabakat true

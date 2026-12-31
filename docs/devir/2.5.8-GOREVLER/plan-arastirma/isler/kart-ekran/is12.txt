@@ -1,0 +1,24 @@
+# kart ödenmemiş (kesinti 900)
+  önce          : admin AÇIK · ₺900,00 Toplam Tutar | ₺0,00 Tahsil Edilen · %0 | ₺900,00 Kalan | ₺0,00 Geciken · 0 taksit || ayşe AÇIK · ₺900,00 Toplam Tutar | ₺0,00 Tahsil Edilen · %0 | ₺900,00 Kalan | ₺0,00 Geciken · 0 taksit
+  borç silindi  : veri closed · admin KAPALI · ₺0,00 Toplam Tutar | ₺0,00 Tahsil Edilen · %0 | ₺0,00 Kalan | ₺0,00 Geciken · 0 taksit || ayşe KAPALI · ₺0,00 Toplam Tutar | ₺0,00 Tahsil Edilen · %0 | ₺0,00 Kalan | ₺0,00 Geciken · 0 taksit
+     olaylar admin: overview:plans+accounts+cash
+     olaylar ayşe : plans:kart, accounts:cari, cash, overview:plans+accounts+cash
+  geri yüklendi : 200 veri active · admin AÇIK · ₺900,00 Toplam Tutar | ₺0,00 Tahsil Edilen · %0 | ₺900,00 Kalan | ₺0,00 Geciken · 0 taksit || ayşe AÇIK · ₺900,00 Toplam Tutar | ₺0,00 Tahsil Edilen · %0 | ₺900,00 Kalan | ₺0,00 Geciken · 0 taksit
+     olaylar admin: overview:accounts+cash+plans
+     olaylar ayşe : accounts:cari, cash, plans:kart, overview:accounts+cash+plans
+# kart karttan tamamen ödenmiş (kesinti yok)
+  önce          : admin TAMAMLANDI · ₺900,00 Toplam Tutar | ₺900,00 Tahsil Edilen · %100 | ₺0,00 Kalan | ₺0,00 Geciken · 0 taksit || ayşe TAMAMLANDI · ₺900,00 Toplam Tutar | ₺900,00 Tahsil Edilen · %100 | ₺0,00 Kalan | ₺0,00 Geciken · 0 taksit
+  borç silindi  : veri closed · admin KAPALI · ₺900,00 Toplam Tutar | ₺900,00 Tahsil Edilen · %100 | ₺0,00 Kalan | ₺0,00 Geciken · 0 taksit || ayşe KAPALI · ₺900,00 Toplam Tutar | ₺900,00 Tahsil Edilen · %100 | ₺0,00 Kalan | ₺0,00 Geciken · 0 taksit
+     olaylar admin: overview:plans+accounts+cash
+     olaylar ayşe : plans:kart, accounts:cari, cash, overview:plans+accounts+cash
+  geri yüklendi : 200 veri active · admin TAMAMLANDI · ₺900,00 Toplam Tutar | ₺900,00 Tahsil Edilen · %100 | ₺0,00 Kalan | ₺0,00 Geciken · 0 taksit || ayşe TAMAMLANDI · ₺900,00 Toplam Tutar | ₺900,00 Tahsil Edilen · %100 | ₺0,00 Kalan | ₺0,00 Geciken · 0 taksit
+     olaylar admin: overview:accounts+cash
+     olaylar ayşe : accounts:cari, cash, overview:accounts+cash
+# cariden tamamen ödenmiş
+  önce          : admin TAMAMLANDI · ₺900,00 Toplam Tutar | ₺900,00 Tahsil Edilen · %100 | ₺0,00 Kalan | ₺0,00 Geciken · 0 taksit || ayşe TAMAMLANDI · ₺900,00 Toplam Tutar | ₺900,00 Tahsil Edilen · %100 | ₺0,00 Kalan | ₺0,00 Geciken · 0 taksit
+  borç silindi  : veri active · admin TAMAMLANDI · ₺900,00 Toplam Tutar | ₺0,00 Tahsil Edilen · %0 | ₺900,00 Kalan | ₺0,00 Geciken · 0 taksit || ayşe TAMAMLANDI · ₺900,00 Toplam Tutar | ₺0,00 Tahsil Edilen · %0 | ₺900,00 Kalan | ₺0,00 Geciken · 0 taksit
+     olaylar admin: overview:accounts+cash
+     olaylar ayşe : accounts:cari, cash, overview:accounts+cash
+  geri yüklendi : 200 veri active · admin TAMAMLANDI · ₺900,00 Toplam Tutar | ₺900,00 Tahsil Edilen · %100 | ₺0,00 Kalan | ₺0,00 Geciken · 0 taksit || ayşe TAMAMLANDI · ₺900,00 Toplam Tutar | ₺900,00 Tahsil Edilen · %100 | ₺0,00 Kalan | ₺0,00 Geciken · 0 taksit
+     olaylar admin: overview:accounts+cash
+     olaylar ayşe : accounts:cari, cash, overview:accounts+cash

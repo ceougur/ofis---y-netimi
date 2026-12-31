@@ -1,0 +1,35 @@
+# cari tahsilatı 300 (Cari Hareketi) geri 200 
+  KART penceresi: KENDİLİĞİNDEN YENİLENDİ
+     önce ₺900,00 Toplam Tutar | ₺0,00 Tahsil Edilen · %0 | ₺900,00 Kalan | ₺0,00 Geciken · 0 taksit
+     kendi ₺900,00 Toplam Tutar | ₺300,00 Tahsil Edilen · %33 | ₺600,00 Kalan | ₺0,00 Geciken · 0 taksit
+     yeniden açınca ₺900,00 Toplam Tutar | ₺300,00 Tahsil Edilen · %33 | ₺600,00 Kalan | ₺0,00 Geciken · 0 taksit
+  CARİ penceresi: KENDİLİĞİNDEN YENİLENDİ 
+     olaylar: accounts:cari, cash, overview:accounts+cash
+# karttan tahsilat 300 (Taksit Hareketi) geri 200 
+  KART penceresi: KENDİLİĞİNDEN YENİLENDİ
+     önce ₺900,00 Toplam Tutar | ₺0,00 Tahsil Edilen · %0 | ₺900,00 Kalan | ₺0,00 Geciken · 0 taksit
+     kendi ₺900,00 Toplam Tutar | ₺300,00 Tahsil Edilen · %33 | ₺600,00 Kalan | ₺0,00 Geciken · 0 taksit
+     yeniden açınca ₺900,00 Toplam Tutar | ₺300,00 Tahsil Edilen · %33 | ₺600,00 Kalan | ₺0,00 Geciken · 0 taksit
+  CARİ penceresi: KENDİLİĞİNDEN YENİLENDİ 
+     olaylar: plans:kart, cash, overview:plans+cash
+# veresiye stok satışı 300 (300 alınmışken) (Stok Hareketi) geri 200 
+  KART penceresi: KENDİLİĞİNDEN YENİLENDİ
+     önce ₺900,00 Toplam Tutar | ₺300,00 Tahsil Edilen · %33 | ₺600,00 Kalan | ₺0,00 Geciken · 0 taksit
+     kendi ₺900,00 Toplam Tutar | ₺0,00 Tahsil Edilen · %0 | ₺900,00 Kalan | ₺0,00 Geciken · 0 taksit
+     yeniden açınca ₺900,00 Toplam Tutar | ₺0,00 Tahsil Edilen · %0 | ₺900,00 Kalan | ₺0,00 Geciken · 0 taksit
+  CARİ penceresi: KENDİLİĞİNDEN YENİLENDİ 
+     olaylar: stock, cash, overview:stock+cash
+# stoktan iade 300 (Stok Hareketi) geri 200 
+  KART penceresi: KENDİLİĞİNDEN YENİLENDİ
+     önce ₺900,00 Toplam Tutar | ₺0,00 Tahsil Edilen · %0 | ₺900,00 Kalan | ₺0,00 Geciken · 0 taksit
+     kendi ₺600,00 Toplam Tutar | ₺0,00 Tahsil Edilen · %0 | ₺600,00 Kalan | ₺0,00 Geciken · 0 taksit
+     yeniden açınca ₺600,00 Toplam Tutar | ₺0,00 Tahsil Edilen · %0 | ₺600,00 Kalan | ₺0,00 Geciken · 0 taksit
+  CARİ penceresi: KENDİLİĞİNDEN YENİLENDİ 
+     olaylar: stock, cash, accounts:cari, plans:kart, overview:stock+cash+accounts+plans
+# alınan çek 300 (Çek / Senet) geri 200 
+  KART penceresi: KENDİLİĞİNDEN YENİLENDİ
+     önce ₺900,00 Toplam Tutar | ₺0,00 Tahsil Edilen · %0 | ₺900,00 Kalan | ₺0,00 Geciken · 0 taksit
+     kendi ₺900,00 Toplam Tutar | ₺300,00 Tahsil Edilen · %33 | ₺600,00 Kalan | ₺0,00 Geciken · 0 taksit
+     yeniden açınca ₺900,00 Toplam Tutar | ₺300,00 Tahsil Edilen · %33 | ₺600,00 Kalan | ₺0,00 Geciken · 0 taksit
+  CARİ penceresi: KENDİLİĞİNDEN YENİLENDİ 
+     olaylar: cheques, accounts:cari, overview:cheques+accounts

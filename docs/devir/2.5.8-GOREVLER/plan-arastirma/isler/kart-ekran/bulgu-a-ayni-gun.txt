@@ -1,0 +1,22 @@
+# cariden 300
+  önce : bakiye 600 · kart active toplam 900 tahsil 300 KALAN 600 · taksitler 300→0 300→300 300→300 · Cari Listesi Taksitten Kalan 600
+  borç silindi: bakiye -300 · kart closed toplam 0 tahsil 0 KALAN 0 · taksitler  · Cari Listesi Taksitten Kalan 0
+# cariden 600
+  önce : bakiye 300 · kart active toplam 900 tahsil 600 KALAN 300 · taksitler 300→0 300→0 300→300 · Cari Listesi Taksitten Kalan 300
+  borç silindi: bakiye -600 · kart closed toplam 0 tahsil 0 KALAN 0 · taksitler  · Cari Listesi Taksitten Kalan 0
+# cariden 900
+  önce : bakiye 0 · kart active toplam 900 tahsil 900 KALAN 0 · taksitler 300→0 300→0 300→0 · Cari Listesi Taksitten Kalan 0
+  borç silindi: bakiye -900 · kart closed toplam 0 tahsil 0 KALAN 0 · taksitler  · Cari Listesi Taksitten Kalan 0
+# cariden 1000
+  önce : bakiye -100 · kart active toplam 900 tahsil 900 KALAN 0 · taksitler 300→0 300→0 300→0 · Cari Listesi Taksitten Kalan 0
+  borç silindi: bakiye -1000 · kart closed toplam 0 tahsil 0 KALAN 0 · taksitler  · Cari Listesi Taksitten Kalan 0
+# Alacak Yaz 900
+  önce : bakiye 0 · kart active toplam 900 tahsil 0 KALAN 0 · taksitler 300→0 300→0 300→0 · Cari Listesi Taksitten Kalan 0
+  borç silindi: bakiye -900 · kart active toplam 900 tahsil 0 KALAN 0 · taksitler 300→0 300→0 300→0 · Cari Listesi Taksitten Kalan 0
+# karttan 900
+  önce : bakiye 0 · kart active toplam 900 tahsil 900 KALAN 0 · taksitler 300→0 300→0 300→0 · Cari Listesi Taksitten Kalan 0
+  borç silindi: bakiye -900 · kart closed toplam 900 tahsil 900 KALAN 0 · taksitler 300→0 300→0 300→0 · Cari Listesi Taksitten Kalan 0
+# ödeme yok
+  önce : bakiye 900 · kart active toplam 900 tahsil 0 KALAN 900 · taksitler 300→300 300→300 300→300 · Cari Listesi Taksitten Kalan 900
+  borç silindi: bakiye 0 · kart closed toplam 0 tahsil 0 KALAN 0 · taksitler  · Cari Listesi Taksitten Kalan 0
+mutabakat ok

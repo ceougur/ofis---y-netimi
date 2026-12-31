@@ -1,0 +1,14 @@
+N=60 offset=0: 50 satır, total 60, hasMore false
+N=60 offset=50: 10 satır, total 60, hasMore false
+N=60 offset=450: 0 satır, total 60, hasMore false
+N=60 offset=500: 0 satır, total 60, hasMore false
+N=500 offset=0: 50 satır, total 500, hasMore false
+N=500 offset=50: 50 satır, total 500, hasMore false
+N=500 offset=450: 50 satır, total 500, hasMore false
+N=500 offset=500: 0 satır, total 500, hasMore false
+N=2000 offset=0: 50 satır, total 2000, hasMore true
+N=2000 offset=50: 50 satır, total 2000, hasMore true
+N=2000 offset=450: 50 satır, total 2000, hasMore true
+N=2000 offset=500: 0 satır, total 2000, hasMore true
+N=2000 arama 'Cari 499': 1 satır, total 1
+N=2000 arama 'Cari 501': 0 satır, total 0

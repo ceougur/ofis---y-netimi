@@ -1,0 +1,40 @@
+--- accounts.asil.mjs	2026-12-31 02:32:08.887842491 +0000
++++ kopya/server/routes/accounts.mjs	2026-12-31 02:32:08.924624780 +0000
+@@ -396,7 +396,17 @@
+   const EXPENSE_TYPES = EXPENSE_CHOICES.map(({ code, label }) => ({ code, label }));
+ 
+   // Ekrana / PDF'e giden cari kartı (S129 = A): taksit özeti ve "Taksitten Kalan" kart penceresiyle aynı sayılar.
+-  const viewOf = (id, user) => detail(id, user, { shown: true });
++  // Taksit Kartlarını Görme yetkisi yoksa kart özeti ve kartın adı gitmez; borç, bakiye ve Gecikmiş Borç aynen.
++  const seesPlans = user => canUser(user, "plans.view");
++  function viewOf(id, user) {
++    const view = detail(id, user, { shown: true });
++    if (seesPlans(user)) return view;
++    const names = view.plans.map(plan => plan.name).filter(Boolean);
++    const clean = line => (line.origin === "plan" && line.note ? { ...line, note: names.reduce((note, name) => (note.startsWith(name) ? note.slice(name.length).replace(/^ · /, "") : note), line.note) } : line);
++    const { planTotal, planRemaining, overdueInstallments, ...totals } = view.totals;
++    return { ...view, plans: [], plansHidden: true, ledger: view.ledger.map(clean), totals };
++  }
++  const withoutPlans = ({ planCount, activePlans, planRemaining, planOwnRemaining, overdueInstallments, overdueInstallmentCount, planOverdueCount, next, ...row }) => row;
+ 
+   // İş Z (2.4.8, T9 ORTA: 2.000 carili şirkette WhatsApp önizlemesi ~23 sn, olay döngüsü kilitli): WhatsApp toplu gönderiminin önizleme / açma okuması
+   // (lib/whatsapp/queue.mjs plan()). Cari kartının (detail) AYNI çekirdeği — accountRow (silinmiş / olmayan cari 404), entriesOf, plans().forAccount, accountLedger —
+@@ -740,14 +750,15 @@
+   }
+ 
+   // Liste sayfa sayfa gelir (200 bin caride tek yanıt 80 MB olurdu): limit/offset; toplamlar ve sayı tüm süzgeç için.
+-  const pageOf = (data, key, params) => {
++  const pageOf = (data, key, params, user) => {
+     const limit = Math.min(5000, Math.max(1, Math.trunc(Number(params.get("limit")) || 300)));
+     const offset = Math.max(0, Math.trunc(Number(params.get("offset")) || 0));
+-    return { ...data, [key]: data[key].slice(offset, offset + limit).map(withExtra), total: data[key].length, offset, limit, hasMore: offset + limit < data[key].length };
++    const row = seesPlans(user) ? withExtra : item => withoutPlans(withExtra(item));
++    return { ...data, [key]: data[key].slice(offset, offset + limit).map(row), total: data[key].length, offset, limit, hasMore: offset + limit < data[key].length };
+   };
+   router.get("/api/workspace/accounts", async ({ req, res, url }) => {
+     const user = auth.requirePermission(req, "accounts.view");
+-    ok(res, pageOf(list(user, listQuery(url.searchParams)), "accounts", url.searchParams));
++    ok(res, pageOf(list(user, listQuery(url.searchParams)), "accounts", url.searchParams, user));
+   });
+ 
+   // 2.5.1 Mİ-2 — GRUP ÖZETİ (KULLANICI 27.11, AYNEN: "… A grubu carisi, B grubu carisi, yada firma hangi isimlerle kaç tane cari grubu açtıysa, grup bazında çeşitli

@@ -1,0 +1,20 @@
+== /home/user/ofis---y-netimi
+sonra 1000                           geri 409 fatura açığı 0 {"bakiye":0,"gecikmis":"0/0","supheli":0,"kart":"yok"} Bu kart carinin o günkü borcunu taksitlendiriyordu; borç bu arada azaldı (taksitlendirilebilecek borç 0,00 TL, kartın kalanı 1.000,00 TL). K
+sonra 1000 İKİZ                      geri - fatura açığı 0 {"bakiye":0,"gecikmis":"0/0","supheli":0,"kart":"100000/100000/0/0"} 
+sonra 300                            geri 409 fatura açığı 700 {"bakiye":70000,"gecikmis":"70000/0","supheli":0,"kart":"yok"} Bu kart carinin o günkü borcunu taksitlendiriyordu; borç bu arada azaldı (taksitlendirilebilecek borç 700,00 TL, kartın kalanı 1.000,00 TL).
+sonra 300 İKİZ                       geri - fatura açığı 0 {"bakiye":70000,"gecikmis":"0/0","supheli":0,"kart":"100000/30000/0/70000"} 
+sonra iade 1 adet                    geri 409 fatura açığı 500 {"bakiye":50000,"gecikmis":"50000/0","supheli":0,"kart":"yok"} Bu kart carinin o günkü borcunu taksitlendiriyordu; borç bu arada azaldı (taksitlendirilebilecek borç 500,00 TL, kartın kalanı 1.000,00 TL).
+sonra iade 1 adet İKİZ               geri - fatura açığı 0 {"bakiye":50000,"gecikmis":"0/0","supheli":0,"kart":"50000/0/0/50000"} 
+önce karttan 400, sonra 300          geri 409 fatura açığı 700 {"bakiye":70000,"gecikmis":"70000/0","supheli":0,"kart":"yok"} Bu kart carinin o günkü borcunu taksitlendiriyordu; borç bu arada azaldı (taksitlendirilebilecek borç 300,00 TL, kartın kalanı 600,00 TL). K
+önce karttan 400, sonra 300 İKİZ     geri - fatura açığı 0 {"bakiye":30000,"gecikmis":"0/0","supheli":0,"kart":"100000/70000/0/30000"} 
+mutabakat ok
+== /tmp/claude-0/s/464153500745/scratchpad/plan258/isler/kart-ekran/kopya
+sonra 1000                           geri 200 fatura açığı 0 {"bakiye":0,"gecikmis":"0/0","supheli":0,"kart":"100000/100000/0/0"} 
+sonra 1000 İKİZ                      geri - fatura açığı 0 {"bakiye":0,"gecikmis":"0/0","supheli":0,"kart":"100000/100000/0/0"} 
+sonra 300                            geri 200 fatura açığı 0 {"bakiye":70000,"gecikmis":"0/0","supheli":0,"kart":"100000/30000/0/70000"} 
+sonra 300 İKİZ                       geri - fatura açığı 0 {"bakiye":70000,"gecikmis":"0/0","supheli":0,"kart":"100000/30000/0/70000"} 
+sonra iade 1 adet                    geri 409 fatura açığı 500 {"bakiye":50000,"gecikmis":"50000/0","supheli":0,"kart":"yok"} DENEME: kartların kalanı 1.000,00 TL, carinin borcu 500,00 TL
+sonra iade 1 adet İKİZ               geri - fatura açığı 0 {"bakiye":50000,"gecikmis":"0/0","supheli":0,"kart":"50000/0/0/50000"} 
+önce karttan 400, sonra 300          geri 200 fatura açığı 0 {"bakiye":30000,"gecikmis":"0/0","supheli":0,"kart":"100000/70000/0/30000"} 
+önce karttan 400, sonra 300 İKİZ     geri - fatura açığı 0 {"bakiye":30000,"gecikmis":"0/0","supheli":0,"kart":"100000/70000/0/30000"} 
+mutabakat ok

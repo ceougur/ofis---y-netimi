@@ -1,0 +1,11 @@
+// Yeni bulgu adayı: Mevcut Borç kartı cariden (kart seçmeden) ödenmişken Borç Yaz silinirse kartın Kalan'ı. node bulgu-a.mjs <ağaç>
+const [agac] = process.argv.slice(2);
+const { boot } = await import(`${agac}/test/banka-210-ortak.mjs`); const { islemler, saat } = await import(`${agac}/test/fixtures/para-254-ortak.mjs`); const { createLogger } = await import(`${agac}/server/lib/logger.mjs`);
+const donuk = new Date("2026-11-01T10:00:00"); const s = { now: () => donuk, gun() {} }; const side = await boot({ log: createLogger("silent"), now: s.now }); const company = (await side.api.post("/api/companies", { name: "Deneme" })).data.company.id; const p = islemler(side.api, company);
+const O = [["cariden 300", [["in", 300]]], ["cariden 600", [["in", 600]]], ["cariden 900", [["in", 900]]], ["cariden 1000", [["in", 1000]]], ["Alacak Yaz 900", [["credit", 900]]], ["karttan 900", 900], ["ödeme yok", []]].map(([ad, x]) => ({ ad, x }));
+for (const o of O) { o.C = await p.cari(o.ad); o.b = await p.kayit(o.C, "debt", 900, "2026-11-01"); }
+await new Promise(r => setTimeout(r, 30)); for (const o of O) o.k = await p.kart(o.C, "2026-11-01", 900, 3, "2026-12-01", true);
+await new Promise(r => setTimeout(r, 30)); for (const o of O) if (Array.isArray(o.x)) for (const [k, t] of o.x) await p.kayit(o.C, k, t, "2026-11-01"); else await p.karttan(o.C, o.x, "2026-11-01", o.k);
+const oku = async o => { const c = await p.ok("c", side.api.get(p.w(`accounts/${o.C}`))); const k = await p.ok("k", side.api.get(p.w(`plans/${o.k}`))); return `bakiye ${c.totals.balance} · kart ${k.data?.status || k.status} toplam ${k.totals.total} tahsil ${k.totals.paid} KALAN ${k.totals.remaining} · taksitler ${k.items.map(i => `${i.amount}→${i.remaining}`).join(" ")} · Cari Listesi Taksitten Kalan ${(await p.ok("l", side.api.get(p.w(`accounts?q=${encodeURIComponent(o.ad)}`)))).accounts.find(a => a.id === o.C).planRemaining}`; };
+await new Promise(r => setTimeout(r, 30)); for (const o of O) { const once = await oku(o); const c = await p.ok("c", side.api.get(p.w(`accounts/${o.C}`))); const e = c.ledger.find(l => l.debit === 900); await p.ok("sil", side.api.del(p.w(`accounts/${o.C}/entries/${e.entryId || e.id}`))); console.log(`# ${o.ad}\n  önce : ${once}\n  borç silindi: ${await oku(o)}`); }
+await p.mutabakat("son"); console.log("mutabakat ok"); process.exit(0);

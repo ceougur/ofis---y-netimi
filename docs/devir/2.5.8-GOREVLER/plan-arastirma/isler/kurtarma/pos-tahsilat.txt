@@ -1,0 +1,13 @@
+(node:14088) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+## bankaya geçmemiş
+   sil 200  
+   geri 200 Cari hareketi geri eklendi; bakiye ve Kasa yeniden hesaplandı.
+   AYNI
+## bankaya geçmiş
+   sil 200  
+   geri 200 Cari hareketi geri eklendi; bakiye ve Kasa yeniden hesaplandı.
+   defter 102: 587750/0 ⇒ 675500/87750
+   defter 108: 90000/90000 ⇒ 180000/180000
+   defter 653: 2250/0 ⇒ 4500/2250
+   banka: ["active:500000","active:90000","active:87750"]["active"] ⇒ ["active:500000","active:90000","reversed:87750","active:87750","active:87750"]["active"]

@@ -1,0 +1,193 @@
+TAP version 13
+# (node:12949) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 2.5.1 M2 tur 4 — ORTA-2: formun önerdiği Değersiz tutarı kapıda reddedilmez (S270 'hiçbir sırada'; öneri her zaman kabul)
+    # Subtest: dar kontrolün vakası (S1'in Değersiz satırı Silinenler'den geri yüklenmiş): S2 için öneri 1.500 @19.09 → yazım 200, bakiye 779,85, Mutabakat tamam; 1.500,01 → ret
+    ok 1 - dar kontrolün vakası (S1'in Değersiz satırı Silinenler'den geri yüklenmiş): S2 için öneri 1.500 @19.09 → yazım 200, bakiye 779,85, Mutabakat tamam; 1.500,01 → ret
+      ---
+      duration_ms: 1423.21285
+      type: 'test'
+      ...
+    # Subtest: dar kontrolün vakası (doğrudan yazılmış): S2 için öneri 1.500 @19.09 → yazım 200, bakiye 779,85, Mutabakat tamam; 1.500,01 → ret
+    ok 2 - dar kontrolün vakası (doğrudan yazılmış): S2 için öneri 1.500 @19.09 → yazım 200, bakiye 779,85, Mutabakat tamam; 1.500,01 → ret
+      ---
+      duration_ms: 1076.057062
+      type: 'test'
+      ...
+    # Subtest: değişmez (i)'nin dünyası: S1'in Değersiz satırı, SONRA yazılan Değersiz satırını kuyruktan da okumaz (tur 3 hâli = leakLater → aynı yazım kapıda 409)
+    ok 3 - değişmez (i)'nin dünyası: S1'in Değersiz satırı, SONRA yazılan Değersiz satırını kuyruktan da okumaz (tur 3 hâli = leakLater → aynı yazım kapıda 409)
+      ---
+      duration_ms: 1358.710726
+      type: 'test'
+      ...
+    1..3
+ok 1 - 2.5.1 M2 tur 4 — ORTA-2: formun önerdiği Değersiz tutarı kapıda reddedilmez (S270 'hiçbir sırada'; öneri her zaman kabul)
+  ---
+  duration_ms: 3858.924349
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M2 tur 4 — S-DKM2T3-1 = A: Değersiz satırı olan caride Borç Yaz / taksit kartı silme ya da düşürme cariyi eksiye götürüyorsa fatura iptaliyle aynı ret
+    # Subtest: Borç Yaz 3.400 silme → 409 'Borç hareketi silinemez', bakiye 423,55 kalır; ileti S155'i de bilir ve izlenen yol silmeyi kabul ettirir (23,55)
+    ok 1 - Borç Yaz 3.400 silme → 409 'Borç hareketi silinemez', bakiye 423,55 kalır; ileti S155'i de bilir ve izlenen yol silmeyi kabul ettirir (23,55)
+      ---
+      duration_ms: 911.764345
+      type: 'test'
+      ...
+    # Subtest: iletinin öbür yolu: Değersiz satırını sil → Şüpheliden Çıkar → Borç Yaz'ı sil → kabul (23,55)
+    ok 2 - iletinin öbür yolu: Değersiz satırını sil → Şüpheliden Çıkar → Borç Yaz'ı sil → kabul (23,55)
+      ---
+      duration_ms: 1015.992757
+      type: 'test'
+      ...
+    # Subtest: Borç Yaz 3.400 → 100 düzeltme → 409 'Borç hareketi düzeltilemez' (yalnız Değersiz yüzünden; ileti eski yol); izlenen yol: Değersiz satırını sil → 100 → kabul (123,55), form 123,55 önerir
+    ok 3 - Borç Yaz 3.400 → 100 düzeltme → 409 'Borç hareketi düzeltilemez' (yalnız Değersiz yüzünden; ileti eski yol); izlenen yol: Değersiz satırını sil → 100 → kabul (123,55), form 123,55 önerir
+      ---
+      duration_ms: 1193.712642
+      type: 'test'
+      ...
+    # Subtest: Borç Yaz'ı Alacak'a çevirme (−6.376,45) ve başka cariye taşıma (eski cari −2.976,45) → 409; satır değişmez
+    ok 4 - Borç Yaz'ı Alacak'a çevirme (−6.376,45) ve başka cariye taşıma (eski cari −2.976,45) → 409; satır değişmez
+      ---
+      duration_ms: 970.122892
+      type: 'test'
+      ...
+    # Subtest: bakiyeyi düşürmeyen ya da eksiye götürmeyen düzeltme kabul: 3.500 (523,55), tarih 13.09 (aynı), 3.000 (23,55); Değersiz'siz caride silme bugünkü kural (S155)
+    ok 5 - bakiyeyi düşürmeyen ya da eksiye götürmeyen düzeltme kabul: 3.500 (523,55), tarih 13.09 (aynı), 3.000 (23,55); Değersiz'siz caride silme bugünkü kural (S155)
+      ---
+      duration_ms: 1294.664408
+      type: 'test'
+      ...
+    # Subtest: taksit kartı (aynı sınıf): 3.400'lük kartı silme → 409 'Taksit kartı silinemez'; tutarı 100'e düşürme → 409 'Taksit kartı düzenlenemez'; kart değişmez, bakiye 423,55
+    ok 6 - taksit kartı (aynı sınıf): 3.400'lük kartı silme → 409 'Taksit kartı silinemez'; tutarı 100'e düşürme → 409 'Taksit kartı düzenlenemez'; kart değişmez, bakiye 423,55
+      ---
+      duration_ms: 1123.940134
+      type: 'test'
+      ...
+    1..6
+ok 2 - 2.5.1 M2 tur 4 — S-DKM2T3-1 = A: Değersiz satırı olan caride Borç Yaz / taksit kartı silme ya da düşürme cariyi eksiye götürüyorsa fatura iptaliyle aynı ret
+  ---
+  duration_ms: 6511.025969
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M2 tur 4 — DÜŞÜK-1: 'ne yapmalı' S155'i de bilir; izlenen yol işlemi gerçekten kabul ettirir
+    # Subtest: Düzenle 2.900 → 100: ileti şüpheli kaydı da söyler; Değersiz satırı sil → şüpheli kaydı sil → Düzenle → kabul (623,55)
+    ok 1 - Düzenle 2.900 → 100: ileti şüpheli kaydı da söyler; Değersiz satırı sil → şüpheli kaydı sil → Düzenle → kabul (623,55)
+      ---
+      duration_ms: 1057.118946
+      type: 'test'
+      ...
+    # Subtest: Değersiz silinince geçen ret (iptal, 123,55): ileti AYNEN eski yol ve yol işe yarar
+    ok 2 - Değersiz silinince geçen ret (iptal, 123,55): ileti AYNEN eski yol ve yol işe yarar
+      ---
+      duration_ms: 1005.433066
+      type: 'test'
+      ...
+    1..2
+ok 3 - 2.5.1 M2 tur 4 — DÜŞÜK-1: 'ne yapmalı' S155'i de bilir; izlenen yol işlemi gerçekten kabul ettirir
+  ---
+  duration_ms: 2062.782587
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M2 tur 4 — DÜŞÜK-2: M8 sınıfı (aynı gün, kayıttan SONRA yazılmış bağlı tahsilat + S155) — öneri o günün kesitinden
+    # Subtest: Borç 1.000 + Fatura 2.900, S 3.000 @17.09, sonra aynı gün bağlı 2876,45: @17.09 sınır 1023,55, öneri 1023,55 → yazım 200, bakiye 0
+    ok 1 - Borç 1.000 + Fatura 2.900, S 3.000 @17.09, sonra aynı gün bağlı 2876,45: @17.09 sınır 1023,55, öneri 1023,55 → yazım 200, bakiye 0
+      ---
+      duration_ms: 870.721513
+      type: 'test'
+      ...
+    # Subtest: Borç 1.000 + Fatura 2.900, S 3.000 @17.09, sonra aynı gün bağlı 1000 + 20.09 bağlı 200: @17.09 sınır 2700,00, öneri 2700,00 → yazım 200, bakiye 0
+    ok 2 - Borç 1.000 + Fatura 2.900, S 3.000 @17.09, sonra aynı gün bağlı 1000 + 20.09 bağlı 200: @17.09 sınır 2700,00, öneri 2700,00 → yazım 200, bakiye 0
+      ---
+      duration_ms: 966.131428
+      type: 'test'
+      ...
+    1..2
+ok 4 - 2.5.1 M2 tur 4 — DÜŞÜK-2: M8 sınıfı (aynı gün, kayıttan SONRA yazılmış bağlı tahsilat + S155) — öneri o günün kesitinden
+  ---
+  duration_ms: 1837.061987
+  type: 'suite'
+  ...
+# Subtest: 2.5.1 M2 tur 4 — ORTA-1: değişmez (i)'nin Silinenler taraması dizinli ve tam taramayla aynı sonuç
+    # Subtest: sorgu planı: iki Silinenler sorgusunda tablo baştan sona okunmaz (SCAN trash yok)
+    ok 1 - sorgu planı: iki Silinenler sorgusunda tablo baştan sona okunmaz (SCAN trash yok)
+      ---
+      duration_ms: 578.083881
+      type: 'test'
+      ...
+    # Subtest: değişmezin GERÇEKTE koştuğu Silinenler sorguları (iki kol: (i) fatura silme anı, (ii) satırdan sonraki silme) dizinli; 200 silinmiş fatura varken sonuç tam taramayla aynı
+    ok 2 - değişmezin GERÇEKTE koştuğu Silinenler sorguları (iki kol: (i) fatura silme anı, (ii) satırdan sonraki silme) dizinli; 200 silinmiş fatura varken sonuç tam taramayla aynı
+      ---
+      duration_ms: 858.14705
+      type: 'test'
+      ...
+    # Subtest: iki Değersiz satırı arasında silinen fatura: daraltılmış tarama tam taramayla aynı, ihlal yok, Mutabakat tamam
+    not ok 3 - iki Değersiz satırı arasında silinen fatura: daraltılmış tarama tam taramayla aynı, ihlal yok, Mutabakat tamam
+      ---
+      duration_ms: 783.707002
+      type: 'test'
+      location: '/tmp/claude-0/s/464153500745/scratchpad/plan258/isler/degersiz/kopya/test/supheli-degersiz-m2t4-251.test.mjs:415:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        faturayı sil: 409 {"ok":false,"error":"Fatura iptal edilemez: bu faturanın 23,55 TL'si değersiz yazılmış; işlemden sonra faturadan 0,00 TL kalırdı. Önce Değersiz Alacak satırını silin, bu işlemi yapın, kalan tutar için Değersiz Alacak'ı yeniden yazın. Hiçbir şey kaydedilmedi.","code":"doubtful-writeoff-invoice","writeOffMinor":2355,"limitMinor":0}
+        
+        409 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 409
+      operator: 'strictEqual'
+      stack: |-
+        must (file:///tmp/claude-0/s/464153500745/scratchpad/plan258/isler/degersiz/kopya/test/banka-210-ortak.mjs:30:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///tmp/claude-0/s/464153500745/scratchpad/plan258/isler/degersiz/kopya/test/supheli-degersiz-m2t4-251.test.mjs:426:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 5 - 2.5.1 M2 tur 4 — ORTA-1: değişmez (i)'nin Silinenler taraması dizinli ve tam taramayla aynı sonuç
+  ---
+  duration_ms: 2220.736885
+  type: 'suite'
+  location: '/tmp/claude-0/s/464153500745/scratchpad/plan258/isler/degersiz/kopya/test/supheli-degersiz-m2t4-251.test.mjs:347:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# \# M2T4 tohum 37: {"steps":100,"writes":6,"over":1,"compared":75,"leakOnly":0,"trashInvoices":9,"invDeleted":9,"invRestored":0,"debtDeleted":1,"debtRefused":2,"negativeChecks":0}
+# Subtest: 2.5.1 M2 tur 4 — rastgele: önerinin yazımı kabul, Silinenler taraması eşdeğer, Borç Yaz silmesi eksiye götürmez
+    # Subtest: tohum 37 (5 cari × 20 adım)
+    ok 1 - tohum 37 (5 cari × 20 adım)
+      ---
+      duration_ms: 3907.754579
+      type: 'test'
+      ...
+# \# M2T4 tohum 3: {"steps":100,"writes":7,"over":0,"compared":74,"leakOnly":0,"trashInvoices":9,"invDeleted":9,"invRestored":0,"debtDeleted":0,"debtRefused":1,"negativeChecks":0}
+    # Subtest: tohum 3 (5 cari × 20 adım)
+    ok 2 - tohum 3 (5 cari × 20 adım)
+      ---
+      duration_ms: 4432.024787
+      type: 'test'
+      ...
+# \# M2T4 tohum 11: {"steps":100,"writes":4,"over":1,"compared":71,"leakOnly":0,"trashInvoices":4,"invDeleted":4,"invRestored":0,"debtDeleted":1,"debtRefused":0,"negativeChecks":0}
+    # Subtest: tohum 11 (5 cari × 20 adım)
+    ok 3 - tohum 11 (5 cari × 20 adım)
+      ---
+      duration_ms: 4419.133494
+      type: 'test'
+      ...
+    1..3
+ok 6 - 2.5.1 M2 tur 4 — rastgele: önerinin yazımı kabul, Silinenler taraması eşdeğer, Borç Yaz silmesi eksiye götürmez
+  ---
+  duration_ms: 12759.229424
+  type: 'suite'
+  ...
+1..6
+# tests 19
+# suites 6
+# pass 18
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 29755.534603

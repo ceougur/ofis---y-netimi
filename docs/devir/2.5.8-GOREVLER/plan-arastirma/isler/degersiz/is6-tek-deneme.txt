@@ -1,0 +1,14 @@
+tam değersiz 1200, başka borç 0, iade 600: 409 doubtful-writeoff-balance | bakiye 0 · inen KDV 200 (iade 0 + pay 200) · değersiz gideri 1000 || İKİZ 200: bakiye 0 · inen KDV 200 (iade 100 + pay 100) · değersiz gideri 500
+tam değersiz 1200, başka borç 0, iade 1200: 409 doubtful-writeoff-balance | bakiye 0 · inen KDV 200 (iade 0 + pay 200) · değersiz gideri 1000 || İKİZ 200: bakiye 0 · inen KDV 200 (iade 200 + pay 0) · değersiz gideri 0
+tam değersiz 1200, başka borç 300, iade 600: 409 doubtful-writeoff-balance | bakiye 300 · inen KDV 200 (iade 0 + pay 200) · değersiz gideri 1000 || İKİZ 200: bakiye 300 · inen KDV 200 (iade 100 + pay 100) · değersiz gideri 500
+tam değersiz 1200, başka borç 600, iade 600: 409 doubtful-writeoff-invoice | bakiye 600 · inen KDV 200 (iade 0 + pay 200) · değersiz gideri 1000 || İKİZ 200: bakiye 600 · inen KDV 200 (iade 100 + pay 100) · değersiz gideri 500
+tam değersiz 1200, başka borç 5000, iade 600: 409 doubtful-writeoff-invoice | bakiye 5000 · inen KDV 200 (iade 0 + pay 200) · değersiz gideri 1000 || İKİZ 200: bakiye 5000 · inen KDV 200 (iade 100 + pay 100) · değersiz gideri 500
+tam değersiz 1200, başka borç 5000, iade 1200: 409 doubtful-writeoff-invoice | bakiye 5000 · inen KDV 200 (iade 0 + pay 200) · değersiz gideri 1000 || İKİZ 200: bakiye 5000 · inen KDV 200 (iade 200 + pay 0) · değersiz gideri 0
+yarı değersiz 600, başka borç 0, iade 600: 200  | bakiye 0 · inen KDV 200 (iade 100 + pay 100) · değersiz gideri 500 || İKİZ 200: bakiye 0 · inen KDV 200 (iade 100 + pay 100) · değersiz gideri 500
+yarı değersiz 600, başka borç 5000, iade 300: 200  | bakiye 5300 · inen KDV 150 (iade 50 + pay 100) · değersiz gideri 500 || İKİZ 200: bakiye 5300 · inen KDV 150 (iade 50 + pay 100) · değersiz gideri 500
+yarı değersiz 600, başka borç 5000, iade 600: 200  | bakiye 5000 · inen KDV 200 (iade 100 + pay 100) · değersiz gideri 500 || İKİZ 200: bakiye 5000 · inen KDV 200 (iade 100 + pay 100) · değersiz gideri 500
+960 değersiz 960, başka borç 5000, iade 600: 409 doubtful-writeoff-invoice | bakiye 5240 · inen KDV 160 (iade 0 + pay 160) · değersiz gideri 800 || İKİZ 200: bakiye 5000 · inen KDV 200 (iade 100 + pay 100) · değersiz gideri 500
+yarı değersiz 600, başka borç 5000, iade 1200: 409 doubtful-writeoff-invoice | bakiye 5600 · inen KDV 100 (iade 0 + pay 100) · değersiz gideri 500 || İKİZ 200: bakiye 5000 · inen KDV 200 (iade 200 + pay 0) · değersiz gideri 0
+KUTUSUZ tam değersiz 1200, başka borç 5000, iade 600: 409 doubtful-writeoff-invoice | bakiye 5000 · inen KDV 0 (iade 0 + pay 0) · değersiz gideri 1200 || İKİZ 200: bakiye 5000 · inen KDV 100 (iade 100 + pay 0) · değersiz gideri 600
+KDV Özeti: Ağustos 2026 · Satıştan İade · 1450 ; Eylül 2026 · Değersiz Alacak KDV İndirimi (KDVK 29/4) · 2560 ; Ekim 2026 · Satıştan İade · 250 | saklı toplam 4260 | mizan 659 14600
+mutabakat ok

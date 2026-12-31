@@ -1,0 +1,8 @@
+(Use `node --trace-warnings ...` to show where the warning was created)
+mahsup [["2026-04","active",120000,0,0],["2026-09","active",0,20000,20000]]
+satır silme (Eylül mahsuplu, kilitsiz): 200  
+iade 600: 200   bakiye 6600
+600 yeniden (Ekim): 200 
+Nisan 2026 · Satış · 1200 ; Nisan 2026 · Ödenecek KDV · 1200 ; Eylül 2026 · Sonraki Döneme Devreden KDV · 200 ; Ekim 2026 · Satıştan İade · 100 ; Ekim 2026 · Değersiz Alacak KDV İndirimi (KDVK 29/4) · 100 ; Ekim 2026 · Önceki Dönemden Devreden KDV · 200 ; Ekim 2026 · Önceki Dönem İndirilecek KDV Azalışı (Eylül 2026) · 200 ; Ekim 2026 · Sonraki Döneme Devreden KDV · 200
+fiş [["2026-04","active",120000,0,0],["2026-09","active",0,20000,20000]] 191/391 {"120":6000,"128":0,"190":200,"191":0,"360":-1200,"391":0,"600":-6000,"610":500,"659":500}
+mutabakat true []

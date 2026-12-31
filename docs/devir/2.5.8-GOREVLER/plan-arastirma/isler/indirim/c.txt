@@ -1,0 +1,34 @@
+   MB aynı gün (peşin 2.000 sonra indirim): toplam 12000 tahsil 2000 AY 1200 KALAN 8800 cari 8800 geciken 0 | 0·1760·1760·1760·1760·1760
+   MB aynı gün (indirim sonra 2.000): toplam 12000 tahsil 2000 AY 1200 KALAN 8800 cari 8800 geciken 0 | 0·1600·1800·1800·1800·1800
+   MB aynı gün BUGÜNKÜ Alacak Yaz: toplam 12000 tahsil 2000 AY 1200 KALAN 8800 cari 8800 geciken 0 | 0·2000·2000·2000·2000·800
+   YB aynı gün (peşin 2.000 sonra indirim): toplam 12000 tahsil 2000 AY 1200 KALAN 8800 cari 8800 geciken 0 | 0·1760·1760·1760·1760·1760
+   YB aynı gün (indirim sonra 2.000): toplam 12000 tahsil 2000 AY 1200 KALAN 8800 cari 8800 geciken 0 | 0·1600·1800·1800·1800·1800
+   YB aynı gün BUGÜNKÜ Alacak Yaz: toplam 12000 tahsil 2000 AY 1200 KALAN 8800 cari 8800 geciken 0 | 0·800·2000·2000·2000·2000
+   FT aynı gün (peşin 2.000 sonra indirim): toplam 12000 tahsil 2000 AY 1200 KALAN 8800 cari 8800 geciken 0 | 0·1760·1760·1760·1760·1760 | fatura açık ""
+   FT aynı gün (indirim sonra 2.000): toplam 12000 tahsil 2000 AY 1200 KALAN 8800 cari 8800 geciken 0 | 0·1600·1800·1800·1800·1800 | fatura açık ""
+   FT aynı gün BUGÜNKÜ Alacak Yaz: toplam 12000 tahsil 2000 AY 1200 KALAN 8800 cari 8800 geciken 0 | 0·800·2000·2000·2000·2000 | fatura açık ""
+== MB
+   önce: toplam 12000 tahsil 2000 AY 0 KALAN 10000 cari 10000 geciken 0 | 0·2000·2000·2000·2000·2000
+   indirim 1.200: toplam 12000 tahsil 2000 AY 1200 KALAN 8800 cari 8800 geciken 0 | 0·1760·1760·1760·1760·1760
+   satır 1.000'e düzeltildi (200): toplam 12000 tahsil 2000 AY 1000 KALAN 9000 cari 9000 geciken 0 | 0·1760·1760·1760·1760·1960
+   satır silindi (200): toplam 12000 tahsil 2000 AY 0 KALAN 10000 cari 10000 geciken 0 | 0·2000·2000·2000·2000·2000
+   indirim 1.000,01: toplam 12000 tahsil 2000 AY 1000.01 KALAN 8999.99 cari 8999.99 geciken 0 | 0·1800·1800·1800·1800·1799.99
+   sonra Otomatik Dağıt (aynı toplam): toplam 12000 tahsil 2000 AY 1000.01 KALAN 8999.99 cari 8999.99 geciken 0 | 0·999.99·2000·2000·2000·2000
+   RED 400 İndirim kartın kalanından büyük olamaz.
+== YB
+   önce: toplam 12000 tahsil 2000 AY 0 KALAN 10000 cari 10000 geciken 0 | 0·2000·2000·2000·2000·2000
+   indirim 1.200: toplam 12000 tahsil 2000 AY 1200 KALAN 8800 cari 8800 geciken 0 | 0·1760·1760·1760·1760·1760
+   satır 1.000'e düzeltildi (200): toplam 12000 tahsil 2000 AY 1000 KALAN 9000 cari 9000 geciken 0 | 0·1760·1760·1760·1760·1960
+   satır silindi (200): toplam 12000 tahsil 2000 AY 0 KALAN 10000 cari 10000 geciken 0 | 0·2000·2000·2000·2000·2000
+   indirim 1.000,01: toplam 12000 tahsil 2000 AY 1000.01 KALAN 8999.99 cari 8999.99 geciken 0 | 0·1800·1800·1800·1800·1799.99
+   sonra Otomatik Dağıt (aynı toplam): toplam 12000 tahsil 2000 AY 1000.01 KALAN 8999.99 cari 8999.99 geciken 0 | 0·999.99·2000·2000·2000·2000
+   RED 400 İndirim kartın kalanından büyük olamaz.
+== FT
+   önce: toplam 12000 tahsil 2000 AY 0 KALAN 10000 cari 10000 geciken 0 | 0·2000·2000·2000·2000·2000 | fatura açık ""
+   indirim 1.200: toplam 12000 tahsil 2000 AY 1200 KALAN 8800 cari 8800 geciken 0 | 0·1760·1760·1760·1760·1760 | fatura açık ""
+   satır 1.000'e düzeltildi (200): toplam 12000 tahsil 2000 AY 1000 KALAN 9000 cari 9000 geciken 0 | 0·1760·1760·1760·1760·1960 | fatura açık ""
+   satır silindi (200): toplam 12000 tahsil 2000 AY 0 KALAN 10000 cari 10000 geciken 0 | 0·2000·2000·2000·2000·2000 | fatura açık ""
+   indirim 1.000,01: toplam 12000 tahsil 2000 AY 1000.01 KALAN 8999.99 cari 8999.99 geciken 0 | 0·1800·1800·1800·1800·1799.99 | fatura açık ""
+   sonra Otomatik Dağıt (aynı toplam): toplam 12000 tahsil 2000 AY 1000.01 KALAN 8999.99 cari 8999.99 geciken 0 | 0·999.99·2000·2000·2000·2000 | fatura açık ""
+   RED 400 İndirim kartın kalanından büyük olamaz.
+Mutabakat true
