@@ -9147,9 +9147,10 @@ devir eşi: 31.12.2026, şu adımdan sonra — k55-05 (yok, bütün günler 2026
 
 ### KULLANICIYA SORULMALI (bakım 55)
 1. **İadenin parası, müşterinin başka borcu kalmamışken (Uç durum).** Müşterinin iki işi var. Birincisi tamamen ödendi. İkinci iş 500 TL, kartına 300 TL ödenmiş; sonra bu işin 400 TL'lik malı geri geldi. Müşteri 200 TL alacaklı oldu, üç şıkta da bu böyle ve kartta borç kalmaz. İkinci işin kartında ne yazsın?
-   **A (öneri): Uç durum, böyle kalsın** — bu iki sayı denetlenmez, program bugün ne yazıyorsa o kalır. **B:** Tutar 100, Alınan 100 (fazla ödenen 200 avansa geçti). **C:** Tutar 300, Alınan 300 (tek işli müşterideki gibi ödenen para kartta görünmeye devam eder).
-2. **Karttan önce ödenmiş para ve iade (Uç durum değil; eski karar KS38-3 = A ile yeni karar S-258-62 = A yan yana).** 900 TL'lik iş, 300 TL peşin alındı, kalan 600 taksitlendirildi. Sonra 200 TL'lik mal geri geldi. Kalan borç iki okumada da 400. Eski karar: "iade önce kartın dışındaki kısmı kapatır, o para karta geçer" → kartta
+   **A (öneri): Uç durum, böyle kalsın** — bu iki sayı denetlenmez, program bugün ne yazıyorsa o kalır. **B:** Tutar 100, Alınan 100 (fazla ödenen 200 avansa geçti). **C:** Tutar 300, Alınan 300 (ödenen para kartta görünmeye devam eder).
+2. **Karttan önce ödenmiş para ve iade (Uç durum değil; eski karar KS38-3 = A ile yeni karar S-258-62 = A yan yana).** 900 TL'lik işin 600'ünü taksitlendirdiniz, taksite girmeyen 300'ü aynı gün (ya da sonra) cariden aldınız. Sonra 200 TL'lik mal geri geldi. Kalan borç iki okumada da 400. Eski karar: "iade önce kartın dışındaki kısmı kapatır, o para karta geçer" → kartta
    Tutar 600, Alınan 200, Kalan 400. Yeni kararın sözü: "iade kendi işinin açık taksitinden düşer" → Tutar 400, Alınan 0, Kalan 400. **A (öneri):** eski karar sürsün (600 / 200 / 400; kâhin bugün bunu uygular). **B:** yeni kural bunu da kapsasın (400 / 0 / 400). **C:** iki sayı denetlenmesin, yalnız Kalan.
+   Not: 300 TL kartın gününden ÖNCEKİ bir günde alınmışsa program modeli bugün de 400 / 0 / 400 verir (bakım 54'te de öyleydi); soru yalnız aynı gün ve sonrası içindir.
 
 ### BAŞ MİMAR GÖRSÜN (bakım 55)
 - Fatura iptali: yukarıdaki S155 sonucu kullanıcıya görünen bir değişikliktir (önce ödeme, sonra şüpheliye alma, sonra fatura iptali → artık ret). Karar metinleri (S-258-59 = A, S155 = A) bunu açıkça söylemez, birlikte uygulanınca çıkar.
