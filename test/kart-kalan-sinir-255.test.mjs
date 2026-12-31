@@ -281,7 +281,8 @@ describe("2.5.5 para-3 — kartın Kalan'ı ve yeni kart sınırı", { timeout: 
     const { totals: t } = await kartOku(id);
     assert.deepEqual([kurus(t.total), kurus(t.paid), kurus(t.remaining), await bakiye(C)], [800, 500, 300, 300].map(tl));
   });
-  it("L16 silinen ikinci kart geri yüklenir; arada 400 alınmışsa yüklenmez", async () => {
+  // 2.5.8 S-258-12 = A: arada alınan 400 sırayla kartlara sayılır, kart yine döner (önceden ret).
+  it("L16 silinen ikinci kart geri yüklenir; arada 400 alınmışsa da", async () => {
     const geri = async id => {
       const oge = (await p.ok("Silinenler", p.api.get(p.w("").replace("/api/workspace/", "/api/admin/trash")))).find(row => row.id === `plan:${id}`);
       assert.ok(oge, "kart Silinenler'de");
@@ -295,9 +296,9 @@ describe("2.5.5 para-3 — kartın Kalan'ı ve yeni kart sınırı", { timeout: 
     const iki = await l7();
     await p.ok("kartı sil", p.api.del(p.w(`plans/${iki.son}`)));
     await bagsiz(iki.C, 400);
-    const red = await geri(iki.son);
-    assert.equal(red.status, 409);
-    assert.match(red.error || red.data.error, /taksitlendirilebilecek borç 200,00 TL, kartın kalanı 600,00 TL/);
+    const donen = await geri(iki.son);
+    assert.equal(donen.status, 200, JSON.stringify(donen.data).slice(0, 400));
+    assert.deepEqual([(await kart(iki.ilk)).sayi.at(-1), (await kart(iki.son)).sayi.at(-1)], [0, 500].map(tl));
   });
   it("L17 Borçta Kalsın ile kapatılan ikinci kartın borcu yeniden kart açtırmaz", async () => {
     const { C, son } = await l7();
