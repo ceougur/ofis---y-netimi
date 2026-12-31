@@ -26,7 +26,14 @@ const HUCRELER = {
   IKI: { adim: [borcYaz("01.11", 5000), supheli("05.11", 1000), supheli("06.11", 2000), tahsilat("10.11", 1300), degersiz("12.11", 400), tahsilat("28.01", 100)], toplam: "5000/1800" },
   GUN: { adim: [borcYaz("01.11", 4000), supheli("10.11", 2000), tahsilat("11.11", 500), degersiz("11.11", 300)], toplam: "4000/800" },
   IPTAL: { adim: [borcYaz("01.11", 2000), fatura("02.11", 800), iptal("03.11", 0), supheli("05.11", 1500), tahsilat("10.11", 200)], toplam: "2000/200" },
+  // S-258-60 = A: kalan borcun TAMAMI şüphelide. Ödemesi olmayan HEPSI ile borcu biten BITEN'e toplam satırı yazılmaz (EK-1 M12).
+  TAMAMI: { adim: [borcYaz("01.11", 1000), tahsilat("02.11", 200), supheli("05.11", 800)], toplam: "1000/200" },
+  TAMFAT: { adim: [fatura("03.11", 1000), tahsilat("04.11", 200), supheli("05.11", 800), tahsilat("28.01", 100)], toplam: "1000/300" },
+  TAMDEG: { adim: [borcYaz("01.11", 1000), supheli("05.11", 1000), degersiz("10.11", 400)], toplam: "1000/400" },
+  HEPSI: { adim: [borcYaz("01.11", 800), supheli("05.11", 800)], toplam: "800/0" },
 };
+/** Yeni yılın açılışında carinin satırları: `açıklama borç/alacak`. */
+const satirlar = async (p, C) => (await p.ok("cari", p.api.get(p.w(`accounts/${C}`)))).ledger.filter(row => row.date === "2027-01-01").map(row => `${row.note} ${row.debit || 0}/${row.credit || 0}`);
 
 const ikili = (borc, alacak) => `${kurus(borc) / 100}/${kurus(alacak) / 100}`;
 /** Bir carinin Borç / Alacak toplamı üç yerde: cari kartı, Cari Listesi, Cari Ekstresi'nin TOPLAM satırı. */
@@ -52,8 +59,18 @@ describe("Devirden sonra Borç / Alacak toplamı = devredilmemiş ikiz (ET-03)",
     assert.deepEqual(await yurut(true, HUCRELER, toplamlar), beklenen, "devirli");
   });
 
-  it("Sadece Bakiyeyi Aktar: tek satır düzeni değişmez (açık 550 + şüpheli 2.500; Ocak tahsilatı 700)", async () => {
-    assert.deepEqual(await yurut(true, { A5: HUCRELER.A5 }, toplamlar, "sadece-bakiye"), { A5: ucu("3050/700", 2350) });
+  it("kalanı bütünüyle şüphelide olan carinin açılış satırları; ödemesi olmayana ve borcu bitene toplam satırı yazılmaz", async () => {
+    const BITEN = { adim: [borcYaz("01.11", 500), tahsilat("02.11", 500)] };
+    assert.deepEqual(await yurut(true, { TAMAMI: HUCRELER.TAMAMI, TAMDEG: HUCRELER.TAMDEG, HEPSI: HUCRELER.HEPSI, BITEN }, satirlar), {
+      TAMAMI: ["Devir — Borç Toplamı 200/0", "Devir — Alacak Toplamı 0/200", "Devir: Şüpheli Alacak (Kayıt 05.11.2026) 800/0"],
+      TAMDEG: ["Devir — Borç Toplamı 400/0", "Devir — Alacak Toplamı 0/400", "Devir: Şüpheli Alacak (Kayıt 05.11.2026) 600/0"],
+      HEPSI: ["Devir: Şüpheli Alacak (Kayıt 05.11.2026) 800/0"],
+      BITEN: [],
+    });
+  });
+
+  it("Sadece Bakiyeyi Aktar: tek satır düzeni değişmez (açık 550 + şüpheli 2.500; Ocak tahsilatı 700; tamamı şüphelide 800)", async () => {
+    assert.deepEqual(await yurut(true, { A5: HUCRELER.A5, TAMAMI: HUCRELER.TAMAMI }, toplamlar, "sadece-bakiye"), { A5: ucu("3050/700", 2350), TAMAMI: ucu("800/0", 800) });
   });
 
   it("ikinci devir: şüphelili cari = şüphelisiz ikizi (3.050 açılış; 700 tahsilat + 200 Değersiz)", async () => {
