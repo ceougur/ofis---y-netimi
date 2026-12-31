@@ -7,8 +7,11 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { BANK, acceptanceBase, bootBank, integrityOk, must, openPos, posInvoice, settle, ziraatPos } from "./banka-220-pos-ortak.mjs";
-import { rawRun } from "./banka-210-ortak.mjs";
+import { boot, rawRun } from "./banka-210-ortak.mjs";
+import { at } from "./fixtures/devir-d4b2-ortak.mjs";
 import { lockAndWait } from "./fixtures/donma-bekle.mjs";
+import { devret } from "./fixtures/ikiz-255-ortak.mjs";
+import { islemler, saat } from "./fixtures/para-254-ortak.mjs";
 import { pdfText, xlsxRows } from "./fixtures/rapor-dosya-oku.mjs";
 import { createUser } from "./helpers.mjs";
 
@@ -177,5 +180,36 @@ describe("2.5.8 ET-10 — Gider Raporu faturasız gideri de gösterir", () => {
     assert.deepEqual(satirlar(await rapor(aralik)), [["Aralık 2026", "Kasa Çıkışı", "770.90", "0", "0", 2500]]);
     assert.equal(await gelirTablosu(aralik), 2500);
     assert.equal(toplam(await rapor(EKIM)), 1331075);
+  });
+});
+
+describe("2.5.8 ET-10 — devredilmiş dosya ve arşiv yılı", () => {
+  it("geçen yılın giderleri yalnız arşivde, yeni yılınkiler yalnız yeni dosyada; kapanış ve açılış maddeleri gider yazılmaz", async () => {
+    const s = saat("2026-12-10");
+    const side = await boot({ now: s.now });
+    try {
+      const company = (await side.api.post("/api/companies", { name: "Devreden" })).data.company.id;
+      const yeni = islemler(side.api, company);
+      const arsiv = islemler(side.api, company, url => `${at(url, company)}&hofArchive=2026`);
+      const cari = await yeni.cari("Hasan Çınar");
+      const kasa = (amount, date) => yeni.ok("Kasa çıkışı", side.api.post(yeni.w("cash"), { kind: "out", amount: String(amount), date, description: "Kargo", cashForce: true }));
+      await yeni.kayit(cari, "debt", 900, "2026-12-01");
+      await yeni.kayit(cari, "credit", 40, "2026-12-02");
+      await kasa(70, "2026-12-03");
+      s.gun("2027-01-05");
+      await devret(side.api, company);
+      await kasa(25, "2027-01-05");
+      const oku = async (q, yil) => {
+        const aralik = `from=${yil}-01-01&to=${yil}-12-31`;
+        const rapor = await q.rapor("gider-raporu", aralik);
+        const gelir = await q.rapor("gelir-tablosu", aralik);
+        return [rapor.rows.map(row => [row[1], kurus(row[5])]), gelir.rows.filter(row => GIDER_KALEMLERI.includes(row[1])).reduce((sum, row) => sum + kurus(row.at(-1)), 0)];
+      };
+      assert.deepEqual(await oku(arsiv, 2026), [[["Kasa Çıkışı", 7000], ["Alacak Yaz", 4000]], 11000], "arşiv yılı");
+      assert.deepEqual(await oku(yeni, 2027), [[["Kasa Çıkışı", 2500]], 2500], "yeni yıl");
+      assert.deepEqual((await oku(yeni, 2026))[0], [], "yeni dosyada geçen yıl");
+    } finally {
+      await side.server.close();
+    }
   });
 });
