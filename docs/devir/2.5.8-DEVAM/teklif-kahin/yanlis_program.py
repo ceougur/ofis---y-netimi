@@ -65,6 +65,10 @@ YANLISLAR = [
        'if all(max(0, r["miktar"] - self._say(ad, k)[0]) == 0 for k, r in s["satirlar"].items() if self._say(ad, k)[0]):')]),
     ("y20", "Kopyada kaynağın iptal tarihi değil, siparişi KAPALI olsa da kopya yazılır (G36, Y9)",
      [('            self._siparise_yazilir_mi(siparis)\n            if self._fazla_mi(siparis, k["bag"]', '            if self._fazla_mi(siparis, k["bag"]')]),
+    ("y21", "Yalnız TOPLAM değişince düşen avans yeniden bulunmaz, eski düşen avansla bölünür (G58)",
+     [('            if degisti:\n', '            if any(yeni[a] != onceki[a] for a in ("pesin", "plan", "secim")):\n'), ('        f.update(yeni)\n', '        onceki = dict(f)\n        f.update(yeni)\n')]),
+    ("y22", "Yalnız PEŞİN değişince düşen avans yeniden bulunmaz (G58)",
+     [('            if degisti:\n', '            if any(yeni[a] != onceki[a] for a in ("toplam", "plan", "secim")):\n'), ('        f.update(yeni)\n', '        onceki = dict(f)\n        f.update(yeni)\n')]),
 ]
 
 
@@ -87,6 +91,7 @@ def yurut(mod, olaylar):
 def ana():
     p = argparse.ArgumentParser()
     p.add_argument("--dizi", type=int, default=400)
+    p.add_argument("--yalniz", default="", help="ör. y04,y21")
     a = p.parse_args()
     senaryolar = [json.load(open(y, encoding="utf-8")) for y in sorted(glob.glob(os.path.join(SIP, "senaryolar", "*.json")))]
     saglam = yukle("saglam", KAYNAK)
@@ -97,6 +102,8 @@ def ana():
     dogru = [yurut(saglam, d) for d in diziler]
     kacan = 0
     for ad, anlam, degisim in YANLISLAR:
+        if a.yalniz and ad not in a.yalniz.split(","):
+            continue
         k = KAYNAK
         for eski, yeni in degisim:
             if k.count(eski) != 1:
@@ -107,7 +114,7 @@ def ana():
         n = sum(yurut(mod, d) != c for d, c in zip(diziler, dogru))
         kacan += not yakalayan
         print(f"{ad} {'yakalandı' if yakalayan else 'KAÇTI'}  senaryo: {' '.join(yakalayan) or '-'}  · rastgele {n}/{a.dizi}  · {anlam}", flush=True)
-    print(f"{len(YANLISLAR)} yanlış program, senaryolardan geçen {kacan}")
+    print(f"{len(a.yalniz.split(',')) if a.yalniz else len(YANLISLAR)} yanlış program, senaryolardan geçen {kacan}")
 
 
 if __name__ == "__main__":

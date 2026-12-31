@@ -262,6 +262,94 @@
    "fatura": "F1"
   }
  ],
+ "1f EN KISA: siparişsiz taslak, ilk vade 1 gün önce": [
+  {
+   "olay": "cari_ac",
+   "bugun": "2026-10-01",
+   "cari": "M1"
+  },
+  {
+   "olay": "tahsilat",
+   "bugun": "2026-10-01",
+   "ad": "P1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "tutar": "5000.00"
+  },
+  {
+   "olay": "fatura_yaz",
+   "bugun": "2026-10-05",
+   "ad": "F1",
+   "tur": "taslak",
+   "siparis": null,
+   "cari": "M1",
+   "tarih": "2026-10-05",
+   "satirlar": [
+    {
+     "satir": null,
+     "urun": "A",
+     "miktar": "250",
+     "birimFiyat": "120"
+    }
+   ],
+   "toplam": "30000.00",
+   "taksit": {
+    "adet": 5,
+    "ilkVade": "2026-10-04",
+    "aralik": 1
+   },
+   "onceAvansiDus": true
+  },
+  {
+   "olay": "taslagi_kaydet",
+   "bugun": "2026-10-05",
+   "fatura": "F1"
+  }
+ ],
+ "1g EN KISA: siparişsiz taslak, ilk vade fatura günü": [
+  {
+   "olay": "cari_ac",
+   "bugun": "2026-10-01",
+   "cari": "M1"
+  },
+  {
+   "olay": "tahsilat",
+   "bugun": "2026-10-01",
+   "ad": "P1",
+   "cari": "M1",
+   "tarih": "2026-10-01",
+   "tutar": "5000.00"
+  },
+  {
+   "olay": "fatura_yaz",
+   "bugun": "2026-10-05",
+   "ad": "F1",
+   "tur": "taslak",
+   "siparis": null,
+   "cari": "M1",
+   "tarih": "2026-10-05",
+   "satirlar": [
+    {
+     "satir": null,
+     "urun": "A",
+     "miktar": "250",
+     "birimFiyat": "120"
+    }
+   ],
+   "toplam": "30000.00",
+   "taksit": {
+    "adet": 5,
+    "ilkVade": "2026-10-05",
+    "aralik": 1
+   },
+   "onceAvansiDus": true
+  },
+  {
+   "olay": "taslagi_kaydet",
+   "bugun": "2026-10-05",
+   "fatura": "F1"
+  }
+ ],
  "2 silinen taksitli fatura, araya eski borç girdikten sonra geri yüklenir": [
   {
    "olay": "cari_ac",
