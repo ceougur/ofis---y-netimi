@@ -168,7 +168,7 @@ describe("Uzun Doğrulama Kapısı — beklenen liste ↔ matris", () => {
     // Maliyet güvencesi: depo özel yapılırsa (dakikalar ücretli) uzun işler hiç başlamaz.
     for (const job of ["mutabakat", "mutabakat_uzun", "guvenilirlik", "kahin_ebelge", "kahin_cari", "kahin_tutar", "ikiz", "kapi"]) assert.match(blockOf(job), /\n {4}if: .*\(!github\.event\.repository\.private\)/, `${job}: yalnız herkese açık depoda`);
     // Tek sıralı uzun mutabakat (kullanıcı önerisi + baş mimar kararı 10.10.2026): 10.000 işlem, her işlemde doğrulama, kapıda bekleniyor.
-    // 29.12.2026: tek işe sığmadığı için dört bölümde; her bölüm aynı diziyi yürütür, bölümler 1 … 10.000'i boşluksuz ve çakışmasız kapsar (doğrulanmayan işlem kalmaz).
+    // 29.12.2026: tek işe sığmadığı için bölümlere ayrıldı (31.12.2026: altı bölüm; 8601-10000 bölümü 296 dk sürmüştü); her bölüm aynı diziyi yürütür, bölümler 1 … 10.000'i boşluksuz ve çakışmasız kapsar (doğrulanmayan işlem kalmaz).
     assert.match(blockOf("mutabakat_uzun"), /--islem 10000 --tohum \d+ --tohumlar 1 --bolum \$\{\{ matrix\.bolum \}\}\n/);
     const parts = [...expected].filter(name => name.startsWith("mutabakat-uzun-10000-")).map(name => name.split("-").slice(-2).map(Number)).sort((a, b) => a[0] - b[0]);
     assert.equal(parts.reduce((next, [from, to]) => (from === next && to >= from ? to + 1 : NaN), 1), 10001, `bölümler 1 … 10.000'i kapsamıyor: ${JSON.stringify(parts)}`);

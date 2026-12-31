@@ -71,7 +71,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        bolum: [1-5000, 5001-7000, 7001-8600, 8601-10000]
+        bolum: [1-5000, 5001-7000, 7001-8600, 8601-9100, 9101-9550, 9551-10000]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -239,4 +239,4 @@ jobs:
           NEEDS_JSON: ${{ toJSON(needs) }}
         run: >-
           node tools/kanit.mjs kapi kanit --commit "$GITHUB_SHA"
-          --beklenen ikiz-tohum3-1000,kahin-ebelge-tohum1-5-islem300,kahin-cari-tohum1-30-islem120,kahin-tutar-tohum1-20-adet200,mutabakat-uzun-10000-1-5000,mutabakat-uzun-10000-5001-7000,mutabakat-uzun-10000-7001-8600,mutabakat-uzun-10000-8601-10000,mutabakat-ubuntu-latest-tohum1,mutabakat-ubuntu-latest-tohum2,mutabakat-ubuntu-latest-tohum3,mutabakat-ubuntu-latest-tohum4,mutabakat-ubuntu-latest-tohum5,mutabakat-ubuntu-latest-tohum6,mutabakat-ubuntu-latest-tohum7,mutabakat-ubuntu-latest-tohum8,mutabakat-ubuntu-latest-tohum9,mutabakat-ubuntu-latest-tohum10,mutabakat-windows-latest-tohum1,guvenilirlik-ubuntu-latest-bos-tohum1,guvenilirlik-ubuntu-latest-bos-tohum2,guvenilirlik-ubuntu-latest-bos-tohum3,guvenilirlik-ubuntu-latest-bos-tohum4,guvenilirlik-ubuntu-latest-bos-tohum5,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum1,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum2,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum3,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum4,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum5,guvenilirlik-windows-latest-bos-tohum1
+          --beklenen ikiz-tohum3-1000,kahin-ebelge-tohum1-5-islem300,kahin-cari-tohum1-30-islem120,kahin-tutar-tohum1-20-adet200,mutabakat-uzun-10000-1-5000,mutabakat-uzun-10000-5001-7000,mutabakat-uzun-10000-7001-8600,mutabakat-uzun-10000-8601-9100,mutabakat-uzun-10000-9101-9550,mutabakat-uzun-10000-9551-10000,mutabakat-ubuntu-latest-tohum1,mutabakat-ubuntu-latest-tohum2,mutabakat-ubuntu-latest-tohum3,mutabakat-ubuntu-latest-tohum4,mutabakat-ubuntu-latest-tohum5,mutabakat-ubuntu-latest-tohum6,mutabakat-ubuntu-latest-tohum7,mutabakat-ubuntu-latest-tohum8,mutabakat-ubuntu-latest-tohum9,mutabakat-ubuntu-latest-tohum10,mutabakat-windows-latest-tohum1,guvenilirlik-ubuntu-latest-bos-tohum1,guvenilirlik-ubuntu-latest-bos-tohum2,guvenilirlik-ubuntu-latest-bos-tohum3,guvenilirlik-ubuntu-latest-bos-tohum4,guvenilirlik-ubuntu-latest-bos-tohum5,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum1,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum2,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum3,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum4,guvenilirlik-ubuntu-latest-surum-2.0.19-zincir-tohum5,guvenilirlik-windows-latest-bos-tohum1

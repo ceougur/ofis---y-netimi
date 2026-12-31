@@ -91,8 +91,8 @@ const veriYukle = async (target, file) => {
   await target.waitForSelector("#hof-sidecard", { timeout: 60000 });
 };
 
-// ---------- Veri (bir kez; YENİ kodun sunucusu — sunucu iki kodda aynı) ----------
-const { createApp: createYeni } = await import(pathToFileURL(path.join(YENI, "server", "app.mjs")).href);
+// ---------- Veri (bir kez; ESKİ kodun sunucusu — yeni kod kendi kopyasını açılışta göçürür; tersi olursa eski kod yeni şemayı yalnız okur) ----------
+const { createApp: createTohum } = await import(pathToFileURL(path.join(ESKI, "server", "app.mjs")).href);
 const { basicScenario } = await import(pathToFileURL(path.join(YENI, "test", "fixtures", "devir-d4b2-ortak.mjs")).href);
 const { buildXlsx } = await import(pathToFileURL(path.join(YENI, "server", "lib", "xlsx-write.mjs")).href);
 const startXlsx = path.join(root, "baslangic.xlsx");
@@ -100,7 +100,7 @@ writeFileSync(startXlsx, buildXlsx([{ name: "Kayıtlar", columns: ["Ad Soyad", "
 const seedDir = path.join(root, "tohum");
 const ids = {};
 {
-  const app = createYeni({ ...options, dataDir: path.join(seedDir, "data"), backupDir: path.join(seedDir, "backups") });
+  const app = createTohum({ ...options, dataDir: path.join(seedDir, "data"), backupDir: path.join(seedDir, "backups") });
   const { port } = await app.listen(0, "127.0.0.1");
   const context = await newContext();
   const page = await login(context, port, "admin", PASS);
@@ -262,7 +262,7 @@ try {
     const a = JSON.stringify(eski.ekran[name]);
     // 2.5.5: Rapor Merkezi'nin sol listesine üç rapor eklendi, bir ad kısaldı. Bilinen farklar tek tek geri alınır (her biri tam bir kez bulunmalı); kalan sayfa eskiyle aynı olmalı.
     let b = JSON.stringify(yeni.ekran[name]);
-    if (name === "KDV Özeti") {
+    if (name === "KDV Özeti" && !a.includes("Mali Tablolar")) {
       const madde = (id, ad) => JSON.stringify(` <button type="button" class="hof-rc-item " data-report="${id}" aria-current="false">${ad}</button>`).slice(1, -1);
       const grup = JSON.stringify('<div class="hof-rc-group"><p><span aria-hidden="true">•</span>Mali Tablolar</p>').slice(1, -1);
       const farklar = [
