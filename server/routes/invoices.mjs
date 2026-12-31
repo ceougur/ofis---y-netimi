@@ -3682,8 +3682,37 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     for (const [planId, cut] of Object.entries(cuts)) {
       const total = Number(store.get("SELECT total FROM plans WHERE id = ? AND deleted_at IS NULL", planId)?.total);
       if (!Number.isFinite(total) || !plans()?.growForInvoice) continue;
-      if (plans().growForInvoice(user, planId, Number(cut) || 0, roundMoney(total + (Number(cut) || 0)), note, { items: Array.isArray(items[planId]) ? items[planId] : null, unplanned: unplannedCut(cut, items[planId]) })) touched.plans.add(planId);
+      if (plans().growForInvoice(user, planId, Number(cut) || 0, roundMoney(total + (Number(cut) || 0)), note, { items: Array.isArray(items[planId]) ? items[planId] : null, unplanned: unplannedCut(cut, items[planId]) })) {
+        touched.plans.add(planId);
+        (touched.grown ||= []).push({ id: planId, grow: Number(cut) || 0 });
+      }
     }
+  }
+
+  // S-258-14 = A (ET-14): since'ten sonra kaydedilmiş iade faturalarının planIds kartlarından (geri yüklenen borcun kartları) kestiği tutar geri konur, action yapılır, aynı tutar bugünkü sırayla
+  // (vadesi en önce gelen açık taksitten; kaydın taksitlere bölünmemiş payı yine o kısımdan) yeniden kesilir ve kesim kaydı yenilenir. Öbür kartların kesimi değişmez. action'a yeniden kesen
+  // işlev verilir (dönüşü değişen kartlar). Stoktan iadenin eşi: routes/stock.mjs recutReturns.
+  function recutReturns(user, accountId, since, planIds, action) {
+    const touched = { plans: new Set() };
+    const rows = [];
+    for (const row of store.all("SELECT id, payment_json AS paymentJson FROM invoices WHERE account_id = ? AND +kind = 'sale_return' AND +status = 'issued' AND created_at > ? AND payment_json LIKE '%coverCuts%' ORDER BY rowid", accountId, since)) {
+      const { coverCuts = {}, coverCutItems = {} } = parseJson(row.paymentJson, {});
+      const cuts = Object.fromEntries(Object.entries(coverCuts).filter(([planId, cut]) => planIds.includes(planId) && Number(cut) > 0.005));
+      if (Object.keys(cuts).length) rows.push({ id: row.id, all: { coverCuts, coverCutItems }, cuts, items: coverCutItems || {} });
+    }
+    for (const { id, cuts, items } of [...rows].reverse()) restoreCuts(user, { id, paymentJson: JSON.stringify({ coverCuts: cuts, coverCutItems: items }) }, touched, "Borç Yaz geri yüklendi");
+    return action(() => {
+      for (const { id, all, cuts, items } of rows) {
+        for (const [planId, cut] of Object.entries(cuts)) {
+          const log = [];
+          const loose = unplannedCut(cut, items[planId]);
+          const done = plans().shrinkPlan(user, planId, Number(cut) || 0, "Borç Yaz geri yüklendi", { log, share: { planned: roundMoney(cut - loose), loose } });
+          [all.coverCuts[planId], all.coverCutItems[planId]] = [done, log];
+        }
+        store.run("UPDATE invoices SET payment_json = json_set(payment_json, '$.coverCuts', json(?), '$.coverCutItems', json(?)) WHERE id = ?", JSON.stringify(all.coverCuts), JSON.stringify(all.coverCutItems), id);
+      }
+      return [...touched.plans];
+    });
   }
 
   // Kesimi kesin reddedecek e-Belge sorunları (satıcı, alıcı, iade referansı, tür karışımı). Hesaplama ucu (calc) da aynısını döner (B7).
@@ -4205,7 +4234,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // da varsa o borç kendi vadesiyle carinin kuyruğuna döner; tahsilatı avans); öbür kartlar borçtan büyük kalırsa küçülür (fazlası avans), borcu kalmayan kapanır.
       if (saleKind && plans()?.settleCoverOnCancel) for (const planId of plans().settleCoverOnCancel(user, invoice.accountId, `Fatura iptali ${invoice.number || ""}`.trim(), { coverIds })) touched.plans.add(planId);
       // İade iptali: asıl faturanın taksit kartı iadeyle küçüldüyse geri büyür (müşteri borcu yine taksitlerde izlenir).
-      if (invoice.kind === "sale_return" && plans()?.shrinkPlan) undoReturnCuts(user, invoice, touched, `İade iptali ${invoice.number}`, { ownWithoutRecord: true });
+      if (invoice.kind === "sale_return" && plans()?.shrinkPlan) {
+        undoReturnCuts(user, invoice, touched, `İade iptali ${invoice.number}`, { ownWithoutRecord: true });
+        plans().settleGrown?.(user, invoice.accountId, touched.grown, `İade iptali ${invoice.number}`);
+      }
       // v2.0.17: iptal edilen belgenin mahsup fişleri ve ona bağlanmış tahsilat/ödemelerin bağı kalkar (satırlar kalır,
       // kapama yeniden hesaplanır: otomatik en eski açık faturaya).
       store.run("DELETE FROM invoice_offsets WHERE invoice_id = ? OR (counter_type = 'invoice' AND counter_id = ?)", invoice.id, invoice.id);
@@ -6994,5 +7026,5 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     doc.paymentDraft = {};
     return writeDraft(user, doc);
   }
-  return { pendingCoverCuts, openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, doubtfulHoldingsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, searchItems, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, settleLegacyHeld, ownCardHeld, heldInvoicesOf, coverKeptClass, coverKeptLeft, keepSplit, keptPlanIds, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
+  return { recutReturns, pendingCoverCuts, openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, doubtfulHoldingsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, searchItems, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, settleLegacyHeld, ownCardHeld, heldInvoicesOf, coverKeptClass, coverKeptLeft, keepSplit, keptPlanIds, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
 }
