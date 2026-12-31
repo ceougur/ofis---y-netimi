@@ -283,7 +283,7 @@ export function allocateDoubtful({ records = [], provisions = [], credits = [], 
             collect(record, Infinity);
           }
         }
-        if (left > 0 && later.some(record => (state.get(record.id)?.remaining ?? 0) > 0)) kept.set(credit.key, left);
+        if (left > 0 && later.length) kept.set(credit.key, left);
       }
       done.add(credit.ref ?? credit.key);
       if (hit.records.length || credit.target) allocations.set(credit.key, hit);

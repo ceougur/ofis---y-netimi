@@ -198,6 +198,18 @@ describe("Aynı gün önce ödeme, sonra şüpheli: faturaya bağlı ödeme ve e
     }
   });
 
+  it("kayıt sonraki ödemeyle kapanmış, müşteri 100 alacaklıyken: sabah ödemesi silinip geri yüklenince hiç silinmemiş gibi", async () => {
+    const [C, f] = await faturali("Avanslı Müşteri", 500);
+    await p.kayit(C, "in", 100, DUN, { invoiceId: f.id });
+    await supheli(C, 400, DUN);
+    await p.kayit(C, "in", 500, GUN);
+    const once = await hal(C);
+    assert.deepEqual(once, [-100, 0, [0], [100, 0]]);
+    await sil(C, 100);
+    await geriYukle("Avanslı Müşteri", "account-entry");
+    assert.deepEqual(await hal(C), once);
+  });
+
   it("ödeme de ardından alınan kayıt da silinip geri yüklenince hiç silinmemiş gibi", async () => {
     const [C, f] = await faturali("İkisi Silinen", 500);
     await p.kayit(C, "in", 100, GUN, { invoiceId: f.id });
@@ -207,6 +219,19 @@ describe("Aynı gün önce ödeme, sonra şüpheli: faturaya bağlı ödeme ve e
     assert.deepEqual(await hal(C), [400, 400, [], [0]]);
     await geriYukle("İkisi Silinen", "doubtful");
     assert.deepEqual(await hal(C), [400, 0, [400], [100]]);
+  });
+
+  it("bağlı ödeme ne normal borca ne kendi faturasının şüpheli payına sığıyorsa açık nedenle reddedilir, hiçbir şey değişmez", async () => {
+    // 200 fatura + 300 Borç Yaz; sabah 100 faturaya, kalan 400 şüpheliye. 450'nin en çok 200'ü faturanın payından düşer, 250'si normal caride kalırdı; normal borç 100.
+    const [C, f] = await faturali("Sığmayan Bağlı", 200);
+    await p.kayit(C, "debt", 300, "2026-11-02");
+    await p.kayit(C, "in", 100, GUN, { invoiceId: f.id });
+    await supheli(C, 400, GUN);
+    const once = await hal(C);
+    assert.deepEqual(once, [400, 0, [400], [100]]);
+    const r = await duzelt(C, 100, { amount: "450" });
+    assert.deepEqual([r.status, r.code], [409, "doubtful-normal-exceeds"], r.error);
+    assert.deepEqual(await hal(C), once);
   });
 
   it("bağlı ödemenin günü düzeltilince baştan o günde yazılmış gibi", async () => {

@@ -1361,9 +1361,9 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
       return null;
     }
     // S-255-33 = A: kabulün ölçüsü 2.5.4'ünkü — Dönem Kilidi'nin faturaya yazdırmadığı kısım şüpheliden düşmüş sayılmaz (düzeltmede iki hâl de öyle ölçülür: eskiden yazılmış tutar korunur, artışı reddedilir).
-    // 2.5.8: aynı gün kuralının tuttuğu tahsilatta ölçü yazımdan sonraki hâldir — kayıt kapanmışsa (ör. tamamı Değersiz) sınır yoktur, borcu aşan kısım avanstır.
+    // 2.5.8 (S-258-59): aynı gün kuralı bu tahsilattan kalkınca (kept = false) ölçü 2.5.7'ninkidir — açık şüpheli yoksa (ör. tamamı Değersiz) sınır da yoktur, borcu aşan kısım avanstır.
     return (entryId, kept = later) => {
-      if (!((kept ? doubtful().headroom(account.id) : room).openMinor > 0)) return;
+      if (!kept && !(room.openMinor > 0)) return;
       const shareMinor = Math.min(amountMinor, doubtful().allocatedMinor?.(account.id, entryId, { uncut: true }) ?? 0);
       dayCheck(amountMinor - shareMinor, shareMinor);
       amountCheck(amountMinor - shareMinor, shareMinor);
