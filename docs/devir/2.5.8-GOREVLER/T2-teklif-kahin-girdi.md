@@ -111,3 +111,9 @@ Burada yazılan, yukarıdaki genel cümlenin önüne geçer. [BUGÜN] = yayında
 ### Beklenen çıktı
 - N23. `nedenler` aynı anda geçerli BÜTÜN nedenlerdir; model ilk nedende durmaz.
 - N24. Bu bölümden sonra modelin SORU listesi boşalır. Yine de iki türlü okunan bir yer bulunursa uydurulmaz, SORU yazılır ve model yalnız orada susar.
+
+### Son dört soru (31.12.2026; BAŞ MİMAR KARARI, kullanıcıya gösterilecek; model bakımı teklif-fatura paketiyle toplu)
+- N25 (SORU 1). Siparişli fatura silindi, sonra siparişin carisi başka müşteriye çevrildi; fatura geri yüklenirse kendi carisiyle ve siparişe BAĞSIZ döner (N11'in kopya için söylediği gibi). Siparişin kalan miktarı değişmez.
+- N26 (SORU 2). Siparişi silinmiş teklif reddedildi ya da silindi; eski sipariş geri yüklenirse kabul edilir ve teklif yeniden "Kabul Edildi" olur (silinmiş teklif silinmiş kalır, siparişin teklif numarası yazılı durur). Program bunu iletisinde söyler.
+- N27 (SORU 3). Siparişi silinmiş teklifin reddi geri alınırsa durumu, geçerlilik tarihine göre "Bekliyor" ya da "Süresi Doldu"dur.
+- N28 (SORU 4). Bütün satırları siparişten kopmuş fatura sıradan faturadır; sonradan taksitlenirse "Önce Avansı Düş" İŞARETSİZ gelir (siparişsiz faturadaki gibi).

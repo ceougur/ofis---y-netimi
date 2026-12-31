@@ -53,6 +53,8 @@ Okunacaklar: `docs/devir/2.5.8-TEKLIF-PLANI.md` kural 3–11, 15, 16 ve bölüm 
 - S-258-54 = A (öneri; AYNEN "Üç soruya A") · Parça parça faturalanan siparişte kuruş farkı: böyle kalsın, kılavuza bir cümle yazılsın.
 - S-258-55 = A (öneri; aynı yanıt) · Kaporası düşülmüş taksitli fatura sonradan değişirse: kapora ilk kayıttaki tutarıyla kalsın (5.000); 36.000'e çıkan fatura 5 × 6.200, ilk aydan 1.200 kalır.
 - S-258-56 = A (öneri; aynı yanıt) · Taksiti süren müşteriden yeni iş için kapora: kural aynı kalsın; program kaporayı alırken ve faturayı keserken bunu açıkça yazsın.
+- BAŞ MİMAR KARARLARI (31.12.2026, modelin son dört sorusu; T2-teklif-kahin-girdi.md N25–N28): siparişin carisi değişmişken silinen siparişli fatura geri yüklenirse siparişe BAĞSIZ döner, siparişin kalanı değişmez · bütün satırları siparişten kopmuş fatura sıradan faturadır, sonradan taksitlenirse kutu İŞARETSİZ gelir.
+- KAPIDAKİ KARŞILAŞTIRMA (`npm run test:kahin-siparis`, `test:kahin-siparis-rastgele`; `test/bagimsiz/siparis/kos.mjs`): bugün 51 senaryonun 43'ü daha yazılmamış siparişten fatura adımında duruyor. Bu paket yolları açınca koşucuya o olayların çağrıları eklenir ve 51'i de sonuna kadar koşar; model değiştirilmez, fark çıkarsa ana oturuma yazılır.
 
 ## Bitti ölçüsü
 - Yeni testler: `test/siparis-fatura-258.test.mjs` (parça parça, düzenle, sil, iptal, geri yükle, iade, taslak, döviz, KDV dahil, iskonto; üç parçanın kuruş toplamı), `test/siparis-fatura-yaris-258.test.mjs` (iki kişi, çift tıklama, kopan bağlantı), `test/kapora-taksit-258.test.mjs` (yukarıdaki tablo, iki kod).
