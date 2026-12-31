@@ -120,6 +120,7 @@ function ensureInitialAdmin(store, config, log) {
 
 // Mutabakat kapısının tam taraması (v2.1.0, §3.11): arka planda bu aralıkla salt okuma.
 const INTEGRITY_SCAN_MINUTES = 15;
+const HEADER_LIMIT = 256 * 1024; // supervisor.mjs'teki ağ geçidiyle aynı
 
 // 2.4.9 B1 (docs/2.4.9-tasarim/B1-createApp-baglanti.md): açılış openDatabase'den SONRA düşerse (göç, kullanıcı aynası, bozuk tablo sayfası, kilit,
 // geç adımlar) kurulan her kaynak tersten geri alınır: şirket dosyasının bağlantısı SENKRON kapanır (çağıran hatayı aldığında dosya serbesttir —
@@ -1338,7 +1339,8 @@ function buildApp(overrides, opening) {
     await child.close({ reason: "company" });
     return true;
   }
-  const server = createServer((req, res) => {
+  // 2.5.8 (S-258-57): Fatura listesinde seçilen belgelerin PDF / Excel / ZIP adresi seçim büyüdükçe uzar (belge başına 37 harf); olağan 16 KB sınırı 445 belgede istek reddediyordu (431).
+  const server = createServer({ maxHeaderSize: HEADER_LIMIT }, (req, res) => {
     context.mobileSync?.izle(req, res); // 2.4.7 M3: başarılı yazma → özet tetiği
     dispatch(req, res).catch(error => {
       log.error("Beklenmeyen hata", error);

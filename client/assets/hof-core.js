@@ -331,6 +331,15 @@
   // yerine oturduktan sonra) beklemeden — yalnız kutu o arada değiştiyse. Dönen nesnenin owns(öğe) işlevi ekranın kendi "change" işleyicisinde bu kutuları atlamak içindir.
   // Uygula pencereyi yeniden çizecekse odaktaki kutunun satırı korunmalıdır (HOF.swapKeeping) — yoksa Enter / zaman aşımı yine kutuyu yeniden kurar.
   HOF.fullDate = value => /^(19|2\d)\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(String(value ?? ""));
+  // 2.5.8 (S-258-57): takvimde olmayan gün (31.11) ya da yarım yazım kutuda görünür ama değeri BOŞ okunur; form bunu "yazılmamış" sanıp vadesiz ya da başka günle kaydediyordu. Kaydet'ten önce
+  // sorulur; { input, message } ya da null. Hiç dokunulmamış eski değer (ör. 0026 yılı) ve ekranda olmayan kutu sayılmaz.
+  HOF.dateProblem = root => {
+    const wrong = node => node.validity?.badInput || (node.value && !HOF.fullDate(node.value) && node.value !== node.defaultValue);
+    const input = [...(root?.querySelectorAll('input[type="date"]') || [])].find(node => !node.disabled && wrong(node) && (node.closest("details:not([open])") || node.getClientRects().length));
+    if (!input) return null;
+    const label = input.closest("label")?.querySelector("span")?.firstChild?.textContent.trim();
+    return { input, message: `${label || "Tarih"} geçerli bir tarih değil. Takvimden seçin.` };
+  };
   HOF.dateEntry = (root, selector, apply, { wait = 700 } = {}) => {
     const pick = event => {
       const node = event.target;
@@ -1734,6 +1743,13 @@
         form.addEventListener("submit", async event => {
           event.preventDefault();
           error.textContent = "";
+          const wrongDate = HOF.dateProblem(form);
+          if (wrongDate) {
+            error.textContent = wrongDate.message;
+            wrongDate.input.closest(".hof-field")?.scrollIntoView({ block: "center" });
+            wrongDate.input.focus();
+            return;
+          }
           const missing = [...form.querySelectorAll("[required]")].find(input => !String(input.value || "").trim());
           if (missing) {
             const label = missing.closest(".hof-field")?.querySelector("span")?.textContent.replace(/\s*\*\s*$/, "").trim();

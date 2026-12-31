@@ -1386,6 +1386,12 @@
     error.textContent = "";
     const data = formData(form);
     if (next && pristine(data) && state.saved.length) return goWizard(state, state.legacy ? "legacy" : "done");
+    const wrongDate = HOF.dateProblem(form);
+    if (wrongDate) {
+      error.textContent = wrongDate.message;
+      wrongDate.input.focus();
+      return;
+    }
     const missing = [...form.querySelectorAll("[required]")].find(input => !String(input.value || "").trim());
     if (missing) {
       error.textContent = `"${missing.closest(".hof-field")?.querySelector("span")?.textContent.replace(/\s*\*\s*$/, "").trim()}" alanı boş bırakılamaz.`;

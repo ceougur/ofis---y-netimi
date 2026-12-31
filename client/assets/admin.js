@@ -1167,6 +1167,8 @@
   $("#adm-period").addEventListener("submit", event => {
     event.preventDefault();
     if (lockBusy) return HOF.toast(lockBusy, { type: "error" });
+    const wrongDate = HOF.dateProblem($("#adm-period"));
+    if (wrongDate) return HOF.toast(wrongDate.message, { type: "error" });
     const value = $("#adm-period-date").value;
     if (!value) return HOF.toast("Kilitlenecek son günü seçin.", { type: "error" });
     savePeriod(value);

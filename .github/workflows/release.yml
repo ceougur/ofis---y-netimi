@@ -146,6 +146,7 @@ jobs:
       - run: npm run test:yazma-tarama-256
       - run: npm run test:senaryo-gecmis-257
       - run: npm run test:senaryo-teklif-258
+      - run: npm run test:senaryo-form-258
       - run: npm run test:senaryo-silinenler-258
       - run: npm run test:senaryo-ana-ekran-256
       - run: npm run test:senaryo-kutular-256

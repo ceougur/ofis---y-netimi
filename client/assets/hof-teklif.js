@@ -675,10 +675,6 @@
     slot.scrollIntoView({ block: "nearest" });
   }
   // Takvimde olmayan (31.11.2026) ya da yarım yazılan gün: kutu yazılanı gösterir, değeri boştur; boş tarih sayılıp kaydedilmez.
-  function dateProblem(root) {
-    const input = [...(root?.querySelectorAll('input[type="date"]') || [])].find(node => node.validity?.badInput || (node.value && !HOF.fullDate(node.value)));
-    return input ? { input, message: `${input.closest("label").querySelector("span").firstChild.textContent.trim()} geçerli bir tarih değil. Takvimden seçin.` } : null;
-  }
   const NUMERIC = new Set(["qty", "unitPrice", "discountRate", "rate"]);
   const HEAD = new Set(["issueDate", "validUntil", "deliveryDate", "paymentTerms", "deliveryTerms", "note", "rate", "discountRate"]);
   function cleanNumber(input) {
@@ -870,7 +866,7 @@
       showError(message);
       focus();
     };
-    const wrong = dateProblem(body());
+    const wrong = HOF.dateProblem(body());
     if (wrong) return refuse(wrong.message, () => focusNode(wrong.input));
     if (!form.issueDate) return refuse(`${names(form.kind).date}'ni yazın.`, () => focusNode(body()?.querySelector('[data-f="issueDate"]')));
     if (form.kind === "offer" && form.byAccount && !form.account) return refuse("Müşteriyi listeden seçin; cari açmadan teklif verecekseniz “Elle Yaz”a geçin.", focusParty);
@@ -1178,7 +1174,7 @@
         error.textContent = message;
         focusNode(node);
       };
-      const wrong = dateProblem(form);
+      const wrong = HOF.dateProblem(form);
       if (wrong) return refuse(wrong.message, wrong.input);
       if (!form.elements.orderDate.value) return refuse("Sipariş Tarihi'ni yazın.", form.elements.orderDate);
       const blank = [...form.querySelectorAll("[data-qty]")].find(input => !input.value.trim());

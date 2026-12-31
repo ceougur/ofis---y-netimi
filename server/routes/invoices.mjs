@@ -6595,7 +6595,11 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     publish(user, { kind: "invoices", invoiceId: row.id });
     ok(res, detail(row.id, user));
   });
-  const idsOf = url => text(url.searchParams.get("ids")).split(",").map(value => value.trim()).filter(Boolean).slice(0, 500);
+  const idsOf = url => {
+    const ids = text(url.searchParams.get("ids")).split(",").map(value => value.trim()).filter(Boolean);
+    if (ids.length > 500) fail400(`Tek dosyaya en çok 500 belge alınır; ${ids.length.toLocaleString("tr-TR")} belge seçili. Seçimi bölüp yeniden alın.`, "ids");
+    return ids;
+  };
   router.get("/api/workspace/invoices/toplu.pdf", async ({ req, res, url }) => {
     const user = requireView(req);
     const ids = idsOf(url);

@@ -686,6 +686,8 @@
     modal.dialog.addEventListener("submit", event => {
       event.preventDefault();
       if (kilitIsi) return;
+      const wrongDate = HOF.dateProblem(event.target);
+      if (wrongDate) return HOF.toast(wrongDate.message, { type: "error" });
       const value = event.target.elements.kilit?.value || "";
       if (!value) return HOF.toast("Kilitlenecek son günü seçin.", { type: "error" });
       oturumKilidiKaydet(value).catch(error => HOF.toastError(error));

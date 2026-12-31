@@ -156,6 +156,8 @@
   // fresh (2.5.6): ana ekranın kutusundan süzgeçsiz açılır (Satış Faturaları, Tüm Zamanlar); menüden açılışta son süzgeç durur.
   async function open({ id = "", tab = "", account = null, scenario = "", side = "", originalId = "", fresh = false } = {}) {
     if (!canView()) return HOF.toast("Fatura ekranı fatura yetkisi olan hesaplara açıktır.", { type: "error" });
+    // Dolu form açıkken Hızlı Arama'dan gelinirse önce sorulur.
+    if (modal?.isDirty() && !(await HOF.closeQuestion())) return;
     if (fresh) {
       Object.assign(view, { tab: "sale", q: "", from: "", to: "", preset: "", pay: "", profile: "", account: null, list: null });
       view.selected.clear();
@@ -372,6 +374,7 @@
       .join("");
     const selected = view.selected.size;
     const selIds = [...view.selected].join(",");
+    const many = selected > BULK_MAX;
     const tile = (label, value, tone = "", note = "") => `<div class="hof-rep-stat ${tone}"><span>${esc(label)}</span><strong>${esc(money(value || 0))}</strong>${note ? `<small>${esc(note)}</small>` : ""}</div>`;
     const accountChip = view.account ? `<span class="hof-inv-filter-chip">Cari: <b>${esc(view.account.name)}</b><button type="button" data-act="clear-account" aria-label="Cari süzgecini kaldır" title="Cari süzgecini kaldır">×</button></span>` : "";
     // Birleşik tur 7 (DK-B6 DÜŞÜK-4 + kullanıcı notu 12.11 12:54): tarih süzgecine YAZARKEN her geçerli ara değerde (yıl 0002, 0020, 0202, 2026) liste yeniden yüklenip
@@ -399,7 +402,7 @@
         <input type="search" data-filter="q" value="${esc(view.q)}" placeholder="No, cari, ürün, VKN, not ara…" aria-label="Ara">
         ${accountChip}
       </div>
-      <div class="hof-acc-selbar${selected ? " is-active" : ""}"><span>${selected ? `<b>${selected.toLocaleString("tr-TR")}</b> belge seçildi` : canManage() ? "Toplu yazdırmak, kaydetmek, iptal etmek ya da silmek için satırları işaretleyin." : "Toplu yazdırmak için satırları işaretleyin."}</span>${sendSelectedButton()}${selected ? `${HOF.outputButton({ kind: "pdf", href: `/api/workspace/invoices/toplu.pdf?ids=${selIds}`, label: "Seçilenleri PDF", tip: "Seçilen belgeler tek PDF dosyasında açılır", attrs: 'target="_blank" rel="noopener"' })}${HOF.outputButton({ kind: "xlsx", href: `/api/workspace/invoices/export.xlsx?ids=${selIds}`, label: "Seçilenleri Excel", tip: "Seçilen belgeler Excel dosyası olarak iner", attrs: "download" })}${edoc() ? `<a class="hof-button hof-button-small hof-button-ghost" href="/api/workspace/invoices/ubl.zip?ids=${esc(selIds)}" download>e-Belge XML (ZIP)</a>` : ""}${canManage() && selectedBy("draft").length ? `<button type="button" class="hof-button hof-button-small" data-act="bulk-issue">Seçilenleri Kaydet (${selectedBy("draft").length})</button>` : ""}${canManage() && selectedBy("issued").length ? `<button type="button" class="hof-button hof-button-small hof-button-danger-ghost" data-act="bulk-cancel">Seçilenleri İptal Et (${selectedBy("issued").length})</button>` : ""}${canManage() ? `<button type="button" class="hof-button hof-button-small hof-button-danger-ghost" data-act="bulk-delete" title="Seçilen belgeler Silinenler'e gider; kaydedilmiş belgenin etkileri iptaldeki gibi geri alınır">Seçilenleri Sil (${selected})</button>` : ""}<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="clear-sel">Seçimi Temizle</button>` : ""}</div>
+      <div class="hof-acc-selbar${selected ? " is-active" : ""}"><span>${selected ? `<b>${selected.toLocaleString("tr-TR")}</b> belge seçildi` : canManage() ? "Toplu yazdırmak, kaydetmek, iptal etmek ya da silmek için satırları işaretleyin." : "Toplu yazdırmak için satırları işaretleyin."}</span>${sendSelectedButton()}${selected ? `${HOF.outputButton({ kind: "pdf", href: many ? "" : `/api/workspace/invoices/toplu.pdf?ids=${selIds}`, label: "Seçilenleri PDF", tip: many ? BULK_MANY : "Seçilen belgeler tek PDF dosyasında açılır", attrs: many ? 'data-act="bulk-many"' : 'target="_blank" rel="noopener"' })}${HOF.outputButton({ kind: "xlsx", href: `/api/workspace/invoices/export.xlsx?ids=${selIds}`, label: "Seçilenleri Excel", tip: "Seçilen belgeler Excel dosyası olarak iner", attrs: "download" })}${!edoc() ? "" : many ? '<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="bulk-many">e-Belge XML (ZIP)</button>' : `<a class="hof-button hof-button-small hof-button-ghost" href="/api/workspace/invoices/ubl.zip?ids=${esc(selIds)}" download>e-Belge XML (ZIP)</a>`}${canManage() && selectedBy("draft").length ? `<button type="button" class="hof-button hof-button-small" data-act="bulk-issue">Seçilenleri Kaydet (${selectedBy("draft").length})</button>` : ""}${canManage() && selectedBy("issued").length ? `<button type="button" class="hof-button hof-button-small hof-button-danger-ghost" data-act="bulk-cancel">Seçilenleri İptal Et (${selectedBy("issued").length})</button>` : ""}${canManage() ? `<button type="button" class="hof-button hof-button-small hof-button-danger-ghost" data-act="bulk-delete" title="Seçilen belgeler Silinenler'e gider; kaydedilmiş belgenin etkileri iptaldeki gibi geri alınır">Seçilenleri Sil (${selected})</button>` : ""}<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="clear-sel">Seçimi Temizle</button>` : ""}</div>
       ${
         data
           ? `<div class="hof-rep-table"><table class="hof-table hof-chq-table hof-inv-table"><thead><tr><th class="hof-inv-check"><input type="checkbox" data-sel-all aria-label="Listedekilerin hepsini seç" ${data.invoices.length && data.invoices.every(doc => view.selected.has(doc.id)) ? "checked" : ""}></th><th>Tarih</th><th>No</th><th>Cari</th><th>Durum</th><th class="num">Tutar</th><th class="num">Açık</th></tr></thead><tbody>${rows || `<tr><td colspan="7" class="hof-empty">${emptyText()}</td></tr>`}</tbody></table></div>
@@ -547,6 +550,7 @@
       return renderList();
     }
     if (act === "bulk-issue") return bulkIssue();
+    if (act === "bulk-many") return HOF.toast(`${view.selected.size.toLocaleString("tr-TR")} belge seçili. ${BULK_MANY}`, { type: "error" });
     if (act === "bulk-cancel") return bulkCancel();
     if (act === "open-bank") return HOF.bank?.open?.({ tab: "accounts" });
     if (act === "bulk-delete") return bulkDelete();
@@ -573,6 +577,9 @@
       return renderList();
     }
   }
+  // Seçilenler tek PDF / ZIP dosyasına en çok bu kadar belgeyle girer (sunucu: routes/invoices.mjs idsOf).
+  const BULK_MAX = 500;
+  const BULK_MANY = "Tek dosyaya en çok 500 belge alınır; seçimi bölüp yeniden alın.";
   const LIST_DATES = '[data-list-dates] input[data-filter="from"], [data-list-dates] input[data-filter="to"]';
   let listDates = null;
   function onChange(event) {
@@ -1317,6 +1324,7 @@
 
   let itemTimer = 0;
   let itemTicket = 0;
+  let searchRow = -1;
   // v2.0.16 (müşteri): öneri listesi tablonun kaydırma kutusunda kırpılıyordu (altı görünmüyordu). Liste artık pencereye
   // göre sabit konumlu: yazılan kutunun hemen altında, altta yer yoksa üstünde açılır; pencere kayınca yeniden yerleşir.
   function placeHits(list) {
@@ -1330,13 +1338,15 @@
     const above = box.top - 10;
     const up = below < 200 && above > below;
     const room = Math.max(120, Math.min(300, up ? above : below));
-    Object.assign(list.style, { left: `${left}px`, width: `${width}px`, maxHeight: `${room}px`, top: up ? "" : `${box.bottom + 2}px`, bottom: up ? `${window.innerHeight - box.top + 2}px` : "" });
+    Object.assign(list.style, { left: `${left}px`, width: `${width}px`, maxHeight: `${room}px`, top: up ? "auto" : `${box.bottom + 2}px`, bottom: up ? `${window.innerHeight - box.top + 2}px` : "" });
     list.classList.toggle("is-up", up);
   }
   const placeOpenHits = () => body()?.querySelectorAll(".hof-inv-item-hits:not([hidden])").forEach(placeHits);
   const hideHits = () => body()?.querySelectorAll(".hof-inv-item-hits:not([hidden])").forEach(list => (list.hidden = true));
+  const canCreateItem = (form, line) => offersNewItem(form) && line.name.trim() && HOF.can("stock.manage");
   function searchItems(index, q, anchor = "name") {
     clearTimeout(itemTimer);
+    searchRow = index;
     itemTimer = setTimeout(async () => {
       const own = ++itemTicket;
       let items = [];
@@ -1354,28 +1364,35 @@
       // tıklamaları yutuyordu (Esc önce bu listeyi kapatır).
       if (document.activeElement !== body()?.querySelector(`[data-l="${index}"][data-f="${anchor}"]`)) return;
       const exactName = items.some(item => item.name.toLocaleLowerCase("tr-TR") === line.name.trim().toLocaleLowerCase("tr-TR"));
-      const canCreate = offersNewItem(form) && anchor === "name" && line.name.trim() && !exactName && HOF.can("stock.manage");
+      const canCreate = anchor === "name" && !exactName && canCreateItem(form, line);
       const rows = items.map(item => `<li data-item="${esc(item.id)}" data-l="${index}" class="${item.exact ? "is-exact" : ""}"><b>${item.code ? `<span class="hof-inv-hit-code">${esc(item.code)}</span> ` : ""}${esc(item.name)}</b><small>${item.kind === "service" ? "Hizmet" : item.ordered !== undefined && HOF.offers ? esc(HOF.offers.orderedText(item)) : item.available !== null ? `${item.available < 0 ? '<span class="hof-inv-warn">' : ""}Stokta ${esc(String(item.available).replace(".", ","))} ${esc(item.unit)}${item.available < 0 ? "</span>" : ""}` : esc(item.unit)} · ${form.side === "sale" ? `Satış ${esc(money(item.salePrice))}` : `Maliyet ${esc(money(item.unitPrice))}`}</small></li>`);
       if (canCreate) rows.push(`<li data-new-item="${index}" class="hof-inv-hit-new"><b>+ Yeni Stok Kartı: “${esc(line.name.trim())}”</b><small>Kart fatura kaydedilince açılır; birim ve Stok Kodu bu satırdan, maliyet alış fiyatından.</small></li>`);
       if (!rows.length) rows.push(`<li class="is-empty">${!q ? "Stok kartı yok." : anchor === "code" ? "Bu Stok Kodu ile ürün yok." : form.kind === "purchase" ? "Stokta bu adla ürün yok; yazdığınız ad gider kalemi olur." : "Stokta bu adla ürün yok; yazdığınız ad hizmet kalemi olur."}</li>`);
       list.innerHTML = rows.join("");
       list.dataset.items = JSON.stringify(items);
       list.dataset.anchor = anchor;
+      list.dataset.q = q;
       list.hidden = false;
       placeHits(list);
     }, 180);
   }
-  function pickItem(index, itemId, { focus = true } = {}) {
-    const form = view.form;
-    const list = body()?.querySelector(`[data-hits="${index}"]`);
-    const items = JSON.parse(list?.dataset.items || "[]");
-    const item = items.find(entry => entry.id === itemId);
-    const line = form?.lines[index];
-    if (!item || !line) return;
-    // Seçimden sonra bekleyen/yolda olan arama yanıtı listeyi yeniden açmasın (13.10.2026: yavaş sunucuda geç gelen yanıt seçili satırın
-    // üstüne listeyi geri getiriyordu).
+  const pickFromList = node => {
+    const list = node.closest("[data-hits]");
+    pickItem(Number(list.dataset.hits), JSON.parse(list.dataset.items || "[]").find(item => item.id === node.dataset.item));
+  };
+  // Seçimden sonra bekleyen/yolda olan arama yanıtı listeyi yeniden açmasın (13.10.2026: yavaş sunucuda geç gelen yanıt seçili satırın
+  // üstüne listeyi geri getiriyordu). Başka satırın araması sürer.
+  function dropSearch(index) {
+    if (searchRow !== index) return;
     clearTimeout(itemTimer);
     itemTicket += 1;
+  }
+  function pickItem(index, item, { focus = true } = {}) {
+    const form = view.form;
+    const list = body()?.querySelector(`[data-hits="${index}"]`);
+    const line = form?.lines[index];
+    if (!item || !line) return;
+    dropSearch(index);
     // Önce odaktaki kutudan çık: çıkarken tetiklenen "change" yazılan değeri ("fk-a4") satıra geri yazmasın; sonra
     // kartın adı ve Stok Kodu yazılır ve satır yeniden çizilir (odak korunması yazılan metni de geri getirmez).
     if (focus) document.activeElement?.blur?.();
@@ -1391,7 +1408,7 @@
     if (focus) body()?.querySelector(`[data-l="${index}"][data-f="qty"]`)?.focus();
   }
   // "+ Yeni Stok Kartı": kalem stoklu mal olur; kart, fatura (ya da taslak) kaydedilince aynı işlemde açılır.
-  function markNewItem(index) {
+  function markNewItem(index, { focus = true } = {}) {
     const line = view.form?.lines[index];
     if (!line) return;
     Object.assign(line, { newItem: true, itemId: "", itemKind: "", available: null, expenseCode: "" });
@@ -1399,7 +1416,7 @@
     renderLines();
     scheduleCalc(0);
     // 2.4.3 (keşif B13): stoktan seçilen kalemdeki gibi odak Miktar'da (önceden Birim'e atlıyordu; hızlı yazan miktarı Birim kutusuna yazıyordu).
-    body()?.querySelector(`[data-l="${index}"][data-f="qty"]`)?.focus();
+    if (focus) body()?.querySelector(`[data-l="${index}"][data-f="qty"]`)?.focus();
   }
 
   // ---------- Ödeme ----------
@@ -1464,6 +1481,7 @@
           : ""
         : "";
     const restBlock = restHtml(form);
+    keepLostDate(form, slot);
     slot.innerHTML = `<h4>${ret ? "İade Ödemesi" : "Ödeme"}</h4>
       ${cashRows}${chequeRows}${endorse}
       <div class="hof-inv-pay-add">
@@ -1837,8 +1855,16 @@
     }
     const html = restHtml(form);
     if (box.hofHtml === html) return;
+    keepLostDate(form, box);
     box.hofHtml = html;
     box.innerHTML = html;
+  }
+  // Ödeme bölümü yeniden çizilince geçersiz tarih yazılmış kutu boşalır; Kaydet bunu bir kez söyler, vade sessizce düşmez.
+  function keepLostDate(form, slot) {
+    const lost = HOF.dateProblem(slot);
+    if (!lost) return;
+    const { payf, pay, i, f } = lost.input.dataset;
+    form.lostDate = { message: lost.message, box: payf ? `[data-payf="${payf}"]` : `[data-pay="${pay}"][data-i="${i}"][data-f="${f}"]` };
   }
 
   // ---------- Toplamlar (sunucunun hesap motorundan) ----------
@@ -2236,15 +2262,12 @@
       // önceki seçimden kaldıysa. Eşleşme yoksa satırda "Bu kodla ürün yok" yazar (önceden ad boş kalıyor, kayıtta "En az bir kalem yazın" deniyordu).
       if (target.dataset.f === "code" && !isReturn(form.kind)) {
         const code = target.value.trim();
-        if (code && !line.itemId && (!String(line.name || "").trim() || line.name === line.pickedName)) pickByCode(Number(target.dataset.l), code, { leave: true });
+        if (code && !line.itemId && (!String(line.name || "").trim() || line.name === line.pickedName)) rememberPick(form, pickByCode(Number(target.dataset.l), code, { leave: true }));
         return scheduleCalc(0);
       }
       // Ad kutusundan Tab / tıklamayla çıkılınca da (yalnız Enter ya da listeden değil) tam adı yazılan ürün bağlanır; yoksa satır stoksuz hizmet kalemi olarak kalıyor, stok düşmüyordu. (Stoğa Mal Alışı'nda bunun DİKKAT uyarısı var.)
       if (target.dataset.f === "name" && form.scenario === "goods_sale" && !line.itemId && !line.newItem && !String(line.code || "").trim() && target.value.trim()) {
-        const pick = Promise.all([form.pickPending, pickByName(Number(target.dataset.l), target.value.trim())]).finally(() => {
-          if (form.pickPending === pick) form.pickPending = null;
-        });
-        form.pickPending = pick;
+        rememberPick(form, pickByName(Number(target.dataset.l), target.value.trim()));
       }
       if (target.dataset.f === "vatRate") {
         if (target.value !== "0") line.exemptionCode = "";
@@ -2346,12 +2369,14 @@
         // Barkod okuyucu kodu yazıp Enter'a basar: tam eşleşen Stok Kodu varsa doğrudan seçilir (liste beklenmez).
         if (target.dataset.f === "code" && target.value.trim()) {
           event.preventDefault();
-          return pickByCode(index, target.value.trim());
+          return void rememberPick(view.form, pickByCode(index, target.value.trim()));
         }
         if (list && !list.hidden) {
           event.preventDefault();
+          // Liste hâlâ önceki harflerinse ilk satırı yazılan ürün değildir: tam uyan ad bağlanır, yoksa yeni liste açılır.
+          if (list.dataset.q !== target.value.trim()) return void rememberPick(view.form, pickByName(index, target.value.trim(), { ask: true }));
           const first = list.querySelector("li.is-exact[data-item]") || list.querySelector("li[data-item]");
-          if (first) pickItem(index, first.dataset.item);
+          if (first) pickFromList(first);
           else if (list.querySelector("li[data-new-item]")) markNewItem(index);
           else list.hidden = true;
         }
@@ -2368,8 +2393,23 @@
   }
   // Adı aranırken yanıt alınamayan kalemler (bağlantı o an koptu): Kaydet bir kez daha arar, yine olmazsa durur — yoksa satır sessizce stoksuz hizmet kalemi olarak kaydedilir.
   const nameMissed = new WeakSet();
-  /** Tam adı yazılmış TEK ürün satıra bağlanır; aynı adda birden çok ürün varsa ya da satır bu arada değiştiyse dokunulmaz. Odak kullanıcının gittiği yerde kalır. */
-  async function pickByName(index, name) {
+  /** Kaydet, süren ürün aramasının bitmesini bekler. */
+  function rememberPick(form, promise) {
+    const pick = Promise.all([form.pickPending, promise]).finally(() => {
+      if (form.pickPending === pick) form.pickPending = null;
+    });
+    form.pickPending = pick;
+  }
+  /** Yanıt gelene kadar kullanıcı başka kutuya geçtiyse (Miktar'ı yazıyor) odak ve imleç yerinde kalır; stays: satırın, odağın Miktar'a geçeceği kutuları. */
+  const mayFocus = (index, stays) => {
+    const active = document.activeElement;
+    return !active || active === document.body || stays.some(field => active === lineInput(index, field));
+  };
+  /**
+   * Tam adı yazılmış TEK ürün satıra bağlanır; aynı adda birden çok ürün varsa ya da satır bu arada değiştiyse dokunulmaz. Odak kullanıcının gittiği yerde kalır.
+   * ask: Enter'a basıldı, açık liste önceki harflerindi — bağlanacak ürün yoksa yazılanın kendi listesi açılır (hiç ürün çıkmadıysa Enter "+ Yeni Stok Kartı"dır).
+   */
+  async function pickByName(index, name, { ask = false } = {}) {
     const form = view.form;
     const asked = form.lines[index];
     const plain = value => String(value || "").trim().toLocaleLowerCase("tr-TR");
@@ -2382,22 +2422,25 @@
       return;
     }
     const same = items.filter(item => plain(item.name) === plain(name));
-    const line = view.form === form ? form.lines[index] : null;
-    const list = body()?.querySelector(`[data-hits="${index}"]`);
-    if (!line || !list || same.length !== 1 || line.itemId || line.newItem || plain(line.name) !== plain(name)) return;
-    list.dataset.items = JSON.stringify(items);
-    const active = document.activeElement;
-    pickItem(index, same[0].id, { focus: !active || active === document.body });
+    const at = view.form === form ? form.lines.indexOf(asked) : -1;
+    if (at < 0 || asked.itemId || asked.newItem || plain(asked.name) !== plain(name)) return;
+    const focus = mayFocus(at, ask ? ["name"] : []);
+    if (same.length === 1) return pickItem(at, same[0], { focus });
+    if (!ask) return;
+    if (!items.length && canCreateItem(form, asked)) return markNewItem(at, { focus });
+    searchItems(at, name);
   }
   // leave (UI4): kod kutusundan Tab / tıklamayla çıkıldı — liste açılmaz; eşleşme yoksa satırda not; odak kullanıcının gittiği yerde kalır (aynı
   // kalemin ad kutusuna geçtiyse Enter'daki gibi Miktar'a). Enter ile aynı kod için süren arama tekrarlanmaz.
   let codePick = "";
   async function pickByCode(index, code, { leave = false } = {}) {
+    const form = view.form;
+    const line = form?.lines[index];
     const key = `${index}|${code}`;
-    if (leave && codePick === key) return;
+    if (!line || (leave && codePick === key)) return;
     codePick = key;
-    clearTimeout(itemTimer);
-    const own = ++itemTicket;
+    dropSearch(index);
+    const linked = line.itemId;
     let items = [];
     try {
       items = (await HOF.api(`/api/workspace/invoices/items?q=${encodeURIComponent(code)}`)).items;
@@ -2406,20 +2449,14 @@
     } finally {
       if (codePick === key) codePick = "";
     }
-    if (own !== itemTicket) return;
+    // Yanıt gelene kadar satır silinmiş, kodu değişmiş ya da ürünü seçilmiş olabilir.
+    const at = view.form === form ? form.lines.indexOf(line) : -1;
+    if (at < 0 || String(line.code || "").trim() !== code || line.itemId !== linked) return;
     const exact = items.find(item => item.exact);
-    const list = body()?.querySelector(`[data-hits="${index}"]`);
-    if (!list) return;
-    list.dataset.items = JSON.stringify(items);
-    if (exact) {
-      if (!leave) return pickItem(index, exact.id);
-      const active = document.activeElement;
-      const onOwnName = active?.matches?.(`[data-l="${index}"][data-f="name"]`);
-      return pickItem(index, exact.id, { focus: Boolean(onOwnName || !active || active === document.body) });
-    }
-    if (!leave) return searchItems(index, code, "code");
-    const note = body()?.querySelector(`[data-stock-note="${index}"]`);
-    if (note && view.form?.lines[index]?.code?.trim() === code) note.innerHTML = '<span class="hof-inv-warn" data-code-miss>Bu kodla ürün yok; adı yazın ya da kodu düzeltin.</span>';
+    if (exact) return pickItem(at, exact, { focus: mayFocus(at, leave ? ["name"] : ["name", "code"]) });
+    if (!leave) return searchItems(at, code, "code");
+    const note = body()?.querySelector(`[data-stock-note="${at}"]`);
+    if (note) note.innerHTML = '<span class="hof-inv-warn" data-code-miss>Bu kodla ürün yok; adı yazın ya da kodu düzeltin.</span>';
   }
   function addLine() {
     const form = view.form;
@@ -2433,7 +2470,7 @@
     if (!form) return;
     if (target.matches("li[data-item]")) {
       event.preventDefault();
-      return pickItem(Number(target.dataset.l), target.dataset.item);
+      return pickFromList(target);
     }
     if (target.matches("li[data-new-item]")) return markNewItem(Number(target.dataset.newItem));
     if (target.matches("li[data-original]")) return attachOriginal(target.dataset.original);
@@ -2625,6 +2662,9 @@
     };
     const firstLineFocus = () => focusNode(lineInput(firstEmptyLine(form), isReturn(form.kind) ? "qty" : "name"));
     if (error) error.textContent = "";
+    const wrongDate = HOF.dateProblem(body()) || form.lostDate;
+    form.lostDate = null;
+    if (wrongDate) return fail(wrongDate.message, () => focusNode(wrongDate.input || body()?.querySelector(wrongDate.box)));
     // v2.0.23 (2. gözden geçirme): yük, bekleyen hesap ve "Tamamı Peşin" bitmeden kuruluyordu (sunucu yavaşken ekranda peşin
     // görünen fatura 0 peşinle kaydedildi). Önce ikisi biter, kayıt ekranda görünenle yapılır.
     const missed = () => form.lines.filter(line => nameMissed.has(line) && !line.itemId && !line.newItem && String(line.name || "").trim());

@@ -30,6 +30,7 @@ import { createUpdater } from "./lib/updater.mjs";
 
 const APP_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const RESTART_DELAYS = [1000, 2000, 5000, 10_000, 30_000];
+const HEADER_LIMIT = 256 * 1024; // app.mjs'teki sunucuyla aynı (Fatura listesinde seçilenlerin PDF / Excel adresi uzundur)
 
 const MESSAGES = {
   starting: { title: "Sistem başlatılıyor", text: "DestekOfis açılıyor. Sayfa birkaç saniye içinde kendiliğinden yenilenecek." },
@@ -535,7 +536,7 @@ export async function startSupervisor(options = {}) {
     req.pipe(upstream);
   }
 
-  const gateway = http.createServer((req, res) => {
+  const gateway = http.createServer({ maxHeaderSize: HEADER_LIMIT }, (req, res) => {
     if (req.url === "/__supervisor/health") {
       res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" });
       res.end(JSON.stringify({ phase: state.phase, detail: state.detail || null, version: state.info.version || null, restarts: state.restarts, startedAt: state.startedAt, childPid: child?.pid || null, updates: Boolean(orchestrator) }));
