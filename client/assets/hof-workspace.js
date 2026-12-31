@@ -38,6 +38,8 @@
     const spaced = /^[^\S\r\n]/.test(after);
     return /\d[^\S\r\n]+$/.test(before) ? spaced || /^\d(?!\d)/.test(after) : spaced && /\p{L}$/u.test(before);
   };
+  // Yurt dışı numaranın ülke koduyla boyu: bu boya ulaşan numaradan sonraki "-12" ektir, kısa numarada son öbektir ("+7 912 345-67-89", "+49 30 123456-78").
+  const wholeLength = digits => (/^(?:3[26]|4[57]|65|354)/.test(digits) ? 10 : /^(?:4[39]|5[45]|62|86|225|234|880|964|977)/.test(digits) ? 12 : 11);
   // Metindeki "+" işaretinden sonraki numara: { end, number } ya da null.
   const phoneAfterPlus = (source, start) => {
     // "+49 (0) 1512…": ülke kodundan hemen sonraki "(0)" numaraya girmez (2.5.5; sunucudaki TRUNK_ZERO ile aynı kural); İtalya'da (39) girer. Aynı uzunlukta boşluk olur: `end` yazıdaki yeri gösterir.
@@ -62,7 +64,11 @@
     let digits = "";
     let first = "";
     let end = start;
-    for (let part = group.exec(text); part && !(digits.length >= 8 && over(part)) && digits.length + part[2].length <= 15; part = group.exec(text)) {
+    // Bitmiş numaranın sonundaki "(2)", "-12" ya da " -12" numaraya girmez (2.5.8; sunucudaki dropTail ile aynı kural).
+    const note = part =>
+      part[2].length <= 3 &&
+      ((digits.length >= 10 && /\([^\S\r\n]*$/.test(part[1]) && /^[^\S\r\n]*\)/.test(text.slice(group.lastIndex))) || (digits.length >= wholeLength(digits) && /^[^\S\r\n]*-[^\S\r\n]*$/.test(part[1])));
+    for (let part = group.exec(text); part && !(digits.length >= 8 && over(part)) && !note(part) && digits.length + part[2].length <= 15; part = group.exec(text)) {
       first ||= part[2];
       digits += part[2];
       end = group.lastIndex;

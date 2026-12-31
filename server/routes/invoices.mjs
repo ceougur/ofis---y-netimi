@@ -6406,6 +6406,16 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const journal = summarizeUsage(journalRowsOf(store), { months });
     ok(res, { from: months[0], months: summarizeUsage(rows, { months }).filter(row => row.efatura + row.earsiv + row.esmm > 0), window: summarizeUsage(rows, { months }), journal: journal.filter(row => row.efatura + row.earsiv + row.esmm > 0), synced });
   });
+  // 2.5.8 (KULLANICI KARARI S-258-23 = A): bozulan e-Belge sayacı yeniden kuruldu — yöneticiye bir kez; "Anladım" (DELETE) bütün yöneticiler için kapatır.
+  router.get("/api/admin/edoc-usage-notice", async ({ req, res }) => {
+    auth.requirePermission(req, "system.manage");
+    ok(res, { show: Boolean(edocUsage?.notice()) });
+  });
+  router.delete("/api/admin/edoc-usage-notice", async ({ req, res }) => {
+    auth.requirePermission(req, "system.manage");
+    edocUsage?.clearNotice();
+    ok(res, { show: false });
+  });
   router.post("/api/workspace/invoices/:id/e-refresh", async ({ req, res, params }) => {
     const user = requireManage(req);
     requireEdoc();
