@@ -163,13 +163,75 @@ describe("ET-30: aynı Dosya No iki sayfada", { concurrency: false }, () => {
     } finally { await kapat(); }
   });
 
+  // Aşağıdakiler gerçek tabloların düzenleriyle: kişi, ekranda görünen adıyla ve kendi sekmesinin kolonundan okunur.
+  const yukle = async (name, sheets) => {
+    const stage = await must(`${name} oku`, api.post(`${W}/dataset/stage`, { kind: "excel", fileName: `${name}.xlsx`, sheets: sheets.map(([ad, matrix]) => ({ name: ad, matrix })) }));
+    await must(`${name} yükle`, api.post(`${W}/dataset/commit`, { stageId: stage.stageId, mode: "session", name, confirm: true }));
+    return d.sayfa(name);
+  };
+  const notYaz = (page, no, note) => must("not", api.post(ek(`${W}/cases/${encodeURIComponent(no)}/notes`, `hofPage=${encodeURIComponent(page)}`), { note }));
+
+  it("aylık liste: ad programda düzeltilmişse ekrandaki ad sayılır; telefonu değişmiş aynı adlı kişide not 'belli değil' ile kalır", async () => {
+    try {
+      const H = ["Dosya No", "Müvekkil", "Telefon"];
+      const kasim = await yukle("Kasım", [["K", [H, ["2026/61", "Nil Er", "05321112233"], ["2026/62", "Lale Uz", "05001112233"], ["2026/63", "Can Ak", "05001112240"], ["2026/64", "Ece Koç", "05001112241"]]]]);
+      const aralik = await yukle("Aralık", [["A", [H, ["2026/61", "Nill Er", "05321112233"], ["2026/62", "Lale Uz", "05001112242"], ["2026/63", "Can Ak", "05001112240"], ["2026/64", "Ece Koç", "05001112241"]]]]);
+      const duzelt = (caseKey, field, value) => must("düzelt", api.post(ek(`${W}/overrides`, `hofPage=${encodeURIComponent(aralik)}`), { caseKey, field, value }));
+      await duzelt("2026/61", "Müvekkil", "Nil Er");
+      await duzelt("2026/63", "Müvekkil", "Mehmet Başka");
+      const goren = [];
+      for (const no of ["2026/61", "2026/62", "2026/63", "2026/64"]) {
+        await notYaz(kasim, no, `${no} notu`);
+        goren.push([await d.gecmis(kasim, no), await d.gecmis(aralik, no)]);
+      }
+      assert.deepEqual(goren, [
+        [["2026/61 notu"], ["2026/61 notu"]], // yazım hatası programda düzeltilmiş: aynı kişi
+        [["2026/62 notu"], ["2026/62 notu ?"]], // adı aynı, telefonu başka
+        [["2026/63 notu"], []], // satır programda başka kişiye çevrilmiş
+        [["2026/64 notu"], ["2026/64 notu"]],
+      ]);
+    } finally { await kapat(); }
+  });
+
+  it("çok sekmeli ve tek satırlık sayfa: alacaklısı aynı banka olan iki borçlu ayrı kişidir; borçlu ile kefilin satır sırası değişse de kişi aynıdır", async () => {
+    try {
+      const H = ["Dosya No", "Alacaklı", "Borçlu", "Tutar"];
+      const ADLAR = ["Ali Kaya", "Ayşe Demir", "Mehmet Çelik", "Fatma Şahin", "Hasan Yıldız", "Zeynep Arslan", "Murat Doğan", "Elif Kılıç"];
+      const liste = (yil, adet, kay = 0) => [H, ...Array.from({ length: adet }, (_, i) => [`${yil}/${i + 1}`, "Ziraat Bankası", ADLAR[(i + kay) % 8], String(1000 + i * 37)])];
+      const takip = await yukle("Takip", [["Liste", liste(2026, 12)]]);
+      const ikiSekme = await yukle("İki Yıl", [["2025", liste(2025, 60)], ["2026", liste(2026, 12)]]);
+      const baskasi = await yukle("Şube", [["2025", liste(2025, 60)], ["2026", liste(2026, 12, 5)]]);
+      const tekSatir = await yukle("Yeni", [["Y", [H, ["2026/3", "Ziraat Bankası", "Zeynep Arslan", "900"]]]]);
+      await notYaz(ikiSekme, "2026/3", "Mehmet Çelik'e");
+      assert.deepEqual(await Promise.all([takip, ikiSekme, baskasi, tekSatir].map(page => d.gecmis(page, "2026/3"))), [["Mehmet Çelik'e"], ["Mehmet Çelik'e"], [], []]);
+      const K = ["Dosya No", "Borçlu", "Sıfat"];
+      const [once, sonra] = [await yukle("Kefilli", [["T", [K, ["2024/7", "Nur Tan", "Borçlu"], ["2024/7", "Eren Tan", "Kefil"], ["2024/8", "Ziya Ok", "Borçlu"]]]]), await yukle("Kefilli 2", [["T", [K, ["2024/7", "Eren Tan", "Kefil"], ["2024/7", "Nur Tan", "Borçlu"], ["2024/8", "Ziya Ok", "Borçlu"]]]])];
+      await notYaz(once, "2024/7", "Nur'a");
+      assert.deepEqual([await d.gecmis(once, "2024/7"), await d.gecmis(sonra, "2024/7")], [["Nur'a"], ["Nur'a"]]);
+    } finally { await kapat(); }
+  });
+
+  it("tablosu olmayan sayfanın, programda eklenmiş kayıtları da ayrılır", async () => {
+    try {
+      const ekle = (page, no, borclu) => must("kayıt", api.post(ek(`${W}/records`, `hofPage=${encodeURIComponent(page)}`), { caseKey: no, values: { "Dosya No": no, "Alacaklı": "Ziraat Bankası", "Borçlu": borclu } }));
+      const [bir, iki, uc] = [await yukle("Bir", [["B", [["Dosya No", "Alacaklı", "Borçlu"], ["2026/70", "Ziraat Bankası", "Ali Kaya"]]]]), await yukle("İki", [["B", [["Dosya No", "Alacaklı", "Borçlu"], ["2026/70", "Ziraat Bankası", "Ali Kaya"]]]]), await yukle("Üç", [["B", [["Dosya No", "Alacaklı", "Borçlu"], ["2026/70", "Ziraat Bankası", "Ali Kaya"]]]])];
+      await ekle(bir, "2026/71", "Ayşe Demir");
+      await ekle(iki, "2026/71", "Fatma Şahin");
+      await ekle(uc, "2026/71", "Ayşe Demir");
+      await notYaz(bir, "2026/71", "Ayşe'ye");
+      assert.deepEqual(await Promise.all([bir, iki, uc].map(page => d.gecmis(page, "2026/71"))), [["Ayşe'ye"], [], ["Ayşe'ye"]]);
+    } finally { await kapat(); }
+  });
+
   it("numaranın sayfaları tabloyu taramadan bulunur (her kart açılışında okunur)", async () => {
     try {
       const okunan = [];
       const { ownCaseRows } = await import("../server/lib/case-page.mjs");
-      ownCaseRows({ all: (sql, ...args) => { okunan.push(sql); return side.db.prepare(sql).all(...args); } }, { key: NO, page: ilk, rows: [{ id: nil.note }] });
-      const adimlar = okunan.flatMap(sql => side.db.prepare(`EXPLAIN QUERY PLAN ${sql}`).all(...(sql.includes("?1") ? Array(sql.includes("?2") ? 2 : 1).fill(NO) : ["[]"])).map(row => row.detail));
-      assert.deepEqual(adimlar.filter(adim => /^SCAN (dataset_rows|records|r|d|a|deleted_records|audit_events)\b(?!.*INDEX)/.test(adim)), [], adimlar.join("\n"));
+      const all = (sql, ...args) => { okunan.push([sql, args]); return side.db.prepare(sql).all(...args); };
+      await must("yeni kayıt", api.post(ek(`${W}/records`, `hofPage=${encodeURIComponent(rehber)}`), { caseKey: "2026/40", values: { "Dosya No": "2026/40", "Müvekkil": "Derya Dal" } }));
+      for (const key of [NO, "2026/40"]) ownCaseRows({ all }, { key, page: ilk })([{ id: nil.note }]);
+      const adimlar = okunan.flatMap(([sql, args]) => side.db.prepare(`EXPLAIN QUERY PLAN ${sql}`).all(...args).map(row => row.detail));
+      assert.deepEqual(adimlar.filter(adim => /^SCAN (dataset_rows|records|overrides|r|d|a|deleted_records|audit_events)\b(?!.*INDEX)/.test(adim)), [], adimlar.join("\n"));
       assert.ok(adimlar.some(adim => /SEARCH r (?:EXISTS )?USING .*INDEX .*\(dataset_key=\? AND case_key=\?\)/.test(adim)), adimlar.join("\n"));
     } finally { await kapat(); }
   });

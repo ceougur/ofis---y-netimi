@@ -408,7 +408,7 @@ export function registerWorkspaceRoutes(router, { store, bank, auth, access = nu
       : [];
     // Başka sayfada aynı Dosya No'lu kişiye yazılan not, telefon ve haciz burada görünmez; kime ait olduğu bilinmeyen satır "unsure" ile gelir (S-258-21). Eski kayıt tahsilatının
     // sayfası hiç yazılmamıştır: satır kalır, Toplam Tahsilat değişmez.
-    const own = rows => ownCaseRows(store, { key, page: sourceNameOf(), rows });
+    const own = ownCaseRows(store, { key, page: sourceNameOf() });
     const items = [
       // 2.3.0 İz 5.6: not / telefon / haciz satırları düzeltilip silinebilir; düzeltme izi (updatedAt, updatedByName) tahsilattaki gibi.
       ...own(list(`SELECT n.id, n.note AS text, n.created_at AS createdAt, n.updated_at AS updatedAt, COALESCE(u.display_name, '') AS actorName, COALESCE(e.display_name, '') AS updatedByName FROM notes n LEFT JOIN users u ON u.id = n.created_by LEFT JOIN users e ON e.id = n.updated_by WHERE n.case_key = ?`, "note")),
