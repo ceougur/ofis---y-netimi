@@ -108,8 +108,8 @@ describe("ilk kayıt", () => {
     const cari = await musteri();
     await kayit(cari, "in", 5000, "01.10");
     const c = await kart(await kes(cari, 30000, { kutu: true, pesin: 5000, ilk: "05.10" }));
-    // N19 (aynı günde düşen kısım ilk taksitten önce kapanır) borç sırasının işidir (lib/obligation-queue.mjs, plan-rest'in alt sırası); burada yalnız toplam tutulur.
-    assert.deepEqual([c.toplam, c.taksit, await borc(cari)], [25000, bes(4000), [20000, 0]]);
+    // N19: aynı günde düşen kısım ilk taksitten önce kapanır (lib/obligation-queue.mjs, plan-rest'in alt sırası).
+    assert.deepEqual([c.toplam, c.taksit, c.kalan, await borc(cari)], [25000, bes(4000), bes(4000), [20000, 0]]);
   });
 });
 
