@@ -712,7 +712,8 @@ export function registerPlanTransfer(router, { store, bank, auth, audit, events,
       // Silinenler'deki hareket carisiz (yetim) kalıyordu.
       const trashIndex = (undo.accounts || []).length ? openTrashAccounts(store) : null;
       for (const accountId of undo.accounts || []) {
-        const used = accountMovements(store, accountId, { includeDeleted: true, trashIndex }).total;
+        // 2.5.8: teklif ya da siparişi (silinmiş dahil) olan cari de kalıcı silinmez; hareket sayılmaz ama belge carisiz kalırdı.
+        const used = accountMovements(store, accountId, { includeDeleted: true, trashIndex }).total || store.get("SELECT 1 AS found FROM trade_docs WHERE account_id = ? AND account_id <> '' LIMIT 1", accountId);
         if (used) report.accountsKept += 1;
         else {
           store.run("DELETE FROM accounts WHERE id = ?", accountId);

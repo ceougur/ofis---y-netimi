@@ -151,13 +151,13 @@ describe(`2.5.5 ZEMİN Z2 — 2.5.4'ün gerçek koduyla (${ESKI}) devredilmiş d
     for (const kok of roots) removeTestDir(kok);
   });
 
-  it("ön koşul: canlı dosya 70'e göç etti, devrin kaynağı 68'de; sayılar 2.5.4'ün okuduğuyla aynı", async () => {
+  it("ön koşul: canlı dosya 71'e göç etti, devrin kaynağı 68'de; sayılar 2.5.4'ün okuduğuyla aynı", async () => {
     for (const [company, ad] of sirketler()) {
       const p = islemler(side.api, company);
       assert.deepEqual(await oku(p, O[ad]), ONCE, ad);
       assert.deepEqual(await taksitleri(p, O[ad]), TAKSIT_ONCE, ad);
       const d = dosyalar(company); // 002'nin dosyası ilk istekte açılır ve o an göç eder → şema okumadan sonra bakılır
-      assert.deepEqual([sema(d.live), sema(d.yedekDosyasi)], [70, 68], ad);
+      assert.deepEqual([sema(d.live), sema(d.yedekDosyasi)], [71, 68], ad); // 2.5.8: BEKLENTİ BİLEREK DEĞİŞTİ (göç 71 — Teklif ve Sipariş)
       once[ad] = degismezler(company);
     }
   });
@@ -185,11 +185,11 @@ describe(`2.5.5 ZEMİN Z2 — 2.5.4'ün gerçek koduyla (${ESKI}) devredilmiş d
     once["002"] = degismezler(iki);
   });
 
-  it("Vazgeç: kopya göç etmiştir (taban ve oturum 70), yedek 68'de ve bayt bayt aynıdır; canlı ve arşiv değişmez, çalışma klasörü silinir", async () => {
+  it("Vazgeç: kopya göç etmiştir (taban ve oturum 71), yedek 68'de ve bayt bayt aynıdır; canlı ve arşiv değişmez, çalışma klasörü silinir", async () => {
     const job = await yenileBaslat(side.api, iki);
     const d = dosyalar(iki);
     const [klasorAdi] = readdirSync(d.calisma);
-    assert.deepEqual(["yenile-taban.sqlite", "yenile-kaynak.sqlite"].map(name => sema(path.join(d.calisma, klasorAdi, name))), [70, 70]);
+    assert.deepEqual(["yenile-taban.sqlite", "yenile-kaynak.sqlite"].map(name => sema(path.join(d.calisma, klasorAdi, name))), [71, 71]); // 2.5.8: BEKLENTİ BİLEREK DEĞİŞTİ (göç 71 — Teklif ve Sipariş)
     assert.deepEqual(readdirSync(path.join(d.calisma, klasorAdi)).filter(name => name.startsWith("yenile-taban")), ["yenile-taban.sqlite"], "tabanın yanında günlük dosyası kalmaz");
     const son = await side.api.post(`/api/admin/devir/yenile/${job.id}/vazgec`, {});
     assert.equal(son.status, 200, JSON.stringify(son.data).slice(0, 300));
@@ -230,7 +230,7 @@ describe(`2.5.5 ZEMİN Z2 — 2.5.4'ün gerçek koduyla (${ESKI}) devredilmiş d
       await p.mutabakat(`${ad}: yenilemeden sonra`);
       const d = dosyalar(company);
       const kayit = side.server.app.companies.archiveOf(company, YIL);
-      assert.deepEqual([sema(d.live), sema(d.arsiv), kayit.schemaVersion, sema(d.yedekDosyasi)], [70, 70, 70, 68], ad);
+      assert.deepEqual([sema(d.live), sema(d.arsiv), kayit.schemaVersion, sema(d.yedekDosyasi)], [71, 71, 71, 68], ad); //2.5.8: BEKLENTİ BİLEREK DEĞİŞTİ (göç 71 — Teklif ve Sipariş)
       assert.deepEqual(klasor(d.yedek), once[ad].yedek, `${ad}: devir öncesi yedek bayt bayt aynı`);
       assert.equal(kayit.sourceSha256, fileSha(path.join(d.arsivDir, DEVIR_SOURCE_FILE)), `${ad}: saklanan kaynağın özeti`);
     }

@@ -39,7 +39,7 @@ const qtyText = value => qtyFormat.format(Number(value) || 0);
 const afterText = (qty, unit) => `Kayıttan sonra stok: ${qtyText(qty)} ${unit} olacak.`;
 const collator = new Intl.Collator("tr", { numeric: true, sensitivity: "base" });
 
-export function registerStockRoutes(router, { store, bank, auth, audit, events, trash, cash = null, period = null, accounts = () => null, plans = () => null, bankModule = () => null, now: clock = systemClock }) {
+export function registerStockRoutes(router, { store, bank, auth, audit, events, trash, cash = null, period = null, accounts = () => null, plans = () => null, bankModule = () => null, offers = () => null, now: clock = systemClock }) {
   // İş saati (v2.1.0): context.now (config.now).
   const now = () => clock().toISOString();
   const today = () => isoDay(clock());
@@ -109,7 +109,9 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
     });
     const level = stockLevel(item, moves);
     const sums = moves.reduce((acc, move) => ({ inAmount: acc.inAmount + (move.kind === "in" ? move.amount : 0), outAmount: acc.outAmount + (move.kind === "out" ? move.amount : 0) }), { inAmount: 0, outAmount: 0 });
-    return { ...item, ...level, moves, inAmount: roundMoney(sums.inAmount), outAmount: roundMoney(sums.outAmount), canManage: manage, canMove: canUser(user, "stock.move") };
+    // 2.5.8 (S-258-46): kartta da yalnız açık siparişi olan üründe "Siparişte" (listeyle aynı alan).
+    const ordered = offers()?.orderedQty([item.id]).items;
+    return { ...item, ...level, moves, inAmount: roundMoney(sums.inAmount), outAmount: roundMoney(sums.outAmount), ...(ordered?.has(item.id) ? { ordered: ordered.get(item.id) } : {}), canManage: manage, canMove: canUser(user, "stock.move") };
   }
   const listQuery = params => ({
     q: text(params.get("q")).slice(0, 120),
@@ -179,7 +181,10 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
     const data = list(user, listQuery(url.searchParams));
     const limit = Math.min(5000, Math.max(1, Math.trunc(Number(url.searchParams.get("limit")) || 300)));
     const offset = Math.max(0, Math.trunc(Number(url.searchParams.get("offset")) || 0));
-    ok(res, { ...data, items: data.items.slice(offset, offset + limit), total: data.items.length, offset, limit, hasMore: offset + limit < data.items.length });
+    // 2.5.8 (S-258-46): yalnız açık siparişi olan üründe "Siparişte" (ordered); stok, değer ve eksi stok sorusu değişmez.
+    const ordered = offers()?.orderedQty().items;
+    const items = data.items.slice(offset, offset + limit).map(item => (ordered?.has(item.id) ? { ...item, ordered: ordered.get(item.id) } : item));
+    ok(res, { ...data, items, total: data.items.length, offset, limit, hasMore: offset + limit < data.items.length });
   });
   const PDF_ROWS = 20_000;
 
@@ -356,6 +361,8 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
       // iptal edilir ya da iade kesilir; fatura iptali hareketi zaten kaldırır.
       const linked = store.get("SELECT COUNT(*) AS n, MIN(inv.number) AS number FROM stock_moves m JOIN invoices inv ON inv.id = m.invoice_id WHERE m.item_id = ? AND m.invoice_id <> ''", item.id);
       if (linked?.n) throw new HttpError(409, `“${item.name}” ${linked.n} fatura kalemine bağlı (ör. ${linked.number || "taslak"}); fatura kalemi olan ürün silinmez. Önce faturayı iptal edin ya da iade kesin.`, { code: "invoice-linked", count: linked.n });
+      const ordered = offers()?.itemBlock(item);
+      if (ordered) throw new HttpError(409, ordered.message, { code: "offer-linked", offers: ordered.numbers });
       // Yumuşak silme: hareketler durur. Ödenmiş para gerçektir; Kasa'daki ve carideki karşılıkları silinmez.
       store.run("UPDATE stock_items SET deleted_by = ?, deleted_at = ? WHERE id = ?", user.id, now(), item.id);
       audit(user, "stock.item.deleted", item.id, { name: item.name });

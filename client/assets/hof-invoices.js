@@ -379,7 +379,7 @@
     // (ya da arka plan yenilemesinde henüz uygulanmamış yazım varken) iki kutu yerinde kalır, çevresi yeni çizimden gelir (HOF.swapKeeping; birleşik tur 6'nın POS kalıbı).
     HOF.swapKeeping(
       root,
-      `<div class="hof-plan-head">
+      `${HOF.offers?.switchHtml("invoice") || ""}<div class="hof-plan-head">
         <div class="hof-plan-title"><small>${edoc() ? "Satış, alış ve iade faturaları; e-Fatura ve e-Arşiv entegratör üzerinden gönderilir." : "Kaydedilen belgeler resmî hükmü olmayan <b>Müşteri Fişi</b> olarak basılır; e-Fatura / e-Arşiv bağlantısı kapalı."}</small></div>
         <div class="hof-plan-actions" role="toolbar" aria-label="Fatura işlemleri">
           ${canManage() ? '<button type="button" class="hof-button hof-button-small" data-act="new">+ Yeni Fatura</button>' : ""}
@@ -482,6 +482,12 @@
     if (target.matches("input[type=checkbox]")) return onCheck(target);
     if (target.matches("tr[data-inv]")) return loadDoc(target.dataset.inv);
     if (target.matches("tr[data-inbox]")) return loadInboxItem(target.dataset.inbox);
+    // 2.5.8 (S-258-47 = A): Faturalar · Teklifler · Siparişler; son ikisi hof-teklif.js.
+    if (target.dataset.offerTab) {
+      if (target.dataset.offerTab === "invoice") return;
+      modal?.close();
+      return HOF.offers.open({ kind: target.dataset.offerTab });
+    }
     if (target.dataset.tab) {
       view.tab = target.dataset.tab;
       view.selected.clear();
@@ -1346,7 +1352,7 @@
       if (document.activeElement !== body()?.querySelector(`[data-l="${index}"][data-f="${anchor}"]`)) return;
       const exactName = items.some(item => item.name.toLocaleLowerCase("tr-TR") === line.name.trim().toLocaleLowerCase("tr-TR"));
       const canCreate = offersNewItem(form) && anchor === "name" && line.name.trim() && !exactName && HOF.can("stock.manage");
-      const rows = items.map(item => `<li data-item="${esc(item.id)}" data-l="${index}" class="${item.exact ? "is-exact" : ""}"><b>${item.code ? `<span class="hof-inv-hit-code">${esc(item.code)}</span> ` : ""}${esc(item.name)}</b><small>${item.kind === "service" ? "Hizmet" : item.available !== null ? `${item.available < 0 ? '<span class="hof-inv-warn">' : ""}Stokta ${esc(String(item.available).replace(".", ","))} ${esc(item.unit)}${item.available < 0 ? "</span>" : ""}` : esc(item.unit)} · ${form.side === "sale" ? `Satış ${esc(money(item.salePrice))}` : `Maliyet ${esc(money(item.unitPrice))}`}</small></li>`);
+      const rows = items.map(item => `<li data-item="${esc(item.id)}" data-l="${index}" class="${item.exact ? "is-exact" : ""}"><b>${item.code ? `<span class="hof-inv-hit-code">${esc(item.code)}</span> ` : ""}${esc(item.name)}</b><small>${item.kind === "service" ? "Hizmet" : item.ordered !== undefined && HOF.offers ? esc(HOF.offers.orderedText(item)) : item.available !== null ? `${item.available < 0 ? '<span class="hof-inv-warn">' : ""}Stokta ${esc(String(item.available).replace(".", ","))} ${esc(item.unit)}${item.available < 0 ? "</span>" : ""}` : esc(item.unit)} · ${form.side === "sale" ? `Satış ${esc(money(item.salePrice))}` : `Maliyet ${esc(money(item.unitPrice))}`}</small></li>`);
       if (canCreate) rows.push(`<li data-new-item="${index}" class="hof-inv-hit-new"><b>+ Yeni Stok Kartı: “${esc(line.name.trim())}”</b><small>Kart fatura kaydedilince açılır; birim ve Stok Kodu bu satırdan, maliyet alış fiyatından.</small></li>`);
       if (!rows.length) rows.push(`<li class="is-empty">${!q ? "Stok kartı yok." : anchor === "code" ? "Bu Stok Kodu ile ürün yok." : form.kind === "purchase" ? "Stokta bu adla ürün yok; yazdığınız ad gider kalemi olur." : "Stokta bu adla ürün yok; yazdığınız ad hizmet kalemi olur."}</li>`);
       list.innerHTML = rows.join("");
@@ -4358,5 +4364,26 @@
       if (detail.local) refreshOpen.now();
       else refreshOpen();
     }, 400);
+  });
+
+  // 2.5.8 (S-258-23 = A): bozulan e-Belge sayacı yeniden kuruldu — yöneticiye bir kez. "Anladım" denene kadar sonraki açılışta yeniden gösterilir.
+  HOF.whenReady(() => {
+    if (!HOF.can("system.manage")) return;
+    setTimeout(async () => {
+      const answer = await HOF.api("/api/admin/edoc-usage-notice", { background: true }).catch(() => null);
+      if (!answer?.show) return;
+      const notice = HOF.modal({
+        title: "e-Belge Gönderim Sayacı Yeniden Kuruldu",
+        eyebrow: "BİLGİ",
+        size: "small",
+        body: `<p class="hof-modal-text" data-edoc-usage-notice>Sayacın dosyası bozulmuştu (örneğin elektrik kesintisinde). Program bozuk dosyayı kenara koydu ve sayacı şirketlerinizin kayıtlarından yeniden kurdu. Faturalarınız ve gönderimleriniz değişmedi; yapmanız gereken bir şey yok.</p>
+        <p class="hof-modal-text">Verisi sıfırlanmış ya da eski bir yedekten geri yüklenmiş şirketin önceki gönderim sayısı eksik görünebilir.</p>
+        <div class="hof-actions"><button type="button" class="hof-button" data-edoc-usage-ok>Anladım</button></div>`,
+      });
+      notice.dialog.querySelector("[data-edoc-usage-ok]").addEventListener("click", () => {
+        notice.close();
+        HOF.api("/api/admin/edoc-usage-notice", { method: "DELETE", background: true }).catch(() => null);
+      });
+    }, 2500);
   });
 })();
