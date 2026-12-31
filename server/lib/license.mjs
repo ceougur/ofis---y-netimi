@@ -61,8 +61,6 @@ export const WRITE_PERMISSIONS = Object.freeze([
   "maliyet.manage",
   // 2.4.8 W1: WhatsApp ile Otomatik Gönder (salt okunurda gönderim başlamaz).
   "whatsapp.send",
-  // 2.5.8 Teklif ve Sipariş.
-  "offers.manage",
 ]);
 
 // Salt okunur modda da izin verilen değiştirici istekler: giriş/çıkış/parola, lisans işlemleri, yönetim (kullanıcılar,

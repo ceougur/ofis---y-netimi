@@ -5,7 +5,6 @@ OKUYABİLECEĞİNİZ TEK KURAL METNİ: `docs/devir/2.5.8-GOREVLER/T2-teklif-kahi
 OKUMAYIN: `server/**`, `client/**`, `bulut/**`, öbür testler, öbür plan ve iş listesi belgeleri, başka ajanların dalları ve raporları. Bir kural girdide yoksa ya da iki türlü okunuyorsa UYDURMAYIN: "SORU" listesine yazın, model o durumda SUSAR.
 
 ## Teslim (`test/bagimsiz/siparis/`)
-0. `OLAYLAR.md`: olay adları, alanları ve beklenen çıktının biçimi, örneklerle. Programı süren koşucu ve modelinizi denetleyen ikinci göz yalnız bunu okur; eksiksiz olmalıdır.
 1. `model.py`: olay listesini okur, her olaydan sonra beklenen durumu verir: teklif durumu · sipariş durumu · satır satır sipariş / faturalanan / taslakta / kalan · ürün başına "Siparişte" · taksitlenecek tutar · reddedilmesi gereken olaylar (neden sınıfıyla). Kendi hesabını tek yerde yapmaz: kalan iki ayrı yoldan (olaydan biriktirerek ve sıfırdan sayarak) bulunur, eşit çıkmalıdır.
 2. `uretici.py`: tohumlu rastgele dizi: teklif, düzenleme, kabul (azaltarak), sipariş düzenleme, parça fatura, taslak, fatura düzenleme / iptal / silme / geri yükleme, iade ve iptali, kalanı kapatma / açma, kapora, yıl sonu, geçen yılın faturasını iptal. Geçersiz işlem de üretir (fazla miktar, kapalı sipariş, ikinci kabul).
 3. `senaryolar/*.json`: elle 25–30 senaryo; her kuralın sınır günü ve sınır miktarı var. Olay adları düz Türkçe, programın uç ve alan adı yok.

@@ -181,7 +181,6 @@ const EKRANLAR = [
   ["Çek / Senet Al", islem("Çek / Senet Al"), true, 3],
   ["Görev Ata", islem("Görev Ata"), true, 1],
   ["Yeni Alış Faturası", islem("Yeni Alış Faturası", "Stoğa Mal Alışı"), true, 4],
-  ["Yeni Teklif", islem("Yeni Teklif"), true, 12],
 ];
 const sadece = (process.env.SADECE || "").split(",").filter(Boolean);
 try {

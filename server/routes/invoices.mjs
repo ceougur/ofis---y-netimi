@@ -203,7 +203,7 @@ function vatPeriodOf(kind, date, raw) {
   return value === first ? "" : value;
 }
 
-export function registerInvoiceRoutes(router, { store, bank, auth, audit, events, config = {}, period = null, cash = null, trash = null, accounts = () => null, stock = () => null, plans = () => null, cheques = () => null, bankModule = () => null, offers = () => null, edocUsage = null, now: clock = systemClock, companies = null, companyId = "", errorLog = null }) {
+export function registerInvoiceRoutes(router, { store, bank, auth, audit, events, config = {}, period = null, cash = null, trash = null, accounts = () => null, stock = () => null, plans = () => null, cheques = () => null, bankModule = () => null, edocUsage = null, now: clock = systemClock, companies = null, companyId = "", errorLog = null }) {
   // e-Belge bağlantısı kapalıyken (varsayılan; program sahibi açana kadar) her belge kâğıt/bilgi fişidir: e-Fatura,
   // e-Arşiv, XML ve entegratör uçları çalışmaz, ekranda görünmez.
   const edocEnabled = config.edocEnabled === true;
@@ -1580,6 +1580,9 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const manage = canUser(user, "invoices.manage");
     const kind = INVOICE_KINDS[row.kind];
     const activeReturns = returns.filter(item => item.status === "issued").length;
+    // 2.5.8 (G24): taksitlerine elle dokunulmuş açık kartın en erken vadesi — Düzenle'de kart yeniden kurulacaksa onay penceresi elle verilenlerin silineceğini söyler.
+    const handSet = plan?.status === "active" && manage && row.status === "issued" && !modifyBlock(row, activeReturns, plan) ? handSetItems(ownPlanToKeep(row))?.[0].dueDate : "";
+    if (handSet) plan.handSet = handSet;
     const bankFee = row.status === "issued" ? bankFeeOf(row.id) : null;
     const cancelLimit = cancelWindowOf(row);
     const cancelRecheck = cancelRecheckOf(row, cancelLimit);
@@ -3598,15 +3601,20 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   const samePlanShape = (keep, payment) =>
     Boolean(keep) && payment.mode === "installments" && Math.abs((Number(payment.rest) || 0) - keep.total) < 0.005 && Number(payment.installments?.count) === Number(keep.installments.count) &&
     String(payment.installments?.firstDue || "") === String(keep.installments.firstDue || "") && Number(payment.installments?.everyMonths || 1) === Number(keep.installments.everyMonths || 1);
+  // Kartın taksitleri, faturanın kayıtlı ödeme planından farklıysa (vade, tutar ya da açıklama elle değişmiş); değilse null.
+  function handSetItems(keep) {
+    if (!(keep?.total > 0)) return null;
+    const items = store.all("SELECT due_date AS dueDate, amount, note FROM plan_items WHERE plan_id = ? ORDER BY due_date, seq", keep.id);
+    const shape = list => JSON.stringify(list.map(item => [item.dueDate, Math.round((Number(item.amount) || 0) * 100), item.note || ""]));
+    return items.length && shape(items) !== shape(plans().validDistribution(keep.installments, keep.total)) ? items : null;
+  }
   // 2.5.5 G3 (S-255-10 = B: elle verilen vade ve açıklama durur, tutar farkı son taksite): Düzenle'de elle dokunulmuş kendi kartın yeni kalanla farkı (kuruş farkı 0 olabilir: yalnız fatura
   // tarihi değişti). null: kart korunmaz, bugünkü yol (yeni plan). keep.total ↔ kayıtlı kalan: kartı başka kayıt (iade) kesmişse korunmaz.
   function touchedCardDelta(keep, edit, doc, payment) {
     if (!keep || keep.closed || !edit || payment.mode !== "installments" || doc.account.id !== edit.accountId || !samePlanShape({ ...keep, total: Number(payment.rest) || 0 }, payment)) return null;
     if (Math.abs((Number(parseJson(edit.paymentJson, {}).rest) || 0) - keep.total) >= 0.005) return null;
-    const items = store.all("SELECT due_date AS dueDate, amount, note FROM plan_items WHERE plan_id = ? ORDER BY due_date, seq", keep.id);
-    if (!items.length || items.some(item => item.dueDate < doc.date)) return null;
-    const shape = list => JSON.stringify(list.map(item => [item.dueDate, Math.round((Number(item.amount) || 0) * 100), item.note || ""]));
-    if (shape(items) === shape(plans().validDistribution(keep.installments, keep.total))) return null;
+    const items = handSetItems(keep);
+    if (!items || items.some(item => item.dueDate < doc.date)) return null;
     return roundMoney((Number(payment.rest) || 0) - keep.total);
   }
   /**
@@ -4538,9 +4546,9 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
 
   // Kalem için ürün/hizmet araması (fatura yetkisiyle; stok ekranı yetkisi gerekmez): ad, kod; mevcut miktar, son alış
   // (maliyet) ve satış fiyatı.
-  // Ürün önerisi: fatura ve teklif formu (2.5.8, routes/offers.mjs) aynı aramayı kullanır.
-  function searchItems(q) {
-    const needle = String(q || "").toLocaleLowerCase("tr-TR").trim().slice(0, 120);
+  router.get("/api/workspace/invoices/items", async ({ req, res, url }) => {
+    requireView(req);
+    const needle = String(url.searchParams.get("q") || "").toLocaleLowerCase("tr-TR").trim().slice(0, 120);
     const rows = store.all("SELECT id, kind, code, name, unit, unit_price AS unitPrice, sale_price AS salePrice, vat_rate AS vatRate FROM stock_items WHERE deleted_at IS NULL ORDER BY name COLLATE NOCASE");
     const hits = [];
     // v2.0.16: Stok Kodu (barkod) tam eşleşmesi en üstte ve "exact" işaretli; faturada Enter ya da barkod okuyucu onu seçer. Ardından tam adı yazılan ürünler: adında "vida" geçen 25 ürün
@@ -4553,13 +4561,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       hits.push({ ...row, kind: row.kind || "product", unit: unitLabel(row.unit), exact: row === exact, available: service || !stock()?.invoiceStock ? null : stock().invoiceStock.available(row.id) });
       if (hits.length >= 25) break;
     }
-    // 2.5.8 (S-258-46): yalnız açık siparişi olan üründe "Siparişte" (ordered); satışı durdurmaz, stok değişmez.
-    const ordered = hits.length ? offers()?.orderedQty(hits.map(item => item.id)).items : null;
-    return ordered?.size ? hits.map(item => (ordered.has(item.id) ? { ...item, ordered: ordered.get(item.id) } : item)) : hits;
-  }
-  router.get("/api/workspace/invoices/items", async ({ req, res, url }) => {
-    requireView(req);
-    ok(res, { items: searchItems(url.searchParams.get("q")) });
+    ok(res, { items: hits });
   });
   router.get("/api/workspace/invoices/returnable", async ({ req, res, url }) => {
     requireView(req);
@@ -6944,5 +6946,5 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     doc.paymentDraft = {};
     return writeDraft(user, doc);
   }
-  return { pendingCoverCuts, openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, doubtfulHoldingsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, searchItems, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, settleLegacyHeld, ownCardHeld, heldInvoicesOf, coverKeptClass, coverKeptLeft, keepSplit, keptPlanIds, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
+  return { pendingCoverCuts, openItems, dueItems, fingerprint, countForAccount, list, listQuery, detail, settings, paymentStates, entryStates, allEntryStates, obligationsFor, obligationsOf, doubtfulHoldingsOf, allObligations, cardLedgerState: settledFor, legacyView: legacyClosing, lastPrices, returnable, cancel, deleteInvoice, restoreDeleted, syncOwnCard, repairOwnCards, relockOwnCards, settleLegacyHeld, ownCardHeld, heldInvoicesOf, coverKeptClass, coverKeptLeft, keepSplit, keptPlanIds, repairScreen, issueBankFee, issueBankFeeReturn, createCommissionDraft };
 }

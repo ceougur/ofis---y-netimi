@@ -125,7 +125,6 @@ export const UNDO_COUNT_TABLES = Object.freeze({
   cheques: "Çek ve Senetler",
   cheque_events: "Çek ve Senet Hareketleri",
   invoices: "Faturalar",
-  trade_docs: "Teklif ve Siparişler", // 2.5.8 (göç 71); kalemler belgesiyle bir kayıttır
   invoice_offsets: "Fatura Mahsupları",
   vat_offsets: "KDV Mahsupları",
   fin_events: "Banka ve POS Hareketleri",

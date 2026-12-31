@@ -32,9 +32,6 @@ const KIND_LABELS = {
   "stock-move": "Stok Hareketi",
   cheque: "Çek / Senet",
   invoice: "Fatura",
-  // 2.5.8 (routes/offers.mjs).
-  offer: "Teklif",
-  order: "Sipariş",
   // 2.3.0 İz 1 (plan §3.11b/4 "Silinenler — geri alma ters kayıtla"): şüpheli alacak kaydı, karşılığı ve Değersiz Alacak satırı.
   doubtful: "Şüpheli Alacak",
   "doubtful-provision": "Şüpheli Alacak Karşılığı",
@@ -84,7 +81,7 @@ export const rowTitle = values => {
   return parts.join(" · ");
 };
 
-export function registerTrashRoutes(router, { store, bank, auth, audit, events, dataset, profile, free, trash, documents, accounts = null, stock = null, cheques = null, invoices = null, offers = null, plans = null, period = null, bankModule = () => null, doubtful = () => null, money: moneyLines = null, now: clock = systemClock }) {
+export function registerTrashRoutes(router, { store, bank, auth, audit, events, dataset, profile, free, trash, documents, accounts = null, stock = null, cheques = null, invoices = null, plans = null, period = null, bankModule = () => null, doubtful = () => null, money: moneyLines = null, now: clock = systemClock }) {
   const now = () => clock().toISOString();
   // Yargıç K2 (plan §3.8 "Silinenler'den geri yükleme", §9.2/7, §3.9 K7): banka bağlı satır geri yüklenirken kaynak modül yetkisi + bank.move,
   // pasif hesap 400, eksi bakiye son durumla (Engelle 409 cash-blocked, Uyar 409 cash-negative + accountId → "Yine de Geri Yükle" cashForce ya da negativeOk; hakem K5).
@@ -198,8 +195,6 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
     items.push(...(accounts?.deletedList ? accounts.deletedList() : []), ...(stock?.deletedList ? stock.deletedList() : []));
     // Silinen çek/senet (v2.0.7): geri gelince cari/taksit hareketi yeniden yazılır.
     items.push(...(cheques?.deletedList ? cheques.deletedList() : []));
-    // 2.5.8: silinen teklif ve siparişler (kalemleri yerinde durur).
-    items.push(...(offers?.deletedList ? offers.deletedList() : []));
     for (const item of trash.open()) {
       const payload = JSON.parse(item.payload_json || "{}");
       const money = item.kind === "payment" || item.kind === "cash" || item.kind === "plan-entry" || item.kind === "account-entry";
@@ -351,11 +346,6 @@ export function registerTrashRoutes(router, { store, bank, auth, audit, events, 
     if (source === "cheque") {
       if (!cheques?.restoreDeleted) throw new HttpError(400, "Bilinmeyen öğe.");
       return ok(res, { restored: "cheque", message: cheques.restoreDeleted(user, ref) });
-    }
-
-    if (source === "offer" || source === "order") {
-      if (!offers?.restoreDeleted) throw new HttpError(400, "Bilinmeyen öğe.");
-      return ok(res, { restored: source, message: offers.restoreDeleted(user, source, ref) });
     }
 
     if (source !== "trash") throw new HttpError(400, "Bilinmeyen öğe.");

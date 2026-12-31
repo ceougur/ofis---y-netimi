@@ -56,8 +56,6 @@ export const DEVIR_TABLE_CLASSES = Object.freeze({
   chat_conversations: { sinif: "D" }, chat_members: { sinif: "D" }, chat_messages: { sinif: "D" }, dataset_rows: { sinif: "D" }, dataset_imports: { sinif: "D" },
   free_sheets: { sinif: "D" }, free_rows: { sinif: "D" }, free_cells: { sinif: "D" }, free_history: { sinif: "D" }, plan_groups: { sinif: "D" }, accounts: { sinif: "D" }, stock_items: { sinif: "D" },
   audit_events: { sinif: "D" }, error_log: { sinif: "D" }, integrity_log: { sinif: "D" }, edoc_usage: { sinif: "D" }, edoc_usage_meta: { sinif: "D" }, einvoice_inbox: { sinif: "D" }, invoice_repeats: { sinif: "D" },
-  // 2.5.8 (göç 71): teklif ve sipariş iki dosyada da kendi numarasıyla durur; siparişin kalanı arşivdeki faturalardan okunur (lib/order-remaining.mjs).
-  trade_docs: { sinif: "D" }, trade_doc_lines: { sinif: "D" },
   message_sends: { sinif: "D" }, wa_batches: { sinif: "D" }, wa_jobs: { sinif: "D" }, wa_job_pdfs: { sinif: "D" },
   maliyet_sekmeler: { sinif: "D" }, maliyet_kartlar: { sinif: "D" }, maliyet_satirlar: { sinif: "D" }, maliyet_adimlar: { sinif: "D" }, maliyet_hucreler: { sinif: "D" }, maliyet_basliklar: { sinif: "D" },
   staff_members: { sinif: "D" }, pos_terminals: { sinif: "D" }, pos_rates: { sinif: "D" }, fx_rates: { sinif: "D" }, bank_holidays: { sinif: "D" }, bank_accounts: { sinif: "D" },

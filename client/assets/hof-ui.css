@@ -1270,9 +1270,6 @@ html:not(.hof-can-cheques-manage) [data-requires="cheques.manage"],
 /* v2.0.15 Fatura. */
 html:not(.hof-can-invoices-view) [data-requires="invoices.view"],
 html:not(.hof-can-invoices-manage) [data-requires="invoices.manage"],
-/* 2.5.8 Teklif ve Sipariş. */
-html:not(.hof-can-offers-view) [data-requires="offers.view"],
-html:not(.hof-can-offers-manage) [data-requires="offers.manage"],
 /* v2.1.0 Banka. */
 html:not(.hof-can-bank-view) [data-requires="bank.view"],
 html:not(.hof-can-bank-accounts) [data-requires="bank.accounts"],
@@ -10804,90 +10801,6 @@ input[type="search"]::-webkit-search-cancel-button {
   .hof-inv-account { grid-column: 1 / -1; }
   .hof-inv-pills { grid-template-columns: 1fr; }
   .hof-inv-pick { grid-template-columns: 1fr; }
-}
-/* ---------- Teklif ve Sipariş (2.5.8; hof-teklif.js) ---------- */
-.hof-offers-modal { width: min(1280px, 100%); height: calc(100vh - 36px); }
-.hof-offer-switch { margin: 0 0 10px; }
-.hof-inv-pill.is-offer-waiting, .hof-inv-pill.is-offer-open { background: var(--do-accent-soft); color: var(--do-accent); }
-.hof-inv-pill.is-offer-accepted, .hof-inv-pill.is-offer-done { background: #e3f2e9; color: #2d6a4b; }
-.hof-inv-pill.is-offer-expired, .hof-inv-pill.is-offer-partial, .hof-inv-pill.is-offer-orphan { background: var(--do-gold-soft); color: var(--do-warn); }
-.hof-inv-pill.is-offer-rejected, .hof-inv-pill.is-offer-cancelled, .hof-inv-pill.is-offer-unknown { background: var(--do-danger-soft); color: var(--do-danger); }
-.hof-inv-pill.is-offer-closed { background: #eef0f2; color: #55606b; }
-.hof-offer-table tfoot { position: sticky; bottom: 0; background: #f6faf7; }
-.hof-offer-table tfoot td { background: #f6faf7; border-top: 1px solid var(--do-border-strong); white-space: nowrap; }
-.hof-offer-party > .hof-plan-section { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0 0; }
-.hof-offer-by { margin: 0; }
-.hof-offer-party-fields { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 14px; }
-.hof-offer-party-fields .hof-offer-wide { grid-column: span 2; }
-.hof-offer-party > small { display: block; margin: 0 0 4px; font: 500 11.5px/1.4 var(--do-font); }
-.hof-offer-lines { min-width: 960px; }
-.hof-offer-lines td { vertical-align: top; padding-top: 6px; padding-bottom: 6px; }
-.hof-offer-lines input, .hof-offer-lines select { width: 100%; min-width: 0; height: 32px; padding: 0 8px; border: 1px solid var(--do-border-strong); border-radius: 8px; background: #fff; color: var(--do-ink); font: 600 12.5px var(--do-font); }
-.hof-offer-lines input.num { text-align: right; }
-.hof-offer-lines input[readonly] { background: var(--do-surface-soft); color: var(--do-ink-soft); }
-.hof-offer-lines .hof-offer-no { width: 26px; color: var(--do-faint); }
-.hof-offer-lines td.hof-offer-no { padding-top: 13px; font: 700 12px var(--do-font); }
-.hof-offer-lines .hof-offer-code { width: 150px; }
-.hof-offer-lines .hof-offer-name { min-width: 240px; }
-.hof-offer-lines .hof-offer-name > small { display: block; margin-top: 3px; color: var(--do-muted); font: 600 11px var(--do-font); }
-.hof-offer-lines .hof-offer-qty { width: 84px; }
-.hof-offer-lines .hof-offer-unit { width: 82px; }
-.hof-offer-lines .hof-offer-price { width: 116px; }
-.hof-offer-lines .hof-offer-disc { width: 64px; }
-.hof-offer-lines .hof-offer-vat { width: 100px; }
-.hof-offer-lines .hof-offer-vat select { padding-right: 22px; }
-.hof-offer-lines td.hof-offer-net { width: 120px; padding-top: 13px; font-weight: 700; white-space: nowrap; }
-.hof-offer-lines .hof-offer-act { width: 64px; white-space: nowrap; }
-.hof-offer-desc { display: grid; gap: 3px; margin-top: 6px; color: var(--do-muted); font: 700 10.5px var(--do-font); }
-.hof-offer-desc[hidden] { display: none; }
-.hof-offer-terms { display: grid; gap: 8px; }
-.hof-offer-terms h4 { margin-bottom: 2px; }
-.hof-offer-note { margin: 0; white-space: pre-line; }
-.hof-offers .hof-inv-pay > * + h4 { margin-top: 14px; }
-.hof-offers-accept-modal { width: min(760px, 100%); }
-.hof-offer-candidates:not(:empty) { display: grid; gap: 6px; margin: 0 0 10px; padding: 12px 14px; border: 1px solid var(--do-gold); border-radius: 14px; background: var(--do-gold-soft); }
-.hof-offer-candidates h4 { margin: 0; font: 800 13px/1.2 var(--do-display); }
-.hof-offer-candidates p { margin: 0 0 4px; font: 500 12.5px/1.45 var(--do-font); }
-.hof-offer-candidate { display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; border: 1px solid var(--do-border); border-radius: 10px; background: #fff; cursor: pointer; }
-.hof-offer-candidate input { flex: none; margin: 3px 0 0; accent-color: var(--do-accent); }
-.hof-offer-candidate b { display: block; font: 700 13px var(--do-font); }
-.hof-offer-candidate small { color: var(--do-muted); font: 500 12px/1.4 var(--do-font); }
-.hof-offer-accept-lines td small { display: block; color: var(--do-muted); font-size: 11.5px; }
-.hof-offer-accept-lines input { width: 96px; height: 32px; padding: 0 8px; border: 1px solid var(--do-border-strong); border-radius: 8px; background: #fff; font: 600 12.5px var(--do-font); text-align: right; }
-.hof-stock-ordered { display: block; color: var(--do-warn); font: 700 11px/1.35 var(--do-font); }
-@media (max-width: 760px) {
-  .hof-offer-extra { display: none; }
-  .hof-offer-party-fields .hof-offer-wide { grid-column: auto; }
-  .hof-offer-lines { display: block; min-width: 0; }
-  .hof-offer-lines thead { display: none; }
-  .hof-offer-lines tbody { display: grid; gap: 10px; padding: 8px; }
-  .hof-offer-lines tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px; border: 1px solid var(--do-border); border-radius: 12px; }
-  .hof-offer-lines tbody td[class] { display: block; width: auto; min-width: 0; padding: 0; border: 0; text-align: left; }
-  .hof-offer-lines td[data-label]::before, .hof-offer-doc-lines td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 3px; color: var(--do-muted); font: 700 10.5px var(--do-font); }
-  .hof-offer-lines td.hof-offer-name { grid-column: 1 / -1; }
-  .hof-offer-lines td.hof-offer-code { grid-column: 1 / -1; }
-  .hof-offer-lines td.hof-offer-no { order: -2; }
-  .hof-offer-lines tbody td.hof-offer-act { order: -1; text-align: right; }
-  .hof-offers .hof-plan-head { display: grid; grid-template-columns: minmax(0, 1fr); }
-  .hof-offers .hof-chq-amount { justify-items: start; }
-  .hof-offer-table, .hof-offer-table tbody, .hof-offer-table tfoot { display: block; }
-  .hof-offer-table thead { display: none; }
-  .hof-offer-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 10px; padding: 10px 12px; border-bottom: 1px solid var(--do-border); }
-  .hof-offer-table tr > td { display: block; padding: 0; border: 0; overflow-wrap: anywhere; }
-  .hof-offer-table tr > td.hof-offer-extra { display: none; }
-  .hof-offer-table tr > td.hof-offer-c-no { order: 1; }
-  .hof-offer-table tr > td.hof-offer-c-total { order: 2; }
-  .hof-offer-table tr > td.hof-offer-c-party { order: 3; }
-  .hof-offer-table tr > td.hof-offer-c-state { order: 4; text-align: right; }
-  .hof-offer-table tr > td.hof-offer-c-date { order: 5; color: var(--do-muted); }
-  .hof-offer-table tfoot { background: #f6faf7; }
-  .hof-offer-doc-lines, .hof-offer-doc-lines tbody { display: block; }
-  .hof-offer-doc-lines thead { display: none; }
-  .hof-offer-doc-lines tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 10px; padding: 10px; border-bottom: 1px solid var(--do-border); }
-  .hof-offer-doc-lines tbody tr > td { display: block; padding: 0; border: 0; }
-  .hof-offer-doc-lines tbody tr > td[data-label] { text-align: left; }
-  .hof-offer-doc-lines tbody tr > td:first-child { display: none; }
-  .hof-offer-doc-lines tbody tr > td:nth-child(2) { grid-column: 1 / -1; }
 }
 .hof-acc-form-head { grid-column: 1 / -1; margin: 10px 0 0; color: var(--do-ink-soft); font: 800 12px/1 var(--do-display); letter-spacing: 0.12em; text-transform: uppercase; }
 .hof-acc-inv-pills { margin: 4px 0 12px; }

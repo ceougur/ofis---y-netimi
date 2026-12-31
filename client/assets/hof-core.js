@@ -51,7 +51,7 @@
     }
   })();
   // Arşivde yalnız okuma yetkileri kalır (yazma düğmeleri hof-can-* sınıflarıyla gizlenir; sunucu yine her yazmayı 403 ile reddeder). Liste server/lib/permissions.mjs'in okuma yetkileri.
-  HOF.ARCHIVE_READ_PERMISSIONS = Object.freeze(["accounts.view", "audit.view", "bank.view", "bank.reports", "bank.statement", "cash.view", "cheques.view", "invoices.view", "maliyet.view", "offers.view", "overview.view", "overview.card", "plans.view", "records.export", "reports.view", "staff.view", "stock.view"]);
+  HOF.ARCHIVE_READ_PERMISSIONS = Object.freeze(["accounts.view", "audit.view", "bank.view", "bank.reports", "bank.statement", "cash.view", "cheques.view", "invoices.view", "maliyet.view", "overview.view", "overview.card", "plans.view", "records.export", "reports.view", "staff.view", "stock.view"]);
   // Düzeltme oturumunda okuma yetkilerine ek olarak oturumun yazabildiği modüllerin yazma yetkileri kalır (sunucu: server/lib/devir/renew.mjs RENEW_WRITE_ALLOWED — fatura, cari, kasa,
   // stok, çek / senet, taksit, banka, KDV mahsubu; ayar yazmaları ve e-Belge gönderimi yok). Sunucu her yazmayı yine kendisi süzer (izinsiz yazma 403 devir-renew-read-only).
   HOF.RENEW_WRITE_PERMISSIONS = Object.freeze(["accounts.collect", "accounts.doubtful", "accounts.manage", "bank.accounts", "bank.cancel", "bank.commission", "bank.move", "bank.pos", "bank.reconcile", "bank.transfer", "cash.manage", "cheques.manage", "invoices.manage", "payments.create", "plans.collect", "plans.manage", "stock.manage", "stock.move", "stock.sell", "tax.manage"]);
@@ -748,11 +748,8 @@
     [/^\/api\/workspace\/(plans|plan-transfer)\b/, ["plans", "cash", "accounts", "invoices"]],
     [/^\/api\/workspace\/stock\b/, ["stock", "cash", "accounts"]],
     [/^\/api\/workspace\/invoices\b/, ["invoices", "stock", "cash", "accounts", "cheques", "plans"]],
-    // 2.5.8: teklif / sipariş para ve stok yazmaz; kabulde yeni cari açılabilir, siparişin kalanı stok listesindeki "Siparişte"yi değiştirir (hof-stock.js "offers"ı da dinler).
-    [/^\/api\/workspace\/offers\/[^/]+\/accept$/, ["offers", "accounts"]],
-    [/^\/api\/workspace\/offers\b/, ["offers"]],
     [/^\/api\/workspace\/(payments\b|cases\/[^/]+\/(payments|plans|account)\b)/, ["cash", "plans", "accounts", "invoices"]],
-    [/^\/api\/(admin\/)?trash\b/, ["cash", "plans", "accounts", "stock", "cheques", "invoices", "offers"]],
+    [/^\/api\/(admin\/)?trash\b/, ["cash", "plans", "accounts", "stock", "cheques", "invoices"]],
     // v2.1.0: banka yazımları (hesap, açılış, sihirbaz; sonraki aşamalarda hareket, transfer) Banka penceresini ve para gösteren her
     // pencereyi yeniler.
     [/^\/api\/workspace\/bank\b/, ["bank", "cash", "accounts", "invoices", "plans", "cheques"]],
@@ -763,7 +760,7 @@
   // 2.4.3 H2 (fatura yükte hız testi): yalnız hesaplayan / ön izleyen POST istekleri (fatura toplamı, e-Belge görünüm ön izlemesi, Excel
   // ön izlemeleri) hiçbir şey yazmaz. Önceden faturada her Tab / miktar değişikliğinde (POST /invoices/calc) "bu ekranda para/stok değişti"
   // sayılıyor; kritik stok rozeti ve açık para pencereleri beklemeden yeniden isteniyordu (5 pencerede 10 dk'da 1.402 hesap → 1.619 rozet isteği).
-  const READ_ONLY_POSTS = [/^\/api\/workspace\/offers\/calc$/, /^\/api\/workspace\/invoices\/(calc|view-preview|gross-from-net)$/, /^\/api\/workspace\/[a-z-]+\/import\/preview$/];
+  const READ_ONLY_POSTS = [/^\/api\/workspace\/invoices\/(calc|view-preview|gross-from-net)$/, /^\/api\/workspace\/[a-z-]+\/import\/preview$/];
   function noteLedgerChange(path) {
     const clean = String(path || "").split("?")[0];
     if (READ_ONLY_POSTS.some(pattern => pattern.test(clean))) return;

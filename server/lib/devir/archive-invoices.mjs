@@ -23,7 +23,7 @@ export function parseKalemInvoiceId(value) {
 }
 
 // Arşivin kesim günü (K); bilinmiyorsa yılın son günü.
-export const cutoffOf = entry => (/^\d{4}-\d{2}-\d{2}$/.test(String(entry.cutoff || "")) ? entry.cutoff : `${entry.year}-12-31`);
+const cutoffOf = entry => (/^\d{4}-\d{2}-\d{2}$/.test(String(entry.cutoff || "")) ? entry.cutoff : `${entry.year}-12-31`);
 /** Şirketin arşiv dosyası olan yılları (yeniden eskiye). companies: kayıt defteri (archivesOf, dirsOf, get); devirsiz şirkette []. missing: dosyası bulunamayan yıllar da. */
 export function archiveYearsOf(companies, companyId, { missing = false } = {}) {
   if (!companies?.archivesOf || !companyId) return [];

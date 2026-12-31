@@ -39,9 +39,6 @@ const VERI_DISI = Object.freeze({
   "dues.": "Tahsilat Takvimi hatırlatmasının elle kapatılması (ayar; para kaydı değil)",
   // 2.5.2 D4b tur 2 BİLEREK DEĞİŞTİ (yeni iz türleri): devrin kendi izi — yeni yıl dosyasına devir BİTTİKTEN sonra (001'de açılışta) yazılır; dosyanın kendisi değişti (takas), damga
   // yeni dosyadan okunur; para / kayıt yazmaz.
-  // 2.5.8 BİLEREK DEĞİŞTİ (yeni iz türleri): teklif ve sipariş para / stok / defter yazmaz, devirde iki dosyada da aynen durur; kabulde açılan carinin izi account.created'dır (veri damgasında).
-  "offer.": "teklif — para yazmaz; devirde aynen (D sınıfı)",
-  "order.": "sipariş — para yazmaz; devirde aynen (D sınıfı)",
   "devir.completed": "devrin tamamlandığının izi (takastan sonra; dosya değişti — damga yeni dosyadan)",
   "devir.swap_failed": "001'in devir hazırlığı açılışta uygulanamadı (kayıt geri alındı; para / kayıt yazmaz)",
   // 2.5.2 D4c TUR 3 BİLEREK DEĞİŞTİ (yeni iz türleri): 001'in Devri Yenile hazırlığının açılış sonucu — dosya takasla değişti (uygulandı) ya da önceki çift kaldı (uygulanamadı); para / kayıt yazmaz.

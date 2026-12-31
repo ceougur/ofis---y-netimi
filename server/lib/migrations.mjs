@@ -12,7 +12,6 @@ import { parseJson } from "./http.mjs";
 import { rebuildHeldCuts } from "./held-replay.mjs";
 import { isFullDate } from "./insight/validators.mjs";
 import { mergeFloor } from "./number-floor.mjs";
-import { migrateOfferGrants } from "./offer-grants.mjs";
 import { verifyPassword } from "./passwords.mjs";
 import { unitLabel } from "./units.mjs";
 
@@ -2060,85 +2059,6 @@ export const MIGRATIONS = [
           addColumn(store, "tasks", "case_source", "TEXT NOT NULL DEFAULT ''");
           addColumn(store, "tasks", "case_tab", "TEXT NOT NULL DEFAULT ''");
         }
-      });
-    },
-  },
-  {
-    version: 71,
-    name: "v2.5.8 Teklif ve Sipariş (trade_docs, trade_doc_lines, invoice_lines.order_line_id; yalnız ekleyici)",
-    up(store, { company = null } = {}) {
-      // 2.5.8 Teklif → Sipariş (docs/devir/2.5.8-TEKLIF-PLANI.md bölüm 4). Teklif ve sipariş para, stok, defter ve KDV kaydı yazmaz; iki tablo para tablosu sayılmaz (lib/db.mjs FINANCIAL).
-      //   trade_docs.account_id '' = cari açılmadı (alıcı yalnız party_json'da); status: open (Bekliyor / Açık), accepted, rejected, closed (Kalanı Kapat). Süresi dolma ve siparişin
-      //   kalanı SAKLANMAZ, okurken hesaplanır (lib/order-remaining.mjs). Silme yumuşaktır: sıra numarası silineni de sayar, verilen numara yeniden verilmez.
-      //   invoice_lines.order_line_id: faturanın kalemi → siparişin kalemi; eski kalemde boş kalır. Eşgüçlü.
-      store.raw("migration.v71", () => {
-        store.exec(`
-          CREATE TABLE IF NOT EXISTS trade_docs (
-            id TEXT PRIMARY KEY,
-            kind TEXT NOT NULL CHECK (kind IN ('offer', 'order')),
-            year INTEGER NOT NULL,
-            seq INTEGER NOT NULL,
-            number TEXT NOT NULL,
-            issue_date TEXT NOT NULL,
-            valid_until TEXT NOT NULL DEFAULT '',
-            delivery_date TEXT NOT NULL DEFAULT '',
-            status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'accepted', 'rejected', 'closed')),
-            account_id TEXT NOT NULL DEFAULT '',
-            party_json TEXT NOT NULL DEFAULT '{}',
-            currency TEXT NOT NULL DEFAULT 'TRY',
-            rate REAL NOT NULL DEFAULT 1,
-            vat_included INTEGER NOT NULL DEFAULT 0,
-            discount_rate REAL NOT NULL DEFAULT 0,
-            net_total REAL NOT NULL DEFAULT 0,
-            vat_total REAL NOT NULL DEFAULT 0,
-            payable_total REAL NOT NULL DEFAULT 0,
-            payment_terms TEXT NOT NULL DEFAULT '',
-            delivery_terms TEXT NOT NULL DEFAULT '',
-            note TEXT NOT NULL DEFAULT '',
-            source_id TEXT NOT NULL DEFAULT '',
-            closed_at TEXT NOT NULL DEFAULT '',
-            closed_by TEXT NOT NULL DEFAULT '',
-            created_by TEXT NOT NULL,
-            created_at TEXT NOT NULL,
-            updated_by TEXT NOT NULL DEFAULT '',
-            updated_at TEXT NOT NULL,
-            deleted_by TEXT,
-            deleted_at TEXT
-          );
-          CREATE UNIQUE INDEX IF NOT EXISTS idx_trade_docs_no ON trade_docs(kind, year, seq);
-          CREATE INDEX IF NOT EXISTS idx_trade_docs_date ON trade_docs(kind, issue_date);
-          CREATE INDEX IF NOT EXISTS idx_trade_docs_account ON trade_docs(account_id) WHERE account_id <> '';
-          -- Bir tekliften aynı anda tek yaşayan sipariş (iki kişi aynı teklifi kabul edemez).
-          CREATE UNIQUE INDEX IF NOT EXISTS idx_trade_docs_source ON trade_docs(source_id) WHERE source_id <> '' AND deleted_at IS NULL;
-          CREATE TABLE IF NOT EXISTS trade_doc_lines (
-            id TEXT PRIMARY KEY,
-            doc_id TEXT NOT NULL,
-            seq INTEGER NOT NULL,
-            item_id TEXT NOT NULL DEFAULT '',
-            code TEXT NOT NULL DEFAULT '',
-            name TEXT NOT NULL,
-            description TEXT NOT NULL DEFAULT '',
-            unit TEXT NOT NULL DEFAULT 'Adet',
-            qty REAL NOT NULL,
-            unit_price REAL NOT NULL,
-            discount_rate REAL NOT NULL DEFAULT 0,
-            vat_rate REAL NOT NULL DEFAULT 0,
-            base REAL NOT NULL DEFAULT 0,
-            discount REAL NOT NULL DEFAULT 0,
-            net REAL NOT NULL DEFAULT 0,
-            vat REAL NOT NULL DEFAULT 0,
-            gross REAL NOT NULL DEFAULT 0,
-            source_line_id TEXT NOT NULL DEFAULT ''
-          );
-          CREATE INDEX IF NOT EXISTS idx_trade_doc_lines_doc ON trade_doc_lines(doc_id, seq);
-          CREATE INDEX IF NOT EXISTS idx_trade_doc_lines_item ON trade_doc_lines(item_id) WHERE item_id <> '';
-        `);
-        if (store.get("SELECT 1 AS found FROM sqlite_master WHERE type = 'table' AND name = 'invoice_lines'")) {
-          addColumn(store, "invoice_lines", "order_line_id", "TEXT NOT NULL DEFAULT ''");
-          store.exec("CREATE INDEX IF NOT EXISTS idx_invoice_lines_order ON invoice_lines(order_line_id) WHERE order_line_id <> ''");
-        }
-        // Teklif yetkileri, fatura yetkisine bakarak (kural 19). Banka yetkileri gibi yalnız ortak katmanda anlamlı; şirket kopyasına aynalama üstüne yazar.
-        if (!company || company.id === "sirket-001") migrateOfferGrants(store);
       });
     },
   },

@@ -264,7 +264,6 @@ const yan = (p = page) => p.evaluate(() => document.documentElement.dataset.hofS
 const MENU = ["Görevler", "Mesajlar", "Cari", "Kasa", "Stok", "Fatura", "Çek / Senet", "Taksitler", "Banka", "Raporlar", "Personel Raporu", "Kullanım Kılavuzu", "Ayarlar"];
 const YENI = [
   ["Yeni Kayıt", "Yeni Kayıt Oluştur"], ["Yeni Cari", "Yeni Cari"], ["Yeni Satış Faturası", "Fatura", ".hof-inv-pick-group.is-sale:only-child .hof-inv-scenario"], ["Yeni Alış Faturası", "Fatura", ".hof-inv-pick-group.is-purchase:only-child .hof-inv-scenario"],
-  ["Yeni Teklif", "Fatura", ".hof-offers-modal [data-p=\"name\"]"], // 2.5.8, S-258-47 = A
   ["Çek / Senet Al", "Çek / Senet Al"], ["Çek / Senet Ver", "Çek / Senet Ver"], ["Yeni Taksit Kartı", "Yeni Taksit Kartı"], ["Yeni Ürün", "Yeni Ürün"], ["Yeni Banka Hesabı", "Yeni Banka Hesabı"], ["Görev Ata", "Görev Ata"],
 ];
 const MENU_DUGME = "#hof-sidecard .hof-side-item, #hof-side-settings";
@@ -910,7 +909,7 @@ const ROLLER = {
   personel: { menu: ["tasks", "messages", "accounts", "stock", "plans", "liens", "guide"], yeni: ["Yeni Kayıt"], kart: ["WhatsApp", "Not", "Telefon", "Haciz", "Belge", "Düzenle"] },
   muhasebe: {
     menu: ["tasks", "messages", "accounts", "cash", "stock", "invoices", "cheques", "plans", "bank", "liens", "analytics", "guide"],
-    yeni: ["Yeni Kayıt", "Yeni Cari", "Yeni Satış Faturası", "Yeni Alış Faturası", "Yeni Teklif", "Çek / Senet Al", "Çek / Senet Ver", "Yeni Taksit Kartı", "Yeni Ürün", "Yeni Banka Hesabı"],
+    yeni: ["Yeni Kayıt", "Yeni Cari", "Yeni Satış Faturası", "Yeni Alış Faturası", "Çek / Senet Al", "Çek / Senet Ver", "Yeni Taksit Kartı", "Yeni Ürün", "Yeni Banka Hesabı"],
     kart: ["WhatsApp", "Not", "Telefon", "Haciz", "Belge", "Düzenle"],
   },
 };
