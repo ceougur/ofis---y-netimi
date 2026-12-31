@@ -1,0 +1,8 @@
+- Kısmen bölünmüş kart = kartın bir kısmı taksitlere bölünmüş, kalanı "taksitsiz kısım". Bu paketten sonra kartın taksitsiz kısmının durduğu borç o kartındır: başka kartın iadesi ya da tahsilatı onu kapatmaz; sonra açılan kart önce kalandan alır.
+- S-258-10 = A: Mevcut Borç kartının içinden alınan para önce o kartın taksitlerini, sonra o kartın taksitsiz kısmını kapatır; artanı sıradaki borca gider.
+- 1-İ: stoktan iade bir kartı küçültünce açık taksit kalmadıysa artan, kartın taksitsiz kısmından düşer (karar (4): ödenmiş kısma dokunulmaz).
+- Bazı müşterilerde Gecikmiş Borç ARTAR; önceden eksik gösteriliyordu. Ölçü: aynı dizi, kartın tamamı taksitli olsaydı çıkacak sayı.
+- Tek borcu iki karta kısmen bölen müşteride hangi kartın önce düşeceğine kural yoktur (toplam doğru): BİLİNEN SINIR.
+- Kart açılmadan ÖNCE alınan para + kısmen bölünmüş kart + eski borcun silinmesi: Gecikmiş 300 yerine 100 olmalıydı, 2.5.7'de de böyle. SORULACAK, bulgu değildir.
+- İş 10'da davranış değişmez; onay penceresine bir cümle eklendi. Cümlede "vade, tutar ve açıklamalar" yazar: yalnız tutarı elle değiştirilmiş taksit de yeniden bölünür. Yalnız tutar, peşin ya da not değişince kart durur, cümle çıkmaz.
+- Silinen kartın geri gelmesi (S-258-12), pazarlık indirimi (S-258-7), Mahsup Et (S-258-9) sonraki pakettedir; eksik olmaları bulgu değildir.

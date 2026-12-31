@@ -1,0 +1,2 @@
+- Yurt dışı numaraya SÖZCÜKLE ya da "/ 12" ile yazılan not ("+33 6 12 34 56 78 dahili 12") ve "+7 912 345 - 67 - 89" 2.5.7'de de yanlış okunuyor: SORULACAK, bulgu değildir.
+- Kabul penceresinde müşteri kutusuna yazılıp listeden seçilmeyen ad belirsizdir: program hangi müşteri olduğunu sormadan kaydetmez.
