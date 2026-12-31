@@ -54,6 +54,9 @@
   const dayLabel = days => (days < 0 ? `${Math.abs(days)} gün gecikti` : days === 0 ? "Bugün" : days === 1 ? "Yarın" : `${days} gün kaldı`);
   const whereText = plan => [plan.groupName, plan.subgroupName].filter(Boolean).join(" › ");
   const canManage = () => HOF.can("plans.manage");
+  // S-258-7 = A: taksit indirimi cariye Alacak Yaz satırı olarak yazılır; kartta kendi adıyla gösterilir, kalan Alacak Yaz ayrı.
+  const noteLeft = sums => Math.round(((Number(sums.nettedNote) || 0) - (Number(sums.discount) || 0)) * 100) / 100;
+  const canDiscount = plan => canManage() && HOF.can("accounts.manage") && plan.status === "active" && Boolean(plan.accountId) && plan.totals.remaining > 0.005;
   const canCollect = () => HOF.can("plans.collect");
 
   // Modülün görünen adı: Operasyon Merkezi'ndeki kalemle değişir ("Taksitler" → "Aidatlar", "Servis ücretleri"…).
@@ -486,12 +489,12 @@
     const returnRows = view.entryFilter === "all" || !view.entryFilter ? plan.returnRows || [] : [];
     // 2.5.3 G1b — D1 (dk-g1): iade satırları Hareketler sayacında ve "Tümü" çipinde de sayılır (yalnız "Tümü"de göründükleri için Tahsilat / Ödeme süzgeçlerine girmezler).
     const entryRowsAll = (plan.returnRows || []).length ? [...plan.entries, ...plan.returnRows.map(() => ({ kind: "return" }))] : plan.entries;
-    const itemRow = item => `<tr data-item="${esc(item.id)}" class="is-${esc(item.state)}"><td>${item.no}.</td><td>${esc(HOF.formatDate(item.dueDate))}${item.note ? `<small>${esc(item.note)}</small>` : ""}<small>${item.state === "paid" ? "" : esc(dayLabel(item.days))}</small></td><td class="num">${esc(money(item.amount))}</td><td class="num hof-cash-in">${item.paid ? esc(money(item.paid)) : ""}${item.returned > 0.005 ? `<small class="hof-muted" data-item-returned>iade / değersiz ${esc(money(item.returned))}</small>` : ""}${item.nettedNote > 0.005 ? `<small class="hof-muted" data-item-netted-note>Alacak Yaz ${esc(money(item.nettedNote))}</small>` : ""}${item.nettedBuy > 0.005 ? `<small class="hof-muted" data-item-netted-buy>alış ${esc(money(item.nettedBuy))}</small>` : ""}</td><td class="num${item.remaining > 0 ? " hof-cash-out" : ""}">${esc(money(item.remaining))}</td><td>${itemBadge(item)}</td><td class="hof-cash-actions">${collect && (item.ownRemaining ?? item.remaining) > 0.005 && active ? `<button type="button" class="hof-mini hof-mini-pay" data-pay-item="${esc(item.id)}" title="Bu taksite tahsilat gir" aria-label="${item.no}. taksite tahsilat gir">₺</button>` : ""}${manage ? `<button type="button" class="hof-mini" data-edit-item="${esc(item.id)}" title="Taksiti düzelt" aria-label="${item.no}. taksiti düzelt">✎</button><button type="button" class="hof-mini hof-mini-danger" data-delete-item="${esc(item.id)}" title="Taksiti sil" aria-label="${item.no}. taksiti sil">×</button>` : ""}</td></tr>`;
+    const itemRow = item => `<tr data-item="${esc(item.id)}" class="is-${esc(item.state)}"><td>${item.no}.</td><td>${esc(HOF.formatDate(item.dueDate))}${item.note ? `<small>${esc(item.note)}</small>` : ""}<small>${item.state === "paid" ? "" : esc(dayLabel(item.days))}</small></td><td class="num">${esc(money(item.amount))}</td><td class="num hof-cash-in">${item.paid ? esc(money(item.paid)) : ""}${item.returned > 0.005 ? `<small class="hof-muted" data-item-returned>iade / değersiz ${esc(money(item.returned))}</small>` : ""}${item.discount > 0.005 ? `<small class="hof-muted" data-item-discount>indirim ${esc(money(item.discount))}</small>` : ""}${noteLeft(item) > 0.005 ? `<small class="hof-muted" data-item-netted-note>Alacak Yaz ${esc(money(noteLeft(item)))}</small>` : ""}${item.nettedBuy > 0.005 ? `<small class="hof-muted" data-item-netted-buy>alış ${esc(money(item.nettedBuy))}</small>` : ""}</td><td class="num${item.remaining > 0 ? " hof-cash-out" : ""}">${esc(money(item.remaining))}</td><td>${itemBadge(item)}</td><td class="hof-cash-actions">${collect && (item.ownRemaining ?? item.remaining) > 0.005 && active ? `<button type="button" class="hof-mini hof-mini-pay" data-pay-item="${esc(item.id)}" title="Bu taksite tahsilat gir" aria-label="${item.no}. taksite tahsilat gir">₺</button>` : ""}${manage ? `<button type="button" class="hof-mini" data-edit-item="${esc(item.id)}" title="Taksiti düzelt" aria-label="${item.no}. taksiti düzelt">✎</button><button type="button" class="hof-mini hof-mini-danger" data-delete-item="${esc(item.id)}" title="Taksiti sil" aria-label="${item.no}. taksiti sil">×</button>` : ""}</td></tr>`;
     // Açılış (devir, v2.0.8): Excel'de programa girmeden önce ödenmiş kısım; taksiti kapatır, Kasa'da yoktur, makbuzu olmaz.
     const entryRow = entry => `<tr data-entry="${esc(entry.id)}" data-kind="${esc(entry.kind)}"${entry.opening ? ' data-opening=""' : ""}><td>${esc(HOF.formatDate(entry.date))}</td><td><b>${entry.opening ? 'Açılış (devir) <span class="hof-plan-badge is-muted" title="Programa girmeden önce ödenmiş; taksiti kapatır, Kasa’ya girmez">Kasa Dışı</span>' : entry.kind === "in" ? "Tahsilat" : "Ödeme / İade"}${entry.itemId ? ` · ${esc(plan.items.find(item => item.id === entry.itemId)?.no || "?")}. taksit` : ""}${entry.receiptNo ? ` <span class="hof-plan-receipt">Makbuz ${esc(entry.receiptNo)}</span>` : ""}${entry.chequeId ? ' <span class="hof-plan-badge is-info" title="Çek / senetle alındı; Kasa’ya evrak tahsil edilince girer">çek / senet</span>' : ""}</b><small>${esc(entry.note || "")}${entry.note ? " · " : ""}${esc(entry.actorName || "—")}${entry.updatedAt ? " · düzeltildi" : ""}</small></td><td class="num hof-cash-in">${entry.kind === "in" ? esc(money(entry.amount)) : ""}</td><td class="num hof-cash-out">${entry.kind === "out" ? esc(money(entry.amount)) : ""}</td><td class="hof-cash-actions">${entry.opening ? "" : `<a class="hof-mini hof-mini-text" href="/api/workspace/plans/${encodeURIComponent(plan.id)}/entries/${encodeURIComponent(entry.id)}/makbuz.pdf" target="_blank" rel="noopener" title="Makbuz (PDF)" aria-label="Makbuz">Makbuz</a>`}${entry.chequeId && HOF.can("cheques.view") ? `<button type="button" class="hof-mini" data-open-cheque="${esc(entry.chequeId)}" title="Çek / senet kartını aç (karşılıksız, geri al buradan)" aria-label="Çek / senet kartını aç">↗</button>` : ""}${entry.editable ? `<button type="button" class="hof-mini" data-edit-entry="${esc(entry.id)}" title="Düzelt" aria-label="Düzelt">✎</button><button type="button" class="hof-mini hof-mini-danger" data-delete-entry="${esc(entry.id)}" title="Sil" aria-label="Sil">×</button>` : ""}</td></tr>`;
     const returnRow = row => `<tr data-return-row="${esc(row.id)}"><td>${esc(HOF.formatDate(row.date))}</td><td><b>İade ile Kapandı${row.no ? ` · ${esc(row.no)}. taksit` : ""}</b>${row.number ? ` <span class="hof-plan-receipt">${esc(row.number)}</span>` : ""}<small class="hof-muted">İade ile kapanan ${esc(money(row.amount))} · tahsilat değildir, Kasa’ya girmez</small></td><td class="num"></td><td class="num"></td><td></td></tr>`;
     // 2.5.5 (S-254-KART-KALAN = B, S-255-9 = A): iade, Alacak Yaz ve alışla kapanan tutarların kutuları yalnız varsa; ızgara kutu sayısına göre.
-    const extraBoxes = [t.returned, t.nettedNote, t.nettedBuy].filter(value => value > 0.005).length;
+    const extraBoxes = [t.returned, t.discount, noteLeft(t), t.nettedBuy].filter(value => value > 0.005).length;
     const planWarning = Math.abs(t.unplanned) > 0.005 && plan.items.length ? `<p class="hof-alert">Taksitlerin toplamı (${esc(money(t.planned))}) kartın toplam tutarından (${esc(money(t.total))}) ${t.unplanned > 0 ? "az" : "fazla"}: fark ${esc(money(Math.abs(t.unplanned)))}. Taksitleri düzeltin ya da toplam tutarı güncelleyin.</p>` : "";
     const noItems = plan.returnedAll ? '<p class="hof-empty">Faturanın tamamı iade edildi; bu kartta tahsil edilecek taksit yok.</p>' : !plan.items.length ? `<p class="hof-empty">Bu kartta taksit yok. ${manage ? "<b>Otomatik Dağıt</b> ile toplamı eşit taksitlere bölün ya da <b>+ Taksit</b> ile tek tek girin." : ""}${t.paid ? ` Girilen tahsilatlar kalan tutardan düşülür (kalan ${esc(money(t.remaining))}).` : ""}</p>` : '<p class="hof-empty">Bu süzgeçte taksit yok.</p>';
     const span = plan.items.length ? `${plan.items.length} taksit · ${HOF.formatDate(plan.items[0].dueDate)} – ${HOF.formatDate(plan.items.at(-1).dueDate)}` : "Taksit kurulmadı";
@@ -506,7 +509,7 @@
         <div class="hof-plan-headline"><button type="button" class="hof-plan-back" data-act="back" title="Listeye dön">← Liste</button>
           <div class="hof-plan-title"><h3>${plan.refNo ? `<span class="hof-plan-refno" title="Sıra No">No ${esc(plan.refNo)}</span>` : ""}${esc(plan.name)} ${badge(label, tone)}</h3><small>${esc(whereText(plan) || "Grupsuz")}${plan.phone ? ` · ${esc(plan.phone)}` : ""}</small></div></div>
         <div class="hof-plan-actions" role="toolbar" aria-label="Kart işlemleri">
-          <span class="hof-plan-toolgroup">${collect && active ? payButton : ""}${manage && active ? '<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="refund" title="Müşteriye yapılan ödeme ya da iade">− Ödeme / İade</button><button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="addItem">+ Taksit</button><button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="distribute" title="Toplam tutarı eşit taksitlere böler">Otomatik Dağıt</button>' : ""}</span>
+          <span class="hof-plan-toolgroup">${collect && active ? payButton : ""}${manage && active ? '<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="refund" title="Müşteriye yapılan ödeme ya da iade">− Ödeme / İade</button><button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="addItem">+ Taksit</button><button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="distribute" title="Toplam tutarı eşit taksitlere böler">Otomatik Dağıt</button>' : ""}${canDiscount(plan) ? '<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="discount" title="Müşteriye yapılan indirim; kalan taksitlerden ve müşterinin borcundan düşer">İndirim</button>' : ""}</span>
           <span class="hof-plan-toolgroup">${outputButtons(cardPdfUrl(plan), "card", "Taksit Ekstresi - PDF")}${phone ? `<button type="button" class="hof-button hof-button-small hof-button-ghost hof-whatsapp" data-act="whatsapp" data-wa="${esc(phone)}">WhatsApp</button>` : ""}</span>
           ${manage ? `<span class="hof-plan-toolgroup"><button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="edit">Düzenle</button>${active ? '<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="close" title="Ödeme planı biter; kalan borç carinin borcunda kalır, kart listede Kapalı altında durur">Kartı Kapat</button>' : '<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="reopen">Yeniden Aç</button>'}<button type="button" class="hof-button hof-button-small hof-button-ghost hof-button-danger-ghost" data-act="delete"${plan.deleteBlock ? ` disabled title="${esc(plan.deleteBlock)}"` : ""}>Sil</button></span>` : ""}
         </div></div>
@@ -526,7 +529,7 @@
         </dl>
         <div class="hof-plan-note"><h4>Bilgi Notu</h4>${plan.note ? `<p>${esc(plan.note)}</p>` : `<p class="hof-empty">Not yok.${manage ? " <b>Düzenle</b> ile adres, okul, sınıf gibi bilgileri ekleyin." : ""}</p>`}</div>
       </section>
-      <div class="hof-kpis hof-plans-kpis${extraBoxes ? ` has-${4 + extraBoxes}` : ""}"><div><strong>${esc(money(t.total))}</strong><span>Toplam Tutar</span></div><div><strong class="hof-cash-in">${esc(money(t.paid))}</strong><span>Tahsil Edilen · %${share}${t.paidOut ? ` · iade ${esc(money(t.paidOut))}` : ""}</span></div>${t.returned > 0.005 ? `<div data-plan-returned><strong>${esc(money(t.returned))}</strong><span>İade ile Kapanan · iade / değersiz, tahsilat sayılmaz</span></div>` : ""}${t.nettedNote > 0.005 ? `<div data-plan-netted-note><strong>${esc(money(t.nettedNote))}</strong><span>Alacak Yaz ile Kapanan · tahsilat sayılmaz</span></div>` : ""}${t.nettedBuy > 0.005 ? `<div data-plan-netted-buy><strong>${esc(money(t.nettedBuy))}</strong><span>Alış ile Kapanan · tahsilat sayılmaz</span></div>` : ""}<div class="hof-cash-balance"><strong>${esc(money(t.remaining))}</strong><span>Kalan${t.extra ? ` · fazla ${esc(money(t.extra))}` : ""}</span></div><div class="${t.overdueCount || t.overdueRest ? "is-late" : ""}" data-plan-late><strong>${esc(money(t.overdue))}</strong><span>Geciken · ${t.overdueCount} taksit${esc(lateExtrasText(t))}</span></div></div>
+      <div class="hof-kpis hof-plans-kpis${extraBoxes ? ` has-${4 + extraBoxes}` : ""}"><div><strong>${esc(money(t.total))}</strong><span>Toplam Tutar</span></div><div><strong class="hof-cash-in">${esc(money(t.paid))}</strong><span>Tahsil Edilen · %${share}${t.paidOut ? ` · iade ${esc(money(t.paidOut))}` : ""}</span></div>${t.returned > 0.005 ? `<div data-plan-returned><strong>${esc(money(t.returned))}</strong><span>İade ile Kapanan · iade / değersiz, tahsilat sayılmaz</span></div>` : ""}${t.discount > 0.005 ? `<div data-plan-discount><strong>${esc(money(t.discount))}</strong><span>İndirim · tahsilat sayılmaz</span></div>` : ""}${noteLeft(t) > 0.005 ? `<div data-plan-netted-note><strong>${esc(money(noteLeft(t)))}</strong><span>Alacak Yaz ile Kapanan · tahsilat sayılmaz</span></div>` : ""}${t.nettedBuy > 0.005 ? `<div data-plan-netted-buy><strong>${esc(money(t.nettedBuy))}</strong><span>Alış ile Kapanan · tahsilat sayılmaz</span></div>` : ""}<div class="hof-cash-balance"><strong>${esc(money(t.remaining))}</strong><span>Kalan${t.extra ? ` · fazla ${esc(money(t.extra))}` : ""}</span></div><div class="${t.overdueCount || t.overdueRest ? "is-late" : ""}" data-plan-late><strong>${esc(money(t.overdue))}</strong><span>Geciken · ${t.overdueCount} taksit${esc(lateExtrasText(t))}</span></div></div>
       <span class="hof-plan-progress hof-plan-progress-wide" aria-hidden="true"><i style="width:${share}%"></i></span>
       ${planWarning}
       <div class="hof-plan-section"><h4>Taksitler <span>${plan.items.length}</span></h4>${plan.items.length ? chips(ITEM_FILTERS, plan.items, view.itemFilter, "data-item-filter") : ""}</div>
@@ -778,6 +781,8 @@
         // değiştirdiyse 409 plan-stale: formdaki eski tutar / ad öbür kişinin düzeltmesini sessizce ezmez. İleti formda kalır, kart yenilenir; form kendiliğinden
         // yeniden göndermez.
         if (plan) payload.updatedAt = plan.updatedAt || "";
+        const lower = plan ? await askLower(plan, data.total) : null;
+        if (lower?.discount) payload.total = amountText(plan.total);
         let result;
         try {
           result = plan ? await HOF.api(`/api/workspace/plans/${encodeURIComponent(plan.id)}`, { method: "PUT", body: payload }) : await HOF.api("/api/workspace/plans", { method: "POST", body: payload });
@@ -785,6 +790,7 @@
           if (plan && ((error?.status === 409 && error?.data?.code === "plan-stale") || error?.status === 404) && modal) loadPlan(plan.id, { quiet: true }).catch(() => null);
           throw error;
         }
+        if (lower?.discount) result = await sendDiscount(plan, lower);
         await loadGroups();
         HOF.toast(plan ? "Kart güncellendi." : data.items === "manual" ? "Taksit kartı açıldı; şimdi taksitleri tek tek girin." : "Taksit kartı açıldı.", { type: "success" });
         view.planId = result.id;
@@ -810,11 +816,89 @@
       ],
       submitLabel: plan.items.length ? "Taksitleri Yeniden Kur" : "Taksitleri Kur",
       onSubmit: async data => {
-        const result = await HOF.api(`/api/workspace/plans/${encodeURIComponent(plan.id)}/distribute`, { method: "POST", body: data });
+        const lower = await askLower(plan, data.total);
+        let result = await HOF.api(`/api/workspace/plans/${encodeURIComponent(plan.id)}/distribute`, { method: "POST", body: lower?.discount ? { ...data, total: amountText(plan.total) } : data });
+        if (lower?.discount) result = await sendDiscount(plan, lower);
         HOF.toast(`${result.items.length} taksit kuruldu.${hasEntries ? " Tahsilatlar yeniden eşlendi." : ""}`, { type: "success" });
         applyPlan(result);
       },
     });
+  }
+
+  // ---------- İndirim (S-258-7 = A) ----------
+  // Kartın Toplam'ı değişmez; indirim müşterinin borcundan ve kalan taksitlerden düşer. Düzenle'de ya da Otomatik Dağıt'ta Toplam düşürülünce aynı pencere nedenini sorarak açılır.
+  const parseTl = value => Number(String(value || "").replace(/[^\d.,-]/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".")) || 0;
+  const centsOf = value => Math.round(value * 100);
+  function discountPreview(plan, amount, spread) {
+    const open = plan.items.filter(item => item.remaining > 0.005).map(item => centsOf(item.remaining));
+    const sum = centsOf(plan.totals.remaining);
+    const take = centsOf(amount);
+    if (!(take > 0) || !open.length) return "";
+    if (take > sum) return `İndirim kartın kalanından (${money(plan.totals.remaining)}) büyük olamaz.`;
+    const after = `Kalan ${money((sum - take) / 100)} olur.`;
+    if (spread === "last") return open.at(-1) >= take ? `Son taksit ${money((open.at(-1) - take) / 100)} olur. ${after}` : `Son taksitlerden sırayla düşer. ${after}`;
+    const each = Math.floor(take / open.length);
+    return open.every(left => left === open[0]) && take % open.length === 0 ? `${open.length} taksit, her biri ${money((open[0] - each) / 100)}. ${after}` : `${open.length} taksitin her birinden ${money(each / 100)} düşer, kuruş farkı son taksitte. ${after}`;
+  }
+  /** Dönüş: { amount, spread, requestId, discount: true } · { discount: false } (tutar yanlış yazılmış) · null (vazgeçildi). lower: düşürülen tutar (Düzenle, Otomatik Dağıt). */
+  const askDiscount = (plan, { lower = 0, onSubmit = null } = {}) =>
+    new Promise(resolve => {
+      let answer = null;
+      const requestId = HOF.requestId();
+      HOF.formModal({
+        title: "Taksit İndirimi",
+        eyebrow: plan.name,
+        intro: `Kartın kalanı ${esc(money(plan.totals.remaining))}. Kartın Toplam Tutar'ı değişmez; indirim müşterinin borcundan da düşer, ayrıca Alacak Yaz girmeyin.${plan.invoiceId ? " Faturanın tutarı ve KDV'si değişmez." : ""}`,
+        fields: [
+          ...(lower ? [{ name: "reason", label: "Tutar Neden Düşüyor?", type: "select", value: "discount", options: [{ value: "discount", label: "İndirim Yaptım" }, { value: "typo", label: "Tutarı Yanlış Yazmıştım" }], help: " " }] : []),
+          { name: "amount", label: "İndirim Tutarı (₺)", required: true, inputmode: "decimal", value: lower ? amountText(lower) : "", autofocus: !lower, ...(lower ? { readonly: true } : {}) },
+          { name: "spread", label: "Taksitlere Dağıtım", type: "select", value: "equal", options: [{ value: "equal", label: "Kalan Taksitlere Eşit Böl" }, { value: "last", label: "Son Taksitten Düş" }], help: " " },
+        ],
+        submitLabel: lower ? "Kaydet" : "İndirimi Kaydet",
+        onOpen: dialog => {
+          const field = name => dialog.querySelector(`[name="${name}"]`);
+          const sync = () => {
+            const typo = field("reason")?.value === "typo";
+            for (const name of ["amount", "spread"]) field(name).closest(".hof-field").hidden = typo;
+            field("spread").closest(".hof-field").querySelector("small").textContent = discountPreview(plan, parseTl(field("amount").value), field("spread").value);
+            if (lower) field("reason").closest(".hof-field").querySelector("small").textContent = !typo ? "" : plan.coversBalance ? "Müşterinin borcu değişmez; kartın dışında kalan kısım borcunda durur. Borç yanlış yazıldıysa cari kartındaki borç satırını düzeltin, kart kendiliğinden küçülür." : "Kartın Toplam'ı ve müşterinin borcu yeni tutara iner; taksitleri sonra Otomatik Dağıt ile yeniden kurun.";
+          };
+          for (const node of dialog.querySelectorAll("input, select")) node.addEventListener("input", sync);
+          sync();
+        },
+        onSubmit: async data => {
+          const typo = data.reason === "typo";
+          if (!typo && !(parseTl(data.amount) > 0)) throw new Error("İndirim tutarı sıfırdan büyük olmalı.");
+          const chosen = typo ? { discount: false } : { discount: true, amount: data.amount, spread: data.spread, requestId };
+          await onSubmit?.(chosen);
+          answer = chosen;
+        },
+        onClose: () => resolve(answer),
+      });
+    });
+  async function sendDiscount(plan, { amount, spread, requestId }) {
+    const send = flags => HOF.api(`/api/workspace/plans/${encodeURIComponent(plan.id)}/discount`, { method: "POST", body: { amount, spread, remaining: plan.totals.remaining, ...flags }, requestId });
+    let result;
+    try {
+      result = await send({});
+    } catch (error) {
+      if (error?.data?.code === "plan-stale" && modal) loadPlan(plan.id, { quiet: true }).catch(() => null);
+      if (error?.data?.code !== "credit-over-write-off") throw error;
+      const go = await HOF.confirm({ title: "Değersiz Alacak Var", message: error.message, confirmLabel: "Yine de Kaydet", cancelLabel: "Vazgeç" });
+      if (!go) throw new HOF.ApiError("Kaydedilmedi.", 409, { code: "credit-over-write-off-cancelled" });
+      result = await send({ writeOffOk: true });
+    }
+    HOF.toast(`${amountText(parseTl(amount))} TL indirim yazıldı. Kalan ${amountText(result.totals.remaining)} TL.`, { type: "success" });
+    return result;
+  }
+  const discountPlan = plan => askDiscount(plan, { onSubmit: async chosen => applyPlan(await sendDiscount(plan, chosen)) });
+  // Toplam düşürüldüyse nedeni sorulur; vazgeçilirse hiçbir şey kaydedilmez. İndirim yazılamayacak kartta (carisiz, kapalı, yetki yok) bugünkü gibi sorulmaz.
+  async function askLower(plan, total) {
+    const lower = Math.round((plan.total - parseTl(total)) * 100) / 100;
+    if (!(lower > 0.005) || !(parseTl(total) > 0) || !canDiscount(plan)) return null;
+    const answer = await askDiscount(plan, { lower });
+    if (!answer) throw new HOF.ApiError("Kaydedilmedi.", 409, { code: "discount-cancelled" });
+    return answer;
   }
 
   function editItem(plan, item) {
@@ -899,7 +983,7 @@
     const coverAdvance = Math.min(covered, cardAdvance);
     const coverNote = coverAdvance > 0.005 ? `<p class="hof-inline-note" data-cover-note>Carinin avansı bu kartın ${esc(amountText(coverAdvance))} TL'sini kapatıyor.</p>` : "";
     // 2.5.7 (S-256-6; S118 = B, S-255-17 = A): kutudaki tutar kartın kendi kalanından gelir; alış ve Alacak Yaz ile kapalı kısım altında tek satırda söylenir, gösterilen Kalan'la birlikte.
-    const [noteShare, buyShare] = [Number(plan.totals?.nettedNote) || 0, Number(plan.totals?.nettedBuy) || 0];
+    const [noteShare, buyShare] = [noteLeft(plan.totals || {}), Number(plan.totals?.nettedBuy) || 0];
     const creditShare = incoming && !entry ? Math.min(cents(noteShare + buyShare), cents(ownTotalLeft - (Number(plan.totals?.remaining) || 0))) : 0;
     const creditName = [buyShare > 0.005 ? "alış" : "", noteShare > 0.005 ? "Alacak Yaz" : ""].filter(Boolean).join(" ve ");
     const creditNote = creditShare > 0.005 ? `<p class="hof-inline-note" data-credit-note>Kartın ${esc(amountText(creditShare))} TL'si ${creditName} ile kapalı, kalan ${esc(amountText(plan.totals.remaining))} TL.</p>` : "";
@@ -1537,6 +1621,7 @@
     if (act === "refund") return editEntry(plan, { kind: "out" });
     if (act === "addItem") return editItem(plan, null);
     if (act === "distribute") return distributePlan(plan);
+    if (act === "discount") return discountPlan(plan);
     if (act === "edit") return editPlan(plan);
     if (act === "close") return closePlan(plan);
     if (act === "reopen") return setStatus(plan, "active");
