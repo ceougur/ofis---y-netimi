@@ -2491,7 +2491,8 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
   }
   // 2.5.7 (A28; S-256-7 = A): taksitlendirilmiş Borç Yaz azaltılınca / silinince onu içine almış Mevcut Borç kartı, kart açılırken var olan borçların yetmediği kadar küçülür: vadesi en önce gelen açık
   // taksitten (shrinkPlan, 2B-S3 = A); carinin borcundan büyük kalan kart iadedeki gibi kırpılır (trimCovers). Kartın yerine geçecek borç varsa kart durur (600 + 400'e 500'lük kart: 400 silinince
-  // 500). Kalanı biten kart faturanın iptalindeki gibi kapanır (S206 = A). Borç artınca kart büyümez (S242 = A). debtCovers yazımdan ÖNCE okunur; borcu taşıyan kart yoksa null.
+  // 500). Kalanı biten kart faturanın iptalindeki gibi kapanır (S206 = A). Borç artınca kart büyümez (S242 = A). debtCovers yazımdan ÖNCE okunur; küçülebilecek kart yoksa null.
+  // 2.5.8 (S-258-42 = A): kart açıldığı gün yazılan Alacak Yaz / alış borcu netleştirdiyse borç hiçbir kartta görünmez (boş harita); kart yine bakiyeden büyük kaldığı kadar kırpılır.
   const coverageNow = (accountId, user) => {
     const account = accounts()?.detail?.(accountId, user, { withRemaining: false });
     return account ? queueByLedger(accountId, account.ledger)?.coverage : null;
@@ -2505,7 +2506,7 @@ export function registerPlanRoutes(router, { store, bank, auth, audit, events, t
     if (!hasShrinkableCover(accountId)) return null;
     const out = new Map();
     for (const [planId, row] of coverageNow(accountId, user) || []) if (row.takes?.[`line:${entryId}`] > 0.005 || row.debts?.includes(`line:${entryId}`) || row.opened?.includes(`line:${entryId}`)) out.set(planId, { was: taken(row), share: shareOf(row, `line:${entryId}`) });
-    return out.size ? out : null;
+    return out;
   }
   // Faturayı içine almış Mevcut Borç kartları (fatura iptali, S206 = A): shares = taksitlerin faturadaki payı (kart / bağ defteri). Taksitleri faturadan artık pay taşımayan ama bölünmemiş kısmı hâlâ
   // faturada duran kart da: [kart kimliği, pay].
