@@ -53,18 +53,22 @@ describe("aynı kalan aynı anda", () => {
     const siparis = await siparisAc();
     const [yazilan, red] = ayir(await Promise.all([1, 2, 3].map(() => k.admin.post(`${W}/invoices`, govde(siparis, 10)))));
     assert.deepEqual([yazilan.length, red.length, izler(siparis.accountId)], [1, 2, [1, 1]]);
+    // Formun gönderdiği istek kimliğiyle: hepsi aynı belgeyi görür, soru çıkmaz.
+    const kimlikli = await siparisAc();
+    const yanitlar = await Promise.all([1, 2, 3].map(() => k.admin.post(`${W}/invoices`, govde(kimlikli, 10), { "x-hof-request": "yaris-cift-tiklama-1" })));
+    assert.deepEqual([new Set(yanitlar.map(y => bekle(y).id)).size, izler(kimlikli.accountId), await kalan(kimlikli.id)], [1, [1, 1], [[10, 0, 0, 0]]]);
   });
   it("kopan bağlantı: yanıtı gelmeyen kayıttan sonra yeniden Kaydet ikinci fatura yazmaz", async () => {
     const siparis = await siparisAc();
     // Yanıt kullanıcıya ulaşmadı: istek sunucuda tamamlandı, form yeniden gönderildi.
-    k.admin.post(`${W}/invoices`, govde(siparis, 10)).catch(() => {});
-    hata(await iki.post(`${W}/invoices`, govde(siparis, 10)), 409, "order-exceeds");
+    await k.admin.post(`${W}/invoices`, govde(siparis, 10));
+    hata(await k.admin.post(`${W}/invoices`, govde(siparis, 10)), 409, "order-exceeds");
     assert.deepEqual([await kalan(siparis.id), izler(siparis.accountId)], [[[10, 0, 0, 0]], [1, 1]]);
   });
   it("aynı siparişin iki taslağı aynı anda kaydedilir: ikincisi durur, taslak olarak kalır", async () => {
     const siparis = await siparisAc();
     const taslak = [];
-    for (let i = 0; i < 2; i += 1) taslak.push(bekle(await k.admin.post(`${W}/invoices`, govde(siparis, 10, { status: "draft" }))));
+    for (let i = 0; i < 2; i += 1) taslak.push(bekle(await k.admin.post(`${W}/invoices`, govde(siparis, 10, { status: "draft", orderForce: true }))));
     assert.deepEqual(await kalan(siparis.id), [[0, 20, 10, 0]]);
     const [yazilan, red] = ayir(await Promise.all([k.admin.post(`${W}/invoices/${taslak[0].id}/issue`, {}), iki.post(`${W}/invoices/${taslak[1].id}/issue`, {})]));
     assert.equal(yazilan.length, 1);

@@ -7,10 +7,11 @@ const sadelestirici = () => {
   const gorulen = new Map();
   return text => text
     .replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|\b[0-9a-f]{16,64}\b/gi, id => gorulen.get(id) || (gorulen.set(id, `#${gorulen.size + 1}`), gorulen.get(id)))
+    .replace(/ev-[0-9a-z]+-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}/g, "OLAY")
     .replace(/\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?(Z|[+-]\d\d:\d\d)?/g, "AN");
 };
 
-/** Dönüş: { yanit: [[ad, durum, gövde]], kart: { ad: { mode, taksitler: [[vade, tutar, kalan]], bakiye, gecikmis } }, cikti: [[ad, özet]] }. api: { get, post, put, del, raw }. */
+/** Dönüş: { yanit: [[ad, durum, gövde]], kart: { ad: { mode, taksitler: [[vade, tutar, kalan]], bakiye, gecikmis } }, cikti: [[ad, özet]] }. api: { get, post, put, del, raw? }. */
 export async function siparissizYuru(api) {
   const sade = sadelestirici();
   const yanit = [];
@@ -30,7 +31,7 @@ export async function siparissizYuru(api) {
   const kes = (ad, ...args) => iste(ad, api.post(`${W}/invoices`, govde(...args)));
   const oku = async (ad, id, C) => {
     const f = await iste(`${ad} oku`, api.get(`${W}/invoices/${id}`));
-    const planId = f.plan?.id || f.planId;
+    const planId = f.status === "cancelled" ? "" : f.plan?.id || f.planId; // iptalde kart Silinenler'e gider
     const items = planId ? (await iste(`${ad} kart`, api.get(`${W}/plans/${planId}`))).items : [];
     const c = await iste(`${ad} cari`, api.get(`${W}/accounts/${C}`));
     kart[ad] = { kalan: f.open, taksitler: items.map(item => [item.dueDate, item.amount, item.remaining]), bakiye: c.totals.balance, gecikmis: c.totals.overdueDebt };
@@ -85,9 +86,11 @@ export async function siparissizYuru(api) {
   await oku("dövizli", usd.id, acik);
   await kes("alış", acik, "2026-10-06", 2, { rest: "open" }, { kind: "purchase", number: "ABC2026000000001" });
   for (const ad of ["", "/meta", `/last-prices?accountId=${acik}&itemId=${urun}`, `/returnable?accountId=${avansli}`]) await iste(`liste ${ad.split("?")[0]}`, api.get(`${W}/invoices${ad}`));
-  for (const [ad, id] of [["taksitli", a.id], ["peşinli", b.id], ["dövizli", usd.id]]) {
+  // PDF'in üretim anı ve belge kimliği (ikisi de koşudan koşuya değişir) çıkarılır; api.raw olmayan istemcide çıktı okunmaz.
+  for (const [ad, id] of !api.raw ? [] : [["taksitli", a.id], ["peşinli", b.id], ["dövizli", usd.id]]) {
     const r = await api.raw("GET", `${W}/invoices/${id}/fatura.pdf`);
-    cikti.push([`${ad} pdf`, r.status, r.buffer.length, createHash("sha256").update(r.buffer).digest("hex")]);
+    const metin = r.buffer.toString("latin1").replace(/\/(CreationDate|ModDate) ?\([^)]*\)/g, "").replace(/\/ID ?\[[^\]]*\]/g, "");
+    cikti.push([`${ad} pdf`, r.status, r.buffer.length, createHash("sha256").update(metin, "latin1").digest("hex")]);
   }
   return { yanit, kart, cikti };
 }

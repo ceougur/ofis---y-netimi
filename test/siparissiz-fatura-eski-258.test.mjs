@@ -28,6 +28,8 @@ describe("kutusuz, siparişsiz fatura v2.5.7 ile aynı", { timeout: 300_000, ski
     assert.deepEqual(eski.kart["avanslı"].taksitler.map(row => row.slice(1)), [[6000, 1000], [6000, 6000], [6000, 6000], [6000, 6000], [6000, 6000]]);
     assert.deepEqual(eski.kart["borçlu peşinli"].taksitler.map(row => row[1]), [7000, 7000, 7000, 7000]);
     assert.deepEqual(yeni.kart, eski.kart);
-    assert.deepEqual(yeni.yanit.filter(([, , govde]) => /deductAdvance|orderLineId|"order":|"advance":/.test(govde)).map(([ad]) => ad), []);
+    // Taksitli satışın ön hesabı formun kutusu için avansı söyler (işaretsiz); kayıt, kart ve liste yanıtlarında hiçbir yeni alan yoktur.
+    assert.match(yeni.yanit.find(([ad]) => ad === "hesap")[2], /"advance":\{"usable":5000,"checked":false,"amount":0,"split":30000\}/);
+    assert.deepEqual(yeni.yanit.filter(([ad, , govde]) => ad !== "hesap" && /deductAdvance|orderLineId|"order":|"advance":/.test(govde)).map(([ad]) => ad), []);
   });
 });

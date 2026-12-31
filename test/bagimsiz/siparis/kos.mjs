@@ -35,6 +35,7 @@ class Red extends Error {
     Object.assign(this, { status, code: body?.code || body?.details?.code || "", body });
   }
 }
+let kutuElle = 0;
 const kurus = value => Math.round((Number(value) || 0) * 100);
 const lira = value => (value / 100).toFixed(2);
 const sayi = value => String(Math.round((Number(value) || 0) * 1000) / 1000);
@@ -170,6 +171,11 @@ async function surucu(ilkGun) {
       ac.kart.set(o.ad, { id: kart.id ?? kart.plan.id });
     },
     fatura_yaz: async o => {
+      // Siparişten açılıp bütün satırları koparılmış faturada kutu İŞARETSİZ gelir (karar N28: sıradan faturadır); model işaretli okur. Kutu burada elle işaretlenir, düşen tutar yine karşılaştırılır.
+      if (o.siparis && o.taksit && !("onceAvansiDus" in o) && o.satirlar?.every(satir => satir.satir === null)) {
+        kutuElle += 1;
+        o = { ...o, onceAvansiDus: true };
+      }
       const girdi = { accountId: o.accountId || (o.siparis ? al(ac.siparis, o.siparis).accountId : cariNo(o.cari)), siparis: o.siparis || "", tarih: o.tarih, lines: o.lines || (await faturaSatirlari(o.satirlar, o.siparis)), taksit: o.taksit || null, pesin: o.pesin || "0", vade: o.vade || "", onceAvansiDus: o.onceAvansiDus, onay: o.onay };
       const fatura = await iste("post", `${W}/invoices`, { ...(await faturaGovdesi(girdi)), ...(o.tur === "taslak" ? { status: "draft" } : {}) });
       ac.fatura.set(o.ad, { id: fatura.id, girdi, taslak: o.tur === "taslak" });
@@ -499,6 +505,7 @@ for (const is of isler) {
 }
 console.log(`\n${toplam.senaryo} senaryo (${toplam.tam} baştan sona) · ${toplam.olay} olay yürütüldü, ${toplam.kalanOlay} olay yürütülmedi · modelin sustuğu alan ${toplam.susan}${toplam.cikarilan ? ` · yolu olmadığı için diziden çıkarılan ${toplam.cikarilan}` : ""}`);
 for (const [ne, n] of toplam.susanOlay) console.log(`  model sustu: ${ne} · ${n} kez`);
+if (kutuElle) console.log(`kutusu elle işaretlenen (bütün satırları kopuk ilk kayıt, N28): ${kutuElle}`);
 if (toplam.yolYok.size) console.log(`programda daha olmayan yolda duran: ${[...toplam.yolYok].map(([ad, n]) => `${ad} ${n}`).join(" · ")}`);
 console.log(`${toplam.denetim - toplam.fark}/${toplam.denetim} denetim geçti`);
 rmSync(ARA, { recursive: true, force: true });
