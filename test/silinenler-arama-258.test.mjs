@@ -159,6 +159,7 @@ describe("2.5.8 15/4 — her tür kendi süzgecinde", () => {
     const tum = await hepsi(admin);
     assert.deepEqual(tum.rows, duz, "sayfalar = düz liste, aynı sırada");
     assert.equal(tum.total, Object.values(beklenen).flat().length);
+    assert.deepEqual([tum.people.length, (await hepsi(admin, { user: tum.people[0].id })).total], [1, tum.total], "Kişi süzgeci her türde çalışır");
     beklenen.money.push("Işıl Çiçekçilik");
     for (const [type, titles] of Object.entries(beklenen)) {
       const { rows } = await hepsi(admin, { type });
