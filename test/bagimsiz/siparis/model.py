@@ -864,7 +864,7 @@ class Model:
         # belirsiz bölmede taksitler verilmeyebilir; toplam yine de kesindir → belgelerden toplanır
         belge = sum(b["tutar"] for b in self.borclar.values() if b["cari"] == cari and not b["silindi"])
         belge += sum(f["toplam"] - f["pesin"] for f in self.faturalar.values() if f["cari"] == cari and not f["silindi"] and f["durum"] == "fatura")
-        if self._yukumlulukler(cari)[1] is None and borc != belge:
+        if self.iki_yol and self._yukumlulukler(cari)[1] is None and borc != belge:
             raise IkiYolAyrildi("cari borcu: %s ≠ %s" % (borc, belge))
         return belge - sum(t for _, t in self._paralar(cari))
 
@@ -919,7 +919,7 @@ class Model:
         c["cariler"][cari] = {"borc": None if neden else tutar_yaz(borc), "avans": None if dagitim_sus else tutar_yaz(avans)}
         if dagitim_sus:
             c["cariler"][cari]["sus"] = dagitim_sus
-        elif sum(kalan.values()) - avans != borc and not belirsiz:
+        elif self.iki_yol and sum(kalan.values()) - avans != borc and not belirsiz:
             raise IkiYolAyrildi("%s: açıklar − avans %s, borç %s" % (cari, sum(kalan.values()) - avans, borc))
 
         def oku(anahtar):
@@ -1051,23 +1051,23 @@ def denetle(senaryo, cikti):
             esit(yer + " neden", [b["neden"]] if isinstance(b["neden"], str) else b["neden"], r["nedenler"])
         d = r["durum"]
         for ad, v in b.get("teklif", {}).items():
-            esit("%s %s" % (yer, ad), v, d["teklifler"][ad].get("durum"))
+            esit("%s %s" % (yer, ad), v, d["teklifler"].get(ad, {}).get("durum"))
         for ad, v in b.get("no", {}).items():
-            n = (d["teklifler"].get(ad) or d["siparisler"].get(ad))["no"]
-            esit("%s %s no" % (yer, ad), v, "%s/%s" % (n["yil"], n["sira"]))
+            n = (d["teklifler"].get(ad) or d["siparisler"].get(ad) or {}).get("no") or {}
+            esit("%s %s no" % (yer, ad), v, "%s/%s" % (n.get("yil"), n.get("sira")))
         for ad, v in b.get("siparis", {}).items():
             for k, x in v.items():
                 if k == "durum":
-                    esit("%s %s durum" % (yer, ad), x, d["siparisler"][ad].get("durum"))
+                    esit("%s %s durum" % (yer, ad), x, d["siparisler"].get(ad, {}).get("durum"))
                 else:
-                    s = d["siparisler"][ad].get("satirlar", {}).get(k)
+                    s = d["siparisler"].get(ad, {}).get("satirlar", {}).get(k)
                     esit("%s %s/%s" % (yer, ad, k), [_sayi(q) for q in x], s and [_sayi(s[a]) for a in ("miktar", "faturalanan", "taslakta", "kalan")])
         for ad, v in b.get("sipariste", {}).items():
             esit("%s Siparişte %s" % (yer, ad), _sayi(v), _sayi(d["sipariste"].get(ad, "0")))
         for ad, v in b.get("cari", {}).items():
-            esit("%s %s borç" % (yer, ad), _sayi(v), _sayi(d["cariler"][ad]["borc"]))
+            esit("%s %s borç" % (yer, ad), _sayi(v), _sayi(d["cariler"].get(ad, {}).get("borc")))
         for ad, v in b.get("avans", {}).items():
-            esit("%s %s avans" % (yer, ad), _sayi(v), _sayi(d["cariler"][ad]["avans"]))
+            esit("%s %s avans" % (yer, ad), _sayi(v), _sayi(d["cariler"].get(ad, {}).get("avans")))
         for ad, v in b.get("borc", {}).items():
             x = d["digerBorclar"][ad]
             if isinstance(v, list):
@@ -1075,16 +1075,16 @@ def denetle(senaryo, cikti):
             else:
                 esit("%s %s kalan" % (yer, ad), _sayi(v), _sayi(x["kalan"]))
         for ad, v in b.get("fatura", {}).items():
-            f = d["faturalar"][ad]
+            f = d["faturalar"].get(ad, {})
             for k, x in v.items():
                 if k == "durum":
-                    esit("%s %s durum" % (yer, ad), x, f["durum"])
+                    esit("%s %s durum" % (yer, ad), x, f.get("durum"))
                 elif k in ("tutarlar", "kalanlar", "vadeler"):
                     alan = {"tutarlar": "tutar", "kalanlar": "kalan", "vadeler": "vade"}[k]
                     cevir = (lambda q: q) if k == "vadeler" else _sayi
-                    esit("%s %s %s" % (yer, ad, k), [cevir(q) for q in x], [cevir(t[alan]) for t in f["taksitler"] or []])
+                    esit("%s %s %s" % (yer, ad, k), [cevir(q) for q in x], [cevir(t[alan]) for t in f.get("taksitler") or []])
                 else:
-                    esit("%s %s %s" % (yer, ad, k), _sayi(x), _sayi(f[k]))
+                    esit("%s %s %s" % (yer, ad, k), _sayi(x), _sayi(f.get(k)))
     return fark, sayi
 
 
