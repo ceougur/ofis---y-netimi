@@ -22,7 +22,7 @@ export async function tarayiciAc(secenek = {}) {
 export const ayrilirkenKesildi = metin => motorAdi === "firefox" && /The connection to https?:\/\/\S+\/api\/events\S* was interrupted while the page was loading/.test(metin);
 
 /** Dosya seçilmiş sayfanın ilk yenilenişi. Playwright'ın WebKit derlemesi (26.0) burada çöküyor: Linux'ta ve Mac'te aynı, motorun kendi iç denetimi patlıyor; programsız yalın sayfada yok, araya boş sayfa girince yok.
- *  Gerçek Safari 27.2'de Excel yüklü ekran 20 kez yenilendi, 20'si açıldı (31.12.2026) → kullanıcıyı etkilemez. Yalnız o motorda araya boş sayfa girer; öbür motorlarda gerçek yenilemedir. */
+ *  Gerçek Safari 27.2'de Excel yüklü ekran 40 kez yenilendi, 40'ı açıldı (31.12.2026) → kullanıcıyı etkilemez. Yalnız o motorda araya boş sayfa girer; öbür motorlarda gerçek yenilemedir. */
 export async function dosyadanSonraYenile(page) {
   if (motorAdi !== "webkit") return page.reload();
   const adres = page.url();

@@ -266,7 +266,7 @@
               const service = field("kind").value === "service";
               // 2.4.7 gezinti D2: hizmet kalemi açılırken düğme "Hizmeti Aç" (Yazım düzeni: ad kalemin türünü söyler).
               const submit = dialog.querySelector('form button[type="submit"]');
-              const ad = service ? "Hizmeti Aç" : "Ürünü Aç"; if (submit && submit.textContent !== ad) submit.textContent = ad;
+              if (submit) submit.textContent = service ? "Hizmeti Aç" : "Ürünü Aç";
               const unit = field("unit")?.value && field("unit").value !== HOF.OTHER_CHOICE ? field("unit").value : "";
               const qty = parseNumber(field("openingQty").value) || 0;
               const price = parseNumber(field("unitPrice").value) || 0;

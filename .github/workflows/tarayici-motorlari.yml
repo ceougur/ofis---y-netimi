@@ -17,8 +17,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: macos-15, is: safari, motor: chromium }
-          - { os: macos-26, is: safari, motor: chromium }
+          - { os: ubuntu-24.04, is: gezinti, motor: webkit }
+          - { os: macos-15, is: gezinti, motor: webkit }
     env:
       E2E_MOTOR: ${{ matrix.motor }}
       HUKUK_LICENSE_URL: "http://127.0.0.1:9"
