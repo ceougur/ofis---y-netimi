@@ -113,6 +113,18 @@ function reopenedRows(store, states, rows, returns, accountId = "") {
  * listeye girmez. Dönüş: historyRows satırları.
  */
 export const reopenedOf = (store, accountId, states) => (states && hasHistory(store) ? reopenedRows(store, states, [], false, accountId).filter(row => !row.planned) : []);
+/**
+ * 2.5.8 (ET-47 (b); S-258-13 = A): geçen yılların elle yazılmış Alacak Yaz / Borç Yaz'ları, 31.12'de başka belgeye netleşmiş kısımlarıyla: [{ id: devir kalemi, kind, amount: tutar − eski mahsupları,
+ * date: hareket günü }]. Geçmişi olmayan devirde (Sadece Bakiyeyi Aktar) boş.
+ */
+export function pastManualEntries(store, accountId, kind) {
+  const history = hasHistory(store) ? readHistories(store, [accountId]).get(accountId) : null;
+  if (!history) return [];
+  const used = new Map();
+  for (const offset of history.offsets) if (offset.counterType === "entry") used.set(offset.counterId, (used.get(offset.counterId) || 0) + cents(offset.amount));
+  return history.lines.filter(line => line.origin === "account" && line.kind === kind)
+    .map(line => ({ id: `devir-${history.year}-kalem-line:${line.id}`, kind, amount: (cents(line.debit || line.credit) - (used.get(line.id) || 0)) / 100, date: line.date }));
+}
 const devirDayOf = id => `${Number(id.slice(6, 10)) + 1}-01-01`;
 /** Devir kaleminin satırını devir mi yazdı: belge seçilince yazılan satır (openReopened) devrin yazım anını taşımaz. */
 export const writtenByDevir = row => row.createdAt === `${devirDayOf(row.id)}T00:00:00.000Z`;
