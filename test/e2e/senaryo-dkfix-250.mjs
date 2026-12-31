@@ -22,7 +22,7 @@ process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = process.env.DEPO ? path.resolve(process.env.DEPO) : path.resolve(HERE, "..", "..");
 const imp = rel => import(pathToFileURL(path.join(ROOT, rel)).href);
-const { installPageClock, ADMIN_PASSWORD } = await imp("test/helpers.mjs");
+const { installPageClock, moveClock, ADMIN_PASSWORD } = await imp("test/helpers.mjs");
 const { CURRENT, bootVersion } = await imp("test/guvenilirlik/surumler.mjs");
 
 const OUT = process.env.EKRAN_DIR || path.join(HERE, "artifacts", "senaryo-dkfix-250");
@@ -311,7 +311,11 @@ try {
     ok(planOf(f) === p && itemsOf(p) === "2026-10-12 300 | 2026-11-25 300 söz verdi | 2026-12-12 600", `elle verilen vade ve açıklama duruyor (veri tabanı): ${itemsOf(p)}`);
     const { ask, answer } = await modifyAsk(f, { count: "4" });
     ok(ask.includes(SPLIT) && !ask.includes(GONE), `onayda: "${SPLIT}" — ${ask.slice(0, 420)}`);
-    await shot("g24-taksit-sayisi-onayi");
+    for (const [width, height] of [[1366, 768], [390, 844], [1440, 1000]]) {
+      await page.setViewportSize({ width, height });
+      await human();
+      await shot(`g24-taksit-sayisi-onayi-${width}`);
+    }
     await answer();
     ok(planOf(f) !== p && itemsOf(planOf(f)) === "2026-10-12 300 | 2026-11-12 300 | 2026-12-12 300 | 2027-01-12 300", `kaydedince söylendiği gibi yeniden bölündü (veri tabanı): ${itemsOf(planOf(f))}`);
     ok((await totals(F)).balance === 1200, "bakiye 1.200");
@@ -334,12 +338,16 @@ try {
 
   await step("H) G24 — fatura tarihi öne alınmış taksitin ilerisine alınınca onay söyler", async () => {
     const H = await acc("Ekran Erken Vade");
-    const f = await goods(H, "2026-10-05", 3, { rest: "installments", installments: { count: 3, firstDue: "2026-10-12" } });
-    await touch(planOf(f), 1, { dueDate: "2026-10-06" });
-    const once = await modifyAsk(f, { date: "2026-10-06", answer: "no" });
+    const f = await goods(H, "2026-10-08", 3, { rest: "installments", installments: { count: 3, firstDue: "2026-10-12" } });
+    await touch(planOf(f), 1, { dueDate: "2026-10-09" });
+    await closeAll();
+    await moveClock(app.config.now, page, "2026-10-10T12:00:00+03:00");
+    await page.reload();
+    await page.waitForSelector("#hof-sidecard", { timeout: 60000 });
+    const once = await modifyAsk(f, { date: "2026-10-09", answer: "no" });
     ok(!once.ask.includes(LOST), `tarih en erken taksitle aynı gün: cümle yok: ${once.ask.slice(0, 300)}`);
     await once.answer();
-    const { ask, answer } = await modifyAsk(f, { date: "2026-10-08" });
+    const { ask, answer } = await modifyAsk(f, { date: "2026-10-10" });
     ok(ask.includes(SPLIT), `onayda: "${SPLIT}" — ${ask.slice(0, 420)}`);
     await answer();
     ok(itemsOf(planOf(f)) === "2026-10-12 300 | 2026-11-12 300 | 2026-12-12 300", `kaydedince yeniden bölündü (veri tabanı): ${itemsOf(planOf(f))}`);
