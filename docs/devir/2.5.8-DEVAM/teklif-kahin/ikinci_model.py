@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Teklif / sipariş kâhininin İKİNCİ modeli (2.5.8, ikinci göz).
 
-Yalnız T2-teklif-kahin-girdi.md (kural) ve OLAYLAR.md (olay biçimi) okunarak yazıldı; model.py açılmadan önce commit edildi.
-Metnin söylemediği yerde model en düz okumayı uygular ve olaya "belirsiz" etiketi koyar; karşılaştırma bu etiketi ayrı sayar.
+Yalnız T2-teklif-kahin-girdi.md (kural) ve OLAYLAR.md (olay biçimi) okunarak yazıldı; ilk hâli model.py açılmadan önce commit edildi.
+31.12.2026: girdinin 8. bölümü (N1–N24) işlendi. Hesap yolları model.py'ninkinden ayrı tutuldu: para tek tek kese kese yürür (gün gün değil), numara
+denetimi belge araya konup bütün dizi okunarak yapılır, nedenler "istek uygulansaydı hangi kural çiğnenirdi" sorusuyla toplanır.
+Metnin söylemediği yerde en düz okumayı uygular ve olaya "belirsiz" etiketi koyar; karşılaştırma bu etiketi ayrı sayar.
 
   python3 -I ikinci_model.py senaryo.json
 """
@@ -33,16 +35,19 @@ def yaz_t(k):
 
 
 def ay_ekle(gun, ay):
+    """N16: ayın günü korunur; o gün yoksa ayın son günü, sonraki ayda yine asıl gün."""
     y, a, g = map(int, gun.split("-"))
     n = y * 12 + a - 1 + ay
-    return f"{n // 12:04d}-{n % 12 + 1:02d}-{g:02d}"
+    y, a = n // 12, n % 12 + 1
+    uzun = 29 if a == 2 and (y % 4 == 0 and y % 100 != 0 or y % 400 == 0) else 28 if a == 2 else 30 if a in (4, 6, 9, 11) else 31
+    return f"{y:04d}-{a:02d}-{g if g <= uzun else uzun:02d}"
 
 
 def bol(tutar, plan):
     if tutar <= 0:
         return []
     n = int(plan["adet"])
-    esit = tutar // n
+    esit = tutar // n  # N15: kuruşun altı atılır, fark son taksitte
     pay = [esit] * (n - 1) + [tutar - esit * (n - 1)]
     return [{"vade": ay_ekle(plan["ilkVade"], i * int(plan["aralik"])), "tutar": p} for i, p in enumerate(pay)]
 
@@ -58,6 +63,7 @@ class Ikinci:
         self.para, self.borc, self.kart, self.iade = {}, {}, {}, {}
         self.numara = {}
         self.yenileme = False
+        self.kesim = None
         self.sayac = 0
         self.belirsiz = []
         self.iadeli = set()
@@ -127,9 +133,6 @@ class Ikinci:
         for satir, m in self.satir_toplami(f).items():
             if satirlar is not None and satir not in satirlar:
                 continue
-            if satir not in self.sip[s]["satirlar"]:
-                self.bilinmiyor("faturanın sipariş satırı artık yok")
-                continue
             n = self.say(s, satir, "Fatura", haric) + m
             if durum == "Taslak":
                 n += self.say(s, satir, "Taslak", haric)
@@ -138,49 +141,49 @@ class Ikinci:
         return False
 
     # ---- para -----------------------------------------------------------
-    def borc_parcalari(self, cari, haric=None):
-        p = []
+    def borc_belgeleri(self, cari, haric=None):
+        """Yaşayan her borç belgesi: (yazılış sırası, belge günü, [(vade, tutar, anahtar)…]); parçalar belgenin kendi ödenme sırasında (N19)."""
+        b = [(k["sira"], k["tarih"], [(k["vade"] or k["tarih"], k["tutar"], ("B", ad, "kalan"))]) for ad, k in self.borc.items() if k["cari"] == cari and not k["silindi"]]
+        b += [(k["sira"], k["tarih"], [(t["vade"], t["tutar"], ("K", ad, i)) for i, t in enumerate(k["taksitler"])]) for ad, k in self.kart.items() if k["cari"] == cari]
         for ad, f in self.fat.items():
             if f["cari"] != cari or f["durum"] != "Fatura" or ad == haric:
                 continue
-            net = f["toplam"] - f["pesin"]
             if f["taksit"] is None:
-                p.append((f["vade"] or f["tarih"], f["tarih"], f["sira"], 0, net, ("F", ad, "kalan")))
+                b.append((f["sira"], f["tarih"], [(f["vade"] or f["tarih"], f["toplam"] - f["pesin"], ("F", ad, "kalan"))]))
             else:
-                p.append((f["tarih"], f["tarih"], f["sira"], 0, f["dusen"], ("F", ad, "dusen")))
-                for i, t in enumerate(f["taksitler"]):
-                    p.append((t["vade"], f["tarih"], f["sira"], i + 1, t["tutar"], ("F", ad, i)))
-        for ad, b in self.borc.items():
-            if b["cari"] == cari and not b["silindi"]:
-                p.append((b["vade"] or b["tarih"], b["tarih"], b["sira"], 0, b["tutar"], ("B", ad, "kalan")))
-        for ad, k in self.kart.items():
-            if k["cari"] == cari:
-                for i, t in enumerate(k["taksitler"]):
-                    p.append((t["vade"], k["tarih"], k["sira"], i + 1, t["tutar"], ("K", ad, i)))
-        return p
+                b.append((f["sira"], f["tarih"], [(f["tarih"], f["dusen"], ("F", ad, "dusen"))] + [(t["vade"], t["tutar"], ("F", ad, i)) for i, t in enumerate(f["taksitler"])]))
+        return b
+
+    def borc_parcalari(self, cari, haric=None):
+        return [(v, gun, sira, i, t, anahtar) for sira, gun, parcalar in self.borc_belgeleri(cari, haric) for i, (v, t, anahtar) in enumerate(parcalar)]
 
     def dagit(self, cari, son=None, haric=None, ek=None):
-        """Gün gün: önce günün borçları, sonra eldeki avans + günün parası; vade, sonra belge tarihi sırası."""
-        borclar = self.borc_parcalari(cari, haric) + ([ek] if ek else [])
-        paralar = [(p["tarih"], p["tutar"]) for p in self.para.values() if p["cari"] == cari and not p["silindi"]]
-        gunler = sorted({b[1] for b in borclar} | {g for g, _ in paralar})
-        kalan, eldeki, acik, esit = {b[5]: b[4] for b in borclar}, 0, [], set()
-        for g in gunler:
-            if son and g > son:
+        """Zaman çizgisi: aynı günde önce belgeler (yazılış sırasıyla), sonra paralar.
+        Belge doğunca bekleyen keseden kendi parçalarının sırasıyla öder (N21); para gelince açık parçalardan vadesi, belge günü, yazılışı en önde olanı kapatır (N20)."""
+        belgeler = self.borc_belgeleri(cari, haric) + ([ek] if ek else [])
+        cizgi = sorted([(gun, 0, sira, i) for i, (sira, gun, _) in enumerate(belgeler)]
+                       + [(p["tarih"], 1, 0, k) for k, p in self.para.items() if p["cari"] == cari and not p["silindi"]], key=lambda z: z[:3])
+        kalan, kese, acik = {a: t for _, _, pp in belgeler for _, t, a in pp}, 0, {}
+        for gun, para_mi, _, kim in cizgi:
+            if son and gun > son:
                 break
-            acik += [b for b in borclar if b[1] == g]
-            eldeki += sum(t for gg, t in paralar if gg == g)
-            acik.sort(key=lambda b: b[:4])
-            for b in acik:
-                al = min(eldeki, kalan[b[5]])
-                if al and al == eldeki:
-                    ikiz = [c for c in acik if c[:2] == b[:2] and c[5][:2] != b[5][:2] and c[4]]
-                    if ikiz and (al < kalan[b[5]] or any(kalan[c[5]] for c in ikiz)):
-                        esit |= {b[5]} | {c[5] for c in ikiz}
-                kalan[b[5]] -= al
-                eldeki -= al
-            acik = [b for b in acik if kalan[b[5]]]
-        return kalan, eldeki, esit
+            if not para_mi:
+                sira, _, parcalar = belgeler[kim]
+                for i, (v, t, a) in enumerate(parcalar):
+                    al = min(kese, t)
+                    kese, kalan[a] = kese - al, t - al
+                    if kalan[a]:
+                        acik[a] = (v, gun, sira, i)
+                continue
+            gelen = self.para[kim]["tutar"]
+            while gelen and acik:
+                a = min(acik, key=acik.get)
+                al = min(gelen, kalan[a])
+                gelen, kalan[a] = gelen - al, kalan[a] - al
+                if not kalan[a]:
+                    del acik[a]
+            kese += gelen
+        return kalan, kese
 
     def karti_kur(self, ad):
         f = self.fat[ad]
@@ -189,12 +192,33 @@ class Ikinci:
             return
         net = f["toplam"] - f["pesin"]
         if f["avansDus"]:
-            ek = (f["tarih"], f["tarih"], f["sira"], 0, net, ("F", ad, "tek"))
-            kalan, _, esit = self.dagit(f["cari"], son=f["tarih"], haric=ad, ek=ek)
-            f["dusen"] = net - kalan[ek[5]]
-            if ek[5] in esit:
-                self.bilinmiyor("düşen avans: aynı vade ve aynı belge tarihli iki borç")
+            kalan, _ = self.dagit(f["cari"], son=f["tarih"], haric=ad, ek=(f["sira"], f["tarih"], [(f["tarih"], net, "tek")]))
+            f["dusen"] = net - kalan["tek"]
         f["taksitler"] = bol(net - f["dusen"], f["taksit"])
+
+    # ---- kaydedilmiş faturanın tarih kuralları (N9, N12, N13) ----------------
+    def gecmis(self, *tarihler):
+        return ["kapanmis_yil"] if self.kesim and not self.yenileme and min(tarihler) <= self.kesim else []
+
+    def sira_bozuk(self, tarih, no=None):
+        """Belge kendi numarasıyla (yenisi en sona) diziye konur; tarihler azalmadan gidiyor mu?"""
+        yil = int(tarih[:4])
+        if no and no[0] != yil:
+            return True
+        dizi = {f["no"][1]: f["tarih"] for f in self.fat.values() if f.get("no") and f["durum"] != "Silindi" and f["no"][0] == yil}
+        dizi[no[1] if no else 10 ** 9] = tarih
+        t = [dizi[k] for k in sorted(dizi)]
+        return t != sorted(t)
+
+    def tarih_engeli(self, f, no=None):
+        n = ["numara_tarih_sirasi"] if self.sira_bozuk(f["tarih"], no) else []
+        vade = f["taksit"]["ilkVade"] if f["taksit"] else f["vade"]
+        return n + (["vade_once"] if vade and vade < f["tarih"] else [])
+
+    def fatura_oldu(self, f):
+        """Taslak ya da yeni belge kaydedildi: numara ve yazılış sırası şimdi (N12, N22)."""
+        n = self.no_ver("F", f["tarih"])
+        f["no"], f["sira"], f["durum"] = (n["yil"], n["sira"]), self.sira(), "Fatura"
 
     # ---- fatura satırları -------------------------------------------------
     def satirlari_al(self, s, liste):
@@ -227,32 +251,30 @@ class Ikinci:
     def satir_sozlugu(self, liste):
         return {r["satir"]: {"urun": r.get("urun"), "miktar": binde(r["miktar"]), "birim": r.get("birim") or "Adet"} for r in liste}
 
+    @staticmethod
+    def suresi_ters(tarih, gecerlilik):
+        return ["gecerlilik_once"] if gecerlilik and gecerlilik < tarih else []
+
     def o_teklif_yaz(self, o):
+        if self.suresi_ters(o["tarih"], o.get("gecerlilik")):
+            return ["gecerlilik_once"]
         self.teklif[o["ad"]] = {"cari": o.get("cari"), "tarih": o["tarih"], "gecerlilik": o.get("gecerlilik"), "satirlar": self.satir_sozlugu(o["satirlar"]),
                                 "no": self.no_ver("T", o["tarih"]), "ret": False, "kabul": False, "silindi": False}
         return []
 
     def teklif_engeli(self, ad, ret=True):
-        n = []
-        if self.teklif_siparisi(ad):
-            n.append("siparise_donmus")
-        elif ret and self.teklif[ad]["ret"]:
-            n.append("reddedilmis_teklif")
-        elif self.teklif[ad]["kabul"]:
-            self.bilinmiyor("Kabul Edildi, Siparişi Yok teklifte işlem")
-        return n
+        n = ["siparise_donmus"] if self.teklif_siparisi(ad) else []
+        return n + (["reddedilmis_teklif"] if ret and self.teklif[ad]["ret"] else [])
 
     def o_teklif_duzenle(self, o):
-        n = self.teklif_engeli(o["teklif"])
-        if n:
-            return n
         t = self.teklif[o["teklif"]]
-        for a in ("tarih", "gecerlilik", "cari"):
-            if a in o:
-                t[a] = o[a]
+        yeni = dict(t, **{a: o[a] for a in ("tarih", "gecerlilik", "cari") if a in o})
         if "satirlar" in o:
-            t["satirlar"] = self.satir_sozlugu(o["satirlar"])
-        return []
+            yeni["satirlar"] = self.satir_sozlugu(o["satirlar"])
+        n = self.teklif_engeli(o["teklif"]) + self.suresi_ters(yeni["tarih"], yeni["gecerlilik"])
+        if not n:
+            self.teklif[o["teklif"]] = yeni
+        return n
 
     def o_teklif_sil(self, o):
         n = self.teklif_engeli(o["teklif"], ret=False)
@@ -278,17 +300,9 @@ class Ikinci:
         return []
 
     def o_teklif_kabul(self, o):
-        t, n = self.teklif[o["teklif"]], []
-        d = self.teklif_durumu(o["teklif"])
-        if d == "Kabul Edildi":
-            n.append("siparise_donmus")
-        if d == "Reddedildi":
-            n.append("reddedilmis_teklif")
-        gecti = t["gecerlilik"] and t["gecerlilik"] < self.bugun
-        if d == "Süresi Doldu" and not o.get("onay"):
+        t, n = self.teklif[o["teklif"]], self.teklif_engeli(o["teklif"])
+        if t["gecerlilik"] and t["gecerlilik"] < self.bugun and not o.get("onay"):  # N1, N3
             n.append("sure_onayi")
-        if d == "Kabul Edildi, Siparişi Yok" and gecti and not o.get("onay"):
-            self.bilinmiyor("siparişi silinmiş, günü geçmiş teklifin yeniden kabulü")
         satir = {}
         for k, r in t["satirlar"].items():
             m = binde(o.get("miktarlar", {}).get(k, yaz_m(r["miktar"])))
@@ -315,7 +329,7 @@ class Ikinci:
                         "kapali": False, "silindi": False, "pb": "TL"}
 
     def o_siparis_yaz(self, o):
-        if not o.get("cari"):
+        if o.get("cari") is None:
             return ["cari_zorunlu"]
         if o["cari"] not in self.cari:
             return ["cari_yok"]
@@ -338,13 +352,10 @@ class Ikinci:
             if k not in yeni:
                 if f or t:
                     n.append("faturali_satir_silinemez")
-            elif yeni[k]["miktar"] < f:
-                if yeni[k]["miktar"] < r["miktar"]:
-                    n.append("faturalananin_altinda")
-                else:
-                    self.bilinmiyor("fazla faturalanmış satır düşürülmeden düzenlendi")
-            if k in yeni and (f or t) and (yeni[k]["urun"], yeni[k]["birim"]) != (r["urun"], r["birim"]):
-                self.bilinmiyor("faturalı sipariş satırının ürünü değişti")
+            elif yeni[k]["miktar"] < min(f, r["miktar"]):  # N6: azaltılmış VE faturalananın altında
+                n.append("faturalananin_altinda")
+            if k in yeni and (f or t) and any(yeni[k][a] != r[a] for a in ("urun", "birim")):
+                n.append("faturali_satir_urunu")
         if n:
             return sorted(set(n))
         s.update(satirlar=yeni, cari=o.get("cari", s["cari"]), pb=o.get("paraBirimi", s["pb"]), tarih=o.get("tarih", s["tarih"]))
@@ -377,120 +388,145 @@ class Ikinci:
         self.sip[o["siparis"]]["kapali"] = False
         return []
 
-    def fatura_ekle(self, o, s, cari, satirlar, toplam, vade=None):
+    def yaz_engeli(self, s, f, durum, onay, haric=None):
+        """Siparişe bağlı yeni belge / taslağın kaydı: sipariş uygun mu, fazla mı?"""
+        n = (["siparis_silinmis"] if self.sip[s]["silindi"] else []) + (["siparis_kapali"] if self.sip[s]["kapali"] else [])
+        return n + (["fazla_onayi"] if not onay and self.fazla(s, f, durum, haric) else [])
+
+    def fatura_ekle(self, o, s, cari, satirlar, toplam, vade=None, n=()):
         durum = "Taslak" if o.get("tur") == "taslak" else "Fatura"
         f = {"siparis": s, "cari": cari, "tarih": o["tarih"], "satirlar": satirlar, "toplam": toplam, "pesin": kurus(o.get("pesin") or "0"),
-             "taksit": o.get("taksit"), "vade": vade, "durum": durum, "dusen": 0, "taksitler": []}
+             "taksit": o.get("taksit"), "vade": vade, "durum": durum, "dusen": 0, "taksitler": [], "no": None, "sira": None}
         f["avansDus"] = o["onceAvansiDus"] if o.get("onceAvansiDus") is not None else s is not None
-        n = []
+        n = list(n) + self.gecmis(o["tarih"])
         if s:
-            if self.sip[s]["silindi"]:
-                n.append("siparis_silinmis")
-            if self.sip[s]["kapali"]:
-                n.append("siparis_kapali")
-            if not o.get("onay") and self.fazla(s, f, durum):
-                n.append("fazla_onayi")
+            n += self.yaz_engeli(s, f, durum, o.get("onay"))
+        if durum == "Fatura":
+            n += self.tarih_engeli(f)
         if n:
             return n
-        f["sira"] = self.sira()
         self.fat[o["ad"]] = f
-        self.karti_kur(o["ad"])
+        if durum == "Fatura":
+            self.fatura_oldu(f)
+            self.karti_kur(o["ad"])
         return []
 
     def o_fatura_yaz(self, o):
-        s = o.get("siparis")
-        karisik = ["karisik_siparis"] if self.karisik(s, o["satirlar"]) else []
+        s, n = o.get("siparis"), []
+        if self.karisik(s, o["satirlar"]):
+            n.append("karisik_siparis")
         cari = self.sip[s]["cari"] if s else o["cari"]
-        if karisik:
-            deneme = copy.deepcopy(self)
-            alt = dict(o, satirlar=[r for r in o["satirlar"] if r.get("siparis") in (None, s)])
-            return karisik + deneme.o_fatura_yaz(alt)
-        return self.fatura_ekle(o, s, cari, self.satirlari_al(s, o["satirlar"]), kurus(o["toplam"]), o.get("vade"))
+        if o.get("cari", cari) != cari:
+            n.append("cari_degistirilemez")
+        satirlar = self.satirlari_al(s, [r for r in o["satirlar"] if r.get("siparis") in (None, s)])
+        return self.fatura_ekle(o, s, cari, satirlar, kurus(o["toplam"]), o.get("vade"), n)
 
     def o_taslagi_kaydet(self, o):
-        f, n = self.fat[o["fatura"]], []
+        ad = o["fatura"]
+        f = self.fat[ad]
+        n = self.gecmis(f["tarih"]) + self.tarih_engeli(f)
         if self.bagli(f):
-            if self.sip[f["siparis"]]["kapali"]:
-                n.append("siparis_kapali")
-            if not o.get("onay") and self.fazla(f["siparis"], f, "Fatura", o["fatura"]):
-                n.append("fazla_onayi")
-        if n:
-            return n
-        f["durum"] = "Fatura"
-        self.karti_kur(o["fatura"])
-        return []
+            n += self.yaz_engeli(f["siparis"], f, "Fatura", o.get("onay"), ad)
+        if not n:
+            self.fatura_oldu(f)
+            self.karti_kur(ad)
+        return n
+
+    def iade_yasiyor(self, ad):
+        return ["iade_var"] if any(i["fatura"] == ad and not i["iptal"] for i in self.iade.values()) else []
 
     def o_fatura_duzenle(self, o):
         ad = o["fatura"]
-        f, n = self.fat[ad], []
-        s = f["siparis"]
-        if self.bagli(f) and o.get("cari", f["cari"]) != f["cari"]:
-            n.append("cari_degistirilemez")
+        f = self.fat[ad]
+        s, kayitli = f["siparis"], f["durum"] == "Fatura"
+        n = self.gecmis(f["tarih"], o.get("tarih", f["tarih"]))
+        if f["durum"] == "İptal":
+            return n + ["iptal_edilmis"]
+        n += self.iade_yasiyor(ad)
+        if self.bagli(f):
+            if o.get("cari", f["cari"]) != f["cari"]:
+                n.append("cari_degistirilemez")
+            if not kayitli and self.sip[s]["kapali"]:
+                n.append("siparis_kapali")
         yeni = dict(f)
+        for a, cevir in (("tarih", str), ("cari", str), ("toplam", kurus), ("pesin", lambda x: kurus(x or "0")), ("taksit", lambda x: x),
+                         ("onceAvansiDus", bool), ("vade", lambda x: x)):
+            if a in o:
+                yeni["avansDus" if a == "onceAvansiDus" else a] = cevir(o[a])
         if "satirlar" in o:
             if self.karisik(s, o["satirlar"]):
                 n.append("karisik_siparis")
             yeni["satirlar"] = self.satirlari_al(s, [r for r in o["satirlar"] if r.get("siparis") in (None, s)])
         if s and not o.get("onay"):
-            if f["durum"] == "Fatura":
-                eski, t = self.satir_toplami(f), self.satir_toplami(yeni)
-                if self.fazla(s, yeni, "Fatura", ad, {k for k in t if t[k] > eski.get(k, 0)}):
-                    n.append("fazla_onayi")
-            elif self.fazla(s, yeni, "Taslak", ad):
+            eski, t = self.satir_toplami(f), self.satir_toplami(yeni)
+            if self.fazla(s, yeni, f["durum"], ad, {k for k in t if t[k] > eski.get(k, 0)} if kayitli else None):
                 n.append("fazla_onayi")
-        if s and f["durum"] == "Taslak" and self.sip[s]["kapali"]:
-            self.bilinmiyor("kapalı siparişin taslağı düzenlendi")
+        if yeni["taksit"] and not f["taksit"]:  # N17: sonradan taksitlenen, ilk kayıttaki gibi
+            if "onceAvansiDus" not in o:
+                yeni["avansDus"] = s is not None
+                if s and not self.bagli(f):
+                    self.bilinmiyor("siparişten bütünüyle kopmuş faturada seçimin geliş hâli")
+            if kayitli and self.dagit(f["cari"])[0][("F", ad, "kalan")] != f["toplam"] - f["pesin"]:
+                n.append("odeme_sayilmis")
+        if kayitli:
+            n += self.tarih_engeli(yeni, f["no"])
         if n:
             return n
-        for a, cevir in (("tarih", str), ("cari", str), ("toplam", kurus), ("pesin", lambda x: kurus(x or "0")), ("taksit", lambda x: x),
-                         ("onceAvansiDus", bool), ("vade", lambda x: x)):
-            if a in o:
-                yeni["avansDus" if a == "onceAvansiDus" else a] = cevir(o[a])
-        imza = lambda x: (x["toplam"], x["pesin"], json.dumps(x["taksit"], sort_keys=True), bool(x["taksit"]) and x["avansDus"])
-        degisti = imza(yeni) != imza(f)
-        if not degisti and f["taksit"] and (yeni["tarih"], yeni["cari"]) != (f["tarih"], f["cari"]):
-            self.bilinmiyor("taksitli faturanın yalnız tarihi / carisi değişti")
+        imza = lambda x: (x["cari"], x["toplam"], x["pesin"], json.dumps(x["taksit"], sort_keys=True), bool(x["taksit"]) and x["avansDus"])
+        if kayitli and yeni["cari"] != f["cari"]:
+            yeni["sira"] = self.sira()  # N22: yeni caride sona girer
         self.fat[ad] = yeni
-        if degisti:
+        if imza(yeni) != imza(f):  # N18: yalnız tarihi değişende kart aynen
             self.karti_kur(ad)
         return []
 
     def o_fatura_iptal(self, o):
         f = self.fat[o["fatura"]]
-        if f["durum"] == "İptal":
-            return ["zaten_iptal"]
-        f["durum"] = "İptal"
-        return []
+        n = self.gecmis(f["tarih"]) + self.iade_yasiyor(o["fatura"]) + {"İptal": ["zaten_iptal"], "Taslak": ["taslak_iptal"]}.get(f["durum"], [])
+        if not n:
+            f["durum"] = "İptal"
+        return n
 
     def o_fatura_sil(self, o):
         f = self.fat[o["fatura"]]
-        f["onceki"], f["durum"] = f["durum"], "Silindi"
-        return []
+        n = self.gecmis(f["tarih"]) + self.iade_yasiyor(o["fatura"]) + (["iptal_edilmis"] if f["durum"] == "İptal" else [])
+        if not n:
+            f["onceki"], f["durum"] = f["durum"], "Silindi"
+        return n
+
+    def kopar(self, f):
+        """N5, N11: siparişte karşılığı (aynı ürün, aynı birim) kalmayan satırlar bağsız döner."""
+        sr = self.sip[f["siparis"]]["satirlar"]
+        return [dict(r, bag=r["bag"] if r["bag"] in sr and all(sr[r["bag"]][a] == r[a] for a in ("urun", "birim")) else None) for r in f["satirlar"]]
 
     def o_fatura_geri_yukle(self, o):
-        f, n = self.fat[o["fatura"]], []
-        s, d = f["siparis"], f["onceki"]
+        f = self.fat[o["fatura"]]
+        s, d, n, satirlar = f["siparis"], f["onceki"], self.gecmis(f["tarih"]), f["satirlar"]
+        if d == "Fatura" and self.sira_bozuk(f["tarih"], f["no"]):
+            n.append("numara_tarih_sirasi")
         if self.bagli(f):
             if self.sip[s]["silindi"]:
                 n.append("siparis_silinmis")
-            if d == "Taslak":
-                self.bilinmiyor("silinmiş taslağın geri yüklenmesi")
             if self.sip[s]["cari"] != f["cari"]:
                 self.bilinmiyor("faturası silikken siparişin carisi değişti")
-            if d != "İptal" and not o.get("onay") and self.fazla(s, f, d, o["fatura"]):
+            satirlar = self.kopar(f)
+            if not o.get("onay") and self.fazla(s, dict(f, satirlar=satirlar), d, o["fatura"]):
                 n.append("fazla_onayi")
         if not n:
-            f["durum"] = d
+            f["durum"], f["satirlar"] = d, satirlar
         return n
 
     def o_fatura_kopyala(self, o):
         k = self.fat[o["fatura"]]
-        tasir = k["durum"] == "İptal" and self.bagli(k)
-        if tasir and o.get("yol") == "tekrar":
-            self.bilinmiyor("iptal edilmiş faturanın tekrarı")
-            tasir = False
-        satirlar = [dict(r, bag=r["bag"] if tasir else None) for r in k["satirlar"]]
-        return self.fatura_ekle(o, k["siparis"] if tasir else None, k["cari"], satirlar, k["toplam"])
+        n, s = [], None
+        satirlar = [dict(r, bag=None) for r in k["satirlar"]]
+        if k["durum"] == "İptal":
+            if o.get("yol") == "tekrar":
+                n.append("iptal_edilmis")
+            elif self.bagli(k) and not self.sip[k["siparis"]]["silindi"] and self.sip[k["siparis"]]["cari"] == k["cari"]:
+                satirlar = self.kopar(k)
+                s = k["siparis"] if any(r["bag"] for r in satirlar) else None
+        return self.fatura_ekle(o, s, k["cari"], satirlar, k["toplam"], None, n)
 
     def o_iade(self, o):
         self.iade[o["ad"]] = {"fatura": o["fatura"], "iptal": False}
@@ -504,38 +540,54 @@ class Ikinci:
         return []
 
     def o_tahsilat(self, o):
-        self.para[o["ad"]] = {"cari": o["cari"], "tarih": o["tarih"], "tutar": kurus(o["tutar"]), "silindi": False}
-        return []
+        n = self.gecmis(o["tarih"])
+        if not n:
+            self.para[o["ad"]] = {"cari": o["cari"], "tarih": o["tarih"], "tutar": kurus(o["tutar"]), "silindi": False, "vade": None}
+        return n
 
-    def degistir(self, k, o):
+    def degistir(self, kutu, ad, o):
+        yeni = dict(kutu[ad])
         for a in ("tarih", "tutar", "vade"):
             if a in o:
-                k[a] = kurus(o[a]) if a == "tutar" else o[a]
-        return []
+                yeni[a] = kurus(o[a]) if a == "tutar" else o[a]
+        n = self.gecmis(kutu[ad]["tarih"], yeni["tarih"]) + (["vade_once"] if yeni["vade"] and yeni["vade"] < yeni["tarih"] else [])
+        if not n:
+            kutu[ad] = yeni
+        return n
+
+    def yok_et(self, k):
+        n = self.gecmis(k["tarih"])
+        k["silindi"] = k["silindi"] or not n
+        return n
 
     def o_tahsilat_degistir(self, o):
-        return self.degistir(self.para[o["tahsilat"]], o)
+        return self.degistir(self.para, o["tahsilat"], o)
 
     def o_tahsilat_sil(self, o):
-        self.para[o["tahsilat"]]["silindi"] = True
-        return []
+        return self.yok_et(self.para[o["tahsilat"]])
 
     def o_borc(self, o):
-        self.borc[o["ad"]] = {"cari": o["cari"], "tarih": o["tarih"], "tutar": kurus(o["tutar"]), "vade": o.get("vade"), "sira": self.sira(), "silindi": False}
-        return []
+        n = self.gecmis(o["tarih"]) + (["vade_once"] if o.get("vade") and o["vade"] < o["tarih"] else [])
+        if not n:
+            self.borc[o["ad"]] = {"cari": o["cari"], "tarih": o["tarih"], "tutar": kurus(o["tutar"]), "vade": o.get("vade"), "sira": self.sira(), "silindi": False}
+        return n
 
     def o_borc_degistir(self, o):
-        return self.degistir(self.borc[o["borc"]], o)
+        return self.degistir(self.borc, o["borc"], o)
 
     def o_borc_sil(self, o):
-        self.borc[o["borc"]]["silindi"] = True
-        return []
+        return self.yok_et(self.borc[o["borc"]])
 
     def o_taksit_karti(self, o):
-        self.kart[o["ad"]] = {"cari": o["cari"], "tarih": o["tarih"], "sira": self.sira(), "taksitler": bol(kurus(o["tutar"]), o["taksit"])}
-        return []
+        n = self.gecmis(o["tarih"])
+        if not n:
+            self.kart[o["ad"]] = {"cari": o["cari"], "tarih": o["tarih"], "sira": self.sira(), "taksitler": bol(kurus(o["tutar"]), o["taksit"])}
+        return n
 
     def o_yil_sonu_devri(self, o):
+        if any(f["durum"] == "Taslak" and f["tarih"] <= o["kesim"] for f in self.fat.values()):
+            return ["kesim_oncesi_taslak"]
+        self.kesim = o["kesim"]
         return []
 
     def o_yenileme_baslat(self, o):
@@ -547,6 +599,11 @@ class Ikinci:
         return []
 
     # ---- çalıştırma ----------------------------------------------------------
+    def kopya_bagli(self, o):
+        k = self.fat[o["fatura"]]
+        s = self.sip.get(k["siparis"])
+        return bool(s) and self.bagli(k) and not s["silindi"] and s["cari"] == k["cari"] and any(r["bag"] for r in self.kopar(k))
+
     def yenileme_engeli(self, o):
         if not self.yenileme:
             return False
@@ -554,9 +611,10 @@ class Ikinci:
             return True
         if o["olay"] == "fatura_yaz":
             return o.get("siparis") is not None
-        if o["olay"] in ("taslagi_kaydet", "fatura_geri_yukle", "fatura_kopyala"):
-            f = self.fat[o["fatura"]]
-            return self.bagli(f) and (o["olay"] != "fatura_kopyala" or f["durum"] == "İptal")
+        if o["olay"] == "taslagi_kaydet":
+            return True
+        if o["olay"] == "fatura_kopyala" and self.fat[o["fatura"]]["durum"] == "İptal" and o.get("yol") != "tekrar":
+            return self.kopya_bagli(o)  # siparişe bağlanacak kopya, siparişten fatura yazmaktır
         return False
 
     def uygula(self, o):
@@ -566,9 +624,9 @@ class Ikinci:
         if self.yenileme_engeli(o):
             deneme = copy.deepcopy(self)
             deneme.belirsiz = []
-            return "red", ["yenileme"] + getattr(deneme, "o_" + o["olay"])(o)
+            return "red", sorted({"yenileme", *getattr(deneme, "o_" + o["olay"])(o)})
         n = is_(o)
-        return ("red", n) if n else ("kabul", [])
+        return ("red", sorted(set(n))) if n else ("kabul", [])
 
     def durum(self):
         if self.yenileme:
@@ -586,12 +644,10 @@ class Ikinci:
             d["siparisler"][ad] = {"durum": self.siparis_durumu(ad), "no": s["no"], "satirlar": satir}
         d["sipariste"] = {k: yaz_m(v) for k, v in d["sipariste"].items()}
         dag = {c: self.dagit(c) for c in self.cari}
-        self.esit = {c: v[2] for c, v in dag.items() if v[2]}
         for ad, f in self.fat.items():
             x = {"durum": f["durum"], "siparis": f["siparis"] if self.bagli(f) else None}
             if f["durum"] == "Fatura":
-                kalan, esit = dag[f["cari"]][0], dag[f["cari"]][2]
-                al = lambda i: None if ("F", ad, i) in esit else yaz_t(kalan[("F", ad, i)])
+                al = lambda i: yaz_t(dag[f["cari"]][0][("F", ad, i)])
                 if f["taksit"] is None:
                     x["kalan"] = al("kalan")
                 else:
@@ -601,11 +657,11 @@ class Ikinci:
         for ad, b in self.borc.items():
             if not b["silindi"]:
                 v = dag[b["cari"]]
-                d["digerBorclar"][ad] = {"kalan": None if ("B", ad, "kalan") in v[2] else yaz_t(v[0][("B", ad, "kalan")])}
+                d["digerBorclar"][ad] = {"kalan": yaz_t(v[0][("B", ad, "kalan")])}
         for ad, k in self.kart.items():
             v = dag[k["cari"]]
             d["digerBorclar"][ad] = {"taksitler": [{"vade": t["vade"], "tutar": yaz_t(t["tutar"]),
-                                                    "kalan": None if ("K", ad, i) in v[2] else yaz_t(v[0][("K", ad, i)])} for i, t in enumerate(k["taksitler"])]}
+                                                    "kalan": yaz_t(v[0][("K", ad, i)])} for i, t in enumerate(k["taksitler"])]}
         for c in self.cari:
             borc = sum(b[4] for b in self.borc_parcalari(c)) - sum(p["tutar"] for p in self.para.values() if p["cari"] == c and not p["silindi"])
             d["cariler"][c] = {"borc": yaz_t(borc), "avans": yaz_t(dag[c][1])}

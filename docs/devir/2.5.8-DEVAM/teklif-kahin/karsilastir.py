@@ -196,6 +196,8 @@ def ana():
                 o = json.loads(g)
                 SAYAC["dizi"] += 1
                 SAYAC["üreticinin almadığı deneme"] += o.get("alinmayanOlay", 0)
+                for q, v in o.get("alinmayanNeden", {}).items():
+                    SAYAC["alınmadı: " + q] += v
                 dokum(t * 100000 + i, o["olaylar"], karsilastir(o["olaylar"], a.model), ornek)
             print(f"tohum {t}: {a.dizi} dizi, {SAYAC['olay'] - once[1]} olay, fark {SAYAC['FARK'] - once[0]}", flush=True)
     print(dict(SAYAC))
@@ -246,7 +248,7 @@ def elle(b, d, neden):
             else:
                 yield ("fatura", k, alan), float(w), None if f.get(alan) is None else float(f[alan])
     if "neden" in b:
-        yield ("neden",), True, b["neden"] in neden or b["neden"]
+        yield ("neden",), sorted([b["neden"]] if isinstance(b["neden"], str) else b["neden"]), sorted(neden)
 
 
 if __name__ == "__main__":
