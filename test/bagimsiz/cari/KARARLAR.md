@@ -8998,8 +8998,8 @@ devir eşi: 31.12.2026, şu adımdan sonra — k54-01 … k54-04: k-L3; k-LM5; f
 1. **İki kart ve faturası belli olmayan iade (S254 = C ve S162 = B ile S-258-14 = A'nın kesişimi).** Müşterinin 600 TL'lik iki kartı var, her kartın yalnız 300'ü taksitli. Hangi satışa ait olduğu yazılmadan 800 TL'lik mal stoktan geri alındı; 400 borç kaldı.
    **A (öneri):** iade vadesi ilk gelen kısımlardan düşsün — kartlar 200 / 200; gecikmiş 20 Mart'ta 200, 20 Mayıs'ta 400. **B:** son taksitlerden düşsün — kartlar 300 / 100; gecikmiş ocaktan başlayarak 400. **C:** uç durum böyle kalsın; yalnız iki kartın toplamı (400) denetlenir.
    Bakiye üçünde de 400. Kâhin bugün C'yi uygular.
-2. **Birden çok faturayı taşıyan tek kart, yarısı bölünmüş.** 10 Kasım'da 400, 20 Aralık'ta 200 TL'lik fatura; ikisine 600'lük tek kart açtınız, 300'ünü taksitlere böldünüz. Bölünmeyen 300 hangi günde beklesin? 15 Aralık'ta bakıldığında **A (öneri):** en eski faturanın gününde (10 Kasım): 300 gecikmiş.
-   **B:** son faturadan başlayarak: 200'ü 20 Aralık'ta, 100'ü 10 Kasım'da: 100 gecikmiş. **C:** uç durum böyle kalsın (denetlenmez). 20 Aralık'tan sonra üçü aynı.
+2. **Birden çok borcu taşıyan tek kart, yarısı bölünmüş.** Müşterinin ödeme günü 10 Kasım olan 400 ve ödeme günü 20 Ocak olan 200 TL borcu var; 1 Aralık'ta ikisine 600'lük tek kart açtınız, 300'ünü (şubattan başlayan) taksitlere böldünüz. Bölünmeyen 300 hangi günde beklesin?
+   15 Ocak'ta bakıldığında **A (öneri):** en eski borcun gününde (10 Kasım): 300 gecikmiş. **B:** en yeni borçtan başlayarak (200'ü 20 Ocak'ta, 100'ü 10 Kasım'da): 100 gecikmiş. **C:** uç durum böyle kalsın (denetlenmez). 20 Ocak'tan sonra üçü aynı; bakiye her zaman 600.
 
 ### BAŞ MİMAR GÖRSÜN (bakım 54)
 - Y54-6 NOT: bölünmemiş kısmın vadesi §61'de "kartın açılış günü", yeni girdide "borcun kendi vadesi". Kod yeniyi izler; ikisinin ayrıldığı hâl senaryoda ve üreticide yok.
