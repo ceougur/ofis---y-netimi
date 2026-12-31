@@ -383,7 +383,7 @@ try {
   });
   await adim("cari-karti-ulke", "Cariyi Düzenle: Ülke'si boş cari (Excel'den, karttan ya da API'den açılan) — pencere boş alanı doldurmaz", async () => {
     const id = await cari("Ülkesi Boş Cari", { country: "", registeredOn: "2026-08-02", phone: "0535 200 30 41" });
-    await pencere("Cariyi Düzenle (Ülke boş)", { ac: cariDuzenle(id), kartlar: [cariKarti(id)], kutu: { name: "Ülkesi Boş Cari", country: "", registeredOn: "2026-08-02" }, tur: 1, bilinen: [{ neden: "boş Ülke kutusu Türkiye diye açılıyor", kutu: [/^country: kutuda "Türkiye", kayıtta ""$/], db: [/^accounts\.country: "" → "Türkiye"$/], sayi: [/\.country: "" → "Türkiye"$/] }] });
+    await pencere("Cariyi Düzenle (Ülke boş)", { ac: cariDuzenle(id), kartlar: [cariKarti(id)], kutu: { name: "Ülkesi Boş Cari", country: "", registeredOn: "2026-08-02" }, tur: 1 }); // S-258-42 = A
   });
   await adim("hareket-borc-alacak", "Borç Yaz / Alacak Yaz / açılış satırının Düzelt'i: vade ve beklenen ödeme tarihi", async () => {
     const id = await cari("Borçlu Müşteri", { openingBalance: "640", openingSide: "debt", openingDueDate: "2026-08-21", openingExpectedDate: "2026-08-28" });

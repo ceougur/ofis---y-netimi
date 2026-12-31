@@ -849,7 +849,7 @@
       { name: "district", label: "İlçe", maxlength: 80, value: a.district || "" },
       { name: "city", label: "İl", maxlength: 80, value: a.city || "" },
       { name: "postalCode", label: "Posta Kodu", maxlength: 10, value: a.postalCode || "" },
-      { name: "country", label: "Ülke", maxlength: 80, value: a.country || "Türkiye" },
+      { name: "country", label: "Ülke", maxlength: 80, value: a.country || (a.id ? "" : "Türkiye") },
       { name: "mersisNo", label: "MERSİS No", maxlength: 16, inputmode: "numeric", value: a.mersisNo || "" },
       { name: "tradeRegistry", label: "Ticaret Sicil No", maxlength: 40, value: a.tradeRegistry || "" },
       { name: "website", label: "Web Sitesi", maxlength: 200, value: a.website || "" },
