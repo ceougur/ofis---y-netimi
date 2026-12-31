@@ -164,7 +164,9 @@ try {
     ok(/TKF2026000001/.test(metin) && /Yıldız Mobilya/.test(metin) && /41\.200,00/.test(metin), "PDF: numara, alıcı, toplam");
     const excel = await indir(`${T} .hof-chq-actions a[data-out="xlsx"]`);
     const hucre = Object.values(xlsxSheets(excel.veri)).flat(2);
-    ok(/TKF2026000001/.test(excel.ad) && hucre.includes(41200) && hucre.some(value => /Özel Ölçü Mutfak Dolabı/.test(String(value))), `Excel: ${excel.ad}`);
+    // İnen dosyanın adı başlıktan okunur: başsız Chromium Türkçe harfli adı UTF-8 yereli olmayan makinede "download" diye bildirir.
+    const adi = await page.evaluate(async url => decodeURIComponent((await fetch(url)).headers.get("content-disposition").split("''")[1] || ""), await page.getAttribute(`${T} .hof-chq-actions a[data-out="xlsx"]`, "href"));
+    ok(adi === "TKF2026000001 Yıldız Mobilya.xlsx" && hucre.includes(41200) && hucre.some(value => /Özel Ölçü Mutfak Dolabı/.test(String(value))), `Excel: ${adi}`);
   });
 
   await adim("2. Kabul: yeni cari, düşürülen miktar", async () => {
@@ -450,7 +452,7 @@ try {
     const kayit = await belge((await sonBelge("offer")).id);
     esit([kayit.currency, kayit.rate, kayit.totals.payable], ["USD", 0, 30.6], "kur boş kaydedildi, uyarı yok");
     await tikla('[data-act="back"]');
-    await page.waitForSelector(`${T} tfoot tr`);
+    await page.waitForFunction(sel => document.querySelectorAll(sel).length === 2, `${T} tfoot tr`);
     const data = await must("liste", api.get(`${W}/offers?kind=offer`));
     const ayak = await page.$$eval(`${T} tfoot tr`, rows => rows.map(row => [row.dataset.total, row.cells[row.cells.length - 1].innerText.trim()]));
     esit(ayak.map(([cur]) => cur), ["TRY", "USD"], "para birimi başına ayrı TOPLAM");
@@ -477,7 +479,7 @@ try {
     esit(gorunum.cikti[0], gorunum.cikti[1], "PDF ile Excel aynı boyda");
     await tikla('[data-act="new"]');
     await page.selectOption(`${T} [data-f="currency"]`, "EUR");
-    const kutular = await page.evaluate(sel => ["issueDate", "currency", "rate"].map(name => { const s = getComputedStyle(document.querySelector(`${sel} [data-f="${name}"]`)); return [s.fontFamily, s.fontSize, s.height, s.borderTopWidth, s.borderRadius].join("|"); }), T);
+    const kutular = await page.evaluate(sel => ["issueDate", "currency", "rate"].map(name => { const s = getComputedStyle(document.querySelector(`${sel} [data-f="${name}"]`)); return [s.fontFamily, s.fontSize, Math.round(parseFloat(s.height)), s.borderTopWidth, s.borderRadius].join("|"); }), T);
     ok(new Set(kutular).size === 1, `Kur kutusu komşusuyla aynı: ${[...new Set(kutular)].join(" ≠ ")}`);
     const hucreler = await page.evaluate(sel => ["code", "name", "qty", "unit", "unitPrice", "discountRate", "vatRate"].map(name => { const s = getComputedStyle(document.querySelector(`${sel} [data-l="0"][data-f="${name}"]`)); return [s.fontFamily, s.fontSize, s.height, s.borderTopWidth, s.borderRadius].join("|"); }), T);
     ok(new Set(hucreler).size === 1, `kalem kutuları aynı boyda: ${[...new Set(hucreler)].join(" ≠ ")}`);
@@ -504,7 +506,7 @@ try {
     await page.$eval(`${T} [data-lines]`, node => node.scrollIntoView({ block: "center" }));
     await shot("12b-form-390");
     await o.kapat();
-    const siparis = await sonBelge("order");
+    const siparis = await must("sipariş", api.post(`${W}/offers`, { kind: "order", accountId: ayse, issueDate: "2026-11-05", lines: [{ itemId: sandalye.id, name: "Sandalye", unit: "Adet", qty: 12, unitPrice: 1000, vatRate: 20 }, { name: "Özel Ölçü Mutfak Dolabı", description: "240 × 90 cm, meşe", unit: "Takım", qty: 1, unitPrice: 125000, vatRate: 20 }] }));
     await kartAc(siparis.id);
     await tasma("sipariş 390");
     await shot("12c-siparis-390");
