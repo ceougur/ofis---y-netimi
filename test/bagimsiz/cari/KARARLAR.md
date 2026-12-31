@@ -8,7 +8,7 @@ Koşucu: `kos.mjs` · Rastgele üretici: `uretici.py` · Elle senaryolar: `senar
 ## GÜNCEL KURALLAR DİZİNİ (bakım 48'de eklendi, 22.12.2026)
 
 Her satır: konu — geçerli metnin yeri — o metni değiştiren / tamamlayan bölüm. Dizin kural KOYMAZ; metin ile dizin ayrışırsa bölüm metni geçer. Yeni bakım yalnız bu dizini ve kendi bölümünü okur, gereken satırın
-bölümüne gider; dizini aynı commit'te günceller. §0 – §65'in metinleri aşağıda yerinde ve AYNEN durur (bakım geçmişi).
+bölümüne gider; dizini aynı commit'te günceller. §0 – §66'nın metinleri aşağıda yerinde ve AYNEN durur (bakım geçmişi).
 
 | Konu | Geçerli bölüm | Değiştiren / tamamlayan |
 |---|---|---|
@@ -30,8 +30,13 @@ bölümüne gider; dizini aynı commit'te günceller. §0 – §65'in metinleri 
 | Satışla birlikte açılan kart | §19 Y7-2 | §26 Y15-5, §30 Y19-2 |
 | Elle Mevcut Borç kartının kabul sınırı | §62 Y50-6 (sınır = bakiye − bütün kartların gösterilen Kalan'ı) | §44 Y32-2, §19 Y7-3, §43 Y31-14 |
 | Kart kendi borcunu taşır (açık borç > kart) | §20 Y8-1 – Y8-5 | elle borçlar §21; yalnız faturalar §38 Y26-6; S200 sırası §35 Y23-5 |
-| Çok kalemli karta gelen ödemenin dağılımı | §22 Y10-1, §23 Y11-2, §24 Y12-2 | taksitlere bölünmemiş kalan §61 Y49-3 |
+| Çok kalemli karta gelen ödemenin dağılımı | §22 Y10-1, §23 Y11-2, §24 Y12-2 | taksitlere bölünmemiş kalan §61 Y49-3; kısmen bölünmüş kart §66 Y54-6 (bölünmemiş kısım taşıdığı borcun kendi vadesinde tek taksit) |
+| Kısmen bölünmüş kart: Kalan, gecikmiş, karttan ve cariden tahsilat, iade; kartların Kalan toplamı; faturanın silinen son taksitleri | §66 Y54-6, Y54-7, Y54-9 | faturasız iadede §40 Y28-7 (S254 = C) ve §28 Y17-5 (S162 = B) AYNEN |
+| Borcu silinen / geri yüklenen işin kartı | §66 Y54-10 | karta para ya da iade gelmişse SUS |
+| Kartın gününde yazılmış indirim (Alacak Yaz) | §66 Y54-8 | §61 Y49-1 |
 | Şüpheli Alacağa alınan tutarın görünümü | §25 Y14-1 – Y14-8 | §26 Y15-1 – Y15-3; belge açığı değişmez §60 Y48-2 |
+| Aynı gün önce ödeme, sonra Şüpheli Alacağa Al | §66 Y54-1 – Y54-3 (S-258-11 = A) | faturaya bağlı ödemenin payı §42 Y30-1 AYNEN; taksit kartından ve çekle alınan para, iade, Alacak Yaz eski kural (§8, §25) |
+| Şüpheli kaydın silinmesi ve geri yüklenmesi | §66 Y54-5 (hiç alınmamış / silinmemiş gibi) | §45 Y33-3'ün "kâhinin sınırı" kolunun yerine; S-DKM2-3 = C ve kendi Değersiz'i olan kayıt SUS AYNEN |
 | Şüpheli alacak sınırı (toplam borç ölçüsü) | §27 Y16-1 | §28 Y17-1 |
 | Şüpheliye aktarılmış faturaya bağlı tahsilat / evrak | §31 Y20-1 – Y20-3 | §33 Y21b-5, §42 Y30-1; TAHSİLATTA faturanın açığını aşan kısım §62 Y50-1 / Y50-2 (S-255-31 = A; §61 Y49-2'nin yalnız "tutar faturanın tutarını aşmıyor, başka normal borç yok" kolu sürer), bu kol DÖNEM KİLİDİ yürürlükteyken yazılan tahsilatta KAPALI §63 Y51-1 – Y51-3 (S-255-33 = A); evrakta §31 / §32 AYNEN |
 | Kilitten önce yazılmış bağlı tahsilatın düzeltilmesi, silinip geri yüklenmesi | §63 Y51-3, Y51-4 | SUS alanları §63 Y51-5 |
@@ -8881,3 +8886,127 @@ devir eşi: 31.12.2026, şu adımdan sonra — gp09: z1; gp15: z1; gp16: z1; gp1
 - **İki yönlü kuyruğun kurulmadığı cari (taksit kartı, şüpheli, taksitli satışın iadesi):** ölçü denetim eşitliğinden: açık borç = o günkü alacaklı bakiye − açık alınan para. Alınan paranın ne kadarının geri verildiği izlenemiyorsa ya da ödemeden sonra cariyi alacaklandıran kayıt varsa ve kuyruk aynı sonucu vermiyorsa susulur.
 - **Şüpheli caride:** §61 Y49-6 AYNEN (şüpheliye alınmış pay ödenecekleri kapatmaz: alacaklı bakiyeye şüphelinin KALANI geri eklenir). Şüpheliye almadan SONRA yazılmış Alacak Yaz önce şüpheliden düşer (PLAN §3.11b/2), yani kapanmış çifttir → Y53-1 ile açık borç değildir: şüpheli 1.000, sonra Alacak Yaz 500, işaretli 800 → A 0, gider 800 (bakım 52'de A 500). Bu carinin kalem görünümü zaten S138 = C ile susar; senaryosu yok.
 - gp16 eski kâhinde de doğruydu (S95 iki okumada da aynı sayıyı verir); dişi 538 ve 534'tür.
+
+## 66. 2.5.8 — Cari kâhini bakımı 54 (aynı gün ödeme ve şüpheli; kısmen bölünmüş kartlar) (31.12.2026; girdi `docs/devir/2.5.8-GOREVLER/T3-kahin-bakim-1-girdi.md` §1 ve §3; kodu görmeyen AYRI el) — kural seti `2.5.0` = §13 + … + §65 + bu bölüm
+
+Okuma kuralı §61 … §65'teki gibi: seçilen şıkkın kendi cümlesi kuraldır; "BAŞ MİMAR YORUMU" değerlendirilir. Bu bölümün yorum tablosu ve elle tabloları KODDAN ÖNCE yazıldı (ders 40).
+
+### Kural başına yorum (Y54-1 … Y54-10)
+
+| No | Girdi | Bugünkü okuma (bakım 53) | Ne değişir | Etkilenen senaryo | Dayanak | Okuma |
+|---|---|---|---|---|---|---|
+| Y54-1 | §1, S-258-11 = A | Aynı gün sırası "al → değersiz → alacak satırı" (§25, `_supheli_olaylar`): sabah yazılan fatura seçilmemiş tahsilat da o günün şüpheli kaydından düşer (500 − 100, şüpheli 400 → 300, gecikmiş 100) | Aynı GÜN ve şüpheli kaydından ÖNCE yazılmış, faturaya da karta da bağlı olmayan tahsilat (nakit, havale, POS) o kayıttan DÜŞMEZ; borcu kapatmış sayılır. Şüpheliden sonra yazılan aynı gün ödemesi ve sonraki günler AYNEN şüpheliden | yeni k54-05; eskilerde "aynı gün önce bağsız tahsilat, sonra şüpheli" kuranlar (fark tablosunda) | "Şüpheli 400, gecikmiş 0 olsun. Şüpheliye aldıktan sonra gelen ödeme bugünkü gibi şüpheliden düşsün" | TEK |
+| Y54-2 | §1 kapsam | Taksit Tahsilatı ve çek / senet aynı gün sırasıyla şüpheliden düşer; elle Alacak, stok iadesi, iade faturası da | DEĞİŞMEZ (zaten böyle): karar yalnız fatura seçmeden alınan PARAYI söylüyor | k54-05 SE, SF | "taksit kartından ya da çekle alınan parada bugünkü sonuç sürer" | TEK |
+| Y54-3 | §1 SORULACAK | Bir kısmı daha ESKİ şüpheliyi kapatmış ödemenin artanı aynı günün yeni kaydından düşer | DEĞİŞMEZ; senaryo yazılmaz. Faturaya bağlı ödemenin payı (S168, SK-55 = C) AYNEN | — | "bu ikisinde bugünkü kuralınız AYNEN sürer" | — |
+| Y54-4 | §1 Değersiz sınırı | Sınır = kaydın kalanı (§42 Y30-2) | Kural zaten böyle; kalan büyüdüğü için sınır da büyür | k54-05 SA, SC | "üst sınırı yine açık şüpheli tutardır" | TEK |
+| Y54-5 | §1 İKİZ | `supheli_sil` HER durumda SUS (§45 Y33-3: "kuralı kararlarda yok"); geri yükleme dilde yok | Kendi Değersiz'i olmayan şüpheli kaydın silinmesi DEĞERLE: hiç alınmamış gibi (bakiye aynı, şüpheli 0). Yeni dil adımı `supheli_geri_yukle {supheli}`: aynı gün, aynı yazım sırası. Kendi Değersiz'i olan kayıt SUS AYNEN; S-DKM2-3 = C AYNEN | d70, d73 (silme adımları); yeni k54-05 SG | "şüpheli kaydı silinirse hiç alınmamış gibi olur; … geri yüklenirse yine silinmemiş gibi" | TEK |
+| Y54-6 | §3 ortak ölçü | Dilde yok; §61 Y49-3: "bölünmemiş kalan, vadesi kartın AÇILIŞ GÜNÜ olan borç kalemidir" | Dil eki `kart_ac {taksitli: "300"}`: kartın yalnız bu kadarı taksitlere bölünür. Kalanı (P) kartın bir kalemidir, vadesi kartın taşıdığı borcun kendi vadesi ("yeni borç" kartında kartın günü): kuyrukta, karttan tahsilatta, iadede öbür taksitler gibi | yeni k54-01 … k54-04 | 3a, 3b, 3e; "o borcun kendi vadesinde TEK bir taksitmiş gibi davranır" | Y49-3 ile aşağıdaki NOT |
+| Y54-7 | §3c | Taksitli faturanın kendi kartı hep tam bölünür | Dil eki `taksit_azalt {fatura, taksitli}`: son taksitler silinir / küçülür, eksik kısım P (vadesi faturanın günü). Kart Kalan'ı = açık borç | yeni k54-01 … k54-04 MA, MB | "Kartta da 5.000" | TEK |
+| Y54-8 | §3d | İndirim karttan SONRA yazılmışsa zaten 800 (§61 Y49-1). Karttan ÖNCE yazılmışsa Kalan SUS ("kâhinin sınırı S143") | Kartın günündeki karşı kalemler (yazım sırasına bakmadan) kartın içine alma anından SONRA uygulanır (§13 sınıf sırası: aynı gün önce borç ve kart, sonra alacak) → iki yazım sırasında da 800 | yeni NA, NB, NP; eskilerde SUS → değer olabilir (fark tablosu) | "kartı açtığınız gün 200 indirim de yazmıştınız … Kart da 800" | TEK |
+| Y54-9 | §3e | Kural kendiliğinden (kart kalemleri tek kuyrukta) | Yeni anahtar `<k>:cari:<ad>:kartKalanToplam` (yalnız P'li kartı olan caride): bütün borç kartlardaysa = bakiye; hangi kartın küçüldüğü SUS iken de yazılır | k54-01 … k54-04 | "açık kartlarının Kalan toplamı … borcuna eşittir" | TEK |
+| Y54-10 | §3 silinen iş | Mevcut Borç kartının borcu silinince carinin bütün kuyruğu SUS ("açık borçtan büyük", EK-2B 32) | Kartın içine aldığı TEK elle borç silinince kart kapanır: Kalan 0; öbür kartlar AYNEN. Borç geri yüklenince silinmemiş gibi. O kartın kalemine para / iade gelmişse SUS AYNEN (SORULACAK'ın komşusu); kapanan kartın öbür göstergeleri yazılmaz | yeni k54-01 … k54-04 J | "o işin kartı, yerine geçecek kendi borcu yoksa kapanır (Kalan 0); öbür kartların taksitlerine … dokunulmaz" | TEK |
+
+**NOT (Y54-6 ↔ Y49-3) — iki metin yan yana.** §61 Y49-3: "kartın taksitlere bölünmemiş kalanı, vadesi **kartın açılış günü** olan borç kalemidir". Girdi §3: "kartın taksitlere bölünmemiş kısmı, **o borcun kendi vadesinde** TEK bir taksitmiş gibi davranır".
+"Yeni borç" kartında ve taksitli faturanın kendi kartında ikisi AYNI gündür. Mevcut Borç kartında borç karttan önceyse P'nin vadesi farklıdır; fark yalnız kontrol günü ya da başka bir kalemin vadesi bu iki günün ARASINA düşerse görünür. Senaryolar ve üretici
+böyle bir hâl KURMAZ; kod yeni metni (borcun kendi vadesi) izler. Kart birden çok borcu taşıyorsa P'nin hangi borçta durduğu yazılı değildir → SUS (kâhinin sınırı), senaryo yok.
+
+**ESKİ KARARLA KESİŞEN YER — iki metin yan yana.** S254 = C (§40): iki Mevcut Borç kartı + faturasız stok iadesinde "hangi kartın küçüleceği denetlenmez … bakiye denetlenir"; S162 = B (§28): kartlar carinin BÜTÜN borcunu taşırken yazılan faturasız stok iadesinde taksit satırları, kart tutarı ve
+gecikmiş yazılmaz. S-258-14 = A, dördüncü satır: "800 TL'lik mal geri geldi … Kalan 400, gecikmiş 300". Girdi §3 "para ve iade hangi karta aitse o kartın borcundan düşer" der. Birlikte okunuş: iade bir FATURANINSA hangi karta ait olduğu bellidir → değerle (HA);
+faturasız stok iadesinde eski iki karar sürer → yalnız bakiye ve kartların Kalan TOPLAMI yazılır (GA, HB). Kartların dışında da açık borç varsa ve kartlar "yeni borç" kartıysa iki eski karar da bağlamaz → değerle (GB, HC).
+
+**Dil ekleri (bu bakım):** `kart_ac {…, taksitli: "300"}` ("0" = hiç bölünmemiş; eşit taksitler bu tutarın), `taksit_azalt {id, fatura, taksitli}`, `supheli_geri_yukle {id, supheli}`; anahtarlar `<k>:cari:<ad>:kartKalanToplam`, `<k>:kart:<no>:bolunmemis:odenen` (P'nin tahsil edilen kısmı).
+P'li kartın içine aldığı borcun takvim / Vade Takip / projeksiyon satırı ve faturanın Gösterilen / Taksitte kutuları yazılmaz (P'nin hangi satırda göründüğü girdide yok).
+
+### Elle sayılar (KODDAN ÖNCE; model koşulmadan)
+P1 / P2 / P3 = kartların bölünmemiş kısmı (vadeleri borcun günü: 10.11 / 11.11 / 12.11.2026). Kart 600 = P 300 + 3 × 100; K1 taksitleri 01.02 / 01.03 / 01.04, K2 10.02 / 10.03 / 10.04, K3 15.02 / 15.03 / 15.04 (EB'de K2 10.04 / 10.05 / 10.06). Sıra: P1, P2, 01.02, 10.02, 01.03, 10.03, 01.04, 10.04.
+Gecikmiş dört ayrı günde (vade < bugün) — k54-01 (20.01), k54-02 (20.02), k54-03 (20.03), k54-04 (20.05.2027).
+
+| Cari | Kurgu (girdideki yeri) | Kart Kalan'ları | Taksitlerin kalanı | Bakiye | 20.01 / 20.02 / 20.03 / 20.05 |
+|---|---|---|---|---|---|
+| A | 3a: ikinci karttan 500 | 600 / 100 | K1 dokunulmaz; K2 P 0, 0 / 0 / 100 | 700 | **300** / 400 / 500 / 700 |
+| EA | 3e: cariden 1.200 | 0 / 0 | hepsi 0 | 0 | 0 / 0 / 0 / 0 |
+| EB | 3e: cariden 1.000 (K1'in taksitleri K2'ninkilerden önce) | 0 / 200 | K2: 0 / 100 / 100 | 200 | 0 / 0 / 0 / 100 |
+| F | (1): cariden 700 | 200 / 300 | 0 / 100 / 100 · 100 / 100 / 100 | 500 | 0 / 100 / 300 / 500 |
+| GA | (2), Mevcut Borç kartları: ikinci karttan 250, cariden 300, stok iadesi 200 | toplam 450 (kart kart SUS, S254 = C) | SUS | 450 | SUS |
+| GB | (2), "yeni borç" kartları + kart dışında 100 borç (vade 30.06) | 200 / 250 | 0 / 100 / 100 · 50 / 100 / 100 | 550 | 0 / 50 / 250 / 450 |
+| HA | 3b: iki fatura iadesi (600 + 200 = 800) | 400 / 0 | P1 100, 100 / 100 / 100 | 400 | 100 / 200 / **300** / 400 |
+| HB | 3b: faturasız stok iadesi 800, bütün borç kartlarda | toplam **400** | SUS (S162 = B) | 400 | SUS |
+| HC | HB + kart dışında 100 borç (vade 30.06) | 200 / 200 | 0 / 100 / 100 · 0 / 100 / 100 | 500 | 0 / 0 / 200 / 400 |
+| I | (3): üçüncü kart hiç bölünmemiş; ondan karttan 100, cariden 900 | 300 / 300 / 200 | üç taksit de açık · açık · P3 200 | 800 | 200 / 400 / 600 / 800 |
+| J k1, k3 | (3b): üç iş; geri yüklenince | 600 / 600 / 600 | hepsi açık | 1.800 | 900 / 1.200 / 1.500 / 1.800 |
+| J k2 | ortadaki işin borcu silinmiş | 600 / **0** / 600 | — | 1.200 | 600 / 800 / 1.000 / 1.200 |
+| L | (4): önceden 400 avans, iki "yeni borç" kartı | 200 / 600 | 0 / 100 / 100 · hepsi açık | 800 | 300 / 400 / 600 / 800 |
+| LM | (4): avans 400, borçlar 600 + 600; K1 = kalan 200 (100'ü taksitli), K2 600; cariden 150 | 100 / 550 | 100 · P2 250, hepsi açık | 650 | 250 / 450 / 550 / 650 |
+| MA, MB | 3c: 12.000 / 12 taksit; son taksit silinir / 400'e iner; 7.000 alınır | **5.000** | 05.06 … açık | 5.000 | 0 / 0 / 0 / 0 |
+| MC | 3c'nin eşi: son taksit silinir, cariden 3.500 | 8.500 | 05.02 yarısı 500, sonrası açık | 8.500 | 0 / 500 / 1.500 / 3.500 |
+| NA, NB | 3d: kart 1.000 = 4 × 250; indirim 200 karttan sonra / önce, aynı gün; 200'lük borç silinir | **800** | 50 / 250 / 250 / 250 | 800 | 0 / 50 / 300 / 800 |
+| NP | 3d, kartın 500'ü bölünmüş | 800 | P 300, 250 / 250 | 800 | 300 / 550 / 800 / 800 |
+| Q | ikinci işin (fatura) iadesi 200 | 600 / 400 | K1 dokunulmaz; P2 100 | 1.000 | 400 / 600 / 800 / 1.000 |
+| R | bölünmemiş kısım dururken yeni kart 300 | yeni kart ALINMAZ (sınır 600 − 600 = 0); 600 | — | 600 | 300 / 400 / 500 / 600 |
+| S | cariden 700 alınır, tahsilat silinir | 600 / 600 | hepsi açık | 1.200 | 600 / 800 / 1.000 / 1.200 |
+
+**k54-05 (20.01.2027; borç 500, 01.12'den) — şüpheli / normal / gecikmiş / bakiye.** Şüpheli tutar Değersiz sınırıyla okunur (bir kuruş fazlası ret).
+| Cari | Kurgu | Şüpheli | Gecikmiş | Bakiye |
+|---|---|---|---|---|
+| SA, SP, SV | aynı gün önce 100 (nakit / POS / havale), sonra şüpheli 400 | 400 | 0 | 400 |
+| SB | önce şüpheli 400, sonra 100 | 300 | 100 | 400 |
+| SD | önceki gün 100, o gün 100, kalanı (300) şüpheli | 300 | 0 | 300 |
+| SE | taksit kartından 100, sonra şüpheli 400 (eski kural) | 300 | SUS (S156 = C) | 400 |
+| SF | çekle 100, sonra şüpheli 400 (eski kural) | 300 | 100 | 400 |
+| ST | fatura 500 + borç 500; faturaya bağlı 100, bağsız 100, şüpheli 800 | Değersiz sınırı 800 (eskiden 700); Değersiz 750 kabul | SUS (S138 = C) | 800, sonra 50 |
+| SG | SA; şüpheli silinir; geri yüklenir | 400 · 0 · 400 | 0 · 400 · 0 | 400 |
+| SJ | SB; şüpheli silinir; geri yüklenir | 300 · 0 · 300 | 100 · 400 · 100 | 400 |
+| SI | SA; ödeme silinir; geri yüklenir | 400 · 400 · 400 | 0 · 100 · 0 | 400 · 500 · 400 |
+
+SC, adım adım (borç 1.000): 150 nakit → 0 / 850 / 850 / 850 · 250 havale → 0 / 600 / 600 / 600 · şüpheli 600 → 600 / 0 / 0 / 600 · 80 nakit → 520 / 0 / 0 / 520 · Değersiz 520 → 0 / 0 / 0 / 0. **Hiçbiri reddedilmez**; Değersiz 520,01 ret.
+
+devir eşi: 31.12.2026, şu adımdan sonra — k54-01 … k54-04: k-L3; k-LM5; f-MA1; f-MB1; f-MC1; k-A4; k-EA4; k-EB4; k-F4; k-GA4; b-GB3; k-HA4; k-HB2; b-HC3; k-I6; k-J6; al-NA4; k-NB4; al-NP4; k-Q4; k-R3; k-S4. Devredilmiş ikizde her sayı yukarıdakiyle aynıdır; J'nin silme / geri yükleme adımları devirden önce yapılmışsa. Tarihsiz adımlar (MA / MB / MC `taksit_azalt`, NA / NB / NP `hareket_sil`) da devirden önce yapılır. k54-05'in tamamı devirden sonradır (borçlar devirden önce).
+
+### Mutantlar (KODDAN ÖNCE planlandı)
+- **540** (Y54-1 tersi): aynı gün önce yazılmış ödeme de şüpheliden düşer → SA gecikmiş 100 (beklenen 0). · **541** (Y54-1 taşar): aynı gün SONRA yazılan ödeme de düşmez → SB gecikmiş 0 (beklenen 100).
+- **542** (Y54-2 tersi): taksit kartından ve çekle alınan da düşmez → SF gecikmiş 0 (beklenen 100). · **543** (Y54-6): bölünmemiş kısım en son vadeliymiş gibi → A gecikmiş 20.01'de 0 (beklenen 300).
+- **544** (Y54-6, Y54-7): bölünmemiş kısım kartın Kalan'ına girmez → A 300 / 100, MA 4.000 (beklenen 5.000). · **545** (Y54-10 tersi): silinen işin kartı kapanmaz → J k2 ortadaki kart 600 (beklenen 0).
+- **546** (Y54-8 tersi): karttan önce yazılmış aynı gün indirimde Kalan yazılmaz → NB (beklenen 800). · **547** (Y54-5): geri yüklenen şüpheli kayıt en sona yazılmış sayılır → SJ gecikmiş 0 (beklenen 100).
+
+### Ders 59 — hangi yanlış kod bu testi geçerdi?
+| Kurgu | Yanlış yol ve verdiği sayı |
+|---|---|
+| A | parayı birinci kartın P'sine de dağıtan yol 300 / 400 ya da 350 / 350 verir (bakiye 700 AYIRT ETMEZ) |
+| EA | iki kart da kapanır: dağıtım sırası AYIRT ETMEZ → EB ve F eklendi. EB'de P'yi sona atan 300 / 400'den başlar |
+| HB, GA | toplam Kalan yalnız "kartlarda borçtan fazla ya da az görünüyor" hatasını tutar; hangi kart olduğunu HC, GB tutar |
+| HA | iadeyi en eski borca veren yol da K1'i küçültür: 0 / 400 (Kalan toplamı aynı, kartlar yer değiştirir) |
+| MA | P'yi saymayan 4.000; P'yi son taksit sayan 5.000 ama gecikmiş 1.000 (MC'de 1.000 / 1.000 / 1.500) |
+| NA | indirimi silinen borçta bırakan 1.000; NB aynı sayıyı ters yazım sırasından ister |
+| J | K3'ün silinen borcun yerine kayması 600 / 600 / 0 verir; toplamı 1.200 aynı, yalnız kart kart Kalan ayırır |
+| SA | 300 / 100: gecikmiş ve Değersiz sınırı ayrı ayrı tutar; bakiye 400 AYIRT ETMEZ |
+| SC | eski sıra Değersiz 520'yi reddeder |
+
+### Kod sırasında netleşen (bakım 54 — KODDAN SONRA; yukarıdaki yorum ve elle tablolar DEĞİŞTİRİLMEDİ, ayrılan hücre YOK)
+- **Değişen eski beklenti (yalnız üç senaryo):** d62 A12 / A15 / A16 — şüpheliden önce yazılmış aynı günkü bağsız 50 artık şüpheliden düşmez: Değersiz 2.950'den sonraki 50 KABUL (eskiden ret), bakiye 373,55 (eskiden 423,55); elle 6.300 − 2.876,45 − 50 − 3.000.
+  d62 A19 — SK-55'in iki okuması da (kalan 150 / 123,55) Değersiz 100'ü kabul eder: adım ve bakiye 3.273,55 artık yazılır; SK-55 = C'nin kendisi AYNEN. d70 Z2 / Z3 ve d73 E13 — şüpheli kaydın silinmesi SUS'tan değere (Y54-5). 2.4.4 … 2.4.9 kural setlerinde fark 0.
+- **SUS → değer (Y54-8):** eski senaryolardan hiçbiri kartın gününde karttan önce yazılmış alacak satırı kurmuyordu; değişen eski anahtar yok.
+- **Kart birden çok borcu taşıyorsa** (iki faturanın toplamına tek kart) ve kısmen bölünmüşse carinin kuyruğu SUS ("kâhinin sınırı", aşağıda soru 2).
+- **Rastgele `--tur k54`:** `kart_ac` kartının tahsilatını silmek dilde yok (`kart_tahsilat_sil` yalnız faturanın kendi kartı); üretici yalnız cariden alınan tahsilatı siler. Var olan altı sınıfın çıktısı bayt bayt aynı (tohum 1–3 toplam özeti eşit).
+- **Saf denetim (oz-test §17):** kısmen bölünmüş kartların hesabı model.py'den ayrı, yalnız senaryo adımlarından yazıldı (`saf_kart54`): tohum 1–40'ta 25.972 karşılaştırma, fark 0. Aynı el yazdığı için bağımsız kâhin sayılmaz; modelin kendi iç tutarlılığını tutar.
+
+### SÜRÜCÜ İÇİN (bakım 54)
+- `kart_ac {taksitli}`: kart `tutar` kadar açılır, taksitlerin toplamı `taksitli`. `taksit_azalt {fatura, taksitli}`: faturanın kartında son taksitler silinir / son kalan taksit küçültülür. `supheli_sil` / `supheli_geri_yukle {supheli}`: Sil ve Silinenler › Geri Yükle.
+- `<k>:kart:<no>:bolunmemis:odenen` programda ayrı gösterilmiyorsa Tahsil Edilen − taksitlerin Ödenen toplamıdır. `<k>:cari:<ad>:kartKalanToplam` carinin açık kartlarının (faturanın kendi kartı dahil) Kalan toplamıdır.
+- Kapanan işin kartında (J k2) yalnız `kalan` = 0 yazılır; kart listede yoksa Kalan 0 sayılır.
+
+### KULLANICIYA SORULMALI (bakım 54)
+1. **İki kart ve faturası belli olmayan iade (S254 = C ve S162 = B ile S-258-14 = A'nın kesişimi).** Müşterinin 600 TL'lik iki kartı var, her kartın yalnız 300'ü taksitli. Hangi satışa ait olduğu yazılmadan 800 TL'lik mal stoktan geri alındı; 400 borç kaldı.
+   **A (öneri):** iade vadesi ilk gelen kısımlardan düşsün — kartlar 200 / 200; gecikmiş 20 Mart'ta 200, 20 Mayıs'ta 400. **B:** son taksitlerden düşsün — kartlar 300 / 100; gecikmiş ocaktan başlayarak 400. **C:** uç durum böyle kalsın; yalnız iki kartın toplamı (400) denetlenir.
+   Bakiye üçünde de 400. Kâhin bugün C'yi uygular.
+2. **Birden çok borcu taşıyan tek kart, yarısı bölünmüş.** Müşterinin ödeme günü 10 Kasım olan 400 ve ödeme günü 20 Ocak olan 200 TL borcu var; 1 Aralık'ta ikisine 600'lük tek kart açtınız, 300'ünü (şubattan başlayan) taksitlere böldünüz. Bölünmeyen 300 hangi günde beklesin?
+   15 Ocak'ta bakıldığında **A (öneri):** en eski borcun gününde (10 Kasım): 300 gecikmiş. **B:** en yeni borçtan başlayarak (200'ü 20 Ocak'ta, 100'ü 10 Kasım'da): 100 gecikmiş. **C:** uç durum böyle kalsın (denetlenmez). 20 Ocak'tan sonra üçü aynı; bakiye her zaman 600.
+
+### BAŞ MİMAR GÖRSÜN (bakım 54)
+- Y54-6 NOT: bölünmemiş kısmın vadesi §61'de "kartın açılış günü", yeni girdide "borcun kendi vadesi". Kod yeniyi izler; ikisinin ayrıldığı hâl senaryoda ve üreticide yok.
+- Aynı gün şüpheliden önce yazılan stok iadesi, iade faturası ve Alacak Yaz şüpheliden düşmeye devam eder (karar yalnız alınan parayı söylüyor): sabah 100'lük mal iadesi, öğleden sonra 400 şüpheli → şüpheli 300, gecikmiş 100.
+- S-258-14 = A, dördüncü satırın gecikmiş 300'ü hangi tarihlerle çıktığı girdide yok; HA aynı sayıyı (Kalan 400, gecikmiş 300) iki fatura iadesi ve 20.03 günüyle kurar.
+
+### DENENMEYEN / BİLİNEN SINIRLAR (bakım 54)
+- Yılı devredilmiş ikizler dilde yok: yalnız "devir eşi" satırı ve elle eşitlik; programla karşılaştırma sürücünündür. Çok borçlu kısmen bölünmüş kart, taksit düzenlemesinden sonra iade, dönem kilidi altında kısmen bölünmüş kart, Borçta Kalsın ile kapatılmış kısmen bölünmüş kart: senaryo yok.
+- Girdinin KURAL YOK ve SORULACAK hâlleri kurulmadı ve üretilmez. Takvim / Vade Takip satırlarında bölünmemiş kısım denetlenmez (hangi satırda göründüğü girdide yok).
+- Tam mutasyon taraması yalnız öz testin elle tablolarında; programa karşı hiçbir koşu yapılmadı.
