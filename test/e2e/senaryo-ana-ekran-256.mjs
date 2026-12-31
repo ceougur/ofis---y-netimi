@@ -261,21 +261,21 @@ const yanAc = id => page.click(`[data-home-tab="${id}"]`);
 const yan = (p = page) => p.evaluate(() => document.documentElement.dataset.hofSide);
 
 // ================= §3 — BUGÜNKÜ HER DÜĞMENİN YENİ YERİ (yönetici) =================
-const MENU = ["Görevler", "Mesajlar", "Cari", "Kasa", "Stok", "Fatura", "Çek / Senet", "Taksitler", "Banka", "Raporlar", "Personel Raporu", "Kullanım Kılavuzu", "Ayarlar"];
+const MENU = ["Görevler", "Mesajlar", "Cari", "Kasa", "Stok", "Fatura", "Çek / Senet", "Taksitler", "Banka", "Teklif", "Raporlar", "Personel Raporu", "Kullanım Kılavuzu", "Ayarlar"]; // Teklif: 2.5.8, S-258-47 = C (Banka'nın hemen altında)
 const YENI = [
   ["Yeni Kayıt", "Yeni Kayıt Oluştur"], ["Yeni Cari", "Yeni Cari"], ["Yeni Satış Faturası", "Fatura", ".hof-inv-pick-group.is-sale:only-child .hof-inv-scenario"], ["Yeni Alış Faturası", "Fatura", ".hof-inv-pick-group.is-purchase:only-child .hof-inv-scenario"],
-  ["Yeni Teklif", "Fatura", ".hof-offers-modal [data-p=\"name\"]"], // 2.5.8, S-258-47 = A
+  ["Yeni Teklif", "Teklif", ".hof-offers-modal [data-p=\"name\"]"], // 2.5.8, S-258-47 = C
   ["Çek / Senet Al", "Çek / Senet Al"], ["Çek / Senet Ver", "Çek / Senet Ver"], ["Yeni Taksit Kartı", "Yeni Taksit Kartı"], ["Yeni Ürün", "Yeni Ürün"], ["Yeni Banka Hesabı", "Yeni Banka Hesabı"], ["Görev Ata", "Görev Ata"],
 ];
 const MENU_DUGME = "#hof-sidecard .hof-side-item, #hof-side-settings";
 
-adim("menu", "§3 Sol menü: marka, 12 kalem ve Ayarlar aynı sırada, rozetler, pencereler, adları değiştirme", async () => {
+adim("menu", "§3 Sol menü: marka, 13 kalem ve Ayarlar aynı sırada, rozetler, pencereler, adları değiştirme", async () => {
   await yerinde("Logo", ".sidebar .brand-mark");
   await yerinde("“DestekOfis” yazısı", ".sidebar .brand-title");
   esit(await metin(".sidebar .brand-subtitle"), "Ofis Yönetimi", "alt başlık");
   esit(await page.$eval(".sidebar .brand-mark", node => [getComputedStyle(node).cursor === "pointer", Boolean(node.closest("button, a"))]), [false, false], "marka düğme gibi durmaz, tıklanmaz");
   esit(await metinler(`${MENU_DUGME.split(", ").map(item => `${item} .hof-side-text`).join(", ")}, #hof-side-settings`).then(list => list.map(text => text.replace(/\d+$/, "").trim())), MENU, "kalemler ve sırası");
-  await yerinde("menü kalemleri", MENU_DUGME, 13);
+  await yerinde("menü kalemleri", MENU_DUGME, 14);
   const yer = await page.$$eval(MENU_DUGME, nodes => nodes.filter(node => node.getClientRects().length).map(node => {
     const kutu = node.getBoundingClientRect();
     const simge = node.querySelector("svg").getBoundingClientRect();
@@ -283,7 +283,7 @@ adim("menu", "§3 Sol menü: marka, 12 kalem ve Ayarlar aynı sırada, rozetler,
   }));
   ok(new Set(yer.map(item => `${item.x}|${item.w}`)).size === 1 && yer.every((item, i) => !i || item.ust > yer[i - 1].ust) && yer.every(item => item.simgeUstte), "tek dar sütun, simge üstte");
   esit(await page.$$eval("#hof-sidecard [data-badge]", nodes => Object.fromEntries(nodes.filter(node => node.textContent && node.getClientRects().length).map(node => [node.dataset.badge, node.textContent]))), { tasks: "1", stock: "1", invoices: "1", plans: "1" }, "rozetler (görev 1, kritik ürün 1, vadesi geçmiş fatura 1, geciken taksit kartı 1)");
-  for (const [action, ad] of [["tasks", "Görevler"], ["accounts", "Cari"], ["cash", "Kasa"], ["stock", "Stok"], ["invoices", "Fatura"], ["cheques", "Çek / Senet"], ["plans", "Taksitler"], ["bank", "Banka"], ["analytics", "Raporlar"], ["reports", "Personel Raporu"]]) await acilir(`Menü › ${ad}`, `#hof-sidecard [data-action="${action}"]`, ad);
+  for (const [action, ad] of [["tasks", "Görevler"], ["accounts", "Cari"], ["cash", "Kasa"], ["stock", "Stok"], ["invoices", "Fatura"], ["cheques", "Çek / Senet"], ["plans", "Taksitler"], ["bank", "Banka"], ["offers", "Teklif"], ["analytics", "Raporlar"], ["reports", "Personel Raporu"]]) await acilir(`Menü › ${ad}`, `#hof-sidecard [data-action="${action}"]`, ad);
   await acilir("Menü › Ayarlar", "#hof-side-settings", "Veri ve Eşitleme");
   await olur("Menü › Mesajlar → sohbet penceresi", '#hof-sidecard [data-action="messages"]', "#hof-chat.is-open");
   await olur("sohbet kapanır", '#hof-chat [data-act="close"]', () => !document.querySelector("#hof-chat.is-open"));
@@ -698,14 +698,14 @@ adim("basliklar", "§3c Değiştirilebilen başlıklar: hiçbiri kaybolmaz, değ
   for (const key of ["page.title", "categories.title", "table.subtitle", "side.title", "side.plans"]) await must("başlık sıfırla", api.put(`${W}/labels`, { key, value: "" }));
 });
 
-adim("icra", "§3, §3b İcra takibi açık ofis: Haciz Uyarıları (14. kalem), Haciz düğmesi, Filtrele, not kutusu", async () => {
+adim("icra", "§3, §3b İcra takibi açık ofis: Haciz Uyarıları (15. kalem), Haciz düğmesi, Filtrele, not kutusu", async () => {
   await must("sektör", api.post(`${W}/insight/sector`, { sectorId: "hukuk-icra", source: "manual" }));
   await page.reload();
   await page.waitForSelector(".dynamic-table tbody tr");
   await hazir(page);
-  await yerinde("menü kalemleri", MENU_DUGME, 14);
+  await yerinde("menü kalemleri", MENU_DUGME, 15);
   const kalem = await page.$$eval("#hof-sidecard .hof-side-item", nodes => nodes.filter(node => node.getClientRects().length).map(node => node.dataset.action));
-  ok(kalem.indexOf("liens") === kalem.indexOf("bank") + 1, "Haciz Uyarıları Banka'nın altında");
+  esit(kalem.slice(kalem.indexOf("bank"), kalem.indexOf("bank") + 3), ["bank", "offers", "liens"], "Banka, hemen altında Teklif, onun altında Haciz Uyarıları");
   await acilir("Menü › Haciz Uyarıları", '#hof-sidecard [data-action="liens"]', "Yaklaşan Haciz Düşümleri");
   await sec(K1);
   await yerinde("kart düğmeleri (yedi)", ".hof-case-actions button", 7);
@@ -738,7 +738,7 @@ adim("icra", "§3, §3b İcra takibi açık ofis: Haciz Uyarıları (14. kalem),
   await page.reload();
   await page.waitForSelector(".dynamic-table tbody tr");
   await hazir(page);
-  esit((await gor(MENU_DUGME)).sayi, 14, "sektör geri alınsa da haciz kaydı varken kalem durur");
+  esit((await gor(MENU_DUGME)).sayi, 15, "sektör geri alınsa da haciz kaydı varken kalem durur");
   await sekmeAc("Siparişler");
 });
 
@@ -848,7 +848,7 @@ adim("boylar", "Sekiz ekran boyu: taşma, örtülme, kesilme 0; ≥ 1100'de sayf
   await page.setViewportSize({ width: 390, height: 844 });
   await olur("390×844: menü düğmesi sol menüyü açar", ".topbar .mobile-menu", () => document.querySelector(".sidebar").getBoundingClientRect().left >= 0);
   await bek(400);
-  await yerinde("390×844: açılan menünün kalemleri", MENU_DUGME, 13);
+  await yerinde("390×844: açılan menünün kalemleri", MENU_DUGME, 14);
   await acilir("390×844: Menü › Cari", '#hof-sidecard [data-action="accounts"]', "Cari");
   await page.setViewportSize({ width: 1536, height: 864 });
   await bek(400);
@@ -909,12 +909,12 @@ adim("bosta", "Boşta 10 sn: ortak gözlemci turu 0", async () => {
 const ROLLER = {
   personel: { menu: ["tasks", "messages", "accounts", "stock", "plans", "liens", "guide"], yeni: ["Yeni Kayıt"], kart: ["WhatsApp", "Not", "Telefon", "Haciz", "Belge", "Düzenle"] },
   muhasebe: {
-    menu: ["tasks", "messages", "accounts", "cash", "stock", "invoices", "cheques", "plans", "bank", "liens", "analytics", "guide"],
+    menu: ["tasks", "messages", "accounts", "cash", "stock", "invoices", "cheques", "plans", "bank", "offers", "liens", "analytics", "guide"],
     yeni: ["Yeni Kayıt", "Yeni Cari", "Yeni Satış Faturası", "Yeni Alış Faturası", "Yeni Teklif", "Çek / Senet Al", "Çek / Senet Ver", "Yeni Taksit Kartı", "Yeni Ürün", "Yeni Banka Hesabı"],
     kart: ["WhatsApp", "Not", "Telefon", "Haciz", "Belge", "Düzenle"],
   },
 };
-const AD = { accounts: "Cari", cash: "Kasa", stock: "Stok", invoices: "Fatura", cheques: "Çek / Senet", plans: "Taksitler", bank: "Banka", analytics: "Raporlar", tasks: "Görevler" };
+const AD = { accounts: "Cari", cash: "Kasa", stock: "Stok", invoices: "Fatura", cheques: "Çek / Senet", plans: "Taksitler", bank: "Banka", offers: "Teklif", analytics: "Raporlar", tasks: "Görevler" };
 adim("yetki", "Yetki: personel ve muhasebe yalnız yetkisi olanı görür, boş koyu alan yok (S-256-F2c = A)", async () => {
   if (YALNIZ.size && !YALNIZ.has("icra")) await must("haciz", api.post(kayit(K1, "liens"), { title: "Araç haczi", placedAt: "2025-12-30" }));
   for (const [rol, beklenen] of Object.entries(ROLLER)) {
@@ -1151,7 +1151,7 @@ adim("ilk", "Excel yüklenmemiş ofis: Başlarken, lisans şeridi, ekrandan ilk 
   await kapat(p);
   esit([await yan(p), await metin(".hof-home-empty-head", p)], ["start", "Çalışma Tablosu Henüz Sayfa Yok"], "Başlarken önde; tablonun yerinde boş başlık");
   await yerinde("Başlarken: beş adım", "[data-home-panel=start] [data-gs]", 5, p);
-  await yerinde("menü kalemleri", MENU_DUGME, 13, p);
+  await yerinde("menü kalemleri", MENU_DUGME, 14, p);
   await yerinde("lisans şeridi (altta)", ".hof-license-bar", 1, p);
   ok(await p.evaluate(() => document.querySelector(".cases-panel").getBoundingClientRect().bottom <= document.querySelector(".hof-license-bar").getBoundingClientRect().top + 1), "lisans şeridi tablonun altını örtmez");
   await boylar("Excel'siz", p, { enAz: 25 });

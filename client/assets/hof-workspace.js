@@ -1013,6 +1013,7 @@
     cheques: '<rect x="3" y="6.5" width="18" height="11.5" rx="2"/><path d="M6.2 10.3h6.6M6.2 14.3h3.6"/><path d="m13 14.9 1.5-2.5 1.5 1.7 1.9-1.9"/>',
     plans: '<rect x="3.8" y="5.2" width="16.4" height="15" rx="2.4"/><path d="M3.8 10h16.4M8.2 3.4v3.4M15.8 3.4v3.4"/><path d="M8 13.7h.01M12 13.7h.01M16 13.7h.01M8 16.9h.01M12 16.9h.01"/>',
     bank: '<path d="M4 9.3 12 4.5l8 4.8v1.3H4Z"/><path d="M6.3 10.6V17M10.1 10.6V17M13.9 10.6V17M17.7 10.6V17M4 19.6h16"/>',
+    offers: '<path d="M12.4 3.8h7.8v7.8l-8.6 8.6-7.8-7.8Z"/><path d="M16 8h.01"/>',
     liens: '<path d="M12 4.3 21 19.5H3Z"/><path d="M12 10v4.3M12 16.9v.01"/>',
     analytics: '<path d="M4 4.5v15h16"/><path d="M8.4 16v-4.5M12.4 16V8M16.4 16V9.7"/>',
     reports: '<rect x="3.2" y="5.5" width="17.6" height="13.5" rx="2.3"/><circle cx="8.8" cy="10.8" r="1.9"/><path d="M5.9 15.7c.4-1.6 1.5-2.3 2.9-2.3s2.5.7 2.9 2.3M14.4 10h3.5M14.4 13.6h3.5"/>',
@@ -1041,6 +1042,8 @@
     // Banka (v2.1.0, kullanıcı kararı: Taksitler'in hemen altında): hesaplar, açılış, Kurulum Sihirbazı, Ayarlar (hof-bank.js); rozet =
     // Hesabı Belirsiz Yeni Hareketler (eski sürümün yazdığı, hesabı belli olmayan banka hareketi).
     { action: "bank", icon: "▣", key: "side.bank", label: () => "Banka", requires: "bank.view", badge: "warn" },
+    // Teklif (2.5.8, kullanıcı kararı: Banka'nın hemen altında): teklif ve siparişler (hof-teklif.js); Fatura penceresinin üstünden de açılır.
+    { action: "offers", icon: "▥", key: "side.offers", label: () => "Teklif", requires: "offers.view", keywords: ["Teklifler", "Fiyat Teklifi", "Proforma"] },
     { action: "liens", icon: "!", key: "side.liens", label: () => "Haciz Uyarıları", badge: "warn", module: "haciz" },
     // Raporlar (v2.0.9): ANLIK DURUM'daki "Rapor Al" ile aynı pencere (Cari ekstre, Vade takip, Nakit akış, Çek/Senet,
     // modül raporları, Tablo raporları). Rapor yetkisi ya da kişiye verilen ANLIK DURUM yetkisiyle görünür.
@@ -1069,7 +1072,7 @@
       group: "Sayfa",
       label: sideLabel(item),
       path: item.action === "guide" ? "PDF" : "",
-      keywords: [item.label(), item.action === "analytics" ? "Rapor Merkezi" : "", item.action === "liens" ? "Haciz Düşümü" : ""],
+      keywords: [item.label(), ...(item.keywords || []), item.action === "analytics" ? "Rapor Merkezi" : "", item.action === "liens" ? "Haciz Düşümü" : ""],
       run: () => document.querySelector(`#hof-sidecard [data-action="${item.action}"]`)?.click(),
     })),
     ...(HOF.can("tasks.create") ? [{ group: "İşlem", create: { order: 100, icon: "tasks" }, label: "Görev Ata", path: "Görevler", keywords: ["Yeni Görev"], run: () => actions.task() }] : []),
@@ -1241,6 +1244,7 @@
       else if (action === "stock") HOF.stock?.open();
       else if (action === "cheques") HOF.cheques?.open();
       else if (action === "bank") HOF.bank?.open();
+      else if (action === "offers") HOF.offers?.open({ kind: "offer" });
       else if (action === "invoices") HOF.invoices?.open({ account: {} });
       else if (action === "editSide") openSideEditor();
       else if (action === "guide") window.open("/kilavuz/DestekOfis-Kullanim-Kilavuzu.pdf", "_blank", "noopener");
