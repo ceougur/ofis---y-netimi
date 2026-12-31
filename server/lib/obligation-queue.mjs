@@ -1282,6 +1282,14 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
   }
   const deferred = link => link.order === 3 && firstReturn.has(link.targetKey) && bornAt(link.from.line) > firstReturn.get(link.targetKey);
   const capped = new Set();
+  // S-258-62 = A: Mevcut Borç kartı açıldıktan sonra yazılmış, asıl faturası hiçbir kartta olmayan iade. Para, ödendiği gün sayıldığı borçta kalır; iadenin karşılıksız bıraktığı kısım iade günü serbest
+  // kalır ve o gün açık olan, vadesi önce gelen borca geçer (returnLate). Karttaki faturanın iadesi yukarıdaki kesim kayıtlarıyla.
+  const inCards = key => Boolean(forced) && [...forced.values()].some(plan => plan.entries.some(entry => entry.key === key) || plan.whole?.has(key));
+  const isLateReturn = (link, target) => {
+    const note = byId.get(link.from.line?.sourceId || "");
+    if (note?.kind !== "sale_return" || note.coverCuts || note.ownCuts || note.heldCuts || note.keptCovers || target.kind !== "invoice" || byId.get(target.invoiceId)?.planId || inCards(target.key)) return false;
+    return [...cards.values()].some(card => card.kind === "cover" && String(card.at || "") < String(link.from.recorded || ""));
+  };
   // 2.5.2 UD #4586 (yukarıdaki sıra 4 dalı): kuralına giren iadenin faturanın KENDİ kartına uzantısı — açık taksitler S2 sırasıyla (vade ↑, en eski taksit); her taksit AYRI kilit
   // duyarlı bağ (1c'deki kart tahsilatının taksit bağı gibi): ilk geçişte kartın BÜTÜN taksitleri ölçüme yazılır, sınırlı geçişte bağ taksitin kilit anındaki açığını aşmaz (linkCap —
   // kilit anında bağsız tahsilatın kapattığı taksit yerinde kalır; S-T4-1 = A, S-KLDK-2 = A); sınırla kesilen pay bağsız dağılır (lockFreed). Artan bağsız (K1: en eski açık borç).
@@ -1336,6 +1344,10 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
       }
       if (!target || target === link.from) continue;
       const lock = link.lockable && returnWrittenLocked(link, target) ? (order === 3 ? bagLock : bondLock)(link.from.date) : "";
+      if (order === 4 && !(lock && target.date <= lock) && isLateReturn(link, target)) {
+        link.from.returnTo = target;
+        continue;
+      }
       // §19.2 (sıra 4) / §22 (sıra 3): kartça tutulan kısım. Sıra 3 bağı tutulan yüzünden kesildiyse aynı faturada sıra 4 de onu korur (iade kartın kısmını kapatmasın — kart para dışı kırpılırdı).
       const held = order === 4 ? Math.max(holds.get(target.key) || 0, capped.has(target.key) ? linkHolds.get(target.key) || 0 : 0) : order === 3 ? linkHolds.get(target.key) || 0 : 0;
       const avail = Math.max(0, Math.min(target.left - held, link.from.left));
@@ -1837,7 +1849,44 @@ function queueOnce(input, mode, lockCaps, { pieces = null, pseudo = null, forced
   // bittikten sonra kapatır. İşaretsiz ödemenin sırası değişmez: en eski kalem, alınan para dahil.
   // Ölçüm satırı (line.measure; yazılmaz — lib/expense-payment.mjs) netleşmeyi geri almaz: birbirini kapatmış iki eski kayıt "açık borç" değildir, açık borcu olmayan caride ölçü 0'dır.
   const moneyLast = item => Boolean(item.line?.debtFirst) && item.kind === "payment";
+  const settleReturn = (item, debt) => {
+    const day = item.born > debt.born ? item.born : debt.born;
+    close(debt, item, Math.min(item.left, debt.left), "linked", day);
+    const freed = [];
+    for (const paid of [...debt.freeClosures].reverse()) {
+      if (!(item.left > 0)) break;
+      if (paid.payer?.kind !== "payment") continue;
+      const take = Math.min(item.left, paid.amount);
+      let back = take;
+      for (const row of paid.payer.closures) if (row.reverse && row.payer === debt && back > 0) {
+        const part = Math.min(row.amount, back);
+        row.amount -= part;
+        back -= part;
+      }
+      paid.amount -= take;
+      debt.left += take;
+      close(debt, item, take, "linked", day);
+      freed.push([paid.payer, take]);
+    }
+    debt.closures = debt.closures.filter(row => row.amount > 0);
+    debt.freeClosures = debt.freeClosures.filter(row => row.amount > 0);
+    for (const [money, amount] of freed) {
+      money.closures = money.closures.filter(row => row.amount > 0);
+      money.left += amount;
+      const list = listFor(money, true);
+      if (list.includes(money)) list.splice(list.indexOf(money), 1);
+      const born = money.born;
+      money.born = day;
+      arrive(money);
+      money.born = born;
+    }
+    if (item.left > 0) debt.linkOverflow = (debt.linkOverflow || 0) + item.left;
+  };
   const arrive = item => {
+    if (item.returnTo) {
+      settleReturn(item, item.returnTo);
+      if (!(item.left > 0)) return;
+    }
     const lists = againstOf(item);
     const all = lists.length === 1 ? lists[0] : [...lists[0], ...lists[1].filter(other => freeMoney(other))];
     // 2.5.8 (S-258-10 = A): Mevcut Borç kartından alınan, taksitleri aşan para o kartta kalır: önce kartın bölünmemiş kısmının durduğu borcu kapatır, artanı sıradakine gider.
