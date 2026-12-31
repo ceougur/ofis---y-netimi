@@ -517,12 +517,16 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
     return { ...input, bankAccountId: "" };
   }
   // Aynı seri numaralı (aynı yön, tür ve banka) kayıt varsa yanlışlıkla ikinci kez girilmesin.
+  // 2.5.8 S-258-15 (ET-K2): verilen çekte banka adı hesaptan gelir ve hesabın adı sonradan değişebilir; aynı HESABIN aynı no'lu çeki de aynı çektir. Senet no'su hesaba bağlı değildir.
+  const twinOf = (input, exceptId = "") =>
+    store.get(
+      `SELECT id FROM cheques WHERE deleted_at IS NULL AND serial_no = ? AND direction = ? AND instrument = ?
+        AND (bank = ? COLLATE NOCASE OR (instrument = 'cheque' AND bank_account_id <> '' AND bank_account_id = ?)) AND id <> ?`,
+      input.serialNo, input.direction, input.instrument, input.bank, input.bankAccountId || "", exceptId,
+    );
   function assertUnique(input, exceptId = "") {
     if (!input.serialNo) return;
-    const twin = store.get(
-      "SELECT id FROM cheques WHERE deleted_at IS NULL AND serial_no = ? AND direction = ? AND instrument = ? AND bank = ? COLLATE NOCASE AND id <> ?",
-      input.serialNo, input.direction, input.instrument, input.bank, exceptId,
-    );
+    const twin = twinOf(input, exceptId);
     if (twin) throw new HttpError(409, `${INSTRUMENTS[input.instrument]} No ${input.serialNo}${input.bank ? ` (${input.bank})` : ""} zaten kayıtlı.`, { code: "cheque-duplicate", id: twin.id });
   }
   // invoiceId: faturayla birlikte kaydedilen evrak (faturanın parçası; cheques.invoice_id + olay bağı). eventInvoiceId (2.4.4 UX18): yalnız olayın
@@ -1127,7 +1131,7 @@ export function registerChequeRoutes(router, { store, bank, auth, audit, events,
     period?.restoreDate(raw.issueDate, "Bu çek/senet");
     bank.post({ user, module: "cheque", op: "restore", prev: { chequeId: raw.id }, write: () => {
       if (raw.accountId && !accounts()?.exists?.(raw.accountId)) throw new HttpError(409, "Evrakın carisi silinmiş. Önce cariyi geri yükleyin.");
-      if (raw.serialNo && store.get("SELECT 1 AS found FROM cheques WHERE deleted_at IS NULL AND serial_no = ? AND direction = ? AND instrument = ? AND bank = ? COLLATE NOCASE", raw.serialNo, raw.direction, raw.instrument, raw.bank)) {
+      if (raw.serialNo && twinOf(raw)) {
         throw new HttpError(409, `${INSTRUMENTS[raw.instrument]} No ${raw.serialNo} bu arada yeniden girilmiş; ikisi aynı anda duramaz.`);
       }
       const first = store.get("SELECT id, kind, effects_json AS effectsJson, invoice_id AS invoiceId FROM cheque_events WHERE cheque_id = ? ORDER BY created_at, rowid LIMIT 1", raw.id);

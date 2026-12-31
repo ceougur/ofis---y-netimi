@@ -49,6 +49,7 @@
   }
 
   // ---------- Sayfaya geçiş ----------
+  const placeOf = ({ tab = "", title = "", from = "" }) => ({ tab, title, from }); // HOF.revealRecord'un seçenekleri
   async function select(key, { reveal = null } = {}) {
     const target = state?.sessions.find(item => item.key === key);
     if (reveal?.caseKey && !target) {
@@ -58,7 +59,7 @@
       load().catch(() => {});
       return;
     }
-    if (reveal?.caseKey && target.current) return HOF.revealRecord?.(reveal.caseKey, { tab: reveal.tab || "" });
+    if (reveal?.caseKey && target.current) return HOF.revealRecord?.(reveal.caseKey, placeOf(reveal));
     if (!target || target.current) return;
     const pill = document.querySelector(`#hof-pages [data-pick="${CSS.escape(key)}"]`);
     pill?.classList.add("is-busy");
@@ -68,7 +69,7 @@
       if (result.state) HOF.applyClientState(result.state);
       if (reveal?.caseKey) {
         try {
-          sessionStorage.setItem(REVEAL, JSON.stringify({ key, caseKey: reveal.caseKey, tab: reveal.tab || "", at: Date.now() }));
+          sessionStorage.setItem(REVEAL, JSON.stringify({ key, caseKey: reveal.caseKey, ...placeOf(reveal), at: Date.now() }));
         } catch {
           // depolama kapalıysa yalnız sayfaya geçilir
         }
@@ -624,7 +625,7 @@
       if (done) return;
       done = true;
       stop();
-      setTimeout(() => HOF.revealRecord?.(wish.caseKey, { tab: wish.tab || "" }), 150);
+      setTimeout(() => HOF.revealRecord?.(wish.caseKey, placeOf(wish)), 150);
     };
     const has = data => (data?.rows || []).some(row => row.__hofKey === wish.caseKey);
     const stop = HOF.on("rows", data => has(data) && go());
@@ -633,7 +634,7 @@
       if (done) return;
       stop();
       done = true;
-      HOF.revealRecord?.(wish.caseKey, { tab: wish.tab || "" });
+      HOF.revealRecord?.(wish.caseKey, placeOf(wish));
     }, 20_000);
   }
 

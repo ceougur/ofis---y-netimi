@@ -2450,7 +2450,7 @@
     if (act === "reveal") {
       event.preventDefault();
       modal.close();
-      return HOF.revealRecord?.(account.caseKey);
+      return HOF.revealRecord?.(account.caseKey, { title: account.caseTitle || "" });
     }
     if (act === "edit") return editAccount(account);
     if (act === "doubtfulTake" || button.dataset.dbtAct || button.dataset.dbtProvDel || button.dataset.dbtWoDel) return onDoubtfulClick(button, account);
