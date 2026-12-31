@@ -26,6 +26,7 @@ class Oge {
     };
   }
   get id() { return this.nitelik.id || ""; }
+  set id(deger) { this.nitelik.id = deger; }
   get className() { return this.nitelik.class || ""; }
   set className(deger) { this.nitelik.class = deger; }
   get disabled() { return "disabled" in this.nitelik; }
@@ -35,6 +36,8 @@ class Oge {
     return this.deger ?? this.nitelik.value ?? "";
   }
   set value(deger) { this.deger = String(deger); }
+  /** Formun adlı alanları (form.elements.<ad>). */
+  get elements() { return Object.fromEntries([...this.altlar()].filter(o => o.nitelik.name).map(o => [o.nitelik.name, o])); }
   get textContent() { return this.cocuk.map(c => (typeof c === "string" ? c : c.textContent)).join(""); }
   set textContent(deger) { this.bosalt(); if (deger !== "") this.cocuk.push(String(deger)); }
   set innerHTML(html) { this.bosalt(); ayristir(this, html); }
@@ -152,7 +155,7 @@ export async function telefonAc(base, { username = "admin", password }) {
     disconnect() { gozcu.hedef = null; }
   }
   const konum = { pathname: "/mobil/", search: "", hash: "", href: `${base}/mobil/`, origin: base };
-  const pencere = { crypto, addEventListener() {}, isSecureContext: false, location: konum, matchMedia: () => ({ matches: false }) };
+  const pencere = { crypto, scrollY: 0, scrollTo: (_, y) => { pencere.scrollY = y; }, addEventListener() {}, isSecureContext: false, location: konum, matchMedia: () => ({ matches: false }) };
   for (const [ad, deger] of Object.entries({ document: belge, window: pencere, location: konum, history: { replaceState() {} }, navigator: { userAgent: "", maxTouchPoints: 0 }, screen: { width: 390, height: 844 }, getComputedStyle: () => ({ fontSize: "16px" }), IntersectionObserver })) {
     Object.defineProperty(globalThis, ad, { value: deger, configurable: true, writable: true });
   }
@@ -163,7 +166,7 @@ export async function telefonAc(base, { username = "admin", password }) {
   const $ = id => belge.getElementById(id);
   await bekle("giriş ekranı", () => !$("login").classList.contains("hidden"));
   const tel = {
-    belge, istekler, ag, $, cerez,
+    belge, istekler, ag, $, pencere, cerez,
     satirlar: () => belge.querySelectorAll(".list-item").map(o => ({ id: o.dataset.detail.split(":")[1], ad: o.querySelector("strong").textContent, tutar: o.querySelector(".list-amount").cocuk[0] })),
     adlar: () => tel.satirlar().map(o => o.ad),
     sayi: () => belge.querySelector("[data-count]")?.textContent ?? null,
@@ -204,6 +207,20 @@ export async function telefonAc(base, { username = "admin", password }) {
       kutu.olay("input");
     },
     async ara(metin) { tel.yaz(metin); await bekle(`"${metin}" araması bitti`, () => tel.sayi() !== "Aranıyor…"); },
+    /** Listedeki satıra dokunur, kartı (ya da kartın hatasını) bekler. */
+    async kart(id) {
+      tel.dokun(belge.querySelectorAll(".list-item").find(o => o.dataset.detail.endsWith(`:${id}`)));
+      await bekle("kart", () => belge.querySelector("[data-detail-balance], #content .error-box"));
+    },
+    kartTutari: () => belge.querySelector("[data-detail-balance]")?.textContent.trim(),
+    async don() { tel.dokun('[data-action="back"]'); await bekle("liste", () => belge.querySelector("#list-search")); },
+    /** Karttaki düğmeyle formu açar, alanları doldurur, Kaydet'e basar (yanıtı beklemez). */
+    async kaydet(dugme, alanlar) {
+      tel.dokun(await bekle(`${dugme} düğmesi`, () => belge.querySelectorAll("[data-yazma]").find(o => o.textContent === dugme)));
+      const form = await bekle("form (hesap seçicileri geldi, Kaydet bağlandı)", () => { const f = belge.querySelector(".yz-sheet"); return f?.dinleyen.submit && f; });
+      for (const [ad, deger] of Object.entries(alanlar)) form.elements[ad].value = deger;
+      form.olay("submit");
+    },
     async sirket(id) { $("company").value = id; $("company").olay("change"); await bekle("Genel Bakış", () => belge.querySelector(".summary-grid")); },
   };
   tel.gir = async () => {

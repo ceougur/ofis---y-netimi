@@ -8,6 +8,7 @@
 //   L5 geciken devam yanıtı: beklerken arama yazılır / Stok'a geçilir / şirket değişir → eski satırlar yeni ekrana yazılmaz.
 //   L6 bağlantı kopar: satırlar kalır, ileti çıkar, düğme durur; bağlantı gelince düğmeyle sürer; kopan aramada Yeniden Dene.
 //   L7 görünüm: düğme ve sayı tek satırda, düğme mobil düğmelerle aynı yazı ve yükseklikte, alt menünün altında kalmaz, yatay taşma yok.
+//   L8 (18/3) 120. cari → kart → tahsilat → ← Listeye Dön: aynı satırlar, aynı yer, yeni bakiye = API; aramayla açılan karttan dönünce arama durur; ↻ baştan açar.
 // Çıkış: "N geçti, M kaldı" (kaldıysa 1). Ekran görüntüleri EKRAN_DIR (varsayılan test/e2e/artifacts/senaryo-mobil-liste-258).
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -259,6 +260,45 @@ await step("L7 görünüm", async () => {
   await page.waitForSelector('[data-action="back"]');
   const geri = await page.$eval('[data-action="back"]', el => { const s = getComputedStyle(el); return { yazi: s.fontFamily, punto: s.fontSize, kalin: s.fontWeight, cerceve: s.borderTopWidth, kose: s.borderTopLeftRadius }; });
   ok(Object.keys(geri).every(ad => geri[ad] === olcu.dugme[ad]), `Listeye Dön ile aynı görünüm (${geri.punto}, ${geri.kalin}, köşe ${geri.kose})`);
+});
+
+await step("L8 karttan Listeye Dön: kaldığı yer, arama ve yeni bakiye", async () => {
+  await tapNav("accounts");
+  await bekleSatir("=", 50);
+  while ((await ekran()).length < 120) await devam();
+  const hedef = (await cariler())[119];
+  const satir = `#content [data-detail="accounts:${hedef.id}"]`;
+  const yer = () => page.$eval(satir, el => Math.round(el.getBoundingClientRect().top));
+  await page.$eval(satir, el => el.scrollIntoView({ block: "center" }));
+  await page.waitForTimeout(400);
+  const once = { satir: (await ekran()).length, yer: await yer() };
+  istekler.length = 0;
+  await page.tap(satir);
+  await page.waitForSelector('[data-yazma="Tahsilat Gir"]');
+  await page.tap('[data-yazma="Tahsilat Gir"]');
+  await page.waitForSelector(".yz-sheet");
+  await page.waitForTimeout(500);
+  await page.fill('.yz-sheet [name="amount"]', "45,50");
+  await page.tap('.yz-sheet [data-yz="submit"]');
+  await page.waitForFunction(() => /kaydedildi/.test(document.querySelector("#toasts").textContent), null, { timeout: 15000 });
+  const beklenen = new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY" }).format((await cariler())[119].balance);
+  await page.waitForFunction(tutar => document.querySelector("[data-detail-balance]")?.textContent === tutar, beklenen, { timeout: 15000 });
+  await page.tap('[data-action="back"]');
+  await page.waitForSelector(satir);
+  ok((await ekran()).length >= once.satir && Math.abs((await yer()) - once.yer) <= 2, `aynı yer (${once.yer} → ${await yer()} px), ${(await ekran()).length} satır`);
+  ok((await page.textContent(`${satir} .list-amount`)).startsWith(beklenen), `yeni bakiye ${beklenen}: “${await page.textContent(`${satir} .list-amount`)}”`);
+  ok(istekler.every(yol => yol.includes("offset=")), `liste baştan istenmedi (${istekler.join(" ") || "istek yok"})`);
+  await shot("06-listeye-don");
+  await ara("örnek cari 1");
+  const bulunan = (await ekran()).length;
+  await page.tap("#content .list-item");
+  await page.waitForSelector('[data-action="back"]');
+  await page.tap('[data-action="back"]');
+  await page.waitForSelector("#list-search");
+  ok((await page.inputValue("#list-search")) === "örnek cari 1" && (await ekran()).length >= bulunan, "arama ve sonuçları yerinde");
+  await tapNav("accounts");
+  await bekleSatir("=", 50);
+  ok((await page.inputValue("#list-search")) === "", "alt menü baştan açar");
 });
 
 ok(pageErrors.length === 0, `sayfa hatası yok (${pageErrors.join(" | ") || "—"})`);
