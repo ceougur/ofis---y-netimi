@@ -28,11 +28,15 @@ export const SELF_TEST_COOLDOWN_MS = 15_000;
 // belirteci) SÜRESİZ sayılır. Meta 190 (OAuthException) dönerse bağlantı "Süresi Doldu" olur — yalnız daha önce Meta'nın kabul ettiği (sınanmış / Yol 2) belirteçte
 // ya da Meta açıkça "süresi doldu" (alt kod 463) dediğinde; yeni yazılmış, hiç çalışmamış belirtecin 190'ı yanlış yazımdır ("Sınama Başarısız" kalır).
 // Bitişe 7 gün kala ve sonra her gün EN ÇOK BİR KEZ (kullanıcı başına) uyarı; süre dolunca yeni gönderim başlatılamaz, Yeniden Bağla her zaman açık.
-// Belirteci YENİLEME (W-1(b), kapıcıda) Meta izninden sonra; burada yok.
+// 2.5.8 YENİLEME (eski adı W-1(b); renewIfDue): "WhatsApp'ı Bağla" ile bağlı ofiste bitişe RENEW_DAYS kala program belirteci kapıcı üzerinden kendisi yeniler, tutmazsa eskisi
+// aynen kalır ve ertesi gün yeniden denenir; uyarı, Süresi Doldu ve Yeniden Bağla değişmez. Dolmuş belirteç yenilenemez (Meta kuralı).
 export const EMBEDDED_TOKEN_DAYS = 60;
 export const TOKEN_WARN_DAYS = 7;
+export const RENEW_DAYS = 30;
 export const TOKEN_EXPIRED_CODE = 190;
 export const TOKEN_EXPIRED_SUBCODE = 463;
+// Meta kişi / geçmiş eşitlemesini yalnız numaranın İLK bağlanışından sonraki 24 saatte kabul eder; sonra bu kodla reddeder (2.5.6-IS-LISTESI.md "EK BULGU").
+const SYNC_WINDOW_CODE = 135000;
 // 2.5.0 W TUR 2 — KULLANICI KARARI 05.11.2026 21:08 (S-W4 = A, "Kod 0 da 190 gibi işlensin"): Meta'nın belirteci REDDETTİĞİ kodlar — 190 (OAuthException: süresi dolmuş / iptal
 // edilmiş belirteç) ve 0 (AuthException: belirteç süresi dolmuş / geçersiz). Listedeki her kod HER YERDE 190 gibi işlenir (tek liste; kopya mantık yok): bağlantı "Süresi Doldu" olur
 // (noteMetaError), o anda iletisi gitmeyen kişi bekleyenlere döner ve toplu iş duraklar (queue.mjs applyFailure), Meta'da kaldırmanın nedeni "süresi dolmuş" yazılır. Kod 102 (API oturumu)
@@ -95,20 +99,73 @@ const last4 = e164 => String(e164 || "").replace(/\D/g, "").slice(-4);
 export const HOOK_PATH = /^[A-Za-z0-9_-]{43}$/;
 // Kanca kaydı düştüyse / yarım kaldıysa bakım turunun yeniden denemesi (Meta'ya saatte en çok bir abonelik isteği).
 export const HOOK_RETRY_MS = 3_600_000;
+/** Ayar satırının ayrıştırılmışından bağlantı kaydı (eksik alanlar tamamlanır) ya da null. Yeni alan buraya eklenmezse ilk yazımda düşer. */
+function normalizeRecord(raw) {
+  if (!raw || !raw.phoneNumberId || !raw.wabaId) return null;
+  // 2.5.0 W-1(a): süre alanları 2.5.0'dan önce kaydedilmiş bağlantıda yok — Yol 2 için bağlanma anı + 60 gün, Yol 1 süresiz (göç yazmaz; okurken hesaplanır).
+  const known = Object.hasOwn(raw, "tokenExpiresAt");
+  const legacyEmbedded = !known && raw.mode === "embedded";
+  const connectedMs = Date.parse(raw.embedded?.at || raw.savedAt || "");
+  return {
+    mode: raw.mode === "embedded" ? "embedded" : "manual",
+    phoneNumberId: String(raw.phoneNumberId),
+    wabaId: String(raw.wabaId),
+    appId: raw.appId ? String(raw.appId) : "",
+    tokenSealed: typeof raw.tokenSealed === "string" ? raw.tokenSealed : "",
+    savedAt: raw.savedAt || null,
+    savedBy: raw.savedBy || "",
+    savedByName: raw.savedByName || "",
+    lastTest: raw.lastTest && typeof raw.lastTest === "object" ? raw.lastTest : null,
+    lastSelfTest: raw.lastSelfTest && typeof raw.lastSelfTest === "object" ? raw.lastSelfTest : null,
+    // 2.4.8 W7: "WhatsApp'ı Bağla" bilgisi (olay türü, birlikte kullanım, Meta adımlarının sonucu) ve kayıt PIN'i (mühürlü; ekrana çıkmaz).
+    embedded: raw.embedded && typeof raw.embedded === "object" ? raw.embedded : null,
+    pinSealed: typeof raw.pinSealed === "string" ? raw.pinSealed : "",
+    // 2.5.0 W-1(a): belirtecin bitişi (ISO; null = süresiz / bilinmiyor), kaynağı ("meta" | "default" | ""), Meta'nın bu belirteci son kabul ettiği an ve Meta'nın
+    // 190 ile reddettiği an ({ at, code, subcode } | null). Belirteç değişince dördü sıfırlanır.
+    tokenExpiresAt: known ? isoOrNull(raw.tokenExpiresAt) : legacyEmbedded && Number.isFinite(connectedMs) ? new Date(connectedMs + EMBEDDED_TOKEN_DAYS * DAY_MS).toISOString() : null,
+    tokenExpirySource: known ? String(raw.tokenExpirySource || "") : legacyEmbedded && Number.isFinite(connectedMs) ? "default" : "",
+    tokenVerifiedAt: isoOrNull(raw.tokenVerifiedAt),
+    tokenExpired: raw.tokenExpired && typeof raw.tokenExpired === "object" ? raw.tokenExpired : null,
+    // 2.5.8: son yenileme denemesi { triedAt, renewedAt, error (ekrandaki kısa neden; "" = tuttu) } | null. Yeni bağlantı kaydında sıfırlanır.
+    tokenRenewal: raw.tokenRenewal && typeof raw.tokenRenewal === "object" ? raw.tokenRenewal : null,
+  };
+}
 /** Ayar satırından (whatsapp.meta, JSON) ortak katmanın özeti — açık olmayan şirketin dosyası salt okunur okunurken de (lib/whatsapp/hub.mjs). */
 export function summaryOf(value) {
   const raw = parse(value);
   if (!raw || !raw.phoneNumberId || !raw.wabaId) return { configured: false };
   return { configured: typeof raw.tokenSealed === "string" && raw.tokenSealed !== "", mode: raw.mode === "embedded" ? "embedded" : "manual", wabaId: String(raw.wabaId), phoneNumberId: String(raw.phoneNumberId) };
 }
+/**
+ * 2.5.8: bu kayıtta belirteç şimdi yenilenmeli mi (record: read() ya da ayar satırının ayrıştırılmışı — bitişi tokenExpiresAt'te). Dönüş "" (evet) ya da neden. force
+ * (Bağlantıyı Sına): 30 gün ve günlük deneme aralığı beklenmez; belirteç 24 saatlik olmadan (Meta kuralı) yine denenmez.
+ * Aralıklar iki yönlü ölçülür: bilgisayarın saati geri alınınca deneme sıklaşmaz.
+ */
+function renewSkip(record, nowMs, { force = false } = {}) {
+  if (record?.mode !== "embedded" || !record.tokenSealed) return "not-embedded";
+  const endMs = Date.parse(record.tokenExpiresAt || "");
+  if (!Number.isFinite(endMs) || record.tokenExpired || nowMs >= endMs) return "expired";
+  const ageMs = nowMs - Date.parse(record.tokenRenewal?.renewedAt || record.embedded?.at || record.savedAt || "");
+  if (Math.abs(ageMs) < DAY_MS) return "fresh";
+  if (force) return "";
+  if (endMs - nowMs > RENEW_DAYS * DAY_MS) return "early";
+  return Math.abs(nowMs - Date.parse(record.tokenRenewal?.triedAt || "")) < DAY_MS ? "recent" : "";
+}
+/** Ayar satırından (whatsapp.meta, JSON): açık olmayan şirketin yenilemesi geldi mi (app.mjs günlük tarama; dosya salt okunur okunur). */
+export function renewalDue(value, nowMs) {
+  const raw = parse(value);
+  return Boolean(raw) && !renewSkip(normalizeRecord(raw), nowMs);
+}
 export const sha256 = value => createHash("sha256").update(String(value)).digest("hex");
 // Ofisin uzaktan (telefon) adresi kanca kökü olarak: sondaki "/" atılır; yalnız HTTPS kök (testte .test / .localhost üzerinde HTTP). 2.5.0 WE: Elle Bağla'nın uygulama düzeyi
 // webhook adresi de (lib/whatsapp/app-webhook.mjs) AYNI kuralla.
 export const hookBase = value => String(value || "").replace(/\/+$/, "");
 export const usableBase = base => /^https:\/\/[^\s/?#]+$/i.test(base) || /^http:\/\/[^\s/?#]+\.(test|localhost)(:\d+)?$/i.test(base);
+// renewal (2.5.8): { available() (kapıcı adresi tanımlı mı), writable() (lisans), exchange(token) → { ok, token, expiresIn } | { ok: false, reason, detail }, log } —
+// lib/whatsapp/embedded.mjs exchangeToken. Verilmezse belirteç yenilenmez.
 // sharedWaba(wabaId, mode) (2.5.0 W-2; tur 3 WT2-7: AYNI KİPTE): bu bilgisayarda BAŞKA bir şirket aynı WhatsApp Business hesabına AYNI uygulamayla (kip) belirteçli bağlı mı (ortak
 // kayıt — lib/whatsapp/hub.mjs). Bağlıysa Bağlantıyı Kaldır Meta'daki aboneliği SİLMEZ (abonelik uygulama + WABA başına tektir; öbür şirketinki de odur — plan §3 "Nasıl bozulur" 1).
-export function createWhatsappConnection({ store, config = {}, audit = () => {}, now = () => new Date(), onChange = () => {}, hooks = null, publicUrl = () => "", sharedWaba = () => false }) {
+export function createWhatsappConnection({ store, config = {}, audit = () => {}, now = () => new Date(), onChange = () => {}, hooks = null, publicUrl = () => "", sharedWaba = () => false, renewal = null }) {
   let box = null;
   const secrets = () => (box ||= createSecretBox(config.dataDir || "."));
   const iso = () => now().toISOString();
@@ -116,35 +173,7 @@ export function createWhatsappConnection({ store, config = {}, audit = () => {},
   // 2.5.0 W-2: süren Bağlantıyı Kaldır (aynı şirketin ikinci isteği aynı sonucu bekler; bu arada gönderim başlatılamaz).
   let removing = null;
 
-  function read() {
-    const raw = parse(store.setting(SETTING_KEY, ""));
-    if (!raw || !raw.phoneNumberId || !raw.wabaId) return null;
-    // 2.5.0 W-1(a): süre alanları 2.5.0'dan önce kaydedilmiş bağlantıda yok — Yol 2 için bağlanma anı + 60 gün, Yol 1 süresiz (göç yazmaz; okurken hesaplanır).
-    const known = Object.hasOwn(raw, "tokenExpiresAt");
-    const legacyEmbedded = !known && raw.mode === "embedded";
-    const connectedMs = Date.parse(raw.embedded?.at || raw.savedAt || "");
-    return {
-      mode: raw.mode === "embedded" ? "embedded" : "manual",
-      phoneNumberId: String(raw.phoneNumberId),
-      wabaId: String(raw.wabaId),
-      appId: raw.appId ? String(raw.appId) : "",
-      tokenSealed: typeof raw.tokenSealed === "string" ? raw.tokenSealed : "",
-      savedAt: raw.savedAt || null,
-      savedBy: raw.savedBy || "",
-      savedByName: raw.savedByName || "",
-      lastTest: raw.lastTest && typeof raw.lastTest === "object" ? raw.lastTest : null,
-      lastSelfTest: raw.lastSelfTest && typeof raw.lastSelfTest === "object" ? raw.lastSelfTest : null,
-      // 2.4.8 W7: "WhatsApp'ı Bağla" bilgisi (olay türü, birlikte kullanım, Meta adımlarının sonucu) ve kayıt PIN'i (mühürlü; ekrana çıkmaz).
-      embedded: raw.embedded && typeof raw.embedded === "object" ? raw.embedded : null,
-      pinSealed: typeof raw.pinSealed === "string" ? raw.pinSealed : "",
-      // 2.5.0 W-1(a): belirtecin bitişi (ISO; null = süresiz / bilinmiyor), kaynağı ("meta" | "default" | ""), Meta'nın bu belirteci son kabul ettiği an ve Meta'nın
-      // 190 ile reddettiği an ({ at, code, subcode } | null). Belirteç değişince dördü sıfırlanır.
-      tokenExpiresAt: known ? isoOrNull(raw.tokenExpiresAt) : legacyEmbedded && Number.isFinite(connectedMs) ? new Date(connectedMs + EMBEDDED_TOKEN_DAYS * DAY_MS).toISOString() : null,
-      tokenExpirySource: known ? String(raw.tokenExpirySource || "") : legacyEmbedded && Number.isFinite(connectedMs) ? "default" : "",
-      tokenVerifiedAt: isoOrNull(raw.tokenVerifiedAt),
-      tokenExpired: raw.tokenExpired && typeof raw.tokenExpired === "object" ? raw.tokenExpired : null,
-    };
-  }
+  const read = () => normalizeRecord(parse(store.setting(SETTING_KEY, "")));
   const write = (record, userId = null) => store.setSetting(SETTING_KEY, JSON.stringify(record), userId);
 
   // ---------- 2.5.0 W-1(a): belirteç süresi ----------
@@ -273,11 +302,12 @@ export function createWhatsappConnection({ store, config = {}, audit = () => {},
       // 2.5.0 W-1(a): belirtecin süresi ve durumu (Süresi Doldu / doluyor; gizli değer YOK).
       // Alan adı "token" DEĞİL: yanıtta belirteç adlı alan olmaz (test/whatsapp-w1-baglanti.test.mjs).
       tokenExpiry: tokenStatus(record),
+      ...renewalView(record),
       // 2.4.8 W9 / T2-3/4: durum bildirimi kaydı (WABA düzeyinde, makine defterinde; gizli yol ve belirteç YOK — yalnız durum).
       ...hookView(record),
       // 2.4.8 W7: WhatsApp'ı Bağla — birlikte kullanım mı, Meta adımlarının sonucu (PIN ve belirteç YOK).
       ...(record.mode === "embedded" && record.embedded
-        ? { embedded: { coex: Boolean(record.embedded.coex), event: String(record.embedded.olay || ""), at: record.embedded.at || null, steps: (Array.isArray(record.embedded.adimlar) ? record.embedded.adimlar : []).map(step => ({ name: String(step.ad || ""), ok: step.ok === true, message: String(step.ileti || ""), at: step.at || null })) } }
+        ? { embedded: { coex: Boolean(record.embedded.coex), event: String(record.embedded.olay || ""), at: record.embedded.at || null, steps: (Array.isArray(record.embedded.adimlar) ? record.embedded.adimlar : []).map(step => ({ name: String(step.ad || ""), ok: step.ok === true, message: String(step.ileti || ""), at: step.at || null, ...(step.onceki ? { earlier: true } : {}) })) } }
         : {}),
     };
   }
@@ -348,6 +378,19 @@ export function createWhatsappConnection({ store, config = {}, audit = () => {},
   // Belirteç kapıcıdan programa ofisin imzalı kanalıyla, programın geçici anahtarına şifreli gelir (lib/whatsapp/embedded.mjs açar); burada Elle Bağla ile
   // AYNI kuralla mühürlenir (işletme belirteci; Tech Provider'ın müşteriye özel Business Integration System User belirteci). Kipi "embedded": durum
   // bildirimleri yalnız kapıcının Meta imzasını doğruladığı (wa1) yoldan kabul edilir (lib/whatsapp/hook.mjs).
+  // 2.5.0 W-1(a): bitiş — Meta'nın verdiği süre (expires_in) varsa o, yoksa verildiği an + 60 gün (yapılandırmanın süresi); veri erişim bitişi (data_access_expires_at)
+  // yalnız KISALTIR. Bağlama ve yenileme aynı kuralla.
+  function expiryFields(input, issuedMs) {
+    const meta = metaExpiryOf({ expiresIn: input.expiresIn, dataAccessExpiresAt: input.dataAccessExpiresAt }, issuedMs);
+    const endMs = Math.min(meta.fromIn ?? issuedMs + EMBEDDED_TOKEN_DAYS * DAY_MS, meta.fromData ?? Infinity);
+    return { tokenExpiresAt: new Date(endMs).toISOString(), tokenExpirySource: meta.fromIn !== null || (meta.fromData !== null && meta.fromData <= endMs) ? "meta" : "default" };
+  }
+  // Bu numarada daha önce tutmuş eşitleme adımlarının adları (önceki bağlanışlardan taşınanlar dahil).
+  const syncedOf = record => {
+    const { yapilan = [], adimlar = [] } = record.embedded || {};
+    const done = [...(Array.isArray(yapilan) ? yapilan : []), ...(Array.isArray(adimlar) ? adimlar : []).filter(step => step?.ok === true).map(step => step.ad)];
+    return META_D0_W7.syncTypes.filter(type => done.includes(type));
+  };
   function saveEmbedded(user, input = {}) {
     const previous = read();
     const phoneNumberId = idOf(input.phoneNumberId, "Telefon Numarası Kimliği (Phone Number ID)", "phoneNumberId");
@@ -359,11 +402,9 @@ export function createWhatsappConnection({ store, config = {}, audit = () => {},
     // (eski kapıcı / eksik ayar) — Şablonlar kartı bu kipe uygun nedeni yazar (lib/whatsapp/templates.mjs).
     const appId = META_D0.idPattern.test(String(input.appId || "")) ? String(input.appId) : "";
     const at = iso();
-    // 2.5.0 W-1(a): bitiş — Meta'nın verdiği süre (expires_in) varsa o, yoksa bağlanma anı + 60 gün (yapılandırmanın süresi); veri erişim bitişi
-    // (data_access_expires_at) yalnız KISALTIR. Bugünkü kapıcı bu alanları aktarmaz → 60 gün (W-1(b)'de kapıcı aynen aktarırsa kaydedilir).
-    const issuedMs = Date.parse(at);
-    const meta = metaExpiryOf({ expiresIn: input.expiresIn, dataAccessExpiresAt: input.dataAccessExpiresAt }, issuedMs);
-    const endMs = Math.min(meta.fromIn ?? issuedMs + EMBEDDED_TOKEN_DAYS * DAY_MS, meta.fromData ?? Infinity);
+    // 2.5.8: aynı numara yeniden bağlanıyorsa daha önce tutmuş eşitlemeler taşınır (embeddedSteps: Meta ikinci kez kabul etmez, "yeniden gerekmiyor" yazılır).
+    const samePhone = previous?.mode === "embedded" && previous.phoneNumberId === phoneNumberId && previous.wabaId === wabaId;
+    const yapilan = samePhone ? syncedOf(previous) : [];
     const record = {
       v: 1,
       mode: "embedded",
@@ -376,10 +417,9 @@ export function createWhatsappConnection({ store, config = {}, audit = () => {},
       savedByName: user.display_name || user.name || "",
       lastTest: null,
       lastSelfTest: null,
-      embedded: { olay: String(input.olay || "FINISH"), coex, at, adimlar: [] },
+      embedded: { olay: String(input.olay || "FINISH"), coex, at, adimlar: [], ...(yapilan.length ? { yapilan } : {}) },
       pinSealed: "",
-      tokenExpiresAt: new Date(endMs).toISOString(),
-      tokenExpirySource: meta.fromIn !== null || (meta.fromData !== null && meta.fromData <= endMs) ? "meta" : "default",
+      ...expiryFields(input, Date.parse(at)),
       // Belirteci Meta şimdi verdi (kod değişimi): kabul edilmiş sayılır.
       tokenVerifiedAt: at,
       tokenExpired: null,
@@ -398,13 +438,16 @@ export function createWhatsappConnection({ store, config = {}, audit = () => {},
     if (record.mode !== "embedded") return view();
     const graph = graphFor(record);
     const adimlar = [];
+    const done = syncedOf(record);
     const step = async (ad, fn) => {
       try {
         await fn();
         adimlar.push({ ad, ok: true, at: iso() });
       } catch (error) {
         if (!(error instanceof MetaGraphError)) throw error;
-        adimlar.push({ ad, ok: false, ileti: error.message, at: iso() });
+        // 2.5.8 (16/2): pencere kapandı ama eşitleme bu numarada daha önce tutmuştu → hata değil. Hiç tutmadıysa ya da başka hataysa uyarı aynen.
+        if (Number(error.code) === SYNC_WINDOW_CODE && done.includes(ad)) adimlar.push({ ad, ok: true, onceki: true, at: iso() });
+        else adimlar.push({ ad, ok: false, ileti: error.message, at: iso() });
       }
     };
     let pinSealed = record.pinSealed || "";
@@ -593,14 +636,80 @@ export function createWhatsappConnection({ store, config = {}, audit = () => {},
     } catch {
       // kanca sonucu kartta (hook.state); sınama sonucu değişmez
     }
+    // 2.5.8: 30 günü beklemeden yenileme denemesi (belirteç 24 saatlikse); düşse de sınama sonucu değişmez, eski belirteç ve bitişi aynen kalır.
+    await renewIfDue({ force: true });
     return view();
   }
   // Sonucu kaydederken kayıt arada değiştiyse (başka pencerede yeni bilgi kaydedildi) eski kimliklerin sonucu yeni kayda yazılmaz.
   function saveResult(patch, expected = null) {
     const current = read();
-    if (!current) return;
-    if (expected && (current.phoneNumberId !== expected.phoneNumberId || current.wabaId !== expected.wabaId || current.tokenSealed !== expected.tokenSealed)) return;
+    if (!current) return false;
+    if (expected && (current.phoneNumberId !== expected.phoneNumberId || current.wabaId !== expected.wabaId || current.tokenSealed !== expected.tokenSealed)) return false;
     write({ v: 1, ...current, ...patch });
+    return true;
+  }
+
+  // ---------- 2.5.8: belirteci yenileme ----------
+  // Sıra: kapıcı eldeki belirteci Meta'da yenisiyle değiştirir (lib/whatsapp/embedded.mjs exchangeToken) → yenisiyle Meta'dan BİR okuma (bu WhatsApp hesabının numaraları; numara
+  // orada mı) → TEK yazımda belirteç + bitiş. Herhangi bir adım düşerse belirteç ve bitiş değişmez, yalnız deneme anı ve nedeni yazılır. Beklenirken Yeniden Bağla / Elle Bağla /
+  // Bağlantıyı Kaldır olduysa hiçbir şey yazılmaz (saveResult kuralı). Eski belirteç Meta'da kendi gününe dek geçerlidir: süren gönderim etkilenmez, yarıda kesilen yenileme
+  // zarar vermez. İleti göndermez. Aynı anda ikinci istek (iki pencerede Sına, bakım turu) aynı yenilemenin sonucunu bekler. HATA FIRLATMAZ; dönüş { renewed | failed | skipped }.
+  let renewing = null;
+  let renewTriedMs = -Infinity; // yazılamayan dosyada (disk dolu / kilit) günde bir kuralı bellekte tutulur
+  const renewalLog = (message, error) => renewal?.log?.warn?.(`WhatsApp bağlantısı yenilenemedi: ${message}${error ? ` (${error.code || error.name || "hata"})` : ""}`);
+  function renewIfDue({ force = false } = {}) {
+    if (renewing) return renewing;
+    const record = read();
+    if (!renewal?.available?.() || !config.whatsappGraphUrl) return Promise.resolve({ skipped: "no-kapi" });
+    if (removing) return Promise.resolve({ skipped: "removing" });
+    if (!renewal.writable()) return Promise.resolve({ skipped: "read-only" });
+    const nowMs = now().getTime();
+    const skip = renewSkip(record, nowMs, { force }) || (!force && Math.abs(nowMs - renewTriedMs) < DAY_MS ? "recent" : "");
+    if (skip) return Promise.resolve({ skipped: skip });
+    renewTriedMs = nowMs;
+    renewing = renewNow(record)
+      .catch(error => {
+        renewalLog("kayıt yazılamadı", error);
+        return { failed: "write" };
+      })
+      .finally(() => {
+        renewing = null;
+      });
+    return renewing;
+  }
+  async function renewNow(record) {
+    const failed = (reason, detail) => {
+      renewalLog([reason, detail].filter(Boolean).join(" · "));
+      if (!removing) saveResult({ tokenRenewal: { ...(record.tokenRenewal || {}), triedAt: iso(), error: reason } }, record);
+      return { failed: reason };
+    };
+    const token = secrets().open(record.tokenSealed);
+    if (!token) return failed("kayıtlı belirteç bu bilgisayarda açılamıyor");
+    const issuedMs = now().getTime();
+    const fresh = await renewal.exchange(token);
+    if (!fresh.ok) return failed(fresh.reason, fresh.detail);
+    if (!META_D0.tokenPattern.test(fresh.token)) return failed("Meta'nın yanıtı okunamadı");
+    try {
+      const graph = createMetaGraph({ baseUrl: config.whatsappGraphUrl, fetchImpl: config.fetchImpl, openToken: () => fresh.token, timeoutMs: Number(config.whatsappTimeoutMs) > 0 ? Number(config.whatsappTimeoutMs) : undefined });
+      const numbers = await graph.phoneNumbers(record.wabaId);
+      if (!numbers.items.some(item => String(item?.id || "") === record.phoneNumberId)) return failed("yeni bağlantı bu numarayı göremedi");
+    } catch (error) {
+      if (!(error instanceof MetaGraphError)) throw error;
+      return failed("yeni bağlantı Meta'da denenemedi", error.reason);
+    }
+    const expiry = expiryFields(fresh, issuedMs);
+    if (removing) return { skipped: "removing" };
+    const at = iso();
+    const saved = saveResult({ tokenSealed: secrets().seal(fresh.token), ...expiry, tokenVerifiedAt: at, tokenExpired: null, tokenRenewal: { triedAt: at, renewedAt: new Date(issuedMs).toISOString(), error: "" } }, record);
+    if (!saved) return { skipped: "replaced" };
+    audit(null, "whatsapp.token.renewed", "whatsapp", { wabaId: record.wabaId, phoneNumberId: record.phoneNumberId, tokenExpiresAt: expiry.tokenExpiresAt });
+    return { renewed: true, expiresAt: expiry.tokenExpiresAt };
+  }
+  // Ekran: bağlantı kendiliğinden yenileniyor mu; son deneme düştüyse kısa nedeni ve her gün mü yeniden denenecek (bitişe ≤ 30 gün) yoksa son 30 günde mi.
+  function renewalView(record) {
+    if (record.mode !== "embedded" || !renewal?.available?.()) return {};
+    const left = Date.parse(record.tokenExpiresAt || "") - now().getTime();
+    return { autoRenew: { error: String(record.tokenRenewal?.error || ""), daily: left <= RENEW_DAYS * DAY_MS } };
   }
 
   // ---------- Kendime Deneme Gönder ----------
@@ -812,5 +921,5 @@ export function createWhatsappConnection({ store, config = {}, audit = () => {},
     return { baseUrl: config.whatsappGraphUrl, fetchImpl: config.fetchImpl, openToken: () => secrets().open(record.tokenSealed), timeoutMs: Number(config.whatsappTimeoutMs) > 0 ? Number(config.whatsappTimeoutMs) : undefined, onMetaError: error => noteMetaError(record, error), onMetaOk: () => noteMetaOk(record) };
   }
 
-  return { read, view, save, saveEmbedded, embeddedSteps, remove, test, selfTest, client, summary, registerHook, ensureHook, hookMatches, verifyMatches, metaOptions, tokenStatus, sendBlock, tokenRejectedPause, expiryNotice };
+  return { read, view, save, saveEmbedded, embeddedSteps, remove, test, selfTest, client, summary, registerHook, ensureHook, hookMatches, verifyMatches, metaOptions, tokenStatus, sendBlock, tokenRejectedPause, expiryNotice, renewIfDue };
 }

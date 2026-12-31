@@ -78,17 +78,23 @@
 
   function stateOf(data) {
     if (!data.configured) return { tone: "off", label: "Bağlı Değil" };
+    if (data.recordBroken) return { tone: "error", label: "Gönderim Kapalı" };
     // 2.5.0 W-1(a): belirtecin süresi doldu (Meta 190 ya da bitiş anı geçti) — yeni gönderim başlatılamaz; Yeniden Bağla.
     if (data.tokenExpiry?.state === "expired") return { tone: "error", label: "Süresi Doldu" };
     if (!data.lastTest) return { tone: "warn", label: "Sınanmadı" };
     return data.lastTest.ok ? { tone: "ok", label: "Bağlı" } : { tone: "error", label: "Sınama Başarısız" };
   }
   // 2.5.0 W-1(a): Bağlantı Süresi satırı (Yol 2: Meta'nın verdiği süre ya da bağlanma + 60 gün; Yol 1: süresiz sayılır).
-  const tokenText = token => {
+  // 2.5.8: "WhatsApp'ı Bağla" ile bağlı ofiste (renew) program süreyi kendisi uzatır; son deneme düştüyse kısa nedeni ve ne zaman yeniden deneneceği.
+  const tokenText = (token, renew) => {
     if (!token) return "";
     if (token.state === "expired") return token.expiredBy === "meta" ? `Süresi Doldu · Meta erişim belirtecini kabul etmiyor${token.expiredAt ? ` (${when(token.expiredAt)})` : ""}` : `Süresi Doldu · ${when(token.expiresAt)}`;
     if (!token.expiresAt) return "Süresiz sayılır · Meta belirteci reddederse bağlantı Süresi Doldu olur";
-    return `${when(token.expiresAt)} tarihine kadar · ${token.daysLeft > 1 ? `${token.daysLeft} gün kaldı` : "1 günden az kaldı"}`;
+    const until = `${when(token.expiresAt)} tarihine kadar`;
+    const left = token.daysLeft > 1 ? `${token.daysLeft} gün kaldı` : "1 günden az kaldı";
+    if (!renew) return `${until} · ${left}`;
+    if (renew.error) return `${until} · ${left} · kendiliğinden yenilenemedi: ${renew.error}; ${renew.daily ? "her gün" : "son 30 günde her gün"} yeniden denenir`;
+    return `${until} · ${token.state === "ok" ? "" : `${left} · `}kendiliğinden yenilenir`;
   };
   const tokenNotice = token => (token && token.state !== "ok" && token.message ? `<p class="adm-wa-token${token.state === "expired" ? " is-expired" : ""}" data-wa-token-why>${esc(token.message)}</p>` : "");
 
@@ -102,10 +108,13 @@
     // WhatsApp'ı Bağla'nın kendi nedeni (yerel adres): yalnız o düğme pasif, neden görünür yazıyla; Elle Bağla etkilenmez.
     const embeddedBlock = editBlock || (isLocalOrigin(location.origin) ? "" : LOCAL_ONLY);
     const embeddedWhy = !editBlock && embeddedBlock ? `<p class="adm-wa-why" data-wa-why-embedded>${esc(embeddedBlock)}</p>` : "";
+    // 2.5.8 (S-258-23 = A): gönderim kaydı bozuk — neden + tek düğme (bağlantı olsun olmasın).
+    const broken = data.recordBroken ? `<p class="adm-wa-why" data-wa-record-why>${esc(data.recordBroken)}</p><div class="adm-inline"><button type="button" class="hof-button" data-wa-action="set-aside">Bozuk Kaydı Kenara Al</button></div>` : "";
     if (!data.configured) {
       box.innerHTML = `
         <div class="adm-wa-head"><span class="adm-license-badge" data-wa-state>${esc(state.label)}</span><h2>WhatsApp Business API Bağlantısı</h2>
           <p>Carilere ekstre ve ödeme hatırlatmasını WhatsApp'tan kendiliğinden göndermek için WhatsApp'ı Bağla ile işletmenizin WhatsApp Business numarasını Facebook hesabınızla bağlayın ya da Meta'daki kendi uygulamanızın bilgilerini Elle Bağla ile girin. Kendi WhatsApp'ınızla tek tek gönderim bağlantı olmadan da çalışır.</p></div>
+        ${broken}
         <div class="adm-inline"><button type="button" class="hof-button" data-wa-action="embedded" ${embeddedBlock ? "disabled" : ""}>WhatsApp'ı Bağla</button><button type="button" class="hof-button hof-button-ghost" data-wa-action="connect" ${editBlock ? "disabled" : ""}>Elle Bağla</button></div>
         ${editBlock ? `<p class="adm-wa-why" data-wa-why>${esc(editBlock)}</p>` : ""}${embeddedWhy}`;
       return;
@@ -123,15 +132,15 @@
     const reconnect = token && token.state !== "ok" ? `<button type="button" class="hof-button" data-wa-action="reconnect" ${reconnectBlock ? "disabled" : ""}>Yeniden Bağla</button>` : "";
     box.innerHTML = `
       <div class="adm-wa-head"><span class="adm-license-badge" data-wa-state>${esc(state.label)}</span><h2>WhatsApp Business API Bağlantısı</h2>
-        <p>${expired ? "Bağlantının süresi doldu; nedeni aşağıda. Yeniden Bağla ile bağlantıyı yenileyin." : test?.ok ? "Bağlantı çalışıyor. Ücreti Meta, işletmenizin Meta hesabından çeker (yalnız teslim edilen ileti ücretlidir)." : test ? "Son sınama başarısız; nedeni aşağıda. Bilgileri düzeltip yeniden sınayın." : "Bilgiler kaydedildi; Bağlantıyı Sına ile Meta'da denetleyin."}</p></div>
-      ${tokenNotice(token)}
+        <p>${broken ? "Gönderim kapalı; nedeni aşağıda." : expired ? "Bağlantının süresi doldu; nedeni aşağıda. Yeniden Bağla ile bağlantıyı yenileyin." : test?.ok ? "Bağlantı çalışıyor. Ücreti Meta, işletmenizin Meta hesabından çeker (yalnız teslim edilen ileti ücretlidir)." : test ? "Son sınama başarısız; nedeni aşağıda. Bilgileri düzeltip yeniden sınayın." : "Bilgiler kaydedildi; Bağlantıyı Sına ile Meta'da denetleyin."}</p></div>
+      ${broken}${tokenNotice(token)}
       <dl class="adm-license-facts" data-wa-facts>
         ${fact("Bağlantı Yolu", data.mode === "embedded" ? "WhatsApp'ı Bağla" : "Elle Bağla (kendi Meta uygulamanız)", "mode")}
         ${fact("Telefon Numarası Kimliği", data.phoneNumberId, "phoneNumberId")}
         ${fact("WhatsApp Business Hesap Kimliği", data.wabaId, "wabaId")}
         ${fact("Uygulama Kimliği", data.appId, "appId")}
         ${fact("Erişim Belirteci", data.tokenUsable ? "Kayıtlı (şifreli; ekranda gösterilmez)" : "Kayıtlı ama bu bilgisayarda açılamıyor — yeniden girin", "token")}
-        ${fact("Bağlantı Süresi", tokenText(token), "tokenExpiry")}
+        ${fact("Bağlantı Süresi", tokenText(token, data.autoRenew), "tokenExpiry")}
         ${fact("Numara", phone?.display, "display")}
         ${fact("Görünen Ad", phone?.verifiedName, "verifiedName")}
         ${fact("Kalite", phone?.qualityLabel, "quality")}
@@ -142,7 +151,7 @@
         ${fact("Son Deneme", lastSelf, "lastSelfTest")}
         ${fact("Kaydeden", [data.savedByName, when(data.savedAt)].filter(Boolean).join(" · "), "saved")}
         ${data.embedded ? fact("Numara Kullanımı", data.embedded.coex ? "WhatsApp Business uygulamasıyla birlikte" : "Yalnız WhatsApp Business API", "coex") : ""}
-        ${data.embedded?.steps?.length ? fact("Meta Adımları", data.embedded.steps.map(step => `${STEP_LABEL[step.name] || step.name}: ${step.ok ? "tamam" : `tamamlanamadı — ${step.message}`}`).join(" · "), "steps") : ""}
+        ${data.embedded?.steps?.length ? fact("Meta Adımları", data.embedded.steps.map(step => `${STEP_LABEL[step.name] || step.name}: ${step.earlier ? "ilk bağlanışta yapıldı, yeniden gerekmiyor" : step.ok ? "tamam" : `tamamlanamadı — ${step.message}`}`).join(" · "), "steps") : ""}
       </dl>
       <div class="adm-inline adm-wa-actions">
         ${reconnect}
@@ -512,6 +521,21 @@
     await load();
   }
 
+  // 2.5.8 (S-258-23 = A): bozuk gönderim kaydı ".bozuk-<an>" adıyla saklanır, program yeni kayıtla sürer.
+  async function setAside(button) {
+    const sure = await HOF.confirm({ title: "Bozuk kayıt kenara alınsın mı?", message: "Bozuk dosya silinmez, adı değiştirilip saklanır; WhatsApp gönderimi yeni bir kayıtla yeniden açılır. Bu dönemin iletisini almış kişiye yeniden gönderilmez. Yarım kalan gönderimler durur, kalan kişilere siz yeniden gönderirsiniz. Bu ay gönderilen ileti sayısı sıfırdan başlar. Şirketi bugün eski bir yedekten geri yüklediyseniz o yedekten sonra ileti almış kişiler tanınmaz; onlara yeniden göndermeden önce denetleyin.", confirmLabel: "Kenara Al" });
+    if (!sure) return;
+    button.disabled = true;
+    button.classList.add("is-busy");
+    try {
+      await HOF.api("/api/admin/whatsapp/set-aside", { method: "POST", body: {} });
+      HOF.toast("Bozuk kayıt kenara alındı; WhatsApp gönderimi yeniden açık.", { type: "success" });
+    } catch (error) {
+      HOF.toastError(error);
+    }
+    await load();
+  }
+
   document.addEventListener("click", event => {
     const button = event.target.closest("[data-wa-action]");
     if (!button || button.disabled) return;
@@ -529,6 +553,7 @@
     } else if (action === "self-test") selfTestForm();
     else if (action === "webhook") webhookInfo();
     else if (action === "remove") removeConnection(button);
+    else if (action === "set-aside") setAside(button);
   });
 
   HOF.whatsappSettings = { load };

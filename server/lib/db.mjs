@@ -1,4 +1,6 @@
 // SQLite bağlantısı ve küçük sorgu yardımcıları (node:sqlite, bağımlılıksız).
+import { existsSync, renameSync } from "node:fs";
+import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 
 // Kullanıcı isteklerinin yazımları kilitli dosyada bu kadar bekler (sonra SQLITE_BUSY). Arka plan işleri kısa sınamayla atlar (probeWritable; İş P1).
@@ -79,6 +81,30 @@ export function storageFailure(error, { write = true } = {}) {
   if (isDiskFull(error)) return { code: "disk-full", message: `Sunucu bilgisayarın diskinde yer kalmadı; ${done}. Diskte yer açıp yeniden deneyin.` };
   if (isLockError(error)) return { code: "db-busy", message: `Şirketin veri dosyası şu anda başka bir işlem ya da program tarafından kullanılıyor; ${done}. Birkaç saniye sonra yeniden deneyin.` };
   return null;
+}
+
+/** 2.5.8 (S-258-23 = A): dosyanın KENDİSİ bozuk (SQLITE_CORRUPT 11, SQLITE_NOTADB 26). Kilit, izin ve dolu disk bozukluk değildir. */
+export const isBrokenFile = error => [11, 26].includes((Number(error?.errcode) || 0) & 0xff);
+/** Bozuk sayfa açılışta görünmez, okunduğu anda (arka planda) programı düşürürdü: bütün sayfalar açılışta bakılır (100.000 iletilik kayıtta 0,1 sn). */
+export function assertSoundFile(db) {
+  const result = db.prepare("PRAGMA quick_check(1)").get()?.quick_check;
+  if (result !== "ok") throw Object.assign(new Error(`dosya bozuk: ${result}`), { errcode: 11 });
+}
+/** Bozuk (kapalı) dosyayı yanındaki -wal / -shm ile ".bozuk-<an>" adıyla saklar; yeni ad döner (dosya yoksa ""). Yarıda düşerse adlar geri alınır: sahipsiz kalan -wal yeni dosyaya karışmaz. */
+export function setAsideDatabase(file) {
+  const aside = `${file}.bozuk-${new Date().toISOString().replace(/[:.]/g, "-")}`;
+  const moved = [];
+  try {
+    for (const tail of ["-wal", "-shm", ""]) {
+      if (!existsSync(file + tail)) continue;
+      renameSync(file + tail, aside + tail);
+      moved.push(tail);
+    }
+  } catch (error) {
+    for (const tail of moved) renameSync(aside + tail, file + tail);
+    throw error;
+  }
+  return moved.includes("") ? path.basename(aside) : "";
 }
 
 export function createStore(db) {
