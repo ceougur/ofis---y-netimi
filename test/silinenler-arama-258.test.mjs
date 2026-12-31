@@ -117,6 +117,7 @@ describe("2.5.8 15/4 — her tür kendi süzgecinde", () => {
     await sil("cheque", "Alınan çek No K1-7788 · Işıl Çiçekçilik", admin.del(`${W}/cheques/${ck.id}`));
     const urun = async name => (await must(name, admin.post(`${W}/stock`, { name, unit: "Adet" }))).id;
     await sil("stock", "Vida", admin.del(`${W}/stock/${await urun("Vida")}`));
+    for (const ad of ["Kablo 3x2,5 NYM", "Un 2,5kg", "Kira 1/12/2026 dönemi"]) await sil("stock", ad, admin.del(`${W}/stock/${await urun(ad)}`));
     const somun = await urun("Somun");
     await must("giriş", admin.post(`${W}/stock/${somun}/moves`, { kind: "in", qty: "4", unitPrice: "10", date: "2026-12-20", pay: "none" }));
     await sil("stock", "Somun", admin.del(`${W}/stock/${somun}/moves/${son("stock_moves", "item_id = ?", somun)}`));
@@ -136,6 +137,10 @@ describe("2.5.8 15/4 — her tür kendi süzgecinde", () => {
     await sil("row", "Tutar", admin.post(`${W}/columns/hide`, { tab: "Aktif", column: "Tutar" }));
     const b = await admin.raw("POST", `${kayit}/documents?name=sozlesme.pdf`, { body: Buffer.from("%PDF-1.4\n%uydurma\n%%EOF"), headers: { "content-type": "application/octet-stream", "x-hof-upload": "1" } });
     await sil("document", "sozlesme.pdf", admin.del(`${W}/documents/${b.data.data.id}`));
+    for (const ad of ["Ekran görüntüsü 2026-12-15 102233.pdf", "Dekont 5.1.2026 Ayşe.pdf"]) {
+      const belge = await admin.raw("POST", `${kayit}/documents?name=${encodeURIComponent(ad)}`, { body: Buffer.from("%PDF-1.4\n%uydurma\n%%EOF"), headers: { "content-type": "application/octet-stream", "x-hof-upload": "1" } });
+      await sil("document", ad, admin.del(`${W}/documents/${belge.data.data.id}`));
+    }
     const sayfa = await must("serbest", admin.post(`${W}/free`, { name: "Masraflar", columns: 2, rows: 3, names: ["Kalem", "Tutar"] }));
     await must("hücre", admin.put(`${W}/free/${sayfa.id}/cells`, { cells: [0, 1].flatMap(row => [0, 1].map(col => ({ row: sayfa.rows[row].id, col: sayfa.columns[col].id, raw: `${row}${col}` }))) }));
     await sil("free", "Masraflar · 2. satır", admin.del(`${W}/free/${sayfa.id}/rows/${sayfa.rows[1].id}`));
@@ -194,6 +199,14 @@ describe("2.5.8 15/4 — her tür kendi süzgecinde", () => {
     assert.deepEqual(await adlar(admin, { q: "23.12.2026" }), ["Hurda satışı"]);
     assert.equal((await hepsi(admin, { q: "ışıl", type: "offer" })).total, 1);
     assert.equal((await hepsi(admin, { q: "ışıl", type: "stock" })).total, 0);
+  });
+
+  it("satırda yazan ad aynen aranınca bulunur: ada bitişik ölçü, başka biçimde yazılmış gün", async () => {
+    for (const ad of ["Kablo 3x2,5 NYM", "Un 2,5kg", "Kira 1/12/2026 dönemi", "Ekran görüntüsü 2026-12-15 102233.pdf", "Dekont 5.1.2026 Ayşe.pdf"]) assert.deepEqual(await adlar(admin, { q: ad }), [ad]);
+    assert.deepEqual(await adlar(admin, { q: "3x2,5" }), ["Kablo 3x2,5 NYM"]);
+    assert.deepEqual(await adlar(admin, { q: "2026-12-15" }), ["Ekran görüntüsü 2026-12-15 102233.pdf"]);
+    // Tutarın kuralı değişmedi: "250,50" 1.250,50'yi getirmez.
+    assert.deepEqual(await adlar(admin, { q: "250,50" }), []);
   });
 
   // Müşteri elindeki makbuzla gelir: silinen tahsilat numarasıyla bulunur (cari kartından alınan 1, taksit kartından alınan 2 numaralı makbuz).

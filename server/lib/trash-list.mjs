@@ -30,24 +30,28 @@ const NUMBERS = /(?<![\d.,])(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d{1,2})?(?!\d|[.,]\d
 const fold = value => foldText(String(value ?? "").normalize("NFC"));
 const numberOf = token => Number(token.replace(/\./g, "").replace(",", "."));
 
-/** Satırda görünenler: aranan metin, günler, tutarlar. Kuruşlu tutar metinden çıkarılır: "250,50" araması 1.250,50'yi, "300" araması 1.300,00'ü getirmez. */
+/** Satırda görünenler: metnin tamamı, kuruşlu tutarları çıkarılmış metin, günler, tutarlar. Tutar olan sözcük çıkarılmış metinde aranır: "250,50" araması 1.250,50'yi, "300" araması 1.300,00'ü getirmez. */
 function shownOf({ title, detail }) {
   const shown = `${title || ""} ${detail || ""}`;
   const plain = shown.replace(DATES, " ");
   return {
+    text: fold(shown),
     words: fold(shown.replace(NUMBERS, token => (token.includes(",") ? " " : token))),
     days: [...shown.matchAll(DATES)].map(([, d, m, y]) => `${y}-${m}-${d}`),
     amounts: (plain.match(NUMBERS) || []).map(numberOf),
   };
 }
 function termTest(term) {
-  const day = dayOf(term);
-  if (day) return (shown, deletedDay) => deletedDay === day || shown.days.includes(day);
   const word = fold(term);
+  const day = dayOf(term);
+  // Ada başka biçimde yazılmış gün ("Dekont 5.1.2026", "Ekran 2026-12-15") aynen aranır.
+  if (day) return (shown, deletedDay) => deletedDay === day || shown.days.includes(day) || shown.text.includes(word);
   const amount = amountOf(term);
+  // Tutar değil: ada bitişik ölçü ("Kablo 3x2,5 NYM", "Un 2,5kg") olduğu gibi aranır.
+  if (amount === null) return shown => shown.text.includes(word);
   // Kuruş yazıldıysa tutar tam tutar; yazılmadıysa lirası ("1250" → 1.250,00 ve 1.250,50).
   const exact = /,\d|^\D*\d+\.\d{1,2}\D*$/.test(term);
-  return shown => shown.words.includes(word) || (amount !== null && shown.amounts.some(value => (exact ? value : Math.trunc(value)) === amount));
+  return shown => shown.words.includes(word) || shown.amounts.some(value => (exact ? value : Math.trunc(value)) === amount);
 }
 /** Silinme anı → gün: listenin gösterdiği saat diliminde (tz: tarayıcınınki; verilmezse ya da tanınmazsa sunucununki). */
 function dayFormat(tz) {
