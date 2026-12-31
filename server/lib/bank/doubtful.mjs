@@ -1271,7 +1271,7 @@ export function createDoubtful({ store, bank, period, now, accounts, trash = nul
     if (!rows.length) return [];
     const { records, allocations } = doubtfulState(store, { parties: [accountId] });
     const takenAt = new Map(records.filter(record => record.date === date).map(record => [record.id, record.createdAt]));
-    return rows.filter(row => !allocations.get(`account:${row.id}`)?.records.some(item => takenAt.get(item.recordId) >= row.at)).map(row => row.id);
+    return rows.filter(row => !allocations.get(`account:${row.id}`)?.records.some(item => takenAt.get(item.recordId) >= row.at));
   }
   /** Tutar, tarih, yol ve hesap değişmez: ödeme banka hesabına bağlıysa da banka yetkisi istenmez (ctx.marked → lib/bank/post.mjs boundRules). */
   function markEarlier(ctx, entryId, user) {
@@ -1310,18 +1310,20 @@ export function createDoubtful({ store, bank, period, now, accounts, trash = nul
     }
     const note = limited(body.note ?? "", 300, "Açıklama");
     const earlier = earlierReceipts(account.id, date);
+    // Sıra yazım anından okunur: bilgisayarın saati geri alınmış olsa da kayıt, işaretlediği ödemeden önce alınmış görünmez.
+    const takenAt = earlier.reduce((last, row) => (row.at > last ? row.at : last), stamp());
     const id = `dbt-${randomUUID()}`;
     const label = { reasonLabel: DOUBTFUL_REASONS[reason], chequeSerialNo: cheque?.serialNo || "", accountName: account.name };
     const event = openEvent(ctx, { type: "doubtful_take", date, srcTable: "doubtful_receivables", srcId: id, partyId: account.id, minor, chequeId: cheque?.id || "", description: describe(label, "Şüpheli alacağa alındı"), user });
     store.run(
       "INSERT INTO doubtful_receivables (id, account_id, date, amount_minor, reason, note, cheque_id, status, closed_date, event_id, close_event_id, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, 'open', '', ?, '', ?, ?)",
-      id, account.id, date, minor, reason, note, cheque?.id || "", event.id, byId(user), stamp(),
+      id, account.id, date, minor, reason, note, cheque?.id || "", event.id, byId(user), takenAt,
     );
     bank.assertWrittenNonMoney("doubtful_receivables", id);
-    for (const entryId of earlier) markEarlier(ctx, entryId, user);
+    for (const row of earlier) markEarlier(ctx, row.id, user);
     const record = recordRow(id);
     const { state, allocations, kept } = stateOf(record);
-    const normalEntries = earlier.filter(entryId => kept.get(`account:${entryId}`) > 0).map(entryId => ({ id: entryId, amount: fromMinor(kept.get(`account:${entryId}`)) }));
+    const normalEntries = earlier.filter(row => kept.get(`account:${row.id}`) > 0).map(row => ({ id: row.id, amount: fromMinor(kept.get(`account:${row.id}`)) }));
     return { record: view(record, state, allocations), event, account, minor, date, reason, note, normalEntries };
   }
   /** Açık (kalanı olan) kayıt; değilse 409 doubtful-closed. */

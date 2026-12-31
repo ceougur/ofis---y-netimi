@@ -13,10 +13,11 @@ const GUN = "2026-11-08";
 const DUN = "2026-11-07";
 
 describe("Aynı gün önce ödeme, sonra şüpheli: faturaya bağlı ödeme ve eski kaydı kapatan ödemenin artanı (S-258-59)", () => {
+  const clock = saat(GUN);
   let side;
   let p;
   before(async () => {
-    side = await boot({ now: saat(GUN).now });
+    side = await boot({ now: clock.now });
     p = islemler(side.api, ROOT);
   });
   after(() => side.server.close());
@@ -100,6 +101,15 @@ describe("Aynı gün önce ödeme, sonra şüpheli: faturaya bağlı ödeme ve e
     assert.deepEqual(await hal(C), [500, 100, [400], [300]]);
     await p.supheli(C, 100, DUN);
     assert.deepEqual(await hal(C), [500, 100, [400, 0], [200]]);
+  });
+
+  it("bilgisayarın saati iki işlem arasında geri alınsa da sıra doğru okunur", async () => {
+    const C = await borclu("Saat", 500);
+    const { entryId } = await p.kayit(C, "in", 100, GUN);
+    clock.gun(GUN); // saat 10.00'a döner
+    const { record } = await p.supheli(C, 400, GUN);
+    assert.ok(record.createdAt >= (await odeme(C, 100)).createdAt && clock.now().toISOString() < record.createdAt, `ön koşul: saat ${entryId} ödemesinden önceye alındı`);
+    assert.deepEqual(await hal(C), [400, 0, [400], [100]]);
   });
 
   it("sonradan araya giren ve silinen eski ödeme: eski kaydın kalanı değişir, yeni kayıt değişmez", async () => {
