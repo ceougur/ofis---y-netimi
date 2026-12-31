@@ -27,6 +27,7 @@ import { ATTEMPT_EVENTS, journalRowsOf, usageSinceOf, recordUsage, summarizeUsag
 import { EINVOICE_PROFILES, NOT_SENT_CODES, SEND_DUPLICATE, SEND_INTENT, SEND_OUTCOMES, TRANSMITTED, uncertainWindow, cancelDeadlineText, cancelLateText, cancelWindow, transmissionOf, windowLabel } from "../lib/einvoice/iptal-suresi.mjs";
 import { HttpError, limited, ok, parseJson, readJson, sendBuffer, text } from "../lib/http.mjs";
 import { bodyHash, createIdempotency } from "../lib/idempotency.mjs";
+import { createInvoiceOrder } from "../lib/invoice-order.mjs";
 import { invoicePdf } from "../lib/invoice-pdf.mjs";
 import { jpegInfo } from "../lib/pdf-write.mjs";
 import { CURRENCIES, DEFAULT_SERIES, EXEMPTIONS, EXPENSES, INVOICE_KINDS, InvoiceInputError, SCENARIOS, STOPPAGE_DEFAULT, VAT_RATES, WITHHOLDING, amountInWords, cents, computeInvoice, exclusiveParts, lineAccount, priceForNetFee, toTry, typeCode } from "../lib/invoice-math.mjs";
@@ -619,6 +620,9 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     if (!password) throw new HttpError(409, "Kayıtlı entegratör parolası bu bilgisayarda açılamadı (veriler başka bilgisayardan taşınmış olabilir). Fatura → Entegratör Ayarları'nda parolayı yeniden girin.", { code: "integrator-password" });
     return connect({ integrator: { ...cfg, password }, seller: sellerParty(s), fetchImpl: config.fetchImpl });
   }
+
+  // 2.5.8 Siparişten fatura (lib/invoice-order.mjs): bağ satırda, kalan denetimi yazma işleminin içinde.
+  const orderLinks = createInvoiceOrder({ store, offers, renewing: () => Boolean(period?.oturum) });
 
   // ---------- Okuma ----------
   const INVOICE_SQL = `SELECT i.id, i.kind, i.scenario, i.status, i.series, i.year, i.seq, i.number, i.ettn, i.issue_date AS issueDate, i.issue_time AS issueTime, i.account_id AS accountId,
@@ -1608,6 +1612,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const cancelClosed = cancelLocked || (manage && row.status === "issued" ? cancelYearText(row) : "");
     const returnable = lines.map(line => ({ id: line.id, left: Math.max(0, Math.round((line.qty - (returned.get(line.id) || 0)) * 1000) / 1000) }));
     const shaped = shape(row, state);
+    const fromOrder = orderLinks.viewOf(row, lines);
     // 2.5.2 KTA-IADE (b): asıl faturası devredilmiş yılda (arşivde) olan iade — kartta ve e-Belge'de (BillingReference) asıl belgenin numarası / tarihi arşiv başvurusundan.
     if (kind?.return && !row.originalNumber) {
       const ref = archiveRefOfReturn(row.id, row.originalId);
@@ -1649,7 +1654,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       cancelEntryNotice: manage && row.status === "issued" ? `Ana Defter'de faturanın kaydı kalır; ${dayText(cancelDayOf(row))} tarihiyle ters kayıt yazılır.` : "",
       amountInWords: amountInWords(row.payableTotal, row.currency),
       byRate: vatBreakdown(lines),
-      lines: lines.map(line => ({ ...line, goods: Boolean(line.goods), returned: returned.get(line.id) || 0, expenseLabel: EXPENSES[line.expenseCode]?.label || "" })),
+      ...(fromOrder ? { order: fromOrder.order } : {}),
+      lines: lines.map(line => ({ ...line, ...(fromOrder?.links.has(line.id) ? { orderLineId: fromOrder.links.get(line.id) } : {}), goods: Boolean(line.goods), returned: returned.get(line.id) || 0, expenseLabel: EXPENSES[line.expenseCode]?.label || "" })),
       returnable,
       returns,
       cheques: linkedCheques.map(cheque => ({ id: cheque.id, direction: cheque.direction, instrument: cheque.instrument, instrumentLabel: cheque.instrumentLabel, serialNo: cheque.serialNo, bank: cheque.bank, amount: cheque.amount, dueDate: cheque.dueDate, status: cheque.status, statusLabel: cheque.statusLabel, endorsed: cheque.invoiceId !== row.id })),
@@ -2134,6 +2140,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       stoppageRate = given ?? (kind === "smm" && account.partyKind !== "person" && classifyTaxId(account.taxNo).kind !== "tckn" ? s.defaults.stoppageRate : 0);
     }
     const lines = linesInput(kind, Array.isArray(body.lines) ? body.lines : [], { original, s, existingId: existing?.id || exceptReturnId || "" });
+    const order = orderLinks.resolve(kind, lines, { accountId: account.id, existing });
     let computed;
     try {
       computed = computeInvoice(lines, { pricesIncludeVat, discountRate, stoppageRate });
@@ -2178,6 +2185,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       despatchDate: dateField(body.despatchDate ?? existing?.despatchDate, "İrsaliye tarihi", "despatchDate"),
       vatPeriod,
       lines,
+      order,
       computed,
       money,
       settings: s,
@@ -2243,6 +2251,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const vatRate = item.vatRate === undefined || item.vatRate === "" || item.vatRate === null ? s.defaults.vatRate : Number(item.vatRate);
       return {
         originLineId: "",
+        orderLineId: orderLinks.orderLineId(item.orderLineId),
         itemId: stockItem?.id || "",
         goods,
         // Stoklu kalemde Stok Kodu kartın kodudur (yazılan "fk-a4" değil kayıtlı "FK-A4"); stoksuzda yazılan.
@@ -3844,6 +3853,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const result = bank.post({ user, module: "invoice", op: edit ? "update" : "create", prev: edit || undefined, similarOk: force.similar === true, guard: k7?.guard || null, write: () => {
       k7?.capture();
       period?.assertOpen(doc.date, "Fatura");
+      orderLinks.assertWrite(doc, { edited: edit?.id || "", selfId: invoiceId, confirmed: force.order === true });
       // 2.5.1 M2 tur 2 — S-DKM2-2 = A: yeni satıştan iade cariyi Değersiz Alacak yüzünden eksiye düşürüyorsa 409 (Düzenle'de denetim editInvoice'ta — öncesi Düzenle'den önceki bakiye).
       const writeOffGuard = !edit && doc.kind === "sale_return" ? writeOffBalanceGuard(store, doc.account.id, { action: "return" }) : null;
       // v2.0.24: iadeden önce asıl faturanın açığı ve onu kapsayan kartlar (düzenlemede eski iade geri alınmadan önce).
@@ -4006,10 +4016,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
         } else if (input.itemId && doc.kind === "sale") unitCost = saleCostOf(input.itemId, recorded);
         store.run(
           `INSERT INTO invoice_lines (id, invoice_id, seq, item_id, goods, code, name, description, unit, qty, unit_price, discount_rate, base, discount, net, vat_rate, vat, withholding_code, withholding_num,
-             withholding_den, withheld, exemption_code, gross, payable, gl_account, expense_code, unit_cost, origin_line_id, move_id, serial_no, lot_no) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+             withholding_den, withheld, exemption_code, gross, payable, gl_account, expense_code, unit_cost, origin_line_id, move_id, serial_no, lot_no, order_line_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
           lineId, invoiceId, index + 1, input.itemId, input.goods ? 1 : 0, input.code, input.name, input.description, input.unit, line.qty, line.unitPrice, line.discountRate, c2(line.base), c2(line.discount), c2(line.net),
           line.vatRate, c2(line.vat), line.withholdingCode, line.withholdingNum, line.withholdingDen, c2(line.withheld), line.exemptionCode, c2(line.gross), c2(line.payable), input.account, input.expenseCode, unitCost,
-          input.originLineId, moveId, input.serialNo || "", input.lotNo || "",
+          input.originLineId, moveId, input.serialNo || "", input.lotNo || "", input.orderLineId || "",
         );
       });
       // Cari: faturanın borcu/alacağı (TL karşılığı).
@@ -4101,12 +4111,13 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     for (const planId of touched.plans) publish(user, { kind: "plans", planId });
   }
 
-  function writeDraft(user, doc, { id = null } = {}) {
+  function writeDraft(user, doc, { id = null, orderOk = false } = {}) {
     const invoiceId = id || newId("invoice");
     const totals = doc.computed.totals;
     const money = doc.money;
     const created = { items: new Set() };
     store.tx(() => {
+      orderLinks.assertWrite(doc, { draft: true, selfId: invoiceId, confirmed: orderOk });
       ensureNewItems(user, doc, invoiceId, created);
       const stamp = now();
       const columns = {
@@ -4169,10 +4180,10 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
         const input = doc.lines[index];
         store.run(
           `INSERT INTO invoice_lines (id, invoice_id, seq, item_id, goods, code, name, description, unit, qty, unit_price, discount_rate, base, discount, net, vat_rate, vat, withholding_code, withholding_num,
-             withholding_den, withheld, exemption_code, gross, payable, gl_account, expense_code, unit_cost, origin_line_id, move_id, serial_no, lot_no) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, '', ?, ?)`,
+             withholding_den, withheld, exemption_code, gross, payable, gl_account, expense_code, unit_cost, origin_line_id, move_id, serial_no, lot_no, order_line_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, '', ?, ?, ?)`,
           newId("iline"), invoiceId, index + 1, input.itemId, input.goods ? 1 : 0, input.code, input.name, input.description, input.unit, line.qty, line.unitPrice, line.discountRate, c2(line.base), c2(line.discount), c2(line.net),
           line.vatRate, c2(line.vat), line.withholdingCode, line.withholdingNum, line.withholdingDen, c2(line.withheld), line.exemptionCode, c2(line.gross), c2(line.payable), input.account, input.expenseCode, input.originLineId,
-          input.serialNo || "", input.lotNo || "",
+          input.serialNo || "", input.lotNo || "", input.orderLineId || "",
         );
       });
       audit(user, id ? "invoice.draft.updated" : "invoice.draft.created", invoiceId, { kind: doc.kind, accountId: doc.account.id, payable: c2(money.payable) });
@@ -4466,7 +4477,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   const requireView = req => auth.requirePermission(req, "invoices.view");
   const requireManage = req => auth.requirePermission(req, "invoices.manage");
   // Hakem K5: banka hesabının eksi bakiye onayı cashForce (plan §3.9) ya da eşanlamlı negativeOk (module-ref.mjs negativeConfirmed).
-  const forceOf = body => ({ stock: body?.force === true || body?.stockForce === true, cash: body?.cashForce === true, negative: negativeConfirmed(body), similar: body?.similarOk === true });
+  const forceOf = body => ({ stock: body?.force === true || body?.stockForce === true, cash: body?.cashForce === true, negative: negativeConfirmed(body), similar: body?.similarOk === true, order: body?.orderForce === true });
 
   router.get("/api/workspace/invoices/meta", async ({ req, res }) => {
     const user = requireView(req);
@@ -4720,6 +4731,9 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     requireView(req);
     ok(res, { cheques: cheques()?.invoiceCheques ? cheques().invoiceCheques.portfolio() : [] });
   });
+  /** Formdaki satırın sipariş bilgisi: yaşayan bağda kalan ve taslakta; kopan satırda nedeni. Siparişle ilgisi olmayan satırın yanıtı değişmez. */
+  const orderLineView = (line, form) =>
+    line.orderBroken ? { orderBroken: line.orderBroken } : form && line.orderLineId ? { orderLineId: line.orderLineId, orderLeft: form.lines.get(line.orderLineId)?.remaining ?? null, orderDraft: form.lines.get(line.orderLineId)?.draft || 0 } : {};
   // Ön hesap (kaydetmeden): ekranda görülen toplam deftere yazılanla aynı motordan.
   router.post("/api/workspace/invoices/calc", async ({ req, res }) => {
     requireView(req);
@@ -4737,6 +4751,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const edited = editedId ? store.get("SELECT id FROM invoices WHERE id = ? AND status = 'issued' AND kind = ?", editedId, doc.kind) : null;
     const numbering = numberingCheck(doc, edited ? invoiceRow(edited.id) : null);
     // Alıcı denetimi bir kez (partyProblems = partyIssues'un metinleri; kayıt ve gönderim denetimi aynı fonksiyondan).
+    const orderForm = orderLinks.formView(doc, editedId);
     const buyerIssues = doc.profile === "KAGIT" ? [] : partyIssues(doc.party, { profile: buyerProfileOf(doc.profile), role: "buyer", payable: c2(doc.money.payable) });
     ok(res, {
       kind: doc.kind,
@@ -4747,7 +4762,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       currency: doc.currency,
       rate: doc.rate,
       stoppageRate: doc.stoppageRate,
-      lines: doc.computed.lines.map((line, index) => ({ net: c2(line.net), vat: c2(line.vat), withheld: c2(line.withheld), gross: c2(line.gross), payable: c2(line.payable), discount: c2(line.discount), base: c2(line.base), goods: doc.lines[index].goods, account: doc.lines[index].account, originLineId: doc.lines[index].originLineId })),
+      lines: doc.computed.lines.map((line, index) => ({ net: c2(line.net), vat: c2(line.vat), withheld: c2(line.withheld), gross: c2(line.gross), payable: c2(line.payable), discount: c2(line.discount), base: c2(line.base), goods: doc.lines[index].goods, account: doc.lines[index].account, originLineId: doc.lines[index].originLineId, ...orderLineView(doc.lines[index], orderForm) })),
+      ...(orderForm ? { order: { id: orderForm.id, number: orderForm.number, currency: orderForm.currency, rate: orderForm.rate, closed: orderForm.closed } } : {}),
       totals: { base: c2(t.base), discount: c2(t.discount), baseNet: c2(t.baseNet), discountNet: c2(t.discountNet), net: c2(t.net), vat: c2(t.vat), withheld: c2(t.withheld), stoppage: c2(t.stoppage), gross: c2(t.gross), payable: c2(t.payable), goodsNet: c2(t.goodsNet), serviceNet: c2(t.serviceNet), byRate: t.byRate.map(item => ({ rate: item.rate, net: c2(item.net), vat: c2(item.vat) })), byWithholding: t.byWithholding.map(item => ({ code: item.code, num: item.num, den: item.den, vat: c2(item.vat), withheld: c2(item.withheld) })) },
       try: { net: c2(doc.money.net), vat: c2(doc.money.vat), withheld: c2(doc.money.withheld), stoppage: c2(doc.money.stoppage), payable: c2(doc.money.payable) },
       amountInWords: amountInWords(c2(t.payable), doc.currency),
@@ -4825,7 +4841,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const doc = documentInput(body, { mode: "draft" });
       doc.paymentDraft = body.payment && typeof body.payment === "object" ? body.payment : {};
       const id = store.tx(() => {
-        const written = writeDraft(user, doc);
+        const written = writeDraft(user, doc, { orderOk: body.orderForce === true });
         requests.remember(requestKey, hash, written);
         return written;
       });
@@ -4852,7 +4868,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     assertInvoiceVersion(body, existing.id);
     const doc = documentInput(body, { mode: "draft", existing });
     doc.paymentDraft = body.payment && typeof body.payment === "object" ? body.payment : parseJson(existing.paymentJson, {});
-    writeDraft(user, doc, { id: existing.id });
+    writeDraft(user, doc, { id: existing.id, orderOk: body.orderForce === true });
     ok(res, detail(existing.id, user));
   });
   // Taslağı kes: gövdedeki alanlar taslağın üstüne yazılır (Düzenle ve Kes); toplu kesmede yalnız zorlama ve e-Belge seçimi gelir.
@@ -4862,7 +4878,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const existing = invoiceRow(id);
     if (existing.status !== "draft") throw new HttpError(409, "Bu fatura zaten kaydedilmiş.", { code: "invoice-not-draft" });
     assertInvoiceVersion(body, existing.id);
-    const lines = linesOf(existing.id).map(line => ({ itemId: line.itemId, name: line.name, code: line.code, description: line.description, unit: line.unit, qty: line.qty, unitPrice: line.unitPrice, discountRate: line.discountRate, vatRate: line.vatRate, withholdingCode: line.withholdingCode, exemptionCode: line.exemptionCode, expenseCode: savedExpense(line), originLineId: line.originLineId }));
+    const links = orderLinks.linksOf(existing.id);
+    const lines = linesOf(existing.id).map(line => ({ ...(links.has(line.id) ? { orderLineId: links.get(line.id) } : {}), itemId: line.itemId, name: line.name, code: line.code, description: line.description, unit: line.unit, qty: line.qty, unitPrice: line.unitPrice, discountRate: line.discountRate, vatRate: line.vatRate, withholdingCode: line.withholdingCode, exemptionCode: line.exemptionCode, expenseCode: savedExpense(line), originLineId: line.originLineId }));
     const merged = { kind: existing.kind, scenario: existing.scenario, accountId: existing.accountId, originalId: existing.originalId, lines, payment: parseJson(existing.paymentJson, {}), ...body };
     const doc = documentInput(merged, { mode: "issue", existing });
     assertAliasBeforeNumber(doc, body);
@@ -5127,7 +5144,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     const side = Number(other.seq) > Number(row.seq) ? "sonraki numara, daha eski tarih" : "önceki numara, daha yeni tarih";
     return { other, text: `${INVOICE_KINDS[row.kind]?.label || "Belge"} ${row.number} (${dayText(row.issue_date)}) geri yüklenmez: geri yüklenirse numara ve tarih sırası bozulur — ${issuedText(other)} ${dayText(other.issueDate)} tarihli (${side}). Belge Silinenler'de kalır.` };
   }
-  function restoreDeleted(user, item, payload) {
+  function restoreDeleted(user, item, payload, { orderOk = false } = {}) {
     const raw = payload?.invoice;
     if (!raw?.id) throw new HttpError(409, "Belgenin bilgisi eksik; geri yüklenemez.");
     if (store.get("SELECT 1 AS found FROM invoices WHERE id = ?", raw.id)) throw new HttpError(409, "Bu belge zaten geri yüklenmiş.");
@@ -5155,17 +5172,19 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       row.cancelled_at = now();
       row.cancel_reason = row.cancel_reason || "Silinmişti; geri yüklendi (etkisiz)";
     }
+    const lines = (payload.lines || []).map(line => ({ ...line }));
+    const unlinked = orderLinks.relink(lines, { id: row.id, status: row.status, accountId: row.account_id, title: `${label} ${row.number || ""}`.trim(), confirmed: orderOk });
     if (row.ettn && store.get("SELECT 1 AS found FROM invoices WHERE ettn = ?", row.ettn)) row.ettn = randomUUID();
     row.updated_by = user.id;
     row.updated_at = now();
     store.tx(() => {
       store.run(`INSERT INTO invoices (${Object.keys(row).join(", ")}) VALUES (${Object.keys(row).map(() => "?").join(", ")})`, ...Object.values(row));
-      for (const line of payload.lines || []) store.run(`INSERT INTO invoice_lines (${Object.keys(line).join(", ")}) VALUES (${Object.keys(line).map(() => "?").join(", ")})`, ...Object.values(line));
+      for (const line of lines) store.run(`INSERT INTO invoice_lines (${Object.keys(line).join(", ")}) VALUES (${Object.keys(line).map(() => "?").join(", ")})`, ...Object.values(line));
       trash?.markRestored(item.id, user);
       audit(user, "invoice.restored", row.id, { number: row.number, kind: row.kind, status: row.status });
     });
     publish(user, { kind: "invoices", invoiceId: row.id, accountId: row.account_id });
-    return `${label} ${row.number || ""} geri geldi (${row.status === "draft" ? "taslak" : "iptal edilmiş, etkisiz"}).`;
+    return `${label} ${row.number || ""} geri geldi (${row.status === "draft" ? "taslak" : "iptal edilmiş, etkisiz"}).${unlinked ? ` Sipariş bu arada değiştiği için ${unlinked} satırı siparişe bağlanmadan döndü; siparişin kalanı değişmez.` : ""}`;
   }
   router.delete("/api/workspace/invoices/:id", async ({ req, res, params, url }) => {
     const user = requireManage(req);

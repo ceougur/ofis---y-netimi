@@ -18,7 +18,7 @@ import { canUser } from "../lib/permissions.mjs";
 import { createReportHeader } from "../lib/report-header.mjs";
 import { assertRowVersion } from "../lib/row-version.mjs";
 import { ANONYMOUS_TCKN } from "../lib/tax-id.mjs";
-import { UNITS } from "../lib/units.mjs";
+import { UNITS, unitLabel } from "../lib/units.mjs";
 import { systemClock } from "../lib/clock.mjs";
 
 const BASE = "/api/workspace/offers";
@@ -326,8 +326,10 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
       const at = doc.lines.findIndex(item => item.id === line.id);
       const state = invoiced > 0 ? `${qtyText(invoiced)} ${line.unit} faturalandı` : `${qtyText(draft)} ${line.unit} taslak faturada`;
       if (at < 0) throw refuse(`“${line.name}”: ${state}; satır siparişten çıkarılamaz (${listText(numbers)}).`);
+      if (unitLabel(doc.lines[at].unit) !== unitLabel(line.unit)) throw refuse(`“${line.name}”: ${state}; satırın birimi değiştirilemez. Yeni birimi ayrı satır olarak ekleyin.`, { line: at });
       if (doc.lines[at].itemId !== line.itemId) throw refuse(`“${line.name}”: ${state}; satırın ürünü değiştirilemez. Yeni ürünü ayrı satır olarak ekleyin.`, { line: at });
-      if (doc.lines[at].qty < invoiced) throw refuse(`“${line.name}”: ${state}; sipariş miktarı bundan az olamaz.`, { line: at });
+      // Yalnız miktarı AZALTILAN satır: onayla fazla faturalanmış satır, siparişin notu ya da başka satırı düzeltilirken engel olmaz (N6).
+      if (doc.lines[at].qty < line.qty && doc.lines[at].qty < invoiced) throw refuse(`“${line.name}”: ${state}; sipariş miktarı bundan az olamaz.`, { line: at });
     }
   }
 
@@ -751,13 +753,17 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
   const openDocs = (sql, ...args) => store.all(`SELECT d.id, d.kind, d.number FROM trade_docs d WHERE d.deleted_at IS NULL AND d.status = 'open' AND ${sql} ORDER BY d.kind, d.year, d.seq`, ...args);
   function accountBlock(accountId) {
     // Süresi dolmuş teklif engel değildir (durumu okurken hesaplanır; veri tabanında 'open' durur).
-    const rows = openDocs("d.account_id = ? AND d.account_id <> '' AND (d.kind = 'order' OR d.valid_until = '' OR d.valid_until >= ?)", accountId, today());
+    let rows = openDocs("d.account_id = ? AND d.account_id <> '' AND (d.kind = 'order' OR d.valid_until = '' OR d.valid_until >= ?)", accountId, today());
+    // Siparişte ölçü KALANDIR (saklanan durum değil): tamamı faturalanan sipariş açık durur, Kalanı Kapat da yapılamaz; carinin engeli o faturadır (yıl sonundan sonra arşivdedir).
+    const lines = store.all("SELECT id, doc_id AS docId FROM trade_doc_lines WHERE doc_id IN (SELECT value FROM json_each(?))", JSON.stringify(rows.filter(row => row.kind === "order").map(row => row.id)));
+    const left = orderRemaining(lines.map(line => line.id));
+    const waiting = new Set(lines.filter(line => left.unreadable || left.lines.get(line.id).remaining > 0).map(line => line.docId));
+    rows = rows.filter(row => row.kind === "offer" || waiting.has(row.id));
     if (!rows.length) return null;
     const offers = rows.filter(row => row.kind === "offer").length;
     const what = offers === rows.length ? "teklifi" : offers ? "teklifi ve siparişi" : "siparişi";
     const numbers = rows.map(row => row.number);
-    const lines = store.all("SELECT id, doc_id AS docId FROM trade_doc_lines WHERE doc_id IN (SELECT value FROM json_each(?))", JSON.stringify(rows.filter(row => row.kind === "order").map(row => row.id)));
-    return { message: `Bu carinin açık ${what} var (${listText(numbers)}); cari silinmez. ${offers ? "Teklifi Reddedildi olarak işaretleyin ya da silin." : ""}${offers && offers < rows.length ? " " : ""}${offers < rows.length ? `Siparişte ${closeHint(lines, orderRemaining(lines.map(line => line.id)))} ya da siparişi silin.` : ""}`, numbers };
+    return { message: `Bu carinin açık ${what} var (${listText(numbers)}); cari silinmez. ${offers ? "Teklifi Reddedildi olarak işaretleyin ya da silin." : ""}${offers && offers < rows.length ? " " : ""}${offers < rows.length ? `Siparişte ${closeHint(lines.filter(line => waiting.has(line.docId)), left)} ya da siparişi silin.` : ""}`, numbers };
   }
   function itemBlock(item) {
     const lines = store.all("SELECT l.id, d.id AS docId, d.number FROM trade_doc_lines l JOIN trade_docs d ON d.id = l.doc_id WHERE l.item_id = ? AND l.item_id <> '' AND d.kind = 'order' AND d.status = 'open' AND d.deleted_at IS NULL ORDER BY d.year, d.seq", item.id);
@@ -801,5 +807,5 @@ export function registerOfferRoutes(router, { auth, store, audit, events, access
     changed(user, id);
     return message;
   }
-  return { orderRemaining, orderedQty, linkedInvoices, accountBlock, itemBlock, deletedList, restoreDeleted, detail };
+  return { orderRemaining, orderedQty, linkedInvoices, unknownRemaining, accountBlock, itemBlock, deletedList, restoreDeleted, detail };
 }
