@@ -9,7 +9,7 @@
 // - Kurulu düzende (app\<sürüm>) açılışta ve saatte bir GitHub'dan güncelleme denetlenir; gün içinde bulunan sürüm arka planda
 //   hazırlanır, sonraki açılışta uygulama başlamadan kurulur; bkz. lib/update-orchestrator.mjs.
 import { spawn } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readdirSync, renameSync, rmSync, unlinkSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, renameSync, rmSync, statSync, unlinkSync } from "node:fs";
 import http from "node:http";
 import net from "node:net";
 import path from "node:path";
@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 import { detectInstall, packageVersion } from "./lib/app-layout.mjs";
 import { BACKUP_NAME, createBackup, readBackupIdentity } from "./lib/backup.mjs";
 import { ROOT_COMPANY_ID } from "./lib/companies.mjs";
-import { companiesOnDisk } from "./lib/company-backups.mjs";
+import { RESTORE_MARKER, companiesOnDisk } from "./lib/company-backups.mjs";
 import { resolveDbPath } from "./lib/db-path.mjs";
 import { openDatabase } from "./lib/db.mjs";
 import { startDiscoveryResponder } from "./lib/discovery.mjs";
@@ -101,6 +101,18 @@ const prefixLines = (stream, prefix, target) => {
   });
   stream.on("end", () => buffer && target.write(`${prefix}${buffer}\n`));
 };
+
+/**
+ * Hazırlanmış devrin / geri yüklemenin işareti (2.5.8 ET-56): dosyanın kimliği, yoksa "". Okunamazsa da "" (2.5.7'deki gibi güncelleme beklemez): denetim zamanlayıcıdan da çağrılır, hatası servisi durdurmasın.
+ */
+export function waitingSwapOf(dataDir, stat = statSync) {
+  try {
+    const marker = stat(path.join(dataDir, RESTORE_MARKER), { throwIfNoEntry: false });
+    return marker ? `${marker.mtimeMs}-${marker.size}` : "";
+  } catch {
+    return "";
+  }
+}
 
 export async function startSupervisor(options = {}) {
   const env = { ...process.env, ...(options.env || {}) };
@@ -464,6 +476,7 @@ export async function startSupervisor(options = {}) {
       ...(timings.deferRecheckMs !== undefined ? { deferRecheckMs: timings.deferRecheckMs } : {}),
       ...(timings.startupCheckMs !== undefined ? { startupCheckMs: timings.startupCheckMs } : {}),
       ...(options.quietTime ? { quietTime: options.quietTime } : {}),
+      waitingSwap: () => waitingSwapOf(dataDir),
     });
   }
   const updateUnavailable = layout.installed

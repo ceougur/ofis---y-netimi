@@ -22,7 +22,7 @@ import { accountLedger, waivesSql } from "../accounts.mjs";
 import { doubtfulBefore } from "../obligation-queue.mjs";
 import { DEVIR_YEARS_KEY, devirYearsOfSetting } from "../devir/archives.mjs";
 import { withArchiveDb } from "../devir/archive-invoices.mjs";
-import { hasHistory, readHistory } from "../devir/history.mjs";
+import { hasHistory, readHistories, readHistory } from "../devir/history.mjs";
 
 export const DOUBTFUL_TABLES = Object.freeze(["doubtful_receivables", "doubtful_provisions"]);
 export const DOUBTFUL_TYPES = Object.freeze(new Set(["doubtful_take", "doubtful_release", "doubtful_provision", "doubtful_writeoff"]));
@@ -82,6 +82,20 @@ const controlOf = store => {
 };
 
 /**
+ * 2.5.8 ET-01 (S-258-13 = A): devirle gelen kayıtta devredilen yıllarda yazılmış Değersiz (kuruş), devrin sakladığı geçmişten → record.devirWrittenOffMinor. Yalnız görünen ayrım (Tahsil Edilen /
+ * Değersiz): kalan, karşılık ve defter bundan okunmaz. Geçmişi olmayan ya da okunamayan caride alan eklenmez, düşen kısmın hepsi Tahsil Edilen görünür. Arşiv burada açılmaz (her yazımın kapısında çalışır).
+ */
+function addPastWriteOffs(store, records) {
+  const cut = records.filter(record => record.devirDate && record.devirOpenMinor < record.amountMinor);
+  if (!cut.length || !hasHistory(store)) return;
+  const sums = new Map();
+  for (const history of readHistories(store, cut.map(record => record.party)).values()) {
+    for (const line of history?.lines || []) if (line.origin === "doubtful") sums.set(line.sourceId, (sums.get(line.sourceId) || 0) + Math.round((Number(line.credit) || 0) * 100));
+  }
+  for (const record of cut) if (sums.get(record.id) > 0) record.devirWrittenOffMinor = Math.min(sums.get(record.id), record.amountMinor - record.devirOpenMinor);
+}
+
+/**
  * Yevmiyenin ve beklenenlerin kayıtları: silinmemiş carinin iptal edilmemiş kayıtları ve etkin karşılıkları. parties: yalnız bu cariler
  * (dokunulan varlıklar süzgeci; routes/ledger.mjs rows). Tablo yoksa boş.
  */
@@ -95,6 +109,7 @@ export function doubtfulRows(store, { parties = null, uncut = "" } = {}) {
   const records = list
     ? store.all(`${RECORD_SQL.replace("FROM doubtful_receivables d", "FROM json_each(?) j CROSS JOIN doubtful_receivables d ON d.account_id = j.value")} WHERE +a.deleted_at IS NULL AND +d.status <> 'cancelled' ORDER BY d.date, d.rowid`, list).map(controlOf(store))
     : store.all(`${RECORD_SQL} WHERE +a.deleted_at IS NULL AND +d.status <> 'cancelled' ORDER BY d.date, d.rowid`).map(controlOf(store));
+  addPastWriteOffs(store, records);
   const provisions = list
     ? store.all(
         `SELECT p.id, p.doubtful_id AS recordId, p.date, p.amount_minor AS amountMinor, p.note, p.status, p.event_id AS eventId, COALESCE(e.no, '') AS eventNo
@@ -1246,6 +1261,31 @@ export function createDoubtful({ store, bank, period, now, accounts, trash = nul
   const describe = (record, head) => [head, record.reasonLabel, record.chequeSerialNo ? `Evrak No ${record.chequeSerialNo}` : "", record.accountName].filter(Boolean).join(" · ");
 
   /**
+   * 2.5.8 ET-19 (S-258-11 = A): şüpheliye alınırken aynı gün DAHA ÖNCE yazılmış elle tahsilat sağlam borcu kapatmıştır, alınan tutardan düşmez → take bu satırlara "Normal Cari Hesaba İşle" işaretini
+   * koyar (tahsilat formundaki kutunun aynısı; oradan kaldırılabilir). Aynı günün sıra kuralı (K3) ve sonradan yazılan tahsilat değişmez. Dışında: başka şüpheli kayıttan düşmüş tahsilat (o kaydındır),
+   * faturaya bağlı tahsilat (payı kuyruktan), karttan alınan taksit ve çek (işaret taşımazlar).
+   */
+  function unallocatedReceipts(accountId, date) {
+    const rows = store.all("SELECT id, date, amount FROM account_entries WHERE account_id = ? AND date = ? AND kind = 'in' AND source = '' AND invoice_id = '' AND doubtful_skip = 0 AND devir_run = '' ORDER BY rowid", accountId, date);
+    if (!rows.length) return [];
+    const { allocations } = doubtfulState(store, { parties: [accountId] });
+    return rows.filter(row => !allocations.get(`account:${row.id}`)?.records.length);
+  }
+  /**
+   * O işaretler kayıtla birlikte gider, gelir (geri alınan işlem hiç yapılmamış gibi olur): kayıt silinince kalkar, Silinenler'den dönünce yeniden konur. Hangi tahsilata program koydu, denetim izindedir
+   * (routes/doubtful.mjs doubtful.take → normalEntries); kullanıcının kendi işareti orada yoktur. Aynı gün o tahsilattan sonra alınmış başka kayıt duruyorsa işaret kalır: onu o kayıt da koyardı.
+   */
+  function moveMarks(record, live, user) {
+    const own = store.get("SELECT created_at AS at FROM doubtful_receivables WHERE id = ?", record.id).at;
+    const others = store.all("SELECT created_at AS at FROM doubtful_receivables WHERE account_id = ? AND date = ? AND status <> 'cancelled' AND id <> ?", record.party, record.date, record.id).map(row => row.at);
+    const trail = store.all("SELECT e.payload_json AS payload FROM doubtful_receivables d JOIN audit_events e ON e.entity_id = d.id AND e.type = 'doubtful.take' WHERE d.account_id = ? AND d.date = ?", record.party, record.date);
+    for (const id of new Set(trail.flatMap(row => JSON.parse(row.payload).normalEntries || []).map(row => row.id))) {
+      const entry = store.get("SELECT created_at AS at, doubtful_skip AS skip FROM account_entries WHERE id = ? AND account_id = ? AND date = ? AND invoice_id = ''", id, record.party, record.date);
+      if (!entry || Boolean(entry.skip) === live || (live ? entry.at > own : others.some(at => at >= entry.at))) continue;
+      store.run("UPDATE account_entries SET doubtful_skip = ?, updated_by = ?, updated_at = ? WHERE id = ?", live ? 1 : 0, byId(user), stamp(), id);
+    }
+  }
+  /**
    * Şüpheli Alacağa Al (§3.11b/2): yalnız müşteri carisi; tutar ≤ borç bakiyesi − açık şüpheli; neden; karşılıksız evrak kısayolu (chequeId:
    * bu carinin karşılıksız alınan evrakı → neden ve tutar evraktan). Yazılanlar: doubtful_receivables (open) + fin_events (doubtful_take).
    */
@@ -1272,6 +1312,7 @@ export function createDoubtful({ store, bank, period, now, accounts, trash = nul
       throw new HttpError(400, `Şüpheliye alınacak tutar (${tl(minor)}) carinin borç bakiyesini aşıyor: bakiye ${tl(room.balanceMinor)}${room.openMinor ? `, zaten şüphelide ${tl(room.openMinor)}` : ""} → en çok ${tl(Math.max(0, room.roomMinor))}.`, { code: "doubtful-exceeds-balance", field: "amount", balanceMinor: room.balanceMinor, openMinor: room.openMinor });
     }
     const note = limited(body.note ?? "", 300, "Açıklama");
+    const earlier = unallocatedReceipts(account.id, date);
     const id = `dbt-${randomUUID()}`;
     const label = { reasonLabel: DOUBTFUL_REASONS[reason], chequeSerialNo: cheque?.serialNo || "", accountName: account.name };
     const event = openEvent(ctx, { type: "doubtful_take", date, srcTable: "doubtful_receivables", srcId: id, partyId: account.id, minor, chequeId: cheque?.id || "", description: describe(label, "Şüpheli alacağa alındı"), user });
@@ -1280,8 +1321,9 @@ export function createDoubtful({ store, bank, period, now, accounts, trash = nul
       id, account.id, date, minor, reason, note, cheque?.id || "", event.id, byId(user), stamp(),
     );
     bank.assertWrittenNonMoney("doubtful_receivables", id);
+    for (const row of earlier) store.run("UPDATE account_entries SET doubtful_skip = 1, updated_by = ?, updated_at = ? WHERE id = ?", byId(user), stamp(), row.id);
     const record = recordRow(id);
-    return { record: view(record, stateOf(record).state, stateOf(record).allocations), event, account, minor, date, reason, note };
+    return { record: view(record, stateOf(record).state, stateOf(record).allocations), event, account, minor, date, reason, note, normalEntries: earlier };
   }
   /** Açık (kalanı olan) kayıt; değilse 409 doubtful-closed. */
   function openRecord(accountId, did) {
@@ -1401,7 +1443,8 @@ export function createDoubtful({ store, bank, period, now, accounts, trash = nul
   /** Kaydın kalanından `minor` kadarının KDV payı (lib/bank/doubtful-vat.mjs): { minor, detail, why, note }. ctx: çağıranın kurduğu bağlam (yoksa kurulur). */
   function vatShareOf(record, minor, ctx = null) {
     const { records, state } = ctx ? { records: ctx.rows.records, state: ctx.full.state } : doubtfulState(store, { parties: [record.party] });
-    const heldBy = row => (state.get(row.id)?.remaining || 0) + (state.get(row.id)?.writtenOff || 0);
+    // Geçen yılın Değersiz'i çıkarılır (2.5.8 ET-01): onu pay hesabı arşivdeki satırlarıyla kendisi ekler (doubtful-vat.mjs withPast).
+    const heldBy = row => (state.get(row.id)?.remaining || 0) + (state.get(row.id)?.writtenOff || 0) - (row.devirWrittenOffMinor || 0);
     return vatShare.writeOffVatShare({ party: record.party, recordId: record.id, minor, records: records.map(row => ({ id: row.id, date: row.date, remainingMinor: heldBy(row) })) });
   }
   /** Değersiz Alacak Yaz (§3.11b/3): cari kartına alacak satırı (source 'doubtful') + başlık; yevmiye B 129/659 / A 128 türetir. */
@@ -1493,6 +1536,7 @@ export function createDoubtful({ store, bank, period, now, accounts, trash = nul
     setEventStatus(ctx, record.closeEventId, "cancelled", user);
     store.run("UPDATE doubtful_receivables SET status = 'cancelled', updated_by = ?, updated_at = ? WHERE id = ?", byId(user), stamp(), record.id);
     bank.assertWrittenNonMoney("doubtful_receivables", record.id);
+    moveMarks(record, false, user);
     assertNoConflict(record.party, "Şüpheli alacak kaydı");
     const payload = { kind: "record", id: record.id, accountId: record.party, accountName: record.accountName, date: record.date, amountMinor: record.amountMinor, reason: record.reason, note: record.note, status: record.status, closedDate: record.closedDate, eventId: record.eventId, closeEventId: record.closeEventId, provisions: provisions.map(item => ({ id: item.id, date: item.date, amountMinor: item.amountMinor, eventId: item.eventId })) };
     trash?.add({ kind: "doubtful", ref: record.id, title: record.accountName, detail: `${record.reasonLabel} · ${tl(record.amountMinor)} · ${dayText(record.date)}`, payload, user });
@@ -1535,6 +1579,7 @@ export function createDoubtful({ store, bank, period, now, accounts, trash = nul
       const account = liveAccount(row.account_id);
       store.run("UPDATE doubtful_receivables SET status = ?, closed_date = ?, close_event_id = ?, updated_by = ?, updated_at = ? WHERE id = ?", payload.status === "released" ? "released" : "open", payload.status === "released" ? payload.closedDate || "" : "", payload.status === "released" ? payload.closeEventId || "" : "", byId(user), stamp(), row.id);
       bank.assertWrittenNonMoney("doubtful_receivables", row.id);
+      moveMarks({ id: row.id, party: row.account_id, date: row.date }, true, user);
       // Yargıç 2.3.0 #4 (15.10.2026): önceki ön denetim kayıt tutarını bugünkü bakiyeyle kıyaslıyor, ayırma kuralının (K3) bu kayda düşüreceği
       // tahsilatı saymıyordu (tahsilatlı kayıt kalıcı 409). Şimdi kayıt geri yüklenmiş hâliyle (aynı işlemde) denetlenir: carinin normal alacağı
       // (120 = kart − açık şüpheli) eksiye düşerse 409, işlem geri alınır; tam kapı (doubtful:balance) aynı kuralı ayrıca koşar.

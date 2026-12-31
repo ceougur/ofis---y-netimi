@@ -183,7 +183,7 @@
     const manage = canManage();
     const move = canMove();
     const filtered = Boolean(view.q || view.category || view.state !== "all");
-    const row = item => `<tr data-item="${esc(item.id)}" class="${item.low ? "is-overdue" : ""}" tabindex="0"><td class="hof-plan-no">${esc(item.code || "")}</td><td><b>${esc(item.name)}</b> ${stateBadge(item)}<small>${esc(item.category || "Kategorisiz")}${item.note ? ` · ${esc(item.note)}` : ""}</small></td><td class="num"><b class="hof-stock-qty${item.qty <= 0 ? " is-out" : item.low ? " is-low" : ""}">${esc(qtyText(item.qty))}</b> <small>${esc(item.unit)}</small></td><td class="num">${item.minQty ? `${esc(qtyText(item.minQty))} <small>${esc(item.unit)}</small>` : '<small class="hof-muted">—</small>'}</td><td class="num">${item.unitPrice ? esc(priceMoney(item.unitPrice)) : '<small class="hof-muted">—</small>'}</td><td class="num">${esc(money(item.value))}</td><td>${item.lastMove ? esc(HOF.formatDate(item.lastMove)) : '<small class="hof-muted">—</small>'}</td><td class="hof-cash-actions">${move ? `<button type="button" class="hof-mini hof-mini-text" data-quick="in" data-id="${esc(item.id)}" title="Giriş (alım, gelen)">+ Giriş</button><button type="button" class="hof-mini hof-mini-text" data-quick="out" data-id="${esc(item.id)}" title="Çıkış (kullanım, satış)">− Çıkış</button>` : ""}</td></tr>`;
+    const row = item => `<tr data-item="${esc(item.id)}" class="${item.low ? "is-overdue" : ""}" tabindex="0"><td class="hof-plan-no">${esc(item.code || "")}</td><td><b>${esc(item.name)}</b> ${stateBadge(item)}<small>${esc(item.category || "Kategorisiz")}${item.note ? ` · ${esc(item.note)}` : ""}</small></td><td class="num"><b class="hof-stock-qty${item.qty <= 0 ? " is-out" : item.low ? " is-low" : ""}">${esc(qtyText(item.qty))}</b> <small>${esc(item.unit)}</small>${orderedNote(item)}</td><td class="num">${item.minQty ? `${esc(qtyText(item.minQty))} <small>${esc(item.unit)}</small>` : '<small class="hof-muted">—</small>'}</td><td class="num">${item.unitPrice ? esc(priceMoney(item.unitPrice)) : '<small class="hof-muted">—</small>'}</td><td class="num">${esc(money(item.value))}</td><td>${item.lastMove ? esc(HOF.formatDate(item.lastMove)) : '<small class="hof-muted">—</small>'}</td><td class="hof-cash-actions">${move ? `<button type="button" class="hof-mini hof-mini-text" data-quick="in" data-id="${esc(item.id)}" title="Giriş (alım, gelen)">+ Giriş</button><button type="button" class="hof-mini hof-mini-text" data-quick="out" data-id="${esc(item.id)}" title="Çıkış (kullanım, satış)">− Çıkış</button>` : ""}</td></tr>`;
     HOF.swap(root, `<div class="hof-cash-bar"><div class="hof-tabs" role="group" aria-label="Durum">${STATES.map(item => `<button type="button" data-state="${item.id}" aria-pressed="${String(item.id === view.state)}">${item.label}${data && item.id !== "all" ? ` <b>${item.id === "low" ? data.states.low : item.id === "negative" && data.states.negative ? data.states.negative : ""}</b>` : ""}</button>`).join("")}</div>
       <div class="hof-cash-add">${HOF.maliyet?.durum()?.acik ? '<button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="maliyet">Maliyet Hesap Kartı</button>' : ""}${manage ? '<button type="button" class="hof-button hof-button-small" data-act="new">+ Yeni Ürün</button><button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="import" title="Excel dosyasından ya da Google Sheets’ten ürünleri ve mevcut miktarları tek seferde aç">Excel / Sheets’ten Yükle</button>' : ""}</div></div>
       <div class="hof-plans-filters"><input type="search" data-filter="q" value="${esc(view.q)}" placeholder="Ürün adı, Stok Kodu (barkod), kategori ara…" aria-label="Ara"><select data-filter="category" aria-label="Kategori"><option value="">Tüm Kategoriler</option>${(data?.categories || []).map(name => `<option value="${esc(name)}" ${name === view.category ? "selected" : ""}>${esc(name)}</option>`).join("")}</select><select data-filter="sort" aria-label="Sıralama">${SORTS.map(([id, label]) => `<option value="${id}" ${id === view.sort ? "selected" : ""}>${label}</option>`).join("")}</select>${office().outputButtons ? office().outputButtons(listPdfUrl(), "list", "", "Stok Listesi").replace(/<\/span>$/, `${HOF.outputButton({ kind: "xlsx", href: listXlsxUrl(), what: "Stok Listesi", tip: "Stok durumunu Excel olarak indir", attrs: "data-xlsx" })}</span>`) : ""}</div>
@@ -198,6 +198,9 @@
       <p class="hof-edit-meta">Mevcut = girişler − çıkışlar. Kritik seviyenin altına düşen ürün en üstte ve sol menüde uyarıyla görünür. Tutar = miktar × birim fiyat; istenirse Kasa’ya ya da cariye yazılır.</p>
       <div class="hof-actions"><button type="button" class="hof-button" data-close>Kapat</button></div>`);
   }
+
+  // 2.5.8 (S-258-46 = A): açık siparişi olan üründe "Elde 10 · Siparişte 8 · Kalır 2"; alan yalnız böyle üründe gelir, satışı durdurmaz.
+  const orderedNote = item => (item.ordered === undefined || !HOF.offers ? "" : `<small class="hof-stock-ordered">${esc(HOF.offers.orderedText({ available: item.qty, ordered: item.ordered }))}</small>`);
 
   // ---------- Kart ----------
   const payText = move => (move.pay === "cash" ? (move.kind === "in" ? (move.reason === "return" ? "Kasa’dan iade edildi" : "Kasa’dan ödendi") : move.reason === "preturn" ? "Kasa’ya iade alındı" : "Kasa’ya tahsil edildi") : move.pay === "account" ? `Cari: ${move.accountName || "—"}` : "");
@@ -216,7 +219,7 @@
           <span class="hof-plan-toolgroup">${office().outputButtons ? office().outputButtons(cardPdfUrl(item), "card", "Stok Kartı - PDF") : ""}</span>
           ${manage ? '<span class="hof-plan-toolgroup"><button type="button" class="hof-button hof-button-small hof-button-ghost" data-act="edit">Düzenle</button><button type="button" class="hof-button hof-button-small hof-button-ghost hof-button-danger-ghost" data-act="delete">Sil</button></span>' : ""}
         </div></div>
-      <div class="hof-kpis hof-plans-kpis"><div class="hof-cash-balance ${item.low || item.qty < 0 ? "is-late" : ""}"><strong>${esc(qtyText(item.qty))} ${esc(item.unit)}</strong><span>${item.qty < 0 ? "Mevcut (Eksi Stok)" : "Mevcut"}${item.minQty ? ` · kritik ${esc(qtyText(item.minQty))}` : ""}</span></div><div><strong class="hof-cash-in">${esc(qtyText(item.qtyIn))}</strong><span>Toplam Giriş · ${esc(money(item.inAmount))}</span></div><div><strong class="hof-cash-out">${esc(qtyText(item.qtyOut))}</strong><span>Toplam Çıkış · ${esc(money(item.outAmount))}</span></div><div><strong>${esc(money(item.value))}</strong><span>Değer · Birim Fiyat ${esc(priceMoney(item.unitPrice))}</span></div></div>
+      <div class="hof-kpis hof-plans-kpis"><div class="hof-cash-balance ${item.low || item.qty < 0 ? "is-late" : ""}"><strong>${esc(qtyText(item.qty))} ${esc(item.unit)}</strong><span>${item.qty < 0 ? "Mevcut (Eksi Stok)" : "Mevcut"}${item.minQty ? ` · kritik ${esc(qtyText(item.minQty))}` : ""}${orderedNote(item)}</span></div><div><strong class="hof-cash-in">${esc(qtyText(item.qtyIn))}</strong><span>Toplam Giriş · ${esc(money(item.inAmount))}</span></div><div><strong class="hof-cash-out">${esc(qtyText(item.qtyOut))}</strong><span>Toplam Çıkış · ${esc(money(item.outAmount))}</span></div><div><strong>${esc(money(item.value))}</strong><span>Değer · Birim Fiyat ${esc(priceMoney(item.unitPrice))}</span></div></div>
       ${item.note ? `<p class="hof-edit-meta">${esc(item.note)}</p>` : ""}
       <div class="hof-plan-section"><h4>Hareketler <span>${item.moves.length}</span></h4></div>
       <div class="hof-cash-list hof-plans-entries">${item.moves.length ? `<table class="hof-table hof-cash-table"><thead><tr><th>Tarih</th><th>İşlem</th><th class="num">Giriş</th><th class="num">Çıkış</th><th class="num">Kalan</th><th class="num">Birim Fiyat</th><th class="num">Tutar</th><th></th></tr></thead><tbody>${item.moves.map(moveRow).join("")}</tbody></table>` : '<p class="hof-empty">Henüz hareket yok. <b>+ Giriş</b> ile alınanı, <b>− Çıkış</b> ile kullanılanı ya da satılanı girin.</p>'}</div>
@@ -691,6 +694,7 @@
       if (modal && view.mode === "list") renderList();
     });
     HOF.on("live:workspace.changed", change => {
+      if (change?.kind === "offers" && modal) return refreshOpen();
       if (change?.kind !== "stock") return;
       alertsSoon();
       if (!modal) return;
@@ -698,7 +702,7 @@
       refreshOpen();
     });
     // v2.0.11: stok hareketi başka pencereden (Cari kartı, geri yükleme) değişince açık Stok penceresi de yenilenir.
-    HOF.onLedger(["stock"], detail => {
+    HOF.onLedger(["stock", "offers"], detail => {
       if (detail.local) alertsSoon.now();
       else alertsSoon();
       if (!modal || detail.path?.startsWith("/api/workspace/stock")) return;

@@ -586,6 +586,21 @@ export function buildDevirPlan(facts, { option = "borc-alacak" } = {}) {
       row.credit -= minor;
     }
   }
+  // 2.5.8 ET-03 (S-258-13 = A): cari ekstresinde şüpheliye alma / çıkarma satırı da yoktur → özet satırlar onu saymaz; şüpheli hesaba (128) yazılmış tahsilat ve Değersiz ise ekstrede
+  // vardır, sayılır. İki yana aynı tutar eklenip çıkarılır: K bakiyesi ve net değişmez (kalan şüpheli tutar kendi satırındadır — lib/devir/apply.mjs adım 7).
+  for (const entry of entries) {
+    const id = String(entry.id);
+    if (id.startsWith("doubtful-release:")) continue;
+    const take = id.startsWith("doubtful-take:");
+    for (const line of entry.lines || []) {
+      if (!line.party || (take ? !CH_ACCOUNTS.has(line.account) : line.account !== "128")) continue;
+      const row = chByParty.get(line.party)?.get(CH_OF_TYPE[parties.get(line.party)?.type] || "120");
+      if (!row) continue;
+      const minor = (take ? -1 : 1) * (Number(line.credit) || 0);
+      row.debit += minor;
+      row.credit += minor;
+    }
+  }
   const accounts = [];
   const netByParty = new Map();
   const allParties = [...new Set([...parties.keys(), ...chByParty.keys(), ...(facts.obligations ? facts.obligations.keys() : [])])].sort(cmp);
