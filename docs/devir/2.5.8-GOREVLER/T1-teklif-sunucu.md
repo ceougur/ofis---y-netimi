@@ -24,6 +24,9 @@ Komşular: harita-sunucu'daki bütün test adları + sema-kapisi-bs7, geri yükl
 Stok listesi ve ürün önerisi yanıtına, yalnız açık siparişi olan üründe "siparişte" miktarı eklenir (açık siparişlerin faturalanmamış kalanı; 5. adımın toplu sorgusu, satır başına sorgu yok). Satışı durdurmaz, eksi stok sorusunu ve stok değerini değiştirmez; açık siparişi olmayan dosyada yanıt bayt bayt aynı. Ekranı teklif-ekran ajanı yapar.
 S-258-44 ve 45 (kapora, taksit) bu paketin DEĞİL; teklif-fatura paketinindir.
 
+## Yanıtı beklenen (31.12.2026 08.29'da soruldu)
+S-258-52 · Teklif yazmadan sipariş (plan 8b): "YANITLAR"da S-258-52 = A yazılıysa doğrudan sipariş de bu paketin 3. adımında yazılır (`kaydet` ucu `order` türünü de alır; cari ZORUNLU, kaynak teklif boş, durum Açık; kalan, kapatma ve silme kuralları aynı). Yazılı değilse uç yazılmaz, yalnız tabloda kaynak teklif boş olabilir kalır.
+
 ## YANITLAR (ana oturum doldurdu)
 - S-258-44 = A (öneri) · Kaporalı taksitli satış: Kapora önce düşsün, kalan 25.000 taksitlensin: 5 × 5.000.
 - S-258-45 = A (öneri) · Eski borcu da olan müşterinin kaporası: Bugünkü gibi: para en eski borçtan başlasın. İsterseniz tahsilatı sonradan o faturaya bağlarsınız.
