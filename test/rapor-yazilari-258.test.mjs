@@ -5,6 +5,8 @@ import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { accountLedgerOf } from "../server/lib/account-ledger.mjs";
 import { boot } from "./banka-210-ortak.mjs";
+import { at } from "./fixtures/devir-d4b2-ortak.mjs";
+import { devret } from "./fixtures/ikiz-255-ortak.mjs";
 import { islemler, saat } from "./fixtures/para-254-ortak.mjs";
 import { pdfText, xlsxRows } from "./fixtures/rapor-dosya-oku.mjs";
 
@@ -65,5 +67,37 @@ describe("2.5.8 — rapor yazıları", () => {
     assert.equal(pdf.split("Toplam Cari").length, 1, "eski özet adı kalmadı");
     for (const ad of ADLAR) assert.ok(pdf.includes(ad), `PDF özeti: ${ad}`);
     assert.ok(xlsxRows((await side.api.raw("GET", "/api/companies/report.xlsx")).buffer).some(row => ADLAR.every(ad => row.includes(ad))));
+  });
+});
+
+describe("2.5.8 ET-44 ve a3 — devredilmiş dosya ve arşiv yılı", () => {
+  it("kartın kapanan tutarı devirden sonra da ayrı sütunda; Kasa satırında cari iki dosyada da yazar", async () => {
+    const s = saat("2026-12-10");
+    const side = await boot({ now: s.now });
+    try {
+      const company = (await side.api.post("/api/companies", { name: "Devreden" })).data.company.id;
+      const yeni = islemler(side.api, company);
+      const arsiv = islemler(side.api, company, url => `${at(url, company)}&hofArchive=2026`);
+      const cari = await yeni.cari("Kartlı Müşteri");
+      await yeni.kayit(cari, "debt", 600, "2026-12-01");
+      await yeni.kart(cari, "2026-12-01", 600, 3, "2027-01-10", true);
+      await yeni.kayit(cari, "in", 100, "2026-12-02");
+      await yeni.kayit(cari, "credit", 150, "2026-12-03");
+      s.gun("2027-01-05");
+      await devret(side.api, company);
+      await yeni.kayit(cari, "in", 40, "2027-01-05");
+      await yeni.kayit(cari, "credit", 20, "2027-01-05");
+      const kart = async q => {
+        const data = await q.rapor("taksit-kartlari", "planStatus=all");
+        return ["Toplam", "Ödenen", "Alacak Yaz ile Kapanan", "Kalan"].map(ad => data.rows[0][data.headers.indexOf(ad)]);
+      };
+      assert.deepEqual(await kart(arsiv), ["600,00 TL", "100,00 TL", "150,00 TL", "350,00 TL"], "arşiv yılı");
+      assert.deepEqual(await kart(yeni), ["600,00 TL", "140,00 TL", "170,00 TL", "290,00 TL"], "yeni yıl");
+      const kasa = async (q, yil) => (await q.rapor("buyuk-defter", `from=${yil}-01-01&to=${yil}-12-31&glAccount=100`)).rows.slice(1).map(row => [row[1], row[4], row[7]]);
+      assert.deepEqual(await kasa(arsiv, 2026), [["Cari tahsilat", "Kartlı Müşteri · 1", "100,00 TL"]]);
+      assert.deepEqual(await kasa(yeni, 2027), [["Kasa açılışı", "", "100,00 TL"], ["Cari tahsilat", "Kartlı Müşteri · 1", "140,00 TL"]]);
+    } finally {
+      await side.server.close();
+    }
   });
 });
