@@ -199,19 +199,19 @@
       .map(item => {
         const link = offer ? item.order : item.source;
         return `<tr data-offer="${esc(item.id)}" tabindex="0" class="is-${esc(item.state)}">
-          <td>${esc(dayText(item.issueDate))}</td>
-          <td><b>${esc(item.number)}</b>${link ? `<small>${offer ? "Sipariş" : "Teklif"}: ${esc(link.number)}</small>` : ""}</td>
-          <td><b>${esc(item.partyName || "—")}</b>${item.phone ? `<small>${esc(item.phone)}</small>` : ""}</td>
+          <td class="hof-offer-c-date">${esc(dayText(item.issueDate))}</td>
+          <td class="hof-offer-c-no"><b>${esc(item.number)}</b>${link ? `<small>${offer ? "Sipariş" : "Teklif"}: ${esc(link.number)}</small>` : ""}</td>
+          <td class="hof-offer-c-party"><b>${esc(item.partyName || "—")}</b>${item.phone ? `<small>${esc(item.phone)}</small>` : ""}</td>
           <td class="hof-offer-extra">${esc(dayText(offer ? item.validUntil : item.deliveryDate) || "—")}</td>
-          <td>${pill(item.state, item.stateLabel)}</td>
+          <td class="hof-offer-c-state">${pill(item.state, item.stateLabel)}</td>
           <td class="num hof-offer-extra">${esc(curMoney(item.net, item.currency))}</td>
           <td class="num hof-offer-extra">${esc(curMoney(item.vat, item.currency))}</td>
-          <td class="num"><b>${esc(curMoney(item.payable, item.currency))}</b></td></tr>`;
+          <td class="num hof-offer-c-total"><b>${esc(curMoney(item.payable, item.currency))}</b></td></tr>`;
       })
       .join("");
     // Para birimleri birbirine eklenmez: her biri ayrı TOPLAM satırı; süzülen bütün belgelerin toplamıdır.
     const totals = (data?.totals?.byCurrency || [])
-      .map(item => `<tr data-total="${esc(item.currency)}"><td colspan="2"><b>TOPLAM${data.totals.byCurrency.length > 1 ? ` (${esc(item.currency)})` : ""}</b></td><td>${Number(item.count).toLocaleString("tr-TR")} belge</td><td class="hof-offer-extra"></td><td></td><td class="num hof-offer-extra">${esc(curMoney(item.net, item.currency))}</td><td class="num hof-offer-extra">${esc(curMoney(item.vat, item.currency))}</td><td class="num"><b>${esc(curMoney(item.payable, item.currency))}</b></td></tr>`)
+      .map(item => `<tr data-total="${esc(item.currency)}"><td colspan="2" class="hof-offer-c-no"><b>TOPLAM${data.totals.byCurrency.length > 1 ? ` (${esc(item.currency)})` : ""}</b></td><td class="hof-offer-c-party">${Number(item.count).toLocaleString("tr-TR")} belge</td><td class="hof-offer-extra"></td><td class="hof-offer-extra"></td><td class="num hof-offer-extra">${esc(curMoney(item.net, item.currency))}</td><td class="num hof-offer-extra">${esc(curMoney(item.vat, item.currency))}</td><td class="num hof-offer-c-total"><b>${esc(curMoney(item.payable, item.currency))}</b></td></tr>`)
       .join("");
     HOF.swapKeeping(
       root,
@@ -1075,7 +1075,7 @@
   const REASONS = { taxNo: "vergi no aynı", phone: "telefon aynı", name: "ad aynı" };
   function acceptForm(doc) {
     const linked = Boolean(doc.accountId && !doc.accountDeleted);
-    const state = { requestId: HOF.requestId(), candidates: [], canCreate: true, choice: "", expiredOk: false, busy: false, account: null };
+    const state = { requestId: HOF.requestId(), candidates: [], canCreate: true, asked: "", choice: "", expiredOk: false, busy: false, account: null };
     const why = fromOrder() ? "" : "Kaydet ve Hemen Faturala: faturaya dönüştürme bu sürümde henüz açılmadı.";
     const box = HOF.modal({
       title: "Teklif Kabul Edildi",
@@ -1110,7 +1110,7 @@
       const slot = form.querySelector("[data-candidates]");
       if (!slot || !state.candidates.length) return;
       const option = (value, title, note) => `<label class="hof-offer-candidate"><input type="radio" name="candidate" value="${esc(value)}" ${state.choice === value ? "checked" : ""}><span><b>${esc(title)}</b><small>${esc(note)}</small></span></label>`;
-      slot.innerHTML = `<h4>Bu Müşteri Kayıtlı Olabilir</h4>${state.candidates
+      slot.innerHTML = `<h4>Bu Müşteri Kayıtlı Olabilir</h4><p>${esc(state.asked)}</p>${state.candidates
         .map(item => option(item.id, `${item.name}${item.refNo ? ` · No ${item.refNo}` : ""}`, [item.phone, item.taxNo ? `Vergi No ${item.taxNo}` : "", item.typeLabel, `bakiye ${HOF.formatMoney(item.balance)}`, (item.reasons || []).map(reason => REASONS[reason]).filter(Boolean).join(", ")].filter(Boolean).join(" · ")))
         .join("")}${state.canCreate ? option("new", "Yeni Cari Aç", "Teklifteki bilgilerle ayrı bir cari açılır") : '<small class="hof-muted">Yeni cari açmak için Cari Yönetimi yetkisi gerekir; listeden ya da aşağıdaki kutudan bir cari seçin.</small>'}`;
     }
@@ -1159,10 +1159,10 @@
         const data = failure.data || {};
         if (data.code === "offer-expired") again = await HOF.confirm({ title: "Teklifin Süresi Doldu", message: failure.message, confirmLabel: "Yine de Kabul Et", safeFocus: true });
         else if (data.code === "account-candidates") {
-          Object.assign(state, { candidates: data.candidates || [], canCreate: data.canCreate !== false, choice: "" });
+          Object.assign(state, { candidates: data.candidates || [], canCreate: data.canCreate !== false, choice: "", asked: failure.message });
           renderCandidates();
           form.querySelector('[name="candidate"]')?.focus();
-          error.textContent = failure.message;
+          form.querySelector("[data-candidates]").scrollIntoView({ block: "nearest" });
         } else if (["offer-accepted", "offer-stale", "offer-rejected", "offer-missing"].includes(data.code)) {
           box.close();
           HOF.toastError(failure);
