@@ -1396,6 +1396,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const decrease = doc.account?.id && doc.account.id !== existing.accountId ? Number(existing.tryPayable) || 0 : roundMoney((Number(existing.tryPayable) || 0) - c2(doc.money.payable));
       const coverPre = (existing.kind === "sale" || existing.kind === "smm") && !existing.planId && decrease > 0.005 && plans()?.hasShrinkableCover?.(existing.accountId) ? coverState(existing.id) : null;
       const coverShares = coverPre ? plans().invoiceShares(existing.accountId, existing.id, user) : null;
+      const coverWas = coverPre ? plans().coverBefore(user, existing.accountId) : null;
       // 2.5.1 M2 tur 2 — S-DKM2-2 = A: satıştan iadenin Düzenle'si (iade büyüdü) cariyi Değersiz Alacak satırı varken eksiye götürüyorsa 409; öncesi Düzenle'den önceki bakiye.
       // 2.5.1 M2 tur 3 — S-M2T2-2 = A ("iade gibi reddedilsin (S241 = A ile tutarlı)"): borç yönlü belgenin (satış faturası, SMM, alıştan iade) Düzenle'si TUTARI düşürüyorsa ya da cari değişiyorsa
       // (borç bu cariden çıkar) aynı denetim — eski cari için. Tutarı düşmeyen Düzenle denetlenmez: aynı Düzenle'de eklenen peşin tahsilat bir tahsilattır (sıradan tahsilat da reddedilmez).
@@ -1444,8 +1445,8 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       // (ölçüm önceki kayıtlarla — iade kaydının ölçümüyle aynı sıra).
       const keepCuts = editCutsFor(existing, doc, decrease);
       if (coverPre && (Object.keys(coverPre.coveredBy).length || coverShares.size)) {
-        const cut = shrinkCoversByEdit(user, coverPre, touched, `Fatura düzenlendi ${existing.number}`, decrease, coverShares);
-        if (keepCuts && (Object.keys(cut.cuts).length || keepCuts.length)) putEditCuts(existing.id, [...keepCuts, { at: now(), date: today(), amount: roundMoney(decrease), cuts: cut.cuts, items: cut.items }]);
+        const cut = shrinkCoversByEdit(user, coverPre, touched, `Fatura düzenlendi ${existing.number}`, decrease, coverShares, coverWas);
+        if (keepCuts && (Object.keys(cut.cuts).length || keepCuts.length)) putEditCuts(existing.id, [...keepCuts, { at: now(), date: today(), amount: roundMoney(decrease), ...cut }]);
       } else if (keepCuts?.length && decrease > 0.005) putEditCuts(existing.id, [...keepCuts, { at: now(), date: today(), amount: roundMoney(decrease), cuts: {}, items: {} }]);
       // Son durum denetimi — stok: düzenleme bir ürünü eksiye düşürdüyse (ya da eksiyi büyüttüyse) sorulur.
       if (!force.stock) {
@@ -2610,7 +2611,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // Yeniden hesapta kural: işaret true VE güncel kilit zinciri hâlâ kapsıyor (kilit kalkınca / geri alınınca kural düşer — KS35-1 = A, 4b-3 #12).
   const LOCK_AWARE = "lockAwareReturn";
   // İadenin taksit kartlarında yaptığı kesimin kaydı (payment_json alanları; 2.5.5 G7: iadenin yalnız açıklaması düzeltilince aynen taşınır).
-  const RETURN_CUT_FIELDS = [LOCK_AWARE, "coverCuts", "coverCutItems", "ownCutItems", "ownCut", "keptCovers", "keptCoverItems", "keptCut", "keptSplits", "heldCutItems"];
+  const RETURN_CUT_FIELDS = [LOCK_AWARE, "coverCuts", "coverCutItems", "ownCutItems", "ownCut", "keptCovers", "keptCoverItems", "keptCut", "keptSplits", "heldCutItems", "coverFreed"];
   const returnCutsOf = json => Object.fromEntries(Object.entries(parseJson(json, {})).filter(([key]) => RETURN_CUT_FIELDS.includes(key)));
   const hasCuts = (json, ...keys) => {
     const payment = parseJson(json, {});
@@ -3356,7 +3357,14 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     // Geri ödenen kısım borcu düşürmez (G1): K1'den beri kapama onu asıl faturaya hiç mahsup etmez, kartın payındaki azalış yalnız
     // mahsup edilen kısımdır (önceden — K1 öncesi kural, yalnız testlerde — azalıştan geri ödeme ayrıca düşülüyordu).
     let refund = legacyClosing && returnId ? refundOf(returnId) : 0;
-    for (const planId of keptReturn ? [] : Object.keys(pre.coveredBy)) {
+    // S-258-62 = A: iade kendi işinin kartından düşer (plans.cutOwnCover); o yol geçerli değilse aşağıdaki ölçüler.
+    const own = returnId && !keptReturn && !pre.past && !legacyClosing ? cutCoverOf(user, pre.row.accountId, pre.row.id, plans().coverBefore(user, pre.row.accountId, returnId), note) : null;
+    if (own) {
+      cuts[own.id] = own.cut;
+      cutItems[own.id] = own.items;
+      touched.plans.add(own.id);
+    }
+    for (const planId of keptReturn || own ? [] : Object.keys(pre.coveredBy)) {
       let delta = roundMoney((pre.coveredBy[planId] || 0) - (post.coveredBy[planId] || 0));
       const offset = Math.min(refund, Math.max(0, delta));
       delta = roundMoney(delta - offset);
@@ -3396,7 +3404,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
     if (returnId && ownCut > ownLog.reduce((sum, item) => sum + item.take, 0) + 0.005) store.run("UPDATE invoices SET payment_json = json_set(payment_json, '$.ownCut', json(?)) WHERE id = ?", JSON.stringify({ [pre.row.planId]: ownCut }), returnId);
     // Kapsayan kartın az önceki kesintisi de önce yazılır: kuyruk kartın iadeden önceki büyüklüğünü bu kayıttan okur.
     if (returnId && Object.keys(cuts).length) store.run("UPDATE invoices SET payment_json = json_set(payment_json, '$.coverCuts', json(?)) WHERE id = ?", JSON.stringify(cuts), returnId);
-    if (plans()?.trimCovers) {
+    if (!own && plans()?.trimCovers) {
       const done = roundMoney(ownLog.reduce((sum, item) => sum + item.take, 0) + Object.values(cuts).reduce((sum, value) => sum + value, 0));
       const amount = Number(returnId ? store.get("SELECT try_payable AS amount FROM invoices WHERE id = ?", returnId)?.amount : 0) || 0;
       for (const plan of plans().trimCovers(pre.row.accountId, user, note, { ...(returnId ? { returnId, originalId: pre.row.id, limit: Math.max(0, roundMoney(amount - done)) } : {}), ...(keptIds.length ? { keep: keptIds, keepShare: keptCovers } : {}) })) {
@@ -3409,7 +3417,7 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
       const payment = parseJson(store.get("SELECT payment_json AS j FROM invoices WHERE id = ?", returnId)?.j, {});
       const hadKept = payment.keptCovers !== undefined;
       if (Object.keys(cuts).length || ownItems || keptIds.length || hadKept) {
-        const next = { ...payment, ...(Object.keys(cuts).length ? { coverCuts: cuts, coverCutItems: cutItems } : {}), ...(ownItems ? { ownCutItems: ownItems } : {}) };
+        const next = { ...payment, ...(Object.keys(cuts).length ? { coverCuts: cuts, coverCutItems: cutItems } : {}), ...(own?.freed > 0.005 ? { coverFreed: { [own.id]: own.freed } } : {}), ...(ownItems ? { ownCutItems: ownItems } : {}) };
         if (keptIds.length) next.keptCovers = keptCovers;
         else delete next.keptCovers;
         // 2.5.3 P1d: kaydın dağılımı keptCovers'la birlikte; Düzenle yeni yazım anıdır (undoReturnCuts eski kesintileri — kilit kalkınca yapılan dahil — geri büyüttü): keptCut düşer.
@@ -3596,8 +3604,15 @@ export function registerInvoiceRoutes(router, { store, bank, auth, audit, events
   // carinin borcundan büyük kalan kartlar iadedeki gibi kırpılır (trimCovers). Kesim kaydı yazılmaz (iade belgesi yok; artırma kartı büyütmez — SK-42 (b) bugünkü davranış).
   // limit: faturanın azalan tutarı — kart payındaki azalış onu aşamaz (Düzenle'deki öbür değişiklik — ör. eklenen peşin — kartı küçültmez).
   // S241 = A (§20.1): dönüş — kesilen tutar ve taksitler kart kart (iade belgesinin coverCuts / coverCutItems'ı gibi; çağıran faturanın editCuts kaydına yazar).
-  function shrinkCoversByEdit(user, pre, touched, note, limit = Infinity, shares = null) {
+  // S-258-62 = A: faturanın borcu before.change kadar azaldı — fatura tek bir Mevcut Borç kartındaysa o kart küçülür (plans.cutOwnCover); değilse null.
+  const cutCoverOf = (user, accountId, invoiceId, before, note) => (before?.view ? plans().cutOwnCover(user, accountId, before, { key: `inv:${invoiceId}`, amount: before.change, note }) : null);
+  function shrinkCoversByEdit(user, pre, touched, note, limit, shares, before) {
     const out = { cuts: {}, items: {} };
+    const own = cutCoverOf(user, pre.row.accountId, pre.row.id, { ...before, change: limit }, note);
+    if (own) {
+      touched.plans.add(own.id);
+      return { cuts: { [own.id]: own.cut }, items: { [own.id]: own.items }, ...(own.freed > 0.005 ? { freed: { [own.id]: own.freed } } : {}) };
+    }
     const post = coverState(pre.row.id);
     if (!post) return out;
     let room = limit;

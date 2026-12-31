@@ -93,7 +93,7 @@ export function editCutsOf(value) {
   if (!Array.isArray(list)) return [];
   return list
     .filter(record => record && typeof record === "object")
-    .map(record => ({ at: String(record.at || ""), date: String(record.date || String(record.at || "").slice(0, 10)), amount: Math.max(0, Number(record.amount) || 0), cuts: record.cuts && typeof record.cuts === "object" ? record.cuts : {}, items: record.items && typeof record.items === "object" ? record.items : {} }))
+    .map(record => ({ at: String(record.at || ""), date: String(record.date || String(record.at || "").slice(0, 10)), amount: Math.max(0, Number(record.amount) || 0), cuts: record.cuts && typeof record.cuts === "object" ? record.cuts : {}, items: record.items && typeof record.items === "object" ? record.items : {}, ...(record.freed && typeof record.freed === "object" ? { freed: record.freed } : {}) }))
     .filter(record => /^\d{4}-\d{2}-\d{2}$/.test(record.date));
 }
 const fromCents = value => Math.round(value) / 100;
@@ -115,7 +115,7 @@ export function withEditCuts(input) {
     records.forEach((record, n) => {
       const id = `${EDIT_CUT_PREFIX}${invoice.id}:${n}`;
       ids.add(id);
-      extra.push({ id, kind: "sale_return", status: "issued", payable: record.amount, originalId: invoice.id, dueDate: "", planId: "", issuedAt: record.at, coverCuts: record.cuts, editCut: true });
+      extra.push({ id, kind: "sale_return", status: "issued", payable: record.amount, originalId: invoice.id, dueDate: "", planId: "", issuedAt: record.at, coverCuts: record.cuts, coverFreed: record.freed, editCut: true });
       if (centsOf(record.amount) > 0) lines.push({ id: `${id}:line`, origin: "invoice", kind: "credit", sourceId: id, date: record.date, at: record.at, label: "Fatura Düzenlemesi", note: "", method: "", debit: 0, credit: fromCents(centsOf(record.amount)) });
     });
   }

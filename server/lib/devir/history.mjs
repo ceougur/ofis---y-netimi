@@ -29,7 +29,7 @@ const METHODS = ["", "cash", "bank", "card"];
 const EVENTS = ["", "receive", "issue", "endorse", "bounce"];
 const DOC_KINDS = ["sale", "purchase", "sale_return", "purchase_return", "smm"];
 const STATUSES = ["issued", "cancelled"];
-const EXTRAS = ["coverCuts", "editCuts", "lockMark", "heldCuts", "keptCovers", "keptSplits", "ownCuts"];
+const EXTRAS = ["coverCuts", "editCuts", "lockMark", "heldCuts", "keptCovers", "keptSplits", "ownCuts", "coverFreed"];
 // Listede olmayan değer metin olarak yazılır (biçim, yeni bir tür eklendiğinde onu kaybetmez).
 const code = (list, value) => (list.includes(value) ? list.indexOf(value) : String(value ?? ""));
 const uncode = (list, value) => (typeof value === "number" ? list[value] : value);
