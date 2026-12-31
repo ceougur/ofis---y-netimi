@@ -7,6 +7,7 @@ import { parseAmount, roundMoney } from "./money.mjs";
 import { isIsoDate } from "./period.mjs";
 import { classifyTaxId } from "./tax-id.mjs";
 import { unitLabel } from "./units.mjs";
+import { waNumber } from "./whatsapp/alici.mjs";
 
 export const MAX_LINES = 500;
 export const PREFIX = Object.freeze({ offer: "TKF", order: "SIP" });
@@ -19,6 +20,28 @@ export const PARTY_FIELDS = Object.freeze({
   name: [160, "Firma / Ad Soyad"], contact: [120, "Yetkili"], phone: [60, "Telefon"], email: [160, "E-Posta"], address: [500, "Adres"], city: [80, "İl"], district: [80, "İlçe"],
   postalCode: [10, "Posta Kodu"], country: [80, "Ülke"], taxOffice: [120, "Vergi Dairesi"], taxNo: [20, "Vergi No"],
 });
+
+// Türk numarası: alan kodu (hangi ayraçla yazılırsa yazılsın: "0535/111…", "(0212) - 411…") + 7 hane. Sonrası ("dahili 12", "(2)", "-12") numaraya girmez.
+const TR_PHONE = /(?<!\d)(?:(?:\+|00)?90[\s().-]{0,3})?(?:\(?0\)?[\s().-]{0,2})?\(?([2-58]\d{2})[\s()./–—-]{0,4}(\d(?:[\s().–—-]{0,3}\d){6})(?!\d)/g;
+/** Kutudaki numaralar, "aynı telefon mu?" sorusu için: yazımı farklı aynı numara aynı anahtarı, başka numara başka anahtarı verir. Birden çok olabilir; yurt dışı numara "+" ile durur. */
+export function phoneKeys(value) {
+  const keys = new Set();
+  const local = String(value || "").replace(/(^|[,;/|\r\n])([^\d+,;/|\r\n]*(?:\+|00)[\s(]*(?!90)[1-9][^,;/|\r\n]*)/g, (all, start, part) => {
+    const { wa, valid } = waNumber(part.replace(/(\d)\s*[^\d\s().–—-].*$/u, "$1"));
+    if (valid) keys.add(`+${wa}`);
+    return valid ? start : all;
+  });
+  const rest = local.replace(TR_PHONE, (_, area, number) => {
+    keys.add(area + number.replace(/\D/g, ""));
+    return "\n";
+  });
+  // Tam numara olmayan yazı ("444 0 532", alan kodu yazılmamış "411 22 36") yalnız kendisiyle aynıysa tutar; yedi haneden kısası sayılmaz.
+  for (const part of rest.split(/[,;/|\r\n]/)) {
+    const digits = part.replace(/\D/g, "");
+    if (digits.length >= 7) keys.add(digits.replace(/^0/, ""));
+  }
+  return keys;
+}
 
 const limitedField = (value, max, label, field) => {
   const result = text(value);
@@ -57,8 +80,9 @@ const numberOf = (value, label, field, { min = 0, max = 1e12, ...extra } = {}) =
   return number;
 };
 export const qtyInput = (value, at, line, { zero = false } = {}) => {
-  const qty = typeof value === "number" ? value : parseQty(value);
-  if (!Number.isFinite(qty) || qty < 0 || (!zero && qty <= 0) || qty > 1e9) throw invalid(`${at}: miktar sıfırdan büyük olmalı.`, "qty", { line });
+  // Boş ya da rakamsız yazı sıfır sayılmaz.
+  const qty = typeof value === "number" ? value : /\d/.test(String(value ?? "")) ? parseQty(value) : Number.NaN;
+  if (!Number.isFinite(qty) || qty < 0 || (!zero && qty <= 0) || qty > 1e9) throw invalid(`${at}: ${zero ? "kabul edilen miktarı yazın; siparişe girmeyecekse 0 yazın" : "miktar sıfırdan büyük olmalı"}.`, "qty", { line });
   return Math.round(qty * 1000) / 1000;
 };
 
@@ -145,7 +169,8 @@ const TERMS = Object.freeze({ paymentTerms: [500, "Ödeme Koşulu"], deliveryTer
 export function headInput(body, { kind, existing = null, today, validDays, pricesIncludeVat }) {
   const own = kind === "order" ? "Sipariş" : "Teklif";
   const pick = key => (body[key] === undefined ? existing?.[key] : body[key]);
-  const issueDate = dateInput(pick("issueDate") || today, `${own} tarihi`, "issueDate", { required: true });
+  // Gövdede hiç yoksa bugün; boş ya da takvimde olmayan gün bugün sayılmaz.
+  const issueDate = dateInput(pick("issueDate") === undefined ? today : pick("issueDate"), `${own} tarihi`, "issueDate", { required: true });
   let validUntil = "";
   if (kind === "offer") {
     const given = pick("validUntil");
