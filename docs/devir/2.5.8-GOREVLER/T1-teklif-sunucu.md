@@ -20,8 +20,9 @@ Teklif ve siparişin her ucu çağrılır; önce / sonra `account_entries`, `sto
 Komşular: harita-sunucu'daki bütün test adları + sema-kapisi-bs7, geri yükleme testleri (ders 10), devir-d4b1-sinif, devir-d4a13-sifirla-kapsam, gecmis-turleri-257, izin testleri, fatura-215 / 217, ebelge testleri (PDF).
 10.000 teklifli dosyada liste ≤ 1 sn; satır başına sorgu yok.
 
-## BEKLER
-S-258-46 (stokta "Siparişte" bilgisi) yanıtlanmadan stok listesine dokunulmaz. S-258-44, 45 bu paketi ilgilendirmez.
+## Son adım: "Siparişte" bilgisi (S-258-46 = A)
+Stok listesi ve ürün önerisi yanıtına, yalnız açık siparişi olan üründe "siparişte" miktarı eklenir (açık siparişlerin faturalanmamış kalanı; 5. adımın toplu sorgusu, satır başına sorgu yok). Satışı durdurmaz, eksi stok sorusunu ve stok değerini değiştirmez; açık siparişi olmayan dosyada yanıt bayt bayt aynı. Ekranı teklif-ekran ajanı yapar.
+S-258-44 ve 45 (kapora, taksit) bu paketin DEĞİL; teklif-fatura paketinindir.
 
 ## YANITLAR (ana oturum doldurdu)
 - S-258-44 = A (öneri) · Kaporalı taksitli satış: Kapora önce düşsün, kalan 25.000 taksitlensin: 5 × 5.000.

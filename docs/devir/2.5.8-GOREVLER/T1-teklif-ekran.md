@@ -4,7 +4,7 @@ Ad: `teklif-ekran` · Dal: `ajan-258-teklif-ekran` · Taban: teklif-sunucu ajan�
 2.5.8'in içindedir (S-258-6 = B, tek sürüm); çalışma dalına ana oturum alır. `hof-invoices.js`'te aynı anda KART A ve STOK-BANKA çalışıyor: orada yalnız `TABS` çevresi ve "+ Yeni" kaydı değişir.
 
 ## Yapılacak
-1. **Yer** (S-258-47'nin yanıtına göre; öneri A): Fatura penceresinin üstünde Faturalar · Teklifler · Siparişler; "+ Yeni" menüsünde ve Hızlı Arama'da "Yeni Teklif". Sol menüye kalem EKLENMEZ (menü sırası ve sığması testlerle kilitli).
+1. **Yer** (S-258-47 = A): Fatura penceresinin üstünde Faturalar · Teklifler · Siparişler; "+ Yeni" menüsünde ve Hızlı Arama'da "Yeni Teklif". Sol menüye kalem EKLENMEZ (menü sırası ve sığması testlerle kilitli).
 2. **`client/assets/hof-teklif.js`**: liste (durum süzgeci, tarih, arama, alt TOPLAM, 200'er sayfa, PDF / Excel), form, belge görünümü. Kalem satırı sade yazılır: stoktan öneri (barkod + Enter, Tab), serbest satır, miktar, birim, fiyat, iskonto, KDV. Çalışan fatura formu ORTAKLAŞTIRILMAZ, ona dokunulmaz.
 3. **Alıcı**: "Cariden Seç" ya da elle Firma / Ad Soyad, Yetkili, Telefon, E-Posta, Adres, İl, İlçe, Vergi Dairesi, Vergi No. Yalnız ad zorunlu.
 4. **Koşullar**: Teklif Tarihi, Geçerlilik Tarihi (hazır 15 gün), Ödeme Koşulu, Teslim, Not. Döviz seçilince kur İSTENMEZ.
@@ -12,7 +12,8 @@ Ad: `teklif-ekran` · Dal: `ajan-258-teklif-ekran` · Taban: teklif-sunucu ajan�
 6. **Sipariş görünümü**: Sipariş / Faturalanan / Kalan kolonları, bağlı faturalar (tıklayınca açılır), "Taslakta" bilgisi, "+ Tahsilat" (bugünkü pencere, açıklaması dolu), Kalanı Kapat / Yeniden Aç. "Faturaya Dönüştür" düğmesi `HOF.invoices.fromOrder(id)` çağırır; bu işlev teklif-fatura ajanının işidir, o gelene kadar düğme pasif ve nedeni yazılı durur (yayına böyle çıkmaz).
 7. **Paylaşma**: PDF, Excel, Yazdır, WhatsApp, E-Posta: fatura penceresindeki kalıp (dosya iner, hazır metinli sohbet açılır). Metin tarihe uygun: "15.01.2027 tarihine kadar geçerlidir."
 8. **Görünmezlik**: `LEDGER_PATHS`, `ARCHIVE_READ_PERMISSIONS`, `ARCHIVE_WRITE_FLAGS`, yetki gizleme kuralı, arşiv yılında salt okunur.
-9. **Kılavuz metni** (HTML'e DOKUNULMAZ): `docs/devir/2.5.8-DEVAM/teklif-ekran/KILAVUZ.md`; yeri 13. Fatura içinde, e-Fatura başlığından önce.
+9. **"Siparişte" bilgisi** (S-258-46 = A): açık siparişi olan üründe Stok listesinde / kartında ve teklif ile fatura formunun ürün önerisinde "Elde 10 · Siparişte 8 · Kalır 2". Sayı sunucunun alanından gelir, ekranda hesaplanmaz; açık siparişi olmayan üründe hiçbir şey değişmez; satışı durdurmaz.
+10. **Kılavuz metni** (HTML'e DOKUNULMAZ): `docs/devir/2.5.8-DEVAM/teklif-ekran/KILAVUZ.md`; yeri 13. Fatura içinde, e-Fatura başlığından önce.
 
 ## Görünüm
 1366 × 768'de kaydırmadan başlık + ilk kalemler görünür; 390 × 844'te yana taşma yok (kalem satırı karta dönüşür). Kolonlar kendi sınıfıyla (`.hof-inv-lines`'ın `nth-child` genişlikleri kullanılmaz). Yeni düğme ve kutular komşusuyla aynı görünür (ders 57), hesaplanmış stille tutulur.
