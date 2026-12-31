@@ -261,6 +261,32 @@ describe("Şüpheliye almadan önce girilmiş aynı günkü tahsilat (ET-19)", (
     assert.deepEqual(await normal(C), ["100:-"]);
   });
 
+  it("yanlış alınmış eski kayıt silinince hiç alınmamış gibi: aynı gün önce ödenen para sonraki kayıttan düşmez; geri yüklenince eski hâline döner", async () => {
+    const [C, ikiz, U] = [await cari("Yanlış Eski Kayıt"), await cari("Yanlış Eski Kayıt İkizi"), await cari("Kutusu Kaldırılmış")];
+    const eski = (await p.supheli(C, 100, "2026-11-05")).record.id;
+    for (const id of [C, ikiz]) {
+      await p.kayit(id, "in", 60, GUN);
+      await p.supheli(id, 300, GUN);
+    }
+    assert.deepEqual([await hal(C), await hal(ikiz)], [[[440, 100, [40, 300]], ["60:-"]], [[440, 140, [300]], ["60:işaretli"]]]);
+    await p.ok("eski kayıt silinir", p.api.del(p.w(`accounts/${C}/doubtful/${eski}`)));
+    assert.deepEqual(await hal(C), await hal(ikiz), "ikizi gibi");
+    await p.ok("önceki güne", duzelt(C, { date: ONCE }));
+    assert.deepEqual(await hal(C), [[440, 140, [300]], ["60:-"]], "işaret programındır, düzeltince yeniden belirlenir");
+    await p.ok("geri", duzelt(C, { date: GUN }));
+    assert.deepEqual(await hal(C), await hal(ikiz), "yine ikizi gibi");
+    const list = await p.ok("Silinenler", p.api.get(at("/api/admin/trash", company)));
+    await p.ok("geri yükle", p.api.post(at("/api/admin/trash/restore", company), { id: (list.items || list).find(row => row.kind === "doubtful" && row.title === "Yanlış Eski Kayıt").id, force: true }));
+    assert.deepEqual(await hal(C), [[440, 100, [40, 300]], ["60:-"]], "geri yüklenince");
+    // Kullanıcı kutuyu kendisi kaldırdıysa iki kayıttan biri silinince de kalkık kalır.
+    await p.kayit(U, "in", 60, GUN);
+    const ilk = (await p.supheli(U, 100, GUN)).record.id;
+    await p.supheli(U, 300, GUN);
+    await p.ok("kutu kaldırılır", duzelt(U, { doubtfulSkip: false }));
+    await p.ok("ilki silinir", p.api.del(p.w(`accounts/${U}/doubtful/${ilk}`)));
+    assert.deepEqual(await hal(U), [[440, 200, [240]], ["60:-"]]);
+  });
+
   it("geriye tarihli alma: o günkü ödeme düşmez, sonraki günkü düşer", async () => {
     const C = await cari("Geriye Tarihli");
     await p.kayit(C, "in", 100, "2026-11-05");
