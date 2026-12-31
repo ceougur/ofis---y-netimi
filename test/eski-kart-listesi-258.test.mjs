@@ -6,12 +6,12 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { after, before, describe, it } from "node:test";
 import { islemler, saat } from "./fixtures/para-254-ortak.mjs";
-import { CURRENT, bootVersion } from "./guvenilirlik/surumler.mjs";
+import { CURRENT, bootVersion, tagsAvailable } from "./guvenilirlik/surumler.mjs";
 
 process.env.HUKUK_LICENSE_URL ||= "http://127.0.0.1:9";
 const RAPOR = "kontrol-edilecek-taksit-kartlari";
 
-describe("2.5.8 — eski sürümün küçülttüğü kartlar listelenir", { timeout: 300_000 }, () => {
+describe("2.5.8 — eski sürümün küçülttüğü kartlar listelenir", { timeout: 300_000, skip: tagsAvailable(["v2.5.6", "v2.5.7"]) ? false : "v2.5.6 / v2.5.7 etiketi yok" }, () => {
   const root = mkdtempSync(path.join(tmpdir(), "destekofis-test-kart258-"));
   const s = saat("2026-11-01");
   let sunucu, p, eskiSayilar;
