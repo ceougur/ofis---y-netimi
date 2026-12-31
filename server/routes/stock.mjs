@@ -459,15 +459,39 @@ export function registerStockRoutes(router, { store, bank, auth, audit, events, 
     audit(user, RETURN_CUTS, moveId, { accountId: record.accountId || "", cuts: {}, items: {}, undone: true });
     return grown;
   }
+  const lastCuts = moveId => parseJson(store.get("SELECT payload_json AS j FROM audit_events WHERE type = ? AND entity_id = ? ORDER BY rowid DESC LIMIT 1", RETURN_CUTS, moveId)?.j, {})?.cuts || {};
   // S-258-14 = A (ET-14): since'ten sonra yazılmış stoktan iadelerin kesimi geri alınır, action yapılır, iadeler yazım sırasıyla kartı yeniden keser (Düzelt'teki yolun aynısı). Kart o
-  // sırada borçsuz kaldığı için hiçbir şey kesmemiş iade de girer: borç silinmemiş olsaydı kesecekti.
-  function recutReturns(user, accountId, since, action) {
-    const moves = store.all("SELECT id, item_id AS itemId, kind, qty, unit_price AS unitPrice, amount, reason, note FROM stock_moves WHERE account_id = ? AND kind = 'in' AND reason = 'return' AND pay = 'account' AND created_at > ? ORDER BY created_at, rowid", accountId, since);
-    for (const move of [...moves].reverse()) undoReturnCuts(user, move.id, "Borç Yaz geri yüklendi");
-    return action(() => moves.flatMap(move => {
-      const item = store.get("SELECT id, name, unit FROM stock_items WHERE id = ?", move.itemId) || { name: "", unit: "" };
-      return trimReturn(user, move.id, accountId, accountNote(item, move)).map(plan => plan.id);
-    }));
+  // sırada borçsuz kaldığı için hiçbir şey kesmemiş iade de girer: borç silinmemiş olsaydı kesecekti. Geri yüklenen borcun kartlarına (planIds) hiç dokunmayan ve yeniden kesilince de aynı karttan
+  // aynı tutarı kesen iade, sonrasında para alınmış ya da alacak yazılmışsa yerinde kalır: kestiği taksitler o paraya göre yer değiştirmez. Bunu görmek için bir kez denenir (iç işlem), öylesi varsa deneme geri alınıp onsuz yapılır.
+  function recutReturns(user, accountId, since, planIds, action) {
+    const moves = store.all("SELECT id, item_id AS itemId, kind, qty, unit_price AS unitPrice, amount, reason, note, created_at AS createdAt FROM stock_moves WHERE account_id = ? AND kind = 'in' AND reason = 'return' AND pay = 'account' AND created_at > ? ORDER BY created_at, rowid", accountId, since);
+    const recut = rows => {
+      for (const move of [...rows].reverse()) undoReturnCuts(user, move.id, "Borç Yaz geri yüklendi");
+      return action(() => rows.flatMap(move => {
+        const item = store.get("SELECT id, name, unit FROM stock_items WHERE id = ?", move.itemId) || { name: "", unit: "" };
+        return trimReturn(user, move.id, accountId, accountNote(item, move)).map(plan => plan.id);
+      }));
+    };
+    const before = new Map(moves.map(move => [move.id, lastCuts(move.id)]));
+    const paidSince = move => store.get("SELECT 1 AS found FROM account_entries WHERE account_id = ? AND kind <> 'debt' AND COALESCE(source, '') <> 'stock' AND created_at > ? LIMIT 1", accountId, move.createdAt);
+    const apart = moves.filter(move => Object.keys(before.get(move.id)).length && !Object.keys(before.get(move.id)).some(id => planIds.includes(id)) && paidSince(move));
+    if (!apart.length) return recut(moves);
+    const settled = new Set();
+    const stop = new Error("deneme");
+    try {
+      return store.tx(() => {
+        const result = recut(moves);
+        for (const move of apart) {
+          const [was, is] = [before.get(move.id), lastCuts(move.id)];
+          if (Object.keys(was).length === Object.keys(is).length && Object.entries(was).every(([id, cut]) => Math.abs(Number(cut) - (Number(is[id]) || 0)) < 0.005)) settled.add(move.id);
+        }
+        if (settled.size) throw stop;
+        return result;
+      });
+    } catch (error) {
+      if (error !== stop) throw error;
+      return recut(moves.filter(move => !settled.has(move.id)));
+    }
   }
   function syncAccount(user, item, moveId, move, previousAccountId = "") {
     const service = accounts();
