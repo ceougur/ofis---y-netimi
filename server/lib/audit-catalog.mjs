@@ -38,6 +38,8 @@ export const AUDIT_LABELS = Object.freeze({
   "whatsapp.connection.removed": "WhatsApp bağlantısını kaldırdı",
   "whatsapp.connection.tested": "WhatsApp bağlantısını sınadı",
   "whatsapp.token.expired": "WhatsApp erişim belirtecinin süresi doldu",
+  "whatsapp.ledger.set_aside": "Bozuk WhatsApp gönderim kaydını kenara aldı",
+  "whatsapp.token.renewed": "WhatsApp bağlantısının süresi kendiliğinden uzatıldı",
   "whatsapp.embedded.steps": "WhatsApp'ı Bağla adımlarını yürüttü",
   "whatsapp.hook.registered": "WhatsApp durum bildirimini açtı",
   "whatsapp.hook.failed": "WhatsApp durum bildirimi açılamadı",

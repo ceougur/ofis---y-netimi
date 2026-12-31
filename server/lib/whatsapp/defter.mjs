@@ -30,7 +30,7 @@
 import { mkdirSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import path from "node:path";
-import { openDatabase, probeWritableDb } from "../db.mjs";
+import { assertSoundFile, isBrokenFile, openDatabase, PROBE_CLOSED, probeWritableDb, setAsideDatabase } from "../db.mjs";
 import { checkpoint, openErasureRequests, wamidDigest, wamidForms, withSecureDelete } from "./saklama.mjs";
 
 export const WA_LEDGER_FILE = "whatsapp-gonderim.sqlite";
@@ -237,10 +237,38 @@ export const DAY_MS = 86_400_000;
 // YALNIZ TESTLER İÇİN (İş Z, 2.4.8): R3 sorgusunun metni — test/whatsapp-onizleme-olcek-248.test.mjs sorgu planını (EXPLAIN QUERY PLAN) denetler. Program kullanmaz.
 export const SENT_BEFORE_SQL_YALNIZ_TEST = SENT_BEFORE_SQL;
 
+export const WA_LEDGER_BROKEN = "WhatsApp gönderim kaydı okunamıyor: dosyası bozulmuş (örneğin elektrik kesintisinde). Aynı kişiye ikinci ileti gitmesin diye gönderim kapalı; programın öbür bölümleri çalışır. Yönetici, Yönetim → WhatsApp'ta Bozuk Kaydı Kenara Al'a basınca gönderim yeniden açılır.";
 /**
+ * 2.5.8 (KULLANICI KARARI S-258-23 = A): dosya BOZUKSA program yine açılır, yalnız gönderim kapalıdır (broken: true). Bozuk dosyaya dokunulmaz ve yerine kendiliğinden boş
+ * dosya konmaz: önceki gönderimler unutulup aynı kişiye ikinci ileti gitmesin. Yerini bellekte boş defter tutar: probeWritable "kapalı" der → işçi yürümez, durum bildirimi 503 alır
+ * (Meta yeniden dener); toplu iş ve gönderim talebi reddedilir. Yönetici setAside() ile dosyayı kenara alır; AYNI nesne yeni dosyayla sürer (kimliği yeni: süren eski toplu
+ * işler "taşınan veri" kuralıyla durur, almış kişiler şirket dosyasından tanınır).
  * @param {{ dir: string, log?: object, fault?: (op: string, row?: object) => boolean }} options fault: testlerde kesinti (true → o yazım düşer; "disk dolu")
  */
-export function openWaLedger({ dir, log = console, fault = null }) {
+export function openWaLedger(options) {
+  try {
+    return openLedgerFile(options);
+  } catch (error) {
+    if (!isBrokenFile(error)) throw error;
+    const { dir, log = console } = options;
+    const file = path.join(dir, WA_LEDGER_FILE);
+    log.error?.(`WhatsApp gönderim kaydı bozuk (${file}); program açılıyor, WhatsApp gönderimi kapalı`, error);
+    const memory = buildWaLedger(openDatabase(":memory:"), { file, dir, log, fault: null });
+    const refuse = () => {
+      throw Object.assign(new Error(WA_LEDGER_BROKEN), { code: "WA_LEDGER_BROKEN" });
+    };
+    const ledger = { ...memory, broken: true, probeWritable: () => PROBE_CLOSED, openBatch: refuse, claim: refuse };
+    ledger.setAside = () => {
+      const name = setAsideDatabase(file);
+      Object.assign(ledger, openLedgerFile(options), { broken: false, setAside: null });
+      memory.close();
+      return name;
+    };
+    return ledger;
+  }
+}
+
+function openLedgerFile({ dir, log = console, fault = null }) {
   mkdirSync(dir, { recursive: true });
   const file = path.join(dir, WA_LEDGER_FILE);
   const db = openDatabase(file);
@@ -248,6 +276,7 @@ export function openWaLedger({ dir, log = console, fault = null }) {
   // şema) bağlantı kapatılır, asıl hata aynen fırlatılır — yoksa defter dosyası çöp toplamaya kadar açık kalır (Windows'ta silinemez; createApp'ı aynı
   // süreçte yeniden çağıran araç / test). openDatabase PRAGMA'da düşeni zaten kapatır (2.4.8).
   try {
+    assertSoundFile(db);
     return buildWaLedger(db, { file, dir, log, fault });
   } catch (error) {
     try {
