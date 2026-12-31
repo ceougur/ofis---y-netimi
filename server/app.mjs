@@ -643,7 +643,7 @@ function buildApp(overrides, opening) {
   context.doubtful = registerDoubtfulRoutes(router, { ...context, accounts: () => context.accounts, invoices: () => context.invoices, bankModule: () => context.bankAccounts?.module });
   context.openingReview = registerOpeningReviewRoutes(router, context); // 2.5.0 Ç5-A: KG-16 "Açılış Olabilir" uçları (routes/opening-review.mjs)
   // 2.5.8: silinen / düzeltilen iadeden sonraki iadelerin kart kesimi (lib/return-recut.mjs); stok ve fatura servisleri istek anında ulaşır.
-  context.returnRecut = createReturnRecut({ store, plans: () => context.plans, sources: () => [context.stock?.returnCuts, context.invoices?.returnCuts] });
+  context.returnRecut = createReturnRecut({ store, audit, plans: () => context.plans, sources: () => [context.stock?.returnCuts, context.invoices?.returnCuts] });
   context.stock = registerStockRoutes(router, { ...context, offers: () => context.offers, returnRecut: () => context.returnRecut, accounts: () => context.accounts, plans: () => context.plans, bankModule: () => context.bankAccounts?.module,
     archives: () => archiveYearsOf(companies, companyId), canAsk: () => !quietGate && !inMaintenance() });
   // Çek / Senet (v2.0.7): cari ve taksit defterine bağlı; Kasa tahsil/ödeme olaylarını okur.

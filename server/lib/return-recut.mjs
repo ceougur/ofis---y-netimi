@@ -7,9 +7,10 @@ import { waivesRemaining } from "./accounts.mjs";
 import { roundMoney } from "./money.mjs";
 
 const BY_HAND = ["plan.distributed", "plan.updated", "plan.item.created", "plan.item.updated", "plan.item.deleted"];
+const CUTS = "stock.return.cuts";
 
 /** sources: iade türlerinin kesim işlevleri (routes/stock.mjs, routes/invoices.mjs) — { list(accountId) → [{ id, at, cards }], undo(user, row, note), cut(user, row, note) }. */
-export function createReturnRecut({ store, plans, sources }) {
+export function createReturnRecut({ store, audit, plans, sources }) {
   function cardsOf(accountId) {
     const cards = new Map();
     for (const row of store.all("SELECT p.id, p.total, p.status, p.close_rule AS closeRule, p.created_at AS at, i.id AS itemId, i.amount FROM plans p LEFT JOIN plan_items i ON i.plan_id = p.id WHERE p.account_id = ? AND p.deleted_at IS NULL ORDER BY p.created_at, i.id", accountId)) {
@@ -26,6 +27,13 @@ export function createReturnRecut({ store, plans, sources }) {
       if (row.type === "plan.updated") return ids.includes(row.id) && !reason && Math.abs((Number(previous?.total) || 0) - (Number(total) || 0)) > 0.005;
       return ids.includes(row.id) || ids.includes(planId);
     });
+  }
+  // Değişiklik Geçmişi ara adımları (kesimi geri al, yeniden kes) değil sonucu yazar: kart başına bir satır, iade başına son kesimi.
+  function traceResult(user, rowid, cards, before, after, note) {
+    const rows = store.all("SELECT rowid AS seq, type, entity_id AS id FROM audit_events WHERE rowid > ? AND type IN ('plan.grown', 'plan.trimmed', ?) ORDER BY rowid", rowid, CUTS);
+    const last = new Map(rows.filter(row => row.type === CUTS).map(row => [row.id, row.seq]));
+    store.run("DELETE FROM audit_events WHERE rowid IN (SELECT value FROM json_each(?))", JSON.stringify(rows.filter(row => last.get(row.id) !== row.seq).map(row => row.seq)));
+    for (const id of cards) audit(user, "plan.recut", id, { from: before.get(id).total, to: after.get(id).total, reason: note });
   }
   /**
    * Çağıranın işleminde, o iadenin kendi değişikliği yazıldıktan sonra. since: o iadenin yazım anı; include: iade duruyorsa kimliği (kendisi de o andaki deftere göre yeniden keser);
@@ -45,6 +53,7 @@ export function createReturnRecut({ store, plans, sources }) {
     const keep = new Error("değişiklik yok");
     try {
       return store.tx(() => {
+        const { rowid } = store.get("SELECT COALESCE(MAX(rowid), 0) AS rowid FROM audit_events");
         for (const { source, ...row } of [...rows].reverse()) source.undo(user, row, note);
         for (const { source, ...row } of rows) source.cut(user, row, note);
         const after = cardsOf(accountId);
@@ -52,6 +61,7 @@ export function createReturnRecut({ store, plans, sources }) {
         // Karttan alınmış para kartın yeni tutarına sığmıyorsa (sonradan büyütülen iade) paylaştırma bugünkü gibi kalır: kart, alınanın altına inmez.
         const overpaid = id => after.get(id).total < before.get(id).total - 0.005 && plans()?.signedLeftOf(id) < -0.005;
         if (!cards.length || cards.some(overpaid) || changedByHand(cards, since)) throw keep;
+        traceResult(user, rowid, cards, before, after, note);
         for (const id of cards) plans()?.respreadLater?.(user, id, since);
         const net = new Map(grown.map(plan => [plan.id, plan.grow]));
         for (const id of cards) net.set(id, roundMoney((net.get(id) || 0) + after.get(id).total - before.get(id).total));

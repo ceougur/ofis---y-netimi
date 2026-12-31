@@ -572,7 +572,7 @@ function brokenReturns(store, K) {
 
 // Kartın taksitleri (vade, tutar, sayı) verilen andan sonra yeni yılda değişmiş mi — denetim izinden (routes/plans.mjs).
 const itemsChangedAfter = (store, planId, at) => store.all(
-  `SELECT type, payload_json AS payload FROM main.audit_events WHERE created_at > ?1 AND ((entity_id = ?2 AND type IN ('plan.updated', 'plan.distributed', 'plan.trimmed', 'plan.grown'))
+  `SELECT type, payload_json AS payload FROM main.audit_events WHERE created_at > ?1 AND ((entity_id = ?2 AND type IN ('plan.updated', 'plan.distributed', 'plan.trimmed', 'plan.grown', 'plan.recut'))
      OR (type IN ('plan.item.created', 'plan.item.updated', 'plan.item.deleted') AND json_valid(payload_json) AND json_extract(payload_json, '$.planId') = ?2))`, at, planId,
 ).some(row => {
   if (row.type !== "plan.updated") return true;

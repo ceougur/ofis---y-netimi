@@ -264,6 +264,7 @@ export const AUDIT_LABELS = Object.freeze({
   "plan.discounted": "Taksit kartına indirim yazdı",
   "plan.trimmed": "Taksit kartının tutarı azaldı",
   "plan.grown": "Taksit kartının tutarı arttı",
+  "plan.recut": "Taksitler iadelere göre yeniden paylaştırıldı",
   "plan.repaired": "Taksit kartı açılışta onarıldı",
   "plan.imported": "Taksit listesini içe aktardı",
   "plan.table-import": "Tablodan taksit kartı aktardı",

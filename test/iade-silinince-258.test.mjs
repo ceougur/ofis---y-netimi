@@ -4,6 +4,8 @@
 // alınan paradan önceki deftere göre kesen kod "arada 60 alınır" hücresinde 120 / 100, indirimi yerinde bırakan kod "arada indirim" hücresinde 85 / 80 yazar.
 import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
+import { boot } from "./banka-210-ortak.mjs";
+import { islemler, saat } from "./fixtures/para-254-ortak.mjs";
 import { DEVIR_GUNU, MAYIS, OCAK, dagit, elle, g, iade, karttan, kos, parcaliFatura, tahsilat, taksitliFatura } from "./fixtures/ikiz-255-ortak.mjs";
 
 const [KASIM, ARALIK] = ["2026-11-10", "2026-12-10"];
@@ -91,4 +93,29 @@ describe("2.5.8 — silinen, iptal edilen, düzeltilen iade taksit kartında hi�
     assert.deepEqual({ gecikmis: okunan.slice(0, 3).map(o => o.gecikmis / 100), bakiye: okunan.at(-1).bakiye / 100, kartlar: kartOkunan }, { gecikmis, bakiye, kartlar });
     if (!ikizsiz) for (const gun of OKUMALAR) assert.deepEqual(sayi(r[devirli][gun][ad]), sayi(r[devirli][gun][`${ad} — ikiz`]), `ikizi, ${gun}`);
   });
+});
+
+it("Değişiklik Geçmişi ara adımları değil sonucu yazar: kart başına bir 'yeniden paylaştırıldı' satırı, iade başına bir kesim", async () => {
+  const s = saat("2026-09-01");
+  const side = await boot({ now: s.now });
+  try {
+    const p = islemler(side.api, "");
+    const o = { ad: "Geçmiş", C: await p.cari("Geçmiş"), k: [], f: [], i: [] };
+    const yap = async adimlar => {
+      for (const [gun, is] of adimlar) {
+        s.gun(gun);
+        await is(p, o);
+      }
+    };
+    await yap([...IS, stoktan("09.09", 160), stoktan("11.09", 180), stoktan("12.09", 40)]);
+    const { store } = side.server.app.context;
+    const { n } = store.get("SELECT MAX(rowid) AS n FROM audit_events");
+    await yap([stokSil("13.09", 0)]);
+    const satir = store.all("SELECT type, payload_json AS j FROM audit_events WHERE rowid > ? ORDER BY rowid", n).map(({ type, j }) => [type, JSON.parse(j)]);
+    assert.deepEqual(satir.map(([type]) => type), ["plan.grown", "stock.return.cuts", "stock.return.cuts", "stock.return.cuts", "plan.recut", "stock.move.deleted"]);
+    assert.deepEqual([satir[0][1].from, satir[0][1].to, satir[4][1].from, satir[4][1].to, satir[4][1].reason], [330, 490, 490, 490, "Stok iadesi silindi"]);
+    assert.deepEqual([satir[1][1].undone, Object.values(satir[2][1].cuts), Object.values(satir[3][1].cuts)], [true, [180], [40]]);
+  } finally {
+    await side.server.close();
+  }
 });
