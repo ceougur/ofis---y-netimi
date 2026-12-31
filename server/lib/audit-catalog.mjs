@@ -262,6 +262,7 @@ export const AUDIT_LABELS = Object.freeze({
   "plan.restored": "Taksit kartını geri yükledi",
   "plan.distributed": "Taksitleri yeniden dağıttı",
   "plan.discounted": "Taksit kartına indirim yazdı",
+  "plan.discount.carried": "Taksit indirimi faturanın yeni kartına geçti",
   "plan.trimmed": "Taksit kartının tutarı azaldı",
   "plan.grown": "Taksit kartının tutarı arttı",
   "plan.recut": "Taksitler iadelere göre yeniden paylaştırıldı",

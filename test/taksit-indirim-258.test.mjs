@@ -56,6 +56,10 @@ for (const [tur, kur] of Object.entries(KARTLAR)) {
     [`${tur}, sonra Otomatik Dağıt`]: { adim: [...baz, indirim("10.12", 1200), dagit("08.01", 0, 12, "05.12")], bekle: [[0, 0, ...Array(10).fill(880)], 0] },
     [`${tur}, iki indirim`]: { adim: [...baz, indirim("10.12", 1200), indirim("11.12", 800, "last")], bekle: [alti(0, 1760, 960), 1760] },
     [`${tur}, ilki silinen iki indirim`]: { adim: [...baz, indirim("10.01", 1500, "last"), indirim("11.01", 1500, "last"), satirSil("12.01")], bekle: [alti(0, 2000, 500), 2000] },
+    // Karttan ödenen para 2. ve 3. taksite geçer: indirimin 2. taksitteki payı 3.'ye kayar. Satır değişmeden kaydedilir ya da silinip geri yüklenirse taksitler yer değiştirmez.
+    [`${tur}, 3.000 ödenir, indirim değişmeden kaydedilir`]: { adim: [...baz, indirim("10.01", 1200), karttan("11.01", 0, 3000), satirDuzelt("12.01", 1200)], bekle: [[0, 0, 520, 1760, 1760, 1760], 0] },
+    [`${tur}, 3.000 ödenir, indirim silinip geri yüklenir`]: { adim: [...baz, indirim("10.01", 1200), karttan("11.01", 0, 3000), satirSil("12.01"), satirGeri("13.01")], bekle: [[0, 0, 520, 1760, 1760, 1760], 0] },
+    [`${tur}, iki indirimden ilki silinip geri yüklenir`]: { adim: [...baz, indirim("10.01", 1500, "last"), indirim("11.01", 1500, "last"), satirSil("12.01"), satirGeri("13.01")], bekle: [[0, 2000, 2000, 2000, 1000, 0], 2000] },
     [`${tur}, 600'e düzeltilir`]: { adim: [...baz, indirim("10.01", 1200), satirDuzelt("11.01", 600)], bekle: [alti(0, 1880, 1880), 1880] },
     [`${tur}, son taksitten büyük`]: { adim: [...baz, indirim("10.12", 2500, "last")], bekle: [[0, 2000, 2000, 2000, 1500, 0], 2000] },
     [`${tur}, kalanın tamamı`]: { adim: [...baz, indirim("10.12", 10000)], bekle: [Array(6).fill(0), 0] },
@@ -164,5 +168,121 @@ describe("2.5.8 — indirimin sınırları ve tahsilat formu", { timeout: 300_00
     await p.ok("kapat", p.api.put(p.w(`plans/${K}`), { status: "closed" }));
     const kapali = await yaz({ amount: "100" });
     assert.deepEqual([kapali.status, kapali.code || kapali.data?.code], [409, "plan-closed"]);
+  });
+});
+
+// İndirimli kartın borcu kalkınca 1.200 müşteriye alacak kalmaz: işlem reddedilir, indirim satırı silinince olur. DERS 59: yalnız silmeye bakan kod iptal / düzenleme / cari değişimi satırlarında, "caride bakiye
+// eksiye düşerse" diye bakan kod öbür borcu olan müşteride, indirimi olan her kartta reddeden kod "olur" satırlarında kırmızı olur.
+describe("2.5.8 — indirimli kartın borcu kalkarsa", { timeout: 300_000 }, () => {
+  let side, p;
+  const s = saat("2026-12-12");
+  const [N, O] = ["2026-11-05", "2026-12-05"];
+  const zorla = { reason: "Yanlış giriş", force: true, cashForce: true, stockForce: true };
+  const sil = url => p.api.del(p.w(`${url}?force=1&cashForce=1&stockForce=1`));
+  before(async () => {
+    side = await boot({ log: createLogger("silent"), now: s.now });
+    p = islemler(side.api, (await side.api.post("/api/companies", { name: "Borçsuz" })).data.company.id);
+  });
+  after(() => side.server.close());
+  const duzenle = (o, ek) => async () => {
+    const d = await p.ok("fatura", p.api.get(p.w(`invoices/${o.f}`)));
+    const govde = { kind: "sale", accountId: o.C, number: d.number, issueDate: d.issueDate, updatedAt: d.updatedAt, lines: [{ name: "Hizmet", qty: 40, unitPrice: 300, discountRate: 0, vatRate: 0 }], payment: { cash: [], rest: "installments", installments: { count: 6, firstDue: O, everyMonths: 1 } }, ...zorla, similarOk: true };
+    return p.api.post(p.w(`invoices/${o.f}/edit`), { ...govde, ...(await ek(o)) });
+  };
+  const satir = qty => ({ lines: [{ name: "Hizmet", qty, unitPrice: 300, discountRate: 0, vatRate: 0 }] });
+  // 12.000 borçlu müşteri, 6 taksitli kart, 1.200 indirim. tur: YB (Yeni Borç kartı), MB (Borç Yaz + Mevcut Borç kartı), F (faturanın kartı), FMB (vadeli fatura + Mevcut Borç kartı).
+  let no = 0;
+  async function kur(tur, { odenen = 0, obur = 0, spread = "equal", vade = "" } = {}) {
+    const o = { C: await p.cari(`Müşteri ${(no += 1)}`), B: await p.cari(`Başka ${no}`) };
+    if (obur) await p.kayit(o.C, "debt", obur, N);
+    if (tur === "MB") o.b = (await p.kayit(o.C, "debt", 12000, N)).entryId;
+    if (tur === "FMB") o.f = (await p.fatura(o.C, N, 40, { rest: "open" })).id;
+    if (tur === "F") {
+      o.f = (await p.fatura(o.C, N, 40, { cash: [], rest: "installments", installments: { count: 6, firstDue: O, everyMonths: 1 } })).id;
+      o.k = (await p.ok("fatura", p.api.get(p.w(`invoices/${o.f}`)))).planId;
+    } else o.k = await p.kart(o.C, N, 12000, 6, O, tur !== "YB");
+    if (vade) await p.ok("vade", p.api.put(p.w(`plans/${o.k}/items/${(await kartOf(o.k)).items[2].id}`), { dueDate: vade }));
+    if (odenen) await p.karttan(o.C, odenen, O, o.k);
+    o.i = (await p.ok("indirim", p.api.post(p.w(`plans/${o.k}/discount`), { amount: "1200", spread }))).entryId;
+    return o;
+  }
+  const kartOf = async id => p.ok("kart", p.api.get(p.w(`plans/${id}`)));
+  const bakiye = async C => (await p.ok("cari", p.api.get(p.w(`accounts/${C}`)))).totals.balance;
+  const RET = [
+    ["Yeni Borç kartı silinir", "YB", o => sil(`plans/${o.k}`), /^Taksit kartı silinemez: “Kart” taksit kartına 1\.200,00 TL indirim yazılmış;.*Önce cari kartındaki “Taksit indirimi” satırını silin/, 0],
+    ["Yeni Borç kartı silinir, müşterinin 5.000 öbür borcu var", "YB", o => sil(`plans/${o.k}`), /silinemez/, 5000, { obur: 5000 }],
+    ["2.000 ödenmiş Yeni Borç kartı silinir", "YB", o => sil(`plans/${o.k}`), /silinemez/, 0, { odenen: 2000 }],
+    ["Yeni Borç kartının carisi değişir", "YB", o => p.api.put(p.w(`plans/${o.k}`), { accountId: o.B }), /^Taksit kartı düzenlenemez/, 0],
+    ["Yeni Borç kartının toplamı 1.000'e iner", "YB", o => p.api.put(p.w(`plans/${o.k}`), { total: "1000" }), /^Taksit kartı düzenlenemez/, 1000],
+    ["Otomatik Dağıt toplamı 1.000 yapar", "YB", o => p.api.post(p.w(`plans/${o.k}/distribute`), { total: "1000", count: 5, firstDue: O, everyMonths: 1 }), /^Otomatik Dağıt kaydedilemez/, 1000],
+    ["taksitli fatura iptal edilir", "F", o => p.api.post(p.w(`invoices/${o.f}/cancel`), zorla), /^Fatura iptal edilemez/, 0],
+    ["2.000 ödenmiş taksitli fatura iptal edilir", "F", o => p.api.post(p.w(`invoices/${o.f}/cancel`), zorla), /^Fatura iptal edilemez/, -2000, { odenen: 2000 }],
+    ["taksitli fatura silinir, müşterinin 5.000 öbür borcu var", "F", o => sil(`invoices/${o.f}`), /^Fatura silinemez/, 5000, { obur: 5000 }],
+    ["taksitli faturanın carisi değişir", "F", o => duzenle(o, () => ({ accountId: o.B }))(), /^Fatura düzenlenemez/, 0],
+    ["taksitli fatura 900'e iner", "F", o => duzenle(o, () => satir(3))(), /^Fatura düzenlenemez/, 900],
+    ["kartın içine aldığı borç silinir", "MB", o => sil(`accounts/${o.C}/entries/${o.b}`), /^Borç hareketi silinemez/, 0],
+    ["kartın içine aldığı borç 900'e iner", "MB", o => p.api.put(p.w(`accounts/${o.C}/entries/${o.b}`), { kind: "debt", amount: "900", date: N, note: "borç", similarOk: true }), /^Borç hareketi düzeltilemez/, 900],
+    ["kartın içine aldığı fatura iptal edilir", "FMB", o => p.api.post(p.w(`invoices/${o.f}/cancel`), zorla), /^Fatura iptal edilemez/, 0],
+  ];
+  for (const [ad, tur, islem, ileti, sonra, ek = {}] of RET) it(`${ad}: ret; indirim silinince olur, bakiye ${sonra}`, async () => {
+    const o = await kur(tur, ek);
+    const once = await bakiye(o.C);
+    const r = await islem(o);
+    assert.deepEqual([r.status, r.code || r.data?.code], [409, "plan-discount-left"], JSON.stringify(r.data || r).slice(0, 300));
+    assert.match(r.error || r.data?.error, ileti);
+    assert.equal(await bakiye(o.C), once, "hiçbir şey yazılmadı");
+    await p.ok("indirim silinir", sil(`accounts/${o.C}/entries/${o.i}`));
+    await p.ok(ad, islem(o));
+    assert.equal(await bakiye(o.C), sonra);
+  });
+  it("olur: Mevcut Borç kartı silinir (borç caride kalır), taksitli fatura taksitsiz yapılır, mal iadesi, ilgisiz fatura iptali", async () => {
+    const mb = await kur("MB");
+    await p.ok("MB silinir", sil(`plans/${mb.k}`));
+    assert.equal(await bakiye(mb.C), 10800);
+    const f = await kur("F");
+    await p.ok("taksitsiz", duzenle(f, () => ({ payment: { cash: [], rest: "open" } }))());
+    assert.equal(await bakiye(f.C), 10800);
+    const iadeli = await kur("F");
+    await p.ok("mal iadesi", p.api.post(p.w("invoices"), { kind: "sale_return", accountId: iadeli.C, originalId: iadeli.f, issueDate: "2026-12-12", lines: satir(10).lines, payment: { rest: "open" }, similarOk: true }));
+    assert.equal(await bakiye(iadeli.C), 7800, "12.000 − 1.200 indirim − 3.000 iade");
+    const avansli = await kur("MB");
+    const ilgisiz = (await p.fatura(avansli.C, N, 1, { rest: "open" })).id;
+    await p.kayit(avansli.C, "in", 13000, "2026-12-11");
+    await p.ok("ilgisiz fatura iptal", p.api.post(p.w(`invoices/${ilgisiz}/cancel`), zorla));
+    assert.equal(await bakiye(avansli.C), -2200, "12.000 borç, 1.200 indirim, 13.000 ödeme");
+  });
+  it("taksitli fatura 9.000'e iner: indirim yeni taksitlere eşit bölünür, form 7.800'ü sınır alır", async () => {
+    const o = await kur("F");
+    await p.ok("9.000", duzenle(o, () => satir(30))());
+    const k = await kartOf((await p.ok("fatura", p.api.get(p.w(`invoices/${o.f}`)))).planId);
+    assert.deepEqual([k.totals.total, k.totals.discount, k.totals.remaining, k.collectLeft, ...k.items.map(x => x.remaining)], [9000, 1200, 7800, 7800, 1300, 1300, 1300, 1300, 1300, 1300]);
+    assert.deepEqual([k.ownNext.remaining, await bakiye(o.C)], [1300, 7800]);
+    // Yeni karta taşınan indirim satırı silinince kart indirimsizdir.
+    await p.ok("indirim silinir", sil(`accounts/${o.C}/entries/${o.i}`));
+    assert.deepEqual((await kartOf(k.id || k.plan?.id)).items.map(x => x.remaining), Array(6).fill(1500));
+  });
+  it("3. taksitinin vadesi elle değişmiş kart korunur: fatura 9.000'e inince indirim kalan taksitlere yeniden bölünür, 12.000'e dönünce eski yerine gelir", async () => {
+    const kalan = async o => (await kartOf(o.k)).items.map(x => x.remaining);
+    for (const [spread, dokuz, oniki] of [["equal", [1760, 1760, 1760, 1760, 760], Array(6).fill(1800)], ["last", [2000, 2000, 2000, 1800, 0], [2000, 2000, 2000, 2000, 2000, 800]]]) {
+      const o = await kur("F", { spread, vade: "2027-02-15" });
+      await p.ok("9.000", duzenle(o, () => satir(30))());
+      assert.deepEqual(await kalan(o), dokuz, spread);
+      await p.ok("12.000", duzenle(o, () => satir(40))());
+      assert.deepEqual(await kalan(o), oniki, spread);
+    }
+  });
+  it("Silinenler: kartı silinmiş indirim tek başına geri gelmez, kart gelince gelir", async () => {
+    const o = await kur("YB");
+    const cop = p.w("x").replace("/api/workspace/x", "/api/admin/trash");
+    const geri = async ref => p.api.post(cop.replace("/trash", "/trash/restore"), { id: (await p.ok("Silinenler", p.api.get(cop))).find(row => row.ref === ref || row.id.endsWith(`:${ref}`)).id, force: true });
+    await p.ok("indirim silinir", sil(`accounts/${o.C}/entries/${o.i}`));
+    await p.ok("kart silinir", sil(`plans/${o.k}`));
+    const r = await geri(o.i);
+    assert.deepEqual([r.status, r.code || r.data?.code, await bakiye(o.C)], [409, "plan-discount-left", 0]);
+    assert.match(r.error || r.data?.error, /^Taksit indirimi geri yüklenemez: “Kart” taksit kartı silinmiş/);
+    await p.ok("kart geri", geri(o.k));
+    await p.ok("indirim geri", geri(o.i));
+    assert.deepEqual([await bakiye(o.C), ...(await kartOf(o.k)).items.map(x => x.remaining)], [10800, 1800, 1800, 1800, 1800, 1800, 1800]);
+    await p.mutabakat("silinen ve dönen indirim");
   });
 });

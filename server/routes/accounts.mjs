@@ -1766,6 +1766,7 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         const decrease = previous.kind === "debt" ? roundMoney(previous.amount - (!cariChange && input.kind === "debt" ? input.amount : 0)) : 0;
         const covers = decrease > 0.005 ? plans()?.debtCovers?.(account.id, previous.id, user) : null;
         const writeOffGuard = WRITE_OFF_GUARDED.edit.has(previous.kind) ? writeOffBalanceGuard(store, account.id, { action: "entry-edit", kind: guardKindOf(previous) }) : null;
+        const discounts = decrease > 0.005 ? plans()?.discountGuard?.(account.id) : null;
         const meta = finRef && !corporateOf(input, body, previous) ? posMetaOf(body) : null;
         const eventId = bank.eventFor("account_entries", { kind: input.kind, source: previous.source, date: input.date, method: input.method, event_id: previous.eventId, fin_ref: finRef, ...(meta ? { pos: meta } : {}) });
         openLinked(user, party.id, input.invoiceId);
@@ -1800,7 +1801,9 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         writeOffGuard?.check();
         // Başka cariye taşınan ya da Alacak'a çevrilen borç bu caride kalmaz: silinmiş gibi, borcu biten kart kapanır.
         if (covers) step.cards = plans().shrinkForDebt(user, account.id, covers, decrease, "Borç Yaz düzeltildi", { removed: cariChange || input.kind !== "debt" }).ids;
-        if (previous.kind === "credit") plans()?.respreadDiscount?.(user, account.id, previous.id);
+        discounts?.check("Borç hareketi düzeltilemez");
+        // Yalnız notu ya da tarihi değişen indirim taksitlerde yer değiştirmez.
+        if (previous.kind === "credit" && (cariChange || input.kind !== previous.kind || roundMoney(input.amount) !== roundMoney(previous.amount))) plans()?.respreadDiscount?.(user, account.id, previous.id);
         const normalNow = input.doubtfulSkip === SKIP_LATER ? doubtful().keptMinor(party.id, previous.id) > 0 : input.doubtfulSkip;
         const normalChanged = normalWas === null || normalWas === normalNow ? null : normalNow;
         audit(user, "account.entry.updated", previous.id, { accountId: cariChange ? targetId : account.id, ...(cariChange ? { previousAccountId: account.id } : {}), previous, ...input, finRef, ...(normalChanged === null ? {} : { normalAuto: normalChanged }) });
@@ -1849,10 +1852,12 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
         // 2.5.5 (S-PG-1): Gider Ödemesi karşılığıyla birlikte silinir; Silinenler'de tek öğe — karşılık yükte (geri alınca aynı kimlik, tutar ve yazım anıyla döner).
         const pair = expenses.removePair(user, { ...previous, accountId: account.id });
         const covers = previous.kind === "debt" ? plans()?.debtCovers?.(account.id, previous.id, user) : null;
+        const discounts = previous.kind === "debt" ? plans()?.discountGuard?.(account.id) : null;
         store.run("DELETE FROM account_entries WHERE id = ?", previous.id);
         writeOffGuard?.check();
-        if (previous.kind === "credit") plans()?.respreadDiscount?.(user, account.id, previous.id);
+        if (previous.kind === "credit") plans()?.respreadDiscount?.(user, account.id, previous.id, { removed: true });
         const shrunk = covers ? plans().shrinkForDebt(user, account.id, covers, previous.amount, "Borç Yaz silindi", { removed: true }) : null;
+        discounts?.check("Borç hareketi silinemez");
         cards = shrunk?.ids || [];
         trash?.add({ kind: "account-entry", ref: previous.id, title: account.name, detail: previous.note || (Number(previous.expenseOpen) >= 0 ? "Gider Ödemesi" : KIND_TEXT[previous.kind]), payload: { ...previous, ...review, ...(pair ? { expense: pair } : {}), ...(cards.length ? { cards: shrunk.cuts } : {}), accountId: account.id, accountName: account.name }, user });
         audit(user, "account.entry.deleted", previous.id, { accountId: account.id, accountName: account.name, ...previous, ...(pair ? { expense: pair } : {}) });
@@ -2970,7 +2975,10 @@ export function registerAccountRoutes(router, { store, bank, auth, audit, events
           const columns = hasReviewColumns();
           if (review && columns.review) store.run(`UPDATE account_entries SET opening_review = ?${columns.gate ? ", opening_review_gate = ?" : ""} WHERE id = ?`, ...(columns.gate ? [review, review] : [review]), item.ref);
         }
-        if (payload.kind === "credit") plans()?.respreadDiscount?.(user, account.id, item.ref);
+        if (payload.kind === "credit") {
+          plans()?.assertDiscountHome?.(account.id, item.ref);
+          plans()?.respreadRestored?.(user, account.id, item.ref, item.deleted_at || "");
+        }
         // 2.5.7 (A28): silmenin küçülttüğü kart borçla birlikte döner.
         if (payload.kind === "debt" && plans()?.regrowForDebt) {
           // S-258-14 = A (ET-14): silme ile geri yükleme arasında yazılmış iadeler kartı, borç hiç silinmemiş gibi yeniden keser (borcun kendi kartı olmasa da: iade o borçtan da düşebilirdi).
