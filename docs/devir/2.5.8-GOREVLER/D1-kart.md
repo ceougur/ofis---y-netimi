@@ -16,6 +16,12 @@ Planlar: `docs/devir/2.5.8-GOREVLER/plan-arastirma/isler/kart-sayi/plan.md` (1 v
 3. **13/2-p3.184**: kart açıldığı gün indirim yazılmışsa borç silinince kart da küçülür (`server/routes/plans.mjs` debtCovers).
 4. **10**: faturada plan değişince elle verilen vade ve notun silineceğini pencere söyler (davranış değişmez).
 
+## PARÇA B'YE BAŞLARKEN (ana oturum, 31.12.2026; Parça A bitti)
+- Taban artık 2.5.7 değil: Teklif ve Sipariş (göç 71), WhatsApp, Devir Sayıları ve Parça A içindedir. Plandaki satır numaraları kaydı; yer işlev adıyla aranır. "Eski kod" kırmızısı taban commit'te görülür; 2.5.7 ile karşılaştırma ayrıca `v2.5.7`.
+- Parça A'nın raporu `docs/devir/2.5.8-DEVAM/kart/RAPOR.md` (§3 değişen kurallar, §6, §7) okunur. Dört yeni testi (`kart-fatura-fazla-258`, `kart-iki-kismen-258`, `kart-ayni-gun-indirim-258`, `plan-degisince-uyari-258`) her adımın komşusudur; rastgele dizi betikleri `…/kod258/kart/b/` (`fuzz-ikiz.mjs`, `fuzz-gun.mjs`) yeniden kullanılır.
+- SORULACAK bulgu (kart açılmadan önce alınmış para + kısmen bölünmüş kart + eski borcun silinmesi) düzeltilmez; bir adımınız onun sayısını değiştirirse raporda yazılır.
+- 8b (ET-59) DEVİR ve STOK-BANKA tabanda yoksa YAPILMAZ, "bekliyor" diye yazılır; 9. adım (21) onsuz da yazılabiliyorsa sürer, faturalı kartın fatura tarafı ona bırakılır.
+
 ## PARÇA B (A birleştikten sonra, yeni ajan) — sıra SABİT; hepsi soru, yanıtı "YANITLAR"da yazılı olan yapılır
 Planlar: `…/isler/kart-ekran/plan.md` (9) · `…/isler/kart-ek/plan.md` (ET-14, 16, 17, 28) · `…/isler/indirim/plan.md` (21).
 4b. **ET-46** (S-258-49): Aralık'ta "Kartı Kapat" denip borcu duran kart yeni yılda Yeniden Aç ile açılır (`plans.mjs` closedInDevir, ~1244, 1367). Plan: `…/isler/son-kart/plan.md` K3 (`k3.mjs`, `k3b.mjs`). Tutar, cari ve Kayıt Tarihi değişmiyorsa serbest; kalanı düşülmüş kart kapalı kalır. Orada koşulmayanlar burada koşulur: Devri Geri Al, ikinci devir, Devri Yenile'nin ardından yeniden. "Yeni Borç" kartının borcu ikiye katlaması için ekran ayrıca uyarır mı, raporda yazılır, kendiliğinden eklenmez.
