@@ -23,3 +23,4 @@ for tur in $(seq 1 "${2:-1}"); do
   done
   [ "$tur" -lt "${2:-1}" ] && sleep $(( ${1:-10} * 60 ))
 done
+exit 0 # son turda "uyku yok" koşulu 1 döndürüyordu; betik düştü sanılıyordu
