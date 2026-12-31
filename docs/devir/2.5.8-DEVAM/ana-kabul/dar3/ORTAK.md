@@ -15,8 +15,10 @@ YÖNTEM
 5. Üretemediğiniz kuşku bulgu değildir; "DOĞRULANMADI" listesine yazın.
 
 KOŞU KURALLARI
-- Ortam: `HUKUK_LICENSE_URL=http://127.0.0.1:9 LANG=C.UTF-8 TZ=UTC TMPDIR=<kendi klasörünüz>/tmp`; tarihe bağlı bulguda bir de `TZ=Europe/Istanbul`. Gerçek dış servise istek yok, müşteri verisi yok.
-- Makinede başka ajanlar test koşuyor: aynı anda EN ÇOK BİR betik, `bash /root/destek-ortam/yuk-kilit.sh timeout 300 node --no-warnings <betik>`. Betik bir dakikada bitsin. `/proc/loadavg` 1 dakikalık değeri 6'nın üstündeyse betik başlatmayın, okumaya devam edin. Ölçüm ya da bekleme döngüsü kurmayın. Tam `npm test`, tarayıcı yığını, mutasyon ve büyük veri koşulmaz (ana oturum koşar); tek test dosyası koşabilirsiniz.
+- Klasörünüz `/tmp/claude-0/s/464153500745/scratchpad/kabul258/dar3/<paket>` (geçici dosyalar `tmp/` altında). Betikler, çıktılar ve `bulgular.md` yalnız orada.
+- Her betik ve tek test dosyası YALNIZ koşucuyla: `bash /home/user/ofis---y-netimi/docs/devir/2.5.8-DEVAM/ana-kabul/dar3/kos.sh <paket> <betiğin tam yolu> [argümanlar]` (ortamı, saati ve makinedeki sırayı o kurar). Tarihe bağlı bulguda bir de önüne `TZ=Europe/Istanbul`. Bash aracına `timeout: 420000` verin.
+  "YER YOK" derse okumaya devam edip sonra yeniden deneyin; başka yoldan koşmayın. Betik bir dakikada bitsin, aynı anda EN ÇOK BİR betik. Ağacı betiğe argümanla verin ki aynı betik iki ağaçta da koşsun.
+- Tam `npm test`, tarayıcı yığını, mutasyon, ölçüm ve büyük veri koşulmaz (ana oturum koşar). Gerçek dış servise istek yok, müşteri verisi yok.
 - `pkill`, `killall`, joker silme, `npm ci`, `git checkout`, `git stash`, GIT_DIR yok. Kendi arka plan işiniz sürerken bitirmeyin.
 
 NE BULGU SAYILIR
