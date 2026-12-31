@@ -15,11 +15,11 @@ import fs, { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { chromium } from "playwright";
 import { createApp } from "../../server/app.mjs";
 import { okulServisiXlsx } from "../fixtures/okul-servisi-ornek.mjs";
 import { escClose } from "./esc-kapat.mjs";
 import { kullaniciMenusunuAc } from "./ana-ekran-yardimci.mjs";
+import { tarayiciAc } from "./tarayici.mjs";
 
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "artifacts", "senaryo-211");
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -31,7 +31,7 @@ writeFileSync(excel, okulServisiXlsx());
 const app = createApp({ dataDir: path.join(root, "data"), backupDir: path.join(root, "backups"), logLevel: "warn", scheduleBackups: false, env: { HUKUK_ADMIN_PASSWORD: PASS, HUKUK_DATASET_AUTOSYNC: "0" }, license: { enforce: false, machineId: "a1b2c3d4e5f60718293a4b5c6d7e8f93" } });
 const { port } = await app.listen(0, "127.0.0.1");
 const BASE = `http://127.0.0.1:${port}`;
-const browser = await chromium.launch();
+const browser = await tarayiciAc();
 const errors = [];
 const newPage = async () => {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: "tr-TR", acceptDownloads: true });

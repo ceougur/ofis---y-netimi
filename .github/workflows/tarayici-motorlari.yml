@@ -1,0 +1,36 @@
+# 2.5.8 Z-4 DENEMESİ: ekran gezintisi Firefox ve WebKit (Safari'nin motoru) ile. Yalnız claude/ajan-258-motor dalında koşar; kapıya girmez. Tutarsa Uzun Doğrulama'ya kalıcı iş olur.
+name: Tarayıcı Motorları (deneme)
+on:
+  push:
+    branches: ["claude/ajan-258-motor"]
+permissions:
+  contents: read
+jobs:
+  motor:
+    name: Ekran gezintisi (${{ matrix.motor }})
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        motor: [firefox, webkit]
+    env:
+      KANIT_DIR: kanit-cikti
+      E2E_MOTOR: ${{ matrix.motor }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.motor }}
+      - run: node tools/kanit.mjs kos motor-${{ matrix.motor }}-211 npm run test:senaryo-211
+      - if: ${{ matrix.motor == 'webkit' && !cancelled() }}
+        run: node tools/kanit.mjs kos motor-webkit-mobil npm run test:senaryo-mobil-247
+      # Ekran görüntüleri küçük tek sayfalara dizilip günlüğe yazılır: ana oturum bakar, depoda iz kalmaz.
+      - if: ${{ !cancelled() }}
+        run: |
+          python3 -m pip install --quiet --break-system-packages pillow
+          python3 -I .github/resim-dizi.py
