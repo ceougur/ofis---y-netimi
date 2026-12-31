@@ -1,0 +1,10 @@
+// kullanım: node numara.mjs <ağaç>
+const kok = process.argv[2];
+const { kartNumaralari, kutuNumarasi, pencereNumaralari, sunucuNumarasi } = await import(`${kok}/test/fixtures/numara-okuyucular.mjs`);
+const { waNumber } = await import(`${kok}/server/lib/whatsapp/alici.mjs`);
+const { phonesIn } = await import(`${kok}/server/lib/insight/cells.mjs`);
+const L = ["+49 1512 3456789 (2)", "+49 1512 3456789-12", "+49 1512 3456789 -12", "+49 1512 3456789 - 12", "+49 1512 3456789 – 12", "+49 1512 3456789–12", "+49 1512 3456789 -2", "+49 1512 3456789 (2. hat)", "+49 1512 3456789 (dahili 2)", "+49 1512 3456789 (Hans 2)", "+49 1512 3456789 dahili 12",
+"+49 1512 3456789-123", "+(49) 1512 3456789 (2)", "+ 49 1512 3456789 (2)", "+(49) 1512 3456789-12", "(+49) 1512 3456789 (2)", "0049 1512 3456789 -12", "+491512345678 9 (2)",
+"+33 6 12 34 56 78-12", "+33 6 12 34 56 78 -12", "+33 6 12 34 56 78 (2)", "+1 505 123 4567-12", "+1 505 123 4567 -12", "+31 6 12345678-12", "+47 912 34 567-12", "+47 912 34 567 -12", "+46 70 123 45 67-12", "+44 7911 123456-12", "+44 7911 123456 -12", "+32 470 12 34 56-12", "+41 79 123 45 67-12", "+7 912 345-67-89", "+7 912 345 67 89-12", "+86 138 0013 8000-12", "+971 50 123 4567-12", "+994 50 123 45 67-12", "+45 20 12 34 56 (2)", "+45 20123456-12",
+"+49 1512 3456789 (2) ", "+49 1512 3456789 (0532)", "+90 532 101 11 11 (2)", "+90 532 101 11 11-12", "0532 101 11 11 (2)", "0532 101 11 11-12", "+380 67 123-45-67", "+49 176 1234 56-78", "+43 664 1234567-89", "+49 1512 345 67 (89)", "+62 812 3456 7890-12", "+55 11 98765-4321", "+55 11 9 8765 43-21", "+49 30 123456-78", "+49 (0)30 1234567-89", "+49 2102 123456-78","+49 1512 3456789 (12) (3)"];
+for (const y of L) console.log(JSON.stringify(y).padEnd(36), "wa=", JSON.stringify(waNumber(y).wa), waNumber(y).valid ? "OK" : waNumber(y).reason, "| kutu=", JSON.stringify(kutuNumarasi(y)), "| kart=", JSON.stringify(kartNumaralari(y)), "| pencere=", JSON.stringify(pencereNumaralari(y)), "| sunucu=", JSON.stringify(sunucuNumarasi(y)), "| hücre", JSON.stringify(phonesIn(y)));

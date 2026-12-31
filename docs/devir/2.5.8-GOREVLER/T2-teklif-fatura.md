@@ -42,6 +42,9 @@ Okunacaklar: `docs/devir/2.5.8-TEKLIF-PLANI.md` kural 3–11, 15, 16 ve bölüm 
    **Taksiti ya da eski borcu olan müşteri** (S-258-56 = A; para kuralı DEĞİŞMEZ, yalnız yazı): (a) sipariş kartından açılan tahsilat penceresinde, müşterinin açık borcu varsa: "Bu müşterinin 5.000,00 TL açık borcu ve taksidi var. Alacağınız para önce onlara sayılır, artanı avans olarak bekler." (b) taksitli fatura formunda: siparişten gelende sipariş tarihinden, siparişsizde son tahsilattan bakılır; paranın hepsi ya da bir kısmı başka borca gittiyse "Alınan 5.000,00 TL'nin 3.000,00 TL'si eski borçlara sayıldı, bu faturadan 2.000,00 TL düşer. Peşin'e yeniden yazmayın." Hiç düşmüyorsa kutu görünmez, yazı görünür ve yolu söyler: "Kaporanın bu faturadan düşmesini isterseniz tahsilatı silip faturanın taksit kartından yeniden yazın."
 6. **Geri alınan işler**: fatura iptal, silme, geri yükleme → kalan kendiliğinden doğru; iade kalanı AÇMAZ, iade iptali değiştirmez (kural 5). Reddedilmiş e-Fatura İptal Et'e kadar sayılır, sipariş kartı nedenini yazar.
 
+7. **Tamamı faturalanmış sipariş** (sunucunun dar kontrolü, 31.12.2026; koddan okundu, denenmedi — bu pakette DENENİR): tamamı faturalanan siparişin saklanan durumu "açık" kalır. Cari silme engeli (`accountBlock`) saklanan duruma bakıyor, ürün engeli
+   (`itemBlock`) kalana bakıyor. Devirden sonra faturası arşivde kalan caride "Kalanı Kapat'a basın" denip Kalanı Kapat'ın "tamamı faturalandı" diye reddetmesi olmamalı: cari engeli de KALANA baksın, faturası olan carinin nedeni fatura olsun.
+
 ## YANITLAR (ana oturum doldurdu)
 - S-258-44 = A (öneri) · Kaporalı taksitli satış: Kapora önce düşsün, kalan 25.000 taksitlensin: 5 × 5.000.
 - S-258-45 = A (öneri) · Eski borcu da olan müşterinin kaporası: Bugünkü gibi: para en eski borçtan başlasın. İsterseniz tahsilatı sonradan o faturaya bağlarsınız.
