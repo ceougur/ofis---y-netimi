@@ -13,3 +13,7 @@ Bir paket geldiğinde sırayla (BASLA.md bölüm 4). Veri kopyaları ve çıktı
 - Taban 2.5.7'nin gerçek kodudur (KANIT KURALI 2). Her fark bir karar numarasına bağlanır; bağlanmayan fark ya hatadır ya da kullanıcıya sorulur.
 - Veri: 100 binlik ölçüm verisinin şema 70'e geçmiş kopyası (`goc`); `hazir` = aynısının devre hazır hâli (taslak yok, KDV mahsupları yazılı). Sayıların yanında karşılaştırılan yanıt sayısı da yazılır (ders 62).
 - Koşan `.sh` dosyası düzenlenmez (bash dosyayı parça parça okur).
+
+## Dar kontrol metni
+`python3 -I dar/metin.py <paket> <eski ağaç> <yeni ağaç> <taban commit> <uç commit>` → `dar/<paket>.md`. Soruları, örnekleri ve kullanıcının yanıtını 2.5.8-SORULAR.md'den aynen alır; ortak kurallar `dar/ORTAK.md`. Ajan yalnız bu ikisini, prensip belgesinin §3'ünü ve farkı görür.
+Baş mimar yorumu varsa önce `dar/yorum-<paket>.md` yazılır. Paketler: whatsapp, devir, devir-sayi, kart-a, kart-b, kart-c, teklif-sunucu; öbürleri sırası gelince tabloya eklenir.
