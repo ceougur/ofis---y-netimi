@@ -16,12 +16,19 @@ Okunacaklar: `docs/devir/2.5.8-TEKLIF-PLANI.md` kural 3–11, 15, 16 ve bölüm 
    | 5.000 | 6.000 | 30.000, 5 taksit | düşmez: 5 × 6.000 |
    | 30.000 | 0 | 30.000, 5 taksit | taksit yok; form nedenini yazar |
    Kart Kalan'ı = borç, Gecikmiş 0 (deneme: `plan-arastirma/ana/kapora.mjs`, `kapora2.mjs`). Fatura düzenlenince, iptal edilip yeniden kesilince ve avans araya giren başka borca gidince sayı yine tutar.
-   BEKLER (S-258-51): siparişsiz, doğrudan kesilen taksitli faturada da avans önce düşsün mü? Yanıt aşağıda yoksa yalnız SİPARİŞTEN gelen faturada uygulanır.
+   **"Önce Avansı Düş" kutusu** (S-258-51 = A): yalnız bu faturaya düşecek avans varsa ve taksit seçiliyse görünür. Siparişten gelen faturada işaretli, siparişsiz faturada işaretsiz gelir; ikisinde de değiştirilebilir. Yukarıdaki tablo kutu İŞARETLİYKEN geçerlidir; işaretsizken bugünkü yol bayt bayt aynıdır:
+   | Kutu | Avans | Fatura, taksit | Kart |
+   |---|---|---|---|
+   | işaretsiz | 5.000 | 30.000, 5 taksit | 5 × 6.000; avans ilk taksitten düşer, ilk ay 1.000 kalır |
+   | işaretsiz | 500 | 12.000, 12 taksit | 12 × 1.000; ilk ay 500 kalır |
+   | işaretli | 500 | 12.000, 12 taksit | taksitlenen 11.500; toplamı kuruşu kuruşuna 11.500 |
+   Kutunun durumu taslakta ve Faturayı Düzenle'de korunur (dokunmadan kaydet); düzenlemede kutuya dokunulmadıkça kart yeniden bölünmez. Alış faturasında ve taksitsiz faturada kutu yoktur.
 6. **Geri alınan işler**: fatura iptal, silme, geri yükleme → kalan kendiliğinden doğru; iade kalanı AÇMAZ, iade iptali değiştirmez (kural 5). Reddedilmiş e-Fatura İptal Et'e kadar sayılır, sipariş kartı nedenini yazar.
 
 ## YANITLAR (ana oturum doldurdu)
 - S-258-44 = A (öneri) · Kaporalı taksitli satış: Kapora önce düşsün, kalan 25.000 taksitlensin: 5 × 5.000.
 - S-258-45 = A (öneri) · Eski borcu da olan müşterinin kaporası: Bugünkü gibi: para en eski borçtan başlasın. İsterseniz tahsilatı sonradan o faturaya bağlarsınız.
+- S-258-51 = A (öneri; AYNEN "a şıkkı") · Siparişsiz satışta kapora: faturada "Önce Avansı Düş" kutusu; siparişten gelende işaretli, siparişsizde işaretsiz.
 
 ## Bitti ölçüsü
 - Yeni testler: `test/siparis-fatura-258.test.mjs` (parça parça, düzenle, sil, iptal, geri yükle, iade, taslak, döviz, KDV dahil, iskonto; üç parçanın kuruş toplamı), `test/siparis-fatura-yaris-258.test.mjs` (iki kişi, çift tıklama, kopan bağlantı), `test/kapora-taksit-258.test.mjs` (yukarıdaki tablo, iki kod).

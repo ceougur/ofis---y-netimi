@@ -5,7 +5,7 @@ Bu dosya programın dosya, alan ve uç adını, iç davranışını ANLATMAZ; ya
 
 ## 1. Belgeler
 - Teklif: alıcı (kayıtlı cari ya da yalnız yazılmış bilgiler), tarih, geçerlilik günü, kalemler (ürün ya da serbest satır, miktar, birim, birim fiyat, satır iskontosu %, KDV %), KDV dahil / hariç, genel iskonto, para birimi. Alıcısı yazılmış teklif cari AÇMAZ. [KULLANICI]
-- Sipariş: kabul edilen tekliften doğar. Teklif yazmadan sipariş (S-258-52) kullanıcıya soruldu; yanıtı bu satıra yazılır. [PLAN]
+- Sipariş: kabul edilen tekliften doğar ya da teklif yazılmadan doğrudan açılır; doğrudan açılanda cari zorunludur ve var olan caridir. Sonrası ikisinde aynıdır. [KULLANICI, S-258-52 = A]
 - Teklif ve sipariş cari bakiyesini, taksiti, Kasa'yı, bankayı, stok miktarını, KDV'yi ve defteri DEĞİŞTİRMEZ. [KULLANICI]
 - Belge toplamı, aynı kalemlerle kesilmiş faturanın toplamıyla kuruşu kuruşuna aynıdır. [PLAN]
 
@@ -37,5 +37,6 @@ Devirden sonra teklif ve siparişler iki dosyada da aynı numarayla durur; yeni 
 ## 7. Kapora
 - Kapora cariye yazılan bir tahsilattır; siparişin kendisinde para tutulmaz. Sipariş iptal edilse de para müşterinin alacağı olarak durur. [KULLANICI ilkesi + PLAN]
 - Kapora bugünkü kuralla en eski borçtan başlayarak kapatır. [KULLANICI, S-258-45]
-- Siparişsiz kesilen taksitli faturada aynı kuralın geçip geçmediği (S-258-51) kullanıcıya soruldu; yanıtı bu satıra yazılır, o güne kadar model o durumda susar.
-- Siparişten taksitli fatura kesilince taksitlenecek tutar = fatura toplamı − peşin alınan − avansın o faturaya gerçekten düşen kısmı. [KULLANICI, S-258-44] Örnekler (30.000'lik fatura, 5 taksit): kapora 5.000, borç yok → 5 × 5.000 · kapora 5.000, eski borç 3.000 → 5 × 5.600 · kapora 5.000, eski borç 6.000 → 5 × 6.000.
+- Taksitli faturada "Önce Avansı Düş" seçimi vardır; siparişten kesilende işaretli, siparişsiz kesilende işaretsiz gelir, kullanıcı değiştirebilir. [KULLANICI, S-258-51 = A]
+- İşaretsizken fatura toplamı (peşin düşülmüş) bölünür, avans kayıttan sonra bugünkü sırayla borçlara gider: avans 5.000, 30.000'lik 5 taksit → 5 × 6.000, ilk taksitte 1.000 kalır. [KULLANICI]
+- İşaretliyken taksitlenecek tutar = fatura toplamı − peşin alınan − avansın o faturaya gerçekten düşen kısmı. [KULLANICI, S-258-44] Örnekler (30.000'lik fatura, 5 taksit): kapora 5.000, borç yok → 5 × 5.000 · kapora 5.000, eski borç 3.000 → 5 × 5.600 · kapora 5.000, eski borç 6.000 → 5 × 6.000.
